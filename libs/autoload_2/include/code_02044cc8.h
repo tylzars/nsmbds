@@ -1,0 +1,114 @@
+#pragma once
+
+#include "types.h"
+#include "code_020654f8.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct Unk02044cc8;
+
+typedef struct Unk0208514c {
+    /* 00 */ struct Unk02044cc8 *(*mUnk_00)(struct Unk02044cc8 *self);
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void (*mUnk_08)(struct Unk02044cc8 *self);
+    /* 0c */ void (*mUnk_0c)(struct Unk02044cc8 *self);
+    /* 10 */ void *mUnk_10;
+    /* 14 */ void (*mUnk_14)(struct Unk02044cc8 *self);
+    /* 18 */ void *(*mUnk_18)(struct Unk02044cc8 *self, u32 a, s32 b);
+    /* 1c */ void (*mUnk_1c)(struct Unk02044cc8 *self, void *a);
+    /* 20 */ void *mUnk_20;
+    /* 24 */ void *mUnk_24;
+    /* 28 */ void (*mUnk_28)(struct Unk02044cc8 *self);
+    /* 2c */ u32 (*mUnk_2c)(struct Unk02044cc8 *self, s32 a, s32 b);
+    /* 30 */ u32 (*mUnk_30)(struct Unk02044cc8 *self, s32 a);
+    /* 34 */ u32 (*mUnk_34)(struct Unk02044cc8 *self);
+    /* 38 */ void *mUnk_38;
+    /* 3c */ u32 (*mUnk_3c)(struct Unk02044cc8 *self, s32 a);
+} Unk0208514c;
+
+typedef struct Unk02044cc8 {
+    /* 00 */ Unk0208514c *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ struct Unk02044cc8 *mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ void *mUnk_14;
+    /* 18 */ OSMutex mUnk_18;
+} Unk02044cc8;
+
+typedef struct Unk02039208 {
+    /* 00 */ u32 *mUnk_00;
+    /* 04 */ Vec3 mUnk_04;
+} Unk02039208;
+
+u32 func_02044cc8(Unk02044cc8 *self, s32 a);
+void func_02044d08(Unk02044cc8 *self);
+void func_02044d1c(Unk02044cc8 *self);
+void func_02044d38(void *a, void *b);
+void func_02044d50(Unk02044cc8 *self, void *a);
+void func_02044d70(Unk02044cc8 *self, void *a);
+void func_02044d94(Unk02044cc8 *self, void *a);
+u32 func_02044e00(Unk02044cc8 *self);
+u32 func_02044e10(Unk02044cc8 *self);
+u32 func_02044e20(Unk02044cc8 *self, s32 a, s32 b);
+u32 func_02044e60(Unk02044cc8 *self);
+u32 func_02044e74(Unk02044cc8 *self);
+u32 func_02044e84(Unk02044cc8 *self, s32 a);
+u32 func_02044e94(Unk02044cc8 *self, s32 a);
+u32 func_02044ea4(Unk02044cc8 *self, s32 a);
+u32 func_02044ee4(Unk02044cc8 *self);
+u32 func_02044ef8(Unk02044cc8 *self);
+u32 func_02044f0c(Unk02044cc8 *self);
+u32 func_02044f20(Unk02044cc8 *self);
+u32 func_02044f34(Unk02044cc8 *self);
+void func_02044f6c(void);
+void func_02044f70(void);
+void func_02044f74(Unk02044cc8 *self);
+s32 func_02044f9c(void);
+s32 func_02044fa4(void);
+void func_02044fac(Unk02044cc8 *self, void *a, s32 b);
+void func_02044fe0(Unk02044cc8 *self, void *a, s32 b);
+s32 func_02045014(s32 a, u32 b);
+void *func_02045040(Unk02044cc8 *self, u32 a, s32 b);
+void func_020450f0(Unk02044cc8 *self);
+void func_0204510c(Unk02044cc8 *self);
+void func_02045128(Unk02044cc8 *self);
+void func_02045134(Unk02044cc8 *self);
+void func_0204519c(Unk02044cc8 *self);
+void func_020451ac(Unk02044cc8 *self);
+void func_020451bc(Unk02044cc8 *self);
+s32 func_020451cc(void);
+void func_020451d4(void);
+void func_020451d8(void);
+void func_020451dc(Unk02044cc8 *self);
+void func_020451f8(Unk02044cc8 *self);
+void func_02045230(s32 a, Unk02044cc8 *b);
+void *func_02045240(s32 a, Unk02044cc8 *b, s32 c);
+void *func_02045338(s32 a, Unk02044cc8 *b);
+void *func_0204540c(void *a, s32 b);
+Unk02044cc8 *func_02045478(Unk02044cc8 *self);
+Unk02044cc8 *func_020454a0(Unk02044cc8 *self);
+Unk02044cc8 *func_020454c0(Unk02044cc8 *self);
+Unk02044cc8 *func_020454e8(Unk02044cc8 *self);
+void func_02045508(Unk02044cc8 *self);
+Unk02044cc8 *func_02045518(Unk02044cc8 *self);
+void func_02045538(Unk02044cc8 *self);
+Unk02044cc8 *func_02045548(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, void *d);
+Unk02044cc8 *func_02045570(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, void *d);
+void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c);
+void func_020455d8(void);
+void *func_02045650(void *a, s32 b);
+void func_02045690(void);
+void func_020456c0(void *a, void *b);
+void func_020456f8(void *a, void *b);
+void func_02045760(Unk02039208 *self, s32 a);
+void func_02045808(Unk02039208 *self, s32 a);
+s32 func_020458b0(Unk02039208 *self);
+void func_02045908(Unk02039208 *out, Unk02039208 *in);
+void func_02045958(Unk02039208 *out, Unk02039208 *a, Vec3 *b, Vec3 *c);
+
+#ifdef __cplusplus
+}
+#endif
