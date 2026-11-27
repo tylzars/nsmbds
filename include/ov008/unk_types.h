@@ -320,7 +320,12 @@ public:
 class UnkStruct_020e59dc : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020e59dc();
+    virtual s32 func_ov008_020cd8d0();
+    virtual s32 func_ov008_020cd864();
     virtual s32 func_ov008_020cd668();
+    virtual s32 func_ov008_020cd6e8();
+    virtual void func_ov008_020cd860();
+    virtual s32 func_ov008_020cd86c();
     void func_ov008_020cd4ac();
     void func_ov008_020cd520(s32 a);
     void func_ov008_020cd54c();
@@ -431,8 +436,7 @@ extern Unk020ee3c4 *data_ov008_020ee3c4;
 typedef struct Unk020ee3c8 Unk020ee3c8;
 extern Unk020ee3c8 *data_ov008_020ee3c8;
 
-typedef struct Unk020ee3e0 Unk020ee3e0;
-extern Unk020ee3e0 *data_ov008_020ee3e0;
+extern s32 data_ov008_020ee3e0;
 
 typedef struct Unk020ee3e8 Unk020ee3e8;
 extern Unk020ee3e8 *data_ov008_020ee3e8;
@@ -446,7 +450,13 @@ extern Unk020ee3fc *data_ov008_020ee3fc;
 typedef struct Unk020ee404 Unk020ee404;
 extern Unk020ee404 *data_ov008_020ee404;
 
-typedef struct Unk020ee424 Unk020ee424;
+typedef struct Unk020ee424 {
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[2];
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u8 pad_0a[2];
+} Unk020ee424;
 extern Unk020ee424 *data_ov008_020ee424;
 
 typedef struct Unk020ee8a8 Unk020ee8a8;
