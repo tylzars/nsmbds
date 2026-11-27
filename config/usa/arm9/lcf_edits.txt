@@ -1309,3 +1309,7 @@ alias func_0202375c _Z13func_0202375cj 0
 alias func_02023868 _Z13func_02023868j 0
 alias func_02023f04 _Z13func_02023f04j 0
 alias func_02023f5c _Z13func_02023f5cv 0
+
+alias _ZN18UnkStruct_02024a90C1Ev func_02024aa4 0
+alias __cxa_vec_ctor func_02080050 0
+alias __register_global_object func_0207fec0 0
