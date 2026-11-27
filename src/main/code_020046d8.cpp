@@ -123,7 +123,7 @@ void func_02004f3c(void) {
         func_020125e8();
     }
     func_02043d10();
-    data_0208fb98 = data_0203997c;
+    data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
     func_0202187c();
     func_020133a4();
     func_01ff9010();

@@ -46,7 +46,7 @@ void func_020133a4(void) {
         func_02018ac0();
         data_02088f48.mUnk_5ac[0] = 0x1000;
         data_02088f48.mUnk_5ac[1] = 0x1000;
-        r = func_02013050(data_02088f18);
+        r = func_02013050(&data_02088f18);
         if (r == 0) {
             data_0203bd30 = 4;
             data_02085ad4[0] = data_02088bdc.mUnk_348;

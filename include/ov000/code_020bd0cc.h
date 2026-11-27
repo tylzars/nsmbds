@@ -8,18 +8,11 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02009560.h"
 #include "ov000/code_020b063c.h"
+#include "ov000/code_020ba33c.h"
 #include "ov000/unk_types.h"
 
 extern u8 data_ov000_020c940c[];
 
-class UnkStruct_020ba98c : public UnkStruct_020b063c {
-public:
-    UnkStruct_020ba98c() {}
-    virtual ~UnkStruct_020ba98c();
-    UnkStruct_020ba98c *func_ov000_020ba98c();
-    UnkStruct_020ba98c *func_ov000_020ba9d8();
-};
-extern s32 data_ov000_020cc004[];
 extern u32 data_ov000_020cbfec;
 extern u8 data_ov000_020cc2c0;
 

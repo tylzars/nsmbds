@@ -15,8 +15,8 @@ u32 func_ov000_020bb6f0(Unk020bbbdcA *a) {
     Unk020bbbdcK *q;
 
     for (i = 0; i < 2; i++) {
-        data_ov000_020caf18[i][2] = 0;
-        data_ov000_020caf38[i][2] = 0;
+        data_ov000_020caf18[i].mUnk_08 = 0;
+        data_ov000_020caf38[i].mUnk_08 = 0;
         a->mUnk_564[i] = 0;
         data_ov000_020cad6c[i] = 0;
         data_ov000_020cadec[i] = 0;

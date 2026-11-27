@@ -40,6 +40,8 @@ extern "C" {
 u16 func_ov000_02099590(u32 a);
 }
 
+extern Unk0201f3a4B **data_0208fb98;
+
 BOOL func_02009b94(u32 a);
 
 BOOL func_0201f60c(s32 a);

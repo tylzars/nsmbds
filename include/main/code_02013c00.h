@@ -210,7 +210,10 @@ public:
 
 extern u8 data_0203bd94[];
 extern u8 data_0203c044[];
-extern u8 data_0203c1e4[];
+#include "main/code_02015590.h"
+#include "code_0204baf0.h"
+#include "code_02059220.h"
+#include "code_0204430c.h"
 extern u32 data_02026634[];
 extern Unk020caa38 *data_020caa38;
 extern s32 data_020caa3c;
@@ -225,11 +228,6 @@ extern s32 data_020cad8c[];
 
 extern "C" {
 void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
-void func_0204c0b8(void *a);
-void func_02044814(MtxFx43 *a, s32 b, s32 c, s32 d);
-void func_0204485c(MtxFx43 *a, s32 b);
-void func_0205a010(Unk0205a094 *a, u32 b);
-void func_02059ed0(Unk0205a094 *a, u32 b);
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 

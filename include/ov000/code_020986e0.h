@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "code_01ffef50.h"
 #include "main/code_020018ec.h"
@@ -453,7 +454,6 @@ extern u16 data_ov000_020c5010[];
 extern s8 data_ov000_020c4ec4[];
 extern u8 data_ov000_020cace0[];
 extern s32 data_ov000_020cae0c[];
-extern s32 data_ov000_020cad94[];
 extern u64 data_0208af3c;
 extern s32 data_0208af84[];
 extern u8 data_0208af44[];

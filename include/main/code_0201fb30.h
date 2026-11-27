@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0201f2e0.h"
+#include "main/code_0201da28.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_02012638.h"
@@ -36,7 +37,6 @@ public:
 };
 
 extern s32 data_02085a84;
-extern u32 data_0208b130[];
 extern u32 data_0203cc44[];
 extern u8 data_0208b0f4[];
 extern u32 data_0208b0f8[];

@@ -336,7 +336,7 @@ u32 UnkStruct_020a94c8::func_ov000_020a8c70() {
     mUnk_7c &= 0x6fffe0bf;
     mUnk_7c |= r;
     if (r != 0) {
-        mUnk_8c = data_ov000_020c2614[mUnk_a9 * 2];
+        mUnk_8c = data_ov000_020c2614[mUnk_a9].mUnk_0;
         func_ov000_020a8170(mUnk_18->mUnk_04, mUnk_18->mUnk_08);
     }
     return r;

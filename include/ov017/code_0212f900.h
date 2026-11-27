@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "ov017/unk_types.h"
 #include "main/code_02021d78.h"
@@ -9,11 +10,7 @@
 #include "code_01ffe660.h"
 
 extern s32 data_ov000_020cad08;
-extern s32 data_ov000_020cae1c[];
 extern u8 data_ov000_020cac80;
-extern s32 data_ov000_020cad94[];
-extern s32 data_ov000_020cad8c[];
-extern s32 data_ov000_020cada4[];
 extern s32 data_0208b720;
 
 struct Unk0202004c;

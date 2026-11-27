@@ -25,7 +25,7 @@ void func_ov000_020a189c(u32 a) {
             if (a & 8) {
                 r5 |= 0x2000;
                 data_02085acc &= ~4;
-                if (!(u16) (data_02088c3c[r4] & 0x40)) {
+                if (!(u16) (data_02088c3c.mUnk_00[r4] & 0x40)) {
                     r5 |= 0x1000;
                 }
             }
@@ -33,7 +33,7 @@ void func_ov000_020a189c(u32 a) {
             data_02085acc |= 8;
         }
         if (data_02088bdc.mUnk_20 == 7 && (u16) (data_02085a6c & 0x10) && (a & 1)) {
-            data_02088bdc.mUnk_6e = data_02088bdc.mUnk_6e | 0x80;
+            data_02088bdc.mUnk_60.mUnk_00[7] = data_02088bdc.mUnk_60.mUnk_00[7] | 0x80;
             data_02085c28 = 0x78;
             func_ov000_020a183c(12, 0);
         } else {

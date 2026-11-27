@@ -96,6 +96,8 @@ class UnkStruct_020b063c : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020b063c();
     virtual ~UnkStruct_020b063c();
+    UnkStruct_020b063c *func_ov000_020acd84();
+    UnkStruct_020b063c *func_ov000_020acdc4();
     void func_ov000_020b0678(s32 a);
     void func_ov000_020b0714(s32 a);
     void func_ov000_020b099c();
@@ -167,13 +169,9 @@ extern u8 data_ov000_020cacb8[];
 extern u8 data_ov000_020cacc4[];
 extern u8 data_ov000_020cacd8[];
 extern u8 data_ov000_020cacdc[];
-extern s32 data_ov000_020cae60[][2];
 extern s32 data_ov000_020cae64[][2];
-extern s32 data_ov000_020cae70[][2];
 extern s32 data_ov000_020cae74[][2];
-extern s32 data_ov000_020cae1c[2];
 extern u16 *data_ov000_020cafe0[];
-extern Unk020b16a0B data_ov000_020caf20[];
 extern u32 data_ov000_020ca8d0;
 extern u64 data_0208af3c;
 extern s32 data_02085a7c;

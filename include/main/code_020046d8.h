@@ -39,7 +39,7 @@ extern u16 data_020850e8;
 extern s32 data_0208b668;
 extern u32 data_02085a78;
 extern u32 data_02085a74;
-extern void *data_0208fb98;
+#include "main/code_0201f2e0.h"
 extern u8 data_020887fc;
 extern u8 data_02085978;
 extern u8 data_0208596c;

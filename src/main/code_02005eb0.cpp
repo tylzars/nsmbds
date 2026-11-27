@@ -169,7 +169,7 @@ void func_02006690(void) {
             f |= 0x10;
         }
     }
-    data_02088c4c[v1][(u8) data_02088bdc.mUnk_28] |= f;
+    data_02088c4c.mUnk_00[v1][(u8) data_02088bdc.mUnk_28] |= f;
     data_02085acc |= 4;
 }
 
@@ -189,8 +189,8 @@ void func_0200658c(void) {
     data_02085af0.mUnk_15 = func_02020240(0);
     data_02085af0.mUnk_0c = data_02088bdc.mUnk_34;
     for (i = 0; i < 2; i++) {
-        data_02085af0.mUnk_19[i] = data_02088bdc.mUnk_228[data_02088bdc.mUnk_20][i][0];
-        data_02085af0.mUnk_1b[i] = data_02088bdc.mUnk_228[data_02088bdc.mUnk_20][i][1];
+        data_02085af0.mUnk_19[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0];
+        data_02085af0.mUnk_1b[i] = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][1];
     }
     data_02085af0.mUnk_16 = data_02085a04;
     data_02085af0.mUnk_17 = data_02085a30;
@@ -212,7 +212,7 @@ void func_020064a0(void) {
     func_020201c8(0, data_02085af0.mUnk_14);
     func_02020250(0, data_02085af0.mUnk_15);
     t = data_02085af0.mUnk_0c;
-    q = data_02088bdc.mUnk_228[data_02088bdc.mUnk_20];
+    q = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20];
     data_02088bdc.mUnk_34 = t;
     for (i = 0; i < 2; i++) {
         q[i][0] = data_02085af0.mUnk_19[i];

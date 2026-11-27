@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02043380.h"
+#include "main/code_02010d6c.h"
 
 typedef struct Unk020c7eac {
     /* 00 */ u16 mUnk_00;
@@ -187,3 +188,42 @@ struct Unk020b2408C {
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;
 };
+
+extern u8 data_ov000_020caca0[2];
+extern u8 data_ov000_020cacac[2];
+extern u8 data_ov000_020cacd4[2];
+extern u16 data_ov000_020cad50[2];
+extern s32 data_ov000_020cad6c[2];
+extern s32 data_ov000_020cad74[2];
+extern s32 data_ov000_020cad8c[2];
+extern s32 data_ov000_020cad94[2];
+extern s32 data_ov000_020cada4[2];
+extern s32 data_ov000_020cadb4[2];
+extern s32 data_ov000_020cadc4[2];
+extern s32 data_ov000_020cadec[2];
+extern s32 data_ov000_020cadf4[2];
+extern s32 data_ov000_020cae1c[2];
+extern s32 data_ov000_020cae24[2];
+extern s32 data_ov000_020cae60[2][2];
+extern s32 data_ov000_020cae70[2][2];
+extern s32 data_ov000_020cc004[];
+extern u16 *data_ov000_020cae50[4];
+extern UnkStruct_02010dc4 data_ov000_020cad84;
+
+struct Unk020b16a0B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+extern Unk020b16a0B data_ov000_020caf18[];
+extern Unk020b16a0B data_ov000_020caf1c[];
+extern Unk020b16a0B data_ov000_020caf20[];
+extern Unk020b16a0B data_ov000_020caf24[];
+extern Unk020b16a0B data_ov000_020caf38[];
+extern Unk020b16a0B data_ov000_020caf3c[];
+extern Unk020b16a0B data_ov000_020caf40[];
+extern Unk020b16a0B data_ov000_020caf44[];
+extern Unk020b2408C data_ov000_020caeb8[2];
+extern Unk020b2408C data_ov000_020caed8[2];

@@ -99,7 +99,7 @@ BOOL UnkStruct_02132378::func_ov012_02131244() {
         mUnk_51c.mUnk_04 = mUnk_60;
         mUnk_51c.mUnk_08 = mUnk_64;
         mUnk_51c.mUnk_0c = mUnk_68;
-        if ((data_ov000_020ca2cc & data_0208af3c) != 0) {
+        if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
             mUnk_430.func_0201c080();
             func_ov010_020db2f0(this);
             if (((f & 0x100000) >> 20) != 0) {

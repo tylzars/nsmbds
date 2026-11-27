@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "registers.h"
 #include "ov000/code_020b7f28.h"
@@ -88,6 +89,8 @@ struct Unk020baa5cA {
 
 class UnkStruct_020ba98c : public UnkStruct_020b063c {
 public:
+    UnkStruct_020ba98c() {}
+    virtual ~UnkStruct_020ba98c();
     UnkStruct_020ba98c *func_ov000_020ba98c();
     UnkStruct_020ba98c *func_ov000_020ba9d8();
 };
@@ -108,8 +111,6 @@ void func_ov000_020af0cc(Unk020af0cc *a, s32 b);
 void func_ov000_020afd4c(Unk020af0cc *a, u16 b, u16 c);
 void func_ov000_020afe68(Unk020af0cc *a, u16 b, u16 c, u16 d);
 
-extern s32 data_ov000_020caf18[][4];
-extern s32 data_ov000_020caf38[][4];
 extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020cacec;
 extern u16 data_ov000_020cace4;

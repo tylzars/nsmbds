@@ -2,15 +2,10 @@
 
 #include "types.h"
 #include "main/code_0201da28.h"
+#include "main/code_02012638.h"
 #include "main/code_0201f2e0.h"
 #include "main/code_02007f70.h"
 
-struct Unk0201e64cB {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[4];
-    /* 28 */ s32 mUnk_28;
-};
 
 
 
@@ -42,8 +37,6 @@ extern u8 data_02085a14;
 extern u8 data_02085a18;
 extern u8 data_02085a60;
 extern s32 data_02088b70;
-extern Unk0201e64cB data_02088bdc;
-extern u8 data_02088c4c[][25];
 extern u8 data_02026af8[];
 extern u8 data_02026bb4[];
 extern s32 data_0203c6dc[][4];

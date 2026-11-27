@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02009560.h"
+#include "main/code_02012638.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 
@@ -12,10 +13,6 @@ struct Unk020c090cB {
     /* 8 */ s32 mUnk_8;
 };
 
-struct Unk020c090cC {
-    /* 00 */ u8 pad_00[0x38];
-    /* 38 */ u32 mUnk_38;
-};
 
 struct Unk020c090cA {
     /* 00 */ u8 pad_00[0x20];
@@ -48,7 +45,6 @@ extern s32 data_02085a84;
 extern s32 data_02085a9c;
 extern u32 data_02085acc;
 extern u8 data_02085a2c;
-extern Unk020c090cC data_02088bdc;
 extern u8 data_0215c8a0[];
 extern u8 data_ov000_020cc0b4;
 extern u8 data_ov000_020cc0b8;

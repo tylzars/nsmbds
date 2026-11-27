@@ -43,10 +43,6 @@ struct Unk020adc74C {
     /* 10 */ u8 pad_10[4];
 };
 
-struct Unk020adc74E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[12];
-};
 
 struct Unk020adc74D {
     /* 00 */ u16 mUnk_00;
@@ -56,32 +52,20 @@ struct Unk020adc74D {
 
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];
-extern void *data_ov000_020cae50[4];
 extern u8 data_ov000_020cacc0[2];
 extern s32 data_ov000_020cad5c[2];
 extern u16 *data_ov000_020cafe0[];
 extern u16 *data_ov000_020cb1e0[];
-extern s32 data_ov000_020cadb4[2];
-extern s32 data_ov000_020cada4[2];
-extern s32 data_ov000_020cad94[2];
-extern s32 data_ov000_020cad8c[2];
-extern s32 data_ov000_020cae1c[2];
 extern u16 data_ov000_020cad24[2];
 extern u8 data_ov000_020ca850;
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca870;
 extern u32 data_ov000_020ca8c0;
 extern u32 data_ov000_020ca8d0;
-extern Unk020adc74E data_ov000_020caf20[];
-extern Unk020adc74E data_ov000_020caf24[];
-extern Unk020adc74E data_ov000_020caf40[];
-extern Unk020adc74E data_ov000_020caf44[];
-extern u16 data_ov000_020cad50[];
 extern u16 *data_ov000_020cad34;
 extern u16 *data_ov000_020cad18;
 extern s32 *data_ov000_020cad1c;
 extern s32 *data_ov000_020cad20;
-extern u8 data_ov000_020caeb8[];
 extern Unk020c356cFn data_ov000_020cae80[3];
 
 void func_ov000_020adc74(Unk020bbbdcA *a, Unk020bbbdcD *b, u16 c);

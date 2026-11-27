@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020045cc.h"
+#include "main/code_02012638.h"
 #include "main/code_020076ac.h"
 #include "code_02063894.h"
 #include "code_020643d4.h"
@@ -38,24 +39,6 @@ typedef struct UnkStruct_020942b4_B {
     /* 0x98 */ u32 mUnk_98;
 } UnkStruct_020942b4_B;
 
-typedef struct UnkStruct_02088bdc {
-    /* 0x000 */ u8 pad_000[8];
-    /* 0x008 */ u32 mUnk_08;
-    /* 0x00c */ u8 pad_00c[0x14];
-    /* 0x020 */ s32 mUnk_20;
-    /* 0x024 */ u8 pad_024[4];
-    /* 0x028 */ s32 mUnk_28;
-    /* 0x02c */ u8 pad_02c[8];
-    /* 0x034 */ u32 mUnk_34;
-    /* 0x038 */ s32 mUnk_38;
-    /* 0x03c */ u8 pad_03c[0x6e - 0x3c];
-    /* 0x06e */ u16 mUnk_6e;
-    /* 0x070 */ u8 pad_070[0x228 - 0x70];
-    /* 0x228 */ u8 mUnk_228[8][2][2];
-    /* 0x248 */ u8 pad_248[0xfc];
-    /* 0x344 */ u32 mUnk_344;
-    /* 0x348 */ u32 mUnk_348;
-} UnkStruct_02088bdc;
 
 typedef struct UnkStruct_02085aa4 {
     /* 0x00 */ u32 mUnk_00;
@@ -83,7 +66,6 @@ typedef struct UnkStruct_020131fc {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_020131fc;
 
-extern UnkStruct_02088bdc data_02088bdc;
 extern UnkStruct_02085af0 data_02085af0;
 extern UnkStruct_0208fb08 *data_0208fb08;
 extern UnkStruct_020076ac data_02088f48;
@@ -112,7 +94,6 @@ extern u8 data_02085adc[];
 extern u8 data_02085a54;
 extern u8 data_02085a70[];
 extern u32 data_02085acc;
-extern u8 data_02088c4c[][25];
 extern u32 data_02085aa4;
 extern s32 data_02085ab0;
 extern s32 data_0203996c;

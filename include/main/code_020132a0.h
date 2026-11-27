@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_0204c568.h"
+#include "main/code_02012638.h"
 #include "main/code_020076ac.h"
 #include "main/code_020018ec.h"
 #include "code_02046644.h"
@@ -21,11 +22,6 @@ struct UnkStruct_02013500 {
     /* 0x60 */ u32 mUnk_60;
 };
 
-struct Unk02088bdc_020133a4 {
-    /* 0x000 */ u8 pad_000[0x344];
-    /* 0x344 */ u32 mUnk_344;
-    /* 0x348 */ u32 mUnk_348;
-};
 
 extern u8 data_0203bd28;
 extern u16 data_0203bd2c;
@@ -41,8 +37,6 @@ extern u8 data_020ca850;
 extern u8 data_020ca84c;
 extern u8 data_020887fc;
 extern u8 data_0203bd88[];
-extern u8 data_02088f18[];
-extern Unk02088bdc_020133a4 data_02088bdc;
 
 extern "C" {
 void func_ov052_02152bf0(void);

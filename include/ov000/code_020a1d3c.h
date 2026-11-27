@@ -1,10 +1,12 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "code_0204de10.h"
 #include "code_01ffef50.h"
 #include "main/code_020018ec.h"
 #include "main/code_02022a50.h"
+#include "main/code_02023f80.h"
 #include "main/code_020076ac.h"
 #include "code_02046644.h"
 #include "main/code_020018ec.h"
@@ -117,10 +119,8 @@ extern u8 data_ov000_020ca870;
 extern s32 data_ov000_020ca8c8;
 extern u8 data_ov000_020ca8a4;
 extern u8 data_ov000_020ca8a0;
-extern u16 data_02087652[];
 extern u8 data_ov000_020ca89c;
 extern u8 data_020887fc;
-extern s32 data_ov000_020cc004;
 extern u8 data_ov000_020ca8a8;
 extern u8 data_ov000_020ca884;
 extern u8 data_ov000_020ca890;

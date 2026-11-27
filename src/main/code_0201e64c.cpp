@@ -10,7 +10,7 @@ Unk0201e1d4C *func_0201f280(u32 a) {
   s32 b;
   Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[3];
   q = p;
-  n = data_0208b130.mUnk_0c;
+  n = data_0208b130[3];
   for (i = 0; i < n; i++, q++)
   {
     b = q->mUnk_00;
@@ -30,7 +30,7 @@ Unk0201e1d4C *func_0201f220(u32 a) {
   u32 n;
   Unk0201e1d4C *p = (Unk0201e1d4C *) data_0208b168[4];
   q = p;
-  n = data_0208b130.mUnk_10;
+  n = data_0208b130[4];
   for (i = 0; i < (b = n); i++, q++)
   {
     if (q->mUnk_00 == a)
@@ -45,7 +45,7 @@ Unk0201e1d4C *func_0201f220(u32 a) {
 Unk0201f184 *func_0201f184(u32 a, s32 *b) {
   Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
   u32 i = 0;
-  u32 n = data_0208b130.mUnk_1c;
+  u32 n = data_0208b130[7];
   for (; i < n; i++, p++)
   {
     if (p->mUnk_08 == a)
@@ -106,7 +106,7 @@ u32 func_0201f06c(u32 a) {
 u8 func_0201f000(UnkStruct_02039208 *a) {
   Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
   u32 i;
-  for (i = 0; i < data_0208b130.mUnk_1c; i++, p++)
+  for (i = 0; i < data_0208b130[7]; i++, p++)
   {
     if (func_0201ee60(a, p))
     {
@@ -120,7 +120,7 @@ u8 func_0201f000(UnkStruct_02039208 *a) {
 u8 func_0201ef94(Unk0201f184 *a) {
   Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
   u32 i;
-  for (i = 0; i < data_0208b130.mUnk_1c; i++, p++)
+  for (i = 0; i < data_0208b130[7]; i++, p++)
   {
     if (func_0201ed98(a, p))
     {
@@ -134,7 +134,7 @@ u8 func_0201ef94(Unk0201f184 *a) {
 Unk0201eef8A *func_0201eef8(u32 a, s32 *b) {
   Unk0201eef8A *p = (Unk0201eef8A *) data_0208b168[8];
   u32 i;
-  for (i = 0; i < data_0208b130.mUnk_20; i++, p++)
+  for (i = 0; i < data_0208b130[8]; i++, p++)
   {
     if (p->mUnk_08 == a)
     {
@@ -223,7 +223,7 @@ void func_0201ec88(u32 a) {
     u8 v = func_0201ed38(a);
 
     if (data_02085a10 != 0) {
-        if (v == 0 || (u8) (data_02088c4c[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28] & 0x80) == 0) {
+        if (v == 0 || (u8) (data_02088c4c.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28] & 0x80) == 0) {
             v |= 0x80;
         }
     } else {

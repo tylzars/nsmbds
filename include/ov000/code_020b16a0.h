@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
@@ -25,12 +26,6 @@ struct Unk020b16a0A {
     /* 98 */ s32 mUnk_98[4];
 };
 
-struct Unk020b16a0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
 struct Unk020b16a0C {
     /* 00 */ u16 mUnk_00;
@@ -41,19 +36,11 @@ struct Unk020b16a0C {
 };
 
 extern volatile u16 data_ov000_020cad00[];
-extern volatile u16 data_ov000_020cad50[];
 extern u8 data_ov000_020cac94;
 extern u8 data_02085a18;
 extern u8 data_02085a14;
 extern u8 data_02085a3c;
 extern u8 data_ov000_020ca850;
-extern Unk020b16a0B data_ov000_020caf18[];
-extern Unk020b16a0B data_ov000_020caf1c[];
-extern Unk020b16a0B data_ov000_020caf24[];
-extern Unk020b16a0B data_ov000_020caf38[];
-extern Unk020b16a0B data_ov000_020caf3c[];
-extern Unk020b16a0B data_ov000_020caf40[];
-extern Unk020b16a0B data_ov000_020caf44[];
 extern s32 data_ov000_020cae0c[];
 extern u16 *data_ov000_020cad34;
 extern s32 *data_ov000_020cad1c;

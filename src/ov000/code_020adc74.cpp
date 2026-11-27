@@ -142,16 +142,16 @@ void func_ov000_020adff0(void) {
     if (!f) {
         p = func_02009bc8(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
-        data_ov000_020cae50[0] = p;
+        data_ov000_020cae50[0] = (u16 *) p;
         p = func_02009bc8(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
-        data_ov000_020cae50[1] = p;
+        data_ov000_020cae50[1] = (u16 *) p;
         p = func_02009bc8(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
-        data_ov000_020cae50[2] = p;
+        data_ov000_020cae50[2] = (u16 *) p;
         p = func_02009bc8(0x4000);
         MIi_CpuClear16(0, p, 0x4000);
-        data_ov000_020cae50[3] = p;
+        data_ov000_020cae50[3] = (u16 *) p;
     }
     data_ov000_020cacc0[0] = 0;
     data_ov000_020cacc0[1] = 0;
@@ -247,13 +247,13 @@ void func_ov000_020ae534(Unk020bbbdcA *a) {
 }
 
 BOOL func_ov000_020ae5c4(void) {
-    if (func_02010f68(0, data_ov000_020cad84[1]) == 0xaa) {
-        if (func_02010f68(1, data_ov000_020cad84[1]) == 0xaa) {
-            func_02010fd4(data_ov000_020cad84[1], 0);
+    if (func_02010f68(0, data_ov000_020cad84.mUnk_04) == 0xaa) {
+        if (func_02010f68(1, data_ov000_020cad84.mUnk_04) == 0xaa) {
+            func_02010fd4(data_ov000_020cad84.mUnk_04, 0);
             return TRUE;
         }
     }
-    func_02010fd4(data_ov000_020cad84[1], 0xaa);
+    func_02010fd4(data_ov000_020cad84.mUnk_04, 0xaa);
     return FALSE;
 }
 

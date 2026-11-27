@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0201da28.h"
@@ -216,7 +217,6 @@ struct Unk020bbbdcT {
 extern u8 data_ov000_020cac8c;
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;
-extern u8 data_ov000_020cacac[];
 extern s32 data_ov000_020cadbc[];
 extern s32 data_ov000_020cade4[];
 extern s32 data_ov000_020cad64[];
@@ -227,11 +227,8 @@ extern u8 data_02085a60;
 extern u8 data_ov000_020caca8[];
 extern u8 data_ov000_020cacd8[];
 extern u16 data_ov000_020cacb0;
-extern s32 data_ov000_020cad6c[];
-extern s32 data_ov000_020cadec[];
 extern u8 data_ov000_020caccc[];
 extern u8 data_ov000_020cacb4[];
-extern u32 data_ov000_020cad84[];
 extern volatile u16 data_ov000_020cad00[];
 extern u8 data_ov000_020cac94;
 extern s32 data_ov000_020caedc[][4];
@@ -239,7 +236,6 @@ extern s32 data_ov000_020caee0[][4];
 extern s32 data_ov000_020caee4[][4];
 extern Unk020bbbdcT data_ov000_020caef8[];
 extern u8 data_ov000_020caca4[];
-extern u8 data_ov000_020cacd4[];
 extern u8 data_02085a5c;
 extern u8 data_ov000_020cace0[];
 extern u8 data_ov000_020cacb8[];
@@ -248,9 +244,7 @@ extern u8 data_ov000_020cac70;
 extern s32 data_ov000_020cacf4;
 extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];
-extern s32 data_ov000_020cae70[][2];
 extern s32 data_ov000_020cae74[][2];
-extern s32 data_ov000_020cae60[][2];
 extern s32 data_ov000_020cae64[][2];
 extern u8 data_020887f0;
 extern s32 data_ov000_020cad0c;
@@ -262,9 +256,6 @@ extern Unk020bbbdcQ data_ov000_020cbd60[];
 extern s32 data_ov000_020c7b48[];
 extern s32 data_02085a7c;
 extern s32 data_ov000_020ca8b4;
-extern s32 data_ov000_020cad74[];
-extern s32 data_ov000_020cadc4[];
-extern s32 data_ov000_020cadf4[];
 
 void func_02011d94(s32 a);
 void func_02010fd4(u32 a, u32 b);

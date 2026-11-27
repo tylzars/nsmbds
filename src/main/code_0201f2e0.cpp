@@ -1,11 +1,10 @@
 #include "main/code_0201f2e0.h"
 
-extern u32 data_0208b130[];
+#include "main/code_0201da28.h"
 extern u8 data_0203c900[];
 extern s8 *data_0203c8a0[];
 extern u8 data_0203c894[];
 extern u32 data_0203cc44[];
-extern Unk0201f3a4B **data_0208fb98;
 
 BOOL func_0201f60c(s32 a) {
     return func_02009b94(data_0203cc44[a]);

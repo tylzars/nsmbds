@@ -2,11 +2,10 @@
 
 #include "types.h"
 #include "main/code_02003bf8.h"
+#include "main/code_0200a234.h"
+#include "main/code_02021108.h"
 #include "code_0205582c.h"
 
-extern u8 data_0208b4e8;
-extern u8 data_0208b4f4;
-extern u16 data_02087650[][2];
 extern u8 data_02087634;
 extern u8 data_0216e3cc[];
 extern u8 data_0216e5c4[];

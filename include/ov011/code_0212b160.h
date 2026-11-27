@@ -84,7 +84,6 @@ extern s32 data_ov000_020caee4[][4];
 extern u8 data_02089508[];
 extern u8 data_02085a0c;
 extern u8 data_02085a20;
-extern Unk020b2408C data_ov000_020caeb8[2];
 
 extern s16 data_0208b344[];
 extern s16 data_0208b350[];

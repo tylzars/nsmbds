@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ov000/code_0209dab8.h"
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "ov000/code_02099b6c.h"
 #include "main/code_02013c00.h"
@@ -84,10 +86,6 @@ union Unk0209bf10D {
     u8 mUnk_00b[2];
 };
 
-struct Unk0209c350A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[12];
-};
 
 extern "C" {
 }
@@ -109,11 +107,6 @@ struct Unk0204ccec;
 Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 s32 func_020202a0(void);
 
-extern s32 data_ov000_020cad8c[2];
-extern s32 data_ov000_020cada4[2];
-extern s32 data_ov000_020cae1c[2];
-extern s32 data_ov000_020cad94[2];
-extern s32 data_ov000_020cadb4[2];
 extern s32 data_ov010_0212ae6c[2];
 extern s32 data_ov000_020ca2ec[2];
 extern s32 data_ov000_020ca2e4[2];
@@ -129,7 +122,6 @@ extern Unk0209b040A *data_0208b1a0[];
 extern u32 data_0208b220[];
 extern u32 data_0208b2a0[];
 extern UnkStruct_020076ac data_02088f48;
-extern Unk0209c350A data_ov000_020ca32c[];
 extern u16 data_ov000_020ca2fc[];
 extern u8 data_ov000_020ca2d4[];
 extern u8 data_ov000_020ca294;

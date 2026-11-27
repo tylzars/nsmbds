@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/code_0209b040.h"
 #include "types.h"
 #include "ov012/code_0212f900.h"
 #include "ov012/unk_types.h"
@@ -19,7 +20,6 @@ extern Unk02131d04Fn data_ov012_0213248c;
 extern s16 data_ov012_02131f98[2][4];
 extern s32 data_ov012_02132548;
 
-extern u64 data_ov000_020ca2cc;
 extern s32 data_ov000_020cad2c;
 extern s32 data_ov000_020cad54;
 

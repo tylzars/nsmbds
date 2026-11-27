@@ -57,21 +57,6 @@ public:
 void func_ov000_020b8780(UnkStruct_020b2408 *a, s32 b, s32 c, u32 d);
 Unk02020608 *func_02020608(u32 a);
 
-extern u8 data_ov000_020caca0[2];
-extern u8 data_ov000_020cacac[2];
-extern u8 data_ov000_020cacd4[2];
-extern s32 data_ov000_020cad6c[2];
-extern s32 data_ov000_020cad74[2];
-extern s32 data_ov000_020cad8c[2];
-extern s32 data_ov000_020cada4[2];
-extern s32 data_ov000_020cadc4[2];
-extern s32 data_ov000_020cadec[2];
-extern s32 data_ov000_020cadf4[2];
-extern s32 data_ov000_020cae1c[2];
-extern s32 data_ov000_020cae24[2];
-extern s32 data_ov000_020cae60[2][2];
-extern s32 data_ov000_020cae70[2][2];
-extern Unk020b2408C data_ov000_020caed8[2];
 extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020ca850;
 extern s32 data_ov010_0212ae58;

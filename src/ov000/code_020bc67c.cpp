@@ -12,7 +12,7 @@ void func_ov000_020bc67c(Unk020bbbdcA *a, s32 b) {
     data_ov000_020cacc0[b] = 1;
     x = p->mUnk_04 << 12;
     if (x != 0) {
-        data_ov000_020caf20[b][0] = x;
+        data_ov000_020caf20[b].mUnk_00 = x;
         if (a->mUnk_47e[b].mUnk_00 != 0xffff) {
             func_ov000_020ba89c((UnkStruct_020b5ad8 *) a, b);
         }
@@ -24,7 +24,7 @@ void func_ov000_020bc67c(Unk020bbbdcA *a, s32 b) {
     if (y == 0) {
         return;
     }
-    data_ov000_020caf40[b][0] = y;
+    data_ov000_020caf40[b].mUnk_00 = y;
     x = a->mUnk_47e[b].mUnk_02;
     if (x != 0xffff) {
         (((Unk020c356cA *) a)->*((Unk020bc67cFn) data_ov000_020caf80[((u32) x << 12) >> 16]))(b);
@@ -71,7 +71,7 @@ void func_ov000_020bc884(Unk020bbbdcA *a) {
     v1 = (u8 *) func_02045040((Unk02044cc8 *) data_0208b730, 0x2000, -4);
     d = (u8 *) G2_GetBG1ScrPtr();
     e = (Unk020bc67cA *) data_0208b168[2];
-    for (i = 0; i < data_0208b130.mUnk_08; i++, e++) {
+    for (i = 0; i < data_0208b130[2]; i++, e++) {
         if (e->mUnk_02 != 0xffff && e->mUnk_0c != 0xffff) {
             h = data_ov000_020c9914[(u8) e->mUnk_02];
             if (h != 0x7a5) {
@@ -90,7 +90,7 @@ void func_ov000_020bc884(Unk020bbbdcA *a) {
     a->mUnk_4ae[w].mUnk_02 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(data_0208b0a0[w]->mUnk_12)))->mUnk_0c;
     s = (u8 *) G2_GetBG3ScrPtr();
     g = (Unk020bc67cA *) data_0208b168[4];
-    for (k = 0; k < data_0208b130.mUnk_10; k++, g++) {
+    for (k = 0; k < data_0208b130[4]; k++, g++) {
         z = g->mUnk_02;
         if (z != 0xffff) {
             if (g->mUnk_0c != 0xffff) {

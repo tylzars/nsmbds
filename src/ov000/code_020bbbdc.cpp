@@ -67,7 +67,7 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     }
     data_ov000_020cad00[c] = 0;
     data_ov000_020cac94 = 0;
-    func_02010fd4(data_ov000_020cad84[1], 0);
+    func_02010fd4(data_ov000_020cad84.mUnk_04, 0);
     a->mUnk_5d0[c].mUnk_00 = 0;
     a->mUnk_5d0[c].mUnk_04 = 0;
     a->mUnk_5d0[c].mUnk_08 = 0;

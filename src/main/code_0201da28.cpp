@@ -69,7 +69,7 @@ Unk0201e1d4C *func_0201e400(s32 a) {
 }
 
 s32 func_0201e3f0(void) {
-    return data_0208b130.mUnk_14;
+    return data_0208b130[5];
 }
 
 s32 func_0201e39c(s32 a) {

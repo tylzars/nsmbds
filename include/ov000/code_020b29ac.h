@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "types.h"
 #include "code_01fff93c.h"
 
@@ -34,6 +35,4 @@ void func_ov000_020b37e0(UnkStruct_020b2408 *a, u16 b, u16 c, u16 d, u16 e);
 u32 func_ov000_020b0308(UnkStruct_020b2408 *a, u16 b, u16 c);
 
 extern u8 data_ov000_020cacc8[2];
-extern s32 data_ov000_020cad94[2];
-extern s32 data_ov000_020cadb4[2];
 extern u16 *data_ov000_020cafe0[];

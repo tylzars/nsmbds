@@ -1,8 +1,7 @@
 #pragma once
 
+#include "ov000/unk_types.h"
 #include "ov015/code_0212f900.h"
-extern s32 data_ov000_020cad6c[];
-extern s32 data_ov000_020cadec[];
 
 extern Unk0213473cFn data_ov015_021345a8;
 extern Unk0213473cFn data_ov015_02134610;

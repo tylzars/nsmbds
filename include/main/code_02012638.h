@@ -74,7 +74,9 @@ struct Unk02088e24 {
 
 struct Unk02088bdcA : Unk02088bdc {
     /* 248 */ Unk02088e24 mUnk_248;
-    /* 33c */ u8 pad_33c[0x10];
+    /* 33c */ u8 pad_33c[8];
+    /* 344 */ u32 mUnk_344;
+    /* 348 */ u32 mUnk_348;
     /* 34c */ u32 mUnk_34c;
 };
 
