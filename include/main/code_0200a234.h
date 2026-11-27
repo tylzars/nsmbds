@@ -115,6 +115,11 @@ public:
 class UnkStruct_02039208 {
 public:
     UnkStruct_02039208();
+    UnkStruct_02039208(s32 a, s32 b, s32 c) {
+        mUnk_04 = a;
+        mUnk_08 = b;
+        mUnk_0c = c;
+    }
     virtual ~UnkStruct_02039208() {
     }
 

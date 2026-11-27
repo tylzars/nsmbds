@@ -505,3 +505,8 @@ void UnkStruct_02132200::func_ov012_02130dc8() {
     }
     (this->*(*mUnk_4a0))();
 }
+
+Unk021320d0Fn data_ov012_02132508 = (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_0213029c;
+Unk021320d0Fn data_ov012_02132510 = (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_021301e0;
+Unk021320d0Fn data_ov012_02132500 = (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_02130104;
+Unk021320d0Fn data_ov012_02132518 = (Unk021320d0Fn) &UnkStruct_021320d0::func_ov012_021300bc;

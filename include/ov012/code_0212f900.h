@@ -12,24 +12,14 @@
 #include "ov000/code_020abcfc.h"
 #include "code_0204c568.h"
 #include "code_01ffef50.h"
+#include "main/code_020a0edc.h"
+#include "main/code_02006b64.h"
 
 class UnkStruct_021320d0;
 class UnkStruct_02132200;
 
 typedef void (UnkStruct_021320d0::*Unk021320d0Fn)();
 typedef void (UnkStruct_02132200::*Unk02132200Fn)();
-
-class UnkStruct_020391f8 {
-public:
-    UnkStruct_020391f8() {
-    }
-    virtual ~UnkStruct_020391f8() {
-    }
-
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-};
 
 class UnkStruct_020cee34 {
 public:
@@ -193,7 +183,6 @@ extern s32 data_ov000_020cad40;
 void func_02012314(u32 a, UnkStruct_02039208 *b);
 void func_020068f0(u32 a);
 void func_ov010_02104474(Unk02020608 *a, UnkStruct_02039208 *b);
-void func_ov012_02131e44(void);
 
 void func_ov012_021307c0(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 void func_ov012_0213082c(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
@@ -201,3 +190,5 @@ void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL func_ov012_02130864(void);
 UnkStruct_021320d0 *func_ov012_021308cc(void);
+
+#include "ov012/code_02130e10.h"
