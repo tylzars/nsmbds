@@ -36,3 +36,10 @@
 | libs/itcm/src/code_01ffa6f0.c | 2/5 | 1/5 | 1.2/base (func_01ffa6f0 only on base) |
 | libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (func_01ff8420 matches only on base) |
 | libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (func_01ff85fc, OS_WakeupThread only on base) |
+
+## C++ in autoload_2
+
+- 1.2/sp3 emits `ldr r1, [r4]; mov r0, r4` for a C call through a vtable,
+  and `mov r0, r4; ldr r1, [r0]` for a C++ virtual call.
+- The ROM has the C++ order, and these files define operator new/delete.
+- Files proven C++ use the .cpp extension, in src/autoload_2/.
