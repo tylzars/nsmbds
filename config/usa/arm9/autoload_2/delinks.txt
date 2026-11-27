@@ -129,6 +129,11 @@ libs/NitroSystem/snd/src/code_02060d10.c:
     .text       start:0x02060d10 end:0x02060d30
 
 // provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0206b208.c:
+    complete
+    .text       start:0x0206b208 end:0x0206b410
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/code_0206e048.c:
     complete
     .text       start:0x0206e048 end:0x0206e074
@@ -222,6 +227,11 @@ libs/NitroSDK/wm/src/code_020721ac.c:
 libs/NitroSystem/snd/src/code_0205e9f8.c:
     complete
     .text       start:0x0205e9f8 end:0x0205ea1c
+
+// provisional: file name and boundaries
+libs/NitroSDK/dgt/src/code_0206b768.c:
+    complete
+    .text       start:0x0206b768 end:0x0206b7b8
 
 // provisional: file name and boundaries
 libs/NitroSDK/card/src/code_0206ef70.c:
