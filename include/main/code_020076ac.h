@@ -34,10 +34,13 @@ public:
     BOOL func_02007cf8(s32 param_1, s32 idx);
     BOOL func_02007df0(s32 param_1);
     BOOL func_02007e34(s32 param_1, s32 idx);
+    void func_02007f70();
+    void func_020083cc(u8 a, s32 b, s32 c);
+    UnkStruct_020076ac *func_02008558();
 
     /* 0x000 */ u8 pad_000[0x5a4];
     /* 0x5a4 */ s32 mUnk_5a4;
-    /* 0x5a8 */ u8 pad_5a8[4];
+    /* 0x5a8 */ s32 mUnk_5a8;
     /* 0x5ac */ s32 mUnk_5ac[2];
     /* 0x5b4 */ s32 mUnk_5b4[2];
     /* 0x5bc */ u8 mUnk_5bc[2];
@@ -46,4 +49,5 @@ public:
     /* 0x5c2 */ u8 mUnk_5c2;
     /* 0x5c3 */ u8 mUnk_5c3;
     /* 0x5c4 */ u8 mUnk_5c4;
+    /* 0x5c5 */ u8 mUnk_5c5;
 };

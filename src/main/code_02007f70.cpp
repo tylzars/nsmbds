@@ -1,0 +1,415 @@
+#include "main/code_02007f70.h"
+#include "registers.h"
+
+void *func_020089a0(FSFile *a, s32 b) {
+    void *e;
+    s32 c;
+    void *d;
+    s32 g;
+
+    c = a->mProp.p.mUnk_08 - a->mProp.p.mUnk_04;
+    d = func_02044a8c(c, -4);
+    func_02007684(d, c);
+    g = func_020085ac(a, d, c);
+    if (g != c) {
+        return 0;
+    }
+    if (func_02008e00(d) != 0) {
+        c = func_02009478((u8 *) d + 4);
+        e = func_02044a6c(c);
+        func_02067258((u8 *) d + 4, e);
+    } else {
+        e = func_02044a6c(c);
+        MI_CpuCopy8(d, e, c);
+    }
+    func_02044a50(d);
+    FS_CloseFile(a);
+    func_02008ff4();
+    if (b != 0) {
+        func_0200765c(e, c);
+    }
+    return e;
+}
+
+void func_02008990(u8 a) {
+    data_02085cfc = a;
+}
+
+void func_02008980(void) {
+    func_02008990(1);
+}
+
+void func_02008970(void) {
+    func_02008990(0);
+}
+
+void *func_02008944(FSFile *a, s32 b) {
+    return data_0203a390[data_02085cfc](a, b);
+}
+
+s32 func_02008934(u32 a, s32 b) {
+    return func_020088fc(a, b, -1);
+}
+
+s32 func_020088fc(u32 a, s32 b, s32 c) {
+    FSFile file;
+
+    func_02008e54(&file, func_02009394(a));
+    return func_02008d80(&file, b, c);
+}
+
+void *func_02008828(u32 a, s32 b) {
+    FSFile file;
+    FSFile file2;
+    void *c;
+    u32 e;
+    void *d;
+    u8 *f;
+
+    c = func_02008f50(a);
+    if (c != 0) {
+        if (func_02008e00(c) != 0) {
+            f = (u8 *) c + 4;
+            e = func_02009478(f);
+            d = func_02044a6c(e);
+            func_02067258(f, d);
+        } else {
+            func_02008e54(&file, a);
+            e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+            FS_CloseFile(&file);
+            d = func_02044a8c(e, 32);
+            MI_CpuCopy8(c, d, e);
+        }
+        func_02008ff4();
+        if (b != 0) {
+            func_0200765c(d, e);
+        }
+        return d;
+    }
+    func_02008e54(&file2, a);
+    return func_02008944(&file2, b);
+}
+
+void *func_02008810(u32 a, s32 b) {
+    return func_02008828(func_02009394(a), b);
+}
+
+void *func_02008800(u32 a) {
+    return func_02008810(a, 0);
+}
+
+void *func_020087f0(u32 a) {
+    return func_02008810(a, 1);
+}
+
+void *func_020087e0(u32 a) {
+    return func_02008828(a, 1);
+}
+
+void func_020087c0(void *a) {
+    if (a != 0) {
+        func_02044a50(a);
+    }
+}
+
+u32 func_02008784(u32 a, void *b) {
+    void *c;
+    u32 d;
+
+    c = func_02008800(a);
+    if (c == 0) {
+        return 0;
+    }
+    d = func_02009478(c);
+    func_02067258(c, b);
+    func_020087c0(c);
+    return d;
+}
+
+void *func_0200869c(u32 a) {
+    FSFile file;
+    u32 b;
+    void *c;
+    void *d;
+    u32 e;
+    s32 g;
+
+    b = func_02009394(a);
+    c = func_02008f50(b);
+    if (c != 0) {
+        e = func_02009478(c);
+        d = func_02044a6c(e);
+        func_02067258(c, d);
+        func_02008ff4();
+        func_0200765c(d, e);
+    } else {
+        func_02008e54(&file, b);
+        e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+        c = func_02044a8c(e, -4);
+        func_02007684(c, e);
+        g = func_020085ac(&file, c, e);
+        if (g != e) {
+            return 0;
+        }
+        e = func_02009478(c);
+        d = func_02044a6c(e);
+        func_02067258(c, d);
+        func_02044a50(c);
+        FS_CloseFile(&file);
+        func_02008ff4();
+        func_0200765c(d, e);
+    }
+    return d;
+}
+
+void func_02008670(const char *a) {
+    if (func_0200e660(0) == 0) {
+        return;
+    }
+    data_02085cf8 = (u32) a;
+    func_020651b8();
+}
+
+u32 func_02008648(FSFileID *a, const u8 *b) {
+    u32 c;
+
+    c = FS_ConvertPathToFileID(a, b);
+    if (c == 0) {
+        func_02008670(data_0203a2b4);
+        func_020045ec();
+    }
+    return c;
+}
+
+u32 func_0200860c(FSFile *a, FSFileID b) {
+    u32 c;
+
+    c = FS_OpenFileFast(a, b);
+    if (c == 0) {
+        func_02008670(data_0203a2a0);
+        func_020045ec();
+    }
+    return c;
+}
+
+u32 func_020085e4(FSFile *a, const u8 *b) {
+    u32 c;
+
+    c = FS_OpenFile(a, b);
+    if (c == 0) {
+        func_02008670(data_0203a280);
+        func_020045ec();
+    }
+    return c;
+}
+
+s32 func_020085ac(FSFile *a, void *b, s32 c) {
+    s32 d;
+
+    d = func_0206a2f0(a, b, c);
+    if (d != c) {
+        func_02008670(data_0203a290);
+        func_020045ec();
+    }
+    return d;
+}
+
+u32 func_020085a0(FSOverlayInfo *a, u32 b, u32 c) {
+    return FS_LoadOverlayInfo(a, b, c);
+}
+
+u32 func_02008594(u32 a, u32 b) {
+    return FS_LoadOverlay(a, b);
+}
+
+u32 func_02008588(u32 a, u32 b) {
+    return FS_UnloadOverlay(a, b);
+}
+
+UnkStruct_020076ac *UnkStruct_020076ac::func_02008558() {
+    s32 i;
+
+    func_02014170(this);
+    for (i = 0; i < 2; i++) {
+        mUnk_5bc[i] = 3;
+    }
+    return this;
+}
+
+void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
+    s32 i;
+    s32 d;
+    u8 *p;
+
+    d = data_02085a7c;
+    if (b != 0) {
+        mUnk_5a4 = 16;
+    } else {
+        mUnk_5a4 = -16;
+    }
+    for (i = 0; i < 2; i++) {
+        mUnk_5be[i] = 5;
+        mUnk_5b4[i] = 0;
+    }
+    mUnk_5c2 = a;
+    mUnk_5c3 = 4;
+    data_02085c28 = 0;
+    mUnk_5c5 = 0;
+    mUnk_5a8 = 1;
+    p = &mUnk_5bc[d];
+    if ((u8) (*p & 1) != 0) {
+        switch (mUnk_5c2) {
+        case 1:
+            func_02007970(1, d);
+            if (c != 0) {
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
+            }
+            break;
+        case 2:
+            if (func_02013bd0(this) != 0) {
+                data_02085a28 = 3;
+                G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 15, 15);
+                break;
+            }
+            mUnk_5c2 = 0;
+        default:
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
+            reg_GX_DISPCNT &= ~0xe000;
+            break;
+        }
+    }
+    if ((u8) (*p & 2) != 0) {
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mUnk_5a4);
+        reg_GXS_DB_DISPCNT &= ~0xe000;
+    }
+}
+
+// non-matching: the constants 2, 63, 0x1000 and 0x40 are stored to [sp, #20], [sp, #40], [sp, #36], [sp, #32], [sp, #24]
+// and [sp, #28] after `mov r0, #0` and `str r0, [sp, #8]`,
+// not to [sp, #12], [sp, #36], [sp, #32], [sp, #28], [sp, #20], [sp, #40] and [sp, #24] after `mov r1, #0`; size 0x464 vs 0x45c
+void UnkStruct_020076ac::func_02007f70() {
+    s32 i;
+    s32 c;
+    s32 d;
+    u8 *p;
+    s32 e[3];
+    s32 f;
+    u8 *q;
+
+    c = data_02085a7c;
+    d = 0;
+    for (i = 0; i < 2; i++) {
+        p = (u8 *) this + i;
+        if (p[0x5be] == 0) {
+            continue;
+        }
+        if (i == c) {
+            d = 1;
+        }
+        if (mUnk_5c5 != 0) {
+            continue;
+        }
+        if (p[0x5be] & 2) {
+            mUnk_5ac[i] += mUnk_5b4[i];
+            if (mUnk_5ac[i] > 0) {
+                continue;
+            }
+            mUnk_5ac[i] = 0;
+            p[0x5be] = 0;
+            data_02085a28 &= ~(1 << i);
+            if (i != c) {
+                continue;
+            }
+            d = 0;
+            if ((u8) (mUnk_5bc[i] & 1) == 0) {
+                continue;
+            }
+            if (mUnk_5c2 == 1) {
+                reg_GX_DISPCNT &= ~0xe000;
+                reg_OS_IME;
+                reg_OS_IME = 0;
+                OS_DisableIrqMask(2);
+                func_02060e68(0);
+                reg_OS_IME;
+                reg_OS_IME = 1;
+            }
+            G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
+        } else if (p[0x5be] & 0x10) {
+            mUnk_5ac[i] += mUnk_5b4[i];
+            if (mUnk_5ac[i] < 0x1000) {
+                continue;
+            }
+            mUnk_5ac[i] = 0x1000;
+            p[0x5be] = 0x40;
+            data_02085a28 &= ~(1 << i);
+            if (i != c) {
+                continue;
+            }
+            d = 0;
+            if ((u8) (mUnk_5bc[i] & 1) != 0) {
+                reg_GX_DISPCNT &= ~0x1f00;
+                if (mUnk_5c2 == 1) {
+                    reg_G2_WIN0H = 0;
+                    reg_G2_WIN0V = 0;
+                    reg_G2_WIN1H = 0;
+                    reg_G2_WIN1V = 0;
+                    reg_OS_IME;
+                    reg_OS_IME = 0;
+                    OS_DisableIrqMask(2);
+                    func_02060e68(0);
+                    reg_OS_IME;
+                    reg_OS_IME = 1;
+                } else {
+                    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mUnk_5a4);
+                }
+            }
+            if ((u8) (mUnk_5bc[i] & 2) != 0) {
+                G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mUnk_5a4);
+            }
+        }
+    }
+    if (d != 0) {
+        p = &mUnk_5bc[c];
+        if ((u8) (*p & 1) != 0) {
+            switch (mUnk_5c2) {
+            case 1:
+                func_020076ac(c);
+                break;
+            case 2:
+                if (mUnk_5c3 != 0) {
+                    mUnk_5c3--;
+                    if (mUnk_5c3 == 0) {
+                        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
+                        G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
+                    }
+                }
+                q = &mUnk_5c0[c];
+                f = 31;
+                if (*q >= 8) {
+                    e[0] = 0x1000;
+                    e[1] = 0x1000;
+                    e[2] = mUnk_5ac[c];
+                } else {
+                    s32 t = (0x1000 - mUnk_5ac[c]) * 384;
+                    if (t < 0x1000) {
+                        t = 0x1000;
+                    }
+                    e[0] = t;
+                    e[1] = t;
+                    e[2] = t;
+                    if (*q != 0 && mUnk_5ac[c] < 0x400) {
+                        f = mUnk_5ac[c] >> 5;
+                    }
+                }
+                func_02013ba8(this, *q, e, 0, f, mUnk_5a8);
+                break;
+            default:
+                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
+                break;
+            }
+        }
+        if ((u8) (*p & 2) != 0) {
+            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
+        }
+    }
+}
