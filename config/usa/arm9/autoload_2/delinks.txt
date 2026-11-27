@@ -577,3 +577,7 @@ libs/NitroSDK/fs/src/code_020695c8.c:
 libs/NitroSDK/snd/src/code_02067df4.c:
     complete
     .text       start:0x02067df4 end:0x02067e84
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0204e924.c:
+    .text       start:0x0204e924 end:0x0204f4e0
