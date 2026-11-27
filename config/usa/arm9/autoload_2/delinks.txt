@@ -164,6 +164,11 @@ libs/NitroSDK/wm/src/code_02071efc.c:
     .text       start:0x02071efc end:0x02071f88
 
 // provisional: file name and boundaries
+libs/msl/src/code_0207d184.c:
+    complete
+    .text       start:0x0207d184 end:0x0207d1b8
+
+// provisional: file name and boundaries
 libs/spl/src/code_02055710.c:
     complete
     .text       start:0x02055710 end:0x0205582c
