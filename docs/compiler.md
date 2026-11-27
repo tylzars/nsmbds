@@ -15,3 +15,19 @@
   (libs/NitroSDK/mi/src/code_020674bc.c) among them.
 - Emission order: the three functions of src/ov000/code_020a6c28.cpp come out in address order only when they are
   defined last address first.
+
+## Library builds
+
+- 1.2/b56, base, sp2 and sp2p3 emit the same code; so do 1.2/sp3 and sp4. 2.0 matches less.
+- With `-interworking`, 1.2/base ends a function that saves lr with `ldmfd {..., lr}; bx lr`.
+  Without it, it emits `ldmfd {..., pc}`, but leaf functions return with `mov pc, lr`.
+- With `-interworking`, 1.2/sp3 emits `ldmfd {..., pc}` and leaf `bx lr`, as the ROM does.
+- libs/autoload_2/ builds with 1.2/sp3. Ported libraries keep 1.2/base.
+- ITCM is mixed. Each file uses the build it matches:
+
+| File | base | sp3 | Build |
+|---|---|---|---|
+| libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
+| libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
+| libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (func_01ff8420 matches only on base) |
+| libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (func_01ff85fc, OS_WakeupThread only on base) |

@@ -74,6 +74,11 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",  # verified: MI_Init matches with base and not with sp3
+    # verified 11-27 (docs/compiler.md, "Library files on 1.2/sp3"): every autoload_2 file has functions that match
+    # only on 1.2/sp3 (= sp4) and none only on base; ITCM files are set one by one
+    "libs/autoload_2/": "1.2/sp3",
+    "libs/itcm/src/code_01ff8be0.c": "1.2/sp3",
+    "libs/itcm/src/code_01ff9010.c": "1.2/sp3",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
