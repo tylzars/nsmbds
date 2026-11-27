@@ -125,3 +125,11 @@ alias _ZN18UnkStruct_0201325cD2Ev func_020137b8 0
 alias _ZN18UnkStruct_0201413cC2Ev func_0201413c 0
 alias _ZN18UnkStruct_0201c0f4D2Ev func_0201c0f4 0
 alias _ZdlPv func_0204c0b8 0
+
+alias _ZN18UnkStruct_02010b34C1Ev func_02010cc8 0
+alias _ZN18UnkStruct_02010b34D1Ev func_02010c74 0
+alias _ZN18UnkStruct_0201325cC2Ev func_02013b2c 0
+alias _ZN18UnkStruct_0201325cD2Ev func_020137b8 0
+alias _ZN18UnkStruct_0201413cC2Ev func_0201413c 0
+alias _ZN18UnkStruct_0201c0f4D2Ev func_0201c0f4 0
+alias _ZdlPv func_0204c0b8 0

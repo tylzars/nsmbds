@@ -70,7 +70,7 @@ void func_020083cc(void *a, s32 b, s32 c, s32 d);
 void func_02010a84(void);
 void func_02010a3c(void);
 void func_02008980(void);
-void func_02061958(s32 a);
+void func_02061958(u32 a);
 void func_020613c8(u32 a);
 void func_0206134c(s32 a);
 void func_02060d78(u32 a, u32 b, u32 c);

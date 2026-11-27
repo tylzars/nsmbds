@@ -175,7 +175,7 @@ void func_02006f6c(void) {
     func_0200738c();
     func_0200da60();
     if (data_0203bd34 == 3) {
-        func_020ae7c0(data_020cad40);
+        func_ov000_020ae7c0(data_ov000_020cad40);
     }
 }
 
@@ -193,7 +193,7 @@ void func_02006f14(void) {
 
 void func_02006ee8(void) {
     if (data_02085b10 != 0) {
-        func_020cc5f8();
+        func_ov009_020cc5f8();
     }
 }
 
