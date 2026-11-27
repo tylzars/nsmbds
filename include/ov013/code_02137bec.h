@@ -66,12 +66,12 @@ void func_ov013_02139044(UnkStruct_021388a8 *a);
 void func_ov013_02139058(UnkStruct_021388a8 *a);
 void func_ov013_02139088(UnkStruct_021388a8 *a);
 
-void func_ov013_02139df8(UnkStruct_021388a8 *a, s32 b);
+BOOL func_ov013_02139df8(UnkStruct_021388a8 *a, s32 b);
 s32 func_ov013_02139c88(UnkStruct_021388a8 *a);
 s16 func_ov013_02139248(UnkStruct_021388a8 *a, UnkStruct_020391e8 *b);
 BOOL func_ov013_02139ea4(UnkStruct_021388a8 *a, Unk021388a8Fn b, s32 c);
-void func_ov013_0213a008();
-void func_ov013_0213a05c();
+BOOL func_ov013_0213a008();
+BOOL func_ov013_0213a05c();
 
 extern s32 data_ov013_0213b3fc[];
 extern s32 data_ov013_0213b404[];
