@@ -461,8 +461,8 @@ u32 UnkStruct_0209a0f4::func_ov000_0209a0f4(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-void func_ov000_0209a0e8(void) {
-    func_0200e6f4();
+u32 func_ov000_0209a0e8(void) {
+    return func_0200e6f4();
 }
 
 BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g) {

@@ -296,7 +296,7 @@ void func_ov000_02099b6c(Unk02099b6c *a, Unk02099b6c *b);
 void func_ov000_02099fb4(Unk02099b6c *a, Unk02099b6c *b);
 BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 func_0200e6f4(void);
-void func_ov000_0209a0e8(void);
+u32 func_ov000_0209a0e8(void);
 void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c);
 void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c);
 void func_ov000_0209aad0(u32 a, u32 b, s32 c);

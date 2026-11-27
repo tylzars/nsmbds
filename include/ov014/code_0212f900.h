@@ -10,12 +10,15 @@
 #include "main/code_02021108.h"
 #include "main/code_020119e8.h"
 #include "code_020625d8.h"
+#include "ov000/code_02099b6c.h"
 
 class UnkStruct_021330fc;
-typedef void (UnkStruct_021330fc::*Unk021330fcFn)();
+typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);
 
 class UnkStruct_021330fc : public UnkStruct_020cee34 {
 public:
+    UnkStruct_021330fc() {
+    }
     virtual ~UnkStruct_021330fc();
     virtual BOOL func_ov014_0212fd00();
     virtual BOOL func_ov014_0212faa8();
@@ -35,7 +38,7 @@ public:
     void func_ov014_021320f0();
     void func_ov014_02132264();
     void func_ov014_02132d00(s32 a);
-    void func_ov014_02132d68(Unk021330fcFn a, s32 b);
+    BOOL func_ov014_02132d68(Unk021330fcFn a, s32 b);
     void func_ov014_02131a18();
     BOOL func_ov014_02131650();
     virtual void func_ov014_02131c54();
@@ -64,6 +67,9 @@ public:
     void func_ov014_02132afc();
     void func_ov014_02132b80();
     void func_ov014_02132c04();
+    void func_ov014_021329ec(UnkStruct_0209a0f4 *a, s32 b);
+    void func_ov014_02132c80();
+    BOOL func_ov014_02132e4c();
 
     /* 49c */ s8 mUnk_49c;
     /* 49d */ u8 pad_49d[7];
@@ -168,6 +174,11 @@ extern Unk021330fcFn data_ov014_02133068;
 extern Unk021330fcFn data_ov014_021330b8;
 extern Unk021330fcFn data_ov014_021330c8;
 extern Unk021330fcFn data_ov014_021330d0;
+extern Unk021330fcFn data_ov014_02133020;
+extern Unk021330fcFn data_ov014_021330a8;
+extern Unk021330fcFn data_ov014_02133098;
+extern Unk021330fcFn data_ov014_021330b0;
+extern Unk021330fcFn data_ov014_021330c0;
 extern s16 data_ov014_02132f28[];
 extern s16 data_ov014_02132f2c[];
 extern s32 data_ov014_02132f30[];
@@ -183,6 +194,8 @@ extern Unk020a47a0 data_ov014_02132fb8;
 extern Unk020abcfcB data_ov014_02132f84;
 extern Unk020abcfcB data_ov014_02132f74;
 
+void func_ov040_021462c8(void);
+UnkStruct_021330fc *func_ov014_02132e94(void);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020fa838(s32 a);
 
@@ -194,7 +207,6 @@ BOOL func_ov011_0212beb8(UnkStruct_0209a0f4 *a, s32 b, s32 c, s32 d, u8 e, s8 f)
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;
 extern s16 data_ov000_020c4ec8[];
-u32 func_ov000_0209a0e8(void);
 void func_0202000c(s32 a);
 void func_ov010_020f98f4(void);
 void func_ov010_0211f2ec(Unk02020608 *a);
