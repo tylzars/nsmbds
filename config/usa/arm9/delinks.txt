@@ -186,3 +186,7 @@ src/main/code_0201fb30.cpp:
 // provisional: file name and boundaries
 src/main/code_020204d0.cpp:
     .text       start:0x020204d0 end:0x02021108
+
+// provisional: file name and boundaries
+src/main/code_02021108.cpp:
+    .text       start:0x02021108 end:0x02021d78
