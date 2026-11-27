@@ -18,6 +18,9 @@ public:
     virtual ~UnkStruct_020b063c();
     UnkStruct_020b063c *func_ov000_020acd84();
     UnkStruct_020b063c *func_ov000_020acdc4();
+    void func_ov000_020b0678(s32 a);
+    void func_ov000_020b10b4(struct Unk020b063cB *a, u8 b);
+    void func_ov000_020b1194(struct Unk020b063cB *a, u8 b);
 
     /* 5c */ u8 pad_5c[0xbbc - 0x5c];
 };
