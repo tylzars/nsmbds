@@ -555,7 +555,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213093c() {
             v.mUnk_04 = mUnk_5c.mUnk_04;
             v.mUnk_08 = mUnk_5c.mUnk_08;
             v.mUnk_0c = mUnk_5c.mUnk_0c;
-            BOOL r = func_ov017_02133208(&v);
+            UnkStruct_02133d1c *r = func_ov017_02133208(&v);
             if (r != 0) {
                 func_ov017_02133200(r, this);
                 func_02012398(0x5d, (Unk02012038 *) &mUnk_5c);

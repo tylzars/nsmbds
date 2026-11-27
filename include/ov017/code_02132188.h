@@ -1,0 +1,24 @@
+#pragma once
+
+#include "types.h"
+#include "ov017/code_0212f900.h"
+#include "ov017/code_02130de0.h"
+#include "ov015/code_02134200.h"
+#include "ov000/code_02099b6c.h"
+#include "main/code_0202509c.h"
+#include "main/code_02022a50.h"
+#include "main/code_02009560.h"
+#include "code_020625d8.h"
+#include "registers.h"
+
+extern s32 data_ov017_021338a4[];
+extern s32 data_ov017_021338e4[];
+extern s32 data_ov017_021338f4[];
+extern s32 data_ov017_02133904[];
+extern Unk0212f900Fn data_ov017_02133e58;
+extern Unk0212f900Fn data_ov017_02133e80;
+extern Unk0212f900Fn data_ov017_02133e88;
+
+void func_ov042_021516f0(void);
+UnkStruct_ov017_0212f900 *func_ov017_02133000(void);
+BOOL func_ov017_02132fc4(void);

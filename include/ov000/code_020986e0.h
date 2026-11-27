@@ -80,7 +80,7 @@ public:
     virtual void func_v22();
     virtual void func_v23();
     virtual void func_v24();
-    virtual void func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
+    virtual BOOL func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
     virtual void func_v26();
     virtual void func_v27();
     virtual void func_v28();
