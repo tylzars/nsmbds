@@ -58,3 +58,7 @@ src/main/code_0200aed8.cpp:
 // provisional: file name and boundaries
 src/main/code_0200bed4.cpp:
     .text       start:0x0200bed4 end:0x0200c7d4
+
+// provisional: file name and boundaries
+src/main/code_0200ce10.cpp:
+    .text       start:0x0200ce10 end:0x0200da60
