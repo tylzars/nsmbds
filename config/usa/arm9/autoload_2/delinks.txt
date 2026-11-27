@@ -294,6 +294,16 @@ libs/NitroSDK/fs/src/code_0206b1a8.c:
     .text       start:0x0206b1a8 end:0x0206b208
 
 // provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_0206d704.c:
+    complete
+    .text       start:0x0206d704 end:0x0206d788
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/code_0206de50.c:
+    complete
+    .text       start:0x0206de50 end:0x0206dea4
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/code_0206dfbc.c:
     complete
     .text       start:0x0206dfbc end:0x0206dfdc
