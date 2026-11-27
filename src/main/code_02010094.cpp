@@ -318,8 +318,9 @@ BOOL func_020109c8(void) {
 
 void func_02010a14(u8 a) {
     data_02088858 = (Unk02010aa8 *) func_02010af0();
-    func_02010aa8()->mUnk_1d = a;
-    func_02001198();
+    Unk02010aa8 *b = func_02010aa8();
+    b->mUnk_1d = a;
+    func_02001198(b);
 }
 
 void func_02010a3c(void) {

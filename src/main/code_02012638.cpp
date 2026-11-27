@@ -305,8 +305,8 @@ void func_020128d8(Unk02088e24 *a) {
     a->mUnk_00 = 0x30303039;
 }
 
-void func_020128c4(void *a) {
-    func_0204c114(a, 244, 0);
+s32 func_020128c4(void *a) {
+    return func_0204c114(a, 244, 0);
 }
 
 u32 func_0201289c(Unk02088e24 *a) {
