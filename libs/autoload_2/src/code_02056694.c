@@ -1,0 +1,32 @@
+#include "code_02056694.h"
+
+extern void func_02066e98(s32 a, void *b, u32 c);
+
+u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
+    NNSiFndFrmHeapHead *d;
+    u8 *e;
+    u8 *f;
+    u32 g;
+
+    d = FRAME_HEAP_HEAD(a);
+    if (c == 0) {
+        c = 1;
+    }
+    c = (c + 3) & ~3;
+    f = d->mHeadAllocator;
+    e = (u8 *) (c + (u32) b);
+    g = f - (u8 *) b;
+    if (c == g) {
+        return c;
+    }
+    if (c > g) {
+        if (e - d->mTailAllocator > 0) {
+            return 0;
+        }
+        if ((u16) (a->mAttribute & 0xff) & 1) {
+            func_02066e98(0, f, c - g);
+        }
+    }
+    d->mHeadAllocator = e;
+    return c;
+}

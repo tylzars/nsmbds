@@ -1,0 +1,96 @@
+#pragma once
+
+#include "types.h"
+#include "code_02056c38.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk02056c7cA {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+} Unk02056c7cA;
+
+typedef struct Unk02057030A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+} Unk02057030A;
+
+typedef struct Unk02057210A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+} Unk02057210A;
+
+typedef struct Unk02057268C {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ struct Unk02057268C *mUnk_04;
+} Unk02057268C;
+
+typedef struct Unk02057268D {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 08 */ struct Unk02057268D *mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+} Unk02057268D;
+
+typedef struct Unk02057268B {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ s8 mUnk_06;
+    /* 07 */ u8 mUnk_07;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ Unk02057268C *mUnk_0c;
+    /* 10 */ Unk02057268D *mUnk_10;
+} Unk02057268B;
+
+typedef struct Unk02057268 {
+    /* 00 */ Unk02057268B *mUnk_00;
+    /* 04 */ u16 (*mUnk_04)(u16 **);
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+} Unk02057268;
+
+typedef struct Unk02057430A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+} Unk02057430A;
+
+s32 func_02056c7c(void);
+s32 func_02056c84(void);
+s32 func_02056c8c(void);
+s32 func_02056c94(void);
+void func_02056c9c(u32 *a);
+void func_02056ce8(u32 *a);
+s32 func_02056d34(void);
+u32 func_02056d3c(u32 a, u32 b);
+void func_02056ec4(void);
+void func_02056f40(u32 a, u32 b);
+void func_02056fe0(u32 a, u32 b, u32 c, u32 d, u32 e);
+void func_02057030(void);
+void func_0205704c(u32 *a);
+void func_02057068(u32 *a);
+s32 func_02057084(void);
+u32 func_0205708c(u32 a, u32 b, u32 c);
+void func_020571c4(u32 a, u32 b);
+void *func_02057210(NNSiFndArchiveHeader *a, u32 b);
+void *func_02057268(Unk02057268 *a, u32 b);
+u16 func_020572c4(Unk02057268 *a, u32 b);
+void func_0205731c(Unk02057268 *a, void *b);
+u16 func_0205735c(Unk02057268D *a, u32 b);
+void func_02057430(NNSiFndArchiveHeader *a);
+u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b);
+
+#ifdef __cplusplus
+}
+#endif
