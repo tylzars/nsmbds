@@ -1,0 +1,94 @@
+#include "code_0205582c.h"
+
+extern s32 data_0208fe88;
+
+u16 func_02055ad4(Unk02055a0c *a) {
+    return a->mUnk_06;
+}
+
+s32 func_02055a0c(Unk02055a0c *a, s32 b, s32 c) {
+    s32 i;
+    Unk02055a0cEntry *d;
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
+
+    d = a->mUnk_08;
+    for (i = 0; i < func_02055ad4(a); i++, d++) {
+        e = func_02055930(d->mUnk_00, d->mUnk_04);
+        f = func_020558e8(d->mUnk_02, d->mUnk_05);
+        g = e + d->mUnk_04;
+        h = f + d->mUnk_05;
+        if (e <= b && b <= g && f <= c && c <= h) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+u16 func_020559f4(Unk02055978 *a, s32 b) {
+    return ((u16 *) ((u8 *) a + a->mUnk_08 + b * 6))[2];
+}
+
+void *func_020559cc(Unk02055978 *a, s32 b) {
+    return (u8 *) a + a->mUnk_0c + ((u16 *) ((u8 *) a + a->mUnk_08 + b * 6))[1] * 12;
+}
+
+void *func_020559c0(Unk02055978 *a) {
+    return (u8 *) a + a->mUnk_10;
+}
+
+u32 func_020559b8(Unk02055978 *a) {
+    return a->mUnk_14;
+}
+
+void *func_020559a4(Unk02055978 *a, s32 b) {
+    return (u8 *) a + a->mUnk_08 + b * 6;
+}
+
+u32 func_02055978(Unk02055978 *a) {
+    if (a->mUnk_04 < 0x101) {
+        return 0x10;
+    }
+    return (a->mUnk_18 << 20) | 0x10;
+}
+
+s32 func_02055930(Unk02055930 a, s32 b) {
+    switch (a.mUnk_0c) {
+    case 1:
+        return a.mUnk_00 - (b + 1) / 2;
+    case 2:
+        return a.mUnk_00 - b;
+    }
+    return a.mUnk_00;
+}
+
+s32 func_020558e8(Unk02055930 a, s32 b) {
+    switch (a.mUnk_0c) {
+    case 1:
+        return a.mUnk_00 - (b + 1) / 2;
+    case 2:
+        return a.mUnk_00 - b;
+    }
+    return a.mUnk_00;
+}
+
+void func_02055884(Vec3 *a) {
+    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
+    a->x = data_0208fe88 >> 8;
+    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
+    a->y = data_0208fe88 >> 8;
+    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
+    a->z = data_0208fe88 >> 8;
+    VEC_Normalize(a, a);
+}
+
+void func_0205582c(Vec3 *a) {
+    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
+    a->x = data_0208fe88 >> 8;
+    data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
+    a->y = data_0208fe88 >> 8;
+    a->z = 0;
+    VEC_Normalize(a, a);
+}

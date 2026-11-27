@@ -80,9 +80,25 @@ libs/autoload_2/src/code_020507b4.c:
     .text       start:0x020507b4 end:0x02051bf8
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02052a8c.c:
+    .text       start:0x02052a8c end:0x0205339c
+
+// provisional: file name and boundaries
 libs/spl/src/code_0205339c.c:
     complete
     .text       start:0x0205339c end:0x020533dc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020533dc.c:
+    .text       start:0x020533dc end:0x020539c4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02054a64.c:
+    .text       start:0x02054a64 end:0x02055710
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0205582c.c:
+    .text       start:0x0205582c end:0x02055adc
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02055adc.c:
@@ -90,9 +106,17 @@ libs/NitroSystem/fnd/src/code_02055adc.c:
     .text       start:0x02055adc end:0x02055b08
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02055b08.c:
+    .text       start:0x02055b08 end:0x02055ca0
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02055ca0.c:
     complete
     .text       start:0x02055ca0 end:0x02055ce4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02055ce4.c:
+    .text       start:0x02055ce4 end:0x02055e74
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02055e74.c:
@@ -100,9 +124,17 @@ libs/NitroSystem/fnd/src/code_02055e74.c:
     .text       start:0x02055e74 end:0x02055e84
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02055e84.c:
+    .text       start:0x02055e84 end:0x02055f08
+
+// provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_02055f08.c:
     complete
     .text       start:0x02055f08 end:0x02055f30
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02055f30.c:
+    .text       start:0x02055f30 end:0x02055f6c
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/code_020565e0.c:
