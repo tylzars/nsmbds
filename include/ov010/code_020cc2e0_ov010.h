@@ -5,7 +5,8 @@
 #include "main/code_0200a234.h"
 #include "main/code_0202509c.h"
 #include "main/code_02006b64.h"
-#include "main/code_0201b518.h"
+#include "code_01ffcedc.h"
+#include "main/code_0200c7d4.h"
 #include "code_01ffc918.h"
 #include "code_02066e98.h"
 #include "code_020459ac.h"
@@ -109,7 +110,16 @@ public:
     void func_ov010_020cd690();
     void func_ov010_020cd6c4();
     void func_ov010_020cd724(UnkStruct_02039208 *a, s32 b, s32 c);
+    void func_ov010_020cd7e0();
+    void func_ov010_020cd86c();
+    void func_ov010_020cd8e0();
+    void func_ov010_020cd95c();
+    void func_ov010_020cda10();
+    void func_ov010_020cda1c(s32 a, s32 b);
     void func_ov010_020cdaa0();
+    void func_ov010_020cdad0();
+    void func_ov010_020cdb04();
+    s32 func_ov010_020cdb64();
 
     /* 000 */ Unk020cccf8 mUnk_00[3];
     /* 024 */ u8 pad_024[0x6c];
@@ -147,6 +157,8 @@ extern Unk020ccb50Fn data_ov010_02123c28;
 extern Unk020cd5c8Fn data_ov010_02123c30;
 extern Unk020cd5c8Fn data_ov010_02123c38;
 extern Unk020cd5c8Fn data_ov010_02123c40;
+extern Unk020cd5c8Fn data_ov010_02123c48;
+extern Unk020cd5c8Fn data_ov010_02123c50;
 extern Unk020cd5c8Fn data_ov010_02123c58;
 
 Unk020cccf8 *func_ov010_020f4800(Unk020cccf8 *a, Unk020cccf8 *b, Unk020cccf8 *c, s32 d, s32 e);

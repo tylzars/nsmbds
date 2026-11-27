@@ -130,7 +130,8 @@ public:
     /* 9c */ u8 pad_9c[4];
     /* a0 */ s16 mUnk_a0;
     /* a2 */ s16 mUnk_a2;
-    /* a4 */ u8 pad_a4[0xae - 0xa4];
+    /* a4 */ u16 mUnk_a4;
+    /* a6 */ u8 pad_a6[0xae - 0xa6];
     /* ae */ u16 mUnk_ae;
     /* b0 */ u8 pad_b0[0xb4 - 0xb0];
     /* b4 */ s32 mUnk_b4;
