@@ -380,7 +380,10 @@ public:
     /* 77c */ u32 mUnk_77c;
     /* 780 */ u8 pad_780[0x79c - 0x780];
     /* 79c */ s16 mUnk_79c;
-    /* 79e */ u8 pad_79e[0x7ac - 0x79e];
+    /* 79e */ u8 pad_79e[2];
+    /* 7a0 */ u16 mUnk_7a0;
+    /* 7a2 */ u16 mUnk_7a2;
+    /* 7a4 */ u8 pad_7a4[0x7ac - 0x7a4];
     /* 7ac */ s8 mUnk_7ac;
     /* 7ad */ u8 pad_7ad[0x7b7 - 0x7ad];
     /* 7b7 */ s8 mUnk_7b7;
