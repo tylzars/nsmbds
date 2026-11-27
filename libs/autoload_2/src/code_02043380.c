@@ -1,4 +1,5 @@
 #include "code_02043380.h"
+#include "code_020459ac.h"
 
 void func_02043f10(Unk020391e8 *a, Unk020391e8 *b, s32 c, s32 d) {
     Unk020391e8 e;

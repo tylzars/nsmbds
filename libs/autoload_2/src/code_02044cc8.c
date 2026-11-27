@@ -36,7 +36,6 @@ extern Unk0208514c data_0208514c;
 extern Unk0208514c data_020850f4;
 extern Unk0208514c data_020851a4;
 extern u16 data_020850e8;
-extern u32 data_02039208;
 extern s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
 extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
@@ -553,7 +552,7 @@ s32 func_020458b0(Unk02039208 *self) {
         return 0;
     }
     func_02045908(&t, self);
-    t.mUnk_00 = &data_02039208;
+    t.mUnk_00 = data_02039208;
     return 1;
 }
 
@@ -571,7 +570,7 @@ void func_02045908(Unk02039208 *out, Unk02039208 *in) {
         u = &in->mUnk_04;
     }
     VEC_Normalize(u, v);
-    out->mUnk_00 = &data_02039208;
+    out->mUnk_00 = data_02039208;
     out->mUnk_04.x = in->mUnk_04.x;
     out->mUnk_04.y = in->mUnk_04.y;
     out->mUnk_04.z = in->mUnk_04.z;
@@ -586,7 +585,7 @@ void func_02045958(Unk02039208 *out, Unk02039208 *a, Vec3 *b, Vec3 *c) {
         v = &a->mUnk_04;
     }
     VEC_CrossProduct(b, c, v);
-    out->mUnk_00 = &data_02039208;
+    out->mUnk_00 = data_02039208;
     out->mUnk_04.x = a->mUnk_04.x;
     out->mUnk_04.y = a->mUnk_04.y;
     out->mUnk_04.z = a->mUnk_04.z;

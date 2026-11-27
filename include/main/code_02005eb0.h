@@ -5,6 +5,7 @@
 #include "main/code_020076ac.h"
 #include "code_02063894.h"
 #include "code_020643d4.h"
+#include "code_01ff8548.h"
 struct Unk02064dd8;
 
 typedef struct UnkStruct_02005eb0 {
@@ -31,12 +32,6 @@ typedef struct UnkStruct_020942b4_B {
     /* 0x94 */ u32 mUnk_94;
     /* 0x98 */ u32 mUnk_98;
 } UnkStruct_020942b4_B;
-
-typedef struct UnkStruct_020942b4 {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ UnkStruct_020942b4_B *mUnk_04;
-    /* 0x08 */ UnkStruct_020942b4_B *mUnk_08;
-} UnkStruct_020942b4;
 
 typedef struct UnkStruct_02088bdc {
     /* 0x000 */ u8 pad_000[0x20];
@@ -82,7 +77,6 @@ typedef struct UnkStruct_020131fc {
 
 extern UnkStruct_02088bdc data_02088bdc;
 extern UnkStruct_02085af0 data_02085af0;
-extern UnkStruct_020942b4 data_020942b4;
 extern UnkStruct_0208fb08 *data_0208fb08;
 extern UnkStruct_020076ac data_02088f48;
 extern u16 *data_020859ec;

@@ -1633,3 +1633,5 @@ alias func_ov000_0209ec28 _ZN18UnkStruct_020986e019func_ov000_0209ec28Eiiihh 0
 alias func_ov000_0209ece4 _Z19func_ov000_0209ece4ii 0
 alias func_ov000_0209ee64 _Z19func_ov000_0209ee64iijihat 0
 alias func_ov000_0209eefc _Z19func_ov000_0209eefciijjhat 0
+
+alias _Z13func_02045b90P18UnkStruct_02039208P4Vec3 func_02045b90 0

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020654f8.h"
+#include "code_02043380.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -37,11 +38,6 @@ typedef struct Unk02044cc8 {
     /* 14 */ void *mUnk_14;
     /* 18 */ OSMutex mUnk_18;
 } Unk02044cc8;
-
-typedef struct Unk02039208 {
-    /* 00 */ u32 *mUnk_00;
-    /* 04 */ Vec3 mUnk_04;
-} Unk02039208;
 
 u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_02044d08(Unk02044cc8 *self);

@@ -135,10 +135,10 @@ void func_02005b10(u32 p) {
 
 void func_02005ab0(void) {
     data_020859a4 = NULL;
-    data_020859b0.mTail = NULL;
-    data_020859b0.mHead = NULL;
-    data_020859a8.mTail = NULL;
-    data_020859a8.mHead = NULL;
+    data_020859b0.mUnk_4 = NULL;
+    data_020859b0.mUnk_0 = NULL;
+    data_020859a8.mUnk_4 = NULL;
+    data_020859a8.mUnk_0 = NULL;
     func_01ffa6f0(1, func_01ffd158);
     data_02085998 = 1;
 }
@@ -178,10 +178,10 @@ void func_020059a8(void) {
 
 void func_02005948(void) {
     data_020859a4 = NULL;
-    data_020859b0.mTail = NULL;
-    data_020859b0.mHead = NULL;
-    data_020859a8.mTail = NULL;
-    data_020859a8.mHead = NULL;
+    data_020859b0.mUnk_4 = NULL;
+    data_020859b0.mUnk_0 = NULL;
+    data_020859a8.mUnk_4 = NULL;
+    data_020859a8.mUnk_0 = NULL;
     func_01ffa6f0(1, func_020059a8);
     data_02085998 = 1;
 }
@@ -191,11 +191,11 @@ void func_02005938(s32 a) {
 }
 
 void func_02005924(void) {
-    OS_SleepThread(&data_020859b0);
+    OS_SleepThread((OSThreadQueue *) &data_020859b0);
 }
 
 void func_02005910(void) {
-    OS_SleepThread(&data_020859a8);
+    OS_SleepThread((OSThreadQueue *) &data_020859a8);
 }
 
 void func_020058c0(void) {

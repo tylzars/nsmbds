@@ -8,6 +8,7 @@
 #include "code_02063894.h"
 #include "main/code_0200bed4.h"
 #include "main/code_02013c00.h"
+#include "code_02043380.h"
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
@@ -41,12 +42,6 @@ extern s32 data_0208ae58;
 extern void *data_0203978c[];
 extern u8 data_0203974c[];
 extern u8 data_020391e8[];
-
-struct Unk020391e8 {
-    /* 0x0 */ u8 *mUnk_00;
-    /* 0x4 */ s32 mUnk_04;
-    /* 0x8 */ s32 mUnk_08;
-};
 
 extern "C" {
 u32 func_02046c88(void);

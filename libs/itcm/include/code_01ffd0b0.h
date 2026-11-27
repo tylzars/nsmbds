@@ -48,12 +48,6 @@ extern u8 data_0208fb48[];
 extern u8 *data_020dbbac;
 extern s32 data_020cad40;
 
-Unk01ffd290 *func_0204d078(void);
-void func_0204d08c(void *a);
-void func_0204d4e4(void *a, void *b);
-void func_020438b0(void *a, void *b);
-void func_020438e8(void *a, void *b);
-void func_02043920(void *a, void *b);
 void func_020ce048(void *a);
 void func_01fffc20(s32 a);
 

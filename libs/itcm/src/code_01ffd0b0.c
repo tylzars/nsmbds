@@ -1,5 +1,8 @@
 #include "code_01ffd0b0.h"
 #include "code_01ff825c.h"
+#include "code_02043380.h"
+#include "code_0204c568.h"
+#include "code_0204d23c.h"
 
 static const Unk01ffd524 data_01ffd198 = {0x20, 1};
 static const Unk01ffd524 data_01ffd1a0 = {0x24, 1};
@@ -121,22 +124,22 @@ s32 func_01ffd290(Unk01ffd290 *a) {
     if (a->mUnk_f != 0) {
         a->mUnk_f = 0;
         if (func_01ffd290_inline(a->mUnk_e)) {
-            func_02043920(data_0208fb18, &a->mUnk_28);
-            func_02043920(data_0208fb38, &a->mUnk_38);
+            func_02043920((Unk02043750 *) data_0208fb18, (Unk02043750 *) &a->mUnk_28);
+            func_02043920((Unk02043750 *) data_0208fb38, (Unk02043750 *) &a->mUnk_38);
         } else {
-            func_02043920(data_0208fb48, &a->mUnk_28);
+            func_02043920((Unk02043750 *) data_0208fb48, (Unk02043750 *) &a->mUnk_28);
         }
-        func_020438b0(data_0208fb28, &a->mUnk_28);
+        func_020438b0((Unk02043750 *) data_0208fb28, (Unk02043750 *) &a->mUnk_28);
         a->mUnk_e = 2;
         c = a->mUnk_18;
         if (c != 0) {
             do {
-                func_0204d08c(c->mUnk_10);
+                func_0204d08c((Unk0204ccec *) c->mUnk_10);
                 c = c->mUnk_c;
             } while (c != 0);
         }
     } else {
-        b = func_0204d078();
+        b = (Unk01ffd290 *) func_0204d078((Unk0204ccec *) a);
         if (b != 0) {
             d = b->mUnk_13;
             if ((d & 1) || (d & 2)) {
@@ -153,23 +156,23 @@ s32 func_01ffd290(Unk01ffd290 *a) {
         }
         if (func_01ffd290_inline(a->mUnk_e)) {
             if (func_01ffd290_inline3(&a->mUnk_28)) {
-                func_02043920(data_0208fb18, &a->mUnk_28);
+                func_02043920((Unk02043750 *) data_0208fb18, (Unk02043750 *) &a->mUnk_28);
                 a->mUnk_28.mUnk_c = a->mUnk_28.mUnk_e;
-                func_0204d4e4(data_0208fb18, &a->mUnk_28);
+                func_0204d4e4((Unk0204d428 *) data_0208fb18, (Unk0204d46cN *) &a->mUnk_28);
             }
             if (func_01ffd290_inline3(&a->mUnk_38)) {
-                func_02043920(data_0208fb38, &a->mUnk_38);
+                func_02043920((Unk02043750 *) data_0208fb38, (Unk02043750 *) &a->mUnk_38);
                 a->mUnk_38.mUnk_c = a->mUnk_38.mUnk_e;
-                func_0204d4e4(data_0208fb38, &a->mUnk_38);
+                func_0204d4e4((Unk0204d428 *) data_0208fb38, (Unk0204d46cN *) &a->mUnk_38);
             }
         } else if (!func_01ffd290_inline2(a->mUnk_e)) {
             if (a->mUnk_11 != 0) {
                 a->mUnk_11 = 0;
-                func_020438e8(data_0208fb48, &a->mUnk_28);
+                func_020438e8((Unk02043750 *) data_0208fb48, (Unk02043750 *) &a->mUnk_28);
             } else if (a->mUnk_10 != 0) {
                 a->mUnk_10 = 0;
-                func_0204d4e4(data_0208fb18, &a->mUnk_28);
-                func_0204d4e4(data_0208fb38, &a->mUnk_38);
+                func_0204d4e4((Unk0204d428 *) data_0208fb18, (Unk0204d46cN *) &a->mUnk_28);
+                func_0204d4e4((Unk0204d428 *) data_0208fb38, (Unk0204d46cN *) &a->mUnk_38);
                 a->mUnk_e = 1;
             }
         }

@@ -37,7 +37,7 @@ struct Unk0201f3a4B {
 };
 
 extern "C" {
-s32 func_ov000_02099590(s32 a);
+u16 func_ov000_02099590(u32 a);
 }
 
 BOOL func_02009b94(u32 a);

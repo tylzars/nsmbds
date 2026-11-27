@@ -122,7 +122,7 @@ public:
     /* 0c */ s32 mUnk_0c;
 };
 
-UnkStruct_02039208 func_02045b90(Unk0200abc4 *a, s32 b, s32 c);
+UnkStruct_02039208 func_02045b90(UnkStruct_02039208 *a, Vec3 *b);
 
 class UnkStruct_0200abc4 {
 public:

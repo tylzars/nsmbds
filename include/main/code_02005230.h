@@ -9,6 +9,7 @@
 #include "code_0206cf30.h"
 #include "code_02061d7c.h"
 #include "code_01ff8378.h"
+#include "code_01ff8548.h"
 struct Unk02044cc8;
 
 typedef struct UnkStruct_020859b8 {
@@ -41,8 +42,8 @@ extern u32 data_020859c8[];
 extern u8 data_020859d8[];
 extern void (*data_020859a4)(void);
 extern u8 data_0208599c;
-extern OSThreadQueue data_020859a8;
-extern OSThreadQueue data_020859b0;
+extern Unk01ff85c8 data_020859a8;
+extern Unk01ff85c8 data_020859b0;
 extern s32 data_020859a0;
 extern s32 data_0203996c;
 extern u8 data_02085998;
@@ -61,7 +62,6 @@ extern u16 data_02039838[];
 extern "C" {
 #endif
 
-void OS_WakeupThread(OSThreadQueue *queue);
 void OS_SleepThread(OSThreadQueue *queue);
 void MI_CpuFill8(void *dst, u8 data, u32 size);
 u32 func_01ffa5d8(void);

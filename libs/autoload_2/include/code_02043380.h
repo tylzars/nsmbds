@@ -41,7 +41,6 @@ BOOL func_02045e2c(Unk020391e8 *a, s32 *b);
 void func_02045d1c(Unk020391e8 *a, Unk020391e8 *b);
 void func_02045f14(Unk020391e8 *a, s32 b);
 BOOL func_02045a80(Unk02039208 *a, Vec3 *b);
-void func_02045b90(Unk02039208 *a, Unk02039208 *b, Vec3 *c);
 void func_02045b24(Unk02039208 *a, Unk02039208 *b, s32 c);
 s32 func_0207dee8(s32 a);
 s32 func_0207d644(s32 a, s32 b);

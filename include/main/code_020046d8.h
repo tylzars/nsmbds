@@ -17,7 +17,7 @@ extern u8 data_020858ac[];
 extern void *data_020858a8;
 extern s32 data_020858a4;
 extern u16 data_020850e8;
-extern u32 data_0208b668;
+extern s32 data_0208b668;
 extern u32 data_02085a78;
 extern u32 data_02085a74;
 extern void *data_0208fb98;

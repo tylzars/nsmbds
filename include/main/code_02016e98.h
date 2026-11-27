@@ -91,7 +91,7 @@ extern Unk02026684 data_02026684;
 extern Unk020148b4C data_02026734[];
 extern Unk02017768Fn data_0203c2c4;
 
-extern u32 data_0208b668;
+extern s32 data_0208b668;
 extern s32 (*data_02039824)(void);
 
 extern "C" {
