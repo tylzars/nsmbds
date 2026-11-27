@@ -49,6 +49,11 @@ libs/NitroSystem/fnd/src/code_02056c38.c:
     .text       start:0x02056c38 end:0x02056c7c
 
 // provisional: file name and boundaries
+libs/NitroSystem/g2d/src/code_02057678.c:
+    complete
+    .text       start:0x02057678 end:0x0205768c
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_02057a78.c:
     complete
     .text       start:0x02057a78 end:0x02057a8c
