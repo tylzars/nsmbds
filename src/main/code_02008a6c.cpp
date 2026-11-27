@@ -1,6 +1,6 @@
 #include "main/code_02008a6c.h"
 
-void func_02009510(void) {
+void func_02009510(u32 p) {
     BOOL t;
 
     if (func_02009560()) {
@@ -88,7 +88,7 @@ u16 func_02009394(u32 a) {
 u16 func_0200936c(u32 a) {
     FSFileID id;
 
-    id = func_02008648(a);
+    func_02008648(&id, (const u8 *) a);
     return id.mFileId;
 }
 
@@ -102,7 +102,7 @@ void *func_020092b0(u32 a, u32 b, s32 c, s32 d) {
 
     r = 0;
     FS_InitFile(&f);
-    func_020085e4(&f, b);
+    func_020085e4(&f, (const u8 *) b);
     s = f.mProp.w.mUnk_08 - f.mProp.w.mUnk_04;
     n = (s + 15) & ~15;
     m = func_02044b3c(c, n + 0x70, d);
@@ -330,7 +330,10 @@ s32 func_02008d14(FSFileID a, void *b, u32 c) {
 }
 
 s32 func_02008cd8(u32 a, void *b, u32 c) {
-    return func_02008d14(func_02008648(a), b, c);
+    FSFileID id;
+
+    func_02008648(&id, (const u8 *) a);
+    return func_02008d14(id, b, c);
 }
 
 // non-matching: after the func_020085ac call in the while loop the C has `mvn r1, #0` then `cmp r0, r1`, not `mov r2, r0`, `mvn r0, #0` and `cmp r2, r0`; size 0x268 vs 0x26c

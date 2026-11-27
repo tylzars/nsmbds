@@ -1,7 +1,6 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 
 alias _Z13func_020094b8j _Z13func_020094b8i 0
-alias _Z13func_02009510j _Z13func_02009510v 0
 alias _Z13func_0200a0b4v func_0200a0b4 0
 
 alias _Z13func_02005ea8jjj func_02005ea8 0
@@ -198,4 +197,14 @@ alias func_02009410 _Z13func_02009410t 0
 alias func_02009478 _Z13func_02009478Pj 0
 alias func_02009484 _Z13func_02009484v 0
 alias func_020094b8 _Z13func_020094b8i 0
-alias func_02009510 _Z13func_02009510v 0
+alias func_02009510 _Z13func_02009510j 0
+
+alias _Z13func_0200765cPKvj func_0200765c 0
+alias _Z13func_02007684PKvj func_02007684 0
+alias _ZN18UnkStruct_02010b34C1Ev func_02010cc8 0
+alias _ZN18UnkStruct_02010b34D1Ev func_02010c74 0
+alias _ZN18UnkStruct_0201325cC2Ev func_02013b2c 0
+alias _ZN18UnkStruct_0201325cD2Ev func_020137b8 0
+alias _ZN18UnkStruct_0201413cC2Ev func_0201413c 0
+alias _ZN18UnkStruct_0201c0f4D2Ev func_0201c0f4 0
+alias _ZdlPv func_0204c0b8 0

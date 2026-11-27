@@ -23,7 +23,7 @@ extern void *(*data_0203a390[])(FSFile *, s32);
 extern "C" {
 void func_02060e68(s32 a);
 void func_020651b8(void);
-void func_02067258(void *src, void *dst);
+void func_02067258(void *a, u32 b);
 void MI_CpuCopy8(const void *src, void *dst, u32 size);
 s32 func_0206a2f0(FSFile *file, void *dst, s32 len);
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
@@ -34,17 +34,17 @@ void *func_02044a8c(u32 a, s32 b);
 
 void func_02014170(UnkStruct_020076ac *a);
 s32 func_0200e660(s32 a);
-u32 func_02009394(u32 a);
+u16 func_02009394(u32 a);
 void *func_02008f50(u32 a);
-u32 func_02009478(void *a);
+u32 func_02009478(u32 *a);
 void func_02008ff4(void);
-void func_0200765c(void *a, u32 b);
-void func_02007684(void *a, u32 b);
+void func_0200765c(const void *a, u32 b);
+void func_02007684(const void *a, u32 b);
 void func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
 s32 func_02013bd0(UnkStruct_020076ac *a);
-void func_02008e54(FSFile *a, u32 b);
+s32 func_02008e54(FSFile *a, u32 b);
 s32 func_02008e00(void *a);
-s32 func_02008d80(FSFile *a, s32 b, s32 c);
+s32 func_02008d80(FSFile *a, void *b, u32 c);
 void func_020045ec(void);
 
 u32 func_02008588(u32 a, u32 b);

@@ -8,7 +8,7 @@ void func_02007684(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_FlushRange(a, b);
     } else {
-        func_02065c7c(a, b);
+        func_02065c7c();
     }
 }
 
@@ -16,7 +16,7 @@ void func_0200765c(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_StoreRange(a, b);
     } else {
-        func_02065c50(a, b);
+        func_02065c50();
     }
 }
 

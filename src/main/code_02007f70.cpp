@@ -15,9 +15,9 @@ void *func_020089a0(FSFile *a, s32 b) {
         return 0;
     }
     if (func_02008e00(d) != 0) {
-        c = func_02009478((u8 *) d + 4);
+        c = func_02009478((u32 *) ((u8 *) d + 4));
         e = func_02044a6c(c);
-        func_02067258((u8 *) d + 4, e);
+        func_02067258((u8 *) d + 4, (u32) e);
     } else {
         e = func_02044a6c(c);
         MI_CpuCopy8(d, e, c);
@@ -55,7 +55,7 @@ s32 func_020088fc(u32 a, s32 b, s32 c) {
     FSFile file;
 
     func_02008e54(&file, func_02009394(a));
-    return func_02008d80(&file, b, c);
+    return func_02008d80(&file, (void *) b, (u32) c);
 }
 
 void *func_02008828(u32 a, s32 b) {
@@ -70,9 +70,9 @@ void *func_02008828(u32 a, s32 b) {
     if (c != 0) {
         if (func_02008e00(c) != 0) {
             f = (u8 *) c + 4;
-            e = func_02009478(f);
+            e = func_02009478((u32 *) f);
             d = func_02044a6c(e);
-            func_02067258(f, d);
+            func_02067258(f, (u32) d);
         } else {
             func_02008e54(&file, a);
             e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
@@ -120,8 +120,8 @@ u32 func_02008784(u32 a, void *b) {
     if (c == 0) {
         return 0;
     }
-    d = func_02009478(c);
-    func_02067258(c, b);
+    d = func_02009478((u32 *) c);
+    func_02067258(c, (u32) b);
     func_020087c0(c);
     return d;
 }
@@ -137,9 +137,9 @@ void *func_0200869c(u32 a) {
     b = func_02009394(a);
     c = func_02008f50(b);
     if (c != 0) {
-        e = func_02009478(c);
+        e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, d);
+        func_02067258(c, (u32) d);
         func_02008ff4();
         func_0200765c(d, e);
     } else {
@@ -151,9 +151,9 @@ void *func_0200869c(u32 a) {
         if (g != e) {
             return 0;
         }
-        e = func_02009478(c);
+        e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, d);
+        func_02067258(c, (u32) d);
         func_02044a50(c);
         FS_CloseFile(&file);
         func_02008ff4();

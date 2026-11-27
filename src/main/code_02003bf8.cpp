@@ -125,7 +125,7 @@ void UnkStruct_02003bf8::func_02003f3c() {
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
-    r = func_020087f0(0xc80b);
+    r = (u32) func_020087f0(0xc80b);
     data_0208588c[0] = (Unk02003bf8Table *) r;
     func_0200429c(&p0, 0);
     mUnk_50 = p0.x;
@@ -159,9 +159,9 @@ void UnkStruct_02003bf8::func_02003f3c() {
     }
     mUnk_70 = 0;
     func_02003d74();
-    func_02008784(0xc80c, 0x6600000);
-    func_02008784(0xc800, (u32) G2S_GetBG3CharPtr());
-    func_02008784(0xc802, (u32) G2S_GetBG3ScrPtr());
+    func_02008784(0xc80c, (void *) 0x6600000);
+    func_02008784(0xc800, (void *) G2S_GetBG3CharPtr());
+    func_02008784(0xc802, (void *) G2S_GetBG3ScrPtr());
     s = func_0200869c(0xc801);
     t = func_0200869c(0xc803);
     GXS_LoadBGPltt(s, 0, 0x200);

@@ -61,11 +61,11 @@ void MI_CpuCopy8(const void *a, void *b, u32 c);
 
 void func_020045ec(void);
 s32 func_020085ac(FSFile *a, void *b, s32 c);
-BOOL func_0200860c(FSFile *a, FSFileID b);
-void func_020085e4(FSFile *a, u32 b);
-FSFileID func_02008648(u32 a);
-void func_02007684(void *a, u32 b);
-void func_0200765c(void *a, s32 b);
+u32 func_0200860c(FSFile *a, FSFileID b);
+u32 func_020085e4(FSFile *a, const u8 *b);
+u32 func_02008648(FSFileID *a, const u8 *b);
+void func_02007684(const void *a, u32 b);
+void func_0200765c(const void *a, u32 b);
 void func_0200984c(void);
 BOOL func_02009560(void);
 
@@ -96,4 +96,4 @@ void func_02009424(void);
 u32 func_02009478(u32 *a);
 void func_02009484(void);
 void func_020094b8(s32 a);
-void func_02009510(void);
+void func_02009510(u32 p);

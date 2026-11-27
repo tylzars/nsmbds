@@ -101,8 +101,8 @@ void func_02019b6c(void);
 void func_02062530(void);
 void DC_StoreRange(const void *address, u32 size);
 void DC_FlushRange(const void *address, s32 size);
-void func_02065c50(const void *a, u32 b);
-void func_02065c7c(const void *a, u32 b);
+void func_02065c50(void);
+void func_02065c7c(void);
 
 void func_02006b64(void);
 void func_02006c7c(void);

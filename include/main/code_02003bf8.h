@@ -62,7 +62,7 @@ void *func_020559a4(void *a, u32 b);
 s32 func_020559f4(void *a, u32 b);
 Unk02003bf8Item *func_020559cc(void *a, u32 b);
 
-u32 func_020087f0(u32 a);
+void *func_020087f0(u32 a);
 }
 
 void func_0200b44c(void *p);
@@ -71,7 +71,7 @@ void func_0200c600(void *a, s32 x, s32 y, s32 b, s32 c, s32 d, s32 e, s32 f, voi
 void func_0200d87c(void *a, s32 x, s32 y, s32 b, s32 c, s32 d, s32 e, s32 f, void *g, s32 h);
 void func_02012314(s32 a, s32 b);
 u32 func_0200693c(void);
-void func_02008784(u32 a, u32 b);
+u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);
 void func_020087c0(void *a);
 

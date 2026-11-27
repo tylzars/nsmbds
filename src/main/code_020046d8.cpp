@@ -230,7 +230,6 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
     return 0;
 }
 
-// non-matching: data_020858a8 is loaded into r1 for the null test in the original, into r0 here
 BOOL func_02004c30(void) {
     if (data_0208589c == 0) {
         return 1;
@@ -239,7 +238,7 @@ BOOL func_02004c30(void) {
         return 0;
     }
     if (data_020858a8 != 0) {
-        func_02044b20(data_020858a4);
+        func_02044b20(data_020858a4, data_020858a8);
         data_020858a8 = 0;
     }
     data_0208589c = 0;
