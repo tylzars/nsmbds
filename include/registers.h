@@ -110,8 +110,11 @@
 #define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
 #define reg_GXS_DB_MASTER_BRIGHT (*(vu16 *) 0x0400106c)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
+#define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
+#define HW_DB_BG_PLTT 0x05000400
 #define HW_DB_OBJ_VRAM 0x06600000
+#define HW_OBJ_PLTT 0x05000200
 #define HW_OBJ_VRAM 0x06400000
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000
