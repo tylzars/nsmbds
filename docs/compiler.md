@@ -48,6 +48,8 @@
 | libs/autoload_2/src/code_02077340.c | 37 | 18 | 1.2/base |
 | libs/autoload_2/src/code_020797ec.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0207a13c.c | 11 | 5 | 1.2/base |
+| libs/autoload_2/src/code_02072498.c | 5 | 0 | 1.2/base |
+| libs/autoload_2/src/code_02072fc4.c | 56 | 30 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |
