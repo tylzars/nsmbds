@@ -1,0 +1,252 @@
+#include "main/code_02003bf8.h"
+#include "registers.h"
+#include "code_02060d30.h"
+#include "code_02063894.h"
+#include "code_020689fc.h"
+#include "code_02061d7c.h"
+
+void func_02004564(void *a, Unk02003bf8Table *b, void *c) {
+    data_02085894[1] = a;
+    data_0208588c[1] = b;
+    data_02085884[1] = c;
+}
+
+// non-matching: x and y update in registers r1 and r2 swapped in the predicated third case and the final add operands
+void func_020042d8(Unk02003bf8Header *a, Unk02003bf8Header *b, s32 c, s32 d, s32 e, s32 v1, s32 v2, s32 f, s32 g) {
+    Unk02003bf8Words w;
+    Unk02003bf8Pair q;
+    s32 i;
+    u8 *m;
+    Unk02003bf8Item *p;
+    Unk02003bf8Item *r;
+    s32 n;
+    void *v3;
+    s32 z1;
+    s32 z2;
+    s32 t;
+    s32 x;
+    s32 y;
+
+    q.x = 0;
+    q.y = 0;
+    v3 = data_02085894[1];
+    x = a->mX;
+    y = a->mY;
+    m = (u8 *) func_020559a4(v3, a->mUnk_4);
+    switch (a->mXMode) {
+    case 0:
+        x += v1;
+        break;
+    case 1:
+        t = (m[0] + 1) / 2;
+        q.x = t;
+        x = x - t + v1;
+        break;
+    case 2:
+        t = m[0];
+        q.x = t;
+        x = x - t + v1;
+        break;
+    }
+    switch (a->mYMode) {
+    case 0:
+        y += v2;
+        break;
+    case 1:
+        t = (m[1] + 1) / 2;
+        q.y = t;
+        y = y - t + v2;
+        break;
+    case 2:
+        t = m[1];
+        q.y = t;
+        y = y - t + v2;
+        break;
+    }
+    n = func_020559f4(v3, a->mUnk_4);
+    p = func_020559cc(v3, a->mUnk_4);
+    if (b != 0) {
+        r = func_020559cc(v3, b->mUnk_4);
+    }
+    i = 0;
+    if (n <= 0) {
+        return;
+    }
+    z1 = 0;
+    z2 = 0;
+    do {
+        w.mUnk_0 = p->mUnk_0;
+        w.mUnk_4 = p->mUnk_4;
+        if (b == 0) {
+            w.mUnk_4 = (w.mUnk_4 & ~0x3ff) | (p->mUnk_8 & 0x3ff);
+        } else {
+            w.mUnk_4 = (w.mUnk_4 & ~0x3ff) | (r->mUnk_8 & 0x3ff);
+        }
+        if (c == 0) {
+            func_0200d87c(&w, x, y, g, f, z1, d, e, &q, 1);
+        } else {
+            func_0200c600(&w, x, y, g, f, z2, d, e, &q, 1);
+        }
+        p++;
+        r++;
+        i++;
+    } while (i < n);
+}
+
+void func_0200429c(Unk02003bf8Pair *v1, s32 v2) {
+    Unk02003bf8Entry *e = data_0208588c[0]->mEntries;
+    v1->x = e[v2].mX;
+    v1->y = e[v2].mY;
+}
+
+void func_0200421c(s32 v1, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
+    Unk02003bf8Entry *p = data_0208588c[0]->mEntries;
+    s32 x = p[v1].mX;
+    s32 y = p[v1].mY;
+    func_0200d87c(a, x + v2, y + v3, b, c, d, e, f, g, h);
+}
+
+void func_0200419c(s32 v1, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
+    Unk02003bf8Entry *p = data_0208588c[1]->mEntries;
+    s32 x = p[v1].mX;
+    s32 y = p[v1].mY;
+    func_0200c600(a, x + v2, y + v3, b, c, d, e, f, g, h);
+}
+
+void UnkStruct_02003bf8::func_02003f3c() {
+    Unk02003bf8Pair p0;
+    Unk02003bf8Pair p1;
+    Unk02003bf8Pair p2;
+    u32 r;
+    void *s;
+    void *t;
+    s32 i;
+
+    GXS_SetGraphicsMode(0);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x100;
+    r = func_020087f0(0xc80b);
+    data_0208588c[0] = (Unk02003bf8Table *) r;
+    func_0200429c(&p0, 0);
+    mUnk_50 = p0.x;
+    mUnk_52 = p0.y;
+    func_0200429c(&p1, 1);
+    mUnk_40 = p1.x;
+    mUnk_42 = p1.y;
+    func_0200429c(&p2, 3);
+    mUnk_54 = p2.x;
+    mUnk_56 = p2.y;
+    data_0208588c[0] = 0;
+    func_020087c0((void *) r);
+    mUnk_42 += 8;
+    mUnk_56 += 12;
+    mUnk_44 = mUnk_54;
+    mUnk_46 = mUnk_56;
+    mUnk_44 -= 16;
+    mUnk_78 = 0;
+    mUnk_64 = 0x1000;
+    mUnk_68 = 0x1000;
+    mUnk_6c = 0;
+    if (func_02046c88() != 0) {
+        i = 1;
+    } else {
+        i = data_020887f0;
+    }
+    if (data_0208ae54[i] == 1) {
+        mUnk_7c = 1;
+    } else {
+        mUnk_7c = 0;
+    }
+    mUnk_70 = 0;
+    func_02003d74();
+    func_02008784(0xc80c, 0x6600000);
+    func_02008784(0xc800, (u32) G2S_GetBG3CharPtr());
+    func_02008784(0xc802, (u32) G2S_GetBG3ScrPtr());
+    s = func_0200869c(0xc801);
+    t = func_0200869c(0xc803);
+    GXS_LoadBGPltt(s, 0, 0x200);
+    GXS_LoadBGPltt(data_02085880, 0, 2);
+    GXS_LoadOBJPltt(t, 0, 0x40);
+    func_020087c0(s);
+    func_020087c0(t);
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
+    reg_G2S_DB_BG0OFS = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
+    reg_G2S_DB_BG3OFS = 0;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
+}
+
+void UnkStruct_02003bf8::func_02003ed8() {
+    (this->*mUnk_0)();
+    if (func_02046c88() != 0) {
+        func_02012314(0x1c2, 0);
+    } else {
+        func_02012314(0xe4, 0);
+    }
+}
+
+void UnkStruct_02003bf8::func_02003e20() {
+    if (mUnk_8) {
+        (this->*mUnk_8)();
+    }
+    func_0200387c();
+    func_0200c600(data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
+    func_0200c600(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
+}
+
+void UnkStruct_02003bf8::func_02003d74() {
+    mUnk_58 = 1;
+    mUnk_4c = mUnk_44;
+    mUnk_4e = mUnk_46;
+    func_0200b510(&mUnk_28, data_0203974c, 1, 1, 0x1000, 0);
+    if (mUnk_6c == 0) {
+        func_0200b510(&mUnk_10, data_0203974c, 0, 2, 0x1000, 0);
+    }
+    mUnk_0 = data_020396f4;
+    mUnk_8 = data_020396ec;
+}
+
+void UnkStruct_02003bf8::func_02003d3c() {
+    if (func_0204354c(&mUnk_4c, (s16) (mUnk_40 + 13), 1)) {
+        func_02003cc8();
+    }
+}
+
+void UnkStruct_02003bf8::func_02003cc8() {
+    mUnk_58 = 0;
+    mUnk_74 = 0x2c;
+    mUnk_5c = 0;
+    mUnk_60 = 0;
+    func_020434d8(&mUnk_6c, 2, 1);
+    if (mUnk_6c == 2) {
+        mUnk_68 = 0x2000;
+    }
+    mUnk_0 = data_020396e4;
+    mUnk_8 = data_020848dc;
+}
+
+void UnkStruct_02003bf8::func_02003bf8() {
+    u32 r;
+
+    if (mUnk_6c == 1) {
+        func_0200b44c(&mUnk_10);
+    } else if (func_020434d8(&mUnk_60, 5, 1)) {
+        mUnk_60 = 0;
+        if (!func_020434d8(&mUnk_5c, 8, 1)) {
+            if (mUnk_5c & 1) {
+                mUnk_64 = 0x2000;
+            } else {
+                mUnk_64 = 0x1000;
+            }
+        }
+    }
+    if (func_020434d8(&mUnk_74, 0, 1)) {
+        r = func_0200693c() >> 20;
+        if (mUnk_6c == 1 && mUnk_70 != 0 && (mUnk_70 == 1 || (s32) r > 0x800)) {
+            func_02003d74();
+            return;
+        }
+        func_02003b54();
+    }
+}
