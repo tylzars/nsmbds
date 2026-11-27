@@ -1,6 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200f3d8.h"
+#include "main/code_02001000.h"
+#include "main/code_020045cc.h"
+#include "main/code_020046d8.h"
+#include "main/code_02005230.h"
+#include "main/code_02007f70.h"
+#include "main/code_0200a234.h"
+#include "main/code_02010094.h"
+#include "main/code_020018ec.h"
+#include "main/code_020236bc.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"
@@ -14,45 +24,16 @@ struct Unk02087652 {
     /* 02 */ u8 pad_02[2];
 };
 
-extern u8 data_0208b578;
 extern Unk02087652 data_02087652[];
 extern u32 data_0208b5e4;
 
-extern u8 data_020887fc;
-extern u8 data_0208b590;
-extern u8 data_0208b594;
-extern u8 data_02087634;
-extern s8 data_0203bcd4;
 extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;
 extern Unk02010aa8 data_0203d16c;
-extern s32 data_02088858;
-extern s32 (*data_02039824)(void);
 
 extern "C" {
-void func_02060d78(u32 a, u32 b, u32 c);
-void func_02061958(u32 a);
-void func_020613c8(u32 a);
-void func_0206134c(s32 a);
-void func_02061ac4(u32 a);
 }
 
-u32 func_02046c88(void);
-u32 func_02008784(u32 a, void *b);
-void *func_020087f0(u32 a);
-void func_020087c0(void *a);
-void func_020051ec(void);
-void func_02005198(void);
-void func_0200514c(u32 a);
-void func_02005924(void);
-void func_020045cc(void);
-void func_0200f3d8(void);
-BOOL func_0200f6b0(void);
-BOOL func_020010e8(void);
-BOOL func_02001198(Unk02010aa8 *a);
-void func_02010094(void);
-void func_0200a594(void);
-void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32));
 
 extern "C" {
 void func_ov130_02122e5c(void);

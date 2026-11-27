@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200aed8.h"
+#include "main/code_02022a50.h"
 #include "main/code_0200bed4.h"
 
 struct Unk0200dee0 {
@@ -53,8 +54,6 @@ void func_02066edc(s32 a, u32 b, u32 c);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_ov055_021726c0(void);
 BOOL func_02009560(u32 a);
-BOOL func_0202334c(s32 a);
-BOOL func_02023328(s32 a);
 BOOL func_02046bb4(void);
 u32 func_02046c88(void);
 u32 func_020442b0(void *a);

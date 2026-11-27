@@ -66,7 +66,6 @@ void func_0200514c(u32 a);
 void func_0200e874(u32 a, u32 b, u8 c);
 void func_0200e944(u32 a, u32 b, u32 c);
 void func_02011e3c(s32 a);
-void *func_02009c64(u32 a, u8 b);
 
 u32 func_020132a0(void);
 void func_020133a4(void);

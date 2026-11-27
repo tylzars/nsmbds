@@ -204,7 +204,7 @@ void func_02006ee4(void) {
 void func_02006cf4(void) {
     s32 m = -1;
 
-    func_02044308(&data_02085a70, 1);
+    func_02044308(data_02085a70, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
     data_02085ad4[1] = 1;
@@ -285,7 +285,7 @@ void func_02006b64(void) {
         data_0208b08c[i] = g;
     }
     data_02085a94 = -1;
-    func_02044308(&data_02085a70, 1);
+    func_02044308(data_02085a70, 1);
     data_02085a54 = 0;
     data_02085a08 = 0;
 }

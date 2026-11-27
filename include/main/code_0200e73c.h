@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02005230.h"
 #include "code_020657f0.h"
 #include "code_020659f8.h"
 #include "code_02063894.h"
@@ -75,7 +76,6 @@ extern u8 data_02088920[];
 extern u8 data_02088988[];
 extern Unk02088850 *data_02088850;
 extern u8 *data_02088854;
-extern s32 data_0208b72c;
 extern u8 data_0203ab88[];
 extern u32 data_0203ab90[][2];
 extern u32 data_0203ab94[][2];

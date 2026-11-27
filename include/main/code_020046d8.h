@@ -9,13 +9,12 @@
 #include "code_02066e64.h"
 #include "registers.h"
 #include "types.h"
+#include "main/code_02005230.h"
 
 extern u8 data_0208589c;
 extern u8 data_020858ac[];
 extern void *data_020858a8;
 extern s32 data_020858a4;
-extern s32 data_0208b720;
-extern s32 data_0208b72c;
 extern u16 data_020850e8;
 extern u32 data_0208b668;
 extern u32 data_02085a78;

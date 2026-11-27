@@ -1,4 +1,5 @@
 #include "main/code_020204d0.h"
+#include "main/code_0201fb30.h"
 
 void func_020204d0(s32 a, s32 b) {
     data_0208b394[a] = b;
@@ -43,8 +44,8 @@ s32 func_020205ec(void) {
     return data_0208b35c[data_02085a7c];
 }
 
-s32 func_02020608(s32 a) {
-    return data_0208b35c[a];
+Unk02020608 *func_02020608(u32 a) {
+    return (Unk02020608 *) data_0208b35c[a];
 }
 
 void func_02020618(s32 a, s32 b) {

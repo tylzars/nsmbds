@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02005230.h"
 #include "code_02060510.h"
 #include "code_0206f53c.h"
 #include "code_0206a300.h"
@@ -29,7 +30,6 @@ extern s8 data_0203a2cc;
 extern u8 data_0203ab40[];
 extern u8 data_0203ab48[];
 extern u8 data_0203ab54[];
-extern s32 data_0208b72c;
 extern u32 data_0208b730;
 extern FSArchive *data_02085d08;
 extern s16 data_02085d04;

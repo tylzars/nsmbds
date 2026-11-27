@@ -2,11 +2,11 @@
 
 #include "types.h"
 #include "main/code_02005eb0.h"
+#include "main/code_02010094.h"
 
 extern u8 data_0208b5e8[];
 
 extern "C" {
-u32 func_01ffa9a0(void);
 void func_02044308(void *a, u32 b);
 }
 

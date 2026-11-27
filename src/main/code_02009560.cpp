@@ -222,11 +222,11 @@ void *func_02009cb4(u32 a) {
     return 0;
 }
 
-void *func_02009c64(u32 a, u8 b) {
+Unk02022cb4 *func_02009c64(u32 a, u8 b) {
     if (data_02085e0c == 0) {
-        return func_02009ed4(a, data_02086a30, 128, b);
+        return (Unk02022cb4 *) func_02009ed4(a, data_02086a30, 128, b);
     }
-    return func_02009ed4(a, data_02085e30, 128, b);
+    return (Unk02022cb4 *) func_02009ed4(a, data_02085e30, 128, b);
 }
 
 void *func_02009c14(u32 a, u8 b) {

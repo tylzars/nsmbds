@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020045cc.h"
 #include "main/code_020076ac.h"
 #include "code_02063894.h"
 #include "code_020643d4.h"
@@ -80,7 +81,6 @@ extern UnkStruct_02085af0 data_02085af0;
 extern UnkStruct_020942b4 data_020942b4;
 extern UnkStruct_0208fb08 *data_0208fb08;
 extern UnkStruct_020076ac data_02088f48;
-extern u32 *data_020859f8;
 extern u16 *data_020859ec;
 extern u16 *data_020859e8;
 extern u32 data_020859f0;
@@ -111,7 +111,7 @@ extern u32 data_02085aa4;
 extern s32 data_02085ab0;
 extern s32 data_0203996c;
 extern u8 data_02039810;
-extern u32 data_02039968;
+extern void (*data_02039968)(void *a, s32 b);
 extern u32 data_02039970[];
 extern u8 data_02085a18;
 extern u8 data_02085a14;
@@ -156,12 +156,12 @@ u32 func_020442b0(void *a);
 }
 #endif
 
-void func_02020580(s32 a, u32 b);
+void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s32 b);
 void func_02020250(s32 a, u32 b);
-u32 func_02020570(s32 a);
+s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);

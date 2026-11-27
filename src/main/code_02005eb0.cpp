@@ -123,7 +123,7 @@ void func_020067f8(UnkStruct_02085aa4 *a, BOOL b) {
 }
 
 void func_020067dc(u32 a) {
-    data_02039968 = data_02039970[a];
+    data_02039968 = (void (*)(void *, s32)) data_02039970[a];
 }
 
 BOOL func_02006790(void) {

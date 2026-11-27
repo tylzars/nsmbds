@@ -20,12 +20,12 @@ s32 func_02021d20(void *a, Unk02021d20A *b, s32 c) {
 
 u8 *func_02021cfc(void) {
     if (data_0208b520 != NULL) {
-        return data_0208b520 + 0x778;
+        return (u8 *) data_0208b520 + 0x778;
     }
     return NULL;
 }
 
-s32 func_02021c10(Unk020218e0 *a, u32 b, s32 c, s32 d, s16 *e, s32 *f, s16 *g, UnkStruct_02021ae8 *h) {
+s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, s16 *e, s32 *f, s16 *g, UnkStruct_02021ae8 *h) {
     Unk02021c10B *x = data_0208b51c;
     Unk02021c10A *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00 &= ~0x4000;
@@ -128,7 +128,7 @@ Unk020218e0 *func_02021a48(Unk02021bac *a, u32 b) {
     return NULL;
 }
 
-s32 func_0202194c(Unk02021bac *a, s32 b, s32 c, s16 *d, s32 *e, s16 *f, UnkStruct_02021ae8 *g) {
+s32 func_0202194c(Unk02021bac *a, u32 b, s32 *c, s16 *d, s32 *e, s16 *f, UnkStruct_02021ae8 *g) {
     s32 i;
     for (i = 0; i < data_0208b508; i++) {
         if (a->mUnk_08[a->mUnk_04].mUnk_00 == 0) {

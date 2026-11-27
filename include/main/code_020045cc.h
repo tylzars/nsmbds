@@ -4,7 +4,7 @@
 #include "code_01ff8378.h"
 
 extern u8 data_020858a0;
-extern u32 data_020859f8;
+extern u32 *data_020859f8;
 extern u8 data_02094384[];
 
 extern "C" {

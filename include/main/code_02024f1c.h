@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "main/code_020249dc.h"
+#include "main/code_02023f80.h"
+#include "main/code_02023f04.h"
 
 struct Unk02024fb8;
 
@@ -41,7 +43,5 @@ void func_ov130_02123dd8(void);
 void func_ov130_0212b9b0(void);
 }
 
-void func_02023f04(u32 a);
-void func_0201846c(u32 a, u32 b, u32 c, u32 d, u32 e);
 
 void func_02024f1c(void);

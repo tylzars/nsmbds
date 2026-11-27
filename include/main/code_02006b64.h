@@ -2,6 +2,7 @@
 
 #include "code_01ffbcac.h"
 #include "types.h"
+#include "main/code_02005eb0.h"
 #include "main/code_020076ac.h"
 
 extern u8 data_02085a5c;
@@ -9,10 +10,8 @@ extern u8 data_02085a64;
 extern u8 data_0208b098[];
 extern u8 data_0208b08c[];
 extern s32 data_02085a94;
-extern u8 data_02085a70;
 extern u8 data_02085a54;
 extern u8 data_02085a08;
-extern s32 data_02085acc;
 extern u8 data_02085a2c;
 extern u8 data_02085a34;
 extern u8 data_02085a10;
@@ -43,7 +42,6 @@ extern u32 data_02085a78;
 extern u32 data_02085aa4;
 extern s32 data_02085aa8;
 extern s32 data_02085a90;
-extern s32 data_02085abc;
 extern u32 data_02085c24;
 extern s32 data_02085c34;
 extern u32 data_02085c30;
@@ -70,7 +68,7 @@ extern const s32 *data_02085bd4[];
 extern "C" {
 void func_0201df50(void);
 void func_02006918(void);
-void func_020204d0(u32 a, u32 b);
+void func_020204d0(s32 a, s32 b);
 void func_0202047c(u32 a, u32 b);
 void func_02020444(u32 a, u32 b);
 void func_0202018c(s8 a, u32 b);

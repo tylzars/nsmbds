@@ -133,7 +133,7 @@ BOOL func_02001270(void) {
     func_0200f608();
     func_0200f474(data_02088850);
     data_02088850->mUnk_1d = 1;
-    if (func_020473bc(data_02088858, data_0208881c, data_02088850->mUnk_1d ? data_02088850 : NULL, 30) != 0) {
+    if (func_020473bc((Unk02010aa8 *) data_02088858, data_0208881c, data_02088850->mUnk_1d ? data_02088850 : NULL, 30) != 0) {
         func_0200f4e0(1);
         data_02088854[0] |= 2;
         data_020887f0 = 0;
@@ -158,7 +158,7 @@ BOOL func_02001198(Unk02010aa8 *a) {
     }
     func_0200f608();
     a->mUnk_00[0x1c] = data_020887e8;
-    if (func_02046adc(data_02088858, a) == 0) {
+    if (func_02046adc((Unk02010aa8 *) data_02088858, a) == 0) {
         return 0;
     }
     func_0200f4e0(1);
@@ -177,7 +177,7 @@ BOOL func_020010e8(void) {
         return 0;
     }
     func_0200f608();
-    if (func_02046644(data_02088858) == 0) {
+    if (func_02046644((Unk02010aa8 *) data_02088858) == 0) {
         return 0;
     }
     func_0200f4e0(0);

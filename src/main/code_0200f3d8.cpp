@@ -300,7 +300,7 @@ BOOL func_0200f6b0(void) {
         t = c->mBootType == 2;
         MI_CpuCopy8((u8 *) (t ? c->mParentBssDesc : NULL) + 4, data_0203ab88, 6);
     }
-    if (func_020471a0(data_02088858, data_0203ab88) != 0) {
+    if (func_020471a0((void *) data_02088858, data_0203ab88) != 0) {
         func_0200f4e0(0);
         func_0200f7cc(4);
         if (data_02088810 != 0) {

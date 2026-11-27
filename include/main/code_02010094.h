@@ -3,6 +3,7 @@
 #include "code_02066804.h"
 #include "main/code_0200bed4.h"
 #include "main/code_0200e73c.h"
+#include "main/code_0200f3d8.h"
 #include "types.h"
 
 
@@ -67,7 +68,6 @@ extern u16 data_02088844;
 extern u16 data_02088848;
 extern u8 data_0208884c[];
 extern u8 *data_02088854;
-extern Unk02010aa8 *data_02088858;
 extern void (*data_02088860)(void);
 extern void (*data_02088864)(void);
 extern void (*data_02088868)(u32, u32);

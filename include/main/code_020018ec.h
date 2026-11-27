@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 #include "main/code_020076ac.h"
+#include "main/code_0200e73c.h"
 #include "code_0206f53c.h"
 #include "code_02063894.h"
 #include "main/code_0200bed4.h"
@@ -29,7 +30,6 @@ extern u32 data_02085ad4[];
 extern s32 data_02039678;
 extern u8 data_02088800;
 extern u16 data_0208883c;
-extern u8 *data_02088850;
 extern u8 data_0208adcc[];
 extern UnkStruct_020076ac data_02088f48;
 extern u8 data_02088f30;

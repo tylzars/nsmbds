@@ -3,28 +3,27 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-void func_02022a44(Unk02021d78A *a, void *b) {
+void func_02022a44(Unk02021bf0 *a, void *b) {
     a->mUnk_74 = *(u16 *) b;
 }
 
 void *func_02022a30(u32 a, UnkStruct_02039208 &b, void *c) {
-    return func_02022aac(a, b, c, func_02022a44);
+    return func_02022aac(a, &b, c, func_02022a44);
 }
 
-Unk02021d78A *func_02022a04(u32 a) {
+Unk02021bf0 *func_02022a04(u32 a) {
     return func_02021a48(&data_0208b520->mUnk_14, a)->mUnk_0c;
 }
 
-// non-matching: same instructions and size; register allocation differs: the original keeps the node's object pointer in r1 with temporaries in r0 and the vtable in r2, ours puts the pointer in r0 and the temporaries and vtable in r1
 u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s32 *g) {
     UnkStruct_02039208 v = c;
-    Unk02021a48 *l;
-    Unk02021a48B *n;
-    Unk02021d78A *o;
-    UnkStruct_02022890 *w;
+    Unk02021bac *l;
+    Unk020218e0 *n;
+    Unk02021bf0 *o;
+    UnkStruct_02021ae8 *w;
 
     if (func_0200565c() == 0) {
-        ((void (*)(UnkStruct_02039208 *, s32)) data_02039968)(&v, 1);
+        data_02039968(&v, 1);
     }
     l = &data_0208b520->mUnk_14;
     n = func_02021a48(l, a);
@@ -47,15 +46,15 @@ u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s
         }
         w = n->mUnk_10;
         if (w != NULL) {
-            w->func_v0();
+            w->func_v0(o);
         }
         return n->mUnk_00;
     }
-    return func_0202194c(l, b, &v.mUnk_04, d, e, f, g);
+    return func_0202194c(l, b, &v.mUnk_04, d, e, f, (UnkStruct_02021ae8 *) g);
 }
 
 u32 func_02022824(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s32 *g) {
-    Unk02021d78D *m = data_0208b520->mUnk_10;
+    Unk02021c10B *m = data_0208b520->mUnk_10;
     u32 r;
 
     if (m == NULL) {
@@ -264,57 +263,57 @@ void func_02022274(s32 a, s32 b, s32 c) {
 }
 
 void func_02022244(UnkStruct_02039208 &a) {
-    func_02022b64(118, a);
-    func_02022b64(119, a);
-    func_02022b64(120, a);
+    func_02022b64(118, &a);
+    func_02022b64(119, &a);
+    func_02022b64(120, &a);
 }
 
 void func_02022220(UnkStruct_02039208 &a) {
-    func_02022b64(121, a);
-    func_02022b64(122, a);
+    func_02022b64(121, &a);
+    func_02022b64(122, &a);
 }
 
 void func_020221fc(UnkStruct_02039208 &a) {
-    func_02022b64(165, a);
-    func_02022b64(166, a);
+    func_02022b64(165, &a);
+    func_02022b64(166, &a);
 }
 
 void func_020221d8(UnkStruct_02039208 &a) {
-    func_02022b64(161, a);
-    func_02022b64(162, a);
+    func_02022b64(161, &a);
+    func_02022b64(162, &a);
 }
 
 void func_020221b4(UnkStruct_02039208 &a) {
-    func_02022b64(163, a);
-    func_02022b64(164, a);
+    func_02022b64(163, &a);
+    func_02022b64(164, &a);
 }
 
 void *func_02022134(u32 a, UnkStruct_02039208 &b) {
     UnkStruct_02039208 v = b;
 
     if (func_0200565c() == 0) {
-        ((void (*)(UnkStruct_02039208 *, s32)) data_02039968)(&v, 1);
+        data_02039968(&v, 1);
     }
     return func_0204f3b8(data_0208b520->mUnk_10, a, &v.mUnk_04);
 }
 
 void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c) {
-    Unk02021d78D *m = data_0208b520->mUnk_10;
+    Unk02021c10B *m = data_0208b520->mUnk_10;
     void *r;
 
     if (m == NULL) {
         return NULL;
     }
     data_0208b51c = m;
-    r = func_02022aac(a, b, c, func_02022a70);
+    r = func_02022aac(a, &b, c, func_02022a70);
     data_0208b51c = data_0208b520->mUnk_0c;
     return r;
 }
 
-Unk02021d78A *func_020220a4(u32 a) {
-    Unk02021d78A *r = NULL;
-    Unk02021a48 *l = &data_0208b520->mUnk_14;
-    Unk02021a48B *n;
+Unk02021bf0 *func_020220a4(u32 a) {
+    Unk02021bf0 *r = NULL;
+    Unk02021bac *l = &data_0208b520->mUnk_14;
+    Unk020218e0 *n;
 
     if (l != NULL) {
         n = func_02021a48(l, a);
@@ -326,7 +325,7 @@ Unk02021d78A *func_020220a4(u32 a) {
 }
 
 BOOL func_02022074(u32 a) {
-    Unk02021d78A *o = func_020220a4(a);
+    Unk02021bf0 *o = func_020220a4(a);
     BOOL r = FALSE;
 
     if (o != NULL) {
@@ -338,7 +337,7 @@ BOOL func_02022074(u32 a) {
 
 BOOL func_02022020(u32 a) {
     BOOL r;
-    Unk02021d78D *m = data_0208b520->mUnk_10;
+    Unk02021c10B *m = data_0208b520->mUnk_10;
 
     if (m == NULL) {
         return FALSE;
@@ -350,7 +349,7 @@ BOOL func_02022020(u32 a) {
 }
 
 void func_02022008(u32 a, s32 b) {
-    Unk02021d78A *o = func_020220a4(a);
+    Unk02021bf0 *o = func_020220a4(a);
 
     if (o != NULL) {
         o->mUnk_58 = b;
@@ -358,7 +357,7 @@ void func_02022008(u32 a, s32 b) {
 }
 
 void func_02021ff0(u32 a, u16 b) {
-    Unk02021d78A *o = func_020220a4(a);
+    Unk02021bf0 *o = func_020220a4(a);
 
     if (o != NULL) {
         o->mUnk_74 = b;
@@ -367,10 +366,10 @@ void func_02021ff0(u32 a, u16 b) {
 
 u32 func_02021f7c(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s16 *g, s32 *h) {
     u32 r = func_02022890(a, b, c, d, e, f, h);
-    Unk02021a48B *n = func_02021a48(&data_0208b520->mUnk_14, a);
+    Unk020218e0 *n = func_02021a48(&data_0208b520->mUnk_14, a);
 
     if (n != NULL && g != NULL) {
-        Unk02021d78A *o = n->mUnk_0c;
+        Unk02021bf0 *o = n->mUnk_0c;
 
         if (o != NULL) {
             o->mUnk_6c = *g;
@@ -420,18 +419,18 @@ UnkStruct_02021eb8::UnkStruct_02021eb8() {
     mUnk_04 = 0;
 }
 
-void func_02021e8c(Unk02021d78F *a, Unk02021d78A *b) {
+void func_02021e8c(Unk02021d78F *a, Unk02021bf0 *b) {
     b->mUnk_24 |= 2;
     b->mUnk_4e = a->mUnk_04;
     func_0204f324(data_0208b51c);
 }
 
-BOOL func_02021e7c(Unk02021d78F *a, Unk02021d78A *b, s32 c) {
+BOOL func_02021e7c(Unk02021d78F *a, Unk02021bf0 *b, s32 c) {
     a->mUnk_04 = b->mUnk_4e;
     return TRUE;
 }
 
-BOOL func_02021e00(Unk02021d78F *a, Unk02021d78A *b, s32 c) {
+BOOL func_02021e00(Unk02021d78F *a, Unk02021bf0 *b, s32 c) {
     Unk02021d78B *n = b->mUnk_08;
 
     while (n != NULL) {
@@ -443,7 +442,7 @@ BOOL func_02021e00(Unk02021d78F *a, Unk02021d78A *b, s32 c) {
     return func_02021e7c(a, b, c);
 }
 
-BOOL func_02021d78(Unk02021d78F *a, Unk02021d78A *b, s32 c) {
+BOOL func_02021d78(Unk02021d78F *a, Unk02021bf0 *b, s32 c) {
     Unk02021d78B *n = b->mUnk_08;
 
     if (c != 0) {

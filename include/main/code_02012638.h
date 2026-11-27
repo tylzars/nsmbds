@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020119e8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020076ac.h"
 
@@ -101,12 +102,10 @@ extern s32 data_02088b70;
 extern s32 data_02088b6c;
 extern s32 data_02088b74;
 extern s32 data_02088b64;
-extern u32 data_02088b94[4];
 extern s32 data_02088b88;
 extern s32 data_02088b68;
 extern s32 data_02088b80;
 extern s32 data_02088b7c;
-extern u32 data_02088b8c[2];
 extern u16 data_02088b50;
 extern s32 data_02088b78;
 extern s32 data_02088b60;
@@ -154,12 +153,12 @@ void func_02060f98(void);
 void func_02060f84(void);
 void func_02060f5c(void);
 void func_02060f34(void);
-u32 func_02020570(s32 a);
+s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);
 u32 func_02020240(s32 a);
-void func_02020580(s32 a, u32 b);
+void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s32 b);

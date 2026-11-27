@@ -2,7 +2,7 @@
 #include "code_020689fc.h"
 
 void func_020046c0(u32 a, void *b) {
-    data_020859f8 = a;
+    data_020859f8 = (u32 *) a;
     func_02005b10(a);
 }
 

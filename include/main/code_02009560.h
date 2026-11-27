@@ -19,6 +19,11 @@ struct Unk02085e30 {
     /* 14 */ void *mUnk_14;
 };
 
+struct Unk02022cb4 {
+    /* 00 */ u8 pad_00[0x18];
+    /* 18 */ s32 mUnk_18;
+};
+
 extern u8 data_020887f8;
 extern u16 data_0208883c;
 extern s32 data_020262d0[];
@@ -72,7 +77,7 @@ void func_02009b64(void);
 BOOL func_02009b94(u32 a);
 void *func_02009bc8(u32 a);
 void *func_02009c14(u32 a, u8 b);
-void *func_02009c64(u32 a, u8 b);
+Unk02022cb4 *func_02009c64(u32 a, u8 b);
 void *func_02009cb4(u32 a);
 Unk02085e30 *func_02009cd4(u32 a);
 void func_02009d30(Unk02085e30 *a, s32 b);

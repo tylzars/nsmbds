@@ -64,7 +64,6 @@ extern s16 data_02080304[];
 
 extern "C" {
 s32 func_020202a0(void);
-void *func_02009c64(u32 a, u8 b);
 }
 
 u32 func_02008784(u32 a, void *b);

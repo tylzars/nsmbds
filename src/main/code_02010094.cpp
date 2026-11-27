@@ -317,19 +317,19 @@ BOOL func_020109c8(void) {
 }
 
 void func_02010a14(u8 a) {
-    data_02088858 = (Unk02010aa8 *) func_02010af0();
+    data_02088858 = func_02010af0();
     Unk02010aa8 *b = func_02010aa8();
     b->mUnk_1d = a;
     func_02001198(b);
 }
 
 void func_02010a3c(void) {
-    data_02088858 = (Unk02010aa8 *) func_02010af0();
+    data_02088858 = func_02010af0();
     func_0200f6b0();
 }
 
 void func_02010a60(void) {
-    data_02088858 = (Unk02010aa8 *) func_02010af0();
+    data_02088858 = func_02010af0();
     func_02001270();
 }
 

@@ -166,7 +166,7 @@ BOOL UnkStruct_020031f0::func_020032c8() {
             func_0200e7b8(0);
             func_0200e748();
             func_0201e00c();
-            p = data_02088850;
+            p = (u8 *) data_02088850;
             if (p[0x1d] == 0) {
                 p = NULL;
             }

@@ -89,7 +89,6 @@ void func_ov011_0212b384(Unk02020608 *a, u32 b);
 u32 func_0207e344(u32 a, u32 b);
 }
 
-void *func_02009c64(u32 a, u8 b);
 BOOL func_02006790(void);
 Unk02020608 *func_02020608(u32 a);
 
