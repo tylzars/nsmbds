@@ -319,7 +319,7 @@ void UnkStruct_020b5ad8::func_ov000_020b67a8() {
     y = data_ov010_02129438;
     if (y != mUnk_4c4) {
         mUnk_4c4 = y;
-        func_ov000_020b8364(this);
+        func_ov000_020b8364(this, y);
     }
 }
 

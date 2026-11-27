@@ -56,5 +56,5 @@ void func_ov000_020b8184(UnkStruct_020b5ad8 *a);
 void func_ov000_020b807c(UnkStruct_020b5ad8 *a);
 void func_ov000_020b7fe4(UnkStruct_020b5ad8 *a);
 void func_ov000_020b7f28(UnkStruct_020b5ad8 *a);
-void func_ov000_020b8364(UnkStruct_020b5ad8 *a);
+void func_ov000_020b8364(UnkStruct_020b5ad8 *a, s32 b);
 void func_ov054_02162f00(UnkStruct_02039208 *a, u8 b);

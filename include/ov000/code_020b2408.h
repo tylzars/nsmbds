@@ -7,10 +7,14 @@
 #include "ov000/code_020b2074.h"
 #include "ov000/code_020b29ac.h"
 #include "ov000/code_020bbbdc.h"
+#include "ov000/code_020b7f28_types.h"
 
 struct Unk020b2408D {
     /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u8 pad_02[10];
+    /* 0x02 */ u8 pad_02[2];
+    /* 0x04 */ u16 mUnk_04;
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ s32 mUnk_08;
 };
 
 class UnkStruct_020b2408 {
@@ -39,7 +43,14 @@ public:
     /* 0x722c */ u16 mUnk_722c[2];
     /* 0x7230 */ u8 pad_7230[0x7244 - 0x7230];
     /* 0x7244 */ Unk020bbbdcB mUnk_7244[2];
-    /* 0x7294 */ u8 pad_7294[0xa8f4 - 0x7294];
+    /* 0x7294 */ u8 pad_7294[0x76d8 - 0x7294];
+    /* 0x76d8 */ Unk020b7f28B mUnk_76d8[16];
+    /* 0x7818 */ u16 mUnk_7818;
+    /* 0x781a */ u8 pad_781a[2];
+    /* 0x781c */ s32 mUnk_781c[2];
+    /* 0x7824 */ u8 pad_7824[0xa8f0 - 0x7824];
+    /* 0xa8f0 */ u8 mUnk_a8f0[2];
+    /* 0xa8f2 */ u8 pad_a8f2[2];
     /* 0xa8f4 */ Unk020bbbdcJ mUnk_a8f4[2];
 };
 

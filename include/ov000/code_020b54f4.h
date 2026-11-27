@@ -5,6 +5,7 @@
 #include "code_0204baf0.h"
 #include "code_02066e64.h"
 #include "ov000/code_020b4d94.h"
+#include "ov000/code_020b7f28_types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0201e64c.h"
 
@@ -68,6 +69,12 @@ public:
     void func_ov000_020b7194(void);
     void func_ov000_020b7264(void);
     void func_ov000_020b72a4(void);
+    void func_ov000_020b73d4(void);
+    void func_ov000_020b74a4(void);
+    void func_ov000_020b75b4(void);
+    void func_ov000_020b76c4(void);
+    void func_ov000_020b7764(void);
+    void func_ov000_020b784c(void);
     void func_ov000_020b9304(s32 a, s32 b, s32 c);
     void func_ov000_020b9aa8(s32 a, s32 b, s32 c, s32 d);
 
@@ -78,12 +85,18 @@ public:
     /* 0x494 */ u8 pad_494[0x4ac - 0x494];
     /* 0x4ac */ Unk020b659cB mUnk_4ac[2];
     /* 0x4c4 */ u16 mUnk_4c4;
-    /* 0x4c6 */ u8 pad_4c6[2];
+    /* 0x4c6 */ u16 mUnk_4c6;
     /* 0x4c8 */ u8 mUnk_4c8;
-    /* 0x4c9 */ u8 pad_4c9[0x4d2 - 0x4c9];
+    /* 0x4c9 */ u8 pad_4c9;
+    /* 0x4ca */ u16 mUnk_4ca;
+    /* 0x4cc */ u8 pad_4cc[2];
+    /* 0x4ce */ u16 mUnk_4ce;
+    /* 0x4d0 */ u16 mUnk_4d0;
     /* 0x4d2 */ u16 mUnk_4d2;
     /* 0x4d4 */ u16 mUnk_4d4;
-    /* 0x4d6 */ u8 pad_4d6[0x4de - 0x4d6];
+    /* 0x4d6 */ u16 mUnk_4d6;
+    /* 0x4d8 */ u16 mUnk_4d8;
+    /* 0x4da */ u8 pad_4da[0x4de - 0x4da];
     /* 0x4de */ u16 mUnk_4de;
     /* 0x4e0 */ u16 mUnk_4e0;
     /* 0x4e2 */ u16 mUnk_4e2;
@@ -106,7 +119,9 @@ public:
     /* 0x5ac */ s32 mUnk_5ac[2];
     /* 0x5b4 */ u8 pad_5b4[0xc];
     /* 0x5c0 */ Unk020b5ad8A mUnk_5c0[2];
-    /* 0x638 */ u8 pad_638[0xa864 - 0x638];
+    /* 0x638 */ u8 pad_638[0x7294 - 0x638];
+    /* 0x7294 */ Unk020b7f28A mUnk_7294[2];
+    /* 0x731c */ u8 pad_731c[0xa864 - 0x731c];
     /* 0xa864 */ u8 mUnk_a864[2][0x30];
     /* 0xa8c4 */ u8 pad_a8c4[0xa940 - 0xa8c4];
     /* 0xa940 */ s32 mUnk_a940;
