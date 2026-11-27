@@ -2,3 +2,13 @@
     .rodata     start:0x02080224 end:0x02080240 kind:rodata align:4
     .data       start:0x02080240 end:0x02085880 kind:data align:32
     .bss        start:0x02085880 end:0x02085880 kind:bss align:32
+
+// provisional: file name and boundaries
+libs/spl/src/code_0205339c.c:
+    complete
+    .text       start:0x0205339c end:0x020533dc
+
+// provisional: file name and boundaries
+libs/spl/src/code_02055710.c:
+    complete
+    .text       start:0x02055710 end:0x0205582c
