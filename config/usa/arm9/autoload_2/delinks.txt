@@ -44,6 +44,10 @@ libs/autoload_2/src/code_02048890.c:
     .text       start:0x02048890 end:0x020494f8
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_020494f8.c:
+    .text       start:0x020494f8 end:0x0204a1cc
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_0204a1cc.c:
     .text       start:0x0204a1cc end:0x0204ae54
 
