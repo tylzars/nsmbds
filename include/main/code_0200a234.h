@@ -50,6 +50,7 @@ struct Unk0208b168 {
     /* 18 */ u16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;
+    /* 1e */ u16 mUnk_1e;
 };
 
 extern u8 data_02087630;

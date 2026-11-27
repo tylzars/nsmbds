@@ -304,7 +304,9 @@ public:
 
     /* 0x04 */ u8 pad_004[8];
     /* 0x0c */ u16 mUnk_0c;
-    /* 0x0e */ u8 pad_00e[0x4e];
+    /* 0x0e */ u8 pad_00e;
+    /* 0x0f */ u8 mUnk_0f;
+    /* 0x10 */ u8 pad_010[0x4c];
 };
 
 class UnkStruct_0203bce0 : public UnkStruct_0201325c {
