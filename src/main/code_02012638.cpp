@@ -33,7 +33,7 @@ void func_020131d8(u32 a) {
 
 void func_020131a8(void *a, s32 b) {
     if (b == 1) {
-        func_0204d08c();
+        func_0204d08c(a);
     }
     func_0204d1b8(a, b);
 }
@@ -46,8 +46,8 @@ Unk02013168 *func_02013188(void) {
     return p;
 }
 
-Unk02013168 *func_02013168(void) {
-    Unk02013168 *p = func_0204c908();
+Unk02013168 *func_02013168(u32 a, u32 b, u32 c) {
+    Unk02013168 *p = func_0204c908(a, b, c);
     if (p->mUnk_0f != 0) {
         return 0;
     }
@@ -58,14 +58,14 @@ void func_02013164(void) {
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
-    mUnk_00 = data_0203bce0;
+    *(void **) this = data_0203bce0;
     func_0204d23c(this);
     operator delete(this);
     return this;
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201311c() {
-    mUnk_00 = data_0203bce0;
+    *(void **) this = data_0203bce0;
     func_0204d23c(this);
     return this;
 }

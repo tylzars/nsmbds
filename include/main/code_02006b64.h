@@ -2,6 +2,7 @@
 
 #include "code_01ffbcac.h"
 #include "types.h"
+#include "main/code_020076ac.h"
 
 extern u8 data_02085a5c;
 extern u8 data_02085a64;
@@ -48,7 +49,7 @@ extern s32 data_02085c34;
 extern u32 data_02085c30;
 extern s32 data_02085c2c;
 extern s32 data_02085b10;
-extern s32 data_02085b14;
+extern UnkStruct_020076ac *data_02085b14;
 extern void (*data_02085b18)(void);
 extern u16 data_0203bd34;
 extern s32 data_ov000_020cad40;

@@ -108,7 +108,7 @@ void func_02021654(void);
 void func_0200a594(void);
 void func_02006fac(void);
 BOOL func_02006fb8(void);
-void func_020132a0(void);
+u32 func_020132a0(void);
 void func_02014a44(void);
 void func_0201031c(void);
 void func_02010094(void);

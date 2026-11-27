@@ -255,6 +255,8 @@ public:
     UnkStruct_0201325c();
     virtual ~UnkStruct_0201325c();
     void func_0201325c();
+    UnkStruct_0201325c *func_0201311c();
+    UnkStruct_0201325c *func_0201313c();
 
     /* 0x04 */ u8 pad_004[0x58];
     /* 0x5c */ s32 mUnk_5c;
@@ -262,7 +264,19 @@ public:
     /* 0x64 */ UnkStruct_02003878 mUnk_64;
 };
 
-class UnkStruct_020031f0 : public UnkStruct_0201325c {
+class UnkStruct_0203bce0 : public UnkStruct_0201325c {
+public:
+    UnkStruct_0203bce0() {}
+    virtual ~UnkStruct_0203bce0() {}
+};
+
+class UnkStruct_020137b8 : public UnkStruct_0203bce0 {
+public:
+    UnkStruct_020137b8();
+    virtual ~UnkStruct_020137b8();
+};
+
+class UnkStruct_020031f0 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020031f0() {}
     virtual ~UnkStruct_020031f0();

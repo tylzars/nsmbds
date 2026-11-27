@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020018ec.h"
 #include "main/code_020076ac.h"
 
 struct Unk02088c20 {
@@ -91,15 +92,6 @@ struct Unk02013168 {
     /* 0f */ u8 mUnk_0f;
 };
 
-class UnkStruct_0201325c {
-public:
-    /* 00 */ void *mUnk_00;
-
-    UnkStruct_0201325c *func_0201311c();
-    UnkStruct_0201325c *func_0201313c();
-    static void operator delete(void *p);
-};
-
 extern Unk02088bdcFull data_02088bdc;
 extern Unk02088e24 data_02088e24;
 extern Unk02088f18 data_02088f18;
@@ -144,10 +136,10 @@ void MI_CpuFill8(void *dst, u8 data, u32 size);
 s32 func_0204c568(void *a, s32 b, s32 c);
 s32 func_0204c114(void *a, s32 b, s32 c);
 void func_0204dae8(s32 a);
-Unk02013168 *func_0204c908(void);
+Unk02013168 *func_0204c908(u32 a, u32 b, u32 c);
 Unk02013168 *func_0204c920(void);
 void func_0204d23c(void *a);
-void func_0204d08c(void);
+void func_0204d08c(void *a);
 void func_0204d1b8(void *a, s32 b);
 void func_02060fac(void);
 void func_0206106c(void);
@@ -215,7 +207,7 @@ void func_02013090(void);
 u32 func_020130b4(void);
 void func_02013100(void);
 void func_02013164(void);
-Unk02013168 *func_02013168(void);
+Unk02013168 *func_02013168(u32 a, u32 b, u32 c);
 Unk02013168 *func_02013188(void);
 void func_020131a8(void *a, s32 b);
 void func_020131d8(u32 a);

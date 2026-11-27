@@ -40,7 +40,7 @@ u32 func_02009478(u32 *a);
 void func_02008ff4(void);
 void func_0200765c(const void *a, u32 b);
 void func_02007684(const void *a, u32 b);
-void func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
+s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
 s32 func_02013bd0(UnkStruct_020076ac *a);
 s32 func_02008e54(FSFile *a, u32 b);
 s32 func_02008e00(void *a);

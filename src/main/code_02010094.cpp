@@ -165,7 +165,7 @@ void func_02010444(u32 a) {
     data_02088820 = 1;
     data_02088834 = 0;
     data_02088824 = 0;
-    data_02088850 = (u8 *) func_02044a8c(data_0208882c * 30, 32);
+    data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
     MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
     data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
     MI_CpuFill8(data_02088854, 0, data_0208882c);

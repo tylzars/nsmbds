@@ -2,27 +2,15 @@
 
 #include "code_02066804.h"
 #include "main/code_0200bed4.h"
+#include "main/code_0200e73c.h"
 #include "types.h"
 
-struct Unk02088850;
 
 struct Unk02044444 {
     u16 mUnk_00;
     u16 mUnk_02;
     u16 mUnk_04;
     u16 mUnk_06;
-};
-
-struct Unk020888e0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08[0x1c];
-    /* 24 */ u8 mUnk_24;
-    /* 25 */ u8 mUnk_25[0x19];
 };
 
 struct Unk020106d4 {
@@ -78,7 +66,6 @@ extern u16 data_02088840;
 extern u16 data_02088844;
 extern u16 data_02088848;
 extern u8 data_0208884c[];
-extern u8 *data_02088850;
 extern u8 *data_02088854;
 extern Unk02010aa8 *data_02088858;
 extern void (*data_02088860)(void);
@@ -90,7 +77,6 @@ extern u8 data_020887f4;
 extern u8 data_020887f8;
 extern u8 data_020888e8[];
 extern u8 data_020888fe[];
-extern Unk020888e0 data_020888e0;
 extern Unk0200bed4Cell data_0203abb0;
 extern s8 data_0203bcd4;
 extern Unk02010aa8 data_0203ac68;
@@ -102,6 +88,7 @@ extern u8 data_0203ae98[];
 extern "C" {
 u64 func_01ffa9a0(void);
 u32 func_02044644(void);
+void func_0200f474(Unk02088850 *a);
 void func_02044444(Unk02044444 *a);
 BOOL func_02046bb4(void);
 void func_020468c4(u32 a);
@@ -132,7 +119,6 @@ void func_020014ec(void);
 void func_020114b4(void);
 void func_0200ef4c(void);
 void func_0201157c(void);
-void func_0200f474(Unk02088850 *a);
 void func_020116fc(void);
 u32 func_0200ebe0(void);
 void func_02001198(void);

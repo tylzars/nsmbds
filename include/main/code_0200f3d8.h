@@ -1,21 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200e73c.h"
 #include "code_02066804.h"
 #include "code_0206f53c.h"
-
-struct Unk0200fae0Chars {
-    /* 00 */ u16 mUnk_00[10];
-};
-
-struct Unk02088850 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ Unk0200fae0Chars mUnk_02;
-    /* 16 */ u8 mUnk_16[6];
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
-};
 
 struct Unk02046e98 {
     /* 00 */ u8 pad_00[4];
@@ -42,13 +30,10 @@ extern u8 data_02088830;
 extern u16 data_0208883c;
 extern u16 data_02088840;
 extern u16 data_02088844;
-extern Unk02088850 *data_02088850;
 extern u8 *data_02088854;
 extern void *data_02088858;
 extern void (*data_02088860)(void);
 extern s32 data_02088874;
-extern u8 data_02088898;
-extern u8 data_020888e0[];
 extern u8 data_0203ab88[];
 
 extern "C" {

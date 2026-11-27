@@ -18,7 +18,7 @@ u32 func_020132a0(void) {
     if (a == 0x146) {
         func_0200514c(0x10101);
     }
-    r = func_02013168(data_0203bd30, data_02088f38, 1);
+    r = (s32) func_02013168(data_0203bd30, data_02088f38, 1);
     if (r == 0) {
         return 0;
     }
