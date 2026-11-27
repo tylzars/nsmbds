@@ -782,7 +782,7 @@ __sinit_ov000_020c3144 kind:function(arm,size=0x50) addr:0x020c3144
 __sinit_ov000_020c3194 kind:function(arm,size=0x288) addr:0x020c3194
 __sinit_ov000_020c341c kind:function(arm,size=0x150) addr:0x020c341c
 __sinit_ov000_020c356c kind:function(arm,size=0x109c) addr:0x020c356c
-__sinit_ov000_020c4608 kind:function(arm,size=0x75c) addr:0x020c4608
+__sinit_code_020c4608.cpp kind:function(arm,size=0x75c) addr:0x020c4608
 __sinit_ov000_020c4d64 kind:function(arm,size=0x120) addr:0x020c4d64
 .p__sinit_ov000_020c2fd8 kind:data(word) addr:0x020c4e84
 .p__sinit_ov000_020c2fdc kind:data(word) addr:0x020c4e88
