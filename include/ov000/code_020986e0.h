@@ -66,7 +66,7 @@ public:
     virtual BOOL func_ov000_0209da58();
     virtual void func_v11();
     virtual void func_v12();
-    virtual void func_v13();
+    virtual s32 func_v13(s32 a, s32 b);
     virtual void func_v14();
     virtual void func_v15();
     virtual void func_v16();

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov013/unk_types.h"
+#include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02021108.h"
@@ -91,6 +92,26 @@ public:
     BOOL func_ov013_02130c24();
     BOOL func_ov013_02130c78();
     BOOL func_ov013_02130e34();
+    void func_ov013_02131158();
+    void func_ov013_021311c4();
+    void func_ov013_02131230();
+    void func_ov013_0213128c();
+    void func_ov013_021312e4();
+    void func_ov013_0213132c();
+    void func_ov013_02131370();
+    void func_ov013_02131408();
+    void func_ov013_021314a4();
+    void func_ov013_02131504();
+    BOOL func_ov013_02131d0c();
+    void func_ov013_02131d5c();
+    void func_ov013_02131d7c();
+    BOOL func_ov013_02131dc8();
+    BOOL func_ov013_02131fb0();
+    BOOL func_ov013_021322f4();
+    BOOL func_ov013_02132570();
+    void func_ov013_021328bc();
+    void func_ov013_021328e4();
+    void func_ov013_0213290c();
 
     /* 30c */ UnkStruct_02039208 mUnk_30c;
     /* 31c */ UnkStruct_02039208 mUnk_31c;
@@ -101,16 +122,27 @@ public:
     /* 384 */ UnkStruct_020391e8 mUnk_384;
     /* 390 */ UnkStruct_020391e8 mUnk_390;
     /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ u8 pad_3a8[0x3f4 - 0x3a8];
+    /* 3a8 */ u8 pad_3a8[0x3b4 - 0x3a8];
+    /* 3b4 */ s32 mUnk_3b4;
+    /* 3b8 */ u8 pad_3b8[0x3e6 - 0x3b8];
+    /* 3e6 */ u8 mUnk_3e6;
+    /* 3e7 */ u8 pad_3e7[0x3f4 - 0x3e7];
     /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
     /* 4b8 */ UnkStruct_020194e0 mUnk_4b8;
     /* 560 */ UnkStruct_02019948 mUnk_560[6];
     /* 8c0 */ UnkStruct_0212fae0 mUnk_8c0[8];
     /* 9e0 */ Unk0212f900A mUnk_9e0;
     /* 9e8 */ void (UnkStruct_021388a8::*mUnk_9e8)();
-    /* 9f0 */ u8 pad_9f0[0xa28 - 0x9f0];
+    /* 9f0 */ u8 pad_9f0[0xa08 - 0x9f0];
+    /* a08 */ void (UnkStruct_021388a8::*mUnk_a08)();
+    /* a10 */ u8 pad_a10[0xa20 - 0xa10];
+    /* a20 */ void (UnkStruct_021388a8::*mUnk_a20)();
     /* a28 */ void (UnkStruct_021388a8::*mUnk_a28)();
-    /* a30 */ u8 pad_a30[0xa68 - 0xa30];
+    /* a30 */ u8 pad_a30[0xa60 - 0xa30];
+    /* a60 */ s8 mUnk_a60;
+    /* a61 */ u8 pad_a61[1];
+    /* a62 */ s16 mUnk_a62;
+    /* a64 */ u8 pad_a64[0xa68 - 0xa64];
     /* a68 */ s8 mUnk_a68;
     /* a69 */ s8 mUnk_a69;
     /* a6a */ s8 mUnk_a6a;
@@ -119,25 +151,45 @@ public:
     /* a7c */ UnkStruct_02039208 mUnk_a7c;
     /* a8c */ UnkStruct_02039208 mUnk_a8c;
     /* a9c */ UnkStruct_02039208 mUnk_a9c;
-    /* aac */ u8 pad_aac[0xab5 - 0xaac];
+    /* aac */ s32 mUnk_aac;
+    /* ab0 */ u8 pad_ab0[0xab4 - 0xab0];
+    /* ab4 */ u8 mUnk_ab4;
     /* ab5 */ s8 mUnk_ab5;
-    /* ab6 */ u8 pad_ab6[0xac4 - 0xab6];
+    /* ab6 */ u8 pad_ab6[2];
+    /* ab8 */ s32 mUnk_ab8;
+    /* abc */ s32 mUnk_abc;
+    /* ac0 */ u8 pad_ac0[0xac4 - 0xac0];
     /* ac4 */ s8 mUnk_ac4;
     /* ac5 */ u8 pad_ac5;
     /* ac6 */ u16 mUnk_ac6;
-    /* ac8 */ u8 pad_ac8[0xad1 - 0xac8];
+    /* ac8 */ u8 pad_ac8[0xacc - 0xac8];
+    /* acc */ s32 mUnk_acc;
+    /* ad0 */ u8 pad_ad0[0xad1 - 0xad0];
     /* ad1 */ s8 mUnk_ad1;
     /* ad2 */ u16 mUnk_ad2;
-    /* ad4 */ u8 pad_ad4[0xad7 - 0xad4];
+    /* ad4 */ u8 pad_ad4[1];
+    /* ad5 */ u8 mUnk_ad5;
+    /* ad6 */ u8 mUnk_ad6;
     /* ad7 */ s8 mUnk_ad7;
-    /* ad8 */ u8 pad_ad8[2];
+    /* ad8 */ u16 mUnk_ad8;
     /* ada */ u16 mUnk_ada;
     /* adc */ u8 pad_adc[2];
     /* ade */ s16 mUnk_ade;
-    /* ae0 */ u8 pad_ae0[0xaec - 0xae0];
-    /* aec */ u8 mUnk_aec[0xb0];
-    /* b9c */ u8 mUnk_b9c[0xb0];
+    /* ae0 */ u8 pad_ae0[2];
+    /* ae2 */ s16 mUnk_ae2;
+    /* ae4 */ s16 mUnk_ae4;
+    /* ae6 */ s16 mUnk_ae6;
+    /* ae8 */ s8 mUnk_ae8;
+    /* ae9 */ u8 pad_ae9[0xaec - 0xae9];
+    /* aec */ u8 mUnk_aec[0x14];
+    /* b00 */ Unk020a47a0 mUnk_b00;
+    /* b1c */ u8 pad_b1c[0xb9c - 0xb1c];
+    /* b9c */ u8 mUnk_b9c[0x14];
+    /* bb0 */ Unk020a47a0 mUnk_bb0;
+    /* bcc */ u8 pad_bcc[0xc4c - 0xbcc];
     /* c4c */ UnkStruct_020a8140 mUnk_c4c;
+    /* ca0 */ u8 pad_ca0[0xd04 - 0xca0];
+    /* d04 */ s32 mUnk_d04;
 };
 
 void func_ov013_0213885c(s32 a);
