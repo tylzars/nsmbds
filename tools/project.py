@@ -77,6 +77,15 @@ PATH_COMPILERS = {
     # verified 11-27 (docs/compiler.md, "Library files on 1.2/sp3"): every autoload_2 file has functions that match
     # only on 1.2/sp3 (= sp4) and none only on base; ITCM files are set one by one
     "libs/autoload_2/": "1.2/sp3",
+    "libs/autoload_2/src/code_02062f5c.c": "1.2/base",
+    "libs/autoload_2/src/code_0206320c.c": "1.2/base",
+    "libs/autoload_2/src/code_02063b4c.c": "1.2/base",
+    "libs/autoload_2/src/code_02064120.c": "1.2/base",
+    "libs/autoload_2/src/code_02064dd8.c": "1.2/base",
+    "libs/autoload_2/src/code_02065778.c": "1.2/base",
+    "libs/autoload_2/src/code_02065a28.c": "1.2/base",
+    "libs/autoload_2/src/code_02065d40.c": "1.2/base",
+    "libs/autoload_2/src/code_02065e40.c": "1.2/base",
     "libs/autoload_2/src/code_02072498.c": "1.2/base",
     "libs/autoload_2/src/code_02072fc4.c": "1.2/base",
     "libs/autoload_2/src/code_02077340.c": "1.2/base",
