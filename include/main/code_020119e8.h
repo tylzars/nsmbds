@@ -1,13 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk0208b168_020119e8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[0x16];
-    /* 1a */ s16 mUnk_1a;
-};
+#include "main/code_0200a234.h"
 
 struct Unk02012038 {
     /* 00 */ u32 mUnk_00;
@@ -19,7 +13,6 @@ struct Unk02012038 {
 extern s32 data_02085a90;
 extern s32 data_02085a84;
 extern s32 data_02085a7c;
-extern s32 data_02085aa4;
 extern u16 data_02088b4c;
 extern u16 data_02088b50;
 extern s32 data_02088b54;
@@ -43,7 +36,6 @@ extern s32 data_020cad40;
 extern s32 data_020cadb4[];
 extern s32 data_020cae1c[];
 extern s32 data_020cad94[];
-extern Unk0208b168_020119e8 *data_0208b168[];
 extern u32 data_0203aeb0[][2];
 extern u32 data_0203aeb4[][2];
 extern u8 data_02037450[];

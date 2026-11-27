@@ -1,20 +1,18 @@
 #include "main/code_0201b518.h"
 
+inline UnkStruct_020030d8::UnkStruct_020030d8() {
+}
+
+inline UnkStruct_020030d8::~UnkStruct_020030d8() {
+}
+
 UnkStruct_0201c0f4::UnkStruct_0201c0f4() {
-    mUnk_14.mUnk_00 = data_020391e8;
-    mUnk_20.mUnk_00 = data_020391e8;
-    mUnk_2c.mUnk_00 = data_020391e8;
-    mUnk_38.mUnk_00 = data_020391e8;
     func_0201c0d8();
     mUnk_4e = 0;
 }
 
 UnkStruct_0201c0f4::~UnkStruct_0201c0f4() {
     func_0201c01c();
-    mUnk_38.mUnk_00 = data_020391e8;
-    mUnk_2c.mUnk_00 = data_020391e8;
-    mUnk_20.mUnk_00 = data_020391e8;
-    mUnk_14.mUnk_00 = data_020391e8;
 }
 
 void UnkStruct_0201c0f4::func_0201c0d8() {
@@ -69,10 +67,10 @@ void UnkStruct_0201c0f4::func_v3() {
     s64 c;
     s32 dx;
     s32 dy;
-    Unk0201b518C *n;
-    Unk0201b518A *o;
+    Unk0201b0e8B *n;
+    Unk0200b2ac *o;
 
-    i = (mUnk_4c >> 4) * 2;
+    i = ((u16) mUnk_4c >> 4) * 2;
     n = mUnk_10;
     dy = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
     s = data_02080304[i];
@@ -113,11 +111,10 @@ void UnkStruct_0201c0f4::func_v4() {
 }
 
 UnkStruct_020030e8::UnkStruct_020030e8() {
-    mUnk_58.mUnk_00 = data_020391e8;
     mUnk_50 = 0;
 }
 
-void UnkStruct_020030e8::func_0201bd60(Unk0201b518B *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, Unk0201b518A *i) {
+void UnkStruct_020030e8::func_0201bd60(Unk0201a834A *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, UnkStruct_020030d8 *i) {
     mUnk_04 = a;
     if (i == 0) {
         mUnk_58.mUnk_04 = b;
@@ -138,7 +135,7 @@ void UnkStruct_020030e8::func_0201bd60(Unk0201b518B *a, s32 b, s32 c, s32 d, s32
     func_v2();
 }
 
-void UnkStruct_020030e8::func_0201bc50(Unk0201b518B *a, Unk0201bc50A *b, Unk0201b518A *c) {
+void UnkStruct_020030e8::func_0201bc50(Unk0201a834A *a, Unk0201bc50A *b, UnkStruct_020030d8 *c) {
     mUnk_04 = a;
     if (c == 0) {
         mUnk_58.mUnk_04 = b->mUnk_00;
@@ -184,9 +181,9 @@ void UnkStruct_020030e8::func_v2() {
     s32 s;
     s32 c;
     s32 m;
-    Unk0201b518A *p;
+    UnkStruct_020030d8 *p;
 
-    i = (mUnk_4c >> 4) * 2;
+    i = ((u16) mUnk_4c >> 4) * 2;
     p = &mUnk_04->mUnk_5c;
     mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
     mUnk_38.mUnk_08 = mUnk_20.mUnk_08;
@@ -206,14 +203,12 @@ void UnkStruct_020030e8::func_v2() {
 }
 
 UnkStruct_020030a4::UnkStruct_020030a4() {
-    mUnk_58.mUnk_00 = data_020391e8;
-    mUnk_64.mUnk_00 = data_020391e8;
     mUnk_50 = 2;
 }
 
-void UnkStruct_020030a4::func_0201b964(Unk0201b518B *a, Unk0201b518A *b, Unk0201b518A *c) {
-    Unk0201b518A t;
-    Unk0201b518A u;
+void UnkStruct_020030a4::func_0201b964(Unk0201a834A *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c) {
+    Unk0200b2ac t;
+    Unk0200b2ac u;
 
     mUnk_04 = a;
     t.mUnk_00 = data_020391e8;
@@ -229,7 +224,7 @@ void UnkStruct_020030a4::func_0201b964(Unk0201b518B *a, Unk0201b518A *b, Unk0201
     mUnk_44 = func_02045e10(&mUnk_2c);
 }
 
-void UnkStruct_020030a4::func_0201b918(Unk0201b518B *a, s32 b, s32 c, s32 d, s32 e) {
+void UnkStruct_020030a4::func_0201b918(Unk0201a834A *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     func_v2();
@@ -239,7 +234,7 @@ void UnkStruct_020030a4::func_0201b918(Unk0201b518B *a, s32 b, s32 c, s32 d, s32
 // non-matching: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip, [r0, #92]` taking the loaded registers,
 // not `ldr ip, [r1, #4]`, `ldr r3, [r2, #4]` and `cmp ip, r3` with `ldr r3, [r1, #4]` and `ldr r3, [r2, #4]` reloaded before each `str r3, [r0, #92]`;
 // size 0x50 vs 0x58
-void UnkStruct_020030a4::func_0201b8c0(Unk0201b518A *a, Unk0201b518A *b) {
+void UnkStruct_020030a4::func_0201b8c0(Unk0200b2ac *a, Unk0200b2ac *b) {
     if (a->mUnk_04 < b->mUnk_04) {
         mUnk_58.mUnk_04 = a->mUnk_04;
         mUnk_58.mUnk_08 = a->mUnk_08;
@@ -269,7 +264,7 @@ void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
 
 void UnkStruct_020030a4::func_v2() {
     s32 m;
-    Unk0201b518A *p;
+    UnkStruct_020030d8 *p;
 
     p = &mUnk_04->mUnk_5c;
     mUnk_38.mUnk_04 = mUnk_20.mUnk_04;
@@ -289,18 +284,12 @@ void UnkStruct_020030a4::func_v2() {
 }
 
 UnkStruct_0201afec::UnkStruct_0201afec() {
-    mUnk_58.mUnk_00 = data_020391e8;
-    mUnk_64.mUnk_00 = data_020391e8;
-    mUnk_70.mUnk_00 = data_020391e8;
-    mUnk_7c.mUnk_00 = data_020391e8;
-    mUnk_88.mUnk_00 = data_020391e8;
-    mUnk_94.mUnk_00 = data_020391e8;
     mUnk_50 = 4;
 }
 
-void UnkStruct_0201afec::func_0201b6d4(Unk0201b518B *a, Unk0201b518A *b, Unk0201b518A *c, Unk0201b518A *d, Unk0201b518A *e) {
-    Unk0201b518A t;
-    Unk0201b518A u;
+void UnkStruct_0201afec::func_0201b6d4(Unk0201a834A *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
+    Unk0200b2ac t;
+    Unk0200b2ac u;
 
     mUnk_04 = a;
     t.mUnk_00 = data_020391e8;
@@ -323,7 +312,7 @@ void UnkStruct_0201afec::func_0201b6d4(Unk0201b518B *a, Unk0201b518A *b, Unk0201
 // non-matching: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip, [r0, #92]` taking the loaded registers,
 // not `ldr ip, [r1, #4]`, `ldr r3, [r2, #4]` and `cmp ip, r3` with `ldr r3, [r1, #4]` and `ldr r3, [r2, #4]` reloaded before each `str r3, [r0, #92]`;
 // size 0x50 vs 0x58
-void UnkStruct_0201afec::func_0201b67c(Unk0201b518A *a, Unk0201b518A *b) {
+void UnkStruct_0201afec::func_0201b67c(Unk0200b2ac *a, Unk0200b2ac *b) {
     if (a->mUnk_04 < b->mUnk_04) {
         mUnk_58.mUnk_04 = a->mUnk_04;
         mUnk_58.mUnk_08 = a->mUnk_08;
@@ -338,7 +327,7 @@ void UnkStruct_0201afec::func_0201b67c(Unk0201b518A *a, Unk0201b518A *b) {
 }
 
 void UnkStruct_0201afec::func_v2() {
-    Unk0201b518A *p;
+    UnkStruct_020030d8 *p;
     s32 d;
 
     p = &mUnk_04->mUnk_5c;

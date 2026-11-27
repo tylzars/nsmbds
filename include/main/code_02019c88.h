@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020018ec.h"
+#include "main/code_020030d8.h"
 
 class UnkStruct_0201a544;
 
@@ -59,31 +59,6 @@ public:
     /* 58 */ s32 mUnk_58[3];
     /* 64 */ s16 mUnk_64[3];
     /* 6a */ u8 pad_6a[2];
-};
-
-class UnkStruct_02019c18 : public UnkStruct_0201a524 {
-public:
-    virtual ~UnkStruct_02019c18();
-    virtual s32 func_v2();
-    void func_0201a020(s16 a);
-    void func_0201a034(UnkStruct_0201a544 *a);
-    void func_0201a0e4();
-    void func_0201a1fc();
-    void func_0201a2f8(Unk02019d20 *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Unk02019e18 *h, u8 i, u8 j);
-
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s16 mUnk_58;
 };
 
 typedef u32 (UnkStruct_0201a544::*Unk0201a544Fn)(s32);

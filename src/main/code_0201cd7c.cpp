@@ -1,5 +1,11 @@
 #include "main/code_0201cd7c.h"
 
+inline UnkStruct_020030d8::UnkStruct_020030d8() {
+}
+
+inline UnkStruct_020030d8::~UnkStruct_020030d8() {
+}
+
 void UnkStruct_0201d9b8::func_0201da00() {
     mUnk_00 = data_0203c628;
     mUnk_1c.mUnk_00 = data_020391e8;
@@ -221,7 +227,7 @@ s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
 // non-matching: the sum of the call result and the offset has swapped operands (add r9, r9, r0), and at both exits the original resets the vtable of the local copy first and the local struct word second, ours the reverse (9 words)
 s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
     UnkStruct_02039208 *m;
-    Unk020391e8 l;
+    UnkStruct_020030d8 l;
     u16 h;
     s32 g;
     s32 x1;
@@ -236,12 +242,10 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     s32 t;
 
     m = mUnk_08;
-    l.mUnk_00 = data_020391e8;
     h = a->mUnk_4e;
     if (h & 0x200) {
         t = mUnk_04->mUnk_11c == 1;
         if (t == 0) {
-            l.mUnk_00 = data_020391e8;
             return 0;
         }
     }
@@ -315,11 +319,9 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
                 mUnk_28 -= 0x8000;
             }
             m->mUnk_08 = y1;
-            l.mUnk_00 = data_020391e8;
             return 1;
         }
     }
-    l.mUnk_00 = data_020391e8;
     return 0;
 }
 

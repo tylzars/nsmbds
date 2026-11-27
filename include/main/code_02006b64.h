@@ -75,7 +75,7 @@ void func_0202047c(u32 a, u32 b);
 void func_02020444(u32 a, u32 b);
 void func_0202018c(s8 a, u32 b);
 void func_02020164(s8 a, u32 b);
-void func_0201df90(u32 a, u32 b, u32 c);
+void func_0201df90(s32 a, s32 b, s32 c);
 void func_02044308(void *a, u32 b);
 void func_020068f0(u32 a);
 void func_02020628(void);

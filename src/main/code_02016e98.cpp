@@ -5,7 +5,6 @@ void UnkStruct_02017768::func_02017a80() {
     mUnk_ac = -1;
 }
 
-// non-matching: the data_0203c2c4 pointer is in r5 and the copy of param a into r4 comes before the second word load, where the original keeps the pointer in r4 and copies a after both loads
 void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
     Unk02015258 *p;
     u32 n;
@@ -116,9 +115,8 @@ void UnkStruct_02017768::func_020175c0(Unk020148b4C *a, s32 b, Unk020148b4B *c, 
 }
 
 void func_02017560(void) {
-    Unk02018114 v;
+    UnkStruct_02017768 v;
 
-    func_02018114(&v);
     data_0208adbc = &v;
     func_0201739c();
     func_020051ec();
@@ -126,19 +124,16 @@ void func_02017560(void) {
     func_02017314();
     data_02039824 = func_02017274;
     func_02005198();
-    func_02018104(&v);
 }
 
 void func_02017510(void) {
-    Unk02018114 v;
+    UnkStruct_02017768 v;
 
-    func_02018114(&v);
     data_0208adbc = &v;
     func_0201739c();
     func_02017314();
     data_02039824 = func_02017274;
     func_02005198();
-    func_02018104(&v);
 }
 
 static inline BOOL func_02017274_inline(void) {
@@ -164,9 +159,9 @@ void func_0201739c(void) {
     MIi_CpuClear16(0x7fff, (void *) (HW_OBJ_PLTT + 0x1e), 2);
     MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
-    func_020180c0(data_0208adbc, 2);
+    data_0208adbc->func_020180c0(2);
     v = func_02017274_inline() ? 0x13 : 0x12;
-    func_02017bb0(data_0208adbc, &v);
+    data_0208adbc->func_02017bb0(&v);
     func_02014a44();
     func_02011e3c(0);
 }
@@ -174,7 +169,7 @@ void func_0201739c(void) {
 void func_02017314(void) {
     func_0200a594();
     func_02006fac();
-    func_02018060(data_0208adbc);
+    data_0208adbc->func_02018060();
     data_0208b668++;
     func_02005910();
     func_02010094();
@@ -184,7 +179,7 @@ void func_02017314(void) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     func_0200a594();
     func_02006fac();
-    func_02018060(data_0208adbc);
+    data_0208adbc->func_02018060();
     data_0208b668++;
 }
 
@@ -195,7 +190,7 @@ s32 func_02017274(void) {
     func_02006f6c();
     func_0200a594();
     func_02006fac();
-    func_02018060(data_0208adbc);
+    data_0208adbc->func_02018060();
     if (!func_02017274_inline()) {
         if (data_02087650[data_02087634].mUnk_00 & 1) {
             func_0200514c(0x10100);

@@ -19,14 +19,9 @@ struct Unk02026684 {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk0203c2c4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
+class UnkStruct_02017768;
 
-struct Unk02018114 {
-    /* 00 */ u8 pad_00[0xb4];
-};
+typedef void (UnkStruct_02017768::*Unk02017768Fn)();
 
 class UnkStruct_020171a0 {
 public:
@@ -53,6 +48,8 @@ public:
 
 class UnkStruct_02017768 {
 public:
+    UnkStruct_02017768();
+    virtual ~UnkStruct_02017768();
     void func_020175c0(Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
     void func_02017768();
     void func_020177c0();
@@ -62,10 +59,21 @@ public:
     void func_0201795c();
     void func_020179a0(s32 *a, u32 b, u32 c);
     void func_02017a80();
+    void func_02017a90();
+    void func_02017b94();
+    void func_02017bb0(s32 *a);
+    void func_02017bc4(s32 *a, s32 b, s32 c);
+    void func_02017c90(s32 a, s32 b, s32 c, s32 d);
+    void func_02017e14(s32 *a);
+    void func_02017e2c(u32 b, u32 c);
+    void func_02017ff8(s32 *a);
+    void func_0201803c();
+    void func_02018060();
+    void func_020180a4();
+    void func_020180c0(s32 a);
 
-    /* 00 */ u8 pad_00[4];
     /* 04 */ void *mUnk_04;
-    /* 08 */ Unk0203c2c4 mUnk_08;
+    /* 08 */ Unk02017768Fn mUnk_08;
     /* 10 */ Unk0200bed4A mUnk_10[16];
     /* 90 */ Unk0200bed4A mUnk_90;
     /* 98 */ s32 mUnk_98;
@@ -76,11 +84,11 @@ public:
     /* ac */ s32 mUnk_ac;
 };
 
-extern Unk02018114 *data_0208adbc;
+extern UnkStruct_02017768 *data_0208adbc;
 extern u32 data_0202665c[];
 extern Unk02026684 data_02026684;
 extern Unk020148b4C data_02026734[];
-extern Unk0203c2c4 data_0203c2c4;
+extern Unk02017768Fn data_0203c2c4;
 
 extern u32 data_0208b668;
 extern s32 (*data_02039824)(void);
@@ -91,12 +99,6 @@ void func_02060d78(u32 a, u32 b, u32 c);
 void func_0204c0b8(void *a);
 void func_0205731c(void *a, void *b);
 }
-
-void func_02018060(Unk02018114 *a);
-void func_020180c0(Unk02018114 *a, s32 b);
-void func_02017bb0(Unk02018114 *a, s32 *b);
-void func_02018114(Unk02018114 *a);
-void func_02018104(Unk02018114 *a);
 
 void func_02017164(void *a, u32 b);
 void func_02017184(void *a, u32 b);

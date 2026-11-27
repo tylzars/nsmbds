@@ -1,5 +1,8 @@
 #include "main/code_0201da28.h"
 
+inline UnkStruct_02039208::UnkStruct_02039208() {
+}
+
 UnkStruct_02039208 func_0201e4d0(s32 a) {
     UnkStruct_02039208 v;
     u8 r;

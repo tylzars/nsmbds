@@ -233,7 +233,7 @@ BOOL UnkStruct_020076ac::func_020140a0() {
     s32 i;
 
     for (i = 0; i < 10; i++) {
-        if (func_02019948(&mUnk_04[i], func_02009cb4(0xc5300614), data_02026634[i], 14) == 0) {
+        if (mUnk_04[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0xc5300614), data_02026634[i], 14) == 0) {
             return FALSE;
         }
     }
@@ -334,5 +334,5 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
     mUnk_04[a].mUnk_60 = data_0208b6e8;
     func_0205a010(mUnk_04[a].mUnk_58, c);
     func_02059ed0(mUnk_04[a].mUnk_58, d);
-    mUnk_04[a].func_vm3((Vec3 *) &v2.mUnk_04);
+    mUnk_04[a].func_v3((Vec3 *) &v2.mUnk_04);
 }

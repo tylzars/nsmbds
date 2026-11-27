@@ -292,7 +292,7 @@ Unk02015258 *func_0201596c(void *a, u32 b, s32 c, s32 d, void *e, s32 *f) {
     return p;
 }
 
-Unk02015258 *func_020158e4(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, UnkVt *e, void *f) {
+Unk02015258 *func_020158e4(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, UnkStruct_02016614 *e, void *f) {
     Unk02015258 *p = a->func_02015258();
     if (p != 0) {
         u32 r = 0;
@@ -316,7 +316,7 @@ u32 func_020158a0(UnkStruct_020148b4 *a, s32 b, void *c, s32 *d) {
     return func_020161e4(func_02014aa8(), &a->mUnk_1664 + b, c, d);
 }
 
-u32 func_02015874(UnkStruct_020148b4 *a, s32 b, UnkVt *c) {
+u32 func_02015874(UnkStruct_020148b4 *a, s32 b, UnkStruct_02016614 *c) {
     return func_02016714(&a->mUnk_1664 + b, c);
 }
 

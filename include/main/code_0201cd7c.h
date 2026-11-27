@@ -104,7 +104,7 @@ extern Unk0201d174Fn data_0208aea4[];
 extern Unk0201d49cFn data_0208aebc[][2];
 
 extern "C" {
-s32 func_02045e10(Unk020391e8 *a);
+s32 func_02045e10(UnkStruct_020030d8 *a);
 void func_0204c0b8(void *a);
 }
 

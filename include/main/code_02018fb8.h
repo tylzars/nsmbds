@@ -6,10 +6,8 @@
 #include "code_02057ec0.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
-
-struct Unk0205a70c : NNSG3dResAnmHeader {
-    /* 04 */ u16 mUnk_04;
-};
+#include "main/code_02018b1c.h"
+#include "main/code_02019c88.h"
 
 struct Unk02018fb8A {
     /* 00 */ u32 mUnk_00;
@@ -49,11 +47,9 @@ s32 func_01ffc9c0(s32 a, s32 b);
 void func_01ff8e44(void *a);
 void func_01ff8f20(s32 a, s32 *b, s32 c);
 void func_0204c0b8(void *a);
-void *func_0204c0c4(u32 a);
 void func_02057ba8(void *a, void *b);
 void func_02057c7c(void *a, void *b);
 void func_02057dc4(void *a);
-void func_02057e20(void *a, void *b, void *c, s32 d);
 MtxFx43 *func_02057ff0(void);
 void func_020580f8(void *a);
 void func_02058120(void *a);
@@ -63,34 +59,25 @@ void func_02059df0(void *a, s32 b);
 void func_02059f10(void *a, s32 b);
 void func_0205a2d8(void *a, s32 b, s32 c);
 s32 func_0205a390(void *a, s32 b);
-Unk0205a70c *func_0205a70c(void *a, s32 b);
 }
 
-class UnkStruct_0201fe74 {
-public:
-    void func_0201fe74(s32 a);
-    void func_0201fe9c(u16 a, s32 b, s32 c, u16 d);
-    void func_0201feb8();
-
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-class UnkStruct_0201a4bc {
-public:
-    virtual ~UnkStruct_0201a4bc();
-
-    /* 04 */ u8 pad_04[0x24];
-};
-
-class UnkStruct_02019c18 : public UnkStruct_0201a4bc {
+class UnkStruct_02019c18 : public UnkStruct_0201a524 {
 public:
     virtual ~UnkStruct_02019c18();
+    virtual s32 func_v2();
+    void func_0201a020(s16 a);
+    void func_0201a034(UnkStruct_0201a544 *a);
+    void func_0201a0e4();
+    void func_0201a1fc();
+    void func_0201a2f8(Unk02019d20 *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Unk02019e18 *h, u8 i, u8 j);
 
     /* 28 */ Unk02019c18 mUnk_28;
     /* 34 */ Unk02019c18 mUnk_34;
     /* 40 */ Unk02019c18 mUnk_40;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s16 mUnk_58;
 };
 
 class UnkStruct_02019bc8 {

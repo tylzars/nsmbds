@@ -1,4 +1,5 @@
 #include "main/code_02019c88.h"
+#include "main/code_02018fb8.h"
 
 // non-matching: push {r4, r5, r6, lr} with no sub sp, sp, #4 at entry and no add sp, sp, #4 before the popeq,
 // the data_0208ae68 value in r6 and the data_0208ae6c address in lr, not push {r4, r5, r6, r7, lr} with them in r7 and r4; size 0xa4 vs 0xb0
@@ -209,13 +210,13 @@ void UnkStruct_0201a524::func_0201a3e4() {
 void UnkStruct_02019c18::func_0201a2f8(Unk02019d20 *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, Unk02019e18 *h, u8 i, u8 j) {
     mUnk_20 = 0;
     if (h == NULL) {
-        mUnk_44 = b;
-        mUnk_48 = c;
+        mUnk_40.mUnk_04 = b;
+        mUnk_40.mUnk_08 = c;
         mUnk_4c = d;
         mUnk_50 = e;
     } else {
-        mUnk_44 = (s32) (((s64) b * h->mUnk_04 + 0x800) >> 12);
-        mUnk_48 = (s32) (((s64) c * h->mUnk_08 + 0x800) >> 12);
+        mUnk_40.mUnk_04 = (s32) (((s64) b * h->mUnk_04 + 0x800) >> 12);
+        mUnk_40.mUnk_08 = (s32) (((s64) c * h->mUnk_08 + 0x800) >> 12);
         mUnk_4c = (s32) (((s64) d * h->mUnk_08 + 0x800) >> 12);
         mUnk_50 = (s32) (((s64) e * h->mUnk_08 + 0x800) >> 12);
     }
@@ -235,11 +236,11 @@ void UnkStruct_02019c18::func_0201a1fc() {
     s32 s = data_02080304[a];
     s32 c;
 
-    mUnk_2c = mUnk_44 + v->mUnk_04 - (s32) (((s64) mUnk_4c * s + 0x800) >> 12);
+    mUnk_28.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) (((s64) mUnk_4c * s + 0x800) >> 12);
     c = data_02080304[a + 1];
-    mUnk_30 = mUnk_48 + v->mUnk_08 + (s32) (((s64) mUnk_4c * c + 0x800) >> 12);
-    mUnk_38 = mUnk_44 + v->mUnk_04 - (s32) (((s64) mUnk_50 * s + 0x800) >> 12);
-    mUnk_3c = mUnk_48 + v->mUnk_08 + (s32) (((s64) mUnk_50 * c + 0x800) >> 12);
+    mUnk_28.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) (((s64) mUnk_4c * c + 0x800) >> 12);
+    mUnk_34.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) (((s64) mUnk_50 * s + 0x800) >> 12);
+    mUnk_34.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) (((s64) mUnk_50 * c + 0x800) >> 12);
     func_0201a0e4();
     mUnk_24 = 0;
 }
@@ -262,8 +263,8 @@ void UnkStruct_02019c18::func_0201a0e4() {
         v = &p->mUnk_00->mUnk_5c;
         m = data_02085aa4;
         x = (s32) (((s64) b * s + 0x800) >> 12);
-        v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_38 - x) & m);
-        v->mUnk_08 = mUnk_3c + (s32) (((s64) b * c + 0x800) >> 12);
+        v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_34.mUnk_04 - x) & m);
+        v->mUnk_08 = mUnk_34.mUnk_08 + (s32) (((s64) b * c + 0x800) >> 12);
         p = p->mUnk_04;
     } while (p != NULL);
 }
@@ -280,9 +281,9 @@ void UnkStruct_02019c18::func_0201a034(UnkStruct_0201a544 *a) {
     y = -(s32) (((s64) b * data_02080304[i * 2] + 0x800) >> 12);
     m = data_02085aa4;
     v = &t->mUnk_5c;
-    v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_38 + y) & m);
-    v->mUnk_04 = mUnk_38 + y;
-    v->mUnk_08 = mUnk_3c + (s32) (((s64) b * data_02080304[i * 2 + 1] + 0x800) >> 12);
+    v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_34.mUnk_04 + y) & m);
+    v->mUnk_04 = mUnk_34.mUnk_04 + y;
+    v->mUnk_08 = mUnk_34.mUnk_08 + (s32) (((s64) b * data_02080304[i * 2 + 1] + 0x800) >> 12);
 }
 
 void UnkStruct_02019c18::func_0201a020(s16 a) {

@@ -1,12 +1,18 @@
 #include "main/code_0201c1e4.h"
 
+inline UnkStruct_020030d8::UnkStruct_020030d8() {
+}
+
+inline UnkStruct_020030d8::~UnkStruct_020030d8() {
+}
+
 BOOL UnkStruct_0201c1e4::func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c) {
     if (c & 2) {
         return 0;
     }
     UnkStruct_02039208 *s = mUnk_08;
-    UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2;
+    UnkStruct_020030d8 v1;
+    UnkStruct_020030d8 v2;
     UnkStruct_02039208 v = *s;
     s32 z;
 
@@ -75,7 +81,7 @@ BOOL UnkStruct_0201c1e4::func_0201c73c(Unk0201c1e4B *a) {
     v.mUnk_04 &= data_02085aa4;
     if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
         if (mUnk_04 != a->mUnk_04) {
-            UnkStruct_020391e8 w;
+            UnkStruct_020030d8 w;
             w.mUnk_04 = s->mUnk_04;
             w.mUnk_08 = s->mUnk_08;
             Unk0201c1e4A *k = &a->mUnk_68;
@@ -151,7 +157,7 @@ BOOL UnkStruct_0201c1e4::func_0201c39c(Unk0201c1e4B *a) {
     v.mUnk_04 &= data_02085aa4;
     if (mUnk_30 == a->mUnk_53 || mUnk_30 == 0xff || a->mUnk_53 == 0xff) {
         if (mUnk_04 != a->mUnk_04) {
-            UnkStruct_020391e8 w;
+            UnkStruct_020030d8 w;
             w.mUnk_04 = s->mUnk_04;
             w.mUnk_08 = s->mUnk_08;
             Unk0201c1e4A *k = &a->mUnk_68;

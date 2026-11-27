@@ -86,7 +86,6 @@ UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 
 Unk02020608 *func_02020608(u32 a);
-BOOL func_02019948(Unk02019a10 *a, void *b, u32 c, s32 d);
 void func_02019a10(void *a);
 void func_02019a30(void *a);
 struct Unk020148b4C;

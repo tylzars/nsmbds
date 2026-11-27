@@ -3,7 +3,7 @@
 BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     u8 v;
 
-    v = data_0208b168->mUnk_02 & 0x20;
+    v = data_0208b168.mUnk_00->mUnk_02 & 0x20;
     if (v) {
         return func_0200ace4(a, b, c);
     }

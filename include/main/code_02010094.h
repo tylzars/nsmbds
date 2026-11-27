@@ -99,7 +99,7 @@ u32 func_02046c88(void);
 void func_0204776c(u32 a, u32 b);
 void *func_02046860(void);
 void *func_02044a8c(u32 a, s32 b);
-void *func_0204c0c4(u8 a);
+u32 *func_0204c0c4(u32 a);
 void func_0204c0ac(void *a);
 void func_0204c0b8(void *a);
 void MI_CpuCopy8(const void *src, void *dst, u32 size);

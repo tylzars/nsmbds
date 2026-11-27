@@ -1,18 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-class UnkStruct_02039208 {
-public:
-    UnkStruct_02039208() {
-    }
-    virtual ~UnkStruct_02039208() {
-    }
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
+#include "main/code_0200a234.h"
 
 struct Unk0201e1d4A {
     /* 00 */ s16 mUnk_00;
@@ -45,19 +34,6 @@ struct Unk0201f184 {
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[2];
     /* 0a */ u8 mUnk_0a;
-};
-
-struct Unk0201de54A {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x16];
-    /* 18 */ u16 mUnk_18;
-};
-
-struct Unk0201de54 {
-    /* 00 */ Unk0201de54A *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ Unk0201e1d4C *mUnk_14;
 };
 
 struct Unk0201e3f0 {
@@ -129,7 +105,6 @@ extern Unk0201e1d4B data_0208b0dd[];
 extern Unk0201e1d4B data_0208b0de[];
 extern Unk0201e1d4B data_0208b0df[];
 extern Unk0201e3f0 data_0208b130;
-extern Unk0201de54 data_0208b168;
 
 extern "C" {
 s32 func_020437f4(UnkStruct_0201da28 *a, s32 b, s32 c, s32 d, s32 e);

@@ -40,17 +40,6 @@ struct Unk0201c1e4B {
     /* 84 */ s32 mUnk_84;
 };
 
-class UnkStruct_020391e8 {
-public:
-    UnkStruct_020391e8() {
-    }
-    virtual ~UnkStruct_020391e8() {
-    }
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 class UnkStruct_0201c1e4 {
 public:
     void func_0201d6f4(s32 a, u32 b);
@@ -82,7 +71,7 @@ extern Unk0201c1e4B *data_0208ae8c;
 
 extern "C" {
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
-s32 func_02045e10(UnkStruct_020391e8 *a);
+s32 func_02045e10(UnkStruct_020030d8 *a);
 s32 func_02046030(s64 a);
 s32 func_02043b6c(s32 a, s32 b);
 }

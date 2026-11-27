@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_01ff80e0.h"
 #include "code_01ffbcac.h"
+#include "main/code_02018fb8.h"
 
 extern vu8 data_02085c38[];
 extern u8 data_027e0000[];
@@ -19,19 +20,6 @@ void func_02060e68(s32 a);
 }
 
 void func_02007af8(void);
-
-class Unk02019a10 {
-public:
-    virtual void func_vm0();
-    virtual void func_vm1();
-    virtual void func_vm2();
-    virtual void func_vm3(Vec3 *a);
-
-    /* 04 */ u8 pad_04[0x54];
-    /* 58 */ void *mUnk_58;
-    /* 5c */ u8 pad_5c[4];
-    /* 60 */ MtxFx43 mUnk_60;
-};
 
 class UnkStruct_020076ac {
 public:
@@ -55,7 +43,7 @@ public:
     BOOL func_020140a0();
 
     /* 0x000 */ void *mUnk_00;
-    /* 0x004 */ Unk02019a10 mUnk_04[10];
+    /* 0x004 */ UnkStruct_02019948 mUnk_04[10];
     /* 0x5a4 */ s32 mUnk_5a4;
     /* 0x5a8 */ s32 mUnk_5a8;
     /* 0x5ac */ s32 mUnk_5ac[2];
