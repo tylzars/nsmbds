@@ -1,0 +1,9 @@
+#include "code_02064088.h"
+
+void OSi_AllocateCardBus(void) {
+    reg_MI_EXMEMCNT &= ~0x800;
+}
+
+void OSi_FreeCardBus(void) {
+    reg_MI_EXMEMCNT |= 0x800;
+}
