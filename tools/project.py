@@ -78,6 +78,7 @@ PATH_COMPILERS = {
     # only on 1.2/sp3 (= sp4) and none only on base; ITCM files are set one by one
     "libs/autoload_2/": "1.2/sp3",
     "libs/itcm/src/code_01ffaa50.c": "1.2/sp3",
+    "libs/itcm/src/code_01ff9cd8.c": "1.2/sp3",
     "libs/itcm/src/code_01ff8be0.c": "1.2/sp3",
     "libs/itcm/src/code_01ff9010.c": "1.2/sp3",
 }

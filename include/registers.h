@@ -115,6 +115,7 @@
 #define reg_G2S_DB_MOSAIC (*(vu16 *) 0x0400104c)
 #define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
 #define reg_GXS_DB_MASTER_BRIGHT (*(vu16 *) 0x0400106c)
+#define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_EMU_PORT (*(vu32 *) 0x04fff200)
 #define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)

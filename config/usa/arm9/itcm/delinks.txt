@@ -68,9 +68,37 @@ libs/itcm/src/code_01ff9010.c:
     .text       start:0x01ff9010 end:0x01ff9cd8
 
 // provisional: file name and boundaries
+libs/itcm/src/code_01ff9cd8.c:
+    .text       start:0x01ff9cd8 end:0x01ffa244
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa244.c:
+    .text       start:0x01ffa244 end:0x01ffa358
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa438.c:
+    .text       start:0x01ffa438 end:0x01ffa5c4
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa614.c:
+    .text       start:0x01ffa614 end:0x01ffa6a0
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa6b8.c:
+    .text       start:0x01ffa6b8 end:0x01ffa6c0
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa6f0.c:
+    .text       start:0x01ffa6f0 end:0x01ffa910
+
+// provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_01ffa910.c:
     complete
     .text       start:0x01ffa910 end:0x01ffa9a0
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffa9a0.c:
+    .text       start:0x01ffa9a0 end:0x01ffaa50
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffaa50.c:
