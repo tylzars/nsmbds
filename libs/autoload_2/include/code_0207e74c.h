@@ -1,0 +1,40 @@
+#pragma once
+
+#include "types.h"
+#include "code_0207e614.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0207e74cP {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+} Unk0207e74cP;
+
+typedef struct Unk0207e74cR {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ void (*mUnk_08)(void *a, s32 b);
+} Unk0207e74cR;
+
+u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b);
+s32 func_0207ece0(u32 a, u32 *b);
+void func_0207ec78(Unk0207e614 *a, Unk0207e614F *b, u32 *c, u32 d);
+u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c);
+void func_0207ea34(Unk0207e614 *a, s32 b, s32 c);
+void func_0207e954(Unk0207e614 *a);
+void func_0207e918(Unk0207e74cR *a);
+u8 *func_0207e880(u8 *a, u32 *b);
+u8 *func_0207e7e8(u8 *a, u32 *b);
+s32 func_0207e788(void *a, u8 *b, u32 *c);
+s32 func_0207e754(void *a, u8 *b, u32 *c);
+u32 func_0207e74c(void);
+
+#ifdef __cplusplus
+}
+#endif

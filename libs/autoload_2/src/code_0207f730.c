@@ -1,0 +1,236 @@
+#include "code_0207f730.h"
+
+extern u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b);
+extern void func_0207e614(Unk0207e614 *a, Unk0207e614F *b);
+extern u8 *func_0207e7e8(u8 *a, u32 *b);
+extern u8 *func_0207e880(u8 *a, u32 *b);
+extern void func_0207fee0(void);
+extern s32 __FindExceptionTable(Unk0207e614F *a, u32 b);
+extern u8 *func_0207e5c4(u8 *a);
+
+typedef struct Unk0207fc54 {
+    /* 00 */ struct Unk0207fc54 *mUnk_00;
+    /* 04 */ void (*mUnk_04)(void *a, s32 b);
+    /* 08 */ void *mUnk_08;
+} Unk0207fc54;
+
+extern Unk0207fc54 *data_020986cc;
+extern void (*data_02039170[])(void);
+
+void func_0207fca4(void) {
+    void (**p)(void);
+
+    for (p = data_02039170; p != 0 && *p != 0; p++) {
+        (*p)();
+    }
+}
+
+void func_0207fc54(void) {
+    Unk0207fc54 *p;
+
+    while ((p = data_020986cc) != 0) {
+        data_020986cc = p->mUnk_00;
+        p->mUnk_04(p->mUnk_08, -1);
+    }
+}
+
+Unk0207e614E *func_0207fbf0(Unk0207e614E *a, s32 b, u32 c) {
+    s32 lo;
+    s32 hi;
+    s32 m;
+    Unk0207e614E *e;
+
+    lo = 0;
+    hi = b - 1;
+    while (lo <= hi) {
+        m = (lo + hi) >> 1;
+        e = &a[m];
+        if (c < e->mUnk_00) {
+            hi = m - 1;
+        } else if (c > e->mUnk_00 + (e->mUnk_04 & ~1)) {
+            lo = m + 1;
+        } else {
+            return e;
+        }
+    }
+    return 0;
+}
+
+void func_0207fae0(u32 a, Unk0207e614F *b) {
+    u32 c;
+    u32 d;
+    u32 e[3];
+    u32 f;
+    Unk0207e614E *p;
+    u8 *q;
+
+    b->mUnk_04 = 0;
+    b->mUnk_08 = 0;
+    if (__FindExceptionTable(b, a) == 0) {
+        return;
+    }
+    p = func_0207fbf0(b->mUnk_0c, b->mUnk_10 - b->mUnk_0c, a);
+    if (p == 0) {
+        return;
+    }
+    if ((p->mUnk_04 & 1) != 0) {
+        b->mUnk_04 = (u8 *) &p->mUnk_08;
+    } else {
+        b->mUnk_04 = (u8 *) p->mUnk_08;
+    }
+    b->mUnk_00 = p->mUnk_00;
+    c = a - p->mUnk_00;
+    q = func_0207e5c4(b->mUnk_04);
+    d = 0;
+    for (;;) {
+        q = func_0207e7e8(q, &e[0]);
+        if (e[0] == 0) {
+            return;
+        }
+        q = func_0207e7e8(q, &e[1]);
+        q = func_0207e7e8(q, &e[2]);
+        f = d + e[0];
+        if (c < f) {
+            return;
+        }
+        d = f + e[1];
+        if (c <= d) {
+            break;
+        }
+    }
+    b->mUnk_08 = b->mUnk_04 + e[2];
+}
+
+u8 func_0207fac4(Unk0207f730 *a) {
+    return a->mUnk_00.mUnk_08 != 0 ? *a->mUnk_00.mUnk_08 & 0x1f : 0;
+}
+
+// non-matching: ldrb r1, [r2] with ands r0, r1, #128, not ldrb r0, [r2] with ands r1, r0, #128; beq 0x10 then b 0x330, not bne 0x330 then b 0x10; ldr r2, [r6, #8] kept in r2 for add r0, r2, #1, not reloaded with ldr r0, [r6, #8] before mov r1, r5; size 0x390 vs 0x394
+static inline u8 func_0207f730_inline(Unk0207f730 *a) {
+    return *a->mUnk_00.mUnk_08 & 0x1f;
+}
+
+u8 func_0207f730(Unk0207f730 *a) {
+    u32 s[40];
+    u8 *p;
+    u8 *q;
+    u8 t;
+    Unk0207e614 *c;
+
+    c = &a->mUnk_18;
+    for (;;) {
+        p = a->mUnk_00.mUnk_08;
+        if (p != 0 && (*p & 0x80) == 0) {
+            break;
+        }
+        func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
+        if (a->mUnk_00.mUnk_04 == 0) {
+            func_0207fee0();
+        }
+        func_0207e614(c, &a->mUnk_00);
+        if (a->mUnk_00.mUnk_08 != 0) {
+            goto D;
+        }
+    }
+    switch (*p & 0x1f) {
+    case 2:
+        q = func_0207e880(p + 1, &s[0]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 3:
+        q = func_0207e880(p + 1, &s[1]);
+        q = func_0207e880(q, &s[2]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 4:
+        q = func_0207e880(p + 1, &s[3]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 5:
+        q = func_0207e880(p + 1, &s[4]);
+        q = func_0207e7e8(q, &s[5]);
+        q = func_0207e7e8(q, &s[6]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 6:
+        q = func_0207e880(p + 1, &s[7]);
+        q = func_0207e880(q, &s[8]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 7:
+        q = func_0207e880(p + 1, &s[9]);
+        q = func_0207e880(q, &s[10]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 8:
+        q = func_0207e880(p + 1, &s[11]);
+        q = func_0207e880(q, &s[12]);
+        q = func_0207e880(q, &s[13]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 9:
+        q = func_0207e880(p + 1, &s[14]);
+        q = func_0207e880(q, &s[15]);
+        q = func_0207e7e8(q, &s[16]);
+        q = func_0207e7e8(q, &s[17]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 10:
+        q = func_0207e880(p + 1, &s[18]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 11:
+        q = func_0207e880(p + 1, &s[19]);
+        q = func_0207e880(q, &s[20]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 12:
+        q = func_0207e7e8(p + 5, &s[21]);
+        q = func_0207e880(q, &s[22]);
+        a->mUnk_00.mUnk_08 = q;
+        break;
+    case 13:
+        q = func_0207e880(p + 1, &s[23]);
+        a->mUnk_00.mUnk_08 = q;
+        break;
+    case 15:
+        q = func_0207e7e8(p + 1, &s[24]);
+        q = func_0207e7e8(q, &s[25]);
+        q = func_0207e880(q, &s[26]);
+        a->mUnk_00.mUnk_08 = q + s[24] * 4;
+        break;
+    case 16:
+        q = func_0207e880(p + 1, &s[27]);
+        q = func_0207e880(q, &s[28]);
+        s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
+        q = func_0207e880(q + 4, &s[29]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 17:
+        q = func_0207e880(p + 1, &s[31]);
+        q = func_0207e880(q, &s[33]);
+        q = func_0207e880(q + 1, &s[32]);
+        q = func_0207e880(q, &s[34]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 18:
+        q = func_0207e880(p + 1, &s[35]);
+        q = func_0207e880(q + 1, &s[36]);
+        q = func_0207e7e8(q, &s[37]);
+        a->mUnk_00.mUnk_08 = q + 4;
+        break;
+    case 19:
+        q = func_0207e880(p + 1, &s[38]);
+        a->mUnk_00.mUnk_08 = q;
+        break;
+    default:
+        func_0207fee0();
+        break;
+    }
+D:
+    while ((t = func_0207f730_inline(a)) == 1) {
+        func_0207e880(a->mUnk_00.mUnk_08 + 1, &s[39]);
+        a->mUnk_00.mUnk_08 += s[39];
+    }
+    return t;
+}
