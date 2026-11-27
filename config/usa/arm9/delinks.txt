@@ -28,5 +28,9 @@ src/main/code_02005230.cpp:
     .text       start:0x02005230 end:0x02005ea8
 
 // provisional: file name and boundaries
+src/main/code_02006b64.cpp:
+    .text       start:0x02006b64 end:0x020076ac
+
+// provisional: file name and boundaries
 src/main/code_020076ac.cpp:
     .text       start:0x020076ac end:0x02007f70
