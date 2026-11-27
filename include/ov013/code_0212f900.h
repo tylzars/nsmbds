@@ -112,6 +112,19 @@ public:
     void func_ov013_021328bc();
     void func_ov013_021328e4();
     void func_ov013_0213290c();
+    void func_ov013_02132934();
+    void func_ov013_02132a9c();
+    void func_ov013_02132c0c();
+    void func_ov013_02132cfc();
+    void func_ov013_02132ec0(UnkStruct_02039208 *a);
+    void func_ov013_02132f04();
+    void func_ov013_02132fa0();
+    BOOL func_ov013_02133008();
+    BOOL func_ov013_02133240();
+    BOOL func_ov013_0213340c();
+    BOOL func_ov013_02133544();
+    BOOL func_ov013_021337c4();
+    BOOL func_ov013_021339f0();
 
     /* 30c */ UnkStruct_02039208 mUnk_30c;
     /* 31c */ UnkStruct_02039208 mUnk_31c;
@@ -142,7 +155,7 @@ public:
     /* a60 */ s8 mUnk_a60;
     /* a61 */ u8 pad_a61[1];
     /* a62 */ s16 mUnk_a62;
-    /* a64 */ u8 pad_a64[0xa68 - 0xa64];
+    /* a64 */ s32 mUnk_a64;
     /* a68 */ s8 mUnk_a68;
     /* a69 */ s8 mUnk_a69;
     /* a6a */ s8 mUnk_a6a;
@@ -158,13 +171,15 @@ public:
     /* ab6 */ u8 pad_ab6[2];
     /* ab8 */ s32 mUnk_ab8;
     /* abc */ s32 mUnk_abc;
-    /* ac0 */ u8 pad_ac0[0xac4 - 0xac0];
+    /* ac0 */ s8 mUnk_ac0;
+    /* ac1 */ s8 mUnk_ac1;
+    /* ac2 */ u8 pad_ac2[0xac4 - 0xac2];
     /* ac4 */ s8 mUnk_ac4;
     /* ac5 */ u8 pad_ac5;
     /* ac6 */ u16 mUnk_ac6;
     /* ac8 */ u8 pad_ac8[0xacc - 0xac8];
     /* acc */ s32 mUnk_acc;
-    /* ad0 */ u8 pad_ad0[0xad1 - 0xad0];
+    /* ad0 */ s8 mUnk_ad0;
     /* ad1 */ s8 mUnk_ad1;
     /* ad2 */ u16 mUnk_ad2;
     /* ad4 */ u8 pad_ad4[1];
@@ -190,6 +205,7 @@ public:
     /* c4c */ UnkStruct_020a8140 mUnk_c4c;
     /* ca0 */ u8 pad_ca0[0xd04 - 0xca0];
     /* d04 */ s32 mUnk_d04;
+    /* d08 */ s32 mUnk_d08;
 };
 
 void func_ov013_0213885c(s32 a);
@@ -201,6 +217,7 @@ void func_ov013_02137398(UnkStruct_021388a8 *a, s32 b);
 void func_ov013_021379bc(UnkStruct_021388a8 *a);
 void func_ov013_021305ec(Unk02021108A *a);
 void func_ov010_020fa838(s32 a);
+void func_ov010_020f98f4();
 void func_ov000_020a46bc(UnkStruct_020a4820 *a);
 void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);

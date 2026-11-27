@@ -13,8 +13,8 @@ static inline u32 func_01ffe778_inline(u8 *a, const Unk020cabfc *p, u32 x, u32 y
     return f(t, x, y, 0);
 }
 
-// non-matching: flags kept in r4 and result in r5, jump-table global loaded before the byte copy; register allocation and instruction order differ (42 words differ on 1.2/sp3, size 0x16c vs 0x168 on base)
-void func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
+// non-matching: ldr r4, [r4] after ldrb r1, [r3, r6] with add r0, r6, #2 and strb r1, [r0, #164] and ldr r0, [pc, #228] after the strb, not ldr r1, [r1] and ldr r0, [pc, #256] before the ldrb with add r1, r7, r6 and strb r2, [r1, #166]; orrne r5, r0, r1, not orrne r5, r1, r0; 40 words differ
+u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
     u32 e;
     u32 d;
     s32 f;
@@ -60,6 +60,7 @@ void func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
     }
     a->mUnk_7c &= ~(0x15 << f);
     a->mUnk_7c |= e & ~0x80000000;
+    return e & ~0x80000000;
 }
 
 u32 func_01ffe730(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
