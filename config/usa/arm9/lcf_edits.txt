@@ -1,7 +1,6 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 
 alias _Z13func_020094b8j _Z13func_020094b8i 0
-alias _Z13func_0200a0b4v func_0200a0b4 0
 
 alias _Z13func_02005ea8jjj func_02005ea8 0
 alias _Z13func_02023c54v func_02023c54 0
@@ -165,8 +164,7 @@ alias func_020089a0 _Z13func_020089a0P6FSFilei 0
 alias _Z13func_0200765cPvi func_0200765c 0
 alias _Z13func_020085e4P6FSFilej _Z13func_020085e4P6FSFilePKh 0
 alias _Z13func_02008648j _Z13func_02008648P8FSFileIDPKh 0
-alias _Z13func_02009560v func_02009560 0
-alias _Z13func_0200984cv func_0200984c 0
+alias _Z13func_02009560v _Z13func_02009560j 0
 alias func_02008a6c _Z13func_02008a6cP6FSFilei 0
 alias func_02008cd8 _Z13func_02008cd8jPvj 0
 alias func_02008d14 _Z13func_02008d148FSFileIDPvj 0
@@ -284,3 +282,42 @@ alias func_0200b7d0 _Z13func_0200b7d0P11Unk0200b758 0
 alias func_0200b83c _Z13func_0200b83ci 0
 alias func_0200b87c _Z13func_0200b87cv 0
 alias func_0200b8a4 _Z13func_0200b8a4P11Unk0200b8a4S0_ 0
+
+alias _Z13func_0200a234P11Unk02085e30jh func_0200a234 0
+alias func_02009560 _Z13func_02009560j 0
+alias func_02009798 _Z13func_02009798P13FSOverlayInfo 0
+alias func_020097ec _Z13func_020097ecv 0
+alias func_02009800 _Z13func_02009800v 0
+alias func_0200981c _Z13func_0200981cj 0
+alias func_0200984c _Z13func_0200984cv 0
+alias func_02009864 _Z13func_02009864Pvj 0
+alias func_02009878 _Z13func_02009878jj 0
+alias func_020098cc _Z13func_020098ccjj 0
+alias func_02009918 _Z13func_02009918jji 0
+alias func_02009980 _Z13func_02009980jj 0
+alias func_020099c8 _Z13func_020099c8jji 0
+alias func_02009a30 _Z13func_02009a30jji 0
+alias func_02009a98 _Z13func_02009a98jj 0
+alias func_02009acc _Z13func_02009accj 0
+alias func_02009af0 _Z13func_02009af0j 0
+alias func_02009b64 _Z13func_02009b64v 0
+alias func_02009b94 _Z13func_02009b94j 0
+alias func_02009bc8 _Z13func_02009bc8j 0
+alias func_02009c14 _Z13func_02009c14jh 0
+alias func_02009c64 _Z13func_02009c64jh 0
+alias func_02009cb4 _Z13func_02009cb4j 0
+alias func_02009cd4 _Z13func_02009cd4j 0
+alias func_02009d30 _Z13func_02009d30P11Unk02085e30i 0
+alias func_02009d6c _Z13func_02009d6cjP11Unk02085e30i 0
+alias func_02009dc0 _Z13func_02009dc0jP11Unk02085e30i 0
+alias func_02009dec _Z13func_02009decP19NNSG3dResFileHeaderi 0
+alias func_02009e7c _Z13func_02009e7cjP11Unk02085e30ih 0
+alias func_02009ed4 _Z13func_02009ed4jP11Unk02085e30ih 0
+alias func_02009f2c _Z13func_02009f2cjP11Unk02085e30i 0
+alias func_02009f8c _Z13func_02009f8cjP11Unk02085e30iih 0
+alias func_0200a020 _Z13func_0200a020jP11Unk02085e30iih 0
+alias func_0200a0b4 _Z13func_0200a0b4v 0
+alias func_0200a10c _Z13func_0200a10cP11Unk02085e30 0
+alias func_0200a138 _Z13func_0200a138P11Unk02085e30j 0
+alias func_0200a194 _Z13func_0200a194P11Unk02085e30jh 0
+alias func_02017164 _Z13func_02009828Pvj 0
