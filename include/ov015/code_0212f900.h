@@ -26,6 +26,10 @@ typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
 
 class UnkStruct_0213473c : public UnkStruct_020a11a8 {
 public:
+    static void *operator new(unsigned long size) {
+        return _ZN18UnkStruct_0201325cnwEm(size);
+    }
+    UnkStruct_0213473c();
     virtual ~UnkStruct_0213473c();
     BOOL func_ov015_0212fb00();
     BOOL func_ov015_0212fdb0();
@@ -52,7 +56,14 @@ public:
     BOOL func_ov015_02132c88();
     BOOL func_ov015_02133568();
     s32 func_ov015_02132f80();
+    void func_ov015_02133594(s32 a);
+    void func_ov015_0213388c(s32 a);
+    void func_ov015_02133a98(s32 a);
     void func_ov015_02134200(s32 a);
+    BOOL func_ov015_02134328();
+    BOOL func_ov015_02134380();
+    BOOL func_ov015_021343b8();
+    void func_ov015_02134400();
 
     /* 30c */ UnkStruct_02039208 mUnk_30c;
     /* 31c */ UnkStruct_02039208 mUnk_31c;
