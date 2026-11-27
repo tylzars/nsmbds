@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+
+// Pointer to the T that starts offset bytes after base.
+#define OFFSET_PTR(T, base, offset) ((T *) ((u8 *) (base) + (offset)))
+
+// Links of an element in an NNSFndList: previous and next element.
+typedef struct NNSFndLink {
+    /* 0 */ void *mPrevObject;
+    /* 4 */ void *mNextObject;
+} NNSFndLink;
+
+// A list header: the first and last element, the number of elements and the offset of the links in an element.
+typedef struct NNSFndList {
+    /* 00 */ void *mHead;
+    /* 04 */ void *mTail;
+    /* 08 */ u16 mCount;
+    /* 0a */ u16 mLinkOffset;
+} NNSFndList;
+
+void *NNS_FndGetPrevListObject(NNSFndList *list, void *object);
+void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
