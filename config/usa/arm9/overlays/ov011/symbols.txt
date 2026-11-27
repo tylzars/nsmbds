@@ -180,8 +180,8 @@ _ZN18UnkStruct_0212e13019func_ov011_0212e020Eijjti kind:function(arm,size=0xd8) 
 _ZN18UnkStruct_0212e13019func_ov011_0212e0f8Ev kind:function(arm,size=0x38) addr:0x0212e0f8
 _ZN18UnkStruct_0212e130D0Ev kind:function(arm,size=0x2c) addr:0x0212e130
 _ZN18UnkStruct_0212e130D1Ev kind:function(arm,size=0x24) addr:0x0212e15c
-func_ov011_0212e180 kind:function(arm,size=0x24) addr:0x0212e180
-func_ov011_0212e1a4 kind:function(arm,size=0x70) addr:0x0212e1a4
+_ZN18UnkStruct_0212e130C1Ev kind:function(arm,size=0x24) addr:0x0212e180
+_Z19func_ov011_0212e1a4v kind:function(arm,size=0x70) addr:0x0212e1a4
 data_ov011_0212e214 kind:data(any) addr:0x0212e214
 data_ov011_0212e218 kind:data(any) addr:0x0212e218
 data_ov011_0212e21c kind:data(any) addr:0x0212e21c
