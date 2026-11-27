@@ -80,10 +80,10 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 
 void func_02044308(void *a, u32 b);
 u32 func_020442b0(void *a);
-void func_02011058(void);
-s32 func_02011328(void);
-void func_02011344(void);
-void func_02011364(void);
+BOOL func_02011058(void);
+BOOL func_02011328(u32 a);
+void func_02011344(u32 a);
+void func_02011364(u32 a);
 s32 func_02046080(void);
 u32 func_02046bf8(void);
 Unk02046e98 *func_02046e98(s32 a);

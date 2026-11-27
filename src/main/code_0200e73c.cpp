@@ -431,15 +431,15 @@ void func_0200e7d0(Unk0200e7d0 *a, u32 b) {
 }
 
 void func_0200e7c4(u32 p) {
-    func_02011364();
+    func_02011364(p);
 }
 
 void func_0200e7b8(u32 p) {
-    func_02011344();
+    func_02011344(p);
 }
 
 s32 func_0200e7ac(u32 p) {
-    return func_02011328();
+    return func_02011328(p);
 }
 
 void func_0200e798(void) {

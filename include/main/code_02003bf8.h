@@ -7,6 +7,8 @@ class UnkStruct_02003bf8;
 
 typedef void (UnkStruct_02003bf8::*UnkFunc_02003bf8)();
 
+struct Unk02012038;
+
 struct Unk02003bf8Pair {
     /* 0 */ s16 x;
     /* 2 */ s16 y;
@@ -66,7 +68,7 @@ Unk02003bf8Item *func_020559cc(void *a, u32 b);
 void *func_020087f0(u32 a);
 }
 
-void func_02012314(s32 a, s32 b);
+void func_02012314(u32 a, Unk02012038 *b);
 u32 func_0200693c(void);
 u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);

@@ -373,12 +373,12 @@ s32 func_02010b34(Unk02010bb0 *a, s32 b) {
     x = g != 0 && g != 9;
     y = x && g != 8;
     if (y) {
-        return func_02010df8(a->mUnk_14, a->mUnk_15, b);
+        return func_02010df8(a->mUnk_14, a->mUnk_15, (u8 *) b);
     }
     return 0;
 }
 
-void func_02010bb0(Unk02010bb0 *a, u8 b, s32 c, s32 d) {
+void func_02010bb0(Unk02010bb0 *a, u8 b, void (*c)(u32, u32), u32 d) {
     s32 i;
 
     if (a->mUnk_16 != 0) {
@@ -387,7 +387,7 @@ void func_02010bb0(Unk02010bb0 *a, u8 b, s32 c, s32 d) {
     for (i = 0; i < 4; i++) {
         a->mUnk_04[i] = func_0204c0c4(b);
     }
-    a->mUnk_14 = func_02010e60(a->mUnk_04, b, c, d);
+    a->mUnk_14 = func_02010e60((u8 **) a->mUnk_04, b, c, d);
     a->mUnk_15 = b;
     a->mUnk_16 = 1;
 }
@@ -427,20 +427,20 @@ Unk02010bb0 *func_02010cc8(Unk02010bb0 *a) {
 
 Unk02010ce0 *func_02010ce0(Unk02010ce0 *a) {
     a->mUnk_00 = data_0203ae98;
-    func_02010fe4(a->mUnk_04, 15);
+    func_02010fe4((u32) a->mUnk_04, 15);
     func_0204c0b8(a);
     return a;
 }
 
 Unk02010ce0 *func_02010d10(Unk02010ce0 *a) {
     a->mUnk_00 = data_0203ae98;
-    func_02010fe4(a->mUnk_04, 15);
+    func_02010fe4((u32) a->mUnk_04, 15);
     return a;
 }
 
 Unk02010ce0 *func_02010d38(Unk02010ce0 *a) {
     a->mUnk_00 = data_0203ae98;
-    a->mUnk_04 = func_02011010(15);
-    func_02010fa0(a->mUnk_04, 0);
+    a->mUnk_04 = (void *) func_02011010(15);
+    func_02010fa0((u32) a->mUnk_04, 0);
     return a;
 }
