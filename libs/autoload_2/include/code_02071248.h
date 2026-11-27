@@ -1,0 +1,37 @@
+#pragma once
+
+#include "types.h"
+#include "code_020711a0.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0207176c {
+    /* 00 */ u8 mUnk_00[2];
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 mUnk_06[4];
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 mUnk_14[6];
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ WMDataSharingInfo *mUnk_1c;
+    /* 20 */ WMDataSharingInfo *mUnk_20;
+} Unk0207176c;
+
+s32 func_02071ef0(WMDataSharingInfo *a);
+s32 func_02071c74(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e);
+s32 func_02071c00(WMDataSharingInfo *a);
+s32 func_02071880(WMDataSharingInfo *a, void *b, void *c);
+void func_0207176c(Unk0207176c *a);
+void func_02071600(Unk0207176c *a);
+void func_020714c0(Unk0207176c *a);
+void func_020713bc(WMDataSharingInfo *a, u32 b, void *c);
+void func_02071248(WMDataSharingInfo *a, s32 b);
+
+#ifdef __cplusplus
+}
+#endif

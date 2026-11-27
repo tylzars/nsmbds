@@ -1,0 +1,76 @@
+#include "code_02072230.h"
+
+extern void MIi_CpuCopy32(void *a, void *b, u32 c);
+extern u32 func_020748d4(void);
+extern u32 func_020748fc(void);
+extern u32 func_020748a0(void);
+extern u32 func_020748b0(void);
+extern s32 func_02073afc(void *a, u16 b, u8 c, u32 d, u32 e);
+extern void func_02073368(void *a, u32 b, void *c, u32 d);
+extern s32 func_020739c0(void *a, u16 b, u8 c, u32 d, u32 e);
+extern s32 func_02073864(void *a, u16 b, u8 c, u32 d, u32 e);
+extern s32 func_02073604(void *a, u16 b, u8 c, u32 *d, u8 e);
+
+s32 func_02072230(Unk02072230 *a, void *b) {
+    s32 r;
+    s32 i;
+    u32 t;
+    Unk02072230E *p;
+    s32 *q;
+
+    r = 0;
+    q = &a->mUnk_9c;
+    if (a->mUnk_00 != 0) {
+        return r;
+    }
+    if (*q == 0) {
+        return r;
+    }
+    func_020748d4();
+    t = func_020748fc();
+    switch (*q) {
+    case 2:
+        MIi_CpuCopy32(q, a, 0x9c);
+        a->mUnk_0c = t;
+        r = func_020748a0();
+        r = func_02073afc(b, a->mUnk_08, a->mUnk_0c, r, func_020748b0());
+        break;
+    case 6:
+        MIi_CpuCopy32(q, a, 0x9c);
+        a->mUnk_0c = t;
+        p = a->mUnk_1f8;
+        for (i = 0; i < 16; i++, p++) {
+            if ((a->mUnk_08 >> i & 1) != 0) {
+                func_02073368(p, a->mUnk_18, p->mUnk_1c, a->mUnk_1c[i]);
+            }
+        }
+        if (*q == 4) {
+            r = func_020739c0(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+        } else {
+            r = func_02073864(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+        }
+        break;
+    case 4:
+        MIi_CpuCopy32(q, a, 0x9c);
+        a->mUnk_0c = t;
+        p = a->mUnk_1f8;
+        for (i = 0; i < 16; i++, p++) {
+            if ((a->mUnk_08 >> i & 1) != 0) {
+                func_02073368(p, a->mUnk_18, a->mUnk_5c[i], a->mUnk_1c[i]);
+            }
+        }
+        if (*q == 4) {
+            r = func_020739c0(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+        } else {
+            r = func_02073864(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+        }
+        break;
+    case 10:
+        MIi_CpuCopy32(q, a, 0x9c);
+        a->mUnk_0c = t;
+        r = func_02073604(b, a->mUnk_08, a->mUnk_0c, &a->mUnk_14, a->mUnk_1c_b.mUnk_1d);
+        break;
+    }
+    *q = 0;
+    return r;
+}
