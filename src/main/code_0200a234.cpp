@@ -1,6 +1,6 @@
 #include "main/code_0200a234.h"
 
-BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
+BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s8 c) {
     u8 v;
 
     v = ((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 0x20;

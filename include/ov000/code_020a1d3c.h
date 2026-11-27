@@ -5,7 +5,7 @@
 #include "main/code_020076ac.h"
 #include "code_02046644.h"
 
-struct Unk02012038;
+class UnkStruct_02039208;
 
 class UnkStruct_020a1d3c {
 public:
@@ -30,7 +30,7 @@ void func_ov000_020a1580(void);
 void func_ov000_020a183c(s32 a, u32 b);
 void func_ov000_020a189c(u32 a);
 void func_ov000_020c1f14(void);
-void func_02012398(u32 a, Unk02012038 *b);
+void func_02012398(u32 a, UnkStruct_02039208 *b);
 void func_0200f3d8(void);
 void func_02017510(void);
 

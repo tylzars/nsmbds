@@ -29,7 +29,9 @@ public:
     virtual ~UnkStruct_020a0edc();
     BOOL func_020a0cac();
 
-    u8 pad_end[0x11c - sizeof(UnkStruct_0203bce0)];
+    /* 0x5c */ u8 pad_5c[4];
+    /* 0x60 */ s32 mUnk_60;
+    /* 0x64 */ u8 pad_end[0x11c - 0x64];
 };
 
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {

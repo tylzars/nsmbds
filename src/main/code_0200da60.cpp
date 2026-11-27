@@ -8,7 +8,7 @@ static inline BOOL func_0200e198_inline(void) {
     return data_02085a84 != 0;
 }
 
-void func_0200e6f4(void) {
+u32 func_0200e6f4(void) {
     register u32 a;
 
     asm { mov a, lr }
@@ -332,10 +332,10 @@ void func_0200dd94(void) {
 
 // non-matching: push {r4, r5, r6, r7, r8, r9, sl, lr} with no fp and sub sp, sp, #16, not #20; no `mov sl, #0` before the loop and no `add sl, sl, #4` inside it; the loop counter is `mov r8, #0` in r8 and the copy of sp `add r9, sp, #0` in r9, not r9 and fp; size 0x144 vs 0x14c
 void func_0200dc48(void) {
-    Unk0200b8a4 m;
-    Unk0200b8a4 *v1;
+    Unk0200ace4 m;
+    Unk0200ace4 *v1;
     s32 i;
-    Unk0200b8a4 *q;
+    Unk0200ace4 *q;
     u8 *f;
     Unk02087fe0 *n;
     UnkStruct_020030d8 *e;

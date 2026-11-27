@@ -49,6 +49,7 @@ typedef struct UnkStruct_02088bdc {
     /* 0x228 */ u8 mUnk_228[8][2][2];
     /* 0x248 */ u8 pad_248[0xfc];
     /* 0x344 */ u32 mUnk_344;
+    /* 0x348 */ u32 mUnk_348;
 } UnkStruct_02088bdc;
 
 typedef struct UnkStruct_02085aa4 {

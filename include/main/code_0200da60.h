@@ -83,4 +83,4 @@ void func_0200e564(void);
 void func_0200e61c(void);
 BOOL func_0200e660(s32 a);
 u32 func_0200e6a4(void);
-void func_0200e6f4(void);
+u32 func_0200e6f4(void);

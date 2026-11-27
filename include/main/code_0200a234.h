@@ -27,10 +27,10 @@ struct Unk020876b0 {
 };
 
 struct Unk0200ace4 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
 };
 
 struct Unk0200abc4 {
@@ -49,6 +49,7 @@ struct Unk0208b168 {
     /* 04 */ u8 pad_04[0x14];
     /* 18 */ u16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
+    /* 1c */ u16 mUnk_1c;
 };
 
 extern u8 data_02087630;
@@ -81,7 +82,7 @@ extern s32 data_020cad8c[];
 extern s32 data_020cad94[];
 extern s32 data_020cada4[];
 extern s32 data_020cae1c[];
-extern void *data_0208b168[14];
+extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {
 struct Unk02044cc8;
@@ -156,4 +157,4 @@ s32 func_0200aca0(s32 a);
 s32 func_0200acc4(s32 a);
 BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
 BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
-BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
+BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s8 c);

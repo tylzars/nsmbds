@@ -1,31 +1,8 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk020b2408A {
-    /* 0x00 */ u8 pad_00[2];
-    /* 0x02 */ u16 mUnk_02;
-};
-
-struct Unk02020608 {
-    /* 0x000 */ u8 pad_000[0x7b0];
-    /* 0x7b0 */ u8 mUnk_7b0;
-};
-
-struct Unk020b2408B {
-    /* 0x00 */ u8 *mUnk_00;
-    /* 0x04 */ u8 pad_04[4];
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s16 mUnk_0c;
-    /* 0x0e */ s16 mUnk_0e;
-    /* 0x10 */ s16 mUnk_10;
-    /* 0x12 */ s16 mUnk_12;
-    /* 0x14 */ s16 mUnk_14;
-    /* 0x16 */ u16 mUnk_16;
-    /* 0x18 */ u16 mUnk_18;
-    /* 0x1a */ u16 mUnk_1a;
-    /* 0x1c */ u16 mUnk_1c;
-};
+#include "main/code_02013c00.h"
+#include "code_01fff93c.h"
 
 struct Unk020b2408C {
     /* 0x00 */ s32 mUnk_00;
@@ -60,9 +37,9 @@ public:
     /* 0xa8fc */ Unk020b2408E mUnk_a8fc[2];
 };
 
-void func_ov000_020b29ac(UnkStruct_020b2408 *a, Unk020b2408B *b, s32 c, u32 d, s32 e);
-void func_ov000_020b2c58(UnkStruct_020b2408 *a, Unk020b2408B *b, s32 c, u32 d, s32 e);
-void func_ov000_020b2f98(UnkStruct_020b2408 *a, Unk020b2408B *b);
+void func_ov000_020b29ac(UnkStruct_020b2408 *a, Unk01fffe10B *b, s32 c, u32 d, s32 e);
+void func_ov000_020b2c58(UnkStruct_020b2408 *a, Unk01fffe10B *b, s32 c, u32 d, s32 e);
+void func_ov000_020b2f98(UnkStruct_020b2408 *a, Unk01fffe10B *b);
 s32 func_ov000_020b303c(UnkStruct_020b2408 *a, s32 b, s32 c, s32 d);
 void func_ov000_020b8780(UnkStruct_020b2408 *a, s32 b, s32 c, u32 d);
 Unk02020608 *func_02020608(u32 a);
@@ -86,5 +63,4 @@ extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020ca850;
 extern s32 data_ov010_0212ae58;
 extern s32 data_02085a84;
-extern Unk020b2408A *data_0208b168[14];
 extern u8 data_020391e8[];

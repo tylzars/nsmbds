@@ -5,13 +5,20 @@
 
 struct Unk0201f2e0 {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x12];
+    /* 02 */ u8 pad_02[8];
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 pad_0e[6];
 };
 
 struct Unk0201f340 {
-    /* 00 */ u8 pad_00[0x10];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[6];
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 pad_14[4];
 };
 
 struct Unk0201f3a4 {

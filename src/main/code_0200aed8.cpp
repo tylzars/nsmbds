@@ -1,6 +1,6 @@
 #include "main/code_0200aed8.h"
 
-void func_0200b8a4(Unk0200b8a4 *a, Unk0200b8a4 *b) {
+void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b) {
     b->mUnk_00 = a->mUnk_00;
     b->mUnk_04 = a->mUnk_04;
     b->mUnk_08 = a->mUnk_08;
@@ -233,7 +233,7 @@ void func_0200b2ac(Unk0200b2ac *a, s32 b, s32 c, s32 d) {
     a->mUnk_08 = (s32) (((s64) b * s + 0x800) >> 12) + (s32) (((s64) c * t + 0x800) >> 12);
 }
 
-void func_0200b288(Unk0200b2ac *a, Unk0200b8a4 *b, s32 c) {
+void func_0200b288(Unk0200b2ac *a, Unk0200ace4 *b, s32 c) {
     func_0200b2ac(a, b->mUnk_04, b->mUnk_08, c);
 }
 
@@ -248,7 +248,7 @@ void func_0200b26c(s32 *a, s32 *b) {
 // non-matching: push {r4, r5, r6, r7, lr} and sub sp, sp, #4 at entry, add sp, sp, #4 before each return,
 // and the compares loaded with `ldr r1, [r6, #8]` in other registers,
 // not push {r4, r5, r6, r7, r8, r9, lr} and sub sp, sp, #36 with add sp, sp, #36 before each return; size 0x174 vs 0x168
-BOOL func_0200b104(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d) {
+BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     u8 k;
     s32 w;
     s32 m;
@@ -292,7 +292,7 @@ BOOL func_0200b104(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d) {
         s32 r;
 
         q = a->mUnk_08 + b->mUnk_04;
-        if ((u8) (((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 8)) {
+        if ((u8) (data_0208b168[0]->mUnk_02 & 8)) {
             r = b->mUnk_0c + 0xc0000;
         } else {
             r = b->mUnk_0c + 0x100000;
@@ -307,14 +307,14 @@ u16 func_0200b0f0(s32 a) {
 
 // non-matching: push {r4, r5, r6, r7, r8, lr} with no sub sp, sp, #36 at entry and no add sp, sp, #36 before the pops,
 // not push {r4, r5, r6, r7, r8, r9, lr} with the frame; `ldr ip, [pc, #172]` is at +0x1c and the sums use other registers (`add r5, lr, ip`); size 0xe4 vs 0xf0
-BOOL func_0200b000(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d) {
+BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     s32 w;
     s32 r;
     s32 p;
     s32 q;
 
     w = b->mUnk_08 + 0x50000;
-    if ((u8) (((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 8)) {
+    if ((u8) (data_0208b168[0]->mUnk_02 & 8)) {
         r = b->mUnk_0c + 0xc0000;
     } else {
         r = b->mUnk_0c + 0x100000;
@@ -329,17 +329,17 @@ BOOL func_0200b000(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d) {
     return (u32) (p + r * 2) > (u32) (data_020cad8c[c] + r * 2);
 }
 
-BOOL func_0200aed8(Unk0200b8a4 *a, Unk0200b8a4 *b, s32 c) {
+BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     BOOL r;
     BOOL s;
 
     if (func_020202a0() < 2) {
-        if ((u8) (((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 0x20)) {
+        if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
             return func_0200b104(a, b, data_02085a7c, c);
         }
         return func_0200b000(a, b, data_02085a7c, c);
     }
-    if ((u8) (((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 0x20)) {
+    if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
         r = func_0200b104(a, b, 0, c);
         s = func_0200b104(a, b, 1, c);
     } else {

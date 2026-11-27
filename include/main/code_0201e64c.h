@@ -60,7 +60,7 @@ extern u8 data_0208b098[];
 extern u8 data_0208b0f4[];
 extern u8 data_02089508[];
 extern UnkStruct_02039208 data_0208b0b4[];
-extern void *data_0208b168[14];
+extern Unk0208b168 *data_0208b168[14];
 extern u8 data_020ca894;
 extern s32 data_020ca8b4;
 extern u32 data_020ca8d0;

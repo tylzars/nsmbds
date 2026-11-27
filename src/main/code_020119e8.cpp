@@ -70,31 +70,31 @@ void func_020123d8(void) {
     func_02011f5c();
 }
 
-void func_02012398(u32 a, Unk02012038 *b) {
+void func_02012398(u32 a, UnkStruct_02039208 *b) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 0);
 }
 
-void func_02012354(u32 a, Unk02012038 *b, s32 c) {
+void func_02012354(u32 a, UnkStruct_02039208 *b, s32 c) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, c, 0);
 }
 
-void func_02012314(u32 a, Unk02012038 *b) {
+void func_02012314(u32 a, UnkStruct_02039208 *b) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 1);
 }
 
-void func_020122d0(u32 a, Unk02012038 *b, s32 c) {
+void func_020122d0(u32 a, UnkStruct_02039208 *b, s32 c) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, c, 1);
 }
 
-void func_02012290(u32 a, Unk02012038 *b) {
+void func_02012290(u32 a, UnkStruct_02039208 *b) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 2);
 }
 
-void func_0201224c(u32 a, Unk02012038 *b, s32 c) {
+void func_0201224c(u32 a, UnkStruct_02039208 *b, s32 c) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, c, 2);
 }
 
-void func_0201220c(u32 a, Unk02012038 *b) {
+void func_0201220c(u32 a, UnkStruct_02039208 *b) {
     func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 1);
 }
 
@@ -102,7 +102,7 @@ void func_020121e4(u32 a) {
     func_0204dd74(data_0203aeb4[a][0], data_0203aeb0[a][0]);
 }
 
-BOOL func_02012038(u32 a, u32 b, Unk02012038 *c, s32 d, s32 e) {
+BOOL func_02012038(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e) {
     s32 f[3];
 
     if (a == 41) {
@@ -314,7 +314,7 @@ void func_02011b84(void) {
     if (data_02088b5c == 0) {
         func_02011acc();
     }
-    a = ((Unk0208b168 *) data_0208b168[0])->mUnk_1a;
+    a = data_0208b168[0]->mUnk_1a;
     if (a == 0) {
         a = 7;
     }
@@ -360,7 +360,7 @@ void func_020119e8(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
-        if (func_ov000_020ad01c(data_020cad40, ((Unk0208b168 *) data_0208b168[2])->mUnk_02) != 0) {
+        if (func_ov000_020ad01c(data_020cad40, data_0208b168[2]->mUnk_02) != 0) {
             if (func_0204da18() != 0) {
                 data_02088b5c = 1;
             }

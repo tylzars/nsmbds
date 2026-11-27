@@ -156,7 +156,7 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
         return 0;
     }
     k = (d & 0x30) >> 4;
-    func_0200b8a4((Unk0200b8a4 *) g, (Unk0200b8a4 *) v1);
+    func_0200b8a4((Unk0200ace4 *) g, (Unk0200ace4 *) v1);
     v2 = func_01ffc9c0(0x1000, g[3]);
     if (v2 < 0) {
         v2 = -v2;

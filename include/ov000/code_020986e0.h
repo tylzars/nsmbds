@@ -10,7 +10,7 @@ struct Unk0204ccec;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-struct Unk02012038;
+class UnkStruct_02039208;
 
 struct Unk0201eef8A;
 
@@ -21,20 +21,6 @@ struct Unk020986e0B {
 
 class UnkStruct_020986e0;
 class UnkStruct_02098c78;
-
-struct Unk020986e0F {
-    /* 00 */ u8 pad_00[0x8c];
-    /* 8c */ Unk020986e0B mUnk_8c;
-    /* 9c */ u8 pad_9c[6];
-    /* a2 */ s16 mUnk_a2;
-    /* a4 */ u8 pad_a4[0xb4 - 0xa4];
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[4];
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ u8 pad_c0[0xd0 - 0xc0];
-    /* d0 */ s32 mUnk_d0;
-    /* d4 */ s32 mUnk_d4;
-};
 
 class UnkStruct_020a8140 {
 public:
@@ -114,7 +100,19 @@ public:
     virtual void func_v64();
     virtual void func_v65();
 
-    /* e4 */ u8 pad_e4[0xf0 - 0xe4];
+    /* 5c */ UnkStruct_02039208 mUnk_5c;
+    /* 6c */ u8 pad_6c[0x8c - 0x6c];
+    /* 8c */ Unk020986e0B mUnk_8c;
+    /* 9c */ u8 pad_9c[6];
+    /* a2 */ s16 mUnk_a2;
+    /* a4 */ u8 pad_a4[0xb4 - 0xa4];
+    /* b4 */ s32 mUnk_b4;
+    /* b8 */ u8 pad_b8[4];
+    /* bc */ s32 mUnk_bc;
+    /* c0 */ u8 pad_c0[0xd0 - 0xc0];
+    /* d0 */ s32 mUnk_d0;
+    /* d4 */ s32 mUnk_d4;
+    /* d8 */ u8 pad_d8[0xf0 - 0xd8];
     /* f0 */ s32 mUnk_f0;
     /* f4 */ s32 mUnk_f4;
     /* f8 */ s32 mUnk_f8;
@@ -256,19 +254,12 @@ public:
     /* a6 */ u8 mUnk_a6;
 };
 
-struct Unk020986e0C {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ u16 mUnk_1c;
-};
 struct Unk02020608;
 
 extern "C" {
 void func_0204d08c(Unk0204ccec *self);
 }
 
-static inline Unk020986e0F *func_020986e0_inline(UnkStruct_020986e0 *a) {
-    return (Unk020986e0F *) a;
-}
 
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_02098c78 *b, s32 c);
 u16 func_ov000_02099590(u32 a);
@@ -280,7 +271,7 @@ void func_ov011_0212bde0(Unk02020608 *a, UnkStruct_020986e0 *b);
 Unk02020608 *func_02020608(u32 a);
 Unk02020608 *func_020205ec(void);
 s32 func_020202a0(void);
-void func_02012398(u32 a, Unk02012038 *b);
+void func_02012398(u32 a, UnkStruct_02039208 *b);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 u8 func_0201f000(UnkStruct_02039208 *a);

@@ -9,7 +9,7 @@
 void func_02004564(void *a, Unk02003bf8E *b, void *c) {
     data_02085894[1] = a;
     data_0208588c[1] = b;
-    data_02085884[1] = c;
+    data_02085884[1] = (Unk02055a0c *) c;
 }
 
 void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {

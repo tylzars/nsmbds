@@ -6,14 +6,7 @@
 #include "main/code_0200ce10.h"
 struct Unk01ffe8e0L;
 
-struct Unk0200b8a4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-extern Unk0200b8a4 data_020caef8[];
+extern Unk0200ace4 data_020caef8[];
 
 struct Unk0200b2ac {
     /* 00 */ u8 *mUnk_00;
@@ -69,12 +62,12 @@ s32 func_020202a0(void);
 
 u32 func_02008784(u32 a, void *b);
 
-BOOL func_0200aed8(Unk0200b8a4 *a, Unk0200b8a4 *b, s32 c);
-BOOL func_0200b000(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d);
+BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
+BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d);
 u16 func_0200b0f0(s32 a);
-BOOL func_0200b104(Unk0200b8a4 *a, Unk0200b8a4 *b, s8 c, s32 d);
+BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d);
 void func_0200b26c(s32 *a, s32 *b);
-void func_0200b288(Unk0200b2ac *a, Unk0200b8a4 *b, s32 c);
+void func_0200b288(Unk0200b2ac *a, Unk0200ace4 *b, s32 c);
 void func_0200b2ac(Unk01ffe8e0L *a, s32 b, s32 c, s16 d);
 void func_0200b358(u32 a, u32 b, u32 *c, u32 d);
 void func_0200b580(Unk0200b580 *a, Unk0200b580A **b, s32 c, s32 d, u32 e);
@@ -84,4 +77,4 @@ void func_0200b758(Unk0200b758 *a, s32 b);
 void func_0200b7d0(Unk0200b758 *a);
 void func_0200b83c(s32 a);
 void func_0200b87c(void);
-void func_0200b8a4(Unk0200b8a4 *a, Unk0200b8a4 *b);
+void func_0200b8a4(Unk0200ace4 *a, Unk0200ace4 *b);

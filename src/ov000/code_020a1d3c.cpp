@@ -86,7 +86,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                         if (q) {
                             if (func_02046c5c()) {
                                 if (func_02046c88() == 0) {
-                                    data_02085ad4[0] = *(u32 *) ((u8 *) &data_02088bdc + 0x348);
+                                    data_02085ad4[0] = data_02088bdc.mUnk_348;
                                 }
                             }
                             func_0200f3d8();

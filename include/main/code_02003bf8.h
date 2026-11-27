@@ -2,13 +2,14 @@
 
 #include "types.h"
 #include "main/code_0200ce10.h"
+#include "code_0205582c.h"
 struct Unk02055978;
 
 class UnkStruct_02003bf8;
 
 typedef void (UnkStruct_02003bf8::*UnkFunc_02003bf8)();
 
-struct Unk02012038;
+class UnkStruct_02039208;
 
 struct Unk02003bf8D {
     /* 0 */ s16 x;
@@ -53,7 +54,7 @@ extern u8 data_0203974c[];
 extern void *data_0203978c[];
 extern Unk02003bf8E *data_0208588c[2];
 extern void *data_02085894[2];
-extern void *data_02085884[2];
+extern Unk02055a0c *data_02085884[2];
 extern u8 data_020887f0;
 extern u8 data_0208ae54[];
 extern u8 data_02085880[];
@@ -69,7 +70,7 @@ void * func_020559cc(Unk02055978 *a, s32 b);
 void *func_020087f0(u32 a);
 }
 
-void func_02012314(u32 a, Unk02012038 *b);
+void func_02012314(u32 a, UnkStruct_02039208 *b);
 u32 func_0200693c(void);
 u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);

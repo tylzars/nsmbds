@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "main/code_0200a234.h"
+#include "main/code_0201da28.h"
+#include "main/code_0201e64c.h"
+#include "main/code_0201f2e0.h"
 
 struct Unk020bbbdcA;
 
@@ -43,12 +46,6 @@ struct Unk020bbbdcE {
     /* 04 */ u16 mUnk_04[4];
 };
 
-struct Unk020bbbdcF {
-    /* 00 */ u8 pad_00[9];
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[6];
-};
-
 struct Unk020bbbdcG {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -78,31 +75,6 @@ struct Unk020bbbdcJ {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk020bbbdcK {
-    /* 00 */ u8 pad_00[10];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[2];
-};
-
-struct Unk020bbbdcL {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[2];
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[4];
-};
-
-struct Unk020bbbdcM {
-    /* 00 */ u8 pad_00[2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[6];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[4];
 };
 
 struct Unk020bbbdcN {
@@ -179,18 +151,8 @@ struct Unk020bbbdcA {
     /* a940 */ s32 mUnk_a940;
 };
 
-struct Unk020bbbdcP {
-    /* 00 */ u8 pad_00[2];
-    /* 02 */ u16 mUnk_02;
-};
-
 struct Unk020bbbdcQ {
     /* 00 */ void (Unk020bbbdcA::*mUnk_00)(u32);
-};
-
-struct Unk020bbbdcR {
-    /* 00 */ u8 pad_00[0x12];
-    /* 12 */ u8 mUnk_12;
 };
 
 struct Unk020bbbdcT {
@@ -243,7 +205,6 @@ extern u8 data_020887f0;
 extern s32 data_ov000_020cad0c;
 extern s32 data_02085c34;
 extern s32 data_02085c2c;
-extern Unk020bbbdcR *data_0208b0a0[];
 extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020cadac[];
 extern Unk020bbbdcQ data_ov000_020cbd60[];
@@ -260,12 +221,8 @@ u16 func_0201e18c(s32 a);
 u16 func_0201e134(s32 a);
 u16 func_0201e0ec(s32 a);
 u16 func_0201e094(s32 a);
-Unk020bbbdcF *func_0201f184(u32 a, s32 *b);
-Unk020bbbdcL *func_0201f340(u32 a);
 u32 func_0201f13c(u32 a);
-Unk020bbbdcK *func_0201f2e0(u32 a);
 u32 func_0201f0f4(u32 a);
-Unk020bbbdcM *func_0201f220(u32 a);
 u32 func_0201f160(u32 a);
 void func_ov000_020b6ecc(Unk020bbbdcA *a);
 void func_ov000_020aeda0(Unk020bbbdcA *a, s32 b);

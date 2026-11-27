@@ -15,7 +15,7 @@ void func_ov000_020c0fa0(void) {
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
         a = -1;
     } else {
-        a = func_02055a0c((Unk02055a0c *) data_02085884[1], data_0208b4e8, data_0208b4f4);
+        a = func_02055a0c(data_02085884[1], data_0208b4e8, data_0208b4f4);
     }
     f = data_ov000_020cc2b8 != 0;
     c = data_ov000_020cc2c8;

@@ -11,7 +11,7 @@ struct Unk02057268;
 
 class UnkStruct_020148b4;
 
-struct Unk02012038;
+class UnkStruct_02039208;
 
 struct Unk02026684 {
     /* 00 */ u16 mUnk_00;
@@ -123,5 +123,5 @@ void func_02006fac(void);
 void func_0200a594(void);
 void func_0201325c(void);
 void func_02011e3c(s32 a);
-void func_02012398(u32 a, Unk02012038 *b);
+void func_02012398(u32 a, UnkStruct_02039208 *b);
 UnkStruct_020148b4 *func_02015624(UnkStruct_020148b4 *a);

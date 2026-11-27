@@ -53,9 +53,9 @@ u32 func_0201f53c(u32 a, u32 b, u32 c) {
 
 u8 func_0201f518(s32 a) {
     if (a == 0) {
-        return ((Unk0201f518 *) data_0208b168[0])->mUnk_00;
+        return data_0208b168[0]->mUnk_00;
     }
-    return ((Unk0201f518 *) data_0208b168[0])->mUnk_01;
+    return data_0208b168[0]->mUnk_01;
 }
 
 BOOL func_0201f468(s32 a, s32 *b, s32 *c, s32 *d) {

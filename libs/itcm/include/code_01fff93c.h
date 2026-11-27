@@ -63,7 +63,9 @@ typedef struct Unk01fffe10 {
 } Unk01fffe10;
 
 typedef struct Unk01fffe10B {
-    /* 00 */ u8 pad_0[0xc];
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u8 pad_4[4];
+    /* 08 */ s32 mUnk_08;
     /* 0c */ s16 mUnk_c;
     /* 0e */ s16 mUnk_e;
     /* 10 */ s16 mUnk_10;
