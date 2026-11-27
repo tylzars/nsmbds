@@ -79,6 +79,7 @@
 #define reg_G3_MTX_PUSH (*(vu32 *) 0x04000444)
 #define reg_G3_MTX_POP (*(vu32 *) 0x04000448)
 #define reg_G3_MTX_STORE (*(vu32 *) 0x0400044c)
+#define reg_G3_MTX_RESTORE (*(vu32 *) 0x04000450)
 #define reg_G3_MTX_IDENTITY (*(vu32 *) 0x04000454)
 #define reg_G3_MTX_LOAD_4x4 (*(vu32 *) 0x04000458)
 #define reg_G3_MTX_LOAD_4x3 (*(vu32 *) 0x0400045c)
