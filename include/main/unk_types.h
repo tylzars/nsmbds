@@ -415,11 +415,8 @@ public:
     virtual u8 * func_v7();
 };
 
-extern s32 data_0203981c;
 
-extern s32 data_02039820;
 
-extern s32 data_02039824;
 
 extern s16 data_0203c30c;
 
@@ -437,11 +434,8 @@ extern s32 data_02085340;
 
 extern u8 data_02085a50;
 
-extern s32 data_02085b18;
 
-extern s32 data_02088864;
 
-extern s32 data_02088868;
 
 extern u8 data_0208b584;
 
@@ -455,11 +449,8 @@ extern s16 data_0208b5ac;
 
 extern u8 data_0208b5f8;
 
-extern s32 data_0208b690;
 
-extern s32 data_0208fafc;
 
-extern s32 data_0208fb00;
 
 extern u8 data_ov000_020ca878;
 
@@ -568,7 +559,6 @@ extern s32 data_ov130_0213acf4;
 extern s32 data_ov130_0213acf8;
 
 typedef struct Unk020859a4 Unk020859a4;
-extern Unk020859a4 *data_020859a4;
 
 typedef struct Unk02087710 Unk02087710;
 extern Unk02087710 *data_02087710;

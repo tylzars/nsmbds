@@ -26,6 +26,8 @@ public:
         mUnk_04 = 0x80000;
         mUnk_08 = 0x60000;
     }
+    UnkStruct_020391e8(int) {
+    }
     virtual ~UnkStruct_020391e8() {
     }
 

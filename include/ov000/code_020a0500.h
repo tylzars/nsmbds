@@ -92,7 +92,7 @@ void func_ov000_020a189c(u32 a);
 void func_ov000_020a4714(u8 *a);
 void func_ov000_020a4658(u8 *a);
 void func_ov000_020a484c(u8 *a);
-void func_ov000_020a4868(u8 *a);
+u8 *func_ov000_020a4868(u8 *a);
 void func_ov000_020ab9ac(UnkStruct_020a8140 *a);
 void func_ov000_020aba48(UnkStruct_020a8140 *a);
 void func_ov000_020ab110(UnkStruct_020a8140 *a);

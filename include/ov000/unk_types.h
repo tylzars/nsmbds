@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02043380.h"
 
 typedef struct Unk020c7eac {
     /* 00 */ u16 mUnk_00;
@@ -22,13 +23,53 @@ typedef struct Unk020cc164 {
 } Unk020cc164;
 extern Unk020cc164 data_ov000_020cc164;
 
+struct Unk020ca8b8;
+class UnkStruct_020a4820;
+typedef void (*Unk020a4820Fn)(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
+
+typedef struct Unk020a47a0 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 mUnk_10;
+    /* 11 */ u8 mUnk_11;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ Unk020a4820Fn mUnk_18;
+} Unk020a47a0;
+
 class UnkStruct_020a4820 {
 public:
     UnkStruct_020a4820();
     virtual ~UnkStruct_020a4820();
 
-    /* 04 */ u8 pad_04[0x2c];
-    /* 30 */ s32 mUnk_30;
+    /* 04 */ Unk020ca8b8 *mUnk_04;
+    /* 08 */ u8 pad_08[4];
+    /* 0c */ UnkStruct_020a4820 *mUnk_0c;
+    /* 10 */ UnkStruct_020a4820 *mUnk_10;
+    /* 14 */ Unk020a47a0 mUnk_14;
+    /* 30 */ Unk020391e8 mUnk_30;
+    /* 3c */ s32 mUnk_3c[10];
+    /* 64 */ s32 mUnk_64[10];
+    /* 8c */ s32 mUnk_8c;
+    /* 90 */ s32 mUnk_90;
+    /* 94 */ s32 mUnk_94;
+    /* 98 */ s32 mUnk_98;
+    /* 9c */ u8 pad_9c[4];
+    /* a0 */ u16 mUnk_a0;
+    /* a2 */ u16 mUnk_a2;
+    /* a4 */ u8 mUnk_a4;
+    /* a5 */ u8 mUnk_a5;
+    /* a6 */ u8 mUnk_a6;
+    /* a7 */ u8 pad_a7;
+    /* a8 */ u8 mUnk_a8;
+    /* a9 */ u8 mUnk_a9;
+    /* aa */ u8 mUnk_aa;
+    /* ab */ u8 pad_ab;
+    /* ac */ u16 mUnk_ac;
+    /* ae */ u8 pad_ae[2];
 };
 
 class UnkStruct_020ab0d4 {
