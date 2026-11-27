@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0206f53c.h"
 #include "code_02060510.h"
 #include "code_01ff80e0.h"
 #include "code_02063894.h"
@@ -10,7 +11,7 @@
 #include "code_01ff8378.h"
 
 typedef struct UnkStruct_020859b8 {
-    /* 0x00 */ u32 mUnk_0[4];
+    /* 0x00 */ u32 mUnk_00[4];
     /* 0x10 */ u32 mUnk_10[4];
     /* 0x20 */ u8 mUnk_20[4];
 } UnkStruct_020859b8;
@@ -19,7 +20,6 @@ extern u8 data_020887fc;
 extern u8 data_0208596c;
 extern s16 data_0208597c;
 extern u8 data_02085974;
-extern vu16 data_027fffa8;
 extern u8 data_02039810;
 extern void (*data_02039814)(void);
 extern s32 (*data_0203981c)(void);
@@ -120,7 +120,7 @@ void func_02005a38(void);
 void func_02005a60(void);
 void func_02005a88(void);
 void func_02005ab0(void);
-void func_02005b10(void);
+void func_02005b10(u32 p);
 void func_02005b34(void);
 void func_02005cdc(void);
 void func_02005d04(void);

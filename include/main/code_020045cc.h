@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ff8378.h"
 
 extern u8 data_020858a0;
 extern u32 data_020859f8;
@@ -8,7 +9,7 @@ extern u8 data_02094384[];
 
 extern "C" {
 void WaitByLoop(s32 a);
-void OS_DisableInterrupts(void);
+extern "C" OSIntrMode OS_DisableInterrupts(void);
 void func_01ffa6ac(void);
 }
 

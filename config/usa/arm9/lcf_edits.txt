@@ -30,7 +30,7 @@ alias func_020059a8 _Z13func_020059a8v 0
 alias func_02005a38 _Z13func_02005a38v 0
 alias func_02005a60 _Z13func_02005a60v 0
 alias func_02005a88 _Z13func_02005a88v 0
-alias func_02005b10 _Z13func_02005b10v 0
+alias func_02005b10 _Z13func_02005b10j 0
 alias func_02005b34 _Z13func_02005b34v 0
 alias func_02005cdc _Z13func_02005cdcv 0
 alias func_02005d04 _Z13func_02005d04v 0
@@ -90,7 +90,6 @@ alias func_020031b0 _ZN18UnkStruct_02003070D0Ev 0
 alias func_020031d0 _ZN18UnkStruct_020030d8D0Ev 0
 
 alias _Z13func_02004598v func_02004598 0
-alias _Z13func_02005b10j _Z13func_02005b10v 0
 alias _Z13func_0200693cv func_0200693c 0
 alias _Z13func_0200869cj func_0200869c 0
 alias _Z13func_02008784jj func_02008784 0
@@ -118,3 +117,11 @@ alias func_020045cc _Z13func_020045ccv 0
 alias func_020045ec _Z13func_020045ecv 0
 alias func_020045f8 _Z13func_020045f8Pv 0
 alias func_02004664 _Z13func_02004664ii 0
+
+alias _ZN18UnkStruct_02010b34C1Ev func_02010cc8 0
+alias _ZN18UnkStruct_02010b34D1Ev func_02010c74 0
+alias _ZN18UnkStruct_0201325cC2Ev func_02013b2c 0
+alias _ZN18UnkStruct_0201325cD2Ev func_020137b8 0
+alias _ZN18UnkStruct_0201413cC2Ev func_0201413c 0
+alias _ZN18UnkStruct_0201c0f4D2Ev func_0201c0f4 0
+alias _ZdlPv func_0204c0b8 0

@@ -14,7 +14,7 @@ struct Unk02003bf8Pair {
 struct Unk02003bf8Entry {
     /* 0 */ s16 mX : 12;
     /* 2 */ s16 mY : 12;
-    /* 4 */ u32 mUnk_4;
+    /* 4 */ u32 mUnk_04;
 };
 
 struct Unk02003bf8Table {
@@ -23,14 +23,14 @@ struct Unk02003bf8Table {
 };
 
 struct Unk02003bf8Words {
-    /* 0 */ u32 mUnk_0;
-    /* 4 */ u32 mUnk_4;
+    /* 0 */ u32 mUnk_00;
+    /* 4 */ u32 mUnk_04;
 };
 
 struct Unk02003bf8Item {
-    /* 0 */ u32 mUnk_0;
-    /* 4 */ u32 mUnk_4;
-    /* 8 */ u16 mUnk_8;
+    /* 0 */ u32 mUnk_00;
+    /* 4 */ u32 mUnk_04;
+    /* 8 */ u16 mUnk_08;
 };
 
 struct Unk02003bf8Header {
@@ -38,7 +38,7 @@ struct Unk02003bf8Header {
     /* 0 */ u16 mXMode : 2;
     /* 2 */ s16 mY : 12;
     /* 2 */ u16 mYMode : 2;
-    /* 4 */ u32 mUnk_4;
+    /* 4 */ u32 mUnk_04;
 };
 
 extern UnkFunc_02003bf8 data_020396e4;
@@ -57,7 +57,7 @@ extern u8 data_02085880[];
 extern "C" {
 s32 func_020434d8(void *p, s32 a, s32 b);
 s32 func_0204354c(void *p, s16 a, s32 b);
-s32 func_02046c88(void);
+u32 func_02046c88(void);
 void *func_020559a4(void *a, u32 b);
 s32 func_020559f4(void *a, u32 b);
 Unk02003bf8Item *func_020559cc(void *a, u32 b);
@@ -93,8 +93,8 @@ public:
     void func_02003ed8();
     void func_02003f3c();
 
-    /* 0x00 */ UnkFunc_02003bf8 mUnk_0;
-    /* 0x08 */ UnkFunc_02003bf8 mUnk_8;
+    /* 0x00 */ UnkFunc_02003bf8 mUnk_00;
+    /* 0x08 */ UnkFunc_02003bf8 mUnk_08;
     /* 0x10 */ u8 mUnk_10[0x18];
     /* 0x28 */ u8 mUnk_28[0x18];
     /* 0x40 */ s16 mUnk_40;

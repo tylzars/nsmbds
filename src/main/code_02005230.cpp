@@ -56,7 +56,7 @@ void func_02005b34(void) {
     u32 e;
     u32 f;
 
-    t = ((reg_PAD_KEYINPUT | data_027fffa8) ^ 0x2fff) & 0x2fff;
+    t = ((reg_PAD_KEYINPUT | SYSTEM_WORK->mButtonXY) ^ 0x2fff) & 0x2fff;
     d = data_020859dc;
     e = t & 0x3ff;
     f = data_020859e0;
@@ -123,7 +123,7 @@ void func_02005b34(void) {
     data_020859dc = d;
 }
 
-void func_02005b10(void) {
+void func_02005b10(u32 p) {
     u16 a;
 
     a = reg_OS_IME;
@@ -221,19 +221,19 @@ void func_0200589c(void) {
 
 void func_020057a0(UnkStruct_020859b8 *a) {
     if (a->mUnk_20[0] != 0) {
-        reg_G2S_DB_BG0OFS = (a->mUnk_0[0] & 0x1ff) | ((a->mUnk_10[0] << 16) & 0x01ff0000);
+        reg_G2S_DB_BG0OFS = (a->mUnk_00[0] & 0x1ff) | ((a->mUnk_10[0] << 16) & 0x01ff0000);
         a->mUnk_20[0] = 0;
     }
     if (a->mUnk_20[1] != 0) {
-        reg_G2S_DB_BG1OFS = (a->mUnk_0[1] & 0x1ff) | ((a->mUnk_10[1] << 16) & 0x01ff0000);
+        reg_G2S_DB_BG1OFS = (a->mUnk_00[1] & 0x1ff) | ((a->mUnk_10[1] << 16) & 0x01ff0000);
         a->mUnk_20[1] = 0;
     }
     if (a->mUnk_20[2] != 0) {
-        reg_G2S_DB_BG2OFS = (a->mUnk_0[2] & 0x1ff) | ((a->mUnk_10[2] << 16) & 0x01ff0000);
+        reg_G2S_DB_BG2OFS = (a->mUnk_00[2] & 0x1ff) | ((a->mUnk_10[2] << 16) & 0x01ff0000);
         a->mUnk_20[2] = 0;
     }
     if (a->mUnk_20[3] != 0) {
-        reg_G2S_DB_BG3OFS = (a->mUnk_0[3] & 0x1ff) | ((a->mUnk_10[3] << 16) & 0x01ff0000);
+        reg_G2S_DB_BG3OFS = (a->mUnk_00[3] & 0x1ff) | ((a->mUnk_10[3] << 16) & 0x01ff0000);
         a->mUnk_20[3] = 0;
     }
 }
@@ -243,7 +243,7 @@ void func_0200578c(void) {
 }
 
 void func_02005734(void) {
-    MI_CpuFill8(data_020859b8.mUnk_0, 0, 16);
+    MI_CpuFill8(data_020859b8.mUnk_00, 0, 16);
     MI_CpuFill8(data_020859c8, 0, 16);
     MI_CpuFill8(data_020859d8, 0, 4);
     func_020058b0(func_0200578c);
@@ -259,7 +259,7 @@ void func_02005700(void) {
 // non-matching: push {r4, lr} at entry, the three address loads and `mov ip, #1` before the first str, and pop {r4, pc} at the end,
 // not no push, the loads between the stores, `mov r2, #1` before strb and bx lr; size 0x30 vs 0x2c
 void func_020056d4(s32 a, u32 b, u32 c) {
-    data_020859b8.mUnk_0[a] = b;
+    data_020859b8.mUnk_00[a] = b;
     data_020859c8[a] = c;
     data_020859d8[a] = 1;
 }
@@ -384,7 +384,7 @@ void func_02005230(void) {
     e = data_02085974;
     f = (e & ~0x1f) != 0;
     g = (e & 0x1f) != 0;
-    h = data_027fffa8;
+    h = SYSTEM_WORK->mButtonXY;
     i = data_02039810;
     d = (h & 0x8000) >> 15;
     if (b == 0 && d != 0 && !f) {
