@@ -118,7 +118,7 @@ class Symbols:
             # a placeholder in another C++ spelling (the mangled name of func_<this address> with other parameter
             # types: the signature was fixed) is still a placeholder: renamed without --force
             same_ph = lambda x: (m_ := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", x)) and int(m_.group(1), 16) == addr
-            if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name) and same_ph(new)):
+            if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name)):
                 return f"CONFLICT: {addr:#010x} is already '{name}', source says '{new}' (use --force to rename)"
             if other := name_taken(new, self.module, addr):
                 return f"CONFLICT: '{new}' already names the symbol at {other}; rename that one first"
@@ -166,12 +166,15 @@ def tu_text_range(obj: Path, module: str):
     rel = Path(*parts[parts.index("build") + 2:])
     delinks = symbols_path(module).with_name("delinks.txt")
     entry = None
+    seen = False
     for line in delinks.read_text().splitlines():
         if line and not line[0].isspace() and line.rstrip().endswith(":"):
             entry = Path(line.rstrip()[:-1]).with_suffix("")
+            seen = seen or entry == rel
         elif entry == rel and (m := re.match(r"\s+\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", line)):
             return int(m.group(1), 16), int(m.group(2), 16)
-    return None
+    # a unit with no .text (an .init-only static-initializer unit) owns no function by bytes: an empty range
+    return (0, 0) if seen else None
 
 
 def reloc_targets(field: str, module: str) -> bool:
@@ -286,6 +289,27 @@ def main() -> None:
                     assumed[sym.name] = int(m.group(4), 16)
                 elif sym.name.startswith("_Z") and (m := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", sym.name)):
                     assumed[sym.name] = int(m.group(1), 16)   # a C++ method keeps its placeholder inside the mangled name
+            pin_owner = {}
+            for x_ in a.assume:
+                n_, v_ = x_.split("=")
+                pin_owner.setdefault(int(v_, 16), n_)   # the first --assume for an address is the lane's own names file
+            if sym.name in assumed and pin_owner.get(assumed[sym.name], sym.name) != sym.name:
+                continue   # another name is pinned to this address first (a structor twin the lane named)
+            if sym.name not in assumed:
+                # an address another name is pinned to (--assume from a lane's names file) is not taken by a
+                # compiler-emitted copy that happens to have the same bytes
+                pinned = {int(v, 16) for n, v in (x.split("=") for x in a.assume)}
+                hits = [h for h in hits if h not in pinned]
+                # likewise an address that symbols.txt already names with a real mangled name (not a placeholder
+                # spelling of this address): a same-bytes copy of another class never renames it
+                def real_named(h):
+                    for i in tables[a.module].by_addr.get(h, []):
+                        m_ = LINE.match(tables[a.module].lines[i])
+                        n_ = m_.group(1) if m_ else ""
+                        if n_.startswith("_Z") and n_ != sym.name and not re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?[0-9a-f]{8}", n_):
+                            return True
+                    return False
+                hits = [h for h in hits if not real_named(h)]
             only_name = False
             if sym.name in assumed:
                 want = assumed[sym.name]
