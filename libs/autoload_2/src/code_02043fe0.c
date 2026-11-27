@@ -22,10 +22,13 @@ u32 func_020442b0(u32 *a) {
     return *a;
 }
 
-// non-matching: push {lr} / sub sp, sp, #4 frame and all four halfwords loaded before subtracting, not frameless loads in pairs
 void func_02044280(Unk02044280 *a, Unk02044280 *b, Unk02044280 *c) {
+    s16 d;
+    s16 e;
+    e = b->mUnk_2;
+    d = c->mUnk_2;
     a->mUnk_0 = b->mUnk_0 - c->mUnk_0;
-    a->mUnk_2 = b->mUnk_2 - c->mUnk_2;
+    a->mUnk_2 = e - d;
 }
 
 s32 func_02044120(Unk02044120 *a, Unk02044120 *b, s32 c, s32 d, s32 e) {

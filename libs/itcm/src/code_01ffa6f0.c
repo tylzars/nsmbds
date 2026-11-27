@@ -75,16 +75,22 @@ void OS_SpinWait(u32 a) {
     } while (b >= 4);
 }
 
-// non-matching: registers match; the pool word of data_027e0060 is loaded after the shift, not before it (+0x10)
 void func_01ffa78c(u32 a, void (*b)(u32), u32 c) {
     u32 d;
     u32 e;
-
-    e = a + 8;
-    data_027e0058[a].mUnk_0 = b;
+    s32 f;
+    Unk027e0058 *g;
+    Unk027e0058 *h;
+    h = data_027e0058;
+    h += a;
+    g = &data_027e0058[a];
+    e = a;
+    e += 8;
+    h->mUnk_0 = b;
     data_027e0060[a].mUnk_0 = c;
-    d = OS_EnableIrqMask(1 << e);
-    data_027e005c[a].mUnk_0 = d & (1 << e);
+    f = OS_EnableIrqMask(1 << e);
+    d = f;
+    data_027e005c[a].mUnk_0 = d & 1 << e;
 }
 
 void func_01ffa6f0(u32 a, void (*b)(u32)) {

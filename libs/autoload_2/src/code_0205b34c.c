@@ -28,34 +28,37 @@ void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     }
 }
 
-// non-matching: register allocation differs (entry pointer in r5 and frame in r6, not swapped), 16 words differ
+static inline s32 func_0205b3e0_inline(Unk0205b3e0B *b) {
+    return *((volatile s32 *) (&b->mUnk_00));
+}
+
 void func_0205b3e0(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c) {
     Unk0205b3e0F *f;
     u8 *e;
     s32 t;
     u32 k;
     u32 n;
-    u8 *base;
     u32 x;
     u32 y;
-
+    u8 *d;
     f = b->mUnk_08;
     k = f->mUnk_0e;
-    base = (u8 *) f + 8;
-    t = b->mUnk_00;
-    e = base + k;
-    n = *(u16 *) e * (u16) c;
+    t = func_0205b3e0_inline(b);
+    e = (u8 *) f + 8;
+    d = e + k;
+    e = d;
+    n = *((u16 *) e) * (u16) c;
     e += 4;
     t >>= 12;
     e += n;
-    x = func_0205b64c(f, *(u32 *) e, t);
-    y = func_0205b64c(f, *(u32 *) (e + 4), t);
-    a->mUnk_04 = (a->mUnk_04 & 0x8000) | x | (y << 16);
-    x = func_0205b64c(f, *(u32 *) (e + 12), t);
-    y = func_0205b64c(f, *(u32 *) (e + 8), t);
-    a->mUnk_08 = (a->mUnk_08 & 0x8000) | y | (x << 16);
-    y = GetMatColAnmuAlphaValue_((const NNSG3dResMatCAnm *) f, *(u32 *) (e + 16), t);
-    a->mUnk_0c = (a->mUnk_0c & ~0x1f0000) | (y << 16);
+    x = func_0205b64c(f, *((u32 *) e), t);
+    y = func_0205b64c(f, *((u32 *) (e + 4)), t);
+    a->mUnk_04 = a->mUnk_04 & 0x8000 | x | y << 16;
+    x = func_0205b64c(f, *((u32 *) (e + 12)), t);
+    y = func_0205b64c(f, *((u32 *) (e + 8)), t);
+    a->mUnk_08 = a->mUnk_08 & 0x8000 | y | x << 16;
+    y = GetMatColAnmuAlphaValue_((const NNSG3dResMatCAnm *) f, *((u32 *) (e + 16)), t);
+    a->mUnk_0c = a->mUnk_0c & ~0x1f0000 | y << 16;
 }
 
 void func_0205b34c(Unk0205b34cA *a, Unk0205b34cB *b, Unk0205b34cC *c) {

@@ -107,26 +107,25 @@ u16 func_0204ad28(void) {
     return data_0208b7a8;
 }
 
-// non-matching: the three loop variables start in other registers (initial moves r2/r4/ip in another order) and the mul operands are swapped, 3 words
 s16 func_0204ac4c(u16 a) {
     s16 i;
-    u16 n = 0;
     s16 r = 0;
-    u32 s;
+    u16 n = 0;
     u16 k;
-
+    u32 s;
     for (i = 0; i < 16; i++) {
-        if (a & (1 << i)) {
+        if (a & 1 << i) {
             r = i + 1;
             n++;
         }
     }
+
     if (n <= 1) {
         return r;
     }
     s = data_0208b810 * 0x10dcd + 0x3039;
     data_0208b810 = s;
-    k = (n * (s & 0xff)) >> 8;
+    k = n * (s & 0xff) >> 8;
     for (i = 0; i < 16; i++) {
         if (a & 1) {
             if (k == 0) {
@@ -136,6 +135,7 @@ s16 func_0204ac4c(u16 a) {
         }
         a >>= 1;
     }
+
     return 0;
 }
 

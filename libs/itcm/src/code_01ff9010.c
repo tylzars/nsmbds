@@ -266,7 +266,6 @@ void func_01ff963c(UnkStruct_01ff9010 *a) {
     a->mUnk_0 += 2;
 }
 
-// non-matching: the bit-set of the third table branch is stored after the table entry address is computed (loaded into r4, stored last), not first; the first bit-flag else-block is branched, not predicated; halfword header loads use swapped registers
 void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     Unk01ff91dc *r;
     u32 m[7];
@@ -278,15 +277,15 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     u8 *p;
     u8 *g;
     u32 h;
-
+    u8 *f;
     a->mUnk_ad = d;
     a->mUnk_8 |= 8;
     a->mUnk_b0 = &a->mUnk_f4;
-    e = a->mUnk_1c ? a->mUnk_90 : 0;
+    e = (a->mUnk_1c) ? (a->mUnk_90) : (0);
     if (e == 1) {
         a->mUnk_8 &= ~0x40;
         a->mUnk_1c(a);
-        e = a->mUnk_1c ? a->mUnk_90 : 0;
+        e = (a->mUnk_1c) ? (a->mUnk_90) : (0);
         t = a->mUnk_8 & 0x40;
     } else {
         t = 0;
@@ -297,7 +296,7 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
             r = k + d;
         } else {
             if (b == 0x20 || b == 0x40) {
-                if (a->mUnk_bc[d >> 5] & (1 << (d & 31))) {
+                if (a->mUnk_bc[d >> 5] & 1 << (d & 31)) {
                     if (k) {
                         r = k + d;
                     } else {
@@ -309,51 +308,54 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
             if (k) {
                 a->mUnk_bc[d >> 5] |= 1 << (d & 31);
                 r = a->mUnk_4->mUnk_38 + d;
-            } else if (b != 0x40) {
-                r = &a->mUnk_f4;
-            } else {
+            } else if (b == 0x40) {
                 a->mUnk_bc[d >> 5] |= 1 << (d & 31);
                 r = data_0208feb0 + d;
+            } else {
+                r = &a->mUnk_f4;
             }
             r->mUnk_0 = 0;
             p = a->mUnk_d8;
-            g = p + 4 + *(u16 *) (p + 10);
-            g = g + *(u16 *) g * d;
-            g = p + *(u32 *) (g + 4);
-            if (*(u16 *) (g + 0x1e) & 0x20) {
+            g = p + 4 + *((u16 *) (p + 10));
+            f = g + *((u16 *) g) * d;
+            g = f;
+            g = p + *((u32 *) (g + 4));
+            if (*((u16 *) (g + 0x1e)) & 0x20) {
                 r->mUnk_0 |= 0x20;
             }
-            r->mUnk_4 = (data_027e00c8.mUnk_94 & ~data_0208029c[(c->mUnk_1e >> 6) & 7]) | (c->mUnk_4 & data_0208029c[(c->mUnk_1e >> 6) & 7]);
-            r->mUnk_8 = (data_027e00c8.mUnk_98 & ~data_0208029c[(c->mUnk_1e >> 9) & 7]) | (c->mUnk_8 & data_0208029c[(c->mUnk_1e >> 9) & 7]);
-            r->mUnk_c = (data_027e00c8.mUnk_9c & ~c->mUnk_10) | (c->mUnk_c & c->mUnk_10);
+            r->mUnk_4 = data_027e00c8.mUnk_94 & ~data_0208029c[c->mUnk_1e >> 6 & 7] |
+                        c->mUnk_4 & data_0208029c[c->mUnk_1e >> 6 & 7];
+            r->mUnk_8 = data_027e00c8.mUnk_98 & ~data_0208029c[c->mUnk_1e >> 9 & 7] |
+                        c->mUnk_8 & data_0208029c[c->mUnk_1e >> 9 & 7];
+            r->mUnk_c = data_027e00c8.mUnk_9c & ~c->mUnk_10 | c->mUnk_c & c->mUnk_10;
             r->mUnk_10 = c->mUnk_14;
             r->mUnk_14 = c->mUnk_1c;
             if (c->mUnk_1e & 1) {
                 w = c->mUnk_2c;
-                if (c->mUnk_1e & 2) {
-                    r->mUnk_0 |= 1;
-                } else {
+                if (!(c->mUnk_1e & 2)) {
                     r->mUnk_18 = w[0];
                     r->mUnk_1c = w[1];
                     w += 2;
-                }
-                if (c->mUnk_1e & 4) {
-                    r->mUnk_0 |= 2;
                 } else {
-                    r->mUnk_20 = *(s16 *) w;
+                    r->mUnk_0 |= 1;
+                }
+                if (!(c->mUnk_1e & 4)) {
+                    r->mUnk_20 = *((s16 *) w);
                     r->mUnk_22 = *((s16 *) w + 1);
                     w += 1;
-                }
-                if (c->mUnk_1e & 8) {
-                    r->mUnk_0 |= 4;
                 } else {
+                    r->mUnk_0 |= 2;
+                }
+                if (!(c->mUnk_1e & 8)) {
                     r->mUnk_24 = w[0];
                     r->mUnk_28 = w[1];
+                } else {
+                    r->mUnk_0 |= 4;
                 }
                 r->mUnk_0 |= 8;
             }
             q = a->mUnk_4;
-            if (q->mUnk_8 && (q->mUnk_3c[d >> 5] & (1 << (d & 31)))) {
+            if (q->mUnk_8 && q->mUnk_3c[d >> 5] & 1 << (d & 31)) {
                 q->mUnk_c(r, q->mUnk_8, d);
             }
             if (r->mUnk_0 & 0x18) {
@@ -363,13 +365,13 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
                 r->mUnk_34 = c->mUnk_28;
             }
         }
-done:
+    done:
         a->mUnk_b0 = r;
     }
     if (e == 2) {
         a->mUnk_8 &= ~0x40;
         a->mUnk_1c(a);
-        e = a->mUnk_1c ? a->mUnk_90 : 0;
+        e = (a->mUnk_1c) ? (a->mUnk_90) : (0);
         t = a->mUnk_8 & 0x40;
     } else {
         t = 0;

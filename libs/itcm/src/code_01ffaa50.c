@@ -221,7 +221,6 @@ BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     return 1;
 }
 
-// non-matching: on 1.2/sp3 only the load order and registers of the six values in the cross product and the order of the final loads before the indirect call differ (22 words)
 BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
     u32 g[6];
     u32 e[6];
@@ -230,14 +229,13 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
     const u32 *p;
     u8 *q;
     NNSG3dRS *r;
-
     q = (u8 *) a + a->mUnk_14[b];
-    f = *(u32 *) q;
+    f = *((u32 *) q);
     if (f & 1) {
         d->mFlag = 7;
     } else {
         p = (const u32 *) q + 1;
-        if ((c & 0xfff) && (a->mUnk_8 & 1)) {
+        if (c & 0xfff && a->mUnk_8 & 1) {
             t = 1;
         } else {
             t = 0;
@@ -252,7 +250,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
                 }
                 p += 2;
             } else {
-                d->mTrans.x = *p++;
+                d->mTrans.x = *(p++);
             }
             if (!(f & 0x10)) {
                 if (t) {
@@ -262,7 +260,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
                 }
                 p += 2;
             } else {
-                d->mTrans.y = *p++;
+                d->mTrans.y = *(p++);
             }
             if (!(f & 0x20)) {
                 if (t) {
@@ -272,7 +270,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
                 }
                 p += 2;
             } else {
-                d->mTrans.z = *p++;
+                d->mTrans.z = *(p++);
             }
         } else if (f & 2) {
             d->mFlag |= 4;
@@ -291,14 +289,14 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
                 if (func_01ffb15c(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_c), (const s16 *) ((u8 *) a + a->mUnk_10),
                                   *p)) {
                     s32 w5 = d->mRot.mElements[5];
-                    s32 w1 = d->mRot.mElements[1];
                     s32 w0 = d->mRot.mElements[0];
-                    s32 w4 = d->mRot.mElements[4];
-                    s32 w2 = d->mRot.mElements[2];
                     s32 w3 = d->mRot.mElements[3];
-                    d->mRot.mElements[6] = (w1 * w5 - w2 * w4) >> 12;
-                    d->mRot.mElements[7] = (w2 * w3 - w0 * w5) >> 12;
-                    d->mRot.mElements[8] = (w0 * w4 - w1 * w3) >> 12;
+                    s32 w2 = d->mRot.mElements[2];
+                    s32 w1 = d->mRot.mElements[1];
+                    s32 w4 = d->mRot.mElements[4];
+                    d->mRot.mElements[6] = w1 * w5 - w2 * w4 >> 12;
+                    d->mRot.mElements[7] = w2 * w3 - w0 * w5 >> 12;
+                    d->mRot.mElements[8] = w0 * w4 - w1 * w3 >> 12;
                 }
                 p += 1;
             }
@@ -351,8 +349,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             return;
         }
     }
-    r = data_0208feac;
-    r->mFuncJntScale(d, e, r->mC, (d->mFlag & 1) ? 4 : 0);
+    (r = data_0208feac)->mFuncJntScale(d, e, r->mC, (d->mFlag & 1) ? (4) : (0));
 }
 
 BOOL func_01ffad38(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {

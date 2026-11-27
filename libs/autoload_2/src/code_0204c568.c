@@ -62,13 +62,14 @@ s32 func_0204d22c(void) {
     return 1;
 }
 
-// non-matching: data_020852a8 comparison materialized into a register (moveq 1 / movne 0 / cmp 0) before the branch, three pool words loaded in a different order, not a direct branch on the compare (size 0x68 vs 0x74)
 void func_0204d1b8(Unk0204ccec *self, s32 a) {
+    u32 b;
     if (a != 2) {
         return;
     }
     func_02043920(&data_0208fb48, &self->mUnk_28);
-    if (data_020852a8 == 3) {
+    b = data_020852a8 == 3;
+    if (b) {
         self->mUnk_10 = 1;
         return;
     }
@@ -81,14 +82,11 @@ s32 func_0204d1b0(void) {
     return 1;
 }
 
-// non-matching: branch to a shared return-0 block, not conditional execution (size 0x38 vs 0x3c)
 s32 func_0204d174(Unk0204ccec *self) {
-    if (self->mUnk_54 == 0 || func_0204d82c(self->mUnk_54) != 0) {
-        if (self->mUnk_14.mUnk_04 == 0) {
-            return 1;
-        }
+    if (self->mUnk_54 != 0 && func_0204d82c(self->mUnk_54) == 0 || self->mUnk_14.mUnk_04 != 0) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 // non-matching: ldr r1, [r4] before mov r0, r4 ahead of blx r1, not mov r0, r4 before ldr r1, [r0]; 2 words differ
@@ -112,12 +110,13 @@ void func_0204d0e0(Unk0204ccec *self, s32 a) {
 void func_0204d0dc(void) {
 }
 
-// non-matching: mUnk_0e == 2 comparison materialized into a register (moveq 1 / movne 0 / cmp 0) before the branch, not a direct branch on the compare (size 0x44 vs 0x50)
 void func_0204d08c(Unk0204ccec *self) {
+    u32 a;
     if (self->mUnk_0f != 0) {
         return;
     }
-    if (self->mUnk_0e == 2) {
+    a = self->mUnk_0e == 2;
+    if (a) {
         return;
     }
     self->mUnk_0f = 1;
@@ -297,23 +296,20 @@ void _ZN18UnkStruct_0201325cdlEPv(void *p) {
     func_02044d94(data_0208b720, p);
 }
 
-// non-matching: mUnk_0e == 0 and data_020852a8 == 2 comparisons materialized into registers (moveq 1 / movne 0 / cmp 0) before the branch, not direct branches on the compares (size 0x60 vs 0x78)
 void func_0204cc04(Unk0204ccec *self) {
+    u32 a;
     func_0204cba0(self);
     if (self->mUnk_0f != 0) {
         return;
     }
-    if (self->mUnk_10 != 0) {
-        return;
+    if (self->mUnk_10 == 0 && (s64) ((s32) (self->mUnk_0e == 0))) {
+        a = data_020852a8 == 2;
+        if (a) {
+            self->mUnk_11 = 1;
+            return;
+        }
+        func_020438e8(&data_0208fb48, &self->mUnk_28);
     }
-    if (self->mUnk_0e != 0) {
-        return;
-    }
-    if (data_020852a8 == 2) {
-        self->mUnk_11 = 1;
-        return;
-    }
-    func_020438e8(&data_0208fb48, &self->mUnk_28);
 }
 
 s32 func_0204cba0(void *p) {
@@ -329,18 +325,19 @@ s32 func_0204cb20(Unk0204cb20 *p) {
     return r;
 }
 
-// non-matching: 0 and 1 kept in r4/r5, mUnk_0e == 0 comparison materialized (moveq r5 / movne r4) and r6 saved, not a direct branch on the compare (size 0x58 vs 0x60)
 s32 func_0204cac0(Unk0204ccec *self) {
     Unk02043750 *h = &self->mUnk_14;
     Unk02043750 *e = func_020439f0(h);
-    Unk0204cac0 *n = (Unk0204cac0 *)h->mUnk_04;
-
-    while (n != 0 && (Unk02043750 *)n != e) {
-        if (n->mUnk_10->mUnk_0e == 0) {
+    Unk0204cac0 *n = (Unk0204cac0 *) h->mUnk_04;
+    u32 a;
+    while (n != 0 && (Unk02043750 *) n != e) {
+        a = n->mUnk_10->mUnk_0e == 0;
+        if (a) {
             return 1;
         }
-        n = (Unk0204cac0 *)func_02043a2c((Unk02043750 *)n);
+        n = (Unk0204cac0 *) func_02043a2c((Unk02043750 *) n);
     }
+
     return 0;
 }
 

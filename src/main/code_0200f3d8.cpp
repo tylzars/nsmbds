@@ -207,24 +207,21 @@ void func_0200f9f8(void) {
     data_02088854[data_020887f0] |= 2;
 }
 
-// non-matching: in the first loop n is in r3 and the data_02088854 pointer in r2, not r2 and r3;
-// in the later loop a is in r5 and i in r4, not r4 and r5; 15 words differ
 void func_0200f7f8(void) {
     u8 i;
-    u8 n;
     u8 f;
     BOOL t;
     s32 a;
     BOOL v1;
-
-    n = data_0208882c;
-    for (i = 0; i < n; i++) {
+    u8 b;
+    for (i = 0; i < data_0208882c; i++) {
         f = data_02088854[i];
-        if ((f & 2) && !(f & 1)) {
+        if (f & 2 && !(f & 1)) {
             data_0208883c |= 0x100 << i;
             return;
         }
     }
+
     t = data_02088800 == 2;
     if (t) {
         if (data_020887f4 != 0) {
@@ -236,6 +233,7 @@ void func_0200f7f8(void) {
                     }
                 }
             }
+
         } else {
             data_02088800 = 1;
         }
@@ -248,14 +246,15 @@ void func_0200f7f8(void) {
         }
         a = func_0200eb10(0);
         v1 = 1;
-        for (i = 1; i < data_0208882c; i++) {
-            if (data_02088854[i] & 2) {
-                if (a != func_0200eb10(i) || func_0200eb30(i) != 2) {
+        for (b = 1; b < data_0208882c; b++) {
+            if (data_02088854[b] & 2) {
+                if (a != func_0200eb10(b) || func_0200eb30(b) != 2) {
                     v1 = 0;
                     break;
                 }
             }
         }
+
         if (v1) {
             data_02088874++;
             if (data_02088874 >= 3) {

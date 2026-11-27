@@ -49,16 +49,15 @@ s32 WM_Init(void *a, u16 b) {
     return r;
 }
 
-// non-matching: in the message ring loop the pointer and counter use r8 and r9, not r9 and r8
 s32 func_0206fc9c(void *a, u16 b, u32 c) {
-    Unk0206fae4 *p;
     s32 i;
-
+    Unk0206fae4 *p;
+    s32 d;
     if (data_02096b48 != 0) {
         return 3;
     }
     data_02096b48 = 1;
-    if (a == NULL) {
+    if (a == 0) {
         data_02096b48 = 0;
         return 6;
     }
@@ -86,15 +85,17 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
     data_02096b4c->mUnk_14 = b;
     data_02096b4c->mUnk_14c = 0;
     data_02096b4c->mUnk_150 = 0;
-    for (i = 0; i < 16; i++) {
-        func_02070424(i, 0, 0);
+    for (d = 0; d < 16; d++) {
+        func_02070424(d, 0, 0);
     }
+
     OS_InitMessageQueue(&data_02096b50, data_02096b70, 10);
     for (p = data_02096be0, i = 0; i < 10; i++, p++) {
         p->mUnk_00 = 0x8000;
         DC_StoreRange(p, 2);
         OS_SendMessage(&data_02096b50, p, 1);
     }
+
     PXI_SetFifoRecvCallback(10, func_0206f558);
     return 0;
 }

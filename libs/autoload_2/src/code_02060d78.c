@@ -4,16 +4,18 @@
 extern u16 data_02085710;
 extern u16 data_02094244;
 
-// non-matching: returns early (bxeq lr) and loads the two data words in swapped pool order; size 0x48 vs 0x4c
 void func_02060dec(void) {
     u16 a;
-
-    a = data_02094244;
     data_02085710 = 1;
-    if (a == 0) {
-        reg_GX_DISPCNT |= 0x10000;
-    } else {
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x30000) | (a << 16);
+    a = data_02094244;
+    switch (a) {
+        default:
+            *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x30000 | a << 16;
+            break;
+
+        case 0:
+            *((vu32 *) 0x04000000) |= 0x10000;
+            break;
     }
 }
 

@@ -233,13 +233,12 @@ void func_02060660(s16 *a, s16 *b, u32 c) {
     func_02066f28();
 }
 
-// non-matching: register allocation (p in r5, i in r7, t in r4, r in r6, not p r4, t r7, i r5) and load order of the two addresses
 void func_0206054c(void) {
     s16 *t;
-    s32 r;
     s32 i;
+    s32 r;
     Unk0205f7fcP *p;
-
+    u32 a;
     for (p = data_02093c80, i = 0, t = data_02084478; i < 4; i++, p++) {
         if (!p->mUnk_110_0) {
             continue;
@@ -257,8 +256,9 @@ void func_0206054c(void) {
             continue;
         }
         NNSi_SndFaderUpdate(p->mUnk_e8);
-        r = t[p->mUnk_154];
-        r = t[func_02060cb0(p->mUnk_e8) >> 8] + r;
+        r = data_02084478[p->mUnk_154];
+        a = data_02084478[func_02060cb0(p->mUnk_e8) >> 8];
+        r = a + r;
         if (r != p->mUnk_158) {
             func_0205e020(p, r);
             p->mUnk_158 = r;

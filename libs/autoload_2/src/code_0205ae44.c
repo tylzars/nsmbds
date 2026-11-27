@@ -80,7 +80,10 @@ void func_0205b12c(NNSG3dJntAnmResult *a) {
     }
 }
 
-// non-matching: register allocation differs in the three-to-one blend (the two index registers swapped and the sample kept in r1/r2/r3 for the 64-bit sum), 13 words differ
+static inline s16 func_0205afb4_inline(const u8 *p, u32 k) {
+    return *((volatile s16 *) (&((s16 *) p)[k]));
+}
+
 void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     const u8 *p;
     u32 f;
@@ -88,7 +91,7 @@ void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     u32 i;
     u32 j;
     u32 k;
-
+    s64 e;
     i = b >> 12;
     p = (const u8 *) d + c[1];
     f = c[0];
@@ -120,9 +123,10 @@ void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                     j = k + 1;
                 }
                 if (f & 0x20000000) {
-                    *a = (((s16 *) p)[k] * 3 + ((s16 *) p)[j]) >> 2;
+                    *a = func_0205afb4_inline(p, k) * 3 + ((s16 *) p)[j] >> 2;
                 } else {
-                    *a = (((s64) ((s32 *) p)[k] << 1) + ((s32 *) p)[k] + ((s32 *) p)[j]) >> 2;
+                    e = ((s32 *) p)[k];
+                    *a = (e << 1) + ((s32 *) p)[k] + ((s32 *) p)[j] >> 2;
                 }
                 return;
             }
@@ -134,10 +138,11 @@ void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     goto plain;
 avg:
     if (f & 0x20000000) {
-        *a = (((s16 *) p)[k] + (&((s16 *) p)[k])[1]) >> 1;
+        *a = ((s16 *) p)[k] + (&((s16 *) p)[k])[1] >> 1;
     } else {
         *a = (((s32 *) p)[k] >> 1) + ((&((s32 *) p)[k])[1] >> 1);
     }
+
     return;
 plain:
     if (f & 0x20000000) {
@@ -147,18 +152,18 @@ plain:
     }
 }
 
-// non-matching: register allocation differs for f, the multiplier and the shift in the final block (f in r5, the multiplier in r2, the shift in r1), 23 words differ
 void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     const u8 *p;
+    s32 w;
     u32 f;
     u32 n;
     u32 i;
-    s32 x;
-    s32 v;
-    s32 w;
-    s32 m;
     s32 s;
-
+    s32 x;
+    s32 m;
+    s32 v;
+    s32 e;
+    s32 g;
     p = (const u8 *) d + c[1];
     f = c[0];
     i = b >> 12;
@@ -173,13 +178,13 @@ void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
         if (d->mUnk_8 & 2) {
             x = b & 0xfff;
             if (f & 0x20000000) {
-                v = ((s16 *) p)[i];
-                w = ((s16 *) p)[0];
+                g = ((s16 *) p)[i];
+                e = ((s16 *) p)[0];
             } else {
-                v = ((s32 *) p)[i];
-                w = ((s32 *) p)[0];
+                g = ((s32 *) p)[i];
+                e = ((s32 *) p)[0];
             }
-            *a = v + ((x * (w - v)) >> 12);
+            *a = g + (x * (e - g) >> 12);
         } else if (f & 0x20000000) {
             *a = ((s16 *) p)[i];
         } else {
@@ -212,6 +217,7 @@ void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     }
 plain:
     x = b & 0xfff;
+
     m = 1;
     s = 0;
 calc:
@@ -222,5 +228,6 @@ calc:
         v = ((s32 *) p)[i];
         w = (&((s32 *) p)[i])[1];
     }
-    *a = (v * m + ((x * (w - v)) >> 12)) >> s;
+
+    *a = v * m + (x * (w - v) >> 12) >> s;
 }

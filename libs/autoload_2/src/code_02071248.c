@@ -108,28 +108,26 @@ s32 func_02071c00(WMDataSharingInfo *a) {
     return 0;
 }
 
-// non-matching: aid and the result share one register (r4) and the mask is r7, got r6, fb fp, not the result in r6 and the aid in r4; size 0x38c vs 0x380
 s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
     u16 m;
-    s32 ret;
     u16 aid;
     s32 got;
     s32 fb;
     u16 i;
+    s32 ret;
     s32 r;
     u8 *p;
-
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
-    if (a == NULL) {
+    if (a == 0) {
         return 6;
     }
-    if (b == NULL) {
+    if (b == 0) {
         return 6;
     }
-    if (c == NULL) {
+    if (c == 0) {
         return 6;
     }
     aid = func_0206f508();
@@ -148,11 +146,12 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
         fb = 0;
         if (a->mStatus == 4) {
             a->mStatus = 1;
-            i = (a->mWriteIndex + 3) & 3;
-            r = func_02070ccc((void (*)(void *)) func_0207176c, a, &a->mDs[i], a->mDataSetLength, (u16) (a->mMemberMask & m), a->mPort, 1);
+            i = a->mWriteIndex + 3 & 3;
+            r = func_02070ccc((void (*)(void *)) func_0207176c, a, &a->mDs[(u32) i], a->mDataSetLength,
+                              (u16) (a->mMemberMask & m), a->mPort, 1);
             if (r == 7) {
                 a->mSeqNum[i] = 0xffff;
-                a->mSendIndex = (a->mSendIndex + 1) & 3;
+                a->mSendIndex = a->mSendIndex + 1 & 3;
             } else if (r != 0) {
                 if (r != 2) {
                     a->mStatus = ret;
@@ -166,7 +165,7 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
             got = 1;
             ret = 0;
             a->mCurrentSeqNum = a->mSeqNum[a->mReadIndex];
-            a->mReadIndex = (a->mReadIndex + 1) & 3;
+            a->mReadIndex = a->mReadIndex + 1 & 3;
             if (a->mDoubleMode == 0 && m != 0 && a->mDs[a->mWriteIndex].mAidBitmap == 1) {
                 fb = got;
             } else {
@@ -180,7 +179,7 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
                 func_02071248(a, fb);
             }
         }
-        return ret;
+        goto done;
     }
     r = 0;
     if (a->mStatus == 4) {
@@ -192,16 +191,16 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
         } else {
             MIi_CpuCopy16(&a->mDs[a->mReadIndex], c, 0x200);
             a->mCurrentSeqNum = a->mSeqNum[a->mReadIndex];
-            a->mReadIndex = (a->mReadIndex + 1) & 3;
+            a->mReadIndex = a->mReadIndex + 1 & 3;
             r = 1;
             ret = 0;
         }
     }
     if (r != 0) {
-        p = (u8 *) &a->mDs[a->mSendIndex] + 0x20;
+        p = (u8 *) (&a->mDs[a->mSendIndex]) + 0x20;
         MIi_CpuCopy16(b, p, a->mMemberDataSize);
         r = func_02070ccc((void (*)(void *)) func_0207176c, a, p, a->mMemberDataSize, a->mMemberMask, a->mPort, 1);
-        a->mSendIndex = (a->mSendIndex + 1) & 3;
+        a->mSendIndex = a->mSendIndex + 1 & 3;
         if (r != 2) {
             if (r != 0) {
                 a->mStatus = 5;
@@ -209,6 +208,7 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
             }
         }
     }
+done:
     return ret;
 }
 
@@ -247,45 +247,57 @@ void func_0207176c(Unk0207176c *a) {
     }
 }
 
-// non-matching: the constant 1 of the shifted mask is kept in r6 (three saved registers, no stack slot, size 0x1a8 vs 0x16c), not folded with a stack slot for alignment
 void func_02071600(Unk0207176c *a) {
     WMDataSharingInfo *d;
     u16 n;
     u32 i;
-    u32 m = 1;
-
+    WMDataSet *b;
+    u16 c;
     d = a->mUnk_1c;
-    if (d == NULL) {
+    if (d == 0) {
         return;
     }
-    if (a->mUnk_02 == 0) {
-        switch (a->mUnk_04) {
-        case 21:
-            func_020713bc(d, a->mUnk_12, a->mUnk_0c);
-            func_02071248(d, 0);
-            break;
-        case 7:
-            func_02071248(d, 0);
-            break;
-        case 9:
-        case 26:
-            n = a->mUnk_12;
-            i = OS_DisableInterrupts();
-            d->mDs[d->mWriteIndex].mAidBitmap &= ~(m << n);
-            if (d->mDoubleMode == 1) {
-                d->mDs[(u16) ((d->mWriteIndex + 1) & 3)].mAidBitmap &= ~(m << n);
+    switch (a->mUnk_02) {
+        case 0:
+            switch (a->mUnk_04) {
+                case 21:
+                    func_020713bc(d, a->mUnk_12, a->mUnk_0c);
+                    func_02071248(d, 0);
+                    break;
+
+                case 7:
+                    func_02071248(d, 0);
+                    break;
+
+                case 9:
+
+                case 26: {
+                    enum { K1 = 1 } m = 1;
+                    n = *((volatile u16 *) (&a->mUnk_12));
+                    n = n;
+                    i = OS_DisableInterrupts();
+                    c = d->mWriteIndex;
+                    (b = &d->mDs[c])->mAidBitmap &= ~(m << n);
+                    if (d->mDoubleMode == 1) {
+                        d->mDs[(u16) (c + 1 & 3)].mAidBitmap &= ~(m << n);
+                    }
+                    OS_RestoreInterrupts(i);
+                    func_02071248(d, 0);
+                    if (d->mDoubleMode == 1) {
+                        func_02071248(d, 0);
+                    }
+                    break;
+                }
+
+                case 25:
+                    break;
             }
-            OS_RestoreInterrupts(i);
-            func_02071248(d, 0);
-            if (d->mDoubleMode == 1) {
-                func_02071248(d, 0);
-            }
+
             break;
-        case 25:
+
+        default:
+            d->mStatus = 5;
             break;
-        }
-    } else {
-        d->mStatus = 5;
     }
 }
 

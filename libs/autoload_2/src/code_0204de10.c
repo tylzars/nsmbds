@@ -115,10 +115,8 @@ s32 func_0204e5ac(s32 a) {
     return 1;
 }
 
-// non-matching: the pool loads of the global index and the store target swap registers (r0 and r1) in the else branch, so the call argument is built in r1 instead of r0
 s32 func_0204e52c(s32 a) {
     u32 *p;
-
     if (data_0208fc18[0] != 0) {
         data_02085308 = a;
         p = data_0208fc18;
@@ -129,8 +127,8 @@ s32 func_0204e52c(s32 a) {
         if (data_0208fbd8 == 111) {
             return 0;
         }
-        data_0208530c = a;
         p = data_0208fc08[data_0208fbf8];
+        data_0208530c = a;
     }
     return func_0204e4d0(p, a);
 }

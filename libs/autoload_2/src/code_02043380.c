@@ -343,12 +343,12 @@ s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e) {
     return f;
 }
 
-// non-matching: size 0x60 vs 0x50: no frame needed (smull writes ip and r2, not lr), smull operand order and the register of the two compares and conditional moves differ
 void func_020437a4(s32 *a, s32 b, s32 c, s32 d) {
     s32 e;
-
+    s32 f;
     if (*a != b) {
-        e = (s32) (((s64) c * (b - *a) + 0x800) >> 12);
+        f = b - *a;
+        e = (s32) (f * (s64) c + 0x800 >> 12);
         if (e > d) {
             e = d;
         } else if (e < -d) {
@@ -368,18 +368,19 @@ s32 func_02043790(s32 a, s32 b) {
     return c;
 }
 
-// non-matching: result kept in the dead parameter register (r1 / r2) and one return per branch, not predicated bx lr
 BOOL func_02043750(s32 a, s32 b, s32 c) {
+    s32 e;
     if (b < c) {
-        BOOL d = FALSE;
+        enum { K0 } d = 0;
         if (a >= b && a <= c) {
-            d = TRUE;
+            d = 1;
         }
         return d;
     } else {
-        BOOL d = FALSE;
-        if (a >= c && a <= b) {
-            d = TRUE;
+        BOOL d = 0;
+        e = a >= c && a <= b;
+        if (e) {
+            d = 1;
         }
         return d;
     }
@@ -417,17 +418,15 @@ s32 func_02043674(s16 *a, s32 b, s32 c, s32 d, s32 e) {
     return b - *a;
 }
 
-// non-matching: size 0x58 vs 0x70: halfword at a reloaded after the division call, not kept in a register
 void func_02043604(s16 *a, s32 b, s32 c, s32 d) {
     s16 e;
-
     e = (s16) (b - *a) / c;
     if (e > d) {
-        *a = *a + d;
+        *a += d;
     } else if (e < -d) {
-        *a = *a - d;
+        *a -= d;
     } else {
-        *a = *a + e;
+        *a += e;
     }
 }
 
@@ -450,21 +449,20 @@ BOOL func_020435a8(u8 *a, s32 b, s32 c) {
     return FALSE;
 }
 
-// non-matching: size 0x58 vs 0x5c: halfword at a loaded twice (before the add and again for the compare) instead of reusing one load
 BOOL func_0204354c(s16 *a, s32 b, s32 c) {
     if (c != 0) {
         if (*a > b) {
-            c = (s16) -c;
+            c = (s16) (-c);
         }
-        *a = *a + c;
+        *a += c;
         if (c * (*a - b) >= 0) {
             *a = b;
-            return TRUE;
+            return 1;
         }
     } else if (*a == b) {
-        return TRUE;
+        return 1;
     }
-    return FALSE;
+    return 0;
 }
 
 BOOL func_020434d8(s32 *a, s32 b, s32 c) {
@@ -499,21 +497,20 @@ BOOL func_02043464(s32 *a, s32 b, s32 c) {
     return FALSE;
 }
 
-// non-matching: 11 words differ: halfword at a loaded twice and multiplied with smulbb, not one load reused with the difference shifted before muls
 BOOL func_020433f8(s16 *a, s16 b, s16 c) {
     if (c != 0) {
         if ((s16) (*a - b) > 0) {
             c = -c;
         }
-        *a = *a + c;
+        *a += c;
         if (c * (s16) (*a - b) >= 0) {
             *a = b;
-            return TRUE;
+            return 1;
         }
     } else if (*a == b) {
-        return TRUE;
+        return 1;
     }
-    return FALSE;
+    return 0;
 }
 
 s8 func_020433e0(s8 *a) {

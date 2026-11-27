@@ -65,7 +65,6 @@ u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u
     return (u32) c;
 }
 
-// non-matching: the Exp heap head is kept in r0, not a new register (r5), which shifts r4/r5/r6/lr/ip and the code by one instruction
 void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
@@ -75,16 +74,15 @@ void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
     u32 i;
     u32 j;
     BOOL k;
-
-    d = EXP_HEAP_HEAD(a);
-    e = d->mMbFreeList.mHead;
+    d = (NNSiFndExpHeapHead *) (a + 1);
     k = (u16) (d->mFeature & 1) == 0;
+    e = d->mMbFreeList.mHead;
     f = 0;
     i = 0;
     h = ~0;
     if (e != 0) {
         do {
-            g = (~(c - 1)) & ((c - 1) + (u32) (e + 1));
+            g = ~(c - 1) & (u32) c - 1 + (u32) (e + 1);
             j = g - (u32) (e + 1);
             if (e->mBlockSize >= b + j && h > e->mBlockSize) {
                 f = e;
@@ -103,7 +101,6 @@ void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
     return (void *) func_020563d8(d, f, (void *) i, b, 0);
 }
 
-// non-matching: the Exp heap head is kept in r0, not a new register, which shifts the other locals' registers
 void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
@@ -113,8 +110,7 @@ void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
     u32 i;
     s32 j;
     BOOL k;
-
-    d = EXP_HEAP_HEAD(a);
+    d = (NNSiFndExpHeapHead *) (a + 1);
     h = ~0;
     k = (u16) (d->mFeature & 1) == 0;
     f = 0;
@@ -123,8 +119,8 @@ void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
     if (e != 0) {
         c = ~(c - 1);
         do {
-            g = (u32) (e + 1) + e->mBlockSize;
-            g = c & (g - b);
+            g = e->mBlockSize + (u32) (e + 1);
+            g = c & g - b;
             j = g - (u32) (e + 1);
             if (j >= 0 && h > e->mBlockSize) {
                 f = e;

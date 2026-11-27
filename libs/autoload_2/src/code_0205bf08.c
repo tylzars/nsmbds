@@ -426,20 +426,18 @@ void func_0205c370(NNSG3dJntAnmResult *a) {
     }
 }
 
-// non-matching: size 0x220 vs 0x228 (product stores and register moves ordered differently)
 void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     s32 *p;
     u32 n;
     u32 m;
     NNSG3dRS *rs;
-
     p = b;
     n = c[1];
     m = c[2];
     if (d & 4) {
         a->mFlag |= 1;
         rs = data_0208feac;
-        if (rs->mIsScaleCacheOne[m >> 5] & (1 << (m & 31))) {
+        if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
             rs->mIsScaleCacheOne[n >> 5] |= 1 << (n & 31);
             a->mFlag |= 0x18;
             return;
@@ -452,19 +450,20 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.y = p[1];
     a->mScale.z = p[2];
     rs = data_0208feac;
-    if (rs->mIsScaleCacheOne[m >> 5] & (1 << (m & 31))) {
+    if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
         MIi_CpuCopy32(p, data_02090cb0[n], 24);
+        rs = data_0208feac;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
         return;
     }
     rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
-    data_02090cb0[n][0] = (s32) (((s64) p[0] * data_02090cb0[m][0]) >> 12);
-    data_02090cb0[n][1] = (s32) (((s64) p[1] * data_02090cb0[m][1]) >> 12);
-    data_02090cb0[n][2] = (s32) (((s64) p[2] * data_02090cb0[m][2]) >> 12);
-    data_02090cb0[n][3] = (s32) (((s64) p[3] * data_02090cb0[m][3]) >> 12);
-    data_02090cb0[n][4] = (s32) (((s64) p[4] * data_02090cb0[m][4]) >> 12);
-    data_02090cb0[n][5] = (s32) (((s64) p[5] * data_02090cb0[m][5]) >> 12);
+    data_02090cb0[n][0] = (s32) ((s64) p[0] * data_02090cb0[m][0] >> 12);
+    data_02090cb0[n][1] = (s32) ((s64) p[1] * data_02090cb0[m][1] >> 12);
+    data_02090cb0[n][2] = (s32) ((s64) p[2] * data_02090cb0[m][2] >> 12);
+    data_02090cb0[n][3] = (s32) ((s64) p[3] * data_02090cb0[m][3] >> 12);
+    data_02090cb0[n][4] = (s32) ((s64) p[4] * data_02090cb0[m][4] >> 12);
+    data_02090cb0[n][5] = (s32) ((s64) p[5] * data_02090cb0[m][5] >> 12);
     MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
 }
 

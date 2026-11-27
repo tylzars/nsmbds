@@ -113,31 +113,25 @@ void func_020535f8(s32 a, s32 b, s32 c, s32 d) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: r8 pushed for the constant 1 and orders the register loads differently (size 0xb8 vs 0xc0)
-void func_02053540(s32 a, s32 b, s32 c, s32 d) {
-    u32 e;
-    u32 f;
-    s32 g;
-    s32 h;
-    s32 i;
-    s32 j;
+static inline s32 func_02053540_inline(s32 c) {
+    return c - 0x1000;
+}
 
-    e = (u32) (a << 8) >> 16;
-    f = (u32) (b << 8) >> 16;
-    g = (s16) (c - 0x1000) >> 6 & 0x3ff;
-    h = (s16) (d + 0x1000) >> 6 & 0x3ff;
-    i = (s16) (c + 0x1000) >> 6 & 0x3ff;
-    j = (s16) (d - 0x1000) >> 6 & 0x3ff;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_10 = g | (h << 20);
-    reg_G3_TEXCOORD = e;
-    reg_G3_VTX_10 = i | (h << 20);
-    reg_G3_TEXCOORD = e | (f << 16);
-    reg_G3_VTX_10 = i | (j << 20);
-    reg_G3_TEXCOORD = f << 16;
-    reg_G3_VTX_10 = g | (j << 20);
-    reg_G3_END_VTXS = 0;
+void func_02053540(s32 a, s32 b, s32 c, s32 d) {
+    u32 f;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = 0;
+    f = (u32) (b << 8);
+    f >>= 16;
+    *((vu32 *) 0x04000490) = (s16) func_02053540_inline(c) >> 6 & 0x3ff | ((s16) (d + 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16;
+    f = (s32) f;
+    *((vu32 *) 0x04000490) = (s16) (c + 0x1000) >> 6 & 0x3ff | ((s16) (d + 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16 | f << 16;
+    *((vu32 *) 0x04000490) = (s16) (c + 0x1000) >> 6 & 0x3ff | ((s16) (d - 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000488) = f << 16;
+    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | ((s16) (d - 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 void func_02053484(s32 a, s32 b, Unk02053484 *c) {
@@ -169,27 +163,23 @@ void func_02053484(s32 a, s32 b, Unk02053484 *c) {
     MTX_RotAxis43(&c->mUnk_00_m, &d, a, b);
 }
 
-// non-matching: the sum of d and b is added in place into r1, not in lr, and the sum of d and e lands in ip, not r1
 void func_020533dc(s32 a, s32 b, MtxFx43 *c) {
     s32 d;
     s32 e;
-    s32 f;
     s32 g;
-
-    d = (s32) (((s64) (0x1000 - b) * 0x555 + 0x800) >> 12);
-    e = (s32) (((s64) a * 0x93d + 0x800) >> 12);
-    f = d + b;
+    d = (s32) ((s64) (0x1000 - b) * 0x555 + 0x800 >> 12);
+    e = (s32) ((s64) a * 0x93d + 0x800 >> 12);
     g = d + e;
-    c->mRows[0].x = f;
+    c->mRows[0].x = d + b;
     c->mRows[1].x = g;
     c->mRows[2].x = d - e;
     c->mRows[3].x = 0;
     c->mRows[0].y = d - e;
-    c->mRows[1].y = f;
+    c->mRows[1].y = d + b;
     c->mRows[2].y = g;
     c->mRows[3].y = 0;
     c->mRows[0].z = g;
     c->mRows[1].z = d - e;
-    c->mRows[2].z = f;
+    c->mRows[2].z = d + b;
     c->mRows[3].z = 0;
 }

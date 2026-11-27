@@ -191,25 +191,25 @@ u32 func_0207025c(void) {
     return ((n + 12) * w->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
 }
 
-// non-matching: the loop bound a->mUnk_04 is reloaded after the store with the counter in r3, not hoisted into r3 with the counter in r6, size 0x100 vs 0x104
 Unk02070158E *func_02070158(Unk02070158 *a, u32 b) {
     Unk0206f9e4 *w;
     Unk02070158E *arr[16];
     s32 i;
-
+    u16 c;
+    Unk02070158E *d;
     w = func_0206fa5c();
     if (WMi_CheckInitialized() != 0) {
-        return NULL;
+        return 0;
     }
     if (b < 1 || b > 15) {
-        return NULL;
+        return 0;
     }
     DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
-    if ((w->mUnk_04->mUnk_182 & (1 << b)) == 0) {
-        return NULL;
+    if ((w->mUnk_04->mUnk_182 & 1 << b) == 0) {
+        return 0;
     }
     if (a->mUnk_04 == 0) {
-        return NULL;
+        return 0;
     }
     arr[0] = &a->mUnk_0a;
     i = 0;
@@ -218,7 +218,9 @@ Unk02070158E *func_02070158(Unk02070158 *a, u32 b) {
             return arr[i];
         }
         i++;
-        arr[i] = (Unk02070158E *) ((u8 *) arr[i - 1] + a->mUnk_06);
+        c = *((volatile u16 *) (&a->mUnk_06));
+        d = *((Unk02070158E *volatile *) (&arr[i - 1]));
+        arr[i] = (Unk02070158E *) (c + (u32) ((u8 *) d));
     } while (i < a->mUnk_04);
-    return NULL;
+    return 0;
 }

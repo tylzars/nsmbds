@@ -8,14 +8,12 @@ void func_01ff82f8(void) {
     OSi_IrqCallback(0);
 }
 
-// non-matching: register allocation only; b is in r3 and the shifted mask in r5 via r2/r1 swaps (pool words, mask and callback registers differ from the original r2/r3/r1 assignment)
 void OSi_IrqCallback(int a) {
     void (*b)(u32);
     u32 c;
     u32 *d;
-
-    b = data_027e0058[a].mUnk_0;
     c = 1 << data_027e00b8[a];
+    b = data_027e0058[a].mUnk_0;
     data_027e0058[a].mUnk_0 = 0;
     if (b != 0) {
         b(data_027e0060[a].mUnk_0);

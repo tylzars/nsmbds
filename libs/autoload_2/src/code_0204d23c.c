@@ -111,13 +111,13 @@ Unk0204d2ac *func_0204d2ac(Unk0204d2ac *a) {
     return a;
 }
 
-// non-matching: id comparison materialized into a register (movne/moveq, constants 0 and 1 kept in registers) before testing it, size 0x30 vs 0x44
 Unk0204d428N *func_0204d428(Unk0204d428 *a, s32 b) {
     Unk0204d428N *p = a->mUnk_00;
-
+    u32 c;
     if (p != 0) {
         do {
-            if (p->mUnk_08->mUnk_04 == b) {
+            c = p->mUnk_08->mUnk_04 == b;
+            if (c) {
                 return p;
             }
             p = p->mUnk_04;
@@ -237,10 +237,9 @@ s32 func_0204d6ec(s32 a) {
     return data_0208027c[a];
 }
 
-// non-matching: id comparison materialized into a register (movne/moveq, constants 0 and 1 kept in registers) before testing it, size 0x48 vs 0x5c
 Unk0204d2acN *func_0204d6fc(Unk0204d7b4 *a, s32 b, Unk0204d2acN *c) {
     Unk0204d2acN *p;
-
+    u32 d;
     if (c == 0) {
         p = a->mUnk_00;
     } else {
@@ -248,7 +247,8 @@ Unk0204d2acN *func_0204d6fc(Unk0204d7b4 *a, s32 b, Unk0204d2acN *c) {
     }
     if (p != 0) {
         do {
-            if (p->mUnk_10->mUnk_12 == b) {
+            d = p->mUnk_10->mUnk_12 == b;
+            if (d) {
                 return p;
             }
             p = (Unk0204d2acN *) func_02043a2c(&p->mUnk_00);
@@ -257,10 +257,9 @@ Unk0204d2acN *func_0204d6fc(Unk0204d7b4 *a, s32 b, Unk0204d2acN *c) {
     return 0;
 }
 
-// non-matching: id comparison materialized into a register (movne/moveq, constants 0 and 1 kept in registers) before testing it, size 0x48 vs 0x5c
 Unk0204d2acN *func_0204d758(Unk0204d7b4 *a, s32 b, Unk0204d2acN *c) {
     Unk0204d2acN *p;
-
+    u32 d;
     if (c == 0) {
         p = a->mUnk_00;
     } else {
@@ -268,7 +267,8 @@ Unk0204d2acN *func_0204d758(Unk0204d7b4 *a, s32 b, Unk0204d2acN *c) {
     }
     if (p != 0) {
         do {
-            if (p->mUnk_10->mUnk_0c == b) {
+            d = p->mUnk_10->mUnk_0c == b;
+            if (d) {
                 return p;
             }
             p = (Unk0204d2acN *) func_02043a2c(&p->mUnk_00);

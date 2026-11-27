@@ -119,13 +119,12 @@ L3:
     }
 }
 
-// non-matching: index and data pointer swap registers (index r5, data r6) and the equal-frame store is predicated (size 0x1b0 vs 0x1ac)
 void func_0205aa80(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     u32 n = d->mUnk_04 - 1;
-    u8 *p = (u8 *)d + c->mUnk_04;
+    u8 *p = (u8 *) d + c->mUnk_04;
+    Unk0205aa80W *q = (Unk0205aa80W *) p;
     u32 i = b >> 12;
-    Unk0205aa80W *q = (Unk0205aa80W *)p;
-    Unk0205aa80H *h = (Unk0205aa80H *)p;
+    Unk0205aa80H *h = (Unk0205aa80H *) p;
     u32 fl = c->mUnk_00;
     u32 j;
     u32 lim;
@@ -136,7 +135,6 @@ void func_0205aa80(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     s32 x1;
     s32 y0;
     s32 y1;
-
     if (i == n) {
         if (fl & 0xc0000000) {
             if (fl & 0x40000000) {
@@ -149,12 +147,12 @@ void func_0205aa80(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
             j = 0;
             goto L2;
         }
-        if (!(fl & 0x20000000)) {
-            a[0] = q[i].mUnk_00;
-            a[1] = q[i].mUnk_04;
-        } else {
+        if (fl & 0x20000000) {
             a[0] = h[i].mUnk_00;
             a[1] = h[i].mUnk_02;
+        } else {
+            a[0] = q[i].mUnk_00;
+            a[1] = q[i].mUnk_04;
         }
         return;
     }
@@ -188,6 +186,7 @@ void func_0205aa80(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     j = i + 1;
 L2:
     f = b & 0xfff;
+
     w = 1;
     sh = 0;
 L3:
@@ -202,8 +201,9 @@ L3:
         y0 = q[j].mUnk_00;
         y1 = q[j].mUnk_04;
     }
-    a[0] = (x0 * w + ((f * (y0 - x0)) >> 12)) >> sh;
-    a[1] = (x1 * w + ((f * (y1 - x1)) >> 12)) >> sh;
+
+    a[0] = x0 * w + (f * (y0 - x0) >> 12) >> sh;
+    a[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
 }
 
 // non-matching: push {r4, r5, r6, r7, lr} with mov ip, #3 before smlabb r1, r5, ip, r6 and umull r6, r5, r4, ip, not push {r4, r5, lr} with add r4, ip, ip, lsl #1 and the lsl #1, adds and adc sequences; ldr ip, [r2] before ldr r2, [r2, #4], not after ldr r4, [r2, #4]; lsreq r5, r1, #2 then b 0x194, not beq 0x15c; size 0x220 vs 0x218

@@ -92,10 +92,8 @@ void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = (b->mUnk_20 * FX_GetDivResult()) >> 12;
 }
 
-// non-matching: 0x2000 minus a doubled value is rsb 0 then add, not one rsb with the constant (one instruction less)
 void func_01ff88e0(Unk01ff8720 *a, Unk01ff8768 *b) {
-    s32 c;
-
+    u32 c;
     a->mUnk_0 = b->mUnk_18;
     a->mUnk_14 = b->mUnk_1c;
     a->mUnk_4 = 0;

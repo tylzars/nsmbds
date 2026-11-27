@@ -75,7 +75,6 @@ void func_0205b7d8(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     a->mFlag |= 8;
 }
 
-// non-matching: register allocation differs in the three-to-one combine (first sample loaded through r2 and second through r1, not swapped), 9 words differ
 u16 func_0205b64c(const void *a, u32 b, u32 c) {
     const u8 *p;
     u32 n;
@@ -84,7 +83,6 @@ u16 func_0205b64c(const void *a, u32 b, u32 c) {
     u32 y;
     u32 g;
     u32 h;
-
     if (b & 0x20000000) {
         return b;
     }
@@ -96,12 +94,12 @@ u16 func_0205b64c(const void *a, u32 b, u32 c) {
     if (b & 0x40000000) {
         if (c & 1) {
             if (c > n) {
-                return *(const u16 *) (p + (n & ~1) + 2);
+                return *((const u16 *) (p + (n & ~1) + 2));
             }
             s = c >> 1;
             goto half;
         }
-        return *(const u16 *) (p + (c & ~1));
+        return *((const u16 *) (p + (c & ~1)));
     }
     if (c & 3) {
         if (c > n) {
@@ -116,10 +114,10 @@ u16 func_0205b64c(const void *a, u32 b, u32 c) {
                 s = c + 1;
             }
             x = ((const u16 *) p)[c];
-            y = ((const u16 *) p)[s];
-            g = (x & 0x3e0) * 3 + (y & 0x3e0);
-            h = (x & 0x7c1f) * 3 + (y & 0x7c1f);
-            return (0x7c1f & (h >> 2)) | ((g >> 2) & 0x3e0);
+            g = (x & 0x3e0) * 3 + ((y = ((const u16 *) p)[s]) & 0x3e0);
+            h = (x & 0x7c1f) * 3;
+            h += y & 0x7c1f;
+            return 0x7c1f & h >> 2 | g >> 2 & 0x3e0;
         }
         s = c >> 2;
         goto half;
@@ -127,8 +125,9 @@ u16 func_0205b64c(const void *a, u32 b, u32 c) {
     return ((const u16 *) p)[c >> 2];
 half:
     x = ((const u16 *) p)[s];
+
     y = (&((const u16 *) p)[s])[1];
-    g = ((x & 0x3e0) + (y & 0x3e0)) >> 1;
-    h = ((x & 0x7c1f) + (y & 0x7c1f)) >> 1;
-    return (0x7c1f & h) | (g & 0x3e0);
+    g = (x & 0x3e0) + (y & 0x3e0) >> 1;
+    h = (x & 0x7c1f) + (y & 0x7c1f) >> 1;
+    return 0x7c1f & h | g & 0x3e0;
 }

@@ -296,18 +296,16 @@ void func_02045230(s32 a, Unk02044cc8 *b) {
     func_02045240(a, b, 4);
 }
 
-// non-matching: same code with the locals in other registers (b in r6, c in r5, n in r7, d in r4, p in r8)
 void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
     Unk02044cc8 *h;
-    u32 n;
     s32 d;
     u32 t;
     void *p;
+    u32 n;
     void *q;
     void *e;
-
     h = b;
-    if (h == NULL) {
+    if (h == 0) {
         h = data_0208b72c;
     }
     if (c < 0) {
@@ -316,11 +314,11 @@ void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
     if (c < 4) {
         c = 4;
     }
-    n = ~(c - 1) & (c + 0x47);
+    n = ~(c - 1) & c + 0x47;
     if (a == -1) {
         t = func_02044ea4(h, c);
         if (t < n) {
-            return NULL;
+            return 0;
         }
         d = t - n + 0x30;
     } else {
@@ -328,13 +326,13 @@ void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
         d = a + 0x30;
     }
     p = func_02045040(h, t, c);
-    if (p != NULL) {
+    if (p != 0) {
         q = (u8 *) p + n - 0x30;
         e = func_020568b4(q, d, data_020850e8);
-        if (e == NULL) {
+        if (e == 0) {
             func_02044d94(h, p);
-            p = NULL;
-        } else if (p != NULL) {
+            p = 0;
+        } else if (p != 0) {
             func_02045548(p, q, d, h, e);
         }
     }
@@ -458,18 +456,16 @@ void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c) {
     self->mUnk_10 = 0x4000;
 }
 
-// non-matching: data_0208b71c loaded twice, once before and once after the store to data_0208b724 (size 0x74 vs 0x78)
 void func_020455d8(void) {
     s32 s;
     void *r;
-
     data_0208b724 = 0;
-    s = data_0208b71c;
+    s = *((volatile s32 *) (&data_0208b71c));
     if (data_0208b71c == 0) {
         r = OS_GetArenaLo(0);
-        s = (s32) OS_GetArenaHi(data_0208b724) - (((s32) r + 31) & ~31);
+        s = (s32) OS_GetArenaHi(data_0208b724) - ((s32) r + 31 & ~31);
     }
-    if (func_02045650(func_02065d90(data_0208b724, s, 32), s) != NULL) {
+    if (func_02045650(func_02065d90(data_0208b724, s, 32), s) != 0) {
         func_02045690();
     }
 }

@@ -40,15 +40,12 @@ void func_0200b7d0(Unk0200b758 *a) {
     data_02087700 = s;
 }
 
-// non-matching: the loop counter is in ip and the entry pointer in r3 (`ldr r3, [r4]`, `mov r3, #1024`),
-// not the counter in r3 and the entry pointer in ip (`ldr ip, [r4]`, `mov ip, #1024`); 10 words differ
 void func_0200b758(Unk0200b758 *a, s32 b) {
     Unk0200b758A **p;
     u32 n;
+    Unk0200b758A *e;
     u32 i;
     s32 d;
-    Unk0200b758A *e;
-
     n = a->mUnk_08;
     p = a->mUnk_04;
     d = a->mUnk_0c;
@@ -62,6 +59,7 @@ void func_0200b758(Unk0200b758 *a, s32 b) {
             e++;
         }
     }
+
     a->mUnk_0c = b;
 }
 

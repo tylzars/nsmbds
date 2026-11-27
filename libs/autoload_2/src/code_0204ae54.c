@@ -113,12 +113,10 @@ BOOL func_0204b978(void *a, u16 *b, u16 c) {
     return 0;
 }
 
-// non-matching: u16 member of data_0208b880 re-read from memory in the search loop and constant 1 kept in r3, not the member in a register (size 0xe4 vs 0xe0)
 BOOL func_0204b898(void) {
     s32 r;
     u16 c = WM_GetAllowedChannel();
     u16 t;
-
     if (c == 0x8000) {
         func_0204c078(3);
         return 0;
@@ -130,11 +128,11 @@ BOOL func_0204b898(void) {
     t = data_0208b7a4;
     if (t == 0) {
         do {
-            data_0208b880.mUnk_04++;
+            ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 = ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 + 1;
             if (data_0208b880.mUnk_04 > 16) {
                 data_0208b880.mUnk_04 = 1;
             }
-        } while ((c & (1 << (data_0208b880.mUnk_04 - 1))) == 0);
+        } while ((c & 1 << data_0208b880.mUnk_04 - 1) == 0);
     } else {
         data_0208b880.mUnk_04 = t;
     }
@@ -503,15 +501,13 @@ s32 func_0204afcc(void) {
     return data_0208b808;
 }
 
-// non-matching: sum stored to data_0208b810 and then the generator result (two stores, sum in r2), size 0xd0 vs 0xd4, system work pointer loaded before the first halfword load
 BOOL func_0204aef8(void) {
     u16 mac[3];
-    u32 s;
     s32 r;
-
+    u32 a;
     OS_GetMacAddress(mac);
-    s = mac[0] + ((OSSystemWork *) 0x027ffc00)->mVblankCount + mac[1] + mac[2];
-    data_0208b810 = s;
+    a = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
+    data_0208b810 = mac[0] + a + mac[1] + mac[2];
     data_0208b810 = data_0208b810 * 0x10dcd + 0x3039;
     data_0208b7a8 = 0;
     data_0208b78c = 101;

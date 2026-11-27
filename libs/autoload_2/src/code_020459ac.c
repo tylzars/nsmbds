@@ -86,11 +86,10 @@ BOOL func_02045e2c(Unk020391e8 *a, s32 *b) {
     return 0;
 }
 
-// non-matching: mUnk_08 loaded into r2 and mUnk_04 into r3 (r2 squared first), not into r3 and r2
 s32 func_02045e10(Unk020391e8 *a) {
-    s32 b = a->mUnk_08;
+    s32 b;
     s32 c = a->mUnk_04;
-
+    b = a->mUnk_08;
     return func_02046030((s64) c * c + (s64) b * b);
 }
 

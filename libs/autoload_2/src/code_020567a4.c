@@ -22,15 +22,13 @@ void func_020568a8(NNSFndHeapHandle a) {
     func_02055ce4(a);
 }
 
-// non-matching: the add of 0x24 to the heap sits after the compare of the alignment instead of before it
 void *func_02056868(NNSFndHeapHandle a, u32 b, s32 c) {
     NNSiFndFrmHeapHead *d;
-
+    d = (NNSiFndFrmHeapHead *) (a + 1);
     if (b == 0) {
         b = 1;
     }
-    d = FRAME_HEAP_HEAD(a);
-    b = (b + 3) & ~3;
+    b = b + 3 & ~3;
     if (c >= 0) {
         return func_020569ac(d, b, c);
     }
@@ -46,21 +44,25 @@ void func_02056830(NNSFndHeapHandle a, u32 b) {
     }
 }
 
-// non-matching: the head and tail are loaded through r4 and r3 = heap + 0x24 separately, and the order of the and/cmp differently
+static inline s32 func_020567f4_inline(s32 a) {
+    return func_0207d0e4(a);
+}
+
 u32 func_020567f4(NNSFndHeapHandle a, s32 b) {
     u32 c;
-    u32 d;
     NNSiFndFrmHeapHead *e;
     u32 f;
-
-    c = func_0207d0e4(b) - 1;
-    d = (~c) & (c + (u32) FRAME_HEAP_HEAD(a)->mHeadAllocator);
-    e = FRAME_HEAP_HEAD(a);
+    u8 *g;
+    c = 0;
+    c = (u32) (c + func_020567f4_inline(b));
+    c -= 1;
+    e = (NNSiFndFrmHeapHead *) (a + 1);
+    g = e->mHeadAllocator;
     f = (u32) e->mTailAllocator;
-    if (d > f) {
+    if ((~c & c + (u32) g) > f) {
         return 0;
     }
-    return f - d;
+    return f - (~c & c + (u32) g);
 }
 
 BOOL func_020567a4(NNSFndHeapHandle a, u32 b) {

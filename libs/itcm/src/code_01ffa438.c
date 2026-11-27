@@ -38,17 +38,14 @@ void func_01ffa4ac(u32 a, u8 *b, u32 c, u32 d) {
     OS_RestoreInterrupts(e);
 }
 
-// non-matching: the register holding the GXSTAT address and the data_027e0414 field load use r2/r1/r3, not r3/r2/r1, and the load of the callback argument comes after the early-return pop instead of before
 void func_01ffa438(u32 a) {
     u32 b;
-
     OS_DisableIrqMask(0x200000);
-
-    b = reg_G3X_GXSTAT;
-    reg_G3X_GXSTAT = (b & ~0xc0000000) | (data_027e0414.mUnk_18 << 30);
+    *((vu32 *) 0x04000600) = data_027e0414.mUnk_18 << 30 | *((vu32 *) 0x04000600) & ~0xc0000000;
     func_01ffa6f0(0x200000, data_027e0414.mUnk_1c);
+    b = data_027e0414.mUnk_14;
     data_027e0414.mUnk_0 = 0;
     if (data_027e0414.mUnk_10 != 0) {
-        data_027e0414.mUnk_10(data_027e0414.mUnk_14);
+        data_027e0414.mUnk_10(b);
     }
 }

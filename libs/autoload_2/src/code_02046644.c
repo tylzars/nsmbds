@@ -232,12 +232,11 @@ u32 func_020468c4(u32 a) {
     return func_02049d94();
 }
 
-// non-matching: register choice for the first four global address loads (r2, lr, ip, r3, not lr, ip, r3, r2)
 u32 func_02046adc(void *a, u32 b) {
-    data_0208b7d4 = a;
     data_0208b7d0 = 1;
     data_0208b7c0 = 0;
     data_0208b824 = 0;
+    data_0208b7d4 = a;
     func_0204b000(a);
     if (func_0204785c() == 0) {
         return 0;

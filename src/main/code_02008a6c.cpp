@@ -70,10 +70,8 @@ void func_020093f8(s32 a, s32 b) {
     }
 }
 
-// non-matching: after the final cmp r0, #32768 the C has `lslcs r0, r0, #16`, `lsrcs r0, r0, #16` and `bxcs lr` before `ldr r1, [pc, #24]`, not `ldrcc r1, [pc, #32]` with ldrshcc, addcc, lslcc and lsrcc and one bx lr; size 0x68 vs 0x64
 u16 func_02009394(u32 a) {
     BOOL t;
-
     if (a & 0xffff0000) {
         t = data_02085a84 != 0;
         if (t) {
@@ -82,7 +80,7 @@ u16 func_02009394(u32 a) {
             a &= 0xffff;
         }
     }
-    return a < 0x8000 ? (u16) (data_02085d04 + a) : (u16) a;
+    return (a >= 0x8000) ? ((u16) a) : ((u16) (data_02085d04 + a));
 }
 
 u16 func_0200936c(u32 a) {
