@@ -4,6 +4,8 @@
 #include "main/code_0200bed4.h"
 #include "types.h"
 
+struct Unk02088850;
+
 struct Unk02044444 {
     u16 mUnk_00;
     u16 mUnk_02;
@@ -121,7 +123,7 @@ void func_02001698(void);
 void func_0200163c(void);
 void func_020014f0(void);
 void func_0200fee4(void);
-u32 func_0200fae0(u32 a);
+u32 func_0200fae0(u8 a);
 void func_0200f7f8(void);
 void func_0200f144(void);
 void func_0200ecb4(u32 a);
@@ -130,11 +132,11 @@ void func_020014ec(void);
 void func_020114b4(void);
 void func_0200ef4c(void);
 void func_0201157c(void);
-void func_0200f474(void *a);
+void func_0200f474(Unk02088850 *a);
 void func_020116fc(void);
 u32 func_0200ebe0(void);
 void func_02001198(void);
-void func_0200f6b0(void);
+BOOL func_0200f6b0(void);
 void func_02001270(void);
 void func_02017560(void);
 s32 func_02010df8(u32 a, u32 b, s32 c);

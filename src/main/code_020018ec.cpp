@@ -250,7 +250,7 @@ void func_0200379c(s32 a, UnkStruct_020031f0 *b) {
     b->func_02003250(a);
 }
 
-void func_020037b4(u32 p) {
+void func_020037b4(s32 p) {
     func_02004d90(0);
     func_020037e4(0);
     data_0208ae58 = 1;

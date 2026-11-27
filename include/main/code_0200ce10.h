@@ -23,7 +23,6 @@ extern u32 data_02085aa4;
 extern s32 data_02085a98;
 extern s32 data_0208770c;
 extern s32 data_020876fc;
-extern s32 data_020caef8[][4];
 extern s32 data_02087704;
 extern Unk02087fe0 data_020877e0[];
 extern Unk02087724 data_02087724[];

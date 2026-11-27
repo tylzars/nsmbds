@@ -19,8 +19,9 @@ static inline BOOL func_02010a14_inline(s32 v) {
 }
 
 void func_02010094(void) {
+    u8 r;
+    u32 v;
     Unk02044444 u;
-    u32 r;
 
     data_020888e0.mUnk_02 = func_02044644();
     u = func_02010094_inline();
@@ -57,11 +58,11 @@ void func_02010094(void) {
         } else {
             r = 3;
         }
-        r = func_0200fae0(r);
+        v = func_0200fae0(r);
         func_0200f7f8();
-        if (r & 2) {
+        if (v & 2) {
             func_0200ecb4(1);
-        } else if (r & 4) {
+        } else if (v & 4) {
             func_0200ecb4(2);
         }
         break;
@@ -119,7 +120,7 @@ void func_0201031c(void) {
     switch (data_020887fc) {
     case 3:
     case 4:
-        func_0200f474(data_020888e8);
+        func_0200f474((Unk02088850 *) data_020888e8);
         OS_GetMacAddress(data_020888fe);
         data_020888e0.mUnk_24 = func_02046c88();
         break;

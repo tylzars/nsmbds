@@ -100,7 +100,7 @@ void func_0200f098(u32 a) {
         }
         data_02088808 = 1;
         if (m == (OSMessage) 1) {
-            func_02010834(data_02088920);
+            func_02010834((Unk02010740 *) data_02088920);
         } else if (m == (OSMessage) 2) {
             return;
         }
@@ -133,7 +133,7 @@ void func_0200ef4c(void) {
     data_020887ec = 0;
 }
 
-s32 func_0200ee9c(void (*a)(u32), u32 b, u32 c, u32 d) {
+s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
     s32 r;
     BOOL f = 0;
     BOOL t = 0;
@@ -149,7 +149,7 @@ s32 func_0200ee9c(void (*a)(u32), u32 b, u32 c, u32 d) {
         a(b);
         return 1;
     }
-    r = func_020108b4(data_02088920, a, b, c);
+    r = func_020108b4((Unk02010740 *) data_02088920, a, b, c);
     if (r >= 0) {
         func_0200ed1c(d);
         OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
@@ -157,12 +157,11 @@ s32 func_0200ee9c(void (*a)(u32), u32 b, u32 c, u32 d) {
     return r;
 }
 
-// non-matching: the sign test of the argument compiles to cmp r0, #0 / blt instead of movs r1, r0 / bmi
 BOOL func_0200ee40(s32 a) {
     if (a >= 0) {
-        return func_02010784(data_02088920);
+        return func_02010784((Unk02010740 *) data_02088920, a);
     }
-    if (func_02010740(data_02088920) && data_02088808 == 0) {
+    if (func_02010740((Unk02010740 *) data_02088920) && data_02088808 == 0) {
         return 1;
     }
     return 0;
@@ -278,7 +277,7 @@ Unk020888e0 *func_0200eb50(u32 a) {
     }
 
     if (f) {
-        Unk020888e0 *p = func_02046e98((u16) a);
+        Unk020888e0 *p = (Unk020888e0 *) func_02046e98((u16) a);
         if (p) {
             return p;
         }

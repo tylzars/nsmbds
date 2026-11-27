@@ -7,6 +7,9 @@
 #include "code_02066804.h"
 #include "code_0206f53c.h"
 
+struct Unk02010740;
+struct Unk02046e98;
+
 struct Unk020888e0 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -83,17 +86,17 @@ void func_02011344(void);
 void func_02011364(void);
 s32 func_02046080(void);
 u32 func_02046bf8(void);
-Unk020888e0 *func_02046e98(u32 a);
+Unk02046e98 *func_02046e98(s32 a);
 u32 func_02046c78(void);
 void func_02047708(void);
 void func_020476a4(void);
 u32 func_02046c88(void);
 void func_02065b9c(void *a);
 void func_02065b2c(void *a);
-s32 func_02010784(void *a);
-s32 func_02010740(void *a);
-s32 func_020108b4(void *a, void (*b)(u32), u32 c, u32 d);
-void func_02010834(void *a);
+s32 func_02010784(Unk02010740 *a, s32 b);
+s32 func_02010740(Unk02010740 *a);
+s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d);
+void func_02010834(Unk02010740 *a);
 s32 func_02065054(void *a);
 void func_02044b20(s32 a, void *b);
 void *func_02044b3c(s32 a, u32 b, s32 c);
@@ -101,13 +104,13 @@ void func_020651e4(void *a, void (*b)(u32), u32 c, void *d, u32 e, u32 f);
 void func_02064f50(void *a, u32 b);
 void func_020456c0(void *a, s32 b);
 void func_02064fcc(void *a);
-u32 func_02046c28(void);
-u32 func_02046210(void);
+u8 func_02046c28(void);
+BOOL func_02046210(void);
 void *func_020463f8(void);
 void *func_02047194(void);
 u32 func_02046240(u32 a);
 u32 func_02046fdc(u32 a);
-void func_0200f7cc(u32 a);
+void func_0200f7cc(u8 a);
 
 void func_0200f310(void);
 void *func_0200f2c8(u32 a);
@@ -117,7 +120,7 @@ void func_0200f144(void);
 void func_0200f098(u32 a);
 void func_0200efdc(void);
 void func_0200ef4c(void);
-s32 func_0200ee9c(void (*a)(u32), u32 b, u32 c, u32 d);
+s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d);
 BOOL func_0200ee40(s32 a);
 void func_0200edd4(u32 a);
 void func_0200ed98(void);

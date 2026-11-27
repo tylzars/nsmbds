@@ -74,12 +74,12 @@ void MI_CpuFill8(void *dst, u8 data, u32 size);
 
 void func_02005230(void);
 void func_0200ec78(void);
-s32 func_0200eb10(s32 a);
-s32 func_0200eb30(s32 a);
+u32 func_0200eb10(u32 a);
+u32 func_0200eb30(u32 a);
 void func_0200ef4c(void);
 void func_0200efdc(void);
 void func_0200f170(void);
-BOOL func_0200f1b4(s32 a);
+u32 func_0200f1b4(u32 a);
 void func_0200f310(void);
 void func_02011658(void);
 

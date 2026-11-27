@@ -319,8 +319,8 @@ void func_0200dd94(void) {
     func_0200b358(a, b, (u32 *) data_02087be0, 0x400);
     func_0200b358(a, b, (u32 *) data_02087fe0, 0x400);
     func_0200b358(a, b, (u32 *) data_020883e0, 0x400);
-    func_02066edc(0, data_02087760, 0x40);
-    func_02066edc(0, data_020877a0, 0x40);
+    func_02066edc(0, (u32) data_02087760, 0x40);
+    func_02066edc(0, (u32) data_020877a0, 0x40);
     data_020876e4 = 0x80;
     data_020876f4 = 0;
     data_020876e8 = 0x7f;
@@ -339,7 +339,7 @@ void func_0200dc48(void) {
     s32 i;
     Unk0200b8a4 *q;
     u8 *f;
-    Unk0200da60Node *n;
+    Unk02087fe0 *n;
     UnkStruct_020030d8 *e;
     s32 r;
 
@@ -386,7 +386,7 @@ void func_0200da60(void) {
     s32 k;
     u32 d;
     u32 n;
-    Unk0200da60Node *t;
+    Unk020883e0 *t;
 
     k = 0;
     for (i = 0; i < 8; i++) {

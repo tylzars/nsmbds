@@ -16,6 +16,8 @@ struct Unk0200b8a4 {
     /* 0c */ s32 mUnk_0c;
 };
 
+extern Unk0200b8a4 data_020caef8[];
+
 struct Unk0200b2ac {
     /* 00 */ u8 *mUnk_00;
     /* 04 */ s32 mUnk_04;

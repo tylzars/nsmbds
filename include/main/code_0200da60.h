@@ -2,19 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200aed8.h"
-
-struct Unk0200da60Node {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unk0200da60Head {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
+#include "main/code_0200bed4.h"
 
 struct Unk0200dee0 {
     /* 00 */ s32 mUnk_00;
@@ -29,18 +17,9 @@ public:
     virtual void func_0200e510();
 };
 
-extern Unk0200da60Head data_02087760[];
-extern Unk0200da60Head data_020877a0[];
-extern Unk0200da60Node data_020877e0[];
-extern Unk0200da60Node data_02087be0[];
-extern Unk0200da60Node data_02087fe0[];
-extern Unk0200da60Node data_020883e0[];
 extern UnkStruct_020030d8 data_02087720[];
 extern s32 data_020cadb4[];
-extern Unk0200b8a4 data_020caef8[];
 extern u8 data_0203ab68[];
-extern u32 data_0208770c;
-extern u32 data_020876fc;
 extern u32 data_0202630c[];
 extern u16 data_020876e0;
 extern u16 data_020876e4;
@@ -48,8 +27,6 @@ extern u16 data_020876e8;
 extern u16 data_020876ec;
 extern u16 data_020876f0;
 extern u16 data_020876f4;
-extern u32 data_020876f8;
-extern u32 data_02087704;
 extern u32 data_02087708;
 extern u32 data_02085abc;
 extern s32 data_02085e10;
@@ -74,10 +51,10 @@ extern u8 data_02088a68[];
 extern "C" {
 s32 func_01ffc9c0(s32 a, s32 b);
 void func_02007684(const void *a, u32 b);
-void func_02066edc(s32 a, void *b, u32 c);
+void func_02066edc(s32 a, u32 b, u32 c);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_021726c0(void);
-BOOL func_02009560(s32 a);
+BOOL func_02009560(u32 a);
 BOOL func_0202334c(s32 a);
 BOOL func_02023328(s32 a);
 BOOL func_02046bb4(void);
