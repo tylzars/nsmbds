@@ -508,9 +508,49 @@ libs/autoload_2/src/code_02065e40.c:
     .text       start:0x02065e40 end:0x02065f2c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02065f2c.c:
+    .text       start:0x02065f2c end:0x0206605c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02066084.c:
+    .text       start:0x02066084 end:0x0206621c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020662d4.c:
+    .text       start:0x020662d4 end:0x020662e8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020663e4.c:
+    .text       start:0x020663e4 end:0x020664ac
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020664bc.c:
+    .text       start:0x020664bc end:0x02066804
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020668a4.c:
+    .text       start:0x020668a4 end:0x02066960
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02066a60.c:
+    .text       start:0x02066a60 end:0x02066e64
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02066e98.c:
+    .text       start:0x02066e98 end:0x020671ac
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02067258.c:
+    .text       start:0x02067258 end:0x020673bc
+
+// provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_02067510.c:
     complete
     .text       start:0x02067510 end:0x020679ac
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020679ac.c:
+    .text       start:0x020679ac end:0x020679d8
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_020679d8.c:
@@ -518,9 +558,53 @@ libs/NitroSDK/snd/src/code_020679d8.c:
     .text       start:0x020679d8 end:0x02067a54
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02067a54.c:
+    .text       start:0x02067a54 end:0x02067a80
+
+// provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_02067a80.c:
     complete
     .text       start:0x02067a80 end:0x02067b0c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02067b0c.c:
+    .text       start:0x02067b0c end:0x02067b80
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02067bc8.c:
+    .text       start:0x02067bc8 end:0x02067c20
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02067ce0.c:
+    .text       start:0x02067ce0 end:0x02067df4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02067e84.c:
+    .text       start:0x02067e84 end:0x0206808c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02068128.c:
+    .text       start:0x02068128 end:0x02068374
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02068474.c:
+    .text       start:0x02068474 end:0x020685a8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020689f0.c:
+    .text       start:0x020689f0 end:0x020689fc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02068ad8.c:
+    .text       start:0x02068ad8 end:0x02068dcc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02068e30.c:
+    .text       start:0x02068e30 end:0x02068e38
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02068edc.c:
+    .text       start:0x02068edc end:0x0206929c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0206929c.c:

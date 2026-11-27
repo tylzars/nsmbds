@@ -30,6 +30,7 @@
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
 #define reg_MI_DMA0CNT (*(vu32 *) 0x040000b8)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
+#define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
 #define reg_PAD_KEYINPUT (*(vu16 *) 0x04000130)
 #define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
 #define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
