@@ -28,34 +28,6 @@ struct Unk02018114 {
     /* 00 */ u8 pad_00[0xb4];
 };
 
-class UnkStruct_020170ac {
-public:
-    UnkStruct_020170ac();
-    virtual ~UnkStruct_020170ac();
-    bool func_02016ca4(void *a);
-    bool func_02016cd0();
-    bool func_02016d70();
-    bool func_02016dc8();
-    bool func_02016e98();
-    void func_02016f68(void *a, u32 *b);
-    bool func_02016fd4(void *a, void *b, u32 *c);
-
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u8 mUnk_24;
-    /* 25 */ u8 pad_25[0xb];
-    /* 30 */ u32 mUnk_30;
-    /* 34 */ u8 mUnk_34[0x14];
-    /* 48 */ u8 mUnk_48[0xc];
-    /* 54 */ void *mUnk_54;
-};
-
 class UnkStruct_020171a0 {
 public:
     void func_020171a0();
@@ -126,10 +98,6 @@ void func_02017bb0(Unk02018114 *a, s32 *b);
 void func_02018114(Unk02018114 *a);
 void func_02018104(Unk02018114 *a);
 
-u32 func_02017134(void *a);
-u8 func_0201711c(void *a);
-u16 func_02017124(void *a);
-u32 func_0201712c(void *a);
 void func_02017164(void *a, u32 b);
 void func_02017184(void *a, u32 b);
 u32 func_02017190(u32 a);

@@ -4,7 +4,7 @@
 // non-matching: the two locals are at [sp, #32] and [sp, #44] (`add r0, sp, #32`), not [sp, #36] and [sp, #48]; `ldrh r0, [r8, #2]` before `and r1, r5, #3`,
 // not `ldrh r1, [r8, #2]` with `lsr r3, r0, #16`; `mov r3, #0` and `mov r2, r3` before `ldrshne r3, [r4]`, not `strh r0, [sp, #28]` stores before it;
 // size 0x1d0 vs 0x1e4
-void func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
@@ -18,8 +18,7 @@ void func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
         m[3] = func_01ffc9c0(m[3], g[2]);
     }
     if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
-        func_0200d2a4(a, b, c, d, e, f, j);
-        return;
+        return func_0200d2a4(a, b, c, d, e, f, j);
     }
     r = (d & 3) << 28;
     if ((a->mUnk_02 ^ r >> 16) & 0x1000) {
@@ -43,9 +42,9 @@ void func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
             v = *i;
         }
         w = v;
-        func_0200c7d4(a, b, c, d, e, f, m, -1, h, &w, j);
+        return func_0200c7d4(a, b, c, d, e, f, m, -1, h, &w, j);
     } else {
-        func_0200ce10(a, b, c, d, e, f, m, -1, j);
+        return func_0200ce10(a, b, c, d, e, f, m, -1, j);
     }
 }
 

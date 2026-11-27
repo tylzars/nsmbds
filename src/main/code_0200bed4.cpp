@@ -4,7 +4,7 @@
 // non-matching: sub sp, sp, #44 at entry and add sp, sp, #44 before each pop, not #52, with the two stack words at [sp, #28] and [sp, #40], not [sp, #32] and [sp, #44];
 // the abs of the [sp, #28] word is kept in r1 (`rsblt r1, r1, #0`), not reloaded into r0 before `cmp r0, #4096`; `mov r3, #0` and `mov r1, r3` before `cmp r4, #0`, not two `strh r0, [sp, #24]`/`[sp, #26]` stores of zero before it;
 // no `ldrsh r3, [sp, #24]` and `strh r3, [sp, #28]` copy before the first call; size 0x1c0 vs 0x1d4
-void func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
@@ -18,8 +18,7 @@ void func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
         m[3] = func_01ffc9c0(m[3], g[2]);
     }
     if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
-        func_0200c32c(a, b, c, d, e, f, j);
-        return;
+        return func_0200c32c(a, b, c, d, e, f, j);
     }
     r = (d & 3) << 28;
     if ((a->mUnk_02 ^ r >> 16) & 0x1000) {
@@ -43,9 +42,9 @@ void func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             v = *i;
         }
         w = v;
-        func_0200b8c8(a, b, c, d, e, f, m, h, &w, j);
+        return func_0200b8c8(a, b, c, d, e, f, m, h, &w, j);
     } else {
-        func_0200bed4(a, b, c, d, e, f, m, j);
+        return func_0200bed4(a, b, c, d, e, f, m, j);
     }
 }
 

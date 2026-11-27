@@ -1,6 +1,6 @@
 #include "main/code_02016268.h"
 
-BOOL UnkStruct_02016ca4::func_02016dc8() {
+BOOL UnkStruct_020170ac::func_02016dc8() {
     u32 a;
     u32 b;
     u32 c;
@@ -20,14 +20,14 @@ BOOL UnkStruct_02016ca4::func_02016dc8() {
     return 0;
 }
 
-BOOL UnkStruct_02016ca4::func_02016d70() {
+BOOL UnkStruct_020170ac::func_02016d70() {
     MI_CpuCopy8(mUnk_54 + 32 + mUnk_38, &mUnk_48, 12);
     mUnk_48 = func_02017134(&mUnk_48);
     mUnk_4c = func_0201712c(&mUnk_4c);
     return mUnk_48 == 0x44415431;
 }
 
-s32 UnkStruct_02016ca4::func_02016cd0() {
+s32 UnkStruct_020170ac::func_02016cd0() {
     u32 v[2];
     s32 i = mUnk_04;
     u32 o = i * 4 + 16;
@@ -43,7 +43,7 @@ s32 UnkStruct_02016ca4::func_02016cd0() {
     return 1;
 }
 
-u8 UnkStruct_02016ca4::func_02016ca4(UnkStruct_02016614 *a) {
+u8 UnkStruct_020170ac::func_02016ca4(UnkStruct_02016614 *a) {
     return a->func_02016744(mUnk_54 + 32 + mUnk_38 + (mUnk_0c + 8));
 }
 
@@ -298,7 +298,7 @@ void func_020164b4(void *a) {
     }
 }
 
-void func_02016438(void *a, void *b, s32 c) {
+void func_02016438(void *a, void *b, u32 c) {
     UnkStruct_02016258 *o = (UnkStruct_02016258 *) a;
     u32 n, s, i;
     s = o->func_v6();

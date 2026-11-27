@@ -40,7 +40,6 @@ public:
 
     /* 04 */ u8 *mUnk_04;
     /* 08 */ Unk020171a0 mUnk_08;
-    /* 18 */ u32 mUnk_18;
 };
 
 class UnkStruct_02016614 : public UnkStruct_020167f4 {
@@ -54,6 +53,7 @@ public:
     u8 func_02016714(UnkStruct_02016614 *a);
     u8 func_02016744(u8 *a);
 
+    /* 18 */ u32 mUnk_18;
     /* 1c */ u8 *mUnk_1c;
     /* 20 */ u8 mUnk_20;
     /* 21 */ u8 pad_21[3];
@@ -66,6 +66,8 @@ public:
     virtual u32 func_v6();
     virtual u8 *func_v7();
     void func_02016268(u32 a);
+    void *func_02016258();
+    u32 func_02016260();
 
     /* 24 */ u16 mUnk_24[11];
 };
@@ -100,19 +102,29 @@ public:
     /* 24 */ u8 mUnk_24[0x100];
 };
 
-class UnkStruct_02016ca4 {
+class UnkStruct_020170ac {
 public:
+    UnkStruct_020170ac();
+    virtual ~UnkStruct_020170ac();
     u8 func_02016ca4(UnkStruct_02016614 *a);
     s32 func_02016cd0();
     BOOL func_02016d70();
     BOOL func_02016dc8();
+    bool func_02016e98();
+    void func_02016f68(void *a, u32 *b);
+    bool func_02016fd4(UnkStruct_02016614 *a, void *b, u32 *c);
 
-    /* 00 */ u8 mUnk_00[4];
     /* 04 */ s32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x20];
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u32 mUnk_1c;
+    /* 20 */ u32 mUnk_20;
+    /* 24 */ u8 mUnk_24;
+    /* 25 */ u8 pad_25[0xb];
+    /* 30 */ u32 mUnk_30;
     /* 34 */ u32 mUnk_34;
     /* 38 */ u32 mUnk_38;
     /* 3c */ u16 mUnk_3c;
@@ -140,12 +152,12 @@ void func_020171d8(Unk020171a0 *a, u8 **b);
 u8 **func_020171f4(Unk020171a0 *a);
 void func_02017204(Unk020171a0 *a);
 void func_02017224(Unk020171a0 *a);
-u8 func_0201711c(u8 *a);
-u16 func_02017124(u16 *a);
-u32 func_0201712c(u32 *a);
-u32 func_02017134(u32 *a);
+u8 func_0201711c(void *a);
+u16 func_02017124(void *a);
+u32 func_0201712c(void *a);
+u32 func_02017134(void *a);
 
-void func_02016438(void *a, void *b, s32 c);
+void func_02016438(void *a, void *b, u32 c);
 void func_020164b4(void *a);
 u16 func_02016a90(Unk02016b34 *a);
 void func_02016aac(Unk02016b34 *a, u16 *b);

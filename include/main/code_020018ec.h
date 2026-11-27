@@ -66,7 +66,7 @@ s32 func_0200e7ac(u32 p);
 void func_0200e7b8(u32 p);
 void func_0200e748(void);
 void func_0201e00c(void);
-void func_02016438(void *a, void *b, s32 c);
+void func_02016438(void *a, void *b, u32 c);
 void func_020131fc(u32 a, u32 b);
 void func_020083cc(void *a, s32 b, s32 c, s32 d);
 void func_02010a84(void);

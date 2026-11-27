@@ -7,7 +7,7 @@ void UnkStruct_02017768::func_02017a80() {
 
 // non-matching: the data_0203c2c4 pointer is in r5 and the copy of param a into r4 comes before the second word load, where the original keeps the pointer in r4 and copies a after both loads
 void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
-    Unk0201596c *p;
+    Unk02015258 *p;
     u32 n;
 
     mUnk_08 = data_0203c2c4;
@@ -21,8 +21,8 @@ void UnkStruct_02017768::func_020179a0(s32 *a, u32 b, u32 c) {
     p->mUnk_152 = func_02017740(0x60, n, 3);
     p->mUnk_151 = 3;
     p->mUnk_148 = 1;
-    p->pad_14d[0] = 0xb;
-    p->pad_14d[1] = 0xb;
+    p->mUnk_14c[1] = 0xb;
+    p->mUnk_14c[2] = 0xb;
     func_020148b4(data_02026734, 0xc, (Unk020148b4B *) mUnk_10, (u16) b, (u16) c, 0);
 }
 
@@ -31,16 +31,20 @@ void UnkStruct_02017768::func_0201795c() {
     func_0200d87c(&mUnk_10[0], 0x14, 0x30, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-// non-matching: the original returns early when the first func_0200c600 call returns 0 (the shared declaration is void), and keeps this+0x30 in a register across the call
 void UnkStruct_02017768::func_020178c8() {
-    func_0200c600(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0);
-    func_0200c600(&mUnk_10[4], mUnk_a0 + 0x10, mUnk_a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
+    Unk0200bed4A *p = &mUnk_10[4];
+    if (!func_0200c600(&mUnk_10[0], mUnk_98 + 0x10, mUnk_9c + 0x34, 0x10, 0, 0, NULL, 0, NULL, 0)) {
+        return;
+    }
+    func_0200c600(p, mUnk_a0 + 0x10, mUnk_a4 + 0x6c, 0x10, 0, 0, NULL, 0, NULL, 0);
 }
 
-// non-matching: the original returns early when the first func_0200d87c call returns 0 (the shared declaration is void), and keeps this+0x38 in a register across the call
 void UnkStruct_02017768::func_0201784c() {
-    func_0200d87c(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0);
-    func_0200d87c(&mUnk_10[5], mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
+    Unk0200bed4A *p = &mUnk_10[5];
+    if (!func_0200d87c(&mUnk_10[0], mUnk_98, mUnk_9c, 0, 0, 0, NULL, 0, NULL, 0)) {
+        return;
+    }
+    func_0200d87c(p, mUnk_a0, mUnk_a4, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
 void UnkStruct_02017768::func_0201780c() {
@@ -290,14 +294,14 @@ UnkStruct_020170ac::UnkStruct_020170ac() {
     mUnk_54 = 0;
     MI_CpuFill8(&mUnk_08, 0, 4);
     MI_CpuFill8(&mUnk_14, 0, 0x20);
-    MI_CpuFill8(mUnk_34, 0, 0x14);
-    MI_CpuFill8(mUnk_48, 0, 0xc);
+    MI_CpuFill8(&mUnk_34, 0, 0x14);
+    MI_CpuFill8(&mUnk_48, 0, 0xc);
 }
 
 UnkStruct_020170ac::~UnkStruct_020170ac() {
 }
 
-bool UnkStruct_020170ac::func_02016fd4(void *a, void *b, u32 *c) {
+bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, u32 *c) {
     bool r;
 
     func_02016f68(b, c);
@@ -323,9 +327,9 @@ void UnkStruct_020170ac::func_02016f68(void *a, u32 *b) {
     mUnk_0c = 0;
     mUnk_10 = 0;
     MI_CpuFill8(&mUnk_14, 0, 0x20);
-    MI_CpuFill8(mUnk_34, 0, 0x14);
-    MI_CpuFill8(mUnk_48, 0, 0xc);
-    mUnk_54 = a;
+    MI_CpuFill8(&mUnk_34, 0, 0x14);
+    MI_CpuFill8(&mUnk_48, 0, 0xc);
+    mUnk_54 = (u8 *)a;
 }
 
 bool UnkStruct_020170ac::func_02016e98() {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_02016268.h"
 #include "types.h"
 
 struct Unk020148b4C {
@@ -34,7 +35,7 @@ struct UnkVt {
     virtual void func_v4();
     virtual s32 func_v5();
     virtual u32 func_v6();
-    virtual void *func_v7();
+    virtual u8 *func_v7();
 };
 
 struct UnkObj3c : UnkVt {
@@ -64,6 +65,8 @@ struct Unk02014ec8A {
     /* 08 */ u32 mUnk_08;
 };
 
+class UnkStruct_02015ec0;
+
 struct Unk02015258A {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -82,7 +85,8 @@ struct Unk02015258B {
 };
 
 struct Unk02015258 {
-    /* 000 */ u8 mUnk_000[8];
+    /* 000 */ void *mUnk_000;
+    /* 004 */ UnkStruct_02015ec0 *mUnk_004;
     /* 008 */ u8 *mUnk_08;
     /* 00c */ u8 *mUnk_0c;
     /* 010 */ s32 mUnk_10;
@@ -115,9 +119,8 @@ struct Unk0203c244 {
     /* 08 */ Unk020148b4A mUnk_08;
 };
 
-class UnkStruct_020148b4 {
+class UnkStruct_020148b4 : public UnkStruct_020167f4 {
 public:
-    /* 0000 */ u8 mUnk_0000[0x18];
     /* 0018 */ Unk02015258 mUnk_0018[16];
     /* 15d8 */ Unk02015258 *mUnk_15d8;
     /* 15dc */ u32 mUnk_15dc;
@@ -135,7 +138,7 @@ public:
     /* 1790 */ UnkObj64 mUnk_1790;
     /* 17f4 */ UnkObj64 mUnk_17f4;
 
-    void func_02014acc(s32 a);
+    void func_02014acc(Unk02016b34 *a);
     void func_02014ae8();
     void func_02014b18();
     void func_02014b48();
@@ -155,10 +158,6 @@ public:
     void func_02015474();
     void func_020154dc();
     void func_02015524();
-    void func_02016818(void *a);
-    void func_02016a78();
-    void func_02016890(void *a);
-    s32 func_020168b0(s32 a);
     void func_020157b0(s32 a);
 };
 
@@ -194,8 +193,7 @@ Unk02089524 *func_02014ab4(void);
 Unk02089524 *func_02014ac0(void);
 void func_02014dbc(u32 *a, u32 *b, u32 c);
 void func_02017184(void *a, u32 b);
-u32 func_02016a90(s32 a);
 void func_02015f08(Unk02015258 *a);
-u32 func_02015e18(void *a, UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
+u32 func_02015e18(UnkStruct_02015ec0 *a, UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
 void func_02015fe8(Unk02015258 *a);
 void func_020164b4(void *a);
