@@ -29,5 +29,6 @@
 |---|---|---|---|
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
+| libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |
 | libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (func_01ff8420 matches only on base) |
 | libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (func_01ff85fc, OS_WakeupThread only on base) |
