@@ -3,9 +3,6 @@
 A matching decompilation of New Super Mario Bros. for the Nintendo DS, USA version. The build makes a ROM that is
 byte for byte the same as the original. The source code was written with AI assistance.
 
-## Progress
-<!-- tools/progress.py writes the progress graph here -->
-
 ## Building
 See INSTALL.md.
 
@@ -18,10 +15,10 @@ See CONTRIBUTING.md.
 
 | Measure | Progress |
 |---|---|
-| Matched code | 0.00% (0 / 2,645,204 bytes) |
-| Linked code (complete units) | 0.00% (0 bytes) |
-| Overall accuracy (fuzzy) | 0.00% |
-| Matched functions | 0 / 15,688 |
+| Matched code | 1.24% (35,764 / 2,894,712 bytes) |
+| Linked code (complete units) | 1.12% (32,448 bytes) |
+| Overall accuracy (fuzzy) | 1.29% |
+| Matched functions | 347 / 15,688 |
 
 _Last updated 2026-11-27. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
 <!-- progress:usa:end -->
