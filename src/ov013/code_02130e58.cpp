@@ -24,7 +24,7 @@ void func_ov013_021315f8(UnkStruct_021388a8 *a) {
     }
     u32 f = a->mUnk_08 & 0xf;
     if (f != 0) {
-        func_ov013_0213772c(a, f);
+        func_ov013_0213772c(a);
         return;
     }
     func_ov013_0213775c(a, data_ov013_0213b788, 1);
