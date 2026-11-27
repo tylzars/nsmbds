@@ -180,6 +180,8 @@ extern "C" {
 void func_02066f28(const void *src, void *dst, u32 size);
 void DC_FlushRange(const void *address, s32 size);
 void MI_CpuFill8(void *dst, u8 data, u32 size);
+u32 func_020572c4(Unk02015258B *a, u32 b);
+void *func_02057268(Unk02015258B *a, u32 b);
 }
 
 void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
@@ -195,7 +197,5 @@ void func_02017184(void *a, u32 b);
 u32 func_02016a90(s32 a);
 void func_02015f08(Unk02015258 *a);
 u32 func_02015e18(void *a, UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
-u32 func_020572c4(Unk02015258B *a, u32 b);
-void *func_02057268(Unk02015258B *a, u32 b);
 void func_02015fe8(Unk02015258 *a);
 void func_020164b4(void *a);
