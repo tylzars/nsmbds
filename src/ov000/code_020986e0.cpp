@@ -386,7 +386,7 @@ BOOL UnkStruct_020986e0::func_ov000_02098fbc() {
 
 void UnkStruct_020986e0::func_ov000_02098f7c() {
     func_ov000_020a4658(&mUnk_120);
-    func_v62(0, 0x2000, -0x300, 0);
+    func_ov000_0209c9d0(0, 0x2000, -0x300, 0);
 }
 
 static inline void func_02098e7c_inline(UnkStruct_02039208 *a, Unk020986e0B *b) {
