@@ -583,8 +583,8 @@ BOOL UnkStruct_020986e0::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
     return v + a->mUnk_0c < -t;
 }
 
-void UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
-    data_ov000_020ca858((mUnk_5c.mUnk_04 + mUnk_8c.mUnk_04.x) >> 12, (mUnk_5c.mUnk_08 + mUnk_8c.mUnk_04.y) >> 12, a, b);
+Unk02020608 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
+    return data_ov000_020ca858((mUnk_5c.mUnk_04 + mUnk_8c.mUnk_04.x) >> 12, (mUnk_5c.mUnk_08 + mUnk_8c.mUnk_04.y) >> 12, a, b);
 }
 
 // non-matching: r is `mov r6, #0` in r6 and i is `mov r4, r6` in r4, not r in r4 and i in r6; the member loads are `ldr r3, [r0, #96]`, `ldr r2, [r0, #144]`, `ldr r1, [r0, #100]` then `ldr ip, [r0, #148]`, not #100, #148, #96 then #144; `mul r2, r3, r3` with `mla r1, ip, ip, r2`, not `mul r3, r2, r2` with `mla r3, r1, r1, r3`; 19 words differ

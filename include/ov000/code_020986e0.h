@@ -10,6 +10,7 @@
 #include "main/code_0201cd7c.h"
 #include "code_0204c568.h"
 struct Unk0204ccec;
+struct Unk02020608;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -304,7 +305,7 @@ public:
     Unk0209dab8A *func_ov000_0209e3f8(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e);
     Unk0209dab8A *func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
-    void func_ov000_020a069c(void *a, void *b);
+    Unk02020608 *func_ov000_020a069c(void *a, void *b);
     BOOL func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b);
     UnkStruct_02039208 func_ov000_020a0728();
     void func_ov000_020a0774();

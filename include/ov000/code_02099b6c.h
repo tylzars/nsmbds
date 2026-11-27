@@ -267,7 +267,8 @@ extern s16 data_ov000_020c1f44[];
 extern u16 data_ov000_020c1f48[];
 extern u16 data_ov000_020c1f4c[];
 extern u8 data_ov000_020ca290;
-extern void (*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+struct Unk02020608;
+extern Unk02020608 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 extern u32 data_ov000_020ca8d0;
 
 void func_02020300(u32 a, s32 b);

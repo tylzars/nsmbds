@@ -54,10 +54,11 @@ extern u8 data_ov000_020c1f38[];
 extern s32 data_ov000_020c1f58[];
 extern s32 data_ov000_020c1f60[];
 extern s32 data_ov000_020c1f9c[];
-extern void (*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
+struct Unk02020608;
+extern Unk02020608 *(*data_ov000_020c6c14[])(s32 a, s32 b, void *c, void *d);
 extern u8 (*data_ov000_020c6c20[])(s32 a, s32 b);
 extern u8 (*data_ov000_020ca854)(s32 a, s32 b);
-extern void (*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
+extern Unk02020608 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 
 void func_ov000_02098c78(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 void func_ov000_0209997c(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
