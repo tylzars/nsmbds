@@ -67,7 +67,7 @@ BOOL UnkStruct_0213473c::func_ov015_0212fb00() {
     mUnk_71c.mUnk_04 = 0x1000;
     mUnk_71c.mUnk_08 = 0x1000;
     mUnk_71c.mUnk_0c = 0x1000;
-    func_ov015_02132e98(data_ov015_02134640);
+    func_ov015_02132e98(data_ov015_02134640, 0);
     mUnk_36c.mUnk_04 = 0x200;
     mUnk_36c.mUnk_08 = 0x200;
     mUnk_378.mUnk_04 = 0x100;
