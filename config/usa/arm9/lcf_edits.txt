@@ -75,7 +75,7 @@ alias func_02003b14 _ZN18UnkStruct_0200387813func_02003b14Ev 0
 alias func_02003b54 _ZN18UnkStruct_0200387813func_02003b54Ev 0
 alias func_02003ba0 _ZN18UnkStruct_0200387813func_02003ba0Ev 0
 alias func_02004cb8 _Z13func_02004cb8PFvjEjjPvj 0
-alias func_02004d90 _Z13func_02004d90v 0
+alias func_02004d90 _Z13func_02004d90i 0
 
 alias func_02003070 _ZN18UnkStruct_02003070D1Ev 0
 alias func_02003080 _ZN18UnkStruct_02003080D1Ev 0

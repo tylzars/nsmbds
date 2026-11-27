@@ -135,10 +135,10 @@ void func_02005b10(void) {
 
 void func_02005ab0(void) {
     data_020859a4 = NULL;
-    data_020859b0.mUnk_4 = 0;
-    data_020859b0.mUnk_0 = 0;
-    data_020859a8.mUnk_4 = 0;
-    data_020859a8.mUnk_0 = 0;
+    data_020859b0.mTail = NULL;
+    data_020859b0.mHead = NULL;
+    data_020859a8.mTail = NULL;
+    data_020859a8.mHead = NULL;
     func_01ffa6f0(1, func_01ffd158);
     data_02085998 = 1;
 }
@@ -178,10 +178,10 @@ void func_020059a8(void) {
 
 void func_02005948(void) {
     data_020859a4 = NULL;
-    data_020859b0.mUnk_4 = 0;
-    data_020859b0.mUnk_0 = 0;
-    data_020859a8.mUnk_4 = 0;
-    data_020859a8.mUnk_0 = 0;
+    data_020859b0.mTail = NULL;
+    data_020859b0.mHead = NULL;
+    data_020859a8.mTail = NULL;
+    data_020859a8.mHead = NULL;
     func_01ffa6f0(1, func_020059a8);
     data_02085998 = 1;
 }

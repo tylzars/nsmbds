@@ -55,7 +55,7 @@ struct Unk020391e8 {
 };
 
 extern "C" {
-s32 func_02046c88(void);
+u32 func_02046c88(void);
 s32 func_020109c8(void);
 void func_0200566c(u32 a);
 void func_0200564c(u32 a);
@@ -63,7 +63,7 @@ void func_0200562c(u32 a);
 void func_0200567c(void);
 void func_02024ad0(void *a);
 void func_0202337c(void);
-s32 func_02004cb8(void (*a)(void), s32 b, s32 c, s32 d, s32 e);
+BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e);
 void func_02006674(s32 a);
 void func_02006444(s32 a);
 void func_0200ee9c(void (*a)(void), s32 b, s32 c, s32 d);
@@ -80,13 +80,13 @@ void func_02010a84(void);
 void func_02010a3c(void);
 void func_02008980(void);
 void func_02061958(s32 a);
-void func_020613c8(s32 a);
+void func_020613c8(u32 a);
 void func_0206134c(s32 a);
-void func_02060d78(s32 a, s32 b, s32 c);
+void func_02060d78(u32 a, u32 b, u32 c);
 void func_02060dec(void);
 void func_02004d90(s32 a);
 void func_0200917c(s32 a, s32 b);
-void func_02009510(s32 a);
+void func_02009510(u32 a);
 void func_ov052_021535a0(void);
 void func_020125c4(void);
 void func_02011c64(void);

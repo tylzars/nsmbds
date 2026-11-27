@@ -195,7 +195,7 @@ void func_02004dfc(u32 a) {
 }
 
 // non-matching: mov r0, #0 before the first func_02009510 call, not ldr r0, [pc, #52] with one more pool word at the end; size 0x68 vs 0x6c
-void func_02004d90(void) {
+void func_02004d90(s32 p) {
     u32 a;
 
     a = func_02046c88();

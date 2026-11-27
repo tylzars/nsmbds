@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02060510.h"
 #include "code_01ff80e0.h"
 #include "code_02063894.h"
 #include "code_0206caec.h"
@@ -13,11 +14,6 @@ typedef struct UnkStruct_020859b8 {
     /* 0x10 */ u32 mUnk_10[4];
     /* 0x20 */ u8 mUnk_20[4];
 } UnkStruct_020859b8;
-
-typedef struct Unk020859a8 {
-    /* 0x0 */ u32 mUnk_0;
-    /* 0x4 */ u32 mUnk_4;
-} Unk020859a8;
 
 extern u8 data_020887fc;
 extern u8 data_0208596c;
@@ -44,8 +40,8 @@ extern u32 data_020859c8[];
 extern u8 data_020859d8[];
 extern void (*data_020859a4)(void);
 extern u8 data_0208599c;
-extern Unk020859a8 data_020859a8;
-extern Unk020859a8 data_020859b0;
+extern OSThreadQueue data_020859a8;
+extern OSThreadQueue data_020859b0;
 extern s32 data_020859a0;
 extern s32 data_0203996c;
 extern u8 data_02085998;
@@ -64,8 +60,8 @@ extern u16 data_02039838[];
 extern "C" {
 #endif
 
-void OS_WakeupThread(Unk020859a8 *queue);
-void OS_SleepThread(Unk020859a8 *queue);
+void OS_WakeupThread(OSThreadQueue *queue);
+void OS_SleepThread(OSThreadQueue *queue);
 void MI_CpuFill8(void *dst, u8 data, u32 size);
 void func_01ffa5d8(void);
 void func_01ffa600(void);

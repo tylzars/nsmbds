@@ -17,7 +17,7 @@ BOOL func_020018ec(UnkStruct_020018ec *a) {
     func_02006674(1);
     data_0208b658[6] = 0;
     func_02024ad0(&a->mUnk_70);
-    data_ov001_020cebc4 = func_02004cb8(func_0202337c, 0, 15, 0, 0x1000);
+    data_ov001_020cebc4 = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
     return TRUE;
 }
 
