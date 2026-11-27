@@ -12,10 +12,10 @@ void UnkStruct_020b5ad8::func_ov000_020b5d7c(u32 a, u16 b) {
     u32 q3;
     u32 s;
 
-    p = func_ov010_020fa77c(a);
+    p = (Unk020fa77c *) func_ov010_020fa77c(a);
     mUnk_5c0[0].mUnk_34 = p->mUnk_04;
     mUnk_5c0[1].mUnk_34 = p->mUnk_04;
-    v = data_0208b168[11] + (p->mUnk_02 << 4);
+    v = (u8 *) data_0208b168[11] + (p->mUnk_02 << 4);
     q0 = (u8) (a >> 4) & 0xf;
     q1 = a >> 8;
     q2 = (u8) (a >> 16) & 0xf;
