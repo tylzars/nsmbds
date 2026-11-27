@@ -60,7 +60,7 @@ DSD_INIT_FLAGS = []
 # ---- compilers ---------------------------------------------------------------------------------------------------
 # Pin each code family by evidence (tools/probe_compilers.py) and record the evidence in docs/compiler.md.
 # Game code and each library are often built with different CodeWarrior versions.
-MWCC_VERSION = "2.0/sp2p2"          # game code: a guess until probed
+MWCC_VERSION = "1.2/sp3"            # game code: verified 1.2 over 2.0; the 1.2 service packs are not separated
 # decomp.me's compiler id for each installed build (from decomp.me's compiler list), for objdiff's scratch button.
 DECOMP_ME_IDS = {
     "1.2/b56": "mwcc_20_56", "1.2/base": "mwcc_20_72", "1.2/sp2": "mwcc_20_79", "1.2/sp2p3": "mwcc_20_82",
@@ -73,7 +73,7 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
-    # "libs/nds/": "2.0/sp1p5",
+    "libs/": "1.2/base",  # verified: MI_Init matches with base and not with sp3
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -100,8 +100,7 @@ def path_setting(table: dict, path, default=None):
 # Check each against the original's codegen (tools/probe_compilers.py), note the evidence beside it as "verified: ...",
 # and record it in docs/compiler.md. Library folders drop flags through PATH_DROP_FLAGS.
 CC_FLAGS = [
-    "-O4,p",              # optimization level: -O4,s / -O3,p / -O2 differ in inlining and register allocation
-    "-ipa file",
+    "-O4,p",              # verified over -O4,s (probes); -O3,p not separated
     "-inline on,noauto",  # auto would inline same-unit calls that games usually keep out of line
     "-enum int",
     "-char signed",       # plain-char loads: ldrsb when signed
