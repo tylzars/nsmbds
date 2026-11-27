@@ -32,7 +32,7 @@ void *func_02044a6c(u32 a);
 void *func_02044a8c(u32 a, s32 b);
 }
 
-void func_02014170(UnkStruct_020076ac *a);
+UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
 s32 func_0200e660(s32 a);
 u16 func_02009394(u32 a);
 void *func_02008f50(u32 a);
