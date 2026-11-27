@@ -12,3 +12,18 @@ libs/spl/src/code_0205339c.c:
 libs/spl/src/code_02055710.c:
     complete
     .text       start:0x02055710 end:0x0205582c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_02066e64.c:
+    complete
+    .text       start:0x02066e64 end:0x02066e98
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_020674bc.c:
+    complete
+    .text       start:0x020674bc end:0x02067510
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_02066a50.c:
+    complete
+    .text       start:0x02066a50 end:0x02066a60

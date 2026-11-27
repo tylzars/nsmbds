@@ -1,2 +1,17 @@
     .text       start:0x01ff8000 end:0x01ffff84 kind:code align:32
     .bss        start:0x01ffffa0 end:0x01ffffa0 kind:bss align:32
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_01ff8378.c:
+    complete
+    .text       start:0x01ff8378 end:0x01ff83fc
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_01ff8494.c:
+    complete
+    .text       start:0x01ff8494 end:0x01ff8548
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/code_01ffa358.c:
+    complete
+    .text       start:0x01ffa358 end:0x01ffa438
