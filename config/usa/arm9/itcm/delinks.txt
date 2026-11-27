@@ -32,6 +32,11 @@ libs/NitroSDK/mi/src/code_01ff8494.c:
     .text       start:0x01ff8494 end:0x01ff8548
 
 // provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_01ffa910.c:
+    complete
+    .text       start:0x01ffa910 end:0x01ffa9a0
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_01ffc808.c:
     complete
     .text       start:0x01ffc808 end:0x01ffc8a8
