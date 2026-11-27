@@ -31,6 +31,19 @@
 | libs/autoload_2/src/code_02060d78.c | 1/2 | 0/2 | 1.2/base (func_02060d78 only on base) |
 | libs/autoload_2/src/code_02060f04.c | 38/38 | 28/38 | 1.2/base |
 | libs/autoload_2/src/code_0206f9e4.c to code_02072230.c (10 wireless files) | 36/41 | 6/41 | 1.2/base |
+| libs/autoload_2/src/code_0206929c.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_02069af8.c | 3 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206a230.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206a618.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206a7a8.c | 9 | 4 | 1.2/base |
+| libs/autoload_2/src/code_0206ac14.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206af5c.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206b410.c | 2 | 1 | 1.2/base |
+| libs/autoload_2/src/code_0206b7b8.c | 4 | 3 | 1.2/base |
+| libs/autoload_2/src/code_0206be58.c | 3 | 1 | 1.2/base |
+| libs/autoload_2/src/code_0206c170.c | 2 | 1 | 1.2/base |
+| libs/autoload_2/src/code_0206c648.c | 10 | 5 | 1.2/base |
+| libs/autoload_2/src/code_0206cc00.c | 1 | 0 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |

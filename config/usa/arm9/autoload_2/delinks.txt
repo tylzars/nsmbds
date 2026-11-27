@@ -435,9 +435,69 @@ libs/NitroSDK/snd/src/code_02067a80.c:
     .text       start:0x02067a80 end:0x02067b0c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0206929c.c:
+    .text       start:0x0206929c end:0x020695c8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02069af8.c:
+    .text       start:0x02069af8 end:0x02069ca0
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206a230.c:
+    .text       start:0x0206a230 end:0x0206a284
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206a2f0.c:
+    .text       start:0x0206a2f0 end:0x0206a300
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206a618.c:
+    .text       start:0x0206a618 end:0x0206a778
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206a7a8.c:
+    .text       start:0x0206a7a8 end:0x0206ab48
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206ac14.c:
+    .text       start:0x0206ac14 end:0x0206aebc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206af5c.c:
+    .text       start:0x0206af5c end:0x0206b070
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206b180.c:
+    .text       start:0x0206b180 end:0x0206b1a8
+
+// provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0206b208.c:
     complete
     .text       start:0x0206b208 end:0x0206b410
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206b410.c:
+    .text       start:0x0206b410 end:0x0206b768
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206b7b8.c:
+    .text       start:0x0206b7b8 end:0x0206bbe8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206be58.c:
+    .text       start:0x0206be58 end:0x0206c0c4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206c170.c:
+    .text       start:0x0206c170 end:0x0206c4e8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206c648.c:
+    .text       start:0x0206c648 end:0x0206caec
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0206cc00.c:
+    .text       start:0x0206cc00 end:0x0206ccf0
 
 // provisional: file name and boundaries
 libs/NitroSDK/spi/src/code_0206cf30.c:
