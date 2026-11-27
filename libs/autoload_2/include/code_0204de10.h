@@ -1,0 +1,31 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0204de10 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+} Unk0204de10;
+
+s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c);
+s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c);
+Unk0204de10 *func_0204e304(s32 a, s32 b);
+Unk0204de10 *func_0204e358(s32 a);
+BOOL func_0204e3f8(void);
+void func_0204e420(s32 a);
+void func_0204e47c(s32 a);
+s32 func_0204e4d0(u32 *p, s32 a);
+s32 func_0204e52c(s32 a);
+s32 func_0204e5ac(s32 a);
+s32 func_0204e87c(s32 a, s32 b);
+
+#ifdef __cplusplus
+}
+#endif
