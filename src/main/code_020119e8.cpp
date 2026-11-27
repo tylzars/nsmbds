@@ -314,7 +314,7 @@ void func_02011b84(void) {
     if (data_02088b5c == 0) {
         func_02011acc();
     }
-    a = data_0208b168.mUnk_00->mUnk_1a;
+    a = ((Unk0208b168 *) data_0208b168[0])->mUnk_1a;
     if (a == 0) {
         a = 7;
     }
@@ -360,7 +360,7 @@ void func_020119e8(void) {
     func_0204ef04();
     data_02088b5c = 0;
     if (data_02085a90 != -2) {
-        if (func_ov000_020ad01c(data_020cad40, data_0208b168.mUnk_08->mUnk_02) != 0) {
+        if (func_ov000_020ad01c(data_020cad40, ((Unk0208b168 *) data_0208b168[2])->mUnk_02) != 0) {
             if (func_0204da18() != 0) {
                 data_02088b5c = 1;
             }

@@ -14,15 +14,20 @@ struct Unk0201e1d4B {
 };
 
 struct Unk0201e1d4C {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 pad_09[4];
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 pad_0f[3];
+    /* 0f */ u8 mUnk_0f;
+    /* 10 */ u8 pad_10;
+    /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 pad_13;
 };
@@ -32,13 +37,24 @@ struct Unk0201f184 {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[2];
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 mUnk_0e;
+    /* 0f */ u8 mUnk_0f;
 };
 
-struct Unk0201e3f0 {
-    /* 00 */ u8 pad_00[0x14];
+struct Unk0208b130 {
+    /* 00 */ u8 pad_00[0xc];
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
     /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[4];
+    /* 1c */ u32 mUnk_1c;
+    /* 20 */ u32 mUnk_20;
 };
 
 struct Unk0201dc04 {
@@ -104,7 +120,7 @@ extern Unk0201e1d4B data_0208b0dc[];
 extern Unk0201e1d4B data_0208b0dd[];
 extern Unk0201e1d4B data_0208b0de[];
 extern Unk0201e1d4B data_0208b0df[];
-extern Unk0201e3f0 data_0208b130;
+extern Unk0208b130 data_0208b130;
 
 extern "C" {
 s32 func_020437f4(UnkStruct_0201da28 *a, s32 b, s32 c, s32 d, s32 e);
@@ -113,11 +129,11 @@ s32 func_ov000_020b05ac(s32 a);
 
 void func_02011d94(s32 a);
 void func_02012398(u32 a, Unk02012038 *b);
-Unk0201f184 *func_0201f184(s32 a, s32 b);
-void func_0201f000(UnkStruct_02039208 *a, s32 b);
-UnkStruct_02039208 func_0201e64c(u8 a, s8 b);
+Unk0201f184 *func_0201f184(u32 a, s32 *b);
+u8 func_0201f000(UnkStruct_02039208 *a);
+UnkStruct_02039208 func_0201e64c(u32 a, s32 b);
 u8 func_0201f518(s32 a);
-s32 func_02020260(s32 a);
+u32 func_02020260(s32 a);
 
 void func_0201dc04(void);
 void func_0201dd5c(void);

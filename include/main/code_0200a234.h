@@ -48,14 +48,6 @@ struct Unk0208b168 {
     /* 1a */ s16 mUnk_1a;
 };
 
-struct Unk0208b168B {
-    /* 00 */ Unk0208b168 *mUnk_00;
-    /* 04 */ u8 pad_04[4];
-    /* 08 */ Unk0208b168 *mUnk_08;
-    /* 0c */ u8 pad_0c[8];
-    /* 14 */ Unk0201e1d4C *mUnk_14;
-};
-
 extern s32 data_0208b72c;
 extern u8 data_02087630;
 extern u8 data_02087634;
@@ -87,7 +79,7 @@ extern s32 data_020cad8c[];
 extern s32 data_020cad94[];
 extern s32 data_020cada4[];
 extern s32 data_020cae1c[];
-extern Unk0208b168B data_0208b168;
+extern void *data_0208b168[14];
 
 extern "C" {
 u32 func_02044cc8(s32 a, void *b);

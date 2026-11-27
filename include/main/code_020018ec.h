@@ -302,7 +302,7 @@ public:
 
     /* 0x04 */ u8 pad_004[0x58];
     /* 0x5c */ s32 mUnk_5c;
-    /* 0x60 */ u8 pad_060[4];
+    /* 0x60 */ s32 mUnk_60;
     /* 0x64 */ UnkStruct_02003878 mUnk_64;
 };
 

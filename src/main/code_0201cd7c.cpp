@@ -224,10 +224,9 @@ s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-// non-matching: the sum of the call result and the offset has swapped operands (add r9, r9, r0), and at both exits the original resets the vtable of the local copy first and the local struct word second, ours the reverse (9 words)
+// non-matching: add r9, r9, r0 at +0x1c4, not add r9, r0, r9; 1 word differs
 s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e) {
     UnkStruct_02039208 *m;
-    UnkStruct_020030d8 l;
     u16 h;
     s32 g;
     s32 x1;
@@ -242,6 +241,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     s32 t;
 
     m = mUnk_08;
+    UnkStruct_020030d8 l;
     h = a->mUnk_4e;
     if (h & 0x200) {
         t = mUnk_04->mUnk_11c == 1;
