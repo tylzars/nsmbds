@@ -163,7 +163,7 @@ void func_ov013_02137550(UnkStruct_021388a8 *a, s32 b) {
     func_ov013_0213775c(a, t[a->mUnk_a68], 1);
 }
 
-void func_ov013_021374b8(UnkStruct_021388a8 *a) {
+void func_ov013_021374b8(UnkStruct_021388a8 *a, s32 b) {
     static Unk021388a8Fn t[3] = {data_ov013_0213b860, data_ov013_0213b868, data_ov013_0213ba38};
     func_ov013_0213775c(a, t[a->mUnk_a68], 1);
 }

@@ -32,7 +32,7 @@ BOOL func_ov013_02136d9c(UnkStruct_021388a8 *a);
 BOOL func_ov013_02136f50(UnkStruct_021388a8 *a, s32 b);
 BOOL func_ov013_02136ffc(UnkStruct_021388a8 *a, s32 b);
 BOOL func_ov013_02137114(UnkStruct_021388a8 *a, s32 b);
-void func_ov013_021374b8(UnkStruct_021388a8 *a);
+void func_ov013_021374b8(UnkStruct_021388a8 *a, s32 b);
 void func_ov013_021375e8(UnkStruct_021388a8 *a, s32 b);
 void func_ov013_02137830(UnkStruct_021388a8 *a);
 void func_ov013_021378a4(UnkStruct_021388a8 *a, UnkStruct_020205ec *b);
