@@ -11,6 +11,8 @@
 #include "ov000/code_0209dab8.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/code_0209c590.h"
+#include "ov000/code_02099b6c.h"
+#include "main/code_0202509c.h"
 #include "code_02057b94.h"
 #include "code_0204430c.h"
 #include "code_0205a094.h"
@@ -40,6 +42,12 @@ struct Unk02133a9cA {
 
 class UnkStruct_02133a9c : public UnkStruct_020cee34 {
 public:
+    UnkStruct_02133a9c() {
+        func_ov000_020a4868((u8 *) &mUnk_56c);
+        func_ov000_020a4868((u8 *) &mUnk_61c);
+        func_ov000_020a4868((u8 *) &mUnk_6cc);
+        func_ov000_020a4868((u8 *) &mUnk_77c);
+    }
     virtual ~UnkStruct_02133a9c();
     virtual BOOL func_ov016_0212fedc();
     virtual s32 func_ov016_0212fa60();
@@ -81,6 +89,19 @@ public:
     BOOL func_ov016_02132454();
     void func_ov016_02132578();
     s32 func_ov016_021327a0();
+    void func_ov016_021327c4();
+    void func_ov016_021328dc();
+    void func_ov016_021328e0();
+    void func_ov016_021328e4();
+    void func_ov016_021328e8();
+    void func_ov016_02132960();
+    void func_ov016_02132cf4();
+    void func_ov016_02132cf8();
+    void func_ov016_02132cfc();
+    void func_ov016_021330a8(Unk02099b6c *a, Unk02020608 *b);
+    void func_ov016_021332a4(Unk02020608 *b);
+    void func_ov016_021333d0();
+    BOOL func_ov016_021333d4(s32 a);
 
     /* 49c */ s8 mUnk_49c;
     /* 49d */ u8 pad_49d[7];
@@ -115,7 +136,7 @@ public:
     /* 91c */ s32 mUnk_91c;
     /* 920 */ s32 mUnk_920;
     /* 924 */ s32 mUnk_924;
-    /* 928 */ u8 pad_928[4];
+    /* 928 */ s32 mUnk_928;
     /* 92c */ s32 mUnk_92c;
     /* 930 */ s32 mUnk_930;
     /* 934 */ s32 mUnk_934;
@@ -153,7 +174,7 @@ public:
     /* 97a */ u8 mUnk_97a;
     /* 97b */ u8 mUnk_97b;
     /* 97c */ u8 mUnk_97c;
-    /* 97d */ u8 pad_97d;
+    /* 97d */ u8 mUnk_97d;
     /* 97e */ u8 mUnk_97e;
     /* 97f */ u8 mUnk_97f;
     /* 980 */ u8 mUnk_980;

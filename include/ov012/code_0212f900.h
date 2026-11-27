@@ -90,7 +90,9 @@ public:
     /* 2cd */ u8 mUnk_2cd;
     /* 2ce */ u8 pad_2ce[0x6e];
     /* 33c */ u8 mUnk_33c;
-    /* 33d */ u8 pad_33d[0x1f];
+    /* 33d */ u8 pad_33d[0xf];
+    /* 34c */ s32 mUnk_34c;
+    /* 350 */ u8 pad_350[0xc];
     /* 35c */ UnkStruct_02039208 mUnk_35c;
     /* 36c */ UnkStruct_020391e8 mUnk_36c;
     /* 378 */ UnkStruct_020391e8 mUnk_378;

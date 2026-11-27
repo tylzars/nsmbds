@@ -9,6 +9,7 @@
 #include "code_0204430c.h"
 
 class UnkStruct_0209a0f4;
+class UnkStruct_020391e8;
 class UnkStruct_02039208;
 class UnkStruct_02098c78;
 
@@ -97,7 +98,7 @@ public:
     virtual void func_v24();
     virtual void func_v25(UnkStruct_0209a0f4 *a, s32 b, u32 c, s32 d);
     virtual void func_v26();
-    virtual void func_v27();
+    virtual void func_v27(UnkStruct_020391e8 *a);
     virtual void func_v28();
     virtual void func_v29();
     virtual void func_v30();
@@ -115,7 +116,7 @@ public:
     virtual void func_v42();
     virtual void func_v43();
     virtual void func_v44();
-    virtual void func_v45();
+    virtual void func_v45(s32 a);
     virtual void func_v46();
     virtual void func_v47();
     virtual void func_v48();
