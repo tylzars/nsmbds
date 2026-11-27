@@ -29,63 +29,6 @@ struct Unk020d9684 {
     /* 0a */ s8 mUnk_0a;
 };
 
-class UnkStruct_020cc85c {
-public:
-    void func_ov009_020cc85c(s32 a);
-    void func_ov009_020cc87c(s32 a);
-    void func_ov009_020cc8ac(s32 a);
-    void func_ov009_020cc914(s32 a);
-    void func_ov009_020cc978(s32 a);
-    void func_ov009_020cc9c4(s32 a);
-    void func_ov009_020cca0c(s32 a);
-    void func_ov009_020cca4c(s32 a);
-    void func_ov009_020cca8c(s32 a);
-    void func_ov009_020ccb24(s32 a);
-    void func_ov009_020ccb8c(s32 a);
-    void func_ov009_020ccbec(s32 a);
-    void func_ov009_020ccc50(s32 a);
-    void func_ov009_020cccb8(s32 a);
-    void func_ov009_020ccd4c(s32 a);
-    void func_ov009_020ccd84(s32 a);
-    void func_ov009_020cce14(s32 a);
-    void func_ov009_020cce98(s32 a);
-    void func_ov009_020ccf38(s32 a);
-    void func_ov009_020ccfc8(s32 a);
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk020cc85cFn mUnk_04;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-};
-
-class UnkStruct_020cd014 {
-public:
-    void func_ov009_020cd014();
-    void func_ov009_020cd138();
-    void func_ov009_020cd170();
-    void func_ov009_020cd1c0();
-
-    /* 00 */ UnkStruct_020cc85c mUnk_00[3];
-    /* 78 */ s32 mUnk_78;
-};
-
-class UnkStruct_020cc70c {
-public:
-    void func_ov009_020cc70c();
-    void func_ov009_020cc810();
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 class UnkStruct_020cd224 {
 public:
     void func_ov009_020cd224(Unk020cd224 *a);
@@ -105,12 +48,7 @@ extern Unk020cc85cFn data_ov009_020dbd24[];
 extern Unk020dbbb0Fn data_ov009_020dbe4c[];
 extern s32 data_ov009_020da620;
 
-void func_ov009_020cc5d4(void);
-void func_ov009_020cc6e8(void);
-void func_ov009_020cc854(void);
-void func_ov009_020cc858(void);
 void func_ov009_020cc8a8(void);
-void func_ov009_020cd1f8(void);
 void func_ov009_020cd460(void);
 void func_ov009_020d4bd8(void *a);
 void func_ov009_020d8cf4(void *a, Unk020cd224 *b, s32 c);
