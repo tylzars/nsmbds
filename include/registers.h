@@ -73,6 +73,7 @@
 #define reg_G3X_FOG_OFFSET (*(vu16 *) 0x0400035c)
 #define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
 #define reg_G3_MTX_MODE (*(vu32 *) 0x04000440)
+#define reg_G3_MTX_PUSH (*(vu32 *) 0x04000444)
 #define reg_G3_MTX_POP (*(vu32 *) 0x04000448)
 #define reg_G3_MTX_STORE (*(vu32 *) 0x0400044c)
 #define reg_G3_MTX_IDENTITY (*(vu32 *) 0x04000454)

@@ -1,0 +1,42 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0205a390K {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+} Unk0205a390K;
+
+typedef struct Unk0205a390E {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+} Unk0205a390E;
+
+typedef struct Unk0205a390N {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+} Unk0205a390N;
+
+typedef struct Unk0205a390 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02[4];
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ Unk0205a390N mUnk_08[1];
+} Unk0205a390;
+
+s32 func_0205a390(Unk0205a390 *a, Unk0205a390K *b);
+void *func_0205a4e4(Unk0205a390 *a, Unk0205a390K *b);
+
+
+#ifdef __cplusplus
+}
+#endif
