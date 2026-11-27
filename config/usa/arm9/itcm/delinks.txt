@@ -17,6 +17,36 @@ libs/NitroSDK/mi/src/code_01ff8494.c:
     .text       start:0x01ff8494 end:0x01ff8548
 
 // provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffc808.c:
+    complete
+    .text       start:0x01ffc808 end:0x01ffc8a8
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffc918.c:
+    complete
+    .text       start:0x01ffc918 end:0x01ffc968
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffb79c.c:
+    complete
+    .text       start:0x01ffb79c end:0x01ffbbe0
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffbcac.c:
+    complete
+    .text       start:0x01ffbcac end:0x01ffc378
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffc9dc.c:
+    complete
+    .text       start:0x01ffc9dc end:0x01ffcedc
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/code_01ffa358.c:
     complete
     .text       start:0x01ffa358 end:0x01ffa438
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/code_01ffc3d8.c:
+    complete
+    .text       start:0x01ffc3d8 end:0x01ffc7b8

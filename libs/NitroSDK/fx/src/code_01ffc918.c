@@ -1,0 +1,13 @@
+#include "code_01ffc918.h"
+
+s32 FX_GetSqrtResult(void);
+
+// Square root of a 20.12 value, 0 for values that are not positive.
+s32 FX_Sqrt(s32 value) {
+    if (value > 0) {
+        reg_CP_SQRTCNT = 1;
+        reg_CP_SQRT_PARAM = (u64) value << 32;
+        return FX_GetSqrtResult();
+    }
+    return 0;
+}
