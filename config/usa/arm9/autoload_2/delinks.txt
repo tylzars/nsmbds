@@ -119,6 +119,11 @@ libs/NitroSystem/g3d/src/code_0205b9cc.c:
     .text       start:0x0205b9cc end:0x0205bbd4
 
 // provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0205becc.c:
+    complete
+    .text       start:0x0205becc end:0x0205bf08
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_02060510.c:
     complete
     .text       start:0x02060510 end:0x0206054c
