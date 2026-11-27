@@ -6,6 +6,9 @@ class UnkStruct_020a6568 {
 public:
     void func_ov000_020a6568();
     void func_ov000_020a6b24();
+    void func_ov000_020a62d0();
+    void func_ov000_020a5ed0();
+    void func_ov000_020a5cbc();
 
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ u32 mUnk_04;
