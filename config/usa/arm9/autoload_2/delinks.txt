@@ -194,6 +194,21 @@ libs/NitroSDK/dgt/src/code_0206b208.c:
     .text       start:0x0206b208 end:0x0206b410
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206cf30.c:
+    complete
+    .text       start:0x0206cf30 end:0x0206d05c
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206d098.c:
+    complete
+    .text       start:0x0206d098 end:0x0206d128
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206d164.c:
+    complete
+    .text       start:0x0206d164 end:0x0206d1cc
+
+// provisional: file name and boundaries
 libs/NitroSDK/card/src/code_0206e048.c:
     complete
     .text       start:0x0206e048 end:0x0206e074
@@ -319,6 +334,16 @@ libs/NitroSDK/fs/src/code_0206b1a8.c:
     .text       start:0x0206b1a8 end:0x0206b208
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206c4e8.c:
+    complete
+    .text       start:0x0206c4e8 end:0x0206c648
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206caec.c:
+    complete
+    .text       start:0x0206caec end:0x0206cc00
+
+// provisional: file name and boundaries
 libs/NitroSDK/rtc/src/code_0206d704.c:
     complete
     .text       start:0x0206d704 end:0x0206d788
@@ -424,6 +449,16 @@ libs/NitroSDK/fs/src/code_0206aebc.c:
     .text       start:0x0206aebc end:0x0206af5c
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206c0c4.c:
+    complete
+    .text       start:0x0206c0c4 end:0x0206c170
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206d66c.c:
+    complete
+    .text       start:0x0206d66c end:0x0206d674
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/code_02065670.c:
     complete
     .text       start:0x02065670 end:0x02065778
@@ -452,6 +487,11 @@ libs/NitroSDK/os/src/code_020657f0.c:
 libs/NitroSDK/fs/src/code_0206ab48.c:
     complete
     .text       start:0x0206ab48 end:0x0206ac14
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_0206bbe8.c:
+    complete
+    .text       start:0x0206bbe8 end:0x0206be58
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/code_020659f8.c:
