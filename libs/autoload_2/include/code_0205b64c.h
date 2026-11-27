@@ -1,0 +1,19 @@
+#pragma once
+
+#include "types.h"
+#include "code_0205b34c.h"
+#include "code_0205b9cc.h"
+#include "code_02057b94.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u16 func_0205b64c(const void *a, u32 b, u32 c);
+void func_0205b7d8(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c);
+void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c);
+void func_0205b8d0(const NNSG3dResTexSRTAnm *a, u32 b, u32 c, NNSG3dMatAnmResult *d);
+
+#ifdef __cplusplus
+}
+#endif

@@ -284,9 +284,17 @@ libs/autoload_2/src/code_0205a70c.c:
     .text       start:0x0205a70c end:0x0205ae44
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0205ae44.c:
+    .text       start:0x0205ae44 end:0x0205b2e4
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_0205b2e4.c:
     complete
     .text       start:0x0205b2e4 end:0x0205b34c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0205b34c.c:
+    .text       start:0x0205b34c end:0x0205b558
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_0205b558.c:
@@ -294,14 +302,30 @@ libs/NitroSystem/g3d/src/code_0205b558.c:
     .text       start:0x0205b558 end:0x0205b64c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0205b64c.c:
+    .text       start:0x0205b64c end:0x0205b9cc
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_0205b9cc.c:
     complete
     .text       start:0x0205b9cc end:0x0205bbd4
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0205bbd4.c:
+    .text       start:0x0205bbd4 end:0x0205becc
+
+// provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_0205becc.c:
     complete
     .text       start:0x0205becc end:0x0205bf08
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0205bf08.c:
+    .text       start:0x0205bf08 end:0x0205d1a4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0205d1b0.c:
+    .text       start:0x0205d1b0 end:0x0205d4b0
 
 // provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_02060510.c:
