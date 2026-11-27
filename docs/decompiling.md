@@ -1,10 +1,14 @@
 # Decompiling Notes
 
 ## Workflow
-<How a function goes from asm to matching C here.>
+- Disassemble the function from the ROM, write it as C or C++ in its unit, and compile it with the project's
+  compiler and flags (docs/compiler.md) until the bytes match.
+- tools/probe_compilers.py compares one function or a whole unit against the ROM.
 
 ## Source Patterns
-<Patterns this compiler needs, as "the binary shows X -> write Y".>
+- A file defines its functions in descending address order.
+- A frame whose push leaves the stack 4 bytes off 8 is padded with `sub sp, sp, #4`.
 
 ## Placeholders
-<The placeholder name forms (func_<addr>, data_<addr>, Unk<addr>, mUnk_<off>).>
+- func_<addr>, func_ov<NNN>_<addr>: functions; data_<addr>: data; UnkStruct_<addr>: classes and structs;
+  mUnk_<offset>: members; param_N: parameters.

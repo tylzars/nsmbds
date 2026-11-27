@@ -1,15 +1,16 @@
-# <Game Title>
+# New Super Mario Bros.
 
-<One line: what this is (a matching decompilation of <Game> for the Nintendo DS) and which version.>
+A matching decompilation of New Super Mario Bros. for the Nintendo DS, USA version. The build makes a ROM that is
+byte for byte the same as the original. The source code was written with AI assistance.
 
 ## Progress
 <!-- tools/progress.py writes the progress graph here -->
 
 ## Building
-<See INSTALL.md.>
+See INSTALL.md.
 
 ## Contributing
-<See CONTRIBUTING.md.>
+See CONTRIBUTING.md.
 
 ## Progress: USA
 <!-- progress:usa:start -->
