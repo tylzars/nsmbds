@@ -23,3 +23,18 @@ typedef volatile u64 vu64;
 typedef s32 BOOL;
 #define TRUE 1
 #define FALSE 0
+
+// x, y and z as fixed-point numbers (12 fractional bits).
+typedef struct Vec3 {
+    /* 0 */ s32 x;
+    /* 4 */ s32 y;
+    /* 8 */ s32 z;
+} Vec3;
+
+// x, y, z and wComponent as fixed-point numbers (12 fractional bits): a quaternion or a matrix row.
+typedef struct Vec4 {
+    /* 0 */ s32 x;
+    /* 4 */ s32 y;
+    /* 8 */ s32 z;
+    /* c */ s32 wComponent;
+} Vec4;
