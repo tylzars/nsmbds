@@ -258,3 +258,7 @@ src/main/code_0202614c.cpp:
 // provisional: file name and boundaries
 src/main/code_02026244.cpp:
     .init       start:0x02026244 end:0x02026248
+
+// provisional: file name and boundaries
+src/main/code_0202509c.cpp:
+    .text       start:0x0202509c end:0x02025878

@@ -392,8 +392,8 @@ void *func_0200981c(u32 a) {
     return func_020087e0(a);
 }
 
-void func_02009800(void) {
-    func_02009134(data_020262dc, 0, 0);
+BOOL func_02009800(void) {
+    return func_02009134(data_020262dc, 0, 0);
 }
 
 void func_020097ec(void) {

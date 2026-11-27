@@ -54,7 +54,7 @@ BOOL func_02009560(u32 a);
 void func_02009798(FSOverlayInfo *a);
 void func_020097d0(void);
 void func_020097ec(void);
-void func_02009800(void);
+BOOL func_02009800(void);
 void *func_0200981c(u32 a);
 void func_02009828(void *a, u32 b);
 void func_0200984c(void);

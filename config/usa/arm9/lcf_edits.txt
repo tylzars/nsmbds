@@ -1313,3 +1313,26 @@ alias func_02023f5c _Z13func_02023f5cv 0
 alias _ZN18UnkStruct_02024a90C1Ev func_02024aa4 0
 alias __cxa_vec_ctor func_02080050 0
 alias __register_global_object func_0207fec0 0
+
+alias _Z13func_02023370v func_02023370 0
+alias _Z13func_02023b94jj func_02023b94 0
+alias _Z13func_02023ba8jj func_02023ba8 0
+alias _Z13func_02023bbcjj func_02023bbc 0
+alias _Z13func_02024becjjj func_02024bec 0
+alias _Z13func_02024ee0Pv func_02024ee0 0
+alias _Z19func_ov130_02122770i func_ov130_02122770 0
+alias _Z19func_ov130_02122f84jj func_ov130_02122f84 0
+alias _Z19func_ov130_02123c98P11Unk02123d8c func_ov130_02123c98 0
+alias _Z19func_ov130_02123d8cP11Unk02123d8ci func_ov130_02123d8c 0
+alias _Z19func_ov130_02123dd8v func_ov130_02123dd8 0
+alias _Z19func_ov130_02123df8v func_ov130_02123df8 0
+alias _Z19func_ov130_02123e18P11Unk02123d8c func_ov130_02123e18 0
+alias _Z19func_ov130_021244e8P11Unk02123d8cP18UnkStruct_020391e8j func_ov130_021244e8 0
+alias _Z19func_ov130_02137518j func_ov130_02137518 0
+alias _ZN18UnkStruct_02024ef0C2Ev func_02024ef0 0
+alias _Znwm _ZN18UnkStruct_0201325cnwEm 0
+alias func_0202509c _ZN18UnkStruct_0202509c7func_v6Ev 0
+alias func_020253e8 _ZN18UnkStruct_0202509c7func_v0Ev 0
+alias func_020257e0 _Z13func_020257e0i 0
+alias func_02025808 _Z13func_02025808i 0
+alias func_0202584c _Z13func_0202584cv 0
