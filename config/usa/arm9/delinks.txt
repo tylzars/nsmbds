@@ -8,6 +8,10 @@
     .bss        start:0x02043380 end:0x02043380 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/code_020018ec.cpp:
+    .text       start:0x020018ec end:0x02003bf8
+
+// provisional: file name and boundaries
 src/main/code_020046d8.cpp:
     .text       start:0x020046d8 end:0x02005230
 
