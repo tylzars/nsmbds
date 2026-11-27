@@ -1,0 +1,91 @@
+#pragma once
+
+#include "registers.h"
+#include "types.h"
+#include "code_0205339c.h"
+#include "code_02055e74.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0204430c {
+    /* 00 */ u16 mUnk_0;
+    /* 02 */ u8 mUnk_2;
+    /* 03 */ u8 mUnk_3;
+    /* 04 */ void *mUnk_4;
+} Unk0204430c;
+
+typedef struct Unk02044444 {
+    /* 00 */ u16 mUnk_0;
+    /* 02 */ u16 mUnk_2;
+    /* 04 */ u16 mUnk_4;
+    /* 06 */ u16 mUnk_6;
+} Unk02044444;
+
+struct Unk02044ba0;
+
+typedef struct Unk02044bf4 {
+    /* 00 */ u8 mUnk_0[0x44];
+    /* 44 */ s32 (*mUnk_44)(struct Unk02044ba0 *, s32);
+    /* 48 */ u8 mUnk_48[4];
+    /* 4c */ s32 (*mUnk_4c)(struct Unk02044ba0 *);
+} Unk02044bf4;
+
+typedef struct Unk02044ba0 {
+    /* 00 */ Unk02044bf4 *mUnk_0;
+    /* 04 */ u32 mUnk_4;
+    /* 08 */ u32 mUnk_8;
+    /* 0c */ s32 mUnk_c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ NNSFndHeapHandle mUnk_14;
+} Unk02044ba0;
+
+s32 func_02044cb8(s32 a, s32 b);
+s32 func_02044cb0(void);
+s32 func_02044c70(Unk02044ba0 *a, s32 b);
+s32 func_02044c58(void);
+u16 func_02044c60(Unk02044ba0 *a, u16 b);
+s32 func_02044c48(Unk02044ba0 *a);
+s32 func_02044c40(void);
+s32 func_02044bf4(Unk02044ba0 *a);
+s32 func_02044bec(void);
+u32 func_02044ba0(Unk02044ba0 *a);
+u32 func_02044b78(Unk02044ba0 *a, u32 b);
+s32 func_02044b48(s32 a);
+void *func_02044b3c(s32 a, u32 b, s32 c);
+void *func_02044b2c(s32 a, u32 b);
+void func_02044b20(s32 a, void *b);
+void func_02044b14(void);
+void *func_02044af8(s32 a, void *b, u32 c);
+void func_02044ad8(void);
+void func_02044ab0(void *a, s32 b);
+void *func_02044a8c(s32 a, u32 b);
+void *func_02044a6c(u32 a);
+void func_02044a50(void *a);
+void func_02044a24(MtxFx43 *a, s32 b, s32 c, s32 d);
+void func_020449f8(MtxFx43 *a);
+void func_0204496c(MtxFx43 *a, s32 b, s32 c, s32 d);
+void func_020448e0(MtxFx43 *a, s32 b, s32 c, s32 d);
+void func_020448b4(MtxFx43 *a, s32 b);
+void func_02044888(MtxFx43 *a, s32 b);
+void func_0204485c(MtxFx43 *a, s32 b);
+void func_02044814(MtxFx43 *a, s32 b, s32 c, s32 d);
+void func_02044774(MtxFx43 *a, s32 b, s32 c, s32 d);
+void func_02044734(MtxFx43 *a, s32 b);
+void func_020446f4(MtxFx43 *a, s32 b);
+void func_020446b4(MtxFx43 *a, s32 b);
+void func_020446b0(void);
+u16 func_02044644(void);
+void func_020445e0(void);
+void func_02044444(Unk02044444 *a);
+Unk0204430c *func_02044430(Unk0204430c *a);
+void func_02044418(Unk0204430c *a, u16 b);
+void *func_020443d4(Unk0204430c *a);
+void func_020443a8(Unk0204430c *a);
+void *func_02044358(Unk0204430c *a);
+void func_0204430c(Unk0204430c *a);
+
+#ifdef __cplusplus
+}
+#endif
