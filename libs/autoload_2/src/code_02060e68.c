@@ -1,0 +1,21 @@
+#include "code_02060e68.h"
+#include "registers.h"
+
+extern Unk02094248 data_02094248;
+extern u32 GX_GetSizeOfX_(u32 a);
+
+u32 func_02060e98(void) {
+    return GX_GetSizeOfX_(data_02094248.mUnk_0a);
+}
+
+u32 func_02060e68(s32 a) {
+    u32 r;
+
+    r = reg_GX_DISPSTAT & 0x10;
+    if (a != 0) {
+        reg_GX_DISPSTAT |= 0x10;
+    } else {
+        reg_GX_DISPSTAT &= ~0x10;
+    }
+    return r;
+}

@@ -22,11 +22,14 @@
 - With `-interworking`, 1.2/base ends a function that saves lr with `ldmfd {..., lr}; bx lr`.
   Without it, it emits `ldmfd {..., pc}`, but leaf functions return with `mov pc, lr`.
 - With `-interworking`, 1.2/sp3 emits `ldmfd {..., pc}` and leaf `bx lr`, as the ROM does.
-- libs/autoload_2/ builds with 1.2/sp3. Ported libraries keep 1.2/base.
-- ITCM is mixed. Each file uses the build it matches:
+- libs/autoload_2/ builds with 1.2/sp3, except two files that match only on 1.2/base (table). Ported libraries keep
+  1.2/base.
+- ITCM is mixed. Each file there uses the build it matches:
 
 | File | base | sp3 | Build |
 |---|---|---|---|
+| libs/autoload_2/src/code_02060d78.c | 1/2 | 0/2 | 1.2/base (func_02060d78 only on base) |
+| libs/autoload_2/src/code_02060f04.c | 38/38 | 28/38 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |

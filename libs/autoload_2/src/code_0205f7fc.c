@@ -1,0 +1,510 @@
+#include "code_0205f7fc.h"
+
+extern Unk0205f7fcD data_02093748;
+extern u8 data_02093788[];
+extern u8 data_02093c74[];
+extern u8 data_02093c5c[];
+extern u8 *data_02093784;
+
+extern void func_0205ea1c(u32 a, void *b);
+extern void *func_0205ea38(u32 a);
+extern s32 func_0205ea60(u32 a, void *b, u32 c, s32 d);
+extern s32 func_0205ead8(u32 a);
+extern void *func_0205eb00(u32 a);
+extern void *func_0205eb64(u32 a);
+extern void *func_0205ebc8(u32 a);
+extern void *func_0205ec2c(u32 a);
+extern void *func_0205ec90(u32 a);
+extern void *func_0205ecf4(u32 a);
+extern void *func_0205ed58(void);
+extern void *func_0205f320(void *a, s32 b, void (*c)(void *a, s32 b, void *c, u32 d), void *d, void *e);
+extern s32 func_0205f4e4(void *a, void *b, u32 c, u32 d, void *e);
+extern void func_0205f6d8(void *a, s32 b, void *c, u32 d);
+extern void func_0205f6f8(void *a, s32 b, void *c, u32 d);
+extern void func_0205f730(void *a, s32 b, void *c, u32 d);
+extern void func_0205f768(void *a, s32 b, void *c, u32 d);
+extern void DC_StoreRange(void *a, u32 b);
+extern void MI_CpuCopy8(void *a, void *b, u32 c);
+extern void MI_CpuFill8(void *a, u8 b, u32 c);
+extern void SND_AssignWaveArc(void *a, u32 b, void *c);
+extern void *NNSi_SndSeqArcGetSeqInfo(void *a, s32 b);
+extern void FreePlayer(void *a);
+extern void *NNS_FndGetNextListObject(void *a, void *b);
+extern void func_02055b08(void *a, void *b);
+extern void func_02055c40(void *a, void *b);
+extern void func_02065b9c(void *a);
+extern void func_02065b2c(void *a);
+extern void func_0205df54(s32 a, s32 b);
+extern void func_0205df3c(s32 a, s32 b);
+extern s32 func_0205dea8(s32 a, void *b, s32 c);
+extern void func_0205e108(void *a);
+extern void func_0205e08c(void *a);
+extern void *func_0205d828(void *a, s32 b, s32 c);
+extern void *func_0205d6e4(s32 a, void *b);
+extern void func_0205d81c(void *a);
+extern void func_0205d7c4(void *a, void *b, u32 c, void *d);
+extern void func_0205dd00(void *a, s32 b);
+extern void func_0205dc9c(void *a, s32 b);
+extern void func_0205db80(void *a, s32 b, s32 c);
+extern void func_0205dba8(void *a, s32 b);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 a);
+
+void func_02060474(Unk0205f7fcP *a) {
+    func_02065b9c(data_02093c5c);
+    if (data_02093784 != 0) {
+        func_02065b9c(data_02093784 + 0x4c8);
+    }
+    if (a->mUnk_110_1) {
+        func_0205e08c(a);
+    }
+    if (a->mUnk_110_0) {
+        a->mUnk_16c(a);
+    }
+    func_02060410(a);
+    func_02065b2c(data_02093c5c);
+    if (data_02093784 != 0) {
+        func_02065b2c(data_02093784 + 0x4c8);
+    }
+}
+
+void func_02060410(Unk0205f7fcP *a) {
+    if (!a->mUnk_110_0) {
+        return;
+    }
+    func_020603d4(a);
+    a->mUnk_164(a);
+    func_02060364(data_02093c74, (s32) a);
+    if (data_02093784 != 0) {
+        func_02060364(data_02093784 + 0x4e0, (s32) a);
+    }
+    FreePlayer(a);
+}
+
+void func_020603d4(Unk0205f7fcP *a) {
+    if (a->mUnk_120 == 0) {
+        return;
+    }
+    a->mUnk_120--;
+    if (a->mUnk_120 == 0) {
+        func_0205e108(a);
+    }
+}
+
+void func_02060364(void *a, s32 b) {
+    u32 s;
+    s32 *p;
+    s32 *n;
+
+    s = OS_DisableInterrupts();
+    for (p = NNS_FndGetNextListObject(a, 0); p != 0; p = n) {
+        n = NNS_FndGetNextListObject(a, p);
+        if (p[2] == b) {
+            func_02055b08(a, p);
+            func_02060330(p);
+        }
+    }
+    OS_RestoreInterrupts(s);
+}
+
+void func_02060330(void *a) {
+    u32 s;
+
+    s = OS_DisableInterrupts();
+    func_02055c40(data_02093788, a);
+    OS_RestoreInterrupts(s);
+}
+
+// non-matching: i in r4 (mov r4, #0; cmp r4, #32) and p in r5 (movs r5, r0), not i in r5 and p in r4; 15 words differ
+s32 func_02060290(void *a) {
+    Unk0205f7fcQ *p;
+    s32 i;
+    s32 j;
+
+    func_0205ed58();
+    for (i = 0; i < 32; i++) {
+        p = func_0205eb64(i);
+        if (p == 0) {
+            continue;
+        }
+        func_0205df54(i, p->mUnk_00);
+        func_0205df3c(i, p->mUnk_02);
+        if (p->mUnk_04 == 0 || a == 0) {
+            continue;
+        }
+        for (j = 0; j < p->mUnk_00; j++) {
+            if (func_0205dea8(i, a, p->mUnk_04) == 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+s32 func_02060244(void *a, u32 b) {
+    Unk0205f7fcL *l;
+
+    l = func_0205ecf4(b);
+    if (l == 0) {
+        return 0;
+    }
+    return func_020600c0(a, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, b);
+}
+
+s32 func_020601bc(void *a, u32 b, s32 c) {
+    Unk0205f7fcK *k;
+    void *r;
+    Unk0205f7fcL *l;
+
+    k = func_0205ec90(b);
+    if (k == 0) {
+        return 0;
+    }
+    r = func_0205ea38(k->mUnk_00);
+    if (r == 0) {
+        return 0;
+    }
+    l = NNSi_SndSeqArcGetSeqInfo(r, c);
+    if (l == 0) {
+        return 0;
+    }
+    return func_0205fffc(a, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, r, b, c);
+}
+
+s32 func_020600c0(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, s32 f) {
+    void *p;
+    void *q;
+    void *s;
+    void *r;
+
+    p = func_0205d828(a, b, d);
+    if (p == 0) {
+        return 0;
+    }
+    q = func_0205d6e4(b, p);
+    if (func_0205fc38(c, 6, q, 0, &r) != 0) {
+        func_0205d81c(p);
+        return 0;
+    }
+    if (func_0205fde4(f, 1, q, 0, &s) != 0) {
+        func_0205d81c(p);
+        return 0;
+    }
+    func_0205d7c4(p, (u8 *) s + ((Unk0205f7fcF *) s)->mUnk_18, 0, r);
+    func_0205dd00(a, e->mUnk_06);
+    func_0205dc9c(a, e->mUnk_07);
+    func_0205dba8(a, f);
+    return 1;
+}
+
+s32 func_0205fffc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g, s32 h) {
+    void *p;
+    void *r;
+
+    p = func_0205d828(a, b, d);
+    if (p == 0) {
+        return 0;
+    }
+    if (func_0205fc38(c, 6, func_0205d6e4(b, p), 0, &r) != 0) {
+        func_0205d81c(p);
+        return 0;
+    }
+    func_0205d7c4(p, (u8 *) f + ((Unk0205f7fcF *) f)->mUnk_18, e->mUnk_00, r);
+    func_0205dd00(a, e->mUnk_06);
+    func_0205dc9c(a, e->mUnk_07);
+    func_0205db80(a, g, h);
+    return 1;
+}
+
+s32 func_0205ffdc(u32 a, void *b) {
+    return func_0205fe80(a, b) == 0;
+}
+
+s32 func_0205ffa8(u32 a, void *b) {
+    return func_0205fde4(a, 255, b, 1, 0) == 0;
+}
+
+// non-matching: add r6, r8, #4 before cmp r0, #0 and mov r7, #0 after it, not mov r7, #0 first with add r6, r8, #4 after the bls; 3 words differ
+s32 func_0205fe80(u32 a, void *b) {
+    Unk0205f7fcT *t;
+    u32 i;
+    Unk0205f7fcE *e;
+    s32 rc;
+
+    t = func_0205eb00(a);
+    if (t == 0) {
+        return 1;
+    }
+    i = 0;
+    e = t->mUnk_04;
+    for (; i < t->mUnk_00; i++, e++) {
+        switch (e->mUnk_00) {
+            case 0:
+                rc = func_0205fde4(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
+            case 3:
+                rc = func_0205fd80(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
+            case 1:
+                rc = func_0205fc38(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
+            case 2:
+                rc = func_0205fb9c(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                if (rc != 0) {
+                    return rc;
+                }
+                break;
+        }
+    }
+    return 0;
+}
+
+s32 func_0205fde4(u32 a, u32 b, void *c, s32 d, void **e) {
+    Unk0205f7fcK *k;
+    void *r;
+    s32 rc;
+
+    k = func_0205ecf4(a);
+    if (k == 0) {
+        return 2;
+    }
+    rc = func_0205fc38(*(u16 *) ((u8 *) k + 4), b, c, d, 0);
+    if (rc != 0) {
+        return rc;
+    }
+    if (b & 1) {
+        r = func_0205fa84(k->mUnk_00, c, d);
+        if (r == 0) {
+            return 6;
+        }
+    } else {
+        r = func_0205ea38(k->mUnk_00);
+    }
+    if (e != 0) {
+        *e = r;
+    }
+    return 0;
+}
+
+s32 func_0205fd80(u32 a, u32 b, void *c, s32 d, void **e) {
+    Unk0205f7fcK *k;
+    void *r;
+
+    k = func_0205ec90(a);
+    if (k == 0) {
+        return 3;
+    }
+    if (b & 8) {
+        r = func_0205fa0c(k->mUnk_00, c, d);
+        if (r == 0) {
+            return 7;
+        }
+    } else {
+        r = func_0205ea38(k->mUnk_00);
+    }
+    if (e != 0) {
+        *e = r;
+    }
+    return 0;
+}
+
+s32 func_0205fc38(u32 a, u32 b, void *c, s32 d, void **e) {
+    Unk0205f7fcJ *j;
+    Unk0205f7fcI *m;
+    void *r;
+    void *w;
+    s32 i;
+    s32 rc;
+    u32 f;
+
+    j = func_0205ec2c(a);
+    if (j == 0) {
+        return 4;
+    }
+    if (b & 2) {
+        r = func_0205f994(j->mUnk_00, c, d);
+        if (r == 0) {
+            return 8;
+        }
+    } else {
+        r = func_0205ea38(j->mUnk_00);
+    }
+    f = b & 4;
+    for (i = 0; i < 4; i++) {
+        if (j->mUnk_04[i] == 0xffff) {
+            continue;
+        }
+        m = func_0205ebc8(j->mUnk_04[i]);
+        if (m == 0) {
+            return 5;
+        }
+        rc = func_0205fb9c(j->mUnk_04[i], b, c, d, &w);
+        if (rc != 0) {
+            return rc;
+        }
+        if ((m->mUnk_03 & 1) && f != 0) {
+            if (func_0205f4e4(w, r, i, m->mUnk_00, c) == 0) {
+                return 9;
+            }
+        }
+        if (r != 0 && w != 0) {
+            SND_AssignWaveArc(r, i, w);
+        }
+    }
+    if (e != 0) {
+        *e = r;
+    }
+    return 0;
+}
+
+s32 func_0205fb9c(u32 a, u32 b, void *c, s32 d, void **e) {
+    Unk0205f7fcI *m;
+    void *r;
+
+    m = func_0205ebc8(a);
+    if (m == 0) {
+        return 5;
+    }
+    if (b & 4) {
+        if ((m->mUnk_03 & 1)) {
+            r = func_0205f7fc(m->mUnk_00, c, d);
+        } else {
+            r = func_0205f91c(m->mUnk_00, c, d);
+        }
+        if (r == 0) {
+            return 9;
+        }
+    } else {
+        r = func_0205ea38(m->mUnk_00);
+    }
+    if (e != 0) {
+        *e = r;
+    }
+    return 0;
+}
+
+void *func_0205fafc(u32 a, void (*b)(void *a, s32 b, void *c, u32 d), void *c, void *d, void *e) {
+    s32 s;
+    void *r;
+
+    s = func_0205ead8(a);
+    if (s == 0) {
+        return 0;
+    }
+    if (e == 0) {
+        return 0;
+    }
+    r = func_0205f320(e, s + 32, b, c, d);
+    if (r == 0) {
+        return 0;
+    }
+    if (s != func_0205ea60(a, r, s, 0)) {
+        return 0;
+    }
+    DC_StoreRange(r, s);
+    return r;
+}
+
+void *func_0205fa84(u32 a, void *b, s32 c) {
+    void *r;
+    void *d;
+
+    r = func_0205ea38(a);
+    if (r == 0) {
+        d = c ? func_0205ed58() : 0;
+        r = func_0205fafc(a, func_0205f768, d, (void *) a, b);
+        if (c != 0 && r != 0) {
+            func_0205ea1c(a, r);
+        }
+    }
+    return r;
+}
+
+void *func_0205fa0c(u32 a, void *b, s32 c) {
+    void *r;
+    void *d;
+
+    r = func_0205ea38(a);
+    if (r == 0) {
+        d = c ? func_0205ed58() : 0;
+        r = func_0205fafc(a, func_0205f768, d, (void *) a, b);
+        if (c != 0 && r != 0) {
+            func_0205ea1c(a, r);
+        }
+    }
+    return r;
+}
+
+void *func_0205f994(u32 a, void *b, s32 c) {
+    void *r;
+    void *d;
+
+    r = func_0205ea38(a);
+    if (r == 0) {
+        d = c ? func_0205ed58() : 0;
+        r = func_0205fafc(a, func_0205f730, d, (void *) a, b);
+        if (c != 0 && r != 0) {
+            func_0205ea1c(a, r);
+        }
+    }
+    return r;
+}
+
+void *func_0205f91c(u32 a, void *b, s32 c) {
+    void *r;
+    void *d;
+
+    r = func_0205ea38(a);
+    if (r == 0) {
+        d = c ? func_0205ed58() : 0;
+        r = func_0205fafc(a, func_0205f6f8, d, (void *) a, b);
+        if (c != 0 && r != 0) {
+            func_0205ea1c(a, r);
+        }
+    }
+    return r;
+}
+
+// non-matching: cmp r1, r0 after the second func_0205ea60 call, not cmp r0, r1; 1 word differs
+void *func_0205f7fc(u32 a, void *b, s32 c) {
+    void *r;
+    void *d;
+    s32 q;
+    s32 n;
+
+    r = func_0205ea38(a);
+    if (r == 0) {
+        if (func_0205ea60(a, &data_02093748, 60, 0) != 60) {
+            return 0;
+        }
+        n = data_02093748.mUnk_38 * 4;
+        q = n * 2 + 60;
+        if (b == 0) {
+            return 0;
+        }
+        d = c ? func_0205ed58() : 0;
+        r = func_0205f320(b, q + 32, func_0205f6d8, d, (void *) a);
+        if (r == 0) {
+            return 0;
+        }
+        if (func_0205ea60(a, r, n + 60, 0) != n + 60) {
+            return 0;
+        }
+        MI_CpuCopy8((u8 *) r + 60, (u8 *) r + 60 + ((s32 *) r)[14] * 4, n);
+        MI_CpuFill8((u8 *) r + 60, 0, n);
+        DC_StoreRange(r, q);
+        if (c != 0) {
+            func_0205ea1c(a, r);
+        }
+    }
+    return r;
+}

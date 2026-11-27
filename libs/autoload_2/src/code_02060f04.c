@@ -1,0 +1,388 @@
+#include "code_02060f04.h"
+#include "registers.h"
+
+extern Unk02094248 data_02094248;
+extern u16 data_02094240;
+
+extern void func_020668a4(u16 a, u16 b);
+extern void GX_VRAMCNT_SetLCDC_(u32 a);
+
+void func_02061958(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_04);
+    data_02094248.mUnk_04 = a;
+    switch (a) {
+        case 0:
+            break;
+        case 0x40:
+            reg_GX_VRAMCNT_G = 0x82;
+            break;
+        case 3:
+            reg_GX_VRAMCNT_B = 0x8a;
+        case 1:
+            reg_GX_VRAMCNT_A = 0x82;
+            break;
+        case 2:
+            reg_GX_VRAMCNT_B = 0x82;
+            break;
+        case 0x70:
+            reg_GX_VRAMCNT_G = 0x9a;
+        case 0x30:
+            reg_GX_VRAMCNT_F = 0x92;
+        case 0x10:
+            reg_GX_VRAMCNT_E = 0x82;
+            break;
+        case 0x50:
+            reg_GX_VRAMCNT_G = 0x92;
+            reg_GX_VRAMCNT_E = 0x82;
+            break;
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8a;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x82;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_02061844(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0e);
+    data_02094248.mUnk_0e = a;
+    switch (a) {
+        case 0:
+            reg_GX_DISPCNT &= ~0x40000000;
+            break;
+        case 0x10:
+            reg_GX_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_E = 0x84;
+            break;
+        case 0x40:
+            reg_GX_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_G = 0x8c;
+            break;
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8c;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x84;
+            reg_GX_DISPCNT |= 0x40000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_0206178c(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_10);
+    data_02094248.mUnk_10 = a;
+    switch (a) {
+        case 0x20:
+            reg_GX_DISPCNT |= 0x80000000;
+            reg_GX_VRAMCNT_F = 0x85;
+            break;
+        case 0x40:
+            reg_GX_DISPCNT |= 0x80000000;
+            reg_GX_VRAMCNT_G = 0x85;
+            break;
+        case 0:
+            reg_GX_DISPCNT &= ~0x80000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_02061588(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_08);
+    data_02094248.mUnk_08 = a;
+    if (a == 0) {
+        reg_G3X_DISP3DCNT &= 0xcffe;
+    } else {
+        reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 1;
+        switch (a) {
+            case 5:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_C = 0x8b;
+                break;
+            case 9:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_D = 0x8b;
+                break;
+            case 10:
+                reg_GX_VRAMCNT_B = 0x83;
+                reg_GX_VRAMCNT_D = 0x8b;
+                break;
+            case 11:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_B = 0x8b;
+                reg_GX_VRAMCNT_D = 0x93;
+                break;
+            case 13:
+                reg_GX_VRAMCNT_A = 0x83;
+                reg_GX_VRAMCNT_C = 0x8b;
+                reg_GX_VRAMCNT_D = 0x93;
+                break;
+            case 8:
+                reg_GX_VRAMCNT_D = 0x83;
+                break;
+            case 12:
+                reg_GX_VRAMCNT_D = 0x8b;
+            case 4:
+                reg_GX_VRAMCNT_C = 0x83;
+                break;
+            case 14:
+                reg_GX_VRAMCNT_D = 0x93;
+            case 6:
+                reg_GX_VRAMCNT_C = 0x8b;
+            case 2:
+                reg_GX_VRAMCNT_B = 0x83;
+                break;
+            case 15:
+                reg_GX_VRAMCNT_D = 0x9b;
+            case 7:
+                reg_GX_VRAMCNT_C = 0x93;
+            case 3:
+                reg_GX_VRAMCNT_B = 0x8b;
+            case 1:
+                reg_GX_VRAMCNT_A = 0x83;
+                break;
+        }
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_02061494(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0a);
+    data_02094248.mUnk_0a = a;
+    switch (a) {
+        case 0x40:
+            reg_GX_VRAMCNT_G = 0x83;
+            break;
+        case 0x60:
+            reg_GX_VRAMCNT_G = 0x8b;
+        case 0x20:
+            reg_GX_VRAMCNT_F = 0x83;
+            break;
+        case 0x70:
+            reg_GX_VRAMCNT_G = 0x9b;
+        case 0x30:
+            reg_GX_VRAMCNT_F = 0x93;
+        case 0x10:
+            reg_GX_VRAMCNT_E = 0x83;
+            break;
+        case 0:
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_02061474(u32 a) {
+    data_02094248.mUnk_00 |= a;
+    GX_VRAMCNT_SetLCDC_(a);
+}
+
+void func_020613c8(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_12);
+    data_02094248.mUnk_12 = a;
+    switch (a) {
+        case 0:
+            break;
+        case 4:
+            reg_GX_VRAMCNT_C = 0x84;
+            break;
+        case 0x180:
+            reg_GX_VRAMCNT_I = 0x81;
+        case 0x80:
+            reg_GX_VRAMCNT_H = 0x81;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_0206134c(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_14);
+    data_02094248.mUnk_14 = a;
+    switch (a) {
+        case 0:
+            break;
+        case 0x100:
+            reg_GX_VRAMCNT_I = 0x82;
+            break;
+        case 8:
+            reg_GX_VRAMCNT_D = 0x84;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+void func_020612c0(s32 a) {
+    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_16);
+    data_02094248.mUnk_16 = a;
+    switch (a) {
+        case 0x80:
+            reg_GXS_DB_DISPCNT |= 0x40000000;
+            reg_GX_VRAMCNT_H = 0x82;
+            break;
+        case 0:
+            reg_GXS_DB_DISPCNT &= ~0x40000000;
+            break;
+    }
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
+}
+
+u32 func_02061288(u16 *a) {
+    u16 r;
+
+    r = *a;
+    *a = 0;
+    data_02094248.mUnk_00 |= r;
+    GX_VRAMCNT_SetLCDC_(r);
+    return r;
+}
+u32 func_02061274(void) {
+    return func_02061288(&data_02094248.mUnk_02);
+}
+
+u32 func_02061260(void) {
+    return func_02061288(&data_02094248.mUnk_04);
+}
+
+u32 func_0206123c(void) {
+    reg_GX_DISPCNT &= ~0x40000000;
+    return func_02061288(&data_02094248.mUnk_0e);
+}
+
+u32 func_02061218(void) {
+    reg_GX_DISPCNT &= ~0x80000000;
+    return func_02061288(&data_02094248.mUnk_10);
+}
+
+u32 func_02061204(void) {
+    return func_02061288(&data_02094248.mUnk_08);
+}
+
+u32 func_020611f0(void) {
+    return func_02061288(&data_02094248.mUnk_0a);
+}
+
+u32 func_020611dc(void) {
+    return func_02061288(&data_02094248.mUnk_0c);
+}
+
+u32 func_020611c8(void) {
+    return func_02061288(&data_02094248.mUnk_12);
+}
+
+u32 func_020611b4(void) {
+    return func_02061288(&data_02094248.mUnk_14);
+}
+
+u32 func_0206118c(void) {
+    reg_GXS_DB_DISPCNT &= ~0x40000000;
+    return func_02061288(&data_02094248.mUnk_16);
+}
+
+u32 func_02061164(void) {
+    reg_GXS_DB_DISPCNT &= ~0x80000000;
+    return func_02061288(&data_02094248.mUnk_18);
+}
+
+u32 func_02061080(u16 *a) {
+    u32 r;
+
+    r = *a;
+    *a = 0;
+    if (r & 1) {
+        reg_GX_VRAMCNT_A = 0;
+    }
+    if (r & 2) {
+        reg_GX_VRAMCNT_B = 0;
+    }
+    if (r & 4) {
+        reg_GX_VRAMCNT_C = 0;
+    }
+    if (r & 8) {
+        reg_GX_VRAMCNT_D = 0;
+    }
+    if (r & 0x10) {
+        reg_GX_VRAMCNT_E = 0;
+    }
+    if (r & 0x20) {
+        reg_GX_VRAMCNT_F = 0;
+    }
+    if (r & 0x40) {
+        reg_GX_VRAMCNT_G = 0;
+    }
+    if (r & 0x80) {
+        reg_GX_VRAMCNT_H = 0;
+    }
+    if (r & 0x100) {
+        reg_GX_VRAMCNT_I = 0;
+    }
+    func_020668a4(r, data_02094240);
+    return r;
+}
+
+u32 func_0206106c(void) {
+    return func_02061080(&data_02094248.mUnk_02);
+}
+
+u32 func_02061058(void) {
+    return func_02061080(&data_02094248.mUnk_04);
+}
+
+u32 func_02061034(void) {
+    reg_GX_DISPCNT &= ~0x40000000;
+    return func_02061080(&data_02094248.mUnk_0e);
+}
+
+u32 func_02061010(void) {
+    reg_GX_DISPCNT &= ~0x80000000;
+    return func_02061080(&data_02094248.mUnk_10);
+}
+
+u32 func_02060ffc(void) {
+    return func_02061080(&data_02094248.mUnk_08);
+}
+
+u32 func_02060fe8(void) {
+    return func_02061080(&data_02094248.mUnk_0a);
+}
+
+u32 func_02060fd4(void) {
+    return func_02061080(&data_02094248.mUnk_0c);
+}
+
+u32 func_02060fc0(void) {
+    return func_02061080(&data_02094248.mUnk_06);
+}
+
+u32 func_02060fac(void) {
+    return func_02061080(&data_02094248.mUnk_00);
+}
+
+u32 func_02060f98(void) {
+    return func_02061080(&data_02094248.mUnk_12);
+}
+
+u32 func_02060f84(void) {
+    return func_02061080(&data_02094248.mUnk_14);
+}
+
+u32 func_02060f5c(void) {
+    reg_GXS_DB_DISPCNT &= ~0x40000000;
+    return func_02061080(&data_02094248.mUnk_16);
+}
+
+u32 func_02060f34(void) {
+    reg_GXS_DB_DISPCNT &= ~0x80000000;
+    return func_02061080(&data_02094248.mUnk_18);
+}
+
+u32 func_02060f24(void) {
+    return data_02094248.mUnk_08;
+}
+
+u32 func_02060f14(void) {
+    return data_02094248.mUnk_12;
+}
+
+u32 func_02060f04(void) {
+    return data_02094248.mUnk_14;
+}
