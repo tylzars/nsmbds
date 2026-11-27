@@ -9,6 +9,10 @@
 #include "main/code_0200bed4.h"
 #include "main/code_02013c00.h"
 #include "code_02043380.h"
+#include "code_02060f04.h"
+#include "code_0204baf0.h"
+#include "code_02046644.h"
+#include "code_02060d78.h"
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
@@ -44,7 +48,6 @@ extern u8 data_0203974c[];
 extern u8 data_020391e8[];
 
 extern "C" {
-u32 func_02046c88(void);
 s32 func_020109c8(void);
 void func_0200566c(u32 a);
 void func_0200564c(u32 a);
@@ -68,11 +71,6 @@ void func_020083cc(void *a, s32 b, s32 c, s32 d);
 void func_02010a84(void);
 void func_02010a3c(void);
 void func_02008980(void);
-void func_02061958(s32 a);
-void func_020613c8(s32 a);
-void func_0206134c(s32 a);
-void func_02060d78(u32 a, u32 b, u32 c);
-void func_02060dec(void);
 void func_02004d90(s32 a);
 s32 func_0200917c(u32 a, s32 b);
 void func_02009510(u32 p);
@@ -81,9 +79,6 @@ void func_020125c4(void);
 void func_02011c64(void);
 void func_020090f8(u32 a);
 u32 func_0200693c(void);
-BOOL func_020434d8(s32 *a, s32 b, s32 c);
-BOOL func_0204354c(s16 *a, s32 b, s32 c);
-void func_0204c0b8(void *a);
 }
 
 class UnkStruct_02003070 {
@@ -97,7 +92,16 @@ public:
     UnkStruct_02003080();
     virtual ~UnkStruct_02003080();
 
-    /* 0x04 */ u8 pad_04[0xc];
+    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ s32 mUnk_0c;
+    /* 0x10 */ s32 mUnk_10;
+    /* 0x14 */ u8 pad_14[0xc];
+    /* 0x20 */ s32 mUnk_20;
+    /* 0x24 */ u8 pad_24[0xc];
+    /* 0x30 */ s32 mUnk_30;
+    /* 0x34 */ u8 pad_34[0x70];
+    /* 0xa4 */ s32 mUnk_a4;
 };
 
 class UnkStruct_02003090 {

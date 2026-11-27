@@ -4,6 +4,7 @@
 #include "main/code_020249dc.h"
 #include "main/code_02023f80.h"
 #include "main/code_02023f04.h"
+#include "code_0207ff0c.h"
 
 struct Unk02024fb8;
 
@@ -32,13 +33,24 @@ public:
     virtual ~UnkStruct_0203d330();
     BOOL func_02024fb8();
     BOOL func_02025000();
+
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ u8 pad_60[0x4];
+    /* 64 */ s32 mUnk_64;
+    /* 68 */ s32 mUnk_68;
+    /* 6c */ s32 mUnk_6c;
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ u16 mUnk_74;
+    /* 76 */ u16 mUnk_76;
+    /* 78 */ u8 mUnk_78;
+    /* 79 */ u8 mUnk_79;
+    /* 7a */ u8 pad_7a[0x2];
 };
 
 extern u16 data_0203d318;
 extern u16 data_0203d31c;
 
 extern "C" {
-void func_0207ff0c(void *a, u32 b, u32 c, void (*d)(void));
 void func_ov130_02123dd8(void);
 void func_ov130_0212b9b0(void);
 }

@@ -16,7 +16,8 @@ struct Unk0201d174 {
     /* 6c */ u8 pad_6c[4];
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x5c];
+    /* 78 */ u8 pad_78[0x58];
+    /* d0 */ s32 mUnk_d0;
     /* d4 */ s32 mUnk_d4;
     /* d8 */ u8 pad_d8[0x44];
     /* 11c */ u8 mUnk_11c;

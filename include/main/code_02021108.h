@@ -148,7 +148,9 @@ struct Unk02021c10D {
 };
 
 struct Unk02021c10B {
-    /* 00 */ u8 pad_00[0x28];
+    /* 00 */ u8 pad_00[0x10];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x14];
     /* 28 */ Unk02021c10D *mUnk_28;
     /* 2c */ u8 pad_2c[0x10];
     /* 3c */ s32 mUnk_3c;
