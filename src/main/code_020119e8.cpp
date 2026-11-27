@@ -70,8 +70,8 @@ void func_020123d8(void) {
     func_02011f5c();
 }
 
-void func_02012398(u32 a, UnkStruct_02039208 *b) {
-    func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 0);
+void func_02012398(u32 a, Unk02012038 *b) {
+    func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], (UnkStruct_02039208 *) b, 127, 0);
 }
 
 void func_02012354(u32 a, UnkStruct_02039208 *b, s32 c) {
@@ -344,7 +344,7 @@ void func_02011acc(void) {
         return;
     }
     if (data_02088b6c != 0) {
-        func_0204ee84();
+        ((void (*)(void)) func_0204ee84)();
     }
     func_0204f194(func_0201e020(data_02085a7c));
     data_02088b6c = 1;

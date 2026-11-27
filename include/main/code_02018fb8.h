@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02057ba8.h"
+#include "code_020580c4.h"
 #include "code_01ffbcac.h"
 #include "code_0205339c.h"
 #include "code_02057ec0.h"
@@ -8,6 +10,15 @@
 #include "code_0205a340.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02019c88.h"
+#include "code_01ff8be0.h"
+#include "code_02066e98.h"
+#include "code_02059220.h"
+#include "code_0205a390.h"
+#include "code_0205a094.h"
+#include "code_0204baf0.h"
+#include "code_02057f10.h"
+#include "code_01ff8f20.h"
+#include "code_01ffc968.h"
 struct Unk01ff8e44;
 struct Unk0205a094;
 struct Unk0205a390;
@@ -46,23 +57,6 @@ extern u8 data_027e0184[];
 extern Unk027e00c8 data_027e00c8;
 
 extern "C" {
-void MI_Copy36B(const void *pSrc, void *pDest);
-s32 func_01ffc9c0(s32 a, s32 b);
-void func_01ff8e44(Unk01ff8e44 *a);
-void func_01ff8f20(u32 a, const void *b, u32 c);
-void func_0204c0b8(void *a);
-void func_02057ba8(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
-void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
-void func_02057dc4(void *a);
-MtxFx43 *func_02057ff0(void);
-void func_020580f8(Vec3 *a);
-void func_02058120(Vec3 *a);
-void func_02058148(void *a);
-void func_02059dc0(void);
-void func_02059df0(void *a, void *b);
-void func_02059f10(Unk0205a094 *a, u32 b);
-void func_0205a2d8(Unk0205a094 *a, s32 b, u16 c);
-s32 func_0205a390(Unk0205a390 *a, Unk0205a390K *b);
 }
 
 class UnkStruct_02019c18 : public UnkStruct_0201a524 {

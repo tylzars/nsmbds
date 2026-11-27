@@ -184,7 +184,7 @@ void func_02065068(Unk02064dd8 *a) {
     u32 b = OS_DisableInterrupts();
 
     if (a->mUnk_64 != 2) {
-        OS_SleepThread(&a->mUnk_9c);
+        OS_SleepThread((Unk02065528 *) &a->mUnk_9c);
     }
     OS_RestoreInterrupts(b);
 }
@@ -193,7 +193,7 @@ s32 func_02065054(Unk02064dd8 *a) {
     return a->mUnk_64 == 2;
 }
 
-void OS_SleepThread(void *a) {
+void OS_SleepThread(Unk02065528 *a) {
     u32 b = OS_DisableInterrupts();
     Unk02064dd8 *c = *data_020942ac;
 
@@ -269,9 +269,9 @@ u32 func_02064e94(Unk02064dd8 *a) {
 
 void *func_02064e60(void *a) {
     u32 b = OS_DisableInterrupts();
-    void *c = data_020942b4.mUnk_0c;
+    void *c = (void *) data_020942b4.mUnk_0c;
 
-    data_020942b4.mUnk_0c = a;
+    data_020942b4.mUnk_0c = (void (*)(Unk02064dd8 *, Unk02064dd8 *)) a;
     OS_RestoreInterrupts(b);
     return c;
 }

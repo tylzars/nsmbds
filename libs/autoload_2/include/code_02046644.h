@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02046080.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -9,10 +10,6 @@ extern "C" {
 typedef struct Unk0208ba40 {
     /* 00 */ u8 mUnk_00[0x3e];
 } Unk0208ba40;
-
-typedef struct Unk0208c0c0 {
-    /* 00 */ u8 mUnk_00[0xc0];
-} Unk0208c0c0;
 
 u32 func_02046644(void *a);
 u32 func_020467e8(void);

@@ -19,7 +19,8 @@ s32 func_02011d60(u16 a);
 s32 func_020202a0(void);
 void func_ov000_0209b764(void);
 BOOL func_ov000_020ace0c(s32 a);
-void func_ov000_020a163c(s32 a, s32 b, s32 c);
+struct Unk02015258;
+Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c);
 
 extern "C" {
 void func_020131fc(u32 a, u32 b);
@@ -27,7 +28,7 @@ void func_02007168(void);
 }
 
 extern u16 data_02087664[];
-extern u32 data_02088bd8;
+extern s32 data_02088bd8;
 extern UnkStruct_020076ac data_02088f48;
 extern u32 data_ov000_020ca8c0;
 extern s32 data_ov000_020ca8b4;
@@ -36,7 +37,7 @@ extern s32 data_02085aa0;
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020ca880;
 extern u16 data_02088b4c;
-extern u32 data_ov000_020ca8cc;
+extern void *data_ov000_020ca8cc;
 extern u8 data_ov000_020ca88c;
 extern u32 data_ov000_020ca8d0;
 extern u32 data_ov000_020ca2c4[];

@@ -6,6 +6,11 @@
 #include "code_02063894.h"
 #include "code_020643d4.h"
 #include "code_01ff8548.h"
+#include "code_0206f3bc.h"
+#include "code_0204d23c.h"
+#include "code_02064dd8.h"
+#include "code_02063b4c.h"
+#include "code_02043fe0.h"
 struct Unk02064dd8;
 
 typedef struct UnkStruct_02005eb0 {
@@ -34,13 +39,16 @@ typedef struct UnkStruct_020942b4_B {
 } UnkStruct_020942b4_B;
 
 typedef struct UnkStruct_02088bdc {
-    /* 0x000 */ u8 pad_000[0x20];
+    /* 0x000 */ u8 pad_000[8];
+    /* 0x008 */ u32 mUnk_08;
+    /* 0x00c */ u8 pad_00c[0x14];
     /* 0x020 */ s32 mUnk_20;
     /* 0x024 */ u8 pad_024[4];
     /* 0x028 */ s32 mUnk_28;
     /* 0x02c */ u8 pad_02c[8];
     /* 0x034 */ u32 mUnk_34;
-    /* 0x038 */ u8 pad_038[0x6e - 0x38];
+    /* 0x038 */ s32 mUnk_38;
+    /* 0x03c */ u8 pad_03c[0x6e - 0x3c];
     /* 0x06e */ u16 mUnk_6e;
     /* 0x070 */ u8 pad_070[0x228 - 0x70];
     /* 0x228 */ u8 mUnk_228[8][2][2];
@@ -143,13 +151,7 @@ extern char data_02039960[];
 extern "C" {
 #endif
 u32 func_01ffa6a0(void);
-s32 func_0206f3bc(void);
-s32 func_0204d6ec(s32 a);
-s32 func_02064f6c(Unk02064dd8 *a);
-s32 func_02063ed8(void);
-void func_0204dc98(u32 a);
 u32 func_0206621c(void);
-u32 func_020442b0(u32 *a);
 #ifdef __cplusplus
 }
 #endif

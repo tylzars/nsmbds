@@ -119,7 +119,7 @@ void UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
     }
     if (r < t) {
         do {
-            c = func_01ffe0e4(this, n, s, q, g, u);
+            c = func_01ffe0e4((Unk01ffe0e4 *) this, n, s, q, g, u);
             e |= c;
             s += 0x10000;
             k++;
@@ -128,7 +128,7 @@ void UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
             }
         } while (s < t);
     }
-    c = func_01ffe0e4(this, n, t, q, g, u);
+    c = func_01ffe0e4((Unk01ffe0e4 *) this, n, t, q, g, u);
     if (c & 12) {
         w++;
     }
@@ -157,14 +157,14 @@ void UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
     }
     p = u ^ 1;
     for (; r < t; r += 0x10000) {
-        c = func_01ffe0e4(this, m, r, q, p, u);
+        c = func_01ffe0e4((Unk01ffe0e4 *) this, m, r, q, p, u);
         f |= c;
         if (c & 12) {
             s++;
         }
         w++;
     }
-    c = func_01ffe0e4(this, m, t, q, p, u);
+    c = func_01ffe0e4((Unk01ffe0e4 *) this, m, t, q, p, u);
     f |= c;
     if (c & 12) {
         s++;

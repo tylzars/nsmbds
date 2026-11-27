@@ -33,7 +33,7 @@ u32 func_01ffe0e4(Unk01ffe0e4 *a, s32 b, s32 c, u32 d, u32 e, u32 f) {
     m = ((x >> 16) & 0xfff0) << 12;
     n = -(((y >> 16) & 0xfff0) << 12);
     p = 0;
-    j = func_020a9cf4(k, l);
+    j = ((u32 (*)(s32, s32)) func_020a9cf4)(k, l);
     o = 0x08990000;
     if (a->mUnk_7c & 0x200) {
         o &= ~0x800000;
@@ -170,7 +170,7 @@ u32 func_01ffe0e4(Unk01ffe0e4 *a, s32 b, s32 c, u32 d, u32 e, u32 f) {
             } else {
                 q |= 4;
             }
-            func_01ffe0a8(a, j, e);
+            func_01ffe0a8((Unk01ffdbb8 *) a, j, e);
         }
     }
     s = 0;

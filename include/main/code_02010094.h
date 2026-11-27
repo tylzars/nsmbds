@@ -5,14 +5,14 @@
 #include "main/code_0200e73c.h"
 #include "main/code_0200f3d8.h"
 #include "types.h"
+#include "code_0204baf0.h"
+#include "code_0204430c.h"
+#include "code_020472a8.h"
+#include "code_02046644.h"
+#include "code_02066e98.h"
+#include "code_02046080.h"
+#include "code_01ffa9a0.h"
 
-
-struct Unk02044444 {
-    u16 mUnk_00;
-    u16 mUnk_02;
-    u16 mUnk_04;
-    u16 mUnk_06;
-};
 
 struct Unk020106d4 {
     /* 00 */ u64 mUnk_00;
@@ -86,24 +86,8 @@ extern u8 data_0203ae88[];
 extern u8 data_0203ae98[];
 
 extern "C" {
-u64 func_01ffa9a0(void);
 u16 func_02044644(void);
 void func_0200f474(Unk02088850 *a);
-void func_02044444(Unk02044444 *a);
-u32 func_02046bb4(void);
-u32 func_020468c4(u32 a);
-s32 func_02046210(void);
-BOOL func_020462e8(void);
-u32 func_02046ca4(void);
-u32 func_02046c88(void);
-void func_0204776c(u32 a, u32 b);
-void *func_02046860(void);
-void * func_02044a8c(s32 a, u32 b);
-u32 *func_0204c0c4(u32 a);
-void func_0204c0ac(void *a);
-void func_0204c0b8(void *a);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
-void MI_CpuFill8(void *dst, u8 data, u32 size);
 }
 
 void func_02001698(void);

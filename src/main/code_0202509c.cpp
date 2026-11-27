@@ -29,7 +29,7 @@ BOOL UnkStruct_0202509c::func_v0() {
     void *p;
     u32 q;
 
-    func_02024ee0(this);
+    ((void (*)(void *)) func_02024ee0)(this);
     func_02061ac4(1);
     func_02061958(2);
     func_020613c8(4);

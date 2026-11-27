@@ -25,7 +25,7 @@ BOOL UnkStruct_02018c3c::func_02018e74(Unk02018e74B *a, void *b, s32 c, u32 d) {
     mUnk_04 = a;
     mUnk_08 = a->mUnk_04;
     mUnk_0c = d;
-    mUnk_14 = func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(p, mUnk_08));
+    mUnk_14 = (u32 *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(p, mUnk_08));
     if (mUnk_14 == 0) {
         return 0;
     }

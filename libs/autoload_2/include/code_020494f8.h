@@ -30,24 +30,6 @@ typedef struct Unk020495e0 {
     /* 04 */ u32 mUnk_04;
 } Unk020495e0;
 
-typedef struct Unk0208b7c4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)(s32 a);
-    /* 14 */ void *(*mUnk_14)(void *a, s32 b, void *c);
-    /* 18 */ void *mUnk_18;
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 mUnk_30[0x410];
-    /* 440 */ u8 mUnk_0440[0x3554];
-    /* 3994 */ s32 mUnk_3994;
-} Unk0208b7c4;
-
 typedef struct Unk020496c0 {
     /* 00 */ u8 mUnk_00[0x40];
     /* 40 */ u32 mUnk_40;

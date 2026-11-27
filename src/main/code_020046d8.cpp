@@ -93,7 +93,7 @@ void func_02004f3c(void) {
     OS_EnableIrqMask(1);
     b = reg_OS_IME;
     reg_OS_IME = 1;
-    func_01ffa5ec(1);
+    ((void (*)(u32)) func_01ffa5ec)(1);
     GX_VBlankIntr(1);
     a = func_02046c88();
     func_01ffd0b0();
@@ -112,7 +112,7 @@ void func_02004f3c(void) {
     func_0202176c();
     func_02010444(2);
     func_0204c8fc();
-    func_02044ad8(0x38000, 0);
+    ((void (*)(u32, u32)) func_02044ad8)(0x38000, 0);
     func_0200a9d0();
     func_02006cf4();
     func_0200e508();
@@ -168,7 +168,7 @@ void func_02004e78(void) {
     func_02066544();
     func_020665e0();
     func_020652ec();
-    func_020663e4(func_020046c0, data_02094384);
+    func_020663e4((u32) func_020046c0, (u32) data_02094384);
 }
 
 void func_02004e5c(void) {
@@ -180,7 +180,7 @@ void func_02004e5c(void) {
 void func_02004e20(void) {
     func_02065d40();
     func_020050bc();
-    func_0206f3cc(func_02005098);
+    func_0206f3cc((s32 (*)(s32)) func_02005098);
     data_020850e8 = 1;
     func_020455d8();
     func_02012764();
@@ -223,7 +223,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         d = func_02044b3c(data_0208b720, e, -4);
         data_020858a8 = d;
     }
-    func_020651e4(data_020858ac, a, b, (u8 *) d + e, e, c);
+    func_020651e4((Unk02064dd8 *) data_020858ac, a, b, (u8 *) d + e, e, c);
     func_02064f50((struct Unk02064dd8 *) data_020858ac, 0x400);
     func_020456c0(data_020858ac, (void *) data_0208b72c);
     func_02064fcc((struct Unk02064dd8 *) data_020858ac);

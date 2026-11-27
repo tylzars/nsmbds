@@ -70,7 +70,7 @@ u32 func_01ffe730(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
     if (c == 1) {
         f = -0x1000 - f;
     }
-    e = func_01ffe0e4(a, f, b->mUnk_8, d, c, c);
+    e = func_01ffe0e4((Unk01ffe0e4 *) a, f, b->mUnk_8, d, c, c);
     if (e & 0xc) {
         e |= 0x10 << c;
     }
@@ -103,7 +103,7 @@ u32 func_01ffe660(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
     i = j = h;
     if (g < f) {
         do {
-            k = func_01ffe0e4(a, e, g, d, c, c);
+            k = func_01ffe0e4((Unk01ffe0e4 *) a, e, g, d, c, c);
             h |= k;
             if (k & 0xc) {
                 i++;
@@ -112,7 +112,7 @@ u32 func_01ffe660(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
             j++;
         } while (g < f);
     }
-    k = func_01ffe0e4(a, e, f, d, c, c);
+    k = func_01ffe0e4((Unk01ffe0e4 *) a, e, f, d, c, c);
     h |= k;
     if (k & 0xc) {
         i++;

@@ -1,7 +1,9 @@
 #include "code_02066e98.h"
 
 // non-matching: tests with tst, keeps temporaries in ip and uses lsr, not asr (0x130 vs 0x138 bytes)
-void MI_CpuCopy8(const u8 *a, u8 *b, u32 c) {
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 c) {
+    const u8 *a = srcp;
+    u8 *b = dstp;
     u32 t;
     u32 u;
     u32 e;
@@ -92,7 +94,8 @@ void MI_CpuCopy8(const u8 *a, u8 *b, u32 c) {
 }
 
 // non-matching: tests flags with tst and keeps the temporary in ip, not ands into r3, and returns early with bxeq (0x94 vs 0x90 bytes)
-void MI_CpuFill8(u8 *a, u32 b, u32 c) {
+void MI_CpuFill8(void *dstp, u32 b, u32 c) {
+    u8 *a = dstp;
     u32 t;
     u32 e;
 
@@ -149,8 +152,8 @@ void MI_Copy48B(const Unk02066f98 *a, Unk02066f98 *b) {
 }
 
 // non-matching: hand-written ldm/stm sequence (r2, r3, ip, writeback); a plain struct copy would use r0-r3, a frame and a different split
-void MI_Copy36B(const Unk02066f7c *a, Unk02066f7c *b) {
-    *b = *a;
+void MI_Copy36B(const void *a, void *b) {
+    *(Unk02066f7c *) b = *(const Unk02066f7c *) a;
 }
 
 // non-matching: hand-written ldm/stm sequence (r2, r3, ip, writeback); a plain struct copy would use r0-r3, a frame and a different split

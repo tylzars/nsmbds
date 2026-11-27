@@ -1,21 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02046080.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef struct Unk0208c0c0 {
-    /* 00 */ u8 mUnk_00[4];
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a[0xb6];
-} Unk0208c0c0;
 
 typedef struct Unk0208c3c0 {
     /* 000 */ u8 mUnk_000[0x400];
@@ -47,14 +37,6 @@ typedef struct Unk02047d48q {
     /* 3554 */ u32 mUnk_3554;
     /* 3558 */ u32 mUnk_3558;
 } Unk02047d48q;
-
-typedef struct Unk0208b7c4 {
-    /* 0000 */ u32 mUnk_0000;
-    /* 0004 */ u8 mUnk_0004[8];
-    /* 000c */ u32 mUnk_000c;
-    /* 0010 */ u8 mUnk_0010[0x430];
-    /* 0440 */ Unk02047d48q mUnk_0440;
-} Unk0208b7c4;
 
 void func_020472a8(Unk0208c0c0 *a);
 u32 func_020473bc(u32 a, u8 b, u32 c, u32 d);

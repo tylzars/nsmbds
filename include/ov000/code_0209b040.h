@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/code_02099b6c.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020076ac.h"
+#include "code_02066e98.h"
 
 struct Unk0209b040A {
     /* 00 */ u16 mUnk_00;
@@ -87,13 +89,7 @@ struct Unk0209c350A {
     /* 04 */ u8 pad_04[12];
 };
 
-class UnkStruct_0209a0f4 {
-public:
-    void func_ov000_0209aff8(s32 a);
-};
-
 extern "C" {
-void func_02066edc(u32 a, u32 *b, u32 c);
 }
 
 void func_ov000_0209c350(void);
@@ -108,7 +104,9 @@ void func_ov000_0209b764(void);
 void func_ov000_0209b688(s32 a);
 void func_ov000_0209b320(s32 a);
 void func_ov000_0209b040(s32 a);
-Unk0209bf10B *func_ov000_020a0b64(u32 a, void *b, UnkStruct_02039208 *c, s32 d, s32 e, s32 f);
+class UnkStruct_020391f8;
+struct Unk0204ccec;
+Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 s32 func_020202a0(void);
 
 extern s32 data_ov000_020cad8c[2];

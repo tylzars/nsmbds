@@ -1,7 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffef50.h"
 #include "main/code_0200a234.h"
+#include "code_0204e924.h"
+#include "code_0204de10.h"
+#include "code_0204d23c.h"
+#include "code_0204430c.h"
 
 extern s32 data_02085a90;
 extern s32 data_02085a84;
@@ -34,29 +39,6 @@ extern u32 data_0203aeb4[][2];
 extern u8 data_02037450[];
 
 extern "C" {
-void func_0204ef04(void);
-s32 func_0204eda8(s32 a);
-s32 func_0204f194(s32 a);
-void func_0204ee84(void);
-void func_0204ee14(void);
-void func_0204dae8(s32 a);
-void func_0204dd00(s32 a);
-s32 func_0204da18(void);
-s32 func_0204e52c(s32 a);
-s32 func_0204e5ac(s32 a);
-BOOL func_0204e3f8(void);
-void func_0204e420(s32 a);
-s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c);
-void func_0204e924(void);
-void func_0204db48(s32 *a);
-void func_0204da6c(s32 a);
-void func_0204f20c(s32 a);
-void *func_02044a6c(u32 a);
-void * func_02044a8c(s32 a, u32 b);
-void func_0204f2e0(s32 a, s32 b);
-void func_0204f1dc(s32 a, s32 b);
-void func_0204f2d4(void);
-void func_0204dd74(s32 a, s32 b);
 }
 
 s32 func_ov000_020ad01c(s32 a, s32 b);
@@ -93,7 +75,6 @@ void func_02012290(u32 a, UnkStruct_02039208 *b);
 void func_020122d0(u32 a, UnkStruct_02039208 *b, s32 c);
 void func_02012314(u32 a, UnkStruct_02039208 *b);
 void func_02012354(u32 a, UnkStruct_02039208 *b, s32 c);
-void func_02012398(u32 a, UnkStruct_02039208 *b);
 void func_020123d8(void);
 void func_020125c4(void);
 void func_020125d4(void);

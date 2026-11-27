@@ -220,21 +220,21 @@ void func_0200b358(u32 a, u32 b, u32 *c, u32 d) {
     }
 }
 
-void func_0200b2ac(Unk0200b2ac *a, s32 b, s32 c, s32 d) {
+void func_0200b2ac(Unk01ffe8e0L *a, s32 b, s32 c, s16 d) {
     s32 i;
     s32 s;
     s32 t;
 
     i = (u16) d >> 4;
-    a->mUnk_00 = data_020391e8;
+    a->mUnk_0 = data_020391e8;
     s = data_02080304[i * 2];
     t = data_02080304[i * 2 + 1];
-    a->mUnk_04 = (s32) (((s64) b * t + 0x800) >> 12) - (s32) (((s64) c * s + 0x800) >> 12);
-    a->mUnk_08 = (s32) (((s64) b * s + 0x800) >> 12) + (s32) (((s64) c * t + 0x800) >> 12);
+    a->mUnk_4 = (s32) (((s64) b * t + 0x800) >> 12) - (s32) (((s64) c * s + 0x800) >> 12);
+    a->mUnk_8 = (s32) (((s64) b * s + 0x800) >> 12) + (s32) (((s64) c * t + 0x800) >> 12);
 }
 
 void func_0200b288(Unk0200b2ac *a, Unk0200ace4 *b, s32 c) {
-    func_0200b2ac(a, b->mUnk_04, b->mUnk_08, c);
+    ((void (*)(Unk01ffe8e0L *, s32, s32, s32)) func_0200b2ac)((Unk01ffe8e0L *) a, b->mUnk_04, b->mUnk_08, c);
 }
 
 void func_0200b26c(s32 *a, s32 *b) {

@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "code_01ffe660.h"
+#include "code_01ffe8e0.h"
+#include "code_01ffef50.h"
 #include "code_01ff83fc.h"
 #include "code_01ff8378.h"
 
@@ -91,11 +93,8 @@ extern u16 *data_020cb1e0[];
 extern u16 data_020c8884[];
 extern u16 data_020c77f8[];
 
-u32 func_01ffe8e0(Unk01fff93c *a, u32 b);
 u32 func_020b30e8(Unk01fffe10 *a, u32 b, u32 c);
 
-u32 func_01fff86c(Unk01fff93c *a, Unk01fff93cB *b, u32 c);
-u32 func_01fff700(Unk01fff93c *a, Unk01fff93cB *b, u32 c);
 
 u32 func_01fff93c(Unk01fff93c *a, u32 b);
 void func_01fffc20(void);

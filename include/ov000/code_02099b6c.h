@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffef50.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201da28.h"
 #include "main/code_0200aed8.h"
@@ -9,6 +10,7 @@
 
 class UnkStruct_0209a0f4;
 class UnkStruct_02039208;
+class UnkStruct_02098c78;
 
 class UnkStruct_0209ae88 {
 public:
@@ -43,6 +45,7 @@ struct Unk02099b6c {
     /* a4 */ u8 pad_a4;
     /* a5 */ u8 mUnk_a5;
     /* a6 */ u8 mUnk_a6;
+    /* a7 */ s8 mUnk_a7;
 };
 
 struct Unk0209a23c {
@@ -255,22 +258,24 @@ extern u32 data_ov000_020ca8d0;
 
 void func_02020300(u32 a, s32 b);
 void func_02020544(u32 a);
-void func_02012398(u32 a, UnkStruct_02039208 *b);
 
 extern "C" {
 }
-void func_02022b64(u32 a, UnkStruct_02039208 *b);
-void func_ov010_020e653c(u32 a, u32 b, u32 c, u32 d, s8 e, u32 f);
+struct Unk02021bf0;
+Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
+void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, u32 d, s8 e, u32 f);
 void func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 void func_ov011_0212bd68(UnkStruct_0209a0f4 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_0209a0f4 *a, s32 b);
 BOOL func_ov011_0212bb90(UnkStruct_0209a0f4 *a);
 UnkStruct_02039208 func_ov011_0212bbdc(UnkStruct_0209a0f4 *a);
 BOOL func_ov000_020a6c9c(void *a);
-BOOL func_ov000_020a0b64(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e, s32 f);
+class UnkStruct_020391f8;
+struct Unk0204ccec;
+Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 UnkStruct_0209a0f4 *func_ov000_020a3d68(Unk02099b6c *a);
 u8 func_ov000_020a047c(UnkStruct_0209a0f4 *a, UnkStruct_0209a0f4 *b);
-BOOL func_ov000_02098dd8(s32 a, Unk02099b6c *b, s32 c);
+BOOL func_ov000_02098dd8(s32 a, UnkStruct_02098c78 *b, s32 c);
 
 void func_ov000_02099b6c(Unk02099b6c *a, Unk02099b6c *b);
 void func_ov000_02099fb4(Unk02099b6c *a, Unk02099b6c *b);

@@ -69,7 +69,7 @@ void func_0201f624(s32 a, s32 b) {
         c = 0;
         x = data_020ca4cc;
         for (u = 0; u < n; u++, p++, q++) {
-            d = func_ov000_02098788(p->mUnk_00);
+            d = (Unk0201f518 *) func_ov000_02098788(p->mUnk_00);
             if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) data_0208b168[13])[d->mUnk_00]) {
                 *q = 0xff;
                 p->mUnk_00 = 0xffff;

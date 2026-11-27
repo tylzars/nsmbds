@@ -1,9 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffa438.h"
 #include "code_01ff80e0.h"
 #include "code_01ffbcac.h"
 #include "main/code_02018fb8.h"
+#include "code_02060e68.h"
+#include "code_01ffc968.h"
 
 extern vu8 data_02085c38[];
 extern u8 data_027e0000[];
@@ -14,9 +17,6 @@ extern u32 data_02085a88;
 extern u8 data_02085a28;
 
 extern "C" {
-s32 func_01ffc9c0(s32 a, s32 b);
-void func_01ffa6f0(s32 a, void (*b)(void));
-u32 func_02060e68(s32 a);
 }
 
 void func_02007af8(void);

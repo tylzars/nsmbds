@@ -1,12 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffef50.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_0202509c.h"
 #include "code_01ffc9dc.h"
 #include "code_02044cc8.h"
 #include "main/code_0201cd7c.h"
+#include "code_0204c568.h"
 struct Unk0204ccec;
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
@@ -380,6 +382,7 @@ class UnkStruct_02098c78 {
 public:
     void func_ov000_02098c78(UnkStruct_02098c78 *a);
     void func_ov000_0209997c(UnkStruct_02098c78 *a);
+    BOOL func_ov000_020a3cc0(UnkStruct_02098c78 *a);
 
     /* 00 */ u8 pad_00[4];
     /* 04 */ UnkStruct_020986e0 *mUnk_04;
@@ -404,7 +407,6 @@ public:
 struct Unk02020608;
 
 extern "C" {
-void func_0204d08c(Unk0204ccec *self);
 }
 
 
@@ -415,10 +417,9 @@ void func_ov000_020a4658(u8 *a);
 s32 func_ov000_020a6d18(s32 a, s32 b);
 s32 func_ov011_0212bba4(UnkStruct_020986e0 *a);
 void func_ov011_0212bde0(Unk02020608 *a, UnkStruct_020986e0 *b);
+s32 func_020205ec(void);
 Unk02020608 *func_02020608(u32 a);
-Unk02020608 *func_020205ec(void);
 s32 func_020202a0(void);
-void func_02012398(u32 a, UnkStruct_02039208 *b);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
 u8 func_0201f000(UnkStruct_02039208 *a);

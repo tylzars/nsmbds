@@ -293,9 +293,9 @@ void func_0201dc04(void) {
             } else if (data_0208af44[i] & 2) {
                 s32 v = data_0208af84[i];
                 if (v == 64 || v == 128 || v == 192) {
-                    func_02012398(x, y);
+                    func_02012398(x, (Unk02012038 *) y);
                 } else if ((v & 63) == 0) {
-                    func_02012398(w, z);
+                    func_02012398(w, (Unk02012038 *) z);
                 }
             }
         }

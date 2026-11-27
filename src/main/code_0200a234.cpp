@@ -76,7 +76,7 @@ UnkStruct_02039208::UnkStruct_02039208() {
 }
 
 void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
-    UnkStruct_02039208 t = func_02045b90((UnkStruct_02039208 *) a, (Vec3 *) (b + 4));
+    UnkStruct_02039208 t = ((UnkStruct_02039208 (*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)((UnkStruct_02039208 *) a, (Vec3 *) (b + 4));
     s32 r;
     s32 v;
 

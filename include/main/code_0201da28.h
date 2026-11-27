@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffef50.h"
 #include "main/code_0200a234.h"
+#include "code_02043380.h"
 
 struct Unk0201e1d4A {
     /* 00 */ s16 mUnk_00;
@@ -128,12 +130,10 @@ extern Unk0201e1d4B data_0208b0df[];
 extern Unk0208b130 data_0208b130;
 
 extern "C" {
-s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e);
 s32 func_ov000_020b05ac(s32 a);
 }
 
 void func_02011d94(s32 a);
-void func_02012398(u32 a, UnkStruct_02039208 *b);
 Unk0201f184 *func_0201f184(u32 a, s32 *b);
 u8 func_0201f000(UnkStruct_02039208 *a);
 UnkStruct_02039208 func_0201e64c(u32 a, s32 b);

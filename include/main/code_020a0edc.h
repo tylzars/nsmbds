@@ -22,6 +22,7 @@ public:
     virtual ~UnkStruct_020a0edc();
     BOOL func_020a0cac();
     void func_ov000_020a0b5c(s32 a);
+    BOOL func_ov000_020a3abc();
 
     /* 5c */ UnkStruct_02039208 mUnk_5c;
     /* 6c */ UnkStruct_02039208 mUnk_6c;

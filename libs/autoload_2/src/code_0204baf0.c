@@ -135,20 +135,20 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     return 0;
 }
 
-void func_0204c0f8(void *a) {
-    func_02044b2c((s32)data_0208b72c, (u32)a);
+void *func_0204c0f8(u32 a) {
+    return func_02044b2c((s32)data_0208b72c, a);
 }
 
 void func_0204c0dc(void *a) {
     func_02044b20((s32)data_0208b72c, a);
 }
 
-void func_0204c0d0(void *a) {
-    func_0204c0f8(a);
+void *func_0204c0d0(u32 a) {
+    return func_0204c0f8(a);
 }
 
-void func_0204c0c4(void *a) {
-    func_0204c0f8(a);
+void *func_0204c0c4(u32 a) {
+    return func_0204c0f8(a);
 }
 
 void func_0204c0b8(void *a) {

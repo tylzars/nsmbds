@@ -115,7 +115,7 @@ void UnkStruct_020a6568::func_ov000_020a6568() {
         func_020200d4(mUnk_0d, 100);
     }
     mUnk_00 |= s << 5;
-    if (func_ov000_0209a070(x << 12, -(y << 12), mUnk_00, n, n, mUnk_0c, mUnk_0d) == 0) {
+    if (((BOOL (*)(s32, s32, u16, u8, u8, u8, s8)) func_ov000_0209a070)(x << 12, -(y << 12), mUnk_00, n, n, mUnk_0c, mUnk_0d) == 0) {
         return;
     }
     if (n == 0) {

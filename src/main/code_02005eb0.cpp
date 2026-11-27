@@ -387,7 +387,7 @@ void func_02005eb0(void) {
         func_020063ac(&a, b + 0x260, data_020859fc);
     }
     g = func_01ffa6a0();
-    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_4;
+    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_04;
     func_02006370(&a, b + 0x40, data_0203991c, f->mUnk_6c, g);
     func_02006370(&a, b + 0x60, data_0203992c, f->mUnk_90, f->mUnk_94);
     g = func_02063ed8();
@@ -395,7 +395,7 @@ void func_02005eb0(void) {
         func_02006370(&a, b + 0x80, data_02039938, g);
         return;
     }
-    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_8;
+    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_08;
     while (f != NULL) {
         g = func_02064f6c((struct Unk02064dd8 *) f);
         if (g != 0) {

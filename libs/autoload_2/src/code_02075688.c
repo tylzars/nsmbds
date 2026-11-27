@@ -88,7 +88,7 @@ void func_020770cc(s32 a) {
             return;
         }
     }
-    if (data_02097ed8->mUnk_04 == 0) {
+    if (data_02097ed8->mUnk_04a == 0) {
         p = (u8 *) e;
     } else {
         p = (u8 *) e + 544;
@@ -98,7 +98,7 @@ void func_020770cc(s32 a) {
         return;
     }
     MIi_CpuCopy16(&data_02097ed8->mUnk_0e, p, *(u8 *) &data_02097ed8->mUnk_0c);
-    e->mUnk_4b2 = data_02097ed8->mUnk_04;
+    e->mUnk_4b2 = data_02097ed8->mUnk_04a;
     e->mUnk_580 |= 1 << data_02097ed8->mUnk_0a;
     e->mUnk_584 = (1 << data_02097ed8->mUnk_0b) - 1;
 }
@@ -130,11 +130,11 @@ void func_02076ea0(s32 a) {
             data_02097edc->mUnk_04 &= ~(1 << a);
         }
         e->mUnk_4b4 = data_02097ed8->mUnk_06;
-    } else if (e->mUnk_588 == data_02097ed8->mUnk_0c) {
+    } else if (e->mUnk_588 == data_02097ed8->mUnk_0c.mH) {
         return;
     }
     e->mUnk_358 = data_02097ed8->mUnk_0a;
-    e->mUnk_35a = data_02097ed8->mUnk_0c;
+    e->mUnk_35a = data_02097ed8->mUnk_0c.mH;
     e->mUnk_35c = data_02097ed8->mUnk_0e;
     e->mUnk_588 |= 1;
     for (i = 0; i < 8; i++) {

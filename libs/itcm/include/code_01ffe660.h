@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffe0e4.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,7 +44,6 @@ typedef struct Unk020cabfc {
 extern s32 data_020cab18;
 extern Unk020cabfc data_020cabfc;
 
-u32 func_01ffe0e4(void *a, s32 b, s32 c, s32 d, u32 e, u32 f);
 
 void func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c);
 u32 func_01ffe730(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d);

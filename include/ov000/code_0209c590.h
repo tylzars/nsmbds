@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020459ac.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02021d78.h"
 
@@ -23,8 +24,9 @@ void func_ov000_020a10f0(UnkStruct_020986e0 *a, s32 b);
 BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a);
 void func_ov054_021646e0(s32 a, s32 b);
 s32 func_020200d4(s32 a, s32 b);
-UnkStruct_02039208 func_02045bdc(UnkStruct_02039208 *a, Vec3 *b);
-UnkStruct_020986e0 *func_ov000_020a0b64(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e, s32 f);
+class UnkStruct_020391f8;
+struct Unk0204ccec;
+Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);

@@ -3,6 +3,9 @@
 #include "types.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
+#include "code_020459ac.h"
+#include "code_02043380.h"
+#include "code_02044cc8.h"
 struct Unk02039208;
 struct Unk02044cc8;
 
@@ -87,10 +90,8 @@ extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {
 struct Unk02044cc8;
-u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 u32 func_0200e854(u32 a);
-BOOL func_020434d8(s32 *a, s32 b, s32 c);
 void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);
 }
@@ -122,7 +123,6 @@ public:
     /* 0c */ s32 mUnk_0c;
 };
 
-UnkStruct_02039208 func_02045b90(UnkStruct_02039208 *a, Vec3 *b);
 
 class UnkStruct_0200abc4 {
 public:

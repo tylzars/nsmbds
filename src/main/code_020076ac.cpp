@@ -219,7 +219,7 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
     case 2:
       t = *((vu16 *) 0x04000208);
       *((vu16 *) 0x04000208) = 0;
-      func_01ffa6f0(2, func_02007af8);
+      func_01ffa6f0(2, (void (*)(u32)) func_02007af8);
       OS_EnableIrqMask(2);
       func_02060e68(1);
       t = *((vu16 *) 0x04000208);

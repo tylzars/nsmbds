@@ -28,7 +28,7 @@ extern u8 data_0208025c;
 // separate bic/orr/str blocks; size 0x250 vs 0x258
 void func_020492a0(void) {
     Unk0208b7c4 *g = data_0208b7c4;
-    Unk02048890 *h = &g->mUnk_0440;
+    Unk02048890 *h = (Unk02048890 *) g->mUnk_440;
     s32 a;
     s32 b;
     s32 c;
@@ -251,7 +251,7 @@ void func_02048f3c(Unk02048890 *h, Unk02048890N *n) {
 }
 
 void func_02048ed4(Unk02048ed4 *a) {
-    Unk02048890 *h = &data_0208b7c4->mUnk_0440;
+    Unk02048890 *h = (Unk02048890 *) data_0208b7c4->mUnk_440;
 
     func_020487c0(h, a->mUnk_38);
     data_0208b7c4->mUnk_1c = a;
@@ -303,7 +303,7 @@ void func_02048db4(void) {
 // not add r3, r3, #12288 with a->mUnk_12 in r2 and constant 1 in r0 (orr ip, ip, r0, lsl r2); 6 words differ
 void func_02048c50(Unk02048c50 *a) {
     Unk0208b7c4 *g = data_0208b7c4;
-    Unk02048890 *h = &g->mUnk_0440;
+    Unk02048890 *h = (Unk02048890 *) g->mUnk_440;
     s32 bit;
     u32 x;
     u16 y;
@@ -375,7 +375,7 @@ void func_02048890(Unk02048890M *p) {
         break;
     case 10:
         d = &p->mUnk_14;
-        h = &data_0208b7c4->mUnk_0440;
+        h = (Unk02048890 *) data_0208b7c4->mUnk_440;
         e = &h->mUnk_0000[i];
         e->mUnk_00 = d->mUnk_00;
         e->mUnk_04 = d->mUnk_04;
@@ -384,7 +384,7 @@ void func_02048890(Unk02048890M *p) {
         e->mUnk_0a = d->mUnk_08.b[2];
         e->mUnk_0b = d->mUnk_08.b[3];
         if (d->mUnk_00.f.mUnk_a == 0) {
-            h = &data_0208b7c4->mUnk_0440;
+            h = (Unk02048890 *) data_0208b7c4->mUnk_440;
             x = d->mUnk_08.b[0] | (d->mUnk_00.f.mUnk_b << 8);
             if (h->mUnk_3560 != 0 || x != data_0208b7c4->mUnk_28) {
                 h->mUnk_3560 = 1;
@@ -405,7 +405,7 @@ void func_02048890(Unk02048890M *p) {
             }
             h->mUnk_355c = h->mUnk_355c | y;
         } else if (d->mUnk_00.f.mUnk_a == 2) {
-            h = &data_0208b7c4->mUnk_0440;
+            h = (Unk02048890 *) data_0208b7c4->mUnk_440;
             s = OS_DisableInterrupts();
             h->mUnk_354c = h->mUnk_354c | (1 << i);
             n = func_020490bc(h, d->mUnk_04);
@@ -424,7 +424,7 @@ void func_02048890(Unk02048890M *p) {
     case 13:
         d = &p->mUnk_14;
         d->mUnk_08.w = 0;
-        n = func_020490bc(&data_0208b7c4->mUnk_0440, d->mUnk_00.w);
+        n = func_020490bc((Unk02048890 *) data_0208b7c4->mUnk_440, d->mUnk_00.w);
         if (n == 0) {
             return;
         }

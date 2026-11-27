@@ -55,7 +55,7 @@ public:
     /* b7 */ u8 mUnk_b7;
 };
 
-void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
+void func_ov000_0209eefc(s32 a, s32 b, u32 c, u32 d, u8 e, s8 f, u16 g);
 
 extern s32 data_ov000_020cab18;
 extern Unk020abcfc *data_ov000_020cabe8;

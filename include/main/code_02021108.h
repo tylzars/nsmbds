@@ -1,12 +1,15 @@
 #pragma once
 
 #include "types.h"
+#include "code_0204e924.h"
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "main/code_0200aed8.h"
 #include "main/code_02006b64.h"
 #include "main/code_0200a234.h"
 #include "main/code_02013c00.h"
+#include "code_01ffb720.h"
+#include "code_0204430c.h"
 struct Unk0204f334;
 struct Unk0204f334N;
 
@@ -214,12 +217,6 @@ extern Unk02021c10B *data_0208b51c;
 extern Unk02021d78C *data_0208b520;
 
 extern "C" {
-void func_01ffb720(const MtxFx33 *a, MtxFx43 *b);
-void func_020445e0(void);
-void func_020446b4(MtxFx43 *a, s32 b);
-Unk0204f334N * func_0204f3b8(Unk0204f334 *a, s32 b, s32 c);
-void func_0204f324(Unk02021c10B *a);
-Unk02021bf0 *func_0204f334(Unk02021c10B *a, u32 b, s32 *c, void *d, void (*e)(Unk02021bf0 *, void *));
 }
 
 void func_02021108(Unk02021108A *a);

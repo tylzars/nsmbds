@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02066804.h"
+#include "code_02066e98.h"
 
 struct Unk020171a0 {
     /* 00 */ u8 *mUnk_00[3];
@@ -141,8 +142,6 @@ public:
 extern u16 data_02026670[];
 
 extern "C" {
-void MI_CpuFill8(void *dst, u8 data, u32 size);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
 }
 
 void func_020171a0(Unk020171a0 *a);

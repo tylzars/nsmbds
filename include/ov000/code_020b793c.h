@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02061d7c.h"
+#include "code_02066e64.h"
 
 class UnkStruct_020b793c {
 public:
@@ -16,11 +18,6 @@ public:
     /* 524 */ s32 mUnk_524;
     /* 528 */ u16 mUnk_528;
 };
-
-extern "C" {
-void *G2_GetBG2CharPtr(void);
-void MIi_CpuCopy16(const void *a, void *b, u32 c);
-}
 
 extern u8 *data_ov000_020cad38;
 extern u8 data_ov000_020cac88;

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_01ff8548.h"
+#include "code_01fff93c.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -49,7 +50,6 @@ extern u8 *data_020dbbac;
 extern s32 data_020cad40;
 
 void func_020ce048(void *a);
-void func_01fffc20(s32 a);
 
 s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d);
 s32 func_01ffd51c(void);

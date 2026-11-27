@@ -1,9 +1,14 @@
 #pragma once
 
 #include "types.h"
+#include "code_0204c568.h"
 #include "main/code_020119e8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020076ac.h"
+#include "code_02060f04.h"
+#include "code_0204d23c.h"
+#include "code_02066e98.h"
+#include "code_0204baf0.h"
 struct Unk0204ccec;
 struct Unk0204d2ac;
 
@@ -90,11 +95,6 @@ struct Unk02012abc {
     /* 14 */ u32 mUnk_14;
 };
 
-struct Unk02013168 {
-    /* 00 */ u8 pad_00[15];
-    /* 0f */ u8 mUnk_0f;
-};
-
 extern Unk02088bdcA data_02088bdc;
 extern Unk02088e24 data_02088e24;
 extern Unk02088f18 data_02088f18;
@@ -111,7 +111,7 @@ extern s32 data_02088b7c;
 extern u16 data_02088b50;
 extern s32 data_02088b78;
 extern s32 data_02088b60;
-extern u8 data_02088bb4;
+extern u8 data_02088bb4[];
 extern s32 data_02088bd4;
 extern s32 data_02088bd8;
 extern u8 data_0203bcc8;
@@ -133,28 +133,6 @@ extern u32 data_02088f38;
 extern UnkStruct_020076ac data_02088f48;
 
 extern "C" {
-void MI_CpuFill8(void *dst, u8 data, u32 size);
-s32 func_0204c568(u8 *a, u32 b, u32 c);
-u32 func_0204c114(u8 *a, u32 b, u32 c);
-void func_0204dae8(s32 a);
-Unk02013168 *func_0204c908(u32 a, u32 b, u32 c);
-Unk02013168 *func_0204c920(u16 a, Unk0204d2ac *b, u32 c, u32 d);
-Unk0204d2ac * func_0204d23c(Unk0204d2ac *a);
-void func_0204d08c(Unk0204ccec *self);
-void func_0204d1b8(Unk0204ccec *self, s32 a);
-u32 func_02060fac(void);
-u32 func_0206106c(void);
-u32 func_02061058(void);
-u32 func_02060fc0(void);
-u32 func_02060ffc(void);
-u32 func_02060fe8(void);
-u32 func_02060fd4(void);
-u32 func_02061034(void);
-u32 func_02061010(void);
-u32 func_02060f98(void);
-u32 func_02060f84(void);
-u32 func_02060f5c(void);
-u32 func_02060f34(void);
 s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
@@ -208,8 +186,8 @@ void func_02013090(void);
 u32 func_020130b4(void);
 void func_02013100(void);
 void func_02013164(void);
-Unk02013168 *func_02013168(u32 a, u32 b, u32 c);
-Unk02013168 *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d);
+Unk0204ccec *func_02013168(u32 a, u32 b, u32 c);
+Unk0204ccec *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d);
 void func_020131a8(void *a, s32 b);
 void func_020131d8(u32 a);
 void func_020131fc(u32 a, u32 b);

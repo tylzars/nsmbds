@@ -422,7 +422,7 @@ UnkStruct_02021eb8::UnkStruct_02021eb8() {
 void func_02021e8c(Unk02021d78F *a, Unk02021bf0 *b) {
     b->mUnk_24 |= 2;
     b->mUnk_4e = a->mUnk_04;
-    func_0204f324(data_0208b51c);
+    ((void (*)(Unk02021c10B *)) func_0204f324)(data_0208b51c);
 }
 
 BOOL func_02021e7c(Unk02021d78F *a, Unk02021bf0 *b, s32 c) {

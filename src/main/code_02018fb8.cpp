@@ -78,7 +78,7 @@ BOOL UnkStruct_02019948::func_02019948(NNSG3dResFileHeader *a, u32 b, s32 c) {
     if (mUnk_58 == 0) {
         return 0;
     }
-    func_02057dc4(&mUnk_04);
+    ((void (*)(NNSG3dRenderObj *)) func_02057dc4)(&mUnk_04);
     mUnk_04.mPtrUser = 0;
     func_02059f10((struct Unk0205a094 *) mUnk_58, c);
     func_0205a2d8((struct Unk0205a094 *) mUnk_58, 0, 0x80);
@@ -94,7 +94,7 @@ void UnkStruct_02019948::func_02019934() {
 }
 
 void UnkStruct_02019948::func_02019928() {
-    func_02058148(this);
+    ((void (*)(UnkStruct_02019948 *)) func_02058148)(this);
 }
 
 void UnkStruct_02019948::func_v3(Vec3 *a) {

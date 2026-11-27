@@ -25,9 +25,9 @@ void func_02010094(void) {
 
     data_020888e0.mUnk_02 = func_02044644();
     u = func_02010094_inline();
-    data_020888e0.mUnk_05 = u.mUnk_04;
-    data_020888e0.mUnk_06 = u.mUnk_00;
-    data_020888e0.mUnk_07 = u.mUnk_02;
+    data_020888e0.mUnk_05 = u.mUnk_4;
+    data_020888e0.mUnk_06 = u.mUnk_0;
+    data_020888e0.mUnk_07 = u.mUnk_2;
     switch (data_020887fc) {
     case 0:
         break;
@@ -131,7 +131,7 @@ void func_0201031c(void) {
 void func_02010444(u32 a) {
   Unk02044444 u;
   OwnerInfo o;
-  func_0204776c(0x1ff621, 0);
+  func_0204776c(0x1ff621);
   func_020116fc();
   data_0208883c = 0;
   data_02088840 = 0;
@@ -174,10 +174,10 @@ void func_02010444(u32 a) {
   data_020888e0.mUnk_04 = 0;
   data_020888e0.mUnk_02 = func_02044644();
   u = func_02010094_inline();
-  data_020888e0.mUnk_05 = u.mUnk_04;
+  data_020888e0.mUnk_05 = u.mUnk_4;
   data_02088818 |= 2;
-  data_020888e0.mUnk_06 = u.mUnk_00;
-  data_020888e0.mUnk_07 = u.mUnk_02;
+  data_020888e0.mUnk_06 = u.mUnk_0;
+  data_020888e0.mUnk_07 = u.mUnk_2;
 }
 
 

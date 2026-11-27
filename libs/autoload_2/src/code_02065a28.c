@@ -4,7 +4,6 @@ extern Unk020942b4 data_020942b4;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
-extern void OS_SleepThread(void *a);
 extern void OS_WakeupThread(void *a);
 extern Unk02065a28 *OSi_RemoveMutexLinkFromQueue(Unk02065a28 **a);
 
@@ -24,7 +23,7 @@ void func_02065b9c(Unk02065a28 *a) {
             break;
         }
         c->mUnk_84 = a;
-        OS_SleepThread(a);
+        OS_SleepThread((Unk02065528 *) a);
         c->mUnk_84 = 0;
     }
     OS_RestoreInterrupts(b);

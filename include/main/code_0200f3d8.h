@@ -4,6 +4,10 @@
 #include "main/code_0200e73c.h"
 #include "code_02066804.h"
 #include "code_0206f53c.h"
+#include "code_02046080.h"
+#include "code_02065a28.h"
+#include "code_02046644.h"
+#include "code_02066e98.h"
 struct Unk02065a28;
 struct Unk0208ba40;
 
@@ -39,24 +43,6 @@ extern s32 data_02088874;
 extern u8 data_0203ab88[];
 
 extern "C" {
-BOOL func_020462e8(void);
-s32 func_02046080(void);
-BOOL func_02046090(void);
-BOOL func_02046160(void);
-u32 func_02046ca4(void);
-u32 func_02046c88(void);
-u32 func_02046c44(u32 a);
-u16 func_02046c28(void);
-u32 func_02046bb4(void);
-u32 func_02046ba8(void);
-u32 func_02046ecc(void *a);
-Unk0208ba40 * func_02046e98(u32 a);
-u32 func_02046f9c(void);
-u32 func_020471a0(void *a, void *b);
-void func_02065b9c(Unk02065a28 *a);
-void func_02065b2c(Unk02065a28 *a);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
-void MI_CpuFill8(void *dst, u8 data, u32 size);
 }
 
 void func_02005230(void);

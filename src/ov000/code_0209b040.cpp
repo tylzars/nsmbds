@@ -104,7 +104,7 @@ Unk0209bf10B *func_ov000_0209c178(u32 a, u32 b, UnkStruct_02039208 *c) {
         return 0;
     }
     e = &data_ov000_020c529c[a];
-    r = func_ov000_020a0b64(data_ov000_020c22b8[a], (void *) b, c, 0, 0, 0);
+    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a], (u32) b, c, 0, 0, 0);
     if (r == 0) {
         return r;
     }
@@ -155,7 +155,7 @@ Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *
     if (data_ov000_020ca2a4.mUnk_00b[1] != 0) {
         data_ov000_020ca2cc.mUnk_00 |= (u64) 1 << (data_ov000_020ca2a4.mUnk_00b[1] - 1);
     }
-    r = func_ov000_020a0b64(data_ov000_020c22b8[a->mUnk_00], a->mUnk_08, &l, 0, 0, 0);
+    r = (Unk0209bf10B *) func_ov000_020a0b64(data_ov000_020c22b8[a->mUnk_00], (u32) a->mUnk_08, &l, 0, 0, 0);
     if (r != 0) {
         if (a->mUnk_00 >= 10) {
             r->mUnk_2be = e;

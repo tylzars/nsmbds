@@ -6,6 +6,9 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02060d30.h"
+#include "code_02061ac4.h"
+#include "code_02060d78.h"
+#include "code_02060f04.h"
 
 extern u16 data_0208b5cc;
 extern u8 data_02088804;
@@ -40,16 +43,10 @@ public:
 };
 
 extern "C" {
-void func_02061ac4(s32 a);
-void func_02061958(s32 a);
-void func_020613c8(s32 a);
-void func_0206134c(s32 a);
-void func_02060d78(u32 a, u32 b, u32 c);
-void func_02060dec(void);
 void *func_02080104(u32 a, u32 b, u32 c, void *d, void *e);
 }
 
-void func_02024ee0(void *a);
+void func_02024ee0(void);
 void func_02023bbc(u32 a, u32 b);
 void func_02023ba8(u32 a, u32 b);
 void func_02023b94(u32 a, u32 b);

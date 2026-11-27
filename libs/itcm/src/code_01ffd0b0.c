@@ -204,7 +204,7 @@ void func_01ffd108(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    func_01fffc20(data_020cad40);
+    ((void (*)(s32)) func_01fffc20)(data_020cad40);
 }
 
 void func_01ffd0b4(void) {

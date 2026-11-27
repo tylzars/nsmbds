@@ -1,4 +1,5 @@
 #include "code_020472a8.h"
+#include "code_0208b7c4.h"
 
 extern u32 func_0207ce20(void);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
@@ -92,7 +93,7 @@ static inline BOOL func_0204785c_inline(u64 t) {
 static inline BOOL func_020472a8_inline(Unk0208c0c0 *a, Unk0208c0c0 *b) {
     BOOL r;
 
-    if (a->mUnk_04 == b->mUnk_04 && a->mUnk_05 == b->mUnk_05 && a->mUnk_06 == b->mUnk_06 && a->mUnk_07 == b->mUnk_07 && a->mUnk_08 == b->mUnk_08 && a->mUnk_09 == b->mUnk_09) {
+    if (a->mUnk_04[0] == b->mUnk_04[0] && a->mUnk_04[1] == b->mUnk_04[1] && a->mUnk_04[2] == b->mUnk_04[2] && a->mUnk_04[3] == b->mUnk_04[3] && a->mUnk_04[4] == b->mUnk_04[4] && a->mUnk_04[5] == b->mUnk_04[5]) {
         r = 1;
     } else {
         r = 0;
@@ -380,7 +381,7 @@ void func_02047cf0(void)
 // non-matching: zero in r7, q+0x3000 in r6, r in sl, i in r9, not zero in r6, q+0x3000 in r7, r in r9, i in sl; the i loop forms &r->mUnk_c0[off] by add
 // r1, r5, r8, not a pointer stepped by add r7, r7, #1024; size 0x148 vs 0x14c
 void func_02047d48(void *a) {
-    Unk02047d48q *q = &data_0208b7c4->mUnk_0440;
+    Unk02047d48q *q = (Unk02047d48q *) data_0208b7c4->mUnk_440;
     u32 l1 = 1;
     u32 l2 = 2;
     u32 s;
@@ -392,7 +393,7 @@ void func_02047d48(void *a) {
         s = OS_DisableInterrupts();
         r = q->mUnk_3548;
         while (r == 0) {
-            if (data_0208b7c4->mUnk_000c == 0) {
+            if (data_0208b7c4->mUnk_0c == 0) {
                 OS_RestoreInterrupts(s);
                 return;
             }
@@ -430,20 +431,20 @@ void func_02047e94(void) {
 void func_02047ea8(u32 a) {
     u32 s = OS_DisableInterrupts();
 
-    data_0208b7c4->mUnk_0440.mUnk_3550 = a & ~1;
+    ((Unk02047d48q *) data_0208b7c4->mUnk_440)->mUnk_3550 = a & ~1;
     OS_RestoreInterrupts(s);
 }
 
 u32 func_02047ed4(void) {
-    if (data_0208b7ec == 0 || data_0208b7c4->mUnk_0000 == 0) {
+    if (data_0208b7ec == 0 || data_0208b7c4->mUnk_00 == 0) {
         return 0;
     }
-    return data_0208b7c4->mUnk_0440.mUnk_3558;
+    return ((Unk02047d48q *) data_0208b7c4->mUnk_440)->mUnk_3558;
 }
 
 u32 func_02047f14(void) {
     if (data_0208b7c4 != 0) {
-        return data_0208b7c4->mUnk_000c;
+        return data_0208b7c4->mUnk_0c;
     }
     return 0;
 }

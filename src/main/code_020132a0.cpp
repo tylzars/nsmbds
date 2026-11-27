@@ -134,7 +134,7 @@ s32 func_020136c8(UnkStruct_02013500 *a, s32 b) {
     if (b == 2) {
         data_0203bd28 = 0;
     }
-    return func_0204d0e0(a, b);
+    return ((s32 (*)(UnkStruct_02013500 *, s32)) func_0204d0e0)(a, b);
 }
 
 s32 func_020136e8(UnkStruct_02013500 *a) {
@@ -154,7 +154,7 @@ void func_02013718(UnkStruct_02013500 *a, s32 b) {
 }
 
 s32 func_02013764(UnkStruct_02013500 *a) {
-    if (func_0204d22c(a) == 0) {
+    if (((BOOL (*)(UnkStruct_02013500 *)) func_0204d22c)(a) == 0) {
         return 0;
     }
     if (a->mUnk_0c != 0) {

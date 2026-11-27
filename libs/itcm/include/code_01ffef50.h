@@ -57,12 +57,12 @@ typedef struct Unk02012038 {
 } Unk02012038;
 
 extern Unk020c26ac data_020c26ac[][2];
-extern u8 data_02039208;
+extern u8 data_02039208[];
 extern s32 data_020cad40;
 extern u16 data_020cab10;
 extern u16 data_020cab0c;
 
-u32 func_020a9cf4(s32 a, s32 b);
+u32 func_020a9cf4(u16 a, u16 b);
 s32 func_020a9d3c(void *a, s32 b, s32 c);
 void func_0209e2c8(s32 a, s32 b, u32 c);
 s32 func_020a6ca8(void *a);
@@ -74,7 +74,7 @@ s32 func_020a48b8(u32 a, s32 b, s32 c);
 s32 func_020a5b28(u32 a, s32 b, s32 c, s32 d, s32 e);
 s32 func_020aabe4(void *a, u32 b);
 void func_02012398(u32 a, Unk02012038 *b);
-void func_020200d4(s32 a, s32 b);
+s32 func_020200d4(s32 a, s32 b);
 
 u32 func_01fff86c(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c);
 u32 func_01fff700(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c);

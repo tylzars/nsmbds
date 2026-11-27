@@ -1,10 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ffe8e0.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200ce10.h"
-struct Unk01ffe8e0L;
+
 
 extern Unk0200ace4 data_020caef8[];
 

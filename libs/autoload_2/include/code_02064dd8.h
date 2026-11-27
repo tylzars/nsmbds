@@ -62,7 +62,7 @@ typedef struct Unk020942b4 {
     /* 02 */ u16 mUnk_02;
     /* 04 */ Unk02064dd8 *mUnk_04;
     /* 08 */ Unk02064dd8 *mUnk_08;
-    /* 0c */ void *mUnk_0c;
+    /* 0c */ void (*mUnk_0c)(Unk02064dd8 *, Unk02064dd8 *);
 } Unk020942b4;
 
 u32 func_02064dd8(Unk02064dd8 *a);
@@ -76,7 +76,7 @@ s32 func_02064e9c(Unk02064dd8 *a, u32 b);
 void func_02064f50(Unk02064dd8 *a, u32 b);
 s32 func_02064f6c(Unk02064dd8 *a);
 void func_02064fcc(Unk02064dd8 *a);
-void OS_SleepThread(void *a);
+void OS_SleepThread(Unk02065528 *a);
 s32 func_02065054(Unk02064dd8 *a);
 void func_02065068(Unk02064dd8 *a);
 void func_020650a4(void);

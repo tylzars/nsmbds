@@ -4,6 +4,8 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200a234.h"
+#include "code_020459ac.h"
+#include "code_0204baf0.h"
 struct Unk020391e8;
 
 class UnkStruct_0201d9b8;
@@ -99,14 +101,12 @@ extern u32 data_02085aa4;
 extern s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;
 extern Unk0201cd7c *data_0208ae94;
-extern u32 data_0208ae98;
+extern s32 data_0208ae98;
 extern Unk0201d174Fn data_0208ae9c;
 extern Unk0201d174Fn data_0208aea4[];
 extern Unk0201d49cFn data_0208aebc[][2];
 
 extern "C" {
-s32 func_02045e10(Unk020391e8 *a);
-void func_0204c0b8(void *a);
 }
 
 s32 func_ov000_020aab74(void *a, s32 b);
