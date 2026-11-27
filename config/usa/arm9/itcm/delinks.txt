@@ -190,8 +190,16 @@ libs/itcm/src/code_01ffdbb8.c:
     .text       start:0x01ffdbb8 end:0x01ffe0e4
 
 // provisional: file name and boundaries
+libs/itcm/src/code_01ffe0e4.c:
+    .text       start:0x01ffe0e4 end:0x01ffe660
+
+// provisional: file name and boundaries
 libs/itcm/src/code_01ffe660.c:
     .text       start:0x01ffe660 end:0x01ffe8e0
+
+// provisional: file name and boundaries
+libs/itcm/src/code_01ffe8e0.c:
+    .text       start:0x01ffe8e0 end:0x01ffef50
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffef50.c:
