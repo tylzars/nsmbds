@@ -1,0 +1,50 @@
+#include "main/code_020236bc.h"
+#include "registers.h"
+#include "code_020625d8.h"
+
+void func_02023868(u32 a) {
+    if (data_0208b578 == 0) {
+        return;
+    }
+    func_02060ad8(a);
+    data_0208b57c = a;
+}
+
+void func_0202375c(u32 a) {
+    func_02059b58(1);
+    func_01ff9010();
+    G3X_Init();
+    func_02062530();
+    G3X_InitMtxStack();
+    reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
+    reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
+    reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfdf;
+    G3X_SetClearColor(0, a, 0x7fff, 63, 0);
+    reg_G3_VIEWPORT = 0xbfff0000;
+    func_02062f5c(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, 0);
+    reg_G3_MTX_STORE = 0;
+    reg_G3_SWAP_BUFFERS = 3;
+    func_02059dc0();
+}
+
+void func_02023700(void) {
+    func_0202375c(0);
+    func_02061588(3);
+    func_02061494(0x30);
+    data_02085b20 = data_0208022c;
+    MTX_Inverse43(&data_02085b20, &data_02085b50);
+}
+
+void func_020236c4(void) {
+    G3X_Reset();
+    reg_G3_MTX_MODE = 3;
+    reg_G3_MTX_IDENTITY = 0;
+    reg_G3_MTX_MODE = 2;
+}
+
+void func_020236c0(void) {
+}
+
+void func_020236bc(void) {
+}
