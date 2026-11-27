@@ -1,0 +1,34 @@
+#pragma once
+
+#include "types.h"
+#include "code_02055adc.h"
+#include "code_02057a78.h"
+#include "code_02057b94.h"
+
+typedef struct NNSG3dResDictEntryHeader {
+    /* 00 */ u16 mSizeUnit;
+    /* 02 */ u16 mOfsName;
+    /* 04 */ u8 mData[4];
+} NNSG3dResDictEntryHeader;
+
+#define MATERIAL_POLY_FOG_BIT 0x8000
+
+typedef struct NNSG3dResMatData {
+    /* 00 */ u16 mItemTag;
+    /* 02 */ u16 mSize;
+    /* 04 */ u32 mDiffAmb;
+    /* 08 */ u32 mSpecEmi;
+    /* 0c */ u32 mPolyAttr; // bits 16-20 are the alpha
+    /* 10 */ u32 mPolyAttrMask;
+    /* 14 */ u32 mTexImageParam;
+    /* 18 */ u32 mTexImageParamMask;
+    /* 1c */ u16 mTexPlttBase;
+    /* 1e */ u16 mFlag; // bits 0-3, 5 and 13 are tested
+    /* 20 */ u16 mOrigWidth;
+    /* 22 */ u16 mOrigHeight;
+    /* 24 */ s32 mMagW;
+    /* 28 */ s32 mMagH;
+    /* 2c */ u8 mTexMtxData[1]; // optional texture matrix words follow
+} NNSG3dResMatData;
+
+void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag);
