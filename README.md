@@ -15,10 +15,10 @@ See CONTRIBUTING.md.
 
 | Measure | Progress |
 |---|---|
-| Matched code | 1.76% (51,048 / 2,894,712 bytes) |
+| Matched code | 2.96% (85,748 / 2,894,712 bytes) |
 | Linked code (complete units) | 1.12% (32,448 bytes) |
-| Overall accuracy (fuzzy) | 2.01% |
-| Matched functions | 527 / 15,688 |
+| Overall accuracy (fuzzy) | 3.76% |
+| Matched functions | 942 / 15,688 |
 
 _Last updated 2026-11-27. Over time: [graph](progress/usa/progress.svg), [`progress/usa/history.csv`](progress/usa/history.csv)._
 <!-- progress:usa:end -->
