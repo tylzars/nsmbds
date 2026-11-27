@@ -2,17 +2,11 @@
 
 #include "types.h"
 #include "main/code_02013c00.h"
+#include "ov000/unk_types.h"
 #include "code_01fff93c.h"
 #include "ov000/code_020b2074.h"
 #include "ov000/code_020b29ac.h"
 #include "ov000/code_020bbbdc.h"
-
-struct Unk020b2408C {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-};
 
 struct Unk020b2408D {
     /* 0x00 */ u16 mUnk_00;

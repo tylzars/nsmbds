@@ -118,9 +118,7 @@ public:
 
 extern u16 data_ov000_020c7818;
 
-extern s32 data_ov000_020ca854;
 
-extern s32 data_ov000_020ca858;
 
 extern u8 data_ov000_020cac6c;
 
@@ -182,3 +180,10 @@ extern Unk020cbfe8 *data_ov000_020cbfe8;
 
 typedef struct Unk020cbff0 Unk020cbff0;
 extern Unk020cbff0 *data_ov000_020cbff0;
+
+struct Unk020b2408C {
+    /* 0x00 */ s32 mUnk_00;
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ s32 mUnk_0c;
+};

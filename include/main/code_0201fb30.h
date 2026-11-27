@@ -74,10 +74,10 @@ void func_ov010_020f9ee0(void);
 void func_ov010_020f9ea4(void);
 void func_ov000_020bf150(s32 a);
 void func_ov000_0209ab04(s32 a, s32 b);
-void func_ov011_0212b384(Unk02020608 *a, u32 b);
 u32 func_0207e344(u32 a, u32 b);
 }
 
+void func_ov011_0212b384(Unk02020608 *a, s32 b);
 BOOL func_02006790(void);
 Unk02020608 *func_02020608(u32 a);
 

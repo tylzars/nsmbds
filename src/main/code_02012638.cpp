@@ -183,7 +183,7 @@ void func_02012d70(void) {
     func_02012d98(0, 0);
 }
 
-void func_02012d6c(void) {
+void func_02012d6c(u32 a) {
 }
 
 // non-matching: the copy back into data_02088bdc is ldr r1, [sp, #4] then str r1, [sl, #4] pairs through r1,
