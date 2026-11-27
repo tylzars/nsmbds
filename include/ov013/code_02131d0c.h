@@ -34,6 +34,6 @@ extern u32 data_ov013_0213b528[3];
 extern u32 data_ov013_0213b534[3];
 extern Unk0213b5b4 data_ov013_0213b5b4[3];
 extern Unk021388a8Fn data_ov013_0213b858;
-extern Unk021388a8Fn data_ov013_0213b8c0;
+extern BOOL (UnkStruct_021388a8::*data_ov013_0213b8c0)();
 extern Unk021388a8Fn data_ov013_0213b910;
 extern Unk021388a8Fn data_ov013_0213ba30;
