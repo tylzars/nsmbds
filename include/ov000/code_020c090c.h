@@ -24,11 +24,23 @@ struct Unk020c090cC {
 };
 
 struct Unk020c090cA {
-    /* 00 */ u8 pad_00[0x20];
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10[2];
+    /* 18 */ s32 mUnk_18[2];
     /* 20 */ s32 mUnk_20[3];
     /* 2c */ u8 pad_2c[4];
-    /* 30 */ s32 mUnk_30[3];
-    /* 3c */ u8 pad_3c[0x6c - 0x3c];
+    /* 30 */ s32 mUnk_30[2];
+    /* 38 */ u16 mUnk_38[2];
+    /* 3c */ s32 mUnk_3c[2];
+    /* 44 */ s32 mUnk_44[2];
+    /* 4c */ u8 pad_4c[0x5c - 0x4c];
+    /* 5c */ s32 mUnk_5c[2];
+    /* 64 */ u8 mUnk_64[2];
+    /* 66 */ u8 pad_66[4];
+    /* 6a */ u8 mUnk_6a[2];
     /* 6c */ u8 mUnk_6c;
     /* 6d */ u8 mUnk_6d;
     /* 6e */ u8 mUnk_6e;
