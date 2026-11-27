@@ -78,10 +78,10 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     data_ov000_020caca4[c] = 0;
     data_ov000_020cacd4[c] = 0;
     data_ov000_020caee4[c][0] = 0;
-    a->mUnk_71f8[c].mUnk_00 = 0;
-    a->mUnk_71f8[c].mUnk_04 = 0;
-    a->mUnk_71f8[c].mUnk_08 = 0;
-    a->mUnk_71f8[c].mUnk_09 = 0;
+    a->mUnk_71f0[c].mUnk_08 = 0;
+    a->mUnk_71f0[c].mUnk_0c = 0;
+    a->mUnk_71f0[c].mUnk_10 = 0;
+    a->mUnk_71f0[c].mUnk_11 = 0;
     if (d != 0 && data_02085a5c != 0) {
         a->mUnk_5ac[c] = 0x20000;
         a->mUnk_5bc[c] = 0x20;
