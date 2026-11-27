@@ -38,8 +38,8 @@ void func_020131a8(void *a, s32 b) {
     func_0204d1b8((struct Unk0204ccec *) a, b);
 }
 
-Unk02013168 *func_02013188(void) {
-    Unk02013168 *p = func_0204c920();
+Unk02013168 *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d) {
+    Unk02013168 *p = func_0204c920(a, b, c, d);
     if (p->mUnk_0f != 0) {
         return 0;
     }

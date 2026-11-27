@@ -6,6 +6,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02012638.h"
 #include "main/code_02018b1c.h"
+#include "main/code_020a0edc.h"
 
 struct Unk0201fb30 {
     /* 00 */ u32 mUnk_00;
@@ -23,17 +24,6 @@ struct Unk0202004c {
 struct Unk02020608;
 
 
-class UnkStruct_020a0edc : public UnkStruct_0203bce0 {
-public:
-    UnkStruct_020a0edc();
-    virtual ~UnkStruct_020a0edc();
-    BOOL func_020a0cac();
-
-    /* 0x5c */ u8 pad_5c[4];
-    /* 0x60 */ s32 mUnk_60;
-    /* 0x64 */ u8 pad_end[0x11c - 0x64];
-};
-
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
 public:
     UnkStruct_0201ff20();
@@ -42,9 +32,6 @@ public:
     virtual void func_0201ff70(s32 a);
     virtual BOOL func_0201ff80();
 
-    /* 11c */ u8 mUnk_11c;
-    /* 11d */ u8 pad_11d[2];
-    /* 11f */ u8 mUnk_11f;
     /* 120 */ u8 mUnk_120;
 };
 

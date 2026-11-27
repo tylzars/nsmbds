@@ -45,7 +45,9 @@ typedef struct UnkStruct_02088bdc {
     /* 0x028 */ s32 mUnk_28;
     /* 0x02c */ u8 pad_02c[8];
     /* 0x034 */ u32 mUnk_34;
-    /* 0x038 */ u8 pad_038[0x1f0];
+    /* 0x038 */ u8 pad_038[0x6e - 0x38];
+    /* 0x06e */ u16 mUnk_6e;
+    /* 0x070 */ u8 pad_070[0x228 - 0x70];
     /* 0x228 */ u8 mUnk_228[8][2][2];
     /* 0x248 */ u8 pad_248[0xfc];
     /* 0x344 */ u32 mUnk_344;

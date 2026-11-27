@@ -1,0 +1,42 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_0200a234.h"
+#include "main/code_020018ec.h"
+
+class UnkStruct_020391f8 {
+public:
+    UnkStruct_020391f8() {
+    }
+    virtual ~UnkStruct_020391f8() {
+    }
+
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+};
+
+class UnkStruct_020a0edc : public UnkStruct_0203bce0 {
+public:
+    UnkStruct_020a0edc();
+    virtual ~UnkStruct_020a0edc();
+    BOOL func_020a0cac();
+    void func_ov000_020a0b5c(s32 a);
+
+    /* 5c */ UnkStruct_02039208 mUnk_5c;
+    /* 6c */ UnkStruct_02039208 mUnk_6c;
+    /* 7c */ UnkStruct_02039208 mUnk_7c;
+    /* 8c */ UnkStruct_02039208 mUnk_8c;
+    /* 9c */ UnkStruct_020391f8 mUnk_9c;
+    /* a8 */ UnkStruct_020391f8 mUnk_a8;
+    /* b4 */ u8 pad_b4[0xcc - 0xb4];
+    /* cc */ UnkStruct_02039208 mUnk_cc;
+    /* dc */ UnkStruct_02039208 mUnk_dc;
+    /* ec */ UnkStruct_02039208 mUnk_ec;
+    /* fc */ UnkStruct_02039208 mUnk_fc;
+    /* 10c */ UnkStruct_02039208 mUnk_10c;
+    /* 11c */ u8 mUnk_11c;
+    /* 11d */ u8 mUnk_11d;
+    /* 11e */ s8 mUnk_11e;
+    /* 11f */ u8 mUnk_11f;
+};

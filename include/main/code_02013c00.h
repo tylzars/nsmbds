@@ -47,7 +47,9 @@ struct Unk02020608 {
     /* 000 */ void *mUnk_00;
     /* 004 */ u8 pad_004[0x58];
     /* 05c */ UnkStruct_02039208 mUnk_5c;
-    /* 06c */ u8 pad_06c[0x36];
+    /* 06c */ u8 pad_06c[0x8c - 0x6c];
+    /* 08c */ UnkStruct_02039208 mUnk_8c;
+    /* 09c */ u8 pad_09c[0xa2 - 0x9c];
     /* 0a2 */ s16 mUnk_a2;
     /* 0a4 */ u8 pad_0a4[0x10];
     /* 0b4 */ s32 mUnk_b4;

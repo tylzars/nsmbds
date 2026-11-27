@@ -4,15 +4,19 @@
 #include "main/code_02022a50.h"
 #include "main/code_020076ac.h"
 #include "code_02046644.h"
+#include "main/code_020018ec.h"
+#include "main/code_0202509c.h"
 
 class UnkStruct_02039208;
 
-class UnkStruct_020a1d3c {
+class UnkStruct_020a1d3c : public UnkStruct_020137b8 {
 public:
+    virtual ~UnkStruct_020a1d3c();
     void func_ov000_020a1d3c();
     void func_ov000_020a25ac();
 
-    /* 0x0000 */ u8 pad_0000[0x63fc];
+    /* 0x005c */ u8 pad_005c[0x63f0 - 0x5c];
+    /* 0x63f0 */ UnkStruct_020391e8 mUnk_63f0;
     /* 0x63fc */ s32 mUnk_63fc;
     /* 0x6400 */ s32 mUnk_6400;
     /* 0x6404 */ u8 pad_6404[0x6420 - 0x6404];

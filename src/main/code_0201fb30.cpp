@@ -265,11 +265,11 @@ BOOL UnkStruct_0201ff20::func_0201ff80() {
 }
 
 void UnkStruct_0201ff20::func_0201ff70(s32 a) {
-    mUnk_60 += a;
+    mUnk_5c.mUnk_04 += a;
 }
 
 void UnkStruct_0201ff20::func_0201ff68(s32 a) {
-    mUnk_60 = a;
+    mUnk_5c.mUnk_04 = a;
 }
 
 UnkStruct_0201ff20::~UnkStruct_0201ff20() {
