@@ -27,6 +27,7 @@ struct Unk020986e0B {
 };
 
 class UnkStruct_020986e0;
+struct Unk02020608;
 class UnkStruct_02098c78;
 class UnkStruct_020a0048;
 
