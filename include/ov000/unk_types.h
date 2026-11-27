@@ -57,7 +57,7 @@ public:
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[4];
+    /* 9c */ s32 mUnk_9c;
     /* a0 */ u16 mUnk_a0;
     /* a2 */ u16 mUnk_a2;
     /* a4 */ u8 mUnk_a4;
