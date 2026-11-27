@@ -75,6 +75,8 @@
 | libs/autoload_2/src/code_0206f010.c | 4 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0206f3bc.c | 7 | 2 | 1.2/base |
 | libs/itcm/src/code_01fff93c.c | 0/4 | 3/4 | 1.2/sp3 |
+| libs/autoload_2/src/code_0207c918.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0207cddc.c | 1 | 0 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |

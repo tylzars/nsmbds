@@ -752,9 +752,21 @@ libs/autoload_2/src/code_0207a674.c:
     .text       start:0x0207a674 end:0x0207c918
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0207c918.c:
+    .text       start:0x0207c918 end:0x0207cd98
+
+// provisional: file name and boundaries
 libs/NitroSDK/math/src/code_0207cd98.c:
     complete
     .text       start:0x0207cd98 end:0x0207cddc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0207cddc.c:
+    .text       start:0x0207cddc end:0x0207cecc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0207cecc.c:
+    .text       start:0x0207cecc end:0x0207d184
 
 // provisional: file name and boundaries
 libs/msl/src/code_0207d184.c:
@@ -1029,6 +1041,10 @@ libs/NitroSDK/snd/src/code_02067df4.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0204e924.c:
     .text       start:0x0204e924 end:0x0204f4e0
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0207d1b8.c:
+    .text       start:0x0207d1b8 end:0x0207d50c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207fcd4.c:

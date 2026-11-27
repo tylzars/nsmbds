@@ -1,0 +1,23 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0207ce20 {
+    /* 00 */ u8 mUnk_00[0x3c];
+    /* 3c */ u16 mUnk_3c;
+    /* 3e */ u8 mUnk_3e[6];
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ u8 mUnk_48[8];
+    /* 50 */ u8 mUnk_50[8];
+} Unk0207ce20;
+
+void func_0207cddc(void *a, const void *b, u32 c);
+s32 func_0207ce20(Unk0207ce20 *a);
+
+#ifdef __cplusplus
+}
+#endif
