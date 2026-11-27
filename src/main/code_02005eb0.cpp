@@ -60,10 +60,12 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
     GX_LoadBGPltt(data_02085a68, 0, 2);
 }
 
-// non-matching: data_02085a54 increment uses r0/r1 for address/value (original: r1/r2)
-void func_0200693c(void) {
-    func_020442b0(data_02085a70);
+u32 func_0200693c(void) {
+    u32 r;
+
+    r = func_020442b0(data_02085a70);
     data_02085a54 += 1;
+    return r;
 }
 
 void func_02006918(void) {

@@ -151,7 +151,7 @@ s32 func_02064f6c(UnkStruct_020942b4_B *a);
 s32 func_02063ed8(void);
 void func_0204dc98(u32 a);
 u32 func_0206621c(void);
-void func_020442b0(void *a);
+u32 func_020442b0(void *a);
 #ifdef __cplusplus
 }
 #endif
@@ -170,7 +170,7 @@ void func_020202b0(u32 a);
 void func_02020290(u32 a);
 void func_02020270(s32 a, u32 b);
 u32 func_0201f53c(u32 a, u32 b, u32 c);
-void func_0200a784(u32 a, s32 b);
+void func_0200a784(u32 a, u32 b);
 void func_020131fc(u32 a, u32 b);
 void func_02006b64(void);
 
@@ -198,5 +198,5 @@ void func_02006864(void);
 s32 func_02006868(u32 a);
 void func_020068f0(u32 a);
 void func_02006918(void);
-void func_0200693c(void);
+u32 func_0200693c(void);
 void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8, u8 param_9, s8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 param_17);

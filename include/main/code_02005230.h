@@ -51,8 +51,8 @@ extern u32 data_020859e0;
 extern u32 data_0208b730;
 extern u32 data_0208b72c;
 extern u32 data_0208b720;
-extern u32 data_020859ec;
-extern u32 data_020859e8;
+extern u16 *data_020859ec;
+extern u16 *data_020859e8;
 extern u16 data_02039218[];
 extern u16 data_02039838[];
 

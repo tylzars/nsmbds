@@ -115,7 +115,6 @@ static inline BOOL func_020032c8_inline(u8 v) {
     return v == 2;
 }
 
-// non-matching: case 4 tail takes the data_02088f48 base, the zero and the -16 in r1, r3, r2; the original has r2, r1, r3 (size and all other words match)
 BOOL UnkStruct_020031f0::func_020032c8() {
     s32 s;
     s32 f;
@@ -173,7 +172,7 @@ BOOL UnkStruct_020031f0::func_020032c8() {
             func_02016438(data_0208adcc, p + 2, p[1]);
             data_02088f48.mUnk_5c4 = 0;
             data_02088f48.mUnk_5a4 = -16;
-            func_020131fc(5);
+            func_020131fc(5, 0);
             mUnk_fc = 5;
         }
         break;

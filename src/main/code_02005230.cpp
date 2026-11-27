@@ -5,8 +5,8 @@ void func_02005e68(void) {
     u32 a;
     u32 b;
 
-    a = data_020859ec;
-    b = data_020859e8;
+    a = (u32) data_020859ec;
+    b = (u32) data_020859e8;
     func_02005ea8(0x007f007f, a, 0x800);
     func_02005ea8(0x007f007f, b, 0x800);
 }
@@ -34,8 +34,8 @@ void func_02005d04(void) {
     (*(vu16 *) 0x05000018) = 0x7c00;
     (*(vu16 *) 0x05000400) = 0x7c00;
     (*(vu16 *) 0x05000418) = 0x7c00;
-    data_020859ec = G2_GetBG1ScrPtr();
-    data_020859e8 = G2S_GetBG1ScrPtr();
+    data_020859ec = (u16 *) G2_GetBG1ScrPtr();
+    data_020859e8 = (u16 *) G2S_GetBG1ScrPtr();
     func_02005e68();
     func_02060dec();
     reg_GXS_DB_DISPCNT |= 0x10000;
