@@ -171,9 +171,9 @@
 <rect class="todo gap" x="339.2" y="299.4" width="21.5" height="16.8" stroke-width="2"/>
 <rect class="matched" x="339.2" y="300.4" width="15.06" height="14.8"/>
 <rect class="todo gap" x="360.6" y="244.8" width="17.1" height="15.6" stroke-width="2"/>
-<rect class="matched" x="360.6" y="245.8" width="15.86" height="13.6"/>
+<rect class="matched" x="360.6" y="245.8" width="16.16" height="13.6"/>
 <rect class="todo gap" x="377.8" y="244.8" width="25.1" height="15.6" stroke-width="2"/>
-<rect class="matched" x="377.8" y="245.8" width="1.46" height="13.6"/>
+<rect class="matched" x="377.8" y="245.8" width="2.59" height="13.6"/>
 <rect class="todo gap" x="402.9" y="244.8" width="16.1" height="15.6" stroke-width="2"/>
 <rect class="todo gap" x="360.6" y="260.4" width="23.7" height="23.7" stroke-width="2"/>
 <rect class="todo gap" x="360.6" y="284.1" width="23.7" height="32.1" stroke-width="2"/>
@@ -183,7 +183,7 @@
 <rect class="todo gap" x="384.4" y="305.0" width="17.0" height="11.2" stroke-width="2"/>
 <rect class="todo gap" x="401.4" y="282.0" width="17.6" height="26.9" stroke-width="2"/>
 <rect class="todo gap" x="401.4" y="308.9" width="17.6" height="7.4" stroke-width="2"/>
-<text class="lbl" x="322.2" y="214.6">main 36.3%</text>
+<text class="lbl" x="322.2" y="214.6">main 36.5%</text>
 <rect class="todo gap" x="320.2" y="338.2" width="30.2" height="20.4" stroke-width="2"/>
 <rect class="todo gap" x="320.2" y="358.6" width="30.2" height="20.5" stroke-width="2"/>
 <rect class="todo gap" x="320.2" y="379.1" width="30.2" height="22.9" stroke-width="2"/>
