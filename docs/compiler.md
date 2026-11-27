@@ -65,6 +65,15 @@
 | libs/itcm/src/code_01ffdbb8.c | 0 | 1 | 1.2/sp3 |
 | libs/itcm/src/code_01ffe660.c | 0 | 1 | 1.2/sp3 |
 | libs/itcm/src/code_01ffef50.c | 0 | 2 | 1.2/sp3 |
+| libs/autoload_2/src/code_0206d05c.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206d128.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206d1cc.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206d674.c | 3 | 2 | 1.2/base |
+| libs/autoload_2/src/code_0206dd08.c | 3 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206dea4.c | 4 | 2 | 1.2/base |
+| libs/autoload_2/src/code_0206e074.c | 8 | 4 | 1.2/base |
+| libs/autoload_2/src/code_0206f010.c | 4 | 0 | 1.2/base |
+| libs/autoload_2/src/code_0206f3bc.c | 7 | 2 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |
