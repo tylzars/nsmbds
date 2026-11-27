@@ -129,6 +129,31 @@ libs/NitroSystem/snd/src/code_02060d10.c:
     .text       start:0x02060d10 end:0x02060d30
 
 // provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02060eb0.c:
+    complete
+    .text       start:0x02060eb0 end:0x02060f04
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_020625d8.c:
+    complete
+    .text       start:0x020625d8 end:0x02062a8c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02062ac8.c:
+    complete
+    .text       start:0x02062ac8 end:0x02062f5c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02063198.c:
+    complete
+    .text       start:0x02063198 end:0x0206320c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02063894.c:
+    complete
+    .text       start:0x02063894 end:0x02063b4c
+
+// provisional: file name and boundaries
 libs/NitroSDK/dgt/src/code_0206b208.c:
     complete
     .text       start:0x0206b208 end:0x0206b410
@@ -189,6 +214,16 @@ libs/spl/src/code_02055710.c:
     .text       start:0x02055710 end:0x0205582c
 
 // provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02060e38.c:
+    complete
+    .text       start:0x02060e38 end:0x02060e68
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_020624c8.c:
+    complete
+    .text       start:0x020624c8 end:0x02062530
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_02066960.c:
     complete
     .text       start:0x02066960 end:0x02066a50
@@ -242,6 +277,16 @@ libs/NitroSDK/wm/src/code_020721ac.c:
 libs/NitroSystem/snd/src/code_0205e9f8.c:
     complete
     .text       start:0x0205e9f8 end:0x0205ea1c
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02060d30.c:
+    complete
+    .text       start:0x02060d30 end:0x02060d78
+
+// provisional: file name and boundaries
+libs/NitroSDK/gx/src/code_02061d7c.c:
+    complete
+    .text       start:0x02061d7c end:0x02062434
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_02069ca0.c:
