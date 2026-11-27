@@ -87,31 +87,36 @@ u8 func_02017740(s32 a, s32 b, s32 c) {
     return r;
 }
 
-// non-matching: the loop counter and the stored index swap registers (original keeps the counter in lr and the index copy in r6, the e and f arguments in r6 and r4)
 void UnkStruct_02017768::func_020175c0(Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f) {
-    s32 i;
-    s32 j;
-    Unk020148b4B *p = c;
-    for (i = 0; i < b;) {
-        j = i;
-        i++;
-        p->mUnk_00_0 = a->mUnk_02 << 3;
-        p->mUnk_00_8 = 0;
-        p->mUnk_00_a = 0;
-        p->mUnk_00_c = 0;
-        p->mUnk_00_d = 0;
-        p->mUnk_00_e = (u16)(((s32)a->mUnk_08 >> 14) & 3);
-        p->mUnk_02_0 = (u16)(a->mUnk_00 << 3);
-        p->mUnk_02_9 = 0;
-        p->mUnk_02_e = (u16)(((s32)a->mUnk_08 >> 30) & 3);
-        p->mUnk_04_0 = (u16)(d + a->mUnk_04);
-        p->mUnk_04_a = f;
-        p->mUnk_04_c = e;
-        p->mUnk_06 = j;
-        a++;
-        p++;
-    }
-    c[b - 1].mUnk_06 = 0xffff;
+  s32 i;
+  Unk020148b4B *p = c;
+  u32 g;
+  i = 0;
+  i = (u8) i;
+  i = (u32) i;
+  g = (u8) i;
+  i = g;
+  while (i < b)
+  {
+    i++;
+    p->mUnk_00_0 = a->mUnk_02 << 3;
+    p->mUnk_00_8 = 0;
+    p->mUnk_00_a = 0;
+    p->mUnk_00_c = 0;
+    p->mUnk_00_d = 0;
+    p->mUnk_00_e = (u16) ((s32) a->mUnk_08 >> 14 & 3);
+    p->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
+    p->mUnk_02_9 = 0;
+    p->mUnk_02_e = (u16) ((s32) a->mUnk_08 >> 30 & 3);
+    p->mUnk_04_0 = (u16) (d + a->mUnk_04);
+    p->mUnk_04_a = f;
+    p->mUnk_04_c = e;
+    p->mUnk_06 = g;
+    a++;
+    p++;
+  }
+
+  c[b - 1].mUnk_06 = 0xffff;
 }
 
 void func_02017560(void) {

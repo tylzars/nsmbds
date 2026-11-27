@@ -307,29 +307,27 @@ void func_0200debc(void) {
     func_0207ff4c(data_02087720, 4, 12, 0);
 }
 
-// non-matching: the two loaded words are held in swapped registers (r4 and r5 exchanged)
 void func_0200dd94(void) {
-    u32 a;
-    u32 b;
-
-    a = data_0202630c[0];
-    b = data_0202630c[1];
-
-    func_0200b358(a, b, (u32 *) data_020877e0, 0x400);
-    func_0200b358(a, b, (u32 *) data_02087be0, 0x400);
-    func_0200b358(a, b, (u32 *) data_02087fe0, 0x400);
-    func_0200b358(a, b, (u32 *) data_020883e0, 0x400);
-    func_02066edc(0, (u32) data_02087760, 0x40);
-    func_02066edc(0, (u32) data_020877a0, 0x40);
-    data_020876e4 = 0x80;
-    data_020876f4 = 0;
-    data_020876e8 = 0x7f;
-    data_02087708 = data_02087704;
-    data_02087704 = 16;
-    data_020876ec = 0x80;
-    data_020876f0 = 0;
-    data_020876e0 = 0x7f;
-    data_020876f8 = 0;
+  u32 a;
+  u32 b;
+  a = data_0202630c[0];
+  a = (s32) a;
+  b = data_0202630c[1];
+  func_0200b358(a, b, (u32 *) data_020877e0, 0x400);
+  func_0200b358(a, b, (u32 *) data_02087be0, 0x400);
+  func_0200b358(a, b, (u32 *) data_02087fe0, 0x400);
+  func_0200b358(a, b, (u32 *) data_020883e0, 0x400);
+  func_02066edc(0, (u32) data_02087760, 0x40);
+  func_02066edc(0, (u32) data_020877a0, 0x40);
+  data_020876e4 = 0x80;
+  data_020876f4 = 0;
+  data_020876e8 = 0x7f;
+  data_02087708 = data_02087704;
+  data_02087704 = 16;
+  data_020876ec = 0x80;
+  data_020876f0 = 0;
+  data_020876e0 = 0x7f;
+  data_020876f8 = 0;
 }
 
 // non-matching: push {r4, r5, r6, r7, r8, r9, sl, lr} with no fp and sub sp, sp, #16, not #20; no `mov sl, #0` before the loop and no `add sl, sl, #4` inside it; the loop counter is `mov r8, #0` in r8 and the copy of sp `add r9, sp, #0` in r9, not r9 and fp; size 0x144 vs 0x14c

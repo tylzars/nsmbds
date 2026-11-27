@@ -39,17 +39,16 @@ extern void func_0204a2e4(void);
 extern s32 func_02075bdc(u32 a, s32 b);
 extern void func_020785e8(u32 a);
 
-// non-matching: the store of param c to the stack struct comes after the load of data_0208b7c4 (original stores it before), so the order of ldr/str differs in 4 instructions and the literal pool is 4 bytes shorter
-BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
-    Unk020494f8 s;
-    Unk0208b7c4 *g = data_0208b7c4;
-
-    s.mUnk_00.f.mUnk_a = a;
-    s.mUnk_04 = c;
-    s.mUnk_00.f.mUnk_c = d;
-    s.mUnk_00.f.mUnk_b = g->mUnk_28 >> 8;
-    s.mUnk_08 = g->mUnk_28;
-    return func_0207439c(b, &s, 9, func_02049578);
+BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)
+{
+  Unk020494f8 s;
+  Unk0208b7c4 *g = data_0208b7c4;
+  s.mUnk_00.f.mUnk_a = a;
+  s.mUnk_04 = c;
+  s.mUnk_00.f.mUnk_c = d;
+  s.mUnk_00.f.mUnk_b = (u8) (g->mUnk_28 >> 8);
+  s.mUnk_08 = g->mUnk_28;
+  return func_0207439c(b, &s, 9, func_02049578);
 }
 
 void func_02049578(Unk02049578 *a) {
@@ -250,66 +249,78 @@ s32 func_02049b00(FSArchive *a, void *b, u32 c, u32 d) {
     return 0;
 }
 
-// non-matching: the original returns early with bxeq and does the five address instructions unconditionally; ours makes them all conditional (4 bytes shorter)
-u8 *func_02049b20(u32 a) {
-    if ((data_0208b838.mUnk_02 & (1 << a)) == 0) {
-        return 0;
-    }
-    return data_0208b920 + (a - 1) * 30 + 22;
+u8 *func_02049b20(u32 a)
+{
+  if (!(data_0208b838.mUnk_02 & 1 << a))
+  {
+    return 0;
+  }
+  return data_0208b920 + (a - 1) * 30 + 22;
 }
 
-// non-matching: register allocation; the original keeps the loaded mask in r4, the entry pointer in lr and the five flags in r5-r9 in order, ours uses lr for the mask, r9 for the entry pointer and r4-r8 for the flags
-u16 func_02049b5c(u8 *a) {
-    u16 i;
-    u16 m = data_0208b838.mUnk_02;
-    s32 o;
-    u8 *e;
-    s32 f4;
-    s32 f3;
-    s32 f2;
-    s32 f1;
-    s32 f0;
-
-    for (i = 1; i < 4; i++) {
-        if (m & (1 << i)) {
-            o = (i - 1) * 30;
-            e = data_0208b920 + o;
-            f0 = 0;
-            f1 = 0;
-            f2 = 0;
-            f3 = 0;
-            f4 = 0;
-            if (a[0] == e[22]) {
-                if (a[1] == e[23]) {
-                    f0 = 1;
-                }
-            }
-            if (f0) {
-                if (a[2] == e[24]) {
-                    f1 = 1;
-                }
-            }
-            if (f1) {
-                if (a[3] == e[25]) {
-                    f2 = 1;
-                }
-            }
-            if (f2) {
-                if (a[4] == e[26]) {
-                    f3 = 1;
-                }
-            }
-            if (f3) {
-                if (a[5] == e[27]) {
-                    f4 = 1;
-                }
-            }
-            if (f4) {
-                return *(u16 *)(data_0208b93c + o);
-            }
+u16 func_02049b5c(u8 *a)
+{
+  u16 i;
+  u16 m = data_0208b838.mUnk_02;
+  s32 o;
+  s32 f4;
+  s32 f3;
+  s32 f2;
+  s32 f1;
+  s32 f0;
+  for (i = 1; i < 4; i++)
+  {
+    if (m & 1 << i)
+    {
+      o = (i - 1) * 30;
+      f4 = 0;
+      f3 = 0;
+      f2 = 0;
+      f1 = 0;
+      f0 = 0;
+      if (a[0] == ((u8 *) (data_0208b920 + o))[22])
+      {
+        if (a[1] == ((u8 *) (data_0208b920 + o))[23])
+        {
+          f0 = 1;
         }
+      }
+      if (f0)
+      {
+        if (a[2] == ((u8 *) (data_0208b920 + o))[24])
+        {
+          f1 = 1;
+        }
+      }
+      if (f1)
+      {
+        if (a[3] == ((u8 *) (data_0208b920 + o))[25])
+        {
+          f2 = 1;
+        }
+      }
+      if (f2)
+      {
+        if (a[4] == ((u8 *) (data_0208b920 + o))[26])
+        {
+          f3 = 1;
+        }
+      }
+      if (f3)
+      {
+        if (a[5] == ((u8 *) (data_0208b920 + o))[27])
+        {
+          f4 = 1;
+        }
+      }
+      if (f4)
+      {
+        return *((u16 *) (data_0208b93c + o));
+      }
     }
-    return 0;
+  }
+
+  return 0;
 }
 
 u8 *func_02049c84(u32 a) {
@@ -475,20 +486,16 @@ void func_0204a0d0(void) {
     func_02078794();
 }
 
-// non-matching: the original loads the last halfword (offset 12) after the five masks have been formed and stores it in order, ours loads it before the masks
 void func_0204a0ec(void) {
     u16 i;
     u16 r = 0;
     u32 m;
     u16 n;
     u32 intr;
-
     for (i = 1; i < 16; i++) {
         m = 1 << i;
         if (data_0208b838.mUnk_0a & m) {
-            if (func_02075bdc(i, 3) != 0) {
-                r = r | m;
-            } else {
+            if (func_02075bdc(i, 3) == 0) {
                 n = ~m;
                 intr = OS_DisableInterrupts();
                 data_0208b838.mUnk_02 &= n;
@@ -499,9 +506,12 @@ void func_0204a0ec(void) {
                 data_0208b838.mUnk_0c &= n;
                 OS_RestoreInterrupts(intr);
                 func_020785e8(i);
+            } else {
+                r = r | m;
             }
         }
     }
+
     if (r == 0) {
         func_02049da4(7);
     } else {

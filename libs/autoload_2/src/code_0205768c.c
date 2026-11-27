@@ -61,37 +61,45 @@ void func_020578fc(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768
     b->mUnk_03 |= 1;
 }
 
-// non-matching: the operands of the mla that forms the entry address are swapped (one word)
-BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b) {
-    NNSG3dResMat *c;
-    NNSG3dResDict *d;
-    Unk0205768cC *e;
-    u32 g;
-    BOOL f;
-    u32 h;
-    void *i;
-
-    c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
-    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictTexToMatList);
-    f = 1;
-    g = 0;
-    if (g < d->mNumEntry) {
-        h = 0;
-        do {
-            i = func_0205a4e4(&b->mDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
-            if (i != 0) {
-                e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + g * *(u16 *) ((u8 *) d + d->mOfsEntry));
-                if ((e->mUnk_03 & 1) == 0) {
-                    func_020578fc(c, e, b, i);
-                }
-            } else {
-                f = 0;
-            }
-            g++;
-            h += 16;
-        } while (g < d->mNumEntry);
+BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b)
+{
+  NNSG3dResMat *c;
+  NNSG3dResDict *d;
+  Unk0205768cC *e;
+  u32 g;
+  BOOL f;
+  u32 h;
+  void *i;
+  u16 *j;
+  c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
+  d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictTexToMatList);
+  f = 1;
+  g = 0;
+  if (g < d->mNumEntry)
+  {
+    h = 0;
+    do
+    {
+      i = func_0205a4e4(&b->mDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
+      if (i != 0)
+      {
+        j = (u16 *) ((u8 *) d + d->mOfsEntry);
+        e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *j * g);
+        if ((e->mUnk_03 & 1) == 0)
+        {
+          func_020578fc(c, e, b, i);
+        }
+      }
+      else
+      {
+        f = 0;
+      }
+      g++;
+      h += 16;
     }
-    return f;
+    while (g < d->mNumEntry);
+  }
+  return f;
 }
 
 // non-matching: ldrh ip, [r1] after ldrh r4, [r3, #2], not ldrh r5, [r1] first; cmp r4, #0 with beq then ble, not cmp r3, #0 with bls; blt, not bcc;
@@ -125,37 +133,45 @@ void func_020577b4(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768
     b->mUnk_03 |= 1;
 }
 
-// non-matching: the operands of the mla that forms the entry address are swapped (one word)
-BOOL func_02057708(NNSG3dResMdl *a, NNSG3dResTex *b) {
-    NNSG3dResMat *c;
-    NNSG3dResDict *d;
-    Unk0205768cC *e;
-    u32 g;
-    BOOL f;
-    u32 h;
-    void *i;
-
-    c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
-    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictPlttToMatList);
-    f = 1;
-    g = 0;
-    if (g < d->mNumEntry) {
-        h = 0;
-        do {
-            i = func_0205a4e4((u8 *) b + b->mPlttInfo.mOfsDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
-            if (i != 0) {
-                e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + g * *(u16 *) ((u8 *) d + d->mOfsEntry));
-                if ((e->mUnk_03 & 1) == 0) {
-                    func_020577b4(c, e, b, i);
-                }
-            } else {
-                f = 0;
-            }
-            g++;
-            h += 16;
-        } while (g < d->mNumEntry);
+BOOL func_02057708(NNSG3dResMdl *a, NNSG3dResTex *b)
+{
+  NNSG3dResMat *c;
+  NNSG3dResDict *d;
+  Unk0205768cC *e;
+  u32 g;
+  BOOL f;
+  u32 h;
+  void *i;
+  u8 *j;
+  c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
+  d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictPlttToMatList);
+  f = 1;
+  g = 0;
+  if (g < d->mNumEntry)
+  {
+    h = 0;
+    do
+    {
+      i = func_0205a4e4((u8 *) b + b->mPlttInfo.mOfsDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
+      if (i != 0)
+      {
+        j = (u8 *) d + d->mOfsEntry;
+        e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *((u16 *) j) * g);
+        if ((e->mUnk_03 & 1) == 0)
+        {
+          func_020577b4(c, e, b, i);
+        }
+      }
+      else
+      {
+        f = 0;
+      }
+      g++;
+      h += 16;
     }
-    return f;
+    while (g < d->mNumEntry);
+  }
+  return f;
 }
 
 BOOL func_0205768c(Unk0205768cA *a, NNSG3dResTex *b) {

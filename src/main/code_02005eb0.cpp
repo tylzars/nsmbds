@@ -4,60 +4,69 @@ static inline BOOL func_02006968_inline(void) {
     return data_02085a84 != 0;
 }
 
-// non-matching: data_02085a18 pointer lives in r7 and the data_02087670 pointer in lr (original: lr and r7); 4 words differ
 void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8, u8 param_9, s8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 param_17) {
-    UnkStruct_020131fc a;
-    u16 b;
-    u8 n;
-    u32 c;
-
-    data_02085a18 = param_3;
-    data_02087670 = 0;
-    data_02085a14 = param_4;
-    data_02085a4c = param_5;
-    b = func_0201f53c(param_3, param_4, param_5);
-    n = 0;
-    if (param_7 & 1) {
-        n++;
-    }
-    if (param_7 & 2) {
-        n++;
-    }
-    func_020202b0(n);
-    func_02020290(param_7);
-    func_02020270(0, param_8);
-    func_02020270(1, param_9);
-    func_020201c8(0, param_10);
-    func_020201c8(1, param_10);
-    *(u32 *) &a = 0;
-    a.mUnk_02 = b;
-    a.mUnk_01 = param_11;
-    c = *(u32 *) &a;
-    if (param_12 & 1) {
-        data_02085abc &= ~1;
-    } else {
-        data_02085abc |= 1;
-    }
-    if (param_12 & 2) {
-        data_02085abc |= 2;
-    } else {
-        data_02085abc &= ~2;
-    }
-    func_0200a784(data_02085ad4[0], 0);
-    func_0200a784(data_02085ad4[1], 1);
-    if (func_02006968_inline()) {
-        data_02085abc &= ~0x10;
-    } else {
-        data_02085abc |= 0x10;
-    }
-    data_02085a7c = param_6;
-    data_02085a20 = 1;
-    data_02085a84 = param_2;
-    func_020131fc(param_1, c);
-    data_02088f48.func_02007bfc();
-    data_02085ac0 = param_17;
-    func_02006b64();
-    GX_LoadBGPltt(data_02085a68, 0, 2);
+  UnkStruct_020131fc a;
+  u16 b;
+  u8 n;
+  u32 c;
+  data_02087670 = 0;
+  data_02085a18 = param_3;
+  data_02085a14 = param_4;
+  data_02085a4c = param_5;
+  b = func_0201f53c(param_3, param_4, param_5);
+  n = 0;
+  if (param_7 & 1)
+  {
+    n++;
+  }
+  if (param_7 & 2)
+  {
+    n++;
+  }
+  func_020202b0(n);
+  func_02020290(param_7);
+  func_02020270(0, param_8);
+  func_02020270(1, param_9);
+  func_020201c8(0, param_10);
+  func_020201c8(1, param_10);
+  *((u32 *) (&a)) = 0;
+  a.mUnk_02 = b;
+  a.mUnk_01 = param_11;
+  c = *((u32 *) (&a));
+  if (param_12 & 1)
+  {
+    data_02085abc &= ~1;
+  }
+  else
+  {
+    data_02085abc |= 1;
+  }
+  if (param_12 & 2)
+  {
+    data_02085abc |= 2;
+  }
+  else
+  {
+    data_02085abc &= ~2;
+  }
+  func_0200a784(data_02085ad4[0], 0);
+  func_0200a784(data_02085ad4[1], 1);
+  if (func_02006968_inline())
+  {
+    data_02085abc &= ~0x10;
+  }
+  else
+  {
+    data_02085abc |= 0x10;
+  }
+  data_02085a7c = param_6;
+  data_02085a20 = 1;
+  data_02085a84 = param_2;
+  func_020131fc(param_1, c);
+  data_02088f48.func_02007bfc();
+  data_02085ac0 = param_17;
+  func_02006b64();
+  GX_LoadBGPltt(data_02085a68, 0, 2);
 }
 
 u32 func_0200693c(void) {
@@ -235,17 +244,16 @@ void func_02006438(u16 *a, u16 b, s8 c) {
     *a = b + c;
 }
 
-// non-matching: the character is reloaded in the loop body in the original (separate ldrsb for the argument and the loop test); compiled loop is 1 word shorter
 void func_020063f8(u16 *a, u16 b, const char *c) {
-    s32 d;
-
+  s32 d;
+  d = *c;
+  while (d != 0)
+  {
+    func_02006438(a, b, *(c++));
+    a++;
     d = *c;
-    while (d != 0) {
-        func_02006438(a, b, *c);
-        c++;
-        a++;
-        d = *c;
-    }
+  }
+
 }
 
 void func_020063c4(u16 *a, u16 b, const char *c, char *d) {
@@ -266,36 +274,25 @@ void func_02006370(UnkStruct_02005eb0 *a, u16 *b, const char *c, ...) {
     func_020063c4(b, a->mUnk_02, c, d);
 }
 
-// non-matching: the data_02094510 select is emitted after the first compare and the returns merge differently (12 words differ)
 BOOL func_02006300(u32 a, u32 b) {
     u32 c;
     u32 d;
     u32 e;
     u32 f;
-
     c = a + b;
     d = func_0206621c();
     e = d + 0x4000;
-    if (data_02094510 != 0) {
-        f = (u32) data_027e0000;
-    } else {
-        f = 0x023ff000;
+    f = (data_02094510 != 0) ? ((s32) data_027e0000) : (0x023ff000);
+    if (a >= 0x2000000 && c <= f || d <= a && c <= e) {
+        return 1;
     }
-    if (a >= 0x2000000 && c <= f) {
-        return TRUE;
-    }
-    if (d <= a && c <= e) {
-        return TRUE;
-    }
-    return FALSE;
+    return 0;
 }
 
-// non-matching: loop tail order, lsr of the toggled value comes before the 16-byte advance (2 words differ)
 void func_0200626c(u16 *a, u32 b, u32 c) {
     u16 d;
     u32 *e;
     u32 *f;
-
     c &= ~3;
     d = 0xd000;
     e = (u32 *) (b & ~3);
@@ -312,9 +309,9 @@ void func_0200626c(u16 *a, u32 b, u32 c) {
         }
         g.mUnk_02 = d;
         func_02006370(&g, a, data_02039960, *e);
-        d ^= 0x3000;
-        e++;
         a += 8;
+        d ^= 0x3000;
+        e += 1;
     } while (e < f);
 }
 

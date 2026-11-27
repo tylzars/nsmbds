@@ -181,12 +181,15 @@ u32 func_02047694(void) {
     return data_0208b7f4;
 }
 
-// non-matching: result select emits moveq 1 then movne 0, original emits movne 0 then moveq 1
 u32 func_020476a4(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(func_02047ed4());
     }
-    return func_02070e48(func_020476ec, 0) == 2;
+    if (func_02070e48(func_020476ec, 0) != 2) {
+        return 0;
+    } else {
+        return 1;
+    }
 }
 
 void func_020476ec(u16 *a) {
@@ -195,12 +198,15 @@ void func_020476ec(u16 *a) {
     }
 }
 
-// non-matching: result select emits moveq 1 then movne 0, original emits movne 0 then moveq 1
 u32 func_02047708(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(0);
     }
-    return func_02070e48(func_02047750, 1) == 2;
+    if (func_02070e48(func_02047750, 1) != 2) {
+        return 0;
+    } else {
+        return 1;
+    }
 }
 
 void func_02047750(u16 *a) {
@@ -283,37 +289,42 @@ L_done:
     return r;
 }
 
-// non-matching: the constant 1 for the table flag is copied from the earlier 1 (mov r8, r5), original loads a fresh mov r7, #1 and the zero register is r8 not r7
-u32 func_02047a94(s32 a) {
-    u64 t;
+u32 func_02047a94(s32 a)
+{
+  u64 t;
+  data_0208b7dc = 1;
+  MI_CpuFill8(data_0208b848, 0, 16);
+  MI_CpuFill8(data_0208c0c0, 0, 0x300);
+  data_0208b7b8 = 0;
+  data_0208b798 = 0;
+  data_0208b7e8 = 0;
+  data_02085200 = 1;
+  data_0208b7e4 = 0;
+  data_0208b7a0 = 0;
+  if (func_0204abc0() == 0)
+  {
+    return 0;
+  }
+  if (a != 0)
+  {
+    func_0204a960(func_02047bdc);
+  }
+  if (func_02070504(func_02047c90) != 0)
+  {
+    func_02046ca4();
+    return 0;
+  }
+  t = func_01ffa9a0();
+  while (func_0204afcc() != 1)
+  {
+    if (func_020473bc_inline(t))
+    {
+      func_02046ca4();
+      return 0;
+    }
+  }
 
-    data_0208b7dc = 1;
-    MI_CpuFill8(data_0208b848, 0, 16);
-    MI_CpuFill8(data_0208c0c0, 0, 0x300);
-    data_02085200 = 1;
-    data_0208b7b8 = 0;
-    data_0208b798 = 0;
-    data_0208b7e8 = 0;
-    data_0208b7e4 = 0;
-    data_0208b7a0 = 0;
-    if (func_0204abc0() == 0) {
-        return 0;
-    }
-    if (a != 0) {
-        func_0204a960(func_02047bdc);
-    }
-    if (func_02070504(func_02047c90) != 0) {
-        func_02046ca4();
-        return 0;
-    }
-    t = func_01ffa9a0();
-    while (func_0204afcc() != 1) {
-        if (func_020473bc_inline(t)) {
-            func_02046ca4();
-            return 0;
-        }
-    }
-    return 1;
+  return 1;
 }
 
 u32 func_02047bdc(u8 *a) {
@@ -357,14 +368,13 @@ void func_02047cac(void) {
     }
 }
 
-// non-matching: original keeps the base pointer in r4 (add r0, r4, #1024; mov r2, r4), ours loads data_0208c3c0 and data_0208c3c0+0x400 from separate pool words
-void func_02047cf0(void) {
-    Unk0208c3c0 *p = &data_0208c3c0;
-
-    p->mUnk_4c4 = 0;
-    p->mUnk_4c0 = p->mUnk_4c4;
-    func_020651e4(p->mUnk_400, func_02047d48, p, p->mUnk_400, 0x400, 15);
-    func_02064fcc(p->mUnk_400);
+void func_02047cf0(void)
+{
+  Unk0208c3c0 * const p = &data_0208c3c0;
+  p->mUnk_4c4 = 0;
+  p->mUnk_4c0 = p->mUnk_4c4;
+  func_020651e4(p->mUnk_400, func_02047d48, p, p->mUnk_400, 0x400, 15);
+  func_02064fcc(p->mUnk_400);
 }
 
 // non-matching: zero in r7, q+0x3000 in r6, r in sl, i in r9, not zero in r6, q+0x3000 in r7, r in r9, i in sl; the i loop forms &r->mUnk_c0[off] by add

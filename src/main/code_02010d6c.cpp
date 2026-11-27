@@ -68,48 +68,49 @@ BOOL UnkStruct_02011968::func_0201189c(u32 a, u32 b, u8 *c) {
     return 0;
 }
 
-// non-matching: the return value and the zero flag are in swapped registers (r1 and r2), the same 23 words differ by that swap alone
 u8 UnkStruct_02011968::func_020117c0() {
     u8 r;
     u8 f;
     u8 s;
     u8 i;
     Unk02088ab4A *e;
-
     f = 0;
     r = 0;
     s = mUnk_26;
     switch (s) {
-    case 0:
-        i = mUnk_25;
-        if (mUnk_04[i].mUnk_05 == 0) {
-            f = 1;
-        }
-        if (!f) {
-            mUnk_26++;
-            r = mUnk_04[i].mUnk_05;
-        }
-        break;
-    case 1:
-        r = mUnk_04[mUnk_25].mUnk_04;
-        mUnk_26 = s + 1;
-        break;
-    case 2:
-        e = &mUnk_04[mUnk_25];
-        r = *e->mUnk_00;
-        e->mUnk_04--;
-        if (e->mUnk_04 == 0) {
-            e->mUnk_05 = 0;
-            mUnk_25++;
-            if (mUnk_25 >= 4) {
-                mUnk_25 = 0;
+        case 0:
+            i = mUnk_25;
+            i = (u8) i;
+            f = mUnk_04[i].mUnk_05 == 0;
+            if (!f) {
+                i = mUnk_25;
+                r = mUnk_04[i].mUnk_05;
+                mUnk_26++;
             }
-            mUnk_26 = 0;
-        } else {
-            e->mUnk_00++;
-        }
-        break;
+            break;
+
+        case 1:
+            r = mUnk_04[mUnk_25].mUnk_04;
+            mUnk_26 = s + 1;
+            break;
+
+        case 2:
+            e = &mUnk_04[mUnk_25];
+            r = *e->mUnk_00;
+            e->mUnk_04--;
+            if (e->mUnk_04 == 0) {
+                e->mUnk_05 = 0;
+                mUnk_25++;
+                if (mUnk_25 >= 4) {
+                    mUnk_25 = 0;
+                }
+                mUnk_26 = 0;
+            } else {
+                e->mUnk_00++;
+            }
+            break;
     }
+
     return r;
 }
 

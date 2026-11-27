@@ -16,20 +16,18 @@ u32 UnkStruct_0201a544::func_0201a784(s32 a) {
     return (this->*data_0208ae6c[mUnk_08->mUnk_20])(a);
 }
 
-// non-matching: load order at the start differs (the pointer word and the flag byte loaded in swapped registers r1/r2, the zero result and the length computed in swapped order, result in lr instead of r2)
 u32 UnkStruct_0201a544::func_0201a6f0(s32 a) {
     UnkStruct_02019c18 *o;
     s32 k;
     u32 r;
     u32 f;
     s32 e;
-
     o = (UnkStruct_02019c18 *) mUnk_08;
     mUnk_10 += a;
     r = 0;
     k = mUnk_00->mUnk_94;
-    f = o->mUnk_23 & 2;
     e = o->mUnk_14 - (k << 1);
+    f = o->mUnk_23 & 2;
     if (f != 0) {
         k = 0;
     } else {
@@ -229,23 +227,21 @@ void UnkStruct_02019c18::func_0201a2f8(Unk02019d20 *a, s32 b, s32 c, s32 d, s32 
     func_0201a1fc();
 }
 
-// non-matching: ours needs two more saved registers (r8, r9) and a stack word, size 0x104 vs 0xfc; the sine and cosine words are kept in different registers
 void UnkStruct_02019c18::func_0201a1fc() {
-    Unk02019e18 *v = &mUnk_04->mUnk_5c;
+    Unk02019e18 *v;
     u32 a = ((u16) mUnk_58 >> 4) * 2;
     s32 s = data_02080304[a];
     s32 c;
-
-    mUnk_28.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) (((s64) mUnk_4c * s + 0x800) >> 12);
+    v = &mUnk_04->mUnk_5c;
+    mUnk_28.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) ((s64) mUnk_4c * s + 0x800 >> 12);
     c = data_02080304[a + 1];
-    mUnk_28.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) (((s64) mUnk_4c * c + 0x800) >> 12);
-    mUnk_34.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) (((s64) mUnk_50 * s + 0x800) >> 12);
-    mUnk_34.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) (((s64) mUnk_50 * c + 0x800) >> 12);
+    mUnk_28.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) ((s64) mUnk_4c * c + 0x800 >> 12);
+    mUnk_34.mUnk_04 = mUnk_40.mUnk_04 + v->mUnk_04 - (s32) ((s64) mUnk_50 * s + 0x800 >> 12);
+    mUnk_34.mUnk_08 = mUnk_40.mUnk_08 + v->mUnk_08 + (s32) ((s64) mUnk_50 * c + 0x800 >> 12);
     func_0201a0e4();
     mUnk_24 = 0;
 }
 
-// non-matching: one instruction, the and of the masked sum has its operands swapped (and r1, r5, r1 instead of and r1, r1, r5)
 void UnkStruct_02019c18::func_0201a0e4() {
     u32 a = (u16) mUnk_58 >> 4;
     s32 s = data_02080304[a * 2];
@@ -254,22 +250,22 @@ void UnkStruct_02019c18::func_0201a0e4() {
     Unk02019e18 *v;
     u32 m;
     s32 x;
-
-    if (p == NULL) {
+    s32 d;
+    if (p == 0) {
         return;
     }
     do {
         s32 b = p->mUnk_10;
         v = &p->mUnk_00->mUnk_5c;
         m = data_02085aa4;
-        x = (s32) (((s64) b * s + 0x800) >> 12);
-        v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_34.mUnk_04 - x) & m);
-        v->mUnk_08 = mUnk_34.mUnk_08 + (s32) (((s64) b * c + 0x800) >> 12);
+        x = (s32) ((s64) b * s + 0x800 >> 12);
+        d = mUnk_34.mUnk_04 - x;
+        v->mUnk_04 = (v->mUnk_04 & ~m) + (d & m);
+        v->mUnk_08 = mUnk_34.mUnk_08 + (s32) ((s64) b * c + 0x800 >> 12);
         p = p->mUnk_04;
-    } while (p != NULL);
+    } while (p != 0);
 }
 
-// non-matching: one instruction, the and of the masked sum has its operands swapped (and r5, r8, r5 instead of and r5, r5, r8)
 void UnkStruct_02019c18::func_0201a034(UnkStruct_0201a544 *a) {
     Unk02019d20 *t = a->mUnk_00;
     u32 i = (u16) mUnk_58 >> 4;
@@ -277,13 +273,14 @@ void UnkStruct_02019c18::func_0201a034(UnkStruct_0201a544 *a) {
     s32 y;
     u32 m;
     Unk02019e18 *v;
-
-    y = -(s32) (((s64) b * data_02080304[i * 2] + 0x800) >> 12);
+    u32 c;
+    y = -((s32) ((s64) b * data_02080304[i * 2] + 0x800 >> 12));
     m = data_02085aa4;
     v = &t->mUnk_5c;
-    v->mUnk_04 = (v->mUnk_04 & ~m) + ((mUnk_34.mUnk_04 + y) & m);
+    c = mUnk_34.mUnk_04 + y;
+    v->mUnk_04 = (v->mUnk_04 & ~m) + (c & m);
     v->mUnk_04 = mUnk_34.mUnk_04 + y;
-    v->mUnk_08 = mUnk_34.mUnk_08 + (s32) (((s64) b * data_02080304[i * 2 + 1] + 0x800) >> 12);
+    v->mUnk_08 = mUnk_34.mUnk_08 + (s32) ((s64) b * data_02080304[i * 2 + 1] + 0x800 >> 12);
 }
 
 void UnkStruct_02019c18::func_0201a020(s16 a) {
@@ -347,20 +344,17 @@ void UnkStruct_02019c88::func_02019e18() {
     mUnk_24 = 0;
 }
 
-// non-matching: the original hoists the element size 12 into a register (r8) and keeps the data_02080304 base in r9 with a 4 byte stack pad, size 0xf8; ours rebuilds 12 in the loop, size 0xec, registers shifted
 void UnkStruct_02019c88::func_02019d20() {
-    UnkStruct_0201a544 *p = (UnkStruct_0201a544 *) mUnk_10;
-    u8 i;
     s32 b;
     u32 a;
-    s32 s;
-    s32 c;
     Unk02019e18 *v;
-
-    if (p == NULL) {
+    u8 i;
+    UnkStruct_0201a544 *p = (UnkStruct_0201a544 *) mUnk_10;
+    if (p == 0) {
         return;
     }
     do {
+        s32 d;
         i = p->mUnk_1a;
         b = p->mUnk_14;
         if (mUnk_58[i] == 0) {
@@ -373,13 +367,12 @@ void UnkStruct_02019c88::func_02019d20() {
             } while (mUnk_58[i] == 0);
         }
         a = (u16) func_02019ee8(i) >> 4;
-        s = data_02080304[a * 2];
-        c = data_02080304[a * 2 + 1];
         v = &p->mUnk_00->mUnk_5c;
-        v->mUnk_04 = mUnk_28[i].mUnk_04 + (s32) (((s64) b * s + 0x800) >> 12);
-        v->mUnk_08 = mUnk_28[i].mUnk_08 - (s32) (((s64) b * c + 0x800) >> 12);
+        d = (s32) ((s64) b * data_02080304[a * 2] + 0x800 >> 12);
+        v->mUnk_04 = mUnk_28[i].mUnk_04 + d;
+        v->mUnk_08 = mUnk_28[i].mUnk_08 - (s32) ((s64) b * data_02080304[a * 2 + 1] + 0x800 >> 12);
         p = p->mUnk_04;
-    } while (p != NULL);
+    } while (p != 0);
 }
 
 s32 UnkStruct_0201a524::func_v2() {

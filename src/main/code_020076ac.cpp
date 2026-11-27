@@ -155,70 +155,80 @@ void UnkStruct_020076ac::func_02007b90() {
     }
 }
 
-// non-matching: the read-modify-write through data_027e0000 uses r1 for the pointer and r0 for the value (original: base+0x3000 in r0, value in r1); 4 words differ
 void func_02007af8(void) {
-    u32 v;
-    u32 w;
-    u32 l;
-    u32 *r;
-
-    l = reg_GX_VCOUNT;
-    if ((s32) l < 192) {
-        v = data_02085c38[l];
-        reg_G2_WIN0H = ((v << 8) & 0xff00) | 0x80;
-        reg_G2_WIN0V = 192;
-        w = data_02085c38[l];
-        reg_G2_WIN1H = ((256 - w) & 0xff) | 0x8000;
-        reg_G2_WIN1V = 192;
-    }
-    r = (u32 *) ((u32) data_027e0000 + 0x3000);
-    r[0x3fe] |= 2;
+  u32 v;
+  u32 w;
+  u32 l;
+  u32 a;
+  l = *((vu16 *) 0x04000006);
+  if ((s32) l < 192)
+  {
+    v = data_02085c38[l];
+    *((vu16 *) 0x04000040) = v << 8 & 0xff00 | 0x80;
+    *((vu16 *) 0x04000044) = 192;
+    w = data_02085c38[l];
+    *((vu16 *) 0x04000042) = 256 - w & 0xff | 0x8000;
+    *((vu16 *) 0x04000046) = 192;
+  }
+  a = (u32) data_027e0000;
+  a = (s32) a;
+  ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
 }
 
-// non-matching: the clear loop for the flags&1==0 branch counts in r1 with the pointer in r2 (original: counter r2, pointer r1); 6 words differ
 void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
-    u16 t;
-    u32 v;
-    s32 i;
+  u16 t;
+  u32 v;
+  s32 i;
+  s32 a;
+  *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0xe000 | 0x6000;
+  v = *((vu16 *) 0x04000048) & ~0x3f | 0x1f;
+  v |= 0x20;
+  *((vu16 *) 0x04000048) = v;
+  v = *((vu16 *) 0x04000048) & ~0x3f00 | 0x1f00;
+  v |= 0x2000;
+  *((vu16 *) 0x04000048) = v;
+  *((vu16 *) 0x0400004a) &= ~0x3f;
+  if (v1 & 1)
+  {
+    *((vu16 *) 0x04000040) = 0x8080;
+    *((vu16 *) 0x04000044) = 0;
+    *((vu16 *) 0x04000042) = 0;
+    *((vu16 *) 0x04000046) = 0;
+    for (i = 0; i < 192; i++)
+    {
+      data_02085c38[i] = 0x80;
+    }
 
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x6000;
-    v = (reg_G2_WININ & ~0x3f) | 0x1f;
-    v |= 0x20;
-    reg_G2_WININ = v;
-    v = (reg_G2_WININ & ~0x3f00) | 0x1f00;
-    v |= 0x2000;
-    reg_G2_WININ = v;
-    reg_G2_WINOUT &= ~0x3f;
-    if (v1 & 1) {
-        reg_G2_WIN0H = 0x8080;
-        reg_G2_WIN0V = 0;
-        reg_G2_WIN1H = 0;
-        reg_G2_WIN1V = 0;
-        for (i = 0; i < 192; i++) {
-            data_02085c38[i] = 0x80;
-        }
-    } else {
-        reg_G2_WIN0H = 0x80;
-        reg_G2_WIN0V = 0xc0;
-        reg_G2_WIN1H = 0x8000;
-        reg_G2_WIN1V = 0xc0;
-        for (i = 0; i < 192; i++) {
-            data_02085c38[i] = 0;
-        }
+  }
+  else
+  {
+    *((vu16 *) 0x04000040) = 0x80;
+    *((vu16 *) 0x04000044) = 0xc0;
+    *((vu16 *) 0x04000042) = 0x8000;
+    *((vu16 *) 0x04000046) = 0xc0;
+    for (a = 0; a < 192; a++)
+    {
+      data_02085c38[a] = 0;
     }
-    switch (mUnk_5c0[v2]) {
+
+  }
+  switch (mUnk_5c0[v2])
+  {
     case 1:
+
     case 2:
-        t = reg_OS_IME;
-        reg_OS_IME = 0;
-        func_01ffa6f0(2, func_02007af8);
-        OS_EnableIrqMask(2);
-        func_02060e68(1);
-        t = reg_OS_IME;
-        reg_OS_IME = 1;
-        func_020076ac(v2);
-        break;
-    }
+      t = *((vu16 *) 0x04000208);
+      *((vu16 *) 0x04000208) = 0;
+      func_01ffa6f0(2, func_02007af8);
+      OS_EnableIrqMask(2);
+      func_02060e68(1);
+      t = *((vu16 *) 0x04000208);
+      *((vu16 *) 0x04000208) = 1;
+      func_020076ac(v2);
+      break;
+
+  }
+
 }
 
 // non-matching: case 0 has v in r2 with `asr r1, r0, #12` before `lsl r0, r2, #7`, not v in r1 with `lsl r1, r1, #7` before `asr r0, r0, #12`; p is in r5 (case 1) and r6 (case 2), not r2 and r3; case 2 has `movmi r9, r1` for w, not `ldrmi r2, [sp]`, and no `str r8, [sp]` before the loop; size 0x2bc vs 0x2c4

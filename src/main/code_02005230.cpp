@@ -350,107 +350,141 @@ void func_020054bc(void) {
     }
 }
 
-// non-matching: 0x288 bytes vs 0x28c; the original sets a flag register to 0 and conditionally to 1 (mov r0, #0 / movne r0, r4) before the test of a, we branch
 void func_02005230(void) {
-    u8 a;
-    u8 b;
-    s32 c;
-    BOOL d;
-    u8 e;
-    BOOL f;
-    BOOL g;
-    u16 h;
-    u8 i;
-    BOOL j;
-
-    a = data_020887fc;
-    b = data_0208596c;
-    c = data_0208597c;
-    d = TRUE;
-    j = FALSE;
-    if (a != 0) {
-        j = a != 9;
+  u8 a;
+  u8 b;
+  s32 c;
+  BOOL d;
+  u8 e;
+  BOOL f;
+  BOOL g;
+  u16 h;
+  u8 i;
+  BOOL j;
+  a = data_020887fc;
+  b = data_0208596c;
+  c = data_0208597c;
+  d = 1;
+  j = 0;
+  if (a != 0)
+  {
+    j = a != 9;
+  }
+  if (!j)
+  {
+    if (func_02046080() == 0)
+    {
+      d = 0;
     }
-    if (!j) {
-        if (func_02046080() == 0) {
-            d = FALSE;
-        }
+  }
+  if (d)
+  {
+    data_02085974 |= 2;
+  }
+  else
+  {
+    data_02085974 &= ~2;
+  }
+  e = data_02085974;
+  f = (e & ~0x1f) != 0;
+  g = (e & 0x1f) != 0;
+  h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
+  i = data_02039810;
+  d = (h & 0x8000) >> 15;
+  if (b == 0 && d != 0 && !f)
+  {
+    data_02039814();
+    func_020055cc();
+    b = 1;
+  }
+  if (b == 1)
+  {
+    c = data_0203981c();
+    b = 2;
+  }
+  if (b == 2)
+  {
+    if (!d)
+    {
+      func_02005510();
+      b = 5;
+      c = 1;
     }
-    if (d) {
-        data_02085974 |= 2;
-    } else {
-        data_02085974 &= ~2;
+    else
+      if (c <= 0)
+    {
+      if (g)
+      {
+        PM_SetLCDPower(0);
+      }
+      b = 3;
     }
-    e = data_02085974;
-    f = (e & ~0x1f) != 0;
-    g = (e & 0x1f) != 0;
-    h = SYSTEM_WORK->mButtonXY;
-    i = data_02039810;
-    d = (h & 0x8000) >> 15;
-    if (b == 0 && d != 0 && !f) {
-        data_02039814();
-        func_020055cc();
-        b = 1;
+    else
+    {
+      c -= i;
     }
-    if (b == 1) {
-        c = data_0203981c();
-        b = 2;
+  }
+  if (b == 3)
+  {
+    data_02085978 = 1;
+    data_02085980 = 0;
+    if (!g)
+    {
+      func_020054bc();
+      func_0206ccf0(12, 0, 0);
+      b = 4;
     }
-    if (b == 2) {
-        if (!d) {
-            func_02005510();
-            b = 5;
-            c = 1;
-        } else if (c <= 0) {
-            if (g) {
-                PM_SetLCDPower(0);
-            }
-            b = 3;
-        } else {
-            c -= i;
-        }
+    else
+      if (!d)
+    {
+      b = 4;
     }
-    if (b == 3) {
-        data_02085978 = 1;
-        data_02085980 = 0;
-        if (!g) {
-            func_020054bc();
-            func_0206ccf0(12, 0, 0);
-            b = 4;
-        } else if (!d) {
-            b = 4;
-        }
+  }
+  if (b == 4)
+  {
+    if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1)
+    {
+      func_02005510();
+      b = 5;
+      c = 1;
     }
-    if (b == 4) {
-        if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1) {
-            func_02005510();
-            b = 5;
-            c = 1;
-        }
+  }
+  if (b == 5)
+  {
+    if (c <= 0)
+    {
+      if (!f)
+      {
+        c = data_02039820();
+        b = 6;
+      }
     }
-    if (b == 5) {
-        if (c > 0) {
-            c -= i;
-        } else if (!f) {
-            c = data_02039820();
-            b = 6;
-        }
+    else
+    {
+      c -= i;
     }
-    if (b == 6) {
-        if (c > 0) {
-            c -= i;
-        } else {
-            data_02039818();
-            b = 0;
-        }
+  }
+  if (b == 6)
+  {
+    if (c > 0)
+    {
+      c -= i;
     }
-    if (data_02085978 != 0 && !d) {
-        data_02085980 += i;
-        if (data_02085980 >= 30) {
-            data_02085978 = 0;
-            data_02085980 = 0;
-        }
+    else
+    {
+      data_02039818();
+      b = 0;
     }
-    data_0208596c = b;
-    data_0208597c = c;
+  }
+  if (data_02085978 != 0 && !d)
+  {
+    data_02085980 += i;
+    if (data_02085980 >= 30)
+    {
+      data_02085978 = 0;
+      data_02085980 = 0;
+    }
+  }
+  data_0208596c = b;
+  data_0208597c = c;
 }

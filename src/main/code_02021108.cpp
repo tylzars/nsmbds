@@ -63,19 +63,18 @@ void func_02021bf0(Unk020218e0 *a) {
     a->mUnk_00 = 0;
 }
 
-// non-matching: the pool load of the 0x708 offset comes after the zero move instead of before it (2 instructions swapped)
 void func_02021bac(Unk02021bac *a) {
     Unk020218e0 *p = a->mUnk_08;
-    s32 i = 0;
+    s32 i;
     Unk020218e0 *e = &a->mUnk_08[64];
     do {
         p->mUnk_00 = 0;
         p++;
-    } while (p != e);
+    } while (p != &a->mUnk_08[64]);
     a->mUnk_00 = 0;
     a->mUnk_04 = 0;
-    for (; i < 16; i++) {
-        a->mUnk_708[i] = NULL;
+    for (i = 0; i < 16; i++) {
+        a->mUnk_708[i] = 0;
     }
 }
 
@@ -263,19 +262,19 @@ s32 func_02021580(u32 *a) {
     return 0;
 }
 
-// non-matching: the compiler forms a pointer into data_0208b4c8 for the second byte (21 words differ, register use and loop shape)
 s32 func_02021514(u32 *a) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        Unk02021514 *p = &data_0208b4c8[i];
-        s32 t = data_0208b4c8[i].mUnk_00 != 0 && p->mUnk_01 != 0;
+        Unk02021514 *p = &data_0208b4c8[(s64) i];
+        s32 t = data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[(s64) i].mUnk_01 != 0;
         if (t != 0) {
-            if (a != NULL) {
+            if (a != 0) {
                 *a = i;
             }
             return 1;
         }
     }
+
     return 0;
 }
 

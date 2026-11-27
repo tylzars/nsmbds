@@ -10,14 +10,13 @@ extern void func_02069af8(FSArchive *a);
 extern BOOL func_02069b90(FSArchive *a, const u8 *b, u32 c);
 extern u32 func_0207d4f0(const u8 *a);
 
-// non-matching: block kinds are compared with conditional moves and the loop counter / block pointer registers differ
 u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     Unk02056aecA *d;
     Unk02056aecA *e;
     u8 *f;
     s32 h;
     Unk02056aecA *g;
-
+    u8 *i;
     d = 0;
     e = 0;
     f = 0;
@@ -27,22 +26,27 @@ u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     g = (Unk02056aecA *) ((u8 *) c + ((NNSiFndArchiveHeader *) c)->mHeaderSize);
     for (h = 0; h < ((NNSiFndArchiveHeader *) c)->mDataBlocks; h++) {
         switch (g->mUnk_00) {
-        case 0x46415442:
-            d = g;
-            break;
-        case 0x46494d47:
-            f = (u8 *) g;
-            break;
-        case 0x464e5442:
-            e = g;
-            break;
+            case 0x46415442:
+                d = g;
+                break;
+
+            case 0x464e5442:
+                e = g;
+                break;
+
+            case 0x46494d47:
+                f = (u8 *) g;
+                break;
         }
+
         g = (Unk02056aecA *) ((u8 *) g + g->mUnk_04);
     }
+
     FS_InitArchive(&a->mUnk_00);
     a->mUnk_5c = c;
     a->mUnk_60 = d;
-    f += 8;
+    i = f + 8;
+    f = i;
     a->mUnk_64 = f;
     if (!func_02069b90(&a->mUnk_00, b, func_0207d4f0(b))) {
         return 0;
@@ -98,38 +102,45 @@ NNSFndHeapHandle func_02056a10(NNSFndHeapHandle a, void *b, u16 c) {
     return a;
 }
 
-// non-matching: flag test and the size subtraction are scheduled in another order
 void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     u8 *d;
     u8 *e;
     u8 *f;
-
+    u32 g;
     f = a->mHeadAllocator;
-    d = (u8 *) (~(c - 1) & ((c - 1) + (u32) f));
+    d = (u8 *) (~(c - 1) & c - 1 + (u32) f);
     e = (u8 *) (b + (u32) d);
     if (e > a->mTailAllocator) {
         return 0;
     }
+    g = e - f;
     if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        func_02066e98(0, f, e - f);
+        func_02066e98(0, f, g);
     }
     a->mHeadAllocator = e;
     return d;
 }
 
-// non-matching: operation order of the aligned tail (mvn, sub, ldr head) differs
-void *func_02056940(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
-    u8 *d;
-    u8 *e;
+static inline void func_02056940_inline(s32 a, void *b, u32 c) {
+    func_02066e98(a, b, c);
+}
 
-    e = a->mTailAllocator;
-    d = (u8 *) (((u32) e - b) & ~(c - 1));
-    if (d < a->mHeadAllocator) {
-        return 0;
-    }
-    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        func_02066e98(0, d, e - d);
-    }
-    a->mTailAllocator = d;
-    return d;
+void *func_02056940(NNSiFndFrmHeapHead *a, u32 b, u32 c)
+{
+  u8 *d;
+  u8 *e;
+  u32 f;
+  e = a->mTailAllocator;
+  d = (u8 *) ((u32) e - b & ~(c - 1));
+  if (d < a->mHeadAllocator)
+  {
+    return 0;
+  }
+  f = e - d;
+  if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1)
+  {
+    func_02056940_inline(0, d, (s32) f);
+  }
+  a->mTailAllocator = d;
+  return d;
 }

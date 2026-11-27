@@ -473,33 +473,43 @@ s32 func_0205f4e4(SNDWaveArc *a, SNDBankData *b, u32 c, void *d, void *e) {
     return 1;
 }
 
-// non-matching: the wave offset pointer is computed before the SND_GetWaveDataCount call (and its operands are scheduled differently) where the original computes it after; same instructions otherwise
-s32 func_0205f5a8(SNDWaveArc *a, u32 b, u32 c, void *d) {
-    u32 z;
-    u32 s;
-    u32 *q;
-    void *p;
+static inline u32 func_0205f5a8_inline(u32 * q) {
+    return *((volatile u32 *) (&q[16]));
+}
 
-    if (SND_GetWaveDataAddress(a, b) != 0) {
-        return 1;
-    }
-    q = (u32 *) a + (a->mWaveCount + b);
-    z = b < SND_GetWaveDataCount(a) - 1 ? q[16] : a->mFileSize;
-    s = q[15];
-    z = z - s;
-    if (d == 0) {
-        return 0;
-    }
-    p = func_0205f320(d, z + 32, func_0205f688, a, b);
-    if (p == 0) {
-        return 0;
-    }
-    if (z != func_0205ea60(c, p, z, s)) {
-        return 0;
-    }
-    DC_StoreRange(p, z);
-    SND_SetWaveDataAddress(a, b, p);
+s32 func_0205f5a8(SNDWaveArc *a, u32 b, u32 c, void *d)
+{
+  u32 z;
+  u32 s;
+  u32 *q;
+  void *p;
+  u32 e;
+  if (SND_GetWaveDataAddress(a, b) != 0)
+  {
     return 1;
+  }
+  q = (u32 *) a;
+  e = SND_GetWaveDataCount(a);
+  q += a->mWaveCount + b;
+  z = (b < e - 1) ? (func_0205f5a8_inline(q)) : (a->mFileSize);
+  s = q[15];
+  z = z - s;
+  if (d == 0)
+  {
+    return 0;
+  }
+  p = func_0205f320(d, z + 32, func_0205f688, a, b);
+  if (p == 0)
+  {
+    return 0;
+  }
+  if (z != func_0205ea60(c, p, z, s))
+  {
+    return 0;
+  }
+  DC_StoreRange(p, z);
+  SND_SetWaveDataAddress(a, b, p);
+  return 1;
 }
 
 void func_0205f688(void *a, s32 b, void *c, s32 d) {

@@ -128,71 +128,75 @@ void func_0201031c(void) {
     data_020888e0.mUnk_04 = 0;
 }
 
-// non-matching: same instructions; the pointers for the first run of stores sit in lr, ip, r8, r7, r6, r5 instead of r5, lr, ip, r8, r7, r6 and the constant 4 is in r9 instead of r5, and the loads of the copied halfwords at the end are scheduled in a different order
 void func_02010444(u32 a) {
-    Unk02044444 u;
-    OwnerInfo o;
-
-    func_0204776c(0x1ff621, 0);
-    func_020116fc();
-    data_0208883c = 0;
-    data_02088840 = 0;
-    data_0208882c = 4;
-    data_0208881c = a - 1;
-    data_02088844 = 0;
-    data_02088848 = 0;
-    data_020887fc = 0;
-    data_02088814 = 0;
-    data_02088800 = 0;
-    data_02088804 = 1;
-    data_0208880c = 0;
-    data_020887f0 = 0;
-    if (func_02046c88() != 0) {
-        data_02088810 = 1;
-        MI_CpuCopy8(func_02046860(), data_0208884c, 2);
-        data_020887e8 = data_0208884c[0];
-    } else {
-        data_02088810 = 0;
-        MI_CpuFill8(data_0208884c, 0, 2);
-        OS_GetOwnerInfo(&o);
-        data_020887e8 = o.mLanguage;
-    }
-    data_020887f4 = 0;
-    data_020887f8 = 0;
-    data_02088830 = 0;
-    data_02088838 = 0;
-    data_02088828 = 0;
-    data_02088820 = 1;
-    data_02088834 = 0;
-    data_02088824 = 0;
-    data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
-    MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
-    data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
-    MI_CpuFill8(data_02088854, 0, data_0208882c);
-    MI_CpuFill8(&data_020888e0, 0, 0x3e);
-    data_020888e0.mUnk_04 = 0;
-    data_020888e0.mUnk_02 = func_02044644();
-    u = func_02010094_inline();
-    data_02088818 |= 2;
-    data_020888e0.mUnk_05 = u.mUnk_04;
-    data_020888e0.mUnk_06 = u.mUnk_00;
-    data_020888e0.mUnk_07 = u.mUnk_02;
+  Unk02044444 u;
+  OwnerInfo o;
+  func_0204776c(0x1ff621, 0);
+  func_020116fc();
+  data_0208883c = 0;
+  data_02088840 = 0;
+  data_0208882c = 4;
+  data_02088844 = 0;
+  data_02088848 = 0;
+  data_020887fc = 0;
+  data_02088814 = 0;
+  data_02088800 = 0;
+  data_0208881c = a - 1;
+  data_02088804 = 1;
+  data_0208880c = 0;
+  data_020887f0 = 0;
+  if (func_02046c88() != 0)
+  {
+    data_02088810 = 1;
+    MI_CpuCopy8(func_02046860(), data_0208884c, 2);
+    data_020887e8 = data_0208884c[0];
+  }
+  else
+  {
+    data_02088810 = 0;
+    MI_CpuFill8(data_0208884c, 0, 2);
+    OS_GetOwnerInfo(&o);
+    data_020887e8 = o.mLanguage;
+  }
+  data_020887f4 = 0;
+  data_020887f8 = 0;
+  data_02088830 = 0;
+  data_02088838 = 0;
+  data_02088828 = 0;
+  data_02088820 = 1;
+  data_02088834 = 0;
+  data_02088824 = 0;
+  data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
+  MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
+  data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
+  MI_CpuFill8(data_02088854, 0, data_0208882c);
+  MI_CpuFill8(&data_020888e0, 0, 0x3e);
+  data_020888e0.mUnk_04 = 0;
+  data_020888e0.mUnk_02 = func_02044644();
+  u = func_02010094_inline();
+  data_020888e0.mUnk_05 = u.mUnk_04;
+  data_02088818 |= 2;
+  data_020888e0.mUnk_06 = u.mUnk_00;
+  data_020888e0.mUnk_07 = u.mUnk_02;
 }
 
 
-// non-matching: 8 bytes larger; the two BOOL values of the status test are computed as one branchy chain instead of zero-initialised r5/r4 flags tested by two separate compares
 void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32)) {
-    u8 g = data_020887fc;
-    BOOL x = g != 0 && g != 9;
-    BOOL y = x && g != 8;
-
-    if (y) {
-        return;
-    }
-    data_02088860 = a;
-    data_02088864 = b;
-    data_02088868 = c;
-    data_02088818 |= 4;
+  u16 g = data_020887fc;
+  BOOL y = 0;
+  BOOL x = (u16) g != 0 && g != 9;
+  if (x && (u16) g != 8)
+  {
+    y = 1;
+  }
+  if (y)
+  {
+    return;
+  }
+  data_02088860 = a;
+  data_02088864 = b;
+  data_02088868 = c;
+  data_02088818 |= 4;
 }
 
 BOOL func_020106d4(Unk020106d4 *a) {
@@ -219,21 +223,22 @@ BOOL func_02010740(Unk02010740 *a) {
     return r;
 }
 
-// non-matching: 12 bytes smaller; the original keeps the empty-slot test as a zero-initialised flag in lr tested by a separate compare and the state==2 test as a moveq/movne flag, ours folds both into the branches
 BOOL func_02010784(Unk02010740 *a, s32 b) {
-    Unk020106d4 *e = &a->mUnk_00[b];
-
-    if (func_02010784_inline(e)) {
-        return 1;
-    }
-    if (func_02010a14_inline(a->mUnk_00[b].mUnk_14)) {
-        func_0201081c(a, b);
-        return 1;
-    }
-    if (func_020106d4(&a->mUnk_00[b]) != 0) {
-        data_0208883c |= 0x8000;
-    }
-    return 0;
+  Unk020106d4 *e = &a->mUnk_00[b];
+  if (func_02010784_inline(&a->mUnk_00[b]))
+  {
+    return 1;
+  }
+  if (func_02010a14_inline(a->mUnk_00[b].mUnk_14))
+  {
+    func_0201081c(a, b);
+    return 1;
+  }
+  if (func_020106d4(&a->mUnk_00[b]) != 0)
+  {
+    data_0208883c |= 0x8000;
+  }
+  return 0;
 }
 
 void func_0201081c(Unk02010740 *a, s32 b) {
@@ -262,25 +267,25 @@ void func_02010834(Unk02010740 *a) {
     }
 }
 
-// non-matching: 16 bytes smaller; the original builds the empty-slot test as a 0/1 value in ip (moveq 1 / mov 0) and compares it again, ours branches directly
 s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d) {
-    Unk020106d4 *e = &a->mUnk_00[a->mUnk_60];
-    s32 r = -1;
-    BOOL v1 = func_02010784_inline(e);
-
-    if (v1) {
-        e->mUnk_08 = b;
-        e->mUnk_0c = c;
-        e->mUnk_10 = d;
-        e->mUnk_00 = 0;
-        e->mUnk_14 = 1;
-        r = a->mUnk_60;
-        a->mUnk_60 = r + 1;
-        if (a->mUnk_60 >= 4) {
-            a->mUnk_60 = 0;
-        }
+  Unk020106d4 *e = &a->mUnk_00[a->mUnk_60];
+  s32 r = -1;
+  u32 v1 = func_02010784_inline(e);
+  if (v1)
+  {
+    e->mUnk_08 = b;
+    e->mUnk_0c = c;
+    e->mUnk_10 = d;
+    e->mUnk_00 = 0;
+    e->mUnk_14 = 1;
+    r = a->mUnk_60;
+    a->mUnk_60 = r + 1;
+    if (a->mUnk_60 >= 4)
+    {
+      a->mUnk_60 = 0;
     }
-    return r;
+  }
+  return r;
 }
 
 void func_02010930(Unk02010740 *a) {
@@ -361,22 +366,19 @@ u32 func_02010af0(void) {
     return 0x400150;
 }
 
-// non-matching: 8 bytes larger; the status test is a branch chain computing each flag with a mov 0 / mov 1 join, the original zero-initialises both flags first and tests them with separate compares, and a is moved to r3 instead of ip
 s32 func_02010b34(Unk02010bb0 *a, s32 b) {
-    u8 g;
-    BOOL x;
-    BOOL y;
-
-    if (a->mUnk_16 == 0) {
-        return 0;
-    }
-    g = data_020887fc;
-    x = g != 0 && g != 9;
-    y = x && g != 8;
-    if (y) {
-        return func_02010df8(a->mUnk_14, a->mUnk_15, (u8 *) b);
-    }
+  u8 g;
+  BOOL y;
+  if (a->mUnk_16 == 0)
+  {
     return 0;
+  }
+  y = (g = data_020887fc) != 0 && g != 9 && g != 8;
+  if (y)
+  {
+    return func_02010df8(a->mUnk_14, a->mUnk_15, (u8 *) b);
+  }
+  return 0;
 }
 
 void func_02010bb0(Unk02010bb0 *a, u8 b, void (*c)(u32, u32), u32 d) {

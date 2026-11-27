@@ -277,16 +277,14 @@ void func_02054b38(Vec3 *a, Vec3 *b, Unk02054c94 *c) {
     a->z = MUL_FIXED12_ROUNDED(b->z, d.z) + (MUL_FIXED12_ROUNDED(b->x, c->mUnk_88.z) + MUL_FIXED12_ROUNDED(b->y, c->mUnk_8e.z));
 }
 
-// non-matching: the sine and cosine are loaded into swapped registers (r0/r3) and the doubled index stays in r0 in the original
 void func_02054a64(s32 a, Vec3 *b, Vec3 *c) {
     s32 e;
-    s32 f;
+    s64 f;
     s32 d;
-
     d = (a >> 4) * 2;
-    e = data_02080304[d];
     f = data_02080304[d + 1];
-    b->x = MUL_FIXED12_ROUNDED(c->z, -e) + MUL_FIXED12_ROUNDED(c->x, f);
-    b->y = MUL_FIXED12_ROUNDED(c->y, 0x1000);
-    b->z = MUL_FIXED12_ROUNDED(c->z, f) + MUL_FIXED12_ROUNDED(c->x, e);
+    e = data_02080304[d];
+    b->x = (s32) ((s64) c->z * -e + 0x800 >> 12) + (s32) ((s64) c->x * f + 0x800 >> 12);
+    b->y = (s32) ((s64) c->y * 0x1000 + 0x800 >> 12);
+    b->z = (s32) ((s64) c->z * f + 0x800 >> 12) + (s32) ((s64) c->x * e + 0x800 >> 12);
 }

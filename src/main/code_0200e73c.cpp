@@ -237,19 +237,20 @@ void func_0200ec78(void) {
     data_02088830 = 0;
 }
 
-// non-matching: the loop count and the element pointer are held in swapped registers (r2/r1)
 BOOL func_0200ec2c(void) {
-    s32 i;
-    s32 n;
-    Unk02088850 *p;
-
-    for (i = 0, n = data_0208882c; i < n; i++) {
-        p = &data_02088850[i];
-        if (p->mUnk_1c != 0) {
-            return 1;
-        }
+  s32 i;
+  u8 n;
+  Unk02088850 *p;
+  for (i = 0, n = data_0208882c; i < n; i++)
+  {
+    p = &data_02088850[i];
+    if (p->mUnk_1c != 0)
+    {
+      return 1;
     }
-    return 0;
+  }
+
+  return 0;
 }
 
 u32 func_0200ebe0(void) {
