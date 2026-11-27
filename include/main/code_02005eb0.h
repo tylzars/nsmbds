@@ -107,7 +107,7 @@ extern u8 data_02085a54;
 extern u8 data_02085a70[];
 extern u32 data_02085acc;
 extern u8 data_02088c4c[][25];
-extern UnkStruct_02085aa4 data_02085aa4;
+extern u32 data_02085aa4;
 extern s32 data_02085ab0;
 extern s32 data_0203996c;
 extern u8 data_02039810;

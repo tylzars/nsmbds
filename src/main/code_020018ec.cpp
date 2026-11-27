@@ -250,7 +250,7 @@ void func_0200379c(s32 a, UnkStruct_020031f0 *b) {
     b->func_02003250(a);
 }
 
-void func_020037b4(void) {
+void func_020037b4(u32 p) {
     func_02004d90(0);
     func_020037e4(0);
     data_0208ae58 = 1;
@@ -373,5 +373,5 @@ void UnkStruct_02003878::func_02003ba0() {
     if (mUnk_58 == 0) {
         return;
     }
-    func_0200c600(data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
+    func_0200c600((Unk0200bed4Cell *) data_0203978c[4], mUnk_4c, mUnk_4e, 16, 0, 0, 0, 0, NULL, 0);
 }

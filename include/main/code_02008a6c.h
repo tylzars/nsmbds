@@ -67,7 +67,7 @@ u32 func_02008648(FSFileID *a, const u8 *b);
 void func_02007684(const void *a, u32 b);
 void func_0200765c(const void *a, u32 b);
 void func_0200984c(void);
-BOOL func_02009560(void);
+BOOL func_02009560(u32 a);
 
 void *func_02008a6c(FSFile *a, s32 b);
 s32 func_02008cd8(u32 a, void *b, u32 c);

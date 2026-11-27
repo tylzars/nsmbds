@@ -3,7 +3,7 @@
 void func_02009510(u32 p) {
     BOOL t;
 
-    if (func_02009560()) {
+    if (func_02009560(p)) {
         return;
     }
     t = SYSTEM_WORK->mWmBootBuf.mBootType == 2;

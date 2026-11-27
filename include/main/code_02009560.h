@@ -49,7 +49,6 @@ void func_02063230(void);
 }
 
 void func_020045ec(void);
-void *func_0200a234(Unk02085e30 *a, u32 b, u8 c);
 
 BOOL func_02009560(u32 a);
 void func_02009798(FSOverlayInfo *a);

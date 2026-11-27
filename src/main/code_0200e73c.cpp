@@ -110,7 +110,7 @@ void func_0200f098(u32 a) {
 void func_0200efdc(void) {
     OS_InitMessageQueue(&data_020888b0, data_02088884, 5);
     data_0208886c = data_0208b72c;
-    data_02088870 = func_02044b3c(data_0208b72c, 0x1000, -4);
+    data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
     func_020651e4(data_02088988, func_0200f098, 0, data_02088870 + 0x1000, 0x1000, 15);
     func_02064f50(data_02088988, 1024);
     func_020456c0(data_02088988, data_0208b72c);
@@ -431,16 +431,16 @@ void func_0200e7d0(Unk0200e7d0 *a, u32 b) {
     *a = s;
 }
 
-void func_0200e7c4(void) {
+void func_0200e7c4(u32 p) {
     func_02011364();
 }
 
-void func_0200e7b8(void) {
+void func_0200e7b8(u32 p) {
     func_02011344();
 }
 
-void func_0200e7ac(void) {
-    func_02011328();
+s32 func_0200e7ac(u32 p) {
+    return func_02011328();
 }
 
 void func_0200e798(void) {

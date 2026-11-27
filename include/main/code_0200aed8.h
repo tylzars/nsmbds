@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
+#include "main/code_0200ce10.h"
 
 struct Unk0208b168 {
     /* 00 */ u16 mUnk_00;
@@ -54,10 +55,10 @@ struct Unk0212f62c {
 extern Unk0208b168 *data_0208b168;
 extern s32 data_02085a7c;
 extern u32 data_020ca8d0;
-extern u32 data_020cad94[];
-extern u32 data_020cae1c[];
-extern u32 data_020cada4[];
-extern u32 data_020cad8c[];
+extern s32 data_020cad94[];
+extern s32 data_020cae1c[];
+extern s32 data_020cada4[];
+extern s32 data_020cad8c[];
 extern u16 data_020cae98[];
 extern u32 data_02085aa4;
 extern u32 data_02087700;
@@ -66,8 +67,7 @@ extern s16 data_02080304[];
 
 extern "C" {
 s32 func_020202a0(void);
-void func_02009c64(u32 a, s32 b);
-void func_0200d578(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, Unk020391e8 *g, s32 h, void *i, s32 j);
+void *func_02009c64(u32 a, u8 b);
 }
 
 u32 func_02008784(u32 a, void *b);

@@ -1,4 +1,5 @@
 #include "main/code_0200bed4.h"
+#include "main/code_0200aed8.h"
 
 // non-matching: sub sp, sp, #44 at entry and add sp, sp, #44 before each pop, not #52, with the two stack words at [sp, #28] and [sp, #40], not [sp, #32] and [sp, #44];
 // the abs of the [sp, #28] word is kept in r1 (`rsblt r1, r1, #0`), not reloaded into r0 before `cmp r0, #4096`; `mov r3, #0` and `mov r1, r3` before `cmp r4, #0`, not two `strh r0, [sp, #24]`/`[sp, #26]` stores of zero before it;
@@ -156,7 +157,7 @@ BOOL func_0200bed4(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, 
         return 0;
     }
     k = (d & 0x30) >> 4;
-    func_0200b8a4(g, v1);
+    func_0200b8a4((Unk0200b8a4 *) g, (Unk0200b8a4 *) v1);
     v2 = func_01ffc9c0(0x1000, g[3]);
     if (v2 < 0) {
         v2 = -v2;

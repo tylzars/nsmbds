@@ -19,7 +19,7 @@ extern u8 data_02085a28;
 extern s32 data_02085a7c;
 extern s32 data_02085ab4;
 extern s32 data_020cad94[];
-extern s32 data_02085aa4;
+extern u32 data_02085aa4;
 extern s32 data_02085a98;
 extern s32 data_0208770c;
 extern s32 data_020876fc;

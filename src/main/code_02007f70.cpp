@@ -47,15 +47,15 @@ void *func_02008944(FSFile *a, s32 b) {
     return data_0203a390[data_02085cfc](a, b);
 }
 
-s32 func_02008934(u32 a, s32 b) {
+s32 func_02008934(u32 a, void *b) {
     return func_020088fc(a, b, -1);
 }
 
-s32 func_020088fc(u32 a, s32 b, s32 c) {
+s32 func_020088fc(u32 a, void *b, s32 c) {
     FSFile file;
 
     func_02008e54(&file, func_02009394(a));
-    return func_02008d80(&file, (void *) b, (u32) c);
+    return func_02008d80(&file, b, (u32) c);
 }
 
 void *func_02008828(u32 a, s32 b) {

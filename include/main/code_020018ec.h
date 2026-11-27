@@ -4,6 +4,7 @@
 #include "main/code_020076ac.h"
 #include "code_0206f53c.h"
 #include "code_02063894.h"
+#include "main/code_0200bed4.h"
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
@@ -57,11 +58,11 @@ void func_0202337c(void);
 BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e);
 void func_02006674(s32 a);
 void func_02006444(u32 a);
-void func_0200ee9c(void (*a)(void), s32 b, s32 c, s32 d);
+s32 func_0200ee9c(void (*a)(u32), u32 b, u32 c, u32 d);
 s32 func_0200ee40(s32 a);
-void func_0200e7c4(s32 a);
-s32 func_0200e7ac(s32 a);
-void func_0200e7b8(s32 a);
+void func_0200e7c4(u32 p);
+s32 func_0200e7ac(u32 p);
+void func_0200e7b8(u32 p);
 void func_0200e748(void);
 void func_0201e00c(void);
 void func_02016438(void *a, void *b, s32 c);
@@ -85,7 +86,6 @@ void func_020090f8(u32 a);
 u32 func_0200693c(void);
 s32 func_020434d8(void *a, s32 b, s32 c);
 s32 func_0204354c(void *a, s16 b, s32 c);
-void func_0200c600(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, Unk020391e8 *g, s32 h, void *i, s32 j);
 void func_0204c0b8(void *a);
 }
 
@@ -286,6 +286,6 @@ void operator delete(void *a);
 BOOL func_020018ec(UnkStruct_020018ec *a);
 int main(void);
 void func_0200379c(s32 a, UnkStruct_020031f0 *b);
-void func_020037b4(void);
+void func_020037b4(u32 p);
 void func_020037e4(s32 a);
 UnkStruct_020031f0 *func_02003844(void);

@@ -67,7 +67,7 @@ extern Unk020876b0 data_020876b0[];
 extern u8 data_020887e0;
 extern u8 data_020887f0;
 extern s16 data_020262ec[];
-extern s32 data_02085aa4;
+extern u32 data_02085aa4;
 extern u32 data_02085ad4[];
 extern s32 data_020cad8c[];
 extern s32 data_020cad94[];
@@ -78,8 +78,8 @@ extern Unk0208b168 *data_0208b168;
 extern "C" {
 u32 func_02044cc8(s32 a, void *b);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
-u16 func_0200e854(s32 a);
-void func_020434d8(void *a, s32 b, s32 c);
+u32 func_0200e854(u32 a);
+s32 func_020434d8(void *a, s32 b, s32 c);
 void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);
 }

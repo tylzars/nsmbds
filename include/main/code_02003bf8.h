@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200ce10.h"
 
 class UnkStruct_02003bf8;
 
@@ -65,10 +66,6 @@ Unk02003bf8Item *func_020559cc(void *a, u32 b);
 void *func_020087f0(u32 a);
 }
 
-void func_0200b44c(void *p);
-void func_0200b510(void *p, const void *a, s32 b, s32 c, s32 d, s32 e);
-void func_0200c600(void *a, s32 x, s32 y, s32 b, s32 c, s32 d, s32 e, s32 f, void *g, s32 h);
-void func_0200d87c(void *a, s32 x, s32 y, s32 b, s32 c, s32 d, s32 e, s32 f, void *g, s32 h);
 void func_02012314(s32 a, s32 b);
 u32 func_0200693c(void);
 u32 func_02008784(u32 a, void *b);
@@ -77,8 +74,8 @@ void func_020087c0(void *a);
 
 void func_02004564(void *a, Unk02003bf8Table *b, void *c);
 void func_0200429c(Unk02003bf8Pair *out, s32 idx);
-void func_0200421c(s32 idx, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
-void func_0200419c(s32 idx, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
+void func_0200421c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
+void func_0200419c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_020042d8(Unk02003bf8Header *a, Unk02003bf8Header *b, s32 c, s32 d, s32 e, s32 dx, s32 dy, s32 f, s32 g);
 
 class UnkStruct_02003bf8 {

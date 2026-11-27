@@ -91,7 +91,6 @@ s32 func_01ffc9c0(s32 a, s32 b);
 void func_01ffb6e4(s32 *a);
 }
 
-void func_0200b8a4(s32 *a, s32 *b);
 void func_0200b8c8(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
 BOOL func_0200bed4(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
 BOOL func_0200c32c(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);

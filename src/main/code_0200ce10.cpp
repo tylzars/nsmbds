@@ -1,4 +1,5 @@
 #include "main/code_0200ce10.h"
+#include "main/code_0200aed8.h"
 
 // non-matching: the two locals are at [sp, #32] and [sp, #44] (`add r0, sp, #32`), not [sp, #36] and [sp, #48]; `ldrh r0, [r8, #2]` before `and r1, r5, #3`,
 // not `ldrh r1, [r8, #2]` with `lsr r3, r0, #16`; `mov r3, #0` and `mov r2, r3` before `ldrshne r3, [r4]`, not `strh r0, [sp, #28]` stores before it;
@@ -78,7 +79,7 @@ void func_0200d578(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, 
     }
     b = (s32) ((((s64) b * data_0208770c) + 0x800) >> 12) >> 12;
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
-    func_0200b8a4(data_020caef8[n], m);
+    func_0200b8a4((Unk0200b8a4 *) data_020caef8[n], (Unk0200b8a4 *) m);
     if (g != NULL) {
         m[0] = func_01ffc9c0(m[0], g[1]);
         m[3] = func_01ffc9c0(m[3], g[2]);
@@ -229,7 +230,7 @@ BOOL func_0200ce10(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, 
             s.mUnk_00 = data_020391e8;
             return 0;
         }
-        func_0200b8a4(g, m);
+        func_0200b8a4((Unk0200b8a4 *) g, (Unk0200b8a4 *) m);
         p = &data_020877e0[data_02087704];
         p[0].mUnk_06 = m[0] >> 4;
         p[1].mUnk_06 = m[1] >> 4;

@@ -186,11 +186,11 @@ s32 UnkStruct_0200b39c::func_0200b44c() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200d578(mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, f, g, h, i);
+    func_0200d578((Unk0200bed4Cell *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200c600(mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, f, g, h, i);
+    func_0200c600((Unk0200bed4Cell *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }
 
 // non-matching: separate str instructions (`str r0, [r2, #16]`, 32 bytes per iteration, then `str r0, [r2]` and `str r1, [r2, #4]` per 8 bytes)

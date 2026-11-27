@@ -1,4 +1,5 @@
 #include "main/code_02009560.h"
+#include "main/code_0200a234.h"
 
 void *func_0200a194(Unk02085e30 *a, u32 b, u8 c) {
     u32 t;
@@ -7,7 +8,7 @@ void *func_0200a194(Unk02085e30 *a, u32 b, u8 c) {
     if (c == 1) {
         a->mUnk_0c = func_02008784(b, a->mUnk_14);
     } else {
-        a->mUnk_0c = func_02008934(b, (s32) a->mUnk_14);
+        a->mUnk_0c = func_02008934(b, a->mUnk_14);
     }
     t = (a->mUnk_0c + 15) & ~15;
     data_02085e10 = (u8 *) a->mUnk_14 + t;
@@ -66,7 +67,7 @@ Unk02085e30 *func_0200a020(u32 a, Unk02085e30 *b, s32 c, s32 d, u8 e) {
         }
     }
     if (t != 0) {
-        if (func_0200a234(t, a, e) == 0) {
+        if (((UnkStruct_0203ab60 *) t)->func_0200a234(a, e) == 0) {
             return 0;
         }
     }
@@ -270,7 +271,7 @@ u32 func_02009af0(u32 a) {
 u32 func_02009acc(u32 a) {
     u32 v;
 
-    func_020088fc(a, (s32) &v, 4);
+    func_020088fc(a, &v, 4);
     return v >> 8;
 }
 

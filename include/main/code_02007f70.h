@@ -8,9 +8,9 @@
 #include "code_02061d7c.h"
 
 extern u32 data_02085c24;
-extern u32 data_02085c2c;
+extern s32 data_02085c2c;
 extern u32 data_02085c30;
-extern u32 data_02085c34;
+extern s32 data_02085c34;
 extern u32 data_02085cf8;
 extern u8 data_02085cfc;
 extern u8 data_02039208[];
@@ -63,8 +63,8 @@ void *func_020087f0(u32 a);
 void *func_02008800(u32 a);
 void *func_02008810(u32 a, s32 b);
 void *func_02008828(u32 a, s32 b);
-s32 func_020088fc(u32 a, s32 b, s32 c);
-s32 func_02008934(u32 a, s32 b);
+s32 func_020088fc(u32 a, void *b, s32 c);
+s32 func_02008934(u32 a, void *b);
 void *func_02008944(FSFile *a, s32 b);
 void func_02008970(void);
 void func_02008980(void);

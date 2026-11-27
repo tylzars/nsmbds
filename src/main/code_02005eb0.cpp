@@ -110,14 +110,14 @@ void func_02006864(void) {
 }
 
 void func_02006848(UnkStruct_02085aa4 *a) {
-    a->mUnk_04 &= data_02085aa4.mUnk_00;
+    a->mUnk_04 &= data_02085aa4;
 }
 
 void func_020067f8(UnkStruct_02085aa4 *a, BOOL b) {
-    a->mUnk_04 &= data_02085aa4.mUnk_00;
+    a->mUnk_04 &= data_02085aa4;
     if (b) {
         if (a->mUnk_04 < data_02085ab0) {
-            a->mUnk_04 += data_02085aa4.mUnk_00 + 1;
+            a->mUnk_04 += data_02085aa4 + 1;
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "main/code_02003bf8.h"
+#include "main/code_020018ec.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02063894.h"
@@ -83,9 +84,9 @@ void func_020042d8(Unk02003bf8Header *a, Unk02003bf8Header *b, s32 c, s32 d, s32
             w.mUnk_04 = (w.mUnk_04 & ~0x3ff) | (r->mUnk_08 & 0x3ff);
         }
         if (c == 0) {
-            func_0200d87c(&w, x, y, g, f, z1, d, e, &q, 1);
+            func_0200d87c((Unk0200bed4Cell *) &w, x, y, g, f, z1, (s32 *) d, e, (Unk0200c600 *) &q, 1);
         } else {
-            func_0200c600(&w, x, y, g, f, z2, d, e, &q, 1);
+            func_0200c600((Unk0200bed4Cell *) &w, x, y, g, f, z2, (s32 *) d, e, (Unk0200c600 *) &q, 1);
         }
         p++;
         r++;
@@ -99,18 +100,18 @@ void func_0200429c(Unk02003bf8Pair *v1, s32 v2) {
     v1->y = e[v2].mY;
 }
 
-void func_0200421c(s32 v1, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
+void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
     Unk02003bf8Entry *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    func_0200d87c(a, x + v2, y + v3, b, c, d, e, f, g, h);
+    func_0200d87c((Unk0200bed4Cell *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
 }
 
-void func_0200419c(s32 v1, void *a, s32 b, s32 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
+void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
     Unk02003bf8Entry *p = data_0208588c[1]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
-    func_0200c600(a, x + v2, y + v3, b, c, d, e, f, g, h);
+    func_0200c600((Unk0200bed4Cell *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
 }
 
 void UnkStruct_02003bf8::func_02003f3c() {
@@ -191,17 +192,17 @@ void UnkStruct_02003bf8::func_02003e20() {
         (this->*mUnk_08)();
     }
     func_0200387c();
-    func_0200c600(data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
-    func_0200c600(data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
+    func_0200c600((Unk0200bed4Cell *) data_0203978c[3], mUnk_54, mUnk_56, 16, 0, 0, 0, 0, 0, 0);
+    func_0200c600((Unk0200bed4Cell *) data_0203978c[0], mUnk_50, mUnk_52, 16, 0, 0, 0, 0, 0, 0);
 }
 
 void UnkStruct_02003bf8::func_02003d74() {
     mUnk_58 = 1;
     mUnk_4c = mUnk_44;
     mUnk_4e = mUnk_46;
-    func_0200b510(&mUnk_28, data_0203974c, 1, 1, 0x1000, 0);
+    ((UnkStruct_0200b39c *) mUnk_28)->func_0200b510(data_0203974c, 1, 1, 0x1000, 0);
     if (mUnk_6c == 0) {
-        func_0200b510(&mUnk_10, data_0203974c, 0, 2, 0x1000, 0);
+        ((UnkStruct_0200b39c *) mUnk_10)->func_0200b510(data_0203974c, 0, 2, 0x1000, 0);
     }
     mUnk_00 = data_020396f4;
     mUnk_08 = data_020396ec;
@@ -230,7 +231,7 @@ void UnkStruct_02003bf8::func_02003bf8() {
     u32 r;
 
     if (mUnk_6c == 1) {
-        func_0200b44c(&mUnk_10);
+        ((UnkStruct_0200b39c *) mUnk_10)->func_0200b44c();
     } else if (func_020434d8(&mUnk_60, 5, 1)) {
         mUnk_60 = 0;
         if (!func_020434d8(&mUnk_5c, 8, 1)) {
