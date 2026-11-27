@@ -38,7 +38,7 @@ STB_MW_WEAK = 14  # mwldarm's binding for weak definitions (what dsd's check rea
 def symbols_path(module):
     if module == "main":
         return CFG / "symbols.txt"
-    if module in ("itcm", "dtcm"):
+    if module in ("itcm", "dtcm") or module.startswith("autoload_"):
         return CFG / module / "symbols.txt"
     return CFG / "overlays" / module / "symbols.txt"
 

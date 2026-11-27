@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 """Prepends a FORCE_ACTIVE block to the dsd-generated LCF.
 
-Main reaches every overlay through a call to the shared load address
-(the overlay base address), which dsd records as an ambiguous relocation and links against
-only the first overlay. With -dead, overlays whose entry nothing else
-references get stripped to nothing. Keeping each overlay's entry function
-active restores the original reachability.
+In a game with overlays it keeps each overlay's entry function (looked up by address in the overlay's symbols.txt):
+main reaches every overlay through one shared load address, which dsd links against the first overlay only, so
+-dead would strip the others. This game has no overlays.
 
-The entry symbol is looked up by address in each overlay's symbols.txt, so
-renaming it there is picked up automatically.
-
-It also keeps the data symbols listed in <config-dir>/force_active.txt (one per line, `#` comments): objects the
+It keeps the data symbols listed in <config-dir>/force_active.txt (one per line, `#` comments): objects the
 original link kept although nothing references them, which -dead would otherwise strip from a unit linked from
 source.
 
 It also applies <config-dir>/lcf_edits.txt (one edit per line, `#` comments), for what dsd's per-unit ranges can't say:
   place <stub>.o <function> <unit>.o   the stub unit's line becomes OBJECT(<function>, <unit>.o): one function of a
                                        unit placed apart from the rest of it
+  place <stub>.o .text <unit>.o        the stub unit's line becomes <unit>.o(.text): all the code of a unit whose
+                                       data sits elsewhere in link order (its delinks entry has no .text range)
+  org <unit>.o <address>               sets the location counter to <address> before the unit's .text line: zero
+                                       fill the link lays down before a unit placed at a fixed address
+  reserve <unit>.o <section> <symbol> <size>
+                                       after the unit's <section> line, defines <symbol> at the location counter
+                                       and advances it by <size>: zero space the linker script itself lays down
+                                       (several reserves after one unit follow each other in file order)
   alias <symbol> <base> <offset>       defines <symbol> = <base> + <offset>, for names other units use for a point
                                        inside an object of a linked unit (a field of a singleton instance)
   inner <symbol> <size>                aliases every symbols.txt name inside <symbol>'s <size> bytes to <symbol> +
@@ -46,7 +49,7 @@ for ov_dir in sorted(ov_root.iterdir()) if ov_root.is_dir() else ():  # a game m
         if m := TEXT_START.match(line):
             base = int(m.group(1), 16)
             break
-    if base is None:  # an overlay without code (only .bss) has no entry function to keep
+    if base is None:   # a data-only overlay has no code to keep alive
         continue
     for line in (ov_dir / "symbols.txt").read_text().splitlines():
         if (m := SYMBOL.match(line)) and int(m.group(2), 16) == base:
@@ -54,6 +57,46 @@ for ov_dir in sorted(ov_root.iterdir()) if ov_root.is_dir() else ():  # a game m
             break
     else:
         raise SystemExit(f"{ov_dir}: no function symbol at overlay base {base:#010x}")
+
+# BuildInfo: nothing in the code references it (dsd reads it for the ROM header), so the linker would strip the object
+# it sits in when a unit ends right before it and it opens an object of its own
+if re.search(r"^BuildInfo kind:", (args.config_dir / "symbols.txt").read_text(), re.M):
+    entries.append("BuildInfo")
+
+# Every delinked object stays: a unit that is not complete, and every gap between units, is cut from the ROM as one
+# section; code reached only through a table or a pointer is referenced by no symbol, so -dead would strip the
+# whole object and shift everything after it. Its first function symbol in FORCE_ACTIVE keeps the section.
+FUNC = re.compile(r"^(\S+)\s+kind:function\S*\s+addr:(0x[0-9a-fA-F]+)")
+UNIT_RE = re.compile(r"^(\S+\.(?:c|cpp|s)):\n((?:[ \t]+[^\n]*\n?)*)", re.M)
+SEC_RE = re.compile(r"\.text\s+start:(0x[0-9a-fA-F]+)\s+end:(0x[0-9a-fA-F]+)")
+mod_dirs = [args.config_dir] + sorted(p for p in args.config_dir.iterdir() if p.is_dir() and p.name != "overlays") + \
+    (sorted(p for p in ov_root.iterdir() if p.is_dir()) if ov_root.is_dir() else [])
+for d in mod_dirs:
+    dl, sy = d / "delinks.txt", d / "symbols.txt"
+    if not dl.is_file() or not sy.is_file():
+        continue
+    text = dl.read_text()
+    whole = SEC_RE.search(text.split("\n\n", 1)[0])   # the module's own .text range (the header block)
+    funcs = sorted((int(m.group(2), 16), m.group(1)) for l in sy.read_text().splitlines() if (m := FUNC.match(l)))
+    units = []
+    for m in UNIT_RE.finditer(text):
+        t = SEC_RE.search(m.group(2))
+        if t:
+            units.append((int(t.group(1), 16), int(t.group(2), 16), "complete" in m.group(2)))
+    units.sort()
+    keep = [(a_, b_) for a_, b_, done in units if not done]
+    if whole:
+        cur = int(whole.group(1), 16)
+        for a_, b_, _ in units:
+            if a_ > cur:
+                keep.append((cur, a_))   # a gap object
+            cur = max(cur, b_)
+        if cur < int(whole.group(2), 16):
+            keep.append((cur, int(whole.group(2), 16)))
+    for a_, b_ in keep:
+        first = next((n for addr, n in funcs if a_ <= addr < b_), None)
+        if first and first not in entries:
+            entries.append(first)
 
 extra = args.config_dir / "force_active.txt"
 if extra.exists():
@@ -76,6 +119,7 @@ for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
     if m := re.match(r"(\S+) kind:\S+ addr:(0x[0-9a-fA-F]+)", ln):
         main_syms.setdefault(m.group(1), int(m.group(2), 16))
 edits = args.config_dir / "lcf_edits.txt"
+reserved = {}  # (unit, section) -> the last lines a reserve edit inserted after that unit's line
 if edits.exists():
     for line in edits.read_text().splitlines():
         words = line.split("#", 1)[0].split()
@@ -86,7 +130,22 @@ if edits.exists():
             old = f"        {stub}(.text)\n"
             if old not in lcf:
                 raise SystemExit(f"lcf_edits: no line for {stub} in the LCF")
-            lcf = lcf.replace(old, f"        OBJECT({func}, {unit})\n", 1)
+            new = f"        {unit}(.text)\n" if func == ".text" else f"        OBJECT({func}, {unit})\n"
+            lcf = lcf.replace(old, new, 1)
+        elif words[0] == "org":
+            unit, address = words[1:]
+            old = f"        {unit}(.text)\n"
+            if old not in lcf:
+                raise SystemExit(f"lcf_edits: no line for {unit} in the LCF")
+            lcf = lcf.replace(old, f"        . = {address};\n{old}", 1)
+        elif words[0] == "reserve":
+            unit, section, name, size = words[1:]
+            anchor = reserved.get((unit, section), f"        {unit}({section})\n")
+            if anchor not in lcf:
+                raise SystemExit(f"lcf_edits: no {section} line for {unit} in the LCF")
+            line = f"        {name} = .;\n        . = . + {size};\n"
+            lcf = lcf.replace(anchor, anchor + line, 1)
+            reserved[(unit, section)] = line
         elif words[0] == "alias":
             name, base, offset = words[1:]
             aliases.append((base in main_syms, f"    {name} = {base} + {offset};"))

@@ -8,6 +8,10 @@ Typical causes: a function with a wrong or zero size, so dsd maps the data after
 ARM-to-Thumb veneers at the end of .text and later pointers shift by 12 bytes per veneer), a unit range that ends on a
 halfword, or a unit whose compiled object is a different size.
 
+Then it compares the whole rebuilt ROM with the base ROM and names the part the first difference falls in (header,
+ARM9, ARM7, file name or allocation table, overlay tables, banner, or a file by its id), so a mismatch outside the
+code modules (a file, the header) is explained too.
+
   diff_rom.py [--max-shift 0x1000] [module ...]
 """
 import argparse
@@ -19,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project import module_base, module_paths, modules  # noqa: E402  (tools/project.py)
+from project import GAME, ROOT, VERSION, VERSIONS, module_base, module_paths, modules  # noqa: E402  (tools/project.py)
 
 
 def is_pointer(v):
@@ -88,9 +92,67 @@ def main():
     ap.add_argument("modules", nargs="*", help="default: every module")
     ap.add_argument("--max-shift", type=lambda s: int(s, 0), default=0x1000)
     a = ap.parse_args()
+    if stale := stale_build():
+        sys.exit(stale)
     results = [diff_module(m, a.max_shift) for m in (a.modules or modules())]
     if all(results):
         print("every module matches")
+    if not a.modules:
+        diff_rom_file()
+
+
+def stale_build():
+    """A message when the rebuilt ROM is older than the config or a source (the last build failed or wasn't run),
+    so its modules are not what the current files produce; None when it is current."""
+    built = ROOT / "build" / VERSION / f"{GAME}_{VERSION}.nds"
+    if not built.is_file():
+        return f"{built.relative_to(ROOT)} doesn't exist: run ninja first"
+    inputs = [*(ROOT / "config" / VERSION).rglob("*.txt")]
+    inputs += [p for d in ("src", "libs", "include") for p in (ROOT / d).rglob("*") if p.suffix in (".c", ".cpp", ".h", ".s")]
+    newer = [p for p in inputs if p.stat().st_mtime > built.stat().st_mtime]
+    if newer:
+        return (f"{built.relative_to(ROOT)} is older than {newer[0].relative_to(ROOT)}"
+                f"{f' and {len(newer) - 1} more' if len(newer) > 1 else ''}: the last build failed or wasn't run; "
+                "run ninja and read its error first")
+    return None
+
+
+def rom_region(rom: bytes, off: int) -> str:
+    """The part of an NDS image that `off` falls in, from the header's offset/size fields."""
+    if off < 0x200:
+        return f"header (field at {off:#x})"
+    word = lambda o: struct.unpack_from("<I", rom, o)[0]  # noqa: E731
+    parts = [("ARM9", 0x20, 0x2C), ("ARM7", 0x30, 0x3C), ("file name table", 0x40, 0x44),
+             ("file allocation table", 0x48, 0x4C), ("ARM9 overlay table", 0x50, 0x54),
+             ("ARM7 overlay table", 0x58, 0x5C)]
+    for name, o, s in parts:
+        if word(o) <= off < word(o) + word(s):
+            return f"{name} (+{off - word(o):#x})"
+    if word(0x68) and word(0x68) <= off < word(0x68) + 0xA00:
+        return f"banner (+{off - word(0x68):#x})"
+    fat, fat_size = word(0x48), word(0x4C)
+    for fid in range(fat_size // 8):
+        start, end = word(fat + fid * 8), word(fat + fid * 8 + 4)
+        if start <= off < end:
+            return f"file id {fid} (+{off - start:#x})"
+    return "padding between parts"
+
+
+def diff_rom_file():
+    """Compares the whole rebuilt ROM with the base ROM and names the part of the first difference."""
+    base_path = ROOT / VERSIONS[VERSION]["baserom"]
+    built_path = ROOT / "build" / VERSION / f"{GAME}_{VERSION}.nds"
+    if not base_path.is_file() or not built_path.is_file():
+        print(f"ROM: {built_path.relative_to(ROOT)} or {base_path.relative_to(ROOT)} missing")
+        return
+    base, built = base_path.read_bytes(), built_path.read_bytes()
+    if base == built:
+        print(f"ROM: {built_path.relative_to(ROOT)} matches byte for byte")
+        return
+    first = next((i for i in range(min(len(base), len(built))) if base[i] != built[i]), min(len(base), len(built)))
+    count = sum(1 for x, y in zip(base, built) if x != y) + abs(len(base) - len(built))
+    print(f"ROM: {count} byte(s) differ (sizes {len(built):#x} built, {len(base):#x} base); first at {first:#x}, in "
+          f"{rom_region(base, first)}")
 
 
 if __name__ == "__main__":

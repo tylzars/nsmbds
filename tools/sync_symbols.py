@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Renames symbols in config/<ver>/arm9/**/symbols.txt to the names used by compiled source.
 
-Source refers to other code by its real (often mangled C++) name, but symbols.txt starts out with
+Source refers to other code by its real name (mangled, in C++ code), but symbols.txt starts out with
 address-based names. Once a function matches, every relocation in its compiled object sits exactly where
 the original has a branch or literal, so the referenced address can be read from the ROM. This tool:
 
@@ -10,11 +10,13 @@ the original has a branch or literal, so the referenced address can be read from
   3. for every relocation against a named symbol, reads the target address from the original code and
      renames the symbol at that address.
 
-Existing non-address names are never overwritten; conflicts are reported. Dry run unless --write.
+Existing non-address names are never overwritten, and a name that already belongs to another symbol (in any
+module) is never given out a second time; both are reported as conflicts. Dry run unless --write.
 
   sync_symbols.py build/<ver>/src/Main/Some/Unit.o ov001 [--write]
 """
 import argparse
+import collections
 import re
 import struct
 import sys
@@ -25,18 +27,26 @@ from probe_compilers import ROOT, module_bytes, thumb_branch_target  # noqa: E40
 
 from elftools.elf.elffile import ELFFile  # noqa: E402
 from elftools.elf.relocation import RelocationSection  # noqa: E402
-from project import VERSION, main_end, module_base, tcm_module  # noqa: E402  (tools/project.py)
+from project import PLACEHOLDER, VERSION, main_end, module_base, tcm_module  # noqa: E402  (tools/project.py)
 
 CFG = ROOT / f"config/{VERSION}/arm9"
 LINE = re.compile(r"^(\S+) (kind:\S+) addr:(0x[0-9a-f]+)(.*)$")
 FORCE = False  # set by --force: replace existing non-address names (after a signature change in a header)
-ADDRESS_NAME = re.compile(r"^(func|data)_(ov\d{3}_)?[0-9a-f]{8}$")
+class _AddressName:
+    """func_/data_ placeholders (tools/project.py PLACEHOLDER), and dsd's __sinit_<addr> for a static initializer."""
+    SINIT = re.compile(r"^__sinit_(?:ov\d{3}_)?[0-9a-f]{8}$")
+
+    def match(self, name):
+        return PLACEHOLDER.match(name) or self.SINIT.match(name)
+
+
+ADDRESS_NAME = _AddressName()
 
 
 def symbols_path(module: str) -> Path:
     if module == "main":
         return CFG / "symbols.txt"
-    if module in ("itcm", "dtcm"):
+    if module in ("itcm", "dtcm") or module.startswith("autoload_"):
         return CFG / module / "symbols.txt"
     return CFG / "overlays" / module / "symbols.txt"
 
@@ -49,8 +59,31 @@ def module_of(addr: int, current: str) -> str:
     return current  # overlay space is shared; assume the module being synced
 
 
+LOADED: dict[str, "Symbols"] = {}  # module -> its symbols.txt, as edited so far in this run
+
+
+def all_modules() -> list[str]:
+    mods = ["main"] + [m for m in ("itcm", "dtcm") if (CFG / m / "symbols.txt").is_file()]
+    mods += sorted(p.parent.name for p in CFG.glob("autoload_*/symbols.txt"))
+    return mods + sorted(p.parent.name for p in (CFG / "overlays").glob("*/symbols.txt"))
+
+
+def name_taken(name: str, module: str, addr: int):
+    """Where `name` already names a symbol other than the one at `addr` in `module` (every module is checked:
+    overlays share one address space and one link), or None."""
+    for mod in all_modules():
+        lines = LOADED[mod].lines if mod in LOADED else symbols_path(mod).read_text().splitlines()
+        for line in lines:
+            if line.startswith(name + " ") and (m := LINE.match(line)):
+                where = int(m.group(3), 16)
+                if (mod, where) != (module, addr):
+                    return f"{mod} {where:#010x}"
+    return None
+
+
 class Symbols:
     def __init__(self, module: str):
+        LOADED[module] = self
         self.module = module
         self.path = symbols_path(module)
         self.lines = self.path.read_text().splitlines()
@@ -82,8 +115,13 @@ class Symbols:
                 continue
             if name == new:
                 return "ok"
-            if not ADDRESS_NAME.match(name) and not FORCE:
+            # a placeholder in another C++ spelling (the mangled name of func_<this address> with other parameter
+            # types: the signature was fixed) is still a placeholder: renamed without --force
+            same_ph = lambda x: (m_ := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", x)) and int(m_.group(1), 16) == addr
+            if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name) and same_ph(new)):
                 return f"CONFLICT: {addr:#010x} is already '{name}', source says '{new}' (use --force to rename)"
+            if other := name_taken(new, self.module, addr):
+                return f"CONFLICT: '{new}' already names the symbol at {other}; rename that one first"
             self.lines[i] = f"{new} {kind} addr:{m.group(3)}{m.group(4)}"
             self.changed = True
             return f"rename {name} -> {new}"
@@ -100,6 +138,8 @@ class Symbols:
                 idx = i
         if idx is None:
             return f"MISSING: no data symbol at {interior:#010x} to anchor vtable '{new}'"
+        if other := name_taken(new, self.module, addr):
+            return f"CONFLICT: '{new}' already names the symbol at {other}; rename that one first"
         kind = LINE.match(self.lines[idx]).group(2)
         self.lines[idx] = f"{new} {kind} addr:{addr:#010x}"
         self.changed = True
@@ -187,6 +227,9 @@ def main() -> None:
                     help="place a non-matching function at ADDR, or pick ADDR among identical candidates. With the same size its "
                          "relocations are read too (only safe when the mismatch doesn't shift code); with a "
                          "different size only the function is renamed")
+    ap.add_argument("--defined-only", action="store_true",
+                    help="rename only the functions the object defines, never what they call or load (a lane's guess "
+                         "at another lane's function stays a linker alias: lifting/sync_units.py)")
     ap.add_argument("--force", action="store_true",
                     help="rename symbols that already have a non-address name (review the dry run first)")
     a = ap.parse_args()
@@ -194,11 +237,12 @@ def main() -> None:
     FORCE = a.force
 
     base, blob = module_bytes(a.module)
-    tables = {a.module: Symbols(a.module)}
+    tables = LOADED
+    Symbols(a.module)
 
     def table(mod):
         if mod not in tables:
-            tables[mod] = Symbols(mod)
+            Symbols(mod)
         return tables[mod]
 
     with open(a.obj, "rb") as fh:
@@ -211,9 +255,10 @@ def main() -> None:
 
         rom_funcs = list(tables[a.module].functions())
         report = []
-        # mwcc emits identical base-object (C2/D2) and complete-object (C1/D1) structors; the ROM keeps one copy,
-        # referenced under the complete-object name.
+        # In C++ code mwcc emits identical base-object (C2/D2) and complete-object (C1/D1) structors; a ROM keeps one
+        # copy, referenced under the complete-object name.
         names = {s.name for s in symtab.iter_symbols()}
+
         for sym in symtab.iter_symbols():
             if sym["st_info"]["type"] != "STT_FUNC" or not isinstance(sym["st_shndx"], int) or sym["st_size"] == 0:
                 continue
@@ -232,10 +277,15 @@ def main() -> None:
                 orig = blob[addr - base: addr - base + size]
                 if all(i in mask or code[i] == orig[i] for i in range(size)):
                     hits.append(addr)
+            # a match outside the unit's own range is another unit's twin (same bytes): never this function
+            if (rng := tu_text_range(a.obj, a.module)):
+                hits = [h for h in hits if rng[0] <= h < rng[1]]
             assumed = {n: int(v, 16) for n, v in (x.split("=") for x in a.assume)}
             if a.assume_embedded and sym.name not in assumed:
-                if m := re.search(r"func_(?:ov\d{3}_)?(0[0-9a-f]{7})", sym.name):
-                    assumed[sym.name] = int(m.group(1), 16)
+                if (m := PLACEHOLDER.match(sym.name)) and m.group(1) == "func":
+                    assumed[sym.name] = int(m.group(4), 16)
+                elif sym.name.startswith("_Z") and (m := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", sym.name)):
+                    assumed[sym.name] = int(m.group(1), 16)   # a C++ method keeps its placeholder inside the mangled name
             only_name = False
             if sym.name in assumed:
                 want = assumed[sym.name]
@@ -247,8 +297,6 @@ def main() -> None:
                     # rename the function only and leave the symbols it references alone.
                     only_name = True
                     report.append(f"{sym.name}: assumed at {want:#010x} (not an exact match: relocations not read)")
-            if len(hits) > 1 and (rng := tu_text_range(a.obj, a.module)):
-                hits = [h for h in hits if rng[0] <= h < rng[1]]
             if len(hits) > 1:
                 # Identical code (e.g. this-adjusting thunks): keep the candidates whose branches go where the
                 # source's call targets are already known to be. A second run resolves thunks of new names.
@@ -272,12 +320,23 @@ def main() -> None:
                             return False
                     return True
                 hits = [h for h in hits if branches_agree(h)] or hits
+            if len(hits) > 1 and (emb := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", sym.name)):
+                # identical twins: a placeholder name (plain or inside a mangled name) carries its own address
+                hits = [h for h in hits if h == int(emb.group(1), 16)] or hits
+            if not hits and sym["st_info"]["bind"] == "STB_WEAK" and sym.name not in assumed:
+                # a weak copy the compiler emits for an inline function (a class's inline virtual destructor): the
+                # real one lives in its own unit, lifted or not
+                report.append(f"{sym.name}: a weak compiler-emitted copy, left alone (its own unit names it)")
+                continue
+            if len(hits) != 1 and sym.name.startswith("__sinit_") and sym.name not in assumed:
+                report.append(f"{sym.name}: a static initializer, left as dsd names it (tied to its unit when linking)")
+                continue
             if len(hits) != 1:
                 report.append(f"{sym.name}: {'no' if not hits else 'ambiguous'} match in {a.module}, skipped")
                 continue
             addr = hits[0]
             report.append(f"{sym.name} @ {addr:#010x}: {tables[a.module].rename(addr, sym.name, True)}")
-            for r in ([] if only_name else rels):
+            for r in ([] if only_name or a.defined_only else rels):
                 target_sym = symtab.get_symbol(r["r_info_sym"])
                 name = target_sym.name
                 if not name or target_sym["st_info"]["type"] == "STT_SECTION" or name.startswith(("@", "$")):

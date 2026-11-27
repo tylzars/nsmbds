@@ -8,12 +8,14 @@ Data sections found this way are scanned too (vtables, tables of string pointers
 they point to. The result lists each compiled data section with its original address, checks that sections of
 one kind are laid out in object order without overlaps, and prints the delinks lines.
 
-  data_ranges.py src/Main/Some/Unit.cpp [--write]
+  data_ranges.py src/Main/Some/Unit.c [--write]
 
 --write replaces the unit's data ranges in delinks.txt (only when every section was placed consistently).
 """
 import argparse
+import fcntl
 import json
+import os
 import re
 import struct
 import sys
@@ -22,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from link_check import BUILD, CFG, delinks_files, load_symbols, parse_units  # noqa: E402
 from probe_compilers import module_bytes  # noqa: E402
+from project import placeholder  # noqa: E402  (tools/project.py)
 
 from elftools.elf.elffile import ELFFile  # noqa: E402
 from elftools.elf.relocation import RelocationSection  # noqa: E402
@@ -102,8 +105,8 @@ def analyse(src: str):
         for idx, sec in enumerate(sections):
             if sec["sh_flags"] & 2 and sec["sh_size"] and sec.name != ".text":
                 weak = binds_in.get(idx) and binds_in[idx] <= {"STB_WEAK", 14}
-                # Weak singleton guards and instances are the kept copies of another unit (the first file that used
-                # them); a weak function-local static of an inline accessor (a table) belongs to this unit.
+                # In C++ code, weak singleton guards and instances are the kept copies of another unit (the first file
+                # that used them); a weak function-local static of an inline accessor (a table) belongs to this unit.
                 singleton = any(n.startswith("_ZGV") or n.endswith("GetEvE8instance") for n in names_in.get(idx, []))
                 if not weak or not singleton:
                     data_secs[idx] = sec
@@ -170,7 +173,7 @@ def analyse(src: str):
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
 
-    # Sections used only by functions the original doesn't have (e.g. the unused C2 copy of a constructor,
+    # Sections used only by functions the original doesn't have (e.g. the unused C2 copy of a C++ constructor,
     # which the linker strips along with its strings) are dropped from the unit.
     users: dict[int, set] = {}
     for src_idx, rels in relocs.items():
@@ -276,8 +279,18 @@ def main():
         for name, (lo, hi) in list(ranges.items()):
             if name in bounds and not any(hi <= a < bounds[name][1] for a in sym_addrs):
                 ranges[name] = (lo, bounds[name][1])
-        write_ranges(delinks_path, args.source, ranges)
-        add_boundaries(module, ranges, bounds)
+        # Several of these can run at once (tools/try_link.py): one writer at a time, and each file is replaced
+        # whole so a reader never sees half of it.
+        with open(BUILD / ".data_ranges.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            write_ranges(delinks_path, args.source, ranges)
+            add_boundaries(module, ranges, bounds)
+
+
+def write_whole(path: Path, text: str):
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
 
 
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
@@ -305,12 +318,12 @@ def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
                 del out[j]
             continue
         i += 1
-    path.write_text("\n".join(out) + "\n")
+    write_whole(path, "\n".join(out) + "\n")
 
 
 def load_symbols_any(module: str) -> set[int]:
     path = CFG / "symbols.txt" if module == "main" else (
-        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") else CFG / "overlays" / module / "symbols.txt")
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
     return {int(m.group(1), 16) for ln in path.read_text().splitlines()
             if "kind:function" not in ln and (m := re.search(r" addr:(0x[0-9a-f]+)", ln))}
 
@@ -319,13 +332,12 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     """dsd sizes a data symbol up to the next symbol, so a range must not end inside one: add a symbol at the
     range's end (and start) when the symbols around it would straddle the boundary."""
     path = CFG / "symbols.txt" if module == "main" else (
-        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") else CFG / "overlays" / module / "symbols.txt")
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
     lines = path.read_text().splitlines()
     addr_re = re.compile(r" addr:(0x[0-9a-f]+)")
     data_lines = [(int(m.group(1), 16), i) for i, ln in enumerate(lines)
                   if (m := addr_re.search(ln)) and "kind:function" not in ln and "kind:label" not in ln]
     have = {a for a, _ in data_lines}
-    prefix = f"data_{module}_" if module.startswith("ov") else "data_"
     new = []
     for name, (lo, hi) in ranges.items():
         kind = "bss" if name in (".bss", ".sbss") else "data(any)"
@@ -337,7 +349,7 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
             before = [a for a, _ in data_lines if a < at]
             after = [a for a, _ in data_lines if a > at]
             if before:  # the symbol before would otherwise extend over the boundary
-                new.append((at, f"{prefix}{at:08x} kind:{kind} addr:{at:#010x}"))
+                new.append((at, f"{placeholder('data', at, module)} kind:{kind} addr:{at:#010x}"))
                 have.add(at)
     if not new:
         return
@@ -345,7 +357,7 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
         idx = next((i for a, i in sorted(data_lines) if a > at), len(lines))
         lines.insert(idx, line)
         data_lines = [(a, i + 1 if i >= idx else i) for a, i in data_lines] + [(at, idx)]
-    path.write_text("\n".join(lines) + "\n")
+    write_whole(path, "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

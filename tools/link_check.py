@@ -30,7 +30,7 @@ RANGE = re.compile(r"^\s+(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)")
 
 def delinks_files():
     yield "main", CFG / "delinks.txt"
-    for m in ("itcm", "dtcm"):
+    for m in ["itcm", "dtcm"] + sorted(p.parent.name for p in CFG.glob("autoload_*/delinks.txt")):
         if (CFG / m / "delinks.txt").exists():
             yield m, CFG / m / "delinks.txt"
     for d in sorted((CFG / "overlays").iterdir()) if (CFG / "overlays").is_dir() else ():
@@ -53,7 +53,7 @@ def parse_units(path: Path):
 
 def load_symbols(module: str) -> dict[str, int]:
     path = CFG / "symbols.txt" if module == "main" else (
-        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") else CFG / "overlays" / module / "symbols.txt")
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
     out = {}
     for line in path.read_text().splitlines():
         if m := SYM.match(line):

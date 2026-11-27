@@ -14,16 +14,18 @@ URLS = {
     "objdiff": "https://github.com/encounter/objdiff/releases/download/{tag}/objdiff-cli-linux-x86_64",
     # Metrowerks CodeWarrior compilers: DS 1.2 and 2.0 builds, DSi 1.1 and 1.2 builds
     "mwccarm": "http://decomp.aetias.com/files/mwccarm.zip",
+    "dsd": "https://github.com/AetiasHax/ds-decomp/releases/download/{tag}/dsd-linux-x86_64",
 }
 # The compiler bundle is only published as "latest", so the files the build runs are pinned by hash (paths are
-# relative to --path, where the zip's mwccarm/ folder lands).
+# relative to --path, where the zip's mwccarm/ folder lands): the game's compiler and linker, and the assembler.
 SHA256 = {
-    "mwccarm/2.0/sp2p2/mwccarm.exe": "b1da5a2f191d1cdea3fd078cedc9c504de46609642ae8e44c015014cef5419a7",
-    "mwccarm/2.0/sp2p2/mwldarm.exe": "a41aea5f282041e16dcd6c3570328009cb1eefb32b0cd05f60a8fdb365aec47c",
-    "mwccarm/2.0/sp2p3/mwccarm.exe": "900e6b2ce072b5c178e98d47468f83caa8156eda7fb2e1efa786535b73cf86f2",
-    "mwccarm/2.0/sp2p3/mwldarm.exe": "a41aea5f282041e16dcd6c3570328009cb1eefb32b0cd05f60a8fdb365aec47c",
+    "mwccarm/1.2/base/mwccarm.exe": "87b4f748825ded418355e4ae35e032ce8b27c083cc4c60598ce2a75d346e4399",
+    "mwccarm/1.2/base/mwldarm.exe": "2fcfacd7b33f364affb99f6dcdc541c65c70c866bec2dfcded6084709a4429a3",
     "mwccarm/2.0/sp2p3/mwasmarm.exe": "f68e9567fc966c03e1cd6b1f5b0aa85db9a239996ee1824960b45192beaca6e2",
-    "mwccarm/2.0/sp1p5/mwccarm.exe": "89b2fc16c7f1f29ede1e52bdee5bc8ae4d63fe7e50d8074354dfd92c43d47aca",
+}
+# Single-file downloads pinned by hash (the release named by configure.py).
+BINARY_SHA256 = {
+    "dsd": "256edde804dd8e5d7bc4c0e4187f85244ee4cd1f42bb427502e01fda6af43ceb",
 }
 
 parser = argparse.ArgumentParser()
@@ -61,6 +63,8 @@ if url.endswith(".zip"):
     if args.tool == "mwccarm" and (bad := verify(args.path)):
         sys.exit(f"{', '.join(bad)}: missing from the download or not the pinned compiler build (SHA-256)")
 else:
+    if args.tool in BINARY_SHA256 and hashlib.sha256(data).hexdigest() != BINARY_SHA256[args.tool]:
+        sys.exit(f"{url}: not the pinned {args.tool} build (SHA-256)")
     args.path.parent.mkdir(parents=True, exist_ok=True)
     args.path.write_bytes(data)
     args.path.chmod(args.path.stat().st_mode | stat.S_IEXEC)

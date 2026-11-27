@@ -3,8 +3,10 @@
 
 For each unit: the range starts at a function and is 4-byte aligned at both ends, no function runs past its end,
 bytes after the last function are zero padding, units don't overlap, and the compiled object defines exactly the
-original functions in the range (labels excepted). Every module with a delinks.txt (main, ITCM, DTCM, overlays). Run
-`ninja report` first so the objects exist. Exit status 1 on any problem.
+original functions in the range (labels excepted; a stub unit named by an lcf_edits.txt `place` edit is checked
+against the object of the unit it places). A function the source defines that the link strips (absent from the
+linked build/<ver>/arm9.o) is not a problem: it is listed as a note (layout placeholders). Checks every module with a
+delinks.txt (main, ITCM, DTCM). Run `ninja report` first so the objects exist. Exit status 1 on any problem.
 
   check_units.py
 """
@@ -22,7 +24,16 @@ XTOR = re.compile(r"([CD])[0-2](E)")
 SYM = re.compile(r"(\S+) kind:function\(\w+,size=(0x[0-9a-f]+)[^)]*\) addr:(0x[0-9a-f]+)")
 
 
-def check_module(module):
+def linked_names():
+    """Symbol names of the linked image, or None before the first link."""
+    linked = BUILD / "arm9.o"
+    if not linked.exists():
+        return None
+    with open(linked, "rb") as f:
+        return {sym.name for sym in ELFFile(f).get_section_by_name(".symtab").iter_symbols()}
+
+
+def check_module(module, linked):
     """Prints one line per unit of the module; returns the number of units with problems."""
     cfg, extracted, _ = module_paths(module)
     if not (cfg / "delinks.txt").is_file():
@@ -31,6 +42,14 @@ def check_module(module):
     funcs = sorted((int(m.group(3), 16), int(m.group(2), 16), m.group(1)) for m in SYM.finditer(text))
     labels = set(re.findall(r"^(\S+) kind:label", text, re.M))
     data_starts = {int(m.group(2), 16): m.group(1) for m in re.finditer(r"^(\S+) kind:data\S* addr:(0x[0-9a-f]+)", text, re.M)}
+    # `place <stub>.o <function or .text> <unit>.o` edits: the stub's range is compiled in <unit>
+    placed = {}
+    edits = cfg / "lcf_edits.txt"
+    for line in edits.read_text().splitlines() if edits.is_file() else ():
+        words = line.split("#", 1)[0].split()
+        if len(words) == 4 and words[0] == "place":
+            placed[words[1].removesuffix(".o")] = (words[2], words[3].removesuffix(".o"))
+    sources = re.findall(r"^(\S+\.(?:c|cpp|s)):$", (cfg / "delinks.txt").read_text(), re.M)
     units = []
     for m in re.finditer(r"^(\S+\.(?:c|cpp|s)):\n((?:    .*\n?)+)", (cfg / "delinks.txt").read_text(), re.M):
         t = re.search(r"\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
@@ -42,6 +61,7 @@ def check_module(module):
     failed = 0
     for i, (start, end, src, done) in enumerate(units):
         probs = []
+        stripped = []
         orig = [f for f in funcs if start <= f[0] < end]
         data_only = not orig and start in data_starts  # a unit of data only (an assembled table)
         # An assembler unit may open with padding or a table and carry pools and tables after its last routine.
@@ -60,6 +80,10 @@ def check_module(module):
         if i + 1 < len(units) and units[i + 1][0] < end:
             probs.append(f"overlaps {units[i + 1][2]}")
         obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", src)
+        place = placed.get(Path(src).stem)
+        if place:
+            unit_src = next(u for u in sources if Path(u).stem == place[1])
+            obj = BUILD / re.sub(r"\.(c|cpp|s)$", ".o", unit_src)
         if obj.exists():
             # every defined function symbol, whatever its binding (inline C++ functions get an unusual one)
             with open(obj, "rb") as f:
@@ -68,23 +92,33 @@ def check_module(module):
                 defined = {sym.name for sym in elf.get_section_by_name(".symtab").iter_symbols()
                            if sym["st_info"]["type"] == kind and sym["st_shndx"] != "SHN_UNDEF"
                            and not sym.name.startswith(("$", "@", "."))}
+            if place and place[0] != ".text":
+                defined &= {place[0]}  # one function placed from a unit defining others
             # a data-only unit holds every data symbol in its range
             names = {f[2] for f in orig} | ({n for a, n in data_starts.items() if start <= a < end} if data_only else set())
             if missing := sorted(names - defined - labels):
                 probs.append("in the range but not in the source: " + ", ".join(missing))
             variants = {XTOR.sub(r"\1?\2", n) for n in names}
-            if extra := sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants):
+            extra = sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants)
+            if done and linked is not None:
+                stripped = [n for n in extra if n not in linked]
+                extra = [n for n in extra if n in linked]
+            if extra:
                 probs.append("in the source but not in the range: " + ", ".join(extra))
         else:
             probs.append("no object (run ninja report)")
         failed += bool(probs)
         state = "linked " if done else "pending"
-        print(f"{module:5} {state} {src:44} {start:#x}-{end:#x} " + ("; ".join(probs) or "OK"))
+        note = f" (stripped by the link: {', '.join(stripped)})" if stripped else ""
+        print(f"{module:5} {state} {src:44} {start:#x}-{end:#x} " + ("; ".join(probs) or "OK") + note)
     return failed
 
 
 def main():
-    failed = sum(check_module(m) for m in modules())
+    linked = linked_names()
+    failed = sum(check_module(m, linked) for m in modules())
+    # summary last: verify.sh shows a check's last line
+    print(f"{failed} unit(s) with problems")
     sys.exit(1 if failed else 0)
 
 
