@@ -121,6 +121,10 @@ PATH_COMPILERS = {
     "libs/autoload_2/src/code_02072230.c": "1.2/base",
     "libs/itcm/src/code_01ffaa50.c": "1.2/sp3",
     "libs/itcm/src/code_01ff9cd8.c": "1.2/sp3",
+    "libs/itcm/src/code_01ffd0b0.c": "1.2/sp3",
+    "libs/itcm/src/code_01ffdbb8.c": "1.2/sp3",
+    "libs/itcm/src/code_01ffe660.c": "1.2/sp3",
+    "libs/itcm/src/code_01ffef50.c": "1.2/sp3",
     "libs/itcm/src/code_01ff8be0.c": "1.2/sp3",
     "libs/itcm/src/code_01ff9010.c": "1.2/sp3",
 }

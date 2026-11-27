@@ -1,0 +1,17 @@
+#include "code_01ffc8a8.h"
+#include "code_01ffc7b8.h"
+#include "code_01ffc808.h"
+
+s32 func_01ffc8a8(s32 a) {
+    s64 b;
+
+    if (a > 0) {
+        FX_InvAsync(a);
+        func_01ffc7b8(a);
+        b = FX_GetDivResultFx64c();
+        while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
+        }
+        return (s64) (b * (u64) reg_CP_SQRT_RESULT + 0x20000000000LL) >> 42;
+    }
+    return 0;
+}
