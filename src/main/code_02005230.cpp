@@ -1,0 +1,456 @@
+#include "main/code_02005230.h"
+#include "registers.h"
+
+void func_02005e68(void) {
+    u32 a;
+    u32 b;
+
+    a = data_020859ec;
+    b = data_020859e8;
+    func_02005ea8(0x007f007f, a, 0x800);
+    func_02005ea8(0x007f007f, b, 0x800);
+}
+
+void func_02005d04(void) {
+    u32 a;
+
+    func_020046d8();
+    reg_GX_POWCNT |= 1;
+    reg_G2_BLDCNT = 0;
+    reg_G2S_DB_BLDCNT = 0;
+    func_02061ac4(0x40);
+    func_020613c8(0x80);
+    reg_GX_DISPCNT = ((reg_GX_DISPCNT) & ~0x1f00) | 0x200;
+    reg_GXS_DB_DISPCNT = ((reg_GXS_DB_DISPCNT) & ~0x1f00) | 0x200;
+    reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
+    reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
+    a = G2_GetBG1CharPtr();
+    func_02067258(data_02039218, a + 0x400);
+    a = G2S_GetBG1CharPtr();
+    func_02067258(data_02039218, a + 0x400);
+    GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
+    GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
+    (*(vu16 *) 0x05000000) = 0x7c00;
+    (*(vu16 *) 0x05000018) = 0x7c00;
+    (*(vu16 *) 0x05000400) = 0x7c00;
+    (*(vu16 *) 0x05000418) = 0x7c00;
+    data_020859ec = G2_GetBG1ScrPtr();
+    data_020859e8 = G2S_GetBG1ScrPtr();
+    func_02005e68();
+    func_02060dec();
+    reg_GXS_DB_DISPCNT |= 0x10000;
+}
+
+void func_02005cdc(void) {
+    while ((s32) reg_GX_VCOUNT >= 192) {
+    }
+    while ((s32) reg_GX_VCOUNT < 192) {
+    }
+}
+
+void func_02005b34(void) {
+    u16 t;
+    u32 b;
+    u32 c;
+    u8 d;
+    u32 e;
+    u32 f;
+
+    t = ((reg_PAD_KEYINPUT | data_027fffa8) ^ 0x2fff) & 0x2fff;
+    d = data_020859dc;
+    e = t & 0x3ff;
+    f = data_020859e0;
+    data_020859e0 = e;
+    b = e & (f ^ e);
+    switch (d) {
+    case 0:
+        if (b & 0x2000) {
+            d = 5;
+        }
+        if (e == 0x321) {
+            d++;
+        }
+        break;
+    case 1:
+        if (e == 0) {
+            d++;
+        }
+        break;
+    case 2:
+        if (e & ~0x82) {
+            d = 0;
+        } else if (e == 0x82) {
+            d++;
+        }
+        break;
+    case 3:
+        if (e == 0) {
+            d++;
+        }
+        break;
+    case 4:
+        if (e & ~0xc) {
+            d = 0;
+        } else if (e == 0xc) {
+            d++;
+        }
+        break;
+    case 5:
+        func_02005d04();
+        func_02005eb0();
+        d++;
+    case 6:
+        func_02005eb0();
+        func_020061e4();
+        c = e & 4;
+        if (c && (b & 1) && c) {
+            if (func_01ffa6a0() == 31) {
+                u32 g = data_0208b730;
+                u32 h = data_0208b72c;
+                u32 i = data_0208b720;
+                if (e & 0x20) {
+                    func_02044f74(g);
+                } else if (e & 0x10) {
+                    func_02044f74(i);
+                } else if (e & 0x40) {
+                    func_02044f74(h);
+                }
+            }
+        }
+        break;
+    }
+    func_02005cdc();
+    data_020859dc = d;
+}
+
+void func_02005b10(void) {
+    u16 a;
+
+    a = reg_OS_IME;
+    reg_OS_IME = 0;
+    while (1) {
+        func_02005b34();
+    }
+}
+
+void func_02005ab0(void) {
+    data_020859a4 = NULL;
+    data_020859b0.mUnk_4 = 0;
+    data_020859b0.mUnk_0 = 0;
+    data_020859a8.mUnk_4 = 0;
+    data_020859a8.mUnk_0 = 0;
+    func_01ffa6f0(1, func_01ffd158);
+    data_02085998 = 1;
+}
+
+void func_02005a88(void) {
+    func_01ffa5d8();
+    func_01ffa6f0(1, func_01ffd158);
+    func_01ffa600();
+}
+
+void func_02005a60(void) {
+    func_01ffa5d8();
+    func_01ffa6f0(1, func_01ffd108);
+    func_01ffa600();
+}
+
+void func_02005a38(void) {
+    func_01ffa5d8();
+    func_01ffa6f0(1, func_01ffd0b4);
+    func_01ffa600();
+}
+
+void func_020059a8(void) {
+    u32 *p;
+
+    data_020859a0++;
+    if (data_020859a0 >= data_0203996c && data_0208599c != 0) {
+        OS_WakeupThread(&data_020859a8);
+        data_020859a0 = 0;
+        func_02023c78();
+    }
+    OS_WakeupThread(&data_020859b0);
+    p = (u32 *) data_027e0000;
+    p[0xffe] |= 1;
+    func_02023c54();
+}
+
+void func_02005948(void) {
+    data_020859a4 = NULL;
+    data_020859b0.mUnk_4 = 0;
+    data_020859b0.mUnk_0 = 0;
+    data_020859a8.mUnk_4 = 0;
+    data_020859a8.mUnk_0 = 0;
+    func_01ffa6f0(1, func_020059a8);
+    data_02085998 = 1;
+}
+
+void func_02005938(s32 a) {
+    data_020859a0 = a;
+}
+
+void func_02005924(void) {
+    OS_SleepThread(&data_020859b0);
+}
+
+void func_02005910(void) {
+    OS_SleepThread(&data_020859a8);
+}
+
+void func_020058c0(void) {
+    void (*a)(void);
+
+    data_0208599c = 1;
+    OS_EnableIrqMask(1);
+    func_02005910();
+    data_0208599c = 0;
+    a = data_020859a4;
+    if (a != NULL) {
+        a();
+    }
+}
+
+void func_020058b0(void (*a)(void)) {
+    data_020859a4 = a;
+}
+
+void func_0200589c(void) {
+    data_020859a4 = NULL;
+}
+
+void func_020057a0(UnkStruct_020859b8 *a) {
+    if (a->mUnk_20[0] != 0) {
+        reg_G2S_DB_BG0OFS = (a->mUnk_0[0] & 0x1ff) | ((a->mUnk_10[0] << 16) & 0x01ff0000);
+        a->mUnk_20[0] = 0;
+    }
+    if (a->mUnk_20[1] != 0) {
+        reg_G2S_DB_BG1OFS = (a->mUnk_0[1] & 0x1ff) | ((a->mUnk_10[1] << 16) & 0x01ff0000);
+        a->mUnk_20[1] = 0;
+    }
+    if (a->mUnk_20[2] != 0) {
+        reg_G2S_DB_BG2OFS = (a->mUnk_0[2] & 0x1ff) | ((a->mUnk_10[2] << 16) & 0x01ff0000);
+        a->mUnk_20[2] = 0;
+    }
+    if (a->mUnk_20[3] != 0) {
+        reg_G2S_DB_BG3OFS = (a->mUnk_0[3] & 0x1ff) | ((a->mUnk_10[3] << 16) & 0x01ff0000);
+        a->mUnk_20[3] = 0;
+    }
+}
+
+void func_0200578c(void) {
+    func_020057a0(&data_020859b8);
+}
+
+void func_02005734(void) {
+    MI_CpuFill8(data_020859b8.mUnk_0, 0, 16);
+    MI_CpuFill8(data_020859c8, 0, 16);
+    MI_CpuFill8(data_020859d8, 0, 4);
+    func_020058b0(func_0200578c);
+}
+
+void func_02005700(void) {
+    if (data_020859a4 != func_0200578c) {
+        return;
+    }
+    func_0200589c();
+}
+
+// non-matching: push {r4, lr} at entry, the three address loads and `mov ip, #1` before the first str, and pop {r4, pc} at the end,
+// not no push, the loads between the stores, `mov r2, #1` before strb and bx lr; size 0x30 vs 0x2c
+void func_020056d4(s32 a, u32 b, u32 c) {
+    data_020859b8.mUnk_0[a] = b;
+    data_020859c8[a] = c;
+    data_020859d8[a] = 1;
+}
+
+void func_020056a8(void) {
+    data_02039828[data_02085990]();
+}
+
+void func_0200567c(void) {
+    data_02039830[data_02085990]();
+}
+
+void func_0200566c(u32 a) {
+    data_02085990 = a;
+}
+
+BOOL func_0200565c(void) {
+    return data_02085990;
+}
+
+void func_0200564c(u32 a) {
+    data_02085994 = a;
+}
+
+BOOL func_0200563c(void) {
+    return data_02085994;
+}
+
+void func_0200562c(u32 a) {
+    data_0208598c = a;
+}
+
+s32 func_02005624(void) {
+    return 0;
+}
+
+void func_02005620(void) {
+}
+
+void func_020055cc(void) {
+    if (data_02085970 != 0) {
+        return;
+    }
+    PM_GetBackLight(&data_02085984, &data_02085988);
+    func_0206d05c(2, 0);
+    data_02085970 = 1;
+}
+
+void func_02005510(void) {
+    s32 i;
+
+    if (data_02085970 == 0) {
+        return;
+    }
+    if (func_0206d05c(0, data_02085984) == 0) {
+        if (func_0206d05c(1, data_02085988) == 0) {
+            data_02085970 = 0;
+            return;
+        }
+    }
+    for (i = 0; i < 10; i++) {
+        func_02005924();
+        if (func_0206d05c(0, data_02085984) == 0) {
+            if (func_0206d05c(1, data_02085988) == 0) {
+                data_02085970 = 0;
+                return;
+            }
+        }
+    }
+    func_020045ec();
+}
+
+void func_020054bc(void) {
+    u32 i;
+    vu32 *p;
+    u32 a;
+    u32 b;
+
+    p = &reg_MI_DMA0CNT;
+    for (i = 0; i < 3; i++, p += 3) {
+        a = *p;
+        if (a & 0x80000000) {
+            b = a & 0x38000000;
+            if (b == 0x08000000 || b == 0x10000000) {
+                MI_StopDma(i);
+            }
+        }
+    }
+}
+
+// non-matching: 0x288 bytes vs 0x28c; the original sets a flag register to 0 and conditionally to 1 (mov r0, #0 / movne r0, r4) before the test of a, we branch
+void func_02005230(void) {
+    u8 a;
+    u8 b;
+    s32 c;
+    BOOL d;
+    u8 e;
+    BOOL f;
+    BOOL g;
+    u16 h;
+    u8 i;
+    BOOL j;
+
+    a = data_020887fc;
+    b = data_0208596c;
+    c = data_0208597c;
+    d = TRUE;
+    j = FALSE;
+    if (a != 0) {
+        j = a != 9;
+    }
+    if (!j) {
+        if (func_02046080() == 0) {
+            d = FALSE;
+        }
+    }
+    if (d) {
+        data_02085974 |= 2;
+    } else {
+        data_02085974 &= ~2;
+    }
+    e = data_02085974;
+    f = (e & ~0x1f) != 0;
+    g = (e & 0x1f) != 0;
+    h = data_027fffa8;
+    i = data_02039810;
+    d = (h & 0x8000) >> 15;
+    if (b == 0 && d != 0 && !f) {
+        data_02039814();
+        func_020055cc();
+        b = 1;
+    }
+    if (b == 1) {
+        c = data_0203981c();
+        b = 2;
+    }
+    if (b == 2) {
+        if (!d) {
+            func_02005510();
+            b = 5;
+            c = 1;
+        } else if (c <= 0) {
+            if (g) {
+                PM_SetLCDPower(0);
+            }
+            b = 3;
+        } else {
+            c -= i;
+        }
+    }
+    if (b == 3) {
+        data_02085978 = 1;
+        data_02085980 = 0;
+        if (!g) {
+            func_020054bc();
+            func_0206ccf0(12, 0, 0);
+            b = 4;
+        } else if (!d) {
+            b = 4;
+        }
+    }
+    if (b == 4) {
+        if (PM_GetLCDPower() == 1 || PM_SetLCDPower(1) == 1) {
+            func_02005510();
+            b = 5;
+            c = 1;
+        }
+    }
+    if (b == 5) {
+        if (c > 0) {
+            c -= i;
+        } else if (!f) {
+            c = data_02039820();
+            b = 6;
+        }
+    }
+    if (b == 6) {
+        if (c > 0) {
+            c -= i;
+        } else {
+            data_02039818();
+            b = 0;
+        }
+    }
+    if (data_02085978 != 0 && !d) {
+        data_02085980 += i;
+        if (data_02085980 >= 30) {
+            data_02085978 = 0;
+            data_02085980 = 0;
+        }
+    }
+    data_0208596c = b;
+    data_0208597c = c;
+}
