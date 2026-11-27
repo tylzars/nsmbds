@@ -4,6 +4,10 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef void *OSMessage;
 
 typedef struct OSMessageQueue {
@@ -18,3 +22,7 @@ typedef struct OSMessageQueue {
 BOOL OS_JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
 BOOL OS_ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);
 BOOL OS_SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
+
+#ifdef __cplusplus
+}
+#endif

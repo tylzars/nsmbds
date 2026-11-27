@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef int (*FileReadFunc)(s32 fileHandle, u8 *buffer, u32 *countPtr);
 
 typedef int (*FileWriteFunc)(s32 fileHandle, const u8 *buffer, const u32 *countPtr, u32 lastArg);
@@ -39,3 +43,7 @@ typedef struct FILE {
 } FILE;
 
 void FileResetBuffer(FILE *stream);
+
+#ifdef __cplusplus
+}
+#endif

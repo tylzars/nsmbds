@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_0206f53c.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The owner info of the console: language, favorite color, birthday, nickname and comment with their lengths.
 typedef struct OwnerInfo {
     /* 00 */ u8 mLanguage;
@@ -17,3 +21,7 @@ typedef struct OwnerInfo {
 
 void OS_GetOwnerInfo(OwnerInfo *info);
 void OS_GetMacAddress(void *macAddress);
+
+#ifdef __cplusplus
+}
+#endif

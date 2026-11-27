@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02055adc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct UnsignedHalfwordPair {
     /* 00 */ u16 mFirst;
     /* 02 */ u16 mSecond;
@@ -89,3 +93,7 @@ void SND_GetFirstInstDataPos(SNDInstPos *pos);
 void SND_DestroyWaveArc(SNDWaveArc *waveArc);
 void SND_DestroyBank(SNDBankData *bank);
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc);
+
+#ifdef __cplusplus
+}
+#endif

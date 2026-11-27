@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_0205339c.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Four rows of four words.
 typedef struct MtxFx44 {
     /* 00 */ Vec4 mRows[4];
@@ -46,3 +50,7 @@ void NNS_G3dGlbPolygonAttr(u32 light, u32 polyMode, u32 cullMode, u32 polygonId,
 void NNS_G3dGlbMaterialColorSpecEmi(u32 specular, u32 emission, u32 shininess);
 void NNS_G3dGlbMaterialColorDiffAmb(u32 diffuse, u32 ambient, u32 vtxColor);
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb);
+
+#ifdef __cplusplus
+}
+#endif

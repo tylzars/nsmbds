@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // File table entry: offset and size in the archive file, and the address it is loaded at.
 typedef struct NNSSndArcFileInfo {
     /* 00 */ u32 mOffset;
@@ -59,3 +63,7 @@ typedef struct NNSSndArc {
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+
+#ifdef __cplusplus
+}
+#endif

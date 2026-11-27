@@ -4,6 +4,10 @@
 #include "code_02055adc.h"
 #include "code_02055e74.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A state recorded in a frame heap: the tag name and both allocation positions, chained through mPrevState.
 typedef struct NNSiFndFrmHeapState {
     /* 00 */ u32 mTagName;
@@ -23,3 +27,7 @@ typedef struct NNSiFndFrmHeapHead {
 
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap);
 BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
+
+#ifdef __cplusplus
+}
+#endif

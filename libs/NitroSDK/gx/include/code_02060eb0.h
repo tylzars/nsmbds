@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 enum {
     VRAM_BANK_NONE = 0,
     VRAM_BANK_A = 0x1,
@@ -16,3 +20,7 @@ enum {
 };
 
 u32 GX_GetSizeOfX_(u32 bits);
+
+#ifdef __cplusplus
+}
+#endif

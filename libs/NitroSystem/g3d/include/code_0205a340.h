@@ -4,6 +4,10 @@
 #include "code_02055adc.h"
 #include "code_02057a78.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define FILE_SIGNATURE_TEXTURE 0x30585442
 
 typedef struct NNSG3dResFileHeader {
@@ -24,3 +28,7 @@ typedef struct NNSG3dResMdlSet {
 
 NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *file);
 NNSG3dResMdlSet *NNS_G3dGetMdlSet(const NNSG3dResFileHeader *header);
+
+#ifdef __cplusplus
+}
+#endif

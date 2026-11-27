@@ -4,6 +4,10 @@
 #include "code_02057a78.h"
 #include "code_0205339c.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct NNSG3dAnmObj NNSG3dAnmObj;
 
 typedef struct NNSG3dRS NNSG3dRS;
@@ -167,3 +171,7 @@ struct NNSG3dRS {
 
 void NNS_G3dRenderObjSetCallBack(NNSG3dRenderObj *pRenderObj, NNSG3dSbcCallBackFunc func, u8 *unused, u8 cmd,
                                  u32 timing);
+
+#ifdef __cplusplus
+}
+#endif

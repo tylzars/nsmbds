@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A mutex: its thread queue, the holder, the lock count and the links into the mutex queue of the holder thread.
 typedef struct OSMutex {
     /* 00 */ OSThreadQueue mQueue;
@@ -19,3 +23,7 @@ typedef struct OSMutexQueue {
 } OSMutexQueue;
 
 OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue);
+
+#ifdef __cplusplus
+}
+#endif

@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct WirelessMessage WirelessMessage;
 
 typedef enum WirelessRequest {
@@ -166,3 +170,7 @@ struct WirelessMessage {
 };
 
 s32 WM_EndScan(WirelessMessageCallback callback);
+
+#ifdef __cplusplus
+}
+#endif

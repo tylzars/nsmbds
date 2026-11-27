@@ -4,4 +4,12 @@
 #include "types.h"
 #include "code_01ff80e0.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 OSIrqMask OS_SetIrqMask(OSIrqMask intr);
+
+#ifdef __cplusplus
+}
+#endif

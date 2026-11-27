@@ -6,6 +6,10 @@
 #include "code_02057ec0.h"
 #include "code_0205a050.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct NNSG3dResDictTexPatAnmData {
     /* 00 */ u16 mNumFV;
     /* 02 */ u16 mFlag;
@@ -24,3 +28,7 @@ typedef struct NNSG3dResTexPatAnm {
 } NNSG3dResTexPatAnm;
 
 NNSG3dResDictTexPatAnmData *NNSi_G3dGetTexPatAnmDataByIdx(const NNSG3dResTexPatAnm *pPatAnm, u32 idx);
+
+#ifdef __cplusplus
+}
+#endif

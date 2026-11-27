@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Most data bytes of all stations in one data sharing set (WMDataSet.mData).
 #define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
 
@@ -36,3 +40,7 @@ typedef struct WMDataSharingInfo {
 
 u8 *WmGetSharedDataAddress(WMDataSharingInfo *dsInfo, u32 aidBitmap, u8 *receiveBuf, u32 aid);
 u8 *WM_GetSharedDataAddress(WMDataSharingInfo *dsInfo, WMDataSet *receiveData, u32 aid);
+
+#ifdef __cplusplus
+}
+#endif

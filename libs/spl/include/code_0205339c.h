@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Three rows of three words.
 typedef struct MtxFx33 {
     union {
@@ -19,3 +23,7 @@ typedef struct MtxFx43 {
 } MtxFx43;
 
 void SPLUtil_RotateY(s32 sinValue, s32 cosValue, MtxFx43 *mtx);
+
+#ifdef __cplusplus
+}
+#endif

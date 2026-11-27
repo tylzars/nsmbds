@@ -4,6 +4,10 @@
 #include "code_01ffa910.h"
 #include "code_02067510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct SoundSharedPlayer {
     /* 00 */ s16 mVariable[16];
     /* 20 */ u32 mTickCounter;
@@ -25,3 +29,7 @@ u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
 u32 SNDi_IncAlarmId(u32 alarmNo);
 void SND_AlarmInit(void);
 void SNDi_InitSharedWork(SNDSharedWork *work);
+
+#ifdef __cplusplus
+}
+#endif

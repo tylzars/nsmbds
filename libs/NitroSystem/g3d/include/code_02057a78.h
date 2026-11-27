@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct NNSG3dResDictTreeNode {
     /* 00 */ u8 mRefBit;
     /* 01 */ u8 mIdxLeft;
@@ -68,3 +72,7 @@ struct NNSG3dResTex {
 
 void NNS_G3dPlttSetPlttKey(NNSG3dResTex *pTex, NNSG3dPlttKey plttKey);
 u32 NNS_G3dPlttGetRequiredSize(const NNSG3dResTex *pTex);
+
+#ifdef __cplusplus
+}
+#endif

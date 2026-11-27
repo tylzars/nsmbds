@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct FSFile FSFile;
 
 typedef struct FSArchive FSArchive;
@@ -177,3 +181,7 @@ typedef struct NNSSndStrmPlayer {
 } NNSSndStrmPlayer;
 
 void FreePlayer(NNSSndStrmPlayer *player);
+
+#ifdef __cplusplus
+}
+#endif

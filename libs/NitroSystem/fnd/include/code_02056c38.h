@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct NNSiFndArchiveHeader {
     /* 00 */ u32 mSignature;
     /* 04 */ u16 mByteOrder;
@@ -20,3 +24,7 @@ typedef struct NNSiFndArchiveHeader {
 #define ARCHIVE_VERSION 0x100
 
 u32 ArchiveHeaderMatches(NNSiFndArchiveHeader *header);
+
+#ifdef __cplusplus
+}
+#endif

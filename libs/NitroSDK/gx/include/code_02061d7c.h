@@ -4,6 +4,10 @@
 #include "types.h"
 #include "code_02060eb0.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Whole number to fixed-point and back (12 fraction bits).
 #define TO_FIXED12(x) ((x) << 12)
 
@@ -32,3 +36,7 @@ void G2x_SetBGyAffine_(vu16 *reg, const s32 *mtx, s32 centerX, s32 centerY, s32 
 void G3_MultMtx33(const void *mtx);
 void G3_MultMtx43(const void *mtx);
 void G3_LoadMtx43(const void *mtx);
+
+#ifdef __cplusplus
+}
+#endif

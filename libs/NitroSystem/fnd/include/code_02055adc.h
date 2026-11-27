@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Pointer to the T that starts offset bytes after base.
 #define OFFSET_PTR(T, base, offset) ((T *) ((u8 *) (base) + (offset)))
 
@@ -21,3 +25,7 @@ typedef struct NNSFndList {
 
 void *NNS_FndGetPrevListObject(NNSFndList *list, void *object);
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
+
+#ifdef __cplusplus
+}
+#endif

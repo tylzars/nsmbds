@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Number bases the formatter converts in.
 enum {
     PRINTF_RADIX_OCTAL = 8,
@@ -22,3 +26,7 @@ typedef struct dst_string {
 
 int OS_VSNPrintf(char *dst, size_t len, const char *fmt, char *args);
 int OS_VSPrintf(char *dst, const char *fmt, char *args);
+
+#ifdef __cplusplus
+}
+#endif

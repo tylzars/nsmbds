@@ -4,6 +4,10 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Bits of FSFile.mStat.
 enum {
     FILE_STAT_BUSY = 0x1,
@@ -17,3 +21,7 @@ enum {
 };
 
 void FSi_ReleaseCommand(FSFile *file, s32 result);
+
+#ifdef __cplusplus
+}
+#endif

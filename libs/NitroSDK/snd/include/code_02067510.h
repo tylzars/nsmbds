@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A sound command: mNext, its id mId and four arguments mArg; the free list, the list waiting to be sent and the sent
 // lists are chained through mNext.
 typedef struct SNDCommand {
@@ -34,3 +38,7 @@ void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMas
 void SND_SetTrackPan(int playerNo, u32 trackBitMask, int pan);
 void SND_SetTrackPitch(int playerNo, u32 trackBitMask, int pitch);
 void SND_SetTrackVolume(int playerNo, u32 trackBitMask, int volume);
+
+#ifdef __cplusplus
+}
+#endif

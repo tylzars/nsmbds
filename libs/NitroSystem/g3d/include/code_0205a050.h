@@ -5,6 +5,10 @@
 #include "code_02057a78.h"
 #include "code_02057b94.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct NNSG3dResDictEntryHeader {
     /* 00 */ u16 mSizeUnit;
     /* 02 */ u16 mOfsName;
@@ -32,3 +36,7 @@ typedef struct NNSG3dResMatData {
 } NNSG3dResMatData;
 
 void NNS_G3dMdlSetMdlFogEnableFlag(NNSG3dResMdl *mdl, u32 matId, s32 flag);
+
+#ifdef __cplusplus
+}
+#endif

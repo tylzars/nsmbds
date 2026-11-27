@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_0206cf30.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Values of the status argument of PMi_SetLEDAsync.
 enum {
     POWER_LED_STATUS_ON = 1,
@@ -18,3 +22,7 @@ enum {
 };
 
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg);
+
+#ifdef __cplusplus
+}
+#endif

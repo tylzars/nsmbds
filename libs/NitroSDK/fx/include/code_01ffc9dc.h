@@ -4,6 +4,10 @@
 #include "types.h"
 #include "code_01ffbcac.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define DOT3_FIXED12_ROUNDED(leftFirst, rightFirst, leftSecond, rightSecond, leftThird, rightThird)                    \
     (((s64) (leftFirst) * (rightFirst) + (s64) (leftSecond) * (rightSecond) + (s64) (leftThird) * (rightThird) +       \
       0x800) >>                                                                                                        \
@@ -25,3 +29,7 @@ s32 VEC_Fx16DotProduct(const Vec3s16 *firstVec, const Vec3s16 *secondVec);
 s32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
 void VEC_Subtract(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *difference);
 void VEC_Add(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *sum);
+
+#ifdef __cplusplus
+}
+#endif

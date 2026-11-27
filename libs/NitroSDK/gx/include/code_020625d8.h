@@ -3,6 +3,10 @@
 #include "registers.h"
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, s32 fog);
 void G3X_SetToonTable(const u16 *toonTable);
 void G3X_SetFogTable(const void *fogTable);
@@ -14,3 +18,7 @@ void G3X_InitMtxStack(void);
 void G3X_ClearFifo(void);
 void G3X_Reset(void);
 void G3X_Init(void);
+
+#ifdef __cplusplus
+}
+#endif

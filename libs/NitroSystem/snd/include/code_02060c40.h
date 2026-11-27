@@ -4,6 +4,10 @@
 #include "code_02055adc.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Playback settings of a sequence: bank, volume, priorities and player number.
 typedef struct NNSSndSeqParam {
     /* 0 */ u16 mBankNo;
@@ -31,3 +35,7 @@ typedef struct NNSSndSeqArcSeqInfo {
 NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
 u32 NNSi_SndFaderIsFinished(NNSSndFader *fade);
 void NNSi_SndFaderUpdate(NNSSndFader *fade);
+
+#ifdef __cplusplus
+}
+#endif

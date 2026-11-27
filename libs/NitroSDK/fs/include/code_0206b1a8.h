@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The info of one overlay: its id, RAM address and sizes, static initializers, file id, compressed size with its flags,
 // the table selector and the file offset and length.
 typedef struct FSOverlayInfo {
@@ -25,3 +29,7 @@ typedef struct FSOverlayInfo {
 
 void FS_ClearOverlayImage(FSOverlayInfo *info);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
+
+#ifdef __cplusplus
+}
+#endif

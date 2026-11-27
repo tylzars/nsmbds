@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct CARDRomRegion {
     /* 00 */ u8 *mOffset;
     /* 04 */ u32 mLength;
@@ -226,3 +230,7 @@ typedef struct OSSystemWork {
 #define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
 void WmClearFifoRecvFlag(void);
+
+#ifdef __cplusplus
+}
+#endif

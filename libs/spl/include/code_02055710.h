@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // A particle, linked through mNext and mPrev, with its offset, velocity, angle, life and age.
 typedef struct ParticleInstance {
     /* 00 */ struct ParticleInstance *mNext;
@@ -35,3 +39,7 @@ typedef struct ParticleList {
 ParticleInstance *SPLList_Erase(ParticleList *list, ParticleInstance *node);
 ParticleInstance *SPLList_PopFront(ParticleList *list);
 void SPLList_PushFront(ParticleList *list, ParticleInstance *node);
+
+#ifdef __cplusplus
+}
+#endif

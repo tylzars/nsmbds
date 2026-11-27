@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // First word of compressed data: the low byte holds the type and parameter, the upper 24 bits the expanded size.
 typedef struct MICompressionHeader {
     /* 00 */ u32 mCompParam : 4;
@@ -22,3 +26,7 @@ typedef struct MIUncompContextLZ {
 
 void MI_InitUncompContextLZ(MIUncompContextLZ *context, u8 *dest, const MICompressionHeader *header);
 void MI_Init(void);
+
+#ifdef __cplusplus
+}
+#endif

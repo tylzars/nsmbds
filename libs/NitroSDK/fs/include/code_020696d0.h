@@ -6,6 +6,10 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // FSi_ReadTable passes mPos to FSArchive.mTable of mArc and adds the count to it.
 typedef struct FSiSyncReadParam {
     /* 00 */ FSArchive *mArc;
@@ -22,3 +26,7 @@ u32 FS_SuspendArchive(FSArchive *archive);
 u32 FS_UnloadArchive(FSArchive *archive);
 u32 FS_LoadArchive(FSArchive *archive, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize,
                    FS_ARCHIVE_READ_FUNC readFunc, FS_ARCHIVE_WRITE_FUNC writeFunc);
+
+#ifdef __cplusplus
+}
+#endif

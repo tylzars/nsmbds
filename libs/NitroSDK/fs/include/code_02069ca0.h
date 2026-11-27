@@ -5,6 +5,10 @@
 #include "code_01ff8378.h"
 #include "code_02060510.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Command indexes: FSFile.mCommand and the second argument of FSi_TranslateCommand, which picks the archive handler.
 typedef enum ArchiveCommand {
     ARCHIVE_COMMAND_MOVE_DIR_CURSOR = 2,
@@ -56,3 +60,7 @@ FSFile *FSi_NextCommand(FSArchive *archive);
 s32 FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
 s32 FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
+
+#ifdef __cplusplus
+}
+#endif

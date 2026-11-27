@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-extern "C" {
 #include "code_01ff80e0.h"
-}
 
 extern vu8 data_02085c38[];
 extern u8 data_027e0000[];

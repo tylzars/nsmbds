@@ -5,6 +5,10 @@
 #include "code_0206f53c.h"
 #include "code_02055adc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Filled by OS_GetLowEntropyData.
 typedef struct LowEntropyData {
     /* 00 */ u32 mTickAndVcount;
@@ -18,3 +22,7 @@ typedef struct LowEntropyData {
 } LowEntropyData;
 
 void OS_GetLowEntropyData(LowEntropyData *buffer);
+
+#ifdef __cplusplus
+}
+#endif

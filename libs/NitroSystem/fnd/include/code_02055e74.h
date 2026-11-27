@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02055adc.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // The header before each block of an Exp heap, linking the blocks through mMBHeadPrev and mMBHeadNext.
 // mAttribute holds the group ID, the offset to the start of the block and the end of the heap the block was taken from.
 typedef struct NNSiFndExpHeapMBlockHead {
@@ -46,3 +50,7 @@ typedef struct NNSiFndHeapHead {
 typedef NNSiFndHeapHead *NNSFndHeapHandle;
 
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u16 groupID);
+
+#ifdef __cplusplus
+}
+#endif

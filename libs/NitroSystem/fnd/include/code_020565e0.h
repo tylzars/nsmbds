@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02055e74.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Start and end of a block of memory: GetRegionOfMBlock writes the start of a block (minus its offset) and the end of
 // its data.
 typedef struct NNSiMemRegion {
@@ -15,3 +19,7 @@ NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHea
                                        NNSiFndExpHeapMBlockHead *prev);
 NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
 void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
+
+#ifdef __cplusplus
+}
+#endif

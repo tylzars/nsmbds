@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_02070734.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Called with the message of the port; each user reads it through its own view of it (for example data sharing, ROM
 // archive, MP link, multiboot).
 typedef void (*WirelessPortCallback)(void *portMessage);
@@ -88,3 +92,7 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo);
 s32 WM_Disable(WirelessMessageCallback callback);
 s32 WM_Enable(WirelessMessageCallback callback);
 s32 WM_EndMP(WirelessMessageCallback callback);
+
+#ifdef __cplusplus
+}
+#endif
