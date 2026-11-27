@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200bed4Cell {
+struct Unk0200bed4A {
     union {
         u32 mUnk_00;
         s8 mUnk_00s;
@@ -20,7 +20,7 @@ struct Unk0200bed4Cell {
     };
 };
 
-struct Unk0200bed4Oam {
+struct Unk0200bed4B {
     union {
         u32 mUnk_00;
         struct {
@@ -101,7 +101,7 @@ s32 func_01ffc9c0(s32 a, s32 b);
 void func_01ffb6e4(s32 *a);
 }
 
-void func_0200b8c8(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
-BOOL func_0200bed4(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
-BOOL func_0200c32c(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
-void func_0200c600(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
+void func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
+BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
+BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j);
+void func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);

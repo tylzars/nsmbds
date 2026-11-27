@@ -26,12 +26,12 @@ struct Unk0200b580 {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk0200b580Digit {
+struct Unk0200b580A {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
 };
 
-struct Unk0200b758Entry {
+struct Unk0200b758A {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04 : 10;
     /* 04 */ u32 mUnk_04_b : 22;
@@ -39,7 +39,7 @@ struct Unk0200b758Entry {
 
 struct Unk0200b758 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk0200b758Entry **mUnk_04;
+    /* 04 */ Unk0200b758A **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
@@ -77,7 +77,7 @@ void func_0200b26c(s32 *a, s32 *b);
 void func_0200b288(Unk0200b2ac *a, Unk0200b8a4 *b, s32 c);
 void func_0200b2ac(Unk0200b2ac *a, s32 b, s32 c, s32 d);
 void func_0200b358(u32 a, u32 b, u32 *c, u32 d);
-void func_0200b580(Unk0200b580 *a, Unk0200b580Digit **b, s32 c, s32 d, u32 e);
+void func_0200b580(Unk0200b580 *a, Unk0200b580A **b, s32 c, s32 d, u32 e);
 void func_0200b708(Unk0200b758 *a);
 void func_0200b740(s32 a);
 void func_0200b758(Unk0200b758 *a, s32 b);

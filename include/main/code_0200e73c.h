@@ -29,14 +29,14 @@ struct Unk0200e7d0 {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk0200fae0Chars {
+struct Unk0200fae0A {
     /* 00 */ u16 mUnk_00[10];
 };
 
 struct Unk02088850 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ Unk0200fae0Chars mUnk_02;
+    /* 02 */ Unk0200fae0A mUnk_02;
     /* 16 */ u8 mUnk_16[6];
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;

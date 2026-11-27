@@ -37,11 +37,11 @@ void UnkStruct_020148b4::func_02015438() {
 }
 
 void UnkStruct_020148b4::func_020153ec() {
-    Unk02014ec8Item *p = mUnk_15d8->mUnk_154;
+    Unk02014ec8A *p = mUnk_15d8->mUnk_154;
     if (p == 0) {
         return;
     }
-    Unk02014ec8Item *v1 = p + mUnk_15d8->mUnk_158;
+    Unk02014ec8A *v1 = p + mUnk_15d8->mUnk_158;
     for (; p < v1; p++) {
         func_02014ec8(p);
     }
@@ -70,7 +70,7 @@ void UnkStruct_020148b4::func_02015294(u32 *a) {
     Unk0203c244 *p = data_0203c244;
     while (p < v1) {
         if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
-            Unk020148b4Fn *f = &p->mUnk_08;
+            Unk020148b4A *f = &p->mUnk_08;
             (this->**f)();
             return;
         }
@@ -95,7 +95,7 @@ Unk02015258 *UnkStruct_020148b4::func_02015258() {
 // non-matching: o in r5 and r in r4 (`ldr r5, [r3, #324]`, `mov r4, r0`), not o in r4 and r in r5; 10 words differ
 void UnkStruct_020148b4::func_0201518c(u32 *a) {
     Unk02015258 *s = mUnk_15d8;
-    Unk02015258Obj *o = s->mUnk_144;
+    Unk02015258B *o = s->mUnk_144;
     u32 v = a[1];
     if (v == 10) {
         mUnk_15e0 += s->mUnk_151 + 16;
@@ -106,9 +106,9 @@ void UnkStruct_020148b4::func_0201518c(u32 *a) {
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
-    Unk02014dbcSrc v1;
-    v1.mUnk_00 = (Unk02014dbcHdr *)func_02057268(o, r);
-    Unk02015258Hdr *h = o->mUnk_00->mUnk_08;
+    Unk02014dbcB v1;
+    v1.mUnk_00 = (Unk02014dbcA *)func_02057268(o, r);
+    Unk02015258A *h = o->mUnk_00->mUnk_08;
     v1.mUnk_04 = (u8 *)h + 8 + r * h->mUnk_02;
     func_02014fe8(&v1);
     mUnk_15dc += v1.mUnk_00->mUnk_02 + mUnk_15d8->mUnk_150;
@@ -117,10 +117,10 @@ void UnkStruct_020148b4::func_0201518c(u32 *a) {
 // non-matching: s in r4 (`add r3, r0, #4096`, `ldr r4, [r3, #1496]`) and `lsl r6, r7, #3`, not s in r3 (`add r4, r0, #4096`) and `lsl r4, r7, #3`;
 // the spills are `str r5, [sp, #12]`, `str r2, [sp, #16]` and `str r1, [sp, #32]`,
 // not `str r5, [sp, #4]`, `str r2, [sp, #8]` and `str r1, [sp, #36]`; size 0x1b0 vs 0x1a4
-void UnkStruct_020148b4::func_02014fe8(Unk02014dbcSrc *a) {
+void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     Unk02015258 *s = mUnk_15d8;
     u32 v1 = mUnk_15e8;
-    Unk02015258Hdr *h = s->mUnk_144->mUnk_00->mUnk_08;
+    Unk02015258A *h = s->mUnk_144->mUnk_00->mUnk_08;
     s32 v2 = a->mUnk_00->mUnk_00;
     s32 v3 = a->mUnk_00->mUnk_02;
     u8 *v4 = a->mUnk_04;
@@ -165,7 +165,7 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcSrc *a) {
 
 // non-matching: v4 in r8, v5 in r7 (`lsl r7, r5, #2`), x in r6, x4 in r5, j in ip, i in r3, not v4 in lr, v5 in ip, x in r8, x4 in r3, j in r6, i in r5;
 // `str r0, [sp, #4]` and `str r2, [sp, #4]` where the target stores to [sp, #8]; 37 words differ
-void UnkStruct_020148b4::func_02014ec8(Unk02014ec8Item *a) {
+void UnkStruct_020148b4::func_02014ec8(Unk02014ec8A *a) {
     u32 w;
     u32 h;
     u32 v1 = mUnk_15d8->mUnk_18;
@@ -350,9 +350,9 @@ void func_02014a30(void) {
     data_02089594.func_02015474();
 }
 
-void func_020148b4(Unk020148b4Src *a, s32 b, Unk020148b4Oam *c, u32 d, u16 e, u16 f) {
+void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
     s32 i;
-    Unk020148b4Oam *p = c;
+    Unk020148b4B *p = c;
     for (i = 0; i < b; i++) {
         p->mUnk_00_0 = a->mUnk_02 << 3;
         p->mUnk_00_8 = 0;

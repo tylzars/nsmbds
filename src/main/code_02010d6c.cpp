@@ -46,8 +46,8 @@ void UnkStruct_02011968::func_0201190c() {
 }
 
 BOOL UnkStruct_02011968::func_0201189c(u32 a, u32 b, u8 *c) {
-    Unk02088ab4_entry *e;
-    Unk02088ab4_entry *g;
+    Unk02088ab4A *e;
+    Unk02088ab4A *g;
     BOOL f;
     u8 i;
 
@@ -74,7 +74,7 @@ u8 UnkStruct_02011968::func_020117c0() {
     u8 f;
     u8 s;
     u8 i;
-    Unk02088ab4_entry *e;
+    Unk02088ab4A *e;
 
     f = 0;
     r = 0;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020148b4Src {
+struct Unk020148b4C {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
@@ -10,7 +10,7 @@ struct Unk020148b4Src {
     /* 08 */ u32 mUnk_08;
 };
 
-struct Unk020148b4Oam {
+struct Unk020148b4B {
     /* 00 */ u16 mUnk_00_0 : 8;
     /* 00 */ u16 mUnk_00_8 : 2;
     /* 00 */ u16 mUnk_00_a : 2;
@@ -45,18 +45,18 @@ struct UnkObj64 : UnkVt {
     /* 04 */ u8 mUnk_04[0x60];
 };
 
-struct Unk02014dbcHdr {
+struct Unk02014dbcA {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ s8 mUnk_02;
 };
 
-struct Unk02014dbcSrc {
-    /* 00 */ Unk02014dbcHdr *mUnk_00;
+struct Unk02014dbcB {
+    /* 00 */ Unk02014dbcA *mUnk_00;
     /* 04 */ u8 *mUnk_04;
 };
 
-struct Unk02014ec8Item {
+struct Unk02014ec8A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
@@ -64,7 +64,7 @@ struct Unk02014ec8Item {
     /* 08 */ u32 mUnk_08;
 };
 
-struct Unk02015258Hdr {
+struct Unk02015258A {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
@@ -74,10 +74,10 @@ struct Unk02015258X {
     /* 00 */ u8 mUnk_00[2];
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 mUnk_04[4];
-    /* 08 */ Unk02015258Hdr *mUnk_08;
+    /* 08 */ Unk02015258A *mUnk_08;
 };
 
-struct Unk02015258Obj {
+struct Unk02015258B {
     /* 00 */ Unk02015258X *mUnk_00;
 };
 
@@ -91,14 +91,14 @@ struct Unk02015258 {
     /* 01c */ u32 mUnk_1c;
     /* 020 */ UnkVt mUnk_20;
     /* 024 */ u8 mUnk_024[0x120];
-    /* 144 */ Unk02015258Obj *mUnk_144;
+    /* 144 */ Unk02015258B *mUnk_144;
     /* 148 */ u32 mUnk_148;
     /* 14c */ u8 mUnk_14c[4];
     /* 150 */ u8 mUnk_150;
     /* 151 */ u8 mUnk_151;
     /* 152 */ u8 mUnk_152;
     /* 153 */ u8 mUnk_153;
-    /* 154 */ Unk02014ec8Item *mUnk_154;
+    /* 154 */ Unk02014ec8A *mUnk_154;
     /* 158 */ u32 mUnk_158;
 };
 
@@ -107,12 +107,12 @@ struct Unk02089524 {
 };
 
 class UnkStruct_020148b4;
-typedef void (UnkStruct_020148b4::*Unk020148b4Fn)();
+typedef void (UnkStruct_020148b4::*Unk020148b4A)();
 
 struct Unk0203c244 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
-    /* 08 */ Unk020148b4Fn mUnk_08;
+    /* 08 */ Unk020148b4A mUnk_08;
 };
 
 class UnkStruct_020148b4 {
@@ -144,8 +144,8 @@ public:
     void func_02014bd8();
     void func_02014c08(Unk02015258 *a);
     void func_02014d24();
-    void func_02014ec8(Unk02014ec8Item *a);
-    void func_02014fe8(Unk02014dbcSrc *a);
+    void func_02014ec8(Unk02014ec8A *a);
+    void func_02014fe8(Unk02014dbcB *a);
     void func_0201518c(u32 *a);
     Unk02015258 *func_02015258();
     void func_02015294(u32 *a);
@@ -168,13 +168,13 @@ extern Unk02089524 data_02089524;
 extern Unk02089524 data_02089530;
 extern Unk02089524 data_0208953c;
 extern Unk0203c244 data_0203c244[7];
-extern Unk020148b4Fn data_0203bfdc;
-extern Unk020148b4Fn data_0203bffc;
-extern Unk020148b4Fn data_0203bfc4;
-extern Unk020148b4Fn data_0203c01c;
-extern Unk020148b4Fn data_0203bfbc;
-extern Unk020148b4Fn data_0203bfd4;
-extern Unk020148b4Fn data_0203c004;
+extern Unk020148b4A data_0203bfdc;
+extern Unk020148b4A data_0203bffc;
+extern Unk020148b4A data_0203bfc4;
+extern Unk020148b4A data_0203c01c;
+extern Unk020148b4A data_0203bfbc;
+extern Unk020148b4A data_0203bfd4;
+extern Unk020148b4A data_0203c004;
 
 extern "C" {
 void func_02066f28(const void *src, void *dst, u32 size);
@@ -182,7 +182,7 @@ void DC_FlushRange(const void *address, s32 size);
 void MI_CpuFill8(void *dst, u8 data, u32 size);
 }
 
-void func_020148b4(Unk020148b4Src *a, s32 b, Unk020148b4Oam *c, u32 d, u16 e, u16 f);
+void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
 void func_02014a30(void);
 void func_02014a44(void);
 void func_02014a58(void);
@@ -194,8 +194,8 @@ void func_02014dbc(u32 *a, u32 *b, u32 c);
 void func_02017184(void *a, u32 b);
 u32 func_02016a90(s32 a);
 void func_02015f08(Unk02015258 *a);
-u32 func_02015e18(void *a, UnkStruct_020148b4 *b, Unk02015258Obj *c, u32 d);
-u32 func_020572c4(Unk02015258Obj *a, u32 b);
-void *func_02057268(Unk02015258Obj *a, u32 b);
+u32 func_02015e18(void *a, UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
+u32 func_020572c4(Unk02015258B *a, u32 b);
+void *func_02057268(Unk02015258B *a, u32 b);
 void func_02015fe8(Unk02015258 *a);
 void func_020164b4(void *a);

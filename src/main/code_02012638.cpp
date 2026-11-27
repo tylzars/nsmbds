@@ -223,7 +223,7 @@ void func_02012abc(Unk02012abc *a) {
             a->mUnk_10 = 0;
         }
     }
-    Unk02088bdcWords *d = &data_02088bdc;
+    Unk02088bdcB *d = &data_02088bdc;
     *d = s;
     data_02088c20 = s.mUnk_44;
     data_02088bdc.mUnk_54 = s.mUnk_54;

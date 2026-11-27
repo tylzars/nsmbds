@@ -77,7 +77,7 @@ extern u8 data_020887f4;
 extern u8 data_020887f8;
 extern u8 data_020888e8[];
 extern u8 data_020888fe[];
-extern Unk0200bed4Cell data_0203abb0;
+extern Unk0200bed4A data_0203abb0;
 extern s8 data_0203bcd4;
 extern Unk02010aa8 data_0203ac68;
 extern Unk02010aa8 data_0203aca4;

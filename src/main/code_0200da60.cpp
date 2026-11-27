@@ -295,7 +295,7 @@ void func_0200dee0(u8 *a, s32 b) {
     if (b != 0) {
         func_0200e360(data_0202633c[g].mUnk_04);
         if (data_0202633c[g].mUnk_08 != 0) {
-            func_021726c0();
+            func_ov055_021726c0();
         }
     } else {
         func_0200e33c(data_0202633c[g].mUnk_04);

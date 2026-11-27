@@ -24,7 +24,7 @@ struct Unk02088e04 {
     /* 00 */ u8 mUnk_00[8][2][2];
 };
 
-struct Unk02088bdcWords {
+struct Unk02088bdcB {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
@@ -44,7 +44,7 @@ struct Unk02088bdcWords {
     /* 40 */ u32 mUnk_40;
 };
 
-struct Unk02088bdc : Unk02088bdcWords {
+struct Unk02088bdc : Unk02088bdcB {
     /* 44 */ Unk02088c20 mUnk_44;
     /* 54 */ u32 mUnk_54;
     /* 58 */ u32 mUnk_58;
@@ -64,7 +64,7 @@ struct Unk02088e24 {
     /* 08 */ u8 mUnk_08[0xec];
 };
 
-struct Unk02088bdcFull : Unk02088bdc {
+struct Unk02088bdcA : Unk02088bdc {
     /* 248 */ Unk02088e24 mUnk_248;
     /* 33c */ u8 pad_33c[0x10];
     /* 34c */ u32 mUnk_34c;
@@ -92,7 +92,7 @@ struct Unk02013168 {
     /* 0f */ u8 mUnk_0f;
 };
 
-extern Unk02088bdcFull data_02088bdc;
+extern Unk02088bdcA data_02088bdc;
 extern Unk02088e24 data_02088e24;
 extern Unk02088f18 data_02088f18;
 extern u32 data_02088b84;

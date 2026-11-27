@@ -9,34 +9,34 @@ typedef void (UnkStruct_02003bf8::*UnkFunc_02003bf8)();
 
 struct Unk02012038;
 
-struct Unk02003bf8Pair {
+struct Unk02003bf8D {
     /* 0 */ s16 x;
     /* 2 */ s16 y;
 };
 
-struct Unk02003bf8Entry {
+struct Unk02003bf8A {
     /* 0 */ s16 mX : 12;
     /* 2 */ s16 mY : 12;
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk02003bf8Table {
+struct Unk02003bf8E {
     /* 0 */ u8 pad_0[8];
-    /* 8 */ Unk02003bf8Entry mEntries[1];
+    /* 8 */ Unk02003bf8A mEntries[1];
 };
 
-struct Unk02003bf8Words {
+struct Unk02003bf8F {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
 };
 
-struct Unk02003bf8Item {
+struct Unk02003bf8C {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 mUnk_08;
 };
 
-struct Unk02003bf8Header {
+struct Unk02003bf8B {
     /* 0 */ s16 mX : 12;
     /* 0 */ u16 mXMode : 2;
     /* 2 */ s16 mY : 12;
@@ -50,7 +50,7 @@ extern UnkFunc_02003bf8 data_020396ec;
 extern UnkFunc_02003bf8 data_020848dc;
 extern u8 data_0203974c[];
 extern void *data_0203978c[];
-extern Unk02003bf8Table *data_0208588c[2];
+extern Unk02003bf8E *data_0208588c[2];
 extern void *data_02085894[2];
 extern void *data_02085884[2];
 extern u8 data_020887f0;
@@ -63,7 +63,7 @@ s32 func_0204354c(void *p, s16 a, s32 b);
 u32 func_02046c88(void);
 void *func_020559a4(void *a, u32 b);
 s32 func_020559f4(void *a, u32 b);
-Unk02003bf8Item *func_020559cc(void *a, u32 b);
+Unk02003bf8C *func_020559cc(void *a, u32 b);
 
 void *func_020087f0(u32 a);
 }
@@ -74,11 +74,11 @@ u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);
 void func_020087c0(void *a);
 
-void func_02004564(void *a, Unk02003bf8Table *b, void *c);
-void func_0200429c(Unk02003bf8Pair *out, s32 idx);
+void func_02004564(void *a, Unk02003bf8E *b, void *c);
+void func_0200429c(Unk02003bf8D *out, s32 idx);
 void func_0200421c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_0200419c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
-void func_020042d8(Unk02003bf8Header *a, Unk02003bf8Header *b, s32 c, s32 d, s32 e, s32 dx, s32 dy, s32 f, s32 g);
+void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 dx, s32 dy, u8 f, s32 g);
 
 class UnkStruct_02003bf8 {
 public:

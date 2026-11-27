@@ -24,7 +24,7 @@ Unk0201596c *UnkStruct_020141b8::func_020146e4(void *a, s32 *b, u32 c) {
     Unk0201596c *p;
     u32 d = (c << 11) >> 16;
 
-    func_020148b4(data_0203c1e4, 8, this, d, 0, 0);
+    func_020148b4((Unk020148b4C *) data_0203c1e4, 8, (Unk020148b4B *) this, d, 0, 0);
     p = func_0201596c(func_02014a9c(), (d << 5) + 0x6400000, 0x1c, 0xc, a, b);
     for (i = 0; i < 6; i++) {
         mUnk_64[i] = 0x30;
@@ -155,7 +155,7 @@ Unk0201596c *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e) {
     u32 r = (d << 11) >> 16;
     Unk0201596c *p;
 
-    func_020148b4(data_0203c044, 2, e, r, 0, 0);
+    func_020148b4((Unk020148b4C *) data_0203c044, 2, (Unk020148b4B *) e, r, 0, 0);
     p = func_0201596c(func_02014a9c(), (r << 5) + 0x6400000, 8, 2, b, c);
     if (p != NULL) {
         func_020161d8(p, data_0203c044, 2);
@@ -317,7 +317,7 @@ void UnkStruct_02013c00::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         MTX_MultVec43((Vec3 *) &v1.mUnk_04, &data_0208b6e8, (Vec3 *) &v1.mUnk_04);
         func_02013c00_inline(&v1, p);
     } else {
-        UnkStruct_02039208 t = *func_020e0528();
+        UnkStruct_02039208 t = *func_ov008_020e0528();
 
         v1.mUnk_04 = t.mUnk_04 - 0x90000;
         v1.mUnk_08 = t.mUnk_08 + 0x78000;

@@ -73,11 +73,11 @@ public:
     Unk0201596c *func_020146d0(void *a, s32 *b);
     Unk0201596c *func_020146e4(void *a, s32 *b, u32 c);
 
-    /* 00 */ Unk0200bed4Cell mUnk_00;
+    /* 00 */ Unk0200bed4A mUnk_00;
     /* 08 */ u8 pad_08[0x38];
-    /* 40 */ Unk0200bed4Cell mUnk_40;
+    /* 40 */ Unk0200bed4A mUnk_40;
     /* 48 */ u8 pad_48[8];
-    /* 50 */ Unk0200bed4Cell mUnk_50;
+    /* 50 */ Unk0200bed4A mUnk_50;
     /* 58 */ u8 pad_58[8];
     /* 60 */ u32 mUnk_60;
     /* 64 */ u8 mUnk_64[6];
@@ -97,10 +97,10 @@ extern Unk020caa38 *data_020caa38;
 extern s32 data_020caa3c;
 extern MtxFx43 data_020caa54;
 extern MtxFx43 data_0208b6e8;
-extern Unk0200bed4Cell data_0212ea00;
-extern Unk0200bed4Cell data_0212e700;
-extern Unk0200bed4Cell data_0212e9e8;
-extern Unk0200bed4Cell data_0212f54c;
+extern Unk0200bed4A data_0212ea00;
+extern Unk0200bed4A data_0212e700;
+extern Unk0200bed4A data_0212e9e8;
+extern Unk0200bed4A data_0212f54c;
 extern s32 data_020cada4[];
 extern s32 data_020cad8c[];
 
@@ -111,15 +111,18 @@ void func_02044814(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_0204485c(MtxFx43 *a, s32 b);
 void func_0205a010(void *a, s32 b);
 void func_02059ed0(void *a, s32 b);
-UnkStruct_02039208 *func_020e0528(void);
+UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 
 Unk02020608 *func_02020608(u32 a);
 BOOL func_02019948(Unk02019a10 *a, void *b, u32 c, s32 d);
 void func_02019a10(void *a);
 void func_02019a30(void *a);
-void func_020148b4(void *a, s32 b, void *c, u32 d, s32 e, s32 f);
-void *func_02014a9c(void);
+struct Unk020148b4C;
+struct Unk020148b4B;
+void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
+class UnkStruct_020148b4;
+UnkStruct_020148b4 *func_02014a9c(void);
 Unk0201596c *func_0201596c(void *a, u32 b, s32 c, s32 d, void *e, s32 *f);
 void func_020161d8(Unk0201596c *a, void *b, s32 c);
 s32 func_02016170(Unk0201596c *a, s32 b);

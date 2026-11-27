@@ -5,6 +5,7 @@
 #include "code_0206f53c.h"
 #include "code_02063894.h"
 #include "main/code_0200bed4.h"
+#include "main/code_02013c00.h"
 
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
@@ -110,12 +111,7 @@ public:
     virtual ~UnkStruct_02003080();
 };
 
-class UnkStruct_0201413c {
-public:
-    UnkStruct_0201413c();
-};
-
-class UnkStruct_02003090 : public UnkStruct_0201413c {
+class UnkStruct_02003090 {
 public:
     UnkStruct_02003090();
 };
@@ -166,14 +162,14 @@ public:
     /* 0x0 */ UnkStruct_0200313c mUnk_00;
 };
 
-struct Unk0200b44cFrame {
+struct Unk0200b44cA {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u32 mUnk_08;
 };
 
-struct Unk0200b510Entry {
-    /* 00 */ Unk0200b44cFrame *mUnk_00;
+struct Unk0200b510A {
+    /* 00 */ Unk0200b44cA *mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
@@ -184,7 +180,7 @@ public:
     s32 func_0200b44c();
     void func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e);
 
-    /* 0x00 */ Unk0200b44cFrame *mUnk_00;
+    /* 0x00 */ Unk0200b44cA *mUnk_00;
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;

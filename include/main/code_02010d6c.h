@@ -19,7 +19,7 @@ struct Unk02088adc {
     /* 19 */ u8 pad_19[3];
 };
 
-struct Unk02088ab4_entry {
+struct Unk02088ab4A {
     /* 00 */ u8 *mUnk_00;
     /* 04 */ u8 mUnk_04;
     /* 05 */ u8 mUnk_05;
@@ -34,7 +34,7 @@ public:
     BOOL func_0201189c(u32 a, u32 b, u8 *c);
     void func_0201190c();
 
-    /* 0x04 */ Unk02088ab4_entry mUnk_04[4];
+    /* 0x04 */ Unk02088ab4A mUnk_04[4];
     /* 0x24 */ u8 mUnk_24;
     /* 0x25 */ u8 mUnk_25;
     /* 0x26 */ u8 mUnk_26;

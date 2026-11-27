@@ -43,11 +43,11 @@ void func_0200b7d0(Unk0200b758 *a) {
 // non-matching: the loop counter is in ip and the entry pointer in r3 (`ldr r3, [r4]`, `mov r3, #1024`),
 // not the counter in r3 and the entry pointer in ip (`ldr ip, [r4]`, `mov ip, #1024`); 10 words differ
 void func_0200b758(Unk0200b758 *a, s32 b) {
-    Unk0200b758Entry **p;
+    Unk0200b758A **p;
     u32 n;
     u32 i;
     s32 d;
-    Unk0200b758Entry *e;
+    Unk0200b758A *e;
 
     n = a->mUnk_08;
     p = a->mUnk_04;
@@ -78,7 +78,7 @@ void func_0200b708(Unk0200b758 *a) {
     }
 }
 
-void func_0200b580(Unk0200b580 *a, Unk0200b580Digit **b, s32 c, s32 d, u32 e) {
+void func_0200b580(Unk0200b580 *a, Unk0200b580A **b, s32 c, s32 d, u32 e) {
     s32 i;
     s32 m;
     s32 z;
@@ -134,10 +134,10 @@ void func_0200b580(Unk0200b580 *a, Unk0200b580Digit **b, s32 c, s32 d, u32 e) {
 }
 
 void UnkStruct_0200b39c::func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e) {
-    Unk0200b510Entry *p;
+    Unk0200b510A *p;
 
-    p = (Unk0200b510Entry *) a + b;
-    mUnk_00 = ((Unk0200b510Entry *) a)[b].mUnk_00;
+    p = (Unk0200b510A *) a + b;
+    mUnk_00 = ((Unk0200b510A *) a)[b].mUnk_00;
     if (d < 0) {
         c |= 4;
         d = -d;
@@ -186,11 +186,11 @@ s32 UnkStruct_0200b39c::func_0200b44c() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200d578((Unk0200bed4Cell *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
+    func_0200d578((Unk0200bed4A *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200c600((Unk0200bed4Cell *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
+    func_0200c600((Unk0200bed4A *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }
 
 // non-matching: separate str instructions (`str r0, [r2, #16]`, 32 bytes per iteration, then `str r0, [r2]` and `str r1, [r2, #4]` per 8 bytes)

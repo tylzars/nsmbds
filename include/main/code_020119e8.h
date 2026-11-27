@@ -74,7 +74,7 @@ void func_0204f2d4(void);
 void func_0204dd74(u32 a, u32 b);
 }
 
-s32 func_020ad01c(s32 a, s32 b);
+s32 func_ov000_020ad01c(s32 a, s32 b);
 s32 func_0201e020(s32 a);
 s32 func_020202a0(void);
 void func_02012638(void);

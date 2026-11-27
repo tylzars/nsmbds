@@ -4,7 +4,7 @@
 // non-matching: sub sp, sp, #44 at entry and add sp, sp, #44 before each pop, not #52, with the two stack words at [sp, #28] and [sp, #40], not [sp, #32] and [sp, #44];
 // the abs of the [sp, #28] word is kept in r1 (`rsblt r1, r1, #0`), not reloaded into r0 before `cmp r0, #4096`; `mov r3, #0` and `mov r1, r3` before `cmp r4, #0`, not two `strh r0, [sp, #24]`/`[sp, #26]` stores of zero before it;
 // no `ldrsh r3, [sp, #24]` and `strh r3, [sp, #28]` copy before the first call; size 0x1c0 vs 0x1d4
-void func_0200c600(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+void func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
@@ -51,8 +51,8 @@ void func_0200c600(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, 
 
 // non-matching: l is `and r5, r3, #48` then `lsr r5, r5, #4` in r5, not `asr r7, r6, #4` in r7, and n is `lsr r4, r4, #6`, not `asr r6, r4, #6`; the early spills are `str r6, [sp, #20]`, `str r3, [sp, #12]` and `str r3, [sp, #16]`, not `str r4, [sp, #12]`, `str r4, [sp, #16]` and `str r4, [sp, #20]`;
 // the pool address loads after `ldrb ip, [sp, #84]` go to r3, r6, r5, fp, r4, not r3, r5, r4, fp; the a->mUnk_00 value is in sl, not r7; size 0x2dc vs 0x2d4
-BOOL func_0200c32c(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
-    Unk0200bed4Oam o;
+BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
+    Unk0200bed4B o;
     u32 g = (d & 3) << 28;
     u32 h = d & 1;
     u32 k = d & 2;
@@ -130,8 +130,8 @@ BOOL func_0200c32c(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
 
 // non-matching: sub sp, sp, #68 at entry and add sp, sp, #68 before each pop, not #76; d stays in r3 and `and r0, r3, #1`, `#2` and `#8` are stored to [sp, #8], [sp, #12] and [sp, #16] before the data_020876f8 compare, not `mov r6, r3` and `and r2, r6, #1` after the func_01ffc9c0 calls;
 // k is `lsr r2, r0, #4` with `add r1, sp, #48`, not `asr r2, r0, #4` with `add r1, sp, #44`; the stack-argument loads are `ldrb r6, [sp, #116]` and `ldr r7, [sp, #112]`, not [sp, #124] and [sp, #120]; size 0x470 vs 0x458
-BOOL func_0200bed4(Unk0200bed4Cell *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
-    Unk0200bed4Oam o;
+BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j) {
+    Unk0200bed4B o;
     Unk02087fe0 *p;
     s32 v1[4];
     u8 k;

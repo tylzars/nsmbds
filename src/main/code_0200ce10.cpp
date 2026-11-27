@@ -4,7 +4,7 @@
 // non-matching: the two locals are at [sp, #32] and [sp, #44] (`add r0, sp, #32`), not [sp, #36] and [sp, #48]; `ldrh r0, [r8, #2]` before `and r1, r5, #3`,
 // not `ldrh r1, [r8, #2]` with `lsr r3, r0, #16`; `mov r3, #0` and `mov r2, r3` before `ldrshne r3, [r4]`, not `strh r0, [sp, #28]` stores before it;
 // size 0x1d0 vs 0x1e4
-void func_0200d87c(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+void func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
@@ -52,7 +52,7 @@ void func_0200d87c(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, 
 // non-matching: `orrlt r8, r0, #16` with no and before it, not `andlt r0, r0, #255`, `orrlt r0, r0, #16`
 // and `andlt r8, r0, #255`; the compare after the `ldr r0, [pc, #632]` loads uses `addhi` and `subhi`, not `addgt` and `subgt`;
 // the pool loads are `ldr r4, [pc, #700]` and `ldr r5, [pc, #700]` at +8 and +0xc, not `[pc, #716]`; size 0x2f4 vs 0x304
-void func_0200d578(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, Unk0200c600 *i, u32 j) {
+void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, Unk0200c600 *i, u32 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
@@ -125,8 +125,8 @@ void func_0200d578(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, 
 // non-matching: `str r4, [sp, #20]`, `str r4, [sp, #24]`, `str r3, [sp, #12]`, `str r4, [sp, #28]` and `str r3, [sp, #16]` use other slots,
 // not [sp, #12], [sp, #16], [sp, #24], [sp, #20] and [sp, #28]; `ldrh r7, [r4]` with the pool loads into r3, r6, r5, fp, r4, not `ldrh r6, [fp]`
 // with r3, r5, r4, fp; 146 words differ
-BOOL func_0200d2a4(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
-    Unk0200bed4Oam o;
+BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
+    Unk0200bed4B o;
     u32 g = (d & 3) << 28;
     u32 h = d & 1;
     u32 k = d & 2;
@@ -202,8 +202,8 @@ BOOL func_0200d2a4(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
 // non-matching: `and r7, r3, #48` and `and r5, r3, #192` come first and the values of d are stored with `str r0, [sp, #8]` through `str r0, [sp, #28]`,
 // not `mov r8, r3` first, `and r5, r8, #48` and `str r0, [sp]`;
 // `str r1, [sp]` and `str r2, [sp, #4]` come after those stores, not `mov r5, r1` and `mov r4, r2`; size 0x4c8 vs 0x494
-BOOL func_0200ce10(Unk0200bed4Cell *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j) {
-    Unk0200bed4Oam o;
+BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j) {
+    Unk0200bed4B o;
     Unk0200ce10 s;
     s32 m[4];
     Unk02087fe0 *p;

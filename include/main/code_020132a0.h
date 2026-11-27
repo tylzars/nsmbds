@@ -44,7 +44,7 @@ extern Unk02088bdc_020133a4 data_02088bdc;
 extern "C" {
 void func_01ffd4bc(void);
 void func_01ffd4f0(void);
-void func_02152bf0(void);
+void func_ov052_02152bf0(void);
 BOOL func_01ffd4c0(void *a);
 BOOL func_01ffd4f4(void *a);
 BOOL func_0204cac0(void *a);
