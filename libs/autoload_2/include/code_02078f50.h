@@ -1,6 +1,7 @@
 #pragma once
 
 #include "code_02070944.h"
+#include "code_02074b6c.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -53,18 +54,6 @@ typedef struct Unk02098060 {
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
 } Unk02098060;
-
-typedef struct Unk0209804c {
-    /* 0000 */ u8 pad_0[0x1316];
-    /* 1316 */ u16 mUnk_1316;
-    /* 1318 */ u8 pad_1318[4];
-    /* 131c */ u32 mUnk_131c;
-    /* 1320 */ u32 mUnk_1320;
-    /* 1324 */ u8 pad_1324[0x1c4];
-    /* 14e8 */ u32 mUnk_14e8[15];
-    /* 1524 */ u8 pad_1524[0x5fa4];
-    /* 74c8 */ u32 mUnk_74c8;
-} Unk0209804c;
 
 void func_02078f50(WirelessMessage *a);
 

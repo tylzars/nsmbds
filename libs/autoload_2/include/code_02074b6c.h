@@ -69,10 +69,14 @@ typedef struct Unk02074b6cE {
 } Unk02074b6cE;
 
 typedef struct Unk0209804c {
-    /* 0000 */ u8 mUnk_0000[4864];
-    /* 1300 */ u8 mUnk_1300[24];
+    /* 0000 */ u8 mUnk_0000[0x400];
+    /* 0400 */ u8 mUnk_0400[0xf00];
+    /* 1300 */ u8 mUnk_1300[22];
+    /* 1316 */ u16 mUnk_1316;
     /* 1318 */ u32 mUnk_1318;
-    /* 131c */ u8 mUnk_131c[36];
+    /* 131c */ u32 mUnk_131c;
+    /* 1320 */ u32 mUnk_1320;
+    /* 1324 */ u8 mUnk_1324[28];
     /* 1340 */ u8 mUnk_1340[15][22];
     /* 148a */ u16 mUnk_148a[15];
     /* 14a8 */ u32 mUnk_14a8[15];
@@ -87,7 +91,8 @@ typedef struct Unk0209804c {
     /* 1754 */ u16 mUnk_1754[15];
     /* 1772 */ u8 mUnk_1772[22];
     /* 1788 */ Unk02074b6cE mUnk_1788[16];
-    /* 74c8 */ u8 mUnk_74c8[24];
+    /* 74c8 */ u32 mUnk_74c8;
+    /* 74cc */ u8 mUnk_74cc[20];
     /* 74e0 */ u8 mUnk_74e0[2048];
     /* 7ce0 */ Unk02074b6cT mUnk_7ce0;
 } Unk0209804c;

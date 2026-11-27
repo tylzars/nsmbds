@@ -4,6 +4,7 @@
 #include "code_02097ed8.h"
 #include "code_02060510.h"
 #include "code_02070734.h"
+#include "code_02074b6c.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -100,40 +101,6 @@ typedef struct Unk02078cf0 {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02[10];
 } Unk02078cf0;
-
-typedef struct Unk020785e8 {
-    /* 000 */ u8 mUnk_000[0x5c4];
-    /* 5c4 */ u16 mUnk_5c4;
-    /* 5c6 */ u16 mUnk_5c6;
-    /* 5c8 */ u16 mUnk_5c8;
-    /* 5ca */ u8 mUnk_5ca[0xa];
-} Unk020785e8;
-
-typedef struct Unk0209804c {
-    /* 0000 */ u8 mUnk_0000[0x400];
-    /* 0400 */ u8 mUnk_0400[0xf00];
-    /* 1300 */ Unk02078cf0 mUnk_1300;
-    /* 1316 */ u16 mUnk_1316;
-    /* 1318 */ s32 mUnk_1318;
-    /* 131c */ u32 mUnk_131c;
-    /* 1320 */ u32 mUnk_1320;
-    /* 1324 */ u8 mUnk_1324[0x1c];
-    /* 1340 */ Unk02078cf0 mUnk_1340[15];
-    /* 148a */ u16 mUnk_148a[15];
-    /* 14a8 */ u8 mUnk_14a8[15][4];
-    /* 14e4 */ u32 mUnk_14e4;
-    /* 14e8 */ u32 mUnk_14e8[15];
-    /* 1524 */ u8 mUnk_1524;
-    /* 1525 */ u8 mUnk_1525;
-    /* 1526 */ s8 mUnk_1526[15];
-    /* 1535 */ u8 mUnk_1535;
-    /* 1536 */ u16 mUnk_1536;
-    /* 1538 */ u8 mUnk_1538[0x21c];
-    /* 1754 */ u16 mUnk_1754[15];
-    /* 1772 */ u8 mUnk_1772[0x16];
-    /* 1788 */ Unk020785e8 mUnk_1788[16];
-    /* 74c8 */ u32 mUnk_74c8;
-} Unk0209804c;
 
 typedef struct Unk02098048 {
     /* 000 */ u8 mUnk_000[8];

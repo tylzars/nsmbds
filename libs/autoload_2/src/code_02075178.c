@@ -1,4 +1,5 @@
 #include "code_02075178.h"
+#include "code_02072fc4.h"
 
 extern Unk0209804c *data_0209804c;
 extern u32 data_02097ec8;

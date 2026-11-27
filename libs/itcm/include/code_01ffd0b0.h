@@ -42,10 +42,6 @@ typedef struct Unk01ffd524 {
 
 extern Unk01ff85c8 data_020859a8;
 extern Unk01ff85c8 data_020859b0;
-extern u8 data_0208fb18[];
-extern u8 data_0208fb28[];
-extern u8 data_0208fb38[];
-extern u8 data_0208fb48[];
 extern u8 *data_020dbbac;
 extern s32 data_020cad40;
 

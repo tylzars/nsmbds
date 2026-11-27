@@ -4,6 +4,11 @@
 #include "code_0204c568.h"
 #include "code_0204d23c.h"
 
+extern u8 data_0208fb18[];
+extern u8 data_0208fb28[];
+extern u8 data_0208fb38[];
+extern u8 data_0208fb48[];
+
 static const Unk01ffd524 data_01ffd198 = {0x20, 1};
 static const Unk01ffd524 data_01ffd1a0 = {0x24, 1};
 static const Unk01ffd524 data_01ffd1a8 = {0x28, 1};

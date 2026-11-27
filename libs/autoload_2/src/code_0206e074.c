@@ -1,5 +1,6 @@
 #include "code_0206e074.h"
 #include "code_0206f53c.h"
+#include "code_01ff80e0.h"
 #include "registers.h"
 
 extern Unk0206dfdc data_020962e0;
@@ -33,7 +34,6 @@ extern void IC_InvalidateRange(void *a, s32 b);
 extern void func_02065d0c(void);
 extern void func_01ffa6f0(u32 a, void (*b)(void));
 extern void OS_ResetRequestIrqMask(u32 a);
-extern void OS_EnableIrqMask(u32 a);
 extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b, s32 c));
 extern void func_0206f1fc(void *a);
 extern void func_0206f258(u32 a, u32 b, s32 c);

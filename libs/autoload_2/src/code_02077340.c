@@ -119,7 +119,7 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     }
     MI_CpuCopy8(b, &g->mUnk_1300, 22);
     if (b->mUnk_01 < 10) {
-        g->mUnk_1300.mUnk_02[b->mUnk_01] = 0;
+        ((Unk02078cf0 *) g->mUnk_1300)->mUnk_02[b->mUnk_01] = 0;
     }
     f->mUnk_500 = 0x100;
     f->mUnk_502 = 8;
@@ -206,7 +206,7 @@ s32 func_020788c8(u16 a) {
     b = OS_DisableInterrupts();
     data_02098048->mUnk_032 = a;
     data_02098044 = (void *) (((u32) data_0209804c + 0x7d1f) & ~31);
-    c = data_0209804c->mUnk_14e4;
+    c = (u32) data_0209804c->mUnk_14e4;
     MIi_CpuClear16(0, data_0209804c->mUnk_1340, 0x69c0);
     func_02075dd0(c);
     data_0209804c->mUnk_1318 = data_02098048->mUnk_500 - 6;
@@ -302,8 +302,8 @@ void func_020785e8(u32 a) {
     }
     c = a - 1;
     data_0209804c->mUnk_148a[c] = 0;
-    MI_CpuFill8(data_0209804c->mUnk_14a8[c], 0, 4);
-    MI_CpuFill8(&data_0209804c->mUnk_1340[c], 0, 22);
+    MI_CpuFill8(&data_0209804c->mUnk_14a8[c], 0, 4);
+    MI_CpuFill8(data_0209804c->mUnk_1340[c], 0, 22);
     func_0207c6e8(a);
     data_0209804c->mUnk_1754[c] = 0;
     d = data_0209804c->mUnk_1526[c];

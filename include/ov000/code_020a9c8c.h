@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_01fff93c.h"
+#include "code_01ffef50.h"
 #include "code_0204baf0.h"
 #include "main/unk_types.h"
 #include "main/code_0201cd7c.h"
@@ -34,7 +35,6 @@ BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 BOOL func_ov000_020a7f7c(UnkStruct_020abcfc *a, s32 b, u32 c);
 void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d);
 s32 func_ov000_020af8f0(s32 a, u16 b, u16 c, s32 d);
-void func_02012398(u32 a, UnkStruct_02039208 *b);
 u32 func_0202040c(s32 a);
 BOOL func_02020354(s32 a);
 void func_ov000_020aad00(UnkStruct_02039208 *a, u32 b);
