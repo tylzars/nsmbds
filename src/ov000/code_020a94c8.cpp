@@ -3,7 +3,7 @@
 // non-matching: `mov r0, #0` is stored by `str r0, [sp, #16]` and the counter is reloaded with `ldr fp, [sp, #36]` at +0xbc,
 // not kept in fp (`mov fp, #0`, `str fp, [sp, #36]`);
 // `ldrb r4, [sl, #165]` and `mov r3, #16`, not `ldrb r3, [sl, #165]` and `mov r0, #16`; size 0x570 vs 0x590
-void UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
+u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
     s32 y;
     u32 z;
     u32 g;
@@ -188,5 +188,7 @@ void UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
         mUnk_7c &= ~0x2000000;
     }
     mUnk_7c = mUnk_7c & 0xdfdfffc0;
-    mUnk_7c |= z | ((e | f) & ~0x80000000);
+    z |= (e | f) & ~0x80000000;
+    mUnk_7c |= z;
+    return z;
 }

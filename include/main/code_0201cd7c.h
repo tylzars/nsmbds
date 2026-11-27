@@ -50,7 +50,7 @@ struct Unk0201cd7c {
     /* 51 */ u8 pad_51;
     /* 52 */ u8 mUnk_52;
     /* 53 */ u8 mUnk_53;
-    /* 54 */ u8 pad_54;
+    /* 54 */ u8 mUnk_54;
     /* 55 */ u8 mUnk_55;
 };
 
