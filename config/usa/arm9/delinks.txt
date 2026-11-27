@@ -38,3 +38,7 @@ src/main/code_020076ac.cpp:
 // provisional: file name and boundaries
 src/main/code_02007f70.cpp:
     .text       start:0x02007f70 end:0x02008a6c
+
+// provisional: file name and boundaries
+src/main/code_02008a6c.cpp:
+    .text       start:0x02008a6c end:0x02009560
