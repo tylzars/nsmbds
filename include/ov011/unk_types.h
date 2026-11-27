@@ -62,6 +62,7 @@ public:
     BOOL func_ov011_0212d710();
     void func_ov011_0212d6c0(NNSG3dSbcCallBackFunc a);
     void func_ov011_0212d6a0(void *a);
+    void func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c, BOOL d, u32 e, u16 f, BOOL g);
     void func_ov011_0212d140(UnkStruct_02019948 *a);
     void func_ov011_0212d12c(UnkStruct_02019948 *a);
     void func_ov011_0212d118(UnkStruct_02019948 *a);
@@ -108,4 +109,5 @@ public:
     /* 3c0 */ u8 mUnk_3c0;
     /* 3c1 */ s8 mUnk_3c1;
     /* 3c2 */ s8 mUnk_3c2;
+    /* 3c3 */ u8 mUnk_3c3;
 };
