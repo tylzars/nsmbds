@@ -48,7 +48,7 @@ public:
     virtual s32 func_v15();
     virtual ~UnkStruct_020cee34();
 
-    /* 004 */ u8 pad_004[4];
+    /* 004 */ s32 mUnk_04;
     /* 008 */ u32 mUnk_08;
     /* 00c */ u8 pad_00c[0x50];
     /* 05c */ UnkStruct_02039208 mUnk_5c;

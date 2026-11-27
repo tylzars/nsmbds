@@ -45,7 +45,8 @@ struct Unk0209a6d4 {
 
 struct Unk02020608 {
     /* 000 */ void *mUnk_00;
-    /* 004 */ u8 pad_004[0x58];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_008[0x54];
     /* 05c */ UnkStruct_02039208 mUnk_5c;
     /* 06c */ u8 pad_06c[0x8c - 0x6c];
     /* 08c */ UnkStruct_02039208 mUnk_8c;
@@ -123,7 +124,11 @@ struct Unk02020608 {
     /* 3ee */ u8 mUnk_3ee;
     /* 3ef */ u8 pad_3ef[2];
     /* 3f1 */ u8 mUnk_3f1;
-    /* 3f2 */ u8 pad_3f2[0x688 - 0x3f2];
+    /* 3f2 */ u8 pad_3f2[0x5ec - 0x3f2];
+    /* 5ec */ s32 mUnk_5ec;
+    /* 5f0 */ u8 pad_5f0[0x627 - 0x5f0];
+    /* 627 */ u8 mUnk_627;
+    /* 628 */ u8 pad_628[0x688 - 0x628];
     /* 688 */ class UnkStruct_020986e0 *mUnk_688;
     /* 68c */ MtxFx43 mUnk_68c;
     /* 6bc */ Unk0209a6d4 *mUnk_6bc;

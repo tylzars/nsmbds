@@ -473,7 +473,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213093c() {
     s8 t = p->mUnk_11e;
     if (s == 0) {
         mUnk_584 = s + 1;
-        mUnk_e0 = data_ov017_021338dc[func_ov017_02131ed4(mUnk_5c.mUnk_04)];
+        mUnk_e0 = data_ov017_021338dc[func_ov017_02131ed4(mUnk_5c.mUnk_04, t)];
         mUnk_d4 = 0;
         mUnk_c4 = 0x80;
         mUnk_2cc = 0x40;
