@@ -76,8 +76,20 @@ libs/autoload_2/src/code_0204f4e0.c:
     .text       start:0x0204f4e0 end:0x0204ff64
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0204ff64.c:
+    .text       start:0x0204ff64 end:0x020507b4
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_020507b4.c:
     .text       start:0x020507b4 end:0x02051bf8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02051bf8.c:
+    .text       start:0x02051bf8 end:0x02052340
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02052340.c:
+    .text       start:0x02052340 end:0x02052a8c
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02052a8c.c:
