@@ -3,7 +3,8 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-// non-matching: the loop node pointer, the flags parameter and the three int locals (j, k, l) are in other callee-saved registers (the original keeps the node in r5 and the flags in r6, ours node r8 and flags r5), a few instructions are ordered differently, and the size is 0x52c against 0x520
+// non-matching: `mov r5, r1` and `ldr r8, [r0]` and `ldr r1, [sl, #24]` reloaded before each of the three loads from it,
+// not `mov r6, r1`, `ldr r5, [r0]` and `ldr r3, [sl, #24]` kept in r3; size 0x52c vs 0x520
 u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
@@ -58,22 +59,22 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
         o1.mUnk_0c = o2.mUnk_0c;
         o1.mUnk_0c += o3.mUnk_08;
         o1.mUnk_08 += o3.mUnk_08;
-        j = n->mUnk_2c;
-        k = n->mUnk_28 + c;
-        l = n->mUnk_34 + c;
+        j = n->mUnk_24.mUnk_08;
+        k = n->mUnk_24.mUnk_04 + c;
+        l = n->mUnk_30.mUnk_04 + c;
         i = 0;
         if (o1.mUnk_08 <= j) {
-            if (o1.mUnk_08 >= n->mUnk_38) {
+            if (o1.mUnk_08 >= n->mUnk_30.mUnk_08) {
                 i |= 1;
             }
         }
         if (o1.mUnk_0c <= j) {
-            if (o1.mUnk_0c >= n->mUnk_38) {
+            if (o1.mUnk_0c >= n->mUnk_30.mUnk_08) {
                 i |= 2;
             }
         }
         if (i == 0) {
-            if (o1.mUnk_08 <= n->mUnk_38) {
+            if (o1.mUnk_08 <= n->mUnk_30.mUnk_08) {
                 if (o1.mUnk_0c >= j) {
                     i = 4;
                 }
@@ -98,7 +99,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                 if (f != 0x20002) {
                     UnkStruct_02039208 o4;
                     o4.mUnk_04 = k;
-                    o4.mUnk_08 = n->mUnk_2c;
+                    o4.mUnk_08 = n->mUnk_24.mUnk_08;
                     o4.mUnk_0c = 0;
                     func_ov000_020aad48(0, 0, 0, &o4);
                 }
@@ -122,7 +123,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                         if (f & 0x80000) {
                             g = 2;
                         }
-                        m = n->mUnk_38;
+                        m = n->mUnk_30.mUnk_08;
                         func_ov000_0209eefc((k + l) >> 1, (j + m) >> 1, b, g, func_ov000_020a6ca8(), *mUnk_20, 0);
                     }
                 } else {
