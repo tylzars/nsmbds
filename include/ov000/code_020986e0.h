@@ -32,7 +32,7 @@ public:
     u32 func_ov000_020a8140();
     u32 func_ov000_020a915c(s32 *a, u32 b);
     u32 func_ov000_020a917c();
-    BOOL func_ov000_020aa990(u32 a);
+    u32 func_ov000_020aa990(u32 a);
 
     /* 00 */ u8 pad_00[0x24];
     /* 24 */ UnkStruct_0201d9b8 *mUnk_24;
