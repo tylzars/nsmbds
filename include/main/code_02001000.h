@@ -2,18 +2,19 @@
 
 #include "types.h"
 #include "main/code_02010094.h"
+struct Unk0208e7e0;
 
 extern "C" {
-void func_02046b80(void);
-u8 *func_020463ec(void);
-s32 func_02046644(Unk02010aa8 *a);
-BOOL func_02046adc(Unk02010aa8 *a, Unk02010aa8 *b);
-BOOL func_020473bc(Unk02010aa8 *a, u32 b, Unk02088850 *c, u32 d);
-Unk02088850 *func_0204688c(u32 a);
-void *func_02046828(u32 a);
+u32 func_02046b80(void);
+Unk0208e7e0 * func_020463ec(void);
+u32 func_02046644(void *a);
+u32 func_02046adc(void *a, u32 b);
+u32 func_020473bc(u32 a, u8 b, u32 c, u32 d);
+u32 func_0204688c(u32 a);
+u32 func_02046828(u32 a);
 u32 func_02046ba8(void);
-u32 func_02046220(void);
-u32 func_020461c0(void);
+BOOL func_02046220(void);
+BOOL func_020461c0(void);
 }
 
 void func_02001000(void);

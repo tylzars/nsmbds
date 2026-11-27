@@ -52,7 +52,7 @@ extern "C" {
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
 void func_02044a50(void *a);
-void *func_02044a8c(u32 a, s32 b);
+void * func_02044a8c(s32 a, u32 b);
 void func_0204c0b8(void *a);
 }
 

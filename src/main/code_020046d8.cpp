@@ -99,7 +99,7 @@ void func_02004f3c(void) {
     func_01ffd0b0();
     func_020046d8();
     func_0206d554();
-    func_0204c7f4(0xd01, data_02039808);
+    func_0204c7f4((void *) 0xd01, data_02039808);
     func_02013100();
     func_02009424();
     func_020097d0();
@@ -224,9 +224,9 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         data_020858a8 = d;
     }
     func_020651e4(data_020858ac, a, b, (u8 *) d + e, e, c);
-    func_02064f50(data_020858ac, 0x400);
-    func_020456c0(data_020858ac, data_0208b72c);
-    func_02064fcc(data_020858ac);
+    func_02064f50((struct Unk02064dd8 *) data_020858ac, 0x400);
+    func_020456c0(data_020858ac, (void *) data_0208b72c);
+    func_02064fcc((struct Unk02064dd8 *) data_020858ac);
     return 0;
 }
 
@@ -234,7 +234,7 @@ BOOL func_02004c30(void) {
     if (data_0208589c == 0) {
         return 1;
     }
-    if (func_02065054(data_020858ac) == 0) {
+    if (func_02065054((struct Unk02064dd8 *) data_020858ac) == 0) {
         return 0;
     }
     if (data_020858a8 != 0) {

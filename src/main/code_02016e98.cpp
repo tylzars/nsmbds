@@ -261,7 +261,7 @@ void func_02017184(void *a, u32 b) {
 }
 
 void func_02017164(void *a, u32 b) {
-    func_0205731c(a, func_020087f0(b));
+    func_0205731c((struct Unk02057268 *) a, func_020087f0(b));
 }
 
 u32 func_02017134(void *a) {

@@ -25,9 +25,9 @@ void func_02005d04(void) {
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
     reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
     a = G2_GetBG1CharPtr();
-    func_02067258(data_02039218, a + 0x400);
+    func_02067258((const u8 *) data_02039218, (u16 *) (a + 0x400));
     a = G2S_GetBG1CharPtr();
-    func_02067258(data_02039218, a + 0x400);
+    func_02067258((const u8 *) data_02039218, (u16 *) (a + 0x400));
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     (*(vu16 *) 0x05000000) = 0x7c00;
@@ -109,11 +109,11 @@ void func_02005b34(void) {
                 u32 h = data_0208b72c;
                 u32 i = data_0208b720;
                 if (e & 0x20) {
-                    func_02044f74(g);
+                    func_02044f74((struct Unk02044cc8 *) g);
                 } else if (e & 0x10) {
-                    func_02044f74(i);
+                    func_02044f74((struct Unk02044cc8 *) i);
                 } else if (e & 0x40) {
-                    func_02044f74(h);
+                    func_02044f74((struct Unk02044cc8 *) h);
                 }
             }
         }

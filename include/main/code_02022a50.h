@@ -8,6 +8,10 @@
 #include "main/code_02010094.h"
 #include "main/code_02006b64.h"
 #include "main/code_02021108.h"
+struct Unk02044cc8;
+struct Unk0204f334;
+struct Unk0204f4e0B;
+struct Unk0204f4e0M;
 
 class UnkStruct_02023180;
 
@@ -80,15 +84,16 @@ extern Unk02022cb4 *data_0208b524;
 
 extern "C" {
 void func_0204f428(Unk02021c10B *a, const MtxFx43 *b);
-void func_0204f4e0(Unk02021c10B *a);
-void func_0204f614(Unk02021c10B *a);
-void func_0204f628(Unk02021c10B *a);
+void func_0204f4e0(Unk0204f4e0M *a);
+s32 func_0204f614(Unk0204f4e0M *a);
+s32 func_0204f628(Unk0204f4e0M *a);
 void func_0204f63c(Unk02021c10B *a, void (*b)(void));
 void func_0204f6ec(Unk02021c10B *a, s32 (*b)(s32));
-void func_0204f7b4(Unk02021c10B *a, Unk02022cb4 *b);
+void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b);
 Unk02021c10B *func_0204fb24(u32 (*a)(s32), u16 b, u16 c, s32 d, s32 e, s32 f);
 void func_02044b14(u32 a);
-void func_02044e20(u32 a, Unk02022cb4 *b, s32 c);
+struct Unk02044cc8;
+u32 func_02044e20(Unk02044cc8 *self, s32 a, s32 b);
 void func_02021eb8(Unk02021eb8 *a);
 void func_02021edc(Unk02021edc *a);
 }

@@ -427,7 +427,7 @@ void *UnkStruct_0203ab60::func_0200a234(u32 a, u32 b) {
         mUnk_08 = a;
         mUnk_0a = b;
         mUnk_10 = data_0208b72c;
-        mUnk_0c = func_02044cc8(data_0208b72c, mUnk_14);
+        mUnk_0c = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) mUnk_14);
         DC_StoreRange(mUnk_14, mUnk_0c);
     }
     return mUnk_14;

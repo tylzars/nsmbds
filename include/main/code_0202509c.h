@@ -40,9 +40,9 @@ public:
 };
 
 extern "C" {
-void func_02061ac4(u32 a);
-void func_02061958(u32 a);
-void func_020613c8(u32 a);
+void func_02061ac4(s32 a);
+void func_02061958(s32 a);
+void func_020613c8(s32 a);
 void func_0206134c(s32 a);
 void func_02060d78(u32 a, u32 b, u32 c);
 void func_02060dec(void);

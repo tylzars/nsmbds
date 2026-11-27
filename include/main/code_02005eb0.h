@@ -5,6 +5,7 @@
 #include "main/code_020076ac.h"
 #include "code_02063894.h"
 #include "code_020643d4.h"
+struct Unk02064dd8;
 
 typedef struct UnkStruct_02005eb0 {
     /* 0x00 */ u16 mUnk_00;
@@ -144,14 +145,14 @@ extern char data_02039960[];
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 func_01ffa6a0(void);
+u32 func_01ffa6a0(void);
 s32 func_0206f3bc(void);
 s32 func_0204d6ec(s32 a);
-s32 func_02064f6c(UnkStruct_020942b4_B *a);
+s32 func_02064f6c(Unk02064dd8 *a);
 s32 func_02063ed8(void);
 void func_0204dc98(u32 a);
 u32 func_0206621c(void);
-u32 func_020442b0(void *a);
+u32 func_020442b0(u32 *a);
 #ifdef __cplusplus
 }
 #endif

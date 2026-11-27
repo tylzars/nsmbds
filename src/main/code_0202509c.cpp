@@ -48,9 +48,9 @@ BOOL UnkStruct_0202509c::func_v0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x108;
     p = func_020087f0(0xc80d);
     n = *(u32 *) p >> 8;
-    func_02067258(p, G2_GetBG3CharPtr());
+    func_02067258((const u8 *) p, (u16 *) G2_GetBG3CharPtr());
     q = G2S_GetBG3CharPtr();
-    func_02066f28((void *) G2_GetBG3CharPtr(), (void *) q, n);
+    func_02066f28((const u32 *) (void *) G2_GetBG3CharPtr(), (u32 *) (void *) q, n);
     func_020087c0(p);
     p = func_020087f0(0xc809);
     GX_LoadBGPltt(p, 0, 0x200);
@@ -60,9 +60,9 @@ BOOL UnkStruct_0202509c::func_v0() {
     func_02008784(0xc804, (void *) G2_GetBG2ScrPtr());
     p = func_020087f0(0xc807);
     n = *(u32 *) p >> 8;
-    func_02067258(p, G2_GetBG3ScrPtr());
+    func_02067258((const u8 *) p, (u16 *) G2_GetBG3ScrPtr());
     q = G2S_GetBG3ScrPtr();
-    func_02066f28((void *) G2_GetBG3ScrPtr(), (void *) q, n);
+    func_02066f28((const u32 *) (void *) G2_GetBG3ScrPtr(), (u32 *) (void *) q, n);
     func_020087c0(p);
     func_02008784(0xc80e, (void *) 0x6600000);
     p = func_020087f0(0xc80a);

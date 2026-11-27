@@ -3,6 +3,7 @@
 #include "code_02057ec0.h"
 #include "code_0205a340.h"
 #include "types.h"
+struct Unk0205a70c;
 
 struct Unk02018e74A : NNSG3dResAnmHeader {
     /* 04 */ u16 mUnk_04;
@@ -78,10 +79,10 @@ BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
 
 extern "C" {
-void func_02057ba8(void *a, void *b);
-void func_02057c7c(void *a, void *b);
-void func_02057e20(void *a, void *b, void *c, u32 d);
-Unk02018e74A *func_0205a70c(void *a, s32 b);
+void func_02057ba8(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
+void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
+void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d);
+void * func_0205a70c(Unk0205a70c *a, u32 b);
 u32 *func_0204c0c4(u32 a);
 void func_0204c0b8(void *a);
 }

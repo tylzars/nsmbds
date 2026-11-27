@@ -35,7 +35,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 v1
   v3 = data_02085894[1];
   x = a->mX;
   y = a->mY;
-  m = (u8 *) func_020559a4(v3, a->mUnk_04);
+  m = (u8 *) func_020559a4((struct Unk02055978 *) v3, a->mUnk_04);
   switch (a->mXMode)
   {
     case 0:
@@ -80,11 +80,11 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 v1
 
   }
 
-  n = func_020559f4(v3, a->mUnk_04);
-  p = func_020559cc(v3, a->mUnk_04);
+  n = func_020559f4((struct Unk02055978 *) v3, a->mUnk_04);
+  p = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, a->mUnk_04);
   if (b != 0)
   {
-    r = func_020559cc(v3, b->mUnk_04);
+    r = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, b->mUnk_04);
   }
   i = 0;
   if (n <= 0)

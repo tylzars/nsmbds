@@ -7,6 +7,7 @@
 #include "code_0206f53c.h"
 #include "registers.h"
 #include "types.h"
+struct Unk02057268;
 
 class UnkStruct_020148b4;
 
@@ -94,10 +95,10 @@ extern u32 data_0208b668;
 extern s32 (*data_02039824)(void);
 
 extern "C" {
-void func_02061958(u32 a);
+void func_02061958(s32 a);
 void func_02060d78(u32 a, u32 b, u32 c);
 void func_0204c0b8(void *a);
-void func_0205731c(void *a, void *b);
+void func_0205731c(Unk02057268 *a, void *b);
 }
 
 void func_02017164(void *a, u32 b);

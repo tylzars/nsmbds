@@ -197,11 +197,11 @@ u32 UnkStruct_02015ec0::func_02015d48(u8 *a) {
 
 u32 UnkStruct_02015ec0::func_02015cf4(u32 a) {
     Unk02015258B *o = mUnk_20;
-    u32 r = func_020572c4(o, (u16)a);
+    u32 r = func_020572c4((struct Unk02057268 *) o, (u16)a);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
-    Unk02014dbcA *h = (Unk02014dbcA *)func_02057268(o, r);
+    Unk02014dbcA *h = (Unk02014dbcA *)func_02057268((struct Unk02057268 *) o, r);
     return h->mUnk_02 + mUnk_24;
 }
 

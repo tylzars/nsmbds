@@ -123,9 +123,9 @@ void func_0200700c(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     reg_GX_DISPSTAT = 8;
     func_02061474(0x1ff);
-    func_02066edc(0, 0x6800000, 0xa4000);
+    func_02066edc(0, (u32 *) 0x6800000, 0xa4000);
     func_02060fac();
-    func_02066edc(0xc0, 0x7000000, 0x400);
+    func_02066edc(0xc0, (u32 *) 0x7000000, 0x400);
     if (func_0200563c() == 0) {
         a = -1;
         b = 16;
@@ -133,8 +133,8 @@ void func_0200700c(void) {
         a = 0;
         b = -16;
     }
-    func_02066edc(a, 0x5000000, 0x400);
-    func_02066edc(a, 0x5000400, 0x400);
+    func_02066edc(a, (u32 *) 0x5000000, 0x400);
+    func_02066edc(a, (u32 *) 0x5000400, 0x400);
     func_02061588(3);
     func_02061494(16);
     func_02061ac4(4);

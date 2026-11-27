@@ -4,6 +4,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200a234.h"
+struct Unk020391e8;
 
 class UnkStruct_0201d9b8;
 
@@ -104,7 +105,7 @@ extern Unk0201d174Fn data_0208aea4[];
 extern Unk0201d49cFn data_0208aebc[][2];
 
 extern "C" {
-s32 func_02045e10(UnkStruct_020030d8 *a);
+s32 func_02045e10(Unk020391e8 *a);
 void func_0204c0b8(void *a);
 }
 

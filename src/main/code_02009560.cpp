@@ -26,7 +26,7 @@ void *func_0200a138(Unk02085e30 *a, u32 b) {
         a->mUnk_08 = 0x7a5;
         a->mUnk_0a = 0;
         a->mUnk_10 = data_0208b72c;
-        a->mUnk_0c = func_02044cc8(data_0208b72c, a->mUnk_14);
+        a->mUnk_0c = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) a->mUnk_14);
     }
     return a->mUnk_14;
 }
@@ -151,7 +151,7 @@ BOOL func_02009dec(NNSG3dResFileHeader *a, s32 b) {
     NNSG3dResTex *t;
 
     if (a->mSigVal == 0x30444d42 || a->mSigVal == 0x30585442) {
-        if (func_02059b68(a) == 0) {
+        if (func_02059b68((u32 *) a) == 0) {
             return 0;
         }
         t = NNS_G3dGetTex(a);
@@ -296,7 +296,7 @@ void func_02009a30(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadOBJPltt(p, b, func_02044cc8(data_0208b72c, p));
+    GX_LoadOBJPltt(p, b, func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p));
     func_020087c0(p);
 }
 
@@ -312,7 +312,7 @@ void func_020099c8(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8(data_0208b72c, p);
+    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
     func_020632fc();
     func_02063288(p, b, s);
     func_02063230();
@@ -327,7 +327,7 @@ void func_02009980(u32 a, u32 b) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8(data_0208b72c, p);
+    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
     func_020632fc();
     func_02063288(p, b, s);
     func_02063230();
@@ -344,7 +344,7 @@ void func_02009918(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadBGPltt(p, b, func_02044cc8(data_0208b72c, p));
+    GX_LoadBGPltt(p, b, func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p));
     func_020087c0(p);
 }
 
@@ -353,7 +353,7 @@ void func_020098cc(u32 a, u32 b) {
     u32 s;
 
     p = func_02009cb4(a);
-    s = func_02044cc8(data_0208b72c, p);
+    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }
@@ -367,7 +367,7 @@ void func_02009878(u32 a, u32 b) {
     u32 s;
 
     p = func_020087f0(a);
-    s = func_02044cc8(data_0208b72c, p);
+    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }
@@ -385,7 +385,7 @@ void func_0200984c(void) {
 }
 
 void func_02009828(void *a, u32 b) {
-    func_02044418(a, (u16) func_02009394(b));
+    func_02044418((struct Unk0204430c *) a, (u16) func_02009394(b));
 }
 
 void *func_0200981c(u32 a) {

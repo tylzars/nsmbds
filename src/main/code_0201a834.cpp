@@ -100,7 +100,7 @@ void UnkStruct_0201b074::func_v3() {
             do {
                 if ((u8) (n->mUnk_32 & 4) == 0) {
                     q = n->mUnk_08;
-                    func_0200b2ac(&m, n->mUnk_20, n->mUnk_24, d);
+                    func_0200b2ac((struct Unk01ffe8e0L *) &m, n->mUnk_20, n->mUnk_24, d);
                     l.mUnk_04 = m.mUnk_04;
                     m.mUnk_00 = data_020391e8;
                     l.mUnk_08 = m.mUnk_08;
@@ -221,7 +221,7 @@ BOOL UnkStruct_0201a834::func_0201ab20(UnkStruct_0201a834B *a) {
 
                 l.mUnk_04 = d + mUnk_00->mUnk_5c.mUnk_04 - a->mUnk_28[1].mUnk_04;
                 l.mUnk_08 = h + mUnk_00->mUnk_5c.mUnk_08 - a->mUnk_28[1].mUnk_08;
-                func_0200b2ac(&m, l.mUnk_04, l.mUnk_08, (s16) -w);
+                func_0200b2ac((struct Unk01ffe8e0L *) &m, l.mUnk_04, l.mUnk_08, (s16) -w);
                 m.mUnk_00 = data_020391e8;
                 l.mUnk_04 = m.mUnk_04;
                 l.mUnk_08 = m.mUnk_08;
@@ -318,7 +318,7 @@ BOOL UnkStruct_0201a834::func_0201a834(UnkStruct_0201a834B *a) {
 
                 l.mUnk_04 = d + (a->mUnk_28[i].mUnk_04 - mUnk_00->mUnk_5c.mUnk_04);
                 l.mUnk_08 = h + (a->mUnk_28[i].mUnk_08 - mUnk_00->mUnk_5c.mUnk_08);
-                func_0200b2ac(&m, l.mUnk_04, l.mUnk_08, (s16) -w);
+                func_0200b2ac((struct Unk01ffe8e0L *) &m, l.mUnk_04, l.mUnk_08, (s16) -w);
                 m.mUnk_00 = data_020391e8;
                 l.mUnk_04 = m.mUnk_04;
                 l.mUnk_08 = m.mUnk_08;

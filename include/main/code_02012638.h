@@ -4,6 +4,8 @@
 #include "main/code_020119e8.h"
 #include "main/code_020018ec.h"
 #include "main/code_020076ac.h"
+struct Unk0204ccec;
+struct Unk0204d2ac;
 
 struct Unk02088c20 {
     /* 00 */ u32 mUnk_00[4];
@@ -132,27 +134,27 @@ extern UnkStruct_020076ac data_02088f48;
 
 extern "C" {
 void MI_CpuFill8(void *dst, u8 data, u32 size);
-s32 func_0204c568(void *a, s32 b, s32 c);
-s32 func_0204c114(void *a, s32 b, s32 c);
+s32 func_0204c568(u8 *a, u32 b, u32 c);
+u32 func_0204c114(u8 *a, u32 b, u32 c);
 void func_0204dae8(s32 a);
 Unk02013168 *func_0204c908(u32 a, u32 b, u32 c);
 Unk02013168 *func_0204c920(void);
-void func_0204d23c(void *a);
-void func_0204d08c(void *a);
-void func_0204d1b8(void *a, s32 b);
-void func_02060fac(void);
-void func_0206106c(void);
-void func_02061058(void);
-void func_02060fc0(void);
-void func_02060ffc(void);
-void func_02060fe8(void);
-void func_02060fd4(void);
-void func_02061034(void);
-void func_02061010(void);
-void func_02060f98(void);
-void func_02060f84(void);
-void func_02060f5c(void);
-void func_02060f34(void);
+Unk0204d2ac * func_0204d23c(Unk0204d2ac *a);
+void func_0204d08c(Unk0204ccec *self);
+void func_0204d1b8(Unk0204ccec *self, s32 a);
+u32 func_02060fac(void);
+u32 func_0206106c(void);
+u32 func_02061058(void);
+u32 func_02060fc0(void);
+u32 func_02060ffc(void);
+u32 func_02060fe8(void);
+u32 func_02060fd4(void);
+u32 func_02061034(void);
+u32 func_02061010(void);
+u32 func_02060f98(void);
+u32 func_02060f84(void);
+u32 func_02060f5c(void);
+u32 func_02060f34(void);
 s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);

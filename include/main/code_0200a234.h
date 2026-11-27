@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
+struct Unk02039208;
+struct Unk02044cc8;
 
 struct Unk02087650 {
     /* 00 */ u16 mUnk_00;
@@ -82,10 +84,11 @@ extern s32 data_020cae1c[];
 extern void *data_0208b168[14];
 
 extern "C" {
-u32 func_02044cc8(s32 a, void *b);
+struct Unk02044cc8;
+u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 u32 func_0200e854(u32 a);
-s32 func_020434d8(void *a, s32 b, s32 c);
+BOOL func_020434d8(s32 *a, s32 b, s32 c);
 void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);
 }

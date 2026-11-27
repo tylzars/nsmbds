@@ -123,7 +123,7 @@ extern Unk0201e1d4B data_0208b0df[];
 extern Unk0208b130 data_0208b130;
 
 extern "C" {
-s32 func_020437f4(UnkStruct_0201da28 *a, s32 b, s32 c, s32 d, s32 e);
+s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e);
 s32 func_ov000_020b05ac(s32 a);
 }
 

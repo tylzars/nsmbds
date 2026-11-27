@@ -12,7 +12,7 @@ void func_020125e8(void) {
 }
 
 void func_020125d4(void) {
-    func_0204f20c(data_02037450);
+    func_0204f20c((s32) data_02037450);
 }
 
 void func_020125c4(void) {
@@ -66,7 +66,7 @@ void func_020123d8(void) {
         }
     }
     func_0204e924();
-    func_0204db48(data_02088b94);
+    func_0204db48((s32 *) data_02088b94);
     func_02011f5c();
 }
 

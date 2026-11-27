@@ -108,7 +108,7 @@ void *func_020092b0(u32 a, u32 b, s32 c, s32 d) {
     m = func_02044b3c(c, n + 0x70, d);
     p = (u8 *) m + 0x70;
     func_02007684(p, n);
-    if (s == func_020085ac(&f, p, s) && func_02056aec(m, a, p)) {
+    if (s == func_020085ac(&f, p, s) && func_02056aec((struct Unk02056940 *) m, (const u8 *) a, p)) {
         r = m;
     } else {
         func_02044b20(c, m);
@@ -118,7 +118,7 @@ void *func_020092b0(u32 a, u32 b, s32 c, s32 d) {
 }
 
 void func_02009288(void *a, s32 b) {
-    func_02056ac4(a);
+    func_02056ac4((struct Unk02056940 *) a);
     func_02044b20(b, a);
 }
 
@@ -134,7 +134,7 @@ BOOL func_020091a4(u32 a, s32 b, s32 c) {
     if (p->mUnk_14 != 0) {
         p->mUnk_04 = c;
         m = func_02044b3c(p->mUnk_04, 0x70, 16);
-        if (func_02056aec(m, p->mUnk_0c, (void *) p->mUnk_14)) {
+        if (func_02056aec((struct Unk02056940 *) m, (const u8 *) p->mUnk_0c, (void *) p->mUnk_14)) {
             p->mUnk_00 = m;
         } else {
             func_02044b20(p->mUnk_04, m);
@@ -244,7 +244,7 @@ void *func_02008f50(u32 a) {
                     return 0;
                 }
             }
-            return func_02056a9c(p->mUnk_00, a - p->mUnk_08);
+            return func_02056a9c((struct Unk02056940 *) p->mUnk_00, a - p->mUnk_08);
         }
     }
     func_020045ec();
@@ -275,7 +275,7 @@ BOOL func_02008e54(FSFile *a, u32 b) {
                         return 0;
                     }
                 }
-                r = func_02056a5c(a, p->mUnk_00, b - p->mUnk_08);
+                r = func_02056a5c(a, (struct Unk02056940 *) p->mUnk_00, b - p->mUnk_08);
                 break;
             }
         }
@@ -295,7 +295,7 @@ FSFileID func_02008e2c(u32 a) {
 }
 
 BOOL func_02008e00(void *a) {
-    return func_0207d2a4(a, data_0203ab40, 4) == 0;
+    return func_0207d2a4((const u8 *) a, data_0203ab40, 4) == 0;
 }
 
 s32 func_02008d80(FSFile *a, void *b, u32 c) {
@@ -368,8 +368,8 @@ void *func_02008a6c(FSFile *a, s32 b) {
             s = v1[1] >> 8;
             r = func_02044b3c(h, s, 4);
             if (r != 0) {
-                t = func_02044b78(g, 0);
-                func_02044b78(g, t & ~0x4000);
+                t = func_02044b78((struct Unk02044ba0 *) g, 0);
+                func_02044b78((struct Unk02044ba0 *) g, t & ~0x4000);
                 m = func_02044b3c(g, n - 4, -4);
                 if (m != 0) {
                     MI_CpuCopy8(&v1[1], m, 4);
@@ -379,7 +379,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                         func_020671c4(m, r);
                     }
                 } else {
-                    z = func_02044ea4(g, -4);
+                    z = func_02044ea4((struct Unk02044cc8 *) g, -4);
                     m = func_02044b3c(g, z, -4);
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
@@ -391,7 +391,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                 if (m != 0) {
                     func_02044b20(g, m);
                 }
-                func_02044b78(g, t);
+                func_02044b78((struct Unk02044ba0 *) g, t);
                 n = s;
             }
         } else {

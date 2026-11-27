@@ -17,7 +17,7 @@ void *func_020089a0(FSFile *a, s32 b) {
     if (func_02008e00(d) != 0) {
         c = func_02009478((u32 *) ((u8 *) d + 4));
         e = func_02044a6c(c);
-        func_02067258((u8 *) d + 4, (u32) e);
+        func_02067258((u8 *) d + 4, (u16 *) (u32) e);
     } else {
         e = func_02044a6c(c);
         MI_CpuCopy8(d, e, c);
@@ -72,7 +72,7 @@ void *func_02008828(u32 a, s32 b) {
             f = (u8 *) c + 4;
             e = func_02009478((u32 *) f);
             d = func_02044a6c(e);
-            func_02067258(f, (u32) d);
+            func_02067258(f, (u16 *) (u32) d);
         } else {
             func_02008e54(&file, a);
             e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
@@ -121,7 +121,7 @@ u32 func_02008784(u32 a, void *b) {
         return 0;
     }
     d = func_02009478((u32 *) c);
-    func_02067258(c, (u32) b);
+    func_02067258((const u8 *) c, (u16 *) (u32) b);
     func_020087c0(c);
     return d;
 }
@@ -139,7 +139,7 @@ void *func_0200869c(u32 a) {
     if (c != 0) {
         e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, (u32) d);
+        func_02067258((const u8 *) c, (u16 *) (u32) d);
         func_02008ff4();
         func_0200765c(d, e);
     } else {
@@ -153,7 +153,7 @@ void *func_0200869c(u32 a) {
         }
         e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258(c, (u32) d);
+        func_02067258((const u8 *) c, (u16 *) (u32) d);
         func_02044a50(c);
         FS_CloseFile(&file);
         func_02008ff4();

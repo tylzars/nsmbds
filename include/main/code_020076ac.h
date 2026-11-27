@@ -16,7 +16,7 @@ extern u8 data_02085a28;
 extern "C" {
 s32 func_01ffc9c0(s32 a, s32 b);
 void func_01ffa6f0(s32 a, void (*b)(void));
-void func_02060e68(s32 a);
+u32 func_02060e68(s32 a);
 }
 
 void func_02007af8(void);

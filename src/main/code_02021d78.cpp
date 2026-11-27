@@ -294,7 +294,7 @@ void *func_02022134(u32 a, UnkStruct_02039208 &b) {
     if (func_0200565c() == 0) {
         data_02039968(&v, 1);
     }
-    return func_0204f3b8(data_0208b520->mUnk_10, a, &v.mUnk_04);
+    return func_0204f3b8((struct Unk0204f334 *) data_0208b520->mUnk_10, a, (s32) &v.mUnk_04);
 }
 
 void *func_020220d8(u32 a, UnkStruct_02039208 &b, void *c) {

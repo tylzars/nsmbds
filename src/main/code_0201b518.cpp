@@ -221,14 +221,14 @@ void UnkStruct_020030a4::func_0201b964(Unk0201a834A *a, UnkStruct_020030d8 *b, U
     u.mUnk_00 = data_020391e8;
     t.mUnk_00 = data_020391e8;
     func_v2();
-    mUnk_44 = func_02045e10(&mUnk_2c);
+    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
 }
 
 void UnkStruct_020030a4::func_0201b918(Unk0201a834A *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     func_v2();
-    mUnk_44 = func_02045e10(&mUnk_2c);
+    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
 }
 
 // non-matching: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip, [r0, #92]` taking the loaded registers,
@@ -306,7 +306,7 @@ void UnkStruct_0201afec::func_0201b6d4(Unk0201a834A *a, UnkStruct_020030d8 *b, U
     mUnk_94.mUnk_04 = e->mUnk_04;
     mUnk_94.mUnk_08 = e->mUnk_08;
     func_v2();
-    mUnk_44 = func_02045e10(&mUnk_2c);
+    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
 }
 
 // non-matching: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip, [r0, #92]` taking the loaded registers,

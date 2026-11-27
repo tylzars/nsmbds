@@ -254,8 +254,8 @@ u32 func_02046b80(void) {
     return WM_SetEntry(0, 0) == 2;
 }
 
-void func_02046ba8(void) {
-    func_0204afdc();
+u32 func_02046ba8(void) {
+    return func_0204afdc();
 }
 
 u32 func_02046bb4(void) {
@@ -272,8 +272,8 @@ u32 func_02046bf8(void) {
     return func_02070084();
 }
 
-void func_02046c28(void) {
-    func_0204a76c();
+u16 func_02046c28(void) {
+    return func_0204a76c();
 }
 
 u32 func_02046c34(void) {

@@ -9,6 +9,7 @@
 #include "code_0206cf30.h"
 #include "code_02061d7c.h"
 #include "code_01ff8378.h"
+struct Unk02044cc8;
 
 typedef struct UnkStruct_020859b8 {
     /* 0x00 */ u32 mUnk_00[4];
@@ -63,21 +64,22 @@ extern "C" {
 void OS_WakeupThread(OSThreadQueue *queue);
 void OS_SleepThread(OSThreadQueue *queue);
 void MI_CpuFill8(void *dst, u8 data, u32 size);
-void func_01ffa5d8(void);
-void func_01ffa600(void);
-s32 func_01ffa6a0(void);
+u32 func_01ffa5d8(void);
+u32 func_01ffa600(void);
+u32 func_01ffa6a0(void);
 void func_01ffa6f0(s32 a, void (*b)(void));
 void func_01ffd0b4(void);
 void func_01ffd108(void);
 void func_01ffd158(void);
-void func_02044f74(u32 a);
+struct Unk02044cc8;
+void func_02044f74(Unk02044cc8 *self);
 s32 func_02046080(void);
 void func_02060dec(void);
-void func_020613c8(u32 a);
-void func_02061ac4(u32 a);
-void func_02067258(void *a, u32 b);
-void func_0206ccf0(s32 a, s32 b, s32 c);
-s32 func_0206d05c(s32 a, u32 b);
+void func_020613c8(s32 a);
+void func_02061ac4(s32 a);
+void func_02067258(const u8 *a, u16 *b);
+void func_0206ccf0(u32 a, u32 b, u32 c);
+u32 func_0206d05c(u32 a, u32 b);
 #ifdef __cplusplus
 }
 #endif

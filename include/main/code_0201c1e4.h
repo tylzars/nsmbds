@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200aed8.h"
+struct Unk020391e8;
 
 struct Unk0201c1e4A {
     /* 00 */ s32 mUnk_00;
@@ -71,8 +72,8 @@ extern Unk0201c1e4B *data_0208ae8c;
 
 extern "C" {
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
-s32 func_02045e10(UnkStruct_020030d8 *a);
-s32 func_02046030(s64 a);
-s32 func_02043b6c(s32 a, s32 b);
+s32 func_02045e10(Unk020391e8 *a);
+s32 func_02046030(u64 a);
+s16 func_02043b6c(s32 a, s32 b);
 }
 

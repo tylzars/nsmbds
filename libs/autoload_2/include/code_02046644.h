@@ -40,10 +40,10 @@ u32 func_02046fdc(u32 a);
 Unk0208c0c0 *func_02047194(void);
 u32 func_020471a0(void *a, void *b);
 
-void func_0204afdc(void);
-void func_0204a76c(void);
-void func_02046ba8(void);
-void func_02046c28(void);
+u16 func_0204afdc(void);
+u16 func_0204a76c(void);
+u32 func_02046ba8(void);
+u16 func_02046c28(void);
 
 #ifdef __cplusplus
 }

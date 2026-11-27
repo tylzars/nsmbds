@@ -3,10 +3,12 @@
 #include "types.h"
 #include "main/code_020076ac.h"
 #include "main/code_020018ec.h"
+struct Unk01ffd290;
+struct Unk0204ccec;
 
 struct Unk02013168;
 Unk02013168 *func_02013168(u32 a, u32 b, u32 c);
-void func_0204d08c(void *a);
+void func_0204d08c(Unk0204ccec *self);
 
 struct UnkStruct_02013500 {
     /* 0x00 */ u8 pad_00[0xc];
@@ -45,13 +47,13 @@ extern "C" {
 void func_01ffd4bc(void);
 void func_01ffd4f0(void);
 void func_ov052_02152bf0(void);
-BOOL func_01ffd4c0(void *a);
-BOOL func_01ffd4f4(void *a);
-BOOL func_0204cac0(void *a);
+s32 func_01ffd4c0(Unk01ffd290 *a);
+s32 func_01ffd4f4(Unk01ffd290 *a);
+s32 func_0204cac0(Unk0204ccec *self);
 s32 func_0204d0e0(void *a, s32 b);
-BOOL func_0204d174(void *a);
+s32 func_0204d174(Unk0204ccec *self);
 BOOL func_0204d22c(void *a);
-BOOL func_02046c5c(void);
+u32 func_02046c5c(void);
 }
 
 s32 func_02013050(void *a);

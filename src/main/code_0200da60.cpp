@@ -14,7 +14,7 @@ void func_0200e6f4(void) {
     asm { mov a, lr }
     data_0208885c = a;
     data_02088a48++;
-    func_020442b0(data_02088a68);
+    func_020442b0((u32 *) data_02088a68);
 }
 
 u32 func_0200e6a4(void) {
@@ -23,7 +23,7 @@ u32 func_0200e6a4(void) {
     asm { mov a, lr }
     data_0208885c = a;
     data_02088a48++;
-    return (func_020442b0(data_02088a68) & 0x7fffffff) >> 19;
+    return (func_020442b0((u32 *) data_02088a68) & 0x7fffffff) >> 19;
 }
 
 BOOL func_0200e660(s32 a) {
@@ -317,8 +317,8 @@ void func_0200dd94(void) {
   func_0200b358(a, b, (u32 *) data_02087be0, 0x400);
   func_0200b358(a, b, (u32 *) data_02087fe0, 0x400);
   func_0200b358(a, b, (u32 *) data_020883e0, 0x400);
-  func_02066edc(0, (u32) data_02087760, 0x40);
-  func_02066edc(0, (u32) data_020877a0, 0x40);
+  func_02066edc(0, (u32 *) (u32) data_02087760, 0x40);
+  func_02066edc(0, (u32 *) (u32) data_020877a0, 0x40);
   data_020876e4 = 0x80;
   data_020876f4 = 0;
   data_020876e8 = 0x7f;

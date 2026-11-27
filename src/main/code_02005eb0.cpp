@@ -72,7 +72,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
 u32 func_0200693c(void) {
     u32 r;
 
-    r = func_020442b0(data_02085a70);
+    r = func_020442b0((u32 *) data_02085a70);
     data_02085a54 += 1;
     return r;
 }
@@ -397,7 +397,7 @@ void func_02005eb0(void) {
     }
     f = data_020942b4.mUnk_08;
     while (f != NULL) {
-        g = func_02064f6c(f);
+        g = func_02064f6c((struct Unk02064dd8 *) f);
         if (g != 0) {
             break;
         }

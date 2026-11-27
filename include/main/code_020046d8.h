@@ -10,6 +10,7 @@
 #include "registers.h"
 #include "types.h"
 #include "main/code_02005230.h"
+struct Unk02064dd8;
 
 extern u8 data_0208589c;
 extern u8 data_020858ac[];
@@ -33,26 +34,26 @@ extern s32 (*data_02039820)(void);
 extern s32 (*data_02039824)(void);
 
 extern "C" {
-void func_02060fac(void);
-void func_0206106c(void);
-void func_02061058(void);
-void func_02060fc0(void);
-void func_02060ffc(void);
-void func_02060fe8(void);
-void func_02060fd4(void);
-void func_02061034(void);
-void func_02061010(void);
-void func_02060f98(void);
-void func_02060f84(void);
-void func_02060f5c(void);
-void func_02060f34(void);
-s32 func_02065054(void *a);
+u32 func_02060fac(void);
+u32 func_0206106c(void);
+u32 func_02061058(void);
+u32 func_02060fc0(void);
+u32 func_02060ffc(void);
+u32 func_02060fe8(void);
+u32 func_02060fd4(void);
+u32 func_02061034(void);
+u32 func_02061010(void);
+u32 func_02060f98(void);
+u32 func_02060f84(void);
+u32 func_02060f5c(void);
+u32 func_02060f34(void);
+s32 func_02065054(Unk02064dd8 *a);
 void func_02044b20(s32 a, void *b);
 void *func_02044b3c(s32 a, u32 b, s32 c);
 void func_020651e4(void *a, void (*b)(u32), u32 c, void *d, u32 e, u32 f);
-void func_02064f50(void *a, u32 b);
-void func_020456c0(void *a, s32 b);
-void func_02064fcc(void *a);
+void func_02064f50(Unk02064dd8 *a, u32 b);
+void func_020456c0(void *a, void *b);
+void func_02064fcc(Unk02064dd8 *a);
 u32 func_02046c88(void);
 void func_ov001_020cceb4(void);
 void func_02065d40(void);
@@ -65,16 +66,16 @@ void func_020663e4(void (*a)(u32, void *), void *b);
 void func_02060dec(void);
 void func_0204d598(void);
 void func_0206d554(void);
-void func_0204c7f4(u32 a, void *b);
+s32 func_0204c7f4(void *a, u8 *b);
 void func_0204c8fc(void);
 void func_02044ad8(u32 a, u32 b);
 void func_02043d10(void);
-void func_02061588(u32 a);
+void func_02061588(s32 a);
 void func_020666a8(u32 a);
 s32 PM_GetLCDPower(void);
 s32 PM_SetLCDPower(u32 a);
 void func_02060d78(u32 a, u32 b, u32 c);
-void func_02060e68(s32 a);
+u32 func_02060e68(s32 a);
 void func_01ff9010(void);
 void func_01ffa5ec(u32 a);
 void func_01ffd0b0(void);

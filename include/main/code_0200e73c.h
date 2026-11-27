@@ -7,6 +7,10 @@
 #include "code_02063894.h"
 #include "code_02066804.h"
 #include "code_0206f53c.h"
+struct Unk02064dd8;
+struct Unk02065a28;
+struct Unk0208ba40;
+struct Unk0208c0c0;
 
 struct Unk02010740;
 struct Unk02046e98;
@@ -82,42 +86,42 @@ extern u32 data_0203ab94[][2];
 extern u16 data_0203bfae[];
 
 extern "C" {
-void func_02066f28(const void *src, void *dst, u32 size);
+void func_02066f28(const u32 *a, u32 *b, u32 c);
 void MI_CpuFill8(void *dstp, u8 data, u32 size);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 }
 
 void func_02044308(void *a, u32 b);
-u32 func_020442b0(void *a);
+u32 func_020442b0(u32 *a);
 BOOL func_02011058(void);
 BOOL func_02011328(u32 a);
 void func_02011344(u32 a);
 void func_02011364(u32 a);
 s32 func_02046080(void);
 u32 func_02046bf8(void);
-Unk02046e98 *func_02046e98(s32 a);
+Unk0208ba40 * func_02046e98(u32 a);
 u32 func_02046c78(void);
-void func_02047708(void);
-void func_020476a4(void);
+u32 func_02047708(void);
+u32 func_020476a4(void);
 u32 func_02046c88(void);
-void func_02065b9c(void *a);
-void func_02065b2c(void *a);
+void func_02065b9c(Unk02065a28 *a);
+void func_02065b2c(Unk02065a28 *a);
 s32 func_02010784(Unk02010740 *a, s32 b);
 s32 func_02010740(Unk02010740 *a);
 s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d);
 void func_02010834(Unk02010740 *a);
-s32 func_02065054(void *a);
+s32 func_02065054(Unk02064dd8 *a);
 void func_02044b20(s32 a, void *b);
 void *func_02044b3c(s32 a, u32 b, s32 c);
 void func_020651e4(void *a, void (*b)(u32), u32 c, void *d, u32 e, u32 f);
-void func_02064f50(void *a, u32 b);
-void func_020456c0(void *a, s32 b);
-void func_02064fcc(void *a);
-u8 func_02046c28(void);
-BOOL func_02046210(void);
-void *func_020463f8(void);
-void *func_02047194(void);
-u32 func_02046240(u32 a);
+void func_02064f50(Unk02064dd8 *a, u32 b);
+void func_020456c0(void *a, void *b);
+void func_02064fcc(Unk02064dd8 *a);
+u16 func_02046c28(void);
+s32 func_02046210(void);
+Unk0208c0c0 * func_020463f8(void);
+Unk0208c0c0 * func_02047194(void);
+BOOL func_02046240(void *a);
 u32 func_02046fdc(u32 a);
 void func_0200f7cc(u8 a);
 

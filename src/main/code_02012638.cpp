@@ -33,9 +33,9 @@ void func_020131d8(u32 a) {
 
 void func_020131a8(void *a, s32 b) {
     if (b == 1) {
-        func_0204d08c(a);
+        func_0204d08c((struct Unk0204ccec *) a);
     }
-    func_0204d1b8(a, b);
+    func_0204d1b8((struct Unk0204ccec *) a, b);
 }
 
 Unk02013168 *func_02013188(void) {
@@ -59,14 +59,14 @@ void func_02013164(void) {
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
     *(void **) this = data_0203bce0;
-    func_0204d23c(this);
+    func_0204d23c((struct Unk0204d2ac *) this);
     operator delete(this);
     return this;
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201311c() {
     *(void **) this = data_0203bce0;
-    func_0204d23c(this);
+    func_0204d23c((struct Unk0204d2ac *) this);
     return this;
 }
 
@@ -97,17 +97,17 @@ void func_02013064(Unk02088f18 *a) {
 }
 
 s32 func_02013050(void *a) {
-    return func_0204c114(a, 20, 17);
+    return func_0204c114((u8 *) a, 20, 17);
 }
 
 u32 func_0201301c(Unk02088f18 *a) {
     a->mUnk_04 |= 1;
-    return func_0204c568(a, 20, 17) == 0;
+    return func_0204c568((u8 *) a, 20, 17) == 0;
 }
 
 u32 func_02012ff0(Unk02088f18 *a) {
     func_02013064(a);
-    return func_0204c568(a, 20, 17) == 0;
+    return func_0204c568((u8 *) a, 20, 17) == 0;
 }
 
 void func_02012f9c(Unk02088bdc *a) {
@@ -124,17 +124,17 @@ void func_02012f9c(Unk02088bdc *a) {
 
 s32 func_02012f64(u32 a, Unk02088bdc *b) {
     data_02088bdc.mUnk_34c = a;
-    return func_0204c114(b, 584, a * 5 + 2);
+    return func_0204c114((u8 *) b, 584, a * 5 + 2);
 }
 
 u32 func_02012f24(u32 a, Unk02088bdc *b) {
     b->mUnk_04 |= 1;
-    return func_0204c568(b, 584, a * 5 + 2) == 0;
+    return func_0204c568((u8 *) b, 584, a * 5 + 2) == 0;
 }
 
 u32 func_02012ee0(u32 a, Unk02088bdc *b) {
     func_02012f9c(b);
-    return func_0204c568(b, 584, a * 5 + 2) == 0;
+    return func_0204c568((u8 *) b, 584, a * 5 + 2) == 0;
 }
 
 u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c) {
@@ -306,11 +306,11 @@ void func_020128d8(Unk02088e24 *a) {
 }
 
 s32 func_020128c4(void *a) {
-    return func_0204c114(a, 244, 0);
+    return func_0204c114((u8 *) a, 244, 0);
 }
 
 u32 func_0201289c(Unk02088e24 *a) {
-    return func_0204c568(a, 244, 0) == 0;
+    return func_0204c568((u8 *) a, 244, 0) == 0;
 }
 
 u32 func_02012824(u32 a, s32 b) {

@@ -59,7 +59,7 @@ extern s32 data_02088b5c;
 void operator delete(void *a);
 u32 func_020442dc(void);
 void func_0204ef04(void);
-void func_0204f194(u32 a);
+s32 func_0204f194(s32 a);
 void func_02012638(void);
 
 BOOL func_02010df8(u32 a, u32 b, u8 *c);

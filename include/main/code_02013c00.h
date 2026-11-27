@@ -10,6 +10,7 @@
 #include "code_01ffbcac.h"
 #include "code_01ffc9dc.h"
 #include "types.h"
+struct Unk0205a094;
 
 struct Unk020caa38 {
     /* 00 */ u8 pad_00[0xd0];
@@ -80,8 +81,8 @@ void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
 void func_0204c0b8(void *a);
 void func_02044814(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_0204485c(MtxFx43 *a, s32 b);
-void func_0205a010(void *a, s32 b);
-void func_02059ed0(void *a, s32 b);
+void func_0205a010(Unk0205a094 *a, u32 b);
+void func_02059ed0(Unk0205a094 *a, u32 b);
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 

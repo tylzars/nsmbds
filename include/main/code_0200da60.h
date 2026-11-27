@@ -50,13 +50,13 @@ extern u8 data_02088a68[];
 extern "C" {
 s32 func_01ffc9c0(s32 a, s32 b);
 void func_02007684(const void *a, u32 b);
-void func_02066edc(s32 a, u32 b, u32 c);
+void func_02066edc(u32 a, u32 *b, u32 c);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_ov055_021726c0(void);
 BOOL func_02009560(u32 a);
-BOOL func_02046bb4(void);
+u32 func_02046bb4(void);
 u32 func_02046c88(void);
-u32 func_020442b0(void *a);
+u32 func_020442b0(u32 *a);
 void func_0204c0b8(void *a);
 }
 

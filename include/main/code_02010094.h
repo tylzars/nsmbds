@@ -87,18 +87,18 @@ extern u8 data_0203ae98[];
 
 extern "C" {
 u64 func_01ffa9a0(void);
-u32 func_02044644(void);
+u16 func_02044644(void);
 void func_0200f474(Unk02088850 *a);
 void func_02044444(Unk02044444 *a);
-BOOL func_02046bb4(void);
+u32 func_02046bb4(void);
 u32 func_020468c4(u32 a);
-BOOL func_02046210(void);
-void func_020462e8(void);
-void func_02046ca4(void);
+s32 func_02046210(void);
+BOOL func_020462e8(void);
+u32 func_02046ca4(void);
 u32 func_02046c88(void);
 void func_0204776c(u32 a, u32 b);
 void *func_02046860(void);
-void *func_02044a8c(u32 a, s32 b);
+void * func_02044a8c(s32 a, u32 b);
 u32 *func_0204c0c4(u32 a);
 void func_0204c0ac(void *a);
 void func_0204c0b8(void *a);

@@ -23,7 +23,7 @@ void UnkStruct_020148b4::func_02015474() {
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
             DC_FlushRange(p->mUnk_0c, p->mUnk_10);
-            func_02066f28(p->mUnk_0c, (void *)p->mUnk_14, p->mUnk_10);
+            func_02066f28((const u32 *) p->mUnk_0c, (u32 *) (void *)p->mUnk_14, p->mUnk_10);
             func_02015fe8(p);
         }
     }
@@ -102,12 +102,12 @@ void UnkStruct_020148b4::func_0201518c(u32 *a) {
         func_02014d24();
         return;
     }
-    u32 r = func_020572c4(o, (u16)v);
+    u32 r = func_020572c4((struct Unk02057268 *) o, (u16)v);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
     Unk02014dbcB v1;
-    v1.mUnk_00 = (Unk02014dbcA *)func_02057268(o, r);
+    v1.mUnk_00 = (Unk02014dbcA *)func_02057268((struct Unk02057268 *) o, r);
     Unk02015258A *h = o->mUnk_00->mUnk_08;
     v1.mUnk_04 = (u8 *)h + 8 + r * h->mUnk_02;
     func_02014fe8(&v1);

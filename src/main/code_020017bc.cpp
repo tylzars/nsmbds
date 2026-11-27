@@ -25,7 +25,7 @@ BOOL func_02001834(Unk020017bc *a) {
             break;
         }
         a->mUnk_6c = 7;
-        if (func_02043398(a->mUnk_64) == 0) {
+        if (func_02043398((u16 *) a->mUnk_64) == 0) {
             func_02024bec(0x148, 0, 0);
         }
     }

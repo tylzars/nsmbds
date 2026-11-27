@@ -90,13 +90,13 @@ void func_0200fdf0(void) {
         return;
     }
     if (r & 4) {
-        func_02065b9c(data_02088898);
+        func_02065b9c((struct Unk02065a28 *) data_02088898);
         if (data_020887f8 == 1) {
             data_020887f8 = 2;
             data_020887f4 = 0;
             data_02088800 = 1;
         }
-        func_02065b2c(data_02088898);
+        func_02065b2c((struct Unk02065a28 *) data_02088898);
     }
 }
 
@@ -143,7 +143,7 @@ u32 func_0200fae0(u8 a) {
     }
     n = 0;
     for (i = 0; i < data_0208882c; i++) {
-        p = func_02046e98(i);
+        p = (Unk02046e98 *) func_02046e98(i);
         if (p != NULL) {
             switch (p->mUnk_04) {
             case 1:

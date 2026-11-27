@@ -29,7 +29,7 @@ s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, s16 *e, s32 *f, s16 *g, 
     Unk02021c10B *x = data_0208b51c;
     Unk02021c10A *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00 &= ~0x4000;
-    a->mUnk_0c = func_0204f3b8(x, c, d);
+    a->mUnk_0c = (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) x, c, (s32) d);
     if (a->mUnk_0c == NULL) {
         return 0;
     }
@@ -391,7 +391,7 @@ void func_02021108(Unk02021108A *a) {
         return;
     }
     *r2 &= ~2;
-    func_01ffb720(&r4->mUnk_28, &m);
+    func_01ffb720((const MtxFx33 *) (&r4->mUnk_28), &m);
     func_020446b4(&data_0208b6e8, *(s16 *) (r5 + 0xb98));
     MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
     func_0200b26c(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
