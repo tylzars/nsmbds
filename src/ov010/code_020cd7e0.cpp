@@ -502,7 +502,3 @@ BOOL UnkStruct_020cee34::func_ov010_020ceae0() {
 void UnkStruct_020cee34::func_ov010_020cecc8() {}
 
 void UnkStruct_020cee34::func_ov010_020ceccc() {}
-
-// non-matching: no ldr r1, [pc] and str r1, [r4] between the bl _ZN18UnkStruct_020194e0D1Ev and the five stores to [r4,
-// #924] to [r4, #876]; size 0x68 vs 0x74 (D1), 0x70 vs 0x7c (D0)
-UnkStruct_020cee34::~UnkStruct_020cee34() {}
