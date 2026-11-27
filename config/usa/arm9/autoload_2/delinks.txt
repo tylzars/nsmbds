@@ -600,6 +600,10 @@ libs/autoload_2/src/code_02072230.c:
     .text       start:0x02072230 end:0x02072498
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0207a674.c:
+    .text       start:0x0207a674 end:0x0207c918
+
+// provisional: file name and boundaries
 libs/NitroSDK/math/src/code_0207cd98.c:
     complete
     .text       start:0x0207cd98 end:0x0207cddc
