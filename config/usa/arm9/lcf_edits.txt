@@ -195,8 +195,7 @@ alias _Z13func_02020334i func_02020334 0
 alias _Z13func_02020344ij func_02020344 0
 alias _Z13func_0202040ci func_0202040c 0
 alias _Z13func_0202041cij func_0202041c 0
-alias _Z13func_02020570i func_02020570 0
-alias _Z13func_02020580ij func_02020580 0
+alias _Z13func_02020580ij _Z13func_02020580ii 0
 alias func_02005eb0 _Z13func_02005eb0v 0
 alias func_020061e4 _Z13func_020061e4v 0
 alias func_0200626c _Z13func_0200626cPtjj 0
@@ -600,7 +599,7 @@ alias _Z13func_020148b4PviS_jii _Z13func_020148b4P12Unk020148b4CiP12Unk020148b4B
 alias _Z13func_02019948P11Unk02019a10Pvji _ZN18UnkStruct_0201994813func_02019948EP19NNSG3dResFileHeaderji 0
 alias _Z13func_02019a10Pv _ZN18UnkStruct_02019948D1Ev 0
 alias _Z13func_02019a30Pv _ZN18UnkStruct_02019948C1Ev 0
-alias _Z13func_02020608j func_02020608 0
+alias _Z13func_02020608j _Z13func_02020608i 0
 alias func_02013c00 _ZN18UnkStruct_020076ac13func_02013c00EiPiiii 0
 alias func_020140a0 _ZN18UnkStruct_020076ac13func_020140a0Ev 0
 alias func_02014100 _Z13func_02014100P18UnkStruct_020076ac 0
@@ -1160,3 +1159,21 @@ alias func_0202046c _Z13func_0202046ci 0
 alias func_0202047c _Z13func_0202047cjj 0
 alias func_0202048c _Z13func_0202048ci 0
 alias func_020204c0 _Z13func_020204c0i 0
+
+alias _Z13func_020201e8ij _Z13func_020201e8ii 0
+alias _Z13func_0204e52ci func_0204e52c 0
+alias _Z13func_0204e87cii func_0204e87c 0
+alias func_020204d0 _Z13func_020204d0ii 0
+alias func_020204e0 _Z13func_020204e0j 0
+alias func_02020544 _Z13func_02020544j 0
+alias func_02020570 _Z13func_02020570i 0
+alias func_02020580 _Z13func_02020580ii 0
+alias func_02020590 _Z13func_02020590jjjii 0
+alias func_020205ec _Z13func_020205ecv 0
+alias func_02020608 _Z13func_02020608i 0
+alias func_02020618 _Z13func_02020618ii 0
+alias func_02020628 _Z13func_02020628v 0
+alias func_02020700 _Z13func_02020700v 0
+alias func_020207f4 _Z13func_020207f4v 0
+alias func_02020c64 _Z13func_02020c64v 0
+alias func_020210dc _Z13func_020210dci 0
