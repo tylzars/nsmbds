@@ -19,6 +19,7 @@ public:
     UnkStruct_020b063c *func_ov000_020acd84();
     UnkStruct_020b063c *func_ov000_020acdc4();
     void func_ov000_020b0678(s32 a);
+    void func_ov000_020b1f6c();
     void func_ov000_020b10b4(struct Unk020b063cB *a, u8 b);
     void func_ov000_020b1194(struct Unk020b063cB *a, u8 b);
 
