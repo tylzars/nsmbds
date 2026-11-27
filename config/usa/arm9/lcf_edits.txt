@@ -1337,3 +1337,6 @@ alias func_02021eb8 _ZN18UnkStruct_02021eb8C1Ev 0
 alias func_0200b8c8 _Z13func_0200b8c8P12Unk0200bed4AiijhhPitP11Unk0200c600h 0
 alias func_0200c7d4 _Z13func_0200c7d4P12Unk0200bed4AiiihhPiiiP11Unk0200c600h 0
 alias func_0201f624 _Z13func_0201f624ii 0
+
+alias _fflt func_0207dee8 0
+alias _fls func_0207d644 0
