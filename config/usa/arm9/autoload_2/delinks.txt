@@ -339,6 +339,11 @@ libs/NitroSDK/os/src/code_02065c28.c:
     .text       start:0x02065c28 end:0x02065c44
 
 // provisional: file name and boundaries
+libs/NitroSDK/pxi/src/code_020689fc.c:
+    complete
+    .text       start:0x020689fc end:0x02068ad8
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_02069ca0.c:
     complete
     .text       start:0x02069ca0 end:0x0206a230
