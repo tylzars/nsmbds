@@ -3,6 +3,9 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "code_01fff93c.h"
+#include "ov000/code_020b2074.h"
+#include "ov000/code_020b29ac.h"
+#include "ov000/code_020bbbdc.h"
 
 struct Unk020b2408C {
     /* 0x00 */ s32 mUnk_00;
@@ -16,31 +19,36 @@ struct Unk020b2408D {
     /* 0x02 */ u8 pad_02[10];
 };
 
-struct Unk020b2408E {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ u8 pad_08[12];
-};
-
 class UnkStruct_020b2408 {
 public:
     void func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d);
 
-    /* 0x0000 */ u8 pad_0000[0x4ac];
+    /* 0x0000 */ u8 pad_0000[0x264];
+    /* 0x0264 */ u8 mUnk_264[0x200];
+    /* 0x0464 */ u8 pad_0464[2];
+    /* 0x0466 */ u16 mUnk_466;
+    /* 0x0468 */ u8 pad_0468[2];
+    /* 0x046a */ u16 mUnk_46a;
+    /* 0x046c */ u8 pad_046c[4];
+    /* 0x0470 */ u16 mUnk_470;
+    /* 0x0472 */ u8 pad_0472[0x4ac - 0x472];
     /* 0x04ac */ Unk020b2408D mUnk_4ac[2];
     /* 0x04c4 */ u8 pad_04c4[0x57c - 0x4c4];
     /* 0x057c */ s32 mUnk_57c[2];
-    /* 0x0584 */ u8 pad_0584[0x594 - 0x584];
+    /* 0x0584 */ s32 mUnk_584[2];
+    /* 0x058c */ s32 mUnk_58c[2];
     /* 0x0594 */ s32 mUnk_594[2];
     /* 0x059c */ s32 mUnk_59c[2];
-    /* 0x05a4 */ u8 pad_05a4[0xa8fc - 0x5a4];
-    /* 0xa8fc */ Unk020b2408E mUnk_a8fc[2];
+    /* 0x05a4 */ u8 pad_05a4[0x19d8 - 0x5a4];
+    /* 0x19d8 */ Unk020b2074A mUnk_19d8[2][4][16];
+    /* 0x24d8 */ u8 pad_24d8[0x722c - 0x24d8];
+    /* 0x722c */ u16 mUnk_722c[2];
+    /* 0x7230 */ u8 pad_7230[0x7244 - 0x7230];
+    /* 0x7244 */ Unk020bbbdcB mUnk_7244[2];
+    /* 0x7294 */ u8 pad_7294[0xa8f4 - 0x7294];
+    /* 0xa8f4 */ Unk020bbbdcJ mUnk_a8f4[2];
 };
 
-void func_ov000_020b29ac(UnkStruct_020b2408 *a, Unk01fffe10B *b, s32 c, u32 d, s32 e);
-void func_ov000_020b2c58(UnkStruct_020b2408 *a, Unk01fffe10B *b, s32 c, u32 d, s32 e);
-void func_ov000_020b2f98(UnkStruct_020b2408 *a, Unk01fffe10B *b);
-s32 func_ov000_020b303c(UnkStruct_020b2408 *a, s32 b, s32 c, s32 d);
 void func_ov000_020b8780(UnkStruct_020b2408 *a, s32 b, s32 c, u32 d);
 Unk02020608 *func_02020608(u32 a);
 

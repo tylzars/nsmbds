@@ -208,7 +208,7 @@ extern s32 data_ov000_020cadec[];
 extern u8 data_ov000_020caccc[];
 extern u8 data_ov000_020cacb4[];
 extern u32 data_ov000_020cad84[];
-extern u16 data_ov000_020cad00[];
+extern volatile u16 data_ov000_020cad00[];
 extern u8 data_ov000_020cac94;
 extern s32 data_ov000_020caedc[][4];
 extern s32 data_ov000_020caee0[][4];

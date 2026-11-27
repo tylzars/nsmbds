@@ -54,7 +54,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     if (data_ov000_020cacd4[c] > 1) {
         e = data_ov000_020cae60[c][0];
     } else {
-        e = mUnk_a8fc[c].mUnk_00;
+        e = mUnk_a8f4[c].mUnk_08;
         if (e == 0) {
             if (func_01fffe10((Unk01fffe10 *) this, &l) == 1) {
                 if (l.mUnk_1a != 0) {
@@ -103,7 +103,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
             l.mUnk_14 += 1;
             e = l.mUnk_14 << 12;
         }
-        j = mUnk_a8fc[c].mUnk_04;
+        j = mUnk_a8f4[c].mUnk_0c;
         if (j != 0 && e > j) {
             e = j;
         }

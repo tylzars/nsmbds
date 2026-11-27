@@ -274,7 +274,7 @@ void func_ov000_020ad06c(Unk020bbbdcA *a) {
             for (k = 0; k < 16; k++) {
                 p = &a->mUnk_19d8[i][j][k];
                 if ((p->mUnk_14 & 3) == 3) {
-                    func_ov000_020b3124(a, p);
+                    func_ov000_020b3124((UnkStruct_020b2408 *) a, (Unk020b3124A *) p);
                     p->mUnk_00 = 0;
                     p->mUnk_02 = 0;
                     p->mUnk_04 = 0;

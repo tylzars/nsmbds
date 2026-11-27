@@ -8,6 +8,7 @@
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020b2408.h"
+#include "ov000/code_020b29ac.h"
 
 class UnkStruct_020391e8;
 
@@ -23,7 +24,6 @@ public:
 
 u32 func_0200e6f4(void);
 void func_ov010_020f4714(void *a);
-void func_ov000_020b3124(Unk020bbbdcA *a, Unk020ac7bcC *b);
 void func_ov000_020adb50(Unk020bbbdcA *a, s32 b);
 void func_ov000_020adadc(Unk020bbbdcA *a, s32 b);
 void func_ov000_020ad690(Unk020bbbdcA *a, s32 b);
