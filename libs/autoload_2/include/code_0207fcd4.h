@@ -1,0 +1,24 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk0207fec0 {
+    /* 00 */ struct Unk0207fec0 *mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+} Unk0207fec0;
+
+extern Unk0207fec0 *data_020986cc;
+extern void (*data_02085864)(void);
+
+BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c);
+void func_0207fec0(u32 a, u32 b, Unk0207fec0 *c);
+void func_0207fee0(void);
+
+#ifdef __cplusplus
+}
+#endif
