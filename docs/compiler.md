@@ -59,6 +59,8 @@
 | libs/autoload_2/src/code_02065a28.c | 6 | 2 | 1.2/base |
 | libs/autoload_2/src/code_02065d40.c | 2 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02065e40.c | 1 | 0 | 1.2/base |
+| libs/autoload_2/src/code_02074b6c.c | 4 | 0 | 1.2/base |
+| libs/autoload_2/src/code_02075688.c | 23 | 2 | 1.2/base |
 | libs/itcm/src/code_01ff8be0.c | 0/4 | 4/4 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |

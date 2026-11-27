@@ -680,6 +680,14 @@ libs/autoload_2/src/code_02072fc4.c:
     .text       start:0x02072fc4 end:0x02074b6c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_02074b6c.c:
+    .text       start:0x02074b6c end:0x02075178
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02075688.c:
+    .text       start:0x02075688 end:0x02077340
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_02077340.c:
     .text       start:0x02077340 end:0x02078f50
 
