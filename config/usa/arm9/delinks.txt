@@ -146,3 +146,7 @@ src/main/code_02018b1c.cpp:
 // provisional: file name and boundaries
 src/main/code_02018fb8.cpp:
     .text       start:0x02018fb8 end:0x02019c88
+
+// provisional: file name and boundaries
+src/main/code_02019c88.cpp:
+    .text       start:0x02019c88 end:0x0201a834
