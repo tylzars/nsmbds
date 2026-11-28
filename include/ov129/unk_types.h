@@ -31,6 +31,7 @@ class UnkStruct_020b9698;
 extern UnkStruct_020b9698 *data_ov129_021214c0;
 
 typedef struct Unk021214c4 {
+    Unk021214c4();
     /* 00 */ u8 pad_00[0xa0];
     /* a0 */ s32 mUnk_a0;
     /* a4 */ s32 mUnk_a4;
@@ -43,18 +44,7 @@ typedef struct Unk021214c4 {
 } Unk021214c4;
 extern Unk021214c4 *data_ov129_021214c4;
 
-typedef struct Unk021214d4 {
-    /* 00 */ u8 pad_00[0xa0];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[0xc];
-    /* c4 */ u16 mUnk_c4;
-} Unk021214d4;
-extern Unk021214d4 *data_ov129_021214d4;
+extern Unk021214c4 *data_ov129_021214d4;
 
 typedef struct Unk021219ac {
     /* 000 */ u8 pad_000[0x10c];
@@ -105,7 +95,7 @@ public:
     virtual void func_vd8();
     virtual s32 func_vd9();
     virtual s32 func_vd10();
-    virtual void func_vd11();
+    virtual BOOL func_vd11(s32 a);
     virtual void func_vd12();
     virtual s32 func_vd13(s32 a, s32 b);
     virtual s32 func_vd14(s32 a, s32 b);
@@ -114,7 +104,7 @@ public:
     virtual void func_vd17();
     virtual s32 func_v18(s32 a, s32 b, s32 c);
     virtual s32 func_v19(s32 a);
-    virtual s32 func_v20();
+    virtual s32 func_v20(s32 a);
     virtual void func_v21();
     virtual s32 func_v22();
     virtual s32 func_v23();
@@ -194,12 +184,76 @@ public:
 
 class UnkStruct_020b9ce0 : public UnkStruct_020b9698 {
 public:
+    UnkStruct_020b9ce0();
+    virtual ~UnkStruct_020b9ce0();
+    BOOL func_ov129_020b9f90();
+    virtual void func_vd2(s32 a);
+    virtual void func_vd5(s32 a);
+    virtual s32 func_vd7();
+    virtual s32 func_vd10();
+    virtual BOOL func_vd11(s32 a);
     virtual s32 func_v24();
     virtual s32 func_v25();
     virtual s32 func_v27();
+    virtual void func_v30();
 
-    /* c0 */ u8 pad_c0[0xe40];
+    /* c0 */ u8 pad_c0[0x8];
+    /* c8 */ Unk021214c4 mUnk_c8[8];
+    /* 708 */ UnkStruct_02023180 mUnk_708;
+    /* efc */ s32 mUnk_efc;
     /* f00 */ s32 mUnk_f00;
+};
+
+class UnkStruct_020ba4b8;
+typedef void (UnkStruct_020ba4b8::*Unk020ba4b8Fn)();
+
+class UnkStruct_020ba4b8 {
+public:
+    void func_ov129_020ba4b8();
+    BOOL func_ov129_020ba500();
+    void func_ov129_020ba558();
+    void func_ov129_020ba634();
+    void func_ov129_020ba804();
+    void func_ov129_020ba834();
+    void func_ov129_020ba934();
+    void func_ov129_020ba964();
+    void func_ov129_020baa78();
+    void func_ov129_020babf4();
+    void func_ov129_020bad70();
+    void func_ov129_020bad9c();
+    void func_ov129_020badd4();
+    void func_ov129_020bae0c();
+    void func_ov129_020bae44();
+    void func_ov129_020baed8();
+    void func_ov129_020baf04();
+    void func_ov129_020baf30();
+    void func_ov129_020baf68();
+    void func_ov129_020baffc();
+    void func_ov129_020bb084();
+    void func_ov129_020bb1f4();
+    void func_ov129_020bb218();
+    void func_ov129_020bb2e4();
+    void func_ov129_020bb354();
+    void func_ov129_020bb380();
+    void func_ov129_020bb3ac();
+    void func_ov129_020bb4b4();
+    void func_ov129_020bb4d8();
+    void func_ov129_020bb4ec(s8 a);
+    BOOL func_ov129_020bb500();
+    void func_ov129_020bb550();
+    s32 func_ov129_020bb568();
+    s32 func_ov129_020bb58c();
+
+    /* 00 */ Unk020ba4b8Fn mUnk_00;
+    /* 08 */ Unk020ba4b8Fn mUnk_08;
+    /* 10 */ Unk020ba4b8Fn mUnk_10;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
 };
 
 class UnkStruct_020bf710 {
@@ -1058,11 +1112,9 @@ extern Unk02118760 *data_ov129_02118760;
 typedef struct Unk02119d38 Unk02119d38;
 extern Unk02119d38 *data_ov129_02119d38;
 
-typedef struct Unk021214cc Unk021214cc;
-extern Unk021214cc *data_ov129_021214cc;
+extern void *data_ov129_021214cc;
 
-typedef struct Unk021214d0 Unk021214d0;
-extern Unk021214d0 *data_ov129_021214d0;
+extern void *data_ov129_021214d0;
 
 typedef struct Unk021219a8 Unk021219a8;
 extern Unk021219a8 *data_ov129_021219a8;
@@ -1143,3 +1195,40 @@ void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_ov129_020bb98c(void);
 void func_ov129_020ba358(void);
 void func_ov129_020ba3e8(void);
+BOOL func_02024c24(UnkStruct_020b9698 *a, s32 b);
+void func_ov127_02098c8c(UnkStruct_020b9698 *a, s32 b);
+void func_ov127_02098d3c(s32 a);
+void func_ov127_0209987c(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
+void func_ov130_02123588(s32 a);
+void func_ov130_021232a8(s32 a);
+void func_ov130_021346cc(u8 a, u8 b);
+
+typedef struct Unk021214d8 {
+    /* 00 */ u32 mUnk_00;
+    union {
+        /* 04 */ u32 mUnk_04;
+        /* 04 */ u16 mUnk_04h;
+    };
+} Unk021214d8;
+extern Unk021214d8 data_ov129_021214d8[128];
+
+extern Unk020ba4b8Fn data_ov129_02118570;
+extern Unk020ba4b8Fn data_ov129_02118578;
+extern Unk020ba4b8Fn data_ov129_02118580;
+extern Unk020ba4b8Fn data_ov129_02118588;
+extern Unk020ba4b8Fn data_ov129_02118590;
+extern Unk020ba4b8Fn data_ov129_02118598;
+extern Unk020ba4b8Fn data_ov129_021185a0;
+extern Unk020ba4b8Fn data_ov129_021185b8;
+extern Unk020ba4b8Fn data_ov129_021185c0;
+extern Unk020ba4b8Fn data_ov129_02118608;
+extern Unk020ba4b8Fn data_ov129_02118610;
+extern Unk020ba4b8Fn data_ov129_02118618;
+extern Unk020ba4b8Fn data_ov129_02118630;
+extern Unk020ba4b8Fn data_ov129_02118690;
+extern Unk020ba4b8Fn data_ov129_02118698;
+extern Unk020ba4b8Fn data_ov129_021186b0;
+extern Unk020ba4b8Fn data_ov129_021186c8;
+extern Unk020ba4b8Fn data_ov129_021186d0;
+extern Unk020ba4b8Fn data_ov129_021186d8;
+extern Unk020ba4b8Fn data_ov129_021186e0;
