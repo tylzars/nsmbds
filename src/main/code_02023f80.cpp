@@ -34,14 +34,14 @@ void func_020246d0(void) {
     func_0200f6b0();
 }
 
-void func_020246a8(void) {
+BOOL func_020246a8(void) {
     data_02088858 = func_02024760();
-    func_02001198(func_02024718());
+    return func_02001198(func_02024718());
 }
 
-void func_02024684(void) {
+BOOL func_02024684(void) {
     data_02088858 = func_02024760();
-    func_020010e8();
+    return func_020010e8();
 }
 
 void func_02024650(u32 a, u32 b) {

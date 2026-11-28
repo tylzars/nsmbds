@@ -36,7 +36,7 @@ void UnkStruct_02138af8::func_ov130_02128dc8(s32 a) {
     func_0201846c((s16) a, 0, 0, 1, 0);
 }
 
-void func_ov130_02128e30(void) {
+void UnkStruct_02138af8::func_ov130_02128e30() {
     func_02018a14(G2S_GetBG0CharPtr(), 0, 15, G2S_GetBG0ScrPtr(), 0, 32, 32);
     u16 v1 = 0;
     for (s32 v2 = 0; v2 < 4; v1++, v2++) {
