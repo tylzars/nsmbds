@@ -715,3 +715,10 @@ void UnkStruct_0213cf84::func_ov000_0209d568() {
         mUnk_bc = -0x100;
     }
 }
+
+Unk0213cf84Fn data_ov025_02141e54 = &UnkStruct_0213cf84::func_ov025_0213e398;
+Unk0213cf84Fn data_ov025_02141e44 = &UnkStruct_0213cf84::func_ov025_0213df5c;
+Unk0213cf84Fn data_ov025_02141e4c = &UnkStruct_0213cf84::func_ov025_0213ddf0;
+Unk0213cf84Fn data_ov025_02141e34 = &UnkStruct_0213cf84::func_ov025_0213dc38;
+Unk0213cf84Fn data_ov025_02141e3c = &UnkStruct_0213cf84::func_ov025_0213db80;
+Unk0213cf84Fn data_ov025_02141e5c = &UnkStruct_0213cf84::func_ov025_0213d98c;

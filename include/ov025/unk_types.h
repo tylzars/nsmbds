@@ -122,12 +122,12 @@ public:
     BOOL func_ov025_0213e62c();
     void func_ov025_0213e670();
     void func_ov025_0213ebc4();
-    void func_ov025_0213ec24();
+    BOOL func_ov025_0213ec24();
     void func_ov025_0213ec68();
     BOOL func_ov025_0213ecb0(Unk0213cf84Fn *a);
 
     /* 4bc */ s32 mUnk_4bc[5];
-    /* 4d0 */ u8 pad_4d0[4];
+    /* 4d0 */ Unk0213cf84Fn *mUnk_4d0;
     /* 4d4 */ UnkStruct_02039208 mUnk_4d4;
     /* 4e4 */ s32 mUnk_4e4;
     /* 4e8 */ s32 mUnk_4e8;
@@ -174,7 +174,12 @@ public:
     virtual void func_v8();
 };
 
-void func_ov025_0213ed3c(void);
+BOOL func_ov025_0213ed3c(void);
+
+class UnkStruct_02125228 {
+public:
+    void func_ov010_020d81dc(s32 a, u8 b);
+};
 
 extern u8 data_ov025_021413d4[];
 extern u16 data_ov025_021413d8[];
