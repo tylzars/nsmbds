@@ -1,0 +1,27 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef struct Unk01ffb74c {
+    s32 mUnk_0;
+    s32 mUnk_4;
+    s32 mUnk_8;
+    s32 mUnk_c;
+    s32 mUnk_10;
+    s32 mUnk_14;
+    s32 mUnk_18;
+    s32 mUnk_1c;
+    s32 mUnk_20;
+} Unk01ffb74c;
+
+void func_01ffb74c(Unk01ffb74c *a, s32 b, s32 c);
+void func_01ffb768(Unk01ffb74c *a, s32 b, s32 c);
+void func_01ffb784(Unk01ffb74c *a, s32 b, s32 c);
+
+#ifdef __cplusplus
+}
+#endif
