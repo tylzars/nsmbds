@@ -432,7 +432,8 @@ struct Unk02020608 {
     /* ba7 */ u8 pad_ba7[3];
     /* baa */ u8 mUnk_baa;
     /* bab */ u8 mUnk_bab;
-    /* bac */ u8 pad_bac[2];
+    /* bac */ u8 pad_bac;
+    /* bad */ s8 mUnk_bad;
     /* bae */ u8 mUnk_bae;
     /* baf */ s8 mUnk_baf;
     /* bb0 */ u8 mUnk_bb0;

@@ -58,7 +58,7 @@ BOOL func_ov010_02105890(Unk02020608 *a, UnkStruct_020986e0 *b);
 BOOL func_ov010_021058f0(Unk02020608 *a);
 BOOL func_ov010_02105994(Unk02020608 *a, UnkStruct_020986e0 *b);
 BOOL func_ov010_02105a14(Unk02020608 *a, Unk02020608 *b);
-void func_ov010_02105e7c(Unk02020608 *a, s32 b, s32 c);
+s32 func_ov010_02105e7c(Unk02020608 *a, s32 b, s32 c);
 void func_ov010_02105f08(Unk02020608 *a);
 void func_ov010_02105f48(Unk02020608 *a);
 void func_ov010_021060dc(Unk02020608 *a);

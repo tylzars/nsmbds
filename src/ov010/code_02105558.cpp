@@ -170,8 +170,8 @@ BOOL func_ov010_02105a14(Unk02020608 *a, Unk02020608 *b) {
     return 0;
 }
 
-void func_ov010_02105e7c(Unk02020608 *a, s32 b, s32 c) {
-    func_02043674(&a->mUnk_a2, b, c, 0x2000, 0x400);
+s32 func_ov010_02105e7c(Unk02020608 *a, s32 b, s32 c) {
+    return func_02043674(&a->mUnk_a2, b, c, 0x2000, 0x400);
 }
 
 void func_ov010_02105ea0(Unk02020608 *a) {
