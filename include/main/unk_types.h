@@ -591,8 +591,7 @@ extern Unk0210438c *data_ov128_0210438c;
 typedef struct Unk02104390 Unk02104390;
 extern Unk02104390 *data_ov128_02104390;
 
-typedef struct Unk021395f4 Unk021395f4;
-extern Unk021395f4 *data_ov130_021395f4;
+extern s32 data_ov130_021395f4;
 
 typedef struct Unk02139600 Unk02139600;
 extern Unk02139600 *data_ov130_02139600;
