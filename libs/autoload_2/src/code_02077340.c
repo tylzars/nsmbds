@@ -81,22 +81,18 @@ u32 func_02078ed8(void) {
     return b % 20;
 }
 
-// non-matching: mov r0, #0 and add r0, r0, #1 as the counter, ldr r1, [pc, #248] with ldr r3, [r1] and ldrh r2, [r3], not mov r3, #0 and add r3, r3, #1,
-// ldr r0, [pc, #248] with ldr r2, [r0] and ldrh r1, [r2]; 13 words differ
 s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     Unk02098048 *f;
     Unk0209804c *g;
     u32 h;
     s32 i;
-    s32 j;
     u16 *k;
     u16 *m;
-
     if (data_0209804c != 0 && data_0209804c->mUnk_1316 != 0) {
         return 2;
     }
-    f = (Unk02098048 *) ((a + 31) & ~31);
-    g = (Unk0209804c *) (((u32) f + 0x1e1f) & ~31);
+    f = (Unk02098048 *) (a + 31 & ~31);
+    g = (Unk0209804c *) ((u32) f + 0x1e1f & ~31);
     if (d == 0x10000) {
         d = func_0206fec4();
     }
@@ -108,15 +104,17 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
     for (i = 0; i < b->mUnk_01; i++) {
-        *m++ = b->mUnk_02[i];
+        *(m++) = b->mUnk_02[i];
     }
+
     k = f->mUnk_538;
-    for (j = 0; j < 16; j++) {
+    for (i = 0; i < 16; i++) {
         if (*data_02085764 == 0) {
             break;
         }
-        *k++ = *data_02085764++;
+        *(k++) = *(data_02085764++);
     }
+
     MI_CpuCopy8(b, &g->mUnk_1300, 22);
     if (b->mUnk_01 < 10) {
         ((Unk02078cf0 *) g->mUnk_1300)->mUnk_02[b->mUnk_01] = 0;
@@ -686,17 +684,17 @@ void func_02077a34(void) {
     data_02097edc->mUnk_0c = 1;
 }
 
-// non-matching: ldr r0, [pc, #120] at +0x48, not add r0, r3, #8; size 0xcc vs 0xc8
 u32 func_0207796c(u32 a, u16 b, Unk02077768 *c) {
     s32 d;
-
+    Unk02097ed8 *e;
     if (func_02077944(c) == 0) {
         return 0;
     }
     MIi_CpuCopy16(c, &data_02097f80, 0xc0);
+    e = (Unk02097ed8 *) (&data_02097fd0);
     c = &data_02097f80;
     data_02097ed8 = &data_02097fd0;
-    if (func_02076c08(&data_02097fd0.mUnk_08, 0x68) != 0) {
+    if (func_02076c08(&e->mUnk_08, 0x68) != 0) {
         return 0;
     }
     d = func_02077768(c, (void (*)(s32, void *, s32)) a);
@@ -722,33 +720,31 @@ void func_02077918(Unk02077768 *a, u32 b) {
     a->mUnk_10 = a->mUnk_48;
 }
 
-// non-matching: ldr lr, [r2], ldrh r5, [ip], mov r6, ip and ldrb r9, [lr, #4], not ldr r5, [r2], ldrh r6, [ip], mov lr, ip and ldrb r9, [r5, #4];
-// ldrb r8, [r6, #1221] and add r6, r6, #1424, not ldrb r8, [lr, #1221] and add lr, lr, #1424; 9 words differ
 s32 func_02077768(Unk02077768 *a, void (*b)(s32, void *, s32)) {
     s32 i;
     Unk02077340 *f;
     u16 e;
     Unk02097ed8 *d;
     Unk02077340G *c;
-
     c = data_02097edc;
     d = data_02097ed8;
     e = c->mUnk_00;
     f = c->mUnk_10;
-    for (i = 0; i < 16; i++, f++) {
-        if ((e & (1 << i)) && f->mUnk_4b8 == d->mUnk_00 && f->mUnk_4c0.mUnk_04[0] == a->mUnk_04[0] &&
+    for (i = 0; i < 16; f++, i++) {
+        if (e & 1 << i && f->mUnk_4b8 == data_02097ed8->mUnk_00 && f->mUnk_4c0.mUnk_04[0] == a->mUnk_04[0] &&
             f->mUnk_4c0.mUnk_04[1] == a->mUnk_04[1] && f->mUnk_4c0.mUnk_04[2] == a->mUnk_04[2] &&
             f->mUnk_4c0.mUnk_04[3] == a->mUnk_04[3] && f->mUnk_4c0.mUnk_04[4] == a->mUnk_04[4] &&
             f->mUnk_4c0.mUnk_04[5] == a->mUnk_04[5] && c->mUnk_10[i].mUnk_4b5 == d->mUnk_04b) {
-            if ((c->mUnk_04 & (1 << i)) == 0) {
+            if ((c->mUnk_04 & 1 << i) == 0) {
                 func_02076e18(i);
             }
             return i;
         }
     }
+
     e = c->mUnk_00;
     for (i = 0; i < 16; i++) {
-        if ((e & (1 << i)) == 0) {
+        if ((e & 1 << i) == 0) {
             MIi_CpuCopy16(a, &c->mUnk_10[i].mUnk_4c0, 0xc0);
             data_02097edc->mUnk_10[i].mUnk_4b3 = data_02097ed8->mUnk_05;
             data_02097edc->mUnk_00 |= (u16) (1 << i);
@@ -756,6 +752,7 @@ s32 func_02077768(Unk02077768 *a, void (*b)(s32, void *, s32)) {
             return i;
         }
     }
+
     if (b != 0) {
         b(4, 0, 0);
     }
@@ -792,14 +789,11 @@ void func_02077670(s32 a, void (*b)(s32, void *, s32)) {
     }
 }
 
-// non-matching: mov r7, r2 and lsr r8, r1, #16 with ands r1, r2, r8,
-// not mov r8, r2 and lsr r7, r1, #16 with ands r1, r2, r7; add r7, r7, #1424, not add r8, r8, #1424; 8 words differ
 void func_020774e4(void (*a)(s32, s32, s32), s32 b) {
     s32 c;
     s32 i;
     Unk02077340 *e;
     u32 d;
-
     c = 0;
     for (i = 0; i < 16; i++) {
         d = (u16) (1 << i);
@@ -807,8 +801,9 @@ void func_020774e4(void (*a)(s32, s32, s32), s32 b) {
         if (data_02097edc->mUnk_00 & d) {
             e->mUnk_58a -= data_02097edc->mUnk_0c;
             if (e->mUnk_58a < 0) {
+                d = (u16) (1 << i);
                 e->mUnk_58a = 0;
-                if ((data_02097edc->mUnk_04 & d) && a != 0) {
+                if (data_02097edc->mUnk_04 & d && a != 0) {
                     a(3, 0, i);
                 }
                 if (data_02097edc->mUnk_06 & d) {
@@ -819,6 +814,7 @@ void func_020774e4(void (*a)(s32, s32, s32), s32 b) {
             }
         }
     }
+
     if (data_02097edc->mUnk_06 != 0 && data_02097edc->mUnk_08 > 0) {
         data_02097edc->mUnk_08 -= data_02097edc->mUnk_0c;
         if (data_02097edc->mUnk_08 < 0) {

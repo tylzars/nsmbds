@@ -1,16 +1,18 @@
 #include "code_02072498.h"
 #include "code_02072fc4.h"
 
-// non-matching: mov r1, r8 before lsl r2, r7, #16 and ldrb r2, [r4, #2] after mov r0, r5, not mov r1, r8 and mov r0, r5 after ldrb r2, [r4, #2]; 5 words differ
 s32 func_0207295c(Unk02072498 *a, s32 b, u8 *c, s32 d) {
-    Unk02072498S *s;
     u16 m;
     s32 r;
-
-    s = &a->mUnk_1d4[b];
-    m = 1 << b;
+    u8 e;
+    u8 f;
     r = 0;
-    if (s->mUnk_00 == 2) {
+    f = a->mUnk_1d4[b].mUnk_00;
+    r = r;
+    m = 1 << b;
+    e = f;
+    if (e == 2) {
+        Unk02072498S *s = &a->mUnk_1d4[b];
         if (s->mUnk_01 == 2) {
             r = func_02073a54(c, m, s->mUnk_02, func_02074650(), func_020748a0(), func_020748b0());
             s->mUnk_00 = 1;
@@ -145,42 +147,47 @@ s32 func_020725fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     return r;
 }
 
-// non-matching: add r8, r5, #504 and lsl r9, r7, sl, not add r9 and lsl r8; ldr r1, [r5], cmp r1, #4 and bne before ldrh r1, [r5, #8],
-// not ldr r2, [r5] and ldrh r1, [r5, #8] before cmp r2, #4;
-// the switch cases branch to the add sp, sp, #8 and pop at +0x15c (b 0x15c), not +0x158; size 0x168 vs 0x164
 s32 func_02072498(Unk02072498 *a, u8 *b, s32 c) {
     s32 i;
     Unk02072498B *q;
-    s32 m;
     s32 t;
     s32 r;
-
+    u16 d;
     r = 0;
     switch (a->mUnk_00.mUnk_00) {
-    case 2:
-        return func_02073afc(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, func_020748a0(), func_020748b0());
-    case 4:
-    case 6:
-        for (i = r; i < 16; i++) {
-            q = &a->mUnk_1d4[i].mUnk_24;
-            m = 1 << i;
-            if (a->mUnk_00.mUnk_08 & (u16) m) {
-                t = func_0207327c(q);
-                if (t == -1) {
-                    r = func_0207371c(b, (u16) m, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14);
-                } else if (a->mUnk_00.mUnk_00 == 4) {
-                    r = func_020739c0(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
-                } else {
-                    r = func_02073864(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
-                }
-                if (r != 0) {
-                    return r;
+        case 2:
+            return func_02073afc(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, func_020748a0(), func_020748b0());
+
+        case 4:
+
+        case 6:
+            for (i = r; i < 16; i++) {
+                q = &a->mUnk_1d4[i].mUnk_24;
+                if (a->mUnk_00.mUnk_08 & (u16) (1 << i)) {
+                    t = func_0207327c(q);
+                    d = a->mUnk_00.mUnk_08;
+                    if (t == -1) {
+                        r = func_0207371c(b, (u16) (1 << i), a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14);
+                    } else {
+                        d = a->mUnk_00.mUnk_08;
+                        if (a->mUnk_00.mUnk_00 == 4) {
+                            r = func_020739c0(b, d, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
+                        } else {
+                            r = func_02073864(b, d, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.a.mUnk_14, t);
+                        }
+                    }
+                    if (r != 0) {
+                        return r;
+                    }
                 }
             }
-        }
-        break;
-    case 10:
-        return func_02073604(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.c.mUnk_14, a->mUnk_00.mUnk_14.c.mUnk_1d);
+
+            break;
+
+        case 10:
+            return func_02073604(b, a->mUnk_00.mUnk_08, a->mUnk_00.mUnk_0c, a->mUnk_00.mUnk_14.c.mUnk_14,
+                                 a->mUnk_00.mUnk_14.c.mUnk_1d);
     }
+
     return r;
 }

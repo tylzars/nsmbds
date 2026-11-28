@@ -15,7 +15,6 @@ u32 func_01fff86c(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c) {
     return d;
 }
 
-// non-matching: mov r8, #0 after ldr r4, [fp, #12], not before mov r5, r7; 4 words differ
 u32 func_01fff700(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c) {
     u32 h;
     s32 d;
@@ -23,16 +22,15 @@ u32 func_01fff700(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c) {
     s32 f;
     s32 g;
     Unk01ffeff4D i;
-
     e = b->mUnk_8;
     f = b->mUnk_4;
+    h = 0;
     if (f < e) {
         d = f;
     } else {
         d = e;
         e = f;
     }
-    h = 0;
     g = d;
     f = b->mUnk_c;
     if (d < e) {
@@ -58,7 +56,7 @@ u32 func_01fff700(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c) {
         } while (d < e);
     }
     h |= func_01ffeff4(a, e, f, c, &i);
-    if (i.mUnk_8 != 0 && (i.mUnk_8 & 0x40000)) {
+    if (i.mUnk_8 != 0 && i.mUnk_8 & 0x40000) {
         func_0209e7d0(i.mUnk_0, i.mUnk_4, i.mUnk_8 & 0xc3f, 0, 3, 0, a->mUnk_8e, func_020a6ca8(a));
     }
     return h;

@@ -13,21 +13,19 @@ void func_01ffe0a8(Unk01ffdbb8 *a, u32 b, u32 c) {
     }
 }
 
-// non-matching: ands r0, r0, #3 at both bne tests, not and r0, r0, #3 followed by ands r0, r0, #255; ldrb r5, [sl, #37], lsr r8, r0, #16 and lsr r7, r1, #16,
-// not ldrb r8, lsr r7 and lsr r5; ldrh r0, [r9, #38] after the ands r0, fp, r6 test, not ldrh r1, [r9, #38] before lsl r0, r4, r0; size 0x1cc vs 0x1d8
 void func_01ffded0(void) {
     Unk01ffdbb8 *a;
     Unk01ffdbb8 *b;
+    u8 h;
     u16 c;
     u16 d;
     u16 e;
     u16 f;
     u16 g;
-    u8 h;
     u8 i;
     u8 j;
-    u8 k;
-
+    u32 k;
+    s32 l;
     a = data_020caac8;
     if (a == 0) {
         return;
@@ -38,22 +36,23 @@ void func_01ffded0(void) {
         b = a->mUnk_c;
         c = 1 << i;
         d = 1 << h;
-        e = *(u16 *) ((u8 *) a + 0x28);
-        f = *(u16 *) ((u8 *) a + 0x26);
+        f = *((u16 *) ((u8 *) a + 0x26));
+        e = *((u16 *) ((u8 *) a + 0x28));
         if (b != 0) {
             do {
-                if ((a->mUnk_a4[2] & 3) == 0 && (b->mUnk_a4[2] & 3) == 0) {
+                if ((u8) (a->mUnk_a4[2] & 3) == 0 && (u8) (b->mUnk_a4[2] & 3) == 0) {
                     j = b->mUnk_14.mUnk_10;
                     g = 1 << j;
-                    if ((f & g) != 0 && (*(u16 *) ((u8 *) b + 0x26) & c) != 0) {
+                    l = *((u16 *) ((u8 *) b + 0x26));
+                    if ((f & g) != 0 && (l & c) != 0) {
                         k = a->mUnk_a4[0];
                         if (k == 0xff || b->mUnk_a4[0] == 0xff || k == b->mUnk_a4[0]) {
                             if (data_020caacc[(u8) (a->mUnk_a4[6] + (b->mUnk_a4[6] << 2))](a, b) != 0) {
                                 a->mUnk_a0[0] |= g;
                                 b->mUnk_a0[0] |= c;
                                 if (h != 0) {
-                                    if ((*(u16 *) ((u8 *) b + 0x28) & d) != 0) {
-                                        b->mUnk_a0[1] |= d;
+                                    if ((*((u16 *) ((u8 *) b + 0x28)) & d) != 0) {
+                                        b->mUnk_a0[1] = (u16) (b->mUnk_a0[1] | d);
                                     } else {
                                         a->mUnk_a4[1] |= 1;
                                         b->mUnk_a4[1] |= 2;
@@ -148,19 +147,19 @@ BOOL func_01ffdd88(Unk01ffdbb8 *a, Unk01ffdbb8 *b) {
     return 1;
 }
 
-// non-matching: ldr lr, [r6, #4] before ldr r3, [r7, #4], not ldr r4, [r7, #4] before ldr r3, [r6, #4];
-// and r4, lr, r2 and and r5, lr, r5, not and r4, r2, lr and and r5, r5, lr; 8 words differ
 BOOL func_01ffdcd8(Unk01ffdbb8 *a, Unk01ffdbb8 *b) {
     s32 c;
     s32 d;
     u32 e;
-
-    if (a->mUnk_4 == b->mUnk_4) {
+    u32 f;
+    Unk01ffdbb8P *g;
+    g = a->mUnk_4;
+    if (g == b->mUnk_4) {
         return 0;
     }
-    e = data_02085aa4;
-    c = (a->mUnk_14.mUnk_0 + a->mUnk_4->mUnk_60) & e;
-    d = (b->mUnk_14.mUnk_0 + b->mUnk_4->mUnk_60) & e;
+    c = a->mUnk_14.mUnk_0 + g->mUnk_60 & (e = data_02085aa4);
+    f = b->mUnk_14.mUnk_0 + b->mUnk_4->mUnk_60;
+    d = f & e;
     if (func_01ffdbb8(a, b, c, d) != 0) {
         return 1;
     }

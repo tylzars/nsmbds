@@ -27,15 +27,17 @@ extern void func_02061588(u32 a);
 extern s32 func_020611f0(void);
 extern s32 func_02061204(void);
 
-// non-matching: ldr lr, [pc, #44] and ldr ip, [pc, #44] both before add r0, r0, #3, not ldr ip, [pc, #44] there and ldr r3, [pc, #32] after lsl r0, r3, r0 with str r2, [r3, r4]; 7 words differ
 void func_02063f88(u32 a, u32 b, u32 c) {
     u32 m;
-
-    data_027e0088[a].mUnk_00 = b;
-    m = 1 << (a + 3);
-    data_027e0090[a].mUnk_00 = c;
+    Unk02063b4c *d;
+    d = (Unk02063b4c *) (&data_027e0088[a]);
+    d->mUnk_00 = b;
+    m = 1 << a + 3;
+    d = (Unk02063b4c *) (&data_027e0090[a]);
+    d->mUnk_00 = c;
     OS_EnableIrqMask(m);
-    data_027e008c[a].mUnk_00 = 1;
+    d = &data_027e008c[a];
+    d->mUnk_00 = 1;
 }
 
 // non-matching: str r2, [r0, #3964] and str r1, [r0, #2432] from one base in r0, not add r0, ip, #12288 and add r0, ip, #16256 with str r2, [r0, -r1]; size 0x24 vs 0x34

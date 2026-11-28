@@ -42,16 +42,13 @@ extern s32 func_0206f0a8(Unk0206dfdc *a, u32 b, u32 c);
 extern void func_0206f30c(u32 a);
 extern void func_0206f448(void);
 
-// non-matching: stmfd sp!, {lr} and sub sp, sp, #4 with ldr r2, [pc, #68] and ldr r0, [pc, #44] reloaded after the call,
-// not push {r4, lr} with ldr r4, [pc, #60] kept for ldr r0, [r4, #40] and ldr r2, [r4, #32]; ldmfd sp!, {lr}, not pop {r4, lr}; size 0x64 vs 0x58
 void func_0206ef18(void) {
-    Unk0206dfdc *d = &data_020962e0;
+    Unk0206dfdc *const d = &data_020962e0;
     u32 a;
-
-    func_02067330(d->mUnk_28, &reg_MI_MCD1, d->mUnk_20, 0x200);
+    func_02067330(d->mUnk_28, &(*((vu32 *) 0x04100010)), d->mUnk_20, 0x200);
     a = (u32) d->mUnk_1c;
-    CARDi_SetRomOp((a >> 8) | 0xb7000000, a << 24);
-    reg_MI_MCCNT1 = data_02096920.mUnk_04;
+    CARDi_SetRomOp(a >> 8 | 0xb7000000, a << 24);
+    *((vu32 *) 0x040001a4) = data_02096920.mUnk_04;
 }
 
 // non-matching: ldr r7, [pc, #200] at entry with mov r0, r7 and beq 0x50, not ldr r0, [pc, #204], bne 0xcc and ldr r7, [pc, #132] after the first bl;
@@ -88,8 +85,6 @@ void func_0206ee38(void) {
     }
 }
 
-// non-matching: mov r1, #1 before bls with movcc r3, r1, then mov r3, #0 and cmp r3, #0,
-// not mov r3, #1 and mov r1, r6 before bls with movcc r1, r3 and cmp r1, #0; size 0x160 vs 0x15c
 u32 func_0206ecdc(Unk0206ebdc *a) {
     Unk0206dfdc *d = &data_020962e0;
     u32 f = (u32) d->mUnk_20;
@@ -98,22 +93,19 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
     u32 c = 0;
     u32 e = 0;
     u32 h;
-    u32 i;
     u32 j;
     u32 k;
-
     if ((f & 3) == 0 && d->mUnk_28 <= 3) {
         h = func_0206621c();
-        i = f + g;
         j = 1;
         k = 0;
-        if (i > 0x01ff8000) {
+        if (f + g > 0x01ff8000) {
             if (f < 0x02000000) {
                 k = 1;
             }
         }
         if (k == 0) {
-            if (h >= i || h + 0x4000 <= f) {
+            if (h >= f + g || h + 0x4000 <= f) {
                 j = 0;
             }
         }
@@ -131,10 +123,9 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
             b = 1;
         }
     }
-    a->mUnk_04 = (SYSTEM_WORK->mRomHeader.mRomCtrl & ~0x7000000) | 0xa1000000;
+    a->mUnk_04 = ((OSSystemWork *) 0x027ffc00)->mRomHeader.mRomCtrl & ~0x7000000 | 0xa1000000;
     if (b != 0) {
         u32 l = OS_DisableInterrupts();
-
         IC_InvalidateRange((void *) f, g);
         if (f & 0x1f) {
             f -= f & 0x1f;
@@ -243,17 +234,16 @@ void func_0206eacc(void *a) {
     }
 }
 
-// non-matching: mov r1, r6 then ldr r0, [r1, #276] and ands r0, r0, #4, not ldr r1, [r6, #276] and ands r0, r1, #4; size 0x12c vs 0x128
 void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g) {
     Unk0206ebdc *q = &data_02096920;
-    Unk0206dfdc *p = &data_020962e0;
+    Unk0206dfdc *const p = &data_020962e0;
     u32 h;
-
     CARD_CheckEnabled();
     h = OS_DisableInterrupts();
     while (p->mUnk_114 & 4) {
         OS_SleepThread(&p->mUnk_10c);
     }
+
     p->mUnk_114 |= 4;
     p->mUnk_38 = e;
     p->mUnk_3c = f;
@@ -305,7 +295,6 @@ void (*func_0206e908(void))(Unk0206ebdc *a) {
     return func_0206ebdc;
 }
 
-// non-matching: mov r0, r5 and mov r1, r6, not mov r1, r6 and add r0, sl, #288, at +0x78 and at +0xac; 4 words differ
 void func_0206e74c(Unk0206dfdc *a) {
     u32 b = a->mUnk_2c;
     u32 c = a->mUnk_34;
@@ -318,7 +307,6 @@ void func_0206e74c(Unk0206dfdc *a) {
     void (*j)(void *a);
     void *k;
     u32 l;
-
     func_02000b44(0x02000b6c);
     e = a->mUnk_120;
     f = 0x100;
@@ -340,6 +328,7 @@ void func_0206e74c(Unk0206dfdc *a) {
             a->mUnk_00->mUnk_0c = a->mUnk_1c;
             a->mUnk_00->mUnk_10 = e;
         } else {
+            e = a->mUnk_120;
             MI_CpuCopy8(a->mUnk_1c, e, i);
             DC_FlushRange(a->mUnk_120, i);
             func_02065d0c();
@@ -353,7 +342,7 @@ void func_0206e74c(Unk0206dfdc *a) {
             if (func_0206f0a8(a, g, h) == 0) {
                 break;
             }
-        } else if (c == 0) {
+        } else if ((s32) c == 0) {
             MI_CpuCopy8(a->mUnk_120, a->mUnk_20, i);
         }
         a->mUnk_1c += i;
@@ -374,19 +363,16 @@ void func_0206e74c(Unk0206dfdc *a) {
     }
 }
 
-// non-matching: ldr r0, [pc, #212] before ldr r6, [pc, #212], mov r1, r6 with ldr r0, [r1, #276] and ands r0, r0, #4,
-// not ldr r6 first and ldr r1, [r6, #276] with ands r0, r1, #4; ldr r1, [pc, #52] and ldr r1, [r1, #4] with str r1, [r6, #260],
-// not ldr r0, [pc, #56], ldr r2, [r0, #4] and str r2, [r1, #260]; 39 words differ
 s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i) {
-    Unk0206dfdc *p = &data_020962e0;
+    Unk0206dfdc *const p = &data_020962e0;
     u32 j;
     u32 k = 0x02000b6c;
-
     func_02000b44(k);
     j = OS_DisableInterrupts();
     while (p->mUnk_114 & 4) {
         OS_SleepThread(&p->mUnk_10c);
     }
+
     p->mUnk_114 |= 4;
     p->mUnk_38 = (void (*)(void *a)) d;
     p->mUnk_3c = e;
@@ -401,7 +387,7 @@ s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 
         func_0206e2c4((void (*)(void *a)) func_0206e74c);
         return 1;
     }
-    p->mUnk_104 = data_020942b4[1];
+    data_020962e0.mUnk_104 = data_020942b4[1];
     func_0206e74c(p);
     return p->mUnk_00->mUnk_00 == 0;
 }
@@ -532,12 +518,9 @@ fail:
     data_020962e0.mUnk_00->mUnk_00 = 3;
 }
 
-// non-matching: push {r4, lr} with no sub sp, sp, #4, ldr r1, [pc, #52] reloaded by ldr r1, [pc, #32] before the stores,
-// not push {r4, r5, lr} with sub sp, sp, #4 and ldr r4, [pc, #52] kept for str r0, [r4, #260]; 14 words differ
 void func_0206e2c4(void (*a)(void *a)) {
-    Unk0206dfdc *p = &data_020962e0;
+    Unk0206dfdc *const p = &data_020962e0;
     void (*b)(void *a) = a;
-
     func_02064e9c(p->mUnk_44, p->mUnk_108);
     p->mUnk_104 = p->mUnk_44;
     p->mUnk_40 = b;
@@ -545,12 +528,16 @@ void func_0206e2c4(void (*a)(void *a)) {
     func_02064fcc(p->mUnk_44);
 }
 
-// non-matching: on 1.2/base the lock owner is read straight from r5 (ldr r1,[r5,#8]) with no extra copy of the data base register (size 0xa0 vs 0x9c)
-void CARDi_LockResource(u32 a, u32 b) {
-    Unk0206dfdc *p = &data_020962e0;
-    u32 c = OS_DisableInterrupts();
+static inline s32 CARDi_LockResource_inline(Unk0206dfdc *p) {
+    return *((volatile s32 *) (&p->mUnk_08));
+}
 
-    if (a == p->mUnk_08) {
+void CARDi_LockResource(u32 a, u32 b) {
+    Unk0206dfdc *const p = &data_020962e0;
+    u32 c = OS_DisableInterrupts();
+    s32 d;
+    d = CARDi_LockResource_inline(p);
+    if (d == a) {
         if (p->mUnk_18 != b) {
             func_020045ec();
         }
@@ -558,6 +545,7 @@ void CARDi_LockResource(u32 a, u32 b) {
         while (p->mUnk_08 != -3) {
             OS_SleepThread(&p->mUnk_10);
         }
+
         p->mUnk_08 = a;
         p->mUnk_18 = b;
     }

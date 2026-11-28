@@ -322,14 +322,12 @@ static inline BOOL func_0209e13c_inline(void) {
     return data_02085a84 != 0;
 }
 
-// non-matching: str r3, [sp] and str r3, [sp, #4] come before ldrb r1, [r7, #701], and the 16 bit is movne r6, #16 and moveq r6, #0,
-// not ldrb r0, [r7, #701] first, mov r1, #0 then movne r1, #16, and the two stores after the orr chain; 11 words differ
 void UnkStruct_020986e0::func_ov000_0209e13c(BOOL a, BOOL b) {
     u32 k;
     u8 c;
     s32 n;
     s32 m;
-
+    s32 d;
     if (!func_0209e13c_inline()) {
         return;
     }
@@ -359,7 +357,8 @@ void UnkStruct_020986e0::func_ov000_0209e13c(BOOL a, BOOL b) {
     if (((Unk02020608 *) this)->mUnk_7ac == 4 || ((Unk02020608 *) this)->mUnk_7ac == 0) {
         v.mUnk_08 -= 0x10000;
     }
-    func_ov000_020a0b64(0x22, (mUnk_2bd << 31) | 2 | (a != 0 ? 16 : 0) | (c << 8) | (k << 12), &v, 0, 0, 0);
+    d = (s64) mUnk_2bd << 31;
+    func_ov000_020a0b64(0x22, d | 2 | ((a != 0) ? (16) : (0)) | c << 8 | k << 12, &v, 0, 0, 0);
 }
 
 void func_ov000_0209e038(void) {

@@ -78,7 +78,6 @@ u32 func_01ffe730(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
     return e;
 }
 
-// non-matching: mov r6, #0 after movge r7, r4, then mov r9, #0 and mov r5, r6, not mov r9, #0 before movlt r8, r4 with mov r6, r9 and mov r5, r9; 6 words differ
 u32 func_01ffe660(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
     s32 e;
     u32 h;
@@ -87,21 +86,20 @@ u32 func_01ffe660(Unk01ffe778 *a, Unk01ffe660B *b, u32 c, u32 d) {
     s32 j;
     u32 i;
     u32 k;
-
     f = b->mUnk_8;
     e = b->mUnk_4;
-    h = 0;
     if (e < f) {
         g = e;
     } else {
         g = f;
         f = e;
     }
+    h = 0;
     e = b->mUnk_c;
+    i = (j = h);
     if (c == 1) {
         e = -0x1000 - e;
     }
-    i = j = h;
     if (g < f) {
         do {
             k = func_01ffe0e4((Unk01ffe0e4 *) a, e, g, d, c, c);

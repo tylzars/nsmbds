@@ -1,11 +1,13 @@
 #include "ov000/code_020986e0.h"
 
-// non-matching: q in r5 and r in r4, not r4 and r5; 13 words differ
 void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
     UnkStruct_020986e0 *p = mUnk_04;
+    u8 r;
     UnkStruct_020986e0 *q = a->mUnk_04;
-    u8 r = p->func_ov000_020a047c(q);
-
+    u32 c;
+    r = p->func_ov000_020a047c(q);
+    r = r;
+    r = r;
     if (!(a->mUnk_28 & 0x400)) {
         return;
     }
@@ -16,10 +18,14 @@ void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
     p->mUnk_39c.mUnk_04 = w->mUnk_04.x;
     p->mUnk_39c.mUnk_08 = w->mUnk_04.y;
     if (q->mUnk_11c == 2) {
+        r = r;
+        r = r;
+        r = r;
         if (q->mUnk_0c == 0xf1) {
             return;
         }
-        if (p->mUnk_11e != -1) {
+        c = -1;
+        if (p->mUnk_11e != c) {
             func_ov011_0212bde0(func_02020608(p->mUnk_11e), p);
         }
         if (p->mUnk_3de == 0) {
@@ -27,7 +33,7 @@ void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
         } else if (p->mUnk_3de == 1) {
             p->func_ov000_0209ab90(4, 0, 0x18000, p->mUnk_11e);
         }
-        func_02012398(0x70, (Unk02012038 *) &p->mUnk_5c);
+        func_02012398(0x70, (Unk02012038 *) (&p->mUnk_5c));
         p->mUnk_3ee = r;
         p->mUnk_3b4 |= 0x40;
         q->mUnk_3ee = r ^ 1;
@@ -39,7 +45,8 @@ void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
     if (q->mUnk_11c != 1) {
         return;
     }
-    if (func_ov000_02098dd8(p->mUnk_5c.mUnk_08, this, q->mUnk_11e)) {
+    c = q->mUnk_11e;
+    if (func_ov000_02098dd8(p->mUnk_5c.mUnk_08, this, c)) {
         return;
     }
     if (p->mUnk_3c6[q->mUnk_11e] != 0) {

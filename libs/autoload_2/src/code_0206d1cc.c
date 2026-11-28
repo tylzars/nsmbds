@@ -18,24 +18,20 @@ extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b, s32 c));
 extern void OS_InitMutex(void *a);
 
-// non-matching: ldr ip, [pc, #60] with ldr r3, [ip, #4], movne r1, #0 and blx r3, and no second ldr r2, [pc, #20] after the ldmfdeq, not ldr r2, [pc, #64] with
-// ldr ip, [r2, #4], movne r3, #0, blx ip and the second ldr r2, [pc, #20]; size 0x50 vs 0x54
 void func_0206d618(u32 a) {
-    Unk0206d1cc *p = &data_020961e8;
     PMCallback cb;
     void *arg;
     s32 f;
-
-    f = p->mUnk_00;
-    cb = p->mUnk_04;
+    f = (&data_020961e8)->mUnk_00;
+    cb = (&data_020961e8)->mUnk_04;
+    arg = (&data_020961e8)->mUnk_08;
     if (f != 0) {
-        p->mUnk_00 = 0;
+        (&data_020961e8)->mUnk_00 = 0;
     }
     if (cb == 0) {
         return;
     }
-    arg = p->mUnk_08;
-    p->mUnk_04 = 0;
+    (&data_020961e8)->mUnk_04 = 0;
     cb(a, arg);
 }
 
@@ -63,14 +59,12 @@ void func_0206d554(void) {
     data_020961e0 = SYSTEM_WORK->mVblankCount;
 }
 
-// non-matching: ldr r1, [r1, r2, lsl #3] before and r0, r0, #255 with no lsl r0, r0, #16 and lsr r0, r0, #16 after it,
-// not and r0, r0, #255 first and the lsl/lsr pair before cmp r1, #0; size 0xe4 vs 0xec
 void func_0206d468(u32 a, u32 b, s32 c) {
     u16 d;
     u16 e;
     u32 f;
     u16 *g;
-
+    s32 h;
     if (c != 0) {
         func_0206d618(2);
         return;
@@ -79,7 +73,8 @@ void func_0206d468(u32 a, u32 b, s32 c) {
     e = b & 0xff;
     if (d >= 0x70 && d <= 0x74) {
         f = d - 0x70;
-        e = (u8) e;
+        h = (u8) e;
+        e = h;
         g = data_02096210[f].mUnk_04;
         if (g != 0) {
             *g = e;

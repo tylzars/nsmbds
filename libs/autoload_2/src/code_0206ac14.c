@@ -18,23 +18,21 @@ extern Unk0206ae18 data_02043378;
 extern u8 *data_02085724;
 extern u32 data_02085728;
 
-// non-matching: ldr r0, [r4] with add r4, r4, #4 each round, not ldr r0, [r4, r3]; size 0xa8 vs 0xa4
 u32 func_0206ae18(const Unk0206ae18 *a, const u8 *b, u32 c) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
     u32 *g;
-
     MI_CpuFill8(d, 0, 0x14);
     MI_CpuCopy8(data_02085724, e, data_02085728);
     DGT_Hash2CalcHmac(d, b, c, e, data_02085728);
     f = 0;
     g = (u32 *) d;
     do {
-        if (*g != *(u32 *) ((u8 *) a + f)) {
+        if (*g != *((u32 *) ((u8 *) a + f))) {
             break;
         }
-        f += 4;
+        f = (u32) (f + 4);
         g++;
     } while (f < 0x14);
     return f == 0x14;
@@ -73,19 +71,17 @@ void FS_StartOverlay(FSOverlayInfo *a) {
     }
 }
 
-// non-matching: the list head copy and the previous-node pointer are in swapped registers (sl and lr), and the ldr/bne of the in-range test is ordered the other way, 12 words differ
 void FS_EndOverlay(FSOverlayInfo *a) {
+    Unk0206ac14 *d;
     Unk0206ac14 *g;
     Unk0206ac14 *h;
     Unk0206ac14 *e;
-    Unk0206ac14 *d;
     Unk0206ac14 *f;
     Unk0206ac14 *c;
-    Unk0206ac14 *b;
     u32 i;
     u32 j;
     OSIntrMode k;
-
+    u32 b;
     while (1) {
         i = (u32) a->mRamAddress;
         j = i + (a->mRamSize + a->mBssSize);
@@ -96,7 +92,8 @@ void FS_EndOverlay(FSOverlayInfo *a) {
         d = 0;
         for (f = e; f != 0; f = c) {
             c = f->mUnk_00;
-            if ((f->mUnk_08 == 0 && (u32) f->mUnk_04 >= i && (u32) f->mUnk_04 < j) || (f->mUnk_08 >= i && f->mUnk_08 < j)) {
+            b = (u32) f->mUnk_04;
+            if (f->mUnk_08 == 0 && b >= i && (u32) f->mUnk_04 < j || f->mUnk_08 >= i && f->mUnk_08 < j) {
                 if (h != 0) {
                     h->mUnk_00 = f;
                 } else {
@@ -107,24 +104,25 @@ void FS_EndOverlay(FSOverlayInfo *a) {
                     e = c;
                 }
                 f->mUnk_00 = 0;
+                h = f;
                 if (d != 0) {
                     d->mUnk_00 = c;
                 }
-                h = f;
             } else {
                 d = f;
             }
         }
+
         OS_RestoreInterrupts(k);
         if (g == 0) {
             return;
         }
         do {
-            b = g->mUnk_00;
+            f = g->mUnk_00;
             if (g->mUnk_04 != 0) {
                 g->mUnk_04(g->mUnk_08);
             }
-            g = b;
-        } while (b != 0);
+            g = f;
+        } while (f != 0);
     }
 }

@@ -18,20 +18,18 @@ void UnkStruct_0209a0f4::func_ov000_0209aff8(BOOL a) {
     func_ov000_0209b040();
 }
 
-// non-matching: `add r5, r1, r5`, not `add r5, r5, r1`; 1 word differs
 BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, Unk0200ace4 *b, u32 c) {
     s32 m[4];
     UnkStruct_0209ae88 l0;
     UnkStruct_0209ae88 l1;
     UnkStruct_0209ae88 l2;
-
     if (func_0201f184(c, m) == 0) {
         return 1;
     }
     l2.mUnk_04 = b->mUnk_08 + 0x80000;
     l2.mUnk_08 = b->mUnk_0c + 0x80000;
     l1.mUnk_04 = a->mUnk_04 + b->mUnk_00 - l2.mUnk_04;
-    l1.mUnk_08 = -(a->mUnk_08 + b->mUnk_04 + l2.mUnk_08);
+    l1.mUnk_08 = -(a->mUnk_08 + b->mUnk_04) - l2.mUnk_08;
     l0.mUnk_04 = l1.mUnk_04 - m[0];
     l0.mUnk_08 = l1.mUnk_08 + m[1];
     l2.mUnk_04 = l2.mUnk_04 * 2;

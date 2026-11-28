@@ -253,15 +253,11 @@ UnkStruct_0201ff20::UnkStruct_0201ff20() {
     mUnk_11f |= 0x40;
 }
 
-// non-matching: `mov r0, #1` at +0x30 and `mov r0, #0` at +0x38 with `beq 0x38` at +0x2c,
-// not `mov r0, #0` at +0x30 and `mov r0, #1` at +0x38 with `bne 0x38`; 5 words differ
 BOOL UnkStruct_0201ff20::func_0201ff80() {
-    if (func_020a0cac()) {
-        if (data_0208b320 == 0 || mUnk_120 != 0) {
-            return 1;
-        }
+    if (!func_020a0cac() || data_0208b320 != 0 && mUnk_120 == 0) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 void UnkStruct_0201ff20::func_0201ff70(s32 a) {

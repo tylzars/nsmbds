@@ -260,20 +260,20 @@ void UnkStruct_020986e0::func_ov000_0209cfc4(UnkStruct_020986e0 *a) {
 void UnkStruct_020986e0::func_ov000_0209cfc0() {
 }
 
-// non-matching: the loads are `ldr r0, [r5, #932]`, `ldr r3, [r5, #916]`, `ldr r2, [r5, #928]` with `add r0, r4, r0` and `add r2, r3, r2`,
-// not `ldr r3, [r5, #932]`, `ldr r2, [r5, #916]`, `ldr r0, [r5, #928]` with `add r3, r4, r3` and `add r0, r2, r0`;
-// `str r4, [sp, #24]` and `str r3, [sp, #28]`, not `str r3, [sp, #24]` and `str r4, [sp, #28]`; 8 words differ
 void UnkStruct_020986e0::func_ov000_0209ce08() {
     Unk02020608 *p = func_02020608(mUnk_11e);
-    UnkStruct_02039208 w = ((UnkStruct_02039208 (*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c.mUnk_04);
+    UnkStruct_02039208 w =
+        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c.mUnk_04);
+    u32 a;
     mUnk_3e4 = 1;
     func_ov000_020a4658(&mUnk_120);
     for (s32 i = 0; i < func_020202a0(); i++) {
         Unk02020608 *q = func_02020608(i);
-        if (q != NULL && q->mUnk_688 == this) {
+        if (q != 0 && q->mUnk_688 == this) {
             func_ov011_0212bde0(q, this);
         }
     }
+
     if (p->mUnk_7b7 < 10) {
         p->mUnk_7b7++;
     }
@@ -288,19 +288,20 @@ void UnkStruct_020986e0::func_ov000_0209ce08() {
         func_ov000_0209aa04(p->mUnk_7b7, 0, 0x18000, mUnk_11e);
     }
     {
-    UnkStruct_02039208 v;
-    s32 g = mUnk_390.mUnk_08;
-    s32 h = mUnk_39c.mUnk_08;
-    s32 i = mUnk_390.mUnk_04;
-    s32 j = mUnk_39c.mUnk_04;
-    v.mUnk_04 = (i + j) >> 1;
-    v.mUnk_08 = (g + h) >> 1;
-    v.mUnk_0c = 0x200000;
-    func_02022b64(0xba, &v);
-    func_02022b64(0xbb, &v);
-    func_02022b64(0xbc, &v);
+        UnkStruct_02039208 v;
+        s32 g = mUnk_390.mUnk_08;
+        s32 h = mUnk_39c.mUnk_08;
+        s32 i = mUnk_390.mUnk_04;
+        s32 j = mUnk_39c.mUnk_04;
+        a = g + h >> 1;
+        v.mUnk_04 = i + j >> 1;
+        v.mUnk_08 = a;
+        v.mUnk_0c = 0x200000;
+        func_02022b64(0xba, &v);
+        func_02022b64(0xbb, &v);
+        func_02022b64(0xbc, &v);
     }
-    func_02012398(0x70, (Unk02012038 *) &w);
+    func_02012398(0x70, (Unk02012038 *) (&w));
     func_ov000_02099884(1);
 }
 

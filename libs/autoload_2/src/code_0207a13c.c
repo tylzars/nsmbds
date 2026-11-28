@@ -49,14 +49,13 @@ u32 func_0207a5a4(Unk0207a414 *a) {
     return a->mUnk_04a != 0;
 }
 
-// non-matching: ldr r2, [r5, #192] tested once and reused, with strhi r9, [r5, #192], strhi r2, [r9] and bhi 0x178, not ldr r0, [r5, #192] tested then ldr r2, [r5, #192] reloaded after the cmp r9, r0 test, with bls 0x154 over plain stores; 24 words differ
 void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     Unk02098080 *e;
-    Unk0207a414 *f;
     Unk0207a414 *g;
     u32 h;
     u32 i;
-
+    Unk0207a414 *j;
+    Unk0207a414 *k;
     e = data_02098080;
     if (func_0207a5d0() == 0) {
         func_020045ec();
@@ -96,28 +95,31 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
         e->mUnk_c0 = a;
         func_02064fcc(e);
     } else {
+        k = *((Unk0207a414 *volatile *) (&e->mUnk_c0));
+        j = k;
         if (a == &e->mUnk_c4) {
-            f = e->mUnk_c0;
-            g = f->mUnk_00;
+            j = j;
+            g = j->mUnk_00;
             while (g != 0) {
-                f = g;
+                j = g;
                 g = g->mUnk_00;
             }
-            f->mUnk_00 = a;
+
+            j->mUnk_00 = a;
             data_02098080 = 0;
-        } else if (e->mUnk_c0->mUnk_04b > d) {
-            f = e->mUnk_c0;
+        } else if (j->mUnk_04b > d) {
+            j = j;
             e->mUnk_c0 = a;
-            a->mUnk_00 = f;
+            a->mUnk_00 = j;
         } else {
-            f = e->mUnk_c0;
-            g = f->mUnk_00;
-            while (g != 0 && g->mUnk_04b <= d) {
-                f = g;
+            j = j;
+            while ((g = j->mUnk_00) != 0 && g->mUnk_04b <= d) {
+                j = g;
                 g = g->mUnk_00;
             }
+
             a->mUnk_00 = g;
-            f->mUnk_00 = a;
+            j->mUnk_00 = a;
         }
     }
     OS_RestoreInterrupts(h);

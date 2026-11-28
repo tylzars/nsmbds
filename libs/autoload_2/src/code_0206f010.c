@@ -45,35 +45,35 @@ void func_0206f2a8(u32 a, u32 b) {
     } while (PXI_SendWordByFifo(14, a, 0) != 0);
 }
 
-// non-matching: ldr r2, [r1, #276] then ldr r0, [r1, #260] before bic r2, r2, #32 and str r2, [r1, #276],
-// not ldr r0, [r1, #276], bic r0, r0, #32 and the str before ldr r0, [r1, #260]; 4 words differ
 void func_0206f258(u32 a, u32 b, s32 c) {
     Unk0206dfdc *d;
-
+    void *e;
+    Unk0206dfdc *f;
     if (a != 11) {
         return;
     }
     if (c == 0) {
         return;
     }
+    f = (Unk0206dfdc *) (&data_020962e0);
     d = &data_020962e0;
-    d->mUnk_114 &= ~0x20;
-    func_02064fcc(d->mUnk_104);
+    f->mUnk_114 &= ~0x20;
+    e = *((void *volatile *) (&f->mUnk_104));
+    func_02064fcc(e);
 }
 
-// non-matching: ldr r6, [pc, #72] and ldr r5, [pc, #72] (a second literal) with mov r7, #0 and str r5, [r6, #260],
-// not ldr r5, [pc, #72], mov r6, #0, add r7, r5, #68 and str r7, [r5, #260]; size 0x60 vs 0x5c
 void func_0206f1fc(void *a) {
     u32 f = 0;
     Unk0206dfdc *d = &data_020962e0;
-    u8 *e = d->mUnk_44;
     u32 g;
-
     while (1) {
         g = OS_DisableInterrupts();
-        while ((d->mUnk_114 & 8) == 0) {
-            d->mUnk_104 = e;
-            OS_SleepThread((void *) f);
+        if ((d->mUnk_114 & 8) == 0) {
+            do {
+                u8 *e = d->mUnk_44;
+                d->mUnk_104 = e;
+                OS_SleepThread((void *) f);
+            } while ((d->mUnk_114 & 8) == 0);
         }
         OS_RestoreInterrupts(g);
         d->mUnk_40(d);

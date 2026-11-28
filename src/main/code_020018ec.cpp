@@ -340,13 +340,12 @@ void UnkStruct_02003878::func_020039ec() {
     }
 }
 
-// non-matching: ldr r1, [pc, #80] comes before str r0, [sp] and mov r2, #0 after the cmp r0, #0 branch, not after them; 3 words differ
 void UnkStruct_02003878::func_02003a80() {
     mUnk_58 = 1;
-    if (func_020434d8(&mUnk_6c, 0, 1) == 0) {
-        mUnk_68 = 0x1000;
-    } else {
+    if (func_020434d8(&mUnk_6c, 0, 1) != 0) {
         mUnk_10.func_0200b510(data_0203974c, 0, 4, 0x1000, 0);
+    } else {
+        mUnk_68 = 0x1000;
     }
     mUnk_00 = &UnkStruct_02003878::func_020039ec;
     mUnk_74 = 0x28;

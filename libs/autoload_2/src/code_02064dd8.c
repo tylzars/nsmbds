@@ -23,17 +23,18 @@ extern void func_020045ec(void);
 extern void func_02065ae4(Unk02064dd8 *a);
 extern void func_02066e98(u32 a, void *b, u32 c);
 
-// non-matching: ldr lr, [r1, #8], mov r3, lr, ldr r3, [r3, #104] and streq lr, [r0, #104],
-// not ldr r3, [r1, #8], mov lr, r3, ldr lr, [lr, #104] and streq r3, [r0, #104]; 7 words differ
 void func_02065490(Unk02064dd8 *a) {
-    Unk02064dd8 *d = data_020942b4.mUnk_08;
+    Unk02064dd8 *b;
     Unk02064dd8 *c = 0;
-    Unk02064dd8 *b = d;
-
+    Unk02064dd8 *d = data_020942b4.mUnk_08;
+    Unk02064dd8 *e;
+    b = d;
     while (b != 0 && b->mUnk_70 < a->mUnk_70) {
+        e = b->mUnk_68;
         c = b;
-        b = b->mUnk_68;
+        b = e;
     }
+
     if (c == 0) {
         a->mUnk_68 = d;
         data_020942b4.mUnk_08 = a;

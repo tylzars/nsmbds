@@ -982,25 +982,25 @@ s32 func_0207327c(Unk02072498B *a) {
     return -1;
 }
 
-// non-matching: ldr r5, [r8, #24] before mov r4, r0, movge r0, #0 with popge {r4, r5, r6, r7, r8, lr} and bxge lr, and the first two mla r1, r7, r4, r5 paths ending b 0x84, not mov r4, r0 before ldr r5, [r8, #24], bge 0x80 to a mov r0, #0 block and the paths ending b 0x8c; size 0x90 vs 0x98
 s32 func_020731e4(Unk02072498B *a, s32 b, void *c) {
     s32 s;
     u8 *d;
     s32 r;
-
     s = func_020748b0();
     d = a->mUnk_18;
-    if (b >= a->mUnk_04) {
-        return 0;
-    } else if (b == a->mUnk_04 - 1) {
-        r = a->mUnk_00 % s;
-        if (r != 0) {
-            MI_CpuCopy8(c, d + b * s, r);
+    if (b < a->mUnk_04) {
+        if (b == a->mUnk_04 - 1) {
+            r = a->mUnk_00 % s;
+            if (r != 0) {
+                MI_CpuCopy8(c, d + b * s, r);
+            } else {
+                MI_CpuCopy8(c, d + b * s, s);
+            }
         } else {
             MI_CpuCopy8(c, d + b * s, s);
         }
     } else {
-        MI_CpuCopy8(c, d + b * s, s);
+        return 0;
     }
     return 1;
 }

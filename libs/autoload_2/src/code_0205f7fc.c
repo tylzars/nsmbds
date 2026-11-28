@@ -115,12 +115,10 @@ void func_02060330(void *a) {
     OS_RestoreInterrupts(s);
 }
 
-// non-matching: i in r4 (mov r4, #0; cmp r4, #32) and p in r5 (movs r5, r0), not i in r5 and p in r4; 15 words differ
 s32 func_02060290(void *a) {
-    Unk0205f7fcQ *p;
     s32 i;
+    Unk0205f7fcQ *p;
     s32 j;
-
     func_0205ed58();
     for (i = 0; i < 32; i++) {
         p = func_0205eb64(i);
@@ -138,6 +136,7 @@ s32 func_02060290(void *a) {
             }
         }
     }
+
     return 1;
 }
 
@@ -474,13 +473,15 @@ void *func_0205f91c(u32 a, void *b, s32 c) {
     return r;
 }
 
-// non-matching: cmp r1, r0 after the second func_0205ea60 call, not cmp r0, r1; 1 word differs
+static inline s32 func_0205f7fc_inline(s32 n) {
+    return n + 60;
+}
+
 void *func_0205f7fc(u32 a, void *b, s32 c) {
     void *r;
     void *d;
     s32 q;
     s32 n;
-
     r = func_0205ea38(a);
     if (r == 0) {
         if (func_0205ea60(a, &data_02093748, 60, 0) != 60) {
@@ -491,12 +492,12 @@ void *func_0205f7fc(u32 a, void *b, s32 c) {
         if (b == 0) {
             return 0;
         }
-        d = c ? func_0205ed58() : 0;
+        d = (c) ? (func_0205ed58()) : (0);
         r = func_0205f320(b, q + 32, func_0205f6d8, d, (void *) a);
         if (r == 0) {
             return 0;
         }
-        if (func_0205ea60(a, r, n + 60, 0) != n + 60) {
+        if (func_0205ea60(a, r, n + 60, 0) != func_0205f7fc_inline(n)) {
             return 0;
         }
         MI_CpuCopy8((u8 *) r + 60, (u8 *) r + 60 + ((s32 *) r)[14] * 4, n);

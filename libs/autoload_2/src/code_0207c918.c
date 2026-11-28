@@ -43,7 +43,6 @@ void func_0207ccfc(void) {
     data_020980b0 = 0;
 }
 
-// non-matching: ldrb r1, [r2, #181] with add r2, r2, #1 in the loop and ldr r2, [pc, #152] after it, not add r0, r2, r3 before ldrb r1, [r0, #181] and no ldr r2 after the loop; size 0x1d0 vs 0x1cc
 void func_0207cb30(void) {
     Unk0207c918 a;
     Unk0207c918 b;
@@ -52,41 +51,44 @@ void func_0207cb30(void) {
     s32 x;
     u16 e;
     CTRDGModuleInfo *c;
-
+    Unk020980c0 *d;
     if (data_020980a8 != 0) {
         return;
     }
     data_020980a8 = 1;
-    if ((reg_OS_PAUSE & 1) == 0) {
+    if ((*((vu16 *) 0x04000300) & 1) == 0) {
         return;
     }
     q = OS_SetIrqMask(0x40000);
-    e = reg_OS_IME;
-    reg_OS_IME = 1;
+    e = *((vu16 *) 0x04000208);
+    *((vu16 *) 0x04000208) = 1;
     func_0207c81c(data_020980a4[1], &a);
-    x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
+    x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
     func_0207c8d0(&b);
-    reg_MI_EXMEMCNT &= ~0x8000;
-    DC_InvalidateRange((u8 *) &data_020980c0 + 0x80, 0x40);
-    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) &data_020980c0 + 0x80, 0x40);
-    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~0x8000) | x << 15;
+    *((vu16 *) 0x04000204) &= ~0x8000;
+    DC_InvalidateRange((u8 *) (&data_020980c0) + 0x80, 0x40);
+    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
+    *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
     func_0207c89c(&b);
     func_0207c7f4(data_020980a4[1], &a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    c->mIdHalfword = data_020980c0.mUnk_be;
+    d = (Unk020980c0 *) (&data_020980c0);
+    c->mIdHalfword = d->mUnk_be;
     for (i = 0; i < 3; i++) {
-        *(u8 *) (0x027ffc32 + i) = data_020980c0.mUnk_b5[i];
+        *((u8 *) (0x027ffc32 + i)) = d->mUnk_b5[i];
     }
-    c->mMakerCode = data_020980c0.mUnk_b0;
-    c->mIdWord = data_020980c0.mUnk_ac;
+
+    c->mMakerCode = d->mUnk_b0;
+    c->mIdWord = d->mUnk_ac;
     MIi_CpuCopy32((void *) 0xffff0020, data_020980c4, 0x9c);
     func_02065c7c();
-    func_0207c790(((((u32) &data_020980c0 - 0x2000000) >> 5) << 6) | 1);
+    func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (data_020980a4[0] != 1) {
         WaitByLoop(1);
     }
-    reg_OS_IME;
-    reg_OS_IME = e;
+
+    *((vu16 *) 0x04000208);
+    *((vu16 *) 0x04000208) = e;
     OS_SetIrqMask(q);
 }
 

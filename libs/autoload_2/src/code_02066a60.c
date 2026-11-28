@@ -28,13 +28,14 @@ void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
     func_01ffa4ac(a, (u8 *) b, 0x04000400, 0xfc400000 | (c >> 2));
 }
 
-// non-matching: ldr r0, [r0, #20] after ldmfdeq sp!, {lr} and bxeq lr, not before them; 3 words differ
 void func_02066d64(u32 a) {
+    u32 b;
     data_027e0414.mUnk_0 = 0;
+    b = data_027e0414.mUnk_14;
     if (data_027e0414.mUnk_10 == 0) {
         return;
     }
-    data_027e0414.mUnk_10(data_027e0414.mUnk_14);
+    data_027e0414.mUnk_10(b);
 }
 
 void func_02066cd4(u32 a, void *b, u32 c, u32 d) {

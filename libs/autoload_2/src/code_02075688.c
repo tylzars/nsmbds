@@ -103,25 +103,22 @@ void func_020770cc(s32 a) {
     e->mUnk_584 = (1 << data_02097ed8->mUnk_0b) - 1;
 }
 
-// non-matching: in the last loop the counter is in r9 (mov r9, #0; cmp r9, #4) and the add r8, r8, #22 offset in r8,
-// not counter in r8 and offset in r9; 7 words differ
 void func_02076ea0(s32 a) {
     Unk02097edcE *e;
     s32 k;
-    u32 j;
     s32 i;
     u8 *p;
-
     e = &data_02097edc->mUnk_10[a];
     if (e->mUnk_4b4 != data_02097ed8->mUnk_06) {
         if ((u8) (e->mUnk_4b4 + 1) == data_02097ed8->mUnk_06) {
             p = e->mUnk_35e[0];
             for (i = 0; i < 15; i++) {
-                if (data_02097ed8->mUnk_0e & (2 << i)) {
+                if (data_02097ed8->mUnk_0e & 2 << i) {
                     MIi_CpuClear16(0, p, 22);
                 }
                 p += 22;
             }
+
             e->mUnk_588 &= ~data_02097ed8->mUnk_0e;
             data_02097edc->mUnk_04 &= ~(1 << a);
         } else {
@@ -140,10 +137,11 @@ void func_02076ea0(s32 a) {
     for (i = 0; i < 8; i++) {
         e->mUnk_4a8[i] = data_02097ed8->mUnk_68[i];
     }
-    for (j = 0; j < 4; j++) {
-        k = data_02097ed8->mUnk_10[j].mUnk_00b;
+
+    for (i = 0; i < (u32) 4; i++) {
+        k = data_02097ed8->mUnk_10[i].mUnk_00b;
         if (k != 0) {
-            MIi_CpuCopy16(&data_02097ed8->mUnk_10[j], e->mUnk_35e[k - 1], 22);
+            MIi_CpuCopy16(&data_02097ed8->mUnk_10[i], e->mUnk_35e[k - 1], 22);
             e->mUnk_588 |= 1 << k;
         }
     }
@@ -189,9 +187,10 @@ void func_02076cbc(s32 a) {
     MIi_CpuClear16(0, &data_02097edc->mUnk_10[a], 1216);
 }
 
-// non-matching: moveq r0, #0 after mlane r0, r1, r0, r2, not before addne r2, r3, #16; 4 words differ
 Unk02097edcE *func_02076c8c(s32 a) {
-    if (!(data_02097edc->mUnk_02 & (1 << a))) {
+    s32 b;
+    b = !(data_02097edc->mUnk_02 & 1 << a);
+    if (b) {
         return 0;
     }
     return &data_02097edc->mUnk_10[a];
@@ -548,24 +547,22 @@ void func_02076170(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
     }
 }
 
-// non-matching: a in r7 and h in r6 (mov r7, r0; add r6, r7, #12), not a in r5 and h in r4; first loop sum in r3 and counter in r0 (mov r3, #0; mov r0, r3),
-// not sum in r0 and counter in r2 (mov r2, r0); the second loop counter in r4 (mov r4, #0; cmp r4, #2) and b+12 in r5 (add r5, r1, #12),
-// not counter in r8 and b+12 in r7; size 0xe0 vs 0xdc
+static inline u32 func_02076094_inline(Unk0209804c *g) {
+    return g->mUnk_1318;
+}
+
 s32 func_02076094(Unk02074b6cA *a, Unk02074b6cE *b) {
     u16 *h;
     u8 j;
     u32 sum;
-    Unk02076170S *p;
     u8 i;
-    u32 size;
     Unk02076170S *s;
     u16 v;
-
     h = a->mUnk_0c;
+    sum = 0;
     if (b == 0) {
         return 0;
     }
-    sum = 0;
     j = 0;
     do {
         a->mUnk_00[j] = sum;
@@ -573,13 +570,12 @@ s32 func_02076094(Unk02074b6cA *a, Unk02074b6cE *b) {
         j++;
     } while (j < 3);
     h[0] = 0;
-    p = b->mUnk_00c;
     i = 0;
     do {
-        s = &p[i];
-        size = s->mUnk_08;
-        v = h[i] + (u16) func_0207e344(size + data_0209804c->mUnk_1318 - 1, data_0209804c->mUnk_1318);
-        if (func_02075dfc(i, s->mUnk_04, size) == 0) {
+        s = &b->mUnk_00c[i];
+        v = h[i] +
+            (u16) func_0207e344((sum = s->mUnk_08) + func_02076094_inline(data_0209804c) - 1, data_0209804c->mUnk_1318);
+        if (func_02075dfc(i, s->mUnk_04, sum) == 0) {
             return 0;
         }
         if (i < 2) {
@@ -587,7 +583,8 @@ s32 func_02076094(Unk02074b6cA *a, Unk02074b6cE *b) {
         } else {
             a->mUnk_12 = v;
         }
-        i++;
+        i = i + 1;
+        i = (u8) i;
     } while (i < 3);
     return 1;
 }

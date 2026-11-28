@@ -17,30 +17,29 @@ extern void MIi_CpuCopy16(const void *a, void *b, u32 c);
 extern void MIi_CpuClear16(u32 a, void *b, u32 c);
 extern s32 WMi_CheckInitialized(void);
 
-// non-matching: on 1.2/base the state count variable is kept in r2 (mov r2,#0 before the loop, moveq r0,r2) and the data_02096b4c pointer reloaded in a different order; size 0xa4 vs 0xa8
 s32 WMi_CheckStateEx(s32 a, ...) {
     char *b;
     s32 c;
     s32 d;
     s32 e;
-
     c = WMi_CheckInitialized();
     if (c != 0) {
         return c;
     }
     DC_InvalidateRange(data_02096b4c->mUnk_004, 2);
-    b = (char *) (((u32) &a & ~3) + 4);
-    d = *(u16 *) data_02096b4c->mUnk_004;
+    d = *((u16 *) data_02096b4c->mUnk_004);
+    b = (char *) (((u32) (&a) & ~3) + 4);
     c = 3;
     if (a == 0) {
-        return c;
+        goto done;
     }
     e = 0;
     do {
-        if (*(s32 *) ((b += 4) - 4) == d) {
+        if (*((s32 *) ((b += 4) - 4)) == d) {
             c = e;
         }
     } while (--a != 0);
+done:
     return c;
 }
 

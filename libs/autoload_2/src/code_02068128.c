@@ -53,13 +53,11 @@ void func_0206825c(void) {
     SND_FlushCommand(1);
 }
 
-// non-matching: ring index update: original keeps the array address in r2 and the incremented index in r1 and stores the index before the compare, ours swaps r1/r2 and compares first; the later pool loads (r2/r3) are in swapped order and 0x0209462c is decremented into a different register (9 words, same size)
 SNDCommand *SND_RecvCommandReply(u32 a) {
     u32 s = OS_DisableInterrupts();
     SNDCommand *n;
     SNDCommand *l;
     s32 i;
-
     if (a & 1) {
         if (data_02094614 == func_02068474()) {
             do {
@@ -75,8 +73,8 @@ SNDCommand *SND_RecvCommandReply(u32 a) {
         }
     }
     i = data_02094624;
-    data_02094624 = i + 1;
     n = data_02094634[i];
+    data_02094624 = i + 1;
     if (i + 1 > 8) {
         data_02094624 = 0;
     }
@@ -92,8 +90,8 @@ SNDCommand *SND_RecvCommandReply(u32 a) {
         data_02094610 = n;
     }
     data_02094620 = l;
-    data_02094614 = data_02094614 + 1;
     data_0209462c = data_0209462c - 1;
+    data_02094614 = data_02094614 + 1;
     OS_RestoreInterrupts(s);
     return n;
 }

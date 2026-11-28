@@ -52,7 +52,6 @@ void func_01ffda6c(void) {
     func_01ffd798();
 }
 
-// non-matching: add r6, r6, sl after mov r0, r9, mov r1, r8 and mov r2, r7, not before them; 4 words differ
 void func_01ffd98c(void) {
     u32 a;
     u32 b;
@@ -63,17 +62,16 @@ void func_01ffd98c(void) {
     u32 g;
     u32 h;
     u32 i;
-
-    a = *(u32 *) 0x027ffc2c;
+    a = *((u32 *) 0x027ffc2c);
     if (a >= 0x8000) {
         func_01ffd85c(a, (u8 *) 0x027ffe00, 0x160);
     }
-    b = *(u32 *) 0x027ffe20;
-    c = *(u32 *) 0x027ffe28;
-    d = *(u32 *) 0x027ffe2c;
-    e = *(u32 *) 0x027ffe30;
-    f = *(u32 *) 0x027ffe38;
-    g = *(u32 *) 0x027ffe3c;
+    b = *((u32 *) 0x027ffe20);
+    c = *((u32 *) 0x027ffe28);
+    d = *((u32 *) 0x027ffe2c);
+    e = *((u32 *) 0x027ffe30);
+    f = *((u32 *) 0x027ffe38);
+    g = *((u32 *) 0x027ffe3c);
     h = OS_DisableInterrupts();
     func_02065c50();
     func_02065c44();
@@ -81,13 +79,13 @@ void func_01ffd98c(void) {
     func_02065d18();
     func_02065d0c();
     b += a;
+    e += a;
     if (b < 0x8000) {
         i = 0x8000 - b;
         c += i;
         d -= i;
         b = 0x8000;
     }
-    e += a;
     func_01ffd85c(b, (u8 *) c, d);
     func_01ffd85c(e, (u8 *) f, g);
 }
