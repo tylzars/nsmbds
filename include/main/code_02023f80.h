@@ -43,7 +43,9 @@ void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
 }
 
+void func_02018a14(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 void func_02018a3c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+void func_0201832c(u32 a, u16 b, u32 c, u32 d, u32 e);
 void func_0201846c(u32 a, u32 b, u32 c, u32 d, u32 e);
 void func_02023b30(u32 a, u32 b);
 void func_02023b44(u32 a, u32 b);
