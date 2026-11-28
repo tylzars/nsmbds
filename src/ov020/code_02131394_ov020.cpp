@@ -611,7 +611,7 @@ BOOL UnkStruct_02133308::func_v20() {
     }
     mUnk_3f8--;
     if (mUnk_3f8 == 0) {
-        u32 a = *mUnk_3f4;
+        u32 a = mUnk_3f4->mUnk_00;
         u32 b = mUnk_3fa;
         mUnk_3f8 = 0x80;
         func_ov000_020a0b64(0xb2, a | (b << 28), &mUnk_5c, 0, 0, 0);
