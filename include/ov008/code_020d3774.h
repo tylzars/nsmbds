@@ -16,5 +16,3 @@ extern u32 data_ov008_020e95e8[][3];
 extern s32 data_ov008_020e960c[];
 extern s32 data_ov008_020e9760[];
 extern s32 data_ov008_020e97f0[];
-
-BOOL func_ov008_020d4d00(void);
