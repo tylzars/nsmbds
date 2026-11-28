@@ -1,0 +1,16 @@
+#pragma once
+
+#include "types.h"
+#include "ov042/code_02147af0_ov042.h"
+#include "ov000/code_02099b6c.h"
+
+extern Unk02151d88Fn data_ov042_02152818;
+extern Unk02151d88Fn data_ov042_02152820;
+extern s32 data_ov042_02151834[];
+
+BOOL func_ov042_0214a8b0(void);
+
+s32 func_ov042_02148a20(void);
+s32 func_ov042_02148a68(void);
+void func_ov042_02148ab0(UnkStruct_02151d88 *a, Unk02020608 *b);
+void func_ov042_02148b58(UnkStruct_02151d88 *a, Unk02020608 *b);
