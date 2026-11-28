@@ -11,14 +11,42 @@
 #include "main/code_02018fb8.h"
 #include "main/code_0201cd7c.h"
 
+class UnkStruct_02125368;
+typedef BOOL (UnkStruct_02125368::*Unk02125368Fn)();
+
 class UnkStruct_02125368 : public UnkStruct_020ce83c {
 public:
+    UnkStruct_02125368();
     virtual ~UnkStruct_02125368();
+    virtual BOOL func_ov010_020da0e4();
+    virtual BOOL func_ov010_020d9fe4();
+    virtual BOOL func_ov010_020da300();
+    virtual BOOL func_ov010_020da000();
+    void func_ov010_020da338(NNSG3dSbcCallBackFunc a);
+    void func_ov010_020da3c0(void *a);
+    BOOL func_ov010_020da3c8();
+    void func_ov010_020da410();
+    void func_ov010_020da554();
+    BOOL func_ov010_020da6a0(s16 *a, s16 b, s16 c);
+    BOOL func_ov010_020da6ec();
+    void func_ov010_020da8d4();
+    BOOL func_ov010_020da91c(Unk02125368Fn *a);
 
     /* 4a0 */ Unk020abcfc mUnk_4a0;
-    /* 50c */ u8 pad_50c[0x52c - 0x50c];
+    /* 50c */ Unk020ab18cA mUnk_50c;
+    /* 528 */ Unk02125368Fn *mUnk_528;
     /* 52c */ UnkStruct_02039208 mUnk_52c;
+    /* 53c */ Vec3 mUnk_53c;
+    /* 548 */ s32 mUnk_548;
+    /* 54c */ s32 mUnk_54c;
+    /* 550 */ s32 mUnk_550;
+    /* 554 */ u8 mUnk_554;
+    /* 555 */ s8 mUnk_555[2];
+    /* 557 */ s8 mUnk_557[2];
+    /* 559 */ s8 mUnk_559;
+    /* 55a */ u8 pad_55a[2];
 };
+
 
 UnkStruct_02125228 *func_ov010_020d9e58(void);
 

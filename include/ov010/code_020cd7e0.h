@@ -40,6 +40,7 @@ struct Unk02123c90 {
 
 class UnkStruct_020ce83c : public UnkStruct_020986e0 {
 public:
+    UnkStruct_020ce83c();
     virtual ~UnkStruct_020ce83c();
     virtual BOOL func_ov010_020ce92c();
     virtual void func_ov010_020ceac4();
@@ -48,7 +49,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020391e8 mUnk_484;
     /* 490 */ UnkStruct_020391e8 mUnk_490;
-    /* 49c */ u8 pad_49c;
+    /* 49c */ u8 mUnk_49c;
     /* 49d */ u8 mUnk_49d;
     /* 49e */ u8 pad_49e[2];
 };

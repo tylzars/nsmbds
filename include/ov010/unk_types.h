@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov012/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
@@ -450,49 +451,18 @@ public:
     /* 410 */ s32 mUnk_410[2];
 };
 
-class UnkStruct_021256bc {
+class UnkStruct_021256bc : public UnkStruct_020986e0 {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
-
-    /* 004 */ u8 pad_004[0x64];
-    /* 068 */ s32 mUnk_068;
-    /* 06c */ u8 pad_06c[0x348];
-    /* 3b4 */ s32 mUnk_3b4;
+    virtual ~UnkStruct_021256bc();
+    virtual BOOL func_ov010_020dae94();
 };
 
-class UnkStruct_021257d0 {
+class UnkStruct_021257d0 : public UnkStruct_021256bc {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual void func_v15();
+    virtual ~UnkStruct_021257d0();
+    virtual BOOL func_ov010_020db4a8();
+
+    /* 3f4 */ UnkStruct_020daf10 mUnk_3f4;
 };
 
 class UnkStruct_02125918 {
