@@ -52,9 +52,9 @@ void func_ov019_0212f99c(UnkStruct_0213746c *a, Unk02020608 *b) {
         e.mUnk_08 = 0x2000;
         func_ov010_021045ec(b, &e);
         if (c != 0) {
-            f.mUnk_04 = a->mUnk_5c.mUnk_04 + a->mUnk_d18[2].mUnk_00 - a->mUnk_97c[2].mUnk_00;
+            f.mUnk_04 = a->mUnk_5c.mUnk_04 + a->mUnk_d18[2].mUnk_00 - a->mUnk_994.mUnk_00;
         } else {
-            f.mUnk_04 = a->mUnk_5c.mUnk_04 + a->mUnk_d18[2].mUnk_00 + a->mUnk_97c[2].mUnk_00;
+            f.mUnk_04 = a->mUnk_5c.mUnk_04 + a->mUnk_d18[2].mUnk_00 + a->mUnk_994.mUnk_00;
         }
         f.mUnk_08 = a->mUnk_5c.mUnk_08 + a->mUnk_d18[2].mUnk_04;
         f.mUnk_0c = 0x200000;
