@@ -25,7 +25,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213fde8(s32 a) {
             mUnk_582 = 0;
             return TRUE;
         }
-        s32 v2 = MUL_FIXED12_ROUNDED(mUnk_a2, 0x800);
+        s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);
         mUnk_4d4 = MUL_FIXED12_ROUNDED(v2, mUnk_f4);
         mUnk_134 = mUnk_4d4;
         mUnk_138 = mUnk_4d8;

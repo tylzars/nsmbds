@@ -126,12 +126,12 @@ void UnkStruct_02143a00::func_v12() {}
 // ip, [sp, #24] before str r3, [sp, #16]; 3 words differ (first +0x4c)
 BOOL UnkStruct_02143a00::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
-    u16 v3 = *(u16 *) &mUnk_a0;
-    u16 v4 = *(u16 *) &mUnk_a2;
+    u16 v3 = *(u16 *) &mUnk_9c.mUnk_04;
+    u16 v4 = *(u16 *) &mUnk_9c.mUnk_06;
     UnkStruct_020391f8 v2;
     v2.mUnk_04 = v3;
     v2.mUnk_06 = v4;
-    v2.mUnk_08 = *(u16 *) &mUnk_a4;
+    v2.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
     func_ov000_020a04c0(&v1, (s32) &v2, 1);
     func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
@@ -218,7 +218,7 @@ BOOL UnkStruct_02143a00::func_ov032_02142654() {
     mUnk_4dc.mUnk_14.mUnk_04 = data_ov032_0214391c.mUnk_04 + data_ov032_021438bc[v2];
     func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_4dc.mUnk_00);
     func_ov032_02143468();
-    mUnk_a4 = data_ov032_02143858[mUnk_598];
+    mUnk_9c.mUnk_08 = data_ov032_02143858[mUnk_598];
     mUnk_bc = 0;
     func_ov032_0214353c(data_ov032_02143980, 0);
     mUnk_3b4 = mUnk_3b4 & ~6;

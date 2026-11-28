@@ -161,9 +161,9 @@ BOOL UnkStruct_021261d4::func_ov010_020de3a8() {
     a.mUnk_08 = mUnk_5c.mUnk_08;
     a.mUnk_0c = mUnk_5c.mUnk_0c;
     UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_a0;
-    b.mUnk_06 = *(u16 *) &mUnk_a2;
-    b.mUnk_08 = mUnk_a4;
+    b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
+    b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
+    b.mUnk_08 = mUnk_9c.mUnk_08;
     if (mUnk_471 == 2) {
         a.mUnk_08 = a.mUnk_08 - 0x6000;
     }

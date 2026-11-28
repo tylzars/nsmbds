@@ -58,12 +58,12 @@ BOOL UnkStruct_020986e0::func_ov000_020a039c() {
 BOOL UnkStruct_020986e0::func_ov000_020a0304() {
     if (mUnk_3e8 != 0) {
         if (mUnk_2bd != 0) {
-            mUnk_a0 -= 0x300;
+            mUnk_9c.mUnk_04 -= 0x300;
         } else {
-            mUnk_a0 += 0x300;
+            mUnk_9c.mUnk_04 += 0x300;
         }
     } else {
-        mUnk_a0 += 0x300;
+        mUnk_9c.mUnk_04 += 0x300;
     }
     func_ov000_020a08a4();
     func_ov000_0209c85c();
@@ -75,10 +75,10 @@ BOOL UnkStruct_020986e0::func_ov000_020a0304() {
 
 BOOL UnkStruct_020986e0::func_ov000_020a0274() {
     if (mUnk_3e8 != 0) {
-        u16 t = mUnk_a0;
-        mUnk_a0 = mUnk_2bd != 0 ? (u16) (t - 0xc00) : (u16) (t + 0xc00);
+        u16 t = mUnk_9c.mUnk_04;
+        mUnk_9c.mUnk_04 = mUnk_2bd != 0 ? (u16) (t - 0xc00) : (u16) (t + 0xc00);
     } else {
-        mUnk_a0 += 0xc00;
+        mUnk_9c.mUnk_04 += 0xc00;
     }
     func_ov000_020a0a70();
     func_ov000_020a08a4();
@@ -187,7 +187,7 @@ BOOL UnkStruct_020986e0::func_ov000_0209fb3c() {
         Unk02020608A *q = &p->mUnk_cc;
         if (mUnk_354 & 2) {
             mUnk_2bd = mUnk_3dc;
-            mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd];
+            mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             s32 s = q->mUnk_04 >> 1;
             s32 x;
             if (mUnk_0c == 0x23 || mUnk_0c == 0xed) {
@@ -224,7 +224,7 @@ BOOL UnkStruct_020986e0::func_ov000_0209fb3c() {
             mUnk_3c2 = 1;
         } else {
             mUnk_2bd = mUnk_3dc;
-            mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd];
+            mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             s32 x;
             if (mUnk_0c == 0x23) {
                 x = data_ov000_020c4ec4[mUnk_2bd] * 0x600;
@@ -538,7 +538,7 @@ BOOL UnkStruct_020986e0::func_ov000_0209f0e4() {
         func_ov000_020a08c4();
     }
     func_ov000_020a08a4();
-    mUnk_a2 += data_ov000_020c4ed0[mUnk_2bd];
+    mUnk_9c.mUnk_06 += data_ov000_020c4ed0[mUnk_2bd];
     func_ov000_0209d9fc();
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;

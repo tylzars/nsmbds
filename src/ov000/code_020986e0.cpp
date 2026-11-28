@@ -206,10 +206,10 @@ void UnkStruct_020986e0::func_ov000_02099440() {
 }
 
 BOOL UnkStruct_020986e0::func_ov000_020993ec(s16 *a, s16 *b) {
-    mUnk_a2 += b[mUnk_2bd];
-    s16 v = mUnk_a2;
+    mUnk_9c.mUnk_06 += b[mUnk_2bd];
+    s16 v = mUnk_9c.mUnk_06;
     if (a[0] <= v || v <= a[1]) {
-        mUnk_a2 = a[mUnk_2bd];
+        mUnk_9c.mUnk_06 = a[mUnk_2bd];
         return TRUE;
     }
     return FALSE;

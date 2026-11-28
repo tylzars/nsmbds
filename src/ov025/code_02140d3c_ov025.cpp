@@ -30,9 +30,9 @@ BOOL UnkStruct_02140d3c::func_v9() {
     v1.mUnk_08 = mUnk_5c.mUnk_08;
     v1.mUnk_0c = mUnk_5c.mUnk_0c;
     v1.mUnk_08 = v1.mUnk_08 - (data_ov025_02141540[((u32) data_02088bd8 >> 1) & 15] << 12);
-    v3.mUnk_04 = mUnk_a0;
-    v3.mUnk_06 = mUnk_a2;
-    v3.mUnk_08 = mUnk_a4;
+    v3.mUnk_04 = mUnk_9c.mUnk_04;
+    v3.mUnk_06 = mUnk_9c.mUnk_06;
+    v3.mUnk_08 = mUnk_9c.mUnk_08;
     func_ov000_020a04c0(&v1, (s32) &v3, 1);
     func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
     func_020448e0(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);

@@ -36,7 +36,7 @@ BOOL UnkStruct_02143784::func_ov036_02141f40() {
     mUnk_f4 = 0x1000;
     mUnk_f8 = 0x1000;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
-    mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd];
+    mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     s32 v1 = MUL_FIXED12_ROUNDED(mUnk_f4, 0xc000);
     mUnk_8c.mUnk_04.x = 0;
     mUnk_8c.mUnk_04.y = v1;
@@ -46,7 +46,7 @@ BOOL UnkStruct_02143784::func_ov036_02141f40() {
     mUnk_4c0 = MUL_FIXED12_ROUNDED(mUnk_f4, 0xc000);
     mUnk_4c4 = MUL_FIXED12_ROUNDED(mUnk_f0, 0xd000);
     mUnk_4c8 = MUL_FIXED12_ROUNDED(mUnk_f4, 0xc000);
-    mUnk_4bc = (s32) ((0x800 - (s64) (mUnk_a2 << 12)) >> 12);
+    mUnk_4bc = (s32) ((0x800 - (s64) (mUnk_9c.mUnk_06 << 12)) >> 12);
     mUnk_134 = mUnk_4bc;
     mUnk_138 = mUnk_4c0;
     mUnk_13c = mUnk_4c4;
@@ -100,9 +100,9 @@ BOOL UnkStruct_02143784::func_ov036_02142204() {
             mUnk_d4 = 0;
         }
         func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0);
-        mUnk_a0 = mUnk_a0 - 0x400;
-        if (mUnk_a0 <= -0x4000) {
-            mUnk_a0 = -0x4000;
+        mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 - 0x400;
+        if (mUnk_9c.mUnk_04 <= -0x4000) {
+            mUnk_9c.mUnk_04 = -0x4000;
             func_ov000_02099884(1);
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -219,7 +219,7 @@ BOOL UnkStruct_02143784::func_ov036_021425bc() {
             }
             func_ov036_02143474(&data_ov036_021438a8);
         }
-        mUnk_4bc = (s32) ((0x800 - (s64) (mUnk_a2 << 12)) >> 12);
+        mUnk_4bc = (s32) ((0x800 - (s64) (mUnk_9c.mUnk_06 << 12)) >> 12);
         mUnk_134 = mUnk_4bc;
         mUnk_138 = mUnk_4c0;
         mUnk_13c = mUnk_4c4;
@@ -584,7 +584,7 @@ void UnkStruct_02143784::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_02
             return;
         }
         mUnk_2bd = func_ov000_020a0444(b);
-        mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd];
+        mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
         if (func_ov036_02142724_inline(mUnk_4cc, &data_ov036_021438b8)) {
             return;
         }

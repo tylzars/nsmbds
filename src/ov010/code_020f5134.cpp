@@ -11,7 +11,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f5134() {
     v1.mUnk_0c = mUnk_5c.mUnk_0c;
     v1.mUnk_04 += mUnk_66c;
     v1.mUnk_0c += 0x1000;
-    func_ov010_020f64ac(&mUnk_3f4, &v1, mUnk_a4);
+    func_ov010_020f64ac(&mUnk_3f4, &v1, mUnk_9c.mUnk_08);
     return 1;
 }
 

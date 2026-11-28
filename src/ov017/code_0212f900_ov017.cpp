@@ -284,11 +284,11 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213027c() {
                 mUnk_540 = 0x200;
             }
         }
-        ((UnkStruct_020a11a8 *) this)->mUnk_a0 += mUnk_540;
+        ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_04 += mUnk_540;
         mUnk_53c += mUnk_540;
         if (mUnk_53c >= 0x20000) {
             mUnk_53c = 0x20000;
-            ((UnkStruct_020a11a8 *) this)->mUnk_a0 = 0;
+            ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_04 = 0;
             r++;
         }
         if (mUnk_5c.mUnk_08 >= mUnk_4fc) {
@@ -397,7 +397,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_021306b4() {
         mUnk_c4 = 0x300;
         mUnk_d4 = 0;
         mUnk_e0 = 0;
-        mUnk_578 = ((UnkStruct_020a11a8 *) this)->mUnk_a2;
+        mUnk_578 = ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06;
         mUnk_510 = 0x1000;
         mUnk_57c = 0;
         func_ov000_020a4658(mUnk_120);
@@ -407,20 +407,20 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_021306b4() {
         u8 r = 0;
         if (mUnk_57c == 0) {
             if (mUnk_2bd != 0) {
-                ((UnkStruct_020a11a8 *) this)->mUnk_a2 += mUnk_510;
+                ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06 += mUnk_510;
             } else {
-                ((UnkStruct_020a11a8 *) this)->mUnk_a2 -= mUnk_510;
+                ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06 -= mUnk_510;
             }
         } else {
             s32 v = mUnk_510;
             if (v == 0x200) {
-                if (func_020433f8(&((UnkStruct_020a11a8 *) this)->mUnk_a2, mUnk_578, v) != 0) {
+                if (func_020433f8(&((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06, mUnk_578, v) != 0) {
                     r = 1;
                 }
             } else if (mUnk_2bd != 0) {
-                ((UnkStruct_020a11a8 *) this)->mUnk_a2 += v;
+                ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06 += v;
             } else {
-                ((UnkStruct_020a11a8 *) this)->mUnk_a2 -= v;
+                ((UnkStruct_020a11a8 *) this)->mUnk_9c.mUnk_06 -= v;
             }
         }
         if (mUnk_e0 == mUnk_d0) {

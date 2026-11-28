@@ -393,7 +393,7 @@ void func_ov013_02137ed0(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
         y.mUnk_0c = a->mUnk_5c.mUnk_0c;
         func_ov013_021327c0(a, &y);
         UnkStruct_020391e8 z(0);
-        if (a->mUnk_a2 < 0) {
+        if (a->mUnk_9c.mUnk_06 < 0) {
             s32 i = a->mUnk_a69;
             z.mUnk_04 = -data_ov013_0213b3fc[i];
             z.mUnk_08 = data_ov013_0213b404[i];

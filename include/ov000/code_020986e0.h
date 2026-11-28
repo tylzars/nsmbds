@@ -4,6 +4,7 @@
 #include "types.h"
 #include "code_01ffef50.h"
 #include "main/code_020018ec.h"
+#include "main/code_020a0edc.h"
 #include "main/code_0200a234.h"
 #include "main/code_0202509c.h"
 #include "code_01ffc9dc.h"
@@ -127,11 +128,8 @@ public:
     /* 6c */ UnkStruct_02039208 mUnk_6c;
     /* 7c */ u8 pad_7c[0x8c - 0x7c];
     /* 8c */ Unk020986e0B mUnk_8c;
-    /* 9c */ u8 pad_9c[4];
-    /* a0 */ s16 mUnk_a0;
-    /* a2 */ s16 mUnk_a2;
-    /* a4 */ s16 mUnk_a4;
-    /* a6 */ u8 pad_a6[0xae - 0xa6];
+    /* 9c */ UnkStruct_020391f8 mUnk_9c;
+    /* a8 */ u8 pad_a8[0xae - 0xa8];
     /* ae */ u16 mUnk_ae;
     /* b0 */ u8 pad_b0[0xb4 - 0xb0];
     /* b4 */ s32 mUnk_b4;

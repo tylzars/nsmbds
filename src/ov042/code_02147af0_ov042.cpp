@@ -47,9 +47,9 @@ BOOL UnkStruct_02151d88::func_v0() {
     mUnk_a20 = v1 & 0xf;
     mUnk_a2c = (v1 >> 4) & 0xf;
     mUnk_a30 = (v1 >> 8) & 0xf;
-    mUnk_a0 = 0;
-    mUnk_a2 = 0;
-    mUnk_a4 = 0;
+    mUnk_9c.mUnk_04 = 0;
+    mUnk_9c.mUnk_06 = 0;
+    mUnk_9c.mUnk_08 = 0;
     mUnk_928 = 0;
     mUnk_92a = 0;
     mUnk_92c = 0;

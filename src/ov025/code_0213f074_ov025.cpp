@@ -101,8 +101,8 @@ void UnkStruct_0213f074::func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d) {
     mUnk_1056 = 0;
     mUnk_e4 = -0x4000;
     mUnk_bc = -0x300;
-    mUnk_a2 = 0;
-    mUnk_a0 = -0x8000;
+    mUnk_9c.mUnk_06 = 0;
+    mUnk_9c.mUnk_04 = -0x8000;
 }
 
 static inline BOOL func_0213f5fc_inline(s32 a, s32 b) {
@@ -176,9 +176,9 @@ BOOL UnkStruct_0213f074::func_v9() {
             v1.mUnk_04 = mUnk_fc0[i].mUnk_04;
             v1.mUnk_08 = mUnk_fc0[i].mUnk_08;
             v1.mUnk_0c = mUnk_fc0[i].mUnk_0c;
-            v3.mUnk_04 = mUnk_a0;
-            v3.mUnk_06 = mUnk_a2;
-            v3.mUnk_08 = mUnk_a4;
+            v3.mUnk_04 = mUnk_9c.mUnk_04;
+            v3.mUnk_06 = mUnk_9c.mUnk_06;
+            v3.mUnk_08 = mUnk_9c.mUnk_08;
             func_ov000_020a04c0(&v1, (s32) &v3, 1);
             func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
             func_020448e0(&data_0208b6e8, v3.mUnk_04, v3.mUnk_06, v3.mUnk_08);
@@ -380,7 +380,7 @@ void UnkStruct_0213f074::func_ov025_02140004() {
         mUnk_de0[j] = k;
     }
     for (; k < 0x30; k++) {
-        mUnk_f60[k] = mUnk_a4;
+        mUnk_f60[k] = mUnk_9c.mUnk_08;
     }
     if (mUnk_11d != 0) {
         func_ov025_021401b4();

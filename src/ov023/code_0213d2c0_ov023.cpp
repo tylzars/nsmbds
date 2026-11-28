@@ -154,7 +154,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
             mUnk_d0 = -mUnk_d0;
         }
         u8 k = func_ov000_0209acd4(this, &mUnk_5c);
-        func_020433f8(&mUnk_a2, data_ov023_0213eadc[k], 0x100);
+        func_020433f8(&mUnk_9c.mUnk_06, data_ov023_0213eadc[k], 0x100);
     }
     return TRUE;
 }
@@ -228,8 +228,8 @@ BOOL UnkStruct_0213ed58::func_v3() {
 BOOL UnkStruct_0213ed58::func_v9() {
     func_ov000_02099440();
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
-    func_020448b4(&data_0208b6e8, mUnk_a0);
-    func_02044888(&data_0208b6e8, mUnk_a2);
+    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
+    func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3((Vec3 *) &mUnk_35c.mUnk_04);
     func_ov023_0213e37c();
@@ -337,8 +337,8 @@ void UnkStruct_0213ed58::func_ov023_0213e2e0() {
         v.mUnk_08 = b << 12;
     }
     s32 c = func_01ffcedc(v.mUnk_08, v.mUnk_04) >> 4;
-    mUnk_a0 = -data_02080304[c * 2];
-    mUnk_a2 = data_02080304[c * 2 + 1];
+    mUnk_9c.mUnk_04 = -data_02080304[c * 2];
+    mUnk_9c.mUnk_06 = data_02080304[c * 2 + 1];
 }
 
 // non-matching: the pool word at +0xf8 is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs

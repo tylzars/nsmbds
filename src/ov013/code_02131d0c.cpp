@@ -83,7 +83,7 @@ BOOL UnkStruct_021388a8::func_ov013_02132570() {
         }
         if (mUnk_d0 > 0) {
             s32 r;
-            if (mUnk_a2 > 0) {
+            if (mUnk_9c.mUnk_06 > 0) {
                 r = func_ov013_0212fdcc();
             } else {
                 r = func_ov013_0212fd78();
@@ -196,7 +196,7 @@ BOOL UnkStruct_021388a8::func_ov013_02131fb0() {
         }
         if (mUnk_d0 > 0) {
             s32 r;
-            if (mUnk_a2 > 0) {
+            if (mUnk_9c.mUnk_06 > 0) {
                 r = func_ov013_0212fdcc();
             } else {
                 r = func_ov013_0212fd78();

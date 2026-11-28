@@ -67,8 +67,8 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a1f4() {
     void (UnkStruct_0213b30c::*t)(s32) = data_ov013_0213bd0c;
     if (func_ov013_0213a1f4_inline(&mUnk_498, &t) == 0) {
         UnkStruct_020391f8 a;
-        a.mUnk_04 = *(u16 *) &mUnk_a0;
-        a.mUnk_06 = *(u16 *) &mUnk_a2;
+        a.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
+        a.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
         a.mUnk_08 = *(u16 *) ((u8 *) this + 0xa4);
         UnkStruct_020391e8 v(0);
         v.mUnk_04 = 0x1000;

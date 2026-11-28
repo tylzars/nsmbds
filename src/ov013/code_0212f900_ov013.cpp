@@ -347,13 +347,13 @@ void UnkStruct_021388a8::func_ov013_0212fe20() {
 
 s32 UnkStruct_021388a8::func_ov013_0212fdcc() {
     Unk0213b54c t = data_ov013_0213b55c;
-    s32 v1 = mUnk_a2 < 0;
+    s32 v1 = mUnk_9c.mUnk_06 < 0;
     return mUnk_5c.mUnk_04 + t.mUnk_00[mUnk_a69][v1];
 }
 
 s32 UnkStruct_021388a8::func_ov013_0212fd78() {
     Unk0213b54c t = data_ov013_0213b54c;
-    s32 v1 = mUnk_a2 < 0;
+    s32 v1 = mUnk_9c.mUnk_06 < 0;
     return mUnk_5c.mUnk_04 + t.mUnk_00[mUnk_a69][v1];
 }
 

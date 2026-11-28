@@ -143,15 +143,15 @@ BOOL UnkStruct_021270c8::func_ov010_020f5574(s32 a) {
     } else if (mUnk_67c != -1) {
         if (mUnk_68c == 1 || mUnk_68c == 26) {
             if (mUnk_690 == 0) {
-                mUnk_a4 += 0x800;
+                mUnk_9c.mUnk_08 += 0x800;
             } else {
-                mUnk_a4 -= 0x800;
+                mUnk_9c.mUnk_08 -= 0x800;
             }
         } else {
             if (mUnk_690 == 0) {
-                mUnk_a4 -= 0x800;
+                mUnk_9c.mUnk_08 -= 0x800;
             } else {
-                mUnk_a4 += 0x800;
+                mUnk_9c.mUnk_08 += 0x800;
             }
         }
         mUnk_d0 += mUnk_6a4.mUnk_04;

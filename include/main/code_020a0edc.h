@@ -4,16 +4,18 @@
 #include "main/code_0200a234.h"
 #include "main/code_020018ec.h"
 
-class UnkStruct_020391f8 {
+struct Unk020391f8A {
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+};
+
+class UnkStruct_020391f8 : public Unk020391f8A {
 public:
     UnkStruct_020391f8() {
     }
     virtual ~UnkStruct_020391f8() {
     }
-
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
 };
 
 class UnkStruct_020a0edc : public UnkStruct_0203bce0 {

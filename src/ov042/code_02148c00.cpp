@@ -148,7 +148,7 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_e0 = data_ov042_02151880[mUnk_2bd];
         mUnk_e4 = -0x8000;
         mUnk_e8 = 0;
-        mUnk_a2 = data_ov042_02151874[mUnk_2bd];
+        mUnk_9c.mUnk_06 = data_ov042_02151874[mUnk_2bd];
         if (mUnk_5c8 == 0) {
             mUnk_5da = 0x40;
             mUnk_5d4 = 0x40;
@@ -169,8 +169,8 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_e0 = data_ov042_02151930[r5];
         mUnk_e4 = data_ov042_021518f0[r5];
         mUnk_e8 = 0;
-        mUnk_a2 = -0x4000;
-        mUnk_a0 = data_ov042_021518ac[r5];
+        mUnk_9c.mUnk_06 = -0x4000;
+        mUnk_9c.mUnk_04 = data_ov042_021518ac[r5];
         mUnk_5da = 0;
         mUnk_f8 = mUnk_f4;
         func_ov042_0214a824(data_ov042_02152828);
@@ -268,9 +268,9 @@ BOOL UnkStruct_0214929c::func_ov042_02149af0() {
                 mUnk_5c.mUnk_0c = 0xc0000;
             }
             if (mUnk_2bd != 0) {
-                mUnk_a4 = mUnk_a4 - 0x200;
+                mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - 0x200;
             } else {
-                mUnk_a4 = mUnk_a4 + 0x200;
+                mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + 0x200;
             }
         } else {
             if (mUnk_5da == 0) {
@@ -324,22 +324,22 @@ void UnkStruct_0214929c::func_ov042_02149d68() {
     }
     u8 i = data_ov042_021518a0[mUnk_5e2];
     if (mUnk_5d8 == 0) {
-        mUnk_a4 = mUnk_a4 + (s16) data_ov042_02151878[i];
+        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + (s16) data_ov042_02151878[i];
         s16 t = (s16) data_ov042_0215187c[i];
-        if (mUnk_a4 < t) {
+        if (mUnk_9c.mUnk_08 < t) {
             return;
         }
-        mUnk_a4 = t;
+        mUnk_9c.mUnk_08 = t;
         mUnk_5d8 = 1;
         mUnk_5c.mUnk_0c = 0xc0000;
         mUnk_5e2 = (mUnk_5e2 + 1) & 15;
     } else {
-        mUnk_a4 = mUnk_a4 - (s16) data_ov042_02151878[i];
+        mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - (s16) data_ov042_02151878[i];
         s16 t = -data_ov042_0215187c[i];
-        if (mUnk_a4 > t) {
+        if (mUnk_9c.mUnk_08 > t) {
             return;
         }
-        mUnk_a4 = t;
+        mUnk_9c.mUnk_08 = t;
         mUnk_5d8 = 0;
         mUnk_5c.mUnk_0c = 0xc0000;
         mUnk_5e2 = (mUnk_5e2 + 1) & 15;

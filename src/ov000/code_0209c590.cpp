@@ -389,10 +389,10 @@ void UnkStruct_020986e0::func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d) {
         }
     }
     if (mUnk_3f0 != 0) {
-        mUnk_a2 = 0;
+        mUnk_9c.mUnk_06 = 0;
         mUnk_5c.mUnk_0c = -0x180000;
     } else {
-        mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd] << 1;
+        mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd] << 1;
         mUnk_5c.mUnk_0c = 0x180000;
     }
     mUnk_3e3 = d;

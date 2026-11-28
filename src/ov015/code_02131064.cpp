@@ -33,8 +33,8 @@ BOOL UnkStruct_0213473c::func_ov015_02131064(s32 a) {
             break;
         case 1:
             if (mUnk_6e3 != 0) {
-                mUnk_a2 += data_ov015_021344f0[mUnk_2bd];
-                if (mUnk_a2 == data_ov015_021344e8[mUnk_2bd]) {
+                mUnk_9c.mUnk_06 += data_ov015_021344f0[mUnk_2bd];
+                if (mUnk_9c.mUnk_06 == data_ov015_021344e8[mUnk_2bd]) {
                     mUnk_2bd ^= 1;
                     mUnk_6e3 = 0;
                 }
@@ -53,8 +53,8 @@ BOOL UnkStruct_0213473c::func_ov015_02131064(s32 a) {
             break;
         case 2: {
             if (mUnk_6e3 != 0) {
-                mUnk_a2 += data_ov015_021344f0[mUnk_2bd];
-                if (mUnk_a2 == data_ov015_021344e8[mUnk_2bd]) {
+                mUnk_9c.mUnk_06 += data_ov015_021344f0[mUnk_2bd];
+                if (mUnk_9c.mUnk_06 == data_ov015_021344e8[mUnk_2bd]) {
                     mUnk_2bd ^= 1;
                     mUnk_6e3 = 0;
                 }
@@ -139,8 +139,8 @@ BOOL UnkStruct_0213473c::func_ov015_02131064(s32 a) {
             break;
         case 5:
             mUnk_3f4.func_02019138();
-            mUnk_a2 += data_ov015_021344f0[mUnk_2bd];
-            if (data_ov015_021344e8[mUnk_2bd] == mUnk_a2) {
+            mUnk_9c.mUnk_06 += data_ov015_021344f0[mUnk_2bd];
+            if (data_ov015_021344e8[mUnk_2bd] == mUnk_9c.mUnk_06) {
                 mUnk_2bd ^= 1;
                 mUnk_69c = 20;
                 mUnk_6da = 6;
@@ -162,15 +162,15 @@ BOOL UnkStruct_0213473c::func_ov015_02131064(s32 a) {
                 mUnk_68c += 0x80;
             }
             if (mUnk_2bd == 0) {
-                mUnk_a2 = mUnk_a2 + mUnk_68c;
-                if (mUnk_a2 >= 0x2800) {
-                    mUnk_a2 = 0x2800;
+                mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + mUnk_68c;
+                if (mUnk_9c.mUnk_06 >= 0x2800) {
+                    mUnk_9c.mUnk_06 = 0x2800;
                     mUnk_6e3 = 0;
                 }
             } else {
-                mUnk_a2 = mUnk_a2 - mUnk_68c;
-                if (mUnk_a2 <= -0x2800) {
-                    mUnk_a2 = -0x2800;
+                mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 - mUnk_68c;
+                if (mUnk_9c.mUnk_06 <= -0x2800) {
+                    mUnk_9c.mUnk_06 = -0x2800;
                     mUnk_6e3 = 0;
                 }
             }

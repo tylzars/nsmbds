@@ -100,18 +100,18 @@ BOOL UnkStruct_021388a8::func_ov013_02134dd4() {
         }
         (this->*mUnk_a30)();
         func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_aec);
-        mUnk_a2 = mUnk_a2 + data_ov013_0213b354[mUnk_2bd];
+        mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + data_ov013_0213b354[mUnk_2bd];
         func_ov013_02130f08(this);
         s16 v = (&data_ov013_0213b358)[0];
-        if (mUnk_a2 >= v) {
-            mUnk_a2 = v;
+        if (mUnk_9c.mUnk_06 >= v) {
+            mUnk_9c.mUnk_06 = v;
             (this->*mUnk_a20)();
             func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_aec);
             (this->*mUnk_a28)();
             func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_b9c);
             func_ov013_0213775c(this, data_ov013_0213b900, 1);
-        } else if (mUnk_a2 <= (&data_ov013_0213b358)[1]) {
-            mUnk_a2 = (&data_ov013_0213b358)[1];
+        } else if (mUnk_9c.mUnk_06 <= (&data_ov013_0213b358)[1]) {
+            mUnk_9c.mUnk_06 = (&data_ov013_0213b358)[1];
             (this->*mUnk_a20)();
             func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_aec);
             (this->*mUnk_a28)();
@@ -152,10 +152,10 @@ BOOL UnkStruct_021388a8::func_ov013_02134be4() {
         if (mUnk_5c.mUnk_04 > mUnk_abc - 0x20000) {
             mUnk_d0 = 0;
         }
-        mUnk_a2 = mUnk_a2 + data_ov013_0213b354[0];
+        mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + data_ov013_0213b354[0];
         func_ov013_02130e58(this);
-        if (mUnk_a2 >= (&data_ov013_0213b358)[0]) {
-            mUnk_a2 = (&data_ov013_0213b358)[0];
+        if (mUnk_9c.mUnk_06 >= (&data_ov013_0213b358)[0]) {
+            mUnk_9c.mUnk_06 = (&data_ov013_0213b358)[0];
             (this->*mUnk_a20)();
             func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_aec);
             (this->*mUnk_a28)();
@@ -480,7 +480,7 @@ BOOL UnkStruct_021388a8::func_ov013_02133c9c() {
             mUnk_d0 = 0;
         }
         ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
-        if (mUnk_a2 > 0) {
+        if (mUnk_9c.mUnk_06 > 0) {
             if (mUnk_d0 > 0) {
                 s32 w = mUnk_abc;
                 if (func_ov013_0212fdcc() >= w + 0x10000) {

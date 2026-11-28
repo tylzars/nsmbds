@@ -29,8 +29,8 @@ BOOL UnkStruct_0213d88c::func_ov026_0213d2b4() {
             v2 = v2 << 2;
             func_02012314(0x3e, &mUnk_5c);
         }
-        mUnk_a2 = mUnk_a2 + v2;
-        if (mUnk_a2 == data_ov000_020c4ec8[mUnk_2bd]) {
+        mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + v2;
+        if (mUnk_9c.mUnk_06 == data_ov000_020c4ec8[mUnk_2bd]) {
             if (mUnk_4f0 != 0) {
                 func_ov026_0213d684(data_ov026_0213d840);
             } else {

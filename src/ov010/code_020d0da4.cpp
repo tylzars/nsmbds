@@ -10,9 +10,9 @@ BOOL UnkStruct_020d0be4::func_v9() {
     UnkStruct_020391f8 v2;
     if (mUnk_5c8 != 0) {
         mUnk_4a0.func_0201980c(0)->mTexPlttBase = data_ov010_021214f4[mUnk_5cb] + data_ov010_02129368;
-        v2.mUnk_04 = mUnk_a0;
-        v2.mUnk_06 = mUnk_a2;
-        v2.mUnk_08 = *(s16 *) &mUnk_a4;
+        v2.mUnk_04 = mUnk_9c.mUnk_04;
+        v2.mUnk_06 = mUnk_9c.mUnk_06;
+        v2.mUnk_08 = *(s16 *) &mUnk_9c.mUnk_08;
         v1.mUnk_04 = mUnk_558.mUnk_04;
         v1.mUnk_08 = mUnk_558.mUnk_08;
         v1.mUnk_0c = 0xe0000;
@@ -28,9 +28,9 @@ BOOL UnkStruct_020d0be4::func_v9() {
         v1.mUnk_04 = mUnk_5c.mUnk_04;
         v1.mUnk_08 = mUnk_5c.mUnk_08;
         v1.mUnk_0c = mUnk_5c.mUnk_0c;
-        v2.mUnk_04 = mUnk_a0;
-        v2.mUnk_06 = mUnk_a2;
-        v2.mUnk_08 = *(s16 *) &mUnk_a4;
+        v2.mUnk_04 = mUnk_9c.mUnk_04;
+        v2.mUnk_06 = mUnk_9c.mUnk_06;
+        v2.mUnk_08 = *(s16 *) &mUnk_9c.mUnk_08;
         func_ov000_020a04c0(&v1, (s32) &v2, 1);
         func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
         func_02044888(&data_0208b6e8, v2.mUnk_06);

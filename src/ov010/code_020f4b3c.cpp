@@ -124,7 +124,7 @@ BOOL UnkStruct_021270c8::func_v0() {
     mUnk_65c.mUnk_04 = mUnk_5c.mUnk_04;
     mUnk_65c.mUnk_08 = mUnk_5c.mUnk_08;
     mUnk_65c.mUnk_0c = mUnk_5c.mUnk_0c;
-    mUnk_a4 = 0;
+    mUnk_9c.mUnk_08 = 0;
     u16 v3 = mUnk_68c;
     s32 v4;
     if (v3 > 16) {

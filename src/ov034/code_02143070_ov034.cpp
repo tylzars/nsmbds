@@ -10,12 +10,12 @@ UnkStruct_0214539c::~UnkStruct_0214539c() {}
 // r2 and strh r2; 3 words differ (first +0x40)
 BOOL UnkStruct_0214539c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_a0;
-    u16 v2 = *(u16 *) &mUnk_a2;
+    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
+    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
     UnkStruct_020391f8 b;
     b.mUnk_04 = v1;
     b.mUnk_06 = v2;
-    b.mUnk_08 = *(u16 *) &mUnk_a4;
+    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
     a.mUnk_04 = a.mUnk_04 + mUnk_4ac.mUnk_04;
     a.mUnk_08 = a.mUnk_08 + mUnk_4ac.mUnk_08;
     func_ov000_02099440();
