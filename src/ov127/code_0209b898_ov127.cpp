@@ -484,6 +484,6 @@ void UnkStruct_020b7260::func_ov127_0209c954() {
     mUnk_10.mUnk_02 = -8;
 }
 
-void UnkStruct_020b7260::func_ov127_0209c960() {
+UnkStruct_020b7260::UnkStruct_020b7260() {
     mUnk_20 = 47;
 }
