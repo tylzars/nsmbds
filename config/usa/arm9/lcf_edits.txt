@@ -4794,7 +4794,6 @@ alias func_ov010_020fabd8 _Z19func_ov010_020fabd8ii 0
 alias func_ov010_020fac88 _Z19func_ov010_020fac88ii 0
 alias func_ov010_020facfc _Z19func_ov010_020facfciihh 0
 
-alias _Z19func_ov008_020dd21cv func_ov008_020dd21c 0
 alias func_ov008_020cf7c8 _ZN18UnkStruct_020e67ec19func_ov008_020cf7c8Ev 0
 alias func_ov008_020d0a58 _ZN18UnkStruct_020e67ec19func_ov008_020d0a58Ev 0
 
@@ -4878,3 +4877,5 @@ alias func_ov010_020fd138 _Z19func_ov010_020fd138P11Unk02020608 0
 alias func_ov010_020fd1d4 _Z19func_ov010_020fd1d4P11Unk02020608 0
 
 alias func_ov008_020d8a0c _ZN18UnkStruct_020d226419func_ov008_020d8a0cEv 0
+
+alias func_ov008_020dd21c _Z19func_ov008_020dd21cv 0

@@ -6,6 +6,7 @@
 #include "ov008/code_020cf15c.h"
 #include "ov008/code_020d113c.h"
 #include "ov008/code_020daaac.h"
+#include "ov008/code_020dd21c_ov008.h"
 #include "ov008/code_020dbfe0.h"
 #include "ov000/code_020bd0cc.h"
 #include "main/code_02005eb0.h"
@@ -31,5 +32,4 @@ extern u32 data_ov008_020e2d44[];
 extern u32 data_ov008_020e2d8c[];
 extern u8 data_ov008_020e5a30[];
 
-void func_ov008_020dd21c(void);
 void func_ov000_020a3b24(u32 a);
