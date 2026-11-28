@@ -85,6 +85,11 @@ class UnkStruct_02003070 {
 public:
     UnkStruct_02003070();
     virtual ~UnkStruct_02003070();
+
+    /* 0x04 */ s16 mUnk_04;
+    /* 0x06 */ s16 mUnk_06;
+    /* 0x08 */ s16 mUnk_08;
+    /* 0x0a */ u8 pad_0a[2];
 };
 
 class UnkStruct_02003080 {
@@ -92,16 +97,9 @@ public:
     UnkStruct_02003080();
     virtual ~UnkStruct_02003080();
 
-    /* 0x04 */ u8 pad_04[0x4];
+    /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ u8 pad_14[0xc];
-    /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ u8 pad_24[0xc];
-    /* 0x30 */ s32 mUnk_30;
-    /* 0x34 */ u8 pad_34[0x70];
-    /* 0xa4 */ s32 mUnk_a4;
 };
 
 class UnkStruct_02003090 {
