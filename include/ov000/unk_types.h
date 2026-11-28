@@ -6,6 +6,7 @@
 #include "code_01ffbbe0.h"
 #include "code_02043380.h"
 #include "main/code_02010d6c.h"
+#include "main/code_0202509c.h"
 
 typedef struct Unk020c7eac {
     /* 00 */ u16 mUnk_00;
@@ -20,12 +21,10 @@ typedef struct Unk020cac04 {
 } Unk020cac04;
 extern Unk020cac04 data_ov000_020cac04;
 
-typedef struct Unk020cc164 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-} Unk020cc164;
-extern Unk020cc164 data_ov000_020cc164;
+extern UnkStruct_020391e8 data_ov000_020cc164;
+extern UnkStruct_020391e8 data_ov000_020cc170;
+extern UnkStruct_020391e8 data_ov000_020cc17c;
+extern UnkStruct_020391e8 data_ov000_020cc188;
 
 struct Unk020ca8b8;
 class UnkStruct_020a4820;

@@ -333,7 +333,7 @@ void func_ov000_020bf88c(Unk020c090cA *a, s32 b) {
 }
 
 void func_ov000_020bf8d8(Unk020c090cA *a, s32 b) {
-    Unk020cc164 *p;
+    UnkStruct_020391e8 *p;
 
     if (func_ov000_020be144(a, b) == 0) {
         data_ov000_020cc150[b].mUnk_0 = data_ov000_020cc164.mUnk_04;

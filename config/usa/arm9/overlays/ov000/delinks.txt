@@ -245,3 +245,15 @@ src/ov000/code_020c2fdc.cpp:
 // provisional: file name and boundaries
 src/ov000/code_020c3144.cpp:
     .init       start:0x020c3144 end:0x020c3194
+
+// provisional: file name and boundaries
+src/ov000/code_020c3194.cpp:
+    .init       start:0x020c3194 end:0x020c341c
+
+// provisional: file name and boundaries
+src/ov000/code_020c341c.cpp:
+    .init       start:0x020c341c end:0x020c356c
+
+// provisional: file name and boundaries
+src/ov000/code_020c4d64.cpp:
+    .init       start:0x020c4d64 end:0x020c4e84

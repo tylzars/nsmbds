@@ -78,7 +78,7 @@ extern u8 data_ov000_020ca880;
 extern u32 data_ov000_020ca8c0;
 extern s32 data_02088bd4;
 extern u8 data_02085a60;
-extern u8 data_ov000_020cc14c[];
+extern UnkStruct_020030d8 data_ov000_020cc14c[2];
 
 void func_ov000_020bd6b4(UnkStruct_020bdc78 *a);
 void func_ov000_020bd870(UnkStruct_020bdc78 *a, s32 b);
