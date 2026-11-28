@@ -5,7 +5,7 @@
 
 void func_ov010_020e650c(void);
 void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
-void func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
+BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 BOOL func_ov010_020e65b4(void);
 void func_ov010_020e694c(void);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s16 d, UnkStruct_02039208 *e, s32 f);

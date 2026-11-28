@@ -33,8 +33,8 @@ void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f
     data_ov010_0212a420->func_ov010_020e6764(a, b, c, d, e, f);
 }
 
-void func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c) {
-    data_ov010_0212a420->func_ov010_020e6764(a, b, 0, 0, c, 0);
+BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c) {
+    return data_ov010_0212a420->func_ov010_020e6764(a, b, 0, 0, c, 0);
 }
 
 BOOL func_ov010_020e65b4(void) {
