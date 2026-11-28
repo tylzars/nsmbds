@@ -932,9 +932,21 @@ public:
         func_ov127_0209d2b8();
     }
     void func_ov127_0209d2b8();
+    void func_ov127_0209d094();
 
-    /* 00 */ u8 pad_00[0xc8];
+    /* 00 */ u8 pad_00[0xa0];
+    /* a0 */ s32 mUnk_a0;
+    /* a4 */ s32 mUnk_a4;
+    /* a8 */ s32 mUnk_a8;
+    /* ac */ s32 mUnk_ac;
+    /* b0 */ s32 mUnk_b0;
+    /* b4 */ s32 mUnk_b4;
+    /* b8 */ u8 pad_b8[0xc];
+    /* c4 */ u16 mUnk_c4;
+    /* c6 */ u8 pad_c6[0x2];
 };
+
+void func_ov127_020986e4(void);
 
 class UnkStruct_02138bc8 : public UnkStruct_0203d2d0 {
 public:
@@ -976,7 +988,8 @@ public:
     /* 3dc */ UnkStruct_0212a2a0 mUnk_3dc;
     /* 424 */ UnkStruct_02023180 mUnk_424;
     /* c18 */ Unk02138bb0A mUnk_c18;
-    /* c28 */ u8 pad_c28[0xc];
+    /* c28 */ u8 mUnk_c28[4];
+    /* c2c */ u8 pad_c2c[0x8];
     /* c34 */ s32 mUnk_c34;
     /* c38 */ s32 mUnk_c38;
     /* c3c */ s32 mUnk_c3c;
@@ -1001,7 +1014,7 @@ public:
     /* c73 */ u8 mUnk_c73;
     /* c74 */ u8 mUnk_c74;
     /* c75 */ u8 mUnk_c75;
-    /* c76 */ u8 pad_c76[0x1];
+    /* c76 */ u8 mUnk_c76;
     /* c77 */ u8 mUnk_c77;
     /* c78 */ u8 mUnk_c78;
     /* c79 */ u8 pad_c79[0x1];
@@ -1010,7 +1023,10 @@ public:
     /* c7c */ u8 mUnk_c7c;
     /* c7d */ u8 pad_c7d[0xc];
     /* c89 */ u8 mUnk_c89[4];
-    /* c8d */ u8 pad_c8d[0x17];
+    /* c8d */ u8 mUnk_c8d[4];
+    /* c91 */ u8 mUnk_c91[4];
+    /* c95 */ u8 mUnk_c95[4];
+    /* c99 */ u8 pad_c99[0xb];
 };
 
 class UnkStruct_02138c98 : public UnkStruct_0203d2d0 {
@@ -1081,12 +1097,12 @@ public:
 
     /* 5c */ u8 pad_5c[0x8];
     /* 64 */ UnkStruct_02123c30 mUnk_64[4];
-    /* 1a4 */ void *mUnk_1a4;
-    /* 1a8 */ void *mUnk_1a8;
+    /* 1a4 */ s32 mUnk_1a4;
+    /* 1a8 */ s32 mUnk_1a8;
     /* 1ac */ s32 mUnk_1ac;
-    /* 1b0 */ void *mUnk_1b0;
-    /* 1b4 */ void *mUnk_1b4;
-    /* 1b8 */ void *mUnk_1b8;
+    /* 1b0 */ s32 mUnk_1b0;
+    /* 1b4 */ s32 mUnk_1b4;
+    /* 1b8 */ s32 mUnk_1b8;
     /* 1bc */ s32 mUnk_1bc;
     /* 1c0 */ s32 mUnk_1c0;
     /* 1c4 */ u8 mUnk_1c4;
@@ -1484,6 +1500,10 @@ extern u8 data_ov130_02138ce0[];
 extern u8 data_ov130_02138cec[];
 
 extern u8 data_ov130_02138cfc[];
+
+extern u16 data_ov130_02138d0c[];
+
+extern u8 data_ov130_0213acac[];
 
 extern u32 data_ov130_02137c90[];
 

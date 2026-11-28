@@ -144,4 +144,4 @@ void func_0200e7b8(u32 p);
 s32 func_0200e7ac(u32 p);
 void func_0200e798(void);
 void func_0200e748(void);
-void func_0200e73c(void);
+BOOL func_0200e73c(void);

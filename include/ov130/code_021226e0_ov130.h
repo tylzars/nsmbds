@@ -34,7 +34,7 @@ s32 func_ov130_02122f30(void *a, u32 b, s32 c);
 void func_ov130_02122f60(void);
 void func_ov130_02122f74(s32 a);
 void func_ov130_02122f84(s32 a, u8 b);
-void func_ov130_02123108(s32 a, s32 b, s16 c);
+s32 func_ov130_02123108(s32 a, s32 b, s16 c);
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
 void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e);

@@ -460,6 +460,6 @@ void func_0200e748(void) {
     data_02088a48 = 0;
 }
 
-void func_0200e73c(void) {
-    func_02011058();
+BOOL func_0200e73c(void) {
+    return func_02011058();
 }

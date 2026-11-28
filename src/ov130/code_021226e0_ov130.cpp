@@ -397,8 +397,8 @@ void func_ov130_02122f84(s32 a, u8 b) {
     data_ov130_02139630 = 0;
 }
 
-void func_ov130_02123108(s32 a, s32 b, s16 c) {
-    func_ov130_02123178(a, 1, b, c);
+s32 func_ov130_02123108(s32 a, s32 b, s16 c) {
+    return func_ov130_02123178(a, 1, b, c);
 }
 
 // non-matching: d in r5 (mov r5, r3 at +0x8) and v1 in r4 (mov r4, r0 after the func_ov130_02123178 call), not d in r4
