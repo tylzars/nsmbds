@@ -34,7 +34,7 @@ public:
     UnkStruct_0212dec0();
     virtual ~UnkStruct_0212dec0();
     BOOL func_ov011_0212de44(u8 a);
-    void func_ov011_0212dc68(s32 a, BOOL b);
+    void func_ov011_0212dc68(s32 a, BOOL b, s32 c);
     BOOL func_ov011_0212dce4(BOOL a, u32 b, u32 c, u16 d, u16 e, BOOL f);
 
     /* 04 */ UnkStruct_02019948 mUnk_04;

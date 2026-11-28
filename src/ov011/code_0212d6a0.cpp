@@ -107,7 +107,7 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u16 d, u16 e,
     return 1;
 }
 
-void UnkStruct_0212dec0::func_ov011_0212dc68(s32 a, BOOL b) {
+void UnkStruct_0212dec0::func_ov011_0212dc68(s32 a, BOOL b, s32 c) {
     Unk0212e5b4 *r;
 
     mUnk_c1 = a;
