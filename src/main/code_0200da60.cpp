@@ -1,5 +1,24 @@
 #include "main/code_0200da60.h"
 
+extern "C" {
+extern char SDK_OVERLAY_OV001_ID[];
+extern char SDK_OVERLAY_OV002_ID[];
+extern char SDK_OVERLAY_OV004_ID[];
+extern char SDK_OVERLAY_OV005_ID[];
+extern char SDK_OVERLAY_OV006_ID[];
+extern char SDK_OVERLAY_OV007_ID[];
+extern char SDK_OVERLAY_OV008_ID[];
+extern char SDK_OVERLAY_OV009_ID[];
+extern char SDK_OVERLAY_OV010_ID[];
+extern char SDK_OVERLAY_OV011_ID[];
+extern char SDK_OVERLAY_OV052_ID[];
+extern char SDK_OVERLAY_OV054_ID[];
+extern char SDK_OVERLAY_OV126_ID[];
+extern char SDK_OVERLAY_OV127_ID[];
+extern char SDK_OVERLAY_OV128_ID[];
+extern char SDK_OVERLAY_OV129_ID[];
+}
+
 static inline BOOL func_0200e0f8_inline(void) {
     return (data_020887f8 != 0 && func_02046bb4() != 0) || (data_0208883c & 0x2000) != 0;
 }
@@ -82,17 +101,16 @@ void func_0200e50c(void) {
 void func_0200e508(void) {
 }
 
-// non-matching: movne r0, #128 @ 0x80, mov r0, #126 @ 0x7e and mov r0, #1, not ldrne r0, [pc, #128], ldr r0, [pc, #32] and ldr r0, [pc, #24]; ldr r0, [pc, #20] @ 0x9c, not ldr r0, [pc, #28] @ 0xa4; size 0xa0 vs 0xac
 s32 func_0200e45c(s32 a) {
     if (func_0202334c(a) != 0) {
-        return 0x80;
+        return (s32) SDK_OVERLAY_OV128_ID;
     }
     if (func_02023328(a) != 0) {
         return -1;
     }
     switch (a) {
         case 0x153:
-            return 0x7e;
+            return (s32) SDK_OVERLAY_OV126_ID;
 
         case 0x14a:
 
@@ -107,49 +125,40 @@ s32 func_0200e45c(s32 a) {
         case 0x151:
 
         case 0x152:
-            return (u16) ((s8) 0x81);
+            return (s32) SDK_OVERLAY_OV129_ID;
 
         case 0x146:
-            return 1;
+            return (s32) SDK_OVERLAY_OV001_ID;
     }
 
     return -1;
 }
 
-// non-matching: mov r1, #9, mov r1, #4, mov r1, #5 through mov r1, #10, then mov r0, #52 @ 0x34, not ldr r1, [pc, #72] and the following pool loads through ldr r1, [pc, #40] then mov r0, r1; ldr r1, [pc, #108], not [pc, #76]; size 0xd0 vs 0xd4
 s32 func_0200e388(s32 a) {
     s32 r = -1;
-    u32 b;
-    u16 c;
-    u32 d;
-    u16 e;
     switch (a) {
         case 0:
-            d = (u16) r;
-            r = 1;
-            c = d;
-            b = c;
-            r = b;
+            r = (s32) SDK_OVERLAY_OV001_ID;
             break;
 
         case 4:
-            r = 9;
+            r = (s32) SDK_OVERLAY_OV009_ID;
             break;
 
         case 14:
-            r = 4;
+            r = (s32) SDK_OVERLAY_OV004_ID;
             break;
 
         case 11:
-            r = 5;
+            r = (s32) SDK_OVERLAY_OV005_ID;
             break;
 
         case 16:
-            r = 6;
+            r = (s32) SDK_OVERLAY_OV006_ID;
             break;
 
         case 17:
-            r = 7;
+            r = (s32) SDK_OVERLAY_OV007_ID;
             break;
 
         case 7:
@@ -159,26 +168,24 @@ s32 func_0200e388(s32 a) {
         case 9:
 
         case 12:
-            r = 8;
+            r = (s32) SDK_OVERLAY_OV008_ID;
             break;
 
         case 2:
-            r = 2;
+            r = (s32) SDK_OVERLAY_OV002_ID;
             break;
 
         case 3:
 
         case 13:
-            r = 10;
+            r = (s32) SDK_OVERLAY_OV010_ID;
             break;
 
         case 6:
-            return 0x34;
+            r = (s32) SDK_OVERLAY_OV052_ID;
+            break;
     }
-
-    e = (s16) r;
-    e = (s8) e;
-    return e;
+    return r;
 }
 
 BOOL func_0200e360(s32 a) {
@@ -195,20 +202,16 @@ void func_0200e33c(s32 a) {
     func_020094b8(a);
 }
 
-// non-matching: and r0, r5, #255 @ 0xff, and r0, r4, #255 with cmp r0, #9, cmp r4, #5 and cmp r4, #8, not ldr r0, [pc, #180] before each cmp r4, r0; mov r0, #11, mov r0, #52 and mov r0, #54,
-// not ldr r0 pool loads followed by bl 0x120; size 0xd8 vs 0xfc
 s32 func_0200e240(s32 a) {
-    u8 c;
     s32 r = func_0200e388(a);
-    s64 b;
     if (r != -1) {
-        b = (s64) 10;
-        if (r == (c = (s64) c) || (u8) r == 9 || r == 5 || r == 8) {
-            func_0200e360(0xb);
+        if (r == (s32) SDK_OVERLAY_OV010_ID || r == (s32) SDK_OVERLAY_OV009_ID || r == (s32) SDK_OVERLAY_OV005_ID ||
+            r == (s32) SDK_OVERLAY_OV008_ID) {
+            func_0200e360((s32) SDK_OVERLAY_OV011_ID);
             if (func_0200e198_inline()) {
-                func_0200e360(0x34);
+                func_0200e360((s32) SDK_OVERLAY_OV052_ID);
             } else {
-                func_0200e360(0x36);
+                func_0200e360((s32) SDK_OVERLAY_OV054_ID);
             }
         }
         func_0200e360(r);
@@ -219,36 +222,28 @@ s32 func_0200e240(s32 a) {
     return 2;
 }
 
-// non-matching: cmp r4, #10, and r0, r0, #255 @ 0xff with cmp r0, #9, cmp r4, #5 and and r0, r5, #255 with cmp r4, r0, not ldr r0, [pc, #100] before each cmp r4, r0; mov r0, #52, mov r0, #54 and mov r0, #11,
-// not ldr r0 pool loads followed by bl 0x1a4; size 0x88 vs 0xa8
 void func_0200e198(s32 a) {
     s32 r = func_0200e388(a);
-    s8 b;
-    u32 c;
     if (r == -1) {
         return;
     }
     func_0200e33c(r);
-    c = (u8) r;
-    if (r == 10 || (u8) c == 9 || r == 5 || r == (u8) b) {
+    if (r == (s32) SDK_OVERLAY_OV010_ID || r == (s32) SDK_OVERLAY_OV009_ID || r == (s32) SDK_OVERLAY_OV005_ID ||
+        r == (s32) SDK_OVERLAY_OV008_ID) {
         if (func_0200e198_inline()) {
-            func_0200e33c(0x34);
+            func_0200e33c((s32) SDK_OVERLAY_OV052_ID);
         } else {
-            func_0200e33c(0x36);
+            func_0200e33c((s32) SDK_OVERLAY_OV054_ID);
         }
-        func_0200e33c(0xb);
+        func_0200e33c((s32) SDK_OVERLAY_OV011_ID);
     }
-    b = (s8) 8;
 }
 
-// non-matching: mov r0, #127 @ 0x7f before the first bl, not ldr r0, [pc, #92] @ 0x94; ldr r0, [pc, #52] @ 0x98, not ldr r0, [pc, #56] @ 0x9c, before ldrh r0, [r0]; size 0x9c vs 0xa0
 s32 func_0200e0f8(s32 a) {
     s32 r = func_0200e45c(a);
-    u32 b;
     if (r != -1) {
-        b = (s8) 0x81;
-        if (r == (u16) ((s8) 0x80) || r == (u16) b) {
-            func_0200e360(0x7f);
+        if (r == (s32) SDK_OVERLAY_OV128_ID || r == (s32) SDK_OVERLAY_OV129_ID) {
+            func_0200e360((s32) SDK_OVERLAY_OV127_ID);
         }
         func_0200e360(r);
         if (func_0200e0f8_inline()) {
@@ -258,29 +253,14 @@ s32 func_0200e0f8(s32 a) {
     return 2;
 }
 
-enum Unk0200e0ac {
-    Unk0200e0ac_80 = 0x80,
-    Unk0200e0ac_81 = 0x81,
-    Unk0200e0ac_7f = 0x7f,
-    Unk0200e0ac_m1 = -1
-};
-
-// non-matching: ldr r0, [pc, #4] @ 0x40 before the last bl, not ldr r0, [pc, #12] @ 0x48 (a third pool word after the two at 0x40 and 0x44); size 0x48 vs 0x4c
 void func_0200e0ac(s32 a) {
-    Unk0200e0ac r = (Unk0200e0ac) func_0200e45c(a);
-    s32 b;
-    u32 d;
-    u16 e;
-    if (r == Unk0200e0ac_m1) {
+    s32 r = func_0200e45c(a);
+    if (r == -1) {
         return;
     }
     func_0200e33c(r);
-    e = (s8) Unk0200e0ac_80;
-    b = e;
-    d = (u16) ((s8) Unk0200e0ac_81);
-    if (r == b || r == d) {
-        func_0200e33c(e);
-        e = (s8) Unk0200e0ac_7f;
+    if (r == (s32) SDK_OVERLAY_OV128_ID || r == (s32) SDK_OVERLAY_OV129_ID) {
+        func_0200e33c((s32) SDK_OVERLAY_OV127_ID);
     }
 }
 

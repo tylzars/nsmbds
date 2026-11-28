@@ -285,7 +285,7 @@ BOOL UnkStruct_020cf544::func_ov010_020cf69c() {
     b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
     b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
     b.mUnk_08 = mUnk_9c.mUnk_08;
-    func_ov000_020a04c0(&a, (s32) &b, 1);
+    func_ov000_020a04c0(&a, &b, 1);
     s32 v2 = mUnk_3f4.mUnk_08;
     s32 v1 = data_ov010_02121488[mUnk_4f0];
     if (v1 == 0) {

@@ -417,8 +417,6 @@ void UnkStruct_020ce6c4::func_ov009_020d25bc() {
     }
 }
 
-// non-matching: mUnk_164[mUnk_68] is loaded with ldrb r1 and mov r0, #24, not ldrb r0 and mov r1, #24;
-// the mla at +0x7c, the ldr and the ands then use r0, not r1; 5 words differ (first +0x74)
 void UnkStruct_020ce6c4::func_ov009_020d2690() {
     if (mUnk_67 == 0) {
         if (mUnk_70 == 1) {
@@ -438,7 +436,7 @@ void UnkStruct_020ce6c4::func_ov009_020d2690() {
                 if ((mUnk_164[mUnk_68].mUnk_00 & 2) == 0) {
                     func_020131fc(4, 1);
                 } else {
-                    func_020131fc(func_02012934(), data_02088bdc.mUnk_20);
+                    func_020131fc(func_02012934(mUnk_68), data_02088bdc.mUnk_20);
                 }
                 data_02088f48.func_02007c44();
                 data_02088f48.func_02007bfc();

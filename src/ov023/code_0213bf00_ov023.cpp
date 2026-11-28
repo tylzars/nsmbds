@@ -146,8 +146,6 @@ BOOL UnkStruct_0213ec04::func_v3() {
 
 void UnkStruct_0213ec04::func_v12() {}
 
-// non-matching: ldr fp, [pc, #328] and ldr r4, [pc, #336] at +0x34 come before mov r7, sl, add r8, sl, r0 and
-// add r6, sl, #1012, not after them; 5 words differ (first +0x34)
 BOOL UnkStruct_0213ec04::func_v9() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;
@@ -165,7 +163,7 @@ BOOL UnkStruct_0213ec04::func_v9() {
             } else {
                 b.mUnk_06 = b.mUnk_06 + (mUnk_109e[i] >> 1);
             }
-            func_ov000_020a04c0(&a, (s32) &b, 1);
+            func_ov000_020a04c0(&a, &b, 1);
             func_02044814(&data_0208b6e8, a.mUnk_04, a.mUnk_08, a.mUnk_0c);
             func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
             mUnk_3f4[i].mUnk_60 = data_0208b6e8;

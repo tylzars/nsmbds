@@ -288,7 +288,7 @@ void func_0201293c(u8 a) {
     }
 }
 
-s32 func_02012934(void) {
+s32 func_02012934(s32 a) {
     return 9;
 }
 

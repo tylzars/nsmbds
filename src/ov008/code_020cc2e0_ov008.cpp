@@ -412,7 +412,7 @@ s32 UnkStruct_020e5830::func_ov008_020cc328() {
     } else if ((data_02087650[data_02087634].mUnk_02 & 1) != 0) {
         if (mUnk_68 < 3) {
             func_02012e08(mUnk_68, 0, &data_02088bdc);
-            func_020131fc(((s32(*)(s32)) func_02012934)(mUnk_68), data_02088bdc.mUnk_20);
+            func_020131fc(func_02012934(mUnk_68), data_02088bdc.mUnk_20);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 func_02012ee0(i, &data_02088bdc);

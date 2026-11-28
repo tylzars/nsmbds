@@ -352,7 +352,7 @@ void UnkStruct_020e7a3c::func_v3(s32 a) {
     v3.mUnk_04 = v1->mUnk_5c.mUnk_04;
     v3.mUnk_06 = v1->mUnk_5c.mUnk_06;
     v3.mUnk_08 = v1->mUnk_5c.mUnk_08;
-    func_ov000_020a04c0(&v2, (s32) &v3, 1);
+    func_ov000_020a04c0(&v2, &v3, 1);
     func_02044814(&data_0208b6e8, v2.mUnk_04, v2.mUnk_08, v2.mUnk_0c);
     func_02044888(&data_0208b6e8, v3.mUnk_06);
     func_02044a24(&data_0208b6e8, 0, 0x8000, 0);
@@ -463,7 +463,7 @@ void UnkStruct_020e7e78::func_v3(s32 a) {
     v3.mUnk_04 = v1->mUnk_5c.mUnk_04;
     v3.mUnk_06 = v1->mUnk_5c.mUnk_06;
     v3.mUnk_08 = v1->mUnk_5c.mUnk_08;
-    func_ov000_020a04c0(&v2, (s32) &v3, 1);
+    func_ov000_020a04c0(&v2, &v3, 1);
     func_02044814(&data_0208b6e8, v2.mUnk_04, v2.mUnk_08, v2.mUnk_0c);
     func_02044888(&data_0208b6e8, v3.mUnk_06);
     func_020448b4(&data_0208b6e8, v3.mUnk_04);

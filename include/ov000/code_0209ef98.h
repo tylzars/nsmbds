@@ -66,7 +66,7 @@ struct Unk02099b6c;
 void func_ov000_02099b6c(Unk02099b6c *a, Unk02099b6c *b);
 BOOL func_ov000_020a76d4(s32 a, s32 b);
 void func_ov000_020a04e4(u32 a);
-void func_ov000_020a04c0(void *a, s32 b, s32 c);
+void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov000_020a04b4(u32 a);
 void func_ov000_020a03cc(u32 a);
 void func_ov000_020a03ac(u32 a);

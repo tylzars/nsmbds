@@ -305,7 +305,7 @@ BOOL UnkStruct_0214ab14::func_v9() {
                 w.mUnk_04 = t4;
                 w.mUnk_06 = t6;
                 w.mUnk_08 = 0;
-                func_ov000_020a04c0(&v, (s32) &w, 1);
+                func_ov000_020a04c0(&v, &w, 1);
                 func_02044814(&data_0208b6e8, v.mUnk_04, v.mUnk_08, v.mUnk_0c);
                 func_02044888(&data_0208b6e8, w.mUnk_06);
                 func_02044a24(&data_0208b6e8, 0, 0x8000, 0);
@@ -325,7 +325,7 @@ BOOL UnkStruct_0214ab14::func_v9() {
             w.mUnk_06 = mUnk_6f4[i];
             w.mUnk_04 = 0;
             w.mUnk_08 = 0;
-            func_ov000_020a04c0(&v, (s32) &w, 1);
+            func_ov000_020a04c0(&v, &w, 1);
             func_02044814(&data_0208b6e8, v.mUnk_04, v.mUnk_08, v.mUnk_0c);
             func_020448e0(&data_0208b6e8, w.mUnk_04, w.mUnk_06, w.mUnk_08);
             u8 k = (mUnk_460 & (1 << i)) >> i;

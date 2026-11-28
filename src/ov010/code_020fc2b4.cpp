@@ -230,7 +230,7 @@ BOOL func_ov010_020fcacc(Unk02020608 *a) {
     v1.mUnk_04 = a->mUnk_a0;
     v1.mUnk_06 = *(u16 *) &a->mUnk_a2;
     v1.mUnk_08 = a->mUnk_a4;
-    func_ov000_020a04c0(&data_ov010_0212afc0, (s32) &v1, 1);
+    func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
     switch (a->mUnk_76c) {
         case 0x5d:
             data_ov010_0212afc0.mUnk_08 += 0x4000;

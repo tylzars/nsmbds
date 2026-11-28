@@ -7,7 +7,7 @@ void func_ov000_020a04e4(u32 a) {
     data_ov000_020ca858 = data_ov000_020c6c14[a];
 }
 
-void func_ov000_020a04c0(void *a, s32 b, s32 c) {
+void func_ov000_020a04c0(void *a, void *b, s32 c) {
     data_02039968(a, c);
 }
 

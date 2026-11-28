@@ -167,7 +167,7 @@ BOOL UnkStruct_021261d4::func_ov010_020de3a8() {
     if (mUnk_471 == 2) {
         a.mUnk_08 = a.mUnk_08 - 0x6000;
     }
-    func_ov000_020a04c0(&a, (s32) &b, 1);
+    func_ov000_020a04c0(&a, &b, 1);
     func_ov000_02099440();
     UnkStruct_020391e8 c(0);
     s16 d[2];

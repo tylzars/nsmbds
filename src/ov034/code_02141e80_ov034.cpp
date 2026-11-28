@@ -113,7 +113,7 @@ BOOL UnkStruct_02145214::func_v9() {
     b.mUnk_04 = v1;
     b.mUnk_06 = v2;
     b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
-    func_ov000_020a04c0(&a, (s32) &b, 1);
+    func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.mUnk_04, a.mUnk_08, a.mUnk_0c);
     func_ov000_02099440();
     func_02044888(&data_0208b6e8, b.mUnk_06);

@@ -80,7 +80,7 @@ BOOL UnkStruct_021291d0::func_v9() {
         v2.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
         v2.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
         v2.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
-        func_ov000_020a04c0(&v1, (s32) &v2, 1);
+        func_ov000_020a04c0(&v1, &v2, 1);
         func_01ff9010();
         G3_LoadMtx43(&data_02085b20);
         func_ov010_020f64ac(&mUnk_18c, &v1, 0);

@@ -95,5 +95,5 @@ void func_ov000_020adb50(Unk020bbbdcA *a, s32 b);
 void func_ov000_020ad270(Unk020bbbdcA *a, s32 b);
 void func_ov000_020ad690(Unk020bbbdcA *a, s32 b);
 void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
-void func_ov000_020a04c0(void *a, s32 b, s32 c);
+void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e);

@@ -314,7 +314,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131b70() {
     b.mUnk_04 = p;
     b.mUnk_06 = q;
     b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
-    func_ov000_020a04c0(&a, (s32) &b, 1);
+    func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.mUnk_04, a.mUnk_08, a.mUnk_0c);
     *(MtxFx43 *) ((u8 *) this + 0x180) = data_0208b6e8;
     mUnk_120.func_v3((Vec3 *) &mUnk_ec.mUnk_04);

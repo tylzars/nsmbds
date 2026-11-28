@@ -162,7 +162,7 @@ u32 func_0201289c(Unk02088e24 *a);
 s32 func_020128c4(void *a);
 void func_020128d8(Unk02088e24 *a);
 u32 func_020128fc(void);
-s32 func_02012934(void);
+s32 func_02012934(s32 a);
 void func_0201293c(u8 a);
 u32 func_020129b0(void);
 s32 func_02012a20(void);

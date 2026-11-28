@@ -353,7 +353,7 @@ BOOL UnkStruct_02126428::func_ov010_020e0764() {
     v2.mUnk_06 = v10;
     u16 v11 = mUnk_9c.mUnk_08;
     v2.mUnk_08 = v11;
-    func_ov000_020a04c0(&v1, (s32) &v2, 1);
+    func_ov000_020a04c0(&v1, &v2, 1);
     s32 v3 = 0;
     if (mUnk_2bd != 0) {
         v3 = 1;

@@ -112,7 +112,13 @@ public:
     /* 14 */ void *mUnk_14;
 };
 
-class UnkStruct_02039208 {
+struct Unk02039208A {
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+};
+
+class UnkStruct_02039208 : public Unk02039208A {
 public:
     UnkStruct_02039208();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
@@ -120,12 +126,16 @@ public:
         mUnk_08 = b;
         mUnk_0c = c;
     }
+    UnkStruct_02039208(const UnkStruct_02039208 &a) {
+        mUnk_04 = a.mUnk_04;
+        mUnk_08 = a.mUnk_08;
+        mUnk_0c = a.mUnk_0c;
+    }
     virtual ~UnkStruct_02039208() {
     }
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    void func_ov000_020a0aac_inline(const Unk02039208A &b) {
+        VEC_Add((Vec3 *) (Unk02039208A *) this, (Vec3 *) &b, (Vec3 *) (Unk02039208A *) this);
+    }
 };
 
 

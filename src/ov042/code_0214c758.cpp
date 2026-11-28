@@ -31,7 +31,7 @@ BOOL UnkStruct_0214bcec::func_ov042_0214c758() {
     if (e) {
         return 1;
     }
-    func_ov000_020a04c0(&v1, (s32) &v2, 1);
+    func_ov000_020a04c0(&v1, &v2, 1);
     func_ov000_02099440();
     func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
     func_02044888(&data_0208b6e8, v2.mUnk_06);

@@ -81,7 +81,7 @@ BOOL UnkStruct_0213d88c::func_v9() {
     if (mUnk_3d2 != 0) {
         b.mUnk_06 = mUnk_4ee;
     }
-    func_ov000_020a04c0(&a, (s32) &b, 1);
+    func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.mUnk_04, a.mUnk_08, a.mUnk_0c);
     func_02044888(&data_0208b6e8, b.mUnk_06);
     func_02044a24(&data_0208b6e8, 0, 0x8000, 0);

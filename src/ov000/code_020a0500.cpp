@@ -439,10 +439,8 @@ UnkStruct_02039208 UnkStruct_020986e0::func_ov000_020a0acc(UnkStruct_02039208 *a
     return r;
 }
 
-// non-matching: `add r0, r0, #96` and `mov r2, r0` with no `adds r2, r0, #92` / `addne r2, r2, #4` pair and no `adds
-// r0, r0, #92` / `addne r0, r0, #4` pair; size 0x18 vs 0x20
 void UnkStruct_020986e0::func_ov000_020a0aac(UnkStruct_02039208 *a) {
-    VEC_Add((Vec3 *) &mUnk_5c.mUnk_04, (Vec3 *) &a->mUnk_04, (Vec3 *) &mUnk_5c.mUnk_04);
+    mUnk_5c.func_ov000_020a0aac_inline(*a);
 }
 
 void UnkStruct_020986e0::func_ov000_020a0a70() {

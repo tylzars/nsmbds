@@ -308,28 +308,27 @@ u16 func_0200b0f0(s32 a) {
     return data_020cae98[a];
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, lr} with no sub sp, sp, #36 at entry and no add sp, sp, #36 before the pops,
-// not push {r4, r5, r6, r7, r8, r9, lr} with the frame; `ldr ip, [pc, #172]` is at +0x1c and the sums use other registers (`add r5, lr, ip`); size 0xe4 vs 0xf0
+// non-matching: same size, frame (sub sp, sp, #36) and push; 28 words differ from +0xc to +0x7c: data_020ca8d0 is
+// loaded at +0x2c into r2, not at +0x40 into ip; the data_020cad94 pool word at +0x20 into ip, not at +0x4c into r5;
+// no add r6, r5 of 0x50000 right after ldr r5, [r1, #8]; the sums before the first compare use other registers
 BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     s32 w;
     s32 r;
-    s32 p;
-    s32 q;
-
+    u32 f = data_020ca8d0;
     w = b->mUnk_08 + 0x50000;
     if ((u8) (data_0208b168[0]->mUnk_02 & 8)) {
         r = b->mUnk_0c + 0xc0000;
     } else {
         r = b->mUnk_0c + 0x100000;
     }
-    p = -(a->mUnk_08 + b->mUnk_04 + r + data_020cad94[c]);
-    q = a->mUnk_04 + b->mUnk_00 - w - data_020cae1c[c];
-    if (!(data_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
-        if ((u32) (q + w * 2) > (u32) (data_020cada4[c] + w * 2)) {
+    UnkStruct_02039208 o(w, r, 0);
+    UnkStruct_02039208 u(a->mUnk_04 + b->mUnk_00 - o.mUnk_04 - data_020cae1c[c], -(a->mUnk_08 + b->mUnk_04 + o.mUnk_08 + data_020cad94[c]), 0);
+    if (!(f & 0x1000) && func_0200b0f0(d) != 0x27) {
+        if ((u32) (u.mUnk_04 + o.mUnk_04 * 2) > (u32) (data_020cada4[c] + o.mUnk_04 * 2)) {
             return 1;
         }
     }
-    return (u32) (p + r * 2) > (u32) (data_020cad8c[c] + r * 2);
+    return (u32) (u.mUnk_08 + o.mUnk_08 * 2) > (u32) (data_020cad8c[c] + o.mUnk_08 * 2);
 }
 
 BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
