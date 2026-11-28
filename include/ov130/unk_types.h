@@ -1234,15 +1234,19 @@ public:
     /* 420 */ UnkStruct_02132210 mUnk_420;
     /* 468 */ UnkStruct_02132210 mUnk_468;
     /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ u8 pad_4b4[0x8];
+    /* 4b4 */ s32 mUnk_4b4;
+    /* 4b8 */ s32 mUnk_4b8;
     /* 4bc */ s32 mUnk_4bc;
-    /* 4c0 */ u8 pad_4c0[0x8];
+    /* 4c0 */ u8 pad_4c0[0x4];
+    /* 4c4 */ u16 mUnk_4c4;
+    /* 4c6 */ s16 mUnk_4c6;
     /* 4c8 */ u8 mUnk_4c8;
-    /* 4c9 */ u8 pad_4c9[0x2];
+    /* 4c9 */ u8 mUnk_4c9;
+    /* 4ca */ u8 mUnk_4ca;
     /* 4cb */ u8 mUnk_4cb;
-    /* 4cc */ u8 pad_4cc[0x1];
+    /* 4cc */ s8 mUnk_4cc;
     /* 4cd */ u8 mUnk_4cd;
-    /* 4ce */ u8 pad_4ce[0x1];
+    /* 4ce */ u8 mUnk_4ce;
     /* 4cf */ u8 mUnk_4cf[5][6];
     /* 4ed */ u8 pad_4ed[0x3];
 };
@@ -1471,7 +1475,7 @@ extern u8 data_ov130_02138b4c[];
 
 extern s32 data_ov130_02138b50[];
 
-s32 func_ov130_021374a0(void);
+u8 func_ov130_021374a0(void);
 
 s32 func_ov130_021374c8(void);
 

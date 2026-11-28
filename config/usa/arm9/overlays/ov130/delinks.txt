@@ -161,12 +161,20 @@ src/ov130/code_02130ef8_ov130.cpp:
     .init       start:0x02137d74 end:0x02137d8c
 
 // provisional: file name and boundaries
+src/ov130/code_021316e4_ov130.cpp:
+    .text       start:0x021316e4 end:0x02131f44
+
+// provisional: file name and boundaries
 src/ov130/code_02131f44_ov130.cpp:
     .text       start:0x02131f44 end:0x02132cd0
 
 // provisional: file name and boundaries
 src/ov130/code_02132cd0_ov130.cpp:
     .text       start:0x02132cd0 end:0x02133578
+
+// provisional: file name and boundaries
+src/ov130/code_02133578_ov130.cpp:
+    .text       start:0x02133578 end:0x02133c84
 
 // provisional: file name and boundaries
 src/ov130/code_02133c84_ov130.cpp:

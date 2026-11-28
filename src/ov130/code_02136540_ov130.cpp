@@ -445,7 +445,7 @@ void func_ov130_02137490(s32 a) {
     data_ov130_0213b338 = a;
 }
 
-s32 func_ov130_021374a0(void) {
+u8 func_ov130_021374a0(void) {
     return data_ov130_0213b33c == data_020887f0;
 }
 
