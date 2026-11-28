@@ -7979,3 +7979,5 @@ alias _ZN18UnkStruct_02138af819func_ov130_02128e30Ev _Z19func_ov130_02128e30v 0
 alias func_ov130_02125c28 _Z19func_ov130_02125c28iPviiiiiiii 0
 alias func_ov130_02128fb8 _ZN18UnkStruct_02138af87func_v6Ev 0
 alias func_ov130_0212993c _ZN18UnkStruct_02138af87func_v0Ev 0
+
+alias func_ov130_0212a758 _ZN18UnkStruct_0212aec47func_v3Ev 0
