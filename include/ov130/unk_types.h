@@ -1301,6 +1301,10 @@ extern s16 data_ov130_02138e40[];
 
 extern u8 data_0208ae0c;
 
+extern u16 data_0208ae28;
+
+void func_020189a8(u32 a, u32 b, u32 c, u32 d);
+
 extern s16 data_0208b5b4;
 
 typedef struct Unk0208b604 {

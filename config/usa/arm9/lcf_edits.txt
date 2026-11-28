@@ -8062,3 +8062,6 @@ alias func_ov128_020d30e8 _ZN18UnkStruct_020d0f3c19func_ov128_020d30e8Ei 0
 
 alias func_ov130_021316e4 _ZN18UnkStruct_02138de47func_v0Ev 0
 alias func_ov130_02133578 _ZN18UnkStruct_02138f3c7func_v6Ev 0
+
+alias _Z13func_020189a8jjjj func_020189a8 0
+alias func_ov130_02133c9c _ZN18UnkStruct_02138f3c7func_v0Ev 0
