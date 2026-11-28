@@ -34,7 +34,7 @@ public:
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 pad_18[4];
     /* 1c */ s16 mUnk_1c;
-    /* 1e */ u8 pad_1e[2];
+    /* 1e */ s16 mUnk_1e;
     /* 20 */ u8 mUnk_20;
     /* 21 */ u8 mUnk_21;
     /* 22 */ u8 mUnk_22;

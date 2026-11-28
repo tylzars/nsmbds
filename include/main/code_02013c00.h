@@ -1,6 +1,7 @@
 #pragma once
 
 #include "main/code_020148b4.h"
+#include "main/code_02019c88.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200bed4.h"
 #include "main/code_0200ce10.h"
@@ -72,7 +73,7 @@ struct Unk02020608 {
     /* 00c */ u8 pad_00c[0x50];
     /* 05c */ UnkStruct_02039208 mUnk_5c;
     /* 06c */ UnkStruct_02039208 mUnk_6c;
-    /* 07c */ u8 pad_07c[0x8c - 0x7c];
+    /* 07c */ UnkStruct_02039208 mUnk_7c;
     /* 08c */ UnkStruct_02039208 mUnk_8c;
     /* 09c */ u8 pad_09c[0xa0 - 0x9c];
     /* 0a0 */ u16 mUnk_a0;
@@ -270,7 +271,9 @@ struct Unk02020608 {
     /* 840 */ void (*mUnk_840)(Unk02020608 *);
     /* 844 */ u8 pad_844[0x8b8 - 0x844];
     /* 8b8 */ u8 mUnk_8b8;
-    /* 8b9 */ u8 pad_8b9[0x8e8 - 0x8b9];
+    /* 8b9 */ u8 pad_8b9[0x8c4 - 0x8b9];
+    /* 8c4 */ UnkStruct_0201a544 mUnk_8c4;
+    /* 8e0 */ u8 pad_8e0[0x8e8 - 0x8e0];
     /* 8e8 */ s32 mUnk_8e8;
     /* 8ec */ s32 mUnk_8ec;
     /* 8f0 */ s32 mUnk_8f0;
@@ -346,7 +349,14 @@ struct Unk02020608 {
     /* b0c */ s32 mUnk_b0c;
     /* b10 */ s32 mUnk_b10;
     /* b14 */ s32 mUnk_b14;
-    /* b18 */ u8 pad_b18[0xb70 - 0xb18];
+    /* b18 */ u8 pad_b18[0xb48 - 0xb18];
+    /* b48 */ s32 mUnk_b48;
+    /* b4c */ u8 pad_b4c[4];
+    /* b50 */ s16 mUnk_b50;
+    /* b52 */ s16 mUnk_b52;
+    /* b54 */ s16 mUnk_b54;
+    /* b56 */ s16 mUnk_b56;
+    /* b58 */ u8 pad_b58[0xb70 - 0xb58];
     /* b70 */ s16 mUnk_b70;
     /* b72 */ s16 mUnk_b72;
     /* b74 */ u8 pad_b74[2];
