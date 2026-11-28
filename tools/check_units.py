@@ -89,9 +89,14 @@ def check_module(module, linked):
             with open(obj, "rb") as f:
                 elf = ELFFile(f)
                 kind = "STT_OBJECT" if data_only else "STT_FUNC"  # a data unit holds objects, a code unit functions
-                defined = {sym.name for sym in elf.get_section_by_name(".symtab").iter_symbols()
-                           if sym["st_info"]["type"] == kind and sym["st_shndx"] != "SHN_UNDEF"
-                           and not sym.name.startswith(("$", "@", "."))}
+                syms_ = [sym for sym in elf.get_section_by_name(".symtab").iter_symbols()
+                         if sym["st_info"]["type"] == kind and sym["st_shndx"] != "SHN_UNDEF"
+                         and not sym.name.startswith(("$", "@", "."))]
+                defined = {sym.name for sym in syms_}
+                # the copies mwcc emits of another class's inline functions (STB_WEAK, or its processor-specific
+                # bind 13/14): the link keeps one of them, wherever the ROM has it, so they are no unit problem
+                weak = {sym.name for sym in syms_ if sym["st_info"]["bind"] == "STB_WEAK"
+                        or isinstance(sym["st_info"]["bind"], int) and sym["st_info"]["bind"] >= 13}
             if place and place[0] != ".text":
                 defined &= {place[0]}  # one function placed from a unit defining others
             # a data-only unit holds every data symbol in its range
@@ -99,7 +104,7 @@ def check_module(module, linked):
             if missing := sorted(names - defined - labels):
                 probs.append("in the range but not in the source: " + ", ".join(missing))
             variants = {XTOR.sub(r"\1?\2", n) for n in names}
-            extra = sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants)
+            extra = sorted(n for n in defined - names if XTOR.sub(r"\1?\2", n) not in variants and n not in weak)
             if done and linked is not None:
                 stripped = [n for n in extra if n not in linked]
                 extra = [n for n in extra if n in linked]
