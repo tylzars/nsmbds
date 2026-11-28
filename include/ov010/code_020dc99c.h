@@ -83,10 +83,73 @@ public:
     /* 566 */ u8 pad_566[2];
 };
 
+class UnkStruct_0209a0f4;
+class UnkStruct_021261d4;
+typedef BOOL (UnkStruct_021261d4::*Unk021261d4Fn)();
+
+struct Unk021261d4B {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
 class UnkStruct_021261d4 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021261d4();
+    virtual void func_ov000_0209a6d4(UnkStruct_0209a0f4 *a, s32 b);
+    virtual BOOL func_ov010_020de5ec(UnkStruct_020986e0 *a);
     void func_ov010_020dde70();
+    void func_ov010_020ddeec();
+    void func_ov010_020de06c();
+    void func_ov010_020de080(s32 a, u32 b);
+    void func_ov010_020de11c();
+    void func_ov010_020de1c8();
+    void func_ov010_020de1f8(s32 a, s32 b, s32 c, u8 d);
+    void func_ov010_020de248();
+    BOOL func_ov010_020de278();
+    void func_ov010_020de2d4();
+    void func_ov010_020de2d8();
+    BOOL func_ov010_020de3a8();
+    BOOL func_ov010_020de770(UnkStruct_020986e0 *a);
+    void func_ov010_020dee0c();
+    BOOL func_ov010_020def70();
+    BOOL func_ov010_020df05c();
+    BOOL func_ov010_020df358();
+    void func_ov010_020df374();
+    void func_ov010_020df3b0();
+    BOOL func_ov010_020df41c();
+    void func_ov010_020df504();
+    void func_ov010_020df520();
+    BOOL func_ov010_020df548();
+    BOOL func_ov010_020df644();
+    void func_ov010_020df754();
+    void func_ov010_020df7e8();
+    BOOL func_ov010_020df8b4();
+    BOOL func_ov010_020dfb94();
+    void func_ov010_020e04d0();
+    BOOL func_ov010_020e0558(Unk021261d4Fn a);
+
+    /* 3f4 */ UnkStruct_0200b39c mUnk_3f4;
+    /* 40c */ Unk021261d4Fn mUnk_40c;
+    /* 414 */ u8 pad_414[0x41c - 0x414];
+    /* 41c */ Unk020a47a0 mUnk_41c;
+    /* 438 */ Unk021261d4B mUnk_438;
+    /* 444 */ Unk021261d4B mUnk_444;
+    /* 450 */ Unk020abcfcB mUnk_450;
+    /* 460 */ u16 mUnk_460;
+    /* 462 */ u16 mUnk_462;
+    /* 464 */ u16 mUnk_464;
+    /* 466 */ u16 mUnk_466;
+    /* 468 */ u16 mUnk_468;
+    /* 46a */ u8 pad_46a[2];
+    /* 46c */ u8 mUnk_46c;
+    /* 46d */ u8 mUnk_46d;
+    /* 46e */ u8 mUnk_46e;
+    /* 46f */ u8 mUnk_46f;
+    /* 470 */ u8 mUnk_470;
+    /* 471 */ u8 mUnk_471;
+    /* 472 */ u8 mUnk_472;
+    /* 473 */ s8 mUnk_473;
 };
 
 extern Unk02125c9cFn data_ov010_02125c8c;
