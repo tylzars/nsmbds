@@ -1,4 +1,5 @@
 #include "ov127/code_0209af60_ov127.h"
+#include "ov127/code_0209c96c_ov127.h"
 
 void UnkStruct_020b7260::func_ov127_0209af60() {
     Unk020b7260A a[2];
