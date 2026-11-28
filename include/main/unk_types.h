@@ -191,6 +191,8 @@ typedef struct Unk02139604 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0xc];
+    /* 24 */ s32 mUnk_24;
 } Unk02139604;
 extern Unk02139604 data_ov130_02139604;
 

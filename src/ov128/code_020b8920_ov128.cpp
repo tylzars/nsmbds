@@ -196,7 +196,7 @@ void func_ov128_020b907c(s32 a, s32 b, s32 c, s32 d) {
     func_ov127_02099a64(data_ov128_02100dec[2], a, b, c, d);
 }
 
-s32 UnkStruct_020bb3b4::func_ov128_020b90b4() {
+s32 UnkStruct_020bb3b4::func_ov128_020b90b4(s32 a) {
     return mUnk_90;
 }
 
