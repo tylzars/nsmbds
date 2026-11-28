@@ -90,6 +90,10 @@ src/ov008/code_020d81d8.cpp:
     .text       start:0x020d81d8 end:0x020d8a0c
 
 // provisional: file name and boundaries
+src/ov008/code_020d8a0c.cpp:
+    .text       start:0x020d8a0c end:0x020d9dc8
+
+// provisional: file name and boundaries
 src/ov008/code_020d9dc8.cpp:
     .text       start:0x020d9dc8 end:0x020daaac
 
