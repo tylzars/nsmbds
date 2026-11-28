@@ -12,9 +12,9 @@ static inline BOOL func_ov010_02109614_inline3(Unk02020608 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
-// non-matching: e is ldr r0, [sl, #60] with the pool word in r3, not ldr r2 and the pool word in r0; w is in r0, not
-// r1; y is in r1 and the loaded c->mUnk_7a9 in r0, not r0 and r1; t is in r1, not r0; the rsb result and #12288 are in
-// r1 and r2, not r2 and r1; 81 words differ (first +0x74)
+// non-matching: y in r1 and the c->mUnk_7a9 temp in r0, not r0 and r1 (+0x2d0); both t in r1, not r0; g.mUnk_04 stored
+// before g.mUnk_08 with the rsb result and #12288 in r1 and r2, not #12288 in r1 stored first (+0x680, +0x73c,
+// +0x914); 64 words differ (first +0x2d0)
 void func_ov010_02109614(Unk02099b6c *a, Unk02099b6c *b) {
     Unk02020608 *c = (Unk02020608 *) a->mUnk_04;
     Unk02020608 *d = (Unk02020608 *) b->mUnk_04;
@@ -36,12 +36,13 @@ void func_ov010_02109614(Unk02099b6c *a, Unk02099b6c *b) {
     s32 k = b->mUnk_64[0];
     UnkStruct_020391e8 g(0);
     UnkStruct_0209ae88 *w = &a->mUnk_30;
-    UnkStruct_020391e8 h(w->mUnk_04, w->mUnk_08);
+    UnkStruct_020391e8 h(*(UnkStruct_020391e8 *) w);
     UnkStruct_02039208 *l = &c->mUnk_5c;
     UnkStruct_02039208 *m = &d->mUnk_5c;
+    s32 z = c->mUnk_5c.mUnk_0c;
     data_ov010_0212afe0.mUnk_04 = h.mUnk_04;
     data_ov010_0212afe0.mUnk_08 = h.mUnk_08;
-    data_ov010_0212afe0.mUnk_0c = c->mUnk_5c.mUnk_0c;
+    data_ov010_0212afe0.mUnk_0c = z;
     if ((c->mUnk_780 & 1) != 0 || (d->mUnk_780 & 1) != 0) {
         return;
     }

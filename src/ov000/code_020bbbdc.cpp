@@ -3,12 +3,12 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-// non-matching: a in r6, b in r5, c in r4 and d in sl, not sl, r9, r8 and r7,
-// with the temporaries in r9, r8 and r7 vs r6, r4 and r5 (add r9, r6, ip vs add r6, sl, ip);
-// at +0x320 add r8, r6, #1280 and add r9, r8, r0, lsl #2, not mov r3, #256 and add r1, r1, #1280; size 0xa78 vs 0xaa0
+// non-matching: +0x1e8 a->mUnk_5d0[c] row in r2, not r3, pool loads fp, r6, r4, r3, r2 at +0x200, not r2, r6, r4, r3;
+// +0x444 value in r1 and a + 0x400 in r0, not r0 and r1; j in r4 and &a->mUnk_7244[c] in fp, not fp and r4 (+0x6c8);
+// +0x784 smull fp, r7, r6, r4, not smull r7, r6, fp, r4; +0x7a8 cae60 load after the ldrh, not before; 43 words differ
 void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     UnkStruct_02039208 v;
-    u8 e;
+    u32 e;
     u32 f;
     u16 g;
     u32 h;
@@ -17,7 +17,6 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     s32 k;
     Unk0201f340 *p;
     u8 q;
-    Unk020bbbdcN *r;
     Unk020bbbdcT *t;
     Unk020bbbdcH *s0;
 
@@ -111,9 +110,8 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     a->mUnk_52a = 0;
     a->mUnk_52b = 7;
     for (g = 0; g < 3; g++) {
-        r = &a->mUnk_500[g];
-        r[1].mUnk_00 = 0x100;
-        r->mUnk_02 = 3;
+        (&a->mUnk_500[g])[1].mUnk_00 = 0x100;
+        a->mUnk_500[g].mUnk_02 = 3;
     }
     if (data_ov000_020cacbc == 0x17) {
         func_ov000_020b6ecc(a);
@@ -172,10 +170,12 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
         a->mUnk_7244[c].mUnk_00 = -0xc0000 - data_ov000_020cae74[c][0] - (p->mUnk_12 << 16);
     }
     f = func_0201f13c(e);
-    a->mUnk_47e[c].mUnk_00 = func_0201f2e0(f)->mUnk_0a;
+    u16 u = func_0201f2e0(f)->mUnk_0a;
+    a->mUnk_47e[c].mUnk_00 = u;
     a->mUnk_47e[c].mUnk_02 = func_0201f2e0(f)->mUnk_0c;
     h = func_0201f0f4(e);
-    a->mUnk_4ae[c].mUnk_00 = func_0201f220(h)->mUnk_0a_u16;
+    u = func_0201f220(h)->mUnk_0a_u16;
+    a->mUnk_4ae[c].mUnk_00 = u;
     data_ov000_020cae0c[c] = 0xff000000;
     data_ov000_020cadac[c] = 0xff000000;
     g = func_0201f220(h)->mUnk_02;
@@ -185,15 +185,17 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
         }
     }
     j = func_0201f160(e);
-    a->mUnk_7244[c].mUnk_08 = func_0201f340(j)->mUnk_00 << 12;
-    a->mUnk_7244[c].mUnk_0c = func_0201f340(j)->mUnk_04 << 12;
+    k = func_0201f340(j)->mUnk_00 << 12;
+    a->mUnk_7244[c].mUnk_08 = k;
+    k = func_0201f340(j)->mUnk_04 << 12;
+    a->mUnk_7244[c].mUnk_0c = k;
     a->mUnk_7244[c].mUnk_10 = func_0201f340(j)->mUnk_08 << 12;
     a->mUnk_7244[c].mUnk_14 = func_0201f340(j)->mUnk_0c << 12;
     a->mUnk_7244[c].mUnk_18 = a->mUnk_7244[c].mUnk_08;
     a->mUnk_7244[c].mUnk_1c = a->mUnk_7244[c].mUnk_0c;
     a->mUnk_71d8[c] = MUL_FIXED12_ROUNDED(data_ov000_020cae64[c][0] - data_ov000_020cae60[c][0], data_ov000_020c7b48[a->mUnk_47e[c].mUnk_00 & 0xf]);
     a->mUnk_71e0[c] = MUL_FIXED12_ROUNDED(data_ov000_020cae64[c][0] - data_ov000_020cae60[c][0], data_ov000_020c7b48[a->mUnk_4ae[c].mUnk_00 & 0xf]);
-    if (data_02085a7c == c) {
+    if (c == data_02085a7c) {
         func_ov000_020aeda0(a, c);
         func_ov000_020aea4c(a, c);
     }
@@ -220,7 +222,7 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     func_ov000_020adc74(a, b, q);
     a->mUnk_534[c] = 0;
     a->mUnk_53c[c] = 0;
-    if (data_02085a7c == c) {
+    if (c == data_02085a7c) {
         func_ov000_020aeb70(a, c);
         if (data_ov000_020cac94 != 0) {
             func_ov000_020b16a0(a, c);

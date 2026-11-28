@@ -1,7 +1,8 @@
 #include "ov000/code_020b42f0.h"
 
-// non-matching: str r1, [sp, #12] at +0x44 and the i counter at [sp, #8], not [sp, #16] and [sp, #12];
-// str r0, [sp, #24] and ldr r1, [sp, #24] around add r0, r9, #3072 at +0x2c4, not add r1, r9, #3072 recomputed with no spill; size 0xac4 vs 0xaa4
+// non-matching: 0x81 branch second loop m in r5, p in r4, not r4 and r5 (+0x3c8); +0x848 d->mUnk_00 and d->mUnk_04 in
+// r3 and r1, element and 1 - d->mUnk_04 in r3 and r0, not r1, r3, r0, r1; 0x83 branch third loop m in r5 and n in r4,
+// not r4 and r5 (+0x900); 25 words differ (first +0x3c8)
 void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk020b42f0B *d) {
     s32 l;
     s32 i;
@@ -88,7 +89,10 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
             a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04 - 1;
             a->mUnk_c0e = a->mUnk_c18 + e;
             l = d->mUnk_00[d->mUnk_08 - p - 1] + (1 - d->mUnk_04) * -3;
-            for (j = d->mUnk_04 - 1; j >= 0 && b + j >= 0; j--) {
+            for (j = d->mUnk_04 - 1; j >= 0; j--) {
+                if (b + j < 0) {
+                    break;
+                }
                 func_ov000_020b5634(this, a, l + 1);
                 func_ov000_020b597c(this, a);
                 if (a->mUnk_c0a != 0xffff) {
@@ -151,11 +155,12 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         s32 j;
         s32 m;
         for (o = 0; o < d->mUnk_08; o++) {
-            if (c + o >= a->mUnk_c1c) {
+            e = c + o;
+            if (e >= a->mUnk_c1c) {
                 break;
             }
             a->mUnk_c0c = a->mUnk_c16 + b;
-            a->mUnk_c0e = a->mUnk_c18 + c + o;
+            a->mUnk_c0e = a->mUnk_c18 + e;
             l = d->mUnk_00[o];
             for (j = 0; j < d->mUnk_04; j++) {
                 if (b + j >= a->mUnk_c1a) {
@@ -173,11 +178,12 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         if (b + d->mUnk_04 < a->mUnk_c1a && d->mUnk_18 != 0) {
             m = 0;
             for (o = 0; o < d->mUnk_08; o++) {
-                if (c + o >= a->mUnk_c1c) {
+                e = c + o;
+            if (e >= a->mUnk_c1c) {
                     break;
                 }
                 a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04;
-                a->mUnk_c0e = a->mUnk_c18 + c + o;
+                a->mUnk_c0e = a->mUnk_c18 + e;
                 l = d->mUnk_18[m];
                 func_ov000_020b4d94(this, a, &l, a->mUnk_c1a - b - d->mUnk_04);
                 m++;
@@ -194,11 +200,12 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         }
         m = 0;
         for (o = 0; o < d->mUnk_08; o++) {
-            if (c + o >= a->mUnk_c1c) {
+            e = c + o;
+            if (e >= a->mUnk_c1c) {
                 return;
             }
             a->mUnk_c0c = a->mUnk_c16;
-            a->mUnk_c0e = a->mUnk_c18 + c + o;
+            a->mUnk_c0e = a->mUnk_c18 + e;
             l = d->mUnk_0c[m];
             if (b > a->mUnk_c1a) {
                 func_ov000_020b4d94(this, a, &l, a->mUnk_c1a);
@@ -214,13 +221,17 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         s32 j;
         s32 m;
         for (n = 0; n < d->mUnk_08; n++) {
-            if (c + n >= a->mUnk_c1c) {
+            e = c + n;
+            if (e >= a->mUnk_c1c) {
                 break;
             }
             a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04 - 1;
-            a->mUnk_c0e = a->mUnk_c18 + c + n;
+            a->mUnk_c0e = a->mUnk_c18 + e;
             l = d->mUnk_00[n] + (1 - d->mUnk_04) * -3;
-            for (j = d->mUnk_04 - 1; j >= 0 && b + j >= 0; j--) {
+            for (j = d->mUnk_04 - 1; j >= 0; j--) {
+                if (b + j < 0) {
+                    break;
+                }
                 func_ov000_020b5634(this, a, l + 1);
                 func_ov000_020b597c(this, a);
                 if (a->mUnk_c0a != 0xffff) {
@@ -233,11 +244,12 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         if (b > 0 && d->mUnk_18 != 0) {
             m = 0;
             for (n = 0; n < d->mUnk_08; n++) {
-                if (c + n >= a->mUnk_c1c) {
+                e = c + n;
+            if (e >= a->mUnk_c1c) {
                     break;
                 }
                 a->mUnk_c0c = a->mUnk_c16;
-                a->mUnk_c0e = a->mUnk_c18 + c + n;
+                a->mUnk_c0e = a->mUnk_c18 + e;
                 l = d->mUnk_18[m];
                 if (b > a->mUnk_c1a) {
                     func_ov000_020b4d94(this, a, &l, -a->mUnk_c1a);
@@ -258,11 +270,12 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         }
         m = 0;
         for (n = 0; n < d->mUnk_08; n++) {
-            if (c + n >= a->mUnk_c1c) {
+            e = c + n;
+            if (e >= a->mUnk_c1c) {
                 return;
             }
             l = d->mUnk_0c[m];
-            a->mUnk_c0e = a->mUnk_c18 + c + n;
+            a->mUnk_c0e = a->mUnk_c18 + e;
             if (b + d->mUnk_04 < 0) {
                 a->mUnk_c0c = a->mUnk_c16;
                 func_ov000_020b4d94(this, a, &l, a->mUnk_c1a);

@@ -16,8 +16,6 @@ static inline void func_ov010_02107e44_inline3(UnkStruct_02039208 *a, s32 b, s32
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: if (b == 1) is moveq r6, #64 / r5, #16384 / r4, #16 then ldr r0, [sp, #8] then movne r6, #256 / r5 /
-// r4, not bne over mov r6, #64 / r5 / r4 and b, then mov r6, #256 / r5 / r4, then ldr r0, [sp, #8]; size 0xda0 vs 0xda8
 void func_ov010_02107e44(Unk02020608 *a, s32 b) {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
@@ -288,14 +286,17 @@ void func_ov010_02107e44(Unk02020608 *a, s32 b) {
             break;
     }
     s32 h, i, j;
-    if (b == 1) {
-        h = 0x40;
-        i = 0x4000;
-        j = 0x10;
-    } else {
-        h = 0x100;
-        i = 0x4000;
-        j = 0x1000;
+    switch (b) {
+        case 1:
+            h = 0x40;
+            i = 0x4000;
+            j = 0x10;
+            break;
+        default:
+            h = 0x100;
+            i = 0x4000;
+            j = 0x1000;
+            break;
     }
     if (b != 2 && (func_ov010_02107e44_inline1(a->mUnk_7ac, 3) || (u8) (s8) (a->mUnk_7ad - 3) <= 1)) {
         func_020437f4(&a->mUnk_7e8, g1, h, i, j);
