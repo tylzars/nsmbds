@@ -13,5 +13,5 @@ public:
     virtual s16 func_v3();
 
     /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ s16 mUnk_14;
+    /* 14 */ u16 mUnk_14;
 };

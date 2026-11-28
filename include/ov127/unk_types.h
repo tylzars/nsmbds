@@ -301,10 +301,6 @@ extern Unk020a710c data_ov127_020a746c[][3];
 extern Unk020a710c data_ov127_020a6e0c[][4];
 extern MtxFx43 data_ov127_020a6ddc;
 
-typedef struct Unk020b8778 {
-    /* 00 */ u8 pad_00[0x110];
-} Unk020b8778;
-extern Unk020b8778 *data_ov127_020b8778;
 
 typedef struct Unk020b8818 Unk020b8818;
 extern Unk020b8818 *data_ov127_020b8818;
@@ -421,7 +417,7 @@ public:
     UnkStruct_02125378D();
     virtual ~UnkStruct_02125378D();
     virtual void func_v2();
-    virtual void func_v3(s32 a);
+    virtual void func_v3(Vec3 *a);
     void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
     BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
 
@@ -430,7 +426,9 @@ public:
     /* 5c */ u8 pad_5c[0x4];
     /* 60 */ MtxFx43 mUnk_60;
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
-    /* 9c */ u8 pad_9c[0x10];
+    /* 9c */ u8 pad_9c[0x4];
+    /* a0 */ void *mUnk_a0;
+    /* a4 */ u8 pad_a4[0x8];
 };
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
@@ -439,6 +437,7 @@ void func_ov130_021377e8(Unk021395d0 *a, Unk021395d0 *b, Unk021395d0 *c);
 void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b);
 void func_ov130_02137b44(Unk021395d0 *a);
 
+void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void func_ov130_021232a8(s32 a);
 void func_ov130_02124a5c(void *a, u32 b);
 void func_ov130_021249ec(void *a, u32 b);

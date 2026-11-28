@@ -64,3 +64,7 @@ src/ov127/code_020a0c10_ov127.cpp:
 // provisional: file name and boundaries
 src/ov127/code_020a2064_ov127.cpp:
     .text       start:0x020a2064 end:0x020a34c4
+
+// provisional: file name and boundaries
+src/ov127/code_020a34c4_ov127.cpp:
+    .text       start:0x020a34c4 end:0x020a4948
