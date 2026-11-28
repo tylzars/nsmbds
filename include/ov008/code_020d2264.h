@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov008/code_020cd6e8.h"
+#include "ov011/unk_types.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02013c00.h"
 #include "main/code_02012638.h"
@@ -50,9 +51,20 @@ class UnkStruct_020dda80 {
 public:
     UnkStruct_020dda80();
     virtual ~UnkStruct_020dda80();
+    void func_ov008_020dd9f8(s32 a);
     void func_ov008_020dda80(s32 a, s32 b);
+    void func_ov008_020ddb90(s32 a);
+    void func_ov008_020ddbb4(MtxFx43 *a, Unk02018e74A *b);
+    BOOL func_ov008_020ddc28(u8 a, s32 b, s32 c);
 
-    /* 004 */ u8 pad_004[0x3d4];
+    /* 004 */ UnkStruct_0212db78 mUnk_004;
+    /* 3c8 */ s8 *mUnk_3c8;
+    /* 3cc */ s32 mUnk_3cc;
+    /* 3d0 */ s32 mUnk_3d0;
+    /* 3d4 */ u8 mUnk_3d4;
+    /* 3d5 */ s8 mUnk_3d5;
+    /* 3d6 */ s8 mUnk_3d6;
+    /* 3d7 */ u8 pad_3d7;
 };
 
 class UnkStruct_020d2264 : public UnkStruct_020a0edc {
