@@ -59,13 +59,13 @@ public:
     virtual ~UnkStruct_020a11a8();
     BOOL func_ov000_020a1154();
     virtual void func_v2();
-    virtual void func_v3();
+    virtual BOOL func_v3();
     virtual void func_v4();
     virtual void func_v5();
     virtual void func_v6();
     virtual void func_v7();
     virtual void func_ov000_0209da90(s32 a);
-    virtual void func_v9();
+    virtual BOOL func_v9();
     virtual BOOL func_ov000_0209da58();
     virtual void func_v11();
     virtual void func_v12();
@@ -76,7 +76,7 @@ public:
     virtual void func_v17();
     virtual void func_v18();
     virtual void func_v19();
-    virtual void func_v20();
+    virtual BOOL func_v20();
     virtual BOOL func_v21();
     virtual void func_v22();
     virtual void func_v23();

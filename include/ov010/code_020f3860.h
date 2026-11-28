@@ -28,15 +28,21 @@ extern Unk02121ec0 data_ov010_02121ec0[];
 extern Unk0212a86c data_ov010_0212a86c[];
 
 class UnkStruct_020f6528;
-typedef void (UnkStruct_020f6528::*Unk020f6528Fn)(UnkStruct_02039208 *);
+typedef void (UnkStruct_020f6528::*Unk020f6528Fn)(UnkStruct_02039208 *, u16);
 
 class UnkStruct_020f6528 {
 public:
     void func_ov010_020f6528(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
     void func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e);
+    void func_ov010_020f6798(UnkStruct_02039208 *a, u16 b);
+    void func_ov010_020f6b7c(UnkStruct_02039208 *a, u16 b);
+    void func_ov010_020f6d44(UnkStruct_02039208 *a, u16 b);
+    void func_ov010_020f6e80(UnkStruct_02039208 *a, u16 b);
+    void func_ov010_020f6fb4(UnkStruct_020391e8 *a, Unk0212a86c *b, s32 c, s32 d, UnkStruct_020391e8 *e);
 
     /* 000 */ Unk0212a86c mUnk_00[0x38];
-    /* 1c0 */ u8 pad_1c0[0x1dc - 0x1c0];
+    /* 1c0 */ Unk0212a86c *mUnk_1c0[6];
+    /* 1d8 */ Unk0212a86c **mUnk_1d8;
     /* 1dc */ Unk020f6528Fn mUnk_1dc;
     /* 1e4 */ s32 mUnk_1e4;
     /* 1e8 */ u8 mUnk_1e8;

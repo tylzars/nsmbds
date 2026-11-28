@@ -587,7 +587,7 @@ void func_ov010_020f64ac(void *a, UnkStruct_02039208 *b, u16 c) {
     v1.mUnk_04 &= -0x1000;
     v1.mUnk_0c = b->mUnk_0c;
     v1.mUnk_08 &= -0x1000;
-    (v2->*v2->mUnk_1dc)(&v1);
+    (v2->*v2->mUnk_1dc)(&v1, c);
 }
 
 // non-matching: `and r0, r3, #3` is in r0 and stored before the `ldr r0, [sp, #32]`, not `and r1, r3, #3` stored after
