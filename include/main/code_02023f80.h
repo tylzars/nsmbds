@@ -48,6 +48,7 @@ void func_0201846c(u32 a, u32 b, u32 c, u32 d, u32 e);
 void func_02023b30(u32 a, u32 b);
 void func_02023b44(u32 a, u32 b);
 void func_02023b58(u32 a, u32 b);
+void func_02023b6c(u32 a, u32 b);
 void func_02023b80(u32 a, u32 b);
 void func_02023bd0(void);
 void func_02024ee0(void);
