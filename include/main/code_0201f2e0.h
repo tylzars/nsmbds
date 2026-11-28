@@ -34,6 +34,8 @@ struct Unk0201f518 {
 struct Unk0201f3a4B {
     /* 00 */ u8 pad_00[8];
     /* 08 */ void (*mUnk_08)(void);
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 *mUnk_10;
 };
 
 extern "C" {
