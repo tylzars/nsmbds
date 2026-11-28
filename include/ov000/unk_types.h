@@ -198,6 +198,8 @@ extern s32 data_ov000_020cadb4[2];
 extern s32 data_ov000_020cadc4[2];
 extern s32 data_ov000_020cadec[2];
 extern s32 data_ov000_020cadf4[2];
+extern u16 data_ov000_020caa2c;
+extern u16 data_ov000_020caa30;
 extern s32 data_ov000_020cae1c[2];
 extern s32 data_ov000_020cae24[2];
 extern s32 data_ov000_020cae60[2][2];
