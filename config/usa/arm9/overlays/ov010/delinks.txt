@@ -164,3 +164,7 @@ src/ov010/code_020f9900.cpp:
 // provisional: file name and boundaries
 src/ov010/code_020fad9c.cpp:
     .text       start:0x020fad9c end:0x020fc2b4
+
+// provisional: file name and boundaries
+src/ov010/code_020fc2b4.cpp:
+    .text       start:0x020fc2b4 end:0x020fd6b8
