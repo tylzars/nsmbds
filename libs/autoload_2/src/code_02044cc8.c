@@ -292,8 +292,8 @@ void func_020451f8(Unk02044cc8 *self) {
     self->mUnk_00->mUnk_08(self);
 }
 
-void func_02045230(s32 a, Unk02044cc8 *b) {
-    func_02045240(a, b, 4);
+void *func_02045230(s32 a, Unk02044cc8 *b) {
+    return func_02045240(a, b, 4);
 }
 
 void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {

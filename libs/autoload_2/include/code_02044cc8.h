@@ -80,7 +80,7 @@ void func_020451d4(void);
 void func_020451d8(void);
 void func_020451dc(Unk02044cc8 *self);
 void func_020451f8(Unk02044cc8 *self);
-void func_02045230(s32 a, Unk02044cc8 *b);
+void *func_02045230(s32 a, Unk02044cc8 *b);
 void *func_02045240(s32 a, Unk02044cc8 *b, s32 c);
 void *func_02045338(s32 a, Unk02044cc8 *b);
 void *func_0204540c(void *a, s32 b);
