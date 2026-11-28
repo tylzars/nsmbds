@@ -9,7 +9,7 @@ void func_ov010_020e3e3c(void);
 void func_ov010_020e69dc(void);
 void func_0201dc04(void);
 void func_ov010_020e650c(void);
-void func_ov010_020e27d4(void);
+BOOL func_ov010_020e27d4(void);
 void func_ov010_020fad9c(void);
 void func_ov010_020f9900(void);
 s32 func_ov052_02153a9c(void);

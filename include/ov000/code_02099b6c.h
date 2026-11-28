@@ -11,6 +11,7 @@
 class UnkStruct_0209a0f4;
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
+class UnkStruct_020986e0;
 class UnkStruct_02098c78;
 
 class UnkStruct_0209ae88 {
@@ -107,8 +108,8 @@ public:
     virtual void func_v33();
     virtual void func_v34();
     virtual void func_v35();
-    virtual void func_v36();
-    virtual void func_v37();
+    virtual void func_v36(UnkStruct_020986e0 *a, UnkStruct_02039208 *b, s32 c, s32 d);
+    virtual void func_v37(UnkStruct_020986e0 *a, u32 b, s32 c, s32 d, s32 e, s32 f, u32 g);
     virtual void func_v38();
     virtual void func_v39();
     virtual void func_v40();
@@ -131,7 +132,7 @@ public:
     virtual void func_v57();
     virtual void func_v58();
     virtual BOOL func_v59(Unk02099b6c *a, Unk02099b6c *b);
-    virtual void func_v60();
+    virtual void func_v60(UnkStruct_02039208 *a);
     virtual void func_v61();
     virtual void func_v62();
     virtual void func_v63();
