@@ -455,8 +455,6 @@ void UnkStruct_020d2264::func_ov008_020d45c4() {
 
 void UnkStruct_020d2264::func_ov008_020d4784() {}
 
-// non-matching: the base of p in r0, not r3; the ldrb [r1, r5] byte in r3, not r0; a in r3, not r2; the p->mUnk_04,
-// p->mUnk_08 and p->mUnk_0c loads in r0, r2 and r2, not r2, r3 and r3; 11 words differ (first +0xf4)
 void UnkStruct_020d2264::func_ov008_020d4788() {
     UnkStruct_02039208 v;
     if (data_ov008_020ee3d0 != 0) {
@@ -478,10 +476,10 @@ void UnkStruct_020d2264::func_ov008_020d4788() {
                 mUnk_2208 = mUnk_2208 - 1;
                 if (mUnk_2208 == 0) {
                     UnkStruct_02039208 *p = &mUnk_1fb0[mUnk_22f1];
-                    s32 a = data_02088c4c.mUnk_00[data_02088bdc.mUnk_20][0] & 3;
                     v.mUnk_04 = p->mUnk_04;
                     v.mUnk_08 = p->mUnk_08;
                     v.mUnk_0c = p->mUnk_0c;
+                    s32 a = data_02088c4c.mUnk_00[data_02088bdc.mUnk_20][0] & 3;
                     for (s32 b = 0; b < 3; b++) {
                         func_02022b64(data_ov008_020e95e8[a][b], &v);
                     }

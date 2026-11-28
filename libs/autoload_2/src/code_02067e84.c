@@ -29,7 +29,6 @@ void SND_PushCommand(SNDCommand *a) {
     OS_RestoreInterrupts(s);
 }
 
-// non-matching: ldr r2, [r0] and ldr r3, [r1] with add r1, r2, #1 and str r3, [r2, r5, lsl #2], not ldr r3, [r0] and ldr r5, [r1] with add r1, r3, #1 and str r5, [r2, r3, lsl #2]; 4 words differ
 u32 SND_FlushCommand(u32 a) {
     u32 s = OS_DisableInterrupts();
     if (data_02094618 == 0) {
@@ -62,8 +61,8 @@ u32 SND_FlushCommand(u32 a) {
     if (a & 2) {
         RequestCommandProc();
     }
-    data_02094634[a] = data_02094618;
-    a = data_02094628++;
+    data_02094634[data_02094628] = data_02094618;
+    data_02094628++;
     if (data_02094628 > 8) {
         data_02094628 = 0;
     }

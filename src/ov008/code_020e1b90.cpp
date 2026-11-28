@@ -235,7 +235,6 @@ BOOL func_ov008_020e22c8(s32 a) {
     return 0;
 }
 
-// non-matching: no `add r0, r6, #196` and bl after the bl that follows `mov r0, r6`; size 0x88 vs 0x90
 UnkStruct_020ee2dc *func_ov008_020e236c(void) {
     return new UnkStruct_020ee2dc();
 }

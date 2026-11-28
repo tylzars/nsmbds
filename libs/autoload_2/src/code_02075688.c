@@ -720,28 +720,27 @@ s32 func_02075cd8(s32 a) {
     return 0;
 }
 
-// non-matching: b in r6 (mov r6, r1; cmp r6, #3) and mov r6, #10 with mov r5, #4, not b in r5 and mov r5, #10 with mov r6, #4;
-// strh r5, [r1, #84], not strh r6, [r1, #84]; 13 words differ
 s32 func_02075bdc(s32 a, s32 b) {
     s32 y;
+    s32 c;
     u32 intr;
 
     intr = OS_DisableInterrupts();
     switch (b) {
     case 0:
-        b = 10;
+        c = 10;
         y = 4;
         break;
     case 1:
-        b = 10;
+        c = 10;
         y = 3;
         break;
     case 2:
-        b = 14;
+        c = 14;
         y = 2;
         break;
     case 3:
-        b = 7;
+        c = 7;
         y = 5;
         break;
     default:
@@ -750,7 +749,7 @@ s32 func_02075bdc(s32 a, s32 b) {
     }
     if (data_0209804c != 0) {
         if (func_02074930(a) != 0) {
-            if (b == data_0209804c->mUnk_14e8[a - 1]) {
+            if (c == data_0209804c->mUnk_14e8[a - 1]) {
                 data_0209804c->mUnk_1754[a - 1] = y;
                 OS_RestoreInterrupts(intr);
                 return 1;
