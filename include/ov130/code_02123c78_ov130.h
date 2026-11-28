@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov130/unk_types.h"
+#include "ov130/code_021251b0_ov130.h"
 #include "main/code_0200e73c.h"
 #include "code_0204430c.h"
 
@@ -14,8 +15,6 @@ extern MtxFx43 data_027e0114;
 extern u8 data_ov130_02138680[][4];
 
 void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov130_02126290(void *a, s32 b, s32 c);
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
 
 void *func_ov130_021249cc(Unk0204430c *a);
 Unk0204430c *func_ov130_021249d8(Unk0204430c *a);
