@@ -415,25 +415,19 @@ typedef struct Unk020ee424 {
 } Unk020ee424;
 extern Unk020ee424 *data_ov008_020ee424;
 
-typedef struct Unk020ee8a8 Unk020ee8a8;
-extern Unk020ee8a8 *data_ov008_020ee8a8;
+extern s32 data_ov008_020ee8a8;
 
-typedef struct Unk020ee8ac Unk020ee8ac;
-extern Unk020ee8ac *data_ov008_020ee8ac;
+extern s32 data_ov008_020ee8ac;
 
 extern s32 data_ov008_020ee8b0;
 
-typedef struct Unk020ee8c0 Unk020ee8c0;
-extern Unk020ee8c0 *data_ov008_020ee8c0;
+extern s32 data_ov008_020ee8c0;
 
-typedef struct Unk020ee8c4 Unk020ee8c4;
-extern Unk020ee8c4 *data_ov008_020ee8c4;
+extern u32 data_ov008_020ee8c4;
 
-typedef struct Unk020ee8c8 Unk020ee8c8;
-extern Unk020ee8c8 *data_ov008_020ee8c8;
+extern s32 data_ov008_020ee8c8;
 
-typedef struct Unk020ee8cc Unk020ee8cc;
-extern Unk020ee8cc *data_ov008_020ee8cc;
+extern s32 data_ov008_020ee8cc;
 
 typedef struct Unk020f15b8 Unk020f15b8;
 extern Unk020f15b8 *data_ov008_020f15b8;

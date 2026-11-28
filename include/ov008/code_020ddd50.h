@@ -34,9 +34,11 @@ public:
 typedef struct Unk020ee8dc {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[2];
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
     /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 pad_05[7];
+    /* 05 */ u8 pad_05[3];
+    /* 08 */ s32 mUnk_08;
 } Unk020ee8dc;
 
 class UnkStruct_020eeaa4 {
