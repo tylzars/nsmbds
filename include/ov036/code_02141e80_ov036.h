@@ -82,6 +82,7 @@ public:
     BOOL func_ov036_02142f74();
     BOOL func_ov036_02142fb8();
     void func_ov036_0214302c();
+    void func_ov036_02143380();
     void func_ov036_0214342c();
     BOOL func_ov036_02143474(Unk02143784Fn *a);
 
