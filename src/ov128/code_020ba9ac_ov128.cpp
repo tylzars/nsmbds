@@ -148,7 +148,7 @@ void UnkStruct_020bb3b4::func_ov128_020bafe4(s32 a, s32 b, s32 c) {
     }
 }
 
-void UnkStruct_020bb3b4::func_ov128_020bb07c() {
+void UnkStruct_020bb3b4::func_ov128_020bb07c(s32 a, s32 b, s32 c) {
     func_ov128_020ba334(mUnk_a8);
 }
 
