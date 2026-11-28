@@ -615,6 +615,7 @@ UnkStruct_020d0be4 *func_ov010_020d50cc(void) {
 // (D0)
 UnkStruct_020d5120::~UnkStruct_020d5120() {}
 
-// non-matching: str r1, [r4] then one bl to the base destructor, with no str to [r4, #1188] or [r4, #1012], no bl for
-// the member at [r4, #1052], no str from [r4, #924] to [r4, #780]; size 0x1c vs 0x88 (D1), 0x24 vs 0x90 (D0)
+// non-matching: bl _ZN18UnkStruct_020cee6cD2Ev after bl _ZN11Unk020abcfcD1Ev, not bl 0x20a11a8, with no str to [r4,
+// #1012], no second or third str to [r4] and no str from [r4, #924] to [r4, #780]; size 0x3c vs 0x88 (D1), 0x44 vs 0x90
+// (D0)
 UnkStruct_020d5240::~UnkStruct_020d5240() {}
