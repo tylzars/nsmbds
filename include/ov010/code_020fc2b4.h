@@ -22,7 +22,11 @@ struct Unk02122c94A {
 
 struct Unk02122c94 {
     /* 00 */ Unk02122c94A *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
+    /* 04 */ u8 pad_04[4];
+    /* 08 */ Unk0200ace4 *mUnk_08;
+    /* 0c */ s8 mUnk_0c;
+    /* 0d */ s8 mUnk_0d;
+    /* 0e */ u8 pad_0e[2];
 };
 
 extern Unk02122c94 data_ov010_02122c94[];

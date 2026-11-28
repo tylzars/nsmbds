@@ -89,11 +89,20 @@ extern Unk0212afe0 data_ov010_0212afe0;
 
 typedef struct Unk0212e3b8 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
-    /* 1c */ void *mUnk_1c;
-    /* 20 */ u8 pad_20[0x14];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x10];
+    /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x10];
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ s32 mUnk_40;
+    /* 44 */ u8 pad_44[4];
     /* 48 */ s32 mUnk_48;
 } Unk0212e3b8;
 extern Unk0212e3b8 data_ov011_0212e3b8;
