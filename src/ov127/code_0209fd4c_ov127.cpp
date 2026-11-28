@@ -161,7 +161,7 @@ BOOL UnkStruct_020a04a4::func_ov127_020a04a4() {
         BOOL c = 1;
         BOOL d = mUnk_30 != data_ov127_020b1bac;
         if (!d) {
-            if (mUnk_146 != 0) {
+            if (mUnk_140.mUnk_06 != 0) {
                 c = 0;
             }
         }
@@ -306,7 +306,7 @@ void UnkStruct_020a04a4::func_ov127_020a07ec() {
 
 void UnkStruct_020a04a4::func_ov127_020a0adc() {
     func_02044814(&data_0208b6e8, mUnk_e4.mUnk_04, mUnk_e4.mUnk_08, mUnk_e4.mUnk_0c);
-    func_02044888(&data_0208b6e8, mUnk_146);
+    func_02044888(&data_0208b6e8, mUnk_140.mUnk_06);
     mUnk_38.mUnk_60 = data_0208b6e8;
 }
 

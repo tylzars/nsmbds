@@ -270,17 +270,13 @@ extern u8 data_ov127_020b88e4;
 
 extern s32 data_ov127_020b88f4;
 
-typedef struct Unk020b1c0c Unk020b1c0c;
-extern Unk020b1c0c *data_ov127_020b1c0c;
+extern s32 data_ov127_020b1c0c;
 
-typedef struct Unk020b1c14 Unk020b1c14;
-extern Unk020b1c14 *data_ov127_020b1c14;
+extern s32 data_ov127_020b1c14;
 
-typedef struct Unk020b1c18 Unk020b1c18;
-extern Unk020b1c18 *data_ov127_020b1c18;
+extern s32 data_ov127_020b1c18;
 
-typedef struct Unk020b1c1c Unk020b1c1c;
-extern Unk020b1c1c *data_ov127_020b1c1c;
+extern s32 data_ov127_020b1c1c;
 
 class UnkStruct_020a04a4;
 extern UnkStruct_020a04a4 *data_ov127_020b8664;
@@ -293,7 +289,11 @@ extern void *data_ov127_020b8654;
 extern s32 data_ov127_020b86d8[];
 
 typedef struct Unk020a710c {
-    /* 00 */ u8 pad_00[0x30];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ Vec3 mUnk_04;
+    /* 10 */ s32 mUnk_10[4];
+    /* 20 */ Vec3 mUnk_20;
+    /* 2c */ s32 mUnk_2c;
 } Unk020a710c;
 extern Unk020a710c data_ov127_020a710c[][2];
 extern Unk020a710c data_ov127_020a7cdc[][5];
@@ -301,7 +301,9 @@ extern Unk020a710c data_ov127_020a746c[][3];
 extern Unk020a710c data_ov127_020a6e0c[][4];
 extern MtxFx43 data_ov127_020a6ddc;
 
-typedef struct Unk020b8778 Unk020b8778;
+typedef struct Unk020b8778 {
+    /* 00 */ u8 pad_00[0x110];
+} Unk020b8778;
 extern Unk020b8778 *data_ov127_020b8778;
 
 typedef struct Unk020b8818 Unk020b8818;
