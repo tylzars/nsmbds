@@ -270,8 +270,6 @@ BOOL UnkStruct_02125a6c::func_ov010_020dc008() {
     return 1;
 }
 
-// non-matching: the else branch of v4 == 0 is rsbne, lslne, strne, movne, strne after the streq at +0xfc, not a beq at
-// +0x100 before an unconditional rsb, lsl, str, mov, str; size 0x200 vs 0x204
 BOOL UnkStruct_02125a6c::func_ov010_020dc094() {
     if (func_ov010_020db45c((UnkStruct_02132378 *) this) == 0) {
         return 0;
@@ -303,16 +301,16 @@ BOOL UnkStruct_02125a6c::func_ov010_020dc094() {
     u32 v4 = (v1 & 0x10000) >> 16;
     mUnk_4e5 = v4;
     mUnk_2bd = v4;
-    if (v4 == 0) {
-        mUnk_4cc[0] = 0;
-        mUnk_4cc[1] = v5 << 16;
-    } else {
+    if (v4 != 0) {
         mUnk_4cc[0] = -v5 << 16;
         mUnk_4cc[1] = 0;
+    } else {
+        mUnk_4cc[0] = 0;
+        mUnk_4cc[1] = v5 << 16;
     }
     mUnk_4e0 = data_ov010_02121724[(v1 & 0x1000000) >> 24];
     mUnk_4e2 = 0;
-    mUnk_430 = *(Unk02125a6cFn *) &data_020848dc;
+    mUnk_430 = *((Unk02125a6cFn *) (&data_020848dc));
     u32 v6 = v1 & 0x10000000;
     mUnk_4dc = v6;
     if (v6 != 0) {

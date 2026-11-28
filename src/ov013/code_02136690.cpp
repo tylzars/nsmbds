@@ -315,18 +315,19 @@ BOOL func_ov013_02136f50(UnkStruct_021388a8 *a, s32 b) {
     return 0;
 }
 
-// non-matching: v5 in r6 (asr r6, r1, #1), r6 in r5 (mov r5, r0) and r5 in r4 (mov r4, r0), not r4, r6 and r5,
-// carried into the four cmp at +0x98, +0x11c, +0x16c and +0x184; 7 words differ
 BOOL func_ov013_02136d9c(UnkStruct_021388a8 *a) {
     s32 v1 = a->mUnk_ab8;
     s32 v2 = a->mUnk_abc;
     s32 v3 = v1 + 0x20000;
     s32 v4 = v2 - 0x20000;
-    s32 v5 = (v1 + v2) >> 1;
-    s32 r6 = a->func_ov013_0212fdcc();
-    s32 r5 = a->func_ov013_0212fd78();
-    Unk021388a8Fn t = data_ov013_0213ba18;
-    if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &a->mUnk_9e0, &t)) {
+    s32 r6;
+    Unk021388a8Fn t;
+    s32 r5;
+    s32 v5 = v1 + v2 >> 1;
+    r6 = a->func_ov013_0212fdcc();
+    r5 = a->func_ov013_0212fd78();
+    t = data_ov013_0213ba18;
+    if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) (&a->mUnk_9e0), &t)) {
         if (a->mUnk_5c.mUnk_04 < v5) {
             a->mUnk_a64 = 0x10000;
         } else {
@@ -334,14 +335,14 @@ BOOL func_ov013_02136d9c(UnkStruct_021388a8 *a) {
         }
     } else {
         Unk021388a8Fn u = data_ov013_0213ba28;
-        if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &a->mUnk_9e0, &u)) {
+        if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) (&a->mUnk_9e0), &u)) {
             if (a->mUnk_d0 < 0) {
                 if (r6 <= v3 - 0x18000) {
                     return 0;
                 }
                 a->mUnk_a64 = 0;
             } else if (a->mUnk_d0 > 0) {
-                u16 x = ((u16) ((func_0200e6f4() & 0x7fff) * 0x7fff >> 15)) & 3;
+                u16 x = (u16) ((func_0200e6f4() & 0x7fff) * 0x7fff >> 15) & 3;
                 if (x != 0) {
                     if (r6 <= v3 - 0x18000) {
                         a->mUnk_a64 = 0x10000;

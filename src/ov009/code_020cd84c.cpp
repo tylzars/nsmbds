@@ -304,18 +304,15 @@ void UnkStruct_020ce048::func_ov009_020ce2f8() {
     func_02005a38();
 }
 
-// non-matching: 0 is in r7 (mov r7, #0, reused by mov r1, r7 for the GX_LoadBGPltt call and before strb r1, [r5,
-// #2308]), not in r6 with mov r1, #0 at each of those; push {r4, r5, r6, r7, lr} and sub sp, sp, #4 at entry, not push
-// {r4, r5, r6, lr}; size 0x2a4 vs 0x29c
 void Unk020dbbb0::func_ov009_020ce35c(Unk020dbba8 *a) {
     mUnk_0e8.func_ov009_020cc6b4();
     data_ov009_020dbba8 = a;
-    data_ov000_020cae1c[0] = 0;
-    data_ov000_020cad94[0] = 0;
     data_ov009_020dbbb0 = this;
     data_ov009_020dbbac = (Unk020dbbac *) this;
     data_ov000_020cadb4[0] = 0x1000;
-    reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
+    data_ov000_020cae1c[0] = 0;
+    data_ov000_020cad94[0] = 0;
+    *((vu16 *) 0x04000304) = *((vu16 *) 0x04000304) & ~0x20e | 0x20e;
     func_02061274();
     func_02061260();
     func_0206123c();
@@ -333,16 +330,16 @@ void Unk020dbbb0::func_ov009_020ce35c(Unk020dbba8 *a) {
     func_02061958(1);
     func_02061844(64);
     func_0206178c(32);
-    reg_G2_BG0CNT &= ~0x40;
-    reg_G2_BG1CNT &= ~0x40;
-    reg_G2_BG2CNT &= ~0x40;
-    reg_G2_BG3CNT &= ~0x40;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x400060) | 0x20;
+    *((vu16 *) 0x04000008) &= ~0x40;
+    *((vu16 *) 0x0400000a) &= ~0x40;
+    *((vu16 *) 0x0400000c) &= ~0x40;
+    *((vu16 *) 0x0400000e) &= ~0x40;
+    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x300010 | 0x200010;
+    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x400060 | 0x20;
     func_02056f40(2, 1);
     func_020571c4(0x10000, 1);
     func_02060d78(1, 5, 1);
-    reg_GX_POWCNT |= 0x8000;
+    *((vu16 *) 0x04000304) |= 0x8000;
     GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
     data_02085a88 = 31;
     mUnk_904 = 0;
@@ -530,10 +527,14 @@ void UnkStruct_020ce6c4::func_ov009_020cea44(u8 a) {
     func_0200c600(data_ov009_020db724, 128, 16 - mUnk_94, 16, a, 0, 0, 0, 0, 0);
 }
 
-// non-matching: the mUnk_71 == 1 argument is in r1 (moveq r1, #1 / movne r1, #0) before mov r1, #0, not in r2 with mov
-// r1, #0 after the movne; 4 words differ (first +0x14)
 void UnkStruct_020ce6c4::func_ov009_020cea8c() {
-    func_0200c600(data_ov009_020daa54, mUnk_9c + 0xef, mUnk_98 + 0xaf + mUnk_9c, 16, mUnk_71 == 1, 0, 0, 0, 0, 0);
+    u8 a;
+    if (mUnk_71 == 1) {
+        a = 1;
+    } else {
+        a = 0;
+    }
+    func_0200c600(data_ov009_020daa54, mUnk_9c + 0xef, mUnk_98 + 0xaf + mUnk_9c, 16, a, 0, 0, 0, 0, 0);
 }
 
 void UnkStruct_020ce6c4::func_ov009_020ceaec(s32 a, u8 b) {

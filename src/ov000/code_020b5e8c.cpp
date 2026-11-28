@@ -351,14 +351,12 @@ void UnkStruct_020b5ad8::func_ov000_020b668c() {
     func_0206336c();
 }
 
-// non-matching: this is `mov r6, r0` in r6, the counter `mov r5, #0` in r5, `mov r9, r5`, `mov sl, #4` and `mov r7, #16`, not this in r5, the counter in sl, `mov r8, sl`, `mov r9, #4` and `mov r6, #16`; `ldrh r8, [r0, #242]` loads into r8, not r7; 24 words differ
 void UnkStruct_020b5ad8::func_ov000_020b659c() {
-    u8 i;
-    s32 k;
     u16 c;
-    u16 d;
     u16 v;
-
+    u16 d;
+    s32 k;
+    u8 i;
     for (i = 0; i < 4; i++) {
         v = mUnk_4f2[i].mUnk_02;
         if (v != 0) {
@@ -369,10 +367,10 @@ void UnkStruct_020b5ad8::func_ov000_020b659c() {
             d = mUnk_4f2[i].mUnk_00;
             if (d >= 6) {
                 d = 0;
-                c = (func_0200e6f4() >> 8) & 0x7f;
+                c = func_0200e6f4() >> 8 & 0x7f;
             }
             mUnk_4f2[i].mUnk_00 = d;
-            k = (data_ov000_020c7570[d] + (i << 2)) << 4;
+            k = data_ov000_020c7570[d] + (i << 2) << 4;
             DC_FlushRange((u16 *) data_ov000_020cad3c + k, 16);
             func_02063450();
             func_020633d0((u16 *) data_ov000_020cad3c + k, (i << 5) + 0x4600, 16);
@@ -382,15 +380,13 @@ void UnkStruct_020b5ad8::func_ov000_020b659c() {
     }
 }
 
-// non-matching: `mul r2, r6, r1` writes r2, `add r1, r7, #1488` writes r1 and `add r4, r7, r2` writes r4, not `mul r4, r6, r1`, `add r2, r7, #1488` and `add r1, r7, r4`; 8 words differ
 void UnkStruct_020b5ad8::func_ov000_020b6494(s32 a) {
     s32 w;
     s32 s;
     s32 *q;
     s32 v;
-
-    s = mUnk_5c0[a].mUnk_18;
     q = &mUnk_5c0[a].mUnk_10;
+    s = mUnk_5c0[a].mUnk_18;
     v = *q;
     if (s == 0) {
         w = v - mUnk_5c0[a].mUnk_20;
@@ -423,16 +419,15 @@ void UnkStruct_020b5ad8::func_ov000_020b6494(s32 a) {
     mUnk_5c0[a].mUnk_30 = func_ov000_020ae50c((s32) this, mUnk_5c0[a].mUnk_30, 0x100);
 }
 
-// non-matching: `mul r3, r4, r1` writes r3, `add lr, r0, r3` writes lr and `ldr ip, [lr, #1500]` loads into ip, not `mul lr, r4, r1`, `add ip, r0, lr` and `ldr r3, [ip, #1500]`; 21 words differ
 void UnkStruct_020b5ad8::func_ov000_020b63d8(s32 a) {
     s32 w;
     s32 s;
     s32 *q;
     s32 v;
-
+    u32 b;
+    v = mUnk_5c0[a].mUnk_14;
     s = mUnk_5c0[a].mUnk_1c;
     q = &mUnk_5c0[a].mUnk_14;
-    v = *q;
     if (s == 0) {
         w = v - mUnk_5c0[a].mUnk_24;
         if (mUnk_5c0[a].mUnk_24 > 0) {
@@ -457,10 +452,10 @@ void UnkStruct_020b5ad8::func_ov000_020b63d8(s32 a) {
         }
     }
     *q = w;
-    data_ov000_020caf40[a].mUnk_00 = func_ov000_020b9900(this, mUnk_a864[a], data_ov000_020caf40[a].mUnk_00 + w, a);
+    b = data_ov000_020caf40[a].mUnk_00;
+    data_ov000_020caf40[a].mUnk_00 = func_ov000_020b9900(this, mUnk_a864[a], b + w, a);
 }
 
-// non-matching: `add r2, r6, #1472` with `add r0, r2, r4`, `ldr ip, [r0, #4]` and `ldr r0, [r2, r4]`, not `mov r0, #60` and `mla r3, r5, r0, r6` with `ldr ip, [r3, #1476]` and `ldr r0, [r3, #1472]`; `ldrsh r3, [ip]` loads into r3, not r2, and the compares are `cmp r1, r2`, not `cmp r3, r1`; 12 words differ
 s32 UnkStruct_020b5ad8::func_ov000_020b62c8(s32 a) {
     Unk020b5e8cA *p;
     s32 x;
@@ -470,7 +465,6 @@ s32 UnkStruct_020b5ad8::func_ov000_020b62c8(s32 a) {
     s32 y;
     u8 w;
     Unk020b5ad8A *e;
-
     if (func_02020608(a) == 0) {
         return 0;
     }
@@ -480,10 +474,10 @@ s32 UnkStruct_020b5ad8::func_ov000_020b62c8(s32 a) {
         return 0;
     }
     e = &mUnk_5c0[a];
-    p = (Unk020b5e8cA *) e->mUnk_04;
+    p = (Unk020b5e8cA *) mUnk_5c0[a].mUnk_04;
+    t = data_ov000_020caf20[a].mUnk_00 + 0x80000;
     y = p->mUnk_00;
     x = y << 12;
-    t = data_ov000_020caf20[a].mUnk_00 + 0x80000;
     if (p == (Unk020b5e8cA *) e->mUnk_00) {
         if (y <= p[1].mUnk_00) {
             if (t < x) {
@@ -512,7 +506,6 @@ s32 UnkStruct_020b5ad8::func_ov000_020b62c8(s32 a) {
     return 1;
 }
 
-// non-matching: `add r2, r6, #1472` with `add r0, r2, r4`, `ldr ip, [r0, #4]` and `ldr r0, [r2, r4]`, not `mov r0, #60` and `mla r3, r5, r0, r6` with `ldr ip, [r3, #1476]` and `ldr r0, [r3, #1472]`; `ldrsh r3, [ip, #2]` loads into r3, not r2, and the compares are `cmp r1, r2`, not `cmp r3, r1`; 12 words differ
 s32 UnkStruct_020b5ad8::func_ov000_020b61b8(s32 a) {
     Unk020b5e8cA *p;
     s32 x;
@@ -522,7 +515,6 @@ s32 UnkStruct_020b5ad8::func_ov000_020b61b8(s32 a) {
     s32 y;
     u8 w;
     Unk020b5ad8A *e;
-
     if (func_02020608(a) == 0) {
         return 0;
     }
@@ -532,10 +524,10 @@ s32 UnkStruct_020b5ad8::func_ov000_020b61b8(s32 a) {
         return 0;
     }
     e = &mUnk_5c0[a];
-    p = (Unk020b5e8cA *) e->mUnk_04;
+    p = (Unk020b5e8cA *) mUnk_5c0[a].mUnk_04;
+    t = data_ov000_020caf40[a].mUnk_00 + 0x60000;
     y = p->mUnk_02;
     x = y << 12;
-    t = data_ov000_020caf40[a].mUnk_00 + 0x60000;
     if (p == (Unk020b5e8cA *) e->mUnk_00) {
         if (y <= p[1].mUnk_02) {
             if (t < x) {
@@ -571,11 +563,10 @@ void UnkStruct_020b5ad8::func_ov000_020b617c(s32 a) {
     mUnk_564[a] = 0;
 }
 
-// non-matching: `add r7, r1, r9` writes r7, not r5, with `strb r0, [r7]` after it; `ldr r6, [sl, r4]` comes before `add r3, sl, r4` and after `cmp r2, r6`, with `addcc r5, r6, #16` after the str, not `add r3, sl, r4` before the cmp and `ldr r6, [sl, r4]` after `str r3, [sp, #4]`; size 0x2ec vs 0x2f0
 void UnkStruct_020b5ad8::func_ov000_020b5e8c(s32 a, s32 b) {
     u8 *p;
-    Unk020b5e8cA *r6;
     Unk020b5e8cA *r7;
+    Unk020b5e8cA *r6;
     s32 t;
     s32 s;
     s32 v1;
@@ -585,56 +576,60 @@ void UnkStruct_020b5ad8::func_ov000_020b5e8c(s32 a, s32 b) {
     s32 t1;
     u8 **v2;
     UnkStruct_02039208 *z;
-
     p = &data_ov000_020cacd4[b];
     n = *p;
     if (n == 0x7f) {
         return;
     }
     v2 = &mUnk_5c0[b].mUnk_04;
-    r6 = (Unk020b5e8cA *) *v2;
-    if (n < mUnk_5c0[b].mUnk_34) {
-        r7 = r6 + 1;
-    } else {
+    r6 = (Unk020b5e8cA *) (*v2);
+    if (n >= mUnk_5c0[b].mUnk_34) {
         switch (mUnk_5c0[b].mUnk_3a) {
-        case 0:
-            if (mUnk_5c0[b].mUnk_39 != 0) {
+            case 0:
+                if (mUnk_5c0[b].mUnk_39 != 0) {
+                    *p = 0x7f;
+                } else {
+                    *p = 0;
+                }
+                data_ov000_020cad6c[b] = 0;
+                data_ov000_020cadec[b] = 0;
+                func_ov000_020b617c(b);
+                return;
+
+            case 2:
                 *p = 0x7f;
-            } else {
+                mUnk_5c0[b].mUnk_18 = 0;
+                mUnk_5c0[b].mUnk_1c = 0;
+                return;
+
+            case 3:
                 *p = 0;
-            }
-            data_ov000_020cad6c[b] = 0;
-            data_ov000_020cadec[b] = 0;
-            func_ov000_020b617c(b);
-            return;
-        case 2:
-            *p = 0x7f;
-            mUnk_5c0[b].mUnk_18 = 0;
-            mUnk_5c0[b].mUnk_1c = 0;
-            return;
-        case 3:
-            *p = 0;
-            func_ov000_020b617c(b);
-            func_ov000_020b85fc(this, data_ov000_020caf20[b].mUnk_00, 1, mUnk_478[b], b);
-            return;
-        case 4:
-            *p = 0;
-            func_ov000_020b617c(b);
-            func_ov000_020b85fc(this, data_ov000_020caf20[b].mUnk_00 + 0x100000, 0, mUnk_478[b], b);
-            return;
-        case 1:
-            s = mUnk_5c0[b].mUnk_39;
-            r7 = (Unk020b5e8cA *) mUnk_5c0[b].mUnk_00;
-            n = 0;
-            if (s != 0) {
-                do {
-                    n = (u16) (n + 1);
-                    r7 += 1;
-                } while (n != s);
-            }
-            *p = n;
-            break;
+                func_ov000_020b617c(b);
+                func_ov000_020b85fc(this, data_ov000_020caf20[b].mUnk_00, 1, mUnk_478[b], b);
+                return;
+
+            case 4:
+                *p = 0;
+                func_ov000_020b617c(b);
+                func_ov000_020b85fc(this, data_ov000_020caf20[b].mUnk_00 + 0x100000, 0, mUnk_478[b], b);
+                return;
+
+            case 1:
+                s = mUnk_5c0[b].mUnk_39;
+                r7 = (Unk020b5e8cA *) mUnk_5c0[b].mUnk_00;
+                n = 0;
+                if (s != 0) {
+                    do {
+                        n = (u16) (n + 1);
+                        r7 += 1;
+                    } while (n != s);
+                }
+                *p = n;
+                break;
         }
+
+    } else {
+        r7 = r6 + 1;
     }
     if (n == 1) {
         z = &data_ov000_020caed8[b];
@@ -642,19 +637,19 @@ void UnkStruct_020b5ad8::func_ov000_020b5e8c(s32 a, s32 b) {
     }
     mUnk_5c0[b].mUnk_08 = r7->mUnk_00 << 12;
     mUnk_5c0[b].mUnk_0c = r7->mUnk_02 << 12;
-    q = func_01ffcedc((r7->mUnk_02 - r6->mUnk_02) << 12, (r7->mUnk_00 - r6->mUnk_00) << 12) >> 4;
+    q = func_01ffcedc(r7->mUnk_02 - r6->mUnk_02 << 12, r7->mUnk_00 - r6->mUnk_00 << 12) >> 4;
     t = data_02080304[q * 2 + 1];
-    t0 = MUL_FIXED12_ROUNDED(t, r6->mUnk_04);
+    t0 = (s32) ((s64) t * r6->mUnk_04 + 0x800 >> 12);
     mUnk_5c0[b].mUnk_18 = t0;
     if (t0 != 0) {
-        mUnk_5c0[b].mUnk_20 = MUL_FIXED12_ROUNDED(t, r6->mUnk_08);
+        mUnk_5c0[b].mUnk_20 = (s32) ((s64) t * r6->mUnk_08 + 0x800 >> 12);
     }
     v1 = data_02080304[q * 2];
-    t1 = MUL_FIXED12_ROUNDED(v1, r6->mUnk_04);
+    t1 = (s32) ((s64) v1 * r6->mUnk_04 + 0x800 >> 12);
     mUnk_5c0[b].mUnk_1c = t1;
     if (t1 != 0) {
-        mUnk_5c0[b].mUnk_24 = MUL_FIXED12_ROUNDED(v1, r6->mUnk_08);
+        mUnk_5c0[b].mUnk_24 = (s32) ((s64) v1 * r6->mUnk_08 + 0x800 >> 12);
     }
     *v2 = (u8 *) r7;
-    (*p)++;
+    data_ov000_020cacd4[b]++;
 }

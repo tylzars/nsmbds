@@ -35,16 +35,15 @@ void func_ov000_020ba33c(Unk020ba33cA *a, s32 b) {
     }
 }
 
-// non-matching: m in r2 and the mUnk_08 load in ip, not m in r3 and that load in r2, with smull r3, r2, r0, r2 and add
-// r5, ip, r2, not smull ip, r3, r0, r3 and add r5, r3, r2; 8 words differ (first +0x30)
 void func_ov000_020ba604(Unk020ba33cA *a, s32 b) {
     s32 x;
     s32 m;
     s32 r;
-
+    s32 c;
     r = func_ov000_020b8c54(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];
-    x = MUL_FIXED12_ROUNDED(r, m) + a->mUnk_47c[b].mUnk_08;
+    c = (s32) ((s64) r * m + 0x800 >> 12);
+    x = c + a->mUnk_47c[b].mUnk_08;
     data_ov000_020caf3c[b].mUnk_00 = x - func_ov000_020b8bdc(a, b);
 }
 
@@ -79,72 +78,67 @@ void func_ov000_020ba49c(Unk020ba33cA *a, s32 b) {
     }
 }
 
-// non-matching: m in r2, the mUnk_08 load in ip and rsb r2, r1, #1310720, not m in r3, that load in r2 and rsb r3, r1,
-// #1310720, with smull r3, r2, r0, r2 and add r5, ip, r2, not smull ip, r3, r0, r3 and add r5, r3, r2; 7 words differ
-// (first +0x30)
 void func_ov000_020ba67c(Unk020ba33cA *a, s32 b) {
     s32 r;
     s32 m;
     s32 x;
-
+    s32 c;
     r = func_ov000_020b8c74(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];
-    x = 0x140000 - MUL_FIXED12_ROUNDED(r, m) + a->mUnk_47c[b].mUnk_08;
+    c = 0x140000 - (s32) ((s64) r * m + 0x800 >> 12);
+    x = c + a->mUnk_47c[b].mUnk_08;
     data_ov000_020caf3c[b].mUnk_00 = x - func_ov000_020b8bdc(a, b);
 }
 
-// non-matching: m in r2 and the mUnk_08 load in ip, not m in r3 and that load in r2, with smull r3, r2, r0, r2 and add
-// r5, ip, r2, not smull ip, r3, r0, r3 and add r5, r3, r2; 8 words differ (first +0x30)
 void func_ov000_020ba6f8(Unk020ba33cA *a, s32 b) {
     s32 r;
     s32 m;
     s32 x;
-
+    s32 c;
     r = func_ov000_020b8c54(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];
-    x = MUL_FIXED12_ROUNDED(r, m) + a->mUnk_47c[b].mUnk_08;
+    c = (s32) ((s64) r * m + 0x800 >> 12);
+    x = c + a->mUnk_47c[b].mUnk_08;
     data_ov000_020caf3c[b].mUnk_00 = x - func_ov000_020b8bdc(a, b);
 }
 
-// non-matching: m in r2, the mUnk_08 load in ip and rsb r2, r1, #1310720, not m in r3, that load in r2 and rsb r3, r1,
-// #1310720, with smull r3, r2, r0, r2 and add r5, ip, r2, not smull ip, r3, r0, r3 and add r5, r3, r2; 7 words differ
-// (first +0x30)
 void func_ov000_020ba770(Unk020ba33cA *a, s32 b) {
     s32 r;
     s32 m;
     s32 x;
-
+    s32 c;
     r = func_ov000_020b8c74(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];
-    x = 0x140000 - MUL_FIXED12_ROUNDED(r, m) + a->mUnk_47c[b].mUnk_08;
+    c = (s32) ((s64) r * m + 0x800 >> 12);
+    x = 0x140000 - c + a->mUnk_47c[b].mUnk_08;
     data_ov000_020caf3c[b].mUnk_00 = x - func_ov000_020b8bdc(a, b);
 }
 
-// non-matching: the ldrb of data_ov000_020ca850 follows the str to data_ov000_020caf1c, not before the first ldr [ip,
-// r4, lsl #4]; the last +0x92c word is loaded through ldr r2, [pc] and add r2, r5, r2, not ldr r2, [r0, #2348] on the
-// kept r0; size 0xbc vs 0xb0
 void func_ov000_020ba7ec(UnkStruct_020b5ad8 *a, s32 b) {
     Unk020ba33cA *p;
     s32 v;
-
+    u32 c;
+    u32 d;
     p = (Unk020ba33cA *) a;
     func_ov000_020ba89c(a, b);
     u8 f = data_ov000_020ca850 & 4;
-    data_ov000_020caf1c[b].mUnk_00 += p->mUnk_a91c[2][b];
+    data_ov000_020caf1c[b].mUnk_00 = data_ov000_020caf1c[b].mUnk_00 + (c = p->mUnk_a91c[2][b]);
     if (f != 0) {
         return;
     }
     v = p->mUnk_a91c[0][b];
     if (data_ov000_020cace8[b] != 0) {
-        v = v + 0x1000;
-        if (v >= 0x8000) {
+        if ((v = v + 0x1000) < 0x8000) {
+            v = v;
+        } else {
             v = 0x8000;
         }
     } else if (v != 0) {
         v = func_ov000_020ae50c((s32) a, v, 0x1000);
     }
     p->mUnk_a91c[0][b] = v;
-    p->mUnk_a91c[2][b] += v;
+    d = p->mUnk_a91c[2][b] + v;
+    p->mUnk_a91c[2][b] = d;
 }
 
 void func_ov000_020ba89c(UnkStruct_020b5ad8 *a, s32 b) {
@@ -294,42 +288,34 @@ void func_ov000_020bace8(Unk020ba33cA *a, s32 b) {
     }
 }
 
-// non-matching: no movge r4, ip before the bge for the d = c branch and the stored value in ip, not r4; the mUnk_46e
-// base in r3 and the mask in r2, not r2 and r3; size 0x78 vs 0x7c
 void func_ov000_020bae04(Unk020ba33cA *a, s32 b) {
     u16 c;
     u16 d;
-
-    c = (u16) (b + 0x170) & 0xfff0;
     d = a->mUnk_46e;
+    c = (u16) (b + 0x170) & 0xfff0;
     if (d == c) {
         return;
     }
     if ((s16) d < (s16) c) {
         func_ov000_020afd4c((Unk020af0cc *) a, a->mUnk_468, d);
-        d = d + 16;
+        d += 16;
     } else {
         d = c;
     }
     a->mUnk_46e = d;
 }
 
-// non-matching: no movle r4, ip before the ble for the d = c branch and the stored value in ip, not r4; the mUnk_46c
-// base in r3 and the mask in r2, not r2 and r3; size 0x78 vs 0x7c
 void func_ov000_020bae80(Unk020ba33cA *a, s32 b) {
-    u16 c;
     u16 d;
-
-    c = (u16) (b - 0x80) & 0xfff0;
     d = a->mUnk_46c;
-    if (d == c) {
+    if (d == (u16) ((u32) ((u16) (b - 0x80) & 0xfff0))) {
         return;
     }
-    if ((s16) d > (s16) c) {
+    if ((s16) d > (s16) ((u16) ((u32) ((u16) (b - 0x80) & 0xfff0)))) {
         func_ov000_020afd4c((Unk020af0cc *) a, a->mUnk_468, d);
-        d = d - 16;
+        d -= 16;
     } else {
-        d = c;
+        d = (u16) ((u32) ((u16) (b - 0x80) & 0xfff0));
     }
     a->mUnk_46c = d;
 }

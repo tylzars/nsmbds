@@ -13,9 +13,6 @@ void func_ov008_020ce5ec(void) {
     func_02012398(0xe6, 0);
 }
 
-// non-matching: str lr, [r0] of the -1 store to data_ov008_020ee3b8 is first of the five stores, before str r6, [ip]
-// of the 0 store to data_ov008_020ee3e0, not last after str r5, [r1] of the 1 store to data_ov008_020ee3d0;
-// 5 words differ (first +0x258)
 void UnkStruct_020e67ec::func_ov008_020ce330() {
     if (data_ov008_020ee37c != 0) {
         data_ov008_020ee37c = 0;
@@ -30,10 +27,11 @@ void UnkStruct_020e67ec::func_ov008_020ce330() {
                 data_ov008_020ee3e0 = 0x1000;
                 mUnk_87f = 1;
             }
-            return;
+            break;
+
         case 1: {
             u16 a = data_02087648[0];
-            if (((a & 0x10) != 0 && data_ov008_020ee3a4 == 0) || ((a & 0x20) != 0 && data_ov008_020ee3a4 == 1)) {
+            if ((a & 0x10) != 0 && data_ov008_020ee3a4 == 0 || (a & 0x20) != 0 && data_ov008_020ee3a4 == 1) {
                 func_02012398(0xe5, 0);
                 data_ov008_020ee3a4 = data_ov008_020ee3a4 ^ 1;
             }
@@ -52,10 +50,11 @@ void UnkStruct_020e67ec::func_ov008_020ce330() {
                 }
             }
         }
+
         case 2:
             mUnk_868 = mUnk_868 - 1;
             if (mUnk_868 != 0) {
-                return;
+                break;
             }
             if (func_02012d98(data_02088bdc.mUnk_34c, &data_02088bdc) != 0) {
                 data_ov008_020ee398 = 4;
@@ -66,17 +65,19 @@ void UnkStruct_020e67ec::func_ov008_020ce330() {
                 func_020131d8(0xf);
             }
             data_02085974 &= ~0x10;
-            return;
+            break;
+
         case 3:
             if ((data_02087652[data_02087634].mUnk_00 & 1) != 0) {
                 func_02012398(0xe9, 0);
                 mUnk_87f = 4;
             }
-            return;
+            break;
+
         case 4:
             data_ov008_020ee3e0 = data_ov008_020ee3e0 - 0x200;
             if (data_ov008_020ee3e0 > 0) {
-                return;
+                break;
             }
             data_ov008_020ee3e0 = 0;
             data_ov008_020ee3f0 = 1;
@@ -86,7 +87,7 @@ void UnkStruct_020e67ec::func_ov008_020ce330() {
             mUnk_87c = 0;
             data_ov008_020ee374 = 0;
             func_ov008_020cdbd0();
-            return;
+            break;
     }
 }
 
@@ -367,12 +368,9 @@ u8 func_ov008_020cdcac(s32 a) {
     return data_ov008_020e5cc8[a][data_ov008_020ee380];
 }
 
-// non-matching: data_ov008_020ee3b8 is read into lr and the 1 is stored with strb r0, [ip] after cmp lr, r5, not read
-// into ip with mov lr, #1 and strb lr, [r0] before cmp ip, r5; moveq r0, #0 where the target has mov r0, #0; 6 words
-// differ (first +0x10)
 Unk02015258 *func_ov008_020cdc30(s32 a, s32 b, void *c) {
     data_ov008_020ee3a4 = 1;
-    s32 d = data_ov008_020ee3b8;
+    s32 d = (s64) ((u32) data_ov008_020ee3b8);
     if (d == a) {
         return 0;
     }
@@ -386,14 +384,11 @@ Unk02015258 *func_ov008_020cdc30(s32 a, s32 b, void *c) {
     return data_ov008_020ee58c.func_020146d0(c, &e);
 }
 
-// non-matching: the data_ov008_020ee3f4 pool word is loaded into r2 before the two ldrb, not after the
-// data_ov008_020e64ec pool word; a in lr and b in r3, not a in r3 and b in r1; movne r1, #1 before the table load, not
-// mov r1, #0 before it and movne r1, #1 after it; 11 words differ (first +0x8)
 void func_ov008_020cdbd0(void) {
     u8 a = data_ov008_020ee374;
     u8 b = data_ov008_020ee380;
-    s32 d = data_ov008_020e64ec[a][b];
-    Unk02015258 *c = func_ov008_020cdc30(d, a != 0, data_ov008_020ee3f4);
+    s32 d = data_ov008_020e64ec[a][(s64) b];
+    Unk02015258 *c = func_ov008_020cdc30(d, (a != 0) ? (1) : (0), data_ov008_020ee3f4);
     if (c != 0) {
         ((u8 *) c)[0x14e] = 0xb;
     }

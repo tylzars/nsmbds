@@ -163,10 +163,9 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_021311e4() {
     return 1;
 }
 
-// non-matching: ldrsb r5, [r1, #30] and mov r4, r0 after the first bl, not ldrsb r4, [r1, #30] and mov r5, r0; 11 words differ
 void UnkStruct_ov017_0212f900::func_ov017_02131350() {
     Unk02020608 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
-    s8 t = p->mUnk_11e;
+    s32 t = (s64) p->mUnk_11e;
     UnkStruct_02039208 *c = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.mUnk_04 = c->mUnk_04;
@@ -464,11 +463,10 @@ s32 UnkStruct_ov017_0212f900::func_ov017_02131eac(s32 a, s32 b) {
     return a & data_02085aa4;
 }
 
-// non-matching: add r2, r2, ip, asr #1 at +0x14, not add r2, ip, r2, asr #1;
-// the pool words at +0x60 and +0x64 are data_ov000_020cada4 then data_ov000_020cae1c, not data_ov000_020cae1c then data_ov000_020cada4; 1 word differs
 s32 UnkStruct_ov017_0212f900::func_ov017_02131ed4(s32 a, s32 b) {
-    s32 c = data_ov000_020cada4[b];
+    s32 c;
     s32 v1 = data_ov000_020cae1c[b];
+    c = data_ov000_020cada4[b];
     c = v1 + (c >> 1);
     u32 m = data_02085aa4;
     s32 d = c - a;
@@ -477,10 +475,13 @@ s32 UnkStruct_ov017_0212f900::func_ov017_02131ed4(s32 a, s32 b) {
         d = -d;
     }
     if (d > h) {
+        c = data_ov000_020cada4[b];
+        c = v1 + (c >> 1);
         if (a < h) {
             a += m + 0x1000;
         } else if (c < h) {
-            c += m + 0x1000;
+            c = c + (m + 0x1000);
+            c = (u32) c;
         }
     }
     return a > c;

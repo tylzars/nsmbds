@@ -122,12 +122,12 @@ void UnkStruct_02124f7c::func_ov010_020d6eb4() {
 
 void UnkStruct_02124f7c::func_ov010_020d6f10() {}
 
-// non-matching: the data_ov000_020cad94[v1] load is into r3 and [r0, #1096] into ip, with rsb r3, r3, #0, not into ip
-// and r3 with rsb ip, ip, #0; 3 words differ (first +0x24)
 void UnkStruct_02124f7c::func_ov010_020d6f14() {
     s32 v1 = (s8) data_02085a7c;
     s32 v2 = mUnk_466;
-    mUnk_5c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_440.mUnk_08, -data_ov000_020cad94[v1]);
+    s32 a;
+    a = data_ov000_020cad94[v1];
+    mUnk_5c.mUnk_08 = (s32) (-a * (s64) mUnk_440.mUnk_08 + 0x800 >> 12);
     s32 v4 = v2 << 8;
     s32 v3 = -(data_ov000_020cad94[v1] + (mUnk_5c.mUnk_08 + mUnk_410.mUnk_08));
     if (v3 >= v4) {
@@ -143,13 +143,12 @@ void UnkStruct_02124f7c::func_ov010_020d6f14() {
     }
 }
 
-// non-matching: the data_ov000_020cae1c address is in ip, not lr (ldr ip, [pc, #140]); [r0, #1092] is loaded into lr
-// before the table value into r3, with smull r4, r3, lr, r3, not the table value into ip before [r0, #1092] into r3; 5
-// words differ (first +0x14)
 void UnkStruct_02124f7c::func_ov010_020d6ff8() {
     s8 v1 = data_02085a7c;
     s32 v2 = mUnk_464;
-    mUnk_5c.mUnk_04 = MUL_FIXED12_ROUNDED(data_ov000_020cae1c[v1], mUnk_440.mUnk_04);
+    s64 a;
+    a = (s64) data_ov000_020cae1c[v1];
+    mUnk_5c.mUnk_04 = (s32) (a * mUnk_440.mUnk_04 + 0x800 >> 12);
     s32 v4 = v2 << 8;
     s32 v3 = data_ov000_020cae1c[v1] - (mUnk_5c.mUnk_04 + mUnk_410.mUnk_04);
     if (v3 >= v4) {

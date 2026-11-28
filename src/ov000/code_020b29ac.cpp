@@ -59,19 +59,17 @@ void func_ov000_020b3744(UnkStruct_020b2408 *a) {
     a->mUnk_466 = 6;
 }
 
-// non-matching: `add r0, r6, #612` with `ldrb r5, [r0, r1]`, `add r1, r0, r1` and `strb r5, [r1]`, not `add r1, r6, r0` with `ldrb r5, [r1, #612]` and `strb r5, [r1, #612]`; `add r1, r3, r0, lsl #5` in r1, not in r0; size 0xc4 vs 0xc0
 u32 func_ov000_020b3684(UnkStruct_020b2408 *a, u16 b, u16 c) {
     u32 r = 1;
     u16 t;
     u8 k;
     u32 v1;
-
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
         b &= a->mUnk_470;
     }
-    v1 = (b >> 8) + ((c >> 8) << 5);
+    v1 = (b >> 8) + (c >> 8 << 5);
     if (b < 0x2000 && c < 0x1000) {
-        r = a->mUnk_264[v1];
+        r = a->mUnk_264[(s64) v1];
         if (r != 1 && r < 6) {
             t = a->mUnk_466;
             k = t;
@@ -108,7 +106,6 @@ void func_ov000_020b35e4(UnkStruct_020b2408 *a, u16 b, u16 c, u16 d, u16 e) {
     } while (d >= c);
 }
 
-// non-matching: `lsr r7, r1, #16`, `lsr r6, r0, #16` and `and r5, r8, #240` are in r7, r6 and r5, not r5, r7 and r6; 6 words differ
 void func_ov000_020b3454(UnkStruct_020b2408 *a, Unk020b3124A *b) {
     s16 y;
     s16 x;
@@ -116,23 +113,31 @@ void func_ov000_020b3454(UnkStruct_020b2408 *a, Unk020b3124A *b) {
     u32 k;
     u16 f;
     u16 g;
-
+    s32 c;
+    s16 e;
+    u32 h;
+    u32 i;
     y = b->mUnk_04;
     x = b->mUnk_00;
     f = (y & 15) + 0x8000;
     if ((f & 15) == 0) {
         f = 0x8010;
     }
-    if (b->mUnk_14 & 8) {
+    c = b->mUnk_14;
+    if (c & 8) {
         f |= 0x80;
     }
     for (; x < b->mUnk_02; x += 16) {
         k = func_ov000_020b3684(a, x, y);
         if (k >= 6) {
             t = data_020cb1e0[k];
-            t[((x >> 4) & 15) + (y & 0xf0)] |= f;
+            e = (s16) 4;
+            h = x >> e & 15;
+            i = h + (y & 0xf0);
+            t[i] |= f;
         }
     }
+
     if (b->mUnk_14 & 0x100) {
         g = (f & 0xff80) + 16;
         y -= 16;
@@ -144,9 +149,11 @@ void func_ov000_020b3454(UnkStruct_020b2408 *a, Unk020b3124A *b) {
                 k = func_ov000_020b3684(a, x, y);
                 if (k >= 6) {
                     t = data_020cb1e0[k];
-                    t[((x >> 4) & 15) + (y & 0xf0)] |= g;
+                    i = t[(x >> 4 & 15) + (y & 0xf0)];
+                    t[(x >> 4 & 15) + (y & 0xf0)] = i | g;
                 }
             }
+
             y -= 16;
         } while (y >= b->mUnk_0c);
     }

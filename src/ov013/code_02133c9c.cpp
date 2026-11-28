@@ -290,8 +290,6 @@ BOOL UnkStruct_021388a8::func_ov013_021346c8() {
     return 1;
 }
 
-// non-matching: k is loaded by ldrsb r4, [r7, #105] after cmp r1, #4096, not by ldrsb r6, [r3, #105] before the smull;
-// the umull uses r3, r4 and the zero in lr (umull r8, r1, r3, r4), not r1, lr and the zero in r6 (umull r8, r7, r1, lr); 23 words differ
 BOOL UnkStruct_021388a8::func_ov013_021345b0() {
     s8 s = mUnk_a60;
     if (s == 0) {
@@ -299,13 +297,13 @@ BOOL UnkStruct_021388a8::func_ov013_021345b0() {
     } else if (s != -1) {
         func_ov000_0209d9fc();
         s8 k = mUnk_a69;
-        s32 x = MUL_FIXED12_ROUNDED(mUnk_ac8, 0xa00);
-        s32 u = ((mUnk_ac8 - 0x1000) << 12) / 0x2400 + 0x1000;
         s32 w = data_ov013_0213b424[k];
+        s32 u = (mUnk_ac8 - 0x1000 << 12) / 0x2400 + 0x1000;
+        s32 x = (s32) ((s64) mUnk_ac8 * 0xa00 + 0x800 >> 12);
         if (x < 0x1000) {
             x = 0x1000;
         }
-        mUnk_f8 = MUL_FIXED12_ROUNDED(u, w);
+        mUnk_f8 = (s32) ((s64) u * w + 0x800 >> 12);
         mUnk_f4 = (w << 12) / x;
         mUnk_ac8 -= 0x16a8;
         if (mUnk_ac8 < 0x1000) {

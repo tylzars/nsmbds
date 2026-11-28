@@ -606,7 +606,6 @@ void UnkStruct_020abcfc::func_ov000_020aa09c(u32 a, s32 b, u32 c) {
     }
 }
 
-// non-matching: a is `mov fp, r1` in fp, not `str r1, [sp]`; this is `mov r4, r0` in r4, not `mov sl, r0` in sl; v1 is `lsl r0, sl, #4` / `lsr r5, r0, #16` once, with `mov r0, r5` before each call, not `asr fp, r8, #12` with `lsl r0, fp, #16` / `lsr r0, r0, #16` before each call; b is `rsb r8, r9, #0` in r8, not `rsb r6, r7, #0` in r6; 64 words differ
 u32 UnkStruct_020abcfc::func_ov000_020a9f28(u32 a) {
     s32 v1;
     u32 r;
@@ -614,27 +613,31 @@ u32 UnkStruct_020abcfc::func_ov000_020a9f28(u32 a) {
     s32 y;
     s32 b;
     u32 v;
+    u16 c;
     y = mUnk_18->mUnk_08;
     b = -y;
     x = mUnk_18->mUnk_04;
     r = 0;
     switch (mUnk_0c->mUnk_00 & 1) {
-    case 0:
-        b -= mUnk_0c->mUnk_08;
-        break;
-    case 1:
-        b -= mUnk_0c->mUnk_0c;
-        break;
+        case 0:
+            b -= mUnk_0c->mUnk_08;
+            break;
+
+        case 1:
+            b -= mUnk_0c->mUnk_0c;
+            break;
     }
+
     v1 = x >> 12;
-    v = func_ov000_020a9cf4((u16) v1, b >> 12);
+    c = (u16) v1;
+    v = func_ov000_020a9cf4(c, b >> 12);
     if (v & 0x400000) {
         s32 t;
         s32 e;
         u32 i;
         if ((v & 0x4000ff) == 0x40000a) {
             u32 w;
-            t = (b + 0x1000) & -0x10000;
+            t = b + 0x1000 & -0x10000;
             w = func_ov000_020a9cf4((u16) v1, t >> 12);
             if (w & 0x400000) {
                 v = w;
@@ -643,10 +646,9 @@ u32 UnkStruct_020abcfc::func_ov000_020a9f28(u32 a) {
         }
         i = v & 0xff;
         x &= 0xffff;
-        t = (s32) (((s64) x * data_ov000_020c2abc[i].mUnk_04 + 0x800) >> 12);
-        e = data_ov000_020c2abc[i].mUnk_00 + t;
+        e = data_ov000_020c2abc[i].mUnk_00 + (t = (s32) ((s64) x * data_ov000_020c2abc[i].mUnk_04 + 0x800 >> 12));
         if ((b & 0xffff) > e - 1) {
-            return r;
+            goto done;
         }
         if (!(a & 0xc0000000)) {
             mUnk_18->mUnk_08 = y + (b - ((b & -0x10000) + e + 1));
@@ -658,10 +660,10 @@ u32 UnkStruct_020abcfc::func_ov000_020a9f28(u32 a) {
         }
         func_ov000_020a9da4(v);
     }
+done:
     return r;
 }
 
-// non-matching: v1 is `lsl r0, sl, #4` / `lsr r6, r0, #16` once, with `mov r0, r6` before each call, not `asr r6, sl, #12` with `lsl r0, r6, #16` / `lsr r0, r0, #16` before each call; the table index is `and r1, r7, #255` with `mul r0, r1, r0`, not `and r2, r7, #255` with `mul r1, r2, r0`; size 0x154 vs 0x158
 u32 UnkStruct_020abcfc::func_ov000_020a9dd0() {
     u32 r;
     s32 x;
@@ -670,18 +672,21 @@ u32 UnkStruct_020abcfc::func_ov000_020a9dd0() {
     u32 v;
     s32 v1;
     s32 b0;
+    s32 a;
     y = mUnk_18->mUnk_08;
     b = -y;
     x = mUnk_18->mUnk_04;
     r = 0;
     switch (mUnk_0c->mUnk_00 & 1) {
-    case 0:
-        b -= mUnk_0c->mUnk_08;
-        break;
-    case 1:
-        b -= mUnk_0c->mUnk_0c;
-        break;
+        case 0:
+            b -= mUnk_0c->mUnk_08;
+            break;
+
+        case 1:
+            b -= mUnk_0c->mUnk_0c;
+            break;
     }
+
     v1 = x >> 12;
     b0 = b;
     v = func_ov000_020a9cf4((u16) v1, b >> 12);
@@ -691,16 +696,17 @@ u32 UnkStruct_020abcfc::func_ov000_020a9dd0() {
         u32 i;
         if ((v & 0x4000ff) == 0x40000a) {
             u32 w;
-            r = (b + 0x1000) & -0x10000;
-            w = func_ov000_020a9cf4((u16) v1, r >> 12);
+            r = b + 0x1000 & -0x10000;
+            a = (u16) v1;
+            w = func_ov000_020a9cf4(a, r >> 12);
             if (w & 0x400000) {
                 v = w;
                 b = r;
             }
         }
         i = v & 0xff;
-        t = (s32) (((s64) data_ov000_020c28f4[i].mUnk_04 * (x & 0xffff) + 0x800) >> 12);
-        e = data_ov000_020c28f4[i].mUnk_00 + t;
+        t = (s64) data_ov000_020c28f4[i].mUnk_04 * (x & 0xffff) + 0x800 >> 12;
+        e = data_ov000_020c28f4[i].mUnk_00 + (t = t);
         mUnk_18->mUnk_08 = y + (b0 - ((b & -0x10000) + e + 1));
         mUnk_aa = i;
         r = 0x4000;
@@ -721,12 +727,11 @@ void UnkStruct_020abcfc::func_ov000_020a9da4(u32 a) {
     }
 }
 
-// non-matching: `ldr r1, [pc, #28]` then `ldr r3, [pc, #32]` with `strh r0, [r3]` and `strh ip, [r1]`, not `ldr r3, [pc, #28]` then `ldr r1, [pc, #32]` with `strh r0, [r1]` and `strh ip, [r3]`; 4 words differ
 s32 UnkStruct_020abcfc::func_ov000_020a9d3c(s32 a, s32 b) {
     u32 x = a & 0xfff0;
     if (data_ov000_020cab0c != (u16) x || data_ov000_020cab10 != (u16) (b & 0xfff0)) {
-        data_ov000_020cab10 = b & 0xfff0;
         data_ov000_020cab0c = x;
+        data_ov000_020cab10 = b & 0xfff0;
         return 1;
     }
     return 0;

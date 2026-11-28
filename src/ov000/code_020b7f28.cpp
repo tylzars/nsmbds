@@ -1,18 +1,17 @@
 #include "ov000/code_020b7f28.h"
 
-// non-matching: the data_ov000_020c7b48 element is loaded into r2 and the +0x4b4 word into ip, not into r3 and r2; smull r3, r2, r0, r2 and add r7, ip, r2,
-// not smull ip, r3, r0, r3 and add r7, r3, r2; 8 words differ (first +0x40)
 void func_ov000_020b8d28(UnkStruct_020b2408 *a, s32 b) {
     u8 *p;
     s32 r;
     s32 x;
     s32 y;
     s32 m;
-
+    s32 c;
     p = (u8 *) G2_GetBG3ScrPtr();
     r = func_ov000_020b8c54(a, b);
     m = data_ov000_020c7b48[a->mUnk_4ac[b].mUnk_04 & 15];
-    x = (s32) (((s64) r * m + 0x800) >> 12) + a->mUnk_4ac[b].mUnk_08;
+    c = (s32) ((s64) r * m + 0x800 >> 12);
+    x = c + a->mUnk_4ac[b].mUnk_08;
     y = x - func_ov000_020b8bdc(a, b);
     data_ov000_020caf44[b].mUnk_00 = y;
     if (data_ov000_020cad5c[b] == 0) {
@@ -57,22 +56,20 @@ s32 func_ov000_020b8c54(void *a, s32 b) {
     return data_ov000_020caf40[b].mUnk_00 + data_ov000_020cae70[b][0];
 }
 
-// non-matching: stmfd sp!, {lr} with sub sp, sp, #4, moveq r0, #0 after the first ands and adc r1, r1, #0, not push {r4, lr} with mov r0, #0 at entry and adc r2, r2, r0;
-// the data_ov000_020caf40 element is in lr and the data_ov000_020cadb4 element in r3, not in r4 and ip; size 0x84 vs 0x78
 s32 func_ov000_020b8bdc(void *a, s32 b) {
     s32 x;
     s32 y;
     s32 t;
     s32 r;
-
     r = 0;
     if ((u8) (data_ov000_020ca880 & 8) == 0) {
-        return r;
+        goto done;
     }
     x = data_ov000_020caf40[b].mUnk_00;
     y = x + 0x60000;
-    t = (s32) (((s64) (x - y) * data_ov000_020cadb4[b] + 0x800) >> 12);
-    r = (s32) (((s64) (t + y - x) * data_ov000_020cadb4[b] + 0x800) >> 12);
+    t = (s32) ((s64) (x - y) * data_ov000_020cadb4[b] + 0x800 >> 12);
+    r = (s32) ((s64) (t + y - x) * data_ov000_020cadb4[b] + 0x800 >> 12);
+done:
     return r;
 }
 
@@ -244,43 +241,39 @@ void func_ov000_020b84cc(void *a, s32 b) {
     func_02008784(data_ov000_020c8354[b], p);
 }
 
-// non-matching: a in r6, b in r5 and p in r4, not a in r7, b in r6 and p in r5; k is lsl r0, r5, #17 then lsr r7, r0, #16 in each block,
-// not lsl r4, r6, #1 followed by lsl r0, r4, #16 and lsr r0, r0, #16 before each add r0, r0, #8; size 0x148 vs 0x168
 void func_ov000_020b8364(UnkStruct_020b5ad8 *a, s32 b) {
     u8 *p;
     u16 k;
-
     p = (u8 *) G2_GetBG2CharPtr();
     if (a->mUnk_4c8 & 1) {
-        k = b << 1;
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k << 6), p + 0x380, 0x80);
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((k + 8) << 6), p + 0x400, 0x80);
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u16) ((s64) (b << 1)) << 6), p + 0x380, 0x80);
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u32) ((u16) ((s64) (b << 1))) + 8 << 6), p + 0x400, 0x80);
     }
     if (a->mUnk_4c8 & 2) {
         k = b << 1;
         MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k << 6), p + 0x180, 0x80);
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((k + 8) << 6), p + 0x200, 0x80);
+        k = b << 1;
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k + 8 << 6), p + 0x200, 0x80);
     }
     if ((a->mUnk_4c8 & 4) == 0) {
         k = b << 1;
         MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k << 6), p + 0x1380, 0x80);
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((k + 8) << 6), p + 0x1b80, 0x80);
+        k = b << 1;
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k + 8 << 6), p + 0x1b80, 0x80);
     }
-    if ((a->mUnk_4c8 & 8) == 0) {
-        return;
+    if ((a->mUnk_4c8 & 8) != 0) {
+        k = b << 1;
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k << 6), p + 0x1480, 0x80);
+        k = b << 1;
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k + 8 << 6), p + 0x1c80, 0x80);
     }
-    k = b << 1;
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (k << 6), p + 0x1480, 0x80);
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((k + 8) << 6), p + 0x1c80, 0x80);
 }
 
-// non-matching: a in r5 and p in r4, not a in r4 and p in r5; k is lsl r0, r3, #17 then lsr r5, r0, #16, not lsl r4, r3, #1 followed by lsl r0, r4, #16
-// and lsr r0, r0, #16 before each add; size 0x1d4 vs 0x1e0
 void func_ov000_020b8184(UnkStruct_020b5ad8 *a) {
     u8 *p;
     s32 k;
     u8 b;
-
+    s32 c;
     p = (u8 *) G2_GetBG2CharPtr();
     if (data_ov000_020cac8c & 1) {
         if (a->mUnk_4c8 & 5) {
@@ -300,8 +293,9 @@ void func_ov000_020b8184(UnkStruct_020b5ad8 *a) {
         }
         k = b << 1;
         a->mUnk_4ca = b;
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) k + 16) << 6), p + 0x880, 0x80);
-        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) ((u16) k + 8) + 16) << 6), p + 0x900, 0x80);
+        c = (u16) k;
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (c + 16 << 6), p + 0x880, 0x80);
+        MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u16) ((u16) k + 8) + 16 << 6), p + 0x900, 0x80);
     } else {
         if ((a->mUnk_4c8 & 4) == 0) {
             MIi_CpuClear16(0, p + 0x1380, 0x80);
@@ -344,22 +338,17 @@ void func_ov000_020b807c(UnkStruct_020b5ad8 *a) {
     MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) ((u16) k + 8) + 16) << 6), p + 0x900, 0x80);
 }
 
-// non-matching: k is lsl r1, r4, #17 then lsr r5, r1, #16 after the ldr r2 pool load, not lsl r5, r4, #1 before it; no lsl r0, r5, #16 and lsr r0, r0, #16
-// before add r0, r5, #8, which the second copy has in front of its ldr r1; size 0x8c vs 0x98
 void func_ov000_020b7fe4(UnkStruct_020b5ad8 *a) {
     u8 b;
     u8 *p;
-    u16 k;
-
     b = data_ov010_0212944c;
     if (b == a->mUnk_4c6) {
         return;
     }
     a->mUnk_4c6 = b;
     p = (u8 *) G2_GetBG2CharPtr();
-    k = b << 1;
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((k + 32) << 6), p + 0x80, 0x80);
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) (k + 8) + 32) << 6), p + 0x100, 0x80);
+    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((s32) ((u16) (b << 1)) + 32 << 6), p + 0x80, 0x80);
+    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u16) ((u16) ((s32) ((s32) (b << 1))) + 8) + 32 << 6), p + 0x100, 0x80);
 }
 
 void func_ov000_020b7f28(UnkStruct_020b5ad8 *a) {

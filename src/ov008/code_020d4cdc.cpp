@@ -132,13 +132,10 @@ void UnkStruct_020d2264::func_ov008_020d511c() {
     mUnk_221c = 0;
 }
 
-// non-matching: v2 in r4 and v3 in lr (`lsl lr, r1, #12`), not v2 in lr and v3 in r4; the data_02088bdc
-// address loaded into r3, not r2; `mov ip, #24` before the mul, not `mov r2, #24`; 17 words differ
-// (first +0x4)
 void UnkStruct_020d2264::func_ov008_020d5140(s32 a) {
     s32 v1 = data_02088bdc.mUnk_28;
-    s32 v2 = data_ov008_020ee424[v1].mUnk_06;
     s32 v3 = data_ov008_020ee408[a].mUnk_0c << 12;
+    s32 v2 = data_ov008_020ee424[v1].mUnk_06;
     if (v2 != 0) {
         v1 = v2;
     }

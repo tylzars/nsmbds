@@ -44,12 +44,11 @@ void UnkStruct_020e6334::func_ov010_020e4fac() {
     }
 }
 
-// non-matching: ldr r3, [r1, r4, lsl #2] at +0x18 with rsb r5, r3, #0 and the pool load into r1, not r1 and r3; ldr r4,
-// [r1, r4, lsl #2] uses r1, not r3; 4 words differ (first +0x18)
 void UnkStruct_020e6334::func_ov010_020e50b4() {
     s32 v3 = data_02085a7c;
-    s32 v1 = -data_020cad94[v3];
+    s32 v1;
     s32 v2 = data_020cae1c[v3];
+    v1 = -data_020cad94[v3];
     if (mUnk_ad == 0) {
         mUnk_ad = mUnk_ad + 1;
         mUnk_a0 = 0;

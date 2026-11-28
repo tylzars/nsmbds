@@ -295,16 +295,13 @@ void func_ov000_020bf770(Unk020c090cA *a, s32 b) {
     data_ov000_020cc154[b].mUnk_0 = v1;
 }
 
-// non-matching: the data_ov000_020cc0d0 address is in ip and b << 1 in lr, not in lr and ip; 4 words differ (first
-// +0x4)
 void func_ov000_020bf7b8(Unk020c090cA *a, s32 b) {
     s32 v1;
-
     v1 = a->mUnk_30[b];
     if (v1 < 0) {
         v1 = -v1;
     }
-    data_ov000_020cc0d0[b] = data_ov000_020cc0d0[b] + v1 * -0x600;
+    data_ov000_020cc0d0[b] += v1 * -0x600;
     if (a->mUnk_30[b] > -16) {
         a->mUnk_30[b]--;
     }

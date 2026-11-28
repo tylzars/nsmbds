@@ -92,14 +92,12 @@ UnkStruct_020bdcc8::UnkStruct_020bdcc8() {
     func_ov000_020c0ef0((u8 *) this + 4);
 }
 
-// non-matching: the ldrsh r0, [r1, r0] is before the movcc/ldrcs pair, not between them, and the (t < 0x8000) ? 0x1000
-// : 0x19a value is in r1, not r3 (smull r2, r1, r0, r1, not smull r2, r1, r3, r0); 4 words differ (first +0xd8)
 void func_ov000_020bdcec(Unk020c090cA *a) {
     Unk020c090cC *p;
     u8 v;
     u16 t;
     s32 m;
-
+    s32 b;
     if (!func_020bd6b4_inline1()) {
         return;
     }
@@ -121,8 +119,9 @@ void func_ov000_020bdcec(Unk020c090cA *a) {
             }
             if (p->mUnk_0f != 0) {
                 t = p->mUnk_0c;
-                m = data_02080304[(u16) (s16) t >> 4 << 1];
-                m = (s32) (((s64) ((t >= 0x8000) ? 0x19a : 0x1000) * m + 0x800) >> 12) + 0x1000;
+                m = data_02080304[(u16) ((s16) t) >> 4 << 1];
+                b = (t < 0x8000) ? (0x1000) : (0x19a);
+                m = (s32) ((s64) b * m + 0x800 >> 12) + 0x1000;
                 p->mUnk_04 = m;
                 p->mUnk_08 = m;
             }
@@ -164,66 +163,60 @@ s32 func_ov000_020bde4c(Unk020bde4cA *a) {
     return 0;
 }
 
-// non-matching: the first strh is [r9, r7] with r7 += #28 and the other seven are [r6, #2] with r6 += #28 in the loop,
-// not r7 += #14 with the other seven at [r0, #2] where r0 is add r0, r9, r7, lsl #1; mov r6, r9 and mov r7, #0 before
-// cmp r0, #5, not mov r7, r8 after it; size 0x198 vs 0x19c
 void func_ov000_020bdee8(Unk020c090cA *a) {
     u16 *v1;
     u16 *v2;
-    u16 *p;
-    s32 i;
     s32 j;
+    s32 i;
     u16 v3;
     u16 v4;
     u16 v5;
     u16 v6;
-
     v1 = (u16 *) G2S_GetBG1ScrPtr() + 0x104;
-    if (data_02085a9c != 12) {
-        return;
-    }
-    a->mUnk_70--;
-    if (a->mUnk_70 == 0) {
-        a->mUnk_6f++;
-        j = 0;
-        i = 0;
-        if (a->mUnk_6f == 5) {
-            a->mUnk_6f = 0;
+    if (data_02085a9c == 12) {
+        u16 *p;
+        a->mUnk_70--;
+        if (a->mUnk_70 == 0) {
+            a->mUnk_6f++;
+            if (a->mUnk_6f == 5) {
+                a->mUnk_6f = 0;
+            }
+            i = (j = 0);
+            v2 = data_ov000_020c2d68;
+            a->mUnk_70 = 6;
+            v3 = v2[0];
+            v4 = v2[1];
+            v5 = v2[2];
+            v6 = v2[3];
+            do {
+                *((u16 *) ((u8 *) v1 + i * 2)) = v3 + a->mUnk_6f * 2;
+                p = v1 + i;
+                p[1] = v4 + a->mUnk_6f * 2;
+                p[32] = v5 + a->mUnk_6f * 2;
+                p[33] = v6 + a->mUnk_6f * 2;
+                p[8] = (v4 | 0x400) + a->mUnk_6f * 2;
+                p[9] = (v3 | 0x400) + a->mUnk_6f * 2;
+                p[40] = (v6 | 0x400) + a->mUnk_6f * 2;
+                p[41] = (v5 | 0x400) + a->mUnk_6f * 2;
+                j++;
+                i = (s32) (i + 14);
+            } while (j < 2);
         }
-        v2 = data_ov000_020c2d68;
-        a->mUnk_70 = 6;
-        v3 = v2[0];
-        v4 = v2[1];
-        v5 = v2[2];
-        v6 = v2[3];
-        do {
-            *(u16 *) ((u8 *) v1 + i * 2) = v3 + a->mUnk_6f * 2;
-            p = v1 + i;
-            p[1] = v4 + a->mUnk_6f * 2;
-            p[32] = v5 + a->mUnk_6f * 2;
-            p[33] = v6 + a->mUnk_6f * 2;
-            p[8] = (v4 | 0x400) + a->mUnk_6f * 2;
-            p[9] = (v3 | 0x400) + a->mUnk_6f * 2;
-            p[40] = (v6 | 0x400) + a->mUnk_6f * 2;
-            p[41] = (v5 | 0x400) + a->mUnk_6f * 2;
-            j++;
-            i += 14;
-        } while (j < 2);
+        a->mUnk_72--;
+        if (a->mUnk_72 != 0) {
+            return;
+        }
+        a->mUnk_71++;
+        if (a->mUnk_71 == 14) {
+            a->mUnk_72 = 50;
+        } else if (a->mUnk_71 == 28) {
+            a->mUnk_72 = 120;
+            a->mUnk_71 = 0;
+        } else {
+            a->mUnk_72 = 4;
+        }
+        MI_CpuCopy8((void *) (data_ov000_020c2dec[a->mUnk_71] + 0x05000500), (void *) (0x05000400 + 0x102), 2);
     }
-    a->mUnk_72--;
-    if (a->mUnk_72 != 0) {
-        return;
-    }
-    a->mUnk_71++;
-    if (a->mUnk_71 == 14) {
-        a->mUnk_72 = 50;
-    } else if (a->mUnk_71 == 28) {
-        a->mUnk_72 = 120;
-        a->mUnk_71 = 0;
-    } else {
-        a->mUnk_72 = 4;
-    }
-    MI_CpuCopy8((void *) (data_ov000_020c2dec[a->mUnk_71] + 0x05000500), (void *) (HW_DB_BG_PLTT + 0x102), 2);
 }
 
 void func_ov000_020be084(void *a) {
@@ -239,39 +232,32 @@ void func_ov000_020be084(void *a) {
     }
 }
 
-// non-matching: after the func_02020240 call it is addne sp, sp, #4 / movne r0, #1 / ldmfdne, then mov r0, #0, not bne
-// to a mov r0, #1 block placed after the mov r0, #0 block; each earlier bne goes to the mov r0, #0 block and the sizes
-// are 0xec vs 0xf0
 u32 func_ov000_020be144(Unk020c090cA *a, s32 b) {
-    if ((data_0203bd34 != 3 || (u8) (data_0208b098[b] & 1) == 0) && ((reg_GX_POWCNT & 0x8000) >> 15) != 0 &&
-        (func_020bd6b4_inline1() || func_020bd6b4_inline3()) && (data_ov000_020ca8c0 & 1) == 0 &&
-        (data_02085acc & 0x20) == 0 && data_ov000_020ca86c == 0) {
-        if (func_02020240(b) != 0) {
-            return 1;
-        }
+    if (data_0203bd34 == 3 && (u8) (data_0208b098[b] & 1) != 0 || (*((vu16 *) 0x04000304) & 0x8000) >> 15 == 0 ||
+        !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (data_ov000_020ca8c0 & 1) != 0 ||
+        (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || func_02020240(b) == 0) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 void func_ov000_020be234(Unk020c090cA *a) {
     func_02008784(data_ov000_020c2d94[data_ov000_020cc0b4], (void *) G2S_GetBG3ScrPtr());
 }
 
-// non-matching: mov r1, #0 is before ldr r2, [pc, #32] in the a->mUnk_6c = 0 path, not after it; 2 words differ (first
-// +0x38)
 void func_ov000_020be268(Unk020c090cA *a) {
     a->mUnk_6d--;
     if (a->mUnk_6d != 0) {
         return;
     }
     a->mUnk_6e--;
-    if (a->mUnk_6e != 0) {
-        a->mUnk_6d = 1;
-    } else {
+    if (a->mUnk_6e == 0) {
         a->mUnk_6c = 0;
-        reg_G2S_DB_BG3CNT &= ~0x40;
+        *((vu16 *) 0x0400100e) &= ~0x40;
+    } else {
+        a->mUnk_6d = 1;
     }
-    ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = a->mUnk_6e | (a->mUnk_6e << 4);
+    ((vu8 *) (&(*((vu16 *) 0x0400104c))))[0] = a->mUnk_6e | a->mUnk_6e << 4;
 }
 
 void func_ov000_020be2d4(Unk020c090cA *a) {
@@ -334,24 +320,24 @@ void func_ov000_020be52c(Unk020c090cA *a, s32 b, s32 c) {
     func_0200419c(2, (void *) 0x0215c2ac, 0, 0, 0, (s32) &a->mUnk_b4, 0, 0, 0, b + data_ov010_0212ad60 * 209 / 4096, c);
 }
 
-// non-matching: add r7, r7, r5 is before mov r0, r6, not after it, and v3 is moveq r1, #3 / mvnne r1, #2 then add r5,
-// r1, r4, not in r8 with add r8, r8, r4; push {r4, r5, r6, r7, lr} and sub sp, sp, #28, not push {r4, r5, r6, r7, r8,
-// lr} and sub sp, sp, #32; size 0xc4 vs 0xc8
 void func_ov000_020be5ac(Unk020c090cA *a, s32 b, s32 c, s32 d) {
-    s32 v1;
-    s32 v2;
     s32 v3;
     s32 v4;
-
+    s32 v2;
+    s32 v1;
     if (func_02020608(b) == 0) {
         return;
     }
-    v1 = ((s32 *) &data_ov010_0212ad68)[b];
+    v1 = ((s32 *) (&data_ov010_0212ad68))[b];
     if (v1 < 0) {
         return;
     }
     v2 = v1 * 209 / 4096;
-    v3 = (func_02020260(b) == 0) ? 3 : -3;
+    if (func_02020260(b) == 0) {
+        v3 = 3;
+    } else {
+        v3 = -3;
+    }
     v2 += c;
     v3 += d;
     v4 = func_02020260(b);

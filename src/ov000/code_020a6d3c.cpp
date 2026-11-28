@@ -153,9 +153,7 @@ s32 func_ov000_020a7e20(UnkStruct_020a6c28 *a, u32 b) {
     return data_ov000_020c2ba0[func_ov000_020a8078(a)][b];
 }
 
-// non-matching: v1 in r6, e in r5, k in fp, u in r8, r in r7, not v1 in r7, e in r6, k in r5, u in fp, r in r8; 20 words differ
 u32 UnkStruct_020ab0d4::func_ov000_020a7c34(Unk020986e0B *a) {
-    u16 u;
     u32 r;
     s32 v1;
     s32 e;
@@ -166,6 +164,7 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7c34(Unk020986e0B *a) {
     s32 d;
     s32 z;
     Unk020986e0B *p = mUnk_08;
+    u16 u;
     v1 = p->mUnk_04.y;
     x = p->mUnk_04.x;
     r = 0;
@@ -182,7 +181,7 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7c34(Unk020986e0B *a) {
     k = 16;
     e = mUnk_18->mUnk_04.y;
     z = mUnk_18->mUnk_04.z;
-    u = (d + v2) >> 12;
+    u = d + v2 >> 12;
     t = func_ov000_020a9cf4(u, -e >> 12) & ~0xe0;
     if (t == 0x01010000) {
         k = 32;
@@ -202,11 +201,11 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7c34(Unk020986e0B *a) {
     }
     {
         u16 g = k + (u & 0xfff0);
-        if ((u16) ((d + v1) >> 12) < g) {
+        if ((u16) (d + v1 >> 12) < g) {
             if (t == 0x01010010) {
-                a->mUnk_04.x = ((s16) g - 8) << 12;
+                a->mUnk_04.x = (s16) g - 8 << 12;
             } else {
-                a->mUnk_04.x = ((s16) g - 16) << 12;
+                a->mUnk_04.x = (s16) g - 16 << 12;
             }
             a->mUnk_04.y = e;
             a->mUnk_04.z = z;
@@ -229,11 +228,9 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7c34(Unk020986e0B *a) {
     return r;
 }
 
-// non-matching: v1 in r5, d in r4, k in r6, t in r7, not v1 in r7, d in r6, k in r5, t in r4; 17 words differ
 u32 UnkStruct_020ab0d4::func_ov000_020a7a4c(Unk020986e0B *a) {
     u32 r = 0;
     u32 t;
-    s32 k;
     s32 e;
     s32 z;
     Unk020986e0B *p = mUnk_0c;
@@ -243,6 +240,7 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7a4c(Unk020986e0B *a) {
     u16 u;
     u16 w;
     s32 d;
+    s32 k;
     if (x < v1) {
         v2 = x;
     } else {
@@ -255,10 +253,12 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7a4c(Unk020986e0B *a) {
     d = mUnk_18->mUnk_04.x;
     e = mUnk_18->mUnk_04.y;
     z = mUnk_18->mUnk_04.z;
-    u = (d + v2) >> 12;
+    u = d + v2 >> 12;
+    u = (u16) u;
     w = -(e + p->mUnk_04.z + 0x1000) >> 12;
     k = 16;
     t = func_ov000_020a9cf4(u, w) & ~0xe0;
+    t = (s32) t;
     if (t == 0x01010002) {
         k = 32;
     } else if (t == 0x01010012) {
@@ -274,11 +274,11 @@ u32 UnkStruct_020ab0d4::func_ov000_020a7a4c(Unk020986e0B *a) {
     }
     {
         u16 g = k + (u & 0xfff0);
-        if ((u16) ((d + v1) >> 12) < g) {
+        if ((u16) (d + v1 >> 12) < g) {
             if (t == 0x01010012) {
-                a->mUnk_04.x = ((s16) g - 8) << 12;
+                a->mUnk_04.x = (s16) g - 8 << 12;
             } else {
-                a->mUnk_04.x = ((s16) g - 16) << 12;
+                a->mUnk_04.x = (s16) g - 16 << 12;
             }
             a->mUnk_04.y = -(w & 0xfff0) << 12;
             a->mUnk_04.z = z;
@@ -598,17 +598,15 @@ u32 func_ov000_020a6f50(s32 a, s32 b, s32 c, s32 d) {
     return 0;
 }
 
-// non-matching: `lsl r1, r1, #4` before `lsl r0, r0, #4` and `lsr r6, r1, #16` before `lsr r4, r0, #16`,
-// not `lsl r0` before `lsl r1` and `lsr r4, r0` before `lsr r6, r1`; 4 words differ
 BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
     s32 r = data_ov000_020cae0c[data_02085a7c];
-    u16 x;
+    u32 x;
     u16 y;
     if (c) {
         *c = r;
     }
     if (r >= b) {
-        return d == -1 ? 1 : data_ov000_020cace0[d];
+        return (d == -1) ? (1) : (data_ov000_020cace0[d]);
     }
     b = -b;
     x = (u16) (a >> 12);
@@ -623,6 +621,7 @@ BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
                     break;
                 }
             }
+
             *c = -y << 12;
         }
         return 1;

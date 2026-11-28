@@ -521,9 +521,8 @@ void Unk020dbbb0::func_ov009_020cd2d0() {
     mUnk_906 = 1;
 }
 
-// non-matching: ldr lr, [r0, #68], mul r0, ip, r1, asr, add ip, mul r1, lr, r1 in that order, not ldr r0, [r0, #68],
-// mul lr, ip, r1, mul r1, r0, r1 and then asr ip, lr, #12 and add ip; 8 words differ (first +0x68)
 void Unk020dbbb0::func_ov009_020cd334() {
+    u32 e;
     if (mUnk_004 > 1) {
         mUnk_040 -= 20;
     }
@@ -537,8 +536,9 @@ void Unk020dbbb0::func_ov009_020cd334() {
     data_02085be4[2] = b;
     s32 c = mUnk_0c4.mUnk_04 * 0x666;
     s32 d = mUnk_044 * 0x666;
-    data_02085be4[3] = (c >> 12) + 0x120000;
+    e = c >> 12;
     data_02085bf4[3] = -0x23881 + (d >> 12);
+    data_02085be4[3] = e + 0x120000;
 }
 
 void Unk020dbbb0::func_ov009_020cd3dc() {

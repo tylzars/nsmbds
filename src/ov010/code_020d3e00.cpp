@@ -191,13 +191,14 @@ BOOL UnkStruct_020d0be4::func_ov010_020d4340() {
     return 1;
 }
 
-// non-matching: ldr r0, [r4, #1384], sub r0, r0, #32768 and ldr r1, [r4, #100], cmp r1, r0, not ldr r1, [r4, #1384],
-// sub r1, r1, #32768 and ldr r0, [r4, #100], cmp r0, r1; 4 words differ (first +0xc)
 BOOL UnkStruct_020d0be4::func_ov010_020d438c() {
+    s32 a;
     ((UnkStruct_020986e0 *) this)->func_ov000_020a0a70();
-    if (mUnk_5c.mUnk_08 >= mUnk_568 - 0x8000) {
+    a = mUnk_568 - 0x8000;
+    a = (u32) a;
+    if (mUnk_5c.mUnk_08 >= a) {
         if (mUnk_57c != 3) {
-            func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+            func_ov000_020a46bc((UnkStruct_020a4820 *) (&mUnk_120));
         }
         func_ov010_020d475c();
     }
@@ -556,20 +557,18 @@ BOOL UnkStruct_020d0be4::func_ov010_020d4eb8(Unk020d0be4Fn a) {
     return 1;
 }
 
-// non-matching: ldr r2, [r1, #4] and ldr r0, [r0, #4], not ldr r1, [r1, #4] and ldr r2, [r0, #4]; ldrb r1, [r2, #284]
-// and cmp r1, #2, not ldrb r0, [r1, #284] and cmp r0, #2; 27 words differ (first +0x0)
 void func_ov010_020d4f50(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
-    UnkStruct_020986e0 *v1 = b->mUnk_04;
-    UnkStruct_020d0be4 *v2 = (UnkStruct_020d0be4 *) a->mUnk_04;
     s8 v3 = -1;
     UnkStruct_020986e0 *v4 = 0;
+    UnkStruct_020d0be4 *v2 = (UnkStruct_020d0be4 *) a->mUnk_04;
+    UnkStruct_020986e0 *v1 = b->mUnk_04;
     if (v1->mUnk_11c == 2) {
         if (v1->mUnk_0c != 0xf0) {
             return;
         }
         v2->mUnk_5bf = 1;
-        s32 v5 = *(s32 *) ((u8 *) v2 + 0x194);
-        s32 v6 = *(s32 *) ((u8 *) v2 + 0x16c);
+        s32 v5 = *((s32 *) ((u8 *) v2 + 0x194));
+        s32 v6 = *((s32 *) ((u8 *) v2 + 0x16c));
         if (v5 >= 0) {
             return;
         }

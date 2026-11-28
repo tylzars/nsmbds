@@ -316,8 +316,6 @@ BOOL UnkStruct_020d2264::func_ov008_020d29a0() {
     return 1;
 }
 
-// non-matching: b in r3, p in r2 and q in r0, not r2, r0 and r2; the v2 + 0xef test in r0, not r1; q++ in r0, not r2;
-// the load of a at [sp] and of mUnk_22b0[i] in r0, not r1; 25 words differ (first +0x98)
 void UnkStruct_020d2264::func_ov008_020d2694(s32 a) {
     UnkStruct_02039208 v1;
     s32 v3;
@@ -333,7 +331,7 @@ void UnkStruct_020d2264::func_ov008_020d2694(s32 a) {
             } else {
                 mUnk_22b0[i] = 4;
             }
-        } else if (v2 == 0) {
+        } else if (v2 == (s8) 0) {
             if ((mUnk_22ce[mUnk_22f1] & 0x10) != 0) {
                 mUnk_22b0[i] = 3;
                 if (mUnk_22f0 != 0) {
@@ -355,7 +353,7 @@ void UnkStruct_020d2264::func_ov008_020d2694(s32 a) {
             }
         } else {
             v3 = 1;
-            Unk020ee424A *q = p->mUnk_00;
+            Unk020ee424A *q = data_ov008_020ee424[i].mUnk_00;
             while (1) {
                 if (q->mUnk_00 == 0xff) {
                     break;
@@ -369,6 +367,7 @@ void UnkStruct_020d2264::func_ov008_020d2694(s32 a) {
                 }
                 q++;
             }
+
             if (a != 0 && mUnk_22b0[i] != 3 && v3 == 3 && (u16) (p->mUnk_08 & 8) != 0) {
                 v1.mUnk_04 = data_ov008_020ee408[i].mUnk_0c << 12;
                 v1.mUnk_08 = data_ov008_020ee408[i].mUnk_10 << 12;
@@ -381,8 +380,6 @@ void UnkStruct_020d2264::func_ov008_020d2694(s32 a) {
     }
 }
 
-// non-matching: b in r1, p in r2, q in r0 and v1 in r1, not r2, r0, r1 and r2; the p->mUnk_07 load and the
-// mUnk_22b0[i] load in r0, not r1; 22 words differ (first +0x6c)
 void UnkStruct_020d2264::func_ov008_020d24c8() {
     s32 k = 0;
     s32 i;
@@ -392,7 +389,7 @@ void UnkStruct_020d2264::func_ov008_020d24c8() {
         Unk020ee424 *p = &data_ov008_020ee424[i];
         s32 v1;
         Unk020ee424A *q;
-        if (p->mUnk_07 == 23 || p->mUnk_07 == 0) {
+        if (p->mUnk_07 == 23 || data_ov008_020ee424[i].mUnk_07 == 0) {
             continue;
         }
         if ((u8) (data_02088bdc.mUnk_70.mUnk_00[a][b] & 0x80) != 0) {
@@ -410,6 +407,7 @@ void UnkStruct_020d2264::func_ov008_020d24c8() {
             }
             q++;
         }
+
         if (mUnk_22b0[i] == 3 || v1 != 3 || (u16) (p->mUnk_08 & 8) == 0) {
             continue;
         }
@@ -466,26 +464,29 @@ static inline void func_ov008_020d2264_inline(UnkStruct_02039208 *a, Unk020caa38
     VEC_Add(v, &b->mUnk_e0, v);
 }
 
-// non-matching: this in r4 and the data_02039208 pointer in r5, not r5 and r4; data_0208b6e8 is loaded by ldr r0 at
-// +0xc8 and +0xec and ldr r1 at +0x110, not kept in r6 by mov r6, r7 at +0x80; 42 words differ (first +0x8)
 void UnkStruct_020d2264::func_ov008_020d2264(s32 a) {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
+    s32 b;
+    Unk020caa38 *v4 = data_020caa38;
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0;
     v1.mUnk_0c = -0x10000;
-    v2.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_2050.mUnk_04, a);
-    v2.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_2050.mUnk_08, a);
+    v2.mUnk_04 = (s32) ((s64) mUnk_2050.mUnk_04 * a + 0x800 >> 12);
+    b = (s64) mUnk_2050.mUnk_08 * a + 0x800 >> 12;
+    v2.mUnk_08 = (s32) b;
     v2.mUnk_0c = 0x1000;
     MtxFx43 *v3;
     v3 = &data_0208b6e8;
     *v3 = data_020caa54;
-    Unk020caa38 *v4 = data_020caa38;
-    MTX_MultVec43((Vec3 *) &v1.mUnk_04, v3, (Vec3 *) &v1.mUnk_04);
+    u32 d;
+    MTX_MultVec43((Vec3 *) (&v1.mUnk_04), v3, (Vec3 *) (&v1.mUnk_04));
     func_ov008_020d2264_inline(&v1, v4);
-    func_02044814(v3, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
+    d = v1.mUnk_08;
+    func_02044814(v3, v1.mUnk_04, d, v1.mUnk_0c);
     UnkStruct_020391f8 *v5 = (UnkStruct_020391f8 *) ((u8 *) v4 + 0xfc);
-    func_020448e0(v3, v5->mUnk_04, v5->mUnk_06, v5->mUnk_08);
+    d = v5->mUnk_08;
+    func_020448e0(v3, v5->mUnk_04, v5->mUnk_06, d);
     func_02059ed0((Unk0205a094 *) mUnk_1b90.mUnk_58, mUnk_2050.mUnk_0c >> 4);
-    mUnk_1b90.func_v4(v3, (Vec3 *) &v2.mUnk_04);
+    mUnk_1b90.func_v4(v3, (Vec3 *) (&v2.mUnk_04));
 }

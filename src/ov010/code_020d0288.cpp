@@ -4,30 +4,25 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: v1 in lr and this in r4, not v1 in r4 and this in r5; push {r4, lr} and sub sp, sp, #24, not push {r4,
-// r5, lr} and sub sp, sp, #28; 20 words differ (first +0x0)
 void UnkStruct_020cf544::func_ov010_020d0288() {
     UnkStruct_02039208 a;
     s32 v1 = mUnk_5c.mUnk_04;
     a.mUnk_04 = v1;
     a.mUnk_08 = mUnk_5c.mUnk_08;
     a.mUnk_0c = mUnk_5c.mUnk_0c;
-    a.mUnk_08 += 0x1c000;
     a.mUnk_04 = v1 + data_ov010_02121420[mUnk_2bd];
-    func_ov000_020a0b64(0x42, (mUnk_2bd << 28) | 10, &a, 0, 0, 0);
+    a.mUnk_08 += 0x1c000;
+    func_ov000_020a0b64(0x42, mUnk_2bd << 28 | 10, &a, 0, 0, 0);
 }
 
-// non-matching: v1 in lr and the ldr [r4, #96] in ip, not v1 in r5 and that ldr in lr; ldr r1, [r4, #100] and ldr r0,
-// [pc] where the target has r0 and r1 swapped; push {r4, lr} and sub sp, sp, #24, not push {r4, r5, lr} and sub sp, sp,
-// #28; 20 words differ (first +0x0)
 void UnkStruct_020cf544::func_ov010_020d030c() {
     u32 v1 = mUnk_08 & 0x80ffff7f;
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
     a.mUnk_08 = mUnk_5c.mUnk_08;
     a.mUnk_0c = mUnk_5c.mUnk_0c;
-    a.mUnk_08 += 0xc000;
     a.mUnk_04 += data_ov010_02121428[mUnk_2bd];
+    a.mUnk_08 += 0xc000;
     func_ov000_020a0b64(0x1f, v1 | 0x40000000, &a, 0, 0, 0);
     func_02012290(0xa2, &mUnk_5c);
 }

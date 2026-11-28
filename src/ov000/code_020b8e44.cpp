@@ -548,17 +548,17 @@ void func_ov000_020b9e10(Unk020bbbdcA *a, s32 b, UnkStruct_02039208 *c, s32 d) {
     a->mUnk_5bc[d] = x >> 12;
 }
 
-// non-matching: x - 0x199 is `mvn r0, #408` then `add r4, r4, r0`, not `ldr r0, [pc, #328]` then `sub r6, r6, r0`; x in r4, not r6; y in r5, not r4; z in r6, not r5;
-// the data_ov000_020ca8c0 load is in ip, not r6; 33 words differ (first +0x20)
 void func_ov000_020b9f58(Unk020bbbdcA *a, s32 b) {
+    s32 x;
     s32 z;
     s32 y;
-    s32 x;
+    s32 c;
     u16 k;
-
     z = data_02085a7c;
     y = a->mUnk_564[b];
-    if ((data_ov000_020ca8c0 & (4 << b)) != 0 || (data_ov000_020ca8c0 & ((u32) 0x80000000 << b)) != 0 || data_ov000_020cacb4[b] != 0 || (data_ov000_020cad08 & 1) != 0) {
+    c = 4 << b;
+    if ((data_ov000_020ca8c0 & c) != 0 || (data_ov000_020ca8c0 & (u32) 0x80000000 << b) != 0 ||
+        data_ov000_020cacb4[b] != 0 || (data_ov000_020cad08 & 1) != 0) {
         if (y != 0) {
             a->mUnk_564[b] = func_ov000_020ae50c((s32) a, y, 0x2000);
             if (b != z) {
@@ -567,7 +567,7 @@ void func_ov000_020b9f58(Unk020bbbdcA *a, s32 b) {
             if (a->mUnk_7240[b] == 0) {
                 return;
             }
-            func_02012398(0xea, NULL);
+            func_02012398(0xea, 0);
             a->mUnk_7240[b] = 0;
             return;
         }
@@ -580,7 +580,7 @@ void func_ov000_020b9f58(Unk020bbbdcA *a, s32 b) {
     x = a->mUnk_56c[b];
     k = data_02087650[b].mUnk_00;
     if ((k & 0x200) != 0 && data_ov000_020cacac[b] != 2) {
-        x = x - 0x199;
+        x -= 0x199;
         if (x <= -0x1000) {
             y = y - 0x1000;
             x = -0x1000;
@@ -588,7 +588,7 @@ void func_ov000_020b9f58(Unk020bbbdcA *a, s32 b) {
                 y = -0x30000;
             } else if (b == z && a->mUnk_7242[b] == 0) {
                 a->mUnk_7240[b] = 1;
-                func_02012314(0xec, NULL);
+                func_02012314(0xec, 0);
             }
         }
     } else if ((k & 0x100) != 0) {
@@ -600,14 +600,14 @@ void func_ov000_020b9f58(Unk020bbbdcA *a, s32 b) {
                 y = 0x30000;
             } else if (b == z && a->mUnk_7242[b] == 0) {
                 a->mUnk_7240[b] = 1;
-                func_02012314(0xec, NULL);
+                func_02012314(0xec, 0);
             }
         }
     } else if (y != 0) {
         y = func_ov000_020ae50c((s32) a, y, 0x2000);
         if (b == z) {
             if (a->mUnk_7240[b] != 0) {
-                func_02012398(0xea, NULL);
+                func_02012398(0xea, 0);
                 a->mUnk_7240[b] = 0;
             }
         }

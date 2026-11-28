@@ -378,11 +378,11 @@ BOOL func_ov013_02139290(UnkStruct_021388a8 *a) {
     return 1;
 }
 
-// non-matching: no ldr r1, [pc, #20] and no and r0, r0, r1 between the add r0, r0, #49152 and the lsl r0, r0, #16;
-// size 0x3c vs 0x48
 s16 func_ov013_02139248(UnkStruct_021388a8 *a, UnkStruct_020391e8 *b) {
     s16 r = func_02043b6c(b->mUnk_04 - a->mUnk_5c.mUnk_04, -(b->mUnk_08 - a->mUnk_5c.mUnk_08));
-    return (r + 0xc000) & 0xffff;
+    u32 c;
+    c = r + 0xc000 & 0xffff;
+    return c;
 }
 
 BOOL func_ov013_02139138(UnkStruct_021388a8 *a) {

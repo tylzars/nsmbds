@@ -452,11 +452,9 @@ void func_ov013_02137d30(UnkStruct_021388a8 *a, Unk02099b6c *b, UnkStruct_020986
     c->mUnk_3b4 = c->mUnk_3b4 | 0x40;
 }
 
-// non-matching: bne 0xc0 after the cmp r0, #0 at +0x9c, with mov r0, #1, strb r0, [r4, #2775], strh r1, [r0, #218] and the
-// return unpredicated, not moveq/strbeq/addeq/strheq/addeq/popeq on that cmp; size 0x148 vs 0x144
 void func_ov013_02137bec(UnkStruct_021388a8 *a) {
     if (a->mUnk_a68 == 1) {
-        func_02012398(293, (Unk02012038 *) &a->mUnk_5c);
+        func_02012398(293, (Unk02012038 *) (&a->mUnk_5c));
         return;
     }
     if (func_ov013_02137bec_inline_u16(a->mUnk_ada)) {
@@ -465,12 +463,9 @@ void func_ov013_02137bec(UnkStruct_021388a8 *a) {
     func_ov000_020a4714(a->mUnk_aec);
     func_ov000_020a4714(a->mUnk_b9c);
     a->mUnk_ade = 24;
-    func_02012398(221, (Unk02012038 *) &a->mUnk_5c);
+    func_02012398(221, (Unk02012038 *) (&a->mUnk_5c));
     a->mUnk_ad5 = a->mUnk_ad5 - 1;
-    if (func_ov013_02137bec_inline_s8(a->mUnk_ad5) == 0) {
-        a->mUnk_ad7 = 1;
-        a->mUnk_ada = 4;
-    } else {
+    if (func_ov013_02137bec_inline_s8(a->mUnk_ad5) != 0) {
         func_ov000_020a4658(a->mUnk_aec);
         func_ov000_020a4658(a->mUnk_b9c);
         ((UnkStruct_020986e0 *) a)->func_ov000_0209ab90(6, 0, 0x18000, data_02085a7c);
@@ -478,7 +473,10 @@ void func_ov013_02137bec(UnkStruct_021388a8 *a) {
         a->mUnk_ac4 = 0;
         func_ov013_0213885c(1);
         a->mUnk_a64 = 1;
-        func_02012398(112, (Unk02012038 *) &a->mUnk_5c);
+        func_02012398(112, (Unk02012038 *) (&a->mUnk_5c));
         func_ov013_02137550(a, 1);
+    } else {
+        a->mUnk_ad7 = 1;
+        a->mUnk_ada = 4;
     }
 }

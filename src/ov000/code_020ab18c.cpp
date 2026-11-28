@@ -16,9 +16,6 @@ u32 UnkStruct_020abcfc::func_ov000_020abc90(Unk020abcfc *a, u32 b) {
     return func_ov000_020aba68(a, b, -(data_02085aa4 + 1));
 }
 
-// non-matching: `ldr r2, [sp, #40]` and `ldr r1, [sp, #36]` with `add r1, lr, r2` and `str r1, [sp, #8]`,
-// not `ldr r1, [sp, #40]` and `ldr r2, [sp, #36]` with `add r2, lr, r1` and `str r2, [sp, #8]`;
-// the flag word `mov r2, #0` is in r2 and the difference in r5, not r5 and r7; 33 words differ
 u32 UnkStruct_020abcfc::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
@@ -31,7 +28,7 @@ u32 UnkStruct_020abcfc::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     u32 i;
     s32 p;
     Unk020abcfcB *q;
-
+    s32 d;
     r = 0;
     if (!func_ov000_020aadf8(&o2, b)) {
         return 0;
@@ -57,7 +54,8 @@ u32 UnkStruct_020abcfc::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     o1.mUnk_08 += o3.mUnk_08;
     o1.mUnk_0c += o3.mUnk_08;
     k = c + a->mUnk_24.mUnk_04;
-    l = c + a->mUnk_30.mUnk_04;
+    d = c + a->mUnk_30.mUnk_04;
+    l = d;
     j = a->mUnk_24.mUnk_08;
     i = 0;
     if (o1.mUnk_08 <= j) {
@@ -72,6 +70,7 @@ u32 UnkStruct_020abcfc::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
     }
     if (i == 0) {
         if (o1.mUnk_08 <= a->mUnk_30.mUnk_08) {
+            j = a->mUnk_24.mUnk_08;
             if (o1.mUnk_0c >= j) {
                 i = 4;
             }
@@ -81,13 +80,13 @@ u32 UnkStruct_020abcfc::func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c) {
         if (o1.mUnk_04 >= k) {
             if (o1.mUnk_04 <= l) {
                 h = 4 << b;
-                p = b != 0 ? o1.mUnk_04 - l : o1.mUnk_04 - k;
+                p = (b != 0) ? (o1.mUnk_04 - l) : (o1.mUnk_04 - k);
                 if (i == 3) {
                     h |= 16 << b;
                 }
                 if (p != 0) {
-                    h |= 1 << b;
                     o3.mUnk_04 -= p;
+                    h |= 1 << b;
                 }
                 r |= h;
             }
@@ -107,6 +106,7 @@ end:
         q->mUnk_08 = o3.mUnk_08;
         q->mUnk_0c = o3.mUnk_0c;
     }
+
     return r;
 }
 

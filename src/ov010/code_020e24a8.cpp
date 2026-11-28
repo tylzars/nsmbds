@@ -35,15 +35,13 @@ UnkStruct_02126650::~UnkStruct_02126650() {}
 
 UnkStruct_0212653c::~UnkStruct_0212653c() {}
 
-// non-matching: lsl r3, r3, #10 follows add r1, r3, #1, not before the first cmp r1, #4; add r1, r3, #1 uses r3, not
-// add r1, r2, #1 after ldrb r2, [r0]; size 0x170 vs 0x174
 BOOL func_ov010_020e27d4(void) {
     data_ov010_02129438 = (u32) data_ov010_02129444 >> 3;
     if (data_ov010_02129438 >= 4) {
         data_ov010_02129438 = data_ov010_02129438 - 4;
     }
     data_ov010_0212945c.mUnk_06 = (u32) data_ov010_02129444 << 10;
-    data_ov010_02129444 = data_ov010_02129444 + 1;
+    data_ov010_02129444++;
     if (data_ov010_02129444 >= 0x40) {
         data_ov010_02129444 = 0;
     }

@@ -25,8 +25,6 @@ s32 func_ov000_020b05ac(s32 a) {
     return a;
 }
 
-// non-matching: in the inner loop j in r8, the h + i sum in ip and the byte in lr, not j in ip, the h + i sum in lr and the byte in r8;
-// add r3, r8, #1 comes after lsl r1, r3, #16, not add ip, ip, #1 before it; 12 words differ
 void func_ov000_020b04c4(Unk020af0cc *a) {
     s32 m;
     u16 n;
@@ -36,23 +34,22 @@ void func_ov000_020b04c4(Unk020af0cc *a) {
     u16 h;
     u32 j;
     u32 i;
-
     m = (u16) data_02085a7c;
-    n = (((u32) (func_0201e134(m) + 255) << 8) >> 16) + 1;
+    n = ((u32) (func_0201e134(m) + 255) << 8 >> 16) + 1;
     if (n > 16) {
         n = 16;
     }
-    e = ((u32) func_0201e0ec(m) << 8) >> 16;
-    f = ((u32) (func_0201e094(m) + 255) << 8) >> 16;
-    g = ((u32) func_0201e18c(m) << 8) >> 16;
+    e = (u32) func_0201e0ec(m) << 8 >> 16;
+    f = (u32) (func_0201e094(m) + 255) << 8 >> 16;
+    g = (u32) func_0201e18c(m) << 8 >> 16;
     for (; g < n; g = (u16) (g + 1)) {
         h = g << 5;
         i = e;
         j = f;
         while (j < 32) {
             a->mUnk_0064[h + j] = a->mUnk_0064[h + i];
-            j = (u16) (j + 1);
             i = (u16) (i + 1);
+            j = (u16) (j + 1);
         }
     }
 }
@@ -310,14 +307,12 @@ u32 func_ov000_020afc58(Unk020af0cc *a, u32 b) {
     return b;
 }
 
-// non-matching: f in lr and e in r4, not r4 and lr; 10 words differ
 u32 func_ov000_020afb68(Unk020af0cc *a, u32 b, u32 c) {
     u16 k;
-    u16 e;
     u8 f;
-    u16 *v1;
+    u16 e;
     e = c + 0x100;
-    f = (data_0208af3c >> 13) & 7;
+    f = data_0208af3c >> 13 & 7;
     k = 0;
     e = c + 0x100;
     if (e < 0x1a0) {
@@ -326,30 +321,33 @@ u32 func_ov000_020afb68(Unk020af0cc *a, u32 b, u32 c) {
     if (e >= 0x1c0) {
         return b;
     }
-    v1 = data_ov000_020c7958;
-    while (e != v1[k]) {
+    while (e != data_ov000_020c7958[k]) {
         k++;
-        if (v1[k] == 0xffff) {
+        if (data_ov000_020c7958[k] == 0xffff) {
             return b;
         }
     }
+
     switch (k >> 3) {
-    case 0:
-        if (f & 1) {
-            b = data_ov000_020c770c[k & 7];
-        }
-        break;
-    case 1:
-        if (f & 2) {
-            b = data_ov000_020c770c[k & 7];
-        }
-        break;
-    case 2:
-        if (f & 4) {
-            b = data_ov000_020c770c[k & 7];
-        }
-        break;
+        case 0:
+            if (f & 1) {
+                b = data_ov000_020c770c[k & 7];
+            }
+            break;
+
+        case 1:
+            if (f & 2) {
+                b = data_ov000_020c770c[k & 7];
+            }
+            break;
+
+        case 2:
+            if (f & 4) {
+                b = data_ov000_020c770c[k & 7];
+            }
+            break;
     }
+
     return b;
 }
 

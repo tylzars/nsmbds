@@ -10,27 +10,25 @@ u8 func_ov008_020da724(void) {
     return func_ov008_020da730();
 }
 
-// non-matching: a in r7 and the `mov r7, #1` value in r8, not r8 and r7; `mov r7, #0` at +0x8 with `mov r6, r7` and
-// `mov r5, r7` before the func_ov008_020cda7c call, not `mov r6, #0` after it followed by `mov r5, r6` and `mov r8,
-// r6`; 14 words differ (first +0x8)
 u8 func_ov008_020da730(void) {
     u8 v2 = data_02088bdc.mUnk_20;
     u8 v1 = data_02088bdc.mUnk_40;
-    u32 a = 0;
+    s32 v3 = func_ov008_020cda7c(v1);
     u32 v4 = 0;
     u32 v5 = 0;
-    u32 v3 = func_ov008_020cda7c(v1);
+    u32 a = 0;
     for (; a < v3; a++) {
-        if (func_ov008_020da7f4(v2, v1, a) != 0) {
-            v4 = v4 | (1 << a);
+        if (func_ov008_020da7f4(v2, (s64) v1, a) != 0) {
+            v4 = v4 | 1 << a;
             v5++;
         }
     }
+
     if (v5 != 0) {
-        u32 v6 = (v5 * (func_0200e6f4() & 0x7fff)) >> 15;
+        u32 v6 = v5 * (func_0200e6f4() & 0x7fff) >> 15;
         u32 v7 = 0;
         for (u32 b = 0; b < v3; b++) {
-            if (((v4 >> b) & 1) != 0) {
+            if ((v4 >> b & 1) != 0) {
                 if (v6 == v7) {
                     return b;
                 }

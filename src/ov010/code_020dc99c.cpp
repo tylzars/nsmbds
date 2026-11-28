@@ -56,14 +56,15 @@ void UnkStruct_02125dec::func_ov010_020dcaa8() {
 
 void UnkStruct_02125dec::func_ov010_020dcb28() {}
 
-// non-matching: a->mUnk_530 in r2, a->mUnk_5c.mUnk_04 in r0, b->mUnk_60 in r3 and the add in r0, not r3, r2, r0 and r2;
-// cmp r3, r0, not cmp r0, r2; 5 words differ (first +0x28)
 void func_ov010_020dcb2c(UnkStruct_02125dec *a, Unk020dcb2c *b) {
+    s32 c;
     if ((data_ov000_020ca8c0 & 3) != 0) {
         return;
     }
     if (func_ov010_020dcb2c_inline(b->mUnk_11c, 2) != 0) {
-        if (b->mUnk_60 < a->mUnk_530 + a->mUnk_5c.mUnk_04) {
+        c = a->mUnk_530 + a->mUnk_5c.mUnk_04;
+        c = (u32) c;
+        if (b->mUnk_60 < c) {
             b->mUnk_2bf = b->mUnk_2bf | 2;
         } else {
             b->mUnk_2bf = b->mUnk_2bf | 1;

@@ -4,9 +4,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: ldrb of [r4, #701] goes to r2, not r0, and ldr of [r4, #588] to r0, not r2, with lsl r1, r1, r2 and
-// ands r0, r1, r0, not lsl r1, r1, r0 and ands r1, r2, r1; eor r0, r2, #1, not eor r0, r0, #1; 5 words differ (first
-// +0x118)
 BOOL UnkStruct_021261d4::func_ov010_020df9f8() {
     if (mUnk_473 == 0) {
         mUnk_471 = 1;
@@ -32,8 +29,8 @@ BOOL UnkStruct_021261d4::func_ov010_020df9f8() {
         if ((mUnk_24c & 0xe000) != 0) {
             mUnk_d4 = 0;
         }
-        if (((0x15 << mUnk_2bd) & mUnk_24c) != 0) {
-            mUnk_2bd = mUnk_2bd ^ 1;
+        if ((mUnk_24c & 0x15 << mUnk_2bd) != 0) {
+            mUnk_2bd ^= 1;
             mUnk_d0 = -mUnk_d0;
             mUnk_e0 = -mUnk_e0;
         }

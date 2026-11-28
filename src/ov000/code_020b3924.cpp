@@ -1,28 +1,27 @@
 #include "ov000/code_020b3924.h"
 
-// non-matching: the zero is in r8 (mov r8, #0) with the stores to [sp, #4], [sp, #16], [sp, #28] in that order and the loop counter in r1,
-// not the zero in r3 with the stores in the order [sp, #28], [sp, #16], [sp, #4] and the counter in r3;
-// r7 and r8 are swapped through the body (mla lr, r8, ip, r3 vs mla lr, r7, ip, r3);
-// the loop after the first scan adds #1024 to r2 and stores r2, not addgt r0, r4, r2, lsl #2 with add r2, r2, #256; size 0x368 vs 0x364
 void UnkStruct_020b4d94::func_ov000_020b3f8c(Unk020b4d94A *a) {
     Unk020b3f8cB e[3];
     s32 i;
     s32 j;
-    s32 k;
-    s32 m;
     s32 n;
-    s32 o;
+    s32 k;
     s32 c;
-
-    e[0].mUnk_00 = 0;
-    e[1].mUnk_00 = 0;
+    s32 o = 0;
+    s32 b;
+    u32 d;
+    s32 f;
+    s32 h;
     e[2].mUnk_00 = 0;
-    k = 0;
-    j = 0;
+    e[1].mUnk_00 = 0;
+    e[0].mUnk_00 = 0;
     for (i = 0; i < 3; i++) {
         e[i].mUnk_08 = 0;
         e[i].mUnk_04 = e[i].mUnk_08;
     }
+
+    k = 0;
+    j = 0;
     n = 0;
     o = 0;
     while (a->mUnk_c00[o] != 0xff) {
@@ -49,11 +48,13 @@ void UnkStruct_020b4d94::func_ov000_020b3f8c(Unk020b4d94A *a) {
             o += 3;
         }
     }
-    for (i = 0, m = 0; i < 3; i++, m += 0x100) {
+
+    for (i = 0, o = 0; i < 3; i++, o += 0x100) {
         if (e[i].mUnk_08 > 0) {
-            e[i].mUnk_00 = (s32 *) a + m;
+            e[i].mUnk_00 = (s32 *) a + (s64) o;
         }
     }
+
     k = 0;
     j = 0;
     n = 0;
@@ -81,37 +82,42 @@ void UnkStruct_020b4d94::func_ov000_020b3f8c(Unk020b4d94A *a) {
             o += 3;
         }
     }
+
+    d = a->mUnk_c00[0];
     if (a->mUnk_c00[0] == 0x80) {
-        j = 0;
-        n = a->mUnk_c1c - 1;
-        while (n >= 0) {
-            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, j, n, (Unk020b42f0B *) e);
-            j += e[0].mUnk_04;
-            n -= e[0].mUnk_08;
+        f = 0;
+        b = a->mUnk_c1c - 1;
+        while (b >= 0) {
+            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, f, b, (Unk020b42f0B *) e);
+            f += e[0].mUnk_04;
+            b -= e[0].mUnk_08;
         }
+
     } else if (a->mUnk_c00[0] == 0x81) {
-        n = a->mUnk_c1c - 1;
-        j = a->mUnk_c1a - e[0].mUnk_04;
-        while (n >= 0) {
-            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, j, n, (Unk020b42f0B *) e);
-            j -= e[0].mUnk_04;
-            n -= e[0].mUnk_08;
+        h = a->mUnk_c1a - e[0].mUnk_04;
+        b = a->mUnk_c1c - 1;
+        while (b >= 0) {
+            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, h, b, (Unk020b42f0B *) e);
+            h -= e[0].mUnk_04;
+            b -= e[0].mUnk_08;
         }
-    } else if (a->mUnk_c00[0] == 0x82) {
-        n = 0;
-        j = 0;
-        while (n < a->mUnk_c1c) {
-            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, j, n, (Unk020b42f0B *) e);
-            n += e[0].mUnk_08;
-            j += e[0].mUnk_04;
+
+    } else if (d == 0x82) {
+        b = 0;
+        h = 0;
+        while (b < a->mUnk_c1c) {
+            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, h, b, (Unk020b42f0B *) e);
+            h += e[0].mUnk_04;
+            b += e[0].mUnk_08;
         }
+
     } else if (a->mUnk_c00[0] == 0x83) {
-        j = a->mUnk_c1a - e[0].mUnk_04;
-        n = 0;
-        while (n < a->mUnk_c1c) {
-            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, j, n, (Unk020b42f0B *) e);
-            n += e[0].mUnk_08;
-            j -= e[0].mUnk_04;
+        h = a->mUnk_c1a - e[0].mUnk_04;
+        b = 0;
+        while (b < a->mUnk_c1c) {
+            ((UnkStruct_020b42f0 *) this)->func_ov000_020b42f0((Unk020b42f0A *) a, h, b, (Unk020b42f0B *) e);
+            h -= e[0].mUnk_04;
+            b += e[0].mUnk_08;
         }
     }
 }

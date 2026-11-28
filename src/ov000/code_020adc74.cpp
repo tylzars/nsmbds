@@ -355,12 +355,10 @@ void func_ov000_020ae7c0(s32 a) {
     }
 }
 
-// non-matching: `add r1, r0, #28672` in r1, `ldr r0, [pc, #36]` and `ldr r1, [r1, #544]` with `orr r0, r2, r0`, not `add r0, r0, #28672` in r0, `ldr r1, [pc, #36]` and `ldr r4, [r0, #544]` with `orr r0, r2, r1`; 5 words differ
 void func_ov000_020aea4c(Unk020bbbdcA *a, s32 b) {
     s32 f;
     u16 e;
     u32 d;
-
     d = func_0201f0f4(data_0208b0a0[b]->mUnk_12);
     e = ((Unk020adc74C *) func_0201f220(d))->mUnk_02;
     f = ((Unk020adc74C *) func_0201f220(d))->mUnk_0e;
@@ -373,59 +371,66 @@ void func_ov000_020aea4c(Unk020bbbdcA *a, s32 b) {
     } else {
         f -= 0x20000;
     }
-    *(s32 *) ((u8 *) a + b * 12 + 0x4b4) = f;
-    *(u16 *) ((u8 *) a + b * 12 + 0x4ac) = e;
+    *((s32 *) ((u8 *) a + b * 12 + 0x4b4)) = f;
+    *((u16 *) ((u8 *) a + b * 12 + 0x4ac)) = e;
     if (e == 0x3e) {
         data_ov000_020cacb4[b] = 1;
     }
     switch (d & 3) {
-    default:
-    case 0:
-    case 3:
-        a->mUnk_7220[b] = 20;
-        break;
-    case 1:
-    case 4:
-        a->mUnk_7220[b] = 28;
-        break;
-    case 2:
-    case 5:
-        a->mUnk_7220[b] = 28;
-        break;
+        default:
+
+        case 0:
+
+        case 3:
+            a->mUnk_7220[b] = 20;
+            break;
+
+        case 1:
+
+        case 4:
+            a->mUnk_7220[b] = 28;
+            break;
+
+        case 2:
+
+        case 5:
+            a->mUnk_7220[b] = 28;
+            break;
     }
+
     d = a->mUnk_7220[b];
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008 | (d << 8) | 0x2000;
+    *((vu16 *) 0x0400000e) = d << 8 | (*((vu16 *) 0x0400000e) & 0x43 | 0x8008) | 0x2000;
 }
 
-// non-matching: a is `mov r7, r0` in r7, b is `mov r6, r1` in r6 and the counter `mov r9, #0` in r9, not r9, r8 and r6; `lsr r8, r0, #16` in r8, not `lsr r7, r0, #16` in r7; the second `and` mask uses `and r3, r0, r1` and `and r0, r0, r1`, not `and r5, r1, r0` and `and r4, r4, r0`; 63 words differ
 void func_ov000_020aeb70(Unk020bbbdcA *a, s32 b) {
     u16 d;
     u16 e;
     u16 f;
-    u16 g;
+    u32 g;
     u16 h;
     u16 i;
     u16 j;
     s32 z = 0;
-
     d = ((Unk020adc74C *) func_0201f280(func_0201f118(data_0208b0a0[b]->mUnk_12)))->mUnk_02;
     ((Unk020adc74D *) ((u8 *) a + 0x494))[b].mUnk_00 = d;
     f = (data_ov000_020caf20[b].mUnk_00 >> 12) - 0x80;
     if (d == 0xff00) {
-        f = f + *(u16 *) ((u8 *) a + 0xa8e8);
+        f = f + *((u16 *) ((u8 *) a + 0xa8e8));
     }
-    f = f & 0xfff0;
+    f &= 0xfff0;
     g = (u16) ((data_ov000_020caf40[b].mUnk_00 >> 12) - 0x80) & 0xfff0;
     for (i = 0; i < 32; i++) {
         func_ov000_020afe68((Unk020af0cc *) a, f, g, z);
         f += 16;
     }
+
     h = data_ov000_020caf20[b].mUnk_00 >> 12;
     j = data_ov000_020caf40[b].mUnk_00 >> 12;
-    *(u16 *) ((u8 *) a + 0x468) = (h - 0x70) & 0xfff0;
-    *(u16 *) ((u8 *) a + 0x46a) = (h + 0x170) & 0xfff0;
-    *(u16 *) ((u8 *) a + 0x46c) = (j - 0x70) & 0xfff0;
-    *(u16 *) ((u8 *) a + 0x46e) = (j + 0x170) & 0xfff0;
+    j = (u16) j;
+    *((u16 *) ((u8 *) a + 0x468)) = h - 0x70 & 0xfff0;
+    *((u16 *) ((u8 *) a + 0x46a)) = h + 0x170 & 0xfff0;
+    *((u16 *) ((u8 *) a + 0x46c)) = j - 0x70 & 0xfff0;
+    *((u16 *) ((u8 *) a + 0x46e)) = j + 0x170 & 0xfff0;
     BOOL k = data_02085a84 != 0;
     data_ov000_020cac94 = 0;
     if (k) {
@@ -449,12 +454,10 @@ void func_ov000_020aeb70(Unk020bbbdcA *a, s32 b) {
     data_ov000_020cac94 = 1;
 }
 
-// non-matching: `add r1, r0, #28672` in r1, `ldr r0, [pc, #76]` and `ldr r1, [r1, #536]` with `orr r2, r2, r0`, not `add r0, r0, #28672` in r0, `ldr r1, [pc, #76]` and `ldr r4, [r0, #536]` with `orr r1, r2, r1`; 5 words differ
 void func_ov000_020aeda0(Unk020bbbdcA *a, s32 b) {
     s32 f;
     u16 e;
     u32 d;
-
     d = func_0201f13c(data_0208b0a0[b]->mUnk_12);
     e = ((Unk020adc74C *) func_0201f2e0(d))->mUnk_02;
     f = ((Unk020adc74C *) func_0201f2e0(d))->mUnk_0e;
@@ -467,26 +470,34 @@ void func_ov000_020aeda0(Unk020bbbdcA *a, s32 b) {
     } else {
         f -= 0x20000;
     }
-    *(s32 *) ((u8 *) a + b * 12 + 0x484) = f;
-    *(u16 *) ((u8 *) a + b * 12 + 0x47c) = e;
+    *((s32 *) ((u8 *) a + b * 12 + 0x484)) = f;
+    *((u16 *) ((u8 *) a + b * 12 + 0x47c)) = e;
     data_ov000_020cad24[b] = e;
     switch (d & 3) {
-    default:
-    case 0:
-    case 3:
-        a->mUnk_7218[b] = 24;
-        break;
-    case 1:
-    case 4:
-        a->mUnk_7218[b] = 28;
-        break;
-    case 2:
-    case 5:
-        a->mUnk_7218[b] = 28;
-        break;
+        default:
+
+        case 0:
+
+        case 3:
+            a->mUnk_7218[b] = 24;
+            break;
+
+        case 1:
+
+        case 4:
+            a->mUnk_7218[b] = 28;
+            break;
+
+        case 2:
+
+        case 5:
+            a->mUnk_7218[b] = 28;
+            break;
     }
+
     d = a->mUnk_7218[b];
-    reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc080 | (d << 8) | 0x2008;
+    d = (u32) d;
+    *((vu16 *) 0x0400000a) = *((vu16 *) 0x0400000a) & 0x43 | 0xc080 | d << 8 | 0x2008;
     if (e == 5 || e == 0x39) {
         data_ov000_020cae0c[b] = 0;
         data_ov000_020cadac[b] = 0;

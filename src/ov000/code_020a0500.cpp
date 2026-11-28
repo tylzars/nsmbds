@@ -109,11 +109,12 @@ void func_ov000_020a16a8(void) {
     func_02009980(data_ov000_020c6d64[i], 0x400);
 }
 
-// non-matching: `moveq r0, #0` before the early return, not an unconditional `mov r0, #0`; 1 word differs
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
     s32 v;
-
-    if (data_ov000_020ca8c8 == a) {
+    u32 d;
+    d = (u32) data_ov000_020ca8c8;
+    d = (s64) d;
+    if (d == a) {
         return 0;
     }
     data_ov000_020ca8c8 = a;
@@ -464,20 +465,17 @@ void UnkStruct_020986e0::func_ov000_020a09ac(u32 a) {
     func_ov000_020a0aac(&w);
 }
 
-// non-matching: the index is `lsl lr, r3, #1` / `add r3, lr, #1` in lr and r3, not `lsl r3, r3, #1` / `add r4, r3, #1`
-// in r3 and r4; `smull r3, r6, r2, r1` into r3, not `smull r7, r6, r2, r1`; the compared value is `cmp r4, r3` / `movge
-// r3, r4` in r3, not `cmp r4, lr` / `movge lr, r4` in lr; `mov lr, #2048` is in lr, not r3; 22 words differ
 void UnkStruct_020986e0::func_ov000_020a0908() {
-    s32 i = (mUnk_ae >> 4) * 2;
     s32 t = mUnk_b4;
-    s32 c = MUL_FIXED12_ROUNDED(t, data_02080304[i + 1]);
-    s32 e = mUnk_d4 + mUnk_bc;
     s32 f = mUnk_c0;
-
-    if (e >= f) {
-        f = e;
+    s32 a;
+    s32 c;
+    s32 i = (mUnk_ae >> 4) * 2;
+    c = (s32) ((s64) t * data_02080304[i + 1] + 0x800 >> 12);
+    if ((a = mUnk_d4 + mUnk_bc) >= f) {
+        f = a;
     }
-    mUnk_d0 = MUL_FIXED12_ROUNDED(t, data_02080304[i]);
+    mUnk_d0 = (s32) ((s64) t * data_02080304[i] + 0x800 >> 12);
     mUnk_d4 = f;
     mUnk_d8 = c;
 }
@@ -596,32 +594,29 @@ Unk02020608 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
                                a, b);
 }
 
-// non-matching: r is `mov r6, #0` in r6 and i is `mov r4, r6` in r4, not r in r4 and i in r6; the member loads are `ldr
-// r3, [r0, #96]`, `ldr r2, [r0, #144]`, `ldr r1, [r0, #100]` then `ldr ip, [r0, #148]`, not #100, #148, #96 then #144;
-// `mul r2, r3, r3` with `mla r1, ip, ip, r2`, not `mul r3, r2, r2` with `mla r3, r1, r1, r3`; 19 words differ
 Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
-    Unk02020608 *r = 0;
-    s32 v1 = 0x7fffffff;
     s32 i;
-
+    s32 v1 = 0x7fffffff;
+    Unk02020608 *r = 0;
     for (i = 0; i < func_020202a0(); i++) {
         Unk02020608 *p = func_02020608(i);
         if (p != 0) {
-            s32 y = ((p->mUnk_5c.mUnk_08 + p->mUnk_8c.mUnk_08) >> 12) - b;
-            s32 x = ((p->mUnk_5c.mUnk_04 + p->mUnk_8c.mUnk_04) >> 12) - a;
-            s32 d2 = y * y + x * x;
+            s32 x = (p->mUnk_5c.mUnk_04 + p->mUnk_8c.mUnk_04 >> 12) - a;
+            s32 y = (p->mUnk_5c.mUnk_08 + p->mUnk_8c.mUnk_08 >> 12) - b;
+            s32 d2 = x * x + y * y;
             if (v1 > d2) {
                 if (c != 0) {
                     *c = x;
                 }
+                r = p;
                 if (d != 0) {
                     *d = y;
                 }
-                r = p;
                 v1 = d2;
             }
         }
     }
+
     return r;
 }
 

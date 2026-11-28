@@ -211,11 +211,9 @@ void UnkStruct_02133a9c::func_ov016_021328e8() {
     }
 }
 
-// non-matching: `ldr r2, [r4, #100]` before `ldr r3, [r4, #96]` with `add r2, r2, #311296`, `str r3, [sp, #24]` and `str r2, [sp, #28]`,
-// not `ldr r3, [r4, #100]` first with `add r3, r3, #311296`,
-// `str r2, [sp, #24]` and `str r3, [sp, #28]`; 5 words differ
 void UnkStruct_02133a9c::func_ov016_02132960() {
-    if (func_ov016_02132960_inline((s32) mUnk_90c, (s32) &data_ov016_02133c10)) {
+    u32 a;
+    if (func_ov016_02132960_inline((s32) mUnk_90c, (s32) (&data_ov016_02133c10))) {
         return;
     }
     Unk02020608 *p = func_02020608(data_02085a7c);
@@ -226,8 +224,8 @@ void UnkStruct_02133a9c::func_ov016_02132960() {
     v.mUnk_0c = t->mUnk_0c;
     s8 s = p->mUnk_7ac;
     if (func_ov016_02132960_inline(s, 3)) {
-        func_02012398(0x1af, (Unk02012038 *) &mUnk_5c);
-        func_02012398(0x14d, (Unk02012038 *) &v);
+        func_02012398(0x1af, (Unk02012038 *) (&mUnk_5c));
+        func_02012398(0x14d, (Unk02012038 *) (&v));
         UnkStruct_02039208 w;
         w.mUnk_04 = mUnk_5c.mUnk_04;
         w.mUnk_08 = mUnk_5c.mUnk_08;
@@ -235,8 +233,9 @@ void UnkStruct_02133a9c::func_ov016_02132960() {
         s32 y = mUnk_5c.mUnk_08;
         s32 z = mUnk_5c.mUnk_0c;
         s32 x = mUnk_5c.mUnk_04;
+        a = y + 0x4c000;
         w.mUnk_04 = x;
-        w.mUnk_08 = y + 0x4c000;
+        w.mUnk_08 = a;
         w.mUnk_0c = z;
         func_02022134(0x16, w);
         func_02022134(0x17, w);
@@ -261,7 +260,7 @@ void UnkStruct_02133a9c::func_ov016_02132960() {
             q.mUnk_0c = v.mUnk_0c + 0x40000;
             func_02022b64(0xe2, &q);
         }
-        func_02012398(0x1b2, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1b2, (Unk02012038 *) (&mUnk_5c));
     } else {
         {
             UnkStruct_02039208 q;
@@ -270,7 +269,7 @@ void UnkStruct_02133a9c::func_ov016_02132960() {
             q.mUnk_0c = v.mUnk_0c + 0x40000;
             func_02022b64(0xe1, &q);
         }
-        func_02012398(0x1b2, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1b2, (Unk02012038 *) (&mUnk_5c));
     }
     if (mUnk_979 != 0) {
         mUnk_952 = 0x96;

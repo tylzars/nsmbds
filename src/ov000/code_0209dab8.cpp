@@ -248,23 +248,22 @@ void func_ov000_0209e5a8(u32 a, u32 b, s32 c) {
     func_ov000_020a0b64(0x42, (((u8) c & 0xf) << 12) | 9, &v, 0, 0, 0);
 }
 
-// non-matching: ldrb r1, [sp, #52] follows ldr r2, [pc, #208] and add r3, r0, #92 follows str r2, [sp, #8], with the beq before ldr r0, [r7, #4],
-// not ldrb r0, [sp, #52] after ldr r2, [r3, #4], add r3, r0, #92 before str r1, [sp, #8] and the beq after sub r0, r2, r0; 12 words differ
 Unk0209dab8A *UnkStruct_020986e0::func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f) {
     Unk0209dab8A *r;
     s32 k;
     UnkStruct_02039208 *p = &((UnkStruct_020986e0 *) func_02020608(c))->mUnk_5c;
     UnkStruct_02039208 v = *p;
-
-    k = (e != 0 && v.mUnk_04 - a->mUnk_04 > 0);
+    s32 g;
+    g = v.mUnk_04 - a->mUnk_04;
+    k = e != 0 && g > 0;
     u32 t = data_ov000_020c2130[b];
-    d = d | t | (k << 31) | (c << 16);
+    d = d | t | k << 31 | c << 16;
     if (f != 0) {
         d |= 0x1000;
     }
     r = (Unk0209dab8A *) func_ov000_020a0b64(0x1f, d, a, 0, 0, 0);
     if (t == 2) {
-        func_02012398(0x16c, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x16c, (Unk02012038 *) (&mUnk_5c));
     } else if (t == 5) {
         func_02012398(0x175, (Unk02012038 *) a);
     } else {

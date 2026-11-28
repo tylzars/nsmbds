@@ -1,7 +1,5 @@
 #include "ov000/code_020a8198.h"
 
-// non-matching: ldr r1, [r7, #24] before cmp r0, r6, not ldr r0, [r7, #24] after movge r6, r0;
-// the [r1, #12] word in r3 and the [r1, #4] word in ip, not ip and r3; 9 words differ
 u32 UnkStruct_020a94c8::func_ov000_020a92c0(Unk020a94c8D *a) {
     s32 c;
     u32 r;
@@ -11,7 +9,6 @@ u32 UnkStruct_020a94c8::func_ov000_020a92c0(Unk020a94c8D *a) {
     s32 e;
     s32 t;
     u32 h;
-
     mUnk_b1 = -1;
     r = 0;
     mUnk_b0 = 0;
@@ -49,18 +46,18 @@ u32 UnkStruct_020a94c8::func_ov000_020a92c0(Unk020a94c8D *a) {
     mUnk_ab = 0;
     c = mUnk_14->mUnk_08;
     b = mUnk_14->mUnk_04;
-    d = mUnk_14->mUnk_0c;
     if (b >= c) {
         c = b;
     }
     e = mUnk_18->mUnk_08;
+    d = mUnk_14->mUnk_0c;
     b = mUnk_18->mUnk_04;
     t = e + c;
     h = func_ov000_020a91dc(t, e + 0x1000, b + d, b - (d + 0x1000));
     if ((u8) (mUnk_a8 & 1) && h != 0) {
         if (mUnk_1c->mUnk_08 > 0) {
             if ((h & 0x30000) == 0) {
-                mUnk_18->mUnk_08 = -((((0xf000 - t) & -0x10000)) + c);
+                mUnk_18->mUnk_08 = -((0xf000 - t & -0x10000) + c);
                 h |= 0x30000;
             }
         }
@@ -75,16 +72,15 @@ u32 UnkStruct_020a94c8::func_ov000_020a92c0(Unk020a94c8D *a) {
     return r;
 }
 
-// non-matching: (u16) f and (u16) g are formed once by lsl r1, r3, #4 and lsr r4, r1, #16 and reused by mov r0, r4,
-// not asr r6, r3, #12 kept in r6 and narrowed by lsl r1, r6, #16 and lsr r0, r1, #16 before each call; r in r5, not r7; size 0xdc vs 0xe4
 u32 UnkStruct_020a94c8::func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d) {
-    s32 e;
-    s32 f;
-    s32 g;
-    s32 h;
+    s32 i;
     u32 r;
+    s32 f;
+    s32 h;
+    s32 g;
     u32 v;
-
+    s32 e;
+    s32 j;
     e = -(a >> 12);
     f = c >> 12;
     r = 0;
@@ -96,7 +92,7 @@ u32 UnkStruct_020a94c8::func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d) {
         }
     }
     h = -(b >> 12);
-    v = func_ov000_020a9cf4((u16) f, (u16) h);
+    v = func_ov000_020a9cf4((s64) ((u16) f), (u16) h);
     if (v & 0x4000000) {
         r |= 0x80000;
         if (v >= 0x4000002) {
@@ -111,8 +107,10 @@ u32 UnkStruct_020a94c8::func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d) {
             mUnk_ab = 1;
         }
     }
-    v = func_ov000_020a9cf4((u16) g, (u16) h);
-    if (v & 0x4000000) {
+    i = (u16) g;
+    v = func_ov000_020a9cf4(i, (u16) h);
+    j = v & 0x4000000;
+    if (j) {
         r |= 0x40000;
         if (v >= 0x4000002) {
             mUnk_ab = 1;

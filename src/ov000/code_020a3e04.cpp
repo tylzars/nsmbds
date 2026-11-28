@@ -534,61 +534,58 @@ BOOL func_ov000_020a4264(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return func_ov000_020a40a4(b, a);
 }
 
-// non-matching: d in r3 and f->mUnk_00 in r7, not r4 and r5, with ldr r5, [r0, #20] before ldr r4, [r6, #96];
-// str r7, [sp, #8] and its reload ldr sl, [sp, #8] come before the first cmp, not str r3, [sp, #8] after the cmp r8, r4;
-// the later sums use other registers (add r8, r3, r8 vs add r8, r1, r4); 58 words differ
 BOOL func_ov000_020a40a4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     Unk020ca8b8 *c = a->mUnk_04;
     Unk020ca8b8 *d = b->mUnk_04;
     if (c == d) {
-        return FALSE;
+        return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
-    s32 g = f->mUnk_00 + d->mUnk_60;
     s32 h = e->mUnk_00 + c->mUnk_60;
+    s32 g = f->mUnk_00 + d->mUnk_60;
     s32 i = h - g;
     if (i < 0) {
         i = -i;
     }
     if (i - (e->mUnk_08 + f->mUnk_08) >= 0) {
-        return FALSE;
+        return 0;
     }
     s32 j = e->mUnk_04 + c->mUnk_64;
     s32 k = f->mUnk_04 + d->mUnk_64;
     s32 l = h - e->mUnk_08;
     s32 m = h + e->mUnk_08;
-    s32 n = j + a->mUnk_94;
     s32 o = j + a->mUnk_8c;
-    s32 p = k - f->mUnk_0c;
     s32 q = j + a->mUnk_90;
+    s32 n = j + a->mUnk_94;
     s32 r = j + a->mUnk_98;
     s32 s = g - f->mUnk_08;
     s32 t = g + f->mUnk_08;
     s32 u = k + f->mUnk_0c;
+    s32 p = k - f->mUnk_0c;
     if (o <= p) {
         if (n <= p) {
-            return FALSE;
+            return 0;
         }
     }
     if (q >= u) {
         if (r >= u) {
-            return FALSE;
+            return 0;
         }
     }
     if (!func_ov000_020a4328(l, m, s, t)) {
         if (func_ov000_020a427c(l, o, m, n, s, p) != 2) {
             if (func_ov000_020a427c(l, o, m, n, t, p) != 2) {
-                return FALSE;
+                return 0;
             }
         }
         if (func_ov000_020a427c(l, q, m, r, s, u) != 1) {
             if (func_ov000_020a427c(l, q, m, r, t, u) != 1) {
-                return FALSE;
+                return 0;
             }
         }
     }
-    return TRUE;
+    return 1;
 }
 
 BOOL func_ov000_020a4088(s32 a, s32 b, s32 c, s32 d) {
@@ -621,13 +618,11 @@ BOOL func_ov000_020a3fc4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return func_ov000_020a3e04(b, a);
 }
 
-// non-matching: c in r8 and d in r7, not r9 and r8; cmp r7, r9 compares the sum from its register after str r7, [sp, #8],
-// not ldr r0, [sp, #8] and cmp r0, r6 after the blt; the other sums use different registers (add r7, r1, r7 vs add sl, r1, r6); size 0x1bc vs 0x1c0
 BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     Unk020ca8b8 *c = a->mUnk_04;
     Unk020ca8b8 *d = b->mUnk_04;
     if (c == d) {
-        return FALSE;
+        return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
@@ -638,41 +633,41 @@ BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
         i = -i;
     }
     if (i - (e->mUnk_0c + f->mUnk_0c) >= 0) {
-        return FALSE;
+        return 0;
     }
     s32 j = e->mUnk_00 + c->mUnk_60;
     s32 k = f->mUnk_00 + d->mUnk_60;
+    s32 o = j + a->mUnk_8c;
     s32 q = j + a->mUnk_90;
     s32 n = j + a->mUnk_94;
-    s32 o = j + a->mUnk_8c;
     s32 r = j + a->mUnk_98;
-    s32 l = k + f->mUnk_08;
     s32 m = g + e->mUnk_0c;
     s32 p = g - e->mUnk_0c;
-    s32 s = h + f->mUnk_0c;
     s32 t = k - f->mUnk_08;
+    s32 l = k + f->mUnk_08;
+    s32 s = h + f->mUnk_0c;
     s32 u = h - f->mUnk_0c;
     if (o >= l) {
         if (n >= l) {
-            return FALSE;
+            return 0;
         }
     }
     if (q <= t) {
         if (r <= t) {
-            return FALSE;
+            return 0;
         }
     }
     if (!func_ov000_020a4088(m, p, s, u)) {
         if (func_ov000_020a3fdc(o, m, n, p, l, s) != 1) {
             if (func_ov000_020a3fdc(o, m, n, p, l, u) != 1) {
-                return FALSE;
+                return 0;
             }
         }
         if (func_ov000_020a3fdc(q, m, r, p, t, s) != 2) {
             if (func_ov000_020a3fdc(q, m, r, p, t, u) != 2) {
-                return FALSE;
+                return 0;
             }
         }
     }
-    return TRUE;
+    return 1;
 }

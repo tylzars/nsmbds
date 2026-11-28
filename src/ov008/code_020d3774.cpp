@@ -125,8 +125,6 @@ void UnkStruct_020d2264::func_ov008_020d3b1c() {
     mUnk_22ef = 0;
 }
 
-// non-matching: the mUnk_2268 load is add r1, r6, #8192 and ldr r1, [r1, #616] after the func_02014a9c call, not ldr
-// r4, [r2, #616] before it and mov r1, r4 after it; 2 words differ (first +0x48)
 void UnkStruct_020d2264::func_ov008_020d3b44() {
     u32 a;
     switch (mUnk_221c) {
@@ -136,7 +134,8 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
                 return;
             }
             a = mUnk_2268;
-            ((UnkStruct_02016258 *) &func_02014a9c()->mUnk_1628)->func_02016268(a);
+            a = (s32) a;
+            ((UnkStruct_02016258 *) (&func_02014a9c()->mUnk_1628))->func_02016268(a);
             if (mUnk_22ee != 0) {
                 data_ov008_020ee398 = 2;
                 data_ov008_020ee3b8 = -1;
@@ -150,6 +149,7 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
             mUnk_221c = 1;
             break;
         }
+
         case 1:
             data_ov008_020ee3e0 = data_ov008_020ee3e0 + 0x200;
             if (data_ov008_020ee3e0 >= 0x1000) {
@@ -157,11 +157,12 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
                 mUnk_221c = 2;
             }
             break;
+
         case 2:
             if (mUnk_22ee != 0) {
                 s32 c = 0;
                 u8 b = data_ov008_020ee3a4;
-                if (((data_02087648[0] & 0x10) != 0 && b == 0) || ((data_02087648[0] & 0x20) != 0 && b == 1)) {
+                if ((data_02087648[0] & 0x10) != 0 && b == 0 || (data_02087648[0] & 0x20) != 0 && b == 1) {
                     func_02012398(229, 0);
                     b = b ^ 1;
                     data_ov008_020ee3a4 = b;
@@ -196,6 +197,7 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
                 }
             }
             break;
+
         case 3:
             data_ov008_020ee3e0 = data_ov008_020ee3e0 - 0x200;
             if (data_ov008_020ee3e0 <= 0) {
