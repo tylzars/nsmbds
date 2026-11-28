@@ -12,3 +12,11 @@ src/ov129/code_020b8920_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_020b9e04_ov129.cpp:
     .text       start:0x020b9e04 end:0x020bb380
+
+// provisional: file name and boundaries
+src/ov129/code_020bb380_ov129.cpp:
+    .text       start:0x020bb380 end:0x020bba38
+
+// provisional: file name and boundaries
+src/ov129/code_020bba38_ov129.cpp:
+    .text       start:0x020bba38 end:0x020bc63c
