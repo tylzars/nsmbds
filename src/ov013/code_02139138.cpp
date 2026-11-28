@@ -42,8 +42,6 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a3f4() {
     return 1;
 }
 
-// non-matching: the zero for strh [r0, #174] and strh [r0, #168] is in r1, not r3 (mov r1, #0 after the add r0, r4, #1024);
-// 3 words differ (first +0x88)
 BOOL UnkStruct_0213b30c::func_ov013_0213a320() {
     *(u8 *) ((u8 *) this + 0x4b0) = mUnk_08 & 1;
     mUnk_5c.mUnk_04 = mUnk_5c.mUnk_04 + 0x8000;
