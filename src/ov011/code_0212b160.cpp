@@ -461,7 +461,7 @@ void func_ov011_0212bdb8(UnkStruct_0209a0f4 *a, s32 b) {
     func_ov011_0212bca4(a, b);
 }
 
-void func_ov011_0212bd68(UnkStruct_0209a0f4 *a, s32 b) {
+BOOL func_ov011_0212bd68(UnkStruct_0209a0f4 *a, s32 b) {
     if (b < 0) {
         a->mUnk_778 |= 0x40000;
         if (b < -0xf000) {
@@ -473,7 +473,7 @@ void func_ov011_0212bd68(UnkStruct_0209a0f4 *a, s32 b) {
             b = 0xf000;
         }
     }
-    func_ov011_0212bca4(a, b);
+    return func_ov011_0212bca4(a, b);
 }
 
 BOOL func_ov011_0212bca4(UnkStruct_0209a0f4 *a, s32 b, ...) {
