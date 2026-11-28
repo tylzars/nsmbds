@@ -75,7 +75,6 @@ public:
 
 extern u32 data_02026ae4[];
 
-void func_02018f58(void *a);
 u32 func_02153a80(void);
 void func_020090f8(u32 a);
 BOOL func_02009190(u32 a, s32 b);

@@ -4,8 +4,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: the bl at +0x20 in both structors targets _ZN18UnkStruct_02018f28D1Ev, not func_02018f58; 0 words
-// differ
 UnkStruct_0213d88c::~UnkStruct_0213d88c() {}
 
 BOOL UnkStruct_0213d88c::func_v21() {

@@ -204,7 +204,6 @@ UnkStruct_0213ec04 *func_ov023_0213dbdc() {
     return new UnkStruct_0213ec04;
 }
 
-// non-matching: the bl at +0x60 and +0x6c target _ZN18UnkStruct_02018f28D1Ev, not func_02018f58; 0 words differ
 UnkStruct_0213ed58::~UnkStruct_0213ed58() {}
 
 void UnkStruct_0213ed58::func_ov000_0209c994(s32 a, s32 b, s32 c) {

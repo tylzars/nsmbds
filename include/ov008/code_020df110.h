@@ -40,7 +40,7 @@ public:
 class Unk020ee2dcB {
 public:
     ~Unk020ee2dcB() {
-        func_02018f58(this);
+        ((UnkStruct_02018f28 *) this)->UnkStruct_02018f28::~UnkStruct_02018f28();
     }
 
     /* 00 */ u8 pad_00[0x20];
