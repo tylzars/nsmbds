@@ -104,7 +104,8 @@ s32 func_02020700(void) {
     return 1;
 }
 
-// non-matching: r6 and r7 swapped from +0xd4 (add r6, r2, r1 and mov r7, #0), not add r7, r2, r1 and mov r6, #0; 14 words differ
+// non-matching: r6 and r7 swapped from +0xd4 (add r6, r2, r1 and mov r7, #0), not add r7, r2, r1 and mov r6, #0; 14
+// words differ
 s32 func_020207f4(void) {
     u32 i;
     Unk020207f4A *t;
@@ -204,7 +205,6 @@ s32 func_020207f4(void) {
     return 1;
 }
 
-// non-matching: r6 and r7 swapped from +0x1e8 (mov r6, r0 and add r7, r1, r0), not mov r7, r0 and add r6, r1, r0; 13 words differ
 s32 func_02020c64(void) {
     Unk020207f4A *t = 0;
     NNSG3dResMdlSet *s;
@@ -252,8 +252,8 @@ s32 func_02020c64(void) {
         func_020201e8(i + 4, x->mUnk_14);
     }
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
-    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    m = (NNSG3dResMdl *) ((u8 *) (s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1))) +
+                          *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
         e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
