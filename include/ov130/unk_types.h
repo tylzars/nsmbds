@@ -9,6 +9,7 @@
 #include "main/code_020249dc.h"
 #include "main/code_02022a50.h"
 #include "main/code_0202509c.h"
+#include "main/code_02025f50.h"
 
 typedef struct Unk02139708 {
     /* 00 */ s32 mUnk_00;
@@ -70,15 +71,8 @@ typedef struct Unk02042590 {
 } Unk02042590;
 extern Unk02042590 data_02042590;
 
-typedef struct Unk0213ad08 {
-    /* 00 */ u8 pad_00[0xf];
-    /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x10];
-    /* 28 */ u8 mUnk_28;
-} Unk0213ad08;
-extern Unk0213ad08 data_ov130_0213ad08;
+class UnkStruct_02136170;
+extern UnkStruct_02136170 data_ov130_0213ad08;
 
 class UnkStruct_0212497c {
 public:
@@ -216,30 +210,33 @@ public:
     /* 7a */ s16 mUnk_7a;
 };
 
-class UnkStruct_02136170 {
+class UnkStruct_02136170 : public UnkStruct_02023920 {
 public:
     UnkStruct_02136170();
     virtual ~UnkStruct_02136170();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
-    virtual s32 func_v4();
+    virtual void func_v2();
+    virtual s32 func_v3(s32 a, s32 b);
+    virtual s32 func_v4(s32 a);
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
-    virtual void func_v8(s32 a, s32 b);
-    virtual void func_v9(s32 a, s32 b);
+    void func_ov130_02135230(s32 a);
+    void func_ov130_021352a0();
+    void func_ov130_021353f8();
+    void func_ov130_021354f8();
+    void func_ov130_021357dc();
+    void func_ov130_02135b24();
+    void func_ov130_021360dc();
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
+    /* 28 */ u8 mUnk_28;
 };
 
 class UnkStruct_021371a0 {
@@ -385,6 +382,9 @@ public:
     UnkStruct_021364f8();
     virtual ~UnkStruct_021364f8();
     virtual void func_v3();
+    void func_ov130_0213640c(s32 a);
+    BOOL func_ov130_02136424();
+    void func_ov130_021364a0(s32 a, s32 b, s32 c);
 
     /* 20 */ s32 mUnk_20;
 };
@@ -779,6 +779,10 @@ public:
     UnkStruct_021363a4();
     virtual ~UnkStruct_021363a4();
     virtual void func_v3();
+    void func_ov130_02136234();
+    void func_ov130_0213626c(s32 a);
+    BOOL func_ov130_021362d4(s32 a);
+    void func_ov130_02136334(s32 a, s32 b);
 
     /* 40 */ s32 mUnk_40;
 };
@@ -1214,9 +1218,13 @@ public:
 
 class UnkStruct_02139140 : public UnkStruct_02126a38 {
 public:
+    UnkStruct_02139140();
     virtual ~UnkStruct_02139140();
     virtual s32 func_v0();
     virtual s32 func_v3();
+    virtual void func_v18();
+    virtual s8 *func_v19(s32 a);
+    virtual void func_v20(s32 a);
 };
 
 extern u8 data_ov130_02138e2c[];
@@ -1432,7 +1440,53 @@ extern u32 data_ov130_02137ca0[];
 
 extern u32 data_ov130_02137c80[];
 
-void func_ov130_02135230(void *a, s32 b);
+extern u16 data_ov130_02139100[];
+extern u8 data_ov130_021395e4;
+extern u8 data_ov130_0213ace8;
+extern u16 data_ov130_0213acec;
+extern u16 data_ov130_0213acf0;
+typedef struct Unk0213ad34 {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+} Unk0213ad34;
+extern Unk0213ad34 data_ov130_0213ad34[2][192];
+extern u16 data_ov130_02139194;
+extern u16 data_ov130_02139198;
+extern u8 data_ov130_0213951c[];
+extern u16 data_ov130_02139524[];
+extern u16 data_ov130_02139528[];
+extern u16 data_ov130_0213954c[];
+extern u8 data_ov130_02139540[];
+extern u8 data_ov130_02139541[];
+extern s8 data_ov130_02139000;
+extern s8 data_ov130_02139008;
+extern s8 data_ov130_02139010;
+extern s8 data_ov130_02139018;
+extern s8 data_ov130_02139020;
+extern s8 data_ov130_02139028;
+extern s8 data_ov130_02139030;
+extern s8 data_ov130_02139038;
+extern s8 data_ov130_02139040;
+extern s8 data_ov130_02139048;
+extern s8 data_ov130_02139050;
+extern s8 data_ov130_02139058;
+extern s8 data_ov130_02139060;
+extern s8 data_ov130_02139068;
+extern s8 data_ov130_02139070;
+extern s8 data_ov130_02139078;
+extern s8 data_ov130_02139080;
+extern s8 data_ov130_02139088;
+extern s8 data_ov130_02139090;
+extern s8 data_ov130_021390a0;
+extern s8 data_ov130_021390ac;
+extern s8 data_ov130_021390b8;
+extern s8 data_ov130_021390c4;
+extern s8 data_ov130_021390d0;
+extern s8 data_ov130_021390dc;
+extern s8 data_ov130_021390e8;
+extern s8 data_ov130_021390f4;
 
 void func_ov130_021346fc(void);
 
