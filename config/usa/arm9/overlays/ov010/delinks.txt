@@ -212,3 +212,15 @@ src/ov010/code_021071e0_ov010.cpp:
 // provisional: file name and boundaries
 src/ov010/code_02108bec.cpp:
     .text       start:0x02108bec end:0x02109180
+
+// provisional: file name and boundaries
+src/ov010/code_02109180.cpp:
+    .text       start:0x02109180 end:0x02109614
+
+// provisional: file name and boundaries
+src/ov010/code_0210a20c.cpp:
+    .text       start:0x0210a20c end:0x0210a2e0
+
+// provisional: file name and boundaries
+src/ov010/code_0210a808.cpp:
+    .text       start:0x0210a808 end:0x0210b5ec

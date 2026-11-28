@@ -904,5 +904,4 @@ extern s32 data_ov010_0212ae50;
 
 extern s32 data_ov010_0212ae54;
 
-typedef struct Unk0212af64 Unk0212af64;
-extern Unk0212af64 *data_ov010_0212af64;
+extern s32 data_ov010_0212af64;
