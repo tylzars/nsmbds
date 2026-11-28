@@ -988,20 +988,25 @@ public:
     /* c54 */ s32 mUnk_c54;
     /* c58 */ s32 mUnk_c58;
     /* c5c */ s32 mUnk_c5c;
-    /* c60 */ u8 pad_c60[0xa];
+    /* c60 */ u32 mUnk_c60;
+    /* c64 */ u32 mUnk_c64;
+    /* c68 */ u16 mUnk_c68;
     /* c6a */ s16 mUnk_c6a;
     /* c6c */ u16 mUnk_c6c;
     /* c6e */ u8 mUnk_c6e;
     /* c6f */ u8 mUnk_c6f;
     /* c70 */ u8 mUnk_c70;
-    /* c71 */ u8 pad_c71[0x1];
+    /* c71 */ u8 mUnk_c71;
     /* c72 */ u8 mUnk_c72;
     /* c73 */ u8 mUnk_c73;
     /* c74 */ u8 mUnk_c74;
-    /* c75 */ u8 pad_c75[0x2];
+    /* c75 */ u8 mUnk_c75;
+    /* c76 */ u8 pad_c76[0x1];
     /* c77 */ u8 mUnk_c77;
     /* c78 */ u8 mUnk_c78;
-    /* c79 */ u8 pad_c79[0x3];
+    /* c79 */ u8 pad_c79[0x1];
+    /* c7a */ u8 mUnk_c7a;
+    /* c7b */ s8 mUnk_c7b;
     /* c7c */ u8 mUnk_c7c;
     /* c7d */ u8 pad_c7d[0xc];
     /* c89 */ u8 mUnk_c89[4];
@@ -1401,6 +1406,12 @@ extern u8 data_ov130_0213867c[];
 extern u8 data_ov130_0213acd0[];
 
 extern u16 data_ov130_0213acd8[];
+
+extern s32 data_ov130_02137c30[];
+
+extern s16 data_ov130_02137c40[];
+
+extern s16 data_ov130_02137c60[];
 
 extern s16 data_ov130_02137c0c[];
 
