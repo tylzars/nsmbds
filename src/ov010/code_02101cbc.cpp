@@ -188,7 +188,7 @@ BOOL func_ov010_02102208(Unk02020608 *a, s32 b) {
     if (a->mUnk_7ac == b) {
         return 0;
     }
-    func_ov010_0211f758(a);
+    func_ov010_0211f758(a, b);
     return 1;
 }
 

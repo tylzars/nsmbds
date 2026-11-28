@@ -41,7 +41,7 @@ extern u8 data_ov010_02122e04[][0x44];
 extern u8 data_ov010_02122948[][0x14];
 
 BOOL func_ov010_0211eda0(Unk02020608 *a, Unk02020608Fn1 b, s32 c);
-void func_ov010_0211f758(Unk02020608 *a);
+void func_ov010_0211f758(Unk02020608 *a, s32 b);
 void func_ov010_0211f0ac(Unk02020608 *a);
 void func_ov010_0211f0f4(Unk02020608 *a);
 void func_ov010_0211f13c(Unk02020608 *a);
