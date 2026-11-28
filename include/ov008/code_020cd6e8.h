@@ -12,6 +12,7 @@
 #include "main/code_02023f80.h"
 #include "main/code_020132a0.h"
 #include "main/code_02005230.h"
+#include "main/code_02003bf8.h"
 #include "main/code_0200aed8.h"
 #include "code_0204de10.h"
 
@@ -34,10 +35,16 @@ typedef struct Unk020e79c4B {
 typedef struct Unk020e79c4 {
     /* 00 */ Unk020e79c4A *mUnk_00;
     /* 04 */ Unk020e79c4B *mUnk_04;
-    /* 08 */ u8 pad_08[0x18];
+    /* 08 */ u8 (*mUnk_08)[2];
+    /* 0c */ Unk020ee408 *mUnk_0c;
+    /* 10 */ Unk020ee404 *mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ Unk020ee3fc *mUnk_18;
+    /* 1c */ u8 **mUnk_1c;
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 pad_24[4];
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u8 pad_26[2];
 } Unk020e79c4;
 extern Unk020e79c4 data_ov008_020e79c4[];
 
@@ -124,7 +131,9 @@ public:
     /* 87e */ u8 mUnk_87e;
     /* 87f */ u8 mUnk_87f;
     /* 880 */ u8 mUnk_880;
-    /* 881 */ u8 pad_881[0x7];
+    /* 881 */ u8 pad_881[0x1];
+    /* 882 */ u16 mUnk_882;
+    /* 884 */ Unk02003bf8A *mUnk_884;
 };
 
 extern void (UnkStruct_020e67ec::*data_ov008_020ee4b4[])();
