@@ -180,7 +180,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213da18(Unk0213ec04Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_0213ec04::func_ov023_0213db0c() {
+BOOL UnkStruct_0213ec04::func_v15() {
     if (mUnk_3f4[0].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5cc), 0, 0) == 0) {
         return FALSE;
     }

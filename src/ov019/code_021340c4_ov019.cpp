@@ -109,7 +109,7 @@ void UnkStruct_0213746c::func_ov019_021346ac() {
         VEC_Add((Unk0213746cF *) ((u8 *) this + 0x7fc), (Vec3 *) &mUnk_858.mUnk_04,
                 (Unk0213746cF *) ((u8 *) this + 0x7fc));
         mUnk_a0 -= 0x200;
-        *(s16 *) &mUnk_a4 += 0x400;
+        mUnk_a4 += 0x400;
         s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
         if (mUnk_7fc.mUnk_08 < v) {
             mUnk_7fc.mUnk_08 = v;

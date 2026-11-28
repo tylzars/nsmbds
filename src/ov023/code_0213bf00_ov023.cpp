@@ -159,7 +159,7 @@ BOOL UnkStruct_0213ec04::func_v9() {
             a.mUnk_08 = a.mUnk_08 + 0x8000;
             b.mUnk_04 = mUnk_a0;
             b.mUnk_06 = mUnk_a2;
-            b.mUnk_08 = *(s16 *) &mUnk_a4;
+            b.mUnk_08 = mUnk_a4;
             if (i != 0) {
                 b.mUnk_06 = mUnk_109e[i];
             } else {
@@ -322,7 +322,7 @@ BOOL UnkStruct_0213ec04::func_v20() {
 // non-matching: the vtable stores for a and b are to [sp] and [sp, #16], not [sp, #4] and [sp, #20]; mov fp, r9 at
 // +0x50 where str r9, [sp] is, and add r1, sl, #92 in the loop, not add fp, sl, #92 before it with mov r1, fp; size
 // 0x1f8 vs 0x200
-BOOL UnkStruct_0213ec04::func_ov023_0213ccb8() {
+BOOL UnkStruct_0213ec04::func_v24() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     mUnk_a2 = mUnk_a2 + 0x300;
@@ -367,7 +367,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213ccb8() {
 // non-matching: the vtable stores for a and b are to [sp] and [sp, #16], not [sp, #4] and [sp, #20]; mov fp, r9 at
 // +0x50 where str r9, [sp] is, and add r1, sl, #92 in the loop, not add fp, sl, #92 before it with mov r1, fp; size
 // 0x1f8 vs 0x200
-BOOL UnkStruct_0213ec04::func_ov023_0213ceb8() {
+BOOL UnkStruct_0213ec04::func_v23() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     mUnk_a2 = mUnk_a2 + 0x300;

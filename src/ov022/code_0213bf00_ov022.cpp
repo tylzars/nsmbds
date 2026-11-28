@@ -6,7 +6,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0213c55c::~UnkStruct_0213c55c() {}
 
-BOOL UnkStruct_0213c55c::func_ov022_0213bfc0() {
+BOOL UnkStruct_0213c55c::func_v6() {
     func_ov022_0213c388();
     return TRUE;
 }

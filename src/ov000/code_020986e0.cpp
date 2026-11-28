@@ -215,7 +215,8 @@ BOOL UnkStruct_020986e0::func_ov000_020993ec(s16 *a, s16 *b) {
     return FALSE;
 }
 
-// non-matching: no sub sp, sp, #48 at entry and no add sp, sp, #48 before each of the three returns; an extra and r0, r0, #255 @ 0xff before the last pop; size 0x8c vs 0x98
+// non-matching: no sub sp, sp, #48 at entry and no add sp, sp, #48 before each of the three returns; an extra and r0,
+// r0, #255 @ 0xff before the last pop; size 0x8c vs 0x98
 BOOL UnkStruct_020986e0::func_ov000_02099354(s32 a) {
     u32 b;
     u32 c;
@@ -542,8 +543,7 @@ BOOL UnkStruct_020986e0::func_ov000_02098a94(UnkStruct_02098c78 *a, UnkStruct_02
     return FALSE;
 }
 
-void UnkStruct_020986e0::func_ov000_02098a90(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-}
+void UnkStruct_020986e0::func_ov000_02098a90(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {}
 
 static inline BOOL func_02098a10_inline(UnkStruct_020986e0 *a) {
     return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;
@@ -596,9 +596,9 @@ void UnkStruct_020986e0::func_ov000_020988ac(u32 a) {
     data_ov000_020ca2b8 &= ~(1 << (a & 0x1f));
 }
 
-// non-matching: ldr r1, [pc, #44] then ldr r0, [pc, #36] with str r1, [sp] before str r0, [r5] after the func_02045908 call,
-// not one ldr r0, [pc, #36] for both stores (str r0, [sp] then str r0, [r5]); size 0xa0 vs 0x98
-UnkStruct_02039208 UnkStruct_020986e0::func_ov000_02098814(UnkStruct_02039208 a) {
+// non-matching: ldr r1, [pc, #44] then ldr r0, [pc, #36] with str r1, [sp] before str r0, [r5] after the func_02045908
+// call, not one ldr r0, [pc, #36] for both stores (str r0, [sp] then str r0, [r5]); size 0xa0 vs 0x98
+UnkStruct_02039208 UnkStruct_020986e0::func_ov000_02098814(UnkStruct_02039208 &a) {
     Unk02039208 t;
 
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0 && a.mUnk_0c == 0) {
@@ -634,5 +634,4 @@ u16 *func_ov000_02098788(u32 a) {
     return &data_ov000_020c5010[a];
 }
 
-UnkStruct_020986e0::~UnkStruct_020986e0() {
-}
+UnkStruct_020986e0::~UnkStruct_020986e0() {}

@@ -57,7 +57,7 @@ public:
     void func_ov023_0213e648();
     void func_ov023_0213e680(s32 a);
     BOOL func_ov023_0213e6bc(Unk0213ed58Fn a, s32 b);
-    BOOL func_ov023_0213e7a0();
+    virtual BOOL func_v15();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02019948 mUnk_484;

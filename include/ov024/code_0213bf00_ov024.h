@@ -83,8 +83,8 @@ public:
     BOOL func_ov024_0213c240();
     void func_ov024_0213c520(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);
-    BOOL func_ov024_0213c054();
-    BOOL func_ov024_0213c5bc();
+    virtual BOOL func_v7();
+    virtual BOOL func_v15();
     BOOL func_ov024_0213c664();
     BOOL func_ov024_0213c710();
     BOOL func_ov024_0213cadc();

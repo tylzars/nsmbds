@@ -21,7 +21,7 @@ void UnkStruct_0213f470::func_ov000_0209da90(s32 a) {
     UnkStruct_020986e0::func_ov000_0209da90(a);
 }
 
-BOOL UnkStruct_0213f470::func_ov024_0213c054() {
+BOOL UnkStruct_0213f470::func_v7() {
     if (func_ov000_0209dab8() == 0) {
         return FALSE;
     }
@@ -171,7 +171,7 @@ void UnkStruct_0213f470::func_ov024_0213c5b4(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-BOOL UnkStruct_0213f470::func_ov024_0213c5bc() {
+BOOL UnkStruct_0213f470::func_v15() {
     void *v1 = func_02009cb4(0x568);
     void *v2 = func_02009cb4(0x567);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
@@ -204,8 +204,7 @@ BOOL UnkStruct_0213f470::func_ov024_0213c664() {
     return FALSE;
 }
 
-// non-matching: func_ov000_02098814 is called with a copy of a at sp+36 (str ip, [sp, #36]) and r2 from add r2, sp,
-// #36, not r2 from add r2, sp, #4; sub sp, sp, #52, not sub sp, sp, #36; size 0x3e4 vs 0x3cc
+// non-matching: no cmp r0, #0 and beq before the ldrb r1, [r5, #1732] at +0x1c0; size 0x3c4 vs 0x3cc
 BOOL UnkStruct_0213f470::func_ov024_0213c710() {
     s8 v1 = mUnk_6c6;
     if (v1 == 0) {

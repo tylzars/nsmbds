@@ -62,8 +62,8 @@ public:
     virtual BOOL func_v3();
     virtual void func_v4();
     virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
+    virtual BOOL func_v6();
+    virtual BOOL func_v7();
     virtual void func_ov000_0209da90(s32 a);
     virtual BOOL func_v9();
     virtual BOOL func_ov000_0209da58();
@@ -71,7 +71,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v13(s32 a, s32 b);
     virtual void func_v14();
-    virtual void func_v15();
+    virtual BOOL func_v15();
     virtual void func_v16();
     virtual void func_v17();
     virtual void func_v18();
@@ -79,8 +79,8 @@ public:
     virtual BOOL func_v20();
     virtual BOOL func_v21();
     virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
+    virtual BOOL func_v23();
+    virtual BOOL func_v24();
     virtual BOOL func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
     virtual void func_v26();
     virtual void func_v27();
@@ -130,7 +130,7 @@ public:
     /* 9c */ u8 pad_9c[4];
     /* a0 */ s16 mUnk_a0;
     /* a2 */ s16 mUnk_a2;
-    /* a4 */ u16 mUnk_a4;
+    /* a4 */ s16 mUnk_a4;
     /* a6 */ u8 pad_a6[0xae - 0xa6];
     /* ae */ u16 mUnk_ae;
     /* b0 */ u8 pad_b0[0xb4 - 0xb0];
@@ -249,7 +249,7 @@ public:
     void func_ov000_020988d0(u32 a);
     void func_ov000_020995a4(u32 a, s32 b, BOOL c, u8 d, BOOL e);
     void func_ov000_020988f0(UnkStruct_02039208 *a);
-    UnkStruct_02039208 func_ov000_02098814(UnkStruct_02039208 a);
+    UnkStruct_02039208 func_ov000_02098814(UnkStruct_02039208 &a);
     s32 func_ov000_02099040();
     s32 func_ov000_020990d4();
     BOOL func_ov000_02098fbc();
@@ -321,7 +321,7 @@ public:
     BOOL func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b);
     UnkStruct_02039208 func_ov000_020a0728();
     void func_ov000_020a0774();
-    void func_ov000_020a07dc();
+    void func_ov000_020a07dc(s32 a);
     void func_ov000_020a07f4();
     void func_ov000_020a0814();
     void func_ov000_020a085c();
@@ -422,9 +422,7 @@ public:
 
 struct Unk02020608;
 
-extern "C" {
-}
-
+extern "C" {}
 
 BOOL func_ov000_02098dd8(s32 a, UnkStruct_02098c78 *b, s32 c);
 u16 func_ov000_02099590(u32 a);

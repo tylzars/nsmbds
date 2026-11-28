@@ -29,7 +29,7 @@ public:
     virtual ~UnkStruct_021330a4();
     virtual BOOL func_v3();
     virtual BOOL func_v9();
-    virtual void func_v15();
+    virtual BOOL func_v15();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
     s32 func_ov020_0212fb10();

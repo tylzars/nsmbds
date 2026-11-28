@@ -110,7 +110,7 @@ public:
     void func_ov019_02134320(s32 a);
     void func_ov019_02134480(s32 a);
     void func_ov019_0213454c(s32 a);
-    BOOL func_ov019_02134fe0();
+    virtual BOOL func_v15();
     BOOL func_ov019_02135160();
     void func_ov019_021351f0();
     void func_ov019_021353fc();

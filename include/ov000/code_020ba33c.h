@@ -80,8 +80,6 @@ void func_ov000_020ba968(void);
 void func_02003080(void *a);
 void func_020201a0(u32 a);
 
-
-
 struct Unk020baa5cA {
     /* 00 */ u8 pad_00[0x5c];
     /* 5c */ s32 mUnk_5c[2];
@@ -98,7 +96,7 @@ public:
 extern u8 data_ov000_020c940c[];
 
 extern u8 data_ov000_020c93b8[];
-s32 func_ov000_020baa2c(void);
+s32 func_ov000_020baa2c(u32 a);
 
 struct Unk020b063cB;
 struct Unk020af0cc;

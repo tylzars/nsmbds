@@ -32,7 +32,7 @@ BOOL UnkStruct_0213f93c::func_v9() {
     b.mUnk_0c = mUnk_5c.mUnk_0c;
     b.mUnk_08 = b.mUnk_08 + 0x8000;
     func_02044814(&data_0208b6e8, b.mUnk_04, b.mUnk_08, b.mUnk_0c);
-    func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, (s16) mUnk_a4);
+    func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, mUnk_a4);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3((Vec3 *) &a.mUnk_04);
     for (u8 i = 0; i < mUnk_1cba; i++) {
@@ -42,7 +42,7 @@ BOOL UnkStruct_0213f93c::func_v9() {
         b.mUnk_04 = b.mUnk_04 + mUnk_1ab4[i].mUnk_04;
         b.mUnk_08 = b.mUnk_08 + 0x8000 + mUnk_1ab4[i].mUnk_08;
         func_02044814(&data_0208b6e8, b.mUnk_04, b.mUnk_08, b.mUnk_0c);
-        func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, (s16) mUnk_a4);
+        func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, mUnk_a4);
         mUnk_3f4.mUnk_60 = data_0208b6e8;
         mUnk_3f4.func_v3((Vec3 *) &mUnk_f0);
         if (mUnk_1cbc == 1) {
@@ -52,7 +52,7 @@ BOOL UnkStruct_0213f93c::func_v9() {
             b.mUnk_04 = b.mUnk_04 + mUnk_1ab4[i + mUnk_1cba].mUnk_04;
             b.mUnk_08 = b.mUnk_08 + 0x8000 + mUnk_1ab4[i + mUnk_1cba].mUnk_08;
             func_02044814(&data_0208b6e8, b.mUnk_04, b.mUnk_08, b.mUnk_0c);
-            func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, (s16) mUnk_a4);
+            func_020448e0(&data_0208b6e8, mUnk_a0, mUnk_a2, mUnk_a4);
             mUnk_3f4.mUnk_60 = data_0208b6e8;
             mUnk_3f4.func_v3((Vec3 *) &mUnk_f0);
         }
@@ -60,7 +60,7 @@ BOOL UnkStruct_0213f93c::func_v9() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f93c::func_ov024_0213e9a4() {
+BOOL UnkStruct_0213f93c::func_v6() {
     if (data_ov000_020cacd8[0] != 0 && mUnk_5c.mUnk_04 == 0x878000 && data_ov000_020cacc4[0] >= 2) {
         func_ov000_02099884(0);
         return TRUE;
@@ -118,7 +118,7 @@ BOOL UnkStruct_0213f93c::func_ov024_0213ea14() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213f93c::func_ov024_0213ec40() {
+BOOL UnkStruct_0213f93c::func_v15() {
     void *v1 = func_02009cb4(0x503);
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;

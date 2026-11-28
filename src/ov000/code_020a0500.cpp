@@ -1,7 +1,6 @@
 #include "ov000/code_020a0500.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void func_ov000_020a189c(u32 a) {
     u32 r5;
@@ -103,7 +102,8 @@ void func_ov000_020a16f0(void) {
 }
 
 void func_ov000_020a16a8(void) {
-    s32 i = func_ov000_020baa2c();
+    u32 a;
+    s32 i = func_ov000_020baa2c(a);
     func_020098cc(data_ov000_020c6d54[i], 0x4000);
     func_02009980(data_ov000_020c6d54[i], 0);
     func_02009980(data_ov000_020c6d64[i], 0x400);
@@ -155,18 +155,20 @@ void func_ov000_020a1580(void) {
 
 void func_ov000_020a151c(s32 a, s32 b, s32 c) {
     switch (b) {
-    case 1:
-    case 2:
-        data_ov000_020ca9b0.func_020144bc(c, 0, 0);
-        break;
-    case 3:
-        func_02014824(0, 0);
-        break;
+        case 1:
+        case 2:
+            data_ov000_020ca9b0.func_020144bc(c, 0, 0);
+            break;
+        case 3:
+            func_02014824(0, 0);
+            break;
     }
     data_ov000_020ca9b0.func_020145f8(0, 0);
 }
 
-// non-matching: a is copied with `mov r5, r0` and `ldr r1, [r1, r5, lsl #3]` is loaded after the func_02014a9c call, not used from r0 with `ldr r5, [ip, r0, lsl #3]` before it; `ldrne r0, [pc, #80]`, `movne r1, #1` and `movne r0, #13`, not `mov r0, #13` before the ldrne; 16 words differ
+// non-matching: a is copied with `mov r5, r0` and `ldr r1, [r1, r5, lsl #3]` is loaded after the func_02014a9c call,
+// not used from r0 with `ldr r5, [ip, r0, lsl #3]` before it; `ldrne r0, [pc, #80]`, `movne r1, #1` and `movne r0,
+// #13`, not `mov r0, #13` before the ldrne; 16 words differ
 void func_ov000_020a1470(u32 a, u32 b) {
     u8 n = data_ov000_020c6d94[a][0];
     s32 k;
@@ -199,8 +201,9 @@ void func_ov000_020a140c(void) {
     data_ov000_020ca8d0 &= ~4;
 }
 
-// non-matching: str r2, [r1, #1008] after the func_ov000_020bdca4 call, then a second bl _ZN18UnkStruct_02019948D1Ev and a second
-// bl _ZN18UnkStruct_02023180D1Ev, not before the first bl _ZN18UnkStruct_02019948D1Ev with each called once; size 0xa8 vs 0x94 (D1) and 0xb0 vs 0x9c (D0)
+// non-matching: str r2, [r1, #1008] after the func_ov000_020bdca4 call, then a second bl _ZN18UnkStruct_02019948D1Ev
+// and a second bl _ZN18UnkStruct_02023180D1Ev, not before the first bl _ZN18UnkStruct_02019948D1Ev with each called
+// once; size 0xa8 vs 0x94 (D1) and 0xb0 vs 0x9c (D0)
 UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {
     ((UnkStruct_02019948 *) ((u8 *) this + 0x6360))->UnkStruct_02019948::~UnkStruct_02019948();
     func_ov010_020e6df0((u8 *) this + 0x4cc4);
@@ -211,8 +214,9 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {
     func_ov000_020bdca4((u8 *) this + 0x64);
 }
 
-// non-matching: bl _ZN18UnkStruct_0201325cC2Ev, not bl _ZN18UnkStruct_020a0edcC1Ev; ldr r0, [pc, #92], ldr r1, [pc, #88], str r0, [r4], str r1, [r4, #92] and
-// str r1, [r4, #108] before the bl func_ov000_020a4868 call, not present; size 0x7c vs 0x60
+// non-matching: bl _ZN18UnkStruct_0201325cC2Ev, not bl _ZN18UnkStruct_020a0edcC1Ev; ldr r0, [pc, #92], ldr r1, [pc,
+// #88], str r0, [r4], str r1, [r4, #92] and str r1, [r4, #108] before the bl func_ov000_020a4868 call, not present;
+// size 0x7c vs 0x60
 UnkStruct_020a11a8::UnkStruct_020a11a8() {
     func_ov000_020a4868(&mUnk_120);
     func_ov000_020ab13c(&mUnk_1d0);
@@ -224,9 +228,9 @@ UnkStruct_020a11a8::UnkStruct_020a11a8() {
     mUnk_2bf = 0;
 }
 
-// non-matching: ldr r0, [pc, #32], ldr r1, [pc, #32], str r0, [r4, #108], str r0, [r4, #92], mov r0, r4, str r1, [r4] and
-// bl _ZN18UnkStruct_0201325cD2Ev after the last func_ov000_020a484c call, not mov r0, r4 and bl _ZN18UnkStruct_020a0edcD1Ev;
-// size 0x60 vs 0x44 (D1) and 0x68 vs 0x4c (D0)
+// non-matching: ldr r0, [pc, #32], ldr r1, [pc, #32], str r0, [r4, #108], str r0, [r4, #92], mov r0, r4, str r1, [r4]
+// and bl _ZN18UnkStruct_0201325cD2Ev after the last func_ov000_020a484c call, not mov r0, r4 and bl
+// _ZN18UnkStruct_020a0edcD1Ev; size 0x60 vs 0x44 (D1) and 0x68 vs 0x4c (D0)
 UnkStruct_020a11a8::~UnkStruct_020a11a8() {
     func_ov000_020a4658(&mUnk_120);
     mUnk_288.func_0201d9e4();
@@ -323,8 +327,7 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
     mUnk_11f = 0x80;
 }
 
-UnkStruct_020a0edc::~UnkStruct_020a0edc() {
-}
+UnkStruct_020a0edc::~UnkStruct_020a0edc() {}
 
 BOOL func_ov000_020a0d7c(void) {
     return func_0204d22c() != 0;
@@ -350,7 +353,8 @@ BOOL UnkStruct_020a0edc::func_020a0cac() {
         return 0;
     }
     {
-        UnkStruct_02039208 v = ((UnkStruct_02039208 (*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_5c, (Vec3 *) &mUnk_6c.mUnk_04);
+        UnkStruct_02039208 v =
+            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_5c, (Vec3 *) &mUnk_6c.mUnk_04);
         mUnk_7c.mUnk_04 = v.mUnk_04;
         mUnk_7c.mUnk_08 = v.mUnk_08;
         mUnk_7c.mUnk_0c = v.mUnk_0c;
@@ -365,7 +369,8 @@ void func_ov000_020a0ca0(UnkStruct_020986e0 *a, s32 b) {
     func_01ffd4f0();
 }
 
-// non-matching: the `ldrb r1, [r4, #285]` / `cmp r1, #0` / `moveq r0, #0` test follows `bne 0x4c` and the `mov r0, #0` return is last, not `mov r0, #0` / `pop {r4, pc}` first with `beq 0x44` over it to the ldrb test; 7 words differ
+// non-matching: the `ldrb r1, [r4, #285]` / `cmp r1, #0` / `moveq r0, #0` test follows `bne 0x4c` and the `mov r0, #0`
+// return is last, not `mov r0, #0` / `pop {r4, pc}` first with `beq 0x44` over it to the ldrb test; 7 words differ
 BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a) {
     if (func_01ffd4c0((Unk01ffd290 *) a)) {
         u8 m = (1 << a->mUnk_11c) | 0x80;
@@ -433,7 +438,8 @@ UnkStruct_02039208 UnkStruct_020986e0::func_ov000_020a0acc(UnkStruct_02039208 *a
     return r;
 }
 
-// non-matching: `add r0, r0, #96` and `mov r2, r0` with no `adds r2, r0, #92` / `addne r2, r2, #4` pair and no `adds r0, r0, #92` / `addne r0, r0, #4` pair; size 0x18 vs 0x20
+// non-matching: `add r0, r0, #96` and `mov r2, r0` with no `adds r2, r0, #92` / `addne r2, r2, #4` pair and no `adds
+// r0, r0, #92` / `addne r0, r0, #4` pair; size 0x18 vs 0x20
 void UnkStruct_020986e0::func_ov000_020a0aac(UnkStruct_02039208 *a) {
     VEC_Add((Vec3 *) &mUnk_5c.mUnk_04, (Vec3 *) &a->mUnk_04, (Vec3 *) &mUnk_5c.mUnk_04);
 }
@@ -458,7 +464,9 @@ void UnkStruct_020986e0::func_ov000_020a09ac(u32 a) {
     func_ov000_020a0aac(&w);
 }
 
-// non-matching: the index is `lsl lr, r3, #1` / `add r3, lr, #1` in lr and r3, not `lsl r3, r3, #1` / `add r4, r3, #1` in r3 and r4; `smull r3, r6, r2, r1` into r3, not `smull r7, r6, r2, r1`; the compared value is `cmp r4, r3` / `movge r3, r4` in r3, not `cmp r4, lr` / `movge lr, r4` in lr; `mov lr, #2048` is in lr, not r3; 22 words differ
+// non-matching: the index is `lsl lr, r3, #1` / `add r3, lr, #1` in lr and r3, not `lsl r3, r3, #1` / `add r4, r3, #1`
+// in r3 and r4; `smull r3, r6, r2, r1` into r3, not `smull r7, r6, r2, r1`; the compared value is `cmp r4, r3` / `movge
+// r3, r4` in r3, not `cmp r4, lr` / `movge lr, r4` in lr; `mov lr, #2048` is in lr, not r3; 22 words differ
 void UnkStruct_020986e0::func_ov000_020a0908() {
     s32 i = (mUnk_ae >> 4) * 2;
     s32 t = mUnk_b4;
@@ -549,7 +557,7 @@ void UnkStruct_020986e0::func_ov000_020a07f4() {
     func_ov000_020a085c();
 }
 
-void UnkStruct_020986e0::func_ov000_020a07dc() {
+void UnkStruct_020986e0::func_ov000_020a07dc(s32 a) {
     func_ov000_020a0908();
     func_ov000_020a0a70();
 }
@@ -584,10 +592,13 @@ BOOL UnkStruct_020986e0::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
 }
 
 Unk02020608 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
-    return data_ov000_020ca858((mUnk_5c.mUnk_04 + mUnk_8c.mUnk_04.x) >> 12, (mUnk_5c.mUnk_08 + mUnk_8c.mUnk_04.y) >> 12, a, b);
+    return data_ov000_020ca858((mUnk_5c.mUnk_04 + mUnk_8c.mUnk_04.x) >> 12, (mUnk_5c.mUnk_08 + mUnk_8c.mUnk_04.y) >> 12,
+                               a, b);
 }
 
-// non-matching: r is `mov r6, #0` in r6 and i is `mov r4, r6` in r4, not r in r4 and i in r6; the member loads are `ldr r3, [r0, #96]`, `ldr r2, [r0, #144]`, `ldr r1, [r0, #100]` then `ldr ip, [r0, #148]`, not #100, #148, #96 then #144; `mul r2, r3, r3` with `mla r1, ip, ip, r2`, not `mul r3, r2, r2` with `mla r3, r1, r1, r3`; 19 words differ
+// non-matching: r is `mov r6, #0` in r6 and i is `mov r4, r6` in r4, not r in r4 and i in r6; the member loads are `ldr
+// r3, [r0, #96]`, `ldr r2, [r0, #144]`, `ldr r1, [r0, #100]` then `ldr ip, [r0, #148]`, not #100, #148, #96 then #144;
+// `mul r2, r3, r3` with `mla r1, ip, ip, r2`, not `mul r3, r2, r2` with `mla r3, r1, r1, r3`; 19 words differ
 Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     Unk02020608 *r = 0;
     s32 v1 = 0x7fffffff;
@@ -614,7 +625,9 @@ Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     return r;
 }
 
-// non-matching: r is `mov r5, #0` in r5 and v1 is `mvn r4, #-2147483648` in r4, not r in r4 and v1 in r5; `and r1, r1, r2` and `add ip, r3, r3, lsr #31` into ip, not `and r1, r2, r1` and `add r2, r3, r3, lsr #31` into r2; the member loads go to r2 and r1, not ip and r3; 31 words differ
+// non-matching: r is `mov r5, #0` in r5 and v1 is `mvn r4, #-2147483648` in r4, not r in r4 and v1 in r5; `and r1, r1,
+// r2` and `add ip, r3, r3, lsr #31` into ip, not `and r1, r2, r1` and `add r2, r3, r3, lsr #31` into r2; the member
+// loads go to r2 and r1, not ip and r3; 31 words differ
 Unk02020608 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i = 0;
     Unk02020608 *r = 0;

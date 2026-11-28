@@ -25,7 +25,7 @@ public:
     virtual BOOL func_v0();
     virtual BOOL func_v3();
     virtual BOOL func_v9();
-    virtual void func_v15();
+    virtual BOOL func_v15();
     virtual BOOL func_v20();
     void func_ov010_020f7f28();
     void func_ov010_020f812c();

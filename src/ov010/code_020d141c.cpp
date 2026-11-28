@@ -114,7 +114,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
     if (mUnk_5a0 == 0 || mUnk_5a0 == 6 || mUnk_5a0 == 13) {
         mUnk_5c3 = 0;
     }
-    mUnk_5cb = ((u8(*)(u8)) func_ov000_020baa2c)(mUnk_2be);
+    mUnk_5cb = func_ov000_020baa2c(mUnk_2be);
     if (mUnk_574 == 18) {
         mUnk_f0 = 0x1000;
         mUnk_f4 = 0x1000;

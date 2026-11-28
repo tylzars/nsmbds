@@ -73,7 +73,7 @@ void func_020aad48(void *a, s32 b, s32 c, u32 d, Unk02012038 *e);
 s32 func_020a48b8(u32 a, s32 b, s32 c);
 s32 func_020a5b28(u32 a, s32 b, s32 c, s32 d, s32 e);
 s32 func_020aabe4(void *a, u32 b);
-void func_02012398(u32 a, Unk02012038 *b);
+BOOL func_02012398(u32 a, Unk02012038 *b);
 s32 func_020200d4(s32 a, s32 b);
 
 u32 func_01fff86c(Unk01ffeff4 *a, Unk01ffeff4B *b, u32 c);

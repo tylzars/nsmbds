@@ -42,15 +42,15 @@ public:
     BOOL func_ov023_0213c188(UnkStruct_020a4820 *a);
     s8 func_ov023_0213c4a4(UnkStruct_020a4820 *a);
     void func_ov023_0213c8f8();
-    BOOL func_ov023_0213ccb8();
-    BOOL func_ov023_0213ceb8();
+    virtual BOOL func_v24();
+    virtual BOOL func_v23();
     void func_ov023_0213d0b8();
     void func_ov023_0213d1cc();
     BOOL func_ov023_0213d2c0();
     BOOL func_ov023_0213d53c(s32 a);
     void func_ov023_0213d9b0(s32 a);
     BOOL func_ov023_0213da18(Unk0213ec04Fn a, s32 b);
-    BOOL func_ov023_0213db0c();
+    virtual BOOL func_v15();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[9];
     /* 904 */ UnkStruct_02003080 mUnk_904[9];

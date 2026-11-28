@@ -58,8 +58,8 @@ public:
     BOOL func_ov024_0213dfa8();
     BOOL func_ov024_0213e04c();
     BOOL func_ov024_0213e0cc();
-    BOOL func_ov024_0213e170();
-    BOOL func_ov024_0213e1b0();
+    virtual BOOL func_v24();
+    virtual BOOL func_v23();
     void func_ov024_0213e290();
     BOOL func_ov024_0213e2d8(Unk0213f6f0Fn *a);
 

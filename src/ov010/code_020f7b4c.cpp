@@ -196,8 +196,8 @@ BOOL UnkStruct_02127324::func_ov010_020f8200() {
     return 0;
 }
 
-void UnkStruct_02127324::func_v15() {
-    func_ov010_020f63e0(mUnk_484);
+BOOL UnkStruct_02127324::func_v15() {
+    return func_ov010_020f63e0(mUnk_484);
 }
 
 BOOL func_ov010_020f833c(void) {

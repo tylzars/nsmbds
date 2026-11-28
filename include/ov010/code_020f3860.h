@@ -61,7 +61,7 @@ public:
     virtual BOOL func_ov010_020f4b1c();
     virtual BOOL func_ov010_020f5134();
     virtual BOOL func_ov010_020f51ac();
-    virtual void func_v15();
+    virtual BOOL func_v15();
     BOOL func_ov010_020f51f0(s32 a);
     BOOL func_ov010_020f548c(s32 a);
     BOOL func_ov010_020f5574(s32 a);

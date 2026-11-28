@@ -4,8 +4,7 @@ static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_021320d0::~UnkStruct_021320d0() {
     func_ov000_020a484c(mUnk_68c);
@@ -19,10 +18,10 @@ BOOL UnkStruct_021320d0::func_ov012_0212f9d0() {
     return 1;
 }
 
-void UnkStruct_021320d0::func_ov012_0212fa08() {
-}
+void UnkStruct_021320d0::func_ov012_0212fa08() {}
 
-// non-matching: `str r1, [sp, #40]` before the three ldrh/strh pairs, each loading into r1, not after them with the loads into r3, r2 and r2; 7 words differ
+// non-matching: `str r1, [sp, #40]` before the three ldrh/strh pairs, each loading into r1, not after them with the
+// loads into r3, r2 and r2; 7 words differ
 BOOL UnkStruct_021320d0::func_ov012_0212fa0c() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
@@ -71,7 +70,8 @@ BOOL UnkStruct_021320d0::func_ov012_0212fa0c() {
     return 1;
 }
 
-// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 at the end, not sub sp, sp, #20 and add sp, sp, #20; 2 words differ
+// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 at the end, not sub sp, sp, #20 and add sp, sp, #20; 2 words
+// differ
 BOOL UnkStruct_021320d0::func_ov012_0212fcac() {
     Unk02020608 *p = func_02020608(data_02085a7c);
     mUnk_570.func_ov000_020ab350();
@@ -99,7 +99,8 @@ BOOL UnkStruct_021320d0::func_ov012_0212fcac() {
     return 1;
 }
 
-// non-matching: `mov r0, #49152` before `strh r0, [r4, #162]`, not `mov r0, #16384` and `rsb r0, r0, #0` before it; size 0x1e0 vs 0x1e4
+// non-matching: `mov r0, #49152` before `strh r0, [r4, #162]`, not `mov r0, #16384` and `rsb r0, r0, #0` before it;
+// size 0x1e0 vs 0x1e4
 BOOL UnkStruct_021320d0::func_ov012_0212fdc4() {
     mUnk_74c = (mUnk_08 >> 28) & 0xf;
     if (((UnkStruct_020986e0 *) this)->func_ov000_020a10a0() == 0) {
@@ -129,7 +130,8 @@ BOOL UnkStruct_021320d0::func_ov012_0212fdc4() {
     mUnk_560.mUnk_04 = 0x1000;
     mUnk_560.mUnk_08 = 0x1000;
     mUnk_560.mUnk_0c = 0x1000;
-    mUnk_570.func_ov000_020ab7b8((UnkStruct_020986e0 *) this, &data_ov012_021320ac, 0, 0, (UnkStruct_020391e8 *) &mUnk_560);
+    mUnk_570.func_ov000_020ab7b8((UnkStruct_020986e0 *) this, &data_ov012_021320ac, 0, 0,
+                                 (UnkStruct_020391e8 *) &mUnk_560);
     mUnk_570.func_ov000_020ab3b4();
     mUnk_f0 = 0xb30;
     mUnk_f4 = 0xb30;
@@ -372,11 +374,9 @@ void func_ov012_0213082c(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
     }
 }
 
-void func_ov012_0213085c(void) {
-}
+void func_ov012_0213085c(void) {}
 
-void func_ov012_02130860(void) {
-}
+void func_ov012_02130860(void) {}
 
 BOOL func_ov012_02130864(void) {
     func_02009c64(0x5a8, 0);
@@ -392,20 +392,19 @@ UnkStruct_021320d0 *func_ov012_021308cc(void) {
     return new UnkStruct_021320d0();
 }
 
-// non-matching: str r1, [r4] then bl _ZN18UnkStruct_020cee34D2Ev only, no str r0, [r4], str r1, [r4, #1168], str r1, [r4, #1156] and
-// add r0, r4, #1012 with bl, no second str r1, [r4], no five stores to [r4, #924] to [r4, #876], no three stores to [r4, #860], [r4, #796]
-// and [r4, #780], no bl 0x20a11a8; size 0x20 vs 0x80 (D1) and 0x28 vs 0x88 (D0)
-UnkStruct_02132200::~UnkStruct_02132200() {
-}
+// non-matching: str r1, [r4] then bl _ZN18UnkStruct_020cee34D2Ev only, no str r0, [r4], str r1, [r4, #1168], str r1,
+// [r4, #1156] and add r0, r4, #1012 with bl, no second str r1, [r4], no five stores to [r4, #924] to [r4, #876], no
+// three stores to [r4, #860], [r4, #796] and [r4, #780], no bl 0x20a11a8; size 0x20 vs 0x80 (D1) and 0x28 vs 0x88 (D0)
+UnkStruct_02132200::~UnkStruct_02132200() {}
 
 BOOL UnkStruct_02132200::func_ov012_02130a44() {
     return 1;
 }
 
-void UnkStruct_02132200::func_ov012_02130a4c() {
-}
+void UnkStruct_02132200::func_ov012_02130a4c() {}
 
-// non-matching: `str r1, [sp, #16]` before the three ldrh/strh pairs, each loading into r1, not after them with the loads into r3, r2 and r2; 17 words differ
+// non-matching: `str r1, [sp, #16]` before the three ldrh/strh pairs, each loading into r1, not after them with the
+// loads into r3, r2 and r2; 17 words differ
 BOOL UnkStruct_02132200::func_ov012_02130a50() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;

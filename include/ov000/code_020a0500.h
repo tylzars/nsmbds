@@ -54,8 +54,7 @@ extern s32 data_02085a84;
 extern u32 data_0208b730;
 extern u16 data_0203bd34;
 
-extern "C" {
-}
+extern "C" {}
 
 void func_020131a8(void *a, s32 b);
 void func_02011e3c(s32 a);
@@ -96,7 +95,7 @@ void func_ov000_020aba48(UnkStruct_020a8140 *a);
 void func_ov000_020ab110(UnkStruct_020a8140 *a);
 UnkStruct_020a8140 *func_ov000_020ab13c(UnkStruct_020a8140 *a);
 void func_ov000_020bdca4(void *a);
-s32 func_ov000_020baa2c(void);
+s32 func_ov000_020baa2c(u32 a);
 void func_ov010_020e6df0(void *a);
 void func_ov010_020e6888(void *a);
 void func_ov010_020e405c(void *a);

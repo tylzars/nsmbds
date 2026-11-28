@@ -167,9 +167,10 @@ BOOL UnkStruct_020d0be4::func_ov010_020d2314() {
     return 1;
 }
 
-// non-matching: a is copied to a second stack slot (str r5, [sp, #16]) before the func_ov000_02098814 call, with r2
-// from add r2, sp, #16 and r0 from add r0, sp, #32, not r2 from add r2, sp, #0 and r0 from add r0, sp, #16; sub sp, sp,
-// #52 and push {r4, r5, lr}, not sub sp, sp, #32 and push {r4, lr}; size 0x268 vs 0x254
+// non-matching: ldr r1, [sp, #20] then ldr ip, [sp, #24] after the func_ov000_02098814 call, not ldr ip, [sp, #20] then
+// ldr r1, [sp, #24]; str r1, [sp, #4] and str ip, [sp, #8], not str r1, [sp, #8] and str ip, [sp, #4]; mov r1, #16384
+// before str ip, [sp, #8], not after str ip, [sp, #4]; ldr r0, [sp, #4] before ldr r2, [sp, #8] after the func_02045abc
+// call, not ldr r2 first; 11 words differ
 BOOL UnkStruct_020d0be4::func_ov010_020d25b8() {
     if (mUnk_5cd == 0) {
         mUnk_5cd++;

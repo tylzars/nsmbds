@@ -24,8 +24,8 @@ BOOL UnkStruct_021330a4::func_ov020_02131394(Unk021330a4Fn a, s32 b) {
     return TRUE;
 }
 
-void UnkStruct_021330a4::func_v15() {
-    func_ov010_020f9620(mUnk_3f4);
+BOOL UnkStruct_021330a4::func_v15() {
+    return func_ov010_020f9620(mUnk_3f4);
 }
 
 BOOL func_ov020_02131488() {

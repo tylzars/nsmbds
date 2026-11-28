@@ -4,7 +4,7 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_0213ed58::UnkStruct_0213ed58() {}
 
-BOOL UnkStruct_0213ed58::func_ov023_0213e7a0() {
+BOOL UnkStruct_0213ed58::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4fe), 0, 0) == 0) {
         return FALSE;
     }

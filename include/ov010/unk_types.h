@@ -733,7 +733,7 @@ public:
     virtual s32 func_ov010_020e9598();
     virtual s32 func_ov010_020e95cc();
     virtual s32 func_ov010_020e9604();
-    virtual void func_v15();
+    virtual BOOL func_v15();
     u32 func_ov010_020e9568();
     s32 func_ov010_020e9770();
     void func_ov010_020e980c();
