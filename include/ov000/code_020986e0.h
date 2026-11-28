@@ -334,7 +334,7 @@ public:
 
     /* 30c */ UnkStruct_02039208 mUnk_30c;
     /* 31c */ UnkStruct_02039208 mUnk_31c;
-    /* 32c */ u8 pad_32c[4];
+    /* 32c */ s32 mUnk_32c;
     /* 330 */ s32 mUnk_330;
     /* 334 */ u64 mUnk_334;
     /* 33c */ u8 mUnk_33c;
