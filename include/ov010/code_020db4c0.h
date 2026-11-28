@@ -90,9 +90,11 @@ public:
     virtual BOOL func_ov010_020dc90c();
     virtual BOOL func_ov010_020dc930();
     virtual BOOL func_ov010_020dc970();
+    virtual BOOL func_ov010_020dc99c();
 
     /* 4bc */ Unk020abcfc mUnk_4bc;
     /* 528 */ Unk02125c9cFn mUnk_528;
+    /* 530 */ s32 mUnk_530;
 };
 
 extern Unk02125918Fn data_ov010_021258dc;
