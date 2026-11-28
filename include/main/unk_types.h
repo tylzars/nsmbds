@@ -574,8 +574,7 @@ extern s32 data_ov010_0212ad64;
 typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *data_ov127_020b3870;
 
-typedef struct Unk020b6f54 Unk020b6f54;
-extern Unk020b6f54 *data_ov127_020b6f54;
+extern s32 data_ov127_020b6f54;
 
 typedef struct Unk020b865c Unk020b865c;
 extern Unk020b865c *data_ov127_020b865c;
