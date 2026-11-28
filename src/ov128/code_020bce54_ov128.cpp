@@ -497,12 +497,12 @@ void func_ov128_020be0f0(void) {
     data_ov128_020fe3d8 = 128;
 }
 
-void UnkStruct_020be278::func_ov128_020be278() {
+void UnkStruct_020bfee8::func_ov128_020be278() {
     if (func_0204354c(&mUnk_2c, 0, 1) == 0) {
         return;
     }
-    func_02043464(&mUnk_08.mUnk_04, mUnk_14.mUnk_04, mUnk_24);
-    func_02043464(&mUnk_08.mUnk_08, mUnk_14.mUnk_08, mUnk_28);
+    func_02043464(&mUnk_08.mUnk_04, mUnk_14.mUnk_04, mUnk_20.mUnk_04);
+    func_02043464(&mUnk_08.mUnk_08, mUnk_14.mUnk_08, mUnk_20.mUnk_08);
     UnkStruct_020391e8 a =
         ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(&mUnk_14, &mUnk_08.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
