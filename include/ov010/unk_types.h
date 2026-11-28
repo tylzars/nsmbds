@@ -751,40 +751,6 @@ public:
     /* 4d5 */ u8 pad_4d5[3];
 };
 
-class UnkStruct_021271f0 {
-public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
-
-    /* 004 */ u8 pad_004[0x4];
-    /* 008 */ s32 mUnk_008;
-    /* 00c */ u8 pad_00c[0x3a8];
-    /* 3b4 */ s32 mUnk_3b4;
-    /* 3b8 */ u8 pad_3b8[0x40];
-    /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ s32 mUnk_408;
-    /* 40c */ u16 mUnk_40c;
-    /* 40e */ u8 pad_40e[0x2];
-    /* 410 */ u8 mUnk_410;
-};
-
 class UnkStruct_02127324 {
 public:
     virtual s32 func_v0();
