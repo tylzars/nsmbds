@@ -79,7 +79,7 @@ public:
     /* 5c */ UnkStruct_020030d8 mUnk_5c;
     /* 68 */ s32 mUnk_68;
     /* 6c */ u16 mUnk_6c;
-    /* 6e */ u8 pad_6e;
+    /* 6e */ u8 mUnk_6e;
     /* 6f */ u8 mUnk_6f;
     /* 70 */ u8 mUnk_70;
     /* 71 */ u8 mUnk_71;
