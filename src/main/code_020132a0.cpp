@@ -235,3 +235,4 @@ s32 func_02013bdc(void) {
     func_02009c64(0xc5300614, 1);
     return 1;
 }
+UnkStruct_020076ac data_02088f48;

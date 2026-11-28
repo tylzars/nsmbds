@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02064dd8.h"
 #include "main/code_02005230.h"
+#include "main/code_02025f18.h"
 #include "code_020657f0.h"
 #include "code_020659f8.h"
 #include "code_02063894.h"
@@ -22,6 +23,8 @@ struct Unk0208ba40;
 struct Unk0208c0c0;
 
 struct Unk02010740;
+class UnkStruct_02088898;
+class UnkStruct_02088920;
 struct Unk02046e98;
 
 struct Unk020888e0 {
@@ -76,16 +79,16 @@ extern u16 data_0208883c;
 extern u16 data_02088840;
 extern u16 data_02088844;
 extern u8 data_02088a48;
-extern u8 data_02088a68[];
+extern UnkStruct_02006ee4 data_02088a68;
 extern void (*data_02088868)(u32 a, u32 b);
 extern s32 data_0208886c;
 extern u8 *data_02088870;
 extern OSMessage data_02088884[];
-extern u8 data_02088898[];
+extern UnkStruct_02088898 data_02088898;
 extern OSMessageQueue data_020888b0;
 extern u8 data_020888e8[];
 extern Unk020888e0 data_020888e0;
-extern u8 data_02088920[];
+extern UnkStruct_02088920 data_02088920;
 extern u8 data_02088988[];
 extern Unk02088850 *data_02088850;
 extern u8 *data_02088854;

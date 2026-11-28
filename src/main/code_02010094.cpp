@@ -1,4 +1,25 @@
 #include "main/code_02010094.h"
+#include "code_02065c28.h"
+
+class UnkStruct_02088898 {
+public:
+    OSMutex mUnk_00;
+    UnkStruct_02088898();
+    ~UnkStruct_02088898();
+};
+
+class UnkStruct_02088920 : public Unk02010740 {
+public:
+    UnkStruct_02088920();
+};
+
+inline UnkStruct_02088898::UnkStruct_02088898() {
+    OS_InitMutex(&mUnk_00);
+}
+
+inline UnkStruct_02088920::UnkStruct_02088920() {
+    func_02010930(this);
+}
 
 static inline BOOL func_02010784_inline(Unk020106d4 *e) {
     BOOL r = FALSE;
@@ -299,7 +320,7 @@ void func_02010930(Unk02010740 *a) {
     a->mUnk_64 = 0;
 }
 
-void func_02010960(void) {
+UnkStruct_02088898::~UnkStruct_02088898() {
 }
 
 void func_02010964(void) {
@@ -447,3 +468,6 @@ Unk02010ce0 *func_02010d38(Unk02010ce0 *a) {
     func_02010fa0((u32) a->mUnk_04, 0);
     return a;
 }
+
+UnkStruct_02088898 data_02088898;
+UnkStruct_02088920 data_02088920;

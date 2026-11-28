@@ -205,10 +205,7 @@ s32 func_02017274(void) {
     return 1;
 }
 
-UnkStruct_02017254 *UnkStruct_02017254::func_02017254() {
-    func_02015624((UnkStruct_020148b4 *) mUnk_70);
-    mUnk_18.UnkStruct_020170ac::~UnkStruct_020170ac();
-    return this;
+UnkStruct_02017254::~UnkStruct_02017254() {
 }
 
 void UnkStruct_020171a0::func_02017224() {

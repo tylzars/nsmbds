@@ -50,7 +50,6 @@ extern u8 data_0203ab6c;
 extern u8 data_02087630;
 extern u32 data_0208885c;
 extern u8 data_02088a48;
-extern u8 data_02088a68[];
 
 extern "C" {
 void func_02007684(const void *a, u32 b);

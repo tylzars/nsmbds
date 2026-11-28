@@ -329,33 +329,33 @@ void UnkStruct_020148b4::func_02014acc(Unk02016b34 *a) {
 }
 
 Unk02089524 *func_02014ac0(void) {
-    return &data_02089524;
+    return &data_02089524.mUnk_00[0];
 }
 
 Unk02089524 *func_02014ab4(void) {
-    return &data_02089530;
+    return &data_02089524.mUnk_00[1];
 }
 
 Unk02089524 *func_02014aa8(void) {
-    return &data_0208953c;
+    return (Unk02089524 *) &data_02089524.mUnk_18;
 }
 
 UnkStruct_020148b4 *func_02014a9c(void) {
-    return &data_02089594;
+    return &data_02089524.mUnk_70;
 }
 
 void func_02014a58(void) {
-    func_02017184(&data_02089524, 0xca03);
-    func_02017184(&data_02089530, 0xca04);
-    data_02089594.func_02015524();
+    func_02017184(&data_02089524.mUnk_00[0], 0xca03);
+    func_02017184(&data_02089524.mUnk_00[1], 0xca04);
+    data_02089524.mUnk_70.func_02015524();
 }
 
 void func_02014a44(void) {
-    data_02089594.func_020154dc();
+    data_02089524.mUnk_70.func_020154dc();
 }
 
 void func_02014a30(void) {
-    data_02089594.func_02015474();
+    data_02089524.mUnk_70.func_02015474();
 }
 
 void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {

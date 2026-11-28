@@ -43,15 +43,6 @@ public:
     /* 0c */ u32 mUnk_0c;
 };
 
-class UnkStruct_02017254 {
-public:
-    UnkStruct_02017254 *func_02017254();
-
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ UnkStruct_020170ac mUnk_18;
-    /* 70 */ u8 mUnk_70[0x1800];
-};
-
 class UnkStruct_02017768 {
 public:
     UnkStruct_02017768();

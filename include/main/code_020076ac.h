@@ -23,6 +23,8 @@ void func_02007af8(void);
 
 class UnkStruct_020076ac {
 public:
+    UnkStruct_020076ac();
+    ~UnkStruct_020076ac();
     void func_020076ac(s32 idx);
     void func_02007970(u32 flags, s32 idx);
     void func_02007b90();

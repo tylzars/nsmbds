@@ -122,7 +122,6 @@ void func_0201081c(Unk02010740 *a, s32 b);
 void func_02010834(Unk02010740 *a);
 s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d);
 void func_02010930(Unk02010740 *a);
-void func_02010960(void);
 void func_02010964(void);
 void func_0201097c(u32 a, u32 b);
 BOOL func_020109c8(void);

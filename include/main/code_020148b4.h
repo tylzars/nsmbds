@@ -124,6 +124,8 @@ struct Unk0203c244 {
 
 class UnkStruct_020148b4 : public UnkStruct_020167f4 {
 public:
+    UnkStruct_020148b4();
+    ~UnkStruct_020148b4();
     /* 0018 */ Unk02015258 mUnk_0018[16];
     /* 15d8 */ Unk02015258 *mUnk_15d8;
     /* 15dc */ u32 mUnk_15dc;
@@ -164,11 +166,18 @@ public:
     void func_020157b0(s32 a);
 };
 
+class UnkStruct_02017254 {
+public:
+    UnkStruct_02017254();
+    ~UnkStruct_02017254();
+
+    /* 00 */ Unk02089524 mUnk_00[2];
+    /* 18 */ UnkStruct_020170ac mUnk_18;
+    /* 70 */ UnkStruct_020148b4 mUnk_70;
+};
+
 extern u32 data_02089510;
-extern UnkStruct_020148b4 data_02089594;
-extern Unk02089524 data_02089524;
-extern Unk02089524 data_02089530;
-extern Unk02089524 data_0208953c;
+extern UnkStruct_02017254 data_02089524;
 extern Unk0203c244 data_0203c244[7];
 extern Unk020148b4A data_0203bfdc;
 extern Unk020148b4A data_0203bffc;

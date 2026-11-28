@@ -1,4 +1,5 @@
 #include "main/code_02006b64.h"
+#include "main/code_02025f18.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
@@ -197,7 +198,7 @@ void func_02006ee8(void) {
     }
 }
 
-void func_02006ee4(void) {
+UnkStruct_02006ee4::~UnkStruct_02006ee4() {
 }
 
 // non-matching: m is `mvn r6, #0` in r6, not `mvn r7, #0` in r7; push {r4, r5, r6, lr} with no r7 and no sub sp, sp, #4 at entry; the data_ address ldr instructions after the func_0200a784 calls are in a different order; size 0x1e8 vs 0x1f0

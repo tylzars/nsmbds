@@ -56,7 +56,7 @@ struct Unk0201cd7c {
 };
 
 typedef s32 (UnkStruct_0201d9b8::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
-typedef s32 (UnkStruct_0201d9b8::*Unk0201d49cFn)(Unk0201cd7c *, s32, s32, s32, s32);
+typedef s32 (UnkStruct_0201d9b8::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
 
 class UnkStruct_0201d9b8 {
 public:
@@ -105,7 +105,6 @@ extern Unk0201cd7c *data_0208ae8c;
 extern s32 data_0208ae98;
 extern Unk0201d174Fn data_0208ae9c;
 extern Unk0201d174Fn data_0208aea4[];
-extern Unk0201d49cFn data_0208aebc[][2];
 
 extern "C" {
 }

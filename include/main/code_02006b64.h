@@ -4,6 +4,13 @@
 #include "types.h"
 #include "main/code_02005eb0.h"
 #include "main/code_020076ac.h"
+#include "code_02060d78.h"
+#include "code_0204430c.h"
+#include "code_02061ac4.h"
+#include "code_02060f04.h"
+#include "code_01ff9010.h"
+#include "code_02066e98.h"
+#include "code_02062530.h"
 
 extern u8 data_02085a5c;
 extern u8 data_02085a64;
@@ -86,18 +93,7 @@ void func_02007f70(void);
 void func_0200da60(void);
 void func_ov000_020ae7c0(s32 a);
 void func_0200dd94(void);
-void func_01ff9010(void);
-void func_020446b0(void);
-void func_02061474(u32 a);
-void func_02066edc(u32 a, u32 *b, u32 c);
-u32 func_02060fac(void);
-void func_02061588(s32 a);
-void func_02061494(s32 a);
-void func_02061ac4(s32 a);
-void func_02061958(s32 a);
-void func_02060d78(u32 a, u32 b, u32 c);
 void func_02019b6c(void);
-void func_02062530(void);
 void DC_StoreRange(const void *address, u32 size);
 void DC_FlushRange(const void *address, s32 size);
 void func_02065c50(void);
@@ -106,7 +102,6 @@ void func_02065c7c(void);
 void func_02006b64(void);
 void func_02006c7c(void);
 void func_02006ca4(void);
-void func_02006ee4(void);
 void func_02006ee8(void);
 void func_02006f14(void);
 void func_02006f40(void);

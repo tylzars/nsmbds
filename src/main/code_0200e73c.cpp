@@ -91,16 +91,16 @@ void func_0200f098(u32 a) {
     while (1) {
         if (!OS_ReceiveMessage(&data_020888b0, &m, 0)) {
             if (data_02088808 != 0) {
-                func_02065b9c((struct Unk02065a28 *) data_02088898);
+                func_02065b9c((struct Unk02065a28 *) &data_02088898);
                 data_02088808 = 0;
                 func_0200ed98();
-                func_02065b2c((struct Unk02065a28 *) data_02088898);
+                func_02065b2c((struct Unk02065a28 *) &data_02088898);
             }
             OS_ReceiveMessage(&data_020888b0, &m, 1);
         }
         data_02088808 = 1;
         if (m == (OSMessage) 1) {
-            func_02010834((Unk02010740 *) data_02088920);
+            func_02010834((Unk02010740 *) &data_02088920);
         } else if (m == (OSMessage) 2) {
             return;
         }
@@ -149,7 +149,7 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
         a(b);
         return 1;
     }
-    r = func_020108b4((Unk02010740 *) data_02088920, a, b, c);
+    r = func_020108b4((Unk02010740 *) &data_02088920, a, b, c);
     if (r >= 0) {
         func_0200ed1c(d);
         OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
@@ -159,9 +159,9 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
 
 BOOL func_0200ee40(s32 a) {
     if (a >= 0) {
-        return func_02010784((Unk02010740 *) data_02088920, a);
+        return func_02010784((Unk02010740 *) &data_02088920, a);
     }
-    if (func_02010740((Unk02010740 *) data_02088920) && data_02088808 == 0) {
+    if (func_02010740((Unk02010740 *) &data_02088920) && data_02088808 == 0) {
         return 1;
     }
     return 0;
@@ -198,11 +198,11 @@ void func_0200ed98(void) {
 }
 
 void func_0200ed58(void) {
-    func_02065b9c((struct Unk02065a28 *) data_02088898);
+    func_02065b9c((struct Unk02065a28 *) &data_02088898);
     if (data_020887f8 == 1) {
         func_0200ed1c(2);
     }
-    func_02065b2c((struct Unk02065a28 *) data_02088898);
+    func_02065b2c((struct Unk02065a28 *) &data_02088898);
 }
 
 void func_0200ed1c(u32 a) {
@@ -454,9 +454,9 @@ void func_0200e798(void) {
 }
 
 void func_0200e748(void) {
-    func_02044308(data_02088a68, data_02088840);
+    func_02044308(&data_02088a68, data_02088840);
     data_02088a48++;
-    func_020442b0((u32 *) data_02088a68);
+    func_020442b0((u32 *) &data_02088a68);
     data_02088a48 = 0;
 }
 

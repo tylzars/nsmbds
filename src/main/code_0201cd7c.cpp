@@ -1,4 +1,14 @@
 #include "main/code_0201cd7c.h"
+#include "main/code_0201c1e4.h"
+
+typedef BOOL (UnkStruct_0201c1e4::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
+
+struct Unk0208aebc {
+    Unk0201d49cFn mUnk_00[4][2];
+    Unk0201c1e4Fn mUnk_40[7];
+};
+
+extern Unk0208aebc data_0208aebc;
 
 inline UnkStruct_020030d8::UnkStruct_020030d8() {
 }
@@ -158,7 +168,7 @@ s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
     if (f != 0) {
         i = 1;
     }
-    r = (this->*data_0208aebc[k][i])(a, b, c, 0, d);
+    r = (this->*data_0208aebc.mUnk_00[k][i])(a, b, c, 0, d);
     if (r != 0) {
         mUnk_31 = k;
         if (mUnk_18 != NULL) {
@@ -195,7 +205,7 @@ s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
     if (f != 0) {
         i = 1;
     }
-    e = &data_0208aebc[k][i];
+    e = &data_0208aebc.mUnk_00[k][i];
     r = (this->*e[0])(a, b, c, 0, d);
     if (r == 0) {
         m = data_02085aa4;
@@ -439,3 +449,19 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
     l0.mUnk_00 = data_020391e8;
     return 0;
 }
+
+Unk0201d174Fn data_0208aea4[3] = {
+    &UnkStruct_0201d9b8::func_0201d624,
+    &UnkStruct_0201d9b8::func_0201d49c,
+    &UnkStruct_0201d9b8::func_0201d49c,
+};
+
+Unk0208aebc data_0208aebc = {
+    {
+        {&UnkStruct_0201d9b8::func_0201d174, &UnkStruct_0201d9b8::func_0201d174},
+        {&UnkStruct_0201d9b8::func_0201cd7c, &UnkStruct_0201d9b8::func_0201d174},
+        {&UnkStruct_0201d9b8::func_0201d174, &UnkStruct_0201d9b8::func_0201d174},
+        {&UnkStruct_0201d9b8::func_0201cd7c, &UnkStruct_0201d9b8::func_0201d174},
+    },
+    {(Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201cad8, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201c73c, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201c39c, (Unk0201c1e4Fn) &UnkStruct_0201c1e4::func_0201c254},
+};
