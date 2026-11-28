@@ -43,6 +43,8 @@ typedef struct Unk020ee8dc {
 
 class UnkStruct_020eeaa4 {
 public:
+    UnkStruct_020eeaa4();
+    ~UnkStruct_020eeaa4();
     s32 func_ov008_020de770();
     s32 func_ov008_020de844(s32 a, s32 b);
     void func_ov008_020de914(s32 a);
@@ -92,8 +94,6 @@ UnkStruct_020e9b98 *func_ov008_020de0d8(void);
 UnkStruct_020e9c00 *func_ov008_020de6a8(void);
 void func_ov008_020de72c(s32 a, s32 b, s32 c);
 s32 func_ov008_020dec40(void);
-void func_ov008_020dec38(void);
-void func_ov008_020dec3c(void);
 void func_ov008_020dec88(s32 a);
 void func_ov008_020decbc(s32 a);
 void func_ov008_020ded60(s32 a);

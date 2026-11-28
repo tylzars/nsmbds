@@ -146,6 +146,8 @@ public:
     void func_ov008_020d6a14();
     void func_ov008_020d6a40();
     void func_ov008_020d6a50();
+    void func_ov008_020d6e1c();
+    void func_ov008_020d52f0();
 
     /* 120 */ UnkStruct_020dda80 mUnk_120[2];
     /* 8d0 */ Unk020d2264D mUnk_8d0[2];

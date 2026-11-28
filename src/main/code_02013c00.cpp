@@ -13,10 +13,10 @@ void func_02014824(s32 a, s32 b) {
     func_0200d87c(&data_0212e9e8, a + 0xdc, b + 0x87, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-void func_02014820(void) {
+UnkStruct_020141b8::UnkStruct_020141b8() {
 }
 
-void func_0201481c(void) {
+UnkStruct_020141b8::~UnkStruct_020141b8() {
 }
 
 Unk02015258 *UnkStruct_020141b8::func_020146e4(void *a, s32 *b, u32 c) {

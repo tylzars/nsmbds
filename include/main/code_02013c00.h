@@ -180,6 +180,8 @@ struct Unk02020608 {
 
 class UnkStruct_020141b8 {
 public:
+    UnkStruct_020141b8();
+    ~UnkStruct_020141b8();
     u32 func_020141b8();
     void func_020141c0(u32 a);
     u8 func_02014208(s32 a);
@@ -257,7 +259,5 @@ s32 func_0201424c(void);
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
 UnkStruct_020076ac *func_0201413c(UnkStruct_020076ac *a);
 UnkStruct_020076ac *func_02014100(UnkStruct_020076ac *a);
-void func_0201481c(void);
-void func_02014820(void);
 void func_02014824(s32 a, s32 b);
 void func_0201486c(s32 a, s32 b, s32 *c);

@@ -225,6 +225,6 @@ void UnkStruct_020d2264::func_ov008_020d6a50() {
     }
 }
 
-void func_ov008_020d6e1c(void) {
+void UnkStruct_020d2264::func_ov008_020d6e1c() {
     data_ov008_020ee388 = 1;
 }

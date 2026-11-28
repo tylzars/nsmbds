@@ -389,9 +389,9 @@ void UnkStruct_020eeaa4::func_ov008_020dec04() {
     mUnk_18 = -1;
 }
 
-void func_ov008_020dec38(void) {}
+UnkStruct_020eeaa4::~UnkStruct_020eeaa4() {}
 
-void func_ov008_020dec3c(void) {}
+UnkStruct_020eeaa4::UnkStruct_020eeaa4() {}
 
 s32 func_ov008_020dec40(void) {
     for (s32 i = 0; i < 4; i++) {

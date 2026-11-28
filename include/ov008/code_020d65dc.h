@@ -9,5 +9,3 @@
 #include "main/code_0201e64c.h"
 
 extern u32 data_ov008_020e955c[];
-
-void func_ov008_020d6e1c(void);

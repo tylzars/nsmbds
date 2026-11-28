@@ -22,21 +22,8 @@ typedef struct Unk020ee49c {
 } Unk020ee49c;
 extern Unk020ee49c data_ov008_020ee49c;
 
-typedef struct Unk020f14c0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-} Unk020f14c0;
-extern Unk020f14c0 data_ov008_020f14c0;
-
-typedef struct Unk020f14f0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-} Unk020f14f0;
-extern Unk020f14f0 data_ov008_020f14f0;
+extern UnkStruct_02039208 data_ov008_020f14c0;
+extern UnkStruct_02039208 data_ov008_020f14f0;
 
 class UnkStruct_020db204 : public UnkStruct_020a0edc {
 public:
