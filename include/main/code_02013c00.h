@@ -400,7 +400,8 @@ struct Unk02020608 {
     /* b64 */ u8 pad_b64[4];
     /* b68 */ s16 mUnk_b68;
     /* b6a */ s16 mUnk_b6a;
-    /* b6c */ u8 pad_b6c[0xb70 - 0xb6c];
+    /* b6c */ s16 mUnk_b6c;
+    /* b6e */ u8 pad_b6e[2];
     /* b70 */ s16 mUnk_b70;
     /* b72 */ s16 mUnk_b72;
     /* b74 */ u8 pad_b74[2];

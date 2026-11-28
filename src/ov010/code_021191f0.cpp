@@ -51,7 +51,7 @@ void func_ov010_02119468(Unk02020608 *a, s32 b) {
     }
 }
 
-void func_ov010_021195e8(Unk02020608 *a) {
+void func_ov010_021195e8(Unk02020608 *a, s32 b) {
     s32 v1 = data_0208b0a0[a->mUnk_11e]->mUnk_13;
     if (v1 != 0) {
         if (v1 != 0xff) {

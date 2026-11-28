@@ -60,7 +60,7 @@ void func_ov010_0211ebe4(Unk02020608 *a);
 void func_ov010_0211ecec(Unk02020608 *a);
 
 void func_ov010_02119468(Unk02020608 *a, s32 b);
-void func_ov010_021195e8(Unk02020608 *a);
+void func_ov010_021195e8(Unk02020608 *a, s32 b);
 BOOL func_ov010_021196b0(Unk02020608 *a);
 BOOL func_ov010_021197fc(Unk02020608 *a);
 BOOL func_ov010_0211997c(Unk02020608 *a);
