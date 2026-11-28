@@ -227,6 +227,19 @@ void func_ov127_02099558(void);
 s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_021232bc(s32 a);
 void func_ov130_021232a8(s32 a);
+s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
+struct Unk02099f14A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+};
+struct Unk02099f14B {
+    /* 00 */ u8 pad_00[0x6];
+    /* 06 */ u16 mUnk_06;
+};
+Unk02099f14A *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
+extern s32 data_ov128_020fb7bc[];
+extern s32 data_ov128_020fb7c4[];
+extern void *data_ov127_020b4974[];
 void func_ov130_02135230(void *a, s32 b);
 void func_ov130_02123588(s32 a);
 void func_ov130_021235d0(void);
