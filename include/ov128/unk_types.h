@@ -239,6 +239,18 @@ struct Unk02099f14B {
 Unk02099f14A *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
 extern s32 data_ov128_020fb7bc[];
 extern s32 data_ov128_020fb7c4[];
+extern u16 data_ov128_020fb7b4[];
+extern s32 data_ov128_020fb7d4[];
+extern s32 data_ov128_020fb7e4[];
+extern s32 data_ov128_020fb7f4[];
+extern s32 data_ov128_020fb804[];
+extern s32 data_ov128_020fb814[];
+extern s32 data_ov128_020fb824[];
+extern s32 data_ov128_020fb834[];
+extern s32 data_ov128_020fb844[];
+extern u16 data_ov128_020ff48c[];
+extern u8 data_ov128_020ff538[];
+extern u8 data_ov128_020ff574[];
 extern void *data_ov127_020b4974[];
 void func_ov130_02135230(void *a, s32 b);
 void func_ov130_02123588(s32 a);
