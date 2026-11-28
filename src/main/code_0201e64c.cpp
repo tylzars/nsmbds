@@ -218,8 +218,7 @@ BOOL func_0201ed0c(u32 a) {
     return 0;
 }
 
-// non-matching: `and ip, r0, #255` puts a in ip and `ldrb r0, [r1]` loads into r0, not `and r0, r0, #255` in r0 and `ldrb r1, [r1]` in r1; the pool loads are in r1 and r2, not r2 and r3, and `mla r0, r3, r0, r2` is in r0, not `mla r1, ip, r1, r3`; 19 words differ
-void func_0201ec88(u32 a) {
+u8 func_0201ec88(u32 a) {
     u8 v = func_0201ed38(a);
 
     if (data_02085a10 != 0) {
@@ -230,6 +229,7 @@ void func_0201ec88(u32 a) {
         v = 0;
     }
     data_02085a60 = v;
+    return v;
 }
 
 void func_0201ec64(void) {

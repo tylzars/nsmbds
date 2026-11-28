@@ -78,7 +78,7 @@ void func_0201e8c4(Unk0201e1d4C *a);
 u32 func_0201e944(s32 a, s32 b, s32 c);
 u32 func_0201ec30(u32 a);
 void func_0201ec64(void);
-void func_0201ec88(u32 a);
+u8 func_0201ec88(u32 a);
 BOOL func_0201ed0c(u32 a);
 u32 func_0201ed38(u32 a);
 u32 func_0201ed50(u32 a);

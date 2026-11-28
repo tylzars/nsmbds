@@ -97,6 +97,7 @@ public:
     virtual void func_ov008_020cf790();
     void func_ov008_020ce228();
     void func_ov008_020ce330();
+    void func_ov008_020ce674();
     void func_ov008_020ced90();
     void func_ov008_020cefd4();
     void func_ov008_020d06b0();
@@ -111,17 +112,19 @@ public:
     /* 05c */ u8 pad_05c[0x8];
     /* 064 */ UnkStruct_02023180 mUnk_64;
     /* 858 */ UnkStruct_020391e8 mUnk_858;
-    /* 864 */ u8 pad_864[0x4];
+    /* 864 */ s32 mUnk_864;
     /* 868 */ s32 mUnk_868;
     /* 86c */ s32 mUnk_86c;
     /* 870 */ s32 mUnk_870;
     /* 874 */ s32 mUnk_874;
-    /* 878 */ u8 pad_878[0x4];
+    /* 878 */ u8 pad_878[0x2];
+    /* 87a */ u16 mUnk_87a;
     /* 87c */ u8 mUnk_87c;
-    /* 87d */ u8 pad_87d;
+    /* 87d */ u8 mUnk_87d;
     /* 87e */ u8 mUnk_87e;
     /* 87f */ u8 mUnk_87f;
-    /* 880 */ u8 pad_880[0x8];
+    /* 880 */ u8 mUnk_880;
+    /* 881 */ u8 pad_881[0x7];
 };
 
 extern void (UnkStruct_020e67ec::*data_ov008_020ee4b4[])();
