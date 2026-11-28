@@ -17,6 +17,12 @@
 #include "code_0206054c.h"
 #include "code_02067e84.h"
 
+inline Unk02139700::Unk02139700() {
+    func_ov130_02122c84(this);
+}
+
+Unk02139700 data_ov130_02139700;
+
 void func_ov130_021226e0(void) {
     s32 a;
     s32 b;

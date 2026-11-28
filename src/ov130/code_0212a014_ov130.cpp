@@ -2,6 +2,8 @@
 #include "main/code_0200aed8.h"
 #include "registers.h"
 
+UnkStruct_02138bb0 data_ov130_0213ac78;
+
 void UnkStruct_02138bb0::func_ov130_0212a014() {
     if (mUnk_30 == 0) {
         mUnk_28 = mUnk_28 + mUnk_2c;

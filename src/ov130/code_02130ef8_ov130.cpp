@@ -16,6 +16,8 @@
 #include "code_02043380.h"
 #include "code_020459ac.h"
 
+UnkStruct_02138da0 data_ov130_0213acb8;
+
 void UnkStruct_02138de4::func_ov130_02130ef8(s32 a) {
     mUnk_748 = 0;
     s32 v1 = -1;
