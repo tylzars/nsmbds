@@ -197,7 +197,7 @@ u32 UnkStruct_020abcfc::func_ov000_020aabfc(u32 a, u32 b) {
             if (mUnk_9b == 7) {
                 return 0x8000000;
             }
-            if (func_ov000_020a7f7c(this, n, c) != 1) {
+            if (func_ov000_020a7f7c((UnkStruct_020a6c28 *) this, n, c) != 1) {
                 return 0x100;
             }
         }

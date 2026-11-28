@@ -62,7 +62,7 @@ void func_ov000_020a8154(UnkStruct_020a6c28 *a, u32 b, u32 c);
 void func_ov000_020a8170(UnkStruct_020a6c28 *a, s32 b, s32 c);
 
 s32 func_ov000_020ab918(u32 a, s32 b, u32 c);
-void func_ov000_020ae638(s32 a, u32 b, u16 c, u16 d);
+void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d);
 void func_ov000_020aad00(UnkStruct_02039208 *a, u32 b);
 void func_ov000_0209aad0(u32 a, u32 b, s32 c);
 BOOL func_02020354(s32 a);

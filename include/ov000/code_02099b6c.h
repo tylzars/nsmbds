@@ -101,7 +101,7 @@ public:
     virtual void func_v27(UnkStruct_020391e8 *a);
     virtual void func_v28();
     virtual void func_v29(UnkStruct_020391e8 *a, s32 b);
-    virtual void func_v30();
+    virtual void func_v30(UnkStruct_020391e8 *a);
     virtual void func_v31();
     virtual void func_v32();
     virtual void func_v33();
