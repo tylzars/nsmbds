@@ -483,7 +483,7 @@ public:
     virtual ~UnkStruct_020fc988();
 
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ s16 mUnk_08;
     /* 0a */ u8 mUnk_0a;
 };
 
@@ -497,7 +497,7 @@ public:
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
+    /* 0b */ s8 mUnk_0b;
 };
 
 class UnkStruct_021212c8 {
