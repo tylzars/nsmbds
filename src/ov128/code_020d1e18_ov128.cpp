@@ -260,7 +260,7 @@ s32 UnkStruct_020d0f3c::func_ov128_020d27f4(s32 a) {
     }
 }
 
-void func_ov128_020d2868(s32 a, s32 b) {
+u32 func_ov128_020d2868(s32 a, s32 b) {
     s32 f = 0;
     for (s32 i = f; i < data_ov128_02105d28; i++) {
         if (a == data_ov128_02105d2c[i]) {
@@ -282,6 +282,7 @@ void func_ov128_020d2868(s32 a, s32 b) {
         }
     }
     data_ov128_02105d48[a] = v;
+    return v;
 }
 
 void func_ov128_020d295c(s32 a) {
