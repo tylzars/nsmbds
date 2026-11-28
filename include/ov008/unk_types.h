@@ -104,6 +104,8 @@ class UnkStruct_020dc13c {
 public:
     UnkStruct_020dc13c();
     virtual ~UnkStruct_020dc13c();
+
+    /* 004 */ u8 pad_004[0x194];
 };
 
 class UnkStruct_020ddd00 {
@@ -399,7 +401,9 @@ extern Unk020ee214 *data_ov008_020ee214;
 
 typedef struct Unk020ee3b4 {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[3];
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 pad_03;
 } Unk020ee3b4;
 extern Unk020ee3b4 *data_ov008_020ee3b4;
 
@@ -420,7 +424,10 @@ typedef struct Unk020ee3fc {
 } Unk020ee3fc;
 extern Unk020ee3fc *data_ov008_020ee3fc;
 
-typedef struct Unk020ee404 Unk020ee404;
+typedef struct Unk020ee404 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+} Unk020ee404;
 extern Unk020ee404 *data_ov008_020ee404;
 
 typedef struct Unk020ee424A {
