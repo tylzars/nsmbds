@@ -120,7 +120,7 @@ public:
     virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     virtual void func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d);
     virtual void func_ov000_0209c994(s32 a, s32 b, s32 c);
-    virtual void func_v64();
+    virtual BOOL func_v64();
     virtual void func_v65();
 
     /* 5c */ UnkStruct_02039208 mUnk_5c;
