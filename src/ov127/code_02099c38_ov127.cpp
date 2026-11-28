@@ -74,7 +74,7 @@ s32 func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g) {
     if (data_ov127_020b6f50 == 0) {
         return 0;
     }
-    return func_ov130_0212632c(0, a, b, c, d, e, f, g);
+    return func_ov130_0212632c(0, a, b, c, d, e, (s32) f, g);
 }
 
 void func_ov127_02099f78(void *a, s32 b, s32 c, s32 d, s32 e, void *f) {
@@ -104,10 +104,10 @@ s32 func_ov127_0209a0c0(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g) {
         return 0;
     }
     if (c >= -0x100 - data_ov127_020b6f54 && c < -data_ov127_020b6f54) {
-        return func_ov130_0212632c(0, a, b, c + 0xc0 + data_ov127_020b6f54, d, e, f, g);
+        return func_ov130_0212632c(0, a, b, c + 0xc0 + data_ov127_020b6f54, d, e, (s32) f, g);
     }
     if (c >= -0x40 && c < 0xc0) {
-        return func_ov130_0212632c(1, a, b, c, d, e, f, g);
+        return func_ov130_0212632c(1, a, b, c, d, e, (s32) f, g);
     }
     return 0;
 }

@@ -4,6 +4,8 @@
 #include "main/code_020249dc.h"
 #include "main/code_0200bed4.h"
 #include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "main/unk_types.h"
 #include "main/code_02018b1c.h"
 #include "code_0204430c.h"
 #include "code_0205a70c.h"
@@ -333,7 +335,7 @@ void func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_021236b0(s32 a);
 void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
-s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g, u16 h);
+s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 extern u8 data_ov127_020b6f77[];
 
@@ -371,6 +373,39 @@ public:
     /* a0 */ void *mUnk_a0;
     /* a4 */ u8 pad_a4[0x28];
 };
+
+class UnkStruct_021255fcD {
+public:
+    UnkStruct_021255fcD();
+    virtual ~UnkStruct_021255fcD();
+    virtual void func_v2();
+    virtual void func_v3(Vec3 *a);
+    virtual void func_v4();
+    virtual void func_v5(s32 a);
+    BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
+
+    /* 04 */ u8 pad_04[0x54];
+    /* 58 */ Unk0205a094 *mUnk_58;
+    /* 5c */ u8 pad_5c[0x4];
+    /* 60 */ MtxFx43 mUnk_60;
+};
+
+class UnkStruct_02125378D {
+public:
+    UnkStruct_02125378D();
+    virtual ~UnkStruct_02125378D();
+    void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
+
+    /* 04 */ u8 pad_04[0x8c];
+    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 9c */ u8 pad_9c[0x10];
+};
+
+void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
+void func_ov130_021376f8(Unk021395d0 *a, Unk021395d0 *b, s32 c, Unk021395d0 *d);
+void func_ov130_021377e8(Unk021395d0 *a, Unk021395d0 *b, Unk021395d0 *c);
+void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b);
+void func_ov130_02137b44(Unk021395d0 *a);
 
 void func_ov130_021232a8(s32 a);
 void func_ov130_02124a5c(void *a, u32 b);
