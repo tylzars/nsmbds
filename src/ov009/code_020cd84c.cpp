@@ -425,18 +425,24 @@ void UnkStruct_020ce6c4::func_ov009_020ce7b4(s32 a, s32 b, s32 c, u8 d, s8 e) {
     }
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020ce824(s32 a) {
+u8 UnkStruct_020ce6c4::func_ov009_020ce824(s32 a) {
     switch (mUnk_64) {
         case 1:
             break;
         case 2:
-            return a == mUnk_6f ? 4 : 6;
+            if (a == mUnk_6f) {
+                return 4;
+            }
+            return 6;
         case 3:
-            return a == mUnk_6f ? 0 : 2;
+            if (a == mUnk_6f) {
+                return 0;
+            }
+            return 2;
     }
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020ce86c() {
+u8 UnkStruct_020ce6c4::func_ov009_020ce86c() {
     switch (mUnk_64) {
         case 1:
             if (func_ov009_020ce6c4() == 0) {
@@ -456,7 +462,7 @@ s32 UnkStruct_020ce6c4::func_ov009_020ce86c() {
     }
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020ce8d8() {
+u8 UnkStruct_020ce6c4::func_ov009_020ce8d8() {
     switch (mUnk_64) {
         case 1:
             if (func_ov009_020ce6c4() == 0) {
@@ -476,7 +482,7 @@ s32 UnkStruct_020ce6c4::func_ov009_020ce8d8() {
     }
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020ce944(s32 a) {
+u8 UnkStruct_020ce6c4::func_ov009_020ce944(s32 a) {
     switch (mUnk_64) {
         case 1:
             if (a == mUnk_68) {
@@ -491,20 +497,32 @@ s32 UnkStruct_020ce6c4::func_ov009_020ce944(s32 a) {
                 if (a == mUnk_69) {
                     return 11;
                 }
-                return a == mUnk_6a ? 0 : 2;
+                if (a == mUnk_6a) {
+                    return 0;
+                }
+                return 2;
             }
             if (a == mUnk_69) {
                 return 0;
             }
-            return (mUnk_164[a].mUnk_00 & 2) == 0 ? 12 : 2;
+            if ((mUnk_164[a].mUnk_00 & 2) == 0) {
+                return 12;
+            }
+            return 2;
         case 3:
             if (mUnk_79 != 0) {
-                return a == mUnk_6c ? 7 : 12;
+                if (a == mUnk_6c) {
+                    return 7;
+                }
+                return 12;
             }
             if (a == mUnk_6c) {
                 return 0;
             }
-            return (mUnk_164[a].mUnk_00 & 2) == 0 ? 12 : 2;
+            if ((mUnk_164[a].mUnk_00 & 2) == 0) {
+                return 12;
+            }
+            return 2;
     }
 }
 
