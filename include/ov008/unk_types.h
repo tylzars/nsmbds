@@ -413,7 +413,10 @@ extern s32 data_ov008_020ee3e8;
 typedef struct Unk020ee3f4 Unk020ee3f4;
 extern Unk020ee3f4 *data_ov008_020ee3f4;
 
-typedef struct Unk020ee3fc Unk020ee3fc;
+typedef struct Unk020ee3fc {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 pad_04[0xc];
+} Unk020ee3fc;
 extern Unk020ee3fc *data_ov008_020ee3fc;
 
 typedef struct Unk020ee404 Unk020ee404;
