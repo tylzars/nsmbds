@@ -195,41 +195,28 @@ public:
 extern void (UnkStruct_020e8c44::*data_ov008_020ee604[])();
 extern void (UnkStruct_020e8c44::*data_ov008_020ee614[])();
 
-class UnkStruct_020e9c00 {
+class UnkStruct_020e9c00 : public UnkStruct_020e5940 {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
+    virtual ~UnkStruct_020e9c00();
+    virtual s32 func_ov008_020cd040();
+    virtual s32 func_ov008_020ccd7c();
+    virtual s32 func_ov008_020ccf6c();
+    UnkStruct_02039208 func_ov008_020de288(s32 a, s32 b, s32 c);
+    void func_ov008_020de1dc(s32 a, s32 b, s32 c, s32 d);
+    void func_ov008_020de2a8();
+    void func_ov008_020de31c(s32 a);
+    void func_ov008_020de348();
+    void func_ov008_020de404();
 
-    /* 004 */ u8 pad_004[0xec];
-    /* 0f0 */ s32 mUnk_0f0;
-    /* 0f4 */ s32 mUnk_0f4;
-    /* 0f8 */ s32 mUnk_0f8;
-    /* 0fc */ u8 pad_0fc[0x4];
-    /* 100 */ u16 mUnk_100;
-    /* 102 */ u16 mUnk_102;
-    /* 104 */ u16 mUnk_104;
-    /* 106 */ u8 pad_106[0x2];
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ u8 pad_110[0x10];
+    /* 108 */ void (UnkStruct_020e9c00::*mUnk_108)();
+    /* 110 */ UnkStruct_02039208 mUnk_110;
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;
     /* 128 */ u8 pad_128[0x10];
 };
+
+extern void (UnkStruct_020e9c00::*data_ov008_020ee888[])();
+extern void (UnkStruct_020e9c00::*data_ov008_020ee890[])();
 
 class UnkStruct_020e5830 : public UnkStruct_020137b8 {
 public:
@@ -434,8 +421,7 @@ extern Unk020ee8a8 *data_ov008_020ee8a8;
 typedef struct Unk020ee8ac Unk020ee8ac;
 extern Unk020ee8ac *data_ov008_020ee8ac;
 
-typedef struct Unk020ee8b0 Unk020ee8b0;
-extern Unk020ee8b0 *data_ov008_020ee8b0;
+extern s32 data_ov008_020ee8b0;
 
 typedef struct Unk020ee8c0 Unk020ee8c0;
 extern Unk020ee8c0 *data_ov008_020ee8c0;
