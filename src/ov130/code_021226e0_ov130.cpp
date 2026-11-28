@@ -38,7 +38,7 @@ s32 func_ov130_02122758(s32 a) {
     return data_02087652[a].mUnk_00 & 8;
 }
 
-void func_ov130_02122770(void) {
+void func_ov130_02122770(s32 a) {
     func_ov130_02122f74(5);
 }
 

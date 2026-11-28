@@ -5,7 +5,7 @@
 
 u8 func_ov130_02122740(s32 a);
 s32 func_ov130_02122758(s32 a);
-void func_ov130_02122770(void);
+void func_ov130_02122770(s32 a);
 s32 func_ov130_02122780(void);
 void func_ov130_021227a0(s32 a);
 void func_ov130_0212284c(s32 a);

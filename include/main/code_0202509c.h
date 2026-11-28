@@ -70,7 +70,7 @@ void func_ov130_02123c98(Unk02123d8c *a);
 void func_ov130_02123e18(Unk02123d8c *a);
 void func_ov130_021244e8(Unk02123d8c *a, UnkStruct_020391e8 *b, u32 c);
 void func_ov130_02137518(u32 a);
-void func_ov130_02122f84(u32 a, u32 b);
+void func_ov130_02122f84(s32 a, u8 b);
 void func_ov130_02122770(s32 a);
 void func_ov130_02123df8(void);
 void func_ov130_02123dd8(void);
