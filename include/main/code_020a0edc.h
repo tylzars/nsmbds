@@ -31,7 +31,9 @@ public:
     /* 9c */ UnkStruct_020391f8 mUnk_9c;
     /* a8 */ UnkStruct_020391f8 mUnk_a8;
     /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[0xc4 - 0xb8];
+    /* b8 */ s32 mUnk_b8;
+    /* bc */ s32 mUnk_bc;
+    /* c0 */ s32 mUnk_c0;
     /* c4 */ s32 mUnk_c4;
     /* c8 */ u8 pad_c8[0xcc - 0xc8];
     /* cc */ UnkStruct_02039208 mUnk_cc;
