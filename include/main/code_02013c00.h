@@ -15,7 +15,9 @@ struct Unk0205a094;
 struct Unk020caa38 {
     /* 00 */ u8 pad_00[0xd0];
     /* d0 */ Vec3 mUnk_d0;
-    /* dc */ u8 pad_dc[0x24];
+    /* dc */ u8 pad_dc[4];
+    /* e0 */ Vec3 mUnk_e0;
+    /* ec */ u8 pad_ec[0x14];
     /* 100 */ s16 mUnk_100;
 };
 
