@@ -427,6 +427,9 @@ class UnkStruct_020f46f4 {
 public:
     UnkStruct_020f46f4();
     virtual ~UnkStruct_020f46f4();
+    static void operator delete(void *a) {
+        func_0204c0b8(a);
+    }
 };
 
 class UnkStruct_020fa7c8 {
