@@ -85,32 +85,33 @@ void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
     } while (i < d->mUnk_0c);
 }
 
-// non-matching: push {r4, r5, r6, r7, lr} with sub sp, sp, #4, not push {r4, r5, r6, r7, r8, lr}; mov r7, #1 stored by str r7, [r1], not mov r8, #1 stored by
-// str r8, [r7]; ldr r6, [pc, #124] before ldr r1, [pc, #108], not ldr r7, [pc, #120] before ldr r6, [pc, #116]; size 0xc0 vs 0xb8
-void func_020535f8(s32 a, s32 b, s32 c, s32 d) {
-    u32 e;
-    u32 f;
-    s32 g;
-    s32 h;
-    s32 i;
-    s32 j;
+// non-matching: an extra and r2, r2, #255 @ 0xff right after sub r5, r2, #4096, before add r4, r2, #4096; size 0xbc vs 0xb8
+static inline s32 func_020535f8_inline(s32 h, s16 e) {
+    return (s32) e >> 6 & 0x3ff | h << 10;
+}
 
-    e = (u32) (a << 8) >> 16;
+void func_020535f8(s32 a, s32 b, s32 c, s32 d) {
+    s32 f;
+    s32 h;
+    s32 j;
+    s16 e;
+    enum { K0 } g;
     f = (u32) (b << 8) >> 16;
-    g = (s16) (c - 0x1000) >> 6 & 0x3ff;
-    h = (s16) (d + 0x1000) >> 6 & 0x3ff;
-    i = (s16) (c + 0x1000) >> 6 & 0x3ff;
+    g = (s16) (d + 0x1000);
+    h = g >> 6 & 0x3ff;
+    e = (u8) c;
+    e += 0x1000;
     j = (s16) (d - 0x1000) >> 6 & 0x3ff;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_10 = g | (h << 10);
-    reg_G3_TEXCOORD = e;
-    reg_G3_VTX_10 = i | (h << 10);
-    reg_G3_TEXCOORD = e | (f << 16);
-    reg_G3_VTX_10 = i | (j << 10);
-    reg_G3_TEXCOORD = f << 16;
-    reg_G3_VTX_10 = g | (j << 10);
-    reg_G3_END_VTXS = 0;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | h << 10;
+    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16;
+    *((vu32 *) 0x04000490) = func_020535f8_inline(h, e);
+    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16 | f << 16;
+    *((vu32 *) 0x04000490) = e >> 6 & 0x3ff | j << 10;
+    *((vu32 *) 0x04000488) = f << 16;
+    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | j << 10;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 static inline s32 func_02053540_inline(s32 c) {

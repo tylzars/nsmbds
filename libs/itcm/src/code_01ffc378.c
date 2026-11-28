@@ -1,18 +1,33 @@
 #include "code_01ffc378.h"
 
-// non-matching: twelve ldr r2, [r0, #n] / str r2, [r1, #n] pairs, not four ldm r0!, {r2, r3, ip} with add r0, r0, #4 and stmia r1!, {r2, r3, ip}; size 0x64 vs 0x34
+// non-matching: str r0, [r1] with ldr r3, [r0, #4] / str r3, [r1, #4] and the ldr r2, [r0, #n] / str r2, [r1, #n] pairs through str r0, [r1, #44],
+// not four ldm r0!, {r2, r3, ip} each followed by add r0, r0, #4 and stmia r1!, {r2, r3, ip}; size 0x50 vs 0x34
 void func_01ffc3a4(const MtxFx44 *a, MtxFx43 *b) {
-    b->mRows[0].x = a->mRows[0].x;
-    b->mRows[0].y = a->mRows[0].y;
+    s32 d;
+    s32 e;
+    s32 c;
+    s32 f;
+    s32 g;
+    u32 h;
+    c = a->mRows[1].z;
+    b->mRows[0].x = f;
+    c = a->mRows[0].y;
+    f = a->mRows[0].x;
+    b->mRows[0].y = c;
     b->mRows[0].z = a->mRows[0].z;
-    b->mRows[1].x = a->mRows[1].x;
+    b->mRows[1].x = h;
+    h = a->mRows[1].x;
     b->mRows[1].y = a->mRows[1].y;
-    b->mRows[1].z = a->mRows[1].z;
-    b->mRows[2].x = a->mRows[2].x;
+    b->mRows[1].z = c;
+    e = e;
+    b->mRows[2].x = e;
+    e = a->mRows[2].x;
     b->mRows[2].y = a->mRows[2].y;
-    b->mRows[2].z = a->mRows[2].z;
+    g = a->mRows[3].y;
+    b->mRows[2].z = *((volatile s32 *) (&a->mRows[2].z));
     b->mRows[3].x = a->mRows[3].x;
-    b->mRows[3].y = a->mRows[3].y;
+    b->mRows[3].y = d;
+    d = g;
     b->mRows[3].z = a->mRows[3].z;
 }
 

@@ -282,15 +282,13 @@ void func_02078794(void) {
     OS_RestoreInterrupts(a);
 }
 
-// non-matching: ldrh r7, [ip, r1], ldrh ip, [r7, r1] and ldrh r0, [r3, r1] with ldr r1, [pc, #216] and ldr r2, [pc, #208],
-// not add ip, r2, #7424 with ldrh r6, [ip, #78], ldrh r7, [ip, #80] and ldrh r1, [r0, #76];
-// ldr r6, [pc, #260] and ldr r7, [r6], not ldr lr, [pc, #264] and ldr r3, [lr]; size 0x1b4 vs 0x1ac
+// non-matching: ldr ip, [pc, #180] before mov r6, r4, then add r7, r7, ip and ldrh ip, [r7, r1] / strh r3, [r7, r1], not add ip, r7, #7424 @ 0x1d00 with ldrh r7, [ip, #80] / strh r3, [ip, #80];
+// and r1, r2, r1, not and r1, r1, r2; size 0x1b0 vs 0x1ac
 void func_020785e8(u32 a) {
     u32 b;
-    s32 c;
     s32 d;
-    s32 e;
-
+    s32 c;
+    u16 e;
     func_02070550(func_020798c4, a);
     if (a == 0) {
         return;
@@ -298,26 +296,26 @@ void func_020785e8(u32 a) {
     if (a >= 16) {
         return;
     }
-    c = a - 1;
-    data_0209804c->mUnk_148a[c] = 0;
-    MI_CpuFill8(&data_0209804c->mUnk_14a8[c], 0, 4);
-    MI_CpuFill8(data_0209804c->mUnk_1340[c], 0, 22);
+    data_0209804c->mUnk_148a[(s32) (a - 1)] = 0;
+    MI_CpuFill8(&data_0209804c->mUnk_14a8[(s32) (a - 1)], 0, 4);
+    MI_CpuFill8(data_0209804c->mUnk_1340[(s32) (a - 1)], 0, 22);
     func_0207c6e8(a);
-    data_0209804c->mUnk_1754[c] = 0;
-    d = data_0209804c->mUnk_1526[c];
+    data_0209804c->mUnk_1754[(s32) (a - 1)] = 0;
+    d = data_0209804c->mUnk_1526[(s32) (a - 1)];
     if (d != -1) {
-        e = (u8) d;
-        data_0209804c->mUnk_1788[e].mUnk_5c6 &= ~(1 << a);
-        data_0209804c->mUnk_1788[e].mUnk_5c8 |= 1 << a;
-        data_0209804c->mUnk_1526[c] = -1;
-        data_0209804c->mUnk_1788[e].mUnk_5c4 &= ~(1 << a);
+        c = (s32) ((u8) d);
+        e = data_0209804c->mUnk_1788[c].mUnk_5c6;
+        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c6 = e & ~(1 << a);
+        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c8 |= 1 << a;
+        data_0209804c->mUnk_1526[a - 1] = -1;
+        data_0209804c->mUnk_1788[c].mUnk_5c4 = data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c4 & ~(1 << a);
     }
     b = 1 << a;
     if (data_0209804c->mUnk_1536 & b) {
         data_0209804c->mUnk_1535--;
         data_0209804c->mUnk_1536 &= ~b;
     }
-    data_0209804c->mUnk_14e8[c] = 0;
+    data_0209804c->mUnk_14e8[(s32) (a - 1)] = 0;
 }
 
 void func_020785d8(u16 a) {

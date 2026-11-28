@@ -130,17 +130,17 @@ Unk0204ccec *func_0204d078(Unk0204ccec *self) {
     return 0;
 }
 
-// non-matching: ldr r1, [sl] before mov fp, r0 with mov r0, sl after it, not mov r0, sl then ldr r1, [r0]; mov r6, r0 after that call, not mov r5, r0;
-// bic r5, r0, #31 and ands r4, r1, #16, not bic r6, r0, #31 and ands r6, r1, #16; ldr r1, [r7, #8] after mov r0, r7 with sub r6, r1, r0, not ldr r5, [r7, #8]
-// before it with sub r5, r5, r0; 30 words differ
+// non-matching: ldr r1, [sl] before mov fp, r0 with mov r0, sl after it, not mov fp, r0 then mov r0, sl then ldr r1, [r0] (also before mov r4, r0 and mov r6, r0);
+// t in r9 (ands r9, r1, #16; cmp r9, #0), not r6; 14 words differ
 s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
+    s32 f;
     Unk0204cdbc *r7;
+    u32 r6;
     Unk0204cdbc *r4;
     s32 r5;
-    u32 r6;
+    u32 c;
     u32 t;
-    s32 f;
-
+    s32 d;
     r7 = 0;
     if (self->mUnk_58 != 0) {
         return 1;
@@ -154,7 +154,7 @@ s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
             }
             f = func_02044b48(r7);
             r5 = self->mUnk_00->mUnk_3c(self);
-            func_02044b48((void *)f);
+            func_02044b48((void *) f);
             if (t == 0) {
                 if (func_02045040(r7, 16, 16) == 0) {
                     r5 = 0;
@@ -165,7 +165,7 @@ s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
                 r7 = 0;
             } else {
                 t = r7->mUnk_08;
-                r6 = (t - func_02044f34(r7) + 31) & ~31;
+                r6 = t - func_02044f34(r7) + 31 & ~31;
                 if (a == r6) {
                     func_02044bf4(r7);
                     self->mUnk_58 = r7;
@@ -176,14 +176,14 @@ s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
     }
     if (r7 == 0) {
         r7 = func_02045240(-1, b, 32);
-        t = r7->mUnk_04 & 0x10;
-        if (t != 0) {
+        a = r7->mUnk_04 & 0x10;
+        if (a != 0) {
             func_02045040(r7, 16, 16);
         }
-        f = func_02044b48(r7);
+        d = func_02044b48(r7);
         r5 = self->mUnk_00->mUnk_3c(self);
-        func_02044b48((void *)f);
-        if (t == 0) {
+        func_02044b48((void *) d);
+        if (a == 0) {
             if (func_02045040(r7, 16, 16) == 0) {
                 r5 = 0;
             }
@@ -193,13 +193,14 @@ s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
             func_0204d08c(self);
             return 0;
         }
-        t = r7->mUnk_08;
-        r6 = (t - func_02044f34(r7) + 31) & ~31;
+        a = r7->mUnk_08;
+        r6 = a - func_02044f34(r7) + 31 & ~31;
     }
     if (r7 != 0) {
         r4 = 0;
-        r5 = r7->mUnk_08 - func_02044f34(r7);
-        if (((r5 + 15) & ~15) + 0x30 < func_02044f34(b)) {
+        c = *((volatile u32 *) (&r7->mUnk_08));
+        r5 = c - func_02044f34(r7);
+        if ((r5 + 15 & ~15) + 0x30 < func_02044f34(b)) {
             r4 = func_02045240(r6, b, 32);
         }
         if (r4 != 0) {
@@ -208,7 +209,7 @@ s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b) {
                 r7 = 0;
                 f = func_02044b48(r4);
                 r5 = self->mUnk_00->mUnk_3c(self);
-                func_02044b48((void *)f);
+                func_02044b48((void *) f);
                 if (r5 == 0) {
                     func_02045134(r4);
                     r4 = r7;
@@ -439,23 +440,23 @@ s32 func_0204c7f4(void *a, u8 *b) {
     return 0;
 }
 
-// non-matching: mov r7, r0, mov r6, r1 and mov r4, r2 at entry, lsr r5, r0, #1, lsl r4, r4, #7 and add r8, sp, #20,
-// not mov r5, r0, mov r4, r1, mov r6, r2, lsr r7, r0, #1, lsl r8, r6, #7 and add r6, sp, #20;
-// add r5, r5, r4 after str r0, [sp, #8], not add r7, r7, r8 before str r3, [sp, #4]; 35 words differ
+// non-matching: r6 and r8 swapped: lsl r6, r6, #7, asr r8, r3, #8 and add r8, sp, #20, not lsl r8, r6, #7, asr r6, r3, #8 and add r6, sp, #20; 11 words differ
 s32 func_0204c568(u8 *a, u32 b, u32 c) {
     u8 buf[10];
-    u32 r7;
+    s32 r7;
     u32 r8;
     u32 i;
     u16 s;
     s32 id;
     u8 *p;
-
+    u32 d;
+    u32 e;
     if (func_02046c88() != 0) {
         return 1;
     }
     r7 = func_0206e644() >> 1;
     r8 = c << 7;
+    r8 = (u32) r8;
     if (r7 <= r8) {
         return 1;
     }
@@ -463,13 +464,18 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
         return 1;
     }
     s = 0;
-    for (i = 0; i < 8; i++) {
-        s += data_0208fae0[i];
+    for (d = 0; d < 8; d++) {
+        s += data_0208fae0[d];
     }
-    for (i = 0; i < b; i++) {
-        s = ((s << 1) & 0xfffe) | ((s >> 15) & 1);
-        s = (a[i] & 0xff) ^ s;
+
+    i = 0;
+    while (i < b) {
+        s = s << 1 & 0xfffe | s >> 15 & 1;
+        r8 = *((volatile u8 *) (&a[i]));
+        s = s ^ r8 & 0xff;
+        i++;
     }
+
     buf[0] = s;
     buf[1] = s >> 8;
     MI_CpuCopy8(data_0208fae0, &buf[2], 8);
@@ -478,18 +484,16 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
         return 1;
     }
     func_0206df8c(id);
-    r7 += r8;
+    r7 = (u32) (r7 + r8);
     p = buf;
-    if (func_0206e658(p, r7, 10, 0, 0, 0, 8, 10, 2) != 1
-        || func_0206e658(a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (func_0206e658(p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 || func_0206e658(a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         func_0206df7c(id);
         func_02064050(id);
         return 1;
     }
     func_0206df7c(id);
     func_0206df8c(id);
-    if (func_0206e658(p, r8, 10, 0, 0, 0, 8, 10, 2) != 1
-        || func_0206e658(a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (func_0206e658(p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 || func_0206e658(a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         func_0206df7c(id);
         func_02064050(id);
         return 1;

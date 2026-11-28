@@ -13,14 +13,15 @@ static inline u32 func_01ffe778_inline(u8 *a, const Unk020cabfc *p, u32 x, u32 y
     return f(t, x, y, 0);
 }
 
-// non-matching: ldr r4, [r4] after ldrb r1, [r3, r6] with add r0, r6, #2 and strb r1, [r0, #164] and ldr r0, [pc, #228] after the strb, not ldr r1, [r1] and ldr r0, [pc, #256] before the ldrb with add r1, r7, r6 and strb r2, [r1, #166]; orrne r5, r0, r1, not orrne r5, r1, r0; 40 words differ
+// non-matching: ldr r1, [pc, #124] with mov r3, #0 before ldr r2, [r1, #4], ldrne r1, [r1] and ldreq ip, [r1], not ldr r3, [pc, #124] with ldr r1, [r3, #4], ldrne r1, [r3] and ldreq ip, [r3];
+// mov r3, #0 before mov r2, r6, not after it; 11 words differ
 u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
     u32 e;
     u32 d;
     s32 f;
     u32 g;
     s32 h;
-
+    s32 i;
     a->mUnk_b0 &= ~0xc;
     a->mUnk_a8 &= ~2;
     e = 0;
@@ -37,21 +38,27 @@ u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
     }
     if (a->mUnk_10 != 0) {
         d = a->mUnk_10->mUnk_0 | c;
-        a->mUnk_a4[f + 2] = a->mUnk_a4[f];
-        a->mUnk_a4[f] = 0x10;
         if (data_020cab18 != 0) {
             d &= ~0x1800;
         }
+        *(a->mUnk_a4 + f + 2) = a->mUnk_a4[f];
+        a->mUnk_a4[f] = 0x10;
         a->mUnk_a0[f] = 0;
-        if ((d & 1) == 0) {
-            e = func_01ffe730(a, a->mUnk_10, f, d);
-        } else if ((d & 1) == 1) {
-            e = func_01ffe660(a, a->mUnk_10, f, d);
+        switch (d & 1) {
+            case 0:
+                e = func_01ffe730(a, a->mUnk_10, f, d);
+                break;
+
+            case 1:
+                e = func_01ffe660(a, a->mUnk_10, f, d);
+                break;
         }
+
         if ((d & 0x200) == 0) {
             g = func_01ffe778_inline((u8 *) a, &data_020cabfc, d, f);
             if (g != 0) {
-                e = (e & ~(0x15 << f)) | g;
+                i = e & ~(0x15 << f);
+                e = i | g;
             }
         }
     }

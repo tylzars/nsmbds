@@ -215,8 +215,11 @@ BOOL UnkStruct_020986e0::func_ov000_020993ec(s16 *a, s16 *b) {
     return FALSE;
 }
 
-// non-matching: no sub sp, sp, #48 at entry and no add sp, sp, #48 before each of the three returns; size 0x88 vs 0x98
+// non-matching: no sub sp, sp, #48 at entry and no add sp, sp, #48 before each of the three returns; an extra and r0, r0, #255 @ 0xff before the last pop; size 0x8c vs 0x98
 BOOL UnkStruct_020986e0::func_ov000_02099354(s32 a) {
+    u32 b;
+    u32 c;
+    u32 e;
     if (func_020202a0() == 2) {
         Unk02020608 *p = func_02020608(0);
         Unk02020608 *q = func_02020608(1);
@@ -224,10 +227,12 @@ BOOL UnkStruct_020986e0::func_ov000_02099354(s32 a) {
         if (d < 0) {
             d = -d;
         }
+        b = (s32) b;
+        e = q->mUnk_5c.mUnk_04;
         if (d < a) {
-            return TRUE;
+            return 1;
         }
-        d = q->mUnk_5c.mUnk_04 - mUnk_5c.mUnk_04;
+        d = e - (b = mUnk_5c.mUnk_04);
         if (d < 0) {
             d = -d;
         }
@@ -238,7 +243,8 @@ BOOL UnkStruct_020986e0::func_ov000_02099354(s32 a) {
     if (d < 0) {
         d = -d;
     }
-    return d < a;
+    c = d < a;
+    return (u8) c;
 }
 
 // non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not #52;

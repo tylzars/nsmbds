@@ -10,11 +10,12 @@ extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 extern s16 data_02080304[];
 
-// non-matching: ldr r3, [r2] with ldrh r2, [r3, #32] and strh r2, [r0, #80] before ldrh r2, [r3, #34],
-// not ldr r5, [r2] with ldrh r3, [r5, #32] and ldrh r2, [r5, #34] before strh r3, [r0, #80]; 5 words differ
+// non-matching: ldrh r2, [r5, #32] with strh r2, [r0, #80] and strh r3, [r0, #82], not ldrh r2, [r5, #34] with strh r3, [r0, #80] and strh r2, [r0, #82]; 3 words differ
 void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     Unk0204f4e0R *r;
-
+    u16 d;
+    u32 e;
+    struct Unk0204f4e0N *f;
     a->mUnk_20 = b;
     a->mUnk_24 = 0;
     a->mUnk_28 = c->x + ((Unk0204f4e0R *) a->mUnk_20->mUnk_00)->mUnk_04.x;
@@ -29,8 +30,10 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     a->mUnk_4c = 0;
     a->mUnk_4e = 0;
     r = (Unk0204f4e0R *) a->mUnk_20->mUnk_00;
-    a->mUnk_50 = r->mUnk_20;
-    a->mUnk_52 = r->mUnk_22;
+    d = r->mUnk_22;
+    d = r->mUnk_20;
+    a->mUnk_50 = *((volatile u16 *) (&r->mUnk_20));
+    a->mUnk_52 = d;
     a->mUnk_54 = r->mUnk_24;
     a->mUnk_56 = ((Unk0204f4e0R *) a->mUnk_20->mUnk_00)->mUnk_3c;
     a->mUnk_58 = ((Unk0204f4e0R *) a->mUnk_20->mUnk_00)->mUnk_10;
@@ -55,7 +58,8 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     if (((Unk0204f4e0R *) a->mUnk_20->mUnk_00)->mUnk_50_b != 0) {
         a->mUnk_7e *= -1;
     }
-    if (a->mUnk_20->mUnk_00->mUnk_b16 != 0) {
+    e = a->mUnk_20->mUnk_00->mUnk_b16;
+    if (e != 0) {
         a->mUnk_80 = 0x1000 << a->mUnk_20->mUnk_14->mUnk_10_a;
         a->mUnk_82 = 0x1000 << a->mUnk_20->mUnk_14->mUnk_10_b;
         if (a->mUnk_20->mUnk_14->mUnk_10_c != 0) {
@@ -66,7 +70,8 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
         }
     }
     a->mUnk_04 = 0;
-    a->mUnk_00 = a->mUnk_04;
+    f = *((struct Unk0204f4e0N *volatile *) (&a->mUnk_04));
+    a->mUnk_00 = f;
     a->mUnk_14 = 0;
     a->mUnk_08 = a->mUnk_14;
     a->mUnk_18 = 0;
@@ -82,20 +87,25 @@ void func_02050aa0(void) {
 }
 
 // non-matching: ldr ip, [pc, #192], lsr r3, r2, #28 and orr lr, r1, r3, lsl #26, not ldr r3, [pc, #192], lsr lr, r2, #28 and orr ip, r1, lr, lsl #26;
-// lsl r6, r7, #18 before lsl r2, r7, #15, not after lsr r4, r4, #28; ldrh r3, [r0, #16] and mov r1, #1 before ldr r2, [pc, #52],
-// not ldrh r1, [r0, #16] and ldrh r2, [r0, #18] before ldr r0, [pc, #48]; 28 words differ
+// lsl r6, r7, #18 before lsl r2, r7, #15, not after the orr with #1073741824; mov ip, #0, ldrh r3, [r0, #16] and lsl r0, r3, #12, not mov r3, #0, ldrh r1, [r0, #16]
+// and lsl r1, r1, #12; 25 words differ
 void func_02050aa4(Unk0204f4e0E *a) {
     Unk0204f4e0W w;
-
+    u16 b;
+    u16 c;
     w = a->mUnk_0c;
-    reg_G3_TEXIMAGE_PARAM = ((u32) a->mUnk_04 >> 3) | (w.mUnk_a << 26) | 0x40000000 | (w.mUnk_b << 20) | (w.mUnk_c << 23) | (w.mUnk_d << 16) | (w.mUnk_e << 18) | (w.mUnk_f << 29);
-    reg_G3_TEXPLTT_BASE = (u32) a->mUnk_08 >> (4 - (w.mUnk_a == 2));
-    reg_G3_MTX_MODE = 3;
-    reg_G3_MTX_IDENTITY = 0;
-    reg_G3_MTX_SCALE = a->mUnk_10 << 12;
-    reg_G3_MTX_SCALE = a->mUnk_12 << 12;
-    reg_G3_MTX_SCALE = 0;
-    reg_G3_MTX_MODE = 1;
+    *((vu32 *) 0x040004a8) = (u32) a->mUnk_04 >> 3 | w.mUnk_a << 26 | 0x40000000 | w.mUnk_b << 20 | w.mUnk_c << 23 |
+                             w.mUnk_d << 16 | w.mUnk_e << 18 | w.mUnk_f << 29;
+    *((vu32 *) 0x040004ac) = (u32) a->mUnk_08 >> 4 - (w.mUnk_a == 2);
+    *((vu32 *) 0x04000440) = 3;
+    *((vu32 *) 0x04000454) = 0;
+    c = a->mUnk_10;
+    c = (s32) c;
+    b = a->mUnk_12;
+    *((vu32 *) 0x0400046c) = c << 12;
+    *((vu32 *) 0x0400046c) = b << 12;
+    *((vu32 *) 0x0400046c) = 0;
+    *((vu32 *) 0x04000440) = 1;
 }
 
 // non-matching: ldrh r2, [r5, #46] with lsl r1, r2, #27, not ldrh r1 with lsl r2, r1, #27; ldr r0, [r4, #32] and ldr r1, [r6, #60], not ldr r2 and ldr r0;

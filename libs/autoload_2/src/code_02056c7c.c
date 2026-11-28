@@ -315,24 +315,26 @@ void func_02056ec4(void) {
     }
 }
 
-// non-matching: moveq r4, r3, moveq r4, r2 and movne r4, r0, not beq and b to separate mov r4, r3, mov r4, r2 and mov r4, r0 blocks;
-// ldr lr, [r5] before ldr r4, [r5, #4], not ldr r9, [r5, #4] before ldr r4, [r5]; bicne r8, r0, #15, not bicne r7, r0, #15;
-// size 0x160 vs 0x188
+// non-matching: lsr r8, r7, #1, not lsr lr, r7, #1; ldr r4, [r5, #4] before ldr lr, [r5], not ldr r9, [r5, #4] before ldr r4, [r5]; and r4, r4, #255 @ 0xff after them
+// (also and r0, lr, #255 and and r0, r0, #255), not present; add r3, r2, r0 with and r0, r0, r3, lsr #3, not add r8, r3, r2 with and r0, r0, r8, lsr #3;
+// no cmp r0, #0 with moveq r0, #0 and popeq before the final ldr r0, [pc, #36]; size 0x184 vs 0x188
 u32 func_02056d3c(u32 a, u32 b) {
-    u32 c;
     u32 d;
+    u32 c;
     s32 e;
     Unk02056c7cA *f;
     Unk02056c7cA *g;
-    u32 h;
     u32 i;
-
+    u32 h;
+    u32 j;
     if (a == 0) {
         c = 16;
     } else {
-        c = (a + 15) & ~15;
+        j = 15;
+        j += a;
+        c = j & ~15;
     }
-    if (c >= 0x7fff0) {
+    if (c >= 524272) {
         return 0;
     }
     if (b != 0) {
@@ -342,28 +344,40 @@ u32 func_02056d3c(u32 a, u32 b) {
             if (f->mUnk_08 == 0) {
                 continue;
             }
-            if (f->mUnk_04 - f->mUnk_00 < c) {
+            if ((u8) f->mUnk_04 - f->mUnk_00 < c) {
                 continue;
             }
-            if (f->mUnk_10 == 0) {
-                g = &data_02085364[1];
-            } else if (f->mUnk_10 == 3) {
-                g = &data_02085364[2];
-            } else {
-                g = 0;
+            switch (f->mUnk_10) {
+                case 0:
+                    g = &data_02085364[1];
+                    break;
+
+                case 3:
+                    g = &data_02085364[2];
+                    break;
+
+                default:
+                    g = 0;
+                    break;
             }
+
             if (g->mUnk_08 == 0) {
                 continue;
             }
-            if (g->mUnk_04 - g->mUnk_00 < d) {
+            i = g->mUnk_00;
+            if (g->mUnk_04 - i < d) {
                 continue;
             }
-            h = f->mUnk_00;
-            f->mUnk_00 = h + c;
+            a = f->mUnk_00;
+            a = a;
+            a = (u8) a;
+            a = (u8) a;
+            f->mUnk_00 = a + c;
             g->mUnk_00 += d;
-            i = h + f->mUnk_14;
+            i = a + f->mUnk_14;
             goto done;
         }
+
         return 0;
     } else {
         for (e = 0; e < 5; e++) {
@@ -374,14 +388,16 @@ u32 func_02056d3c(u32 a, u32 b) {
             if (f->mUnk_04 - f->mUnk_00 < c) {
                 continue;
             }
-            f->mUnk_04 -= c;
+            h = *((volatile u32 *) (&f->mUnk_04));
+            f->mUnk_04 = (u8) h - c;
             i = f->mUnk_04 + f->mUnk_14;
             goto done;
         }
+
         return 0;
     }
 done:
-    return ((i >> 3) & 0xffff) | ((c >> 4) << 16) | (b << 31);
+    return i >> 3 & 0xffff | c >> 4 << 16 | b << 31;
 }
 
 s32 func_02056d34(void) {

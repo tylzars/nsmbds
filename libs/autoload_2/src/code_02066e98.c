@@ -183,24 +183,33 @@ void func_02066f28(const u32 *a, u32 *b, u32 c) {
     }
 }
 
-// non-matching: eight str r0, [r1, #n] per pass with bic r3, r2, #31 and bcc, and str r0, [r1], #4 after bxcs lr, no push, no mov r3, r2 copies, not stmialt r1!, {r0, r2-r8} with blt, then stmialt r1!, {r0}; size 0x58 vs 0x4c
+// non-matching: str r0, [r1] ... str r0, [r1, #24] and str r0, [r1, #32]! per pass with b 0x28 and bcc, then bxcs lr and str r0, [r1], #4, with no push {r4, r5, r6, r7, r8, r9} and no mov r3, r2 copies,
+// not stmialt r1!, {r0, r2, r3, r4, r5, r6, r7, r8} with blt, then stmialt r1!, {r0}; size 0x48 vs 0x4c
+static inline s32 func_02066edc_inline(u32 *b, u32 *f) {
+    if (b < f) {
+        return 1;
+    }
+    return 0;
+}
+
 void func_02066edc(u32 a, u32 *b, u32 c) {
     u32 *e = (u32 *) ((u32) b + c);
-    u32 *f = (u32 *) ((u32) b + (c >> 5 << 5));
-
-    while (b < f) {
-        b[0] = a;
-        b[1] = a;
-        b[2] = a;
-        b[3] = a;
-        b[4] = a;
-        b[5] = a;
-        b[6] = a;
-        b[7] = a;
-        b += 8;
+    u32 *f;
+    while (func_02066edc_inline(b, f)) {
+        *(b++) = a;
+        *(b++) = a;
+        *(b++) = a;
+        *(b++) = a;
+        *(b++) = a;
+        *(b++) = a;
+        *(b++) = a;
+        b = b + 1;
+        *b = a;
     }
+
+    f = (u32 *) ((u32) b + (c >> 5 << 5));
     while (b < e) {
-        *b++ = a;
+        *(b++) = a;
     }
 }
 

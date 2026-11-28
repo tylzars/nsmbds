@@ -82,7 +82,7 @@ void func_0200e50c(void) {
 void func_0200e508(void) {
 }
 
-// non-matching: `movne r0, #128`, `mov r0, #126`, `mov r0, #129` and `mov r0, #1` are immediates, not `ldrne r0, [pc, #128]`, `ldr r0, [pc, #32]`, `ldr r0, [pc, #28]` and `ldr r0, [pc, #24]`; size 0x9c vs 0xac
+// non-matching: movne r0, #128 @ 0x80, mov r0, #126 @ 0x7e and mov r0, #1, not ldrne r0, [pc, #128], ldr r0, [pc, #32] and ldr r0, [pc, #24]; ldr r0, [pc, #20] @ 0x9c, not ldr r0, [pc, #28] @ 0xa4; size 0xa0 vs 0xac
 s32 func_0200e45c(s32 a) {
     if (func_0202334c(a) != 0) {
         return 0x80;
@@ -91,63 +91,94 @@ s32 func_0200e45c(s32 a) {
         return -1;
     }
     switch (a) {
-    case 0x153:
-        return 0x7e;
-    case 0x14a:
-    case 0x14b:
-    case 0x14e:
-    case 0x14f:
-    case 0x150:
-    case 0x151:
-    case 0x152:
-        return 0x81;
-    case 0x146:
-        return 1;
+        case 0x153:
+            return 0x7e;
+
+        case 0x14a:
+
+        case 0x14b:
+
+        case 0x14e:
+
+        case 0x14f:
+
+        case 0x150:
+
+        case 0x151:
+
+        case 0x152:
+            return (u16) ((s8) 0x81);
+
+        case 0x146:
+            return 1;
     }
+
     return -1;
 }
 
-// non-matching: ten `mov r1, #N` immediates (`mov r1, #1` first, `mov r1, #52` last), not `ldr r1, [pc, #76]` and nine more pool loads; size 0xac vs 0xd4
+// non-matching: mov r1, #9, mov r1, #4, mov r1, #5 through mov r1, #10, then mov r0, #52 @ 0x34, not ldr r1, [pc, #72] and the following pool loads through ldr r1, [pc, #40] then mov r0, r1; ldr r1, [pc, #108], not [pc, #76]; size 0xd0 vs 0xd4
 s32 func_0200e388(s32 a) {
     s32 r = -1;
-
+    u32 b;
+    u16 c;
+    u32 d;
+    u16 e;
     switch (a) {
-    case 0:
-        r = 1;
-        break;
-    case 4:
-        r = 9;
-        break;
-    case 14:
-        r = 4;
-        break;
-    case 11:
-        r = 5;
-        break;
-    case 16:
-        r = 6;
-        break;
-    case 17:
-        r = 7;
-        break;
-    case 7:
-    case 8:
-    case 9:
-    case 12:
-        r = 8;
-        break;
-    case 2:
-        r = 2;
-        break;
-    case 3:
-    case 13:
-        r = 10;
-        break;
-    case 6:
-        r = 0x34;
-        break;
+        case 0:
+            d = (u16) r;
+            r = 1;
+            c = d;
+            b = c;
+            r = b;
+            break;
+
+        case 4:
+            r = 9;
+            break;
+
+        case 14:
+            r = 4;
+            break;
+
+        case 11:
+            r = 5;
+            break;
+
+        case 16:
+            r = 6;
+            break;
+
+        case 17:
+            r = 7;
+            break;
+
+        case 7:
+
+        case 8:
+
+        case 9:
+
+        case 12:
+            r = 8;
+            break;
+
+        case 2:
+            r = 2;
+            break;
+
+        case 3:
+
+        case 13:
+            r = 10;
+            break;
+
+        case 6:
+            return 0x34;
     }
-    return r;
+
+    e = (s16) r;
+    e = (s8) e;
+    return e;
 }
 
 BOOL func_0200e360(s32 a) {
@@ -164,12 +195,15 @@ void func_0200e33c(s32 a) {
     func_020094b8(a);
 }
 
-// non-matching: `cmp r4, #10`, `cmp r4, #9`, `cmp r4, #5` and `cmp r4, #8` take immediates, not `ldr r0, [pc, #180]` before each `cmp r4, r0`; `mov r0, #11`, `mov r0, #52` and `mov r0, #54` are immediates, not pool loads; size 0xd0 vs 0xfc
+// non-matching: and r0, r5, #255 @ 0xff, and r0, r4, #255 with cmp r0, #9, cmp r4, #5 and cmp r4, #8, not ldr r0, [pc, #180] before each cmp r4, r0; mov r0, #11, mov r0, #52 and mov r0, #54,
+// not ldr r0 pool loads followed by bl 0x120; size 0xd8 vs 0xfc
 s32 func_0200e240(s32 a) {
+    u8 c;
     s32 r = func_0200e388(a);
-
+    s64 b;
     if (r != -1) {
-        if (r == 10 || r == 9 || r == 5 || r == 8) {
+        b = (s64) 10;
+        if (r == (c = (s64) c) || (u8) r == 9 || r == 5 || r == 8) {
             func_0200e360(0xb);
             if (func_0200e198_inline()) {
                 func_0200e360(0x34);
@@ -185,15 +219,18 @@ s32 func_0200e240(s32 a) {
     return 2;
 }
 
-// non-matching: `cmp r4, #10`, `cmp r4, #9`, `cmp r4, #5` and `cmp r4, #8` take immediates, not `ldr r0, [pc, #100]` before each `cmp r4, r0`; `mov r0, #52`, `mov r0, #54` and `mov r0, #11` are immediates, not pool loads; size 0x7c vs 0xa8
+// non-matching: cmp r4, #10, and r0, r0, #255 @ 0xff with cmp r0, #9, cmp r4, #5 and and r0, r5, #255 with cmp r4, r0, not ldr r0, [pc, #100] before each cmp r4, r0; mov r0, #52, mov r0, #54 and mov r0, #11,
+// not ldr r0 pool loads followed by bl 0x1a4; size 0x88 vs 0xa8
 void func_0200e198(s32 a) {
     s32 r = func_0200e388(a);
-
+    s8 b;
+    u32 c;
     if (r == -1) {
         return;
     }
     func_0200e33c(r);
-    if (r == 10 || r == 9 || r == 5 || r == 8) {
+    c = (u8) r;
+    if (r == 10 || (u8) c == 9 || r == 5 || r == (u8) b) {
         if (func_0200e198_inline()) {
             func_0200e33c(0x34);
         } else {
@@ -201,14 +238,16 @@ void func_0200e198(s32 a) {
         }
         func_0200e33c(0xb);
     }
+    b = (s8) 8;
 }
 
-// non-matching: one range test `sub r0, r4, #128` / `cmp r0, #1` / `bhi`, not two `cmp r4, r0` against `ldr r0, [pc, #108]` and `ldr r0, [pc, #100]`; `mov r0, #127` is an immediate, not a pool load; size 0x88 vs 0xa0
+// non-matching: mov r0, #127 @ 0x7f before the first bl, not ldr r0, [pc, #92] @ 0x94; ldr r0, [pc, #52] @ 0x98, not ldr r0, [pc, #56] @ 0x9c, before ldrh r0, [r0]; size 0x9c vs 0xa0
 s32 func_0200e0f8(s32 a) {
     s32 r = func_0200e45c(a);
-
+    u32 b;
     if (r != -1) {
-        if (r == 0x80 || r == 0x81) {
+        b = (s8) 0x81;
+        if (r == (u16) ((s8) 0x80) || r == (u16) b) {
             func_0200e360(0x7f);
         }
         func_0200e360(r);
@@ -226,16 +265,22 @@ enum Unk0200e0ac {
     Unk0200e0ac_m1 = -1
 };
 
-// non-matching: one range test `sub r0, r4, #128` / `cmp r0, #1` / `pophi`, not two `cmp r4, r0` against `ldr r0, [pc, #28]` and `ldr r0, [pc, #20]`; `mov r0, #127` is an immediate, not a pool load; size 0x34 vs 0x4c
+// non-matching: ldr r0, [pc, #4] @ 0x40 before the last bl, not ldr r0, [pc, #12] @ 0x48 (a third pool word after the two at 0x40 and 0x44); size 0x48 vs 0x4c
 void func_0200e0ac(s32 a) {
     Unk0200e0ac r = (Unk0200e0ac) func_0200e45c(a);
-
+    s32 b;
+    u32 d;
+    u16 e;
     if (r == Unk0200e0ac_m1) {
         return;
     }
     func_0200e33c(r);
-    if (r == Unk0200e0ac_80 || r == Unk0200e0ac_81) {
-        func_0200e33c(Unk0200e0ac_7f);
+    e = (s8) Unk0200e0ac_80;
+    b = e;
+    d = (u16) ((s8) Unk0200e0ac_81);
+    if (r == b || r == d) {
+        func_0200e33c(e);
+        e = (s8) Unk0200e0ac_7f;
     }
 }
 
@@ -376,28 +421,30 @@ void func_0200dc48(void) {
     }
 }
 
-// non-matching: in each copy loop `ldrh sl, [ip, r9]` loads into sl, not r9, and `ldr r9, [r2, sl, lsl #3]` comes before `add lr, r2, sl, lsl #3`, not after it; the loop ends `blt 0x20`, not `bcc 0x20`; the second pass zeroes with `mov r7, #0` and `mov r8, r7`, not `mov r6, #0` and `mov r5, r6`; 61 words differ
+// non-matching: in each copy loop ldrh sl, [ip, r9] loads into sl, not ldrh r9, [ip, r9]; ldr r9, [r2, sl, lsl #3] comes before add lr, r2, sl, lsl #3, not after it;
+// the second word is copied by ldr sl, [lr, #4] and str sl, [r9, #4], not ldrh sl, [lr, #4] and strh sl, [r9, #4]; 34 words differ
 void func_0200da60(void) {
     u32 s;
-    s32 i;
+    u32 i;
     u32 j;
     s32 k;
     u32 d;
-    u32 n;
+    s32 n;
     Unk020883e0 *t;
-
+    s32 a;
     k = 0;
     for (i = 0; i < 8; i++) {
         n = data_02087760[i].mUnk_04;
         d = k + n - 1;
         s = data_02087760[i].mUnk_00;
-        for (j = 0; j < n; j++) {
+        for (j = 0; j < (a = n); j++) {
             t = &data_02087be0[s];
             data_020877e0[d].mUnk_00 = t->mUnk_00;
             data_020877e0[d].mUnk_04 = t->mUnk_04;
             d--;
             s = t->mUnk_06;
         }
+
         k += n;
         d = k;
         s = data_02087760[i].mUnk_02;
@@ -405,12 +452,14 @@ void func_0200da60(void) {
         for (j = 0; j < n; j++) {
             t = &data_02087be0[s];
             data_020877e0[d].mUnk_00 = t->mUnk_00;
-            data_020877e0[d].mUnk_04 = t->mUnk_04;
-            d++;
+            i = t->mUnk_04;
+            data_020877e0[d++].mUnk_04 = i;
             s = t->mUnk_06;
         }
+
         k += n;
     }
+
     k = 0;
     for (i = 0; i < 8; i++) {
         n = data_020877a0[i].mUnk_04;
@@ -418,11 +467,13 @@ void func_0200da60(void) {
         s = data_020877a0[i].mUnk_00;
         for (j = 0; j < n; j++) {
             t = &data_020883e0[s];
-            data_02087fe0[d].mUnk_00 = t->mUnk_00;
-            data_02087fe0[d].mUnk_04 = t->mUnk_04;
-            d--;
+            i = t->mUnk_00;
+            k = t->mUnk_04;
+            data_02087fe0[d].mUnk_04 = k;
+            data_02087fe0[d--].mUnk_00 = i;
             s = t->mUnk_06;
         }
+
         k += n;
         d = k;
         s = data_020877a0[i].mUnk_02;
@@ -434,8 +485,10 @@ void func_0200da60(void) {
             d++;
             s = t->mUnk_06;
         }
+
         k += n;
     }
+
     func_02007684(data_020877e0, 0x400);
     GX_LoadOAM(data_020877e0, 0, 0x400);
     func_02007684(data_02087fe0, 0x400);

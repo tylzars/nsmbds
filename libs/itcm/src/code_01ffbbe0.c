@@ -21,17 +21,21 @@ void func_01ffbc08(const MtxFx43 *a, MtxFx44 *b) {
     b->mRows[3].wComponent = 0x1000;
 }
 
-// non-matching: single str r2, [r0] to str r1, [r0, #44], not six stmia r0!, {r2, r3} and stmia r0!, {r1, r3} with mov r3, #0; size 0x3c vs 0x28
+// non-matching: str r0, [r0, #8] and str r1, [r0] through str r1, [r0, #44] after mov r1, #0, not mov r2, #4096 @ 0x1000, mov r3, #0 and six stmia r0!, {r2, r3} / {r1, r3} pairs; size 0x38 vs 0x28
 void func_01ffbbe0(MtxFx43 *a) {
-    a->mRows[0].x = 0x1000;
+    u32 b;
+    u8 c;
+    c = (s16) 0x1000;
+    a->mRows[0].z = b;
+    a->mRows[0].x = c;
     a->mRows[0].y = 0;
-    a->mRows[0].z = 0;
+    b = (u32) 0;
     a->mRows[1].x = 0;
-    a->mRows[1].y = 0x1000;
+    a->mRows[1].y = (s8) 0x1000;
     a->mRows[1].z = 0;
     a->mRows[2].x = 0;
     a->mRows[2].y = 0;
-    a->mRows[2].z = 0x1000;
+    a->mRows[2].z = (u8) ((u16) 0x1000);
     a->mRows[3].x = 0;
     a->mRows[3].y = 0;
     a->mRows[3].z = 0;

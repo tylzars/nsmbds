@@ -333,18 +333,26 @@ s32 func_0205db0c(Unk0205d4b0H *a, s32 b, s32 c) {
     return 1;
 }
 
-// non-matching: ldr r1, [r0] and ldrb r0, [r1, #45], not ldr r3, [r0] and ldrb r0, [r3, #45]; 4 words differ
+// non-matching: ldrb r1, [r3, #45] and ldrb r1, [r3, #60], not ldrb r0, [r3, #45] and ldrb r0, [r3, #60]; 2 words differ
 s32 func_0205db3c(Unk0205d4b0H *a, s32 b, s16 *c) {
     Unk0205d4b0 *p = a->mUnk_00;
-
+    u8 d;
+    s32 e;
+    u8 f;
+    u8 g;
+    u8 h;
     if (p == 0) {
         return 0;
     }
-    if (p->mUnk_2d == 0) {
+    g = *((volatile u8 *) (&p->mUnk_2d));
+    f = g;
+    if ((h = h) == 0) {
         *c = -1;
         return 1;
     }
-    *c = func_020684a8(p->mUnk_3c);
+    e = *((volatile u8 *) (&p->mUnk_3c));
+    *c = func_020684a8(d);
+    d = e;
     return 1;
 }
 

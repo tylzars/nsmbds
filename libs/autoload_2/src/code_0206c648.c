@@ -146,14 +146,12 @@ u32 func_0206c788(void) {
     return ((OSSystemWork *) 0x027ffc00)->mMicLastAddress;
 }
 
-// non-matching: and r1, r4, #32512 before lsl r0, r0, #16, with cmp r0, #4 and addls pc, pc, r0, lsl #2 on the first field and cmp r1, #81 on the second,
-// not lsl r1, r0, #16 first, cmp r1, #4 and cmp r2, #81; 9 words differ
+// non-matching: lsl r0, r2, #24 after and r2, r4, #32512 @ 0x7f00, not lsl r0, r2, #8; 1 words differ
 void func_0206c648(u32 a, u32 b, u32 c) {
     u32 e;
     u32 d;
     u32 g;
     void (*f)(u32, u32);
-
     if (c != 0) {
         if (data_020961b4.mUnk_00 != 0) {
             data_020961b4.mUnk_00 = 0;
@@ -164,28 +162,35 @@ void func_0206c648(u32 a, u32 b, u32 c) {
             f(6, data_020961b4.mUnk_08);
         }
     }
-    e = (u32) ((b & 0x7f00) << 8) >> 16;
+    e >>= 16;
+    e = (u16) ((b & 0x7f00) << 8);
     d = (u16) (b & 0xff);
     switch (d) {
         case 0:
             g = 0;
             break;
+
         case 1:
             g = 4;
             break;
+
         case 2:
             g = 2;
             break;
+
         case 3:
             g = 5;
             break;
+
         case 4:
             g = 1;
             break;
+
         default:
             g = 6;
             break;
     }
+
     if (e == 0x51) {
         if (data_020961b4.mUnk_10 != 0) {
             data_020961b4.mUnk_10(g, data_020961b4.mUnk_14);

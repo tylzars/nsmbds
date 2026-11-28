@@ -102,32 +102,38 @@ BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b)
   return f;
 }
 
-// non-matching: ldrh ip, [r1] after ldrh r4, [r3, #2], not ldrh r5, [r1] first; cmp r4, #0 with beq then ble, not cmp r3, #0 with bls; blt, not bcc;
-// lsleq r2, r5, #15 / lsreq r5, r2, #16, not lsleq r3, r5, #15 / lsreq r5, r3, #16;
-// lsleq r3, r3, #15 / lsreq r3, r3, #16, not lsleq r2, r4, #15 / lsreq r4, r2, #16; size 0xa4 vs 0x94
+// non-matching: b 0x7c after lsr r4, r3, #16 before the loop body ldrh r5, [r0, #10], not present; the loop test ldrb r3, [r1, #2] / cmp r2, r3 ends in blt, not bcc; size 0x98 vs 0x94
+static inline s32 func_020577b4_inline(Unk0205768cC *b, s32 i) {
+    if (i < b->mUnk_02) {
+        return 1;
+    }
+    return 0;
+}
+
 void func_020577b4(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d) {
     u8 *e;
     u16 f;
-    u16 g;
+    enum { K0 } g;
     u16 h;
     s32 i;
     u8 *j;
-    u16 k;
-
+    u32 k;
     e = (u8 *) a + b->mUnk_00;
     f = c->mPlttInfo.mVramKey;
     g = d->mUnk_02;
     h = d->mUnk_00;
     if ((g & 1) == 0) {
-        f = f >> 1;
         h = h >> 1;
+        f = f >> 1;
     }
     i = 0;
-    if (b->mUnk_02 > 0) {
-        k = h + f;
-        for (; i < b->mUnk_02; i++) {
+    k = (s8) 0;
+    if (b->mUnk_02 > k) {
+        g = h + f;
+        for (; func_020577b4_inline(b, i); i++) {
             j = (u8 *) a + 4;
-            *(u16 *) ((u8 *) a + *(u32 *) (j + a->mDict.mOfsEntry + *(u16 *) (j + a->mDict.mOfsEntry) * e[i] + 4) + 0x1c) = k;
+            *((u16 *) ((u8 *) a + *((u32 *) (j + a->mDict.mOfsEntry + *((u16 *) (j + a->mDict.mOfsEntry)) * e[i] + 4)) +
+                       0x1c)) = g;
         }
     }
     b->mUnk_03 |= 1;

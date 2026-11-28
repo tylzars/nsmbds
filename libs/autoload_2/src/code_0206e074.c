@@ -207,15 +207,17 @@ u32 func_0206eb78(void) {
     return reg_MI_MCD1;
 }
 
-// non-matching: ldr r7, [pc, #148] before mov r0, r4, not ldr r7, [pc, #120] after blx r1; 7 words differ
+// non-matching: ldr r7, [pc, #136] before the beq, not ldr r7, [pc, #120] after blx r1; 5 words differ
 void func_0206eacc(void *a) {
-    Unk0206dfdc *d = &data_020962e0;
+    Unk0206dfdc *d;
     Unk0206ebdc *p = &data_02096920;
     void (*e)(void *a);
     void *f;
     u32 g;
-
-    if (func_0206f010(p) != 0) {
+    s32 b;
+    b = func_0206f010(p);
+    d = &data_020962e0;
+    if (b != 0) {
         p->mUnk_00(p);
     }
     func_0206f30c(func_0206eb78());
@@ -575,27 +577,27 @@ void func_0206e184(u32 a, u32 b) {
     OS_RestoreInterrupts(c);
 }
 
-// non-matching: mov r0, #0 before ldr r1, [pc, #204], mvn r3, #2 with str r3, [r4, #8],
-// not ldr r1, [pc, #208] before mov r0, #0, mvn r2, #2 with str r2, [r4, #8]; 5 words differ
+// non-matching: mvn r3, #2 stored by str r3, [r4, #8] after mov r2, #96 @ 0x60, then str ip, [r4, #12], not mvn r2, #2 stored by str r2, [r4, #8] before mov r2, #96, then str r0, [r4, #12]; 4 words differ
 void func_0206e084(void) {
     Unk0206dfdc *p = &data_020962e0;
-
+    u8 a;
     p->mUnk_08 = -3;
-    p->mUnk_0c = 0;
+    p->mUnk_0c = a;
+    a = (u8) 0;
     p->mUnk_18 = 0;
     p->mUnk_00 = (Unk0206e084B *) data_02096280;
     func_02066edc(0, data_02096280, 0x60);
     DC_FlushRange(data_02096280, 0x60);
-    if (SYSTEM_WORK->mWmBootBuf.mBootType != 2) {
-        MI_CpuCopy8(&SYSTEM_WORK->mRomHeader, (void *) 0x027ffa80, 0x160);
+    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
+        MI_CpuCopy8(&((OSSystemWork *) 0x027ffc00)->mRomHeader, (void *) 0x027ffa80, 0x160);
     }
-    p->mUnk_10 = p->mUnk_14 = 0;
-    p->mUnk_10c = p->mUnk_110 = 0;
+    p->mUnk_10 = (p->mUnk_14 = 0);
+    p->mUnk_10c = (p->mUnk_110 = 0);
     p->mUnk_108 = 4;
     func_020651e4(p->mUnk_44, func_0206f1fc, 0, &data_02096900, 0x400, p->mUnk_108);
     func_02064fcc(p->mUnk_44);
     PXI_SetFifoRecvCallback(11, func_0206f258);
-    if (SYSTEM_WORK->mWmBootBuf.mBootType == 2) {
+    if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         return;
     }
     func_0206e038(1);

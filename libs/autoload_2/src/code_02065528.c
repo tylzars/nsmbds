@@ -2,15 +2,16 @@
 
 extern u32 data_020942a4;
 
-// non-matching: add r3, r1, #4, sub r1, r2, #64 and ands r1, r3, #1 write r3 and r1, not add r1, r1, #4, sub r2, r2, #64 and ands r1, r1, #1 in place;
-// 5 words differ
+// non-matching: sub r1, r2, #64 @ 0x40 with str r1, [r0, #56] and ands r1, r0, #1, not sub r2, r2, #64 @ 0x40 with str r2, [r0, #56] and ands r1, r1, #1; 3 words differ
 void func_0206560c(Unk02064dd8 *a, void (*b)(u32), u8 *c) {
-    b = (void (*)(u32)) ((u32) b + 4);
+    u32 d;
+    b = (void (*)(u32))((u32) b + 4);
     a->mUnk_40 = (u32) b;
     a->mUnk_44 = c;
     c -= 64;
     a->mUnk_38 = c;
-    a->mUnk_00 = ((u32) b & 1) ? 63 : 31;
+    a->mUnk_00 = (d & 1) ? (63) : (31);
+    d = (u32) b;
     a->mUnk_04 = 0;
     a->mUnk_08 = 0;
     a->mUnk_0c = 0;

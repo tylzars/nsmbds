@@ -8,13 +8,13 @@ UnkStruct_0202509c *func_0202584c(void) {
     return new UnkStruct_0202509c();
 }
 
-// non-matching: `mov r0, #127` and `mov r0, #129` are immediates, not `ldr r0, [pc, #28]` and `ldr r0, [pc, #24]`; size 0x3c vs 0x44
+// non-matching: mov r0, #127 @ 0x7f, not ldr r0, [pc, #28] @ 0x3c; ldr r0, [pc, #20] @ 0x3c, not ldr r0, [pc, #24] @ 0x40; size 0x40 vs 0x44
 void func_02025808(s32 a) {
     if (func_02009800() == 0) {
         return;
     }
     func_02009510(0x7f);
-    func_02009510(0x81);
+    func_02009510((u16) ((s8) ((u8) 0x81)));
     func_ov130_02122f84(4, 0);
 }
 

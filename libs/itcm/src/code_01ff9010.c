@@ -32,7 +32,11 @@ void func_02066da4(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
 void func_02066ec4(void *a, void *b, u32 c);
 void func_020671ac(s32 *a);
 
-// non-matching: ldrh r1, [r2, #6] then ldrh r0, [r2, r1] and mla r0, r4, r0, r1, not ldrh r0, [r2, #6] then ldrh r1, [r2, r0] and mla r0, r1, r4, r0; 5 words differ
+// non-matching: bne 0x348, not bne 0x344, at +0x17c; 1 words differ
+static inline u8 *func_01ff9898_inline(u8 *e, u32 i) {
+    return e + *((u16 *) e) * i;
+}
+
 void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
     s32 y;
     s32 z;
@@ -53,7 +57,6 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
     u32 o;
     Unk01ff9710 *q;
     s32 w;
-
     i = a->mUnk_0[1];
     n = 4;
     a->mUnk_ae = i;
@@ -85,11 +88,11 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
         }
     }
     a->mUnk_b4 = &a->mUnk_12c;
-    c = a->mUnk_24 ? a->mUnk_92 : 0;
+    c = (a->mUnk_24) ? (a->mUnk_92) : (0);
     if (c == 1) {
         a->mUnk_8 &= ~0x40;
         a->mUnk_24(a);
-        c = a->mUnk_24 ? a->mUnk_92 : 0;
+        c = (a->mUnk_24) ? (a->mUnk_92) : (0);
         t = a->mUnk_8 & 0x40;
     } else {
         t = 0;
@@ -108,52 +111,52 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
             q = a->mUnk_4;
             if (!q->mUnk_10 || !q->mUnk_14(r, q->mUnk_10, i)) {
                 d = a->mUnk_d4;
-                o = *(u16 *) (d + 6);
+                o = *((u16 *) (d + 6));
                 e = d + o;
-                e = e + i * *(u16 *) (d + o);
-                e = d + *(u32 *) (e + 4);
+                e = func_01ff9898_inline(e, i);
+                e = d + *((u32 *) (e + 4));
                 f = e + 4;
-                if (*(u16 *) e & 1) {
+                if (*((u16 *) e) & 1) {
                     r->mUnk_0 |= 4;
                 } else {
-                    r->mUnk_4c = *(u32 *) f;
-                    r->mUnk_50 = *(u32 *) (f + 4);
-                    r->mUnk_54 = *(u32 *) (f + 8);
+                    r->mUnk_4c = *((u32 *) f);
+                    r->mUnk_50 = *((u32 *) (f + 4));
+                    r->mUnk_54 = *((u32 *) (f + 8));
                     f += 12;
                 }
-                l = *(u16 *) e;
+                l = *((u16 *) e);
                 if (l & 2) {
                     r->mUnk_0 |= 2;
                 } else if (l & 8) {
                     w = (l & 0xf0) >> 4;
-                    y = *(s16 *) f;
-                    z = *(s16 *) (f + 2);
+                    y = *((s16 *) f);
+                    z = *((s16 *) (f + 2));
                     func_020671ac(r->mUnk_28);
                     f += 4;
-                    r->mUnk_28[w] = (*(u16 *) e & 0x100) ? -0x1000 : 0x1000;
+                    r->mUnk_28[w] = (*((u16 *) e) & 0x100) ? (-0x1000) : (0x1000);
                     r->mUnk_28[data_020802bc[w][0]] = y;
                     r->mUnk_28[data_020802bd[w][0]] = z;
-                    if (*(u16 *) e & 0x200) {
+                    if (*((u16 *) e) & 0x200) {
                         z = -z;
                     }
                     r->mUnk_28[data_020802be[w][0]] = z;
-                    if (*(u16 *) e & 0x400) {
+                    if (*((u16 *) e) & 0x400) {
                         y = -y;
                     }
                     r->mUnk_28[data_020802bf[w][0]] = y;
                 } else {
-                    r->mUnk_28[0] = *(s16 *) (e + 2);
-                    r->mUnk_28[1] = *(s16 *) f;
-                    r->mUnk_28[2] = *(s16 *) (f + 2);
-                    r->mUnk_28[3] = *(s16 *) (f + 4);
-                    r->mUnk_28[4] = *(s16 *) (f + 6);
-                    r->mUnk_28[5] = *(s16 *) (f + 8);
-                    r->mUnk_28[6] = *(s16 *) (f + 10);
-                    r->mUnk_28[7] = *(s16 *) (f + 12);
-                    r->mUnk_28[8] = *(s16 *) (f + 14);
+                    r->mUnk_28[0] = *((s16 *) (e + 2));
+                    r->mUnk_28[1] = *((s16 *) f);
+                    r->mUnk_28[2] = *((s16 *) (f + 2));
+                    r->mUnk_28[3] = *((s16 *) (f + 4));
+                    r->mUnk_28[4] = *((s16 *) (f + 6));
+                    r->mUnk_28[5] = *((s16 *) (f + 8));
+                    r->mUnk_28[6] = *((s16 *) (f + 10));
+                    r->mUnk_28[7] = *((s16 *) (f + 12));
+                    r->mUnk_28[8] = *((s16 *) (f + 14));
                     f += 16;
                 }
-                a->mUnk_e8(r, f, a->mUnk_0, *(u16 *) e);
+                a->mUnk_e8(r, f, a->mUnk_0, *((u16 *) e));
             }
             a->mUnk_b4 = r;
         }
@@ -161,7 +164,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
     if (c == 2) {
         a->mUnk_8 &= ~0x40;
         a->mUnk_24(a);
-        c = a->mUnk_24 ? a->mUnk_92 : 0;
+        c = (a->mUnk_24) ? (a->mUnk_92) : (0);
         t = a->mUnk_8 & 0x40;
     } else {
         t = 0;
@@ -407,28 +410,37 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     }
 }
 
-// non-matching: ldr r3, [r4, #8] with ands r0, r3, #512 and ldrb r2, [r2, #1], not ldr r5, [r4, #8] with ands r0, r5, #512 and ldrb r3, [r2, #1]; ldr r3, [pc, #56] and mla ip, r2, ip, r5, not ldr ip, [pc, #56] and mla r2, lr, r3, r2; 15 words differ
+// non-matching: ldr r3, [r4, #8] with ands r0, r3, #512 and ldrb r2, [r2, #1], not ldr r5, [r4, #8] with ands r0, r5, #512 and ldrb r3, [r2, #1]; ldr r3, [pc, #56] and mla r2, ip, r2, lr, not ldr ip, [pc, #56] and mla r2, lr, r3, r2; 14 words differ
 void func_01ff915c(UnkStruct_01ff9010 *a, void *b) {
     u8 *d;
-    u8 *e;
-    u8 *g;
     u32 o;
-    u32 p;
-    u32 x;
     u32 h;
-
+    u8 *e;
+    s32 f;
+    u8 c;
+    u32 i;
+    u32 x;
     h = a->mUnk_8;
-    if (!(h & 0x200)) {
-        x = a->mUnk_0[1];
-        if ((h & 1) || !(h & 8) || x != a->mUnk_ad) {
+    i = h & 0x200;
+    if (!i) {
+        u32 p;
+        u8 *g;
+        c = *((volatile u8 *) (&a->mUnk_0[1]));
+        if (h & 1 || !(h & 8) || x != a->mUnk_ad) {
+            x = c;
             d = a->mUnk_d8;
             e = d + 4;
-            o = *(u16 *) (d + 10);
-            g = e + o;
-            g = g + *(u16 *) (e + o) * x;
-            p = *(u32 *) (g + 4);
-            data_02085488[*(u16 *) (d + p)](a, b, d + p);
+            o = (u16) o;
+            f = (u32) o;
+            o = f;
+            o = *((u16 *) (d + 10));
+            g = e;
+            g += o;
+            g = g + *((u16 *) g) * x;
+            p = *((u32 *) (g + 4));
+            data_02085488[*((u16 *) (d + p))](a, b, d + p);
         }
+        x = c;
     }
     a->mUnk_0 += 2;
 }

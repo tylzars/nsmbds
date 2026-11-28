@@ -85,12 +85,15 @@ s32 func_0206a9c0(FSFile *a, u32 b) {
     return 4;
 }
 
-// non-matching: stmfd sp!, {lr} and ldmfd sp!, {lr}, not push {r4, r5, lr} and pop {r4, r5, lr}; ldr ip, [pc, #180] and ldr r3, [pc, #140] after the call, not
-// ldr r5, [pc, #188] and ldr r4, [pc, #184] before it with ldr r1, [r5] and ldr r2, [r4]; 25 words differ
+// non-matching: ldr r4, [pc, #256] and mov ip, #0 with str r2, [r4] and str ip, [r4, #4], not ldr ip, [pc, #256] and mov lr, #0 with str r2, [ip] and str lr, [ip, #4];
+// ldr r3, [pc, #188] then ldr r5, [r3] and ldr r1, [pc, #140] then ldr r2, [r1], not ldr r5, [pc, #188], ldr r4, [pc, #184], ldr r1, [r5] and ldr r2, [r4]; 22 words differ
 void func_0206a820(u32 a) {
     CARDRomRegion *b;
     CARDRomRegion *c;
-
+    u8 *d;
+    CARDRomRegion *f;
+    u8 *e;
+    CARDRomRegion *g;
     data_02096100 = a;
     data_020960fc = OS_GetLockID();
     data_02096104.mUnk_00 = 0;
@@ -108,22 +111,23 @@ void func_0206a820(u32 a) {
         FS_SetArchiveProc(&data_02096114, func_0206a9c0, -1);
         FS_LoadArchive(&data_02096114, 0, 0, 0, 0, 0, func_0206a9c8, func_0206aa60);
     } else {
-        b = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mFntTable;
+        f = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mFntTable;
+        d = f->mOffset;
         c = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mFatTable;
         FS_SetArchiveProc(&data_02096114, func_0206a9d0, 0x602);
-        if (b->mOffset == (u8 *) -1) {
+        if (d == (u8 *) (-1)) {
             return;
         }
-        if (b->mOffset == 0) {
+        if (d == 0) {
             return;
         }
-        if (c->mOffset == (u8 *) -1) {
+        if (c->mOffset == (u8 *) (-1)) {
             return;
         }
-        if (c->mOffset == 0) {
-            return;
+        e = c->mOffset;
+        if (e != 0) {
+            FS_LoadArchive(&data_02096114, 0, (u32) e, g->mLength, (u32) d, b->mLength, func_0206aa68, func_0206aa60);
         }
-        FS_LoadArchive(&data_02096114, 0, (u32) c->mOffset, c->mLength, (u32) b->mOffset, b->mLength, func_0206aa68, func_0206aa60);
     }
 }
 

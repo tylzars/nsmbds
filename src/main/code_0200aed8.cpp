@@ -191,16 +191,14 @@ void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, Unk02039
     func_0200c600((Unk0200bed4A *) mUnk_00[mUnk_10].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }
 
-// non-matching: separate str instructions (`str r0, [r2, #16]`, 32 bytes per iteration, then `str r0, [r2]` and `str r1, [r2, #4]` per 8 bytes)
-// with `bic ip, r3, #31` and no push,
-// not `stmialt r2!, {r0, r1, r3, r4, r5, r6, r7, r8}` and `stmialt r2!, {r0, r1}` with push {r4, r5, r6, r7, r8, lr} and `lsr ip, r3, #5`; size 0x60 vs 0x44
+// non-matching: add r2, r3, #0 with lsl r2, r2, #16, asrs ip, r2, #16, bxeq lr and mov r2, #0 at entry, then str r0, [r2], #8 and str r3, [r2, #4] per pass with no push,
+// not push {r4, r5, r6, r7, r8, lr} with add lr, r2, r3, lsr ip, r3, #5 and stmialt r2!, {r0, r1, r3, r4, r5, r6, r7, r8} then stmialt r2!, {r0, r1}; size 0x34 vs 0x44
 void func_0200b358(u32 a, u32 b, u32 *c, u32 d) {
     u32 *e;
-    u32 *f;
-
-    e = (u32 *) ((u8 *) c + d);
-    f = (u32 *) ((u8 *) c + (d >> 5 << 5));
-    while (c < f) {
+    u32 f;
+    e = (u32 *) ((u8 *) (c = 0) + (d >> 5 << 5));
+    e = 0;
+    while (c < e) {
         c[0] = a;
         c[1] = b;
         c[2] = a;
@@ -211,10 +209,17 @@ void func_0200b358(u32 a, u32 b, u32 *c, u32 d) {
         c[7] = b;
         c += 8;
     }
-    while (c < e) {
-        c[0] = a;
-        c[1] = b;
-        c += 2;
+
+    e = (u32 *) ((s16) (d + (u8 *) c));
+    if (c < e) {
+        c += 8;
+        do {
+            c[0] = a;
+            c += 2;
+            c[1] = f;
+            f = b;
+            f = (u8) f;
+        } while (c < e);
     }
 }
 

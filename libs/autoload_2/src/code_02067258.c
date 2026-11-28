@@ -18,57 +18,60 @@ void func_02067330(u32 a, const void *b, void *c, u32 d) {
     func_01ffa4ac(a, b, c, 0xaf000001);
 }
 
-// non-matching: push {r4-fp, lr} and sub sp, sp, #12 with str r3, [sp], ldr r3, [sp] and str r9, [sp, #4], not push {r4-sl, lr} and no sub sp;
-// ldrb r6, [r0] and ldrb r4, [r0, #1] then add r0, r0, #2, not ldrb r9, [r0], #1 reads;
-// the outer loop is counted by sub fp, r3, #1 and subs fp, fp, #1 with bpl, not by subs r7, r7, #1 with blt; size 0x100 vs 0xd8
+// non-matching: ldr r2, [r0, #4]! and lsr r7, r2, #8 with pople {r4-sl, lr} / bxle lr, not ldr r8, [r0], #4, lsr sl, r8, #8 and ble 0xd0; orr r7, r7, r9, lsl r4, not orr r3, r3, r9, lsl r2;
+// mov r2, #255 @ 0xff before the loop, not mov r8, #255 before and r8, r9, r8, lsl lr; ldrb ip, [r0] / ldrb sl, [r0, #1] / add r0, r0, #2 with an extra and r9, r9, #255 @ 0xff, not ldrb r9, [r0], #1 reads; size 0xd4 vs 0xd8
 void func_02067258(const u8 *a, u16 *b) {
-    u32 h;
+    u32 j;
     s32 n;
-    u32 acc;
+    u32 h;
+    u32 c = 0;
     u32 sh;
-    u32 flags;
-    s32 j;
-    s32 len;
-    u32 off;
-    u32 s;
-
-    h = *(const u32 *) a;
+    u32 d;
     a += 4;
+    h = *((const u32 *) a);
     n = h >> 8;
-    acc = 0;
-    sh = 0;
+    h = 0;
     while (n > 0) {
-        flags = *a++;
         for (j = 8; --j >= 0;) {
-            if (!(flags & 0x80)) {
-                acc |= *a++ << sh;
-                n--;
+            u32 s;
+            u32 off;
+            u32 len;
+            if ((h & 0x80) == 0) {
+                n |= *(a++) << sh;
+                j--;
                 sh ^= 8;
                 if (sh == 0) {
-                    *b++ = acc;
-                    acc = 0;
+                    *(b++) = n;
+                    n = 0;
                 }
             } else {
                 len = 3 + (*a >> 4);
-                off = (*a++ & 15) << 8;
-                off = *a++ | off;
+                off = (*(a++) & 15) << 8;
+                d = (u8) off;
+                off = d;
+                off = (s32) (*(a++) | off);
                 off = off + 1;
-                s = (8 - sh) ^ ((off & 1) << 3);
-                n -= len;
+                off = off;
+                s = 8 - sh ^ (off & 1) << 3;
+                j -= len;
                 do {
                     s ^= 8;
-                    acc |= ((*(u16 *) ((u8 *) b - ((off + ((8 - sh) >> 3)) >> 1 << 1)) & (0xff << s)) >> s) << sh;
+                    n |= (*((u16 *) ((u8 *) b - (off + (8 - sh >> 3) >> 1) * 2)) & 0xff << s) >> s << sh;
                     sh ^= 8;
                     if (sh == 0) {
-                        *b++ = acc;
-                        acc = 0;
+                        *(b++) = n;
+                        n = 0;
                     }
-                } while (--len > 0);
+                } while (--c > 0);
             }
             if (n <= 0) {
                 break;
             }
-            flags <<= 1;
+            h <<= 1;
         }
+
+        h = *(a++);
     }
+
+    sh = 0;
 }

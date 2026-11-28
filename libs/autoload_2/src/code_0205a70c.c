@@ -14,22 +14,23 @@ void *func_0205a70c(Unk0205a70c *a, u32 b) {
     return 0;
 }
 
-// non-matching: a in r9 with ldr r7, [r3, #12], ldr r6, [r3, #16] and ldr r5, [r2, #4], not a in r6 with ldr r5, [r3, #12], ldr r8, [r3, #16] and ldr r7, [r2, #4]; the mul, sub, orr and ands operands (ands r0, r4, #-1073741824 vs ands r0, r7, #-1073741824) sit in other registers throughout; 110 words differ
+// non-matching: add sl, r3, r8 and add r4, r3, r7, not add r4, r3, r8 and add r8, r3, r7 (ldrh r3, [r4, r0] and mov r2, sl, not ldrh r3, [r8, r0] and mov r2, r4);
+// and r8, r1, r0 and mul r1, r8, r1 throughout, not and sl, r1, r0 and mul r1, sl, r1; and r7, r0, #255 @ 0xff, not orr r7, r0, #0; 21 words differ
 void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     u32 i = b >> 12;
     u32 n = d->mUnk_04 - 1;
-    u8 *p5 = (u8 *)d + d->mUnk_0c;
-    u8 *p4 = (u8 *)d + d->mUnk_10;
-    u16 *p8 = (u16 *)((u8 *)d + c->mUnk_04);
+    u8 *p5 = (u8 *) d + d->mUnk_0c;
+    u16 *p8;
     u32 fl = c->mUnk_00;
     u32 j;
     u32 lim;
-    s32 f;
+    u8 *p4 = (u8 *) d + d->mUnk_10;
     s32 w;
+    s32 f;
     s32 u[9];
     s32 v[9];
     u32 t;
-
+    p8 = (u16 *) ((u8 *) d + c->mUnk_04);
     if (i == n) {
         if (fl & 0xc0000000) {
             if (fl & 0x40000000) {
@@ -47,15 +48,14 @@ void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
         }
         {
             s32 a5 = a[5];
-            s32 a1 = a[1];
-            s32 a4 = a[4];
+            s32 a0 = a[0];
             s32 a2 = a[2];
             s32 a3 = a[3];
-            s32 a0 = a[0];
-
-            a[6] = (a1 * a5 - a2 * a4) >> 12;
-            a[7] = (a2 * a3 - a0 * a5) >> 12;
-            a[8] = (a0 * a4 - a1 * a3) >> 12;
+            s32 a1 = a[1];
+            s32 a4 = a[4];
+            a[6] = a1 * a5 - a2 * a4 >> 12;
+            a[7] = a2 * a3 - a0 * a5 >> 12;
+            a[8] = a0 * a4 - a1 * a3 >> 12;
         }
         return;
     }
@@ -88,34 +88,39 @@ void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
 L1:
 L2:
     f = b & 0xfff;
+
     w = 1;
 L3:
-    t = func_01ffb15c(u, p5, p4, p8[i]);
+    t = (u8) func_01ffb15c(u, p5, p4, p8[i]);
+
     t |= func_01ffb15c(v, p5, p4, p8[j]);
-    a[0] = u[0] * w + ((f * (v[0] - u[0])) >> 12);
-    a[1] = u[1] * w + ((f * (v[1] - u[1])) >> 12);
-    a[2] = u[2] * w + ((f * (v[2] - u[2])) >> 12);
-    a[3] = u[3] * w + ((f * (v[3] - u[3])) >> 12);
-    a[4] = u[4] * w + ((f * (v[4] - u[4])) >> 12);
-    a[5] = u[5] * w + ((f * (v[5] - u[5])) >> 12);
+    a[0] = u[0] * w + (f * (v[0] - u[0]) >> 12);
+    a[1] = u[1] * w + (f * (v[1] - u[1]) >> 12);
+    a[2] = u[2] * w + (f * (v[2] - u[2]) >> 12);
+    a[3] = u[3] * w + (f * (v[3] - u[3]) >> 12);
+    a[4] = u[4] * w + (f * (v[4] - u[4]) >> 12);
+    a[5] = u[5] * w + (f * (v[5] - u[5]) >> 12);
     VEC_Normalize(a, a);
     VEC_Normalize(a + 3, a + 3);
-    if (t == 0) {
-        a[6] = u[6] * w + ((f * (v[6] - u[6])) >> 12);
-        a[7] = u[7] * w + ((f * (v[7] - u[7])) >> 12);
-        a[8] = u[8] * w + ((f * (v[8] - u[8])) >> 12);
-        VEC_Normalize(a + 6, a + 6);
-    } else {
-        s32 a5 = a[5];
-        s32 a1 = a[1];
-        s32 a0 = a[0];
-        s32 a4 = a[4];
-        s32 a2 = a[2];
-        s32 a3 = a[3];
+    switch (t) {
+        case 0:
+            a[6] = u[6] * w + (f * (v[6] - u[6]) >> 12);
+            a[7] = u[7] * w + (f * (v[7] - u[7]) >> 12);
+            a[8] = u[8] * w + (f * (v[8] - u[8]) >> 12);
+            VEC_Normalize(a + 6, a + 6);
+            break;
 
-        a[6] = (a1 * a5 - a2 * a4) >> 12;
-        a[7] = (a2 * a3 - a0 * a5) >> 12;
-        a[8] = (a0 * a4 - a1 * a3) >> 12;
+        default: {
+            s32 a5 = a[5];
+            s32 a0 = a[0];
+            s32 a3 = a[3];
+            s32 a1 = a[1];
+            s32 a2 = a[2];
+            s32 a4 = a[4];
+            a[6] = a1 * a5 - a2 * a4 >> 12;
+            a[7] = a2 * a3 - a0 * a5 >> 12;
+            a[8] = a0 * a4 - a1 * a3 >> 12;
+        } break;
     }
 }
 

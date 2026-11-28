@@ -104,7 +104,7 @@ s32 func_02020700(void) {
     return 1;
 }
 
-// non-matching: from +0xd4 t is in r6 and i in r7, not r7 and r6; from +0x2c0 m is in r7 and t in r6, not r6 and r7; 30 words differ
+// non-matching: r6 and r7 swapped from +0xd4 (add r6, r2, r1 and mov r7, #0), not add r7, r2, r1 and mov r6, #0; 14 words differ
 s32 func_020207f4(void) {
     u32 i;
     Unk020207f4A *t;
@@ -112,177 +112,198 @@ s32 func_020207f4(void) {
     NNSG3dResDictEntryHeader *e;
     NNSG3dResMdl *m;
     Unk020207f4B *x;
+    Unk020207f4A *a;
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
     func_0202020c(6, x->mUnk_1c);
     func_020201e8(16, x->mUnk_14);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
     func_0202020c(7, x->mUnk_1c);
     func_020201e8(17, x->mUnk_14);
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(8, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 18, x->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(9, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 20, x->mUnk_14);
     }
+
     func_02009c64(0xc52506d4, 1);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 22, x->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 24, x->mUnk_14);
     }
+
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    a = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    t = a;
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(10, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 26, x->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(11, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 28, x->mUnk_14);
     }
+
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 30, x->mUnk_14);
     }
+
     return 1;
 }
 
-// non-matching: from +0xb8 m is in r6, t in r5 and i in r7, not r5, r7 and r6; from +0x2c8 m is in r7 and t in r6, not r6 and r7; 37 words differ
+// non-matching: r6 and r7 swapped from +0x1e8 (mov r6, r0 and add r7, r1, r0), not mov r7, r0 and add r6, r1, r0; 13 words differ
 s32 func_02020c64(void) {
-    u32 i;
-    Unk020207f4A *t;
+    Unk020207f4A *t = 0;
     NNSG3dResMdlSet *s;
-    NNSG3dResDictEntryHeader *e;
     NNSG3dResMdl *m;
     Unk020207f4B *x;
+    Unk020207f4B *b;
+    Unk020207f4A *a;
+    u32 i;
+    NNSG3dResDictEntryHeader *e;
+    u8 *c;
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
     func_0202020c(0, x->mUnk_1c);
     func_020201e8(0, x->mUnk_14);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
     func_0202020c(1, x->mUnk_1c);
     func_020201e8(1, x->mUnk_14);
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    a = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    t = a;
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(2, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 2, x->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(3, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 4, x->mUnk_14);
     }
+
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
-        func_020201e8(i + 6, x->mUnk_14);
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        b = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
+        func_020201e8(i + 6, b->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 8, x->mUnk_14);
     }
+
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(4, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 10, x->mUnk_14);
     }
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * 1));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * 1));
+
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&s->mDict) + s->mDict.mOfsEntry);
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (e->mData + e->mSizeUnit * 1)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
+    e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+    x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * 1)));
     func_0202020c(5, x->mUnk_1c);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 12, x->mUnk_14);
     }
+
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
+    c = (u8 *) s;
+    m = (NNSG3dResMdl *) ((u8 *) s + *((u32 *) (c + s->mDict.mOfsEntry + 12)));
+    t = (Unk020207f4A *) ((u8 *) m + m->mOfsMat);
     for (i = 0; i < t->mUnk_04.mNumEntry; i++) {
-        e = OFFSET_PTR(NNSG3dResDictEntryHeader, &t->mUnk_04, t->mUnk_04.mOfsEntry);
-        x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) (e->mData + e->mSizeUnit * i));
+        e = (NNSG3dResDictEntryHeader *) ((u8 *) (&t->mUnk_04) + t->mUnk_04.mOfsEntry);
+        x = (Unk020207f4B *) ((u8 *) t + *((u32 *) (e->mData + e->mSizeUnit * i)));
         func_020201e8(i + 14, x->mUnk_14);
     }
+
     return 1;
 }
 

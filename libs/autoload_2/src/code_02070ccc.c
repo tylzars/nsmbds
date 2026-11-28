@@ -67,29 +67,33 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
     return r;
 }
 
-// non-matching: push {r4-r7, lr} and sub sp, sp, #36, not push {r4-r8, lr} and sub sp, sp, #40; ldr r1, [pc, #116] and ldrne r0, [pc, #104],
-// not ldr r8, [pc, #96] with orrne r0, r8, #4; ldr r0, [sp, #76], ldrh r1, [sp, #60], ldrh ip, [sp, #64] and ldr lr, [sp, #80] after the str r1, [sp, #8],
-// not ldrh lr, [sp, #68], ldr r1, [sp, #88], ldrh ip, [sp, #72] and ldr r0, [sp, #84] first; size 0xb0 vs 0xa4
+// non-matching: ldrh r2, [sp, #68], ldr r1, [sp, #80] and ldr lr, [sp, #88] before cmp r0, #0, not ldrh lr, [sp, #68], ldr r1, [sp, #88] and ldr r2, [sp, #80] after the cmp;
+// strb r1, [sp, #33] and strh r2, [sp, #14] / strh r2, [sp, #12], not strb r1, [sp, #34], strb r2, [sp, #33] and strh lr, [sp, #12] / [sp, #14] followed by strhne lr, [sp, #16]; size 0xa0 vs 0xa4
 s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k) {
     Unk02070e48 m;
-    u32 v;
-
+    enum { K0 } v;
+    u32 n;
+    s32 l;
+    s32 o = 0;
     func_02066e98(0, &m, 28);
+    v = 0x1e03;
     m.mUnk_1a = k;
     m.mUnk_16 = g;
     m.mUnk_18 = h;
-    m.mUnk_19 = i;
-    v = 0x1e03;
     m.mUnk_00 = v;
-    if (j != 0) {
-        m.mUnk_00 = v | 4;
-    }
-    m.mUnk_04 = f;
     m.mUnk_06 = f;
+    m.mUnk_19 = i;
+    m.mUnk_04 = f;
     if (j != 0) {
+        n = v | 4;
+        m.mUnk_00 = n;
+    }
+    l = o;
+    o = j != 0;
+    if (l) {
         m.mUnk_08 = f;
     }
-    return func_0207101c(a, b, c, d, e, &m);
+    return func_0207101c(a, b, c, d, (u32) e, &m);
 }
 
 s32 func_02070f0c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f) {

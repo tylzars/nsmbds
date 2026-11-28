@@ -29,38 +29,44 @@ BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     return (q << 1) - (y + q + data_020cad94[c]) > data_020cad8c[c] + (q << 1);
 }
 
-// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not #36;
-// m is loaded after the b->mUnk_00 load (ldr r6, [r4] after ldr r7, [r1]), not between the a->mUnk_04 and b->mUnk_00 loads;
-// n in lr, not r7, and the four range checks use other registers (addls r7, lr, #1 vs addls r7, r7, #1); size 0x11c vs 0x114
+// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not sub sp, sp, #36 @ 0x24 and add sp, sp, #36; ldr r6, [r1] before ldr lr, [r4], not ldr ip, [r4] before ldr r6, [r1];
+// the four range checks in r5/r6/r7/lr (and r7, lr, r6; add r6, lr, #1; sub r5, r6, ip; andls r5, r5, #255) differ from r7/ip/lr (and r6, r6, ip; add lr, ip, #1; sub r7, r6, r5; andls r7, r7, #255); size 0x118 vs 0x114
 BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     u32 m;
     u32 x;
     u32 y;
-    u32 v1;
+    s32 v1;
     u8 n;
     u32 u;
-
-    m = (u32) data_02085aa4;
-    x = ((a->mUnk_04 + b->mUnk_00 - b->mUnk_08) & m) - (m + 1);
+    u32 d;
+    u32 e;
+    s32 f;
+    u32 g;
+    m = data_02085aa4;
+    x = (a->mUnk_04 + b->mUnk_00 - b->mUnk_08 & m) - (m + 1);
     v1 = data_020cada4[c] + (b->mUnk_08 << 1);
     y = x & m;
     n = 0;
-    if (x - data_020cae1c[c] + (b->mUnk_08 << 1) <= v1) {
+    f = data_020cae1c[c];
+    if (x - f + (b->mUnk_08 << 1) <= v1) {
         n++;
     }
-    if (y - data_020cae1c[c] + (b->mUnk_08 << 1) <= v1) {
+    e = y - data_020cae1c[c];
+    if (e + (b->mUnk_08 << 1) <= v1) {
         n++;
     }
-    if (y - (data_020cae1c[c] + m + 1) + (b->mUnk_08 << 1) <= v1) {
+    if (y - (g + 1) + b->mUnk_08 * 2 <= v1) {
         n++;
     }
-    if (y - (data_020cae1c[c] - (m + 1)) + (b->mUnk_08 << 1) <= v1) {
+    g = f + m;
+    if (y - (data_020cae1c[c] - (m + 1)) + b->mUnk_08 * 2 <= v1) {
         n++;
     }
     if (n == 0) {
         return 1;
     }
-    u = (b->mUnk_0c << 1) - (a->mUnk_08 + b->mUnk_04 + b->mUnk_0c + data_020cad94[c]);
+    d = a->mUnk_08 + b->mUnk_04;
+    u = (b->mUnk_0c << 1) - (d + b->mUnk_0c + data_020cad94[c]);
     return u > data_020cad8c[c] + (b->mUnk_0c << 1);
 }
 
@@ -101,16 +107,16 @@ void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     mUnk_1c = v;
 }
 
-// non-matching: ldr r1, [r6, #4] and ldr r2, [r6, #28] (mUnk_04 and mUnk_1c) come after adds r0, r2, r0 and before adc r3, r3, #0 and lsr r4, r0, #12,
-// not after both; 4 words differ
+// non-matching: umull r2, r0, r1, r0 and mov r3, #0 after lsr r4, r0, #12, not smull r2, r3, r1, r0 and adc r3, r3, #0 there; 2 words differ
 BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     s32 r;
-
+    u32 b;
     if (mUnk_28 >= mUnk_24) {
         return 1;
     }
     mUnk_28++;
-    r = (s32) ((((s64) mUnk_10 * ((mUnk_28 * (mUnk_24 - mUnk_28)) << 12)) + 0x800) >> 12);
+    b = ((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1) << 11) * mUnk_10 + 0x800;
+    r = (s32) ((s64) b >> 12);
     func_020434d8(&a->mUnk_04, mUnk_04, mUnk_1c);
     a->mUnk_08 -= mUnk_18;
     func_020434d8(&a->mUnk_08, mUnk_08, mUnk_20);
@@ -221,9 +227,8 @@ void func_0200a784(u32 a, u32 b) {
     }
 }
 
-// non-matching: n in r2 with the decrement in r1 (sub r1, r2, #1 after the second ldrhne),
-// not n in r4 decremented in place by sub r4, r4, #1 before the first orrne; p in r1 incremented in place, not p in r0 with p + 1 in r5;
-// v in r5, not r1; the m address in lr and (*m) + 1 in r4, not the address in r2 and the sum in lr; 21 words differ
+// non-matching: ldr lr, [pc, #92], ldr r1, [r3], ldr r0, [lr] and ldrb r2, [r1], not ldr r2, [pc, #92], ldr r0, [r3], ldr lr, [r2] and ldrb r1, [r0]; and r4, r4, #255 @ 0xff with str r5, [lr],
+// not add lr, lr, #1 with str lr, [r2]; add r1, r1, #1 before str r1, [r3], not str r5, [r3]; ands lr, r2, #1 / ands r2, r2, #2 and ldrhne in lr, r4, not r2, r1; 16 words differ
 u32 func_0200a6e4(s32 a) {
     s32 n;
     s32 *c;
@@ -232,7 +237,7 @@ u32 func_0200a6e4(s32 a) {
     u8 *p;
     u32 r;
     u8 v;
-
+    u32 b;
     if (a != 0) {
         return 0;
     }
@@ -244,18 +249,19 @@ u32 func_0200a6e4(s32 a) {
     q = &data_0208766c;
     m = &data_02087668;
     p = *q;
-    v = *p++;
+    v = *(p++);
     (*m)++;
     r = (u16) (v & 0xf0);
+    n = (u8) n - 1;
     if (v & 1) {
         r |= data_020876b0[0].mUnk_16;
     }
-    n--;
     if (v & 2) {
-        r |= data_020876b0[0].mUnk_02;
+        n = data_020876b0[0].mUnk_02;
+        b |= n;
     }
-    *q = p;
     *c = n;
+    *q = p;
     return r;
 }
 
@@ -301,31 +307,33 @@ void func_0200a594(void) {
     }
 }
 
-// non-matching: the data_02087650 address in ip, o in r4, t in lr and p in r3, not r4, ip, r3 and r5;
-// add r3, ip, r0, lsl #2 comes after ldr r2, [pc, #48], not right after the ldrh; 11 words differ
+// non-matching: lsl r5, r0, #2 with ldrh lr, [r4, r5], strh r1, [r4, r5] and strh r1, [r0, #2], not lsl lr, r0, #2 with ldrh ip, [r4, lr], strh r1, [r4, lr] and add r5, r4, r0, lsl #2 with strh r1, [r5, #2];
+// and r3, r0, #255 @ 0xff with lsl r0, r3, #1, not lsl r0, r0, #1; 9 words differ
 void func_0200a508(u32 a, u32 b) {
     u16 o;
     u32 t;
     Unk02087650 *p;
-
+    Unk02087650 *c;
     if ((b & 0x30) == 0x30) {
         b &= ~0x30;
     }
     if ((b & 0xc0) == 0xc0) {
         b &= ~0xc0;
     }
-    if ((b & 0x30c) == 0x30c) {
+    if ((b & 0x30c) != 0x30c) {
+        c = &data_02087650[a];
+    } else {
         if (a == data_02087634) {
             data_02087630 = 1;
         }
+        c = &data_02087650[a];
     }
-    p = &data_02087650[a];
     o = data_02087650[a].mUnk_00;
     t = b ^ o;
     data_02087650[a].mUnk_00 = b;
     b &= t;
     p->mUnk_02 = b;
-    data_02087640[a] = o & t;
+    data_02087640[(u8) a] = o & t;
 }
 
 BOOL func_0200a4c8(u32 *a, u32 b) {

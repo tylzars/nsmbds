@@ -12,15 +12,13 @@ void func_020051ec(void) {
     data_0208596c = 7;
 }
 
-// non-matching: the data_02039810 and data_02039824 addresses are loaded before the loop into r5 and r4 with a in r6 (push {r4, r5, r6, lr}),
-// not loaded inside the loop with a in r4 (push {r4, lr}); 13 words differ
+// non-matching: ldrgt r0, [pc, #36] and ldrbgt r0, [r0] after cmp r4, #0, not ldr r0, [pc, #40] before cmp r4, #0 and an unconditional ldrb r0, [r0]; 3 words differ
 void func_02005198(void) {
     s32 a;
-
+    a = 180;
     if (data_0208596c == 7) {
         data_0208596c = 0;
     }
-    a = 180;
     while (1) {
         if (a > 0) {
             a -= data_02039810;

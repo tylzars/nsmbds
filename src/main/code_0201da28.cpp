@@ -198,12 +198,11 @@ void func_0201dfe8(void) {
     }
 }
 
-// non-matching: `ldr ip, [pc, #56]` before `mul r4, r0, r3` with `and r3, r3, #1`,
-// not `mul r4, r0, r3` first, `ldr r3, [pc, #52]` and `and r1, r3, #1`; 8 words differ
+// non-matching: ands r1, r3, #1 and and r2, r2, #255 @ 0xff, not and r1, r3, #1 and ands r1, r1, #255 @ 0xff; 2 words differ
 void func_0201df90(s32 a, s32 b, s32 c) {
     data_0208b0b8[a].mUnk_00 = b;
-    data_0208b0bc[a].mUnk_00 = c;
-    if ((u8) (data_0208b098[a] & 1) == 0) {
+    data_0208b0bc[a].mUnk_00 = (u8) c;
+    if ((data_0208b098[a] & 1) == (u8) 0) {
         data_0208b08c[a] = 0;
     } else {
         data_0208b08c[a] = 1;

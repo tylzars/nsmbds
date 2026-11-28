@@ -154,25 +154,30 @@ void func_020608a0(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     }
 }
 
-// non-matching: base in r5 and j in r4, not base in ip and j in r5; x in lr and y in ip, not r4 and lr (ldrsh lr, [r0, ip] vs ldrsh r4, [r0, lr]); the later loops use other registers throughout (ldrsh fp, [r0, ip] vs ldrsh fp, [r0, r6])
+// non-matching: e in r6 (rsbs r6, sl, #24; cmp r7, r6), not r8; in the h loop add r2, sl, r7 / ldr r4, [r2, #24] / ldr r2, [r2, #28] and add r5, r3, r7, lsl #3 before the stores str r4, [r5, #24],
+// not add r6, r3, sl, lsl #3 / add r5, r6, r7, lsl #3 / ldr r2, [r5, #24] stored through add r4, r3, r7, lsl #3 before ldr r2, [r5, #28]; 11 words differ
 void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     u32 n;
-    u32 base;
     u32 m;
     s32 j;
     s32 idx;
     s32 x;
     s32 y;
     s32 v;
+    u32 base;
     s32 w;
-
+    u32 e;
+    s16 f;
+    s32 g;
+    s32 h;
     n = c >> 1;
     base = 0;
     if (n > 24) {
         do {
             for (j = 0; j < 24; j++) {
                 idx = j + base;
-                x = a[idx] + d->mUnk_18[j].mUnk_00;
+                f = a[idx];
+                x = f + d->mUnk_18[j].mUnk_00;
                 y = b[idx] + d->mUnk_18[j].mUnk_04;
                 v = x;
                 if (v < -32768) {
@@ -188,23 +193,24 @@ void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
                     w = 32767;
                 }
                 b[idx] = w;
-                d->mUnk_18[j].mUnk_00 = (y + 1) >> 2;
-                d->mUnk_18[j].mUnk_04 = (x + 1) >> 2;
+                d->mUnk_18[j].mUnk_00 = y + 1 >> 2;
+                d->mUnk_18[j].mUnk_04 = x + 1 >> 2;
             }
+
             base += 24;
         } while (n > base + 24);
     }
     m = n - base;
     for (j = 0; j < m; j++) {
         idx = j + base;
-        x = a[idx] + d->mUnk_18[j].mUnk_00;
+        g = a[idx] + d->mUnk_18[j].mUnk_00;
         y = b[idx] + d->mUnk_18[j].mUnk_04;
-        if (x < -32768) {
-            x = -32768;
-        } else if (x > 32767) {
-            x = 32767;
+        if (g < -32768) {
+            g = -32768;
+        } else if (g > 32767) {
+            g = 32767;
         }
-        a[idx] = x;
+        a[idx] = g;
         if (y < -32768) {
             y = -32768;
         } else if (y > 32767) {
@@ -212,24 +218,30 @@ void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
         }
         b[idx] = y;
     }
-    for (j = 0; j < 24 - m; j++) {
-        d->mUnk_18[j] = d->mUnk_18[m + j];
+
+    for (h = 0; h < (e = 24 - m); h++) {
+        d->mUnk_18[h] = d->mUnk_18[m + h];
     }
+
     for (j = 0; j < m; j++) {
-        d->mUnk_18[j + 24 - m].mUnk_00 = (b[j + base] + 1) >> 2;
-        d->mUnk_18[j + 24 - m].mUnk_04 = (a[j + base] + 1) >> 2;
+        d->mUnk_18[j + 24 - m].mUnk_00 = b[j + base] + 1 >> 2;
+        d->mUnk_18[j + 24 - m].mUnk_04 = a[j + base] + 1 >> 2;
     }
 }
 
-// non-matching: push {r4, lr} with n in lr, i in r4 and no sub sp, sp, #4, not push {r4, r5, lr}, sub sp, sp, #4 and n in r5 (lsrs r5, r2, #1); size 0x40 vs 0x48
-void func_02060660(s16 *a, s16 *b, u32 c) {
-    u32 i;
-    u32 n;
+// non-matching: and r2, r4, #255 @ 0xff after add r4, r4, #1 with cmp r2, r5, not cmp r4, r5; size 0x4c vs 0x48
+static inline s32 func_02060660_inline(u8 i, u32 n) {
+    return i < n;
+}
 
+void func_02060660(s16 *a, s16 *b, u32 c) {
+    u32 n;
+    s32 i;
     n = c >> 1;
-    for (i = 0; i < n; i++) {
-        a[i] = (a[i] + b[i] + 1) >> 1;
+    for (i = 0; func_02060660_inline(i, n); i++) {
+        a[i] = a[i] + b[i] + 1 >> 1;
     }
+
     func_02066f28();
 }
 

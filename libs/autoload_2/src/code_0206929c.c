@@ -42,8 +42,8 @@ s32 func_020694b8(FSFile *a) {
     return 0;
 }
 
-// non-matching: the b test in the for loop uses two flags (mov r2, r6 and mov r0, r6, movne r0, r5 after cmp r8, #47,
-// then cmp r0, #0 and movne r2, r5 after cmp r8, #92), not one flag in r0 with a beq after each of cmp r8, #0 and cmp r8, #47; size 0x228 vs 0x21c
+// non-matching: movne r0, r5 after cmp r8, #47 then movne r2, r5 / moveq r2, r6 / ands r0, r2, r0 after cmp r8, #92, not a second beq after cmp r8, #47, then movne r0, r5 and cmp r0, #0
+// after cmp r8, #92; size 0x220 vs 0x21c
 s32 func_0206929c(FSFile *a) {
     struct FSDirEntry e;
     const u8 *p;
@@ -51,13 +51,13 @@ s32 func_0206929c(FSFile *a) {
     u32 b;
     u32 c;
     s32 l;
-
     p = a->mPath;
     d = a->mFindDirectory;
     FSi_TranslateCommand(a, 2);
     while (*p != 0) {
-        for (l = 0; b = ((c = p[l]) != 0 && c != '/' && c != '\\'), b; l++) {
+        for (l = 0; b = ((c = p[l]) != 0 && c != '/') & c != '\\', b; l++) {
         }
+
         if (c != 0 || d != 0) {
             c = 1;
         }
@@ -69,7 +69,7 @@ s32 func_0206929c(FSFile *a) {
                 p = p + 1;
                 goto next;
             }
-            if ((l == 2) & (p[1] == '.')) {
+            if (l == 2 & p[1] == '.') {
                 if (a->mProp.h.mOwnId != 0) {
                     FSi_SeekDirDirect(a, a->mParentId);
                 }
@@ -99,8 +99,9 @@ s32 func_0206929c(FSFile *a) {
             return 0;
         }
     next:
-        p += (*p != 0);
+        p += *p != 0;
     }
+
     if (d == 0) {
         return 1;
     }

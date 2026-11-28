@@ -243,23 +243,23 @@ u32 func_0201ec30(u32 a) {
     return 1;
 }
 
-// non-matching: the loop counter is `mov r9, #0` in r9, not `mov r3, #0` in r3; `ldrh r8, [r4]` and `ldrh r3, [r4, #2]`, not `ldrh r9, [r4]` and `ldrh r8, [r4, #2]`; the switch index is `ldrb r3, [sl]` in r3 with `cmp r3, #19`, not in ip; the per-case `mov ip, r2` / `mov r3, r1` pairs are `mov lr, r2` / `mov ip, r1` in the target; the reset block has `mvn r5, #0`, `mov r6, #0` and `mov r3, #2`, not `mvn r6, #0`, `mov r5, #2` and `strb r3, [r0]`; size 0x2e4 vs 0x2ec
+// non-matching: mov r9, #0, not mov r3, #0, at the loop start; ldrh r8, [r4] and ldrh r3, [r4, #2] with cmp r8, r6 and cmp r3, r5, not ldrh r9, [r4] and ldrh r8, [r4, #2] with cmp r9, r6 and cmp r8, r5;
+// the reset block has strb r5, [r0] before mvn r6, #0, mov r3, #2 and movcs r2, r5, not mvn r6, #0 then strb r3, [r0], mov r5, #2 and movcs r2, #0; add r5, r3, r1 with ldrb r0, [r5], not add r4, r3, r1 with ldrb r0, [r4]; size 0x2f0 vs 0x2ec
 u32 func_0201e944(s32 a, s32 b, s32 c) {
     Unk0201e1d4C *p;
     s32 n;
     s32 i;
-
+    u32 d;
     a &= data_02085aa4;
     b = -b;
     p = func_0201e450();
     n = func_0201e3f0();
     for (i = 0; i < n; i++, p++) {
         s32 x = p->mUnk_00 << 12;
-        s32 y = p->mUnk_02 << 12;
         u8 f = p->mUnk_0f;
         s32 w;
         s32 h;
-
+        s32 y = p->mUnk_02 << 12;
         if (f & 0x80) {
             continue;
         }
@@ -267,28 +267,37 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             continue;
         }
         switch (p->mUnk_0e) {
-        default:
-            w = 0x20000;
-            h = 0x10000;
-            break;
-        case 14:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-            w = 0x10000;
-            h = 0x10000;
-            break;
-        case 15:
-            w = 0x30000;
-            h = 0x10000;
-            break;
-        case 5:
-        case 6:
-            w = 0x10000;
-            h = 0x20000;
-            break;
+            default:
+                w = 0x20000;
+                h = 0x10000;
+                break;
+
+            case 14:
+
+            case 16:
+
+            case 17:
+
+            case 18:
+
+            case 19:
+                w = 0x10000;
+                h = 0x10000;
+                break;
+
+            case 15:
+                w = 0x30000;
+                h = 0x10000;
+                break;
+
+            case 5:
+
+            case 6:
+                w = 0x10000;
+                h = 0x20000;
+                break;
         }
+
         if (x > a) {
             continue;
         }
@@ -313,9 +322,8 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
         }
         if (p->mUnk_11 != 0) {
             u8 t;
-
-            data_0208b084 = 0;
             data_0208b09c = -1;
+            data_0208b084 = 0;
             data_020cbfc0[c] = 2;
             t = p->mUnk_11 - 1;
             if (t >= 8) {
@@ -324,12 +332,10 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             data_020cbfc4[c] = t;
         } else {
             u8 *q = &data_0208b098[c];
-
-            func_0201e8c4(p);
             *q &= ~6;
-            data_02089508[c] = func_02013b98(func_02020260(c));
+            data_02089508[c] = (d = func_02013b98(func_02020260(c)));
             if (f & 0x10) {
-                if ((*q & 1) == 0) {
+                if ((u8) (*q & 1) == 0) {
                     data_02089508[c] = 8;
                     *q |= 3;
                 } else {
@@ -337,17 +343,19 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
                     *q |= 5;
                 }
             } else if (func_0201e400(data_0208b084)->mUnk_0f & 1) {
-                if ((*q & 1) == 0) {
+                if ((u8) (*q & 1) == 0) {
                     *q |= 2;
                 }
             } else {
-                if (*q & 1) {
+                if ((u8) (*q & 1)) {
                     *q |= 4;
                 }
             }
+            func_0201e8c4(p);
         }
         return 1;
     }
+
     return 0;
 }
 

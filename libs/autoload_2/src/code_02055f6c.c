@@ -24,7 +24,8 @@ NNSFndHeapHandle func_02056560(void *a, void *b, u16 c) {
     return (NNSFndHeapHandle) a;
 }
 
-// non-matching: ldr r1, [sp, #4] and ldr r2, [sp, #8] after the beq 0xe0, not before the ands r0, r0, #1; lsr r2, r2, #8 and and r2, r2, #32512 before orr r2, r3, r2, not and r2, r2, #127 and orr r2, r3, r2, lsl #8; ldrh r2, [r7, #16] and ldrh r3, [r1, #2] in r2 and r3, not r3 and r2; 24 words differ
+// non-matching: ldr r1, [sp, #4] and ldr r2, [sp, #8] after the beq 0xe0, not before the ands r0, r0, #1 (with no sub r2, r2, r1 there); extra and r0, r0, #255 @ 0xff before ands;
+// lsr r2, r2, #8 and and r2, r2, #32512 before orr r2, r3, r2, not lsr r2, r2, #16, and r2, r2, #127 and orr r2, r3, r2, lsl #8; 11 words differ
 u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u32 d, u16 e) {
     NNSiMemRegion f;
     NNSiMemRegion g;
@@ -32,7 +33,9 @@ u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u
     NNSiFndExpHeapMBlockHead *i;
     NNSiFndExpHeapMBlockHead *j;
     void *k;
-
+    u16 l;
+    u32 n;
+    s32 m;
     GetRegionOfMBlock(&f, b);
     k = (u8 *) c - 16;
     g.mEnd = f.mEnd;
@@ -49,18 +52,23 @@ u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u
     } else {
         InsertMBlock(&a->mMbFreeList, InitMBlock(&g, 0x4652), i);
     }
-    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        func_02066e98(0, f.mEnd, (u32) g.mStart - (u32) f.mEnd);
+    if ((u8) ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff)) & 1) {
+        m -= (u32) f.mEnd;
+        m = (u32) g.mStart;
+        func_02066e98(0, f.mEnd, m);
     }
     h.mStart = k;
     h.mEnd = g.mStart;
     j = InitMBlock(&h, 0x5544);
     j->mAttribute &= ~0x8000;
     j->mAttribute |= (e & 1) << 15;
+    n = (u32) j - (u32) f.mEnd;
     j->mAttribute &= ~0x7f00;
-    j->mAttribute |= (u16) ((u32) j - (u32) f.mEnd) << 8 & 0x7f00;
+    j->mAttribute |= (u16) n << 8 & 0x7f00;
+    l = a->mGroupID;
+    l = (u8) l;
     j->mAttribute &= ~0xff;
-    j->mAttribute |= a->mGroupID & 0xff;
+    j->mAttribute |= l & (s8) 0xff;
     InsertMBlock(&a->mMbUsedList, j, a->mMbUsedList.mTail);
     return (u32) c;
 }
@@ -201,21 +209,22 @@ void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c) {
     return func_0205625c(a, b, -c);
 }
 
-// non-matching: b in r5, e in r4, a in r6, f in r7 and &d->mMbFreeList in r9, not b in r4, e in r6, a in r5, f in r9 and &d->mMbFreeList in r7; ldr r0, [sp] after the beq 0x164 test, not ldr r1, [sp] before and r0, r0, #255; 38 words differ
+// non-matching: r9 and r6 swapped (sub r9, r4, #16 and ldr r6, [r7], not sub r6, r4, #16 and ldr r9, [r7]);
+// add r0, r0, r8, not add r0, r8, r0; and r1, r6, #255 @ 0xff, not ldr r1, [sp]; ldr r0, [r9, #4] before add r1, r9, #16, not ldr r1, [r6, #4] before add r0, r6, #16; 23 words differ
 u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
-    NNSiFndExpHeapMBlockHead *e;
     u32 k;
-    NNSiFndExpHeapHead *d;
+    NNSiFndExpHeapMBlockHead *e;
     NNSiFndExpHeapMBlockHead *f;
     NNSiFndExpHeapMBlockHead *g;
+    NNSiFndExpHeapHead *d;
     NNSiMemRegion h;
     NNSiMemRegion i;
     void *j;
-
+    u32 l;
     e = (NNSiFndExpHeapMBlockHead *) b - 1;
     k = e->mBlockSize;
-    c = (c + 3) & ~3;
-    d = EXP_HEAP_HEAD(a);
+    c = c + 3 & ~3;
+    d = (NNSiFndExpHeapHead *) (a + 1);
     if (c == k) {
         return c;
     }
@@ -230,7 +239,7 @@ u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
                 f = f->mMBHeadNext;
             } while (f != 0);
         }
-        if (f == 0 || c > k + sizeof(NNSiFndExpHeapMBlockHead) + f->mBlockSize) {
+        if (f == 0 || c > k + (sizeof(NNSiFndExpHeapMBlockHead)) + f->mBlockSize) {
             return 0;
         }
         GetRegionOfMBlock(&h, f);
@@ -244,8 +253,9 @@ u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
         if ((u32) h.mEnd - (u32) h.mStart >= 16) {
             InsertMBlock(&d->mMbFreeList, InitMBlock(&h, 0x4652), g);
         }
+        l = (u8) ((u32) j) - (u32) j;
         if ((u16) (a->mAttribute & 0xff) & 1) {
-            func_02066e98(0, j, (u32) h.mStart - (u32) j);
+            func_02066e98(0, j, l);
         }
     } else {
         i.mStart = (u8 *) (c + (u32) b);

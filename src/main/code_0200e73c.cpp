@@ -411,24 +411,30 @@ u32 func_0200e854(u32 a) {
     return 0;
 }
 
-// non-matching: strh stores of s go straight to [r4], [r4, #2], [r4, #4] and [r4, #6] with no sub sp, sp, #8 at entry,
-// not through [sp] then reloaded by ldrh before the stores to [r4]; size 0x48 vs 0x84
+// non-matching: strh r2, [sp] then ldrsh r2, [sp], ldrsh r3, [sp] and ldrsb r2, [r0, #7], not strh r2, [sp, #4], strh r0, [sp, #2] and strh r1, [sp, #6] reloaded by ldrh r1, [sp], ldrh r0, [sp, #2],
+// ldrh r1, [sp, #4] and ldrh r0, [sp, #6] before the stores to [r4]; the other path has mov r0, #255 @ 0xff / strh r0, [r4] / strh r5, [r4, #6], not mov r1, #255, mov r2, #0 and mov r0, #3 stored through [sp]; size 0x7c vs 0x84
 void func_0200e7d0(Unk0200e7d0 *a, u32 b) {
     Unk0200e7d0 s;
     Unk020888e0 *p = func_0200eb50(b);
-
-    if (p != NULL) {
-        s.mUnk_04 = p->mUnk_05;
+    volatile s16 c;
+    s8 d;
+    if (p != 0) {
+        c = p->mUnk_05;
+        c = (u32) c;
+        c = (u16) c;
+        s.mUnk_04 = c;
         s.mUnk_00 = p->mUnk_06;
-        s.mUnk_02 = p->mUnk_07;
+        d = p->mUnk_07;
+        s.mUnk_02 = d;
         s.mUnk_06 = 0;
+        *a = s;
     } else {
         s.mUnk_04 = 0;
         s.mUnk_00 = 0xff;
         s.mUnk_02 = 0xff;
+        *a = s;
         s.mUnk_06 = 3;
     }
-    *a = s;
 }
 
 void func_0200e7c4(u32 p) {

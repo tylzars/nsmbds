@@ -119,15 +119,15 @@ void func_020492a0(void) {
     h->mUnk_354c = h->mUnk_354c & ~a;
 }
 
-// non-matching: mov r0, #0 stored by str r0, [sp, #4], not mov ip, #0 and str ip, [sp, #4]; mov r0, r6, not add r0, r6, #4; add r2, r6, #132 and mov r1, #1,
-// not add r1, r6, #132 and mov r2, #1; ldr r1, [r6, #96], not ldr r2, [r6, #96]; ldr r1, [r6, #140] after the sub, not before it; 14 words differ
+// non-matching: len in ip (sub ip, r2, r0; cmp ip, #1024; str ip, [sp]), not r0; mov r0, r6, not add r0, r6, #4, before the func_02074588 call; 4 words differ
 void func_020491b4(Unk02048890 *h, Unk02048890N *n) {
     u32 s;
     s32 m;
     s32 i;
     s32 *p;
     Unk02048890E *e;
-
+    u32 a;
+    u32 c;
     s = OS_DisableInterrupts();
     if (data_0208b7c4 != 0 && data_0208b7c4->mUnk_0c != 0) {
         m = n->mUnk_88;
@@ -136,10 +136,12 @@ void func_020491b4(Unk02048890 *h, Unk02048890N *n) {
         if (n->mUnk_84 <= 0) {
             u32 len = n->mUnk_38.mProp.p.mUnk_08 - n->mUnk_38.mProp.p.mUnk_04;
             u8 *buf = 0;
+            c = n->mUnk_8c;
             if (len <= 0x400) {
                 buf = n->mUnk_c0[0];
             }
-            func_02074588(&n->mUnk_00, n->mUnk_8c, &data_0208025c, buf, len, 0);
+            a = c;
+            func_02074588(&n->mUnk_00, a, &data_0208025c, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;
@@ -151,6 +153,7 @@ void func_020491b4(Unk02048890 *h, Unk02048890N *n) {
                 break;
             }
             if ((b & m) != 0) {
+                p = &n->mUnk_84;
                 *p = *p + 1;
                 e->mUnk_04 = n->mUnk_8c;
             }

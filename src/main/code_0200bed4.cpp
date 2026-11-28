@@ -1,48 +1,43 @@
 #include "main/code_0200bed4.h"
 #include "main/code_0200aed8.h"
 
-// non-matching: sub sp, sp, #44 at entry and add sp, sp, #44 before each pop, not #52, with the two stack words at [sp, #28] and [sp, #40], not [sp, #32] and [sp, #44];
-// the abs of the [sp, #28] word is kept in r1 (`rsblt r1, r1, #0`), not reloaded into r0 before `cmp r0, #4096`; `mov r3, #0` and `mov r1, r3` before `cmp r4, #0`, not two `strh r0, [sp, #24]`/`[sp, #26]` stores of zero before it;
-// no `ldrsh r3, [sp, #24]` and `strh r3, [sp, #28]` copy before the first call; size 0x1c0 vs 0x1d4
+// non-matching: eor r0, r1, r0, lsr #16 with ands r0, r0, #4096 and later and r0, r0, #255 @ 0xff before ands r0, r0, #8192, not eor r1, r1, r0, lsr #16, lsr r3, r0, #16, ands r0, r1, #4096 and eor r0, r0, r3;
+// ldr r0, [sp, #44], str r0, [sp, #28] and ldr r0, [sp, #28] before the second cmp r0, #4096, not cmp r0, #0 and rsblt r0, r0, #0 there; no ldrsh r3, [sp, #24] / ldrsh r1, [sp, #26] / strh r3, [sp, #28] / strh r1, [sp, #30]
+// before the first call, and add r0, sp, #24, not add r0, sp, #28, for its argument; size 0x1c8 vs 0x1d4
 BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;
     s32 p;
-    s32 q;
+    volatile s32 q;
     u32 r;
-
     func_01ffb6e4(m);
-    if (g != NULL) {
+    if (g != 0) {
         m[0] = func_01ffc9c0(m[0], g[1]);
         m[3] = func_01ffc9c0(m[3], g[2]);
     }
-    if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
+    if (d & 4 || m[0] == 0x1000 && m[3] == 0x1000 && h == 0) {
         return func_0200c32c(a, b, c, d, e, f, j);
     }
     r = (d & 3) << 28;
     if ((a->mUnk_02 ^ r >> 16) & 0x1000) {
         m[0] = -m[0];
     }
-    if ((a->mUnk_02 ^ (r >> 16)) & 0x2000) {
+    if ((u8) (a->mUnk_02 ^ (u16) r >> 16) & 0x2000) {
         m[3] = -m[3];
     }
     p = m[0];
     if (p < 0) {
         p = -p;
     }
-    q = m[3];
-    if (q < 0) {
-        q = -q;
-    }
-    if (p < 0x1000 || q < 0x1000 || h != 0) {
+    if (p < 0x1000 || (q = ((u32) q < 0) ? (-q) : (m[3])) < 0x1000 || h != 0) {
         v.mUnk_00 = 0;
         v.mUnk_02 = 0;
-        if (i != NULL) {
-            v = *i;
-        }
         w = v;
-        return func_0200b8c8(a, b, c, d, e, f, m, h, &w, j);
+        if (i != 0) {
+            w = *i;
+        }
+        return func_0200b8c8(a, b, (u8) c, (s16) d, (s64) e, f, m, h, &w, j);
     } else {
         return func_0200bed4(a, b, c, d, e, f, m, j);
     }

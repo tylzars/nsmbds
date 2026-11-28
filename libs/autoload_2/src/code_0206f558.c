@@ -43,22 +43,22 @@ done:
     return c;
 }
 
-// non-matching: ldr r9, [r0] with pop {r4, r5, r6, r7, r8, r9, sl, fp, pc} at each return, not ldr r8, [r0] with pop {r4, r5, r6, r7, r8, r9, sl, fp, lr} then bx lr; the later halfword locals sit in other registers (ldrh r6, [sl, #8], ldrh r5, [sl, #16], ldrh fp, [sl, #18] vs ldrh r7, [sl, #8], ldrh r6, [sl, #16], ldrh r4, [sl, #18]); size 0x3b4 vs 0x3e4
+// non-matching: popne {r4, r5, r6, r7, r8, r9, sl, fp, pc} at each return, not popne {r4, r5, r6, r7, r8, r9, sl, fp, lr} then bxne lr;
+// the first ldr r0, [pc, #912], not [pc, #952]; size 0x3bc vs 0x3e4
 void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
-    Unk0206f480 *p = data_02096b4c;
-    u8 *f;
     u32 l;
+    Unk0206f480 *p = data_02096b4c;
     u32 i;
     u32 j;
     u32 m;
     u32 k;
-    u32 d;
+    u16 d;
     void (*e)(void *a);
     u8 *g;
+    u8 *f;
     u32 h;
     u32 o;
-    u32 q;
-
+    Unk0206f558P *n;
     if (c != 0) {
         return;
     }
@@ -81,7 +81,6 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
             }
         } else if (d == 0x82) {
             Unk0206f558P *r = (Unk0206f558P *) b;
-
             if (p->mUnk_0cc[b->mUnk_06] != 0) {
                 r->mUnk_1c = p->mUnk_10c[b->mUnk_06];
                 r->mUnk_22 = p->mUnk_14c;
@@ -90,7 +89,6 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
             }
         } else if (d == 0x81) {
             Unk0206f558P *r = (Unk0206f558P *) b;
-
             b->mUnk_00 = 0xf;
             if (r->mUnk_1c != 0) {
                 ((void (*)(void *a)) r->mUnk_1c)(b);
@@ -124,7 +122,7 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
         d = b->mUnk_00;
         if (d == 8 || d == 12) {
             if (d == 8) {
-                g = (u8 *) &b->mUnk_0a;
+                g = (u8 *) (&b->mUnk_0a);
                 h = b->mUnk_2c;
                 f = b->mUnk_14;
                 i = b->mUnk_08;
@@ -140,7 +138,7 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
                 k = b->mUnk_0c;
                 l = b->mUnk_18;
                 f = 0;
-                g = (u8 *) &b->mUnk_10;
+                g = (u8 *) (&b->mUnk_10);
             }
             if (i == 7 || i == 9 || i == 0x1a) {
                 if (i == 7) {
@@ -173,13 +171,14 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
                     o = l;
                     l = h;
                 }
-                data_02096b98.mUnk_40 = o;
-                data_02096b98.mUnk_42 = l;
-                for (q = 0; q < 16; q++) {
-                    data_02096b98.mUnk_06 = q;
-                    if (p->mUnk_0cc[q] != 0) {
-                        data_02096b98.mUnk_1c = p->mUnk_10c[q];
-                        p->mUnk_0cc[q](&data_02096b98);
+                n = (Unk0206f558P *) (&data_02096b98);
+                n->mUnk_40 = o;
+                n->mUnk_42 = l;
+                for (d = 0; d < 16; d++) {
+                    n->mUnk_06 = d;
+                    if (p->mUnk_0cc[d] != 0) {
+                        n->mUnk_1c = p->mUnk_10c[d];
+                        p->mUnk_0cc[d](&data_02096b98);
                     }
                 }
             }

@@ -163,34 +163,42 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     }
 }
 
-// non-matching: v4 in r8, v5 in r7 (`lsl r7, r5, #2`), x in r6, x4 in r5, j in ip, i in r3, not v4 in lr, v5 in ip, x in r8, x4 in r3, j in r6, i in r5;
-// `str r0, [sp, #4]` and `str r2, [sp, #4]` where the target stores to [sp, #8]; 37 words differ
+// non-matching: lsl r6, r0, #3 and lsl r3, r5, #2, not lsl lr, r0, #3 and lsl ip, r5, #2; lsl r7, r8, #2 before the bcs 0xfc, not lsl r3, r8, #2 after it;
+// mov lr, r9 and mov ip, r1 with add r0, r6, ip and mul r2, r3, r0, not mov r7, r9 and mov r6, r1 with add r0, lr, r6 and mul r2, r0, ip; add sl, r7, r5, not add sl, r3, r5; 14 words differ
 void UnkStruct_020148b4::func_02014ec8(Unk02014ec8A *a) {
     u32 w;
     u32 h;
     u32 v1 = mUnk_15d8->mUnk_18;
+    u32 b;
+    u32 c;
     func_02014dbc(&w, &h, a->mUnk_08);
     u8 *v2 = mUnk_15d8->mUnk_0c + a->mUnk_04 * 32;
     u32 y = a->mUnk_02;
     u32 v3 = y + h;
-    u32 v4 = y * 8;
-    u32 v5 = v1 * 4;
-    for (; y < v3; y++) {
+    b = v3;
+    for (; y < b; y++) {
         u32 x = a->mUnk_00;
         u32 v6 = x + w;
         u32 x4 = x * 4;
-        for (; x < v6; x++) {
-            u8 *q = v2;
-            u32 j;
-            for (j = 0; j < 8; j++) {
-                u32 i;
-                u32 v7 = (v4 + j) * v5;
-                for (i = 0; i < 4; i++) {
-                    *q++ = mUnk_15d8->mUnk_08[v7 + (x4 + i)];
+        u32 v4 = (u32) (y * 8);
+        if (x < v6) {
+            u32 v5 = v1 * 4;
+            u32 d;
+            do {
+                u8 *q = v2;
+                u32 j;
+                for (j = 0; j < 8; j++) {
+                    u32 v7 = (v4 + j) * v5;
+                    for (d = 0; d < 4; d++) {
+                        c = mUnk_15d8->mUnk_08[(u32) v7 + (x4 + d)];
+                        *(q++) = c;
+                    }
                 }
-            }
-            x4 += 4;
-            v2 += 32;
+
+                x4 += 4;
+                v2 += 32;
+                x++;
+            } while (x < v6);
         }
         v4 += 8;
     }

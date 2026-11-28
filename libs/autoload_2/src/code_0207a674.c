@@ -232,88 +232,128 @@ void func_0207aa2c(Unk0207aa2c *a) {
     }
 }
 
-// non-matching: cmp r0, #15 with bgt and cmp r0, #0 with addge pc, pc, r0, lsl #2, plus a separate cmp r0, #25 with beq,
-// not cmp r0, #25 with addls pc, pc, r0, lsl #2; size 0x2f4 vs 0x308
+// non-matching: strh r0, [sp] then b 0x21c before mov r0, #8 and strh r0, [sp], not present (target runs b 0x214 into mov r0, #8); size 0x30c vs 0x308
 void func_0207abfc(s32 a, Unk0207abfc *b) {
+    s32 e;
     switch (a) {
-    case 11:
-        func_0207b4e8(3, 0);
-        break;
-    case 6:
-        func_0207b4e8(2, b);
-        func_0207beb0(data_02098088, &data_02098088->mUnk_0020);
-        break;
-    case 10:
-        func_0207b4e8(4, b);
-        break;
-    case 25:
-        func_0207a860();
-        break;
-    case 9:
-        func_0207aa2c((Unk0207aa2c *) b);
-        break;
-    case 15:
-        if (data_02098088->mUnk_5f0e == 10) {
-            func_0207b4e8(11, 0);
-        } else {
-            func_0207b4e8(12, 0);
-        }
-        if (data_02098088->mUnk_5f04 == 0) {
-            return;
-        }
-        func_0207b57c();
-        break;
-    case 41:
-        break;
-    case 255: {
-        u16 c;
-        u16 v = b->mUnk_02;
-        if (data_02098088->mUnk_05e0 == 0) {
-            return;
-        }
-        switch (v) {
-        case 1:
-        case 4:
-        case 5:
+        case 11:
+            func_0207b4e8(3, 0);
+            break;
+
         case 6:
-        case 8:
-        case 9:
-            c = 9;
+            func_0207b4e8(2, b);
+            func_0207beb0(data_02098088, &data_02098088->mUnk_0020);
             break;
-        default:
-            c = 8;
+
+        case 10:
+            func_0207b4e8(4, b);
             break;
-        }
-        data_02098088->mUnk_05e0(19, &c);
-        break;
-    }
-    case 256: {
-        u16 d;
-        u16 v = b->mUnk_00;
-        if (data_02098088->mUnk_05e0 == 0) {
-            return;
-        }
-        switch (v) {
-        case 0:
-        case 7:
-        case 8:
-        case 13:
-        case 14:
-        case 15:
-        case 17:
-        case 18:
-        case 21:
+
         case 25:
-        case 29:
-            d = 9;
+            func_0207a860();
             break;
-        default:
-            d = 8;
+
+        case 9:
+            func_0207aa2c((Unk0207aa2c *) b);
+            break;
+
+        case 15:
+            if (data_02098088->mUnk_5f0e == 10) {
+                func_0207b4e8(11, 0);
+            } else {
+                func_0207b4e8(12, 0);
+            }
+            if (data_02098088->mUnk_5f04 == 0) {
+                return;
+            }
+            func_0207b57c();
+            break;
+
+        case 41:
+            break;
+
+        case 255: {
+            u16 c;
+            u16 v = b->mUnk_02;
+            if (data_02098088->mUnk_05e0 == 0) {
+                return;
+            }
+            switch (v) {
+                case 1:
+
+                case 4:
+
+                case 5:
+
+                case 6:
+
+                case 8:
+
+                case 9:
+                    c = 9;
+                    break;
+
+                default:
+                    c = 8;
+                    break;
+
+                case 15:
+                    break;
+            }
+
+            data_02098088->mUnk_05e0(19, &c);
             break;
         }
-        data_02098088->mUnk_05e0(19, &d);
-        break;
-    }
+
+        case 256: {
+            u16 d;
+            u16 v = b->mUnk_00;
+            if (data_02098088->mUnk_05e0 == 0) {
+                return;
+            }
+            switch (v) {
+                case 0:
+
+                case 7:
+
+                case 8:
+
+                case 13:
+
+                case 14:
+
+                case 15:
+
+                case 17:
+
+                case 18:
+
+                case 21:
+
+                case 25:
+
+                case 29:
+                    d = e;
+                    e = (u32) 9;
+                    break;
+
+                default:
+                    d = 8;
+                    break;
+
+                case 9:
+                    break;
+            }
+
+            data_02098088->mUnk_05e0(19, &d);
+            break;
+        }
+
+        case 16:
+            break;
+
+        case 24:
+            break;
     }
 }
 

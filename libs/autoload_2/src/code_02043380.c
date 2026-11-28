@@ -26,22 +26,21 @@ void func_02043f10(Unk020391e8 *a, Unk020391e8 *b, s32 c, s32 d) {
     e.mUnk_00 = data_020391e8;
 }
 
-// non-matching: a in r6, b in r5, c in r4, not a in r4, b in r6, c in r5;
-// no cmp r4, #0 with addne r2, r4, #4 and addne r4, r4, #4 before the third call; size 0xcc vs 0xe0
+// non-matching: add r0, sp, #4 before the first movs r1, r0, not add r0, sp, #0; add r0, r4, #4 and mov r2, r0 before the third call,
+// not mov r2, r4, cmp r4, #0, addne r2, r4, #4, cmp r4, #0, addne r4, r4, #4 and mov r0, r4; size 0xd0 vs 0xe0
 BOOL func_02043e30(Unk02039208 *a, Unk02039208 *b, s32 c) {
     Unk02039208 d;
     Unk02039208 e;
     s32 f;
-
     if (c != 0) {
         func_02045b90(&d, a, &b->mUnk_04);
         f = VEC_Mag(&d.mUnk_04);
         if (f == 0 || f <= c) {
             a->mUnk_04.x = b->mUnk_04.x;
             a->mUnk_04.y = b->mUnk_04.y;
-            a->mUnk_04.z = b->mUnk_04.z;
+            a->mUnk_04.z = (u8) b->mUnk_04.z;
             d.mUnk_00 = data_02039208;
-            return TRUE;
+            return 1;
         }
         func_02045b24(&e, &d, func_01ffc9c0(c, f));
         VEC_Subtract(&a->mUnk_04, &e.mUnk_04, &a->mUnk_04);
@@ -49,10 +48,10 @@ BOOL func_02043e30(Unk02039208 *a, Unk02039208 *b, s32 c) {
         d.mUnk_00 = data_02039208;
     } else {
         if (func_02045a80(a, &b->mUnk_04)) {
-            return TRUE;
+            return 1;
         }
     }
-    return FALSE;
+    return 0;
 }
 
 BOOL func_02043d5c(Unk020391e8 *a, Unk020391e8 *b, s32 c) {
@@ -386,30 +385,27 @@ BOOL func_02043750(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: a in r9, b in r8, d in r7, e in r6, f in r5, not r7, r6, r5, r4, r8;
-// push {r4-r9, lr} with sub sp, sp, #4, not push {r4-r8, lr};
-// *a kept in r4 for add r0, r4, r1, not reloaded by ldrsh r0, [r7]; 51 words differ
+// non-matching: andgt r1, r5, #255 @ 0xff, not movgt r1, r5, after the second cmp r1, r5; 1 words differ
 s32 func_02043674(s16 *a, s32 b, s32 c, s32 d, s32 e) {
     s16 f;
     s16 g;
-
     f = b - *a;
     if (*a != b) {
         g = f / c;
         if (g > e || g < -e) {
             if (g > d) {
-                g = d;
+                g = (u8) d;
             } else if (g < -d) {
                 g = -d;
             }
-            *a = *a + g;
-        } else if (f >= 0) {
-            *a = *a + e;
+            *a += g;
+        } else if (f >= (u8) 0) {
+            *a += e;
             if ((s16) (b - *a) <= 0) {
                 *a = b;
             }
         } else {
-            *a = *a - e;
+            *a -= e;
             if ((s16) (b - *a) >= 0) {
                 *a = b;
             }

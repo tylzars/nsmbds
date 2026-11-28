@@ -165,9 +165,12 @@ pair:
     func_01ffb2f4_inline(a);
 }
 
-// non-matching: ldr ip, [r0, #20], mul r4, r3, r2 and ldr r3, [r0, #16] with str r3, [r0, #12], not ldr r4, [r0, #20], mul r2, r3, r2 and ldr r4 with str r4;
-// ldrsh r4, [r1, r2] and ldrsh r3, [ip, #2], not ldrsh r4, [r1, r3] and ldrsh ip, [r2, #2];
-// rsbne r2, r2, #0 and rsbne r3, r3, #0, not rsbne r3, r3, #0 and rsbne ip, ip, #0; 41 words differ
+// non-matching: ip and lr swapped throughout the second half (ldrsh ip, [r1, #8] with lsl lr, r3, #1 and and r2, ip, #7), not ldrsh lr, [r1, #8] with lsl ip, r3, #1 and and r2, lr, #7;
+// ldrsh ip, [r1, #2] and and r3, lr, #7, not ldrsh r3, [r1, #2] and and ip, ip, #7; 16 words differ
+static inline const s16 *func_01ffb15c_inline(const s16 *b, u32 d) {
+    return b + d;
+}
+
 BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     const s16 *p;
     s32 e;
@@ -175,18 +178,22 @@ BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     s32 g;
     s32 h;
     s16 t;
-
+    s32 i;
     if (d & 0x8000) {
-        a->mElements[0] = a->mElements[1] = a->mElements[2] = a->mElements[3] = a->mElements[4] = a->mElements[5] =
-            a->mElements[6] = a->mElements[7] = a->mElements[8] = 0;
+        a->mElements[0] =
+            (a->mElements[1] =
+                 (a->mElements[2] =
+                      (a->mElements[3] =
+                           (a->mElements[4] =
+                                (a->mElements[5] = (a->mElements[6] = (a->mElements[7] = (a->mElements[8] = 0))))))));
         d &= 0x7fff;
         d *= 3;
-        e = b[d];
-        p = b + d;
+        i = b[d];
+        p = func_01ffb15c_inline(b, d);
         f = p[1];
         g = p[2];
-        h = e & 15;
-        a->mElements[h] = (e & 0x10) ? -0x1000 : 0x1000;
+        h = i & 15;
+        a->mElements[h] = (i & 0x10) ? (-0x1000) : (0x1000);
         a->mElements[data_020802e0[h][0]] = f;
         a->mElements[data_020802e1[h][0]] = g;
         if (p[0] & 0x20) {
@@ -211,13 +218,14 @@ BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     h = p[2];
     a->mElements[2] = h >> 3;
     t = e & 7;
-    t = (f & 7) | (t << 3);
-    t = (g & 7) | (t << 3);
-    t = (h & 7) | (t << 3);
+    g = f & 7 | t << 3;
+    t = g;
+    t = g & 7 | t << 3;
+    t = h & 7 | t << 3;
     e = p[3];
-    t = (e & 7) | (t << 3);
+    t = e & 7 | t << 3;
     a->mElements[3] = e >> 3;
-    a->mElements[5] = (t << 19) >> 19;
+    a->mElements[5] = t << 19 >> 19;
     return 1;
 }
 

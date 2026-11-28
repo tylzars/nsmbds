@@ -13,22 +13,21 @@ static inline s32 func_02068edc_inline(FSFile *a) {
     return 0;
 }
 
-// non-matching: ldrhne r4, [r4, #36] with movne r5, #65536, addls sl, r1, #1 with mov r9, r4, and ldr r6, [fp] with ldrh r7, [fp, #8],
-// not r5 and r4, r9 and sl, r7 and r6; popeq {r4-fp, pc}, not popeq {r4-fp, lr} and bxeq lr; subeq r7, r7, #1 and strbeq r0, [r6, r7]
-// predicated, not beq to sub r6, r6, #1 after strb; size 0x39c vs 0x3c0
+// non-matching: popeq {r4-fp, pc} and popcc {r4-fp, pc}, not popeq {r4-fp, lr} then bxeq lr and popcc {r4-fp, lr} then bxcc lr; movls r5, #1 / movls r5, #2 / movhi r5, #3 and mov r2, r5,
+// not r8 and mov r2, r8, with no mov r9, #0 before the ldr r0, [r0] there; and r1, r5, #255 @ 0xff before ldr r0, [pc, #348]; size 0x3ac vs 0x3c0
 s32 func_02068edc(FSFile *a) {
     FSArchive *arc;
     Unk02068edc e;
     FSFile f;
-    u32 c;
     u32 b;
+    u8 *p;
     u32 d;
     u32 g;
     u32 h;
+    u32 c;
     u32 i;
-    u8 *p;
     FileCommandData *q;
-
+    u32 j;
     arc = a->mArc;
     q = &a->mArg;
     FS_InitFile(&f);
@@ -47,11 +46,11 @@ s32 func_02068edc(FSFile *a) {
             if (g == 0) {
                 h = f.mPosition;
             }
-            f.mArg.e.mEntry = (struct FSDirEntry *) &e;
+            f.mArg.e.mEntry = (struct FSDirEntry *) (&e);
             f.mArg.e.mSkipString = 1;
             if (FSi_TranslateCommand(&f, 3) == 0) {
                 do {
-                    if (e.mUnk_0c == 0 && *(u32 *) &e.mUnk_04 == c) {
+                    if (e.mUnk_0c == 0 && *((u32 *) (&e.mUnk_04)) == c) {
                         b = f.mProp.h.mOwnId;
                         break;
                     }
@@ -69,10 +68,9 @@ s32 func_02068edc(FSFile *a) {
     }
     if (q->b.mTotalLen == 0) {
         u32 n = 0;
-
-        if (*(u32 *) arc <= 0xff) {
+        if (*((u32 *) arc) <= 0xff) {
             n = n + 1;
-        } else if (*(u32 *) arc <= 0xff00) {
+        } else if (*((u32 *) arc) <= 0xff00) {
             n = n + 2;
         } else {
             n = n + 3;
@@ -81,23 +79,23 @@ s32 func_02068edc(FSFile *a) {
         if (c != 0x10000) {
             n = n + e.mUnk_10;
         }
-        g = b;
+        j = b;
         if (b != 0) {
             FSi_SeekDirDirect(&f, b);
             do {
                 FSi_SeekDirDirect(&f, f.mPosition);
-                f.mArg.e.mEntry = (struct FSDirEntry *) &e;
+                f.mArg.e.mEntry = (struct FSDirEntry *) (&e);
                 f.mArg.e.mSkipString = 1;
                 if (FSi_TranslateCommand(&f, 3) == 0) {
                     do {
-                        if (e.mUnk_0c != 0 && e.mUnk_04 == g) {
+                        if (e.mUnk_0c != 0 && e.mUnk_04 == j) {
                             n = n + (e.mUnk_10 + 1);
                             break;
                         }
                     } while (FSi_TranslateCommand(&f, 3) == 0);
                 }
-                g = f.mProp.h.mOwnId;
-            } while (g != 0);
+                j = f.mProp.h.mOwnId;
+            } while (j != 0);
         }
         q->b.mTotalLen = n + 1;
         q->b.mDirId = b;
@@ -112,28 +110,23 @@ s32 func_02068edc(FSFile *a) {
     }
     {
         u32 n = 0;
-        u32 m;
-
-        if (*(u32 *) arc <= 0xff) {
-            m = 1;
-        } else if (*(u32 *) arc <= 0xff00) {
-            m = 2;
+        if (*((u32 *) arc) <= 0xff) {
+            b = 1;
+        } else if (*((u32 *) arc) <= 0xff00) {
+            b = 2;
         } else {
-            m = 3;
+            b = 3;
         }
-        MI_CpuCopy8(arc, p, m);
-        MI_CpuCopy8(data_0208571c, p + (n + m), 2);
+        MI_CpuCopy8(arc, p, b);
+        MI_CpuCopy8(data_0208571c, p + (u8) (n + b), 2);
     }
     FSi_SeekDirDirect(&f, b);
-    if (c == 0x10000) {
-        p[i - 1] = 0;
-        i = i - 1;
-    } else {
-        f.mArg.e.mEntry = (struct FSDirEntry *) &e;
+    if (c != 0x10000) {
+        f.mArg.e.mEntry = (struct FSDirEntry *) (&e);
         f.mArg.e.mSkipString = 0;
         if (FSi_TranslateCommand(&f, 3) == 0) {
             do {
-                if (e.mUnk_0c == 0 && *(u32 *) &e.mUnk_04 == c) {
+                if (e.mUnk_0c == 0 && *((u32 *) (&e.mUnk_04)) == c) {
                     break;
                 }
             } while (FSi_TranslateCommand(&f, 3) == 0);
@@ -141,13 +134,16 @@ s32 func_02068edc(FSFile *a) {
         c = e.mUnk_10 + 1;
         MI_CpuCopy8(e.mUnk_14, p + i - c, c);
         i = i - c;
+    } else {
+        (p - 1)[i] = 0;
+        i = i - 1;
     }
     if (b != 0) {
         do {
             FSi_SeekDirDirect(&f, f.mPosition);
-            f.mArg.e.mEntry = (struct FSDirEntry *) &e;
+            f.mArg.e.mEntry = (struct FSDirEntry *) (&e);
             f.mArg.e.mSkipString = 0;
-            p[i - 1] = 47;
+            *(p + i - 1) = 47;
             i = i - 1;
             if (FSi_TranslateCommand(&f, 3) == 0) {
                 do {

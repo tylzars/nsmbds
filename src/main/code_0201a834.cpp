@@ -69,21 +69,19 @@ void UnkStruct_0201b074::func_v2() {
     mUnk_88 = mUnk_4c;
 }
 
-// non-matching: data_020391e8 is loaded a second time by ldr r4, [pc, #132] before the loop for the str r4, [sp, #12] after the func_0200b2ac call,
-// not kept from the entry load in r5; d goes through asr r0, r0, #16, lsl r0, r0, #16 and asr r5, r0, #16, not one asr r8, r0, #16;
-// n in r8, q in r7 and &m in r6, not r7, r6 and r4; size 0x154 vs 0x144
+// non-matching: ldr r1, [pc, #308] stored by str r1, [sp], not ldr r5, [pc, #304] stored by str r5, [sp]; ldr r4, [pc, #128] with add r5, sp, #12 before ldrb r0, [r7, #50] and str r4, [sp, #12],
+// not add r4, sp, #12 and str r5, [sp, #12]; size 0x14c vs 0x144
 void UnkStruct_0201b074::func_v3() {
     UnkStruct_020030d8 l;
     Unk0200b2ac m;
     Unk0201b0e8B *n;
     Unk0200b2ac *q;
-    s32 d;
-
+    s16 d;
     if (mUnk_51 == 1) {
         l.mUnk_04 = mUnk_04->mUnk_5c.mUnk_04 - mUnk_04->mUnk_70;
         l.mUnk_08 = mUnk_04->mUnk_5c.mUnk_08 - mUnk_04->mUnk_74;
         n = mUnk_10;
-        while (n != NULL) {
+        while (n != 0) {
             if ((u8) (n->mUnk_32 & 4) == 0) {
                 q = n->mUnk_08;
                 q->mUnk_04 = q->mUnk_04 + l.mUnk_04;
@@ -93,14 +91,15 @@ void UnkStruct_0201b074::func_v3() {
             }
             n = n->mUnk_0c;
         }
+
     } else {
         d = (s16) (mUnk_4c - mUnk_88);
         n = mUnk_10;
-        if (n != NULL) {
+        if (n != 0) {
             do {
                 if ((u8) (n->mUnk_32 & 4) == 0) {
                     q = n->mUnk_08;
-                    func_0200b2ac((struct Unk01ffe8e0L *) &m, n->mUnk_20, n->mUnk_24, d);
+                    func_0200b2ac((struct Unk01ffe8e0L *) (&m), n->mUnk_20, n->mUnk_24, d);
                     l.mUnk_04 = m.mUnk_04;
                     m.mUnk_00 = data_020391e8;
                     l.mUnk_08 = m.mUnk_08;
@@ -110,7 +109,7 @@ void UnkStruct_0201b074::func_v3() {
                     }
                 }
                 n = n->mUnk_0c;
-            } while (n != NULL);
+            } while (n != 0);
         }
     }
 }
