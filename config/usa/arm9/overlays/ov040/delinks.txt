@@ -4,3 +4,11 @@
     .ctor       start:0x021466bc end:0x021466c4 kind:rodata align:4
     .data       start:0x021466e0 end:0x02146c00 kind:data align:32
     .bss        start:0x02146c00 end:0x02146c60 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov040/code_02141e80_ov040.cpp:
+    .text       start:0x02141e80 end:0x02142620
+
+// provisional: file name and boundaries
+src/ov040/code_02142b2c.cpp:
+    .text       start:0x02142b2c end:0x02143634
