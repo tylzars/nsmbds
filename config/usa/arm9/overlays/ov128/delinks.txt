@@ -40,3 +40,11 @@ src/ov128/code_020bff00_ov128.cpp:
 // provisional: file name and boundaries
 src/ov128/code_020c0db8_ov128.cpp:
     .text       start:0x020c0db8 end:0x020c22e4
+
+// provisional: file name and boundaries
+src/ov128/code_020c22e4_ov128.cpp:
+    .text       start:0x020c22e4 end:0x020c3350
+
+// provisional: file name and boundaries
+src/ov128/code_020c4298_ov128.cpp:
+    .text       start:0x020c4298 end:0x020c44c8
