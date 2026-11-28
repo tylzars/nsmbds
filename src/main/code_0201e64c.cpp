@@ -232,10 +232,6 @@ u8 func_0201ec88(u32 a) {
     return v;
 }
 
-void func_0201ec64(void) {
-    func_0207ff4c(data_0208b0b4, 2, 12, (void *) func_020030d8);
-}
-
 u32 func_0201ec30(u32 a) {
     Unk0201e1d4C *p = func_0201e450();
 
@@ -447,3 +443,5 @@ UnkStruct_02039208 func_0201e64c(u32 a, s32 b) {
     }
     return r;
 }
+
+UnkStruct_020030d8 data_0208b0b4[2];

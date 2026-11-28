@@ -206,7 +206,7 @@ extern u32 *data_0208b498;
 extern u32 data_0208b49c;
 extern s32 data_0208b4a0;
 extern u32 data_0208b4a4;
-extern Unk02021338 data_0208b4b4;
+extern UnkStruct_02003080 data_0208b4b4;
 extern u8 data_0208b4c4;
 extern Unk02021514 data_0208b4c8[];
 extern Unk02021654 *data_0208b4d8[];

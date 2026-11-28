@@ -4,6 +4,11 @@
 #include "main/code_0200aed8.h"
 #include "main/code_02022a50.h"
 #include "main/code_0200bed4.h"
+#include "code_0204baf0.h"
+#include "code_02066e98.h"
+#include "code_02043fe0.h"
+#include "code_01ffc968.h"
+#include "code_02046644.h"
 
 struct Unk0200dee0 {
     /* 00 */ s32 mUnk_00;
@@ -48,16 +53,10 @@ extern u8 data_02088a48;
 extern u8 data_02088a68[];
 
 extern "C" {
-s32 func_01ffc9c0(s32 a, s32 b);
 void func_02007684(const void *a, u32 b);
-void func_02066edc(u32 a, u32 *b, u32 c);
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_ov055_021726c0(void);
 BOOL func_02009560(u32 a);
-u32 func_02046bb4(void);
-u32 func_02046c88(void);
-u32 func_020442b0(u32 *a);
-void func_0204c0b8(void *a);
 }
 
 void func_020094b8(s32 a);
@@ -66,7 +65,6 @@ BOOL func_0200565c(void);
 void func_0200da60(void);
 void func_0200dc48(void);
 void func_0200dd94(void);
-void func_0200debc(void);
 void func_0200dee0(u8 *a, s32 b);
 void func_0200e040(void);
 void func_0200e0ac(s32 a);

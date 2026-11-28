@@ -70,6 +70,7 @@ src/main/code_02009560.cpp:
 // provisional: file name and boundaries
 src/main/code_0200a234.cpp:
     .text       start:0x0200a234 end:0x0200aed8
+    .init       start:0x02025a80 end:0x02025b08
 
 // provisional: file name and boundaries
 src/main/code_0200aed8.cpp:
@@ -94,6 +95,7 @@ src/main/code_0200ce10.cpp:
 // provisional: file name and boundaries
 src/main/code_0200da60.cpp:
     .text       start:0x0200da60 end:0x0200e73c
+    .init       start:0x02025b0c end:0x02025b5c
 
 // provisional: file name and boundaries
 src/main/code_0200e73c.cpp:
@@ -138,6 +140,7 @@ src/main/code_02015590.cpp:
 // provisional: file name and boundaries
 src/main/code_02016268.cpp:
     .text       start:0x02016268 end:0x02016e98
+    .init       start:0x02025c70 end:0x02025ca4
 
 // provisional: file name and boundaries
 src/main/code_02016e98.cpp:
@@ -182,6 +185,7 @@ src/main/code_0201da28.cpp:
 // provisional: file name and boundaries
 src/main/code_0201e64c.cpp:
     .text       start:0x0201e64c end:0x0201f2e0
+    .init       start:0x02025e7c end:0x02025ecc
 
 // provisional: file name and boundaries
 src/main/code_0201f2e0.cpp:
@@ -202,6 +206,7 @@ src/main/code_020204d0.cpp:
 // provisional: file name and boundaries
 src/main/code_02021108.cpp:
     .text       start:0x02021108 end:0x02021d78
+    .init       start:0x02025ecc end:0x02025f14
 
 // provisional: file name and boundaries
 src/main/code_02021d78.cpp:
@@ -274,3 +279,19 @@ src/main/code_02026244.cpp:
 // provisional: file name and boundaries
 src/main/code_0202509c.cpp:
     .text       start:0x0202509c end:0x02025878
+
+// provisional: file name and boundaries
+src/main/code_02025a44.cpp:
+    .init       start:0x02025a44 end:0x02025a7c
+
+// provisional: file name and boundaries
+src/main/code_02025a7c.cpp:
+    .init       start:0x02025a7c end:0x02025a80
+
+// provisional: file name and boundaries
+src/main/code_02025b08.cpp:
+    .init       start:0x02025b08 end:0x02025b0c
+
+// provisional: file name and boundaries
+src/main/code_02025f14.cpp:
+    .init       start:0x02025f14 end:0x02025f18

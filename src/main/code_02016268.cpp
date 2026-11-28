@@ -358,3 +358,5 @@ void UnkStruct_02016258::func_02016268(u32 a) {
         *d++ = v[j];
     }
 }
+
+UnkStruct_0201659c data_0208adcc;

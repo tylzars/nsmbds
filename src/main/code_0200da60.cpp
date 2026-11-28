@@ -347,11 +347,6 @@ void func_0200dee0(u8 *a, s32 b) {
     }
 }
 
-// non-matching: the fourth argument is `mov r3, #0` after `mov r2, #12`, not `ldr r3, [pc, #16]` before `mov r1, #4`; size 0x20 vs 0x24
-void func_0200debc(void) {
-    func_0207ff4c(data_02087720, 4, 12, 0);
-}
-
 void func_0200dd94(void) {
   u32 a;
   u32 b;
@@ -494,3 +489,5 @@ void func_0200da60(void) {
     func_02007684(data_02087fe0, 0x400);
     GXS_LoadOAM(data_02087fe0, 0, 0x400);
 }
+
+UnkStruct_020030d8 data_02087720[4];

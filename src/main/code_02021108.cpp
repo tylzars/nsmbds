@@ -396,3 +396,11 @@ void func_02021108(Unk02021108A *a) {
     MTX_Concat43(&m, &data_0208b6e8, &data_0208b6e8);
     func_0200b26c(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }
+
+inline UnkStruct_02003080::UnkStruct_02003080() {
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = 0;
+}
+
+UnkStruct_02003080 data_0208b4b4;

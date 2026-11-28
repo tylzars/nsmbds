@@ -398,14 +398,6 @@ void func_0200a3d0(s32 *a, s32 b) {
     }
 }
 
-void func_0200a3ac(void) {
-    func_0207ff4c((void *) 0x02086a30, 0x80, 24, (void *) func_0200a308);
-}
-
-void func_0200a388(void) {
-    func_0207ff4c((void *) 0x02085e30, 0x80, 24, (void *) func_0200a308);
-}
-
 UnkStruct_0203ab60::~UnkStruct_0203ab60() {
     mUnk_08 = 0xffff;
     mUnk_06 = 0;
@@ -440,3 +432,6 @@ void *UnkStruct_0203ab60::func_0200a234(u32 a, u32 b) {
     }
     return mUnk_14;
 }
+
+UnkStruct_0203ab60 data_02086a30[128];
+UnkStruct_0203ab60 data_02085e30[128];

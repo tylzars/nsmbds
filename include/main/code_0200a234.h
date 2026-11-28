@@ -147,8 +147,6 @@ public:
     /* 28 */ s32 mUnk_28;
 };
 
-void func_0200a388(void);
-void func_0200a3ac(void);
 void func_0200a3d0(s32 *a, s32 b);
 void func_0200a42c(s32 *a, s32 b);
 BOOL func_0200a488(u32 *a, u32 b);
