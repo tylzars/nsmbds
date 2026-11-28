@@ -4,6 +4,7 @@
 #include "registers.h"
 #include "ov009/code_020cc2e0_ov009.h"
 #include "ov009/code_020d48d8.h"
+#include "ov009/code_020d734c.h"
 #include "main/unk_types.h"
 #include "main/code_0200bed4.h"
 #include "main/code_0200aed8.h"
@@ -203,16 +204,11 @@ extern u8 data_ov009_020db744[];
 extern u8 data_ov009_020db974[];
 extern u16 data_ov009_020dbb88[];
 
-void func_ov009_020d75ac(void *a);
-void func_ov009_020d7c3c(void *a);
-void func_ov009_020d8514(void *a);
 void func_ov009_020d8bb8(void *a);
 void func_ov009_020d8f1c(void *a);
 void func_ov009_020d92d0(void *a);
 void func_ov009_020d8978(void);
-void func_ov009_020d7740(void);
 void func_ov009_020d7340(void);
-void func_ov009_020d84e4(void);
 void func_ov009_020d8cb0(void);
 void func_ov009_020d929c(void);
 void func_ov000_020a3b24(u32 a);
