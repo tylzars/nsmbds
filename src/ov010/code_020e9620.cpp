@@ -343,35 +343,35 @@ void UnkStruct_020ea010::func_ov010_020ea18c(UnkStruct_020030d8 *a, s32 b, u8 c)
     mUnk_70 = 0;
 }
 
-void func_ov010_020ea1f0(void *a) {
+void func_ov010_020ea1f0(UnkStruct_020ea010 *a) {
     func_ov010_020ebc94(a, 0x20000, 0x145);
 }
 
-void func_ov010_020ea208(void *a) {
+void func_ov010_020ea208(UnkStruct_020ea010 *a) {
     func_ov010_020ecb34(a, 0x20000, 0x145);
 }
 
-void func_ov010_020ea220(void *a) {
+void func_ov010_020ea220(UnkStruct_020ea010 *a) {
     func_ov010_020ed9dc(a, 0x20000, 0x145);
 }
 
-void func_ov010_020ea238(void *a) {
+void func_ov010_020ea238(UnkStruct_020ea010 *a) {
     func_ov010_020ee84c(a, 0x20000, 0x145);
 }
 
-void func_ov010_020ea250(void *a) {
+void func_ov010_020ea250(UnkStruct_020ea010 *a) {
     func_ov010_020ebc94(a, 0x10000, 0x28b);
 }
 
-void func_ov010_020ea268(void *a) {
+void func_ov010_020ea268(UnkStruct_020ea010 *a) {
     func_ov010_020ecb34(a, 0x10000, 0x28b);
 }
 
-void func_ov010_020ea280(void *a) {
+void func_ov010_020ea280(UnkStruct_020ea010 *a) {
     func_ov010_020ee84c(a, 0x10000, 0x28b);
 }
 
-void func_ov010_020ea298(void *a) {
+void func_ov010_020ea298(UnkStruct_020ea010 *a) {
     func_ov010_020ed9dc(a, 0x10000, 0x28b);
 }
 

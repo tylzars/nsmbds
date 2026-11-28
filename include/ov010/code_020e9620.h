@@ -1,6 +1,10 @@
 #pragma once
 
 #include "ov010/code_020e8168.h"
+#include "ov010/code_020ebc94.h"
+#include "ov010/code_020ecb34.h"
+#include "ov010/code_020ed9dc.h"
+#include "ov010/code_020ee84c.h"
 
 class UnkStruct_02126e40 : public UnkStruct_02126d18 {
 public:
@@ -30,19 +34,15 @@ extern Unk02126d18FnA data_ov010_02126f4c;
 
 BOOL func_ov010_020e9a54(void);
 UnkStruct_02126e40 *func_ov010_020e9eb0(void);
-void func_ov010_020ea1f0(void *a);
-void func_ov010_020ea208(void *a);
-void func_ov010_020ea220(void *a);
-void func_ov010_020ea238(void *a);
-void func_ov010_020ea250(void *a);
-void func_ov010_020ea268(void *a);
-void func_ov010_020ea280(void *a);
-void func_ov010_020ea298(void *a);
+void func_ov010_020ea1f0(UnkStruct_020ea010 *a);
+void func_ov010_020ea208(UnkStruct_020ea010 *a);
+void func_ov010_020ea220(UnkStruct_020ea010 *a);
+void func_ov010_020ea238(UnkStruct_020ea010 *a);
+void func_ov010_020ea250(UnkStruct_020ea010 *a);
+void func_ov010_020ea268(UnkStruct_020ea010 *a);
+void func_ov010_020ea280(UnkStruct_020ea010 *a);
+void func_ov010_020ea298(UnkStruct_020ea010 *a);
 
-void func_ov010_020ebc94(void *a, s32 b, s32 c);
-void func_ov010_020ecb34(void *a, s32 b, s32 c);
-void func_ov010_020ed9dc(void *a, s32 b, s32 c);
-void func_ov010_020ee84c(void *a, s32 b, s32 c);
 BOOL func_ov010_020f4294(UnkStruct_020ea010 *a);
 void func_ov010_020f4350(UnkStruct_020ea010 *a);
 void func_ov010_020f10c0(UnkStruct_020ea010 *a);
