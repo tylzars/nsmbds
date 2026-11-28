@@ -78,7 +78,7 @@ BOOL func_ov128_020c26c8(UnkStruct_020c2008 *a, s32 b) {
 
 void UnkStruct_020c2740::func_ov128_020c2740(UnkStruct_020c2740D *a, UnkStruct_020c2740D *b) {
     s32 l;
-    s64 c = -VEC_DotProduct(b, &mUnk_1c);
+    s64 c = -VEC_DotProduct(b, (Vec3 *) &mUnk_18.mUnk_04);
     s32 *e = mUnk_2b4;
     Vec3 *d = mUnk_134;
     s32 *k = data_ov128_020fb39c;
@@ -137,9 +137,9 @@ void UnkStruct_020c2740::func_ov128_020c2840() {
 void UnkStruct_020c2740::func_ov128_020c2a14() {
     MtxFx43 b;
     MtxFx43 a;
-    func_02044814(&data_0208b6e8, mUnk_0c.x, mUnk_0c.y, mUnk_0c.z);
+    func_02044814(&data_0208b6e8, mUnk_08.mUnk_04, mUnk_08.mUnk_08, mUnk_08.mUnk_0c);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &a);
-    func_020449f8(&data_0208b6e8, mUnk_3c.x, mUnk_3c.y, mUnk_3c.z);
+    func_020449f8(&data_0208b6e8, mUnk_38.mUnk_04, mUnk_38.mUnk_08, mUnk_38.mUnk_0c);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &b);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&a);
@@ -210,9 +210,9 @@ void UnkStruct_020c2740::func_ov128_020c2ea0() {
         mUnk_340 = 0;
         return;
     }
-    mUnk_3c.x += 128;
-    mUnk_3c.y += 128;
-    mUnk_3c.z += 128;
+    mUnk_38.mUnk_04 += 128;
+    mUnk_38.mUnk_08 += 128;
+    mUnk_38.mUnk_0c += 128;
     func_ov128_020c2840();
 }
 
@@ -228,8 +228,8 @@ void UnkStruct_020c2740::func_ov128_020c2f1c() {
     }
     mUnk_338 = mUnk_338 + mUnk_33a;
     s32 a = data_02080304[(mUnk_338 >> 4) * 2];
-    s32 b = (s32) (((s64) mUnk_1c.x * -a + 0x800) >> 12);
-    s32 c = (s32) (((s64) mUnk_1c.y * -a + 0x800) >> 12);
+    s32 b = (s32) (((s64) mUnk_18.mUnk_04 * -a + 0x800) >> 12);
+    s32 c = (s32) (((s64) mUnk_18.mUnk_08 * -a + 0x800) >> 12);
     Vec3 *e = mUnk_134;
     Vec3 *d = mUnk_74;
     s32 *f = mUnk_2b4;
@@ -255,8 +255,8 @@ void UnkStruct_020c2740::func_ov128_020c3134() {
     func_ov128_020c3350();
     mUnk_338 = mUnk_338 + mUnk_33a;
     s32 a = data_02080304[(mUnk_338 >> 4) * 2];
-    s32 b = (s32) (((s64) mUnk_1c.x * -a + 0x800) >> 12);
-    s32 c = (s32) (((s64) mUnk_1c.y * -a + 0x800) >> 12);
+    s32 b = (s32) (((s64) mUnk_18.mUnk_04 * -a + 0x800) >> 12);
+    s32 c = (s32) (((s64) mUnk_18.mUnk_08 * -a + 0x800) >> 12);
     Vec3 *e = mUnk_134;
     Vec3 *d = mUnk_74;
     s32 *f = mUnk_2b4;

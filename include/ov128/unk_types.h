@@ -154,6 +154,25 @@ void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
 s32 func_ov127_02099ae0(void);
 BOOL func_ov127_02099720(s32 a);
 void func_ov127_020998f8(void);
+void func_ov127_02098e44(UnkStruct_020bb3b4 *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov127_02099044(UnkStruct_020bb3b4 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void *data_ov127_020b4574[];
+extern void *data_ov127_020b3f74;
+extern void *data_ov128_021042d0[];
+
+typedef struct Unk020fb3dc {
+    /* 00 */ s32 mUnk_00[13];
+} Unk020fb3dc;
+extern Unk020fb3dc data_ov128_020fb3dc;
+
+typedef struct Unk020fb4a0 {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x4];
+} Unk020fb4a0;
+extern Unk020fb4a0 data_ov128_020fb4a0[];
 void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_0209d094(void *a);
 void func_ov130_02123624(void);
@@ -216,7 +235,7 @@ public:
     virtual void func_vd15();
     virtual void func_vd16();
     virtual void func_vd17();
-    virtual void func_v2();
+    virtual void func_v2(s32 a, s32 b, s32 c, s32 d);
     virtual void func_v3();
     virtual BOOL func_v4(s32 a);
     virtual void func_v5();

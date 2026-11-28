@@ -30,6 +30,8 @@ public:
 
 class UnkStruct_020c2740 {
 public:
+    UnkStruct_020c2740();
+    ~UnkStruct_020c2740();
     void func_ov128_020c2740(UnkStruct_020c2740D *a, UnkStruct_020c2740D *b);
     void func_ov128_020c2840();
     void func_ov128_020c2a14();
@@ -43,13 +45,14 @@ public:
     void func_ov128_020c3350();
 
     /* 00 */ Unk020c2740Fn mUnk_00;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ u8 pad_28[0x14];
-    /* 3c */ Vec3 mUnk_3c;
-    /* 48 */ u8 pad_48[0x28];
+    /* 08 */ UnkStruct_02039208 mUnk_08;
+    /* 18 */ UnkStruct_02039208 mUnk_18;
+    /* 28 */ UnkStruct_02039208 mUnk_28;
+    /* 38 */ UnkStruct_02039208 mUnk_38;
+    /* 48 */ UnkStruct_02039208 mUnk_48;
+    /* 58 */ UnkStruct_02039208 mUnk_58;
+    /* 68 */ Unk02044280 mUnk_68;
+    /* 6c */ Unk02044280 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ Vec3 mUnk_74[16];
     /* 134 */ Vec3 mUnk_134[16];
@@ -60,7 +63,7 @@ public:
     /* 336 */ s16 mUnk_336;
     /* 338 */ u16 mUnk_338;
     /* 33a */ u16 mUnk_33a;
-    /* 33c */ u8 pad_33c[0x2];
+    /* 33c */ u16 mUnk_33c;
     /* 33e */ u16 mUnk_33e;
     /* 340 */ u8 mUnk_340;
     /* 341 */ u8 mUnk_341;
