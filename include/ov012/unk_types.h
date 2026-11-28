@@ -42,23 +42,34 @@ public:
     /* 3b */ u8 pad_3b;
 };
 
+class UnkStruct_020ea010;
+typedef void (UnkStruct_020ea010::*Unk020ea010Fn)();
+
 class UnkStruct_020ea010 {
 public:
     void func_ov010_020ea010();
+    s32 func_ov010_020ea0f4(s32 a);
+    void func_ov010_020ea10c(UnkStruct_020030d8 *a);
+    void func_ov010_020ea2b0();
+    void func_ov010_020ea41c();
+    void func_ov010_020ea5e8();
+    void func_ov010_020ea7b4();
+    void func_ov010_020ea964();
     void func_ov010_020ea0bc(UnkStruct_020030d8 *a, u32 b);
     UnkStruct_020030d8 func_ov010_020ea120();
     void func_ov010_020ea140();
     void func_ov010_020ea18c(UnkStruct_020030d8 *a, s32 b, u8 c);
 
     /* 00 */ UnkStruct_020030d8 mUnk_00[3];
-    /* 24 */ u8 pad_24[8];
+    /* 24 */ Unk020ea010Fn mUnk_24;
     /* 2c */ UnkStruct_020030d8 mUnk_2c;
     /* 38 */ UnkStruct_020030d8 mUnk_38;
     /* 44 */ UnkStruct_020030d8 mUnk_44;
     /* 50 */ UnkStruct_020030d8 mUnk_50;
     /* 5c */ UnkStruct_020030d8 mUnk_5c;
     /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[3];
+    /* 6c */ u16 mUnk_6c;
+    /* 6e */ u8 pad_6e;
     /* 6f */ u8 mUnk_6f;
     /* 70 */ u8 mUnk_70;
     /* 71 */ u8 mUnk_71;
