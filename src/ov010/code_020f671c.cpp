@@ -1,4 +1,5 @@
 #include "ov010/code_020f671c.h"
+#include "ov010/code_020f73d8.h"
 
 void func_ov010_020f671c(void) {
     BOOL v1 = data_02085a84 != 0;

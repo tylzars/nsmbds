@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov010/code_020eab14.h"
+#include "ov010/code_020f1284.h"
 
 extern Unk020ea010Fn data_ov010_02126f54;
 extern Unk020ea010Fn data_ov010_02126f5c;
@@ -21,4 +22,3 @@ BOOL func_ov010_020f0348(UnkStruct_020ea010 *a);
 void func_ov010_020f06b8(UnkStruct_020ea010 *a);
 void func_ov010_020f06fc(UnkStruct_020ea010 *a);
 void func_ov010_020f0d40(UnkStruct_020ea010 *a);
-void func_ov010_020f1284(UnkStruct_020ea010 *a);

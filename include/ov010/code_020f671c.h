@@ -20,4 +20,3 @@ extern u8 data_ov010_021225ec[][2][2];
 
 void func_ov010_020f671c(void);
 void func_ov010_020f7324(Unk0212a86c *a, UnkStruct_02039208 *b, Unk02127324A *c, Unk02127324A *d, s32 e);
-void func_ov010_020f73d8(Unk0212a86c *a, Unk02127324A *b, Unk02127324A *c, s32 d);

@@ -39,6 +39,8 @@ class UnkStruct_021284e8 : public UnkStruct_0212c2e4 {
 public:
     UnkStruct_021284e8();
     virtual ~UnkStruct_021284e8();
+    virtual BOOL func_v0();
+    virtual void func_ov000_0209d920(BOOL a);
     virtual void func_0201ff68(s32 a);
     virtual void func_0201ff70(s32 a);
 
