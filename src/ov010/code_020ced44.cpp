@@ -385,11 +385,11 @@ BOOL UnkStruct_020cf544::func_ov010_020cf808() {
     if (v2 != 0) {
         ((UnkStruct_020abcfc *) &mUnk_1d0)
             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov010_02121440, 0, 0, 0);
-        func_ov010_020d08f8(data_ov010_02129348);
+        func_ov010_020d08f8(&data_ov010_02129348);
     } else if (mUnk_4f4 == 1) {
-        func_ov010_020d08f8(data_ov010_02129360);
+        func_ov010_020d08f8(&data_ov010_02129360);
     } else {
-        func_ov010_020d08f8(data_ov010_02129350);
+        func_ov010_020d08f8(&data_ov010_02129350);
     }
     mUnk_f0 = 0x1000;
     mUnk_f4 = 0x1000;

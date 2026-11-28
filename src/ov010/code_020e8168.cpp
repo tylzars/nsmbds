@@ -84,7 +84,7 @@ s32 UnkStruct_020e73e0::func_ov010_020e8354() {
 // non-matching: ldr r2, [r6, #52] with str r2, [sp, #16] before ldr r2, [r6, #48], not ldr r3, [r6, #52] and ldr r2,
 // [r6, #48] before both str; 4 words differ (first +0x54)
 BOOL UnkStruct_020e73e0::func_ov010_020e8410() {
-    Unk0212a704 *v3 = &data_ov010_0212a704;
+    UnkStruct_020a4820B *v3 = &data_ov010_0212a704;
     func_ov000_020a4714((u8 *) v3);
     if ((func_ov000_020a445c((UnkStruct_020a4820 *) v3, (Unk02039208 *) &mUnk_2c, &data_ov010_02121e78, 0, 0) & 1) !=
         0) {
@@ -247,7 +247,7 @@ UnkStruct_020e8aec::~UnkStruct_020e8aec() {}
 UnkStruct_020e8aec::UnkStruct_020e8aec() {}
 
 BOOL UnkStruct_020e73e0::func_ov010_020e8b74() {
-    Unk0212a704 *v3 = &data_ov010_0212a704;
+    UnkStruct_020a4820B *v3 = &data_ov010_0212a704;
     func_ov000_020a4714((u8 *) v3);
     if ((func_ov000_020a445c((UnkStruct_020a4820 *) v3, (Unk02039208 *) &mUnk_2c, &data_ov010_02121ea4, 0, 0) & 1) !=
         0) {

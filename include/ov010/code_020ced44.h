@@ -43,7 +43,7 @@ public:
 };
 
 class UnkStruct_020cf544;
-typedef void (UnkStruct_020cf544::*Unk020cf544Fn)();
+typedef BOOL (UnkStruct_020cf544::*Unk020cf544Fn)();
 
 class UnkStruct_020cf544 : public UnkStruct_020cee6c {
 public:
@@ -70,7 +70,7 @@ public:
     BOOL func_ov010_020d06a8();
     BOOL func_ov010_020d07e8();
     void func_ov010_020d08b0();
-    BOOL func_ov010_020d08f8(void *a);
+    BOOL func_ov010_020d08f8(Unk020cf544Fn *a);
 
     /* 41c */ Unk020abcfc mUnk_41c;
     /* 488 */ Unk020ab18cA mUnk_488;
@@ -115,6 +115,7 @@ extern u16 data_ov010_02121458[10];
 extern s32 data_ov010_0212146c[7];
 extern s32 data_ov010_02121488[9];
 extern u8 data_ov010_02124020[40];
-extern u8 data_ov010_02129348[8];
-extern u8 data_ov010_02129350[8];
-extern u8 data_ov010_02129360[8];
+extern Unk020cf544Fn data_ov010_02129348;
+extern Unk020cf544Fn data_ov010_02129350;
+extern Unk020cf544Fn data_ov010_02129358;
+extern Unk020cf544Fn data_ov010_02129360;

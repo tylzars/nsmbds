@@ -166,18 +166,18 @@ BOOL UnkStruct_020cf544::func_ov010_020d07e8() {
 
 void UnkStruct_020cf544::func_ov010_020d08b0() {
     if (mUnk_4e0 == 0) {
-        func_ov010_020d08f8(data_ov010_02129350);
+        func_ov010_020d08f8(&data_ov010_02129350);
     }
     (this->**mUnk_4e0)();
 }
 
-BOOL UnkStruct_020cf544::func_ov010_020d08f8(void *a) {
-    if (mUnk_4e0 != (Unk020cf544Fn *) a) {
+BOOL UnkStruct_020cf544::func_ov010_020d08f8(Unk020cf544Fn *a) {
+    if (mUnk_4e0 != a) {
         if (mUnk_4e0 != 0) {
             mUnk_510 = -1;
             (this->**mUnk_4e0)();
         }
-        mUnk_4e0 = (Unk020cf544Fn *) a;
+        mUnk_4e0 = a;
         mUnk_510 = 0;
         (this->**mUnk_4e0)();
     }

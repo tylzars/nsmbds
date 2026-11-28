@@ -51,7 +51,7 @@ BOOL UnkStruct_020e3c0c::func_ov010_020e3a8c(s8 a, UnkStruct_02039208 *b, u8 c, 
     } else {
         func_ov010_020e34b4();
     }
-    ((UnkStruct_020abcfc *) (data_ov010_0212989c + mUnk_86 * 0xb8))->func_ov000_020ab0b0();
+    data_ov010_0212989c[mUnk_86].func_ov000_020ab0b0();
     return 1;
 }
 

@@ -324,3 +324,67 @@ src/ov010/code_0211f9b4.cpp:
 // provisional: file name and boundaries
 src/ov010/code_02120eb8.cpp:
     .text       start:0x02120eb8 end:0x02121408
+
+// provisional: file name and boundaries
+src/ov010/code_02123414_ov010.cpp:
+    .init       start:0x02123414 end:0x02123418
+
+// provisional: file name and boundaries
+src/ov010/code_02123418_ov010.cpp:
+    .init       start:0x02123418 end:0x02123498
+
+// provisional: file name and boundaries
+src/ov010/code_02123498_ov010.cpp:
+    .init       start:0x02123498 end:0x02123528
+
+// provisional: file name and boundaries
+src/ov010/code_02123528_ov010.cpp:
+    .init       start:0x02123528 end:0x02123698
+
+// provisional: file name and boundaries
+src/ov010/code_02123698_ov010.cpp:
+    .init       start:0x02123698 end:0x021237e8
+
+// provisional: file name and boundaries
+src/ov010/code_021237e8_ov010.cpp:
+    .init       start:0x021237e8 end:0x0212380c
+
+// provisional: file name and boundaries
+src/ov010/code_0212380c_ov010.cpp:
+    .init       start:0x0212380c end:0x02123864
+
+// provisional: file name and boundaries
+src/ov010/code_02123864_ov010.cpp:
+    .init       start:0x02123864 end:0x02123918
+
+// provisional: file name and boundaries
+src/ov010/code_02123918_ov010.cpp:
+    .init       start:0x02123918 end:0x02123a14
+
+// provisional: file name and boundaries
+src/ov010/code_02123a14_ov010.cpp:
+    .init       start:0x02123a14 end:0x02123a18
+
+// provisional: file name and boundaries
+src/ov010/code_02123a18_ov010.cpp:
+    .init       start:0x02123a18 end:0x02123a3c
+
+// provisional: file name and boundaries
+src/ov010/code_02123a3c_ov010.cpp:
+    .init       start:0x02123a3c end:0x02123a84
+
+// provisional: file name and boundaries
+src/ov010/code_02123a84_ov010.cpp:
+    .init       start:0x02123a84 end:0x02123ac8
+
+// provisional: file name and boundaries
+src/ov010/code_02123ac8_ov010.cpp:
+    .init       start:0x02123ac8 end:0x02123acc
+
+// provisional: file name and boundaries
+src/ov010/code_02123acc_ov010.cpp:
+    .init       start:0x02123acc end:0x02123ad0
+
+// provisional: file name and boundaries
+src/ov010/code_02123ad0_ov010.cpp:
+    .init       start:0x02123ad0 end:0x02123bbc

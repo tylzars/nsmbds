@@ -19,8 +19,8 @@ extern Unk020e73e0Fn data_ov010_02126b0c;
 extern Unk020e73e0Fn data_ov010_02126b14;
 extern Unk020e73e0Fn data_ov010_02126b34;
 extern Unk020e73e0Fn data_ov010_02126b3c;
-extern UnkStruct_0201d9b8 data_ov010_0212a6d0;
-extern UnkStruct_020a94c8 data_ov010_0212a7b4;
+extern UnkStruct_0201d9b8B data_ov010_0212a6d0;
+extern UnkStruct_020a94c8B data_ov010_0212a7b4;
 
 UnkStruct_02126b90 *func_ov010_020e9310(void);
 UnkStruct_02126bf4 *func_ov010_020e933c(void);

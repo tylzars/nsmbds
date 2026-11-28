@@ -211,7 +211,7 @@ void func_ov010_0210aef4(Unk02020608 *a, s32 *b, s32 c, s32 d) {
     UnkStruct_020391e8 v1(*b, func_ov011_0212b210(a, 0x3000));
     ((UnkStruct_0209a0f4 *) a)->func_v29(&v1, c);
     if (d != 0) {
-        func_ov010_0210b06c((UnkStruct_02039208 *) &data_ov010_0212afe0);
+        func_ov010_0210b06c(&data_ov010_0212afe0);
     }
 }
 
