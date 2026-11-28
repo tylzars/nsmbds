@@ -778,6 +778,8 @@ public:
     BOOL func_ov127_0209e7d0();
     void func_ov127_0209e8bc();
     void func_ov127_0209eb84();
+    void func_ov127_0209de3c();
+    void func_ov127_0209df2c();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 pad_04[0x20];

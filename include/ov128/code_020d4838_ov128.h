@@ -192,6 +192,7 @@ extern Unk020d5a10Fn data_ov128_02105f4c[];
 
 class UnkStruct_020d5a10 : public UnkStruct_020bb3b4 {
 public:
+    UnkStruct_020d5a10();
     virtual ~UnkStruct_020d5a10();
     virtual void func_vd5(s32 a);
     void func_ov128_020d5bd8(s32 a);
@@ -244,6 +245,7 @@ public:
     void func_ov128_020d8e20(s32 a);
     BOOL func_ov128_020d8f3c();
     BOOL func_ov128_020d8f8c();
+    BOOL func_ov128_020d8fd4();
 
     /* 2520 */ Unk020d5a10B mUnk_2520[16];
     /* 2660 */ Unk020d5a10C mUnk_2660[2];
