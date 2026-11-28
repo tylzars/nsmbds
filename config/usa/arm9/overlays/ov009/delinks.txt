@@ -64,3 +64,23 @@ src/ov009/code_020d9e28.cpp:
 // provisional: file name and boundaries
 src/ov009/code_020d9f00.cpp:
     .init       start:0x020d9f00 end:0x020d9f70
+
+// provisional: file name and boundaries
+src/ov009/code_020d9f70.cpp:
+    .init       start:0x020d9f70 end:0x020da3b8
+
+// provisional: file name and boundaries
+src/ov009/code_020da3b8.cpp:
+    .init       start:0x020da3b8 end:0x020da4a8
+
+// provisional: file name and boundaries
+src/ov009/code_020da4a8.cpp:
+    .init       start:0x020da4a8 end:0x020da518
+
+// provisional: file name and boundaries
+src/ov009/code_020da518.cpp:
+    .init       start:0x020da518 end:0x020da570
+
+// provisional: file name and boundaries
+src/ov009/code_020da570.cpp:
+    .init       start:0x020da570 end:0x020da5e0
