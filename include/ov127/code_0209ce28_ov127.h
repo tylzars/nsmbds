@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_0209b898_ov127.h"
+#include "main/code_020a0edc.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200da60.h"
 #include "main/code_02006b64.h"
@@ -28,6 +29,7 @@ public:
     void func_ov127_0209d094();
     void func_ov127_0209d2b8();
     void func_ov127_0209dc5c();
+    void func_ov127_0209f7d4();
 
     /* 00 */ MtxFx43 mUnk_00;
     /* 30 */ u8 pad_30[0x30];
@@ -42,16 +44,6 @@ class UnkStruct_0209dc3c : public UnkStruct_02124c48D {
 public:
     UnkStruct_0209dc3c() {}
     virtual ~UnkStruct_0209dc3c() {}
-};
-
-class UnkStruct_020391f8 {
-public:
-    UnkStruct_020391f8() {}
-    virtual ~UnkStruct_020391f8() {}
-
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
 };
 
 typedef struct Unk020b1a3cB {
