@@ -279,7 +279,7 @@ extern "C" {
 }
 struct Unk02021bf0;
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
-void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, u32 d, s8 e, u32 f);
+void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
 void func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 void func_ov011_0212bd68(UnkStruct_0209a0f4 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_0209a0f4 *a, s32 b);
