@@ -384,7 +384,7 @@ BOOL UnkStruct_020ce6c4::func_ov009_020ce6c4() {
     return 0;
 }
 
-BOOL func_ov009_020ce6f0(void) {
+BOOL UnkStruct_020ce6c4::func_ov009_020ce6f0() {
     Unk020d963c v1 = data_ov009_020d963c;
     return func_020217a0(v1.mUnk_00, data_0208b4e8[0], data_0208b4f4[0]) != -1;
 }
