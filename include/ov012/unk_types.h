@@ -55,6 +55,16 @@ public:
     void func_ov010_020ea5e8();
     void func_ov010_020ea7b4();
     void func_ov010_020ea964();
+    void func_ov010_020eab14();
+    void func_ov010_020eacd8();
+    void func_ov010_020eae98();
+    void func_ov010_020eb04c();
+    void func_ov010_020eb1f4();
+    void func_ov010_020eb6bc();
+    void func_ov010_020eb7bc();
+    void func_ov010_020eb8dc();
+    void func_ov010_020eba0c();
+    void func_ov010_020ebb54();
     void func_ov010_020ea0bc(UnkStruct_020030d8 *a, u32 b);
     UnkStruct_020030d8 func_ov010_020ea120();
     void func_ov010_020ea140();
