@@ -32,11 +32,11 @@ BOOL func_ov011_0212c8dc(Unk02020608 *a) {
 }
 
 BOOL func_ov011_0212c8cc(UnkStruct_020986e0 *a) {
-    return a->mUnk_7a0 & 0x20;
+    return ((Unk02020608 *) a)->mUnk_7a0 & 0x20;
 }
 
 BOOL func_ov011_0212c8bc(UnkStruct_020986e0 *a) {
-    return a->mUnk_7a0 & 0x10;
+    return ((Unk02020608 *) a)->mUnk_7a0 & 0x10;
 }
 
 BOOL func_ov011_0212c8ac(Unk02020608 *a) {

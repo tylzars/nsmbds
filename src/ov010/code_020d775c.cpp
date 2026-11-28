@@ -2,6 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
+
 inline UnkStruct_0212509c::UnkStruct_0212509c() {}
 
 void UnkStruct_02124f7c::func_ov010_020d775c(u32 a) {
@@ -209,8 +211,6 @@ UnkStruct_02124f7c *func_ov010_020d7dd4(void) {
     return new UnkStruct_02124f7c();
 }
 
-// non-matching: bl to the base destructor straight after str r1, [r4], with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_0212509c::~UnkStruct_0212509c() {}
 
 BOOL UnkStruct_0212509c::func_ov010_020d7ec0() {
@@ -279,8 +279,6 @@ UnkStruct_0212509c *func_ov010_020d809c(void) {
     return new UnkStruct_0212509c();
 }
 
-// non-matching: bl to the base destructor straight after str r1, [r4, #1016], with no second str to [r4] and none of
-// the eight stores from [r4, #924] to [r4, #780]; size 0x58 vs 0x84 (D1), 0x60 vs 0x8c (D0)
 UnkStruct_02125228::~UnkStruct_02125228() {}
 
 void UnkStruct_02125228::func_ov010_020d81dc(s32 a) {

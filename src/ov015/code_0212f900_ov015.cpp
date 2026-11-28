@@ -3,14 +3,15 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {
+}
+
 inline UnkStruct_020030d8::~UnkStruct_020030d8() {
 }
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {
 }
 
-// non-matching: no ldr r1, [pc] of a second word and no str r1, [r4] before the stores to [r4, #924] to [r4, #876]; str r1, [r4, #1732], str r0, [r4, #1624],
-// str r2, [r4, #1432] and str r1, [r4, #1520], not str r0, str r2, str r1 and str r2 there; size 0xf8 vs 0xfc (D1) and 0x100 vs 0x104 (D0)
 UnkStruct_0213473c::~UnkStruct_0213473c() {
 }
 

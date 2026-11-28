@@ -3,6 +3,9 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {
+}
+
 
 inline UnkStruct_021388a8::UnkStruct_021388a8() {
     func_ov000_020a4868(mUnk_aec);
@@ -23,7 +26,7 @@ static inline BOOL func_ov013_02137d88_inline(u16 a) {
 }
 
 static inline BOOL func_ov013_02137e38_inline(UnkStruct_020986e0 *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+    return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;
 }
 
 static inline void func_ov013_02138dec_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
@@ -164,8 +167,6 @@ BOOL func_ov013_02138c7c(UnkStruct_021388a8 *a) {
     return 0;
 }
 
-// non-matching: no str r1, [r4] (r1 from ldr r1, [pc, #68]) between the bl at +0x2c and the store to [r4, #924];
-// size 0x78 vs 0x84 (D1) and 0x80 vs 0x8c (D0)
 UnkStruct_02138b6c::~UnkStruct_02138b6c() {
 }
 
@@ -173,14 +174,10 @@ BOOL func_ov013_02138b64(UnkStruct_021388a8 *a) {
     return 0;
 }
 
-// non-matching: add r0, r4, #780 and bl for each of the members at +0x30c, +0x31c, +0x35c, +0x36c, +0x378, +0x384, +0x390 and +0x39c,
-// and a bl for each of the four members at +0xa6c .. +0xa9c, not str r1, [r4, #2668] and the three following stores; size 0x148 vs 0xe0
 UnkStruct_021388a8 *func_ov013_02138a84() {
     return new UnkStruct_021388a8();
 }
 
-// non-matching: add r0, r4, #780 and bl for each of the members at +0x30c, +0x31c, +0x35c, +0x36c, +0x378, +0x384, +0x390 and +0x39c,
-// and a bl for each of the four members at +0xa6c .. +0xa9c, not str r1, [r4, #2668] and the three following stores; size 0x148 vs 0xe0
 UnkStruct_021388a8 *func_ov013_021389a4() {
     return new UnkStruct_021388a8();
 }
@@ -188,8 +185,6 @@ UnkStruct_021388a8 *func_ov013_021389a4() {
 UnkStruct_0212fae0::UnkStruct_0212fae0() {
 }
 
-// non-matching: add r0, r4, #780 and bl for each of the members at +0x30c, +0x31c, +0x35c, +0x36c, +0x378, +0x384, +0x390 and +0x39c,
-// and a bl for each of the four members at +0xa6c .. +0xa9c, not str r1, [r4, #2668] and the three following stores; size 0x148 vs 0xe0
 UnkStruct_021388a8 *func_ov013_021388a8() {
     return new UnkStruct_021388a8();
 }
@@ -297,7 +292,7 @@ void func_ov013_021383dc(UnkStruct_021388a8 *a, Unk02099b6c *b, UnkStruct_020205
     if (a->mUnk_ab5 != 0) {
         return;
     }
-    switch (((UnkStruct_020986e0 *) c)->mUnk_7ac) {
+    switch (((Unk02020608 *) c)->mUnk_7ac) {
     case 3:
         if (func_ov013_02138388(a, b, 1) == 1) {
             a->mUnk_ab5 = 1;
@@ -330,7 +325,7 @@ BOOL func_ov013_02138388(UnkStruct_021388a8 *a, Unk02099b6c *b, s32 c) {
 
 void func_ov013_02138154(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
     ((UnkStruct_020986e0 *) a)->func_ov000_0209ab90(6, 0, 0x18000, data_02085a7c);
-    if (((UnkStruct_020986e0 *) b)->mUnk_778 & 0x800000) {
+    if (((Unk02020608 *) b)->mUnk_778 & 0x800000) {
         func_02012398(0x14e, (Unk02012038 *) &a->mUnk_5c);
     }
     func_02012398(222, (Unk02012038 *) &a->mUnk_5c);

@@ -311,7 +311,7 @@ void UnkStruct_ov017_0212f900::func_ov017_02132888() {
 // not `add r1, sp, #32` with the stores at [sp, #32]
 // through [sp, #44] and `str r3, [sp, #20]`; 11 words differ
 void UnkStruct_ov017_0212f900::func_ov017_02132bcc(Unk02099b6c *a, UnkStruct_020986e0 *b) {
-    s8 s = b->mUnk_7ac;
+    s8 s = ((Unk02020608 *) b)->mUnk_7ac;
     if (func_ov017_021325a4_inline(s, 3)) {
         mUnk_582 = b->mUnk_11e;
         mUnk_11e = b->mUnk_11e;
@@ -325,7 +325,7 @@ void UnkStruct_ov017_0212f900::func_ov017_02132bcc(Unk02099b6c *a, UnkStruct_020
     }
     s32 f = 0;
     if (func_ov017_021325a4_inline(s, 4)) {
-        if ((b->mUnk_778 & 0x800000) != 0) {
+        if ((((Unk02020608 *) b)->mUnk_778 & 0x800000) != 0) {
             f = 1;
         }
     }

@@ -394,15 +394,15 @@ BOOL UnkStruct_020986e0::func_ov000_0209f6c4() {
 
 void UnkStruct_020986e0::func_ov000_0209f574(UnkStruct_020986e0 *a) {
     mUnk_11e = a->mUnk_11e;
-    if (a->mUnk_7b7 < 10) {
-        a->mUnk_7b7++;
+    if (((Unk02020608 *) a)->mUnk_7b7 < 10) {
+        ((Unk02020608 *) a)->mUnk_7b7++;
     }
-    a->mUnk_7b8++;
-    a->mUnk_7b8 = a->mUnk_7b8 % 4;
-    if (a->mUnk_7b7 > 8) {
-        a->mUnk_7b7 = 8;
+    ((Unk02020608 *) a)->mUnk_7b8++;
+    ((Unk02020608 *) a)->mUnk_7b8 = ((Unk02020608 *) a)->mUnk_7b8 % 4;
+    if (((Unk02020608 *) a)->mUnk_7b7 > 8) {
+        ((Unk02020608 *) a)->mUnk_7b7 = 8;
     }
-    func_ov000_0209ab90(a->mUnk_7b7, 0, 0x18000, mUnk_11e);
+    func_ov000_0209ab90(((Unk02020608 *) a)->mUnk_7b7, 0, 0x18000, mUnk_11e);
     {
         UnkStruct_02039208 v;
         s32 e = (mUnk_390.mUnk_08 + mUnk_39c.mUnk_08) >> 1;

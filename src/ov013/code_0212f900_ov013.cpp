@@ -3,6 +3,9 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {
+}
+
 BOOL UnkStruct_021388a8::func_ov013_02130e34() {
     return func_020433f8((s16 *) &mUnk_ad2, -0x800, 0x400);
 }
@@ -446,8 +449,6 @@ s32 UnkStruct_021388a8::func_ov013_0212fafc() {
 UnkStruct_0212fae0::~UnkStruct_0212fae0() {
 }
 
-// non-matching: no ldr r1 of a second word and no str r1, [r4] before the five stores to [r4, #924] to [r4, #876]; those use r1 and
-// the three stores to [r4, #860], [r4, #796] and [r4, #780] use r0, not r0 and r1; size 0xe0 vs 0xec (D1) and 0xe8 vs 0xf4 (D0)
 UnkStruct_021388a8::~UnkStruct_021388a8() {
     func_ov000_020ab110(&mUnk_c4c);
     func_ov000_020a484c(mUnk_b9c);

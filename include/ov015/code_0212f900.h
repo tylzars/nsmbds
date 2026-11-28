@@ -24,7 +24,7 @@ class UnkStruct_0213473c;
 
 typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
 
-class UnkStruct_0213473c : public UnkStruct_020a11a8 {
+class UnkStruct_0213473c : public UnkStruct_020986e0 {
 public:
     static void *operator new(unsigned long size) {
         return _ZN18UnkStruct_0201325cnwEm(size);
@@ -68,26 +68,6 @@ public:
     BOOL func_ov015_021343b8();
     void func_ov015_02134400();
 
-    /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mUnk_31c;
-    /* 32c */ u8 pad_32c[8];
-    /* 334 */ u64 mUnk_334;
-    /* 33c */ u8 pad_33c[0x34c - 0x33c];
-    /* 34c */ s32 mUnk_34c;
-    /* 350 */ u8 pad_350[0x35c - 0x350];
-    /* 35c */ UnkStruct_02039208 mUnk_35c;
-    /* 36c */ UnkStruct_020391e8 mUnk_36c;
-    /* 378 */ UnkStruct_020391e8 mUnk_378;
-    /* 384 */ UnkStruct_020391e8 mUnk_384;
-    /* 390 */ UnkStruct_020391e8 mUnk_390;
-    /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ u8 pad_3a8[0x3b4 - 0x3a8];
-    /* 3b4 */ s32 mUnk_3b4;
-    /* 3b8 */ u8 pad_3b8[0x3bc - 0x3b8];
-    /* 3bc */ u16 mUnk_3bc;
-    /* 3be */ u8 pad_3be[0x3e6 - 0x3be];
-    /* 3e6 */ u8 mUnk_3e6;
-    /* 3e7 */ u8 pad_3e7[0x3f4 - 0x3e7];
     /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
     /* 4b8 */ UnkStruct_020030e8 mUnk_4b8;
     /* 528 */ UnkStruct_020030e8 mUnk_528;

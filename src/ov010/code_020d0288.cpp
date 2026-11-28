@@ -2,6 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
+
 // non-matching: v1 in lr and this in r4, not v1 in r4 and this in r5; push {r4, lr} and sub sp, sp, #24, not push {r4,
 // r5, lr} and sub sp, sp, #28; 20 words differ (first +0x0)
 void UnkStruct_020cf544::func_ov010_020d0288() {
@@ -231,19 +233,12 @@ void func_ov010_020d0984(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
     v1->mUnk_3e2 = v2->func_ov000_020a0444(v1);
 }
 
-// non-matching: bl _ZN18UnkStruct_02039208C1Ev after each add r0, r4 for #1204 and #1220 and a third bl after add r0,
-// r4 for #1236, not str r1, [r4, #1204], str r1, [r4, #1220] and str r0, [r4, #1236]; no first vtable str r1, [r4] and
-// no str r2, [r4, #1012] before the bl _ZN11Unk020abcfcC1Ev; 12 words differ (first +0x18)
 UnkStruct_020cf544 *func_ov010_020d0aac(void) {
     return new UnkStruct_020cf544();
 }
 
-// non-matching: no ldr r1, [pc] and str r1, [r4] between the str to [r4, #1012] and the five stores to [r4, #924] to
-// [r4, #876]; size 0x54 vs 0x60 (D1), 0x5c vs 0x68 (D0)
 UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
 
-// non-matching: no ldr r1, [pc] and str r1, [r4] between the bl _ZN18UnkStruct_020194e0D1Ev and the five stores to [r4,
-// #924] to [r4, #876]; size 0x74 vs 0x80 (D1), 0x7c vs 0x88 (D0)
 UnkStruct_020d0be4::~UnkStruct_020d0be4() {}
 
 Unk0204ccec *func_ov010_020d0cec(UnkStruct_02039208 *a) {

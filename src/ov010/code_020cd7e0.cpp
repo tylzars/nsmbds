@@ -2,6 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
+
 void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
     s32 v = mUnk_c0;
     v = v - ((v >> 3) + 0x200);
@@ -407,8 +409,6 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();
 }
 
-// non-matching: no ldr r1, [pc] and str r1, [r4] between the bl _ZN18UnkStruct_02019948D1Ev and the five stores to [r4,
-// #924] to [r4, #876]; size 0x68 vs 0x74 (D1), 0x70 vs 0x7c (D0)
 UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
 
 // non-matching: str r1, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r1, not after them with the

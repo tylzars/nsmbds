@@ -14,7 +14,7 @@
 class UnkStruct_02125228;
 typedef void (UnkStruct_02125228::*Unk02125228Fn)();
 
-class UnkStruct_02125228 : public UnkStruct_020a11a8 {
+class UnkStruct_02125228 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02125228();
     virtual BOOL func_ov010_020d8248();
@@ -23,7 +23,6 @@ public:
     void func_ov010_020d8488();
     void func_ov010_020d9dcc(Unk02125228Fn *a);
 
-    /* 30c */ u8 pad_30c[0x3f4 - 0x30c];
     /* 3f4 */ void *mUnk_3f4;
     /* 3f8 */ UnkStruct_02039208 mUnk_3f8;
     /* 408 */ UnkStruct_02039208 mUnk_408;

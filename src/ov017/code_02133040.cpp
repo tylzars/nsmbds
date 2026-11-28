@@ -3,8 +3,9 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-// non-matching: no ldr r1, [pc] and str r1, [r4] after the bl, no five stores to [r4, #924] to [r4, #876] and no three stores to
-// [r4, #860], [r4, #796] and [r4, #780] before mov r0, r4 and bl _ZN18UnkStruct_020a11a8D2Ev; size 0x3c vs 0x78 (D1) and 0x44 vs 0x80 (D0)
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {
+}
+
 UnkStruct_02133d1c::~UnkStruct_02133d1c() {
 }
 

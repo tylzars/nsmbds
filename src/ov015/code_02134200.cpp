@@ -62,11 +62,9 @@ void UnkStruct_0213473c::func_ov015_02134400() {
     mUnk_598.func_0201c01c();
 }
 
-inline UnkStruct_0213473c::UnkStruct_0213473c() {
+inline UnkStruct_0213473c::UnkStruct_0213473c() : mUnk_658(0) {
 }
 
-// non-matching: eight add r0, r4, #780 to #924 and bl pairs before the add r0, r4, #1012 call
-// and twelve ldr r0, add r0, r4, r0 and bl pairs from +0x68, not three such pairs and nine str stores into [r4, #1560] to [r4, #1820]; size 0x138 vs 0xa4
 UnkStruct_0213473c *func_ov015_02134444() {
     return new UnkStruct_0213473c();
 }

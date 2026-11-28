@@ -2,6 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
+
 BOOL UnkStruct_020d5240::func_ov010_020d5358() {
     if (mUnk_4e4 != 0) {
         mUnk_41c.func_ov000_020ab350();
@@ -26,7 +28,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d5398() {
     mUnk_407[1] = -1;
     *(u8 *) ((u8 *) this + 0x3e0) = 0;
     *(u8 *) ((u8 *) this + 0x3e1) = 0;
-    mUnk_3ca = 0;
+    mUnk_3c6[2] = 0;
     return 1;
 }
 
@@ -138,14 +140,10 @@ BOOL UnkStruct_020d5240::func_ov010_020d5750(Unk020d5240Fn a, u8 b) {
     return 1;
 }
 
-// non-matching: bl at +0x34 after add r0, r4, r0, with no str to [r4, #1012] or [r4, #1188] and one str r1, [r4], not
-// two; size 0x50 vs 0x64
 UnkStruct_020d5240 *func_ov010_020d5830(void) {
     return new UnkStruct_020d5240();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_021246e8::~UnkStruct_021246e8() {}
 
 // non-matching: the ldrh of [r0, #2], [r0, #2] and [r0, #6] go to r1, lr and ip, not r3, ip and r3; the strh to [sp,
@@ -191,8 +189,6 @@ UnkStruct_021246e8 *func_ov010_020d5ac4(void) {
     return new UnkStruct_021246e8();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_02124814::~UnkStruct_02124814() {}
 
 // non-matching: lsl #12 into r1, lsr #8 into r0 and the add and strh to [sp, #6] on r1, not lsl into r0, lsr into r1
@@ -252,8 +248,6 @@ UnkStruct_02124814 *func_ov010_020d5db8(void) {
     return new UnkStruct_02124814();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_02124958::~UnkStruct_02124958() {}
 
 BOOL UnkStruct_02124958::func_ov010_020d5ea4() {
@@ -334,8 +328,6 @@ UnkStruct_02124958 *func_ov010_020d6198(void) {
     return new UnkStruct_02124958();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_02124a78::~UnkStruct_02124a78() {}
 
 BOOL UnkStruct_02124a78::func_ov010_020d6284() {
@@ -362,8 +354,6 @@ UnkStruct_02124a78 *func_ov010_020d634c(void) {
     return new UnkStruct_02124a78();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_02124b98::~UnkStruct_02124b98() {}
 
 BOOL UnkStruct_02124b98::func_ov010_020d6438() {
@@ -395,8 +385,6 @@ UnkStruct_02124b98 *func_ov010_020d64f8(void) {
     return new UnkStruct_02124b98();
 }
 
-// non-matching: one str r1, [r4] then bl to the base destructor, with no second str to [r4] and none of the eight
-// stores from [r4, #924] to [r4, #780]; size 0x20 vs 0x5c (D1), 0x28 vs 0x64 (D0)
 UnkStruct_02124cb8::~UnkStruct_02124cb8() {}
 
 BOOL UnkStruct_02124cb8::func_ov010_020d65e4() {
@@ -455,6 +443,4 @@ UnkStruct_02124cb8 *func_ov010_020d67a0(void) {
     return new UnkStruct_02124cb8();
 }
 
-// non-matching: bl to the base destructor straight after str r1, [r4, #1024], with no second str to [r4] and none of
-// the eight stores from [r4, #924] to [r4, #780]; size 0x50 vs 0x7c (D1), 0x58 vs 0x84 (D0)
 UnkStruct_02124f7c::~UnkStruct_02124f7c() {}

@@ -3,6 +3,9 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {
+}
+
 static inline void func_ov013_02139e40_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
     v->mUnk_04 = a;
     v->mUnk_08 = b;
@@ -22,7 +25,7 @@ static inline BOOL func_ov013_02139c88_inline_s8(s8 a) {
 }
 
 static inline BOOL func_ov013_02139c88_inline_79c(UnkStruct_020986e0 *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+    return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;
 }
 
 static inline BOOL func_ov013_0213a1f4_inline(void (UnkStruct_0213b30c::**a)(s32), void (UnkStruct_0213b30c::**b)(s32)) {
@@ -87,9 +90,9 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a1d8() {
 UnkStruct_0213b30c::~UnkStruct_0213b30c() {
 }
 
-// non-matching: add r0, r4, #780 and a bl for each of the members at +0x30c, +0x31c, +0x35c, +0x36c, +0x378, +0x384, +0x390, +0x39c,
-// and add r0, r4, r0 and a bl for each of +0x484, +0x4cc, +0x4d8, not str r0, [r4, #1228] and str r0, [r4, #1240] after the +0x484 bl;
-// size 0xa8 vs 0x58
+inline UnkStruct_02138b6c::UnkStruct_02138b6c() : mUnk_4cc(0), mUnk_4d8(0) {
+}
+
 UnkStruct_02138b6c *func_ov013_0213a090() {
     return new UnkStruct_02138b6c();
 }
@@ -157,7 +160,7 @@ s32 func_ov013_02139c88(UnkStruct_021388a8 *a) {
                 func_02012398(0x125, (Unk02012038 *) &a->mUnk_5c);
                 return 1;
             }
-            if (func_ov013_02139c88_inline_s8(p->mUnk_7ac) != 0) {
+            if (func_ov013_02139c88_inline_s8(((Unk02020608 *) p)->mUnk_7ac) != 0) {
                 func_02012398(0x125, (Unk02012038 *) &a->mUnk_5c);
                 return 1;
             }

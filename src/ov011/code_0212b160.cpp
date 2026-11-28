@@ -525,7 +525,7 @@ void func_ov011_0212bbcc(Unk02020608 *a) {
 }
 
 s32 func_ov011_0212bba4(UnkStruct_020986e0 *a) {
-    if (a->mUnk_778 & 0x400000) {
+    if (((Unk02020608 *) a)->mUnk_778 & 0x400000) {
         if (a->mUnk_b8 != 0) {
             return 2;
         }

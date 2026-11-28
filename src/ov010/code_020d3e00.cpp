@@ -2,6 +2,12 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
+
+inline UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
+
+inline UnkStruct_020d0be4::~UnkStruct_020d0be4() {}
+
 void UnkStruct_020d0be4::func_ov010_020d3e00() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
@@ -598,24 +604,14 @@ BOOL func_ov010_020d4fd8(void) {
     return 1;
 }
 
-// non-matching: one str r0, [r4] after the bl at +0x14, with no add r0, r4, #1016 or add r0, r4, #1184 before a bl and
-// no str to [r4, #1352] or [r4, #1368]; size 0x2c vs 0x60
 UnkStruct_020d5120 *func_ov010_020d506c(void) {
     return new UnkStruct_020d5120();
 }
 
-// non-matching: bl after each of add r0, r4, #780, #796, #860, #876, #888, #900, #912, #924, #1016 and #1184, and two
-// more bl after add r0, r4, r0, with no str to [r4, #1352] or [r4, #1368]; size 0x9c vs 0x54
 UnkStruct_020d0be4 *func_ov010_020d50cc(void) {
     return new UnkStruct_020d0be4();
 }
 
-// non-matching: str r1, [r4] then one bl to the base destructor, with no str to [r4, #1368] or [r4, #1352], no bl for
-// the members at [r4, #1184] or [r4, #1016], no str from [r4, #924] to [r4, #780]; size 0x1c vs 0x8c (D1), 0x24 vs 0x94
-// (D0)
 UnkStruct_020d5120::~UnkStruct_020d5120() {}
 
-// non-matching: bl _ZN18UnkStruct_020cee6cD2Ev after bl _ZN11Unk020abcfcD1Ev, not bl 0x20a11a8, with no str to [r4,
-// #1012], no second or third str to [r4] and no str from [r4, #924] to [r4, #780]; size 0x3c vs 0x88 (D1), 0x44 vs 0x90
-// (D0)
 UnkStruct_020d5240::~UnkStruct_020d5240() {}

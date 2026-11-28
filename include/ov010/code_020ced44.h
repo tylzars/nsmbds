@@ -12,8 +12,9 @@
 #include "code_01ffef50.h"
 #include "code_0204c568.h"
 
-class UnkStruct_020cee6c : public UnkStruct_020a11a8 {
+class UnkStruct_020cee6c : public UnkStruct_020986e0 {
 public:
+    UnkStruct_020cee6c() : mUnk_3f4(0) {}
     virtual ~UnkStruct_020cee6c();
     void func_ov010_020cee6c();
     void func_ov010_020ceec8();
@@ -22,22 +23,6 @@ public:
     void func_ov010_020cf040(u32 a);
     void func_ov010_020cf0f0(UnkStruct_020986e0 *a);
 
-    /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mUnk_31c;
-    /* 32c */ u8 pad_32c[0x35c - 0x32c];
-    /* 35c */ UnkStruct_02039208 mUnk_35c;
-    /* 36c */ UnkStruct_020391e8 mUnk_36c;
-    /* 378 */ UnkStruct_020391e8 mUnk_378;
-    /* 384 */ UnkStruct_020391e8 mUnk_384;
-    /* 390 */ UnkStruct_020391e8 mUnk_390;
-    /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ u8 pad_3a8[0x3ca - 0x3a8];
-    /* 3ca */ u16 mUnk_3ca;
-    /* 3cc */ u8 pad_3cc[0x3d3 - 0x3cc];
-    /* 3d3 */ u8 mUnk_3d3;
-    /* 3d4 */ u8 pad_3d4[0x3dd - 0x3d4];
-    /* 3dd */ u8 mUnk_3dd;
-    /* 3de */ u8 pad_3de[0x3f4 - 0x3de];
     /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
     /* 400 */ s32 mUnk_400;
     /* 404 */ u8 mUnk_404;
@@ -62,7 +47,7 @@ typedef void (UnkStruct_020cf544::*Unk020cf544Fn)();
 
 class UnkStruct_020cf544 : public UnkStruct_020cee6c {
 public:
-    UnkStruct_020cf544() {}
+    UnkStruct_020cf544() : mUnk_4d4(0) {}
     virtual ~UnkStruct_020cf544();
     BOOL func_ov010_020cf674();
     void func_ov010_020cf698();

@@ -38,23 +38,13 @@ struct Unk02123c90 {
     /* 02 */ u8 pad_02[10];
 };
 
-class UnkStruct_020ce83c : public UnkStruct_020a11a8 {
+class UnkStruct_020ce83c : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_020ce83c();
     virtual BOOL func_ov010_020ce92c();
     virtual void func_ov010_020ceac4();
     virtual void func_ov010_020ceac0();
 
-    /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mUnk_31c;
-    /* 32c */ u8 pad_32c[0x35c - 0x32c];
-    /* 35c */ UnkStruct_02039208 mUnk_35c;
-    /* 36c */ UnkStruct_020391e8 mUnk_36c;
-    /* 378 */ UnkStruct_020391e8 mUnk_378;
-    /* 384 */ UnkStruct_020391e8 mUnk_384;
-    /* 390 */ UnkStruct_020391e8 mUnk_390;
-    /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ u8 pad_3a8[0x3f4 - 0x3a8];
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020391e8 mUnk_484;
     /* 490 */ UnkStruct_020391e8 mUnk_490;
@@ -63,7 +53,7 @@ public:
     /* 49e */ u8 pad_49e[2];
 };
 
-class UnkStruct_020cee34 : public UnkStruct_020a11a8 {
+class UnkStruct_020cee34 : public UnkStruct_020986e0 {
 public:
     UnkStruct_020cee34();
     virtual ~UnkStruct_020cee34();
@@ -72,18 +62,6 @@ public:
     virtual void func_ov010_020ceccc();
     virtual void func_ov010_020cecc8();
 
-    /* 30c */ UnkStruct_02039208 mUnk_30c;
-    /* 31c */ UnkStruct_02039208 mUnk_31c;
-    /* 32c */ u8 pad_32c[0x35c - 0x32c];
-    /* 35c */ UnkStruct_02039208 mUnk_35c;
-    /* 36c */ UnkStruct_020391e8 mUnk_36c;
-    /* 378 */ UnkStruct_020391e8 mUnk_378;
-    /* 384 */ UnkStruct_020391e8 mUnk_384;
-    /* 390 */ UnkStruct_020391e8 mUnk_390;
-    /* 39c */ UnkStruct_020391e8 mUnk_39c;
-    /* 3a8 */ u8 pad_3a8[0x3d2 - 0x3a8];
-    /* 3d2 */ u8 mUnk_3d2;
-    /* 3d3 */ u8 pad_3d3[0x3f4 - 0x3d3];
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ u8 pad_49c[2];
     /* 49e */ s16 mUnk_49e;
