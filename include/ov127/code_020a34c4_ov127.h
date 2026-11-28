@@ -16,6 +16,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02021108.h"
 #include "main/code_02022a50.h"
+#include "main/code_020a0edc.h"
 #include "code_01ffc918.h"
 #include "code_01ffc9dc.h"
 #include "code_02043380.h"
@@ -30,6 +31,7 @@ typedef void (UnkStruct_020a4bb0::*Unk020a4bb0Fn)();
 class UnkStruct_020a4bb0 : public UnkStruct_0209fd28 {
 public:
     UnkStruct_020a4bb0();
+    ~UnkStruct_020a4bb0();
     virtual UnkStruct_02039208 *func_v0();
     virtual UnkStruct_02039208 *func_v1();
     virtual BOOL func_v2();
@@ -55,9 +57,7 @@ public:
 
     /* 18 */ UnkStruct_02039208 mUnk_18;
     /* 28 */ UnkStruct_02039208 mUnk_28;
-    /* 38 */ u8 pad_38[0x6];
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ u8 pad_40[0x4];
+    /* 38 */ UnkStruct_020391f8 mUnk_38;
     /* 44 */ s16 mUnk_44;
     /* 46 */ u8 pad_46[0x1];
     /* 47 */ u8 mUnk_47;
@@ -71,12 +71,6 @@ public:
 };
 
 extern UnkStruct_020a4bb0 *data_ov127_020b8778;
-
-typedef struct Unk020b8794 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Unk0205a70c *mUnk_04;
-} Unk020b8794;
-extern Unk020b8794 data_ov127_020b8794;
 
 typedef struct Unk020a8558 {
     /* 00 */ s32 mUnk_00;
@@ -116,5 +110,3 @@ void func_ov127_020a3720();
 BOOL func_ov127_020a37fc(UnkStruct_020a4bb0 *a, s32 b);
 void func_ov127_020a39cc(UnkStruct_020a4bb0 *a);
 void func_ov127_020a3b14(UnkStruct_020a4bb0 *a);
-void func_ov127_020a4c58(s32 a, s32 b);
-void func_ov127_020a4e04(s32 a, s32 b);

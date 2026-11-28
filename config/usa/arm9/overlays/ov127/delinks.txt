@@ -68,3 +68,29 @@ src/ov127/code_020a2064_ov127.cpp:
 // provisional: file name and boundaries
 src/ov127/code_020a34c4_ov127.cpp:
     .text       start:0x020a34c4 end:0x020a4948
+
+// provisional: file name and boundaries
+src/ov127/code_020a4948_ov127.cpp:
+    .text       start:0x020a4948 end:0x020a4bf4
+    .init       start:0x020a8fa4 end:0x020a90d0
+
+// provisional: file name and boundaries
+src/ov127/code_020a4bf4_ov127.cpp:
+    .text       start:0x020a4bf4 end:0x020a4f6c
+    .init       start:0x020a90d0 end:0x020a9120
+
+// provisional: file name and boundaries
+src/ov127/code_020a4f6c_ov127.cpp:
+    .text       start:0x020a4f6c end:0x020a5390
+
+// provisional: file name and boundaries
+src/ov127/code_020a6bd0_ov127.cpp:
+    .text       start:0x020a6bd0 end:0x020a6ce0
+
+// provisional: file name and boundaries
+src/ov127/code_020a8774_ov127.cpp:
+    .init       start:0x020a8774 end:0x020a8788
+
+// provisional: file name and boundaries
+src/ov127/code_020a8f40_ov127.cpp:
+    .init       start:0x020a8f40 end:0x020a8fa4

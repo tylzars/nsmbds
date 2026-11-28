@@ -10,32 +10,25 @@
 #include "code_0204430c.h"
 #include "code_0205a70c.h"
 #include "code_02057b94.h"
+#include "code_0206c648.h"
 
 class UnkStruct_02099be0;
 class UnkStruct_020b7260;
 
-typedef struct Unk020b6f58 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_02099be0 *mUnk_04;
-} Unk020b6f58;
-extern Unk020b6f58 data_ov127_020b6f58;
-
 typedef struct Unk020b88a4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
+    /* 00 */ Unk0206c890 mUnk_00;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ void *mUnk_20;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
-    /* 28 */ void *mUnk_28;
+    /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
+    /* 34 */ void *mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ u8 mUnk_3c;
+    /* 3d */ u8 mUnk_3d;
 } Unk020b88a4;
 extern Unk020b88a4 data_ov127_020b88a4;
 
@@ -57,6 +50,7 @@ public:
 
     /* 04 */ UnkStruct_02099be0 *mUnk_04;
 };
+extern UnkStruct_02099640 data_ov127_020b6f58;
 
 class UnkStruct_02099be0 : public UnkStruct_0203d2d0 {
 public:
@@ -302,14 +296,13 @@ extern Unk020a710c data_ov127_020a6e0c[][4];
 extern MtxFx43 data_ov127_020a6ddc;
 
 
-typedef struct Unk020b8818 Unk020b8818;
-extern Unk020b8818 *data_ov127_020b8818;
-
-typedef struct Unk020b881c Unk020b881c;
-extern Unk020b881c *data_ov127_020b881c;
-
-typedef struct Unk020b88f0 Unk020b88f0;
-extern Unk020b88f0 *data_ov127_020b88f0;
+extern s32 data_ov127_020b8818;
+extern void **data_ov127_020b881c;
+extern void *data_ov127_020b381c[];
+extern s32 data_ov127_020b88f0;
+extern Unk020b88a4 *data_ov127_020b88ec;
+extern s8 *data_ov127_020b88d8;
+extern u8 data_ov127_020b88fc[4];
 
 extern s32 data_ov127_020b6f70;
 
@@ -466,6 +459,28 @@ public:
         func_ov130_021249d8(this);
     }
 };
+
+class UnkStruct_02124a5cB : public Unk0204430c {
+public:
+    UnkStruct_02124a5cB(u32 a);
+    ~UnkStruct_02124a5cB();
+};
+
+class UnkStruct_021249ecB : public Unk0204430c {
+public:
+    UnkStruct_021249ecB(u32 a);
+    ~UnkStruct_021249ecB();
+};
+
+extern UnkStruct_02124a5cB data_ov127_020b8670;
+extern UnkStruct_021249ecB data_ov127_020b8668;
+extern UnkStruct_02124a5cB data_ov127_020b87ac;
+extern UnkStruct_021249ecB data_ov127_020b87b4;
+extern UnkStruct_021249ecB data_ov127_020b87bc;
+extern UnkStruct_021249ecB data_ov127_020b8794;
+extern UnkStruct_021249ecB data_ov127_020b878c;
+extern UnkStruct_021249ecB data_ov127_020b879c;
+extern UnkStruct_021249ecB data_ov127_020b87a4;
 
 extern MtxFx44 data_027e00d0;
 extern MtxFx43 data_027e0114;

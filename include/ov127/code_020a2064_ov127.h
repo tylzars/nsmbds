@@ -5,6 +5,7 @@
 #include "ov127/code_0209b898_ov127.h"
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/code_020a34c4_ov127.h"
+#include "ov127/code_020a4bf4_ov127.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 #include "code_01ffc918.h"
@@ -25,11 +26,6 @@ extern Unk020a04a4Fn data_ov127_020b1bdc;
 extern Unk020a04a4Fn data_ov127_020b1be4;
 extern Unk020a04a4Fn data_ov127_020b1bec;
 
-extern Unk0204430c data_ov127_020b8668;
-extern Unk0204430c data_ov127_020b8670;
-
 void func_ov127_020a32c0(s32 a);
 void func_ov127_020a3400();
 void func_ov127_020a3458();
-void func_ov127_020a4bf4();
-void func_ov127_020a4c24();
