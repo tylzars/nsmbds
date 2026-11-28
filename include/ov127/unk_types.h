@@ -278,6 +278,10 @@ extern s32 data_ov127_020b8788;
 extern u8 data_ov127_020b88e4;
 
 extern s32 data_ov127_020b88f4;
+extern s32 data_ov127_020b88e8;
+extern s32 data_ov127_020b88f8;
+extern s32 data_ov127_020b8900;
+extern s32 data_ov127_020b8904;
 
 extern s32 data_ov127_020b1c0c;
 
