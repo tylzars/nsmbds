@@ -38,13 +38,8 @@ void func_ov010_020fd6b8(Unk02020608 *a);
 BOOL func_ov010_0211ed40(Unk02020608 *a, s32 b);
 BOOL func_ov010_0211f83c(Unk02020608 *a);
 void func_ov010_02107e44(Unk02020608 *a, s32 b);
-void func_ov010_020ff2d4(Unk02020608 *a);
-void func_ov010_020ff1c8(Unk02020608 *a);
 void func_ov010_02101a94(Unk02020608 *a);
-void func_ov010_02100558(Unk02020608 *a, s32 b);
 void func_ov010_02102e68(Unk02020608 *a);
-void func_ov010_02100418(Unk02020608 *a);
-void func_ov010_020ff6d0(Unk02020608 *a);
 
 UnkStruct_02127840 *func_ov010_020fc95c(void);
 UnkStruct_02039208 func_ov010_020fca8c(s32 a);
