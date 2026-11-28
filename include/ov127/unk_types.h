@@ -4,6 +4,10 @@
 #include "main/code_020249dc.h"
 #include "main/code_0200bed4.h"
 #include "main/code_020030d8.h"
+#include "main/code_02018b1c.h"
+#include "code_0204430c.h"
+#include "code_0205a70c.h"
+#include "code_02057b94.h"
 
 class UnkStruct_02099be0;
 class UnkStruct_020b7260;
@@ -332,3 +336,70 @@ void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
 s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g, u16 h);
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 extern u8 data_ov127_020b6f77[];
+
+class UnkStruct_02124c48D {
+public:
+    UnkStruct_02124c48D();
+    virtual ~UnkStruct_02124c48D();
+    void func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
+    void func_ov130_02124bf8(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
+
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+};
+
+class UnkStruct_0212509cD {
+public:
+    UnkStruct_0212509cD();
+    virtual ~UnkStruct_0212509cD();
+    virtual void func_v2();
+    virtual void func_v3(s32 a);
+    virtual void func_v4();
+    virtual void func_v5(s32 a);
+    void func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f);
+    void func_ov130_02124e34();
+    BOOL func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+
+    /* 04 */ u8 pad_04[0x2c];
+    /* 30 */ void *mUnk_30;
+    /* 34 */ u8 pad_34[0x24];
+    /* 58 */ Unk0205a094 *mUnk_58;
+    /* 5c */ s32 mUnk_5c;
+    /* 60 */ MtxFx43 mUnk_60;
+    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 9c */ void *mUnk_9c;
+    /* a0 */ void *mUnk_a0;
+    /* a4 */ u8 pad_a4[0x28];
+};
+
+void func_ov130_021232a8(s32 a);
+void func_ov130_02124a5c(void *a, u32 b);
+void func_ov130_021249ec(void *a, u32 b);
+void func_ov130_02124a48(Unk0204430c *a);
+void func_ov130_021249d8(Unk0204430c *a);
+NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
+void *func_ov130_021249cc(Unk0204430c *a);
+void func_ov130_02125470(UnkStruct_0212509cD *a, void (*b)(NNSG3dRS *), u8 *c, u32 d, u32 e);
+
+class UnkStruct_02124a5c : public Unk0204430c {
+public:
+    UnkStruct_02124a5c(u32 a) {
+        func_ov130_02124a5c(this, a);
+    }
+    ~UnkStruct_02124a5c() {
+        func_ov130_02124a48(this);
+    }
+};
+
+class UnkStruct_021249ec : public Unk0204430c {
+public:
+    UnkStruct_021249ec(u32 a) {
+        func_ov130_021249ec(this, a);
+    }
+    ~UnkStruct_021249ec() {
+        func_ov130_021249d8(this);
+    }
+};
+
+extern MtxFx44 data_027e00d0;
+extern MtxFx43 data_027e0114;

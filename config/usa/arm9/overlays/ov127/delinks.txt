@@ -24,3 +24,15 @@ src/ov127/code_0209b898_ov127.cpp:
 // provisional: file name and boundaries
 src/ov127/code_0209c96c_ov127.cpp:
     .text       start:0x0209c96c end:0x0209ce00
+
+// provisional: file name and boundaries
+src/ov127/code_0209ce00_ov127.cpp:
+    .text       start:0x0209ce00 end:0x0209ce28
+
+// provisional: file name and boundaries
+src/ov127/code_0209ce28_ov127.cpp:
+    .text       start:0x0209ce28 end:0x0209dcac
+
+// provisional: file name and boundaries
+src/ov127/code_0209dcac_ov127.cpp:
+    .text       start:0x0209dcac end:0x0209e264
