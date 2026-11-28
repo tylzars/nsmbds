@@ -46,6 +46,7 @@ public:
 class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020ee2dc();
+    BOOL func_ov008_020e1b60();
 
     /* 120 */ UnkStruct_02018fb8 mUnk_120;
     /* 1e4 */ UnkStruct_02039208 mUnk_1e4;
@@ -69,6 +70,14 @@ public:
     BOOL func_ov008_020e06f4();
     void func_ov008_020e0634();
     BOOL func_ov008_020e0834(s32 a);
+    void func_ov008_020e0730();
+    BOOL func_ov008_020e0760();
+    void func_ov008_020e0768();
+    BOOL func_ov008_020e090c();
+    BOOL func_ov008_020e0914();
+    BOOL func_ov008_020e09ac();
+    BOOL func_ov008_020e09c8();
+    BOOL func_ov008_020e0a24();
 
     /* c4 */ u8 pad_c4[0x20];
     /* e4 */ UnkStruct_02039208 mUnk_e4;
