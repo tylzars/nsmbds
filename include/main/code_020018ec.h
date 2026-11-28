@@ -53,6 +53,7 @@ void func_0200566c(u32 a);
 void func_0200564c(u32 a);
 void func_0200562c(u32 a);
 void func_0200567c(void);
+void func_02024ab8(void);
 void func_02024ad0(void *a);
 void func_0202337c(u32 a);
 BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e);
