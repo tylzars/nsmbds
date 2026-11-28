@@ -64,7 +64,7 @@ void *func_02044a8c(s32 a, u32 b);
 void *func_02044a6c(u32 a);
 void func_02044a50(void *a);
 void func_02044a24(MtxFx43 *a, s32 b, s32 c, s32 d);
-void func_020449f8(MtxFx43 *a);
+void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_0204496c(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_020448e0(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_020448b4(MtxFx43 *a, s32 b);

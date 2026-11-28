@@ -27,6 +27,9 @@ typedef struct Unk020ea678 {
 
 class Unk020ee2dcA {
 public:
+    Unk020ee2dcA() {
+        ((UnkStruct_020076ac *) this)->func_02008558();
+    }
     ~Unk020ee2dcA() {
         func_0201413c((UnkStruct_020076ac *) this);
     }
@@ -43,22 +46,53 @@ public:
     /* 00 */ u8 pad_00[0x20];
 };
 
+class Unk020ee2dcC {
+public:
+    /* 00 */ UnkStruct_02018fb8 mUnk_00;
+    /* c4 */ UnkStruct_02039208 mUnk_c4;
+    /* d4 */ u8 pad_d4[0x8];
+    /* dc */ Unk020ee2dcA mUnk_dc;
+};
+
+class Unk020ee2dcD {
+public:
+    /* 00 */ UnkStruct_02018fb8 mUnk_00;
+    /* c4 */ Unk020ee2dcB mUnk_c4;
+    /* e4 */ UnkStruct_02039208 mUnk_e4;
+    /* f4 */ u8 pad_f4[0x8];
+};
+
+class Unk020ee2dcE {
+public:
+    /* 00 */ UnkStruct_020194e0 mUnk_00;
+    /* a8 */ UnkStruct_020194e0 mUnk_a8;
+    /* 150 */ UnkStruct_02018c3c mUnk_150;
+    /* 17c */ u8 pad_17c[0x20];
+};
+
 class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020ee2dc();
-    BOOL func_ov008_020e1b60();
+    virtual BOOL func_ov008_020e1bf0();
+    virtual s32 func_v1();
+    virtual void func_v2(s32 a);
+    virtual BOOL func_ov008_020e1b60();
+    virtual s32 func_v4();
+    virtual void func_v5();
+    virtual BOOL func_ov008_020e1bc0();
+    virtual s32 func_v7();
+    virtual void func_v8();
+    virtual BOOL func_ov008_020e1b90();
+    virtual s32 func_v10();
+    virtual void func_v11();
+    virtual void func_v12();
+    virtual s32 func_v13(s32 a, s32 b);
+    virtual s32 func_v14(s32 a, s32 b);
+    virtual BOOL func_ov008_020e1c5c();
 
-    /* 120 */ UnkStruct_02018fb8 mUnk_120;
-    /* 1e4 */ UnkStruct_02039208 mUnk_1e4;
-    /* 1f4 */ u8 pad_1f4[0x8];
-    /* 1fc */ Unk020ee2dcA mUnk_1fc;
-    /* 7c4 */ UnkStruct_02018fb8 mUnk_7c4;
-    /* 888 */ Unk020ee2dcB mUnk_888;
-    /* 8a8 */ UnkStruct_02039208 mUnk_8a8;
-    /* 8b8 */ u8 pad_8b8[0x8];
-    /* 8c0 */ UnkStruct_020194e0 mUnk_8c0;
-    /* 968 */ UnkStruct_020194e0 mUnk_968;
-    /* a10 */ UnkStruct_02018c3c mUnk_a10;
+    /* 120 */ Unk020ee2dcC mUnk_120;
+    /* 7c4 */ Unk020ee2dcD mUnk_7c4;
+    /* 8c0 */ Unk020ee2dcE mUnk_8c0;
 };
 
 class UnkStruct_020e0590 : public UnkStruct_02018fb8 {

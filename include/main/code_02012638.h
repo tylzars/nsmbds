@@ -172,7 +172,7 @@ u8 func_02012a78(u32 a, u8 b);
 void func_02012a98(u32 a, u32 b, u32 c);
 void func_02012abc(Unk02012abc *a);
 void func_02012d6c(u32 a);
-void func_02012d70(void);
+u32 func_02012d70(u32 a, Unk02088bdc *b);
 u32 func_02012d98(u32 a, Unk02088bdc *b);
 void func_02012da4(void);
 u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c);

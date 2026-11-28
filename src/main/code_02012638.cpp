@@ -173,14 +173,12 @@ u32 func_02012d98(u32 a, Unk02088bdc *b) {
     return func_02012f24(a, b);
 }
 
-// non-matching: mov r0, #0 and mov r1, r0 before the bx ip with the stores through r0 (str r0, [r2, #32]),
-// not mov r3, #0 with the stores through r3 and no mov r0, #0 or mov r1, r0; size 0x2c vs 0x28
-void func_02012d70(void) {
+u32 func_02012d70(u32 a, Unk02088bdc *b) {
     data_02088bdc.mUnk_20 = 0;
     data_02088bdc.mUnk_24 = 0;
     data_02088bdc.mUnk_28 = 0;
     data_02088bdc.mUnk_2c = 0;
-    func_02012d98(0, 0);
+    return func_02012d98(a, b);
 }
 
 void func_02012d6c(u32 a) {

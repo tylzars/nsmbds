@@ -106,7 +106,7 @@ BOOL func_ov008_020df0bc(void);
 void func_ov008_020df0d8(void);
 void func_ov008_020df110(void);
 void func_ov008_020df378(void);
-void func_ov008_020e1ef0(void);
+BOOL func_ov008_020e1ef0(void);
 void func_ov008_020e2584(void);
 void func_ov008_020e2640(void);
 void func_ov008_020e29b4(void);

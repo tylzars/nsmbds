@@ -14,7 +14,7 @@ extern MtxFx43 data_0208022c;
 extern s16 data_02080304[];
 
 void func_020045ec(void);
-void func_01ffbc3c(MtxFx43 *a);
+void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_01ffbc90(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
@@ -181,11 +181,11 @@ void func_02044a24(MtxFx43 *a, s32 b, s32 c, s32 d) {
     MTX_Concat43(&e, a, a);
 }
 
-void func_020449f8(MtxFx43 *a) {
-    MtxFx43 b;
+void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d) {
+    MtxFx43 e;
 
-    func_01ffbc3c(&b);
-    MTX_Concat43(&b, a, a);
+    func_01ffbc3c(&e, b, c, d);
+    MTX_Concat43(&e, a, a);
 }
 
 void func_0204496c(MtxFx43 *a, s32 b, s32 c, s32 d) {

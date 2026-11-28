@@ -10,13 +10,7 @@
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
 
-typedef struct Unk020ee48c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-} Unk020ee48c;
-extern Unk020ee48c data_ov008_020ee48c;
+extern UnkStruct_02039208 data_ov008_020ee48c;
 
 typedef struct Unk020ee49c {
     /* 00 */ s32 mUnk_00;
@@ -429,11 +423,8 @@ extern s32 data_ov008_020ee8c8;
 
 extern s32 data_ov008_020ee8cc;
 
-typedef struct Unk020f15b8 Unk020f15b8;
-extern Unk020f15b8 *data_ov008_020f15b8;
+extern s32 data_ov008_020f15b8;
 
-typedef struct Unk020f15c0 Unk020f15c0;
-extern Unk020f15c0 *data_ov008_020f15c0;
+extern void *data_ov008_020f15c0;
 
-typedef struct Unk020f1648 Unk020f1648;
-extern Unk020f1648 *data_ov008_020f1648;
+extern s32 data_ov008_020f1648;
