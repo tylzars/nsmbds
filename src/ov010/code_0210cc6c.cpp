@@ -76,7 +76,7 @@ BOOL func_ov010_0210ce70(Unk02020608 *a) {
 }
 
 // non-matching: mUnk_7a0 loaded into r3 and data_ov011_0212e238[a->mUnk_2bd] into r0, not r0 and r1; the ands uses r3,
-// r0 where the target has r1, r0; 3 words differ (first +0xb0)
+// r0 vs r1, r0; 3 words differ (first +0xb0)
 BOOL func_ov010_0210ceec(Unk02020608 *a) {
     switch (a->mUnk_b9e) {
         case 0:

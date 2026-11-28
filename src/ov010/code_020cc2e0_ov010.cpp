@@ -10,7 +10,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cc2f8() {
 }
 
 // non-matching: the second expression ends in lsl r1, r2, #3, sub r0, r1, r0, sub r0, r6, r0, not rsb r3, r6, #0 before
-// it and rsb r0, r0, #0, add r0, r0, r1 after it; lsl r3, r0, #1 and ldr r1, [sp, #32] where the target has lsl r1, r0,
+// it and rsb r0, r0, #0, add r0, r0, r1 after it; lsl r3, r0, #1 and ldr r1, [sp, #32] vs lsl r1, r0,
 // #1 and ldr r0, [sp, #32]; size 0xd0 vs 0xd4
 void UnkStruct_020cc2e0B::func_ov010_020cc32c(s32 *a, s32 *b, u16 *c, s32 d) {
     Unk020cc4cc *p = mUnk_10;
@@ -199,7 +199,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
 }
 
 // non-matching: the sum of f and MUL_FIXED12_ROUNDED(mUnk_480 - e, 12) is in r4, not r6, and the umull with the 0xf85
-// word uses r6, r5 where the target has r5, r4 (umull r6, r5, r4, r1, not umull r5, r4, r6, r1); 8 words differ (first
+// word uses r6, r5 vs r5, r4 (umull r6, r5, r4, r1, not umull r5, r4, r6, r1); 8 words differ (first
 // +0xc8)
 void UnkStruct_020cc2e0B::func_ov010_020cca2c() {
     s32 e, m;
@@ -279,7 +279,7 @@ void UnkStruct_020ccb50::func_ov010_020ccc80(UnkStruct_02039208 *a) {
     mUnk_e2 = 0;
 }
 
-// non-matching: rsb r1, r2, #16384 and mov r4, #16384 where the target has mov r3, #16384, sub r1, r3, r2 and mov r4,
+// non-matching: rsb r1, r2, #16384 and mov r4, #16384 vs mov r3, #16384, sub r1, r3, r2 and mov r4,
 // r3; sub sp, sp, #12, not sub sp, sp, #36; smull/adds/adc temporaries and the loop registers rotate (smull r4, r3, r6,
 // r3 against smull r3, r4, r5, r3); size 0x220 vs 0x224
 void UnkStruct_020ccb50::func_ov010_020cccf8() {
@@ -354,7 +354,7 @@ void UnkStruct_020ccb50::func_ov010_020ccfc0() {
 void UnkStruct_020ccb50::func_ov010_020cd098() {}
 
 // non-matching: ldr ip, [r0, #180] and sub r3, r3, #4096 in place, not ldr lr, [r0, #180] and sub ip, r3, #4096;
-// the lsl #11 and asr #16 pairs use ip, r3, lr where the target uses r3, ip, r3; 7 words differ (first +0x38)
+// the lsl #11 and asr #16 pairs use ip, r3, lr vs r3, ip, r3; 7 words differ (first +0x38)
 void UnkStruct_020ccb50::func_ov010_020cd09c() {
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_VTX_16 = 0x40000080;
@@ -392,9 +392,9 @@ void UnkStruct_020ccb50::func_ov010_020cd14c() {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: ldr r4, [r3, #8] and add r1, ip, #4096 where the target has ldr r1, [r3, #8] and add r4, ip, #4096; add
-// lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 where the
-// target uses r1, r4, r2, ip, r2 in other order; 15 words differ (first +0x98)
+// non-matching: ldr r4, [r3, #8] and add r1, ip, #4096 vs ldr r1, [r3, #8] and add r4, ip, #4096; add
+// lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 vs
+// r1, r4, r2, ip, r2 in other order; 15 words differ (first +0x98)
 void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     Unk020cccf8 *e = func_ov010_020f4800((Unk020cccf8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
     s32 z = a->mUnk_0c;

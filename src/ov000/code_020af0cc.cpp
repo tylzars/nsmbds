@@ -117,7 +117,7 @@ void func_ov000_020b02ac(u16 a) {
 }
 
 // non-matching: v1 (ldrh from data_ov000_020cacbc) in r0 and v in ip, not ip and r0;
-// the t sums use r4 and ip where the target uses ip and r0 (and r4, r3, #240 vs and ip, r3, #240); 88 words differ
+// the t sums use r4 and ip vs ip and r0 (and r4, r3, #240 vs and ip, r3, #240); 88 words differ
 u16 func_ov000_020aff70(Unk020af0cc *a, u16 b, u16 c, u16 d) {
     u32 k;
     u16 v1;

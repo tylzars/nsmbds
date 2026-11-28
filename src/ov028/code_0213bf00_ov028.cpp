@@ -21,7 +21,7 @@ BOOL UnkStruct_021413e4::func_v3() {
 
 void UnkStruct_021413e4::func_v12() {}
 
-// non-matching: ldr r2 and mvn r1, #21 where the target has ldr r1 and mvn r2, #21; strh r1, [sp, #26] before str r2,
+// non-matching: ldr r2 and mvn r1, #21 vs ldr r1 and mvn r2, #21; strh r1, [sp, #26] before str r2,
 // [sp, #44] and strh r3, [sp, #24], not after both; 5 words differ (first +0x84)
 void UnkStruct_021413e4::func_ov010_020cecc8() {
     UnkStruct_02039208 v1;

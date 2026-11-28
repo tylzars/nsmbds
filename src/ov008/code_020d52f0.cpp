@@ -1,7 +1,7 @@
 #include "ov008/code_020d52f0.h"
 
 // non-matching: e in r2 and f in r1 (ldrb r2, [r1, #552] before asr r1, r1, #12), not e in r0 and f in r2 (ldrb r0,
-// [r0, #552] after asr r2, r2, #12); the temporaries after it use r0/r1 where the target uses r1/r2 (ldrmi r1, [sp,
+// [r0, #552] after asr r2, r2, #12); the temporaries after it use r0/r1 vs r1/r2 (ldrmi r1, [sp,
 // #76], not ldrmi r2); 96 words differ (first +0x22c)
 void UnkStruct_020d2264::func_ov008_020d52f0() {
     if (data_ov008_020ee3d0 == 0) {

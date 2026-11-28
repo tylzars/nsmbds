@@ -4,7 +4,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
 // non-matching: a in r6, b in r5, c in r4 and d in sl, not sl, r9, r8 and r7,
-// with the temporaries in r9, r8 and r7 where the target has r6, r4 and r5 (add r9, r6, ip vs add r6, sl, ip);
+// with the temporaries in r9, r8 and r7 vs r6, r4 and r5 (add r9, r6, ip vs add r6, sl, ip);
 // at +0x320 add r8, r6, #1280 and add r9, r8, r0, lsl #2, not mov r3, #256 and add r1, r1, #1280; size 0xa78 vs 0xaa0
 void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     UnkStruct_02039208 v;
