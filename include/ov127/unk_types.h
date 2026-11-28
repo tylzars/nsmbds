@@ -172,7 +172,7 @@ public:
     /* 2e */ s16 mUnk_2e[6];
     /* 3a */ s16 mUnk_3a;
     /* 3c */ s16 mUnk_3c;
-    /* 3e */ u8 pad_3e[0x2];
+    /* 3e */ s16 mUnk_3e;
     /* 40 */ s16 mUnk_40;
     /* 42 */ u8 mUnk_42;
     /* 43 */ u8 mUnk_43;
@@ -181,6 +181,21 @@ public:
     /* 48 */ Unk0200bed4A mUnk_48[32];
 };
 
+typedef struct Unk020a6d00 {
+    /* 00 */ s32 mUnk_00[3];
+} Unk020a6d00;
+extern Unk020a6d00 data_ov127_020a6d00;
+extern Unk020b7260Fn data_ov127_020b7024[16];
+extern Unk020b7260Fn data_ov127_020b70a4[16];
+extern Unk020b7260Fn data_ov127_020b7124[16];
+extern Unk0200bed4A *data_ov127_020b71a4[];
+extern Unk0200bed4A *data_ov127_020b2208[];
+extern Unk0200bed4A *data_ov127_020b2218[];
+extern Unk0200bed4A *data_ov127_020b22c8[];
+extern const u8 *data_ov127_020b1910[];
+extern Unk020b7260Fn data_ov127_020b1790;
+extern Unk020b7260Fn data_ov127_020b1830;
+extern Unk020b7260Fn data_ov127_020b1840;
 extern Unk020b7260Fn data_ov127_020b1780;
 extern Unk020b7260Fn data_ov127_020b1788;
 extern Unk020b7260Fn data_ov127_020b17a8;
