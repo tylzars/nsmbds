@@ -5,17 +5,10 @@
 #include "types.h"
 #include "ov000/code_02099b6c.h"
 #include "main/code_02013c00.h"
+#include "main/code_0201f624.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020076ac.h"
 #include "code_02066e98.h"
-
-struct Unk0209b040A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ void *mUnk_08;
-};
 
 struct Unk0209b040B {
     /* 00 */ s16 mUnk_00;
@@ -118,7 +111,6 @@ extern Unk0209b040B data_ov000_020c529c[];
 extern u16 data_ov000_020c22b8[];
 extern u16 data_ov000_020c4ee0[];
 extern u8 data_ov000_020c1ff0[];
-extern Unk0209b040A *data_0208b1a0[];
 extern u32 data_0208b220[];
 extern u32 data_0208b2a0[];
 extern UnkStruct_020076ac data_02088f48;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov000/unk_types.h"
+#include "ov000/code_020c4608.h"
 #include "types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0201da28.h"
@@ -203,9 +204,7 @@ struct Unk020bbbdcA {
     /* a944 */ u8 pad_a944[0xc];
 };
 
-struct Unk020bbbdcQ {
-    /* 00 */ void (Unk020bbbdcA::*mUnk_00)(u32);
-};
+typedef void (Unk020c356cA::*Unk020bbbdcFn)(u32);
 
 struct Unk020bbbdcT {
     /* 0 */ s32 mUnk_0;
@@ -252,7 +251,6 @@ extern s32 data_02085c34;
 extern s32 data_02085c2c;
 extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020cadac[];
-extern Unk020bbbdcQ data_ov000_020cbd60[];
 extern s32 data_ov000_020c7b48[];
 extern s32 data_02085a7c;
 extern s32 data_ov000_020ca8b4;

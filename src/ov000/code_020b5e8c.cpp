@@ -584,7 +584,7 @@ void UnkStruct_020b5ad8::func_ov000_020b5e8c(s32 a, s32 b) {
     s32 t0;
     s32 t1;
     u8 **v2;
-    Unk020b2408C *z;
+    UnkStruct_02039208 *z;
 
     p = &data_ov000_020cacd4[b];
     n = *p;

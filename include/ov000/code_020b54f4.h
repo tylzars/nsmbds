@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov000/unk_types.h"
+#include "ov000/code_020c356c.h"
 #include "types.h"
 #include "unk_types.h"
 #include "code_0204baf0.h"
@@ -128,9 +129,8 @@ public:
     /* 0xa940 */ s32 mUnk_a940;
 };
 
-typedef void (UnkStruct_020b4d94::*Unk020b54f4Fn)(Unk020b4d94A *);
+typedef void (Unk020c356cA::*Unk020b54f4Fn)(Unk020b4d94A *);
 
-extern Unk020b54f4Fn data_ov000_020cb640[];
 extern s32 data_02085a84;
 extern u16 data_ov000_020cacbc;
 extern u16 data_ov000_020c77d8[];

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200aed8.h"
+#include "main/code_0201cd7c.h"
 struct Unk020391e8;
 
 struct Unk0201c1e4A {
@@ -10,28 +11,8 @@ struct Unk0201c1e4A {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk0201c1e4C {
-    /* 000 */ u8 pad_000[0x11c];
-    /* 11c */ u8 mUnk_11c;
-};
-
-struct Unk0201c1e4B {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk0201c1e4C *mUnk_04;
-    /* 08 */ u8 pad_08[0x10];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[4];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x18];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[4];
-    /* 4c */ s16 mUnk_4c;
-    /* 4e */ u16 mUnk_4e;
-    /* 50 */ u8 pad_50[3];
-    /* 53 */ u8 mUnk_53;
-    /* 54 */ u8 pad_54[0x14];
+struct Unk0201c1e4B : Unk0201cd7c {
+    /* 58 */ u8 pad_58[0x10];
     /* 68 */ Unk0201c1e4A mUnk_68;
     /* 70 */ u8 pad_70[4];
     /* 74 */ s32 mUnk_74;
@@ -52,7 +33,7 @@ public:
     BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
 
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk0201c1e4C *mUnk_04;
+    /* 04 */ Unk0201d174 *mUnk_04;
     /* 08 */ UnkStruct_02039208 *mUnk_08;
     /* 0c */ u8 pad_0c[4];
     /* 10 */ Unk0201c1e4B *mUnk_10;
@@ -68,7 +49,6 @@ public:
 };
 
 extern s32 data_0208ae98;
-extern Unk0201c1e4B *data_0208ae8c;
 
 extern "C" {
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);

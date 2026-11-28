@@ -2,9 +2,10 @@
 
 #include "types.h"
 
-class Unk020c4608A;
-typedef void (Unk020c4608A::*Unk020c4608Fn)();
+class Unk020c356cA;
+typedef void (Unk020c356cA::*Unk020c4608Fn)();
 
+extern Unk020c4608Fn data_ov000_020cbd60[76];
 extern Unk020c4608Fn data_ov000_020c9360;
 extern Unk020c4608Fn data_ov000_020c9358;
 extern Unk020c4608Fn data_ov000_020c9350;

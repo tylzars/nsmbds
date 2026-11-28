@@ -267,7 +267,7 @@ void func_ov000_020ad06c(Unk020bbbdcA *a) {
     u8 j;
     u8 k;
     Unk020ac7bcC *p;
-    Unk020b2408C *c;
+    UnkStruct_02039208 *c;
 
     for (i = 0; i < 16; i++) {
         for (j = 3; (j & 0x80) == 0; j--) {
@@ -296,7 +296,7 @@ void func_ov000_020ad06c(Unk020bbbdcA *a) {
             func_ov000_020adc74(a, (Unk020bbbdcD *) &v, i);
             func_ov000_020adb50(a, i);
             func_ov000_020adadc(a, i);
-            func_ov000_020b88bc(a, (Unk020bbbdcD *) &v, (UnkStruct_02039208 *) &data_ov000_020caed8[i], i);
+            func_ov000_020b88bc(a, (Unk020bbbdcD *) &v, &data_ov000_020caed8[i], i);
         }
         if (i == (u8) data_02085a7c) {
             if (data_ov000_020cac94 != 0) {

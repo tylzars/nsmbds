@@ -268,7 +268,7 @@ void UnkStruct_020b4d94::func_ov000_020b54f4(Unk020b4d94A *a) {
         return;
     }
     if (data_ov000_020cacbc != 0xffff && data_ov000_020cb640[data_ov000_020cacbc] != 0) {
-        (this->*data_ov000_020cb640[data_ov000_020cacbc])(a);
+        (((Unk020c356cA *) this)->*((Unk020b54f4Fn) data_ov000_020cb640[data_ov000_020cacbc]))(a);
     }
     n = data_02085a84 != 0;
     if (n == 0) {

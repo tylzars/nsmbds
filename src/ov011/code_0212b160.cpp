@@ -703,7 +703,7 @@ void func_ov011_0212b384(Unk02020608 *a, s32 b) {
     UnkStruct_020391e8 x(0);
     UnkStruct_02039208 u;
     UnkStruct_020391f8 h;
-    Unk020b2408C *t;
+    UnkStruct_02039208 *t;
 
     u.mUnk_04 = a->mUnk_5c.mUnk_04;
     u.mUnk_08 = a->mUnk_5c.mUnk_08;

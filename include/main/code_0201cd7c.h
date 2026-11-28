@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
+#include "main/code_0201b518.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200a234.h"
 #include "code_020459ac.h"
@@ -42,7 +43,7 @@ struct Unk0201cd7c {
     /* 34 */ s32 mUnk_34;
     /* 38 */ u8 pad_38[8];
     /* 40 */ s32 mUnk_40;
-    /* 44 */ u8 pad_44[4];
+    /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s16 mUnk_4c;
     /* 4e */ u16 mUnk_4e;
@@ -101,7 +102,6 @@ extern Unk0201d174 *data_020ca8b8;
 extern u32 data_02085aa4;
 extern s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;
-extern Unk0201cd7c *data_0208ae94;
 extern s32 data_0208ae98;
 extern Unk0201d174Fn data_0208ae9c;
 extern Unk0201d174Fn data_0208aea4[];

@@ -2,8 +2,8 @@
 // no str r3, [sp, #12] and str r2, [sp, #16] after str r2, [r0, #604]; size 0x1094 vs 0x109c
 #include "ov000/code_020c356c.h"
 
-UnkStruct_02003080 data_ov000_020caeb8[2];
-UnkStruct_02003080 data_ov000_020caed8[2];
+UnkStruct_02039208 data_ov000_020caeb8[2];
+UnkStruct_02039208 data_ov000_020caed8[2];
 UnkStruct_02010dc4 data_ov000_020cad84;
 Unk020c356cFn data_ov000_020caf80[6] = {
     data_ov000_020c739c, data_ov000_020c747c, data_ov000_020c73a4, data_ov000_020c73b4, data_ov000_020c73bc,

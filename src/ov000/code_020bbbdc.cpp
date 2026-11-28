@@ -180,8 +180,8 @@ void func_ov000_020bbbdc(Unk020bbbdcA *a, Unk020bbbdcD *b, s32 c, BOOL d) {
     data_ov000_020cadac[c] = 0xff000000;
     g = func_0201f220(h)->mUnk_02;
     if ((c == data_020887f0 || d != 0) && g != 0xffff) {
-        if (data_ov000_020cbd60[(u8) g].mUnk_00 != 0) {
-            (a->*data_ov000_020cbd60[(u8) g].mUnk_00)(h);
+        if (data_ov000_020cbd60[(u8) g] != 0) {
+            (((Unk020c356cA *) a)->*((Unk020bbbdcFn) data_ov000_020cbd60[(u8) g]))(h);
         }
     }
     j = func_0201f160(e);

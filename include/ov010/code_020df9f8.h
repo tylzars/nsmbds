@@ -4,9 +4,7 @@
 #include "ov010/code_020dee0c.h"
 #include "main/code_0200ce10.h"
 #include "main/code_020119e8.h"
-#define data_0208ae8c data_0208ae8cB
 #include "main/code_0201c1e4.h"
-#undef data_0208ae8c
 #include "main/unk_types.h"
 #include "ov000/code_0209ef98.h"
 

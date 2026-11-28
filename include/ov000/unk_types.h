@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
+#include "main/code_0200a234.h"
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
 #include "code_02043380.h"
@@ -184,13 +185,6 @@ extern Unk020cbfe8 *data_ov000_020cbfe8;
 typedef struct Unk020cbff0 Unk020cbff0;
 extern Unk020cbff0 *data_ov000_020cbff0;
 
-struct Unk020b2408C {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-};
-
 extern u8 data_ov000_020caca0[2];
 extern u8 data_ov000_020cacac[2];
 extern u8 data_ov000_020cacd4[2];
@@ -227,8 +221,8 @@ extern Unk020b16a0B data_ov000_020caf38[];
 extern Unk020b16a0B data_ov000_020caf3c[];
 extern Unk020b16a0B data_ov000_020caf40[];
 extern Unk020b16a0B data_ov000_020caf44[];
-extern Unk020b2408C data_ov000_020caeb8[2];
-extern Unk020b2408C data_ov000_020caed8[2];
+extern UnkStruct_02039208 data_ov000_020caeb8[2];
+extern UnkStruct_02039208 data_ov000_020caed8[2];
 
 class UnkStruct_020a3a5c : public UnkStruct_0203bce0 {
 public:

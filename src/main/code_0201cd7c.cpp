@@ -70,7 +70,7 @@ s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
     data_0208ae8c = mUnk_10;
     f = x & 0x24;
     mUnk_10 = NULL;
-    y = data_0208ae94;
+    y = (Unk0201cd7c *) data_0208ae94;
     mUnk_14 = NULL;
     for (; y != NULL; y = y->mUnk_08) {
         if ((this->*data_0208ae9c)(y, a, b, c) != 0) {

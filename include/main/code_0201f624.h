@@ -2,7 +2,7 @@
 
 #include "main/code_0201fb30.h"
 
-struct Unk0201f624A {
+struct Unk0209b040A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
@@ -29,7 +29,7 @@ struct Unk020c529c {
 
 extern u16 data_0203c83c[];
 extern u8 data_02085a1c;
-extern Unk0201f624A *data_0208b1a0[];
+extern Unk0209b040A *data_0208b1a0[];
 extern u32 data_0208b220[];
 extern u32 data_0208b2a0[];
 extern Unk020ca4cc data_020ca4cc[];

@@ -29,6 +29,7 @@ extern Unk020c356cFn data_ov000_020c7304;
 extern Unk020c356cFn data_ov000_020c730c;
 extern Unk020c356cFn data_ov000_020c7314;
 extern Unk020c356cFn data_ov000_020c731c;
+extern Unk020c356cFn data_ov000_020cb640[76];
 extern Unk020c356cFn data_ov000_020c732c;
 extern Unk020c356cFn data_ov000_020c7334;
 extern Unk020c356cFn data_ov000_020c7344;
