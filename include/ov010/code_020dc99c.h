@@ -98,6 +98,7 @@ public:
     virtual ~UnkStruct_021261d4();
     virtual void func_ov000_0209a6d4(UnkStruct_0209a0f4 *a, s32 b);
     virtual BOOL func_ov010_020de5ec(UnkStruct_020986e0 *a);
+    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov010_020dde70();
     void func_ov010_020ddeec();
     void func_ov010_020de06c();
