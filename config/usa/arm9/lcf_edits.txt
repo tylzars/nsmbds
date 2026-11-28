@@ -5808,3 +5808,7 @@ alias func_ov023_0213e7a0 _ZN18UnkStruct_0213ed5819func_ov023_0213e7a0Ev 0
 alias func_ov023_0213e8b8 _Z19func_ov023_0213e8b8v 0
 alias func_ov023_0213e90c _Z19func_ov023_0213e90cv 0
 alias func_ov023_0213e9f4 _Z19func_ov023_0213e9f4v 0
+
+alias func_ov010_020d0da4 _ZN18UnkStruct_020d0be47func_v9Ev 0
+
+alias func_ov010_020d141c _ZN18UnkStruct_020d0be47func_v0Ev 0
