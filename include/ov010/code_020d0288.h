@@ -21,10 +21,8 @@ struct Unk020d0be4A {
     /* 51e */ u8 mUnk_51e;
 };
 
-struct Unk020d4eb8A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
+class UnkStruct_020d0be4;
+typedef void (UnkStruct_020d0be4::*Unk020d0be4Fn)();
 
 class UnkStruct_020d0be4 : public UnkStruct_020a11a8 {
 public:
@@ -55,7 +53,10 @@ public:
     BOOL func_ov010_020d3a30();
     BOOL func_ov010_020d3cbc();
     void func_ov010_020d3e00();
+    BOOL func_ov010_020d3e88();
     void func_ov010_020d410c();
+    BOOL func_ov010_020d4340();
+    BOOL func_ov010_020d438c();
     void func_ov010_020d43f4();
     u8 func_ov010_020d4504();
     void func_ov010_020d462c();
@@ -66,8 +67,10 @@ public:
     void func_ov010_020d4544();
     void func_ov010_020d4a70(s32 a, u8 b, u32 c);
     void func_ov010_020d4d1c();
+    void func_ov010_020d4db4();
+    void func_ov010_020d4de8();
     void func_ov010_020d4e64();
-    BOOL func_ov010_020d4eb8(Unk020d4eb8A a);
+    BOOL func_ov010_020d4eb8(Unk020d0be4Fn a);
 
     /* 30c */ UnkStruct_02039208 mUnk_30c;
     /* 31c */ UnkStruct_02039208 mUnk_31c;
@@ -80,37 +83,50 @@ public:
     /* 39c */ UnkStruct_020391e8 mUnk_39c;
     /* 3a8 */ u8 pad_3a8[0x3be - 0x3a8];
     /* 3be */ u16 mUnk_3be;
-    /* 3c0 */ u8 pad_3c0[0x3ea - 0x3c0];
+    /* 3c0 */ u8 pad_3c0[0x3e2 - 0x3c0];
+    /* 3e2 */ u8 mUnk_3e2;
+    /* 3e3 */ u8 pad_3e3;
+    /* 3e4 */ u8 mUnk_3e4;
+    /* 3e5 */ u8 pad_3e5[0x3ea - 0x3e5];
     /* 3ea */ u8 mUnk_3ea;
     /* 3eb */ u8 pad_3eb[0x3f4 - 0x3eb];
     /* 3f4 */ Unk020d0be4A *mUnk_3f4;
     /* 3f8 */ UnkStruct_020194e0 mUnk_3f8;
     /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
     /* 530 */ s32 mUnk_530[3];
-    /* 53c */ u8 pad_53c[0x544 - 0x53c];
-    /* 544 */ s32 mUnk_544;
+    /* 53c */ Unk020d0be4Fn mUnk_53c;
+    /* 544 */ struct Unk02020608 *mUnk_544;
     /* 548 */ UnkStruct_02039208 mUnk_548;
     /* 558 */ UnkStruct_020391e8 mUnk_558;
     /* 564 */ s32 mUnk_564;
     /* 568 */ s32 mUnk_568;
     /* 56c */ s32 mUnk_56c;
-    /* 570 */ u8 pad_570[4];
+    /* 570 */ s32 mUnk_570;
     /* 574 */ s32 mUnk_574;
     /* 578 */ s32 mUnk_578;
     /* 57c */ s32 mUnk_57c;
     /* 580 */ s32 mUnk_580;
     /* 584 */ s32 mUnk_584;
-    /* 588 */ u8 pad_588[0x594 - 0x588];
+    /* 588 */ u8 pad_588[4];
+    /* 58c */ s32 mUnk_58c;
+    /* 590 */ u8 pad_590[4];
     /* 594 */ s32 mUnk_594;
-    /* 598 */ u8 pad_598[4];
+    /* 598 */ u16 mUnk_598;
+    /* 59a */ u16 mUnk_59a;
     /* 59c */ u16 mUnk_59c;
     /* 59e */ u16 mUnk_59e;
     /* 5a0 */ u16 mUnk_5a0;
     /* 5a2 */ u16 mUnk_5a2;
-    /* 5a4 */ u8 pad_5a4[0xac - 0xa4];
+    /* 5a4 */ u8 pad_5a4[2];
+    /* 5a6 */ u16 mUnk_5a6;
+    /* 5a8 */ u16 mUnk_5a8;
+    /* 5aa */ u16 mUnk_5aa;
     /* 5ac */ u16 mUnk_5ac;
     /* 5ae */ u16 mUnk_5ae;
-    /* 5b0 */ u8 pad_5b0[0x5b8 - 0x5b0];
+    /* 5b0 */ u16 mUnk_5b0;
+    /* 5b2 */ u16 mUnk_5b2;
+    /* 5b4 */ u16 mUnk_5b4;
+    /* 5b6 */ u16 mUnk_5b6;
     /* 5b8 */ u8 mUnk_5b8;
     /* 5b9 */ u8 mUnk_5b9;
     /* 5ba */ u8 mUnk_5ba;
@@ -119,7 +135,7 @@ public:
     /* 5bd */ u8 mUnk_5bd;
     /* 5be */ u8 mUnk_5be;
     /* 5bf */ u8 mUnk_5bf;
-    /* 5c0 */ u8 pad_5c0;
+    /* 5c0 */ u8 mUnk_5c0;
     /* 5c1 */ u8 mUnk_5c1;
     /* 5c2 */ u8 mUnk_5c2;
     /* 5c3 */ u8 mUnk_5c3;
@@ -130,7 +146,8 @@ public:
     /* 5c8 */ u8 mUnk_5c8;
     /* 5c9 */ u8 mUnk_5c9;
     /* 5ca */ u8 mUnk_5ca;
-    /* 5cb */ u8 pad_5cb[2];
+    /* 5cb */ u8 pad_5cb;
+    /* 5cc */ s8 mUnk_5cc;
     /* 5cd */ s8 mUnk_5cd;
     /* 5ce */ u8 mUnk_5ce;
     /* 5cf */ u8 pad_5cf;
@@ -161,8 +178,8 @@ extern s32 data_ov010_021214e4[4];
 extern s32 data_ov010_02121508[3];
 extern s32 data_ov010_02121520[3];
 extern s32 data_ov010_0212153c[4];
-extern Unk020d4eb8A data_ov010_021242c0;
-extern Unk020d4eb8A data_ov010_021242e8;
-extern Unk020d4eb8A data_ov010_02124280;
-extern Unk020d4eb8A data_ov010_02124288;
-extern Unk020d4eb8A data_ov010_021242d0;
+extern Unk020d0be4Fn data_ov010_021242c0;
+extern Unk020d0be4Fn data_ov010_021242e8;
+extern Unk020d0be4Fn data_ov010_02124280;
+extern Unk020d0be4Fn data_ov010_02124288;
+extern Unk020d0be4Fn data_ov010_021242d0;
