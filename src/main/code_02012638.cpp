@@ -85,9 +85,9 @@ u32 func_020130b4(void) {
     return r | func_0201289c(&data_02088e24);
 }
 
-void func_02013090(void) {
+u32 func_02013090(void) {
     func_02013064(&data_02088f18);
-    func_0201301c(&data_02088f18);
+    return func_0201301c(&data_02088f18);
 }
 
 void func_02013064(Unk02088f18 *a) {
@@ -292,10 +292,10 @@ s32 func_02012934(void) {
     return 9;
 }
 
-void func_020128fc(void) {
+u32 func_020128fc(void) {
     func_020128d8(&data_02088e24);
     data_02088bdc.mUnk_248.mUnk_04 |= 0x80000000;
-    func_0201289c(&data_02088e24);
+    return func_0201289c(&data_02088e24);
 }
 
 void func_020128d8(Unk02088e24 *a) {
