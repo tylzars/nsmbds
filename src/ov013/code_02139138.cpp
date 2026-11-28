@@ -55,7 +55,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a320() {
     mUnk_4ae = 0;
     mUnk_4a8 = 0;
     mUnk_488 = 0x3ffff;
-    func_ov013_0213b1dc(this, data_ov013_0213bd14);
+    func_ov013_0213b1dc(this, data_ov013_0213bd14, 0);
     mUnk_3e6 = 1;
     mUnk_3b4 = 1;
     return 1;
