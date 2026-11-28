@@ -25,6 +25,8 @@ class UnkStruct_020bdcc8 {
 public:
     UnkStruct_020bdcc8();
     virtual ~UnkStruct_020bdcc8();
+
+    /* 0x04 */ u8 pad_04[0xf8];
 };
 
 struct Unk020bde4cA {

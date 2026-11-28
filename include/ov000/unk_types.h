@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020018ec.h"
+#include "code_01ffc378.h"
+#include "code_01ffbbe0.h"
 #include "code_02043380.h"
 #include "main/code_02010d6c.h"
 
@@ -227,3 +230,16 @@ extern Unk020b16a0B data_ov000_020caf40[];
 extern Unk020b16a0B data_ov000_020caf44[];
 extern Unk020b2408C data_ov000_020caeb8[2];
 extern Unk020b2408C data_ov000_020caed8[2];
+
+class UnkStruct_020a3a5c : public UnkStruct_0203bce0 {
+public:
+    UnkStruct_020a3a5c() {
+        func_01ffc378(&mUnk_5c);
+        func_01ffbbe0(&mUnk_9c);
+    }
+    virtual ~UnkStruct_020a3a5c() {
+    }
+
+    /* 5c */ MtxFx44 mUnk_5c;
+    /* 9c */ MtxFx43 mUnk_9c;
+};

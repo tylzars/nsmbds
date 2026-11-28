@@ -283,7 +283,7 @@ void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d) {
             p->mUnk_04 = 0x38;
         }
     }
-    r = func_ov000_020b0308((Unk020bbbdcA *) a, c, d);
+    r = func_ov000_020b0308((Unk020af0cc *) a, c, d);
     (data_ov000_020cafe0[r] + ((c & 0xf0) >> 4))[d & 0xf0] = data_ov000_020c7eac.mUnk_00;
 }
 
@@ -417,7 +417,7 @@ void func_ov000_020aeb70(Unk020bbbdcA *a, s32 b) {
     f = f & 0xfff0;
     g = (u16) ((data_ov000_020caf40[b].mUnk_00 >> 12) - 0x80) & 0xfff0;
     for (i = 0; i < 32; i++) {
-        func_ov000_020afe68(a, f, g, z);
+        func_ov000_020afe68((Unk020af0cc *) a, f, g, z);
         f += 16;
     }
     h = data_ov000_020caf20[b].mUnk_00 >> 12;

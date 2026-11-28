@@ -87,7 +87,6 @@ s32 func_ov010_020f451c(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);
 void func_ov010_020f4660(void *a);
 void func_ov010_020f6488(void);
-void func_ov000_020b3744(Unk020af0cc *a);
 void func_ov000_020b3924(Unk020af0cc *a, s32 b);
 u16 func_ov000_020b0c48(s32 a, u16 b, u16 c, u16 d, s32 e);
 

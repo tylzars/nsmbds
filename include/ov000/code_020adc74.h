@@ -16,6 +16,7 @@
 #include "main/unk_types.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020bbbdc.h"
+#include "ov000/code_020af0cc.h"
 
 class Unk020c356cA;
 typedef void (Unk020c356cA::*Unk020c356cFn)();
@@ -86,12 +87,10 @@ void func_ov000_020aeef4(void);
 void func_ov000_020aef4c(Unk020bbbdcA *a, s32 b);
 
 void func_0200738c(void);
-u32 func_ov000_020b0308(Unk020bbbdcA *a, s32 b, s32 c);
 void func_ov000_020b0ea4(Unk020bbbdcA *a, s32 b);
 void func_ov000_020b1510(Unk020bbbdcA *a, s32 b);
 void func_ov000_020b1d6c(Unk020bbbdcA *a, s32 b, u16 c);
 void func_ov000_020b1e4c(Unk020bbbdcA *a, s32 b, u16 c);
-void func_ov000_020afe68(Unk020bbbdcA *a, u16 b, u16 c, s32 d);
 void func_ov000_020adb50(Unk020bbbdcA *a, s32 b);
 void func_ov000_020ad270(Unk020bbbdcA *a, s32 b);
 void func_ov000_020ad690(Unk020bbbdcA *a, s32 b);

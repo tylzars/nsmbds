@@ -13,11 +13,11 @@
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-class UnkStruct_020cc2e0;
+class UnkStruct_020cc2e0B;
 class UnkStruct_020ccb50;
 class UnkStruct_020cd5c8;
 
-typedef void (UnkStruct_020cc2e0::*Unk020cc2e0Fn)();
+typedef void (UnkStruct_020cc2e0B::*Unk020cc2e0Fn)();
 typedef void (UnkStruct_020ccb50::*Unk020ccb50Fn)();
 typedef void (UnkStruct_020cd5c8::*Unk020cd5c8Fn)();
 
@@ -36,7 +36,7 @@ struct Unk020cccf8 {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_020cc2e0 {
+class UnkStruct_020cc2e0B {
 public:
     void func_ov010_020cc2e0();
     void func_ov010_020cc2f8();

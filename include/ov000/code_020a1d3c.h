@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov000/unk_types.h"
+#include "ov000/code_020bd6b4.h"
 #include "types.h"
 #include "code_0204de10.h"
 #include "code_01ffef50.h"
@@ -13,13 +14,6 @@
 #include "main/code_0202509c.h"
 
 class UnkStruct_02039208;
-
-class UnkStruct_020bdcc8 {
-public:
-    UnkStruct_020bdcc8();
-
-    /* 0x00 */ u8 pad_00[0xfc];
-};
 
 class UnkStruct_020e2978 {
 public:

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "ov000/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
@@ -109,19 +110,6 @@ class UnkStruct_020ddd00 {
 public:
     UnkStruct_020ddd00();
     virtual ~UnkStruct_020ddd00();
-};
-
-class UnkStruct_020a3a5c : public UnkStruct_0203bce0 {
-public:
-    UnkStruct_020a3a5c() {
-        func_01ffc378(&mUnk_5c);
-        func_01ffbbe0(&mUnk_9c);
-    }
-    virtual ~UnkStruct_020a3a5c() {
-    }
-
-    /* 5c */ MtxFx44 mUnk_5c;
-    /* 9c */ MtxFx43 mUnk_9c;
 };
 
 class UnkStruct_020e5940 : public UnkStruct_020a3a5c {

@@ -1,4 +1,5 @@
 #include "ov000/code_020af0cc.h"
+#include "ov000/code_020b29ac.h"
 
 BOOL func_ov000_020b0600(Unk01ffd290 *a) {
     if (func_01ffd4f4(a) == 0) {
@@ -90,7 +91,7 @@ void func_ov000_020b035c(Unk020af0cc *a) {
             MIi_CpuCopy16(data_ov000_020cafe0[i], p, 0x200);
         }
     }
-    func_ov000_020b3744(a);
+    func_ov000_020b3744((UnkStruct_020b2408 *) a);
 }
 
 u8 func_ov000_020b0308(Unk020af0cc *a, u16 b, u16 c) {

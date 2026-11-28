@@ -18,10 +18,10 @@ void func_ov000_020b37e0(UnkStruct_020b2408 *a, u16 b, u16 c, u16 d, u16 e) {
     }
     for (i = 0; i < 0x200; i += 16) {
         for (j = 0; j < 0xc0; j += 16) {
-            k = func_ov000_020b0308(a, b + i, c + j);
+            k = func_ov000_020b0308((Unk020af0cc *) a, b + i, c + j);
             m = (u16) (c + j) & 0xf0;
             p = data_ov000_020cafe0[k] + (((u16) (b + i) & 0xf0) >> 4);
-            k = func_ov000_020b0308(a, d + i, e + j);
+            k = func_ov000_020b0308((Unk020af0cc *) a, d + i, e + j);
             q = data_ov000_020cafe0[k] + (((u16) (d + i) & 0xf0) >> 4);
             o = (u16) (e + j) & 0xf0;
             p[m] = q[o];

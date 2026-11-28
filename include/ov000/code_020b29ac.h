@@ -3,6 +3,7 @@
 #include "ov000/unk_types.h"
 #include "types.h"
 #include "code_01fff93c.h"
+#include "ov000/code_020af0cc.h"
 
 class UnkStruct_020b2408;
 
@@ -32,7 +33,6 @@ void func_ov000_020b35e4(UnkStruct_020b2408 *a, u16 b, u16 c, u16 d, u16 e);
 u32 func_ov000_020b3684(UnkStruct_020b2408 *a, u16 b, u16 c);
 void func_ov000_020b3744(UnkStruct_020b2408 *a);
 void func_ov000_020b37e0(UnkStruct_020b2408 *a, u16 b, u16 c, u16 d, u16 e);
-u32 func_ov000_020b0308(UnkStruct_020b2408 *a, u16 b, u16 c);
 
 extern u8 data_ov000_020cacc8[2];
 extern u16 *data_ov000_020cafe0[];

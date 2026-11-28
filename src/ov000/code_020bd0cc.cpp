@@ -1,4 +1,5 @@
 #include "ov000/code_020bd0cc.h"
+#include "ov000/code_020bec0c.h"
 #include "registers.h"
 
 // non-matching: the pool word at +0x28 refers to the UnkStruct_020ba98c vtable symbol, not data_ov000_020c940c; 1 words
@@ -133,6 +134,6 @@ void func_ov000_020bd63c(void) {
     func_02008784(0x771, (void *) (HW_DB_BG_PLTT + 0x1a0));
 }
 
-void func_ov000_020bd6a4(void *a) {
-    func_ov000_020bfe9c((u8 *) a + 4);
+void func_ov000_020bd6a4(void *a, s32 b) {
+    func_ov000_020bfe9c((Unk020c090cA *) ((u8 *) a + 4), b);
 }

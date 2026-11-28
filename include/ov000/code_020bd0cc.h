@@ -28,7 +28,6 @@ void func_ov000_020c189c(void);
 void func_ov000_020c1850(void);
 void func_ov000_020c17e4(void);
 void func_ov000_020c1708(void);
-void func_ov000_020bfe9c(void *a);
 
 UnkStruct_020ba98c *func_ov000_020bd0cc(void);
 void func_ov000_020bd0fc(void);
@@ -48,4 +47,4 @@ void func_ov000_020bd5ac(void);
 void func_ov000_020bd5c4(void);
 void func_ov000_020bd604(void);
 void func_ov000_020bd63c(void);
-void func_ov000_020bd6a4(void *a);
+void func_ov000_020bd6a4(void *a, s32 b);

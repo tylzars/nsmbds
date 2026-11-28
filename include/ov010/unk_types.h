@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
@@ -360,19 +361,6 @@ public:
     /* 38c */ u8 pad_38c[0x4];
     /* 390 */ s32 mUnk_390;
     /* 394 */ u8 pad_394[0x4];
-};
-
-class UnkStruct_020a3a5c : public UnkStruct_0203bce0 {
-public:
-    UnkStruct_020a3a5c() {
-        func_01ffc378(&mUnk_5c);
-        func_01ffbbe0(&mUnk_9c);
-    }
-    virtual ~UnkStruct_020a3a5c() {
-    }
-
-    /* 5c */ MtxFx44 mUnk_5c;
-    /* 9c */ MtxFx43 mUnk_9c;
 };
 
 class UnkStruct_02123d10 : public UnkStruct_020a3a5c {
