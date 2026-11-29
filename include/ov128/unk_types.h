@@ -197,6 +197,7 @@ void func_ov130_02123624(void);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 s32 func_ov130_02123200(s32 a);
+void func_ov130_021232a8(s32 a);
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
 
 extern Unk0200bed4A *data_ov128_02100e44[];
