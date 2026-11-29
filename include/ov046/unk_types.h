@@ -11,6 +11,10 @@
 class UnkStruct_02146c60;
 
 struct Unk02146c60A {
+    Unk02146c60A() {
+        func_ov000_020a4868((u8 *) this);
+    }
+
     ~Unk02146c60A() {
         func_ov000_020a484c((u8 *) this);
     }
@@ -57,6 +61,7 @@ public:
     virtual void func_ov000_0209d84c();
     virtual void func_ov000_0209cfc0();
     virtual void func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d);
+    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     virtual void func_ov046_02146e10();
     virtual void func_ov046_02146dd0();
     BOOL func_ov046_02146e94();
@@ -111,6 +116,11 @@ public:
     /* 5e2 */ u8 pad_5e2[2];
 };
 
+extern Unk02146c60Fn data_ov046_02148520;
+extern Unk02146c60Fn data_ov046_02148528;
+extern Unk02146c60Fn data_ov046_02148530;
+extern Unk02146c60Fn data_ov046_02148538;
+extern Unk02146c60Fn data_ov046_02148540;
 extern Unk02146c60Fn data_ov046_02148680;
 extern Unk02146c60Fn data_ov046_02148688;
 extern Unk02146c60Fn data_ov046_02148690;
