@@ -4,3 +4,17 @@
     .ctor       start:0x0217b364 end:0x0217b36c kind:rodata align:4
     .data       start:0x0217b380 end:0x0217b5e0 kind:data align:32
     .bss        start:0x0217b5e0 end:0x0217b600 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov078/code_021799c0_ov078.cpp:
+    .text       start:0x021799c0 end:0x0217aa48
+    .init       start:0x0217b2f0 end:0x0217b340
+
+// provisional: file name and boundaries
+src/ov078/code_0217aa48_ov078.cpp:
+    .text       start:0x0217aa48 end:0x0217ae78
+    .init       start:0x0217b340 end:0x0217b364
+
+// provisional: file name and boundaries
+src/ov078/code_0217ae78_ov078.cpp:
+    .text       start:0x0217ae78 end:0x0217b1f8
