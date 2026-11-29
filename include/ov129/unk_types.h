@@ -1609,6 +1609,7 @@ extern s32 data_ov129_02114f30[];
 void func_ov127_02099984(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov127_02099dfc(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
 void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_0209a2d8(void *a, s32 b, s32 c, s32 d);

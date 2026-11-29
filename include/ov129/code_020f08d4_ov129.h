@@ -252,7 +252,7 @@ public:
     /* 1bb8 */ Unk020f0ae8B mUnk_1bb8[40];
     /* 1f78 */ UnkStruct_020bfab8 mUnk_1f78;
     /* 2074 */ s32 mUnk_2074;
-    /* 2078 */ u8 pad_2078[0x4];
+    /* 2078 */ s32 mUnk_2078;
     /* 207c */ u16 mUnk_207c;
     /* 207e */ u16 mUnk_207e[2];
     /* 2082 */ u16 mUnk_2082;
