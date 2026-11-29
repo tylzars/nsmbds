@@ -1200,7 +1200,7 @@ _ZN18UnkStruct_020f796819func_ov128_020f890cEv kind:function(arm,size=0x4c) addr
 _ZN18UnkStruct_020f796819func_ov128_020f8958Ev kind:function(arm,size=0xbc) addr:0x020f8958
 _ZN18UnkStruct_020f796819func_ov128_020f8a14Ev kind:function(arm,size=0x34) addr:0x020f8a14
 _ZN18UnkStruct_020f796819func_ov128_020f8a48Ev kind:function(arm,size=0x14) addr:0x020f8a48
-func_ov128_020f8a5c kind:function(arm,size=0x55c) addr:0x020f8a5c
+_ZN18UnkStruct_020f796819func_ov128_020f8a5cEii kind:function(arm,size=0x55c) addr:0x020f8a5c
 _ZN18UnkStruct_020f796819func_ov128_020f8fb8Eii kind:function(arm,size=0x3d8) addr:0x020f8fb8
 _ZN18UnkStruct_020f796819func_ov128_020f9390Eii kind:function(arm,size=0x48) addr:0x020f9390
 _ZN18UnkStruct_020f796819func_ov128_020f93d8Eii kind:function(arm,size=0xa8) addr:0x020f93d8
@@ -1239,7 +1239,7 @@ _ZN18UnkStruct_020f7968C1Ev kind:function(arm,size=0x20) addr:0x020fab0c
 _ZN18UnkStruct_020f79687func_v3Ei kind:function(arm,size=0x3c) addr:0x020fab2c
 _ZN18UnkStruct_020f79688func_vd9Ev kind:function(arm,size=0x34) addr:0x020fab68
 _ZN18UnkStruct_020f79688func_vd6Ev kind:function(arm,size=0x54) addr:0x020fab9c
-func_ov128_020fabf0 kind:function(arm,size=0x68c) addr:0x020fabf0
+_ZN18UnkStruct_020f796819func_ov128_020fabf0Ev kind:function(arm,size=0x68c) addr:0x020fabf0
 _Z19func_ov128_020fb27cv kind:function(arm,size=0x2c) addr:0x020fb27c
 data_ov128_020fb2a8 kind:data(any) addr:0x020fb2a8
 data_ov128_020fb2c4 kind:data(any) addr:0x020fb2c4
