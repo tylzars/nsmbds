@@ -15,3 +15,7 @@ src/ov068/code_02176f04_ov068.cpp:
 // provisional: file name and boundaries
 src/ov068/code_021775fc_ov068.cpp:
     .text       start:0x021775fc end:0x021781a0
+
+// provisional: file name and boundaries
+src/ov068/code_021781a0_ov068.cpp:
+    .text       start:0x021781a0 end:0x02178f70
