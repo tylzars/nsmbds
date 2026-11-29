@@ -385,11 +385,11 @@ void UnkStruct_020e1544::func_ov128_020ddcdc() {
     func_ov128_020de458(1);
 }
 
-void func_ov128_020ddd6c(void) {
+void UnkStruct_020e1544::func_ov128_020ddd6c() {
     func_ov128_020baeb4(func_ov128_020b952c(), 6);
 }
 
-void func_ov128_020ddd88(void) {
+void UnkStruct_020e1544::func_ov128_020ddd88() {
     func_ov128_020bae54(func_ov128_020b9588());
 }
 

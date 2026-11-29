@@ -10,6 +10,3 @@
 #include "code_02043fe0.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
-
-void func_ov128_020ddd6c(void);
-void func_ov128_020ddd88(void);
