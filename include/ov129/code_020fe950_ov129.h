@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
+#include "ov129/code_020bc9b0_ov129.h"
 #include "ov129/code_020ddc4c_ov129.h"
 
 class UnkStruct_020fc7e8;
@@ -38,6 +39,7 @@ public:
     virtual s32 func_v23();
     virtual s32 func_v24();
     virtual s32 func_v25();
+    BOOL func_ov129_020ffc98();
     void func_ov129_020fe904(s32 a, s32 b, s32 c, s32 d);
     s32 func_ov129_020fe4e8(s32 a);
     s32 func_ov129_020fe524(s32 a, s32 b, s32 c);
@@ -131,8 +133,7 @@ public:
     /* 84d */ u8 mUnk_84d[5];
     /* 852 */ u8 pad_852[0x2];
     /* 854 */ UnkStruct_020fca40 mUnk_854[11][11];
-    /* 3798 */ s32 mUnk_3798;
-    /* 379c */ u8 pad_379c[0x10];
+    /* 3798 */ UnkStruct_020bc9b0 mUnk_3798;
     /* 37ac */ s32 mUnk_37ac;
     /* 37b0 */ s32 mUnk_37b0;
     /* 37b4 */ s32 mUnk_37b4;

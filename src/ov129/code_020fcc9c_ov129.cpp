@@ -376,7 +376,7 @@ void UnkStruct_020fc7e8::func_ov129_020fdb64() {
 }
 
 void UnkStruct_020fc7e8::func_ov129_020fdb80() {
-    BOOL v1 = mUnk_3798 < 0;
+    BOOL v1 = mUnk_3798.mUnk_00 < 0;
     if (v1) {
         mUnk_c0 = data_ov129_0211b26c;
     }
