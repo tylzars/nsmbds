@@ -556,3 +556,7 @@ BOOL func_ov056_02173ad8(void) {
 UnkStruct_02173d5c *func_ov056_02173b70(void) {
     return new UnkStruct_02173d5c;
 }
+
+Unk021726c0Fn data_ov056_02175944 = &UnkStruct_021726c0::func_ov056_0217336c;
+Unk021726c0Fn data_ov056_02175954 = &UnkStruct_021726c0::func_ov056_021730c0;
+Unk021726c0Fn data_ov056_0217594c = &UnkStruct_021726c0::func_ov056_02172e18;
