@@ -1188,17 +1188,6 @@ public:
     /* a4 */ s32 mUnk_a4;
 };
 
-class UnkStruct_021077f0 {
-public:
-    UnkStruct_021077f0();
-    virtual ~UnkStruct_021077f0();
-
-    /* 004 */ s32 mUnk_004;
-    /* 008 */ s32 mUnk_008;
-    /* 00c */ u8 pad_00c[0x16f];
-    /* 17b */ u8 mUnk_17b;
-};
-
 class UnkStruct_02108954 {
 public:
     UnkStruct_02108954();

@@ -23,9 +23,13 @@ public:
 class UnkStruct_021255fcD {
 public:
     UnkStruct_021255fcD();
-    ~UnkStruct_021255fcD();
+    virtual ~UnkStruct_021255fcD();
+    virtual void func_v2();
+    virtual void func_v3(Vec3 *a);
+    BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
 
-    /* 00 */ u8 pad_00[0x90];
+    /* 04 */ u8 pad_04[0x5c];
+    /* 60 */ MtxFx43 mUnk_60;
 };
 
 class UnkStruct_020e5954 : public UnkStruct_02119958 {

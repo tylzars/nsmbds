@@ -77,11 +77,7 @@ BOOL UnkStruct_02105e3c::func_ov129_02105b90() {
     }
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            Unk02105e3cB *b = (Unk02105e3cB *) func_0204c0d0(384);
-            if (b != 0) {
-                b = func_ov129_021078c0(b, this, i);
-            }
-            mUnk_1014[i] = b;
+            mUnk_1014[i] = new Unk02105e3cB(this, i);
         }
     }
     for (s32 i = 0; i < 4; i++) {
