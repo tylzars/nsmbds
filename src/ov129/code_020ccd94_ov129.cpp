@@ -428,3 +428,20 @@ void UnkStruct_020ccd94::func_ov129_020cdc18() {
         }
     }
 }
+
+Unk020ccd94FnC data_ov129_02121c40[4] = {
+    &UnkStruct_020ccd94::func_ov129_020d0138, &UnkStruct_020ccd94::func_ov129_020d00c8,
+    &UnkStruct_020ccd94::func_ov129_020cfff8, &UnkStruct_020ccd94::func_ov129_020cff64};
+
+Unk020ccd94Fn data_ov129_02121c60[6] = {
+    &UnkStruct_020ccd94::func_ov129_020cf4f0, &UnkStruct_020ccd94::func_ov129_020cf3dc,
+    &UnkStruct_020ccd94::func_ov129_020cf300, &UnkStruct_020ccd94::func_ov129_020cf298,
+    &UnkStruct_020ccd94::func_ov129_020cf1ec, &UnkStruct_020ccd94::func_ov129_020cf19c};
+
+Unk020ccd94FnB data_ov129_02121c08[3] = {&UnkStruct_020ccd94::func_ov129_020ce74c,
+                                         &UnkStruct_020ccd94::func_ov129_020ce3f4,
+                                         &UnkStruct_020ccd94::func_ov129_020cdf4c};
+
+Unk020ccd94Fn data_ov129_02121c20[4] = {
+    &UnkStruct_020ccd94::func_ov129_020cd7b4, &UnkStruct_020ccd94::func_ov129_020cd60c,
+    &UnkStruct_020ccd94::func_ov129_020cd580, &UnkStruct_020ccd94::func_ov129_020cd488};

@@ -1,5 +1,20 @@
 #include "ov129/code_020d3638_ov129.h"
 
+Unk020d3018FnB data_ov129_02121d58[3] = {&UnkStruct_020d3018::func_ov129_020d4d74,
+                                         &UnkStruct_020d3018::func_ov129_020d4d34,
+                                         &UnkStruct_020d3018::func_ov129_020d4ca4};
+
+Unk020d3018Fn data_ov129_02121d70[5] = {
+    &UnkStruct_020d3018::func_ov129_020d4900, &UnkStruct_020d3018::func_ov129_020d47a8,
+    &UnkStruct_020d3018::func_ov129_020d4744, &UnkStruct_020d3018::func_ov129_020d4740,
+    &UnkStruct_020d3018::func_ov129_020d46fc};
+
+Unk020d3018Fn data_ov129_02121d38[2] = {&UnkStruct_020d3018::func_ov129_020d46c8,
+                                        &UnkStruct_020d3018::func_ov129_020d4564};
+
+Unk020d3018Fn data_ov129_02121d48[2] = {&UnkStruct_020d3018::func_ov129_020d3910,
+                                        &UnkStruct_020d3018::func_ov129_020d3638};
+
 // non-matching: size: the second a == 0 pair is subeq/subne after cmp r9, #0 with no branch, not bne +0x170 with ldrb
 // r5, [r5, r9, lsl #2] and ldrb r4, [r4, r9, lsl #2] in each arm; v1 in r8 and v2 in r7, not r2 and r3; size 0x2b0 vs
 // 0x2d8

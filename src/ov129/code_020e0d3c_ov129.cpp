@@ -1,4 +1,17 @@
 #include "ov129/code_020e0d3c_ov129.h"
+#include "main/unk_types.h"
+
+void *data_ov129_02121f14[11] = {(void *) data_ov127_020b3e0c,
+                                 (void *) data_ov127_020b3e18,
+                                 (void *) data_ov127_020b3e00,
+                                 (void *) data_ov127_020b3e3c,
+                                 (void *) data_ov127_020b3e48,
+                                 (void *) data_ov127_020b3f20.mUnk_00,
+                                 (void *) data_ov127_020b3f20.mUnk_04,
+                                 data_ov127_020b3eb4[0],
+                                 data_ov127_020b3eb4[3],
+                                 data_ov127_020b3eb4[6],
+                                 data_ov127_020b3eb4[9]};
 
 void UnkStruct_020e0bb0::func_v3(UnkStruct_020391e8 *a, s16 b) {
     mUnk_04.mUnk_04 = a->mUnk_04;

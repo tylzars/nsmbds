@@ -200,3 +200,13 @@ void UnkStruct_020c3294::func_ov129_020c3020(s32 a, s32 b) {
     }
     func_ov129_020b9ca8(a, b);
 }
+
+UnkStruct_02124a5cD data_ov129_02121b54(0xd307);
+UnkStruct_021249ecD data_ov129_02121b3c(0xd305);
+UnkStruct_021249ecD data_ov129_02121b34(0xd300);
+UnkStruct_021249ecD data_ov129_02121b14(0xd30f);
+UnkStruct_021249ecD data_ov129_02121b24(0xd301);
+UnkStruct_021249ecD data_ov129_02121b1c(0xd304);
+UnkStruct_021249ecD data_ov129_02121b4c(0xd308);
+UnkStruct_021249ecD data_ov129_02121b44(0xd30b);
+UnkStruct_021249ecD data_ov129_02121b2c(0xd30a);

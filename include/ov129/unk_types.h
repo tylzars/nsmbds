@@ -1629,15 +1629,15 @@ extern s32 data_ov129_02121b04;
 
 extern s32 data_ov129_02121b08;
 
-extern Unk0204430c data_ov129_02121b14;
-extern Unk0204430c data_ov129_02121b24;
-extern Unk0204430c data_ov129_02121b1c;
-extern Unk0204430c data_ov129_02121b2c;
-extern Unk0204430c data_ov129_02121b34;
-extern Unk0204430c data_ov129_02121b3c;
-extern Unk0204430c data_ov129_02121b44;
-extern Unk0204430c data_ov129_02121b4c;
-extern Unk0204430c data_ov129_02121b54;
+extern UnkStruct_021249ecD data_ov129_02121b14;
+extern UnkStruct_021249ecD data_ov129_02121b24;
+extern UnkStruct_021249ecD data_ov129_02121b1c;
+extern UnkStruct_021249ecD data_ov129_02121b2c;
+extern UnkStruct_021249ecD data_ov129_02121b34;
+extern UnkStruct_021249ecD data_ov129_02121b3c;
+extern UnkStruct_021249ecD data_ov129_02121b44;
+extern UnkStruct_021249ecD data_ov129_02121b4c;
+extern UnkStruct_02124a5cD data_ov129_02121b54;
 
 extern u32 data_ov129_02121bd0;
 

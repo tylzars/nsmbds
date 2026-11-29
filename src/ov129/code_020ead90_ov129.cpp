@@ -1,5 +1,34 @@
 #include "ov129/code_020ead90_ov129.h"
 
+void *data_ov129_0212209c[23] = {
+    (void *) data_ov127_020b2d40.mUnk_00, (void *) data_ov127_020b2d40.mUnk_04, (void *) data_ov127_020b2d40.mUnk_08,
+    (void *) data_ov127_020b2d40.mUnk_2c, (void *) data_ov127_020b2d40.mUnk_30, (void *) data_ov127_020b2d40.mUnk_34,
+    (void *) data_ov127_020b2d40.mUnk_38, (void *) data_ov127_020b2d40.mUnk_0c, (void *) data_ov127_020b2d40.mUnk_10,
+    (void *) data_ov127_020b2d40.mUnk_14, (void *) data_ov127_020b2d40.mUnk_18, (void *) data_ov127_020b2d40.mUnk_24,
+    (void *) data_ov127_020b2d40.mUnk_28, (void *) data_ov127_020b2d40.mUnk_1c, (void *) data_ov127_020b2d40.mUnk_20,
+    (void *) data_ov127_020b2d40.mUnk_3c, (void *) data_ov127_020b2d40.mUnk_40, (void *) data_ov127_020b2d40.mUnk_44,
+    (void *) data_ov127_020b2d40.mUnk_48, (void *) data_ov127_020b2d40.mUnk_4c, (void *) data_ov127_020b2d40.mUnk_50,
+    (void *) data_ov127_020b2d40.mUnk_54, (void *) data_ov127_020b2d40.mUnk_58};
+
+Unk020ead90FnB data_ov129_0212200c[5] = {
+    &UnkStruct_020ead90::func_ov129_020ebf34, &UnkStruct_020ead90::func_ov129_020ebeec,
+    &UnkStruct_020ead90::func_ov129_020ebecc, &UnkStruct_020ead90::func_ov129_020ebe88,
+    &UnkStruct_020ead90::func_ov129_020ebe64};
+
+Unk020ead90FnB data_ov129_02122034[6] = {
+    &UnkStruct_020ead90::func_ov129_020eba2c, &UnkStruct_020ead90::func_ov129_020eb9c8,
+    &UnkStruct_020ead90::func_ov129_020eb964, &UnkStruct_020ead90::func_ov129_020eb8f0,
+    &UnkStruct_020ead90::func_ov129_020eb88c, &UnkStruct_020ead90::func_ov129_020eb7c4};
+
+Unk020ead90FnB data_ov129_02121ffc[2] = {&UnkStruct_020ead90::func_ov129_020eb6e8,
+                                         (Unk020ead90FnB) &UnkStruct_020ead90::func_ov129_020eb6e4};
+
+Unk020ead90Fn data_ov129_02122064[7] = {
+    &UnkStruct_020ead90::func_ov129_020eb55c, &UnkStruct_020ead90::func_ov129_020eb558,
+    &UnkStruct_020ead90::func_ov129_020eb3e0, &UnkStruct_020ead90::func_ov129_020eb324,
+    &UnkStruct_020ead90::func_ov129_020eb320, &UnkStruct_020ead90::func_ov129_020eb290,
+    &UnkStruct_020ead90::func_ov129_020eb180};
+
 inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 static inline BOOL func_ov129_020eba2c_inline(UnkStruct_020bc9b0 *a) {
