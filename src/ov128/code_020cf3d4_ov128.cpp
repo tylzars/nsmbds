@@ -222,7 +222,7 @@ void func_ov128_020cfd28(void) {
     func_ov128_020baf64(1);
 }
 
-void func_ov128_020cfd38(void) {}
+void UnkStruct_020ce2dc::func_ov128_020cfd38(s32 a) {}
 
 void UnkStruct_020ce2dc::func_ov128_020cfd3c(s32 a) {
     mUnk_2520[a].mUnk_04 += mUnk_2520[a].mUnk_0c;

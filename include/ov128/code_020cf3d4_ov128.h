@@ -14,4 +14,3 @@
 #include "code_02043fe0.h"
 
 void func_ov128_020cfd28(void);
-void func_ov128_020cfd38(void);

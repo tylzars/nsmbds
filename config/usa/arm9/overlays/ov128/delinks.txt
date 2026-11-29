@@ -308,3 +308,39 @@ src/ov128/code_020fc120_ov128.cpp:
 // provisional: file name and boundaries
 src/ov128/code_020fc484_ov128.cpp:
     .init       start:0x020fc484 end:0x020fc51c
+
+// provisional: file name and boundaries
+src/ov128/code_020fc51c_ov128.cpp:
+    .init       start:0x020fc51c end:0x020fc79c
+
+// provisional: file name and boundaries
+src/ov128/code_020fc79c_ov128.cpp:
+    .init       start:0x020fc79c end:0x020fc83c
+
+// provisional: file name and boundaries
+src/ov128/code_020fc83c_ov128.cpp:
+    .init       start:0x020fc83c end:0x020fca9c
+
+// provisional: file name and boundaries
+src/ov128/code_020fca9c_ov128.cpp:
+    .init       start:0x020fca9c end:0x020fce54
+
+// provisional: file name and boundaries
+src/ov128/code_020fce54_ov128.cpp:
+    .init       start:0x020fce54 end:0x020fcf0c
+
+// provisional: file name and boundaries
+src/ov128/code_020fcf0c_ov128.cpp:
+    .init       start:0x020fcf0c end:0x020fd1a0
+
+// provisional: file name and boundaries
+src/ov128/code_020fd1a0_ov128.cpp:
+    .init       start:0x020fd1a0 end:0x020fd470
+
+// provisional: file name and boundaries
+src/ov128/code_020fd470_ov128.cpp:
+    .init       start:0x020fd470 end:0x020fd784
+
+// provisional: file name and boundaries
+src/ov128/code_020fd784_ov128.cpp:
+    .init       start:0x020fd784 end:0x020fda44

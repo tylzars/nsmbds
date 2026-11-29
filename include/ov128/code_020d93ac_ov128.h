@@ -42,6 +42,7 @@ struct Unk020db350B {
 class UnkStruct_020db350;
 typedef void (UnkStruct_020db350::*Unk020db350Fn)(s32);
 extern Unk020db350Fn data_ov128_02105ffc[];
+extern Unk020db350Fn data_ov128_02105f9c[];
 extern u16 data_ov128_020ff860[];
 extern void *data_ov128_02106084[];
 extern s32 data_ov128_020fb884[];

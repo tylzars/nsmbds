@@ -1240,6 +1240,7 @@ public:
     void func_ov128_020cfa2c(s32 a);
     void func_ov128_020cfb04();
     void func_ov128_020cfbb0(s32 a);
+    void func_ov128_020cfd38(s32 a);
     void func_ov128_020cfd3c(s32 a);
     void func_ov128_020cfdf0(s32 a);
     void func_ov128_020cffbc(s32 a);
