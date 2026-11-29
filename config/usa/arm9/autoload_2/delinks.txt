@@ -549,7 +549,7 @@ libs/autoload_2/src/code_02066e98.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_020671ac.c:
-    .text       start:0x020671ac end:0x020671ba
+    .text       start:0x020671ac end:0x020671bc
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02067258.c:
