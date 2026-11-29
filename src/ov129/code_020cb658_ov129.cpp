@@ -1,12 +1,10 @@
 #include "ov129/code_020cb658_ov129.h"
 
-// non-matching: regs, sched: the ldr of data_020887f0's pool word is into r1 and the add r7, r7, #96 for x comes after ldrb r1,
-// [r1], not ldr r0 and add r7, r7, #96 before ldrb r1, [r0]; mov r0, sl comes before them, not after; 4 words differ
-// (first +0x270)
 void UnkStruct_020c970c::func_ov129_020cb658() {
     s32 v2 = mUnk_82c8 / 30 + 1;
     s32 v1 = 0;
     s32 y = 60;
+    s32 a;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) == 0) {
             continue;
@@ -16,18 +14,18 @@ void UnkStruct_020c970c::func_ov129_020cb658() {
         }
         s32 x = 48;
         s32 c;
-        if ((mUnk_82ac[data_020887f0] == 1 && mUnk_82ac[i] == 0) ||
-            (mUnk_82ac[data_020887f0] == 0 && mUnk_82ac[i] == 1)) {
+        if (mUnk_82ac[data_020887f0] == 1 && mUnk_82ac[i] == 0 || mUnk_82ac[data_020887f0] == 0 && mUnk_82ac[i] == 1) {
             s32 z = 0;
-            if ((mUnk_82ac[data_020887f0] == 1 && func_ov129_020cc260(i) <= 21) ||
-                (mUnk_82ac[data_020887f0] == 0 && func_ov129_020cc260(data_020887f0) <= 21)) {
+            if (mUnk_82ac[data_020887f0] == 1 && func_ov129_020cc260(i) <= 21 ||
+                mUnk_82ac[data_020887f0] == 0 && func_ov129_020cc260(data_020887f0) <= 21) {
                 func_ov129_020b8ef4(48, y, func_ov129_020cc260(data_020887f0), 0, 0, 1, 60);
                 func_ov127_02099e54(data_ov129_0211bc44[19], 64, y, 0);
                 func_ov127_02099dc8(data_ov129_0211d4f8[i], 80, y, -1, -1);
                 func_ov129_020b8ef4(112, y, func_ov129_020cc260(i), 0, 0, 1, 60);
                 func_ov127_02099e54(data_ov129_0211bc44[29], 128, y, 0);
                 x += 96;
-                c = func_ov129_020cc260(data_020887f0) - func_ov129_020cc260(i);
+                a = *((u8 *) (&data_020887f0));
+                c = func_ov129_020cc260(a) - func_ov129_020cc260(i);
                 if (c < 0) {
                     c = -c;
                 }
@@ -73,6 +71,7 @@ void UnkStruct_020c970c::func_ov129_020cb658() {
             break;
         }
     }
+
     if (v1 < 2 || v1 >= v2) {
         return;
     }

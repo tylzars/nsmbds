@@ -33,8 +33,6 @@ BOOL Unk02105e3cB::func_ov129_02106234(UnkStruct_020391e8 *a) {
     return 0;
 }
 
-// non-matching: size: each branch has asr r0, r0, #12 overwriting r0, not asr ip, r0, #12; no asr r2, r0, #12 before
-// the first and, and and r1, r0, #15 reads r0, not and r1, r2, #15; size 0x24c vs 0x250
 BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
     s32 b = a->mUnk_08;
     if (b < 0) {
@@ -53,7 +51,8 @@ BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
     if (c >= 0x100000) {
         return 1;
     }
-    s32 d = b < 0 ? mUnk_04->mUnk_1044[(c >> 12) / 16][0] : mUnk_04->mUnk_1044[(c >> 12) / 16][(b >> 12) / 16];
+    s32 d =
+        (b < 0) ? (mUnk_04->mUnk_1044[(c >> 12) / 16][0]) : (mUnk_04->mUnk_1044[(c >> (u32) 12) / 16][(b >> 12) / 16]);
     s32 e = b >> 12;
     s32 f = c >> 12;
     s32 g = e & 15;
@@ -63,34 +62,50 @@ BOOL Unk02105e3cB::func_ov129_021063ac(UnkStruct_020391e8 *a) {
     switch (d) {
         case 0:
             return 0;
+
         case 13:
             return 0;
+
         case 1:
             return 1;
+
         case 2:
+
         case 14:
-            return ((c >> 12) & 8) == 0;
+            return (c >> 12 & 8) == 0;
+
         case 3:
             return k < 24;
+
         case 4:
             return k < 8;
+
         case 5:
             return m < 8;
+
         case 6:
             return m < -8;
+
         case 7:
+
         case 15:
-            return ((c >> 12) & 8) != 0;
+            return (c >> 12 & 8) != 0;
+
         case 8:
             return m >= 8;
+
         case 9:
             return m >= -8;
+
         case 10:
             return k >= 24;
+
         case 11:
             return k >= 8;
+
         case 12:
             return 0;
+
         default:
             return 0;
     }
@@ -129,9 +144,6 @@ void Unk02105e3cB::func_ov129_02106660() {
     func_02045f14((Unk020391e8 *) &mUnk_48, a);
 }
 
-// non-matching: frame, regs: the [r6, #4] load is in r4, not r2; the [r7, #120] load is in r2, not r4; the [r7, #4]
-// load is in r2, not r3; the str to [sp, #32] follows the str to [sp, #40], not [sp, #16]; 11 words differ (first
-// +0x3c)
 void func_ov129_021066e0(Unk02105e3cB *a, s32 b, UnkStruct_020391e8 *c) {
     a->mUnk_78 -= b;
     if (a->mUnk_78 < 0x4000) {
@@ -140,9 +152,9 @@ void func_ov129_021066e0(Unk02105e3cB *a, s32 b, UnkStruct_020391e8 *c) {
     if (b < 0x800) {
         return;
     }
-    s32 h = c->mUnk_04 - 0x80000;
-    s32 k = a->mUnk_04->mUnk_f3c[data_020887f0].mUnk_08 - c->mUnk_08 + 0x110000;
     s32 m = a->mUnk_78;
+    s32 k = a->mUnk_04->mUnk_f3c[data_020887f0].mUnk_08 - c->mUnk_08 + 0x110000;
+    s32 h = c->mUnk_04 - 0x80000;
     UnkStruct_02039208 v1(h, k, m);
     u32 d;
     {

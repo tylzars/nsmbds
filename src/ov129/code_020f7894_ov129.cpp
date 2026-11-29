@@ -139,8 +139,8 @@ void UnkStruct_020f53e4::func_ov129_020f7ba8() {
     MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
 }
 
-// non-matching: regs, sched: v1 in r6, v4 in r4, v5 in r5, not r5, r6, r4; mov r8, #0 and str r8, [sp] after the two sub
-// instructions at the entry, not before them; 13 words differ (first +0x10)
+// non-matching: regs, sched: v1 in r6, v4 in r4, v5 in r5, not r5, r6, r4; mov r8, #0 and str r8, [sp] after the two
+// sub instructions at the entry, not before them; 13 words differ (first +0x10)
 void UnkStruct_020f53e4::func_ov129_020f7c50(s32 a, s32 b, s32 c) {
     s32 i = 0;
     s32 j = 0;
@@ -452,15 +452,15 @@ void UnkStruct_020f53e4::func_ov129_020f8484(s32 a) {
     }
 }
 
-// non-matching: regs, sched: add r5, r4, #476 and add lr, r4, #444, not add lr, r4, #476 and add ip, r4, #444; r5 to r8
-// permuted through both smull sequences; ldrb r2, [r0] before ldrb r0, [r1, #507] at the last compare, not after; 66
-// words differ (first +0x40)
 void UnkStruct_020f53e4::func_ov129_020f882c(s32 a) {
+    s32 b;
+    s32 c;
+    s16 d;
     if (data_02080304[(mUnk_1bc[a].mUnk_34 >> 4) * 2] <= 0) {
-        mUnk_1bc[a].mUnk_00 +=
-            (s32) (((s64) data_02080304[(mUnk_1bc[a].mUnk_34 >> 4) * 2 + 1] * mUnk_1bc[a].mUnk_20 + 0x800) >> 12);
-        mUnk_1bc[a].mUnk_04 +=
-            (s32) (((s64) data_02080304[(mUnk_1bc[a].mUnk_34 >> 4) * 2] * mUnk_1bc[a].mUnk_20 + 0x800) >> 12);
+        d = *((volatile s16 *) (&data_02080304[(mUnk_1bc[a].mUnk_34 >> 4) * 2 + 1]));
+        mUnk_1bc[a].mUnk_00 += (s32) ((s64) d * mUnk_1bc[a].mUnk_20 + 0x800 >> 12);
+        b = (mUnk_1bc[a].mUnk_34 >> 4) * 2;
+        mUnk_1bc[a].mUnk_04 += (s32) ((s64) data_02080304[b] * mUnk_1bc[a].mUnk_20 + 0x800 >> 12);
         mUnk_1bc[a].mUnk_24 += 16;
         mUnk_1bc[a].mUnk_20 -= mUnk_1bc[a].mUnk_24;
         if (mUnk_1bc[a].mUnk_24 >= 0x600) {
@@ -512,7 +512,8 @@ void UnkStruct_020f53e4::func_ov129_020f882c(s32 a) {
     if (v3 >= 320 || v3 <= -64) {
         mUnk_1bc[a].mUnk_39 = 6;
     }
-    if (data_020887f0 == mUnk_1bc[a].mUnk_3f) {
+    c = mUnk_1bc[a].mUnk_3f;
+    if (c == data_020887f0) {
         func_ov129_020f7ba8();
         if (mUnk_14e0 != 0) {
             func_ov129_020f7ccc();

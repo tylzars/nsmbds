@@ -37,8 +37,6 @@ void UnkStruct_020f0ae8::func_ov129_020f33d4() {
     func_ov130_02122d50();
 }
 
-// non-matching: sched: `mov r3, r6` at +0x64 and `ldr r2, [sp, #8]` at +0x7c, not `ldr r2, [sp, #8]` at +0x64 and `mov
-// r3, r6` at +0x7c; 2 words differ (first +0x64)
 void UnkStruct_020f0ae8::func_ov129_020f3454() {
     for (s32 i = 0; i < 10; i++) {
         if (mUnk_c0[i].mUnk_0e) {
@@ -49,12 +47,13 @@ void UnkStruct_020f0ae8::func_ov129_020f3454() {
                 b = 256 - b;
                 a = -(a + 32);
             }
-            u32 e = c;
             s32 d = 0;
+            u32 e = c;
             if (e != 0) {
                 do {
                     e /= 10;
-                    d++;
+                    d = d + 1u;
+                    d = (s32) d;
                 } while (e != 0);
             }
             s32 f = (1 - d) * -7;
@@ -69,19 +68,24 @@ void UnkStruct_020f0ae8::func_ov129_020f3454() {
                         case 0:
                             k = 20;
                             break;
+
                         case 1:
                             k = 80;
                             break;
+
                         case 2:
                             k = 0;
                             break;
+
                         case 3:
                             k = 40;
                             break;
+
                         default:
                             k = 60;
                             break;
                     }
+
                     func_ov127_02099a64(data_ov129_021201a8[h + k], b + f, a, -1, 0);
                     c /= 10;
                     f -= 14;

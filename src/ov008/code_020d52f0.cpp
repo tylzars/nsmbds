@@ -1,9 +1,7 @@
 #include "ov008/code_020d52f0.h"
 
-// non-matching: e in r2 and f in r1 (ldrb r2, [r1, #552] before asr r1, r1, #12), not e in r0 and f in r2 (ldrb r0,
-// [r0, #552] after asr r2, r2, #12); the temporaries after it use r0/r1 vs r1/r2 (ldrmi r1, [sp,
-// #76], not ldrmi r2); 96 words differ (first +0x22c)
 void UnkStruct_020d2264::func_ov008_020d52f0() {
+    Unk020ee424A *i;
     if (data_ov008_020ee3d0 == 0) {
         return;
     }
@@ -86,7 +84,8 @@ void UnkStruct_020d2264::func_ov008_020d52f0() {
                 s32 h = mUnk_22dc[a];
                 if (h < 2 && mUnk_22d8[a][h] != 0xff) {
                     mUnk_22dc[a] = h + 1;
-                    func_ov008_020d59a8(a, data_ov008_020ee424[e].mUnk_00 + mUnk_22d8[a][h]);
+                    i = *((Unk020ee424A *volatile *) (&data_ov008_020ee424[e].mUnk_00));
+                    func_ov008_020d59a8(a, i + mUnk_22d8[a][h]);
                     v3 = 0;
                 } else {
                     if (mUnk_2100[a] == 0) {
@@ -103,6 +102,7 @@ void UnkStruct_020d2264::func_ov008_020d52f0() {
             }
         }
     }
+
     if (v1 != 0) {
         func_02012398(25, 0);
     }

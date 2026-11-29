@@ -5,15 +5,13 @@
 #include "main/code_0202509c.h"
 #include "main/code_02023f80.h"
 
-// non-matching: regs, sched: v6 in r5 and v7 in r4, not v6 in r4 and v7 in r5; ldr r0, [r5, #1488] before ldr r1, [r5,
-// #1492], not after it; 8 words differ (first +0x22c)
 void UnkStruct_020f9824::func_ov129_020fa31c() {
     if (mUnk_5e0 == 0) {
         return;
     }
     if (mUnk_5e1 == 0) {
         mUnk_5e2++;
-        if ((mUnk_5e2 >> 1) & 1) {
+        if (mUnk_5e2 >> 1 & 1) {
             mUnk_5d0 = 8192;
         } else {
             mUnk_5d0 = -8192;
@@ -58,8 +56,8 @@ void UnkStruct_020f9824::func_ov129_020fa31c() {
             mUnk_5e3 = 2;
         }
     }
-    s32 v6 = mUnk_5d4 >> 12;
-    s32 v7 = mUnk_5d0 >> 12;
+    u32 v7 = mUnk_5d0 >> 12;
+    s32 v6 = (s32) mUnk_5d4 >> 12;
     func_02023b94(v7, v6);
     if (v6 >= 256) {
         v6 = 256;

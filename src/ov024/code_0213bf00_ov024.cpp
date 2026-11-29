@@ -33,9 +33,6 @@ BOOL UnkStruct_0213f470::func_v3() {
     return TRUE;
 }
 
-// non-matching: the loads from mUnk_690 are ldrsh into r5 with str r5, [sp, #16] before them, not ldrh into r6, lr and
-// ip with str r5, [sp, #16] after the three strh; push {r4, r5, lr} and sub sp, sp, #28, not push {r4, r5, r6, lr}; 15
-// words differ (first +0x0)
 void UnkStruct_0213f470::func_ov010_020cecc8() {
     mUnk_3f4.func_020196dc(3, (Unk020196dc *) &mUnk_670);
     if (mUnk_6c1 == 0) {

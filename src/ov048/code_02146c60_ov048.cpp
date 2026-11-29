@@ -176,8 +176,6 @@ void UnkStruct_021487fc::func_ov048_02147288() {
     }
 }
 
-// non-matching: regs: ldr r3, [pc] and mov ip, #192 vs ldr ip, [pc] and mov r3, #192; sub r2, r2, r3
-// and mul lr, r4, ip, not sub r2, r2, ip and mul lr, r4, r3; 4 words differ (first +0x1c)
 void UnkStruct_021487fc::func_ov048_021472f8() {
     UnkStruct_020a8140 *v1 = (UnkStruct_020a8140 *) mUnk_51c.mUnk_10;
     s32 v2 = 0;
@@ -185,12 +183,13 @@ void UnkStruct_021487fc::func_ov048_021472f8() {
     while (v1 != 0) {
         UnkStruct_020986e0 *v4 = v1->mUnk_04;
         if (v4->mUnk_11c == 1) {
-            s32 v5 = (mUnk_5c.mUnk_04 - v4->mUnk_5c.mUnk_04) >> 12;
+            s32 v5 = mUnk_5c.mUnk_04 - v4->mUnk_5c.mUnk_04 >> 12;
+            v3 = v3 + (192 * v5 >> 8);
             v2 = v2 - 0x155;
-            v3 = v3 + ((192 * v5) >> 8);
         }
         v1 = v1->mUnk_0c[0];
     }
+
     s32 v6 = mUnk_5a1 + v3;
     if (v6 < -64) {
         v6 = -64;

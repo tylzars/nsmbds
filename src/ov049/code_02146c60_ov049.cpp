@@ -75,38 +75,36 @@ void func_ov049_02146ea4(void) {
     func_02009c64(0x533, 0);
 }
 
-// non-matching: regs: v1 in r1, not r2, v3 in r0, not r1 and v4 in r9, not r0 (lsl at +0x2c, +0x40, +0x6c);
-// ldr at +0x48 writes r2, not r0 and ldr at +0x4c writes r8, not r9; 49 words differ (first +0x2c)
 void UnkStruct_02146ebc::func_ov049_02146ebc(UnkStruct_02039208 *a, s32 b, s32 c) {
     func_ov010_020f5d70(a, &data_ov010_0212acf0);
-    u32 v1 = (u16) ((b << 8) >> 16) << 16;
-    s32 v2 = (c << 10) >> 16;
+    u32 v1 = (u16) (b << 8 >> 16) << 16;
+    s32 v2 = c << 10 >> 16;
     u32 v3 = (u16) v2 << 16;
-    reg_G3_TEXPLTT_BASE = mUnk_10;
-    u32 v4 = (u16) (s16) (v2 + 0x400) << 16;
-    reg_G3_TEXIMAGE_PARAM = mUnk_0c;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v1;
-    reg_G3_VTX_16 = 0xfe00;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v1 | 0x100;
-    reg_G3_VTX_XY = 0x200;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v3 | 0x200;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v3 | 0xfe00;
-    reg_G3_END_VTXS = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v3 | 0xfe00;
-    reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v3 | 0x200;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v4 | 0x200;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v4 | 0xfe00;
-    reg_G3_END_VTXS = 0;
+    *((vu32 *) 0x040004ac) = mUnk_10;
+    s32 v4 = (u16) ((s16) (v2 + 0x400)) << 16;
+    *((vu32 *) 0x040004a8) = mUnk_0c;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = v1;
+    *((vu32 *) 0x0400048c) = 0xfe00;
+    *((vu32 *) 0x0400048c) = 0;
+    *((vu32 *) 0x04000488) = v1 | 0x100;
+    *((vu32 *) 0x04000494) = 0x200;
+    *((vu32 *) 0x04000488) = 0x100;
+    *((vu32 *) 0x04000494) = v3 | 0x200;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x04000494) = v3 | 0xfe00;
+    *((vu32 *) 0x04000504) = 0;
+    *((vu32 *) 0x040004a8) = mUnk_08;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = 0x1000000;
+    *((vu32 *) 0x04000494) = v3 | 0xfe00;
+    *((vu32 *) 0x04000488) = 0x1000100;
+    *((vu32 *) 0x04000494) = v3 | 0x200;
+    *((vu32 *) 0x04000488) = 0x100;
+    *((vu32 *) 0x04000494) = v4 | (u32) 0x200;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x04000494) = v4 | 0xfe00u;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 void UnkStruct_02146ebc::func_ov049_02146ff8() {
@@ -192,9 +190,9 @@ BOOL UnkStruct_02148004::func_ov049_02147384() {
     return 1;
 }
 
-// non-matching: size, frame: sub sp, sp, #36 and add sp, sp, #36, not #44; v1 in r9, not r7; add r2, r0, #1 vs
-// add fp, r0, #1; and fp, r9, #15 vs and r0, r7, #15 and str r0, [sp, #24]; mov r2, r4 and
-// mov r3, fp vs lsl r8, fp, #16, mov r2, r8 and ldr r3, [sp, #24]; size 0x318 vs 0x31c
+// non-matching: size, frame: sub sp, sp, #36 and add sp, sp, #36 vs #44; v1 in r9 vs r7; add r2, r0, #1 vs add fp, r0,
+// #1; and fp, r9, #15 vs and r0, r7, #15 and str r0, [sp, #24]; mov r2, r4 and mov r3, fp vs lsl r8, fp, #16, mov r2,
+// r8 and ldr r3, [sp, #24]; size 0x318 vs 0x31c
 BOOL UnkStruct_02148004::func_ov010_020dae94() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;

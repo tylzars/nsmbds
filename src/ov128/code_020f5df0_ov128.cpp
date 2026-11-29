@@ -232,27 +232,29 @@ BOOL UnkStruct_020f55ac::func_vd6() {
     return 1;
 }
 
-// non-matching: sched: ldr r2, [r0] comes before mvn r1, #0 ahead of the blx, not after it; 2 words differ (first
-// +0x2b0)
 BOOL UnkStruct_020f55ac::func_ov128_020f681c() {
+    s32 a;
+    u32 b;
     func_ov127_02099af0(64);
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
-    reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;
+    *((vu16 *) 0x04000008) = *((vu16 *) 0x04000008) & ~3 | 3;
+    *((vu16 *) 0x04000008) = *((vu16 *) 0x04000008) & 0x43 | 0x1210;
     void *v1 = func_020087f0(0xe403);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG0ScrPtr());
     func_020087c0(v1);
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x5410;
+    *((vu16 *) 0x0400000c) = *((vu16 *) 0x0400000c) & ~3 | 2;
+    *((vu16 *) 0x0400000c) = *((vu16 *) 0x0400000c) & 0x43 | 0x5410;
     v1 = func_020087f0(0xe404);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG2ScrPtr());
     func_020087c0(v1);
-    MIi_CpuClear16(0x37f, (void *) (G2_GetBG2ScrPtr() + 0x800), 0x800);
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x5610;
+    b = G2_GetBG2ScrPtr() + 0x800;
+    MIi_CpuClear16(0x37f, (void *) b, 0x800);
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & ~3 | 1;
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & 0x43 | 0x5610;
     v1 = func_020087f0(0xe405);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG3ScrPtr());
     func_020087c0(v1);
-    MIi_CpuClear16(0x37f, (void *) (G2_GetBG3ScrPtr() + 0x800), 0x800);
+    a = G2_GetBG3ScrPtr() + 0x800;
+    MIi_CpuClear16(0x37f, (void *) a, 0x800);
     v1 = func_020087f0(0xe406);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG3CharPtr());
     func_020087c0(v1);
@@ -260,11 +262,11 @@ BOOL UnkStruct_020f55ac::func_ov128_020f681c() {
     func_02007684(v1, 416);
     GX_LoadBGPltt(v1, 96, 416);
     func_020087c0(v1);
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 1, 6, 10);
+    G2x_SetBlendAlpha_(&(*((vu16 *) 0x04000050)), 4, 1, 6, 10);
     data_0208b594 |= 13;
     data_0208b590 |= 8;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x1210;
+    *((vu16 *) 0x0400100e) = *((vu16 *) 0x0400100e) & ~3 | 3;
+    *((vu16 *) 0x0400100e) = *((vu16 *) 0x0400100e) & 0x43 | 0x1210;
     v1 = func_020087f0(0xe400);
     func_02067258((u8 *) v1, (u16 *) G2S_GetBG3CharPtr());
     func_020087c0(v1);
@@ -276,8 +278,8 @@ BOOL UnkStruct_020f55ac::func_ov128_020f681c() {
     GXS_LoadBGPltt(v1, 96, 416);
     func_020087c0(v1);
     v1 = func_020087f0(0xe408);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
-    func_02067258((u8 *) v1, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258((u8 *) v1, (u16 *) 0x06400000);
+    func_02067258((u8 *) v1, (u16 *) 0x06600000);
     func_020087c0(v1);
     v1 = func_020087f0(0xe409);
     func_02007684(v1, 256);

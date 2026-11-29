@@ -402,26 +402,25 @@ void func_ov042_0214b0cc(UnkStruct_0214ab14 *a, UnkStruct_0209a0f4 *b) {
     }
 }
 
-// non-matching: registers differ: r8 holds this (r4), r9 the 0x7fff mask (r5), r4 the constant 1 (r7), r5 the shift
-// mask (r8), r7 the loop counter (r9); the add of the +0x462 address is before the subs/bmi (after it)
 BOOL UnkStruct_0214ab14::func_v0() {
     mUnk_461 = ((mUnk_08 & 0x70000) >> 16) + 1;
     mUnk_460 = (mUnk_08 & 0xff00) >> 8;
     mUnk_2bd = mUnk_08;
     s32 i;
     if (mUnk_08 & 0x10000000) {
-        u8 t = ((func_0200e6f4() & 0x7fff) << 1) >> 15;
+        u8 t = (func_0200e6f4() & 0x7fff) << 1 >> 15;
         u8 *p = &mUnk_462;
         for (i = mUnk_461 - 1; i >= 0; i--) {
             s32 m = 1 << i;
-            u8 b = (mUnk_460 & (1 << i)) >> i;
+            u8 b = (mUnk_460 & 1 << i) >> i;
             if (b == 0) {
-                t = ((func_0200e6f4() & 0x7fff) << 1) >> 15;
+                t = (func_0200e6f4() & 0x7fff) << 1 >> 15;
             }
             if (t != 0) {
-                *p = *p | (u8) m;
+                mUnk_462 |= (u8) m;
             }
         }
+
     } else {
         mUnk_462 = (mUnk_08 & 0xff00000) >> 20;
     }
@@ -449,9 +448,13 @@ BOOL UnkStruct_0214ab14::func_v0() {
     mUnk_3f4.mUnk_6b = 0x10;
     mUnk_3f4.func_ov000_020ab3b4();
     mUnk_465 = 0;
-    for (i = 0; i < mUnk_461; i++) {
-        func_ov042_0214baa4(data_ov042_02152200, i);
-        mUnk_465 = mUnk_465 | (1 << i);
+    i = 0;
+    if (i < mUnk_461) {
+        do {
+            func_ov042_0214baa4(data_ov042_02152200, i);
+            mUnk_465 |= (u8) (1 << i);
+            i++;
+        } while (i < mUnk_461);
     }
     mUnk_3b4 = 1;
     return 1;

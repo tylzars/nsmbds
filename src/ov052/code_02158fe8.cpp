@@ -70,12 +70,10 @@ void UnkStruct_02159fd4::func_ov052_0215a2bc(UnkStruct_0215954c *a, void *b) {
     }
 }
 
-// non-matching: regs: j in r5, not ip, in the loop writing mUnk_7c (mov r5, #0, add r5, r5, #1, cmp r5, #5); 5 words
-// differ (first +0x78)
 BOOL UnkStruct_02159fd4::func_ov052_0215a1d8() {
     s32 i;
-    s32 j;
     s32 k;
+    s32 j;
     s32 v1;
     func_ov052_0215a914();
     if (mUnk_90 == 0) {
@@ -90,6 +88,7 @@ BOOL UnkStruct_02159fd4::func_ov052_0215a1d8() {
         for (i = 0; i < v1; i++) {
             mUnk_92 |= 1 << i;
         }
+
         mUnk_90 = 5;
         for (j = 0; j < 5; j++) {
             mUnk_7c[j] = mUnk_0c[0][0].x - mUnk_0c[mUnk_08][j].x;
@@ -98,6 +97,7 @@ BOOL UnkStruct_02159fd4::func_ov052_0215a1d8() {
     for (k = 0; k < 5; k++) {
         mUnk_86[k] = -mUnk_7c[k] / mUnk_90;
     }
+
     return 1;
 }
 
@@ -357,17 +357,15 @@ BOOL UnkStruct_02159680::func_ov052_0215998c(UnkStruct_0215954c *a) {
     return 1;
 }
 
-// non-matching: size: beq at +0x14 branches over the first block, whose instructions are not predicated (ldr r1, [r0,
-// #12], add sp, sp, #4, ldmfd sp!, {pc}), not ldrne, addne, subne, strne, ldmfdne; size 0x58 vs 0x54
 void UnkStruct_02159680::func_ov052_02159938(UnkStruct_0215954c *a) {
-    if (mUnk_14 != 0) {
-        mUnk_08.mUnk_04 -= 0xcd;
-        mUnk_08.mUnk_08 = mUnk_08.mUnk_04;
-    } else {
+    if (mUnk_14 == 0) {
         mUnk_08.mUnk_04 = 0x1000;
         mUnk_08.mUnk_08 = 0x1000;
         mUnk_1a = 5;
         func_ov052_02159a68(3, a);
+    } else {
+        mUnk_08.mUnk_04 -= 0xcd;
+        mUnk_08.mUnk_08 = mUnk_08.mUnk_04;
     }
 }
 

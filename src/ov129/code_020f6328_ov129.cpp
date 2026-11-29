@@ -385,15 +385,13 @@ void UnkStruct_020f53e4::func_ov129_020f701c(s32 a) {
     }
 }
 
-// non-matching: size, frame: push {r4, r5, lr} with sub sp, sp, #4 at entry and add sp, sp, #4 before each pop, not
-// push {r4, r5, r6, lr}; the ldrb of data_02088804 follows the first str, not before it; size 0x148 vs 0x138
 void UnkStruct_020f53e4::func_ov129_020f72b8(s32 a) {
-    s32 v1 = data_ov129_02115a50[data_02088804];
+    s32 v1 = ((const s32 *) data_ov129_02115a50)[data_02088804];
     mUnk_e7c[a].mUnk_04 += mUnk_e7c[a].mUnk_0c;
     mUnk_e7c[a].mUnk_0c += 64;
     s32 v2 = v1 + a;
     s32 v3 = data_ov129_02115c0c[v2];
-    if ((mUnk_e7c[a].mUnk_04 >> 12) >= v3) {
+    if (mUnk_e7c[a].mUnk_04 >> 12 >= v3) {
         mUnk_e7c[a].mUnk_04 = v3 << 12;
         mUnk_e7c[a].mUnk_08 = 0;
         mUnk_e7c[a].mUnk_0c = 0;

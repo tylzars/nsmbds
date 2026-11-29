@@ -99,11 +99,9 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
     }
 }
 
-// non-matching: regs: ldrb loads into r3, not r2; add into ip, not r3; mla into ip, not r1; ldrsh into r2, not ip; rsb
-// and lsl use r1, not r2; both str use ip as base, not r1; 8 words differ (first +0x0)
 void UnkStruct_02155d64::func_ov052_02156540() {
+    s32 b = 3 - mUnk_98 << 12;
     UnkStruct_020030d8 *a = &mUnk_80[mUnk_71];
-    s32 b = (3 - mUnk_98) << 12;
     a->mUnk_04 = b;
     a->mUnk_08 = b;
     mUnk_98--;
@@ -113,11 +111,9 @@ void UnkStruct_02155d64::func_ov052_02156540() {
     }
 }
 
-// non-matching: regs: ldrb loads into r3, not r2; add into ip, not r3; mla into ip, not r1; ldrsh into r2, not ip; lsl
-// into r1, not r2; both str use ip as base, not r1; 7 words differ (first +0x0)
 void UnkStruct_02155d64::func_ov052_021564f8() {
-    UnkStruct_020030d8 *a = &mUnk_80[mUnk_71];
     s32 b = mUnk_98 << 12;
+    UnkStruct_020030d8 *a = &mUnk_80[mUnk_71];
     a->mUnk_04 = b;
     a->mUnk_08 = b;
     mUnk_98--;
