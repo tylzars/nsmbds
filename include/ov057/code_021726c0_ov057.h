@@ -27,4 +27,4 @@ BOOL func_ov057_02173a74(void);
 
 void func_ov057_0217501c(Unk0204d2ac *a);
 void func_ov057_021750b4(Unk0204d2ac *a);
-void func_ov057_021753b8(void);
+BOOL func_ov057_021753b8(void);
