@@ -5,6 +5,7 @@
 #include "ov129/unk_types.h"
 #include "ov129/code_020b8920_ov129.h"
 #include "ov129/code_020bba38_ov129.h"
+#include "ov129/code_020bc9b0_ov129.h"
 #include "ov129/code_020c970c_ov129.h"
 #include "main/code_0200da60.h"
 #include "main/code_0200aed8.h"
@@ -69,22 +70,36 @@ public:
     /* 38 */ s16 mUnk_38;
     /* 3a */ u8 mUnk_3a;
     /* 3b */ u8 mUnk_3b;
-    /* 3c */ s32 mUnk_3c;
+    /* 3c */ s16 mUnk_3c;
+    /* 3e */ s16 mUnk_3e;
 };
 
 class UnkStruct_020d9000 : public UnkStruct_020b979c {
 public:
     UnkStruct_020d9000();
     virtual ~UnkStruct_020d9000();
+    virtual s32 func_vd3();
+    virtual s32 func_vd9();
+    void func_ov129_020d5f98();
+    void func_ov129_020d6098();
+    BOOL func_ov129_020d8840();
 
     /* 97c */ u8 pad_97c[0x10];
     /* 98c */ UnkStruct_020bbea0 mUnk_98c[32];
     /* 118c */ UnkStruct_020bba38 mUnk_118c;
     /* 129c */ UnkStruct_0209dcacD mUnk_129c;
-    /* 160c */ u8 pad_160c[0x14];
+    /* 160c */ UnkStruct_020bc9b0 mUnk_160c;
     /* 1620 */ UnkStruct_020d53d0 mUnk_1620[20];
     /* 1bc0 */ UnkStruct_020d5ee8 mUnk_1bc0[4];
     /* 1cc0 */ UnkStruct_020d53f8 mUnk_1cc0[4];
+    /* 1f10 */ u8 pad_1f10[0x4];
+    /* 1f14 */ s32 mUnk_1f14;
+    /* 1f18 */ u8 pad_1f18[0x6];
+    /* 1f1e */ s16 mUnk_1f1e;
+    /* 1f20 */ s16 mUnk_1f20;
+    /* 1f22 */ u8 pad_1f22[0x16];
+    /* 1f38 */ s16 mUnk_1f38[4];
+    /* 1f40 */ s16 mUnk_1f40[4];
 };
 
 UnkStruct_020d3018 *func_ov129_020d51d8(void);
