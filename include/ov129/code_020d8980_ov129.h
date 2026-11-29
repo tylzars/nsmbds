@@ -66,22 +66,62 @@ public:
     /* 8c */ s32 mUnk_8c;
 };
 
+class UnkStruct_020d917c;
+typedef void (UnkStruct_020d917c::*Unk020d917cFn)();
+
 class UnkStruct_020d917c : public UnkStruct_020b979c {
 public:
     virtual ~UnkStruct_020d917c();
+    virtual s32 func_vd3();
+    virtual s32 func_vd9();
     void func_ov129_020d9800();
+    BOOL func_ov129_020da238();
+    void func_ov129_020da2f8();
+    void func_ov129_020da54c();
+    void func_ov129_020da6fc();
+    void func_ov129_020da728();
+    void func_ov129_020da80c();
+    void func_ov129_020da810();
+    void func_ov129_020da82c();
+    void func_ov129_020da890();
+    void func_ov129_020da8c8();
+    void func_ov129_020dab4c();
+    void func_ov129_020dab74();
+    void func_ov129_020daba8();
+    void func_ov129_020dac40();
+    void func_ov129_020dac4c();
+    void func_ov129_020dac78();
+    void func_ov129_020dacb0();
+    void func_ov129_020daccc();
+    BOOL func_ov129_020daef4();
+    void func_ov129_020db06c();
+    void func_ov129_020db1f8();
+    void func_ov129_020db294();
+    void func_ov129_020db2f8();
 
-    /* 97c */ u8 pad_97c[0x10];
+    /* 97c */ Unk020d917cFn mUnk_97c;
+    /* 984 */ u8 pad_984[0x8];
     /* 98c */ UnkStruct_020bbea0 mUnk_98c[32];
     /* 118c */ UnkStruct_020bba38 mUnk_118c;
-    /* 129c */ u8 pad_129c[0x14];
+    /* 129c */ UnkStruct_020bc9b0 mUnk_129c;
     /* 12b0 */ UnkStruct_0209dcacD mUnk_12b0;
     /* 1620 */ UnkStruct_020d9314 mUnk_1620[5];
     /* 17c4 */ UnkStruct_020d977c mUnk_17c4[4];
     /* 1a04 */ u8 pad_1a04[0x4];
     /* 1a08 */ UnkStruct_020391e8 mUnk_1a08;
+    /* 1a14 */ s16 mUnk_1a14;
+    /* 1a16 */ s16 mUnk_1a16;
+    /* 1a18 */ s16 mUnk_1a18;
+    /* 1a1a */ s16 mUnk_1a1a;
+    /* 1a1c */ s16 mUnk_1a1c;
+    /* 1a1e */ s16 mUnk_1a1e;
+    /* 1a20 */ u8 pad_1a20[0x2];
+    /* 1a22 */ s16 mUnk_1a22;
+    /* 1a24 */ u8 pad_1a24[0xc];
+    /* 1a30 */ s16 mUnk_1a30;
+    /* 1a32 */ s16 mUnk_1a32;
 };
 
 UnkStruct_020d9000 *func_ov129_020d9000(void);
 BOOL func_ov129_020d937c(UnkStruct_020d977c *a);
-BOOL func_ov129_020d947c(UnkStruct_020d977c *a, s16 *b);
+BOOL func_ov129_020d947c(UnkStruct_020d977c *a, s16 *b, s16 *c);

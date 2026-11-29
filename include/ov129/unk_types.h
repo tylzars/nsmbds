@@ -72,17 +72,9 @@ extern Unk0204430c data_ov129_02121a54;
 extern Unk0204430c data_ov129_02121a5c;
 extern Unk0204430c data_ov129_02121a64;
 
-typedef struct Unk02121dfc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk02121dfc;
-extern Unk02121dfc data_ov129_02121dfc;
+extern u64 data_ov129_02121dfc;
 
-typedef struct Unk02121e04 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk02121e04;
-extern Unk02121e04 data_ov129_02121e04;
+extern u64 data_ov129_02121e04;
 
 typedef struct Unk0212254c {
     /* 00 */ u8 pad_00[0x4];
@@ -1614,11 +1606,9 @@ extern UnkStruct_020c3294 *data_ov129_02121bdc[5];
 
 extern s32 data_ov129_02121d9c;
 
-typedef struct Unk02121df4 Unk02121df4;
-extern Unk02121df4 *data_ov129_02121df4;
+extern s32 data_ov129_02121df4;
 
-typedef struct Unk02121df8 Unk02121df8;
-extern Unk02121df8 *data_ov129_02121df8;
+extern s32 data_ov129_02121df8;
 
 typedef struct Unk021220f8 Unk021220f8;
 extern Unk021220f8 *data_ov129_021220f8;
@@ -1657,6 +1647,7 @@ extern s32 data_ov129_02114f30[];
 void func_ov127_02099984(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
 void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_0209a2d8(void *a, s32 b, s32 c, s32 d);
 extern void *data_ov129_0211d564[];

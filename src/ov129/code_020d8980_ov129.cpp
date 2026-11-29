@@ -196,7 +196,7 @@ void UnkStruct_020d977c::func_ov129_020d93d8(Unk020391e8 *a) {
     mUnk_8c = mUnk_8c / 32;
 }
 
-BOOL func_ov129_020d947c(UnkStruct_020d977c *a, s16 *b) {
+BOOL func_ov129_020d947c(UnkStruct_020d977c *a, s16 *b, s16 *c) {
     BOOL v1 = FALSE;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && data_ov129_021219b8[i] != 0) {
