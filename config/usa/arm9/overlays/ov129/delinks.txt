@@ -86,6 +86,14 @@ src/ov129/code_020c453c_ov129.cpp:
     .text       start:0x020c453c end:0x020c4780
 
 // provisional: file name and boundaries
+src/ov129/code_020c4780_ov129.cpp:
+    .text       start:0x020c4780 end:0x020c4ea8
+
+// provisional: file name and boundaries
+src/ov129/code_020c4ea8_ov129.cpp:
+    .text       start:0x020c4ea8 end:0x020c5748
+
+// provisional: file name and boundaries
 src/ov129/code_020c5748_ov129.cpp:
     .text       start:0x020c5748 end:0x020c6408
 
