@@ -75,7 +75,8 @@ struct Unk02020608 {
     /* 000 */ void *mUnk_00;
     /* 004 */ s32 mUnk_04;
     /* 008 */ u32 mUnk_08;
-    /* 00c */ u8 pad_00c[0x50];
+    /* 00c */ u16 mUnk_0c;
+    /* 00e */ u8 pad_00e[0x4e];
     /* 05c */ UnkStruct_02039208 mUnk_5c;
     /* 06c */ UnkStruct_02039208 mUnk_6c;
     /* 07c */ UnkStruct_02039208 mUnk_7c;

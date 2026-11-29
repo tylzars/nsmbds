@@ -471,17 +471,31 @@ public:
 };
 
 class UnkStruct_0216ded8;
-typedef BOOL (UnkStruct_0216ded8::*Unk0216ded8Fn)();
+typedef BOOL (UnkStruct_0216ded8::*Unk0216ded8Fn)(s32);
 
 class UnkStruct_0216ded8 : public UnkStruct_020986e0 {
 public:
+    UnkStruct_0216ded8();
     virtual ~UnkStruct_0216ded8();
     virtual BOOL func_v3();
     virtual BOOL func_v9();
     virtual void func_v12();
+    virtual BOOL func_v15();
+    virtual BOOL func_v20();
     virtual BOOL func_ov000_02098a94(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
     virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov054_0215a29c();
+    u32 func_ov054_0215a964();
+    void func_ov054_0215a9ec();
+    BOOL func_ov054_0215aa7c();
+    BOOL func_ov054_0215acd0(s32 a);
+    BOOL func_ov054_0215b024(s32 a);
+    BOOL func_ov054_0215b174();
+    BOOL func_ov054_0215b270(s32 a);
+    BOOL func_ov054_0215b308(s32 a);
+    BOOL func_ov054_0215b358(s32 a);
+    BOOL func_ov054_0215b43c(s32 a);
+    void func_ov054_0215b500(s32 a);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;
@@ -489,18 +503,24 @@ public:
     /* 5bc */ s8 mUnk_5bc;
     /* 5bd */ u8 pad_5bd[3];
     /* 5c0 */ Unk0216ded8Fn mUnk_5c0;
-    /* 5c8 */ u8 pad_5c8[4];
+    /* 5c8 */ s8 mUnk_5c8;
+    /* 5c9 */ s8 mUnk_5c9;
+    /* 5ca */ u8 pad_5ca[2];
     /* 5cc */ UnkStruct_02039208 mUnk_5cc;
     /* 5dc */ UnkStruct_020391e8 mUnk_5dc;
-    /* 5e8 */ u8 pad_5e8[0xb];
+    /* 5e8 */ s32 mUnk_5e8;
+    /* 5ec */ s32 mUnk_5ec;
+    /* 5f0 */ s8 mUnk_5f0;
+    /* 5f1 */ u8 pad_5f1;
+    /* 5f2 */ s8 mUnk_5f2;
     /* 5f3 */ s8 mUnk_5f3;
-    /* 5f4 */ u8 pad_5f4;
+    /* 5f4 */ s8 mUnk_5f4;
     /* 5f5 */ s8 mUnk_5f5;
     /* 5f6 */ u8 pad_5f6[2];
     /* 5f8 */ u32 mUnk_5f8;
-    /* 5fc */ u8 pad_5fc[4];
+    /* 5fc */ s32 mUnk_5fc;
     /* 600 */ s32 mUnk_600;
-    /* 604 */ u8 pad_604[4];
+    /* 604 */ s32 mUnk_604;
     /* 608 */ UnkStruct_020abcfcE mUnk_608;
     /* 6c0 */ Unk020abcfc mUnk_6c0;
 };

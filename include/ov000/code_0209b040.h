@@ -40,7 +40,9 @@ struct Unk0209bf10A {
 };
 
 struct Unk0209bf10B {
-    /* 000 */ u8 pad_000[0x2be];
+    /* 000 */ u8 pad_000[4];
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ u8 pad_008[0x2b6];
     /* 2be */ u8 mUnk_2be;
     /* 2bf */ u8 pad_2bf[7];
     /* 2c6 */ u16 mUnk_2c6;
