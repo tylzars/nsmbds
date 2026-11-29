@@ -98,6 +98,10 @@ src/ov128/code_020c762c_ov128.cpp:
     .text       start:0x020c762c end:0x020c7870
 
 // provisional: file name and boundaries
+src/ov128/code_020c7870_ov128.cpp:
+    .text       start:0x020c7870 end:0x020c7e58
+
+// provisional: file name and boundaries
 src/ov128/code_020c7e58_ov128.cpp:
     .text       start:0x020c7e58 end:0x020c832c
 
@@ -108,6 +112,10 @@ src/ov128/code_020c832c_ov128.cpp:
 // provisional: file name and boundaries
 src/ov128/code_020c9098_ov128.cpp:
     .text       start:0x020c9098 end:0x020c960c
+
+// provisional: file name and boundaries
+src/ov128/code_020c960c_ov128.cpp:
+    .text       start:0x020c960c end:0x020c9c78
 
 // provisional: file name and boundaries
 src/ov128/code_020c9c78_ov128.cpp:
