@@ -50,6 +50,7 @@ class UnkStruct_020bba38 {
 public:
     void func_ov129_020bba38();
     void func_ov129_020bbb7c(UnkStruct_020391e8 *a, s16 b, s16 c);
+    void func_ov129_021091d8(UnkStruct_020391e8 *a, s16 b, s16 c);
     UnkStruct_020bba38();
     ~UnkStruct_020bba38();
     void func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b);

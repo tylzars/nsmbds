@@ -20,38 +20,6 @@ public:
     /* 00 */ u8 pad_00[0x4];
 };
 
-struct Unk02125a7cD {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-class UnkStruct_02125ae8D {
-public:
-    UnkStruct_02125ae8D();
-    ~UnkStruct_02125ae8D();
-    BOOL func_ov130_02125750();
-    BOOL func_ov130_02125760(s32 a);
-    void func_ov130_021257a8(s32 a, s32 b);
-    void func_ov130_021259e8();
-    void func_ov130_02125a7c(Unk02125a7cD *a, s32 b, u8 c, u8 d, u8 e);
-
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x8];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x1];
-    /* 2f */ u8 mUnk_2f;
-    /* 30 */ u8 pad_30[0x1];
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 pad_32[0x1];
-    /* 33 */ u8 mUnk_33;
-    /* 34 */ u8 pad_34[0x4];
-};
-
 struct Unk020def04A {
     Unk020def04A();
 
