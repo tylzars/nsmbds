@@ -1002,11 +1002,13 @@ extern u8 data_ov129_021219e0;
 
 extern u16 data_ov129_021219e4;
 
-extern s32 data_ov129_021219ec;
+class Unk020bd664A;
+extern Unk020bd664A *data_ov129_021219ec;
 
 extern s32 data_ov129_021219f0;
 
-extern s32 data_ov129_021219f4;
+typedef struct Unk020b3870 Unk020b3870;
+extern Unk020b3870 *data_ov129_021219f4;
 
 extern s32 data_ov129_021219fc;
 
@@ -1022,7 +1024,7 @@ extern s32 data_ov129_02121a14;
 
 extern s32 data_ov129_02121a18;
 
-extern s32 data_ov129_02121a1c;
+extern void (*data_ov129_02121a1c)(Unk020bd664A *a, Unk020bd664A *b);
 
 extern s32 data_ov129_02121adc;
 
@@ -1078,17 +1080,15 @@ extern s32 data_ov129_02122514;
 
 extern s32 data_ov129_02122518;
 
-typedef struct Unk02118744 Unk02118744;
-extern Unk02118744 *data_ov129_02118744;
+extern s32 data_ov129_02118744;
 
-typedef struct Unk02118748 Unk02118748;
-extern Unk02118748 *data_ov129_02118748;
+extern s32 data_ov129_02118748;
 
-typedef struct Unk02118750 Unk02118750;
-extern Unk02118750 *data_ov129_02118750;
+extern s32 data_ov129_02118750;
 
-typedef struct Unk02118758 Unk02118758;
-extern Unk02118758 *data_ov129_02118758;
+extern s32 data_ov129_02118758;
+
+extern s32 data_ov129_0211875c;
 
 typedef struct Unk02118760 Unk02118760;
 extern Unk02118760 *data_ov129_02118760;
@@ -1104,8 +1104,7 @@ extern s32 data_ov129_021219a8;
 
 extern s32 data_ov129_021219b4;
 
-typedef struct Unk021219e8 Unk021219e8;
-extern Unk021219e8 *data_ov129_021219e8;
+extern s32 data_ov129_021219e8;
 
 typedef struct Unk02121a08 Unk02121a08;
 extern Unk02121a08 *data_ov129_02121a08;
@@ -1142,6 +1141,7 @@ extern Unk02122510 *data_ov129_02122510;
 
 extern s32 data_ov129_021183a0[4];
 extern void *data_ov129_0211d2d8[];
+extern void *data_ov129_0211d12c[];
 extern void *data_ov129_021201a8[];
 extern u8 data_ov129_02114f28[];
 extern u16 data_ov127_020b6f48;
@@ -1163,6 +1163,10 @@ void func_ov127_0209a368(void);
 void func_ov127_020998f8(void);
 void func_ov127_0209d094(void *a);
 void func_ov127_02099a64(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov130_02126290(void *a, s32 b, s32 c);
+void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
+extern s32 data_ov129_02114f30[];
 void func_ov127_02099984(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
