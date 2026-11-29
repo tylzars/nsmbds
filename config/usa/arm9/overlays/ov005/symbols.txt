@@ -1,4 +1,4 @@
-func_ov005_020cc2e0 kind:function(arm,size=0x34) addr:0x020cc2e0
+_ZN18UnkStruct_020cccc819func_ov005_020cc2e0Ev kind:function(arm,size=0x34) addr:0x020cc2e0
 _ZN18UnkStruct_020cccc819func_ov005_020cc314Ev kind:function(arm,size=0x90) addr:0x020cc314
 _ZN18UnkStruct_020cccc819func_ov005_020cc3a4Ei kind:function(arm,size=0x60) addr:0x020cc3a4
 _ZN18UnkStruct_020cccc819func_ov005_020cc404Ev kind:function(arm,size=0xa0) addr:0x020cc404
