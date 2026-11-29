@@ -67,6 +67,7 @@ extern u16 data_ov129_0211a54c[];
 
 class UnkStruct_020ead90 : public UnkStruct_020b979c {
 public:
+    UnkStruct_020ead90();
     virtual ~UnkStruct_020ead90();
     void func_ov129_020eae48();
     void func_ov129_020eaeb0();
