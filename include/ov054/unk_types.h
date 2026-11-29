@@ -2,6 +2,9 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "ov000/code_020986e0.h"
+
+class UnkStruct_0209a0f4;
 
 typedef struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;
@@ -203,38 +206,24 @@ public:
     /* 5e3 */ u8 mUnk_5e3;
 };
 
-class UnkStruct_0216d298 {
-public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
+class UnkStruct_0216d298;
+typedef BOOL (UnkStruct_0216d298::*Unk0216d298Fn)();
 
-    /* 004 */ u8 pad_004[0x4];
-    /* 008 */ s32 mUnk_008;
-    /* 00c */ u8 pad_00c[0x128];
-    /* 134 */ s32 mUnk_134;
-    /* 138 */ s32 mUnk_138;
-    /* 13c */ s32 mUnk_13c;
-    /* 140 */ s32 mUnk_140;
-    /* 144 */ u8 pad_144[0x2b0];
-    /* 3f4 */ s32 mUnk_3f4;
-    /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ u8 pad_404[0x8];
+class UnkStruct_0216d298 : public UnkStruct_020986e0 {
+public:
+    BOOL func_ov054_02155fec();
+    virtual ~UnkStruct_0216d298();
+    virtual BOOL func_v9();
+    virtual BOOL func_v20();
+    BOOL func_ov054_02156124();
+    BOOL func_ov054_02156274();
+    void func_ov054_021564c0(UnkStruct_0209a0f4 *a);
+    void func_ov054_02156564();
+    BOOL func_ov054_021565ac(Unk0216d298Fn *a);
+
+    /* 3f4 */ s32 mUnk_3f4[4];
+    /* 404 */ UnkStruct_0209a0f4 *mUnk_404;
+    /* 408 */ Unk0216d298Fn *mUnk_408;
     /* 40c */ s32 mUnk_40c;
     /* 410 */ u8 mUnk_410;
     /* 411 */ u8 mUnk_411;
@@ -246,6 +235,7 @@ public:
     /* 41c */ u16 mUnk_41c;
     /* 41e */ u16 mUnk_41e;
     /* 420 */ u16 mUnk_420;
+    /* 422 */ s8 mUnk_422;
 };
 
 class UnkStruct_0216d3c8 {

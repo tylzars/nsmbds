@@ -473,11 +473,11 @@ BOOL UnkStruct_0216d168::func_v20() {
     if (mUnk_505 != 0) {
         mUnk_505 = mUnk_505 - 1;
     }
-    if (mUnk_4f2 != 0) {
-        mUnk_4f2 = mUnk_4f2 - 1;
+    if (mUnk_4f2[0] != 0) {
+        mUnk_4f2[0] = mUnk_4f2[0] - 1;
     }
-    if (mUnk_4f4 != 0) {
-        mUnk_4f4 = mUnk_4f4 - 1;
+    if (mUnk_4f2[1] != 0) {
+        mUnk_4f2[1] = mUnk_4f2[1] - 1;
     }
     func_ov054_02155ca4();
     func_ov000_0209adb0(0);
