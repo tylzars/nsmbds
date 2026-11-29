@@ -202,7 +202,7 @@ public:
     /* 2c4 */ u8 mUnk_2c4;
     /* 2c5 */ u8 pad_2c5;
     /* 2c6 */ u16 mUnk_2c6;
-    /* 2c8 */ u8 pad_2c8[2];
+    /* 2c8 */ u16 mUnk_2c8;
     /* 2ca */ u16 mUnk_2ca;
     /* 2cc */ u8 mUnk_2cc;
     /* 2cd */ u8 mUnk_2cd;

@@ -105,7 +105,7 @@ BOOL UnkStruct_02175764::func_ov057_02173f98() {
     mUnk_378.mUnk_04 = 0x100;
     mUnk_378.mUnk_08 = 0x100;
     mUnk_2c6 = 0x220;
-    *(u16 *) pad_2c8 = 0;
+    mUnk_2c8 = 0;
     mUnk_9c.mUnk_04 = 0;
     mUnk_9c.mUnk_06 = 0;
     mUnk_89c = 0;
