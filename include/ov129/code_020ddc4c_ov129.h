@@ -35,7 +35,12 @@ public:
     void func_ov130_021259e8();
     void func_ov130_02125a7c(Unk02125a7cD *a, s32 b, u8 c, u8 d, u8 e);
 
-    /* 00 */ u8 pad_00[0x28];
+    /* 00 */ u8 pad_00[0x10];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u8 pad_18[0x4];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x8];
     /* 28 */ s32 mUnk_28;
     /* 2c */ u16 mUnk_2c;
     /* 2e */ u8 pad_2e[0x1];

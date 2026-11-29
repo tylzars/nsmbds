@@ -13,6 +13,8 @@ public:
     UnkStruct_020fca40();
     ~UnkStruct_020fca40();
     void func_ov129_02100074();
+    void func_ov129_02100100();
+    void func_ov129_02100138();
     void func_ov129_021000bc(s32 a, s32 b);
     void func_ov129_021002a0(UnkStruct_020391e8 *a, s32 b);
 
@@ -31,8 +33,23 @@ public:
     UnkStruct_020fc7e8();
     virtual ~UnkStruct_020fc7e8();
     virtual s32 func_v19(s32 a);
+    virtual s32 func_vd6();
+    virtual s32 func_vd9();
+    virtual s32 func_v23();
+    virtual s32 func_v24();
+    virtual s32 func_v25();
     void func_ov129_020fe904(s32 a, s32 b, s32 c, s32 d);
     s32 func_ov129_020fe4e8(s32 a);
+    s32 func_ov129_020fe524(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe544(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe568(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe58c(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe5ac(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe5d0(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe5f4(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe618(s32 a, s32 b, s32 c);
+    s32 func_ov129_020fe63c(s32 a, s32 b, s32 c, s32 d, s32 e);
+    BOOL func_ov129_020fe72c(s32 a, s32 b);
     void func_ov129_020fca68();
     void func_ov129_020fca6c();
     void func_ov129_020fcb30();
