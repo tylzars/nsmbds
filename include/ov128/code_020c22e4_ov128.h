@@ -42,7 +42,7 @@ public:
     void func_ov128_020c3118();
     void func_ov128_020c3134();
     void func_ov128_020c3334();
-    void func_ov128_020c3350();
+    BOOL func_ov128_020c3350();
 
     /* 00 */ Unk020c2740Fn mUnk_00;
     /* 08 */ UnkStruct_02039208 mUnk_08;
