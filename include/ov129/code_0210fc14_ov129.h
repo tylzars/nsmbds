@@ -102,16 +102,32 @@ struct Unk02110428B {
 
 class UnkStruct_02110428;
 typedef void (UnkStruct_02110428::*Unk02110428Fn)(s32);
+typedef void (UnkStruct_02110428::*Unk02110428FnB)();
 
 class UnkStruct_02110428 : public UnkStruct_020b9698 {
 public:
+    UnkStruct_02110428();
     s32 func_vd0();
     virtual s32 func_vd6();
     virtual s32 func_vd9();
     virtual ~UnkStruct_02110428();
-    virtual void func_v18(s32 a, s32 b, s32 c);
+    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
     virtual void func_v19(s32 a);
     virtual void func_v32();
+    BOOL func_ov129_021133d0();
+    void func_ov129_02112740(s32 a);
+    void func_ov129_021127b4(s32 a);
+    void func_ov129_02112824(s32 a);
+    void func_ov129_021128a4();
+    void func_ov129_0211291c();
+    void func_ov129_02112b6c();
+    void func_ov129_02112c50();
+    void func_ov129_02112d08();
+    void func_ov129_02112e48();
+    void func_ov129_02112f88();
+    void func_ov129_021130ec();
+    void func_ov129_0211312c();
+    void func_ov129_0211314c();
     void func_ov129_021104a8();
     void func_ov129_021104f4();
     void func_ov129_02110550();
@@ -173,7 +189,7 @@ public:
 
     /* 0c0 */ UnkStruct_020bfab8 mUnk_c0;
     /* 1bc */ UnkStruct_020bcfc4 mUnk_1bc;
-    /* 1fc */ u8 pad_1fc[0x94];
+    /* 1fc */ UnkStruct_020c0c04 mUnk_1fc;
     /* 290 */ UnkStruct_02010dc4 mUnk_290;
     /* 298 */ Unk02010ce0 mUnk_298;
     /* 2a0 */ Unk02110428C mUnk_2a0[24];
@@ -213,7 +229,7 @@ public:
     /* ad6 */ u8 mUnk_ad6;
     /* ad7 */ u8 mUnk_ad7;
     /* ad8 */ u8 mUnk_ad8;
-    /* ad9 */ u8 pad_ad9[0x1];
+    /* ad9 */ u8 mUnk_ad9;
     /* ada */ u8 mUnk_ada;
     /* adb */ u8 mUnk_adb;
     /* adc */ u8 mUnk_adc;
@@ -229,6 +245,11 @@ extern u8 data_ov129_021161ac[];
 extern u16 data_ov129_021161bc[];
 extern s32 data_ov129_021161f4[];
 extern Unk02110428Fn data_ov129_02122628[];
+extern Unk02110428FnB data_ov129_02122640[];
+extern Unk02110428Fn data_ov129_02122690[];
+extern s32 data_ov129_021161cc[];
+extern s32 data_ov129_021161e0[];
+extern s32 data_ov129_0211623c[];
 
 void func_ov129_0211270c(UnkStruct_02110428 *a);
 UnkStruct_0210d5cc *func_ov129_02110304();
