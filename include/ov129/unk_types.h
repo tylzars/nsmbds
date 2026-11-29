@@ -1507,8 +1507,28 @@ extern s32 data_ov129_0211875c;
 
 extern s32 data_ov129_02118760;
 
-typedef struct Unk02119d38 Unk02119d38;
-extern Unk02119d38 *data_ov129_02119d38;
+extern s32 data_ov129_02119d38;
+
+class UnkStruct_020e0b50;
+typedef void (UnkStruct_020e0b50::*Unk020e0b50Fn)();
+extern Unk020e0b50Fn data_ov129_02119d3c;
+extern Unk020e0b50Fn data_ov129_02119d54;
+extern Unk020e0b50Fn data_ov129_02119d5c;
+extern Unk020e0b50Fn data_ov129_02119d64;
+extern Unk020e0b50Fn data_ov129_02119d6c;
+extern Unk020e0b50Fn data_ov129_02119d74;
+extern Unk020e0b50Fn data_ov129_02119d7c;
+extern Unk020e0b50Fn data_ov129_02119d84;
+extern Unk020e0b50Fn data_ov129_02119d8c;
+extern Unk020e0b50Fn data_ov129_02119d94;
+extern Unk020e0b50Fn data_ov129_02119e04;
+extern Unk020e0b50Fn data_ov129_02119e14;
+extern u16 data_ov129_02121ee0;
+extern u16 data_ov129_02121eec[];
+extern u16 data_ov129_02121ef4[];
+extern void *data_ov129_02121f14[];
+extern void *data_ov127_020b3ee4[];
+s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 
 extern void *data_ov129_021214cc;
 

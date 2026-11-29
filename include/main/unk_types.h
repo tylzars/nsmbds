@@ -518,7 +518,7 @@ extern s32 data_ov127_020b3e3c;
 
 extern s32 data_ov127_020b3e48;
 
-extern s32 data_ov127_020b3f14;
+extern void *data_ov127_020b3f14[];
 
 extern s32 data_ov127_020b3f80;
 
