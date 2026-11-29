@@ -342,21 +342,21 @@ BOOL func_020109c8(void) {
     return 0;
 }
 
-void func_02010a14(u8 a) {
+BOOL func_02010a14(u8 a) {
     data_02088858 = func_02010af0();
     Unk02010aa8 *b = func_02010aa8();
     b->mUnk_1d = a;
-    func_02001198(b);
+    return func_02001198(b);
 }
 
-void func_02010a3c(void) {
+BOOL func_02010a3c(void) {
     data_02088858 = func_02010af0();
-    func_0200f6b0();
+    return func_0200f6b0();
 }
 
-void func_02010a60(void) {
+BOOL func_02010a60(void) {
     data_02088858 = func_02010af0();
-    func_02001270();
+    return func_02001270();
 }
 
 void func_02010a84(void) {
