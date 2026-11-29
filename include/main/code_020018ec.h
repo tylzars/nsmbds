@@ -301,7 +301,7 @@ public:
     UnkStruct_0201325c *func_0201311c();
     UnkStruct_0201325c *func_0201313c();
 
-    /* 0x04 */ u8 pad_004[4];
+    /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ u32 mUnk_08;
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u8 pad_00e;

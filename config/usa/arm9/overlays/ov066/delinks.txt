@@ -4,3 +4,7 @@
     .ctor       start:0x0217892c end:0x02178930 kind:rodata align:4
     .data       start:0x02178940 end:0x02178c20 kind:data align:32
     .bss        start:0x02178c20 end:0x02178c40 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov066/code_021759a0_ov066.cpp:
+    .text       start:0x021759a0 end:0x02176c28
