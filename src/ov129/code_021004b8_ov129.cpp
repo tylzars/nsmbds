@@ -51,12 +51,12 @@ BOOL UnkStruct_02100d04::func_ov129_02100778(s32 a) {
     return 1;
 }
 
-void UnkStruct_02100d04::func_ov129_021007d8(s32 *a, s32 b) {
+void UnkStruct_02100d04::func_ov129_021007d8(UnkStruct_020c984cB **a, s32 b) {
     for (s32 i = 0; i < b; i++) {
         u32 v1 = (b * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
         u32 v2 = (b * ((func_0200e6f4() >> 16) & 0x7fff)) >> 15;
-        s32 v3 = a[v1];
-        s32 v4 = a[v2];
+        UnkStruct_020c984cB *v3 = a[v1];
+        UnkStruct_020c984cB *v4 = a[v2];
         a[v1] = v4;
         a[v2] = v3;
     }
