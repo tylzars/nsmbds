@@ -188,7 +188,6 @@ extern void *data_ov129_0211e5a0[];
 extern u16 data_ov129_02115fc0[][4];
 extern Unk02125a7cD data_ov129_0211e678;
 extern void *data_ov129_02120714[];
-extern void *data_ov129_0211ea68[];
 extern void *data_ov129_0211ea38[];
 extern void *data_ov129_0211d6ac[];
 extern void *data_ov129_0211e5b4[];

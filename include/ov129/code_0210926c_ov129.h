@@ -34,6 +34,9 @@ void func_ov129_0210c440(Unk0210926cA *a, UnkStruct_02039208 *b);
 void func_ov129_0210c200(UnkStruct_02039208 *a);
 void func_ov129_0210c3cc(s32 a, Unk0210926cA *b, UnkStruct_02039208 *c);
 void func_ov129_0210c324(Unk0210926cA *a, s16 b, s32 c);
+void func_ov129_0210c39c(s32 a, UnkStruct_02039208 *b, Unk0210926cA *c);
+void func_ov129_0210c508(s32 a, Unk0210926cA *b);
+s32 func_ov129_0210d298(s32 a);
 
 void func_ov129_02109480();
 void func_ov129_021094c8();
