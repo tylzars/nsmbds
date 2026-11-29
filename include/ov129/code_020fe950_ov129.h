@@ -33,6 +33,10 @@ public:
     virtual s32 func_v19(s32 a);
     void func_ov129_020fe904(s32 a, s32 b, s32 c, s32 d);
     s32 func_ov129_020fe4e8(s32 a);
+    void func_ov129_020fca68();
+    void func_ov129_020fca6c();
+    void func_ov129_020fcb30();
+    void func_ov129_020fcb5c();
     void func_ov129_020fcc9c();
     void func_ov129_020fcda0();
     void func_ov129_020fcf60();
