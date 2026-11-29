@@ -31,6 +31,7 @@ from project import PLACEHOLDER, VERSION, main_end, module_base, tcm_module  # n
 
 CFG = ROOT / f"config/{VERSION}/arm9"
 LINE = re.compile(r"^(\S+) (kind:\S+) addr:(0x[0-9a-f]+)(.*)$")
+PINS: dict = {}  # name -> address from --assume (a lane's names file): names this run moves
 FORCE = False  # set by --force: replace existing non-address names (after a signature change in a header)
 class _AddressName:
     """func_/data_ placeholders (tools/project.py PLACEHOLDER), and dsd's __sinit_<addr> for a static initializer."""
@@ -169,10 +170,22 @@ class Symbols:
                 and (qualified(name) or "").split("::")[0] == new[st_.end():st_.end() + int(st_.group(1))]
             # a name no source defines any more (a lane renamed, retyped or re-classed the function): stale, renamed
             stale = not defined_in_source(name)
+            # a name this run pins to another address (the lane's names file moves it): the move frees this address
+            moved = PINS.get(name, addr) != addr and PINS.get(new) == addr
             if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name) and same_ph(new)) \
-                    and not renumbered and not retyped and not structor and not stale:
+                    and not renumbered and not retyped and not structor and not stale and not moved:
                 return f"CONFLICT: {addr:#010x} is already '{name}', source says '{new}' (use --force to rename)"
-            if other := name_taken(new, self.module, addr):
+            if (other := name_taken(new, self.module, addr)) and PINS.get(new) == addr \
+                    and other.split()[0] == self.module and any(v == int(other.split()[1], 16) and n != new for n, v in PINS.items()):
+                # the name is moving here from an address this run pins to another name: free it there first (its
+                # placeholder; the other pin then names it)
+                oa = int(other.split()[1], 16)
+                ov = "" if self.module == "main" or not self.module.startswith("ov") else f"{self.module}_"
+                for j in self.by_addr.get(oa, []):
+                    if (mo := LINE.match(self.lines[j])) and mo.group(1) == new:
+                        self.lines[j] = f"func_{ov}{oa:08x} {mo.group(2)} addr:{mo.group(3)}{mo.group(4)}"
+                other = name_taken(new, self.module, addr)
+            if other:
                 return f"CONFLICT: '{new}' already names the symbol at {other}; rename that one first"
             self.lines[i] = f"{new} {kind} addr:{m.group(3)}{m.group(4)}"
             self.changed = True
@@ -306,6 +319,7 @@ def main() -> None:
     a = ap.parse_args()
     global FORCE
     FORCE = a.force
+    PINS.update({n: int(v, 16) for n, v in (x.split("=") for x in a.assume)})
 
     base, blob = module_bytes(a.module)
     tables = LOADED
