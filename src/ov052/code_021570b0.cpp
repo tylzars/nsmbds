@@ -57,7 +57,7 @@ void UnkStruct_021570b0::func_ov052_021577ec() {
             mUnk_16c = 4;
         }
         case 4:
-            if (mUnk_204.func_02010b34(&mUnk_21c) != 0) {
+            if (mUnk_204.func_02010b34((s32 *) &mUnk_21c) != 0) {
                 mUnk_16c = 5;
             }
             break;
