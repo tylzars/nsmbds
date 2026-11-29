@@ -66,6 +66,8 @@ class UnkStruct_021255fcD {
 public:
     UnkStruct_021255fcD();
     virtual ~UnkStruct_021255fcD();
+    virtual void func_v1();
+    virtual void func_v2(s32 *a);
     BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
 
     /* 04 */ u8 pad_04[0x5c];
@@ -94,6 +96,7 @@ public:
     virtual BOOL func_v7();
     virtual BOOL func_v8();
     virtual BOOL func_v9();
+    virtual BOOL func_vd9();
     BOOL func_ov128_020f1f10();
     void func_ov128_020f075c();
     void func_ov128_020efe70();
@@ -125,13 +128,13 @@ public:
     void func_ov128_020efa74();
     void func_ov128_020efb20(s32 a, s32 b);
 
-    /* 2ddc */ u8 pad_2ddc[0x2e00];
+    /* 2dda */ u16 mUnk_2dda[16][368];
     /* 5bdc */ UnkStruct_020391e8 mUnk_5bdc;
     /* 5be8 */ UnkStruct_020391e8 mUnk_5be8;
     /* 5bf4 */ UnkStruct_020391e8 mUnk_5bf4;
     /* 5c00 */ UnkStruct_020391e8 mUnk_5c00;
     /* 5c0c */ s32 mUnk_5c0c;
-    /* 5c10 */ u8 pad_5c10[0x4];
+    /* 5c10 */ s32 mUnk_5c10;
     /* 5c14 */ UnkStruct_020391e8 mUnk_5c14;
     /* 5c20 */ UnkStruct_020391e8 mUnk_5c20;
     /* 5c2c */ UnkStruct_020391e8 mUnk_5c2c;
@@ -150,7 +153,8 @@ public:
     /* 5df0 */ UnkStruct_020030d8 mUnk_5df0[128];
     /* 63f0 */ s32 mUnk_63f0[128];
     /* 65f0 */ u8 mUnk_65f0[128];
-    /* 6670 */ u8 pad_6670[0x280];
+    /* 6670 */ u8 mUnk_6670[128];
+    /* 66f0 */ s32 mUnk_66f0[128];
     /* 68f0 */ UnkStruct_020030d8 mUnk_68f0[128];
     /* 6ef0 */ s32 mUnk_6ef0;
     /* 6ef4 */ s32 mUnk_6ef4;
