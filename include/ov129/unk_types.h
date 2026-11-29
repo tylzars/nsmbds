@@ -68,15 +68,27 @@ extern Unk021214c4 *data_ov129_021214d4;
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *data_ov129_021219ac;
 
-extern Unk0204430c data_ov129_02121a24;
-extern Unk0204430c data_ov129_02121a2c;
-extern Unk0204430c data_ov129_02121a34;
-extern Unk0204430c data_ov129_02121a3c;
-extern Unk0204430c data_ov129_02121a44;
-extern Unk0204430c data_ov129_02121a4c;
-extern Unk0204430c data_ov129_02121a54;
-extern Unk0204430c data_ov129_02121a5c;
-extern Unk0204430c data_ov129_02121a64;
+class UnkStruct_021249ecD : public Unk0204430c {
+public:
+    UnkStruct_021249ecD(u32 a);
+    ~UnkStruct_021249ecD();
+};
+
+class UnkStruct_02124a5cD : public Unk0204430c {
+public:
+    UnkStruct_02124a5cD(u32 a);
+    ~UnkStruct_02124a5cD();
+};
+
+extern UnkStruct_021249ecD data_ov129_02121a24;
+extern UnkStruct_02124a5cD data_ov129_02121a2c;
+extern UnkStruct_021249ecD data_ov129_02121a34;
+extern UnkStruct_021249ecD data_ov129_02121a3c;
+extern UnkStruct_021249ecD data_ov129_02121a44;
+extern UnkStruct_021249ecD data_ov129_02121a4c;
+extern UnkStruct_02124a5cD data_ov129_02121a54;
+extern UnkStruct_021249ecD data_ov129_02121a5c;
+extern UnkStruct_021249ecD data_ov129_02121a64;
 
 extern u64 data_ov129_02121dfc;
 
@@ -131,7 +143,10 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0x10];
+    /* 6c */ u8 mUnk_6c;
+    /* 6d */ u8 pad_6d[0x3];
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ u8 pad_74[0x8];
     /* 7c */ s32 mUnk_7c;
 };
 

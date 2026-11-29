@@ -14,7 +14,7 @@
 #include "code_02044cc8.h"
 
 BOOL func_ov129_020c3a2c(UnkStruct_020c3294 *a, s32 b);
-void func_ov129_020c3878();
+void func_ov129_020c3878(s32 a);
 void func_ov129_020c3820();
 void func_ov129_020c36b4();
 void func_ov129_020c35fc();

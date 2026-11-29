@@ -37,7 +37,7 @@ void UnkStruct_020c3294::func_ov129_020c3928(s32 a) {
     func_ov129_020c393c(mUnk_64 + a);
 }
 
-void func_ov129_020c3878() {
+void func_ov129_020c3878(s32 a) {
     for (s32 i = 0; i < 2; i++) {
         data_ov129_0211891c[i] = 3;
     }

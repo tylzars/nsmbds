@@ -112,6 +112,6 @@ public:
 
 void func_ov129_020c5748(void);
 void func_ov129_020c58e4(void);
-void func_ov129_020c5930(void);
+void func_ov129_020c5930(s32 a);
 void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b);
 UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c);

@@ -228,7 +228,7 @@ void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b) {
     func_02063b4c();
 }
 
-void func_ov129_020c5930(void) {
+void func_ov129_020c5930(s32 a) {
     for (s32 a = 0; a < data_ov129_02121bc8; a++) {
         data_ov129_02121bf0[a]->mUnk_344 = 0;
     }
