@@ -151,10 +151,40 @@ struct Unk020e1544J {
 struct Unk020e1544K {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x30];
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x28];
     /* 38 */ u8 mUnk_38;
     /* 39 */ u8 mUnk_39;
-    /* 3a */ u8 pad_3a[0x6];
+    /* 3a */ u8 mUnk_3a;
+    /* 3b */ u8 pad_3b[0x5];
+};
+
+struct Unk020e1544N {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x8];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ u16 mUnk_32;
+    /* 34 */ u8 mUnk_34;
+    /* 35 */ u8 mUnk_35;
+    /* 36 */ u8 mUnk_36;
+    /* 37 */ u8 mUnk_37;
+    /* 38 */ u8 mUnk_38;
+    /* 39 */ u8 mUnk_39;
+    /* 3a */ u8 mUnk_3a;
+    /* 3b */ u8 mUnk_3b;
+    /* 3c */ u8 mUnk_3c;
+    /* 3d */ u8 mUnk_3d;
+    /* 3e */ u8 pad_3e[0x2];
 };
 
 struct Unk020e1544L {
@@ -330,6 +360,24 @@ public:
     void func_ov128_020e24f8();
     void func_ov128_020e2528();
     void func_ov128_020e2554(s32 a);
+    void func_ov128_020e25a8();
+    void func_ov128_020e26c0();
+    void func_ov128_020e2724();
+    void func_ov128_020e2760(s32 a);
+    void func_ov128_020e2798(s32 a);
+    void func_ov128_020e29d0(s32 a);
+    void func_ov128_020e2b14(s32 a);
+    void func_ov128_020e2bac(s32 a);
+    void func_ov128_020e2d78(s32 a);
+    void func_ov128_020e2e18(s32 a);
+    void func_ov128_020e2f48(s32 a);
+    void func_ov128_020e3048(s32 a);
+    void func_ov128_020e3100(s32 a);
+    void func_ov128_020e31d0(s32 a);
+    void func_ov128_020e3274(s32 a);
+    void func_ov128_020e3688(s32 a);
+    void func_ov128_020e3978(s32 a);
+    void func_ov128_020e4af8(s32 a, s32 b, s32 c);
     void func_ov128_020e4c74();
 
     union {
@@ -346,7 +394,7 @@ public:
         };
         struct {
             /* 2520 */ Unk020e1544K mUnk_2520B[48];
-            /* 3120 */ u8 pad_3120[0xc0];
+            /* 3120 */ Unk020e1544N mUnk_3120[3];
             /* 31e0 */ Unk020e1544L mUnk_31e0[16];
             /* 3360 */ Unk020e1544L mUnk_3360[16];
             /* 34e0 */ Unk020e1544M mUnk_34e0[2];
