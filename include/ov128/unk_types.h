@@ -192,9 +192,13 @@ typedef struct Unk020fb3dc {
 extern Unk020fb3dc data_ov128_020fb3dc;
 
 typedef struct Unk020fb4a0 {
-    /* 00 */ u8 pad_00[0x14];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
+    /* 18 */ s32 mUnk_18;
 } Unk020fb4a0;
 extern Unk020fb4a0 data_ov128_020fb4a0[];
 void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
