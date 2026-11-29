@@ -188,6 +188,7 @@ public:
     UnkStruct_0209ce28D();
     void func_ov127_0209ce28(Vec3 *a, s16 *b);
     void func_ov127_0209dc5c();
+    void func_ov127_0209f7d4();
 
     /* 00 */ u8 pad_00[0xc8];
 };
@@ -926,12 +927,6 @@ public:
     /* 45 */ u8 mUnk_45;
     /* 46 */ u8 mUnk_46;
     /* 47 */ u8 mUnk_47;
-};
-
-class UnkStruct_020e0b78 {
-public:
-    UnkStruct_020e0b78();
-    virtual s32 func_v0(s32 a);
 };
 
 class UnkStruct_020e4128 {
