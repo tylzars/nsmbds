@@ -64,13 +64,16 @@ public:
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();
     virtual void func_v2(s32 a, s32 b, s32 c, s32 d);
+    virtual void func_v3(s32 a);
     virtual BOOL func_v4(s32 a);
     virtual BOOL func_v7();
     virtual BOOL func_v8();
     virtual BOOL func_v9();
+    BOOL func_ov128_020ee1b8();
+    void func_ov128_020ee328();
     void func_ov128_020ed024(s32 a);
     void func_ov128_020ed648();
-    void func_ov128_020ed810();
+    static void func_ov128_020ed810();
     void func_ov128_020ed824();
     void func_ov128_020ed838(s16 a);
     s16 func_ov128_020ed850();

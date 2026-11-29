@@ -26,7 +26,7 @@ void func_ov128_020c438c(void) {
     }
 }
 
-void func_ov128_020c43cc(void) {
+void func_ov128_020c43cc(s32 param_1) {
     for (s32 a = 0; a < 3; a++) {
         data_ov128_02104dfc[a].mUnk_340 = 0;
     }
