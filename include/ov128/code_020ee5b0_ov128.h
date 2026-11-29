@@ -92,6 +92,7 @@ public:
     UnkStruct_020ee5b0();
     virtual ~UnkStruct_020ee5b0();
     virtual BOOL func_vd3();
+    virtual BOOL func_vd6();
     virtual void func_v3(s32 a);
     virtual BOOL func_v7();
     virtual BOOL func_v8();
