@@ -1,8 +1,30 @@
 #include "ov129/code_0210fc14_ov129.h"
 #include "code_020459ac.h"
+#include "ov129/code_02111158_ov129.h"
 
-// non-matching: size, frame: ldr r2, [r4, #100] and cmp r2, #0 vs ldr r0, [r4, #100] and cmp r0, #0; ldr r1, [r4, #8] then add r1,
-// r1, r2 with no second load of [r4, #100] vs ldr r2, [r4, #8], ldr r1, [r4, #100], add r1, r2, r1; size 0x4d8 vs 0x4dc
+Unk02110428FnB data_ov129_02122640[5] = {
+    &UnkStruct_02110428::func_ov129_0211314c, &UnkStruct_02110428::func_ov129_0211312c,
+    &UnkStruct_02110428::func_ov129_021130ec, &UnkStruct_02110428::func_ov129_02112f88,
+    &UnkStruct_02110428::func_ov129_02112e48};
+
+Unk02110428Fn data_ov129_02122690[8] = {
+    &UnkStruct_02110428::func_ov129_021127b4, &UnkStruct_02110428::func_ov129_02112740,
+    &UnkStruct_02110428::func_ov129_02112480, &UnkStruct_02110428::func_ov129_0211240c,
+    &UnkStruct_02110428::func_ov129_0211234c, &UnkStruct_02110428::func_ov129_021122d8,
+    &UnkStruct_02110428::func_ov129_02112108, &UnkStruct_02110428::func_ov129_02111ef0};
+
+Unk02110428Fn data_ov129_02122668[5] = {
+    &UnkStruct_02110428::func_ov129_021112a8, &UnkStruct_02110428::func_ov129_02111158,
+    &UnkStruct_02110428::func_ov129_021110b0, &UnkStruct_02110428::func_ov129_02110f3c,
+    &UnkStruct_02110428::func_ov129_02110e48};
+
+Unk02110428Fn data_ov129_02122628[3] = {&UnkStruct_02110428::func_ov129_021107e0,
+                                        &UnkStruct_02110428::func_ov129_02110630,
+                                        &UnkStruct_02110428::func_ov129_02110608};
+
+// non-matching: size, frame: ldr r2, [r4, #100] and cmp r2, #0 vs ldr r0, [r4, #100] and cmp r0, #0; ldr r1, [r4, #8]
+// then add r1, r1, r2 with no second load of [r4, #100] vs ldr r2, [r4, #8], ldr r1, [r4, #100], add r1, r2, r1; size
+// 0x4d8 vs 0x4dc
 void UnkStruct_0210d70c::func_ov129_0210fc14() {
     mUnk_4e = 0;
     mUnk_4d = 0;
@@ -130,8 +152,8 @@ void UnkStruct_0210d70c::func_ov129_021100f0(s32 a, UnkStruct_020391e8 *b) {
     mUnk_40.mUnk_08 = 14;
 }
 
-// non-matching: size, frame: push {r4, r5, lr}, sub sp, sp, #12 and str r3, [sp] before the func_02045fb8 call vs push {r4, lr}, sub
-// sp, sp, #16 and str r1, [sp] after the cmp r2, #147456; size 0x80 vs 0x78
+// non-matching: size, frame: push {r4, r5, lr}, sub sp, sp, #12 and str r3, [sp] before the func_02045fb8 call vs push
+// {r4, lr}, sub sp, sp, #16 and str r1, [sp] after the cmp r2, #147456; size 0x80 vs 0x78
 BOOL UnkStruct_0210d734::func_ov129_0211017c(UnkStruct_020391e8 *a) {
     UnkStruct_020391e8 v1(0);
     func_02045fb8((Unk020391e8 *) &v1, (Unk020391e8 *) &mUnk_00, &a->mUnk_04);
@@ -243,8 +265,8 @@ void UnkStruct_02110428::func_ov129_02110608(s32 a) {
     reg_GX_DISPCNT &= ~0xe000;
 }
 
-// non-matching: regs: mul lr, r1, r2 vs mul ip, r1, r2; ldrsh r3, [r1, r2] vs ldrsh r6, [r0, r2]; smull r8, r7, r5, r3 vs
-// smull r8, r7, r6, r5; the later adds, shifts and stores use shifted registers the same way; 61 words differ (first
+// non-matching: regs: mul lr, r1, r2 vs mul ip, r1, r2; ldrsh r3, [r1, r2] vs ldrsh r6, [r0, r2]; smull r8, r7, r5, r3
+// vs smull r8, r7, r6, r5; the later adds, shifts and stores use shifted registers the same way; 61 words differ (first
 // +0x8)
 void UnkStruct_02110428::func_ov129_02110630(s32 a) {
     mUnk_a8c[a].mUnk_00 +=
@@ -302,8 +324,8 @@ void UnkStruct_02110428::func_ov129_02110840() {
     (this->*data_ov129_02122628[mUnk_a8c[0].mUnk_11])(0);
 }
 
-// non-matching: size: orr r1, r1, #14336 after bic r1, r1, #16128 vs orr r1, r1, #6144 then orr r1, r1, #8192; size 0x27c vs
-// 0x280
+// non-matching: size: orr r1, r1, #14336 after bic r1, r1, #16128 vs orr r1, r1, #6144 then orr r1, r1, #8192; size
+// 0x27c vs 0x280
 void UnkStruct_02110428::func_ov129_02110894() {
     mUnk_a8c[0].mUnk_10 = 1;
     mUnk_a8c[0].mUnk_12 = 0;

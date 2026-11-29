@@ -94,18 +94,18 @@ extern u64 data_ov129_02121dfc;
 
 extern u64 data_ov129_02121e04;
 
-extern Unk0204430c data_ov129_0212251c;
-extern Unk0204430c data_ov129_02122524;
-extern Unk0204430c data_ov129_0212252c;
-extern Unk0204430c data_ov129_02122534;
-extern Unk0204430c data_ov129_0212253c;
-extern Unk0204430c data_ov129_02122544;
-extern Unk0204430c data_ov129_0212254c;
-extern Unk0204430c data_ov129_02122554;
-extern Unk0204430c data_ov129_0212255c;
-extern Unk0204430c data_ov129_02122564;
-extern Unk0204430c data_ov129_0212256c;
-extern Unk0204430c data_ov129_02122574;
+extern UnkStruct_021249ecD data_ov129_0212251c;
+extern UnkStruct_021249ecD data_ov129_02122524;
+extern UnkStruct_021249ecD data_ov129_0212252c;
+extern UnkStruct_021249ecD data_ov129_02122534;
+extern UnkStruct_02124a5cD data_ov129_0212253c;
+extern UnkStruct_021249ecD data_ov129_02122544;
+extern UnkStruct_021249ecD data_ov129_0212254c;
+extern UnkStruct_02124a5cD data_ov129_02122554;
+extern UnkStruct_021249ecD data_ov129_0212255c;
+extern UnkStruct_021249ecD data_ov129_02122564;
+extern UnkStruct_02124a5cD data_ov129_0212256c;
+extern UnkStruct_021249ecD data_ov129_02122574;
 
 class UnkStruct_02099be0D : public UnkStruct_0203d2d0 {
 public:

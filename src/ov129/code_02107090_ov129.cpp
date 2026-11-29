@@ -1,6 +1,24 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02021108.h"
 
+Unk02105e3cFn data_ov129_02122498[3] = {&UnkStruct_02105e3c::func_ov129_021084b4,
+                                        &UnkStruct_02105e3c::func_ov129_02108468,
+                                        &UnkStruct_02105e3c::func_ov129_02108008};
+
+Unk02105e3cFn data_ov129_021224d0[4] = {
+    &UnkStruct_02105e3c::func_ov129_0210835c, &UnkStruct_02105e3c::func_ov129_02108258,
+    &UnkStruct_02105e3c::func_ov129_02108150, &UnkStruct_02105e3c::func_ov129_02108098};
+
+Unk02105e3cFn data_ov129_021224b0[4] = {
+    &UnkStruct_02105e3c::func_ov129_02107f2c, &UnkStruct_02105e3c::func_ov129_02107dfc,
+    &UnkStruct_02105e3c::func_ov129_02107cc8, &UnkStruct_02105e3c::func_ov129_02107bd0};
+
+Unk02105e3cFn data_ov129_02122480[3] = {&UnkStruct_02105e3c::func_ov129_02107b3c,
+                                        &UnkStruct_02105e3c::func_ov129_02107a70,
+                                        &UnkStruct_02105e3c::func_ov129_021079dc};
+
+UnkStruct_02124a5cD data_ov129_0212246c(0xdf05);
+
 void func_ov129_02107090(Unk02105e3cB *a) {
     {
         UnkStruct_02039208 v1(a->mUnk_10.mUnk_04 - 0x80000,

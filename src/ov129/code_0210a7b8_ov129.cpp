@@ -1,5 +1,18 @@
 #include "ov129/code_0210a7b8_ov129.h"
 
+UnkStruct_02124a5cD data_ov129_02122554(0xe00a);
+UnkStruct_021249ecD data_ov129_02122564(0xe006);
+UnkStruct_021249ecD data_ov129_0212254c(0xe001);
+UnkStruct_021249ecD data_ov129_02122574(0xe007);
+UnkStruct_021249ecD data_ov129_02122534(0xe008);
+UnkStruct_021249ecD data_ov129_0212251c(0xe005);
+UnkStruct_021249ecD data_ov129_02122524(0xe002);
+UnkStruct_021249ecD data_ov129_0212252c(0xe003);
+UnkStruct_021249ecD data_ov129_02122544(0xe004);
+UnkStruct_02124a5cD data_ov129_0212256c(0xe009);
+UnkStruct_021249ecD data_ov129_0212255c(0xe000);
+UnkStruct_02124a5cD data_ov129_0212253c(0xe00b);
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline void func_ov129_0210a924_inline(UnkStruct_02039208 *a, const Unk02039208A &b) {

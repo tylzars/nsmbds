@@ -4,6 +4,31 @@
 #include "main/code_0200e73c.h"
 #include "main/code_0202509c.h"
 #include "main/code_02023f80.h"
+#include "main/unk_types.h"
+
+void *data_ov129_02122384[6] = {(void *) data_ov127_020b3d54.mUnk_00, (void *) data_ov127_020b3d54.mUnk_04,
+                                (void *) data_ov127_020b3d54.mUnk_08, (void *) data_ov127_020b3d80.mUnk_00,
+                                (void *) data_ov127_020b3d80.mUnk_04, (void *) data_ov127_020b3d80.mUnk_08};
+
+Unk020f9824FnB data_ov129_02122418[10] = {
+    &UnkStruct_020f9824::func_ov129_020fc140, &UnkStruct_020f9824::func_ov129_020fc090,
+    &UnkStruct_020f9824::func_ov129_020fbffc, &UnkStruct_020f9824::func_ov129_020fbf58,
+    &UnkStruct_020f9824::func_ov129_020fbebc, &UnkStruct_020f9824::func_ov129_020fbdc0,
+    &UnkStruct_020f9824::func_ov129_020fbd28, &UnkStruct_020f9824::func_ov129_020fbcd8,
+    &UnkStruct_020f9824::func_ov129_020fbc10, &UnkStruct_020f9824::func_ov129_020fbb98};
+
+Unk020f9824Fn data_ov129_021223d0[4] = {
+    &UnkStruct_020f9824::func_ov129_020fbb88, &UnkStruct_020f9824::func_ov129_020fbab8,
+    &UnkStruct_020f9824::func_ov129_020fba24, &UnkStruct_020f9824::func_ov129_020fb960};
+
+Unk020f9824FnB data_ov129_021223f0[5] = {
+    &UnkStruct_020f9824::func_ov129_020fa954, &UnkStruct_020f9824::func_ov129_020fa908,
+    &UnkStruct_020f9824::func_ov129_020fa8c4, &UnkStruct_020f9824::func_ov129_020fa848,
+    &UnkStruct_020f9824::func_ov129_020fa844};
+
+Unk020f9824Fn data_ov129_0212239c[3] = {&UnkStruct_020f9824::func_ov129_020fa790,
+                                        &UnkStruct_020f9824::func_ov129_020fa6e8,
+                                        &UnkStruct_020f9824::func_ov129_020fa620};
 
 void UnkStruct_020f9824::func_ov129_020fa31c() {
     if (mUnk_5e0 == 0) {

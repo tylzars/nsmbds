@@ -7,6 +7,36 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "ov129/code_020f6328_ov129.h"
+
+Unk020f53e4Fn data_ov129_02122334[8] = {
+    &UnkStruct_020f53e4::func_ov129_020f83bc, &UnkStruct_020f53e4::func_ov129_020f8484,
+    &UnkStruct_020f53e4::func_ov129_020f882c, &UnkStruct_020f53e4::func_ov129_020f8ad8,
+    &UnkStruct_020f53e4::func_ov129_020f8bec, &UnkStruct_020f53e4::func_ov129_020f8d1c,
+    &UnkStruct_020f53e4::func_ov129_020f8e04, &UnkStruct_020f53e4::func_ov129_020f8e1c};
+
+Unk020f53e4Fn data_ov129_021222fc[7] = {
+    &UnkStruct_020f53e4::func_ov129_020f7824, &UnkStruct_020f53e4::func_ov129_020f7790,
+    &UnkStruct_020f53e4::func_ov129_020f7464, &UnkStruct_020f53e4::func_ov129_020f6f88,
+    &UnkStruct_020f53e4::func_ov129_020f6ae0, &UnkStruct_020f53e4::func_ov129_020f6a34,
+    &UnkStruct_020f53e4::func_ov129_020f68f4};
+
+Unk020f53e4Fn data_ov129_021222bc[3] = {&UnkStruct_020f53e4::func_ov129_020f7710,
+                                        &UnkStruct_020f53e4::func_ov129_020f75b0,
+                                        &UnkStruct_020f53e4::func_ov129_020f74f8};
+
+Unk020f53e4Fn data_ov129_0212228c[3] = {&UnkStruct_020f53e4::func_ov129_020f73f0,
+                                        &UnkStruct_020f53e4::func_ov129_020f72b8,
+                                        &UnkStruct_020f53e4::func_ov129_020f701c};
+
+Unk020f53e4Fn data_ov129_021222a4[3] = {&UnkStruct_020f53e4::func_ov129_020f6eec,
+                                        &UnkStruct_020f53e4::func_ov129_020f6d88,
+                                        &UnkStruct_020f53e4::func_ov129_020f6cb0};
+
+Unk020f53e4Fn data_ov129_021222d4[5] = {
+    &UnkStruct_020f53e4::func_ov129_020f6044, &UnkStruct_020f53e4::func_ov129_020f5ee0,
+    &UnkStruct_020f53e4::func_ov129_020f5c6c, &UnkStruct_020f53e4::func_ov129_020f59fc,
+    &UnkStruct_020f53e4::func_ov129_020f57e8};
 
 s32 UnkStruct_020f0ae8::func_vd6() {
     func_ov129_020f19dc();

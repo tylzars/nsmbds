@@ -11971,3 +11971,5 @@ alias func_ov068_02176cd8 _ZN18UnkStruct_021791948func_v36Ev 0
 alias func_ov068_02176cf4 _ZN18UnkStruct_021791948func_v35Ev 0
 alias func_ov068_02176d1c _ZN18UnkStruct_021791948func_v39Ev 0
 alias func_ov068_02176db4 _ZN18UnkStruct_021791948func_v38Ev 0
+
+alias func_ov129_0210b0d8 _ZN18UnkStruct_0210beb47func_v0EP18UnkStruct_0210a80c 0

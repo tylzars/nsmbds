@@ -184,7 +184,7 @@ void func_ov129_021077c4(Unk02105e3cB *a);
 void func_ov129_021066e0(Unk02105e3cB *a, s32 b, UnkStruct_020391e8 *c);
 void func_ov130_02123230(s32 a, s32 b, s32 c);
 
-extern Unk0204430c data_ov129_0212246c;
+extern UnkStruct_02124a5cD data_ov129_0212246c;
 extern void *data_ov129_0211e5a0[];
 extern u16 data_ov129_02115fc0[][4];
 extern Unk02125a7cD data_ov129_0211e678;
