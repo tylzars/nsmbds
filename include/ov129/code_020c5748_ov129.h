@@ -28,6 +28,7 @@ public:
     virtual void func_vd5(s32 a);
     virtual s32 func_vd6();
     virtual s32 func_vd9();
+    virtual void func_v18(s32 a, s32 b, s32 c);
     virtual s32 func_v19(s32 a);
     virtual void func_v32();
     virtual s32 func_v33();
@@ -71,7 +72,7 @@ public:
     /* 204 */ s32 mUnk_204;
     /* 208 */ u8 mUnk_208[4];
     /* 20c */ u8 mUnk_20c[4];
-    /* 210 */ u8 pad_210[0x1];
+    /* 210 */ u8 mUnk_210;
     /* 211 */ u8 mUnk_211;
     /* 212 */ u8 mUnk_212;
     /* 213 */ u8 mUnk_213;
