@@ -597,6 +597,7 @@ void func_ov130_02123270(s32 a, s32 b);
 void func_ov127_020a4e04(s32 a, s32 b);
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a);
 void *func_ov130_021249cc(Unk0204430c *a);
+void *func_ov130_02124a5c(void *a, u32 b);
 
 extern Unk0204430c data_ov128_02104d1c;
 extern Unk0204430c data_ov128_02104ce4;
