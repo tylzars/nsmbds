@@ -148,6 +148,49 @@ struct Unk020e1544J {
     /* 0b */ u8 pad_0b[0x1];
 };
 
+struct Unk020e1544K {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x30];
+    /* 38 */ u8 mUnk_38;
+    /* 39 */ u8 mUnk_39;
+    /* 3a */ u8 pad_3a[0x6];
+};
+
+struct Unk020e1544L {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+};
+
+struct Unk020e1544M {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ u8 mUnk_14;
+    /* 15 */ u8 mUnk_15;
+    /* 16 */ u8 mUnk_16;
+    /* 17 */ u8 mUnk_17;
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ u8 mUnk_1d;
+    /* 1e */ u8 mUnk_1e;
+    /* 1f */ u8 pad_1f[0x1];
+};
+
 class UnkStruct_020e1544;
 typedef void (UnkStruct_020e1544::*Unk020e1544Fn)(s32);
 extern Unk020e1544Fn data_ov128_0210614c[];
@@ -177,6 +220,19 @@ extern void *data_ov128_02103178;
 extern void *data_ov127_020b3bf0[];
 extern void *data_ov127_020b3160[];
 extern void *data_ov127_020b3f60[];
+extern void *data_ov127_020b3c44[];
+extern Unk020e1544Fn data_ov128_02106214[];
+extern u8 data_ov128_020fb984[];
+extern u8 data_ov128_020fb998[];
+extern s32 data_ov128_020fbaac[];
+extern u8 data_ov128_020fb988[];
+extern u8 data_ov128_020fb9a0[];
+extern s32 data_ov128_020fba94[];
+extern u8 data_ov128_020fba10[];
+extern u8 data_ov128_020fba18[];
+extern u16 data_ov128_020fba84[];
+extern u16 *data_ov128_020ffcc4[];
+extern s32 data_ov128_020fb9c0[];
 
 class UnkStruct_020e1544 : public UnkStruct_020bb3b4 {
 public:
@@ -252,16 +308,58 @@ public:
     void func_ov128_020e0c00(s32 a);
     void func_ov128_020e0c1c();
     void func_ov128_020e0d18();
+    BOOL func_ov128_020e1108();
+    void func_ov128_020e15bc();
+    void func_ov128_020e1628();
+    void func_ov128_020e166c(s32 a);
+    void func_ov128_020e17bc(s32 a);
+    void func_ov128_020e19f0(s32 a);
+    void func_ov128_020e1c60(s32 a);
+    void func_ov128_020e1ed4(s32 a);
+    void func_ov128_020e2038(s32 a);
+    void func_ov128_020e2068();
+    void func_ov128_020e20cc();
+    void func_ov128_020e2134();
+    void func_ov128_020e2160();
+    void func_ov128_020e2214();
+    void func_ov128_020e227c();
+    void func_ov128_020e2310(s32 a, s32 b, s32 c);
+    void func_ov128_020e23a4();
+    void func_ov128_020e240c();
+    void func_ov128_020e2480(s32 a, s32 b);
+    void func_ov128_020e24f8();
+    void func_ov128_020e2528();
+    void func_ov128_020e2554(s32 a);
+    void func_ov128_020e4c74();
 
-    /* 2520 */ Unk020e1544D mUnk_2520[30];
-    /* 2bb0 */ Unk020e1544E mUnk_2bb0[30];
-    /* 2d18 */ Unk020e1544A mUnk_2d18[3];
-    /* 2d60 */ Unk020e1544G mUnk_2d60[2];
-    /* 2d98 */ Unk020e1544H mUnk_2d98[48];
-    /* 3818 */ Unk020e1544I mUnk_3818[30];
-    /* 3a70 */ Unk020e1544F mUnk_3a70[1];
-    /* 3a8c */ Unk020e1544J mUnk_3a8c[4];
-    /* 3abc */ Unk020e1544C mUnk_3abc[1];
+    union {
+        struct {
+            /* 2520 */ Unk020e1544D mUnk_2520[30];
+            /* 2bb0 */ Unk020e1544E mUnk_2bb0[30];
+            /* 2d18 */ Unk020e1544A mUnk_2d18[3];
+            /* 2d60 */ Unk020e1544G mUnk_2d60[2];
+            /* 2d98 */ Unk020e1544H mUnk_2d98[48];
+            /* 3818 */ Unk020e1544I mUnk_3818[30];
+            /* 3a70 */ Unk020e1544F mUnk_3a70[1];
+            /* 3a8c */ Unk020e1544J mUnk_3a8c[4];
+            /* 3abc */ Unk020e1544C mUnk_3abc[1];
+        };
+        struct {
+            /* 2520 */ Unk020e1544K mUnk_2520B[48];
+            /* 3120 */ u8 pad_3120[0xc0];
+            /* 31e0 */ Unk020e1544L mUnk_31e0[16];
+            /* 3360 */ Unk020e1544L mUnk_3360[16];
+            /* 34e0 */ Unk020e1544M mUnk_34e0[2];
+            /* 3520 */ s32 mUnk_3520;
+            /* 3524 */ u8 pad_3524[0x4];
+            /* 3528 */ s32 mUnk_3528;
+            /* 352c */ u8 pad_352c[0x2];
+            /* 352e */ u16 mUnk_352e;
+            /* 3530 */ u8 pad_3530[0x7];
+            /* 3537 */ u8 mUnk_3537;
+            /* 3538 */ u8 pad_3538[0x598];
+        };
+    };
     /* 3ad0 */ s32 mUnk_3ad0;
     /* 3ad4 */ s32 mUnk_3ad4;
     /* 3ad8 */ u16 mUnk_3ad8;
