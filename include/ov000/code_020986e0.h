@@ -178,7 +178,9 @@ public:
     /* 1c0 */ u16 mUnk_1c0;
     /* 1c2 */ u8 pad_1c2[2];
     /* 1c4 */ u8 mUnk_1c4;
-    /* 1c5 */ u8 pad_1c5[0x1d0 - 0x1c5];
+    /* 1c5 */ u8 pad_1c5[5];
+    /* 1ca */ u8 mUnk_1ca;
+    /* 1cb */ u8 pad_1cb[0x1d0 - 0x1cb];
     /* 1d0 */ UnkStruct_020a8140 mUnk_1d0;
     /* 224 */ Unk020986e0B mUnk_224;
     /* 234 */ u8 pad_234[4];

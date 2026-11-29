@@ -119,7 +119,7 @@ public:
     virtual void func_v42();
     virtual void func_v43();
     virtual void func_v44();
-    virtual void func_v45(s32 a);
+    virtual BOOL func_v45(s32 a);
     virtual void func_v46();
     virtual void func_v47();
     virtual void func_v48();
