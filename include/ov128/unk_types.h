@@ -227,6 +227,7 @@ void func_ov127_02099558(void);
 s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_021232bc(s32 a);
 void func_ov130_021232a8(s32 a);
+void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;
@@ -769,6 +770,8 @@ public:
     ~UnkStruct_0209dcacD();
     BOOL func_ov127_0209ec2c();
     void func_ov127_0209e6a8(s32 a, s16 b, s16 *c);
+    void func_ov127_0209e208(s16 a, s16 *b);
+    BOOL func_ov127_0209e75c();
     BOOL func_ov127_0209e7d0();
     void func_ov127_0209e81c();
     void func_ov127_0209e8bc();
@@ -816,8 +819,11 @@ public:
     ~UnkStruct_020db4a4();
     virtual void func_v0();
     virtual void func_v1(s32 a);
+    BOOL func_ov128_020dbe9c();
     BOOL func_ov128_020dbf60(UnkStruct_020db4a4 *a);
     void func_ov128_020dc004(s32 a);
+    void func_ov128_020dc050(s32 a);
+    void func_ov128_020dc1dc(s32 a);
 
     /* 04 */ UnkStruct_020db4a4 *mUnk_04;
     /* 08 */ UnkStruct_020db4a4 *mUnk_08;
@@ -980,14 +986,19 @@ extern s32 data_ov128_020fee98;
 
 extern s32 data_ov128_020ff194;
 
-typedef struct Unk020ff970 Unk020ff970;
-extern Unk020ff970 *data_ov128_020ff970;
+extern s32 data_ov128_020ff970;
 
-typedef struct Unk020ff974 Unk020ff974;
-extern Unk020ff974 *data_ov128_020ff974;
+extern s32 data_ov128_020ff974;
 
-typedef struct Unk020ff97c Unk020ff97c;
-extern Unk020ff97c *data_ov128_020ff97c;
+extern s32 data_ov128_020ff97c;
+
+extern u16 data_ov128_020ff9d4[];
+extern s32 data_ov128_021060f4;
+extern s32 data_ov128_021060e8;
+extern void *data_ov128_02106100[];
+extern void *data_ov128_021012c4;
+extern void *data_ov128_02104358;
+extern s32 data_ov128_020fb91c[];
 
 extern s32 data_ov128_020ff980;
 
@@ -1046,8 +1057,7 @@ extern Unk02104dd8 *data_ov128_02104dd8;
 
 extern s32 data_ov128_02105ee0;
 
-typedef struct Unk021060fc Unk021060fc;
-extern Unk021060fc *data_ov128_021060fc;
+extern s32 data_ov128_021060fc;
 
 typedef struct Unk021064ec Unk021064ec;
 extern Unk021064ec *data_ov128_021064ec;
