@@ -1,10 +1,10 @@
 #include "code_0206808c.h"
+#include "code_02067e84.h"
+#include "code_02068128.h"
 
-const SNDCommand *SND_RecvCommandReply(u32 flags);
 s32 SND_CountWaitingCommand(void);
 SNDCommand *AllocCommand(void);
 u32 IsCommandAvailable(void);
-u32 SND_FlushCommand(u32 flags);
 void RequestCommandProc(void);
 
 // Returns a record from the free list. When there is none and flags bit 0 is set, it flushes or collects replies until

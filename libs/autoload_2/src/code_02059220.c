@@ -1,32 +1,25 @@
 #include "code_02059220.h"
 #include "registers.h"
+#include "code_01ffc3d8.h"
+#include "code_02057a78.h"
+#include "code_02057b60.h"
+#include "code_01ffc9dc.h"
+#include "code_01ff8f20.h"
+#include "code_01ff9010.h"
+#include "code_01ffbbe0.h"
+#include "code_01ffc378.h"
+#include "code_0205768c.h"
+#include "code_02057a8c.h"
+#include "code_02057f10.h"
+#include "code_02066e98.h"
 
-extern void func_01ff8f20(u32 a, void *b, u32 c);
 extern void func_01ff9010(void);
-extern void func_01ff9084(u8 *a, u32 b);
-extern void func_01ffbc08(void *a, void *b);
-extern void func_01ffc3a4(void *a, void *b);
-extern void MTX_Concat44(void *a, void *b, void *c);
-extern s32 VEC_Mag(void *a);
-extern void VEC_Normalize(void *a, void *b);
-extern void func_02066ec4(void *a, vu32 *b, u32 c);
-extern void *func_02057f50(void);
-extern void *func_02057f10(void);
-extern void *func_02057ff0(void);
 extern s32 G3X_GetClipMtx(void *a);
 extern s32 G3X_GetVectorMtx(void *a);
 extern void G3X_Init(void);
 extern void func_02058184(void);
 extern void *NNS_G3dGetTex(u32 *a);
 extern void *NNS_G3dGetMdlSet(u32 *a);
-extern u32 NNS_G3dTexGetRequiredSize(void *a);
-extern u32 NNS_G3dTex4x4GetRequiredSize(void *a);
-extern u32 NNS_G3dPlttGetRequiredSize(void *a);
-extern void NNS_G3dTexSetTexKey(void *a, u32 b, u32 c);
-extern void NNS_G3dPlttSetPlttKey(void *a, u32 b);
-extern void func_02057a8c(void *a, s32 b);
-extern void func_02057a14(void *a, s32 b);
-extern void func_0205768c(void *a, void *b);
 extern void NNS_G3dMdlSetMdlFogEnableFlag(Unk0205a094 *a, u32 b, s32 c);
 
 extern u32 data_027e00c8[];
@@ -99,41 +92,41 @@ void func_02059220(Unk02058424 *a, u32 b) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8[63] & 1) {
-            func_01ffbc08(func_02057f50(), t1);
-            MTX_Concat44(c, t1, c);
+            func_01ffbc08((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
+            MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t1, (MtxFx44 *)c);
         } else if (data_027e00c8[63] & 2) {
-            func_01ffbc08(data_027e0114, t2);
-            MTX_Concat44(c, t2, c);
+            func_01ffbc08((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
+            MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t2, (MtxFx44 *)c);
         }
         g0[0] = c[12];
         g0[1] = c[13];
         g0[2] = c[14];
-        g1[0] = VEC_Mag(c);
-        g1[1] = VEC_Mag(c + 4);
-        g1[2] = VEC_Mag(c + 8);
+        g1[0] = VEC_Mag((const Vec3 *)c);
+        g1[1] = VEC_Mag((const Vec3 *)(c + 4));
+        g1[2] = VEC_Mag((const Vec3 *)(c + 8));
         if (c[5] != 0 || c[6] != 0) {
-            VEC_Normalize(c + 4, g2 + 3);
+            VEC_Normalize((const Vec3 *)(c + 4), (Vec3 *)(g2 + 3));
             g2[7] = -g2[5];
             g2[8] = g2[4];
         } else {
-            VEC_Normalize(c + 8, g2 + 6);
+            VEC_Normalize((const Vec3 *)(c + 8), (Vec3 *)(g2 + 6));
             g2[5] = -g2[7];
             g2[4] = g2[8];
         }
         if (data_027e00c8[63] & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4(data_02085534, &reg_G3X_GXFIFO, 8);
-            func_02066ec4(func_02057f10(), &reg_G3X_GXFIFO, 48);
+            func_02066ec4((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
+            func_02066ec4((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4(data_0208553c, &reg_G3X_GXFIFO, 60);
+            func_02066ec4((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
         } else if (data_027e00c8[63] & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4(data_02085534, &reg_G3X_GXFIFO, 8);
-            func_02066ec4(func_02057ff0(), &reg_G3X_GXFIFO, 48);
+            func_02066ec4((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
+            func_02066ec4((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4(data_0208553c, &reg_G3X_GXFIFO, 60);
+            func_02066ec4((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
         } else {
-            func_02066ec4(data_02085530, &reg_G3X_GXFIFO, 72);
+            func_02066ec4((const u32 *)data_02085530, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -203,32 +196,32 @@ void func_020595b0(Unk02058424 *a, u32 b) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8[63] & 1) {
-            func_01ffbc08(func_02057f50(), t1);
-            MTX_Concat44(c, t1, c);
+            func_01ffbc08((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
+            MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t1, (MtxFx44 *)c);
         } else if (data_027e00c8[63] & 2) {
-            func_01ffbc08(data_027e0114, t2);
-            MTX_Concat44(c, t2, c);
+            func_01ffbc08((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
+            MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t2, (MtxFx44 *)c);
         }
         g0[0] = c[12];
         g0[1] = c[13];
         g0[2] = c[14];
-        g1[0] = VEC_Mag(c);
-        g1[1] = VEC_Mag(c + 4);
-        g1[2] = VEC_Mag(c + 8);
+        g1[0] = VEC_Mag((const Vec3 *)c);
+        g1[1] = VEC_Mag((const Vec3 *)(c + 4));
+        g1[2] = VEC_Mag((const Vec3 *)(c + 8));
         if (data_027e00c8[63] & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4(data_020854ec, &reg_G3X_GXFIFO, 8);
-            func_02066ec4(func_02057f10(), &reg_G3X_GXFIFO, 48);
+            func_02066ec4((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
+            func_02066ec4((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4(data_020854f4, &reg_G3X_GXFIFO, 60);
+            func_02066ec4((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
         } else if (data_027e00c8[63] & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4(data_020854ec, &reg_G3X_GXFIFO, 8);
-            func_02066ec4(func_02057ff0(), &reg_G3X_GXFIFO, 48);
+            func_02066ec4((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
+            func_02066ec4((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4(data_020854f4, &reg_G3X_GXFIFO, 60);
+            func_02066ec4((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
         } else {
-            func_02066ec4(data_020854e8, &reg_G3X_GXFIFO, 72);
+            func_02066ec4((const u32 *)data_020854e8, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -347,7 +340,7 @@ void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d) {
         dd2 = (Unk0205a094D *)(r + *(u16 *)(r + 6));
         e2 = (Unk0205a094E *)((u8 *)dd2 + dd2->mUnk_00 * c);
         rr = (s32 *)(r + e2->mUnk_04);
-        func_01ff9084((u8 *)rr + rr[2], rr[3]);
+        func_01ff9084((u32 *)((u8 *)rr + rr[2]), rr[3]);
         y = a->mUnk_20;
         if (y != 0x1000) {
             s1[0] = y;
@@ -453,7 +446,7 @@ void func_02059df0(void *a, void *b) {
     if (a != 0) {
         while (G3X_GetClipMtx(m) != 0) {
         }
-        func_01ffc3a4(m, a);
+        func_01ffc3a4((const MtxFx44 *)m, (MtxFx43 *)a);
     }
     if (b != 0) {
         while (G3X_GetVectorMtx(b) != 0) {

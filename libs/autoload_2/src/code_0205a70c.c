@@ -1,7 +1,7 @@
 #include "code_0205a70c.h"
+#include "code_01ffc9dc.h"
+#include "code_01ffaa50.h"
 
-extern BOOL func_01ffb15c(s32 *a, void *b, void *c, u32 d);
-extern void VEC_Normalize(void *a, void *b);
 
 void *func_0205a70c(Unk0205a70c *a, u32 b) {
     Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + a->mUnk_0c));
@@ -43,7 +43,7 @@ void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
             j = 0;
             goto L2;
         }
-        if (!func_01ffb15c(a, p5, p4, p8[i])) {
+        if (!func_01ffb15c((MtxFx33 *)a, (const s16 *)p5, (const s16 *)p4, p8[i])) {
             return;
         }
         {
@@ -91,23 +91,23 @@ L2:
 
     w = 1;
 L3:
-    t = (u8) func_01ffb15c(u, p5, p4, p8[i]);
+    t = (u8) func_01ffb15c((MtxFx33 *)u, (const s16 *)p5, (const s16 *)p4, p8[i]);
 
-    t |= func_01ffb15c(v, p5, p4, p8[j]);
+    t |= func_01ffb15c((MtxFx33 *)v, (const s16 *)p5, (const s16 *)p4, p8[j]);
     a[0] = u[0] * w + (f * (v[0] - u[0]) >> 12);
     a[1] = u[1] * w + (f * (v[1] - u[1]) >> 12);
     a[2] = u[2] * w + (f * (v[2] - u[2]) >> 12);
     a[3] = u[3] * w + (f * (v[3] - u[3]) >> 12);
     a[4] = u[4] * w + (f * (v[4] - u[4]) >> 12);
     a[5] = u[5] * w + (f * (v[5] - u[5]) >> 12);
-    VEC_Normalize(a, a);
-    VEC_Normalize(a + 3, a + 3);
+    VEC_Normalize((const Vec3 *)a, (Vec3 *)a);
+    VEC_Normalize((const Vec3 *)(a + 3), (Vec3 *)(a + 3));
     switch (t) {
         case 0:
             a[6] = u[6] * w + (f * (v[6] - u[6]) >> 12);
             a[7] = u[7] * w + (f * (v[7] - u[7]) >> 12);
             a[8] = u[8] * w + (f * (v[8] - u[8]) >> 12);
-            VEC_Normalize(a + 6, a + 6);
+            VEC_Normalize((const Vec3 *)(a + 6), (Vec3 *)(a + 6));
             break;
 
         default: {

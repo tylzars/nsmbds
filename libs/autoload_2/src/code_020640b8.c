@@ -1,8 +1,7 @@
 #include "code_020640b8.h"
 #include "code_0206f53c.h"
+#include "code_02064120.h"
 
-extern s32 func_020641e0(u16 a, OSLockWord *b, void *c);
-extern s32 func_02064280(u16 a, OSLockWord *b, void *c);
 extern void OSi_FreeCardBus(void);
 extern void OSi_AllocateCardBus(void);
 

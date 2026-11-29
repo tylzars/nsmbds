@@ -1,9 +1,8 @@
 #include "code_0207cddc.h"
 #include "code_0206b768.h"
+#include "code_0206b410.h"
+#include "code_02066e98.h"
 
-extern void DGT_Hash2SetSource(DGTHash2Context *a, const void *b, u32 c);
-extern void func_0206b410(DGTHash2Context *a, void *b);
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
 extern void DC_StoreRange(const void *a, u32 b);
 
 // non-matching: one ldrh r1, [sp] compared against both constants, not ldrh r1, [sp] repeated before the second cmp r1, r0; size 0xa8 vs 0xac

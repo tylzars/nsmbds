@@ -1,10 +1,10 @@
 #include "code_02068edc.h"
+#include "code_0206a778.h"
+#include "code_02066e98.h"
 
 extern u8 data_0208571c[];
-extern void FS_InitFile(FSFile *a);
 extern s32 FSi_SeekDirDirect(FSFile *a, u32 b);
 extern s32 FSi_TranslateCommand(FSFile *a, u32 b);
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
 
 static inline s32 func_02068edc_inline(FSFile *a) {
     if (a->mStat & FILE_STAT_IS_DIRECTORY) {

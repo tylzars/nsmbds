@@ -1,11 +1,11 @@
 #include "code_020720e4.h"
+#include "code_02066e64.h"
+#include "code_0206f9e4.h"
 
 extern u8 data_020975e0[];
 
 extern void DC_StoreRange(void *a, u32 b);
-extern void MIi_CpuCopy16(void *a, void *b, u32 c);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WMi_SetCallbackTable(u32 a, void (*b)(void *));
 extern s32 func_0206fae4(u32 a, u16 b, ...);
 
 s32 func_020720e4(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f) {

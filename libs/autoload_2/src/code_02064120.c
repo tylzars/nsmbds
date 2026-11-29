@@ -1,5 +1,6 @@
 #include "code_02064120.h"
 #include "registers.h"
+#include "code_02066e98.h"
 
 extern u32 data_02094298;
 
@@ -11,7 +12,6 @@ extern void OS_RestoreInterrupts(u32 a);
 extern u32 func_01ffa5d8(void);
 extern u32 func_01ffa6d8(u32 a);
 extern s32 func_020671bc(u16 a, OSLockWord *b);
-extern void func_02066e98(u32 a, void *b, u32 c);
 
 void func_020642e4(void) {
     OSLockWord *p;
@@ -30,7 +30,7 @@ void func_020642e4(void) {
     }
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[0] = -1;
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[1] = -0x10000;
-    func_02066e98(0, &((OSSystemWork *) 0x027ffc00)->mLockVramC, 0x28);
+    func_02066e98(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     func_020641e0(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);

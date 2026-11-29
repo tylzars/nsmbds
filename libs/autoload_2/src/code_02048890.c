@@ -1,6 +1,9 @@
 #include "code_02048890.h"
 #include "code_0206a284.h"
 #include "code_0206a300.h"
+#include "code_02047f30.h"
+#include "code_020494f8.h"
+#include "code_02070ccc.h"
 
 extern void func_020045ec(void);
 extern u32 OS_DisableInterrupts(void);
@@ -9,11 +12,8 @@ extern u32 OS_RestoreInterrupts(u32 state);
 extern s32 func_0207472c(u16 a);
 extern void func_020744c4(s32 a);
 extern void func_02047e94(void);
-extern void func_020487c0(Unk02048890 *h, s32 a);
-extern BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d);
 extern u32 func_02073ce0(void *a, u16 b);
 extern u32 func_02073c48(void *a, u16 b);
-extern s32 func_02070ccc(void (*a)(void), s32 b, void *c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020742d4(u16 a);
 extern void func_02073c80(u32 a, u16 b);
 extern void func_02073bf8(u32 a, u16 b);
@@ -256,7 +256,7 @@ void func_02048f3c(Unk02048890 *h, Unk02048890N *n) {
 void func_02048ed4(Unk02048ed4 *a) {
     Unk02048890 *h = (Unk02048890 *) data_0208b7c4->mUnk_440;
 
-    func_020487c0(h, a->mUnk_38);
+    func_020487c0((Unk02048120 *)h, a->mUnk_38);
     data_0208b7c4->mUnk_1c = a;
     if (func_020494f8(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
         func_020045ec();
@@ -284,7 +284,7 @@ void func_02048dfc(void) {
     } else {
         y = func_02073c48(b, x);
     }
-    g->mUnk_08 = func_02070ccc(func_02048db4, 0, b, y, 0xffff, g->mUnk_30, 3) == 2;
+    g->mUnk_08 = func_02070ccc((void (*)(void *))func_02048db4, (void *)0, b, y, 0xffff, g->mUnk_30, 3) == 2;
     g->mUnk_04 = data_0208b7c4->mUnk_08 == 0;
 }
 

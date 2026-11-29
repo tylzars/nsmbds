@@ -1,4 +1,8 @@
 #include "code_0206320c.h"
+#include "code_02066a60.h"
+#include "code_02066e64.h"
+#include "code_02066e98.h"
+#include "code_02060f04.h"
 
 extern u32 data_02085714;
 extern u32 data_02094264;
@@ -9,16 +13,9 @@ extern u32 data_02094274;
 extern u32 data_02094278;
 
 extern void MI_WaitDma(u32 a);
-extern void MI_DmaCopy32Async(u32 a, const void *b, void *c, u32 d, void *e, void *f);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
-extern void MIi_CpuCopy32(const void *a, void *b, u32 c);
-extern void MIi_CpuCopy16(const void *a, void *b, u32 c);
 extern u32 func_0206118c(void);
-extern void func_0206178c(u32 a);
-extern s32 func_02061218(void);
-extern void func_02061844(u32 a);
-extern s32 func_0206123c(void);
 extern u32 G2S_GetBG0CharPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
 extern u32 G2S_GetBG2ScrPtr(void);

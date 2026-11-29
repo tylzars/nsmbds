@@ -1,8 +1,8 @@
 #include "code_02057a8c.h"
+#include "code_02063b4c.h"
 
 extern void func_02063e34(void);
 extern void func_02063c60(void);
-extern void func_02063cd0(void *a, u32 b, u32 c);
 
 void func_02057a8c(NNSG3dResTex *a, BOOL b) {
     u32 c;

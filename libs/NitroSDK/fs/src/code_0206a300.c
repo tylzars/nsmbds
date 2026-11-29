@@ -1,9 +1,9 @@
 #include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_0206a618.h"
+#include "code_02064dd8.h"
 
 u32 FSi_SendCommand(FSFile *file, u32 command);
-u32 FSi_FindPath(FSFile *dir, const u8 *path, void *fileID, void *dirPos);
-void FS_InitFile(FSFile *file);
-void OS_SleepThread(OSThreadQueue *queue);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 u32 FSi_ExecuteSyncCommand(FSFile *file);
 OSIntrMode OS_DisableInterrupts(void);
@@ -43,7 +43,7 @@ u32 FS_ConvertPathToFileID(FSFileID *fileID, const u8 *path) {
     FSFile file;
 
     FS_InitFile(&file);
-    return FSi_FindPath(&file, path, fileID, 0) != 0;
+    return FSi_FindPath(&file, path, (FileCommandData *)fileID, (FileCommandData *)0) != 0;
 }
 
 // Opens a file from an archive by byte range and file index.
@@ -109,11 +109,11 @@ u32 FS_WaitAsync(FSFile *file) {
         if (needsRun) {
             file->mStat |= FILE_STAT_SYNC;
             do {
-                OS_SleepThread(&file->mQueue);
+                OS_SleepThread((Unk02065528 *)&file->mQueue);
             } while ((file->mStat & FILE_STAT_STARTED) == 0);
         } else {
             do {
-                OS_SleepThread(&file->mQueue);
+                OS_SleepThread((Unk02065528 *)&file->mQueue);
             } while (((file->mStat & FILE_STAT_BUSY) ? 1 : 0) != 0);
         }
     }

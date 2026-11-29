@@ -1,4 +1,11 @@
 #include "code_0205f7fc.h"
+#include "code_02060510.h"
+#include "code_02066e98.h"
+#include "code_02055adc.h"
+#include "code_02060c40.h"
+#include "code_020685a8.h"
+#include "code_02055b08.h"
+#include "code_02065a28.h"
 
 extern Unk0205f7fcD data_02093748;
 extern u8 data_02093788[];
@@ -24,16 +31,6 @@ extern void func_0205f6f8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f730(void *a, s32 b, void *c, u32 d);
 extern void func_0205f768(void *a, s32 b, void *c, u32 d);
 extern void DC_StoreRange(void *a, u32 b);
-extern void MI_CpuCopy8(void *a, void *b, u32 c);
-extern void MI_CpuFill8(void *a, u8 b, u32 c);
-extern void SND_AssignWaveArc(void *a, u32 b, void *c);
-extern void *NNSi_SndSeqArcGetSeqInfo(void *a, s32 b);
-extern void FreePlayer(void *a);
-extern void *NNS_FndGetNextListObject(void *a, void *b);
-extern void func_02055b08(void *a, void *b);
-extern void func_02055c40(void *a, void *b);
-extern void func_02065b9c(void *a);
-extern void func_02065b2c(void *a);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205df3c(s32 a, s32 b);
 extern s32 func_0205dea8(s32 a, void *b, s32 c);
@@ -51,9 +48,9 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
 
 void func_02060474(Unk0205f7fcP *a) {
-    func_02065b9c(data_02093c5c);
+    func_02065b9c((Unk02065a28 *)data_02093c5c);
     if (data_02093784 != 0) {
-        func_02065b9c(data_02093784 + 0x4c8);
+        func_02065b9c((Unk02065a28 *)(data_02093784 + 0x4c8));
     }
     if (a->mUnk_110_1) {
         func_0205e08c(a);
@@ -62,9 +59,9 @@ void func_02060474(Unk0205f7fcP *a) {
         a->mUnk_16c(a);
     }
     func_02060410(a);
-    func_02065b2c(data_02093c5c);
+    func_02065b2c((Unk02065a28 *)data_02093c5c);
     if (data_02093784 != 0) {
-        func_02065b2c(data_02093784 + 0x4c8);
+        func_02065b2c((Unk02065a28 *)(data_02093784 + 0x4c8));
     }
 }
 
@@ -78,7 +75,7 @@ void func_02060410(Unk0205f7fcP *a) {
     if (data_02093784 != 0) {
         func_02060364(data_02093784 + 0x4e0, (s32) a);
     }
-    FreePlayer(a);
+    FreePlayer((NNSSndStrmPlayer *)a);
 }
 
 void func_020603d4(Unk0205f7fcP *a) {
@@ -100,7 +97,7 @@ void func_02060364(void *a, s32 b) {
     for (p = NNS_FndGetNextListObject(a, 0); p != 0; p = n) {
         n = NNS_FndGetNextListObject(a, p);
         if (p[2] == b) {
-            func_02055b08(a, p);
+            func_02055b08((NNSFndList *)a, p);
             func_02060330(p);
         }
     }
@@ -111,7 +108,7 @@ void func_02060330(void *a) {
     u32 s;
 
     s = OS_DisableInterrupts();
-    func_02055c40(data_02093788, a);
+    func_02055c40((NNSFndList *)data_02093788, a);
     OS_RestoreInterrupts(s);
 }
 
@@ -163,7 +160,7 @@ s32 func_020601bc(void *a, u32 b, s32 c) {
     if (r == 0) {
         return 0;
     }
-    l = NNSi_SndSeqArcGetSeqInfo(r, c);
+    l = (void *)NNSi_SndSeqArcGetSeqInfo((NNSSndSeqArc *)r, c);
     if (l == 0) {
         return 0;
     }

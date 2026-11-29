@@ -1,4 +1,7 @@
 #include "code_0206054c.h"
+#include "code_02066e64.h"
+#include "code_02060c40.h"
+#include "code_02060cb0.h"
 
 extern Unk0205f7fcP data_02093c80[4];
 extern s16 data_02084478[];
@@ -8,14 +11,10 @@ extern Unk0206054cE data_02085650[24];
 extern void func_02066f28(void);
 extern void func_0205e0b4(void *a);
 extern void func_0205e020(void *a, s32 b);
-extern void NNSi_SndFaderUpdate(void *a);
-extern s32 NNSi_SndFaderIsFinished(void *a);
-extern s32 func_02060cb0(void *a);
 extern void DC_FlushRange(void *a, u32 b);
 extern void SNDi_SetSurroundDecay(s32 a);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
-extern void MIi_CpuClear16(u16 a, void *b, u32 c);
 extern void func_0205e90c(void);
 extern s32 func_0205e948(void *a, void *b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, Unk02085638 *e),
                          void *g);
@@ -267,15 +266,15 @@ void func_0206054c(void) {
         if (!p->mUnk_110_1) {
             continue;
         }
-        NNSi_SndFaderUpdate(p->mUnk_e8);
+        NNSi_SndFaderUpdate((NNSSndFader *)p->mUnk_e8);
         r = data_02084478[p->mUnk_154];
-        a = data_02084478[func_02060cb0(p->mUnk_e8) >> 8];
+        a = data_02084478[func_02060cb0((Unk02060cb0 *)p->mUnk_e8) >> 8];
         r = a + r;
         if (r != p->mUnk_158) {
             func_0205e020(p, r);
             p->mUnk_158 = r;
         }
-        if (p->mUnk_110_3 && NNSi_SndFaderIsFinished(p->mUnk_e8) != 0) {
+        if (p->mUnk_110_3 && NNSi_SndFaderIsFinished((NNSSndFader *)p->mUnk_e8) != 0) {
             func_02060474(p);
         }
     }

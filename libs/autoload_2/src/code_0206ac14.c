@@ -1,12 +1,11 @@
 #include "code_0206ac14.h"
 #include "code_01ff8378.h"
 #include "code_0206f53c.h"
+#include "code_02066e98.h"
 
 extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
-extern void MI_CpuFill8(void *dstp, u8 data, u32 size);
-extern void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 extern void func_020045ec(void);
 extern void func_02000934(u8 *a);
 extern void DC_FlushRange(void *ptr, u32 nBytes);

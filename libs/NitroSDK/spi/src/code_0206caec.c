@@ -1,6 +1,6 @@
 #include "code_0206caec.h"
+#include "code_0206cc00.h"
 
-BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
 
 // Anything but 1 counts as 0. Switches the screens on or off with no LED change; returns 0 when the turn-on guard of
 // PMi_SetLCDPower refuses.

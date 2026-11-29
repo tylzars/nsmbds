@@ -1,10 +1,9 @@
 #include "code_0206aebc.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_0206a2f0.h"
 
-s32 func_0206a2f0(FSFile *file, void *dst, s32 len);
-u32 FS_OpenFileFast(FSFile *file, FSFileID fileID);
-u32 FS_CloseFile(FSFile *file);
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-void FS_InitFile(FSFile *file);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 void FS_ClearOverlayImage(FSOverlayInfo *info);
 

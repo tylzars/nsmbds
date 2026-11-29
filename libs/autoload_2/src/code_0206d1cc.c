@@ -1,5 +1,8 @@
 #include "code_0206d1cc.h"
 #include "code_0206f53c.h"
+#include "code_02065c28.h"
+#include "code_0206cc00.h"
+#include "code_02068ad8.h"
 
 extern Unk0206d1cc data_020961e8;
 extern Unk0206d2c4 data_02096210[];
@@ -11,12 +14,9 @@ extern s32 data_020961e0;
 
 extern void PMi_WaitBusy(void);
 extern s32 func_0206d68c(void);
-extern BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
 extern void PMi_DummyCallback(u32 result, void *arg);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b, s32 c));
-extern void OS_InitMutex(void *a);
 
 void func_0206d618(u32 a) {
     PMCallback cb;
@@ -51,11 +51,11 @@ void func_0206d554(void) {
     b = 1;
     while (PXI_IsCallbackReady(a, b) == 0) {
     }
-    PXI_SetFifoRecvCallback(8, func_0206d468);
+    PXI_SetFifoRecvCallback(8, (void (*)(u32 a, u32 b))func_0206d468);
     for (c = 0; c < 5; c++) {
         data_02096210[c].mUnk_00 = 0;
     }
-    OS_InitMutex(data_020961f8);
+    OS_InitMutex((OSMutex *)data_020961f8);
     data_020961e0 = SYSTEM_WORK->mVblankCount;
 }
 

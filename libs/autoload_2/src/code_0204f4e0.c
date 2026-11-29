@@ -1,24 +1,17 @@
 #include "code_0204f4e0.h"
+#include "code_02066e98.h"
+#include "code_02055710.h"
+#include "code_0204ff64.h"
+#include "code_02054a64.h"
+#include "code_02063b4c.h"
 
-extern void func_0204ff64(Unk0204f4e0M *a, Unk0204f4e0N *b);
-extern Unk0204f4e0N *SPLList_Erase(Unk0204f4e0L *a, Unk0204f4e0N *b);
-extern void SPLList_PushFront(Unk0204f4e0L *a, void *b);
 extern void func_02063c18(void);
-extern void func_02063ba4(void *a, s32 b, s32 c);
 extern void func_02063b4c(void);
 extern void func_02063e34(void);
-extern void func_02063cd0(void *a, s32 b, s32 c);
 extern void func_02063c60(void);
-extern void MI_CpuFill8(void *dstp, u8 data, u32 size);
 extern void func_020539c4(s32 a, u8 *b, MtxFx43 *c);
 extern void func_02050aa4(Unk0204f4e0E *a);
 extern void func_02050aa0(Unk0204f4e0E *a);
-extern void func_020556dc(void);
-extern void func_0205561c(void);
-extern void func_0205559c(void);
-extern void func_020554c8(void);
-extern void func_020553ac(void);
-extern void func_0205531c(void);
 extern void func_02052a8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
@@ -48,12 +41,12 @@ void func_0204f4e0(Unk0204f4e0M *a) {
             }
             if (n->mUnk_24_c == 0) {
                 if (n->mUnk_84_b == 0 || a->mUnk_48 == n->mUnk_84_b - 1) {
-                    func_0204ff64(a, n);
+                    func_0204ff64((Unk0204ff64M *)a, (Unk0204ff64N *)n);
                 }
             }
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) || n->mUnk_24_a != 0) {
                 if (n->mUnk_0c == 0 && n->mUnk_18 == 0) {
-                    SPLList_PushFront(&a->mUnk_10, SPLList_Erase(&a->mUnk_04, n));
+                    SPLList_PushFront((ParticleList *)&a->mUnk_10, (ParticleInstance *)((Unk0204f4e0N *)SPLList_Erase((ParticleList *)&a->mUnk_04, (ParticleInstance *)n)));
                 }
             }
             n = m;
@@ -250,13 +243,13 @@ Unk0204f4e0M *func_0204fb24(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f) 
     p = a(b * 164);
     MI_CpuFill8(p, 0, b * 164);
     for (i = 0; i < b; i++) {
-        SPLList_PushFront(&m->mUnk_10, p);
+        SPLList_PushFront((ParticleList *)&m->mUnk_10, (ParticleInstance *)p);
         p = (u8 *) p + 164;
     }
     q = a(c * 68);
     MI_CpuFill8(q, 0, c * 68);
     for (j = 0; j < c; j++) {
-        SPLList_PushFront(&m->mUnk_1c, q);
+        SPLList_PushFront((ParticleList *)&m->mUnk_1c, (ParticleInstance *)q);
         q = (u8 *) q + 68;
     }
     m->mUnk_28 = 0;

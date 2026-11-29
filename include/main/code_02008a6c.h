@@ -7,6 +7,16 @@
 #include "code_0206a300.h"
 #include "code_0206a778.h"
 #include "code_020674bc.h"
+#include "code_02066e98.h"
+#include "code_0204430c.h"
+#include "code_02046644.h"
+#include "code_02069af8.h"
+#include "code_0206a7a8.h"
+#include "code_0207d1b8.h"
+#include "code_0206a230.h"
+#include "code_02064dd8.h"
+#include "code_02056940.h"
+#include "code_02044cc8.h"
 struct Unk02044ba0;
 struct Unk02044cc8;
 struct Unk02056940;
@@ -41,27 +51,12 @@ extern s32 data_02085a84;
 extern Unk02085d0c data_02085d0c[];
 
 extern "C" {
-void *func_02044b3c(s32 a, u32 b, s32 c);
-void func_02044b20(s32 a, void *b);
 struct Unk02044ba0;
-u32 func_02044b78(Unk02044ba0 *a, u32 b);
 struct Unk02044cc8;
-u32 func_02044ea4(Unk02044cc8 *self, s32 a);
-u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c);
-u8 * func_02056a9c(Unk02056940 *a, u32 b);
-u32 func_02056ac4(Unk02056940 *a);
-u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c);
-s32 func_0207d2a4(const u8 *a, const u8 *b, u32 c);
-u32 func_0206a230(const u8 *a);
-FSArchive * func_02069c50(const u8 *a, s32 b);
-void func_0206a7a8(u32 a);
-u32 func_02046c88(void);
 void func_02065c50(void);
 void func_02065c7c(void);
 void func_020671c4(void *a, void *b);
 BOOL func_020673bc(MIUncompContextLZ *a, void *b);
-void func_020651b8(void);
-void MI_CpuCopy8(const void *a, void *b, u32 c);
 }
 
 void func_020045ec(void);

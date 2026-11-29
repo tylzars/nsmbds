@@ -1,4 +1,5 @@
 #include "code_0205ae44.h"
+#include "code_020671ac.h"
 
 extern NNSG3dRS *data_0208feac;
 extern u8 data_020802e0[][4];
@@ -6,7 +7,6 @@ extern u8 data_020802e1[][4];
 extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
-extern void func_020671ac(MtxFx33 *a);
 
 void func_0205b280(NNSG3dJntAnmResult *a) {
     NNSG3dRS *rs;

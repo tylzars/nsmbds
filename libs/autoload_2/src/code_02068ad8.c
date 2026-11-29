@@ -1,17 +1,17 @@
 #include "code_02068ad8.h"
 #include "registers.h"
 #include "registers.h"
+#include "code_01ff80e0.h"
+#include "code_01ff81a8.h"
+#include "code_02064dd8.h"
 
 extern u16 data_020960e4;
 extern void (*data_027e0394[])(u32 a, u32 b);
 extern s32 (*data_0208484c[])(FSFile *a);
 extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 a);
-extern u32 OS_ResetRequestIrqMask(u32 a);
-extern u32 OS_EnableIrqMask(u32 a);
 extern void func_01ffa6f0(u32 a, void (*b)(void));
 extern void func_01ffa7ec(void);
-extern void OS_SleepThread(OSThreadQueue *a);
 
 static inline s32 FSi_TranslateCommand_inline(FSFile *a) {
     if (a->mStat & FILE_STAT_SYNC) {
@@ -55,7 +55,7 @@ s32 FSi_TranslateCommand(FSFile *a, u32 b) {
             f = OS_DisableInterrupts();
             if (c->mFlag & 0x200) {
                 do {
-                    OS_SleepThread(&c->mSyncQ);
+                    OS_SleepThread((Unk02065528 *)&c->mSyncQ);
                 } while (c->mFlag & 0x200);
             }
             e = a->mError;

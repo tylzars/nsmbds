@@ -1,9 +1,9 @@
 #include "code_02062ac8.h"
+#include "code_01ffc9dc.h"
 
 s64 FX_GetDivResultFx64c(void);
 void FX_InvAsync(s32 denom);
 void VEC_CrossProduct(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *result);
-void VEC_Normalize(const Vec3 *src, Vec3 *dst);
 s32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
 
 // Builds an orthographic projection matrix from the six edge values, scaled by scaleW. With draw nonzero it sets the

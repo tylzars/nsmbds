@@ -1,8 +1,6 @@
 #include "code_02054a64.h"
+#include "code_01ffb74c.h"
 
-extern void func_01ffb74c(MtxFx33 *a, s32 b, s32 c);
-extern void func_01ffb768(MtxFx33 *a, s32 b, s32 c);
-extern void func_01ffb784(MtxFx33 *a, s32 b, s32 c);
 extern s32 data_0208fe88;
 extern s16 data_02080304[];
 extern Vec3s16 data_02080294;
@@ -38,15 +36,15 @@ void func_020554c8(Unk020554c8 *a, ParticleInstance *b) {
     switch (a->mUnk_02) {
     case 0:
         d = a->mUnk_00 >> 4;
-        func_01ffb74c(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        func_01ffb74c((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     case 1:
         d = a->mUnk_00 >> 4;
-        func_01ffb768(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        func_01ffb768((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     case 2:
         d = a->mUnk_00 >> 4;
-        func_01ffb784(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        func_01ffb784((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     }
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);

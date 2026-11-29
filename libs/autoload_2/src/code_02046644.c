@@ -3,9 +3,10 @@
 #include "code_02066804.h"
 #include "code_02071efc.h"
 #include "code_02044cc8.h"
+#include "code_02066e98.h"
+#include "code_02047f30.h"
+#include "code_02070084.h"
 
-extern void MI_CpuFill8(void *dstp, u8 data, u32 size);
-extern void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 extern u32 OS_GetTickLo(void);
 extern u64 func_01ffa9a0(void);
 
@@ -29,7 +30,6 @@ extern void func_0204a230(void);
 extern u32 func_0204785c(void);
 extern void func_0204a640(void *a, u16 b);
 extern u32 func_0204afcc(void);
-extern u32 func_02070084(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern void func_02047f30(void);
@@ -39,7 +39,6 @@ extern void *func_0204a940(u16 a);
 extern u32 func_02047f14(void);
 extern u32 func_0204b710(void);
 extern u32 func_0204a970(u32 a, void *b);
-extern void func_02048120(u32 a, void (*b)(void), void (*c)(void), u32 d);
 extern void func_020480a4(void);
 extern void func_02047c00(void);
 extern void func_02047c0c(void);
@@ -421,7 +420,7 @@ u32 func_02046fdc(u32 a) {
             }
             data_0208b820 = 1;
             if (data_0208b800 != 0) {
-                func_02048120(1, func_02047c00, func_02047c0c, 0);
+                func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, (void *)0);
                 func_020480a4();
             }
             return 1;

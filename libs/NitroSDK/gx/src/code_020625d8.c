@@ -1,13 +1,12 @@
 #include "code_020625d8.h"
+#include "code_02066e98.h"
+#include "code_02066e64.h"
 
 void func_02062530(void);
 void GXi_NopClearFifo128_(void *dest);
 s32 G3X_GetMtxStackLevelPV(s32 *level);
 s32 G3X_GetMtxStackLevelPJ(s32 *level);
-void MI_Copy64B(const void *pSrc, void *pDest);
 void MI_Copy36B(const void *pSrc, void *pDest);
-void MI_Copy32B(const void *pSrc, void *pDest);
-void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 
 // Resets the geometry engine and its registers to the start state: clears the FIFO and the matrix stacks, sets the
 // clear color, depth, fog and BG0 registers, clears the tables and sets the default polygon attributes.

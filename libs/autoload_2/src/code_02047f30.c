@@ -1,4 +1,11 @@
 #include "code_02047f30.h"
+#include "code_0206a778.h"
+#include "code_020696d0.h"
+#include "code_02066e98.h"
+#include "code_02048890.h"
+#include "code_020494f8.h"
+#include "code_0206a7a8.h"
+#include "code_02070158.h"
 
 extern Unk0208b7c4 *data_0208b7c4;
 extern s32 data_0208b7ec;
@@ -7,22 +14,13 @@ extern u8 data_0208025c[];
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
-extern void FS_NotifyArchiveAsyncEnd(void *a, u32 b);
-extern void FS_InitFile(void *a);
 extern void DC_FlushRange(const void *a, s32 b);
-extern void MI_CpuFill8(void *a, u8 b, u32 c);
 extern u32 func_0207e344(u32 a, u32 b);
 extern void func_020045ec(void);
-extern void func_0206a7a8(s32 a);
 extern void func_02047cac(void);
 extern void func_02047cf0(void);
-extern void func_02048890(void);
-extern void func_02048c50(void);
 extern void func_02048dfc(void);
-extern void func_02048ed4(Unk02048ed4 *a);
 extern void func_02065d0c(void);
-extern s32 func_02070424(u32 a, void *b, s32 c);
-extern void func_020703bc(void *a);
 extern void func_02073d18(void);
 extern void func_02073ddc(void *a);
 extern void func_02073ea4(s32 a, s32 b, void *c);
@@ -32,9 +30,6 @@ extern void func_02074498(s32 a, void *b);
 extern void func_02074588(void *a, s32 b, void *c, void *d, s32 e, s32 f);
 extern void func_02074764(u16 a);
 extern u32 func_0207472c(u16 a);
-extern s32 func_020494f8(s32 a, s32 b, s32 c, s32 d);
-extern s32 func_020495e0(void *a);
-extern void func_020496c0(s32 a, s32 b);
 
 static inline void func_02047f30_inline(void *a) {
     if (a) {
@@ -116,7 +111,7 @@ void func_020484b0(Unk020484b0 *a) {
         }
         if (c->mUnk_0c != 2) {
             DC_FlushRange(c->mUnk_20, c->mUnk_24);
-            d->mUnk_b04 = func_020495e0(data_0208b7c4->mUnk_20);
+            d->mUnk_b04 = func_020495e0((u32 *)data_0208b7c4->mUnk_20);
             data_0208b7c4->mUnk_0c = 2;
             if (data_0208b7c4->mUnk_10 == 0) {
                 return;
@@ -179,7 +174,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     e->mUnk_28 = 0;
     e->mUnk_2c = 14;
     data_0208b80c = 0;
-    if (func_02070424(f, func_02048c50, 0) != 0) {
+    if (func_02070424(f, (void (*)(void *))func_02048c50, (void *)0) != 0) {
         func_020045ec();
     }
 }
@@ -211,7 +206,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         l = k;
         for (;;) {
             l->mUnk_000 = l + 1;
-            FS_InitFile(l->mUnk_038);
+            FS_InitFile((FSFile *)l->mUnk_038);
             l->mUnk_084 = 0;
             l->mUnk_080 = 0;
             l->mUnk_08c = (l + 0x10001) - k;
@@ -237,7 +232,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         DC_FlushRange(j, 0x3570);
         func_02065d0c();
         func_02073ea4(i->mUnk_28, i->mUnk_2c, func_02048890);
-        func_020496c0(f, g);
+        func_020496c0((FSFile *)f, g);
         l = j->mUnk_3540;
         j->mUnk_3540 = l->mUnk_000;
         l->mUnk_000 = j->mUnk_3544;
@@ -342,7 +337,7 @@ void func_02047f30(void) {
             func_02047cac();
         }
         func_02073d18();
-        func_02070424(data_0208b7c4->mUnk_30, 0, 0);
+        func_02070424(data_0208b7c4->mUnk_30, (void (*)(void *))0, (void *)0);
         d = data_0208b7c4;
         func_02047f30_inline(d);
         data_0208b7c4 = 0;

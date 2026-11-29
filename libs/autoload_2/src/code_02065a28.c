@@ -1,11 +1,11 @@
 #include "code_02065a28.h"
+#include "code_01ff8548.h"
+#include "code_020654f8.h"
 
 extern Unk020942b4 data_020942b4;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
-extern void OS_WakeupThread(void *a);
-extern Unk02065a28 *OSi_RemoveMutexLinkFromQueue(Unk02065a28 **a);
 
 void func_02065b9c(Unk02065a28 *a) {
     u32 b = OS_DisableInterrupts();
@@ -38,7 +38,7 @@ void func_02065b2c(Unk02065a28 *a) {
         if (a->mUnk_0c == 0) {
             func_02065a28(c, a);
             a->mUnk_08 = 0;
-            OS_WakeupThread(a);
+            OS_WakeupThread((Unk01ff85c8 *)a);
         }
     }
     OS_RestoreInterrupts(b);
@@ -48,10 +48,10 @@ void func_02065ae4(Unk02064dd8 *a) {
     Unk02065a28 *b;
 
     while (a->mUnk_88 != 0) {
-        b = OSi_RemoveMutexLinkFromQueue(&a->mUnk_88);
+        b = (Unk02065a28 *)OSi_RemoveMutexLinkFromQueue((OSMutexQueue *)&a->mUnk_88);
         b->mUnk_0c = 0;
         b->mUnk_08 = 0;
-        OS_WakeupThread(b);
+        OS_WakeupThread((Unk01ff85c8 *)b);
     }
 }
 

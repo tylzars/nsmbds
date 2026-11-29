@@ -1,6 +1,6 @@
 #include "code_0206b1a8.h"
+#include "code_02066e98.h"
 
-void MI_CpuFill8(void *dstp, u8 data, u32 size);
 void DC_InvalidateRange(void *address, u32 size);
 void IC_InvalidateRange(void *address, u32 size);
 

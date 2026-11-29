@@ -1,4 +1,6 @@
 #include "code_02068128.h"
+#include "code_02067e84.h"
+#include "code_02068374.h"
 
 extern SNDCommand data_020948e0[256];
 extern SNDCommand *data_02094610;
@@ -18,10 +20,8 @@ extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
 extern u32 func_02068474(void);
 extern void InitPXI(void);
-extern void SNDi_InitSharedWork(void *a);
 extern SNDCommand *SND_AllocCommand(u32 a);
 extern void SND_PushCommand(SNDCommand *a);
-extern u32 SND_FlushCommand(u32 a);
 
 void func_0206825c(void) {
     SNDCommand *c;
@@ -42,7 +42,7 @@ void func_0206825c(void) {
     data_02094630 = 1;
     data_02094614 = 0;
     data_020960e0 = data_02094660;
-    SNDi_InitSharedWork(data_02094660);
+    SNDi_InitSharedWork((SNDSharedWork *)data_02094660);
     c = SND_AllocCommand(1);
     if (c == 0) {
         return;

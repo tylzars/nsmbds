@@ -1,14 +1,19 @@
 #include "code_02075688.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_0206a284.h"
+#include "code_02066e98.h"
+#include "code_02066e64.h"
+#include "code_02069af8.h"
+#include "code_0206a2f0.h"
+#include "code_02072fc4.h"
+#include "code_0207a674.h"
 
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *data_02097edc;
 extern u8 data_02085750[];
 extern Unk02076718L *data_0208574c;
 extern void AutoloadCallback(void);
-extern void FS_InitFile(void *a);
-extern s32 FS_OpenFileDirect(void *a, void *b, u32 c, u32 d, s32 e);
-extern void FS_CloseFile(void *a);
-extern void *func_02069c50(void *a, u32 b);
 extern void func_0207a3ac(void *a);
 extern void func_0207a338(Unk02076718Q *a, u32 b, u32 c, void *d, s32 e);
 extern Unk02097ed8 *data_02097ed8;
@@ -17,10 +22,6 @@ extern void (*data_02097ed0)(void);
 extern u8 data_02097ecc;
 extern u32 data_020848b0[];
 
-extern void MIi_CpuClear16(s32 a, void *b, s32 c);
-extern void MIi_CpuCopy16(void *a, void *b, s32 c);
-extern void MI_CpuFill8(void *a, s32 b, s32 c);
-extern void MI_CpuCopy8(void *a, void *b, s32 c);
 extern void MIi_CpuClear32(s32 a, void *b, s32 c);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
@@ -29,12 +30,6 @@ extern void func_02065d0c(void);
 extern s32 func_02078484(void *a, s32 b, s32 c);
 extern void func_020045ec(void);
 extern s32 func_0207e344(s32 a, s32 b);
-extern s32 func_0206a2f0(void *a, void *b, s32 c);
-extern s32 FS_SeekFile(void *a, s32 b, s32 c);
-extern s32 func_02074930(s32 a);
-extern void func_0207490c(s32 a, s32 b);
-extern void func_020749e0(void);
-extern void func_0207c6e8(s32 a);
 extern void func_02078124(void *a, void *b, u16 c);
 extern s32 func_02078470(void);
 extern s32 func_0207845c(void);
@@ -227,10 +222,10 @@ u32 func_02076b84(Unk02076718F *a) {
     r = 0;
     if (a != 0) {
         off = a->mUnk_2c - a->mUnk_24;
-        if ((u32) func_0206a2f0(a, &buf, 96) >= 96) {
+        if ((u32) func_0206a2f0((FSFile *)a, &buf, 96) >= 96) {
             hdr = &buf;
         }
-        FS_SeekFile(a, off, 0);
+        FS_SeekFile((FSFile *)a, off, 0);
     } else {
         hdr = (Unk02076b84H *) 0x027ffe00;
     }
@@ -273,7 +268,7 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
         rem -= 352;
         if (a != 0) {
             off = a->mUnk_2c - a->mUnk_24;
-            if (func_0206a2f0(a, b, 352) < 352) {
+            if (func_0206a2f0((FSFile *)a, b, 352) < 352) {
                 rem = 0;
             }
             base = b->mUnk_080;
@@ -287,8 +282,8 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
                 base = 0x1000000;
             }
             opened = 1;
-            FS_InitFile(&file);
-            FS_OpenFileDirect(&file, func_02069c50(&data_02085750, 3), 0, base + 136, -1);
+            FS_InitFile((FSFile *)&file);
+            FS_OpenFileDirect((FSFile *)&file, (FSArchive *)((void *)func_02069c50((const u8 *)&data_02085750, 3)), 0, base + 136, -1);
             off = file.mUnk_2c - file.mUnk_24;
             a = &file;
             MI_CpuCopy8(rom, b, 352);
@@ -297,8 +292,8 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
         if (rem < 136) {
             rem = 0;
         } else {
-            FS_SeekFile(a, off + base, 0);
-            func_0206a2f0(a, p, 136);
+            FS_SeekFile((FSFile *)a, off + base, 0);
+            func_0206a2f0((FSFile *)a, p, 136);
             p += 136;
             rem -= 136;
         }
@@ -330,31 +325,31 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
         }
         if (rem >= b->mUnk_028[1] + b->mUnk_038[1]) {
             base = a->mUnk_24;
-            FS_SeekFile(a, x->mUnk_04 - base, 0);
-            func_0206a2f0(a, p, b->mUnk_028[1]);
+            FS_SeekFile((FSFile *)a, x->mUnk_04 - base, 0);
+            func_0206a2f0((FSFile *)a, p, b->mUnk_028[1]);
             func_0207a338(q, x->mUnk_04, b->mUnk_028[1], p, 3);
             p += b->mUnk_028[1];
-            FS_SeekFile(a, x->mUnk_08 - base, 0);
-            func_0206a2f0(a, p, b->mUnk_038[1]);
+            FS_SeekFile((FSFile *)a, x->mUnk_08 - base, 0);
+            func_0206a2f0((FSFile *)a, p, b->mUnk_038[1]);
             func_0207a338(q, x->mUnk_08, b->mUnk_038[1], p, 3);
             ok = 1;
         } else if (rem >= 52224) {
             base = a->mUnk_24;
             i = x->mUnk_04;
-            FS_SeekFile(a, i - base, 0);
-            func_0206a2f0(a, p, 17408);
+            FS_SeekFile((FSFile *)a, i - base, 0);
+            func_0206a2f0((FSFile *)a, p, 17408);
             func_0207a338(q, i, 17408, p, 3);
-            FS_SeekFile(a, i + 17408 - base, 0);
-            func_0206a2f0(a, p + 17408, 17408);
+            FS_SeekFile((FSFile *)a, i + 17408 - base, 0);
+            func_0206a2f0((FSFile *)a, p + 17408, 17408);
             func_0207a338(q, i + 17408, 17408, p + 17408, 2);
-            FS_SeekFile(a, i + 34816 - base, 0);
-            func_0206a2f0(a, p + 34816, 17408);
+            FS_SeekFile((FSFile *)a, i + 34816 - base, 0);
+            func_0206a2f0((FSFile *)a, p + 34816, 17408);
             func_0207a338(q, i + 34816, 17408, p + 34816, 2);
             ok = 1;
         }
-        FS_SeekFile(a, off, 0);
+        FS_SeekFile((FSFile *)a, off, 0);
         if (opened != 0) {
-            FS_CloseFile(&file);
+            FS_CloseFile((FSFile *)&file);
             if (ok != 0) {
                 r.mUnk_00 = b->mUnk_020;
                 r.mUnk_04 = (u8 *) (b->mUnk_028[0] - b->mUnk_020);

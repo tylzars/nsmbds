@@ -1,4 +1,5 @@
 #include "code_02062f5c.h"
+#include "code_02060f04.h"
 
 extern u32 data_02085714;
 extern u32 data_02094264;
@@ -7,7 +8,6 @@ extern s32 func_01ffc9c0(s32 a, s32 b);
 extern s32 FX_GetDivResult(void);
 extern s64 FX_GetDivResultFx64c(void);
 extern void MI_WaitDma(u32 a);
-extern void func_020612c0(u32 a);
 
 void func_0206314c(void) {
     if (data_02085714 != -1) {

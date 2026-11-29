@@ -2,11 +2,11 @@
 #include "code_0205b64c.h"
 #include "code_02066e64.h"
 #include "code_0205b558.h"
+#include "code_0205a390.h"
 
 extern u32 data_020853e4;
 extern u32 data_020853f0;
 
-extern s32 func_0205a390(void *a, void *b);
 
 void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     u8 *p;
@@ -20,7 +20,7 @@ void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     i = 0;
     while (i < b->mUnk_09) {
         u8 *q = (u8 *) b + 8 + b->mUnk_0e;
-        r = func_0205a390(p + 4, q + *(u16 *) (q + 2) + i * 16);
+        r = func_0205a390((Unk0205a390 *)(p + 4), (Unk0205a390K *)(q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             a->mUnk_1a[r] = i | 0x100;
         }

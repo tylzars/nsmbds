@@ -1,6 +1,6 @@
 #include "code_02072230.h"
+#include "code_02066e98.h"
 
-extern void MIi_CpuCopy32(void *a, void *b, u32 c);
 extern u32 func_020748d4(void);
 extern u32 func_020748fc(void);
 extern u32 func_020748a0(void);
@@ -30,13 +30,13 @@ s32 func_02072230(Unk02072230 *a, void *b) {
     t = func_020748fc();
     switch (*q) {
     case 2:
-        MIi_CpuCopy32(q, a, 0x9c);
+        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
         r = func_020748a0();
         r = func_02073afc(b, a->mUnk_08, a->mUnk_0c, r, func_020748b0());
         break;
     case 6:
-        MIi_CpuCopy32(q, a, 0x9c);
+        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
@@ -51,7 +51,7 @@ s32 func_02072230(Unk02072230 *a, void *b) {
         }
         break;
     case 4:
-        MIi_CpuCopy32(q, a, 0x9c);
+        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
@@ -66,7 +66,7 @@ s32 func_02072230(Unk02072230 *a, void *b) {
         }
         break;
     case 10:
-        MIi_CpuCopy32(q, a, 0x9c);
+        MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
         r = func_02073604(b, a->mUnk_08, a->mUnk_0c, &a->mUnk_14, a->mUnk_1c_b.mUnk_1d);
         break;

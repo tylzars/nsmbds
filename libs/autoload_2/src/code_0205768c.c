@@ -1,10 +1,10 @@
 #include "code_0205768c.h"
+#include "code_0205a390.h"
+#include "code_02063b4c.h"
 
-extern void *func_0205a4e4(void *a, void *b);
 extern s32 func_01ffc9c0(s32 a, s32 b);
 extern void func_02063c18(void);
 extern void func_02063b4c(void);
-extern void func_02063ba4(void *a, u32 b, u32 c);
 
 void func_02057a14(NNSG3dResTex *a, BOOL b) {
     if (b) {
@@ -80,7 +80,7 @@ BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b)
     h = 0;
     do
     {
-      i = func_0205a4e4(&b->mDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
+      i = func_0205a4e4((Unk0205a390 *)&b->mDict, (Unk0205a390K *)((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
       if (i != 0)
       {
         j = (u16 *) ((u8 *) d + d->mOfsEntry);
@@ -158,7 +158,7 @@ BOOL func_02057708(NNSG3dResMdl *a, NNSG3dResTex *b)
     h = 0;
     do
     {
-      i = func_0205a4e4((u8 *) b + b->mPlttInfo.mOfsDict, (u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h);
+      i = func_0205a4e4((Unk0205a390 *)((u8 *) b + b->mPlttInfo.mOfsDict), (Unk0205a390K *)((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
       if (i != 0)
       {
         j = (u8 *) d + d->mOfsEntry;

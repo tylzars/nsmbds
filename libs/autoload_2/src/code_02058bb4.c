@@ -1,9 +1,9 @@
 #include "code_02058bb4.h"
 #include "registers.h"
+#include "code_02066e98.h"
 
 extern Unk02058bb4N data_020912b0[];
 
-extern void func_02066edc(s32 a, void *b, u32 c);
 extern void func_01ff9010(void);
 extern s32 G3X_GetVectorMtx(void *dest);
 extern s32 G3X_GetClipMtx(void *dest);
@@ -35,7 +35,7 @@ void func_02058bb4(Unk02058bb4A *a) {
     e = (Unk02058bb4M *) ((u8 *) b + b->mUnk_10);
     f = 0;
     h = a->mUnk_00 + 3;
-    func_02066edc(0, &g, 84);
+    func_02066edc(0, (u32 *)&g, 84);
     func_01ff9010();
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_STORE = 1;

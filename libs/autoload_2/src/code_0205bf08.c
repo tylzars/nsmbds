@@ -2,13 +2,13 @@
 #include "code_01ff8f20.h"
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
+#include "code_02066e98.h"
 
 extern NNSG3dRS *data_0208feac;
 extern s32 data_02090cb0[][6];
 extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
 extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 
-extern void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 // non-matching: b in r8 and a in r9 (mov r8, r1; mov r9, r0), not b in r6 and a in r7; ldrsh r7, [r8, #34] and ldrsh r5, [r8, #32], not ldrsh r3, [r6, #34] and ldrsh r9, [r6, #32];
 // and r6, r0, #255 @ 0xff after the first smull block, not present; add r4, r4, #0, not sub r2, r2, #4096 @ 0x1000; later registers shifted throughout; 64 words differ
@@ -452,8 +452,8 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
             a->mFlag |= 0x18;
             return;
         }
-        MIi_CpuCopy32(data_02090cb0[m], data_02090cb0[n], 24);
-        MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
+        MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)data_02090cb0[n], 24);
+        MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
         return;
     }
     a->mScale.x = p[0];
@@ -461,7 +461,7 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.z = p[2];
     rs = data_0208feac;
     if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
-        MIi_CpuCopy32(p, data_02090cb0[n], 24);
+        MIi_CpuCopy32((const u32 *)p, (u32 *)data_02090cb0[n], 24);
         rs = data_0208feac;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
@@ -474,7 +474,7 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     data_02090cb0[n][3] = (s32) ((s64) p[3] * data_02090cb0[m][3] >> 12);
     data_02090cb0[n][4] = (s32) ((s64) p[4] * data_02090cb0[m][4] >> 12);
     data_02090cb0[n][5] = (s32) ((s64) p[5] * data_02090cb0[m][5] >> 12);
-    MIi_CpuCopy32(data_02090cb0[m], &a->mScaleEx0, 24);
+    MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
 }
 
 // non-matching: mov r2, #2 and mov r1, #3, not mov r2, #3 and mov r1, #2 (str r2, [sp, #56], not str r1, [sp, #56]); ands r1, r1, #4 with ldr r1, [r0], not ldr r2, [r0] and ands r1, r2, #4;

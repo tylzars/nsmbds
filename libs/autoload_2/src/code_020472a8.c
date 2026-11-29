@@ -1,19 +1,23 @@
 #include "code_020472a8.h"
 #include "code_0208b7c4.h"
+#include "code_0206a300.h"
+#include "code_02066e98.h"
+#include "code_0204430c.h"
+#include "code_02044cc8.h"
+#include "code_02046644.h"
+#include "code_02047f30.h"
+#include "code_020494f8.h"
+#include "code_0206a2f0.h"
+#include "code_0206a7a8.h"
+#include "code_02070ccc.h"
 
 extern u32 func_0207ce20(void);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 extern void func_0204b000(void);
 extern u64 func_01ffa9a0(void);
 extern u32 OS_GetTickLo(void);
 extern void func_0204afec(u32 a, u32 b);
 extern u32 func_0204aa18(u32 a, u32 b, u32 c);
-extern void func_02046ca4(void);
-extern u32 func_02070e48(void (*a)(u16 *), u32 b);
-extern void func_02048204(u32 a, void (*b)(void), void *(*c)(void *, s32, void *), u32 d, u32 e, u32 f, u32 g);
 extern void func_020480a4(void);
-extern u32 func_02046c88(void);
 extern u32 func_0204abc0(void);
 extern u32 func_0204aef8(void);
 extern u32 func_0204afcc(void);
@@ -23,10 +27,6 @@ extern void func_0204a8b0(void);
 extern u32 func_0204a77c(void);
 extern void func_0204a960(u32 (*a)(u8 *));
 extern u32 func_02070504(void (*a)(u16 *));
-extern u32 func_02049b5c(u8 *a);
-extern u32 func_02044b78(void *a, u32 b);
-extern void *func_02045040(void *a, s32 b, s32 c);
-extern void func_02044d94(void *a, void *b);
 extern u32 func_02065054(void *a);
 extern void func_02064fcc(void *a);
 extern void func_02065068(void *a);
@@ -34,9 +34,6 @@ extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u
 extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 state);
 extern void OS_SleepThread(void *a);
-extern void func_0206a7e4(void *a, u32 b, u32 c);
-extern void func_0206a2f0(void *a, void *b, u32 c);
-extern u32 FS_CloseFile(void *a);
 extern void func_020491b4(void *a, void *b, u32 c);
 extern void func_02048f3c(void *a, void *b);
 
@@ -150,13 +147,13 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u32 d) {
     }
     if (data_0208b800 != 0) {
         t = func_01ffa9a0();
-        while (func_02070e48(func_020476ec, 0) != 2) {
+        while (func_02070e48((void (*)(void *))func_020476ec, 0) != 2) {
             if (func_020473bc_inline(t)) {
                 func_02046ca4();
                 return 0;
             }
         }
-        func_02048204(1, func_02047c00, func_02047c0c, 0, 0xfc, 0, 1);
+        func_02048204(1, (void (*)(s32 a))func_02047c00, func_02047c0c, (void *)0, 0xfc, 0, 1);
         func_02047ea8(0);
         t = func_01ffa9a0();
         while (func_02047694() == 0) {
@@ -186,7 +183,7 @@ u32 func_020476a4(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(func_02047ed4());
     }
-    if (func_02070e48(func_020476ec, 0) != 2) {
+    if (func_02070e48((void (*)(void *))func_020476ec, 0) != 2) {
         return 0;
     } else {
         return 1;
@@ -203,7 +200,7 @@ u32 func_02047708(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(0);
     }
-    if (func_02070e48(func_02047750, 1) != 2) {
+    if (func_02070e48((void (*)(void *))func_02047750, 1) != 2) {
         return 0;
     } else {
         return 1;
@@ -402,11 +399,11 @@ void func_02047d48(void *a) {
         }
         OS_RestoreInterrupts(s);
         if (r->mUnk_80 == 1) {
-            func_0206a7e4(r->mUnk_38, r->mUnk_90, r->mUnk_94);
+            func_0206a7e4((FSFile *)r->mUnk_38, r->mUnk_90, r->mUnk_94);
             off = 0;
             for (i = 0; i < 2; i++) {
                 r->mUnk_a4[i] = off;
-                func_0206a2f0(r->mUnk_38, &r->mUnk_c0[off], 0x400);
+                func_0206a2f0((FSFile *)r->mUnk_38, &r->mUnk_c0[off], 0x400);
                 off += 0x400;
             }
             r->mUnk_98 = 0;
@@ -416,7 +413,7 @@ void func_02047d48(void *a) {
             func_020491b4(q, r, l1);
             OS_RestoreInterrupts(s);
         } else {
-            FS_CloseFile(r->mUnk_38);
+            FS_CloseFile((FSFile *)r->mUnk_38);
             s = OS_DisableInterrupts();
             func_02048f3c(q, r);
             OS_RestoreInterrupts(s);

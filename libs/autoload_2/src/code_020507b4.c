@@ -2,10 +2,10 @@
 #include "code_01ffc9dc.h"
 #include "code_02061d7c.h"
 #include "registers.h"
+#include "code_02054a64.h"
 
 extern void func_01ffbbe0(MtxFx43 *a);
 extern void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
-extern void func_020556dc(void);
 extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 extern s16 data_02080304[];

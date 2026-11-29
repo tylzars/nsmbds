@@ -1,8 +1,8 @@
 #include "code_01ffbcac.h"
+#include "code_02066e98.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotAxis33(MtxFx33 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
-void MI_Copy48B(const void *pSrc, void *pDest);
 void FX_InvAsync(s32 denom);
 s32 FX_GetDivResult(void);
 
@@ -82,7 +82,7 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     result->mRows[3].z = -(s32) DOT3_FIXED12(result->mRows[0].z, src->mRows[3].x, result->mRows[1].z, src->mRows[3].y,
                                              result->mRows[2].z, src->mRows[3].z);
     if (result == &resultBuffer) {
-        MI_Copy48B(&resultBuffer, dst);
+        MI_Copy48B((const Unk02066f98 *)&resultBuffer, (Unk02066f98 *)dst);
     }
     return 0;
 }

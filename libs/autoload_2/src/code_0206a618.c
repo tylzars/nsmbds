@@ -1,7 +1,7 @@
 #include "code_0206a618.h"
+#include "code_02069af8.h"
 
 extern u32 FSi_SendCommand(FSFile *file, u32 command);
-extern FSArchive *func_02069c50(const u8 *a, s32 b);
 extern FileCommandData data_020960ec;
 
 u32 FSi_FindPath(FSFile *a, const u8 *b, FileCommandData *c, FileCommandData *d) {

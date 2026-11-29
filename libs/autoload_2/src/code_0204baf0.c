@@ -2,22 +2,21 @@
 #include "code_02070944.h"
 #include "code_02071efc.h"
 #include "code_020721ac.h"
+#include "code_02046644.h"
+#include "code_0204ae54.h"
+#include "code_0206e074.h"
+#include "code_02070158.h"
+#include "code_020708c4.h"
+#include "code_02071248.h"
 
-extern u32 func_02046c88(void);
 extern u32 func_0206e644(void);
 extern s32 OS_GetLockID(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);
-extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern void func_02044b20(s32 a, void *b);
 extern void *func_02044b2c(s32 a, u32 b);
-extern s32 func_02071ef0(void *a);
-extern s32 func_02071c74(void *a, u16 b, u16 c, u16 d, s32 e);
 extern s32 func_02070f0c(void (*a)(Unk0204baf0 *), void *b, u16 c, void *d, u16 e, s32 f);
-extern s32 func_02070550(s32 a, u16 b);
-extern s32 func_020708c4(void (*a)(Unk0204baf0 *));
-extern u32 func_0204bab4(void);
 extern void func_0204a8b0(void);
 
 extern WMDataSharingInfo data_0208d0c0;
@@ -237,7 +236,7 @@ u32 func_0204be88(void) {
     if ((u32)(data_0208b808 - 4) <= 2) {
         return 1;
     }
-    a = func_020708c4(func_0204bd2c);
+    a = func_020708c4((void (*)(void *))func_0204bd2c);
     if (a != 2) {
         func_0204c078(a);
         return 0;
@@ -325,7 +324,7 @@ void func_0204bb80(Unk0204baf0 *a) {
                 return;
             }
         } else if (data_0208b7cc == 4) {
-            b = func_02071c74(data_0208c8a0, 13, 15, 62, 1);
+            b = func_02071c74((WMDataSharingInfo *)data_0208c8a0, 13, 15, 62, 1);
             if (b != 0) {
                 func_0204c078(b);
                 func_0204c09c(9);
@@ -358,7 +357,7 @@ u32 func_0204bb40(void) {
 u32 func_0204baf0(void) {
     s32 a;
 
-    a = func_02071ef0(&data_0208d0c0);
+    a = func_02071ef0((WMDataSharingInfo *)&data_0208d0c0);
     if (a != 0) {
         func_0204c078(a);
         return 0;

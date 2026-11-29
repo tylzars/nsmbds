@@ -1,7 +1,6 @@
 #include "code_0206b410.h"
+#include "code_02066e98.h"
 
-extern void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-extern void func_02066e98(u32 a, void *b, u32 c);
 extern void (*data_0208572c)(DGTHash2Context *, u8 *, int);
 
 void DGT_Hash2SetSource(DGTHash2Context *a, const u8 *b, u32 c) {
@@ -122,5 +121,5 @@ void func_0206b410(DGTHash2Context *a, u8 *b, ...) {
     b[18] = g >> 8;
     b[19] = g;
     a->mBufferLen = 0;
-    func_02066e98(0, &a, 4);
+    func_02066e98(0, (u32 *)&a, 4);
 }

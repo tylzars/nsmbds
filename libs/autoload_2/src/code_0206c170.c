@@ -1,8 +1,8 @@
 #include "code_0206c170.h"
 #include "code_020689fc.h"
+#include "code_02068ad8.h"
 
 extern void func_020689f0(void);
-extern void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32, u32, u32));
 extern void func_020045ec(void);
 extern u16 data_02096174;
 extern Unk02096178 data_02096178;
@@ -117,5 +117,5 @@ void func_0206c170(void) {
     data_02096178.mUnk_34 = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(6, func_0206c200);
+    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))func_0206c200);
 }

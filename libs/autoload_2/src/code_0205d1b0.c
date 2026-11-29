@@ -1,6 +1,13 @@
 #include "code_0205d1b0.h"
 #include "code_02067510.h"
 #include "code_02067df4.h"
+#include "code_02067e84.h"
+#include "code_02068128.h"
+#include "code_02055b08.h"
+#include "code_0205d4b0.h"
+#include "code_0205ea1c.h"
+#include "code_02067ce0.h"
+#include "code_0206c648.h"
 
 extern s32 data_02092bc4;
 extern s8 data_02092bbc;
@@ -15,21 +22,12 @@ extern Unk02093044 data_02093044[];
 
 extern void func_0205d1a4(void);
 extern void func_0205e318(void);
-extern u32 func_02067db4(void);
-extern void SND_FlushCommand(u32 a);
-extern const void *SND_RecvCommandReply(u32 flags);
 extern void func_0205d8d4(void);
 extern void func_0205e7bc(void);
 extern void func_0206054c(void);
 extern void func_02067b34(void);
-extern void func_0206cad4(Unk02092bc8 *a);
-extern void func_0206cabc(Unk02092bc8 *a);
 extern void func_0205e858(void);
 extern void func_0205da40(void);
-extern void func_02055b08(void *a, void *b);
-extern void func_0205d644(void *a, void *b);
-extern void func_0205d5e8(void *a);
-extern void func_0205f444(s32 a);
 
 void func_0205d460(Unk0205d460 *a) {
     Unk0205d460N *n;
@@ -37,13 +35,13 @@ void func_0205d460(Unk0205d460 *a) {
     if (a->mUnk_08 == 0) {
         return;
     }
-    func_0205f444(a->mUnk_08);
+    func_0205f444((Unk0205f15c *)a->mUnk_08);
     n = a->mUnk_0c;
     if (n != NULL) {
         n->mUnk_08 = 0;
         return;
     }
-    func_02055b08(data_02093044[a->mUnk_10].mUnk_0c, a);
+    func_02055b08((NNSFndList *)data_02093044[a->mUnk_10].mUnk_0c, a);
 }
 
 void func_0205d400(Unk0205d400 *a, u32 b) {
@@ -51,15 +49,15 @@ void func_0205d400(Unk0205d400 *a, u32 b) {
 
     p = a->mUnk_04;
     if (p != NULL) {
-        func_02055b08(p, a);
+        func_02055b08((NNSFndList *)p, a);
         a->mUnk_04 = NULL;
     }
-    func_02055b08(data_02092bf8, a);
+    func_02055b08((NNSFndList *)data_02092bf8, a);
     a->mUnk_3d = b;
     if (p != NULL) {
-        func_0205d644(p, a);
+        func_0205d644((Unk0205d6e4G *)p, (Unk0205d4b0 *)a);
     }
-    func_0205d5e8(a);
+    func_0205d5e8((Unk0205d4b0 *)a);
 }
 
 BOOL func_0205d3b8(u32 a) {
@@ -129,8 +127,8 @@ void func_0205d218(void) {
     data_02092bc8.mUnk_04 = 0;
     data_02092bd4.mUnk_00 = func_0205d1a4;
     data_02092bd4.mUnk_04 = 0;
-    func_0206cad4(&data_02092bc8);
-    func_0206cabc(&data_02092bd4);
+    func_0206cad4((PMSleepCallbackInfo *)&data_02092bc8);
+    func_0206cabc((PMSleepCallbackInfo *)&data_02092bd4);
     func_0205d2b8();
     func_0205e858();
     func_0205da40();

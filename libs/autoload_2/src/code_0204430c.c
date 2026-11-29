@@ -2,6 +2,9 @@
 #include "code_01ffbcac.h"
 #include "code_02056714.h"
 #include "code_0206c0c4.h"
+#include "code_02055ce4.h"
+#include "code_0206b7b8.h"
+#include "code_0206be58.h"
 
 extern void *(*data_0208b690)(u16);
 extern u32 data_0208b694;
@@ -20,13 +23,8 @@ void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
 u32 OS_DisableInterrupts(void);
 void OS_RestoreInterrupts(u32 a);
-void func_0206bab8(Unk02044444 *a, Unk02044444 *b);
 u32 func_0206be58(void);
 void func_0206c170(void);
-void func_0206bf7c(TPCalibrateParam *a);
-void func_0206be68(s32 a, s32 b, Unk02044444 *c, s32 d);
-void func_0206baa0(s32 a);
-s32 func_0206ba8c(s32 a);
 void func_02044d94(s32 a, void *b);
 void *func_02045040(s32 a, u32 b, s32 c);
 u32 func_02045338(void);
@@ -34,11 +32,9 @@ s32 func_02044e20(s32 a, void *b, u32 c);
 void func_020451f8(Unk02044ba0 *a);
 void func_020451dc(Unk02044ba0 *a);
 void func_02044cc8(void);
-s32 func_02055e6c(NNSFndHeapHandle a);
-s32 func_02055e18(s32 a);
 
 s32 func_02044cb8(s32 a, s32 b) {
-    return func_02055e18(b);
+    return func_02055e18((NNSFndList *)b);
 }
 
 s32 func_02044cb0(void) {
@@ -318,9 +314,9 @@ void func_020445e0(void) {
 
     func_0206c170();
     if (TP_GetUserInfo(&a)) {
-        func_0206bf7c(&a);
+        func_0206bf7c((Unk0206bf7c *)&a);
     }
-    func_0206be68(0, 4, data_0208b6a0, 9);
+    func_0206be68(0, 4, (Unk0206bab8 *)data_0208b6a0, 9);
     func_0206baa0(2);
     if (func_0206ba8c(2)) {
         func_020045ec();
@@ -366,9 +362,9 @@ void func_02044444(Unk02044444 *a) {
         }
     }
     if (b[3].mUnk_4 != 0 && b[2].mUnk_4 != 0 && b[1].mUnk_4 != 0) {
-        func_0206bab8(&data_0208b698, &b[2]);
+        func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[2]);
     } else if (b[0].mUnk_4 != 0 && b[1].mUnk_4 != 0 && b[2].mUnk_4 != 0) {
-        func_0206bab8(&data_0208b698, &b[1]);
+        func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[1]);
     } else if (e == 0) {
         data_0208b698.mUnk_4 = 0;
         data_0208b698.mUnk_0 = 255;

@@ -3,6 +3,7 @@
 #include "code_02070944.h"
 #include "code_02072008.h"
 #include "code_0207012c.h"
+#include "code_02066e98.h"
 
 extern Unk02098048 *data_02098048;
 extern Unk02098080 *data_02098080;
@@ -18,8 +19,6 @@ extern u32 func_02064e94(void *a);
 extern void func_02064fcc(void *a);
 extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u32 f);
 extern void func_020045ec(void);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 void func_0207a5ec(Unk02098080 *a, u32 b) {
     u32 c;

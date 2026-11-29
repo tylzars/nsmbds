@@ -1,7 +1,7 @@
 #include "code_02067df4.h"
+#include "code_02067ce0.h"
+#include "code_02068128.h"
 
-const SNDCommand *SND_RecvCommandReply(u32 flags);
-u32 SND_IsFinishedCommandTag(u32 tag);
 void RequestCommandProc(void);
 
 // Returns once the other processor has finished the commands up to tag.

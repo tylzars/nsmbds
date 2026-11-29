@@ -6,15 +6,15 @@
 #include "code_0206dfbc.h"
 #include "code_02069ca0.h"
 #include "code_020696d0.h"
+#include "code_0206a300.h"
+#include "code_0206ac14.h"
+#include "code_0206dea4.h"
 
-extern u32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, u32 imageTop, u32 imageBottom, u32 fileIndex);
 extern u32 OS_GetLockID(void);
 extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void func_0206e920(void);
-extern void func_0206df9c(u16 a);
 extern void func_0206e9a4(u32 a, u32 b, void *c, u32 d, void (*e)(FSArchive *), FSArchive *f, u32 g);
-extern u32 func_0206ae18(void *a, u32 b, u32 c);
 extern void func_020045ec(void);
 
 extern u32 data_020960f8;
@@ -33,7 +33,7 @@ void func_0206aac4(u32 a, u32 b, u32 c) {
 
     if (b != 0 && a == 0) {
         e = func_0206b7b8(1);
-        if (func_0206ae18(data_02042928, b, c) == 0) {
+        if (func_0206ae18((const Unk0206ae18 *)data_02042928, (const u8 *)b, c) == 0) {
             func_020045ec();
         }
         func_0206b7b8(e);

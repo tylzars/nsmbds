@@ -1,9 +1,7 @@
 #include "code_0207d1b8.h"
 #include "code_0207cecc.h"
+#include "code_02065a28.h"
 
-extern s32 func_02065a70(void *a);
-extern void func_02065b9c(void *a);
-extern void func_02065b2c(void *a);
 
 extern Unk020942b4 data_020942b4;
 extern s32 data_02098290[8];
@@ -72,13 +70,13 @@ s32 func_0207d2e4(s32 a) {
     if (a < 1 || a > 7) {
         return -1;
     }
-    if (func_02065a70(data_02098380) == 0) {
+    if (func_02065a70((Unk02065a28 *)data_02098380) == 0) {
         data_02098290[7] = data_020942b4.mUnk_04->mUnk_6c;
         data_020982b4[7] = 1;
     } else if (data_02098290[7] == data_020942b4.mUnk_04->mUnk_6c) {
         data_020982b4[7] = data_020982b4[7] + 1;
     } else {
-        func_02065b9c(data_02098380);
+        func_02065b9c((Unk02065a28 *)data_02098380);
         data_02098290[7] = data_020942b4.mUnk_04->mUnk_6c;
         data_020982b4[7] = 1;
     }
@@ -87,7 +85,7 @@ s32 func_0207d2e4(s32 a) {
         data_020986b0[a - 1] = 0;
     }
     if (--data_020982b4[7] == 0) {
-        func_02065b2c(data_02098380);
+        func_02065b2c((Unk02065a28 *)data_02098380);
     }
     if ((u32) f == 1 || (f == 0 && a == 1)) {
         return 0;

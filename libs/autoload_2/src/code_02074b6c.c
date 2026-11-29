@@ -1,26 +1,24 @@
 #include "code_02074b6c.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_02066e98.h"
+#include "code_02069af8.h"
+#include "code_0206a2f0.h"
+#include "code_02070158.h"
+#include "code_02075178.h"
+#include "code_0207a674.h"
 
 extern Unk0209804c *data_0209804c;
 extern u8 data_02085748;
 extern u32 data_02097ec8;
 
-extern void MI_CpuFill8(void *a, s32 b, s32 c);
-extern void MI_CpuCopy8(void *a, void *b, s32 c);
-extern void FS_InitFile(void *a);
-extern s32 FS_OpenFileDirect(void *a, void *b, u32 c, u32 d, s32 e);
-extern void FS_CloseFile(void *a);
-extern s32 func_0206a2f0(void *a, void *b, s32 c);
-extern void *func_02069c50(void *a, u32 b);
 extern void func_020045ec(void);
 extern void func_0207495c(void);
 extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
-extern void *func_0207c660(Unk02074b6cM *a, Unk0209804c *b);
 extern s32 func_0207a294(Unk02074b6cP *a, u32 b, void *c);
 extern s32 func_0207a5a4(Unk02074b6cT *a);
 extern void func_0207a414(Unk02074b6cT *a, void (*b)(Unk02074b6cT *a), s32 c, s32 d);
 extern s32 func_02076c50(s32 a, s32 b, void *c);
-extern u16 *func_02070158(void *a, u16 b);
-extern void func_02075178(u16 *a, u16 b);
 
 void func_020750c0(void *a) {
     u16 i;
@@ -32,9 +30,9 @@ void func_020750c0(void *a) {
     }
     data_02097ec8 = 0;
     for (i = 1; i <= 15; i++) {
-        p = func_02070158(a, i);
+        p = (u16 *)func_02070158((Unk02070158 *)a, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
-            func_02075178(p, i);
+            func_02075178((u8 *)p, i);
         }
     }
 }
@@ -42,7 +40,7 @@ void func_020750c0(void *a) {
 s32 func_0207507c(u8 a, s32 b) {
     Unk02074b6cM m;
     m.mUnk_00 = a;
-    func_0207c660(&m, data_0209804c);
+    func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
     return func_02076c50(6, b, data_0209804c);
 }
 
@@ -87,7 +85,7 @@ s32 func_02074ecc(void) {
     }
     m.mUnk_00 = 3;
     m.mUnk_02 = sel;
-    p = func_0207c660(&m, data_0209804c);
+    p = (void *)func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
     if (p != 0) {
         MI_CpuCopy8(&data_0209804c->mUnk_1788[sel], p, 228);
     }
@@ -103,14 +101,14 @@ void func_02074e30(Unk02074b6cT *a) {
 
     q = a->mUnk_14;
     slot = a->mUnk_10;
-    FS_InitFile(file);
+    FS_InitFile((FSFile *)file);
     start = slot->mUnk_00;
-    if (FS_OpenFileDirect(file, func_02069c50(&q->mUnk_10, q->mUnk_14), start, start + slot->mUnk_04, -1) != 0) {
-        n = func_0206a2f0(file, (void *) slot->mUnk_08, slot->mUnk_04);
+    if (FS_OpenFileDirect((FSFile *)file, (FSArchive *)((void *)func_02069c50((const u8 *)&q->mUnk_10, q->mUnk_14)), start, start + slot->mUnk_04, -1) != 0) {
+        n = func_0206a2f0((FSFile *)file, (void *) slot->mUnk_08, slot->mUnk_04);
         if (slot->mUnk_04 == n) {
             slot->mUnk_0c = 2;
         }
-        FS_CloseFile(file);
+        FS_CloseFile((FSFile *)file);
     }
     if (slot->mUnk_0c != 2) {
         func_020045ec();
@@ -155,7 +153,7 @@ s32 func_02074b6c(void) {
     m.mUnk_00 = 4;
     m.mUnk_02 = data_0209804c->mUnk_1525;
     m.mUnk_04 = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0;
-    p = func_0207c660(&m, data_0209804c);
+    p = (void *)func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
     addr = (o.mUnk_08 - data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4.mUnk_00[o.mUnk_0c]) +
            data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5d0[o.mUnk_0c];
     q = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5cc;

@@ -2,8 +2,8 @@
 #include "registers.h"
 #include "code_0206f53c.h"
 #include "code_0206d164.h"
+#include "code_0206d128.h"
 
-extern void func_0206d128(u32 a);
 extern u32 data_020961e0;
 
 u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d) {

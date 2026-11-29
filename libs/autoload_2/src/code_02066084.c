@@ -1,12 +1,11 @@
 #include "code_02066084.h"
+#include "code_02065e18.h"
+#include "code_02065e40.h"
 
 extern s32 data_0209450c;
 extern s32 data_02094510;
 extern void *func_02065f2c(s32 a);
-extern void *func_02065e40(s32 a);
 extern u32 func_02065778(void);
-extern void OS_SetArenaHi(s32 a, void *b);
-extern void OS_SetArenaLo(s32 a, void *b);
 extern void func_02066250(u32 a);
 extern void func_02066258(u32 a);
 

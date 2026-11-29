@@ -1,6 +1,6 @@
 #include "code_020580c4.h"
+#include "code_01ff8f20.h"
 
-extern void func_01ff8f20(u32 a, const void *b, u32 c);
 extern void func_01ffbbe0(MtxFx43 *a);
 extern void func_01ffc378(MtxFx44 *a);
 extern void func_01ffb6fc(MtxFx33 *a);

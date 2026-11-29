@@ -2,8 +2,6 @@
 #include "code_0206f9e4.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WMi_SetCallbackTable(u32 a, void (*b)(void *));
-extern Unk0206f9e4 *func_0206fa5c(void);
 extern s32 func_0206fae4(u32 a, u16 b, ...);
 
 s32 func_020708d4(void (*a)(void *), u32 b) {

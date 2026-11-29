@@ -1,11 +1,11 @@
 #include "code_02067c20.h"
+#include "code_02068ad8.h"
 
 s32 func_02067ce0(void);
 s32 func_02067d20(void);
 void OS_SpinWait(u32 cycle);
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u32 IsCommandAvailable(void);
-void PXI_SetFifoRecvCallback(s32 fifotag, PXIFifoCallback callback);
 void PxiFifoCallback(u32 tag, u32 data);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 

@@ -1,19 +1,16 @@
 #include "code_02070158.h"
+#include "code_02066e98.h"
+#include "code_0206f9e4.h"
 
 extern void DC_InvalidateRange(void *a, u32 b);
 extern void DC_StoreRange(void *a, u32 b);
-extern void MI_CpuCopy8(void *a, void *b, u32 c);
-extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern void OS_GetMacAddress(void *a);
 extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 a);
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WMi_SetCallbackTable(u32 a, void (*b)(void *));
-extern Unk0206f9e4 *func_0206fa5c(void);
 extern s32 func_0206fa6c(void *a, u32 b);
 extern s32 func_0206fae4(u32 a, u16 b, ...);
-extern void func_02066f28(void *a, void *b, u32 c);
 extern u16 func_0206f4d4(void);
 extern u16 func_0206f508(void);
 
@@ -37,7 +34,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     m.mUnk_00 = 12;
     m.mUnk_04 = b;
     if (c != NULL) {
-        MI_CpuCopy8(c, m.mUnk_08, 24);
+        MI_CpuCopy8((const void *)c, m.mUnk_08, 24);
     } else {
         MI_CpuFill8(m.mUnk_08, 0, 24);
     }
@@ -144,7 +141,7 @@ s32 func_020703bc(void *a) {
         return 6;
     }
     DC_InvalidateRange(w->mUnk_04, 0x7c0);
-    func_02066f28(w->mUnk_04, a, 0x7c0);
+    func_02066f28((const u32 *)w->mUnk_04, (u32 *)a, 0x7c0);
     return 0;
 }
 

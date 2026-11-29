@@ -1,6 +1,6 @@
 #include "code_02056694.h"
+#include "code_02066e98.h"
 
-extern void func_02066e98(s32 a, void *b, u32 c);
 
 u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
     NNSiFndFrmHeapHead *d;
@@ -24,7 +24,7 @@ u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
             return 0;
         }
         if ((u16) (a->mAttribute & 0xff) & 1) {
-            func_02066e98(0, f, c - g);
+            func_02066e98(0, (u32 *)f, c - g);
         }
     }
     d->mHeadAllocator = e;

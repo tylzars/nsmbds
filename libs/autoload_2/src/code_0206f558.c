@@ -1,4 +1,7 @@
 #include "code_0206f558.h"
+#include "code_02066e98.h"
+#include "code_02066e64.h"
+#include "code_0206f9e4.h"
 
 extern Unk0206f480 *data_02096b4c;
 extern u16 data_02096b48;
@@ -9,12 +12,7 @@ extern u8 data_02096bbc[];
 extern void DC_InvalidateRange(void *a, s32 b);
 extern void DC_StoreRange(void *a, s32 b);
 extern void func_020045ec(void);
-extern void func_0206fc28(void);
 extern void WmClearFifoRecvFlag(void);
-extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
-extern void MIi_CpuCopy16(const void *a, void *b, u32 c);
-extern void MIi_CpuClear16(u32 a, void *b, u32 c);
 extern s32 WMi_CheckInitialized(void);
 
 s32 WMi_CheckStateEx(s32 a, ...) {

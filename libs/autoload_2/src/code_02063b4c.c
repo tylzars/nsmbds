@@ -1,4 +1,8 @@
 #include "code_02063b4c.h"
+#include "code_02066a60.h"
+#include "code_02066e98.h"
+#include "code_01ff80e0.h"
+#include "code_02060f04.h"
 
 extern u8 data_027e0000[];
 extern Unk02063b4c data_027e0088[];
@@ -18,14 +22,7 @@ extern u32 data_02094290;
 extern s32 data_02094294;
 
 extern void MI_WaitDma(u32 a);
-extern void MI_DmaCopy32Async(u32 a, const void *b, void *c, u32 d, void *e, void *f);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
-extern void MIi_CpuCopy32(const void *a, void *b, u32 c);
-extern u32 OS_EnableIrqMask(u32 a);
-extern void func_02061494(u32 a);
-extern void func_02061588(u32 a);
-extern s32 func_020611f0(void);
-extern s32 func_02061204(void);
 
 void func_02063f88(u32 a, u32 b, u32 c) {
     u32 m;
@@ -115,12 +112,12 @@ void func_02063cd0(const void *a, u32 b, u32 c) {
             if (data_02085714 != -1 && n > 0x30) {
                 MI_DmaCopy32(data_02085714, a, (void *) f, n);
             } else {
-                MIi_CpuCopy32(a, (void *) f, n);
+                MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) f), n);
             }
             if (data_02085714 != -1) {
                 MI_DmaCopy32Async(data_02085714, (u8 *) a + n, d, c - n, 0, 0);
             } else {
-                MIi_CpuCopy32((u8 *) a + n, d, c - n);
+                MIi_CpuCopy32((const u32 *)((u8 *) a + n), (u32 *)d, c - n);
             }
             return;
         }
@@ -128,7 +125,7 @@ void func_02063cd0(const void *a, u32 b, u32 c) {
     if (data_02085714 != -1) {
         MI_DmaCopy32Async(data_02085714, a, (void *) f, c, 0, 0);
     } else {
-        MIi_CpuCopy32(a, (void *) f, c);
+        MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) f), c);
     }
 }
 
@@ -156,7 +153,7 @@ void func_02063ba4(const void *a, u32 b, u32 c) {
     if (data_02085714 != -1) {
         MI_DmaCopy32Async(data_02085714, a, (void *) d, c, 0, 0);
     } else {
-        MIi_CpuCopy32(a, (void *) d, c);
+        MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) d), c);
     }
 }
 

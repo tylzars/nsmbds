@@ -1,6 +1,7 @@
 #include "code_02064dd8.h"
 #include "code_0206f53c.h"
 #include "code_02065528.h"
+#include "code_02066e98.h"
 
 extern u8 data_027e0000[];
 extern u8 *data_0209429c;
@@ -21,7 +22,6 @@ extern void func_01ff8164(Unk02064dd8 *a);
 extern void func_01ffa7d8(u32 a);
 extern void func_020045ec(void);
 extern void func_02065ae4(Unk02064dd8 *a);
-extern void func_02066e98(u32 a, void *b, u32 c);
 
 void func_02065490(Unk02064dd8 *a) {
     Unk02064dd8 *b;
@@ -131,7 +131,7 @@ void func_020651e4(Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {
     func_0206560c(a, b, d - 4);
     a->mUnk_04 = c;
     a->mUnk_3c = func_020651b8;
-    func_02066e98(0, h + 4, e - 8);
+    func_02066e98(0, (u32 *)(h + 4), e - 8);
     a->mUnk_84 = 0;
     a->mUnk_88 = 0;
     a->mUnk_8c = 0;
@@ -139,7 +139,7 @@ void func_020651e4(Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {
     a->mUnk_78 = 0;
     a->mUnk_80 = 0;
     a->mUnk_7c = a->mUnk_80;
-    func_02066e98(0, a->mUnk_a4, 12);
+    func_02066e98(0, (u32 *)a->mUnk_a4, 12);
     a->mUnk_b0 = 0;
     OS_RestoreInterrupts(g);
 }

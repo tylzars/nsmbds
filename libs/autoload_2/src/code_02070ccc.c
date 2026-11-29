@@ -1,16 +1,13 @@
 #include "code_02070ccc.h"
 #include "code_0206f9e4.h"
+#include "code_02066e98.h"
 
 extern void DC_InvalidateRange(void *a, u32 b);
 extern void DC_StoreRange(void *a, u32 b);
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WMi_SetCallbackTable(u32 a, void (*b)(void *));
-extern Unk0206f9e4 *func_0206fa5c(void);
 extern s32 func_0206fa6c(void *a, u32 b);
 extern s32 func_0206fae4(u32 a, u16 b, ...);
-extern void func_02066e98(u32 a, void *b, u32 c);
-extern void MIi_CpuCopy32(void *a, void *b, u32 c);
 extern s32 func_0207025c(void);
 extern s32 func_02070344(void);
 
@@ -53,13 +50,13 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
         }
     }
     WMi_SetCallbackTable(14, a);
-    func_02066e98(0, &m, 0x30);
+    func_02066e98(0, (u32 *)&m, 0x30);
     m.mUnk_00 = 14;
     m.mUnk_04 = b;
     m.mUnk_08 = (u32) c >> 1;
     m.mUnk_0c = d;
     m.mUnk_10 = e;
-    MIi_CpuCopy32(f, m.mUnk_14, 28);
+    MIi_CpuCopy32((const u32 *)f, (u32 *)m.mUnk_14, 28);
     r = func_0206fa6c(&m, 0x30);
     if (r == 0) {
         r = 2;
@@ -75,7 +72,7 @@ s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g,
     u32 n;
     s32 l;
     s32 o = 0;
-    func_02066e98(0, &m, 28);
+    func_02066e98(0, (u32 *)&m, 28);
     v = 0x1e03;
     m.mUnk_1a = k;
     m.mUnk_16 = g;
@@ -99,7 +96,7 @@ s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g,
 s32 func_02070f0c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f) {
     Unk02070e48 m;
 
-    func_02066e98(0, &m, 28);
+    func_02066e98(0, (u32 *)&m, 28);
     m.mUnk_00 = 3;
     m.mUnk_04 = f;
     m.mUnk_06 = f;
@@ -116,9 +113,9 @@ s32 func_02070e90(void (*a)(void *), void *b) {
         return r;
     }
     WMi_SetCallbackTable(0x23, a);
-    func_02066e98(0, &m, 0x20);
+    func_02066e98(0, (u32 *)&m, 0x20);
     m.mUnk_00 = 0x23;
-    MIi_CpuCopy32(b, m.mUnk_04, 28);
+    MIi_CpuCopy32((const u32 *)b, (u32 *)m.mUnk_04, 28);
     r = func_0206fa6c(&m, 0x20);
     if (r == 0) {
         r = 2;
@@ -129,7 +126,7 @@ s32 func_02070e90(void (*a)(void *), void *b) {
 s32 func_02070e48(void (*a)(void *), u16 b) {
     Unk02070e48 m;
 
-    func_02066e98(0, &m, 28);
+    func_02066e98(0, (u32 *)&m, 28);
     m.mUnk_00 = 3;
     m.mUnk_04 = b;
     m.mUnk_06 = b;

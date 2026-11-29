@@ -3,11 +3,11 @@
 #include "code_020689fc.h"
 #include "code_0206c4e8.h"
 #include "code_0206caec.h"
+#include "code_02068ad8.h"
 
 extern OSIntrMode OS_DisableInterrupts(void);
 extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void func_020689f0(void);
-extern void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32, u32, u32));
 extern u16 data_020961b0;
 extern Unk020961b4 data_020961b4;
 extern PMSleepCallbackInfo *data_020961dc;
@@ -40,7 +40,7 @@ void func_0206ca00(void) {
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
-    PXI_SetFifoRecvCallback(9, func_0206c648);
+    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))func_0206c648);
 }
 
 u32 func_0206c890(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {

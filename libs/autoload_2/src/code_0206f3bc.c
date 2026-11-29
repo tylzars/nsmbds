@@ -1,4 +1,5 @@
 #include "code_0206f3bc.h"
+#include "code_02068ad8.h"
 
 extern s32 data_02096b40;
 extern s32 (*data_02096b44)(s32 a);
@@ -9,7 +10,6 @@ extern u32 OS_RestoreInterrupts(u32 a);
 extern void DC_InvalidateRange(void *a, s32 b);
 extern void func_020045ec(void);
 extern void func_020689f0(void);
-extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b, s32 c));
 extern void CARD_TerminateForPulledOut(void);
 
 u16 func_0206f508(void) {
@@ -56,7 +56,7 @@ u16 func_0206f480(void) {
 
 void func_0206f448(void) {
     func_020689f0();
-    PXI_SetFifoRecvCallback(14, func_0206f3dc);
+    PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))func_0206f3dc);
     data_02096b44 = 0;
 }
 

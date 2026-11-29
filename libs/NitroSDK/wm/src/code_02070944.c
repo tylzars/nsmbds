@@ -1,11 +1,9 @@
 #include "code_02070944.h"
+#include "code_0206f9e4.h"
 
 s32 func_0206fae4(u32 id, u16 paramNum, ...);
-WMArm9Buf *func_0206fa5c(void);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 void DC_InvalidateRange(void *address, u32 size);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
-s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 s32 WMi_CheckIdle(void);
 void DC_StoreRange(const void *address, u32 size);
 
@@ -14,7 +12,7 @@ s32 WM_EndMP(WirelessMessageCallback callback) {
     WMArm9Buf *work;
     s32 result;
 
-    work = func_0206fa5c();
+    work = (WMArm9Buf *)func_0206fa5c();
     result = WMi_CheckStateEx(2, WIRELESS_UNIT_STATE_PARENT_WITH_MP, WIRELESS_UNIT_STATE_CHILD_WITH_MP);
     if (result != 0) {
         return result;
@@ -23,7 +21,7 @@ s32 WM_EndMP(WirelessMessageCallback callback) {
     if (work->mStatusArea->mMpFlag == 0) {
         return 3;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_STOP_EXCHANGE, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_STOP_EXCHANGE, (void (*)(void *))callback);
     result = func_0206fae4(WIRELESS_REQUEST_STOP_EXCHANGE, 0);
     if (result == 0) {
         return 2;
@@ -40,8 +38,8 @@ s32 WM_Enable(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_ACTIVATE, callback);
-    work = func_0206fa5c();
+    WMi_SetCallbackTable(WIRELESS_REQUEST_ACTIVATE, (void (*)(void *))callback);
+    work = (WMArm9Buf *)func_0206fa5c();
     result = func_0206fae4(WIRELESS_REQUEST_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
@@ -57,7 +55,7 @@ s32 WM_Disable(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_DEACTIVATE, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_DEACTIVATE, (void (*)(void *))callback);
     result = func_0206fae4(WIRELESS_REQUEST_DEACTIVATE, 0);
     if (result == 0) {
         return 2;
@@ -74,8 +72,8 @@ s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_POWER_UP_STACK, callback);
-    work = func_0206fa5c();
+    WMi_SetCallbackTable(WIRELESS_REQUEST_POWER_UP_STACK, (void (*)(void *))callback);
+    work = (WMArm9Buf *)func_0206fa5c();
     result = func_0206fae4(WIRELESS_REQUEST_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
@@ -91,7 +89,7 @@ s32 WM_Reset(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_RESTART, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_RESTART, (void (*)(void *))callback);
     result = func_0206fae4(WIRELESS_REQUEST_RESTART, 0);
     if (result == 0) {
         return 2;
@@ -107,7 +105,7 @@ s32 WM_End(WirelessMessageCallback callback) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_CLOSE_STACK, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_CLOSE_STACK, (void (*)(void *))callback);
     result = func_0206fae4(WIRELESS_REQUEST_CLOSE_STACK, 0);
     if (result == 0) {
         return 2;
@@ -136,7 +134,7 @@ s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *ppa
         return 6;
     }
     WmCheckParentParameter(pparaBuf);
-    WMi_SetCallbackTable(WIRELESS_REQUEST_CONFIGURE_HOST, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_CONFIGURE_HOST, (void (*)(void *))callback);
     DC_StoreRange(pparaBuf, 0x40);
     if (pparaBuf->mUserGameInfoLength != 0) {
         DC_StoreRange(pparaBuf->mUserGameInfo, pparaBuf->mUserGameInfoLength);

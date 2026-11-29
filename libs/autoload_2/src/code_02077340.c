@@ -8,6 +8,12 @@
 #include "code_0206a778.h"
 #include "code_0206a300.h"
 #include "code_020689fc.h"
+#include "code_02066e98.h"
+#include "code_0206a2f0.h"
+#include "code_0206f9e4.h"
+#include "code_02070ccc.h"
+#include "code_0207a13c.h"
+#include "code_0207a674.h"
 
 typedef struct Unk02098060 {
     /* 00 */ u8 mUnk_00[6];
@@ -44,27 +50,16 @@ extern void func_020770cc(s32 a);
 extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
 extern u16 func_02076c08(void *a, u32 b);
-extern void func_02066edc(s32 a, void *b, u32 c);
-extern void func_02066e98(s32 a, void *b, u32 c);
 extern void func_020720e4(s32 a, void *b, u32 c, u32 d, u32 e, u8 f);
-extern s32 func_02070ccc(WirelessMessageCallback a, u32 b, u32 c, u32 d, u16 e, u32 f, u32 g);
 extern s32 func_02070504(WirelessMessageCallback a);
 extern void func_02075dd0(u32 a);
-extern void func_0207c6e8(u32 a);
-extern void func_0207c754(u16 a);
-extern void func_0207c734(void *a);
-extern u32 func_0206fec4(void);
 extern void func_02075688(u32 a, void *b);
 extern void func_020798c4(WirelessMessage *a);
-extern s32 func_0206a2f0(FSFile *a, void *b, s32 c);
 extern void func_020045ec(void);
 extern void func_02070550(WirelessMessageCallback a, u32 b);
 extern void func_0207a3c0(void (*a)(void));
-extern u32 func_0207a5d0(void);
 extern void func_0207a13c(void);
 extern void func_02078f50(WirelessMessage *a);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 u32 func_02078ed8(void) {
     u8 a[6];
@@ -100,7 +95,7 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     data_02098040 = e;
     data_02098048 = f;
     data_0209804c = g;
-    func_02066e98(0, f, 0x1e00);
+    func_02066e98(0, (u32 *)f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
     for (i = 0; i < b->mUnk_01; i++) {
@@ -209,7 +204,7 @@ s32 func_020788c8(u16 a) {
     func_02075dd0(c);
     data_0209804c->mUnk_1318 = data_02098048->mUnk_500 - 6;
     func_0207c754(data_02098048->mUnk_502);
-    func_0207c734(data_0209804c->mUnk_1538);
+    func_0207c734((Unk0207c414 *)data_0209804c->mUnk_1538);
     for (i = 0; i < 15; i++) {
         data_0209804c->mUnk_14e8[i] = 0;
         data_0209804c->mUnk_1526[i] = -1;
@@ -330,7 +325,7 @@ void func_020785d8(u16 a) {
 s32 func_02078588(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e) {
     s32 f;
 
-    f = func_02070ccc(a, 0, b, c, e, 1, 3);
+    f = func_02070ccc((void (*)(void *))a, (void *)0, (void *)b, c, e, 1, 3);
     func_02078384(15, f);
     return f;
 }
@@ -420,7 +415,7 @@ void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c) {
     e = func_020781a8(b->mUnk_10, a, 0) == 0;
     if (d | e) {
         a->mUnk_4b2 = 1;
-        func_02066edc(0, a, 0x220);
+        func_02066edc(0, (u32 *)a, 0x220);
     }
     a->mUnk_4b8 = b->mUnk_14;
     if (c != 0) {
@@ -683,7 +678,7 @@ void func_02077a74(u32 a, u32 b, u32 c) {
 }
 
 void func_02077a34(void) {
-    func_02066edc(0, data_02097edc, 0x5910);
+    func_02066edc(0, (u32 *)data_02097edc, 0x5910);
     data_02097edc->mUnk_0c = 1;
 }
 

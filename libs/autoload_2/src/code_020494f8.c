@@ -4,6 +4,13 @@
 #include "code_0206a284.h"
 #include "code_0206a300.h"
 #include "code_0206a778.h"
+#include "code_02066e98.h"
+#include "code_02048890.h"
+#include "code_02069af8.h"
+#include "code_0206a2f0.h"
+#include "code_0206a7a8.h"
+#include "code_02075688.h"
+#include "code_02077340.h"
 
 extern Unk0208b7c4 *data_0208b7c4;
 extern u8 data_02085220[];
@@ -21,24 +28,15 @@ extern u16 *data_02085208[];
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
 extern void DC_FlushRange(const void *a, s32 b);
 extern void func_02065d0c(void);
 extern void func_020045ec(void);
 extern void func_020492a0(void);
-extern void func_02048ed4(FSFile *a);
 extern BOOL func_0207439c(u16 a, void *b, s32 c, void (*d)(Unk02049578 *));
-extern FSArchive *func_02069c50(void *a, s32 b);
-extern void func_0206aac4(s32 a, u32 b, u32 c);
-extern void func_0206a7e4(FSFile *a, s32 b, s32 c);
-extern s32 func_0206a2f0(FSFile *a, void *b, s32 c);
 extern void func_02078794(void);
-extern u8 *func_02075d34(u32 a);
 extern void func_0204a3a8(u32 a);
 extern void func_0204a46c(u32 a);
 extern void func_0204a2e4(void);
-extern s32 func_02075bdc(u32 a, s32 b);
-extern void func_020785e8(u32 a);
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)
 {
@@ -229,7 +227,7 @@ s32 func_02049a74(FSFile *a, u32 b) {
         if (a->mArg.w.mUnk_08 == 0) {
             return 0;
         }
-        func_02048ed4(a);
+        func_02048ed4((Unk02048ed4 *)a);
         return 6;
     case 1:
         return 4;

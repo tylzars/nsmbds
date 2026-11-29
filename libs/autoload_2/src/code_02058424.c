@@ -1,10 +1,10 @@
 #include "code_02058424.h"
 #include "registers.h"
+#include "code_01ff8f20.h"
+#include "code_01ff9010.h"
+#include "code_02057f10.h"
 
-extern void func_01ff8f20(u32 a, void *b, u32 c);
 extern void func_01ff9010(void);
-extern void func_01ff9084(u8 *a, u32 b);
-extern void *func_02057ff0(void);
 extern s32 G3X_GetClipMtx(void *a);
 extern void func_02059df0(void *a, void *b);
 extern s32 data_02085480[];
@@ -248,7 +248,7 @@ void func_02058ad4(Unk02058424 *a) {
     }
     if (!(a->mUnk_08 & 0x100) && f == 0) {
         p = a->mUnk_00;
-        func_01ff9084(p + (p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24), p[5] | p[6] << 8 | p[7] << 16 | p[8] << 24);
+        func_01ff9084((u32 *)(p + (p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24)), p[5] | p[6] << 8 | p[7] << 16 | p[8] << 24);
     }
     if (st == 3) {
         a->mUnk_08 &= ~0x40;

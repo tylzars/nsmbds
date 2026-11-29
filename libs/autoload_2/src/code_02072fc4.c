@@ -1,9 +1,7 @@
 #include "code_02072fc4.h"
+#include "code_02066e98.h"
+#include "code_02066e64.h"
 
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
-extern void MI_CpuFill8(void *a, u8 b, u32 c);
-extern void MIi_CpuCopy32(const void *a, void *b, u32 c);
-extern void MIi_CpuClear16(u16 a, void *b, s32 c);
 extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 a);
 extern s32 func_02072230(Unk02072498 *a, u8 *b, s32 c);
@@ -174,7 +172,7 @@ s32 func_020747d0(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32(a, &data_02097710, 156);
+    MIi_CpuCopy32((const u32 *)a, (u32 *)&data_02097710, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }
@@ -337,7 +335,7 @@ s32 func_02074450(u16 a, u32 b, void *c, u32 d) {
     ev.mUnk_00 = 6;
     ev.mUnk_10.mUnk_w = d;
     ev.mUnk_14.d.mUnk_18 = 40;
-    MIi_CpuCopy32(c, ev.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
     return func_020747d0(&ev);
 }
 
@@ -349,8 +347,8 @@ s32 func_020743f8(u16 a, u32 b, void *c, u32 d, void *e, u32 f) {
     ev.mUnk_00 = 4;
     ev.mUnk_10.mUnk_w = f;
     ev.mUnk_14.d.mUnk_18 = d;
-    MIi_CpuCopy32(c, ev.mUnk_14.d.mUnk_1c, 64);
-    MIi_CpuCopy32(e, ev.mUnk_14.d.mUnk_5c, 64);
+    MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
+    MIi_CpuCopy32((const u32 *)e, (u32 *)ev.mUnk_14.d.mUnk_5c, 64);
     return func_020747d0(&ev);
 }
 

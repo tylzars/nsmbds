@@ -1,6 +1,6 @@
 #include "code_020729fc.h"
+#include "code_02066e98.h"
 
-extern void MI_CpuCopy8(void *a, void *b, s32 c);
 
 s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     s32 n;

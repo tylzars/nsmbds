@@ -1,11 +1,11 @@
 #include "code_02075178.h"
 #include "code_02072fc4.h"
+#include "code_02066e98.h"
+#include "code_0207a674.h"
 
 extern Unk0209804c *data_0209804c;
 extern u32 data_02097ec8;
 
-extern u8 *func_0207c524(u8 *a, Unk02075178 *b, s32 c);
-extern void MI_CpuCopy8(void *a, void *b, s32 c);
 
 // non-matching: push {r4-r9, lr}, sub sp, sp, #52 and each return popeq {r4-r9, pc}, not push {r4-r8, lr}, sub sp, sp, #56 and popeq {r4-r8, lr} then bxeq lr;
 // the data_0209804c address in r1 (ldr r1, [pc, #1136]), not r3; mov r2, #22 and mul r8, r4, r2 before ldr r3, [sp, #20] and str r3, [r0, #1192],
@@ -28,7 +28,7 @@ void func_02075178(u8 *a, u32 b) {
     if (b > 15) {
         return;
     }
-    d = func_0207c524(a + 10, &c, b);
+    d = (u8 *)func_0207c524(a + 10, (Unk0207c474 *)&c, b);
     e = b - 1;
     f = data_0209804c->mUnk_14e8[e];
     g = c.mUnk_00;

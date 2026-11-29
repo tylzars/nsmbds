@@ -3,12 +3,12 @@
 #include "code_02069ca0.h"
 #include "code_020696d0.h"
 #include "code_0206a300.h"
+#include "code_02066e98.h"
+#include "code_02069af8.h"
+#include "code_0207d1b8.h"
 
 extern void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
-extern void func_02066e98(s32 a, void *b, u32 c);
 extern void func_02069af8(FSArchive *a);
-extern BOOL func_02069b90(FSArchive *a, const u8 *b, u32 c);
-extern u32 func_0207d4f0(const u8 *a);
 
 u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     Unk02056aecA *d;
@@ -115,14 +115,14 @@ void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     }
     g = e - f;
     if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
-        func_02066e98(0, f, g);
+        func_02066e98(0, (u32 *)f, g);
     }
     a->mHeadAllocator = e;
     return d;
 }
 
 static inline void func_02056940_inline(s32 a, void *b, u32 c) {
-    func_02066e98(a, b, c);
+    func_02066e98(a, (u32 *)b, c);
 }
 
 void *func_02056940(NNSiFndFrmHeapHead *a, u32 b, u32 c)

@@ -1,11 +1,10 @@
 #include "code_02062530.h"
 #include "registers.h"
+#include "code_02066a60.h"
+#include "code_02066e98.h"
 
 extern u32 data_02085714;
 
-extern void func_02066b08(u32 a, void *b, u32 c, u32 d, void *e, void *f);
-extern void func_02066cd4(u32 a, void *b, u32 c, u32 d);
-extern void func_02066e98(u32 a, void *b, u32 c);
 
 // non-matching: ends ldmfd sp!, {pc} with no bx lr after it, not ldmfd sp!, {lr} then bx lr; size 0xa4 vs 0xa8
 void func_02062530(void) {

@@ -1,9 +1,9 @@
 #include "code_0205a670.h"
+#include "code_0205a654.h"
 
-extern Unk0205a670D *NNSi_G3dGetTexPatAnmDataByIdx(void *a, u32 b);
 
 Unk0205a670E *func_0205a670(void *a, u32 b, u32 c) {
-    Unk0205a670D *d = NNSi_G3dGetTexPatAnmDataByIdx(a, b);
+    Unk0205a670D *d = (Unk0205a670D *)NNSi_G3dGetTexPatAnmDataByIdx((const NNSG3dResTexPatAnm *)a, b);
     Unk0205a670E *e = (Unk0205a670E *)((u8 *)a + d->mUnk_06);
     u32 i = (d->mUnk_04 * c) >> 12;
 

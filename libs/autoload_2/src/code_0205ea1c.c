@@ -1,32 +1,25 @@
 #include "code_0205ea1c.h"
+#include "code_0206a778.h"
+#include "code_0206a284.h"
+#include "code_02066e98.h"
+#include "code_02056714.h"
+#include "code_02055ca0.h"
+#include "code_02067510.h"
+#include "code_02067df4.h"
+#include "code_02055b08.h"
+#include "code_020567a4.h"
+#include "code_02067ce0.h"
+#include "code_0206a2f0.h"
 
 extern Unk0205ed80 *data_02093744;
 
-extern s32 FS_SeekFile(void *a, s32 b, s32 c);
-extern s32 func_0206a2f0(void *a, void *b, s32 c);
-extern void MIi_CpuCopy32(void *a, void *b, s32 c);
 extern void InfoDisposeCallback(void *a, s32 b, void *c, s32 d);
 extern void FatDisposeCallback(void *a, s32 b, void *c, s32 d);
 extern void SymbolDisposeCallback(void *a, s32 b, void *c, s32 d);
 extern s32 FS_ConvertPathToFileID(void *a, char *b);
-extern void FS_InitFile(void *a);
 extern s32 FS_OpenFileFast(void *a, Unk0205f034F b);
-extern s32 func_02067db4(void);
 extern void SND_FlushCommand(s32 a);
-extern void SND_WaitForCommandProc(s32 a);
-extern void *func_02056868(void *a, s32 b, s32 c);
-extern void NNS_FndInitList(void *a, s32 b);
-extern void func_02055c40(void *a, void *b);
-extern void func_02055b08(void *a, void *b);
-extern void NNS_FndFreeByStateToFrmHeap(void *a, s32 b);
-extern s32 func_020567a4(void *a, s32 b);
-extern void func_02056830(void *a, s32 b);
-extern void func_020568a8(void *a);
-extern void *func_020568b4(void *a, s32 b, s32 c);
 extern void DC_StoreRange(void *a, s32 b);
-extern void SND_InvalidateWaveData(void *a, void *b);
-extern void SND_InvalidateBankData(void *a, void *b);
-extern void SND_InvalidateSeqData(void *a, void *b);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
 
@@ -57,10 +50,10 @@ s32 func_0205ea60(u32 a, void *b, u32 c, s32 d) {
     if (c > r) {
         c = r;
     }
-    if (FS_SeekFile(s->mUnk_34, e->mUnk_00 + d, 0) == 0) {
+    if (FS_SeekFile((FSFile *)s->mUnk_34, e->mUnk_00 + d, 0) == 0) {
         return -1;
     }
-    return func_0206a2f0(s->mUnk_34, b, c);
+    return func_0206a2f0((FSFile *)s->mUnk_34, b, c);
 }
 
 s32 func_0205ead8(u32 a) {
@@ -225,7 +218,7 @@ void func_0205ed80(Unk0205ed80 *a, u8 *b) {
     u32 i;
     Unk0205ea60E *e;
 
-    MIi_CpuCopy32(b, a, 48);
+    MIi_CpuCopy32((const u32 *)b, (u32 *)a, 48);
     a->mUnk_8c = a->mUnk_18 == 0 ? 0 : (Unk0205eb00I *) (b + a->mUnk_18);
     a->mUnk_84 = a->mUnk_20 == 0 ? 0 : (Unk0205ea60F *) (b + a->mUnk_20);
     a->mUnk_88 = a->mUnk_10 == 0 ? 0 : b + a->mUnk_10;
@@ -240,10 +233,10 @@ void func_0205ed80(Unk0205ed80 *a, u8 *b) {
 s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
     s32 n;
 
-    if (FS_SeekFile(a->mUnk_34, 0, 0) == 0) {
+    if (FS_SeekFile((FSFile *)a->mUnk_34, 0, 0) == 0) {
         return 0;
     }
-    if (func_0206a2f0(a->mUnk_34, a, 48) != 48) {
+    if (func_0206a2f0((FSFile *)a->mUnk_34, a, 48) != 48) {
         return 0;
     }
     if (b != 0) {
@@ -251,10 +244,10 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
         if (a->mUnk_8c == 0) {
             return 0;
         }
-        if (FS_SeekFile(a->mUnk_34, a->mUnk_18, 0) == 0) {
+        if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_18, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0(a->mUnk_34, a->mUnk_8c, a->mUnk_1c);
+        n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_8c, a->mUnk_1c);
         if (n != a->mUnk_1c) {
             return 0;
         }
@@ -262,10 +255,10 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
         if (a->mUnk_84 == 0) {
             return 0;
         }
-        if (FS_SeekFile(a->mUnk_34, a->mUnk_20, 0) == 0) {
+        if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_20, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0(a->mUnk_34, a->mUnk_84, a->mUnk_24);
+        n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_84, a->mUnk_24);
         if (n != a->mUnk_24) {
             return 0;
         }
@@ -274,10 +267,10 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
             if (a->mUnk_88 == 0) {
                 return 0;
             }
-            if (FS_SeekFile(a->mUnk_34, a->mUnk_10, 0) == 0) {
+            if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_10, 0) == 0) {
                 return 0;
             }
-            n = func_0206a2f0(a->mUnk_34, a->mUnk_88, a->mUnk_14);
+            n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_88, a->mUnk_14);
             if (n != a->mUnk_14) {
                 return 0;
             }
@@ -293,7 +286,7 @@ s32 func_0205f034(Unk0205ed80 *a, char *b, void *c, s32 d) {
     if (FS_ConvertPathToFileID(&a->mUnk_7c, b) == 0) {
         return 0;
     }
-    FS_InitFile(a->mUnk_34);
+    FS_InitFile((FSFile *)a->mUnk_34);
     if (FS_OpenFileFast(a->mUnk_34, a->mUnk_7c) == 0) {
         return 0;
     }
@@ -312,7 +305,7 @@ void func_0205f0c0(Unk0205ed80 *a, char *b, void *c, s32 d) {
     if (FS_ConvertPathToFileID(&a->mUnk_7c, b) == 0) {
         return;
     }
-    FS_InitFile(a->mUnk_34);
+    FS_InitFile((FSFile *)a->mUnk_34);
     if (FS_OpenFileFast(a->mUnk_34, a->mUnk_7c) == 0) {
         return;
     }

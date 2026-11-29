@@ -1,6 +1,10 @@
 #include "code_020664bc.h"
 #include "code_0206f53c.h"
 #include "registers.h"
+#include "code_01ff80e0.h"
+#include "code_01ff81a8.h"
+#include "code_01ff8228.h"
+#include "code_02068ad8.h"
 
 extern u16 data_020945a4;
 extern u32 data_020945a8;
@@ -21,13 +25,8 @@ extern void func_01ffda6c(void);
 extern u32 OS_GetLockID(void);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
-extern u32 OS_SetIrqMask(u32 a);
-extern u32 OS_ResetRequestIrqMask(u32 a);
-extern u32 OS_DisableIrqMask(u32 a);
-extern u32 OS_EnableIrqMask(u32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32, u32));
 extern void func_020689f0(void);
 extern void func_02066490(u32 a);
 

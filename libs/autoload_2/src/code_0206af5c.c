@@ -3,9 +3,9 @@
 #include "code_0206a300.h"
 #include "code_0206b070.h"
 #include "code_0206f53c.h"
+#include "code_0206a778.h"
+#include "code_02066e98.h"
 
-extern void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-extern void FS_InitFile(FSFile *file);
 extern void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
 extern FSArchive data_02096114;
 extern Unk0206a7a8 data_02096104;

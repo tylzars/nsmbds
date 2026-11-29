@@ -1,18 +1,16 @@
 #include "code_02071248.h"
 #include "code_0206f9e4.h"
 #include "code_02070ccc.h"
+#include "code_02066e64.h"
+#include "code_02066e98.h"
+#include "code_02070158.h"
 
-extern void MIi_CpuClear16(u32 a, void *b, u32 c);
-extern void MIi_CpuCopy16(void *a, void *b, u32 c);
-extern void func_02066edc(u32 a, void *b, u32 c);
 extern u32 CountSetBits(u32 a);
 extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 a);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern Unk0206f9e4 *func_0206fa5c(void);
 extern u16 func_0206f480(void);
 extern u16 func_0206f508(void);
-extern s32 func_02070424(u16 a, void (*b)(void *), void *c);
 
 s32 func_02071ef0(WMDataSharingInfo *a) {
     return func_02071c00(a);
@@ -45,7 +43,7 @@ s32 func_02071c74(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
     if (k == 0) {
         x = func_0206f480();
     }
-    func_02066edc(0, a, 0x820);
+    func_02066edc(0, (u32 *)a, 0x820);
     a->mWriteIndex = 0;
     a->mSendIndex = 0;
     a->mReadIndex = 0;

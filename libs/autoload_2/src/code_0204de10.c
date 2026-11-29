@@ -1,4 +1,5 @@
 #include "code_0204de10.h"
+#include "code_0205f7fc.h"
 
 extern s32 func_0204dc48(s32 a);
 extern s32 func_0204dc54(s32 a, s32 b, s32 c);
@@ -14,8 +15,6 @@ extern void func_0205dd10(void *a, s32 b);
 extern void func_0205dd5c(s32 a);
 extern void func_0205ddb8(void *a, s32 b);
 extern void func_0205de98(void *a, s32 b);
-extern void func_020601bc(void *a, s32 b, s32 c);
-extern void func_02060244(void *a, s32 b);
 
 extern s32 data_0208fba0;
 extern s32 data_0208fba8;

@@ -1,7 +1,7 @@
 #include "code_020657f0.h"
+#include "code_02064dd8.h"
+#include "code_01ff8548.h"
 
-void OS_SleepThread(OSThreadQueue *queue);
-void OS_WakeupThread(OSThreadQueue *queue);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 OSIntrMode OS_DisableInterrupts(void);
 
@@ -17,12 +17,12 @@ BOOL OS_SendMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
                 OS_RestoreInterrupts(enabled);
                 return 0;
             }
-            OS_SleepThread(&queue->mFullWaiters);
+            OS_SleepThread((Unk02065528 *)&queue->mFullWaiters);
         } while (queue->mCapacity <= queue->mCount);
     }
     queue->mBuffer[(queue->mHeadIndex + queue->mCount) % queue->mCapacity] = message;
     queue->mCount = queue->mCount + 1;
-    OS_WakeupThread(&queue->mEmptyWaiters);
+    OS_WakeupThread((Unk01ff85c8 *)&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;
 }
@@ -39,7 +39,7 @@ BOOL OS_ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
                 OS_RestoreInterrupts(enabled);
                 return 0;
             }
-            OS_SleepThread(&queue->mEmptyWaiters);
+            OS_SleepThread((Unk02065528 *)&queue->mEmptyWaiters);
         } while (queue->mCount == 0);
     }
     if (message != 0) {
@@ -47,7 +47,7 @@ BOOL OS_ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags) {
     }
     queue->mHeadIndex = (queue->mHeadIndex + 1) % queue->mCapacity;
     queue->mCount = queue->mCount - 1;
-    OS_WakeupThread(&queue->mFullWaiters);
+    OS_WakeupThread((Unk01ff85c8 *)&queue->mFullWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;
 }
@@ -64,13 +64,13 @@ BOOL OS_JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags) {
                 OS_RestoreInterrupts(enabled);
                 return 0;
             }
-            OS_SleepThread(&queue->mFullWaiters);
+            OS_SleepThread((Unk02065528 *)&queue->mFullWaiters);
         } while (queue->mCapacity <= queue->mCount);
     }
     queue->mHeadIndex = (queue->mHeadIndex + queue->mCapacity - 1) % queue->mCapacity;
     queue->mBuffer[queue->mHeadIndex] = message;
     queue->mCount = queue->mCount + 1;
-    OS_WakeupThread(&queue->mEmptyWaiters);
+    OS_WakeupThread((Unk01ff85c8 *)&queue->mEmptyWaiters);
     OS_RestoreInterrupts(enabled);
     return 1;
 }

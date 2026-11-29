@@ -3,25 +3,20 @@
 #include "code_0206a300.h"
 #include "code_0206a778.h"
 #include "code_01ffa438.h"
+#include "code_02066e98.h"
+#include "code_02066804.h"
+#include "code_020494f8.h"
+#include "code_0204ae54.h"
+#include "code_0204baf0.h"
+#include "code_02075688.h"
 
 extern void func_020045ec(void);
-extern s32 func_02049cb8(s32 a);
-extern void func_02049da4(s32 a);
-extern s32 func_0204ae54(u16 a);
-extern void func_0204b010(void *a);
 extern BOOL func_0204b504(void);
 extern BOOL func_0204b5dc(void);
 extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
-extern BOOL func_0204bab4(void);
-extern BOOL func_0204baf0(void);
-extern BOOL func_0204c02c(void);
-extern void func_0204c078(s32 a);
-extern void func_0204c09c(s32 a);
 extern void func_02065d0c(void);
-extern void OS_GetOwnerInfo(void *a);
-extern void MI_CpuCopy8(const void *a, void *b, u32 c);
 extern void DC_FlushRange(const void *a, s32 b);
 extern s32 func_02070504(void *a);
 extern s32 func_02071880(void *a, s32 b, void *c);
@@ -30,17 +25,11 @@ extern s32 WM_GetSharedDataAddress(void *a, void *b, s32 c);
 extern s32 WM_End(void *a);
 extern s32 WM_Initialize(void *a, void *b, s32 c);
 extern u16 WM_GetDispersionBeaconPeriod(void);
-extern s32 func_02075bdc(s32 a, s32 b);
 extern s32 func_02075cd8(s32 a);
-extern void func_02075dd0(void *a);
-extern s32 func_020763ac(void *a, void *b);
-extern s32 func_02076718(void *a, void *b, u32 c);
-extern u32 func_02076b84(void *a);
 extern void func_020785e8(s32 a);
 extern s32 func_020788a4(s32 a);
 extern void func_02078bdc(s32 a, s32 b);
 extern s32 func_02078cf0(void *a, void *b, s32 c, s32 d, s32 e);
-extern void func_02049db4(void);
 
 extern u16 data_0208b838[7];
 extern Unk02044cc8 *data_0208b7fc;
@@ -325,7 +314,7 @@ void func_0204a640(s32 a, s32 b) {
     Unk0204a1ccB x;
     Unk0204a1ccC o;
 
-    OS_GetOwnerInfo(&o);
+    OS_GetOwnerInfo((OwnerInfo *)&o);
     x.mUnk_00 = (x.mUnk_00 & ~0xf) | (o.mUnk_01 & 0xf);
     x.mUnk_01 = o.mUnk_18;
     MI_CpuCopy8(o.mUnk_04, x.mUnk_02, o.mUnk_18 * 2);
@@ -349,7 +338,7 @@ void func_0204a640(s32 a, s32 b) {
         func_020045ec();
     }
     func_02078bdc(0x100, 3);
-    func_02075dd0(func_02049db4);
+    func_02075dd0((void (*)(s32 a, s32 b, s32 c))func_02049db4);
     func_02049da4(1);
 }
 
@@ -380,12 +369,12 @@ BOOL func_0204a500(void **a) {
         }
         h = &f;
     }
-    n = func_02076b84(h);
+    n = func_02076b84((Unk02076718F *)h);
     if (n != 0) {
         data_0208b82c = func_02045040(data_0208b7fc, n, 32);
         if (data_0208b82c != 0) {
-            if (func_02076718(h, data_0208b82c, n) != 0) {
-                if (func_020763ac(a, data_0208b82c) != 0) {
+            if (func_02076718((Unk02076718F *)h, (Unk02076170B *)data_0208b82c, n) != 0) {
+                if (func_020763ac((u8 *)a, (Unk02076170B *)data_0208b82c) != 0) {
                     r = 1;
                 }
             }

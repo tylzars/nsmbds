@@ -4,6 +4,8 @@
 #include "main/code_0200a234.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0201cd7c.h"
+#include "code_020459ac.h"
+#include "code_02043380.h"
 struct Unk020391e8;
 
 struct Unk0201c1e4A {
@@ -52,8 +54,5 @@ extern s32 data_0208ae98;
 
 extern "C" {
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
-s32 func_02045e10(Unk020391e8 *a);
-s32 func_02046030(u64 a);
-s16 func_02043b6c(s32 a, s32 b);
 }
 

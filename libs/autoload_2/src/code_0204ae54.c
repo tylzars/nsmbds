@@ -1,5 +1,9 @@
 #include "code_0204ae54.h"
 #include "code_0206f53c.h"
+#include "code_0204baf0.h"
+#include "code_02070158.h"
+#include "code_02071248.h"
+#include "code_0207cddc.h"
 
 extern u16 WM_GetAllowedChannel(void);
 extern s32 WM_Reset(void (*a)(Unk0204ae54 *));
@@ -12,19 +16,12 @@ extern u16 WM_GetDispersionScanPeriod(void);
 extern void OS_GetMacAddress(void *a);
 extern void DC_InvalidateRange(void *a, u32 b);
 
-extern void func_0204c078(u32 a);
-extern void func_0204c09c(u32 a);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern u32 func_0204ad60(u16 (*a)(void), u16 b);
 extern u16 func_0204ad88(void);
-extern s32 func_02070550(void (*a)(Unk0204ae54 *), s32 b);
-extern s32 func_02070658(void (*a)(Unk0204ae54 *), void *b, s32 c, s32 d, u16 e);
 extern s32 func_0207077c(void (*a)(Unk0204ae54 *));
 extern s32 func_02070f0c(void (*a)(Unk0204ae54 *), void *b, u16 c, void *d, u16 e, s32 f);
-extern s32 func_02071ef0(void *a);
-extern s32 func_02071c74(void *a, s32 b, s32 c, s32 d, s32 e);
-extern s32 func_0207ce20(void *a);
 
 extern s32 data_0208b808;
 extern u16 data_0208b7ac;
@@ -164,7 +161,7 @@ void func_0204b748(Unk0204ae54 *m) {
     }
     if (m->mUnk_08 != 4 && m->mUnk_08 == 5) {
         DC_InvalidateRange(data_0208b980, 0xc0);
-        if (data_0208b7b4 != 0 && func_0207ce20(data_0208b980) != 0) {
+        if (data_0208b7b4 != 0 && func_0207ce20((Unk0207ce20 *)data_0208b980) != 0) {
             if (data_0208b7f8 != 0) {
                 data_0208b7f8(data_0208b980);
             }
@@ -262,7 +259,7 @@ BOOL func_0204b504(void) {
     }
     func_0204c09c(3);
     f = data_0208b7f0 != 0;
-    r = func_02070658(func_0204b414, data_0208b980, 0, 1, f);
+    r = func_02070658((void (*)(void *))func_0204b414, (u16 *)data_0208b980, (void *)0, 1, f);
     if (r == 2) {
         return 1;
     }
@@ -358,7 +355,7 @@ void func_0204b27c(Unk0204ae54 *m) {
                 return;
             }
         } else if (data_0208b7cc == 5) {
-            r = func_02071c74(data_0208c8a0, 13, 15, 62, 1);
+            r = func_02071c74((WMDataSharingInfo *)data_0208c8a0, 13, 15, 62, 1);
             if (r != 0) {
                 func_0204c078(r);
                 func_0204a7bc();
@@ -402,7 +399,7 @@ BOOL func_0204b1a8(void) {
         return 0;
     }
     func_0204c09c(3);
-    r = func_02071ef0(data_0208d0c0);
+    r = func_02071ef0((WMDataSharingInfo *)data_0208d0c0);
     if (r != 0) {
         func_0204c078(r);
         return 0;
@@ -438,7 +435,7 @@ BOOL func_0204b0e4(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = func_02070550(func_0204b0b4, 0);
+    r = func_02070550((void (*)(void *))func_0204b0b4, 0);
     if (r == 2) {
         return 1;
     }

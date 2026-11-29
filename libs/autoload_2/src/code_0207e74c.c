@@ -1,11 +1,11 @@
 #include "code_0207e74c.h"
 #include "code_0207f730.h"
+#include "code_0207fcd4.h"
 
 extern void func_0207e548(Unk0207e614 *a, Unk0207e614F *b, u32 c);
 extern void func_0207e714(u8 *a);
 extern u32 func_0207e728(void);
 extern void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c);
-extern s32 func_0207fcd4(u32 a, u32 b, u32 *c);
 extern void func_0207fee0(void);
 
 u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
@@ -80,7 +80,7 @@ s32 func_0207ece0(u32 a, u32 *b) {
     p = (u8 *) b[3];
     for (i = 0; i < b[0]; i++, p += 4) {
         s[0] = p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24;
-        if (func_0207fcd4(a, s[0], &s[1]) != 0) {
+        if (func_0207fcd4((const u8 *)a, (const u8 *)s[0], &s[1]) != 0) {
             return 1;
         }
     }
@@ -129,7 +129,7 @@ u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c) {
             p = t.mUnk_00.mUnk_08;
             w[0] = p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24;
             func_0207e880(func_0207e7e8(p + 5, &w[1]), &w[2]);
-            if (func_0207fcd4(a->mUnk_00, w[0], c) != 0) {
+            if (func_0207fcd4((const u8 *)a->mUnk_00, (const u8 *)w[0], c) != 0) {
                 goto L;
             }
             break;

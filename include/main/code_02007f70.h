@@ -6,6 +6,13 @@
 #include "code_0206ab48.h"
 #include "code_0206b1a8.h"
 #include "code_02061d7c.h"
+#include "code_02066e98.h"
+#include "code_0204430c.h"
+#include "code_0206a2f0.h"
+#include "code_02060e68.h"
+#include "code_02067258.h"
+#include "code_02064dd8.h"
+#include "code_0206af5c.h"
 
 extern u32 data_02085c24;
 extern s32 data_02085c2c;
@@ -21,15 +28,6 @@ extern char data_0203a2b4[];
 extern void *(*data_0203a390[])(FSFile *, s32);
 
 extern "C" {
-u32 func_02060e68(s32 a);
-void func_020651b8(void);
-void func_02067258(const u8 *a, u16 *b);
-void MI_CpuCopy8(const void *src, void *dst, u32 size);
-s32 func_0206a2f0(FSFile *a, void *b, s32 c);
-u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
-void func_02044a50(void *a);
-void *func_02044a6c(u32 a);
-void * func_02044a8c(s32 a, u32 b);
 }
 
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);

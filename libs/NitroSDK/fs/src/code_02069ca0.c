@@ -1,14 +1,13 @@
 #include "code_02069ca0.h"
+#include "code_0206a778.h"
+#include "code_02066e98.h"
+#include "code_02064dd8.h"
+#include "code_01ff8548.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
-void OS_WakeupThread(OSThreadQueue *queue);
-void FS_InitFile(FSFile *file);
 void FSi_ReleaseCommand(FSFile *file, s32 result);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 OSIntrMode OS_DisableInterrupts(void);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);
-void OS_SleepThread(OSThreadQueue *queue);
-void MI_CpuFill8(void *dstp, u8 data, u32 size);
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
 // 0.
@@ -85,7 +84,7 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STAT_STARTED;
         if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-            OS_WakeupThread(&file->mQueue);
+            OS_WakeupThread((Unk01ff85c8 *)&file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return 0;
         }
@@ -103,7 +102,7 @@ FSFile *FSi_NextCommand(FSArchive *archive) {
     if (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED) {
         archive->mFlag &= ~ARCHIVE_FLAG_SUSPEND_REQUESTED;
         archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
-        OS_WakeupThread(&archive->mStatQ);
+        OS_WakeupThread((Unk01ff85c8 *)&archive->mStatQ);
     }
     OS_RestoreInterrupts(savedInterrupts);
     return 0;
@@ -123,7 +122,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         savedInterrupts = OS_DisableInterrupts();
         file->mStat |= FILE_STAT_STARTED;
         if (((file->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
-            OS_WakeupThread(&file->mQueue);
+            OS_WakeupThread((Unk01ff85c8 *)&file->mQueue);
             OS_RestoreInterrupts(savedInterrupts);
             return;
         }
@@ -208,7 +207,7 @@ u32 FSi_SendCommand(FSFile *file, u32 command) {
             return 1;
         }
         do {
-            OS_SleepThread(&file->mQueue);
+            OS_SleepThread((Unk02065528 *)&file->mQueue);
         } while ((file->mStat & FILE_STAT_STARTED) == 0);
         OS_RestoreInterrupts(savedInterrupts);
     }

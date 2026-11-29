@@ -2,6 +2,12 @@
 #include "code_0206605c.h"
 #include "code_01ffc9dc.h"
 #include "code_02065c28.h"
+#include "code_02055f08.h"
+#include "code_0204baf0.h"
+#include "code_02055ce4.h"
+#include "code_02055e84.h"
+#include "code_02055f30.h"
+#include "code_02065d40.h"
 
 extern void func_020045ec(void);
 extern s32 func_01ffa6a0(void);
@@ -9,13 +15,9 @@ extern u32 OS_DisableInterrupts(void);
 extern u32 OS_RestoreInterrupts(u32 state);
 
 extern void func_02056830(void *a, s32 b);
-extern void func_02055e20(void *a, void (*b)(void *, void *), s32 c);
-extern void func_02055f30(void *a, void *b);
 extern u32 func_02056694(void *a);
 extern u32 func_02055f6c(void *a);
 extern u32 func_020567f4(void *a, s32 b);
-extern u32 NNS_FndGetTotalFreeSizeForExpHeap(void *a);
-extern u32 func_02055e84(void *a, s32 b);
 extern void func_02056868(void *a, void *b, s32 c);
 extern void func_020560e0(void *a, void *b, s32 c);
 extern void func_020568a8(void *a);
@@ -25,8 +27,6 @@ extern void func_02065b2c(OSMutex *a);
 extern void func_02065b9c(OSMutex *a);
 extern void *func_020568b4(void *a, s32 b, u16 c);
 extern void *func_02056128(void *a, s32 b, u16 c);
-extern void func_0204c0b8(Unk02044cc8 *a);
-extern void *func_02065d90(OSArenaId a, s32 b, s32 c);
 extern void *func_02064e60(void (*a)(void *, void *));
 extern void func_02064de0(void *a, void *b);
 extern void *func_02064dd8(void *a);
@@ -62,7 +62,7 @@ void func_02044d08(Unk02044cc8 *self) {
 }
 
 void func_02044d1c(Unk02044cc8 *self) {
-    func_02055e20(self->mUnk_14, (void (*)(void *, void *)) func_02044d38, 0);
+    func_02055e20(self->mUnk_14, (void (*)(void *, NNSFndHeapHandle, u32))((void (*)(void *, void *)) func_02044d38), 0);
 }
 
 void func_02044d38(void *a, void *b) {

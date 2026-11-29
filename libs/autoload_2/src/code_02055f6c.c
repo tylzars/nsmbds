@@ -1,8 +1,8 @@
 #include "code_02055f6c.h"
+#include "code_02066e98.h"
 
 extern void func_02055ce4(NNSFndHeapHandle a);
 extern void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
-extern void func_02066e98(s32 a, void *b, u32 c);
 
 NNSFndHeapHandle func_02056560(void *a, void *b, u16 c) {
     NNSiFndExpHeapHead *d;

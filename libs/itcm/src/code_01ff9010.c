@@ -1,4 +1,5 @@
 #include "code_01ff9010.h"
+#include "code_02066e98.h"
 
 typedef struct Unk01ff9144 {
     u32 mUnk_0;
@@ -29,7 +30,6 @@ void func_01ff8f20(u32 a, u32 *b, u32 c);
 void func_01ff8714(void);
 void func_01ffa244(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
 void func_02066da4(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
-void func_02066ec4(void *a, void *b, u32 c);
 void func_020671ac(s32 *a);
 
 // non-matching: bne 0x348, not bne 0x344, at +0x17c; 1 words differ

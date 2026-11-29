@@ -2,23 +2,20 @@
 #include "code_01ff8228.h"
 #include "code_0206f53c.h"
 #include "registers.h"
+#include "code_02066e98.h"
+#include "code_02068ad8.h"
+#include "code_0207a674.h"
 
 extern void CpuSet(void *a, void *b, u32 c);
 extern u16 OS_GetLockID(void);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void PXI_SetFifoRecvCallback(s32 a, void (*b)(s32, u32, s32));
 extern void DC_InvalidateRange(void *a, u32 b);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
-extern void MIi_CpuCopy32(const void *a, void *b, u32 c);
 extern void WaitByLoop(s32 a);
 extern void func_02065c7c(void);
 extern void func_020045ec(void);
 extern void func_0207c790(u32 a);
-extern void func_0207c7f4(u16 a, Unk0207c918 *b);
-extern void func_0207c81c(u16 a, Unk0207c918 *b);
-extern void func_0207c89c(Unk0207c918 *a);
-extern void func_0207c8d0(Unk0207c918 *a);
 
 extern u16 data_020980a4[2];
 extern s32 data_020980a8;
@@ -36,10 +33,10 @@ void func_0207ccfc(void) {
     func_020689f0();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
-    PXI_SetFifoRecvCallback(13, func_0207caf4);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207caf4);
     func_0207cb30();
-    PXI_SetFifoRecvCallback(13, 0);
-    PXI_SetFifoRecvCallback(13, func_0207ca94);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))0);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207ca94);
     data_020980b0 = 0;
 }
 
@@ -62,15 +59,15 @@ void func_0207cb30(void) {
     q = OS_SetIrqMask(0x40000);
     e = *((vu16 *) 0x04000208);
     *((vu16 *) 0x04000208) = 1;
-    func_0207c81c(data_020980a4[1], &a);
+    func_0207c81c(data_020980a4[1], (Unk0207c81c *)&a);
     x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
-    func_0207c8d0(&b);
+    func_0207c8d0((Unk0207c89c *)&b);
     *((vu16 *) 0x04000204) &= ~0x8000;
     DC_InvalidateRange((u8 *) (&data_020980c0) + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
     *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
-    func_0207c89c(&b);
-    func_0207c7f4(data_020980a4[1], &a);
+    func_0207c89c((Unk0207c89c *)&b);
+    func_0207c7f4(data_020980a4[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = (Unk020980c0 *) (&data_020980c0);
     c->mIdHalfword = d->mUnk_be;
@@ -80,7 +77,7 @@ void func_0207cb30(void) {
 
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((void *) 0xffff0020, data_020980c4, 0x9c);
+    MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *)data_020980c4, 0x9c);
     func_02065c7c();
     func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (data_020980a4[0] != 1) {
@@ -145,8 +142,8 @@ s32 func_0207c918(void) {
     if (m->mDetectPullOut == 1) {
         return 0;
     }
-    func_0207c81c(data_020980a4[1], &a);
-    func_0207c8d0(&b);
+    func_0207c81c(data_020980a4[1], (Unk0207c81c *)&a);
+    func_0207c8d0((Unk0207c89c *)&b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
         goto bad;
@@ -160,7 +157,7 @@ s32 func_0207c918(void) {
         r = 0;
         m->mDetectPullOut = 1;
     }
-    func_0207c89c(&b);
-    func_0207c7f4(data_020980a4[1], &a);
+    func_0207c89c((Unk0207c89c *)&b);
+    func_0207c7f4(data_020980a4[1], (Unk0207c81c *)&a);
     return r;
 }

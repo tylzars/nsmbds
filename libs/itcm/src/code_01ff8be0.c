@@ -1,24 +1,23 @@
 #include "code_01ff8be0.h"
+#include "code_02059220.h"
+#include "code_02066e98.h"
 
-void func_02066edc(s32 a, void *b, u32 c);
-void func_02066e98(s32 a, void *b, u32 c);
-void func_020598e0(void *a, u32 b);
 
 void func_01ff8e44(Unk01ff8e44 *a) {
     Unk01ff8c50 b;
 
     if ((a->mUnk_0 & 0x10) == 0x10) {
-        func_02066e98(0, a->mUnk_3c, 8);
-        func_02066e98(0, a->mUnk_44, 8);
-        func_02066e98(0, a->mUnk_4c, 8);
+        func_02066e98(0, (u32 *)a->mUnk_3c, 8);
+        func_02066e98(0, (u32 *)a->mUnk_44, 8);
+        func_02066e98(0, (u32 *)a->mUnk_4c, 8);
         if (a->mUnk_8 != 0) {
-            func_020598e0(a->mUnk_3c, a->mUnk_8);
+            func_020598e0((u32 *)a->mUnk_3c, (Unk020598e0 *)a->mUnk_8);
         }
         if (a->mUnk_10 != 0) {
-            func_020598e0(a->mUnk_44, a->mUnk_10);
+            func_020598e0((u32 *)a->mUnk_44, (Unk020598e0 *)a->mUnk_10);
         }
         if (a->mUnk_18 != 0) {
-            func_020598e0(a->mUnk_4c, a->mUnk_18);
+            func_020598e0((u32 *)a->mUnk_4c, (Unk020598e0 *)a->mUnk_18);
         }
         a->mUnk_0 &= ~0x10;
     }
@@ -42,7 +41,7 @@ void func_01ff8dd8(Unk01ff8c50 *a) {
 }
 
 void func_01ff8c50(Unk01ff8c50 *a, Unk01ff8e44 *b) {
-    func_02066edc(0, a, 0x188);
+    func_02066edc(0, (u32 *)a, 0x188);
     a->mUnk_c4 = 1;
     a->mUnk_8 = 1;
     if (b->mUnk_30 != 0) {

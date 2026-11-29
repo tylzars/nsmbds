@@ -1,8 +1,6 @@
 #include "code_0207cecc.h"
+#include "code_02065a28.h"
 
-extern s32 func_02065a70(void *a);
-extern void func_02065b9c(void *a);
-extern void func_02065b2c(void *a);
 extern s32 func_0207d1bc(FILE *a);
 extern void func_0207d1b8(u8 *a, u32 *b);
 extern void func_0207e53c(void);
@@ -87,13 +85,13 @@ void func_0207cffc(s32 a) {
 }
 
 void func_0207cecc(s32 a) {
-    if (func_02065a70(data_020982d8) == 0) {
+    if (func_02065a70((Unk02065a28 *)data_020982d8) == 0) {
         data_02098290[0] = data_020942b4.mUnk_04->mUnk_6c;
         data_020982b4[0] = 1;
     } else if (data_02098290[0] == data_020942b4.mUnk_04->mUnk_6c) {
         data_020982b4[0] = data_020982b4[0] + 1;
     } else {
-        func_02065b9c(data_020982d8);
+        func_02065b9c((Unk02065a28 *)data_020982d8);
         data_02098290[0] = data_020942b4.mUnk_04->mUnk_6c;
         data_020982b4[0] = 1;
     }
@@ -101,7 +99,7 @@ void func_0207cecc(s32 a) {
         data_02098190[--data_02098188]();
     }
     if (--data_020982b4[0] == 0) {
-        func_02065b2c(data_020982d8);
+        func_02065b2c((Unk02065a28 *)data_020982d8);
     }
     if (data_02098180 != 0) {
         ((void (*)(void)) data_02098180)();

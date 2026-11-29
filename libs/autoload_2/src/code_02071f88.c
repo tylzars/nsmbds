@@ -1,8 +1,7 @@
 #include "code_02071f88.h"
+#include "code_0206f9e4.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern void WMi_SetCallbackTable(u32 a, void (*b)(void *));
-extern void *func_0206fa5c(void);
 extern s32 func_0206fa6c(void *a, u32 b);
 
 s32 func_02071f88(void (*a)(void *), u16 b, u16 c, u16 d, u16 e) {

@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_0200ce10.h"
 #include "code_0205582c.h"
+#include "code_02046644.h"
+#include "code_02043380.h"
 struct Unk02055978;
 
 class UnkStruct_02003bf8;
@@ -60,12 +62,6 @@ extern u8 data_0208ae54[];
 extern u8 data_02085880[];
 
 extern "C" {
-BOOL func_020434d8(s32 *a, s32 b, s32 c);
-BOOL func_0204354c(s16 *a, s32 b, s32 c);
-u32 func_02046c88(void);
-void * func_020559a4(Unk02055978 *a, s32 b);
-u16 func_020559f4(Unk02055978 *a, s32 b);
-void * func_020559cc(Unk02055978 *a, s32 b);
 
 void *func_020087f0(u32 a);
 }

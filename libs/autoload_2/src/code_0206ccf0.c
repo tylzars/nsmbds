@@ -3,20 +3,20 @@
 #include "code_0206cf30.h"
 #include "code_0206f53c.h"
 #include "registers.h"
+#include "code_01ff80e0.h"
+#include "code_01ff8228.h"
+#include "code_0206cc00.h"
+#include "code_0206d128.h"
 
 extern PMSleepCallbackInfo *data_020961dc;
 extern PMSleepCallbackInfo *data_020961e4;
 
 extern u32 OS_DisableInterrupts(void);
-extern u32 OS_DisableIrqMask(u32 a);
-extern u32 OS_SetIrqMask(u32 a);
 extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);
 extern void func_01ffa6ac(void);
-extern BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
 extern u32 func_0206d05c(u32 a, u32 b);
-extern u32 func_0206d128(u32 a);
 extern s32 func_0206d3b0(u32 a, u32 b);
 
 // non-matching: sub sp, sp, #20 and pop {r4-fp, pc}, not sub sp, sp, #28 and pop {r4-fp, lr}; a, b, c in r5, r4, r7 with the mov r6, #0 flag and ldrh sl, [r1],

@@ -1,14 +1,14 @@
 #include "code_020696d0.h"
+#include "code_02064dd8.h"
+#include "code_01ff8548.h"
 
 s32 FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
 void FSi_ReleaseCommand(FSFile *file, s32 result);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 OSIntrMode OS_DisableInterrupts(void);
-void OS_SleepThread(OSThreadQueue *queue);
 void FSi_ExecuteAsyncCommand(FSFile *file);
 FSFile *FSi_NextCommand(FSArchive *archive);
-void OS_WakeupThread(OSThreadQueue *queue);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);
 
 // Sets the archive memory image, table offsets and read and write callbacks (the memory copy ones when none is given).
@@ -78,7 +78,7 @@ u32 FS_SuspendArchive(FSArchive *archive) {
         if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
             archive->mFlag |= ARCHIVE_FLAG_SUSPEND_REQUESTED;
             do {
-                OS_SleepThread(&archive->mStatQ);
+                OS_SleepThread((Unk02065528 *)&archive->mStatQ);
             } while (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED);
         } else {
             archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
@@ -138,7 +138,7 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, u32 result) {
         savedInterrupts = OS_DisableInterrupts();
         file->mError = result;
         archive->mFlag &= ~ARCHIVE_FLAG_SYNC_COMMAND;
-        OS_WakeupThread(&archive->mSyncQ);
+        OS_WakeupThread((Unk01ff85c8 *)&archive->mSyncQ);
         OS_RestoreInterrupts(savedInterrupts);
     }
 }
@@ -184,7 +184,7 @@ void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len) {
             savedInterrupts = OS_DisableInterrupts();
             if (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND) {
                 do {
-                    OS_SleepThread(&archive->mSyncQ);
+                    OS_SleepThread((Unk02065528 *)&archive->mSyncQ);
                 } while (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND);
             }
             OS_RestoreInterrupts(savedInterrupts);

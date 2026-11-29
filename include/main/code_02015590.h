@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "main/code_020148b4.h"
+#include "code_0204430c.h"
+#include "code_0204baf0.h"
 
 class UnkStruct_02015ec0;
 typedef void (UnkStruct_02015ec0::*Unk02015ec0Fn)();
@@ -51,9 +53,6 @@ extern Unk02015ec0Fn data_0203bfe4;
 extern "C" {
 void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
-void func_02044a50(void *a);
-void * func_02044a8c(s32 a, u32 b);
-void func_0204c0b8(void *a);
 }
 
 void func_02016a4c(void *a);

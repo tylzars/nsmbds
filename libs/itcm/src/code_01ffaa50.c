@@ -3,6 +3,8 @@
 #include "code_01ffc9dc.h"
 #include "code_0205835c.h"
 #include "code_0205b2e4.h"
+#include "code_0205a70c.h"
+#include "code_02066e98.h"
 
 extern NNSG3dRS *data_0208feac;
 extern u8 data_020802e0[][4];
@@ -11,13 +13,9 @@ extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
 s32 func_01ffc9c0(s32 a, s32 b);
-void func_02066edc(u32 a, void *b, u32 c);
 void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void func_0205a744(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205b12c(NNSG3dJntAnmResult *a);
-void func_0205aa80(u32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void func_0205ac2c(u32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205b280(NNSG3dJntAnmResult *a);
 
 // non-matching: single str r2, [r0], str r1, [r0, #4] to str r1, [r0, #28], not mov r3, #0 with stmia r0!, {r2, r3} and stmia r0!, {r1, r3}
@@ -288,7 +286,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         if (!(f & 0xc0)) {
             if (!(f & 0x100)) {
                 if (t) {
-                    func_0205a744(&d->mRot, c, p, a);
+                    func_0205a744((s32 *)&d->mRot, c, (Unk0205a744P *)p, (Unk0205a744H *)a);
                 } else {
                     func_01ffb2f4(&d->mRot, c, p, a);
                 }
@@ -316,9 +314,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         if (!(f & 0x600)) {
             if (!(f & 0x800)) {
                 if (t) {
-                    func_0205aa80(&g[0], c, p, a);
+                    func_0205aa80((s32 *)&g[0], c, (Unk0205a744P *)p, (Unk0205a744H *)a);
                 } else {
-                    func_0205ac2c(&g[0], c, p, a);
+                    func_0205ac2c((s32 *)&g[0], c, (Unk0205a744P *)p, (u8 *)a);
                 }
                 e[0] = g[0];
                 e[3] = g[1];
@@ -328,9 +326,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x1000)) {
                 if (t) {
-                    func_0205aa80(&g[2], c, p + 2, a);
+                    func_0205aa80((s32 *)&g[2], c, (Unk0205a744P *)(p + 2), (Unk0205a744H *)a);
                 } else {
-                    func_0205ac2c(&g[2], c, p + 2, a);
+                    func_0205ac2c((s32 *)&g[2], c, (Unk0205a744P *)(p + 2), (u8 *)a);
                 }
                 e[1] = g[2];
                 e[4] = g[3];
@@ -340,9 +338,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x2000)) {
                 if (t) {
-                    func_0205aa80(&g[4], c, p + 4, a);
+                    func_0205aa80((s32 *)&g[4], c, (Unk0205a744P *)(p + 4), (Unk0205a744H *)a);
                 } else {
-                    func_0205ac2c(&g[4], c, p + 4, a);
+                    func_0205ac2c((s32 *)&g[4], c, (Unk0205a744P *)(p + 4), (u8 *)a);
                 }
                 e[2] = g[4];
                 e[5] = g[5];
@@ -411,7 +409,7 @@ BOOL func_01ffaa50(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
         x->mFuncAnm(a, x, x->mMapData[c] & 0xff);
         return 1;
     }
-    func_02066edc(0, a, 0x58);
+    func_02066edc(0, (u32 *)a, 0x58);
     a->mFlag = -1;
     do {
         m = b->mMapData[c];

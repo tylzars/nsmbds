@@ -1,6 +1,6 @@
 #include "code_02068dcc.h"
+#include "code_01ff8548.h"
 
-void OS_WakeupThread(OSThreadQueue *queue);
 OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 OSIntrMode OS_DisableInterrupts(void);
 
@@ -23,6 +23,6 @@ void FSi_ReleaseCommand(FSFile *file, s32 result) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mStat &= ~FILE_STAT_COMMAND_MASK;
     file->mError = result;
-    OS_WakeupThread(&file->mQueue);
+    OS_WakeupThread((Unk01ff85c8 *)&file->mQueue);
     OS_RestoreInterrupts(enabled);
 }

@@ -1,9 +1,9 @@
 #include "code_02071efc.h"
+#include "code_0206f9e4.h"
+#include "code_02071248.h"
 
 s32 func_0206fae4(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
-int func_02071c74(WMDataSharingInfo *dsInfo, u16 port, u16 aidBitmap, u16 dataLength, BOOL doubleMode);
 
 // Allows or refuses new children (command 33). Needs state 7 or 9.
 int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {
@@ -13,7 +13,7 @@ int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {
     if (result != 0) {
         return result;
     }
-    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_JOIN_ALLOWED, callback);
+    WMi_SetCallbackTable(WIRELESS_REQUEST_SET_JOIN_ALLOWED, (void (*)(void *))callback);
     result = func_0206fae4(WIRELESS_REQUEST_SET_JOIN_ALLOWED, 1, enabled);
     if (result == 0) {
         result = 2;

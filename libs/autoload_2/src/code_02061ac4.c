@@ -1,9 +1,9 @@
 #include "code_02061ac4.h"
 #include "registers.h"
+#include "code_02061d7c.h"
 
 extern u16 data_02094248[2];
 
-extern void GX_VRAMCNT_SetLCDC_(u16 a);
 
 // non-matching: mvn r3, r0, ldrh ip, [r1, #2], ldrh r2, [r1], orr r2, r2, ip and and r2, r3, r2,
 // not mvn ip, r0, ldrh r2, [r1, #2], ldrh r3, [r1], orr r2, r3, r2 and and r2, ip, r2;

@@ -1,4 +1,7 @@
 #include "code_02046080.h"
+#include "code_02066e98.h"
+#include "code_0206f9e4.h"
+#include "code_02046644.h"
 
 extern s32 data_0208b7c8;
 extern s32 data_0208b7c0;
@@ -12,18 +15,12 @@ extern Unk0208e7e0 data_0208e7e0[4];
 extern u64 func_01ffa9a0(void);
 extern s32 WM_Disable(void (*a)(void));
 extern s32 WM_Enable(void (*a)(void));
-extern s32 WM_Init(void *a, s32 b);
-extern s32 func_0206fc28(void);
-extern s32 func_020467e8(void);
-extern s32 func_02046808(void);
 extern s32 func_0207b058(void);
 extern s32 func_0207af04(void *a);
 extern s32 func_0207b5c4(void);
-extern s32 func_02046ca4(void);
 extern void func_02044a50(void *a);
 extern s32 func_0207a78c(s32 a, Unk0208c0c0 *b);
 extern s32 func_0207a7f8(s32 a, Unk0208e7e0 *b);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;

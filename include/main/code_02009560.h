@@ -7,6 +7,12 @@
 #include "code_02063894.h"
 #include "code_0206a778.h"
 #include "code_0206a300.h"
+#include "code_02044cc8.h"
+#include "code_0204430c.h"
+#include "code_0206320c.h"
+#include "code_02059220.h"
+#include "code_0206b180.h"
+#include "code_02046644.h"
 struct Unk0204430c;
 struct Unk02044cc8;
 
@@ -41,19 +47,7 @@ extern "C" {
 void IC_InvalidateRange(void *a, u32 b);
 void DC_InvalidateRange(void *a, u32 b);
 void DC_StoreRange(const void *a, u32 b);
-void FS_GetOverlayFileID(FSFileID *a, FSOverlayInfo *b);
-u32 func_02046bb4(void);
-BOOL func_02059b68(u32 *a);
 struct Unk02044cc8;
-u32 func_02044cc8(Unk02044cc8 *self, s32 a);
-void func_02044418(Unk0204430c *a, u16 b);
-void * func_02044af8(s32 a, void *b, u32 c);
-void func_02063450(void);
-void func_020633d0(const void *a, u32 b, u32 c);
-void func_0206336c(void);
-void func_020632fc(void);
-void func_02063288(const void *a, u32 b, u32 c);
-void func_02063230(void);
 }
 
 void func_020045ec(void);

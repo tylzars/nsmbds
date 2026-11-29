@@ -1,11 +1,9 @@
 #include "code_0206b070.h"
+#include "code_0206a300.h"
+#include "code_0206a778.h"
+#include "code_0206a2f0.h"
 
-u32 FS_OpenFileFast(FSFile *file, FSFileID fileID);
-void FS_InitFile(FSFile *file);
-s32 func_0206a2f0(FSFile *file, void *dst, s32 len);
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-u32 FS_OpenFileDirect(FSFile *file, FSArchive *archive, u32 imageTop, u32 imageBottom, u32 fileIndex);
-u32 FS_CloseFile(FSFile *file);
 
 // Reads an overlay entry from the overlay table in ROM, then looks up where its file lies.
 u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *archive, u8 *base0, u32 size0,

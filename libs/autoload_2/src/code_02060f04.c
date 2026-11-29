@@ -1,11 +1,11 @@
 #include "code_02060f04.h"
 #include "registers.h"
+#include "code_02061d7c.h"
 
 extern Unk02094248 data_02094248;
 extern u16 data_02094240;
 
 extern void func_020668a4(u16 a, u16 b);
-extern void GX_VRAMCNT_SetLCDC_(u32 a);
 
 void func_02061958(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_04);

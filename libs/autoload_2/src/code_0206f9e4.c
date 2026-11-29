@@ -1,5 +1,12 @@
 #include "code_0206f9e4.h"
 #include "code_020657f0.h"
+#include "code_02066e98.h"
+#include "code_020659f8.h"
+#include "code_02068ad8.h"
+#include "code_02066a60.h"
+#include "code_0206dd08.h"
+#include "code_0206f558.h"
+#include "code_02070158.h"
 
 extern u16 data_02096b48;
 extern Unk0206f9e4 *data_02096b4c;
@@ -10,19 +17,12 @@ extern u32 data_02085730;
 
 extern void DC_InvalidateRange(void *a, u32 b);
 extern void DC_StoreRange(void *a, u32 b);
-extern void MI_CpuCopy8(void *a, void *b, u32 c);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void PXI_SetFifoRecvCallback(s32 a, void *b);
-extern void OS_InitMessageQueue(OSMessageQueue *a, OSMessage *b, s32 c);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern void WmClearFifoRecvFlag(void);
 extern void func_020689f0(void);
-extern void func_02066cd4(s32 a, void *b, s32 c, u32 d);
-extern void func_0206f558(void);
 extern void func_0206ddc8(void);
-extern s32 func_0206dd08(u32 *a);
-extern void func_02070424(u16 a, s32 b, s32 c);
 
 u16 func_0206fec4(void) {
     u32 b[3];
@@ -96,7 +96,7 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
         OS_SendMessage(&data_02096b50, p, 1);
     }
 
-    PXI_SetFifoRecvCallback(10, func_0206f558);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b))func_0206f558);
     return 0;
 }
 
@@ -111,7 +111,7 @@ s32 func_0206fc28(void) {
         return r;
     }
     WmClearFifoRecvFlag();
-    PXI_SetFifoRecvCallback(10, NULL);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b))NULL);
     data_02096b4c = NULL;
     data_02096b48 = 0;
     return 0;

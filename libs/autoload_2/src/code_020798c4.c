@@ -1,5 +1,7 @@
 #include "code_020798c4.h"
 #include "code_02072008.h"
+#include "code_02070158.h"
+#include "code_020708c4.h"
 
 extern Unk02078f50 *data_02098048;
 extern Unk0209804c *data_0209804c;
@@ -7,9 +9,6 @@ extern u32 data_02085768;
 
 extern void func_02078384(u16 a, s32 b);
 extern s32 func_02070f78(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
-extern s32 func_02070424(u16 a, WirelessMessageCallback b, void *c);
-extern s32 func_02070504(s32 a);
-extern s32 func_020708d4(WirelessMessageCallback a, u32 b);
 extern void func_0207a13c(void);
 extern u32 func_0207a1b0(void);
 extern void func_020045ec(void);
@@ -46,7 +45,7 @@ void func_020798c4(WirelessMessage *a) {
                 data_02098048->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(8, func_020708d4(func_020798c4, data_02085768));
+            func_02078384(8, func_020708d4((void (*)(void *))func_020798c4, data_02085768));
             return;
         case 8:
             if (a->mResultCode != 0) {

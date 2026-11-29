@@ -2,8 +2,8 @@
 #include "code_0206d704.h"
 #include "code_0206de50.h"
 #include "code_0206f53c.h"
+#include "code_0206dea4.h"
 
-s32 func_0206dea4(s32 *a);
 
 // non-matching: each early return is popeq {r4, r5, pc}, not popeq {r4, r5, lr} then bxeq lr;
 // moveq r0, #1 with streq r0, [r2] and strne r5, [r2] (also movne r0, #1 with strne and streq),
@@ -44,7 +44,7 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mYear);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = func_0206dea4(c);
+            c[3] = func_0206dea4((Unk0206dea4 *)c);
             break;
         case 1:
             c = data_0209623c.mUnk_08;
@@ -57,7 +57,7 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mWords[0] & 0xff);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = func_0206dea4(c);
+            c[3] = func_0206dea4((Unk0206dea4 *)c);
             c = data_0209623c.mUnk_0c;
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mHour);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mMinute);
