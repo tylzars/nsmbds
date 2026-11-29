@@ -1,0 +1,35 @@
+#pragma once
+
+#include "types.h"
+#include "ov129/unk_types.h"
+#include "ov129/code_020f4dec_ov129.h"
+
+extern void *data_ov127_020b3c44[];
+
+extern s32 data_ov129_02115a00[];
+extern s32 data_ov129_02115a14[];
+extern s32 data_ov129_02115a28[];
+extern s32 data_ov129_02115a3c[];
+extern s32 data_ov129_02115a50[];
+extern s32 data_ov129_02115aec[];
+extern s32 data_ov129_02115b10[];
+extern s32 data_ov129_02115b34[];
+extern s32 data_ov129_02115b58[];
+extern s32 data_ov129_02115ba0[];
+extern s32 data_ov129_02115bc4[];
+extern s32 data_ov129_02115be8[];
+extern s32 data_ov129_02115c0c[];
+
+extern s32 *data_ov129_0211aae0[];
+extern s32 *data_ov129_0211aaf4[];
+extern s32 *data_ov129_0211ab08[];
+extern s32 *data_ov129_0211ab1c[];
+extern s32 *data_ov129_0211ab30[];
+extern s32 *data_ov129_0211ab58[];
+
+extern void *data_ov129_0211ea98[];
+extern void *data_ov129_02120854[];
+
+extern Unk020f53e4Fn data_ov129_0212228c[];
+extern Unk020f53e4Fn data_ov129_021222a4[];
+extern Unk020f53e4Fn data_ov129_021222bc[];
