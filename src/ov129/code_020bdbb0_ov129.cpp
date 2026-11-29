@@ -402,7 +402,7 @@ void UnkStruct_020bf710::func_ov129_020bedac() {
 }
 
 void UnkStruct_020bf710::func_ov129_020bee8c() {
-    if (mUnk_64.mUnk_a0 == func_0205a70c(data_ov129_02121a34.mUnk_04, 0)) {
+    if (mUnk_64.mUnk_a0 == func_0205a70c((Unk0205a70c *) data_ov129_02121a34.mUnk_4, 0)) {
         if (mUnk_64.mUnk_90.func_0201fd1c(12) != 0 || mUnk_64.mUnk_90.func_0201fd1c(24) != 0) {
             func_ov129_020b9ca8(324, mUnk_18.mUnk_04);
         }

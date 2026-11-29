@@ -22,6 +22,7 @@ typedef void (UnkStruct_020bf710::*Unk020bf710Fn)();
 
 class UnkStruct_0209fd28D {
 public:
+    UnkStruct_0209fd28D();
     virtual UnkStruct_02039208 *func_v0() = 0;
     virtual UnkStruct_02039208 *func_v1() = 0;
     virtual BOOL func_v2() = 0;
@@ -38,10 +39,12 @@ public:
 
 class UnkStruct_02125378D {
 public:
+    UnkStruct_02125378D();
     virtual ~UnkStruct_02125378D();
     virtual void func_v2();
     virtual void func_v3(Vec3 *a);
     void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
+    BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
 
     /* 04 */ u8 pad_04[0x54];
     /* 58 */ Unk0205a094 *mUnk_58;
@@ -59,6 +62,8 @@ public:
     virtual UnkStruct_02039208 *func_v1();
     virtual BOOL func_v2();
     virtual s32 func_v3();
+    UnkStruct_020bf710();
+    ~UnkStruct_020bf710();
     UnkStruct_020391e8 func_ov129_020be07c();
     void func_ov129_020be0a4();
     void func_ov129_020be0f4();
@@ -80,8 +85,11 @@ public:
     void func_ov129_020befc0();
     void func_ov129_020bf08c();
     void func_ov129_020bf300();
+    void func_ov129_020bf31c();
     void func_ov129_020bf380(s32 a);
+    void func_ov129_020bf3a0();
     void func_ov129_020bf3ac();
+    void func_ov129_020bf3d4();
     void func_ov129_020bf4d4();
     BOOL func_ov129_020bf568(s32 a);
 
@@ -94,7 +102,7 @@ public:
     /* 48 */ s16 mUnk_48;
     /* 4a */ s16 mUnk_4a;
     /* 4c */ Unk020bf710Fn mUnk_4c;
-    /* 54 */ void *mUnk_54;
+    /* 54 */ Unk0204430c *mUnk_54;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ u8 pad_60[0x4];
@@ -121,6 +129,10 @@ extern Unk020bf710Fn data_ov129_02118770;
 extern Unk020bf710Fn data_ov129_02118808;
 extern Unk020bf710Fn data_ov129_021187f0;
 extern Unk020bf710Fn data_ov129_02118800;
+extern Unk020bf710Fn data_ov129_021187e8;
+extern Unk020bf710Fn data_ov129_021187d8;
+extern Unk020bf710Fn data_ov129_021187d0;
+extern Unk020bf710Fn data_ov129_02118820;
 extern Unk0205a70c **data_ov129_02118828[];
 
 extern s32 data_ov129_02118834[];

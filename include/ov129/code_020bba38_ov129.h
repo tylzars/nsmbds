@@ -21,6 +21,7 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
     void func_ov129_020bfa8c();
+    void func_ov129_020bfaa0(UnkStruct_020bba38 *a);
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ s16 mUnk_10;
@@ -41,9 +42,14 @@ public:
     void func_ov129_020bbb7c(UnkStruct_020391e8 *a, s16 b, s16 c);
     UnkStruct_020bba38();
     ~UnkStruct_020bba38();
+    void func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b);
+    void func_ov129_020bf8f0();
     void func_ov129_020bf920();
+    void func_ov129_020bf950();
     void func_ov129_020bf98c(UnkStruct_020bbea0 *a);
+    void func_ov129_020bf9d0(UnkStruct_020bbea0 *a);
     void func_ov129_020bf9e4(Unk020bbb7cA *a);
+    void func_ov129_020bfa50(u8 *a, s32 b, s32 c);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ UnkStruct_020bbea0 *mUnk_04[64];

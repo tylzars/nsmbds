@@ -5,6 +5,7 @@
 #include "main/code_02010d6c.h"
 #include "main/code_02022a50.h"
 #include "code_0205a70c.h"
+#include "code_0204430c.h"
 
 extern void *data_ov127_020b6ef0[];
 
@@ -50,11 +51,15 @@ extern Unk021214c4 *data_ov129_021214d4;
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *data_ov129_021219ac;
 
-typedef struct Unk02121a34 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ Unk0205a70c *mUnk_04;
-} Unk02121a34;
-extern Unk02121a34 data_ov129_02121a34;
+extern Unk0204430c data_ov129_02121a24;
+extern Unk0204430c data_ov129_02121a2c;
+extern Unk0204430c data_ov129_02121a34;
+extern Unk0204430c data_ov129_02121a3c;
+extern Unk0204430c data_ov129_02121a44;
+extern Unk0204430c data_ov129_02121a4c;
+extern Unk0204430c data_ov129_02121a54;
+extern Unk0204430c data_ov129_02121a5c;
+extern Unk0204430c data_ov129_02121a64;
 
 typedef struct Unk02121dfc {
     /* 00 */ s32 mUnk_00;
@@ -999,13 +1004,13 @@ extern Unk020b3870 *data_ov129_021219f4;
 
 extern void (*data_ov129_021219fc)(UnkStruct_020bf710 *a);
 
-extern s32 data_ov129_02121a00;
+extern Unk0205a70c *data_ov129_02121a00;
 
 extern Unk0205a70c *data_ov129_02121a04;
 
-extern s32 data_ov129_02121a0c;
+extern Unk0205a70c *data_ov129_02121a0c;
 
-extern s32 data_ov129_02121a10;
+extern Unk0205a70c *data_ov129_02121a10;
 
 extern Unk0205a70c *data_ov129_02121a14;
 
