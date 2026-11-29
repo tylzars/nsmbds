@@ -13,6 +13,9 @@ struct Unk0209da0c {
 
 extern s16 data_ov000_020c4ec8[];
 extern s16 data_ov000_020c4ed4[];
+extern s16 data_ov000_020c4ecc[];
+extern s16 data_ov000_020c1f3c[];
+extern Unk020abcfcB data_ov000_020c1fa8;
 extern s32 data_ov000_020c1f68[];
 extern s32 data_ov000_020cadac[];
 extern s16 data_02080304[];
