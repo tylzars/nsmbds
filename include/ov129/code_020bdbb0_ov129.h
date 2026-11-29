@@ -53,7 +53,7 @@ public:
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
     /* 9c */ u8 pad_9c[0x4];
     /* a0 */ void *mUnk_a0;
-    /* a4 */ u8 pad_a4[0x10];
+    /* a4 */ u8 pad_a4[0x8];
 };
 
 class UnkStruct_020bf710 : public UnkStruct_0209fd28D {
@@ -107,6 +107,7 @@ public:
     /* 5c */ s32 mUnk_5c;
     /* 60 */ u8 pad_60[0x4];
     /* 64 */ UnkStruct_02125378D mUnk_64;
+    /* 110 */ u8 pad_110[0x8];
 };
 
 extern Unk020bf710Fn data_ov129_02118818;
