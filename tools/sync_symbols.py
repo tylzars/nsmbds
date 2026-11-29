@@ -81,6 +81,46 @@ def name_taken(name: str, module: str, addr: int):
     return None
 
 
+_DEFINED: set = set()
+
+
+def defined_in_source(name: str) -> bool:
+    """Whether some .c/.cpp under src/ or libs/ defines name (by its Class::method spelling for a mangled method,
+    by Class plus a structor for a mangled structor). Unknown spellings count as defined (never renamed)."""
+    if not _DEFINED:
+        rx = re.compile(r"^(?:[A-Za-z_][^\n;=(]*?[\s\*&])?((?:\w+::)*~?\w+)\s*\([^;]*$", re.M)
+        for d in ("src", "libs"):
+            for p in (ROOT / d).rglob("*.c*"):
+                if p.suffix in (".c", ".cpp"):
+                    _DEFINED.update(rx.findall(p.read_text(errors="replace")))
+        _DEFINED.add("")
+    if not name.startswith("_Z"):
+        return name in _DEFINED
+    if (q := qualified(name)) is not None:
+        return q in _DEFINED
+    m = re.match(r"_ZN(\d+)(\w+)", name)
+    if m and re.fullmatch(r"(C[12]|D[012])E\w*", m.group(2)[int(m.group(1)):]):
+        cl = m.group(2)[:int(m.group(1))]
+        return f"{cl}::{cl}" in _DEFINED or f"{cl}::~{cl}" in _DEFINED
+    return True
+
+
+def qualified(mangled: str):
+    """The qualified name of a mangled function without its parameter types (`_ZN3Foo3barEi` -> `Foo::bar`,
+    `_Z3bari` -> `bar`); None for anything else, structors included (they are named by kind)."""
+    m = re.match(r"_Z(N?)", mangled)
+    if not m:
+        return None
+    i, parts = m.end(), []
+    while (n := re.match(r"\d+", mangled[i:])):
+        i += len(n.group(0)); parts.append(mangled[i:i + int(n.group(0))]); i += int(n.group(0))
+        if not m.group(1):
+            break
+    if not parts or (m.group(1) and mangled[i:i + 1] != "E"):
+        return None
+    return "::".join(parts)
+
+
 class Symbols:
     def __init__(self, module: str):
         LOADED[module] = self
@@ -118,7 +158,19 @@ class Symbols:
             # a placeholder in another C++ spelling (the mangled name of func_<this address> with other parameter
             # types: the signature was fixed) is still a placeholder: renamed without --force
             same_ph = lambda x: (m_ := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", x)) and int(m_.group(1), 16) == addr
-            if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name)):
+            # a compiler-numbered name (`__arraydtor$2978`, `@123`) follows the source's numbering: renamed too
+            numbered = lambda x: re.fullmatch(r"(.+\$|@)\d+", x)
+            renumbered = numbered(name) and numbered(new) and numbered(name).group(1) == numbered(new).group(1)
+            # the same function with other parameter types (its signature was fixed): renamed too
+            retyped = qualified(name) is not None and qualified(name) == qualified(new)
+            # a placeholder method of a class that is that class's constructor or destructor: renamed too
+            st_ = re.match(r"_ZN(\d+)", new)
+            structor = st_ and same_ph(name) and re.fullmatch(r"(C[12]|D[012])E\w*", new[st_.end() + int(st_.group(1)):]) \
+                and (qualified(name) or "").split("::")[0] == new[st_.end():st_.end() + int(st_.group(1))]
+            # a name no source defines any more (a lane renamed, retyped or re-classed the function): stale, renamed
+            stale = not defined_in_source(name)
+            if not ADDRESS_NAME.match(name) and not FORCE and not (name.startswith("_Z") and same_ph(name) and same_ph(new)) \
+                    and not renumbered and not retyped and not structor and not stale:
                 return f"CONFLICT: {addr:#010x} is already '{name}', source says '{new}' (use --force to rename)"
             if other := name_taken(new, self.module, addr):
                 return f"CONFLICT: '{new}' already names the symbol at {other}; rename that one first"
@@ -126,6 +178,17 @@ class Symbols:
             self.changed = True
             return f"rename {name} -> {new}"
         return f"MISSING: no symbol at {addr:#010x} for '{new}'"
+
+    def unname(self, addr: int, name: str) -> bool:
+        """Give the function at addr its placeholder back when it carries name (a structor twin's mate)."""
+        for i in self.by_addr.get(addr, []):
+            m = LINE.match(self.lines[i])
+            if m.group(1) == name:
+                ov = "" if self.module == "main" or not self.module.startswith("ov") else f"{self.module}_"
+                self.lines[i] = f"func_{ov}{addr:08x} {m.group(2)} addr:{m.group(3)}{m.group(4)}"
+                self.changed = True
+                return True
+        return False
 
     def insert_vtable(self, addr: int, new: str, interior: int) -> str:
         """C++ vtable symbols start 8 bytes before the address code uses; dsd only knows the latter."""
@@ -156,6 +219,11 @@ class Symbols:
     def save(self):
         if self.changed:
             self.path.write_text("\n".join(self.lines) + "\n")
+
+
+def weakish(bind) -> bool:
+    """STB_WEAK, or the processor-specific bind (14) mwcc gives the structor and vtable copies it emits."""
+    return bind == "STB_WEAK" or isinstance(bind, int) and bind >= 13
 
 
 def tu_text_range(obj: Path, module: str):
@@ -258,14 +326,35 @@ def main() -> None:
 
         rom_funcs = list(tables[a.module].functions())
         report = []
-        # In C++ code mwcc emits identical base-object (C2/D2) and complete-object (C1/D1) structors; a ROM keeps one
-        # copy, referenced under the complete-object name.
+        # In C++ code mwcc emits identical base-object (C2/D2) and complete-object (C1/D1) structors. The link drops
+        # the unreferenced ones, so a ROM keeps one copy (the complete-object name) or both (a derived class calls the
+        # base-object one). Identical functions of one object sit in the ROM in the object's order: when the unit has
+        # as many identical copies as the object defines, the n-th of them is the n-th address.
         names = {s.name for s in symtab.iter_symbols()}
+
+        def masked(sym):
+            data = elf.get_section(sym["st_shndx"]).data()
+            value, size = sym["st_value"] & ~1, sym["st_size"]
+            code = bytearray(data[value:value + size])
+            for r in relocs.get(sym["st_shndx"], []):
+                for k in range(4):
+                    if 0 <= r["r_offset"] - value + k < size:
+                        code[r["r_offset"] - value + k] = 0
+            # the same code calling or loading other symbols is not a copy: the targets are part of the key
+            tg = sorted((r["r_offset"] - value, symtab.get_symbol(r["r_info_sym"]).name)
+                        for r in relocs.get(sym["st_shndx"], []) if value <= r["r_offset"] < value + size)
+            return bytes(code), tuple(tg)
+
+        same: dict[tuple, list] = {}
+        for s_ in symtab.iter_symbols():
+            if s_["st_info"]["type"] == "STT_FUNC" and isinstance(s_["st_shndx"], int) and s_["st_size"]:
+                same.setdefault(masked(s_), []).append((s_["st_shndx"], s_["st_value"], s_.name))
+        twins = {n: sorted(g) for g in same.values() if len(g) > 1 for _, _, n in g}
+        binds = {s_.name: s_["st_info"]["bind"] for s_ in symtab.iter_symbols()}
+        sym_bind = binds.get
 
         for sym in symtab.iter_symbols():
             if sym["st_info"]["type"] != "STT_FUNC" or not isinstance(sym["st_shndx"], int) or sym["st_size"] == 0:
-                continue
-            if re.search(r"[CD]2E", sym.name) and re.sub(r"([CD])2E", r"\g<1>1E", sym.name) in names:
                 continue
             data = elf.get_section(sym["st_shndx"]).data()
             value, size = sym["st_value"] & ~1, sym["st_size"]
@@ -302,11 +391,15 @@ def main() -> None:
                 hits = [h for h in hits if h not in pinned]
                 # likewise an address that symbols.txt already names with a real mangled name (not a placeholder
                 # spelling of this address): a same-bytes copy of another class never renames it
+                tw_ = re.match(r"(_ZN\d+\w+?[CD])([12])Ev$", sym.name)
+                tw_mate = tw_ and tw_.group(1) + ("2" if tw_.group(2) == "1" else "1") + "Ev"
+
                 def real_named(h):
                     for i in tables[a.module].by_addr.get(h, []):
                         m_ = LINE.match(tables[a.module].lines[i])
                         n_ = m_.group(1) if m_ else ""
-                        if n_.startswith("_Z") and n_ != sym.name and not re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?[0-9a-f]{8}", n_):
+                        # the pair's own other name is not a reason: the twin step below settles which copy is which
+                        if n_.startswith("_Z") and n_ not in (sym.name, tw_mate) and not re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?[0-9a-f]{8}", n_):
                             return True
                     return False
                 hits = [h for h in hits if not real_named(h)]
@@ -326,7 +419,7 @@ def main() -> None:
                 # source's call targets are already known to be. A second run resolves thunks of new names.
                 def branches_agree(cand: int) -> bool:
                     for r in rels:
-                        if r["r_info_type"] not in (1, 10, 28, 29):
+                        if r["r_info_type"] not in (1, 2, 10, 28, 29):
                             continue
                         name = symtab.get_symbol(r["r_info_sym"]).name
                         known = tables[a.module].address_of(name)
@@ -335,6 +428,10 @@ def main() -> None:
                         if known is None:
                             continue
                         off = r["r_offset"] - value
+                        if r["r_info_type"] == 2:   # a pointer in the pool (a vtable: the same code, another class)
+                            if struct.unpack_from("<I", blob, cand - base + off)[0] - r["r_addend"] != known:
+                                return False
+                            continue
                         if r["r_info_type"] == 10:  # Thumb bl/blx pair
                             got = thumb_branch_target(blob, cand - base + off, cand + off)
                         else:
@@ -344,10 +441,61 @@ def main() -> None:
                             return False
                     return True
                 hits = [h for h in hits if branches_agree(h)] or hits
+            group = twins.get(sym.name)
+            xm = re.match(r"(_ZN\d+\w+?)([CD])([12])Ev$", sym.name)
+            mate = xm and xm.group(1) + xm.group(2) + ("2" if xm.group(3) == "1" else "1") + "Ev"
+            if group and xm and len(hits) > 1 and {n for _, _, n in group} == {sym.name, mate}:
+                # one class's identical complete-object and base-object structors (X1 and X2)
+                def resolved(cand: int) -> tuple:
+                    out = []
+                    for r in rels:
+                        off = r["r_offset"] - value
+                        if r["r_info_type"] == 2:
+                            out.append(struct.unpack_from("<I", blob, cand - base + off)[0])
+                        elif r["r_info_type"] in (1, 28, 29):
+                            o4 = off & ~3
+                            out.append(branch_target(struct.unpack_from("<I", blob, cand - base + o4)[0], cand + o4))
+                        elif r["r_info_type"] == 10:
+                            out.append(thumb_branch_target(blob, cand - base + off, cand + off))
+                    return tuple(out)
+                # another class's structors have the same code with other pointers: split the candidates by them
+                parts: dict[tuple, list] = {}
+                for h in sorted(hits):
+                    parts.setdefault(resolved(h), []).append(h)
+                cls = xm.group(1)
+                named = {addr for n_, addr, _ in rom_funcs if n_.startswith(cls)}
+
+                def slots(p_):   # the vtable the candidates store: its first two slots are D1 and D0
+                    return [struct.unpack_from("<I", blob, v - base + k)[0] for v in
+                            [struct.unpack_from("<I", blob, p_[0] - base + r["r_offset"] - value)[0]
+                             for r in rels if r["r_info_type"] == 2] if base <= v < base + len(blob) - 8 for k in (0, 4)]
+
+                pick = list(parts.values())
+                if len(pick) > 1:   # the class's other names tell the copies apart (at a candidate or in its vtable)
+                    pick = [p_ for p_ in pick if named & (set(p_) | set(slots(p_)))]
+                if len(pick) == 1 and len(pick[0]) == 2:
+                    p_ = pick[0]
+                    d1 = [x for x in slots(p_)[::2] if x in p_][:1]   # the copy in a vtable's D1 slot
+                    if xm.group(2) == "D" and d1:
+                        hits = [d1[0] if xm.group(3) == "1" else next(x for x in p_ if x != d1[0])]
+                    elif all(sym_bind(n) == "STB_GLOBAL" for _, _, n in group):
+                        # out-of-line structors sit in the object's order (inline ones do not)
+                        hits = [p_[[n for _, _, n in group].index(sym.name)]]
+                    if len(hits) == 1:   # settled: a mate's name on the wrong copy goes back to its placeholder
+                        other = next(x for x in p_ if x != hits[0])
+                        for ad, nm in ((hits[0], mate), (other, sym.name)):
+                            if tables[a.module].unname(ad, nm):
+                                report.append(f"{nm} @ {ad:#010x}: the other copy of the pair; placeholder back")
+                elif len(pick) == 1 and len(pick[0]) == 1:
+                    if xm.group(3) == "2":
+                        continue   # the link dropped this copy: the complete-object name has the one there is
+                    hits = pick[0]
+            elif group and re.search(r"[CD]2E", sym.name) and re.sub(r"([CD])2E", r"\g<1>1E", sym.name) in names:
+                continue
             if len(hits) > 1 and (emb := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", sym.name)):
                 # identical twins: a placeholder name (plain or inside a mangled name) carries its own address
                 hits = [h for h in hits if h == int(emb.group(1), 16)] or hits
-            if not hits and sym["st_info"]["bind"] == "STB_WEAK" and sym.name not in assumed:
+            if not hits and weakish(sym["st_info"]["bind"]) and sym.name not in assumed:
                 # a weak copy the compiler emits for an inline function (a class's inline virtual destructor): the
                 # real one lives in its own unit, lifted or not
                 report.append(f"{sym.name}: a weak compiler-emitted copy, left alone (its own unit names it)")
