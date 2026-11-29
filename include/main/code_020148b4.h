@@ -4,6 +4,7 @@
 #include "types.h"
 #include "code_02066e98.h"
 #include "code_02056c7c.h"
+#include "code_02065cb0.h"
 struct Unk02057268;
 
 struct Unk020148b4C {
@@ -186,10 +187,6 @@ extern Unk020148b4A data_0203c01c;
 extern Unk020148b4A data_0203bfbc;
 extern Unk020148b4A data_0203bfd4;
 extern Unk020148b4A data_0203c004;
-
-extern "C" {
-void DC_FlushRange(const void *address, s32 size);
-}
 
 void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
 void func_02014a30(void);

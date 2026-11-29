@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+#include "code_02065cb0.h"
 #include "main/code_02009560.h"
 #include "main/unk_types.h"
 #include "ov000/unk_types.h"
@@ -15,7 +16,6 @@
 
 class Unk020c356cA;
 typedef void (Unk020c356cA::*Unk020c356cFn)();
-
 
 extern u8 data_ov000_020cacc0[2];
 extern u8 data_ov000_020ca870;
@@ -46,8 +46,6 @@ extern u16 data_ov000_020c75e8[];
 extern Unk020c356cFn data_ov000_020cb8a0[76];
 extern Unk020c356cFn data_ov000_020cbb00[76];
 extern Unk020c356cFn data_ov000_020cb3e0[76];
-
-extern "C" void DC_FlushRange(const void *address, s32 size);
 
 void func_ov000_020b85fc(UnkStruct_020b5ad8 *a, s32 b, s32 c, u8 d, s32 e);
 s32 func_ov000_020b9900(UnkStruct_020b5ad8 *a, u8 *b, s32 c, s32 d);

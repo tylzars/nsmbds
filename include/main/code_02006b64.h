@@ -11,6 +11,8 @@
 #include "code_01ff9010.h"
 #include "code_02066e98.h"
 #include "code_02062530.h"
+#include "code_02065cb0.h"
+#include "code_020442dc.h"
 
 extern u8 data_02085a5c;
 extern u8 data_02085a64;
@@ -81,7 +83,6 @@ void func_02020444(u32 a, u32 b);
 void func_0202018c(s8 a, u32 b);
 void func_02020164(s8 a, u32 b);
 void func_0201df90(s32 a, s32 b, s32 c);
-void func_02044308(void *a, u32 b);
 void func_020068f0(u32 a);
 void func_02020628(void);
 void func_020066f8(void);
@@ -91,11 +92,8 @@ void func_020067dc(u32 a);
 void func_ov009_020cc5f8(void);
 void func_02007f70(void);
 void func_0200da60(void);
-void func_ov000_020ae7c0(s32 a);
 void func_0200dd94(void);
 void func_02019b6c(void);
-void DC_StoreRange(const void *address, u32 size);
-void DC_FlushRange(const void *address, s32 size);
 void func_02065c50(void);
 void func_02065c7c(void);
 

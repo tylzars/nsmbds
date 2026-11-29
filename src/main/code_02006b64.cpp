@@ -1,5 +1,6 @@
 #include "main/code_02006b64.h"
 #include "main/code_02025f18.h"
+#include "ov000/code_020adc74.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
@@ -31,28 +32,27 @@ void func_02007620(void) {
     }
 }
 
-void func_0200761c(void) {
-}
+void func_0200761c(void) {}
 
 void func_0200738c(void) {
     if ((data_02085bc0 & 3) == 1) {
         reg_G2_BG0OFS = (0x1ff & ((data_02085bf4[0] + data_02085c04[0]) >> 12)) |
-                               (0x01ff0000 & (((data_02085be4[0] + data_02085c14[0]) >> 12) << 16));
+                        (0x01ff0000 & (((data_02085be4[0] + data_02085c14[0]) >> 12) << 16));
     }
     if ((data_02085bc0 & 12) == 4) {
         reg_G2_BG1OFS = (0x1ff & ((data_02085bf4[1] + data_02085c04[1]) >> 12)) |
-                               (0x01ff0000 & (((data_02085be4[1] + data_02085c14[1]) >> 12) << 16));
+                        (0x01ff0000 & (((data_02085be4[1] + data_02085c14[1]) >> 12) << 16));
     }
     if ((data_02085bc0 & 48) == 16) {
         reg_G2_BG2OFS = (0x1ff & ((data_02085bf4[2] + data_02085c04[2]) >> 12)) |
-                               (0x01ff0000 & (((data_02085be4[2] + data_02085c14[2]) >> 12) << 16));
+                        (0x01ff0000 & (((data_02085be4[2] + data_02085c14[2]) >> 12) << 16));
     } else if ((data_02085bc0 & 48) == 32) {
         G2x_SetBGyAffine_(&reg_G2_BG2PA, data_02085bd4[2], data_02085bcc[2], data_02085bc4[2],
                           (data_02085bf4[2] + data_02085c04[2]) >> 12, (data_02085be4[2] + data_02085c14[2]) >> 12);
     }
     if ((data_02085bc0 & 192) == 64) {
         reg_G2_BG3OFS = (0x1ff & ((data_02085bf4[3] + data_02085c04[3]) >> 12)) |
-                               (0x01ff0000 & (((data_02085be4[3] + data_02085c14[3]) >> 12) << 16));
+                        (0x01ff0000 & (((data_02085be4[3] + data_02085c14[3]) >> 12) << 16));
     } else if ((data_02085bc0 & 192) == 128) {
         G2x_SetBGyAffine_(&reg_G2_BG3PA, data_02085bd4[3], data_02085bcc[3], data_02085bc4[3],
                           (data_02085bf4[3] + data_02085c04[3]) >> 12, (data_02085be4[3] + data_02085c14[3]) >> 12);
@@ -198,10 +198,11 @@ void func_02006ee8(void) {
     }
 }
 
-UnkStruct_02006ee4::~UnkStruct_02006ee4() {
-}
+UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
 
-// non-matching: m is `mvn r6, #0` in r6, not `mvn r7, #0` in r7; push {r4, r5, r6, lr} with no r7 and no sub sp, sp, #4 at entry; the data_ address ldr instructions after the func_0200a784 calls are in a different order; size 0x1e8 vs 0x1f0
+// non-matching: size, frame: m is `mvn r6, #0` in r6, not `mvn r7, #0` in r7; push {r4, r5, r6, lr} with no r7 and no
+// sub sp, sp, #4 at entry; the data_ address ldr instructions after the func_0200a784 calls are in a different order;
+// size 0x1e8 vs 0x1f0
 void func_02006cf4(void) {
     s32 m = -1;
 

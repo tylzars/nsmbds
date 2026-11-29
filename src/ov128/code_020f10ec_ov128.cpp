@@ -1,8 +1,8 @@
 #include "ov128/code_020f10ec_ov128.h"
 
-// non-matching: size, frame: v4 in case 1: mov r7, #0 before the first cmp r0, #0, not after ldrb r0, [r0]; str r3, [r1, #3120]
-// between its two ldrb loads; v4 in case 3: r0 with movne r0, #1, not r3 with mov r3, #0 before cmp r1, #0; size 0xb70
-// vs 0xb74
+// non-matching: size, frame: v4 in case 1: mov r7, #0 before the first cmp r0, #0, not after ldrb r0, [r0]; str r3,
+// [r1, #3120] between its two ldrb loads; v4 in case 3: r0 with movne r0, #1, not r3 with mov r3, #0 before cmp r1, #0;
+// size 0xb70 vs 0xb74
 BOOL UnkStruct_020ee5b0::func_vd6() {
     if (mUnk_b3 == 0) {
         mUnk_b2 = 1;
@@ -60,7 +60,7 @@ BOOL UnkStruct_020ee5b0::func_vd6() {
                 s32 v8 = func_02043b6c(mUnk_5c14.mUnk_08, mUnk_5c14.mUnk_04);
                 func_02045c28((Unk02039208 *) &v5, (s16) -v8);
                 v5.mUnk_08 *= 4;
-                func_02045c28((Unk02039208 *) &v5, v8);
+                ((void (*)(UnkStruct_020391e8 *, s32)) func_02045c28)(&v5, v8);
                 if (mUnk_5c14.mUnk_08 >= 0) {
                     if (v5.mUnk_08 > 0) {
                         v5.mUnk_08 = 0;
