@@ -234,6 +234,7 @@ public:
     void func_ov128_020d7ad0();
     void func_ov128_020d7b34(s32 a);
     void func_ov128_020d7be4();
+    void func_ov128_020d7e28();
     void func_ov128_020d8390();
     void func_ov128_020d8894();
     void func_ov128_020d89ec();

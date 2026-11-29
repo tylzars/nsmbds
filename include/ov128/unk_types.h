@@ -790,6 +790,8 @@ public:
     void func_ov127_0209e6a8(s32 a, s16 b, s16 *c);
     void func_ov127_0209e208(s16 a, s16 *b);
     BOOL func_ov127_0209e75c();
+    BOOL func_ov127_0209dfc4();
+    void func_ov127_0209e4cc(s16 a, s16 *b);
     BOOL func_ov127_0209e7d0();
     void func_ov127_0209e81c();
     void func_ov127_0209e8bc();
