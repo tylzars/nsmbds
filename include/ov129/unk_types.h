@@ -1618,6 +1618,13 @@ void func_ov130_02123588(s32 a);
 void func_ov130_021232a8(s32 a);
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
 void func_ov130_021346cc(u8 a, u8 b);
+void func_ov127_020a0050(void);
+void func_ov127_0209fff8(void);
+BOOL func_ov127_0209fd4c(void);
+void func_ov127_0209fdd4(void);
+void func_ov127_0209ff10(void);
+void func_ov127_020a027c(void *a, s32 b);
+BOOL func_ov127_020a0414(void *a, s32 b);
 
 typedef struct Unk021214d8 {
     /* 00 */ u32 mUnk_00;
