@@ -70,6 +70,6 @@ BOOL UnkStruct_02148a5c::func_ov048_02147f10() {
     for (u8 i = 0; i < 8; i++) {
         mUnk_488[i] = 0;
     }
-    func_ov048_021485f4(data_ov048_02148b80);
+    func_ov048_021485f4(&data_ov048_02148b80);
     return 1;
 }
