@@ -199,7 +199,7 @@ void UnkStruct_020dbc74::func_ov129_020dce8c(s32 a) {
 }
 
 void UnkStruct_020dbc74::func_ov129_020dcf8c(s32 a) {
-    BOOL v1 = mUnk_01fc < 0;
+    BOOL v1 = mUnk_01fc.mUnk_00 < 0;
     if (!v1) {
         return;
     }
