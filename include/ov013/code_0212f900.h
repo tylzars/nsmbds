@@ -9,6 +9,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a0500.h"
 #include "code_01ffbcac.h"
+#include "code_01ffbc3c.h"
 #include "code_01ffb720.h"
 #include "code_02043380.h"
 #include "code_0204430c.h"
@@ -322,11 +323,6 @@ void func_0202002c(s32 a);
 Unk02021bf0 *func_02022a04(u32 a);
 u32 func_0200e6f4(void);
 
-extern "C" {
-void func_01ffbc90(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
-}
 
 extern u16 data_ov013_0213b35c[3];
 extern u16 data_ov013_0213b364[3];
