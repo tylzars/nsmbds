@@ -35,6 +35,7 @@ public:
 class UnkStruct_0209ce28D {
 public:
     void func_ov127_0209ce28(Vec3 *a, s16 *b);
+    void func_ov127_0209dc5c();
 };
 
 class UnkStruct_02125378D {
