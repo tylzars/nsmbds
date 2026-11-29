@@ -52,6 +52,6 @@ void UnkStruct_020bc9b0::func_ov129_020bcaf0(u8 a) {
     func_ov127_0209987c(25, mUnk_0e, mUnk_10 - 8, mUnk_08, -1, 0);
 }
 
-void UnkStruct_020bc9b0::func_ov129_020bcb58() {
+UnkStruct_020bc9b0::UnkStruct_020bc9b0() {
     mUnk_00 = -1;
 }

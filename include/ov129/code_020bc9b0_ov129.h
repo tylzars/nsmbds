@@ -6,10 +6,10 @@
 
 class UnkStruct_020bc9b0 {
 public:
+    UnkStruct_020bc9b0();
     void func_ov129_020bc9b0();
     void func_ov129_020bc9f4();
     void func_ov129_020bcaf0(u8 a);
-    void func_ov129_020bcb58();
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

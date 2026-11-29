@@ -414,7 +414,7 @@ UnkStruct_020b9698::UnkStruct_020b9698() {
 
 UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
-void func_ov129_020b97fc(void) {
+void func_ov129_020b97fc(UnkStruct_020b9698 *a) {
     void *p = func_020087f0(0xcd00);
     data_0208b590 = data_0208b590 | 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
@@ -431,7 +431,7 @@ void func_ov129_020b97fc(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_ov129_020b98cc(void) {
+void func_ov129_020b98cc(UnkStruct_020b9698 *a) {
     void *p = func_020087f0(0xcd00);
     data_0208b594 = data_0208b594 | 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x214;

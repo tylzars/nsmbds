@@ -1,0 +1,138 @@
+#include "ov129/code_020cc774_ov129.h"
+
+inline UnkStruct_020c970c::UnkStruct_020c970c() {}
+
+BOOL UnkStruct_020c970c::func_ov129_020cc774() {
+    func_ov129_020b98cc(this);
+    func_ov129_020b97fc(this);
+    void *v1 = func_020087f0(0xcd13);
+    void *v2 = func_020087f0(0xcd05);
+    void *v3 = func_020087f0(0xcd04);
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
+    func_02067258((const u8 *) v1, (u16 *) G2S_GetBG2CharPtr());
+    GXS_LoadBGPltt(v2, 0x1c0, 0x40);
+    func_020636f4(v3, 0, 0x800);
+    func_020087c0(v1);
+    func_020087c0(v2);
+    func_020087c0(v3);
+    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG2OFS = 0x1d80000;
+    func_02023b44(0, -0x28);
+    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 24, 14, 4);
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
+    data_0208b594 = 17;
+    data_0208b590 = 24;
+    void *v4 = func_020087f0(0xe101);
+    void *v5 = func_020087f0(0xe100);
+    void *v6 = func_020087f0(0xe101);
+    void *v7 = func_020087f0(0xe100);
+    func_02067258((const u8 *) v4, (u16 *) 0x6400000);
+    GX_LoadOBJPltt(v5, 0, 0x100);
+    func_02067258((const u8 *) v6, (u16 *) 0x6600000);
+    GXS_LoadOBJPltt(v7, 0, 0x100);
+    func_020087c0(v4);
+    func_020087c0(v5);
+    func_020087c0(v6);
+    func_020087c0(v7);
+    reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
+    mUnk_c0.func_ov127_0209dc5c();
+    if (mUnk_97c.func_ov127_0209ec2c() == 0) {
+        return 0;
+    }
+    for (s32 i = 0; i < 4; i++) {
+        mUnk_8250[i] = 30;
+    }
+    mUnk_8300 = 0;
+    mUnk_8220 = 0;
+    mUnk_8342 = 1;
+    data_ov129_02118560 = 128;
+    data_ov129_0211856c = 160;
+    mUnk_820c.func_ov129_020bcaf0(mUnk_bc);
+    func_v19(-1);
+    return 1;
+}
+
+void UnkStruct_020c984c::func_ov129_020cca04(UnkStruct_020391e8 *a, s32 b) {
+    mUnk_70.mUnk_04 = a->mUnk_04;
+    mUnk_70.mUnk_08 = a->mUnk_08;
+    mUnk_60 = b;
+    s32 v1 = mUnk_60;
+    s32 v2 = (mUnk_70.mUnk_08 - mUnk_54.mUnk_08) / v1;
+    mUnk_64.mUnk_04 = (mUnk_70.mUnk_04 - mUnk_54.mUnk_04) / v1;
+    mUnk_64.mUnk_08 = v2;
+}
+
+void UnkStruct_020c984c::func_v3() {
+    if (mUnk_60 <= 0) {
+        return;
+    }
+    mUnk_60--;
+    if (mUnk_60 == 0) {
+        mUnk_54.mUnk_04 = mUnk_70.mUnk_04;
+        mUnk_54.mUnk_08 = mUnk_70.mUnk_08;
+        mUnk_64.mUnk_04 = 0;
+        mUnk_64.mUnk_08 = 0;
+        return;
+    }
+    mUnk_54.mUnk_04 = mUnk_54.mUnk_04 + mUnk_64.mUnk_04;
+    mUnk_54.mUnk_08 = mUnk_54.mUnk_08 + mUnk_64.mUnk_08;
+}
+
+void UnkStruct_020c984c::func_v4() {
+    mUnk_4c = 0x400;
+    mUnk_54.mUnk_04 = mUnk_04.mUnk_04;
+    mUnk_54.mUnk_08 = mUnk_04.mUnk_08;
+    mUnk_60 = 0;
+    mUnk_64.mUnk_04 = 0;
+    mUnk_64.mUnk_08 = 0;
+    mUnk_70.mUnk_04 = mUnk_04.mUnk_04;
+    mUnk_70.mUnk_08 = mUnk_04.mUnk_08;
+    mUnk_50 = 1;
+}
+
+UnkStruct_020391e8 UnkStruct_020c984c::func_v0() {
+    if (mUnk_44 == data_020887f0) {
+        return mUnk_04;
+    }
+    return mUnk_54;
+}
+
+void UnkStruct_020ccb58::func_ov129_020ccb58(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
+    mUnk_00.mUnk_04 = a->mUnk_04;
+    mUnk_00.mUnk_08 = a->mUnk_08;
+    s32 v1 = (b->mUnk_08 - a->mUnk_08) / c;
+    mUnk_0c.mUnk_04 = (b->mUnk_04 - a->mUnk_04) / c;
+    mUnk_0c.mUnk_08 = v1;
+    mUnk_18 = c;
+    mUnk_1c = 1;
+}
+
+void UnkStruct_020ccb58::func_ov129_020ccbc8() {
+    if (mUnk_1c == 0) {
+        return;
+    }
+    func_ov129_020b9194(mUnk_00.mUnk_04 / 0x1000, mUnk_00.mUnk_08 / 0x1000, -1, -1);
+}
+
+void UnkStruct_020ccb58::func_ov129_020ccc14() {
+    if (mUnk_1c == 0) {
+        return;
+    }
+    mUnk_00.mUnk_04 = mUnk_00.mUnk_04 + mUnk_0c.mUnk_04;
+    mUnk_00.mUnk_08 = mUnk_00.mUnk_08 + mUnk_0c.mUnk_08;
+    mUnk_18--;
+    if (mUnk_18 <= 0) {
+        mUnk_1c = 0;
+    }
+}
+
+void UnkStruct_020ccb58::func_ov129_020ccc60() {
+    mUnk_1c = 0;
+}
+
+UnkStruct_020c970c *func_ov129_020ccc6c(void) {
+    return new UnkStruct_020c970c();
+}
+
+UnkStruct_020c984c::UnkStruct_020c984c() : mUnk_54(0), mUnk_64(0), mUnk_70(0) {}
