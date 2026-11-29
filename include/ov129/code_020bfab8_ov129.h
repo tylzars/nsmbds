@@ -4,6 +4,7 @@
 #include "ov129/unk_types.h"
 #include "main/code_0200e73c.h"
 #include "main/code_0200f3d8.h"
+#include "main/code_0202509c.h"
 
 struct Unk020bfab8A {
     /* 00 */ s32 mUnk_00;
@@ -38,6 +39,8 @@ struct Unk020bfab8B {
 
 class UnkStruct_020bfab8 {
 public:
+    UnkStruct_020bfab8();
+    virtual ~UnkStruct_020bfab8();
     BOOL func_ov129_020bfab8();
     BOOL func_ov129_020bfb0c(s32 a);
     u8 func_ov129_020bfb78(s32 a);
@@ -59,16 +62,24 @@ public:
     void func_ov129_020c047c();
     void func_ov129_020c04c0(s32 a, s32 b, s32 c);
     void func_ov129_020c0530(s32 a, s32 b, s32 c);
+    void func_ov129_020c05a0(s32 a, s32 b, s32 c);
+    void func_ov129_020c0610(s32 a, s32 b, s32 c);
+    s32 func_ov129_020c0680(s32 a);
+    void func_ov129_020c06dc();
+    void func_ov129_020c0afc();
+    void func_ov129_020c0b14();
+    void func_ov129_020c0b54();
 
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ Unk020bfab8A mUnk_18[4];
     /* 68 */ Unk020bfab8B mUnk_68[4];
-    /* c8 */ u8 pad_c8[0x8];
+    /* c8 */ s32 mUnk_c8;
+    /* cc */ s32 mUnk_cc;
     /* d0 */ u8 mUnk_d0;
-    /* d1 */ u8 pad_d1[0x3];
+    /* d1 */ s8 mUnk_d1;
+    /* d2 */ u8 pad_d2[0x2];
     /* d4 */ s32 mUnk_d4;
     /* d8 */ s32 mUnk_d8;
     /* dc */ s32 mUnk_dc;

@@ -125,10 +125,10 @@ void UnkStruct_020bfab8::func_ov129_020bfe38() {
     if (mUnk_f8 == 0) {
         return;
     }
-    mUnk_0c = mUnk_0c + mUnk_10;
+    mUnk_04.mUnk_08 = mUnk_04.mUnk_08 + mUnk_10;
     mUnk_10 = mUnk_10 + 512;
-    if (mUnk_0c >= mUnk_14) {
-        mUnk_0c = mUnk_14;
+    if (mUnk_04.mUnk_08 >= mUnk_14) {
+        mUnk_04.mUnk_08 = mUnk_14;
         mUnk_f8 = 0;
     }
 }

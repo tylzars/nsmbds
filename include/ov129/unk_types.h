@@ -16,6 +16,14 @@ extern Unk0211891c data_ov129_0211891c;
 
 extern void *data_ov129_0211bc44[];
 
+extern void *data_ov129_0211d498[];
+
+extern void *data_ov129_0211d408[];
+
+extern s32 data_ov129_02114fb4[];
+
+extern Vec3 data_ov129_02114fdc;
+
 typedef struct Unk0211e988 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -247,26 +255,6 @@ public:
 };
 
 class UnkStruct_020bf710;
-
-class UnkStruct_020c0b74 {
-public:
-    UnkStruct_020c0b74();
-    virtual ~UnkStruct_020c0b74();
-};
-
-class UnkStruct_020c3294 {
-public:
-    UnkStruct_020c3294();
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual s32 func_v2();
-    virtual s32 func_v3();
-    virtual void func_v4();
-
-    /* 04 */ u8 pad_04[0x90];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-};
 
 class UnkStruct_020c984c {
 public:
