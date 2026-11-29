@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "main/unk_types.h"
+#include "main/code_0200bed4.h"
+#include "main/code_0200a234.h"
+#include "main/code_020018ec.h"
+#include "main/code_02018b1c.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a0500.h"
@@ -12,15 +16,10 @@ class UnkStruct_0209a0f4;
 typedef struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
 } Unk020ca8f4;
 extern Unk020ca8f4 data_ov000_020ca8f4;
-
-typedef struct Unk0216e358 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4c];
-    /* 50 */ s32 mUnk_50;
-} Unk0216e358;
-extern Unk0216e358 data_ov054_0216e358;
 
 typedef struct Unk0217199c {
     /* 000 */ u8 pad_000[0x8c0];
@@ -859,36 +858,113 @@ public:
     /* 47e */ u8 pad_47e[0x2];
 };
 
+typedef struct Unk0216e294 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u16 t : 10;
+    /* 04 */ u16 p : 2;
+    /* 04 */ u16 l : 4;
+    /* 06 */ u16 mUnk_06;
+} Unk0216e294;
+
+class UnkStruct_0215fe4c;
+typedef BOOL (UnkStruct_0215fe4c::*Unk0215fe4cFn)();
+typedef void (UnkStruct_0215fe4c::*Unk0215fe4cFnB)(UnkStruct_02039208 *a, s32 b);
+
+typedef struct Unk0215fe4cA {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+} Unk0215fe4cA;
+
+typedef struct Unk021718b8 {
+    /* 00 */ Unk0215fe4cFn mUnk_00;
+    /* 08 */ Unk0215fe4cFn mUnk_08;
+} Unk021718b8;
+
 class UnkStruct_0215fe4c : public UnkStruct_0204d23c {
 public:
+    static void *operator new(unsigned long size) {
+        return UnkStruct_0201325c::operator new(size);
+    }
+    static void operator delete(void *p) {
+        UnkStruct_0201325c::operator delete(p);
+    }
     UnkStruct_0215fe4c();
     virtual s32 func_v0();
-    virtual s32 func_v2(s32 a);
     virtual s32 func_v3();
     virtual s32 func_v6();
     virtual s32 func_v9();
+    virtual ~UnkStruct_0215fe4c();
+    void func_ov054_0215f400();
+    void func_ov054_0215f5a0(UnkStruct_02039208 *a, s32 b);
+    void func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b);
+    void func_ov054_0215f62c(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c);
+    void func_ov054_0215f6d8();
+    void func_ov054_0215f710();
+    BOOL func_ov054_0215f748();
+    void func_ov054_0215f794();
+    void func_ov054_0215f7e4();
+    void func_ov054_0215f92c();
+    BOOL func_ov054_0215f964();
+    void func_ov054_0215f974();
+    BOOL func_ov054_0215f9dc();
+    void func_ov054_0215fa0c(s32 a);
+    void func_ov054_0215fa4c(s32 a);
+    BOOL func_ov054_0215fabc();
+    void func_ov054_0215fb2c();
+    void func_ov054_0215fc74();
 
     /* 54 */ u8 pad_54[0x8];
     /* 5c */ s16 mUnk_5c;
     /* 5e */ s16 mUnk_5e;
     /* 60 */ s16 mUnk_60;
     /* 62 */ s16 mUnk_62;
-    /* 64 */ u8 pad_64[0x14];
+    /* 64 */ Unk0215fe4cA mUnk_64[5];
     /* 78 */ s16 mUnk_78;
     /* 7a */ s16 mUnk_7a;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 pad_7d[0x1];
     /* 7e */ u16 mUnk_7e;
-    /* 80 */ u16 mUnk_80;
-    /* 82 */ u8 pad_82[0x12];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[0x8];
+    /* 80 */ s16 mUnk_80;
+    /* 82 */ s16 mUnk_82;
+    /* 84 */ s16 mUnk_84;
+    /* 86 */ u8 mUnk_86;
+    /* 87 */ u8 mUnk_87;
+    /* 88 */ s8 mUnk_88;
+    /* 89 */ u8 pad_89[0x3];
+    /* 8c */ Unk0215fe4cFn mUnk_8c;
+    /* 94 */ Unk0215fe4cFn mUnk_94;
+    /* 9c */ Unk0215fe4cFnB mUnk_9c;
+};
+
+typedef struct Unk0215fed0A {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+} Unk0215fed0A;
+
+class UnkStruct_0215fed0 : public UnkStruct_02018b68 {
+public:
+    void func_ov054_0215fed0(UnkStruct_02039208 *a);
+    void func_ov054_02160118();
+    void func_ov054_0216016c();
+
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x30];
+    /* 40 */ Unk0215fed0A mUnk_40[15];
+    /* f4 */ s32 mUnk_f4[15];
+    /* 130 */ Unk0215fed0A *mUnk_130;
+    /* 134 */ u8 mUnk_134;
 };
 
 extern u16 data_ov054_02171898;
 
-extern s32 data_ov054_021718a4;
-
-typedef struct Unk0216e294 Unk0216e294;
-extern Unk0216e294 *data_ov054_0216e294;
+extern UnkStruct_0215fe4c *data_ov054_021718a4;
+extern Unk0215fe4cFn data_ov054_021718a8[2];
+extern Unk021718b8 data_ov054_021718b8[5];
+extern Unk0215fe4cFnB data_ov054_0216e2a0;
+extern Unk0215fe4cFnB data_ov054_0216e2d8;
+extern Unk0200bed4A *data_ov054_0216e294;
+extern Unk0200bed4A *data_ov054_0216e298;
+extern Unk0200bed4A *data_ov054_0216e29c;
+extern Unk0216e294 *data_ov054_0216e358[];

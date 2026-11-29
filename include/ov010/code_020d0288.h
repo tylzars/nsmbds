@@ -139,7 +139,7 @@ public:
 };
 
 Unk0204ccec *func_ov010_020d0cec(UnkStruct_02039208 *a);
-void func_ov010_020d0d18(UnkStruct_02039208 *a, UnkStruct_020391e8 *b);
+void func_ov010_020d0d18(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
 void func_ov010_020d0984(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 UnkStruct_020cf544 *func_ov010_020d0aac(void);
 BOOL func_ov010_020d060c(UnkStruct_020cf544 *a, u16 b);

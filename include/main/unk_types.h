@@ -293,7 +293,6 @@ public:
     virtual s32 func_v13(s32 a, s32 b);
     virtual s32 func_v14(s32 a, s32 b);
     virtual s32 func_v15();
-    virtual s32 func_v16() = 0;
     virtual ~UnkStruct_0204d23c();
 
     /* 04 */ s32 mUnk_04;

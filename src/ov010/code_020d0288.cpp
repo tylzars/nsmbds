@@ -240,7 +240,7 @@ Unk0204ccec *func_ov010_020d0cec(UnkStruct_02039208 *a) {
     return func_ov000_020a0b64(0x1f, 0x12, a, 0, 0, 0);
 }
 
-void func_ov010_020d0d18(UnkStruct_02039208 *a, UnkStruct_020391e8 *b) {
+void func_ov010_020d0d18(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
     UnkStruct_020d0be4 *v1 = (UnkStruct_020d0be4 *) func_ov000_020a0b64(0x1f, 0x1487, a, 0, 0, 0);
     if (v1 == 0) {
         return;
