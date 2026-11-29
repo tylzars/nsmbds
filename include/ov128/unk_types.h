@@ -310,7 +310,10 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0x10];
+    /* 6c */ u8 mUnk_6c;
+    /* 6d */ u8 pad_6d[0x3];
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ u8 pad_74[0x8];
     /* 7c */ s32 mUnk_7c;
 };
 
@@ -843,6 +846,8 @@ public:
 
 extern s16 data_ov128_020fb340;
 
+extern s16 data_ov128_020fb344;
+
 extern s16 data_ov128_020fb348;
 
 extern s32 data_ov128_020fe3bc;
@@ -971,9 +976,25 @@ extern s16 data_ov128_021060e0;
 
 extern UnkStruct_020db4a4 *data_ov128_021060e4;
 
-extern s32 data_ov128_021064f0;
+extern UnkStruct_020d4b9c *data_ov128_021064e8;
+
+extern UnkStruct_020d4b9c *data_ov128_021064f0;
+
+extern u32 data_ov128_021064f4;
 
 extern s32 data_ov128_021064f8;
+
+extern s32 data_ov128_021006c4;
+
+extern u16 data_ov128_020fbbf8[];
+
+extern void *data_ov128_02101544;
+
+extern void *data_ov128_0210152c[];
+
+extern void *data_ov127_020b38d0;
+
+extern void *data_ov127_020b387c;
 
 extern s32 data_ov128_020fb2cc;
 
@@ -1062,8 +1083,7 @@ extern s32 data_ov128_02105ee0;
 
 extern s32 data_ov128_021060fc;
 
-typedef struct Unk021064ec Unk021064ec;
-extern Unk021064ec *data_ov128_021064ec;
+extern s32 data_ov128_021064ec;
 
 typedef struct Unk0210658c Unk0210658c;
 extern Unk0210658c *data_ov128_0210658c;
