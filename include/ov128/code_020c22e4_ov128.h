@@ -88,7 +88,7 @@ void func_ov127_020a4c58(s32 a, void **b);
 u32 func_ov127_020988f0(u32 a, u32 b);
 void func_ov128_020ed810(void);
 void func_ov128_020ed824(void);
-void func_ov128_020c39d8(void *a, s16 *b, s16 *c);
+void func_ov128_020c39d8(UnkStruct_020c2740 *a, s16 *b, s16 *c);
 extern u8 data_ov128_021057c8[];
 
 typedef struct Unk02105afc {
