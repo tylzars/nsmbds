@@ -29,6 +29,10 @@ class UnkStruct_020ee5b0;
 typedef void (UnkStruct_020ee5b0::*Unk020ee5b0Fn)(s32);
 extern Unk020ee5b0Fn data_ov128_0210651c[];
 extern Unk020ee5b0Fn data_ov128_0210654c[];
+extern Unk020ee5b0Fn data_ov128_02106534[];
+extern Unk020ee5b0Fn data_ov128_0210656c[];
+extern u8 data_ov128_020fbc18[];
+extern s32 data_ov128_020fbc20[];
 extern u8 data_ov128_020fbc1c[];
 
 typedef struct Unk020f239c {
@@ -40,7 +44,8 @@ typedef struct Unk020f239c {
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x2];
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 mUnk_1b;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 mUnk_1e;
@@ -92,6 +97,10 @@ public:
     BOOL func_ov128_020f1f10();
     void func_ov128_020f075c();
     void func_ov128_020efe70();
+    void func_ov128_020f2db4(s32 a);
+    void func_ov128_020f2ec0(s32 a);
+    void func_ov128_020f2f0c(s32 a);
+    void func_ov128_020f2f74();
     void func_ov128_020f3050();
     void func_ov128_020f239c();
     void func_ov128_020f2434(s32 a);

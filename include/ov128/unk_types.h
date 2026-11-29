@@ -256,6 +256,7 @@ extern u16 data_ov128_020ff48c[];
 extern u8 data_ov128_020ff538[];
 extern u8 data_ov128_020ff574[];
 extern void *data_ov127_020b4974[];
+extern void *data_ov127_020b4a60[];
 void func_ov130_02135230(void *a, s32 b);
 void func_ov130_02123588(s32 a);
 void func_ov130_021235d0(void);
@@ -1086,11 +1087,9 @@ extern s32 data_ov128_021060fc;
 
 extern s32 data_ov128_021064ec;
 
-typedef struct Unk0210658c Unk0210658c;
-extern Unk0210658c *data_ov128_0210658c;
+extern s32 data_ov128_0210658c;
 
-typedef struct Unk02106590 Unk02106590;
-extern Unk02106590 *data_ov128_02106590;
+extern s32 data_ov128_02106590;
 
 typedef struct Unk020ce2dcA {
     /* 00 */ s32 mUnk_00;
