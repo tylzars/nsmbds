@@ -1,0 +1,11 @@
+#pragma once
+
+#include "types.h"
+#include "ov048/unk_types.h"
+#include "main/code_02009560.h"
+#include "code_0204430c.h"
+#include "code_01ffef50.h"
+#include "main/code_02003bf8.h"
+
+BOOL func_ov048_02147bfc(void);
+UnkStruct_02148934 *func_ov048_02147c20(void);
