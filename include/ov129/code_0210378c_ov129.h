@@ -123,6 +123,7 @@ public:
     void func_ov129_021084b4(s32 a);
     void func_ov129_0210851c();
     virtual s32 func_vd3();
+    virtual s32 func_vd6();
     virtual s32 func_vd9();
     virtual void func_v19(s32 a);
     virtual s32 func_v23();

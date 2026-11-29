@@ -102,6 +102,7 @@ public:
     void func_ov129_0210de2c();
     void func_ov129_0210defc();
     void func_ov129_0210df6c();
+    void func_ov129_0210dfb8();
     void func_ov129_0210e684();
     void func_ov129_0210e6a4();
     void func_ov129_0210e790();
@@ -147,6 +148,7 @@ extern Unk0210d5ccFn data_ov129_0211b810;
 extern Unk0210d5ccFn data_ov129_0211b818;
 extern Unk0210d5ccFn data_ov129_0211b820;
 extern Unk0210d5ccFn data_ov129_0211b828;
+extern Unk0210d5ccFn data_ov129_0211b830;
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 extern void *data_ov129_0212149c[];
