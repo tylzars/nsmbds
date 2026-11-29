@@ -1060,27 +1060,33 @@ public:
     /* 2c */ void *mUnk_2c;
 };
 
+class UnkStruct_020ee93c;
+
 class UnkStruct_020ee918 {
 public:
     UnkStruct_020ee918();
+    ~UnkStruct_020ee918();
     virtual void func_v0();
-    virtual s32 func_v1();
+    virtual void func_v1(s32 a);
+    void func_ov129_020ef648(UnkStruct_020ee918 *a);
+    void func_ov129_020ef698();
+    BOOL func_ov129_020ef810(UnkStruct_020ee918 *a);
+    void func_ov129_020ef8b4(void *a, s32 b);
+    void func_ov129_020efb4c(s32 a);
 
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u8 pad_10[0x10];
-    /* 20 */ void *mUnk_20;
-    /* 24 */ void *mUnk_24;
-    /* 28 */ u8 pad_28[0x4];
-    /* 2c */ void *mUnk_2c;
-    /* 30 */ void *mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
+    /* 04 */ UnkStruct_020ee918 *mUnk_04;
+    /* 08 */ UnkStruct_020ee918 *mUnk_08;
+    /* 0c */ UnkStruct_020ee93c *mUnk_0c;
+    /* 10 */ UnkStruct_020391e8 mUnk_10;
+    /* 1c */ UnkStruct_020391e8 mUnk_1c;
+    /* 28 */ UnkStruct_020391e8 mUnk_28;
+    /* 34 */ s32 mUnk_34;
     /* 38 */ s16 mUnk_38;
     /* 3a */ s16 mUnk_3a;
     /* 3c */ u8 mUnk_3c;
     /* 3d */ u8 mUnk_3d;
     /* 3e */ u8 mUnk_3e;
+    /* 3f */ u8 mUnk_3f;
 };
 
 class UnkStruct_020fc778 {
@@ -1545,8 +1551,9 @@ extern s32 data_ov129_02121df4;
 
 extern s32 data_ov129_02121df8;
 
-typedef struct Unk021220f8 Unk021220f8;
-extern Unk021220f8 *data_ov129_021220f8;
+extern s32 data_ov129_021220f8;
+extern void *data_ov129_0212213c[];
+extern u16 data_ov129_0211a7a0[];
 
 typedef struct Unk02122510 Unk02122510;
 extern Unk02122510 *data_ov129_02122510;

@@ -30,6 +30,7 @@ extern void *data_ov127_020b4aa4[];
 
 class UnkStruct_020ec318 {
 public:
+    UnkStruct_020ec318();
     ~UnkStruct_020ec318();
     void func_ov129_020ed778();
     BOOL func_ov129_020ed83c(s32 a);
@@ -43,12 +44,18 @@ public:
 
     /* 00 */ UnkStruct_020391e8 mUnk_00;
     /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ u8 pad_18[0x8];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ UnkStruct_020030d8 mUnk_20[3];
     /* 44 */ UnkStruct_020030d8 mUnk_44[3];
-    /* 68 */ u8 pad_68[0x4];
+    /* 68 */ s32 mUnk_68;
     /* 6c */ UnkStruct_020391e8 mUnk_6c;
-    /* 78 */ u8 pad_78[0x14];
+    /* 78 */ s32 mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+    /* 80 */ s32 mUnk_80;
+    /* 84 */ s32 mUnk_84;
+    /* 88 */ u8 mUnk_88;
+    /* 89 */ u8 pad_89[0x3];
 };
 
 class UnkStruct_020ecfd8 {
@@ -68,6 +75,7 @@ public:
 
 class UnkStruct_020ec36c {
 public:
+    UnkStruct_020ec36c();
     ~UnkStruct_020ec36c();
     void func_ov129_020ed408(s32 a);
     void func_ov129_020ed410();
@@ -113,6 +121,7 @@ extern Unk020ec240Fn data_ov129_0211a68c;
 
 class UnkStruct_020ec240 : public UnkStruct_020b9698 {
 public:
+    UnkStruct_020ec240();
     virtual ~UnkStruct_020ec240();
     virtual s32 func_vd6();
     virtual s32 func_vd9();
