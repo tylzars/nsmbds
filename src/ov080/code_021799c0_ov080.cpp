@@ -573,3 +573,18 @@ BOOL UnkStruct_ov080_021799c0::func_ov080_0217ad58() {
     }
     return TRUE;
 }
+
+Unk021799c0Fn data_ov080_0217daa0 = &UnkStruct_ov080_021799c0::func_ov080_0217b190;
+Unk021799c0Fn data_ov080_0217db08 = &UnkStruct_ov080_021799c0::func_ov080_0217b104;
+Unk021799c0Fn data_ov080_0217db00 = &UnkStruct_ov080_021799c0::func_ov080_0217b068;
+Unk021799c0Fn data_ov080_0217daf8 = &UnkStruct_ov080_021799c0::func_ov080_0217afc4;
+Unk021799c0Fn data_ov080_0217daf0 = &UnkStruct_ov080_021799c0::func_ov080_0217ad58;
+Unk021799c0Fn data_ov080_0217dae8 = &UnkStruct_ov080_021799c0::func_ov080_0217acd8;
+Unk021799c0Fn data_ov080_0217dae0 = &UnkStruct_ov080_021799c0::func_ov080_0217aa9c;
+Unk021799c0Fn data_ov080_0217dad8 = &UnkStruct_ov080_021799c0::func_ov080_0217a858;
+Unk021799c0Fn data_ov080_0217dad0 = &UnkStruct_ov080_021799c0::func_ov080_0217a764;
+Unk021799c0Fn data_ov080_0217dac8 = &UnkStruct_ov080_021799c0::func_ov080_0217a6c0;
+Unk021799c0Fn data_ov080_0217dac0 = &UnkStruct_ov080_021799c0::func_ov080_0217a4f8;
+Unk021799c0Fn data_ov080_0217dab8 = &UnkStruct_ov080_021799c0::func_ov080_0217a3c8;
+Unk021799c0Fn data_ov080_0217dab0 = &UnkStruct_ov080_021799c0::func_ov080_0217a2c8;
+Unk021799c0Fn data_ov080_0217daa8 = &UnkStruct_ov080_021799c0::func_ov080_0217a22c;

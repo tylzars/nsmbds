@@ -618,3 +618,5 @@ BOOL UnkStruct_0217bff0::func_ov080_0217c2bc() {
     }
     return TRUE;
 }
+
+Unk0217b918Fn data_ov080_0217db10 = &UnkStruct_0217b918::func_ov080_0217bad0;
