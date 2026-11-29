@@ -393,7 +393,8 @@ public:
     /* 3ef */ u8 mUnk_3ef;
     /* 3f0 */ u8 mUnk_3f0;
     /* 3f1 */ u8 mUnk_3f1;
-    /* 3f2 */ u8 pad_3f2[2];
+    /* 3f2 */ s8 mUnk_3f2;
+    /* 3f3 */ u8 pad_3f3;
 };
 
 class UnkStruct_02098c78 {

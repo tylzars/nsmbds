@@ -323,8 +323,6 @@ BOOL UnkStruct_02179398::func_ov071_021763ac() {
     return 1;
 }
 
-// non-matching: size: the first bl result added to #92 from r0 into r3 vs from r1 into ip after `mov r1, r0`, `ldr r1, [pc,
-// #164]` before `add r3, r0, #92` vs `ldr r0, [pc, #164]` after `mov r1, r0`; size 0xd0 vs 0xd4
 void UnkStruct_02179398::func_ov071_02176528() {
     u32 v1 = 0;
     u32 v2 = 0;
@@ -335,7 +333,7 @@ void UnkStruct_02179398::func_ov071_02176528() {
     v4.mUnk_08 = t->mUnk_08;
     v4.mUnk_0c = t->mUnk_0c;
     s32 v5 = (v4.mUnk_04 - mUnk_5c.mUnk_04) >> 12;
-    if (func_ov071_0217707c() == 0) {
+    if (func_ov071_0217707c((UnkStruct_020986e0 *) v3) == 0) {
         v1 = 2;
     } else if (v5 == 0) {
         v1 = 1;
