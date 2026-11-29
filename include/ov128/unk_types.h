@@ -152,6 +152,7 @@ void func_ov127_02098d3c(s32 a);
 void func_ov127_02098c8c(UnkStruct_020bb3b4 *a, s32 b);
 void func_ov127_0209987c(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
 void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
+void func_ov127_02099dfc(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 s32 func_ov127_02099ae0(void);
 BOOL func_ov127_02099720(s32 a);
 void func_ov127_020998f8(void);
