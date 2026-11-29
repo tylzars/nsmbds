@@ -1,8 +1,8 @@
 #include "code_020721ac.h"
 #include "code_0206f9e4.h"
+#include "code_02065cb0.h"
 
 s32 func_0206fae4(u32 id, u16 paramNum, ...);
-void DC_StoreRange(const void *address, u32 size);
 s32 WMi_CheckIdle(void);
 
 // Sets the WEP mode (0 to 3) and key (command 20). Needs state 2 or later; the key is required for a mode above 0.

@@ -8,6 +8,7 @@
 #include "code_02068ad8.h"
 #include "code_02067258.h"
 #include "code_0206f010.h"
+#include "code_02065cb0.h"
 
 extern Unk0206dfdc data_020962e0;
 extern u8 data_02096280[];
@@ -25,10 +26,6 @@ extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_WakeupThread(void *a);
 extern void MI_StopDma(u32 a);
 extern u32 func_0206621c(void);
-extern void DC_FlushRange(void *a, s32 b);
-extern void DC_InvalidateRange(void *a, s32 b);
-extern void DC_StoreRange(void *a, s32 b);
-extern void IC_InvalidateRange(void *a, s32 b);
 extern void func_02065d0c(void);
 extern void func_01ffa6f0(u32 a, void (*b)(void));
 extern void func_0206f1fc(void *a);

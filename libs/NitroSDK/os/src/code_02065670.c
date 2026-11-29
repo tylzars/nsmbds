@@ -1,11 +1,10 @@
 #include "code_02065670.h"
+#include "code_01ffa438.h"
+#include "code_02063ff8.h"
 
 s32 func_02064120(u16 lockID);
 s32 func_02064140(u16 lockID);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 u16 func_02064080(OSLockWord *lockp);
-s32 OS_GetLockID(void);
 
 // Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until func_02064140 has been called
 // (it is when func_02064120 returns 0). The result has bit 24 set when two words at fixed addresses are

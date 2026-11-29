@@ -6,6 +6,8 @@
 #include "code_020685a8.h"
 #include "code_02055b08.h"
 #include "code_02065a28.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0205f7fcD data_02093748;
 extern u8 data_02093788[];
@@ -30,7 +32,6 @@ extern void func_0205f6d8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f6f8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f730(void *a, s32 b, void *c, u32 d);
 extern void func_0205f768(void *a, s32 b, void *c, u32 d);
-extern void DC_StoreRange(void *a, u32 b);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205df3c(s32 a, s32 b);
 extern s32 func_0205dea8(s32 a, void *b, s32 c);
@@ -44,8 +45,6 @@ extern void func_0205dd00(void *a, s32 b);
 extern void func_0205dc9c(void *a, s32 b);
 extern void func_0205db80(void *a, s32 b, s32 c);
 extern void func_0205dba8(void *a, s32 b);
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
 
 void func_02060474(Unk0205f7fcP *a) {
     func_02065b9c((Unk02065a28 *)data_02093c5c);

@@ -1,7 +1,6 @@
 #include "code_02067b80.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 u32 func_01ffa6b8(void);
 
 // Returns 1 unless the port at 0x04fff200 does not answer.

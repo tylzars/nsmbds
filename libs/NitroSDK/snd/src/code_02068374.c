@@ -1,6 +1,6 @@
 #include "code_02068374.h"
+#include "code_02065cb0.h"
 
-void DC_FlushRange(const void *address, int size);
 extern AlarmCallbackInfo data_027e032c[8];
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.

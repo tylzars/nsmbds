@@ -1,9 +1,8 @@
 #include "code_02067bc8.h"
+#include "code_01ffa438.h"
 
 extern SNDCommand *data_02094610;
 extern SNDCommand *data_02094620;
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 
 SNDCommand *AllocCommand(void) {
     u32 s = OS_DisableInterrupts();

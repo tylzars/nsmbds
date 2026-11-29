@@ -1,8 +1,7 @@
 #include "code_01ffa358.h"
+#include "code_01ffa438.h"
 
 void func_020045ec(void);
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 
 void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir) {
     u32 end;

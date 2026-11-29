@@ -8,6 +8,8 @@
 #include "code_0206a2f0.h"
 #include "code_02072fc4.h"
 #include "code_0207a674.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *data_02097edc;
@@ -23,9 +25,6 @@ extern u8 data_02097ecc;
 extern u32 data_020848b0[];
 
 extern void MIi_CpuClear32(s32 a, void *b, s32 c);
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
-extern void DC_FlushRange(void *a, s32 b);
 extern void func_02065d0c(void);
 extern s32 func_02078484(void *a, s32 b, s32 c);
 extern void func_020045ec(void);

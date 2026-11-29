@@ -1,8 +1,7 @@
 #include "code_0206b1a8.h"
 #include "code_02066e98.h"
+#include "code_02065cb0.h"
 
-void DC_InvalidateRange(void *address, u32 size);
-void IC_InvalidateRange(void *address, u32 size);
 
 // Returns the size of the overlay image: the compressed size when the compressed flag is set, else the image size.
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {

@@ -2,6 +2,8 @@
 #include "code_02066e64.h"
 #include "code_02060c40.h"
 #include "code_02060cb0.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0205f7fcP data_02093c80[4];
 extern s16 data_02084478[];
@@ -11,10 +13,7 @@ extern Unk0206054cE data_02085650[24];
 extern void func_02066f28(void);
 extern void func_0205e0b4(void *a);
 extern void func_0205e020(void *a, s32 b);
-extern void DC_FlushRange(void *a, u32 b);
 extern void SNDi_SetSurroundDecay(s32 a);
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
 extern void func_0205e90c(void);
 extern s32 func_0205e948(void *a, void *b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, Unk02085638 *e),
                          void *g);

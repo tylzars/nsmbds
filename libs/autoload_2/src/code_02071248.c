@@ -4,10 +4,9 @@
 #include "code_02066e64.h"
 #include "code_02066e98.h"
 #include "code_02070158.h"
+#include "code_01ffa438.h"
 
 extern u32 CountSetBits(u32 a);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern u16 func_0206f480(void);
 extern u16 func_0206f508(void);

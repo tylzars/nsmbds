@@ -4,9 +4,8 @@
 #include "code_0206c4e8.h"
 #include "code_0206caec.h"
 #include "code_02068ad8.h"
+#include "code_01ffa438.h"
 
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void func_020689f0(void);
 extern u16 data_020961b0;
 extern Unk020961b4 data_020961b4;

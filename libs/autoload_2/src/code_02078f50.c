@@ -6,6 +6,7 @@
 #include "code_0207077c.h"
 #include "code_020797ec.h"
 #include "code_0207a13c.h"
+#include "code_02065cb0.h"
 
 extern Unk02078f50 *data_02098048;
 extern Unk0209804c *data_0209804c;
@@ -21,7 +22,6 @@ extern s32 func_02070f78(WirelessMessageCallback a, void *b, s32 c, void *d, u16
 extern u32 func_0207a1b0(void);
 extern u32 func_020787d4(void);
 extern void func_020045ec(void);
-extern void DC_InvalidateRange(void *a, u32 b);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 
 // non-matching: ldr r4, [r1] with ldr r2, [r4, #1308] and each return as pop {r4, r5, r6, r7, r8, pc}, not ldr r5, [r1] with ldr r2, [r5, #1308] and pop {r4, r5, r6, r7, r8, lr} followed by bx lr (26 times); size 0x810 vs 0x89c

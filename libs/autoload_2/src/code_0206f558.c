@@ -2,6 +2,7 @@
 #include "code_02066e98.h"
 #include "code_02066e64.h"
 #include "code_0206f9e4.h"
+#include "code_02065cb0.h"
 
 extern Unk0206f480 *data_02096b4c;
 extern u16 data_02096b48;
@@ -9,8 +10,6 @@ extern Unk0206f558P data_02096b98;
 extern u8 data_02096bac[];
 extern u8 data_02096bbc[];
 
-extern void DC_InvalidateRange(void *a, s32 b);
-extern void DC_StoreRange(void *a, s32 b);
 extern void func_020045ec(void);
 extern void WmClearFifoRecvFlag(void);
 extern s32 WMi_CheckInitialized(void);

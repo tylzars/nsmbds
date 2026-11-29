@@ -2,14 +2,12 @@
 #include "code_0206f53c.h"
 #include "code_02066e98.h"
 #include "code_02064dd8.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0206dfdc data_020962e0;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
-extern void DC_FlushRange(void *a, s32 b);
-extern void DC_InvalidateRange(void *a, s32 b);
 extern void func_02065d0c(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);

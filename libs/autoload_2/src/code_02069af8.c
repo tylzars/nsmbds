@@ -1,7 +1,6 @@
 #include "code_02069af8.h"
+#include "code_01ffa438.h"
 
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
 
 extern FSArchive *data_020960e8;

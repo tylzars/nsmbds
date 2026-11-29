@@ -2,13 +2,12 @@
 #include "code_01ff8378.h"
 #include "code_0206f53c.h"
 #include "code_02066e98.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern void func_020045ec(void);
 extern void func_02000934(u8 *a);
-extern void DC_FlushRange(void *ptr, u32 nBytes);
 extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
 
 extern Unk0206ac14 *data_020986cc;

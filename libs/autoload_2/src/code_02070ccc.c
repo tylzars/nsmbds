@@ -1,9 +1,8 @@
 #include "code_02070ccc.h"
 #include "code_0206f9e4.h"
 #include "code_02066e98.h"
+#include "code_02065cb0.h"
 
-extern void DC_InvalidateRange(void *a, u32 b);
-extern void DC_StoreRange(void *a, u32 b);
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 func_0206fa6c(void *a, u32 b);

@@ -5,6 +5,7 @@
 #include "code_02055ce4.h"
 #include "code_0206b7b8.h"
 #include "code_0206be58.h"
+#include "code_01ffa438.h"
 
 extern void *(*data_0208b690)(u16);
 extern u32 data_0208b694;
@@ -21,8 +22,6 @@ void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
 void func_01ffbc90(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
-u32 OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(u32 a);
 u32 func_0206be58(void);
 void func_0206c170(void);
 void func_02044d94(s32 a, void *b);

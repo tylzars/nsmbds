@@ -1,9 +1,8 @@
 #include "code_0206be58.h"
 #include "code_01ff8378.h"
 #include "code_020689fc.h"
+#include "code_01ffa438.h"
 
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern Unk02096178 data_02096178;
 
 void func_0206bf7c(Unk0206bf7c *a) {

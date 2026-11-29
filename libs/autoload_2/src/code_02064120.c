@@ -1,14 +1,13 @@
 #include "code_02064120.h"
 #include "registers.h"
 #include "code_02066e98.h"
+#include "code_01ffa438.h"
 
 extern u32 data_02094298;
 
 extern void OSi_AllocateCartridgeBus(void);
 extern void OSi_FreeCartridgeBus(void);
 extern void WaitByLoop(s32 a);
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
 extern u32 func_01ffa5d8(void);
 extern u32 func_01ffa6d8(u32 a);
 extern s32 func_020671bc(u16 a, OSLockWord *b);

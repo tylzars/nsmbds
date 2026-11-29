@@ -1,5 +1,7 @@
 #include "code_02067e84.h"
 #include "code_02068128.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern SNDCommand *data_02094618;
 extern SNDCommand *data_0209461c;
@@ -8,10 +10,7 @@ extern s32 data_0209462c;
 extern u32 data_02094630;
 extern SNDCommand *data_02094634[];
 extern u8 data_020948e0[];
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
-extern void DC_FlushRange(const void *a, s32 b);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern void RequestCommandProc(void);
 

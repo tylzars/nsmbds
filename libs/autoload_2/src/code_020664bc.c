@@ -5,6 +5,7 @@
 #include "code_01ff81a8.h"
 #include "code_01ff8228.h"
 #include "code_02068ad8.h"
+#include "code_02063ff8.h"
 
 extern u16 data_020945a4;
 extern u32 data_020945a8;
@@ -22,7 +23,6 @@ extern void func_020045ec(void);
 extern void func_02063f88(s32 a, void (*b)(void), s32 c);
 extern void func_01ffa6f0(s32 a, void (*b)(void));
 extern void func_01ffda6c(void);
-extern u32 OS_GetLockID(void);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);

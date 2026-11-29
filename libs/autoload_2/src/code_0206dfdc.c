@@ -1,11 +1,10 @@
 #include "code_0206dfdc.h"
 #include "code_02064dd8.h"
+#include "code_01ffa438.h"
 
 extern Unk0206dfdc data_020962e0;
 extern u32 data_02096260;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 
 void func_0206e038(u32 a) {
     data_02096260 = a;

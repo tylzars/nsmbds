@@ -1,7 +1,6 @@
 #include "code_01ff8378.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 
 void MI_StopDma(u32 dmaNo) {
     u32 enabled;

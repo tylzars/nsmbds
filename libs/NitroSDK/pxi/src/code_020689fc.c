@@ -1,7 +1,6 @@
 #include "code_020689fc.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 
 // Returns whether the handle checker word of processor proc has the bit of fifotag set.
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc) {

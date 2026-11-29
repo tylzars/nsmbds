@@ -1,10 +1,9 @@
 #include "code_020668a4.h"
+#include "code_01ffa438.h"
 
 extern u32 data_020945dc;
 extern u16 data_020945e0[9];
 extern s32 func_0206689c(u32 a);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 
 void func_0206692c(void) {
     s32 i;

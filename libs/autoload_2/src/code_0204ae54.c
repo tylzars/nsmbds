@@ -4,6 +4,7 @@
 #include "code_02070158.h"
 #include "code_02071248.h"
 #include "code_0207cddc.h"
+#include "code_02065cb0.h"
 
 extern u16 WM_GetAllowedChannel(void);
 extern s32 WM_Reset(void (*a)(Unk0204ae54 *));
@@ -14,7 +15,6 @@ extern s32 WM_StartKeySharing(void *a, u16 b);
 extern s32 WM_SetWEPKey(void (*a)(Unk0204ae54 *), void *b, void *c);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern void OS_GetMacAddress(void *a);
-extern void DC_InvalidateRange(void *a, u32 b);
 
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);

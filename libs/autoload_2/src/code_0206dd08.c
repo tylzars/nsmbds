@@ -1,12 +1,11 @@
 #include "code_0206dd08.h"
 #include "code_0206d674.h"
 #include "code_02068ad8.h"
+#include "code_01ffa438.h"
 
 extern Unk0206d6dc data_0209623c;
 extern u16 data_02096238;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern BOOL RTCi_ReadRawTimeAsync(void);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);

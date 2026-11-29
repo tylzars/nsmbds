@@ -10,6 +10,7 @@
 #include "code_0206a2f0.h"
 #include "code_0206a7a8.h"
 #include "code_02070ccc.h"
+#include "code_01ffa438.h"
 
 extern u32 func_0207ce20(void);
 extern void func_0204b000(void);
@@ -31,8 +32,6 @@ extern u32 func_02065054(void *a);
 extern void func_02064fcc(void *a);
 extern void func_02065068(void *a);
 extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u32 f);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 extern void OS_SleepThread(void *a);
 extern void func_020491b4(void *a, void *b, u32 c);
 extern void func_02048f3c(void *a, void *b);

@@ -5,12 +5,12 @@
 #include "code_02066e98.h"
 #include "code_02068ad8.h"
 #include "code_0207a674.h"
+#include "code_02065cb0.h"
+#include "code_02063ff8.h"
 
 extern void CpuSet(void *a, void *b, u32 c);
-extern u16 OS_GetLockID(void);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void DC_InvalidateRange(void *a, u32 b);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 extern void WaitByLoop(s32 a);
 extern void func_02065c7c(void);

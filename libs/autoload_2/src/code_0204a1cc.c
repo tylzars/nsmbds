@@ -9,6 +9,7 @@
 #include "code_0204ae54.h"
 #include "code_0204baf0.h"
 #include "code_02075688.h"
+#include "code_02065cb0.h"
 
 extern void func_020045ec(void);
 extern BOOL func_0204b504(void);
@@ -17,7 +18,6 @@ extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
 extern void func_02065d0c(void);
-extern void DC_FlushRange(const void *a, s32 b);
 extern s32 func_02070504(void *a);
 extern s32 func_02071880(void *a, s32 b, void *c);
 extern s32 func_02071f88(s32 a, s32 b, s32 c, s32 d, s32 e);

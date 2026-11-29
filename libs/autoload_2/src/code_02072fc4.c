@@ -1,9 +1,8 @@
 #include "code_02072fc4.h"
 #include "code_02066e98.h"
 #include "code_02066e64.h"
+#include "code_01ffa438.h"
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern s32 func_02072230(Unk02072498 *a, u8 *b, s32 c);
 extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
 extern s32 func_02075b50(u32 a, u32 b, void *c);

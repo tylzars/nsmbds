@@ -3,9 +3,9 @@
 #include "code_02044cc8.h"
 #include "code_02046644.h"
 #include "code_0204d23c.h"
+#include "code_02063ff8.h"
 
 extern u32 func_0206e644(void);
-extern s32 OS_GetLockID(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);

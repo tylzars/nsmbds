@@ -1,10 +1,10 @@
 #include "code_020720e4.h"
 #include "code_02066e64.h"
 #include "code_0206f9e4.h"
+#include "code_02065cb0.h"
 
 extern u8 data_020975e0[];
 
-extern void DC_StoreRange(void *a, u32 b);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 func_0206fae4(u32 a, u16 b, ...);
 

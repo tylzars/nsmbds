@@ -1,8 +1,7 @@
 #include "code_02068dcc.h"
 #include "code_01ff8548.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 
 // Unlinks a finished command from its archive list, stores the result and wakes the waiting threads.
 void FSi_ReleaseCommand(FSFile *file, s32 result) {

@@ -9,10 +9,9 @@
 #include "code_0206a300.h"
 #include "code_0206ac14.h"
 #include "code_0206dea4.h"
+#include "code_01ffa438.h"
+#include "code_02063ff8.h"
 
-extern u32 OS_GetLockID(void);
-extern OSIntrMode OS_DisableInterrupts(void);
-extern OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 extern void func_0206e920(void);
 extern void func_0206e9a4(u32 a, u32 b, void *c, u32 d, void (*e)(FSArchive *), FSArchive *f, u32 g);
 extern void func_020045ec(void);

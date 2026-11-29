@@ -3,10 +3,9 @@
 #include "code_02066e98.h"
 #include "code_02064dd8.h"
 #include "code_01ff8548.h"
+#include "code_01ffa438.h"
 
 void FSi_ReleaseCommand(FSFile *file, s32 result);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives

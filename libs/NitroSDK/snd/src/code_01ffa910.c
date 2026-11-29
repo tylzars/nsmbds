@@ -1,8 +1,7 @@
 #include "code_01ffa910.h"
+#include "code_01ffa438.h"
 
 extern AlarmCallbackInfo data_027e032c[8];
-OSIntrMode OS_DisableInterrupts(void);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 
 // Calls the handler of the alarm in the low byte of alarmNo when the id byte in the next byte is still the entry's id.
 void SNDi_CallAlarmHandler(int alarmNo) {

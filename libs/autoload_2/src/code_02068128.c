@@ -1,6 +1,7 @@
 #include "code_02068128.h"
 #include "code_02067e84.h"
 #include "code_02068374.h"
+#include "code_01ffa438.h"
 
 extern SNDCommand data_020948e0[256];
 extern SNDCommand *data_02094610;
@@ -15,8 +16,6 @@ extern u32 data_02094630;
 extern SNDCommand *data_02094634[];
 extern u8 data_02094660[];
 extern void *data_020960e0;
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
 extern u32 func_02068474(void);
 extern void InitPXI(void);

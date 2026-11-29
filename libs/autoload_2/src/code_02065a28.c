@@ -1,11 +1,10 @@
 #include "code_02065a28.h"
 #include "code_01ff8548.h"
 #include "code_020654f8.h"
+#include "code_01ffa438.h"
 
 extern Unk020942b4 data_020942b4;
 
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
 
 void func_02065b9c(Unk02065a28 *a) {
     u32 b = OS_DisableInterrupts();

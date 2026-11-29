@@ -1,12 +1,11 @@
 #include "code_020696d0.h"
 #include "code_02064dd8.h"
 #include "code_01ff8548.h"
+#include "code_01ffa438.h"
 
 s32 FSi_ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 FSi_WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
 void FSi_ReleaseCommand(FSFile *file, s32 result);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 void FSi_ExecuteAsyncCommand(FSFile *file);
 FSFile *FSi_NextCommand(FSArchive *archive);
 s32 FSi_TranslateCommand(FSFile *file, u32 command);

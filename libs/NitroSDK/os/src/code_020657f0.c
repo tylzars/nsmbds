@@ -1,9 +1,8 @@
 #include "code_020657f0.h"
 #include "code_02064dd8.h"
 #include "code_01ff8548.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 
 // Appends message at the end of the queue and wakes the receivers. When it is full, waits for room if bit 0 of flags is
 // set, else returns 0.

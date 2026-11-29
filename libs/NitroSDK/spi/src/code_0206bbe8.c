@@ -1,7 +1,6 @@
 #include "code_0206bbe8.h"
+#include "code_01ffa438.h"
 
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
-OSIntrMode OS_DisableInterrupts(void);
 
 // Computes the calibration from two raw points and their screen positions; 1 when a value is refused, otherwise 0.
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,

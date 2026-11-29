@@ -2,11 +2,10 @@
 #include "code_0206a778.h"
 #include "code_0206a618.h"
 #include "code_02064dd8.h"
+#include "code_01ffa438.h"
 
 u32 FSi_SendCommand(FSFile *file, u32 command);
-OSIntrMode OS_RestoreInterrupts(OSIntrMode state);
 u32 FSi_ExecuteSyncCommand(FSFile *file);
-OSIntrMode OS_DisableInterrupts(void);
 
 // Reads up to len bytes from the file position; waits for the result unless async is set.
 s32 FSi_ReadFileCore(FSFile *file, void *dst, s32 len, u32 async) {

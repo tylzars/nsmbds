@@ -2,8 +2,8 @@
 #include "code_0206b768.h"
 #include "code_0206b410.h"
 #include "code_02066e98.h"
+#include "code_02065cb0.h"
 
-extern void DC_StoreRange(const void *a, u32 b);
 
 // non-matching: one ldrh r1, [sp] compared against both constants, not ldrh r1, [sp] repeated before the second cmp r1, r0; size 0xa8 vs 0xac
 s32 func_0207ce20(Unk0207ce20 *a) {

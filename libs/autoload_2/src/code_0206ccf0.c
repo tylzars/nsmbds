@@ -7,12 +7,11 @@
 #include "code_01ff8228.h"
 #include "code_0206cc00.h"
 #include "code_0206d128.h"
+#include "code_01ffa438.h"
 
 extern PMSleepCallbackInfo *data_020961dc;
 extern PMSleepCallbackInfo *data_020961e4;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);
 extern void func_01ffa6ac(void);

@@ -1,13 +1,12 @@
 #include "code_0206f3bc.h"
 #include "code_02068ad8.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern s32 data_02096b40;
 extern s32 (*data_02096b44)(s32 a);
 extern Unk0206f480 *data_02096b4c;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
-extern void DC_InvalidateRange(void *a, s32 b);
 extern void func_020045ec(void);
 extern void func_020689f0(void);
 extern void CARD_TerminateForPulledOut(void);

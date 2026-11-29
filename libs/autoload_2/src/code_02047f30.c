@@ -6,15 +6,14 @@
 #include "code_020494f8.h"
 #include "code_0206a7a8.h"
 #include "code_02070158.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0208b7c4 *data_0208b7c4;
 extern s32 data_0208b7ec;
 extern s32 data_0208b80c;
 extern u8 data_0208025c[];
 
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
-extern void DC_FlushRange(const void *a, s32 b);
 extern u32 func_0207e344(u32 a, u32 b);
 extern void func_020045ec(void);
 extern void func_02047cac(void);

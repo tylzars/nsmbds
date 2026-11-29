@@ -6,6 +6,8 @@
 #include "code_02070158.h"
 #include "code_0207077c.h"
 #include "code_02075688.h"
+#include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0207b6e4 *data_02098088;
 extern Unk0207c1e4 *data_0209808c;
@@ -15,10 +17,6 @@ extern Unk0207c414 *data_02098094;
 extern Unk0207c2b4 data_02098098;
 extern Unk0207b190 data_020848d4;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
-extern void DC_FlushRange(const void *a, s32 b);
-extern void DC_InvalidateRange(void *a, u32 b);
 extern void WaitByLoop(s32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 _s32_div_f(s32 a, s32 b);

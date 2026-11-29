@@ -1,8 +1,8 @@
 #include "code_02068474.h"
+#include "code_02065cb0.h"
 
 extern Unk02068474 *data_020960e0;
 extern u8 data_02084578[];
-extern void DC_InvalidateRange(void *a, u32 b);
 
 u16 func_02068534(s32 a) {
     u32 b;

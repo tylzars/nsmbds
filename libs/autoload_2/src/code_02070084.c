@@ -1,7 +1,7 @@
 #include "code_02070084.h"
 #include "code_0206f9e4.h"
+#include "code_02065cb0.h"
 
-extern void DC_InvalidateRange(void *a, u32 b);
 extern s32 WMi_CheckInitialized(void);
 
 u16 func_02070084(void) {

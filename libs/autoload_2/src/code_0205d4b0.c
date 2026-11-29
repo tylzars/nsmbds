@@ -9,6 +9,7 @@
 #include "code_02064dd8.h"
 #include "code_02066e98.h"
 #include "code_0206c648.h"
+#include "code_02065cb0.h"
 
 extern u8 data_02092bf8[];
 extern u8 data_02092bec[];
@@ -64,8 +65,6 @@ extern s32 func_02068534(s32 a);
 extern void SND_SetChannelVolume(s32 a, s32 b, s32 c);
 extern void func_0205d388(s32 a);
 extern void func_0205d348(s32 a);
-extern void DC_InvalidateRange(void *a, s32 b);
-extern void DC_FlushRange(void *a, s32 b);
 extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_0205d304(void);
 extern s32 func_0205d364(s32 a);

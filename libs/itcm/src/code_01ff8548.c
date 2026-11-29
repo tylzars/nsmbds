@@ -1,8 +1,7 @@
 #include "code_01ff8548.h"
 #include "code_01ff8160.h"
+#include "code_01ffa438.h"
 
-u32 OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(u32 a);
 u32 func_01ffa6a0(void);
 
 void func_01ff8714(Unk01ff85c8 *a) {

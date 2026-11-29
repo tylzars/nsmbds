@@ -1,8 +1,8 @@
 #include "code_020685a8.h"
+#include "code_02065cb0.h"
 
 void func_02067b20(void);
 void func_02067b0c(void);
-void DC_StoreRange(const void *address, u32 size);
 
 void SND_AssignWaveArc(SNDBankData *bank, s32 index, SNDWaveArc *waveArc) {
     SNDWaveArc *oldArc;

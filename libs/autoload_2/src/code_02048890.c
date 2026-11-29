@@ -4,10 +4,9 @@
 #include "code_02047f30.h"
 #include "code_020494f8.h"
 #include "code_02070ccc.h"
+#include "code_01ffa438.h"
 
 extern void func_020045ec(void);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 
 extern s32 func_0207472c(u16 a);
 extern void func_020744c4(s32 a);

@@ -1,11 +1,10 @@
 #include "code_02070944.h"
 #include "code_0206f9e4.h"
+#include "code_02065cb0.h"
 
 s32 func_0206fae4(u32 id, u16 paramNum, ...);
-void DC_InvalidateRange(void *address, u32 size);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 s32 WMi_CheckIdle(void);
-void DC_StoreRange(const void *address, u32 size);
 
 // Ends the MP protocol (command 16). Needs state 9 or 10 and MP running.
 s32 WM_EndMP(WirelessMessageCallback callback) {
