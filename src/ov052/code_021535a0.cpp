@@ -1,6 +1,6 @@
 #include "ov052/code_021535a0.h"
 
-void func_ov052_0215459c(void) {
+void UnkStruct_0215ae64::func_ov052_0215459c() {
     func_02020580(0, data_ov052_0215af0c[data_ov052_0215c89c]);
     func_02020580(1, data_ov052_0215af0c[data_ov052_0215c89c]);
     s32 a = data_02085a84;
@@ -14,17 +14,17 @@ void func_ov052_0215459c(void) {
 }
 
 void UnkStruct_0215ae64::func_ov052_0215454c() {
-    if (func_020437f4(&mUnk_134, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
+    if (func_020437f4(&mUnk_12c.mUnk_08, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
         mUnk_64 = 0x10;
     }
-    mUnk_13c = mUnk_130;
-    mUnk_140 = mUnk_134;
+    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
+    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
 }
 
 void UnkStruct_0215ae64::func_ov052_021544a0() {
-    if (func_020437f4(&mUnk_134, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
+    if (func_020437f4(&mUnk_12c.mUnk_08, 0x100000, 0x300, 0x28000, 0x3000) == 0) {
         func_ov052_02155b00();
-        mUnk_130 = 0;
+        mUnk_12c.mUnk_04 = 0;
         MI_CpuCopy8(mUnk_124, (void *) G2S_GetBG1ScrPtr(), mUnk_128);
         if (func_02046c78() != 0) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
@@ -33,11 +33,9 @@ void UnkStruct_0215ae64::func_ov052_021544a0() {
         }
         mUnk_64 = 0xb;
     }
-    mUnk_13c = mUnk_130;
-    mUnk_140 = mUnk_134;
+    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
+    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
 }
-
-typedef void (UnkStruct_0215ae64::*Unk0215ae64Fn)();
 
 s32 UnkStruct_0215ae64::func_ov052_02154250() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
@@ -73,10 +71,10 @@ void UnkStruct_0215ae64::func_ov052_02154220() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02153d5c() {
-    s32 z = -(mUnk_134 >> 12);
-    s32 x = -(mUnk_13c >> 12);
-    s32 y = -(mUnk_140 >> 12);
-    ((UnkStruct_02017768 *) mUnk_74)->func_02018060();
+    s32 z = -(mUnk_12c.mUnk_08 >> 12);
+    s32 x = -(mUnk_138.mUnk_04 >> 12);
+    s32 y = -(mUnk_138.mUnk_08 >> 12);
+    mUnk_74.func_02018060();
     u8 a;
     if (mUnk_65 == 0) {
         a = 0;
@@ -167,7 +165,7 @@ void UnkStruct_0215ae64::func_ov052_02153d5c() {
         func_0200419c(1, &data_ov052_0215b9d4, 0, f, 0, 0, 0, 0, 0, x, y);
     }
     func_020056d4(1, -x, -y);
-    func_020056d4(2, mUnk_130 >> 12, -z);
+    func_020056d4(2, mUnk_12c.mUnk_04 >> 12, -z);
 }
 
 void UnkStruct_0215ae64::func_ov052_02153d50() {
@@ -203,8 +201,8 @@ void UnkStruct_0215ae64::func_ov052_02153cfc() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02153b44() {
-    s32 v = -(mUnk_134 >> 12);
-    ((UnkStruct_02017768 *) mUnk_74)->func_02018060();
+    s32 v = -(mUnk_12c.mUnk_08 >> 12);
+    mUnk_74.func_02018060();
     func_0200419c(1, data_ov052_0215b7c4[data_ov052_0215c884], 0, 0, 0, 0, 0, 0, 0, 0, v);
     func_0200419c(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, 0, 0, 0, v);
     s32 i;
@@ -226,8 +224,8 @@ void UnkStruct_0215ae64::func_ov052_02153b44() {
         }
         func_0200419c(0xb, &data_ov052_0215b87c, 0, b, 0, 0, 0, 0, 0, 0, -v);
     }
-    func_020056d4(1, mUnk_13c >> 12, mUnk_140 >> 12);
-    func_020056d4(2, mUnk_130 >> 12, -v);
+    func_020056d4(1, mUnk_138.mUnk_04 >> 12, mUnk_138.mUnk_08 >> 12);
+    func_020056d4(2, mUnk_12c.mUnk_04 >> 12, -v);
 }
 
 void UnkStruct_0215ae64::func_ov052_02153b38() {
@@ -279,14 +277,14 @@ void UnkStruct_0215ae64::func_ov052_02153a1c() {
 // non-matching: size: sub r2, ip, r2, lsl #12 instead of lsl r2, r2, #12, rsb r2, r2, #0 and add r2, ip, r2; sub r1,
 // r2, r1, lsl #12 instead of lsl r1, r1, #12, rsb r1, r1, #0 and add r1, r2, r1; size 0x44 vs 0x54
 void UnkStruct_0215ae64::func_ov052_021539c8() {
-    mUnk_13c = mUnk_130 - (data_ov052_0215aef4[data_ov052_0215c890] << 12);
-    mUnk_140 = mUnk_134 - (data_ov052_0215af00[data_ov052_0215c890] << 12);
+    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04 - (data_ov052_0215aef4[data_ov052_0215c890] << 12);
+    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 - (data_ov052_0215af00[data_ov052_0215c890] << 12);
 }
 
 // non-matching: regs: strh r1, [r6, r0] with add r6, sl, lr, lsl #1 and lsl r0, r7, #1 instead of strh r2, [r1, r0]
 // with add r0, sl, lr, lsl #1 and lsl r1, r7, #1, in each of the four loop nests; loop counters and bases in other
 // registers; 70 words differ (first +0x44)
-void func_ov052_02153780(void) {
+void UnkStruct_0215ae64::func_ov052_02153780() {
     s32 a;
     s32 b;
     if (data_0208ae54[0] == 0) {
@@ -347,7 +345,7 @@ void func_ov052_02153780(void) {
     }
 }
 
-void func_ov052_02153760(void) {
+void UnkStruct_0215ae64::func_ov052_02153760() {
     func_02066f28((const u32 *) 0x05000460, (u32 *) 0x05000440, 0x20);
 }
 

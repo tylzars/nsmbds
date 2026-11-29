@@ -30,12 +30,9 @@
 #include "code_02066e98.h"
 
 void func_ov052_021535a0(void);
-void func_ov052_02153760(void);
-void func_ov052_02153780(void);
 u8 func_ov052_02153a64(void);
 u8 func_ov052_02153a80(void);
 u8 func_ov052_02153a9c(void);
-void func_ov052_0215459c(void);
 
 void func_ov053_0215cc9c(void);
 s32 func_ov053_0215cc60(void);
