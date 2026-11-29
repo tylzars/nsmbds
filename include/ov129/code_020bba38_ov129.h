@@ -16,6 +16,8 @@ public:
 
 class UnkStruct_02119958 {
 public:
+    UnkStruct_02119958() : mUnk_04(0) {
+    }
     virtual void func_v0(Unk020bbb7cA *a) = 0;
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
@@ -23,6 +25,7 @@ public:
 
 class UnkStruct_020bbea0 : public UnkStruct_02119958 {
 public:
+    UnkStruct_020bbea0();
     ~UnkStruct_020bbea0();
     virtual void func_v0(Unk020bbb7cA *a);
     virtual void func_v1();
@@ -69,7 +72,7 @@ class UnkStruct_020bc97c {
 public:
     UnkStruct_020bc97c() : mUnk_04(0), mUnk_10(0), mUnk_1c(0), mUnk_28(0) {
     }
-    virtual void func_v0();
+    virtual void func_v0(s32 a, s32 b);
     virtual void func_v1(s32 a);
     virtual UnkStruct_020391e8 func_v2();
     virtual UnkStruct_020391e8 func_v3();

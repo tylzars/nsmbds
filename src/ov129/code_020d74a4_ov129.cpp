@@ -554,4 +554,4 @@ s32 UnkStruct_020d9000::func_vd6() {
     return 1;
 }
 
-s32 UnkStruct_020d9000::func_v19(s32 a) {}
+void UnkStruct_020d9000::func_v21() {}
