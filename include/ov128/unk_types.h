@@ -302,7 +302,7 @@ public:
     virtual void func_v16();
     virtual void func_v17();
     virtual void func_v18();
-    virtual void func_v19();
+    virtual void func_v19(s32 a);
     virtual void func_v20();
     virtual BOOL func_v21();
 
@@ -338,7 +338,7 @@ public:
     virtual void func_v16();
     virtual void func_v17();
     virtual void func_v18();
-    virtual void func_v19();
+    virtual void func_v19(s32 a);
     virtual void func_v20();
     virtual BOOL func_v21();
     BOOL func_ov128_020ba194();

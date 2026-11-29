@@ -185,7 +185,7 @@ void UnkStruct_020bb3b4::func_v20() {
     func_02006674(1);
 }
 
-void UnkStruct_020bb3b4::func_v19() {
+void UnkStruct_020bb3b4::func_v19(s32 param_1) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4f00;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;

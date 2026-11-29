@@ -108,7 +108,7 @@ void UnkStruct_020bb3b4::func_vd5(s32 a) {
 }
 
 void UnkStruct_020bb3b4::func_vd2(s32 a) {
-    func_v19();
+    func_v19(a);
     func_ov127_02098df8();
     UnkStruct_02099be0D::func_vd2(a);
 }

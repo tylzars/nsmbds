@@ -420,7 +420,7 @@ void UnkStruct_020cbb38::func_ov128_020cb64c() {
     func_ov128_020c83bc();
 }
 
-void UnkStruct_020cbb38::func_v19() {
+void UnkStruct_020cbb38::func_v19(s32 a) {
     func_ov128_020cb64c();
     mUnk_41a8 = 0;
     mUnk_4190 = 0;

@@ -132,7 +132,7 @@ public:
     BOOL func_ov128_020cb7e8();
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();
-    virtual void func_v19();
+    virtual void func_v19(s32 a);
 
     /* 2520 */ Unk020cbb38B mUnk_2520[112];
     /* 4120 */ Unk020cbb38A mUnk_4120[2];
