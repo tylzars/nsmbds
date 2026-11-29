@@ -129,7 +129,7 @@ void UnkStruct_021570b0::func_ov052_021576d8() {
     }
 }
 
-void func_ov052_02157698(void) {
+void UnkStruct_021570b0::func_ov052_02157698() {
     func_0200d87c(&data_0212f54c, 0x80, 0x60, 0, 0, 0, 0, 0, 0, 0);
 }
 

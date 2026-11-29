@@ -574,3 +574,28 @@ void UnkStruct_021570b0::func_ov052_02157ae8() {
     }
     mUnk_170 = 0;
 }
+
+UnkStruct_0215ca6c data_ov052_0215cb30(&UnkStruct_021570b0::func_ov052_02158bf0,
+                                       &UnkStruct_021570b0::func_ov052_021589e0,
+                                       &UnkStruct_021570b0::func_ov052_021589dc);
+UnkStruct_0215ca6c data_ov052_0215ca6c(&UnkStruct_021570b0::func_ov052_021588c0,
+                                       &UnkStruct_021570b0::func_ov052_021586bc,
+                                       &UnkStruct_021570b0::func_ov052_0215867c);
+UnkStruct_0215ca6c data_ov052_0215caa4(&UnkStruct_021570b0::func_ov052_021585e4,
+                                       &UnkStruct_021570b0::func_ov052_021583d8,
+                                       &UnkStruct_021570b0::func_ov052_02158398);
+UnkStruct_0215ca6c data_ov052_0215cac0(&UnkStruct_021570b0::func_ov052_021582b8,
+                                       &UnkStruct_021570b0::func_ov052_02157f24,
+                                       &UnkStruct_021570b0::func_ov052_02157ee4);
+UnkStruct_0215ca6c data_ov052_0215cb14(&UnkStruct_021570b0::func_ov052_02157e84,
+                                       &UnkStruct_021570b0::func_ov052_02157cd8,
+                                       &UnkStruct_021570b0::func_ov052_02157c98);
+UnkStruct_0215ca6c data_ov052_0215ca88(&UnkStruct_021570b0::func_ov052_02157c2c,
+                                       &UnkStruct_021570b0::func_ov052_02157be8,
+                                       &UnkStruct_021570b0::func_ov052_02157ba8);
+UnkStruct_0215ca6c data_ov052_0215caf8(&UnkStruct_021570b0::func_ov052_02157ae8,
+                                       &UnkStruct_021570b0::func_ov052_021577ec,
+                                       &UnkStruct_021570b0::func_ov052_02157790);
+UnkStruct_0215ca6c data_ov052_0215cadc(&UnkStruct_021570b0::func_ov052_02157748,
+                                       &UnkStruct_021570b0::func_ov052_021576d8,
+                                       &UnkStruct_021570b0::func_ov052_02157698);

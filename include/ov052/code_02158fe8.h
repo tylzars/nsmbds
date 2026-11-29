@@ -37,7 +37,7 @@ struct Unk0215c734 {
 
 struct Unk0215af30 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x28];
+    /* 04 */ s32 mUnk_04[10];
 };
 
 extern Unk0215c7b4 data_ov052_0215c7b4[];

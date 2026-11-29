@@ -389,3 +389,5 @@ void func_ov052_021535a0(void) {
     data_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_020ca8cc = func_02009c64(func_02017190(4), 0);
 }
+
+UnkStruct_02010dc4 data_ov052_0215c8ac;

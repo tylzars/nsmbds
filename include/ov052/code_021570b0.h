@@ -24,7 +24,6 @@
 #include "code_02066e98.h"
 #include "code_0207d1b8.h"
 
-void func_ov052_02157698(void);
 void func_ov052_0215934c(u32 a);
 
 extern void *data_ov052_0215befc[];
