@@ -929,12 +929,6 @@ public:
     /* 47 */ u8 mUnk_47;
 };
 
-class UnkStruct_020e582c {
-public:
-    UnkStruct_020e582c();
-    virtual s32 func_v0(s32 a);
-};
-
 class UnkStruct_020e717c {
 public:
     UnkStruct_020e717c();
