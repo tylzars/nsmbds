@@ -164,27 +164,33 @@ void UnkStruct_020ce6c4::func_ov009_020cf564() {
     func_ov009_020cea44(0);
 }
 
-// non-matching: mov r7, #1 comes before mov r6, #2 at +0x98, not after it; 2 words differ (first +0x98)
 void UnkStruct_020ce6c4::func_ov009_020cf668() {
     s32 a;
     s32 i;
     s32 b;
     u8 c;
-
     if (mUnk_65 == 0) {
         return;
     }
     func_0200419c(0, data_ov009_020db304, 0, 0, 0, 0, 0, 0, 0, 0, -(mUnk_77 << 6) / 12);
     a = mUnk_77 * 250 / 12;
-    for (i = 0; i < 4; i++) {
-        if (i == data_ov009_020dbb84) {
-            b = a + mUnk_b4[i].mUnk_00 - (mUnk_80 << 1);
-            c = (u8) (mUnk_65 + 253) <= 1;
-        } else {
-            b = a + (mUnk_b4[i].mUnk_00 + 24);
-            c = 2;
-        }
-        func_0200419c(data_ov009_020daa24[i], data_ov009_020daa34[i], 0, c, 0, 0, 0, 0, 0, b, -4);
+    i = 0;
+    if (i < 4) {
+        do {
+            if (i == data_ov009_020dbb84) {
+                b = a + mUnk_b4[i].mUnk_00 - (mUnk_80 << 1);
+                if ((u8) (mUnk_65 + 253) <= 1) {
+                    c = 1;
+                } else {
+                    c = 0;
+                }
+            } else {
+                b = a + (mUnk_b4[i].mUnk_00 + 24);
+                c = 2;
+            }
+            func_0200419c(data_ov009_020daa24[i], data_ov009_020daa34[i], 0, c, 0, 0, 0, 0, 0, b, -4);
+            i++;
+        } while (i < 4);
     }
 }
 

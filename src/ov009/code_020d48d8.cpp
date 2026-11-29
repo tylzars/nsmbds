@@ -136,23 +136,24 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
     mUnk_120 = 0xf0;
 }
 
-// non-matching: ldr r0, [pc, #24] before strh r2, [r1, #34] and mov r2, #90112, not after both; 3 words differ (first
-// +0x78)
 void UnkStruct_020d5238::func_ov009_020d4f20() {
-    func_ov009_020d4b54();
-    func_020434d8(&mUnk_5c.mUnk_08, -0x28000, 0xf6);
-    func_ov009_020d4c60(0x222, 2);
-    func_0204354c(&mUnk_124, 0x2000, 0x31);
-    if (mUnk_130->mUnk_004 != 5) {
-        mUnk_128++;
-        return;
-    }
+  func_ov009_020d4b54();
+  func_020434d8(&mUnk_5c.mUnk_08, -0x28000, 0xf6);
+  func_ov009_020d4c60(0x222, 2);
+  func_0204354c(&mUnk_124, 0x2000, 0x31);
+  if (mUnk_130->mUnk_004 == 5)
+  {
     mUnk_121 = 2;
     mUnk_120 = 1;
     mUnk_128 = 0;
     mUnk_122 = 0;
     mUnk_12c = 0x16000;
-    func_02012398(0x102, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x102, (Unk02012038 *) (&mUnk_5c));
+  }
+  else
+  {
+    mUnk_128++;
+  }
 }
 
 void UnkStruct_020d5238::func_ov009_020d4fbc() {

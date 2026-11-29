@@ -334,39 +334,38 @@ void func_ov010_020f4370(UnkStruct_020ea010 *a) {
     a->mUnk_71 ^= 1;
 }
 
-// non-matching: the lsl/asr/lsl/lsr chain on v1 + 0x400 into r8 is at +0x8c before the v2 loop, not after the
-// func_ov010_020f5d4c call; `lsl r1, r9, #16` and `orr r2, r8, r1, lsr #16` pack v2 at +0xc8, not `lsl r2, r9, #16`
-// once with `lsr r1, r2, #16`; size 0x18c vs 0x190
 void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, u16 e) {
     s16 v1;
     s16 v2;
     s32 v3 = b->mUnk_0c;
     s32 v4 = b->mUnk_08;
     s32 v5 = b->mUnk_04;
-    reg_G3_MTX_TRANS = v5;
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_SCALE = 0x40000;
-    reg_G3_MTX_SCALE = 0x40000;
-    reg_G3_MTX_SCALE = 0x40000;
+    s32 f;
+    *((vu32 *) 0x04000470) = v5;
+    *((vu32 *) 0x04000470) = v4;
+    *((vu32 *) 0x04000470) = v3;
+    *((vu32 *) 0x0400046c) = 0x40000;
+    *((vu32 *) 0x0400046c) = 0x40000;
+    *((vu32 *) 0x0400046c) = 0x40000;
     func_ov010_020f5ee0();
-    reg_G3_POLYGON_ATTR = (d << 16) | 0x80;
+    *((vu32 *) 0x040004a4) = d << 16 | 0x80;
     func_ov010_020f5eb4();
     for (v1 = 0; v1 < 0x5800; v1 += 0x400) {
         for (v2 = 0; v2 < 0x7000; v2 += 0x400) {
             if (*a != 0) {
                 func_ov010_020f5d4c(*a);
-                reg_G3_BEGIN_VTXS = 1;
-                reg_G3_TEXCOORD = 0;
-                reg_G3_VTX_16 = (u16) v2 | ((u16) (s16) (v1 + 0x400) << 16);
-                reg_G3_VTX_16 = 0;
-                reg_G3_TEXCOORD = 0x1000000;
-                reg_G3_VTX_XY = ((u16) v1 << 16) | (u16) v2;
-                reg_G3_TEXCOORD = 0x01000100;
-                reg_G3_VTX_XY = ((u16) v1 << 16) | (u16) (s16) (v2 + 0x400);
-                reg_G3_TEXCOORD = 0x100;
-                reg_G3_VTX_XY = (u16) (s16) (v2 + 0x400) | ((u16) (s16) (v1 + 0x400) << 16);
-                reg_G3_END_VTXS = 0;
+                *((vu32 *) 0x04000500) = 1;
+                *((vu32 *) 0x04000488) = 0;
+                f = v1 + 0x400;
+                *((vu32 *) 0x0400048c) = (u16) v2 | (u16) ((s16) f) << 16;
+                *((vu32 *) 0x0400048c) = 0;
+                *((vu32 *) 0x04000488) = 0x1000000;
+                *((vu32 *) 0x04000494) = (u16) v1 << 16 | (u16) v2;
+                *((vu32 *) 0x04000488) = 0x01000100;
+                *((vu32 *) 0x04000494) = (u16) v1 << 16 | (u16) ((s16) (v2 + 0x400));
+                *((vu32 *) 0x04000488) = 0x100;
+                *((vu32 *) 0x04000494) = (u16) ((s16) (v2 + 0x400)) | (u16) ((s16) f) << 16;
+                *((vu32 *) 0x04000504) = 0;
             }
             a++;
         }
@@ -392,11 +391,10 @@ void func_ov010_020f4588(void *a) {
     func_ov010_020f45a4(a, 0);
 }
 
-// non-matching: `mov r3, r0` at +0x8 and `add r0, r3, #4` before `add r2, r3, r2`, not `add r0, r0, #4` after
-// `add r1, r2, r1, lsl #3`; size 0x48 vs 0x44
 void func_ov010_020f45a4(void *a, s32 b) {
     if (b != 0) {
-        func_ov010_020f451c((u8 *) a + 4, (s32) ((u8 *) a + 0x9a4 + b * 8));
+        b = (s32) ((s32) ((u8 *) a + 0x9a4) + b * 8);
+        func_ov010_020f451c((u8 *) a + 4, b);
     } else {
         func_ov010_020f451c((u8 *) a + 4, 0);
     }
@@ -442,11 +440,12 @@ UnkStruct_020f46f4::~UnkStruct_020f46f4() {}
 
 UnkStruct_020f46f4::UnkStruct_020f46f4() {}
 
-// non-matching: push includes fp and `sub sp, sp, #4` with `str r4, [sp]` at +0x10 and `ldr r7, [sp]` at +0x58, not
-// push {r4, r5, r6, r7, r8, r9, sl, lr} with no sub sp; size 0x80 vs 0x70
 s32 func_ov010_020f4734(s32 a, s32 b, s32 c, s64 d, s64 e, s64 f) {
-    return (s32) ((((s64) a * d + 0x80000000LL) >> 32) + (((s64) b * e + 0x80000000LL) >> 32) +
-                  (((s64) c * f + 0x80000000LL) >> 32));
+    u32 g;
+    u32 h;
+    g = d * (s64) a + 0x80000000LL >> 32;
+    h = e * (s64) b + 0x80000000LL >> 32;
+    return (s32) (g + h + (s32) (f * (s64) c + 0x80000000LL >> 32));
 }
 
 s64 func_ov010_020f47a4(s32 a) {
@@ -489,8 +488,6 @@ Unk020cccf8 *func_ov010_020f4894(Unk020cccf8 *a, Unk020cccf8 *b, Unk020cccf8 *c,
     return d;
 }
 
-// non-matching: v1 in r6 and a << 12 in r5, not r7 and r6; the counter v5 is lr (`mov lr, #12`), not r4; push is
-// {r4, r5, r6, lr} with no `sub sp, sp, #4`; size 0x74 vs 0x7c
 s32 func_ov010_020f4984(s32 a, s32 b) {
     s32 v1 = a ^ b;
     s32 v2;
@@ -498,6 +495,7 @@ s32 func_ov010_020f4984(s32 a, s32 b) {
     s32 v4;
     s32 v5;
     s32 v6;
+    s16 c;
     if (a < 0) {
         a = -a;
     }
@@ -513,7 +511,9 @@ s32 func_ov010_020f4984(s32 a, s32 b) {
         v2 = 0;
         do {
             v6 = v4 + v2;
-            if (v3 < data_02080304[(v6 >> 5) * 2] * b) {
+            c = data_02080304[(v6 >> 5) * 2];
+            c = (s32) c;
+            if (v3 < c * b) {
                 v4 = v6 >> 1;
             } else {
                 v2 = v6 >> 1;

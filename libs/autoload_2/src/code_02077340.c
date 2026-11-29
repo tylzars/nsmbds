@@ -282,13 +282,16 @@ void func_02078794(void) {
     OS_RestoreInterrupts(a);
 }
 
-// non-matching: ldr ip, [pc, #180] before mov r6, r4, then add r7, r7, ip and ldrh ip, [r7, r1] / strh r3, [r7, r1], not add ip, r7, #7424 @ 0x1d00 with ldrh r7, [ip, #80] / strh r3, [ip, #80];
-// and r1, r2, r1, not and r1, r1, r2; size 0x1b0 vs 0x1ac
+static inline s32 func_020785e8_inline(s32 d) {
+    return (s32) ((u8) d);
+}
+
 void func_020785e8(u32 a) {
     u32 b;
     s32 d;
     s32 c;
     u16 e;
+    u32 f;
     func_02070550(func_020798c4, a);
     if (a == 0) {
         return;
@@ -306,9 +309,11 @@ void func_020785e8(u32 a) {
         c = (s32) ((u8) d);
         e = data_0209804c->mUnk_1788[c].mUnk_5c6;
         data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c6 = e & ~(1 << a);
-        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c8 |= 1 << a;
+        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c8 =
+            data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << a;
         data_0209804c->mUnk_1526[a - 1] = -1;
-        data_0209804c->mUnk_1788[c].mUnk_5c4 = data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c4 & ~(1 << a);
+        f = data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c4;
+        data_0209804c->mUnk_1788[c].mUnk_5c4 = f & ~(1 << a);
     }
     b = 1 << a;
     if (data_0209804c->mUnk_1536 & b) {

@@ -386,23 +386,20 @@ void func_ov010_020f9434(Unk020f8e78 *a, Unk020daf10A *b, s32 c, s32 d, s32 e, s
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: v1 is in r1 (lsl r1, r1, #15 at +0x4), not r3; v2 is in r1 (lsl r1, r2, #15 at +0x20), not r3; the
-// sums with 0x8000 and 0x18000 are in r3 and r2, not r2 and r1; 17 words differ (first +0x4)
 void func_ov010_020f9508(Unk020f8e78 *a, s32 b, s32 c) {
-    s32 v1 = b << 15;
-    s32 v2 = c << 15;
-    a->mUnk_ae = v1 >> 6;
-    a->mUnk_ac = -v1 >> 6;
-    a->mUnk_b0 = (v1 + 0x10000) >> 6;
-    a->mUnk_aa = -(v1 + 0x10000) >> 6;
-    a->mUnk_b2 = (v1 + 0x20000) >> 6;
-    a->mUnk_a8 = -(v1 + 0x20000) >> 6;
-    a->mUnk_98 = v2;
-    a->mUnk_9c = -v2;
-    a->mUnk_94 = v2 + 0x8000;
-    a->mUnk_a0 = -(v2 + 0x8000);
-    a->mUnk_90 = v2 + 0x18000;
-    a->mUnk_a4 = -(v2 + 0x18000);
+  s32 v1 = b << 15;
+  a->mUnk_ae = v1 >> 6;
+  a->mUnk_ac = -v1 >> 6;
+  a->mUnk_b0 = v1 + 0x10000 >> 6;
+  a->mUnk_aa = -(v1 + 0x10000) >> 6;
+  a->mUnk_b2 = v1 + 0x20000 >> 6;
+  a->mUnk_a8 = -(v1 + 0x20000) >> 6;
+  a->mUnk_98 = (s32) (c << 15);
+  a->mUnk_9c = -((s32) (c << 15));
+  a->mUnk_94 = (s32) (c << 15) + 0x8000;
+  a->mUnk_a0 = -((s32) (c << 15) + 0x8000);
+  a->mUnk_90 = (s32) (c << 15) + 0x18000;
+  a->mUnk_a4 = -((s32) (c << 15) + 0x18000);
 }
 
 void func_ov010_020f9588(Unk020f8e78 *a, s32 b, s32 c) {
@@ -414,15 +411,15 @@ void func_ov010_020f9588(Unk020f8e78 *a, s32 b, s32 c) {
     a->mUnk_c0 = v2 + 0x10000;
 }
 
-// non-matching: v2 is in r7 and v1 in r8 (add r7, r5, #8 at +0x24, mov r8, r0 at +0x30), not v2 in r8 and v1 in r7; 8
-// words differ (first +0x24)
 void func_ov010_020f95ac(Unk020f8e78 *a) {
-    Unk020daf10A *v1 = func_ov010_020f5f38((UnkStruct_020daf10 *) a, &a->mUnk_28[0], 0x30000, 0, 9);
-    UnkStruct_02018b68 *v2 = &a->mUnk_00[1];
-    UnkStruct_02018b68 *v3 = (UnkStruct_02018b68 *) &a->mUnk_28[0];
-    for (; v2 < v3; v2++, v1++) {
-        func_ov010_020f5f90((UnkStruct_020daf10 *) v2, v1, 0x30000, 0, 0);
-    }
+  UnkStruct_02018b68 *v2;
+  Unk020daf10A *v1 = func_ov010_020f5f38((UnkStruct_020daf10 *) a, &a->mUnk_28[0], 0x30000, 0, 9);
+  v2 = &a->mUnk_00[1];
+  for (; v2 < (UnkStruct_02018b68 *) (&a->mUnk_28[0]); v2++, v1++)
+  {
+    func_ov010_020f5f90((UnkStruct_020daf10 *) v2, v1, 0x30000, 0, 0);
+  }
+
 }
 
 BOOL func_ov010_020f9620(UnkStruct_02018b68 *a) {
@@ -449,32 +446,34 @@ void func_ov010_020f966c(void) {
     } while (v1 < v2);
 }
 
-// non-matching: c & 1 is held in r4 (and r4, r2, #1 at +0x38) for both uses, not mov r5, r2 with and r4, r5, #1 at
-// +0x8c; mul r5, r0, r4 at +0xc, not mul r4, r0, r4; size 0x138 vs 0x13c
 void func_ov010_020f96a0(s32 a, u32 b, u32 c, BOOL d) {
-    Unk020f96a0 v1;
-    v1.mUnk_00 = data_ov010_021275d8[a][0];
-    v1.mUnk_04 = data_ov010_021275dc[a][0];
-    v1.mUnk_08 = data_ov010_021275e0[a][0];
-    v1.mUnk_0c = data_ov010_021275e4[a][0];
-    v1.mUnk_10 = data_ov010_021275e8[a][0];
-    v1.mUnk_14 = data_ov010_021275ec[a][0];
-    func_ov010_020f9888(c & 1, &v1);
-    if (d == 0) {
-        return;
-    }
-    if (v1.mUnk_14 & 1) {
-        data_ov000_020ca8d0 |= 0x10 << (c & 1);
-        data_ov000_020ca8e0[c & 1] |= 1 << b;
-    }
-    if (v1.mUnk_14 & 2) {
-        data_ov000_020ca8c4 |= 1 << b;
-        data_ov000_020ca8d0 |= 0x40;
-    }
-    if (v1.mUnk_14 & 4) {
-        data_ov000_020ca8c4 |= 1 << b;
-        data_ov000_020ca8d0 |= 0x80;
-    }
+  Unk020f96a0 v1;
+  v1.mUnk_00 = data_ov010_021275d8[a][0];
+  v1.mUnk_04 = data_ov010_021275dc[a][0];
+  v1.mUnk_08 = data_ov010_021275e0[a][0];
+  v1.mUnk_0c = data_ov010_021275e4[a][0];
+  v1.mUnk_10 = data_ov010_021275e8[a][0];
+  v1.mUnk_14 = data_ov010_021275ec[a][0];
+  func_ov010_020f9888((s64) c & 1, &v1);
+  if (d == 0)
+  {
+    return;
+  }
+  if (v1.mUnk_14 & 1)
+  {
+    data_ov000_020ca8d0 |= 0x10 << (c & 1);
+    data_ov000_020ca8e0[c & 1] |= 1 << b;
+  }
+  if (v1.mUnk_14 & 2)
+  {
+    data_ov000_020ca8d0 |= 0x40;
+    data_ov000_020ca8c4 |= 1 << b;
+  }
+  if (v1.mUnk_14 & 4)
+  {
+    data_ov000_020ca8d0 |= 0x80;
+    data_ov000_020ca8c4 |= 1 << b;
+  }
 }
 
 void func_ov010_020f97dc(s32 a, u32 b, u32 c) {

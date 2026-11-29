@@ -41,26 +41,30 @@ BOOL func_ov010_020e65b4(void) {
     return data_ov010_0212a420->func_ov010_020e6834();
 }
 
-// non-matching: ldrsb r3, [r2, #164] at +0x70 and cmp r6, r3, not r1; sub r1, r3, #1 at +0xbc reuses the loaded r3,
-// with no add r0, r5, #14848 and ldrsb r1, [r0, #164] before it; size 0xe8 vs 0xf0
 void UnkStruct_020e683c::func_ov010_020e65cc(s32 a) {
-    s8 i = 0;
-    for (; i < mUnk_3aa4; i++) {
-        if (a == mUnk_3a84[i]) {
-            mUnk_04[mUnk_3a84[i]].func_ov010_020e59ec();
-            if (mUnk_04[mUnk_3a84[i]].mUnk_ac == 22) {
-                func_ov010_020e4510();
-            }
-            s8 j = i + 1;
-            while (j < mUnk_3aa4) {
-                mUnk_3a84[i] = mUnk_3a84[j];
-                i++;
-                j++;
-            }
-            mUnk_3aa4 = mUnk_3aa4 - 1;
-            return;
-        }
+  s8 i = 0;
+  for (; i < mUnk_3aa4; i++)
+  {
+    if (a == mUnk_3a84[i])
+    {
+      mUnk_04[mUnk_3a84[i]].func_ov010_020e59ec();
+      if (mUnk_04[mUnk_3a84[i]].mUnk_ac == 22)
+      {
+        func_ov010_020e4510();
+      }
+      s8 j = i + 1;
+      while (j < mUnk_3aa4)
+      {
+        mUnk_3a84[i] = mUnk_3a84[j];
+        i++;
+        j++;
+      }
+
+      mUnk_3aa4 -= 1;
+      return;
     }
+  }
+
 }
 
 void UnkStruct_020e683c::func_ov010_020e66bc() {

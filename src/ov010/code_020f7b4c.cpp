@@ -130,34 +130,37 @@ void UnkStruct_02127324::func_ov010_020f812c() {
     mUnk_4de = v1;
 }
 
-// non-matching: ldrh r3, [ip, #224] at +0x10 with asr lr, r2, #16 and sub r2, lr, r3, not ldrh lr with asr r3, r2, #16
-// and sub r2, r3, lr; sub r2, r3, #256 at +0x3c, add r2, r3, #256 at +0x68 and the sub r3 at +0x44 and +0x70 follow
-// that swap; 7 words differ (first +0x10)
 BOOL UnkStruct_02127324::func_ov010_020f8158() {
-    u16 v1 = mUnk_4dc;
-    s32 v3 = (v1 << 16) >> 16;
-    u16 v2 = mUnk_4e0;
-    s16 v4 = v3 - v2;
-    if (v4 == 0) {
-        return 1;
+  u16 v1 = mUnk_4dc;
+  u16 v2 = mUnk_4e0;
+  s32 v3 = v1 << 16 >> 16;
+  s16 v4 = v3 - v2;
+  if (v4 == 0)
+  {
+    return 1;
+  }
+  if (v4 < 0)
+  {
+    v2 -= 0x100;
+    v4 = v3 - v2;
+    if (v4 >= 0)
+    {
+      mUnk_4e0 = v1;
+      return 1;
     }
-    if (v4 < 0) {
-        v2 = v2 - 0x100;
-        v4 = v3 - v2;
-        if (v4 >= 0) {
-            mUnk_4e0 = v1;
-            return 1;
-        }
-    } else {
-        v2 = v2 + 0x100;
-        v4 = v3 - v2;
-        if (v4 <= 0) {
-            mUnk_4e0 = v1;
-            return 1;
-        }
+  }
+  else
+  {
+    v2 = v2 + 0x100;
+    v4 = v3 - v2;
+    if (v4 <= 0)
+    {
+      mUnk_4e0 = v1;
+      return 1;
     }
-    mUnk_4e0 = v2;
-    return 0;
+  }
+  mUnk_4e0 = v2;
+  return 0;
 }
 
 // non-matching: mov r1, r5 and mov r2, r5 before blx r3 with ldr r3, [r0] and ldr r3, [r3, #236], not ldr r1, [r0] and

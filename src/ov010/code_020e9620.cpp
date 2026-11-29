@@ -63,24 +63,33 @@ s32 UnkStruct_02126d18::func_ov010_020e9770() {
     return 1;
 }
 
-// non-matching: the address of mUnk_4c0 is in ip (add ip, r0, #1216 at +0x28), not r2; v2 is in r2 (ldr r2, [r4, #4] at
-// +0x30), not r3; the mUnk_28 load is in r2 (ldr r2, [r4, #40] at +0x58), not ip; 10 words differ (first +0x28)
 void UnkStruct_02126d18::func_ov010_020e980c() {
-    mUnk_4c0 = 0;
-    u8 *p = mUnk_4c4;
-    p[0] = 0;
-    p[1] = 0;
-    Unk0201b0e8B *v1 = mUnk_428.mUnk_10;
-    for (; v1 != 0; v1 = v1->mUnk_0c) {
-        UnkStruct_020986e0 *v2 = ((UnkStruct_020986e0 **) v1)[1];
-        if (v2->mUnk_11c == 1) {
-            s32 v3 = v2->mUnk_11e;
-            if ((u32) v3 < 2) {
-                mUnk_4c4[v3] = 1;
-                mUnk_4c0 += v1->mUnk_28 - mUnk_4bc;
-            }
+  s32 a;
+  mUnk_4c0 = 0;
+  u8 *p = mUnk_4c4;
+  p[0] = 0;
+  p[1] = 0;
+  Unk0201b0e8B *v1 = mUnk_428.mUnk_10;
+  if (v1 != 0)
+  {
+    do
+    {
+      UnkStruct_020986e0 *v2 = ((UnkStruct_020986e0 **) v1)[1];
+      if (v2->mUnk_11c == 1)
+      {
+        s32 v3 = v2->mUnk_11e;
+        if ((u32) v3 < 2)
+        {
+          mUnk_4c4[v3] = 1;
+          a = v1->mUnk_28 - mUnk_4bc;
+          a = (u32) a;
+          mUnk_4c0 += a;
         }
+      }
+      v1 = v1->mUnk_0c;
     }
+    while (v1 != 0);
+  }
 }
 
 void UnkStruct_02126d18::func_ov010_020e9890(s32 a) {
@@ -177,20 +186,20 @@ s32 UnkStruct_02126d18::func_ov010_020e9d0c() {
     return 1;
 }
 
-// non-matching: the data_02080304 pointer and ldrsh result are in lr (ldr lr, [pc, #80] at +0xc), not r4; the mul, asr
-// and strh values are in r4 (mul r4, lr, r1 at +0x30), not lr; 5 words differ (first +0xc)
 void UnkStruct_02126d18::func_ov010_020e9d28() {
-    s32 v3;
-    s16 v1 = mUnk_4d0;
-    s16 v2 = mUnk_4d2;
-    v3 = data_02080304[((u16) v1 >> 4) * 2];
-    mUnk_9c.mUnk_08 = v3 * v2 >> 12;
-    mUnk_4d0 = v1 + 0x1200;
-    v2 = v2 - (s16) ((v2 >> 2) + 4);
-    if (v2 < 0) {
-        v2 = 0;
-    }
-    mUnk_4d2 = v2;
+  s32 v3;
+  s16 v1 = mUnk_4d0;
+  s16 v2 = mUnk_4d2;
+  v3 = data_02080304[((u16) v1 >> 4) * 2];
+  v3 = (s32) v3;
+  mUnk_9c.mUnk_08 = v3 * v2 >> 12;
+  mUnk_4d0 = v1 + 0x1200;
+  v2 = v2 - (s16) ((v2 >> 2) + 4);
+  if (v2 < 0)
+  {
+    v2 = 0;
+  }
+  mUnk_4d2 = v2;
 }
 
 void UnkStruct_02126d18::func_ov010_020e9d90(s32 a) {

@@ -282,23 +282,22 @@ UnkStruct_020d76e0 *func_ov009_020d7cf0(void) {
     return new UnkStruct_020d76e0();
 }
 
-// non-matching: the pool address in ip, not r3, with ldrb at +0x1c before the add ip, not after it; ldrsh at +0x30
-// after the str to [r0, #44], not at +0x24 before the lsl r3; rsb in r3 and lsl in ip, not r2 and r3; 12 words differ
-// (first +0x14)
 void UnkStruct_020d7d24::func_ov009_020d7d24(s32 a) {
-    mUnk_00 = 0;
-    Unk020d98f4 *v1 = &data_ov009_020d98f4[a];
-    mUnk_28.mUnk_04 = v1->mUnk_00 << 12;
-    mUnk_28.mUnk_08 = v1->mUnk_02 << 12;
-    mUnk_28.mUnk_0c = -0x64000;
-    mUnk_18 = 0x66;
-    mUnk_10 = 0;
-    mUnk_14 = 0;
-    mUnk_01 = a;
-    mUnk_0c = 1;
-    mUnk_0d = 1;
-    mUnk_06 = 0;
-    mUnk_08 = 0x2000;
+  u32 b;
+  mUnk_00 = 0;
+  Unk020d98f4 *v1 = &data_ov009_020d98f4[a];
+  b = v1->mUnk_02;
+  mUnk_28.mUnk_04 = v1->mUnk_00 << 12;
+  mUnk_28.mUnk_08 = b << 12;
+  mUnk_28.mUnk_0c = -0x64000;
+  mUnk_18 = 0x66;
+  mUnk_10 = 0;
+  mUnk_14 = 0;
+  mUnk_01 = a;
+  mUnk_0c = 1;
+  mUnk_0d = 1;
+  mUnk_06 = 0;
+  mUnk_08 = 0x2000;
 }
 
 void UnkStruct_020d7d24::func_ov009_020d7da0() {
