@@ -16,4 +16,4 @@
 
 BOOL func_ov066_02176008(void);
 UnkStruct_0217895c *func_ov066_02176020(void);
-void func_ov066_021787ac(void);
+BOOL func_ov066_021787ac(void);

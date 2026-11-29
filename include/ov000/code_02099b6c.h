@@ -113,7 +113,7 @@ public:
     virtual void func_v37(UnkStruct_020986e0 *a, u32 b, s32 c, s32 d, s32 e, s32 f, u32 g);
     virtual void func_v38();
     virtual void func_v39();
-    virtual void func_v40();
+    virtual BOOL func_v40();
     virtual void func_v41();
     virtual void func_v42();
     virtual void func_v43();

@@ -451,3 +451,5 @@ BOOL UnkStruct_02178b04::func_v9() {
     }
     return TRUE;
 }
+
+Unk0217895cFn data_ov066_02178c20 = &UnkStruct_0217895c::func_ov066_02175b64;
