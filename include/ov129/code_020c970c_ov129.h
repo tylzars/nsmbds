@@ -33,6 +33,7 @@ public:
     BOOL func_ov127_0209e7d0();
     void func_ov127_0209e4cc(s16 a, s16 *b);
     void func_ov127_0209e6a8(s32 a, s16 b, s16 *c);
+    void func_ov127_0209e81c();
     void func_ov127_0209e8bc();
     void func_ov127_0209eb84();
 
