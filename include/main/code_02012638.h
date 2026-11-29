@@ -189,7 +189,7 @@ u32 func_020130b4(void);
 void func_02013100(void);
 void func_02013164(void);
 Unk0204ccec *func_02013168(u32 a, u32 b, u32 c);
-Unk0204ccec *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d);
+Unk0204ccec *func_02013188(u16 a, void *b, u32 c, u32 d);
 void func_020131a8(void *a, s32 b);
 void func_020131d8(u32 a);
 void func_020131fc(u32 a, u32 b);

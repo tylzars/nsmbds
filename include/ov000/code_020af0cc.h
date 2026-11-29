@@ -7,6 +7,7 @@
 #include "code_02066e64.h"
 #include "code_02066e98.h"
 #include "main/code_0200a234.h"
+#include "main/code_0200da60.h"
 #include "main/code_02007f70.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201da28.h"
@@ -81,7 +82,6 @@ extern u8 data_ov000_020c7558[];
 extern u16 data_ov000_020c74d4[];
 extern u8 data_ov000_020c723c[];
 
-u32 func_0200e6f4(void);
 void func_ov010_020f4588(void *a);
 s32 func_ov010_020f451c(void *a, s32 b);
 s32 func_ov010_020f4658(void *a);

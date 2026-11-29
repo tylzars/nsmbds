@@ -7,6 +7,7 @@
 #include "ov000/code_020a1d3c.h"
 #include "main/code_020a0edc.h"
 #include "main/code_0201f2e0.h"
+#include "main/code_02012638.h"
 #include "main/code_0201da28.h"
 #include "main/code_02016268.h"
 #include "main/code_02013c00.h"
@@ -59,7 +60,6 @@ extern "C" {}
 void func_020131a8(void *a, s32 b);
 void func_02011e3c(s32 a);
 s32 func_02013bdc(void);
-Unk0204ccec *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d);
 BOOL func_ov010_020e3e84(void);
 
 Unk02020608 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d);

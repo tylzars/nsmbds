@@ -76,10 +76,10 @@ public:
 extern u32 data_02026ae4[];
 
 u32 func_02153a80(void);
+void func_02018f58(void *a);
 void func_020090f8(u32 a);
 BOOL func_02009190(u32 a, s32 b);
 BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
 
-extern "C" {
-}
+extern "C" {}

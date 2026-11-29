@@ -99,7 +99,6 @@ public:
     /* 4cf */ u8 pad_4cf[0x31];
 };
 
-void func_02018f58(void *a);
 void func_ov035_0214397c(void);
 BOOL func_ov035_021424c4(void);
 UnkStruct_02143b04 *func_ov035_02143094(void);

@@ -13,111 +13,97 @@ void func_02004564(void *a, Unk02003bf8E *b, void *c) {
 }
 
 void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
-  Unk02003bf8F w;
-  Unk02003bf8D q;
-  s32 i;
-  u8 *m;
-  Unk02003bf8C *p;
-  Unk02003bf8C *r;
-  s32 n;
-  void *v3;
-  s32 z1;
-  s32 z2;
-  s32 t;
-  s32 x;
-  s32 y;
-  s32 h;
-  u32 j;
-  u32 k;
-  s32 l;
-  q.x = 0;
-  q.y = 0;
-  v3 = data_02085894[1];
-  x = a->mX;
-  y = a->mY;
-  m = (u8 *) func_020559a4((struct Unk02055978 *) v3, a->mUnk_04);
-  switch (a->mXMode)
-  {
-    case 0:
-      x += v1;
-      break;
+    Unk02003bf8F w;
+    Unk02003bf8D q;
+    s32 i;
+    u8 *m;
+    Unk02003bf8C *p;
+    Unk02003bf8C *r;
+    s32 n;
+    void *v3;
+    s32 z1;
+    s32 z2;
+    s32 t;
+    s32 x;
+    s32 y;
+    s32 h;
+    u32 j;
+    u32 k;
+    s32 l;
+    q.x = 0;
+    q.y = 0;
+    v3 = data_02085894[1];
+    x = a->mX;
+    y = a->mY;
+    m = (u8 *) func_020559a4((struct Unk02055978 *) v3, a->mUnk_04);
+    switch (a->mXMode) {
+        case 0:
+            x += v1;
+            break;
 
-    case 1:
-      t = (m[0] + 1) / 2;
-      q.x = t;
-      l = x - t;
-      x = l + v1;
-      break;
+        case 1:
+            t = (m[0] + 1) / 2;
+            q.x = t;
+            l = x - t;
+            x = l + v1;
+            break;
 
-    case 2:
-      t = m[0];
-      q.x = t;
-      j = x - t;
-      x = j + v1;
-      break;
-
-  }
-
-  switch (a->mYMode)
-  {
-    case 0:
-      y += v2;
-      break;
-
-    case 1:
-      t = (m[1] + 1) / 2;
-      q.y = t;
-      k = y - t;
-      y = k + v2;
-      break;
-
-    case 2:
-      t = m[1];
-      q.y = t;
-      h = y - t;
-      y = h + v2;
-      break;
-
-  }
-
-  n = func_020559f4((struct Unk02055978 *) v3, a->mUnk_04);
-  p = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, a->mUnk_04);
-  if (b != 0)
-  {
-    r = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, b->mUnk_04);
-  }
-  i = 0;
-  if (n <= 0)
-  {
-    return;
-  }
-  z1 = 0;
-  z2 = 0;
-  do
-  {
-    w.mUnk_00 = p->mUnk_00;
-    w.mUnk_04 = p->mUnk_04;
-    if (b == 0)
-    {
-      w.mUnk_04 = w.mUnk_04 & ~0x3ff | p->mUnk_08 & 0x3ff;
+        case 2:
+            t = m[0];
+            q.x = t;
+            j = x - t;
+            x = j + v1;
+            break;
     }
-    else
-    {
-      w.mUnk_04 = w.mUnk_04 & ~0x3ff | r->mUnk_08 & 0x3ff;
+
+    switch (a->mYMode) {
+        case 0:
+            y += v2;
+            break;
+
+        case 1:
+            t = (m[1] + 1) / 2;
+            q.y = t;
+            k = y - t;
+            y = k + v2;
+            break;
+
+        case 2:
+            t = m[1];
+            q.y = t;
+            h = y - t;
+            y = h + v2;
+            break;
     }
-    if (c == 0)
-    {
-      func_0200d87c((Unk0200bed4A *) (&w), x, y, g, f, z1, (s32 *) d, e, (Unk0200c600 *) (&q), 1);
+
+    n = func_020559f4((struct Unk02055978 *) v3, a->mUnk_04);
+    p = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, a->mUnk_04);
+    if (b != 0) {
+        r = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, b->mUnk_04);
     }
-    else
-    {
-      func_0200c600((Unk0200bed4A *) (&w), x, y, g, f, z2, (s32 *) d, e, (Unk0200c600 *) (&q), 1);
+    i = 0;
+    if (n <= 0) {
+        return;
     }
-    p++;
-    r++;
-    i++;
-  }
-  while (i < n);
+    z1 = 0;
+    z2 = 0;
+    do {
+        w.mUnk_00 = p->mUnk_00;
+        w.mUnk_04 = p->mUnk_04;
+        if (b == 0) {
+            w.mUnk_04 = w.mUnk_04 & ~0x3ff | p->mUnk_08 & 0x3ff;
+        } else {
+            w.mUnk_04 = w.mUnk_04 & ~0x3ff | r->mUnk_08 & 0x3ff;
+        }
+        if (c == 0) {
+            func_0200d87c((Unk0200bed4A *) (&w), x, y, g, f, z1, (s32 *) d, e, (Unk0200c600 *) (&q), 1);
+        } else {
+            func_0200c600((Unk0200bed4A *) (&w), x, y, g, f, z2, (s32 *) d, e, (Unk0200c600 *) (&q), 1);
+        }
+        p++;
+        r++;
+        i++;
+    } while (i < n);
 }
 
 void func_0200429c(Unk02003bf8D *v1, s32 v2) {

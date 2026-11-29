@@ -9,6 +9,7 @@
 #include "ov000/code_020b4d94.h"
 #include "ov000/code_020b7f28_types.h"
 #include "main/code_0200a234.h"
+#include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
 
 struct Unk020fa77c {
@@ -146,6 +147,3 @@ extern u8 data_ov000_020ca850;
 extern u8 data_ov000_020caca4[];
 extern s32 data_ov000_020cadbc[];
 extern s32 data_ov000_020cade4[];
-
-
-u32 func_0200e6f4(void);

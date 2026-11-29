@@ -38,7 +38,7 @@ void func_020131a8(void *a, s32 b) {
     func_0204d1b8((struct Unk0204ccec *) a, b);
 }
 
-Unk0204ccec *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d) {
+Unk0204ccec *func_02013188(u16 a, void *b, u32 c, u32 d) {
     Unk0204ccec *p = func_0204c920(a, (Unk0204ccec *) b, c, d);
     if (p->mUnk_0f != 0) {
         return 0;
@@ -47,15 +47,14 @@ Unk0204ccec *func_02013188(u16 a, Unk0204d2ac *b, u32 c, u32 d) {
 }
 
 Unk0204ccec *func_02013168(u32 a, u32 b, u32 c) {
-    Unk0204ccec *p = ((Unk0204ccec *(*)(u32, u32, u32)) func_0204c908)(a, b, c);
+    Unk0204ccec *p = ((Unk0204ccec * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
     if (p->mUnk_0f != 0) {
         return 0;
     }
     return p;
 }
 
-void func_02013164(void) {
-}
+void func_02013164(void) {}
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
     *(void **) this = data_0203bce0;
@@ -156,7 +155,7 @@ u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c) {
     func_02020580(0, data_02088bdc.mUnk_0c);
     func_0202041c(0, data_02088bdc.mUnk_10);
     func_02020344(0, data_02088bdc.mUnk_14);
-    func_020201c8(0, (s8)data_02088bdc.mUnk_30);
+    func_020201c8(0, (s8) data_02088bdc.mUnk_30);
     func_02020250(0, data_02088bdc.mUnk_5c);
     return 1;
 }
@@ -181,8 +180,7 @@ u32 func_02012d70(u32 a, Unk02088bdc *b) {
     return func_02012d98(a, b);
 }
 
-void func_02012d6c(u32 a) {
-}
+void func_02012d6c(u32 a) {}
 
 // non-matching: the copy back into data_02088bdc is ldr r1, [sp, #4] then str r1, [sl, #4] pairs through r1,
 // not twelve ldr loads into r3, r2, r1, r0, r9, sl, ... before the str run (str r3, [ip]);
@@ -272,7 +270,7 @@ u32 func_020129b0(void) {
     } else if (data_02085a9c == 22) {
         m = 32;
     }
-    return (u16)(m & data_02088c3c.mUnk_00[data_02088bdc.mUnk_20]) != 0;
+    return (u16) (m & data_02088c3c.mUnk_00[data_02088bdc.mUnk_20]) != 0;
 }
 
 void func_0201293c(u8 a) {
@@ -346,11 +344,10 @@ void func_02012768(void) {
     data_02088bd8 = 0;
 }
 
-void func_02012764(void) {
-}
+void func_02012764(void) {}
 
 void func_02012744(void) {
-    func_02008cd8((u32)&data_0203bcc8, &data_02088bb4, 32);
+    func_02008cd8((u32) &data_0203bcc8, &data_02088bb4, 32);
 }
 
 void func_02012714(void) {
@@ -360,8 +357,9 @@ void func_02012714(void) {
     data_02088b60 = 57;
 }
 
-// non-matching: zero in fp, -1 in sl, 1 in r9 and -2 in r8, not r6, r5, r4 and lr; from +0x5c the stores run in a different order
-// (the zero stores through r7 and r6 come before the str sl, [lr] run, not interleaved with str r4, [r3], str r5, [r2] and str lr, [r0]); 33 words differ
+// non-matching: regs, sched: zero in fp, -1 in sl, 1 in r9 and -2 in r8, not r6, r5, r4 and lr; from +0x5c the stores
+// run in a different order (the zero stores through r7 and r6 come before the str sl, [lr] run, not interleaved with
+// str r4, [r3], str r5, [r2] and str lr, [r0]); 33 words differ
 void func_02012638(void) {
     data_02088b84 = 0;
     data_02088b94[0] = 0;

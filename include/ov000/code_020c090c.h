@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02003bf8.h"
+#include "main/code_0200da60.h"
 #include "main/code_02009560.h"
 #include "main/code_02012638.h"
 #include "code_02061d7c.h"
@@ -12,7 +13,6 @@ struct Unk020c090cB {
     /* 4 */ s32 mUnk_4;
     /* 8 */ s32 mUnk_8;
 };
-
 
 struct Unk020c090cC {
     /* 00 */ s32 mUnk_00;
@@ -82,7 +82,6 @@ extern u32 data_ov000_020cc0e8[];
 extern Unk020c090cB data_ov000_020cc150[];
 extern Unk020c090cB data_ov000_020cc154[];
 
-u32 func_0200e6f4(void);
 u8 func_02012a3c(u32 a);
 BOOL func_02006790(void);
 void func_ov000_020be234(Unk020c090cA *a);

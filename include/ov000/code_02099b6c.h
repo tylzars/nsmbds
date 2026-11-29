@@ -5,6 +5,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_0201da28.h"
 #include "main/code_0200aed8.h"
+#include "main/code_0200da60.h"
 #include "code_0205339c.h"
 #include "code_0204430c.h"
 
@@ -17,13 +18,11 @@ class UnkStruct_02098c78;
 class UnkStruct_0209ae88 {
 public:
     UnkStruct_0209ae88();
-    virtual ~UnkStruct_0209ae88() {
-    }
+    virtual ~UnkStruct_0209ae88() {}
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 };
-
 
 struct Unk02099b6c {
     /* 00 */ u8 pad_00[4];
@@ -278,8 +277,7 @@ extern u32 data_ov000_020ca8d0;
 void func_02020300(u32 a, s32 b);
 void func_02020544(u32 a);
 
-extern "C" {
-}
+extern "C" {}
 struct Unk02021bf0;
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
 void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
@@ -299,7 +297,6 @@ BOOL func_ov000_02098dd8(s32 a, UnkStruct_02098c78 *b, s32 c);
 void func_ov000_02099b6c(Unk02099b6c *a, Unk02099b6c *b);
 void func_ov000_02099fb4(Unk02099b6c *a, Unk02099b6c *b);
 BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
-u32 func_0200e6f4(void);
 u32 func_ov000_0209a0e8(void);
 void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c);
 void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c);

@@ -83,9 +83,9 @@ public:
     virtual BOOL func_v23();
     virtual BOOL func_v24();
     virtual BOOL func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
-    virtual void func_v26();
+    virtual BOOL func_v26();
     virtual void func_v27();
-    virtual void func_v28();
+    virtual BOOL func_v28();
     virtual void func_v29();
     virtual void func_v30();
     virtual void func_ov000_0209d9fc();
@@ -178,7 +178,9 @@ public:
     /* 1c0 */ u16 mUnk_1c0;
     /* 1c2 */ u8 pad_1c2[2];
     /* 1c4 */ u8 mUnk_1c4;
-    /* 1c5 */ u8 pad_1c5[5];
+    /* 1c5 */ u8 pad_1c5[2];
+    /* 1c7 */ s8 mUnk_1c7;
+    /* 1c8 */ u8 pad_1c8[2];
     /* 1ca */ u8 mUnk_1ca;
     /* 1cb */ u8 pad_1cb[0x1d0 - 0x1cb];
     /* 1d0 */ UnkStruct_020a8140 mUnk_1d0;

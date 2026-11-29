@@ -352,7 +352,7 @@ void Unk020dbbb0::func_ov009_020ce35c(Unk020dbba8 *a) {
     func_ov009_020cdd0c();
     mUnk_048.func_ov009_020cd1f8();
     func_ov000_020a3b24(0);
-    data_020caa38 = (Unk020caa38 *) func_02013188(0x143, (Unk0204d2ac *) data_ov009_020dbba8, 0, 0);
+    data_020caa38 = (Unk020caa38 *) func_02013188(0x143, data_ov009_020dbba8, 0, 0);
     func_ov009_020cdb24();
     mUnk_0f0.func_ov009_020ce2f8();
     mUnk_905 = 0;

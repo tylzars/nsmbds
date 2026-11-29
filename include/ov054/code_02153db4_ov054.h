@@ -64,6 +64,8 @@ public:
     virtual ~UnkStruct_0216d168();
     virtual BOOL func_v15();
     virtual BOOL func_v20();
+    virtual BOOL func_v26();
+    virtual BOOL func_v28();
     virtual void func_v32();
     virtual void func_v33();
     virtual void func_v35();
@@ -71,13 +73,11 @@ public:
     virtual void func_ov000_0209d988();
     virtual void func_ov000_0209cac4();
     virtual void func_ov000_0209cac0();
-    BOOL func_ov054_02155018();
     void func_ov054_02155058();
     BOOL func_ov054_02155034();
     void func_ov054_02155390(NNSG3dSbcCallBackFunc a);
     void func_ov054_0215545c(void *a);
     BOOL func_ov054_02155520();
-    BOOL func_ov054_0215553c();
     BOOL func_ov054_021556c4();
     void func_ov054_02155938(s32 a);
     BOOL func_ov054_02155b6c(Unk02020608 *a, s32 b);

@@ -260,9 +260,9 @@ s32 UnkStruct_020e67ec::func_ov008_020cf7c8() {
     data_02085c30 = 0x10;
     func_ov000_020a3b24(0);
     mUnk_64.func_02022dd0(1);
-    data_ov000_020caa38 = func_02013188(0x142, (Unk0204d2ac *) this, 0, 0);
+    data_ov000_020caa38 = func_02013188(0x142, this, 0, 0);
     data_ov008_020ee3c0 = (UnkStruct_020d2264 *) func_ov000_020a0b64(0x13f, b, 0, 0, 0, 0);
-    func_02013188(0x141, (Unk0204d2ac *) this, 0, 0);
+    func_02013188(0x141, this, 0, 0);
     if (e == 0) {
         func_0204dad8(data_02085a50);
         func_02011bf8((u32 *) data_ov008_020e650c);

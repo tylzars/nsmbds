@@ -132,7 +132,7 @@ BOOL func_02045cd0(Unk020391e8 *a) {
     return 1;
 }
 
-void func_02045c28(Unk02039208 *a, s32 b) {
+void func_02045c28(Unk02039208 *a, s16 b) {
     s32 h = ((u16) b >> 4) * 2;
     s32 d = data_02080304[h];
     s32 e = data_02080304[h + 1];
