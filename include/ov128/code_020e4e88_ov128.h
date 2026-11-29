@@ -114,6 +114,7 @@ public:
     void func_ov128_020e8980();
     void func_ov128_020e8a1c();
     void func_ov128_020e8a90();
+    BOOL func_ov128_020e8c54();
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();
     virtual void func_v19(s32 a);
