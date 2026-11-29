@@ -68,8 +68,11 @@ public:
     /* 1b */ u8 mUnk_1b;
 };
 
+class UnkStruct_020986e0;
+
 struct Unk0201b0e8B {
-    /* 00 */ u8 pad_00[8];
+    /* 00 */ u8 pad_00[4];
+    /* 04 */ UnkStruct_020986e0 *mUnk_04;
     /* 08 */ Unk0200b2ac *mUnk_08;
     /* 0c */ Unk0201b0e8B *mUnk_0c;
     /* 10 */ u8 pad_10[0x10];

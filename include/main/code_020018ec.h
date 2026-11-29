@@ -140,7 +140,8 @@ public:
     /* 0x52 */ u8 mUnk_52;
     /* 0x53 */ u8 mUnk_53;
     /* 0x54 */ u8 mUnk_54;
-    /* 0x55 */ u8 pad_055[3];
+    /* 0x55 */ u8 mUnk_55;
+    /* 0x56 */ u8 pad_056[2];
 };
 
 struct Unk0201bc50A {
