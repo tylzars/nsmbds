@@ -271,9 +271,12 @@ class UnkStruct_020bf710;
 typedef struct Unk020ccd94 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x5];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 pad_0a[0x2];
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 pad_0b[0x1];
 } Unk020ccd94;
 
 typedef struct Unk020ccd94B {
@@ -311,8 +314,46 @@ typedef struct Unk020ccd94C {
     /* 17 */ u8 pad_17[0x1];
 } Unk020ccd94C;
 
+typedef struct Unk020ccd94D {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10[3];
+    /* 1c */ s32 mUnk_1c[3];
+    /* 28 */ s32 mUnk_28[3];
+    /* 34 */ s32 mUnk_34[3];
+    /* 40 */ s32 mUnk_40[3];
+    /* 4c */ s32 mUnk_4c[3];
+    /* 58 */ s32 mUnk_58[3];
+    /* 64 */ s32 mUnk_64[3];
+    /* 70 */ s32 mUnk_70[3];
+    /* 7c */ s32 mUnk_7c[3];
+    /* 88 */ s32 mUnk_88;
+    /* 8c */ u16 mUnk_8c[3];
+    /* 92 */ u16 mUnk_92[3];
+    /* 98 */ u16 mUnk_98[3];
+    /* 9e */ u8 pad_9e[0x2];
+    /* a0 */ u8 mUnk_a0[3];
+    /* a3 */ u8 mUnk_a3[3];
+    /* a6 */ u8 mUnk_a6[3];
+    /* a9 */ u8 mUnk_a9[3];
+    /* ac */ u8 mUnk_ac[3];
+    /* af */ u8 mUnk_af[3];
+    /* b2 */ u8 mUnk_b2[3];
+    /* b5 */ u8 mUnk_b5[3];
+    /* b8 */ u8 mUnk_b8;
+    /* b9 */ u8 pad_b9[0x2];
+    /* bb */ u8 mUnk_bb;
+    /* bc */ u8 mUnk_bc;
+    /* bd */ u8 mUnk_bd;
+    /* be */ u8 mUnk_be;
+    /* bf */ u8 pad_bf[0x1];
+} Unk020ccd94D;
+
 class UnkStruct_020ccd94;
 typedef void (UnkStruct_020ccd94::*Unk020ccd94Fn)(s32);
+typedef void (UnkStruct_020ccd94::*Unk020ccd94FnB)(s32, s32);
 
 class UnkStruct_020ccd94 : public UnkStruct_020b9698 {
 public:
@@ -340,10 +381,38 @@ public:
     void func_ov129_020cd8f8();
     void func_ov129_020cdbf4();
     void func_ov129_020cdc18();
+    void func_ov129_020cdca4();
+    void func_ov129_020cdd5c();
+    void func_ov129_020cdde4();
+    void func_ov129_020cde08();
+    void func_ov129_020cde54();
+    void func_ov129_020cdf0c();
+    void func_ov129_020cdf3c();
+    void func_ov129_020cdf4c(s32 a, s32 b);
+    void func_ov129_020ce3f4(s32 a, s32 b);
+    void func_ov129_020ce74c(s32 a, s32 b);
+    void func_ov129_020ce788(s32 a);
+    void func_ov129_020ce818(s32 a, s32 b);
+    void func_ov129_020ce8b4(s32 a);
+    void func_ov129_020cea10();
+    s32 func_ov129_020ceaec(s32 a, s32 b);
+    s32 func_ov129_020ceb70(s32 a, s32 b);
+    void func_ov129_020cebf4(s32 a);
+    void func_ov129_020cec94(s32 a);
+    void func_ov129_020ced64(s32 a);
+    void func_ov129_020cef74(s32 a);
+    void func_ov129_020cf044(s32 a);
+    void func_ov129_020cf19c(s32 a);
 
-    /* c0 */ u8 pad_c0[0x31c];
+    /* c0 */ Unk020ccd94D mUnk_c0[4];
+    /* 3c0 */ u8 pad_3c0[0x1c];
     /* 3dc */ s32 mUnk_3dc;
-    /* 3e0 */ u8 pad_3e0[0xc];
+    /* 3e0 */ u8 pad_3e0[0x4];
+    /* 3e4 */ u16 mUnk_3e4;
+    /* 3e6 */ u16 mUnk_3e6;
+    /* 3e8 */ u8 mUnk_3e8;
+    /* 3e9 */ u8 mUnk_3e9;
+    /* 3ea */ u8 pad_3ea[0x2];
     /* 3ec */ Unk020ccd94 mUnk_3ec[4];
     /* 41c */ Unk020ccd94B mUnk_41c[24];
     /* 83c */ u16 mUnk_83c;
@@ -374,11 +443,18 @@ public:
     /* 8b0 */ UnkStruct_02010dc4 mUnk_8b0;
     /* 8b8 */ UnkStruct_02010dc4 mUnk_8b8;
     /* 8c0 */ UnkStruct_02010dc4 mUnk_8c0;
-    /* 8c8 */ u8 pad_8c8[0xcf];
+    /* 8c8 */ u8 pad_8c8[0xb4];
+    /* 97c */ u16 mUnk_97c;
+    /* 97e */ u8 pad_97e[0x19];
     /* 997 */ u8 mUnk_997;
 };
 
 extern Unk020ccd94Fn data_ov129_02121c20[];
+extern Unk020ccd94FnB data_ov129_02121c08[];
+extern s32 *data_ov129_02119190[];
+extern s32 *data_ov129_02119180[];
+extern u8 *data_ov129_021191d4[];
+extern u8 data_ov129_02119138[];
 extern s32 data_ov129_021150f0[];
 extern s32 data_ov129_021150fc[];
 extern s32 data_ov129_0211510c[];
@@ -1283,6 +1359,7 @@ typedef struct Unk02115078 {
 extern Unk02115078 data_ov129_02115078;
 void func_ov130_02123588(s32 a);
 void func_ov130_021232a8(s32 a);
+s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h);
 void func_ov130_021346cc(u8 a, u8 b);
 
 typedef struct Unk021214d8 {
