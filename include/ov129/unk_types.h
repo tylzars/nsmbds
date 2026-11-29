@@ -1301,62 +1301,7 @@ public:
     /* 30 */ s16 mUnk_30;
 };
 
-class UnkStruct_020dbc74 : public UnkStruct_020b9698 {
-public:
-    s32 func_vd0();
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
-    virtual ~UnkStruct_020dbc74();
-    virtual s32 func_v19(s32 a);
-
-    /* 00c0 */ u8 pad_00c0[0x13a];
-    /* 01fa */ u8 mUnk_01fa;
-    /* 01fb */ u8 pad_01fb[0x1];
-    /* 01fc */ s32 mUnk_01fc;
-    /* 0200 */ s32 mUnk_0200;
-    /* 0204 */ void *mUnk_0204;
-    /* 0208 */ u8 pad_0208[0x2];
-    /* 020a */ s16 mUnk_020a;
-    /* 020c */ s16 mUnk_020c;
-    /* 020e */ u8 mUnk_020e;
-    /* 020f */ u8 mUnk_020f;
-    /* 0210 */ u8 pad_0210[0xc80];
-    /* 0e90 */ s32 mUnk_0e90;
-    /* 0e94 */ s32 mUnk_0e94;
-    /* 0e98 */ u16 mUnk_0e98;
-    /* 0e9a */ u16 mUnk_0e9a;
-    /* 0e9c */ u8 mUnk_0e9c;
-    /* 0e9d */ u8 mUnk_0e9d;
-    /* 0e9e */ u8 mUnk_0e9e;
-    /* 0e9f */ u8 mUnk_0e9f;
-    /* 0ea0 */ u8 mUnk_0ea0;
-    /* 0ea1 */ u8 pad_0ea1[0x3];
-    /* 0ea4 */ s32 mUnk_0ea4;
-    /* 0ea8 */ s32 mUnk_0ea8;
-    /* 0eac */ u8 pad_0eac[0x8];
-    /* 0eb4 */ u16 mUnk_0eb4;
-    /* 0eb6 */ u8 pad_0eb6[0x2];
-    /* 0eb8 */ u8 mUnk_0eb8;
-    /* 0eb9 */ u8 mUnk_0eb9;
-    /* 0eba */ u8 mUnk_0eba;
-    /* 0ebb */ u8 mUnk_0ebb;
-    /* 0ebc */ u8 pad_0ebc[0x1c4];
-    /* 1080 */ s32 mUnk_1080;
-    /* 1084 */ s32 mUnk_1084;
-    /* 1088 */ void *mUnk_1088;
-    /* 108c */ s32 mUnk_108c;
-    /* 1090 */ u16 mUnk_1090;
-    /* 1092 */ u16 mUnk_1092;
-    /* 1094 */ u8 mUnk_1094;
-    /* 1095 */ u8 mUnk_1095;
-    /* 1096 */ u8 mUnk_1096;
-    /* 1097 */ u8 mUnk_1097;
-    /* 1098 */ u8 mUnk_1098;
-    /* 1099 */ u8 mUnk_1099;
-    /* 109a */ u8 mUnk_109a;
-    /* 109b */ u8 mUnk_109b;
-    /* 109c */ u8 mUnk_109c;
-};
+class UnkStruct_020dbc74;
 
 class UnkStruct_02110428 : public UnkStruct_020b9698 {
 public:
@@ -1745,3 +1690,5 @@ extern s32 data_ov127_020b1764;
 extern void *data_ov127_020b3488[];
 extern void *data_ov129_02121260[];
 s32 func_ov127_02099ae0(void);
+extern void *data_ov127_020b41fc[];
+void func_ov127_0209a240(void *a, s32 b, s32 c, s32 d, void *e);

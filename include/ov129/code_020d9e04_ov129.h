@@ -27,4 +27,4 @@ extern Unk020d917cFn data_ov129_021199c4;
 extern Unk020d917cFn data_ov129_021199cc;
 extern s32 data_ov129_021199d4[];
 
-void func_ov129_020d9f68(void);
+void func_ov129_020d9f68(s32 a);

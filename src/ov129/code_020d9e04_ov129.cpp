@@ -35,7 +35,7 @@ u8 func_ov129_020d9e04(void) {
     return v1;
 }
 
-void func_ov129_020d9f68(void) {
+void func_ov129_020d9f68(s32 a) {
     for (s32 i = 0; i < 52; i++) {
         data_ov129_02121e04 |= (u64) 1 << i;
         data_ov129_02121dfc &= ~((u64) 1 << i);
