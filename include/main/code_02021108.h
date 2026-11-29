@@ -109,7 +109,8 @@ struct Unk02021bf0 {
     /* 56 */ u8 pad_56[2];
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0xc];
+    /* 60 */ u8 pad_60[8];
+    /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ u16 mUnk_74;

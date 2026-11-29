@@ -57,7 +57,8 @@ struct Unk020e1544D {
     /* 2e */ u8 pad_2e[0x1];
     /* 2f */ u8 mUnk_2f;
     /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[0x2];
+    /* 31 */ u8 mUnk_31;
+    /* 32 */ u8 pad_32[0x1];
     /* 33 */ u8 mUnk_33;
     /* 34 */ u8 mUnk_34;
     /* 35 */ u8 mUnk_35;
