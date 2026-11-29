@@ -17,7 +17,7 @@ void func_ov129_020bd60c(void) {
     s32 v1 = 0;
     if (data_ov129_021219e8 > 0) {
         do {
-            func_ov129_020be0f4(&data_ov129_021219ec[v1]);
+            data_ov129_021219ec[v1].func_ov129_020be0f4();
             v1++;
         } while (v1 < data_ov129_021219e8);
     }
@@ -30,7 +30,7 @@ static inline void func_ov129_020bd664_inline(UnkStruct_02039208 *a, const Unk02
 void func_ov129_020bd664(void) {
     data_ov129_021219e4 += 0x800;
     for (s32 i = 0; i < data_ov129_021219e8; i++) {
-        func_ov129_020be2c4(&data_ov129_021219ec[i]);
+        data_ov129_021219ec[i].func_ov129_020be2c4();
     }
     for (s32 i = 0; i < data_ov129_021219e8 - 1; i++) {
         if (data_ov129_021219ec[i].func_v2() != 0) {
@@ -51,10 +51,10 @@ void func_ov129_020bd664(void) {
                                 func_ov129_020bd664_inline(&data_ov129_021219ec[j].mUnk_28, v3);
                                 if (v3.mUnk_08 > 2048) {
                                     UnkStruct_02039208 *v9 = &data_ov129_021219ec[j].mUnk_18;
-                                    Unk020bd664A *v10 = &data_ov129_021219ec[i];
-                                    v10->mUnk_08 = v9->mUnk_04;
-                                    v10->mUnk_0c = v9->mUnk_08;
-                                    v10->mUnk_10 = v9->mUnk_0c;
+                                    UnkStruct_020bf710 *v10 = &data_ov129_021219ec[i];
+                                    v10->mUnk_04.mUnk_04 = v9->mUnk_04;
+                                    v10->mUnk_04.mUnk_08 = v9->mUnk_08;
+                                    v10->mUnk_04.mUnk_0c = v9->mUnk_0c;
                                     data_ov129_021219ec[i].mUnk_14 = 3;
                                     data_ov129_021219ec[j].mUnk_14 = 4;
                                     if (data_ov129_02121a1c != 0) {
@@ -72,10 +72,10 @@ void func_ov129_020bd664(void) {
                                     data_ov129_021219ec[j].mUnk_28.mUnk_08 = v6;
                                 } else if (v3.mUnk_08 < -2048) {
                                     UnkStruct_02039208 *v11 = &data_ov129_021219ec[i].mUnk_18;
-                                    Unk020bd664A *v12 = &data_ov129_021219ec[j];
-                                    v12->mUnk_08 = v11->mUnk_04;
-                                    v12->mUnk_0c = v11->mUnk_08;
-                                    v12->mUnk_10 = v11->mUnk_0c;
+                                    UnkStruct_020bf710 *v12 = &data_ov129_021219ec[j];
+                                    v12->mUnk_04.mUnk_04 = v11->mUnk_04;
+                                    v12->mUnk_04.mUnk_08 = v11->mUnk_08;
+                                    v12->mUnk_04.mUnk_0c = v11->mUnk_0c;
                                     data_ov129_021219ec[j].mUnk_14 = 3;
                                     data_ov129_021219ec[i].mUnk_14 = 4;
                                     if (data_ov129_02121a1c != 0) {
@@ -105,7 +105,7 @@ void func_ov129_020bda44(void) {
     func_ov129_020bd4d8(4096);
     data_ov129_0211874c = 224;
     for (s32 i = 0; i < data_ov129_021219e8; i++) {
-        func_ov129_020bf3ac(&data_ov129_021219ec[i]);
+        data_ov129_021219ec[i].func_ov129_020bf3ac();
     }
     data_ov129_02121a08 = 0;
     data_ov129_02118754 = 188;
@@ -122,23 +122,11 @@ void func_ov129_020bdb14(void) {
     data_ov129_021219e0 = 1;
 }
 
-// non-matching: size, frame: `push {r4, lr}` with no `sub sp, sp, #4`, loop counter in r4, count in r2, pointer in lr
-// and `ldr r3, [r0, #4]` before the loop, not `push {r4, r5, lr}`, `sub sp, sp, #4`, counter in r5, count in ip,
-// pointer in r4 and `ldr r0, [r3, #4]` inside the loop; each return lacks `add sp, sp, #4`; size 0x78 vs 0x88
 BOOL func_ov129_020bdb28(void) {
-    s32 v1 = 0;
-    if (data_ov129_021219e8 > 0) {
-        Unk020bd664A *v2 = data_ov129_021219ec;
-        do {
-            if (v2->mUnk_4c.mUnk_00 != data_ov129_02118818.mUnk_00) {
-                return 0;
-            }
-            if (v2->mUnk_4c.mUnk_04 != data_ov129_02118818.mUnk_04 && v2->mUnk_4c.mUnk_00 != 0) {
-                return 0;
-            }
-            v1++;
-            v2++;
-        } while (v1 < data_ov129_021219e8);
+    for (s32 v1 = 0; v1 < data_ov129_021219e8; v1++) {
+        if (data_ov129_021219ec[v1].mUnk_4c != data_ov129_02118818) {
+            return 0;
+        }
     }
     return 1;
 }
