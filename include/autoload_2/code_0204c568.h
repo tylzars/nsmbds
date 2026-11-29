@@ -3,9 +3,6 @@
 #include "types.h"
 #include "code_02043380.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 struct Unk0204ccec;
 
@@ -78,8 +75,6 @@ s32 func_0204cac0(Unk0204ccec *self);
 s32 func_0204cb20(Unk0204cb20 *p);
 s32 func_0204cba0(void *p);
 void func_0204cc04(Unk0204ccec *self);
-void _ZN18UnkStruct_0201325cdlEPv(void *p);
-void *_ZN18UnkStruct_0201325cnwEm(u32 size);
 s32 func_0204cce4(void);
 s32 func_0204ccec(Unk0204ccec *self, u32 a, void *b);
 s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b);
@@ -93,6 +88,3 @@ void func_0204d1b8(Unk0204ccec *self, s32 a);
 s32 func_0204d22c(void);
 s32 func_0204d234(void);
 
-#ifdef __cplusplus
-}
-#endif

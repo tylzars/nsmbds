@@ -16,7 +16,7 @@
 #include "code_02066e98.h"
 #include "code_02066e64.h"
 #include "code_02063894.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "ov127/code_02099c38_ov127.h"
 
 void func_ov127_020986e0(void);

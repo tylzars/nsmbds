@@ -8,7 +8,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02021d78.h"
 #include "code_02043380.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 
 extern s32 data_ov017_0213389c[];
 extern s32 data_ov017_021338bc[];

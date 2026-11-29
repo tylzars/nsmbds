@@ -22,8 +22,8 @@
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
-#include "code_0204c568.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
 
 class UnkStruct_02146884;
 

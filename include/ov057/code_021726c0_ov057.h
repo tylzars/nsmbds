@@ -16,8 +16,8 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffcedc.h"
 #include "code_0204430c.h"
-#include "code_0204c568.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
 #include "code_02061d7c.h"
 
 void func_ov057_021727e0(void);

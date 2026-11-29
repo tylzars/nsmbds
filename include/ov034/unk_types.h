@@ -31,7 +31,7 @@
 #include "code_01ffe660.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 #include "code_020459ac.h"
 
 class UnkStruct_02145214;

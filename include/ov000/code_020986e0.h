@@ -10,7 +10,7 @@
 #include "code_01ffc9dc.h"
 #include "code_02044cc8.h"
 #include "main/code_0201cd7c.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 struct Unk0204ccec;
 struct Unk02020608;
 

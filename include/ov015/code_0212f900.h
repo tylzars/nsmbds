@@ -28,7 +28,7 @@ typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
 class UnkStruct_0213473c : public UnkStruct_020986e0 {
 public:
     static void *operator new(unsigned long size) {
-        return _ZN18UnkStruct_0201325cnwEm(size);
+        return UnkStruct_0201325c::operator new(size);
     }
     UnkStruct_0213473c();
     virtual ~UnkStruct_0213473c();

@@ -1,8 +1,8 @@
-#include "code_01ffd0b0.h"
+#include "itcm/code_01ffd0b0.h"
 #include "code_01ff825c.h"
 #include "code_02043380.h"
-#include "code_0204c568.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
 
 extern u8 data_0208fb18[];
 extern u8 data_0208fb28[];
@@ -42,15 +42,15 @@ static inline void func_01ffd524_inline2(u8 *a, const Unk01ffd524 *p, s32 x) {
     f(t, x);
 }
 
-// non-matching: push {r4-r7, lr} with ldr r7, [sp, #32], ldr r4, [sp, #48] and ldrne r1, [sp, #36] / ldreq r1, [sp, #36] reads,
+// non-matching: size, frame: push {r4-r7, lr} with ldr r7, [sp, #32], ldr r4, [sp, #48] and ldrne r1, [sp, #36] / ldreq r1, [sp, #36] reads,
 // not push {r4, r5, lr} with add r1, sp, #28, add r3, sp, #20, add ip, sp, #36 and ldrne r1, [r1] / ldreq r1, [r3] reads; size 0xb4 vs 0xc0
 s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d) {
     s32 e;
     s32 f;
 
-    e = func_01ffd524_inline(a, &c);
+    e = func_01ffd524_inline((u8 *)a, &c);
     if (e != 0) {
-        e = func_01ffd524_inline(a, &b);
+        e = func_01ffd524_inline((u8 *)a, &b);
         if (e == -1) {
             f = 3;
         } else if (e == 1) {
@@ -61,7 +61,7 @@ s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d) {
     } else {
         f = 0;
     }
-    func_01ffd524_inline2(a, &d, f);
+    func_01ffd524_inline2((u8 *)a, &d, f);
     return e;
 }
 
@@ -118,7 +118,7 @@ static inline BOOL func_01ffd290_inline3(const Unk01ffd290N *a) {
     return a->mUnk_e != a->mUnk_c;
 }
 
-// non-matching: ldrsb r1, [r4, #19], not ldrb r1, [r4, #19]; mov r1, #0 before cmp r0, #1 and moveq r1, #1, not cmp r0, #1, moveq r1, #1 and movne r1, #0;
+// non-matching: size: ldrsb r1, [r4, #19], not ldrb r1, [r4, #19]; mov r1, #0 before cmp r0, #1 and moveq r1, #1, not cmp r0, #1, moveq r1, #1 and movne r1, #0;
 // ldrh r1, [r4, #54] and ldrh r0, [r4, #52] (likewise #70 and #68), not add r0, r4, #40 with ldrh r1, [r0, #14] and ldrh r0, [r0, #12]; ands r0, r0, #255 @ 0xff before the bne
 // after cmp r0, #2, not cmp r0, #0; size 0x224 vs 0x22c
 s32 func_01ffd290(Unk01ffd290 *a) {

@@ -17,7 +17,7 @@
 #include "code_02060d30.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 
 UnkStruct_020ceb64 *func_ov001_020ccffc(void);
 UnkStruct_020cd0f0 *func_ov001_020cce88(void);

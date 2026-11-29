@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_02018fb8.h"
+#include "main/code_020018ec.h"
 #include "main/code_0200ce10.h"
 #include "main/code_02005230.h"
 #include "main/code_02013c00.h"
@@ -10,7 +11,7 @@
 #include "ov000/code_020a3e04.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020abcfc.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 #include "code_01ffef50.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02006b64.h"
@@ -24,10 +25,10 @@ typedef void (UnkStruct_02132200::*Unk02132200Fn)();
 class UnkStruct_020cee34B {
 public:
     static void *operator new(unsigned long size) {
-        return _ZN18UnkStruct_0201325cnwEm(size);
+        return UnkStruct_0201325c::operator new(size);
     }
     static void operator delete(void *p) {
-        _ZN18UnkStruct_0201325cdlEPv(p);
+        UnkStruct_0201325c::operator delete(p);
     }
     UnkStruct_020cee34B();
     virtual BOOL func_v0();

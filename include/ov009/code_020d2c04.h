@@ -13,7 +13,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffbbe0.h"
 #include "code_02044cc8.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "code_0205803c.h"
 #include "code_020580c4.h"
 #include "code_02060d30.h"

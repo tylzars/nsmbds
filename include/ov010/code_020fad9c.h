@@ -10,7 +10,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_020204d0.h"
 #include "main/code_0201da28.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 #include "code_0204de10.h"
 
 extern Unk0200bed4A *data_ov052_0215c4c0[3];

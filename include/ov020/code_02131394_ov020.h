@@ -11,7 +11,7 @@
 #include "main/code_02022a50.h"
 #include "main/code_0200da60.h"
 #include "main/unk_types.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "code_01ffe660.h"
 
 extern Unk021331e8Fn data_ov020_02133540;

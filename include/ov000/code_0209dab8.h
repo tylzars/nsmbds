@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "main/code_0200da60.h"
 #include "ov000/code_020986e0.h"
 struct Unk0204d2ac;

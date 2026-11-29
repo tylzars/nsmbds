@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "code_0204baf0.h"
-#include "code_0204c568.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_02013c00.h"

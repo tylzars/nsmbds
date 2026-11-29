@@ -7,7 +7,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 
 class UnkStruct_02131d04;
 class UnkStruct_02132378;
@@ -125,10 +125,10 @@ public:
 class UnkStruct_02132378 {
 public:
     static void *operator new(unsigned long size) {
-        return _ZN18UnkStruct_0201325cnwEm(size);
+        return UnkStruct_0201325c::operator new(size);
     }
     static void operator delete(void *p) {
-        _ZN18UnkStruct_0201325cdlEPv(p);
+        UnkStruct_0201325c::operator delete(p);
     }
     virtual BOOL func_ov012_02131244();
     virtual s32 func_v1();

@@ -12,7 +12,7 @@
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204c568.h"
 #include "code_0204430c.h"
 #include "code_02043380.h"
 #include "code_01ffbcac.h"

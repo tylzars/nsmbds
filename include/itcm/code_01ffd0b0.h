@@ -4,9 +4,6 @@
 #include "code_01ff8548.h"
 #include "code_01fff93c.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct Unk01ffd290N {
     /* 00 */ u8 pad_0[0xc];
@@ -62,6 +59,3 @@ void func_01ffd108(void);
 void func_01ffd0b4(void);
 void func_01ffd0b0(void);
 
-#ifdef __cplusplus
-}
-#endif

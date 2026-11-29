@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov013/code_02139138.h"
 #include "main/code_0201fb30.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 
 void func_ov010_0211f2a4(Unk02020608 *a);
 

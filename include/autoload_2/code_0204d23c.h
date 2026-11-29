@@ -3,9 +3,6 @@
 #include "types.h"
 #include "code_02043380.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct Unk0204d2acB {
     /* 00 */ s32 mUnk_00;
@@ -134,6 +131,3 @@ void func_0204dcb4(s32 a, s32 b);
 void func_0204dd00(s32 a);
 void func_0204dd74(s32 a, s32 b);
 
-#ifdef __cplusplus
-}
-#endif

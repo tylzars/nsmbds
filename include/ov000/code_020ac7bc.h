@@ -4,7 +4,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200da60.h"
 #include "main/unk_types.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "ov000/unk_types.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a94c8.h"

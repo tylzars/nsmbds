@@ -4,7 +4,7 @@
 #include "ov000/code_020a521c.h"
 #include "ov000/code_0209b040.h"
 #include "ov000/code_020a0500.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 
 extern u16 data_ov054_0216c0a4[];
 extern u16 data_ov054_0216c0b0[];

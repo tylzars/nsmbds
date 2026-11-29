@@ -5,7 +5,7 @@
 #include "main/code_0200a234.h"
 #include "code_0204e924.h"
 #include "code_0204de10.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "code_0204430c.h"
 
 extern s32 data_02085a90;

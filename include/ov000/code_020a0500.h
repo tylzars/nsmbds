@@ -13,9 +13,9 @@
 #include "main/code_02013c00.h"
 #include "main/code_02018fb8.h"
 #include "code_02056c7c.h"
-#include "code_01ffd0b0.h"
-#include "code_0204c568.h"
-#include "code_0204d23c.h"
+#include "itcm/code_01ffd0b0.h"
+#include "autoload_2/code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
 
 struct Unk0204d2ac;
 struct Unk01ffd290;

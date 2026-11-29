@@ -1,5 +1,6 @@
-#include "code_0204d23c.h"
-#include "code_0204c568.h"
+#include "autoload_2/code_0204d23c.h"
+#include "autoload_2/code_0204c568.h"
+#include "main/code_020018ec.h"
 #include "code_0205d4b0.h"
 #include "code_0206054c.h"
 
@@ -55,11 +56,11 @@ Unk0204d2ac *func_0204d270(Unk0204d2ac *a) {
     func_0204d57c(&a->mUnk_14.mUnk_34);
     func_0204d560(&a->mUnk_14.mUnk_24);
     func_0204d560(&a->mUnk_14.mUnk_14);
-    _ZN18UnkStruct_0201325cdlEPv(a);
+    UnkStruct_0201325c::operator delete(a);
     return a;
 }
 
-// non-matching: a in r5, n in r4 and zero in r0 with direct stores such as str r0, [r4, #24], not a in r4, n in r5, zero in r1 and add r0, r5, #20 before str r1, [r0, #4]; size 0x178 vs 0x17c
+// non-matching: size: a in r5, n in r4 and zero in r0 with direct stores such as str r0, [r4, #24], not a in r4, n in r5, zero in r1 and add r0, r5, #20 before str r1, [r0, #4]; size 0x178 vs 0x17c
 Unk0204d2ac *func_0204d2ac(Unk0204d2ac *a) {
     Unk0204d2acN *n = &a->mUnk_14;
     Unk0204d2ac *p;
@@ -135,24 +136,24 @@ BOOL func_0204d46c(Unk0204d46c *a) {
     if (p != 0) {
         m = &a->mUnk_08;
         while (p != 0) {
-            Unk0204d46cN *next;
+            Unk0204d46cN *v1;
             data_0208fb08 = p;
             t = p->mUnk_08 + (m->mUnk_04 >> 1);
-            next = p->mUnk_04;
+            v1 = p->mUnk_04;
             if (m->mUnk_04 & 1) {
                 f = *(void (**)(void *)) (*(u8 **) t + m->mUnk_00);
             } else {
                 f = (void (*)(void *)) m->mUnk_00;
             }
             f(t);
-            p = next;
+            p = v1;
         }
     }
     data_0208fb08 = p;
     return 1;
 }
 
-// non-matching: ldrh lr, [r1, #12] before the loop with cmp lr, r3 then bcs and cmp r3, lr inside it, not cmp ip, r3 then bls and ldrh r3, [r1, #12] reloaded inside the loop; size 0x78 vs 0x7c
+// non-matching: size: ldrh lr, [r1, #12] before the loop with cmp lr, r3 then bcs and cmp r3, lr inside it, not cmp ip, r3 then bls and ldrh r3, [r1, #12] reloaded inside the loop; size 0x78 vs 0x7c
 BOOL func_0204d4e4(Unk0204d428 *a, Unk0204d46cN *b) {
     Unk0204d46cN *p = (Unk0204d46cN *) a->mUnk_00;
     Unk0204d46cN *q;
@@ -179,14 +180,14 @@ BOOL func_0204d4e4(Unk0204d428 *a, Unk0204d46cN *b) {
     return func_02043990((Unk02043750 *) a, (Unk02043750 *) b, (Unk02043750 *) p);
 }
 
-// non-matching: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
+// non-matching: regs: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
 void func_0204d560(void *a) {
     if (data_0208fb08 == a) {
         data_0208fb08 = 0;
     }
 }
 
-// non-matching: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
+// non-matching: regs: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
 void func_0204d57c(void *a) {
     if (data_0208fb08 == a) {
         data_0208fb08 = 0;
@@ -286,7 +287,7 @@ BOOL func_0204d7b4(Unk0204d7b4 *a) {
     if (p != 0) {
         m = &a->mUnk_04;
         while (p != 0) {
-            Unk0204d2acN *next = (Unk0204d2acN *) func_02043a2c(&p->mUnk_00);
+            Unk0204d2acN *v1 = (Unk0204d2acN *) func_02043a2c(&p->mUnk_00);
             t = (u8 *) p->mUnk_10 + (m->mUnk_04 >> 1);
             if (m->mUnk_04 & 1) {
                 f = *(void (**)(void *)) (*(u8 **) t + m->mUnk_00);
@@ -294,7 +295,7 @@ BOOL func_0204d7b4(Unk0204d7b4 *a) {
                 f = (void (*)(void *)) m->mUnk_00;
             }
             f(t);
-            p = next;
+            p = v1;
         }
     }
     return 1;
@@ -310,7 +311,7 @@ BOOL func_0204d82c(Unk0204d82c *a) {
     return 1;
 }
 
-// non-matching: a in r6, b in r5, a+6 in r4 and zero in r7, not a in r5, b in r4, a+6 in r7 and zero in r6; ldr r2, [r6] before mov r0, r6 in the loop, not mov r0, r5 then ldr r2, [r0]; size 0xa4 vs 0xa8
+// non-matching: size: a in r6, b in r5, a+6 in r4 and zero in r7, not a in r5, b in r4, a+6 in r7 and zero in r6; ldr r2, [r6] before mov r0, r6 in the loop, not mov r0, r5 then ldr r2, [r0]; size 0xa4 vs 0xa8
 s16 func_0204d860(Unk0204d82c *a, s32 b) {
     if (a->mUnk_08 == 0 || a->mUnk_04 == 2) {
         return 2;
@@ -328,7 +329,7 @@ s16 func_0204d860(Unk0204d82c *a, s32 b) {
     return a->mUnk_04;
 }
 
-// non-matching: a->mUnk_06 in r2 with ldr r1, [r5, #8] then ldr r0, [r5] and mov r0, r5 after them, not a->mUnk_06 in r3 with mov r0, r5 first; 9 words differ
+// non-matching: regs, sched: a->mUnk_06 in r2 with ldr r1, [r5, #8] then ldr r0, [r5] and mov r0, r5 after them, not a->mUnk_06 in r3 with mov r0, r5 first; 9 words differ
 void func_0204d908(Unk0204d82c *a) {
     if (a->mUnk_08 == 0) {
         return;

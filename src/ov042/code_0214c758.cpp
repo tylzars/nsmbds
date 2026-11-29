@@ -4,12 +4,12 @@
 #include "ov010/code_020f8464.h"
 #include "ov010/code_020e6320.h"
 #include "code_01ffe660.h"
-#include "code_0204d23c.h"
+#include "autoload_2/code_0204d23c.h"
 #include "main/code_02005230.h"
 #include "main/code_02012638.h"
 #include "main/code_02013c00.h"
 
-// non-matching: same size; the two address adds at +0x30 and +0x38 use r3 and r2 vs r5 and r1; the stores of the pair at [sp] come before the stores to [sp, #8]..[sp, #20] instead of after the vtable store and field loads; the ldrh/strh pairs from +0xa0..+0xa4 are loaded in r5/r3 order vs ip/r3 and the three pool words are loaded in a different order
+// non-matching: frame, pool, regs, order: same size; the two address adds at +0x30 and +0x38 use r3 and r2 (not r5 and r1); the stores of the pair at [sp] come before the stores to [sp, #8]..[sp, #20] instead of after the vtable store and field loads; the ldrh/strh pairs from +0xa0..+0xa4 are loaded in r5/r3 order (not ip/r3) and the three pool words are loaded in a different order
 BOOL UnkStruct_0214bcec::func_ov042_0214c758() {
     if (mUnk_4b7 != 0) {
         Unk0214c758A *p = (Unk0214c758A *) func_0204d6a8(mUnk_4ac);
@@ -278,7 +278,7 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d344() {
     return 1;
 }
 
-// non-matching: same size; the halfword from +0x4b0 is in r4 vs r6, the table base in r3 vs r2, the first sum of 8 in r2 vs r4 and the two u16 sums in r8/r7 vs r7/r8
+// non-matching: regs: same size; the halfword from +0x4b0 is in r4 (not r6), the table base in r3 (not r2), the first sum of 8 in r2 (not r4) and the two u16 sums in r8/r7 (not r7/r8)
 BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
     s8 s = mUnk_4b6;
     if (s == 0) {
