@@ -410,39 +410,41 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     }
 }
 
-// non-matching: ldr r3, [r4, #8] with ands r0, r3, #512 and ldrb r2, [r2, #1], not ldr r5, [r4, #8] with ands r0, r5, #512 and ldrb r3, [r2, #1]; ldr r3, [pc, #56] and mla r2, ip, r2, lr, not ldr ip, [pc, #56] and mla r2, lr, r3, r2; 14 words differ
-void func_01ff915c(UnkStruct_01ff9010 *a, void *b) {
-    u8 *d;
-    u32 o;
-    u32 h;
-    u8 *e;
-    s32 f;
-    u8 c;
-    u32 i;
-    u32 x;
-    h = a->mUnk_8;
-    i = h & 0x200;
-    if (!i) {
-        u32 p;
-        u8 *g;
-        c = *((volatile u8 *) (&a->mUnk_0[1]));
-        if (h & 1 || !(h & 8) || x != a->mUnk_ad) {
-            x = c;
-            d = a->mUnk_d8;
-            e = d + 4;
-            o = (u16) o;
-            f = (u32) o;
-            o = f;
-            o = *((u16 *) (d + 10));
-            g = e;
-            g += o;
-            g = g + *((u16 *) g) * x;
-            p = *((u32 *) (g + 4));
-            data_02085488[*((u16 *) (d + p))](a, b, d + p);
-        }
-        x = c;
+// non-matching: regs: ands r3, r5, #512 and ldrb r2, [r2, #1], not ands r0, r5, #512 and ldrb r3, [r2, #1]; ldr r3, [pc, #56] with ldrh lr, [r6, #10], ldrh ip, [r5, lr] and mla r2, ip, r2, lr, not ldr ip, [pc, #56] with ldrh r2, [r6, #10], ldrh lr, [r5, r2] and mla r2, lr, r3, r2; ldr r3, [r3, ip, lsl #2] and blx r3, not ldr ip, [ip, lr, lsl #2] and blx ip; 10 words differ
+void func_01ff915c(UnkStruct_01ff9010 *a, void *b)
+{
+  u8 *d;
+  u32 o;
+  u32 h;
+  u8 *e;
+  s32 f;
+  u8 c;
+  u32 i;
+  h = a->mUnk_8;
+  i = h & 0x200;
+  if (!i)
+  {
+    u32 p;
+    u8 *g;
+    c = *((u8 *) (&a->mUnk_0[1]));
+    if (h & 1 || !(h & 8) || i != a->mUnk_ad)
+    {
+      i = c;
+      d = a->mUnk_d8;
+      e = d + 4;
+      o = (u16) o;
+      f = (u32) o;
+      o = f;
+      o = *((u16 *) (d + 10));
+      g = e;
+      g += o;
+      g = g + *((u16 *) g) * i;
+      p = *((u32 *) (g + 4));
+      data_02085488[*((u16 *) (d + p))](a, b, d + p);
     }
-    a->mUnk_0 += 2;
+    i = c;
+  }
+  a->mUnk_0 += 2;
 }
 
 void func_01ff9144(void) {

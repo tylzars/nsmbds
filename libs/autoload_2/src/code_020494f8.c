@@ -371,7 +371,7 @@ void func_02049da4(u16 a) {
     data_0208b838.mUnk_00 = a;
 }
 
-// non-matching: in case 14 the data_0208b838 address is in r0 (ldr r0, [pc, #252]), the constant 1 in r4 (mov r4, #1) and the halfwords in r1 and r3,
+// non-matching: regs: in case 14 the data_0208b838 address is in r0 (ldr r0, [pc, #252]), the constant 1 in r4 (mov r4, #1) and the halfwords in r1 and r3,
 // not r1 (ldr r1), ip (mov ip, #1), r2 and r4; 9 words differ
 void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     u32 intr;

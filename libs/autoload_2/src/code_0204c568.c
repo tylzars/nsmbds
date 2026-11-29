@@ -440,7 +440,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
     return 0;
 }
 
-// non-matching: r6 and r8 swapped: lsl r6, r6, #7, asr r8, r3, #8 and add r8, sp, #20, not lsl r8, r6, #7, asr r6, r3, #8 and add r6, sp, #20; 11 words differ
+// non-matching: regs: r6 and r8 swapped: lsl r6, r6, #7, asr r8, r3, #8 and add r8, sp, #20, not lsl r8, r6, #7, asr r6, r3, #8 and add r6, sp, #20; 11 words differ
 s32 func_0204c568(u8 *a, u32 b, u32 c) {
     u8 buf[10];
     s32 r7;
