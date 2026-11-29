@@ -27,6 +27,16 @@ public:
     u8 func_ov129_020e221c();
     void func_ov129_020e2288();
     void func_ov129_020e24c4();
+    void func_ov129_020e266c();
+    void func_ov129_020e2834();
+    void func_ov129_020e28b0(s32 a);
+    void func_ov129_020e2ad4();
+    void func_ov129_020e2bfc(s32 a);
+    void func_ov129_020e2cc8();
+    void func_ov129_020e2d44(s32 a);
+    BOOL func_ov129_020e2efc();
+    void func_ov129_020e2f20(s32 a);
+    void func_ov129_020e3164(s32 a, s32 b);
 
     /* 00 */ Unk020e0b50Fn mUnk_00;
     /* 08 */ Unk020e0b50Fn mUnk_08;
@@ -37,7 +47,7 @@ public:
     /* 5c */ s32 mUnk_5c;
     /* 60 */ s32 mUnk_60[5];
     /* 74 */ s32 mUnk_74;
-    /* 78 */ u8 pad_78[0x4];
+    /* 78 */ s32 mUnk_78;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
@@ -56,7 +66,8 @@ public:
     /* 8e */ s16 mUnk_8e[5];
     /* 98 */ s16 mUnk_98;
     /* 9a */ s16 mUnk_9a;
-    /* 9c */ u8 pad_9c[0x6];
+    /* 9c */ s32 mUnk_9c;
+    /* a0 */ s16 mUnk_a0;
     /* a2 */ s16 mUnk_a2;
     /* a4 */ s16 mUnk_a4;
     /* a6 */ u8 mUnk_a6;
@@ -101,10 +112,28 @@ public:
 class UnkStruct_020e0a30 : public UnkStruct_020b9698 {
 public:
     virtual ~UnkStruct_020e0a30();
+    virtual s32 func_vd3();
+    virtual s32 func_vd6();
+    virtual s32 func_vd9();
+    void func_ov129_020e358c();
+    void func_ov129_020e3590();
+    void func_ov129_020e35ac();
+    void func_ov129_020e35b0();
+    void func_ov129_020e35cc();
+    void func_ov129_020e36a4();
+    void func_ov129_020e371c();
+    BOOL func_ov129_020e37f8(s32 a);
 
-    /* c0 */ u8 pad_c0[0x28];
+    /* c0 */ Unk020e0a30Fn mUnk_c0;
+    /* c8 */ u8 pad_c8[0x4];
+    /* cc */ s32 mUnk_cc;
+    /* d0 */ s32 mUnk_d0;
+    /* d4 */ s32 mUnk_d4;
+    /* d8 */ u8 pad_d8[0x10];
     /* e8 */ UnkStruct_020e0b50 mUnk_e8[15];
-    /* afc */ u8 pad_0afc[0x8];
+    /* afc */ UnkStruct_020e0b50 *mUnk_0afc;
+    /* b00 */ u8 mUnk_0b00;
+    /* b01 */ u8 pad_0b01[0x3];
     /* b04 */ UnkStruct_020e0b78 mUnk_0b04[4];
     /* bc4 */ UnkStruct_020e0bb0 mUnk_0bc4[8];
     /* d44 */ u8 pad_0d44[0x218];
