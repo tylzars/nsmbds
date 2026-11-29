@@ -395,7 +395,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215c594() {
         mUnk_d4 = 0;
         mUnk_d8 = 0;
     }
-    Unk0216e058Fn v1[3];
+    Unk0216e058FnB v1[3];
     v1[0] = data_ov054_0216dfec;
     v1[1] = data_ov054_0216e004;
     v1[2] = data_ov054_0216e00c;

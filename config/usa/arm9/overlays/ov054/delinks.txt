@@ -44,3 +44,11 @@ src/ov054/code_0215a2e0_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_0215b778_ov054.cpp:
     .text       start:0x0215b778 end:0x0215ccfc
+
+// provisional: file name and boundaries
+src/ov054/code_0215ccfc_ov054.cpp:
+    .text       start:0x0215ccfc end:0x0215d25c
+
+// provisional: file name and boundaries
+src/ov054/code_0215d25c_ov054.cpp:
+    .text       start:0x0215d25c end:0x0215e238

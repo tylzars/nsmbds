@@ -3,11 +3,11 @@
 #include "ov054/code_02159ed0_ov054.h"
 
 extern Unk0216e058Fn data_ov054_0216dfe4;
-extern Unk0216e058Fn data_ov054_0216dfec;
+extern Unk0216e058FnB data_ov054_0216dfec;
 extern Unk0216e058Fn data_ov054_0216dff4;
 extern Unk0216e058Fn data_ov054_0216dffc;
-extern Unk0216e058Fn data_ov054_0216e004;
-extern Unk0216e058Fn data_ov054_0216e00c;
+extern Unk0216e058FnB data_ov054_0216e004;
+extern Unk0216e058FnB data_ov054_0216e00c;
 extern Unk0216e058Fn data_ov054_0216e014;
 extern Unk0216e058Fn data_ov054_0216e01c;
 extern Unk0216e058Fn data_ov054_0216e02c;
