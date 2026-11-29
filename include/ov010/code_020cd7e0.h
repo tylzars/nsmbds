@@ -64,7 +64,8 @@ public:
     virtual void func_ov010_020cecc8();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ u8 pad_49c[2];
+    /* 49c */ s8 mUnk_49c;
+    /* 49d */ u8 pad_49d;
     /* 49e */ s16 mUnk_49e;
     /* 4a0 */ UnkStruct_020391e8 mUnk_4a0;
     /* 4ac */ UnkStruct_020391e8 mUnk_4ac;
