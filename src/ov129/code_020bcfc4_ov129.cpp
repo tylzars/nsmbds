@@ -1,8 +1,5 @@
 #include "ov129/code_020bcfc4_ov129.h"
 
-// non-matching: sched: `ldrb ip, [r2, #2]` and `ldrh r1, [r0, #4]` come first, then `ldrb r3, [r2, #3]` and `ldrh r2,
-// [r0, #6]`, not `ldrb ip, [r2, #3]` and `ldrh r1, [r0, #6]` first then `ldrb r3, [r2, #2]` and `ldrh r2, [r0, #4]`; 4
-// words differ (first +0x64)
 void UnkStruct_020bcfc4::func_ov129_020bcfc4() {
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_00[i].mUnk_08 != 0) {
@@ -11,9 +8,9 @@ void UnkStruct_020bcfc4::func_ov129_020bcfc4() {
                     if (data_0208b4c8[(u8) i].mUnk_00 == 0) {
                         mUnk_00[i].mUnk_09 = 0;
                     } else {
-                        s32 v2 = data_0208b4c8[i].mUnk_02 - mUnk_00[i].mUnk_04;
                         s32 v1 = data_0208b4c8[i].mUnk_03 - mUnk_00[i].mUnk_06;
-                        if (func_02046030((s64) v1 * v1 + (s64) v2 * v2) >= 2) {
+                        s32 v2 = data_0208b4c8[i].mUnk_02 - mUnk_00[i].mUnk_04;
+                        if (func_02046030((s64) v2 * v2 + (s64) v1 * v1) >= 2) {
                             mUnk_00[i].mUnk_00 = data_0208b4c8[i].mUnk_02;
                             mUnk_00[i].mUnk_02 = data_0208b4c8[i].mUnk_03;
                             mUnk_00[i].mUnk_04 = mUnk_00[i].mUnk_00;

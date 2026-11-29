@@ -136,15 +136,22 @@ void UnkStruct_020ccaf4::func_ov004_020cc6a8() {
     mUnk_00 = 1;
 }
 
-// non-matching: ldrb r3, [r0, #1] with no stmfd sp!, {lr} / sub sp, sp, #4 at entry and bxcs lr, not ldrb lr, [r0, #1]
-// and addcs sp, sp, #4; mul r2, r1, ip, sub r1, r3, r2, mul r1, ip, r1, not mul r2, ip, ip first and mul r3, ip, r3 /
-// mul r1, r2, r1 before sub r1, r3, r1; size 0xac vs 0xc0
 void UnkStruct_020ccaf4::func_ov004_020cc5e8() {
-    s32 a = mUnk_04;
-    s32 b = (a * data_ov004_020ccc18[mUnk_01] - a * a * data_ov004_020ccc28[mUnk_01]) >> 1;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
+    u32 f;
+    e = data_ov004_020ccc18[mUnk_01];
+    a = mUnk_04;
+    d = e;
+    f = a * a;
+    c = a * d - f * data_ov004_020ccc28[mUnk_01];
+    b = c >> 1;
     mUnk_0c = mUnk_0c - b * 5;
     mUnk_08 = mUnk_0c >> 12;
-    if (mUnk_0c > (mUnk_18 << 12) && mUnk_10 < mUnk_0c) {
+    if (mUnk_0c > mUnk_18 << 12 && mUnk_10 < mUnk_0c) {
         mUnk_04 = 0;
         mUnk_01 = mUnk_01 + 1;
         if (mUnk_01 >= 4) {

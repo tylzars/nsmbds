@@ -551,12 +551,16 @@ void func_ov010_0211436c(Unk02020608 *a) {
     }
 }
 
-// non-matching: moveq r0, #0, strheq r0, [r4, #162] and popeq {r4, pc} after cmp r1, #1, not bne 0x24 over mov r0, #0,
-// strh r0, [r4, #162] and pop {r4, pc}; size 0x30 vs 0x34
 void func_ov010_021143b8(Unk02020608 *a) {
-    if (a->mUnk_bc3 == 1) {
-        a->mUnk_a2 = 0;
-        return;
+    s32 b;
+    b = a->mUnk_bc3;
+    switch (b) {
+        case 1:
+            a->mUnk_a2 = 0;
+            break;
+
+        default:
+            a->mUnk_a2 = func_ov011_0212c27c(a, a->mUnk_2bd);
+            break;
     }
-    a->mUnk_a2 = func_ov011_0212c27c(a, a->mUnk_2bd);
 }

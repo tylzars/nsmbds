@@ -26,42 +26,42 @@ BOOL UnkStruct_0214929c::func_ov042_02149f0c() {
         n = n->mUnk_0c;
     }
     if ((u32) (r7 - 1) <= 1) {
-    if (r7 == 1) {
-        if (r5->mUnk_778 & 0x800000) {
+        if (r7 == 1) {
+            if (r5->mUnk_778 & 0x800000) {
+                if (r5->mUnk_7ac == 4) {
+                    ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a5bc(r5, 0x480, 0);
+                    UnkStruct_0214929c::func_ov000_0209cfc0();
+                } else {
+                    mUnk_11e = r5->mUnk_11e;
+                    UnkStruct_0214929c::func_ov000_0209ce08();
+                }
+                return 1;
+            }
             if (r5->mUnk_7ac == 4) {
-                ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a5bc(r5, 0x480, 0);
-                UnkStruct_0214929c::func_ov000_0209cfc0();
-            } else {
-                mUnk_11e = r5->mUnk_11e;
-                UnkStruct_0214929c::func_ov000_0209ce08();
+                s32 x = r5->mUnk_6bc->mUnk_20 + 0x480;
+                if (r5->mUnk_7ac == 4) {
+                    x = (s32) (((s64) x * 0xd00 + 0x800) >> 12);
+                } else if (func_ov011_0212bb90(r5)) {
+                    x = (s32) (((s64) x * 0xd80 + 0x800) >> 12);
+                }
+                if (r5->mUnk_778 & 0x80000000) {
+                    UnkStruct_02039208 v(r5->mUnk_5c.mUnk_04, r5->mUnk_5c.mUnk_08, 0x200000);
+                    func_02022b64(0xf5, &v);
+                    func_02022b64(0xf6, &v);
+                    func_02022b64(0xf7, &v);
+                }
+                r5->func_v20(x, 0, 0, 1, r5->mUnk_7b8);
+                func_02012398(mUnk_34c, (Unk02012038 *) &mUnk_5c);
+                data_ov000_020ca290 = 4;
+                return 1;
             }
-            return 1;
+            ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a5bc(r5, 0x480, 0);
         }
-        if (r5->mUnk_7ac == 4) {
-            s32 x = r5->mUnk_6bc->mUnk_20 + 0x480;
-            if (r5->mUnk_7ac == 4) {
-                x = (s32) (((s64) x * 0xd00 + 0x800) >> 12);
-            } else if (func_ov011_0212bb90(r5)) {
-                x = (s32) (((s64) x * 0xd80 + 0x800) >> 12);
-            }
-            if (r5->mUnk_778 & 0x80000000) {
-                UnkStruct_02039208 v(r5->mUnk_5c.mUnk_04, r5->mUnk_5c.mUnk_08, 0x200000);
-                func_02022b64(0xf5, &v);
-                func_02022b64(0xf6, &v);
-                func_02022b64(0xf7, &v);
-            }
-            r5->func_v20(x, 0, 0, 1, r5->mUnk_7b8);
-            func_02012398(mUnk_34c, (Unk02012038 *) &mUnk_5c);
-            data_ov000_020ca290 = 4;
-            return 1;
+        if (*(u16 *) ((u8 *) r4 + 0xc) == 0x1f) {
+            return 0;
         }
-        ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a5bc(r5, 0x480, 0);
-    }
-    if (*(u16 *) ((u8 *) r4 + 0xc) == 0x1f) {
-        return 0;
-    }
-    UnkStruct_0214929c::func_ov000_0209cfc0();
-    return 1;
+        UnkStruct_0214929c::func_ov000_0209cfc0();
+        return 1;
     }
     if (r7 == 3) {
         mUnk_3bc = 0x18;
@@ -70,18 +70,19 @@ BOOL UnkStruct_0214929c::func_ov042_02149f0c() {
     return 0;
 }
 
-// non-matching: the loads of +0x64 and +0x60 and the mov of 0x200000 and #118 are in a different order before the three stores to [sp, #24]/[sp, #28]/[sp, #32]; the load of +0x64 goes to r0 not r4
 void UnkStruct_0214929c::func_ov000_0209ce08() {
+    u32 a;
     if (mUnk_5c8 != 0) {
         UnkStruct_020986e0::func_ov000_0209ce08();
         return;
     }
     Unk02020608 *r4 = func_02020608(mUnk_11e);
-    UnkStruct_02039208 v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c.mUnk_04);
+    UnkStruct_02039208 v1 =
+        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c.mUnk_04);
     mUnk_3e4 = 1;
     func_ov000_020a4658(&mUnk_120);
     mUnk_484.func_0201c01c();
-    func_ov000_020a4658((u8 *) &mUnk_4f4);
+    func_ov000_020a4658((u8 *) (&mUnk_4f4));
     s32 i;
     for (i = 0; i < func_020202a0(); i++) {
         Unk02020608 *q = func_02020608(i);
@@ -89,6 +90,7 @@ void UnkStruct_0214929c::func_ov000_0209ce08() {
             func_ov011_0212bde0(q, this);
         }
     }
+
     if (r4->mUnk_7b7 < 10) {
         r4->mUnk_7b7 = r4->mUnk_7b7 + 1;
     }
@@ -103,13 +105,14 @@ void UnkStruct_0214929c::func_ov000_0209ce08() {
         func_ov000_0209aa04(r4->mUnk_7b7, 0, 0x18000, mUnk_11e);
     }
     UnkStruct_02039208 v2;
+    a = mUnk_5c.mUnk_08;
     v2.mUnk_04 = mUnk_5c.mUnk_04;
-    v2.mUnk_08 = mUnk_5c.mUnk_08;
+    v2.mUnk_08 = a;
     v2.mUnk_0c = 0x200000;
     func_02022b64(0x76, &v2);
     func_02022b64(0x77, &v2);
     func_02022b64(0x78, &v2);
-    func_02012398(0x70, (Unk02012038 *) &v1);
+    func_02012398(0x70, (Unk02012038 *) (&v1));
     func_ov000_02099884(1);
 }
 
@@ -261,12 +264,14 @@ BOOL func_ov042_0214a8d4() {
     return 1;
 }
 
-// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
+// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl
+// to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
 UnkStruct_0214a9b4 *func_ov042_0214a8f8() {
     return new UnkStruct_0214a9b4();
 }
 
-// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
+// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl
+// to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
 UnkStruct_0214929c *func_ov042_0214a95c() {
     return new UnkStruct_0214929c();
 }
@@ -397,7 +402,8 @@ void func_ov042_0214b0cc(UnkStruct_0214ab14 *a, UnkStruct_0209a0f4 *b) {
     }
 }
 
-// non-matching: registers differ: r8 holds this (r4), r9 the 0x7fff mask (r5), r4 the constant 1 (r7), r5 the shift mask (r8), r7 the loop counter (r9); the add of the +0x462 address is before the subs/bmi (after it)
+// non-matching: registers differ: r8 holds this (r4), r9 the 0x7fff mask (r5), r4 the constant 1 (r7), r5 the shift
+// mask (r8), r7 the loop counter (r9); the add of the +0x462 address is before the subs/bmi (after it)
 BOOL UnkStruct_0214ab14::func_v0() {
     mUnk_461 = ((mUnk_08 & 0x70000) >> 16) + 1;
     mUnk_460 = (mUnk_08 & 0xff00) >> 8;

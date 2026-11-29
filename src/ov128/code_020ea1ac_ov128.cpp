@@ -197,14 +197,12 @@ void UnkStruct_020e90c0::func_ov128_020ea78c() {
     }
 }
 
-// non-matching: size: the second byte load is add r1, r0, #9984 then ldrsb r1, [r1, #104], not ldrb ip, [r1, #1896];
-// strblt stores ip, not r3; size 0x6c vs 0x68
 void UnkStruct_020e90c0::func_ov128_020ea808() {
     for (s32 i = 0; i < 16; i++) {
         if (mUnk_2760[i].mUnk_09 != 0) {
             if (mUnk_2760[i].mUnk_08 != 0) {
                 mUnk_2760[i].mUnk_08--;
-                if ((s8) mUnk_2760[i].mUnk_08 < 0) {
+                if (mUnk_2760[i].mUnk_08 < (s8) 0) {
                     mUnk_2760[i].mUnk_08 = 0;
                 }
             } else {
@@ -271,9 +269,9 @@ void UnkStruct_020e90c0::func_ov128_020ea958() {
     mUnk_2adf = 1;
 }
 
-// non-matching: frame, regs, order: v1 is loaded into r1 at +1334 and v5 into r3 at +1316, not into sl and r1 after the +1342 load;
-// cmp r1, #0 precedes the +1341 load, not cmp sl, #0 after the str r0, [sp, #12]; the selector is movne sl, r7 / moveq
-// sl, r6, not mov ip, r4 / movne ip, r9; i in r8 and this in r9, not r5 and r6; 29 words differ
+// non-matching: frame, regs, order: v1 is loaded into r1 at +1334 and v5 into r3 at +1316, not into sl and r1 after the
+// +1342 load; cmp r1, #0 precedes the +1341 load, not cmp sl, #0 after the str r0, [sp, #12]; the selector is movne sl,
+// r7 / moveq sl, r6, not mov ip, r4 / movne ip, r9; i in r8 and this in r9, not r5 and r6; 29 words differ
 void UnkStruct_020e90c0::func_ov128_020eaa20() {
     for (s32 i = 0; i < 16; i++) {
         if (mUnk_2520[i].mUnk_1a != 0) {
@@ -311,8 +309,6 @@ void UnkStruct_020e90c0::func_ov128_020eaac8() {
     }
 }
 
-// non-matching: regs: add r0, r0, r2, lsl #5 and and r2, r9, #7, not add r2, r0, r2, lsl #5 and and r0, r9, #7; ldr r0,
-// [r0, r2, lsl #2], not ldr r0, [r2, r0, lsl #2]; 3 words differ
 void UnkStruct_020e90c0::func_ov128_020eab90(s32 a) {
     if (mUnk_2520[a].mUnk_1c != 0) {
         return;
@@ -326,14 +322,15 @@ void UnkStruct_020e90c0::func_ov128_020eab90(s32 a) {
         v4 = (mUnk_2520[a].mUnk_04 >> 12) - data_ov128_020fbb14[i * 2 + 1];
         u8 *v5 = (u8 *) G2S_GetBG0CharPtr();
         s32 v7 = v3 & 7;
-        s32 *v6 = (s32 *) (v5 + (((v3 >> 3) + ((v4 >> 3) << 5)) << 5));
-        if (((v6[v4 & 7] >> (v7 * 4)) & 15) == 0) {
+        s32 *v6 = (s32 *) (v5 + ((v3 >> 3) + ((vu32) (v4 >> 3) << 5) << 5));
+        if ((v6[v4 & 7] >> v7 * 4 & 15) == 0) {
             v1++;
             if (i == 0) {
                 v2++;
             }
         }
     }
+
     if (v1 < 2) {
         return;
     }
@@ -353,8 +350,6 @@ void UnkStruct_020e90c0::func_ov128_020eab90(s32 a) {
     }
 }
 
-// non-matching: size, frame: the product with 36 is stored at [sp, #4] and a is not stored, not [sp, #8] and [sp, #4];
-// the mUnk_0c update after the loops uses ldr r0, [sp, #4], not mov r1, #36 / mul r2, r0, r1; size 0x10c vs 0x114
 void UnkStruct_020e90c0::func_ov128_020ead40(s32 a) {
     s32 v2;
     s32 v3;
@@ -364,19 +359,20 @@ void UnkStruct_020e90c0::func_ov128_020ead40(s32 a) {
             v2 = j + ((mUnk_2520[a].mUnk_00 >> 12) - 4);
             v3 = i + ((mUnk_2520[a].mUnk_04 >> 12) - 4);
             u8 *v4 = (u8 *) G2S_GetBG0CharPtr();
-            s32 *v5 = (s32 *) (v4 + (((v2 >> 3) + ((v3 >> 3) << 5)) << 5));
-            if (((v5[v3 & 7] >> ((v2 & 7) * 4)) & 15) == 0) {
+            s32 *v5 = (s32 *) ((s32) v4 + ((v2 >> 3) + (v3 >> 3 << 5) << 5));
+            if ((v5[v3 & 7] >> (v2 & 7) * 4 & 15) == 0) {
                 v1++;
             }
         }
     }
+
     if (v1 == 0) {
         return;
     }
     if (mUnk_2520[a].mUnk_1f == 0) {
         return;
     }
-    mUnk_2520[a].mUnk_0c += 0x8000;
+    mUnk_2520[a].mUnk_0c = mUnk_2520[a].mUnk_0c + 0x8000;
 }
 
 void UnkStruct_020e90c0::func_ov128_020eae54(s32 a) {
@@ -387,9 +383,6 @@ void UnkStruct_020e90c0::func_ov128_020eae54(s32 a) {
     func_ov128_020eb5b8(a);
 }
 
-// non-matching: size: a is in r4, the product with 36 in r6 and this in r5, not r6, r4 and r7; the mUnk_0c load before
-// the data_02080304 lookup is ldr r0, [pc] / add r1, r5, r0 / ldrh r0, [r1, r6], not add r2, r7, r4 / add r0, r2, #9472
-// / ldrh r1, [r0, #44]; size 0x248 vs 0x244
 void UnkStruct_020e90c0::func_ov128_020eae98(s32 a) {
     if (mUnk_2520[a].mUnk_14 != 0) {
         mUnk_2520[a].mUnk_14--;
@@ -419,7 +412,7 @@ void UnkStruct_020e90c0::func_ov128_020eae98(s32 a) {
         if (mUnk_2520[a].mUnk_12 != 0) {
             return;
         }
-        mUnk_2520[a].mUnk_0c += 0x8000;
+        mUnk_2520[a].mUnk_0c = mUnk_2520[a].mUnk_0c + 0x8000;
         mUnk_2520[a].mUnk_1d = 6;
         if (mUnk_2520[a].mUnk_21 != 0) {
             func_ov130_021232a8(0x177);
@@ -432,7 +425,7 @@ void UnkStruct_020e90c0::func_ov128_020eae98(s32 a) {
         mUnk_2520[a].mUnk_16++;
         mUnk_2520[a].mUnk_0e = 0;
         if (a == mUnk_2ae2) {
-            G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, 16 - mUnk_2520[a].mUnk_16, 16);
+            G2x_SetBlendAlpha_(&(*((vu16 *) 0x04001050)), 0, 4, 16 - mUnk_2520[a].mUnk_16, 16);
         }
         if (mUnk_2520[a].mUnk_16 >= 16) {
             mUnk_2520[a].mUnk_17 = 0;

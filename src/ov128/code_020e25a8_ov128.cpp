@@ -154,12 +154,12 @@ void UnkStruct_020e1544::func_ov128_020e2b14(s32 a) {
     func_ov128_020e4af8(mUnk_3120[a].mUnk_00 >> 12, mUnk_3120[a].mUnk_04 >> 12, mUnk_3120[a].mUnk_39 & 1);
 }
 
-// non-matching: regs: add r3, r1, #12544 and add r1, r1, #12288 off the base in r1, not add r2, r3, #12544 and add ip,
-// r3, #12288 off r3; smull uses lr, r7 and the 2048 addend in ip, not r8, lr and r3; 56 words differ (first +0x7c)
 void UnkStruct_020e1544::func_ov128_020e2bac(s32 a) {
     s32 v1;
     s32 v2;
     s32 v3;
+    s16 b;
+    u32 c;
     if (mUnk_3120[a].mUnk_32 != 0) {
         mUnk_3120[a].mUnk_32--;
         if ((s16) mUnk_3120[a].mUnk_32 < 0) {
@@ -170,10 +170,10 @@ void UnkStruct_020e1544::func_ov128_020e2bac(s32 a) {
     v1 = data_ov128_020ffdd4[mUnk_3528][a];
     v2 = 128 - (mUnk_3120[a].mUnk_00 >> 12);
     mUnk_3120[a].mUnk_30 = func_02043b6c(v1 - (mUnk_3120[a].mUnk_04 >> 12), v2);
-    mUnk_3120[a].mUnk_00 +=
-        (s32) (((s64) data_02080304[(mUnk_3120[a].mUnk_30 >> 4) * 2 + 1] * mUnk_3120[a].mUnk_10 + 0x800) >> 12);
-    mUnk_3120[a].mUnk_04 +=
-        (s32) (((s64) data_02080304[(mUnk_3120[a].mUnk_30 >> 4) * 2] * mUnk_3120[a].mUnk_10 + 0x800) >> 12);
+    c = (mUnk_3120[a].mUnk_30 >> 4) * 2;
+    mUnk_3120[a].mUnk_00 += (s32) ((s64) data_02080304[c + 1] * mUnk_3120[a].mUnk_10 + 0x800 >> 12);
+    b = data_02080304[(mUnk_3120[a].mUnk_30 >> 4) * 2];
+    mUnk_3120[a].mUnk_04 += (s32) ((s64) b * mUnk_3120[a].mUnk_10 + 0x800 >> 12);
     mUnk_3120[a].mUnk_10 += 256;
     v2 = (mUnk_3120[a].mUnk_00 >> 12) - 128;
     v3 = (mUnk_3120[a].mUnk_04 >> 12) - v1;
@@ -321,8 +321,6 @@ void UnkStruct_020e1544::func_ov128_020e31d0(s32 a) {
     }
 }
 
-// non-matching: regs: v1 in lr and v2 in ip, not v1 in ip and v2 in lr, from the ldrb [r3, #347] load to the last cmp;
-// 9 words differ (first +0x70)
 void UnkStruct_020e1544::func_ov128_020e3274(s32 a) {
     s32 v1;
     s32 v2;
@@ -333,8 +331,8 @@ void UnkStruct_020e1544::func_ov128_020e3274(s32 a) {
     }
     mUnk_3120[a].mUnk_00 += mUnk_3120[a].mUnk_08;
     mUnk_3120[a].mUnk_04 += mUnk_3120[a].mUnk_0c;
-    v1 = mUnk_3120[a].mUnk_3b;
     v2 = mUnk_3120[a].mUnk_00 >> 12;
+    v1 = mUnk_3120[a].mUnk_3b;
     v3 = mUnk_3120[a].mUnk_04 >> 12;
     if (v1 == 0) {
         if (v2 >= 224) {

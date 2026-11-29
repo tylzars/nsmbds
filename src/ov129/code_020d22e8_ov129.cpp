@@ -16,14 +16,13 @@ void UnkStruct_020d0b14::func_ov129_020d22e8(s32 a) {
     mUnk_c0[a].mUnk_2e = 0;
 }
 
-// non-matching: regs: mul r5, r1, r2 at +0xc and v2 in r4, not mul r4 and v2 in r5; 17 words differ (first +0xc)
 void UnkStruct_020d0b14::func_ov129_020d2344(s32 a) {
     u8 v2 = mUnk_c0[a].mUnk_3f;
     if (data_0208b4c8[v2].mUnk_00 == 0) {
         func_ov129_020d14ec(a);
         return;
     }
-    mUnk_c0[a].mUnk_00 = (data_0208b4c8[v2].mUnk_02 << 12) - mUnk_c0[a].mUnk_08;
+    mUnk_c0[a].mUnk_00 = data_0208b4c8[v2].mUnk_02 * 0x1000 - mUnk_c0[a].mUnk_08;
     mUnk_c0[a].mUnk_04 = (data_0208b4c8[v2].mUnk_03 << 12) - mUnk_c0[a].mUnk_0c;
     func_ov129_020d1918(a);
     if (mUnk_c0[a].mUnk_37 == 1) {
@@ -35,9 +34,10 @@ void UnkStruct_020d0b14::func_ov129_020d2344(s32 a) {
     mUnk_c0[a].mUnk_20 = mUnk_c0[a].mUnk_04;
 }
 
-// non-matching: regs: a in r6, mul r5, r6, r1 and this in r7, not a in r5, mul r4, r5, r1 and this in r6; 46 words
-// differ (first +0x4)
 void UnkStruct_020d0b14::func_ov129_020d2434(s32 a) {
+    s64 b;
+    s32 c;
+    s64 d;
     if (mUnk_c0[a].mUnk_32 != 0) {
         if (mUnk_182a == 0) {
             mUnk_c0[a].mUnk_32--;
@@ -63,10 +63,12 @@ void UnkStruct_020d0b14::func_ov129_020d2434(s32 a) {
         func_ov129_020d1550(a);
         return;
     }
-    mUnk_c0[a].mUnk_00 +=
-        (s32) (((s64) data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2 + 1] * mUnk_c0[a].mUnk_10 + 0x800) >> 12);
-    mUnk_c0[a].mUnk_04 +=
-        (s32) (((s64) data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2] * mUnk_c0[a].mUnk_10 + 0x800) >> 12);
+    d = data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2 + 1];
+    b = d;
+    b = (s64) b;
+    mUnk_c0[a].mUnk_00 += (s32) (b * mUnk_c0[a].mUnk_10 + 0x800 >> 12);
+    c = (mUnk_c0[a].mUnk_2c >> 4) * 2;
+    mUnk_c0[a].mUnk_04 += (s32) ((s64) data_02080304[c] * mUnk_c0[a].mUnk_10 + 0x800 >> 12);
     func_ov129_020d1918(a);
     func_ov129_020d17b4(a);
     mUnk_c0[a].mUnk_1c = mUnk_c0[a].mUnk_00;

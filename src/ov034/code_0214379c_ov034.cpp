@@ -434,17 +434,15 @@ BOOL UnkStruct_0214539c::func_ov034_0214467c(s32 *a) {
                                mUnk_5c.mUnk_08 + a[2] - 0x4000) == 0;
 }
 
-// non-matching: sub r0, r0, #34 and cmp r0, #1 with addhi and ldmfdhi at +0x4c, not cmp r0, #34 with beq, then cmp r0,
-// #35 with addne and ldmfdne; size 0xcc vs 0xd0
 void UnkStruct_0214539c::func_ov034_021446c4() {
     if (mUnk_4ec == &data_ov034_02145524) {
         if (mUnk_2cc != 0) {
             return;
         }
         s32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
-        if (v1 == 4 || v1 == 5 || v1 == 0x22 || v1 == 0x23) {
+        if (v1 == 4 || v1 == 5 || (s32) v1 == 0x22 || v1 == 0x23) {
             mUnk_2cc = 3;
-            func_02012398(0x89, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x89, (Unk02012038 *) (&mUnk_5c));
         }
     } else {
         if (mUnk_2cc != 0) {
@@ -453,7 +451,7 @@ void UnkStruct_0214539c::func_ov034_021446c4() {
         u32 v1 = ((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) + 1;
         if (v1 == 4 || v1 == 0x22) {
             mUnk_2cc = 2;
-            func_02012398(0x89, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x89, (Unk02012038 *) (&mUnk_5c));
         }
     }
 }

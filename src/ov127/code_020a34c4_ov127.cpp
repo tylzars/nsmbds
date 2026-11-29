@@ -444,9 +444,9 @@ void UnkStruct_020a4bb0::func_ov127_020a47f4() {
     mUnk_4c = data_ov127_020b1c6c;
 }
 
-// non-matching: smull r2, r1, r5, r0 with r5 first, not smull r2, r1, r0, r5; 1 words differ (first +0x70)
 void UnkStruct_020a4bb0::func_ov127_020a481c() {
     s32 a;
+    s32 b;
     mUnk_44 = mUnk_44 - 1;
     if (mUnk_44 != 0) {
         mUnk_18.mUnk_08 = 0x100000;
@@ -457,7 +457,8 @@ void UnkStruct_020a4bb0::func_ov127_020a481c() {
     mUnk_18.mUnk_04 = (func_0200e6a4() - 0x800) * 192;
     mUnk_28.mUnk_08 = 0;
     a = data_ov127_020b1c20;
-    mUnk_28.mUnk_04 = MUL_FIXED12_ROUNDED(a, (s32) (func_0200e6a4() - 0x800) * 2);
+    b = (s32) (func_0200e6a4() - 0x800);
+    mUnk_28.mUnk_04 = (s32) ((s64) (a = (s32) a) * (b << 1) + 0x800 >> 12);
     mUnk_5c.func_ov130_021251b0((Unk0205a70c *) data_ov127_020b8764, 0, 0x40000000, 0x800, 0);
     func_ov127_020a4310();
 }

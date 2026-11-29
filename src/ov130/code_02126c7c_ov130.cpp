@@ -163,8 +163,6 @@ BOOL UnkStruct_02126a38::func_ov130_02127110() {
     return 0;
 }
 
-// non-matching: sub r2, r1, #4 comes before lsl r0, r0, #3 with the result in r2, not after it in r1; add r1, r0, #32
-// and cmp r8, r1 use r1, not r2; add r0, r2, #16 and cmp r7, r2 use r2, not r1; 6 words differ (first +0x94)
 void UnkStruct_02126a38::func_ov130_021271d0() {
     if (func_0200a4c8(0, 1) != 0) {
         func_ov130_021232bc(15);
@@ -185,8 +183,8 @@ void UnkStruct_02126a38::func_ov130_021271d0() {
     }
     for (v4 = 0; v4 < v3; v4++) {
         v6 = func_0207d4f0((const u8 *) func_v19(v4));
-        v7 = (v4 * 2 + 4) * 8 - 4;
         v6 = v6 * 8 + 32;
+        v7 = (v4 * 2 + 4) * 8 - 4;
         s32 v8 = v7 + 16;
         if (v1 >= 32 && v1 <= v6 && v2 >= v7 && v2 < v8 && mUnk_64 != 0) {
             func_ov130_021232bc(15);

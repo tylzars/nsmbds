@@ -67,8 +67,6 @@ void UnkStruct_020ead90::func_ov129_020eaeb0() {
     }
 }
 
-// non-matching: regs, sched: v1 in r1 with mov r1, r8, cmp r0, #2 and movne r1, r7 before the ldrb r3, [r9, #3665] load, not mov r0,
-// r8 after cmp r1, #2 and movne r0, r7 after ldrh ip, [r6, r1]; 15 words differ (first +0x34)
 void UnkStruct_020ead90::func_ov129_020eb058() {
     for (s32 i = 0; i < 20; i++) {
         if (mUnk_0e3c[i].mUnk_12 != 0) {
@@ -76,6 +74,10 @@ void UnkStruct_020ead90::func_ov129_020eb058() {
             if (mUnk_1068 != 2) {
                 v1 = 1;
             }
+            *((void *volatile
+                   *) (&data_ov129_0212209c[data_ov129_0211a54c[mUnk_0e3c[i].mUnk_10 * 5 + mUnk_0e3c[i].mUnk_15]]));
+            *((void *volatile
+                   *) (&data_ov129_0212209c[data_ov129_0211a54c[mUnk_0e3c[i].mUnk_10 * 5 + mUnk_0e3c[i].mUnk_15]]));
             func_ov127_02099dc8(
                 data_ov129_0212209c[data_ov129_0211a54c[mUnk_0e3c[i].mUnk_10 * 5 + mUnk_0e3c[i].mUnk_15]],
                 mUnk_0e3c[i].mUnk_00 >> 12, mUnk_0e3c[i].mUnk_04 >> 12, -1, v1);
@@ -200,21 +202,19 @@ void UnkStruct_020ead90::func_ov129_020eb3e0(s32 a) {
 
 void UnkStruct_020ead90::func_ov129_020eb558(s32 a) {}
 
-// non-matching: size: v2 in r9 and v4 in r8, not v2 in r8 and v4 in r9; str r0, [sp, #12] and ldr r0, [sp, #12] before the
-// first smull, not one str r0, [sp, #12] after it; size 0x18c vs 0x188
 void UnkStruct_020ead90::func_ov129_020eb55c(s32 a) {
     s32 v0 = a * 2;
     u16 *v1 = data_ov129_0211a444[mUnk_10a0];
-    s32 v2 = v1[v0];
+    u16 v2 = v1[v0];
     s32 v4 = v2 - (mUnk_0e3c[a].mUnk_00 >> 12);
-    s32 v3 = v1[v0 + 1];
+    u16 v3 = v1[v0 + 1];
     s32 v5 = v3 - (mUnk_0e3c[a].mUnk_04 >> 12);
     mUnk_0e3c[a].mUnk_0c = func_02043b6c(v5, v4);
     s32 v6 = mUnk_0e3c[a].mUnk_0c >> 4;
-    s64 v7 = (s64) data_02080304[v6 * 2 + 1] * mUnk_0e3c[a].mUnk_08;
-    mUnk_0e3c[a].mUnk_00 += (s32) ((v7 + 0x800) >> 12);
+    s64 v7 = (s64) data_02080304[(v6 << 1) + 1] * mUnk_0e3c[a].mUnk_08;
+    mUnk_0e3c[a].mUnk_00 += (s32) (v7 + 0x800 >> 12);
     s32 v8 = mUnk_0e3c[a].mUnk_0c >> 4;
-    s32 v9 = (s32) (((s64) data_02080304[v8 * 2] * mUnk_0e3c[a].mUnk_08 + 0x800) >> 12);
+    s32 v9 = (s32) ((s64) data_02080304[v8 << 1] * mUnk_0e3c[a].mUnk_08 + 0x800 >> 12);
     mUnk_0e3c[a].mUnk_04 += v9;
     if (v4 < -6) {
         return;
@@ -494,8 +494,8 @@ void UnkStruct_020ead90::func_ov129_020ebf84() {
     mUnk_107e = 10;
 }
 
-// non-matching: regs: add r1, r4, #4096 and mov r2, #0 with str r2, [r1, #104], not add r0, r4, #4096 and mov r1, #0 with str
-// r1, [r0, #104]; 3 words differ (first +0x18)
+// non-matching: regs: add r1, r4, #4096 and mov r2, #0 with str r2, [r1, #104], not add r0, r4, #4096 and mov r1, #0
+// with str r1, [r0, #104]; 3 words differ (first +0x18)
 s32 UnkStruct_020ead90::func_v19(s32 a) {
     func_ov129_020ebd5c();
     mUnk_0cec.func_ov129_020c0b14();

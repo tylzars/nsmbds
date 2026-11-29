@@ -279,11 +279,10 @@ void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
     }
 }
 
-// non-matching: the first base add at +0x18 uses r8, not r7; c is in r9, not fp (sub at +0xb8); the stores at +0xf4,
-// +0xf8 and +0x100 use fp, r8, r7, not r7, r9, r8; the ldr r6 and add r2 at +0x28 are in the other order; 18 words
-// differ (first +0x18)
 void UnkStruct_020ce2dc::func_ov128_020cffbc(s32 a) {
-    s32 c;
+    s32 f;
+    u32 g;
+    s32 j;
     mUnk_2520[a].mUnk_00 += mUnk_2520[a].mUnk_08;
     mUnk_2520[a].mUnk_04 += mUnk_2520[a].mUnk_0c;
     mUnk_2520[a].mUnk_0c += 1024;
@@ -292,15 +291,17 @@ void UnkStruct_020ce2dc::func_ov128_020cffbc(s32 a) {
     s32 b = mUnk_2520[a].mUnk_04 >> 12;
     u8 i = mUnk_2520[a].mUnk_1a;
     if (h != 0) {
-        c = data_ov128_020fb6dc[i] - data_ov128_020fb6f4[i];
-        if (b < c) {
+        g = data_ov128_020fb6f4[i];
+        f = g;
+        j = *((volatile s32 *) (&data_ov128_020fb6dc[i]));
+        if (b < j - f) {
             return;
         }
         mUnk_2520[a].mUnk_08 = data_ov128_020fb650[(func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 3 >> 15];
         mUnk_2520[a].mUnk_0c = -11776;
-        mUnk_2520[a].mUnk_04 = c << 12;
+        mUnk_2520[a].mUnk_04 = j - f << 12;
         mUnk_2520[a].mUnk_19--;
-        s32 d = ((mUnk_2520[a].mUnk_00 >> 12) - 128) >> 1;
+        s32 d = (mUnk_2520[a].mUnk_00 >> 12) - 128 >> 1;
         if (d >= 60) {
             d = 60;
         }

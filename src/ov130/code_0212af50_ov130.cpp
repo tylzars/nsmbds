@@ -244,47 +244,45 @@ void UnkStruct_02138bc8::func_ov130_0212b654() {
     func_ov130_0212b2a8();
 }
 
-// non-matching: v7 in r4 (ldr r4, [sp, #8]), not ip; the pointers set by mov lr, fp and add ip, fp, r7 in lr and ip,
-// not r4 and lr; v11 in r9 (ldr r9, [sp, #12]), not r7, and the pointer set by mov r7, fp in r7, not r9; 19 words
-// differ (first +0xac)
 void UnkStruct_02138bc8::func_ov130_0212b818() {
     u16 v1[4] = {0, 0, 0, 0};
     u8 v2[4] = {0, 0, 0, 0};
     s32 v4;
     s32 v8;
     u8 v5;
-    s32 v6;
     u8 v3 = 0;
-    s32 v7;
     u8 v9;
     u16 v10;
     s32 v11;
     for (v4 = 0; v4 < 4; v4++) {
         v5 = 0;
-        for (v6 = 0; v6 < data_02088804; v6++) {
-            if (v4 == data_ov130_0213acd0[(u8) v6]) {
-                v2[v5] = v6;
-                v1[v5] = data_ov130_0213acd8[(u8) v6];
+        for (v11 = 0; v11 < data_02088804; v11++) {
+            if (v4 == data_ov130_0213acd0[(u8) v11]) {
+                v2[v5] = v11;
+                v1[v5] = data_ov130_0213acd8[(u8) v11];
                 v5++;
             }
         }
+
         if (v5 > 1) {
-            for (v7 = 0; v7 < v5 - 1; v7++) {
-                for (v8 = v7 + 1; v8 < v5; v8++) {
-                    if (v1[v7] < v1[v8]) {
-                        v9 = v2[v7];
-                        v2[v7] = v2[v8];
+            for (v11 = 0; v11 < v5 - 1; v11++) {
+                for (v8 = v11 + 1; v8 < v5; v8++) {
+                    if (v1[v11] < v1[v8]) {
+                        v9 = v2[v11];
+                        v2[v11] = v2[v8];
                         v2[v8] = v9;
-                        v10 = v1[v7];
-                        v1[v7] = v1[v8];
+                        v10 = v1[v11];
+                        v1[v11] = v1[v8];
                         v1[v8] = v10;
                     }
                 }
             }
+
             for (v11 = 0; v11 < v5; v11++) {
                 mUnk_c89[v3] = v2[v11];
                 v3++;
             }
+
         } else if (v5 == 1) {
             mUnk_c89[v3] = v2[0];
             v3++;

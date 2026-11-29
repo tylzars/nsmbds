@@ -253,36 +253,38 @@ s32 UnkStruct_020e561c::func_v24() {
     return 1;
 }
 
-// non-matching: regs: ldrh in r2, ldr [r6, #12] in r3 and ldr [pc, #196] in r1, not r3, r1 and r2; ldr [r6, #64] in r2,
-// not r3; asr r4, r3, #12, not asr r4, r1, #12; smull r5, r3, r2, r1, not smull r5, r2, r3, r2; adds in r2, not r3; 12
-// words differ (first +0x24)
 void UnkStruct_020e58d4::func_v2() {
     if (mUnk_20 != data_020887f0) {
         return;
     }
     s32 v3;
-    s32 v1 = mUnk_04.mUnk_08 >> 12;
+    u32 v1 = mUnk_04.mUnk_08 >> 12;
     s32 v2 = (s32) ((s64) mUnk_40 * data_02080304[(u16) mUnk_44 >> 4 << 1] + 0x800 >> 12);
-    v3 = (mUnk_04.mUnk_04 + v2) >> 12;
+    v3 = mUnk_04.mUnk_04 + v2 >> 12;
     func_ov127_0209a2d8(data_ov129_0211bc44[mUnk_20 + 14], v3, v1, 0);
     s32 v4;
     switch (mUnk_20) {
         case 0:
             v4 = 20;
             break;
+
         case 1:
             v4 = 80;
             break;
+
         case 2:
             v4 = 0;
             break;
+
         case 3:
             v4 = 40;
             break;
+
         default:
             v4 = 60;
             break;
     }
+
     func_ov129_020b8ef4(v3 + 16, v1, 5, -1, -1, 0, v4);
 }
 

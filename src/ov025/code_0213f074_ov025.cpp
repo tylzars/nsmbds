@@ -276,26 +276,25 @@ void UnkStruct_0213f074::func_ov025_0213fc84() {
     }
 }
 
-// non-matching: the #4036 loads and sub sl, sl, ip come before the #4040 pair, not ldr ip, [r1, #4040] first with str
-// r1, [sp, #20] and str r1, [sp, #4]; sub sp, sp, #20, not #28; stack slots [sp, #4] [sp, #8] [sp, #12], not #8 #12
-// #16; size 0x160 vs 0x170
 void UnkStruct_0213f074::func_ov025_0213fcd0() {
     UnkStruct_02003080 *v1 = &mUnk_ae0[mUnk_1038[0]];
+    s32 a;
     v1->mUnk_04 = mUnk_5c.mUnk_04;
     v1->mUnk_08 = mUnk_5c.mUnk_08;
     v1->mUnk_0c = mUnk_5c.mUnk_0c;
     mUnk_ea0[mUnk_103d[0]] = mUnk_3f4[0].mUnk_a4;
     mUnk_de0[mUnk_103d[0]] = mUnk_3f4[0].mUnk_90.mUnk_04;
     for (s32 i = 0; i < mUnk_104e; i++) {
-        func_ov000_020a4714((u8 *) &mUnk_760[i]);
+        func_ov000_020a4714((u8 *) (&mUnk_760[i]));
         UnkStruct_02003080 *v2 = &mUnk_ae0[mUnk_1038[i]];
         mUnk_fc0[i].mUnk_04 = v2->mUnk_04;
         mUnk_fc0[i].mUnk_08 = v2->mUnk_08;
         mUnk_fc0[i].mUnk_0c = v2->mUnk_0c;
         mUnk_1024[i] = mUnk_ea0[mUnk_103d[i]];
         mUnk_1010[i] = mUnk_de0[mUnk_103d[i]];
+        a = mUnk_fc0[i].mUnk_08 - mUnk_fc0[0].mUnk_08;
         mUnk_760[i].mUnk_14.mUnk_00 = mUnk_fc0[i].mUnk_04 - mUnk_fc0[0].mUnk_04;
-        mUnk_760[i].mUnk_14.mUnk_04 = mUnk_fc0[i].mUnk_08 - mUnk_fc0[0].mUnk_08;
+        mUnk_760[i].mUnk_14.mUnk_04 = a;
         mUnk_3f4[i].func_02019440(mUnk_1024[i], 0x40000000, 0x800, 0);
         mUnk_3f4[i].mUnk_90.mUnk_04 = mUnk_1010[i];
     }

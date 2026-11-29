@@ -178,20 +178,17 @@ void UnkStruct_020f0ae8::func_ov129_020f0f04() {
     }
 }
 
-// non-matching: regs: i in r5, not lr; the data_02080304 base in r4, not ip; the zero for strh in r2, not r1; adc sl, sl, r7,
-// not adc r9, r9, r5; 0x800 in r6, not r4; 58 words differ (first +0x8)
 void UnkStruct_020f0ae8::func_ov129_020f0f8c() {
     s32 i;
     UnkStruct_020f0ae8 *v1 = this;
+    s32 a;
+    s16 b;
     for (i = 0; i < 64; i++, v1 = (UnkStruct_020f0ae8 *) ((u8 *) v1 + 20)) {
         if (v1->mUnk_16b0[0].mUnk_10 != 0) {
-            v1->mUnk_16b0[0].mUnk_00 +=
-                (s32) (((s64) data_02080304[((v1->mUnk_16b0[0].mUnk_0e >> 4) << 1) + 1] * v1->mUnk_16b0[0].mUnk_08 +
-                        0x800) >>
-                       12);
-            v1->mUnk_16b0[0].mUnk_04 +=
-                (s32) (((s64) data_02080304[(v1->mUnk_16b0[0].mUnk_0e >> 4) << 1] * v1->mUnk_16b0[0].mUnk_08 + 0x800) >>
-                       12);
+            b = data_02080304[(v1->mUnk_16b0[0].mUnk_0e >> 4 << 1) + 1];
+            v1->mUnk_16b0[0].mUnk_00 += (s32) ((s64) b * v1->mUnk_16b0[0].mUnk_08 + 0x800 >> 12);
+            a = data_02080304[v1->mUnk_16b0[0].mUnk_0e >> 4 << 1];
+            v1->mUnk_16b0[0].mUnk_04 += (s32) ((s64) a * v1->mUnk_16b0[0].mUnk_08 + 0x800 >> 12);
             v1->mUnk_16b0[0].mUnk_0c++;
             if (v1->mUnk_16b0[0].mUnk_0c >= data_ov129_021158a4[v1->mUnk_16b0[0].mUnk_13]) {
                 v1->mUnk_16b0[0].mUnk_0c = 0;
@@ -408,8 +405,8 @@ void UnkStruct_020f0ae8::func_ov129_020f14a4(s32 a) {
     }
 }
 
-// non-matching: regs: ldrb r3, [r1, #246] with mla ip, r3, r0, r5 and ldr r0, [ip, #3664], not ldrb ip, [r1, #246] with mla
-// r3, ip, r0, r5 and ldr r0, [r3, #3664]; 5 words differ (first +0x20)
+// non-matching: regs: ldrb r3, [r1, #246] with mla ip, r3, r0, r5 and ldr r0, [ip, #3664], not ldrb ip, [r1, #246] with
+// mla r3, ip, r0, r5 and ldr r0, [r3, #3664]; 5 words differ (first +0x20)
 void UnkStruct_020f0ae8::func_ov129_020f1700(s32 a) {
     func_ov129_020f13f4(a);
     UnkStruct_020f0ae8 *v1 = (UnkStruct_020f0ae8 *) ((u8 *) this + a * 20);
@@ -423,8 +420,8 @@ void UnkStruct_020f0ae8::func_ov129_020f1700(s32 a) {
     func_ov129_020f14a4(a);
 }
 
-// non-matching: regs: ldrb r3, [r1, #246] with mla ip, r3, r0, r5 and ldr r0, [ip, #3664], not ldrb ip, [r1, #246] with mla
-// r3, ip, r0, r5 and ldr r0, [r3, #3664]; 5 words differ (first +0x20)
+// non-matching: regs: ldrb r3, [r1, #246] with mla ip, r3, r0, r5 and ldr r0, [ip, #3664], not ldrb ip, [r1, #246] with
+// mla r3, ip, r0, r5 and ldr r0, [r3, #3664]; 5 words differ (first +0x20)
 void UnkStruct_020f0ae8::func_ov129_020f1770(s32 a) {
     func_ov129_020f13f4(a);
     UnkStruct_020f0ae8 *v1 = (UnkStruct_020f0ae8 *) ((u8 *) this + a * 20);
@@ -438,9 +435,9 @@ void UnkStruct_020f0ae8::func_ov129_020f1770(s32 a) {
     func_ov129_020f14a4(a);
 }
 
-// non-matching: frame, regs, order: ldrsh r0, [r4, #2] and ldrsh r2, [r4] inside the loop, not ldrsh r7, [r1, #2] and ldrsh r6, [r1] before
-// it; ldrb r0, [fp] before str r3, [sp, #16], not ldrb r0, [r0] after str r3, [sp, #12]; str r7, [sp] and str r6, [sp,
-// #4], not str r5, [sp] and str fp, [sp, #4]; 39 words differ (first +0x8)
+// non-matching: frame, regs, order: ldrsh r0, [r4, #2] and ldrsh r2, [r4] inside the loop, not ldrsh r7, [r1, #2] and
+// ldrsh r6, [r1] before it; ldrb r0, [fp] before str r3, [sp, #16], not ldrb r0, [r0] after str r3, [sp, #12]; str r7,
+// [sp] and str r6, [sp, #4], not str r5, [sp] and str fp, [sp, #4]; 39 words differ (first +0x8)
 void UnkStruct_020f0ae8::func_ov129_020f17e0() {
     UnkStruct_020f0ae8 *v3 = this;
     s32 i;

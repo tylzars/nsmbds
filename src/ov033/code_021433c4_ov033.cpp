@@ -2,24 +2,22 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: ldrbeq r0, [sl, #1020] through streq r1, [r0, #1920] are predicated at +0x34..+0x48, not an
-// unpredicated ldrb r0, [sl, #1020] after bne 0x40; mov r9, #1 and mov r8, #3 at +0x20 and +0x24, not after str r3,
-// [r0, #1856]; size 0x100 vs 0x104
 void UnkStruct_021446e4::func_ov033_021433c4() {
     s32 v1 = mUnk_f84[0].mUnk_a4;
-    if (v1 != 2) {
-        mUnk_1780[mUnk_3fc] = v1;
-    } else {
+    if (v1 == 2) {
         mUnk_1780[mUnk_3fc] = 0;
+    } else {
+        mUnk_1780[mUnk_3fc] = v1;
     }
     mUnk_1740[mUnk_3fc] = mUnk_f84[0].mUnk_90.mUnk_04;
-    for (s32 i = 1, v2 = 3; i < 5; i++, v2 += 3) {
-        u32 v3 = (mUnk_3fc - v2) & 15;
+    for (s32 i = 1, v2 = 3; i < 5; v2 += 3, i++) {
+        u32 v3 = mUnk_3fc - v2 & 15;
         if (mUnk_1780[v3] != mUnk_f84[i].mUnk_a4) {
             mUnk_f84[i].func_02019440(mUnk_1780[v3], 0, 0x1000, 0);
         }
         mUnk_f84[i].mUnk_90.mUnk_04 = mUnk_1740[v3];
     }
+
     mUnk_3fc = mUnk_3fc + 1;
     mUnk_3fc = mUnk_3fc & 15;
 }

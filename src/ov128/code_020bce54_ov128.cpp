@@ -463,16 +463,13 @@ UnkStruct_020be0d4::UnkStruct_020be0d4() {
     mUnk_24 = 0;
 }
 
-// non-matching: the address of data_ov128_020fe3bc is loaded into fp, not r9 (+0x10), the address of
-// data_ov128_020fe3f4 into r7, not r6 (+0x1c), and the constant 64 stored through fp, not sl (+0x98); 53 words differ
-// (first +0x10)
 void func_ov128_020be0f0(void) {
     data_ov128_020fe3e8 = 128;
     data_ov128_020fe3bc = 128;
     data_ov128_020fe3f0 = 128;
     data_ov128_020fe3ec = 96;
-    data_ov128_020fe420 = 128;
     data_ov128_020fe3e4 = 96;
+    data_ov128_020fe420 = 128;
     data_ov128_020fe3f4 = 128;
     data_ov128_020fe3c8 = 96;
     data_ov128_020fe3e0 = 128;

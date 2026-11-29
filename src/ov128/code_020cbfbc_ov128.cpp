@@ -194,8 +194,6 @@ void func_ov128_020cc6c8(UnkStruct_020cbc90 *a) {
     }
 }
 
-// non-matching: e in lr, not r4; a in r4, not r7; g in r7, not r8; f in fp, not lr; o in r0, not fp; the ldm at +0x104
-// uses r8!, not r9!; the str to [sp, #4] stores o, not p; 73 words differ (first +0x24)
 BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
     s16 b[6] = {0, 0, 0, 0, 0, 0};
     s32 c = 0;
@@ -203,9 +201,11 @@ BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
     s32 e = 6;
     s32 f = 6;
     s16 g;
+    UnkStruct_020cbcb8 *w;
     for (g = 0; g < 5; g++) {
         b[a[g].mUnk_3a]++;
     }
+
     s16 h;
     for (h = 0; h < 6; h++) {
         s32 i = b[h];
@@ -219,6 +219,7 @@ BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
             f = h;
         }
     }
+
     if (c == d && c > 1 && d > 1) {
         s32 j;
         for (j = 0; j < 5; j++) {
@@ -242,16 +243,22 @@ BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
             s32 p = l[n + 1];
             s32 q;
             s32 r;
-            if (a[o].mUnk_3a == e && c > 1) {
+            u32 v;
+            w = &a[o];
+            v = a[p].mUnk_3a;
+            if (w->mUnk_3a == e && c > 1) {
                 q = -2;
-            } else if (a[o].mUnk_3a == f && d > 1) {
-                q = -1;
             } else {
-                q = 0;
+                w = &a[o];
+                if (w->mUnk_3a == f && d > 1) {
+                    q = -1;
+                } else {
+                    q = 0;
+                }
             }
-            if (a[p].mUnk_3a == e && c > 1) {
+            if (v == e && c > 1) {
                 r = -2;
-            } else if (a[p].mUnk_3a == f && d > 1) {
+            } else if (v == f && d > 1) {
                 r = -1;
             } else {
                 r = 0;
@@ -262,24 +269,28 @@ BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
             }
         }
     }
+
     s32 s;
     for (s = 0; s < 5; s++) {
-        if ((e == a[s].mUnk_3a && c > 1) || (f == a[s].mUnk_3a && d > 1)) {
+        if (e == a[s].mUnk_3a && c > 1 || f == a[s].mUnk_3a && d > 1) {
             a[s].mUnk_3d = 1;
         } else {
             a[s].mUnk_3d = 0;
         }
     }
+
     s32 t;
     for (t = 0; t < 5; t++) {
         a[l[t]].func_ov128_020cbf94(t);
     }
+
     s32 u;
     for (u = 0; u < 5; u++) {
         if (u != l[u]) {
             return 1;
         }
     }
+
     return 0;
 }
 

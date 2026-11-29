@@ -122,12 +122,10 @@ void func_ov130_0212284c(s32 a) {
     func_ov130_02122f74(v1);
 }
 
-// non-matching: v2 in r2 (movne r2, #1 at +0x24, cmp r2, #0 at +0x28), not r1, and v3 in r1 (movne r1, #1 at +0x34,
-// cmp r1, #0 at +0x38), not r2; 4 words differ (first +0x24)
 BOOL func_ov130_02122958(void) {
-    u8 v1 = data_020887fc;
-    BOOL v2 = 0;
     BOOL v3 = 0;
+    BOOL v2 = 0;
+    u8 v1 = data_020887fc;
     if (v1 != 0) {
         if (v1 != 9) {
             v2 = 1;
@@ -401,13 +399,14 @@ s32 func_ov130_02123108(s32 a, s32 b, s16 c) {
     return func_ov130_02123178(a, 1, b, c);
 }
 
-// non-matching: d in r5 (mov r5, r3 at +0x8) and v1 in r4 (mov r4, r0 after the func_ov130_02123178 call), not d in r4
-// and v1 in r5; the mov r1 at +0x1c and +0x38 and the mov r0 at +0x48 use them swapped; 5 words differ (first +0x8)
 s32 func_ov130_02123120(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s16 h) {
     s32 v1;
     Unk02139708 *v2;
-    v1 = func_ov130_02123178(a, b, c, h);
-    v2 = func_ov130_02122b68(&data_ov130_02139700, v1);
+    Unk02139708 *i;
+    c = func_ov130_02123178(a, b, c, h);
+    v1 = c;
+    i = func_ov130_02122b68(&data_ov130_02139700, v1);
+    v2 = i;
     if (v2 != 0) {
         func_ov130_02123384(&v2->mUnk_08, d, e, f, g);
     }

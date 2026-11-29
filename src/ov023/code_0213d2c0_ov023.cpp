@@ -8,15 +8,15 @@ inline UnkStruct_0213ec04::UnkStruct_0213ec04() {}
 
 inline UnkStruct_0213ed58::UnkStruct_0213ed58() {}
 
-// non-matching: ldrb r2, [sl, #4089] at +0x4c comes after mov r3, #0 and str r3, [sl, #144], not as ldrb r1 at +0x44;
-// mov r1, #16384 at +0x54 is before the lsl at +0x58, not after str r2, [sl, #244]; 11 words differ (first +0x44)
 BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
+    u32 b;
     mUnk_ff9 = (mUnk_08 & 7) + 2;
     if (func_v13(0x40, data_0208b720) == 0) {
-        return FALSE;
+        return 0;
     }
+    b = mUnk_ff9 * 2 << 1 << 1;
     mUnk_8c.mUnk_04.x = 0;
-    mUnk_8c.mUnk_04.y = mUnk_ff9 << 3;
+    mUnk_8c.mUnk_04.y = b;
     mUnk_8c.mUnk_04.z = 0;
     mUnk_f0 = 0x1200;
     mUnk_f4 = 0x1200;
@@ -27,11 +27,11 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
     mUnk_e8 = 0;
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_d0 = data_ov023_0213eb14[mUnk_ff9 - 1][mUnk_2bd];
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
-        ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) &data_ov023_0213eae0, 0,
-                              (Unk020abcfcB *) &data_ov023_0213eaec, 0);
+    ((UnkStruct_020abcfc *) (&mUnk_1d0))
+        ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) (&data_ov023_0213eae0), 0,
+                              (Unk020abcfcB *) (&data_ov023_0213eaec), 0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
-        s32 a = (mUnk_ff9 - 1 - i) << 16;
+        s32 a = mUnk_ff9 - 1 - i << 16;
         mUnk_904[i].mUnk_04 = 0;
         mUnk_904[i].mUnk_08 = a;
         mUnk_904[i].mUnk_0c = 0;
@@ -48,8 +48,9 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
         mUnk_ff6 |= (u16) (1 << i);
         mUnk_1095[i] = 8 + i * 4;
     }
+
     func_ov023_0213da18(data_ov023_0213ebe0, 0);
-    return TRUE;
+    return 1;
 }
 
 // non-matching: the vtable pointer is in fp and 1 in r4, not r4 and fp; the mUnk_1095 load is ldrb r2, [r0, #149], not

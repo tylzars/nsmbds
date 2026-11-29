@@ -1,8 +1,7 @@
 #include "ov129/code_020d0d8c_ov129.h"
 
-// non-matching: frame, regs, order: `sub sp, sp, #4` and `mov fp, r0` at entry, not `sub sp, sp, #12` and `str r0, [sp]`;
-// `and r5, r1, #1` before the loop, not `ands r6, r2, #1` inside it;
-// 55 words differ (first +0x4)
+// non-matching: frame, regs, order: `sub sp, sp, #4` and `mov fp, r0` at entry, not `sub sp, sp, #12` and `str r0,
+// [sp]`; `and r5, r1, #1` before the loop, not `ands r6, r2, #1` inside it; 55 words differ (first +0x4)
 void UnkStruct_020d0b14::func_ov129_020d0d8c(s32 a) {
     if (mUnk_1790[a].mUnk_0c != 0) {
         return;
@@ -47,20 +46,26 @@ void UnkStruct_020d0b14::func_ov129_020d0efc() {
     }
 }
 
-// non-matching: regs, sched: `mov r7, #1` before the loop, not `mov r6, #1`; `movne r3, r7` at +0x88 and +0xa4, not
-// `moveq r3, r7` and `moveq r3, r5`; `moveq r3, r6` at +0x8c, not `movne r3, r6`; 7 words differ (first +0x18)
 void UnkStruct_020d0b14::func_ov129_020d0f54() {
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1750[i].mUnk_0d != 0) {
             s32 v2 = mUnk_1750[i].mUnk_00 >> 12;
             s32 v3 = mUnk_1750[i].mUnk_04 >> 12;
             u8 v5 = mUnk_1750[i].mUnk_0e;
-            void *v1 = (i & 1) != 0 ? data_ov127_020b2e48[v5] : data_ov127_020b2eb8[v5];
+            void *v1 = ((i & 1) != 0) ? (data_ov127_020b2e48[v5]) : (data_ov127_020b2eb8[v5]);
             s32 v4;
             if (mUnk_1826[data_020887f0] == 0) {
-                v4 = mUnk_1750[i].mUnk_0f == 0 ? 0 : 1;
+                if (mUnk_1750[i].mUnk_0f == 0) {
+                    v4 = 0;
+                } else {
+                    v4 = 1;
+                }
             } else {
-                v4 = mUnk_1750[i].mUnk_0f == 1 ? 0 : 1;
+                if (mUnk_1750[i].mUnk_0f == 1) {
+                    v4 = 0;
+                } else {
+                    v4 = 1;
+                }
             }
             func_ov127_02099a00(v1, v2, v3, v4, 2);
         }
@@ -113,20 +118,26 @@ void UnkStruct_020d0b14::func_ov129_020d1120(s32 a, s32 b) {
     func_ov129_020d10a4(v1, mUnk_1710[v1].mUnk_0a);
 }
 
-// non-matching: regs, sched: `mov r7, #1` before the loop, not `mov r6, #1`; `movne r3, r7` at +0x88 and +0xa4, not
-// `moveq r3, r7` and `moveq r3, r5`; `moveq r3, r6` at +0x8c, not `movne r3, r6`; 7 words differ (first +0x18)
 void UnkStruct_020d0b14::func_ov129_020d1190() {
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1710[i].mUnk_0e != 0) {
             s32 v2 = mUnk_1710[i].mUnk_00 >> 12;
             s32 v3 = mUnk_1710[i].mUnk_04 >> 12;
             u8 v5 = mUnk_1710[i].mUnk_0f;
-            void *v1 = (i & 1) != 0 ? data_ov127_020b3654[v5] : data_ov127_020b3748[v5];
+            void *v1 = ((i & 1) != 0) ? (data_ov127_020b3654[v5]) : (data_ov127_020b3748[v5]);
             s32 v4;
             if (mUnk_1826[data_020887f0] == 0) {
-                v4 = mUnk_1710[i].mUnk_0a == 0 ? 0 : 1;
+                if (mUnk_1710[i].mUnk_0a == 0) {
+                    v4 = 0;
+                } else {
+                    v4 = 1;
+                }
             } else {
-                v4 = mUnk_1710[i].mUnk_0a == 1 ? 0 : 1;
+                if (mUnk_1710[i].mUnk_0a == 1) {
+                    v4 = 0;
+                } else {
+                    v4 = 1;
+                }
             }
             func_ov127_02099a00(v1, v2, v3, v4, 2);
         }
@@ -519,13 +530,13 @@ void UnkStruct_020d0b14::func_ov129_020d2004(s32 a) {
     (this->*data_ov129_02121cc0[mUnk_c0[a].mUnk_3b])(a);
 }
 
-// non-matching: regs, sched: the mul result is in lr, not r4 (`mul lr, r1, r2`), the ldrsh result in r4, not r6, and
-// the add r3, r0, #192 base in r3, not ip; same instructions in the same order; 74 words differ (first +0x8)
 void UnkStruct_020d0b14::func_ov129_020d204c(s32 a) {
-    mUnk_c0[a].mUnk_00 +=
-        (s32) (((s64) data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2 + 1] * mUnk_c0[a].mUnk_10 + 0x800) >> 12);
-    mUnk_c0[a].mUnk_04 +=
-        (s32) (((s64) data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2] * mUnk_c0[a].mUnk_10 + 0x800) >> 12);
+    s16 b;
+    s16 c;
+    c = data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2 + 1];
+    mUnk_c0[a].mUnk_00 += (s32) ((s64) c * mUnk_c0[a].mUnk_10 + 0x800 >> 12);
+    b = data_02080304[(mUnk_c0[a].mUnk_2c >> 4) * 2];
+    mUnk_c0[a].mUnk_04 += (s32) ((s64) b * mUnk_c0[a].mUnk_10 + 0x800 >> 12);
     s32 v2 = mUnk_c0[a].mUnk_00 >> 12;
     s32 v3 = mUnk_c0[a].mUnk_04 >> 12;
     if (mUnk_c0[a].mUnk_36 != 0) {

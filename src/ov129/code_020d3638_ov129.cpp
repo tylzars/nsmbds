@@ -1,7 +1,8 @@
 #include "ov129/code_020d3638_ov129.h"
 
-// non-matching: size: the second a == 0 pair is subeq/subne after cmp r9, #0 with no branch, not bne +0x170 with ldrb r5,
-// [r5, r9, lsl #2] and ldrb r4, [r4, r9, lsl #2] in each arm; v1 in r8 and v2 in r7, not r2 and r3; size 0x2b0 vs 0x2d8
+// non-matching: size: the second a == 0 pair is subeq/subne after cmp r9, #0 with no branch, not bne +0x170 with ldrb
+// r5, [r5, r9, lsl #2] and ldrb r4, [r4, r9, lsl #2] in each arm; v1 in r8 and v2 in r7, not r2 and r3; size 0x2b0 vs
+// 0x2d8
 void UnkStruct_020d3018::func_ov129_020d3638(s32 a) {
     if (data_0208b4c8[a].mUnk_00 == 0) {
         mUnk_4c0[a].mUnk_2a = 0;
@@ -64,8 +65,6 @@ void UnkStruct_020d3018::func_ov129_020d3638(s32 a) {
     mUnk_4c0[a].mUnk_14 = v5;
 }
 
-// non-matching: regs: this in r4, not r7; lsl r3, r1, #2 in r3, not r2; v1 in r0 and v2 in r3, not r2 and r8; the 1 stored by
-// strb in r5, not r4; 48 words differ (first +0x8)
 void UnkStruct_020d3018::func_ov129_020d3910(s32 a) {
     if (data_0208b4c8[a].mUnk_00 == 0) {
         return;
@@ -77,8 +76,11 @@ void UnkStruct_020d3018::func_ov129_020d3910(s32 a) {
         v1 = data_0208b4c8[a].mUnk_02 - (mUnk_4c0[a].mUnk_00 >> 12);
         v2 = data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_04 >> 12);
     } else {
-        v1 = 256 - data_0208b4c8[a].mUnk_02 - (mUnk_4c0[a].mUnk_00 >> 12);
-        v2 = -32 - data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_04 >> 12);
+        v1 = 256 - data_0208b4c8[a].mUnk_02;
+        v1 -= mUnk_4c0[a].mUnk_00 >> 12;
+        v2 = -32;
+        v2 = (s32) (v2 - data_0208b4c8[a].mUnk_03);
+        v2 -= mUnk_4c0[a].mUnk_04 >> 12;
     }
     mUnk_4c0[a].mUnk_18 = v1 << 12;
     mUnk_4c0[a].mUnk_1c = v2 << 12;
@@ -92,8 +94,8 @@ void UnkStruct_020d3018::func_ov129_020d3910(s32 a) {
     mUnk_4c0[a].mUnk_14 = 0;
 }
 
-// non-matching: size, frame: ldrsh r1, [r0, #2] and ldrsh r3, [r0] of data_02080304 inside the loop, not before it with str r0, [sp,
-// #8] and [sp, #12]; mov sl, r0 at entry, not str r0, [sp, #16]; size 0x118 vs 0x128
+// non-matching: size, frame: ldrsh r1, [r0, #2] and ldrsh r3, [r0] of data_02080304 inside the loop, not before it with
+// str r0, [sp, #8] and [sp, #12]; mov sl, r0 at entry, not str r0, [sp, #16]; size 0x118 vs 0x128
 void UnkStruct_020d3018::func_ov129_020d3a40() {
     for (s32 i = 0; i < 2; i++) {
         if (mUnk_4c0[i].mUnk_29 != 0) {
@@ -280,8 +282,8 @@ BOOL UnkStruct_020d3018::func_ov129_020d3d9c(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs, order: v1 in r5, v3 in lr and v4 in ip, not lr, ip and r5; the add r6, r0, r1, lsl #6 base in r6, not r5; 44
-// words differ (first +0x20)
+// non-matching: regs, order: v1 in r5, v3 in lr and v4 in ip, not lr, ip and r5; the add r6, r0, r1, lsl #6 base in r6,
+// not r5; 44 words differ (first +0x20)
 void UnkStruct_020d3018::func_ov129_020d4064(s32 a) {
     if (mUnk_c0[a].mUnk_31 == 0) {
         return;
@@ -386,14 +388,14 @@ void UnkStruct_020d3018::func_ov129_020d43b8(s32 a) {
     mUnk_c0[a].mUnk_10 = -v1;
 }
 
-// non-matching: regs: the add r6, r0, #208 base in r6 and the data_02080304 pointer in r5, not r5 and r6; the ldrh [r3, #224]
-// values in r4 and lr, not r5 and r4; 21 words differ (first +0x8)
 void UnkStruct_020d3018::func_ov129_020d43e4(s32 a) {
+    s16 b;
+    s16 c;
     mUnk_c0[a].mUnk_10 += mUnk_c0[a].mUnk_14;
-    mUnk_c0[a].mUnk_00 +=
-        (s32) (((s64) mUnk_c0[a].mUnk_0c * data_02080304[(mUnk_c0[a].mUnk_20 >> 4) * 2 + 1] + 0x800) >> 12);
-    mUnk_c0[a].mUnk_04 +=
-        (s32) (((s64) mUnk_c0[a].mUnk_0c * data_02080304[(mUnk_c0[a].mUnk_20 >> 4) * 2] + 0x800) >> 12);
+    c = data_02080304[(mUnk_c0[a].mUnk_20 >> 4) * 2 + 1];
+    mUnk_c0[a].mUnk_00 += (s32) ((s64) mUnk_c0[a].mUnk_0c * c + 0x800 >> 12);
+    b = data_02080304[(mUnk_c0[a].mUnk_20 >> 4) * 2];
+    mUnk_c0[a].mUnk_04 += (s32) ((s64) mUnk_c0[a].mUnk_0c * b + 0x800 >> 12);
     s32 v1 = mUnk_c0[a].mUnk_04 >> 12;
     if (v1 > 8 || v1 < -40 || mUnk_c0[a].mUnk_38 != 0 || mUnk_c0[a].mUnk_10 < 0) {
         mUnk_c0[a].mUnk_08 += mUnk_c0[a].mUnk_10;

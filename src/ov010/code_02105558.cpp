@@ -249,14 +249,10 @@ static inline BOOL func_ov010_021060dc_inline(s32 a) {
     return b;
 }
 
-// non-matching: ldrgt/strgt/bxgt follow the first cmp r2, r1, not movgt r3, #1 and cmp r3, #0 with ldrne/ldreq and one
-// str r1, [r0, #188]; no mov r3, #0 before the first cmp r2, #0; size 0x38 vs 0x3c
 void func_ov010_021060dc(Unk02020608 *a) {
-    if (func_ov010_021060dc_inline(a->mUnk_cc.mUnk_08) != 0) {
-        a->mUnk_bc = a->mUnk_7cc[3];
-    } else {
-        a->mUnk_bc = a->mUnk_7cc[0];
-    }
+    u32 b;
+    b = a->mUnk_cc.mUnk_08;
+    a->mUnk_bc = (func_ov010_021060dc_inline(b) != 0) ? (a->mUnk_7cc[3]) : (a->mUnk_7cc[0]);
 }
 
 void func_ov010_02106118(Unk02020608 *a) {

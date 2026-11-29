@@ -1,9 +1,8 @@
 #include "ov128/code_020c832c_ov128.h"
 #include "main/code_02021108.h"
 
-// non-matching: cmp r9, r7 for c == mUnk_2520[b].mUnk_36 + 1, with c in r9 and the sum in r7, not cmp r7, r9; 1 words
-// differ (first +0x80)
 void UnkStruct_020cbb38::func_ov128_020c9098(s32 a) {
+    u32 d;
     for (s32 b = 0; b < 112; b++) {
         if (mUnk_2520[b].mUnk_38 != 0 && b != a) {
             s32 c = mUnk_2520[a].mUnk_3a;
@@ -14,7 +13,8 @@ void UnkStruct_020cbb38::func_ov128_020c9098(s32 a) {
                 }
             } else {
                 if (mUnk_2520[b].mUnk_37 == 5) {
-                    if (mUnk_2520[b].mUnk_36 + 1 == c) {
+                    d = mUnk_2520[b].mUnk_36;
+                    if (d + 1 == c) {
                         mUnk_2520[b].mUnk_37 = 3;
                         mUnk_2520[b].mUnk_30 = 32;
                     }
@@ -26,6 +26,7 @@ void UnkStruct_020cbb38::func_ov128_020c9098(s32 a) {
             }
         }
     }
+
     if (mUnk_41b1 != 0) {
         return;
     }
@@ -129,12 +130,11 @@ void UnkStruct_020cbb38::func_ov128_020c944c(s32 a) {
     }
 }
 
-// non-matching: movne r3, #1 and mov r3, #0 before cmp r3, #0 for c, not mov ip, #0 before the first ldrb and movne ip,
-// #1 before cmp ip, #0; size 0xf8 vs 0xf4
 void UnkStruct_020cbb38::func_ov128_020c9518(s32 a) {
     u8 b = data_0208b4c4;
     s32 c = 0;
-    if (data_0208b4c8[b].mUnk_00 != 0) {
+    if (data_0208b4c8[b].mUnk_00 == 0) {
+    } else {
         if (data_0208b4c8[b].mUnk_01 != 0) {
             c = 1;
         }

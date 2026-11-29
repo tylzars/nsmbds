@@ -518,8 +518,6 @@ BOOL func_ov010_0211d9c0(Unk02020608 *a) {
     return 1;
 }
 
-// non-matching: [r4, #100] loaded into r2 and [r4, #104] into r1, not r1 and r2; sub r2, r2, r3 and str r2 at +0xd0,
-// not r1; str r1 at +0xd8, not str r2; 5 words differ (first +0xbc)
 BOOL func_ov010_0211db34(Unk02020608 *a, s32 b) {
     switch (a->mUnk_bad) {
         case 0: {
@@ -537,16 +535,19 @@ BOOL func_ov010_0211db34(Unk02020608 *a, s32 b) {
                 case 0:
                     v1 = 0x14000;
                     break;
+
                 case 4:
                     v1 = 0xc000;
                     break;
+
                 default:
                     v1 = a->mUnk_6bc->mUnk_34;
                     break;
             }
-            s32 v2 = a->mUnk_5c.mUnk_08 - v1;
-            s32 v3 = a->mUnk_5c.mUnk_0c;
+
             s32 v4 = a->mUnk_5c.mUnk_04;
+            s32 v3 = a->mUnk_5c.mUnk_0c;
+            s32 v2 = a->mUnk_5c.mUnk_08 - v1;
             a->mUnk_930.x = v4;
             a->mUnk_930.y = v2;
             a->mUnk_930.z = v3;
@@ -554,6 +555,7 @@ BOOL func_ov010_0211db34(Unk02020608 *a, s32 b) {
             func_ov011_0212b908(a);
             break;
         }
+
         case -1:
             func_ov000_020ae454((Unk020bbbdcA *) data_ov000_020cad40, a->mUnk_11e);
             a->mUnk_780 &= ~0x400000;
@@ -563,6 +565,7 @@ BOOL func_ov010_0211db34(Unk02020608 *a, s32 b) {
                 a->mUnk_780 &= ~0x80000;
             }
             break;
+
         default:
             if (a->mUnk_bad == 1) {
                 func_ov011_0212b838(a, 0x16a, &a->mUnk_5c);
@@ -575,6 +578,7 @@ BOOL func_ov010_0211db34(Unk02020608 *a, s32 b) {
             }
             break;
     }
+
     return 1;
 }
 

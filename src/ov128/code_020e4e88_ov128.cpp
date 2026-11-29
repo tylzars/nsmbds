@@ -78,17 +78,17 @@ void UnkStruct_020e1544::func_ov128_020e4e88(s32 a) {
     func_ov128_020e4764();
 }
 
-// non-matching: regs, order: add r6, r4, r1, lsl #6 and add r5, r6, #9472, not add r5, add ip; add #8192 pointer in lr,
-// not r5; mov ip, #2048, not mov lr, #2048; at +0x1d4 ldr r3, [pc, #180], not ldr r2; 50 words differ (first +0x8)
 void UnkStruct_020e1544::func_ov128_020e51e4(s32 a) {
     s32 v3;
     s32 v2;
     s32 v1;
+    s16 b;
+    s32 c;
     if (data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2] <= 0) {
-        mUnk_2520B[a].mUnk_00 +=
-            (s32) (((s64) data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2 + 1] * mUnk_2520B[a].mUnk_20 + 0x800) >> 12);
-        mUnk_2520B[a].mUnk_04 +=
-            (s32) (((s64) data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2] * mUnk_2520B[a].mUnk_20 + 0x800) >> 12);
+        c = (mUnk_2520B[a].mUnk_34 >> 4) * 2 + 1;
+        mUnk_2520B[a].mUnk_00 += (s32) ((s64) data_02080304[c] * mUnk_2520B[a].mUnk_20 + 0x800 >> 12);
+        b = data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2];
+        mUnk_2520B[a].mUnk_04 += (s32) ((s64) b * mUnk_2520B[a].mUnk_20 + 0x800 >> 12);
         mUnk_2520B[a].mUnk_24 += 16;
         mUnk_2520B[a].mUnk_20 -= mUnk_2520B[a].mUnk_24;
         if (mUnk_2520B[a].mUnk_24 >= 1536) {
@@ -125,8 +125,8 @@ void UnkStruct_020e1544::func_ov128_020e51e4(s32 a) {
         }
         mUnk_2520B[a].mUnk_08 = v1;
     }
-    v2 = mUnk_2520B[a].mUnk_04 >> 12;
     v3 = mUnk_2520B[a].mUnk_00 >> 12;
+    v2 = mUnk_2520B[a].mUnk_04 >> 12;
     mUnk_2520B[a].mUnk_30 += mUnk_2520B[a].mUnk_32;
     if (v2 <= -320 || v2 >= 208) {
         mUnk_2520B[a].mUnk_39 = 6;
@@ -403,8 +403,6 @@ BOOL UnkStruct_020e6064::func_vd6() {
     return 1;
 }
 
-// non-matching: regs, sched: after the inner loop's MIi_CpuClear16 call the C runs add r8, r8, #1 (v2), add sl, sl, #1
-// (v3), add r6, r6, #2, not add sl, add r6, add r8; 3 words differ (first +0x190)
 BOOL UnkStruct_020e6064::func_ov128_020e5ccc() {
     UnkStruct_020e1544 *v4 = (UnkStruct_020e1544 *) this;
     void *a;
@@ -413,11 +411,12 @@ BOOL UnkStruct_020e6064::func_ov128_020e5ccc() {
     s32 v3;
     s32 v1;
     s32 v2;
+    u16 *d;
     data_0208b594 |= 8;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
-    reg_G2_BG3CNT &= ~0x40;
-    reg_G2_BG3OFS = 0;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & ~3 | 1;
+    *((vu16 *) 0x0400000e) &= ~0x40;
+    *((vu32 *) 0x0400001c) = 0;
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & 0x43 | 0x1210;
     a = func_020087f0(0xeb06);
     func_02067258((const u8 *) a, (u16 *) G2_GetBG3CharPtr());
     func_020087c0(a);
@@ -432,22 +431,24 @@ BOOL UnkStruct_020e6064::func_ov128_020e5ccc() {
     func_02067258((const u8 *) b, (u16 *) 0x06400000);
     GX_LoadOBJPltt(c, 0, 256);
     data_0208b590 |= 13;
-    reg_G2S_DB_BG2CNT &= ~3;
-    reg_G2S_DB_BG2CNT &= ~0x40;
-    reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x418;
+    *((vu16 *) 0x0400100c) &= ~3;
+    *((vu16 *) 0x0400100c) &= ~0x40;
+    *((vu32 *) 0x04001018) = 0;
+    *((vu16 *) 0x0400100c) = *((vu16 *) 0x0400100c) & 0x43 | 0x418;
     MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
     v3 = 0;
     for (v1 = 0; v1 < 24; v1++) {
         for (v2 = 0; v2 < 32; v3++, v2++) {
-            MIi_CpuClear16((u16) v3, (u16 *) G2S_GetBG2ScrPtr() + v2 + v1 * 32, 2);
+            d = (u16 *) G2S_GetBG2ScrPtr() + v2;
+            MIi_CpuClear16((u16) v3, d + v1 * 32, 2);
         }
     }
+
     func_ov127_020992bc(0, 2, 0);
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
-    reg_G2S_DB_BG3CNT &= ~0x40;
-    reg_G2S_DB_BG3OFS = 0;
-    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x208;
+    *((vu16 *) 0x0400100e) = *((vu16 *) 0x0400100e) & ~3 | 2;
+    *((vu16 *) 0x0400100e) &= ~0x40;
+    *((vu32 *) 0x0400101c) = 0;
+    *((vu16 *) 0x0400100e) = *((vu16 *) 0x0400100e) & 0x43 | 0x208;
     a = func_020087f0(0xeb03);
     func_02067258((const u8 *) a, (u16 *) G2S_GetBG3CharPtr());
     func_020087c0(a);
@@ -457,10 +458,10 @@ BOOL UnkStruct_020e6064::func_ov128_020e5ccc() {
     a = func_020087f0(0xeb05);
     func_02063624(a, 0, 2048);
     func_020087c0(a);
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
-    reg_G2S_DB_BG0CNT &= ~0x40;
-    reg_G2S_DB_BG0OFS = 0;
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x608;
+    *((vu16 *) 0x04001008) = *((vu16 *) 0x04001008) & ~3 | 1;
+    *((vu16 *) 0x04001008) &= ~0x40;
+    *((vu32 *) 0x04001010) = 0;
+    *((vu16 *) 0x04001008) = *((vu16 *) 0x04001008) & 0x43 | 0x608;
     a = func_020087f0(0xeb00);
     func_0206382c(a, 0, 2048);
     func_020087c0(a);

@@ -5,8 +5,8 @@ void UnkStruct_020ba4b8::func_ov129_020bb380() {
     mUnk_08 = data_ov129_02118600;
 }
 
-// non-matching: regs: a in r4 and this in r5 (mov r5, r0 at +0xc, ldr r4, [r1] at +0x10), not a in r5 and this in r4; 17
-// words differ (first +0xc)
+// non-matching: regs: a in r4 and this in r5 (mov r5, r0 at +0xc, ldr r4, [r1] at +0x10), not a in r5 and this in r4;
+// 17 words differ (first +0xc)
 void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     UnkStruct_020b9698 *a = data_ov129_021214c0;
     if (func_ov129_020bb58c() != 0) {
@@ -123,17 +123,15 @@ UnkStruct_020ba4b8::UnkStruct_020ba4b8() {
     mUnk_2c = 0;
 }
 
-// non-matching: order: #128 in r8 and #96 in r7 (mov r8, #128), not r6 and r5; the data_ov129_02118568 address in r4, not ip,
-// and the other address loads in shifted registers; 27 words differ (first +0x8)
 void func_ov129_020bb98c(void) {
     data_ov129_02118568 = 128;
-    data_ov129_0211855c = 128;
-    data_ov129_02118548 = 128;
-    data_ov129_02118560 = 128;
     data_ov129_02118554 = 96;
+    data_ov129_0211855c = 128;
     data_ov129_02118564 = 96;
-    data_ov129_0211856c = 96;
+    data_ov129_02118548 = data_ov129_0211855c;
     data_ov129_0211854c = 88;
+    data_ov129_02118560 = 128;
+    data_ov129_0211856c = 96;
     data_ov129_02118550 = 47;
     data_ov129_02118558 = -1;
     data_ov127_020b1764 = 1;

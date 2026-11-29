@@ -310,19 +310,19 @@ void UnkStruct_021371a0::func_ov130_02136e40() {
     }
 }
 
-// non-matching: v2 in r2 and v3 in r1, not r1 and r2 (movne at +0x168 and +0x178, cmp at +0x16c and +0x17c); 4 words
-// differ (first +0x168)
 u8 UnkStruct_021371a0::func_ov130_02136ec4() {
     s32 i;
     for (i = 0; i < mUnk_20d; i++) {
         mUnk_1f8[i]->func_v2();
     }
+
     if (mUnk_20a != 0) {
         if (mUnk_20c == 0) {
             switch (mUnk_20a) {
                 case 1:
                     func_ov130_02136e40();
                     break;
+
                 case 2:
                     func_ov130_02136d68();
                     if (mUnk_0e0[3].func_ov130_02136424() != 0) {
@@ -333,29 +333,39 @@ u8 UnkStruct_021371a0::func_ov130_02136ec4() {
                         func_ov130_021232bc(33);
                     }
                     break;
+
                 case 3:
                     func_ov130_02136cf8();
                     break;
+
                 case 5:
                     func_ov130_02136cb8();
                     break;
+
                 case 7:
                     func_ov130_02136c18();
                     break;
+
                 case 8:
                     func_ov130_02136bb0();
                     break;
+
                 case 9:
                     func_ov130_02136b3c();
                     break;
             }
+
         } else if (mUnk_20c == 1) {
             if (func_02043398(&mUnk_208) == 0) {
                 u8 v1 = data_020887fc;
-                BOOL v2 = 0;
                 BOOL v3 = 0;
+                BOOL v2 = 0;
                 if (v1 != 0) {
-                    v2 = v1 != 9;
+                    if (v1 != 9) {
+                        v2 = 1;
+                    } else {
+                        v2 = 0;
+                    }
                 }
                 if (v2 != 0) {
                     if (v1 != 8) {

@@ -20,9 +20,8 @@ static inline u8 func_ov010_02110dc0_inline3() {
     return data_0208b168[0]->mUnk_02 & 0x20;
 }
 
-// non-matching: ldr r2 and mul r0, r2, r1 with v4 in r0, not ldr r0 and mul r1, r0, r1 with v4 in r1; cmp r0, #0 on v4
-// at +0xf4 and +0x11c, not cmp r1, #0; 4 words differ (first +0xe8)
 BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
+    s32 c;
     switch (a->mUnk_b9e) {
         case 0:
             a->mUnk_b9e++;
@@ -47,7 +46,8 @@ BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
             }
             a->mUnk_b8 = a->mUnk_b4;
             s32 v4 = data_ov011_0212e230[a->mUnk_2bd];
-            v4 = v4 * a->mUnk_b4;
+            c = v4 * a->mUnk_b4;
+            v4 = c;
             if (v1 != 0) {
                 if (v4 >= 0) {
                     a->mUnk_b50 = 3;
@@ -68,6 +68,7 @@ BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
                 func_ov010_020fe96c(a);
             }
             break;
+
         case -1:
             a->mUnk_77c &= ~2;
             a->mUnk_780 &= ~0x400;
@@ -78,6 +79,7 @@ BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
                 }
             }
             break;
+
         default:
             if ((a->mUnk_788 & 1) != 0) {
                 a->mUnk_b8 = 0;
@@ -89,6 +91,7 @@ BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
                         a->mUnk_b9e++;
                     }
                     break;
+
                 case 2:
                     if ((a->mUnk_788 & 1) != 0) {
                         s32 v2 = a->mUnk_b4;
@@ -100,18 +103,21 @@ BOOL func_ov010_021106d8(Unk02020608 *a, Unk02020608D *b) {
                         }
                     }
                     break;
+
                 case 3:
                     if (func_ov010_02120a14(a) != 0) {
                         s32 v3 = 1;
                         a->mUnk_b4 = 0;
-                        func_ov010_021006ac(a, data_ov010_02127f10, (s32) &v3);
+                        func_ov010_021006ac(a, data_ov010_02127f10, (s32) (&v3));
                         return 1;
                     }
                     func_ov010_02120a24(a);
                     break;
             }
+
             break;
     }
+
     return 1;
 }
 

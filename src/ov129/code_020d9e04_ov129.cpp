@@ -1,29 +1,28 @@
 #include "ov129/code_020d9e04_ov129.h"
 
-// non-matching: regs: mul r3, r5, r1 and the counter in r0, not mul r2, r5, r1 and the counter in r2; ldr into r2 and
-// r1 from data_ov129_02121e04, not r1 and r0; 19 words differ (first +0xd0)
 u8 func_ov129_020d9e04(void) {
     u8 v1 = 0;
     s32 v2 = 0;
     for (s32 i = 0; i < 52; i++) {
-        if ((data_ov129_02121e04 & ((u64) 1 << i)) != 0) {
+        if ((data_ov129_02121e04 & (u64) 1 << i) != 0) {
             v2++;
         }
     }
+
     if (v2 == 0) {
         data_ov129_02121e04 = data_ov129_02121dfc;
         data_ov129_02121dfc = 0;
         for (s32 j = 0; j < 52; j++) {
-            if ((data_ov129_02121e04 & ((u64) 1 << j)) != 0) {
+            if ((data_ov129_02121e04 & (u64) 1 << j) != 0) {
                 v2++;
             }
         }
     }
-    s32 v3 = ((func_0200e6f4() & 0x7fffffff) >> 19);
-    u64 v5 = data_ov129_02121e04;
-    s32 v4 = (v2 * v3) >> 12;
+    s32 v3 = (func_0200e6f4() & 0x7fffffff) >> 19;
+    s32 v4 = v2 * v3 >> 12;
     for (s32 k = 0; k < 52; k++) {
-        if ((v5 & ((u64) 1 << k)) != 0) {
+        u64 v5 = data_ov129_02121e04;
+        if ((v5 & (u64) 1 << k) != 0) {
             v4--;
         }
         if (v4 < 0) {
@@ -32,6 +31,7 @@ u8 func_ov129_020d9e04(void) {
             break;
         }
     }
+
     return v1;
 }
 
@@ -259,9 +259,9 @@ void UnkStruct_020d917c::func_ov129_020da890() {
     mUnk_97c = data_ov129_021199cc;
 }
 
-// non-matching: size, frame: two stores of r8 to [sp] and [sp, #4] before the first loop, not four of r9 to [sp, #4], [sp,
-// #12], [sp, #8], [sp]; strne r0, [ip, r8, lsl #2] without a preceding ldrne r0, [sp]; sub sp, sp, #28, not #36; size
-// 0x25c vs 0x284
+// non-matching: size, frame: two stores of r8 to [sp] and [sp, #4] before the first loop, not four of r9 to [sp, #4],
+// [sp, #12], [sp, #8], [sp]; strne r0, [ip, r8, lsl #2] without a preceding ldrne r0, [sp]; sub sp, sp, #28, not #36;
+// size 0x25c vs 0x284
 void UnkStruct_020d917c::func_ov129_020da8c8() {
     if (func_0204354c(&mUnk_1a1a, 0, 1) == 0) {
         return;
@@ -359,9 +359,9 @@ void UnkStruct_020d917c::func_ov129_020dacb0() {
     mUnk_97c = data_ov129_021199b4;
 }
 
-// non-matching: size, frame: push {r4, r5, r6, r7, r8, r9, sl, fp, lr} and sub sp, sp, #4, not push {r4, r5, r6, r7, r8, lr};
-// str r0, [sp] before the loop and ldr r1, [sp] before str r1, [r2, #2040], not rsb r2, r0, #0 at the store; mov r6, #0
-// and mov r7, #1 before the loop, not mov r1, #0 and moveq r1, #1 at each use; size 0x250 vs 0x228
+// non-matching: size, frame: push {r4, r5, r6, r7, r8, r9, sl, fp, lr} and sub sp, sp, #4, not push {r4, r5, r6, r7,
+// r8, lr}; str r0, [sp] before the loop and ldr r1, [sp] before str r1, [r2, #2040], not rsb r2, r0, #0 at the store;
+// mov r6, #0 and mov r7, #1 before the loop, not mov r1, #0 and moveq r1, #1 at each use; size 0x250 vs 0x228
 void UnkStruct_020d917c::func_ov129_020daccc() {
     if (func_0204354c(&mUnk_1a1a, 0, 1) == 0) {
         return;
@@ -420,19 +420,16 @@ void UnkStruct_020d917c::func_ov129_020daccc() {
     }
 }
 
-// non-matching: frame, regs, order: one add r4, r5, #28 shared by the func_ov127_0209987c argument and the
-// data_ov129_02119968 store, not add r0, r4, #28 and add r2, r4, #28; push {r4, r5, r6, lr} and sub sp, sp, #8, not
-// push {r4, r5, lr} and sub sp, sp, #12; this in r6 and v2 in r5, not r5 and r4; 33 words differ (first +0x0)
 BOOL UnkStruct_020d917c::func_ov129_020daef4() {
     if (func_ov129_020da238() != 0) {
         s32 v1 = data_ov129_02121df8 + 1;
         data_ov129_02121df8 = v1;
-        u8 v2 = (mUnk_bc + (u8) v1) & 3;
+        u8 v2 = mUnk_bc + (u8) v1 & 3;
         if (v1 < 4 && (data_02088854[v2] & 2) != 0) {
             func_ov127_020996ac(data_ov129_02119968);
             data_ov129_02121df4++;
             func_ov127_0209987c(v2 + 28, 128, 119, 0, -1, 4);
-            data_ov129_02119968 = v2 + 28;
+            data_ov129_02119968 = v2 + 28u;
             mUnk_1a1a = 20;
             if (mUnk_97c == data_ov129_0211999c) {
                 mUnk_17c4[v2].mUnk_64 = 4;
@@ -441,12 +438,12 @@ BOOL UnkStruct_020d917c::func_ov129_020daef4() {
             }
         }
         mUnk_97c = data_ov129_021199ac;
-        return FALSE;
+        return 0;
     }
     data_ov129_02121df8 = 0;
     func_ov127_020996ac(data_ov129_02119968);
     func_ov129_020dacb0();
-    return TRUE;
+    return 1;
 }
 
 void UnkStruct_020d917c::func_ov129_020db06c() {

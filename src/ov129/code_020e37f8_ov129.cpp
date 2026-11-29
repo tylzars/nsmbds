@@ -71,10 +71,10 @@ void UnkStruct_020e0a30::func_ov129_020e3ac4() {
     }
 }
 
-// non-matching: regs, sched: add r7, r4, #232 comes before mov r8, #0 and cmp r6, #0, not after ble 0x118; mul r0, r6,
-// r0, not mul r1, r0, r6; asr writes r1 and add writes r2, not asr r2 and add r1; 8 words differ (first +0xe0)
 void UnkStruct_020e0a30::func_ov129_020e3af0() {
     s32 a = mUnk_64;
+    s32 d;
+    s32 g;
     if (a < 8) {
         s16 b = data_ov129_02115794[a];
         data_ov129_02121ee8 = b;
@@ -84,6 +84,7 @@ void UnkStruct_020e0a30::func_ov129_020e3af0() {
                 case 1:
                     c += 1;
                     break;
+
                 case 2:
                     c += 2;
                     break;
@@ -101,10 +102,12 @@ void UnkStruct_020e0a30::func_ov129_020e3af0() {
                 case 1:
                     f += 1;
                     break;
+
                 case 2:
                     f += 2;
                     break;
             }
+
             data_ov129_02119d38 = f;
         }
     }
@@ -116,15 +119,25 @@ void UnkStruct_020e0a30::func_ov129_020e3af0() {
     s32 i;
     UnkStruct_020e0b50 *p;
     s32 n;
-    for (i = 0, p = mUnk_e8; i < (n = data_ov129_02119d38); i++, p++) {
-        p->func_ov129_020e3164(i, mUnk_64);
+    i = 0;
+    p = mUnk_e8;
+    if (i < (n = data_ov129_02119d38)) {
+        p = mUnk_e8;
+        do {
+            p->func_ov129_020e3164(i, mUnk_64);
+            i++, p++;
+        } while (i < (n = data_ov129_02119d38));
     }
-    mUnk_0afc = &mUnk_e8[n * (s32) func_0200e6a4() >> 12];
+    g = (s32) func_0200e6a4();
+    d = g * n >> 12;
+    d = (u32) d;
+    mUnk_0afc = &mUnk_e8[d];
     mUnk_0afc->mUnk_84 = 0;
     mUnk_c8 = 60;
     for (i = 0; i < 4; i++) {
         mUnk_d8[i] = 0;
     }
+
     mUnk_0b00 = 0;
     mUnk_c0 = data_ov129_02119dfc;
 }

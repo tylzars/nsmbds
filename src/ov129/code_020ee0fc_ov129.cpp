@@ -259,38 +259,40 @@ void UnkStruct_020ee93c::func_ov129_020eea50() {
     }
 }
 
-// non-matching: regs: v1 in r7 and v3 in r6, not v1 in r6 and v3 in r7; 8 words differ (first +0xc)
 void UnkStruct_020ee93c::func_ov129_020eebfc() {
-    UnkStruct_020ee918 *v1 = mUnk_2c;
+    UnkStruct_020ee918 *v1;
+    v1 = mUnk_2c;
     if (v1 == 0) {
         return;
     }
     UnkStruct_020ee918 *v2 = mUnk_28;
     s32 v3;
-    if (v2 != 0) {
-        v3 = v2->mUnk_3a;
-    } else {
+    if (v2 == 0) {
+        v1 = mUnk_2c;
         v3 = 0;
         v1->func_ov129_020ef698();
         mUnk_24 = v1;
         mUnk_28 = mUnk_24;
         v2 = mUnk_28;
         v1->mUnk_3c = func_ov129_020eed80();
+    } else {
+        v3 = v2->mUnk_3a;
     }
     s32 v4 = 20 - (v3 + 1);
     s32 v5 = 0;
     if (v4 != 0) {
         s32 v6 = 1;
+        UnkStruct_020ee918 *a;
         do {
-            v1 = mUnk_2c;
-            if (v1 == 0) {
+            a = mUnk_2c;
+            if (a == 0) {
                 break;
             }
             v5 = v6;
-            v1->func_ov129_020ef698();
-            v1->mUnk_3c = func_ov129_020eed80();
-            v2->func_ov129_020ef648(v1);
-            v2 = v1;
+            a->func_ov129_020ef698();
+            a->mUnk_3c = func_ov129_020eed80();
+            v2->func_ov129_020ef648(a);
+            v2 = a;
             v4--;
         } while (v4 != 0);
     }
@@ -478,8 +480,9 @@ BOOL UnkStruct_020ee93c::func_ov129_020ef214() {
     return v3;
 }
 
-// non-matching: size, frame: push {r4, lr} with sub sp, sp, #8, not push {r4, r5, lr} with sub sp, sp, #4; v4 in r4 via mul r4, lr,
-// r1, not mul lr, r2, r1; the mUnk_3f == 0 load of v5 ends in b after bne, not ldreq ending in beq; size 0x130 vs 0x12c
+// non-matching: size, frame: push {r4, lr} with sub sp, sp, #8, not push {r4, r5, lr} with sub sp, sp, #4; v4 in r4 via
+// mul r4, lr, r1, not mul lr, r2, r1; the mUnk_3f == 0 load of v5 ends in b after bne, not ldreq ending in beq; size
+// 0x130 vs 0x12c
 void UnkStruct_020ee918::func_v0() {
     if (mUnk_3e == 0) {
         return;

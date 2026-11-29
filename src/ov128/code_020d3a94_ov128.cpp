@@ -208,10 +208,9 @@ void UnkStruct_020d0eac::func_ov128_020d43f8() {
     func_ov128_020d43d0();
 }
 
-// non-matching: ldr r0, [pc, #208] and add r7, r4, r0 come before cmp r6, #0 and mov r8, #0, not after ble; mul r1, r6,
-// r0 not mul r1, r0, r6; asr writes r1 and add writes r2, not r2 and r1; 10 words differ (first +0xa0)
 void UnkStruct_020d0eac::func_ov128_020d4450() {
     s32 a = mUnk_64;
+    s32 b;
     if (a < 10) {
         data_ov128_02105d1c = data_ov128_020fb778[a];
         data_ov128_020ff194 = data_ov128_020fb78c[a];
@@ -231,11 +230,18 @@ void UnkStruct_020d0eac::func_ov128_020d4450() {
     }
     s32 i;
     UnkStruct_020d0f3c *p;
-    s32 n;
-    for (i = 0, p = mUnk_2538; i < (n = data_ov128_020ff194); i++, p++) {
-        p->func_ov128_020d399c(i, mUnk_64);
+    i = 0;
+    p = mUnk_2538;
+    if (i < (a = data_ov128_020ff194)) {
+        p = mUnk_2538;
+        do {
+            p->func_ov128_020d399c(i, mUnk_64);
+            i++, p++;
+        } while (i < (a = data_ov128_020ff194));
     }
-    mUnk_2f4c = &mUnk_2538[(s32) func_0200e6a4() * n >> 12];
+    b = func_0200e6a4();
+    a = (s32) b * a >> 12;
+    mUnk_2f4c = &mUnk_2538[a];
     mUnk_2f4c->mUnk_84 = 0;
     mUnk_2528 = 60;
     func_ov127_0209987c(14, 128, 80, 1, -1, 16);

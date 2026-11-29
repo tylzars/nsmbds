@@ -30,8 +30,8 @@ void UnkStruct_020dbc74::func_ov129_020dbcd4() {
     func_02023b80(0, v1);
 }
 
-// non-matching: regs, sched: i in r9, not r8; v1 in sl, not r5; the i * 32 offset in r5, not r6; j in r6, not r7; v5 in r8, not
-// sl; v6 in r7, not r9; 19 words differ (first +0x20)
+// non-matching: regs, sched: i in r9, not r8; v1 in sl, not r5; the i * 32 offset in r5, not r6; j in r6, not r7; v5 in
+// r8, not sl; v6 in r7, not r9; 19 words differ (first +0x20)
 void UnkStruct_020dbc74::func_ov129_020dbd48(s32 a) {
     u32 v1 = data_ov129_02115638[mUnk_0710[a].mUnk_1b];
     s32 v2 = mUnk_0710[a].mUnk_00 >> 15;
@@ -49,17 +49,15 @@ void UnkStruct_020dbc74::func_ov129_020dbd48(s32 a) {
     }
 }
 
-// non-matching: regs, sched: add of a lsl #5 into r1 and ldrb [r1, #1836] into r3, not r2 and r1; cmp r3, #9 after the asr #3 pair,
-// not before the first asr #12; 15 words differ (first +0x8)
 void UnkStruct_020dbc74::func_ov129_020dbdfc(s32 a) {
-    u8 v1 = mUnk_0710[a].mUnk_1c;
-    u16 v2 = 0xe380 + v1 * 4;
     s32 v3 = mUnk_0710[a].mUnk_00 >> 12;
     s32 v4 = mUnk_0710[a].mUnk_04 >> 12;
+    u8 v1 = mUnk_0710[a].mUnk_1c;
+    u16 v2 = 0xe380 + v1 * 4;
     if (v1 == 9) {
         v2 = 512;
     }
-    u32 v5 = (u16) ((v3 >> 3) - 2 + (((v4 >> 3) - 2) << 5)) * 2;
+    u32 v5 = (u16) ((v3 >> 3) - 2 + ((v4 >> 3) - 2 << 5)) * 2;
     for (s32 i = 0; i < 4; i++) {
         u16 *v6 = (u16 *) ((u8 *) ((u16 *) G2S_GetBG2ScrPtr() + i * 32) + v5);
         u16 v7 = v2 + i * 32;
@@ -68,8 +66,8 @@ void UnkStruct_020dbc74::func_ov129_020dbdfc(s32 a) {
                 v7 = v2;
             }
             MIi_CpuClear16(v7, v6, 2);
-            v7++;
             v6++;
+            v7++;
         }
     }
 }
@@ -314,8 +312,8 @@ void UnkStruct_020dbc74::func_ov129_020dc748() {
     }
 }
 
-// non-matching: frame, regs, order: data_02080304 in ip and the two ldrsh into r4 and ip, not r4 and r6 / r4; ldrb [r0, #3770] into r3
-// after the str r6, [sp, #16], not into r6 before the last orr; 25 words differ (first +0x34)
+// non-matching: frame, regs, order: data_02080304 in ip and the two ldrsh into r4 and ip, not r4 and r6 / r4; ldrb [r0,
+// #3770] into r3 after the str r6, [sp, #16], not into r6 before the last orr; 25 words differ (first +0x34)
 void UnkStruct_020dbc74::func_ov129_020dc76c() {
     if (mUnk_0eb9 == 0) {
         return;

@@ -322,17 +322,14 @@ void UnkStruct_020dbc74::func_ov129_020dd30c(s32 a) {
     }
 }
 
-// non-matching: size: ldrb r1, [r2, #1828] and ldr ip, [r2, #1808] come from one add r2, sl, r9, lsl #5 before the ldr
-// r0, [r0, #128], not a separate add ip, sl, r9, lsl #5 after it for ldrb ip, [ip, #1828] with the #1808 load in r1;
-// size 0xfc vs 0x100
 void UnkStruct_020dbc74::func_ov129_020dd370() {
     if (mUnk_1080 == 5 && mUnk_1084 == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
-        s32 v1 = mUnk_1080 == 5 ? 1 : 0;
         s32 v2 = mUnk_0710[i].mUnk_00 >> 12;
         s32 v3 = mUnk_0710[i].mUnk_04 >> 12;
+        s32 v1 = (mUnk_1080 == 5) ? (1) : (0);
         if (mUnk_0710[i].mUnk_14 == 4) {
             v1 = 1;
         }

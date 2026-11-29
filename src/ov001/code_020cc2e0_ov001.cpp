@@ -1,16 +1,14 @@
 #include "ov001/code_020cc2e0_ov001.h"
 
-// non-matching: p in r1 and j in r2, not p in r2 and j in r1; mov r0, r1 before the inner loop and add r0, r0, #2 at
-// its end, not add r0, r2, r1, lsl #1 after the first ldrh; size 0xd0 vs 0xcc
 void UnkStruct_020cd0f0::func_ov001_020cc4b4() {
     s32 i;
-    s32 j;
     for (i = 0; i < 2; i++) {
-        u16 a = (i == mUnk_7b && mUnk_7c == 0) ? 0x2000 : 0x1000;
+        u16 a = (i == mUnk_7b && mUnk_7c == 0) ? (0x2000) : (0x1000);
         u16 *p = (u16 *) (G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
+        s32 j;
         for (j = 0; j < 16; j++) {
             p[j] = a + (p[j] & 0x3ff);
-            u16 *q = p + j;
+            u16 *q = p + (u32) j;
             q[0x20] = a + (q[0x20] & 0x3ff);
             q[0x40] = a + (q[0x40] & 0x3ff);
             q[0x60] = a + (q[0x60] & 0x3ff);

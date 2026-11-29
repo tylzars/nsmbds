@@ -1,7 +1,5 @@
 #include "ov128/code_020e6310_ov128.h"
 
-// non-matching: regs, sched: v3 in r4 and v4 in r5 with ldr r1, [r0, #1368] before ldr r0, [r0, #1364] ahead of the
-// func_02023b94 call, not v3 in r5 and v4 in r4 with the #1364 load first; 4 words differ (first +0x254)
 void UnkStruct_020e6094::func_ov128_020e6310() {
     u32 v1;
     u32 v2;
@@ -9,7 +7,7 @@ void UnkStruct_020e6094::func_ov128_020e6310() {
     s32 v3;
     if (mUnk_2565 == 0) {
         mUnk_2566++;
-        if ((mUnk_2566 >> 1) & 1) {
+        if (mUnk_2566 >> 1 & 1) {
             mUnk_254c[0].mUnk_08 = 8192;
         } else {
             mUnk_254c[0].mUnk_08 = -8192;
@@ -22,8 +20,8 @@ void UnkStruct_020e6094::func_ov128_020e6310() {
             func_ov128_020e6204(v3 << 12, v4 << 12, 0);
             v1 = func_020442b0((u32 *) data_0208b5e8);
             v2 = func_020442b0((u32 *) data_0208b5e8);
-            func_ov128_020e6204((256 - ((v1 >> 16 & 0x7fff) * 7 >> 15) * 5) << 12,
-                                (((v2 >> 16 & 0x7fff) << 4 >> 15) + 176) << 12, 0);
+            func_ov128_020e6204(256 - ((v1 >> 16 & 0x7fff) * 7 >> 15) * 5 << 12,
+                                ((v2 >> 16 & 0x7fff) << 4 >> 15) + 176 << 12, 0);
             mUnk_2567 = 3;
         }
         if (mUnk_2566 >= 60) {
@@ -44,9 +42,9 @@ void UnkStruct_020e6094::func_ov128_020e6310() {
         } else {
             v4 = mUnk_2558 >> 12;
             if (v4 >= 0 && v4 <= 192) {
-                v4 = (192 - v4) << 12;
+                v4 = 192 - v4 << 12;
             } else if (v4 >= 256) {
-                v4 = (-32 - (v4 - 256)) << 12;
+                v4 = -32 - (v4 - 256) << 12;
             }
             v3 = ((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 7 >> 15) * 5;
             func_ov128_020e6204(v3 << 12, v4, 1);
@@ -56,6 +54,7 @@ void UnkStruct_020e6094::func_ov128_020e6310() {
         }
     }
     v3 = mUnk_254c[0].mUnk_08 >> 12;
+    v3 = (s32) v3;
     v4 = mUnk_2558 >> 12;
     func_02023b94(v3, v4);
     if (v4 >= 256) {
@@ -399,9 +398,6 @@ void UnkStruct_020e6094::func_ov128_020e6e0c() {
     mUnk_2ea4++;
 }
 
-// non-matching: order: v2 is kept at [sp, #4] and the ldrb [r1, #3742] value at [sp], not v2 at [sp] and that value at
-// [sp, #4]; the four ldr r0, [sp, #4] reloads of v2 and the one ldr r0, [sp] reload of that value use the other slot; 7
-// words differ (first +0x48)
 void UnkStruct_020e6094::func_ov128_020e6fa8() {
     s32 v1[36];
     s32 v2;
@@ -425,6 +421,7 @@ void UnkStruct_020e6094::func_ov128_020e6fa8() {
         return;
     }
     v2 = mUnk_2b78;
+    v2 = (u32) v2;
     v3 = 0;
     for (v4 = 0; v4 < v2; v4++) {
         if (mUnk_2dba[v4] != 0) {
@@ -432,17 +429,19 @@ void UnkStruct_020e6094::func_ov128_020e6fa8() {
             break;
         }
     }
+
     if (v3 != 0) {
         return;
     }
     for (v4 = 0; v4 < 36; v4++) {
         v1[v4] = 0;
     }
+
     if (v2 > 0) {
         v12 = data_ov128_0210039c[mUnk_2b74];
         v5 = 0;
         do {
-            v1[v5] = *v12++;
+            v1[v5] = *(v12++);
             v5++;
         } while (v5 < v2);
     }
@@ -475,6 +474,7 @@ void UnkStruct_020e6094::func_ov128_020e6fa8() {
                     v1[v3 + v14 + v7 * (v4 + v11)] ^= 1;
                 }
             }
+
             v6++;
         } while (v6 < v13);
     }
@@ -485,6 +485,7 @@ void UnkStruct_020e6094::func_ov128_020e6fa8() {
             mUnk_2e4a[v2] = 1;
         }
     }
+
     mUnk_2d84 = 64;
     mUnk_2e9f = 3;
     mUnk_2ea4 = 0;

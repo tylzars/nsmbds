@@ -41,9 +41,8 @@ void UnkStruct_020c8224::func_ov128_020c4bc4() {
     mUnk_25e8 = 0;
 }
 
-// non-matching: e from ldr [r3, #1500] is in r2, not r7, and the ldr [r3, #1504] values are in r3 and r7, not r2; add
-// r3, r2, #1 at +0xc8 and add r2, r2, #1 at +0x184, not add r7, r7, #1 once at +0xc8; size 0x464 vs 0x460
 void UnkStruct_020c8224::func_v2(s32 a, s32 b, s32 c, s32 d) {
+    s32 j;
     if (mUnk_25ec == 1) {
         if (mUnk_25f4[a][b + 192] >= 3) {
             mUnk_25ed = 1;
@@ -57,23 +56,27 @@ void UnkStruct_020c8224::func_v2(s32 a, s32 b, s32 c, s32 d) {
                 } else if (mUnk_25f4[a][b + 193] >= 3) {
                     mUnk_25ed = 1;
                 }
-            } else if (a == e + 1 && b == mUnk_25d8.mUnk_08 - 1) {
-                if (mUnk_25f4[a - 1][b + 192] >= 3) {
-                    mUnk_25ed = 1;
-                } else if (mUnk_25f4[a][b + 193] >= 3) {
-                    mUnk_25ed = 1;
-                }
-            } else if (a == f && b == mUnk_25d8.mUnk_08 + 1) {
-                if (mUnk_25f4[a + 1][b + 192] >= 3) {
-                    mUnk_25ed = 1;
-                } else if (mUnk_25f4[a][b + 191] >= 3) {
-                    mUnk_25ed = 1;
-                }
-            } else if (a == e + 1 && b == mUnk_25d8.mUnk_08 + 1) {
-                if (mUnk_25f4[a - 1][b + 192] >= 3) {
-                    mUnk_25ed = 1;
-                } else if (mUnk_25f4[a][b + 191] >= 3) {
-                    mUnk_25ed = 1;
+            } else {
+                j = e + 1;
+                j = (s32) j;
+                if (a == j && b == mUnk_25d8.mUnk_08 - 1) {
+                    if (mUnk_25f4[a - 1][b + 192] >= 3) {
+                        mUnk_25ed = 1;
+                    } else if (mUnk_25f4[a][b + 193] >= 3) {
+                        mUnk_25ed = 1;
+                    }
+                } else if (a == f && b == mUnk_25d8.mUnk_08 + 1) {
+                    if (mUnk_25f4[a + 1][b + 192] >= 3) {
+                        mUnk_25ed = 1;
+                    } else if (mUnk_25f4[a][b + 191] >= 3) {
+                        mUnk_25ed = 1;
+                    }
+                } else if (a == j && b == mUnk_25d8.mUnk_08 + 1) {
+                    if (mUnk_25f4[a - 1][b + 192] >= 3) {
+                        mUnk_25ed = 1;
+                    } else if (mUnk_25f4[a][b + 191] >= 3) {
+                        mUnk_25ed = 1;
+                    }
                 }
             }
         }
@@ -131,7 +134,7 @@ void UnkStruct_020c8224::func_v2(s32 a, s32 b, s32 c, s32 d) {
         }
         u8 h = mUnk_25f0[a][g];
         u8 i;
-        if ((h != 0 && mUnk_25ee != h) || ((i = mUnk_25f4[a][g]) != 0 && mUnk_25ee != i)) {
+        if (h != 0 && mUnk_25ee != h || (i = mUnk_25f4[a][g]) != 0 && mUnk_25ee != i) {
             mUnk_25e8 = 0;
             mUnk_25e9 = 1;
             return;

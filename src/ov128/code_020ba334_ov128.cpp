@@ -1,11 +1,7 @@
 #include "ov128/code_020ba334_ov128.h"
 
-// non-matching: regs: d in r4 and the ldr [pc, #880] value in r5, not d in r6 and that value in r4; the mov #0 and mov
-// #20 operands (str r5, [sp]) in r5, not r4; mvn #0 in r6 and mov #240 in r5, not r5 and r4; 20 words differ (first
-// +0x2f8)
 void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
     s32 b;
-    s32 d;
     if (mUnk_80 < a) {
         mUnk_84 = 1;
         mUnk_80 = a;
@@ -30,6 +26,7 @@ void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
             func_ov127_02099ea8(data_ov128_02100dec[9], 240, b, -1, -1);
             b -= 16;
         }
+
         if (mUnk_84 >= mUnk_88) {
             mUnk_84 = 0;
         }
@@ -45,6 +42,7 @@ void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
                 func_ov127_02099ea8(data_ov128_02100dec[9], 240, b, -1, -1);
                 b -= 16;
             }
+
             if (mUnk_84 % 60 < 30) {
                 func_ov127_02099ea8(data_ov128_02100dec[9], 240, b, -1, -1);
             }
@@ -67,8 +65,7 @@ void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
         }
         return;
     }
-    d = a % 5;
-    if (d == 0) {
+    if (a % 5 == 0) {
         if (mUnk_84 == 0) {
             func_ov128_020b8934(240, b, a, 1, 0, 0, 20);
             func_ov127_02099ea8(data_ov128_02100dec[20], 240, b, -1, -1);
@@ -83,6 +80,7 @@ void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
                 func_ov127_02099ea8(data_ov128_02100dec[9], 240, b, -1, -1);
                 b -= 16;
             }
+
         } else {
             func_ov128_020b8934(240, b, a - 5, 1, 0, 0, 20);
             func_ov127_02099ea8(data_ov128_02100dec[20], 240, b, -1, -1);
@@ -107,13 +105,14 @@ void UnkStruct_020bb3b4::func_ov128_020ba334(s32 a) {
     func_ov128_020b8934(240, b, a / 5 * 5, 1, 0, 0, 20);
     func_ov127_02099ea8(data_ov128_02100dec[20], 240, b, -1, -1);
     b -= 24;
-    for (s32 c = 0; c < d; c++) {
-        if (c == d - 1 && mUnk_84 > 0 && mUnk_84 % 60 >= 30) {
+    for (s32 c = 0; c < a % 5; c++) {
+        if (c == a % 5 - 1 && mUnk_84 > 0 && mUnk_84 % 60 >= 30) {
             break;
         }
         func_ov127_02099ea8(data_ov128_02100dec[9], 240, b, -1, -1);
         b -= 16;
     }
+
     if (mUnk_84 >= mUnk_88) {
         mUnk_84 = 0;
     }

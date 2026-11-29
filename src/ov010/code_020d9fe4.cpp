@@ -240,8 +240,6 @@ void UnkStruct_02125368::func_ov010_020da554() {
     }
 }
 
-// non-matching: `lsl r0, r0, #16` and `asr r0, r0, #16` before `muls r0, r3, r0` with movpl, strhpl and movmi on its
-// flags, not `smulbb r0, r3, r0` then `cmp r0, #0` with movge, strhge and movlt; size 0x50 vs 0x4c
 BOOL UnkStruct_02125368::func_ov010_020da6a0(s16 *a, s16 b, s16 c) {
     s16 v1 = *a;
     if ((s16) (v1 - b) > 0) {
@@ -249,7 +247,7 @@ BOOL UnkStruct_02125368::func_ov010_020da6a0(s16 *a, s16 b, s16 c) {
         return 0;
     }
     *a = v1 + c;
-    s32 v2 = (s16) c * (s16) (*a - b);
+    s32 v2 = (s32) c * (s16) (*a - b);
     if (v2 >= 0) {
         *a = b;
         return 1;
@@ -380,12 +378,12 @@ UnkStruct_02125368 *func_ov010_020daaec(void) {
     return new UnkStruct_02125368();
 }
 
-// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4, #780]
-// and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
+// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4,
+// #780] and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
 UnkStruct_021255a0::~UnkStruct_021255a0() {}
 
-// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4, #780]
-// and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
+// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4,
+// #780] and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
 UnkStruct_02125484::~UnkStruct_02125484() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
@@ -521,8 +519,6 @@ void func_ov010_020db338(UnkStruct_02132378 *a) {
     a->mUnk_3f4.mUnk_3a = 1;
 }
 
-// non-matching: `rsb r1, r3, #4096` after the orr, not `mov lr, #4096` before the smull and `sub r1, lr, r3` after the
-// orr; size 0xd8 vs 0xdc
 void func_ov010_020db360(UnkStruct_02132378 *a) {
     u8 v1 = a->mUnk_3f4.mUnk_3a;
     if (v1 == 1) {
@@ -538,7 +534,8 @@ void func_ov010_020db360(UnkStruct_02132378 *a) {
         } else {
             u16 v5 = a->mUnk_3f4.mUnk_38 + 0x1000;
             a->mUnk_3f4.mUnk_38 = v5;
-            v4 = 0x1000 - MUL_FIXED12_ROUNDED(v3, data_02080304[((v5 >> 4) << 1) + 1]);
+            v4 = 0x1000;
+            v4 -= (s32) ((s64) v3 * data_02080304[(v5 >> 4 << 1) + 1] + 0x800 >> 12);
         }
         a->mUnk_3f4.mUnk_36 = v3;
         a->mUnk_3f4.mUnk_34 = v4;

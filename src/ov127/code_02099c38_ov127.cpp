@@ -7,14 +7,10 @@ void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d) {
     } while ((a++)->mUnk_06 != 0xffff);
 }
 
-// non-matching: `ldr r4, [r7]` at +0xc and `str r4, [sp, #8]` at +0x14, not `ldr lr, [r7]` at +0x14 and
-// `str lr, [sp, #8]` at +0x28; `ldr r0, [pc, #144]` after `mov r7, r0`, not `ldr r4, [pc, #152]` before it;
-// 8 words differ (first +0x8)
 void func_ov127_02099c7c(Unk0200bed4A *a, s32 b, s32 c, void *d) {
-    Unk0200bed4B o;
-    o = *(Unk0200bed4B *) a;
+    Unk0200bed4B o = *((Unk0200bed4B *) a);
     if (data_ov127_020b6f50 != 0 && data_ov127_020b6f50->func_v27() == 2) {
-        o.t = (((Unk0200bed4B *) a)->t - 0x200) & 0x3ff;
+        o.t = ((Unk0200bed4B *) a)->t - 0x200 & 0x3ff;
     }
     func_ov127_02099984(&o, b, c, 0, -1, d);
 }
@@ -69,9 +65,8 @@ void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e) {
     func_ov130_02125c28(0, a, b, c, d, e, 0x1000, 0x1000, 0, -1);
 }
 
-// non-matching: `ldr r1, [sp, #28]` at +0x30 before `str r2, [sp, #4]`, not after it; 2 words differ (first +0x30)
 s32 func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g) {
-    if (data_ov127_020b6f50 == 0) {
+    if (!data_ov127_020b6f50) {
         return 0;
     }
     return func_ov130_0212632c(0, a, b, c, d, e, (s32) f, g);

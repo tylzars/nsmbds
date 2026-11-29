@@ -354,11 +354,10 @@ void UnkStruct_020cbb38::func_ov128_020c8f30() {
     }
 }
 
-// non-matching: mov lr, #0 at +0x8 then mov ip, lr and mov r3, lr, not mov ip, #0 then mov lr, ip and mov r3, ip; 3
-// words differ (first +0x8)
 void UnkStruct_020cbb38::func_ov128_020c8f80() {
-    s32 b = 0;
+    s32 b;
     s32 a = 0;
+    b = 0;
     for (s32 c = 0; c < 112; c++) {
         if (mUnk_2520[c].mUnk_38 != 0 && mUnk_2520[c].mUnk_37 == 5) {
             if (mUnk_2520[c].mUnk_36 != 0) {
@@ -368,6 +367,7 @@ void UnkStruct_020cbb38::func_ov128_020c8f80() {
             }
         }
     }
+
     if (b >= 40) {
         mUnk_4190 = 3;
         mUnk_4194 = 0;

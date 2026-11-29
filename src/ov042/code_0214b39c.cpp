@@ -1,6 +1,8 @@
 #include "ov042/code_0214b39c.h"
 
-// non-matching: the VEC_Add arguments are formed with adds and a conditional addne #4 on the element address; the two s16 updates and the mask of 1 << a are in a different order; r4 and r5 are swapped between the pointer to the s8 element and the shift result; 0x1c bytes smaller
+// non-matching: the VEC_Add arguments are formed with adds and a conditional addne #4 on the element address; the two
+// s16 updates and the mask of 1 << a are in a different order; r4 and r5 are swapped between the pointer to the s8
+// element and the shift result; 0x1c bytes smaller
 BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
     s8 *p = &mUnk_714[a];
     if (*p == 0) {
@@ -59,7 +61,8 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b5c8(s32 a) {
     return 1;
 }
 
-// non-matching: the byte at +0x460, the constant 1 and 1 << a are in r1, r2, r3 vs r2, r3, r1; the stores to [sp, #16]..[sp, #28] and the loads before them are in a different order; 0xc bytes smaller
+// non-matching: the byte at +0x460, the constant 1 and 1 << a are in r1, r2, r3 vs r2, r3, r1; the stores to
+// [sp, #16]..[sp, #28] and the loads before them are in a different order; 0xc bytes smaller
 BOOL UnkStruct_0214ab14::func_ov042_0214b6d8(s32 a) {
     s8 *p = &mUnk_714[a];
     if (*p == 0) {
@@ -263,15 +266,15 @@ void func_ov042_0214be5c(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
     }
 }
 
-// non-matching: in the first four loads and stores the add of +0x30 for the second pointer is in r2 and the loaded word in r1 vs r1 and r2; 7 words differ
 void func_ov042_0214c118(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
     UnkStruct_0214bcec *r6 = (UnkStruct_0214bcec *) a->mUnk_04;
     UnkStruct_020986e0 *r5 = b->mUnk_04;
     u8 s = r6->func_ov000_020a047c(r5);
     Unk020986e0B *p1 = &a->mUnk_30;
-    Unk020986e0B *p2 = &b->mUnk_30;
+    Unk020986e0B *p2;
     r6->mUnk_390.mUnk_04 = p1->mUnk_04.x;
     r6->mUnk_390.mUnk_08 = p1->mUnk_04.y;
+    p2 = &b->mUnk_30;
     r6->mUnk_39c.mUnk_04 = p2->mUnk_04.x;
     r6->mUnk_39c.mUnk_08 = p2->mUnk_04.y;
     if (r5->mUnk_11c == 2) {
@@ -280,7 +283,7 @@ void func_ov042_0214c118(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
             if (t1 == 0) {
                 return;
             }
-            u16 t2 = *(u16 *) ((u8 *) b + 0x2a) & 0x8000;
+            u16 t2 = *((u16 *) ((u8 *) b + 0x2a)) & 0x8000;
             if (t2 != 0) {
                 return;
             }
@@ -294,10 +297,10 @@ void func_ov042_0214c118(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
             }
             r6->mUnk_d0 = -r6->mUnk_d0;
             r6->mUnk_e0 = -r6->mUnk_e0;
-            func_02012398(0x16f, (Unk02012038 *) &r6->mUnk_5c);
+            func_02012398(0x16f, (Unk02012038 *) (&r6->mUnk_5c));
             return;
         }
-        if (r6->mUnk_4b9 != 0 && *(u16 *) ((u8 *) r5 + 0xc) == 0x2b) {
+        if (r6->mUnk_4b9 != 0 && *((u16 *) ((u8 *) r5 + 0xc)) == 0x2b) {
             r6->func_ov042_0214bdf8();
             return;
         }
@@ -310,7 +313,7 @@ void func_ov042_0214c118(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
             } else if (r5->mUnk_3de == 1) {
                 r5->func_ov000_0209aa04(4, 0, 0x18000, r6->mUnk_4b4);
             }
-            func_02012398(0x70, (Unk02012038 *) &r6->mUnk_5c);
+            func_02012398(0x70, (Unk02012038 *) (&r6->mUnk_5c));
         }
         *((u8 *) a + 0xa6) = *((u8 *) a + 0xa6) | 2;
     } else if (r5->mUnk_11c == 1) {

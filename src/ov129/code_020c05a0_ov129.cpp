@@ -36,14 +36,12 @@ void UnkStruct_020bfab8::func_ov129_020c0610(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size: the mUnk_f9 == 0 path is bne over mov r0, #24 / mla / ldr / ldr / add sp / add / pop, not
-// moveq/mlaeq/ldreq/ldreq/addeq/addeq/popeq; size 0x60 vs 0x5c
 s32 UnkStruct_020bfab8::func_ov129_020c0680(s32 a) {
-    if (mUnk_f9 == 0) {
-        return mUnk_04.mUnk_08 + mUnk_68[a].mUnk_04;
-    } else {
+    if (mUnk_f9 != 0) {
         s32 v1 = func_ov127_02099ae0();
         return mUnk_04.mUnk_08 + mUnk_68[a].mUnk_04 + 786432 + (v1 << 12);
+    } else {
+        return mUnk_04.mUnk_08 + mUnk_68[a].mUnk_04;
     }
 }
 

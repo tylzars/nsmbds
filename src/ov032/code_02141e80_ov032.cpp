@@ -299,8 +299,6 @@ BOOL UnkStruct_02143a00::func_ov032_02142938(s32 a) {
     return TRUE;
 }
 
-// non-matching: addeq r1, r2, #1 with no ldrsheq r1, [r0, #144] before it, not ldrsheq r1, [r0, #144] then addeq r1,
-// r1, #1; size 0x230 vs 0x234
 BOOL UnkStruct_02143a00::func_ov032_02142bb8(s32 a) {
     if (mUnk_59b == 0) {
         if (mUnk_596 == 0) {
@@ -328,29 +326,29 @@ BOOL UnkStruct_02143a00::func_ov032_02142bb8(s32 a) {
             }
             if (mUnk_596 != 0) {
                 u8 v2 = (mUnk_08 & 0x30) >> 4;
-                if ((v2 == 0 && mUnk_590 == 0x28) || (v2 == 1 && (mUnk_590 == 0x10 || mUnk_590 == 0x40)) ||
-                    (v2 == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58)) ||
-                    (v2 == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 || mUnk_590 == 0x31 ||
-                                 mUnk_590 == 0x3c || mUnk_590 == 0x47))) {
+                if (v2 == 0 && mUnk_590 == 0x28 || v2 == 1 && (mUnk_590 == 0x10 || mUnk_590 == 0x40) ||
+                    v2 == 2 && (mUnk_590 == 8 || mUnk_590 == 0x30 || mUnk_590 == 0x58) ||
+                    v2 == 3 && (mUnk_590 == 0x10 || mUnk_590 == 0x1b || mUnk_590 == 0x26 || mUnk_590 == 0x31 ||
+                                mUnk_590 == 0x3c || mUnk_590 == 0x47)) {
                     if (v1 != 0) {
                         func_ov032_02143324();
                         mUnk_592 = 1;
                     } else if (mUnk_592 == 0) {
-                        mUnk_590 = mUnk_590 + 1;
+                        mUnk_590 += 1;
                     }
                 }
             }
         } else if (v1 != 0) {
             func_ov032_0214353c(data_ov032_02143960, 0);
-            return TRUE;
+            return 1;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
         s32 v3 = mUnk_3f4.mUnk_90.mUnk_04;
         if (v3 == 0x6000 || v3 == 0x13000 || v3 == 0x21000) {
-            func_02012398(0x78, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x78, (Unk02012038 *) (&mUnk_5c));
         }
     }
-    return TRUE;
+    return 1;
 }
 
 void UnkStruct_02143a00::func_ov032_02142dec() {

@@ -85,21 +85,22 @@ BOOL UnkStruct_0213746c::func_v3() {
 
 void UnkStruct_0213746c::func_v12() {}
 
-// non-matching: v in r1 (ldrbne r1, [r0, #174], mvneq r1, #0, cmp r1, #1) and ldr r0, [r0, #4] before ldr r5, [r0,
-// #44], not v in r2 and ldr r1, [r0, #4] before ldr r5, [r1, #44]; 7 words differ (first +0x14)
 void func_ov019_021310f0(NNSG3dRS *a) {
-    NNSG3dJntAnmResult *p = a->mJntAnmResult;
-    s32 v = (a->mFlag & 0x10) ? a->mCurrentNodeDesc : -1;
+    NNSG3dJntAnmResult *p;
+    s32 v = (a->mFlag & 0x10) ? (a->mCurrentNodeDesc) : (-1);
     UnkStruct_0213746c *q = (UnkStruct_0213746c *) a->mRenderObj->mPtrUser;
+    p = a->mJntAnmResult;
     switch (v) {
         case 1:
             func_ov019_021311f8(p, &q->mUnk_ccc[0]);
             func_ov019_021311b4(p, &q->mUnk_cf0[0]);
             break;
+
         case 2:
             func_ov019_021311f8(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 1);
             func_ov019_021311b4(p, (UnkStruct_02003070 *) ((u8 *) q + 0xcf0) + 1);
             break;
+
         case 3:
             func_ov019_021311f8(p, (Unk0213746cC *) ((u8 *) q + 0xccc) + 2);
             func_ov019_021311b4(p, (UnkStruct_02003070 *) ((u8 *) q + 0xcf0) + 2);

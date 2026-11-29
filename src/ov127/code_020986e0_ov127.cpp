@@ -263,11 +263,8 @@ void func_ov127_02098df8(void) {
     func_ov130_021236b0(func_ov127_02098cc4());
 }
 
-// non-matching: the inner counter is in r8, the copy of r5 in r6 and the adds result in r7, not r6, r7 and r8; the same
-// swap runs through the asr, and and ldr [sl] rows; 21 words differ (first +0x54)
 void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
-    s32 j;
     s32 x;
     s32 y;
     u32 p;
@@ -277,6 +274,7 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
     i = 0;
     k = i;
     for (; i < d; i++) {
+        s32 j;
         for (j = k; j < d; j++) {
             x = a - h + j;
             y = b - h + i;
@@ -294,18 +292,23 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
                     case 0:
                         p = G2_GetBG0CharPtr();
                         break;
+
                     case 1:
                         p = G2_GetBG1CharPtr();
                         break;
+
                     case 2:
                         p = G2_GetBG2CharPtr();
                         break;
+
                     case 3:
                         p = G2_GetBG3CharPtr();
                         break;
+
                     default:
                         return;
                 }
+
                 y += data_ov127_020b6f54 + 0xc0;
             } else {
                 if (y < 0 || y >= 0xc0) {
@@ -315,29 +318,31 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
                     case 0:
                         p = G2S_GetBG0CharPtr();
                         break;
+
                     case 1:
                         p = G2S_GetBG1CharPtr();
                         break;
+
                     case 2:
                         p = G2S_GetBG2CharPtr();
                         break;
+
                     case 3:
                         p = G2S_GetBG3CharPtr();
                         break;
+
                     default:
                         return;
                 }
             }
-            p = p + ((x / 8 + (y / 8) * 32) * 32) + (y & 7) * 4;
+            p = p + (x / 8 + y / 8 * 32 << 5) + (y & 7) * 4;
             MIi_CpuCopy32((const u32 *) p, &data_ov127_020b6f4c, 4);
-            data_ov127_020b6f4c = (data_ov127_020b6f4c & (-1 ^ (m << ((x & 7) * 4)))) | (c << ((x & 7) * 4));
+            data_ov127_020b6f4c = data_ov127_020b6f4c & (-1 ^ m << (x & 7) * 4) | c << (x & 7) * 4;
             MIi_CpuCopy32(&data_ov127_020b6f4c, (u32 *) p, 4);
         }
     }
 }
 
-// non-matching: the sub r1, r8 result is in r6 and the subs r0, r9 result in fp, not fp and r6; the mov r5, mov r4, cmp
-// and add sl rows use the same swap; 15 words differ (first +0x84)
 void UnkStruct_02099be0::func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     s32 h1;
     s32 h2;
@@ -354,10 +359,10 @@ void UnkStruct_02099be0::func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, 
     h1 = c - a;
     h2 = d - b;
     h3 = h1;
+    h4 = h2;
     if (h1 < 0) {
         h3 = -h1;
     }
-    h4 = h2;
     if (h2 < 0) {
         h4 = -h2;
     }
@@ -400,6 +405,7 @@ void UnkStruct_02099be0::func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, 
                 }
             }
         }
+
     } else {
         t = h4 / 2;
         while (1) {
@@ -565,18 +571,18 @@ void func_ov127_02099680(s32 a, u8 b) {
     }
 }
 
-// non-matching: the second loop keeps the pointer in r5 and the counter in r4, not r4 and r5; 7 words differ (first
-// +0x40)
 void func_ov127_020996ac(s32 a) {
     UnkStruct_020b7260 *p;
     s32 i;
+    s32 b;
     if (a == 0x2f) {
-        for (i = 0; i < 6; i++) {
-            p = &data_ov127_020b7260[i];
+        for (b = 0; b < 6; b++) {
+            p = &data_ov127_020b7260[b];
             if (p->mUnk_20 != 0x2f) {
                 p->func_ov127_0209a66c();
             }
         }
+
     } else {
         for (i = 0; i < 6; i++) {
             if (p = &data_ov127_020b7260[i], a == p->mUnk_20) {
@@ -586,32 +592,34 @@ void func_ov127_020996ac(s32 a) {
     }
 }
 
-// non-matching: no strh r0, [sp, #4] and strh r0, [sp, #6] with ldrsh reloads after them, and sub sp, sp, #4 not sub
-// sp, sp, #12; size 0x14c vs 0x15c
 BOOL func_ov127_02099720(s32 a) {
     u32 v1;
     Unk020b7260A v2;
     s32 i;
     s32 g1;
     s32 g2;
+    s32 d;
+    s16 e;
     if (func_02021514(&v1)) {
         u8 b = data_0208b4c8[v1].mUnk_02;
         u8 c = data_0208b4c8[v1].mUnk_03;
-        for (i = 0; i < 6; i++) {
-            if (a == data_ov127_020b7260[i].mUnk_20 && data_ov127_020b7260[i].mUnk_43 != 0 &&
-                data_ov127_020b7260[i].mUnk_1c != 1) {
-                v2.mUnk_00 = data_ov127_020b7260[i].mUnk_10.mUnk_00;
-                v2.mUnk_02 = data_ov127_020b7260[i].mUnk_10.mUnk_02;
+        for (d = 0; d < 6; d++) {
+            if (a == data_ov127_020b7260[d].mUnk_20 && data_ov127_020b7260[d].mUnk_43 != 0 &&
+                data_ov127_020b7260[d].mUnk_1c != 1) {
+                v2.mUnk_00 = data_ov127_020b7260[d].mUnk_10.mUnk_00;
+                v2.mUnk_02 = data_ov127_020b7260[d].mUnk_10.mUnk_02;
                 g1 = v2.mUnk_00 - b;
-                g2 = v2.mUnk_02 - c;
+                e = *((volatile s16 *) (&v2.mUnk_02));
+                g2 = e - c;
                 if (g1 <= 0x40 && g1 >= -0x40 && g2 <= 0x13 && g2 >= -0x13 && data_ov127_020b1764 != 0) {
-                    data_ov127_020b7260[i].func_ov127_0209bee0();
+                    data_ov127_020b7260[d].func_ov127_0209bee0();
                     if ((u32) (a - 1) <= 1) {
                         data_ov127_020b6f70 = 1;
                     }
                 }
             }
         }
+
     } else {
         for (i = 0; i < 6; i++) {
             if (a == data_ov127_020b7260[i].mUnk_20 && data_ov127_020b7260[i].func_ov127_0209bdec()) {
@@ -635,20 +643,21 @@ void func_ov127_0209987c(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f) {
     }
 }
 
-// non-matching: the first loop uses r1 as pointer and r0 as the stored zero, not r0 and r1; the second loop uses r1 as
-// pointer and r0 as counter, not r0 and r1; 10 words differ (first +0x10)
 void func_ov127_020998f8(void) {
     s32 i;
+    s32 a;
     func_ov127_020996ac(0x2f);
     for (i = 0; i < 64; i++) {
         data_ov127_020b7a10[i].mUnk_2a = 0;
     }
+
     u8 *p = data_ov127_020b6f74;
-    for (i = 0; i < 3; i++) {
+    for (a = 0; a < 3; a++) {
         p[0] = 0;
         p[3] = 0;
         p++;
     }
+
     data_ov127_020b1760 = 16;
     data_ov127_020b1764 = 1;
     data_ov127_020b6f70 = 0;

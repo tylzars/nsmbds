@@ -28,8 +28,6 @@ void UnkStruct_020e6094::func_ov128_020e7824() {
     func_ov130_021232a8(0x157);
 }
 
-// non-matching: regs: the inner loop counter v13 is in r2 and v11 + v12 in r3, not v13 in r3 and v11 + v12 in r2; 6
-// words differ (first +0x160)
 void UnkStruct_020e6094::func_ov128_020e78c4() {
     s32 v1;
     s32 v2;
@@ -45,6 +43,7 @@ void UnkStruct_020e6094::func_ov128_020e78c4() {
     s32 v12;
     s32 v13;
     Unk02021514 *v14;
+    s32 a;
     if (mUnk_2ea8 != 0) {
         return;
     }
@@ -93,13 +92,14 @@ void UnkStruct_020e6094::func_ov128_020e78c4() {
             v11 = 0;
         }
         for (v12 = 0; v12 < v8; v12++) {
-            for (v13 = 0; v13 < v7; v13++) {
-                v4 = v9 + v13 + mUnk_2b7c * (v11 + v12);
+            for (a = 0; a < v7; a++) {
+                v4 = v9 + a + mUnk_2b7c * (v11 + v12);
                 mUnk_2dba[v4] = 1;
                 mUnk_2dde[v4] ^= 1;
                 mUnk_2d38[v4] = 8;
             }
         }
+
         mUnk_2d38[v1] = 0;
         mUnk_2ea9 = 40;
         mUnk_2ea0 = mUnk_2ea0 + 1;

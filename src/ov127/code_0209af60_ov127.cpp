@@ -78,15 +78,16 @@ void UnkStruct_020b7260::func_ov127_0209b0b0() {
     }
 }
 
-// non-matching: `add r2, r2, r1` at +0x34, not `add r2, r1, r2`; 1 words differ (first +0x34)
 void UnkStruct_020b7260::func_ov127_0209b264() {
     s32 a = mUnk_20 - 28;
     s32 b = ((Unk0200bed4B *) mUnk_48)->x;
     s32 c;
+    s32 d;
     if (b > 256) {
         b -= 512;
     }
-    b = mUnk_10.mUnk_00 + b;
+    d = mUnk_10.mUnk_00 + b;
+    b = d;
     if (data_0203bcd4 == 74) {
         c = b - 16;
     } else {
@@ -106,15 +107,18 @@ void UnkStruct_020b7260::func_ov127_0209b310() {
     mUnk_28 = 30;
 }
 
-// non-matching: b in r4 and c in r6 (`lsr r4, r0, #23`, `add r6, r0, #1`), not r6 and r4; `sub r1, r5, ip, asr #1`
-// follows `ldr r3, [r7, #28]`, not `ldr r0, [r7, #24]`; 17 words differ (first +0x18)
 void UnkStruct_020b7260::func_ov127_0209b32c() {
     s32 c;
-    s32 a = mUnk_10.mUnk_00;
+    s32 a;
     s32 b = ((Unk0200bed4B *) mUnk_48)->x;
     s32 d;
     s32 e;
+    s32 f;
+    a = mUnk_10.mUnk_00;
+    a = (s16) a;
+    a = (u32) a;
     c = func_ov127_02099664() + 1;
+    c = (s32) c;
     if (b > 256) {
         b -= 512;
     }
@@ -131,7 +135,9 @@ void UnkStruct_020b7260::func_ov127_0209b32c() {
         } while (e < c);
     }
     b -= d >> 1;
-    func_ov127_02099a00(mUnk_48, a - (d >> 1), mUnk_10.mUnk_02, mUnk_1c, mUnk_18);
+    f = a - (d >> 1);
+    f = (s32) f;
+    func_ov127_02099a00(mUnk_48, f, mUnk_10.mUnk_02, mUnk_1c, mUnk_18);
     func_ov128_020b8ecc(b, mUnk_10.mUnk_02, c, mUnk_1c, mUnk_18, 2, 0);
 }
 

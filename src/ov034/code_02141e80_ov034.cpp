@@ -199,7 +199,6 @@ BOOL UnkStruct_02145214::func_ov034_021424fc() {
     return TRUE;
 }
 
-// non-matching: add r0, r2, ip at +0xd8 with no ldrsh r0, [r4, #162] before lslne ip, ip, #1; size 0x18c vs 0x190
 BOOL UnkStruct_02145214::func_ov034_02142660(s32 a) {
     if (mUnk_4b5 == 0) {
         if ((mUnk_08 & 0x1000) != 0) {
@@ -216,7 +215,7 @@ BOOL UnkStruct_02145214::func_ov034_02142660(s32 a) {
             if ((mUnk_08 & 0x1000) != 0) {
                 v1 = v1 << 1;
             }
-            mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + v1;
+            mUnk_9c.mUnk_06 += v1;
             s32 v2 = mUnk_9c.mUnk_06;
             if (v2 == 0x4000 || v2 == -0x4000) {
                 mUnk_5c.mUnk_0c = data_ov000_020c4ed8[mUnk_3f0];
@@ -230,11 +229,11 @@ BOOL UnkStruct_02145214::func_ov034_02142660(s32 a) {
             mUnk_3f4.mUnk_90.func_0201feb8();
             if (mUnk_3f4.mUnk_90.mUnk_04 >= 0xd000) {
                 func_ov034_02142e5c(data_ov034_021451e0, 0);
-                return TRUE;
+                return 1;
             }
         }
     }
-    return TRUE;
+    return 1;
 }
 
 BOOL UnkStruct_02145214::func_ov034_021427f0(s32 a) {

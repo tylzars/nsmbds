@@ -9,19 +9,20 @@ void UnkStruct_020cc2e0B::func_ov010_020cc2f8() {
     (this->*mUnk_470)();
 }
 
-// non-matching: the second expression ends in lsl r1, r2, #3, sub r0, r1, r0, sub r0, r6, r0, not rsb r3, r6, #0 before
-// it and rsb r0, r0, #0, add r0, r0, r1 after it; lsl r3, r0, #1 and ldr r1, [sp, #32] vs lsl r1, r0,
-// #1 and ldr r0, [sp, #32]; size 0xd0 vs 0xd4
 void UnkStruct_020cc2e0B::func_ov010_020cc32c(s32 *a, s32 *b, u16 *c, s32 d) {
     Unk020cc4cc *p = mUnk_10;
     u16 r = func_01ffcedc(p[30].mUnk_10 - p[25].mUnk_10, p[25].mUnk_14 - p[30].mUnk_14);
+    s32 e;
+    s32 f;
     *c = r;
     s32 i = r >> 4;
     s32 s = data_02080304[i * 2];
-    s32 k = data_02080304[i * 2 + 1];
-    *a = ((p[30].mUnk_10 + p[30].mUnk_04) >> 1) + (MUL_FIXED12_ROUNDED(d, s) << 3) + mUnk_04;
+    s32 k = data_02080304[i * (u32) 2 + 1];
+    e = (p[30].mUnk_10 + p[30].mUnk_04 >> 1) + ((s32) ((s64) d * s + 0x800 >> 12) << 3);
+    *a = e + mUnk_04;
     s32 w = -p[30].mUnk_14;
-    *b = -(w + (MUL_FIXED12_ROUNDED(d, k) << 3)) + mUnk_08;
+    f = -(w + ((u32) (d * (s64) k + 0x800 >> 12) << 3));
+    *b = f + mUnk_08;
 }
 
 void UnkStruct_020cc2e0B::func_ov010_020cc400() {
@@ -93,16 +94,14 @@ void UnkStruct_020cc2e0B::func_ov010_020cc4cc() {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: q in r4, not ip; a in ip, not lr; b in lr, not r4 (add r4, r0, #16, not add ip, r0, #16; sub lr, lr,
-// ip, not sub r4, r4, lr); 11 words differ (first +0x4)
 void UnkStruct_020cc2e0B::func_ov010_020cc664() {
-    Unk020cc4cc *q = mUnk_10;
     s32 b = -0x78000;
     s32 a = mUnk_478;
+    Unk020cc4cc *q = mUnk_10;
     s32 *p = mUnk_2f8;
     Unk020cc4cc *e = q + 31;
     do {
-        s32 v = *p++;
+        s32 v = *(p++);
         q->mUnk_04 = v + 0x1000;
         q->mUnk_08 = b;
         q->mUnk_10 = v - 0x1000;
@@ -198,11 +197,9 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
     mUnk_486 = data_02080304[(n >> 4) * 2 + 1];
 }
 
-// non-matching: the sum of f and MUL_FIXED12_ROUNDED(mUnk_480 - e, 12) is in r4, not r6, and the umull with the 0xf85
-// word uses r6, r5 vs r5, r4 (umull r6, r5, r4, r1, not umull r5, r4, r6, r1); 8 words differ (first
-// +0xc8)
 void UnkStruct_020cc2e0B::func_ov010_020cca2c() {
-    s32 e, m;
+    s32 e;
+    s32 m;
     s32 f = mUnk_484;
     e = mUnk_47c + f;
     if (mUnk_489 != 0) {
@@ -212,7 +209,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cca2c() {
         }
         m = mUnk_480;
         if (e > m) {
-            f = MUL_FIXED12_ROUNDED(-f, 0xc00);
+            f = (s32) ((s64) (-f) * 0xc00 + 0x800 >> 12);
             e = m;
             if (mUnk_48a == 1) {
                 mUnk_48a = 2;
@@ -221,12 +218,13 @@ void UnkStruct_020cc2e0B::func_ov010_020cca2c() {
         }
         f += 0x20;
     } else {
-        m = f + MUL_FIXED12_ROUNDED(mUnk_480 - e, 12);
-        f = MUL_FIXED12_ROUNDED(m, 0xf85);
+        m = f;
+        m += (s32) ((s64) (mUnk_480 - e) * 12 + 0x800 >> 12);
+        f = (s32) ((s64) m * 0xf85 + 0x800 >> 12);
     }
     mUnk_484 = f;
     mUnk_47c = e;
-    mUnk_478 = MUL_FIXED12_ROUNDED(e, mUnk_486);
+    mUnk_478 = (s32) ((s64) e * mUnk_486 + 0x800 >> 12);
 }
 
 void UnkStruct_020ccb50::func_ov010_020ccb50() {

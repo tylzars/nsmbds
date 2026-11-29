@@ -286,16 +286,14 @@ void UnkStruct_020f40b4::func_ov128_020f40b4() {
     }
 }
 
-// non-matching: regs: mov r7, sl, add r6, sl, #480, add r5, sl, r9 and v1 in r8, not mov r8, sl, add r7, sl, #480,
-// add r6, sl, r9 and v1 in r5; 18 words differ (first +0xc)
 void UnkStruct_020f40b4::func_ov128_020f4140() {
     for (s32 i = 0; i < 40; i++) {
         if (mUnk_500[i] != 0) {
             mUnk_000[i].mUnk_04 += mUnk_1e0[i].mUnk_04;
             mUnk_000[i].mUnk_08 += mUnk_1e0[i].mUnk_08;
-            s32 v1 = func_02045e10((Unk020391e8 *) &mUnk_1e0[i]) * 6 / 8;
-            if (func_02045cd0((Unk020391e8 *) &mUnk_1e0[i]) != 0) {
-                func_02045f14((Unk020391e8 *) &mUnk_1e0[i], v1);
+            s32 v1 = (s64) (func_02045e10((Unk020391e8 *) (&mUnk_1e0[i])) * 6 / 8);
+            if (func_02045cd0((Unk020391e8 *) (&mUnk_1e0[i])) != 0) {
+                func_02045f14((Unk020391e8 *) (&mUnk_1e0[i]), v1);
             }
             mUnk_3c0[i]++;
             if (mUnk_3c0[i] >= 15) {

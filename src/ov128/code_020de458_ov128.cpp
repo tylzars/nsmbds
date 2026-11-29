@@ -125,11 +125,9 @@ void UnkStruct_020e1544::func_ov128_020de784(s32 a) {
     mUnk_2d60[a].mUnk_15 = data_ov128_020fb8e8[0];
 }
 
-// non-matching: regs: the 0x7fff mask, the data_ov128_020fb8fc address and its loaded entry are in r2, not r3; the
-// 0x2d73 offset is in r3, not r2; 7 words differ (first +0x1c)
 void UnkStruct_020e1544::func_ov128_020de988(s32 a) {
-    s32 v1 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 2 >> 15;
-    mUnk_2d60[a].mUnk_13 = data_ov128_020fb8fc[v1];
+    s32 v1;
+    mUnk_2d60[a].mUnk_13 = data_ov128_020fb8fc[v1 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 2 >> 15];
     mUnk_2d60[a].mUnk_14 = 0;
     if (mUnk_2d60[a].mUnk_13 == 2) {
         mUnk_2d60[a].mUnk_19 = 1;
@@ -303,23 +301,25 @@ void UnkStruct_020e1544::func_ov128_020df048(s32 a) {
     }
 }
 
-// non-matching: pool, regs, order: ldr r2, [pc, #304] of data_02080304 comes before cmp r0, #196608, not after the
-// strle; data_02080304 address in r2, not r0; smull r8, r7, r1, r8 vs smull r3, r2, r8, r2; the pool
-// word at +0x1ac is data_02080304, not 0x2530; 42 words differ (first +0x74)
 void UnkStruct_020e1544::func_ov128_020df0fc(s32 a) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
+    s32 b;
+    s16 c;
     mUnk_2520[a].mUnk_00 += mUnk_2520[a].mUnk_08;
     mUnk_2520[a].mUnk_04 += mUnk_2520[a].mUnk_0c;
     mUnk_2520[a].mUnk_24 += 0x800;
     if (mUnk_2520[a].mUnk_18 <= 0x30000) {
         mUnk_2520[a].mUnk_18 += 0x800;
     }
-    v4 = (s32) (((s64) data_02080304[(mUnk_2520[a].mUnk_24 >> 4) * 2 + 1] * mUnk_2520[a].mUnk_18 + 0x800) >> 12);
+    b = (mUnk_2520[a].mUnk_24 >> 4) * 2;
+    b += 1;
+    v4 = (s32) ((s64) data_02080304[b] * mUnk_2520[a].mUnk_18 + 0x800 >> 12);
     mUnk_2520[a].mUnk_10 = v4;
-    v4 = (s32) (((s64) data_02080304[(mUnk_2520[a].mUnk_24 >> 4) * 2] * mUnk_2520[a].mUnk_18 + 0x800) >> 12);
+    c = data_02080304[(mUnk_2520[a].mUnk_24 >> 4) * 2];
+    v4 = (s32) ((s64) c * mUnk_2520[a].mUnk_18 + 0x800 >> 12);
     mUnk_2520[a].mUnk_14 = v4;
     v1 = mUnk_2520[a].mUnk_00 + mUnk_2520[a].mUnk_10 >> 12;
     v2 = mUnk_2520[a].mUnk_04 + mUnk_2520[a].mUnk_14 >> 12;
@@ -337,17 +337,13 @@ void UnkStruct_020e1544::func_ov128_020df0fc(s32 a) {
     }
 }
 
-// non-matching: regs: ldr r6, [r7, r1] at +0x2c and add lr, r5, r2 at +0x34 use r6 and lr, not lr and r6; the ldrh at
-// +0x60 is in r3, not r2, with ip as store base, not r3; the lsr/lsl/asr compare chain and its strh uses lr, r2, r0 and
-// ip vs ip, r1, r0 and r3; 27 words differ (first +0x2c)
 void UnkStruct_020e1544::func_ov128_020df2bc(s32 a) {
     u16 v2;
     u16 v1;
     mUnk_2520[a].mUnk_00 += mUnk_2520[a].mUnk_08;
     mUnk_2520[a].mUnk_04 += mUnk_2520[a].mUnk_0c;
     v1 = mUnk_2520[a].mUnk_26 - 0x4000;
-    v2 = mUnk_2520[a].mUnk_24;
-    if ((s16) v2 > (s16) v1) {
+    if ((s16) (v2 = mUnk_2520[a].mUnk_24) > (s16) v1) {
         mUnk_2520[a].mUnk_24 = v2 - 0x100;
         if ((s16) mUnk_2520[a].mUnk_24 <= (s16) v1) {
             mUnk_2520[a].mUnk_24 = v1;

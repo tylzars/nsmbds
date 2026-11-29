@@ -451,7 +451,6 @@ void func_ov128_020d5b94(void) {
     MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4], (u32 *) &reg_G2_WIN0H, 4);
 }
 
-// non-matching: v10 is in r7, not r5; v2 * 2 is in r5, not r6; 96 - v2 is in r6, not r7; 13 words differ (first +0x4c)
 void UnkStruct_020d5a10::func_ov128_020d5bd8(s32 a) {
     s32 v1;
     s32 v2;
@@ -462,14 +461,16 @@ void UnkStruct_020d5a10::func_ov128_020d5bd8(s32 a) {
     s32 v7;
     s32 v8;
     s32 v9;
-    v1 = data_ov130_0213acf4 == 0 ? 1 : 0;
+    s32 b;
+    v1 = (data_ov130_0213acf4 == 0) ? (1) : (0);
     v2 = mUnk_26ac[a].mUnk_00 >> 12;
     Unk0213ad34B *v10 = data_ov130_0213ad34[v1];
-    for (v3 = 0; v3 < 96; v3++) {
-        if (96 - v2 <= v3) {
-            v4 = v3 - 96 + v2;
-            v5 = func_02046030((s64) (v4 * (v2 * 2 - v4)));
-            v6 = (mUnk_26a4 >> 12) - v5;
+    v3 = 0;
+    while (v3 < 96) {
+        v9 = 96 - v2;
+        b = v2 * 2;
+        if (v9 <= v3) {
+            v6 = (mUnk_26a4 >> 12) - (v5 = func_02046030((s64) ((b - (v4 = v3 - 96 + v2)) * v4)));
             v7 = v5 + (mUnk_26a4 >> 12);
             if (v6 < 0) {
                 v6 = 0;
@@ -483,12 +484,15 @@ void UnkStruct_020d5a10::func_ov128_020d5bd8(s32 a) {
             v10[v3].mUnk_00 = 0;
             v10[v3].mUnk_01 = 0;
         }
+        v3++;
     }
+
     v8 = 95;
     for (v9 = 0; v9 < 96; v9++, v8--) {
         v10[v9 + 96].mUnk_01 = v10[v8].mUnk_01;
         v10[v9 + 96].mUnk_00 = v10[v8].mUnk_00;
     }
+
     func_02007684(data_ov130_0213ad34, 1536);
     data_ov130_0213acf8 = v1;
 }

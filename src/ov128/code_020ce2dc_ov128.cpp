@@ -269,8 +269,6 @@ void UnkStruct_020ce2dc::func_ov128_020ceb54(s32 a) {
     mUnk_3114[a].mUnk_08 = 0;
 }
 
-// non-matching: the b < 14 test is bcs over an unpredicated ldr r1 / add r0 / ldrb r1, [r1, r2] / add r0 / add sp /
-// strb / pop block, not ldrcc, addcc, ldrbcc, addcc, addcc, strbcc, popcc; size 0x114 vs 0x110
 void UnkStruct_020ce2dc::func_ov128_020cec44(s32 a) {
     mUnk_3114[a].mUnk_0a++;
     if (mUnk_3114[a].mUnk_0a < data_ov128_020fb73c[mUnk_3114[a].mUnk_10]) {
@@ -286,14 +284,14 @@ void UnkStruct_020ce2dc::func_ov128_020cec44(s32 a) {
         func_ov130_021232a8(117);
     }
     u8 b = mUnk_3114[a].mUnk_10;
-    if (b < 14) {
-        mUnk_3114[a].mUnk_0f = data_ov128_020fb65c[b];
-    } else {
+    if (b >= 14) {
         mUnk_3114[a].mUnk_08 = 180;
         mUnk_3114[a].mUnk_0d = 2;
         mUnk_3114[a].mUnk_10 = 0;
         mUnk_3114[a].mUnk_0a = 0;
         mUnk_3144++;
+    } else {
+        mUnk_3114[a].mUnk_0f = data_ov128_020fb65c[b];
     }
 }
 

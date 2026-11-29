@@ -306,13 +306,11 @@ void UnkStruct_020cccc8::func_ov005_020cc314() {
     mUnk_f0 = a;
 }
 
-// non-matching: add r1, r0, r1 and sub r1, r1, #3 after add r0, r4, #100, not add r0, r1, r0 and sub r1, r0, #3 before
-// add r0, r4, #100; 3 words differ (first +0x20)
 void UnkStruct_020cccc8::func_ov005_020cc2e0() {
     if (mUnk_f0 != 3) {
         u32 a = mUnk_64.func_020141b8();
-        a += mUnk_f0;
-        a -= 3;
+        a = (u32) (mUnk_f0 + a);
+        a = (u32) (a - 3);
         mUnk_64.func_020141c0(a);
     }
 }

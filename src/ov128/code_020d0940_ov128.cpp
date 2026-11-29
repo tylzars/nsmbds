@@ -234,11 +234,11 @@ void func_ov128_020d11c8(s32 a, s32 b) {
     p->mUnk_08 = -2048;
 }
 
-// non-matching: ldr r0, [pc, #12] with mov r1, #0 and strb r1, [r0, #13], not ldr r1 with mov r0, #0 and strb r0, [r1,
-// #13]; 4 words differ (first +0x0)
 void func_ov128_020d1230(void) {
-    data_ov128_02105d34[0].mUnk_0d = 0;
-    data_ov128_02105d34[0].mUnk_10 = 0;
+    Unk02105d34 *a;
+    a = (Unk02105d34 *) (&data_ov128_02105d34[0]);
+    a->mUnk_0d = 0;
+    a->mUnk_10 = 0;
 }
 
 void func_ov128_020d1248(void) {

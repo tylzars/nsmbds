@@ -1,6 +1,7 @@
 #include "ov129/code_020b9e04_ov129.h"
 
-// non-matching: regs: 0x296a5800 loaded into r1, not r2; reg_G3_LIGHT_VECTOR address in r3, not ip; 0x7fff in r0, not r1; reg_G3_LIGHT_COLOR address in r2, not r3; 10 words differ (first +0x18)
+// non-matching: regs: 0x296a5800 loaded into r1, not r2; reg_G3_LIGHT_VECTOR address in r3, not ip; 0x7fff in r0, not
+// r1; reg_G3_LIGHT_COLOR address in r2, not r3; 10 words differ (first +0x18)
 void UnkStruct_020b9ce0::func_vd5(s32 a) {
     if (a == 2) {
         reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -115,26 +116,33 @@ UnkStruct_020b9ce0::~UnkStruct_020b9ce0() {}
 
 UnkStruct_020b9ce0::UnkStruct_020b9ce0() {}
 
-// non-matching: size: k in r6 and x in r4, not k in r4 and x in r6; add r3, r3, #256 at +0xa0 feeding add sl, ip, r3 in the inner loop, not lsl r2, lr, #5 before it; size 0xd8 vs 0xd4
 void func_ov129_020ba284(void) {
-    s32 i;
     s32 j;
-    s32 k = 0;
+    s32 a;
     s32 y;
-    s32 x;
+    s32 k = 0;
     s32 r;
-    s32 t;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
-    for (i = 0; i < 128; i++) {
-        data_ov129_021214d8[i].mUnk_00 = 0;
-        data_ov129_021214d8[i].mUnk_04 = 0;
+    *((vu32 *) 0x04001000) = *((vu32 *) 0x04001000) & ~0x60 | 0x20;
+    for (a = 0; a < 128; a++) {
+        data_ov129_021214d8[a].mUnk_00 = 0;
+        data_ov129_021214d8[a].mUnk_04 = 0;
     }
-    for (y = 0, r = 0; y < 192; y += 64, r += 8) {
-        for (x = 0, t = 0; x < 256; x += 64, t += 8) {
-            data_ov129_021214d8[k].mUnk_00 = (y & 255) | 0xc0000c00 | ((x & 0x1ff) << 16);
-            data_ov129_021214d8[k].mUnk_04h = (t + (r << 5)) | 0xf000;
-            k++;
-        }
+
+    y = 0, r = 0;
+    if (y < 192) {
+        do {
+            s32 t;
+            j = 0, t = 0;
+            if (j < 256) {
+                do {
+                    data_ov129_021214d8[k].mUnk_00 = y & 255 | 0xc0000c00 | (j & 0x1ff) << 16;
+                    data_ov129_021214d8[k].mUnk_04h = t + ((u32) r << 5) | 0xf000;
+                    j += 64, t = t + (u8) 8;
+                    k++;
+                } while (j < 256);
+            }
+            y += 64, r += 8;
+        } while (y < 192);
     }
     func_02007684(data_ov129_021214d8, 1024);
     GXS_LoadOAM(data_ov129_021214d8, 0, 1024);
@@ -468,7 +476,8 @@ void UnkStruct_020ba4b8::func_ov129_020baffc() {
     mUnk_08 = data_ov129_021186b0;
 }
 
-// non-matching: regs: ldr r1, [r2, #24] and blx r1 at +0x20, not ldr r2, [r2, #24] and blx r2; 2 words differ (first +0x20)
+// non-matching: regs: ldr r1, [r2, #24] and blx r1 at +0x20, not ldr r2, [r2, #24] and blx r2; 2 words differ (first
+// +0x20)
 void UnkStruct_020ba4b8::func_ov129_020bb084() {
     UnkStruct_020b9698 *a = data_ov129_021214c0;
     if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[6])(data_0208b614) != 0) {

@@ -110,18 +110,17 @@ u8 func_ov128_020db774(void) {
     return v1;
 }
 
-// non-matching: regs: v1 is in r1 and v2 in r2 (asr at +0x18, cmp #20, movgt #20, final cmp), not v1 in r2 and v2 in
-// r1; 5 words differ (first +0x18)
 BOOL func_ov128_020db7f8(void) {
     BOOL v3 = 0;
+    s32 v1;
     s32 v2 = (s16) (data_ov128_020ff978 >> 12);
-    s32 v1 = (s16) data_ov128_020ff980;
+    v1 = (s16) data_ov128_020ff980;
     if (v1 > 20) {
         v1 = 20;
     }
     if (v2 == v1) {
-        if (data_ov128_021060fc == NULL) {
-            if (data_ov128_021060f0 == NULL || data_ov128_021060ec == NULL) {
+        if (data_ov128_021060fc == 0) {
+            if (data_ov128_021060f0 == 0 || data_ov128_021060ec == 0) {
                 v3 = 1;
             }
         }
@@ -129,18 +128,17 @@ BOOL func_ov128_020db7f8(void) {
     return v3;
 }
 
-// non-matching: regs: v1 is in r1 and v2 in r2 (asr at +0x18, cmp #20, movgt #20, final cmp), not v1 in r2 and v2 in
-// r1; 5 words differ (first +0x18)
 BOOL func_ov128_020db878(void) {
-    BOOL v3 = 1;
+    s32 v1;
     s32 v2 = (s16) (data_ov128_020ff978 >> 12);
-    s32 v1 = (s16) data_ov128_020ff980;
+    BOOL v3 = 1;
+    v1 = (s16) data_ov128_020ff980;
     if (v1 > 20) {
         v1 = 20;
     }
     if (v2 == v1) {
-        if (data_ov128_021060fc == NULL) {
-            if (data_ov128_021060f0 == NULL || data_ov128_021060ec == NULL) {
+        if (data_ov128_021060fc == 0) {
+            if (data_ov128_021060f0 == 0 || data_ov128_021060ec == 0) {
                 v3 = 0;
             }
         }

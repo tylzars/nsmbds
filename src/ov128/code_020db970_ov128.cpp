@@ -193,8 +193,6 @@ BOOL UnkStruct_020db4a4::func_ov128_020dbe9c() {
     return 0;
 }
 
-// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before both pops, push {r4, r5, lr} not push {r4, r5, r6,
-// lr}; the smull pairs and the lsr/asr between them are in a different order; size 0xbc vs 0xa4
 BOOL UnkStruct_020db4a4::func_ov128_020dbf60(UnkStruct_020db4a4 *a) {
     s32 v1;
     s32 v2;
@@ -204,10 +202,10 @@ BOOL UnkStruct_020db4a4::func_ov128_020dbf60(UnkStruct_020db4a4 *a) {
         v1 = a->mUnk_36;
         v2 = mUnk_36;
         v3 = v2 % 5 - v1 % 5;
+        v4 = v2 / 5 - v1 / 5;
         if (v3 < 0) {
             v3 = -v3;
         }
-        v4 = v2 / 5 - v1 / 5;
         if (v3 < 2) {
             if (v4 < 0) {
                 v4 = -v4;

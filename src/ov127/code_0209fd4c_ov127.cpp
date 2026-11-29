@@ -64,8 +64,6 @@ static inline void func_ov127_020a0050_inlineB(UnkStruct_02039208D *a, Vec3 *b) 
     VEC_Subtract(a, b, a);
 }
 
-// non-matching: mul r6, r9, r0 and add r0, r0, r6 use r6, not r7; add r7, r1, r6 and the add r8, r7, #228 base use r7,
-// not r6; add r6, r6, #340 steps r6, not r7; 7 words differ (first +0xf0)
 void func_ov127_020a0050() {
     s32 i;
     s32 j;
@@ -78,9 +76,11 @@ void func_ov127_020a0050() {
     for (i = 0; i < data_ov127_020b8660; i++) {
         data_ov127_020b8664[i].func_ov127_020a0bb0();
     }
+
     for (j = 0; j < data_ov127_020b8660; j++) {
         data_ov127_020b8664[j].mUnk_13c = 0;
     }
+
     for (k = 0; k < data_ov127_020b8660; k++) {
         if (!data_ov127_020b8664[k].func_ov127_020a04a4()) {
             continue;
@@ -90,15 +90,15 @@ void func_ov127_020a0050() {
         for (l = k + 1; l < data_ov127_020b8660; l++) {
             if (data_ov127_020b8664[l].func_ov127_020a04a4()) {
                 q = &data_ov127_020b8664[l];
-                c = &q->mUnk_e4;
+                c = &data_ov127_020b8664[l].mUnk_e4;
                 UnkStruct_02039208 d1 =
-                    ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(a, (Vec3 *) &c->mUnk_04);
+                    ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(a, (Vec3 *) (&c->mUnk_04));
                 UnkStruct_02039208 d2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
-                    b, (Vec3 *) &q->mUnk_f4.mUnk_04);
-                if (VEC_Mag((Vec3 *) ((u8 *) &d1 + 4)) < 0x12000 && VEC_Mag((Vec3 *) ((u8 *) &d2 + 4)) < 0x100 &&
-                    func_020458b0((Unk02039208 *) &d1)) {
-                    func_ov127_020a0050_inline((UnkStruct_02039208D *) a, (Vec3 *) &d1.mUnk_04);
-                    func_ov127_020a0050_inlineB((UnkStruct_02039208D *) c, (Vec3 *) &d1.mUnk_04);
+                    b, (Vec3 *) (&q->mUnk_f4.mUnk_04));
+                if (VEC_Mag((Vec3 *) ((u8 *) (&d1) + 4)) < 0x12000 && VEC_Mag((Vec3 *) ((u8 *) (&d2) + 4)) < 0x100 &&
+                    func_020458b0((Unk02039208 *) (&d1))) {
+                    func_ov127_020a0050_inline((UnkStruct_02039208D *) a, (Vec3 *) (&d1.mUnk_04));
+                    func_ov127_020a0050_inlineB((UnkStruct_02039208D *) c, (Vec3 *) (&d1.mUnk_04));
                     data_ov127_020b8664[k].mUnk_13c = 1;
                     data_ov127_020b8664[l].mUnk_13c = 1;
                 }

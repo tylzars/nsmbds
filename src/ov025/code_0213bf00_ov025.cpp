@@ -57,9 +57,6 @@ BOOL UnkStruct_021416c4::func_ov025_0213c084() {
     return TRUE;
 }
 
-// non-matching: movne r8, #1 before the orrne r0, r8, #2, not orrne r0, r8, #1 and andne r8, r0, #255; moveq r5, #1,
-// not addeq r0, r5, #1 and andeq r5, r0, #255, with ldrb r0, [r7, #1083] before the mov r5, #0, not after the andeq;
-// size 0x400 vs 0x408
 BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
     if (mUnk_43c == 0) {
         mUnk_43c = mUnk_43c + 1;
@@ -108,18 +105,18 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
         if (mUnk_432 == 0 || mUnk_420 > v2) {
             v5 = 0;
             if (mUnk_432 == 0) {
-                v5 = v5 + 1;
+                v5 += 1;
             }
             if (mUnk_43b != 6) {
-                mUnk_432 = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 0x140;
+                mUnk_432 = (func_ov000_0209a0e8() >> 16 & 0x3f) + 0x140;
             } else {
-                mUnk_432 = ((func_ov000_0209a0e8() >> 16) & 0x1f) + 0x240;
+                mUnk_432 = (func_ov000_0209a0e8() >> 16 & 0x1f) + 0x240;
             }
             mUnk_420 = 0;
             if (func_020202a0() == 1) {
                 u8 v7 = 1;
                 v4 = (Unk02020608 *) func_020205ec();
-                BOOL v8 = v4->mUnk_7a9 == 6 ? TRUE : FALSE;
+                BOOL v8 = (v4->mUnk_7a9 == 6) ? (1) : (0);
                 if (v8 != 0) {
                     if (v5 == 0) {
                         v7 = 0;
@@ -151,24 +148,24 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
                 v6 = func_02020608(1);
                 u8 v9 = 0;
                 if (func_ov025_0213cdec(v4) != 0) {
-                    v9 = v9 | 1;
+                    v9 |= 1;
                 }
                 if (func_ov025_0213cdec(v6) != 0) {
                     v9 = v9 | 2;
                 }
                 if (v5 == 0) {
-                    BOOL v8 = v4->mUnk_7a9 == 6 ? TRUE : FALSE;
+                    BOOL v8 = (v4->mUnk_7a9 == 6) ? (1) : (0);
                     if (v8 != 0) {
                         v9 = v9 & ~1;
                     }
-                    v8 = v6->mUnk_7a9 == 6 ? TRUE : FALSE;
+                    v8 = (v6->mUnk_7a9 == 6) ? (1) : (0);
                     if (v8 != 0) {
                         v9 = v9 & ~2;
                     }
                 }
                 if (v9 != 0) {
                     if (v9 == 3) {
-                        v5 = (func_ov000_0209a0e8() >> 18) & 2;
+                        v5 = func_ov000_0209a0e8() >> 18 & 2;
                         func_ov025_0213c628(v4, v6, v5);
                         func_ov025_0213c628(v6, v4, v5 + 1);
                     } else {
@@ -197,7 +194,7 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
             }
         }
     }
-    return TRUE;
+    return 1;
 }
 
 // non-matching: the pointer in r0 on entry is kept in r6, not r5, and v3 in r5, not r6; 20 words differ (first +0x4)
@@ -452,21 +449,18 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(Unk02020608 *a, s32 b) {
     }
 }
 
-// non-matching: v2 (add #92) in lr, not r1, and the loads ldr ip, [sp]; ldr r3, [sp, #8]; ldr r0, [lr, #4]; ldr r2,
-// [sp, #4]; ldr r1, [sp, #12], not ldr lr, [sp]; ldr ip, [sp, #8]; ldr r0, [r1, #4]; ldr r3, [sp, #4]; ldr r2, [sp,
-// #12]; 13 words differ (first +0x18)
 BOOL UnkStruct_021416c4::func_ov025_0213cdec(Unk02020608 *a) {
     s32 v1[4];
     func_0201eef8(mUnk_43a, v1);
-    UnkStruct_02039208 *v2 = &a->mUnk_5c;
     s32 v3 = v1[0];
     s32 v4 = v3 + v1[2];
     s32 v5 = v1[1];
     s32 v6 = v5 - v1[3];
+    UnkStruct_02039208 *v2 = &a->mUnk_5c;
     if (v3 <= v2->mUnk_04 && v2->mUnk_04 <= v4 && v5 >= v2->mUnk_08 && v2->mUnk_08 >= v6) {
-        return TRUE;
+        return 1;
     }
-    return FALSE;
+    return 0;
 }
 
 void UnkStruct_021416c4::func_ov025_0213ce5c() {

@@ -146,24 +146,32 @@ void UnkStruct_020db350::func_ov128_020da890() {
     }
 }
 
-// non-matching: regs: the copy of this is in r8 and the counter in r7 at +0x54, +0x1b4, +0x20c, +0x294, +0x370, not r7
-// and r8; in sl and r9 at +0x128, +0x2e4, not r9 and sl; 45 words differ (first +0x54)
 void UnkStruct_020db350::func_ov128_020da950() {
     s32 v2;
     s32 v1;
+    s32 a;
+    s32 b;
+    u32 c;
+    s32 d;
+    s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
     for (v1 = 0; v1 < 11; v1++) {
         mUnk_3396[v1] = 0;
     }
+
     for (v1 = 0; v1 < 12; v1++) {
         mUnk_33a1[v1] = 255;
     }
+
     if (mUnk_33b2 == 0) {
-        for (v1 = 0; v1 < 8; v1++) {
+        for (h = 0; h < 8; h++) {
             v2 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
             v2++;
             while (1) {
                 if (mUnk_3396[v2] < 2) {
-                    mUnk_314c[v1].mUnk_10 = v2;
+                    mUnk_314c[h].mUnk_10 = v2;
                     mUnk_3396[v2]++;
                     break;
                 }
@@ -171,6 +179,7 @@ void UnkStruct_020db350::func_ov128_020da950() {
                 v2++;
             }
         }
+
         for (v2 = 0; v2 < 8; v2++) {
             mUnk_314c[v2].mUnk_00 = 0x80000;
             mUnk_314c[v2].mUnk_04 = -0x80000;
@@ -178,13 +187,14 @@ void UnkStruct_020db350::func_ov128_020da950() {
             mUnk_314c[v2].mUnk_12 = 1;
             mUnk_314c[v2].mUnk_14 = 0;
         }
+
     } else if (mUnk_33b2 == 1) {
-        for (v1 = 0; v1 < 12; v1++) {
+        for (d = 0; d < 12; d++) {
             v2 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 6 >> 15;
             v2++;
             while (1) {
                 if (mUnk_3396[v2] < 2) {
-                    mUnk_314c[v1].mUnk_10 = v2;
+                    mUnk_314c[d].mUnk_10 = v2;
                     mUnk_3396[v2]++;
                     break;
                 }
@@ -192,21 +202,23 @@ void UnkStruct_020db350::func_ov128_020da950() {
                 v2++;
             }
         }
-        for (v2 = 0; v2 < 12; v2++) {
-            mUnk_314c[v2].mUnk_00 = 0x80000;
-            mUnk_314c[v2].mUnk_04 = -0x80000;
-            mUnk_314c[v2].mUnk_08 = 0x8000;
-            mUnk_314c[v2].mUnk_12 = 1;
-            mUnk_314c[v2].mUnk_14 = 0;
+
+        for (f = 0; f < 12; f++) {
+            mUnk_314c[f].mUnk_00 = 0x80000;
+            mUnk_314c[f].mUnk_04 = -0x80000;
+            mUnk_314c[f].mUnk_08 = 0x8000;
+            mUnk_314c[f].mUnk_12 = 1;
+            mUnk_314c[f].mUnk_14 = 0;
         }
+
         func_ov128_020dad1c();
     } else if (mUnk_33b2 == 2) {
-        for (v1 = 0; v1 < 16; v1++) {
+        for (e = 0; e < 16; e++) {
             v2 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 8 >> 15;
             v2++;
             while (1) {
                 if (mUnk_3396[v2] < 2) {
-                    mUnk_314c[v1].mUnk_10 = v2;
+                    mUnk_314c[e].mUnk_10 = v2;
                     mUnk_3396[v2]++;
                     break;
                 }
@@ -214,35 +226,40 @@ void UnkStruct_020db350::func_ov128_020da950() {
                 v2++;
             }
         }
-        for (v2 = 0; v2 < 16; v2++) {
-            mUnk_314c[v2].mUnk_00 = 0x80000;
-            mUnk_314c[v2].mUnk_04 = -0x80000;
-            mUnk_314c[v2].mUnk_08 = 0x8000;
-            mUnk_314c[v2].mUnk_12 = 1;
-            mUnk_314c[v2].mUnk_14 = 0;
+
+        for (g = 0; g < 16; g++) {
+            mUnk_314c[g].mUnk_00 = 0x80000;
+            mUnk_314c[g].mUnk_04 = -0x80000;
+            mUnk_314c[g].mUnk_08 = 0x8000;
+            mUnk_314c[g].mUnk_12 = 1;
+            mUnk_314c[g].mUnk_14 = 0;
         }
+
         func_ov128_020dad1c();
     } else {
-        for (v1 = 0; v1 < 20; v1++) {
+        for (b = 0; b < 20; b++) {
             v2 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 10 >> 15;
             v2++;
             while (1) {
                 if (mUnk_3396[v2] < 2) {
-                    mUnk_314c[v1].mUnk_10 = v2;
+                    mUnk_314c[b].mUnk_10 = v2;
                     mUnk_3396[v2]++;
                     break;
                 }
-                v2 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 10 >> 15;
+                c = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 10;
+                v2 = c >> 15;
                 v2++;
             }
         }
-        for (v2 = 0; v2 < 20; v2++) {
-            mUnk_314c[v2].mUnk_00 = 0x80000;
-            mUnk_314c[v2].mUnk_04 = -0x80000;
-            mUnk_314c[v2].mUnk_08 = 0x8000;
-            mUnk_314c[v2].mUnk_12 = 1;
-            mUnk_314c[v2].mUnk_14 = 0;
+
+        for (a = 0; a < 20; a++) {
+            mUnk_314c[a].mUnk_00 = 0x80000;
+            mUnk_314c[a].mUnk_04 = -0x80000;
+            mUnk_314c[a].mUnk_08 = 0x8000;
+            mUnk_314c[a].mUnk_12 = 1;
+            mUnk_314c[a].mUnk_14 = 0;
         }
+
         func_ov128_020dad1c();
     }
 }
@@ -277,10 +294,9 @@ void UnkStruct_020db350::func_ov128_020dad1c() {
     } while (v3 < v1);
 }
 
-// non-matching: regs: the first loop has the copy of this in ip, the counter in lr and the stored 0 in r3, not r3, ip
-// and lr; the second loop has the copy of this in lr and the counter in r3, not r3 and lr; 26 words differ (first +0x8)
 void UnkStruct_020db350::func_ov128_020dadf0() {
     s32 v1;
+    s32 b;
     for (v1 = 0; v1 < 20; v1++) {
         mUnk_314c[v1].mUnk_00 = 0;
         mUnk_314c[v1].mUnk_04 = 0;
@@ -295,16 +311,18 @@ void UnkStruct_020db350::func_ov128_020dadf0() {
         mUnk_314c[v1].mUnk_15 = 0;
         mUnk_314c[v1].mUnk_16 = 0;
     }
-    for (v1 = 0; v1 < 3; v1++) {
-        mUnk_332c[v1].mUnk_00 = 0;
-        mUnk_332c[v1].mUnk_04 = 0;
-        mUnk_332c[v1].mUnk_08 = 0;
-        mUnk_332c[v1].mUnk_0e = 0;
-        mUnk_332c[v1].mUnk_0c = 0;
-        mUnk_332c[v1].mUnk_10 = 0;
-        mUnk_332c[v1].mUnk_11 = 0;
-        mUnk_332c[v1].mUnk_12 = 0;
+
+    for (b = 0; b < 3; b++) {
+        mUnk_332c[b].mUnk_00 = 0;
+        mUnk_332c[b].mUnk_04 = 0;
+        mUnk_332c[b].mUnk_08 = 0;
+        mUnk_332c[b].mUnk_0e = 0;
+        mUnk_332c[b].mUnk_0c = 0;
+        mUnk_332c[b].mUnk_10 = 0;
+        mUnk_332c[b].mUnk_11 = 0;
+        mUnk_332c[b].mUnk_12 = 0;
     }
+
     mUnk_3374 = 0;
     mUnk_3376 = 0;
     mUnk_3375 = 0;
@@ -321,9 +339,11 @@ void UnkStruct_020db350::func_ov128_020dadf0() {
         mUnk_3392[v1] = 0;
         mUnk_3394[v1] = 0;
     }
-    for (v1 = 0; v1 < 11; v1++) {
-        mUnk_3396[v1] = 0;
+
+    for (b = 0; b < 11; b++) {
+        mUnk_3396[b] = 0;
     }
+
     mUnk_33b3 = 1;
     mUnk_33b4 = 0;
 }

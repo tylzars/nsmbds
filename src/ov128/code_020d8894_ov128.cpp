@@ -44,12 +44,12 @@ void UnkStruct_020d5a10::func_ov128_020d89ec() {
     mUnk_26ac_e.mUnk_982 = v1;
 }
 
-// non-matching: regs: the zero for the 2-count loop stores and the stores after it is in r3, not lr; the copy of this
-// before the 13-count loop is in lr, not r3, and its counter is r3, not lr (add r1, lr, ip vs add r1, r3, ip);
-// 15 words differ (first +0x98)
 void UnkStruct_020d5a10::func_ov128_020d8a88() {
     s32 v2;
     s32 v1;
+    s32 a;
+    s32 b;
+    s32 c;
     for (v1 = 0; v1 < 120; v1++) {
         mUnk_26ac_e.mUnk_00c[v1] = 0;
         mUnk_26ac_e.mUnk_1ec[v1] = 0;
@@ -62,6 +62,7 @@ void UnkStruct_020d5a10::func_ov128_020d8a88() {
         mUnk_26ac_e.mUnk_790[v1] = 0;
         mUnk_26ac_e.mUnk_bea[v1] = 0;
     }
+
     for (v2 = 0; v2 < 16; v2++) {
         mUnk_2520[v2].mUnk_00 = 0;
         mUnk_2520[v2].mUnk_04 = 0;
@@ -69,10 +70,12 @@ void UnkStruct_020d5a10::func_ov128_020d8a88() {
         mUnk_2520[v2].mUnk_10 = 0;
         mUnk_2520[v2].mUnk_11 = 0;
     }
-    for (v1 = 0; v1 < 2; v1++) {
-        mUnk_2660[v1].mUnk_14 = 0;
-        mUnk_2660[v1].mUnk_15 = 0;
+
+    for (c = 0; c < 2; c++) {
+        mUnk_2660[c].mUnk_14 = 0;
+        mUnk_2660[c].mUnk_15 = 0;
     }
+
     mUnk_2690.mUnk_10 = 0;
     mUnk_2690.mUnk_13 = 0;
     mUnk_26ac[0].mUnk_08 = 0;
@@ -80,11 +83,12 @@ void UnkStruct_020d5a10::func_ov128_020d8a88() {
     mUnk_26a8 = 0;
     mUnk_26ac[0].mUnk_09 = 0;
     mUnk_26ac[0].mUnk_00 = 0;
-    for (v2 = 0; v2 < 13; v2++) {
-        for (v1 = 0; v1 < 9; v1++) {
-            mUnk_26ac_e.mUnk_986[v2][v1] = 0;
+    for (a = 0; a < 13; a++) {
+        for (b = 0; b < 9; b++) {
+            mUnk_26ac_e.mUnk_986[a][b] = 0;
         }
     }
+
     mUnk_26ac_e.mUnk_978 = 0;
     mUnk_26ac_e.mUnk_97a = 128;
     mUnk_26ac_e.mUnk_97c = 96;

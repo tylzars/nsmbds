@@ -195,17 +195,14 @@ void UnkStruct_021305c4::func_v4(s32 a) {
     data_0208b594 |= 5;
 }
 
-// non-matching: reg_G2S_DB_BG2CNT address in ip and its loaded value in r3, not address in r3 and value in r2; lsl r2,
-// r1, #16 with lsr r2, r2, #30 after the and, not lsl ip, r1, #16 with lsr ip, ip, #30 before it; 11 words differ
-// (first +0x30)
 s32 UnkStruct_021305c4::func_v3(s32 a) {
     if (a == 9) {
         if (mUnk_004 == 0) {
             return 0;
         }
     }
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_210.mUnk_e << 14) | (mUnk_210.mUnk_7 << 7) |
-                        (mUnk_210.mUnk_8 << 8) | (mUnk_210.mUnk_2 << 2);
+    *((vu16 *) 0x0400100c) = mUnk_210.mUnk_e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_210.mUnk_7 << 7 |
+                             mUnk_210.mUnk_8 << 8 | mUnk_210.mUnk_2 << 2;
     func_02023b80(0, 0);
     func_02023b30(0, 0);
     func_02023b44(mUnk_214, mUnk_218);
@@ -425,13 +422,12 @@ void UnkStruct_02138de4::func_ov130_02130dd4() {
     func_020087c0(v1);
 }
 
-// non-matching: v2 in r7 (mov r7, r0 after each func_020087f0 call, add r0, r7, r5 in the loop), not r5; the 64 step is
-// in r5 and the 32 step in r6, not r6 and r7; 12 words differ (first +0x5c)
 void UnkStruct_02138de4::func_ov130_02130e00() {
     s32 v3;
     void *v1;
     void *v2;
-    v1 = func_020087f0(0xc809);
+    v2 = func_020087f0(0xc809);
+    v1 = v2;
     func_02007684(v1, 0x200);
     GXS_LoadBGPltt(v1, 0, 224);
     func_020087c0(v1);
@@ -439,21 +435,27 @@ void UnkStruct_02138de4::func_ov130_02130e00() {
         case 0:
             v2 = func_020087f0(0xd816);
             break;
+
         case 1:
             v2 = func_020087f0(0xd818);
             break;
+
         case 2:
             v2 = func_020087f0(0xd819);
             break;
+
         case 3:
+
         default:
             v2 = func_020087f0(0xd815);
             break;
     }
+
     func_02007684(v2, 0x200);
     for (v3 = 0; v3 < 8; v3++) {
         GXS_LoadBGPltt((u8 *) v2 + v3 * 64, 224 + v3 * 32, 32);
     }
+
     func_020087c0(v2);
 }
 

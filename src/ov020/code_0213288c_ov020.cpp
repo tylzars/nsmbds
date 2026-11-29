@@ -12,11 +12,9 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
 
-// non-matching: data_ov020_02132f34 in r6 and p in r1 stored at +0x38, not data_ov020_02132f34 in r1 and p in r8; ldr
-// r3, [r6, r7, lsl #3] at +0x4c and orr r8, r3, r2, lsl #28 at +0x64 come before the ldrb at +0x74, not ldr r0, [r1,
-// r7, lsl #3] and orr sl, r0, r2, lsl #28 after the ldrb at +0x6c; 37 words differ (first +0x18)
 BOOL UnkStruct_02133308::func_ov020_0213288c() {
     s32 g = 0;
+    u32 h;
     mUnk_11d = 0;
     mUnk_3b4 = 1;
     u32 a = mUnk_08;
@@ -29,16 +27,22 @@ BOOL UnkStruct_02133308::func_ov020_0213288c() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
+    h = *((volatile u32 *) (&data_ov020_02132f34[c].mUnk_00));
     v1.mUnk_0c = mUnk_5c.mUnk_0c;
     const Unk02132f54 *d = &data_ov020_02132f54[p->mUnk_04];
     s32 e = d->mUnk_08 << 7;
     s32 f = d->mUnk_0c << 7;
-    for (; g < 4; g++) {
-        func_ov000_020a0b64(0xb2, data_ov020_02132f34[c].mUnk_00 | (b << 28), &v1, 0, 0, 0);
-        v1.mUnk_04 = v1.mUnk_04 + e;
-        v1.mUnk_08 = v1.mUnk_08 + f;
+    if (g < 4) {
+        h = *((volatile u32 *) (&data_ov020_02132f34[c].mUnk_00));
+        do {
+            func_ov000_020a0b64(0xb2, h | b << 28, &v1, 0, 0, 0);
+            v1.mUnk_04 = v1.mUnk_04 + e;
+            v1.mUnk_08 = v1.mUnk_08 + f;
+            g = g + 1u;
+            g = (s32) g;
+        } while (g < 4);
     }
-    return TRUE;
+    return 1;
 }
 
 UnkStruct_02133308 *func_ov020_02132984() {

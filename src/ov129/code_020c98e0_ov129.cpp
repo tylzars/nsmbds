@@ -380,9 +380,8 @@ void UnkStruct_020c970c::func_ov129_020ca850() {
     }
 }
 
-// non-matching: regs: in the second loop over j, j is in r4 and the mUnk_82ac[j] value in r2, not j in r2 and the value
-// in r4; 16 words differ (first +0x3c0)
 void UnkStruct_020c970c::func_ov129_020ca8b4() {
+    s32 a;
     mUnk_8300++;
     s32 v1 = 0;
     s32 v2 = 0;
@@ -401,6 +400,7 @@ void UnkStruct_020c970c::func_ov129_020ca8b4() {
             }
         }
     }
+
     if (v1 != 0) {
         for (s32 i = 0; i < 4; i++) {
             if (data_02088854[i] & 2) {
@@ -418,6 +418,7 @@ void UnkStruct_020c970c::func_ov129_020ca8b4() {
             mUnk_8260[i][j] = 0;
         }
     }
+
     if (mUnk_8341 == 0) {
         for (s32 i = 0; i < 4; i++) {
             if (data_02088854[i] & 2) {
@@ -432,10 +433,11 @@ void UnkStruct_020c970c::func_ov129_020ca8b4() {
                 }
             }
         }
+
         for (s32 i = 0; i < 4; i++) {
             if (data_02088854[i] & 2) {
                 for (s32 j = 0; j < 4; j++) {
-                    if ((data_02088854[j] & 2) && i != j && mUnk_82ac[i] == 1 && mUnk_82ac[j] == 0) {
+                    if (data_02088854[j] & 2 && i != j && mUnk_82ac[i] == 1 && mUnk_82ac[j] == 0) {
                         if (func_ov129_020cc260(j) > 21) {
                             mUnk_8260[i][j] = 5;
                         } else {
@@ -450,27 +452,30 @@ void UnkStruct_020c970c::func_ov129_020ca8b4() {
                 }
             }
         }
+
         s32 v5 = 0;
         s32 j;
         s32 v4 = data_020887f0;
         if (mUnk_82ac[v4] == 1) {
             for (j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) && j != v4) {
+                if (data_02088854[j] & 2 && j != v4) {
                     if (mUnk_82ac[j] == 0) {
                         v5 += mUnk_8260[v4][j];
                     }
                 }
             }
+
             mUnk_8344 = 1;
             mUnk_8346 = v5;
         } else {
-            for (j = 0; j < 4; j++) {
-                if ((data_02088854[j] & 2) && j != v4) {
-                    if (mUnk_82ac[j] == 1) {
-                        v5 += mUnk_8260[j][v4];
+            for (a = 0; a < 4; a++) {
+                if (data_02088854[a] & 2 && a != v4) {
+                    if (mUnk_82ac[a] == 1) {
+                        v5 += mUnk_8260[a][v4];
                     }
                 }
             }
+
             mUnk_8344 = 1;
             mUnk_8346 = -v5;
         }

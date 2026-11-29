@@ -4,11 +4,11 @@ static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-// non-matching: regs: the mUnk_0c base is in r1 (ldrh r4, [r1, r3]) and the mUnk_08 base in r2 (ldr r4, [r2, r3]), not
-// r2 and r1; the second pool word loads into r2, not ip; 7 words differ (first +0x14)
 void UnkStruct_020e90c0::func_ov128_020eb6b4(s32 a) {
-    mUnk_2520[a].mUnk_00 +=
-        func_ov128_020eb6b4_inline(data_02080304[(mUnk_2520[a].mUnk_0c >> 4) * 2 + 1], mUnk_2520[a].mUnk_08);
+    s32 b;
+    b = (mUnk_2520[a].mUnk_0c >> 4) * 2;
+    b += 1;
+    mUnk_2520[a].mUnk_00 += func_ov128_020eb6b4_inline(*(data_02080304 + b), mUnk_2520[a].mUnk_08);
     mUnk_2520[a].mUnk_04 +=
         func_ov128_020eb6b4_inline(data_02080304[(mUnk_2520[a].mUnk_0c >> 4) * 2], mUnk_2520[a].mUnk_08);
 }
@@ -409,20 +409,17 @@ BOOL UnkStruct_020e90c0::func_vd6() {
     return 1;
 }
 
-// non-matching: regs: after the first data_0208b594 store the reg_G2_BG3CNT address is in r1 (ldr r1, [pc, #756]), the
-// value in r5 (ldrh r5, [r1]) and the zero in r4 (mov r4, #0), not the address in r5, the value in r4 and the zero in
-// r3; 18 words differ (first +0x60)
 BOOL UnkStruct_020e90c0::func_ov128_020ec570() {
-    reg_G2_BG2CNT &= ~3;
-    reg_G2_BG2CNT &= ~0x40;
-    reg_G2_BG2OFS = 0;
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1210;
+    *((vu16 *) 0x0400000c) &= ~3;
+    *((vu16 *) 0x0400000c) &= ~0x40;
+    *((vu32 *) 0x04000018) = 0;
+    *((vu16 *) 0x0400000c) = *((vu16 *) 0x0400000c) & 0x43 | 0x1210;
     MIi_CpuClear16(0x5300, (void *) G2_GetBG2ScrPtr(), 2048);
     data_0208b594 |= 8;
-    reg_G2_BG3CNT &= ~3;
-    reg_G2_BG3CNT &= ~0x40;
-    reg_G2_BG3OFS = 0;
-    reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x9310;
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & ~3;
+    *((vu16 *) 0x0400000e) &= ~0x40;
+    *((vu32 *) 0x0400001c) = 0;
+    *((vu16 *) 0x0400000e) = *((vu16 *) 0x0400000e) & 0x43 | 0x9310;
     void *v1 = func_020087f0(0xd900);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG2CharPtr());
     func_020087c0(v1);
@@ -437,20 +434,20 @@ BOOL UnkStruct_020e90c0::func_ov128_020ec570() {
     func_020087c0(v1);
     void *v2 = func_020087f0(0xd907);
     void *v3 = func_020087f0(0xd908);
-    func_02067258((u8 *) v2, (u16 *) HW_OBJ_VRAM);
+    func_02067258((u8 *) v2, (u16 *) 0x06400000);
     GX_LoadOBJPltt(v3, 0, 256);
-    reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x218;
-    reg_G2S_DB_BG0CNT &= ~0x40;
-    reg_G2S_DB_BG0OFS = 0;
-    reg_G2S_DB_BG0CNT &= ~3;
+    *((vu16 *) 0x04001008) = *((vu16 *) 0x04001008) & 0x43 | 0x218;
+    *((vu16 *) 0x04001008) &= ~0x40;
+    *((vu32 *) 0x04001010) = 0;
+    *((vu16 *) 0x04001008) &= ~3;
     MIi_CpuClear16(0, (void *) G2S_GetBG0ScrPtr(), 2048);
     func_ov127_020992bc(0, 0, 0);
     MIi_CpuClear16(0x1111, (void *) G2S_GetBG0CharPtr(), 0x6000);
     data_0208b590 |= 4;
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
-    reg_G2S_DB_BG2CNT &= ~0x40;
-    reg_G2S_DB_BG2OFS = 0;
-    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x408;
+    *((vu16 *) 0x0400100c) = *((vu16 *) 0x0400100c) & ~3 | 1;
+    *((vu16 *) 0x0400100c) &= ~0x40;
+    *((vu32 *) 0x04001018) = 0;
+    *((vu16 *) 0x0400100c) = *((vu16 *) 0x0400100c) & 0x43 | 0x408;
     v1 = func_020087f0(0xd904);
     func_02067258((u8 *) v1, (u16 *) G2S_GetBG2CharPtr());
     func_020087c0(v1);
@@ -460,7 +457,7 @@ BOOL UnkStruct_020e90c0::func_ov128_020ec570() {
     v1 = func_020087f0(0xd906);
     func_020636f4(v1, 0, 2048);
     func_020087c0(v1);
-    func_02067258((u8 *) v2, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258((u8 *) v2, (u16 *) 0x06600000);
     GXS_LoadOBJPltt(v3, 0, 256);
     func_020087c0(v2);
     func_020087c0(v3);
