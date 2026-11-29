@@ -1,7 +1,7 @@
 #include "ov000/code_020ba33c.h"
 
-static inline Unk020ba33cBg func_ov000_020ba33c_inline() {
-    return *(Unk020ba33cBg *) &reg_G2_BG1CNT;
+static inline Unk020ba33c func_ov000_020ba33c_inline() {
+    return *(Unk020ba33c *) &reg_G2_BG1CNT;
 }
 
 // non-matching: m in r2 and the mUnk_08 load in ip, not m in r3 and that load in r2, with smull r3, r2, r0, r2 and add
@@ -12,7 +12,7 @@ void func_ov000_020ba33c(Unk020ba33cA *a, s32 b) {
     s32 m;
     s32 x;
     s32 y;
-    Unk020ba33cBg c;
+    Unk020ba33c c;
 
     r = func_ov000_020b8c54(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];
@@ -54,7 +54,7 @@ void func_ov000_020ba49c(Unk020ba33cA *a, s32 b) {
     s32 m;
     s32 x;
     s32 y;
-    Unk020ba33cBg c;
+    Unk020ba33c c;
 
     r = func_ov000_020b8c74(a, b);
     m = data_ov000_020c7b48[a->mUnk_47c[b].mUnk_04 & 15];

@@ -59,7 +59,7 @@ struct Unk020ba33cA {
     /* a91c */ s32 mUnk_a91c[3][2];
 };
 
-struct Unk020ba33cBg {
+struct Unk020ba33c {
     u16 mUnk_0 : 2;
     u16 mUnk_2 : 4;
     u16 mUnk_6 : 1;
