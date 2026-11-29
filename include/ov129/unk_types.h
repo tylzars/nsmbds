@@ -1070,8 +1070,10 @@ public:
     virtual void func_v1(s32 a);
     void func_ov129_020ef648(UnkStruct_020ee918 *a);
     void func_ov129_020ef698();
+    BOOL func_ov129_020ef730();
     BOOL func_ov129_020ef810(UnkStruct_020ee918 *a);
-    void func_ov129_020ef8b4(void *a, s32 b);
+    void func_ov129_020ef8b4(UnkStruct_020ee93c *a, s32 b);
+    void func_ov129_020ef9cc(s32 a);
     void func_ov129_020efb4c(s32 a);
 
     /* 04 */ UnkStruct_020ee918 *mUnk_04;
