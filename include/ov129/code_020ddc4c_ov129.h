@@ -11,6 +11,7 @@ public:
     ~UnkStruct_0209f540D();
     void func_ov127_0209f540();
     void func_ov127_0209f59c();
+    void func_ov127_0209f620();
     void func_ov127_0209f828();
     void func_ov127_0209f854();
     void func_ov127_0209f984();

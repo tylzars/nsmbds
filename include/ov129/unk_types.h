@@ -352,6 +352,16 @@ typedef struct Unk020ccd94E {
     /* 08 */ s32 mUnk_08;
 } Unk020ccd94E;
 
+typedef struct Unk020ccd94F {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+} Unk020ccd94F;
+
 class UnkStruct_020c0c04;
 
 typedef void (UnkStruct_020c0c04::*Unk020c0c04Fn)();
@@ -477,6 +487,7 @@ public:
     void func_ov129_020d00c8();
     void func_ov129_020d0138();
     void func_ov129_020d0158();
+    BOOL func_ov129_020d0448();
     UnkStruct_020ccd94();
     virtual ~UnkStruct_020ccd94();
     virtual s32 func_vd6();
@@ -527,7 +538,7 @@ public:
     /* 8b8 */ UnkStruct_02010dc4 mUnk_8b8;
     /* 8c0 */ UnkStruct_02010dc4 mUnk_8c0;
     /* 8c8 */ UnkStruct_020c0c04 mUnk_8c8;
-    /* 95c */ u8 pad_95c[0x1c];
+    /* 95c */ Unk020ccd94F mUnk_95c;
     /* 978 */ s32 mUnk_978;
     /* 97c */ u16 mUnk_97c;
     /* 97e */ u16 mUnk_97e[4];
@@ -875,6 +886,13 @@ u32 func_ov127_020a536c(void);
 void func_ov127_020a521c(void);
 s32 func_ov127_020a6c18(void);
 void func_ov127_020a6be0(void);
+void func_ov127_020a4fb4(u32 a);
+u32 func_ov127_020a5254(void);
+void *func_ov127_020a5298(Unk020ccd94F *a);
+void func_ov127_020a532c(void);
+void func_ov127_020a5378(void);
+void func_ov127_020a6bd0(u8 a);
+void func_ov127_020a6c28(void);
 
 extern Unk020ccd94Fn data_ov129_02121c20[];
 extern Unk020ccd94FnB data_ov129_02121c08[];
