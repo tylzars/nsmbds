@@ -56,7 +56,9 @@ typedef struct Unk021214c4 {
     /* ac */ s32 mUnk_ac;
     /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
-    /* b8 */ u8 pad_b8[0xc];
+    /* b8 */ s32 mUnk_b8;
+    /* bc */ s32 mUnk_bc;
+    /* c0 */ s32 mUnk_c0;
     /* c4 */ u16 mUnk_c4;
 } Unk021214c4;
 extern Unk021214c4 *data_ov129_021214c4;
