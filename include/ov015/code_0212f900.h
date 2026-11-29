@@ -10,6 +10,7 @@
 #include "main/code_02021108.h"
 #include "main/code_0200aed8.h"
 #include "main/code_020119e8.h"
+#include "main/code_02005230.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_02099b6c.h"
 #include "ov000/code_0209dab8.h"
@@ -145,6 +146,5 @@ extern Unk020a47a0 data_ov015_02134534;
 extern Vec3 data_ov015_02134500;
 extern u32 data_ov000_020ca8c0;
 extern s8 data_ov000_020ca298;
-extern s32 data_0208b720;
 void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);

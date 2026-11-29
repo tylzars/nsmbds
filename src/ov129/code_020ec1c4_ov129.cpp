@@ -64,11 +64,11 @@ void UnkStruct_020ec240::func_ov129_020ec574() {
 void UnkStruct_020ec240::func_ov129_020ec5a8() {
     u32 v1 = (func_0200e6f4() >> 16 & 0x7fff) * (mUnk_3d90 / 96 * 3 + 10) >> 15;
     s32 v2 = 0;
-    if ((s32) data_ov130_02139600 == 0) {
+    if (data_ov130_02139600 == 0) {
         if (v1 - 1 <= 2) {
             v2 = 1;
         }
-    } else if ((s32) data_ov130_02139600 == 1) {
+    } else if (data_ov130_02139600 == 1) {
         if (v1 - 1 <= 1) {
             v2 = 1;
         } else if (v1 == 3) {
@@ -153,9 +153,7 @@ void UnkStruct_020ec240::func_ov129_020ec9a0() {
     mUnk_3d8c = 241;
 }
 
-// non-matching: regs: data_02088804 is loaded into r1, not r0, and the stores after the loop use r1 as base, r5 as 0
-// and r2 as -1, not r0, r4 and r1; 22 words differ (first +0xb8)
-s32 UnkStruct_020ec240::func_v19(s32 a) {
+void UnkStruct_020ec240::func_v19(s32 a) {
     data_ov129_021220f8 = 0;
     mUnk_c0.func_ov129_020c0b14();
     for (s32 i = 0; i < 20; i++) {

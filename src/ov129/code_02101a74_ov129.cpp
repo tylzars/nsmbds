@@ -272,7 +272,7 @@ void UnkStruct_02100d04::func_ov129_021025ac() {
     }
 }
 
-s32 UnkStruct_02100d04::func_v19(s32 a) {
+void UnkStruct_02100d04::func_v19(s32 a) {
     mUnk_5858 = 0;
     mUnk_97c.func_ov127_0209e6a8(4, data_02088804, &mUnk_5858);
     mUnk_97c.mUnk_2ea = 1;

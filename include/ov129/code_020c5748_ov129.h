@@ -29,7 +29,7 @@ public:
     virtual s32 func_vd6();
     virtual s32 func_vd9();
     virtual void func_v18(s32 a, s32 b, s32 c);
-    virtual s32 func_v19(s32 a);
+    virtual void func_v19(s32 a);
     virtual void func_v32();
     virtual s32 func_v33();
     BOOL func_ov129_020c9134();

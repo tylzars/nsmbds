@@ -45,9 +45,9 @@ BOOL UnkStruct_020d917c::func_ov129_020db4ec() {
     return mUnk_1a14 < mUnk_1a04 ? TRUE : FALSE;
 }
 
-// non-matching: frame, regs: sub sp, sp, #68 at entry and add sp, sp, #68 at exit, not #92; ldr r1 and str r1, [sp,
+// non-matching: frame: sub sp, sp, #68 at entry and add sp, sp, #68 at exit, not #92; ldr r1 and str r1, [sp,
 // #32] before the exit add, not r0; 4 words differ (first +0x4)
-s32 UnkStruct_020d917c::func_v19(s32 a) {
+void UnkStruct_020d917c::func_v19(s32 a) {
     if (a == 0) {
         mUnk_1a16++;
     }
@@ -155,7 +155,7 @@ BOOL UnkStruct_020d917c::func_ov129_020db7f4() {
         }
     }
     s32 v6 = 3;
-    switch ((s32) data_ov130_02139600) {
+    switch (data_ov130_02139600) {
         case 1:
             v6 = 5;
             break;

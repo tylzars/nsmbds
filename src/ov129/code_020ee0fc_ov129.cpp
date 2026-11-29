@@ -6,7 +6,7 @@ inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 void UnkStruct_020ec318::func_ov129_020ee0fc() {
     if (mUnk_1c == 1 || mUnk_1c == 4) {
-        s32 v1 = (s32) data_ov130_02139600;
+        s32 v1 = data_ov130_02139600;
         mUnk_18++;
         if (mUnk_88 == 1) {
             if ((u32) v1 <= 1) {

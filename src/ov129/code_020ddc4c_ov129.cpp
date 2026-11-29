@@ -424,9 +424,7 @@ void UnkStruct_020dbc74::func_ov129_020dea5c() {
 
 void UnkStruct_020dbc74::func_ov129_020dea74() {}
 
-// non-matching: regs: add r1, r4, #4096 and mov r2, #0 and str r2, [r1, #128] at the end, not add r0, r4, #4096 and mov
-// r1, #0 and str r1, [r0, #128]; 3 words differ (first +0x34)
-s32 UnkStruct_020dbc74::func_v19(s32 a) {
+void UnkStruct_020dbc74::func_v19(s32 a) {
     func_ov129_020de54c();
     mUnk_0100.func_ov129_020c0b14();
     func_ov127_020996ac(47);
@@ -534,7 +532,7 @@ UnkStruct_020def04::~UnkStruct_020def04() {}
 
 BOOL UnkStruct_020def04::func_ov129_020df06c() {
     u32 v1 = 3;
-    switch ((u32) data_ov130_02139600) {
+    switch (data_ov130_02139600) {
         case 1:
             v1 = 5;
             break;

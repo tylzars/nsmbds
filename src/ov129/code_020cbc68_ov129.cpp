@@ -246,7 +246,7 @@ BOOL UnkStruct_020c970c::func_ov129_020cc5c8() {
         }
     }
     u32 v = 3;
-    switch ((s32) data_ov130_02139600) {
+    switch (data_ov130_02139600) {
         case 1:
             v = 5;
             break;

@@ -494,9 +494,7 @@ void UnkStruct_020ead90::func_ov129_020ebf84() {
     mUnk_107e = 10;
 }
 
-// non-matching: regs: add r1, r4, #4096 and mov r2, #0 with str r2, [r1, #104], not add r0, r4, #4096 and mov r1, #0
-// with str r1, [r0, #104]; 3 words differ (first +0x18)
-s32 UnkStruct_020ead90::func_v19(s32 a) {
+void UnkStruct_020ead90::func_v19(s32 a) {
     func_ov129_020ebd5c();
     mUnk_0cec.func_ov129_020c0b14();
     mUnk_1068 = 0;

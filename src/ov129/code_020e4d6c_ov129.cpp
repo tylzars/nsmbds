@@ -153,7 +153,7 @@ s32 UnkStruct_020e41d4::func_v20(s32 a) {
     return 1;
 }
 
-s32 UnkStruct_020e41d4::func_v19(s32 a) {
+void UnkStruct_020e41d4::func_v19(s32 a) {
     func_ov129_020bdb14();
     func_ov129_020bda44();
     data_ov129_0211874c = 192;

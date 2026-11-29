@@ -2,7 +2,7 @@
 
 void UnkStruct_020e7260::func_ov129_020ea0f4() {
     s32 v2 = 0;
-    s32 v1 = (s32) data_ov130_02139600;
+    s32 v1 = data_ov130_02139600;
     if (mUnk_10a0 >= 20) {
         v2 = 20;
     } else if (mUnk_10a0 >= 10) {
@@ -37,7 +37,7 @@ void UnkStruct_020e7260::func_ov129_020ea0f4() {
 void UnkStruct_020e7260::func_ov129_020ea264() {
     mUnk_10a4 = mUnk_10a2;
     s32 v1 = mUnk_64;
-    if ((s32) data_ov130_02139600 == 0) {
+    if (data_ov130_02139600 == 0) {
         if (v1 >= 7) {
             v1 = ((func_0200e6f4() >> 16 & 0x7fff) * 7) >> 15;
             if (v1 == mUnk_10a4) {

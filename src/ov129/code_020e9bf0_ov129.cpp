@@ -8,7 +8,7 @@ void UnkStruct_020e7260::func_ov129_020e9bf0() {
     if (mUnk_1385 != 0) {
         return;
     }
-    s32 a = (s32) data_ov130_02139600;
+    u32 a = data_ov130_02139600;
     u16 b = mUnk_10a2;
     if (data_ov129_0211a244[a][b] != 0) {
         func_ov129_020e9694();

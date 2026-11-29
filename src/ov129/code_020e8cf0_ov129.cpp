@@ -112,7 +112,7 @@ void UnkStruct_020e7260::func_ov129_020e91e4(s32 a) {
     u16 v1 = mUnk_10a2;
     mUnk_130d[a] = 1;
     mUnk_11a5[a] = 0;
-    mUnk_112d[a] = data_ov129_0211a250[(s32) data_ov130_02139600][v1] + 1;
+    mUnk_112d[a] = data_ov129_0211a250[data_ov130_02139600][v1] + 1;
 }
 
 void UnkStruct_020e7260::func_ov129_020e922c() {

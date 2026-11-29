@@ -207,7 +207,7 @@ public:
     void func_ov129_020f8e1c(s32 a);
     void func_ov129_020f8f40();
     void func_ov129_020f90c4();
-    virtual s32 func_v19(s32 a);
+    virtual void func_v19(s32 a);
     virtual s32 func_vd9();
     virtual s32 func_vd6();
     void func_ov129_020f942c();

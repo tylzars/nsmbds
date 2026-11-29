@@ -325,9 +325,7 @@ void UnkStruct_020d0b14::func_ov129_020d2cf4() {
     mUnk_1818[0] = mUnk_1818[1];
 }
 
-// non-matching: regs: add r1, r4, #4096 and mov r2, #0 with str r2, [r1, #2064], not add r0, r4, #4096 and mov r1, #0
-// with str r1, [r0, #2064]; 3 words differ (first +0xc)
-s32 UnkStruct_020d0b14::func_v19(s32 a) {
+void UnkStruct_020d0b14::func_v19(s32 a) {
     func_ov129_020d2cf4();
     mUnk_1810 = 0;
 }

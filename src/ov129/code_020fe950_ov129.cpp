@@ -1,8 +1,6 @@
 #include "ov129/code_020fe950_ov129.h"
 
-// non-matching: regs: the strb at +0x848 and +0x84d use base r1, not r0; the zero stores after the loop use r2 with
-// bases r3 and r1, not r1 with bases r2 and r0; 22 words differ (first +0x6d8)
-s32 UnkStruct_020fc7e8::func_v19(s32 a) {
+void UnkStruct_020fc7e8::func_v19(s32 a) {
     mUnk_c0 = data_ov129_0211b20c;
     mUnk_380.func_ov129_020c0b14();
     switch (data_02088804) {

@@ -134,7 +134,7 @@ void UnkStruct_020f53e4::func_ov129_020f90c4() {
     }
 }
 
-s32 UnkStruct_020f53e4::func_v19(s32 a) {
+void UnkStruct_020f53e4::func_v19(s32 a) {
     mUnk_14c4 = 0;
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 0x270e) {

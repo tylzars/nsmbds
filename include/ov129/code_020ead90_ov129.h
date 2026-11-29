@@ -99,7 +99,7 @@ public:
     BOOL func_ov129_020ec0ac();
     virtual s32 func_vd6();
     virtual s32 func_vd9();
-    virtual s32 func_v19(s32 a);
+    virtual void func_v19(s32 a);
 
     /* 097c */ UnkStruct_0209dcacD mUnk_097c;
     /* 0cec */ UnkStruct_020bfab8 mUnk_0cec;

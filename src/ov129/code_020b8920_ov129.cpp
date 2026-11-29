@@ -189,7 +189,7 @@ static inline s32 func_ov129_020b9018_inline(s32 k) {
 
 void func_ov129_020b9018(s32 a, s32 b, s32 c, s32 d, s32 e) {
     void *v;
-    switch (func_ov129_020b9018_inline((s32) data_ov130_02139600)) {
+    switch (func_ov129_020b9018_inline(data_ov130_02139600)) {
         case 3:
             v = data_ov129_0211d2d8[0];
             break;

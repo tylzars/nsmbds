@@ -154,7 +154,7 @@ s32 UnkStruct_02138f3c::func_v6() {
                 if (func_ov130_021374e8() == 2) {
                     data_ov130_0213acb4 = mUnk_4cd;
                 }
-                data_ov130_02139600 = (Unk02139600 *) (u32) mUnk_4c8;
+                data_ov130_02139600 = mUnk_4c8;
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
                 func_02024bec(data_0203d318, 0, 0);

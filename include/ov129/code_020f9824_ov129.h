@@ -72,7 +72,7 @@ public:
     virtual ~UnkStruct_020f9824();
     virtual s32 func_vd6();
     virtual s32 func_vd9();
-    virtual s32 func_v19(s32 a);
+    virtual void func_v19(s32 a);
     BOOL func_ov129_020fc280();
     void func_ov129_020fb814();
     void func_ov129_020fb960(s32 a);

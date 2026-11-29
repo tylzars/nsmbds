@@ -589,7 +589,7 @@ s32 UnkStruct_020f07e4::func_v20(s32 a) {
     return 1;
 }
 
-s32 UnkStruct_020f07e4::func_v19(s32 a) {
+void UnkStruct_020f07e4::func_v19(s32 a) {
     mUnk_34f4[0].mUnk_00 = &mUnk_34f4[1];
     mUnk_34f4[1].mUnk_00 = &mUnk_34f4[0];
     mUnk_34f4[0].mUnk_40 = 0;

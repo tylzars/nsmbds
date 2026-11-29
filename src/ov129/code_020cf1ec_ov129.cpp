@@ -478,13 +478,12 @@ UnkStruct_020ccd94::~UnkStruct_020ccd94() {
 
 UnkStruct_020ccd94::UnkStruct_020ccd94() {}
 
-s32 UnkStruct_020ccd94::func_v19(s32 a) {
+void UnkStruct_020ccd94::func_v19(s32 a) {
     func_ov129_020d0158();
     func_ov129_020cf70c();
     func_ov129_020cd8f8();
     func_ov129_020cd090();
     mUnk_978 = 0;
-    return 0;
 }
 
 s32 UnkStruct_020ccd94::func_vd9() {

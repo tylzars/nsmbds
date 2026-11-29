@@ -7,11 +7,11 @@
 #include "main/code_02021108.h"
 #include "main/code_020119e8.h"
 #include "main/code_02009560.h"
+#include "main/code_02005230.h"
 #include "code_01ffe660.h"
 
 extern s32 data_ov000_020cad08;
 extern u8 data_ov000_020cac80;
-extern s32 data_0208b720;
 
 struct Unk0202004c;
 

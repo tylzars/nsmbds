@@ -3,7 +3,7 @@
 #include "main/unk_types.h"
 
 void UnkStruct_020e7260::func_ov129_020e9694() {
-    s32 v1 = (s32) data_ov130_02139600;
+    u32 v1 = data_ov130_02139600;
     if (data_ov129_0211a244[v1][mUnk_10a2] == 1) {
         s32 i = 0;
         u32 v2 = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;

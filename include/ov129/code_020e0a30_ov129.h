@@ -116,7 +116,7 @@ class UnkStruct_020e0a30 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020e0a30();
     virtual ~UnkStruct_020e0a30();
-    virtual s32 func_v19(s32 a);
+    virtual void func_v19(s32 a);
     virtual s32 func_vd3();
     virtual s32 func_vd6();
     virtual s32 func_vd9();

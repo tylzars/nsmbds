@@ -319,11 +319,11 @@ void UnkStruct_020ccd94::func_ov129_020cd880() {
     }
 }
 
-// non-matching: size, frame: v1 in r4, y in sl, i at [sp, #8] and the mUnk_41c pointer in r9, not v1 in fp, y in r4, i in r5
-// and the pointer in sl (advanced by add sl, sl, #88); v4 in fp, not stored to [sp, #4]; this in r5, the 0x7fff mask in
-// r6 and the constant 1 in r7, not r6, r7 and r8; size 0x2f8 vs 0x2fc
+// non-matching: size, frame: v1 in r4, y in sl, i at [sp, #8] and the mUnk_41c pointer in r9, not v1 in fp, y in r4, i
+// in r5 and the pointer in sl (advanced by add sl, sl, #88); v4 in fp, not stored to [sp, #4]; this in r5, the 0x7fff
+// mask in r6 and the constant 1 in r7, not r6, r7 and r8; size 0x2f8 vs 0x2fc
 void UnkStruct_020ccd94::func_ov129_020cd8f8() {
-    s32 v1 = (s8) (s32) data_ov130_02139600;
+    s32 v1 = (s8) data_ov130_02139600;
     s32 v2;
     s32 v3;
     s32 v4;

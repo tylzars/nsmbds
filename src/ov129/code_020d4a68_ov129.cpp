@@ -138,10 +138,9 @@ void UnkStruct_020d3018::func_ov129_020d4d9c() {
     func_ov129_020d31d8();
 }
 
-s32 UnkStruct_020d3018::func_v19(s32 a) {
+void UnkStruct_020d3018::func_v19(s32 a) {
     func_ov129_020d4d9c();
     mUnk_664 = 0;
-    return 0;
 }
 
 s32 UnkStruct_020d3018::func_vd9() {

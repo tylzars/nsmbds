@@ -287,9 +287,7 @@ void UnkStruct_020f9824::func_ov129_020fc140() {
     mUnk_be8 = 0;
 }
 
-// non-matching: regs: the data_0208b590 address is in r1 and the value in ldrb/bic/strb is in r2, not address in r0 and
-// value in r1; 4 words differ (first +0x3c)
-s32 UnkStruct_020f9824::func_v19(s32 a) {
+void UnkStruct_020f9824::func_v19(s32 a) {
     func_0200e748();
     func_ov129_020fb6d8();
     func_ov129_020fb4e4();

@@ -86,7 +86,7 @@ BOOL UnkStruct_020c5f08::func_ov129_020c9134() {
     return 1;
 }
 
-s32 UnkStruct_020c5f08::func_v19(s32 a) {
+void UnkStruct_020c5f08::func_v19(s32 a) {
     mUnk_358 = 0;
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 9998) {
@@ -259,7 +259,7 @@ void UnkStruct_020c5f08::func_ov129_020c8630() {
         mUnk_358 = 9999;
     }
     mUnk_330 = 0;
-    s32 v1 = (s32) data_ov130_02139600;
+    s32 v1 = data_ov130_02139600;
     if (v1 == 0) {
         mUnk_128 = 1;
     } else if (v1 == 1) {
