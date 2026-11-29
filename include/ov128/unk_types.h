@@ -159,6 +159,8 @@ void func_ov127_020998f8(void);
 void func_ov127_02098e44(UnkStruct_020bb3b4 *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099044(UnkStruct_020bb3b4 *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
+void func_ov127_02099680(s32 a, u8 b);
+extern void *data_ov127_020b56ec[];
 void func_ov130_021231c8(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void *data_ov127_020b4574[];
 
