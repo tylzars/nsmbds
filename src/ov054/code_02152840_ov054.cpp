@@ -29,10 +29,10 @@ BOOL UnkStruct_0216cef8::func_ov054_02153c88() {
     mUnk_378.mUnk_08 = 0x10;
     if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) == 0) {
         mUnk_528 = 0;
-        func_ov054_02154360(this, data_ov054_02171728);
+        func_ov054_02154360(this, &data_ov054_02171728);
     } else {
         mUnk_528 = 1;
-        func_ov054_02154360(this, data_ov054_02171738);
+        func_ov054_02154360(this, &data_ov054_02171738);
     }
     return TRUE;
 }
