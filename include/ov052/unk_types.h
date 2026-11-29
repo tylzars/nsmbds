@@ -75,6 +75,8 @@ public:
     void func_ov052_02155210();
     void func_ov052_021554dc();
     void func_ov052_02155ba8();
+    void func_ov052_02155c9c();
+    void func_ov052_02155cf8();
 
     void func_ov052_021539c8();
     void func_ov052_02153a1c();
@@ -102,7 +104,8 @@ public:
     void func_ov052_0215454c();
     void func_ov052_02155b00();
 
-    /* 05c */ u8 pad_05c[0x8];
+    /* 05c */ s32 mUnk_5c;
+    /* 060 */ u8 pad_060[0x4];
     /* 064 */ u8 mUnk_64;
     /* 065 */ u8 mUnk_65;
     /* 066 */ s8 mUnk_66;

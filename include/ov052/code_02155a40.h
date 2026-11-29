@@ -6,5 +6,3 @@
 #include "ov052/code_021535a0.h"
 
 UnkStruct_0215ae64 *func_ov052_02155d3c(void);
-void func_ov052_02155c9c(void);
-void func_ov052_02155cf8(void);

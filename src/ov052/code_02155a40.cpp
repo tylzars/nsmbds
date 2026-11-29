@@ -4,13 +4,13 @@ UnkStruct_0215ae64 *func_ov052_02155d3c(void) {
     return new UnkStruct_0215ae64();
 }
 
-void func_ov052_02155cf8(void) {
+void UnkStruct_0215ae64::func_ov052_02155cf8() {
     func_02008784(0xc90d, (void *) G2_GetBG2CharPtr());
     func_02008784(0xc90d, (void *) G2S_GetBG1CharPtr());
     func_02008784(0xc920, (void *) HW_DB_OBJ_VRAM);
 }
 
-void func_ov052_02155c9c(void) {
+void UnkStruct_0215ae64::func_ov052_02155c9c() {
     func_02008784(0xc90e, (void *) HW_BG_PLTT);
     func_02008784(0xc910, (void *) HW_OBJ_PLTT);
     func_02066f28((const u32 *) HW_BG_PLTT, (u32 *) HW_DB_BG_PLTT, 0xe0);
