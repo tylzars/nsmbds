@@ -87,7 +87,7 @@ public:
     virtual void func_v27();
     virtual BOOL func_v28();
     virtual void func_v29();
-    virtual void func_v30();
+    virtual BOOL func_v30();
     virtual void func_ov000_0209d9fc();
     virtual void func_v32();
     virtual void func_v33();
