@@ -40,7 +40,7 @@ BOOL UnkStruct_0216ff78::func_v20() {
             Unk02020608 *v1 = func_02020608(0);
             func_02006740();
             mUnk_49c.func_ov010_020f9d2c();
-            mUnk_512 = 1;
+            mUnk_4bc.mUnk_56 = 1;
             func_02012398(0x13a, (Unk02012038 *) &v1->mUnk_5c);
             mUnk_519 = 1;
             mUnk_3e9 = 1;
