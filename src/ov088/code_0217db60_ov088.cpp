@@ -473,3 +473,15 @@ void UnkStruct_021821b4::func_ov088_0217f074() {
         v1++;
     } while (v1 < v2);
 }
+
+Unk02181f44Fn data_ov088_021826a0[6] = {
+    &UnkStruct_02181f44::func_ov088_0217e0e8, &UnkStruct_02181f44::func_ov088_0217e0bc,
+    &UnkStruct_02181f44::func_ov088_0217e054, &UnkStruct_02181f44::func_ov088_0217dfac,
+    &UnkStruct_02181f44::func_ov088_0217df78, &UnkStruct_02181f44::func_ov088_0217df14,
+};
+
+Unk02181f44Fn data_ov088_021826d0[6] = {
+    &UnkStruct_02181f44::func_ov088_0217e0c0, &UnkStruct_02181f44::func_ov088_0217e07c,
+    &UnkStruct_02181f44::func_ov088_0217dfd4, &UnkStruct_02181f44::func_ov088_0217df7c,
+    &UnkStruct_02181f44::func_ov088_0217df3c, &UnkStruct_02181f44::func_ov088_0217de94,
+};
