@@ -42,6 +42,6 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 #include "code_02063894.h"
+#include "ov000/unk_types.h"
 
 
-extern Unk0204ccec *data_ov000_020caa38;

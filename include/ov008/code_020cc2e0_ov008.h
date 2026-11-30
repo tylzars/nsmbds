@@ -24,6 +24,7 @@
 #include "code_01ffef50.h"
 #include "code_0205803c.h"
 #include "code_02066e98.h"
+#include "ov000/unk_types.h"
 
 UnkStruct_020e5830 *func_ov008_020cc604(void);
 UnkStruct_020e5888 *func_ov008_020ccbd8(void);
@@ -40,7 +41,6 @@ extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;
 extern MtxFx43 data_027e0114;
 extern u16 data_ov000_020caa40[];
-extern Unk0204ccec *data_ov000_020caa38;
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
 extern s32 data_02085ac4;

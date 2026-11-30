@@ -29,6 +29,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 #include "code_02063894.h"
+#include "ov000/unk_types.h"
 
 
 void func_ov000_020a3114(void);
@@ -40,4 +41,3 @@ void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
 void func_ov010_020f9a38(void);
 u32 func_ov010_020fb5dc(u32 a, u32 b, u32 c);
 
-extern Unk0204ccec *data_ov000_020caa38;
