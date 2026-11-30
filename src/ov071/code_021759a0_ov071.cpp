@@ -34,10 +34,7 @@ s32 UnkStruct_02179398::func_v9() {
         v3.x = mUnk_5c.x;
         v3.y = mUnk_5c.y;
         v3.z = mUnk_5c.z;
-        UnkStruct_020391f8 v4;
-        v4.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-        v4.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-        v4.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 v4(mUnk_9c);
         v3.y = v3.y + mUnk_554;
         func_ov000_020a04c0(&v3, &v4, 1);
         u32 v5 = 0;

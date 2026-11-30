@@ -20,17 +20,12 @@ s32 UnkStruct_021320d0::func_v3() {
 
 void UnkStruct_021320d0::func_v12() {}
 
-// non-matching: `str r1, [sp, #40]` before the three ldrh/strh pairs, each loading into r1, not after them with the
-// loads into r3, r2 and r2; 7 words differ
 s32 UnkStruct_021320d0::func_v9() {
     UnkStruct_02039208 a;
     a.x = mUnk_5c.x;
     a.y = mUnk_5c.y;
     a.z = mUnk_5c.z;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = mUnk_9c.mUnk_04;
-    b.mUnk_06 = mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b(mUnk_9c);
     if (mUnk_75a != 0) {
         b.mUnk_06 = 0;
         ((UnkStruct_020986e0 *) this)->func_ov000_02099440();

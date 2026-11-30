@@ -70,16 +70,10 @@ s32 UnkStruct_021291d0::func_v6() {
     return 1;
 }
 
-// non-matching: str r0, [sp] and str r3, [sp, #12] before str r1, [sp, #4], and str r3, [sp, #16] after the third strh,
-// not str r1, [sp] and str r0, [sp, #16] before str r3, [sp, #8]; ldrh into r2, r1, ip, not r2, r3, r3; 21 words differ
-// (first +0xc)
 s32 UnkStruct_021291d0::func_v9() {
     if (mUnk_390 != 0) {
         UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + (mUnk_390 >> 1), mUnk_5c.z);
-        UnkStruct_020391f8 v2;
-        v2.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-        v2.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-        v2.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 v2(mUnk_9c);
         func_ov000_020a04c0(&v1, &v2, 1);
         func_01ff9010();
         G3_LoadMtx43(&data_02085b20);
@@ -88,7 +82,6 @@ s32 UnkStruct_021291d0::func_v9() {
     return 1;
 }
 
-// non-matching: ldr r3, [r3, #60] at +0x10, not ldr r3, [r3, #52]; 1 word differs
 s32 UnkStruct_021291d0::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;

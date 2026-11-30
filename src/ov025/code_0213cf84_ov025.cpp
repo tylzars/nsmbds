@@ -15,9 +15,6 @@ void UnkStruct_0213cf84::func_v67() {
     v1->mTexPlttBase = v2 + data_ov025_02141e30;
 }
 
-// non-matching: ldrsh r0, [r4, #160], ldrsh [r4, #162] and ldrsh [r4, #164], not ldrh r2, ldrh r1 and ldrh r1; str r0,
-// [sp, #16] before them, not after the strh r1, [sp, #24]; ldr r1, [sp, #8] after the first ldrsh, not after the ldrb
-// r0, [r4, #978]; 13 words differ (first +0x44)
 s32 UnkStruct_0213cf84::func_v9() {
     if (mUnk_d14 != 3) {
         UnkStruct_020cee34C::func_v9();
@@ -26,10 +23,7 @@ s32 UnkStruct_0213cf84::func_v9() {
         v1.x = mUnk_5c.x;
         v1.y = mUnk_5c.y;
         v1.z = mUnk_5c.z;
-        UnkStruct_020391f8 v2;
-        v2.mUnk_04 = mUnk_9c.mUnk_04;
-        v2.mUnk_06 = mUnk_9c.mUnk_06;
-        v2.mUnk_08 = mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 v2(mUnk_9c);
         if (mUnk_3d2 != 0) {
             v2.mUnk_06 = mUnk_49e;
         }

@@ -123,8 +123,6 @@ UnkStruct_02146884 *func_ov040_02144e20(void) {
 // `str r1, [r4, #1240]` store; 3 words fewer (size 0x94 vs 0xa0 for D1, 0x9c vs 0xa8 for D0)
 UnkStruct_021469c4::~UnkStruct_021469c4() {}
 
-// non-matching: `str r2, [sp, #16]` at +0x48 before the three ldrh/strh pairs, not after them, with the pairs using r2
-// where ip, r3 and r3 are used; 7 words differ
 s32 UnkStruct_021469c4::func_v9() {
     if (mUnk_536 != 0) {
         func_ov040_021450e0();
@@ -132,10 +130,7 @@ s32 UnkStruct_021469c4::func_v9() {
         a.x = mUnk_5c.x;
         a.y = mUnk_5c.y;
         a.z = mUnk_5c.z;
-        UnkStruct_020391f8 b;
-        b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-        b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-        b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 b(mUnk_9c);
         a.y = a.y + 0xc000;
         func_ov000_02099440();
         func_ov000_020a04c0(&a, &b, 1);

@@ -12,20 +12,14 @@ static inline BOOL func_ov010_020e8410_inline(Unk02020608 *a) {
     return a->mUnk_7ac == 3;
 }
 
-// non-matching: str r1, [sp, #16] at +0x1c before the three strh, not str r3, [sp, #16] at +0x5c after them; ldrsh r3,
-// [r4, #96] with strh r3, [sp, #20] per halfword, not ldrh lr, [r4, #96] and ldrh ip, [r4, #98]; 19 words differ (first
-// +0x10)
 void UnkStruct_020e82cc::func_v3(s32 a) {
     UnkStruct_020e73e0 *v1 = (UnkStruct_020e73e0 *) a;
     UnkStruct_02039208 v2;
-    UnkStruct_020391f8 v3;
     UnkStruct_02039208 *p = &v1->mUnk_2c;
     v2.x = p->x;
     v2.y = p->y;
     v2.z = p->z;
-    v3.mUnk_04 = v1->mUnk_5c.mUnk_04;
-    v3.mUnk_06 = v1->mUnk_5c.mUnk_06;
-    v3.mUnk_08 = v1->mUnk_5c.mUnk_08;
+    UnkStruct_020391f8 v3(v1->mUnk_5c);
     func_ov000_020a04c0(&v2, &v3, 1);
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     func_02044888(&data_0208b6e8, v3.mUnk_06);
@@ -199,20 +193,14 @@ BOOL UnkStruct_020e73e0::func_ov010_020e8930() {
     return 1;
 }
 
-// non-matching: str r1, [sp, #16] at +0x1c before the three strh, not str r3, [sp, #16] at +0x5c after them; ldrsh r3,
-// [r4, #96] with strh r3, [sp, #20] per halfword, not ldrh lr, [r4, #96] and ldrh ip, [r4, #98]; 19 words differ (first
-// +0x10)
 void UnkStruct_020e8aec::func_v3(s32 a) {
     UnkStruct_020e73e0 *v1 = (UnkStruct_020e73e0 *) a;
     UnkStruct_02039208 v2;
-    UnkStruct_020391f8 v3;
     UnkStruct_02039208 *p = &v1->mUnk_2c;
     v2.x = p->x;
     v2.y = p->y;
     v2.z = p->z;
-    v3.mUnk_04 = v1->mUnk_5c.mUnk_04;
-    v3.mUnk_06 = v1->mUnk_5c.mUnk_06;
-    v3.mUnk_08 = v1->mUnk_5c.mUnk_08;
+    UnkStruct_020391f8 v3(v1->mUnk_5c);
     func_ov000_020a04c0(&v2, &v3, 1);
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     func_02044888(&data_0208b6e8, v3.mUnk_06);
@@ -316,20 +304,14 @@ BOOL UnkStruct_020e73e0::func_ov010_020e8df4() {
     return 1;
 }
 
-// non-matching: str r1, [sp, #16] at +0x1c before the three strh, not str r3, [sp, #16] at +0x5c after them; ldrsh r3,
-// [r4, #96] with strh r3, [sp, #20] per halfword, not ldrh lr, [r4, #96] and ldrh ip, [r4, #98]; 19 words differ (first
-// +0x10)
 void UnkStruct_020e8f90::func_v3(s32 a) {
     UnkStruct_020e73e0 *v1 = (UnkStruct_020e73e0 *) a;
     UnkStruct_02039208 v2;
-    UnkStruct_020391f8 v3;
     UnkStruct_02039208 *p = &v1->mUnk_2c;
     v2.x = p->x;
     v2.y = p->y;
     v2.z = p->z;
-    v3.mUnk_04 = v1->mUnk_5c.mUnk_04;
-    v3.mUnk_06 = v1->mUnk_5c.mUnk_06;
-    v3.mUnk_08 = v1->mUnk_5c.mUnk_08;
+    UnkStruct_020391f8 v3(v1->mUnk_5c);
     func_ov000_020a04c0(&v2, &v3, 1);
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     func_02044888(&data_0208b6e8, v3.mUnk_06);

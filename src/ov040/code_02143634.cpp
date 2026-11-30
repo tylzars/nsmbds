@@ -156,18 +156,13 @@ UnkStruct_02146734 *func_ov040_02143b4c(void) {
 
 UnkStruct_02146884::~UnkStruct_02146884() {}
 
-// non-matching: `str r3, [sp, #16]` at +0x48 before the three ldrh/strh pairs, not after them, with the pairs using r3
-// where ip, r5 and r5 are used; 7 words differ
 s32 UnkStruct_02146884::func_v9() {
     if (mUnk_569 != 0) {
         UnkStruct_02039208 a;
         a.x = mUnk_5c.x;
         a.y = mUnk_5c.y;
         a.z = mUnk_5c.z;
-        UnkStruct_020391f8 b;
-        b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-        b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-        b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 b(mUnk_9c);
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);
         func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);

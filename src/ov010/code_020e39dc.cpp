@@ -380,10 +380,7 @@ void UnkStruct_020e6334::func_ov010_020e4710() {
     if (v1 >= 8) {
         v1 = 0;
     }
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_6c.mUnk_04;
-    b.mUnk_06 = *(u16 *) &mUnk_6c.mUnk_06;
-    b.mUnk_08 = *(u16 *) &mUnk_6c.mUnk_08;
+    UnkStruct_020391f8 b(mUnk_6c);
     s32 i;
     UnkStruct_020e6320 *v2 = mUnk_144;
     for (i = 0; i < mUnk_90; i++) {
