@@ -1,4 +1,5 @@
 #include "ov052/code_02152cbc.h"
+#include "ov000/code_020a3cc0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -14,7 +15,7 @@ void func_ov052_02152cbc(UnkStruct_020a1d3c *a) {
     u32 v1 = a->mUnk_08;
     s32 v2 = ((u16 *) &v1)[1];
     func_ov000_0209da00();
-    ((void (*)(s32)) func_ov000_020ae384)(data_ov000_020cad40);
+    func_ov000_020ae384(data_ov000_020cad40);
     if (data_02085a5c != 0) {
         v2 = func_0201fbfc(v2);
     }
@@ -157,7 +158,7 @@ void func_ov052_02152cbc(UnkStruct_020a1d3c *a) {
     }
     data_02085a98 = v15;
     func_ov000_020a03ac(v15);
-    ((void (*)(s32)) func_ov000_020a3d78)(v15);
+    func_ov000_020a3d78(v15);
     func_0201d708(v15);
     func_ov000_020acce4(v15);
     func_ov010_020ce60c(data_0208b0a0[data_02085a7c]->mUnk_12);

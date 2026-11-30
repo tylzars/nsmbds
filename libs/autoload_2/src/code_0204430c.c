@@ -135,7 +135,7 @@ void func_02044b20(s32 a, void *b) {
     func_02044d94(a, b);
 }
 
-void func_02044b14(void) {
+void func_02044b14(u32 a) {
     func_02044cc8();
 }
 
@@ -146,7 +146,7 @@ void *func_02044af8(s32 a, void *b, u32 c) {
     return b;
 }
 
-void func_02044ad8(void) {
+void func_02044ad8(u32 a, u32 b) {
     data_0208b720 = func_02045338();
 }
 

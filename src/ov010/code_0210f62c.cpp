@@ -69,7 +69,7 @@ BOOL func_ov010_0210f77c(Unk02020608 *a) {
     return 0;
 }
 
-s32 func_ov010_0210f858(Unk02020608 *a) {
+s32 func_ov010_0210f858(Unk02020608 *a, s32 b) {
     if (((UnkStruct_020a6c28 *) &a->mUnk_1d0)->func_ov000_020a6c68() != 0) {
         if (a->mUnk_7bf == 1) {
             return a->mUnk_6bc->mUnk_18 * data_ov011_0212e230[func_ov000_020a7fd4((UnkStruct_020a6c28 *) &a->mUnk_1d0)];

@@ -72,7 +72,7 @@ void func_02023544(void) {
     if (a == 0) {
         func_02012744();
     }
-    ((void (*)(u32, u32)) func_02044ad8)(0x3b000, 0);
+    func_02044ad8(0x3b000, 0);
     func_02023e6c();
     func_02043d10();
     data_0208fb98 = (Unk0201f3a4B **) data_0203997c;

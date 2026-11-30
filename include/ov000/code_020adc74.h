@@ -70,8 +70,8 @@ extern s32 *data_ov000_020cad20;
 extern Unk020c356cFn data_ov000_020cae80[3];
 
 void func_ov000_020adc74(Unk020bbbdcA *a, Unk020bbbdcD *b, u16 c);
-void func_ov000_020adff0(void);
-void func_ov000_020ae384(void);
+void func_ov000_020adff0(s32 a);
+void func_ov000_020ae384(s32 a);
 void func_ov000_020ae454(Unk020bbbdcA *a, s32 b);
 s32 func_ov000_020ae4e0(s32 a, s32 b, s32 c, s32 d);
 s32 func_ov000_020ae50c(s32 a, s32 b, s32 c);

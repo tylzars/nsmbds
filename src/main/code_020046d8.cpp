@@ -110,7 +110,7 @@ void func_02004f3c(void) {
     func_0202176c();
     func_02010444(2);
     func_0204c8fc();
-    ((void (*)(u32, u32)) func_02044ad8)(0x38000, 0);
+    func_02044ad8(0x38000, 0);
     func_0200a9d0();
     func_02006cf4();
     func_0200e508();

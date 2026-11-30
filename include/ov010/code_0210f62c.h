@@ -41,7 +41,7 @@ extern u32 data_ov011_0212e248[];
 void func_ov010_0210f62c(Unk02020608 *a);
 void func_ov010_0210f688(Unk02020608 *a, s32 b, s32 c, s32 d);
 BOOL func_ov010_0210f77c(Unk02020608 *a);
-s32 func_ov010_0210f858(Unk02020608 *a);
+s32 func_ov010_0210f858(Unk02020608 *a, s32 b);
 void func_ov010_0210f8c0(Unk02020608 *a, s32 b);
 BOOL func_ov010_0210f8f8(Unk02020608 *a);
 BOOL func_ov010_0210f9f8(Unk02020608 *a);

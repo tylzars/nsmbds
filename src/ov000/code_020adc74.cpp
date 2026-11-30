@@ -100,7 +100,7 @@ void func_ov000_020adc74(Unk020bbbdcA *a, Unk020bbbdcD *b, u16 c) {
     g->mUnk_06 += 0x60;
 }
 
-void func_ov000_020adff0(void) {
+void func_ov000_020adff0(s32 a) {
     u8 *r;
     u16 i;
     void *p;
@@ -178,7 +178,7 @@ void func_ov000_020adff0(void) {
     data_ov000_020cad04 = 0;
 }
 
-void func_ov000_020ae384(void) {
+void func_ov000_020ae384(s32 a) {
     func_02060d78(1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x08000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x07000000;

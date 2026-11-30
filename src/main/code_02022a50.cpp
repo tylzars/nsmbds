@@ -154,7 +154,7 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
     if (func_0200565c() == 0 && !func_02022c3c_inline()) {
         u32 h = data_0208b72c;
         s32 v = mUnk_04->mUnk_18;
-        ((void (*)(u32)) func_02044b14)(h);
+        func_02044b14(h);
         func_02044e20((struct Unk02044cc8 *) h, (s32) mUnk_04, v);
     }
     if (func_0200565c() == 0 && (data_02085abc & 0x40) != 0 && func_02022d98(data_02085a94) != NULL) {
@@ -198,7 +198,7 @@ void UnkStruct_02023180::func_02022cb4() {
     func_0204f614((struct Unk0204f4e0M *) mUnk_10);
     b = mUnk_08->mUnk_18;
     c = data_0208b72c;
-    ((void (*)(u32)) func_02044b14)(c);
+    func_02044b14(c);
     func_02044e20((struct Unk02044cc8 *) c, (s32) mUnk_08, b);
 }
 

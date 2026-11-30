@@ -1,4 +1,5 @@
 #include "ov054/code_0215e46c_ov054.h"
+#include "ov000/code_020a3cc0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -159,7 +160,7 @@ void func_ov054_0215e46c(UnkStruct_020a1d3c *a) {
     }
     data_02085a98 = v13;
     func_ov000_020a03ac(v13);
-    ((void (*)(s32)) func_ov000_020a3d78)(v13);
+    func_ov000_020a3d78(v13);
     func_0201d708(v13);
     func_ov000_020acce4(v13);
     func_ov010_020ce60c(data_0208b0a0[data_02085a7c]->mUnk_12);

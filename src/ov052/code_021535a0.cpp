@@ -384,7 +384,7 @@ void func_ov052_021535a0(void) {
     func_0200b83c(0xb);
     func_ov000_020a1758();
     data_02087710 = (Unk02087710 *) data_02087700;
-    ((void (*)(s32)) func_ov000_020adff0)(data_020cad40);
+    func_ov000_020adff0(data_020cad40);
     func_020232f8((Unk02022cb4 *) func_020087f0(0x6cd));
     data_020ca8d4 = func_02009c64(0xc00e0797, 0);
     data_020ca8cc = func_02009c64(func_02017190(4), 0);
