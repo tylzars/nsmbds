@@ -150,7 +150,7 @@ s32 UnkStruct_021261d4::func_v41() {
     mUnk_cc.y = 0x3800;
     mUnk_cc.z = 0;
     mUnk_473 = 0;
-    func_ov010_020e0558(data_ov010_0212609c);
+    return func_ov010_020e0558(data_ov010_0212609c);
 }
 
 // non-matching: ldr r2, [r6, #100] and subeq r0, r2, #24576 use r2, not r3; the ldrh/strh pairs use r0 each, not r2,

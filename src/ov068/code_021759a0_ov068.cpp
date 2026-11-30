@@ -65,7 +65,7 @@ s32 UnkStruct_02179194::func_v41() {
     mUnk_cc.x = data_ov000_020c4ed4[mUnk_2bd] >> 1;
     mUnk_cc.y = 0x3800;
     mUnk_cc.z = 0;
-    func_ov068_021774b8(data_ov068_021790c8, 1);
+    return func_ov068_021774b8(data_ov068_021790c8, 1);
 }
 
 s32 UnkStruct_02179194::func_v3() {

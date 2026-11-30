@@ -410,7 +410,7 @@ s32 UnkStruct_02125b80::func_v0() {
 }
 
 s32 UnkStruct_02125b80::func_v15() {
-    mUnk_3f4->func_ov010_020f9620();
+    return mUnk_3f4->func_ov010_020f9620();
 }
 
 BOOL func_ov010_020dc7c4(void) {

@@ -97,7 +97,7 @@ s32 UnkStruct_021291d0::func_v0() {
 }
 
 s32 UnkStruct_021291d0::func_v15() {
-    func_ov010_020f6640(mUnk_18c.mUnk_00);
+    return func_ov010_020f6640(mUnk_18c.mUnk_00);
 }
 
 UnkStruct_021291d0::~UnkStruct_021291d0() {}

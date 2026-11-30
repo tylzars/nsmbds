@@ -405,7 +405,7 @@ void func_ov009_020d58ac(void *a) {
 }
 
 s32 UnkStruct_020d52d0::func_v0() {
-    func_v13(0x80, data_0208b720);
+    return func_v13(0x80, data_0208b720);
 }
 
 UnkStruct_020d52d0 *func_ov009_020d5958(void) {
@@ -518,7 +518,7 @@ void func_ov009_020d5cd8(void *a) {
 }
 
 s32 UnkStruct_020d598c::func_v0() {
-    func_v13(0x40, data_0208b720);
+    return func_v13(0x40, data_0208b720);
 }
 
 UnkStruct_020d598c *func_ov009_020d5d58(void) {

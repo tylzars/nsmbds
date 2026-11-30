@@ -278,7 +278,7 @@ s32 UnkStruct_021759a0::func_v41() {
     func_ov000_020a4658(&mUnk_120);
     mUnk_dc.y = -0x1000;
     func_v62(data_ov067_021766c8[mUnk_3e2], 0x1800, -0x100, 0);
-    func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+    return func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
 }
 
 void UnkStruct_021759a0::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {

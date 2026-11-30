@@ -229,7 +229,7 @@ void UnkStruct_ov080_021799c0::func_ov080_0217b3cc() {
 
 s32 UnkStruct_ov080_021799c0::func_v41() {
     UnkStruct_020986e0::func_v41();
-    func_ov080_0217b38c();
+    return func_ov080_0217b38c();
 }
 
 void UnkStruct_ov080_021799c0::func_v51() {
