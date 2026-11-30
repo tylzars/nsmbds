@@ -6,7 +6,7 @@ BOOL UnkStruct_020c8224::func_ov128_020c5bcc(UnkStruct_020391e8 *a, UnkStruct_02
     mUnk_25ed = 0;
     mUnk_25ec = 1;
     mUnk_25d8 = *a;
-    func_ov127_02099044(this, a->mUnk_04, a->mUnk_08, b->mUnk_04, b->mUnk_08, mUnk_36e8, 1);
+    func_ov127_02099044(a->mUnk_04, a->mUnk_08, b->mUnk_04, b->mUnk_08, mUnk_36e8, 1);
     mUnk_25ec = 0;
     return mUnk_25ed;
 }

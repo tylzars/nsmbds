@@ -277,7 +277,7 @@ void UnkStruct_0211baac::func_ov129_02114414() {
                         v12 = v6;
                         v13 = v7;
                     }
-                    func_ov127_02099044(this, v8, v9, v12, v13, 2, 4);
+                    func_ov127_02099044(v8, v9, v12, v13, 2, 4);
                     mUnk_29f8[i].mUnk_0 = v6;
                     mUnk_29f8[i].mUnk_2 = v7;
                     mUnk_29e4 = func_ov130_02123120(mUnk_29e4, 1, 319, 2, 0,

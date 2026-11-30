@@ -68,7 +68,7 @@ BOOL UnkStruct_020c5f08::func_ov129_020c7574(UnkStruct_020391e8 *a, UnkStruct_02
     mUnk_213 = 0;
     mUnk_212 = 1;
     func_ov129_020c7574_inline(&mUnk_1f4, a->mUnk_04, a->mUnk_08);
-    func_ov127_02099044(this, a->mUnk_04, a->mUnk_08, b->mUnk_04, b->mUnk_08, mUnk_354, 1);
+    func_ov127_02099044(a->mUnk_04, a->mUnk_08, b->mUnk_04, b->mUnk_08, mUnk_354, 1);
     mUnk_212 = 0;
     return mUnk_213;
 }

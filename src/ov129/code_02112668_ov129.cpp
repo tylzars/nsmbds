@@ -155,7 +155,7 @@ void UnkStruct_02110428::func_ov129_02112b6c() {
             v1 = 1;
         }
         if (v1 == 0) {
-            func_ov127_02099044(this, mUnk_abc, mUnk_ac0, mUnk_ab4, mUnk_ab8, 0, 8);
+            func_ov127_02099044(mUnk_abc, mUnk_ac0, mUnk_ab4, mUnk_ab8, 0, 8);
             mUnk_ac4 = func_ov130_02123120(mUnk_ac4, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mUnk_ab4 << 12), 0);
         }
     }

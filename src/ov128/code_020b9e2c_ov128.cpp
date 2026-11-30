@@ -105,13 +105,13 @@ void UnkStruct_020bb3b4::func_v5(s32 a) {
         }
         func_020090d0(data_0208fb98[mUnk_0c]->mUnk_10);
     }
-    UnkStruct_ov128_02099be0D::func_v5(a);
+    UnkStruct_02099be0::func_v5(a);
 }
 
 void UnkStruct_020bb3b4::func_v2(s32 a) {
     func_v35(a);
     func_ov127_02098df8();
-    UnkStruct_ov128_02099be0D::func_v2(a);
+    UnkStruct_02099be0::func_v2(a);
 }
 
 s32 UnkStruct_020bb3b4::func_v1() {

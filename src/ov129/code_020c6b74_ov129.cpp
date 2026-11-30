@@ -64,7 +64,7 @@ void UnkStruct_020c5f08::func_ov129_020c6b74() {
                     mUnk_324[i] = 1;
                     continue;
                 }
-                func_ov127_02099044(this, v1, v2, mUnk_1c4[i].mUnk_04, mUnk_1c4[i].mUnk_08, mUnk_354, 1);
+                func_ov127_02099044(v1, v2, mUnk_1c4[i].mUnk_04, mUnk_1c4[i].mUnk_08, mUnk_354, 1);
                 if (mUnk_324[i] == 1) {
                     mUnk_328 = func_ov130_02123120(mUnk_328, 1, 109, 4, 0, 0,
                                                    func_ov130_02123200(mUnk_1c4[i].mUnk_04 << 12), 0);
@@ -231,16 +231,16 @@ void UnkStruct_020c5f08::func_ov129_020c6b74() {
                 if (v14 == 0) {
                     func_ov129_020c6334();
                     mUnk_210 = 1;
-                    func_ov127_02099044(this, v10.mUnk_04, v10.mUnk_08, v11.mUnk_04, v11.mUnk_08, mUnk_354, 1);
+                    func_ov127_02099044(v10.mUnk_04, v10.mUnk_08, v11.mUnk_04, v11.mUnk_08, mUnk_354, 1);
                     if (v10.mUnk_04 < v11.mUnk_04) {
-                        func_ov127_02099044(this, v10.mUnk_04 - 1, v10.mUnk_08, v10.mUnk_04 - 1, v10.mUnk_08, mUnk_354,
+                        func_ov127_02099044(v10.mUnk_04 - 1, v10.mUnk_08, v10.mUnk_04 - 1, v10.mUnk_08, mUnk_354,
                                             1);
-                        func_ov127_02099044(this, v11.mUnk_04 + 1, v11.mUnk_08, v11.mUnk_04 + 1, v11.mUnk_08, mUnk_354,
+                        func_ov127_02099044(v11.mUnk_04 + 1, v11.mUnk_08, v11.mUnk_04 + 1, v11.mUnk_08, mUnk_354,
                                             1);
                     } else {
-                        func_ov127_02099044(this, v10.mUnk_04 + 1, v10.mUnk_08, v10.mUnk_04 + 1, v10.mUnk_08, mUnk_354,
+                        func_ov127_02099044(v10.mUnk_04 + 1, v10.mUnk_08, v10.mUnk_04 + 1, v10.mUnk_08, mUnk_354,
                                             1);
-                        func_ov127_02099044(this, v11.mUnk_04 - 1, v11.mUnk_08, v11.mUnk_04 - 1, v11.mUnk_08, mUnk_354,
+                        func_ov127_02099044(v11.mUnk_04 - 1, v11.mUnk_08, v11.mUnk_04 - 1, v11.mUnk_08, mUnk_354,
                                             1);
                     }
                     mUnk_210 = 0;

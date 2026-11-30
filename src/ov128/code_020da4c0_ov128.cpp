@@ -402,7 +402,7 @@ void UnkStruct_020db350::func_ov128_020db024() {
     }
 }
 
-BOOL UnkStruct_020db350::func_v21() {
+void UnkStruct_020db350::func_v21() {
     func_ov128_020bfadc(mUnk_33b1);
 }
 

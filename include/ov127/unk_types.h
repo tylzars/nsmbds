@@ -60,17 +60,18 @@ public:
     virtual void func_v2(s32 a);
     virtual void func_v5(s32 a);
     virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v19();
-    virtual s32 func_v20();
+    virtual void func_v19(s32 a);
+    virtual s32 func_v20(s32 a);
     virtual void func_v21();
-    virtual void func_v22() = 0;
-    virtual void func_v23() = 0;
+    virtual s32 func_v22() = 0;
+    virtual s32 func_v23() = 0;
     virtual s32 func_v24() = 0;
-    virtual void func_v25() = 0;
+    virtual s32 func_v25() = 0;
     virtual void func_v26() = 0;
     virtual s32 func_v27() = 0;
+    virtual s32 func_v28() = 0;
 
-    void func_ov127_02098c8c();
+    void func_ov127_02098c8c(s32 a);
     void func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
     void func_ov127_020992bc(u8 a, s32 b, s32 c);
 

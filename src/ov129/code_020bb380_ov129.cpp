@@ -12,7 +12,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     if (func_ov129_020bb58c() != 0) {
         ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[3])(data_0208b614, 30, 0);
         func_ov127_020996ac(47);
-        func_ov127_02098c8c(a, mUnk_20);
+        a->func_ov127_02098c8c(mUnk_20);
         mUnk_24 = 0;
         mUnk_20 = -1;
         mUnk_28 = 0;
@@ -30,7 +30,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     }
     ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[3])(data_0208b614, 30, 0);
     func_ov127_020996ac(47);
-    func_ov127_02098c8c(a, mUnk_20);
+    a->func_ov127_02098c8c(mUnk_20);
     mUnk_24 = 0;
     mUnk_20 = -1;
     mUnk_28 = 0;

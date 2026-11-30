@@ -335,14 +335,14 @@ void UnkStruct_020b9698::func_v5(s32 a) {
     if (a == 2) {
         func_ov127_020996ac(47);
     }
-    UnkStruct_ov129_02099be0D::func_v5(a);
+    UnkStruct_02099be0::func_v5(a);
 }
 
 void UnkStruct_020b9698::func_v2(s32 a) {
     if (a == 2) {
         func_ov127_02098df8();
     }
-    UnkStruct_ov129_02099be0D::func_v2(a);
+    UnkStruct_02099be0::func_v2(a);
 }
 
 s32 UnkStruct_020b9698::func_v1() {
@@ -381,7 +381,7 @@ void UnkStruct_020b9698::func_v29() {
     func_02024bec(0x14f, 0, 0);
 }
 
-void UnkStruct_020b9698::func_v26(s32 a, s32 b, s32 c) {
+void UnkStruct_020b9698::func_v26() {
     func_02024bec(data_ov130_02137de4, 0, 0);
 }
 

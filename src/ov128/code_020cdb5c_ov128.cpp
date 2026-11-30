@@ -1,6 +1,6 @@
 #include "ov128/code_020cdb5c_ov128.h"
 
-BOOL UnkStruct_020cbb68::func_v21() {
+void UnkStruct_020cbb68::func_v21() {
     s32 a = mUnk_a8;
     if (a < 5) {
         a = 1;

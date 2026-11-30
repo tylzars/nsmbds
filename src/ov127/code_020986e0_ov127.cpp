@@ -187,15 +187,14 @@ void UnkStruct_02099be0::func_v2(s32 a) {
 
 void UnkStruct_02099be0::func_v21() {}
 
-s32 UnkStruct_02099be0::func_v20() {
+s32 UnkStruct_02099be0::func_v20(s32 a) {
     return 1;
 }
 
-void UnkStruct_02099be0::func_v19() {}
+void UnkStruct_02099be0::func_v19(s32 a) {}
 
-// non-matching: the vtable load, the ldr #76 and the blx use r1, not r2; 3 words differ (first +0x8)
-void UnkStruct_02099be0::func_ov127_02098c8c() {
-    func_v19();
+void UnkStruct_02099be0::func_ov127_02098c8c(s32 a) {
+    func_v19(a);
 }
 
 s32 func_ov127_02098ca8(void) {
