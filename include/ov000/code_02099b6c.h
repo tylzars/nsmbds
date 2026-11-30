@@ -12,6 +12,7 @@
 class UnkStruct_0209a0f4;
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
+class UnkStruct_020391f8;
 class UnkStruct_020986e0;
 class UnkStruct_02098c78;
 
@@ -120,9 +121,9 @@ public:
     virtual void func_v44();
     virtual BOOL func_v45(s32 a);
     virtual void func_v46();
-    virtual void func_v47();
+    virtual void func_v47(s32 a, UnkStruct_020391f8 *b, UnkStruct_02039208 *c);
     virtual void func_v48();
-    virtual void func_v49();
+    virtual BOOL func_v49();
     virtual void func_v50();
     virtual void func_v51();
     virtual UnkStruct_02039208 func_v52();
