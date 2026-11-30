@@ -1,0 +1,14 @@
+#include "ov053/code_0215cc60_ov053.h"
+
+Unk02044cc8 *func_ov053_0215cc60(void) {
+    return data_ov000_020caa28;
+}
+
+void func_ov053_0215cc70(void) {
+    func_02045134(data_ov000_020caa28);
+    data_ov000_020caa28 = 0;
+}
+
+void func_ov053_0215cc9c(void) {
+    data_ov000_020caa28 = (Unk02044cc8 *) func_0204540c(data_ov053_0215cce0, 0x2a800);
+}
