@@ -50,7 +50,6 @@ public:
     void func_0201325c();
     UnkStruct_0201325c *func_0201311c();
     UnkStruct_0201325c *func_0201313c();
-    BOOL func_02024ddc();
     s32 func_0204cac0();
     void func_0204cc04();
     UnkStruct_0201325c *func_0204d078();

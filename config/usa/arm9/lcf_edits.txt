@@ -14636,7 +14636,7 @@ alias func_02024c2c _ZN18UnkStruct_0203d2d08func_v10Ev 0
 alias func_02024c4c _ZN18UnkStruct_0203d2d07func_v8Ei 0
 alias func_02024c54 _ZN18UnkStruct_0203d2d07func_v7Ev 0
 alias func_02024d90 _ZN18UnkStruct_0203d2d07func_v5Ei 0
-alias func_02024ddc _ZN18UnkStruct_0201325c13func_02024ddcEv 0
+alias func_02024ddc _ZN18UnkStruct_0203d2d07func_v4Ev 0
 alias func_02024e0c _ZN18UnkStruct_0203d2d07func_v2Ei 0
 alias func_02024e2c _ZN18UnkStruct_0203d2d07func_v1Ev 0
 alias func_02024e50 _ZN18UnkStruct_0203d2d013func_02024e50Ev 0

@@ -66,7 +66,7 @@ void UnkStruct_0203d2d0::func_v2(s32 b) {
     UnkStruct_0203bce0::func_v2(b);
 }
 
-BOOL UnkStruct_0201325c::func_02024ddc() {
+s32 UnkStruct_0203d2d0::func_v4() {
     if (UnkStruct_0201325c::func_v4() == 0) {
         return 0;
     }
