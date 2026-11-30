@@ -1,4 +1,5 @@
 #include "ov020/code_02130428_ov020.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     if (a == b) {

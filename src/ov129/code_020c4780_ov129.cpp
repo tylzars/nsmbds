@@ -1,4 +1,5 @@
 #include "ov129/code_020c4780_ov129.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline void func_ov129_020c4780_inline(UnkStruct_02039208 *a, Vec3 *b) {
     VEC_Subtract((Vec3 *) (Unk02039208A *) a, b, (Vec3 *) (Unk02039208A *) a);

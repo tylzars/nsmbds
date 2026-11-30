@@ -1,4 +1,5 @@
 #include "ov128/code_020cdf2c_ov128.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: no mov r0, sl before the bl at +0x14; no mov r9, #44 or add r9, r9, #40 in the loop, c in r9, not r8;
 // the constant in fp is stored by str fp, [sp, #4] in each iteration, not loaded by ldr r2 before the first call and

@@ -1,4 +1,5 @@
 #include "ov019/code_02131aec_ov019.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov019_02131c54_inline(Unk0213746cFn *a, Unk0213746cFn *b) {
     return *a == *b;

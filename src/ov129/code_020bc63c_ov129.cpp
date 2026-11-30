@@ -1,4 +1,5 @@
 #include "ov129/code_020bba38_ov129.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: order: after `subs r2, r1, #128` the C copies it with `mov r3, r2` and negates with `rsbmi r3, r2, #0`,
 // then `sub r1, r0, #56` into r1, not `rsbmi r2, r2, #0` in place and `sub r3, r0, #56` before `cmp r2, #72`; 46 words

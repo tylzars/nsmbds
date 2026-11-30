@@ -1,4 +1,5 @@
 #include "ov129/code_02100d04_ov129.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: size, frame: one ldrb r1, [r0, r4, lsl #2] with lsl r2, r4, #2 before it and the later cmp r1, #0
 // reusing r1, not ldrb r0 with lsl r1, r4, #2, and a second ldr r1, [pc] and ldrb r1, [r1, r2] before that cmp; size

@@ -1,4 +1,5 @@
 #include "ov128/code_020d3a94_ov128.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 BOOL UnkStruct_020d0eac::func_vd3() {
     func_ov128_020b92a0();

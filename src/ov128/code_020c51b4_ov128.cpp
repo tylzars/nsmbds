@@ -1,4 +1,5 @@
 #include "ov128/code_020c51b4_ov128.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline s32 func_ov128_020c51b4_inline(s32 a) {
     return a < 0 ? -a : a;

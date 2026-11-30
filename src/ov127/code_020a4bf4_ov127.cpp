@@ -1,4 +1,5 @@
 #include "ov127/code_020a4bf4_ov127.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 Unk020b882c data_ov127_020b882c[3];
 

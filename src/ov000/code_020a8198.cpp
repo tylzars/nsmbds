@@ -1,4 +1,5 @@
 #include "ov000/code_020a8198.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 u32 UnkStruct_020a94c8::func_ov000_020a92c0(Unk020a94c8D *a) {
     s32 c;

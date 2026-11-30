@@ -1,5 +1,6 @@
 #include "ov129/code_020c5748_ov129.h"
 #include "main/code_02023f80.h"
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline s32 func_ov129_020c6b74_inline(s32 a) {
     if (a < 0) {
