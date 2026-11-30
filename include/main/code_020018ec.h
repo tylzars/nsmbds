@@ -29,7 +29,8 @@ struct UnkStruct_020018ec {
 
 extern u8 data_0208b594;
 extern u8 data_0208b590;
-extern u16 data_0208b658[];
+class UnkStruct_02023920;
+extern UnkStruct_02023920 data_0208b658;
 extern u8 data_ov001_020cebc4;
 extern u32 data_02085ad4[];
 extern s32 data_02039678;
@@ -307,7 +308,9 @@ public:
     /* 0x0c */ u16 mUnk_0c;
     /* 0x0e */ u8 pad_00e;
     /* 0x0f */ u8 mUnk_0f;
-    /* 0x10 */ u8 pad_010[0x4c];
+    /* 0x10 */ u8 pad_010[0x3];
+    /* 0x13 */ u8 mUnk_13;
+    /* 0x14 */ u8 pad_014[0x48];
 };
 
 class UnkStruct_0203bce0 : public UnkStruct_0201325c {

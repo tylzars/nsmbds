@@ -1,4 +1,5 @@
 #include "main/code_020018ec.h"
+#include "main/code_02025f50.h"
 #include "registers.h"
 
 BOOL func_020018ec(UnkStruct_020018ec *a) {
@@ -15,7 +16,7 @@ BOOL func_020018ec(UnkStruct_020018ec *a) {
     a->mUnk_6c = 0;
     a->mUnk_66 = 0;
     func_02006674(1);
-    data_0208b658[6] = 0;
+    data_0208b658.mUnk_0c = 0;
     func_02024ad0(&a->mUnk_70);
     data_ov001_020cebc4 = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
     return TRUE;

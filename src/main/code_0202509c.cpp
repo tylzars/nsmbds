@@ -1,4 +1,5 @@
 #include "main/code_0202509c.h"
+#include "main/code_02025f50.h"
 
 inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
@@ -92,7 +93,7 @@ BOOL UnkStruct_0202509c::func_v0() {
     func_020246f4();
     func_020246d0();
     mUnk_6c = 0;
-    data_0208b658[6] = 0x7fff;
+    data_0208b658.mUnk_0c = 0x7fff;
     func_02018ac0();
     func_02018a3c(G2_GetBG0CharPtr(), 0, 15, G2_GetBG0ScrPtr(), 0x264, 24, 4);
     func_0201846c(0x97, 0, 0, 1, 0);

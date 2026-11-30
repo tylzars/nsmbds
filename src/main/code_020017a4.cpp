@@ -1,0 +1,12 @@
+#include "main/code_020017a4.h"
+#include "main/code_02023370.h"
+
+#pragma thumb on
+s32 func_020017b0(void) {
+    return func_0202367c(10, 60);
+}
+
+s32 func_020017a4(void) {
+    return func_0202367c(11, 120);
+}
+#pragma thumb off

@@ -27,6 +27,8 @@ inline UnkStruct_02126a38::UnkStruct_02126a38() {}
 
 inline UnkStruct_02139140::UnkStruct_02139140() {}
 
+inline UnkStruct_0203d054::UnkStruct_0203d054() {}
+
 inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
     mUnk_04 = 0;
     mUnk_08 = 0;

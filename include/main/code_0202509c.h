@@ -19,7 +19,8 @@ extern u16 data_0208883c;
 extern u16 data_02137de4;
 extern u8 data_0208b594;
 extern u8 data_0208b590;
-extern u16 data_0208b658[];
+class UnkStruct_02023920;
+extern UnkStruct_02023920 data_0208b658;
 
 class Unk02123d8c {
 public:

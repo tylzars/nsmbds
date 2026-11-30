@@ -1,5 +1,7 @@
 #include "ov001/code_020ccb1c.h"
 
+inline UnkStruct_0203d054::UnkStruct_0203d054() {}
+
 UnkStruct_020ccf0c::UnkStruct_020ccf0c() {
     func_ov001_020cd084(0, 0);
 }

@@ -1,0 +1,172 @@
+#include "main/code_02023370.h"
+#include "main/code_020017a4.h"
+#include "main/code_02023898.h"
+#include "main/code_02023f04.h"
+#include "main/code_02022a50.h"
+#include "main/code_02024a3c.h"
+#include "main/code_020247a8.h"
+#include "main/code_02003bf8.h"
+#include "code_020689f0.h"
+#include "registers.h"
+
+#pragma thumb on
+s32 func_020236a4(void) {
+    data_ov130_02139638 = 1;
+    func_ov130_02122ef4();
+    return 0;
+}
+
+s32 func_0202367c(s32 a, s32 b) {
+    BOOL c = data_020887fc == 9 ? 1 : 0;
+    if (c == 0) {
+        func_ov130_021232bc(a);
+        return b;
+    }
+    return 0;
+}
+
+s32 func_02023670(void) {
+    return func_0202367c(12, 60);
+}
+
+s32 func_02023664(void) {
+    return func_0202367c(13, 120);
+}
+
+s32 func_0202364c(void) {
+    data_ov130_02139638 = 0;
+    func_ov130_02122e5c();
+    return 0;
+}
+
+s32 func_02023630(void) {
+    if (data_0208b578 != 0) {
+        func_ov130_02123768();
+    }
+    return 0;
+}
+
+void func_02023544(void) {
+    u32 a;
+    OS_InitIrqTable();
+    func_02005948();
+    OS_EnableIrqMask(1);
+    reg_OS_IME;
+    reg_OS_IME = 1;
+    func_01ffa5ec();
+    GX_VBlankIntr(1);
+    a = func_02046c88();
+    func_0204c8fc();
+    func_0204c8c0();
+    func_01ffd0b0();
+    func_020046d8();
+    func_020689f0();
+    func_0202176c();
+    func_02010444(4);
+    func_0204c7f4((void *) 0xd01, data_0203cfe4);
+    func_02009424();
+    func_020097d0();
+    if (a != 0) {
+        OS_DisableIrqMask(0x100000);
+    }
+    if (a == 0) {
+        func_02012744();
+    }
+    ((void (*)(u32, u32)) func_02044ad8)(0x3b000, 0);
+    func_02023e6c();
+    func_02043d10();
+    data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
+    func_02023f5c();
+    func_02024b7c();
+    reg_G3_LIGHT_VECTOR = 0x296a5800;
+    reg_G3_LIGHT_COLOR = 0x7fff;
+    reg_G3_DIF_AMB = 0x7fff;
+    reg_G3_SPE_EMI = 0;
+    func_0200e040();
+    data_02085aa4 = -1;
+    func_0202499c();
+    func_02005620();
+}
+
+void func_02023460(void) {
+    u32 a;
+    u8 b;
+    G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, -16);
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, -16);
+    while (1) {
+        data_0208b534 = 11;
+        func_02005230();
+        data_0208b534 = 2;
+        func_02023e00();
+        data_0208b534 = 22;
+        func_02021654();
+        data_0208b534 = 23;
+        func_0200a594();
+        a = data_02087650[data_02087634].mUnk_00;
+        data_0208b530 = a;
+        b = data_0208b52c;
+        data_0208b538[b] = a;
+        data_0208b52c = (b + 1) & 0x1f;
+        func_0200e564();
+        data_0208b534 = 3;
+        func_02024b18();
+        data_0208b534 = 4;
+        func_0204d598();
+        func_0201031c();
+        data_0208b534 = 5;
+        func_02023e50();
+        data_0208b668++;
+        data_0208b534 = 6;
+        OS_DisableIrqMask(1);
+        func_02023c28();
+        data_0208b534 = 7;
+        func_020058c0();
+        data_0208b534 = 21;
+        func_02010094();
+        func_02005938(0);
+        data_0208b534 = 9;
+        if (data_0208b578 != 0) {
+            func_ov130_02123768();
+        }
+    }
+}
+
+void func_02023434(void) {
+    func_02004e78();
+    func_02044c70((Unk02044ba0 *) data_0208b730, 2);
+    func_02023544();
+    func_02044c70((Unk02044ba0 *) data_0208b730, 3);
+    func_02023460();
+}
+
+// non-matching: size: movs r0, #130 @ 0x82 vs ldr r0, [pc, #116] @ (0x78); 0xb4 bytes vs 0xb8
+void func_0202337c(u32 b) {
+    u32 a;
+    func_02009510(0x82);
+    data_0208b528 = 1;
+    a = func_02046c88();
+    func_ov130_02123904();
+    if (a != 0) {
+        func_02023f04((u8) data_02088edc[17]);
+    }
+    func_02004dfc(a);
+    if (a == 0) {
+        func_ov130_02122f74(0);
+    }
+    func_02023318((Unk02022cb4 *) func_020087f0(0x6c0));
+    data_02039814 = (void (*)(void)) func_020236a4;
+    if (func_02046c88() != 0) {
+        data_0203981c = func_02023670;
+        data_02039820 = func_02023664;
+    } else {
+        data_0203981c = func_020017b0;
+        data_02039820 = func_020017a4;
+    }
+    data_02039818 = (void (*)(void)) func_0202364c;
+    data_02039824 = func_02023630;
+}
+
+BOOL func_02023370(void) {
+    return data_0208b528;
+}
+#pragma thumb off
