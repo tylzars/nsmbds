@@ -35,7 +35,6 @@ class UnkStruct_020cee34E : public UnkStruct_020986e0 {
 public:
     UnkStruct_020cee34E();
     virtual ~UnkStruct_020cee34E();
-    virtual void func_v66();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ s8 mUnk_49c;

@@ -75,7 +75,6 @@ public:
     virtual s32 func_v41();
     virtual void func_v56();
     virtual void func_v57();
-    virtual void func_v66();
     virtual void func_v67();
     virtual BOOL func_v68();
     void func_ov054_02155390(NNSG3dSbcCallBackFunc a);

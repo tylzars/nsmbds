@@ -41,7 +41,6 @@ public:
     virtual ~UnkStruct_ov034_020cee34D();
     virtual s32 func_v9();
     virtual void func_v31();
-    virtual void func_v66();
     virtual void func_v67();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;

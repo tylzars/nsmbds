@@ -25,7 +25,6 @@ public:
     UnkStruct_020ce83cB() {}
     virtual ~UnkStruct_020ce83cB() {}
     virtual s32 func_v9();
-    virtual void func_v66();
     virtual void func_v67();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;

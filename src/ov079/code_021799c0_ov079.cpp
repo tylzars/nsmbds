@@ -18,7 +18,7 @@ BOOL UnkStruct_0217bac8::func_v21() {
         }
         return FALSE;
     }
-    return ((UnkStruct_0209a0f4 *) this)->UnkStruct_0209a0f4::func_ov000_0209ad1c();
+    return UnkStruct_020986e0::func_v21();
 }
 
 s32 UnkStruct_0217bac8::func_v3() {

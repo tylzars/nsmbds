@@ -20,7 +20,7 @@ s32 UnkStruct_021446e4::func_v41() {
 
 BOOL UnkStruct_021446e4::func_v21() {
     if (mUnk_340 == 0) {
-        return ((UnkStruct_0209a0f4 *) this)->UnkStruct_0209a0f4::func_ov000_0209ad1c();
+        return UnkStruct_020986e0::func_v21();
     }
     return mUnk_403 == 0x1f;
 }

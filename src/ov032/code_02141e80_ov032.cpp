@@ -8,7 +8,7 @@ s32 UnkStruct_02143a00::func_v41() {}
 
 BOOL UnkStruct_02143a00::func_v21() {
     mUnk_599 = 0;
-    if (((UnkStruct_0209a0f4 *) this)->UnkStruct_0209a0f4::func_ov000_0209ad1c() != 0) {
+    if (UnkStruct_020986e0::func_v21() != 0) {
         mUnk_599 = 1;
     }
     return FALSE;
