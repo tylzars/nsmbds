@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "main/code_020249dc.h"
@@ -1689,7 +1690,6 @@ BOOL func_ov127_0209fd4c(void);
 void func_ov127_0209fdd4(void);
 void func_ov127_0209ff10(void);
 void func_ov127_020a027c(void *a, s32 b);
-BOOL func_ov127_020a0414(void *a, s32 b);
 
 typedef struct Unk021214d8 {
     /* 00 */ u32 mUnk_00;
