@@ -131,7 +131,9 @@ public:
     /* 4cc */ s32 mUnk_4cc[4];
     /* 4dc */ s32 mUnk_4dc[4];
     /* 4ec */ Unk0214539cFn *mUnk_4ec;
-    /* 4f0 */ u8 pad_4f0[0xc];
+    /* 4f0 */ s32 mUnk_4f0;
+    /* 4f4 */ s32 mUnk_4f4;
+    /* 4f8 */ u32 mUnk_4f8;
     /* 4fc */ s32 mUnk_4fc;
     /* 500 */ s32 mUnk_500;
     /* 504 */ s16 mUnk_504;
