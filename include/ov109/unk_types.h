@@ -73,7 +73,7 @@ public:
     void func_ov109_0218c458();
     void func_ov109_0218c464(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e);
     void func_ov109_0218c2b4();
-    void func_ov109_0218c2e4();
+    BOOL func_ov109_0218c2e4();
 
     /* 000 */ UnkStruct_02039208 mUnk_000;
     /* 010 */ UnkStruct_02039208 mUnk_010;
