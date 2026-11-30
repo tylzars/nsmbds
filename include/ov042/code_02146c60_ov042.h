@@ -39,7 +39,9 @@ public:
     /* 40e */ u8 pad_40e[2];
 };
 
+extern Unk02151c4cFn data_ov042_02152800;
 extern Unk02151c4cFn data_ov042_02152808;
+extern Unk02151c4cFn data_ov042_02152810;
 extern s32 data_ov042_021517ec[];
 extern s32 data_ov042_0215180c[];
 

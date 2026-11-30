@@ -94,7 +94,7 @@ public:
 };
 
 class UnkStruct_0214929c;
-typedef void (UnkStruct_0214929c::*Unk0214929cFn)();
+typedef BOOL (UnkStruct_0214929c::*Unk0214929cFn)();
 
 class UnkStruct_0214929c : public UnkStruct_020986e0 {
 public:
@@ -163,4 +163,4 @@ extern Unk020a47a0 data_ov042_021518dc;
 extern s32 data_ov042_021518f0[];
 extern s32 data_ov042_02151918[];
 extern s32 data_ov042_02151930[];
-extern u8 data_ov042_02152828[];
+extern Unk0214929cFn data_ov042_02152828;
