@@ -311,6 +311,7 @@ public:
     virtual void func_v12();
     virtual BOOL func_v20();
     void func_ov054_02167be4();
+    BOOL func_ov054_02167c7c();
     BOOL func_ov054_0216821c();
     BOOL func_ov054_02168418();
     BOOL func_ov054_02168bac();
@@ -899,6 +900,7 @@ public:
     s32 func_ov054_02162be0(UnkStruct_02098c78 *a);
     void func_ov054_02162c44(s32 a);
     void func_ov054_02162e40();
+    BOOL func_ov054_021636f0();
     void func_ov054_02163c0c(s32 a);
     BOOL func_ov054_02163f5c();
     BOOL func_ov054_0216400c();
