@@ -315,7 +315,7 @@ void UnkStruct_020fa7c8::func_ov010_020fa2c0() {
 BOOL UnkStruct_020fa7c8::func_ov010_020fa33c(u8 a, UnkStruct_020391e8 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f) {
     mUnk_20 = 0;
     mUnk_04 = 0;
-    Unk020fa730A *v1 = (Unk020fa730A *) func_ov010_020fa77c(a);
+    Unk020fa730A *v1 = func_ov010_020fa77c(a);
     if (v1 == 0) {
         return 0;
     }
@@ -440,13 +440,13 @@ Unk020fa730A *func_ov010_020fa730(u32 a) {
     return 0;
 }
 
-BOOL func_ov010_020fa77c(u8 a) {
+Unk020fa730A *func_ov010_020fa77c(u8 a) {
     Unk020fa730A *v2 = (Unk020fa730A *) data_0208b168[10];
     u32 v1 = data_0208b130[10];
     u32 i;
     for (i = 0; i < v1; i++, v2++) {
         if (v2->mUnk_00 == a) {
-            return (BOOL) v2;
+            return v2;
         }
     }
     return 0;

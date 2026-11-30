@@ -1,10 +1,11 @@
 #include "ov000/code_020b54f4.h"
+#include "ov010/code_020f9900.h"
 
 // non-matching: `add r2, r6, #1280` and `add r3, r6, #1536` with the chain `lsr r9, r5, #16`, `and lr, r9, #15` before `ldr r1, [pc, #196]`,
 // not `add r3, r6, #1280` and `add ip, r6, #1536` with
 // `lsr r7, r5, #4` after `ldr r1, [pc, #212]`; 48 words differ
 void UnkStruct_020b5ad8::func_ov000_020b5d7c(u32 a, u16 b) {
-    Unk020fa77c *p;
+    Unk020fa730A *p;
     u8 *v;
     u32 q0;
     u32 q1;
@@ -12,7 +13,7 @@ void UnkStruct_020b5ad8::func_ov000_020b5d7c(u32 a, u16 b) {
     u32 q3;
     u32 s;
 
-    p = (Unk020fa77c *) func_ov010_020fa77c(a);
+    p = func_ov010_020fa77c(a);
     mUnk_5c0[0].mUnk_34 = p->mUnk_04;
     mUnk_5c0[1].mUnk_34 = p->mUnk_04;
     v = (u8 *) data_0208b168[11] + (p->mUnk_02 << 4);

@@ -12,12 +12,6 @@
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
 
-struct Unk020fa77c {
-    /* 0x00 */ u8 pad_00[2];
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ u16 mUnk_04;
-};
-
 struct Unk020b5ad8A {
     /* 0x00 */ u8 *mUnk_00;
     /* 0x04 */ u8 *mUnk_04;

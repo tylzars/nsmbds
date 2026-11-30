@@ -67,7 +67,8 @@ extern "C" {
 u32 func_0201f53c(u32 a, u32 b, u32 c);
 void func_02011df4(s32 a);
 u8 func_02013b98(s32 a);
-BOOL func_ov010_020fa77c(u8 a);
+struct Unk020fa730A;
+Unk020fa730A *func_ov010_020fa77c(u8 a);
 void func_ov000_020a183c(s32 a, u32 b);
 void func_020030d8(void *a);
 

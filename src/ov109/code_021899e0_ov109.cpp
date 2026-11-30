@@ -1,4 +1,5 @@
 #include "ov109/code_021899e0_ov109.h"
+#include "ov010/code_020f9900.h"
 #include "code_0204baf0.h"
 #include "main/code_0200ce10.h"
 #include "main/unk_types.h"
@@ -80,7 +81,7 @@ BOOL UnkStruct_0218ba40::func_v20() {
 // cmp r2, #0; rsblt vs ldrsh r3, [r4, r2] before ldrsh r7, [r7, #2], then asr r7 and subs r2, r6, r7; rsbmi; second
 // loop: v6 in r6 vs ip, v7 in lr vs r6, v8 in ip vs lr, v12 in r8 vs r7, v13 in r9 vs r8; 47 words differ (first +0x60)
 void UnkStruct_0218ba40::func_ov109_02189c28() {
-    Unk020fa77c *v1 = (Unk020fa77c *) func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
+    Unk020fa730A *v1 = func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
     u8 v2 = (mUnk_08 >> 16) & 0xff;
     Unk02189c28A *v3 = (Unk02189c28A *) data_0208b168[11] + v1->mUnk_02;
     s32 v4 = 0;
@@ -244,7 +245,7 @@ void UnkStruct_0218ba40::func_ov109_0218a0d8() {
 // lr vs r5, v5 in r2 vs lr; str r0, [sp, #36] after the stores to [sp, #40], [sp, #56] and [sp, #52] vs before them; 33
 // words differ (first +0x0)
 void UnkStruct_0218ba40::func_ov109_0218a1e0() {
-    Unk020fa77c *v1 = (Unk020fa77c *) func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
+    Unk020fa730A *v1 = func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
     Unk02189c28A *v2 = (Unk02189c28A *) data_0208b168[11] + v1->mUnk_02;
     s32 v3 = (mUnk_08 >> 16) & 0xff;
     s32 v5;
