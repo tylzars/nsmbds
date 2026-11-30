@@ -63,7 +63,7 @@ public:
     /* 6c */ UnkStruct_020391f8 mUnk_6c;
     /* 78 */ s32 mUnk_78;
     /* 7c */ UnkStruct_020391e8 mUnk_7c;
-    /* 88 */ UnkStruct_021255fcD mUnk_88;
+    /* 88 */ UnkStruct_ov129_021255fcD mUnk_88;
     /* 118 */ u8 mUnk_118[32];
     /* 138 */ u8 mUnk_138[32];
     /* 158 */ u8 mUnk_158[32];

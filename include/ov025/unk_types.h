@@ -177,7 +177,7 @@ public:
 
 BOOL func_ov025_0213ed3c(void);
 
-class UnkStruct_02125228 {
+class UnkStruct_ov025_02125228 {
 public:
     void func_ov010_020d81dc(s32 a, u8 b);
 };

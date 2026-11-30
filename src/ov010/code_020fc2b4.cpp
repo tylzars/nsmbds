@@ -503,6 +503,6 @@ BOOL Unk02020608::func_ov010_020fd1d4() {
     mUnk_780 &= ~0x204000;
     mUnk_784 &= ~0x10;
     mUnk_9c4 = 0;
-    ((UnkStruct_020f9a44 *) ((u8 *) this + 0x8f4))->func_ov010_020f9e2c();
+    ((UnkStruct_ov010_020f9a44 *) ((u8 *) this + 0x8f4))->func_ov010_020f9e2c();
     return 1;
 }

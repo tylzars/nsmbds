@@ -42,10 +42,10 @@ class UnkStruct_02146734;
 
 typedef BOOL (UnkStruct_02146734::*Unk02146734Fn)();
 
-class UnkStruct_020cee34D : public UnkStruct_020986e0 {
+class UnkStruct_ov040_020cee34D : public UnkStruct_020986e0 {
 public:
-    UnkStruct_020cee34D();
-    virtual ~UnkStruct_020cee34D();
+    UnkStruct_ov040_020cee34D();
+    virtual ~UnkStruct_ov040_020cee34D();
     virtual BOOL func_v9();
     virtual void func_ov000_0209d9fc();
     virtual void func_ov010_020ceccc();
@@ -62,7 +62,7 @@ public:
     /* 4ba */ u8 pad_4ba[2];
 };
 
-class UnkStruct_02146734 : public UnkStruct_020cee34D {
+class UnkStruct_02146734 : public UnkStruct_ov040_020cee34D {
 public:
     UnkStruct_02146734() {}
     virtual ~UnkStruct_02146734();

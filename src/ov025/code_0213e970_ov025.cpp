@@ -73,7 +73,7 @@ void UnkStruct_0213cf84::func_ov025_0213ebc4() {
         if (mUnk_4bc[i] != 0) {
             Unk0204d2ac *v1 = func_0204d6a8(mUnk_4bc[i]);
             if (v1 != 0) {
-                ((UnkStruct_02125228 *) v1)->func_ov010_020d81dc(mUnk_2bd, i);
+                ((UnkStruct_ov025_02125228 *) v1)->func_ov010_020d81dc(mUnk_2bd, i);
             }
         }
     }

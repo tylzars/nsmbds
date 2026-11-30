@@ -23,10 +23,10 @@ public:
     /* 70 */ UnkStruct_020391e8 mUnk_70;
 };
 
-class UnkStruct_0209dcacD {
+class UnkStruct_ov129_0209dcacD {
 public:
-    UnkStruct_0209dcacD();
-    ~UnkStruct_0209dcacD();
+    UnkStruct_ov129_0209dcacD();
+    ~UnkStruct_ov129_0209dcacD();
     BOOL func_ov127_0209ec2c();
     void func_ov127_0209de3c();
     void func_ov127_0209df2c();
@@ -129,7 +129,7 @@ public:
     BOOL func_ov129_020cc5c8();
     void func_ov129_020cc64c();
 
-    /* 97c */ UnkStruct_0209dcacD mUnk_97c;
+    /* 97c */ UnkStruct_ov129_0209dcacD mUnk_97c;
     /* cec */ UnkStruct_020c984c mUnk_cec[208];
     /* 71ac */ UnkStruct_020c984c *mUnk_71ac[208];
     /* 74ec */ UnkStruct_020c984c *mUnk_74ec[208][4];

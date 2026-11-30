@@ -14,4 +14,4 @@
 #include "code_01ffef50.h"
 
 BOOL func_ov108_0218ad40(void);
-UnkStruct_021899e0 *func_ov108_0218ad74(void);
+UnkStruct_ov108_021899e0 *func_ov108_0218ad74(void);

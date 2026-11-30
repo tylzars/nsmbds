@@ -138,7 +138,7 @@ BOOL UnkStruct_020bf710::func_ov129_020bf568(s32 a) {
     mUnk_64.func_ov130_021252a4(func_ov130_02124a00(mUnk_54), data_ov129_02121a04, 0, 0, 0);
     mUnk_5c = 0;
     if (data_ov129_021214c4 != 0) {
-        ((UnkStruct_0209ce28D *) data_ov129_021214c4)->func_ov127_0209ce28((Vec3 *) &mUnk_18.mUnk_04, &mUnk_48);
+        ((UnkStruct_ov129_0209ce28D *) data_ov129_021214c4)->func_ov127_0209ce28((Vec3 *) &mUnk_18.mUnk_04, &mUnk_48);
     }
     BOOL v1 = data_0208b61c->mUnk_0c == 360;
     if (v1) {

@@ -22,7 +22,7 @@ class UnkStruct_02132200;
 typedef void (UnkStruct_021320d0::*Unk021320d0Fn)();
 typedef void (UnkStruct_02132200::*Unk02132200Fn)();
 
-class UnkStruct_020cee34B {
+class UnkStruct_ov012_020cee34B {
 public:
     static void *operator new(unsigned long size) {
         return UnkStruct_0201325c::operator new(size);
@@ -30,7 +30,7 @@ public:
     static void operator delete(void *p) {
         UnkStruct_0201325c::operator delete(p);
     }
-    UnkStruct_020cee34B();
+    UnkStruct_ov012_020cee34B();
     virtual BOOL func_v0();
     virtual s32 func_v1();
     virtual void func_v2(s32 a);
@@ -47,7 +47,7 @@ public:
     virtual s32 func_v13(s32 a, s32 b);
     virtual s32 func_v14(s32 a, s32 b);
     virtual s32 func_v15();
-    virtual ~UnkStruct_020cee34B();
+    virtual ~UnkStruct_ov012_020cee34B();
 
     /* 004 */ s32 mUnk_04;
     /* 008 */ u32 mUnk_08;
@@ -114,7 +114,7 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
 };
 
-class UnkStruct_021320d0 : public UnkStruct_020cee34B {
+class UnkStruct_021320d0 : public UnkStruct_ov012_020cee34B {
 public:
     UnkStruct_021320d0() {
         func_ov000_020a4868(mUnk_5dc);
@@ -158,7 +158,7 @@ public:
     /* 75b */ s8 mUnk_75b;
 };
 
-class UnkStruct_02132200 : public UnkStruct_020cee34B {
+class UnkStruct_02132200 : public UnkStruct_ov012_020cee34B {
 public:
     virtual ~UnkStruct_02132200();
     virtual BOOL func_ov012_02130b98();

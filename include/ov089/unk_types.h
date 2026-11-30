@@ -9,7 +9,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0209a0f4B {
+class UnkStruct_ov089_0209a0f4B {
 public:
     virtual void func_v0();
     virtual void func_v1();

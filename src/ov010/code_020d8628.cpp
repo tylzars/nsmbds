@@ -1,6 +1,6 @@
 #include "ov010/code_020d8628.h"
 
-BOOL UnkStruct_02125228::func_ov010_020d8628() {
+BOOL UnkStruct_ov010_02125228::func_ov010_020d8628() {
     mUnk_408.mUnk_04 = mUnk_5c.mUnk_04;
     mUnk_408.mUnk_08 = mUnk_5c.mUnk_08;
     mUnk_408.mUnk_0c = mUnk_5c.mUnk_0c;
@@ -100,10 +100,10 @@ BOOL UnkStruct_02125228::func_ov010_020d8628() {
         }
         func_ov010_020d9dcc(&data_ov010_02129404);
         func_02012398(0x16c, (Unk02012038 *) &mUnk_5c);
-        UnkStruct_02125228::func_ov010_020d8248();
+        UnkStruct_ov010_02125228::func_ov010_020d8248();
     } else if (mUnk_4c0 == 10) {
         func_ov010_020d9dcc(&data_ov010_02129424);
-        UnkStruct_02125228::func_ov010_020d8248();
+        UnkStruct_ov010_02125228::func_ov010_020d8248();
     } else if (mUnk_4c0 == 11) {
         mUnk_5c.mUnk_08 = mUnk_5c.mUnk_08 + 0x11000;
         mUnk_4b4 = 0xfff;

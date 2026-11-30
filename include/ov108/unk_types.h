@@ -7,15 +7,15 @@
 #include "ov000/code_020a3e04.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_021899e0;
+class UnkStruct_ov108_021899e0;
 
-typedef BOOL (UnkStruct_021899e0::*Unk021899e0Fn)();
+typedef BOOL (UnkStruct_ov108_021899e0::*Unk021899e0Fn)();
 
-class UnkStruct_021899e0 : public UnkStruct_020cee34 {
+class UnkStruct_ov108_021899e0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021899e0() {
+    UnkStruct_ov108_021899e0() {
     }
-    virtual ~UnkStruct_021899e0();
+    virtual ~UnkStruct_ov108_021899e0();
     BOOL func_ov108_02189a74();
     virtual BOOL func_v15();
     virtual BOOL func_v20();

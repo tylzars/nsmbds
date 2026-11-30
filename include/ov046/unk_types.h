@@ -8,7 +8,7 @@
 #include "ov000/unk_types.h"
 #include "ov000/code_020a3e04.h"
 
-class UnkStruct_02146c60;
+class UnkStruct_ov046_02146c60;
 
 struct Unk02146c60A {
     Unk02146c60A() {
@@ -29,7 +29,7 @@ struct Unk02146c60A {
     /* a8 */ u8 pad_a8[8];
 };
 
-typedef BOOL (UnkStruct_02146c60::*Unk02146c60Fn)();
+typedef BOOL (UnkStruct_ov046_02146c60::*Unk02146c60Fn)();
 
 class UnkStruct_020cee34E : public UnkStruct_020986e0 {
 public:
@@ -48,11 +48,11 @@ public:
     /* 4ba */ u8 pad_4ba[2];
 };
 
-class UnkStruct_02146c60 : public UnkStruct_020cee34E {
+class UnkStruct_ov046_02146c60 : public UnkStruct_020cee34E {
 public:
-    UnkStruct_02146c60() {
+    UnkStruct_ov046_02146c60() {
     }
-    virtual ~UnkStruct_02146c60();
+    virtual ~UnkStruct_ov046_02146c60();
     virtual BOOL func_v3();
     virtual BOOL func_v15();
     virtual BOOL func_v20();

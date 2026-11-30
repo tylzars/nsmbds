@@ -36,7 +36,7 @@ extern Unk02184dccFn data_ov090_021855e8;
 extern u32 data_ov090_02184bc8[];
 extern Unk020abcfcB data_ov090_02184bd0;
 
-class UnkStruct_02160bd4D {
+class UnkStruct_ov090_02160bd4D {
 public:
     void func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d);
     BOOL func_ov054_02160c7c(u32 a);

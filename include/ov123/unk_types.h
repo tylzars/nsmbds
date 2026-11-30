@@ -6,8 +6,8 @@
 #include "ov010/code_020cd7e0.h"
 #include "main/code_0200bed4.h"
 
-class UnkStruct_0218c7c0;
-typedef BOOL (UnkStruct_0218c7c0::*Unk0218c7c0Fn)();
+class UnkStruct_ov123_0218c7c0;
+typedef BOOL (UnkStruct_ov123_0218c7c0::*Unk0218c7c0Fn)();
 
 extern Unk0218c7c0Fn data_ov123_0218f7a0;
 extern Unk0218c7c0Fn data_ov123_0218f7a8;
@@ -39,11 +39,11 @@ extern u8 data_ov123_0218f134[];
 extern u8 data_ov123_0218f13c[];
 extern Unk0200bed4A *data_ov054_0216fad8[];
 
-class UnkStruct_0218c7c0 : public UnkStruct_020cee34 {
+class UnkStruct_ov123_0218c7c0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0218c7c0() {
+    UnkStruct_ov123_0218c7c0() {
     }
-    virtual ~UnkStruct_0218c7c0();
+    virtual ~UnkStruct_ov123_0218c7c0();
     virtual BOOL func_v6();
     virtual BOOL func_v15();
     virtual void func_ov010_020cecc8();
@@ -113,7 +113,7 @@ public:
     /* 409 */ u8 pad_409[0xa];
     /* 413 */ u8 mUnk_413;
     /* 414 */ u8 pad_414[8];
-    /* 41c */ UnkStruct_0218c7c0 *mUnk_41c;
+    /* 41c */ UnkStruct_ov123_0218c7c0 *mUnk_41c;
 };
 
 class UnkStruct_0218f564 : public UnkStruct_0218f678 {

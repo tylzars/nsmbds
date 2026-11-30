@@ -15,7 +15,7 @@
 class UnkStruct_021330fc;
 typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);
 
-class UnkStruct_021330fc : public UnkStruct_020cee34B {
+class UnkStruct_021330fc : public UnkStruct_ov012_020cee34B {
 public:
     UnkStruct_021330fc() {
     }

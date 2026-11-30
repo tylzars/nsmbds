@@ -40,7 +40,7 @@ struct Unk02133a9cA {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_02133a9c : public UnkStruct_020cee34B {
+class UnkStruct_02133a9c : public UnkStruct_ov012_020cee34B {
 public:
     UnkStruct_02133a9c() {
         func_ov000_020a4868((u8 *) &mUnk_56c);

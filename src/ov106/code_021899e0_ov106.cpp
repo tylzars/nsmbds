@@ -16,7 +16,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c) {
+void UnkStruct_ov106_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c) {
     s32 v1 = a->mUnk_0c;
     s32 v2 = a->mUnk_08;
     s32 v3 = a->mUnk_04;
@@ -44,7 +44,7 @@ void UnkStruct_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c
     reg_G3_END_VTXS = 0;
 }
 
-BOOL UnkStruct_021899e0::func_ov106_02189ae0() {
+BOOL UnkStruct_ov106_021899e0::func_ov106_02189ae0() {
     return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x597)) != 0;
 }
 

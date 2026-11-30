@@ -11,14 +11,14 @@
 #include "main/code_0200ce10.h"
 #include "code_0205a340.h"
 
-class UnkStruct_02125228;
-typedef BOOL (UnkStruct_02125228::*Unk02125228Fn)();
+class UnkStruct_ov010_02125228;
+typedef BOOL (UnkStruct_ov010_02125228::*Unk02125228Fn)();
 
-class UnkStruct_02125228 : public UnkStruct_020986e0 {
+class UnkStruct_ov010_02125228 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02125228() {
+    UnkStruct_ov010_02125228() {
     }
-    virtual ~UnkStruct_02125228();
+    virtual ~UnkStruct_ov010_02125228();
     virtual BOOL func_ov010_020d8628();
     virtual BOOL func_ov010_020d8248();
     virtual void func_ov010_020d8244();

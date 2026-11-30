@@ -32,10 +32,10 @@ public:
     /* 14 */ u16 mUnk_14;
 };
 
-class UnkStruct_02125378D {
+class UnkStruct_ov129_02125378D {
 public:
-    UnkStruct_02125378D();
-    virtual ~UnkStruct_02125378D();
+    UnkStruct_ov129_02125378D();
+    virtual ~UnkStruct_ov129_02125378D();
     virtual void func_v2();
     virtual void func_v3(Vec3 *a);
     void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
@@ -102,7 +102,7 @@ public:
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
     /* 60 */ u8 pad_60[0x4];
-    /* 64 */ UnkStruct_02125378D mUnk_64;
+    /* 64 */ UnkStruct_ov129_02125378D mUnk_64;
     /* 110 */ u8 pad_110[0x8];
 };
 

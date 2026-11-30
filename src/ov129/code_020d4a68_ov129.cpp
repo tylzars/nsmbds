@@ -417,7 +417,7 @@ s32 UnkStruct_020d5ee8::func_ov129_020d5a8c() {
     return mUnk_00->func_ov129_020d6834();
 }
 
-BOOL UnkStruct_020d5ee8::func_ov129_020d5a9c(UnkStruct_0209dcacD *a) {
+BOOL UnkStruct_020d5ee8::func_ov129_020d5a9c(UnkStruct_ov129_0209dcacD *a) {
     if (mUnk_20 != 0) {
         if (func_ov129_020d5d44(2) != 0) {
             if (func_ov129_020d5d14() != 0) {

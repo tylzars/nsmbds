@@ -391,10 +391,10 @@ BOOL UnkStruct_020a04a4::func_ov127_020a3128() {
     u16 c;
     NNSG3dResFileHeader *a = func_ov130_02124a00(&data_ov127_020b8670);
     void *b = func_ov130_021249cc(&data_ov127_020b8668);
-    if (!((UnkStruct_02125378D *) &mUnk_38)->func_ov130_021252a4(a, (Unk0205a70c *) b, 0, 0, 0)) {
+    if (!((UnkStruct_ov127_02125378D *) &mUnk_38)->func_ov130_021252a4(a, (Unk0205a70c *) b, 0, 0, 0)) {
         return 0;
     }
-    ((UnkStruct_02125378D *) &mUnk_38)->func_ov130_021251b0((Unk0205a70c *) b, 0, 0, 0x800, 0);
+    ((UnkStruct_ov127_02125378D *) &mUnk_38)->func_ov130_021251b0((Unk0205a70c *) b, 0, 0, 0x800, 0);
     func_02059f90(mUnk_38.mUnk_58, 2);
     c = data_0208b61c->mUnk_0c;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {

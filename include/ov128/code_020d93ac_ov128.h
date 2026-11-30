@@ -116,7 +116,7 @@ public:
     void func_ov128_020da3a8();
     void func_ov128_020da434();
 
-    /* 2ddc */ UnkStruct_0209dcacD mUnk_2ddc;
+    /* 2ddc */ UnkStruct_ov128_0209dcacD mUnk_2ddc;
     /* 314c */ Unk020db350A mUnk_314c[20];
     /* 332c */ Unk020db350B mUnk_332c[3];
     /* 3368 */ s32 mUnk_3368;

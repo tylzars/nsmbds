@@ -44,7 +44,7 @@ void func_ov010_020f9a38(void) {
     func_ov010_020f99f4();
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9a44() {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9a44() {
     mUnk_0c = mUnk_08 + mUnk_04->func_ov010_020fa5c4(mUnk_1b);
     mUnk_10 = mUnk_04->func_ov010_020fa524(mUnk_1b);
     Unk020fa118A *v1 = (Unk020fa118A *) data_0208b168[11] + mUnk_04->mUnk_02;
@@ -56,7 +56,7 @@ static inline s16 func_ov010_020f9acc_inline(Unk020fa118A *v7) {
     return *((volatile s16 *) (&v7->mUnk_02));
 }
 
-s32 UnkStruct_020f9a44::func_ov010_020f9acc(u8 a) {
+s32 UnkStruct_ov010_020f9a44::func_ov010_020f9acc(u8 a) {
     s32 b;
     s16 c;
     if (data_ov010_0212ad5c == 0) {
@@ -127,7 +127,7 @@ s32 UnkStruct_020f9a44::func_ov010_020f9acc(u8 a) {
     return v3;
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9d2c() {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9d2c() {
     mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
     data_02085ab8 = mUnk_14;
 }
@@ -137,7 +137,7 @@ void func_ov010_020f9d64(void) {
     data_ov010_0212ad58 = 0;
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9d84(s32 a) {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9d84(s32 a) {
     if (a != 0) {
         mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
     }
@@ -145,7 +145,7 @@ void UnkStruct_020f9a44::func_ov010_020f9d84(s32 a) {
     data_ov010_0212ad58 = 1;
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9dd4(s32 a) {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9dd4(s32 a) {
     if (a != 0) {
         mUnk_14 = func_ov010_020f9acc(func_0201f000(&mUnk_00->mUnk_5c));
     }
@@ -156,12 +156,12 @@ void UnkStruct_020f9a44::func_ov010_020f9dd4(s32 a) {
     }
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9e2c() {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9e2c() {
     mUnk_14 = func_ov010_020f9acc(mUnk_00->mUnk_2be);
     ((s32 *) &data_ov010_0212ad68)[mUnk_00->mUnk_11e] = mUnk_14;
 }
 
-void UnkStruct_020f9a44::func_ov010_020f9e64(UnkStruct_020986e0 *a) {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9e64(UnkStruct_020986e0 *a) {
     mUnk_00 = a;
     mUnk_1a = 0xff;
     mUnk_14 = 0;

@@ -27,7 +27,7 @@ struct Unk020fa730A {
     /* 06 */ u16 mUnk_06;
 };
 
-class UnkStruct_020f9a44 {
+class UnkStruct_ov010_020f9a44 {
 public:
     void func_ov010_020f9a44();
     s32 func_ov010_020f9acc(u8 a);

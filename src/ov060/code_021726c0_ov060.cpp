@@ -5,7 +5,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 // non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr
 // r1, [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip,
 // lr, r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
-void UnkStruct_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
+void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     reg_G3_TEXPLTT_BASE = mUnk_14;
@@ -64,14 +64,14 @@ void UnkStruct_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 
     reg_G3_END_VTXS = 0;
 }
 
-void UnkStruct_021726c0::func_ov060_02172958() {
+void UnkStruct_ov060_021726c0::func_ov060_02172958() {
     mUnk_08 = mUnk_00.func_ov010_020f5ff0(0) | 0x10000;
     mUnk_0c = mUnk_00.func_ov010_020f5ff0(1);
     mUnk_10 = mUnk_00.func_ov010_020f5ff0(2);
     mUnk_14 = mUnk_00.func_ov010_020f5fc4(0);
 }
 
-BOOL UnkStruct_021726c0::func_ov060_021729a4() {
+BOOL UnkStruct_ov060_021726c0::func_ov060_021729a4() {
     return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x544)) != 0;
 }
 

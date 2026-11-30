@@ -6,7 +6,7 @@ static inline void func_ov057_02173248_inline(UnkStruct_02039208 *a, const Unk02
     VEC_Subtract((Vec3 *) (Unk02039208A *) a, (Vec3 *) &b, (Vec3 *) (Unk02039208A *) a);
 }
 
-void UnkStruct_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
+void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     s32 v3 = b << 10 >> 16;
@@ -25,11 +25,11 @@ void UnkStruct_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
     *((vu32 *) 0x04000504) = 0;
 }
 
-void UnkStruct_021726c0::func_ov057_0217278c() {
+void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
     func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0, 0, 0);
 }
 
-BOOL UnkStruct_021726c0::func_ov057_021727b0() {
+BOOL UnkStruct_ov057_021726c0::func_ov057_021727b0() {
     return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x5fe)) != 0;
 }
 

@@ -49,7 +49,7 @@ public:
 };
 
 
-UnkStruct_02125228 *func_ov010_020d9e58(void);
+UnkStruct_ov010_02125228 *func_ov010_020d9e58(void);
 
 extern s16 data_ov010_02121634[];
 extern s32 data_ov010_02121644[];

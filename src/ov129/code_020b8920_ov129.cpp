@@ -334,14 +334,14 @@ void UnkStruct_020b9698::func_vd5(s32 a) {
     if (a == 2) {
         func_ov127_020996ac(47);
     }
-    UnkStruct_02099be0D::func_vd5(a);
+    UnkStruct_ov129_02099be0D::func_vd5(a);
 }
 
 void UnkStruct_020b9698::func_vd2(s32 a) {
     if (a == 2) {
         func_ov127_02098df8();
     }
-    UnkStruct_02099be0D::func_vd2(a);
+    UnkStruct_ov129_02099be0D::func_vd2(a);
 }
 
 BOOL UnkStruct_020b9698::func_ov129_020b9534() {

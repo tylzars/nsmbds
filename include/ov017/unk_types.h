@@ -53,7 +53,7 @@ struct Unk02099b6c;
 
 typedef BOOL (UnkStruct_ov017_0212f900::*Unk0212f900Fn)();
 
-class UnkStruct_ov017_0212f900 : public UnkStruct_020cee34B {
+class UnkStruct_ov017_0212f900 : public UnkStruct_ov012_020cee34B {
 public:
     virtual ~UnkStruct_ov017_0212f900();
     virtual BOOL func_ov017_0212fb30();

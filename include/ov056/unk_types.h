@@ -8,15 +8,15 @@
 #include "main/code_02018fb8.h"
 
 class UnkStruct_0209a0f4;
-class UnkStruct_021726c0;
+class UnkStruct_ov056_021726c0;
 
-typedef BOOL (UnkStruct_021726c0::*Unk021726c0Fn)();
+typedef BOOL (UnkStruct_ov056_021726c0::*Unk021726c0Fn)();
 
-class UnkStruct_021726c0 : public UnkStruct_020cee34 {
+class UnkStruct_ov056_021726c0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021726c0() {
+    UnkStruct_ov056_021726c0() {
     }
-    virtual ~UnkStruct_021726c0();
+    virtual ~UnkStruct_ov056_021726c0();
     BOOL func_ov056_02172a6c();
     virtual BOOL func_v15();
     virtual BOOL func_v20();
@@ -69,14 +69,14 @@ public:
     /* 5ab */ s8 mUnk_5ab;
 };
 
-class UnkStruct_02173d5c : public UnkStruct_021726c0 {
+class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
 public:
     UnkStruct_02173d5c() {
     }
     virtual ~UnkStruct_02173d5c();
 };
 
-class UnkStruct_02173c9c : public UnkStruct_021726c0 {
+class UnkStruct_02173c9c : public UnkStruct_ov056_021726c0 {
 public:
     UnkStruct_02173c9c() {
     }

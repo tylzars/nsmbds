@@ -86,7 +86,7 @@ public:
     /* 8b9 */ u8 pad_8b9[3];
 };
 
-class UnkStruct_020f9a44 {
+class UnkStruct_ov020_020f9a44 {
 public:
     void func_ov010_020f9d64();
     void func_ov010_020f9d84(s32 a);
@@ -132,7 +132,7 @@ public:
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
     /* 474 */ s32 mUnk_474[1];
     /* 478 */ const Unk021331e8Fn *mUnk_478;
-    /* 47c */ UnkStruct_020f9a44 mUnk_47c;
+    /* 47c */ UnkStruct_ov020_020f9a44 mUnk_47c;
     /* 498 */ u8 pad_498[4];
     /* 49c */ Unk021331e8A mUnk_49c;
     /* 4a8 */ Unk021331e8A mUnk_4a8;

@@ -68,7 +68,7 @@ public:
     /* 4c */ Unk020a4bb0Fn mUnk_4c;
     /* 54 */ s32 mUnk_54;
     /* 58 */ u8 pad_58[0x4];
-    /* 5c */ UnkStruct_02125378D mUnk_5c;
+    /* 5c */ UnkStruct_ov127_02125378D mUnk_5c;
     /* 108 */ u8 pad_108[0x8];
 };
 

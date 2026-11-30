@@ -41,9 +41,9 @@ struct Unk020995dcA {
     u16 mUnk_e : 2;
 };
 
-class UnkStruct_0203d088D {
+class UnkStruct_ov126_0203d088D {
 public:
-    UnkStruct_0203d088D() {}
+    UnkStruct_ov126_0203d088D() {}
     virtual s32 func_v0();
     virtual s32 func_v1();
     virtual s32 func_v2();
@@ -159,7 +159,7 @@ public:
     virtual s32 func_v3(s32 a);
 };
 
-class UnkStruct_0209a850 : public UnkStruct_0203d088D {
+class UnkStruct_0209a850 : public UnkStruct_ov126_0203d088D {
 public:
     UnkStruct_0209a850();
     ~UnkStruct_0209a850();
