@@ -60,7 +60,7 @@ void UnkStruct_020abcfc::func_ov000_020ab05c() {
     mUnk_60 = 0;
 }
 
-void UnkStruct_020abcfc::func_ov000_020ab010(s32 a, Unk020abcfcB *b, Unk020abcfcB *c, Unk020abcfcB *d, u32 e) {
+void UnkStruct_020abcfc::func_ov000_020ab010(s32 a, const Unk020abcfcB *b, Unk020abcfcB *c, Unk020abcfcB *d, u32 e) {
     mUnk_04 = a;
     mUnk_08 = b;
     mUnk_0c = c;
@@ -72,7 +72,7 @@ void UnkStruct_020abcfc::func_ov000_020ab010(s32 a, Unk020abcfcB *b, Unk020abcfc
     mUnk_8e = *mUnk_20;
 }
 
-void UnkStruct_020abcfc::func_ov000_020aafc0(Unk020abcfcB *a, Unk020abcfcB *b, s8 *c, Unk020abcfcB *d, Unk020abcfcB *e, Unk020abcfcB *f, u32 g) {
+void UnkStruct_020abcfc::func_ov000_020aafc0(Unk020abcfcB *a, Unk020abcfcB *b, s8 *c, const Unk020abcfcB *d, Unk020abcfcB *e, Unk020abcfcB *f, u32 g) {
     mUnk_04 = 0;
     mUnk_08 = d;
     mUnk_0c = e;
@@ -86,7 +86,7 @@ void UnkStruct_020abcfc::func_ov000_020aafc0(Unk020abcfcB *a, Unk020abcfcB *b, s
 
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b) {
     UnkStruct_020abcfc *t = (UnkStruct_020abcfc *) a;
-    Unk020abcfcB *p = t->mUnk_08;
+    const Unk020abcfcB *p = t->mUnk_08;
     if (p != 0) {
         switch (p->mUnk_00 & 1) {
         case 0:

@@ -1,5 +1,6 @@
 #include "ov047/code_02146c60_ov047.h"
 #include "ov047/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

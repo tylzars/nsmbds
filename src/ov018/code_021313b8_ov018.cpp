@@ -1,4 +1,5 @@
 #include "ov018/code_021313b8_ov018.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov018_021318d8_inline(s32 a, s32 b) {
     return a == b;

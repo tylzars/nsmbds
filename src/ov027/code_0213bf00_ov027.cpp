@@ -1,5 +1,6 @@
 #include "ov027/code_0213bf00_ov027.h"
 #include "ov027/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b) {
     return *a == b;

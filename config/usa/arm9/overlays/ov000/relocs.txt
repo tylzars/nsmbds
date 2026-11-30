@@ -4441,12 +4441,6 @@ from:0x020c5000 kind:load to:0x0209c994 module:overlay(0)
 from:0x020c5004 kind:load to:0x020a0268 module:overlay(0)
 from:0x020c5008 kind:load to:0x020a0240 module:overlay(0)
 from:0x020c500c kind:load to:0x0209a6d4 module:overlay(0)
-from:0x020c5054 kind:load to:0x02040000 module:main
-from:0x020c5060 kind:load to:0x020f0103 module:overlay(8)
-from:0x020c508c kind:load to:0x020f020f module:overlay(8)
-from:0x020c51ac kind:load to:0x02030606 module:main
-from:0x020c5238 kind:load to:0x02090000 module:autoload(3)
-from:0x020c523c kind:load to:0x02090309 module:autoload(3)
 from:0x020c6c14 kind:load to:0x020a05f8 module:overlay(0)
 from:0x020c6c18 kind:load to:0x020a0500 module:overlay(0)
 from:0x020c6c1c kind:load to:0x020a0500 module:overlay(0)

@@ -1,5 +1,6 @@
 #include "ov054/code_02163c0c_ov054.h"
 #include "ov054/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
     Unk02020608 *v1 = func_02020608(mUnk_d5b);

@@ -1,4 +1,5 @@
 #include "ov000/code_020a1a1c.h"
+#include "ov000/code_020986e0.h"
 
 // non-matching: regs: ldrsb ip, adc r0 and ldr lr in the data_ov000_020cadfc update vs ldrsb r3, adc r4 and ldr r2; ldr
 // ip, mov r5, #128, mul r4 and ldrb r4 before str ip, [sp, #8] and again before str ip, [sp, #24] vs ldr r5, mov r4,

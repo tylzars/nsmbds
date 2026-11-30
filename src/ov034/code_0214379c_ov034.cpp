@@ -1,4 +1,5 @@
 #include "ov034/code_0214379c_ov034.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b) {
     if (a == b) {

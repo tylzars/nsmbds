@@ -1,4 +1,5 @@
 #include "ov077/code_0217bcdc.h"
+#include "ov000/code_020986e0.h"
 
 void UnkStruct_0217c6b8::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     if (func_ov011_0212bba4(b) == 1) {

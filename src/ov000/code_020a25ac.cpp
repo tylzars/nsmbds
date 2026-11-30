@@ -1,4 +1,5 @@
 #include "ov000/code_020a25ac.h"
+#include "ov000/code_020986e0.h"
 
 void UnkStruct_020a1d3c::func_ov000_020a25ac() {
     u32 r = 0;

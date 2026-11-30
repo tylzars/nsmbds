@@ -1,4 +1,5 @@
 #include "ov015/code_02130c90.h"
+#include "ov000/code_020986e0.h"
 
 BOOL UnkStruct_0213473c::func_ov015_02130c90() {
     if (mUnk_6d8 == 0) {

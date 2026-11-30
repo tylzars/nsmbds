@@ -1,5 +1,6 @@
 #include "ov108/code_021899e0_ov108.h"
 #include "ov108/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 inline BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mUnk_4cc == a;

@@ -1,4 +1,5 @@
 #include "ov017/code_0212f900.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov017_0212f9b8_inline(s32 a, s32 b) {
     return a == b;

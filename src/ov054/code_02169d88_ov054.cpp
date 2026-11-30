@@ -1,5 +1,6 @@
 #include "ov054/code_02169d88_ov054.h"
 #include "ov054/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 // non-matching: size: movne r4, #1 after the func_ov010_020cdc4c call and movne r4, ip after the cmpeq r1, r3 vs addne
 // r0, r4, #1 followed by andne r4, r0, #255 at each; size 0x48c vs 0x494

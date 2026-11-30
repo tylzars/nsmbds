@@ -147,7 +147,6 @@ extern s32 data_ov034_02144fb0[];
 extern s32 data_ov034_02144fb8[];
 extern s32 data_ov034_02144fc0[];
 extern s32 data_ov034_02144fc8[];
-extern s32 data_ov000_020c4ed8[];
 
 extern Unk02145214Fn data_ov034_021451c0;
 extern Unk02145214Fn data_ov034_021451c8;

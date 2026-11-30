@@ -113,11 +113,32 @@ sdk += [f"    {name} = {value};" for name, value in LCF_SYMBOLS.items()]
 # Aliases of main symbols go at the end of the ARM9 block, where their bases have addresses. mwldarm files a symbol
 # that the script defines outside every block under the last section (the last overlay), which tells `dsd check symbols` it
 # belongs to overlay 8; inside the block it is filed under ARM9 like its base. Absolute aliases stay outside.
-aliases = []  # (in ARM9 block, line)
+aliases = []  # (block name or None for outside, line)
 main_syms = {}
 for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
     if m := re.match(r"(\S+) kind:\S+ addr:(0x[0-9a-fA-F]+)", ln):
         main_syms.setdefault(m.group(1), int(m.group(2), 16))
+# An alias of an overlay symbol goes in that overlay's block (filed under the overlay like its base); outside every
+# block mwldarm would file it under the last overlay. {name: (block, {data name: address})}
+ov_syms = {}
+for d in sorted(ov_root.iterdir()) if ov_root.is_dir() else ():
+    sy = d / "symbols.txt"
+    if not sy.exists():
+        continue
+    names = {}
+    for ln in sy.read_text().splitlines():
+        if m := re.match(r"(\S+) kind:\S+ addr:(0x[0-9a-fA-F]+)", ln):
+            names.setdefault(m.group(1), int(m.group(2), 16))
+    for n_ in names:
+        ov_syms.setdefault(n_, (d.name.upper(), names))
+
+
+def block_of(base):
+    if base in main_syms:
+        return "ARM9", main_syms
+    if base in ov_syms:
+        return ov_syms[base]
+    return None, {}
 edits = args.config_dir / "lcf_edits.txt"
 reserved = {}  # (unit, section) -> the last lines a reserve edit inserted after that unit's line
 if edits.exists():
@@ -148,25 +169,21 @@ if edits.exists():
             reserved[(unit, section)] = line
         elif words[0] == "alias":
             name, base, offset = words[1:]
-            aliases.append((base in main_syms, f"    {name} = {base} + {offset};"))
+            aliases.append((block_of(base)[0], f"    {name} = {base} + {offset};"))
         elif words[0] == "inner":
             base, size = words[1], int(words[2], 0)
-            addrs = {}
-            for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
-                m = re.match(r"(\S+) kind:(?:data|bss)\S* addr:(0x[0-9a-fA-F]+)", ln)
-                if m:
-                    addrs[m.group(1)] = int(m.group(2), 16)
+            blk, addrs = block_of(base)
             start = addrs[base]
             for name, addr in sorted(addrs.items(), key=lambda kv: kv[1]):
                 if start < addr < start + size:
-                    aliases.append((True, f"        {name} = {base} + {addr - start:#x};"))
+                    aliases.append((blk, f"        {name} = {base} + {addr - start:#x};"))
         else:
             raise SystemExit(f"lcf_edits: unknown edit {words[0]!r}")
 lcf = lcf.replace("SECTIONS {\n", "SECTIONS {\n" + "\n".join(sdk) + "\n", 1)
-inside = [line.strip() for in_main, line in aliases if in_main]
-outside = [line for in_main, line in aliases if not in_main]
-if inside:
-    end = lcf.index("    } > ARM9\n")
+outside = [line for blk, line in aliases if blk is None]
+for blk in dict.fromkeys(b for b, _ in aliases if b):
+    inside = [line.strip() for b, line in aliases if b == blk]
+    end = lcf.index(f"    }} > {blk}\n")
     lcf = lcf[:end] + "".join(f"        {line}\n" for line in inside) + lcf[end:]
 if outside:
     end = lcf.rstrip().rfind("}")

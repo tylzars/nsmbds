@@ -1,4 +1,5 @@
 #include "ov010/code_02111f78.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov010_02111f78_inline(Unk02020608 *a, s32 b) {
     return a->mUnk_7ac == b;

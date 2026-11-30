@@ -40,7 +40,7 @@ extern u16 data_02088b4c;
 extern void *data_ov000_020ca8cc;
 extern u8 data_ov000_020ca88c;
 extern u32 data_ov000_020ca8d0;
-extern u32 data_ov000_020ca2c4[];
+extern u32 data_ov000_020ca2c4[2];
 extern u32 data_ov000_020ca8e0[];
 extern u8 data_ov000_020ca284;
 extern u32 data_ov000_020ca2bc;

@@ -205,7 +205,7 @@ void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;
-extern s16 data_ov000_020c4ec8[];
+extern s16 data_ov000_020c4ec8[2];
 void func_0202000c(s32 a);
 void func_ov010_020f98f4(void);
 void func_ov010_0211f2ec(Unk02020608 *a);

@@ -104,8 +104,8 @@ public:
     BOOL func_ov000_020aaba8(u32 a);
     BOOL func_ov000_020aabe4(u32 a);
     u32 func_ov000_020aabfc(u32 a, u32 b);
-    void func_ov000_020aafc0(Unk020abcfcB *a, Unk020abcfcB *b, s8 *c, Unk020abcfcB *d, Unk020abcfcB *e, Unk020abcfcB *f, u32 g);
-    void func_ov000_020ab010(s32 a, Unk020abcfcB *b, Unk020abcfcB *c, Unk020abcfcB *d, u32 e);
+    void func_ov000_020aafc0(Unk020abcfcB *a, Unk020abcfcB *b, s8 *c, const Unk020abcfcB *d, Unk020abcfcB *e, Unk020abcfcB *f, u32 g);
+    void func_ov000_020ab010(s32 a, const Unk020abcfcB *b, Unk020abcfcB *c, Unk020abcfcB *d, u32 e);
     void func_ov000_020ab05c();
     void func_ov000_020ab0b0();
     u32 func_ov000_020aba68(Unk020abcfc *a, u32 b, s32 c);
@@ -116,7 +116,7 @@ public:
 
     /* 00 */ u8 *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk020abcfcB *mUnk_08;
+    /* 08 */ const Unk020abcfcB *mUnk_08;
     /* 0c */ Unk020abcfcB *mUnk_0c;
     /* 10 */ Unk020abcfcB *mUnk_10;
     /* 14 */ u32 mUnk_14;

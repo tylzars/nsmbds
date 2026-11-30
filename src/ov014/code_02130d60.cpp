@@ -1,5 +1,6 @@
 #include "ov014/code_0212f900.h"
 #include "registers.h"
+#include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }

@@ -1,4 +1,5 @@
 #include "ov077/code_0217b7c8_ov077.h"
+#include "ov000/code_020986e0.h"
 
 BOOL UnkStruct_0217c6b8::func_ov077_0217b7c8() {
     if (mUnk_17c0 == 0) {

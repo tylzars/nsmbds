@@ -2,6 +2,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
+#include "ov000/code_020986e0.h"
 
 static inline BOOL func_ov066_02177260_inline(s32 a, s32 b) {
     if (a == b) {

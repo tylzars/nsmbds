@@ -1,4 +1,5 @@
 #include "ov010/code_020d8628.h"
+#include "ov000/code_020986e0.h"
 
 BOOL UnkStruct_ov010_02125228::func_v66() {
     mUnk_408.x = mUnk_5c.x;

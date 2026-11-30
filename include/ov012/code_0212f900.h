@@ -197,13 +197,11 @@ extern s32 data_ov012_02131f74[];
 extern Unk0200bed4A *data_0216fd50[];
 
 void func_ov000_020a04c0(void *a, void *b, s32 c);
-extern s32 data_ov000_020ca2b4;
 extern s32 data_ov000_020ca8bc;
 u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
 void func_02020544(u32 a);
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8c0;
-extern s8 data_ov000_020ca298;
 extern s32 data_ov000_020cad40;
 void func_020068f0(u32 a);
 

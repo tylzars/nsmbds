@@ -1,5 +1,6 @@
 #include "ov034/code_02143268_ov034.h"
 #include "ov034/unk_types.h"
+#include "ov000/code_020986e0.h"
 
 s32 UnkStruct_0214539c::func_v0() {
     if (!func_v13(0x80, data_0208b720)) {
