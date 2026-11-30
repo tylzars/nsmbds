@@ -58,10 +58,10 @@ BOOL UnkStruct_020ee494::func_ov128_020ee1b8() {
     mUnk_2524[1].mUnk_b4 = v1;
     mUnk_2524[1].mUnk_c4 = 1024;
     func_ov127_0209d094(&mUnk_2524[1]);
-    if (func_ov128_020c26c8(mUnk_2eb4, 4) == 0) {
+    if (mUnk_2eb4->func_ov128_020c26c8(4) == 0) {
         return 0;
     }
-    func_ov128_020ecea4(mUnk_3d40, 5);
+    mUnk_3d40->func_ov128_020ecea4(5);
     func_ov128_020c43f4();
     func_ov127_02099af0(16);
     func_v3(-1);

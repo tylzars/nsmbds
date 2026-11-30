@@ -267,7 +267,7 @@ s32 UnkStruct_020e67ec::func_ov008_020cf7c8() {
         func_0204dad8(data_02085a50);
         func_02011bf8((u32 *) data_ov008_020e650c);
     } else {
-        func_ov008_020d1478(&data_ov008_020ee49c, 2);
+        data_ov008_020ee49c.func_ov008_020d1478(2);
     }
     if (data_ov008_020ee424 != 0) {
         func_0201ec88(data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_04);

@@ -615,8 +615,8 @@ void UnkStruct_021330fc::func_ov014_021321a4() {
 
 void UnkStruct_021330fc::func_ov014_02132204() {
     mUnk_79c = 1;
-    func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_120);
-    func_ov000_020a46bc(&mUnk_4e8);
+    ((UnkStruct_020a4820 *) mUnk_120)->func_ov000_020a46bc();
+    mUnk_4e8.func_ov000_020a46bc();
     mUnk_5b8.func_0201c080();
     mUnk_628.func_0201c080();
     mUnk_698.func_0201c080();

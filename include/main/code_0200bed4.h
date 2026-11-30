@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct Unk0200bed4A {
+    void func_ov127_02099c7c(s32 b, s32 c, void *d);
     union {
         u32 mUnk_00;
         s8 mUnk_00s;

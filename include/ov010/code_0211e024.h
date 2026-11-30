@@ -13,10 +13,6 @@
 #include "main/code_02013c00.h"
 #include "code_02043380.h"
 
-BOOL func_ov010_0211e024(Unk02020608 *a, s32 b);
-void func_ov010_0211e234(Unk02020608 *a);
-BOOL func_ov010_0211e268(Unk02020608 *a, s32 b);
-BOOL func_ov010_0211e44c(Unk02020608 *a);
 
 extern Unk02020608Fn1 data_ov010_02128320;
 extern Unk02020608Fn1 data_ov010_02128328;

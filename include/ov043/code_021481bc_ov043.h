@@ -14,7 +14,6 @@ extern s16 data_ov043_021489b8[];
 extern s16 data_ov043_021489c0[];
 extern Unk02148b1cFn data_ov043_02148af0;
 
-void func_ov010_0211f34c(Unk02020608 *a, s32 b);
 BOOL func_ov013_02138724();
 BOOL func_ov028_02140d38(void);
 BOOL func_ov043_021487d0(void);

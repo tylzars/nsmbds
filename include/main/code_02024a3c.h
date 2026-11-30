@@ -37,7 +37,6 @@ void func_02024e94(void);
 BOOL func_02024e50(void *a);
 BOOL func_02024e2c(UnkStruct_02024c2c *a);
 void func_02024e0c(UnkStruct_02024c2c *a, s32 b);
-BOOL func_02024ddc(Unk0204ccec *a);
 void func_02024d90(void *a, u32 b);
 BOOL func_02024c54(UnkStruct_02024c2c *a);
 void func_02024c4c(void);

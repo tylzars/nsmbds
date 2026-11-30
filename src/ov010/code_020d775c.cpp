@@ -290,8 +290,8 @@ void UnkStruct_02125228::func_ov010_020d81dc(s32 a) {
     mUnk_d4 = 0;
 }
 
-void func_ov010_020d823c(Unk0204ccec *a, void *b) {
-    ((UnkStruct_02125228 *) a)->mUnk_3f4 = b;
+void Unk0204ccec::func_ov010_020d823c(void *b) {
+    ((UnkStruct_02125228 *) this)->mUnk_3f4 = b;
 }
 
 void UnkStruct_02125228::func_ov010_020d8244() {}

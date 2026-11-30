@@ -30,14 +30,14 @@ void func_ov129_020bdc6c(void) {
     }
 }
 
-BOOL func_ov129_020bdd0c(UnkStruct_020bf710 *a, s32 b) {
+BOOL UnkStruct_020bf710::func_ov129_020bdd0c(s32 b) {
     if (b == 2) {
         data_ov129_021219f8 = data_ov129_02114f5c;
         b = 4;
     } else {
         data_ov129_021219f8 = data_ov129_02114f4c;
     }
-    data_ov129_021219ec = a;
+    data_ov129_021219ec = this;
     data_ov129_021219e8 = b;
     data_ov129_02121a20 = b;
     for (s32 i = 0; i < data_ov129_021219e8; i++) {

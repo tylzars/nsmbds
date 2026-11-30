@@ -85,8 +85,8 @@ void UnkStruct_02146734::func_ov040_02142f14() {
     s32 v1[4];
     func_0201eef8(mUnk_520 & 0xff, v1);
     s32 v2 = v1[0] + v1[2];
-    func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (v1[0] << 4) >> 16, 1);
-    func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (v2 << 4) >> 16, 0);
+    ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((v1[0] << 4) >> 16, 1);
+    ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((v2 << 4) >> 16, 0);
 }
 
 BOOL UnkStruct_02146734::func_ov040_02142f74() {

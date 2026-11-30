@@ -35,7 +35,6 @@ BOOL func_ov010_020daecc(void);
 Unk02022cb4 *func_ov010_020db1e0(u32 a);
 
 void func_ov010_020f5d4c(Unk020daf10A *a);
-void func_ov010_020f5e48(UnkStruct_02039208 *a, UnkStruct_02039208 *b, u16 c);
 void func_ov010_020f5f90(UnkStruct_020daf10 *a, Unk020daf10A *b, u32 c, u32 d, u32 e);
 
 extern Unk02125368Fn data_ov010_0212942c;

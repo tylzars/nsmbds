@@ -114,4 +114,3 @@ public:
 };
 
 UnkStruct_020e90c0 *func_ov128_020ec91c(void);
-void func_ov128_020ecbb0(UnkStruct_020d4b9c *a);

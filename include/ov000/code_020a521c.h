@@ -10,6 +10,13 @@ public:
     BOOL func_ov000_020a56f8();
     BOOL func_ov000_020a57dc();
     u16 func_ov000_020a5af8(u16 a);
+    void func_ov000_020a4aa4();
+    BOOL func_ov000_020a4b50();
+    BOOL func_ov000_020a4c54();
+    void func_ov000_020a4e3c();
+    BOOL func_ov000_020a4ee8();
+    BOOL func_ov000_020a4f7c();
+    void func_ov000_020a5130();
 
     /* 0x00 */ u16 mUnk_00;
     /* 0x02 */ u16 mUnk_02;

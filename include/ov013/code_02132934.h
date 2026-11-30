@@ -12,7 +12,6 @@ struct Unk0213b42c {
     /* 00 */ s32 mUnk_00[2];
 };
 
-void func_ov013_02137550(UnkStruct_021388a8 *a, s32 b);
 
 extern u32 data_ov013_0213b504[3];
 extern u32 data_ov013_0213b510[3];

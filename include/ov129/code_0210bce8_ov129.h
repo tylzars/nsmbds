@@ -69,7 +69,6 @@ extern Unk021087acFn data_ov129_0211b600;
 extern Unk021087acFn data_ov129_0211b680;
 
 void func_ov129_0210c10c(Unk0210c10cA *a);
-void func_ov129_0210c138(UnkStruct_0210beb4 *a, Unk0210c164A *b);
 void func_ov129_0210c164(Unk0210c164A *a);
 void func_ov129_0210c17c(Unk0210c164A *a);
 void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b);

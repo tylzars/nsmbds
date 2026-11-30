@@ -21,15 +21,4 @@ extern Unk02020608Fn1 data_ov010_02127960;
 extern Unk02020608Fn1 data_ov010_02128100;
 extern Unk02020608Fn1 data_ov010_02128088;
 
-void func_ov010_0211436c(Unk02020608 *a);
-BOOL func_ov010_02115f10(Unk02020608 *a, s32 b);
 
-void func_ov010_02111710(Unk02020608 *a);
-void func_ov010_02111774(Unk02020608 *a);
-void func_ov010_02111804(Unk02020608 *a);
-s32 func_ov010_0211184c(Unk02020608 *a);
-BOOL func_ov010_02111888(Unk02020608 *a, s32 b);
-BOOL func_ov010_02111d78(Unk02020608 *a);
-BOOL func_ov010_02111dec(Unk02020608 *a);
-void func_ov010_02111e80(Unk02020608 *a);
-void func_ov010_02111f08(Unk02020608 *a);

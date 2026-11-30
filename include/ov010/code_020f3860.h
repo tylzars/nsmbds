@@ -20,6 +20,7 @@ struct Unk02121ec0 {
 };
 
 struct Unk0212a86c {
+    void func_ov010_020f64a0(u32 b, u32 c);
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
 };
@@ -90,13 +91,6 @@ public:
     /* 6b4 */ u8 pad_6b4[4];
 };
 
-BOOL func_ov010_020f3860(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f39a0(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f3ab4(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f3bf4(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f3d08(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f3e1c(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
-BOOL func_ov010_020f3fc0(UnkStruct_020ea010 *a, s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d, s32 *e);
 void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, u16 e);
 void func_ov010_020f45a4(void *a, s32 b);
 void func_ov010_020f45e8(void *a);
@@ -104,7 +98,6 @@ s32 func_ov010_020f4734(s32 a, s32 b, s32 c, s64 d, s64 e, s64 f);
 s64 func_ov010_020f47a4(s32 a);
 s64 func_ov010_020f47bc(s32 a);
 s64 func_ov010_020f47e4(s32 a);
-Unk020cccf8 *func_ov010_020f4894(Unk020cccf8 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d, s32 e, s32 f);
 s32 func_ov010_020f4984(s32 a, s32 b);
 
 void func_ov010_020f5eb4(void);

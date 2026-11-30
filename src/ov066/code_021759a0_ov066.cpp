@@ -278,8 +278,8 @@ void UnkStruct_02178b04::func_ov000_0209cbf8() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_d0 = 0;
     mUnk_d4 = 0;
     mUnk_d8 = 0;
@@ -303,8 +303,8 @@ void UnkStruct_02178b04::func_ov000_0209d568() {
     }
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_d0 = 0;
     mUnk_d4 = 0;
     mUnk_d8 = 0;
@@ -317,8 +317,8 @@ void UnkStruct_02178b04::func_ov000_0209d84c() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_d0 = 0;
     mUnk_d4 = 0;
     mUnk_d8 = 0;
@@ -328,8 +328,8 @@ void UnkStruct_02178b04::func_ov000_0209d84c() {
 void UnkStruct_02178b04::func_ov000_0209d920() {
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_d0 = 0;
     mUnk_d4 = 0;
     mUnk_d8 = 0;

@@ -191,6 +191,7 @@ public:
     /* 2060 */ UnkStruct_020391e8 mUnk_2060;
     /* 206c */ Unk020ee424A *mUnk_206c;
     /* 2070 */ void (UnkStruct_020d2264::*mUnk_2070)();
+    void func_ov008_020daaac();
     /* 2078 */ s32 mUnk_2078;
     /* 207c */ s32 mUnk_207c;
     /* 2080 */ s32 mUnk_2080[4];

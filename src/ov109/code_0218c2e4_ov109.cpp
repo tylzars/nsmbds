@@ -55,7 +55,7 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
 }
 
 void UnkStruct_0218c4d0::func_ov109_0218c458() {
-    func_ov109_02189a38(&mUnk_000);
+    mUnk_000.func_ov109_02189a38();
 }
 
 void UnkStruct_0218c4d0::func_ov109_0218c464(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e) {

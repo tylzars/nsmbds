@@ -22,9 +22,6 @@ struct Unk0213b5b4 {
 
 BOOL func_ov013_0213886c(UnkStruct_021388a8 *a);
 void func_ov013_02138898(s32 a);
-void func_ov013_02137328(UnkStruct_021388a8 *a, s32 b, s32 c);
-void func_ov013_021327c0(UnkStruct_021388a8 *a, UnkStruct_02039208 *b);
-void func_ov013_02132828(UnkStruct_021388a8 *a);
 
 extern Unk0213b540 data_ov013_0213b540;
 extern s32 data_ov013_0213b424[];

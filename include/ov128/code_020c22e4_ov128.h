@@ -43,6 +43,7 @@ public:
     void func_ov128_020c3134();
     void func_ov128_020c3334();
     BOOL func_ov128_020c3350();
+    void func_ov128_020c39d8(s16 *b, s16 *c);
 
     /* 00 */ Unk020c2740Fn mUnk_00;
     /* 08 */ UnkStruct_02039208 mUnk_08;
@@ -88,7 +89,6 @@ void func_ov127_020a4c58(s32 a, void **b);
 u32 func_ov127_020988f0(u32 a, u32 b);
 void func_ov128_020ed810(void);
 void func_ov128_020ed824(void);
-void func_ov128_020c39d8(UnkStruct_020c2740 *a, s16 *b, s16 *c);
 extern u8 data_ov128_021057c8[];
 
 typedef struct Unk02105afc {
@@ -105,4 +105,3 @@ void func_ov128_020c2424(void);
 void func_ov128_020c249c(u32 a, s32 b);
 void func_ov128_020c2584(s32 a);
 void func_ov128_020c269c(s32 a);
-BOOL func_ov128_020c26c8(UnkStruct_020c2008 *a, s32 b);

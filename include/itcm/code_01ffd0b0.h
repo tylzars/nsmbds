@@ -18,6 +18,11 @@ typedef struct Unk01ffd290L {
 } Unk01ffd290L;
 
 typedef struct Unk01ffd290 {
+    s32 func_01ffd290();
+    s32 func_01ffd4c0();
+    s32 func_01ffd4f4();
+    BOOL func_ov000_020b05c4();
+    BOOL func_ov000_020b0600();
     /* 00 */ u8 pad_0[0xe];
     /* 0e */ u8 mUnk_e;
     /* 0f */ u8 mUnk_f;
@@ -46,12 +51,9 @@ void func_020ce048(void *a);
 
 s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d);
 s32 func_01ffd51c(void);
-s32 func_01ffd4f4(Unk01ffd290 *a);
 void func_01ffd4f0(void);
 s32 func_01ffd4e8(void);
-s32 func_01ffd4c0(Unk01ffd290 *a);
 void func_01ffd4bc(void);
-s32 func_01ffd290(Unk01ffd290 *a);
 void func_01ffd22c(void *a);
 void func_01ffd1c8(void *a);
 void func_01ffd158(void);

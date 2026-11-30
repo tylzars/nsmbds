@@ -15,6 +15,16 @@ typedef struct Unk0204ccecV {
 } Unk0204ccecV;
 
 typedef struct Unk0204ccec {
+    BOOL func_02024ddc();
+    s32 func_0204cac0();
+    void func_0204cc04();
+    s32 func_0204ccec(u32 a, void *b);
+    s32 func_0204cdbc(u32 a, void *b);
+    Unk0204ccec * func_0204d078();
+    void func_0204d08c();
+    s32 func_0204d174();
+    void func_0204d1b8(s32 a);
+    void func_ov010_020d823c(void *b);
     /* 00 */ Unk0204ccecV *mUnk_00;
     /* 04 */ u8 mUnk_04[0xa];
     /* 0e */ u8 mUnk_0e;
@@ -47,6 +57,7 @@ typedef struct Unk0204cdbc {
 } Unk0204cdbc;
 
 typedef struct Unk0204cb20 {
+    s32 func_0204cb20();
     /* 00 */ u8 mUnk_00[0xc];
     /* 0c */ u16 mUnk_0c;
 } Unk0204cb20;
@@ -71,20 +82,11 @@ void func_0204c948(u16 a);
 s32 func_0204c974(u16 a);
 Unk0204ccec *func_0204c9a4(u16 a, void *b, u32 c, u32 d);
 void func_0204ca80(u16 a, void *b, u32 c, u32 d);
-s32 func_0204cac0(Unk0204ccec *self);
-s32 func_0204cb20(Unk0204cb20 *p);
 s32 func_0204cba0(void *p);
-void func_0204cc04(Unk0204ccec *self);
 s32 func_0204cce4(void);
-s32 func_0204ccec(Unk0204ccec *self, u32 a, void *b);
-s32 func_0204cdbc(Unk0204ccec *self, u32 a, void *b);
-Unk0204ccec *func_0204d078(Unk0204ccec *self);
-void func_0204d08c(Unk0204ccec *self);
 void func_0204d0dc(void);
 void func_0204d0e0(Unk0204ccec *self, s32 a);
-s32 func_0204d174(Unk0204ccec *self);
 s32 func_0204d1b0(void);
-void func_0204d1b8(Unk0204ccec *self, s32 a);
 s32 func_0204d22c(void);
 s32 func_0204d234(void);
 

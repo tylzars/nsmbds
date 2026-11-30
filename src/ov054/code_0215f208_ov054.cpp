@@ -14,11 +14,11 @@ Unk0215fe4cFn data_ov054_021718a8[2] = {(Unk0215fe4cFn) &UnkStruct_0215fe4c::fun
                                         (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400};
 
 inline UnkStruct_0204d23c::UnkStruct_0204d23c() {
-    func_0204d2ac((Unk0204d2ac *) this);
+    ((Unk0204d2ac *) this)->func_0204d2ac();
 }
 
 inline UnkStruct_0204d23c::~UnkStruct_0204d23c() {
-    func_0204d23c((Unk0204d2ac *) this);
+    ((Unk0204d2ac *) this)->func_0204d23c();
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(Unk02020608 *a) {
@@ -99,7 +99,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f400() {
 void UnkStruct_0215fe4c::func_ov054_0215f5a0(UnkStruct_02039208 *a, s32 b) {
     UnkStruct_02039208 v1(0, 0x6000, 0x100000);
     func_ov054_0215f62c(&v1, a, b);
-    func_ov010_020d0d18(a, &v1);
+    a->func_ov010_020d0d18(&v1);
 }
 
 void UnkStruct_0215fe4c::func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b) {

@@ -116,7 +116,7 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_f0 = 0x5000;
         mUnk_f4 = 0x5000;
         mUnk_f8 = 0x5000;
-        func_ov000_020a47a0((UnkStruct_020a4820 *) (&mUnk_120), (Unk020ca8b8 *) this, &data_ov042_021518c0, 0);
+        ((UnkStruct_020a4820 *) (&mUnk_120))->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov042_021518c0, 0);
         mUnk_8c.mUnk_04.x = 0;
         mUnk_8c.mUnk_04.y = 0;
         mUnk_8c.mUnk_04.z = 0;
@@ -128,7 +128,7 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_f0 = 0x1000;
         mUnk_f4 = 0x1000;
         mUnk_f8 = 0x1000;
-        func_ov000_020a47a0((UnkStruct_020a4820 *) (&mUnk_120), (Unk020ca8b8 *) this, &data_ov042_021518dc, 0);
+        ((UnkStruct_020a4820 *) (&mUnk_120))->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov042_021518dc, 0);
         mUnk_8c.mUnk_04.x = 0;
         mUnk_8c.mUnk_04.y = 0;
         mUnk_8c.mUnk_04.z = 0;
@@ -137,7 +137,7 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_378.mUnk_04 = 0x20;
         mUnk_378.mUnk_08 = 0x10;
     }
-    func_ov000_020a46bc((UnkStruct_020a4820 *) (&mUnk_120));
+    ((UnkStruct_020a4820 *) (&mUnk_120))->func_ov000_020a46bc();
     if (r5 <= 1) {
         if (r5 == 1) {
             mUnk_2bd = r4;
@@ -179,7 +179,7 @@ BOOL UnkStruct_0214929c::func_v0() {
     }
     if (mUnk_5c8 == 0) {
         func_ov042_02149e8c();
-        func_ov000_020a47a0((UnkStruct_020a4820 *) (&mUnk_4f4), (Unk020ca8b8 *) this, &data_ov042_021518c0, 0);
+        ((UnkStruct_020a4820 *) (&mUnk_4f4))->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov042_021518c0, 0);
         mUnk_4f4.mUnk_aa = 2;
         mUnk_5a8 = 0;
         mUnk_5ac = 0x15000;
@@ -220,7 +220,7 @@ BOOL UnkStruct_0214929c::func_v0() {
         mUnk_4f4.mUnk_90 = t4;
         mUnk_4f4.mUnk_94 = t2;
         mUnk_4f4.mUnk_98 = t3;
-        func_ov000_020a46bc((UnkStruct_020a4820 *) (&mUnk_4f4));
+        ((UnkStruct_020a4820 *) (&mUnk_4f4))->func_ov000_020a46bc();
     } else {
         if (mUnk_2bd != 0) {
             mUnk_134 = -0x2000;

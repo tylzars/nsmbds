@@ -4,7 +4,6 @@
 #include "ov013/code_0212f900.h"
 #include "ov013/code_02130e58.h"
 
-void func_ov013_0213170c(UnkStruct_021388a8 *a);
 
 extern Unk021388a8Fn data_ov013_0213b958;
 extern Unk021388a8Fn data_ov013_0213b980;

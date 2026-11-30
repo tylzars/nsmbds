@@ -16,6 +16,7 @@ class UnkStruct_02099be0;
 class UnkStruct_020b7260;
 
 typedef struct Unk020b88a4 {
+    void func_ov127_020a6c3c();
     /* 00 */ Unk0206c890 mUnk_00;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
@@ -439,7 +440,6 @@ extern UnkStruct_0209ce28 *data_ov129_021214c4;
 extern UnkStruct_0209ce28 *data_ov129_021214d4;
 extern UnkStruct_0209ce28 *data_ov128_0210439c;
 void func_ov128_020d4e80(s32 a, s32 b, s32 c);
-void func_ov129_020e5ab4(UnkStruct_020391e8 *a, s16 b, s32 c);
 void func_ov130_02123270(s32 a, s32 b);
 void func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_021236b0(s32 a);
@@ -520,10 +520,7 @@ public:
 };
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
-void func_ov130_021376f8(Unk021395d0 *a, Unk021395d0 *b, s32 c, Unk021395d0 *d);
-void func_ov130_021377e8(Unk021395d0 *a, Unk021395d0 *b, Unk021395d0 *c);
 void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b);
-void func_ov130_02137b44(Unk021395d0 *a);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void func_ov130_021232a8(s32 a);

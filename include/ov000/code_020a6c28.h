@@ -11,6 +11,18 @@ public:
     BOOL func_ov000_020a805c();
     BOOL func_ov000_020a6bd0();
     BOOL func_ov000_020a6b7c();
+    s32 func_ov000_020a7e20(u32 b);
+    s32 func_ov000_020a7e44(u32 b);
+    s32 func_ov000_020a7e68(u32 b);
+    s32 func_ov000_020a7e88(u32 b);
+    s16 func_ov000_020a7ecc(u32 b);
+    s32 func_ov000_020a7f5c();
+    u8 func_ov000_020a7f7c(u32 b, u32 c);
+    u8 func_ov000_020a7fb4(u32 b);
+    BOOL func_ov000_020a7fd4();
+    s32 func_ov000_020a8078();
+    u32 func_ov000_020a8114(u32 b);
+    u32 func_ov000_020a812c();
 
     /* 0x00 */ u8 pad_00[0x24];
     /* 0x24 */ UnkStruct_0201d9b8 *mUnk_24;

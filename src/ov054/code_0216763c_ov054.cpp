@@ -90,7 +90,7 @@ BOOL UnkStruct_021706ac::func_ov054_02167900() {
             if (func_ov000_0209c6d4(&mUnk_5c, -0x300) == 0) {
                 mUnk_e4 = -0x2000;
             }
-            func_ov000_0209c590(&mUnk_5c, &mUnk_6c, mUnk_350, 1);
+            mUnk_5c.func_ov000_0209c590(&mUnk_6c, mUnk_350, 1);
         }
     }
     return 1;

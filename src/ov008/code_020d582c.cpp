@@ -4,7 +4,7 @@
 // pop, with no sl in the push; `mov r1, #12` before the mul in the loop, not `mov r8, #12` before it; size 0xd0
 // vs 0xc8
 void UnkStruct_020d2264::func_ov008_020d582c() {
-    func_ov008_020daaac(this);
+    func_ov008_020daaac();
     for (s32 a = 0; a < 2; a++) {
         if (mUnk_2080[a] >= 0) {
             mUnk_2250[a] = 0;
@@ -24,7 +24,7 @@ void UnkStruct_020d2264::func_ov008_020d582c() {
 }
 
 void UnkStruct_020d2264::func_ov008_020d58f4(s32 a) {
-    func_ov008_020dbd60(&mUnk_8d0[a], 1);
+    mUnk_8d0[a].func_ov008_020dbd60(1);
     if ((data_ov008_020ee424[data_02088e04.mUnk_00[data_02088bdc.mUnk_20][a][0]].mUnk_00->mUnk_02 & 0x40) == 0) {
         mUnk_2090[a] = 0;
     } else {
@@ -34,7 +34,7 @@ void UnkStruct_020d2264::func_ov008_020d58f4(s32 a) {
 }
 
 void UnkStruct_020d2264::func_ov008_020d59a8(s32 a, Unk020ee424A *b) {
-    func_ov008_020dbd60(&mUnk_8d0[a], 0);
+    mUnk_8d0[a].func_ov008_020dbd60(0);
     mUnk_1cc8[a].func_02019440(data_ov008_020ee3b4[b->mUnk_01].mUnk_00, 0x40000000, 0xc00, 0);
     data_02088e04.mUnk_00[data_02088bdc.mUnk_20][a][0] = b->mUnk_00;
     if ((b->mUnk_02 & 0x40) != 0) {

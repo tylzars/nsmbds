@@ -52,7 +52,7 @@ void func_ov054_0215eea0(u32 a) {
     func_02011b84();
 }
 
-void func_ov054_0215f0c4(UnkStruct_0216ccd8 *a) {
+void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
     func_ov000_020a3168();
     s32 v1;
     s32 v2;

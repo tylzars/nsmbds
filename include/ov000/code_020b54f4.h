@@ -80,6 +80,21 @@ public:
     void func_ov000_020b784c(void);
     void func_ov000_020b9304(s32 a, s32 b, s32 c);
     void func_ov000_020b9aa8(s32 a, s32 b, s32 c, s32 d);
+    void func_ov000_020b7f28();
+    void func_ov000_020b7fe4();
+    void func_ov000_020b807c();
+    void func_ov000_020b8184();
+    void func_ov000_020b8364(s32 b);
+    void func_ov000_020b85fc(s32 b, s32 c, u8 d, s32 e);
+    void func_ov000_020b9158(s32 b);
+    s32 func_ov000_020b9900(u8 *b, s32 c, s32 d);
+    s32 func_ov000_020ba1b4(u8 *b, s32 c, s32 d);
+    void func_ov000_020ba7ec(s32 b);
+    void func_ov000_020ba89c(s32 b);
+    void func_ov000_020bc800(u32 b);
+    void func_ov000_020bcbe8();
+    void func_ov000_020bce40(u16 b);
+    void func_ov000_020bcfc4();
 
     /* 0x000 */ u8 pad_000[0x478];
     /* 0x478 */ u8 mUnk_478[2];

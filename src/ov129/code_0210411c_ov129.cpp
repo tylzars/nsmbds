@@ -9,7 +9,7 @@ void UnkStruct_02105e3c::func_ov129_0210411c() {
     func_ov127_02099af0(80);
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1014[i] != 0) {
-            func_ov129_021076ec(mUnk_1014[i]);
+            mUnk_1014[i]->func_ov129_021076ec();
             mUnk_f24[i] = 0;
             mUnk_f0c[i] = 0;
             s32 a = mUnk_1014[i]->mUnk_10.mUnk_08;

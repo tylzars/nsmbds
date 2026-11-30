@@ -89,6 +89,8 @@ struct Unk02015258B {
 };
 
 struct Unk02015258 {
+    void func_02015f08();
+    void func_02015fe8();
     /* 000 */ void *mUnk_000;
     /* 004 */ UnkStruct_02015ec0 *mUnk_004;
     /* 008 */ u8 *mUnk_08;
@@ -199,7 +201,4 @@ Unk02089524 *func_02014ab4(void);
 Unk02089524 *func_02014ac0(void);
 void func_02014dbc(u32 *a, u32 *b, u32 c);
 void func_02017184(void *a, u32 b);
-void func_02015f08(Unk02015258 *a);
-u32 func_02015e18(UnkStruct_02015ec0 *a, UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
-void func_02015fe8(Unk02015258 *a);
 void func_020164b4(void *a);

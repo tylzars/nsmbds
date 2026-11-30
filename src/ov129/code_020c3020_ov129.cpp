@@ -2,10 +2,10 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL func_ov129_020c3a2c(UnkStruct_020c3294 *a, s32 b) {
+BOOL UnkStruct_020c3294::func_ov129_020c3a2c(s32 b) {
     data_ov129_02121b04 = b;
     data_ov129_02121b00 = b;
-    data_ov129_02121af4 = a;
+    data_ov129_02121af4 = this;
     for (s32 i = 0; i < data_ov129_02121b04; i++) {
         if (!data_ov129_02121af4[i].func_ov129_020c3130()) {
             return 0;

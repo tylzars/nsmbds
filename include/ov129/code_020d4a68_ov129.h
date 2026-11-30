@@ -30,6 +30,7 @@ public:
     virtual UnkStruct_020391e8 func_v4();
     virtual UnkStruct_020391e8 func_v5();
     void func_ov129_020d5490(Unk020391e8 *a);
+    BOOL func_ov129_020d5544(s16 *b, s16 *c);
 
     /* 74 */ UnkStruct_020391e8 *mUnk_74;
     /* 78 */ UnkStruct_020391e8 mUnk_78;
@@ -149,4 +150,3 @@ public:
 
 UnkStruct_020d3018 *func_ov129_020d51d8(void);
 BOOL func_ov129_020d5434(UnkStruct_020d53f8 *a);
-BOOL func_ov129_020d5544(UnkStruct_020d53f8 *a, s16 *b, s16 *c);

@@ -43,6 +43,5 @@
 #include "main/code_02022a50.h"
 #include "code_02063894.h"
 
-void func_ov054_0215e46c(UnkStruct_020a1d3c *a);
 
 extern Unk0204ccec *data_ov000_020caa38;

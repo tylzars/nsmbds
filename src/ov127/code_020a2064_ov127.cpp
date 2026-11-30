@@ -430,7 +430,7 @@ void func_ov127_020a32c0(s32 a) {
 void func_ov127_020a3400() {
     s32 i;
     for (i = 0; i < data_ov127_020b8770; i++) {
-        func_ov127_020a39cc(&data_ov127_020b8778[i]);
+        data_ov127_020b8778[i].func_ov127_020a39cc();
     }
     func_ov127_020a4bf4();
 }
@@ -439,7 +439,7 @@ void func_ov127_020a3458() {
     s32 i;
     data_ov127_020b8758 = data_ov127_020b8758 + 0x800;
     for (i = 0; i < data_ov127_020b8770; i++) {
-        func_ov127_020a3b14(&data_ov127_020b8778[i]);
+        data_ov127_020b8778[i].func_ov127_020a3b14();
     }
     func_ov127_020a4c24();
 }

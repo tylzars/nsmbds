@@ -40,7 +40,7 @@ _Z19func_ov120_0218d9dcv kind:function(arm,size=0x54) addr:0x0218d9dc
 _Z19func_ov120_0218da30v kind:function(arm,size=0x54) addr:0x0218da30
 _Z19func_ov120_0218da84v kind:function(arm,size=0x54) addr:0x0218da84
 _Z19func_ov120_0218dad8v kind:function(arm,size=0x54) addr:0x0218dad8
-__arraydtor$4914 kind:function(arm,size=0x24) addr:0x0218db2c
+__arraydtor$4959 kind:function(arm,size=0x24) addr:0x0218db2c
 data_ov120_0218db50 kind:data(any) addr:0x0218db50
 data_ov120_0218db6c kind:data(any) addr:0x0218db6c
 data_ov120_0218db88 kind:data(any) addr:0x0218db88

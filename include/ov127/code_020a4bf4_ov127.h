@@ -12,6 +12,9 @@
 
 class Unk020b882c {
 public:
+    void func_ov127_020a4cac();
+    void func_ov127_020a4d4c();
+    void func_ov127_020a4df8();
     Unk020b882c() {}
 
     /* 00 */ UnkStruct_020391e8 mUnk_00;
@@ -29,7 +32,4 @@ extern Unk020b882c data_ov127_020b882c[3];
 void func_ov127_020a4bf4();
 void func_ov127_020a4c24();
 void func_ov127_020a4c58(s32 a, void **b);
-void func_ov127_020a4cac(Unk020b882c *a);
-void func_ov127_020a4d4c(Unk020b882c *a);
-void func_ov127_020a4df8(Unk020b882c *a);
 void func_ov127_020a4e04(s32 a, s32 b);

@@ -2,7 +2,6 @@
 
 #include "ov010/code_020e6320.h"
 
-void func_ov010_020e7ac4(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 
 extern s32 data_ov010_02121d14[];
 extern s32 data_ov010_02121d1c[];

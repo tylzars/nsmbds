@@ -17,4 +17,3 @@ extern Unk021330fcFn data_ov014_02133070;
 extern Unk021330fcFn data_ov014_02133060;
 extern Unk021330fcFn data_ov014_02133058;
 
-void func_ov010_02102aec(UnkStruct_0209a0f4 *a, s32 b);

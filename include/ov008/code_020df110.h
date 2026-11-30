@@ -157,4 +157,3 @@ void func_ov008_020dfe5c(s32 a, u8 *b, s32 c);
 s32 func_ov008_020e035c(u8 *a, s32 b);
 s32 func_ov008_020e03b0(u32 a);
 s32 func_ov008_020e03d4(u32 a);
-void func_ov008_020e0534(UnkStruct_02039208 *a);

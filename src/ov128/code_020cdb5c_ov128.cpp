@@ -17,7 +17,7 @@ void UnkStruct_020cbb68::func_v5() {
 BOOL UnkStruct_020cbb68::func_v4(s32 a) {
     switch (mUnk_33cc - 14) {
         case 0: {
-            s32 b = func_ov128_020ccb3c(mUnk_314c, mUnk_328c);
+            s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
             if (b == -1) {
                 func_ov127_020996ac(11);
             } else if (b == 1) {
@@ -29,12 +29,12 @@ BOOL UnkStruct_020cbb68::func_v4(s32 a) {
         }
         case 1:
             if (mUnk_2ddc.func_ov127_0209e7d0() != 0) {
-                s32 b = func_ov128_020ccb3c(mUnk_314c, mUnk_328c);
+                s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
                 if (b == -1) {
                     func_ov128_020bf620();
                     mUnk_33ce = 0;
                 } else if (b == 1) {
-                    s32 e = data_ov128_020fef14[func_ov128_020cca04(mUnk_314c, 0)];
+                    s32 e = data_ov128_020fef14[mUnk_314c->func_ov128_020cca04(0)];
                     func_ov128_020bee78(e * data_ov128_02104860);
                     mUnk_33ce = 0;
                 } else {
@@ -46,8 +46,8 @@ BOOL UnkStruct_020cbb68::func_v4(s32 a) {
             break;
         case 2:
             if (data_ov128_02104844 == 1) {
-                s32 b = func_ov128_020ccb3c(mUnk_314c, mUnk_328c);
-                func_ov128_020cca04(mUnk_314c, 0);
+                s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
+                mUnk_314c->func_ov128_020cca04(0);
                 if (b == -1) {
                     mUnk_33cc++;
                     break;

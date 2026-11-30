@@ -298,6 +298,8 @@ public:
     void func_ov088_02181a40(u32 a);
     void func_ov088_02181a54(s32 a);
     BOOL func_ov088_02181a90(Unk0218258cFnA a, s32 b);
+    void func_ov088_02181864(UnkStruct_020986e0 *b, Unk020abcfc *c);
+    void func_ov088_02181a00(UnkStruct_020986e0 *b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ Unk0218258cA mUnk_484;

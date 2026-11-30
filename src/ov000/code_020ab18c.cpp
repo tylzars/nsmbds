@@ -382,9 +382,9 @@ void Unk020abcfc::func_ov000_020ab18c() {
         } else {
             o = p->mUnk_04;
             if (o != 0 && func_ov000_020ab18c_inline(o) && d != 0 && (d < 0 ? -d : d) <= 0x800) {
-                if (func_ov011_0212c8bc(o) != 0 && (o->mUnk_24c & 0x15) && d < 0) {
+                if (o->func_ov011_0212c8bc() != 0 && (o->mUnk_24c & 0x15) && d < 0) {
                     f = FALSE;
-                } else if (func_ov011_0212c8cc(o) != 0 && (o->mUnk_24c & 0x2a) && d > 0) {
+                } else if (o->func_ov011_0212c8cc() != 0 && (o->mUnk_24c & 0x2a) && d > 0) {
                     f = FALSE;
                 }
             }

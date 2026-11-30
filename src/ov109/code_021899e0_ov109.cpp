@@ -31,15 +31,15 @@ BOOL UnkStruct_0218ba40::func_v3() {
 
 void UnkStruct_0218ba40::func_v12() {}
 
-void func_ov109_02189a38(UnkStruct_02039208 *a) {
+void UnkStruct_02039208::func_ov109_02189a38() {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    func_0200d578((Unk0200bed4A *) data_ov011_0212f180.mUnk_38, a->mUnk_04 + 0x8000, a->mUnk_08 - 0x8000, 16, 0, 0,
+    func_0200d578((Unk0200bed4A *) data_ov011_0212f180.mUnk_38, mUnk_04 + 0x8000, mUnk_08 - 0x8000, 16, 0, 0,
                   (s32 *) &v1, 0, 0, 0);
 }
 
-void func_ov109_02189aac(UnkStruct_020030d8 *a) {
+void UnkStruct_020391e8::func_ov109_02189aac() {
     UnkStruct_020030d8 v1(0x1000, 0x1000);
-    func_0200d578((Unk0200bed4A *) data_ov011_0212f180.mUnk_38, a->mUnk_04 + 0x8000, a->mUnk_08 - 0x8000, 16, 0, 0,
+    func_0200d578((Unk0200bed4A *) data_ov011_0212f180.mUnk_38, mUnk_04 + 0x8000, mUnk_08 - 0x8000, 16, 0, 0,
                   (s32 *) &v1, 0, 0, 0);
 }
 

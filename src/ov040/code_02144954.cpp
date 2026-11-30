@@ -166,11 +166,11 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
     s32 v = p->mUnk_7ac;
     if (func_ov040_021450e0_inline(v, 0)) {
         b += 0x1000;
-        if (func_ov011_0212c610(p)) {
+        if (p->func_ov011_0212c610()) {
             a += 0x2000;
         }
     } else if (func_ov040_021450e0_inline(v, 1)) {
-        if (func_ov011_0212c610(p)) {
+        if (p->func_ov011_0212c610()) {
             a += 0x1000;
         }
     }

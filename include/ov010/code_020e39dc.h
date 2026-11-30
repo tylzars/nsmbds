@@ -3,8 +3,6 @@
 #include "ov010/code_020e24a8.h"
 #include "code_02043380.h"
 
-BOOL func_ov010_020e3ce4(UnkStruct_02039208 *a, u8 b);
-BOOL func_ov010_020e3d4c(UnkStruct_02039208 *a, u8 b, UnkStruct_02039208 *c);
 BOOL func_ov010_020e3d90(s8 a, UnkStruct_02039208 *b, u8 c);
 BOOL func_ov010_020e3dec(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);
 void func_ov010_020e3e24(void);

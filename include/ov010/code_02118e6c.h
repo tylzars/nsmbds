@@ -23,4 +23,3 @@ extern Unk02020608Fn0 data_ov010_021281e0;
 extern Unk02020608Fn0 data_ov010_021281e8;
 
 void func_ov010_02118e6c(void);
-void func_ov010_02118f0c(Unk02020608 *a, u8 b);

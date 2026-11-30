@@ -95,7 +95,6 @@ public:
 
 void func_ov032_0214257c(NNSG3dRS *a);
 
-BOOL func_ov010_020e3d4c(UnkStruct_02039208 *a, u8 b, UnkStruct_02039208 *c);
 
 extern const s16 data_ov032_0214384c[];
 extern const s16 data_ov032_02143850[];

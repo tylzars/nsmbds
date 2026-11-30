@@ -1,6 +1,6 @@
 #include "ov000/code_020b2408.h"
 
-u8 func_ov000_020b2300(UnkStruct_020b2408 *a, Unk020b2074A *b, u32 c, u32 d) {
+u8 UnkStruct_020b2408::func_ov000_020b2300(Unk020b2074A *b, u32 c, u32 d) {
     Unk020b2074A *q;
     Unk020b2074A *r;
     s16 v;
@@ -10,7 +10,7 @@ u8 func_ov000_020b2300(UnkStruct_020b2408 *a, Unk020b2074A *b, u32 c, u32 d) {
     v = b->mUnk_0a;
 
     for (i = 0; i < 16; i++) {
-        q = &a->mUnk_19d8[d][c][i];
+        q = &mUnk_19d8[d][c][i];
         if (q->mUnk_0a >= v) {
             break;
         }
@@ -21,9 +21,9 @@ u8 func_ov000_020b2300(UnkStruct_020b2408 *a, Unk020b2074A *b, u32 c, u32 d) {
     j = 15;
     if (i != 15) {
         do {
-            r = &a->mUnk_19d8[d][c][j];
+            r = &mUnk_19d8[d][c][j];
             j--;
-            q = &a->mUnk_19d8[d][c][j];
+            q = &mUnk_19d8[d][c][j];
             r->mUnk_00 = q->mUnk_00;
             r->mUnk_02 = q->mUnk_02;
             r->mUnk_04 = q->mUnk_04;
@@ -47,15 +47,15 @@ u8 func_ov000_020b2300(UnkStruct_020b2408 *a, Unk020b2074A *b, u32 c, u32 d) {
     return i;
 }
 
-void func_ov000_020b2074(UnkStruct_020b2408 *a, Unk020b2074A *b, s32 c, u32 d, u32 e) {
+void UnkStruct_020b2408::func_ov000_020b2074(Unk020b2074A *b, s32 c, u32 d, u32 e) {
     Unk020b2074A *q;
     u8 i;
 
     switch (d) {
     case 0:
     case 3:
-        i = func_ov000_020b2300(a, b, e, c);
-        q = &a->mUnk_19d8[c][e][i];
+        i = func_ov000_020b2300(b, e, c);
+        q = &mUnk_19d8[c][e][i];
         q->mUnk_00 = b->mUnk_00;
         q->mUnk_02 = b->mUnk_02;
         q->mUnk_04 = b->mUnk_04;
@@ -72,16 +72,16 @@ void func_ov000_020b2074(UnkStruct_020b2408 *a, Unk020b2074A *b, s32 c, u32 d, u
     case 1:
         i = 0;
         do {
-            q = &a->mUnk_19d8[c][e][i];
+            q = &mUnk_19d8[c][e][i];
             if (!(q->mUnk_14 & 2) && q->mUnk_0a == b->mUnk_0a) {
                 break;
             }
             i++;
         } while (i < 16);
         if (i >= 16) {
-            i = func_ov000_020b2300(a, b, e, c);
+            i = func_ov000_020b2300(b, e, c);
         }
-        q = &a->mUnk_19d8[c][e][i];
+        q = &mUnk_19d8[c][e][i];
         q->mUnk_00 = b->mUnk_00;
         q->mUnk_04 = b->mUnk_04;
         q->mUnk_06 = b->mUnk_06;
@@ -97,16 +97,16 @@ void func_ov000_020b2074(UnkStruct_020b2408 *a, Unk020b2074A *b, s32 c, u32 d, u
     case 2:
         i = 0;
         do {
-            q = &a->mUnk_19d8[c][e][i];
+            q = &mUnk_19d8[c][e][i];
             if (!(q->mUnk_14 & 1) && q->mUnk_0a == b->mUnk_0a) {
                 break;
             }
             i++;
         } while (i < 16);
         if (i >= 16) {
-            i = func_ov000_020b2300(a, b, e, c);
+            i = func_ov000_020b2300(b, e, c);
         }
-        q = &a->mUnk_19d8[c][e][i];
+        q = &mUnk_19d8[c][e][i];
         q->mUnk_02 = b->mUnk_02 + 16;
         q->mUnk_04 = b->mUnk_04;
         q->mUnk_06 = b->mUnk_06;

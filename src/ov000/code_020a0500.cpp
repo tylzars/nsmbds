@@ -339,7 +339,7 @@ void func_ov000_020a0d70(void *a, s32 b) {
 }
 
 BOOL func_ov000_020a0d50(Unk0204ccec *a) {
-    return func_0204d174(a) != 0;
+    return a->func_0204d174() != 0;
 }
 
 void func_ov000_020a0d44(Unk0204ccec *a, s32 b) {
@@ -347,7 +347,7 @@ void func_ov000_020a0d44(Unk0204ccec *a, s32 b) {
 }
 
 BOOL UnkStruct_020a0edc::func_020a0cac() {
-    if (func_01ffd4f4((Unk01ffd290 *) this) == 0) {
+    if (((Unk01ffd290 *) this)->func_01ffd4f4() == 0) {
         return 0;
     }
     if (data_ov000_020ca850 & mUnk_11f) {
@@ -373,7 +373,7 @@ void func_ov000_020a0ca0(UnkStruct_020986e0 *a, s32 b) {
 // non-matching: the `ldrb r1, [r4, #285]` / `cmp r1, #0` / `moveq r0, #0` test follows `bne 0x4c` and the `mov r0, #0`
 // return is last, not `mov r0, #0` / `pop {r4, pc}` first with `beq 0x44` over it to the ldrb test; 7 words differ
 BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a) {
-    if (func_01ffd4c0((Unk01ffd290 *) a)) {
+    if (((Unk01ffd290 *) a)->func_01ffd4c0()) {
         u8 m = (1 << a->mUnk_11c) | 0x80;
         if ((u8) (data_ov000_020ca84c & m) == 0) {
             if (a->mUnk_11d == 0) {

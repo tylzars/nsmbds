@@ -172,7 +172,7 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 func_ov111_0218a2c8(&data_ov111_0218a768);
             } else if (mUnk_4d0 == 3) {
                 mUnk_5c.mUnk_08 = mUnk_4bc;
-                func_0204d08c((Unk0204ccec *) this);
+                ((Unk0204ccec *) this)->func_0204d08c();
                 UnkStruct_020391e8 v3;
                 v3.mUnk_04 = mUnk_5c.mUnk_04 - 0x8000;
                 v3.mUnk_08 = mUnk_5c.mUnk_08 + 0x10000;

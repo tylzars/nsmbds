@@ -10,7 +10,7 @@ BOOL UnkStruct_0218258c::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5fd), 0, 0) == 0) {
         return FALSE;
     }
-    return func_ov088_02180ce4(&mUnk_484.mUnk_00);
+    return mUnk_484.mUnk_00.func_ov088_02180ce4();
 }
 
 BOOL func_ov088_02181bbc(void) {

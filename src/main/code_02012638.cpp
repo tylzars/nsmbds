@@ -33,9 +33,9 @@ void func_020131d8(u32 a) {
 
 void func_020131a8(void *a, s32 b) {
     if (b == 1) {
-        func_0204d08c((struct Unk0204ccec *) a);
+        ((struct Unk0204ccec *) a)->func_0204d08c();
     }
-    func_0204d1b8((struct Unk0204ccec *) a, b);
+    ((struct Unk0204ccec *) a)->func_0204d1b8(b);
 }
 
 Unk0204ccec *func_02013188(u16 a, void *b, u32 c, u32 d) {
@@ -58,14 +58,14 @@ void func_02013164(void) {}
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
     *(void **) this = data_0203bce0;
-    func_0204d23c((struct Unk0204d2ac *) this);
+    ((struct Unk0204d2ac *) this)->func_0204d23c();
     operator delete(this);
     return this;
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201311c() {
     *(void **) this = data_0203bce0;
-    func_0204d23c((struct Unk0204d2ac *) this);
+    ((struct Unk0204d2ac *) this)->func_0204d23c();
     return this;
 }
 

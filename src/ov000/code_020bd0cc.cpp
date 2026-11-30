@@ -135,5 +135,5 @@ void func_ov000_020bd63c(void) {
 }
 
 void func_ov000_020bd6a4(void *a, s32 b) {
-    func_ov000_020bfe9c((Unk020c090cA *) ((u8 *) a + 4), b);
+    ((Unk020c090cA *) ((u8 *) a + 4))->func_ov000_020bfe9c(b);
 }

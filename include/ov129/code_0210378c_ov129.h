@@ -36,6 +36,11 @@ public:
     void func_ov129_02107148();
     void func_ov129_021071e0();
     void func_ov129_02107674();
+    void func_ov129_021066e0(s32 b, UnkStruct_020391e8 *c);
+    void func_ov129_02107090();
+    void func_ov129_021076a0();
+    void func_ov129_021076ec();
+    void func_ov129_021077c4();
     static void *operator new(unsigned long a) {
         return func_0204c0d0(a);
     }
@@ -177,11 +182,6 @@ extern u8 data_ov129_02115fb4[];
 extern s32 data_ov129_02115fb8[];
 
 UnkStruct_02105e3c *func_ov129_02108780();
-void func_ov129_021076a0(Unk02105e3cB *a);
-void func_ov129_02107090(Unk02105e3cB *a);
-void func_ov129_021076ec(Unk02105e3cB *a);
-void func_ov129_021077c4(Unk02105e3cB *a);
-void func_ov129_021066e0(Unk02105e3cB *a, s32 b, UnkStruct_020391e8 *c);
 void func_ov130_02123230(s32 a, s32 b, s32 c);
 
 extern UnkStruct_02124a5cD data_ov129_0212246c;

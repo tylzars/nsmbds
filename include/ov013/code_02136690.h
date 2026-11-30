@@ -24,20 +24,7 @@ struct Unk0213b484 {
 typedef BOOL (UnkStruct_021388a8::*Unk021388a8FnB)(s32);
 
 class UnkStruct_0209a0f4;
-BOOL func_ov011_0212beb8(UnkStruct_0209a0f4 *a, s32 b, s32 c, s32 d, u8 e, s8 f);
 
-void func_ov013_021371d0(UnkStruct_021388a8 *a);
-void func_ov013_02137228(UnkStruct_021388a8 *a);
-BOOL func_ov013_02136d9c(UnkStruct_021388a8 *a);
-BOOL func_ov013_02136f50(UnkStruct_021388a8 *a, s32 b);
-BOOL func_ov013_02136ffc(UnkStruct_021388a8 *a, s32 b);
-BOOL func_ov013_02137114(UnkStruct_021388a8 *a, s32 b);
-void func_ov013_021374b8(UnkStruct_021388a8 *a, s32 b);
-void func_ov013_021375e8(UnkStruct_021388a8 *a, s32 b);
-void func_ov013_02137830(UnkStruct_021388a8 *a);
-void func_ov013_021378a4(UnkStruct_021388a8 *a, UnkStruct_020205ec *b);
-void func_ov013_02137914(UnkStruct_021388a8 *a, UnkStruct_020205ec *b);
-void func_ov013_02137a14(UnkStruct_021388a8 *a);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_0211f2ec();
 BOOL func_ov013_0213886c();

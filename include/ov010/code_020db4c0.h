@@ -119,6 +119,4 @@ UnkStruct_02125a6c *func_ov010_020dc560(void);
 UnkStruct_02125a6c *func_ov010_020dc5e0(void);
 BOOL func_ov010_020dc7c4(void);
 
-void func_ov010_020f8f70(UnkStruct_02018b68 *a, s32 b, s32 c, s32 d);
-BOOL func_ov010_020f9620(UnkStruct_02018b68 *a);
 void func_ov010_020f966c(void);

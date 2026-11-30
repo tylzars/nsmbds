@@ -125,6 +125,8 @@ public:
     BOOL func_ov109_0218b550();
     BOOL func_ov109_0218b5d8(s32 a);
     void func_ov109_0218b628(Unk0218ba40Fn a, s32 b);
+    void func_ov109_0218b6ec(Unk0218b6ecA *b);
+    void func_ov109_0218b764(Unk0218b6ecA *b);
 
     /* 3f4 */ u8 mUnk_3f4;
     /* 3f5 */ u8 mUnk_3f5;

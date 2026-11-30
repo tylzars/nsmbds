@@ -329,7 +329,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
             *(u32 *) ((u8 *) v2 + 0x77c) = *(u32 *) ((u8 *) v2 + 0x77c) | 0x80;
             v2->mUnk_b4 = 0;
             if ((v2->mUnk_24c & 0x1f40) != 0) {
-                func_ov010_0211f34c(v2, 0);
+                v2->func_ov010_0211f34c(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                 mUnk_5ac = 1;

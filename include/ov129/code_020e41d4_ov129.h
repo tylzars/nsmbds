@@ -89,5 +89,4 @@ public:
     /* 1744 */ s32 mUnk_1744;
 };
 
-void func_ov129_020e42e0(UnkStruct_020391e8 *a, s16 b);
 void func_ov129_020e4944(void);

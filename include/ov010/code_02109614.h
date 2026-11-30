@@ -10,4 +10,3 @@
 #include "main/code_02013c00.h"
 #include "main/code_0202509c.h"
 
-void func_ov010_02109614(Unk02099b6c *a, Unk02099b6c *b);

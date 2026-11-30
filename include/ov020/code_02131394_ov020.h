@@ -23,5 +23,4 @@ extern s32 data_ov020_02132f10[];
 extern Unk020a47a0 data_ov020_02132f18;
 extern Unk0200bed4A *data_ov052_0215c43c;
 
-BOOL func_ov010_020f9620(UnkStruct_02018b68 *a);
 void func_ov010_020f966c(void);

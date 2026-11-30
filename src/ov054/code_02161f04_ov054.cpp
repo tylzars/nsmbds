@@ -30,7 +30,7 @@ BOOL UnkStruct_0216ff78::func_v3() {
 void UnkStruct_0216ff78::func_v12() {}
 
 BOOL UnkStruct_0216ff78::func_v9() {
-    func_ov054_021623a0(&mUnk_4bc);
+    mUnk_4bc.func_ov054_021623a0();
     return 1;
 }
 
@@ -48,7 +48,7 @@ BOOL UnkStruct_0216ff78::func_v20() {
         } else {
             func_ov000_0209adb0(0);
         }
-    } else if (func_ov054_021624bc(&mUnk_4bc) != 0) {
+    } else if (mUnk_4bc.func_ov054_021624bc() != 0) {
         func_ov000_02099884(1);
         return 1;
     }

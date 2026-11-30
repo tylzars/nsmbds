@@ -12,6 +12,18 @@
 #include "main/code_02003bf8.h"
 
 struct Unk020f8e78 {
+    void func_ov010_020f8fac();
+    void func_ov010_020f9008();
+    void func_ov010_020f9064();
+    void func_ov010_020f90bc();
+    void func_ov010_020f9114();
+    void func_ov010_020f9170();
+    void func_ov010_020f9208();
+    void func_ov010_020f92ac();
+    void func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+    void func_ov010_020f9508(s32 b, s32 c);
+    void func_ov010_020f9588(s32 b, s32 c);
+    void func_ov010_020f95ac();
     /* 00 */ UnkStruct_02018b68 mUnk_00[5];
     /* 28 */ Unk020daf10A mUnk_28[13];
     /* 90 */ s32 mUnk_90;
@@ -73,18 +85,6 @@ extern u32 data_ov010_0212ad3c[][6];
 extern u8 data_ov010_0212ae77[][4];
 
 UnkStruct_0212748c *func_ov010_020f8e14(void);
-void func_ov010_020f8fac(Unk020f8e78 *a);
-void func_ov010_020f9008(Unk020f8e78 *a);
-void func_ov010_020f9064(Unk020f8e78 *a);
-void func_ov010_020f90bc(Unk020f8e78 *a);
-void func_ov010_020f9114(Unk020f8e78 *a);
-void func_ov010_020f9170(Unk020f8e78 *a);
-void func_ov010_020f9208(Unk020f8e78 *a);
-void func_ov010_020f92ac(Unk020f8e78 *a);
-void func_ov010_020f9434(Unk020f8e78 *a, Unk020daf10A *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
-void func_ov010_020f9508(Unk020f8e78 *a, s32 b, s32 c);
-void func_ov010_020f9588(Unk020f8e78 *a, s32 b, s32 c);
-void func_ov010_020f95ac(Unk020f8e78 *a);
 void func_ov010_020f96a0(s32 a, u32 b, u32 c, BOOL d);
 void func_ov010_020f97dc(s32 a, u32 b, u32 c);
 void func_ov010_020f982c(s32 a, u8 b);

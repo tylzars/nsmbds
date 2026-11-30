@@ -48,6 +48,13 @@ public:
     void func_ov128_020d4c78(s32 a, s32 b, s32 c);
     void func_ov128_020d4d2c();
     void func_ov128_020d4d78();
+    void func_ov128_020d4eec(s32 b);
+    void func_ov128_020ecbb0();
+    void func_ov128_020ecbfc();
+    void func_ov128_020ecc68(s32 b, s32 c);
+    void func_ov128_020eccb4();
+    void func_ov128_020ecd00();
+    void func_ov128_020ecea4(s32 b);
 
     /* 00 */ UnkStruct_020d4b9c *mUnk_00;
     /* 04 */ UnkStruct_020391e8 mUnk_04;
@@ -266,7 +273,6 @@ void func_ov128_020d4d90(void);
 void func_ov128_020d4dc0(void);
 void func_ov128_020d4e18(void);
 void func_ov128_020d4e80(s32 a, s32 b, s32 c);
-void func_ov128_020d4eec(UnkStruct_020d4b9c *a, s32 b);
 void func_ov128_020d509c(void);
 UnkStruct_020d4a54 *func_ov128_020d58fc(void);
 void func_ov128_020d5af4(void);

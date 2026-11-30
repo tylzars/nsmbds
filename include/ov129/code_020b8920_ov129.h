@@ -41,5 +41,3 @@ s32 func_ov129_020b9c18(s32 a);
 void func_ov129_020b9c28(s32 a, s32 b, s32 c);
 void func_ov129_020b9c60(s32 a, s32 b, s32 c);
 void func_ov129_020b9ca8(s32 a, s32 b);
-void func_ov129_020b97fc(UnkStruct_020b9698 *a);
-void func_ov129_020b98cc(UnkStruct_020b9698 *a);

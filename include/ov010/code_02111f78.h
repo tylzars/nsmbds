@@ -29,4 +29,3 @@ extern Unk02020608Fn1 data_ov010_02127fd0;
 extern Unk02020608Fn1 data_ov010_02127fe8;
 extern Unk02020608Fn1 data_ov010_02127ff0;
 
-BOOL func_ov010_02111f78(Unk02020608 *a, s32 b);

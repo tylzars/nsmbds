@@ -28,7 +28,7 @@ BOOL UnkStruct_0217084c::func_ov054_0216821c() {
                     if (mUnk_416 != 0) {
                         mUnk_412 = 2;
                     } else {
-                        func_0204d08c((Unk0204ccec *) this);
+                        ((Unk0204ccec *) this)->func_0204d08c();
                     }
                 }
             }

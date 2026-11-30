@@ -729,6 +729,7 @@ public:
     BOOL func_ov128_020c1d4c();
     void func_ov128_020c1d98();
     BOOL func_ov128_020c1e44();
+    BOOL func_ov128_020c26c8(s32 b);
 
     /* 20 */ UnkStruct_02039208 mUnk_20;
     /* 30 */ UnkStruct_02039208 mUnk_30;
@@ -759,6 +760,14 @@ public:
     virtual s32 func_v2();
     void func_ov128_020cc568();
     void func_ov128_020cc614(UnkStruct_020391e8 *a);
+    void func_ov128_020cc6c8();
+    void func_ov128_020cc980();
+    s32 func_ov128_020cca04(s16 *b);
+    s32 func_ov128_020ccb3c(UnkStruct_020cbc90 *b);
+    BOOL func_ov128_020ccd68();
+    BOOL func_ov128_020ccd94(s32 b);
+    s32 func_ov128_020ccdc0(s32 b);
+    s32 func_ov128_020ccdec(s32 b);
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ UnkStruct_020391e8 mUnk_10;

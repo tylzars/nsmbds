@@ -96,7 +96,7 @@ void Unk02105e3cB::func_ov129_02106a18() {
         e++;
     } while (f == 1 && e < 33);
     if (mUnk_178 == 1) {
-        func_ov129_021066e0(this, func_02045e10((Unk020391e8 *) &mUnk_48), &d);
+        func_ov129_021066e0(func_02045e10((Unk020391e8 *) &mUnk_48), &d);
     } else if (b == 1) {
         UnkStruct_02105e3c *p = mUnk_04;
         if (p->mUnk_f28 == 1) {

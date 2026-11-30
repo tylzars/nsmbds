@@ -11,4 +11,3 @@
 #include "code_02043380.h"
 #include "code_0205a70c.h"
 
-void func_ov129_02113994(UnkStruct_020391e8 *a, s16 b);

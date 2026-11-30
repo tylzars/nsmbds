@@ -10,5 +10,4 @@
 #include "ov000/code_020b063c.h"
 #include "code_02066e98.h"
 
-void func_ov010_02104428(Unk02020608 *a);
 UnkStruct_0215ae64B *func_ov052_0215aebc(void);

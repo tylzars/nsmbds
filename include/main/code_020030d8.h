@@ -4,6 +4,15 @@
 
 class UnkStruct_020391e8 {
 public:
+    void func_ov109_02189aac();
+    void func_ov129_020bba58(s16 b, s32 c, s32 d);
+    void func_ov129_020bbae8(s16 b, s16 c, s32 d);
+    void func_ov129_020e42e0(s16 b);
+    void func_ov129_020e59a4(s16 b);
+    void func_ov129_020e59fc(s16 b);
+    void func_ov129_020e5a58(s16 b);
+    void func_ov129_020e5ab4(s16 b, s16 c);
+    void func_ov129_02113994(s16 b);
     UnkStruct_020391e8() {}
     UnkStruct_020391e8(s32 a, s32 b) {
         mUnk_04 = a;

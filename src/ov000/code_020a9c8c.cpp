@@ -1,4 +1,5 @@
 #include "ov000/code_020a9c8c.h"
+#include "ov000/code_020a6c28.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -173,16 +174,16 @@ void UnkStruct_020abcfc::func_ov000_020aad48(s32 a, s32 b, s32 c, UnkStruct_0203
     if (c != 0) {
         ((void (*)(s32, s32, s32, s32, s32)) func_ov000_020af30c)(data_ov000_020cad40, a, b, 0, 0);
     }
-    func_ov000_020aad00(d, c);
+    d->func_ov000_020aad00(c);
     func_02012398(364, (Unk02012038 *) d);
 }
 
-void func_ov000_020aad00(UnkStruct_02039208 *a, u32 b) {
+void UnkStruct_02039208::func_ov000_020aad00(u32 b) {
     if (b == 0x20004) {
-        func_02022b64(149, a);
+        func_02022b64(149, this);
         return;
     }
-    func_020222ec(a->mUnk_04, a->mUnk_08, a->mUnk_0c);
+    func_020222ec(mUnk_04, mUnk_08, mUnk_0c);
 }
 
 u32 UnkStruct_020abcfc::func_ov000_020aabfc(u32 a, u32 b) {
@@ -197,7 +198,7 @@ u32 UnkStruct_020abcfc::func_ov000_020aabfc(u32 a, u32 b) {
             if (mUnk_9b == 7) {
                 return 0x8000000;
             }
-            if (func_ov000_020a7f7c((UnkStruct_020a6c28 *) this, n, c) != 1) {
+            if (((UnkStruct_020a6c28 *) this)->func_ov000_020a7f7c(n, c) != 1) {
                 return 0x100;
             }
         }

@@ -94,21 +94,21 @@ BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
             if (func_ov066_02177260_inline(v1->mUnk_7ac, 3) != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = -0x1300;
-            } else if (func_ov011_0212c8ec(v1) != 0) {
+            } else if (v1->func_ov011_0212c8ec() != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = 0xd00;
-            } else if (func_ov011_0212c8dc(v1) != 0) {
+            } else if (v1->func_ov011_0212c8dc() != 0) {
                 mUnk_bc = -0x100;
                 mUnk_c0 = -0x1300;
             } else {
                 mUnk_bc = -0x80;
                 mUnk_c0 = -0x300;
             }
-            if (func_ov011_0212c8cc((UnkStruct_020986e0 *) v1) != 0) {
+            if (((UnkStruct_020986e0 *) v1)->func_ov011_0212c8cc() != 0) {
                 mUnk_2bd = 1;
                 mUnk_c4 = 0x100;
                 mUnk_e0 = -0x1000;
-            } else if (func_ov011_0212c8bc((UnkStruct_020986e0 *) v1) == 0) {
+            } else if (((UnkStruct_020986e0 *) v1)->func_ov011_0212c8bc() == 0) {
                 mUnk_c4 = 0x80;
                 mUnk_e0 = 0;
             } else {

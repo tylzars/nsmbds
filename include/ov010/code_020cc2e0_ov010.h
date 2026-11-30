@@ -31,6 +31,7 @@ struct Unk020cc4cc {
 };
 
 struct Unk020cccf8 {
+    Unk020cccf8 * func_ov010_020f4894(Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d, s32 e, s32 f);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

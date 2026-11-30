@@ -26,7 +26,7 @@ BOOL UnkStruct_02179894::func_v3() {
 void UnkStruct_02179894::func_v12() {}
 
 BOOL UnkStruct_02179894::func_v9() {
-    func_ov071_02178678(&mUnk_3f4, 0, 2 - mUnk_4c9);
+    mUnk_3f4.func_ov071_02178678(0, 2 - mUnk_4c9);
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
@@ -87,8 +87,8 @@ BOOL UnkStruct_02179894::func_ov071_02178630() {
     return 1;
 }
 
-void func_ov071_02178678(UnkStruct_020194e0 *a, u32 b, s32 c) {
-    NNSG3dResMatData *v1 = a->func_0201980c(b);
+void UnkStruct_020194e0::func_ov071_02178678(u32 b, s32 c) {
+    NNSG3dResMatData *v1 = func_0201980c(b);
     u16 v2 = data_ov071_021792a4[c];
     v1->mTexPlttBase = v2 + data_ov071_021799b8;
 }
@@ -125,8 +125,8 @@ BOOL UnkStruct_02179894::func_ov071_021786ac() {
     ((UnkStruct_020abcfc *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov071_021792b0, (Unk020abcfcB *) data_ov071_021792bc,
                               (Unk020abcfcB *) data_ov071_021792c8, 0);
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov071_021792d4, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov071_021792d4, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_8c.mUnk_04.x = 0;
     mUnk_8c.mUnk_04.y = 0x8000;
     mUnk_8c.mUnk_04.z = 0;

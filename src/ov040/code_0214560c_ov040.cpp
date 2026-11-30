@@ -146,8 +146,8 @@ BOOL UnkStruct_021469c4::func_ov040_0214560c() {
                 break;
             case 6:
                 if (mUnk_50c == data_ov000_020cae1c[0]) {
-                    func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (mUnk_50c << 4) >> 16, 1);
-                    func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (s16) ((mUnk_50c >> 12) + 0x100), 0);
+                    ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((mUnk_50c << 4) >> 16, 1);
+                    ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((s16) ((mUnk_50c >> 12) + 0x100), 0);
                     data_ov000_020cac80 = 1;
                     func_ov010_020facfc(0xc00, 20, 0, 0);
                     mUnk_530 = 7;

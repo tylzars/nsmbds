@@ -33,12 +33,10 @@ s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
 class UnkStruct_020a6c28;
-u8 func_ov000_020a7f7c(UnkStruct_020a6c28 *a, u32 b, u32 c);
 void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d);
 s32 func_ov000_020af8f0(s32 a, u16 b, u16 c, s32 d);
 u32 func_0202040c(s32 a);
 BOOL func_02020354(s32 a);
-void func_ov000_020aad00(UnkStruct_02039208 *a, u32 b);
 void func_ov000_0209aad0(u32 a, u32 b, s32 c);
 
 extern u8 data_ov000_020c2598[];

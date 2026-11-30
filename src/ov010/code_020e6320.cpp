@@ -136,8 +136,8 @@ void func_ov010_020e69dc(void) {
     data_ov010_0212a680->func_ov010_020e6abc();
 }
 
-void func_ov010_020e69f4(UnkStruct_020e6334 *a) {
-    data_ov010_0212a680->func_ov010_020e6af8(a);
+void UnkStruct_020e6334::func_ov010_020e69f4() {
+    data_ov010_0212a680->func_ov010_020e6af8(this);
 }
 
 void func_ov010_020e6a10(void) {

@@ -27,7 +27,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158e8c() {
         }
         func_ov000_0209eefc(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, (u8) v2, 0, 1, mUnk_4bc, data_ov054_0216c108[mUnk_4b8]);
         func_020200d4(mUnk_4bc, 10);
-        func_0204d08c((Unk0204ccec *) this);
+        ((Unk0204ccec *) this)->func_0204d08c();
         return 0;
     }
     if (mUnk_4b8 != 0) {

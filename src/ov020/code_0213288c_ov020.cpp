@@ -95,7 +95,7 @@ BOOL UnkStruct_02133428::func_v20() {
         }
         a = -a;
         if (mUnk_5c.mUnk_08 >= a + 0x20000) {
-            func_0204d08c((Unk0204ccec *) this);
+            ((Unk0204ccec *) this)->func_0204d08c();
             return TRUE;
         }
     }
@@ -105,7 +105,7 @@ BOOL UnkStruct_02133428::func_v20() {
     v1.mUnk_08 = 0x20000;
     v1.mUnk_0c = 0x8000;
     if (func_ov000_0209ae88(&mUnk_5c, &v1, mUnk_2be)) {
-        func_0204d08c((Unk0204ccec *) this);
+        ((Unk0204ccec *) this)->func_0204d08c();
     }
     return TRUE;
 }

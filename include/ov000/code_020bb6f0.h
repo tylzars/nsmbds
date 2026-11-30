@@ -37,8 +37,5 @@ struct Unk020af0cc;
 
 void func_ov000_020aeef4(void);
 void func_ov000_020af96c(void);
-void func_ov000_020af2dc(Unk020af0cc *a);
 void func_ov000_020b02ac(u16 a);
-void func_ov000_020b035c(Unk020af0cc *a);
 
-u32 func_ov000_020bb6f0(Unk020bbbdcA *a);

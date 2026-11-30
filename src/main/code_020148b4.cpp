@@ -1,4 +1,5 @@
 #include "main/code_020148b4.h"
+#include "main/code_02015590.h"
 
 void UnkStruct_020148b4::func_02015524() {
     func_020164b4(&mUnk_15ec);
@@ -24,7 +25,7 @@ void UnkStruct_020148b4::func_02015474() {
         if (p->mUnk_14 != 0) {
             DC_FlushRange(p->mUnk_0c, p->mUnk_10);
             func_02066f28((const u32 *) p->mUnk_0c, (u32 *) (void *) p->mUnk_14, p->mUnk_10);
-            func_02015fe8(p);
+            p->func_02015fe8();
         }
     }
 }
@@ -259,7 +260,7 @@ void UnkStruct_020148b4::func_02014d24() {
     if (k == 0) {
         mUnk_15dc = 0;
     } else {
-        u32 v = func_02015e18((UnkStruct_02015ec0 *) &mUnk_17f4, this, s->mUnk_144, s->mUnk_150);
+        u32 v = ((UnkStruct_02015ec0 *) &mUnk_17f4)->func_02015e18(this, s->mUnk_144, s->mUnk_150);
         u32 v1 = mUnk_15d8->mUnk_18 << 3;
         if (v >= v1) {
             mUnk_15dc = 0;
@@ -277,7 +278,7 @@ void UnkStruct_020148b4::func_02014d24() {
 
 void UnkStruct_020148b4::func_02014c08(Unk02015258 *a) {
     mUnk_15d8 = a;
-    func_02015f08(mUnk_15d8);
+    mUnk_15d8->func_02015f08();
     u8 *r = a->mUnk_20.func_v7();
     if (a->mUnk_153 != 0) {
         mUnk_15e4 = 0;

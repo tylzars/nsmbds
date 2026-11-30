@@ -87,6 +87,7 @@ public:
     void func_ov129_020bf3d4();
     void func_ov129_020bf4d4();
     BOOL func_ov129_020bf568(s32 a);
+    BOOL func_ov129_020bdd0c(s32 b);
 
     /* 18 */ UnkStruct_02039208 mUnk_18;
     /* 28 */ UnkStruct_02039208 mUnk_28;
@@ -147,4 +148,3 @@ void func_ov127_0209a1a8(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 
 void func_ov129_020bdbb0(u8 *a);
 void func_ov129_020bdc6c(void);
-BOOL func_ov129_020bdd0c(UnkStruct_020bf710 *a, s32 b);

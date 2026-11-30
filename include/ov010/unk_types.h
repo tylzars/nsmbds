@@ -237,6 +237,7 @@ public:
     void func_ov010_020e58fc();
     void func_ov010_020e5920(UnkStruct_02039208 *a);
     void func_ov010_020e5940();
+    void func_ov010_020e69f4();
 
     /* 04 */ Unk020e6334Fn mUnk_04;
     /* 0c */ Unk020e6334Fn mUnk_0c;

@@ -44,8 +44,8 @@ void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
     mUnk_d52 &= (u16) ~(1 << a);
     mUnk_d4e |= (u16) (1 << a);
     mUnk_d50 &= (u16) ~(1 << a);
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_48c[a], (Unk020ca8b8 *) this, &data_ov054_0216c278, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_48c[a]);
+    ((UnkStruct_020a4820 *) &mUnk_48c[a])->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov054_0216c278, 0);
+    ((UnkStruct_020a4820 *) &mUnk_48c[a])->func_ov000_020a46bc();
     s32 v6 = mUnk_b6c[a].mUnk_04 - mUnk_5c.mUnk_04;
     s32 v7 = mUnk_b6c[a].mUnk_08 - mUnk_5c.mUnk_08;
     mUnk_48c[a].mUnk_14.mUnk_00 = v6;

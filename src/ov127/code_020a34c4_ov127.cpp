@@ -112,15 +112,15 @@ void UnkStruct_020a4bb0::func_ov127_020a397c() {
     mUnk_5c.mUnk_60 = data_0208b6e8;
 }
 
-void func_ov127_020a39cc(UnkStruct_020a4bb0 *a) {
+void UnkStruct_020a4bb0::func_ov127_020a39cc() {
     s16 v1[2];
     s32 b;
     s32 c;
-    if (a->mUnk_47 == 0) {
+    if (mUnk_47 == 0) {
         return;
     }
     if (data_ov127_020b8754 != 0) {
-        ((UnkStruct_0209ce28 *) data_ov128_02104390)->func_ov127_0209ce28((Vec3 *) &a->mUnk_18.mUnk_04, v1);
+        ((UnkStruct_0209ce28 *) data_ov128_02104390)->func_ov127_0209ce28((Vec3 *) &mUnk_18.mUnk_04, v1);
         v1[1] = v1[1] - ((data_02080304[(data_ov127_020b8758 >> 4) * 2] * 4 + 0x30000) >> 12);
         b = func_01ffc968((data_02080304[(data_ov127_020b8758 >> 4) * 2] >> 2) + 0x1000);
         c = -func_01ffc968((data_02080304[(data_ov127_020b8758 >> 4) * 2 + 1] >> 2) + 0x1000);
@@ -132,16 +132,16 @@ void func_ov127_020a39cc(UnkStruct_020a4bb0 *a) {
         m[3] = c;
         func_ov127_0209a1a8(data_ov127_020b3870, v1[0], v1[1], -1, -1, m);
     }
-    a->mUnk_5c.func_v3(&data_ov127_020a854c);
+    mUnk_5c.func_v3(&data_ov127_020a854c);
 }
 
-void func_ov127_020a3b14(UnkStruct_020a4bb0 *a) {
-    func_02043464(&a->mUnk_28.mUnk_08, data_ov127_020b1c18, data_ov127_020b1c1c);
-    func_ov127_020a3b14_inline((UnkStruct_02039208D *) &a->mUnk_18, (Vec3 *) &a->mUnk_28.mUnk_04);
-    (a->*a->mUnk_4c)();
-    ((UnkStruct_0209ce28 *) data_ov128_0210438c)->func_ov127_0209ce28((Vec3 *) &a->mUnk_18.mUnk_04, &a->mUnk_48);
-    a->func_ov127_020a397c();
-    a->mUnk_5c.mUnk_90.func_0201feb8();
+void UnkStruct_020a4bb0::func_ov127_020a3b14() {
+    func_02043464(&mUnk_28.mUnk_08, data_ov127_020b1c18, data_ov127_020b1c1c);
+    func_ov127_020a3b14_inline((UnkStruct_02039208D *) &mUnk_18, (Vec3 *) &mUnk_28.mUnk_04);
+    (this->*mUnk_4c)();
+    ((UnkStruct_0209ce28 *) data_ov128_0210438c)->func_ov127_0209ce28((Vec3 *) &mUnk_18.mUnk_04, &mUnk_48);
+    func_ov127_020a397c();
+    mUnk_5c.mUnk_90.func_0201feb8();
 }
 
 void UnkStruct_020a4bb0::func_ov127_020a3ba4() {

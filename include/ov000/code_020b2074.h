@@ -18,5 +18,3 @@ struct Unk020b2074A {
     /* 0x14 */ u16 mUnk_14;
 };
 
-void func_ov000_020b2074(UnkStruct_020b2408 *a, Unk020b2074A *b, s32 c, u32 d, u32 e);
-u8 func_ov000_020b2300(UnkStruct_020b2408 *a, Unk020b2074A *b, u32 c, u32 d);

@@ -15,6 +15,8 @@ struct Unk020207f4A {
 };
 
 struct Unk020207f4B {
+    s32 func_ov008_020e2a68();
+    u32 func_ov008_020e2a8c();
     /* 00 */ u8 pad_00[0x14];
     /* 14 */ u32 mUnk_14;
     /* 18 */ u8 pad_18[4];

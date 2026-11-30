@@ -30,7 +30,6 @@
 #include "main/code_02022a50.h"
 #include "code_02063894.h"
 
-void func_ov052_02152cbc(UnkStruct_020a1d3c *a);
 
 void func_ov000_020a3114(void);
 void func_ov010_020e6a28(void);
@@ -39,7 +38,6 @@ void func_ov010_020ce60c(u32 a);
 void func_ov010_020fb464(s32 a);
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
 void func_ov010_020f9a38(void);
-void func_ov010_020ff838(Unk02020608 *a);
 u32 func_ov010_020fb5dc(u32 a, u32 b, u32 c);
 
 extern Unk0204ccec *data_ov000_020caa38;

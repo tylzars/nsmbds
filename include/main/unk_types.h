@@ -175,6 +175,9 @@ typedef struct Unk0212f180 {
 extern Unk0212f180 data_ov011_0212f180;
 
 typedef struct Unk021395d0 {
+    void func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d);
+    void func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c);
+    void func_ov130_02137b44();
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

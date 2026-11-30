@@ -119,7 +119,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
                     mUnk_758 = v.mUnk_08;
                     mUnk_7b2 = v3->mUnk_11e;
                     mUnk_5b0 = data_ov014_02133058;
-                    func_ov010_02102aec(v3, 1);
+                    v3->func_ov010_02102aec(1);
                     func_02012398(0x60, (Unk02012038 *) &mUnk_5c);
                     mUnk_786 += 0x5a;
                     u16 k = mUnk_782;

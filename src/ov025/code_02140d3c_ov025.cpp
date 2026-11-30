@@ -66,8 +66,8 @@ BOOL UnkStruct_02140d3c::func_ov025_02140fb0() {
     mUnk_4a6 = data_ov025_02141528[mUnk_2bd];
     mUnk_d0 = data_ov025_02141534[mUnk_2bd] << 8;
     mUnk_d4 = -data_ov025_02141530[mUnk_2bd] << 8;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov025_02141550, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov025_02141550, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     func_ov025_02141274(&UnkStruct_02140d3c::func_ov025_021410a4);
     return TRUE;
 }

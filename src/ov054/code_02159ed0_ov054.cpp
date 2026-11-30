@@ -22,7 +22,7 @@ BOOL UnkStruct_0216ded8::func_v3() {
     if (mUnk_5f3 == 0 && mUnk_600 != 0) {
         Unk0204d2ac *v2 = func_0204d6a8(mUnk_600);
         if (v2 != 0) {
-            func_0204d08c((Unk0204ccec *) v2);
+            ((Unk0204ccec *) v2)->func_0204d08c();
         }
     }
     return 1;

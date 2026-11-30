@@ -24,7 +24,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     {
         UnkStruct_02039208 v3(*a);
         v3.mUnk_04 += 0x800;
-        func_ov010_020f5d70(&v3, &data_ov010_0212acf0);
+        v3.func_ov010_020f5d70(&data_ov010_0212acf0);
     }
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_TRANS = -0x8000;

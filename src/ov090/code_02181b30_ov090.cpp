@@ -103,11 +103,11 @@ void UnkStruct_0218509c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_02
     mUnk_59e = 1;
 }
 
-void func_ov090_02181d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+void UnkStruct_020a4820::func_ov090_02181d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
+    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (((UnkStruct_0209a0f4 *) v1)->mUnk_11c == 1) {
-        v2->func_ov000_02098a10((UnkStruct_02098c78 *) a, v1);
+        v2->func_ov000_02098a10((UnkStruct_02098c78 *) this, v1);
     }
 }
 

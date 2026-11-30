@@ -156,6 +156,8 @@ public:
     BOOL func_ov089_0217f5a4();
     void func_ov089_0217f78c();
     BOOL func_ov089_0217f7d4(Unk0217fd20Fn *a);
+    void func_ov089_0217f0f4(UnkStruct_0217fd20 *b);
+    void func_ov089_0217f738(Unk02020608 *b);
 
     /* 3f4 */ UnkStruct_02018c3c mUnk_3f4;
     /* 420 */ Unk020abcfc mUnk_420;
@@ -214,4 +216,3 @@ extern Unk0217fd20Fn data_ov089_0217fe60;
 extern Unk0217fd20Fn data_ov089_0217fe68;
 
 void func_ov089_0217f030(NNSG3dRS *a);
-void func_ov089_0217f0f4(UnkStruct_0217fd20 *a, UnkStruct_0217fd20 *b);

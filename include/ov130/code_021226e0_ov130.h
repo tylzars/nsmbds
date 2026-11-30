@@ -19,8 +19,6 @@ void func_ov130_02122ba8(Unk02139700 *a);
 void func_ov130_02122bf8(Unk02139700 *a);
 void func_ov130_02122c54(Unk02139700 *a);
 void func_ov130_02122c84(Unk02139700 *a);
-void func_ov130_02122cc8(Unk02139708 *a);
-void func_ov130_02122ce8(Unk02139708 *a, s32 b, s32 c, s32 d, s16 e);
 BOOL func_ov130_02122d28(void);
 BOOL func_ov130_02122d50(void);
 u16 func_ov130_02122d78(void);

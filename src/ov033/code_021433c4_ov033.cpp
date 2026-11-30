@@ -132,8 +132,8 @@ BOOL UnkStruct_021446e4::func_ov033_02143544() {
         mUnk_410.mUnk_04 = mUnk_136c[i].mUnk_08 + (data_ov033_021445c4[i].mUnk_04 << v1) - mUnk_136c[0].mUnk_08;
         mUnk_410.mUnk_08 = data_ov033_021445c4[i].mUnk_08 << v1;
         mUnk_410.mUnk_0c = data_ov033_021445c4[i].mUnk_0c << v1;
-        func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_13d0[i], (Unk020ca8b8 *) this, &mUnk_410, 0);
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_13d0[i]);
+        ((UnkStruct_020a4820 *) &mUnk_13d0[i])->func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_410, 0);
+        ((UnkStruct_020a4820 *) &mUnk_13d0[i])->func_ov000_020a46bc();
     }
     mUnk_3f8 = 0x800;
     func_ov033_021441c0(data_ov033_02144690);

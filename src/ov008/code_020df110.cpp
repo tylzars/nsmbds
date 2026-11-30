@@ -551,10 +551,10 @@ UnkStruct_02039208 *func_ov008_020e0528(void) {
     return (UnkStruct_02039208 *) &data_ov008_020f14f0;
 }
 
-void func_ov008_020e0534(UnkStruct_02039208 *a) {
-    data_ov008_020f14f0.mUnk_04 = a->mUnk_04;
-    data_ov008_020f14f0.mUnk_08 = a->mUnk_08;
-    data_ov008_020f14f0.mUnk_0c = a->mUnk_0c;
+void UnkStruct_02039208::func_ov008_020e0534() {
+    data_ov008_020f14f0.mUnk_04 = mUnk_04;
+    data_ov008_020f14f0.mUnk_08 = mUnk_08;
+    data_ov008_020f14f0.mUnk_0c = mUnk_0c;
 }
 
 void UnkStruct_020e0590::func_ov008_020e0558() {

@@ -39,8 +39,8 @@ Unk020f0ae8Fn data_ov129_021221d4[2] = {&UnkStruct_020f0ae8::func_ov129_020f1770
 
 BOOL UnkStruct_020f07e4::func_ov129_020f08d4() {
     func_ov127_02099af0(32);
-    func_ov129_020b98cc(this);
-    func_ov129_020b97fc(this);
+    func_ov129_020b98cc();
+    func_ov129_020b97fc();
     void *v1 = func_020087f0(0xcd14);
     void *v2 = func_020087f0(0xcd07);
     func_02067258((u8 *) v1, (u16 *) HW_DB_OBJ_VRAM);

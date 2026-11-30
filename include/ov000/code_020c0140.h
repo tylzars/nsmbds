@@ -25,9 +25,3 @@ extern Unk020bf958Fn data_ov000_020ca0a4;
 
 s32 func_ov052_02153a64(void);
 
-void func_ov000_020c0140(Unk020c090cA *a, s32 b);
-void func_ov000_020c0194(Unk020c090cA *a, s32 b);
-void func_ov000_020c01f4(Unk020c090cA *a, s32 b);
-void func_ov000_020c02d0(Unk020c090cA *a, s32 b);
-void func_ov000_020c031c(Unk020c090cA *a, s32 b);
-void func_ov000_020c03c8(Unk020c090cA *a, s32 b);

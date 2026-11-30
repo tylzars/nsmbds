@@ -98,11 +98,11 @@ void UnkStruct_02133a9c::func_ov016_02132578() {
     if (mUnk_962 != 0) {
         return;
     }
-    func_ov000_020a46bc((UnkStruct_020a4820 *) mUnk_120);
-    func_ov000_020a46bc(&mUnk_56c);
-    func_ov000_020a46bc(&mUnk_61c);
-    func_ov000_020a46bc(&mUnk_6cc);
-    func_ov000_020a46bc(&mUnk_77c);
+    ((UnkStruct_020a4820 *) mUnk_120)->func_ov000_020a46bc();
+    mUnk_56c.func_ov000_020a46bc();
+    mUnk_61c.func_ov000_020a46bc();
+    mUnk_6cc.func_ov000_020a46bc();
+    mUnk_77c.func_ov000_020a46bc();
     mUnk_962 = 1;
 }
 

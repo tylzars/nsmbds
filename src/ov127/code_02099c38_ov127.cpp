@@ -3,14 +3,14 @@
 
 void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d) {
     do {
-        func_ov127_02099c7c(a, b, c, d);
+        a->func_ov127_02099c7c(b, c, d);
     } while ((a++)->mUnk_06 != 0xffff);
 }
 
-void func_ov127_02099c7c(Unk0200bed4A *a, s32 b, s32 c, void *d) {
-    Unk0200bed4B o = *((Unk0200bed4B *) a);
+void Unk0200bed4A::func_ov127_02099c7c(s32 b, s32 c, void *d) {
+    Unk0200bed4B o = *((Unk0200bed4B *) this);
     if (data_ov127_020b6f50 != 0 && data_ov127_020b6f50->func_v27() == 2) {
-        o.t = ((Unk0200bed4B *) a)->t - 0x200 & 0x3ff;
+        o.t = ((Unk0200bed4B *) this)->t - 0x200 & 0x3ff;
     }
     func_ov127_02099984(&o, b, c, 0, -1, d);
 }

@@ -35,11 +35,11 @@ BOOL func_ov008_020d0548(u32 *a) {
     return 0;
 }
 
-void func_ov008_020d0534(UnkStruct_020e67ec *a) {
+void UnkStruct_020e67ec::func_ov008_020d0534() {
     func_ov008_020d0614((u32 *) &data_ov008_020ee3d4);
 }
 
-BOOL func_ov008_020d04fc(UnkStruct_020e67ec *a) {
+BOOL UnkStruct_020e67ec::func_ov008_020d04fc() {
     if ((data_02088bdc.mUnk_08 & 0x20) == 0) {
         return 0;
     }

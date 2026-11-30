@@ -61,6 +61,7 @@ public:
     void func_ov129_020bf9d0(UnkStruct_020bbea0 *a);
     void func_ov129_020bf9e4(Unk020bbb7cA *a);
     void func_ov129_020bfa50(u8 *a, s32 b, s32 c);
+    void func_ov129_020e5910(UnkStruct_020391e8 *b, s16 c, s16 d);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ UnkStruct_020bbea0 *mUnk_04[64];
@@ -116,7 +117,5 @@ public:
 
 extern UnkStruct_020bc97c *data_ov129_021219c8[];
 
-void func_ov129_020bba58(UnkStruct_020391e8 *a, s16 b, s32 c, s32 d);
-void func_ov129_020bbae8(UnkStruct_020391e8 *a, s16 b, s16 c, s32 d);
 UnkStruct_020391e8 func_ov129_020bbef0(s32 a);
 UnkStruct_020391e8 func_ov129_020bbf50(s32 a);

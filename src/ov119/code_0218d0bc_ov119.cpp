@@ -14,10 +14,10 @@ BOOL UnkStruct_0218e194::func_v20() {
     s32 i;
     if (v1 < data_ov000_020cae60[0][1]) {
         if (v1 > data_ov000_020cae1c[0] + data_ov000_020cada4[0]) {
-            func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (v1 << 4) >> 16, 0);
+            ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((v1 << 4) >> 16, 0);
         }
     } else {
-        func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, 0, 0);
+        ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50(0, 0);
     }
     if ((u16) (mUnk_3f4.mUnk_2a & 8) == 0 && mUnk_2cd == 0) {
         mUnk_43d++;
@@ -99,8 +99,8 @@ BOOL UnkStruct_0218e194::func_v20() {
                 mUnk_bdc[29].mUnk_4e = 17;
                 mUnk_bdc[29].func_0201c080();
             }
-            func_ov000_020a47a0(&mUnk_1c44[i], (Unk020ca8b8 *) this, &data_ov119_0218e14c, 0);
-            func_ov000_020a46bc(&mUnk_1c44[i]);
+            mUnk_1c44[i].func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov119_0218e14c, 0);
+            mUnk_1c44[i].func_ov000_020a46bc();
         }
         {
             UnkStruct_02039208 v3 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
@@ -132,7 +132,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                             s16 v11 = mUnk_3204[v2];
                             if (v11 > v10) {
                                 if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                    func_ov011_0212beb8((UnkStruct_0209a0f4 *) v5, data_ov119_0218e0f8[v8],
+                                    ((UnkStruct_0209a0f4 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
                                                         data_ov119_0218e0e4[v8], 0, 1, 0);
                                 }
                             }
@@ -177,7 +177,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                                 s16 v11 = mUnk_3204[v2];
                                 if (v11 > v10) {
                                     if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                        func_ov011_0212beb8((UnkStruct_0209a0f4 *) v5, data_ov119_0218e0f8[v8],
+                                        ((UnkStruct_0209a0f4 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
                                                             data_ov119_0218e0e4[v8], 0, 1, 0);
                                     }
                                 }

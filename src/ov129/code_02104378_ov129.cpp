@@ -60,7 +60,7 @@ s32 UnkStruct_02105e3c::func_vd9() {
     NNS_G3dGlbLightColor(0, 0x7fff);
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1014[i] != 0) {
-            func_ov129_021076a0(mUnk_1014[i]);
+            mUnk_1014[i]->func_ov129_021076a0();
         }
     }
     func_ov129_02103578();

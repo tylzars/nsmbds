@@ -16,6 +16,10 @@ public:
 };
 
 struct Unk020fa730A {
+    s32 func_ov010_020fa444(UnkStruct_02039208 *b);
+    s32 func_ov010_020fa524(s32 b);
+    s32 func_ov010_020fa5c4(s32 b);
+    s32 func_ov010_020fa67c();
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 pad_01;
     /* 02 */ u16 mUnk_02;
@@ -66,13 +70,8 @@ extern s32 data_ov010_0212ae94[];
 extern s32 data_ov010_0212ae9c[];
 
 void func_ov010_020f9a38(void);
-s32 func_ov010_020fa444(Unk020fa730A *a, UnkStruct_02039208 *b);
-s32 func_ov010_020fa524(Unk020fa730A *a, s32 b);
-s32 func_ov010_020fa5c4(Unk020fa730A *a, s32 b);
-s32 func_ov010_020fa67c(Unk020fa730A *a);
 Unk020fa730A *func_ov010_020fa730(u32 a);
 void func_ov010_020fa838(s32 a);
-void func_ov010_020fa888(UnkStruct_02039208 *a, u32 b, u8 c);
 void func_ov010_020fab64(void);
 void func_ov010_020fabb0(s32 a);
 void func_ov010_020fabd8(s32 a, s32 b);

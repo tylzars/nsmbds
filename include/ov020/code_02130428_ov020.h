@@ -29,4 +29,3 @@ extern Unk020a47a0 data_ov020_02132ee4;
 void func_ov020_02130a54(UnkStruct_021330a4 *e, Unk02020608 *a);
 void func_ov020_02130c64(UnkStruct_021330a4 *e, Unk02020608 *a);
 void func_ov020_02130d6c(UnkStruct_021330a4 *e, Unk02020608 *a);
-void func_ov020_021312c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

@@ -23,7 +23,6 @@ extern Unk020fbc28 data_ov128_020fbc28[];
 extern void *data_ov128_02104178[];
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
-void func_ov130_02137b44(Unk021395d0 *a);
 
 class UnkStruct_020ee5b0;
 typedef void (UnkStruct_020ee5b0::*Unk020ee5b0Fn)(s32);

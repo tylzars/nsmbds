@@ -15,8 +15,8 @@ _Z19func_ov130_02122ba8P11Unk02139700 kind:function(arm,size=0x50) addr:0x02122b
 _Z19func_ov130_02122bf8P11Unk02139700 kind:function(arm,size=0x5c) addr:0x02122bf8
 _Z19func_ov130_02122c54P11Unk02139700 kind:function(arm,size=0x30) addr:0x02122c54
 _Z19func_ov130_02122c84P11Unk02139700 kind:function(arm,size=0x44) addr:0x02122c84
-_Z19func_ov130_02122cc8P11Unk02139708 kind:function(arm,size=0x20) addr:0x02122cc8
-_Z19func_ov130_02122ce8P11Unk02139708iiis kind:function(arm,size=0x40) addr:0x02122ce8
+_ZN11Unk0213970819func_ov130_02122cc8Ev kind:function(arm,size=0x20) addr:0x02122cc8
+_ZN11Unk0213970819func_ov130_02122ce8Eiiis kind:function(arm,size=0x40) addr:0x02122ce8
 _Z19func_ov130_02122d28v kind:function(arm,size=0x28) addr:0x02122d28
 _Z19func_ov130_02122d50v kind:function(arm,size=0x28) addr:0x02122d50
 _Z19func_ov130_02122d78v kind:function(arm,size=0x10) addr:0x02122d78
@@ -551,11 +551,11 @@ _Z19func_ov130_021374f8i kind:function(arm,size=0x10) addr:0x021374f8
 _Z19func_ov130_02137508v kind:function(arm,size=0x10) addr:0x02137508
 _Z19func_ov130_02137518j kind:function(arm,size=0x10) addr:0x02137518
 _Z19func_ov130_02137528P11Unk021395d0P18UnkStruct_02039208S2_ kind:function(arm,size=0x1d0) addr:0x02137528
-_Z19func_ov130_021376f8P11Unk021395d0S0_iS0_ kind:function(arm,size=0xf0) addr:0x021376f8
-_Z19func_ov130_021377e8P11Unk021395d0S0_S0_ kind:function(arm,size=0x1d4) addr:0x021377e8
+_ZN11Unk021395d019func_ov130_021376f8EPS_iS0_ kind:function(arm,size=0xf0) addr:0x021376f8
+_ZN11Unk021395d019func_ov130_021377e8EPS_S0_ kind:function(arm,size=0x1d4) addr:0x021377e8
 _Z19func_ov130_021379bcP11Unk021395d0P7MtxFx43 kind:function(arm,size=0x20) addr:0x021379bc
 _Z19func_ov130_021379dcP11Unk021395d0P7MtxFx43 kind:function(arm,size=0x168) addr:0x021379dc
-_Z19func_ov130_02137b44P11Unk021395d0 kind:function(arm,size=0xac) addr:0x02137b44
+_ZN11Unk021395d019func_ov130_02137b44Ev kind:function(arm,size=0xac) addr:0x02137b44
 data_ov130_02137bf0 kind:data(any) addr:0x02137bf0
 data_ov130_02137bf4 kind:data(any) addr:0x02137bf4
 data_ov130_02137c00 kind:data(any) addr:0x02137c00

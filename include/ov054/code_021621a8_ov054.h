@@ -28,4 +28,3 @@ BOOL func_ov054_02162968(void);
 UnkStruct_02170098 *func_ov054_021629ac(void);
 void func_ov054_02162bdc(void);
 BOOL func_ov054_021634c8(void);
-BOOL func_ov054_021634f4(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);

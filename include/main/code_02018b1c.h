@@ -38,6 +38,13 @@ public:
     BOOL func_02018b68(u32 *a, u32 b);
     BOOL func_02018b98(u32 *a, u32 b);
     BOOL func_02018bc8(NNSG3dResFileHeader *a);
+    u32 func_ov010_020f5fc4(u32 b);
+    u32 func_ov010_020f5ff0(u32 b);
+    BOOL func_ov010_020f62d4();
+    void func_ov010_020f8f70(s32 b, s32 c, s32 d);
+    BOOL func_ov010_020f9620();
+    BOOL func_ov088_0217f5cc();
+    BOOL func_ov088_02180ce4();
 
     /* 04 */ NNSG3dResTex *mUnk_04;
 };

@@ -17,22 +17,22 @@ void func_ov010_02118e6c(void) {
     }
 }
 
-void func_ov010_02118f0c(Unk02020608 *a, u8 b) {
-    a->mUnk_a2 = func_ov011_0212c27c(a, a->mUnk_2bd);
+void Unk02020608::func_ov010_02118f0c(u8 b) {
+    mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
     u16 v1 = data_ov000_020caa30;
-    a->mUnk_6f8[0] = (v1 & 0x1f) << 8;
-    a->mUnk_6f8[1] = ((v1 & 0x3e0) >> 5) << 8;
-    a->mUnk_6f8[2] = ((v1 & 0x7c00) >> 10) << 8;
-    a->mUnk_6fe = -1;
-    a->mUnk_700[0] = -1;
-    a->mUnk_700[1] = -1;
+    mUnk_6f8[0] = (v1 & 0x1f) << 8;
+    mUnk_6f8[1] = ((v1 & 0x3e0) >> 5) << 8;
+    mUnk_6f8[2] = ((v1 & 0x7c00) >> 10) << 8;
+    mUnk_6fe = -1;
+    mUnk_700[0] = -1;
+    mUnk_700[1] = -1;
     u16 v2 = data_ov000_020caa2c;
-    a->mUnk_710[0] = (v2 & 0x1f) << 8;
-    a->mUnk_710[1] = ((v2 & 0x3e0) >> 5) << 8;
-    a->mUnk_710[2] = ((v2 & 0x7c00) >> 10) << 8;
-    a->mUnk_716[0] = -1;
-    a->mUnk_716[1] = -1;
-    a->mUnk_716[2] = -1;
+    mUnk_710[0] = (v2 & 0x1f) << 8;
+    mUnk_710[1] = ((v2 & 0x3e0) >> 5) << 8;
+    mUnk_710[2] = ((v2 & 0x7c00) >> 10) << 8;
+    mUnk_716[0] = -1;
+    mUnk_716[1] = -1;
+    mUnk_716[2] = -1;
     static Unk02020608Fn0 v3[22] = {
         0,
         0,
@@ -60,9 +60,9 @@ void func_ov010_02118f0c(Unk02020608 *a, u8 b) {
     if (v3[b] == 0) {
         return;
     }
-    (a->*v3[b])();
+    (this->*v3[b])();
     s16 v4 = data_ov010_02122970[b];
     if (v4 >= 0) {
-        a->mUnk_79c = v4;
+        mUnk_79c = v4;
     }
 }

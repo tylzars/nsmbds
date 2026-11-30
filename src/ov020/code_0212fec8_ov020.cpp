@@ -79,7 +79,7 @@ BOOL UnkStruct_021330a4::func_ov020_0212fec8() {
             l -= 2;
             break;
     }
-    func_ov010_020f8f70(&mUnk_3f4[0], l, k, data_ov020_02132ea8[c & 7]);
+    mUnk_3f4[0].func_ov010_020f8f70(l, k, data_ov020_02132ea8[c & 7]);
     mUnk_828.mUnk_04 = d << 15;
     mUnk_828.mUnk_08 = i << 15;
     switch (c) {

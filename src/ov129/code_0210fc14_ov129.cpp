@@ -489,7 +489,7 @@ void UnkStruct_02110428::func_ov129_02110e48(s32 a) {
     data_0208b590 |= 1;
     func_ov130_021232a8(0x179);
     mUnk_ab0 = 2;
-    func_ov129_0211270c(this);
+    func_ov129_0211270c();
     func_ov127_0209987c(13, 128, 96, 1, -1, 16);
     func_ov130_021232a8(0x178);
     mUnk_1bc.func_ov129_020bd1cc(-1);

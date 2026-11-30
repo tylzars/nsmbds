@@ -41,7 +41,6 @@ public:
 };
 
 u16 func_ov010_020d4530(s32 a);
-void func_ov010_020d4f50(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 BOOL func_ov010_020d4fd8(void);
 UnkStruct_020d5120 *func_ov010_020d506c(void);
 UnkStruct_020d0be4 *func_ov010_020d50cc(void);

@@ -45,7 +45,7 @@ u32 func_ov000_0209ece4(s32 a, s32 b) {
             if (p != 0) {
                 if (((Unk0209dab8C *) p)->mUnk_128 == 0) {
                     r = (data_ov000_020ca32c[i].mUnk_0c & 0xff) | 0x8000;
-                    func_0204d08c((Unk0204ccec *) p);
+                    ((Unk0204ccec *) p)->func_0204d08c();
                 }
             } else {
                 r = 0x8000;

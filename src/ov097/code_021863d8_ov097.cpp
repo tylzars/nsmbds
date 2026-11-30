@@ -9,7 +9,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
         s16 v3 = v1 + 320;
         s16 v2 = v1 - 704;
         s32 v4 = d >> 6;
-        func_ov010_020f5d70(a, &data_ov010_0212acf0);
+        a->func_ov010_020f5d70(&data_ov010_0212acf0);
         func_ov010_020f5d4c(&mUnk_18[1]);
         s16 v14 = v4;
         reg_G3_BEGIN_VTXS = 1;
@@ -59,7 +59,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
     if (c < 2) {
         return;
     }
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     s16 *v1 = b + c;
     s16 *v2 = c < 5 ? v1 - 1 : b + 4;
     s32 v3 = d >> 6;

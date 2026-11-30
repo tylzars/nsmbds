@@ -82,7 +82,7 @@ BOOL UnkStruct_02105e3c::func_ov129_02105b90() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1014[i] != 0) {
-            func_ov129_021077c4(mUnk_1014[i]);
+            mUnk_1014[i]->func_ov129_021077c4();
         }
     }
     mUnk_f70.func_ov129_020c17a0();

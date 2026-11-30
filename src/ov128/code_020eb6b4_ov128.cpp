@@ -530,9 +530,9 @@ void UnkStruct_020eca9c::func_ov128_020ecba0() {
     mUnk_08 = 0;
 }
 
-void func_ov128_020ecbb0(UnkStruct_020d4b9c *a) {
-    if (a->mUnk_2c == 0) {
+void UnkStruct_020d4b9c::func_ov128_020ecbb0() {
+    if (mUnk_2c == 0) {
         return;
     }
-    func_ov128_020b8ecc(a->mUnk_04.mUnk_04 >> 12, a->mUnk_04.mUnk_08 >> 12, a->mUnk_2a, -1, -1, 0, 0);
+    func_ov128_020b8ecc(mUnk_04.mUnk_04 >> 12, mUnk_04.mUnk_08 >> 12, mUnk_2a, -1, -1, 0, 0);
 }

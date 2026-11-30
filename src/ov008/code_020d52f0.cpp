@@ -89,7 +89,7 @@ void UnkStruct_020d2264::func_ov008_020d52f0() {
                     v3 = 0;
                 } else {
                     if (mUnk_2100[a] == 0) {
-                        func_ov008_020dbd60(&mUnk_8d0[a], 1);
+                        mUnk_8d0[a].func_ov008_020dbd60(1);
                         if (mUnk_20a8[a] < 0) {
                             mUnk_2290[a] = -0x4000;
                         } else {

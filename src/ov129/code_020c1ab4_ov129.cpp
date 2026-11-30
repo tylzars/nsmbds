@@ -359,7 +359,7 @@ void UnkStruct_020c3294::func_ov129_020c2a88() {
         }
         {
             UnkStruct_020391e8 v3(v2.mUnk_04, v2.mUnk_08);
-            func_ov129_02113994(&v3, v1);
+            v3.func_ov129_02113994(v1);
         }
         func_ov129_020c2a0c();
     } else {

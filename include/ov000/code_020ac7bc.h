@@ -16,15 +16,7 @@
 class UnkStruct_020391e8;
 
 void func_ov010_020f4714(void *a);
-void func_ov000_020adb50(Unk020bbbdcA *a, s32 b);
-void func_ov000_020adadc(Unk020bbbdcA *a, s32 b);
-void func_ov000_020ad690(Unk020bbbdcA *a, s32 b);
-void func_ov000_020ad65c(Unk020bbbdcA *a);
-void func_ov000_020ad594(Unk020bbbdcA *a, UnkStruct_020391e8 *b);
-void func_ov000_020ad270(Unk020bbbdcA *a, s32 b);
-void func_ov000_020ad06c(Unk020bbbdcA *a);
 s32 func_ov000_020ad01c(s32 a, s32 b);
-void func_ov000_020acf50(Unk020bbbdcA *a, s32 b, u32 c);
 BOOL func_ov000_020ace0c(s32 a);
 void func_ov000_020acce4(s32 a);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);

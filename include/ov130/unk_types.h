@@ -13,6 +13,8 @@
 #include "main/unk_types.h"
 
 typedef struct Unk02139708 {
+    void func_ov130_02122cc8();
+    void func_ov130_02122ce8(s32 b, s32 c, s32 d, s16 e);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 mUnk_06;

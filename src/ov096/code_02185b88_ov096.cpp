@@ -261,7 +261,7 @@ void UnkStruct_02188054::func_ov096_02186690() {
         s32 v5 = mUnk_5c.mUnk_0c;
         UnkStruct_02039208 v3(v1->mUnk_70.mUnk_04, v1->mUnk_70.mUnk_08 - 0x8000, v5);
         UnkStruct_02039208 v4(v1->mUnk_7c.mUnk_04, v1->mUnk_7c.mUnk_08 - 0x8000, v5);
-        func_ov000_0209c590(&v3, &v4, 1, 1);
+        v3.func_ov000_0209c590(&v4, 1, 1);
         v1++;
     } while (v1 < v2);
 }

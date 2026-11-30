@@ -94,7 +94,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d4a8() {
             } else {
                 mUnk_9c.mUnk_04 = 0;
                 *(u16 *) ((u8 *) this + 0x148) = *(u16 *) ((u8 *) this + 0x148) | 0x400;
-                func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+                ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
                 func_ov028_02140cac(&data_ov028_02141598);
             }
             if (mUnk_5a6 != 2) {

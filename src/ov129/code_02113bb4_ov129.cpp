@@ -450,7 +450,7 @@ BOOL UnkStruct_0211baac::func_ov129_0211498c() {
             }
         }
     }
-    if (func_ov129_020c3a2c(mUnk_f0c, 3) == 0) {
+    if (mUnk_f0c->func_ov129_020c3a2c(3) == 0) {
         return 0;
     }
     func_ov129_020c598c((UnkStruct_020c3ab0 *) mUnk_12e4, 6);

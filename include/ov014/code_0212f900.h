@@ -203,7 +203,6 @@ struct Unk0202004c;
 class UnkStruct_0209a0f4;
 void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);
-BOOL func_ov011_0212beb8(UnkStruct_0209a0f4 *a, s32 b, s32 c, s32 d, u8 e, s8 f);
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;
 extern s16 data_ov000_020c4ec8[];

@@ -98,7 +98,6 @@ extern s32 data_ov025_021414e0[];
 extern s32 data_ov025_021414f4[];
 extern const Unk020a47a0 data_ov025_02141508;
 
-void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL func_ov025_02140a60(void);
 UnkStruct_0213f074 *func_ov025_02140ad8(void);
 UnkStruct_0213f074 *func_ov025_02140ba4(void);

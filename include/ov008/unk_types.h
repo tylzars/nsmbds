@@ -13,6 +13,8 @@
 extern UnkStruct_02039208 data_ov008_020ee48c;
 
 typedef struct Unk020ee49c {
+    void func_ov008_020d12ac();
+    void func_ov008_020d1478(s32 b);
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -91,6 +93,7 @@ public:
     void func_ov008_020dbdd0();
     void func_ov008_020dbdf8(MtxFx43 *a, Unk020daaacC *b, Vec3 *c);
     BOOL func_ov008_020dbfe0(s32 a);
+    void func_ov008_020dbd60(s32 b);
 
     /* 004 */ UnkStruct_020194e0 mUnk_004;
     /* 0ac */ UnkStruct_02018c3c mUnk_0ac;
@@ -384,6 +387,8 @@ typedef struct Unk020ee404 {
 extern Unk020ee404 *data_ov008_020ee404;
 
 typedef struct Unk020ee424A {
+    BOOL func_ov008_020db0f8();
+    BOOL func_ov008_020db164();
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;

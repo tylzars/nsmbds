@@ -103,7 +103,7 @@ void UnkStruct_020d917c::func_v19(s32 a) {
 
 BOOL UnkStruct_020d917c::func_ov129_020db7f4() {
     func_ov127_02099af0(16);
-    func_ov129_020b98cc(this);
+    func_ov129_020b98cc();
     void *v1 = func_020087f0(0xcd13);
     void *v2 = func_020087f0(0xcd05);
     void *v3 = func_020087f0(0xcd12);
@@ -118,7 +118,7 @@ BOOL UnkStruct_020d917c::func_ov129_020db7f4() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 4, 24, 14, 7);
-    func_ov129_020b97fc(this);
+    func_ov129_020b97fc();
     data_0208b594 = 17;
     data_0208b590 = 24;
     void *v4 = func_020087f0(0xe101);

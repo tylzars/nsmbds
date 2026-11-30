@@ -60,8 +60,3 @@ public:
     /* 980 */ u8 pad_980[0xbcc - 0x980];
 };
 
-void func_ov010_02108bec(Unk02020608 *a);
-void func_ov010_02108c94(Unk02020608 *a);
-void func_ov010_02108dc8(Unk02020608 *a, s32 b);
-void func_ov010_02108de4(Unk02020608 *a, s32 b);
-BOOL func_ov010_02108e10(Unk02020608 *a);

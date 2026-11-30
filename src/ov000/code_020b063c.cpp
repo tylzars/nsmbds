@@ -325,10 +325,10 @@ void UnkStruct_020b063c::func_ov000_020b0be4(s32 a) {
     if (p == 0) {
         return;
     }
-    func_0204d08c((Unk0204ccec *) p);
+    ((Unk0204ccec *) p)->func_0204d08c();
     p = func_0204d66c(a, p);
     while (p != 0) {
-        func_0204d08c((Unk0204ccec *) p);
+        ((Unk0204ccec *) p)->func_0204d08c();
         p = func_0204d66c(a, p);
     }
 }

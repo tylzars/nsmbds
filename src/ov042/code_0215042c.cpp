@@ -405,8 +405,8 @@ BOOL UnkStruct_021526e0::func_ov042_02151358() {
         mUnk_5e0 = data_ov042_02151afc.mUnk_14;
         mUnk_5e2 = data_ov042_02151afc.mUnk_16;
         mUnk_5e4 = data_ov042_02151afc.mUnk_18;
-        func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_5cc, 0);
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_5cc, 0);
+        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
         mUnk_13c = 0x6000;
         mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     } else if (mUnk_627 == 0) {

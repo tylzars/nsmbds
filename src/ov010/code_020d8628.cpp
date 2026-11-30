@@ -50,7 +50,7 @@ BOOL UnkStruct_02125228::func_ov010_020d8628() {
         }
         s32 v4 = mUnk_408.mUnk_08;
         s32 v5 = mUnk_408.mUnk_04;
-        if (func_ov000_020af790((Unk020af0cc *) data_ov000_020cad40, (u16) (v5 >> 12), (u16) - (v4 >> 12)) != 0) {
+        if (((Unk020af0cc *) data_ov000_020cad40)->func_ov000_020af790((u16) (v5 >> 12), (u16) - (v4 >> 12)) != 0) {
             *data_ov000_020ca2ac = *data_ov000_020ca2ac | 1;
             return 0;
         }

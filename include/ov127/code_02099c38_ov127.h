@@ -5,7 +5,6 @@
 #include "main/code_0200bed4.h"
 
 void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d);
-void func_ov127_02099c7c(Unk0200bed4A *a, s32 b, s32 c, void *d);
 s32 func_ov127_02099d2c(Unk0200bed4A *a, Unk0200bed4A *b, s32 c);
 void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099dfc(void *a, s32 b, s32 c, s32 d, s32 e, void *f);

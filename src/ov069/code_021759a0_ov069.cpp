@@ -132,8 +132,8 @@ BOOL UnkStruct_02178464::func_ov069_02175dc8() {
     mUnk_6b4.mUnk_08 = (s32) (((s64) v4 * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mUnk_0c = 0xc000;
     ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov069_021781ec, 0, &mUnk_6b4, 0);
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov069_02178230, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov069_02178230, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_6a4.mUnk_00 = 0;
     mUnk_6a4.mUnk_04 = (s32) (((s64) mUnk_f4 * 0x8000 + 0x800) >> 12);
     mUnk_6a4.mUnk_08 = (s32) (((s64) mUnk_f0 * 0x8000 + 0x800) >> 12);

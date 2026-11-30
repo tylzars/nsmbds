@@ -71,6 +71,7 @@ public:
     BOOL func_ov010_020d07e8();
     void func_ov010_020d08b0();
     BOOL func_ov010_020d08f8(Unk020cf544Fn *a);
+    BOOL func_ov010_020d060c(u16 b);
 
     /* 41c */ Unk020abcfc mUnk_41c;
     /* 488 */ Unk020ab18cA mUnk_488;

@@ -11,6 +11,5 @@ void func_ov010_020e694c(void);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s16 d, UnkStruct_02039208 *e, s32 f);
 BOOL func_ov010_020e69a4(s32 a, UnkStruct_02039208 *b, s32 c, u8 d, s32 e);
 void func_ov010_020e69dc(void);
-void func_ov010_020e69f4(UnkStruct_020e6334 *a);
 void func_ov010_020e6a10(void);
 void func_ov010_020e6a28(void);

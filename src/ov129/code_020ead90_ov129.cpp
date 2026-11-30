@@ -550,7 +550,7 @@ s32 UnkStruct_020ead90::func_vd6() {
 
 BOOL UnkStruct_020ead90::func_ov129_020ec0ac() {
     data_0208b594 = 17;
-    func_ov129_020b97fc(this);
+    func_ov129_020b97fc();
     void *v1 = func_020087f0(52500);
     void *v2 = func_020087f0(52487);
     func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);

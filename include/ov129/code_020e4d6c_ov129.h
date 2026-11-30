@@ -171,8 +171,3 @@ public:
 
 UnkStruct_020e41d4 *func_ov129_020e5550(void);
 void func_ov129_020e54e8(UnkStruct_020bf710 *a);
-void func_ov129_020e5910(UnkStruct_020bba38 *a, UnkStruct_020391e8 *b, s16 c, s16 d);
-void func_ov129_020e59a4(UnkStruct_020391e8 *a, s16 b);
-void func_ov129_020e59fc(UnkStruct_020391e8 *a, s16 b);
-void func_ov129_020e5a58(UnkStruct_020391e8 *a, s16 b);
-void func_ov129_020e5ab4(UnkStruct_020391e8 *a, s16 b, s16 c);

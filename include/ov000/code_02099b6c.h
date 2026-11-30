@@ -27,6 +27,7 @@ public:
 };
 
 struct Unk02099b6c {
+    void func_ov010_02109614(Unk02099b6c *b);
     /* 00 */ u8 pad_00[4];
     /* 04 */ UnkStruct_0209a0f4 *mUnk_04;
     /* 08 */ u8 pad_08[0x1c];
@@ -160,6 +161,10 @@ public:
     BOOL func_ov000_0209ccd0(UnkStruct_0209a0f4 *a);
     void func_ov000_02099884(u32 a);
     void func_ov000_020a0b5c(s32 a);
+    BOOL func_ov010_02102aec(s32 b);
+    BOOL func_ov011_0212bca4(s32 b, ...);
+    BOOL func_ov011_0212be28(s32 b, s32 c, s32 d, u8 e, s8 f);
+    BOOL func_ov011_0212beb8(s32 b, s32 c, s32 d, u8 e, s8 f);
 
     /* 0x04 */ u8 pad_04[0x58];
     /* 0x5c */ UnkStruct_02039208 mUnk_5c;

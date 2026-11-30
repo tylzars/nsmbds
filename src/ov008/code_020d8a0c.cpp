@@ -135,7 +135,7 @@ s32 UnkStruct_020d2264::func_ov008_020d8a0c() {
         u8 b = data_02088bdc.mUnk_228.mUnk_00[v1][a][0];
         s32 c = data_ov008_020ee40c[a][1];
         if (b != 0xff) {
-            func_ov008_020dbd60(&mUnk_8d0[a], 1);
+            mUnk_8d0[a].func_ov008_020dbd60(1);
             mUnk_1cc8[a].func_02019440(data_ov008_020ee3b4[data_ov008_020ee424[b].mUnk_00->mUnk_01].mUnk_00, 0x40000000,
                                        0x1000, 0);
             mUnk_1cc8[a].mUnk_04.mFlag |= 4;

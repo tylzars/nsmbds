@@ -172,5 +172,5 @@ void func_ov127_020a536c() {
 }
 
 void func_ov127_020a5378() {
-    func_ov127_020a6c3c(func_ov127_020a4f9c());
+    (func_ov127_020a4f9c())->func_ov127_020a6c3c();
 }

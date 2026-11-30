@@ -121,6 +121,8 @@ public:
     virtual void func_v5();
     BOOL func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
     void func_02019440(s32 a, s32 b, s32 c, u16 d);
+    void func_ov034_02142104(u32 b, u32 c);
+    void func_ov071_02178678(u32 b, s32 c);
 
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
     /* 9c */ void *mUnk_9c;

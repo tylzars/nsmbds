@@ -23,7 +23,6 @@ UnkStruct_0212653c *func_ov010_020e257c(void);
 UnkStruct_02126650 *func_ov010_020e25b8(void);
 UnkStruct_02126428 *func_ov010_020e25f4(void);
 BOOL func_ov010_020e27d4(void);
-void func_ov010_020e3198(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 
 extern Unk020e3c0cFn data_ov010_0212676c;
 extern Unk020e3c0cFn data_ov010_02126774;

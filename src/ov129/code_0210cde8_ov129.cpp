@@ -100,7 +100,7 @@ BOOL UnkStruct_021087ac::func_ov129_0210cde8() {
         }
     }
     func_ov127_02099af0(40);
-    func_ov129_02109808(mUnk_23d8, 6);
+    mUnk_23d8->func_ov129_02109808(6);
     func_ov129_0210a0e0(mUnk_19d8, 32);
     func_ov129_0210acb4(mUnk_f38, data_02088804);
     UnkStruct_020391e8 v14(0xa2, -0xb6 - func_ov127_02099ae0());

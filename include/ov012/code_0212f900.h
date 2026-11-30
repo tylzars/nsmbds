@@ -211,10 +211,7 @@ extern s8 data_ov000_020ca298;
 extern s32 data_ov000_020cad40;
 void func_02012314(u32 a, UnkStruct_02039208 *b);
 void func_020068f0(u32 a);
-void func_ov010_02104474(Unk02020608 *a, UnkStruct_02039208 *b);
 
-void func_ov012_021307c0(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
-void func_ov012_0213082c(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL func_ov012_02130864(void);

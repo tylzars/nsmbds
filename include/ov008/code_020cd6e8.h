@@ -115,6 +115,10 @@ public:
     void func_ov008_020d0788();
     void func_ov008_020d0a4c();
     void func_ov008_020d0a58();
+    BOOL func_ov008_020d04fc();
+    void func_ov008_020d0534();
+    void func_ov008_020d08dc();
+    void func_ov008_020d113c();
 
     /* 05c */ u8 pad_05c[0x8];
     /* 064 */ UnkStruct_02023180 mUnk_64;

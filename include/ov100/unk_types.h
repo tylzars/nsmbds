@@ -288,14 +288,8 @@ public:
     virtual ~UnkStruct_021898b4();
 };
 
-BOOL func_ov010_020f62d4(UnkStruct_02018b68 *a);
 BOOL func_ov010_020daecc(void);
 void func_ov010_020f6304(void);
-void func_ov010_0210dab4(Unk02020608 *a, s32 b);
-void func_ov010_0210db4c(Unk02020608 *a, s32 b, s32 c, UnkStruct_02039208 *d);
-void func_ov010_0210db78(Unk02020608 *a, s32 b, s32 c, s32 d);
-BOOL func_ov010_0210dc3c(Unk02020608 *a, UnkStruct_02039208 *b);
-BOOL func_ov010_0210dd18(Unk02020608 *a);
 
 extern Unk02188e4cA data_ov100_02188e68;
 extern Unk02188e4cA data_ov100_02188eb0;

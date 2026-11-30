@@ -6,6 +6,10 @@
 
 
 struct Unk02021d78F {
+    BOOL func_02021d78(Unk02021bf0 *b, s32 c);
+    BOOL func_02021e00(Unk02021bf0 *b, s32 c);
+    BOOL func_02021e7c(Unk02021bf0 *b, s32 c);
+    void func_02021e8c(Unk02021bf0 *b);
     /* 00 */ u8 pad_00[4];
     /* 04 */ s16 mUnk_04;
 };
@@ -26,10 +30,6 @@ extern u8 data_0203cfbc[];
 BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d);
 
 
-BOOL func_02021d78(Unk02021d78F *a, Unk02021bf0 *b, s32 c);
-BOOL func_02021e00(Unk02021d78F *a, Unk02021bf0 *b, s32 c);
-BOOL func_02021e7c(Unk02021d78F *a, Unk02021bf0 *b, s32 c);
-void func_02021e8c(Unk02021d78F *a, Unk02021bf0 *b);
 BOOL func_02021f00(void);
 void func_02021f08(void);
 void func_02021f0c(void);

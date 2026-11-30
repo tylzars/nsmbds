@@ -21,4 +21,3 @@
 #include "main/code_02013c00.h"
 #include "code_02043380.h"
 
-BOOL func_ov010_0211b5c8(Unk02020608 *a);

@@ -42,7 +42,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
                 u8 t = o->mUnk_11c;
                 BOOL v1 = t == 1;
                 if (v1 != 0) {
-                    func_ov011_0212be28((UnkStruct_0209a0f4 *) o, 0x4000, 0x18, 1, 1, 0);
+                    ((UnkStruct_0209a0f4 *) o)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
                 } else {
                     BOOL v2 = t == 2;
                     if (v2 != 0) {

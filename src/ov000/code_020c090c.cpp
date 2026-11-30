@@ -3,7 +3,7 @@
 
 // non-matching: after the func_0200e6f4 call the product is mul r0, r1, r0 then lsr r7, r0, #15 and the index times 12 is mul r5, r9, r2,
 // not mul r5, r1, r0 then lsr r5, r5, #15 and mul r3, r9, r2; 12 words differ
-void func_ov000_020c090c(Unk020c090cA *a, s32 b) {
+void Unk020c090cA::func_ov000_020c090c(s32 b) {
     void *p;
     void *q;
     s32 i;
@@ -24,16 +24,16 @@ void func_ov000_020c090c(Unk020c090cA *a, s32 b) {
                 func_02008784(0x74f, (void *) G2S_GetBG1ScrPtr());
             } else if (n == 12) {
                 func_02008784(0x751, (void *) G2S_GetBG1ScrPtr());
-                a->mUnk_6f = 0;
-                a->mUnk_70 = 6;
-                a->mUnk_71 = 0;
-                a->mUnk_72 = 4;
+                mUnk_6f = 0;
+                mUnk_70 = 6;
+                mUnk_71 = 0;
+                mUnk_72 = 4;
             } else {
                 func_02008784(0x750, (void *) G2S_GetBG1ScrPtr());
             }
             func_02008784(0x754, (void *) G2S_GetBG2ScrPtr());
             data_ov000_020cc0b4 = data_02088bdc.mUnk_38;
-            func_ov000_020be234(a);
+            func_ov000_020be234();
             p = func_0200869c(0x753);
             GXS_LoadBGPltt(p, 0, 0x120);
             func_020087c0(p);
@@ -70,44 +70,44 @@ void func_ov000_020c090c(Unk020c090cA *a, s32 b) {
     data_ov000_020cc0e8[b] = m;
     data_ov000_020cc154[b].mUnk_0 = 0x1000;
     data_ov000_020cc0d0[b] = 0;
-    a->mUnk_20[b] = 0;
+    mUnk_20[b] = 0;
     data_ov000_020cc0d8[b] = 0;
-    a->mUnk_30[b] = 0;
+    mUnk_30[b] = 0;
     k = 0;
     for (i = 0; i < 3; i++) {
-        a->mUnk_c8[i].mUnk_0 = 0x1000;
-        a->mUnk_c8[i].mUnk_4 = 0x1000;
-        a->mUnk_f4[i] = 0;
+        mUnk_c8[i].mUnk_0 = 0x1000;
+        mUnk_c8[i].mUnk_4 = 0x1000;
+        mUnk_f4[i] = 0;
         if ((u8) (data_02085a2c & (1 << i)) != 0 || func_02012a3c(i) != 0) {
-            a->mUnk_e8[i] = 0xff;
+            mUnk_e8[i] = 0xff;
         } else {
-            a->mUnk_e8[i] = k;
+            mUnk_e8[i] = k;
         }
     }
     data_ov000_020cc0b8 = 0;
     if (func_02006790() != 0) {
-        a->mUnk_73 = 2;
+        mUnk_73 = 2;
     } else {
-        a->mUnk_73 = 0;
+        mUnk_73 = 0;
     }
     data_ov000_020cc0d4 = 0;
-    a->mUnk_ac[b] = 0;
+    mUnk_ac[b] = 0;
     n = 0;
     if (data_02085a84 != 0) {
         n = 1;
     }
     if (n != 0) {
-        a->mUnk_ae[b] = data_0215c8a0[b];
+        mUnk_ae[b] = data_0215c8a0[b];
     } else {
-        a->mUnk_ae[b] = 0;
+        mUnk_ae[b] = 0;
     }
-    a->mUnk_b0[b] = 1;
-    a->mUnk_7c[b].mUnk_0 = 0;
-    a->mUnk_7c[b].mUnk_4 = 0;
-    a->mUnk_94[b].mUnk_0 = 0x100000;
-    a->mUnk_94[b].mUnk_4 = 0;
-    MI_CpuFill8((u8 *) &a->mUnk_94[1].mUnk_8, 0, 4);
-    a->mUnk_b2 = 0;
-    a->mUnk_b3 = 0xfb;
-    func_ov000_020bde28(a);
+    mUnk_b0[b] = 1;
+    mUnk_7c[b].mUnk_0 = 0;
+    mUnk_7c[b].mUnk_4 = 0;
+    mUnk_94[b].mUnk_0 = 0x100000;
+    mUnk_94[b].mUnk_4 = 0;
+    MI_CpuFill8((u8 *) &mUnk_94[1].mUnk_8, 0, 4);
+    mUnk_b2 = 0;
+    mUnk_b3 = 0xfb;
+    func_ov000_020bde28();
 }

@@ -73,7 +73,7 @@ BOOL UnkStruct_021330fc::func_ov014_0212fd00() {
     }
     mUnk_748 = mUnk_5c.mUnk_04;
     mUnk_5c.mUnk_04 += 0x48000;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) mUnk_120, (Unk020ca8b8 *) this, &data_ov014_02132f9c, 0);
+    ((UnkStruct_020a4820 *) mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov014_02132f9c, 0);
     ((UnkStruct_020a4820 *) mUnk_120)->mUnk_aa = 3;
     ((UnkStruct_020a4820 *) mUnk_120)->mUnk_8c = -0xc000;
     ((UnkStruct_020a4820 *) mUnk_120)->mUnk_90 = 0xc000;
@@ -82,7 +82,7 @@ BOOL UnkStruct_021330fc::func_ov014_0212fd00() {
     ((UnkStruct_020a4820 *) mUnk_120)->mUnk_9c = 0;
     mUnk_7aa = 0xff;
     func_ov014_021320f0();
-    func_ov000_020a47a0(&mUnk_4e8, (Unk020ca8b8 *) this, &data_ov014_02132fb8, 0);
+    mUnk_4e8.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov014_02132fb8, 0);
     mUnk_4e8.mUnk_9c = 1;
     mUnk_3ec = 2;
     mUnk_f0 = 0x1200;
@@ -369,7 +369,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
         p->mUnk_cc.mUnk_04 = x;
         p->mUnk_cc.mUnk_08 = y;
         p->mUnk_d8 = z;
-        func_ov011_0212beb8((UnkStruct_0209a0f4 *) p, 0x3800, 8, 1, 1, 0);
+        ((UnkStruct_0209a0f4 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
         s32 t = mUnk_758;
         s32 c = v.mUnk_0c;
         s32 a = v.mUnk_04;

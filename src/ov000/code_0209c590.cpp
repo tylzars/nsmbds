@@ -430,7 +430,7 @@ void UnkStruct_020986e0::func_ov000_0209c85c() {
     UnkStruct_02039208 v;
     s32 d = mUnk_d0;
     s32 e = d < 0 ? -d : d;
-    u16 f = func_ov000_020a7ea8(&mUnk_1d0, (u32) (d & 0x80000000) >> 31);
+    u16 f = mUnk_1d0.func_ov000_020a7ea8((u32) (d & 0x80000000) >> 31);
     if (mUnk_3ea != 0) {
         v.mUnk_04 = 0;
         v.mUnk_08 = 0;
@@ -455,7 +455,7 @@ void UnkStruct_020986e0::func_ov000_0209c85c() {
 void UnkStruct_020986e0::func_ov000_0209c820(s32 a) {
     func_ov000_0209c7a0(&mUnk_5c, a);
     if (mUnk_2c6 & 4) {
-        func_ov000_0209c590(&mUnk_5c, &mUnk_6c, mUnk_350, TRUE);
+        mUnk_5c.func_ov000_0209c590(&mUnk_6c, mUnk_350, TRUE);
     }
 }
 
@@ -505,15 +505,15 @@ BOOL UnkStruct_020986e0::func_ov000_0209c6d4(UnkStruct_02039208 *a, s32 b) {
     return FALSE;
 }
 
-s32 func_ov000_0209c590(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, BOOL d) {
+s32 UnkStruct_02039208::func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d) {
     s32 e = data_ov000_020cadac[data_02085a7c];
     s32 f = data_ov000_020cae0c[data_02085a7c];
     s32 g = b->mUnk_08;
-    if ((g <= e && f < a->mUnk_08) || (a->mUnk_08 < f && e <= g)) {
-        func_ov054_021646e0(a->mUnk_04, c);
+    if ((g <= e && f < mUnk_08) || (mUnk_08 < f && e <= g)) {
+        func_ov054_021646e0(mUnk_04, c);
         UnkStruct_02039208 v;
-        s32 h = a->mUnk_0c;
-        s32 i = a->mUnk_04;
+        s32 h = mUnk_0c;
+        s32 i = mUnk_04;
         v.mUnk_04 = i;
         v.mUnk_08 = f;
         v.mUnk_0c = h;
@@ -522,17 +522,17 @@ s32 func_ov000_0209c590(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, BOO
             v.mUnk_08 = f + 0x8000;
             func_020221b4(v);
             if (d) {
-                func_02012398(0x173, (Unk02012038 *) a);
+                func_02012398(0x173, (Unk02012038 *) this);
             }
             return 4;
         }
         if (t == 2) {
-            func_020221d8(*a);
+            func_020221d8(*this);
             return 2;
         }
         func_020221fc(v);
         if (d) {
-            func_02012398(0x173, (Unk02012038 *) a);
+            func_02012398(0x173, (Unk02012038 *) this);
         }
         return 1;
     }

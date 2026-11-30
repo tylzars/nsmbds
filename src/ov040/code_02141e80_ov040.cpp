@@ -82,7 +82,7 @@ BOOL UnkStruct_02146734::func_ov040_02141f14() {
     if (mUnk_524 != 5) {
         s32 v4[4];
         func_0201eef8(mUnk_520 & 0xff, v4);
-        func_ov000_020acf50((Unk020bbbdcA *) data_ov000_020cad40, (v4[0] + v4[2]) << 4 >> 16, 0);
+        ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((v4[0] + v4[2]) << 4 >> 16, 0);
     }
     return TRUE;
 }

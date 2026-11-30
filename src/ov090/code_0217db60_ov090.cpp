@@ -159,7 +159,7 @@ UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
 // non-matching: size: mov r1, #1536 and rsb sl, r1, #0 vs mov r0, #3072 and rsb r3, r0, #0; add r0, sl, #1536 inside
 // the loop vs add r0, r3, #1536 before it; umull ip, r3, r4, r5 vs umull r5, lr, r4, ip; size 0x190 vs 0x1ac
 void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 3;
     s16 v1 = mUnk_10;
@@ -246,7 +246,7 @@ void func_ov090_0217e4d8(void) {
 // non-matching: regs: b + (v0 >> 1) in r6 vs r4 (add r6, r4, r2, asr #1) and the value 1 stored to reg_G3_BEGIN_VTXS in
 // r4 vs r6 (mov r4, #1); 5 words differ (first +0x40)
 void UnkStruct_0217e4f0::func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b) {
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     s32 v0 = -b;
     s32 v1 = v0 >> 1;
@@ -402,7 +402,7 @@ void func_ov090_0217e9e4(void) {
 // non-matching: regs: v9 in r7 vs r6 (lsr r7, r0, #16) and v5 << 16 in r6 vs r7 (lsl r6, r5, #16) through the orr uses;
 // 13 words differ (first +0x50)
 void UnkStruct_0217e9fc::func_ov090_0217e9fc(UnkStruct_02039208 *a) {
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;
@@ -471,7 +471,7 @@ void func_ov090_0217ec44(void) {
 // vs r8, reg_G3_TEXIMAGE_PARAM address in r8 vs r9, reg_G3_VTX_XY address in ip vs lr, reg_G3_END_VTXS address in r0 vs
 // r1; ldr r3, [r4, #16] at +0x4c vs +0x44; 56 words differ (first +0x28)
 void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c) {
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     u32 v2 = (u16) (b << 8 >> 16) << 16;
     s16 v3 = c << 10 >> 16;
     u32 v4 = (u16) v3 << 16;
@@ -503,10 +503,10 @@ void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c
 }
 
 void UnkStruct_0217ec74::func_ov090_0217edb0() {
-    u32 v1 = func_ov010_020f5ff0(&mUnk_00, 0);
+    u32 v1 = mUnk_00.func_ov010_020f5ff0(0);
     mUnk_08 = v1;
     mUnk_0c = (v1 & -0x3900000) | (((v1 & 0xffff) + 32) & 0xffff) | 0x820000;
-    mUnk_10 = func_ov010_020f5fc4(&mUnk_00, 0);
+    mUnk_10 = mUnk_00.func_ov010_020f5fc4(0);
 }
 
 BOOL UnkStruct_0217ec74::func_ov090_0217ee04() {

@@ -92,19 +92,19 @@ UnkStruct_020e3c0c::UnkStruct_020e3c0c() {
     mUnk_04 = 0;
 }
 
-BOOL func_ov010_020e3ce4(UnkStruct_02039208 *a, u8 b) {
+BOOL UnkStruct_02039208::func_ov010_020e3ce4(u8 b) {
     if (data_ov010_02129480[2] >= 12) {
         return 0;
     }
     UnkStruct_02039208 v1(0x1e99, 0x1e99, 0x1e99);
-    return func_ov010_020e3dec(3, a, b, &v1);
+    return func_ov010_020e3dec(3, this, b, &v1);
 }
 
-BOOL func_ov010_020e3d4c(UnkStruct_02039208 *a, u8 b, UnkStruct_02039208 *c) {
+BOOL UnkStruct_02039208::func_ov010_020e3d4c(u8 b, UnkStruct_02039208 *c) {
     if (data_ov010_02129480[2] >= 12) {
         return 0;
     }
-    return func_ov010_020e3dec(2, a, b, c);
+    return func_ov010_020e3dec(2, this, b, c);
 }
 
 BOOL func_ov010_020e3d90(s8 a, UnkStruct_02039208 *b, u8 c) {

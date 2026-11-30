@@ -124,6 +124,21 @@ struct Unk02039208A {
 class UnkStruct_02039208 : public Unk02039208A {
 public:
     UnkStruct_02039208();
+    s32 func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d);
+    void func_ov000_020aad00(u32 b);
+    void func_ov008_020e0534();
+    void func_ov010_020d0d18(UnkStruct_02039208 *b);
+    BOOL func_ov010_020e3ce4(u8 b);
+    BOOL func_ov010_020e3d4c(u8 b, UnkStruct_02039208 *c);
+    void func_ov010_020f5d70(UnkStruct_02039208 *b);
+    void func_ov010_020f5ddc(UnkStruct_02039208 *b, u16 c);
+    void func_ov010_020f5e48(UnkStruct_02039208 *b, u16 c);
+    void func_ov010_020fa888(u32 b, u8 c);
+    void func_ov010_0210b06c();
+    s32 func_ov054_02162f00(u8 b);
+    void func_ov109_02189a38();
+    void func_ov129_0210a138(UnkStruct_02039208 *b, s32 c);
+    void func_ov129_0210c200();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
         mUnk_04 = a;
         mUnk_08 = b;

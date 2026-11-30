@@ -109,9 +109,9 @@ BOOL UnkStruct_02187180::func_ov101_02186f34() {
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].mUnk_0c = mUnk_5c.mUnk_0c;
     }
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov101_02187440, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov101_02187440, 0);
     mUnk_1ca = 1;
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     func_ov101_02186b84();
     return TRUE;
 }

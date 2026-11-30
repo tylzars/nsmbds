@@ -33,16 +33,16 @@ void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
 
 // non-matching: ldr r0, [r4] at +0x8 and ldr r1, [r4, #4] at +0xc, not ldr r0, [r4, #4] and ldr r1, [r4]; 2 words
 // differ (first +0x8)
-void func_ov130_02137b44(Unk021395d0 *a) {
-    s64 v3 = (s64) a->mUnk_04 * a->mUnk_04;
-    v3 += (s64) a->mUnk_00 * a->mUnk_00;
-    s32 v5 = a->mUnk_08;
-    s32 v6 = a->mUnk_0c;
+void Unk021395d0::func_ov130_02137b44() {
+    s64 v3 = (s64) mUnk_04 * mUnk_04;
+    v3 += (s64) mUnk_00 * mUnk_00;
+    s32 v5 = mUnk_08;
+    s32 v6 = mUnk_0c;
     v3 += (s64) v5 * v5;
     v3 += (s64) v6 * v6;
     s32 v1 = func_01ffc8a8((s32) (v3 >> 12));
-    a->mUnk_00 = MUL_FIXED12_ROUNDED(v1, a->mUnk_00);
-    a->mUnk_04 = MUL_FIXED12_ROUNDED(v1, a->mUnk_04);
-    a->mUnk_08 = MUL_FIXED12_ROUNDED(v1, a->mUnk_08);
-    a->mUnk_0c = MUL_FIXED12_ROUNDED(v1, a->mUnk_0c);
+    mUnk_00 = MUL_FIXED12_ROUNDED(v1, mUnk_00);
+    mUnk_04 = MUL_FIXED12_ROUNDED(v1, mUnk_04);
+    mUnk_08 = MUL_FIXED12_ROUNDED(v1, mUnk_08);
+    mUnk_0c = MUL_FIXED12_ROUNDED(v1, mUnk_0c);
 }

@@ -74,4 +74,3 @@ public:
     /* 109e */ s16 mUnk_109e[9];
 };
 
-void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

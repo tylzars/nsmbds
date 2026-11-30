@@ -30,10 +30,10 @@ void UnkStruct_020cbb68::func_ov128_020cbfbc() {
     if (mUnk_33cc != 4) {
         return;
     }
-    if (func_ov128_020ccd68(mUnk_314c) == 0) {
+    if (mUnk_314c->func_ov128_020ccd68() == 0) {
         return;
     }
-    if (func_ov128_020ccd94(mUnk_314c, 2) == 0) {
+    if (mUnk_314c->func_ov128_020ccd94(2) == 0) {
         func_ov127_02099dc8((void *) data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
     } else {
         func_ov127_02099dc8((void *) data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
@@ -189,10 +189,10 @@ void UnkStruct_020cbc90::func_ov128_020cc614(UnkStruct_020391e8 *a) {
     mUnk_3a = func_ov128_020cce18();
 }
 
-void func_ov128_020cc6c8(UnkStruct_020cbc90 *a) {
+void UnkStruct_020cbc90::func_ov128_020cc6c8() {
     s32 b;
     for (b = 0; b < 5; b++) {
-        a[b].mUnk_3b = 9;
+        this[b].mUnk_3b = 9;
     }
 }
 
@@ -296,21 +296,21 @@ BOOL func_ov128_020cc6e8(UnkStruct_020cbcb8 *a) {
     return 0;
 }
 
-void func_ov128_020cc980(UnkStruct_020cbc90 *a) {
+void UnkStruct_020cbc90::func_ov128_020cc980() {
     s16 b[6] = {0, 0, 0, 0, 0, 0};
     s32 c;
     for (c = 0; c < 5; c++) {
-        b[a[c].mUnk_3a]++;
+        b[this[c].mUnk_3a]++;
     }
     s32 d;
     for (d = 0; d < 5; d++) {
-        if (b[a[d].mUnk_3a] == 1) {
-            a[d].mUnk_3b = 4;
+        if (b[this[d].mUnk_3a] == 1) {
+            this[d].mUnk_3b = 4;
         }
     }
 }
 
-s32 func_ov128_020cca04(UnkStruct_020cbc90 *a, s16 *b) {
+s32 UnkStruct_020cbc90::func_ov128_020cca04(s16 *b) {
     s16 c[6] = {0, 0, 0, 0, 0, 0};
     s32 d = 0;
     s32 f = 0;
@@ -319,7 +319,7 @@ s32 func_ov128_020cca04(UnkStruct_020cbc90 *a, s16 *b) {
     s16 h = 6;
     s32 i;
     for (i = 0; i < 5; i++) {
-        c[a[i].mUnk_3a]++;
+        c[this[i].mUnk_3a]++;
     }
     s32 j;
     for (j = 0; j < 6; j++) {
@@ -372,7 +372,7 @@ s32 func_ov128_020cca04(UnkStruct_020cbc90 *a, s16 *b) {
     return d;
 }
 
-s32 func_ov128_020ccb3c(UnkStruct_020cbc90 *a, UnkStruct_020cbc90 *b) {
+s32 UnkStruct_020cbc90::func_ov128_020ccb3c(UnkStruct_020cbc90 *b) {
     s16 c[6] = {0, 0, 0, 0, 0, 0};
     s16 d[6] = {0, 0, 0, 0, 0, 0};
     s32 e = 0;
@@ -385,7 +385,7 @@ s32 func_ov128_020ccb3c(UnkStruct_020cbc90 *a, UnkStruct_020cbc90 *b) {
     s16 l = 6;
     s32 m;
     for (m = 0; m < 5; m++) {
-        c[a[m].mUnk_3a]++;
+        c[this[m].mUnk_3a]++;
         d[b[m].mUnk_3a]++;
     }
     s32 n;
@@ -451,41 +451,41 @@ s32 func_ov128_020ccb3c(UnkStruct_020cbc90 *a, UnkStruct_020cbc90 *b) {
     return -(h < l);
 }
 
-BOOL func_ov128_020ccd68(UnkStruct_020cbc90 *a) {
+BOOL UnkStruct_020cbc90::func_ov128_020ccd68() {
     s32 b;
     for (b = 0; b < 5; b++) {
-        if (a[b].mUnk_34 < 0x4000) {
+        if (this[b].mUnk_34 < 0x4000) {
             return 0;
         }
     }
     return 1;
 }
 
-BOOL func_ov128_020ccd94(UnkStruct_020cbc90 *a, s32 b) {
+BOOL UnkStruct_020cbc90::func_ov128_020ccd94(s32 b) {
     s32 c;
     for (c = 0; c < 5; c++) {
-        if (b != a[c].mUnk_3b) {
+        if (b != this[c].mUnk_3b) {
             return 0;
         }
     }
     return 1;
 }
 
-s32 func_ov128_020ccdc0(UnkStruct_020cbc90 *a, s32 b) {
+s32 UnkStruct_020cbc90::func_ov128_020ccdc0(s32 b) {
     s32 c = 0;
     s32 d;
     for (d = 0; d < 5; d++) {
-        if (b == a[d].mUnk_3b) {
+        if (b == this[d].mUnk_3b) {
             c++;
         }
     }
     return c;
 }
 
-s32 func_ov128_020ccdec(UnkStruct_020cbc90 *a, s32 b) {
+s32 UnkStruct_020cbc90::func_ov128_020ccdec(s32 b) {
     s32 c;
     for (c = 0; c < 5; c++) {
-        if (b == a[c].mUnk_3b) {
+        if (b == this[c].mUnk_3b) {
             return c;
         }
     }
@@ -531,8 +531,8 @@ BOOL UnkStruct_020cbb68::func_vd9() {
     if (mUnk_33cc > 3 && mUnk_33cc < 17) {
         s32 a = -1;
         if (mUnk_33cc > 14 && (mUnk_33da & 8) != 0) {
-            if (func_ov128_020ccb3c(mUnk_314c, mUnk_328c) == 1) {
-                a = 6 - func_ov128_020cca04(mUnk_314c, 0);
+            if (mUnk_314c->func_ov128_020ccb3c(mUnk_328c) == 1) {
+                a = 6 - mUnk_314c->func_ov128_020cca04(0);
             }
         }
         s32 b;

@@ -54,12 +54,12 @@ BOOL UnkStruct_0214539c::func_ov034_02143268() {
         mUnk_4ac.mUnk_04 = 0;
         mUnk_4ac.mUnk_08 = 0;
     }
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov034_02144fe0, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov034_02144fe0, 0);
     mUnk_134 = mUnk_4bc[0];
     mUnk_138 = mUnk_4bc[1];
     mUnk_13c = mUnk_4bc[2];
     mUnk_140 = mUnk_4bc[3];
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
     mUnk_49c = -1;

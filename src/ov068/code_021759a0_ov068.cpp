@@ -244,8 +244,8 @@ BOOL UnkStruct_02179194::func_ov068_02176474() {
                               (Unk020abcfcB *) &mUnk_570, 0);
     mUnk_238 = mUnk_5c.mUnk_04;
     mUnk_53c = data_ov068_02178fb4;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &mUnk_53c, 0);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_53c, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     if ((mUnk_581 & 2) != 0) {
         mUnk_581 = 2;
         mUnk_d4 = 0;

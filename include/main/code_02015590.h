@@ -36,6 +36,7 @@ public:
     u32 func_02015cf4(u32 a);
     u32 func_02015d48(u8 *a);
     s32 func_02015da4(u8 *a, Unk02015258B *b, u32 c, u32 d);
+    u32 func_02015e18(UnkStruct_020148b4 *b, Unk02015258B *c, u32 d);
 };
 
 extern u32 data_02089514;

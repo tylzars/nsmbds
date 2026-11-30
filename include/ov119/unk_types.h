@@ -102,4 +102,3 @@ public:
     /* 354d */ u8 pad_354d[0x356c - 0x354d];
 };
 
-BOOL func_ov119_0218ca48(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

@@ -9,7 +9,3 @@
 #include "main/code_02013c00.h"
 #include "main/code_02003bf8.h"
 
-BOOL func_ov010_0210cc6c(Unk02020608 *a);
-BOOL func_ov010_0210cdac(Unk02020608 *a);
-BOOL func_ov010_0210ce70(Unk02020608 *a);
-BOOL func_ov010_0210ceec(Unk02020608 *a);

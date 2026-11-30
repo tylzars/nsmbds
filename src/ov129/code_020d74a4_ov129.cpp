@@ -130,7 +130,7 @@ void UnkStruct_020d9000::func_ov129_020d7980() {
 
 void UnkStruct_020d9000::func_ov129_020d799c() {
     if (func_0204354c(&mUnk_1f26, 0, 1) != 0) {
-        if (func_ov129_020d5544(mUnk_1cc0, &mUnk_1f22, &mUnk_1f24) != 0) {
+        if (mUnk_1cc0->func_ov129_020d5544(&mUnk_1f22, &mUnk_1f24) != 0) {
             func_ov129_020d7980();
         }
     }

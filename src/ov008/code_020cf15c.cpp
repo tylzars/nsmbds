@@ -132,6 +132,6 @@ s32 UnkStruct_020e67ec::func_ov008_020cf15c() {
         }
         func_0200421c(11, data_ov054_0216e754, 0, p, 0, 0, 0, 0, 0, 0, 0);
     }
-    func_ov008_020d113c(this);
+    func_ov008_020d113c();
     return 1;
 }

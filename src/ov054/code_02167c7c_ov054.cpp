@@ -98,7 +98,7 @@ BOOL UnkStruct_0217084c::func_ov054_02167c7c() {
                 func_ov000_020995a4((u8) (data_ov000_020ca2a4.mUnk_00b[1] - 1), v12, v13, 0, 0);
             }
         }
-        func_0204d08c((Unk0204ccec *) this);
+        ((Unk0204ccec *) this)->func_0204d08c();
     }
     return 1;
 }

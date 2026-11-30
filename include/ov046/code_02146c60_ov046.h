@@ -7,4 +7,3 @@
 
 struct Unk02020608;
 
-BOOL func_ov010_02104a74(Unk02020608 *a, s32 b, s32 c, s32 d, s32 e);

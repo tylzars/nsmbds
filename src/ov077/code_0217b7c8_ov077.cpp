@@ -11,8 +11,8 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217b7c8() {
         mUnk_d0 = 0;
         mUnk_d4 = 0;
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c) ^ 1;
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_1298);
+        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+        ((UnkStruct_020a4820 *) &mUnk_1298)->func_ov000_020a46bc();
         mUnk_17c0 = mUnk_17c0 + 1;
     } else if (mUnk_17c0 == -1) {
         mUnk_5c.mUnk_0c = 0x80000;

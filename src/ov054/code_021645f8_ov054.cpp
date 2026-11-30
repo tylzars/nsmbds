@@ -14,7 +14,7 @@ Unk02171954 data_ov054_02171954[3] = {
 UnkStruct_021702c8::~UnkStruct_021702c8() {}
 
 void func_ov054_021646e0(s32 a, s32 b) {
-    func_ov054_0216621c(&data_ov054_0217199c, a, b);
+    data_ov054_0217199c.func_ov054_0216621c(a, b);
 }
 
 BOOL UnkStruct_021702c8::func_v7() {
@@ -90,7 +90,7 @@ BOOL UnkStruct_021702c8::func_v20() {
     } else {
         data_ov054_0217199c.mUnk_c74 += mUnk_45c - v5;
     }
-    func_ov054_021664a8(&data_ov054_0217199c);
+    data_ov054_0217199c.func_ov054_021664a8();
     return 1;
 }
 

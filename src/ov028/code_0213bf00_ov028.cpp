@@ -141,13 +141,13 @@ BOOL UnkStruct_021413e4::func_ov028_0213c3fc() {
     ((UnkStruct_020abcfc *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov028_02140ef0, 0, (Unk020abcfcB *) data_ov028_02140efc,
                               0);
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, (Unk020a47a0 *) data_ov028_02140f68, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(v2, mUnk_f0);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mUnk_f4, 0xd000);
     mUnk_4dc = MUL_FIXED12_ROUNDED(mUnk_f0, 0xb600);
     mUnk_4e0 = MUL_FIXED12_ROUNDED(mUnk_f4, 0xd000);
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     mUnk_134 = mUnk_4d4;
     mUnk_138 = mUnk_4d8;
     mUnk_13c = mUnk_4dc;
@@ -294,7 +294,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213c948() {
             v1.mUnk_0c = mUnk_378.mUnk_08 << 11;
             if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, (s8) data_02085a7c) != 0) {
                 mUnk_11d = 0;
-                func_0204d08c((Unk0204ccec *) this);
+                ((Unk0204ccec *) this)->func_0204d08c();
             }
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -309,7 +309,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213caac() {
     } else if (mUnk_5c1 != -1) {
         if (mUnk_2cc == 0) {
             data_ov000_020ca298 = func_02020608(data_02085a7c)->mUnk_11e;
-            func_0204d08c((Unk0204ccec *) this);
+            ((Unk0204ccec *) this)->func_0204d08c();
             data_02088f48.mUnk_5a8 = 4;
             func_ov000_020a189c(1);
         }
@@ -535,7 +535,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d120() {
             }
             if (mUnk_592 == 0) {
                 mUnk_11d = 0;
-                func_0204d08c((Unk0204ccec *) this);
+                ((Unk0204ccec *) this)->func_0204d08c();
                 func_ov010_020f982c(6, mUnk_2be);
             }
         }

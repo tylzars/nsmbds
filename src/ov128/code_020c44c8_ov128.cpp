@@ -76,7 +76,7 @@ UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
             t[1] = a->mUnk_2;
             u[0] = b->mUnk_0;
             u[1] = b->mUnk_2;
-            func_ov128_020c39d8(&data_ov128_02104dfc[l], t, u);
+            data_ov128_02104dfc[l].func_ov128_020c39d8(t, u);
             data_ov128_02104dfc[l].mUnk_33c = 1;
             data_ov128_02104dfc[l].mUnk_33e = 0;
             data_ov128_02104dfc[l].mUnk_336 = l;

@@ -46,8 +46,6 @@ extern Unk020f164c data_ov008_020f164c[];
 extern UnkStruct_020141b8 data_ov008_020f15d0;
 
 s32 func_ov008_020e2a50(NNSG3dResMdl *a, char *b);
-s32 func_ov008_020e2a68(Unk020207f4B *a);
-u32 func_ov008_020e2a8c(Unk020207f4B *a);
 s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b);
 void func_ov008_020e2ae0(const void *a, u32 b, u32 c);
 void func_ov008_020e2b14(const void *a, u32 b, u32 c);

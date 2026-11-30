@@ -50,7 +50,7 @@ void func_ov128_020c446c(void) {
     a[1] = 176;
     b[0] = 232;
     b[1] = 176;
-    func_ov128_020c39d8((UnkStruct_020c2740 *) data_ov128_021057c8, a, b);
+    ((UnkStruct_020c2740 *) data_ov128_021057c8)->func_ov128_020c39d8(a, b);
     data_ov128_02105afc.mUnk_08 = 3;
     data_ov128_02105afc.mUnk_0a = 0;
     data_ov128_02105afc.mUnk_02 = 3;

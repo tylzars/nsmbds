@@ -18,9 +18,3 @@
 
 extern Unk02020608Fn1 data_ov010_021282d8;
 
-BOOL func_ov010_0211ad44(Unk02020608 *a);
-BOOL func_ov010_0211aec8(Unk02020608 *a);
-BOOL func_ov010_0211b2f0(Unk02020608 *a);
-BOOL func_ov010_0211b32c(Unk02020608 *a);
-BOOL func_ov010_0211b408(Unk02020608 *a);
-BOOL func_ov010_0211b4fc(Unk02020608 *a);

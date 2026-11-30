@@ -67,7 +67,7 @@ BOOL UnkStruct_020e0590::func_ov008_020e0914() {
 
 BOOL UnkStruct_020e0590::func_ov008_020e09ac() {
     func_ov008_020e0768();
-    func_ov008_020e0534(&mUnk_e4);
+    mUnk_e4.func_ov008_020e0534();
     return 1;
 }
 

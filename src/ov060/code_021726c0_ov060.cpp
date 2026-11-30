@@ -11,7 +11,7 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 // lr, r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
 void UnkStruct_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
-    func_ov010_020f5d70(a, &data_ov010_0212acf0);
+    a->func_ov010_020f5d70(&data_ov010_0212acf0);
     reg_G3_TEXPLTT_BASE = mUnk_14;
     s32 v2 = d->mUnk_04;
     reg_G3_TEXIMAGE_PARAM = mUnk_0c;
@@ -69,10 +69,10 @@ void UnkStruct_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 
 }
 
 void UnkStruct_021726c0::func_ov060_02172958() {
-    mUnk_08 = func_ov010_020f5ff0(&mUnk_00, 0) | 0x10000;
-    mUnk_0c = func_ov010_020f5ff0(&mUnk_00, 1);
-    mUnk_10 = func_ov010_020f5ff0(&mUnk_00, 2);
-    mUnk_14 = func_ov010_020f5fc4(&mUnk_00, 0);
+    mUnk_08 = mUnk_00.func_ov010_020f5ff0(0) | 0x10000;
+    mUnk_0c = mUnk_00.func_ov010_020f5ff0(1);
+    mUnk_10 = mUnk_00.func_ov010_020f5ff0(2);
+    mUnk_14 = mUnk_00.func_ov010_020f5fc4(0);
 }
 
 BOOL UnkStruct_021726c0::func_ov060_021729a4() {

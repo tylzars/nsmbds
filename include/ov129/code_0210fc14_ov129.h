@@ -186,6 +186,7 @@ public:
     void func_ov129_02112480(s32 a);
     void func_ov129_02112590(s32 a);
     void func_ov129_02112668(s32 a);
+    void func_ov129_0211270c();
 
     /* 0c0 */ UnkStruct_020bfab8 mUnk_c0;
     /* 1bc */ UnkStruct_020bcfc4 mUnk_1bc;
@@ -251,5 +252,4 @@ extern s32 data_ov129_021161cc[];
 extern s32 data_ov129_021161e0[];
 extern s32 data_ov129_0211623c[];
 
-void func_ov129_0211270c(UnkStruct_02110428 *a);
 UnkStruct_0210d5cc *func_ov129_02110304();

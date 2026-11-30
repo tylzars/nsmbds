@@ -127,6 +127,10 @@ public:
     void func_ov019_021364e0();
     void func_ov019_021366b8(Unk0213746cFn a);
     void func_ov019_0213651c(Unk0213746cFn a);
+    void func_ov019_0212f99c(Unk02020608 *b);
+    void func_ov019_0212fb74(Unk02020608 *b);
+    void func_ov019_0212ff78(Unk02020608 *b);
+    void func_ov019_02130150(Unk02020608 *b);
 
     /* 3f4 */ Unk02136f18 mUnk_3f4;
     /* 414 */ UnkStruct_02019948 mUnk_414;
@@ -256,11 +260,7 @@ void func_ov011_0212be70(Unk02020608 *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void func_ov010_021045ec(Unk02020608 *a, UnkStruct_020391e8 *b);
 void func_ov042_0214bdf8(Unk02020608 *a);
 
-void func_ov019_0212f99c(UnkStruct_0213746c *a, Unk02020608 *b);
-void func_ov019_0212fb74(UnkStruct_0213746c *a, Unk02020608 *b);
 void func_ov019_0212fd4c(UnkStruct_0213746c *a, Unk02020608 *b);
-void func_ov019_0212ff78(UnkStruct_0213746c *a, Unk02020608 *b);
-void func_ov019_02130150(UnkStruct_0213746c *a, Unk02020608 *b);
 void func_ov019_02130328(UnkStruct_0213746c *a, Unk02020608 *b);
 void func_ov019_02130500(UnkStruct_0213746c *a, Unk02020608 *b);
 void func_ov019_02130674(UnkStruct_0213746c *a, Unk02020608 *b);

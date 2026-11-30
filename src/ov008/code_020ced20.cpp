@@ -3,7 +3,7 @@
 // non-matching: the func_020134f4 call has no mov r0, r5 and mov r1, r4 before it and no mov r5, r0 and mov r4, r1 at
 // entry, and the frame is stmfd sp!, {lr} not push {r4, r5, lr}; size 0x20 vs 0x30
 void UnkStruct_020e67ec::func_ov008_020cf12c(s32 a) {
-    func_ov008_020d12ac(&data_ov008_020ee49c);
+    data_ov008_020ee49c.func_ov008_020d12ac();
     func_020134f4();
 }
 
@@ -89,7 +89,7 @@ void UnkStruct_020e67ec::func_ov008_020ced90() {
         u8 f = data_02085a50;
         func_0200696c(0xd, 0, c, d, e, 0, 1, f, 1, (u8) func_020201b8(0), 0xff, 1, 1, 0xff, 1, 0, -1);
     }
-    func_ov008_020d08dc(this);
+    func_ov008_020d08dc();
 }
 
 void func_ov008_020ced20(void) {

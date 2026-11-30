@@ -62,9 +62,9 @@ void UnkStruct_0209f188::func_ov127_0209f240() {
         Unk021395d0 q2;
         Unk021395d0 q = data_ov130_021395d0;
         func_ov130_02137528(&q2, &mUnk_30, &t4);
-        func_ov130_021376f8(&q, &q2, 0x200, &q);
-        func_ov130_02137b44(&q);
-        func_ov130_021377e8(&mUnk_40, &q, &mUnk_40);
+        q.func_ov130_021376f8(&q2, 0x200, &q);
+        q.func_ov130_02137b44();
+        mUnk_40.func_ov130_021377e8(&q, &mUnk_40);
     }
 }
 

@@ -3,7 +3,7 @@
 // non-matching: this in r7, v1 in r6, v6 in r4, v7 in r5, not r4, r5, r6, r7; mov r3, #0 at +0x20, not mov r5, #0; 292
 // words differ (first +0x8)
 BOOL UnkStruct_020d0be4::func_v0() {
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov010_02121564, 0xff);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov010_02121564, 0xff);
     mUnk_5c7 = 0;
     mUnk_5c6 = 0;
     mUnk_5c5 = 0;
@@ -259,7 +259,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
     }
     if (mUnk_57c == 1) {
         func_ov010_020d43f4();
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
         mUnk_d4 = 0x3000;
         mUnk_d0 = data_ov010_021214c4[mUnk_2bd];
         return 1;
@@ -289,7 +289,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
     }
     if (mUnk_57c == 4) {
         func_ov010_020d43f4();
-        func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
         mUnk_d4 = 0x3a00;
         mUnk_d0 = data_ov010_021214cc[mUnk_2bd];
         mUnk_5aa = 6;

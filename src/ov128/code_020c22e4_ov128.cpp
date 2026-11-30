@@ -61,9 +61,9 @@ void func_ov128_020c269c(s32 a) {
     data_ov128_02104cb4[1] = data_ov128_020fb2e4.mUnk_04 + (a << 12);
 }
 
-BOOL func_ov128_020c26c8(UnkStruct_020c2008 *a, s32 b) {
+BOOL UnkStruct_020c2008::func_ov128_020c26c8(s32 b) {
     data_ov128_02104c94 = b;
-    data_ov128_02104ca8 = a;
+    data_ov128_02104ca8 = this;
     for (s32 c = 0; c < data_ov128_02104c94; c++) {
         if (data_ov128_02104ca8[c].func_ov128_020c1e44() == 0) {
             return FALSE;

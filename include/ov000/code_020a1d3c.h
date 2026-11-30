@@ -70,6 +70,8 @@ public:
     s32 func_ov000_020a3310();
     void func_ov000_020a3568();
     void func_ov000_020a3710();
+    void func_ov052_02152cbc();
+    void func_ov054_0215e46c();
 
     /* 0x005c */ u8 pad_005c[4];
     /* 0x0060 */ s32 mUnk_60;

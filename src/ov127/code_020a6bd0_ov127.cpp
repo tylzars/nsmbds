@@ -21,9 +21,9 @@ void func_ov127_020a6c28() {
     data_ov127_020b88f0 = 1;
 }
 
-void func_ov127_020a6c3c(Unk020b88a4 *a) {
+void Unk020b88a4::func_ov127_020a6c3c() {
     s32 i;
-    data_ov127_020b88ec = a;
+    data_ov127_020b88ec = this;
     data_ov127_020b88f0 = 1;
     data_ov127_020b88e4 = 0;
     data_ov127_020b88f4 = 0;

@@ -94,13 +94,13 @@ BOOL UnkStruct_0218dfbc::func_ov121_0218c9c0() {
     mUnk_490 = 0xc000;
     mUnk_494 = 0xc000;
     mUnk_498 = 0xc000;
-    func_ov000_020a47a0((UnkStruct_020a4820 *) &mUnk_120, (Unk020ca8b8 *) this, &data_ov121_0218df10, 0);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov121_0218df10, 0);
     mUnk_134 = mUnk_48c;
     mUnk_138 = mUnk_490;
     mUnk_13c = mUnk_494;
     mUnk_140 = mUnk_498;
     mUnk_1ca = 1;
-    func_ov000_020a46bc((UnkStruct_020a4820 *) &mUnk_120);
+    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     ((UnkStruct_020abcfc *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, &data_ov121_0218decc, &data_ov121_0218debc, &data_ov121_0218dedc, 0);
     mUnk_1d0.func_ov000_020a917c();
@@ -115,16 +115,16 @@ BOOL UnkStruct_0218dfbc::func_ov121_0218c9c0() {
     return TRUE;
 }
 
-BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+BOOL UnkStruct_020a4820::func_ov121_0218cc34(UnkStruct_020a4820 *b) {
     UnkStruct_0218dfbc *v2;
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    v2 = (UnkStruct_0218dfbc *) a->mUnk_04;
+    v2 = (UnkStruct_0218dfbc *) mUnk_04;
     if (v1->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v2->mUnk_5c.mUnk_08, (UnkStruct_02098c78 *) a, v1->mUnk_11e) != 0) {
+        if (func_ov000_02098dd8(v2->mUnk_5c.mUnk_08, (UnkStruct_02098c78 *) this, v1->mUnk_11e) != 0) {
             return TRUE;
         }
-        if (v2->func_ov000_02098a94((UnkStruct_02098c78 *) a, (UnkStruct_02098c78 *) b) != 0) {
-            a->mUnk_a6 = a->mUnk_a6 | 2;
+        if (v2->func_ov000_02098a94((UnkStruct_02098c78 *) this, (UnkStruct_02098c78 *) b) != 0) {
+            mUnk_a6 = mUnk_a6 | 2;
             return TRUE;
         }
         v1->func_v25(v2, 0, 0x4000, 0);
@@ -245,7 +245,7 @@ BOOL UnkStruct_0218dfbc::func_ov121_0218cd6c() {
 
 void UnkStruct_0218dfbc::func_ov121_0218d088() {
     s32 v1 = ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a805c();
-    u8 v2 = func_ov000_020a7fd4((UnkStruct_020a6c28 *) &mUnk_1d0);
+    u8 v2 = ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a7fd4();
     mUnk_c4 = data_ov121_0218defc[v1];
     s32 v3 = mUnk_08 & 3;
     if (v3 != 0) {

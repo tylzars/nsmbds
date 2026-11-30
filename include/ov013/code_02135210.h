@@ -25,11 +25,6 @@ struct Unk0204d66cA {
 typedef void (UnkStruct_021388a8::*Unk021388a8FnA)(UnkStruct_02039208 *);
 
 void func_0202000c(s32 a);
-void func_ov013_0213694c(UnkStruct_021388a8 *a);
-void func_ov013_021371c0(UnkStruct_021388a8 *a);
-void func_ov013_02137298(UnkStruct_021388a8 *a);
-void func_ov013_021372ac(UnkStruct_021388a8 *a);
-BOOL func_ov013_021376d8(UnkStruct_021388a8 *a);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s16 d, UnkStruct_02039208 *e, s32 f);
 
 extern Unk0213b414 data_ov013_0213b414;
