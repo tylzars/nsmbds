@@ -44,7 +44,7 @@ void UnkStruct_020c970c::func_ov129_020cbcd8() {
 }
 
 void UnkStruct_020c970c::func_ov129_020cbdb4() {
-    s32 v1 = 0;
+    void *v1 = 0;
     s32 v2 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) && (i == data_020887f0 || mUnk_8340 != 0)) {

@@ -143,7 +143,7 @@ void UnkStruct_020e41d4::func_ov129_020e46ec() {
             c -= 8;
             for (s32 j = v3; j < 3; j++) {
                 if (j >= a) {
-                    func_ov127_0209a2d8(data_ov129_0211bc44[1], c, d, v3);
+                    func_ov127_0209a2d8(data_ov129_0211bc44[1], c, d, NULL);
                 } else {
                     func_ov127_0209a024(data_ov129_0211bccc[b], c, d, -1, -1);
                 }

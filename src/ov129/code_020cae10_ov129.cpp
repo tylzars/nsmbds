@@ -154,8 +154,8 @@ s32 UnkStruct_020c970c::func_v3() {
 
 void UnkStruct_020c970c::func_ov129_020cb484() {
     s32 v1 = 0;
-    s32 v2 = 0;
-    s32 v3 = 0;
+    void *v2 = 0;
+    void *v3 = 0;
     s32 v4 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) && i != data_020887f0) {
