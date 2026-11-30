@@ -20,3 +20,8 @@ src/ov118/code_0218dd28_ov118.cpp:
 // provisional: file name and boundaries
 src/ov118/code_0218eef8_ov118.cpp:
     .text       start:0x0218eef8 end:0x0218f258
+
+// provisional: file name and boundaries
+src/ov118/code_0218f258_ov118.cpp:
+    .text       start:0x0218f258 end:0x0218fa70
+    .init       start:0x0218fb0c end:0x0218fbec
