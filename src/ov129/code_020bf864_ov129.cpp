@@ -10,7 +10,7 @@ void UnkStruct_020bba38::func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b) {
     func_ov129_020bf9e4(&v1);
 }
 
-void UnkStruct_020bf8a4::func_ov129_020bf8a4(Unk020bbb7cA *a) {
+void UnkStruct_020bf8a4::func_v0(Unk020bbb7cA *a) {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_00.mUnk_04;
     v1.mUnk_08 = a->mUnk_00.mUnk_08;

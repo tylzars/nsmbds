@@ -10,5 +10,4 @@ public:
     virtual void func_v1();
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
-    void func_ov129_020bf8a4(Unk020bbb7cA *a);
 };
