@@ -49,7 +49,11 @@ src/main/code_020017bc.cpp:
 
 // provisional: file name and boundaries
 src/main/code_020018ec.cpp:
-    .text       start:0x020018ec end:0x02003bf8
+    .text       start:0x020018ec end:0x020031f0
+
+// provisional: file name and boundaries
+src/main/code_020031f0.cpp:
+    .text       start:0x020031f0 end:0x02003bf8
 
 // provisional: file name and boundaries
 src/main/code_02003bf8.cpp:
