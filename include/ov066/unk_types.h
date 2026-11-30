@@ -111,6 +111,7 @@ public:
     BOOL func_ov066_02176198();
     Unk02020608 *func_ov066_02176930(s32 a, s32 *b, s32 *c);
     BOOL func_ov066_02177064();
+    BOOL func_ov066_02177260(s32 a);
     BOOL func_ov066_0217784c(s32 a);
     BOOL func_ov066_021779e4();
     void func_ov066_02177a40();
@@ -148,6 +149,7 @@ public:
 
 extern Unk02178b04Fn data_ov066_02178a68;
 extern Unk02178b04Fn data_ov066_02178a70;
+extern Unk02178b04Fn data_ov066_02178a78;
 extern Unk02178b04Fn data_ov066_02178a80;
 extern Unk02178b04Fn data_ov066_02178a88;
 extern Unk02178b04Fn data_ov066_02178a90;
@@ -155,6 +157,7 @@ extern Unk02178b04Fn data_ov066_02178a98;
 extern Unk02178b04Fn data_ov066_02178aa0;
 extern Unk02178b04Fn data_ov066_02178aa8;
 extern Unk02178b04Fn data_ov066_02178ab0;
+extern Unk02178b04Fn data_ov066_02178ab8;
 extern Unk02178b04Fn data_ov066_02178ac0;
 extern Unk02178b04Fn data_ov066_02178ac8;
 extern Unk02178b04Fn data_ov066_02178ad0;
