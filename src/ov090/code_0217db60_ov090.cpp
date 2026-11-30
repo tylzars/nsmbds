@@ -137,7 +137,7 @@ void UnkStruct_0217e0a8::func_ov090_0217df90(UnkStruct_02039208 *a, s32 b) {
     mUnk_1c.func_ov090_0217de10(&v1, b);
 }
 
-void UnkStruct_0217e0a8::func_ov090_0217e018(s32 a, s32 b) {
+void UnkStruct_0217e0a8::func_ov090_0217e018(s32 a, s32 b, s32 c) {
     mUnk_04.func_ov090_0217dd50(a >> 1, b);
     mUnk_1c.func_ov090_0217de58(a, 16, 0x20000, 0);
 }

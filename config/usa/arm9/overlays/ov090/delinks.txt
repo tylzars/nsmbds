@@ -8,3 +8,7 @@
 // provisional: file name and boundaries
 src/ov090/code_0217db60_ov090.cpp:
     .text       start:0x0217db60 end:0x0217f0cc
+
+// provisional: file name and boundaries
+src/ov090/code_0217f0cc_ov090.cpp:
+    .text       start:0x0217f0cc end:0x021804c0
