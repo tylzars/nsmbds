@@ -154,7 +154,7 @@ BOOL UnkStruct_020c3294::func_ov129_020c3130() {
     BOOL v2 = mUnk_9c.func_ov130_021252a4(v1, data_ov129_02121af8, 0, 0, 0);
     mUnk_84 = 0;
     if (data_ov129_021214c4 != 0) {
-        ((UnkStruct_ov129_0209ce28D *) data_ov129_021214c4)->func_ov127_0209ce28((Vec3 *) &mUnk_20.x, &mUnk_7c);
+        data_ov129_021214c4->func_ov127_0209ce28((Vec3 *) &mUnk_20.x, &mUnk_7c);
     }
     mUnk_68 = 0;
     func_0205a010(mUnk_9c.mUnk_58, 32767);

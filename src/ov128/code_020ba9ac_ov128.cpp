@@ -301,7 +301,7 @@ s32 UnkStruct_020bb4d0::func_v24() {
             data_ov127_020b6f48 = 0;
         }
         data_ov128_02104390 = &mUnk_2524[data_ov127_020b6f48];
-        func_ov127_0209d094(data_ov128_02104390);
+        data_ov128_02104390->func_ov127_0209d094();
         if (data_ov127_020b6f48 == 1) {
             func_ov128_020bbc00();
         } else {

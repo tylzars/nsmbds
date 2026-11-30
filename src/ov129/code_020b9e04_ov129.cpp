@@ -94,7 +94,7 @@ void UnkStruct_020b9ce0::func_v30() {
     func_02060d78(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
-    Unk021214c4 *a;
+    UnkStruct_0209ce28 *a;
     u8 v1 = data_020887f0;
     if (v1 == 255) {
         a = data_ov129_021214c4;
@@ -102,7 +102,7 @@ void UnkStruct_020b9ce0::func_v30() {
         a = &((UnkStruct_020b9ce0 *) data_ov129_021214c0)->mUnk_c8[v1 * 2];
     }
     data_ov129_021214c4 = a;
-    Unk021214c4 *b;
+    UnkStruct_0209ce28 *b;
     u8 v2 = data_020887f0;
     if (v2 == 255) {
         b = data_ov129_021214d4;

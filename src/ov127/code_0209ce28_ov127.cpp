@@ -72,7 +72,7 @@ void UnkStruct_0209ce28::func_ov127_0209d094() {
     func_02007238(&mUnk_00);
 }
 
-void UnkStruct_0209ce28::func_ov127_0209d2b8() {
+UnkStruct_0209ce28::UnkStruct_0209ce28() {
     mUnk_b8.x = 0;
     mUnk_b8.y = 0x1000;
     mUnk_b8.z = 0;

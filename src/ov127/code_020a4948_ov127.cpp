@@ -27,7 +27,7 @@ BOOL UnkStruct_020a4bb0::func_ov127_020a4948() {
     }
     mUnk_54 = 0;
     if (data_ov128_0210438c != 0) {
-        ((UnkStruct_0209ce28 *) data_ov128_0210438c)->func_ov127_0209ce28((Vec3 *) &mUnk_18.x, &mUnk_48);
+        data_ov128_0210438c->func_ov127_0209ce28((Vec3 *) &mUnk_18.x, &mUnk_48);
     }
     if (func_ov127_020a4948_inline(data_0208b61c->mUnk_0c, 0x15a)) {
         func_0205a010(mUnk_5c.mUnk_58, 0x7fff);

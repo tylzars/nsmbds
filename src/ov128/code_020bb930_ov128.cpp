@@ -29,7 +29,7 @@ void UnkStruct_020bb4d0::func_v36() {
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT &= 0xffcfffef;
     data_ov128_02104390 = mUnk_2524;
-    data_ov128_0210438c = (Unk0210438c *) mUnk_2524;
+    data_ov128_0210438c = mUnk_2524;
     data_ov128_0210439c = &mUnk_2524[1];
 }
 

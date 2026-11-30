@@ -531,11 +531,10 @@ extern Unk020b865c *data_ov127_020b865c;
 
 extern s32 data_ov127_020b8660;
 
-typedef struct Unk0210438c Unk0210438c;
-extern Unk0210438c *data_ov128_0210438c;
 
-typedef struct Unk02104390 Unk02104390;
-extern Unk02104390 *data_ov128_02104390;
+class UnkStruct_0209ce28;
+extern UnkStruct_0209ce28 *data_ov128_0210438c;
+extern UnkStruct_0209ce28 *data_ov128_02104390;
 
 extern s32 data_ov130_021395f4;
 

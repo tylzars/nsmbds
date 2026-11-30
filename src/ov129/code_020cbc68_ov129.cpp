@@ -93,7 +93,7 @@ void UnkStruct_020c970c::func_ov129_020cbed0() {
 }
 
 s32 UnkStruct_020c970c::func_v9() {
-    ((UnkStruct_ov129_0209ce28D *) ((u8 *) this + 0xc0))->func_ov127_0209dc5c();
+    mUnk_c0.func_ov127_0209dc5c();
     mUnk_97c.func_ov127_0209e8bc();
     func_ov129_020cbca4();
     mUnk_820c.func_ov129_020bc9b0();

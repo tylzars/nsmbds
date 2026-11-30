@@ -24,10 +24,10 @@ extern "C" void func_01ffb74c(MtxFx33 *a, s32 b, s32 c);
 
 class UnkStruct_0209ce28 {
 public:
+    UnkStruct_0209ce28();
     void func_ov127_0209ce28(Vec3 *a, s16 *b);
     void func_ov127_0209cf5c(Vec3 *a, s32 *b, s32 *c);
     void func_ov127_0209d094();
-    void func_ov127_0209d2b8();
     void func_ov127_0209dc5c();
     void func_ov127_0209f7d4();
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_0209fd20_ov127.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020b8920_ov129.h"
 #include "main/code_0200a234.h"
@@ -19,18 +20,6 @@
 
 class UnkStruct_020bf710;
 typedef void (UnkStruct_020bf710::*Unk020bf710Fn)();
-
-class UnkStruct_0209fd28D {
-public:
-    UnkStruct_0209fd28D();
-    virtual UnkStruct_02039208 *func_v0() = 0;
-    virtual UnkStruct_02039208 *func_v1() = 0;
-    virtual BOOL func_v2() = 0;
-    virtual s32 func_v3();
-
-    /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ u16 mUnk_14;
-};
 
 class UnkStruct_ov129_02125378D {
 public:
@@ -51,7 +40,7 @@ public:
     /* a4 */ u8 pad_a4[0x8];
 };
 
-class UnkStruct_020bf710 : public UnkStruct_0209fd28D {
+class UnkStruct_020bf710 : public UnkStruct_0209fd28 {
 public:
     virtual UnkStruct_02039208 *func_v0();
     virtual UnkStruct_02039208 *func_v1();
@@ -141,7 +130,6 @@ extern u16 data_ov129_02118740;
 extern u16 data_ov129_0211873c;
 extern s32 *data_ov129_021219f8;
 extern s32 data_ov129_02121a20;
-extern UnkStruct_0209fd28D *data_ov127_020b8714[];
 extern s32 data_ov127_020b8630;
 
 void func_ov127_0209a1a8(void *a, s32 b, s32 c, s32 d, s32 e, void *f);

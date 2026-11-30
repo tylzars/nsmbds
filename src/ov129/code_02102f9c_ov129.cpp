@@ -13,16 +13,16 @@ void UnkStruct_02105e3c::func_ov129_02102f9c(s32 a, s32 *b) {
     v1.mUnk_00 = data_020391e8;
 }
 
-static inline void func_ov129_0210302c_inline(Unk021214c4 *p, s32 a, s32 b, s32 c) {
-    p->mUnk_a0 = a;
-    p->mUnk_a4 = b;
-    p->mUnk_a8 = c;
+static inline void func_ov129_0210302c_inline(UnkStruct_0209ce28 *p, s32 a, s32 b, s32 c) {
+    p->mUnk_a0.x = a;
+    p->mUnk_a0.y = b;
+    p->mUnk_a0.z = c;
 }
 
-static inline void func_ov129_0210302c_inline2(Unk021214c4 *p, s32 a, s32 b, s32 c) {
-    p->mUnk_ac = a;
-    p->mUnk_b0 = b;
-    p->mUnk_b4 = c;
+static inline void func_ov129_0210302c_inline2(UnkStruct_0209ce28 *p, s32 a, s32 b, s32 c) {
+    p->mUnk_ac.x = a;
+    p->mUnk_ac.y = b;
+    p->mUnk_ac.z = c;
 }
 
 void UnkStruct_02105e3c::func_ov129_0210302c() {
