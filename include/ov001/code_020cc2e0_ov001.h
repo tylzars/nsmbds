@@ -25,5 +25,6 @@ public:
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 mUnk_7c;
     /* 7d */ u8 mUnk_7d;
-    /* 7e */ u8 pad_7e[2];
+    /* 7e */ u8 mUnk_7e;
+    /* 7f */ u8 pad_7f;
 };
