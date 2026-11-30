@@ -82,15 +82,24 @@ public:
     virtual void func_v62(UnkStruct_02039208 *a);
 };
 
+struct Unk021727e0A {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+};
+
 struct Unk0217472cA {
     u16 func_ov059_02172d98(s32 a);
     void func_ov059_021726c0(UnkStruct_02039208 *a);
     s32 func_ov059_0217277c(s32 a);
     void func_ov059_021727e0(s32 a);
 
-    /* 00 */ u8 pad_00[0x30];
+    /* 00 */ Unk021727e0A mUnk_00;
+    /* 08 */ Unk021727e0A mUnk_08;
+    /* 10 */ Unk021727e0A mUnk_10;
+    /* 18 */ Unk021727e0A mUnk_18;
+    /* 20 */ u8 pad_20[0x10];
     /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
+    /* 34 */ s16 mUnk_34;
     /* 36 */ u8 pad_36[2];
 };
 

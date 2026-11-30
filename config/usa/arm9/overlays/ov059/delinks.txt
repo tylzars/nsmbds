@@ -8,6 +8,10 @@ src/ov059/code_021726c0_ov059.cpp:
     .text       start:0x021726c0 end:0x021727e0
 
 // provisional: file name and boundaries
+src/ov059/code_021727e0_ov059.cpp:
+    .text       start:0x021727e0 end:0x02172d98
+
+// provisional: file name and boundaries
 src/ov059/code_02172d98.cpp:
     .text       start:0x02172d98 end:0x021737e0
 
