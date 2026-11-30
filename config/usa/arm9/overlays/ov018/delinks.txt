@@ -9,6 +9,10 @@ src/ov018/code_0212f900_ov018.cpp:
     .text       start:0x0212f900 end:0x021303c4
 
 // provisional: file name and boundaries
+src/ov018/code_021303c4_ov018.cpp:
+    .text       start:0x021303c4 end:0x02130b64
+
+// provisional: file name and boundaries
 src/ov018/code_02130b64_ov018.cpp:
     .text       start:0x02130b64 end:0x021313b8
 
