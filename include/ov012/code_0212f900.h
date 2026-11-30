@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_020cd7e0.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200ce10.h"
@@ -114,19 +115,19 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
 };
 
-class UnkStruct_021320d0 : public UnkStruct_ov012_020cee34B {
+class UnkStruct_021320d0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_021320d0() {
         func_ov000_020a4868(mUnk_5dc);
         func_ov000_020a4868(mUnk_68c);
     }
     virtual ~UnkStruct_021320d0();
-    virtual BOOL func_ov012_0212fdc4();
-    virtual BOOL func_ov012_0212f9d0();
-    virtual BOOL func_ov012_0212fcac();
-    virtual BOOL func_ov012_0212fa0c();
-    virtual void func_ov012_0212fa08();
-    virtual BOOL func_ov012_0212ffa8();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v15();
     BOOL func_ov012_021300bc();
     BOOL func_ov012_02130104();
     BOOL func_ov012_021301e0();
@@ -136,7 +137,6 @@ public:
     void func_ov012_021306ec();
     BOOL func_ov012_02130734(Unk021320d0Fn *a);
 
-    /* 49c */ u8 pad_49c[0x20];
     /* 4bc */ Unk021320d0Fn *mUnk_4bc;
     /* 4c0 */ UnkStruct_02019948 mUnk_4c0;
     /* 550 */ UnkStruct_02039208 mUnk_550;
@@ -158,23 +158,20 @@ public:
     /* 75b */ s8 mUnk_75b;
 };
 
-class UnkStruct_02132200 : public UnkStruct_ov012_020cee34B {
+class UnkStruct_02132200 : public UnkStruct_020ce83c {
 public:
     virtual ~UnkStruct_02132200();
-    virtual BOOL func_ov012_02130b98();
-    virtual BOOL func_ov012_02130a44();
-    virtual BOOL func_ov012_02130a50();
-    virtual void func_ov012_02130a4c();
-    virtual BOOL func_ov012_02130d0c();
-    virtual BOOL func_ov012_02130b78();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
     BOOL func_ov012_02130d84();
     BOOL func_ov012_02130dc0();
     void func_ov012_02130dc8();
     BOOL func_ov012_02130e10(Unk02132200Fn *a);
 
-    /* 49c */ u8 mUnk_49c;
-    /* 49d */ u8 mUnk_49d;
-    /* 49e */ u8 pad_49e[2];
     /* 4a0 */ Unk02132200Fn *mUnk_4a0;
     /* 4a4 */ u8 mUnk_4a4;
     /* 4a5 */ s8 mUnk_4a5;
