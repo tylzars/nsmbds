@@ -12,9 +12,9 @@ BOOL Unk02020608::func_ov010_0211e024(s32 b) {
             switch (b) {
                 case 3: {
                     mUnk_b68 = 0;
-                    s32 v1 = mUnk_5c.mUnk_08;
-                    s32 v2 = mUnk_5c.mUnk_0c;
-                    s32 v3 = mUnk_5c.mUnk_04;
+                    s32 v1 = mUnk_5c.y;
+                    s32 v2 = mUnk_5c.z;
+                    s32 v3 = mUnk_5c.x;
                     d = v1 + 0x10000;
                     mUnk_930.x = v3;
                     mUnk_930.y = d;
@@ -25,9 +25,9 @@ BOOL Unk02020608::func_ov010_0211e024(s32 b) {
 
                 case 2: {
                     mUnk_b68 = 0;
-                    s32 v4 = mUnk_5c.mUnk_08;
-                    s32 v5 = mUnk_5c.mUnk_0c;
-                    s32 v6 = mUnk_5c.mUnk_04;
+                    s32 v4 = mUnk_5c.y;
+                    s32 v5 = mUnk_5c.z;
+                    s32 v6 = mUnk_5c.x;
                     c = v4 + 0x10000;
                     mUnk_930.x = v6;
                     mUnk_930.y = c;
@@ -38,9 +38,9 @@ BOOL Unk02020608::func_ov010_0211e024(s32 b) {
 
                 case 1: {
                     mUnk_b68 = 0;
-                    s32 v7 = mUnk_5c.mUnk_08;
-                    s32 v8 = mUnk_5c.mUnk_0c;
-                    s32 v9 = mUnk_5c.mUnk_04;
+                    s32 v7 = mUnk_5c.y;
+                    s32 v8 = mUnk_5c.z;
+                    s32 v9 = mUnk_5c.x;
                     f = v7 + 0x20000;
                     mUnk_930.x = v9;
                     mUnk_930.y = f;
@@ -51,9 +51,9 @@ BOOL Unk02020608::func_ov010_0211e024(s32 b) {
 
                 default: {
                     mUnk_b68 = 0;
-                    s32 v10 = mUnk_5c.mUnk_08;
-                    s32 v11 = mUnk_5c.mUnk_0c;
-                    s32 v12 = mUnk_5c.mUnk_04;
+                    s32 v10 = mUnk_5c.y;
+                    s32 v11 = mUnk_5c.z;
+                    s32 v12 = mUnk_5c.x;
                     e = v10 + 0x20000;
                     mUnk_930.x = v12;
                     mUnk_930.y = e;
@@ -96,8 +96,8 @@ BOOL Unk02020608::func_ov010_0211e024(s32 b) {
 void Unk02020608::func_ov010_0211e234() {
     mUnk_77c &= ~8;
     mUnk_780 |= 1;
-    mUnk_5c.mUnk_0c = -0x80000;
-    mUnk_5c.mUnk_08 -= 0x2000;
+    mUnk_5c.z = -0x80000;
+    mUnk_5c.y -= 0x2000;
 }
 
 BOOL Unk02020608::func_ov010_0211e268(s32 b) {
@@ -118,7 +118,7 @@ BOOL Unk02020608::func_ov010_0211e268(s32 b) {
         mUnk_cc.mUnk_04 = 0;
         mUnk_cc.mUnk_08 = 0;
         mUnk_d8 = 0;
-        mUnk_5c.mUnk_0c = -0x80000;
+        mUnk_5c.z = -0x80000;
         mUnk_a0 = 0;
         mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
         func_ov011_0212b838(0x16a, &mUnk_5c);
@@ -179,7 +179,7 @@ BOOL Unk02020608::func_ov010_0211e44c() {
         mUnk_cc.mUnk_04 = 0;
         mUnk_cc.mUnk_08 = 0;
         mUnk_d8 = 0;
-        mUnk_5c.mUnk_0c = -0x80000;
+        mUnk_5c.z = -0x80000;
         mUnk_a0 = 0;
         mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
         func_ov011_0212b838(0x16a, &mUnk_5c);

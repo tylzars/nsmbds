@@ -109,16 +109,16 @@ BOOL func_02012038(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e) {
         return 0;
     }
     if (c != NULL) {
-        if (c->mUnk_0c == 0x76543210) {
-            f[0] = c->mUnk_04;
-            f[1] = c->mUnk_08;
+        if (c->z == 0x76543210) {
+            f[0] = c->x;
+            f[1] = c->y;
         } else {
             s32 g = data_02085aa4;
 
             if (g == -1) {
-                f[0] = (c->mUnk_04 - data_020cae1c[data_02085a7c]) >> 12;
+                f[0] = (c->x - data_020cae1c[data_02085a7c]) >> 12;
             } else {
-                s32 h = c->mUnk_04 & g;
+                s32 h = c->x & g;
                 s32 i = data_020cae1c[data_02085a7c];
 
                 if (i > h) {
@@ -126,7 +126,7 @@ BOOL func_02012038(u32 a, u32 b, UnkStruct_02039208 *c, s32 d, s32 e) {
                 }
                 f[0] = (h - i) >> 12;
             }
-            f[1] = -(c->mUnk_08 + data_020cad94[data_02085a7c]) >> 12;
+            f[1] = -(c->y + data_020cad94[data_02085a7c]) >> 12;
         }
         if (f[0] < data_02088ba4[0]) {
             return 0;

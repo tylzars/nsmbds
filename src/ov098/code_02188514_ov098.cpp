@@ -12,10 +12,10 @@ s32 UnkStruct_0218972c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_5c.mUnk_0c = 0x100000;
-    mUnk_f0 = 0x1000;
-    mUnk_f4 = 0x1000;
-    mUnk_f8 = 0x1000;
+    mUnk_5c.z = 0x100000;
+    mUnk_ec.x = 0x1000;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0x1000;
     Unk02188514A v1 = *(Unk02188514A *) &mUnk_08;
     mUnk_7ac = (u8) v1.mUnk_1c << 15;
     if (mUnk_7ac == 0) {

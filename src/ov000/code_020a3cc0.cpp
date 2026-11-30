@@ -5,16 +5,16 @@ BOOL UnkStruct_02098c78::func_ov000_020a3cc0(UnkStruct_02098c78 *a) {
     UnkStruct_020986e0 *c = a->mUnk_04;
     s32 *i = &mUnk_14;
     s32 *h = &a->mUnk_14;
-    s32 d = i[0] + b->mUnk_5c.mUnk_04;
-    s32 e = h[0] + c->mUnk_5c.mUnk_04;
+    s32 d = i[0] + b->mUnk_5c.x;
+    s32 e = h[0] + c->mUnk_5c.x;
     if (d + i[2] < e + h[2]) {
         return FALSE;
     }
     if (d - i[2] > e - h[2]) {
         return FALSE;
     }
-    s32 f = i[1] + b->mUnk_5c.mUnk_08;
-    s32 g = h[1] + c->mUnk_5c.mUnk_08;
+    s32 f = i[1] + b->mUnk_5c.y;
+    s32 g = h[1] + c->mUnk_5c.y;
     if (f + i[3] < g + h[3]) {
         return FALSE;
     }

@@ -20,17 +20,17 @@ void UnkStruct_02184390::func_ov090_02184520(UnkStruct_021854d4 *a) {
     UnkStruct_02039208 *v5 = &a->mUnk_414;
     s32 v3;
     for (v3 = 0; v3 < 3; v3++) {
-        s32 v6 = v5->mUnk_04 + mUnk_00.mUnk_04;
-        s32 v7 = v5->mUnk_0c + mUnk_00.mUnk_0c;
-        s32 v8 = v5->mUnk_08 + mUnk_00.mUnk_08;
-        a->mUnk_5c.mUnk_04 = v6;
-        a->mUnk_5c.mUnk_08 = v8;
-        a->mUnk_5c.mUnk_0c = v7;
+        s32 v6 = v5->x + mUnk_00.x;
+        s32 v7 = v5->z + mUnk_00.z;
+        s32 v8 = v5->y + mUnk_00.y;
+        a->mUnk_5c.x = v6;
+        a->mUnk_5c.y = v8;
+        a->mUnk_5c.z = v7;
         mUnk_14[v3].func_v2();
     }
-    a->mUnk_5c.mUnk_04 = v1.mUnk_04;
-    a->mUnk_5c.mUnk_08 = v1.mUnk_08;
-    a->mUnk_5c.mUnk_0c = v1.mUnk_0c;
+    a->mUnk_5c.x = v1.x;
+    a->mUnk_5c.y = v1.y;
+    a->mUnk_5c.z = v1.z;
 }
 
 void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
@@ -44,12 +44,12 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
     UnkStruct_02039208 *v5 = &a->mUnk_414;
     s32 v3;
     for (v3 = 0; v3 < 3; v3++) {
-        s32 v9 = v5->mUnk_04 + mUnk_00.mUnk_04;
-        s32 v10 = v5->mUnk_0c + mUnk_00.mUnk_0c;
-        s32 v11 = v5->mUnk_08 + mUnk_00.mUnk_08;
-        a->mUnk_5c.mUnk_04 = v9;
-        a->mUnk_5c.mUnk_08 = v11;
-        a->mUnk_5c.mUnk_0c = v10;
+        s32 v9 = v5->x + mUnk_00.x;
+        s32 v10 = v5->z + mUnk_00.z;
+        s32 v11 = v5->y + mUnk_00.y;
+        a->mUnk_5c.x = v9;
+        a->mUnk_5c.y = v11;
+        a->mUnk_5c.z = v10;
         {
             UnkStruct_020391e8 v6;
             v6.mUnk_04 = v2[v3].mUnk_04;
@@ -61,9 +61,9 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
         }
         mUnk_14[v3].func_0201c080();
     }
-    a->mUnk_5c.mUnk_04 = v1.mUnk_04;
-    a->mUnk_5c.mUnk_08 = v1.mUnk_08;
-    a->mUnk_5c.mUnk_0c = v1.mUnk_0c;
+    a->mUnk_5c.x = v1.x;
+    a->mUnk_5c.y = v1.y;
+    a->mUnk_5c.z = v1.z;
 }
 
 void UnkStruct_02184390::func_ov090_02184788() {
@@ -113,9 +113,9 @@ void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
         v5 = v5 + MUL_FIXED12_ROUNDED(v10, 0xc800);
         v6 = v6 + MUL_FIXED12_ROUNDED(v9, 0xc800);
         if (v7 == 7) {
-            a->mUnk_04 = v5;
-            a->mUnk_08 = v6;
-            a->mUnk_0c = v4;
+            a->x = v5;
+            a->y = v6;
+            a->z = v4;
         }
         s32 v11 = data_02080304[((u16) v8 >> 4) * 2];
         s32 v12 = data_02080304[((u16) v8 >> 4) * 2 + 1];

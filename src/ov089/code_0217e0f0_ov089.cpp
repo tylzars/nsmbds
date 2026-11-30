@@ -35,9 +35,9 @@ s32 UnkStruct_0217fbb4::func_v0() {
     }
     mUnk_3b4 = 1;
     u32 v1 = mUnk_08;
-    mUnk_f0 = 0x1000;
-    mUnk_f4 = 0x1000;
-    mUnk_f8 = 0x1000;
+    mUnk_ec.x = 0x1000;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0x1000;
     mUnk_9c.mUnk_08 = 0;
     mUnk_484.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
     mUnk_484.mUnk_50 = 1;
@@ -53,10 +53,10 @@ s32 UnkStruct_0217fbb4::func_v0() {
 }
 
 void UnkStruct_0217fbb4::func_ov089_0217e3c0() {
-    func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
+    func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3((Vec3 *) &mUnk_f0);
+    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
 }
 
 void UnkStruct_0217fbb4::func_ov089_0217e42c() {}
@@ -130,7 +130,7 @@ BOOL UnkStruct_0217fbb4::func_ov089_0217e670() {
     while (v1 != 0) {
         UnkStruct_020986e0 *v4 = v1->mUnk_04;
         if (v4->mUnk_11c == 1) {
-            if (v4->mUnk_5c.mUnk_04 < mUnk_5c.mUnk_04) {
+            if (v4->mUnk_5c.x < mUnk_5c.x) {
                 v3 = v3 + 2;
             } else {
                 v3 = v3 - 2;

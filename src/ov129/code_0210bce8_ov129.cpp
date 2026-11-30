@@ -99,12 +99,12 @@ void func_ov129_0210c17c(Unk0210c164A *a) {
 void UnkStruct_02039208::func_ov129_0210c200() {
     u32 v1;
     {
-        UnkStruct_02039208 v2(mUnk_04, mUnk_08, mUnk_0c);
+        UnkStruct_02039208 v2(x, y, z);
         v1 = func_02022890(0, 4, v2, 0, 0, 0, 0);
     }
     u32 v3;
     {
-        UnkStruct_02039208 v4(mUnk_04, mUnk_08, mUnk_0c);
+        UnkStruct_02039208 v4(x, y, z);
         v3 = func_02022890(0, 5, v4, 0, 0, 0, 0);
     }
     Unk02021bf0 *v5 = func_02022a04(v1);
@@ -146,8 +146,8 @@ void func_ov129_0210c3cc(s32 a, Unk0210926cA *b, UnkStruct_02039208 *c) {
 
 void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b) {
     UnkStruct_02039208 v1 = *a;
-    s32 v2 = v1.mUnk_08;
-    s32 v3 = v1.mUnk_04;
+    s32 v2 = v1.y;
+    s32 v3 = v1.x;
     s32 v4 = data_ov129_0211b5ac;
     s32 c;
     c = (-v2 >> 12) - (v4 >> 1);
@@ -159,9 +159,9 @@ void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b) {
 // str ip, [r1, #4] before ldr r2, [r2] vs str r2, [r1, #4] after rsb r0, r0, #0; mov r3, #0 with str r3, [r1, #12] vs
 // mov r0, #0 with str r0, [r1, #12]; size 0x48 vs 0x50
 void Unk0210926cA::func_ov129_0210c440(UnkStruct_02039208 *b) {
-    b->mUnk_04 = (mUnk_00 - 128) << 12;
-    b->mUnk_08 = -(s16) (mUnk_02 + ((data_ov129_0211b5ac << 15) >> 16)) << 12;
-    b->mUnk_0c = 0;
+    b->x = (mUnk_00 - 128) << 12;
+    b->y = -(s16) (mUnk_02 + ((data_ov129_0211b5ac << 15) >> 16)) << 12;
+    b->z = 0;
 }
 
 void func_ov129_0210c490(s32 a, Unk0210926cA *b) {
@@ -257,7 +257,7 @@ s32 UnkStruct_021087ac::func_v9() {
         func_02045808((Unk02039208 *) &v3, -0x2000);
         func_02045760((Unk02039208 *) &v3, -0x1000);
     }
-    func_020580c4(0, (s16) v3.mUnk_04, (s16) v3.mUnk_08, (s16) v3.mUnk_0c);
+    func_020580c4(0, (s16) v3.x, (s16) v3.y, (s16) v3.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf8f0();
     func_ov129_02109678();

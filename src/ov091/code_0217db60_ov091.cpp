@@ -13,11 +13,11 @@ UnkStruct_0217e348::~UnkStruct_0217e348() {}
 s32 UnkStruct_0217e228::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
-    s32 v3 = mUnk_5c.mUnk_0c;
+    s32 v3 = mUnk_5c.z;
     s32 v5 = 0;
     s32 *v4 = mUnk_3f4;
-    s32 v2 = mUnk_5c.mUnk_08;
-    s32 v1 = mUnk_5c.mUnk_04;
+    s32 v2 = mUnk_5c.y;
+    s32 v1 = mUnk_5c.x;
     reg_G3_MTX_TRANS = v1;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v3;

@@ -3,9 +3,9 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
-    s32 v1 = b->mUnk_0c;
-    s32 v2 = b->mUnk_08;
-    s32 v3 = b->mUnk_04;
+    s32 v1 = b->z;
+    s32 v2 = b->y;
+    s32 v3 = b->x;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v1;
@@ -87,14 +87,14 @@ void Unk0217199c::func_ov054_0216621c(s32 b, u32 c) {
 
 void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {
     UnkStruct_02039208 v1;
-    v1.mUnk_04 = b->mUnk_04;
-    v1.mUnk_08 = b->mUnk_08;
-    v1.mUnk_0c = b->mUnk_0c;
-    v1.mUnk_04 &= -0x10000;
+    v1.x = b->x;
+    v1.y = b->y;
+    v1.z = b->z;
+    v1.x &= -0x10000;
     UnkStruct_02039208 v2 = v1;
     func_ov000_020a04c0(&v2, 0, 1);
     if (data_02085a98 == 1) {
-        v2.mUnk_04 = -0x10000;
+        v2.x = -0x10000;
     }
     func_ov054_02166328(&v1, &v2);
     func_ov054_02166594();
@@ -103,16 +103,16 @@ void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {
 
 void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
     func_02066e98(0, (u32 *) &mUnk_8c0, 0x380);
-    func_ov054_021665f0(c->mUnk_04 + mUnk_c74);
+    func_ov054_021665f0(c->x + mUnk_c74);
     Unk0217199cA *v1 = &mUnk_000[0];
     Unk0217199cB *v9 = &mUnk_8c0;
     do {
         BOOL v10 = v1->mUnk_100 == data_ov054_021703e4;
         if (v10 == 0) {
-            UnkStruct_02039208 v2(v1->mUnk_108, b->mUnk_08, b->mUnk_0c);
+            UnkStruct_02039208 v2(v1->mUnk_108, b->y, b->z);
             func_ov000_020a04c0(&v2, 0, 1);
-            v2.mUnk_04 -= c->mUnk_04;
-            s32 v3 = v2.mUnk_04 >> 13;
+            v2.x -= c->x;
+            s32 v3 = v2.x >> 13;
             s32 v5 = 0;
             s32 v4 = v1->mUnk_000[(v1->mUnk_115 - 1) & 0x3f];
             if ((u32) v3 < 0xe0) {

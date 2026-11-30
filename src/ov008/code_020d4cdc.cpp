@@ -50,16 +50,16 @@ void UnkStruct_020d2264::func_ov008_020d4e34() {
     UnkStruct_02039208 v2;
     switch (mUnk_221c) {
         case 0: {
-            v1.mUnk_04 = data_ov008_020ee3e8;
-            v1.mUnk_08 = data_ov008_020ee3dc;
-            v1.mUnk_0c = mUnk_20e4;
-            v2.mUnk_04 = mUnk_20e8;
-            v2.mUnk_08 = mUnk_20f0;
-            v2.mUnk_0c = mUnk_20ec;
-            s32 a = func_02044120((Unk02044120 *) &v1, (Unk02044120 *) &v2, mUnk_1ed4.mUnk_04, mUnk_1ed4.mUnk_08, mUnk_1ed4.mUnk_0c);
-            data_ov008_020ee3e8 = v1.mUnk_04;
-            data_ov008_020ee3dc = v1.mUnk_08;
-            mUnk_20e4 = v1.mUnk_0c;
+            v1.x = data_ov008_020ee3e8;
+            v1.y = data_ov008_020ee3dc;
+            v1.z = mUnk_20e4;
+            v2.x = mUnk_20e8;
+            v2.y = mUnk_20f0;
+            v2.z = mUnk_20ec;
+            s32 a = func_02044120((Unk02044120 *) &v1, (Unk02044120 *) &v2, mUnk_1ed4.x, mUnk_1ed4.y, mUnk_1ed4.z);
+            data_ov008_020ee3e8 = v1.x;
+            data_ov008_020ee3dc = v1.y;
+            mUnk_20e4 = v1.z;
             if (a == 0) {
                 for (s32 b = 0; b < 2; b++) {
                     mUnk_2258[b].mUnk_00 = 0;
@@ -102,16 +102,16 @@ void UnkStruct_020d2264::func_ov008_020d4e34() {
             }
             break;
         case 5: {
-            v1.mUnk_04 = data_ov008_020ee3e8;
-            v1.mUnk_08 = data_ov008_020ee3dc;
-            v1.mUnk_0c = mUnk_20e4;
-            v2.mUnk_04 = mUnk_1e1c.mUnk_04;
-            v2.mUnk_08 = 0x1000;
-            v2.mUnk_0c = 0;
-            s32 a = func_02044120((Unk02044120 *) &v1, (Unk02044120 *) &v2, mUnk_1ed4.mUnk_04, mUnk_1ed4.mUnk_08, mUnk_1ed4.mUnk_0c);
-            data_ov008_020ee3e8 = v1.mUnk_04;
-            data_ov008_020ee3dc = v1.mUnk_08;
-            mUnk_20e4 = v1.mUnk_0c;
+            v1.x = data_ov008_020ee3e8;
+            v1.y = data_ov008_020ee3dc;
+            v1.z = mUnk_20e4;
+            v2.x = mUnk_1e1c.x;
+            v2.y = 0x1000;
+            v2.z = 0;
+            s32 a = func_02044120((Unk02044120 *) &v1, (Unk02044120 *) &v2, mUnk_1ed4.x, mUnk_1ed4.y, mUnk_1ed4.z);
+            data_ov008_020ee3e8 = v1.x;
+            data_ov008_020ee3dc = v1.y;
+            mUnk_20e4 = v1.z;
             if (a == 0) {
                 if (func_ov008_020d2c90() == 0) {
                     if (func_ov008_020d2cf8() == 0) {

@@ -340,9 +340,9 @@ void UnkStruct_020ea010::func_ov010_020f4370() {
 void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, u16 e) {
     s16 v1;
     s16 v2;
-    s32 v3 = b->mUnk_0c;
-    s32 v4 = b->mUnk_08;
-    s32 v5 = b->mUnk_04;
+    s32 v3 = b->z;
+    s32 v4 = b->y;
+    s32 v5 = b->x;
     s32 f;
     *((vu32 *) 0x04000470) = v5;
     *((vu32 *) 0x04000470) = v4;

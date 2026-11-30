@@ -62,9 +62,9 @@ s32 UnkStruct_020e67ec::func_v0() {
     } else if ((s32) data_ov008_020ee3c4 > func_ov008_020ce184(b)) {
         data_ov008_020ee3c4 = (Unk020ee3c4 *) func_ov008_020ce184(b);
     }
-    data_ov008_020ee48c.mUnk_04 = (s32) data_ov008_020ee3c4;
-    data_ov008_020ee48c.mUnk_08 = 0;
-    data_ov008_020ee48c.mUnk_0c = 0;
+    data_ov008_020ee48c.x = (s32) data_ov008_020ee3c4;
+    data_ov008_020ee48c.y = 0;
+    data_ov008_020ee48c.z = 0;
     if ((u16) (data_02088c3c.mUnk_00[b] & 1) == 0) {
         data_02088c3c.mUnk_00[b] |= 1;
         for (i = 0; i < 2; i++) {

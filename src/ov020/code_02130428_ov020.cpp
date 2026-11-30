@@ -202,11 +202,11 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, Unk02020608 *a) {
         return;
     }
     if (func_ov020_02130a54_inline(a->mUnk_11c, 2)) {
-        s32 b = ((e->mUnk_870[0].mUnk_04 + e->mUnk_870[1].mUnk_04) >> 1) + e->mUnk_5c.mUnk_04;
+        s32 b = ((e->mUnk_870[0].mUnk_04 + e->mUnk_870[1].mUnk_04) >> 1) + e->mUnk_5c.x;
         if (e->mUnk_8b8 != 0) {
             b += e->mUnk_8a0;
         }
-        if (a->mUnk_5c.mUnk_04 < b) {
+        if (a->mUnk_5c.x < b) {
             ((UnkStruct_020986e0 *) a)->mUnk_2bf |= 2;
         } else {
             ((UnkStruct_020986e0 *) a)->mUnk_2bf |= 1;
@@ -217,8 +217,8 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, Unk02020608 *a) {
         return;
     }
     s32 c = e->mUnk_870[0].mUnk_04 + e->mUnk_870[1].mUnk_04;
-    c = e->mUnk_5c.mUnk_04 + (c >> 1);
-    s32 d = a->mUnk_5c.mUnk_04;
+    c = e->mUnk_5c.x + (c >> 1);
+    s32 d = a->mUnk_5c.x;
     if (e->mUnk_8b8 != 0) {
         c += e->mUnk_8a0;
     }

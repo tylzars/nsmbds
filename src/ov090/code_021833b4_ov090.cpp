@@ -77,17 +77,17 @@ s32 UnkStruct_02185364::func_v0() {
     u32 v3 = (v1 & 7) + 1;
     if (v2 != 1) {
         if (v2 == 2) {
-            mUnk_5c.mUnk_04 = mUnk_5c.mUnk_04 + 0x8000;
+            mUnk_5c.x = mUnk_5c.x + 0x8000;
         }
     } else {
-        mUnk_5c.mUnk_04 = mUnk_5c.mUnk_04 - 0x8000;
+        mUnk_5c.x = mUnk_5c.x - 0x8000;
     }
     s32 v4 = (v3 << 16) + 0x4000;
-    mUnk_5c.mUnk_08 = mUnk_5c.mUnk_08 - v4;
-    mUnk_5e4.mUnk_04 = mUnk_5c.mUnk_04;
-    mUnk_5e4.mUnk_08 = mUnk_5c.mUnk_08;
-    mUnk_5e4.mUnk_0c = mUnk_5c.mUnk_0c;
-    mUnk_5e4.mUnk_08 = mUnk_5e4.mUnk_08 + (v4 >> 1);
+    mUnk_5c.y = mUnk_5c.y - v4;
+    mUnk_5e4.x = mUnk_5c.x;
+    mUnk_5e4.y = mUnk_5c.y;
+    mUnk_5e4.z = mUnk_5c.z;
+    mUnk_5e4.y = mUnk_5e4.y + (v4 >> 1);
     s32 v5 = 0x34000;
     s32 v6 = -0x34000;
     u32 v7 = 2;

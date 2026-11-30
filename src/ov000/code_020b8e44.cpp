@@ -518,7 +518,7 @@ void Unk020bbbdcA::func_ov000_020b9e10(s32 b, UnkStruct_02039208 *c, s32 d) {
                     x = func_ov000_020ae50c((s32) this, x, 0x800);
                 }
             } else {
-                y = (c->mUnk_04 & -0x200) >> 1;
+                y = (c->x & -0x200) >> 1;
                 if (y < 0) {
                     if (x > -0x20000) {
                         if (x > 0) {
@@ -635,20 +635,20 @@ s32 UnkStruct_020b5ad8::func_ov000_020ba1b4(u8 *b, s32 c, s32 d) {
     if (x != 0) {
         y = x;
     }
-    if (v.mUnk_04 <= y) {
+    if (v.x <= y) {
         *q = 1;
-        c = c + func_01ffc9c0(y - v.mUnk_04, data_ov000_020cadb4[d]);
+        c = c + func_01ffc9c0(y - v.x, data_ov000_020cadb4[d]);
         if (data_ov000_020cadb4[d] < 0x1000) {
             c = (c + 0xfff) & -0x1000;
         } else if (data_ov000_020cadb4[d] != 0x1000) {
             c = (c + 0xfff) & -0x1000;
         }
     }
-    v.mUnk_04 = v.mUnk_04 + data_ov000_020cada4[d];
+    v.x = v.x + data_ov000_020cada4[d];
     y = data_ov000_020cadf4[d];
-    if (v.mUnk_04 > y) {
+    if (v.x > y) {
         *q = 1;
-        c = c - func_01ffc9c0(v.mUnk_04 - y, data_ov000_020cadb4[d]);
+        c = c - func_01ffc9c0(v.x - y, data_ov000_020cadb4[d]);
         if (data_ov000_020cadb4[d] < 0x1000) {
             c = (c + 0xfff) & -0x1000;
         } else if (data_ov000_020cadb4[d] != 0x1000) {

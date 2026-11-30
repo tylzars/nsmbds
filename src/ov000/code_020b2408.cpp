@@ -18,7 +18,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     }
     s32 n0 = -data_ov000_020cae70[c][0];
     s32 n1 = -data_ov000_020cae70[c][1];
-    e = data_ov000_020caed8[c].mUnk_08;
+    e = data_ov000_020caed8[c].y;
     l.mUnk_c = n0 >> 12;
     l.mUnk_e = n1 >> 12;
     l.mUnk_10 = data_ov000_020cae60[c][0] >> 12;
@@ -42,7 +42,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     l.mUnk_18 = 0x4000;
     func_ov000_020b2f98(&l);
     func_ov000_020b29ac(&l, e, c, d);
-    f = data_ov000_020caed8[c].mUnk_04;
+    f = data_ov000_020caed8[c].x;
     if (f < 0) {
         f = 0x4000 - f;
     } else {

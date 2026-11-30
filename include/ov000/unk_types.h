@@ -98,23 +98,22 @@ public:
     /* ae */ u8 pad_ae[2];
 };
 
-struct Unk020986e0B;
 
 class UnkStruct_020ab0d4 {
 public:
     UnkStruct_020ab0d4();
     virtual ~UnkStruct_020ab0d4();
-    u32 func_ov000_020a76ec(Unk020986e0B *a);
-    u32 func_ov000_020a7818(Unk020986e0B *a, s32 b);
-    u32 func_ov000_020a7a4c(Unk020986e0B *a);
-    u32 func_ov000_020a7c34(Unk020986e0B *a);
+    u32 func_ov000_020a76ec(UnkStruct_02039208 *a);
+    u32 func_ov000_020a7818(UnkStruct_02039208 *a, s32 b);
+    u32 func_ov000_020a7a4c(UnkStruct_02039208 *a);
+    u32 func_ov000_020a7c34(UnkStruct_02039208 *a);
 
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ Unk020986e0B *mUnk_08;
-    /* 0c */ Unk020986e0B *mUnk_0c;
-    /* 10 */ Unk020986e0B *mUnk_10;
+    /* 08 */ UnkStruct_02039208 *mUnk_08;
+    /* 0c */ UnkStruct_02039208 *mUnk_0c;
+    /* 10 */ UnkStruct_02039208 *mUnk_10;
     /* 14 */ u8 pad_14[0x4];
-    /* 18 */ Unk020986e0B *mUnk_18;
+    /* 18 */ UnkStruct_02039208 *mUnk_18;
     /* 1c */ u8 pad_1c[0x8];
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x2c];

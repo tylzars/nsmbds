@@ -95,12 +95,12 @@ void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     mUnk_24 = d;
     mUnk_10 = func_01ffc9c0(mUnk_14 << 3, (mUnk_24 * mUnk_24) << 12) >> 1;
     r = mUnk_24 << 12;
-    v = func_01ffc9c0(t.mUnk_08, r);
+    v = func_01ffc9c0(t.y, r);
     if (v < 0) {
         v = -v;
     }
     mUnk_20 = v;
-    v = func_01ffc9c0(t.mUnk_04, r);
+    v = func_01ffc9c0(t.x, r);
     if (v < 0) {
         v = -v;
     }

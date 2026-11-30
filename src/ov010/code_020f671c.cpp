@@ -277,9 +277,9 @@ void UnkStruct_020f6528::func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e) 
 }
 
 void func_ov010_020f7324(Unk0212a86c *a, UnkStruct_02039208 *b, Unk02127324A *c, Unk02127324A *d, s32 e) {
-    s32 v1 = b->mUnk_0c;
-    s32 v2 = b->mUnk_08;
-    s32 v3 = b->mUnk_04;
+    s32 v1 = b->z;
+    s32 v2 = b->y;
+    s32 v3 = b->x;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
     reg_G3_MTX_TRANS = v1;

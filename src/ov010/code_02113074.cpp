@@ -55,8 +55,8 @@ BOOL Unk02020608::func_ov010_02113150() {
             mUnk_b8 = 0;
             mUnk_b4 = 0;
             {
-                UnkStruct_02039208 v1(mUnk_5c.mUnk_04 - mUnk_800 * data_ov011_0212e230[mUnk_2bd],
-                                      mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c + 0x40000);
+                UnkStruct_02039208 v1(mUnk_5c.x - mUnk_800 * data_ov011_0212e230[mUnk_2bd],
+                                      mUnk_5c.y, mUnk_5c.z + 0x40000);
                 func_ov010_020fdf9c(&v1, mUnk_2bd);
             }
             mUnk_7b7 = 0;
@@ -120,9 +120,9 @@ BOOL Unk02020608::func_ov010_021133cc() {
                 func_ov010_021006ac(data_ov010_02128050, 0);
                 return 1;
             }
-            v1.mUnk_04 = mUnk_5c.mUnk_04;
-            v1.mUnk_08 = mUnk_5c.mUnk_08 + mUnk_8c.mUnk_08;
-            v1.mUnk_0c = mUnk_5c.mUnk_0c + 0x40000;
+            v1.x = mUnk_5c.x;
+            v1.y = mUnk_5c.y + mUnk_8c.y;
+            v1.z = mUnk_5c.z + 0x40000;
             func_ov010_020fdf24(&v1, mUnk_2bd);
             func_ov011_0212b864(0x14b, &mUnk_5c);
             func_ov010_02120a24();
@@ -228,14 +228,14 @@ BOOL Unk02020608::func_ov010_02113814() {
                 case 3: {
                     UnkStruct_02039208 v1;
                     Vec3 *v2 = (Vec3 *) ((u8 *) this + 0x544);
-                    v1.mUnk_04 = v2->x;
-                    v1.mUnk_08 = v2->y;
-                    v1.mUnk_0c = v2->z;
+                    v1.x = v2->x;
+                    v1.y = v2->y;
+                    v1.z = v2->z;
                     func_02022b64(0x92, &v1);
                     Vec3 *v3 = (Vec3 *) ((u8 *) this + 0x514);
-                    v1.mUnk_04 = v3->x;
-                    v1.mUnk_08 = v3->y;
-                    v1.mUnk_0c = v3->z;
+                    v1.x = v3->x;
+                    v1.y = v3->y;
+                    v1.z = v3->z;
                     func_02022b64(0x92, &v1);
                     break;
                 }

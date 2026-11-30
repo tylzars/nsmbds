@@ -7,9 +7,9 @@ void UnkStruct_0215fed0::func_ov054_0215fed0(UnkStruct_02039208 *a) {
     }
     func_ov054_0216016c();
     Unk0215fed0A *v1 = mUnk_130;
-    s32 v2 = a->mUnk_0c;
-    s32 v3 = a->mUnk_08;
-    s32 v4 = a->mUnk_04;
+    s32 v2 = a->z;
+    s32 v3 = a->y;
+    s32 v4 = a->x;
     reg_G3_MTX_TRANS = v4;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;

@@ -81,7 +81,7 @@ public:
     UnkStruct_020dc13c();
     virtual ~UnkStruct_020dc13c();
     void func_ov008_020dbdd0();
-    void func_ov008_020dbdf8(MtxFx43 *a, Unk020daaacC *b, Vec3 *c);
+    void func_ov008_020dbdf8(MtxFx43 *a, Unk020daaacC *b, UnkStruct_02039208 *c);
     BOOL func_ov008_020dbfe0(s32 a);
     void func_ov008_020dbd60(s32 b);
 

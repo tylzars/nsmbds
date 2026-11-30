@@ -243,9 +243,9 @@ s32 UnkStruct_020a1d3c::func_v0() {
 
 UnkStruct_020a1d3c::UnkStruct_020a1d3c() {
     mUnk_640c = 0;
-    data_ov000_020ca918.mUnk_04 = 0;
-    data_ov000_020ca918.mUnk_08 = 0;
-    data_ov000_020ca918.mUnk_0c = 0;
+    data_ov000_020ca918.x = 0;
+    data_ov000_020ca918.y = 0;
+    data_ov000_020ca918.z = 0;
     data_ov000_020ca8b0 = 0;
     data_ov000_020ca874 = 0;
 }

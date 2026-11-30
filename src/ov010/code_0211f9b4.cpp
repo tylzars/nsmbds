@@ -126,10 +126,10 @@ void Unk02020608::func_ov010_0211fdc8() {
                     case 1:
                     case 2:
                     case 5:
-                        mUnk_5c.mUnk_08 += 0x15000;
+                        mUnk_5c.y += 0x15000;
                         break;
                     case 0:
-                        mUnk_5c.mUnk_08 += 0xa000;
+                        mUnk_5c.y += 0xa000;
                         break;
                 }
                 break;
@@ -138,10 +138,10 @@ void Unk02020608::func_ov010_0211fdc8() {
                     case 1:
                     case 2:
                     case 5:
-                        mUnk_5c.mUnk_08 += 0xb000;
+                        mUnk_5c.y += 0xb000;
                         break;
                     case 4:
-                        mUnk_5c.mUnk_08 -= 0xa000;
+                        mUnk_5c.y -= 0xa000;
                         break;
                 }
                 break;
@@ -150,10 +150,10 @@ void Unk02020608::func_ov010_0211fdc8() {
             case 5:
                 switch (mUnk_7ad) {
                     case 4:
-                        mUnk_5c.mUnk_08 -= 0x15000;
+                        mUnk_5c.y -= 0x15000;
                         break;
                     case 0:
-                        mUnk_5c.mUnk_08 -= 0xb000;
+                        mUnk_5c.y -= 0xb000;
                         break;
                 }
                 break;

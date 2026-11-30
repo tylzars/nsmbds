@@ -1,14 +1,14 @@
 #include "ov015/code_021327a0.h"
 
 void UnkStruct_0213473c::func_ov015_021327a0() {
-    mUnk_d0 = 0;
+    mUnk_cc.x = 0;
     if (mUnk_6de < 30) {
         mUnk_678 = 0x1000;
         mUnk_67c = 0x200;
         mUnk_688 = 0xa00;
         mUnk_c0 = -0x800;
         mUnk_bc = -0x5c;
-        mUnk_d4 = 0xa00;
+        mUnk_cc.y = 0xa00;
         mUnk_680 = 0x200;
         mUnk_694 = 0x50;
         mUnk_690 = 0x80;
@@ -20,7 +20,7 @@ void UnkStruct_0213473c::func_ov015_021327a0() {
         mUnk_688 = 0xa00;
         mUnk_c0 = -0x800;
         mUnk_bc = -0x3c;
-        mUnk_d4 = 0xc00;
+        mUnk_cc.y = 0xc00;
         mUnk_680 = 0x400;
         s32 r = 0x50;
         mUnk_694 = r;
@@ -33,7 +33,7 @@ void UnkStruct_0213473c::func_ov015_021327a0() {
         mUnk_688 = 0xa00;
         mUnk_c0 = -0x800;
         mUnk_bc = -0x2c;
-        mUnk_d4 = 0xe00;
+        mUnk_cc.y = 0xe00;
         mUnk_680 = 0x600;
         mUnk_694 = 0x50;
         mUnk_690 = 0x80;

@@ -153,8 +153,8 @@ Unk0201eef8A *func_0201eef8(u32 a, s32 *b) {
 }
 
 BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b) {
-    s32 x = a->mUnk_04 & data_02085aa4;
-    s32 y = -a->mUnk_08;
+    s32 x = a->x & data_02085aa4;
+    s32 y = -a->y;
     s32 l = b->mUnk_00 << 12;
     s32 t;
 
@@ -426,15 +426,15 @@ UnkStruct_02039208 func_0201e64c(u32 a, s32 b) {
     u8 t;
     u8 f;
 
-    r.mUnk_04 = p->mUnk_00 << 12;
-    r.mUnk_08 = -p->mUnk_02 << 12;
-    r.mUnk_0c = 0;
+    r.x = p->mUnk_00 << 12;
+    r.y = -p->mUnk_02 << 12;
+    r.z = 0;
     t = p->mUnk_0e;
     f = p->mUnk_0f;
-    r.mUnk_04 += data_0203c6dc[t][0];
-    r.mUnk_08 += data_0203c6e0[t][0];
+    r.x += data_0203c6dc[t][0];
+    r.y += data_0203c6e0[t][0];
     if ((f & 0x40) == 0) {
-        r.mUnk_04 += data_0203c6e4[t][0];
+        r.x += data_0203c6e4[t][0];
     }
     if (data_0203c6e8[t][0] != 0) {
         data_020ca894 |= 1 << b;

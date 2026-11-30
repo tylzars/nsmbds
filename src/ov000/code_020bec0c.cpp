@@ -101,8 +101,8 @@ void func_ov000_020bf150(s32 a) {
     p = &func_02020608(a)->mUnk_5c;
     UnkStruct_02039208 v5(*p);
     UnkStruct_02039208 v6(0, 0, 0);
-    v6.mUnk_04 = v5.mUnk_04 & data_02085aa4;
-    v6.mUnk_08 = -0x2000 - data_ov000_020cad94[a];
+    v6.x = v5.x & data_02085aa4;
+    v6.y = -0x2000 - data_ov000_020cad94[a];
     i = a ^ 1;
     v2 = (s32) func_0202046c(a) - (s32) func_0202046c(i);
     if (v2 < 0) {
@@ -239,8 +239,8 @@ void Unk020c090cA::func_ov000_020bf530(s32 b) {
     UnkStruct_02039208 v1(0, 0, 0);
     s32 a;
     u32 c;
-    v1.mUnk_04 = mUnk_10[b] & func_ov000_020bf530_inline();
-    v1.mUnk_08 = mUnk_18[b];
+    v1.x = mUnk_10[b] & func_ov000_020bf530_inline();
+    v1.y = mUnk_18[b];
     func_ov000_020a0b64(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
     func_02020250(b, 0);
     data_ov000_020cc150[b].mUnk_0 = data_ov000_020cc164.mUnk_04;

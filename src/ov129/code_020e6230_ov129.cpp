@@ -44,12 +44,12 @@ void func_ov129_020e6324(void) {
     func_02045808((Unk02039208 *) &v1, 0);
     func_02045760((Unk02039208 *) &v1, 12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    func_020580c4(0, (s16) v1.mUnk_04, (s16) v1.mUnk_08, (s16) v1.mUnk_0c);
+    func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
     UnkStruct_02039208 v2(0, 0, -4088);
     func_02045808((Unk02039208 *) &v2, 0);
     func_02045760((Unk02039208 *) &v2, 12288);
     NNS_G3dGlbLightColor(1, 0x7fff);
-    func_020580c4(1, (s16) v2.mUnk_04, (s16) v2.mUnk_08, (s16) v2.mUnk_0c);
+    func_020580c4(1, (s16) v2.x, (s16) v2.y, (s16) v2.z);
 }
 
 s32 UnkStruct_020e561c::func_v6() {

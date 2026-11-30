@@ -39,10 +39,10 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
     UnkStruct_020391e8 h(*(UnkStruct_020391e8 *) w);
     UnkStruct_02039208 *l = &c->mUnk_5c;
     UnkStruct_02039208 *m = &d->mUnk_5c;
-    s32 z = c->mUnk_5c.mUnk_0c;
-    data_ov010_0212afe0.mUnk_04 = h.mUnk_04;
-    data_ov010_0212afe0.mUnk_08 = h.mUnk_08;
-    data_ov010_0212afe0.mUnk_0c = z;
+    s32 z = c->mUnk_5c.z;
+    data_ov010_0212afe0.x = h.mUnk_04;
+    data_ov010_0212afe0.y = h.mUnk_08;
+    data_ov010_0212afe0.z = z;
     if ((c->mUnk_780 & 1) != 0 || (d->mUnk_780 & 1) != 0) {
         return;
     }
@@ -70,7 +70,7 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
     Unk02020608A *x = &c->mUnk_cc;
     Unk02020608A *y = &d->mUnk_cc;
     if (func_ov010_02109614_inline1(c->mUnk_7a9, 2) && func_ov010_02109614_inline1(d->mUnk_7a9, 2)) {
-        if (l->mUnk_08 < m->mUnk_08) {
+        if (l->y < m->y) {
             s32 n = y->mUnk_08;
             if (n < 0) {
                 s32 o = x->mUnk_08;

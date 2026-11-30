@@ -112,8 +112,8 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
     u16 v7;
     u16 v4;
     u16 v5;
-    v7 = (mUnk_5c.mUnk_04 >> 12) & 0xfff0;
-    v3 = (-(mUnk_5c.mUnk_08 >> 12)) & 0xfff0;
+    v7 = (mUnk_5c.x >> 12) & 0xfff0;
+    v3 = (-(mUnk_5c.y >> 12)) & 0xfff0;
     v2 = v7;
     v4 = 1;
     v5 = v4;
@@ -144,11 +144,11 @@ void UnkStruct_0216d3c8::func_ov054_021569cc(s32 a, s32 b) {
                             func_ov000_0209ee64(v7 << 12, (-v3) << 12, 2, 1, 0, 3, v10);
                         }
                     } else {
-                        v1.mUnk_08 = (-(v3 + 8)) << 12;
-                        v1.mUnk_04 = (v7 + 8) << 12;
-                        v1.mUnk_0c = mUnk_5c.mUnk_0c;
+                        v1.y = (-(v3 + 8)) << 12;
+                        v1.x = (v7 + 8) << 12;
+                        v1.z = mUnk_5c.z;
                         if (mUnk_40c != 2) {
-                            func_ov000_020a6e70(v1.mUnk_04, v1.mUnk_08, 0, -1);
+                            func_ov000_020a6e70(v1.x, v1.y, 0, -1);
                             func_02022b64(0x76, &v1);
                             func_02022b64(0x77, &v1);
                             func_02022b64(0x78, &v1);
@@ -234,7 +234,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                 mUnk_408 = 1;
             }
             if (mUnk_408 != 0) {
-                UnkStruct_02039208 v2(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, 0);
+                UnkStruct_02039208 v2(mUnk_5c.x, mUnk_5c.y, 0);
                 func_ov000_020a0b64(0x42, 0xb, &v2, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;
@@ -251,7 +251,7 @@ BOOL UnkStruct_0216d4f0::func_ov054_02156f44() {
                 }
             }
             if (mUnk_408 != 0) {
-                UnkStruct_02039208 v3(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, 0);
+                UnkStruct_02039208 v3(mUnk_5c.x, mUnk_5c.y, 0);
                 func_ov000_020a0b64(0x42, (mUnk_404 << 4) | 4, &v3, 0, 0, 0);
                 if (mUnk_3fc != 0) {
                     mUnk_3fc = mUnk_3fc - 1;
@@ -353,13 +353,13 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
         if (mUnk_426[0] != 0) {
             s8 v2 = mUnk_41c[0]->mUnk_11e;
             UnkStruct_02039208 v3(0, 0, 0x80000);
-            v3.mUnk_08 = 0x10000 - data_ov000_020cad94[v2];
+            v3.y = 0x10000 - data_ov000_020cad94[v2];
             s32 v4 = data_ov000_020cae1c[v2] + (data_ov000_020cada4[v2] >> 1);
             if (func_ov000_020a0bf8((s32) this, mUnk_414[0]) < 6) {
                 u32 v7 = func_0200e6f4() & 0x7fff;
                 a = v7 * 3 >> 15;
                 a = (s32) a;
-                v3.mUnk_04 = v4 + data_ov054_0216c0c4[mUnk_426[0] - 1] + *(data_ov054_0216c0b8 + a);
+                v3.x = v4 + data_ov054_0216c0c4[mUnk_426[0] - 1] + *(data_ov054_0216c0b8 + a);
                 if (mUnk_414[0] == 0x42) {
                     func_ov000_020a0b64(mUnk_414[0], 4, &v3, 0, 0, 0);
                 }
@@ -434,7 +434,7 @@ void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
     UnkStruct_02039208 v2(0, 0, 0x80000);
     s32 b;
     u32 c;
-    v2.mUnk_08 = 0x10000 - data_ov000_020cad94[a];
+    v2.y = 0x10000 - data_ov000_020cad94[a];
     s32 v3 = data_ov000_020cae1c[a] + (data_ov000_020cada4[a] >> 1);
     s32 v1 = 0;
     if (mUnk_414[a] == 0x42) {
@@ -452,7 +452,7 @@ void UnkStruct_0216d620::func_ov054_02157768(s8 a) {
     c = (s8) c;
     b = v3 + data_ov054_0216c0c4[mUnk_426[a] - 1];
     b += data_ov054_0216c0b8[c];
-    v2.mUnk_04 = b;
+    v2.x = b;
     UnkStruct_0201325c *v5 = func_ov000_020a0b64(mUnk_414[a], v1, &v2, 0, 0, 0);
     if (v5 != 0) {
         mUnk_3f4[v4] = ((UnkStruct_0201325c *) v5)->mUnk_04;
@@ -476,12 +476,12 @@ BOOL UnkStruct_0216d620::func_ov054_021578c4(Unk02020608 *a) {
     UnkStruct_02039208 *v2 = &a->mUnk_5c;
     s32 v3 = v1[0];
     s32 v8 = v1[2];
-    s32 v4 = v2->mUnk_04;
+    s32 v4 = v2->x;
     s32 v5 = v1[1];
     s32 v9 = v1[3];
     s32 v6 = v3 + v8;
     s32 v7 = v5 - v9;
-    if (v3 <= v4 && v4 <= v6 && v5 >= v2->mUnk_08 && v2->mUnk_08 >= v7) {
+    if (v3 <= v4 && v4 <= v6 && v5 >= v2->y && v2->y >= v7) {
         return 1;
     }
     return 0;

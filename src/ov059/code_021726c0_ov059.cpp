@@ -13,7 +13,7 @@ static inline void func_ov059_021726c0_inline_b(s32 a, s32 b, s32 c) {
 }
 
 void Unk0217472cA::func_ov059_021726c0(UnkStruct_02039208 *a) {
-    func_ov059_021726c0_inline(a->mUnk_04, a->mUnk_08, a->mUnk_0c);
+    func_ov059_021726c0_inline(a->x, a->y, a->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
     s32 v1 = mUnk_30;
     reg_G3_DIF_AMB = func_ov059_02172d98(v1) | 0x8000;

@@ -53,9 +53,9 @@ void func_ov000_0209c350(void) {
     }
     if (k != 0) {
         UnkStruct_02039208 l;
-        l.mUnk_04 = 0;
-        l.mUnk_08 = 0;
-        l.mUnk_0c = 0;
+        l.x = 0;
+        l.y = 0;
+        l.z = 0;
         func_ov000_020a0b64(0x21, 0, &l, 0, 0, 0);
         ((UnkStruct_0209a0f4 *) 0)->func_ov000_0209aff8(0);
         ((UnkStruct_0209a0f4 *) 1)->func_ov000_0209aff8(0);
@@ -143,9 +143,9 @@ Unk0209bf10B *func_ov000_0209bf10(Unk0209b040A *a, Unk0209b040B *b, u8 *c, u16 *
     s32 y = -((b->mUnk_02 + (a->mUnk_04 << 4)) << 12);
     s32 x = (b->mUnk_00 + (a->mUnk_02 << 4)) << 12;
     UnkStruct_02039208 l;
-    l.mUnk_04 = x;
-    l.mUnk_08 = y;
-    l.mUnk_0c = 0x80000;
+    l.x = x;
+    l.y = y;
+    l.z = 0x80000;
     data_ov000_020ca2ac = c;
     data_ov000_020ca2a4.mUnk_00 = a->mUnk_06;
     data_ov000_020ca2cc.mUnk_00 = 0;

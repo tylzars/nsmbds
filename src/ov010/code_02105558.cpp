@@ -52,16 +52,16 @@ void Unk02020608::func_ov010_02105640(UnkStruct_02039208 *b, s32 c, s16 d) {
     s32 v9 = data_02080304[(v3 >> 4) * 2 + 1];
     s32 v10 = MUL_FIXED12_ROUNDED(v6, v9);
     s32 v11 = MUL_FIXED12_ROUNDED(v6, v8);
-    mUnk_5c.mUnk_04 = b->mUnk_04 + v11;
-    mUnk_5c.mUnk_08 = b->mUnk_08 + v7;
-    mUnk_5c.mUnk_0c = b->mUnk_0c + v10;
+    mUnk_5c.x = b->x + v11;
+    mUnk_5c.y = b->y + v7;
+    mUnk_5c.z = b->z + v10;
 }
 
 BOOL func_ov010_02105738(Unk02020608 *a, UnkStruct_020986e0 *b, UnkStruct_02039208 *c, s32 d, s16 e) {
     if (!func_ov010_02105890_inline(a)) {
-        a->mUnk_6d8 = c->mUnk_04;
-        a->mUnk_6dc = c->mUnk_08;
-        a->mUnk_6e0 = c->mUnk_0c;
+        a->mUnk_6d8 = c->x;
+        a->mUnk_6dc = c->y;
+        a->mUnk_6e0 = c->z;
         a->func_ov010_02105640(c, d, e);
         a->func_ov010_021006ac(data_ov010_02127c08, 0);
         func_ov011_0212b26c(a, b);

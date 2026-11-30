@@ -8,7 +8,7 @@ s32 UnkStruct_0213cf84::func_v41() {
         return;
     }
     func_ov000_020a4658(&mUnk_120);
-    mUnk_e4 = -0x1000;
+    mUnk_dc.y = -0x1000;
     func_v62(data_ov025_02141440[mUnk_3e2], 0x1800, -0x100, 0);
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
 }
@@ -81,8 +81,8 @@ void UnkStruct_0213cf84::func_ov025_0213ebc4() {
 
 BOOL UnkStruct_0213cf84::func_ov025_0213ec24() {
     s32 v1 = data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[mUnk_d18];
-    if (mUnk_5c.mUnk_08 >= v1) {
-        mUnk_5c.mUnk_08 = v1;
+    if (mUnk_5c.y >= v1) {
+        mUnk_5c.y = v1;
         return TRUE;
     }
     return FALSE;

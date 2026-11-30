@@ -103,9 +103,9 @@ s32 UnkStruct_021864e4::func_v3() {
 s32 UnkStruct_021864e4::func_v0() {
     Unk021864e4A a = *(Unk021864e4A *) &mUnk_08;
     mUnk_2bd = a.mUnk_00 >> 28 & 1;
-    mUnk_f0 = 0x1000;
-    mUnk_f4 = 0x1000;
-    mUnk_f8 = 0x1000;
+    mUnk_ec.x = 0x1000;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0x1000;
     mUnk_40c = a.mUnk_00 << 4 >> 28;
     if (mUnk_40c < 1) {
         mUnk_40c = 1;

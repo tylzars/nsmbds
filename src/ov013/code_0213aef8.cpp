@@ -88,19 +88,19 @@ BOOL UnkStruct_0213b30c::func_ov013_0213aef8() {
                 func_ov000_020995a4(mUnk_4a4 & 0xff, 0, 1, 0, 0);
                 func_ov013_0213b1dc(data_ov013_0213bd1c, 0);
                 UnkStruct_02039208 v;
-                v.mUnk_04 = mUnk_5c.mUnk_04;
-                v.mUnk_08 = mUnk_5c.mUnk_08;
-                v.mUnk_0c = mUnk_5c.mUnk_0c;
-                v.mUnk_04 = v.mUnk_04 - 0x40000;
-                v.mUnk_08 = v.mUnk_08 - 0x40000;
+                v.x = mUnk_5c.x;
+                v.y = mUnk_5c.y;
+                v.z = mUnk_5c.z;
+                v.x = v.x - 0x40000;
+                v.y = v.y - 0x40000;
                 {
                     UnkStruct_02039208 w = v;
                     func_0202004c((Unk0202004c *) &w);
                 }
-                v.mUnk_04 = mUnk_5c.mUnk_04;
-                v.mUnk_08 = mUnk_5c.mUnk_08;
-                v.mUnk_0c = mUnk_5c.mUnk_0c;
-                v.mUnk_04 = v.mUnk_04 + 0x4000;
+                v.x = mUnk_5c.x;
+                v.y = mUnk_5c.y;
+                v.z = mUnk_5c.z;
+                v.x = v.x + 0x4000;
                 {
                     UnkStruct_02039208 w = v;
                     func_02020080((Unk0202004c *) &w);

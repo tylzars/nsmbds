@@ -23,9 +23,9 @@ void UnkStruct_ov046_02146c60::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e
 
 void UnkStruct_ov046_02146c60::func_v40() {
     if (mUnk_3bc == 0) {
-        mUnk_35c.mUnk_04 = mUnk_f0;
-        mUnk_35c.mUnk_08 = mUnk_f4;
-        mUnk_35c.mUnk_0c = mUnk_f8;
+        mUnk_35c.x = mUnk_ec.x;
+        mUnk_35c.y = mUnk_ec.y;
+        mUnk_35c.z = mUnk_ec.z;
         mUnk_3a8 = 0x1000;
         return;
     }

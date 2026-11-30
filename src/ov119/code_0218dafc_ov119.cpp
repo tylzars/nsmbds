@@ -10,12 +10,12 @@ s32 UnkStruct_0218e194::func_v0() {
         return FALSE;
     }
     mUnk_3f4.func_ov010_020fa33c(mUnk_08 & 0xf, &mUnk_424, OFFSET_PTR(UnkStruct_02039208, this, 0xcc), &mUnk_b4, 0, 0);
-    mUnk_5c.mUnk_04 = mUnk_424.mUnk_04;
-    mUnk_5c.mUnk_08 = mUnk_424.mUnk_08;
-    mUnk_5c.mUnk_0c = mUnk_424.mUnk_0c;
-    mUnk_f0 = 0x1000;
-    mUnk_f4 = 0x1000;
-    mUnk_f8 = 0x1000;
+    mUnk_5c.x = mUnk_424.x;
+    mUnk_5c.y = mUnk_424.y;
+    mUnk_5c.z = mUnk_424.z;
+    mUnk_ec.x = 0x1000;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0x1000;
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[0];
     mUnk_43c = 3;
     mUnk_43d = 0;
@@ -51,21 +51,21 @@ s32 UnkStruct_0218e194::func_v0() {
         if (i != 0) {
             mUnk_83c[i].mUnk_04 = mUnk_83c[i - 1].mUnk_04 - data_ov119_0218e124[mUnk_3530[i - 1]];
             mUnk_83c[i].mUnk_08 = func_ov119_0218dde8(mUnk_83c[i].mUnk_04);
-            mUnk_83c[i].mUnk_0c = mUnk_5c.mUnk_0c;
+            mUnk_83c[i].mUnk_0c = mUnk_5c.z;
         } else {
-            mUnk_83c[i].mUnk_04 = mUnk_5c.mUnk_04;
-            mUnk_83c[i].mUnk_08 = mUnk_5c.mUnk_08;
-            mUnk_83c[i].mUnk_0c = mUnk_5c.mUnk_0c;
+            mUnk_83c[i].mUnk_04 = mUnk_5c.x;
+            mUnk_83c[i].mUnk_08 = mUnk_5c.y;
+            mUnk_83c[i].mUnk_0c = mUnk_5c.z;
             mUnk_83c[i].mUnk_04 += 0x2000;
         }
         mUnk_a0c[i].mUnk_04 = mUnk_83c[i].mUnk_04;
         mUnk_a0c[i].mUnk_08 = mUnk_83c[i].mUnk_08;
         mUnk_a0c[i].mUnk_0c = mUnk_83c[i].mUnk_0c;
         UnkStruct_02039208 v2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
-            (UnkStruct_02039208 *) &mUnk_83c[i], (Vec3 *) &mUnk_5c.mUnk_04);
-        mUnk_3034[i].mUnk_04 = v2.mUnk_04;
-        mUnk_3034[i].mUnk_08 = v2.mUnk_08;
-        mUnk_3034[i].mUnk_0c = v2.mUnk_0c;
+            (UnkStruct_02039208 *) &mUnk_83c[i], (Vec3 *) &mUnk_5c.x);
+        mUnk_3034[i].mUnk_04 = v2.x;
+        mUnk_3034[i].mUnk_08 = v2.y;
+        mUnk_3034[i].mUnk_0c = v2.z;
     }
     mUnk_3b4 = 1;
     return TRUE;

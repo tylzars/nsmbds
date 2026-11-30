@@ -262,11 +262,11 @@ s32 UnkStruct_0201ff20::func_v7() {
 }
 
 void UnkStruct_020a0edc::func_v19(s32 a) {
-    mUnk_5c.mUnk_04 += a;
+    mUnk_5c.x += a;
 }
 
 void UnkStruct_020a0edc::func_v18(s32 a) {
-    mUnk_5c.mUnk_04 = a;
+    mUnk_5c.x = a;
 }
 
 void UnkStruct_0201fe74::func_0201feb8() {

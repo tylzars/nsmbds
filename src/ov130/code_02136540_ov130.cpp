@@ -487,28 +487,28 @@ void func_ov130_02137518(u32 a) {
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
     UnkStruct_02039208 v1;
-    v1.mUnk_04 = c->mUnk_04;
-    v1.mUnk_08 = c->mUnk_08;
-    v1.mUnk_0c = c->mUnk_0c;
+    v1.x = c->x;
+    v1.y = c->y;
+    v1.z = c->z;
     UnkStruct_02039208 v2;
-    v2.mUnk_04 = b->mUnk_04;
-    v2.mUnk_08 = b->mUnk_08;
-    v2.mUnk_0c = b->mUnk_0c;
+    v2.x = b->x;
+    v2.y = b->y;
+    v2.z = b->z;
     if (func_020458b0((Unk02039208 *) &v1) != 0 && func_020458b0((Unk02039208 *) &v2) != 0) {
-        s32 s = FX_Sqrt((VEC_DotProduct(&((Unk02039208 *) &v2)->mUnk_04, (Vec3 *) &v1.mUnk_04) + 0x1000) << 1);
-        UnkStruct_02039208 v3(v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
+        s32 s = FX_Sqrt((VEC_DotProduct(&((Unk02039208 *) &v2)->mUnk_04, (Vec3 *) &v1.x) + 0x1000) << 1);
+        UnkStruct_02039208 v3(v1.x, v1.y, v1.z);
         Unk02039208 t;
-        func_02045958(&t, (Unk02039208 *) &v1, (Vec3 *) &v2.mUnk_04, (Vec3 *) &v3.mUnk_04);
-        v1.mUnk_04 = t.mUnk_04.x;
-        v1.mUnk_08 = t.mUnk_04.y;
-        v1.mUnk_0c = t.mUnk_04.z;
+        func_02045958(&t, (Unk02039208 *) &v1, (Vec3 *) &v2.x, (Vec3 *) &v3.x);
+        v1.x = t.mUnk_04.x;
+        v1.y = t.mUnk_04.y;
+        v1.z = t.mUnk_04.z;
         ((UnkStruct_02039208 *) &t)->UnkStruct_02039208::~UnkStruct_02039208();
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {
             s32 v5 = func_01ffc9c0(0x1000, s);
-            a->mUnk_00 = MUL_FIXED12_ROUNDED(v1.mUnk_04, v5);
-            a->mUnk_04 = MUL_FIXED12_ROUNDED(v1.mUnk_08, v5);
-            a->mUnk_08 = MUL_FIXED12_ROUNDED(v1.mUnk_0c, v5);
+            a->mUnk_00 = MUL_FIXED12_ROUNDED(v1.x, v5);
+            a->mUnk_04 = MUL_FIXED12_ROUNDED(v1.y, v5);
+            a->mUnk_08 = MUL_FIXED12_ROUNDED(v1.z, v5);
             a->mUnk_0c = s >> 1;
         } else {
             *a = data_ov130_02137d2c;

@@ -77,7 +77,7 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217ac18() {
                     }
                 }
                 if (v4 == 3) {
-                    if (v2->mUnk_5c.mUnk_04 > v3->mUnk_5c.mUnk_04) {
+                    if (v2->mUnk_5c.x > v3->mUnk_5c.x) {
                         func_ov078_0217add4(v2, 0);
                     } else {
                         func_ov078_0217add4(v3, 0);

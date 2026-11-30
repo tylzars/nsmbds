@@ -23,7 +23,7 @@ void UnkStruct_020ee5b0::func_ov128_020ef914() {
     }
     {
         UnkStruct_02039208 v2(mUnk_5bdc.mUnk_04 - 0x80000, mUnk_5c20.mUnk_08 - mUnk_5bdc.mUnk_08 + 0x110000, 0);
-        func_02044814(&data_0208b6e8, v2.mUnk_04, v2.mUnk_08, v2.mUnk_0c);
+        func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     }
     func_0204485c(&data_0208b6e8, mUnk_5c38.mUnk_08);
     func_020448b4(&data_0208b6e8, mUnk_5c38.mUnk_04);

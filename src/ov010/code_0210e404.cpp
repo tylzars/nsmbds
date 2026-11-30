@@ -15,7 +15,7 @@ static inline BOOL func_ov010_0210e630_inline(Unk02020608 *a) {
 }
 
 void Unk02020608::func_ov010_0210e404() {
-    UnkStruct_02039208 v1(mUnk_574.x, mUnk_768, mUnk_5c.mUnk_0c);
+    UnkStruct_02039208 v1(mUnk_574.x, mUnk_768, mUnk_5c.z);
     if (mUnk_7ac == 3) {
         if (mUnk_b4 < 0) {
             mUnk_a98 = func_02022890(mUnk_a98, 0x5e, v1, 0, 0, 0, 0);
@@ -32,13 +32,13 @@ void Unk02020608::func_ov010_0210e404() {
 }
 
 BOOL Unk02020608::func_ov010_0210e518() {
-    s32 v1 = mUnk_5c.mUnk_08 + mUnk_7f0 + 0x68000;
+    s32 v1 = mUnk_5c.y + mUnk_7f0 + 0x68000;
     for (s32 v2 = mUnk_7e8; v2 < mUnk_7ec; v2 += 0x10000) {
-        if (func_ov000_020a7684(mUnk_5c.mUnk_04 + v2, v1) != 0) {
+        if (func_ov000_020a7684(mUnk_5c.x + v2, v1) != 0) {
             return 1;
         }
     }
-    return func_ov000_020a7684(mUnk_5c.mUnk_04 + mUnk_7ec, v1);
+    return func_ov000_020a7684(mUnk_5c.x + mUnk_7ec, v1);
 }
 
 void Unk02020608::func_ov010_0210e580() {
@@ -75,9 +75,9 @@ void Unk02020608::func_ov010_0210e630(s32 b) {
     UnkStruct_02039208 v1;
     Vec3 *v2 = &mUnk_574;
     s32 v3 = v2->x;
-    v1.mUnk_04 = v3;
-    v1.mUnk_08 = v2->y;
-    v1.mUnk_0c = v2->z;
+    v1.x = v3;
+    v1.y = v2->y;
+    v1.z = v2->z;
     func_ov054_021646e0(v3, 3);
 }
 
@@ -97,18 +97,18 @@ void Unk02020608::func_ov010_0210e740() {
     Unk02020608 *v2 = func_02020608(v1);
     UnkStruct_02039208 *v4 = &v2->mUnk_5c;
     UnkStruct_02039208 v3;
-    v3.mUnk_04 = v4->mUnk_04;
-    v3.mUnk_08 = v4->mUnk_08;
-    v3.mUnk_0c = v4->mUnk_0c;
+    v3.x = v4->x;
+    v3.y = v4->y;
+    v3.z = v4->z;
     data_0208b6e8 = v2->mUnk_68c;
     UnkStruct_02039208 *v6 = &v2->mUnk_744;
-    func_02044a24(&data_0208b6e8, v6->mUnk_04, v6->mUnk_08, v6->mUnk_0c);
-    s32 v9 = v3.mUnk_0c + data_0208b6e8.mRows[3].z;
-    s32 v8 = v3.mUnk_08 + data_0208b6e8.mRows[3].y;
-    s32 v7 = v3.mUnk_04 + data_0208b6e8.mRows[3].x;
-    mUnk_5c.mUnk_04 = v7;
-    mUnk_5c.mUnk_08 = v8;
-    mUnk_5c.mUnk_0c = v9;
+    func_02044a24(&data_0208b6e8, v6->x, v6->y, v6->z);
+    s32 v9 = v3.z + data_0208b6e8.mRows[3].z;
+    s32 v8 = v3.y + data_0208b6e8.mRows[3].y;
+    s32 v7 = v3.x + data_0208b6e8.mRows[3].x;
+    mUnk_5c.x = v7;
+    mUnk_5c.y = v8;
+    mUnk_5c.z = v9;
     Unk0210e740A *v5 = (Unk0210e740A *) ((u8 *) v2 + 0x9c);
     mUnk_a0 = v5->mUnk_04;
     mUnk_a2 = v5->mUnk_06;

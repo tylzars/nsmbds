@@ -66,9 +66,9 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f0fc() {
 BOOL UnkStruct_0217fd20::func_ov089_0217f14c() {
     if (mUnk_6f5 == 0) {
         mUnk_6f5 = mUnk_6f5 + 1;
-        mUnk_d0 = 0;
-        mUnk_d4 = 0x1000;
-        mUnk_d8 = 0;
+        mUnk_cc.x = 0;
+        mUnk_cc.y = 0x1000;
+        mUnk_cc.z = 0;
         mUnk_6ea = 0x10;
     } else if (mUnk_6f5 != -1) {
         if (mUnk_6ea != 0) {
@@ -85,12 +85,12 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f14c() {
                     func_02012398(0x140, (Unk02012038 *) &mUnk_5c);
                 }
                 UnkStruct_02039208 v2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
-                    &mUnk_544, (Vec3 *) &mUnk_534.mUnk_04);
+                    &mUnk_544, (Vec3 *) &mUnk_534.x);
                 ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&v2);
                 s16 v4[3];
-                v4[0] = v2.mUnk_04;
-                v4[1] = v2.mUnk_08;
-                v4[2] = v2.mUnk_0c;
+                v4[0] = v2.x;
+                v4[1] = v2.y;
+                v4[2] = v2.z;
                 func_02022a7c(0x7b, &mUnk_544, v4);
                 func_02022a7c(0x7c, &mUnk_544, v4);
                 func_02022a7c(0x7d, &mUnk_544, v4);
@@ -196,8 +196,8 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f5a4() {
                     UnkStruct_02039208 *v5 = &((UnkStruct_0209a0f4 *) v1)->mUnk_5c;
                     UnkStruct_02039208 v2 = *v5;
                     UnkStruct_02039208 v3 = v2;
-                    v3.mUnk_04 = mUnk_5c.mUnk_04;
-                    v3.mUnk_08 = mUnk_5c.mUnk_08 + 0x18000;
+                    v3.x = mUnk_5c.x;
+                    v3.y = mUnk_5c.y + 0x18000;
                     ((UnkStruct_0209a0f4 *) v1)->func_v60(&v3);
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
@@ -228,7 +228,7 @@ void UnkStruct_0217fd20::func_ov089_0217f738(Unk02020608 *b) {
     if (v1 == 3) {
         return;
     }
-    s32 v3 = b->mUnk_5c.mUnk_04 - mUnk_5c.mUnk_04;
+    s32 v3 = b->mUnk_5c.x - mUnk_5c.x;
     if (v3 < 0) {
         v3 = -v3;
     }

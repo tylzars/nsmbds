@@ -25,7 +25,7 @@ void Unk02105e3cB::func_ov129_02107090() {
     {
         UnkStruct_02039208 v1(mUnk_10.mUnk_04 - 0x80000,
                               mUnk_04->mUnk_f3c[data_020887f0].mUnk_08 - mUnk_10.mUnk_08 + 0x110000, 0);
-        func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
+        func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     func_0204485c(&data_0208b6e8, mUnk_60.mUnk_08);
     func_020448b4(&data_0208b6e8, mUnk_60.mUnk_04);

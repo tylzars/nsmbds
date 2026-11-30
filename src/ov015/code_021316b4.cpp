@@ -52,7 +52,7 @@ BOOL UnkStruct_0213473c::func_ov015_021317f0() {
 BOOL UnkStruct_0213473c::func_ov015_021318f4() {
     if (mUnk_6d8 == 0) {
         mUnk_c4 = 0;
-        mUnk_d0 = 0;
+        mUnk_cc.x = 0;
         mUnk_6da = 0;
         mUnk_6d8++;
     } else if (mUnk_6d8 != -1) {
@@ -112,10 +112,10 @@ BOOL UnkStruct_0213473c::func_ov015_021318f4() {
         }
         if (v != 0) {
             UnkStruct_02039208 w;
-            w.mUnk_04 = mUnk_628.mUnk_04;
-            w.mUnk_08 = mUnk_628.mUnk_08;
-            w.mUnk_0c = mUnk_628.mUnk_0c;
-            w.mUnk_08 = w.mUnk_08 - 0x8000;
+            w.x = mUnk_628.x;
+            w.y = mUnk_628.y;
+            w.z = mUnk_628.z;
+            w.y = w.y - 0x8000;
             mUnk_664 = func_02022824(mUnk_664, 0x18, w, 0, 0, 0, 0);
             func_02012314(0xbf, &mUnk_5c);
         }
@@ -129,8 +129,8 @@ BOOL UnkStruct_0213473c::func_ov015_02131bd0() {
         mUnk_3f4.func_02018fb8(10, 10, 0x40000000, 0x800, 0);
         func_ov010_020f982c(3, mUnk_2be);
         func_02012398(0xbe, (Unk02012038 *) &mUnk_5c);
-        mUnk_d0 >>= 10;
-        mUnk_d4 = 0;
+        mUnk_cc.x >>= 10;
+        mUnk_cc.y = 0;
         mUnk_69c = 40;
         mUnk_6da = 0;
         mUnk_6ed = 0;
@@ -153,13 +153,13 @@ BOOL UnkStruct_0213473c::func_ov015_02131bd0() {
             func_02012398(0xba, (Unk02012038 *) &mUnk_5c);
             func_ov010_020f982c(6, mUnk_2be);
             if (mUnk_2bd != 0) {
-                func_020220d8(8, mUnk_5c, &mUnk_5c.mUnk_08);
-                func_020220d8(9, mUnk_5c, &mUnk_5c.mUnk_08);
-                func_020220d8(10, mUnk_5c, &mUnk_5c.mUnk_08);
+                func_020220d8(8, mUnk_5c, &mUnk_5c.y);
+                func_020220d8(9, mUnk_5c, &mUnk_5c.y);
+                func_020220d8(10, mUnk_5c, &mUnk_5c.y);
             } else {
-                func_020220d8(11, mUnk_5c, &mUnk_5c.mUnk_08);
-                func_020220d8(12, mUnk_5c, &mUnk_5c.mUnk_08);
-                func_020220d8(13, mUnk_5c, &mUnk_5c.mUnk_08);
+                func_020220d8(11, mUnk_5c, &mUnk_5c.y);
+                func_020220d8(12, mUnk_5c, &mUnk_5c.y);
+                func_020220d8(13, mUnk_5c, &mUnk_5c.y);
             }
             func_ov015_02132e98(data_ov015_021345a0, 0);
         }

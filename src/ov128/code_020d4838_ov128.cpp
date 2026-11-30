@@ -189,11 +189,11 @@ void func_ov128_020d509c(void) {
     UnkStruct_02039208 a(0, 0, -4088);
     func_02045808((Unk02039208 *) &a, 8192);
     func_02045760((Unk02039208 *) &a, 0);
-    func_020580c4(0, (s16) a.mUnk_04, (s16) a.mUnk_08, (s16) a.mUnk_0c);
+    func_020580c4(0, (s16) a.x, (s16) a.y, (s16) a.z);
     UnkStruct_02039208 b(0, 0, -4088);
     func_02045808((Unk02039208 *) &b, 8192);
     func_02045760((Unk02039208 *) &b, 0);
-    func_020580c4(1, (s16) b.mUnk_04, (s16) b.mUnk_08, (s16) b.mUnk_0c);
+    func_020580c4(1, (s16) b.x, (s16) b.y, (s16) b.z);
 }
 
 s32 UnkStruct_020d4a54::func_v6() {

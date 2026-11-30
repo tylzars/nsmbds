@@ -32,7 +32,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                             v7 = v8;
                         }
                         v9 = &v7->mUnk_5c;
-                        if (v3[0] <= v9->mUnk_04 && v9->mUnk_04 <= v4 && v3[1] >= v9->mUnk_08 && v9->mUnk_08 >= v5) {
+                        if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                             v2 |= 1;
                         }
                     }
@@ -40,7 +40,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     v7 = (Unk02020608 *) func_020205ec();
                     if (v6 == v7->mUnk_11e) {
                         v9 = &v7->mUnk_5c;
-                        if (v3[0] <= v9->mUnk_04 && v9->mUnk_04 <= v4 && v3[1] >= v9->mUnk_08 && v9->mUnk_08 >= v5) {
+                        if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                             v2 |= 1;
                         }
                     }
@@ -51,16 +51,16 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                     v8 = func_02020608(1);
                     v9 = &v7->mUnk_5c;
                     v10 = &v8->mUnk_5c;
-                    if (v3[0] <= v9->mUnk_04 && v9->mUnk_04 <= v4 && v3[1] >= v9->mUnk_08 && v9->mUnk_08 >= v5) {
+                    if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                         v2 |= 1;
                     }
-                    if (v3[0] <= v10->mUnk_04 && v10->mUnk_04 <= v4 && v3[1] >= v10->mUnk_08 && v10->mUnk_08 >= v5) {
+                    if (v3[0] <= v10->x && v10->x <= v4 && v3[1] >= v10->y && v10->y >= v5) {
                         v2 |= 1;
                     }
                 } else {
                     v7 = (Unk02020608 *) func_020205ec();
                     v9 = &v7->mUnk_5c;
-                    if (v3[0] <= v9->mUnk_04 && v9->mUnk_04 <= v4 && v3[1] >= v9->mUnk_08 && v9->mUnk_08 >= v5) {
+                    if (v3[0] <= v9->x && v9->x <= v4 && v3[1] >= v9->y && v9->y >= v5) {
                         v2 |= 1;
                     }
                 }

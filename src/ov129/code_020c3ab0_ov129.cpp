@@ -180,14 +180,14 @@ void UnkStruct_020c3ab0::func_ov129_020c3bb0() {
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c3ab0(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
-    s64 v1 = -VEC_DotProduct((Vec3 *) (Unk02039208A *) b, &mUnk_1c);
+    s64 v1 = -VEC_DotProduct(b, &mUnk_1c);
     s32 *v8 = mUnk_2b4;
     Vec3 *v7 = mUnk_134;
     s32 *v6 = data_ov129_02115038;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
             Vec3 v2;
-            VEC_Subtract(v7, (Vec3 *) (Unk02039208A *) a, &v2);
+            VEC_Subtract(v7, a, &v2);
             s32 v3 = mUnk_70;
             s32 v4 = func_01ffc9c0(v3, v3 + VEC_Mag(&v2));
             s32 v5 = (s32) (((s64) v1 * *v6 + 0x800) >> 12);

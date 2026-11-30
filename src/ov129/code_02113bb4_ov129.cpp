@@ -181,12 +181,12 @@ s32 UnkStruct_0211baac::func_v3() {
 s32 UnkStruct_0211baac::func_v9() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
     UnkStruct_02039208 v1;
-    v1.mUnk_04 = 0;
-    v1.mUnk_08 = 0;
-    v1.mUnk_0c = -4088;
+    v1.x = 0;
+    v1.y = 0;
+    v1.z = -4088;
     func_02045808((Unk02039208 *) &v1, -0x4000);
-    reg_G3_LIGHT_VECTOR = ((s16) v1.mUnk_04 >> 3 & 0x3ff) | (((s16) v1.mUnk_08 >> 3 & 0x3ff) << 10) |
-                          (((s16) v1.mUnk_0c >> 3 & 0x3ff) << 20);
+    reg_G3_LIGHT_VECTOR = ((s16) v1.x >> 3 & 0x3ff) | (((s16) v1.y >> 3 & 0x3ff) << 10) |
+                          (((s16) v1.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
     if (data_ov127_020b6f48 == 1) {

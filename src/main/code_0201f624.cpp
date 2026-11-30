@@ -60,7 +60,7 @@ void func_0201f624(s32 a, s32 b) {
         data_0208b2a0[i] = 0;
     }
     UnkStruct_02039208 v;
-    v.mUnk_0c = 0;
+    v.z = 0;
     n = data_0208b130[6];
     p = (Unk0209b040A *) data_0208b168[6];
     if (n != 0) {
@@ -130,8 +130,8 @@ void func_0201f624(s32 a, s32 b) {
             if (data_020c529c[p->mUnk_00].mUnk_12 & 8) {
                 *q = 31;
             } else {
-                v.mUnk_04 = p->mUnk_02 << 16;
-                v.mUnk_08 = -p->mUnk_04 << 16;
+                v.x = p->mUnk_02 << 16;
+                v.y = -p->mUnk_04 << 16;
                 *q = func_0201f000(&v);
             }
             if (*q >= 32) {

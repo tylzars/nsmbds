@@ -22,9 +22,9 @@ void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *b) {
     }
     q->mUnk_45e[i] = 1;
     UnkStruct_02039208 *s = &p->mUnk_5c;
-    q->mUnk_400[i].mUnk_04 = s->mUnk_04;
-    q->mUnk_400[i].mUnk_08 = s->mUnk_08;
-    q->mUnk_400[i].mUnk_0c = 0x200000;
+    q->mUnk_400[i].x = s->x;
+    q->mUnk_400[i].y = s->y;
+    q->mUnk_400[i].z = 0x200000;
     q->mUnk_3fc->mUnk_574 = 1;
     func_02012398(data_ov017_02133cf8[i], (Unk02012038 *) &q->mUnk_400[i]);
 }
@@ -59,10 +59,10 @@ BOOL UnkStruct_02133d1c::func_v20() {
 
 s32 UnkStruct_02133d1c::func_v0() {
     mUnk_45e[0] = mUnk_45e[1] = 0;
-    mUnk_f0 = 0x1000;
-    mUnk_f4 = 0x1000;
-    mUnk_f8 = 0x1000;
-    mUnk_5c.mUnk_0c = 0x200000;
+    mUnk_ec.x = 0x1000;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0x1000;
+    mUnk_5c.z = 0x200000;
     mUnk_438 = 0;
     mUnk_43c = 0;
     mUnk_440 = 0;

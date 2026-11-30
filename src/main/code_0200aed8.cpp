@@ -322,13 +322,13 @@ BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
         r = b->mUnk_0c + 0x100000;
     }
     UnkStruct_02039208 o(w, r, 0);
-    UnkStruct_02039208 u(a->mUnk_04 + b->mUnk_00 - o.mUnk_04 - data_020cae1c[c], -(a->mUnk_08 + b->mUnk_04 + o.mUnk_08 + data_020cad94[c]), 0);
+    UnkStruct_02039208 u(a->mUnk_04 + b->mUnk_00 - o.x - data_020cae1c[c], -(a->mUnk_08 + b->mUnk_04 + o.y + data_020cad94[c]), 0);
     if (!(f & 0x1000) && func_0200b0f0(d) != 0x27) {
-        if ((u32) (u.mUnk_04 + o.mUnk_04 * 2) > (u32) (data_020cada4[c] + o.mUnk_04 * 2)) {
+        if ((u32) (u.x + o.x * 2) > (u32) (data_020cada4[c] + o.x * 2)) {
             return 1;
         }
     }
-    return (u32) (u.mUnk_08 + o.mUnk_08 * 2) > (u32) (data_020cad8c[c] + o.mUnk_08 * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (data_020cad8c[c] + o.y * 2);
 }
 
 BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {

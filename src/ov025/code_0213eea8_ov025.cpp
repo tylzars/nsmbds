@@ -12,16 +12,16 @@ s32 UnkStruct_0213eea8B::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_f0 = 0x2400;
-    mUnk_f4 = 0x2400;
-    mUnk_f8 = 0x2400;
+    mUnk_ec.x = 0x2400;
+    mUnk_ec.y = 0x2400;
+    mUnk_ec.z = 0x2400;
     mUnk_4a0.mUnk_04 = 0x10000;
     mUnk_4a0.mUnk_08 = 0x10000;
     mUnk_4ac.mUnk_04 = 0;
     mUnk_4ac.mUnk_08 = 0;
     mUnk_4b9 = 0xff;
     mUnk_4b8 = 0;
-    mUnk_5c.mUnk_0c = -0x180000;
+    mUnk_5c.z = -0x180000;
     mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
     return TRUE;
 }

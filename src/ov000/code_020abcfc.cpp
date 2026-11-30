@@ -26,9 +26,9 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
     if (!func_ov000_020aadf8(&o2, b)) {
         return 0;
     }
-    o3.mUnk_04 = mUnk_18->mUnk_04 & data_02085aa4;
-    o3.mUnk_08 = mUnk_18->mUnk_08;
-    o3.mUnk_0c = mUnk_18->mUnk_0c;
+    o3.x = mUnk_18->mUnk_04 & data_02085aa4;
+    o3.y = mUnk_18->mUnk_08;
+    o3.z = mUnk_18->mUnk_0c;
     mUnk_3c = 0;
     mUnk_30 = 0;
     mUnk_48 = 0;
@@ -53,40 +53,40 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
         if (mUnk_04 == (s32) n->mUnk_00) {
             goto next;
         }
-        o1.mUnk_04 = o2.mUnk_04;
-        o1.mUnk_04 += o3.mUnk_04;
-        o1.mUnk_08 = o2.mUnk_08;
-        o1.mUnk_0c = o2.mUnk_0c;
-        o1.mUnk_0c += o3.mUnk_08;
-        o1.mUnk_08 += o3.mUnk_08;
+        o1.x = o2.x;
+        o1.x += o3.x;
+        o1.y = o2.y;
+        o1.z = o2.z;
+        o1.z += o3.y;
+        o1.y += o3.y;
         j = n->mUnk_24.mUnk_08;
         k = n->mUnk_24.mUnk_04 + c;
         l = n->mUnk_30.mUnk_04 + c;
         i = 0;
-        if (o1.mUnk_08 <= j) {
-            if (o1.mUnk_08 >= n->mUnk_30.mUnk_08) {
+        if (o1.y <= j) {
+            if (o1.y >= n->mUnk_30.mUnk_08) {
                 i |= 1;
             }
         }
-        if (o1.mUnk_0c <= j) {
-            if (o1.mUnk_0c >= n->mUnk_30.mUnk_08) {
+        if (o1.z <= j) {
+            if (o1.z >= n->mUnk_30.mUnk_08) {
                 i |= 2;
             }
         }
         if (i == 0) {
-            if (o1.mUnk_08 <= n->mUnk_30.mUnk_08) {
-                if (o1.mUnk_0c >= j) {
+            if (o1.y <= n->mUnk_30.mUnk_08) {
+                if (o1.z >= j) {
                     i = 4;
                 }
             }
         }
         if (i != 0) {
             if (b != 0) {
-                if (o1.mUnk_04 > l || o1.mUnk_04 < l - 0x10000) {
+                if (o1.x > l || o1.x < l - 0x10000) {
                     i = 0;
                 }
             } else {
-                if (o1.mUnk_04 < k || o1.mUnk_04 > k + 0x10000) {
+                if (o1.x < k || o1.x > k + 0x10000) {
                     i = 0;
                 }
             }
@@ -98,9 +98,9 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
             if (a & 0x100000) {
                 if (f != 0x20002) {
                     UnkStruct_02039208 o4;
-                    o4.mUnk_04 = k;
-                    o4.mUnk_08 = n->mUnk_24.mUnk_08;
-                    o4.mUnk_0c = 0;
+                    o4.x = k;
+                    o4.y = n->mUnk_24.mUnk_08;
+                    o4.z = 0;
                     func_ov000_020aad48(0, 0, 0, &o4);
                 }
                 h = 0x400000;
@@ -108,7 +108,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
             }
         } else {
             h = 4 << b;
-            p = b != 0 ? o1.mUnk_04 - l : o1.mUnk_04 - k;
+            p = b != 0 ? o1.x - l : o1.x - k;
             if (i == 3) {
                 h |= 16 << b;
             }
@@ -136,7 +136,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                     }
                     if ((a & 0xc0000000) == 0) {
                         if (!(u8) (n->mUnk_6b & ((0x20 << b) & 0xff))) {
-                            o3.mUnk_04 -= p;
+                            o3.x -= p;
                         }
                     }
                     h |= 1 << b;
@@ -160,15 +160,15 @@ next:
     }
     if (r != 0) {
         s32 t = mUnk_18->mUnk_04 & data_02085aa4;
-        if (o3.mUnk_04 >= t + 0x8000) {
-            o3.mUnk_04 = t + 0x8000;
+        if (o3.x >= t + 0x8000) {
+            o3.x = t + 0x8000;
         }
-        if (o3.mUnk_04 <= t - 0x8000) {
-            o3.mUnk_04 = t - 0x8000;
+        if (o3.x <= t - 0x8000) {
+            o3.x = t - 0x8000;
         }
-        mUnk_18->mUnk_04 = o3.mUnk_04;
-        mUnk_18->mUnk_08 = o3.mUnk_08;
-        mUnk_18->mUnk_0c = o3.mUnk_0c;
+        mUnk_18->mUnk_04 = o3.x;
+        mUnk_18->mUnk_08 = o3.y;
+        mUnk_18->mUnk_0c = o3.z;
     }
     return r;
 }

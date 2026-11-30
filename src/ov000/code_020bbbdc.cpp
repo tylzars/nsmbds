@@ -200,9 +200,9 @@ void Unk020bbbdcA::func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d) {
         func_ov000_020aea4c(c);
     }
     data_02085a88 = data_ov000_020cad0c;
-    v.mUnk_04 = 0;
-    v.mUnk_08 = 0;
-    v.mUnk_0c = 0;
+    v.x = 0;
+    v.y = 0;
+    v.z = 0;
     func_ov000_020adb50(c);
     func_ov000_020adadc(c);
     data_ov000_020cad74[c] = -data_ov000_020cae70[c][0];

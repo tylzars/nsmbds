@@ -40,7 +40,7 @@ static inline s32 func_ov118_0218f188_inline(s32 v3) {
 s32 UnkStruct_02190048::func_v0() {
     mUnk_12e0 = 0;
     mUnk_3b4 = 1;
-    mUnk_5c.mUnk_0c = 0xc0000;
+    mUnk_5c.z = 0xc0000;
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf) + 1;
     u32 v3 = -(((v1 & 0xf0) >> 4) + 1) << 16;

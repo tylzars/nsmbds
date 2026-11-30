@@ -89,12 +89,12 @@ s32 UnkStruct_02184eec::func_v0() {
     }
     s32 v1 = (mUnk_08 & 0x30) >> 4;
     mUnk_544.func_ov090_0217e984(v1);
-    mUnk_5c.mUnk_08 = mUnk_5c.mUnk_08 - 0x64000;
+    mUnk_5c.y = mUnk_5c.y - 0x64000;
     UnkStruct_020030e8 *v3 = mUnk_3f4;
-    mUnk_6c4.mUnk_04 = mUnk_5c.mUnk_04;
-    mUnk_6c4.mUnk_08 = mUnk_5c.mUnk_08;
-    mUnk_6c4.mUnk_0c = mUnk_5c.mUnk_0c;
-    mUnk_6c4.mUnk_08 = mUnk_6c4.mUnk_08 + 0x32000;
+    mUnk_6c4.x = mUnk_5c.x;
+    mUnk_6c4.y = mUnk_5c.y;
+    mUnk_6c4.z = mUnk_5c.z;
+    mUnk_6c4.y = mUnk_6c4.y + 0x32000;
     s32 v2 = (v1 << 16) + 0xe000;
     mUnk_6e0 = v2;
     v3[0].func_0201bd60((Unk0201a834A *) this, 0, 0x32000, 0x3e000, v2, -v2, 0, 0, 0);
@@ -134,8 +134,8 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
                     mUnk_6e8 = 4;
                     return 0;
                 }
-                s32 v6 = v5->mUnk_5c.mUnk_04;
-                v6 = v6 - mUnk_5c.mUnk_04;
+                s32 v6 = v5->mUnk_5c.x;
+                v6 = v6 - mUnk_5c.x;
                 if (v6 < 0) {
                     v6 = v6 + 0x4000;
                     if (v6 >= 0) {

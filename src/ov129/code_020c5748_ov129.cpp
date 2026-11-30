@@ -252,16 +252,16 @@ void func_ov129_020c5748(void) {
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
     func_02045808((Unk02039208 *) &a, -8192);
-    reg_G3_LIGHT_VECTOR = (((s16) a.mUnk_04 >> 3) & 0x3ff) | ((((s16) a.mUnk_08 >> 3) & 0x3ff) << 10) |
-                          ((((s16) a.mUnk_0c >> 3) & 0x3ff) << 20) | 0x40000000;
+    reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;
     for (s32 b = 0; b < data_ov129_02121bc8; b++) {
         if (data_ov129_02121bf0[b]->mUnk_344 != 0 && data_ov129_02121bf0[b]->mUnk_334 == 0) {
             data_ov129_02121bf0[b]->func_ov129_020c3d84();
         }
     }
-    reg_G3_LIGHT_VECTOR = (((s16) a.mUnk_04 >> 3) & 0x3ff) | ((((s16) -a.mUnk_08 >> 3) & 0x3ff) << 10) |
-                          ((((s16) a.mUnk_0c >> 3) & 0x3ff) << 20) | 0x40000000;
+    reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) -a.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     for (s32 b = 0; b < data_ov129_02121bc8; b++) {
         if (data_ov129_02121bf0[b]->mUnk_344 != 0 && data_ov129_02121bf0[b]->mUnk_334 != 0) {
             data_ov129_02121bf0[b]->func_ov129_020c3d84();

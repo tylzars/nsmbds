@@ -159,14 +159,14 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
     func_02045808((Unk02039208 *) &v1, -0x1000);
     func_02045760((Unk02039208 *) &v1, 0x1000);
     func_02045760((Unk02039208 *) &v2, mUnk_2e8);
-    reg_G3_LIGHT_VECTOR = (((s16) v1.mUnk_04 >> 3) & 0x3ff) | ((((s16) v1.mUnk_08 >> 3) & 0x3ff) << 10) |
-                          ((((s16) v1.mUnk_0c >> 3) & 0x3ff) << 20);
-    reg_G3_LIGHT_VECTOR = (((s16) v2.mUnk_04 >> 3) & 0x3ff) | ((((s16) v2.mUnk_08 >> 3) & 0x3ff) << 10) |
-                          ((((s16) v2.mUnk_0c >> 3) & 0x3ff) << 20) | 0x40000000;
+    reg_G3_LIGHT_VECTOR = (((s16) v1.x >> 3) & 0x3ff) | ((((s16) v1.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) v1.z >> 3) & 0x3ff) << 20);
+    reg_G3_LIGHT_VECTOR = (((s16) v2.x >> 3) & 0x3ff) | ((((s16) v2.y >> 3) & 0x3ff) << 10) |
+                          ((((s16) v2.z >> 3) & 0x3ff) << 20) | 0x40000000;
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
-    func_020580c4(0, (s16) v1.mUnk_04, (s16) v1.mUnk_08, (s16) v1.mUnk_0c);
-    func_020580c4(1, (s16) v2.mUnk_04, (s16) v2.mUnk_08, (s16) v2.mUnk_0c);
+    func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
+    func_020580c4(1, (s16) v2.x, (s16) v2.y, (s16) v2.z);
     func_0205a010(mUnk_28.mUnk_58, 0x7fff);
     func_02059fd0(mUnk_28.mUnk_58, 0x4210);
     for (i = 0; i < 3; i++) {
@@ -229,9 +229,9 @@ void UnkStruct_0209dcac::func_ov127_0209ec2c() {
     func_ov130_02125470(&mUnk_28, func_ov127_0209eed8, 0, 2, 2);
     mUnk_28.func_ov130_02124ca8((Unk0205a70c *) mUnk_2fc.mUnk_4, 0, 0, 0, 0x800, 0);
     func_ov127_0209dcac();
-    mUnk_08.mUnk_04 = data_0208b748.mUnk_04;
-    mUnk_08.mUnk_08 = (s32) data_0208b748.mUnk_08;
-    mUnk_08.mUnk_0c = (s32) data_0208b748.mUnk_0c;
+    mUnk_08.x = data_0208b748.mUnk_04;
+    mUnk_08.y = (s32) data_0208b748.mUnk_08;
+    mUnk_08.z = (s32) data_0208b748.mUnk_0c;
     mUnk_18.mUnk_04 = data_0208b77c.mUnk_04;
     mUnk_18.mUnk_06 = data_0208b77c.mUnk_06;
     mUnk_18.mUnk_08 = data_0208b77c.mUnk_08;

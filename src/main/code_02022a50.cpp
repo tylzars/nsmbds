@@ -227,28 +227,28 @@ void func_02022be4(void) {
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b) {
     UnkStruct_02039208 v;
 
-    v.mUnk_04 = b->mUnk_04;
-    v.mUnk_08 = b->mUnk_08;
-    v.mUnk_0c = b->mUnk_0c;
+    v.x = b->x;
+    v.y = b->y;
+    v.z = b->z;
     if (func_0200565c() == 0) {
         data_02039968(&v, 1);
     }
-    return (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) data_0208b520->mUnk_0c, a, (s32) &v.mUnk_04);
+    return (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) data_0208b520->mUnk_0c, a, (s32) &v.x);
 }
 
 Unk02021bf0 *func_02022aac(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn d) {
     UnkStruct_02039208 v;
 
-    v.mUnk_04 = b->mUnk_04;
-    v.mUnk_08 = b->mUnk_08;
-    v.mUnk_0c = b->mUnk_0c;
+    v.x = b->x;
+    v.y = b->y;
+    v.z = b->z;
     if (func_0200565c() == 0) {
         data_02039968(&v, 1);
     }
     if (c != 0) {
-        return (Unk02021bf0 *) func_0204f334((Unk0204f334 *) data_0208b51c, a, (s32) &v.mUnk_04, c, (void (*)(Unk0204f334N *, void *)) d);
+        return (Unk02021bf0 *) func_0204f334((Unk0204f334 *) data_0208b51c, a, (s32) &v.x, c, (void (*)(Unk0204f334N *, void *)) d);
     }
-    return (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) data_0208b51c, a, (s32) &v.mUnk_04);
+    return (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) data_0208b51c, a, (s32) &v.x);
 }
 
 void func_02022a90(Unk02021bf0 *a, void *b) {

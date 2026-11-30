@@ -45,9 +45,9 @@ s32 UnkStruct_021854d4::func_v0() {
     mUnk_424 = 0;
     Unk02184c00 v1 = data_ov090_02184c00;
     mUnk_426 = ((s16 *) &v1)[mUnk_08 & 3];
-    mUnk_414.mUnk_08 = mUnk_5c.mUnk_08 - 0x32000;
-    mUnk_414.mUnk_0c = mUnk_5c.mUnk_0c;
-    mUnk_414.mUnk_04 = mUnk_5c.mUnk_04;
+    mUnk_414.y = mUnk_5c.y - 0x32000;
+    mUnk_414.z = mUnk_5c.z;
+    mUnk_414.x = mUnk_5c.x;
     mUnk_428.func_ov090_02184ab8(mUnk_3fe);
     s32 v2 = (mUnk_08 >> 4) & 3;
     mUnk_480.mUnk_10 = v2;
@@ -132,14 +132,14 @@ BOOL UnkStruct_021854d4::func_ov090_0218412c(s32 a) {
         mUnk_480.func_ov090_02184628(this);
         mUnk_3fc = mUnk_3fc + 1;
     } else if (mUnk_3fc != -1) {
-        func_ov090_02183ed4(mUnk_480.func_ov090_02184430(mUnk_5c.mUnk_04));
+        func_ov090_02183ed4(mUnk_480.func_ov090_02184430(mUnk_5c.x));
         BOOL v2 = mUnk_3fe != mUnk_400;
         if (v2 != 0) {
             UnkStruct_02039208 v1;
             mUnk_428.func_ov090_02184890(&v1, mUnk_3fe);
-            mUnk_480.mUnk_00.mUnk_04 = v1.mUnk_04;
-            mUnk_480.mUnk_00.mUnk_08 = v1.mUnk_08;
-            mUnk_480.mUnk_00.mUnk_0c = v1.mUnk_0c;
+            mUnk_480.mUnk_00.x = v1.x;
+            mUnk_480.mUnk_00.y = v1.y;
+            mUnk_480.mUnk_00.z = v1.z;
             mUnk_480.func_ov090_02184628(this);
             mUnk_400 = mUnk_3fe;
         } else {
@@ -182,9 +182,9 @@ void UnkStruct_02184390::func_ov090_02184390(UnkStruct_02039208 *a, u16 b) {
     G3_LoadMtx43(&data_02085b20);
     reg_G3_MTX_PUSH = 0;
     UnkStruct_02039208 v1;
-    v1.mUnk_04 = a->mUnk_04 + mUnk_00.mUnk_04;
-    v1.mUnk_08 = a->mUnk_08 + mUnk_00.mUnk_08;
-    v1.mUnk_0c = a->mUnk_0c + mUnk_00.mUnk_0c;
+    v1.x = a->x + mUnk_00.x;
+    v1.y = a->y + mUnk_00.y;
+    v1.z = a->z + mUnk_00.z;
     mUnk_194.func_ov090_0217db60(&v1, b);
     reg_G3_MTX_POP = 1;
 }
@@ -196,7 +196,7 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
         while (v2 != 0) {
             UnkStruct_020986e0 *v3 = v2->mUnk_04;
             if (v3->mUnk_11c == 1) {
-                s32 v4 = v3->mUnk_5c.mUnk_04 - a;
+                s32 v4 = v3->mUnk_5c.x - a;
                 if (v4 > 0xc000) {
                     return 2;
                 }

@@ -31,7 +31,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
     } else {
         u8 b = mUnk_45a;
         mUnk_45a = 0;
-        mUnk_5c.mUnk_04 = mUnk_3fc->mUnk_5c.mUnk_04;
+        mUnk_5c.x = mUnk_3fc->mUnk_5c.x;
         if (mUnk_45b == 0) {
             mUnk_45c--;
             if (mUnk_45c == 0) {
@@ -66,11 +66,11 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         if (mUnk_452 == 0 && mUnk_45b == 0) {
             s32 q;
             UnkStruct_02039208 v;
-            v.mUnk_04 = mUnk_5c.mUnk_04;
-            v.mUnk_08 = mUnk_5c.mUnk_08;
-            v.mUnk_0c = mUnk_5c.mUnk_0c;
+            v.x = mUnk_5c.x;
+            v.y = mUnk_5c.y;
+            v.z = mUnk_5c.z;
             q = -0xe0000;
-            v.mUnk_08 = -0xe0000;
+            v.y = -0xe0000;
             mUnk_444 = func_02022824(mUnk_444, 0x14, v, 0, &q, 0, 0);
             mUnk_448 = func_02022824(mUnk_448, 0x15, v, 0, &q, 0, 0);
             mUnk_44c = func_02022824(mUnk_44c, 0x16, v, 0, &q, 0, 0);

@@ -552,9 +552,9 @@ UnkStruct_02039208 *func_ov008_020e0528(void) {
 }
 
 void UnkStruct_02039208::func_ov008_020e0534() {
-    data_ov008_020f14f0.mUnk_04 = mUnk_04;
-    data_ov008_020f14f0.mUnk_08 = mUnk_08;
-    data_ov008_020f14f0.mUnk_0c = mUnk_0c;
+    data_ov008_020f14f0.x = x;
+    data_ov008_020f14f0.y = y;
+    data_ov008_020f14f0.z = z;
 }
 
 void UnkStruct_020e0590::func_ov008_020e0558() {

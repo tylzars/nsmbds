@@ -123,7 +123,7 @@ BOOL Unk02020608::func_ov010_0211aec8() {
                         mUnk_bad++;
                         func_ov010_02120bb8(0x8f, 1, 0, 0x1000, 0);
                         mUnk_784 |= 8;
-                        mUnk_2bd = mUnk_5c.mUnk_04 > data_0208b3b0[0];
+                        mUnk_2bd = mUnk_5c.x > data_0208b3b0[0];
                     }
                     break;
                 case 8:
@@ -134,7 +134,7 @@ BOOL Unk02020608::func_ov010_0211aec8() {
                     }
                     break;
                 case 9: {
-                    BOOL v5 = mUnk_5c.mUnk_04 > data_0208b3b0[0];
+                    BOOL v5 = mUnk_5c.x > data_0208b3b0[0];
                     u8 v4 = v5;
                     if (mUnk_2bd != v4) {
                         if (v4 == 0) {

@@ -90,19 +90,19 @@ BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b) {
     if (p != 0) {
         switch (p->mUnk_00 & 1) {
         case 0:
-            b->mUnk_04 = p->mUnk_04;
-            b->mUnk_08 = t->mUnk_08->mUnk_04;
-            b->mUnk_0c = t->mUnk_08->mUnk_08;
+            b->x = p->mUnk_04;
+            b->y = t->mUnk_08->mUnk_04;
+            b->z = t->mUnk_08->mUnk_08;
             break;
         case 1:
             if (p->mUnk_04 < p->mUnk_08) {
-                b->mUnk_04 = p->mUnk_04;
-                b->mUnk_08 = t->mUnk_08->mUnk_08;
+                b->x = p->mUnk_04;
+                b->y = t->mUnk_08->mUnk_08;
             } else {
-                b->mUnk_04 = p->mUnk_08;
-                b->mUnk_08 = t->mUnk_08->mUnk_04;
+                b->x = p->mUnk_08;
+                b->y = t->mUnk_08->mUnk_04;
             }
-            b->mUnk_0c = t->mUnk_08->mUnk_0c;
+            b->z = t->mUnk_08->mUnk_0c;
             break;
         }
         return TRUE;
@@ -115,19 +115,19 @@ BOOL UnkStruct_020abcfc::func_ov000_020aaea0(UnkStruct_02039208 *a) {
     if (p != 0) {
         switch (p->mUnk_00 & 1) {
         case 0:
-            a->mUnk_04 = p->mUnk_04;
-            a->mUnk_08 = mUnk_0c->mUnk_04;
-            a->mUnk_0c = mUnk_0c->mUnk_08;
+            a->x = p->mUnk_04;
+            a->y = mUnk_0c->mUnk_04;
+            a->z = mUnk_0c->mUnk_08;
             break;
         case 1:
             if (p->mUnk_04 < p->mUnk_08) {
-                a->mUnk_04 = p->mUnk_04;
-                a->mUnk_08 = mUnk_0c->mUnk_08;
+                a->x = p->mUnk_04;
+                a->y = mUnk_0c->mUnk_08;
             } else {
-                a->mUnk_04 = p->mUnk_08;
-                a->mUnk_08 = mUnk_0c->mUnk_04;
+                a->x = p->mUnk_08;
+                a->y = mUnk_0c->mUnk_04;
             }
-            a->mUnk_0c = mUnk_0c->mUnk_0c;
+            a->z = mUnk_0c->mUnk_0c;
             break;
         }
         return TRUE;
@@ -140,23 +140,23 @@ BOOL UnkStruct_020abcfc::func_ov000_020aadf8(UnkStruct_02039208 *a, u32 b) {
     if (p != 0) {
         switch (p->mUnk_00 & 1) {
         case 0:
-            a->mUnk_04 = p->mUnk_04;
-            a->mUnk_08 = mUnk_10->mUnk_08;
-            a->mUnk_0c = mUnk_10->mUnk_08;
+            a->x = p->mUnk_04;
+            a->y = mUnk_10->mUnk_08;
+            a->z = mUnk_10->mUnk_08;
             break;
         case 1:
-            a->mUnk_04 = p->mUnk_0c;
+            a->x = p->mUnk_0c;
             if (mUnk_10->mUnk_04 < mUnk_10->mUnk_08) {
-                a->mUnk_08 = mUnk_10->mUnk_04;
-                a->mUnk_0c = mUnk_10->mUnk_08;
+                a->y = mUnk_10->mUnk_04;
+                a->z = mUnk_10->mUnk_08;
             } else {
-                a->mUnk_08 = mUnk_10->mUnk_08;
-                a->mUnk_0c = mUnk_10->mUnk_04;
+                a->y = mUnk_10->mUnk_08;
+                a->z = mUnk_10->mUnk_04;
             }
             break;
         }
         if (b != 0) {
-            a->mUnk_04 = -0x1000 - a->mUnk_04;
+            a->x = -0x1000 - a->x;
         }
         return TRUE;
     }
@@ -183,7 +183,7 @@ void UnkStruct_02039208::func_ov000_020aad00(u32 b) {
         func_02022b64(149, this);
         return;
     }
-    func_020222ec(mUnk_04, mUnk_08, mUnk_0c);
+    func_020222ec(x, y, z);
 }
 
 u32 UnkStruct_020abcfc::func_ov000_020aabfc(u32 a, u32 b) {
@@ -439,9 +439,9 @@ u32 UnkStruct_020abcfc::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
             v &= ~0x1c0000;
         }
         UnkStruct_02039208 o;
-        o.mUnk_04 = v4 + 0x8000;
-        o.mUnk_08 = v3 - 0x8000;
-        o.mUnk_0c = 0;
+        o.x = v4 + 0x8000;
+        o.y = v3 - 0x8000;
+        o.z = 0;
         if (v >= 0x28 && v < 0x2b) {
             if (c & 0x200000) {
                 func_ov000_020ae638(data_ov000_020cad40, v, v1, v2);
@@ -536,9 +536,9 @@ u32 UnkStruct_020abcfc::func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d
             v &= ~0x1c0000;
         }
         UnkStruct_02039208 o;
-        o.mUnk_04 = v1 << 12;
-        o.mUnk_08 = -(v2 << 12);
-        o.mUnk_0c = 0;
+        o.x = v1 << 12;
+        o.y = -(v2 << 12);
+        o.z = 0;
         v5 = 0;
         if (v & 0x20000000) {
             if (mUnk_1c->mUnk_08 > 0 && (v2 & 15) >= 8) {

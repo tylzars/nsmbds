@@ -16,23 +16,23 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
     if (v2 == 0) {
         return FALSE;
     }
-    mUnk_010.mUnk_04 = mUnk_000.mUnk_04;
-    mUnk_010.mUnk_08 = mUnk_000.mUnk_08;
-    mUnk_010.mUnk_0c = mUnk_000.mUnk_0c;
+    mUnk_010.x = mUnk_000.x;
+    mUnk_010.y = mUnk_000.y;
+    mUnk_010.z = mUnk_000.z;
     UnkStruct_0218ba40 *v3 = mUnk_0a4;
     s32 v4 = v3->mUnk_418;
     if (v3->mUnk_3f3 == 0) {
-        mUnk_000.mUnk_04 += v4 * data_ov109_0218c58c[v2];
-        mUnk_000.mUnk_08 += v4 * data_ov109_0218c5a0[v2];
+        mUnk_000.x += v4 * data_ov109_0218c58c[v2];
+        mUnk_000.y += v4 * data_ov109_0218c5a0[v2];
     } else {
-        mUnk_000.mUnk_04 -= v4 * data_ov109_0218c58c[v2];
-        mUnk_000.mUnk_08 -= v4 * data_ov109_0218c5a0[v2];
+        mUnk_000.x -= v4 * data_ov109_0218c58c[v2];
+        mUnk_000.y -= v4 * data_ov109_0218c5a0[v2];
     }
     s32 v5;
     if ((u8) (s8) (v2 - 3) <= 1) {
-        v5 = mUnk_000.mUnk_04 - mUnk_020.mUnk_04;
+        v5 = mUnk_000.x - mUnk_020.mUnk_04;
     } else if ((u8) (s8) (v2 - 1) <= 1) {
-        v5 = mUnk_000.mUnk_08 - mUnk_020.mUnk_08;
+        v5 = mUnk_000.y - mUnk_020.mUnk_08;
     }
     if (v5 < 0) {
         v5 = -v5;
@@ -45,8 +45,8 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
             mUnk_0a4->func_ov109_02189f60();
         }
         func_ov109_0218c2b4();
-        s32 v7 = mUnk_000.mUnk_08;
-        s32 v8 = mUnk_000.mUnk_04;
+        s32 v7 = mUnk_000.y;
+        s32 v8 = mUnk_000.x;
         mUnk_020.mUnk_04 = v8;
         mUnk_020.mUnk_08 = v7;
         return TRUE;
@@ -59,14 +59,14 @@ void UnkStruct_0218c4d0::func_ov109_0218c458() {
 }
 
 void UnkStruct_0218c4d0::func_ov109_0218c464(UnkStruct_0218ba40 *a, UnkStruct_02039208 *b, u16 c, s32 *d, s32 *e) {
-    mUnk_000.mUnk_04 = b->mUnk_04;
-    mUnk_000.mUnk_08 = b->mUnk_08;
-    mUnk_000.mUnk_0c = b->mUnk_0c;
-    mUnk_010.mUnk_04 = b->mUnk_04;
-    mUnk_010.mUnk_08 = b->mUnk_08;
-    mUnk_010.mUnk_0c = b->mUnk_0c;
-    s32 v1 = b->mUnk_08;
-    s32 v2 = b->mUnk_04;
+    mUnk_000.x = b->x;
+    mUnk_000.y = b->y;
+    mUnk_000.z = b->z;
+    mUnk_010.x = b->x;
+    mUnk_010.y = b->y;
+    mUnk_010.z = b->z;
+    s32 v1 = b->y;
+    s32 v2 = b->x;
     mUnk_020.mUnk_04 = v2;
     mUnk_020.mUnk_08 = v1;
     if (mUnk_0a4 == NULL) {

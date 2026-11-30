@@ -1,7 +1,7 @@
 #include "ov010/code_020de7d0.h"
 
 void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    u8 v1 = (u32) (a->mUnk_30.mUnk_04.z & 0x80000000) >> 31;
+    u8 v1 = (u32) (a->mUnk_30.z & 0x80000000) >> 31;
     if (func_ov011_0212bba4(b) == 1) {
         if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_021260f4) != 0) {
             mUnk_3ee = v1;
@@ -10,7 +10,7 @@ void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
             return;
         }
         if (((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0) == 1) {
-            mUnk_d4 = 0;
+            mUnk_cc.y = 0;
             if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_02126054) != 0 ||
                 func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_021260e4) != 0 ||
                 func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_0212607c) != 0) {
@@ -53,7 +53,7 @@ void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         if (v2 != 1) {
             return;
         }
-        mUnk_d4 = 0;
+        mUnk_cc.y = 0;
         if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_0212617c) != 0 ||
             func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_02126094) != 0 ||
             func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_02126064) != 0) {

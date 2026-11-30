@@ -68,7 +68,7 @@ BOOL Unk02020608::func_ov010_0210dd94(s32 *b) {
             }
             BOOL v1;
             if ((mUnk_77c & 1) != 0) {
-                if (mUnk_5c.mUnk_08 + mUnk_8c.mUnk_08 > mUnk_768 - 0x10000) {
+                if (mUnk_5c.y + mUnk_8c.y > mUnk_768 - 0x10000) {
                     if (mUnk_b52 == 0) {
                         mUnk_b52 = func_ov011_0212c63c();
                     }

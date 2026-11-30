@@ -333,14 +333,14 @@ void UnkStruct_020daaec::func_ov009_020d39a4(s32 a, s32 b, s32 c, s32 d) {
 // sp, #16 before pop; size 0x30 vs 0x44
 s32 UnkStruct_020daaec::func_v6() {
     func_01ff9010();
-    mUnk_dc.mUnk_04 = mUnk_cc.mUnk_04;
-    mUnk_dc.mUnk_08 = mUnk_cc.mUnk_08;
-    mUnk_dc.mUnk_0c = mUnk_cc.mUnk_0c + 0x400000;
+    mUnk_dc.x = mUnk_cc.x;
+    mUnk_dc.y = mUnk_cc.y;
+    mUnk_dc.z = mUnk_cc.z + 0x400000;
     return 1;
 }
 
 static inline Vec3 *func_ov009_020d3a94_inline(UnkStruct_02039208 *p) {
-    return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
+    return p;
 }
 
 s32 UnkStruct_020daaec::func_v9() {
@@ -364,9 +364,9 @@ s32 UnkStruct_020daaec::func_v9() {
 s32 UnkStruct_020daaec::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
-    mUnk_ec.mUnk_04 = 0;
-    mUnk_ec.mUnk_08 = 0x1000;
-    mUnk_ec.mUnk_0c = 0;
+    mUnk_ec.x = 0;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0;
     mUnk_fc.mUnk_04 = 0;
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
@@ -376,12 +376,12 @@ s32 UnkStruct_020daaec::func_v0() {
     ((UnkStruct_02039208 *) &t)->UnkStruct_02039208::~UnkStruct_02039208();
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 x(v.mUnk_04, v.mUnk_08, v.mUnk_0c);
+            UnkStruct_02039208 x(v.x, v.y, v.z);
             func_ov000_020a3c40(i, &x);
         }
         data_ov000_020caa40[i] = 0x7fff;
     }
-    func_020580c4(0, (s16) v.mUnk_04, (s16) v.mUnk_08, (s16) v.mUnk_0c);
+    func_020580c4(0, (s16) v.x, (s16) v.y, (s16) v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
@@ -389,9 +389,9 @@ s32 UnkStruct_020daaec::func_v0() {
     data_02085a74 = 1;
     data_02085a78 = 0;
     s32 a = data_ov000_020cad94[0] & ~0xfff;
-    mUnk_cc.mUnk_04 = data_ov000_020cae1c[0] & ~0xfff;
-    mUnk_cc.mUnk_08 = -(a + data_ov000_020cad8c[0]);
-    mUnk_cc.mUnk_0c = 0;
+    mUnk_cc.x = data_ov000_020cae1c[0] & ~0xfff;
+    mUnk_cc.y = -(a + data_ov000_020cad8c[0]);
+    mUnk_cc.z = 0;
     func_ov009_020d39a4(data_ov000_020cad8c[0], 0, 0, data_ov000_020cada4[0]);
     ((s32(*)(UnkStruct_020daaec *))((void **) *(void **) this)[6])(this);
     return 1;

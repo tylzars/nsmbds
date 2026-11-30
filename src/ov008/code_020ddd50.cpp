@@ -120,22 +120,22 @@ void UnkStruct_020e9c00::func_ov008_020de31c(s32 a) {
 
 void UnkStruct_020e9c00::func_ov008_020de348() {
     UnkStruct_02039208 v = func_ov008_020de288(0, -0xc0000, 0);
-    s32 d = v.mUnk_04;
-    s32 f = v.mUnk_0c;
-    s32 e = v.mUnk_08;
-    mUnk_cc.mUnk_04 = d;
-    mUnk_cc.mUnk_08 = e;
-    mUnk_cc.mUnk_0c = f;
+    s32 d = v.x;
+    s32 f = v.z;
+    s32 e = v.y;
+    mUnk_cc.x = d;
+    mUnk_cc.y = e;
+    mUnk_cc.z = f;
     UnkStruct_02039208 w(0, 0, 0x400000);
-    s32 a = v.mUnk_04 + w.mUnk_04;
-    s32 b = v.mUnk_08 + w.mUnk_08;
-    s32 c = v.mUnk_0c + w.mUnk_0c;
-    w.mUnk_04 = a;
-    w.mUnk_08 = b;
-    w.mUnk_0c = c;
-    mUnk_dc.mUnk_04 = a;
-    mUnk_dc.mUnk_08 = b;
-    mUnk_dc.mUnk_0c = c;
+    s32 a = v.x + w.x;
+    s32 b = v.y + w.y;
+    s32 c = v.z + w.z;
+    w.x = a;
+    w.y = b;
+    w.z = c;
+    mUnk_dc.x = a;
+    mUnk_dc.y = b;
+    mUnk_dc.z = c;
     func_ov008_020de1dc(0xc0000, 0, 0, 0x100000);
 }
 
@@ -148,7 +148,7 @@ s32 UnkStruct_020e9c00::func_v6() {
 }
 
 static inline Vec3 *func_ov008_020de424_inline(UnkStruct_02039208 *p) {
-    return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
+    return p;
 }
 
 s32 UnkStruct_020e9c00::func_v9() {
@@ -171,9 +171,9 @@ s32 UnkStruct_020e9c00::func_v9() {
 s32 UnkStruct_020e9c00::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
-    mUnk_ec.mUnk_04 = 0;
-    mUnk_ec.mUnk_08 = 0x1000;
-    mUnk_ec.mUnk_0c = 0;
+    mUnk_ec.x = 0;
+    mUnk_ec.y = 0x1000;
+    mUnk_ec.z = 0;
     mUnk_fc.mUnk_04 = 0;
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
@@ -183,12 +183,12 @@ s32 UnkStruct_020e9c00::func_v0() {
     ((UnkStruct_02039208 *) &t)->UnkStruct_02039208::~UnkStruct_02039208();
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w(v.mUnk_04, v.mUnk_08, v.mUnk_0c);
+            UnkStruct_02039208 w(v.x, v.y, v.z);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;
     }
-    func_020580c4(0, (s16) v.mUnk_04, (s16) v.mUnk_08, (s16) v.mUnk_0c);
+    func_020580c4(0, (s16) v.x, (s16) v.y, (s16) v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);

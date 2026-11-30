@@ -62,13 +62,13 @@ s32 UnkStruct_021737bc::func_ov058_02173424(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 v1;
     s8 v2 = a->mUnk_11e;
     UnkStruct_02039208 *v7 = &data_ov000_020caed8[v2];
-    u8 v3 = ((u32) v7->mUnk_04 & 0x80000000) >> 31;
+    u8 v3 = ((u32) v7->x & 0x80000000) >> 31;
     s32 v4 = data_ov000_020cada4[v2];
     s32 v5 = data_ov000_020cae1c[v2] + (v4 >> 1);
-    v1.mUnk_04 = v5;
-    v1.mUnk_04 = v5 + data_ov000_020c4ec4[v3] * ((v4 >> 1) + 0x20000);
-    v1.mUnk_08 = mUnk_5c.mUnk_08;
-    v1.mUnk_0c = 0x80000;
+    v1.x = v5;
+    v1.x = v5 + data_ov000_020c4ec4[v3] * ((v4 >> 1) + 0x20000);
+    v1.y = mUnk_5c.y;
+    v1.z = 0x80000;
     Unk0209bf10B *v6 = func_ov000_0209c178(0x102, 0x10, &v1);
     if (v6 != 0) {
         ((UnkStruct_02173694 *) v6)->mUnk_4ac = ((Unk0209bf10B *) this)->mUnk_04;

@@ -34,7 +34,7 @@ BOOL Unk02020608::func_ov010_0211a9a8() {
                     mUnk_2bd = 0;
                 }
             } else {
-                mUnk_2bd = mUnk_5c.mUnk_04 > data_0208b3b0[0];
+                mUnk_2bd = mUnk_5c.x > data_0208b3b0[0];
                 func_ov010_02105e7c(func_ov011_0212c27c(mUnk_2bd), 4);
                 if ((mUnk_780 & 0x800000) != 0) {
                     func_ov010_0211eda0(data_ov010_021282d0, 0);

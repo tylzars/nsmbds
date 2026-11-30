@@ -75,7 +75,7 @@ void UnkStruct_020e41d4::func_ov129_020e4ee4() {
                 }
             }
             if (!c) {
-                p->func_v0()->mUnk_08 += b;
+                p->func_v0()->y += b;
             }
         }
     }

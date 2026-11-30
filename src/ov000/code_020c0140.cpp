@@ -165,7 +165,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         v4 = v4 - 1;
         mUnk_38[b] = data_ov000_020c2d70[v4];
         mUnk_3c[b] = data_ov000_020c2da8[v4] | ((b & 1) << 16);
-        mUnk_10[b] = l.mUnk_04;
+        mUnk_10[b] = l.x;
         mUnk_18[b] = -0x20000 - data_ov000_020cad94[b];
         v5 = data_02085a7c;
         data_ov000_020cc0e0[b] = 4;

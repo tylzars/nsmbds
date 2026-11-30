@@ -34,10 +34,10 @@ s32 UnkStruct_02188984::func_v9() {
     G3_LoadMtx43(&data_02085b20);
     mUnk_400.func_ov097_021863d8(&v4, mUnk_4b4, mUnk_53c, mUnk_538, !v3);
     if (data_02085a98 == 1) {
-        if ((v4.mUnk_04 >> 19) != 0) {
-            v4.mUnk_04 -= 0x100000;
+        if ((v4.x >> 19) != 0) {
+            v4.x -= 0x100000;
         } else {
-            v4.mUnk_04 += 0x100000;
+            v4.x += 0x100000;
         }
         G3_LoadMtx43(&data_02085b20);
         mUnk_400.func_ov097_021863d8(&v4, mUnk_4b4, mUnk_53c, mUnk_538, !v3);

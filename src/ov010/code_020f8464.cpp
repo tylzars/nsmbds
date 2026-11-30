@@ -72,9 +72,9 @@ BOOL UnkStruct_02127324::func_ov010_020f8644(s32 a) {
     } else if (mUnk_4f0 != -1) {
         func_ov010_020f7f28();
         UnkStruct_02039208 v1;
-        v1.mUnk_04 = mUnk_3f4.mUnk_04;
-        v1.mUnk_08 = mUnk_3f4.mUnk_08;
-        v1.mUnk_0c = mUnk_3f4.mUnk_0c;
+        v1.x = mUnk_3f4.x;
+        v1.y = mUnk_3f4.y;
+        v1.z = mUnk_3f4.z;
         UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) mUnk_410;
         mUnk_414 += 0x1000;
         mUnk_4f1--;
@@ -82,8 +82,8 @@ BOOL UnkStruct_02127324::func_ov010_020f8644(s32 a) {
             v2->func_v37(this, mUnk_4e4->mUnk_00, mUnk_4de, mUnk_4e4->mUnk_04, 0, 1, mUnk_4e4->mUnk_06);
             func_02012290(((u32 *) data_ov010_02122630)[func_02020260(mUnk_4e2)], &mUnk_5c);
             {
-                UnkStruct_02039208 v4(mUnk_5c.mUnk_04 + mUnk_404.mUnk_04, mUnk_5c.mUnk_08 + mUnk_404.mUnk_08,
-                                      mUnk_5c.mUnk_0c + 0x1000);
+                UnkStruct_02039208 v4(mUnk_5c.x + mUnk_404.mUnk_04, mUnk_5c.y + mUnk_404.mUnk_08,
+                                      mUnk_5c.z + 0x1000);
                 s16 v5[3];
                 v5[0] = data_02080304[((u16) mUnk_4e0 >> 4) * 2 + 1];
                 v5[1] = data_02080304[((u16) mUnk_4e0 >> 4) * 2];
@@ -93,10 +93,10 @@ BOOL UnkStruct_02127324::func_ov010_020f8644(s32 a) {
             }
             func_ov010_020f8d30(data_ov010_02127450, 0);
         } else {
-            v1.mUnk_04 += mUnk_5c.mUnk_04;
-            v1.mUnk_08 += mUnk_5c.mUnk_08;
+            v1.x += mUnk_5c.x;
+            v1.y += mUnk_5c.y;
             if (mUnk_4de == 0) {
-                v1.mUnk_04 -= 0x8000;
+                v1.x -= 0x8000;
             }
             v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
         }
@@ -113,20 +113,20 @@ BOOL UnkStruct_02127324::func_ov010_020f8854(s32 a) {
     } else if (mUnk_4f0 != -1) {
         func_ov010_020f7f28();
         UnkStruct_02039208 v1;
-        v1.mUnk_04 = mUnk_3f4.mUnk_04;
-        v1.mUnk_08 = mUnk_3f4.mUnk_08;
-        v1.mUnk_0c = mUnk_3f4.mUnk_0c;
+        v1.x = mUnk_3f4.x;
+        v1.y = mUnk_3f4.y;
+        v1.z = mUnk_3f4.z;
         u8 v3 = mUnk_4e2;
         UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) mUnk_410;
         mUnk_4f1--;
         if ((data_ov000_020cadb4[v3] == data_ov010_0212ae6c[v3] || mUnk_4f1 == 0) && mUnk_4f1 <= 0x62) {
-            v1.mUnk_04 += mUnk_5c.mUnk_04;
-            v1.mUnk_08 += mUnk_5c.mUnk_08;
+            v1.x += mUnk_5c.x;
+            v1.y += mUnk_5c.y;
             v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
             func_ov010_020f8d30(data_ov010_02127458, 0);
         } else {
-            v1.mUnk_04 += mUnk_5c.mUnk_04;
-            v1.mUnk_08 += mUnk_5c.mUnk_08;
+            v1.x += mUnk_5c.x;
+            v1.y += mUnk_5c.y;
             v2->func_v36(this, &v1, mUnk_4de, mUnk_4e4->mUnk_04);
         }
     }
@@ -142,15 +142,15 @@ BOOL UnkStruct_02127324::func_ov010_020f89f0(s32 a) {
         func_ov010_020f812c();
         func_ov010_020f7f28();
         UnkStruct_02039208 v2;
-        v2.mUnk_04 = mUnk_3f4.mUnk_04;
-        v2.mUnk_08 = mUnk_3f4.mUnk_08;
-        v2.mUnk_0c = mUnk_3f4.mUnk_0c;
+        v2.x = mUnk_3f4.x;
+        v2.y = mUnk_3f4.y;
+        v2.z = mUnk_3f4.z;
         UnkStruct_0209a0f4 *v3 = (UnkStruct_0209a0f4 *) mUnk_410;
         if (v1 != 0) {
             func_ov010_020f8d30(data_ov010_02127460, 0);
         } else {
-            v2.mUnk_04 += mUnk_5c.mUnk_04;
-            v2.mUnk_08 += mUnk_5c.mUnk_08;
+            v2.x += mUnk_5c.x;
+            v2.y += mUnk_5c.y;
             v3->func_v36(this, &v2, mUnk_4de, mUnk_4e4->mUnk_04);
             func_02012314(0x116, &mUnk_5c);
         }
@@ -166,11 +166,11 @@ BOOL UnkStruct_02127324::func_ov010_020f8af8(s32 a) {
     } else if (mUnk_4f0 != -1) {
         func_ov010_020f7f28();
         UnkStruct_02039208 v1;
-        v1.mUnk_04 = mUnk_3f4.mUnk_04;
-        v1.mUnk_08 = mUnk_3f4.mUnk_08;
-        v1.mUnk_0c = mUnk_3f4.mUnk_0c;
-        v1.mUnk_04 += mUnk_5c.mUnk_04;
-        v1.mUnk_08 += mUnk_5c.mUnk_08;
+        v1.x = mUnk_3f4.x;
+        v1.y = mUnk_3f4.y;
+        v1.z = mUnk_3f4.z;
+        v1.x += mUnk_5c.x;
+        v1.y += mUnk_5c.y;
         ((UnkStruct_0209a0f4 *) mUnk_410)->func_v36(this, &v1, 0, mUnk_4e4->mUnk_04);
         mUnk_4f1--;
         if (mUnk_4f1 == 0) {
@@ -185,11 +185,11 @@ BOOL UnkStruct_02127324::func_ov010_020f8be4(s32 a) {
         mUnk_4f0++;
         UnkStruct_0209a0f4 *v1 = (UnkStruct_0209a0f4 *) mUnk_410;
         UnkStruct_02039208 v2;
-        v2.mUnk_04 = mUnk_5c.mUnk_04;
-        v2.mUnk_08 = mUnk_5c.mUnk_08;
-        v2.mUnk_0c = mUnk_5c.mUnk_0c;
-        v2.mUnk_08 += 0x40000;
-        v2.mUnk_0c = -0x80000;
+        v2.x = mUnk_5c.x;
+        v2.y = mUnk_5c.y;
+        v2.z = mUnk_5c.z;
+        v2.y += 0x40000;
+        v2.z = -0x80000;
         v1->func_v60(&v2);
     } else if (mUnk_4f0 != -1) {
         if ((((UnkStruct_0209a0f4 *) mUnk_410)->mUnk_77c & 0x80000) != 0) {
@@ -235,9 +235,9 @@ UnkStruct_0212748c *func_ov010_020f8e14(void) {
 // vs 0xf8
 void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b) {
     Unk020f8e78 *v1 = (Unk020f8e78 *) a;
-    s32 v2 = b->mUnk_0c;
-    s32 v3 = b->mUnk_08;
-    s32 v4 = b->mUnk_04;
+    s32 v2 = b->z;
+    s32 v3 = b->y;
+    s32 v4 = b->x;
     reg_G3_MTX_TRANS = v4;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;

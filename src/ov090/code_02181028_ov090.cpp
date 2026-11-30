@@ -57,7 +57,7 @@ s32 UnkStruct_0218509c::func_v0() {
     s32 v5 = v4 << 16;
     mUnk_58c = v5;
     mUnk_588 = v5;
-    mUnk_5c.mUnk_08 = mUnk_5c.mUnk_08 - (v4 << 16);
+    mUnk_5c.y = mUnk_5c.y - (v4 << 16);
     s32 v6 = ((v3 + 1) << 16) - 0x1000;
     s32 v7 = v1 & 0xf;
     s32 v8 = v7 << 15;
@@ -235,8 +235,8 @@ BOOL UnkStruct_0218509c::func_ov090_0218199c(s32 a) {
 
 void UnkStruct_0218509c::func_ov090_02181a80() {
     UnkStruct_02039208 v1 = mUnk_5c;
-    v1.mUnk_08 = v1.mUnk_08 + mUnk_588;
-    v1.mUnk_08 = v1.mUnk_08 + 0x18000;
+    v1.y = v1.y + mUnk_588;
+    v1.y = v1.y + 0x18000;
     func_02022244(v1);
 }
 

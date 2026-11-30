@@ -115,16 +115,12 @@ public:
     /* 14 */ void *mUnk_14;
 };
 
-struct Unk02039208A {
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
 
-class UnkStruct_02039208 : public Unk02039208A {
+class UnkStruct_02039208 : public Vec3 {
 public:
     UnkStruct_02039208();
     s32 func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d);
+    BOOL func_ov000_020a6d3c(UnkStruct_02039208 *b);
     void func_ov000_020aad00(u32 b);
     void func_ov008_020e0534();
     void func_ov010_020d0d18(UnkStruct_02039208 *b);
@@ -140,19 +136,19 @@ public:
     void func_ov129_0210a138(UnkStruct_02039208 *b, s32 c);
     void func_ov129_0210c200();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
-        mUnk_04 = a;
-        mUnk_08 = b;
-        mUnk_0c = c;
+        x = a;
+        y = b;
+        z = c;
     }
     UnkStruct_02039208(const UnkStruct_02039208 &a) {
-        mUnk_04 = a.mUnk_04;
-        mUnk_08 = a.mUnk_08;
-        mUnk_0c = a.mUnk_0c;
+        x = a.x;
+        y = a.y;
+        z = a.z;
     }
     virtual ~UnkStruct_02039208() {
     }
-    void func_ov000_020a0aac_inline(const Unk02039208A &b) {
-        VEC_Add((Vec3 *) (Unk02039208A *) this, (Vec3 *) &b, (Vec3 *) (Unk02039208A *) this);
+    void func_ov000_020a0aac_inline(const Vec3 &b) {
+        VEC_Add(this, (Vec3 *) &b, this);
     }
 };
 

@@ -8,7 +8,7 @@ s32 UnkStruct_021330a4::func_v0() {
         return FALSE;
     }
     mUnk_3b4 = 1;
-    mUnk_5c.mUnk_0c = 0;
+    mUnk_5c.z = 0;
     mUnk_898 = 0;
     mUnk_89c = 0;
     mUnk_8a0 = 0;
@@ -119,9 +119,9 @@ s32 UnkStruct_021330a4::func_v0() {
         mUnk_834[1].mUnk_08 = (p + 1) << 4;
     }
     Unk02132eb0 *q = &data_ov020_02132eb0[(a & 0x300) >> 8];
-    mUnk_e0 = 0;
-    mUnk_e4 = -q->mUnk_00;
-    mUnk_e8 = 0;
+    mUnk_dc.x = 0;
+    mUnk_dc.y = -q->mUnk_00;
+    mUnk_dc.z = 0;
     if (n < 0) {
         mUnk_834[0].mUnk_04 = -q->mUnk_00;
         mUnk_834[0].mUnk_06 = -q->mUnk_02;

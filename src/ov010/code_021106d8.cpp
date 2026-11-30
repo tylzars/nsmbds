@@ -246,9 +246,9 @@ BOOL Unk02020608::func_ov010_02110dc0() {
             if (func_ov010_021209c0(4) != 0) {
                 Vec3 *v4 = &mUnk_4e4;
                 UnkStruct_02039208 v1 = *(UnkStruct_02039208 *) ((u8 *) v4 - 4);
-                v1.mUnk_08 -= 0x4000;
+                v1.y -= 0x4000;
                 if (func_ov010_02110dc0_inline3() != 0) {
-                    v1.mUnk_04 &= data_02085aa4;
+                    v1.x &= data_02085aa4;
                 }
                 u8 v2;
                 if ((mUnk_780 & 0x200000) != 0) {
