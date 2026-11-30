@@ -4,33 +4,10 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-
-struct Unk020daf10A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
+#include "ov010/unk_types.h"
+#include "ov010/code_020e9620.h"
 
 class UnkStruct_02126e40;
-
-class UnkStruct_020e9f24 {
-public:
-    UnkStruct_02039208 *func_ov010_020e9f24();
-    u8 func_ov010_020e9f38(s32 a);
-    u32 func_ov010_020e9f50();
-    void func_ov010_020e9f7c();
-    void func_ov010_020e9fb0();
-    void func_ov010_020e9fd4(s32 a);
-    void func_ov010_020e9fe4();
-    void func_ov010_020ea008(UnkStruct_02126e40 *a);
-
-    /* 00 */ UnkStruct_02126e40 *mUnk_00;
-};
-
-class UnkStruct_021256bc : public UnkStruct_020986e0 {
-public:
-    virtual ~UnkStruct_021256bc();
-    virtual BOOL func_ov010_020dae94();
-};
 
 class UnkStruct_021899e0 {
 public:

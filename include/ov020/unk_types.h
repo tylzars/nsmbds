@@ -8,6 +8,7 @@
 #include "main/code_020030d8.h"
 #include "main/code_02018b1c.h"
 #include "main/code_0200a234.h"
+#include "ov010/unk_types.h"
 
 class UnkStruct_021330a4;
 class UnkStruct_021331e8;
@@ -175,44 +176,6 @@ public:
     /* 3f8 */ u16 mUnk_3f8;
     /* 3fa */ u8 mUnk_3fa;
     /* 3fb */ u8 pad_3fb[0x1];
-};
-
-struct Unk020daf10A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-
-class UnkStruct_020daf10 {
-public:
-    void func_ov010_020daf10(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, u16 d);
-    void func_ov010_020db118(s32 a);
-
-    /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10A mUnk_08;
-    /* 10 */ Unk020daf10A mUnk_10;
-    /* 18 */ Unk020daf10A mUnk_18;
-    /* 20 */ UnkStruct_02039208 mUnk_20;
-    /* 30 */ u8 mUnk_30;
-    /* 31 */ u8 pad_31[3];
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 mUnk_3a;
-    /* 3b */ u8 pad_3b;
-};
-
-class UnkStruct_021256bc : public UnkStruct_020986e0 {
-public:
-    virtual ~UnkStruct_021256bc();
-    virtual BOOL func_ov010_020dae94();
-};
-
-class UnkStruct_021257d0 : public UnkStruct_021256bc {
-public:
-    virtual ~UnkStruct_021257d0();
-    virtual BOOL func_ov010_020db4a8();
-
-    /* 3f4 */ UnkStruct_020daf10 mUnk_3f4;
 };
 
 class UnkStruct_02133428 : public UnkStruct_021257d0 {
