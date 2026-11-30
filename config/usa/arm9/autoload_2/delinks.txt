@@ -109,6 +109,10 @@ libs/autoload_2/src/code_020533dc.c:
     .text       start:0x020533dc end:0x020539c4
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_020539c4.c:
+    .text       start:0x020539c4 end:0x02054a64
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_02054a64.c:
     .text       start:0x02054a64 end:0x02055710
 
