@@ -1,9 +1,7 @@
 #include "ov000/code_020a2c24.h"
 #include "registers.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020a1d3c::func_ov000_020a2c24() {
     if (data_02088f48.func_02007cb0() != 0) {

@@ -1,8 +1,6 @@
 #include "ov010/code_020f3860.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 BOOL func_ov010_020f3860(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
     b->mUnk_04 += 0x10000;

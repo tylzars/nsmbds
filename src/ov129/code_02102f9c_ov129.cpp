@@ -1,5 +1,4 @@
 #include "ov129/code_0210378c_ov129.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_02105e3c::func_ov129_02102f9c(s32 a, s32 *b) {
     Unk020391e8 v1;

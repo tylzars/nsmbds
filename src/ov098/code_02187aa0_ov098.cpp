@@ -2,9 +2,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
 

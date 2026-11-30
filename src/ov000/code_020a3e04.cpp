@@ -1,8 +1,6 @@
 #include "ov000/code_020a3e04.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void func_ov000_020a5130(UnkStruct_020a521c *a) {
     u16 b = a->mUnk_02;

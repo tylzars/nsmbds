@@ -16,9 +16,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02003bf8.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

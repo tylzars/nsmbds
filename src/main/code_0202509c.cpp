@@ -1,9 +1,7 @@
 #include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_0202509c_inline(void) {
     return data_02088800 == 2;

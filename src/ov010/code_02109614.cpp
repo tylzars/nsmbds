@@ -1,5 +1,4 @@
 #include "ov010/code_02109614.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov010_02109614_inline1(s32 a, s32 b) {
     return a == b;

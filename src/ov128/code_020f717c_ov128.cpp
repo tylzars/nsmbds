@@ -5,9 +5,7 @@
 #include "main/code_02023f04.h"
 #include "main/unk_types.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: size, frame: mUnk_5c.mUnk_04 is loaded into r2 at +0x48 and reused by add r1, r1, r2 at +0x68, not
 // loaded into r0 at +0x48 and again by ldr r1, [r4, #96] before the add; every later row is one instruction earlier;

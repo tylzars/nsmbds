@@ -1,9 +1,7 @@
 #include "ov010/code_020ebc94.h"
 #include "ov010/code_020eab14.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void func_ov010_020ebc94(UnkStruct_020ea010 *a, s32 b, s32 c) {
     UnkStruct_020391e8 v1(0);

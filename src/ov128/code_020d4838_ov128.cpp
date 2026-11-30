@@ -1,8 +1,6 @@
 #include "ov128/code_020d4838_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020d0eac::func_ov128_020d4838() {
     void *v1 = func_020087f0(0xd000);

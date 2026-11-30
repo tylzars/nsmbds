@@ -1,8 +1,6 @@
 #include "ov128/code_020be344_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020bfee8::func_ov128_020be344(UnkStruct_020391e8 *a) {
     mUnk_08.mUnk_04 = a->mUnk_04;

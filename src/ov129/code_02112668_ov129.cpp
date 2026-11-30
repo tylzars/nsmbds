@@ -7,9 +7,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];

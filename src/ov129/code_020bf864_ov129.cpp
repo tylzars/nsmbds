@@ -1,8 +1,6 @@
 #include "ov129/code_020bf864_ov129.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020bba38::func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b) {
     Unk020bbb7cA v1(0);

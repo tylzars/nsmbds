@@ -1,8 +1,6 @@
 #include "ov048/code_021475f0_ov048.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

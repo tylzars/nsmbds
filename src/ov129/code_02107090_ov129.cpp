@@ -1,9 +1,7 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02021108.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 Unk02105e3cFn data_ov129_02122498[3] = {&UnkStruct_02105e3c::func_ov129_021084b4,
                                         &UnkStruct_02105e3c::func_ov129_02108468,

@@ -1,7 +1,5 @@
 #include "main/code_0201cd7c.h"
 #include "main/code_0201c1e4.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
 typedef BOOL (UnkStruct_0201c1e4::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
 

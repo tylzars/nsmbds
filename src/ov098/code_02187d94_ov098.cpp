@@ -2,9 +2,7 @@
 #include "main/code_0200bed4.h"
 #include "code_02043380.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: size, frame: v8 in r7, v10 in r6 vs r6, r7; v1[v8] in fp vs [sp, #12], no ldr r1, [sp, #12] before ldr
 // r3, [r1, #100] and strb [fp, #1984] vs ldr r0, [sp, #12]; strb [r0, #1984]; ldr r2, [r9, #1064] before ldr r1, [r4,

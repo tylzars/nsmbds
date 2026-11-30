@@ -5,9 +5,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
     s8 *v1 = mUnk_0a4->mUnk_400;

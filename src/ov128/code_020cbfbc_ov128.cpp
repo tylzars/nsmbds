@@ -1,8 +1,6 @@
 #include "ov128/code_020cbfbc_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020cbb68::func_ov128_020cbfbc() {
     if (mUnk_33cc > 3 && mUnk_33cc < 17) {

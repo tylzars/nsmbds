@@ -1,8 +1,6 @@
 #include "ov052/code_021570b0.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_021570b0::func_ov052_021577ec() {
     if (data_02088f48.func_02007cb0() != 0) {

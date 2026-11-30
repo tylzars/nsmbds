@@ -15,7 +15,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov088_02181864_inline1(UnkStruct_020986e0 *a) {
     if (a->mUnk_11c == 2) {

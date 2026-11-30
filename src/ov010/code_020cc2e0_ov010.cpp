@@ -1,5 +1,4 @@
 #include "ov010/code_020cc2e0_ov010.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020cc2e0B::func_ov010_020cc2e0() {
     mUnk_484 = -0x100;

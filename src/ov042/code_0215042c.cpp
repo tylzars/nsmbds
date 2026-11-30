@@ -10,9 +10,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_021526e0::func_v37(UnkStruct_020986e0 *a) {
     Unk021526e0Fn f = data_ov042_02152618;

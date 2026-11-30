@@ -1,8 +1,6 @@
 #include "ov128/code_020bf87c_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void func_ov128_020bf87c(void) {
     if (data_ov128_02104860 <= data_ov128_02104884) {

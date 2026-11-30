@@ -1,8 +1,6 @@
 #include "ov010/code_02108bec.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov010_02108dc8_inline(s32 a, s32 b) {
     return a == b;

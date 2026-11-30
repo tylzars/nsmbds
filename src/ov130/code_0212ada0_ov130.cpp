@@ -2,9 +2,7 @@
 #include "ov130/unk_types.h"
 #include "main/code_0200e73c.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_0212aec4::func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, u8 f) {
     s32 v1;

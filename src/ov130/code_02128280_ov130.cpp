@@ -14,9 +14,7 @@
 #include "registers.h"
 #include "code_02044cc8.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 s32 UnkStruct_02138a58::func_v3() {
     if (data_0203d2b0 == 0x148) {

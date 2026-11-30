@@ -17,7 +17,6 @@
 
 typedef UnkStruct_02039208 (*Unk02045bdcFn)(const UnkStruct_02039208 &, const Unk02039208A &);
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

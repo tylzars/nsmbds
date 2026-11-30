@@ -1,8 +1,6 @@
 #include "ov129/code_02107dfc_ov129.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_02105e3c::func_ov129_02107dfc(s32 a) {
     mUnk_be44[a].mUnk_00 += mUnk_be44[a].mUnk_08;

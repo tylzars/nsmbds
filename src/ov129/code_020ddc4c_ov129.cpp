@@ -2,9 +2,7 @@
 #include "main/code_0200da60.h"
 #include "code_02046644.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020dbc74::func_ov129_020ddc4c(s32 a) {
     s32 v1 = mUnk_0210[a].mUnk_0c;

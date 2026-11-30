@@ -3,9 +3,7 @@
 #include "main/code_0202509c.h"
 #include "code_02046644.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov130_02128b88_inline(s32 a) {
     return a != 0;

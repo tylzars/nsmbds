@@ -1,8 +1,6 @@
 #include "ov054/code_021618f0_ov054.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: frame, regs, order: b in r8 vs r7 (mov r8, r2), v2 in r7 vs r6, v6 in r5 vs r9 (ldr r5, [r2, r0, lsl
 // #2]), v8 in r4 vs r8, v7 in r6 vs r4 (sub r6, r2, r1), str sl vs r9 at [sp, #84]; lsl r2, r2, #4 right after str r2,

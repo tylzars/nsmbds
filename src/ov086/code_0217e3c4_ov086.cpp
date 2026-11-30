@@ -9,9 +9,7 @@
 #include "code_02043380.h"
 #include "code_0205a094.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
     return a == b;

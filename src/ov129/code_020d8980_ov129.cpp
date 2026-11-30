@@ -1,9 +1,7 @@
 #include "ov129/code_020d8980_ov129.h"
 #include "registers.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 s32 UnkStruct_020d9000::func_v20(s32 a) {
     if (func_02043750(a, 13, 16) != 0 || a == 12) {

@@ -3,9 +3,7 @@
 #include "main/code_02022a50.h"
 #include "main/code_02008a6c.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_0209a894::UnkStruct_0209a894() {}
 

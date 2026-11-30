@@ -1,8 +1,6 @@
 #include "ov128/code_020db970_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void func_ov128_020db970(UnkStruct_020db4a4 *a) {
     s32 v1;

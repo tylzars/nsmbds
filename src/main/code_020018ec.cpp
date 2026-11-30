@@ -1,3 +1,5 @@
+#pragma dont_inline on
+
 #include "main/code_020018ec.h"
 #include "main/code_02025f50.h"
 #include "registers.h"
@@ -57,8 +59,6 @@ UnkStruct_02003090::UnkStruct_02003090() {
 
 UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-UnkStruct_020391e8::~UnkStruct_020391e8() {}
-
 UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0200314c::~UnkStruct_0200314c() {}
@@ -71,8 +71,6 @@ UnkStruct_0200313c::UnkStruct_0200313c() {
 }
 
 UnkStruct_0200314c::UnkStruct_0200314c() {}
-
-UnkStruct_020391e8::UnkStruct_020391e8() {}
 
 UnkStruct_02003070::UnkStruct_02003070() {}
 

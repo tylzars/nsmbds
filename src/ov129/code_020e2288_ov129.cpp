@@ -4,9 +4,7 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/code_0202509c.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
     p->mUnk_04 = t.mUnk_04;

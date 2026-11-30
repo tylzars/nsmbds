@@ -1,6 +1,4 @@
 #include "ov127/code_0209b898_ov127.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
 // non-matching: b in r4 and the loaded x in r1, not b in r5 and x in r0 (`mul r0, r1, r4`, not `mul r1, r0, r5`); zeros
 // stored by `str r1, [sp, #12]`, not `str r1, [r4, #4]` after `add r4, sp, #8`; `ldr r2, [r7, #24]` before the

@@ -1,8 +1,6 @@
 #include "main/code_0201b518.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 UnkStruct_0201c0f4::UnkStruct_0201c0f4() {
     func_0201c0d8();

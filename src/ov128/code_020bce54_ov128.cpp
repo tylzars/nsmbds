@@ -1,8 +1,6 @@
 #include "ov128/code_020bce54_ov128.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020be0d4::func_ov128_020bce54() {
     if (mUnk_1c != 0) {

@@ -1,5 +1,4 @@
 #include "ov128/code_020d0940_ov128.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020ce2dc::func_ov128_020d0940() {
     for (s32 i = 0; i < 40; i++) {

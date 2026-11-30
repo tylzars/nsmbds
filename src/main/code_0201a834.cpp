@@ -1,8 +1,6 @@
 #include "main/code_0201a834.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 UnkStruct_0201b074::UnkStruct_0201b074() {
     mUnk_50 = 5;

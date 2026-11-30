@@ -1,8 +1,6 @@
 #include "ov054/code_02160678_ov054.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: frame, regs, order: each packed value loads mUnk_04 before mUnk_08 (ldr r0, [sp, #48] vs ldr r0,
 // [sp, #52]) with the b->mUnk_0c load inside it vs after the orr; first mov r9, r7 after the reg_G3_TEXCOORD store vs

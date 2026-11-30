@@ -1,8 +1,6 @@
 #include "ov052/code_02155a40.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 UnkStruct_0215ae64 *func_ov052_02155d3c(void) {
     return new UnkStruct_0215ae64();

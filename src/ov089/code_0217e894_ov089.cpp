@@ -8,7 +8,6 @@
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 

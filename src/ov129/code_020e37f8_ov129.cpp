@@ -7,9 +7,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
     if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {

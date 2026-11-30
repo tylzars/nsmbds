@@ -1,8 +1,6 @@
 #include "ov010/code_020eab14.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020ea010::func_ov010_020eab14() {
     s32 b;

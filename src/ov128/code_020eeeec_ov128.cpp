@@ -1,5 +1,4 @@
 #include "ov128/code_020eeeec_ov128.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 // non-matching: regs, order: mov r2, #0 before mov sl, r0, not after; the first loop stores r1 from mov r1, r2, not ldr
 // r0, [sp, #16] inside the loop; ldr r4, [r0, #3044], ldr r3, [r0, #3040] and the pool ldr r2 all before the stores to

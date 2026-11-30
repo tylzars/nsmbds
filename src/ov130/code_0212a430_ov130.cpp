@@ -1,6 +1,5 @@
 #include "ov130/unk_types.h"
 #include "main/code_0202509c.h"
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_0212aec4::func_ov130_0212a430(s32 a, s32 b, s32 c) {
     func_ov130_0212469c(0, 128, a, 0, 0);

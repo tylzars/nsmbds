@@ -12,9 +12,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 
-inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 void UnkStruct_020e41d4::func_ov129_020e4d6c() {
     mUnk_1714 = 240;
