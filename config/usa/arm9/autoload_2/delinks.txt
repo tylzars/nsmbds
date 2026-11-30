@@ -1203,6 +1203,10 @@ libs/autoload_2/src/code_0207e74c.c:
     .text       start:0x0207e74c end:0x0207eeb4
 
 // provisional: file name and boundaries
+libs/autoload_2/src/code_0207eeb4.c:
+    .text       start:0x0207eeb4 end:0x0207f730
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_0207f730.c:
     .text       start:0x0207f730 end:0x0207fcd4
 
