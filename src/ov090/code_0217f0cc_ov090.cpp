@@ -266,14 +266,10 @@ BOOL func_ov090_0217faa4(void) {
     return func_ov010_020daecc();
 }
 
-// non-matching: order: mov r2, #12 vs mov r2, #16 before the func_02080050 call that follows mov r1, #9 with the
-// UnkStruct_0200314c constructor in r3; 1 word differs (first +0x98)
 UnkStruct_02184c9c *func_ov090_0217fac8(void) {
     return new UnkStruct_02184c9c;
 }
 
-// non-matching: size: ldr r0, [pc, #92] before str r0, [r4, #924] has its own pool word vs ldr r0, [pc, #56] reusing
-// the pool word of the ldr ip at +0xc; size 0xe4 vs 0xe0, and 0xec vs 0xe8 in the second copy
 UnkStruct_02184dcc::~UnkStruct_02184dcc() {}
 
 BOOL UnkStruct_02184dcc::func_v20() {
@@ -448,8 +444,6 @@ BOOL UnkStruct_02184dcc::func_ov090_021802e0(Unk02184dccFn *a) {
     return TRUE;
 }
 
-// non-matching: size: mov r2, #12 vs mov r2, #16 before the func_02080050 call that follows mov r1, #9 with the
-// UnkStruct_0200314c constructor in r3; 1 word differs (first +0x98)
 UnkStruct_02184dcc *func_ov090_0218036c(void) {
     return new UnkStruct_02184dcc;
 }

@@ -154,7 +154,6 @@ void func_ov090_0217e088(u32 a) {
     func_ov090_0217df5c(0x53b);
 }
 
-// non-matching: order: mov r2, #12 vs mov r2, #16 before the second call, in both copies; 1 word differs (first +0x30)
 UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
 
 // non-matching: size: mov r1, #1536 and rsb sl, r1, #0 vs mov r0, #3072 and rsb r3, r0, #0; add r0, sl, #1536 inside

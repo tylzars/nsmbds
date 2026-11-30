@@ -192,6 +192,7 @@ public:
     ~UnkStruct_0200314c();
 
     /* 0x0 */ UnkStruct_020030d8 mUnk_00;
+    /* 0xc */ s32 mUnk_0c;
 };
 
 class UnkStruct_0200313c {
