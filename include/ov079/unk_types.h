@@ -5,6 +5,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/unk_types.h"
+#include "ov000/code_020abcfc.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020018ec.h"
 
@@ -28,7 +29,10 @@ public:
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[0x14];
+    /* 9c */ s32 mUnk_9c;
+    /* a0 */ u8 pad_a0[0xa];
+    /* aa */ u8 mUnk_aa;
+    /* ab */ u8 pad_ab[5];
 };
 
 class UnkStruct_0217bac8 : public UnkStruct_020cee34 {
@@ -68,7 +72,7 @@ public:
     void func_ov079_0217b968();
     BOOL func_ov079_0217b9b4(Unk0217bac8Fn a);
 
-    /* 4bc */ u8 pad_4bc[0x10];
+    /* 4bc */ Unk020abcfcB mUnk_4bc;
     /* 4cc */ Unk020a4868H mUnk_4cc;
     /* 57c */ Unk020a4868H mUnk_57c;
     /* 62c */ Unk020a4868H mUnk_62c;
@@ -159,6 +163,11 @@ public:
 };
 
 extern s16 data_ov079_0217c0d0[2];
+extern s32 data_ov079_0217c0d4[2];
+extern s32 data_ov079_0217c0dc[2];
+extern s32 data_ov079_0217c12c[2];
+extern Unk020a47a0 data_ov079_0217c13c;
+extern Unk020a47a0 data_ov079_0217c158;
 extern s32 data_ov079_0217c0e4[2];
 extern s32 data_ov079_0217c0ec[2];
 extern s32 data_ov079_0217c0f4[2];
