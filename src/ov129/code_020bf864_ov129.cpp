@@ -3,7 +3,7 @@
 
 
 void UnkStruct_020bba38::func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b) {
-    Unk020bbb7cA v1(0);
+    Unk020bbb7cA v1;
     v1.mUnk_00.mUnk_04 = a->mUnk_04;
     v1.mUnk_00.mUnk_08 = a->mUnk_08;
     v1.mUnk_0c = b;
@@ -11,7 +11,7 @@ void UnkStruct_020bba38::func_ov129_020bf864(UnkStruct_020391e8 *a, s16 b) {
 }
 
 void UnkStruct_020bf8a4::func_ov129_020bf8a4(Unk020bbb7cA *a) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_00.mUnk_04;
     v1.mUnk_08 = a->mUnk_00.mUnk_08;
     func_v3(&v1, a->mUnk_0c);

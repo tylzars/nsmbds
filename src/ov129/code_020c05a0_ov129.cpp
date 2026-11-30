@@ -175,6 +175,6 @@ UnkStruct_020bfab8::~UnkStruct_020bfab8() {
     data_ov129_02121ad8 = 0;
 }
 
-UnkStruct_020bfab8::UnkStruct_020bfab8() : mUnk_04(0) {
+UnkStruct_020bfab8::UnkStruct_020bfab8() {
     data_ov129_02121ad8 = this;
 }

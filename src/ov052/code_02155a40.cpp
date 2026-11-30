@@ -45,6 +45,6 @@ void UnkStruct_0215ae64::func_ov052_02155b00() {
     mUnk_70 = data_0208588c[1]->mEntries;
 }
 
-UnkStruct_0215ae64::UnkStruct_0215ae64() : mUnk_6c(0), mUnk_12c(0), mUnk_138(0) {}
+UnkStruct_0215ae64::UnkStruct_0215ae64() : mUnk_6c(0) {}
 
 UnkStruct_0215ae64::~UnkStruct_0215ae64() {}

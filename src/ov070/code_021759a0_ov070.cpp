@@ -414,7 +414,7 @@ void UnkStruct_02177634::func_ov070_02176af4() {
 }
 
 u16 UnkStruct_02177634::func_ov070_02176bbc() {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     func_ov070_02176c00(&v1);
     u16 v2 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
     mUnk_854 = v2;

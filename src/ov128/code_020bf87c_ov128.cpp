@@ -148,4 +148,4 @@ void func_ov128_020bfeac(void) {
 
 UnkStruct_020bfee8::~UnkStruct_020bfee8() {}
 
-UnkStruct_020bfee8::UnkStruct_020bfee8() : mUnk_08(0), mUnk_14(0), mUnk_20(0) {}
+UnkStruct_020bfee8::UnkStruct_020bfee8() {}

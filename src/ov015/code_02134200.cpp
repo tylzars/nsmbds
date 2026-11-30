@@ -62,7 +62,7 @@ void UnkStruct_0213473c::func_ov015_02134400() {
     mUnk_598.func_0201c01c();
 }
 
-inline UnkStruct_0213473c::UnkStruct_0213473c() : mUnk_658(0) {
+inline UnkStruct_0213473c::UnkStruct_0213473c() {
 }
 
 UnkStruct_0213473c *func_ov015_02134444() {

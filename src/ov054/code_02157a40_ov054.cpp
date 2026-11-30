@@ -6,11 +6,11 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0216d888::UnkStruct_0216d888() : mUnk_3f4(0) {}
+inline UnkStruct_0216d888::UnkStruct_0216d888() {}
 
 inline UnkStruct_0216d888::~UnkStruct_0216d888() {}
 
-inline UnkStruct_0216d774::UnkStruct_0216d774() : mUnk_4ac(0) {}
+inline UnkStruct_0216d774::UnkStruct_0216d774() {}
 
 Unk0216d774Fn data_ov054_02171790 = &UnkStruct_0216d774::func_ov054_02158150;
 Unk0216d774Fn data_ov054_02171788 = &UnkStruct_0216d774::func_ov054_02157fc4;

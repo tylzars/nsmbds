@@ -86,7 +86,7 @@ extern UnkStruct_020141b8 data_ov008_020ee58c;
 
 class UnkStruct_020e67ec : public UnkStruct_020137b8 {
 public:
-    UnkStruct_020e67ec() : mUnk_858(0) {
+    UnkStruct_020e67ec() {
     }
     virtual ~UnkStruct_020e67ec();
     virtual s32 func_ov008_020cf7c8();

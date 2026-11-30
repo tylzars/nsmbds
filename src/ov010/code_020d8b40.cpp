@@ -4,7 +4,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_02125228::UnkStruct_02125228() : mUnk_418(0), mUnk_424(0) {}
+inline UnkStruct_02125228::UnkStruct_02125228() {}
 
 void UnkStruct_02125228::func_ov010_020d8b40() {
     mUnk_4d8 = 1;

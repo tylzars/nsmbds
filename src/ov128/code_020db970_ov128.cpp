@@ -546,7 +546,7 @@ UnkStruct_020db3bc *func_ov128_020dcaf4(void) {
     return new UnkStruct_020db3bc();
 }
 
-UnkStruct_020db4a4::UnkStruct_020db4a4() : mUnk_04(NULL), mUnk_08(NULL), mUnk_0c(0), mUnk_18(0), mUnk_24(0) {}
+UnkStruct_020db4a4::UnkStruct_020db4a4() : mUnk_04(NULL), mUnk_08(NULL) {}
 
 UnkStruct_020e1544::~UnkStruct_020e1544() {}
 

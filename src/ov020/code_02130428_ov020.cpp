@@ -322,7 +322,7 @@ void UnkStruct_021330a4::func_ov020_02130ee0() {
 // non-matching: the else branch loads mUnk_8a0 with ldreq r0 after moveq r0, #0, not ldreq r1 before it; extra ldr r0,
 // [sp, #20] before str r0, [r9, #1360]; size 0xac vs 0xa8
 void UnkStruct_021330a4::func_ov020_02130f1c() {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     if (mUnk_8b8 != 0) {
         v1.mUnk_04 = mUnk_8a0;
         v1.mUnk_08 = 0;
@@ -331,7 +331,7 @@ void UnkStruct_021330a4::func_ov020_02130f1c() {
         v1.mUnk_08 = mUnk_8a0;
     }
     for (s32 i = 0; i < 3; i++) {
-        UnkStruct_020391e8 v2(0);
+        UnkStruct_020391e8 v2;
         v2 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(&v1, &mUnk_84c[i].mUnk_04);
         mUnk_538[i].mUnk_14.mUnk_00 = v2.mUnk_04;
         mUnk_538[i].mUnk_14.mUnk_04 = v2.mUnk_08;

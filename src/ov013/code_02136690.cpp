@@ -104,7 +104,7 @@ void func_ov013_02137914(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
 
 void func_ov013_021378a4(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
     Unk0213b41c t = data_ov013_0213b41c;
-    UnkStruct_020391e8 w(0);
+    UnkStruct_020391e8 w;
     w.mUnk_04 = t.mUnk_00[func_ov000_0209acd4(a, &a->mUnk_5c)];
     w.mUnk_08 = 0x2000;
     b->func_v27(&w);

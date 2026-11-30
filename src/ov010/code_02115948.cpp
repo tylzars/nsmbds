@@ -11,7 +11,7 @@ static inline BOOL func_ov010_02115c30_inline(Unk02020608 *a) {
 }
 
 BOOL func_ov010_02115948(Unk02020608 *a) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     switch (a->mUnk_b9e) {
         case 0:
             a->mUnk_b9e = a->mUnk_b9e + 1;

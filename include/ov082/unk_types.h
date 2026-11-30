@@ -49,7 +49,7 @@ public:
 
 class UnkStruct_0217babc : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217babc() : mUnk_58c(0) {}
+    UnkStruct_0217babc() {}
     virtual ~UnkStruct_0217babc();
     virtual BOOL func_v3();
     virtual BOOL func_v9();

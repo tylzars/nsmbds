@@ -6,7 +6,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0218a640::UnkStruct_0218a640() : mUnk_3f4(0) {}
+inline UnkStruct_0218a640::UnkStruct_0218a640() {}
 
 inline UnkStruct_0218a52c::UnkStruct_0218a52c() {}
 

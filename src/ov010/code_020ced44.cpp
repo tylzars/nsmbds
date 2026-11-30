@@ -10,7 +10,7 @@ inline UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
 
 UnkStruct_020cee34::~UnkStruct_020cee34() {}
 
-UnkStruct_020cee34::UnkStruct_020cee34() : mUnk_4a0(0), mUnk_4ac(0) {}
+UnkStruct_020cee34::UnkStruct_020cee34() {}
 
 void UnkStruct_020cee6c::func_ov010_020cee6c() {
     mUnk_3f4.mUnk_04 = 0x1000;
@@ -92,7 +92,7 @@ void UnkStruct_020cee6c::func_ov010_020cf040(u32 a) {
     }
     Unk02020608 *p = func_02020608(a);
     u8 r = (((u32) (p->mUnk_5c.mUnk_04 - mUnk_5c.mUnk_04)) & 0x80000000) >> 31;
-    UnkStruct_020391e8 v(0);
+    UnkStruct_020391e8 v;
     v.mUnk_04 = data_ov000_020c4ec4[r] * 0xc00;
     v.mUnk_08 = 0x3000;
     ((UnkStruct_0209a0f4 *) p)->func_v29(&v, 0);

@@ -5,7 +5,7 @@
 // [sp] after str r1, [sp, #48]; mov r8, r0 before beq and mov r7, r0 after vs mov r7, r0 before and mov r8, r0 after;
 // lsl r1, r7, #16 vs asr r0, r7, #4 and lsl r1, r0, #11; size 0x67c vs 0x678
 void Unk02105e3cB::func_ov129_02106a18() {
-    UnkStruct_020391e8 a(0);
+    UnkStruct_020391e8 a;
     s32 b = 0;
     for (s32 i = 0; i < 32; i++) {
         mUnk_118[i] = b;
@@ -14,7 +14,7 @@ void Unk02105e3cB::func_ov129_02106a18() {
     }
     mUnk_178 = b;
     s32 c = func_ov129_02106044(&mUnk_10);
-    UnkStruct_020391e8 d(0);
+    UnkStruct_020391e8 d;
     s32 e = 0;
     s32 f;
     do {
@@ -109,7 +109,7 @@ void Unk02105e3cB::func_ov129_02106a18() {
     }
     mUnk_17a = 0;
     UnkStruct_020391e8 q(0, 0);
-    UnkStruct_020391e8 r(0);
+    UnkStruct_020391e8 r;
     s32 t = 0;
     for (s32 i = 0; i < 32; i++, t += 0x10000) {
         if (mUnk_138[i] == 1) {

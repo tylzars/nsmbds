@@ -23,8 +23,7 @@ void UnkStruct_02124f7c::func_ov010_020d778c(u32 a) {
     mUnk_474 = (a & 0xf000000) >> 12;
 }
 
-UnkStruct_02124f7c::UnkStruct_02124f7c()
-    : mUnk_410(0), mUnk_41c(0), mUnk_428(0), mUnk_434(0), mUnk_440(0), mUnk_44c(0), mUnk_458(0) {}
+UnkStruct_02124f7c::UnkStruct_02124f7c() {}
 
 BOOL UnkStruct_02124f7c::func_ov010_020d77ac() {
     void *v1;

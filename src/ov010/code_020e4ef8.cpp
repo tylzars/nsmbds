@@ -8,7 +8,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_020e6334::func_ov010_020e4ef8() {
     s16 v1[2];
-    UnkStruct_020391e8 v2(0);
+    UnkStruct_020391e8 v2;
     v1[0] = 0;
     v1[1] = 0;
     v2.mUnk_04 = 0x1000;
@@ -246,7 +246,7 @@ void UnkStruct_020e6334::func_ov010_020e555c() {
 }
 
 void UnkStruct_020e6334::func_ov010_020e573c() {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
     func_0200d578(data_ov011_0212ee74[mUnk_b0], mUnk_2c.mUnk_04, mUnk_2c.mUnk_08 + 0x8000, 0, (u8) mUnk_94, 3,

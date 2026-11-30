@@ -61,7 +61,7 @@ BOOL UnkStruct_021331e8::func_ov020_021316a8() {
         if (mUnk_3ea != 0) {
             a = 32;
         }
-        UnkStruct_020391e8 v1(0);
+        UnkStruct_020391e8 v1;
         v1.mUnk_04 = mUnk_f0;
         v1.mUnk_08 = mUnk_f4;
         UnkStruct_02039208 v2;

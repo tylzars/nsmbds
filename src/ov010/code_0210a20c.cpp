@@ -7,7 +7,7 @@ static inline BOOL func_ov010_0210a20c_inline(Unk02020608 *a) {
 }
 
 BOOL func_ov010_0210a20c(Unk02020608 *a, Unk02020608 *b, s32 *c) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     if (func_ov010_0210a20c_inline(a) && func_ov010_0210a20c_inline(b)) {
         func_ov010_0210ae90(a, b, c);
         return 1;

@@ -41,7 +41,7 @@ typedef void (UnkStruct_021089d0::*Unk021089d0Fn)();
 
 class UnkStruct_021089d0 {
 public:
-    UnkStruct_021089d0() : mUnk_08(0) {
+    UnkStruct_021089d0() {
     }
     BOOL func_ov129_021089d0();
     BOOL func_ov129_02108bf0();

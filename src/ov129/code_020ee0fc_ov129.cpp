@@ -184,7 +184,7 @@ UnkStruct_020ec240 *func_ov129_020ee638(void) {
 
 UnkStruct_020ec36c::UnkStruct_020ec36c() {}
 
-UnkStruct_020ec318::UnkStruct_020ec318() : mUnk_00(0), mUnk_0c(0), mUnk_6c(0) {}
+UnkStruct_020ec318::UnkStruct_020ec318() {}
 
 UnkStruct_020f07e4::~UnkStruct_020f07e4() {}
 

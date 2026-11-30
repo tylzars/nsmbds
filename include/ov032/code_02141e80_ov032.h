@@ -42,7 +42,7 @@ public:
 
 class UnkStruct_02143a00 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02143a00() : mUnk_4c4(0), mUnk_4d0(0) {}
+    UnkStruct_02143a00() {}
     virtual ~UnkStruct_02143a00();
     virtual BOOL func_v3();
     virtual BOOL func_v9();

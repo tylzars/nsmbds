@@ -201,7 +201,7 @@ UnkStruct_021794b4::~UnkStruct_021794b4() {}
 // #0 and unpredicated add r0, r1, #1 and strb followed by b; size 0x150 vs 0x154
 BOOL UnkStruct_02177be4::func_ov071_02177644(s32 a) {
     UnkStruct_02039208 v1 = data_ov000_020ca918;
-    UnkStruct_020391e8 v2(0);
+    UnkStruct_020391e8 v2;
     s8 v3 = mUnk_4d0;
     if (v3 != -1) {
         if (v3 == 0) {

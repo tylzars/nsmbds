@@ -175,7 +175,7 @@ BOOL UnkStruct_021759a0::func_ov067_02175cfc() {
             mUnk_d4 = v11;
             mUnk_d8 = 0;
             func_ov000_020a0a70();
-            UnkStruct_020391e8 h(0);
+            UnkStruct_020391e8 h;
             s32 v5 = e.mUnk_04 - mUnk_5c.mUnk_04;
             if (v5 < 0) {
                 v5 = -v5;

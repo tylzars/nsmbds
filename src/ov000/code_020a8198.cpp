@@ -181,8 +181,8 @@ void UnkStruct_020a94c8::func_ov000_020a9030(u8 a, u8 b) {
 // non-matching: c.mUnk_04 in lr, c.mUnk_08 in ip, b.mUnk_04 in r2 and b.mUnk_08 in r1, not r2, r3, lr and ip;
 // mUnk_18 is loaded twice (ldr r3, [r0, #24] at +0x24 and +0x30), not once into r1; size 0x24c vs 0x248
 void UnkStruct_020a94c8::func_ov000_020a8de8(UnkStruct_020391e8 *a) {
-    UnkStruct_020391e8 b(0);
-    UnkStruct_020391e8 c(0);
+    UnkStruct_020391e8 b;
+    UnkStruct_020391e8 c;
 
     b.mUnk_04 = a->mUnk_04;
     b.mUnk_08 = a->mUnk_08;

@@ -4,7 +4,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02127324::UnkStruct_02127324() : mUnk_404(0) {}
+inline UnkStruct_02127324::UnkStruct_02127324() {}
 
 inline UnkStruct_02127324::~UnkStruct_02127324() {}
 

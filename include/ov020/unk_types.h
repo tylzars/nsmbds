@@ -25,7 +25,7 @@ struct Unk021330a4A {
 
 class UnkStruct_021330a4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_021330a4() : mUnk_828(0) {}
+    UnkStruct_021330a4() {}
     virtual ~UnkStruct_021330a4();
     virtual BOOL func_v3();
     virtual BOOL func_v9();

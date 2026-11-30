@@ -16,7 +16,7 @@ BOOL UnkStruct_02148a5c::func_v9() {
     if (mUnk_3d2 != 0 && v1 == 0) {
         v1 = v1 + 16;
     }
-    UnkStruct_020391e8 v2(0);
+    UnkStruct_020391e8 v2;
     v2.mUnk_04 = 0x1000;
     v2.mUnk_08 = 0x1000;
     Unk0200c600 v3;

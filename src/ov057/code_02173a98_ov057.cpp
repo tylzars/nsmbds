@@ -683,4 +683,4 @@ UnkStruct_02175764 *func_ov057_021753f0(void) {
     return new UnkStruct_02175764;
 }
 
-UnkStruct_021730d8::UnkStruct_021730d8() : mUnk_28(0) {}
+UnkStruct_021730d8::UnkStruct_021730d8() {}

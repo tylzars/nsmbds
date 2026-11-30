@@ -95,10 +95,10 @@ BOOL UnkStruct_021330a4::func_v20() {
     {
         UnkStruct_020391e8 *a = &mUnk_4bc.mUnk_3c;
         UnkStruct_020391e8 *b = &mUnk_4bc.mUnk_48;
-        UnkStruct_020391e8 v1(0);
+        UnkStruct_020391e8 v1;
         v1.mUnk_04 = a->mUnk_04;
         v1.mUnk_08 = a->mUnk_08;
-        UnkStruct_020391e8 v2(0);
+        UnkStruct_020391e8 v2;
         v2.mUnk_04 = b->mUnk_04;
         v2.mUnk_08 = b->mUnk_08;
         if (mUnk_8b8 != 0) {

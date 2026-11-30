@@ -28,7 +28,7 @@ void UnkStruct_020fc7e8::func_v19(s32 a) {
     for (s32 i = 0; i < 11; i++) {
         for (s32 j = 0; j < 11; j++) {
             mUnk_19c[i][j] = -1;
-            UnkStruct_020391e8 v1(0);
+            UnkStruct_020391e8 v1;
             v1.mUnk_04 = (mUnk_e4 + i * 16 - 8) << 12;
             v1.mUnk_08 = (mUnk_e8 + j * 16 - 8) << 12;
             mUnk_854[i][j].func_ov129_021002a0(&v1, -1);

@@ -47,7 +47,7 @@ public:
 
 class UnkStruct_020ccb58 {
 public:
-    UnkStruct_020ccb58() : mUnk_00(0), mUnk_0c(0) {}
+    UnkStruct_020ccb58() {}
     void func_ov129_020ccb58(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c);
     void func_ov129_020ccbc8();
     void func_ov129_020ccc14();

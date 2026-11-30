@@ -276,7 +276,7 @@ void func_ov054_0215c184(UnkStruct_0216e058 *a, Unk02020608 *b) {
             }
             a->mUnk_647 = 0x18;
             a->mUnk_605 = 1;
-            UnkStruct_020391e8 v3(0);
+            UnkStruct_020391e8 v3;
             if (a->mUnk_61c > 0) {
                 v3.mUnk_04 = -0x800;
                 v3.mUnk_08 = 0;

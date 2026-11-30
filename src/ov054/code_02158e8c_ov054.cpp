@@ -6,11 +6,11 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0216d888::UnkStruct_0216d888() : mUnk_3f4(0) {}
+inline UnkStruct_0216d888::UnkStruct_0216d888() {}
 
 inline UnkStruct_0216d888::~UnkStruct_0216d888() {}
 
-inline UnkStruct_0216d9f4::UnkStruct_0216d9f4() : mUnk_49c(0) {}
+inline UnkStruct_0216d9f4::UnkStruct_0216d9f4() {}
 
 inline UnkStruct_0216d9f4::~UnkStruct_0216d9f4() {}
 

@@ -43,4 +43,4 @@ void UnkStruct_0212aec4::func_ov130_0212ada0(s32 a, s32 b, s32 c, s32 d, u8 *e, 
 
 UnkStruct_0212aec4::~UnkStruct_0212aec4() {}
 
-UnkStruct_0212aec4::UnkStruct_0212aec4() : mUnk_40(0) {}
+UnkStruct_0212aec4::UnkStruct_0212aec4() {}

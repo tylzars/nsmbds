@@ -392,10 +392,10 @@ BOOL UnkStruct_020def04::func_ov129_020e05bc() {
     return TRUE;
 }
 
-inline UnkStruct_020def04::UnkStruct_020def04() : mUnk_23e0(0), mUnk_23ec(0) {}
+inline UnkStruct_020def04::UnkStruct_020def04() {}
 
 UnkStruct_020def04 *func_ov129_020e093c(void) {
     return new UnkStruct_020def04();
 }
 
-Unk020def04A::Unk020def04A() : mUnk_08(0), mUnk_14(0), mUnk_20(0) {}
+Unk020def04A::Unk020def04A() {}

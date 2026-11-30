@@ -46,7 +46,7 @@ BOOL UnkStruct_020ee5b0::func_vd6() {
                 mUnk_5c2c.mUnk_04 = data_0208b4c8[v3].mUnk_02;
                 mUnk_5c2c.mUnk_08 = data_0208b4c8[v3].mUnk_03;
             } else if (v5 != 0) {
-                UnkStruct_020391e8 v5(0);
+                UnkStruct_020391e8 v5;
                 s32 v6 = data_0208b4c8[v3].mUnk_02;
                 v5.mUnk_04 = ((v6 - mUnk_5c2c.mUnk_04) << 12) / 296;
                 s32 v7 = data_0208b4c8[v3].mUnk_03;

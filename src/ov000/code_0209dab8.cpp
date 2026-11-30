@@ -385,7 +385,7 @@ void func_ov000_0209e038(void) {
     func_ov000_020a0b64(0x3e, ((n & 3) << 24) | 0x10000000, &v, 0, 0, 0);
 }
 
-UnkStruct_020986e0::UnkStruct_020986e0() : mUnk_36c(0), mUnk_378(0), mUnk_384(0), mUnk_390(0), mUnk_39c(0) {
+UnkStruct_020986e0::UnkStruct_020986e0() {
     mUnk_11c = 2;
     mUnk_11f = (1 << mUnk_11c) | 0x80;
     mUnk_11f |= 0x20;

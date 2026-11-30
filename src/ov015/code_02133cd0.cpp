@@ -91,7 +91,7 @@ void UnkStruct_0213473c::func_ov015_02133cd0(Unk02099b6c *a, UnkStruct_0209a0f4 
         }
     } else if (func_ov011_0212bba4((UnkStruct_020986e0 *) b) == 1) {
         u8 i = func_ov000_0209acd4(this, &mUnk_5c);
-        UnkStruct_020391e8 w(0);
+        UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov015_021344f8[i];
         w.mUnk_08 = 0x2000;
         b->func_v27(&w);

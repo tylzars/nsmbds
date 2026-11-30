@@ -58,7 +58,7 @@ BOOL UnkStruct_020cbb68::func_ov128_020cdf2c() {
     return 1;
 }
 
-inline UnkStruct_020cbc90::UnkStruct_020cbc90() : mUnk_04(0), mUnk_10(0), mUnk_1c(0), mUnk_28(0) {}
+inline UnkStruct_020cbc90::UnkStruct_020cbc90() {}
 
 inline UnkStruct_020cbcb8::UnkStruct_020cbcb8() {}
 

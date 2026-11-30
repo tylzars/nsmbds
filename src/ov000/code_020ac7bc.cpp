@@ -193,8 +193,8 @@ void func_ov000_020ad594(Unk020bbbdcA *a, UnkStruct_020391e8 *b) {
 // not push {r4, r5, r6, r7, r8, r9, sl, lr} and sub sp, sp, #24; the pool words load into r2, r8, r7, ip, lr, not r3, r9, r7, sl, r8;
 // `str r2, [sp, #4]` and `str ip, [sp, #20]` come in the other order; 102 words differ
 void func_ov000_020ad270(Unk020bbbdcA *a, s32 b) {
-    UnkStruct_020391e8 o1(0);
-    UnkStruct_020391e8 o2(0);
+    UnkStruct_020391e8 o1;
+    UnkStruct_020391e8 o2;
     Unk020bbbdcG *g;
     Unk020bbbdcG *h;
     s32 t;

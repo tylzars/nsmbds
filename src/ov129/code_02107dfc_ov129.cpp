@@ -390,7 +390,7 @@ void UnkStruct_02109004::func_ov129_02108fdc(UnkStruct_020391e8 *a, s32 b) {
 
 UnkStruct_02109004::~UnkStruct_02109004() {}
 
-UnkStruct_02109004::UnkStruct_02109004() : mUnk_04(0) {
+UnkStruct_02109004::UnkStruct_02109004() {
     mUnk_10 = 0;
     mUnk_14 = 0;
 }
@@ -445,7 +445,7 @@ void UnkStruct_0210d594::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
 }
 
 void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *a, s16 b, s16 c) {
-    Unk020bbb7cA v1(0);
+    Unk020bbb7cA v1;
     v1.mUnk_00.mUnk_04 = a->mUnk_04;
     v1.mUnk_00.mUnk_08 = a->mUnk_08;
     v1.mUnk_0c = b;

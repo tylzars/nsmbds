@@ -110,8 +110,7 @@ BOOL UnkStruct_020ee5b0::func_ov128_020f1f10() {
 }
 
 UnkStruct_020ee5b0::UnkStruct_020ee5b0()
-    : mUnk_5bdc(0), mUnk_5be8(0), mUnk_5bf4(0), mUnk_5c00(0), mUnk_5c14(0), mUnk_5c20(0), mUnk_5c2c(0),
-      mUnk_5c74(0xdf05), mUnk_5d0c(0), mUnk_6f00(0) {}
+    : mUnk_5c74(0xdf05), mUnk_5d0c(0) {}
 
 UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 

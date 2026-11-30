@@ -25,7 +25,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         mUnk_57e = 0;
         mUnk_582 = mUnk_582 + 1;
     } else if (v1 != -1) {
-        UnkStruct_020391e8 v2(0);
+        UnkStruct_020391e8 v2;
         u32 v3 = data_ov000_020ca2c0;
         if (((v3 & 0xa) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
             ((v3 & 0x14) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {

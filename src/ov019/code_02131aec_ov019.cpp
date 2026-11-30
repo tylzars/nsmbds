@@ -320,7 +320,7 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
 // mUnk_8bb in ip; 6 words differ (first +0x34)
 void UnkStruct_0213746c::func_ov019_021329c0(Unk0213746cE *a) {
     func_02020608(0);
-    UnkStruct_020391e8 e(0);
+    UnkStruct_020391e8 e;
     u32 v = (func_0200e6f4() & 0x7fff) * 5 >> 15;
     s32 c = (v + 5) * data_ov000_020c4ec4[mUnk_8bb];
     e.mUnk_04 = c * 0x500 + data_ov019_0213705c[mUnk_8bb];

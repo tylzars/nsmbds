@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_02123dc4B::UnkStruct_02123dc4B() : mUnk_484(0), mUnk_490(0) {}
+inline UnkStruct_02123dc4B::UnkStruct_02123dc4B() {}
 
 inline UnkStruct_0217c6b8::UnkStruct_0217c6b8() {}
 

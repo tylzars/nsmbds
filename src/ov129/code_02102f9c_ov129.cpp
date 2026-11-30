@@ -68,14 +68,14 @@ void UnkStruct_02105e3c::func_ov129_021030ec() {
                         if (n->mUnk_0c <= 0 && n->mUnk_17c == 0) {
                             s32 q = n->mUnk_78 * 5 / 4;
                             s32 r = (s32) (((s64) q * q + 0x800) >> 12);
-                            UnkStruct_020391e8 v1(0);
+                            UnkStruct_020391e8 v1;
                             Unk02105e3cB *x = mUnk_1014[j];
                             Unk02105e3cB *y = mUnk_1014[i];
                             v1.mUnk_04 = y->mUnk_10.mUnk_04 - x->mUnk_10.mUnk_04;
                             v1.mUnk_08 = y->mUnk_10.mUnk_08 - x->mUnk_10.mUnk_08;
                             if (func_02045dbc((Unk020391e8 *) &v1) < k + r) {
-                                UnkStruct_020391e8 v2(0);
-                                UnkStruct_020391e8 v3(0);
+                                UnkStruct_020391e8 v2;
+                                UnkStruct_020391e8 v3;
                                 v2 = mUnk_1014[i]->mUnk_48;
                                 v3 = mUnk_1014[j]->mUnk_48;
                                 s32 s = func_02045e10((Unk020391e8 *) &v2);

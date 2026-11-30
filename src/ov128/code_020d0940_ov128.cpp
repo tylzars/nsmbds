@@ -323,8 +323,8 @@ static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkSt
 // #120] before them and str r3, [sp, #116] after; asr r0, r0, #1 is followed by sub r0, r0, #16384, not add r0, r5, r0,
 // asr #1; d in r6 and c in r7, not r7 and r8; size 0x390 vs 0x38c
 void UnkStruct_020d0f3c::func_ov128_020d14b8() {
-    UnkStruct_020391e8 p[5] = {UnkStruct_020391e8(0), UnkStruct_020391e8(0), UnkStruct_020391e8(0),
-                               UnkStruct_020391e8(0), UnkStruct_020391e8(737280, 524288)};
+    UnkStruct_020391e8 p[5] = {UnkStruct_020391e8(), UnkStruct_020391e8(), UnkStruct_020391e8(),
+                               UnkStruct_020391e8(), UnkStruct_020391e8(737280, 524288)};
     for (s32 j = 3; j >= 1; j--) {
         p[j].mUnk_04 = p[j + 1].mUnk_04;
         p[j].mUnk_08 = p[j + 1].mUnk_08;

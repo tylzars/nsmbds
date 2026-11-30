@@ -80,11 +80,10 @@ void UnkStruct_020c8224::func_vd5(s32 a) {
     }
 }
 
-inline UnkStruct_020c8224::UnkStruct_020c8224()
-    : mUnk_25a8(0), mUnk_25b4(0), mUnk_25c0(0), mUnk_25cc(0), mUnk_25d8(0) {}
+inline UnkStruct_020c8224::UnkStruct_020c8224() {}
 
 UnkStruct_020c8224 *func_ov128_020c8224(void) {
     return new UnkStruct_020c8224();
 }
 
-UnkStruct_020c4ad8::UnkStruct_020c4ad8() : mUnk_00(0), mUnk_0c(0) {}
+UnkStruct_020c4ad8::UnkStruct_020c4ad8() {}

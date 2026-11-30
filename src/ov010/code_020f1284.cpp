@@ -4,29 +4,29 @@
 
 
 void func_ov010_020f1284(UnkStruct_020ea010 *a) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_44.mUnk_04;
     v1.mUnk_08 = a->mUnk_44.mUnk_08;
     v1.mUnk_04 &= -0x1000;
     v1.mUnk_08 &= -0x1000;
-    UnkStruct_020391e8 v2(0);
+    UnkStruct_020391e8 v2;
     v2.mUnk_04 = a->mUnk_38.mUnk_04;
     v2.mUnk_08 = a->mUnk_38.mUnk_08;
     v2.mUnk_04 &= -0x1000;
     v2.mUnk_08 &= -0x1000;
-    UnkStruct_020391e8 v3(0);
+    UnkStruct_020391e8 v3;
     v3.mUnk_04 = v2.mUnk_04;
     v3.mUnk_08 = v2.mUnk_08;
     v3.mUnk_04 &= -0x10000;
     v3.mUnk_08 -= 1;
     v3.mUnk_04 -= 0x10000;
     v3.mUnk_08 &= -0x10000;
-    UnkStruct_020391e8 v4(0);
+    UnkStruct_020391e8 v4;
     v4.mUnk_04 = v3.mUnk_04;
     v4.mUnk_08 = v3.mUnk_08;
     v4.mUnk_04 += 0x30000;
     v4.mUnk_08 += 0x30000;
-    UnkStruct_020391e8 v5(0);
+    UnkStruct_020391e8 v5;
     UnkStruct_020391e8 v6(v3.mUnk_04, v3.mUnk_08);
     BOOL v7;
     for (; v6.mUnk_08 < v4.mUnk_08; v6.mUnk_08 += 0x10000) {

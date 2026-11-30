@@ -41,7 +41,7 @@ BOOL UnkStruct_020d0be4::func_v9() {
         return 1;
     }
     u8 d = mUnk_5c9;
-    UnkStruct_020391e8 v3(0);
+    UnkStruct_020391e8 v3;
     u8 c = 0;
     v3.mUnk_04 = mUnk_f0;
     s32 b = 0;

@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_0216ded8::UnkStruct_0216ded8() : mUnk_5dc(0) {}
+inline UnkStruct_0216ded8::UnkStruct_0216ded8() {}
 
 static inline void func_ov054_0215acd0_inline(UnkStruct_02039208 &a, s32 b, s32 c, s32 d) {
     a.mUnk_04 = b;
@@ -158,7 +158,7 @@ void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, Unk02020608 *b) {
             }
             a->mUnk_5c9 = 0x18;
             a->mUnk_5f4 = 1;
-            UnkStruct_020391e8 v1(0);
+            UnkStruct_020391e8 v1;
             s32 v2 = a->mUnk_5ec;
             if (v2 > 0) {
                 v1.mUnk_04 = -0x800;

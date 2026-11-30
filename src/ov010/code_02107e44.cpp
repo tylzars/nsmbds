@@ -21,7 +21,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 void func_ov010_02107e44(Unk02020608 *a, s32 b) {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
-    UnkStruct_020391e8 v3(0);
+    UnkStruct_020391e8 v3;
     s32 g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12;
     s32 c, d, e, f;
     Unk0200ace4 *v4 = data_ov010_02122c9c[a->mUnk_7ac].mUnk_00;

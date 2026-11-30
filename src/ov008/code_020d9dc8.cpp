@@ -4,7 +4,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_020d2264::~UnkStruct_020d2264() {}
 
-UnkStruct_020d2264::UnkStruct_020d2264() : mUnk_2060(0) {}
+UnkStruct_020d2264::UnkStruct_020d2264() {}
 
 u8 func_ov008_020da724(void) {
     return func_ov008_020da730();

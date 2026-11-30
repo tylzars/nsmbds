@@ -352,7 +352,7 @@ BOOL UnkStruct_02108954::func_v0(UnkStruct_0210a80c *a) {
     return 1;
 }
 
-UnkStruct_02108954::UnkStruct_02108954() : mUnk_08(*(Unk02108954Fn *) &data_020848dc), mUnk_94(0) {}
+UnkStruct_02108954::UnkStruct_02108954() : mUnk_08(*(Unk02108954Fn *) &data_020848dc) {}
 
 void UnkStruct_02108954::func_ov129_02109fb8() {
     UnkStruct_02108954 **a = &data_ov129_02122518;

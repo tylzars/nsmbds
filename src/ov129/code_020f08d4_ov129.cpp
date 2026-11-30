@@ -62,13 +62,13 @@ BOOL UnkStruct_020f07e4::func_ov129_020f08d4() {
     return 1;
 }
 
-inline UnkStruct_020f07e4::UnkStruct_020f07e4() : mUnk_35cc(0) {}
+inline UnkStruct_020f07e4::UnkStruct_020f07e4() {}
 
 UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
     return new UnkStruct_020f07e4();
 }
 
-UnkStruct_020ee918::UnkStruct_020ee918() : mUnk_04(NULL), mUnk_08(NULL), mUnk_10(0), mUnk_1c(0), mUnk_28(0) {}
+UnkStruct_020ee918::UnkStruct_020ee918() : mUnk_04(NULL), mUnk_08(NULL) {}
 
 UnkStruct_020f0ae8::~UnkStruct_020f0ae8() {}
 

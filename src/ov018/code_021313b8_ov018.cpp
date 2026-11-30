@@ -230,7 +230,7 @@ void UnkStruct_0213250c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_02
     s32 r = 0;
     if (func_ov011_0212bba4(b) == 1) {
         s32 i = func_ov000_0209acd4(this, &mUnk_5c);
-        UnkStruct_020391e8 w(0);
+        UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov018_021323a0[i];
         w.mUnk_08 = 0x2000;
         p->func_v27(&w);

@@ -40,7 +40,7 @@ void UnkStruct_021413e4::func_ov010_020cecc8() {
     }
     if (v2 != 0) {
         s16 v4[2];
-        UnkStruct_020391e8 v3(0);
+        UnkStruct_020391e8 v3;
         v4[0] = 0;
         v4[1] = -0x16;
         v3.mUnk_04 = 0x1000;

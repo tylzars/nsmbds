@@ -479,4 +479,4 @@ UnkStruct_02100d04 *func_ov129_02102ec4() {
     return new UnkStruct_02100d04();
 }
 
-UnkStruct_020c984cB::UnkStruct_020c984cB() : mUnk_5c(0), mUnk_68(0), mUnk_74(0), mUnk_80(0), mUnk_90(0), mUnk_9c(0) {}
+UnkStruct_020c984cB::UnkStruct_020c984cB() {}

@@ -12,7 +12,7 @@
 
 class Unk020b882c {
 public:
-    Unk020b882c() : mUnk_00(0), mUnk_0c(0) {}
+    Unk020b882c() {}
 
     /* 00 */ UnkStruct_020391e8 mUnk_00;
     /* 0c */ UnkStruct_020391e8 mUnk_0c;

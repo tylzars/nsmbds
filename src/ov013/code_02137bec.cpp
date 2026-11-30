@@ -76,7 +76,7 @@ void func_ov013_02139004(UnkStruct_021388a8 *a) {
 // [sp, #8] before the cmp and ble 0x78 over unpredicated mov r1, #0 .. str r0, [r4, #1248]; size 0xb8 vs 0xbc
 void func_ov013_02138f48(UnkStruct_021388a8 *a) {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_020205ec();
-    UnkStruct_020391e8 v(0);
+    UnkStruct_020391e8 v;
     v.mUnk_04 = p->mUnk_5c.mUnk_04;
     v.mUnk_08 = p->mUnk_5c.mUnk_08;
     s32 s = data_ov013_0213b678[(a->mUnk_08 >> 8) & 3];
@@ -391,7 +391,7 @@ void func_ov013_02137ed0(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
         y.mUnk_08 = v.mUnk_08 + 0x8000;
         y.mUnk_0c = a->mUnk_5c.mUnk_0c;
         func_ov013_021327c0(a, &y);
-        UnkStruct_020391e8 z(0);
+        UnkStruct_020391e8 z;
         if (a->mUnk_9c.mUnk_06 < 0) {
             s32 i = a->mUnk_a69;
             z.mUnk_04 = -data_ov013_0213b3fc[i];
@@ -425,7 +425,7 @@ void func_ov013_02137d88(UnkStruct_021388a8 *a, UnkStruct_020205ec *b) {
     if (a->mUnk_ac6 != 0) {
         return;
     }
-    UnkStruct_020391e8 v(0);
+    UnkStruct_020391e8 v;
     v.mUnk_04 = -0x3800;
     v.mUnk_08 = 0x6000;
     if (func_ov013_02137d88_inline(a->mUnk_ada)) {

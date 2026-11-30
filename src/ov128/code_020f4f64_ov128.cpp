@@ -144,7 +144,7 @@ UnkStruct_020f31d8 *func_ov128_020f5434() {
     return new UnkStruct_020f31d8;
 }
 
-UnkStruct_020f3388::UnkStruct_020f3388() : mUnk_00(0), mUnk_0c(0), mUnk_6c(0) {}
+UnkStruct_020f3388::UnkStruct_020f3388() {}
 
 UnkStruct_020f55ac::~UnkStruct_020f55ac() {}
 

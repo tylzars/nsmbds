@@ -312,7 +312,7 @@ void UnkStruct_0210d70c::func_ov129_0210f680(const UnkStruct_020391e8 &a) {
 }
 
 BOOL UnkStruct_0210d70c::func_ov129_0210f6a4(UnkStruct_0210d70c *a) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     s32 v2 = mUnk_04.mUnk_08 - a->mUnk_04.mUnk_08;
     s32 v3 = mUnk_04.mUnk_04 - a->mUnk_04.mUnk_04;
     s32 v7 = (s32) (((s64) v3 * v3 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12);

@@ -169,7 +169,7 @@ BOOL UnkStruct_021261d4::func_ov010_020de3a8() {
     }
     func_ov000_020a04c0(&a, &b, 1);
     func_ov000_02099440();
-    UnkStruct_020391e8 c(0);
+    UnkStruct_020391e8 c;
     s16 d[2];
     d[0] = 0;
     d[1] = -14;

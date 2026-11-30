@@ -40,4 +40,4 @@ UnkStruct_02187ef4 *func_ov096_021859e0(void) {
     return new UnkStruct_02187ef4();
 }
 
-UnkStruct_02185938::UnkStruct_02185938() : mUnk_00(0) {}
+UnkStruct_02185938::UnkStruct_02185938() {}

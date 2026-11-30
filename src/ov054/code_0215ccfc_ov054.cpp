@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_0216e058::UnkStruct_0216e058() : mUnk_630(0) {}
+inline UnkStruct_0216e058::UnkStruct_0216e058() {}
 
 BOOL UnkStruct_0216e058::func_ov054_0215ccfc(s32 a) {
     UnkStruct_02039208 *v1 = &mUnk_620;

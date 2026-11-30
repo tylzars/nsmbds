@@ -34,7 +34,7 @@ void func_ov010_02109614(Unk02099b6c *a, Unk02099b6c *b) {
     s32 i = b->mUnk_3c[0];
     s32 j = a->mUnk_64[0];
     s32 k = b->mUnk_64[0];
-    UnkStruct_020391e8 g(0);
+    UnkStruct_020391e8 g;
     UnkStruct_0209ae88 *w = &a->mUnk_30;
     UnkStruct_020391e8 h(*(UnkStruct_020391e8 *) w);
     UnkStruct_02039208 *l = &c->mUnk_5c;

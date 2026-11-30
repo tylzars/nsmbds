@@ -13,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 // #255; 2 words differ (first +0x24)
 void UnkStruct_0213746c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     u8 c;
-    UnkStruct_020391e8 e(0);
+    UnkStruct_020391e8 e;
     c = (((u32) a->mUnk_30.mUnk_04.z & 0x80000000) >> 31) ^ 1;
     s32 r = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
     if (r != 0) {

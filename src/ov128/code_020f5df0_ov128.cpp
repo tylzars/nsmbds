@@ -96,7 +96,7 @@ void UnkStruct_020f55ac::func_ov128_020f5ec0() {
                     v6 <<= 12;
                     func_0200e6f4();
                     s32 v8 = (mUnk_3694 + 6144) / 2;
-                    UnkStruct_020391e8 v9(0);
+                    UnkStruct_020391e8 v9;
                     if (v8 >= 0x8000) {
                         v8 = 0x8000;
                     }

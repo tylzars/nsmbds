@@ -7,9 +7,9 @@
 
 inline UnkStruct_0209a894::UnkStruct_0209a894() {}
 
-UnkStruct_0209a8c0::UnkStruct_0209a8c0() : mUnk_f8(0), mUnk_104(0) {}
+UnkStruct_0209a8c0::UnkStruct_0209a8c0() {}
 
-UnkStruct_0209a698::UnkStruct_0209a698() : mUnk_00(0), mUnk_0c(0) {}
+UnkStruct_0209a698::UnkStruct_0209a698() {}
 
 s32 UnkStruct_0209a8c0::func_v3() {
     data_ov126_0209a92c.func_ov126_02099770();

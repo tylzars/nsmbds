@@ -40,7 +40,7 @@ void UnkStruct_020e67ec::func_ov008_020d0a58() {
             static UnkStruct_020391e8 v1(0x1000, 0x1000);
             p = &v1;
         } else {
-            static UnkStruct_020391e8 v2(0);
+            static UnkStruct_020391e8 v2;
             v2.mUnk_04 = data_ov008_020ee49c.mUnk_00;
             v2.mUnk_08 = data_ov008_020ee49c.mUnk_00;
             p = &v2;

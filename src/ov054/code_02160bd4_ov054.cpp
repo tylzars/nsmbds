@@ -106,7 +106,7 @@ Unk02161f04A *UnkStruct_02161f04::func_ov054_02160f58(Unk02161f04A *a, Unk02161f
                 goto L_second;
             }
             if (v2 > 0x20000) {
-                UnkStruct_020391e8 v3(0);
+                UnkStruct_020391e8 v3;
                 v3.mUnk_04 = a[1].mUnk_04;
                 v3.mUnk_08 = a[1].mUnk_08;
                 v3.mUnk_04 = v3.mUnk_04 - a->mUnk_04;
@@ -146,7 +146,7 @@ L_second:
                 goto L_end;
             }
             if (v6 > v4 - 0x20000) {
-                UnkStruct_020391e8 v7(0);
+                UnkStruct_020391e8 v7;
                 v7.mUnk_04 = a[1].mUnk_04;
                 v7.mUnk_08 = a[1].mUnk_08;
                 v7.mUnk_04 = v7.mUnk_04 - a->mUnk_04;

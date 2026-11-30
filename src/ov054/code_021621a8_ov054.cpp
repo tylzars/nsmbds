@@ -225,8 +225,8 @@ static inline BOOL func_ov054_02162c44_inline(Unk021700e8 *a, Unk021700e8 *b) {
 // entry; push {r4, r5, lr} and sub sp, sp, #68 vs push {r4, r5, r6, lr} and sub sp, sp, #64; size 0x1d8 vs 0x1fc
 void UnkStruct_02170144::func_ov054_02162c44(s32 a) {
     UnkStruct_02039208 v1;
-    UnkStruct_020391e8 v2(0);
-    UnkStruct_020391e8 v3(0);
+    UnkStruct_020391e8 v2;
+    UnkStruct_020391e8 v3;
     Unk021700e8 v4 = data_ov054_021700e8;
     s32 v5 = data_02085a7c;
     v1.mUnk_0c = 0x200000;
@@ -290,9 +290,9 @@ BOOL UnkStruct_02170144::func_v9() {
     Unk021700e8 v1 = data_ov054_021700f8;
     UnkStruct_02039208 v2;
     UnkStruct_020391f8 v3;
-    UnkStruct_020391e8 v4(0);
-    UnkStruct_020391e8 v5(0);
-    UnkStruct_020391e8 v6(0);
+    UnkStruct_020391e8 v4;
+    UnkStruct_020391e8 v5;
+    UnkStruct_020391e8 v6;
     s32 v7 = data_02085a7c;
     if (func_ov054_02162c44_inline(&mUnk_484, &v1)) {
         return 1;
@@ -341,8 +341,8 @@ BOOL UnkStruct_02170144::func_v20() {
 }
 
 BOOL UnkStruct_02170144::func_ov054_0216335c() {
-    UnkStruct_020391e8 v1(0);
-    UnkStruct_020391e8 v2(0);
+    UnkStruct_020391e8 v1;
+    UnkStruct_020391e8 v2;
     s32 v3 = data_02085a7c;
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;

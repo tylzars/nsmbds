@@ -700,7 +700,7 @@ void func_ov011_0212b710(Unk02020608 *a) {
 // ldrsh r2, [r5, #162] at +0x50, not ldrh; 105 words differ
 void func_ov011_0212b384(Unk02020608 *a, s32 b) {
     UnkStruct_02039208 w;
-    UnkStruct_020391e8 x(0);
+    UnkStruct_020391e8 x;
     UnkStruct_02039208 u;
     UnkStruct_020391f8 h;
     UnkStruct_02039208 *t;

@@ -331,7 +331,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
 void UnkStruct_0213ed58::func_ov023_0213e2e0() {
     s32 a;
     s32 b;
-    UnkStruct_020391e8 v(0);
+    UnkStruct_020391e8 v;
     if (func_ov000_020a069c(&a, &b) == 0) {
         v.mUnk_04 = 0;
         v.mUnk_08 = 0;

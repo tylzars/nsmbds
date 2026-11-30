@@ -74,7 +74,7 @@ public:
 
 class UnkStruct_020f6f14 {
 public:
-    UnkStruct_020f6f14() : mUnk_04(0), mUnk_10(0), mUnk_1c(0), mUnk_28(0), mUnk_34(0), mUnk_40(0), mUnk_5c(0) {}
+    UnkStruct_020f6f14() {}
     void func_ov128_020f6da0();
     void func_ov128_020f6ef4();
     void func_ov128_020f6f14();

@@ -303,7 +303,7 @@ UnkStruct_02159b68::UnkStruct_02159b68() {}
 
 UnkStruct_02159680::~UnkStruct_02159680() {}
 
-UnkStruct_02159680::UnkStruct_02159680() : mUnk_08(0) {}
+UnkStruct_02159680::UnkStruct_02159680() {}
 
 void UnkStruct_02159680::func_ov052_02159af8(UnkStruct_0215954c *a) {
     mUnk_16 = 0;
@@ -507,7 +507,7 @@ void func_ov052_021594c4(void) {
     }
 }
 
-UnkStruct_02157190::UnkStruct_02157190() : mUnk_04(0), mUnk_10(0) {
+UnkStruct_02157190::UnkStruct_02157190() {
     mUnk_26 = 0;
 }
 

@@ -63,7 +63,7 @@ void UnkStruct_020d53d0::func_v0(UnkStruct_020391e8 a) {
             return;
         }
     }
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     if (mUnk_38->mUnk_3a == data_020887f0) {
         Unk020391e8 v2;
         func_02045ff4(&v2, (Unk020391e8 *) &mUnk_04, &a.mUnk_04);

@@ -5,7 +5,7 @@
 // [sp, #160] to [sp, #168], not interleaved with them; 20 words differ (first +0xc)
 void UnkStruct_020ee5b0::func_ov128_020eeeec() {
     s32 v3;
-    UnkStruct_020391e8 a(0);
+    UnkStruct_020391e8 a;
     s32 i = 0;
     s32 v1 = i;
     for (; i < 32; i++) {
@@ -16,7 +16,7 @@ void UnkStruct_020ee5b0::func_ov128_020eeeec() {
     mUnk_6efc = v1;
     s32 v2 = func_ov128_020ee9a0((UnkStruct_02039208 *) &UnkStruct_020391e8(mUnk_5bdc.mUnk_04, mUnk_5bdc.mUnk_08));
     s32 k = 0;
-    UnkStruct_020391e8 b(0);
+    UnkStruct_020391e8 b;
     do {
         v3 = 0;
         s16 x = 0;
@@ -132,8 +132,8 @@ void UnkStruct_020ee5b0::func_ov128_020eeeec() {
         }
     }
     mUnk_6efe = 0;
-    UnkStruct_020391e8 g(0);
-    UnkStruct_020391e8 h(0);
+    UnkStruct_020391e8 g;
+    UnkStruct_020391e8 h;
     g.mUnk_04 = 0;
     g.mUnk_08 = 0;
     for (s32 i = 0; i < 32; i++) {

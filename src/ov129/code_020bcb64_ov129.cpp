@@ -3,7 +3,7 @@
 
 
 UnkStruct_020391e8 UnkStruct_020bcb64::func_v0() {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_04.mUnk_04;
     v1.mUnk_08 = mUnk_04.mUnk_08;
     return v1;

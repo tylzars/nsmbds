@@ -254,7 +254,7 @@ void UnkStruct_02125750::func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, 
 
 UnkStruct_02125ae8::~UnkStruct_02125ae8() {}
 
-UnkStruct_02125ae8::UnkStruct_02125ae8() : mUnk_0c(0) {}
+UnkStruct_02125ae8::UnkStruct_02125ae8() {}
 
 // non-matching: p in r6 is `mov r6, r0` before the loop and `add r6, r6, #32` at +0x84, not `add r6, r0, r7, lsl #3` at
 // +0x44; d[0] loads into lr and d[3] into r4, not r4 and r6, and the four `lsl #12` write r6, lr, ip, r5, not r4, ip,

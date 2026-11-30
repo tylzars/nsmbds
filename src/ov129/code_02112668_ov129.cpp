@@ -506,7 +506,7 @@ UnkStruct_02113934::~UnkStruct_02113934() {}
 UnkStruct_0211ba94::~UnkStruct_0211ba94() {}
 
 void func_ov129_02113994(UnkStruct_020391e8 *a, s16 b) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_04;
     v1.mUnk_08 = a->mUnk_08;
     ((UnkStruct_020bba38 *) ((UnkStruct_0211baac *) data_ov129_021214c0)->mUnk_28d4)->func_ov129_020bf864(&v1, b);

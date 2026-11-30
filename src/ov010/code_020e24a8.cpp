@@ -228,7 +228,7 @@ BOOL UnkStruct_020e3c0c::func_ov010_020e2e1c() {
 }
 
 void UnkStruct_020e3c0c::func_ov010_020e2fd8() {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     u8 v2 = mUnk_85;
     u8 v3 = v2 & 1;
     u8 v4 = (v2 & 2) >> 1;
@@ -324,7 +324,7 @@ void func_ov010_020e3198(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
         if ((v4->mUnk_778 & 0x400000) != 0) {
             return;
         }
-        UnkStruct_020391e8 v5(0);
+        UnkStruct_020391e8 v5;
         v5.mUnk_04 = data_ov000_020c4ec4[(u8) ((u32) (v1->mUnk_d0 & 0x80000000) >> 31)] * 0x1600;
         v5.mUnk_08 = 0;
         ((UnkStruct_0209a0f4 *) v4)->func_v30(&v5);

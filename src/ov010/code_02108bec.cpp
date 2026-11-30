@@ -151,7 +151,7 @@ UnkStruct_021284e8::~UnkStruct_021284e8() {
     func_ov011_0212c200((Unk02020608 *) this);
 }
 
-UnkStruct_021284e8::UnkStruct_021284e8() : mUnk_95c(0), mUnk_968(0), mUnk_974(0) {
+UnkStruct_021284e8::UnkStruct_021284e8() {
     ((Unk02020608 *) this)->mUnk_7c4 = 0;
     ((Unk02020608 *) this)->mUnk_7c8 = 0;
     data_0208b34c = 0;

@@ -57,7 +57,7 @@ void UnkStruct_020a1d3c::func_ov000_020a2ce8() {
     if (mUnk_6420 == 0) {
         return;
     }
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_6420;
     v1.mUnk_08 = mUnk_6420;
     func_0201486c(0, 0, (s32 *) &v1);

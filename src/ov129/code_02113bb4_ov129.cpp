@@ -496,7 +496,7 @@ UnkStruct_0211baac *func_ov129_02114db0() {
 
 Unk0211baacA::Unk0211baacA() {}
 
-UnkStruct_0211ba94::UnkStruct_0211ba94() : mUnk_24(0), mUnk_30(0) {}
+UnkStruct_0211ba94::UnkStruct_0211ba94() {}
 
 UnkStruct_02113934::UnkStruct_02113934() {
     mUnk_344 = 0;

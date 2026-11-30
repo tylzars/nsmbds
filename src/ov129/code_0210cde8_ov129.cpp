@@ -168,7 +168,7 @@ UnkStruct_021087ac *func_ov129_0210d474() {
     return new UnkStruct_021087ac();
 }
 
-UnkStruct_0210d594::UnkStruct_0210d594() : mUnk_24(0) {}
+UnkStruct_0210d594::UnkStruct_0210d594() {}
 
 UnkStruct_0210d5cc::~UnkStruct_0210d5cc() {}
 

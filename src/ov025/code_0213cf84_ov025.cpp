@@ -520,7 +520,7 @@ BOOL UnkStruct_0213cf84::func_ov025_0213df5c() {
             mUnk_d4 = v9.mUnk_08;
             mUnk_d8 = 0;
             func_ov000_020a0a70();
-            UnkStruct_020391e8 v12(0);
+            UnkStruct_020391e8 v12;
             s32 v14 = v8.mUnk_04 - mUnk_5c.mUnk_04;
             if (v14 < 0) {
                 v14 = -v14;

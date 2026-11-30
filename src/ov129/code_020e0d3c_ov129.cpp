@@ -88,8 +88,8 @@ static inline void func_ov129_020e0f44_inline(UnkStruct_020391e8 *a, const UnkSt
 // in r6 and c in r7, not r9, r7 and r8; sub r0, r0, #16384 at +0x168, not add r0, r5, r0, asr #1; 168 words differ
 // (first +0x3c)
 void UnkStruct_020e0b50::func_ov129_020e0f44() {
-    UnkStruct_020391e8 p[5] = {UnkStruct_020391e8(0), UnkStruct_020391e8(0), UnkStruct_020391e8(0),
-                               UnkStruct_020391e8(0), UnkStruct_020391e8(0)};
+    UnkStruct_020391e8 p[5] = {UnkStruct_020391e8(), UnkStruct_020391e8(), UnkStruct_020391e8(),
+                               UnkStruct_020391e8(), UnkStruct_020391e8()};
     p[4].mUnk_04 = 737280;
     p[4].mUnk_08 = 425984;
     for (s32 j = 3; j >= 1; j--) {

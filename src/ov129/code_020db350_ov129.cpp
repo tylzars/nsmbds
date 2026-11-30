@@ -2,7 +2,7 @@
 
 
 
-inline UnkStruct_020d917c::UnkStruct_020d917c() : mUnk_1a08(0) {}
+inline UnkStruct_020d917c::UnkStruct_020d917c() {}
 
 s32 UnkStruct_020d917c::func_vd6() {
     mUnk_129c.func_ov129_020bc9f4();
@@ -174,4 +174,4 @@ UnkStruct_020d917c *func_ov129_020dbb30(void) {
     return new UnkStruct_020d917c();
 }
 
-UnkStruct_020d9314::UnkStruct_020d9314() : mUnk_04(0), mUnk_10(0), mUnk_1c(0), mUnk_28(0), mUnk_34(0) {}
+UnkStruct_020d9314::UnkStruct_020d9314() {}

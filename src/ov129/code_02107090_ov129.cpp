@@ -233,8 +233,7 @@ Unk02105e3cB::~Unk02105e3cB() {
     func_0204430c(&data_ov129_0212246c);
 }
 
-Unk02105e3cB::Unk02105e3cB(UnkStruct_02105e3c *a, s32 b)
-    : mUnk_10(0), mUnk_1c(0), mUnk_28(0), mUnk_34(0), mUnk_48(0), mUnk_54(0), mUnk_7c(0) {
+Unk02105e3cB::Unk02105e3cB(UnkStruct_02105e3c *a, s32 b) {
     mUnk_04 = a;
     mUnk_08 = b;
     mUnk_17b = 1;

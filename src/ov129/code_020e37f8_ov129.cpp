@@ -224,8 +224,8 @@ UnkStruct_020e0a30 *func_ov129_020e4064(void) {
     return new UnkStruct_020e0a30();
 }
 
-UnkStruct_020e0bb0::UnkStruct_020e0bb0() : mUnk_24(0) {}
+UnkStruct_020e0bb0::UnkStruct_020e0bb0() {}
 
-UnkStruct_020e0b78::UnkStruct_020e0b78() : mUnk_24(0) {}
+UnkStruct_020e0b78::UnkStruct_020e0b78() {}
 
 UnkStruct_020e0b50::UnkStruct_020e0b50() {}

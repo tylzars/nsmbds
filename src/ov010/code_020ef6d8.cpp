@@ -3,7 +3,7 @@
 
 
 void func_ov010_020ef6d8(UnkStruct_020ea010 *a) {
-    UnkStruct_020391e8 v1(0);
+    UnkStruct_020391e8 v1;
     v1.mUnk_04 = a->mUnk_38.mUnk_04;
     v1.mUnk_08 = a->mUnk_38.mUnk_08;
     v1.mUnk_08 += 0x10000;

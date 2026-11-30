@@ -8,7 +8,7 @@
 
 class UnkStruct_020bcb64 {
 public:
-    UnkStruct_020bcb64() : mUnk_04(0), mUnk_10(0), mUnk_1c(0) {}
+    UnkStruct_020bcb64() {}
     virtual UnkStruct_020391e8 func_v0();
     virtual void func_v1();
     virtual void func_v2();
