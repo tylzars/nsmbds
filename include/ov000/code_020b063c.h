@@ -10,6 +10,7 @@
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020c356c.h"
 #include "ov000/unk_types.h"
+#include "main/code_020119e8.h"
 
 struct Unk020b063cB {
     /* 00 */ s32 mUnk_00;
@@ -162,7 +163,6 @@ public:
 
 void func_ov000_020b0a24(void);
 void func_ov010_020f4724(void *a);
-void func_02012314(u32 a, UnkStruct_02039208 *b);
 
 extern u8 data_ov000_020cacb4[];
 extern u8 data_ov000_020cacb8[];

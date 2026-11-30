@@ -209,7 +209,6 @@ extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8c0;
 extern s8 data_ov000_020ca298;
 extern s32 data_ov000_020cad40;
-void func_02012314(u32 a, UnkStruct_02039208 *b);
 void func_020068f0(u32 a);
 
 void func_ov012_0213085c(void);
@@ -218,3 +217,4 @@ BOOL func_ov012_02130864(void);
 UnkStruct_021320d0 *func_ov012_021308cc(void);
 
 #include "ov012/code_02130e10.h"
+#include "main/code_020119e8.h"

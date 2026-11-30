@@ -5,6 +5,7 @@
 #include "code_0205582c.h"
 #include "code_02046644.h"
 #include "code_02043380.h"
+#include "main/code_020119e8.h"
 struct Unk02055978;
 
 class UnkStruct_02003bf8;
@@ -66,7 +67,6 @@ extern "C" {
 void *func_020087f0(u32 a);
 }
 
-void func_02012314(u32 a, UnkStruct_02039208 *b);
 u32 func_0200693c(void);
 u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);
