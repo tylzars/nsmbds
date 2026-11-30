@@ -34,15 +34,13 @@ public:
     virtual BOOL func_v21();
     s32 func_ov020_0212fb10();
     s32 func_ov020_0212fb34();
+    BOOL func_ov020_0212fec8();
     BOOL func_ov020_02130428(s32 a);
     BOOL func_ov020_0213078c(s32 a);
     BOOL func_ov020_0213083c(s32 a);
     BOOL func_ov020_021308e0(s32 a);
     BOOL func_ov020_02130974(s32 a);
     BOOL func_ov020_02130a38(s32 a);
-    void func_ov020_02130a54(Unk02020608 *a);
-    void func_ov020_02130c64(Unk02020608 *a);
-    void func_ov020_02130d6c(Unk02020608 *a);
     void func_ov020_02130e74(s32 a, s32 b, s32 c);
     void func_ov020_02130ee0();
     void func_ov020_02130f1c();
@@ -74,7 +72,7 @@ public:
     /* 898 */ s32 mUnk_898;
     /* 89c */ s32 mUnk_89c;
     /* 8a0 */ s32 mUnk_8a0;
-    /* 8a4 */ u8 pad_8a4[4];
+    /* 8a4 */ s32 mUnk_8a4;
     /* 8a8 */ s32 mUnk_8a8;
     /* 8ac */ s32 mUnk_8ac;
     /* 8b0 */ u16 mUnk_8b0;
