@@ -10,4 +10,4 @@
 #include "code_0204430c.h"
 #include "code_0205a70c.h"
 
-void func_ov128_020ece30(s32 a, s16 b);
+void func_ov128_020ece30(s32 a, s32 b);
