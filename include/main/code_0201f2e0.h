@@ -38,9 +38,7 @@ struct Unk0201f3a4B {
     /* 10 */ s32 *mUnk_10;
 };
 
-extern "C" {
 u16 func_ov000_02099590(u32 a);
-}
 
 extern Unk0201f3a4B **data_0208fb98;
 

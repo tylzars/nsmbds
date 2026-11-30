@@ -1,10 +1,8 @@
 #pragma once
 
 #include "ov056/unk_types.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
-#include "ov000/code_0209c590.h"
-#include "ov000/code_0209ef98.h"
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e6320.h"
 #include "main/code_02005230.h"

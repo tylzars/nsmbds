@@ -5,7 +5,7 @@
 #include "ov013/code_02137bec.h"
 #include "ov000/code_020a1a1c.h"
 #include "ov000/code_020ac7bc.h"
-#include "ov000/code_0209dab8.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_020076ac.h"
 
 struct Unk0204d66cB {

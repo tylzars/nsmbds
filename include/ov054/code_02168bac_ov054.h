@@ -1,8 +1,7 @@
 #pragma once
 
 #include "ov054/code_0216821c_ov054.h"
-#include "ov000/code_0209b040.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_0201e64c.h"
 
 struct Unk02168bacA {

@@ -2,13 +2,8 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_02099b6c.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_0209b040.h"
-#include "ov000/code_0209c590.h"
-#include "ov000/code_0209dab8.h"
-#include "ov000/code_0209ef98.h"
 #include "ov000/code_020a1d3c.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a0500.h"

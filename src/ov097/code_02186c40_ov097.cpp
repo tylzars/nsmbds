@@ -5,7 +5,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
 #include "main/code_0200c7d4.h"
-#include "ov000/code_0209ef98.h"
+#include "ov000/code_020986e0.h"
 #include "ov097/unk_types.h"
 
 UnkStruct_02188984::~UnkStruct_02188984() {}

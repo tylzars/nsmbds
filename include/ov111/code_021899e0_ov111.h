@@ -3,7 +3,7 @@
 #include "ov111/unk_types.h"
 #include "main/code_020119e8.h"
 #include "main/code_0200ce10.h"
-#include "ov000/code_0209dab8.h"
+#include "ov000/code_020986e0.h"
 #include "autoload_2/code_0204c568.h"
 
 extern s32 data_ov111_0218a480[];

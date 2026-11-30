@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov013/code_02136690.h"
 #include "ov000/code_020a0500.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_02018b1c.h"
 
 struct Unk0213b59c {

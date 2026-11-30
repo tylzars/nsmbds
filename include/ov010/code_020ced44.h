@@ -1,10 +1,9 @@
 #pragma once
 
 #include "ov010/code_020cd7e0.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a3e04.h"
-#include "ov000/code_0209dab8.h"
 #include "ov000/code_020af0cc.h"
 #include "main/code_0200ce10.h"
 #include "main/code_0201e64c.h"

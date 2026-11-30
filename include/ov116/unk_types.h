@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_02099b6c.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/unk_types.h"

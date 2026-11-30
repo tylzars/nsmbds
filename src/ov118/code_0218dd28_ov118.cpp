@@ -1,7 +1,6 @@
 #include "ov118/code_0218dd28_ov118.h"
 #include "registers.h"
-#include "ov000/code_02099b6c.h"
-#include "ov000/code_0209ef98.h"
+#include "ov000/code_020986e0.h"
 #include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"

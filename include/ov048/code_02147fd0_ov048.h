@@ -3,8 +3,7 @@
 #include "types.h"
 #include "ov048/unk_types.h"
 #include "main/code_02009560.h"
-#include "ov000/code_0209c590.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "code_01ffef50.h"
 #include "main/code_02003bf8.h"
 

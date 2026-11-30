@@ -10,7 +10,7 @@
 #include "main/code_02021108.h"
 #include "main/code_020119e8.h"
 #include "code_020625d8.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 
 class UnkStruct_021330fc;
 typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);

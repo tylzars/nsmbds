@@ -4,7 +4,7 @@
 #include "registers.h"
 #include "ov060/unk_types.h"
 #include "ov010/code_020f51f0.h"
-#include "ov000/code_02099b6c.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"

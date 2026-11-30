@@ -4,7 +4,7 @@
 #include "ov010/code_020dc99c.h"
 #include "ov011/code_0212b160.h"
 #include "ov000/code_020bec0c.h"
-#include "ov000/code_0209c590.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_02022a50.h"
 #include "main/code_0200aed8.h"
 

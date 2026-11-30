@@ -5,7 +5,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02005230.h"
 #include "main/code_02018b1c.h"
-#include "ov000/code_0209c590.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_0201e64c.h"
 #include "ov000/code_020bd6b4.h"
 #include "ov000/code_020c090c.h"

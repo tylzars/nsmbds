@@ -1,6 +1,6 @@
 #include "ov130/code_021251b0_ov130.h"
 #include "ov130/code_02123c78_ov130.h"
-#include "ov000/code_0209c590.h"
+#include "ov000/code_020986e0.h"
 
 void func_ov130_02126290(void *a, s32 b, s32 c) {
     func_ov130_02125c28(1, a, b, c, -1, -1, 0x1000, 0x1000, 0, -1);

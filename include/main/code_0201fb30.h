@@ -64,12 +64,12 @@ extern s32 data_0208b36c[];
 extern s32 data_020ca8b4;
 extern s32 data_0208b394[];
 
+void func_ov000_0209ab04(s32 a, s32 b);
 extern "C" {
 void func_ov010_020f9f50(void);
 void func_ov010_020f9ee0(void);
 void func_ov010_020f9ea4(void);
 void func_ov000_020bf150(s32 a);
-void func_ov000_0209ab04(s32 a, s32 b);
 u32 func_0207e344(u32 a, u32 b);
 }
 

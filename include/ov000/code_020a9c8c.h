@@ -9,7 +9,7 @@
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a521c.h"
 #include "ov000/code_020a5b28.h"
-#include "ov000/code_0209dab8.h"
+#include "ov000/code_020986e0.h"
 #include "main/code_02022a50.h"
 #include "main/code_02021d78.h"
 #include "ov000/unk_types.h"

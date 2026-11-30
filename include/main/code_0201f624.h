@@ -35,9 +35,7 @@ extern u32 data_0208b2a0[];
 extern Unk020ca4cc data_020ca4cc[];
 extern Unk020c529c data_020c529c[];
 
-extern "C" {
 u16 *func_ov000_02098788(u32 a);
-}
 
 u8 func_0201f000(UnkStruct_02039208 *a);
 
