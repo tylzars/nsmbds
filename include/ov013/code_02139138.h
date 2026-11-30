@@ -19,6 +19,7 @@ public:
     BOOL func_ov013_0213a320();
     BOOL func_ov013_0213a3f4();
     void func_ov013_0213a414(s32 a);
+    BOOL func_ov013_0213a450(s32 a);
     void func_ov013_0213ad28();
     BOOL func_ov013_0213ae08(u32 a);
 
@@ -28,17 +29,20 @@ public:
     /* 480 */ u32 mUnk_480;
     /* 484 */ u32 mUnk_484;
     /* 488 */ s32 mUnk_488;
-    /* 48c */ u8 pad_48c[0x498 - 0x48c];
+    /* 48c */ s32 mUnk_48c;
+    /* 490 */ s32 mUnk_490;
+    /* 494 */ s32 mUnk_494;
     /* 498 */ void (UnkStruct_0213b30c::*mUnk_498)(s32);
     /* 4a0 */ s16 mUnk_4a0;
-    /* 4a2 */ u8 pad_4a2[2];
+    /* 4a2 */ s16 mUnk_4a2;
     /* 4a4 */ u16 mUnk_4a4;
     /* 4a6 */ u16 mUnk_4a6;
     /* 4a8 */ u16 mUnk_4a8;
     /* 4aa */ u16 mUnk_4aa;
     /* 4ac */ u16 mUnk_4ac;
     /* 4ae */ u16 mUnk_4ae;
-    /* 4b0 */ u8 pad_4b0[4];
+    /* 4b0 */ u8 mUnk_4b0;
+    /* 4b1 */ u8 pad_4b1[3];
 };
 
 BOOL func_ov013_02139138(UnkStruct_021388a8 *a);

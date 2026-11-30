@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov013/code_0212f900.h"
 #include "ov013/code_02130e58.h"
+#include "ov013/code_0213170c.h"
 #include "ov000/code_02099b6c.h"
 #include "main/code_02003bf8.h"
 #include "main/code_0200ce10.h"
@@ -22,7 +23,6 @@ struct Unk0213b5b4 {
 BOOL func_ov013_0213886c(UnkStruct_021388a8 *a);
 void func_ov013_02138898(s32 a);
 void func_ov013_02137328(UnkStruct_021388a8 *a, s32 b, s32 c);
-void func_ov013_0213170c(UnkStruct_021388a8 *a);
 void func_ov013_021327c0(UnkStruct_021388a8 *a, UnkStruct_02039208 *b);
 void func_ov013_02132828(UnkStruct_021388a8 *a);
 

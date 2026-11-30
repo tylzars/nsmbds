@@ -239,7 +239,7 @@ public:
     /* a00 */ void (UnkStruct_021388a8::*mUnk_a00)(UnkStruct_02039208 *);
     /* a08 */ BOOL (UnkStruct_021388a8::*mUnk_a08)();
     /* a10 */ s32 (UnkStruct_021388a8::*mUnk_a10)();
-    /* a18 */ u8 pad_a18[0xa20 - 0xa18];
+    /* a18 */ void (UnkStruct_021388a8::*mUnk_a18)();
     /* a20 */ void (UnkStruct_021388a8::*mUnk_a20)();
     /* a28 */ void (UnkStruct_021388a8::*mUnk_a28)();
     /* a30 */ void (UnkStruct_021388a8::*mUnk_a30)();
