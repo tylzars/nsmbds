@@ -13,7 +13,7 @@ void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e) {
 // non-matching: `ldrsh r1, [r2, r1]` then `ldrsh r0, [r2, r0]` for data_02080304[(h >> 4) * 2], data_02080304[(h >> 4)
 // * 2 + 1], not `ldrsh r2, [r1, r2]` first; the stores to m start with `str r3, [sp, #16]`, not `str r1, [sp, #20]`;
 // v11 in r1, v24 in r3, v13 in r8, v25 in r2, v26 in r1, not ip, r1, r2, r8, r3; 45 words differ (first +0x234)
-s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
+Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
     Unk0200bed4A *v1 = (Unk0200bed4A *) b;
     Unk0200bed4B *o = (Unk0200bed4B *) b;
     s32 v7;
@@ -150,7 +150,7 @@ s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h
     }
     v4->mUnk_04 = v24 | (f << 10) | (e << 12);
     *v2 += 1;
-    return (s32) v4;
+    return v4;
 }
 
 // non-matching: v11 is `ldr r1, [r8]`, v16 in r3, v13 in ip, v15 in r2, the 0xc000c000 constant in r9 and v17 in r1,

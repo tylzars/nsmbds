@@ -11,7 +11,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_0210beb4::func_ov129_0210bce8(s32 a) {
     NNSG3dResFileHeader *v1 = func_ov130_02124a00(&data_ov129_02122554);
-    mUnk_10.func_ov130_02124fb8(v1, func_ov130_021249cc(&data_ov129_02122564), 0, 0, 0);
+    mUnk_10.func_ov130_02124fb8(v1, (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02122564), 0, 0, 0);
     func_ov130_021249cc(&data_ov129_0212254c);
     func_ov130_021249cc(&data_ov129_02122574);
     func_ov130_021249cc(&data_ov129_02122534);
@@ -20,7 +20,7 @@ void UnkStruct_0210beb4::func_ov129_0210bce8(s32 a) {
     func_ov130_021249cc(&data_ov129_0212252c);
     func_ov130_021249cc(&data_ov129_02122544);
     NNSG3dResFileHeader *v2 = func_ov130_02124a00(&data_ov129_0212256c);
-    mUnk_dc.func_ov130_02124fb8(v2, func_ov130_021249cc(&data_ov129_0212255c), 0, 0, 0);
+    mUnk_dc.func_ov130_02124fb8(v2, (Unk0205a70c *) func_ov130_021249cc(&data_ov129_0212255c), 0, 0, 0);
     data_ov129_02122500 = mUnk_10.func_ov130_02125434(0)->mUnk_1c;
     mUnk_10.mUnk_30 = this;
     mUnk_10.func_ov130_02125460(func_ov129_0210c10c);

@@ -421,7 +421,8 @@ void func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e);
 void func_ov130_021236b0(s32 a);
 void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
-s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
+struct Unk0208b604;
+Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
 extern u8 data_ov127_020b6f77[];
 
@@ -500,7 +501,7 @@ void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b);
 
 void func_ov128_020bb608(s32 a, s32 b, s32 c);
 void func_ov130_021232a8(s32 a);
-void func_ov130_02124a5c(void *a, u32 b);
+void *func_ov130_02124a5c(void *a, u32 b);
 void func_ov130_021249ec(void *a, u32 b);
 void func_ov130_02124a48(Unk0204430c *a);
 void func_ov130_021249d8(Unk0204430c *a);

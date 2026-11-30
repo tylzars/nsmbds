@@ -24,5 +24,5 @@ NNSG3dResMdl *func_ov130_021256bc(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **
 s32 func_ov130_02125b4c(Unk0208b604 *a, s32 *b, s32 *c);
 void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
-s32 func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
+Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);

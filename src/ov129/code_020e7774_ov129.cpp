@@ -209,7 +209,7 @@ void UnkStruct_020e7260::func_ov129_020e7dcc() {
             s32 v3 = mUnk_2fc[v1].mUnk_04 >> 12;
             Unk02099f14B *v4 = *(Unk02099f14B **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *v5 = func_ov127_02099f14(v4, v2, v3, -1, 1, (void *) 0x1000, 0);
+                Unk02099f14A *v5 = (Unk02099f14A *) func_ov127_02099f14(v4, v2, v3, -1, 1, (void *) 0x1000, 0);
                 if (v5 != 0) {
                     u32 v6 = (v5->mUnk_04 << 16) >> 28;
                     v5->mUnk_00 = (v5->mUnk_00 & ~0xc00) | 0x800;
