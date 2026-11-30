@@ -502,3 +502,7 @@ void UnkStruct_02189604::func_ov098_02187888(Unk021894a8A *a) {
 UnkStruct_02189604 *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
 }
+
+Unk02189604Fn data_ov098_021899c8 = &UnkStruct_02189604::func_ov098_021871f4;
+Unk02189604Fn data_ov098_021899b8 = &UnkStruct_02189604::func_ov098_02187144;
+Unk02189604Fn data_ov098_021899c0 = &UnkStruct_02189604::func_ov098_02187120;

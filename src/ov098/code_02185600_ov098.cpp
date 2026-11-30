@@ -452,3 +452,7 @@ BOOL UnkStruct_02189604::func_v9() {
     }
     return TRUE;
 }
+
+Unk021894a8Fn data_ov098_021899a8 = &UnkStruct_021894a8::func_ov098_02185f00;
+Unk021894a8Fn data_ov098_021899b0 = &UnkStruct_021894a8::func_ov098_02185e80;
+Unk021894a8Fn data_ov098_021899a0 = &UnkStruct_021894a8::func_ov098_02185e38;

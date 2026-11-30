@@ -9,6 +9,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02018b1c.h"
+#include "main/code_0201da28.h"
 #include "main/code_0201a834.h"
 
 class UnkStruct_021894a8;
@@ -21,7 +22,9 @@ struct Unk021894a8A {
     /* 00c */ u16 mUnk_0c;
     /* 00e */ u8 pad_00e[0x52];
     /* 060 */ s32 mUnk_60;
-    /* 064 */ u8 pad_064[0xb8];
+    /* 064 */ u8 pad_064[0xd4 - 0x64];
+    /* 0d4 */ s32 mUnk_d4;
+    /* 0d8 */ u8 pad_0d8[0x11c - 0xd8];
     /* 11c */ u8 mUnk_11c;
     /* 11d */ u8 pad_11d;
     /* 11e */ s8 mUnk_11e;
@@ -98,10 +101,20 @@ public:
     /* 484 */ u8 pad_484[8];
 };
 
-class UnkStruct_0215fed0D : public UnkStruct_02018b68 {
+class UnkStruct_0215fed0D {
 public:
+    UnkStruct_0215fed0D();
     void func_ov054_0215fed0(UnkStruct_02039208 *a);
+    void func_ov054_02160118();
     BOOL func_ov054_02160624();
+
+    /* 00 */ UnkStruct_02018b68 mUnk_00;
+    /* 08 */ u8 pad_08[8];
+    /* 10 */ UnkStruct_020030d8 mUnk_10[4];
+    /* 40 */ UnkStruct_020030d8 mUnk_40[15];
+    /* f4 */ u8 pad_f4[0x134 - 0xf4];
+    /* 134 */ u8 mUnk_134;
+    /* 135 */ u8 pad_135[3];
 };
 
 BOOL func_ov054_02160654(void);
@@ -237,6 +250,7 @@ public:
 
 class UnkStruct_0218972c : public UnkStruct_020986e0 {
 public:
+    UnkStruct_0218972c();
     virtual ~UnkStruct_0218972c();
     BOOL func_ov098_02188514();
     virtual BOOL func_v3();
@@ -247,44 +261,60 @@ public:
     UnkStruct_020391e8 func_ov098_02187d20(s32 a);
 
     /* 3f4 */ UnkStruct_0201afec mUnk_3f4;
-    /* 494 */ UnkStruct_02018b68 mUnk_494;
-    /* 49c */ u8 pad_49c[8];
-    /* 4a4 */ UnkStruct_020030d8 mUnk_4a4[4];
-    /* 4d4 */ UnkStruct_020030d8 mUnk_4d4[15];
-    /* 588 */ u8 pad_588[0x60c - 0x588];
+    /* 494 */ UnkStruct_0215fed0D mUnk_494;
+    /* 5cc */ UnkStruct_0201da28 mUnk_5cc;
+    /* 5ec */ UnkStruct_0201da28 mUnk_5ec;
     /* 60c */ UnkStruct_02019948 mUnk_60c;
     /* 69c */ UnkStruct_020030e8 mUnk_69c[2];
     /* 77c */ UnkStruct_020030d8 mUnk_77c[4];
+    /* 7ac */ s32 mUnk_7ac;
+    /* 7b0 */ u8 mUnk_7b0;
+    /* 7b1 */ u8 pad_7b1[3];
 };
 
-class UnkStruct_02189884 {
+class UnkStruct_02189884;
+typedef BOOL (UnkStruct_02189884::*Unk02189884Fn)(s32);
+
+class UnkStruct_02189884 : public UnkStruct_020986e0 {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual s32 func_v13(s32 a, s32 b);
-    virtual s32 func_v14(s32 a, s32 b);
-    virtual s32 func_v15();
+    UnkStruct_02189884();
+    virtual ~UnkStruct_02189884();
+    BOOL func_ov098_02188b4c();
+    virtual BOOL func_v3();
+    virtual BOOL func_v9();
+    virtual BOOL func_v15();
+    virtual BOOL func_v20();
+    BOOL func_ov098_02188c88(s32 a);
+    BOOL func_ov098_02188dc4(s32 a);
+    BOOL func_ov098_02188f0c(s32 a);
+    void func_ov098_021890d8();
+    s32 func_ov098_02189150();
+    void func_ov098_02189198(s32 a);
+    BOOL func_ov098_021891cc(Unk02189884Fn a, s32 b);
 
-    /* 004 */ u8 pad_004[0x5c];
-    /* 060 */ void *mUnk_060;
-    /* 064 */ void *mUnk_064;
-    /* 068 */ void *mUnk_068;
-    /* 06c */ u8 pad_06c[0x34];
-    /* 0a0 */ s16 mUnk_0a0;
-    /* 0a2 */ u8 pad_0a2[0x35a];
-    /* 3fc */ void *mUnk_3fc;
+    /* 3f4 */ Unk02189884Fn mUnk_3f4;
+    /* 3fc */ UnkStruct_02019948 mUnk_3fc;
+    /* 48c */ UnkStruct_020030e8 mUnk_48c;
+    /* 4fc */ s32 mUnk_4fc;
+    /* 500 */ u16 mUnk_500;
+    /* 502 */ u16 mUnk_502;
+    /* 504 */ s16 mUnk_504;
+    /* 506 */ s8 mUnk_506;
+    /* 507 */ u8 mUnk_507;
+    /* 508 */ u8 mUnk_508;
+    /* 509 */ u8 mUnk_509;
+    /* 50a */ u8 mUnk_50a;
+    /* 50b */ u8 pad_50b[1];
 };
+
+extern Unk02189884Fn data_ov098_02189838;
+extern Unk02189884Fn data_ov098_02189840;
+extern Unk02189884Fn data_ov098_02189848;
+extern Unk02189884Fn data_ov098_02189850;
+extern Unk02189884Fn data_ov098_02189858;
+extern Unk02189884Fn data_ov098_02189860;
+extern Unk02189884Fn data_ov098_02189868;
+extern Unk020a47a0 data_ov098_02189358;
 
 extern Unk021894a8Fn data_ov098_021899a0;
 extern Unk021894a8Fn data_ov098_021899a8;
