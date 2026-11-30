@@ -30,12 +30,28 @@ src/ov000/code_020a0500.cpp:
     .text       start:0x020a0500 end:0x020a1a1c
 
 // provisional: file name and boundaries
+src/ov000/code_020a1a1c.cpp:
+    .text       start:0x020a1a1c end:0x020a1d3c
+
+// provisional: file name and boundaries
 src/ov000/code_020a1d3c.cpp:
     .text       start:0x020a1d3c end:0x020a25ac
 
 // provisional: file name and boundaries
 src/ov000/code_020a25ac.cpp:
     .text       start:0x020a25ac end:0x020a2c24
+
+// provisional: file name and boundaries
+src/ov000/code_020a2c24.cpp:
+    .text       start:0x020a2c24 end:0x020a3a38
+
+// provisional: file name and boundaries
+src/ov000/code_020a3a38.cpp:
+    .text       start:0x020a3a38 end:0x020a3cc0
+
+// provisional: file name and boundaries
+src/ov000/code_020a3cc0.cpp:
+    .text       start:0x020a3cc0 end:0x020a3e04
 
 // provisional: file name and boundaries
 src/ov000/code_020a3e04.cpp:

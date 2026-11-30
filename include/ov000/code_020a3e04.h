@@ -28,7 +28,7 @@ extern u16 data_ov000_020c70e2[];
 extern u16 data_ov000_020c7134[];
 extern u16 data_ov000_020c7136[];
 
-void func_ov000_020a3d78(void);
+void func_ov000_020a3d78(s32 a);
 
 BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL func_ov000_020a3fc4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

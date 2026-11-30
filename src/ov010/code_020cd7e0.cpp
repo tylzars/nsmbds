@@ -8,6 +8,8 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
+inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+
 void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
     s32 v = mUnk_c0;
     v = v - ((v >> 3) + 0x200);

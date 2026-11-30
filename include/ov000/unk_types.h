@@ -232,8 +232,7 @@ public:
         func_01ffc378(&mUnk_5c);
         func_01ffbbe0(&mUnk_9c);
     }
-    virtual ~UnkStruct_020a3a5c() {
-    }
+    virtual ~UnkStruct_020a3a5c();
 
     /* 5c */ MtxFx44 mUnk_5c;
     /* 9c */ MtxFx43 mUnk_9c;

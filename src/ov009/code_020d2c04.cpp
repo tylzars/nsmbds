@@ -3,6 +3,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+
 void UnkStruct_020ce6c4::func_ov009_020d2c04() {
     if (mUnk_77 == 0) {
         mUnk_65 = 2;

@@ -478,12 +478,10 @@ u16 func_ov000_020a445c(UnkStruct_020a4820 *a, Unk02039208 *b, Unk020a47a0 *c, u
     return func_ov000_020a44b0(a, e);
 }
 
-// non-matching: regs: the zero in r2, the data_ov000_020caac8 address in r1 and the data_ov000_020caac4 address in r0, not
-// r0, r2 and r1; 5 words differ
 void func_ov000_020a4434(void) {
     data_ov000_020caac8 = NULL;
     data_ov000_020caac4 = NULL;
-    func_ov000_020a3d78();
+    func_ov000_020a3d78(0);
 }
 
 BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {

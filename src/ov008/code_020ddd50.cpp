@@ -1,6 +1,7 @@
 #include "ov008/code_020ddd50.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 UnkStruct_020dda80::UnkStruct_020dda80() {}
