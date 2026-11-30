@@ -127,9 +127,9 @@ public:
     virtual void func_v51();
     virtual UnkStruct_02039208 func_v52();
     virtual void func_v53();
-    virtual void func_v54();
+    virtual void func_v54(UnkStruct_02039208 *a);
     virtual void func_v55();
-    virtual void func_v56();
+    virtual BOOL func_v56();
     virtual void func_v57();
     virtual void func_v58();
     virtual BOOL func_v59(Unk02099b6c *a, Unk02099b6c *b);
