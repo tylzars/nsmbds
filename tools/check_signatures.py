@@ -91,6 +91,7 @@ def main():
         print(name)
         for sig in sorted(sigs[name]):
             print(f"    {sig:60} {', '.join(sorted(where[(name, sig)]))}")
+    sys.stdout.flush()   # the listing first: a log that takes both streams must not split its last entry
     print(f"{len(bad)} function(s) with disagreeing declarations", file=sys.stderr)
     sys.exit(1 if bad else 0)
 
