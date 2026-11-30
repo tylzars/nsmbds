@@ -65,6 +65,7 @@ extern s32 data_ov010_0212ae8c[];
 extern s32 data_ov010_0212ae94[];
 extern s32 data_ov010_0212ae9c[];
 
+void func_ov010_020f9a38(void);
 s32 func_ov010_020fa444(Unk020fa730A *a, UnkStruct_02039208 *b);
 s32 func_ov010_020fa524(Unk020fa730A *a, s32 b);
 s32 func_ov010_020fa5c4(Unk020fa730A *a, s32 b);
