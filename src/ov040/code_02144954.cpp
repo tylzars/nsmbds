@@ -181,3 +181,7 @@ BOOL UnkStruct_021469c4::func_ov040_02145194() {
     func_ov040_021461f4();
     return 1;
 }
+
+Unk021469c4Fn data_ov040_02146c40 = &UnkStruct_021469c4::func_ov040_02145dec;
+Unk021469c4Fn data_ov040_02146c50 = &UnkStruct_021469c4::func_ov040_021455f0;
+Unk021469c4Fn data_ov040_02146c48 = &UnkStruct_021469c4::func_ov040_0214560c;

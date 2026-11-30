@@ -270,3 +270,12 @@ BOOL UnkStruct_02146734::func_ov040_02143550() {
     }
     return TRUE;
 }
+
+Unk02146734Fn data_ov040_02146c00 = &UnkStruct_02146734::func_ov040_02143634;
+Unk02146734Fn data_ov040_02146c08 = &UnkStruct_02146734::func_ov040_02143550;
+Unk02146734Fn data_ov040_02146c38 = &UnkStruct_02146734::func_ov040_02143488;
+Unk02146734Fn data_ov040_02146c30 = &UnkStruct_02146734::func_ov040_021433c8;
+Unk02146734Fn data_ov040_02146c28 = &UnkStruct_02146734::func_ov040_02143190;
+Unk02146734Fn data_ov040_02146c20 = &UnkStruct_02146734::func_ov040_02142f74;
+Unk02146734Fn data_ov040_02146c18 = &UnkStruct_02146734::func_ov040_02142620;
+Unk02146734Fn data_ov040_02146c10 = &UnkStruct_02146734::func_ov040_021421cc;
