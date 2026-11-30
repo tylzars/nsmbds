@@ -14586,3 +14586,5 @@ alias func_02024e94 _Z13func_02024e94v 0
 alias func_02024ee0 _Z13func_02024ee0v 0
 alias func_02024ee8 _Z13func_02024ee8v 0
 alias func_02024ef0 _ZN18UnkStruct_0203d2d0C1Ev 0
+
+alias data_02025924 @EX@0207e53c 0

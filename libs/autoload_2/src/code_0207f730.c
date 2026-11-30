@@ -1,11 +1,11 @@
 #include "code_0207f730.h"
+#include "code_0207e5f4.h"
 
 extern u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b);
 extern void func_0207e614(Unk0207e614 *a, Unk0207e614F *b);
 extern u8 *func_0207e7e8(u8 *a, u32 *b);
 extern u8 *func_0207e880(u8 *a, u32 *b);
 extern void func_0207fee0(void);
-extern s32 __FindExceptionTable(Unk0207e614F *a, u32 b);
 extern u8 *func_0207e5c4(u8 *a);
 
 typedef struct Unk0207fc54 {
