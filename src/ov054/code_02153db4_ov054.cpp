@@ -6,14 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02123dc4::UnkStruct_02123dc4() {}
-
-inline UnkStruct_02123dc4::~UnkStruct_02123dc4() {}
-
-inline UnkStruct_0216cef8::UnkStruct_0216cef8() {}
-
-inline UnkStruct_0216d030::UnkStruct_0216d030() {}
-
 Unk0216d030Fn data_ov054_02171740 = &UnkStruct_0216d030::func_ov054_02154b44;
 Unk0216d030Fn data_ov054_02171748 = &UnkStruct_0216d030::func_ov054_02154918;
 

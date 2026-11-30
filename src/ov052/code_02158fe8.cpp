@@ -513,8 +513,6 @@ UnkStruct_02157190::UnkStruct_02157190() {
 
 UnkStruct_02159464::UnkStruct_02159464() : mUnk_28(0) {}
 
-inline UnkStruct_021570b0::UnkStruct_021570b0() {}
-
 UnkStruct_021570b0 *func_ov052_02159388(void) {
     return new UnkStruct_021570b0();
 }

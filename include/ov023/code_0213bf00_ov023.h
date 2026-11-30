@@ -25,7 +25,8 @@ extern const s32 data_ov023_0213eb38[][2];
 
 class UnkStruct_0213ec04 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213ec04();
+    UnkStruct_0213ec04() {
+    }
     virtual ~UnkStruct_0213ec04();
     virtual BOOL func_v3();
     virtual BOOL func_v9();

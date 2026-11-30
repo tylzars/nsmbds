@@ -200,7 +200,8 @@ public:
 
 class UnkStruct_02184c9c : public UnkStruct_021256bc {
 public:
-    UnkStruct_02184c9c();
+    UnkStruct_02184c9c() {
+    }
     virtual ~UnkStruct_02184c9c();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v3();
@@ -235,7 +236,8 @@ public:
 
 class UnkStruct_02184dcc : public UnkStruct_02184c9c {
 public:
-    UnkStruct_02184dcc();
+    UnkStruct_02184dcc() {
+    }
     virtual ~UnkStruct_02184dcc();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v20();
@@ -263,7 +265,8 @@ public:
 
 class UnkStruct_02184eec : public UnkStruct_021256bc {
 public:
-    UnkStruct_02184eec();
+    UnkStruct_02184eec() {
+    }
     virtual ~UnkStruct_02184eec();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v3();
@@ -311,7 +314,8 @@ extern Unk020a47a0 data_ov090_02184bdc;
 
 class UnkStruct_0218509c : public UnkStruct_021256bc {
 public:
-    UnkStruct_0218509c();
+    UnkStruct_0218509c() {
+    }
     virtual ~UnkStruct_0218509c();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v3();
@@ -378,7 +382,8 @@ extern Unk02185244Fn data_ov090_02185228;
 
 class UnkStruct_02185244 : public UnkStruct_021256bc {
 public:
-    UnkStruct_02185244();
+    UnkStruct_02185244() {
+    }
     virtual ~UnkStruct_02185244();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v3();
@@ -421,7 +426,8 @@ public:
 
 class UnkStruct_02185364 : public UnkStruct_021256bc {
 public:
-    UnkStruct_02185364();
+    UnkStruct_02185364() {
+    }
     virtual ~UnkStruct_02185364();
     virtual BOOL func_ov010_020dae94();
     virtual BOOL func_v3();
@@ -479,7 +485,8 @@ public:
 
 class UnkStruct_021854d4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_021854d4();
+    UnkStruct_021854d4() {
+    }
     virtual ~UnkStruct_021854d4();
     virtual BOOL func_v0();
     virtual BOOL func_v3();

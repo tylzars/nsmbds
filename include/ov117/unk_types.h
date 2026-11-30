@@ -15,7 +15,8 @@ typedef BOOL (UnkStruct_0218e0c4::*Unk0218e0c4Fn)(s32);
 
 class UnkStruct_0218def4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218def4();
+    UnkStruct_0218def4() {
+    }
     virtual ~UnkStruct_0218def4();
     BOOL func_ov117_0218c960();
     virtual BOOL func_v3();
@@ -34,7 +35,8 @@ public:
 
 class UnkStruct_0218e0c4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218e0c4();
+    UnkStruct_0218e0c4() {
+    }
     virtual ~UnkStruct_0218e0c4();
     BOOL func_ov117_0218cb48();
     virtual BOOL func_v9();

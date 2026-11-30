@@ -6,10 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0213ec04::UnkStruct_0213ec04() {}
-
-inline UnkStruct_0213ed58::UnkStruct_0213ed58() {}
-
 BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
     u32 b;
     mUnk_ff9 = (mUnk_08 & 7) + 2;

@@ -14,7 +14,8 @@ typedef void (UnkStruct_020c3294::*Unk020c3294Fn)();
 class UnkStruct_020a4f78D {
 public:
     UnkStruct_020a4f78D();
-    ~UnkStruct_020a4f78D();
+    ~UnkStruct_020a4f78D() {
+    }
     virtual UnkStruct_02039208 *func_v0() = 0;
     virtual UnkStruct_02039208 *func_v1() = 0;
     virtual UnkStruct_02039208 *func_v2() = 0;

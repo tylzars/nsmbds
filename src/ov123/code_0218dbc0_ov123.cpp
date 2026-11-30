@@ -16,10 +16,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0218f678::UnkStruct_0218f678() {}
-
-inline UnkStruct_0218f564::UnkStruct_0218f564() {}
-
 // non-matching: size: strb r1 for mUnk_4d4 before the mUnk_4dc and mUnk_4d2 stores and cmp r2, #5 before the mUnk_4d2
 // store; movge r2, r0 vs movge r2, #0; moveq r0, #1 before strbeq r0 for mUnk_4dc vs strbeq r1 with no moveq; size
 // 0x2fc vs 0x2f8

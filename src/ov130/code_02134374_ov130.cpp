@@ -241,8 +241,6 @@ s32 UnkStruct_02138fb8::func_v0() {
     return 1;
 }
 
-inline UnkStruct_02138fb8::UnkStruct_02138fb8() {}
-
 UnkStruct_02138fb8 *func_ov130_02134e14(void) {
     return new UnkStruct_02138fb8();
 }

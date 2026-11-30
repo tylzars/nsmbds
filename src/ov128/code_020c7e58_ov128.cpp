@@ -80,8 +80,6 @@ void UnkStruct_020c8224::func_vd5(s32 a) {
     }
 }
 
-inline UnkStruct_020c8224::UnkStruct_020c8224() {}
-
 UnkStruct_020c8224 *func_ov128_020c8224(void) {
     return new UnkStruct_020c8224();
 }

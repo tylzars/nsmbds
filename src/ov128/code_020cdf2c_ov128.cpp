@@ -58,14 +58,6 @@ BOOL UnkStruct_020cbb68::func_ov128_020cdf2c() {
     return 1;
 }
 
-inline UnkStruct_020cbc90::UnkStruct_020cbc90() {}
-
-inline UnkStruct_020cbcb8::UnkStruct_020cbcb8() {}
-
-inline UnkStruct_020bbd50::UnkStruct_020bbd50() {}
-
-inline UnkStruct_020cbb68::UnkStruct_020cbb68() {}
-
 UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
     return new UnkStruct_020cbb68();
 }

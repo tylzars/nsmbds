@@ -3,9 +3,6 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-inline UnkStruct_0209ae88::UnkStruct_0209ae88() {
-}
-
 void UnkStruct_0209a0f4::func_ov000_0209aff8(BOOL a) {
     if (data_02085abc & 2) {
         func_ov000_0209b688();

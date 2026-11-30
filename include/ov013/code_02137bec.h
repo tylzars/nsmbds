@@ -12,7 +12,8 @@ struct Unk0213b59c {
 
 class UnkStruct_02138b6c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02138b6c();
+    UnkStruct_02138b6c() {
+    }
     virtual ~UnkStruct_02138b6c();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;

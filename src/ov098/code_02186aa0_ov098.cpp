@@ -19,12 +19,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02123dc4C::UnkStruct_02123dc4C() {}
-
-inline UnkStruct_02123dc4C::~UnkStruct_02123dc4C() {}
-
-inline UnkStruct_02189604::UnkStruct_02189604() {}
-
 BOOL UnkStruct_02189604::func_v20() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;

@@ -1,7 +1,5 @@
 #include "ov129/code_020d22e8_ov129.h"
 
-inline UnkStruct_020d0b14::UnkStruct_020d0b14() {}
-
 void UnkStruct_020d0b14::func_ov129_020d22e8(s32 a) {
     if (mUnk_c0[a].mUnk_30 != 0) {
         mUnk_c0[a].mUnk_30--;

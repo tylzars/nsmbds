@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020a4f78D::~UnkStruct_020a4f78D() {}
-
 BOOL func_ov129_020c3a2c(UnkStruct_020c3294 *a, s32 b) {
     data_ov129_02121b04 = b;
     data_ov129_02121b00 = b;

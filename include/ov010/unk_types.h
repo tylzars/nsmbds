@@ -666,7 +666,8 @@ extern Unk02124f7cFn data_ov010_0212936c[];
 
 class UnkStruct_0212509c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0212509c();
+    UnkStruct_0212509c() {
+    }
     virtual ~UnkStruct_0212509c();
     virtual BOOL func_ov010_020d7fe8();
     virtual BOOL func_ov010_020d7fe0();

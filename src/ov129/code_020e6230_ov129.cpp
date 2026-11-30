@@ -332,8 +332,6 @@ void func_ov129_020e6f98(UnkStruct_020bf710 *a, UnkStruct_020bf710 *b) {
     func_ov129_020e59fc(&v2, b->func_v3());
 }
 
-inline UnkStruct_020e561c::UnkStruct_020e561c() {}
-
 UnkStruct_020e561c *func_ov129_020e701c(void) {
     return new UnkStruct_020e561c();
 }

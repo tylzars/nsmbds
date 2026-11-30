@@ -381,7 +381,4 @@ UnkStruct_020148b4 *func_02015590(UnkStruct_020148b4 *a) {
     return a;
 }
 
-inline UnkStruct_02017254::UnkStruct_02017254() {
-}
-
 UnkStruct_02017254 data_02089524;

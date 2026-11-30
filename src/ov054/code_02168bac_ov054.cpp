@@ -6,21 +6,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0217084c::UnkStruct_0217084c() {}
-
 inline UnkStruct_0217084c::~UnkStruct_0217084c() {}
-
-inline UnkStruct_02170960::UnkStruct_02170960() {}
-
-inline UnkStruct_02170a74::UnkStruct_02170a74() {}
-
-inline UnkStruct_02170b88::UnkStruct_02170b88() {}
-
-inline UnkStruct_02170c9c::UnkStruct_02170c9c() {}
-
-inline UnkStruct_02170db0::UnkStruct_02170db0() {}
-
-inline UnkStruct_02170ec4::UnkStruct_02170ec4() {}
 
 Unk0217084cFn data_ov054_02172644 = &UnkStruct_0217084c::func_ov054_02169290;
 Unk0217084cFn data_ov054_02172634 = &UnkStruct_0217084c::func_ov054_0216914c;

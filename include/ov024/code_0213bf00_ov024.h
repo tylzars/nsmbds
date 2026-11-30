@@ -70,7 +70,8 @@ public:
 class UnkStruct_0213f470 : public UnkStruct_020cee34B {
 public:
     UnkStruct_0213f470() {}
-    virtual ~UnkStruct_0213f470();
+    virtual ~UnkStruct_0213f470() {
+    }
     virtual BOOL func_v3();
     virtual void func_ov000_0209da90(s32 a);
     virtual BOOL func_v20();

@@ -65,8 +65,6 @@ BOOL func_ov046_0214833c(void) {
     return TRUE;
 }
 
-inline UnkStruct_02146c60::UnkStruct_02146c60() {}
-
 UnkStruct_02146c60 *func_ov046_02148370(void) {
     return new UnkStruct_02146c60();
 }

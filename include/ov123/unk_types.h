@@ -41,7 +41,8 @@ extern Unk0200bed4A *data_ov054_0216fad8[];
 
 class UnkStruct_0218c7c0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_0218c7c0();
+    UnkStruct_0218c7c0() {
+    }
     virtual ~UnkStruct_0218c7c0();
     virtual BOOL func_v6();
     virtual BOOL func_v15();
@@ -98,7 +99,8 @@ public:
 
 class UnkStruct_0218f678 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218f678();
+    UnkStruct_0218f678() {
+    }
     virtual ~UnkStruct_0218f678();
 
     /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
@@ -116,7 +118,8 @@ public:
 
 class UnkStruct_0218f564 : public UnkStruct_0218f678 {
 public:
-    UnkStruct_0218f564();
+    UnkStruct_0218f564() {
+    }
     virtual ~UnkStruct_0218f564();
     virtual BOOL func_v3();
     virtual BOOL func_v6();

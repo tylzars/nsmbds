@@ -6,8 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02140d3c::UnkStruct_02140d3c() {}
-
 UnkStruct_02140d3c::~UnkStruct_02140d3c() {}
 
 void UnkStruct_02140d3c::func_ov000_0209d988() {}

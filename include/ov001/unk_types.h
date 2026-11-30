@@ -7,7 +7,8 @@
 class UnkStruct_020ccf0c : public UnkStruct_0203d054 {
 public:
     UnkStruct_020ccf0c();
-    virtual ~UnkStruct_020ccf0c();
+    virtual ~UnkStruct_020ccf0c() {
+    }
     virtual void func_ov001_020cd094();
     virtual s32 func_ov001_020cd084(s32 a, s32 b);
     virtual s32 func_ov001_020cd074();

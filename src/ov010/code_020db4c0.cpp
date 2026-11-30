@@ -16,10 +16,6 @@ inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
-inline UnkStruct_02125918::UnkStruct_02125918() {}
-
-inline UnkStruct_02125a6c::UnkStruct_02125a6c() {}
-
 BOOL func_ov010_020db4c0(void) {
     func_ov010_020db1e0(0xc70b0596);
     return func_ov010_020daecc();
@@ -416,8 +412,6 @@ UnkStruct_02125a6c *func_ov010_020dc560(void) {
 UnkStruct_02125a6c *func_ov010_020dc5e0(void) {
     return new UnkStruct_02125a6c();
 }
-
-inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
 void UnkStruct_02125b80::func_ov010_020dc758(s32 a, s32 b) {
     func_ov010_020f8f70(mUnk_3f4, a - 2, b - 1, 0);

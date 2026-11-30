@@ -2,8 +2,6 @@
 
 
 
-inline UnkStruct_020d917c::UnkStruct_020d917c() {}
-
 s32 UnkStruct_020d917c::func_vd6() {
     mUnk_129c.func_ov129_020bc9f4();
     mUnk_1a2c++;

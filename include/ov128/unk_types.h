@@ -459,7 +459,8 @@ public:
 
 class UnkStruct_020bbd50 : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020bbd50();
+    UnkStruct_020bbd50() {
+    }
     virtual ~UnkStruct_020bbd50() {}
     virtual void func_vd2(s32 a);
     virtual void func_vd5(s32 a);
@@ -750,7 +751,8 @@ public:
 
 class UnkStruct_020cbc90 {
 public:
-    UnkStruct_020cbc90();
+    UnkStruct_020cbc90() {
+    }
     ~UnkStruct_020cbc90() {}
     virtual void func_v0();
     virtual void func_v1();
@@ -773,7 +775,8 @@ public:
 
 class UnkStruct_020cbcb8 : public UnkStruct_020cbc90 {
 public:
-    UnkStruct_020cbcb8();
+    UnkStruct_020cbcb8() {
+    }
     ~UnkStruct_020cbcb8() {}
     virtual void func_v0();
     virtual void func_v1();
@@ -809,7 +812,8 @@ public:
 
 class UnkStruct_020cbb68 : public UnkStruct_020bbd50 {
 public:
-    UnkStruct_020cbb68();
+    UnkStruct_020cbb68() {
+    }
     virtual ~UnkStruct_020cbb68();
     virtual BOOL func_vd3();
     virtual BOOL func_vd6();
@@ -1195,7 +1199,8 @@ typedef void (UnkStruct_020ce2dc::*Unk020ce2dcFn)(s32);
 
 class UnkStruct_020ce2dc : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020ce2dc();
+    UnkStruct_020ce2dc() {
+    }
     virtual ~UnkStruct_020ce2dc();
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();
@@ -1420,7 +1425,8 @@ extern Unk020d0eacFn data_ov128_020ff294;
 
 class UnkStruct_020d0eac : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020d0eac();
+    UnkStruct_020d0eac() {
+    }
     virtual ~UnkStruct_020d0eac();
     virtual BOOL func_vd3();
     virtual BOOL func_vd6();

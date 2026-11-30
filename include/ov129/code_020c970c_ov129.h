@@ -65,7 +65,8 @@ typedef void (UnkStruct_020c970c::*Unk020c970cFn)();
 
 class UnkStruct_020c970c : public UnkStruct_020b979c {
 public:
-    UnkStruct_020c970c();
+    UnkStruct_020c970c() {
+    }
     virtual ~UnkStruct_020c970c();
     BOOL func_ov129_020cc774();
     virtual void func_v32();

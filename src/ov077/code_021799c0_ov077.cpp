@@ -4,8 +4,6 @@
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02123dc4B::~UnkStruct_02123dc4B() {}
-
 BOOL UnkStruct_0217c6b8::func_ov077_0217a26c() {
     if (mUnk_17c0 == 0) {
         func_ov000_020a4658(&mUnk_120);

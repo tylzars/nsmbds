@@ -42,8 +42,6 @@ s32 func_ov010_020f7c40(void *a, Unk02127324A *b, Unk02127324A *c) {
     return v1;
 }
 
-inline UnkStruct_02127324::~UnkStruct_02127324() {}
-
 BOOL UnkStruct_02127324::func_v3() {
     mUnk_418.func_ov000_020ab350();
     return 1;

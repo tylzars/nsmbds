@@ -6,10 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_020ce83c::UnkStruct_020ce83c() {}
-
-inline UnkStruct_021469c4::UnkStruct_021469c4() {}
-
 BOOL UnkStruct_021469c4::func_ov040_02145d04(u32 a) {
     func_ov000_020af30c(data_ov000_020cad40, mUnk_4b8.mUnk_04 >> 12, -mUnk_4b8.mUnk_08 >> 12, 0, 0);
     func_ov000_0209ee64(mUnk_4b8.mUnk_04, mUnk_4b8.mUnk_08, 2, 1, 0, 3, 7);

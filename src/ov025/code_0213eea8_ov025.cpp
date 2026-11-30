@@ -1,7 +1,5 @@
 #include "ov025/code_0213eea8_ov025.h"
 
-inline UnkStruct_0213eea8B::UnkStruct_0213eea8B() {}
-
 UnkStruct_0213eea8B::~UnkStruct_0213eea8B() {}
 
 BOOL UnkStruct_0213eea8B::func_v20() {

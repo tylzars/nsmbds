@@ -283,8 +283,6 @@ void UnkStruct_020db3bc::func_ov128_020dc270() {
     func_ov127_02099dc8(data_ov128_021012c4, 232, 24, -1, -1);
 }
 
-inline UnkStruct_020bbd50::UnkStruct_020bbd50() {}
-
 BOOL UnkStruct_020db3bc::func_vd9() {
     UnkStruct_020db4a4 *v1;
     s32 v3;

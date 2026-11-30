@@ -49,8 +49,6 @@ UnkStruct_020ceb64 *func_ov001_020ccffc(void) {
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_020ccf0c::~UnkStruct_020ccf0c() {}
-
 UnkStruct_020ceb64::~UnkStruct_020ceb64() {}
 
 void func_ov001_020cceb4(void) {

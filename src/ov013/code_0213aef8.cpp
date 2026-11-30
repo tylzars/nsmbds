@@ -6,8 +6,6 @@ static inline BOOL func_ov013_0213b2dc_inline(u8 a) {
     return a == 1;
 }
 
-inline UnkStruct_0213b30c::UnkStruct_0213b30c() {}
-
 UnkStruct_0213b30c *func_ov013_0213b30c() {
     return new UnkStruct_0213b30c();
 }

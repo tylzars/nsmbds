@@ -16,7 +16,8 @@ struct Unk0216d030A {
 
 class UnkStruct_0216d030 : public UnkStruct_02123dc4 {
 public:
-    UnkStruct_0216d030();
+    UnkStruct_0216d030() {
+    }
     BOOL func_ov054_02154600();
     virtual ~UnkStruct_0216d030();
     virtual BOOL func_v3();
@@ -59,7 +60,8 @@ typedef BOOL (UnkStruct_0216d168::*Unk0216d168Fn)();
 
 class UnkStruct_0216d168 : public UnkStruct_02123dc4 {
 public:
-    UnkStruct_0216d168();
+    UnkStruct_0216d168() {
+    }
     BOOL func_ov054_021550b8();
     virtual ~UnkStruct_0216d168();
     virtual BOOL func_v15();

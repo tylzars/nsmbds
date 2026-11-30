@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_0215d25c::UnkStruct_0215d25c() {}
-
 BOOL UnkStruct_0215d25c::func_ov054_0215e238(Unk0215d25cFn *a) {
     if (mUnk_54c != a) {
         if (mUnk_54c != 0) {

@@ -21,10 +21,6 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 UnkStruct_02136170 data_ov130_0213ad08;
 
-inline UnkStruct_02126a38::UnkStruct_02126a38() {}
-
-inline UnkStruct_02139140::UnkStruct_02139140() {}
-
 inline UnkStruct_0203d054::UnkStruct_0203d054() {}
 
 inline UnkStruct_02023a8c::UnkStruct_02023a8c() {

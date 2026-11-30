@@ -19,8 +19,6 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-inline UnkStruct_0218509c::UnkStruct_0218509c() {}
-
 void UnkStruct_0218509c::func_ov090_02181b30() {
     UnkStruct_02039208 v1 = mUnk_5c;
     v1.mUnk_08 = v1.mUnk_08 + mUnk_588;

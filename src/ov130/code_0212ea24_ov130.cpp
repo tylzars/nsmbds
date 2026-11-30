@@ -7,8 +7,6 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_02138c98::UnkStruct_02138c98() {}
-
 UnkStruct_02138c98 *func_ov130_0212ea24(void) {
     return new UnkStruct_02138c98();
 }

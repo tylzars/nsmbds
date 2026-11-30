@@ -30,7 +30,8 @@ public:
     static void *operator new(unsigned long size) {
         return UnkStruct_0201325c::operator new(size);
     }
-    UnkStruct_0213473c();
+    UnkStruct_0213473c() {
+    }
     virtual ~UnkStruct_0213473c();
     BOOL func_ov015_0212fb00();
     BOOL func_ov015_0212fdb0();

@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_0216ded8::UnkStruct_0216ded8() {}
-
 static inline void func_ov054_0215acd0_inline(UnkStruct_02039208 &a, s32 b, s32 c, s32 d) {
     a.mUnk_04 = b;
     a.mUnk_08 = c;

@@ -22,10 +22,6 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0217f62c::UnkStruct_0217f62c() {}
-
-inline UnkStruct_0217f770::UnkStruct_0217f770() {}
-
 static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
     return a == b;
 }

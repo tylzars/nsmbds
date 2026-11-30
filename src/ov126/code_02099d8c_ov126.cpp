@@ -15,8 +15,6 @@
 
 
 
-inline UnkStruct_0209a894::UnkStruct_0209a894() {}
-
 s32 UnkStruct_0209a8c0::func_v0() {
     void *v1;
     u8 *v3;

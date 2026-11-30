@@ -29,8 +29,6 @@ void UnkStruct_020d0eac::func_ov128_020d4838() {
     func_020087c0(v3);
 }
 
-inline UnkStruct_020d0eac::UnkStruct_020d0eac() {}
-
 UnkStruct_020d0eac *func_ov128_020d49b4(void) {
     return new UnkStruct_020d0eac();
 }
@@ -400,8 +398,6 @@ void UnkStruct_020d4a54::func_v3(s32 a) {
     func_ov128_020d4e18();
     func_ov128_020d5564();
 }
-
-inline UnkStruct_020d4a54::UnkStruct_020d4a54() {}
 
 UnkStruct_020d4a54 *func_ov128_020d58fc(void) {
     return new UnkStruct_020d4a54();

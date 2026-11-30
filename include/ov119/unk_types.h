@@ -60,7 +60,8 @@ extern Unk020a47a0 data_ov119_0218e14c;
 
 class UnkStruct_0218e194 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218e194();
+    UnkStruct_0218e194() {
+    }
     virtual ~UnkStruct_0218e194();
     BOOL func_ov119_0218dafc();
     virtual BOOL func_v3();

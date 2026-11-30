@@ -121,7 +121,8 @@ extern Unk020ec240Fn data_ov129_0211a68c;
 
 class UnkStruct_020ec240 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020ec240();
+    UnkStruct_020ec240() {
+    }
     virtual ~UnkStruct_020ec240();
     virtual s32 func_vd6();
     virtual s32 func_vd9();

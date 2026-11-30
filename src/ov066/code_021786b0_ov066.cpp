@@ -5,8 +5,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_02178b04::UnkStruct_02178b04() {}
-
 BOOL UnkStruct_02178b04::func_v15() {
     void *v1 = func_02009cb4(0x561);
     void *v2 = func_02009cb4(0x560);

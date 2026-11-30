@@ -218,8 +218,6 @@ void UnkStruct_020e0a30::func_ov129_020e3eec() {
     func_020087c0(v3);
 }
 
-inline UnkStruct_020e0a30::UnkStruct_020e0a30() {}
-
 UnkStruct_020e0a30 *func_ov129_020e4064(void) {
     return new UnkStruct_020e0a30();
 }

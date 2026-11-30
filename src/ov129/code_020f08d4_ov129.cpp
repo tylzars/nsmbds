@@ -62,8 +62,6 @@ BOOL UnkStruct_020f07e4::func_ov129_020f08d4() {
     return 1;
 }
 
-inline UnkStruct_020f07e4::UnkStruct_020f07e4() {}
-
 UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
     return new UnkStruct_020f07e4();
 }

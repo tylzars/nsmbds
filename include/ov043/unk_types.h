@@ -30,7 +30,8 @@ public:
 
 class UnkStruct_02148b1c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02148b1c();
+    UnkStruct_02148b1c() {
+    }
     virtual ~UnkStruct_02148b1c();
     virtual BOOL func_v9();
     virtual BOOL func_v15();

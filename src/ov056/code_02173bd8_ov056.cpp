@@ -2,11 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_021726c0::UnkStruct_021726c0() {}
-
 inline UnkStruct_021726c0::~UnkStruct_021726c0() {}
-
-inline UnkStruct_02173c9c::UnkStruct_02173c9c() {}
 
 UnkStruct_02173c9c *func_ov056_02173bd8(void) {
     return new UnkStruct_02173c9c;

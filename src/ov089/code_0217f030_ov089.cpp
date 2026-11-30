@@ -23,8 +23,6 @@ static inline BOOL func_ov089_0217f738_inline(u8 a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_0217fd20::UnkStruct_0217fd20() {}
-
 void func_ov089_0217f030(NNSG3dRS *a) {
     NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
     s32 v2;

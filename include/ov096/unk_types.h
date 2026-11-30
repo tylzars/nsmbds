@@ -70,7 +70,8 @@ public:
 
 class UnkStruct_0218a884 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218a884();
+    virtual ~UnkStruct_0218a884() {
+    }
 
     /* 3f4 */ UnkStruct_02160bd4E mUnk_3f4;
     /* 6b4 */ UnkStruct_02019c88 mUnk_6b4;
@@ -141,7 +142,8 @@ public:
 
 class UnkStruct_021256bcD : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_021256bcD();
+    virtual ~UnkStruct_021256bcD() {
+    }
     virtual BOOL func_ov010_020dae94();
 };
 

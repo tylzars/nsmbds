@@ -69,7 +69,8 @@ extern Unk020d4a54Fn data_ov128_020ff390;
 
 class UnkStruct_020d4a54 : public UnkStruct_020bb4d0 {
 public:
-    UnkStruct_020d4a54();
+    UnkStruct_020d4a54() {
+    }
     virtual ~UnkStruct_020d4a54();
     virtual BOOL func_vd3();
     virtual BOOL func_vd6();
@@ -192,7 +193,8 @@ extern Unk020d5a10Fn data_ov128_02105f4c[];
 
 class UnkStruct_020d5a10 : public UnkStruct_020bb3b4 {
 public:
-    UnkStruct_020d5a10();
+    UnkStruct_020d5a10() {
+    }
     virtual ~UnkStruct_020d5a10();
     virtual void func_vd5(s32 a);
     void func_ov128_020d5bd8(s32 a);

@@ -17,8 +17,6 @@
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0218efd4::UnkStruct_0218efd4() {}
-
 void UnkStruct_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     func_ov010_020f5d70(a, &data_ov010_0212acf0);

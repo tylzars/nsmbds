@@ -21,11 +21,7 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-inline UnkStruct_02184c9c::UnkStruct_02184c9c() {}
-
 inline UnkStruct_02184c9c::~UnkStruct_02184c9c() {}
-
-inline UnkStruct_02184dcc::UnkStruct_02184dcc() {}
 
 // non-matching: regs: v1 in r4 vs r5 (ldrh r4, [r0, #246]) and v2 in r5 vs r4 (ldr r5, [r6, #1764]) through the lsl,
 // smull and asr uses; mul r2, r4, r2 vs mul r0, r2, r0; ldr r3, [pc, #84] vs ldr r4, [pc, #84]; 23 words differ (first

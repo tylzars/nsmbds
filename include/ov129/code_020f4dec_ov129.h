@@ -137,7 +137,8 @@ extern void *data_ov129_02120370[];
 
 class UnkStruct_020f53e4 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f53e4();
+    UnkStruct_020f53e4() {
+    }
     virtual ~UnkStruct_020f53e4();
     void func_ov129_020f5444();
     void func_ov129_020f5498();

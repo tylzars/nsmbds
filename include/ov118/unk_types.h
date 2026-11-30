@@ -42,7 +42,8 @@ public:
 
 class UnkStruct_0218fd9c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218fd9c();
+    UnkStruct_0218fd9c() {
+    }
     virtual ~UnkStruct_0218fd9c();
     BOOL func_ov118_0218d208();
     virtual BOOL func_v3();
@@ -99,7 +100,8 @@ struct Unk0218ff00A {
 
 class UnkStruct_0218ff00 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218ff00();
+    UnkStruct_0218ff00() {
+    }
     virtual ~UnkStruct_0218ff00();
     BOOL func_ov118_0218dec8();
     virtual BOOL func_v3();
@@ -187,7 +189,8 @@ struct Unk0218f0ac {
 
 class UnkStruct_02190048 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02190048();
+    UnkStruct_02190048() {
+    }
     virtual ~UnkStruct_02190048();
     BOOL func_ov118_0218f188();
     virtual BOOL func_v3();

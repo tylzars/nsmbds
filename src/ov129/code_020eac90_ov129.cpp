@@ -1,7 +1,5 @@
 #include "ov129/code_020eac90_ov129.h"
 
-inline UnkStruct_020e7260::UnkStruct_020e7260() {}
-
 UnkStruct_020e7260 *func_ov129_020eac90(void) {
     return new UnkStruct_020e7260();
 }

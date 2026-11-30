@@ -57,8 +57,10 @@ struct Unk021894a8B {
 
 class UnkStruct_02123dc4C : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02123dc4C();
-    virtual ~UnkStruct_02123dc4C();
+    UnkStruct_02123dc4C() {
+    }
+    virtual ~UnkStruct_02123dc4C() {
+    }
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020391e8 mUnk_484;
@@ -105,7 +107,8 @@ public:
 
 class UnkStruct_0215fed0D {
 public:
-    UnkStruct_0215fed0D();
+    UnkStruct_0215fed0D() {
+    }
     void func_ov054_0215fed0(UnkStruct_02039208 *a);
     void func_ov054_02160118();
     BOOL func_ov054_02160624();
@@ -125,7 +128,8 @@ u16 func_ov010_020cdc4c(u32 a, u32 b);
 
 class UnkStruct_021894a8 : public UnkStruct_02123dc4C {
 public:
-    UnkStruct_021894a8();
+    UnkStruct_021894a8() {
+    }
     virtual ~UnkStruct_021894a8();
     BOOL func_ov098_02185a70();
     virtual BOOL func_v3();
@@ -186,7 +190,8 @@ public:
 
 class UnkStruct_02189604 : public UnkStruct_02123dc4C {
 public:
-    UnkStruct_02189604();
+    UnkStruct_02189604() {
+    }
     virtual ~UnkStruct_02189604();
     BOOL func_ov098_02186ba0();
     virtual BOOL func_v3();
@@ -252,7 +257,8 @@ public:
 
 class UnkStruct_0218972c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218972c();
+    UnkStruct_0218972c() {
+    }
     virtual ~UnkStruct_0218972c();
     BOOL func_ov098_02188514();
     virtual BOOL func_v3();
@@ -279,7 +285,8 @@ typedef BOOL (UnkStruct_02189884::*Unk02189884Fn)(s32);
 
 class UnkStruct_02189884 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02189884();
+    UnkStruct_02189884() {
+    }
     virtual ~UnkStruct_02189884();
     BOOL func_ov098_02188b4c();
     virtual BOOL func_v3();

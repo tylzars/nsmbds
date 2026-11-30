@@ -18,8 +18,6 @@ void *data_ov129_0212213c[38] = {
     (void *) data_ov127_020b2d40.mUnk_7c, (void *) data_ov127_020b2d40.mUnk_98, (void *) data_ov127_020b2d40.mUnk_9c,
     (void *) data_ov127_020b2d40.mUnk_a0, (void *) data_ov127_020b2d40.mUnk_a4};
 
-inline UnkStruct_020ec240::UnkStruct_020ec240() {}
-
 inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 void UnkStruct_020ec318::func_ov129_020ee0fc() {

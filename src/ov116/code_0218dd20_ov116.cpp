@@ -13,8 +13,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 
 
-inline UnkStruct_0218f17c::UnkStruct_0218f17c() {}
-
 static inline BOOL func_ov116_0218ec28_inline(UnkStruct_0209a0f4B *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }

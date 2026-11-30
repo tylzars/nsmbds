@@ -632,7 +632,8 @@ typedef void (UnkStruct_020d0b14::*Unk020d0b14FnB)();
 
 class UnkStruct_020d0b14 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020d0b14();
+    UnkStruct_020d0b14() {
+    }
     virtual ~UnkStruct_020d0b14();
     virtual s32 func_vd6();
     virtual s32 func_vd9();

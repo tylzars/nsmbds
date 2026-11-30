@@ -4,8 +4,6 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_02019c88::~UnkStruct_02019c88() {}
 
-inline UnkStruct_0218a884::~UnkStruct_0218a884() {}
-
 UnkStruct_02187ef4::~UnkStruct_02187ef4() {}
 
 UnkStruct_02185938::~UnkStruct_02185938() {}

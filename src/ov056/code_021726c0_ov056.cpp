@@ -2,10 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_021726c0::UnkStruct_021726c0() {}
-
-inline UnkStruct_02173d5c::UnkStruct_02173d5c() {}
-
 UnkStruct_021726c0::~UnkStruct_021726c0() {}
 
 void UnkStruct_021726c0::func_ov056_02172768() {

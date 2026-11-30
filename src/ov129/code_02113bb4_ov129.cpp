@@ -488,8 +488,6 @@ void UnkStruct_0211baac::func_ov129_02114c1c() {
     func_ov129_02113d4c();
 }
 
-inline UnkStruct_0211baac::UnkStruct_0211baac() {}
-
 UnkStruct_0211baac *func_ov129_02114db0() {
     return new UnkStruct_0211baac();
 }

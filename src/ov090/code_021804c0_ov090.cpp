@@ -14,8 +14,6 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
-inline UnkStruct_02184eec::UnkStruct_02184eec() {}
-
 // non-matching: order: mov r2, #12 vs mov r2, #16 before the second bl after mov r1, #9; 1 word differs (first +0x48)
 UnkStruct_02184eec::~UnkStruct_02184eec() {}
 

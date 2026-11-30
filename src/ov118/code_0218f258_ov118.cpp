@@ -6,8 +6,6 @@
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02190048::UnkStruct_02190048() {}
-
 // non-matching: regs: v8 in r5 vs r8 (ldrb r5, [r0, #748]); v5 in r6 vs r5 (mla r6, r7, r0, r1); v6 in r8 vs r6 (addne
 // r8, r7, #3); subne r0, r0, #98304 and subeq r0, r0, #32768 vs subne r7 and subeq r7; 15 words differ (first +0x10)
 void UnkStruct_02190048::func_ov118_0218f258() {

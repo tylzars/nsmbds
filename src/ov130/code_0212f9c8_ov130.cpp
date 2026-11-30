@@ -20,8 +20,6 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-inline UnkStruct_02138d48::UnkStruct_02138d48() {}
-
 s32 UnkStruct_02138d48::func_v0() {
     func_02061ac4(1);
     func_02061958(2);

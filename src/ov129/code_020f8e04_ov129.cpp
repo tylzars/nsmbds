@@ -294,8 +294,6 @@ void UnkStruct_020f53e4::func_ov129_020f942c() {
     mUnk_14c4 = 1;
 }
 
-inline UnkStruct_020f53e4::UnkStruct_020f53e4() {}
-
 UnkStruct_020f53e4 *func_ov129_020f97ec(void) {
     return new UnkStruct_020f53e4();
 }

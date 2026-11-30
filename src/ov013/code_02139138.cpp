@@ -91,8 +91,6 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a1d8() {
 
 UnkStruct_0213b30c::~UnkStruct_0213b30c() {}
 
-inline UnkStruct_02138b6c::UnkStruct_02138b6c() {}
-
 UnkStruct_02138b6c *func_ov013_0213a090() {
     return new UnkStruct_02138b6c();
 }

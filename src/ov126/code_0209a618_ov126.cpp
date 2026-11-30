@@ -5,8 +5,6 @@
 
 
 
-inline UnkStruct_0209a894::UnkStruct_0209a894() {}
-
 UnkStruct_0209a8c0::UnkStruct_0209a8c0() {}
 
 UnkStruct_0209a698::UnkStruct_0209a698() {}

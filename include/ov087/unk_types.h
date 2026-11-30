@@ -31,7 +31,8 @@ public:
 
 class UnkStruct_0217f62c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217f62c();
+    UnkStruct_0217f62c() {
+    }
     virtual ~UnkStruct_0217f62c();
     BOOL func_ov087_0217df68();
     virtual BOOL func_v3();
@@ -50,7 +51,8 @@ public:
 
 class UnkStruct_0217f770 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217f770();
+    UnkStruct_0217f770() {
+    }
     virtual ~UnkStruct_0217f770();
     BOOL func_ov087_0217e848();
     virtual BOOL func_v3();

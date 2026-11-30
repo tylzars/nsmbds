@@ -18,7 +18,8 @@ class UnkStruct_02098c78;
 
 class UnkStruct_0209ae88 {
 public:
-    UnkStruct_0209ae88();
+    UnkStruct_0209ae88() {
+    }
     virtual ~UnkStruct_0209ae88() {}
 
     /* 04 */ s32 mUnk_04;

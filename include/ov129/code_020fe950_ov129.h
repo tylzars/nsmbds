@@ -31,7 +31,8 @@ public:
 
 class UnkStruct_020fc7e8 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020fc7e8();
+    UnkStruct_020fc7e8() {
+    }
     virtual ~UnkStruct_020fc7e8();
     virtual void func_v19(s32 a);
     virtual s32 func_vd6();

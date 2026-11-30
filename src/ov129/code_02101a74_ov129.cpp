@@ -2,8 +2,6 @@
 
 
 
-inline UnkStruct_02100d04::UnkStruct_02100d04() {}
-
 void UnkStruct_02100d04::func_ov129_02101a74() {
     func_ov127_020996ac(23);
     for (s32 i = 0; i < 4; i++) {

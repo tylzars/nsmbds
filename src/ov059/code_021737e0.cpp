@@ -6,8 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0217487c::UnkStruct_0217487c() {}
-
 UnkStruct_0217487c::~UnkStruct_0217487c() {}
 
 void UnkStruct_0217487c::func_ov059_021738d8(NNSG3dSbcCallBackFunc a) {

@@ -6,8 +6,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_021854d4::UnkStruct_021854d4() {}
-
 Unk02184dccFn data_ov090_021855e0 = &UnkStruct_02184dcc::func_ov090_021801f4;
 Unk02184dccFn data_ov090_021855e8 = &UnkStruct_02184dcc::func_ov090_0217ff28;
 

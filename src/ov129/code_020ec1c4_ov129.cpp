@@ -2,8 +2,6 @@
 
 
 
-inline UnkStruct_020ead90::UnkStruct_020ead90() {}
-
 UnkStruct_020ead90 *func_ov129_020ec1c4(void) {
     return new UnkStruct_020ead90();
 }

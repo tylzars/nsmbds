@@ -515,8 +515,6 @@ BOOL UnkStruct_020cbb38::func_ov128_020cb7e8() {
     return 1;
 }
 
-inline UnkStruct_020cbb38::UnkStruct_020cbb38() {}
-
 UnkStruct_020cbb38 *func_ov128_020cbb38(void) {
     return new UnkStruct_020cbb38();
 }

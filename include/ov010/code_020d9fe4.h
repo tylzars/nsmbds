@@ -12,13 +12,15 @@
 
 class UnkStruct_02125484 : public UnkStruct_02125368 {
 public:
-    UnkStruct_02125484();
+    UnkStruct_02125484() {
+    }
     virtual ~UnkStruct_02125484();
 };
 
 class UnkStruct_021255a0 : public UnkStruct_02125368 {
 public:
-    UnkStruct_021255a0();
+    UnkStruct_021255a0() {
+    }
     virtual ~UnkStruct_021255a0();
 };
 

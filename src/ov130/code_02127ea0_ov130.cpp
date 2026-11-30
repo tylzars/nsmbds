@@ -45,10 +45,6 @@ void UnkStruct_021389d0::func_v18() {
     mUnk_68 = 5;
 }
 
-inline UnkStruct_02126a38::UnkStruct_02126a38() {}
-
-inline UnkStruct_021389d0::UnkStruct_021389d0() {}
-
 UnkStruct_021389d0 *func_ov130_0212804c(void) {
     return new UnkStruct_021389d0();
 }

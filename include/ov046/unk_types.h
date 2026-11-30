@@ -50,7 +50,8 @@ public:
 
 class UnkStruct_02146c60 : public UnkStruct_020cee34E {
 public:
-    UnkStruct_02146c60();
+    UnkStruct_02146c60() {
+    }
     virtual ~UnkStruct_02146c60();
     virtual BOOL func_v3();
     virtual BOOL func_v15();

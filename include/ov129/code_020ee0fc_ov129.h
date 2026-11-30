@@ -50,7 +50,8 @@ typedef void (UnkStruct_020f07e4::*Unk020f07e4Fn)();
 
 class UnkStruct_020f07e4 : public UnkStruct_020b979c {
 public:
-    UnkStruct_020f07e4();
+    UnkStruct_020f07e4() {
+    }
     virtual ~UnkStruct_020f07e4();
     virtual s32 func_vd6();
     virtual s32 func_vd9();

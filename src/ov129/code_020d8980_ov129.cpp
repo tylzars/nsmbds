@@ -150,8 +150,6 @@ BOOL UnkStruct_020d9000::func_ov129_020d8cfc() {
     return TRUE;
 }
 
-inline UnkStruct_020d9000::UnkStruct_020d9000() {}
-
 UnkStruct_020d9000 *func_ov129_020d9000(void) {
     return new UnkStruct_020d9000();
 }

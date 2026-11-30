@@ -35,7 +35,8 @@ extern u32 data_ov023_0213ee80;
 
 class UnkStruct_0213ed58 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213ed58();
+    UnkStruct_0213ed58() {
+    }
     virtual ~UnkStruct_0213ed58();
     virtual BOOL func_v3();
     virtual BOOL func_v9();

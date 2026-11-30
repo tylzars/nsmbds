@@ -6,8 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_0212509c::UnkStruct_0212509c() {}
-
 void UnkStruct_02124f7c::func_ov010_020d775c(u32 a) {
     mUnk_44c.mUnk_08 = (a & 0x30000) << 2;
     mUnk_44c.mUnk_04 = a & 0xc0000;

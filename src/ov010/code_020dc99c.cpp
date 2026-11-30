@@ -10,13 +10,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
-
 inline UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
-
-inline UnkStruct_02125dec::UnkStruct_02125dec() {}
-
-inline UnkStruct_02125f48::UnkStruct_02125f48() {}
 
 BOOL UnkStruct_02125c9c::func_ov010_020dc99c() {
     if (UnkStruct_02125b80::func_ov010_020dc774() == 0) {
