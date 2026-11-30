@@ -33,19 +33,10 @@ public:
     }
     virtual ~UnkStruct_020db204();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
     virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     virtual s32 func_v15();
     void func_ov008_020db2e0();
     void func_ov008_020db354(s32 a);
@@ -105,16 +96,6 @@ class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_020e5940();
     virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* cc */ UnkStruct_02039208 mUnk_cc;
     /* dc */ UnkStruct_02039208 mUnk_dc;

@@ -180,18 +180,7 @@ public:
     virtual ~UnkStruct_02126a38();
     virtual s32 func_v0();
     virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v6();
     virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     virtual void func_v18() = 0;
     virtual s8 * func_v19(s32 a) = 0;
     virtual void func_v20(s32 a) = 0;
@@ -455,19 +444,9 @@ public:
     }
     virtual ~UnkStruct_02138904();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* 64 */ UnkStruct_02124450 mUnk_64;
     /* c4 */ UnkStruct_021276b4 mUnk_c4;
@@ -483,19 +462,9 @@ public:
     }
     virtual ~UnkStruct_02138a58();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* 64 */ UnkStruct_02124450 mUnk_64;
     /* c4 */ UnkStruct_02128218 mUnk_c4;
@@ -882,19 +851,9 @@ public:
     }
     virtual ~UnkStruct_02138af8();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     void func_ov130_02128d14();
     void func_ov130_02128d38();
     void func_ov130_02128d50();
@@ -948,19 +907,9 @@ public:
     }
     virtual ~UnkStruct_02138bc8();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     void func_ov130_0212af50();
     void func_ov130_0212b04c();
     void func_ov130_0212b2a8();
@@ -1028,19 +977,9 @@ public:
     }
     virtual ~UnkStruct_02138c98();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* 64 */ UnkStruct_0212da50 mUnk_64;
     /* 278 */ UnkStruct_02123c30 mUnk_278[4];
@@ -1063,19 +1002,9 @@ public:
     }
     virtual ~UnkStruct_02138d48();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     void func_ov130_0212eb9c(s32 a);
     void func_ov130_0212ec6c();
     void func_ov130_0212ee64();
@@ -1128,19 +1057,10 @@ public:
     }
     virtual ~UnkStruct_02138de4();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
     virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     void func_ov130_02130ca8();
     void func_ov130_0213062c();
     void func_ov130_02130680();
@@ -1189,19 +1109,10 @@ public:
     UnkStruct_02138f3c();
     virtual ~UnkStruct_02138f3c();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
     virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     void func_ov130_02132dfc();
     void func_ov130_0213311c();
     void func_ov130_021333b0();
@@ -1241,19 +1152,9 @@ public:
     }
     virtual ~UnkStruct_02138fb8();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
     virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* 64 */ UnkStruct_02123c30 mUnk_64[4];
     /* 1a4 */ UnkStruct_02134608 mUnk_1a4[2];

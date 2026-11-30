@@ -169,23 +169,10 @@ class UnkStruct_02131d04 : public UnkStruct_020a0edc {
 public:
     UnkStruct_02131d04();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
     virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
     virtual s32 func_v15();
     virtual ~UnkStruct_02131d04();
-    virtual void func_v18(s32 a);
-    virtual void func_v19(s32 a);
 
     BOOL func_ov012_02131944(s32 a);
     void func_ov012_021319e0(s32 a);

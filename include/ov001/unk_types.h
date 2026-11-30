@@ -26,19 +26,8 @@ public:
     UnkStruct_020ceb64() {}
     virtual ~UnkStruct_020ceb64();
     virtual s32 func_v0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v3();
-    virtual s32 func_v4();
     virtual void func_v5(s32 a);
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
-    virtual void func_v12();
-    virtual s32 func_v13(u32 a, s32 b);
 
     /* 64 */ u16 mUnk_64;
     /* 66 */ u16 mUnk_66;
