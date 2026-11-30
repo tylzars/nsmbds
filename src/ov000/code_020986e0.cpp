@@ -492,8 +492,6 @@ void UnkStruct_020986e0::func_v37(UnkStruct_020986e0 *a) {
     mUnk_340 = 9;
 }
 
-// non-matching: ldr r2, [pc, #332] with mov r1, #524288 @ 0x80000, mov r0, #393216 @ 0x60000, str r2, [sp], str r1, [sp, #4] and str r0, [sp, #8] before ldr r1, [r4, #208],
-// not ldr r1, [pc, #320] and ldr r0, [pc, #320] with only str r1, [sp] there; size 0x1a8 vs 0x19c
 void UnkStruct_020986e0::func_v38() {
     Unk02020608 *p = func_02020608(mUnk_11e);
     u32 a;
@@ -501,7 +499,7 @@ void UnkStruct_020986e0::func_v38() {
     mUnk_287 = p->mUnk_1c4;
     if (!(p->mUnk_788 & 1) && p->mUnk_cc.mUnk_08 < 0) {
         UnkStruct_020391e8 v;
-        s32 k = data_ov000_020c4ec4[(s8) ((u32) (mUnk_cc.x & 0x80000000) >> 31)];
+        s32 k = data_ov000_020c4ec4[(u8) ((u32) (mUnk_cc.x & 0x80000000) >> 31)];
         a = mUnk_5c.y + mUnk_8c.y;
         v.mUnk_04 = mUnk_5c.x + mUnk_8c.x + k * 0x10000;
         v.mUnk_08 = a;
