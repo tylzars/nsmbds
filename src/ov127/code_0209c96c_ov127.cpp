@@ -29,8 +29,7 @@ void func_ov127_0209c9ac(void) {
 void UnkStruct_020b7a10::func_ov127_0209c9ec() {
     s32 a = mUnk_04.mUnk_04 >> 12;
     s32 b = mUnk_04.mUnk_08 >> 12;
-    func_ov127_02099a64(func_ov130_02137508() == 2 ? data_ov129_0211bc44.mUnk_08 : data_ov128_02100dec.mUnk_08, a, b,
-                        -1, -1);
+    func_ov127_02099a64(func_ov130_02137508() == 2 ? data_ov129_0211bc44[2] : data_ov128_02100dec[2], a, b, -1, -1);
 }
 
 void UnkStruct_020b7a10::func_ov127_0209ca40() {

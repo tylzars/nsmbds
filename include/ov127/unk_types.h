@@ -197,17 +197,8 @@ extern void *data_ov127_020b1d10[];
 extern Unk020b7260Fn data_ov127_020b1808;
 extern Unk020b7260Fn data_ov127_020b1888;
 
-typedef struct Unk0211bc44D {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ void *mUnk_08;
-} Unk0211bc44D;
-extern Unk0211bc44D data_ov129_0211bc44;
-
-typedef struct Unk02100decD {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ void *mUnk_08;
-} Unk02100decD;
-extern Unk02100decD data_ov128_02100dec;
+extern void *data_ov129_0211bc44[];
+extern void *data_ov128_02100dec[];
 extern UnkStruct_020b7260 data_ov127_020b7260[6];
 
 extern s32 data_ov127_020b1c10;
