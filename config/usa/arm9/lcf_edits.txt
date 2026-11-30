@@ -14418,3 +14418,8 @@ alias func_ov053_0215cc70 _Z19func_ov053_0215cc70v 0
 alias func_ov053_0215cc9c _Z19func_ov053_0215cc9cv 0
 
 alias func_ov055_021726c0 _Z19func_ov055_021726c0v 0
+
+alias func_ov121_0218dd18 _ZN18UnkStruct_0218e204D1Ev 0
+alias func_ov121_0218dd74 _ZN18UnkStruct_0218e204D0Ev 0
+alias func_ov121_0218de74 _ZN18UnkStruct_0218e20419func_ov121_0218de74Ev 0
+alias func_ov121_0218de90 _Z19func_ov121_0218de90v 0
