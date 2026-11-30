@@ -1,4 +1,5 @@
     .text
+    .incbin "extract/usa/arm9/arm9.bin", 0x0, 0x74
     .thumb
 
 // Kept as asm: swi at 0x02000074, which the compiler emits only from inline asm.

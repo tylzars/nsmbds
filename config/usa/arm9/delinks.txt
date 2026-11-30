@@ -8,8 +8,8 @@
     .bss        start:0x02043380 end:0x02043380 kind:bss align:32
 
 // provisional: file name and boundaries
-src/main/asm_02000074.s:
-    .text       start:0x02000074 end:0x02000800
+src/main/asm_02000000.s:
+    .text       start:0x02000000 end:0x02000800
 
 // provisional: file name and boundaries
 src/main/asm_02000800.s:
