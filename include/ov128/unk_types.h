@@ -153,7 +153,7 @@ BOOL func_ov127_02099720(s32 a);
 void func_ov127_020998f8(void);
 void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
 u16 func_ov127_020a4ff0(void);
-s32 func_ov127_020a536c(void);
+u8 func_ov127_020a536c(void);
 void func_ov127_020a521c(void);
 s32 func_ov127_020a6c18(void);
 void func_ov127_020a6be0(void);

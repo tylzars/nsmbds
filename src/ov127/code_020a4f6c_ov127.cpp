@@ -167,8 +167,8 @@ void func_ov127_020a532c() {
     data_ov127_020b88a4.mUnk_2c = 0;
 }
 
-void func_ov127_020a536c() {
-    func_ov127_020a5390();
+u8 func_ov127_020a536c() {
+    return func_ov127_020a5390();
 }
 
 void func_ov127_020a5378() {
