@@ -1,3 +1,4 @@
+#include "ov130/unk_types.h"
 #include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
 
@@ -7,8 +8,8 @@ static inline BOOL func_0202509c_inline(void) {
     return data_02088800 == 2;
 }
 
-UnkStruct_0202509c *func_0202584c(void) {
-    return new UnkStruct_0202509c();
+UnkStruct_0203d330 *func_0202584c(void) {
+    return new UnkStruct_0203d330();
 }
 
 // non-matching: size: mov r0, #127 @ 0x7f, not ldr r0, [pc, #28] @ 0x3c; ldr r0, [pc, #20] @ 0x3c, not ldr r0, [pc,
@@ -28,7 +29,7 @@ void func_020257e0(s32 a) {
     func_02025808(0);
 }
 
-BOOL UnkStruct_0202509c::func_v0() {
+s32 UnkStruct_0203d330::func_v0() {
     u32 n;
     void *p;
     u32 q;
@@ -106,7 +107,7 @@ BOOL UnkStruct_0202509c::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_0202509c::func_v6() {
+s32 UnkStruct_0203d330::func_v6() {
 
     mUnk_68 += 0x800;
     data_0208b5cc = (mUnk_68 >> 12) & 0x1ff;
@@ -121,22 +122,22 @@ BOOL UnkStruct_0202509c::func_v6() {
                 if (mUnk_76 == 1) {
                     UnkStruct_020391e8 a(0x80000, 0x60000);
                     UnkStruct_020391e8 b(0x80000, 0x60000);
-                    func_ov130_021244e8(&mUnk_64[data_020887f0], &b, 0x20000);
+                    mUnk_64[data_020887f0].func_ov130_021244e8(&b, 0x20000);
                 } else if (mUnk_76 == 180) {
                     s32 j;
                     mUnk_78 = data_02088804;
                     for (j = 0; j < mUnk_78; j++) {
-                        func_ov130_02123c98(&mUnk_64[j]);
-                        func_ov130_02123e18(&mUnk_64[j]);
+                        mUnk_64[j].func_ov130_02123c98();
+                        mUnk_64[j].func_ov130_02123e18();
                     }
                 }
             }
         }
     } else if (func_02023370()) {
         s32 k;
-        mUnk_64 = (Unk02123d8c *) func_02080104(4, 0x48, 8, (void *) func_ov130_02123df8, (void *) func_ov130_02123dd8);
+        mUnk_64 = new UnkStruct_02123db0[4];
         for (k = 0; k < 4; k++) {
-            func_ov130_02123d8c(&mUnk_64[k], k);
+            mUnk_64[k].func_ov130_02123d8c(k);
         }
         mUnk_79 = 1;
     }

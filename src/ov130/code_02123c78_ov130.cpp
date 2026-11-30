@@ -22,7 +22,7 @@
 
 UnkStruct_02123c30::UnkStruct_02123c30() {}
 
-void UnkStruct_02123c30::func_ov130_02123c98() {
+void UnkStruct_02123db0::func_ov130_02123c98() {
     if (mUnk_42 != data_020887f0) {
         mUnk_04 = 0x168;
         mUnk_06 = data_ov130_02138680[data_02088804 - 1][mUnk_42];
@@ -40,7 +40,7 @@ void UnkStruct_02123c30::func_ov130_02123c98() {
     func_02018220(v2, 1, mUnk_42, 0, 0);
 }
 
-void UnkStruct_02123c30::func_ov130_02123d8c(s32 a) {
+void UnkStruct_02123db0::func_ov130_02123d8c(s32 a) {
     func_ov130_02123f80(a, 0x180, 0x60, 1);
 }
 
@@ -374,8 +374,8 @@ void *func_ov130_021249ec(void *a, u32 b) {
     return a;
 }
 
-void *func_ov130_02124a00(Unk0204430c *a) {
-    void *v1 = func_02044358(a);
+NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a) {
+    NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02044358(a);
     if (a->mUnk_2 == 1 && v1 != 0) {
         func_02059b68((u32 *) v1);
         func_ov130_02124a40(a);

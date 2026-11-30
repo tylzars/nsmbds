@@ -98,12 +98,12 @@ s32 UnkStruct_02138bc8::func_v0() {
     func_ov127_020986e4();
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
-    mUnk_dc.mUnk_a0 = 0;
-    mUnk_dc.mUnk_a4 = 0;
-    mUnk_dc.mUnk_a8 = 0;
-    mUnk_dc.mUnk_ac = 0;
-    mUnk_dc.mUnk_b0 = 0;
-    mUnk_dc.mUnk_b4 = 0x4000;
+    mUnk_dc.mUnk_a0.x = 0;
+    mUnk_dc.mUnk_a0.y = 0;
+    mUnk_dc.mUnk_a0.z = 0;
+    mUnk_dc.mUnk_ac.x = 0;
+    mUnk_dc.mUnk_ac.y = 0;
+    mUnk_dc.mUnk_ac.z = 0x4000;
     mUnk_dc.mUnk_c4 = 0x800;
     mUnk_dc.func_ov127_0209d094();
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x100;

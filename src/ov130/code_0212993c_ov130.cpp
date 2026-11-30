@@ -110,7 +110,7 @@ s32 UnkStruct_02138af8::func_v0() {
         mUnk_1e4[v8].func_ov130_02128a04(v8);
     }
     for (s32 v9 = 0; v9 < 4; v9++) {
-        ((UnkStruct_02123c30 *) &mUnk_c4[v9])->func_ov130_02123d8c(v9);
+        mUnk_c4[v9].func_ov130_02123d8c(v9);
     }
     mUnk_348 = 0;
     mUnk_338 = 0;

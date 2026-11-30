@@ -291,7 +291,7 @@ s32 UnkStruct_02138af8::func_v6() {
             } else if (mUnk_354 == 180) {
                 mUnk_357 = data_02088804;
                 for (s32 v18 = 0; v18 < mUnk_357; v18++) {
-                    ((UnkStruct_02123c30 *) &mUnk_c4[v18])->func_ov130_02123c98();
+                    mUnk_c4[v18].func_ov130_02123c98();
                     mUnk_c4[v18].func_ov130_02123e18();
                 }
             }

@@ -1,19 +1,19 @@
 #include "main/code_02024f1c.h"
+#include "ov130/unk_types.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {
 }
 
 s32 UnkStruct_0203d330::func_v9() {
-    Unk02024fb8 *p = (Unk02024fb8 *) this;
     s32 i;
-    if (p->mUnk_64 != 0 && p->mUnk_79 != 0) {
+    if (mUnk_64 != 0 && mUnk_79 != 0) {
         for (i = 0; i < 4; i++) {
-            (&p->mUnk_64[i])->func_vt_0c();
+            mUnk_64[i].func_v3();
         }
     }
-    if (p->mUnk_74 != 0 && p->mUnk_6c > 0) {
-        p->mUnk_74 = p->mUnk_74 - 1;
-        if (p->mUnk_74 == 0) {
+    if (mUnk_74 != 0 && mUnk_6c > 0) {
+        mUnk_74 = mUnk_74 - 1;
+        if (mUnk_74 == 0) {
             func_0201846c(0x98, 0, 0, 1, 0);
         }
     }
@@ -21,10 +21,9 @@ s32 UnkStruct_0203d330::func_v9() {
 }
 
 s32 UnkStruct_0203d330::func_v3() {
-    Unk02024fb8 *p = (Unk02024fb8 *) this;
-    if (p->mUnk_64 != 0) {
-        func_0207ff0c(p->mUnk_64, 0x48, 8, func_ov130_02123dd8);
-        p->mUnk_64 = 0;
+    if (mUnk_64 != 0) {
+        delete[] mUnk_64;
+        mUnk_64 = 0;
     }
     func_ov130_0212b9b0();
     func_02024f1c();

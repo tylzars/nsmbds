@@ -31,17 +31,11 @@ extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;
 extern Unk02010aa8 data_0203d16c;
 
-extern "C" {
-}
-
-
-extern "C" {
 void func_ov130_02122e5c(void);
 void func_ov130_02122e94(void);
 void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
-}
 
 void func_02018a14(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 void func_02018a3c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
