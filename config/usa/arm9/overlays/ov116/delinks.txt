@@ -7,3 +7,7 @@
 // provisional: file name and boundaries
 src/ov116/code_0218c7c0_ov116.cpp:
     .text       start:0x0218c7c0 end:0x0218dd20
+
+// provisional: file name and boundaries
+src/ov116/code_0218dd20_ov116.cpp:
+    .text       start:0x0218dd20 end:0x0218ef14
