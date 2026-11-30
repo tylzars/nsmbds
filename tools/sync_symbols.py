@@ -367,6 +367,10 @@ def main() -> None:
         binds = {s_.name: s_["st_info"]["bind"] for s_ in symtab.iter_symbols()}
         sym_bind = binds.get
 
+        OWN_EMBEDDED = {}   # address -> the function of this object whose name carries it (func_ovNNN_<addr>)
+        for s_ in symtab.iter_symbols():
+            if s_["st_info"]["type"] == "STT_FUNC" and (m_ := re.search(r"func_(?:[a-z]+_)?(?:ov\d{3}_)?([0-9a-f]{8})", s_.name)):
+                OWN_EMBEDDED.setdefault(int(m_.group(1), 16), s_.name)
         for sym in symtab.iter_symbols():
             if sym["st_info"]["type"] != "STT_FUNC" or not isinstance(sym["st_shndx"], int) or sym["st_size"] == 0:
                 continue
@@ -422,7 +426,11 @@ def main() -> None:
                 want = assumed[sym.name]
                 if want in hits:
                     hits = [want]  # several identical candidates (e.g. thunks): take the one given
-                elif not hits and any(addr == want for _, addr, _ in rom_funcs):
+                elif any(addr == want for _, addr, _ in rom_funcs) and (
+                        not hits or sym.name in PINS or all(h in OWN_EMBEDDED and OWN_EMBEDDED[h] != sym.name for h in hits)):
+                    # an explicit pin (names file) outranks a byte match elsewhere; so does the address in the
+                    # function's own name when every byte match is the address another function of this object is
+                    # named after (twin members with the same code would otherwise take each other's address)
                     hits = [want]
                     # The code differs, so its literal pool may be laid out differently even at the same size:
                     # rename the function only and leave the symbols it references alone.
