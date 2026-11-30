@@ -14,8 +14,6 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_0217fbb4::UnkStruct_0217fbb4() {}
 
-// non-matching: size: ldr r0, [pc, #72] before str r0, [r4, #924] has its own pool word vs ldr r0, [pc, #64] reusing
-// the pool word of the ldr r1 at +0x18; size 0x90 vs 0x8c
 UnkStruct_0217fbb4::~UnkStruct_0217fbb4() {}
 
 BOOL UnkStruct_0217fbb4::func_v3() {

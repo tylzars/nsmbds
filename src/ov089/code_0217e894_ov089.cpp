@@ -14,8 +14,6 @@ inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: size: ldr r0, [pc, #88] before str r0, [r4, #924] has its own pool word vs ldr r0, [pc, #64] reusing
-// the pool word of the ldr r1 at +0x18; size 0x104 vs 0x100
 UnkStruct_0217fd20::~UnkStruct_0217fd20() {}
 
 BOOL UnkStruct_0217fd20::func_ov089_0217eccc() {
@@ -29,9 +27,9 @@ BOOL UnkStruct_0217fd20::func_ov089_0217eccc() {
     mUnk_5c.mUnk_04 = v5 + 0x10000;
     mUnk_5c.mUnk_08 = v6 + 0x10000;
     mUnk_5c.mUnk_0c = 0x180000;
-    mUnk_6b8 = 0xa000;
-    mUnk_6bc = 0;
-    mUnk_6c0 = 0;
+    mUnk_6b8.x = 0xa000;
+    mUnk_6b8.y = 0;
+    mUnk_6b8.z = 0;
     mUnk_3e9 = 1;
     mUnk_6e0 = 0x4000;
     mUnk_6c8 = mUnk_5c.mUnk_08 + 0x20000;
