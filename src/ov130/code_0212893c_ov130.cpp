@@ -1,6 +1,10 @@
 #include "ov130/code_021251b0_ov130.h"
 #include "main/code_0202509c.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_02128a4c::func_ov130_0212893c() {
     mUnk_10 = 0;
     if (mUnk_14 >= 1) {

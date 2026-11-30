@@ -1,5 +1,9 @@
 #include "ov000/code_020986e0.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
     UnkStruct_020986e0 *p = mUnk_04;
     u8 r;

@@ -1,5 +1,9 @@
 #include "ov077/code_021799c0_ov077.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_02123dc4B::~UnkStruct_02123dc4B() {}

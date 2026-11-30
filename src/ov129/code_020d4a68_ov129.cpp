@@ -1,5 +1,9 @@
 #include "ov129/code_020d4a68_ov129.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020d3018::func_ov129_020d4a68() {
     if (mUnk_676 != 0) {
         return;

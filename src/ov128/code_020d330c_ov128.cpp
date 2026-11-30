@@ -1,5 +1,9 @@
 #include "ov128/code_020d330c_ov128.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020d0f3c::func_ov128_020d330c() {
     u8 r = func_ov128_020d2a54();
     if (r != 0) {

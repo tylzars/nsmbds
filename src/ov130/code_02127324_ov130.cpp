@@ -14,6 +14,10 @@
 #include "registers.h"
 #include "code_02044cc8.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 UnkStruct_02138904::~UnkStruct_02138904() {}

@@ -1,20 +1,16 @@
 #include "ov012/code_02130e10.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov012_02131100_inline(s32 a, s32 b) {
     return a == b;
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {
-}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {
-}
-
-inline UnkStruct_020030e8::~UnkStruct_020030e8() {
-}
+inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 Unk02132200Fn data_ov012_02132520 = (Unk02132200Fn) &UnkStruct_02132200::func_ov012_02130d84;
 
@@ -38,16 +34,16 @@ BOOL func_ov012_02130e9c(void) {
 }
 
 // non-matching: only ldr r0, [pc, #12] and str r0, [r4] follow the bl at +0x14,
-// with no str r1, [r4] before add r0, r4, #1012 and the bl after it, and no str r1, [r4, #1156] and str r1, [r4, #1168]; size 0x30 vs 0x54
+// with no str r1, [r4] before add r0, r4, #1012 and the bl after it, and no str r1, [r4, #1156] and str r1, [r4,
+// #1168]; size 0x30 vs 0x54
 UnkStruct_02132200 *func_ov012_02130ed0(void) {
     return new UnkStruct_02132200();
 }
 
-// non-matching: mov r0, r4 and the return right after bl _ZN18UnkStruct_02018b68D1Ev, no str r0, [r4] before add r0, r4, #1012,
-// no str r0, [r4] and str r1, [r4] pair, no five stores to [r4, #924] to [r4, #876], no three stores to [r4, #860], [r4, #796] and [r4, #780],
-// no bl 0x20a11a8; size 0x88 vs 0xdc (D1) and 0x90 vs 0xe4 (D0)
-UnkStruct_02132378::~UnkStruct_02132378() {
-}
+// non-matching: size: mov r0, r4 and the return right after bl _ZN18UnkStruct_02018b68D1Ev, no str r0, [r4] before add
+// r0, r4, #1012, no str r0, [r4] and str r1, [r4] pair, no five stores to [r4, #924] to [r4, #876], no three stores to
+// [r4, #860], [r4, #796] and [r4, #780], no bl 0x20a11a8; size 0x88 vs 0xdc (D1) and 0x90 vs 0xe4 (D0)
+UnkStruct_02132378::~UnkStruct_02132378() {}
 
 BOOL UnkStruct_02132378::func_ov012_021310e4() {
     mUnk_430.func_0201c01c();
@@ -249,7 +245,8 @@ UnkStruct_02132378 *func_ov012_02131888(void) {
     return new UnkStruct_02132378();
 }
 
-// non-matching: addeq r0, r1, #1, strbeq r0, [r4, #476] and beq at +0x20 to +0x28, not bne, add r0, r1, #1, strb r0, [r4, #476] and b; size 0x98 vs 0x9c
+// non-matching: size: addeq r0, r1, #1, strbeq r0, [r4, #476] and beq at +0x20 to +0x28, not bne, add r0, r1, #1, strb
+// r0, [r4, #476] and b; size 0x98 vs 0x9c
 BOOL UnkStruct_02131d04::func_ov012_02131944(s32 a) {
     s32 s = mUnk_1dc;
     if (s != -1) {
@@ -338,8 +335,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131cac() {
     return mUnk_120.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) != 0;
 }
 
-UnkStruct_02131d04::~UnkStruct_02131d04() {
-}
+UnkStruct_02131d04::~UnkStruct_02131d04() {}
 
 UnkStruct_02131d04::UnkStruct_02131d04() {
     mUnk_1c8 = 0;

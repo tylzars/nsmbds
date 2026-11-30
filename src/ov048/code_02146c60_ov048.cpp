@@ -1,15 +1,15 @@
 #include "ov048/code_02146c60_ov048.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
-
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-// non-matching: size: ldr r0, [pc] at +0x44 loads its own pool word, not the word loaded by ldr r1, [pc] at +0x18; size
-// 0xa0 vs 0x9c, 0xa8 vs 0xa4
 UnkStruct_021487fc::~UnkStruct_021487fc() {}
 
 void UnkStruct_021487fc::func_ov048_02146da0(s32 *a, s32 *b) {

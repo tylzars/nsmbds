@@ -1,5 +1,9 @@
 #include "ov010/code_020eab14.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 // non-matching: the [r4, #64] load at +0x24 is in ip, not r3; the mask from rsb at +0x28 is in r3, not r2; the pool
 // load at +0x34 is in r2, not r3; v2 is in lr (+0x64) and v3 in ip (+0x6c), not ip and lr; 16 words differ (first
 // +0x24)

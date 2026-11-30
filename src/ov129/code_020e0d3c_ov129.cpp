@@ -1,6 +1,10 @@
 #include "ov129/code_020e0d3c_ov129.h"
 #include "main/unk_types.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void *data_ov129_02121f14[11] = {(void *) data_ov127_020b3e0c,
                                  (void *) data_ov127_020b3e18,
                                  (void *) data_ov127_020b3e00,

@@ -1,5 +1,9 @@
 #include "ov128/code_020ee5b0_ov128.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}
 
 UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}

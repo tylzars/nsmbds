@@ -1,12 +1,16 @@
 #include "ov060/code_021726c0_ov060.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr r1,
-// [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip, lr,
-// r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
+// non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr
+// r1, [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip,
+// lr, r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
 void UnkStruct_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     func_ov010_020f5d70(a, &data_ov010_0212acf0);

@@ -1,5 +1,9 @@
 #include "ov035/code_02141e80_ov035.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
@@ -344,9 +348,9 @@ BOOL UnkStruct_02143b04::func_v20() {
     return TRUE;
 }
 
-// non-matching: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them with ldrh ip
-// and strh ip; the VEC_Subtract arguments are add r0, r4, r0 and mov r2, r0 at +0xf8, not an adds/addne pair for each; size
-// 0x138 vs 0x140
+// non-matching: size: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them with ldrh
+// ip and strh ip; the VEC_Subtract arguments are add r0, r4, r0 and mov r2, r0 at +0xf8, not an adds/addne pair for
+// each; size 0x138 vs 0x140
 BOOL UnkStruct_02143b04::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
     u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
@@ -415,8 +419,7 @@ BOOL UnkStruct_02143b04::func_ov035_02142e30() {
     mUnk_8c.mUnk_04.x = 0;
     mUnk_8c.mUnk_04.y = 0x8000;
     mUnk_8c.mUnk_04.z = 0;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
-        ->func_ov000_020ab010((s32) this, 0, 0, (Unk020abcfcB *) data_ov035_02143a10, 0);
+    ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, 0, 0, (Unk020abcfcB *) data_ov035_02143a10, 0);
     mUnk_34c = 0x6f;
     mUnk_4b4 = 0;
     if ((mUnk_08 & 1) != 0) {
@@ -458,8 +461,8 @@ void UnkStruct_02143c2c::func_v12() {
     func_ov000_020a4658((u8 *) &mUnk_120);
 }
 
-// non-matching: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them with ldrh ip
-// and strh ip; 3 words differ (first +0x4c)
+// non-matching: sched: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them with ldrh
+// ip and strh ip; 3 words differ (first +0x4c)
 BOOL UnkStruct_02143c2c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
     u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;

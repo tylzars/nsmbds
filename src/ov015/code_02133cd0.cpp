@@ -1,7 +1,10 @@
 #include "ov015/code_02133cd0.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov015_02133cd0_inline(s8 a, s32 b) {
     return a == b;
@@ -140,7 +143,8 @@ void UnkStruct_0213473c::func_ov015_02133cd0(Unk02099b6c *a, UnkStruct_0209a0f4 
             }
         } else {
             mUnk_6e5 = 1;
-            ((UnkStruct_020986e0 *) this)->UnkStruct_020986e0::func_ov000_02098a10((UnkStruct_02098c78 *) a, (UnkStruct_020986e0 *) b);
+            ((UnkStruct_020986e0 *) this)
+                ->UnkStruct_020986e0::func_ov000_02098a10((UnkStruct_02098c78 *) a, (UnkStruct_020986e0 *) b);
         }
     }
 }

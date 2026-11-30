@@ -1,5 +1,9 @@
 #include "ov010/code_020d3e00.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
@@ -23,7 +27,7 @@ void UnkStruct_020d0be4::func_ov010_020d3e00() {
 }
 
 // non-matching: sub sp, sp, #8 at entry and add sp, sp, #8 before the return, not sub sp, sp, #24 and add sp, sp, #24;
-// the b at +0xa0 targets +0x244, not +0x260; 3 words differ (first +0x4)
+// the b at +0xa0 branches to +0x244 vs +0x260; 3 words differ (first +0x4)
 BOOL UnkStruct_020d0be4::func_ov010_020d3e88() {
     if (mUnk_5cd == 0) {
         mUnk_5cd++;

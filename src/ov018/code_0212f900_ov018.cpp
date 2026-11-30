@@ -1,5 +1,9 @@
 #include "ov018/code_0212f900_ov018.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
     return *a == *b;
 }
@@ -19,7 +23,8 @@ void UnkStruct_0213250c::func_v12() {
     func_ov000_020a4658(&mUnk_120);
 }
 
-// non-matching: str r3, [sp, #16] before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after ldrh ip, [r4, #164] and strh ip, [sp, #24]; 3 words differ (first +0x4c)
+// non-matching: order: str r3, [sp, #16] before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after ldrh ip, [r4, #164] and
+// strh ip, [sp, #24]; 3 words differ (first +0x4c)
 BOOL UnkStruct_0213250c::func_v9() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;

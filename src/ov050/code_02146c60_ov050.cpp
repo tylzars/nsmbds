@@ -1,5 +1,9 @@
 #include "ov050/code_02146c60_ov050.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
@@ -225,8 +229,8 @@ BOOL UnkStruct_021483c4::func_ov050_0214729c(s32 a) {
     return 1;
 }
 
-// non-matching: size, frame: `mov r2, #2048` for v3 follows the bne, not before `cmp r0, #1`; no `movlt r2, #2048` after the first
-// `cmp r1, #10240`; size 0x244 vs 0x248
+// non-matching: size, frame: `mov r2, #2048` for v3 follows the bne, not before `cmp r0, #1`; no `movlt r2, #2048`
+// after the first `cmp r1, #10240`; size 0x244 vs 0x248
 BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
     func_ov000_020a069c(0, 0);
     if (mUnk_4bc == 0) {
@@ -286,8 +290,8 @@ BOOL UnkStruct_021483c4::func_ov050_02147618(s32 a) {
     return 1;
 }
 
-// non-matching: size, frame: `this` in r4, not r5, and v8 in r5, not r4; no `cmp r0, #32`, `cmp r0, #128` or `cmp r1, r0` after the
-// func_ov000_020a069c call; size 0x4a0 vs 0x4dc
+// non-matching: size, frame: `this` in r4, not r5, and v8 in r5, not r4; no `cmp r0, #32`, `cmp r0, #128` or `cmp r1,
+// r0` after the func_ov000_020a069c call; size 0x4a0 vs 0x4dc
 BOOL UnkStruct_021483c4::func_ov050_02147860(s32 a) {
     if (mUnk_4bc == 0) {
         mUnk_c4 = data_ov050_021482a4[mUnk_4c0];

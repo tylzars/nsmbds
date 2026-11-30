@@ -7,6 +7,10 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 // non-matching: regs: add r2, r0, #684 and add r3, r0, #680 vs add r3, r0, #684 and add r2, r0, #680, with the loads
 // through them swapped likewise; 7 words differ (first +0x10)
 void UnkStruct_02110428::func_ov129_02112668(s32 a) {

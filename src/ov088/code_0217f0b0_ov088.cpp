@@ -21,7 +21,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -96,9 +96,9 @@ UnkStruct_021821b4 *func_ov088_0217f384(void) {
     return new UnkStruct_021821b4();
 }
 
-// non-matching: size, frame: sub sp, sp, #12 and mov sl, r0 vs sub sp, sp, #20 and str r0, [sp]; mov r1, #2560 after the
-// first func_ov010_020f5d4c call vs mov r1, #3584 and rsb r9, r1, #0 before it; mov fp, #1 and mov r7, #0 vs mov r0, #1
-// with str r0, [sp, #8] and mov r6, #0; mov r4, #256 vs mov r0, #256 with str r0, [sp, #12]; size 0x15c vs 0x178
+// non-matching: size, frame: sub sp, sp, #12 and mov sl, r0 vs sub sp, sp, #20 and str r0, [sp]; mov r1, #2560 after
+// the first func_ov010_020f5d4c call vs mov r1, #3584 and rsb r9, r1, #0 before it; mov fp, #1 and mov r7, #0 vs mov
+// r0, #1 with str r0, [sp, #8] and mov r6, #0; mov r4, #256 vs mov r0, #256 with str r0, [sp, #12]; size 0x15c vs 0x178
 void UnkStruct_0217f418::func_ov088_0217f418(UnkStruct_02039208 *a, u16 b) {
     func_ov010_020f5ddc(a, &data_ov010_0212acf0, b);
     func_ov010_020f5d4c(&mUnk_08[mUnk_50[0]]);

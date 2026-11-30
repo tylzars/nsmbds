@@ -1,7 +1,10 @@
 #include "ov016/code_021321b4.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_02133a9c::func_ov016_021321b4() {
     if (mUnk_2bd != 0) {
@@ -61,9 +64,9 @@ void UnkStruct_02133a9c::func_ov016_021323d0() {
     func_020220d8(0x13, v, &w);
 }
 
-// non-matching: `add r0, sp, #32` at +0x34 and `add r0, sp, #48` at +0x6c with `str r1, [sp, #60]` and `ldr r1, [sp, #56]`,
-// not `add r0, sp, #48` at +0x34 and `add r0, sp, #32` at +0x6c with
-// `str r1, [sp, #44]` and `ldr r1, [sp, #40]`; 36 words differ
+// non-matching: frame, order: `add r0, sp, #32` at +0x34 and `add r0, sp, #48` at +0x6c with `str r1, [sp, #60]` and `ldr r1, [sp,
+// #56]`, not `add r0, sp, #48` at +0x34 and `add r0, sp, #32` at +0x6c with `str r1, [sp, #44]` and `ldr r1, [sp,
+// #40]`; 36 words differ
 BOOL UnkStruct_02133a9c::func_ov016_02132454() {
     Unk02020608 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
     UnkStruct_02039208 a;
@@ -76,8 +79,10 @@ BOOL UnkStruct_02133a9c::func_ov016_02132454() {
     b.mUnk_04 = t->mUnk_04;
     b.mUnk_08 = t->mUnk_08;
     b.mUnk_0c = t->mUnk_0c;
-    UnkStruct_02039208 d = ((UnkStruct_02039208 (*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&a, (Vec3 *) &b.mUnk_04);
-    UnkStruct_02039208 c = ((UnkStruct_02039208 (*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&d, (Vec3 *) &mUnk_8fc.mUnk_04);
+    UnkStruct_02039208 d =
+        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&a, (Vec3 *) &b.mUnk_04);
+    UnkStruct_02039208 c =
+        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&d, (Vec3 *) &mUnk_8fc.mUnk_04);
     c.mUnk_0c = 0;
     u8 r = func_ov000_0209acd4(this, &mUnk_5c);
     if (mUnk_2bd == r) {
@@ -187,14 +192,11 @@ void UnkStruct_02133a9c::func_ov016_021327c4() {
     }
 }
 
-void UnkStruct_02133a9c::func_ov016_021328dc() {
-}
+void UnkStruct_02133a9c::func_ov016_021328dc() {}
 
-void UnkStruct_02133a9c::func_ov016_021328e0() {
-}
+void UnkStruct_02133a9c::func_ov016_021328e0() {}
 
-void UnkStruct_02133a9c::func_ov016_021328e4() {
-}
+void UnkStruct_02133a9c::func_ov016_021328e4() {}
 
 void UnkStruct_02133a9c::func_ov016_021328e8() {
     if (mUnk_95e != 0) {
@@ -309,15 +311,14 @@ void UnkStruct_02133a9c::func_ov016_02132960() {
     mUnk_978++;
 }
 
-void UnkStruct_02133a9c::func_ov016_02132cf4() {
-}
+void UnkStruct_02133a9c::func_ov016_02132cf4() {}
 
-void UnkStruct_02133a9c::func_ov016_02132cf8() {
-}
+void UnkStruct_02133a9c::func_ov016_02132cf8() {}
 
 // non-matching: `ldr r2, [r5, #100]` before `ldr r3, [r5, #96]` with `str r3, [sp, #12]` and `str r2, [sp, #16]`,
 // not `ldr r3, [r5, #100]` first with `str r2, [sp, #12]` and `str r3, [sp, #16]`;
-// the copy loads r3, r2, r1 with `str r1, [sp, #52]` before the stores to [sp, #56], not ip, r3, r2 with `str r1, [sp, #52]` after them; 19 words differ
+// the copy loads r3, r2, r1 with `str r1, [sp, #52]` before the stores to [sp, #56], not ip, r3, r2 with `str r1, [sp,
+// #52]` after them; 19 words differ
 void UnkStruct_02133a9c::func_ov016_02132cfc() {
     if (mUnk_977 == 1) {
         mUnk_977 = 0;
@@ -500,8 +501,7 @@ void UnkStruct_02133a9c::func_ov016_021332a4(Unk02020608 *b) {
     }
 }
 
-void UnkStruct_02133a9c::func_ov016_021333d0() {
-}
+void UnkStruct_02133a9c::func_ov016_021333d0() {}
 
 BOOL UnkStruct_02133a9c::func_ov016_021333d4(s32 a) {
     if (mUnk_952 >= 0x96) {
@@ -575,9 +575,8 @@ BOOL func_ov016_021335d0() {
     return 1;
 }
 
-// non-matching: four `ldr r0, [pc]` and `add r0, r4, r0` pairs at +0x8c, +0x98, +0xa4 and +0xb0 follow the stores through r1 (`str r1, [r4, #2188]`),
-// not present, with the stores through r0;
-// size 0xe8 vs 0xb8
+// non-matching: size: four `ldr r0, [pc]` and `add r0, r4, r0` pairs at +0x8c, +0x98, +0xa4 and +0xb0 follow the stores
+// through r1 (`str r1, [r4, #2188]`), not present, with the stores through r0; size 0xe8 vs 0xb8
 UnkStruct_02133a9c *func_ov016_02133630() {
     return new UnkStruct_02133a9c();
 }

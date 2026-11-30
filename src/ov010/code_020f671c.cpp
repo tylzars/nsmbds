@@ -1,6 +1,10 @@
 #include "ov010/code_020f671c.h"
 #include "ov010/code_020f73d8.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void func_ov010_020f671c(void) {
     BOOL v1 = data_02085a84 != 0;
     u8 *v2 = data_ov010_021225f8;

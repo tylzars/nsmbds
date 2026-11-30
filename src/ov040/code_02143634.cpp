@@ -1,6 +1,10 @@
 #include "ov040/code_02143634.h"
 #include "ov040/code_02144954.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
@@ -40,26 +44,26 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                     a.mUnk_08 = mUnk_4f8.mUnk_08;
                     a.mUnk_0c = mUnk_4f8.mUnk_0c;
                     switch (mUnk_524) {
-                    case 0:
-                        a.mUnk_04 = a.mUnk_04 + 0xc0000;
-                        a.mUnk_08 = a.mUnk_08 - 0x10000;
-                        break;
-                    case 1:
-                        a.mUnk_04 = a.mUnk_04 + 0xd0000;
-                        a.mUnk_08 = a.mUnk_08 - 0x10000;
-                        break;
-                    case 2:
-                        a.mUnk_04 = a.mUnk_04 + 0xc0000;
-                        a.mUnk_08 = a.mUnk_08 - 0x10000;
-                        break;
-                    case 3:
-                        a.mUnk_04 = a.mUnk_04 + 0xd0000;
-                        a.mUnk_08 = a.mUnk_08 - 0x20000;
-                        break;
-                    case 4:
-                        a.mUnk_04 = a.mUnk_04 + 0xc0000;
-                        a.mUnk_08 = a.mUnk_08 - 0x30000;
-                        break;
+                        case 0:
+                            a.mUnk_04 = a.mUnk_04 + 0xc0000;
+                            a.mUnk_08 = a.mUnk_08 - 0x10000;
+                            break;
+                        case 1:
+                            a.mUnk_04 = a.mUnk_04 + 0xd0000;
+                            a.mUnk_08 = a.mUnk_08 - 0x10000;
+                            break;
+                        case 2:
+                            a.mUnk_04 = a.mUnk_04 + 0xc0000;
+                            a.mUnk_08 = a.mUnk_08 - 0x10000;
+                            break;
+                        case 3:
+                            a.mUnk_04 = a.mUnk_04 + 0xd0000;
+                            a.mUnk_08 = a.mUnk_08 - 0x20000;
+                            break;
+                        case 4:
+                            a.mUnk_04 = a.mUnk_04 + 0xc0000;
+                            a.mUnk_08 = a.mUnk_08 - 0x30000;
+                            break;
                     }
                 }
                 Unk0204ccec *q = func_ov000_020a0b64(115, 1, &a, 0, 0, 0);
@@ -248,29 +252,29 @@ BOOL UnkStruct_02146884::func_ov040_02144060() {
         mUnk_560 = mUnk_560 + 1;
     } else if (s != -1) {
         switch (mUnk_562) {
-        case 0:
-            if (mUnk_568 != 0) {
-                mUnk_564 = 125;
-                mUnk_562 = 1;
-            }
-            break;
-        case 1:
-            if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
-                if (func_02020608(0)->mUnk_7ac == 4) {
-                    if (mUnk_564 == 0) {
-                        if (*(u16 *) &mUnk_53c.mUnk_06 != 0x8000) {
-                            mUnk_53c.mUnk_06 = mUnk_53c.mUnk_06 + 0x800;
-                        }
-                    } else {
-                        mUnk_564 = mUnk_564 - 1;
+            case 0:
+                if (mUnk_568 != 0) {
+                    mUnk_564 = 125;
+                    mUnk_562 = 1;
+                }
+                break;
+            case 1:
+                if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
+                    if (func_02020608(0)->mUnk_7ac == 4) {
                         if (mUnk_564 == 0) {
-                            func_02022b64(225, &mUnk_52c);
-                            func_02012398(0x16e, (Unk02012038 *) &mUnk_52c);
+                            if (*(u16 *) &mUnk_53c.mUnk_06 != 0x8000) {
+                                mUnk_53c.mUnk_06 = mUnk_53c.mUnk_06 + 0x800;
+                            }
+                        } else {
+                            mUnk_564 = mUnk_564 - 1;
+                            if (mUnk_564 == 0) {
+                                func_02022b64(225, &mUnk_52c);
+                                func_02012398(0x16e, (Unk02012038 *) &mUnk_52c);
+                            }
                         }
                     }
                 }
-            }
-            break;
+                break;
         }
     }
     return 1;

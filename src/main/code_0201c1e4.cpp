@@ -1,10 +1,8 @@
 #include "main/code_0201c1e4.h"
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {
-}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 BOOL UnkStruct_0201c1e4::func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c) {
     if (c & 2) {
@@ -60,7 +58,9 @@ static inline BOOL func_0201c39c_inline(u8 a) {
     return a == 1;
 }
 
-// non-matching: `ldr r9, [sp, #20]` with `smull r3, r2, r4, r4` and `smull r0, r1, r9, r9` (twice), not `ldr r2, [sp, #20]` with `smull r9, r3, r4, r4` and `smull r0, r1, r2, r2`; `lsl r1, r0, #1` before `add r0, r1, #1` in r1, not `lsl r9, r0, #1` in r9; 15 words differ
+// non-matching: regs, order: `ldr r9, [sp, #20]` with `smull r3, r2, r4, r4` and `smull r0, r1, r9, r9` (twice), not
+// `ldr r2, [sp, #20]` with `smull r9, r3, r4, r4` and `smull r0, r1, r2, r2`; `lsl r1, r0, #1` before `add r0, r1, #1`
+// in r1, not `lsl r9, r0, #1` in r9; 15 words differ
 BOOL UnkStruct_0201c1e4::func_0201c73c(Unk0201c1e4B *a) {
     UnkStruct_02039208 *s = mUnk_08;
     u16 f = a->mUnk_4e;
@@ -136,7 +136,9 @@ BOOL UnkStruct_0201c1e4::func_0201c73c(Unk0201c1e4B *a) {
     return 0;
 }
 
-// non-matching: `ldr r9, [sp, #20]` with `smull r3, r2, r4, r4` and `smull r0, r1, r9, r9` (twice), not `ldr r2, [sp, #20]` with `smull r9, r3, r4, r4` and `smull r0, r1, r2, r2`; `lsl r1, r0, #1` before `add r0, r1, #1` in r1, not `lsl r9, r0, #1` in r9; 15 words differ
+// non-matching: regs, order: `ldr r9, [sp, #20]` with `smull r3, r2, r4, r4` and `smull r0, r1, r9, r9` (twice), not
+// `ldr r2, [sp, #20]` with `smull r9, r3, r4, r4` and `smull r0, r1, r2, r2`; `lsl r1, r0, #1` before `add r0, r1, #1`
+// in r1, not `lsl r9, r0, #1` in r9; 15 words differ
 BOOL UnkStruct_0201c1e4::func_0201c39c(Unk0201c1e4B *a) {
     UnkStruct_02039208 *s = mUnk_08;
     u16 f = a->mUnk_4e;
@@ -211,7 +213,9 @@ BOOL UnkStruct_0201c1e4::func_0201c39c(Unk0201c1e4B *a) {
     return 0;
 }
 
-// non-matching: sub sp, sp, #16 at entry and add sp, sp, #16 before each return, not #32; `add r0, sp, #0` before a call at entry and `ldreq r1, [pc, #248]` after the cmp r0, #0, not `ldr r3, [pc, #304]` and `str r3, [sp]` at entry; size 0x134 vs 0x148
+// non-matching: size, frame: sub sp, sp, #16 at entry and add sp, sp, #16 before each return, not #32; `add r0, sp, #0`
+// before a call at entry and `ldreq r1, [pc, #248]` after the cmp r0, #0, not `ldr r3, [pc, #304]` and `str r3, [sp]`
+// at entry; size 0x134 vs 0x148
 BOOL UnkStruct_0201c1e4::func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d) {
     UnkStruct_02039208 v;
     UnkStruct_02039208 *s;

@@ -1,5 +1,9 @@
 #include "ov010/code_020f25c4.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 BOOL func_ov010_020f25c4(UnkStruct_020ea010 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
     d->mUnk_04 -= b->mUnk_04;
     d->mUnk_08 -= b->mUnk_08;

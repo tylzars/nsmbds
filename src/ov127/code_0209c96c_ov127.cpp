@@ -1,5 +1,9 @@
 #include "ov127/code_0209c96c_ov127.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
 void func_ov127_0209c96c(void) {
@@ -105,10 +109,6 @@ void func_ov127_0209cd2c(s32 a, s16 b, UnkStruct_020030d8 *c, UnkStruct_020030d8
         }
     }
 }
-
-inline UnkStruct_020030d8::UnkStruct_020030d8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
 
 UnkStruct_020b7a10::UnkStruct_020b7a10() {}
 

@@ -14,9 +14,11 @@
 #include "code_02043380.h"
 #include "code_0204430c.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -30,8 +32,6 @@ static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
     return a == b;
 }
 
-// non-matching: size: ldr r0, [pc, #72] at +0x38 reads its own pool word, separate from the one ldr r1, [pc, #96] at
-// +0x18 reads, vs the same pool word; size 0x90 vs 0x8c (D1), 0x98 vs 0x94 (D0)
 UnkStruct_0217f62c::~UnkStruct_0217f62c() {}
 
 BOOL func_ov087_0217dc80(void) {

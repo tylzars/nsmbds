@@ -7,6 +7,10 @@
 #include "main/unk_types.h"
 #include "registers.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020f55ac::func_ov128_020f5df0() {
     mUnk_3734 = data_ov128_02100a04;
     func_ov128_020ba26c(18);

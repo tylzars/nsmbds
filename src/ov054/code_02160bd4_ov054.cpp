@@ -1,5 +1,9 @@
 #include "ov054/code_02160bd4_ov054.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_02160bd4::func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d) {
     mUnk_14 = b;
     mUnk_18 = a;

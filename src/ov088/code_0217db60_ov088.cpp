@@ -14,11 +14,13 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -261,8 +263,6 @@ UnkStruct_02181f44 *func_ov088_0217e4c8(void) {
     return new UnkStruct_02181f44();
 }
 
-// non-matching: size: ldr r0, [pc, #72] and ldr r1, [pc, #52] vs ldr r0, [pc, #64] and ldr r1, [pc, #48]; size 0x90 vs
-// 0x8c (D1) and 0x98 vs 0x94 (D0)
 UnkStruct_02182064::~UnkStruct_02182064() {}
 
 BOOL func_ov088_0217e690(void) {

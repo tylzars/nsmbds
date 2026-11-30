@@ -1,7 +1,10 @@
 #include "ov013/code_02136690.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov013_02137a14_inline_u16(u16 a) {
     return a != 0;
@@ -25,9 +28,9 @@ static inline BOOL func_ov013_02137a14_inline_fn(Unk021388a8Fn *a, Unk021388a8Fn
     return *a == *b;
 }
 
-// non-matching: ldr ip, [pc, #240] and mov r3, #98304 come before cmp r1, #2 and add r1, r4, #2560 before subeq r0, r0, #10,
-// not ldr r3, [pc, #240] before the cmp and mov r3, #98304 after ldr r1, [r3, r1, lsl #2]
-// with add r0, r4, #2560 after strbne; 20 words differ (first +0xd4)
+// non-matching: regs, order: ldr ip, [pc, #240] and mov r3, #98304 come before cmp r1, #2 and add r1, r4, #2560 before subeq r0, r0,
+// #10, not ldr r3, [pc, #240] before the cmp and mov r3, #98304 after ldr r1, [r3, r1, lsl #2] with add r0, r4, #2560
+// after strbne; 20 words differ (first +0xd4)
 void func_ov013_02137a14(UnkStruct_021388a8 *a) {
     Unk021388a8Fn t = data_ov013_0213b7f8;
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &a->mUnk_9e0, &t)) {
@@ -127,11 +130,11 @@ BOOL func_ov013_0213775c(UnkStruct_021388a8 *a, Unk021388a8Fn b, s32 c) {
     if (*(Unk021388a8Fn *) &a->mUnk_9e0 != b) {
         if (a->mUnk_9e0.mUnk_00 != 0) {
             a->mUnk_a60 = -1;
-            (a->*(*(void (UnkStruct_021388a8::**)(s32)) &a->mUnk_9e0))(c);
+            (a->*(*(void(UnkStruct_021388a8::**)(s32)) & a->mUnk_9e0))(c);
         }
         *(Unk021388a8Fn *) &a->mUnk_9e0 = b;
         a->mUnk_a60 = 0;
-        (a->*(*(void (UnkStruct_021388a8::**)(s32)) &a->mUnk_9e0))(c);
+        (a->*(*(void(UnkStruct_021388a8::**)(s32)) & a->mUnk_9e0))(c);
     }
     return 1;
 }

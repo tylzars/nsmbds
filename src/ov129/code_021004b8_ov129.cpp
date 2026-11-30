@@ -1,5 +1,9 @@
 #include "ov129/code_021004b8_ov129.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 UnkStruct_02100d04::~UnkStruct_02100d04() {}

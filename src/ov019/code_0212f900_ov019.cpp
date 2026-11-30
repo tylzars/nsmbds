@@ -1,5 +1,9 @@
 #include "ov019/code_0212f900_ov019.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov019_0212f99c_inline(s32 a, s32 b) {
     if (a == b) {
         return TRUE;

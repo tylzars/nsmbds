@@ -2,6 +2,10 @@
 #include "code_02043380.h"
 #include "main/code_02010094.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 UnkStruct_020e0a30::~UnkStruct_020e0a30() {}
 
 UnkStruct_020e0b50::~UnkStruct_020e0b50() {}

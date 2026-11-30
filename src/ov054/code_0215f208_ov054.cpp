@@ -1,5 +1,9 @@
 #include "ov054/code_0215f208_ov054.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_0204d23c::UnkStruct_0204d23c() {
@@ -53,8 +57,8 @@ s32 UnkStruct_0215fe4c::func_v6() {
     return TRUE;
 }
 
-// non-matching: size, frame: this in r5 vs r4; push {r4, r5, r6, r7, r8, lr} and sub sp, sp, #16 vs push {r4, r5, r6, r7, lr}
-// and sub sp, sp, #20; ldrh r0, [r5, #126] at +0x34 vs ldrh r3, [r4, #126]; size 0x19c vs 0x1a0
+// non-matching: size, frame: this in r5 vs r4; push {r4, r5, r6, r7, r8, lr} and sub sp, sp, #16 vs push {r4, r5, r6,
+// r7, lr} and sub sp, sp, #20; ldrh r0, [r5, #126] at +0x34 vs ldrh r3, [r4, #126]; size 0x19c vs 0x1a0
 void UnkStruct_0215fe4c::func_ov054_0215f400() {
     s8 v1 = mUnk_88;
     if ((u8) v1 < 5) {
@@ -274,8 +278,8 @@ BOOL UnkStruct_0215fe4c::func_ov054_0215fabc() {
     return v2;
 }
 
-// non-matching: regs, order: v0 in r4 vs r3, v1 in lr vs ip, data_ov054_0216e294 address in r3 vs r5; cmp lr, #5 before the
-// second smull vs after the first add; 42 words differ (first +0x8)
+// non-matching: regs, order: v0 in r4 vs r3, v1 in lr vs ip, data_ov054_0216e294 address in r3 vs r5; cmp lr, #5 before
+// the second smull vs after the first add; 42 words differ (first +0x8)
 void UnkStruct_0215fe4c::func_ov054_0215fb2c() {
     s32 v0 = mUnk_82;
     if (mUnk_84 == v0) {

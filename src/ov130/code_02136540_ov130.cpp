@@ -20,6 +20,10 @@
 #include "code_01ffc918.h"
 #include "code_0206cf30.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_021364f8::UnkStruct_021364f8() {}

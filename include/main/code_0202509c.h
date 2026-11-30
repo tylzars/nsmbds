@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "registers.h"
+#include "main/code_020030d8.h"
 #include "main/code_020018ec.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"
@@ -19,25 +20,6 @@ extern u16 data_02137de4;
 extern u8 data_0208b594;
 extern u8 data_0208b590;
 extern u16 data_0208b658[];
-
-class UnkStruct_020391e8 {
-public:
-    UnkStruct_020391e8() {
-        mUnk_04 = 0x80000;
-        mUnk_08 = 0x60000;
-    }
-    UnkStruct_020391e8(int) {
-    }
-    UnkStruct_020391e8(s32 a, s32 b) {
-        mUnk_04 = a;
-        mUnk_08 = b;
-    }
-    virtual ~UnkStruct_020391e8() {
-    }
-
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
 
 class Unk02123d8c {
 public:

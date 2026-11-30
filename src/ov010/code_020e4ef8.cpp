@@ -2,6 +2,10 @@
 #include "main/code_0201fb30.h"
 #include "ov000/code_0209ef98.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_020e6334::func_ov010_020e4ef8() {

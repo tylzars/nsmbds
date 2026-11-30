@@ -1,14 +1,14 @@
 #include "ov010/code_020db4c0.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
     return a == b;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020030d8::UnkStruct_020030d8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 

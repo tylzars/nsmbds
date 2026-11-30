@@ -1,5 +1,9 @@
 #include "ov128/code_020eb6b4_ov128.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }

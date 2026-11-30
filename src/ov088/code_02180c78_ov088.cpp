@@ -15,7 +15,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 static inline BOOL func_ov088_02181864_inline1(UnkStruct_020986e0 *a) {
     if (a->mUnk_11c == 2) {
@@ -50,9 +50,9 @@ void func_ov088_02180d14(void) {
     func_02009c64(0x5aa, 0);
 }
 
-// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 vs push {r4, r5, r6, lr}; ldrh r5, [r4, #34] after str r5,
-// [r2] vs ldrh r6, [r4, #34] before it; orr r5, lr, r5, lsl #16 vs orr r5, r6, lr, lsl #16; add sp, sp, #4 and pop {r4,
-// r5, pc} vs pop {r4, r5, r6, pc}; size 0x148 vs 0x140
+// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 vs push {r4, r5, r6, lr}; ldrh r5, [r4, #34] after
+// str r5, [r2] vs ldrh r6, [r4, #34] before it; orr r5, lr, r5, lsl #16 vs orr r5, r6, lr, lsl #16; add sp, sp, #4 and
+// pop {r4, r5, pc} vs pop {r4, r5, r6, pc}; size 0x148 vs 0x140
 void Unk0218258cA::func_ov088_02180d2c() {
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;

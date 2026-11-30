@@ -1,5 +1,9 @@
 #include "ov020/code_0213288c_ov020.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -9,8 +13,6 @@ inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
 
 BOOL UnkStruct_02133308::func_ov020_0213288c() {
     s32 g = 0;
@@ -49,8 +51,6 @@ UnkStruct_02133308 *func_ov020_02132984() {
     return new UnkStruct_02133308;
 }
 
-// non-matching: D1 has ldr r1, [pc, #116] at +0x14 and ldr r0, [pc, #80] at +0x4c reading two pool words, not one; D0
-// has ldr r1, [pc, #124] and ldr r0, [pc, #88] at the same offsets; size 0xa8 vs 0xa4 (D1) and 0xb0 vs 0xac (D0)
 UnkStruct_02133428::~UnkStruct_02133428() {}
 
 BOOL UnkStruct_02133428::func_v3() {

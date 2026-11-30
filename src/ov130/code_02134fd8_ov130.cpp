@@ -15,6 +15,10 @@
 #include "code_02063894.h"
 #include "code_02066e98.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 UnkStruct_02136170 data_ov130_0213ad08;

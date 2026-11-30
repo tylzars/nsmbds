@@ -10,10 +10,6 @@ struct Unk0208aebc {
 
 extern Unk0208aebc data_0208aebc;
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
-
 void UnkStruct_0201d9b8::func_0201da00() {
     mUnk_00 = data_0203c628;
     mUnk_1c.mUnk_00 = data_020391e8;

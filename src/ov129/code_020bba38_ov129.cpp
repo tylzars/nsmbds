@@ -1,5 +1,9 @@
 #include "ov129/code_020bba38_ov129.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020bba38::func_ov129_020bba38() {
     func_ov129_020bf920();
     func_02043464(&mUnk_10c, 0, 1);
@@ -84,8 +88,9 @@ void UnkStruct_020bbea0::func_v1() {
     }
 }
 
-// non-matching: size, frame: v3.mUnk_00 = data_020391e8 loads a second pool word after the func_02045fb8 call (ldr r1, [pc, #160] at
-// +0x78), not the pool word already in r0 before ldr r2, [sp, #28]; same for v5 and v6; size 0x124 vs 0x118
+// non-matching: size, frame: v3.mUnk_00 = data_020391e8 loads a second pool word after the func_02045fb8 call (ldr r1,
+// [pc, #160] at +0x78), not the pool word already in r0 before ldr r2, [sp, #28]; same for v5 and v6; size 0x124 vs
+// 0x118
 void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
     mUnk_20.mUnk_04 = a->mUnk_04;
     mUnk_20.mUnk_08 = a->mUnk_08;

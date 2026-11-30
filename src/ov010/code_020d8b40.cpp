@@ -1,5 +1,9 @@
 #include "ov010/code_020d8b40.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_02125228::UnkStruct_02125228() : mUnk_418(0), mUnk_424(0) {}

@@ -17,6 +17,10 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 s32 UnkStruct_020e561c::func_vd9() {
     UnkStruct_020391e8 *v4 = &mUnk_2854.mUnk_04;
     s32 v1 = (v4->mUnk_04 >> 12) + 128;

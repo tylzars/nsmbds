@@ -1,16 +1,14 @@
 #include "ov014/code_0212f900.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {
-}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
-inline UnkStruct_020030a4::~UnkStruct_020030a4() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_021330fc::~UnkStruct_021330fc() {
-}
+inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
+
+UnkStruct_021330fc::~UnkStruct_021330fc() {}
 
 BOOL UnkStruct_021330fc::func_ov014_0212faa8() {
     func_ov000_020a4658((u8 *) &mUnk_4e8);
@@ -92,7 +90,8 @@ BOOL UnkStruct_021330fc::func_ov014_0212fd00() {
     mUnk_f0 = 0x1200;
     mUnk_f4 = 0x1200;
     mUnk_f8 = 0x1200;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
+    ((UnkStruct_020abcfc *) &mUnk_1d0)
+        ->func_ov000_020ab010((s32) this, &data_ov014_02132f84, 0, &data_ov014_02132f74, 0);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_a2 = data_ov000_020c4ec8[mUnk_2bd];
     mUnk_754 = 0;
@@ -401,9 +400,9 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
     return 1;
 }
 
-// non-matching: `ldr r2, [r4, #100]` before `ldr r3, [r4, #96]` with `add r2, r2, #311296`, `str r3, [sp, #8]` and `str r2, [sp, #12]`,
-// not `ldr r3, [r4, #100]` first with `add r3, r3, #311296`,
-// `str r2, [sp, #8]` and `str r3, [sp, #12]`; the second copy uses `add r1, r0, #92` as base, not `add r3, r0, #92`; 14 words differ
+// non-matching: frame, regs, order: `ldr r2, [r4, #100]` before `ldr r3, [r4, #96]` with `add r2, r2, #311296`, `str
+// r3, [sp, #8]` and `str r2, [sp, #12]`, not `ldr r3, [r4, #100]` first with `add r3, r3, #311296`, `str r2, [sp, #8]`
+// and `str r3, [sp, #12]`; the second copy uses `add r1, r0, #92` as base, not `add r3, r0, #92`; 14 words differ
 BOOL UnkStruct_021330fc::func_ov014_02130a44() {
     s32 s = mUnk_7b4;
     if (s == 0) {

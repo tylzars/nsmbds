@@ -409,10 +409,6 @@ void UnkStruct_020b7260::func_ov127_0209c6b0() {
     }
 }
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
-
 // non-matching: this in r4, the vtable pointer in r3 and 0 in r7, not r5, r4 and r3; `str sl, [r6, #4]` and
 // `str r0, [r6, #8]` come after the guarded func_0207fec0 call, not `str r3, [r0, #4]` and `str r5, [r0, #8]` before
 // it; 40 words differ (first +0x8)

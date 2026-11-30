@@ -1,5 +1,9 @@
 #include "ov129/code_020c05a0_ov129.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020bfab8::func_ov129_020c05a0(s32 a, s32 b, s32 c) {
     if (c == -1) {
         for (s32 i = 0; i < 4; i++) {

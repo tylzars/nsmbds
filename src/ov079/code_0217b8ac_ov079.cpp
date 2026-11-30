@@ -5,6 +5,10 @@
 #include "main/code_02013c00.h"
 #include "main/code_0202509c.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_0217bac8::func_ov079_0217b8ac() {

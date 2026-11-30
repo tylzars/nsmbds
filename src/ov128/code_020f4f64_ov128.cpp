@@ -1,5 +1,9 @@
 #include "ov128/code_020f4f64_ov128.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020f3388::func_ov128_020f4f64() {
     if (mUnk_1c == 1 || mUnk_1c == 4) {
         mUnk_18++;

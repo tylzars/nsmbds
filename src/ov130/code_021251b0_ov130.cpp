@@ -11,6 +11,10 @@
 #include "code_0205a70c.h"
 #include "code_020580c4.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_02125378::func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e) {
     Unk02018e74A *v1 = (Unk02018e74A *) func_0205a70c(a, b);
     if (mUnk_a0 == v1) {

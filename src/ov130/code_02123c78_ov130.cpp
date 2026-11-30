@@ -18,6 +18,10 @@
 #include "code_02057ec0.h"
 #include "code_0204baf0.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 UnkStruct_02123c30::UnkStruct_02123c30() {}
 
 void UnkStruct_02123c30::func_ov130_02123c98() {

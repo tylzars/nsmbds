@@ -3,6 +3,10 @@
 #include "code_02063894.h"
 #include "code_020459ac.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_0210d5cc::func_v19(s32 a) {
     mUnk_c0.func_ov129_020c0b14();
     mUnk_c0.func_ov129_020c047c();

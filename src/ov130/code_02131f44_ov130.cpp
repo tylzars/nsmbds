@@ -7,6 +7,10 @@
 #include "code_02043380.h"
 #include "code_02046644.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline UnkStruct_02138de4::UnkStruct_02138de4() : mUnk_f8(0), mUnk_104(0) {}

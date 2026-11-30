@@ -1,5 +1,9 @@
 #include "ov052/code_02158fe8.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 BOOL UnkStruct_02159fd4::func_ov052_0215a47c() {
     s32 i;
     mUnk_90 = 2;

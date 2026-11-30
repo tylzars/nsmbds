@@ -229,10 +229,6 @@ void UnkStruct_020b7260::func_ov127_0209b6a8() {
     }
 }
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {}
-
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {}
-
 // non-matching: the zero stored to [sp, #12], [sp, #24] and [sp, #36] is in r1, not r4; `str sl, [r6, #4]` and
 // `str r0, [r6, #8]` follow the `bl`, not `str r4, [r0, #4]` and `str r5, [r0, #8]` before it; `str r3, [sp, #44]`
 // comes before the two `ldrsh` rows from [r0, #16] and [r0, #18], not after them; 38 words differ (first +0x8)

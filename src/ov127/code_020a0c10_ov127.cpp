@@ -1,5 +1,9 @@
 #include "ov127/code_020a0c10_ov127.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline void func_ov127_020a1440_inline(UnkStruct_02039208D *a, Vec3 *b) {

@@ -1,5 +1,9 @@
 #include "ov042/code_0214b39c.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 // non-matching: the VEC_Add arguments are formed with adds and a conditional addne #4 on the element address; the two
 // s16 updates and the mask of 1 << a are in a different order; r4 and r5 are swapped between the pointer to the s8
 // element and the shift result; 0x1c bytes smaller
@@ -61,7 +65,7 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b5c8(s32 a) {
     return 1;
 }
 
-// non-matching: the byte at +0x460, the constant 1 and 1 << a are in r1, r2, r3 vs r2, r3, r1; the stores to
+// non-matching: size: the byte at +0x460, the constant 1 and 1 << a are in r1, r2, r3 vs r2, r3, r1; the stores to
 // [sp, #16]..[sp, #28] and the loads before them are in a different order; 0xc bytes smaller
 BOOL UnkStruct_0214ab14::func_ov042_0214b6d8(s32 a) {
     s8 *p = &mUnk_714[a];

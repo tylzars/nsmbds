@@ -11,6 +11,10 @@
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_021759a0::UnkStruct_021759a0() {}

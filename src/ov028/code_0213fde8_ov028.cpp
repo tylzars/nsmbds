@@ -1,5 +1,9 @@
 #include "ov028/code_0213fde8_ov028.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov028_0213fee0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
     if (a == b) {
         return TRUE;

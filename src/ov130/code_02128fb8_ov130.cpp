@@ -8,6 +8,10 @@
 #include "main/code_020017bc.h"
 #include "code_02046644.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
     return data_020887fc == 2;
 }

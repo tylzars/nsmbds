@@ -1,10 +1,12 @@
 #include "ov013/code_0212f900.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {
-}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_021388a8::func_ov013_02130e34() {
     return func_020433f8((s16 *) &mUnk_ad2, -0x800, 0x400);
@@ -20,7 +22,8 @@ static inline BOOL func_ov013_02130c78_inline(Unk0212f900A *a, Unk0212f900A *b) 
     return r == 0;
 }
 
-// non-matching: `mov ip, #1` before `ldr r1, [r4, #2528]` with the flag tested by `cmp ip, #0`, not `mov r3, #1` after `cmp r2, r3` with the flag tested by `cmp r3, #0`; size 0x1b0 vs 0x1bc
+// non-matching: size, frame: `mov ip, #1` before `ldr r1, [r4, #2528]` with the flag tested by `cmp ip, #0`, not `mov r3, #1` after
+// `cmp r2, r3` with the flag tested by `cmp r3, #0`; size 0x1b0 vs 0x1bc
 BOOL UnkStruct_021388a8::func_ov013_02130c78() {
     if (mUnk_ada != 0) {
         mUnk_ada--;
@@ -67,7 +70,8 @@ BOOL UnkStruct_021388a8::func_ov013_02130c24() {
     return 1;
 }
 
-// non-matching: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
+// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
+// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_02130ae4() {
     UnkStruct_02039208 v = mUnk_5c;
     UnkStruct_020391f8 r;
@@ -95,7 +99,8 @@ void UnkStruct_021388a8::func_ov013_02130ae4() {
     }
 }
 
-// non-matching: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
+// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
+// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_02130a14() {
     UnkStruct_02039208 v = mUnk_5c;
     UnkStruct_020391f8 r;
@@ -109,7 +114,8 @@ void UnkStruct_021388a8::func_ov013_02130a14() {
     p->func_v3((Vec3 *) &mUnk_f0);
 }
 
-// non-matching: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
+// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
+// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_021308bc() {
     UnkStruct_02039208 v = mUnk_5c;
     UnkStruct_020391f8 r;
@@ -140,7 +146,8 @@ void UnkStruct_021388a8::func_ov013_021308bc() {
     }
 }
 
-// non-matching: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
+// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
+// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_0213077c() {
     UnkStruct_02039208 v = mUnk_5c;
     UnkStruct_020391f8 r;
@@ -225,13 +232,17 @@ void UnkStruct_021388a8::func_ov013_021305a0() {
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130540() {
     u16 t[3] = {data_ov013_0213b38c[0], data_ov013_0213b38c[1], data_ov013_0213b38c[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0, 0x800, 0);
 }
 
-// non-matching: `strh r3, [sp, #16]`, `strh r5, [sp, #8]`, `strh r4, [sp, #10]` in that order, not [sp, #10], [sp, #16], [sp, #8]; `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #14` into r1, with `lsl ip, r2, #1` and `ldrh r2, [r1, ip]`, not `ldrsb r1, [r1, #104]` into r1 and `add r3, sp, #14` into r3 with `lsl r2, r1, #1` and `ldrh r1, [r3, r2]`; 11 words differ
+// non-matching: frame, regs, sched: `strh r3, [sp, #16]`, `strh r5, [sp, #8]`, `strh r4, [sp, #10]` in that order, not [sp, #10], [sp,
+// #16], [sp, #8]; `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #14` into r1, with `lsl ip, r2, #1` and `ldrh
+// r2, [r1, ip]`, not `ldrsb r1, [r1, #104]` into r1 and `add r3, sp, #14` into r3 with `lsl r2, r1, #1` and `ldrh r1,
+// [r3, r2]`; 11 words differ
 void UnkStruct_021388a8::func_ov013_021304bc() {
     u16 t[3] = {data_ov013_0213b3dc[0], data_ov013_0213b3dc[1], data_ov013_0213b3dc[2]};
     u16 u[3] = {data_ov013_0213b39c[0], data_ov013_0213b39c[1], data_ov013_0213b39c[2]};
@@ -247,7 +258,8 @@ void UnkStruct_021388a8::func_ov013_02130414() {
     mUnk_3f4.func_02018fb8(t[i], 10, 0, -u[i], (u16) (n - 1));
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_021303b0() {
     u16 t[3] = {data_ov013_0213b3cc[0], data_ov013_0213b3cc[1], data_ov013_0213b3cc[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x800, 0);
@@ -260,49 +272,57 @@ void UnkStruct_021388a8::func_ov013_02130368() {
     mUnk_3f4.func_02018fb8(0x10, 10, 0x40000000, 0xc00, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130304() {
     u16 t[3] = {data_ov013_0213b3bc[0], data_ov013_0213b3bc[1], data_ov013_0213b3bc[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_021302a0() {
     u16 t[3] = {data_ov013_0213b3d4[0], data_ov013_0213b3d4[1], data_ov013_0213b3d4[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130240() {
     u16 t[3] = {data_ov013_0213b35c[0], data_ov013_0213b35c[1], data_ov013_0213b35c[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_021301dc() {
     u16 t[3] = {data_ov013_0213b394[0], data_ov013_0213b394[1], data_ov013_0213b394[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130178() {
     u16 t[3] = {data_ov013_0213b36c[0], data_ov013_0213b36c[1], data_ov013_0213b36c[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130114() {
     u16 t[3] = {data_ov013_0213b37c[0], data_ov013_0213b37c[1], data_ov013_0213b37c[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_021300b4() {
     u16 t[3] = {data_ov013_0213b364[0], data_ov013_0213b364[1], data_ov013_0213b364[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_02130054() {
     u16 t[3] = {data_ov013_0213b3ac[0], data_ov013_0213b3ac[1], data_ov013_0213b3ac[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0, 0x800, 0);
@@ -315,31 +335,36 @@ void UnkStruct_021388a8::func_ov013_02130010() {
     mUnk_3f4.func_02018fb8(12, 4, 0, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_0212ffac() {
     u16 t[3] = {data_ov013_0213b374[0], data_ov013_0213b374[1], data_ov013_0213b374[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r3, [r1, #104]` loads into r3 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r3]`, not `ldrsb r1, [r1, #104]` into r1 and `add r3, sp, #8` into r3 with `ldrh r1, [r3, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r3, [r1, #104]` loads into r3 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r3]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r3, sp, #8` into r3 with `ldrh r1, [r3, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_0212ff4c() {
     u16 t[3] = {data_ov013_0213b384[0], data_ov013_0213b384[1], data_ov013_0213b384[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 0, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_0212fee8() {
     u16 t[3] = {data_ov013_0213b3a4[0], data_ov013_0213b3a4[1], data_ov013_0213b3a4[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x800, 0);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_0212fe84() {
     u16 t[3] = {data_ov013_0213b3c4[0], data_ov013_0213b3c4[1], data_ov013_0213b3c4[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 0, 0x40000000, 0x800, 0x22);
 }
 
-// non-matching: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
+// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
+// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_0212fe20() {
     u16 t[3] = {data_ov013_0213b3ec[0], data_ov013_0213b3ec[1], data_ov013_0213b3ec[2]};
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0x40000000, 0x1000, 0);
@@ -388,8 +413,7 @@ void UnkStruct_021388a8::func_ov013_0212fce8(UnkStruct_02039208 *a, u32 b, u32 c
     } while (p != 0);
 }
 
-void UnkStruct_021388a8::func_ov013_0212fce4() {
-}
+void UnkStruct_021388a8::func_ov013_0212fce4() {}
 
 BOOL UnkStruct_021388a8::func_ov013_0212fcac() {
     func_ov000_020a4658(mUnk_aec);
@@ -417,7 +441,10 @@ void UnkStruct_0212fae0::func_ov013_0212fc14(UnkStruct_02039208 *a) {
     mUnk_04.mUnk_08 += mUnk_10;
 }
 
-// non-matching: push {r4, r5, r6, lr} and `pop {r4, r5, r6, pc}` with no r7 and r8, not push {r4, r5, r6, r7, r8, lr}; `ldr r1, [r0, #24]`, `ldr r2, [r0, #28]` and `ldr r3, [r0, #32]`, not `add r3, r0, #20` with `ldr r1, [r3, #4]`; `ldrh lr, [r0, #8]` loads into lr, not `ldrh r7, [r0, #8]` into r7 and `ldrh r6, [r0, #10]` into r6; `str r6, [sp, #28]`, not `str r8, [sp, #28]`; size 0xfc vs 0x100
+// non-matching: size, frame: push {r4, r5, r6, lr} and `pop {r4, r5, r6, pc}` with no r7 and r8, not push {r4, r5, r6, r7, r8, lr};
+// `ldr r1, [r0, #24]`, `ldr r2, [r0, #28]` and `ldr r3, [r0, #32]`, not `add r3, r0, #20` with `ldr r1, [r3, #4]`;
+// `ldrh lr, [r0, #8]` loads into lr, not `ldrh r7, [r0, #8]` into r7 and `ldrh r6, [r0, #10]` into r6; `str r6, [sp,
+// #28]`, not `str r8, [sp, #28]`; size 0xfc vs 0x100
 void UnkStruct_0212fae0::func_ov013_0212fb14(UnkStruct_02019948 *a) {
     s32 i = mUnk_00;
     if (i < 0 || i >= 6) {
@@ -446,8 +473,7 @@ s32 UnkStruct_021388a8::func_ov013_0212fafc() {
     return 0;
 }
 
-UnkStruct_0212fae0::~UnkStruct_0212fae0() {
-}
+UnkStruct_0212fae0::~UnkStruct_0212fae0() {}
 
 UnkStruct_021388a8::~UnkStruct_021388a8() {
     func_ov000_020ab110(&mUnk_c4c);

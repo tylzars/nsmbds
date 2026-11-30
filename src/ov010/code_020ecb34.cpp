@@ -1,6 +1,10 @@
 #include "ov010/code_020ecb34.h"
 #include "ov010/code_020eab14.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void func_ov010_020ecb34(UnkStruct_020ea010 *a, s32 b, s32 c) {
     UnkStruct_020391e8 v1(0);
     v1.mUnk_04 = a->mUnk_38.mUnk_04;

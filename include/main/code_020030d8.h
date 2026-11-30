@@ -2,11 +2,18 @@
 
 #include "types.h"
 
-class UnkStruct_020030d8 {
+class UnkStruct_020391e8 {
 public:
-    UnkStruct_020030d8();
-    virtual ~UnkStruct_020030d8();
+    UnkStruct_020391e8();
+    UnkStruct_020391e8(int) {}
+    UnkStruct_020391e8(s32 a, s32 b) {
+        mUnk_04 = a;
+        mUnk_08 = b;
+    }
+    virtual ~UnkStruct_020391e8();
 
-    /* 0x4 */ s32 mUnk_04;
-    /* 0x8 */ s32 mUnk_08;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
 };
+
+typedef UnkStruct_020391e8 UnkStruct_020030d8;

@@ -1,5 +1,9 @@
 #include "ov000/code_020a3e04.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void func_ov000_020a5130(UnkStruct_020a521c *a) {
     u16 b = a->mUnk_02;
     u16 c = (u16) (a->mUnk_08 - 17);
@@ -279,21 +283,21 @@ void func_ov000_020a4970(s32 a, s32 b, s32 c, s32 d, s32 e) {
 BOOL func_ov000_020a48b8(u32 a) {
     if ((a & 0x1000000) && (a & 0x10000)) {
         switch (a & 31) {
-        case 6:
-        case 7:
-        case 14:
-        case 15:
-        case 17:
-        case 19:
-        case 21:
-        case 22:
-        case 23:
-        case 25:
-        case 27:
-        case 31:
-            return FALSE;
-        default:
-            return TRUE;
+            case 6:
+            case 7:
+            case 14:
+            case 15:
+            case 17:
+            case 19:
+            case 21:
+            case 22:
+            case 23:
+            case 25:
+            case 27:
+            case 31:
+                return FALSE;
+            default:
+                return TRUE;
         }
     }
     return FALSE;
@@ -403,9 +407,9 @@ void func_ov000_020a4658(u8 *a) {
     func_ov000_020a4808(b);
 }
 
-// non-matching: ldrb fp, [sl, #37] (e) before ldrb r2, [sl, #36] (d) with d in r2, f in r8, h in r7, k in r4 and j in r5,
-// not ldrb r1, [sl, #36] first with d in r1, f in r7, h in r5, k in r8 and j in r4;
-// ldrh r0, [r4, #18] after the beq, not ldrh r1, [r8, #18] before ldrh r4, [r8, #20]; 21 words differ
+// non-matching: regs, sched: ldrb fp, [sl, #37] (e) before ldrb r2, [sl, #36] (d) with d in r2, f in r8, h in r7, k in r4 and j in
+// r5, not ldrb r1, [sl, #36] first with d in r1, f in r7, h in r5, k in r8 and j in r4; ldrh r0, [r4, #18] after the
+// beq, not ldrh r1, [r8, #18] before ldrh r4, [r8, #20]; 21 words differ
 u16 func_ov000_020a44b0(UnkStruct_020a4820 *a, s32 b) {
     UnkStruct_020a4820 *c = data_ov000_020caac8;
     u8 d;
@@ -474,7 +478,8 @@ u16 func_ov000_020a445c(UnkStruct_020a4820 *a, Unk02039208 *b, Unk020a47a0 *c, u
     return func_ov000_020a44b0(a, e);
 }
 
-// non-matching: the zero in r2, the data_ov000_020caac8 address in r1 and the data_ov000_020caac4 address in r0, not r0, r2 and r1; 5 words differ
+// non-matching: regs: the zero in r2, the data_ov000_020caac8 address in r1 and the data_ov000_020caac4 address in r0, not
+// r0, r2 and r1; 5 words differ
 void func_ov000_020a4434(void) {
     data_ov000_020caac8 = NULL;
     data_ov000_020caac4 = NULL;

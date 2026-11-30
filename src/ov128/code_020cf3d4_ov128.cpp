@@ -1,5 +1,9 @@
 #include "ov128/code_020cf3d4_ov128.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 void UnkStruct_020ce2dc::func_ov128_020cf3d4() {
     if (mUnk_3144 == 5 && mUnk_3148 == 0) {
         return;

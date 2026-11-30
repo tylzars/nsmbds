@@ -1,5 +1,9 @@
 #include "ov010/code_02115948.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 static inline BOOL func_ov010_02115bc8_inline(Unk02020608 *a) {
     return a->mUnk_76c == 0x40;
 }

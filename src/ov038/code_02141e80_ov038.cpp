@@ -1,5 +1,9 @@
 #include "ov038/code_02141e80_ov038.h"
 
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
@@ -187,7 +191,8 @@ BOOL UnkStruct_0214337c::func_ov038_0214270c() {
             mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - 0x800;
         }
         mUnk_d0 = MUL_FIXED12_ROUNDED(mUnk_b4, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
-        mUnk_d4 = MUL_FIXED12_ROUNDED(-data_ov038_021432e8[mUnk_4e4], data_02080304[((s32) ((mUnk_4dc & 0xffff000) >> 12) >> 4) * 2]);
+        mUnk_d4 = MUL_FIXED12_ROUNDED(-data_ov038_021432e8[mUnk_4e4],
+                                      data_02080304[((s32) ((mUnk_4dc & 0xffff000) >> 12) >> 4) * 2]);
         UnkStruct_02039208 *r = &data_ov000_020caed8[mUnk_4e6];
         mUnk_5c.mUnk_04 = mUnk_5c.mUnk_04 + r->mUnk_04;
         func_ov000_020a0a70();

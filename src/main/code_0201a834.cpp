@@ -1,10 +1,8 @@
 #include "main/code_0201a834.h"
 
-inline UnkStruct_020030d8::UnkStruct_020030d8() {
-}
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
-inline UnkStruct_020030d8::~UnkStruct_020030d8() {
-}
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 UnkStruct_0201b074::UnkStruct_0201b074() {
     mUnk_50 = 5;
@@ -54,8 +52,10 @@ void UnkStruct_0201b074::func_v2() {
     i = (u16) mUnk_4c >> 4;
     s = t[i * 2];
     c = t[i * 2 + 1];
-    mUnk_64.mUnk_04 = r->mUnk_04 + (mUnk_58.mUnk_04 + ((s32) (((s64) mUnk_70.mUnk_04 * c + 0x800) >> 12) - (s32) (((s64) mUnk_70.mUnk_08 * s + 0x800) >> 12)));
-    mUnk_64.mUnk_08 = r->mUnk_08 + (mUnk_58.mUnk_08 + ((s32) (((s64) mUnk_70.mUnk_04 * s + 0x800) >> 12) + (s32) (((s64) mUnk_70.mUnk_08 * c + 0x800) >> 12)));
+    mUnk_64.mUnk_04 = r->mUnk_04 + (mUnk_58.mUnk_04 + ((s32) (((s64) mUnk_70.mUnk_04 * c + 0x800) >> 12) -
+                                                       (s32) (((s64) mUnk_70.mUnk_08 * s + 0x800) >> 12)));
+    mUnk_64.mUnk_08 = r->mUnk_08 + (mUnk_58.mUnk_08 + ((s32) (((s64) mUnk_70.mUnk_04 * s + 0x800) >> 12) +
+                                                       (s32) (((s64) mUnk_70.mUnk_08 * c + 0x800) >> 12)));
     w = mUnk_4c - mUnk_80;
     j = w >> 4;
     mUnk_14.mUnk_04 = mUnk_64.mUnk_04 + (s32) (((s64) mUnk_7c * t[j * 2 + 1] + 0x800) >> 12);
@@ -69,8 +69,9 @@ void UnkStruct_0201b074::func_v2() {
     mUnk_88 = mUnk_4c;
 }
 
-// non-matching: ldr r1, [pc, #308] stored by str r1, [sp], not ldr r5, [pc, #304] stored by str r5, [sp]; ldr r4, [pc, #128] with add r5, sp, #12 before ldrb r0, [r7, #50] and str r4, [sp, #12],
-// not add r4, sp, #12 and str r5, [sp, #12]; size 0x14c vs 0x144
+// non-matching: size, frame: ldr r1, [pc, #308] stored by str r1, [sp], not ldr r5, [pc, #304] stored by str r5, [sp];
+// ldr r4, [pc, #128] with add r5, sp, #12 before ldrb r0, [r7, #50] and str r4, [sp, #12], not add r4, sp, #12 and str
+// r5, [sp, #12]; size 0x14c vs 0x144
 void UnkStruct_0201b074::func_v3() {
     UnkStruct_020030d8 l;
     Unk0200b2ac m;
@@ -114,20 +115,15 @@ void UnkStruct_0201b074::func_v3() {
     }
 }
 
-void UnkStruct_0201b074::func_v4() {
-}
+void UnkStruct_0201b074::func_v4() {}
 
-UnkStruct_0201b074::~UnkStruct_0201b074() {
-}
+UnkStruct_0201b074::~UnkStruct_0201b074() {}
 
-UnkStruct_0201afec::~UnkStruct_0201afec() {
-}
+UnkStruct_0201afec::~UnkStruct_0201afec() {}
 
-UnkStruct_020030a4::~UnkStruct_020030a4() {
-}
+UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
-UnkStruct_020030e8::~UnkStruct_020030e8() {
-}
+UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 void UnkStruct_0201a834::func_0201af74() {
     mUnk_08 = NULL;
@@ -170,8 +166,9 @@ BOOL UnkStruct_0201a834::func_0201ae24(UnkStruct_0201a834B *a) {
     return (this->*data_0208ae7c[a->mUnk_20])(a);
 }
 
-// non-matching: h in fp and x in r8, not r8 and fp; the 64-bit shifted values before the loop are built in a different order with different spill slots
-// (str r3, [sp, #44] at +0xa4 before the first lsl r6, r4, #14, not str r1, [sp, #44] after rsb r1, r3, #0 and the ldrsh loads); size 0x30c vs 0x304
+// non-matching: size, frame: h in fp and x in r8, not r8 and fp; the 64-bit shifted values before the loop are built in
+// a different order with different spill slots (str r3, [sp, #44] at +0xa4 before the first lsl r6, r4, #14, not str
+// r1, [sp, #44] after rsb r1, r3, #0 and the ldrsh loads); size 0x30c vs 0x304
 BOOL UnkStruct_0201a834::func_0201ab20(UnkStruct_0201a834B *a) {
     s32 f;
     u16 w;

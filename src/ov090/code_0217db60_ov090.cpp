@@ -467,10 +467,10 @@ void func_ov090_0217ec44(void) {
     func_02009c64(0x532, 0);
 }
 
-// non-matching: regs, order: v2 in r1 vs r2 (lsl r1, r1, #16), v4 in r0 vs r1 (lsl r0, r0, #16 at +0x48), v5 in r9 vs r0 (lsl
-// r9, r2, #16); reg_G3_TEXCOORD address in r5 vs r6, reg_G3_BEGIN_VTXS address in r6 vs r7, the value 1 in r7 vs r8,
-// reg_G3_TEXIMAGE_PARAM address in r8 vs r9, reg_G3_VTX_XY address in ip vs lr, reg_G3_END_VTXS address in r0 vs r1;
-// ldr r3, [r4, #16] at +0x4c vs +0x44; 56 words differ (first +0x28)
+// non-matching: regs, order: v2 in r1 vs r2 (lsl r1, r1, #16), v4 in r0 vs r1 (lsl r0, r0, #16 at +0x48), v5 in r9 vs
+// r0 (lsl r9, r2, #16); reg_G3_TEXCOORD address in r5 vs r6, reg_G3_BEGIN_VTXS address in r6 vs r7, the value 1 in r7
+// vs r8, reg_G3_TEXIMAGE_PARAM address in r8 vs r9, reg_G3_VTX_XY address in ip vs lr, reg_G3_END_VTXS address in r0 vs
+// r1; ldr r3, [r4, #16] at +0x4c vs +0x44; 56 words differ (first +0x28)
 void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c) {
     func_ov010_020f5d70(a, &data_ov010_0212acf0);
     u32 v2 = (u16) (b << 8 >> 16) << 16;
@@ -554,6 +554,10 @@ void func_ov090_0217ef74(void) {
     func_ov090_0217ec44();
     func_ov090_0217ee30();
 }
+
+inline UnkStruct_020391e8::UnkStruct_020391e8() {}
+
+inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
