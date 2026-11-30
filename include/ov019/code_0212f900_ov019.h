@@ -71,7 +71,9 @@ public:
     virtual void func_ov000_0209cbf8();
     virtual void func_ov000_0209cac4();
     virtual void func_ov000_0209cac0();
+    BOOL func_ov019_02134ad0();
     virtual BOOL func_v3();
+    virtual BOOL func_v9();
     virtual void func_v12();
     virtual BOOL func_v20();
     virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
@@ -135,7 +137,7 @@ public:
     /* 754 */ Unk0213746cFn mUnk_754;
     /* 75c */ Unk0213746cFn mUnk_75c;
     /* 764 */ Unk020abcfc mUnk_764;
-    /* 7d0 */ u8 pad_7d0[0x7ec - 0x7d0];
+    /* 7d0 */ Unk020ab18cA mUnk_7d0;
     /* 7ec */ s32 mUnk_7ec;
     /* 7f0 */ UnkStruct_020391e8 mUnk_7f0;
     /* 7fc */ UnkStruct_02039208 mUnk_7fc;
