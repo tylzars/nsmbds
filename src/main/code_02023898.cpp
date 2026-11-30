@@ -185,8 +185,6 @@ BOOL func_02023acc(void) {
 
 UnkStruct_0203d054::~UnkStruct_0203d054() {}
 
-UnkStruct_0203d054::UnkStruct_0203d054() {}
-
 UnkStruct_02023a8c::~UnkStruct_02023a8c() {}
 
 UnkStruct_02023a8c::UnkStruct_02023a8c() {}

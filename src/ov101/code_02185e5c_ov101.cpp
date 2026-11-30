@@ -13,8 +13,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 void UnkStruct_02186a00::func_ov101_02185e5c() {
     Unk020a47a0 *const a = &data_ov101_02187410;
     mUnk_138 = (s32) ((s64) a->mUnk_04 * mUnk_f0 + 0x800 >> 12);

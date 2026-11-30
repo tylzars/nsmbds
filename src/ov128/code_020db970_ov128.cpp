@@ -1,7 +1,5 @@
 #include "ov128/code_020db970_ov128.h"
 
-
-
 void func_ov128_020db970(UnkStruct_020db4a4 *a) {
     s32 v1;
     s16 v2;
@@ -537,8 +535,6 @@ BOOL UnkStruct_020db3bc::func_ov128_020dc9c4() {
     mUnk_440e = 0;
     return 1;
 }
-
-inline UnkStruct_020db3bc::UnkStruct_020db3bc() {}
 
 UnkStruct_020db3bc *func_ov128_020dcaf4(void) {
     return new UnkStruct_020db3bc();

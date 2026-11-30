@@ -9,8 +9,6 @@
 #include "main/code_020204d0.h"
 #include "code_02043380.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_021799c0::~UnkStruct_021799c0() {}
 
 BOOL UnkStruct_021799c0::func_v3() {

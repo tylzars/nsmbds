@@ -1,7 +1,5 @@
 #include "ov010/code_020db4c0.h"
 
-
-
 static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
     return a == b;
 }
@@ -9,12 +7,6 @@ static inline BOOL func_ov010_020db664_inline(s32 a, s32 b) {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
-
-inline UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
 BOOL func_ov010_020db4c0(void) {
     func_ov010_020db1e0(0xc70b0596);
@@ -434,8 +426,6 @@ BOOL func_ov010_020dc7c4(void) {
     func_ov010_020f966c();
     return 1;
 }
-
-UnkStruct_02125c9c::~UnkStruct_02125c9c() {}
 
 BOOL UnkStruct_02125c9c::func_ov010_020dc90c() {
     mUnk_4bc.func_ov000_020ab350();

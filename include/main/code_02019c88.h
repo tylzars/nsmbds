@@ -46,7 +46,7 @@ public:
 
 class UnkStruct_02019c88 : public UnkStruct_0201a524 {
 public:
-    virtual ~UnkStruct_02019c88();
+    virtual ~UnkStruct_02019c88() {}
     virtual s32 func_v2();
     void func_02019d20();
     void func_02019e18();

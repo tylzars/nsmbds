@@ -9,15 +9,11 @@
 #include "code_02043380.h"
 #include "code_0205a094.h"
 
-
-
 static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
     return a == b;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0217ec9c::func_ov086_0217e3c4(s32 a) {
     if (mUnk_4e8 == 0) {

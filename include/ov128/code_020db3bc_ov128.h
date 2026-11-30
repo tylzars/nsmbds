@@ -10,7 +10,7 @@ extern s32 data_ov128_020ff9b4[];
 
 class UnkStruct_020db3bc : public UnkStruct_020bbd50 {
 public:
-    UnkStruct_020db3bc();
+    UnkStruct_020db3bc() {}
     virtual ~UnkStruct_020db3bc();
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();

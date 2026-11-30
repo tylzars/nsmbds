@@ -1,14 +1,8 @@
 #include "ov010/code_020e8168.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_0201ff20::~UnkStruct_0201ff20() {}
 
 static inline Vec3 *func_ov010_020e8168_inline(UnkStruct_02039208 *p) {
     return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;

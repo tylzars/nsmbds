@@ -7,10 +7,7 @@
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
 
-
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_02189884::~UnkStruct_02189884() {}
 

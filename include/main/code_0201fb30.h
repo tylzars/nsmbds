@@ -21,14 +21,12 @@ struct Unk0202004c {
     /* 0c */ s32 mUnk_0c;
 };
 
-
 struct Unk02020608;
-
 
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
 public:
     UnkStruct_0201ff20();
-    virtual ~UnkStruct_0201ff20();
+    virtual ~UnkStruct_0201ff20() {}
     virtual void func_0201ff68(s32 a);
     virtual void func_0201ff70(s32 a);
     virtual BOOL func_0201ff80();

@@ -1,12 +1,6 @@
 #include "ov049/code_02146c60_ov049.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 // non-matching: size: ldrh [r4, #16] in r8, not r5 and ldrh [r4, #18] in r7, not lr; the lsr at +0x3c writes r9, not
 // r2; extra mov r0, r4 after the lsr r4, r2, #16 in the loop; size 0x1a8 vs 0x1a4

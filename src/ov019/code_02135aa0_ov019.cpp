@@ -1,7 +1,5 @@
 #include "ov019/code_02135aa0_ov019.h"
 
-
-
 static inline BOOL func_ov019_02135ff4_inline(s32 a, s32 b) {
     if (a == b) {
         return TRUE;
@@ -17,8 +15,6 @@ static inline s32 func_ov019_02135bf4_inline(s32 a) {
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 void UnkStruct_0213746c::func_ov019_02135aa0() {
     if (mUnk_8b0 == 0) {

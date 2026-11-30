@@ -1,10 +1,6 @@
 #include "ov010/code_020df9f8.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_021261d4::func_ov010_020df9f8() {
     if (mUnk_473 == 0) {

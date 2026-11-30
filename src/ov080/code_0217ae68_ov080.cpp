@@ -12,8 +12,6 @@
 #include "code_01ffef50.h"
 #include "code_02043380.h"
 
-
-
 static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
     if (a == b) {
         return TRUE;
@@ -22,8 +20,6 @@ static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *a, Unk021799c0Fn *b
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_ov080_021799c0::func_ov080_0217ae68(s32 a) {
     if (mUnk_605 == 0) {

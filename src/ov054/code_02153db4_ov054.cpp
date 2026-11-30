@@ -1,10 +1,6 @@
 #include "ov054/code_02153db4_ov054.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 Unk0216d030Fn data_ov054_02171740 = &UnkStruct_0216d030::func_ov054_02154b44;
 Unk0216d030Fn data_ov054_02171748 = &UnkStruct_0216d030::func_ov054_02154918;

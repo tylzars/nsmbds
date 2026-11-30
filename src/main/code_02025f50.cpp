@@ -1,7 +1,5 @@
 #include "main/code_02025f50.h"
 
-inline UnkStruct_0203d054::UnkStruct_0203d054() {}
-
 inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
     mUnk_04 = 0x1000;
     mUnk_08 = 0;

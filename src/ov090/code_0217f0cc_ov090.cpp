@@ -11,15 +11,9 @@
 #include "code_01ffe660.h"
 #include "code_02061d7c.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 inline UnkStruct_02184c9c::~UnkStruct_02184c9c() {}
 

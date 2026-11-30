@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_0213d88c::~UnkStruct_0213d88c() {}
 
 BOOL UnkStruct_0213d88c::func_v21() {

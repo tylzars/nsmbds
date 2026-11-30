@@ -5,7 +5,7 @@
 
 class UnkStruct_0203d054 {
 public:
-    UnkStruct_0203d054();
+    UnkStruct_0203d054() {}
     virtual ~UnkStruct_0203d054();
 };
 

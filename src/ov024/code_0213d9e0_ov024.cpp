@@ -1,10 +1,6 @@
 #include "ov024/code_0213d9e0_ov024.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0213f6f0::func_v3() {
     return TRUE;

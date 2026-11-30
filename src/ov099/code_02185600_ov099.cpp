@@ -9,9 +9,6 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_02186384::~UnkStruct_02186384() {}
 
 BOOL func_ov099_021856e8() {

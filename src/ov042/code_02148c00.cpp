@@ -1,10 +1,6 @@
 #include "ov042/code_02148c00.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 Unk0214929cFn data_ov042_02152828 = &UnkStruct_0214929c::func_ov042_02149af0;
 
@@ -21,8 +17,6 @@ UnkStruct_02148fb0 *func_ov042_02149228() {
 }
 
 UnkStruct_02149254::~UnkStruct_02149254() {}
-
-UnkStruct_0214929c::~UnkStruct_0214929c() {}
 
 Unk0204ccec *func_ov042_021493e4(UnkStruct_02039208 *a, u32 b) {
     func_02012398(0x68, (Unk02012038 *) a);

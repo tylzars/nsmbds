@@ -15,11 +15,7 @@
 #include "code_02043380.h"
 #include "code_0205a094.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0217babc::~UnkStruct_0217babc() {}
 

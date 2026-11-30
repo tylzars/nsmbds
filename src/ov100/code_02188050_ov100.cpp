@@ -7,12 +7,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_01ffef50.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_021897a0::~UnkStruct_021897a0() {}
 
 Unk021897a0Fn data_ov100_021899c8 = &UnkStruct_021897a0::func_ov100_0218871c;
 Unk021897a0Fn data_ov100_021899c0 = &UnkStruct_021897a0::func_ov100_02188050;

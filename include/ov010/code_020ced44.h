@@ -15,7 +15,7 @@
 class UnkStruct_020cee6c : public UnkStruct_020986e0 {
 public:
     UnkStruct_020cee6c() {}
-    virtual ~UnkStruct_020cee6c();
+    virtual ~UnkStruct_020cee6c() {}
     void func_ov010_020cee6c();
     void func_ov010_020ceec8();
     void func_ov010_020cef38(u32 a);

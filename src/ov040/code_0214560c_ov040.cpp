@@ -4,8 +4,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 // non-matching: frame, order: sub sp, sp, #16 and a at [sp] .. [sp, #12] vs sub sp, sp, #32 and a at [sp, #16] .. [sp,
 // #28]; add sp, sp, #16 vs add sp, sp, #32; 8 words differ (first +0x4)
 BOOL UnkStruct_021469c4::func_ov040_0214560c() {

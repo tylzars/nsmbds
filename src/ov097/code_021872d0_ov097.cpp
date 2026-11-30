@@ -8,11 +8,7 @@
 #include "main/code_0200aed8.h"
 #include "main/code_0200bed4.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_02019c18::UnkStruct_02019c18() {
     ((UnkStruct_020391e8 *) &mUnk_28)->UnkStruct_020391e8::~UnkStruct_020391e8();

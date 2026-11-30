@@ -1,9 +1,5 @@
 #include "ov020/code_02131394_ov020.h"
 
-
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov020_021316a8_inline(s32 a, s32 b) {

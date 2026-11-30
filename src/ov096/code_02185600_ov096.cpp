@@ -1,9 +1,5 @@
 #include "ov096/code_02185600_ov096.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_02019c88::~UnkStruct_02019c88() {}
-
 UnkStruct_02187ef4::~UnkStruct_02187ef4() {}
 
 UnkStruct_02185938::~UnkStruct_02185938() {}

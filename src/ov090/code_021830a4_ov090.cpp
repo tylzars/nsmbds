@@ -8,10 +8,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
-
 // non-matching: frame, regs, order: sub sp, sp, #4 vs #12 (add sp, sp, #4 vs #12); v1 in r0 vs r5, v3 in r4 vs r2, v4
 // in r5 vs r4; mov r2, r4 before the call vs none; no asr r0, r5, #1 and add r0, r0, #57344 after the call vs both
 // there; ldr r0, [r7, #1796] twice vs ldr r1, [r7, #1796] once; 14 words differ (first +0x4)

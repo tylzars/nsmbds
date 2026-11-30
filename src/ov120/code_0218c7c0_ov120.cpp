@@ -12,9 +12,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_0218df24::~UnkStruct_0218df24() {
     func_ov000_020a484c(mUnk_538);
     func_ov000_020a484c(mUnk_488);

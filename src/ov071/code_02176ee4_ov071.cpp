@@ -16,13 +16,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02003bf8.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_02179398::~UnkStruct_02179398() {}
 
 static inline BOOL func_ov071_021772e4_inline(UnkStruct_020986e0 *a) {
     return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;

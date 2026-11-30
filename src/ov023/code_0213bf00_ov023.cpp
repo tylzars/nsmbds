@@ -1,7 +1,5 @@
 #include "ov023/code_0213bf00_ov023.h"
 
-
-
 static inline BOOL func_ov023_0213c1bc_inline(s32 a, s32 b) {
     if (a == b) {
         return TRUE;
@@ -24,8 +22,6 @@ static inline BOOL func_ov023_0213c1bc_inlineC(Unk02020608 *a) {
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0213ec04::~UnkStruct_0213ec04() {}
 

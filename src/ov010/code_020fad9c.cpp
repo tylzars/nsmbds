@@ -1,7 +1,5 @@
 #include "ov010/code_020fad9c.h"
 
-inline UnkStruct_0201ff20::~UnkStruct_0201ff20() {}
-
 static inline BOOL func_ov010_020fba20_inline(void) {
     return (data_02089506[data_02085a7c] & 8) == 0;
 }

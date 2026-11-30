@@ -10,11 +10,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_02179194::~UnkStruct_02179194() {}
 

@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_0214539c::~UnkStruct_0214539c() {}
 
 // non-matching: str r1, [sp, #16] at +0x40 before ldrh r1, [r4, #164] and strh r1, [sp, #24], not after them with ldrh

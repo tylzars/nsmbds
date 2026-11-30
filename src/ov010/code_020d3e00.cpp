@@ -1,14 +1,6 @@
 #include "ov010/code_020d3e00.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
-
-inline UnkStruct_020d0be4::~UnkStruct_020d0be4() {}
 
 void UnkStruct_020d0be4::func_ov010_020d3e00() {
     UnkStruct_02039208 a;

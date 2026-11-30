@@ -2,8 +2,6 @@
 #include "main/code_0200da60.h"
 #include "code_02046644.h"
 
-
-
 void UnkStruct_020dbc74::func_ov129_020ddc4c(s32 a) {
     s32 v1 = mUnk_0210[a].mUnk_0c;
     mUnk_0210[a].mUnk_04 += v1;
@@ -527,8 +525,6 @@ BOOL UnkStruct_020dbc74::func_ov129_020debb8() {
 UnkStruct_020dbc74 *func_ov129_020deec4(void) {
     return new UnkStruct_020dbc74();
 }
-
-inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 UnkStruct_020def04::~UnkStruct_020def04() {}
 

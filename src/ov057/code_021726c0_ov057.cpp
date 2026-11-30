@@ -1,10 +1,6 @@
 #include "ov057/code_021726c0_ov057.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline void func_ov057_02173248_inline(UnkStruct_02039208 *a, const Unk02039208A &b) {
     VEC_Subtract((Vec3 *) (Unk02039208A *) a, (Vec3 *) &b, (Vec3 *) (Unk02039208A *) a);

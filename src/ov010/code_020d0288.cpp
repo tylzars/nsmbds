@@ -1,10 +1,6 @@
 #include "ov010/code_020d0288.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 void UnkStruct_020cf544::func_ov010_020d0288() {
     UnkStruct_02039208 a;
@@ -233,10 +229,6 @@ void UnkStruct_02098c78::func_ov010_020d0984(UnkStruct_02098c78 *b) {
 UnkStruct_020cf544 *func_ov010_020d0aac(void) {
     return new UnkStruct_020cf544();
 }
-
-UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
-
-UnkStruct_020d0be4::~UnkStruct_020d0be4() {}
 
 Unk0204ccec *func_ov010_020d0cec(UnkStruct_02039208 *a) {
     return func_ov000_020a0b64(0x1f, 0x12, a, 0, 0, 0);

@@ -554,10 +554,4 @@ void func_ov090_0217ef74(void) {
     func_ov090_0217ee30();
 }
 
-
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
-
 UnkStruct_02184c9c::~UnkStruct_02184c9c() {}

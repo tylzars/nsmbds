@@ -11,8 +11,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_021526e0::~UnkStruct_021526e0() {}
 
 Unk0204ccec *func_ov042_0214e420(UnkStruct_02039208 *a, u32 b) {

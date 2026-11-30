@@ -6,10 +6,7 @@
 #include "main/code_02009560.h"
 #include "code_01ff9010.h"
 
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_021854d4::~UnkStruct_021854d4() {
     mUnk_480.mUnk_14[0].func_0201c01c();

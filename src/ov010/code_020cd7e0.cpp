@@ -1,10 +1,6 @@
 #include "ov010/code_020cd7e0.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
@@ -412,8 +408,6 @@ s32 UnkStruct_020ce794::func_ov010_020ce7f4() {
 UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();
 }
-
-UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
 
 // non-matching: str r1, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r1, not after them with the
 // loads into r3, r2 and r2; ldr r1, [r4] before the first virtual call and after mov r0, r4 before the last, not ldr

@@ -1,12 +1,6 @@
 #include "ov107/code_021899e0_ov107.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_02019c88::~UnkStruct_02019c88() {}
 
 UnkStruct_0218a710::~UnkStruct_0218a710() {}
 

@@ -688,13 +688,13 @@ public:
 
 class UnkStruct_021256bc : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_021256bc();
+    virtual ~UnkStruct_021256bc() {}
     virtual BOOL func_ov010_020dae94();
 };
 
 class UnkStruct_021257d0 : public UnkStruct_021256bc {
 public:
-    virtual ~UnkStruct_021257d0();
+    virtual ~UnkStruct_021257d0() {}
     virtual BOOL func_ov010_020db4a8();
 
     /* 3f4 */ UnkStruct_020daf10 mUnk_3f4;

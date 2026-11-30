@@ -1,12 +1,6 @@
 #include "ov054/code_02167afc_ov054.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-UnkStruct_0217084c::~UnkStruct_0217084c() {}
 
 BOOL UnkStruct_0217084c::func_v3() {
     return 1;

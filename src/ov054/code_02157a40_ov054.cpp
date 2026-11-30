@@ -1,10 +1,6 @@
 #include "ov054/code_02157a40_ov054.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 Unk0216d774Fn data_ov054_02171790 = &UnkStruct_0216d774::func_ov054_02158150;
 Unk0216d774Fn data_ov054_02171788 = &UnkStruct_0216d774::func_ov054_02157fc4;
@@ -288,8 +284,6 @@ BOOL UnkStruct_0216d774::func_ov054_021584e8(Unk0216d774Fn *a) {
 UnkStruct_0216d774 *func_ov054_02158574(void) {
     return new UnkStruct_0216d774;
 }
-
-UnkStruct_0216d9f4::~UnkStruct_0216d9f4() {}
 
 BOOL UnkStruct_0216d9f4::func_v3() {
     mUnk_420.func_ov000_020ab350();

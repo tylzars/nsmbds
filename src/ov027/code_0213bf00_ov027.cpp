@@ -1,14 +1,10 @@
 #include "ov027/code_0213bf00_ov027.h"
 
-
-
 static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b) {
     return *a == b;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0213cd2c::~UnkStruct_0213cd2c() {}
 

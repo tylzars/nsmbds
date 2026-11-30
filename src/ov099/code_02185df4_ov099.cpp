@@ -9,9 +9,6 @@ Unk021864e4Fn data_ov099_02186634[4] = {
     &UnkStruct_021864e4::func_ov099_021860a4, &UnkStruct_021864e4::func_ov099_0218602c,
     &UnkStruct_021864e4::func_ov099_02185fdc, &UnkStruct_021864e4::func_ov099_02185f5c};
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_021864e4::~UnkStruct_021864e4() {}
 
 BOOL func_ov099_02185eb4() {

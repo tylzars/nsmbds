@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_0212748c::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;

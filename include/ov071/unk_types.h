@@ -110,7 +110,7 @@ typedef BOOL (UnkStruct_02179398::*Unk02179398Fn)();
 
 class UnkStruct_02179398 : public UnkStruct_020cee34 {
 public:
-    virtual ~UnkStruct_02179398();
+    virtual ~UnkStruct_02179398() {}
     BOOL func_ov071_02175d38();
     virtual BOOL func_ov010_020ceae0();
     virtual BOOL func_v15();

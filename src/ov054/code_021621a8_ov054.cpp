@@ -1,10 +1,6 @@
 #include "ov054/code_021621a8_ov054.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0216ff78::func_ov054_021621a8() {
     if (func_v13(0x80, data_0208b720) == 0) {

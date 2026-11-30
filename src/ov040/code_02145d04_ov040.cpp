@@ -1,10 +1,6 @@
 #include "ov040/code_02145d04_ov040.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_021469c4::func_ov040_02145d04(u32 a) {
     func_ov000_020af30c(data_ov000_020cad40, mUnk_4b8.mUnk_04 >> 12, -mUnk_4b8.mUnk_08 >> 12, 0, 0);

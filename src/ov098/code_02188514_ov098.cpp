@@ -4,10 +4,6 @@
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
 
-
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 // non-matching: frame, regs, order: push {r4, lr} vs push {r4, r5, r6, lr}; v2 in r0 vs r3 and the reload of [sp, #24]
 // into r2 vs r0; ldr lr, [pc, #680] vs ldr ip; add ip, sp, #76 at +0x6c vs add r5, sp, #64 and add lr, sp, #76, both
 // before str r0, [r4, #1920]; 54 words differ (first +0x0)

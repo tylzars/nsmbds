@@ -15,11 +15,7 @@
 #include "code_01ffbcac.h"
 #include "code_01ffef50.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0217b728::~UnkStruct_0217b728() {}
 

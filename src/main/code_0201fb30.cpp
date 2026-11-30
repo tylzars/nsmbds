@@ -268,9 +268,6 @@ void UnkStruct_0201ff20::func_0201ff68(s32 a) {
     mUnk_5c.mUnk_04 = a;
 }
 
-UnkStruct_0201ff20::~UnkStruct_0201ff20() {
-}
-
 void UnkStruct_0201fe74::func_0201feb8() {
     s32 n;
 

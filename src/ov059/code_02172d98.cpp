@@ -1,10 +1,6 @@
 #include "ov059/code_02172d98.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline u16 func_ov059_02172d98_inline(s32 a, s32 b, s32 c) {
     s32 v1 = ((b - 31) * a) >> 16;

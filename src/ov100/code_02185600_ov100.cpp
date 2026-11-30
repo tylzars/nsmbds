@@ -3,8 +3,6 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_02188fe8::func_v3() {
     if (mUnk_478 != 0) {
         UnkStruct_020030e8 *v1 = mUnk_46c;
@@ -95,8 +93,6 @@ void UnkStruct_02188fe8::func_ov100_02185828(Unk02188e4cA *a, UnkStruct_020030e8
 }
 
 UnkStruct_02188fe8::~UnkStruct_02188fe8() {}
-
-UnkStruct_021891cc::~UnkStruct_021891cc() {}
 
 BOOL UnkStruct_021891cc::func_v20() {
     func_ov100_021869fc(0);

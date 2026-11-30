@@ -1,12 +1,6 @@
 #include "ov042/code_02149f0c.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_0214929c::~UnkStruct_0214929c() {}
 
 BOOL UnkStruct_0214929c::func_ov042_02149f0c() {
     UnkStruct_0209a0f4 *r5;

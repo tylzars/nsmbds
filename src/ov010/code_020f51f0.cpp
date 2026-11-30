@@ -1,10 +1,6 @@
 #include "ov010/code_020f51f0.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_021270c8::func_ov010_020f51f0(s32 a) {
     s32 v1;

@@ -1,10 +1,6 @@
 #include "ov119/code_0218dafc_ov119.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0218e194::func_ov119_0218dafc() {
     UnkStruct_02039208 v1;

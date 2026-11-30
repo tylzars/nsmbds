@@ -15,8 +15,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_02179398::~UnkStruct_02179398() {}
-
 // non-matching: size, frame: `str r3, [sp, #60]` before the three ldrh/strh pairs vs after them, each pair through r3 vs ip, r4, r4;
 // [r5, #100] loaded into ip vs lr; `mov r3, #0` and `mov ip, r0` vs `mov ip, #0`, `orr r3, r4, ip` vs `orr r3, r4, r0`;
 // size 0x1d4 vs 0x1d0

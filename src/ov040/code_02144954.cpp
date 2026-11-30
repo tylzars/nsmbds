@@ -2,10 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
-
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
     return a == b;
 }

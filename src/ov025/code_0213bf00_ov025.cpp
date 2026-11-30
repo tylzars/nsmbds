@@ -1,10 +1,6 @@
 #include "ov025/code_0213bf00_ov025.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_021416c4::~UnkStruct_021416c4() {}
 

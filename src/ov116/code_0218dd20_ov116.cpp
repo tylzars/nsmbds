@@ -7,11 +7,7 @@
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-
 
 static inline BOOL func_ov116_0218ec28_inline(UnkStruct_0209a0f4B *a) {
     return data_0208b350[a->mUnk_11e] != 0;

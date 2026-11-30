@@ -7,13 +7,7 @@
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_021891cc::~UnkStruct_021891cc() {}
 
 UnkStruct_021892ec::~UnkStruct_021892ec() {}
 
@@ -239,8 +233,6 @@ BOOL func_ov100_02187a88(void) {
 UnkStruct_02189664 *func_ov100_02187abc(void) {
     return new UnkStruct_02189664();
 }
-
-UnkStruct_021897a0::~UnkStruct_021897a0() {}
 
 BOOL UnkStruct_021897a0::func_v3() {
     return TRUE;

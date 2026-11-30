@@ -412,8 +412,6 @@ UnkStruct_020b9698::UnkStruct_020b9698() {
     mUnk_7c = 0;
 }
 
-UnkStruct_020b979c::~UnkStruct_020b979c() {}
-
 void UnkStruct_020b9698::func_ov129_020b97fc() {
     void *p = func_020087f0(0xcd00);
     data_0208b590 = data_0208b590 | 8;

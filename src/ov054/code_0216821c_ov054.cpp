@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_0217084c::func_ov054_0216821c() {
     s8 v1 = mUnk_41a;
     if (v1 == 0) {

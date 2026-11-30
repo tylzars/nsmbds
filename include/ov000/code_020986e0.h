@@ -217,7 +217,7 @@ public:
 class UnkStruct_020986e0 : public UnkStruct_020a11a8 {
 public:
     UnkStruct_020986e0();
-    virtual ~UnkStruct_020986e0();
+    virtual ~UnkStruct_020986e0() {}
     virtual void func_ov000_020994f8();
     virtual void func_ov000_02098f7c();
     virtual void func_ov000_02098e7c(UnkStruct_020986e0 *a);

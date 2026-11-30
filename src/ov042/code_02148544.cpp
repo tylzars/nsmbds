@@ -3,8 +3,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 Unk02151d88Fn data_ov042_02152820 = &UnkStruct_02151d88::func_ov042_02148544;
 Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::func_v23;
 

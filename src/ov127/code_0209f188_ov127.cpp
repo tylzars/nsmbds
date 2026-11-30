@@ -6,8 +6,6 @@ inline UnkStruct_02003080::UnkStruct_02003080() {
     mUnk_0c = 0;
 }
 
-inline UnkStruct_02003080::~UnkStruct_02003080() {}
-
 void UnkStruct_0209f188::func_ov127_0209f188() {
     MtxFx43 m;
     func_ov130_021379bc(&mUnk_40, &m);

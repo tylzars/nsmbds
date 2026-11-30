@@ -1,10 +1,6 @@
 #include "ov060/code_021726c0_ov060.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 // non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr
 // r1, [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip,

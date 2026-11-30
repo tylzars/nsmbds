@@ -2,10 +2,6 @@
 #include "ov118/code_0218eef8_ov118.h"
 #include "main/code_02013c00.h"
 
-
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 void UnkStruct_02190048::func_ov118_0218f258() {
     u32 v8 = mUnk_12ec;
     s32 v7;

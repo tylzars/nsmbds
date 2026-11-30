@@ -1,10 +1,6 @@
 #include "ov010/code_020d775c.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 void UnkStruct_02124f7c::func_ov010_020d775c(u32 a) {
     mUnk_44c.mUnk_08 = (a & 0x30000) << 2;

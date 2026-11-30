@@ -14,11 +14,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02022a50.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline BOOL func_ov070_0217606c_inline(UnkStruct_020986e0 *a) {
     return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;

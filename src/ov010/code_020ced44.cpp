@@ -1,12 +1,6 @@
 #include "ov010/code_020ced44.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020cee6c::~UnkStruct_020cee6c() {}
 
 UnkStruct_020cee34::~UnkStruct_020cee34() {}
 

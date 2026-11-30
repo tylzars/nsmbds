@@ -1,10 +1,6 @@
 #include "ov023/code_0213d2c0_ov023.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
     u32 b;

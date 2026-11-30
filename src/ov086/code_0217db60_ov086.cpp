@@ -6,8 +6,6 @@
 #include "code_0204430c.h"
 #include "code_02061d7c.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_02003080::UnkStruct_02003080() {
@@ -15,12 +13,6 @@ inline UnkStruct_02003080::UnkStruct_02003080() {
     mUnk_08 = 0x1000;
     mUnk_0c = 0x1000;
 }
-
-inline UnkStruct_02003080::~UnkStruct_02003080() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
 
 UnkStruct_0217eb74::~UnkStruct_0217eb74() {}
 

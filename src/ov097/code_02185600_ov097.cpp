@@ -6,9 +6,6 @@
 #include "main/code_02009560.h"
 #include "main/code_02021108.h"
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_02188844::~UnkStruct_02188844() {}
 
 Unk02188844Fn data_ov097_02188bc0[4] = {

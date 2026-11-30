@@ -1,10 +1,6 @@
 #include "ov010/code_020f7b4c.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline void func_ov010_020f5d4c_inline(Unk020daf10A *a) {
     reg_G3_TEXIMAGE_PARAM = a->mUnk_00;

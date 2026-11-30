@@ -1,7 +1,5 @@
 #include "ov050/code_021481d4.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_021483c4::func_v15() {
     void *v1 = func_02009cb4(0x5bc);
     void *v2 = func_02009cb4(0x5bb);

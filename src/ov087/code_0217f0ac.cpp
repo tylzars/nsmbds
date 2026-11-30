@@ -8,11 +8,7 @@
 #include "main/code_02015590.h"
 #include "code_0205a094.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline BOOL func_ov087_0217f388_inline(s32 a, s32 b) {
     return a == b;

@@ -4,8 +4,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 // non-matching: regs, order: this in r5 vs r6, i in r4 vs r5, the constant 1 in r6 vs r7, the base for mUnk_bdc[i] in
 // r9 vs r4, the address of mUnk_3204[v2] in r7 vs r9; from +0x888 the loads of data_ov119_0218e138, mUnk_3530[i] and
 // mUnk_3034[i].mUnk_04 are in a different order; 158 words differ (first +0x8)

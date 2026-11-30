@@ -1,10 +1,6 @@
 #include "ov054/code_02169a28_ov054.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-UnkStruct_02169a28::~UnkStruct_02169a28() {}
 
 BOOL UnkStruct_02169a28::func_v3() {
     mUnk_4e8.func_ov000_020ab350();

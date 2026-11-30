@@ -10,11 +10,7 @@
 #include "code_020459ac.h"
 #include "code_01ffef50.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 // non-matching: size: strb r1 for mUnk_4d4 before the mUnk_4dc and mUnk_4d2 stores and cmp r2, #5 before the mUnk_4d2
 // store; movge r2, r0 vs movge r2, #0; moveq r0, #1 before strbeq r0 for mUnk_4dc vs strbeq r1 with no moveq; size
@@ -642,8 +638,6 @@ BOOL UnkStruct_0218f564::func_ov123_0218ef60(Unk0218f564Fn *a) {
 UnkStruct_0218f564 *func_ov123_0218efec(void) {
     return new UnkStruct_0218f564();
 }
-
-UnkStruct_0218f678::~UnkStruct_0218f678() {}
 
 Unk0218f564Fn data_ov123_0218f820 = &UnkStruct_0218f564::func_ov123_0218e8f4;
 Unk0218f564Fn data_ov123_0218f7f8 = &UnkStruct_0218f564::func_ov123_0218e850;

@@ -3,9 +3,6 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_02190048::~UnkStruct_02190048() {}
 
 BOOL UnkStruct_02190048::func_v3() {

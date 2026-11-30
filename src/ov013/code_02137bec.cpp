@@ -1,10 +1,6 @@
 #include "ov013/code_02137bec.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_021388a8::UnkStruct_021388a8() {
     func_ov000_020a4868(mUnk_aec);

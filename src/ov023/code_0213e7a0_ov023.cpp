@@ -1,7 +1,5 @@
 #include "ov023/code_0213e7a0_ov023.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_0213ed58::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4fe), 0, 0) == 0) {
         return FALSE;

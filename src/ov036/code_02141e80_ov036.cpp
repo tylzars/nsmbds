@@ -6,8 +6,6 @@ static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_02143784::~UnkStruct_02143784() {}
 
 BOOL UnkStruct_02143784::func_v20() {

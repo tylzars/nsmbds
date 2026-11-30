@@ -22,8 +22,6 @@ static inline void func_ov080_0217c32c_inline(UnkStruct_0217bff0 *a, u32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_0217bff0::func_ov080_0217c32c() {
     s8 v1 = mUnk_4d9;
     if (v1 == 0) {

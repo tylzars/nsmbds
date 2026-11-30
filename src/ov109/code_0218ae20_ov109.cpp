@@ -11,11 +11,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-
-
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_0218ba40::func_ov109_0218ae20() {
     if (mUnk_494 == 0) {

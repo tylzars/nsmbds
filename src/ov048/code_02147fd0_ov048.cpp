@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
     if (mUnk_4d8 == 0) {
         mUnk_4d8 = mUnk_4d8 + 1;

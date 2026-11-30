@@ -97,7 +97,7 @@ public:
 class UnkStruct_02003080 {
 public:
     UnkStruct_02003080();
-    virtual ~UnkStruct_02003080();
+    virtual ~UnkStruct_02003080() {}
 
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;

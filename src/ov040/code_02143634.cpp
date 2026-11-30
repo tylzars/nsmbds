@@ -1,11 +1,7 @@
 #include "ov040/code_02143634.h"
 #include "ov040/code_02144954.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_02146734::func_ov040_02143634() {
     s32 s = mUnk_53a;

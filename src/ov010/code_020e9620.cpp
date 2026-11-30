@@ -1,12 +1,8 @@
 #include "ov010/code_020e9620.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_02126d18::~UnkStruct_02126d18() {}
 

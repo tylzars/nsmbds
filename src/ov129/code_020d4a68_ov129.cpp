@@ -1,7 +1,5 @@
 #include "ov129/code_020d4a68_ov129.h"
 
-
-
 void UnkStruct_020d3018::func_ov129_020d4a68() {
     if (mUnk_676 != 0) {
         return;
@@ -221,8 +219,6 @@ BOOL UnkStruct_020d3018::func_ov129_020d4ea4() {
 UnkStruct_020d3018 *func_ov129_020d51d8(void) {
     return new UnkStruct_020d3018();
 }
-
-inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
 
 UnkStruct_020d9000::~UnkStruct_020d9000() {}
 

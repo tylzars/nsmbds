@@ -4,8 +4,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 static inline BOOL func_ov046_02148178_inline(Unk02020608 *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }

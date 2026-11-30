@@ -14,11 +14,7 @@
 #include "code_020459ac.h"
 #include "code_0205a094.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 static inline BOOL func_ov082_02179f7c_inline(s32 a, s32 b) {
     return a == b;

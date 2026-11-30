@@ -387,5 +387,3 @@ s32 UnkStruct_02019c88::func_v2() {
     return mUnk_64[0];
 }
 
-UnkStruct_02019c88::~UnkStruct_02019c88() {
-}

@@ -1,7 +1,5 @@
 #include "ov000/code_020986e0.h"
 
-
-
 void UnkStruct_02098c78::func_ov000_0209997c(UnkStruct_02098c78 *a) {
     UnkStruct_020986e0 *p = mUnk_04;
     u8 r;
@@ -636,4 +634,3 @@ u16 *func_ov000_02098788(u32 a) {
     return &data_ov000_020c5010[a];
 }
 
-UnkStruct_020986e0::~UnkStruct_020986e0() {}

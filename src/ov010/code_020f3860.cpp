@@ -1,7 +1,5 @@
 #include "ov010/code_020f3860.h"
 
-
-
 BOOL UnkStruct_020ea010::func_ov010_020f3860(UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
     b->mUnk_04 += 0x10000;
     b->mUnk_08 -= 0x10000;
@@ -531,8 +529,6 @@ s32 func_ov010_020f4984(s32 a, s32 b) {
     }
     return v2;
 }
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_021270c8::~UnkStruct_021270c8() {}
 

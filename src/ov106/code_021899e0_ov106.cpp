@@ -16,11 +16,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
-
 void UnkStruct_021899e0::func_ov106_021899e0(UnkStruct_02039208 *a, s32 b, s32 c) {
     s32 v1 = a->mUnk_0c;
     s32 v2 = a->mUnk_08;

@@ -1,11 +1,7 @@
 #include "ov035/code_02141e80_ov035.h"
 #include "ov000/code_0209c590.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_02143c2c::func_ov035_0214332c() {
     if (func_v13(0x80, data_0208b720) == 0) {

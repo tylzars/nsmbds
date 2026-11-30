@@ -1,14 +1,10 @@
 #include "ov018/code_0212f900_ov018.h"
 
-
-
 static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
     return *a == *b;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0213250c::~UnkStruct_0213250c() {}
 

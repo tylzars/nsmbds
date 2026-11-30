@@ -2,8 +2,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 // non-matching: order: the bl at +0x74 reaches _ZN18UnkStruct_02018f28D1Ev, not func_02018f58; 0 words differ
 UnkStruct_02148b1c::~UnkStruct_02148b1c() {}
 

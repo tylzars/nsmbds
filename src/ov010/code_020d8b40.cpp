@@ -1,7 +1,5 @@
 #include "ov010/code_020d8b40.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_02125228::func_ov010_020d8b40() {
@@ -592,9 +590,5 @@ BOOL UnkStruct_02125228::func_ov010_020d9dcc(Unk02125228Fn *a) {
 UnkStruct_02125228 *func_ov010_020d9e58(void) {
     return new UnkStruct_02125228();
 }
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
 
 UnkStruct_02125368::~UnkStruct_02125368() {}

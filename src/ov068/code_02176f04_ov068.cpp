@@ -8,11 +8,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
     s8 v1 = mUnk_582;

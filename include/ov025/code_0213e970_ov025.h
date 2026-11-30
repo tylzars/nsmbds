@@ -6,7 +6,7 @@
 
 class UnkStruct_0213ee30 : public UnkStruct_0213cf84 {
 public:
-    UnkStruct_0213ee30();
+    UnkStruct_0213ee30() {}
     virtual ~UnkStruct_0213ee30();
 };
 

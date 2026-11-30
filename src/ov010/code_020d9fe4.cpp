@@ -1,12 +1,6 @@
 #include "ov010/code_020d9fe4.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
-inline UnkStruct_020ce83c::~UnkStruct_020ce83c() {}
 
 BOOL UnkStruct_02125368::func_ov010_020d9fe4() {
     mUnk_4a0.func_ov000_020ab350();
@@ -380,8 +374,6 @@ UnkStruct_021255a0::~UnkStruct_021255a0() {}
 // #780] and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
 UnkStruct_02125484::~UnkStruct_02125484() {}
 
-inline UnkStruct_021256bc::~UnkStruct_021256bc() {}
-
 // non-matching: 1 in lr with `stmfd sp!, {lr}`, `sub sp, sp, #4` and `ldmfd sp!, {pc}`, not in ip with `bx lr`; `and
 // ip, r2, #31`, `lsl r2, ip, #12` and `rsb r3, r2, #262144`, not `and r2, r2, #31` and `sub r3, r3, r2, lsl #12` after
 // `mov r3, #262144`; size 0x44 vs 0x38
@@ -489,8 +481,6 @@ BOOL UnkStruct_020daf10::func_ov010_020db1b4(u32 a) {
 Unk02022cb4 *func_ov010_020db1e0(u32 a) {
     return func_02009c64(a, 0);
 }
-
-UnkStruct_021257d0::~UnkStruct_021257d0() {}
 
 void UnkStruct_02132378::func_ov010_020db2f0() {
     mUnk_3f4.mUnk_34 = 0x1000;

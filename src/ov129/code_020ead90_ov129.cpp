@@ -29,8 +29,6 @@ Unk020ead90Fn data_ov129_02122064[7] = {
     &UnkStruct_020ead90::func_ov129_020eb320, &UnkStruct_020ead90::func_ov129_020eb290,
     &UnkStruct_020ead90::func_ov129_020eb180};
 
-inline UnkStruct_020b979c::~UnkStruct_020b979c() {}
-
 static inline BOOL func_ov129_020eba2c_inline(UnkStruct_020bc9b0 *a) {
     if (a->mUnk_00 < 0) {
         return 1;

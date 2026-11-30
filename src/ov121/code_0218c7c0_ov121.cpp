@@ -14,8 +14,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 UnkStruct_0218dfbc::~UnkStruct_0218dfbc() {}
 
 void UnkStruct_0218dfbc::func_ov000_0209d988() {}

@@ -1,10 +1,6 @@
 #include "ov013/code_0212f900.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 BOOL UnkStruct_021388a8::func_ov013_02130e34() {
     return func_020433f8((s16 *) &mUnk_ad2, -0x800, 0x400);

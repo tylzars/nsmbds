@@ -16,8 +16,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 // non-matching: regs, order: add r2, r5, r0 at +0x138 and array loads into r1 vs add r1, r5, r0 and loads into r2; ldr
 // r3, [r5, #104] after the str at +0x160 vs ldr r7 before it; mov r4, #32 vs mov r6, #32; add ip, ip, #1 and cmp ip,
 // #64 vs add r4, r4, #1 and cmp r4, #64; 43 words differ (first +0x138)

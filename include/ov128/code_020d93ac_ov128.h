@@ -64,7 +64,7 @@ extern Unk020db350Fn0 data_ov128_02106034[];
 
 class UnkStruct_020db350 : public UnkStruct_020bbd50 {
 public:
-    UnkStruct_020db350();
+    UnkStruct_020db350() {}
     virtual ~UnkStruct_020db350();
     virtual BOOL func_vd6();
     virtual BOOL func_vd9();

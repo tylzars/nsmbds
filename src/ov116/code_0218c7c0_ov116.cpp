@@ -15,8 +15,6 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 void UnkStruct_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     a->func_ov010_020f5d70(&data_ov010_0212acf0);

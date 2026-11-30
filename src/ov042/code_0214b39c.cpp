@@ -1,7 +1,5 @@
 #include "ov042/code_0214b39c.h"
 
-
-
 // non-matching: the VEC_Add arguments are formed with adds and a conditional addne #4 on the element address; the two
 // s16 updates and the mask of 1 << a are in a different order; r4 and r5 are swapped between the pointer to the s8
 // element and the shift result; 0x1c bytes smaller
@@ -163,8 +161,6 @@ BOOL UnkStruct_0214ab14::func_ov042_0214bbf8() {
 UnkStruct_0214ab14 *func_ov042_0214bc30() {
     return new UnkStruct_0214ab14();
 }
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0214bcec::~UnkStruct_0214bcec() {}
 

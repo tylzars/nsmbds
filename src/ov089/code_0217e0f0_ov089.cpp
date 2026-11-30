@@ -6,10 +6,7 @@
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 
-
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
-
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 UnkStruct_0217fbb4::~UnkStruct_0217fbb4() {}
 

@@ -3,8 +3,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
-
 BOOL UnkStruct_02146884::func_ov040_02144170() {
     s32 s = mUnk_560;
     if (s == 0) {
