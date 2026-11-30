@@ -61,6 +61,7 @@ struct Unk021872d0A {
 
 void func_ov010_020f5f90(UnkStruct_02018b68 *a, Unk020daf10H *b, u32 c, u32 d, u32 e);
 void func_ov010_020f5d4c(Unk020daf10H *a);
+void func_ov010_020f5d70(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
 void func_ov010_020f5ddc(UnkStruct_02039208 *a, UnkStruct_02039208 *b, u16 c);
 s32 func_ov010_020f4984(s32 a, s32 b);
 
@@ -145,7 +146,7 @@ public:
 
 class UnkStruct_021863d8 {
 public:
-    void func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, u8 c, s32 d, s32 e);
+    void func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e);
     void func_ov097_02186b70();
     BOOL func_ov097_02186bbc();
     void func_ov097_02186c0c();
