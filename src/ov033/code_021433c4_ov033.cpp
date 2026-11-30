@@ -205,10 +205,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
             return TRUE;
         }
         if (mUnk_3ff >= 0x4c && mUnk_3ff <= 0x5d) {
-            UnkStruct_02039208 v2;
-            v2.x = mUnk_5c.x;
-            v2.y = mUnk_5c.y;
-            v2.z = mUnk_5c.z;
+            UnkStruct_02039208 v2(mUnk_5c);
             UnkStruct_02039208 v3;
             v3.x = 0;
             v3.y = 0;

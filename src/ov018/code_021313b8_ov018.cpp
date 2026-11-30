@@ -287,10 +287,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
                 }
                 mUnk_57d = 1;
                 mUnk_24c = 0;
-                UnkStruct_02039208 u;
-                u.x = mUnk_5c.x;
-                u.y = mUnk_5c.y;
-                u.z = mUnk_5c.z;
+                UnkStruct_02039208 u(mUnk_5c);
                 if (mUnk_2bd == 0) {
                     if (mUnk_5c.x > v.x) {
                         u.x = u.x - 0x10000;

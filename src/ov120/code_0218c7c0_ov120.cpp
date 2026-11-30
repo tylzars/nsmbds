@@ -32,10 +32,7 @@ s32 UnkStruct_0218df24::func_v3() {
 void UnkStruct_0218df24::func_v12() {}
 
 s32 UnkStruct_0218df24::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     if (mUnk_3f3 == 0) {
         v1.y = v1.y + 0xe0000;

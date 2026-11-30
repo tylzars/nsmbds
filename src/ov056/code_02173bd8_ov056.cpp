@@ -484,10 +484,7 @@ void UnkStruct_02173e1c::func_ov056_02174e50() {
 }
 
 void UnkStruct_02173e1c::func_ov056_02174e90() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_630.x;
-    v1.y = mUnk_630.y;
-    v1.z = mUnk_630.z;
+    UnkStruct_02039208 v1(mUnk_630);
     UnkStruct_02039208 v2;
     v2.x = 0x1000;
     v2.y = 0x1000;

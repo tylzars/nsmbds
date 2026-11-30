@@ -371,10 +371,7 @@ BOOL UnkStruct_02148004::func_ov049_02147a7c() {
 }
 
 void UnkStruct_02148004::func_ov049_02147aec() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.y = v1.y + mUnk_588;
     v1.y = v1.y + 0x18000;
     func_02022134(0x10, v1);

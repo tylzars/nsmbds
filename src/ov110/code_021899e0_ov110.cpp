@@ -28,10 +28,7 @@ Unk0218a814Fn data_ov110_0218a948 = &UnkStruct_0218a814::func_ov110_02189de0;
 UnkStruct_0218a814::~UnkStruct_0218a814() {}
 
 s32 UnkStruct_0218a814::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     mUnk_35c.x = mUnk_ec.x;
     mUnk_35c.y = mUnk_ec.y;
@@ -296,10 +293,7 @@ s32 UnkStruct_0218a814::func_v41() {}
 void UnkStruct_0218a814::func_v49() {}
 
 void UnkStruct_0218a814::func_v46() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     func_02022244(v1);
     UnkStruct_020986e0::func_v46();
 }

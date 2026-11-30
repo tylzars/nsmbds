@@ -266,10 +266,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_021315c0() {
         if (mUnk_56c == 1) {
             mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
             func_ov017_02132068();
-            UnkStruct_02039208 v;
-            v.x = mUnk_5c.x;
-            v.y = mUnk_5c.y;
-            v.z = mUnk_5c.z;
+            UnkStruct_02039208 v(mUnk_5c);
             UnkStruct_02133d1c *r = func_ov017_02133208(&v);
             if (r != 0) {
                 r->func_ov017_02133200(this);

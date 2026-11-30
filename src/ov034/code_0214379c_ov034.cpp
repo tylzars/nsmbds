@@ -564,10 +564,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144a6c(s32 a) {
 }
 
 void UnkStruct_0214539c::func_ov034_02144c08(s32 a) {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + mUnk_134;
     v1.y = v1.y + mUnk_138;
     if (mUnk_4fc == 0) {
@@ -596,10 +593,7 @@ void UnkStruct_0214539c::func_ov034_02144c08(s32 a) {
 }
 
 void UnkStruct_0214539c::func_ov034_02144d6c() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + mUnk_134;
     v1.z = 0x200000;
     if (mUnk_4fc == 0) {

@@ -6,14 +6,8 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_02151d88::func_v9() {
     UnkStruct_020391f8 a = mUnk_9c;
-    UnkStruct_02039208 b;
-    b.x = mUnk_5c.x;
-    b.y = mUnk_5c.y;
-    b.z = mUnk_5c.z;
-    UnkStruct_02039208 c;
-    c.x = mUnk_ec.x;
-    c.y = mUnk_ec.y;
-    c.z = mUnk_ec.z;
+    UnkStruct_02039208 b(mUnk_5c);
+    UnkStruct_02039208 c(mUnk_ec);
     func_ov000_020a04c0(&b, &a, 1);
     if (mUnk_a24 == 0) {
         b.z = b.z - 0x1000;

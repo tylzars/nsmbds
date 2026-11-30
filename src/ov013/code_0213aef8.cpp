@@ -87,10 +87,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213aef8() {
             if (mUnk_4a8 >= 2) {
                 func_ov000_020995a4(mUnk_4a4 & 0xff, 0, 1, 0, 0);
                 func_ov013_0213b1dc(data_ov013_0213bd1c, 0);
-                UnkStruct_02039208 v;
-                v.x = mUnk_5c.x;
-                v.y = mUnk_5c.y;
-                v.z = mUnk_5c.z;
+                UnkStruct_02039208 v(mUnk_5c);
                 v.x = v.x - 0x40000;
                 v.y = v.y - 0x40000;
                 {

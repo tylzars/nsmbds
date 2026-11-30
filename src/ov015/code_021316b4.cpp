@@ -111,10 +111,7 @@ BOOL UnkStruct_0213473c::func_ov015_021318f4() {
             break;
         }
         if (v != 0) {
-            UnkStruct_02039208 w;
-            w.x = mUnk_628.x;
-            w.y = mUnk_628.y;
-            w.z = mUnk_628.z;
+            UnkStruct_02039208 w(mUnk_628);
             w.y = w.y - 0x8000;
             mUnk_664 = func_02022824(mUnk_664, 0x18, w, 0, 0, 0, 0);
             func_02012314(0xbf, &mUnk_5c);

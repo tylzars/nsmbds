@@ -56,10 +56,7 @@ void Unk02020608::func_ov010_020fede8() {
 }
 
 void Unk02020608::func_ov010_020fee44() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     if (mUnk_b4 > 0) {
         mUnk_aa4 = func_02022890(mUnk_aa4, 0x33, v1, 0, 0, 0, 0);
     } else if (mUnk_b4 < 0) {
@@ -68,10 +65,7 @@ void Unk02020608::func_ov010_020fee44() {
 }
 
 void Unk02020608::func_ov010_020feee4() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     mUnk_a70 = func_02022890(mUnk_a70, 0xc1, v1, 0, 0, 0, 0);
     mUnk_a74 = func_02022890(mUnk_a74, 0xc2, v1, 0, 0, 0, 0);
 }

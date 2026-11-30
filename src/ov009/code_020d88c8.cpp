@@ -137,10 +137,7 @@ s32 UnkStruct_020d8c50::func_v6() {
 }
 
 s32 UnkStruct_020d8c50::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x - mUnk_1c8->mUnk_044;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_120.mUnk_60 = data_0208b6e8;

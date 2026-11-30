@@ -65,10 +65,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         }
         if (mUnk_452 == 0 && mUnk_45b == 0) {
             s32 q;
-            UnkStruct_02039208 v;
-            v.x = mUnk_5c.x;
-            v.y = mUnk_5c.y;
-            v.z = mUnk_5c.z;
+            UnkStruct_02039208 v(mUnk_5c);
             q = -0xe0000;
             v.y = -0xe0000;
             mUnk_444 = func_02022824(mUnk_444, 0x14, v, 0, &q, 0, 0);

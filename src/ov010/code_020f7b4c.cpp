@@ -46,10 +46,7 @@ s32 UnkStruct_02127324::func_v3() {
 s32 UnkStruct_02127324::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
         v1.x += 0x1000;
         v1.y -= 0x1000;

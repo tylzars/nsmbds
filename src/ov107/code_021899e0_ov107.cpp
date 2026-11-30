@@ -207,10 +207,7 @@ BOOL UnkStruct_0218a710::func_v20() {
 }
 
 s32 UnkStruct_0218a710::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
     func_v70(&v1, 4);

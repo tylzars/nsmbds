@@ -344,10 +344,7 @@ void UnkStruct_020e6334::func_ov010_020e4550() {
             mUnk_3c.y = v1->mUnk_14.y;
             mUnk_3c.z = v1->mUnk_14.z;
             func_ov010_020e58fc();
-            UnkStruct_02039208 a;
-            a.x = mUnk_3c.x;
-            a.y = mUnk_3c.y;
-            a.z = mUnk_3c.z;
+            UnkStruct_02039208 a(mUnk_3c);
             if ((mUnk_b0 & 0x10) != 0) {
                 a.x = a.x >> 8;
                 a.y = a.y >> 8;
@@ -508,14 +505,11 @@ void UnkStruct_020e6334::func_ov010_020e4b6c() {
 
 void UnkStruct_020e6334::func_ov010_020e4c3c() {
     u32 v1 = func_0200e6f4() & 0x7fff;
-    UnkStruct_02039208 a;
     s32 *v2;
     u32 b;
     b = v1 * 3 >> 15;
     v2 = data_ov010_02121a54[b];
-    a.x = mUnk_2c.x;
-    a.y = mUnk_2c.y;
-    a.z = mUnk_2c.z;
+    UnkStruct_02039208 a(mUnk_2c);
     a.x = a.x - 0xc000;
     s32 i = 0;
     for (; i < 4; i++) {

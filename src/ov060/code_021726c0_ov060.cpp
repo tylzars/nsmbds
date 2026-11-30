@@ -95,10 +95,7 @@ BOOL UnkStruct_021734f4::func_v21() {
 s32 UnkStruct_021734f4::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     mUnk_3f4.func_ov060_021726c0(&v1, (Unk020cccf8 *) mUnk_151c, (Unk020cccf8 *) mUnk_1e64, (Unk020cccf8 *) mUnk_16cc);

@@ -122,10 +122,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f5574(s32 a) {
         if (mUnk_694 <= 1) {
             func_02020300(mUnk_694, 100);
         }
-        UnkStruct_02039208 v1;
-        v1.x = mUnk_64c.x;
-        v1.y = mUnk_64c.y;
-        v1.z = mUnk_64c.z;
+        UnkStruct_02039208 v1(mUnk_64c);
         v1.x += 0x10000;
         s32 v2 = mUnk_680;
         if ((v2 & 1) == 0) {

@@ -157,10 +157,7 @@ s32 UnkStruct_021261d4::func_v41() {
 // r1, r1, with str r0, [sp, #52] before them, not after; mov r2, #1 at +0x64, not +0x44; orr r0, r0, r4 then and r4,
 // r0, #255 and mov r3, r4 at each func_0200b3f4 call, not orr r4, r0, r4 with and r3, r4, #255; size 0x248 vs 0x244
 s32 UnkStruct_021261d4::func_v9() {
-    UnkStruct_02039208 a;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
+    UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b;
     b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
     b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;

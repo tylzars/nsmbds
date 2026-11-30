@@ -66,10 +66,7 @@ s32 UnkStruct_02146734::func_v0() {
         func_ov040_021439ec(&data_ov040_02146c00);
     } else {
         func_ov040_021439ec(&data_ov040_02146c10);
-        UnkStruct_02039208 v2;
-        v2.x = mUnk_5c.x;
-        v2.y = mUnk_5c.y;
-        v2.z = mUnk_5c.z;
+        UnkStruct_02039208 v2(mUnk_5c);
         v2.x += 0x20000;
         UnkStruct_0201325c *v3 = func_ov000_020a0b64(0x73, 1, &v2, 0, 0, 0);
         if (v3 != 0) {

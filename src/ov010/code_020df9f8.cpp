@@ -340,10 +340,7 @@ void UnkStruct_02126428::func_v12() {}
 // it; orr r5, r5, r0 before mov r4, #0, not after; mov r0, #0 and strh r0, [sp, #24], not strh r4, [sp, #24]; size
 // 0x28c vs 0x288
 s32 UnkStruct_02126428::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     u16 v9 = *(u16 *) &mUnk_9c.mUnk_04;
     u16 v10 = *(u16 *) &mUnk_9c.mUnk_06;
     UnkStruct_020391f8 v2;

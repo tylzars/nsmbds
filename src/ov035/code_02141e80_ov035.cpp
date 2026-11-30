@@ -21,10 +21,7 @@ BOOL UnkStruct_02143b04::func_v21() {
 
 void UnkStruct_02143b04::func_v51() {
     Unk02020608 *p = func_02020608(mUnk_11e);
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -44,10 +41,7 @@ void UnkStruct_02143b04::func_v51() {
 
 void UnkStruct_02143b04::func_v46() {
     func_02020608(mUnk_11e);
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -65,10 +59,7 @@ void UnkStruct_02143b04::func_v47() {
 
 void UnkStruct_02143b04::func_v44() {
     Unk02020608 *p = func_02020608(mUnk_11e);
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -87,10 +78,7 @@ void UnkStruct_02143b04::func_v44() {
 }
 
 void UnkStruct_02143b04::func_v42() {
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     func_ov000_020a4658((u8 *) &mUnk_120);
     w.x = w.x + q->x;
@@ -100,10 +88,7 @@ void UnkStruct_02143b04::func_v42() {
 }
 
 void UnkStruct_02143b04::func_v43() {
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -116,10 +101,7 @@ void UnkStruct_02143b04::func_v43() {
 }
 
 void UnkStruct_02143b04::func_v49() {
-    UnkStruct_02039208 w;
-    w.x = mUnk_5c.x;
-    w.y = mUnk_5c.y;
-    w.z = mUnk_5c.z;
+    UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
     w.y = w.y + q->y;
@@ -216,10 +198,7 @@ BOOL UnkStruct_02143b04::func_ov035_02142568() {
                 }
             }
         } else if (mUnk_3f4.mUnk_90.mUnk_04 == 0x45000) {
-            UnkStruct_02039208 w;
-            w.x = mUnk_5c.x;
-            w.y = mUnk_5c.y;
-            w.z = mUnk_5c.z;
+            UnkStruct_02039208 w(mUnk_5c);
             w.y = w.y - 0x8000;
             func_ov000_020a0b64(0x7a, 0, &w, 0, 0, 0);
             mUnk_4b4 = mUnk_4b4 + 1;

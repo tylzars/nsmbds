@@ -158,10 +158,7 @@ UnkStruct_02146884::~UnkStruct_02146884() {}
 
 s32 UnkStruct_02146884::func_v9() {
     if (mUnk_569 != 0) {
-        UnkStruct_02039208 a;
-        a.x = mUnk_5c.x;
-        a.y = mUnk_5c.y;
-        a.z = mUnk_5c.z;
+        UnkStruct_02039208 a(mUnk_5c);
         UnkStruct_020391f8 b(mUnk_9c);
         func_ov000_020a04c0(&a, &b, 1);
         func_02044814(&data_0208b6e8, a.x, a.y, a.z);

@@ -404,10 +404,7 @@ BOOL UnkStruct_0212c2e4::func_v68() {
 }
 
 UnkStruct_02039208 UnkStruct_0212c2e4::func_v69() {
-    UnkStruct_02039208 r;
-    r.x = mUnk_5c.x;
-    r.y = mUnk_5c.y;
-    r.z = mUnk_5c.z;
+    UnkStruct_02039208 r(mUnk_5c);
     return r;
 }
 

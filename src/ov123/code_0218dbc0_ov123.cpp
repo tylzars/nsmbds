@@ -422,10 +422,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e850() {
         UnkStruct_ov123_0218c7c0 *v1 = mUnk_41c;
         if (v1->mUnk_516 != 0) {
             v1->mUnk_500 |= 1 << mUnk_4db;
-            UnkStruct_02039208 v2;
-            v2.x = mUnk_5c.x;
-            v2.y = mUnk_5c.y;
-            v2.z = mUnk_5c.z;
+            UnkStruct_02039208 v2(mUnk_5c);
             v2.y += 0x8000;
             func_ov123_0218ef60(&data_ov123_0218f818);
         } else {
@@ -550,14 +547,8 @@ void UnkStruct_0218f564::func_ov123_0218ec18(u8 a) {
 }
 
 void UnkStruct_0218f564::func_ov123_0218eccc(u8 a) {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
-    UnkStruct_02039208 v2;
-    v2.x = mUnk_5c.x;
-    v2.y = mUnk_5c.y;
-    v2.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v2(mUnk_5c);
     v2.y += 0x18000;
     func_02022b64(0x76, &v2);
     func_02022b64(0x77, &v2);
@@ -568,14 +559,8 @@ void UnkStruct_0218f564::func_ov123_0218eccc(u8 a) {
 
 void UnkStruct_0218f564::func_ov123_0218ed84(u8 a) {
     u32 v3 = a | (mUnk_4db << 8);
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
-    UnkStruct_02039208 v2;
-    v2.x = mUnk_5c.x;
-    v2.y = mUnk_5c.y;
-    v2.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
+    UnkStruct_02039208 v2(mUnk_5c);
     v2.y += 0x18000;
     func_02022b64(0x76, &v2);
     func_02022b64(0x77, &v2);

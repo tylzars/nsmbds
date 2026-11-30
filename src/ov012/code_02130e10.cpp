@@ -54,10 +54,7 @@ s32 UnkStruct_02132378::func_v9() {
     if (func_ov012_02131100_inline(mUnk_3f4.mUnk_3a, 0)) {
         return 1;
     }
-    UnkStruct_02039208 a;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
+    UnkStruct_02039208 a(mUnk_5c);
     a.x = a.x & -0x1000;
     a.y = a.y & -0x1000;
     func_01ff9010();

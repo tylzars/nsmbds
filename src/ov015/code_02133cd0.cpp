@@ -118,10 +118,7 @@ void UnkStruct_0213473c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
             Unk0213473cFn y = data_ov015_02134720;
             if (!func_ov015_02133cd0_inline_b(&mUnk_6d0, &y) && mUnk_6ea == 0 && mUnk_3bc == 0) {
                 mUnk_3bc = 0x18;
-                UnkStruct_02039208 u;
-                u.x = mUnk_638.x;
-                u.y = mUnk_638.y;
-                u.z = mUnk_638.z;
+                UnkStruct_02039208 u(mUnk_638);
                 u.y += 0x10000;
                 if (mUnk_2bd == 0) {
                     if (mUnk_5c.x > v.x) {

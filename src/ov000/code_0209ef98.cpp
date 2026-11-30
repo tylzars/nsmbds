@@ -161,10 +161,7 @@ BOOL UnkStruct_020986e0::func_ov000_0209ff98() {
     s32 v = data_ov000_020c4ec4[mUnk_2bd];
     func_01ffe778((Unk01ffe778 *) &mUnk_1d0, (u32 *) &v, 0);
     if (mUnk_2c6 & 0x8000) {
-        UnkStruct_02039208 t;
-        t.x = mUnk_5c.x;
-        t.y = mUnk_5c.y;
-        t.z = mUnk_5c.z;
+        UnkStruct_02039208 t(mUnk_5c);
         Vec3 *w = (Vec3 *) ((s32 *) &t + 1);
         VEC_Add(w, &mUnk_8c, w);
         if (func_ov000_020a76d4(t.x, t.y)) {

@@ -273,10 +273,7 @@ void UnkStruct_020cf544::func_v12() {}
 // with ldrh into lr, ip, ip; data_ov010_02121488[mUnk_4f0] in lr, the zero stores in ip and mUnk_3f4.mUnk_08 << 3 in
 // r2, not ip, r2 and lr; 24 words differ (first +0x18)
 s32 UnkStruct_020cf544::func_v9() {
-    UnkStruct_02039208 a;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
+    UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b;
     b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
     b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
@@ -572,10 +569,7 @@ void UnkStruct_020cf544::func_ov010_020d0058() {
         if (v2 == 4) {
             if (mUnk_4fe != 0) {
                 u32 v3 = mUnk_08 & 0xf0ffff60;
-                UnkStruct_02039208 a;
-                a.x = mUnk_5c.x;
-                a.y = mUnk_5c.y;
-                a.z = mUnk_5c.z;
+                UnkStruct_02039208 a(mUnk_5c);
                 func_ov000_020a0b64(0x1f, v3 | 8, &a, 0, 0, 0);
             }
             mUnk_4ec = 15;

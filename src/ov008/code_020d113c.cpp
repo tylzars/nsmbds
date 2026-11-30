@@ -102,10 +102,7 @@ s32 UnkStruct_020e8c44::func_v0() {
     mUnk_128.z = func_ov008_020ce13c(a);
     for (s32 i = 0; i < 4; i++) {
         {
-            UnkStruct_02039208 w;
-            w.x = mUnk_128.x;
-            w.y = mUnk_128.y;
-            w.z = mUnk_128.z;
+            UnkStruct_02039208 w(mUnk_128);
             func_ov000_020a3c40(i, &w);
         }
         data_ov000_020caa40[i] = 0x7fff;

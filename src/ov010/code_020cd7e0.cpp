@@ -413,10 +413,7 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
 // loads into r3, r2 and r2; ldr r1, [r4] before the first virtual call and after mov r0, r4 before the last, not ldr
 // r1, [r0]; 9 words differ (first +0x30)
 s32 UnkStruct_020ce83c::func_v9() {
-    UnkStruct_02039208 a;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
+    UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b;
     b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
     b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
@@ -456,10 +453,7 @@ void UnkStruct_020cee34::func_v31() {
 // non-matching: str r0, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r0, not after them with the
 // loads into r2, r1 and r1; 7 words differ (first +0x30)
 s32 UnkStruct_020cee34::func_v9() {
-    UnkStruct_02039208 a;
-    a.x = mUnk_5c.x;
-    a.y = mUnk_5c.y;
-    a.z = mUnk_5c.z;
+    UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b;
     b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
     b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;

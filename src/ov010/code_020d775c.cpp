@@ -327,10 +327,7 @@ BOOL UnkStruct_ov010_02125228::func_v67() {
         func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[v2 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v3,
                       0, 3, 0, 0, 0, 0);
         if (data_02085a98 == 1) {
-            UnkStruct_02039208 v4;
-            v4.x = mUnk_5c.x;
-            v4.y = mUnk_5c.y;
-            v4.z = mUnk_5c.z;
+            UnkStruct_02039208 v4(mUnk_5c);
             BOOL v5 = 0;
             if (v4.x < 0x8000) {
                 v5 = 1;

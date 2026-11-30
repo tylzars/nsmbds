@@ -46,10 +46,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0212f9b8() {
     func_ov017_02132ee8();
     if (mUnk_583 != 0) {
         {
-            UnkStruct_02039208 v;
-            v.x = mUnk_5c.x;
-            v.y = mUnk_5c.y;
-            v.z = mUnk_5c.z;
+            UnkStruct_02039208 v(mUnk_5c);
             func_0202004c((Unk0202004c *) &v);
         }
         func_0202002c(1);
@@ -215,10 +212,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0212fd14() {
                 t = -0x8000;
             }
             mUnk_4b4 = t;
-            UnkStruct_02039208 v;
-            v.x = mUnk_5c.x;
-            v.y = mUnk_5c.y;
-            v.z = mUnk_5c.z;
+            UnkStruct_02039208 v(mUnk_5c);
             v.y += 0x8000;
             if (mUnk_562 != 0) {
                 mUnk_562--;
@@ -328,10 +322,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
         func_ov000_020a4658(mUnk_120);
         mUnk_d0 = 0;
         mUnk_d4 = -0x4000;
-        UnkStruct_02039208 v;
-        v.x = mUnk_5c.x;
-        v.y = mUnk_5c.y;
-        v.z = mUnk_5c.z;
+        UnkStruct_02039208 v(mUnk_5c);
         v.x = mUnk_5c.x;
         v.y = mUnk_5c.y + 0x18000;
         v.z = mUnk_5c.z;
@@ -345,10 +336,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
     } else {
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         Unk02020608 *p = func_02020608(mUnk_581);
-        UnkStruct_02039208 w;
-        w.x = p->mUnk_5c.x;
-        w.y = p->mUnk_5c.y;
-        w.z = p->mUnk_5c.z;
+        UnkStruct_02039208 w(p->mUnk_5c);
         w.y = mUnk_4d8.y;
         p->mUnk_5c.x = w.x;
         p->mUnk_5c.y = w.y;
@@ -551,10 +539,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213093c() {
         if (mUnk_56c == 1) {
             mUnk_3f4.func_02019440(5, 0x40000000, 0x800, 0);
             func_ov017_02132068();
-            UnkStruct_02039208 v;
-            v.x = mUnk_5c.x;
-            v.y = mUnk_5c.y;
-            v.z = mUnk_5c.z;
+            UnkStruct_02039208 v(mUnk_5c);
             UnkStruct_02133d1c *r = func_ov017_02133208(&v);
             if (r != 0) {
                 r->func_ov017_02133200(this);

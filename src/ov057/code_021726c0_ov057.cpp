@@ -53,10 +53,7 @@ s32 UnkStruct_02175574::func_v3() {
 }
 
 s32 UnkStruct_02175574::func_v9() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
     func_01ff9010();

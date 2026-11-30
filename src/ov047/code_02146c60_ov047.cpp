@@ -145,10 +145,7 @@ void UnkStruct_021482f4::func_ov047_02147488() {
     mUnk_688.func_ov010_020f9fdc(&mUnk_714);
     if ((u16) (mUnk_688.mUnk_2a & 4) == 0) {
         func_02012314(0xf1, &mUnk_5c);
-        UnkStruct_02039208 v1;
-        v1.x = mUnk_5c.x;
-        v1.y = mUnk_5c.y;
-        v1.z = mUnk_5c.z;
+        UnkStruct_02039208 v1(mUnk_5c);
         if (mUnk_718 < mUnk_6e8.y) {
             v1.y = data_ov000_020cae0c[data_02085a7c] + 0x8000;
             mUnk_71c = func_02022890(mUnk_71c, data_ov047_0214829c[mUnk_70c], v1, 0, 0, 0, 0);

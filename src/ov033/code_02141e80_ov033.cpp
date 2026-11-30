@@ -58,11 +58,8 @@ void UnkStruct_021446e4::func_v46() {
 
 void UnkStruct_021446e4::func_v44() {
     Unk02020608 *v2 = func_02020608(mUnk_11e);
-    UnkStruct_02039208 v1;
     UnkStruct_02039208 *v3 = &mUnk_8c;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     if (v2->mUnk_7b9 < 10) {

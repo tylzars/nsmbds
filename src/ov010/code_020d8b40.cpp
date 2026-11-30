@@ -414,11 +414,8 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
             s32 v2 = data_02085a7c;
             if (data_ov000_020cace0[v2] == 2) {
                 if (data_ov000_020cae0c[v2] >= mUnk_5c.y) {
-                    UnkStruct_02039208 v3;
                     UnkStruct_02039208 *v5 = &mUnk_8c;
-                    v3.x = mUnk_5c.x;
-                    v3.y = mUnk_5c.y;
-                    v3.z = mUnk_5c.z;
+                    UnkStruct_02039208 v3(mUnk_5c);
                     UnkStruct_02039208 *v4 = &v3;
                     VEC_Add((Vec3 *) ((u8 *) v4 + 4), (Vec3 *) ((u8 *) v5 + 4), (Vec3 *) ((u8 *) v4 + 4));
                     v3.y += 0x8000;

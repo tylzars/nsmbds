@@ -78,14 +78,8 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
             }
             if (mUnk_ff4 != 0 && (mUnk_ff4 & (1 << i))) {
                 mUnk_1068[i] = mUnk_1068[i] + ((Unk02020608 *) this)->mUnk_7c.y;
-                UnkStruct_02039208 v1;
-                v1.x = mUnk_5c.x;
-                v1.y = mUnk_5c.y;
-                v1.z = mUnk_5c.z;
-                UnkStruct_02039208 v2;
-                v2.x = mUnk_cc.x;
-                v2.y = mUnk_cc.y;
-                v2.z = mUnk_cc.z;
+                UnkStruct_02039208 v1(mUnk_5c);
+                UnkStruct_02039208 v2(mUnk_cc);
                 mUnk_5c = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
                     &mUnk_5c, (Vec3 *) &mUnk_904[i].mUnk_04);
                 mUnk_cc.x = mUnk_ffc[i].mUnk_04;

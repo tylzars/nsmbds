@@ -29,10 +29,7 @@ void UnkStruct_02143a00::func_ov032_02141fd4() {
 
 void UnkStruct_02143a00::func_v51() {
     func_02020608(mUnk_11e);
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
@@ -43,10 +40,7 @@ void UnkStruct_02143a00::func_v51() {
 
 void UnkStruct_02143a00::func_v46() {
     func_02020608(mUnk_11e);
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
@@ -64,10 +58,7 @@ void UnkStruct_02143a00::func_v47() {
 void UnkStruct_02143a00::func_v44() {
     Unk02020608 *v2 = func_02020608(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     if (v2->mUnk_7b9 < 10) {
@@ -87,10 +78,7 @@ void UnkStruct_02143a00::func_v42() {
 }
 
 void UnkStruct_02143a00::func_v48() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
@@ -100,11 +88,8 @@ void UnkStruct_02143a00::func_v48() {
 }
 
 void UnkStruct_02143a00::func_v43() {
-    UnkStruct_02039208 v1;
     UnkStruct_02039208 *v3 = &mUnk_8c;
-    v1.x = mUnk_5c.x;
-    v1.y = mUnk_5c.y;
-    v1.z = mUnk_5c.z;
+    UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
     v1.y = v1.y + v3->y;
     func_ov032_02141fd4();
@@ -225,10 +210,7 @@ s32 UnkStruct_02143a00::func_v0() {
 
 BOOL UnkStruct_02143a00::func_ov032_0214288c(s32 a) {
     if (mUnk_59b == 0) {
-        UnkStruct_02039208 v1;
-        v1.x = mUnk_5c.x;
-        v1.y = mUnk_5c.y;
-        v1.z = mUnk_5c.z;
+        UnkStruct_02039208 v1(mUnk_5c);
         UnkStruct_02039208 *v3 = &mUnk_8c;
         v1.x = v1.x + v3->x;
         v1.y = v1.y + v3->y;
@@ -486,10 +468,7 @@ void UnkStruct_02143a00::func_ov032_021432a8() {
 // non-matching: bne 0x4c over the ldrb r1, [r0, #1431] block, not ldrbeq r1, [r0, #1431] through orreq r1, r2, r0 then
 // beq 0x60; and r1, r1, #255 at +0x74 before the call; size 0xa8 vs 0xa0
 void UnkStruct_02143a00::func_ov032_02143324() {
-    UnkStruct_02039208 v1;
-    v1.x = mUnk_4a4.x;
-    v1.y = mUnk_4a4.y;
-    v1.z = mUnk_4a4.z;
+    UnkStruct_02039208 v1(mUnk_4a4);
     u32 v2;
     if ((mUnk_598 & 2) == 0) {
         v2 = mUnk_2bd | (u8) (mUnk_597 << 1);

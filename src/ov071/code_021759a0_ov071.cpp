@@ -30,10 +30,7 @@ s32 UnkStruct_02179398::func_v9() {
         mUnk_3f4.func_020196dc(4, (Unk020196dc *) &mUnk_508);
         mUnk_3f4.func_020196dc(3, (Unk020196dc *) &mUnk_518);
     } else {
-        UnkStruct_02039208 v3;
-        v3.x = mUnk_5c.x;
-        v3.y = mUnk_5c.y;
-        v3.z = mUnk_5c.z;
+        UnkStruct_02039208 v3(mUnk_5c);
         UnkStruct_020391f8 v4(mUnk_9c);
         v3.y = v3.y + mUnk_554;
         func_ov000_020a04c0(&v3, &v4, 1);

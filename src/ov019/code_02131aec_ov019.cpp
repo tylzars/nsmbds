@@ -55,10 +55,7 @@ void UnkStruct_0213746c::func_ov019_02131c54() {
         a.z = mUnk_80c.z;
         a.y += 0x6000;
         {
-            UnkStruct_02039208 b;
-            b.x = a.x;
-            b.y = a.y;
-            b.z = a.z;
+            UnkStruct_02039208 b(a);
             func_0202004c((Unk0202004c *) &b);
         }
         func_0202002c(1);

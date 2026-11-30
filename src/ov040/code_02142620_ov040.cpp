@@ -25,10 +25,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                 u32 w = mUnk_524;
                 if (w == 0) {
                     func_ov040_02142e28(4, 1);
-                    UnkStruct_02039208 a;
-                    a.x = mUnk_4f8.x;
-                    a.y = mUnk_4f8.y;
-                    a.z = mUnk_4f8.z;
+                    UnkStruct_02039208 a(mUnk_4f8);
                     a.x -= 0x100000;
                     a.y -= 0x10000;
                     func_ov040_02142cb0(4, &UnkStruct_02039208(a), 1);
@@ -43,10 +40,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                     }
                     if (t != 0) {
                         func_ov040_02142e28(5, 0);
-                        UnkStruct_02039208 a;
-                        a.x = mUnk_4f8.x;
-                        a.y = mUnk_4f8.y;
-                        a.z = mUnk_4f8.z;
+                        UnkStruct_02039208 a(mUnk_4f8);
                         a.x -= 0x120000;
                         a.y -= 0x10000;
                         func_ov040_02142cb0(4, &UnkStruct_02039208(a), 1);
@@ -61,10 +55,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                 } else if (w == 3) {
                     while (1) {
                         func_ov040_02142e28(4, 0);
-                        UnkStruct_02039208 a;
-                        a.x = mUnk_4f8.x;
-                        a.y = mUnk_4f8.y;
-                        a.z = mUnk_4f8.z;
+                        UnkStruct_02039208 a(mUnk_4f8);
                         a.x -= 0x180000;
                         a.y -= 0x10000;
                         func_ov040_02142cb0(4, &UnkStruct_02039208(a), 0);
@@ -74,10 +65,7 @@ BOOL UnkStruct_02146734::func_ov040_02142620() {
                     }
                 } else if (w == 4) {
                     func_ov040_02142e28(4, 1);
-                    UnkStruct_02039208 a;
-                    a.x = mUnk_4f8.x;
-                    a.y = mUnk_4f8.y;
-                    a.z = mUnk_4f8.z;
+                    UnkStruct_02039208 a(mUnk_4f8);
                     a.x -= 0x120000;
                     a.y -= 0x10000;
                     func_ov040_02142cb0(4, &UnkStruct_02039208(a), 0);

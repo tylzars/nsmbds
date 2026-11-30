@@ -7,10 +7,7 @@ BOOL UnkStruct_02151d88::func_v23() {
     s32 b;
     if (mUnk_a41 == 0) {
         mUnk_a41 = mUnk_a41 + 1;
-        UnkStruct_02039208 a;
-        a.x = mUnk_5c.x;
-        a.y = mUnk_5c.y;
-        a.z = mUnk_5c.z;
+        UnkStruct_02039208 a(mUnk_5c);
         mUnk_6f4.x = a.x;
         mUnk_6e4.x = a.x;
         u16 v = mUnk_5c.x - 0x8000 >> 12 & 0xfff0;
