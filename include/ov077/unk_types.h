@@ -54,7 +54,12 @@ public:
         func_ov000_020a484c((u8 *) this);
     }
 
-    /* 00 */ u8 pad_00[0xb0];
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0xb0 - 0x24];
 };
 
 class UnkStruct_0217c6b8;
@@ -94,14 +99,24 @@ public:
     /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
     /* 530 */ UnkStruct_02019948 mUnk_530;
     /* 5c0 */ UnkStruct_020a8140D mUnk_5c0;
-    /* 614 */ u8 pad_614[0x64];
+    /* 614 */ u8 pad_614[0x38];
+    /* 64c */ u16 mUnk_64c;
+    /* 64e */ u8 pad_64e[0x678 - 0x64e];
     /* 678 */ UnkStruct_02039208 mUnk_678;
     /* 688 */ UnkStruct_020030d8 mUnk_688[128];
-    /* c88 */ u8 pad_c88[8];
+    /* c88 */ s32 mUnk_c88;
+    /* c8c */ u8 mUnk_c8c;
+    /* c8d */ u8 mUnk_c8d;
+    /* c8e */ u8 mUnk_c8e;
+    /* c8f */ u8 pad_c8f;
     /* c90 */ UnkStruct_020030d8 mUnk_c90[128];
-    /* 1290 */ u8 pad_1290[4];
+    /* 1290 */ u8 mUnk_1290;
+    /* 1291 */ u8 mUnk_1291;
+    /* 1292 */ u8 mUnk_1292;
+    /* 1293 */ u8 pad_1293;
     /* 1294 */ u8 mUnk_1294;
-    /* 1295 */ u8 pad_1295[3];
+    /* 1295 */ s8 mUnk_1295;
+    /* 1296 */ u8 pad_1296[2];
     /* 1298 */ UnkStruct_020a4868D mUnk_1298;
     /* 1348 */ Unk0217c6b8Fn *mUnk_1348;
     /* 134c */ Unk0217c6b8Fn *mUnk_134c;
@@ -111,13 +126,15 @@ public:
     /* 13a0 */ UnkStruct_02003080 mUnk_13a0[64];
     /* 17a0 */ s32 mUnk_17a0;
     /* 17a4 */ s32 mUnk_17a4;
-    /* 17a8 */ u8 pad_17a8[4];
+    /* 17a8 */ s32 mUnk_17a8;
     /* 17ac */ s32 mUnk_17ac;
     /* 17b0 */ u32 mUnk_17b0;
     /* 17b4 */ u16 mUnk_17b4;
     /* 17b6 */ u16 mUnk_17b6;
     /* 17b8 */ u16 mUnk_17b8;
-    /* 17ba */ u8 pad_17ba[6];
+    /* 17ba */ s16 mUnk_17ba;
+    /* 17bc */ s16 mUnk_17bc;
+    /* 17be */ s16 mUnk_17be;
     /* 17c0 */ s8 mUnk_17c0;
     /* 17c1 */ s8 mUnk_17c1;
     /* 17c2 */ u8 mUnk_17c2;
@@ -128,6 +145,17 @@ public:
     /* 17c7 */ u8 pad_17c7;
 };
 
+extern Unk020abcfcB data_ov077_0217c460;
+extern Unk020abcfcB data_ov077_0217c48c;
+extern s32 data_ov077_0217c4cc[];
+extern s16 data_ov077_0217c640[];
+struct Unk0217c690 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+extern Unk0217c690 data_ov077_0217c690[];
+extern Unk0217c690 data_ov077_0217c694[];
 extern s16 data_ov077_0217c450[];
 extern s16 data_ov077_0217c458[];
 extern s32 data_ov077_0217c46c[];
