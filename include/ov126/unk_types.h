@@ -67,6 +67,7 @@ public:
     u8 func_ov130_02136ab8();
     u8 func_ov130_02136ec4();
     void func_ov130_02136a5c(s32 a);
+    void func_ov130_021370c4(s32 a);
 
     /* 004 */ u8 pad_004[0x20c];
 };
@@ -78,6 +79,7 @@ public:
     virtual void func_v2();
     virtual void func_v3();
     BOOL func_ov130_021242c4(s32 a);
+    void func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d);
 
     /* 04 */ u8 pad_04[0x38];
     /* 3c */ s32 mUnk_3c;
@@ -92,6 +94,7 @@ public:
     virtual ~UnkStruct_021241bcD();
     virtual void func_v2();
     virtual void func_v3();
+    void func_ov130_02124154(s16 a, s16 b, u8 c, u8 d);
 
     /* 04 */ u8 pad_04[0x38];
     /* 3c */ s32 mUnk_3c;
@@ -252,4 +255,7 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 s32 func_ov130_02122758(s32 a);
 void func_ov130_02122f60(void);
+void func_ov130_021226e0(void);
+void func_ov130_02122d88(void);
+void func_ov130_021236b0(s32 a);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
