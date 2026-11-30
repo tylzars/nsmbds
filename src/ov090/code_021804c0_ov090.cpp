@@ -162,10 +162,14 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
     return v1;
 }
 
-// non-matching: regs: ldrsh r1, [r0, #230] and ldrsh r0, [r0, #228] vs ldrsh r2, [r0, #230] and ldrsh r1, [r0, #228];
-// rsb, lsl and asr in r1 vs r0; sub r0, r1, r0 vs sub r0, r0, r1; 6 words differ (first +0x4)
 s32 UnkStruct_02184eec::func_ov090_02180bd4() {
-    return ((-mUnk_6e6 << 16) >> 18) - mUnk_6e4;
+    u32 a;
+    s32 b;
+    b = mUnk_6e6;
+    a = (s16) mUnk_6e4;
+    a = (s16) a;
+    b = -b;
+    return (b << 16 >> 18) - a;
 }
 
 // non-matching: size, frame: sub sp, sp, #40 vs sub sp, sp, #56 at entry; lsl r2, r1, #16 at +0x8 vs ldr r2, [pc, #736]; asr

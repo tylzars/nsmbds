@@ -1,24 +1,26 @@
 #include "ov054/code_021665f0_ov054.h"
 
-// non-matching: regs: add r3, r0, #3072 and ldr r4, [r2] vs add r4, r0, #3072 and ldr r3, [r2]; ldrh r7, [r3, #120] vs
-// ldrh r5, [r4, #120]; 11 words differ (first +0x8)
+static inline u16 func_ov054_021665f0_inline(Unk0217199c *a) {
+    return a->mUnk_c78;
+}
+
 void func_ov054_021665f0(Unk0217199c *a, s32 b) {
     Unk0217199cC *v1 = a->mUnk_c70;
-    u16 v3 = a->mUnk_c78 + (u16) MUL_FIXED12_ROUNDED(b, v1->mUnk_00);
+    u16 v3 = func_ov054_021665f0_inline(a) + (u16) ((s32) ((s64) b * v1->mUnk_00 + 0x800 >> 12));
     s32 *v4 = &a->mUnk_8c0.mUnk_000[0];
     s32 *v8 = v4 + 0xe0;
     do {
         s32 v10 = data_02080304[(v3 >> 4) * 2];
-        *v4 += MUL_FIXED12_ROUNDED(v10, v1->mUnk_08);
+        *v4 += (s32) ((s64) v10 * v1->mUnk_08 + 0x800 >> 12);
         v3 += v1->mUnk_0a;
         v4++;
     } while (v4 < v8);
-    u16 v5 = a->mUnk_c7a + (u16) MUL_FIXED12_ROUNDED(b, v1->mUnk_04);
+    u16 v5 = a->mUnk_c7a + (u16) ((s32) ((s64) b * v1->mUnk_04 + 0x800 >> 12));
     s32 *v6 = &a->mUnk_8c0.mUnk_000[0];
     s32 *v9 = v6 + 0xe0;
     do {
         s32 v11 = data_02080304[(v5 >> 4) * 2];
-        *v6 += MUL_FIXED12_ROUNDED(v11, v1->mUnk_0c);
+        *v6 += (s32) ((s64) v11 * v1->mUnk_0c + 0x800 >> 12);
         v5 += v1->mUnk_0e;
         v6++;
     } while (v6 < v9);

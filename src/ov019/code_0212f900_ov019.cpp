@@ -480,17 +480,15 @@ void UnkStruct_0213746c::func_ov000_0209ce08() {
     func_02022b64(0xbc, &f);
 }
 
-// non-matching: the ldrb at +0x24 loads into ip, not r5, and the eor at +0x30, ldr at +0x34 and str [r0, #180] at +0x3c
-// use ip, not r5; 4 words differ (first +0x24)
 void UnkStruct_0213746c::func_ov000_0209d568() {
     Unk02020608 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e(0);
     p->mUnk_b4 = data_ov019_0213704c[mUnk_3ee ^ 1];
     func_ov011_0212be70(p, 0x4000, 0, 0, 1, 0);
-    s32 v = mUnk_870;
+    s32 v = (s64) mUnk_870;
     func_ov019_02130ff8(0x1000);
     s32 w = mUnk_870 >> 12;
-    if (w > (v >> 12)) {
+    if (w > v >> 12) {
         s32 c = mUnk_80c.mUnk_08 - mUnk_5c.mUnk_08 + 0x18000;
         s32 d = mUnk_80c.mUnk_04 - mUnk_5c.mUnk_04;
         e.mUnk_04 = d;

@@ -314,11 +314,9 @@ void UnkStruct_021388a8::func_ov013_02130114() {
     mUnk_3f4.func_02018fb8(t[mUnk_a68], 4, 0x40000000, 0x800, 0);
 }
 
-// non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb
-// r1, [r1, #104]` into r1 and `add r2, sp, #8` into r2 with `ldrh r1, [r2, r1]`; 4 words differ
 void UnkStruct_021388a8::func_ov013_021300b4() {
     u16 t[3] = {data_ov013_0213b364[0], data_ov013_0213b364[1], data_ov013_0213b364[2]};
-    mUnk_3f4.func_02018fb8(t[mUnk_a68], 10, 0, 0x800, 0);
+    mUnk_3f4.func_02018fb8(*((volatile u16 *) ((s32) (t + mUnk_a68))), 10, 0, 0x800, 0);
 }
 
 // non-matching: regs: `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #8` into r1, with `ldrh r1, [r1, r2]`, not `ldrsb

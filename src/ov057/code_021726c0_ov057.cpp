@@ -12,26 +12,23 @@ static inline void func_ov057_02173248_inline(UnkStruct_02039208 *a, const Unk02
     VEC_Subtract((Vec3 *) (Unk02039208A *) a, (Vec3 *) &b, (Vec3 *) (Unk02039208A *) a);
 }
 
-// non-matching: regs: lsl r0, r0, #16 and lsl lr, r1, #16 vs lsl r3, r0, #16 and lsl r1, r0, #16; mov ip, #0 and str
-// ip, [r3] vs mov lr, #0 and str lr, [ip]; orr r2, r0, #65024 vs orr r2, r3, #65024; 26 words differ (first +0x34)
 void UnkStruct_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b) {
     func_ov010_020f5d70(a, &data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     s32 v3 = b << 10 >> 16;
-    u32 v1 = (u16) v3 << 16;
+    s32 v1 = (u16) v3 << 16;
     s32 v4 = b << 8 >> 16;
-    u32 v2 = (u16) v4 << 16;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v1 | 0xfe00;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v2;
-    reg_G3_VTX_XY = 0xfe00;
-    reg_G3_TEXCOORD = v2 | 0x100;
-    reg_G3_VTX_XY = 0x200;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v1 | 0x200;
-    reg_G3_END_VTXS = 0;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x0400048c) = v1 | 0xfe00u;
+    *((vu32 *) 0x0400048c) = 0;
+    *((vu32 *) 0x04000488) = (u32) ((u16) v4 << 16);
+    *((vu32 *) 0x04000494) = 0xfe00;
+    *((vu32 *) 0x04000488) = (u32) ((u16) v4 << 16) | 0x100;
+    *((vu32 *) 0x04000494) = 0x200;
+    *((vu32 *) 0x04000488) = 0x100;
+    *((vu32 *) 0x04000494) = v1 | (u32) 0x200;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 void UnkStruct_021726c0::func_ov057_0217278c() {
@@ -534,16 +531,13 @@ void UnkStruct_02173200::func_ov057_02173954(UnkStruct_02039208 *a, s32 b) {
     }
 }
 
-// non-matching: regs: add r2, r0, #24 and add r6, r2, #392 vs add r6, r0, #24 and add r5, r6, #392; ldr r3, [r2, #48]
-// and add r5, r2, #8 vs ldr r2, [r6, #48] and add lr, r6, #8; add ip, ip, r4 vs add r3, r3, r4; 21 words differ (first
-// +0x8)
 void UnkStruct_02173200::func_ov057_021739b0(UnkStruct_02039208 *a) {
-    UnkStruct_021730d8 *v2 = mUnk_18;
     s32 v1 = a->mUnk_08 - 0x4000;
+    UnkStruct_021730d8 *v2 = mUnk_18;
     UnkStruct_021730d8 *v5 = v2 + 7;
     for (; v2 < v5; v2++) {
-        UnkStruct_02039208 *v6 = &v2->mUnk_08;
         s32 v3 = v2->mUnk_28.mUnk_08 - 0x300;
+        UnkStruct_02039208 *v6 = &v2->mUnk_08;
         if (v3 < -0x8000) {
             v3 = -0x8000;
         }

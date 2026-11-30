@@ -92,15 +92,12 @@ void func_ov000_020bf0c8(Unk020c090cA *a, s32 b) {
     func_ov000_020beac4(a);
 }
 
-// non-matching: a in r4, a ^ 1 and i in r5, v4 in r6, not r5, r6 and r4 (mov r4, r0 at +0x8 and eor r5, r4, #1, not
-// mov r5, r0 and eor r6, r5, #1); 38 words differ (first +0x8)
 void func_ov000_020bf150(s32 a) {
-    s32 i;
     s32 v2;
     s32 v3;
     s32 *v4;
+    s32 i;
     UnkStruct_02039208 *p;
-
     p = &func_02020608(a)->mUnk_5c;
     UnkStruct_02039208 v5(*p);
     UnkStruct_02039208 v6(0, 0, 0);
@@ -121,6 +118,7 @@ void func_ov000_020bf150(s32 a) {
                     v4 += 6;
                 }
                 break;
+
             case 5:
                 v4 = data_ov000_020c2e68;
                 if (v2 >= 2) {
@@ -131,6 +129,7 @@ void func_ov000_020bf150(s32 a) {
                     }
                 }
                 break;
+
             case 10:
                 v4 = data_ov000_020c2eb0;
                 if (v2 >= 3) {
@@ -142,6 +141,7 @@ void func_ov000_020bf150(s32 a) {
                 }
                 break;
         }
+
     } else {
         switch (func_ov052_02153a9c()) {
             case 3:
@@ -150,6 +150,7 @@ void func_ov000_020bf150(s32 a) {
                     v4 += 6;
                 }
                 break;
+
             case 5:
                 v4 = data_ov000_020c2ef8;
                 if (v2 >= 2) {
@@ -160,6 +161,7 @@ void func_ov000_020bf150(s32 a) {
                     }
                 }
                 break;
+
             case 10:
                 v4 = data_ov000_020c2f40;
                 if (v2 >= 3) {
@@ -172,18 +174,19 @@ void func_ov000_020bf150(s32 a) {
                 break;
         }
     }
-    v3 = ((func_0200e6f4() & 0x7fff) << 4) >> 15;
+    v3 = (func_0200e6f4() & 0x7fff) << 4 >> 15;
     for (i = 0; i < 6; i++) {
         if (v3 < v4[i]) {
             break;
         }
     }
+
     if (i == 5) {
         if (data_02085a08 != 0 || func_02153a80() == 4) {
             i = 4;
         }
     }
-    func_ov000_020a0b64(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | ((a & 1) << 16), &v6, 0, 0, 0);
+    func_ov000_020a0b64(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (a & 1) << 16, &v6, 0, 0, 0);
     func_02012398(0x17e, 0);
 }
 

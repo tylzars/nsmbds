@@ -159,48 +159,60 @@ void func_ov000_020b3454(UnkStruct_020b2408 *a, Unk020b3124A *b) {
     }
 }
 
-// non-matching: `lsr r6, r1, #16`, `ldrsh r7, [r9]`, `lsr r5, r0, #16` and `and r4, r8, #240` are in r6, r7, r5 and r4, not r5, r4, r7 and r6; 16 words differ
 void func_ov000_020b32b8(UnkStruct_020b2408 *a, Unk020b3124A *b) {
-    s16 x;
-    s16 y;
-    s16 z;
-    u16 f;
-    u16 g;
-    u16 *t;
-    u32 k;
+  s16 y;
+  s16 z;
+  u16 f;
+  u16 g = 0;
+  u16 *t;
+  u32 k;
+  u32 c;
+  u32 d;
+  y = b->mUnk_06;
+  f = (y & 15) + 0x4010;
+  if (b->mUnk_14 & 8)
+  {
+    f |= 0x80;
+  }
+  for (z = b->mUnk_00; z < b->mUnk_02; z += 16)
+  {
+    k = func_ov000_020b3684(a, z, y);
+    if (k >= 6)
+    {
+      t = data_020cb1e0[k];
+      g = *((volatile u16 *) (&t[(z >> 4 & 15) + (y & 0xf0)]));
+      t[(z >> 4 & 15) + (y & 0xf0)] = g | f;
+    }
+  }
 
-    y = b->mUnk_06;
-    f = (y & 15) + 0x4010;
-    if (b->mUnk_14 & 8) {
-        f |= 0x80;
+  if (b->mUnk_14 & 0x200)
+  {
+    g = (f & 0xff80) + 16;
+    y += 16;
+    if (y >= b->mUnk_0e)
+    {
+      return;
     }
-    for (x = b->mUnk_00; x < b->mUnk_02; x += 16) {
-        k = func_ov000_020b3684(a, x, y);
-        if (k >= 6) {
-            t = data_020cb1e0[k];
-            t[((x >> 4) & 15) + (y & 0xf0)] |= f;
+    do
+    {
+      for (z = b->mUnk_00; z < b->mUnk_02; z = (s16) (z + 16))
+      {
+        c = func_ov000_020b3684(a, z, y);
+        if (c >= 6)
+        {
+          t = data_020cb1e0[c];
+          t[(z >> 4 & 15) + (y & 0xf0)] |= g;
+          if (g & 0x80)
+          {
+            g &= ~0x80;
+          }
         }
+      }
+
+      y += 16;
     }
-    if (b->mUnk_14 & 0x200) {
-        g = (f & 0xff80) + 16;
-        y += 16;
-        if (y >= b->mUnk_0e) {
-            return;
-        }
-        do {
-            for (z = b->mUnk_00; z < b->mUnk_02; z = (s16) (z + 16)) {
-                k = func_ov000_020b3684(a, z, y);
-                if (k >= 6) {
-                    t = data_020cb1e0[k];
-                    t[((z >> 4) & 15) + (y & 0xf0)] |= g;
-                    if (g & 0x80) {
-                        g &= ~0x80;
-                    }
-                }
-            }
-            y += 16;
-        } while (y < b->mUnk_0e);
-    }
+    while (y < b->mUnk_0e);
+  }
 }
 
 void func_ov000_020b3124(UnkStruct_020b2408 *a, Unk020b3124A *b) {

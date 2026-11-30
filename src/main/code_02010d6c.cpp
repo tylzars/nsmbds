@@ -197,47 +197,58 @@ void func_020114b4(void) {
     }
 }
 
-// non-matching: `ldrb ip, [r2]` and `mul r3, ip, r1` with `ldr r2, [r2, r3]`, not `ldrb r3, [r2]` and `mul ip, r3, r1` with `ldr r2, [r2, ip]`; 4 words differ
 void func_02011380(u32 a, u32 b) {
-    u8 *p;
-    u8 *q;
-    u32 k;
-
-    p = &data_02088a54[a];
-    switch (*p) {
+  u8 *p;
+  u8 *q;
+  u32 k;
+  void (*c)(u32 a, u32 b);
+  p = &data_02088a54[a];
+  switch (*p)
+  {
     case 0:
-        if (b == 0) {
-            return;
-        }
-        if (b >= 4) {
-            return;
-        }
-        if (!(data_0203ae6c & (1 << b))) {
-            return;
-        }
-        data_02088a58[a] = b;
-        (*p)++;
-        break;
-    case 1:
-        data_02088a64[a] = b;
-        data_02088a5c[a] = 0;
-        (*p)++;
-        break;
-    case 2:
-        q = data_02088adc[data_02088a58[a]].mUnk_08[a];
-        if (q != 0) {
-            q[data_02088a5c[a]] = b;
-        }
-        data_02088a5c[a]++;
-        if (data_02088a5c[a] >= data_02088a64[a]) {
-            k = data_02088a58[a];
-            if (data_02088adc[k].mUnk_00 != 0) {
-                data_02088adc[k].mUnk_00(a, data_02088adc[k].mUnk_04);
-            }
-            *p = 0;
-        }
-        break;
+      if (b == 0)
+    {
+      return;
     }
+      if (b >= 4)
+    {
+      return;
+    }
+      if (!(data_0203ae6c & 1 << b))
+    {
+      return;
+    }
+      data_02088a58[a] = b;
+      (*p)++;
+      break;
+
+    case 1:
+      data_02088a64[a] = b;
+      data_02088a5c[a] = 0;
+      (*p)++;
+      break;
+
+    case 2:
+      q = data_02088adc[data_02088a58[a]].mUnk_08[a];
+      if (q != 0)
+    {
+      q[data_02088a5c[a]] = b;
+    }
+      data_02088a5c[a]++;
+      if (data_02088a5c[a] >= data_02088a64[a])
+    {
+      k = data_02088a58[a];
+      c = data_02088adc[k].mUnk_00;
+      if (c != 0)
+      {
+        c(a, data_02088adc[k].mUnk_04);
+      }
+      *p = 0;
+    }
+      break;
+
+  }
+
 }
 
 void func_02011364(u32 a) {

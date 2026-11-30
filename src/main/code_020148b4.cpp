@@ -8,7 +8,7 @@ void UnkStruct_020148b4::func_02015524() {
 }
 
 void UnkStruct_020148b4::func_020154dc() {
-    Unk02015258 *v1 = (Unk02015258 *)((u8 *)this + 0x15d8);
+    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
     Unk02015258 *p = mUnk_0018;
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
@@ -18,12 +18,12 @@ void UnkStruct_020148b4::func_020154dc() {
 }
 
 void UnkStruct_020148b4::func_02015474() {
-    Unk02015258 *v1 = (Unk02015258 *)((u8 *)this + 0x15d8);
+    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
     Unk02015258 *p = mUnk_0018;
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
             DC_FlushRange(p->mUnk_0c, p->mUnk_10);
-            func_02066f28((const u32 *) p->mUnk_0c, (u32 *) (void *)p->mUnk_14, p->mUnk_10);
+            func_02066f28((const u32 *) p->mUnk_0c, (u32 *) (void *) p->mUnk_14, p->mUnk_10);
             func_02015fe8(p);
         }
     }
@@ -51,8 +51,8 @@ void UnkStruct_020148b4::func_020153e0(u32 *a) {
     func_0201518c(a);
 }
 
-// non-matching: k0 in r5, k1 in r4, p in r2, `data_0203c244 + 7` in r3 and the call target in r1, not k0 in r6, k1 in r5, p in r3,
-// the end pointer in r4 and the call target in r2; 20 words differ
+// non-matching: regs: k0 in r5, k1 in r4, p in r2, `data_0203c244 + 7` in r3 and the called address in r1 vs k0 in r6, k1 in
+// r5, p in r3, the end pointer in r4 and the called address in r2; 20 words differ
 void UnkStruct_020148b4::func_02015294(u32 *a) {
     if (!(data_02089510 & 1)) {
         data_02089510 |= 1;
@@ -79,10 +79,11 @@ void UnkStruct_020148b4::func_02015294(u32 *a) {
 }
 
 // non-matching: `add r1, r0, r1` forms v1 in r1 and the return 0 is `mov r0, #0` at the end after `bcc`,
-// not v1 in r3 (`add r3, r0, r1`) with `mov r0, #0` before the first test and `bxcs lr`; `ldr r0, [r2, #20]` loads into r0, not r1; 11 words differ
+// not v1 in r3 (`add r3, r0, r1`) with `mov r0, #0` before the first test and `bxcs lr`; `ldr r0, [r2, #20]` loads into
+// r0, not r1; 11 words differ
 Unk02015258 *UnkStruct_020148b4::func_02015258() {
     Unk02015258 *p = mUnk_0018;
-    Unk02015258 *v1 = (Unk02015258 *)((u8 *)this + 0x15d8);
+    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
     while (p < v1) {
         if (p->mUnk_14 == 0) {
             return p;
@@ -92,31 +93,34 @@ Unk02015258 *UnkStruct_020148b4::func_02015258() {
     return 0;
 }
 
-// non-matching: o in r5 and r in r4 (`ldr r5, [r3, #324]`, `mov r4, r0`), not o in r4 and r in r5; 10 words differ
+static inline Unk02015258B *func_0201518c_inline(Unk02015258 *s) {
+    return s->mUnk_144;
+}
+
 void UnkStruct_020148b4::func_0201518c(u32 *a) {
     Unk02015258 *s = mUnk_15d8;
-    Unk02015258B *o = s->mUnk_144;
+    Unk02015258B *o = func_0201518c_inline(s);
     u32 v = a[1];
     if (v == 10) {
         mUnk_15e0 += s->mUnk_151 + 16;
         func_02014d24();
         return;
     }
-    u32 r = func_020572c4((struct Unk02057268 *) o, (u16)v);
+    u32 r = func_020572c4((struct Unk02057268 *) o, (u16) v);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
     Unk02014dbcB v1;
-    v1.mUnk_00 = (Unk02014dbcA *)func_02057268((struct Unk02057268 *) o, r);
+    v1.mUnk_00 = (Unk02014dbcA *) func_02057268((struct Unk02057268 *) o, r);
     Unk02015258A *h = o->mUnk_00->mUnk_08;
-    v1.mUnk_04 = (u8 *)h + 8 + r * h->mUnk_02;
+    v1.mUnk_04 = (u8 *) h + 8 + r * h->mUnk_02;
     func_02014fe8(&v1);
     mUnk_15dc += v1.mUnk_00->mUnk_02 + mUnk_15d8->mUnk_150;
 }
 
-// non-matching: s in r4 (`add r3, r0, #4096`, `ldr r4, [r3, #1496]`) and `lsl r6, r7, #3`, not s in r3 (`add r4, r0, #4096`) and `lsl r4, r7, #3`;
-// the spills are `str r5, [sp, #12]`, `str r2, [sp, #16]` and `str r1, [sp, #32]`,
-// not `str r5, [sp, #4]`, `str r2, [sp, #8]` and `str r1, [sp, #36]`; size 0x1b0 vs 0x1a4
+// non-matching: size, frame: s in r4 (`add r3, r0, #4096`, `ldr r4, [r3, #1496]`) and `lsl r6, r7, #3`, not s in r3 (`add r4, r0,
+// #4096`) and `lsl r4, r7, #3`; the spills are `str r5, [sp, #12]`, `str r2, [sp, #16]` and `str r1, [sp, #32]`, not
+// `str r5, [sp, #4]`, `str r2, [sp, #8]` and `str r1, [sp, #36]`; size 0x1b0 vs 0x1a4
 void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     Unk02015258 *s = mUnk_15d8;
     u32 v1 = mUnk_15e8;
@@ -138,10 +142,10 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
         u32 v12 = v11 < v6;
         u32 v13 = v11 * v7;
         for (x = 0; x < w; x++) {
-            u32 c = ((u32)*v4 >> v10) & 3;
+            u32 c = ((u32) *v4 >> v10) & 3;
             u32 v14 = v2 + (mUnk_15dc + x);
             u32 v15 = v14 < v7;
-            u32 v16 = x < (u32)v3;
+            u32 v16 = x < (u32) v3;
             if (c != 0 && v16 && v15 && v12) {
                 u32 v17 = v14 + v13;
                 if (v9 != 0) {
@@ -163,8 +167,9 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     }
 }
 
-// non-matching: lsl r6, r0, #3 and lsl r3, r5, #2, not lsl lr, r0, #3 and lsl ip, r5, #2; lsl r7, r8, #2 before the bcs 0xfc, not lsl r3, r8, #2 after it;
-// mov lr, r9 and mov ip, r1 with add r0, r6, ip and mul r2, r3, r0, not mov r7, r9 and mov r6, r1 with add r0, lr, r6 and mul r2, r0, ip; add sl, r7, r5, not add sl, r3, r5; 14 words differ
+// non-matching: regs, sched: lsl r6, r0, #3 and lsl r3, r5, #2, not lsl lr, r0, #3 and lsl ip, r5, #2; lsl r7, r8, #2 before the bcs
+// 0xfc, not lsl r3, r8, #2 after it; mov lr, r9 and mov ip, r1 with add r0, r6, ip and mul r2, r3, r0, not mov r7, r9
+// and mov r6, r1 with add r0, lr, r6 and mul r2, r0, ip; add sl, r7, r5, not add sl, r3, r5; 14 words differ
 void UnkStruct_020148b4::func_02014ec8(Unk02014ec8A *a) {
     u32 w;
     u32 h;
@@ -254,7 +259,7 @@ void UnkStruct_020148b4::func_02014d24() {
     if (k == 0) {
         mUnk_15dc = 0;
     } else {
-        u32 v = func_02015e18((UnkStruct_02015ec0 *)&mUnk_17f4, this, s->mUnk_144, s->mUnk_150);
+        u32 v = func_02015e18((UnkStruct_02015ec0 *) &mUnk_17f4, this, s->mUnk_144, s->mUnk_150);
         u32 v1 = mUnk_15d8->mUnk_18 << 3;
         if (v >= v1) {
             mUnk_15dc = 0;
@@ -367,11 +372,11 @@ void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f)
         p->mUnk_00_a = 0;
         p->mUnk_00_c = 0;
         p->mUnk_00_d = 0;
-        p->mUnk_00_e = (u16)(((s32)a->mUnk_08 >> 14) & 3);
-        p->mUnk_02_0 = (u16)(a->mUnk_00 << 3);
+        p->mUnk_00_e = (u16) (((s32) a->mUnk_08 >> 14) & 3);
+        p->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
         p->mUnk_02_9 = 0;
-        p->mUnk_02_e = (u16)(((s32)a->mUnk_08 >> 30) & 3);
-        p->mUnk_04_0 = (u16)((d + a->mUnk_04) >> 2);
+        p->mUnk_02_e = (u16) (((s32) a->mUnk_08 >> 30) & 3);
+        p->mUnk_04_0 = (u16) ((d + a->mUnk_04) >> 2);
         p->mUnk_04_a = f;
         p->mUnk_04_c = e;
         p->mUnk_06 = 0;

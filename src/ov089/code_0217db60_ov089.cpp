@@ -48,11 +48,9 @@ BOOL UnkStruct_0217fa64::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs: lsl r1, r5, #15 and mov r0, #32768 vs lsl r0, r5, #15 and mov r1, #32768, with the add #16384,
-// the stores to [sp] and [sp, #4] and the rsb using the swapped registers; 6 words differ (first +0x5c)
 BOOL UnkStruct_0217fa64::func_ov089_0217dd98() {
     if (func_ov010_020db45c((UnkStruct_02132378 *) this) == 0) {
-        return FALSE;
+        return 0;
     }
     s32 v1 = ((mUnk_08 & 3) + 1) * 2;
     mUnk_4b8 = v1 << 16;
@@ -61,12 +59,11 @@ BOOL UnkStruct_0217fa64::func_ov089_0217dd98() {
     mUnk_4a0.mUnk_0c = 0;
     mUnk_3f4.func_ov010_020db118(0);
     s32 v2 = v1 << 15;
-    s32 v3 = v2 + 0x4000;
-    mUnk_430.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
+    mUnk_430.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, v2 + 0x4000, -(v2 + 0x4000), 0, 0, 0);
     mUnk_430.func_0201c080();
-    mUnk_4b0 = *(Unk0217fa64Fn *) &data_020848dc;
+    mUnk_4b0 = *((Unk0217fa64Fn *) (&data_020848dc));
     func_ov089_0217dfa8(data_ov089_0217fa40, 0);
-    return TRUE;
+    return 1;
 }
 
 BOOL UnkStruct_0217fa64::func_ov089_0217de74(s32 a) {

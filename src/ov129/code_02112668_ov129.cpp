@@ -11,13 +11,15 @@ inline UnkStruct_020391e8::UnkStruct_020391e8() {}
 
 inline UnkStruct_020391e8::~UnkStruct_020391e8() {}
 
-// non-matching: regs: add r2, r0, #684 and add r3, r0, #680 vs add r3, r0, #684 and add r2, r0, #680, with the loads
-// through them swapped likewise; 7 words differ (first +0x10)
+static inline s16 *func_ov129_02112668_inline(s32 i) {
+    return &data_02080304[i];
+}
+
 void UnkStruct_02110428::func_ov129_02112668(s32 a) {
-    s16 v1 = data_02080304[(mUnk_2a0[a].mUnk_0c >> 4) * 2 + 1];
-    mUnk_2a0[a].mUnk_00 += (s32) (((s64) v1 * mUnk_2a0[a].mUnk_08 + 0x800) >> 12);
+    s16 v1 = *func_ov129_02112668_inline((mUnk_2a0[a].mUnk_0c >> 4) * 2 + 1);
+    mUnk_2a0[a].mUnk_00 += (s32) ((s64) v1 * mUnk_2a0[a].mUnk_08 + 0x800 >> 12);
     s16 v2 = data_02080304[(mUnk_2a0[a].mUnk_0c >> 4) * 2];
-    mUnk_2a0[a].mUnk_04 += (s32) (((s64) v2 * mUnk_2a0[a].mUnk_08 + 0x800) >> 12);
+    mUnk_2a0[a].mUnk_04 += (s32) ((s64) v2 * mUnk_2a0[a].mUnk_08 + 0x800 >> 12);
 }
 
 void func_ov129_0211270c(UnkStruct_02110428 *a) {

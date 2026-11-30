@@ -138,19 +138,19 @@ void func_ov054_02166328(Unk0217199c *a, UnkStruct_02039208 *b, UnkStruct_020392
     } while (v1 < (Unk0217199cA *) v9);
 }
 
-// non-matching: regs: v1 in r5 vs ip (ldr r5, [r4, #3184] and ldrh r2, [r5, #16] and ldrh r2, [r5, #18]); 3 words differ
-// (first +0xc)
 void func_ov054_021664a8(Unk0217199c *a) {
-    Unk0217199cB *v3 = &a->mUnk_8c0;
-    Unk0217199cC *v1 = a->mUnk_c70;
-    a->mUnk_c78 -= v1->mUnk_10;
-    a->mUnk_c7a -= v1->mUnk_12;
-    func_ov054_02166154(v3);
     Unk0217199cA *v2 = &a->mUnk_000[0];
+    Unk0217199cC *v1 = a->mUnk_c70;
+    u16 b;
+    b = v1->mUnk_10;
+    a->mUnk_c78 -= b;
+    a->mUnk_c7a -= v1->mUnk_12;
+    func_ov054_02166154(&a->mUnk_8c0);
+    Unk0217199cB *v3 = &a->mUnk_8c0;
     do {
         func_ov054_02166794(v2);
         v2++;
-    } while (v2 < (Unk0217199cA *) &a->mUnk_8c0);
+    } while (v2 < (Unk0217199cA *) v3);
 }
 
 void func_ov054_02166504(Unk0217199c *a, UnkStruct_02018b68 *b, u32 c) {

@@ -130,8 +130,6 @@ BOOL UnkStruct_0217fbb4::func_ov089_0217e5cc(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs: mov r3, #1 and ldr r2, [ip, #4] and ldrb r1, [r2, #284] and cmp r2, r1 vs mov r1, #1 and ldr r3,
-// [ip, #4] and ldrb r2, [r3, #284] and cmp r3, r2; 8 words differ (first +0x18)
 BOOL UnkStruct_0217fbb4::func_ov089_0217e670() {
     s32 v2 = 0;
     s32 v3 = 0;
@@ -139,15 +137,16 @@ BOOL UnkStruct_0217fbb4::func_ov089_0217e670() {
     while (v1 != 0) {
         UnkStruct_020986e0 *v4 = v1->mUnk_04;
         if (v4->mUnk_11c == 1) {
-            v2 = 1;
             if (v4->mUnk_5c.mUnk_04 < mUnk_5c.mUnk_04) {
                 v3 = v3 + 2;
             } else {
                 v3 = v3 - 2;
             }
+            v2 = 1;
         }
         v1 = v1->mUnk_0c;
     }
+
     if (v2 != 0) {
         mUnk_509 = v3;
     }

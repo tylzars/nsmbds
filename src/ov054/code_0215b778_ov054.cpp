@@ -345,24 +345,25 @@ void UnkStruct_0216e058::func_ov054_0215c3f4() {
     mUnk_70c.func_ov000_020ab3b4();
 }
 
-// non-matching: regs: mul r1, r0, r1 and lsr ip, r1, #15 vs mul r3, r0, r1 and lsr r0, r3, #15; ldr r3, [r2, #60] vs
-// ldr ip, [r2, #60]; mla r0, r4, r0, r2 vs mla r1, r4, r1, r3; lsr r3, r1, #15 and sub r4, r3, r0 vs lsr r4, r1, #15
-// and sub r3, r4, r0; 22 words differ (first +0x24)
+static inline u32 func_ov054_0215c490_inline(u32 v5) {
+    return v5 & 0x7fff;
+}
+
 void UnkStruct_0216e058::func_ov054_0215c490() {
     s32 v1 = mUnk_08 & 1;
     u32 v2 = func_0200e6f4();
-    u32 v3 = ((v2 & 0x7fff) * 0x7fff) >> 15;
+    u32 v3 = (vu32) (v2 & 0x7fff) * 0x7fff >> 15;
     s32 v9 = data_02088bdc.mUnk_3c;
     s8 *v10 = data_ov054_0216c1b0 + v1 * 10;
     s8 v4 = v10[v3 % 10];
     if (v9 == 0 && v4 == 1) {
         if (v1 == 0) {
             u32 v5 = func_0200e6f4();
-            u32 v6 = ((v5 & 0x7fff) * 0x7fff) >> 15;
+            u32 v6 = (vu32) (func_ov054_0215c490_inline(v5) * 0x7fff) >> 15;
             v4 = data_ov054_0216c1b0[v6 % 7];
         } else if (v1 == 1) {
             u32 v7 = func_0200e6f4();
-            u32 v8 = ((v7 & 0x7fff) * 0x7fff) >> 15;
+            u32 v8 = (v7 & 0x7fff) * 0x7fff >> 15;
             v4 = data_ov054_0216c1ba[v8 & 7];
         }
     }

@@ -84,14 +84,11 @@ void UnkStruct_02181f44::func_ov088_0217de68(s32 a) {
     mUnk_548 = 1;
 }
 
-// non-matching: regs: ldrsh ip, [r2, #96] and ldrsh r3, [r2, #94] vs ldrsh r1, [r2, #96] and ldrsh ip, [r2, #94]; rsb
-// r1, ip, #0 and cmp r3, r1 vs rsb r3, r1, #0 and cmp ip, r3; add r1, ip, ip, lsr #31 vs add r1, r1, r1, lsr #31; 5
-// words differ (first +0x2c)
 void UnkStruct_02181f44::func_ov088_0217de94() {
     mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_55e;
     mUnk_55e = mUnk_55e - mUnk_562;
     if (mUnk_55e < -mUnk_560) {
-        mUnk_560 = mUnk_560 / 2;
+        mUnk_560 /= 2;
         mUnk_55e = mUnk_560;
         mUnk_566 = mUnk_566 - 1;
         if (mUnk_566 == 0) {
@@ -130,14 +127,11 @@ void UnkStruct_02181f44::func_ov088_0217dfac() {
     mUnk_54c = v1.mUnk_14 * 30;
 }
 
-// non-matching: regs: ldrsh ip, [r2, #96] and ldrsh r3, [r2, #94] vs ldrsh r1, [r2, #96] and ldrsh ip, [r2, #94]; rsb
-// r1, ip, #0 and cmp r3, r1 vs rsb r3, r1, #0 and cmp ip, r3; add r1, ip, ip, lsr #31 vs add r1, r1, r1, lsr #31; 5
-// words differ (first +0x2c)
 void UnkStruct_02181f44::func_ov088_0217dfd4() {
     mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 - mUnk_55e;
     mUnk_55e = mUnk_55e - mUnk_562;
     if (mUnk_55e < -mUnk_560) {
-        mUnk_560 = mUnk_560 / 2;
+        mUnk_560 /= 2;
         mUnk_55e = mUnk_560;
         mUnk_566 = mUnk_566 - 1;
         if (mUnk_566 == 0) {

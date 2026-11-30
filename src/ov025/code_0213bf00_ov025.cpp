@@ -201,7 +201,10 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
     return 1;
 }
 
-// non-matching: the pointer in r0 on entry is kept in r6, not r5, and v3 in r5, not r6; 20 words differ (first +0x4)
+static inline Unk02020608 *func_ov025_0213c544_inline(u32 a) {
+    return func_02020608(a);
+}
+
 void UnkStruct_021416c4::func_ov025_0213c544() {
     if (func_020202a0() == 1) {
         Unk02020608 *v4 = (Unk02020608 *) func_020205ec();
@@ -215,7 +218,7 @@ void UnkStruct_021416c4::func_ov025_0213c544() {
         mUnk_400.mUnk_04 = v4->mUnk_5c.mUnk_04;
         return;
     }
-    Unk02020608 *v3 = func_02020608(0);
+    Unk02020608 *v3 = func_ov025_0213c544_inline(0);
     Unk02020608 *v1 = func_02020608(1);
     if (func_ov025_0213cdec(v3) != 0) {
         s32 v2 = mUnk_400.mUnk_04 - v3->mUnk_5c.mUnk_04;

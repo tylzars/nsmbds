@@ -229,16 +229,16 @@ BOOL UnkStruct_020e3c0c::func_ov010_020e2e1c() {
     return 1;
 }
 
-// non-matching: ldrsh r2, [r1, r2] and and r1, r3, #2, not ldrsh r1, [r1, r2] and and r2, r3, #2; asr r5, r1, #1 and
-// strh r2, [r7, #82] use r1 and r2 swapped; 4 words differ (first +0x28)
 void UnkStruct_020e3c0c::func_ov010_020e2fd8() {
     UnkStruct_020391e8 v1(0);
     u8 v2 = mUnk_85;
-    mUnk_4c.mUnk_06 = data_ov010_02121878[v2 & 1];
     u8 v3 = v2 & 1;
     u8 v4 = (v2 & 2) >> 1;
+    mUnk_4c.mUnk_06 = data_ov010_02121878[v2 & 1];
     s32 v5 = 0;
-    data_ov000_020ca858(mUnk_0c.mUnk_04 >> 12, mUnk_0c.mUnk_08 >> 12, &v1.mUnk_04, &v1.mUnk_08);
+    u32 a;
+    a = mUnk_0c.mUnk_08 >> 12;
+    data_ov000_020ca858(mUnk_0c.mUnk_04 >> 12, a, &v1.mUnk_04, &v1.mUnk_08);
     if (v1.mUnk_04 <= -0x50 || v1.mUnk_04 >= 0x50) {
         v5 = 1;
     }

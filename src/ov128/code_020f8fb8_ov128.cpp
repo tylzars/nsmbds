@@ -95,8 +95,6 @@ void UnkStruct_020f7968::func_ov128_020f93d8(s32 a, s32 b) {
     mUnk_2520[a].mUnk_a6[b] = 0;
 }
 
-// non-matching: regs: a * 192 is in r7 and the pointer to mUnk_2520[a] in r8, not r8 and r9; v3 is in r9, not r7; 17
-// words differ (first +0xc)
 void UnkStruct_020f7968::func_ov128_020f9480(s32 a) {
     s32 v1 = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -104,6 +102,7 @@ void UnkStruct_020f7968::func_ov128_020f9480(s32 a) {
             v1++;
         }
     }
+
     s32 v2 = mUnk_2b24;
     if (v2 != 0 && mUnk_2520[a].mUnk_be == 1) {
         mUnk_2520[a].mUnk_be++;
@@ -113,14 +112,19 @@ void UnkStruct_020f7968::func_ov128_020f9480(s32 a) {
     }
     s32 i;
     s32 v3 = 0;
-    for (i = 0; i < 2; i++) {
-        if (mUnk_2520[a].mUnk_a0[i] != 0) {
-            (this->*data_ov128_02106594[mUnk_2520[a].mUnk_b2[i]])(a, i);
-            func_ov128_020f93d8(a, i);
-            if (mUnk_2520[a].mUnk_b2[i] != 1) {
-                v3++;
+    i = 0;
+    if (i < 2) {
+        do {
+            if (mUnk_2520[a].mUnk_a0[i] != 0) {
+                (this->*data_ov128_02106594[mUnk_2520[a].mUnk_b2[i]])(a, i);
+                func_ov128_020f93d8(a, i);
+                if (mUnk_2520[a].mUnk_b2[i] != 1) {
+                    v3 = (s32) (v3 + 1);
+                    v3 = (u32) v3;
+                }
             }
-        }
+            i = i + 1;
+        } while (i < 2);
     }
     if (v3 != 0) {
         return;

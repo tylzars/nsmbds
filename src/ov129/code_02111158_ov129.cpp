@@ -410,24 +410,23 @@ void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
     func_02010fa0((u32) mUnk_298.mUnk_04, v1 | func_02010f00(data_020887f0, (u32) mUnk_298.mUnk_04));
 }
 
-// non-matching: regs: v1 in sl, v2 in r9, v3 in r8, v4 in r7, v5 in r6 vs v1 in r8, v2 in r7, v3 in r6, v4 in sl, v5 in
-// r9; 16 words differ (first +0x10)
 void UnkStruct_02110428::func_ov129_02111df4(s32 a) {
+    s32 v4;
+    s32 v5;
     s32 v1 = 0;
     s32 v2 = 0;
     s32 v3;
-    s32 v4;
-    s32 v5;
     for (; v2 < 8; v2++) {
         for (v3 = 0; v3 < 8; v3++) {
             v4 = v3 + ((mUnk_2a0[a].mUnk_00 >> 12) - 4);
             v5 = v2 + ((mUnk_2a0[a].mUnk_04 >> 12) - 4);
-            s32 *v6 = (s32 *) (G2S_GetBG0CharPtr() + (((v4 >> 3) + ((v5 >> 3) << 5)) << 5));
-            if (((v6[v5 & 7] >> ((v4 & 7) << 2)) & 15) == 0) {
+            s32 *v6 = (s32 *) (G2S_GetBG0CharPtr() + ((v4 >> 3) + (v5 >> 3 << 5) << 5));
+            if ((v6[v5 & 7] >> ((v4 & 7) << 2) & 15) == 0) {
                 v1++;
             }
         }
     }
+
     if (v1 == 0) {
         return;
     }

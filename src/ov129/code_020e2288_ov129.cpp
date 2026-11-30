@@ -13,9 +13,8 @@ static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const UnkSt
     p->mUnk_08 = t.mUnk_08;
 }
 
-// non-matching: regs: the mUnk_8e[i] read after the func_02043604 call is add r1, sl, r9, lsl #1 with ldrsh r1, [r1,
-// #142], not add r0, sl, r9, lsl #1 with ldrsh r1, [r0, #142]; 2 words differ (first +0x138)
 void UnkStruct_020e0b50::func_ov129_020e2288() {
+    s16 b;
     if (mUnk_a8 != 0) {
         return;
     }
@@ -23,9 +22,9 @@ void UnkStruct_020e0b50::func_ov129_020e2288() {
     for (s32 i = 2; i < 5; i++) {
         s32 j = i - 1;
         UnkStruct_020391e8 a = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
-            (UnkStruct_020391e8 *) &mUnk_18[i], &mUnk_18[j].mUnk_04);
-        if (func_02045cd0((Unk020391e8 *) &a)) {
-            func_02045f14((Unk020391e8 *) &a, mUnk_60[i] + i * 8192);
+            (UnkStruct_020391e8 *) (&mUnk_18[i]), &mUnk_18[j].mUnk_04);
+        if (func_02045cd0((Unk020391e8 *) (&a))) {
+            func_02045f14((Unk020391e8 *) (&a), mUnk_60[i] + i * 8192);
             s16 y = -func_02043b6c(a.mUnk_04, a.mUnk_08);
             s16 e = mUnk_8e[j];
             s16 x = 0;
@@ -38,17 +37,20 @@ void UnkStruct_020e0b50::func_ov129_020e2288() {
                 y = e + 8192;
             }
             func_02043604(&mUnk_8e[i], y, 2, 256);
-            ((void (*)(UnkStruct_020391e8 *, s16)) func_02045c28)(&a, x - (y - mUnk_8e[i]));
+            b = mUnk_8e[i];
+            b = (s16) b;
+            ((void (*)(UnkStruct_020391e8 *, s16)) func_02045c28)(&a, x - (y - b));
         }
         func_ov129_020e2288_inline(&mUnk_18[i], ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(
-                                                    (UnkStruct_020391e8 *) &mUnk_18[j], &a.mUnk_04));
+                                                    (UnkStruct_020391e8 *) (&mUnk_18[j]), &a.mUnk_04));
     }
+
     s16 v = mUnk_8a - mUnk_8e[1];
     UnkStruct_020391e8 c(0, -65536);
     func_02043604(&mUnk_8e[0], (s16) (mUnk_8e[1] + v), 8, 256);
     ((void (*)(UnkStruct_020391e8 *, s32)) func_02045c28)(&c, mUnk_8e[0]);
     func_ov129_020e2288_inline(&mUnk_18[0], ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(
-                                                (UnkStruct_020391e8 *) &mUnk_18[0] + 1, &c.mUnk_04));
+                                                (UnkStruct_020391e8 *) (&mUnk_18[0]) + 1, &c.mUnk_04));
 }
 
 void UnkStruct_020e0b50::func_ov129_020e24c4() {

@@ -348,14 +348,16 @@ void func_ov010_021205d4(Unk02020608 *a) {
     func_ov010_02103074(a, 1);
 }
 
-// non-matching: data_ov010_02122c94 loaded into lr, not r5, and the smull high word in r5, not lr; 8 words differ
-// (first +0x34)
 void func_ov010_02120618(Unk02020608 *a) {
+    Unk02122c94 *c;
     a->mUnk_ba6 = 2;
     func_ov010_021207d8(a);
     a->mUnk_784 |= 0x40;
     func_ov010_02120868(a);
-    s32 v1 = *(s32 *) data_ov010_02122c94[a->mUnk_7ab].mUnk_00 - a->mUnk_758;
+    c = (Unk02122c94 *) (&data_ov010_02122c94[a->mUnk_7ab]);
+    c = data_ov010_02122c94;
+    c += a->mUnk_7ab;
+    s32 v1 = *((s32 *) c->mUnk_00) - a->mUnk_758;
     a->mUnk_adc = v1 / 60;
     a->mUnk_6bc = (Unk0209a6d4 *) data_ov010_02122c94[a->mUnk_7ac].mUnk_00;
     a->mUnk_ba7 = 60;

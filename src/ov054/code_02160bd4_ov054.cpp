@@ -11,15 +11,13 @@ void UnkStruct_02160bd4::func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d) {
     func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_0c, c | 0x40000000, 0, 0);
 }
 
-// non-matching: regs: add r3, r1, #128 and asr r2, ip, #8 vs add r2, r1, #128 and asr r3, ip, #8; orr r0, r2, r3, asr
-// #8 vs orr r0, r3, r2, asr #8; 6 words differ (first +0x40)
 s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
     UnkStruct_020391e8 v1 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(b, &a->mUnk_04);
     c->mUnk_04 = v1.mUnk_04;
     c->mUnk_08 = v1.mUnk_08;
     v1.mUnk_04 += 0x80;
-    v1.mUnk_08 += 0x80;
     v1.mUnk_04 >>= 8;
+    v1.mUnk_08 += 0x80;
     v1.mUnk_08 >>= 8;
     return v1.mUnk_04 | v1.mUnk_08;
 }
@@ -263,13 +261,11 @@ Unk02161f04A *UnkStruct_02161f04::func_ov054_021614c8(Unk02161f04A *a, Unk020ccc
     return a;
 }
 
-// non-matching: regs: add r3, r0, #128 and asr r2, r1, #8 vs add r2, r0, #128 and asr r3, r1, #8; orr r0, r2, r3, asr
-// #8 vs orr r0, r3, r2, asr #8; 6 words differ (first +0x28)
 s32 UnkStruct_02161f04::func_ov054_02161540(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
     UnkStruct_020391e8 v1 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(b, &a->mUnk_04);
     v1.mUnk_04 += 0x80;
-    v1.mUnk_08 += 0x80;
     v1.mUnk_04 >>= 8;
+    v1.mUnk_08 += 0x80;
     v1.mUnk_08 >>= 8;
     return v1.mUnk_04 | v1.mUnk_08;
 }

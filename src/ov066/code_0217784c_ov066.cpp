@@ -3,8 +3,6 @@
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
 
-// non-matching: regs: v3 in r0 and the data_ov066_021788b0 word in r1 vs v3 in r1 and that word in r0 (ldr r0, [r4,
-// #240] at +0xcc); v4 in r1 vs r0 (ldr r1, [r4, #244] at +0xe8); 15 words differ (first +0xcc)
 BOOL UnkStruct_02178b04::func_ov066_0217784c(s32 a) {
     s32 v3;
     s32 v4;
@@ -20,7 +18,7 @@ BOOL UnkStruct_02178b04::func_ov066_0217784c(s32 a) {
     } else {
         if (mUnk_5d4 < 0x2280 && func_ov066_021779e4() != 0) {
             func_ov000_02099884(mUnk_3e4);
-            return TRUE;
+            return 1;
         }
         if (mUnk_f0 < 0x1000) {
             s32 v2 = mUnk_f0 + 0x40;
@@ -30,22 +28,23 @@ BOOL UnkStruct_02178b04::func_ov066_0217784c(s32 a) {
             mUnk_f0 = v2;
             mUnk_f4 = v2;
             mUnk_f8 = v2;
-            v4 = mUnk_f4;
             v3 = mUnk_f0;
-            mUnk_134 = MUL_FIXED12_ROUNDED(data_ov066_021788b0.mUnk_00, v3);
-            mUnk_138 = MUL_FIXED12_ROUNDED(data_ov066_021788b0.mUnk_04, v4);
-            mUnk_13c = MUL_FIXED12_ROUNDED(data_ov066_021788b0.mUnk_08, v3);
-            mUnk_140 = MUL_FIXED12_ROUNDED(data_ov066_021788b0.mUnk_0c, v4);
+            v4 = mUnk_f4;
+            v3 = (s32) v3;
+            mUnk_134 = (s32) ((s64) data_ov066_021788b0.mUnk_00 * v3 + 0x800 >> 12);
+            mUnk_138 = (s32) ((s64) data_ov066_021788b0.mUnk_04 * v4 + 0x800 >> 12);
+            mUnk_13c = (s32) ((s64) data_ov066_021788b0.mUnk_08 * v3 + 0x800 >> 12);
+            mUnk_140 = (s32) ((s64) data_ov066_021788b0.mUnk_0c * v4 + 0x800 >> 12);
         }
         func_ov000_020a0a70();
         if (mUnk_5d8 != 0) {
             mUnk_5d8 = mUnk_5d8 - 1;
         } else {
-            func_020433f8((s16 *) &mUnk_9c.mUnk_06, 0, 0xc0);
+            func_020433f8((s16 *) (&mUnk_9c.mUnk_06), 0, 0xc0);
         }
         mUnk_3f4[0].mUnk_90.func_0201feb8();
     }
-    return TRUE;
+    return 1;
 }
 
 BOOL UnkStruct_02178b04::func_ov066_021779e4() {

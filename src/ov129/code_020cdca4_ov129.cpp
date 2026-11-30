@@ -271,8 +271,6 @@ void UnkStruct_020ccd94::func_ov129_020ce818(s32 a, s32 b) {
     }
 }
 
-// non-matching: regs: a * 192 in r7, not r8; this + a * 192 in r8, not r9; the second loop's i in r9, not sl; v3 in sl,
-// not r7; 22 words differ
 void UnkStruct_020ccd94::func_ov129_020ce8b4(s32 a) {
     s32 v1 = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -280,6 +278,7 @@ void UnkStruct_020ccd94::func_ov129_020ce8b4(s32 a) {
             v1++;
         }
     }
+
     s32 v2 = func_02010f68(a, mUnk_8b0.mUnk_04);
     if (v2 != 0) {
         if (mUnk_c0[a].mUnk_be == 1) {
@@ -298,10 +297,12 @@ void UnkStruct_020ccd94::func_ov129_020ce8b4(s32 a) {
             (this->*data_ov129_02121c08[mUnk_c0[a].mUnk_b2[i]])(a, i);
             func_ov129_020ce818(a, i);
             if (mUnk_c0[a].mUnk_b2[i] != 1) {
-                v3++;
+                v3 = (s32) (v3 + 1);
+                v3 = (s32) v3;
             }
         }
     }
+
     if (v3 != 0) {
         return;
     }

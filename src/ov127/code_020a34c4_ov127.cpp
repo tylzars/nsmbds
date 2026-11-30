@@ -172,8 +172,10 @@ void UnkStruct_020a4bb0::func_ov127_020a3c50() {
     mUnk_4c = data_ov127_020b1c7c;
 }
 
-// non-matching: ldrsh at +0x44 and sub #32 use r3, not r2; the first subs/rsbmi use r0, not r1; the second ldrb loads
-// into r1 through r2, not into r0 through r3; 8 words differ (first +0x44)
+static inline u8 func_ov127_020a3cdc_inline2(u8 v) {
+    return data_0208b4c8[v].mUnk_03;
+}
+
 void UnkStruct_020a4bb0::func_ov127_020a3cdc() {
     s32 t = 0;
     u8 v = data_0208b4c4;
@@ -183,8 +185,8 @@ void UnkStruct_020a4bb0::func_ov127_020a3cdc() {
         }
     }
     if (t != 0) {
+        u8 w = func_ov127_020a3cdc_inline2(v);
         s32 y = mUnk_4a - 32;
-        s32 w = data_0208b4c8[v].mUnk_03;
         if (func_ov127_020a3cdc_inline(mUnk_48 - data_0208b4c8[v].mUnk_02) < 24 &&
             func_ov127_020a3cdc_inline(y - w) < 38) {
             func_0204354c(&mUnk_44, 0, 8);

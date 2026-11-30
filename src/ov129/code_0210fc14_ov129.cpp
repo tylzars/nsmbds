@@ -265,14 +265,13 @@ void UnkStruct_02110428::func_ov129_02110608(s32 a) {
     reg_GX_DISPCNT &= ~0xe000;
 }
 
-// non-matching: regs: mul lr, r1, r2 vs mul ip, r1, r2; ldrsh r3, [r1, r2] vs ldrsh r6, [r0, r2]; smull r8, r7, r5, r3
-// vs smull r8, r7, r6, r5; the later adds, shifts and stores use shifted registers the same way; 61 words differ (first
-// +0x8)
 void UnkStruct_02110428::func_ov129_02110630(s32 a) {
-    mUnk_a8c[a].mUnk_00 +=
-        (s32) (((s64) mUnk_a8c[a].mUnk_08 * data_02080304[(mUnk_a8c[a].mUnk_0c >> 4) * 2 + 1] + 0x800) >> 12);
-    mUnk_a8c[a].mUnk_04 +=
-        (s32) (((s64) mUnk_a8c[a].mUnk_08 * data_02080304[(mUnk_a8c[a].mUnk_0c >> 4) * 2] + 0x800) >> 12);
+    s16 b;
+    s16 c;
+    c = data_02080304[(mUnk_a8c[a].mUnk_0c >> 4) * 2 + 1];
+    mUnk_a8c[a].mUnk_00 += (s32) ((s64) mUnk_a8c[a].mUnk_08 * c + 0x800 >> 12);
+    b = data_02080304[(mUnk_a8c[a].mUnk_0c >> 4) * 2];
+    mUnk_a8c[a].mUnk_04 += (s32) ((s64) mUnk_a8c[a].mUnk_08 * b + 0x800 >> 12);
     s32 v1 = mUnk_a8c[a].mUnk_00 >> 12;
     s32 v2 = mUnk_a8c[a].mUnk_04 >> 12;
     s32 v3 = 0;

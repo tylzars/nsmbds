@@ -382,11 +382,10 @@ BOOL UnkStruct_021331e8::func_ov020_0213203c() {
     return TRUE;
 }
 
-// non-matching: e in r0 and the mul result in r1, not e in r3 and the mul in r0; h in r2 with mov r3, #1 and lsl r1,
-// r3, r5, not h in r1 with mov r2, #1 and lsl r0, r2, r5; cmp r5, r0 and cmp ip, r0, not cmp r5, r3 and cmp ip, r3; 17
-// words differ (first +0x84)
 void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
     s32 b = 0;
+    s32 i;
+    s32 j;
     if (mUnk_474[0] != 0) {
         b++;
     }
@@ -396,17 +395,20 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
     u32 d = 0;
     u16 c = mUnk_4de;
     if (c > 1) {
-        d = (c * (func_0200e6f4() & 0x7fff) * 2) >> 16;
-        if (mUnk_4c4 & (1 << d)) {
+        d = c * (func_0200e6f4() & 0x7fff) * 2 >> 16;
+        if (mUnk_4c4 & 1 << d) {
             c = mUnk_4de;
-            d = (c * (func_0200e6f4() & 0x7fff) * 2) >> 16;
-            s32 e = mUnk_4de;
+            i = c * (func_0200e6f4() & 0x7fff) * 2;
+            d = i;
+            d >>= 16;
             s32 f = 0;
-            if (e > 0) {
+            u16 e = mUnk_4de;
+            j = (s32) e;
+            if (j > 0) {
                 u32 g = mUnk_4c4;
                 s32 h = 0;
                 while (1) {
-                    if (!(g & (1 << d))) {
+                    if (!(g & 1 << d)) {
                         break;
                     }
                     d = (u16) (d + 1);
@@ -426,16 +428,16 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
                 return;
             }
         }
-        mUnk_4c4 = mUnk_4c4 | (1 << d);
+        mUnk_4c4 = mUnk_4c4 | 1 << d;
     }
-    mUnk_4c4 = mUnk_4c4 & (-1 ^ (1 << mUnk_4da[b]));
+    mUnk_4c4 = mUnk_4c4 & (-1 ^ 1 << mUnk_4da[b]);
     UnkStruct_02039208 v1;
     v1.mUnk_04 = data_ov000_020ca4cc[d].mUnk_00 + 0x10000;
     v1.mUnk_08 = data_ov000_020ca4cc[d].mUnk_04 - 0x20000;
     v1.mUnk_0c = 0x180000;
     Unk0204ccec *p = func_ov000_020a0b64(0x22, 1, &v1, 0, 0, 0);
     if (p != 0) {
-        mUnk_474[b] = *(s32 *) p->mUnk_04;
+        mUnk_474[b] = *((s32 *) p->mUnk_04);
         mUnk_4da[b] = d;
         if (a != 0) {
             func_02012398(0x55, 0);
