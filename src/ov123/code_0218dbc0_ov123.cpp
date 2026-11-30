@@ -651,3 +651,12 @@ UnkStruct_0218f564 *func_ov123_0218efec(void) {
 }
 
 UnkStruct_0218f678::~UnkStruct_0218f678() {}
+
+Unk0218f564Fn data_ov123_0218f820 = &UnkStruct_0218f564::func_ov123_0218e8f4;
+Unk0218f564Fn data_ov123_0218f7f8 = &UnkStruct_0218f564::func_ov123_0218e850;
+Unk0218f564Fn data_ov123_0218f810 = &UnkStruct_0218f564::func_ov123_0218e09c;
+Unk0218f564Fn data_ov123_0218f808 = &UnkStruct_0218f564::func_ov123_0218e690;
+Unk0218f564Fn data_ov123_0218f7e8 = &UnkStruct_0218f564::func_ov123_0218e5c8;
+Unk0218f564Fn data_ov123_0218f7f0 = &UnkStruct_0218f564::func_ov123_0218e414;
+Unk0218f564Fn data_ov123_0218f800 = &UnkStruct_0218f564::func_ov123_0218df24;
+Unk0218f564Fn data_ov123_0218f818 = &UnkStruct_0218f564::func_ov123_0218deb8;
