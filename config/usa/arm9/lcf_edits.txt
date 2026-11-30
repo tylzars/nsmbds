@@ -14416,3 +14416,5 @@ alias func_ov047_02148114 _Z19func_ov047_02148114v 0
 alias func_ov053_0215cc60 _Z19func_ov053_0215cc60v 0
 alias func_ov053_0215cc70 _Z19func_ov053_0215cc70v 0
 alias func_ov053_0215cc9c _Z19func_ov053_0215cc9cv 0
+
+alias func_ov055_021726c0 _Z19func_ov055_021726c0v 0
