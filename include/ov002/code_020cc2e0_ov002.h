@@ -25,16 +25,30 @@ public:
     void func_ov002_020cc328();
     void func_ov002_020cc514();
 
-    /* 5c */ u8 pad_5c[0x17c];
+    /* 5c */ u8 pad_5c[8];
+    /* 64 */ u8 mUnk_64[0x174];
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;
     /* 1e0 */ s32 mUnk_1e0;
     /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ u8 pad_1e8[0x14];
+    /* 1e8 */ s32 mUnk_1e8;
+    /* 1ec */ s32 mUnk_1ec;
+    /* 1f0 */ s32 mUnk_1f0;
+    /* 1f4 */ s32 mUnk_1f4;
+    /* 1f8 */ s32 mUnk_1f8;
     /* 1fc */ s32 mUnk_1fc;
     /* 200 */ u8 pad_200[4];
     /* 204 */ s32 mUnk_204;
-    /* 208 */ u8 pad_208[0x28];
+    /* 208 */ u8 pad_208[4];
+    /* 20c */ s32 mUnk_20c;
+    /* 210 */ s32 mUnk_210;
+    /* 214 */ s32 mUnk_214;
+    /* 218 */ s32 mUnk_218;
+    /* 21c */ s32 mUnk_21c;
+    /* 220 */ s32 mUnk_220;
+    /* 224 */ s32 mUnk_224;
+    /* 228 */ s32 mUnk_228;
+    /* 22c */ s32 mUnk_22c;
 };
 
 extern Unk020cd11c data_ov002_020cd11c[];

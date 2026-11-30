@@ -1,7 +1,7 @@
 func_ov002_020cc2e0 kind:function(arm,size=0x20) addr:0x020cc2e0
 func_ov002_020cc300 kind:function(arm,size=0x28) addr:0x020cc300
 _ZN18UnkStruct_020cd2b819func_ov002_020cc328Ev kind:function(arm,size=0x1ec) addr:0x020cc328
-func_ov002_020cc514 kind:function(arm,size=0xb84) addr:0x020cc514
+_ZN18UnkStruct_020cd2b819func_ov002_020cc514Ev kind:function(arm,size=0xb84) addr:0x020cc514
 func_ov002_020cd098 kind:function(arm,size=0x8) addr:0x020cd098
 _ZN18UnkStruct_020cd2b819func_ov002_020cd0a0Ev kind:function(arm,size=0x8) addr:0x020cd0a0
 _ZN18UnkStruct_020cd2b819func_ov002_020cd0a8Ev kind:function(arm,size=0x4) addr:0x020cd0a8
