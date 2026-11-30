@@ -13,11 +13,10 @@ s32 func_ov129_02113be8(s32 a) {
     return a & 1;
 }
 
-// non-matching: regs, order: sub r8, r5, r4 before addle sp, sp, #28 vs after ldr r0, [sp, #8]; ldr r5, [pc, #240]
-// before str r0, [sp, #20] vs after mov r0, #15; add r7, r0, r1 vs add r7, r1, r0; 10 words differ (first +0x48)
 void UnkStruct_0211baac::func_v18(s32 a, s32 b, s32 c, s32 d) {
     u32 v1;
     s32 v2 = d / 2;
+    u32 e;
     if (b < 0) {
         v1 = G2_GetBG1CharPtr();
         b += 192;
@@ -29,20 +28,31 @@ void UnkStruct_0211baac::func_v18(s32 a, s32 b, s32 c, s32 d) {
     u32 *v5;
     s32 j;
     s32 i;
-    for (i = 0, v4 = b - v2; i < d; i++, v4++) {
-        j = 0;
-        if (d > 0) {
-            for (; j < d; j++) {
-                v3 = j + (a - v2);
-                if (v3 >= 0 && v3 < 256 && v4 >= 0 && v4 < 192) {
-                    v5 = (u32 *) (v1 + ((v4 / 8) * 32 + v3 / 8) * 32 + (v4 & 7) * 4);
-                    MIi_CpuCopy32(v5, &data_ov129_021226d0, 4);
-                    s32 v6 = (v3 & 7) * 4;
-                    data_ov129_021226d0 = (data_ov129_021226d0 & (-1 ^ (0xf << v6))) | (c << v6);
-                    MIi_CpuCopy32(&data_ov129_021226d0, v5, 4);
+    i = 0;
+    v4 = b - v2;
+    if (i < d) {
+        v4 = b - v2;
+        do {
+            j = 0;
+            if (d > 0) {
+                if (j < d) {
+                    do {
+                        v3 = j;
+                        v3 += a - v2;
+                        if (v3 >= 0 && v3 < 256 && v4 >= 0 && v4 < 192) {
+                            e = v1 + (v4 / 8 * 32 + v3 / 8) * 32;
+                            e += (v4 & 7) * 4;
+                            MIi_CpuCopy32(v5 = (u32 *) e, &data_ov129_021226d0, 4);
+                            s32 v6 = (v3 & 7) * 4;
+                            data_ov129_021226d0 = data_ov129_021226d0 & (-1 ^ 0xf << v6) | c << v6;
+                            MIi_CpuCopy32(&data_ov129_021226d0, v5, 4);
+                        }
+                        j += 1;
+                    } while (j < d);
                 }
             }
-        }
+            i++, v4++;
+        } while (i < d);
     }
 }
 

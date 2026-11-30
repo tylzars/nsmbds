@@ -196,9 +196,6 @@ void func_ov128_020beb10(void) {
     data_ov128_0210484c = NULL;
 }
 
-// non-matching: mov r8, #0 (+0x4c) is before mov r9, #8, not after asrgt r9, r9, #1; f in r7, not r4; the address of
-// data_ov128_02104894[e] in r4, not r5; h in r6, not r7; i in r5, not r6; lsr r5, r8, #31, not lsr r6, r8, #31; 19
-// words differ (first +0x4c)
 void func_ov128_020beb90(void) {
     s32 a;
     for (a = 0; a < 20; a++) {
@@ -206,26 +203,32 @@ void func_ov128_020beb90(void) {
             return;
         }
     }
+
     s32 b = data_ov128_02104850;
     if (b > 0) {
-        s32 c = b > 20 ? 20 : b;
+        s32 c = (b > 20) ? (20) : (b);
         s32 d = 8;
         if (b > 20) {
             d >>= 1;
         }
         s32 e;
-        s32 f;
-        for (e = 0, f = e; e < c; e++, f += d) {
-            s32 h = (e % 5) << 16;
-            s32 i = -((e / 5) << 16);
-            UnkStruct_020391e8 g(393216, (-func_ov127_02099ae0() - 16) << 12);
-            if (data_ov128_02104850 < 5) {
-                g.mUnk_04 = (128 - ((data_ov128_02104850 - 1) << 3)) << 12;
-            }
-            g.mUnk_04 += h;
-            g.mUnk_08 += i;
-            data_ov128_02104894[e].func_ov128_020be344(&g);
-            data_ov128_02104894[e].mUnk_2c = f;
+        e = 0;
+        a = e;
+        if (e < c) {
+            a = e;
+            do {
+                s32 h = e % 5 << 16;
+                s32 i = -(e / 5 << 16);
+                UnkStruct_020391e8 g(393216, -func_ov127_02099ae0() - 16 << 12);
+                if (data_ov128_02104850 < 5) {
+                    g.mUnk_04 = 128 - (data_ov128_02104850 - 1 << 3) << 12;
+                }
+                g.mUnk_04 += h;
+                g.mUnk_08 += i;
+                data_ov128_02104894[e].func_ov128_020be344(&g);
+                data_ov128_02104894[e].mUnk_2c = a;
+                e++, a += d;
+            } while (e < c);
         }
         data_ov128_02104854 = 0;
     } else {
@@ -234,32 +237,36 @@ void func_ov128_020beb90(void) {
     }
 }
 
-// non-matching: mov r8, #0 (+0x28) is before mov r9, #8, not after it; f in r7, not r4; the address of
-// data_ov128_02104894[e] in r4, not r5; h in r6, not r7; i in r5, not r6; lsr r5, r8, #31, not lsr r6, r8, #31; 19
-// words differ (first +0x28)
 void func_ov128_020bed14(void) {
     if (func_02043464(&data_ov128_02104854, 0, 1) == 0) {
         return;
     }
-    s32 b = data_ov128_02104850;
+    s32 b = *((s32 *) (&data_ov128_02104850));
     s32 d = 8;
-    s32 c = b > 20 ? 20 : b;
+    s32 c = (b > 20) ? (20) : (b);
     if (b > 20) {
         d >>= 1;
     }
     s32 e;
-    s32 f;
-    for (e = 0, f = e; e < c; e++, f += d) {
-        s32 h = (e % 5) << 16;
-        s32 i = -((e / 5) << 16);
-        UnkStruct_020391e8 g(393216, (-func_ov127_02099ae0() - 16) << 12);
-        if (data_ov128_02104850 < 5) {
-            g.mUnk_04 = (128 - ((data_ov128_02104850 - 1) << 3)) << 12;
-        }
-        g.mUnk_04 += h;
-        g.mUnk_08 += i;
-        data_ov128_02104894[e].func_ov128_020be344(&g);
-        data_ov128_02104894[e].mUnk_2c += f;
+    e = 0;
+    b = e;
+    b = (s32) b;
+    if (e < c) {
+        b = e;
+        b = (s32) b;
+        do {
+            s32 h = e % 5 << 16;
+            s32 i = -(e / 5 << 16);
+            UnkStruct_020391e8 g(393216, -func_ov127_02099ae0() - 16 << 12);
+            if (data_ov128_02104850 < 5) {
+                g.mUnk_04 = 128 - (data_ov128_02104850 - 1 << 3) << 12;
+            }
+            g.mUnk_04 += h;
+            g.mUnk_08 += i;
+            data_ov128_02104894[e].func_ov128_020be344(&g);
+            data_ov128_02104894[e].mUnk_2c += b;
+            e++, b += d;
+        } while (e < c);
     }
     data_ov128_02104854 = 0;
     data_ov128_0210484c = func_ov128_020beb90;

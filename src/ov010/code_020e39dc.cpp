@@ -509,17 +509,18 @@ void UnkStruct_020e6334::func_ov010_020e4b6c() {
     }
 }
 
-// non-matching: ldr r6, [sl, #48] stored to [sp, #4], not ldr r2, [sl, #48]; v2 in r8 and the stores through r7, not v2
-// in r7 and the stores through r8; 28 words differ (first +0x1c)
 void UnkStruct_020e6334::func_ov010_020e4c3c() {
     u32 v1 = func_0200e6f4() & 0x7fff;
     UnkStruct_02039208 a;
+    s32 *v2;
+    u32 b;
+    b = v1 * 3 >> 15;
+    v2 = data_ov010_02121a54[b];
     a.mUnk_04 = mUnk_2c.mUnk_04;
     a.mUnk_08 = mUnk_2c.mUnk_08;
     a.mUnk_0c = mUnk_2c.mUnk_0c;
     a.mUnk_04 = a.mUnk_04 - 0xc000;
     s32 i = 0;
-    s32 *v2 = data_ov010_02121a54[(v1 * 3) >> 15];
     for (; i < 4; i++) {
         s32 v3;
         s32 v4;
@@ -528,18 +529,24 @@ void UnkStruct_020e6334::func_ov010_020e4c3c() {
         mUnk_b4[i].mUnk_04.mUnk_0c = a.mUnk_0c;
         a.mUnk_04 = a.mUnk_04 + 0x6c00;
         if (mUnk_a8 == 1) {
+            b = v1 * 3 >> 15;
+            v2 = data_ov010_02121a54[(s32) b];
             v3 = -data_ov010_021219cc[3 - i];
             v4 = v2[3 - i];
         } else {
+            b = v1 * 3 >> 15;
+            v2 = v2;
+            v2 = data_ov010_02121a54[b];
             v3 = data_ov010_021219cc[i];
             v4 = v2[i];
         }
         mUnk_b4[i].mUnk_14.mUnk_04 = v3;
         mUnk_b4[i].mUnk_14.mUnk_08 = v4;
         mUnk_b4[i].mUnk_14.mUnk_0c = 0;
-        mUnk_b4[i].mUnk_00 = ((func_0200e6f4() & 0x7fff) * 3) >> 15;
-        mUnk_b4[i].mUnk_01 = (((func_0200e6f4() & 0x7fff) * 3) >> 15) & 1;
+        mUnk_b4[i].mUnk_00 = (func_0200e6f4() & 0x7fff) * 3 >> 15;
+        mUnk_b4[i].mUnk_01 = (func_0200e6f4() & 0x7fff) * 3 >> 15 & 1;
     }
+
     mUnk_4c.mUnk_04 = 0;
     mUnk_4c.mUnk_08 = -0x7fff;
     mUnk_4c.mUnk_0c = 0;

@@ -264,9 +264,6 @@ void UnkStruct_02110428::func_ov129_021118ac() {
     mUnk_ad4++;
 }
 
-// non-matching: regs, sched: add r3, sp, #0 before str r5, [r3] and the three stores at [r3, #4] to [r3, #12] vs str
-// r5, [sp, #12] to str r5, [sp] before add r3, sp, #0; ldrb lr, [ip, #695] vs ldrb ip, [lr, #695]; add ip, ip, #36 vs
-// add lr, lr, #36; 13 words differ (first +0x74)
 void UnkStruct_02110428::func_ov129_02111920() {
     if (mUnk_ace == 0 && mUnk_ad4 != 0) {
         mUnk_ad3 = 0;
@@ -282,9 +279,14 @@ void UnkStruct_02110428::func_ov129_02111920() {
     s32 v2 = 0;
     s32 v3 = 0;
     u8 v8;
-    s32 v1[4] = {0, 0, 0, 0};
+    s32 v1[4];
+    v1[3] = 0;
+    v1[2] = 0;
+    v1[1] = 0;
+    v1[0] = 0;
     for (; v3 < 24; v3++) {
         v8 = mUnk_2a0[v3].mUnk_17;
+        v8 = (u8) v8;
         if (v8 != 0) {
             v1[mUnk_2a0[v3].mUnk_22]++;
         }
@@ -293,6 +295,7 @@ void UnkStruct_02110428::func_ov129_02111920() {
             break;
         }
     }
+
     if (v2 != 0) {
         return;
     }
@@ -302,6 +305,7 @@ void UnkStruct_02110428::func_ov129_02111920() {
             v4 = v1[v5];
         }
     }
+
     if (v1[data_020887f0] >= v4) {
         mUnk_ad3 = 1;
     } else {

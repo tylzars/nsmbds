@@ -1,23 +1,23 @@
 #include "ov127/code_0209b898_ov127.h"
 
-// non-matching: b in r4 and the loaded x in r1, not b in r5 and x in r0 (`mul r0, r1, r4`, not `mul r1, r0, r5`); zeros
-// stored by `str r1, [sp, #12]`, not `str r1, [r4, #4]` after `add r4, sp, #8`; `ldr r2, [r7, #24]` before the
-// `lsl r0, r0, #7`, not `ldr r0, [r7, #24]` after the `mul`; 21 words differ (first +0x78)
 void UnkStruct_020b7260::func_ov127_0209b898() {
     s32 a;
+    Unk0200bed4A *p;
     s32 b;
-    s32 c;
     s32 d;
     s32 m[4];
-    Unk0200bed4A *p;
+    u32 f;
+    s32 g;
+    s32 h;
     if (mUnk_24 == 0) {
         return;
     }
-    a = MUL_FIXED12_ROUNDED(mUnk_24, 0xcc);
+    a = (s32) ((s64) mUnk_24 * 0xcc + 0x800 >> 12);
     p = mUnk_48;
-    b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1000), 0x1000);
+    f = (s32) ((s64) func_01ffc9c0(a, 0x1000) * 0x1000 + 0x800 >> 12);
+    b = f;
     d = func_01ffc968(a);
-    s32 *e = m;
+    s32 *const e = m;
     e[0] = 0;
     e[1] = 0;
     e[2] = 0;
@@ -26,11 +26,16 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
     m[3] = d;
     b = 0x1000 - b;
     do {
+        s32 c;
         c = ((Unk0200bed4B *) p)->x;
         if (c > 256) {
             c = (s16) (c - 512);
         }
-        func_ov127_02099984(p, mUnk_10.mUnk_00 - ((c * b * 16) >> 16), mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+        h = c * b;
+        h = (s32) h;
+        g = h * 16;
+        g = g >> 16;
+        func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
     } while ((p++)->mUnk_06 != 0xffff);
 }
 

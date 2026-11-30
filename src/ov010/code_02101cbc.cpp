@@ -153,25 +153,31 @@ BOOL Unk02020608::func_ov010_02102108() {
     return 0;
 }
 
-// non-matching: v1 in lr, not r3; v3 in r3, not lr (mov r3, ip, not mov lr, ip); 8 words differ (first +0x2c)
 void Unk02020608::func_ov010_02102144() {
-    if (func_ov010_02102108_inline(mUnk_7ac, 3)) {
+    s32 a;
+    s32 d;
+    u32 c;
+    d = func_ov010_02102108_inline(mUnk_7ac, 3);
+    a = d;
+    if (a) {
         return;
     }
-    s16 v1 = mUnk_b92[0];
     s32 v2 = 0;
     s32 v3 = 0;
+    s16 v1 = mUnk_b92[0];
     do {
         s16 v4 = mUnk_b92[v3];
         if (v4 == 0) {
             mUnk_b92[v3] = 30;
             return;
         }
+        c = v3;
         if (v1 > v4) {
             v2 = v3;
             v1 = v4;
         }
-        v3++;
+        c += 1;
+        v3 = c;
     } while (v3 < 3);
     mUnk_b92[v2] = 30;
 }

@@ -7,20 +7,19 @@ BOOL UnkStruct_02169a28::func_v3() {
     return 1;
 }
 
-// non-matching: regs, sched: ldrh lr, [r1, #186] and ldrh r3, [r1, #192] vs ldrh lr, [r1, #192] and ldrh r3, [r1,
-// #186]; add r3, lr, r3, lsl #2 vs add r3, r3, lr, lsl #2; 3 words differ (first +0xe0)
 BOOL UnkStruct_02169a28::func_v9() {
     if (mUnk_5b6 != 0) {
-        func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[data_ov054_0216c458[data_ov010_0212943c]],
-                      mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + mUnk_5c4.mUnk_08 * 8, 0x10, 0, 0, (s32 *) &mUnk_5c4, 0, 0, 0);
+        func_0200d578(((Unk0200bed4A **) (&data_ov011_0212f180))[data_ov054_0216c458[data_ov010_0212943c]],
+                      mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + mUnk_5c4.mUnk_08 * 8, 0x10, 0, 0, (s32 *) (&mUnk_5c4), 0, 0,
+                      0);
     } else {
         Unk0200c600 v1;
         UnkStruct_020391f8 v2 = mUnk_9c;
         UnkStruct_020391e8 v3(0x1000, 0x1000);
         v1.mUnk_00 = 0;
         v1.mUnk_02 = -8;
-        func_0200d578(data_ov054_0216fda4[data_ov054_0216c480[mUnk_5ba + (mUnk_5c0 << 2)]], mUnk_5c.mUnk_04,
-                      mUnk_5c.mUnk_08, 0x10, 0, 0, (s32 *) &v3, (u16) v2.mUnk_08, &v1, 0);
+        func_0200d578(data_ov054_0216fda4[data_ov054_0216c480[(mUnk_5c0 << 2) + mUnk_5ba]], mUnk_5c.mUnk_04,
+                      mUnk_5c.mUnk_08, 0x10, 0, 0, (s32 *) (&v3), (u16) v2.mUnk_08, &v1, 0);
     }
     return 1;
 }

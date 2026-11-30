@@ -194,18 +194,20 @@ void UnkStruct_0209dba8::func_ov127_0209d7f8() {
     mUnk_20.func_v3(0);
 }
 
-// non-matching: the (s16) (a - b) argument is in r1 (`sub r1, r4, r5`, `lsl r1, r1, #16`, `asr r1, r1, #16`) with the
-// `ldr r0, [pc, #76]` after the sub, not in r0 (`sub r0, r4, r5`, `lsl r0, r0, #16`, `asr r1, r0, #16`) with
-// `ldr r2, [pc, #72]` after the lsl; 5 words differ (first +0x100)
+static inline void func_ov127_0209d81c_inline(s32 d, s32 c, s32 b, s16 *a) {
+    func_02043604(a, b, c, d);
+}
+
 void UnkStruct_0209dba8::func_ov127_0209d81c() {
     s16 a;
     s16 b;
+    s32 c;
     (this->*mUnk_fc)();
     mUnk_20.func_ov130_02124e34();
     if (mUnk_150 != 0) {
         {
             UnkStruct_02039208 w(data_ov127_020a6d0c.mUnk_00, data_ov127_020a6d0c.mUnk_04, data_ov127_020a6d0c.mUnk_08);
-            a = func_02043d30((Unk02039208 *) &mUnk_114, (Unk02039208 *) &w);
+            a = func_02043d30((Unk02039208 *) (&mUnk_114), (Unk02039208 *) (&w));
         }
         b = (s16) (a - mUnk_13c.mUnk_06);
         if (b < -0x3000) {
@@ -213,12 +215,13 @@ void UnkStruct_0209dba8::func_ov127_0209d81c() {
         } else if (b > 0x3000) {
             b = 0x3000;
         }
-        func_02043604((s16 *) &mUnk_14a, b, 8, 0x200);
+        func_02043604((s16 *) (&mUnk_14a), b, 8, 0x200);
         if (mUnk_fc != data_ov127_020b19fc) {
-            func_02043604(&mUnk_13c.mUnk_06, (s16) (a - b), 8, 0x200);
+            c = (s16) ((vu32) (a - b));
+            func_ov127_0209d81c_inline(0x200, 8, c, &mUnk_13c.mUnk_06);
         }
     } else {
-        func_02043604((s16 *) &mUnk_14a, 0, 8, 0x200);
+        func_02043604((s16 *) (&mUnk_14a), 0, 8, 0x200);
     }
 }
 

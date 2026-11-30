@@ -284,26 +284,27 @@ BOOL UnkStruct_0215fe4c::func_ov054_0215fabc() {
     return v2;
 }
 
-// non-matching: regs, order: v0 in r4 vs r3, v1 in lr vs ip, data_ov054_0216e294 address in r3 vs r5; cmp lr, #5 before
-// the second smull vs after the first add; 42 words differ (first +0x8)
 void UnkStruct_0215fe4c::func_ov054_0215fb2c() {
     s32 v0 = mUnk_82;
+    u16 a;
     if (mUnk_84 == v0) {
         return;
     }
+    Unk0216e294 *v3 = (Unk0216e294 *) data_ov054_0216e294;
     s32 v1 = v0 / 200;
     s32 v2 = (v0 - v1 * 200) / 10;
-    Unk0216e294 *v3 = (Unk0216e294 *) data_ov054_0216e294;
-    Unk0216e294 *v4 = data_ov054_0216e358[20];
+    s32 v5;
     if (v1 > 5) {
         v1 = 5;
     }
-    s32 v5;
+    Unk0216e294 *v4 = data_ov054_0216e358[20];
     for (v5 = 0; v5 < v1; v5++) {
         v3->t = v4->t;
-        v3->l = v4->l;
+        a = v4->l;
+        v3->l = a;
         v3++;
     }
+
     if (v1 < 5) {
         Unk0216e294 *v6 = data_ov054_0216e358[v2];
         v3->t = v6->t;

@@ -417,7 +417,6 @@ void UnkStruct_02159680::func_ov052_02159808(UnkStruct_0215954c *a) {
     }
 }
 
-// non-matching: sched: add fp, sp, #32 at +0x50 comes before mov r6, r7, not after it; 2 words differ (first +0x50)
 void UnkStruct_02159680::func_ov052_021596a8(UnkStruct_0215954c *a) {
     Unk0215c7b4 *v2;
     s32 *v1;
@@ -430,15 +429,16 @@ void UnkStruct_02159680::func_ov052_021596a8(UnkStruct_0215954c *a) {
     v1 = v2->mUnk_10[func_ov052_02153a64() - 1];
     v4 = 0;
     for (i = 0; i < 3; i++, v1++) {
-        if ((mUnk_16 >> i) & 1) {
-            UnkStruct_020391e8 v3(0x1000, 0x1000);
+        if (mUnk_16 >> i & 1) {
+            volatile UnkStruct_020391e8 v3(0x1000, 0x1000);
             if (mUnk_18 == i) {
                 v3.mUnk_04 = mUnk_08.mUnk_04;
                 v3.mUnk_08 = mUnk_08.mUnk_08;
             }
-            func_0200421c(*v1, v2->mUnk_34, 0, 0, 0, (s32) &v3, 0, 0, 0, 0, 0);
+            func_0200421c(*v1, v2->mUnk_34, 0, 0, 0, (s64) (&v3), 0, 0, 0, 0, 0);
         }
     }
+
     if (a->mUnk_02 == data_02085a7c) {
         v4 = 6;
     }
