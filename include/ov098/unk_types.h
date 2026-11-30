@@ -42,6 +42,8 @@ struct Unk021894a8A {
     /* 778 */ u32 mUnk_778;
     /* 77c */ u8 pad_77c[0x30];
     /* 7ac */ s8 mUnk_7ac;
+    /* 7ad */ u8 pad_7ad[0x13];
+    /* 7c0 */ u8 mUnk_7c0;
 };
 
 struct Unk021894a8B {
