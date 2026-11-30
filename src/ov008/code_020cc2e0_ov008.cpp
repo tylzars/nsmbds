@@ -1,6 +1,7 @@
 #include "ov008/code_020cc2e0_ov008.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 s32 UnkStruct_020e59dc::func_ov008_020cd668() {
     func_ov008_020cd4ac();
