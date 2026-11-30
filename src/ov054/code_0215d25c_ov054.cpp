@@ -2,6 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+Unk0215d25cFn data_ov054_0217189c = &UnkStruct_0215d25c::func_ov054_0215d7f0;
+
 UnkStruct_0215d25c::~UnkStruct_0215d25c() {}
 
 void UnkStruct_0215d25c::func_v68() {

@@ -16,6 +16,9 @@ inline UnkStruct_0216cef8::UnkStruct_0216cef8() : mUnk_510(0) {}
 
 inline UnkStruct_0216d030::UnkStruct_0216d030() {}
 
+Unk0216d030Fn data_ov054_02171740 = &UnkStruct_0216d030::func_ov054_02154b44;
+Unk0216d030Fn data_ov054_02171748 = &UnkStruct_0216d030::func_ov054_02154918;
+
 BOOL UnkStruct_0216cef8::func_ov054_02153db4() {
     if (mUnk_534 == 0) {
         mUnk_534 = mUnk_534 + 1;

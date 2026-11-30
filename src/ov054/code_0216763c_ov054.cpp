@@ -10,6 +10,8 @@ inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
 inline UnkStruct_021706ac::UnkStruct_021706ac() {}
 
+Unk021706acFn data_ov054_02172624 = &UnkStruct_021706ac::func_ov054_02167900;
+
 UnkStruct_021706ac::~UnkStruct_021706ac() {}
 
 BOOL UnkStruct_021706ac::func_v3() {

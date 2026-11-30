@@ -14,6 +14,9 @@ inline UnkStruct_02123dc4::~UnkStruct_02123dc4() {}
 
 inline UnkStruct_0216d168::UnkStruct_0216d168() {}
 
+Unk0216d168Fn data_ov054_02171750 = &UnkStruct_0216d168::func_ov054_021556c4;
+Unk0216d168Fn data_ov054_02171758 = &UnkStruct_0216d168::func_ov054_02155520;
+
 // non-matching: regs, sched: mov r0, #512 and rsb r0, r0, #0 before str r0, [r4, #188] vs mov r0, #512 and rsb r1, r0,
 // #0 right after the func_ov000_020a46bc call; zero kept in r1 vs r2 for the strb, strh and str stores after it; 21
 // words differ (first +0x1f8)

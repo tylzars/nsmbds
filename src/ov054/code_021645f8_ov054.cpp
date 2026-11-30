@@ -8,6 +8,11 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
+Unk02171954 data_ov054_02171954[3] = {
+    {0, &UnkStruct_021702c8::func_ov054_02164e68, 0},
+    {0, &UnkStruct_021702c8::func_ov054_0216511c, 0},
+    {&UnkStruct_021702c8::func_ov054_02164e24, &UnkStruct_021702c8::func_ov054_02164a84, 0}};
+
 UnkStruct_021702c8::~UnkStruct_021702c8() {}
 
 void func_ov054_021646e0(s32 a, s32 b) {

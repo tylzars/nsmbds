@@ -24,6 +24,14 @@ inline UnkStruct_02170db0::UnkStruct_02170db0() {}
 
 inline UnkStruct_02170ec4::UnkStruct_02170ec4() {}
 
+Unk0217084cFn data_ov054_02172644 = &UnkStruct_0217084c::func_ov054_02169290;
+Unk0217084cFn data_ov054_02172634 = &UnkStruct_0217084c::func_ov054_0216914c;
+Unk0217084cFn data_ov054_0217263c = &UnkStruct_0217084c::func_ov054_02169014;
+Unk0217084cFn data_ov054_0217262c = &UnkStruct_0217084c::func_ov054_02168e80;
+Unk0217084cFn data_ov054_0217265c = &UnkStruct_0217084c::func_ov054_02168c80;
+Unk0217084cFn data_ov054_02172654 = &UnkStruct_0217084c::func_ov054_02168418;
+Unk0217084cFn data_ov054_0217264c = &UnkStruct_0217084c::func_ov054_0216821c;
+
 BOOL UnkStruct_0217084c::func_ov054_02168bac() {
     s32 v1[4];
     Unk02168bacA *v2 = (Unk02168bacA *) data_0208b168[6];

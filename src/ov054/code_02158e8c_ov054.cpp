@@ -16,6 +16,10 @@ inline UnkStruct_0216d9f4::UnkStruct_0216d9f4() : mUnk_49c(0) {}
 
 inline UnkStruct_0216d9f4::~UnkStruct_0216d9f4() {}
 
+Unk0216d9f4Fn data_ov054_021717a8 = &UnkStruct_0216d9f4::func_ov054_02158d3c;
+Unk0216d9f4Fn data_ov054_021717a0 = &UnkStruct_0216d9f4::func_ov054_02158be8;
+Unk0216d9f4Fn data_ov054_021717b0 = &UnkStruct_0216d9f4::func_ov054_02158a94;
+
 inline UnkStruct_0216db08::UnkStruct_0216db08() {}
 
 inline UnkStruct_0216dc1c::UnkStruct_0216dc1c() {}

@@ -184,7 +184,9 @@ public:
     /* 0x1d0 */ u8 mUnk_1d0[0xed];
     /* 0x2bd */ u8 mUnk_2bd;
     /* 0x2be */ u8 mUnk_2be;
-    /* 0x2bf */ u8 pad_2bf[0x15];
+    /* 0x2bf */ u8 pad_2bf[7];
+    /* 0x2c6 */ u16 mUnk_2c6;
+    /* 0x2c8 */ u8 pad_2c8[0xc];
     /* 0x2d4 */ Unk0209a23cA mUnk_2d4[2];
     /* 0x2ec */ Unk0209a23cB mUnk_2ec[2];
     /* 0x30c */ u8 pad_30c[0x34];
@@ -217,7 +219,9 @@ public:
     /* 0x3dd */ u8 mUnk_3dd;
     /* 0x3de */ u8 mUnk_3de;
     /* 0x3df */ u8 mUnk_3df;
-    /* 0x3e0 */ u8 pad_3e0[4];
+    /* 0x3e0 */ u8 pad_3e0[2];
+    /* 0x3e2 */ u8 mUnk_3e2;
+    /* 0x3e3 */ u8 pad_3e3;
     /* 0x3e4 */ u8 mUnk_3e4;
     /* 0x3e5 */ u8 pad_3e5[4];
     /* 0x3e9 */ u8 mUnk_3e9;
