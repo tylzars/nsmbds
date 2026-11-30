@@ -30,6 +30,7 @@ struct Unk020fa118 {
 
 class UnkStruct_020fa7c8D {
 public:
+    UnkStruct_020fa7c8D();
     ~UnkStruct_020fa7c8D();
     virtual void func_ov010_020fa118(s32 *a);
     BOOL func_ov010_020f9fdc(s32 *a);

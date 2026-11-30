@@ -425,3 +425,10 @@ BOOL UnkStruct_021482f4::func_ov047_02147d44() {
     }
     return 1;
 }
+
+Unk021482f4Fn data_ov047_02148400[4] = {
+    &UnkStruct_021482f4::func_ov047_021478a0,
+    &UnkStruct_021482f4::func_ov047_0214793c,
+    &UnkStruct_021482f4::func_ov047_02147488,
+    &UnkStruct_021482f4::func_ov047_02147840,
+};
