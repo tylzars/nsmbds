@@ -81,7 +81,7 @@ void UnkStruct_021330fc::func_ov014_02132c04() {
     mUnk_79c = 1;
 }
 
-void UnkStruct_021330fc::func_ov014_02132c80() {
+void UnkStruct_021330fc::func_v40() {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) this;
     if ((u16) (mUnk_1c0 & 0x80) != 0 || (u16) (mUnk_4e8.mUnk_a0 & 0x80) != 0) {
         p->mUnk_3bc = 0x18;

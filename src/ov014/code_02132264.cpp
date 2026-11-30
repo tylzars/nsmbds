@@ -146,6 +146,6 @@ void UnkStruct_021330fc::func_ov014_02132264() {
         UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) this;
         p->mUnk_3bc = 0x18;
         p->mUnk_3a8 = 0x1000;
-        UnkStruct_021330fc::func_ov014_02131ee8();
+        UnkStruct_021330fc::func_v43();
     }
 }

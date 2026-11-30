@@ -53,13 +53,13 @@ struct Unk02099b6c;
 
 typedef BOOL (UnkStruct_ov017_0212f900::*Unk0212f900Fn)();
 
-class UnkStruct_ov017_0212f900 : public UnkStruct_ov012_020cee34B {
+class UnkStruct_ov017_0212f900 : public UnkStruct_020cee34 {
 public:
     virtual ~UnkStruct_ov017_0212f900();
-    virtual BOOL func_ov017_0212fb30();
-    virtual BOOL func_ov017_0212fcbc();
-    virtual BOOL func_ov017_0212f9b8();
-    void func_ov017_0212f970();
+    virtual s32 func_v0();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
+    void func_v68();
     BOOL func_ov017_0212fd14();
     void func_ov017_021301f8();
     BOOL func_ov017_0213027c();
@@ -97,31 +97,19 @@ public:
     void func_ov017_02132ee8();
     void func_ov017_02132f30(Unk0212f900Fn *a);
     BOOL func_ov017_02132f38(Unk0212f900Fn *a);
-    virtual void func_ov017_021324f4();
-    virtual void func_ov017_02132500();
-    virtual void func_ov017_021324f8();
-    virtual void func_ov017_021324fc();
-    virtual void func_ov017_02132880();
-    virtual void func_ov017_02132884();
-    virtual void func_ov017_02132888();
-    virtual void func_ov017_021325a4();
-    virtual void func_ov017_021323e8();
-    virtual void func_ov017_02132e00();
-    virtual void func_ov017_02132bcc(Unk02099b6c *a, UnkStruct_020986e0 *b);
+    virtual void func_v42();
+    virtual void func_v43();
+    virtual void func_v44();
+    virtual void func_v45();
+    virtual void func_v46();
+    virtual void func_v47();
+    virtual void func_v49();
+    virtual void func_v50();
+    virtual void func_v51();
+    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     BOOL func_ov017_02132e04();
 
-    /* 49c */ s8 mUnk_49c;
-    /* 49d */ u8 pad_49d;
-    /* 49e */ u16 mUnk_49e;
-    /* 4a0 */ u8 pad_4a0[0x4a4 - 0x4a0];
-    /* 4a4 */ s32 mUnk_4a4;
-    /* 4a8 */ s32 mUnk_4a8;
-    /* 4ac */ u8 pad_4ac[0x4b0 - 0x4ac];
-    /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ s32 mUnk_4b4;
-    /* 4b8 */ u8 mUnk_4b8;
-    /* 4b9 */ u8 mUnk_4b9;
-    /* 4ba */ u8 pad_4ba[2];
     /* 4bc */ Unk0212f900Fn *mUnk_4bc;
     /* 4c0 */ Unk0212f900Fn *mUnk_4c0;
     /* 4c4 */ s32 mUnk_4c4;
