@@ -12,6 +12,10 @@ src/main/asm_02000074.s:
     .text       start:0x02000074 end:0x02000800
 
 // provisional: file name and boundaries
+src/main/asm_02000800.s:
+    .text       start:0x02000800 end:0x02000920
+
+// provisional: file name and boundaries
 src/main/code_02000920.cpp:
     .text       start:0x02000920 end:0x02000934
 

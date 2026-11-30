@@ -536,8 +536,16 @@ libs/autoload_2/src/code_02066084.c:
     .text       start:0x02066084 end:0x0206621c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_0206621c.s:
+    .text       start:0x0206621c end:0x020662d4
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_020662d4.c:
     .text       start:0x020662d4 end:0x020662e8
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_020662e8.s:
+    .text       start:0x020662e8 end:0x020663e4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_020663e4.c:
