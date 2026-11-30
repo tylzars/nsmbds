@@ -28,14 +28,14 @@ class UnkStruct_021330a4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021330a4() {}
     virtual ~UnkStruct_021330a4();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
     s32 func_ov020_0212fb10();
     s32 func_ov020_0212fb34();
-    BOOL func_ov020_0212fec8();
     BOOL func_ov020_02130428(s32 a);
     BOOL func_ov020_0213078c(s32 a);
     BOOL func_ov020_0213083c(s32 a);
@@ -102,22 +102,24 @@ struct Unk021331e8A {
     /* 08 */ s32 mUnk_08;
 };
 
+class UnkStruct_02098c78;
+
 class UnkStruct_021331e8 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021331e8() {}
     virtual ~UnkStruct_021331e8();
-    virtual BOOL func_v3();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual BOOL func_v20();
-    virtual void func_ov000_0209d988();
-    virtual void func_ov000_0209d568();
-    virtual void func_ov000_0209d43c();
-    virtual void func_ov000_0209d2a0();
-    virtual void func_ov000_0209d158();
-    virtual void func_ov000_0209ce08();
-    virtual void func_ov000_0209cbf8();
-    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    BOOL func_ov020_02131904();
-    BOOL func_ov020_021316a8();
+    virtual s32 func_v41();
+    virtual void func_v44();
+    virtual void func_v45();
+    virtual void func_v46();
+    virtual void func_v47();
+    virtual void func_v50();
+    virtual void func_v51();
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov020_02131bbc();
     BOOL func_ov020_02131c54();
     BOOL func_ov020_02131f7c();
@@ -169,8 +171,8 @@ class UnkStruct_02133308 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02133308() {}
     virtual ~UnkStruct_02133308();
+    virtual s32 func_v0();
     virtual BOOL func_v20();
-    BOOL func_ov020_0213288c();
 
     /* 3f4 */ const Unk02132f34 *mUnk_3f4;
     /* 3f8 */ u16 mUnk_3f8;
@@ -182,10 +184,10 @@ class UnkStruct_02133428 : public UnkStruct_021257d0 {
 public:
     UnkStruct_02133428() {}
     virtual ~UnkStruct_02133428();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual BOOL func_v20();
-    BOOL func_ov020_02132d24();
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
     /* 4a0 */ u8 mUnk_4a0;

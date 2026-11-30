@@ -96,16 +96,26 @@ public:
 class UnkStruct_0214929c;
 typedef BOOL (UnkStruct_0214929c::*Unk0214929cFn)();
 
+class UnkStruct_02098c78;
+class UnkStruct_0209a0f4;
+
 class UnkStruct_0214929c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0214929c() {}
     virtual ~UnkStruct_0214929c() {}
-    virtual BOOL func_v0();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
+    virtual void func_v42();
+    virtual void func_v46();
+    virtual void func_v49();
+    virtual void func_v50();
+    virtual void func_v54(UnkStruct_020986e0 *a);
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v66(UnkStruct_0209a0f4 *a, s32 b);
     BOOL func_ov042_02149af0();
     void func_ov042_02149d68();
     void func_ov042_02149e6c();
@@ -113,13 +123,6 @@ public:
     BOOL func_ov042_02149f0c();
     void func_ov042_0214a7dc();
     BOOL func_ov042_0214a824(void *a);
-    virtual void func_ov000_0209d920();
-    virtual void func_ov000_0209d2a0();
-    virtual void func_ov000_0209cfc0();
-    virtual void func_ov000_0209ce08();
-    virtual void func_ov000_02098e7c(UnkStruct_020986e0 *a);
-    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    void func_ov042_0214a668(UnkStruct_0209a0f4 *a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020030a4E mUnk_484;
@@ -146,8 +149,8 @@ public:
 
 UnkStruct_02149254 *func_ov042_021491f8();
 UnkStruct_02148fb0 *func_ov042_02149228();
-Unk0204ccec *func_ov042_021493e4(UnkStruct_02039208 *a, u32 b);
-Unk0204ccec *func_ov042_02149424(UnkStruct_02039208 *a, u32 b, u32 c);
+UnkStruct_0201325c *func_ov042_021493e4(UnkStruct_02039208 *a, u32 b);
+UnkStruct_0201325c *func_ov042_02149424(UnkStruct_02039208 *a, u32 b, u32 c);
 
 extern s16 data_ov042_02151874[];
 extern u16 data_ov042_02151878[];

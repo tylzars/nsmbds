@@ -8,6 +8,7 @@
 #include "ov000/code_0209dab8.h"
 #include "ov000/code_020af0cc.h"
 #include "ov000/code_020b54f4.h"
+#include "ov109/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -17,11 +18,11 @@ BOOL UnkStruct_0218ba40::func_v21() {
     return FALSE;
 }
 
-void UnkStruct_0218ba40::func_ov000_0209cfc0() {
+void UnkStruct_0218ba40::func_v49() {
     func_ov000_02099884(1);
 }
 
-BOOL UnkStruct_0218ba40::func_v3() {
+s32 UnkStruct_0218ba40::func_v3() {
     if (mUnk_408 == 1) {
         func_ov109_02189ec4();
     }
@@ -65,7 +66,7 @@ void UnkStruct_0218ba40::func_ov109_02189b90() {
     mUnk_4a0[1].func_ov109_0218c458();
 }
 
-BOOL UnkStruct_0218ba40::func_v9() {
+s32 UnkStruct_0218ba40::func_v9() {
     (this->*mUnk_498)();
     return TRUE;
 }
@@ -288,7 +289,7 @@ void UnkStruct_0218ba40::func_ov109_0218a3ec() {
     mUnk_418 = v1[(mUnk_08 >> 24) & 1];
 }
 
-BOOL UnkStruct_0218ba40::func_ov109_0218a428() {
+s32 UnkStruct_0218ba40::func_v0() {
     if (((mUnk_08 >> 16) & 0xff) != 0) {
         if (data_ov109_0218c7a0 > 1) {
             return FALSE;

@@ -98,8 +98,8 @@ void func_ov000_0209b688(s32 a);
 void func_ov000_0209b320(s32 a);
 void func_ov000_0209b040(s32 a);
 class UnkStruct_020391f8;
-struct Unk0204ccec;
-Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
+class UnkStruct_0201325c;
+UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 s32 func_020202a0(void);
 
 extern s32 data_ov010_0212ae6c[2];

@@ -17,8 +17,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
 
-struct Unk0204d2ac;
-struct Unk01ffd290;
+class UnkStruct_0201325c;
 
 extern UnkStruct_02039208 *data_ov000_020ca85c;
 extern UnkStruct_020391f8 *data_ov000_020ca860;
@@ -57,24 +56,15 @@ extern u16 data_0203bd34;
 
 extern "C" {}
 
-void func_020131a8(void *a, s32 b);
 void func_02011e3c(s32 a);
 s32 func_02013bdc(void);
 BOOL func_ov010_020e3e84(void);
 
 Unk02020608 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d);
 Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d);
-Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
+UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s8 *d);
 s32 func_ov000_020a0bf8(s32 a, s32 b);
-void func_ov000_020a0c3c(void);
-BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a);
-void func_ov000_020a0ca0(UnkStruct_020986e0 *a, s32 b);
-void func_ov000_020a0d44(Unk0204ccec *a, s32 b);
-BOOL func_ov000_020a0d50(Unk0204ccec *a);
-void func_ov000_020a0d70(void *a, s32 b);
-BOOL func_ov000_020a0d7c(void);
-void func_ov000_020a10f0(UnkStruct_020986e0 *a, s32 b);
 void func_ov000_020a140c(void);
 void func_ov000_020a1470(u32 a, u32 b);
 void func_ov000_020a151c(s32 a, s32 b, s32 c);

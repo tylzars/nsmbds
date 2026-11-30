@@ -1,6 +1,7 @@
 #include "ov010/code_020dee0c.h"
+#include "ov010/code_020dc99c.h"
 
-void UnkStruct_021261d4::func_ov010_020dee0c() {
+void UnkStruct_021261d4::func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     s32 v1 = mUnk_16c;
     if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_02126114) != 0) {
         if ((mUnk_2bd == 1 && v1 > 0) || (mUnk_2bd == 0 && v1 < 0)) {
@@ -16,18 +17,18 @@ void UnkStruct_021261d4::func_ov010_020dee0c() {
     }
 }
 
-BOOL UnkStruct_021261d4::func_ov010_020def70() {
+BOOL UnkStruct_021261d4::func_v20() {
     func_ov010_020e04d0();
     if (func_ov000_02098fbc() != 0) {
         func_ov000_0209ab90(1, 0, 0x18000, 0);
-        func_ov000_0209cd3c();
+        func_v55();
         return 1;
     }
     if (mUnk_471 == 2) {
         func_ov000_0209c820(-0x240);
     } else if (mUnk_471 == 3 || mUnk_471 == 4) {
         if (func_ov000_0209917c(&mUnk_5c) != 0) {
-            func_ov000_0209cd3c();
+            func_v55();
             return 1;
         }
     } else {
@@ -40,7 +41,7 @@ BOOL UnkStruct_021261d4::func_ov010_020def70() {
     return 1;
 }
 
-BOOL UnkStruct_021261d4::func_ov010_020df05c() {
+s32 UnkStruct_021261d4::func_v0() {
     mUnk_f0 = 0x1000;
     mUnk_f4 = 0x1000;
     mUnk_f8 = 0x1000;
@@ -114,16 +115,16 @@ BOOL UnkStruct_021261d4::func_ov010_020df358() {
     return 1;
 }
 
-void UnkStruct_021261d4::func_ov010_020df374() {
-    func_ov000_0209faac();
+void UnkStruct_021261d4::func_v33() {
+    UnkStruct_020986e0::func_v33();
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 & ~0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
     mUnk_25e = -1;
 }
 
-void UnkStruct_021261d4::func_ov010_020df3b0() {
-    func_ov000_0209faf4();
+void UnkStruct_021261d4::func_v32() {
+    UnkStruct_020986e0::func_v32();
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 | 0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;
@@ -136,14 +137,14 @@ void UnkStruct_021261d4::func_ov010_020df3b0() {
     }
 }
 
-BOOL UnkStruct_021261d4::func_ov010_020df41c() {
+BOOL UnkStruct_021261d4::func_v26() {
     if (func_ov010_020dfb94() != 0) {
         mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
             func_ov000_020a4658((u8 *) &mUnk_120);
             func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-            func_ov000_0209c9d0(0, 0x3000, -0x300, 0);
+            func_v62(0, 0x3000, -0x300, 0);
             return 1;
         }
         func_v36();
@@ -151,16 +152,16 @@ BOOL UnkStruct_021261d4::func_ov010_020df41c() {
         func_ov010_020e0558(data_ov010_02126144);
         return 1;
     }
-    return func_ov000_0209fb3c();
+    return UnkStruct_020986e0::func_v26();
 }
 
-void UnkStruct_021261d4::func_ov010_020df504() {
-    func_ov000_020a00ac();
+void UnkStruct_021261d4::func_v36() {
+    UnkStruct_020986e0::func_v36();
     mUnk_466 = 0;
 }
 
-void UnkStruct_021261d4::func_ov010_020df520() {
-    func_ov000_020a012c();
+void UnkStruct_021261d4::func_v35() {
+    UnkStruct_020986e0::func_v35();
     if (mUnk_468 > 0x60) {
         mUnk_466 = mUnk_468;
     }
@@ -224,8 +225,8 @@ BOOL UnkStruct_021261d4::func_ov010_020df644() {
     return 1;
 }
 
-void UnkStruct_021261d4::func_ov010_020df754() {
-    func_ov000_0209f354();
+void UnkStruct_021261d4::func_v39() {
+    UnkStruct_020986e0::func_v39();
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 & ~0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 & ~0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 & ~0x2700000;
@@ -236,8 +237,8 @@ void UnkStruct_021261d4::func_ov010_020df754() {
     func_ov010_020e0558(data_ov010_0212615c);
 }
 
-void UnkStruct_021261d4::func_ov010_020df7e8() {
-    func_ov000_0209f3d8();
+void UnkStruct_021261d4::func_v38() {
+    UnkStruct_020986e0::func_v38();
     mUnk_438.mUnk_00 = mUnk_438.mUnk_00 | 0x2700000;
     mUnk_444.mUnk_00 = mUnk_444.mUnk_00 | 0x300000;
     mUnk_450.mUnk_00 = mUnk_450.mUnk_00 | 0x2700000;

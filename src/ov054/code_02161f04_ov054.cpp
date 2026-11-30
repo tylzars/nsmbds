@@ -18,7 +18,7 @@ void func_ov054_02161f8c(void) {
 // #1260]; size 0x78 vs 0x7c (D1), 0x80 vs 0x84 (D0)
 UnkStruct_0216ff78::~UnkStruct_0216ff78() {}
 
-BOOL UnkStruct_0216ff78::func_v3() {
+s32 UnkStruct_0216ff78::func_v3() {
     if (mUnk_3e4 != 0) {
         data_ov000_020cc0d4 = 1;
     }
@@ -27,7 +27,7 @@ BOOL UnkStruct_0216ff78::func_v3() {
 
 void UnkStruct_0216ff78::func_v12() {}
 
-BOOL UnkStruct_0216ff78::func_v9() {
+s32 UnkStruct_0216ff78::func_v9() {
     mUnk_4bc.func_ov054_021623a0();
     return 1;
 }

@@ -10,8 +10,9 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "registers.h"
+#include "ov129/unk_types.h"
 
-BOOL UnkStruct_020ccd94::func_ov129_020d0448() {
+s32 UnkStruct_020ccd94::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;

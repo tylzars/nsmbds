@@ -1,4 +1,5 @@
 #include "ov059/code_021737e0.h"
+#include "ov059/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -33,7 +34,7 @@ void UnkStruct_0217487c::func_ov059_021739a4(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-BOOL UnkStruct_0217487c::func_v3() {
+s32 UnkStruct_0217487c::func_v3() {
     {
         UnkStruct_02039208 v1 = mUnk_5c;
         v1.mUnk_08 += 0x8000;
@@ -43,7 +44,7 @@ BOOL UnkStruct_0217487c::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217487c::func_v9() {
+s32 UnkStruct_0217487c::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3((Vec3 *) &mUnk_f0);
@@ -57,7 +58,7 @@ BOOL UnkStruct_0217487c::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217487c::func_ov059_02173aa4() {
+s32 UnkStruct_0217487c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -229,7 +230,7 @@ BOOL UnkStruct_0217487c::func_ov059_02173fe0(Unk0217487cFn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_0217487c::func_v15() {
+s32 UnkStruct_0217487c::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5a0), 0, 0) != 0;
 }
 

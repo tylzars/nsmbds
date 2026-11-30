@@ -6,7 +6,7 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
 s32 UnkStruct_02126a38::func_v7() {
-    if (func_02024c54(this) == 0) {
+    if (UnkStruct_0203d2d0::func_v7() == 0) {
         return 0;
     }
     func_ov130_02126fc8();
@@ -17,7 +17,7 @@ s32 UnkStruct_02126a38::func_v7() {
 s32 UnkStruct_02126a38::func_v1() {
     u32 a;
     u32 b;
-    if (func_02024e2c(this) == 0) {
+    if (UnkStruct_0203d2d0::func_v1() == 0) {
         return 0;
     }
     func_02024ee0();

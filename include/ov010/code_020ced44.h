@@ -49,11 +49,11 @@ class UnkStruct_020cf544 : public UnkStruct_020cee6c {
 public:
     UnkStruct_020cf544() {}
     virtual ~UnkStruct_020cf544();
-    BOOL func_ov010_020cf674();
-    void func_ov010_020cf698();
-    BOOL func_ov010_020cf69c();
-    BOOL func_ov010_020cf79c();
-    BOOL func_ov010_020cf808();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v12();
     BOOL func_ov010_020cfb84();
     void func_ov010_020cfd10();
     BOOL func_ov010_020cfdf0();

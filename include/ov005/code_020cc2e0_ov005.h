@@ -26,11 +26,11 @@ class UnkStruct_020cccc8 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020cccc8();
     virtual ~UnkStruct_020cccc8();
-    virtual s32 func_ov005_020cc910();
-    virtual s32 func_ov005_020cc8d8();
-    virtual s32 func_ov005_020cc794();
-    virtual s32 func_ov005_020cc840();
-    virtual void func_ov005_020cc8d4();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v12();
     void func_ov005_020cc2e0();
     void func_ov005_020cc314();
     void func_ov005_020cc3a4(s32 a);
@@ -41,7 +41,6 @@ public:
     void func_ov005_020cc75c();
     void func_ov005_020cc77c();
 
-    /* 5c */ u8 pad_5c[8];
     /* 64 */ UnkStruct_020141b8 mUnk_64;
     /* dc */ void *mUnk_dc;
     /* e0 */ s32 mUnk_e0;

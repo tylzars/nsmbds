@@ -204,7 +204,7 @@ void UnkStruct_020ce6c4::func_ov009_020d3294() {
     (this->*v1[mUnk_65])();
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020d339c() {
+s32 UnkStruct_020ce6c4::func_v6() {
     static Unk020ce6c4Fn v1[5] = {
         &UnkStruct_020ce6c4::func_ov009_020d3294, &UnkStruct_020ce6c4::func_ov009_020d2e0c,
         &UnkStruct_020ce6c4::func_ov009_020d2288, &UnkStruct_020ce6c4::func_ov009_020d0c20,
@@ -229,11 +229,11 @@ void UnkStruct_020ce6c4::func_ov009_020d34a0() {
     func_02008784(0x779, (void *) HW_DB_OBJ_PLTT);
 }
 
-void UnkStruct_020ce6c4::func_ov009_020d352c() {
+void UnkStruct_020ce6c4::func_v12() {
     mUnk_1ac.func_ov009_020cd9ac();
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020d353c() {
+s32 UnkStruct_020ce6c4::func_v3() {
     if (mUnk_08 == 0) {
         mUnk_ab4.func_020180a4();
     }
@@ -241,7 +241,7 @@ s32 UnkStruct_020ce6c4::func_ov009_020d353c() {
     return 1;
 }
 
-s32 UnkStruct_020ce6c4::func_ov009_020d3570() {
+s32 UnkStruct_020ce6c4::func_v0() {
     u16 a;
 
     func_02010a84();
@@ -331,7 +331,7 @@ void UnkStruct_020daaec::func_ov009_020d39a4(s32 a, s32 b, s32 c, s32 d) {
 // non-matching: ldr r1, [r4, #208] / [r4, #212] / [r4, #216] read from r4, not ldr r2, [r0, #4] / ldr r1, [r0, #8] /
 // ldr r0, [r0, #12] from add r0, r4, #204; no add r2, r2, #0 or add r1, r1, #0; no sub sp, sp, #16 at entry or add sp,
 // sp, #16 before pop; size 0x30 vs 0x44
-s32 UnkStruct_020daaec::func_ov009_020d3a50() {
+s32 UnkStruct_020daaec::func_v6() {
     func_01ff9010();
     mUnk_dc.mUnk_04 = mUnk_cc.mUnk_04;
     mUnk_dc.mUnk_08 = mUnk_cc.mUnk_08;
@@ -343,7 +343,7 @@ static inline Vec3 *func_ov009_020d3a94_inline(UnkStruct_02039208 *p) {
     return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
 }
 
-s32 UnkStruct_020daaec::func_ov009_020d3a94() {
+s32 UnkStruct_020daaec::func_v9() {
     func_01ff9010();
     G3i_LookAt_(func_ov009_020d3a94_inline(&mUnk_dc), func_ov009_020d3a94_inline(&mUnk_ec),
                 func_ov009_020d3a94_inline(&mUnk_cc), 1, &mUnk_9c);
@@ -361,7 +361,7 @@ s32 UnkStruct_020daaec::func_ov009_020d3a94() {
 // non-matching: sub sp, sp, #60, t at [sp, #24] and x at [sp, #40], not sub sp, sp, #76 and [sp, #40] / [sp, #56]; ldr
 // r1 before ldr r4 at +0x168, not after it; and r0, r3, r0 before add r3, r5, r3 at +0x178, not after it; ldr r1, [r6]
 // before the vtable call, not ldr r1, [r0]; 23 words differ (first +0x4)
-s32 UnkStruct_020daaec::func_ov009_020d3b68() {
+s32 UnkStruct_020daaec::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
     mUnk_ec.mUnk_04 = 0;

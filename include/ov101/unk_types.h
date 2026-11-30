@@ -56,9 +56,9 @@ class UnkStruct_02185cd8 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02185cd8();
     virtual ~UnkStruct_02185cd8();
-    BOOL func_ov101_021859a4();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     BOOL func_ov101_02185600(s32 a);
     void func_ov101_02185650(s32 a);
@@ -82,9 +82,9 @@ class UnkStruct_02186a00 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02186a00();
     virtual ~UnkStruct_02186a00();
-    BOOL func_ov101_0218665c();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov101_02185e5c();
     void func_ov101_02185ed8();
@@ -118,9 +118,9 @@ class UnkStruct_02187180 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02187180();
     virtual ~UnkStruct_02187180();
-    BOOL func_ov101_02186f34();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov101_02186b84();
     BOOL func_ov101_02186c5c(s32 a);

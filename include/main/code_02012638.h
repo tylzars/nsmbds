@@ -9,8 +9,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_02066e98.h"
 #include "code_0204baf0.h"
-struct Unk0204ccec;
-struct Unk0204d2ac;
+class UnkStruct_0201325c;
 
 struct Unk02088c20 {
     /* 00 */ u32 mUnk_00[4];
@@ -188,9 +187,8 @@ u32 func_02013090(void);
 u32 func_020130b4(void);
 void func_02013100(void);
 void func_02013164(void);
-Unk0204ccec *func_02013168(u32 a, u32 b, u32 c);
-Unk0204ccec *func_02013188(u16 a, void *b, u32 c, u32 d);
-void func_020131a8(void *a, s32 b);
+UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
+UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d);
 void func_020131d8(u32 a);
 void func_020131fc(u32 a, u32 b);
 void func_0201325c(void);

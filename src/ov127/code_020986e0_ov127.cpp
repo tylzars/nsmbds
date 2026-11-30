@@ -174,7 +174,7 @@ void UnkStruct_02099be0::func_v5(s32 a) {
         data_0208b5e4 = 0;
         data_ov127_020b6f58.mUnk_04 = 0;
     }
-    func_02024d90(this, a);
+    UnkStruct_0203d2d0::func_v5(a);
 }
 
 void UnkStruct_02099be0::func_v2(s32 a) {
@@ -182,7 +182,7 @@ void UnkStruct_02099be0::func_v2(s32 a) {
         data_ov127_020b6f58.mUnk_04 = this;
         data_0208b5e4 = (u32) &data_ov127_020b6f58;
     }
-    func_02024e0c(this, a);
+    UnkStruct_0203d2d0::func_v2(a);
 }
 
 void UnkStruct_02099be0::func_v21() {}

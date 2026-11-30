@@ -14,13 +14,13 @@ UnkStruct_021854d4::~UnkStruct_021854d4() {
     mUnk_480.mUnk_14[2].func_0201c01c();
 }
 
-BOOL UnkStruct_021854d4::func_v3() {
+s32 UnkStruct_021854d4::func_v3() {
     return TRUE;
 }
 
 void UnkStruct_021854d4::func_v12() {}
 
-BOOL UnkStruct_021854d4::func_v9() {
+s32 UnkStruct_021854d4::func_v9() {
     mUnk_480.func_ov090_02184390(&mUnk_414, mUnk_3fe);
     mUnk_428.func_ov090_021847cc(&mUnk_414, mUnk_3fe);
     return TRUE;
@@ -35,7 +35,7 @@ BOOL UnkStruct_021854d4::func_v20() {
 // non-matching: regs, sched: add r2, r4, #768 and ldrsh r1, [r2, #254] vs add r1, r4, #768 and ldrsh r1, [r1, #254];
 // ldr r1, [pc, #184] and ldrh r3, [r1, #4] vs ldr r2 and ldrh r3, [r2, #4]; ldr, sub, str, ldr, str, ldr, str on [r4,
 // #100], [r4, #104], [r4, #96] vs three ldr then sub and three str; 23 words differ (first +0x34)
-BOOL UnkStruct_021854d4::func_v0() {
+s32 UnkStruct_021854d4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -162,7 +162,7 @@ BOOL UnkStruct_021854d4::func_ov090_02184230(Unk021854d4Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_021854d4::func_v15() {
+s32 UnkStruct_021854d4::func_v15() {
     void *v1 = func_02009cb4(0x53c);
     BOOL v2 = mUnk_428.mUnk_00.func_02018bc8((NNSG3dResFileHeader *) v1) != 0;
     if (v2 == 0) {

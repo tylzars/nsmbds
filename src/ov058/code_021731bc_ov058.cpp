@@ -1,15 +1,16 @@
 #include "ov058/code_021731bc_ov058.h"
+#include "ov058/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_021737bc::~UnkStruct_021737bc() {}
 
-BOOL UnkStruct_021737bc::func_v6() {
+s32 UnkStruct_021737bc::func_v6() {
     func_ov058_021734f4();
     return TRUE;
 }
 
-BOOL UnkStruct_021737bc::func_ov058_02173294() {
+s32 UnkStruct_021737bc::func_v0() {
     mUnk_402 = mUnk_08 >> 8;
     mUnk_11d = 0;
     mUnk_3b4 = 1;

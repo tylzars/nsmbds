@@ -8,6 +8,7 @@
 #include "code_02043380.h"
 #include "code_02061d7c.h"
 #include "registers.h"
+#include "ov099/unk_types.h"
 
 UnkStruct_02186384::~UnkStruct_02186384() {}
 
@@ -110,7 +111,7 @@ static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
 // non-matching: size, frame: sub sp, sp, #20 vs sub sp, sp, #12; i in r9 and the zero stored by reg_G3_SPE_EMI in r8 vs
 // sl; mov r3, #2048 then str r3, [sp, #12] vs mov fp, #2048 and no [sp, #12] store; ldr r2, [pc, #344] at +0xf0 vs ldr
 // ip, [pc, #416] at +0x98; size 0x264 vs 0x258
-BOOL UnkStruct_02186384::func_v9() {
+s32 UnkStruct_02186384::func_v9() {
     func_01ff9010();
     reg_G3_MTX_PUSH = 0;
     G3_LoadMtx43(&data_02085b20);
@@ -151,16 +152,16 @@ BOOL UnkStruct_02186384::func_v9() {
 
 void UnkStruct_02186384::func_v12() {}
 
-BOOL UnkStruct_02186384::func_v3() {
+s32 UnkStruct_02186384::func_v3() {
     mUnk_3f4.func_ov000_020ab350();
     return 1;
 }
 
-BOOL UnkStruct_02186384::func_v15() {
+s32 UnkStruct_02186384::func_v15() {
     return mUnk_480.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x5bd)) != 0;
 }
 
-BOOL UnkStruct_02186384::func_ov099_02185c9c() {
+s32 UnkStruct_02186384::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }

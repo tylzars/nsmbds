@@ -13,12 +13,12 @@ public:
     UnkStruct_0213b30c() {
     }
     virtual ~UnkStruct_0213b30c();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual BOOL func_v20();
     BOOL func_ov013_0213aef8();
     BOOL func_ov013_0213b110();
-    BOOL func_ov013_0213a1d8();
-    BOOL func_ov013_0213a1f4();
-    BOOL func_ov013_0213a320();
-    BOOL func_ov013_0213a3f4();
     void func_ov013_0213a414(s32 a);
     BOOL func_ov013_0213a450(s32 a);
     void func_ov013_0213ad28();

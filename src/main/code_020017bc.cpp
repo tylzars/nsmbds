@@ -1,6 +1,7 @@
 #include "main/code_020017bc.h"
 #include "main/code_02012638.h"
 #include "registers.h"
+#include "ov001/unk_types.h"
 
 BOOL func_02001834(Unk020017bc *a) {
     if (data_ov001_020cebc4 == 0) {
@@ -32,12 +33,12 @@ BOOL func_02001834(Unk020017bc *a) {
     return 1;
 }
 
-void func_020017bc(void *a, u32 b) {
+void UnkStruct_020ceb64::func_v5(s32 b) {
     if (b == 2) {
         data_0203ab6c = 0;
     }
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     func_02060dec();
     reg_GXS_DB_DISPCNT |= 0x10000;
-    func_02024d90(a, b);
+    UnkStruct_0203d2d0::func_v5(b);
 }

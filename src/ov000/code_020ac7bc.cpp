@@ -405,7 +405,7 @@ UnkStruct_020b063c *UnkStruct_020b063c::func_ov000_020acdc4() {
     *(void **) this = data_ov000_020c7b90;
     func_ov010_020f4714((u8 *) this + 0xbbc);
     *(void **) this = data_0203bce0;
-    ((struct Unk0204d2ac *) this)->func_0204d23c();
+    this->UnkStruct_0201325c::~UnkStruct_0201325c();
     operator delete(this);
     return this;
 }
@@ -414,7 +414,7 @@ UnkStruct_020b063c *UnkStruct_020b063c::func_ov000_020acd84() {
     *(void **) this = data_ov000_020c7b90;
     func_ov010_020f4714((u8 *) this + 0xbbc);
     *(void **) this = data_0203bce0;
-    ((struct Unk0204d2ac *) this)->func_0204d23c();
+    this->UnkStruct_0201325c::~UnkStruct_0201325c();
     return this;
 }
 

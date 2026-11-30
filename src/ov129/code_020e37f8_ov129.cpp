@@ -157,7 +157,7 @@ void UnkStruct_020e0a30::func_v19(s32 a) {
     func_ov129_020e3af0();
 }
 
-BOOL UnkStruct_020e0a30::func_ov129_020e3ccc() {
+s32 UnkStruct_020e0a30::func_v0() {
     func_ov129_020e3eec();
     void *v1 = func_020087f0(0xd006);
     void *v2 = func_020087f0(0xd007);

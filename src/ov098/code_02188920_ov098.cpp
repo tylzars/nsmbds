@@ -6,6 +6,7 @@
 #include "main/code_02013c00.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
+#include "ov098/unk_types.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -26,12 +27,12 @@ void UnkStruct_020a4820::func_ov098_02188a40(UnkStruct_020a4820 *b) {
     }
 }
 
-BOOL UnkStruct_02189884::func_v3() {
+s32 UnkStruct_02189884::func_v3() {
     mUnk_48c.func_0201c01c();
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_v9() {
+s32 UnkStruct_02189884::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
     mUnk_3fc.mUnk_60 = data_0208b6e8;
@@ -49,7 +50,7 @@ BOOL UnkStruct_02189884::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_ov098_02188b4c() {
+s32 UnkStruct_02189884::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -281,7 +282,7 @@ BOOL UnkStruct_02189884::func_ov098_021891cc(Unk02189884Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02189884::func_v15() {
+s32 UnkStruct_02189884::func_v15() {
     return mUnk_3fc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x58a), 0, 0) != 0;
 }
 

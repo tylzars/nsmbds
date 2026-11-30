@@ -1,15 +1,16 @@
 #include "ov022/code_0213bf00_ov022.h"
+#include "ov022/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0213c55c::~UnkStruct_0213c55c() {}
 
-BOOL UnkStruct_0213c55c::func_v6() {
+s32 UnkStruct_0213c55c::func_v6() {
     func_ov022_0213c388();
     return TRUE;
 }
 
-BOOL UnkStruct_0213c55c::func_ov022_0213bfd8() {
+s32 UnkStruct_0213c55c::func_v0() {
     u32 a = mUnk_08;
     mUnk_2bd = a & 0xf;
     mUnk_3f8 = (a >> 4) & 0xf;

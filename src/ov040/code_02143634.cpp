@@ -1,5 +1,6 @@
 #include "ov040/code_02143634.h"
 #include "ov040/code_02144954.h"
+#include "ov040/code_02141e80_ov040.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -60,9 +61,9 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
                             break;
                     }
                 }
-                Unk0204ccec *q = func_ov000_020a0b64(115, 1, &a, 0, 0, 0);
+                UnkStruct_0201325c *q = func_ov000_020a0b64(115, 1, &a, 0, 0, 0);
                 if (q != 0) {
-                    mUnk_4e0 = *(s32 *) q->mUnk_04;
+                    mUnk_4e0 = q->mUnk_04;
                     mUnk_4dc = func_0204d6a8(mUnk_4e0);
                 }
             }
@@ -111,7 +112,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
     return 1;
 }
 
-void UnkStruct_02146734::func_ov040_021439a0() {}
+void UnkStruct_02146734::func_v43() {}
 
 void UnkStruct_02146734::func_ov040_021439a4() {
     if (mUnk_4f4 == 0) {
@@ -131,7 +132,7 @@ BOOL UnkStruct_02146734::func_ov040_021439ec(Unk02146734Fn *a) {
     return 1;
 }
 
-BOOL UnkStruct_02146734::func_ov040_02143a70() {
+s32 UnkStruct_02146734::func_v15() {
     void *a = func_02009cb4(0x57e);
     void *b = func_02009cb4(0x57d);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
@@ -157,7 +158,7 @@ UnkStruct_02146884::~UnkStruct_02146884() {}
 
 // non-matching: `str r3, [sp, #16]` at +0x48 before the three ldrh/strh pairs, not after them, with the pairs using r3
 // where ip, r5 and r5 are used; 7 words differ
-BOOL UnkStruct_02146884::func_ov040_02143cb4() {
+s32 UnkStruct_02146884::func_v9() {
     if (mUnk_569 != 0) {
         UnkStruct_02039208 a;
         a.mUnk_04 = mUnk_5c.mUnk_04;
@@ -182,7 +183,7 @@ BOOL UnkStruct_02146884::func_ov040_02143cb4() {
     return 1;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02143e34() {
+s32 UnkStruct_02146884::func_v0() {
     if (func_v13(160, data_0208b720) == 0) {
         return 0;
     }
@@ -230,7 +231,7 @@ BOOL UnkStruct_02146884::func_ov040_02143e34() {
     return 1;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144008() {
+BOOL UnkStruct_02146884::func_v20() {
     func_ov040_02144024(0);
     return 1;
 }

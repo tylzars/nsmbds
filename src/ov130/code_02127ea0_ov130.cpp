@@ -37,7 +37,7 @@ void UnkStruct_021389d0::func_v20(s32 a) {
     mUnk_64 = 0;
 }
 
-s8 *UnkStruct_021389d0::func_v19(s32 a) {
+s8 * UnkStruct_021389d0::func_v19(s32 a) {
     return data_ov130_02138980[a];
 }
 

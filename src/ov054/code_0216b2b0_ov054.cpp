@@ -26,7 +26,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216b2b0(Unk02169a28Fn *a) {
     return 1;
 }
 
-void UnkStruct_02169a28::func_ov000_0209d988() {
+s32 UnkStruct_02169a28::func_v41() {
     if (mUnk_59c != 0) {
         mUnk_d4 = 0x2000;
     }

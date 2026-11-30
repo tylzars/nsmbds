@@ -1,4 +1,5 @@
 #include "ov107/code_021899e0_ov107.h"
+#include "ov107/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -205,7 +206,7 @@ BOOL UnkStruct_0218a710::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218a710::func_v9() {
+s32 UnkStruct_0218a710::func_v9() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
@@ -218,18 +219,18 @@ BOOL UnkStruct_0218a710::func_v9() {
 
 void UnkStruct_0218a710::func_v12() {}
 
-BOOL UnkStruct_0218a710::func_v3() {
+s32 UnkStruct_0218a710::func_v3() {
     mUnk_6b4.func_0201a3e4();
     return TRUE;
 }
 
-BOOL UnkStruct_0218a710::func_v15() {
+s32 UnkStruct_0218a710::func_v15() {
     return mUnk_3f4.func_ov054_02160c7c(0x5c2);
 }
 
 // non-matching: regs: v9 in r2 vs r3 (mul r2, r3, r2 vs mul r3, r2, r0), ldrsh r3, [r1, #52] vs ldrsh r2, [r1, #52],
 // ldr r0, [sp, #32] vs ldr r4, [sp, #32]; 6 words differ (first +0x174)
-BOOL UnkStruct_0218a710::func_ov107_0218a3b0() {
+s32 UnkStruct_0218a710::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }

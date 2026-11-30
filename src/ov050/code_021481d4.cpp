@@ -1,6 +1,6 @@
 #include "ov050/code_021481d4.h"
 
-BOOL UnkStruct_021483c4::func_v15() {
+s32 UnkStruct_021483c4::func_v15() {
     void *v1 = func_02009cb4(0x5bc);
     void *v2 = func_02009cb4(0x5bb);
     return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

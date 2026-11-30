@@ -19,13 +19,13 @@ public:
     UnkStruct_ov010_02125228() {
     }
     virtual ~UnkStruct_ov010_02125228();
-    virtual BOOL func_ov010_020d8628();
-    virtual BOOL func_ov010_020d8248();
-    virtual void func_ov010_020d8244();
-    virtual BOOL func_ov010_020d8604();
-    virtual BOOL func_ov010_020d84ec();
-    virtual void func_ov010_020d9bf4();
-    virtual void func_ov010_020d8568(UnkStruct_020986e0 *a);
+    virtual BOOL func_v66();
+    virtual BOOL func_v67();
+    virtual void func_v68();
+    virtual BOOL func_v69();
+    virtual BOOL func_v70();
+    virtual void func_v71();
+    virtual void func_v72(UnkStruct_020986e0 *a);
     void func_ov010_020d81dc(s32 a);
     void func_ov010_020d8488();
     BOOL func_ov010_020d9dcc(Unk02125228Fn *a);

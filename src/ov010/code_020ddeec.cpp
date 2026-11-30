@@ -1,4 +1,5 @@
 #include "ov010/code_020ddeec.h"
+#include "ov010/code_020dc99c.h"
 
 static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
     return a == b;
@@ -6,7 +7,7 @@ static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_021261d4::func_ov010_020ddeec() {
+void UnkStruct_021261d4::func_v50() {
     Unk02020608 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 a;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);
@@ -59,7 +60,7 @@ void UnkStruct_021261d4::func_ov010_020de080(s32 a, u32 b) {
     mUnk_d0 = data_ov010_02121768[a + b * 2];
     mUnk_d4 = data_ov010_02121740[b];
     mUnk_2bd = a;
-    func_ov010_020df7e8();
+    UnkStruct_021261d4::func_v38();
     mUnk_146 = mUnk_146 & ~0x10;
     mUnk_2c6 = 0x8000;
     mUnk_340 = 9;
@@ -79,7 +80,7 @@ void UnkStruct_021261d4::func_ov010_020de11c() {
         return;
     }
     if (mUnk_460 == 0) {
-        ((Unk0204ccec *) this)->func_0204d08c();
+        ((UnkStruct_0201325c *) this)->func_0204d08c();
         return;
     }
     if (mUnk_462 != 0) {
@@ -104,20 +105,20 @@ void UnkStruct_021261d4::func_ov010_020de1c8() {
     mUnk_464 = 0;
 }
 
-void UnkStruct_021261d4::func_ov010_020de1f8(s32 a, s32 b, s32 c, u8 d) {
-    UnkStruct_020986e0::func_ov000_0209c9d0(a, b, c, d);
+void UnkStruct_021261d4::func_v62(s32 a, s32 b, s32 c, u8 d) {
+    UnkStruct_020986e0::func_v62(a, b, c, d);
     mUnk_3f4.func_0200b510(data_ov011_0212f018, 1, 1, 0x1000, 3);
     mUnk_471 = 1;
 }
 
-void UnkStruct_021261d4::func_ov010_020de248() {
+void UnkStruct_021261d4::func_v31() {
     s32 v1 = mUnk_340;
     if (v1 == 7 || v1 == 9) {
         mUnk_3f4.func_0200b44c();
     }
 }
 
-BOOL UnkStruct_021261d4::func_ov010_020de278() {
+s32 UnkStruct_021261d4::func_v3() {
     s32 v1 = 0;
     while (v1 < func_020202a0()) {
         Unk02020608 *v2 = func_02020608(v1);
@@ -129,9 +130,9 @@ BOOL UnkStruct_021261d4::func_ov010_020de278() {
     return 1;
 }
 
-void UnkStruct_021261d4::func_ov010_020de2d4() {}
+void UnkStruct_021261d4::func_v12() {}
 
-void UnkStruct_021261d4::func_ov010_020de2d8() {
+s32 UnkStruct_021261d4::func_v41() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     if (mUnk_340 != 0) {
         if (mUnk_340 == 9) {
@@ -155,7 +156,7 @@ void UnkStruct_021261d4::func_ov010_020de2d8() {
 // non-matching: ldr r2, [r6, #100] and subeq r0, r2, #24576 use r2, not r3; the ldrh/strh pairs use r0 each, not r2,
 // r1, r1, with str r0, [sp, #52] before them, not after; mov r2, #1 at +0x64, not +0x44; orr r0, r0, r4 then and r4,
 // r0, #255 and mov r3, r4 at each func_0200b3f4 call, not orr r4, r0, r4 with and r3, r4, #255; size 0x248 vs 0x244
-BOOL UnkStruct_021261d4::func_ov010_020de3a8() {
+s32 UnkStruct_021261d4::func_v9() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
     a.mUnk_08 = mUnk_5c.mUnk_08;
@@ -208,7 +209,7 @@ BOOL UnkStruct_021261d4::func_ov010_020de3a8() {
 // non-matching: bne 0x158 at +0x138 after cmp r1, #0, then strb r0, [r4, #701], ldr r1, [r4, #208], add sp, rsb r1, mov
 // r0, str r1 and pop unconditionally, not strbeq, ldreq, addeq, rsbeq, moveq, streq and popeq on that cmp; size 0x188
 // vs 0x184
-BOOL UnkStruct_021261d4::func_ov010_020de5ec(UnkStruct_020986e0 *a) {
+BOOL UnkStruct_021261d4::func_v67(UnkStruct_020986e0 *a) {
     u8 v1 = func_ov000_020a0444(a);
     if (mUnk_2bd == v1) {
         return 0;
@@ -238,6 +239,6 @@ BOOL UnkStruct_021261d4::func_ov010_020de770(UnkStruct_020986e0 *a) {
     if (a->func_v25(this, 0, 0x4000, 0) == 0) {
         return 0;
     }
-    func_ov010_020de5ec(a);
+    func_v67(a);
     return 1;
 }

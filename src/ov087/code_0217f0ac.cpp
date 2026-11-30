@@ -7,6 +7,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02015590.h"
 #include "code_0205a094.h"
+#include "ov087/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -14,7 +15,7 @@ static inline BOOL func_ov087_0217f388_inline(s32 a, s32 b) {
     return a == b;
 }
 
-BOOL UnkStruct_0217f8b0::func_ov087_0217f0ac() {
+s32 UnkStruct_0217f8b0::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -32,7 +33,7 @@ BOOL UnkStruct_0217f8b0::func_ov087_0217f0ac() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217f8b0::func_v15() {
+s32 UnkStruct_0217f8b0::func_v15() {
     void *v1 = func_02009cb4(0x611);
     void *v2 = func_02009cb4(0x610);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {

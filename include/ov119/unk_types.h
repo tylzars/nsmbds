@@ -63,11 +63,11 @@ public:
     UnkStruct_0218e194() {
     }
     virtual ~UnkStruct_0218e194();
-    BOOL func_ov119_0218dafc();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
     s32 func_ov119_0218dde8(s32 a);

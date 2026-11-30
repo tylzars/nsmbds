@@ -49,6 +49,7 @@ struct Unk020e6094D {
 class UnkStruct_020e6094 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020e6094();
+    virtual s32 func_v0();
     void func_ov128_020e60dc();
     void func_ov128_020e6144();
     void func_ov128_020e6204(s32 a, s32 b, s32 c);
@@ -114,9 +115,8 @@ public:
     void func_ov128_020e8980();
     void func_ov128_020e8a1c();
     void func_ov128_020e8a90();
-    BOOL func_ov128_020e8c54();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
 
     /* 2520 */ s32 mUnk_2520;

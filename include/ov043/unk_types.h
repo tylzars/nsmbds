@@ -33,11 +33,11 @@ public:
     UnkStruct_02148b1c() {
     }
     virtual ~UnkStruct_02148b1c();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     BOOL func_ov043_021481bc(s32 a);
-    BOOL func_ov043_02147390();
     void func_ov043_02147344();
     BOOL func_ov043_0214755c(s32 a);
     BOOL func_ov043_02147598(s32 a);

@@ -1,4 +1,5 @@
 #include "ov043/code_02146c60_ov043.h"
+#include "ov043/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -52,7 +53,7 @@ UnkStruct_02147050::~UnkStruct_02147050() {}
 // non-matching: size: two stores to [r0], a vtable of its own then data_02039208's, not one; size 0x1c vs 0x10
 UnkStruct_02147060::~UnkStruct_02147060() {}
 
-BOOL UnkStruct_02148b1c::func_v9() {
+s32 UnkStruct_02148b1c::func_v9() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
@@ -106,7 +107,7 @@ void UnkStruct_02148b1c::func_ov043_02147344() {
     MTX_MultVec43(&b, &a, (Vec3 *) &mUnk_994.mUnk_04);
 }
 
-BOOL UnkStruct_02148b1c::func_ov043_02147390() {
+s32 UnkStruct_02148b1c::func_v0() {
     if (func_v13(0xe0, data_0208b720) == 0) {
         return 0;
     }
@@ -173,7 +174,7 @@ BOOL UnkStruct_02148b1c::func_ov043_02147598(s32 a) {
             v3.mUnk_0c = mUnk_9b4.mUnk_0c;
             v3.mUnk_0c = 0x80000;
             ((Unk0209bf10B *) func_ov028_0213bf90(&v3))->mUnk_33c = v2;
-            ((Unk0204ccec *) this)->func_0204d08c();
+            ((UnkStruct_0201325c *) this)->func_0204d08c();
             data_ov000_020ca8d0 = data_ov000_020ca8d0 & ~0x8000;
         }
     }

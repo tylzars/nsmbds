@@ -1,4 +1,5 @@
 #include "ov128/code_020db970_ov128.h"
+#include "ov128/code_020db3bc_ov128.h"
 
 void func_ov128_020db970(UnkStruct_020db4a4 *a) {
     s32 v1;
@@ -281,7 +282,7 @@ void UnkStruct_020db3bc::func_ov128_020dc270() {
     func_ov127_02099dc8(data_ov128_021012c4, 232, 24, -1, -1);
 }
 
-BOOL UnkStruct_020db3bc::func_vd9() {
+s32 UnkStruct_020db3bc::func_v9() {
     UnkStruct_020db4a4 *v1;
     s32 v3;
     s32 v4;
@@ -319,7 +320,7 @@ BOOL UnkStruct_020db3bc::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020db3bc::func_vd6() {
+s32 UnkStruct_020db3bc::func_v6() {
     s32 v1;
     s32 v2;
     UnkStruct_020bb3b4 *v3;
@@ -427,7 +428,7 @@ BOOL UnkStruct_020db3bc::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020db3bc::func_v4(s32 a) {
+BOOL UnkStruct_020db3bc::func_v20(s32 a) {
     UnkStruct_020db4a4 *v1;
     s32 v2;
     s32 v3;
@@ -491,7 +492,7 @@ BOOL UnkStruct_020db3bc::func_v4(s32 a) {
     return 0;
 }
 
-void UnkStruct_020db3bc::func_v3(s32 a) {
+void UnkStruct_020db3bc::func_v19(s32 a) {
     func_ov128_020db970(mUnk_314c);
     data_ov128_020ff970 = 0;
     mUnk_4412 = 0;
@@ -505,7 +506,7 @@ void UnkStruct_020db3bc::func_v3(s32 a) {
 }
 
 // non-matching: no mov r0, r4 before the func_ov128_020bbdc0 call; size 0x12c vs 0x130
-BOOL UnkStruct_020db3bc::func_ov128_020dc9c4() {
+s32 UnkStruct_020db3bc::func_v0() {
     void *v1;
     void *v2;
     func_ov127_02099af0(32);
@@ -531,7 +532,7 @@ BOOL UnkStruct_020db3bc::func_ov128_020dc9c4() {
     if (data_ov128_02104384 != NULL) {
         data_ov128_02104384->mUnk_a8 = (s32) v1;
     }
-    func_v3(-1);
+    func_v19(-1);
     mUnk_440e = 0;
     return 1;
 }

@@ -8,7 +8,7 @@ static inline BOOL func_ov046_02148178_inline(Unk02020608 *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
-void UnkStruct_ov046_02146c60::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_ov046_02146c60::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     if (mUnk_5da != 0) {
         return;
     }
@@ -21,7 +21,7 @@ void UnkStruct_ov046_02146c60::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStr
     b->func_v25(this, 0, 0x4000, 0);
 }
 
-void UnkStruct_ov046_02146c60::func_ov000_020994f8() {
+void UnkStruct_ov046_02146c60::func_v40() {
     if (mUnk_3bc == 0) {
         mUnk_35c.mUnk_04 = mUnk_f0;
         mUnk_35c.mUnk_08 = mUnk_f4;

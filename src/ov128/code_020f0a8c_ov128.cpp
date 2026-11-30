@@ -4,7 +4,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: regs: the register stepped by add r5, r5, #12 is r5, not r7, and v6 is in r7, not r5, in both for loops
 // over i; 22 words differ (first +0x14c)
-BOOL UnkStruct_020ee5b0::func_vd9() {
+s32 UnkStruct_020ee5b0::func_v9() {
     mUnk_6ef0++;
     if (mUnk_6ef0 >= 32) {
         mUnk_6ef0 = 0;

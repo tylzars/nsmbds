@@ -1,6 +1,6 @@
 #include "ov128/code_020cdb5c_ov128.h"
 
-void UnkStruct_020cbb68::func_v5() {
+BOOL UnkStruct_020cbb68::func_v21() {
     s32 a = mUnk_a8;
     if (a < 5) {
         a = 1;
@@ -14,7 +14,7 @@ void UnkStruct_020cbb68::func_v5() {
     func_ov128_020bfa64(a);
 }
 
-BOOL UnkStruct_020cbb68::func_v4(s32 a) {
+BOOL UnkStruct_020cbb68::func_v20(s32 a) {
     switch (mUnk_33cc - 14) {
         case 0: {
             s32 b = mUnk_314c->func_ov128_020ccb3c(mUnk_328c);
@@ -80,7 +80,7 @@ BOOL UnkStruct_020cbb68::func_v4(s32 a) {
     return 0;
 }
 
-void UnkStruct_020cbb68::func_v3(s32 a) {
+void UnkStruct_020cbb68::func_v19(s32 a) {
     mUnk_33d0[0] = 0;
     mUnk_33d0[1] = 6;
     mUnk_33d0[2] = 6;

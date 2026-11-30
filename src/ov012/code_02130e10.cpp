@@ -1,4 +1,5 @@
 #include "ov012/code_02130e10.h"
+#include "ov010/unk_types.h"
 
 
 
@@ -78,7 +79,7 @@ BOOL UnkStruct_02132378::func_ov012_0213120c() {
 }
 
 BOOL UnkStruct_02132378::func_ov012_02131244() {
-    if (func_ov010_020db45c(this) == 0) {
+    if (((UnkStruct_021257d0 *) this)->UnkStruct_021257d0::func_v0() == 0) {
         return 0;
     }
     mUnk_3f4.func_ov010_020db118(0);
@@ -287,7 +288,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131a40(Unk02131d04Fn a, s32 b) {
     return 1;
 }
 
-BOOL UnkStruct_02131d04::func_ov012_02131b24() {
+s32 UnkStruct_02131d04::func_v6() {
     s32 b = data_ov000_020cad2c;
     s32 a = data_ov000_020cad54;
     mUnk_5c.mUnk_04 = a;
@@ -301,7 +302,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131b24() {
 // non-matching: ldr r0, [pc, #164] before add r2, r3, r2 and str r0, [sp] before str r1, [sp, #4], not after them;
 // ldrh temporaries in r3, r2, r3 (ldrh r3, [r4, #160]) and str r1, [sp, #16] before the three strh,
 // not ldrh into r2, r1, ip and str r3, [sp, #16] after them; 14 words differ
-BOOL UnkStruct_02131d04::func_ov012_02131b70() {
+s32 UnkStruct_02131d04::func_v9() {
     UnkStruct_02039208 a(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + mUnk_1d8, mUnk_5c.mUnk_0c);
     u16 p = *(u16 *) &mUnk_9c.mUnk_04;
     u16 q = *(u16 *) &mUnk_9c.mUnk_06;
@@ -317,7 +318,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131b70() {
 }
 
 // non-matching: ldr r3, [r3, #60] at +0xc, not ldr r3, [r3, #52]; 1 word differs
-BOOL UnkStruct_02131d04::func_ov012_02131c44() {
+s32 UnkStruct_02131d04::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
@@ -327,7 +328,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131c44() {
     return 1;
 }
 
-BOOL UnkStruct_02131d04::func_ov012_02131cac() {
+s32 UnkStruct_02131d04::func_v15() {
     void *a = func_02009cb4(0x5c5);
     void *b = func_02009cb4(0x5c4);
     return mUnk_120.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) != 0;

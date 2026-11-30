@@ -1,6 +1,6 @@
 #include "ov128/code_020c762c_ov128.h"
 
-BOOL UnkStruct_020c8224::func_vd9() {
+s32 UnkStruct_020c8224::func_v9() {
     Unk020fb410 c;
     func_ov128_020bb07c(224, 20, 1);
     if (mUnk_25a0 == 3 && mUnk_36d4 == 0) {

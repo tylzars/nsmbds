@@ -58,11 +58,11 @@ class UnkStruct_021482f4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021482f4() {}
     virtual ~UnkStruct_021482f4();
-    BOOL func_ov047_02147d44();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov047_02146f74();
     void func_ov047_021472f8();

@@ -3,8 +3,9 @@
 #include "ov000/code_020a3e04.h"
 #include "main/code_0200a234.h"
 #include "main/code_02005230.h"
+#include "ov079/unk_types.h"
 
-BOOL UnkStruct_0217bac8::func_ov079_02179ddc() {
+s32 UnkStruct_0217bac8::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_e14 = (v1 >> 20) & 0xf;
     mUnk_2bd = (v1 >> 4) & 1;

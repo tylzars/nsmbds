@@ -12,11 +12,6 @@
 
 struct Unk02139700;
 
-class UnkStruct_02024c2c : public UnkStruct_0203d2d0 {
-public:
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-};
 
 extern UnkStruct_02023920 data_0208b658;
 extern UnkStruct_02023a8c data_0208b640;
@@ -34,14 +29,6 @@ void func_ov130_021352d4(void);
 void func_02024ee8(void);
 void func_02024ee0(void);
 void func_02024e94(void);
-BOOL func_02024e50(void *a);
-BOOL func_02024e2c(UnkStruct_02024c2c *a);
-void func_02024e0c(UnkStruct_02024c2c *a, s32 b);
-void func_02024d90(void *a, u32 b);
-BOOL func_02024c54(UnkStruct_02024c2c *a);
-void func_02024c4c(void);
-BOOL func_02024c2c(UnkStruct_02024c2c *a);
-void func_02024c24(void);
 BOOL func_02024c04(u32 a, u32 b);
 void func_02024bec(u32 a, u32 b, u32 c);
 void func_02024b7c(void);

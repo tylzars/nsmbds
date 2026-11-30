@@ -1,4 +1,5 @@
 #include "ov129/code_020cae10_ov129.h"
+#include "ov129/code_020c970c_ov129.h"
 
 void UnkStruct_020c970c::func_ov129_020cae10() {
     if (mUnk_824c > 0) {
@@ -147,7 +148,7 @@ void UnkStruct_020c970c::func_ov129_020cb45c() {
     mUnk_8348 = data_ov129_02118fac;
 }
 
-BOOL UnkStruct_020c970c::func_ov129_020cb47c() {
+s32 UnkStruct_020c970c::func_v3() {
     return 1;
 }
 

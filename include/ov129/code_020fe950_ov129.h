@@ -34,13 +34,13 @@ public:
     UnkStruct_020fc7e8() {
     }
     virtual ~UnkStruct_020fc7e8();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
     virtual s32 func_v23();
     virtual s32 func_v24();
     virtual s32 func_v25();
-    BOOL func_ov129_020ffc98();
     void func_ov129_020fe904(s32 a, s32 b, s32 c, s32 d);
     s32 func_ov129_020fe4e8(s32 a);
     s32 func_ov129_020fe524(s32 a, s32 b, s32 c);

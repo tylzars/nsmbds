@@ -54,6 +54,7 @@ typedef struct Unk020cbb38B {
 class UnkStruct_020cbb38 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020cbb38();
+    virtual s32 func_v0();
     void func_ov128_020caf98();
     void func_ov128_020c8374();
     void func_ov128_020c83bc();
@@ -130,9 +131,8 @@ public:
     void func_ov128_020cb5f4();
     void func_ov128_020cb620();
     void func_ov128_020cb64c();
-    BOOL func_ov128_020cb7e8();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
 
     /* 2520 */ Unk020cbb38B mUnk_2520[112];

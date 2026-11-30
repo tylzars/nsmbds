@@ -15,11 +15,11 @@ public:
     UnkStruct_02173694() {
     }
     virtual ~UnkStruct_02173694();
-    BOOL func_ov058_021729e8();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov058_02172908();
     BOOL func_ov058_02172b4c();
@@ -44,8 +44,8 @@ public:
     UnkStruct_021737bc() {
     }
     virtual ~UnkStruct_021737bc();
-    BOOL func_ov058_02173294();
-    virtual BOOL func_v6();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
     BOOL func_ov058_021732d4();
     s32 func_ov058_02173424(UnkStruct_020986e0 *a);
     void func_ov058_021734f4();

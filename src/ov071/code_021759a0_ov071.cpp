@@ -12,15 +12,16 @@
 #include "main/code_0200ce10.h"
 #include "main/code_02021d78.h"
 #include "main/code_02013c00.h"
+#include "ov071/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: size, frame: `str r3, [sp, #60]` before the three ldrh/strh pairs vs after them, each pair through r3 vs ip, r4, r4;
 // [r5, #100] loaded into ip vs lr; `mov r3, #0` and `mov ip, r0` vs `mov ip, #0`, `orr r3, r4, ip` vs `orr r3, r4, r0`;
 // size 0x1d4 vs 0x1d0
-BOOL UnkStruct_02179398::func_ov010_020ceae0() {
+s32 UnkStruct_02179398::func_v9() {
     if (mUnk_564 != 0) {
-        UnkStruct_020cee34::func_ov010_020ceae0();
+        UnkStruct_020cee34::func_v9();
         UnkStruct_02039208 v1;
         mUnk_3f4.func_020196dc(0, (Unk020196dc *) &v1);
         mUnk_4f8 =
@@ -94,7 +95,7 @@ BOOL UnkStruct_02179398::func_ov071_02175cc4() {
     return 1;
 }
 
-BOOL UnkStruct_02179398::func_ov071_02175d38() {
+s32 UnkStruct_02179398::func_v0() {
     if (mUnk_0c == 0x29) {
         mUnk_560 = 0;
         mUnk_564 = 0;
@@ -209,7 +210,7 @@ BOOL UnkStruct_02179398::func_ov071_02175d38() {
     return 1;
 }
 
-BOOL UnkStruct_02179398::func_v15() {
+s32 UnkStruct_02179398::func_v15() {
     void *v1 = func_02009cb4(0x4b4);
     void *v2 = func_02009cb4(0x4b3);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {

@@ -24,10 +24,10 @@ public:
     }
     virtual ~UnkStruct_02127324() {
     }
-    virtual BOOL func_v0();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov010_020f7f28();
     void func_ov010_020f812c();
@@ -67,7 +67,7 @@ public:
 class UnkStruct_0212748c : public UnkStruct_02127324 {
 public:
     virtual ~UnkStruct_0212748c();
-    virtual BOOL func_v0();
+    virtual s32 func_v0();
     virtual BOOL func_v20();
 };
 

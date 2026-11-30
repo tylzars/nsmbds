@@ -135,7 +135,7 @@ s8 UnkStruct_0213ec04::func_ov023_0213c4a4(UnkStruct_020a4820 *a) {
     return i;
 }
 
-BOOL UnkStruct_0213ec04::func_v3() {
+s32 UnkStruct_0213ec04::func_v3() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         func_ov000_020a4658((u8 *) &mUnk_994[i]);
     }
@@ -144,7 +144,7 @@ BOOL UnkStruct_0213ec04::func_v3() {
 
 void UnkStruct_0213ec04::func_v12() {}
 
-BOOL UnkStruct_0213ec04::func_v9() {
+s32 UnkStruct_0213ec04::func_v9() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;
     func_ov000_02099440();
@@ -171,20 +171,20 @@ BOOL UnkStruct_0213ec04::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_0213ec04::func_ov000_0209ce08() {
+void UnkStruct_0213ec04::func_v51() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov023_0213c8f8();
 }
 
-void UnkStruct_0213ec04::func_ov000_0209d43c() {
+void UnkStruct_0213ec04::func_v46() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_020200d4(mUnk_11e, 10);
     mUnk_2bd = mUnk_3ee;
     func_ov023_0213d0b8();
 }
 
-void UnkStruct_0213ec04::func_ov000_0209d84c() {
+void UnkStruct_0213ec04::func_v44() {
     Unk02020608 *a = func_02020608(mUnk_11e);
     mUnk_2bd = mUnk_3ee;
     if (a->mUnk_7b9 < 10) {
@@ -198,13 +198,13 @@ void UnkStruct_0213ec04::func_ov000_0209d84c() {
     func_ov023_0213d1cc();
 }
 
-void UnkStruct_0213ec04::func_ov000_0209d158() {
+void UnkStruct_0213ec04::func_v48() {
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov023_0213c8f8();
 }
 
-void UnkStruct_0213ec04::func_ov000_0209d920() {
+void UnkStruct_0213ec04::func_v43() {
     if (mUnk_ffb == 0) {
         UnkStruct_02039208 a = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
             &mUnk_5c, (Vec3 *) &mUnk_904[mUnk_ffb].mUnk_04);
@@ -219,7 +219,7 @@ void UnkStruct_0213ec04::func_ov000_0209d920() {
     func_ov023_0213c8f8();
 }
 
-void UnkStruct_0213ec04::func_ov000_0209d988() {
+void UnkStruct_0213ec04::func_v42() {
     func_ov023_0213c8f8();
 }
 
@@ -275,7 +275,7 @@ void UnkStruct_0213ec04::func_ov023_0213c8f8() {
     }
 }
 
-void UnkStruct_0213ec04::func_v39() {
+void UnkStruct_0213ec04::func_v40() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         if ((u16) (mUnk_994[i].mUnk_a0 & 0x80)) {
             mUnk_3bc = 24;

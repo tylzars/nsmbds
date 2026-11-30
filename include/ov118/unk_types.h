@@ -19,9 +19,9 @@ typedef BOOL (UnkStruct_0218fd9c::*Unk0218fd9cFn)(s32);
 class UnkStruct_0218fc44 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218fc44();
-    BOOL func_ov118_0218ca24();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
     virtual BOOL func_v20();
     BOOL func_ov118_0218c88c();
@@ -45,10 +45,10 @@ public:
     UnkStruct_0218fd9c() {
     }
     virtual ~UnkStruct_0218fd9c();
-    BOOL func_ov118_0218d208();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov118_0218d140(s32 a);
     void func_ov118_0218d158(s32 a);
@@ -103,10 +103,10 @@ public:
     UnkStruct_0218ff00() {
     }
     virtual ~UnkStruct_0218ff00();
-    BOOL func_ov118_0218dec8();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     void func_ov118_0218e108();
     void func_ov118_0218e150(NNSG3dSbcCallBackFunc a);
@@ -192,9 +192,9 @@ public:
     UnkStruct_02190048() {
     }
     virtual ~UnkStruct_02190048();
-    BOOL func_ov118_0218f188();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual BOOL func_v20();
     void func_ov118_0218f220();
     void func_ov118_0218f258();

@@ -121,6 +121,7 @@ struct Unk020e90c0F {
 class UnkStruct_020e90c0 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020e90c0();
+    virtual s32 func_v0();
     void func_ov128_020e9108();
     void func_ov128_020e916c();
     void func_ov128_020e9184();
@@ -194,12 +195,11 @@ public:
     void func_ov128_020ec1ac();
     void func_ov128_020ec238();
     void func_ov128_020ec258();
-    BOOL func_ov128_020ec570();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v2(s32 a, s32 b, s32 c, s32 d);
-    virtual void func_v3(s32 a);
-    virtual void func_v13();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
+    virtual void func_v19(s32 a);
+    virtual void func_v29();
 
     /* 2520 */ Unk020e90c0C mUnk_2520[16];
     /* 2760 */ Unk020e90c0E mUnk_2760[16];

@@ -1,4 +1,5 @@
 #include "ov129/code_02113bb4_ov129.h"
+#include "ov129/code_02112668_ov129.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -173,11 +174,11 @@ BOOL UnkStruct_0211baac::func_ov129_021140f4(Unk02044280 *a, Unk02044280 *b, s32
     return func_ov129_020c5a38(&v2, &v3, v1) != 0;
 }
 
-s32 UnkStruct_0211baac::func_vd3() {
+s32 UnkStruct_0211baac::func_v3() {
     return 1;
 }
 
-s32 UnkStruct_0211baac::func_vd9() {
+s32 UnkStruct_0211baac::func_v9() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
     UnkStruct_02039208 v1;
     v1.mUnk_04 = 0;
@@ -228,7 +229,7 @@ s32 UnkStruct_0211baac::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_0211baac::func_vd6() {
+s32 UnkStruct_0211baac::func_v6() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
     (this->*mUnk_f04)();
     func_ov129_02114414();
@@ -388,7 +389,7 @@ void UnkStruct_0211baac::func_v19(s32 a) {
     func_ov129_02114870();
 }
 
-BOOL UnkStruct_0211baac::func_ov129_0211498c() {
+s32 UnkStruct_0211baac::func_v0() {
     func_ov129_02114c1c();
     data_0208b594 = 29;
     G3X_SetFog(0, 0, 2, 0x1000);

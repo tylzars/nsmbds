@@ -238,7 +238,7 @@ BOOL UnkStruct_0217084c::func_ov054_02168418() {
                 }
             }
             if (v11 == 0 && v12 != 0) {
-                ((Unk0204ccec *) this)->func_0204d08c();
+                ((UnkStruct_0201325c *) this)->func_0204d08c();
             }
         } else if (v11 == 2) {
             if ((mUnk_408 & 1) != 0) {

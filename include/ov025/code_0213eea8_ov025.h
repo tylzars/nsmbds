@@ -8,9 +8,9 @@ public:
     UnkStruct_0213eea8B() {
     }
     virtual ~UnkStruct_0213eea8B();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    BOOL func_ov025_0213ef1c();
 };
 
 BOOL func_ov025_0213f010(void);

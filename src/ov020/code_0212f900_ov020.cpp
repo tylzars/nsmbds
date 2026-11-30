@@ -42,14 +42,14 @@ BOOL UnkStruct_021330a4::func_v21() {
     return FALSE;
 }
 
-BOOL UnkStruct_021330a4::func_v3() {
+s32 UnkStruct_021330a4::func_v3() {
     mUnk_4bc.func_ov000_020ab350();
     func_ov020_02130ee0();
     func_ov020_02130fc4();
     return TRUE;
 }
 
-BOOL UnkStruct_021330a4::func_v9() {
+s32 UnkStruct_021330a4::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1;

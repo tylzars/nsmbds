@@ -1,6 +1,6 @@
 #include "ov129/code_020c5748_ov129.h"
 
-void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c) {
+void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
     if (mUnk_212 == 1) {
         s32 v5 = a * 336;
         if ((mUnk_21c + v5)[b + 184] >= 3) {

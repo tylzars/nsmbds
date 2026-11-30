@@ -36,8 +36,9 @@ Unk020f0ae8Fn data_ov129_021221d4[2] = {&UnkStruct_020f0ae8::func_ov129_020f1770
 #include "main/code_02013c00.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "ov129/code_020ee0fc_ov129.h"
 
-BOOL UnkStruct_020f07e4::func_ov129_020f08d4() {
+s32 UnkStruct_020f07e4::func_v0() {
     func_ov127_02099af0(32);
     func_ov129_020b98cc();
     func_ov129_020b97fc();

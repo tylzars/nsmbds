@@ -11,6 +11,7 @@
 #include "code_02060d78.h"
 #include "code_020625d8.h"
 #include "registers.h"
+#include "main/code_020249dc.h"
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {
@@ -37,9 +38,9 @@ void func_02024e94(void) {
     func_0202375c(0);
 }
 
-BOOL func_02024e50(void *a) {
-    data_0208b61c = (Unk0208b61c *) a;
-    if (func_0204d22c() == 0) {
+BOOL UnkStruct_0203d2d0::func_02024e50() {
+    data_0208b61c = (Unk0208b61c *) this;
+    if (UnkStruct_0201325c::func_v1() == 0) {
         return 0;
     }
     func_02024ad0(&data_0208b658);
@@ -50,23 +51,23 @@ BOOL func_02024e50(void *a) {
     return 1;
 }
 
-BOOL func_02024e2c(UnkStruct_02024c2c *a) {
-    if (func_02024e50(a) == 0) {
+s32 UnkStruct_0203d2d0::func_v1() {
+    if (func_02024e50() == 0) {
         return 0;
     }
     func_02024e94();
-    a->mUnk_5c = 0x3ff;
-    a->mUnk_60 = 15;
+    mUnk_5c = 0x3ff;
+    mUnk_60 = 15;
     return 1;
 }
 
-void func_02024e0c(UnkStruct_02024c2c *a, s32 b) {
-    func_0200e944(a->mUnk_5c, a->mUnk_60, 0);
-    func_020131a8(a, b);
+void UnkStruct_0203d2d0::func_v2(s32 b) {
+    func_0200e944(mUnk_5c, mUnk_60, 0);
+    UnkStruct_0203bce0::func_v2(b);
 }
 
-BOOL Unk0204ccec::func_02024ddc() {
-    if (func_0204d174() == 0) {
+BOOL UnkStruct_0201325c::func_02024ddc() {
+    if (UnkStruct_0201325c::func_v4() == 0) {
         return 0;
     }
     if (data_0208b578 != 0) {
@@ -75,8 +76,8 @@ BOOL Unk0204ccec::func_02024ddc() {
     return 1;
 }
 
-void func_02024d90(void *a, u32 b) {
-    UnkStruct_0201325c *c = (UnkStruct_0201325c *) a;
+void UnkStruct_0203d2d0::func_v5(s32 b) {
+    UnkStruct_0201325c *c = (UnkStruct_0201325c *) this;
     if (b == 2) {
         data_0203d2ac = 0;
     }
@@ -87,13 +88,13 @@ void func_02024d90(void *a, u32 b) {
         func_ov130_021229d4();
         func_0200e61c();
     }
-    func_0204d0e0((Unk0204ccec *) a, b);
+    UnkStruct_0201325c::func_v5(b);
 }
 
 // non-matching: size: ldr r2, [r2, #16]; blx r2 with only r1 set vs adds r2, r1, #0; ldr r3, [r0, #0]; ldr r3, [r3,
 // #16]; blx r3; movs r1, #0 vs movs r2, #0 before str r2, [r0, #4]; 0x134 bytes vs 0x13c
-BOOL func_02024c54(UnkStruct_02024c2c *a) {
-    if (((Unk01ffd290 *) a)->func_01ffd4f4() == 0) {
+s32 UnkStruct_0203d2d0::func_v7() {
+    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v7() == 0) {
         return 0;
     }
     if (data_020887e0 != 0) {
@@ -107,7 +108,7 @@ BOOL func_02024c54(UnkStruct_02024c2c *a) {
             u32 b;
             func_02024bec(0, 0, 0);
             data_0208b658.func_v4(0);
-            ((Unk0204ccec *) a)->func_0204d08c();
+            ((UnkStruct_0201325c *) this)->func_0204d08c();
             data_020887e4 = &data_0208b620;
             c = 0;
             b = c;
@@ -128,14 +129,14 @@ BOOL func_02024c54(UnkStruct_02024c2c *a) {
         if (data_0208b5e0->func_v5() != 0) {
             data_0208b5e0->func_v4(30);
         } else if (data_0208b5e0->func_v6() != 0) {
-            ((Unk0204ccec *) a)->func_0204d08c();
+            ((UnkStruct_0201325c *) this)->func_0204d08c();
         }
         return 1;
     }
-    if ((a->mUnk_13 & 1) != 0) {
-        if (((Unk0204ccec *) a)->func_0204cac0() == 0) {
-            a->mUnk_13 &= ~1;
-            a->mUnk_13 &= ~4;
+    if ((mUnk_13 & 1) != 0) {
+        if (((UnkStruct_0201325c *) this)->func_0204cac0() == 0) {
+            mUnk_13 &= ~1;
+            mUnk_13 &= ~4;
         } else {
             return 0;
         }
@@ -146,20 +147,20 @@ BOOL func_02024c54(UnkStruct_02024c2c *a) {
     return 1;
 }
 
-void func_02024c4c(void) {
-    func_01ffd4f0();
+void UnkStruct_0203d2d0::func_v8(s32 a) {
+    UnkStruct_0201325c::func_v8(a);
 }
 
-BOOL func_02024c2c(UnkStruct_02024c2c *a) {
-    if (((Unk01ffd290 *) a)->func_01ffd4c0() == 0) {
+s32 UnkStruct_0203d2d0::func_v10() {
+    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v10() == 0) {
         return 0;
     }
-    func_0200e874(a->mUnk_5c, a->mUnk_60, 0);
+    func_0200e874(mUnk_5c, mUnk_60, 0);
     return 1;
 }
 
-void func_02024c24(void) {
-    func_01ffd4bc();
+void UnkStruct_0203d2d0::func_v11(s32 a) {
+    UnkStruct_0201325c::func_v11(a);
 }
 
 BOOL func_02024c04(u32 a, u32 b) {
@@ -199,7 +200,7 @@ BOOL func_02024b18(void) {
     if (a == 0) {
         func_0200514c(0x20100);
     }
-    Unk0204ccec *b = func_02013168(data_0203d2b0, data_0208b618, 1);
+    UnkStruct_0201325c *b = func_02013168(data_0203d2b0, data_0208b618, 1);
     if (b != 0) {
         data_0203d2b0 = 0x181;
         data_0203d2ac = 1;

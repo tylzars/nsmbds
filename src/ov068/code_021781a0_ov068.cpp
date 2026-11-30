@@ -13,13 +13,14 @@
 #include "main/code_02022a50.h"
 #include "code_0204430c.h"
 #include "code_01ffef50.h"
+#include "ov068/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: regs, order: add r2, r5, r0 at +0x138 and array loads into r1 vs add r1, r5, r0 and loads into r2; ldr
 // r3, [r5, #104] after the str at +0x160 vs ldr r7 before it; mov r4, #32 vs mov r6, #32; add ip, ip, #1 and cmp ip,
 // #64 vs add r4, r4, #1 and cmp r4, #64; 43 words differ (first +0x138)
-BOOL UnkStruct_021792e4::func_ov068_021781a0() {
+s32 UnkStruct_021792e4::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -85,13 +86,13 @@ UnkStruct_021792e4 *func_ov068_021784c8(void) {
 // non-matching: order: bl at +0x18 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_02179434::~UnkStruct_02179434() {}
 
-BOOL UnkStruct_02179434::func_v3() {
+s32 UnkStruct_02179434::func_v3() {
     return TRUE;
 }
 
 void UnkStruct_02179434::func_v12() {}
 
-BOOL UnkStruct_02179434::func_v9() {
+s32 UnkStruct_02179434::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.mUnk_08 = v1.mUnk_08 + mUnk_59c;
@@ -110,7 +111,7 @@ BOOL UnkStruct_02179434::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_02179434::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02179434::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     Unk02179434Fn f = data_ov068_021793f0;
     BOOL e = mUnk_578 == f;
     if (e != 0) {
@@ -126,7 +127,7 @@ BOOL UnkStruct_02179434::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02179434::func_ov068_02178918() {
+s32 UnkStruct_02179434::func_v0() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
@@ -161,7 +162,7 @@ BOOL UnkStruct_02179434::func_ov068_02178918() {
     return TRUE;
 }
 
-BOOL UnkStruct_02179434::func_v15() {
+s32 UnkStruct_02179434::func_v15() {
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4c1), func_02009cb4(0x4c0), 0, 0, 0) == 0) {
         return FALSE;
     }

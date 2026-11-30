@@ -1,6 +1,6 @@
 #include "ov010/code_020d1378_ov010.h"
 
-BOOL UnkStruct_020d0be4::func_ov010_020d1378() {
+s32 UnkStruct_020d0be4::func_v6() {
     if (mUnk_5c5 != 0) {
         mUnk_5c5--;
     }

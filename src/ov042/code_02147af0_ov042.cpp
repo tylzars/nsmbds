@@ -3,7 +3,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_02151d88::func_v6() {
+s32 UnkStruct_02151d88::func_v6() {
     func_ov042_0214894c();
     func_ov042_02148854();
     mUnk_668.func_ov000_020ab2cc();
@@ -17,7 +17,7 @@ BOOL UnkStruct_02151d88::func_v6() {
 }
 
 // non-matching: 21 words differ from +0x11c: mUnk_08 is loaded into r1 and the constant 0 for the strh stores sits in r0, expected r0 and r3; same size
-BOOL UnkStruct_02151d88::func_v0() {
+s32 UnkStruct_02151d88::func_v0() {
     if (mUnk_0c == 248) {
         mUnk_a24 = 1;
     } else {
@@ -114,7 +114,7 @@ BOOL UnkStruct_02151d88::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_02151d88::func_v15() {
+s32 UnkStruct_02151d88::func_v15() {
     if (mUnk_a24 == 0) {
         void *v1 = func_02009cb4(0x58d);
         void *v2 = func_02009cb4(0x58c);

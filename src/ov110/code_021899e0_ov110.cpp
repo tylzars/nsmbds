@@ -14,6 +14,7 @@
 #include "code_0204430c.h"
 #include "code_020459ac.h"
 #include "code_01ffef50.h"
+#include "ov110/unk_types.h"
 
 typedef UnkStruct_02039208 (*Unk02045bdcFn)(const UnkStruct_02039208 &, const Unk02039208A &);
 
@@ -26,7 +27,7 @@ Unk0218a814Fn data_ov110_0218a948 = &UnkStruct_0218a814::func_ov110_02189de0;
 
 UnkStruct_0218a814::~UnkStruct_0218a814() {}
 
-BOOL UnkStruct_0218a814::func_v9() {
+s32 UnkStruct_0218a814::func_v9() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
@@ -46,7 +47,7 @@ BOOL UnkStruct_0218a814::func_v9() {
     return 1;
 }
 
-BOOL UnkStruct_0218a814::func_ov110_02189c58() {
+s32 UnkStruct_0218a814::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -87,7 +88,7 @@ BOOL UnkStruct_0218a814::func_ov110_02189c58() {
     return 1;
 }
 
-BOOL UnkStruct_0218a814::func_v15() {
+s32 UnkStruct_0218a814::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f4), 0, 0) != 0;
 }
 
@@ -286,24 +287,24 @@ void UnkStruct_0218a814::func_ov110_0218a2ec(s32 a) {
     }
 }
 
-void UnkStruct_0218a814::func_ov000_0209d568() {}
+void UnkStruct_0218a814::func_v44() {}
 
-void UnkStruct_0218a814::func_ov000_0209d84c() {}
+void UnkStruct_0218a814::func_v43() {}
 
-void UnkStruct_0218a814::func_ov000_0209d988() {}
+s32 UnkStruct_0218a814::func_v41() {}
 
-void UnkStruct_0218a814::func_ov000_0209cfc0() {}
+void UnkStruct_0218a814::func_v49() {}
 
-void UnkStruct_0218a814::func_ov000_0209d2a0() {
+void UnkStruct_0218a814::func_v46() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_5c.mUnk_04;
     v1.mUnk_08 = mUnk_5c.mUnk_08;
     v1.mUnk_0c = mUnk_5c.mUnk_0c;
     func_02022244(v1);
-    UnkStruct_020986e0::func_ov000_0209d2a0();
+    UnkStruct_020986e0::func_v46();
 }
 
-void UnkStruct_0218a814::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218a814::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     UnkStruct_020986e0 *v1 = a->mUnk_04;
     UnkStruct_02039208 *v10 = &v1->mUnk_5c;
     UnkStruct_02039208 v2 = *v10;

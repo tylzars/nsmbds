@@ -12,14 +12,14 @@ public:
     UnkStruct_02140d3c() {
     }
     virtual ~UnkStruct_02140d3c();
-    virtual BOOL func_v3();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_ov000_0209d988();
-    virtual void func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov025_02140fb0();
+    virtual s32 func_v41();
+    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov025_021410a4();
     void func_ov025_02141238();
     BOOL func_ov025_02141274(Unk02140d3cFn a);

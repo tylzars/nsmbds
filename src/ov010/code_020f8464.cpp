@@ -10,7 +10,7 @@ BOOL UnkStruct_0212748c::func_v20() {
     return UnkStruct_02127324::func_v20();
 }
 
-BOOL UnkStruct_0212748c::func_v0() {
+s32 UnkStruct_0212748c::func_v0() {
     if (UnkStruct_02127324::func_v0() == 0) {
         return 0;
     }

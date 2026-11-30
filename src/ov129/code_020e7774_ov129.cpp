@@ -1,6 +1,6 @@
 #include "ov129/code_020e7774_ov129.h"
 
-void UnkStruct_020e7260::func_vd5(s32 a) {
+void UnkStruct_020e7260::func_v5(s32 a) {
     if (a == 2 && (void *) func_01ffa614(2) == (void *) func_ov129_020e7800) {
         u16 v1;
         do {
@@ -13,7 +13,7 @@ void UnkStruct_020e7260::func_vd5(s32 a) {
         reg_OS_IME;
         reg_OS_IME = 1;
     }
-    UnkStruct_020b9698::func_vd5(a);
+    UnkStruct_020b9698::func_v5(a);
 }
 
 void func_ov129_020e7800(void) {

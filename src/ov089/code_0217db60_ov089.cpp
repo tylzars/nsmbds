@@ -5,6 +5,7 @@
 #include "main/code_02006b64.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
+#include "ov089/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -12,12 +13,12 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 UnkStruct_0217fa64::~UnkStruct_0217fa64() {}
 
-BOOL UnkStruct_0217fa64::func_v3() {
+s32 UnkStruct_0217fa64::func_v3() {
     mUnk_430.func_0201c01c();
     return TRUE;
 }
 
-BOOL UnkStruct_0217fa64::func_v9() {
+s32 UnkStruct_0217fa64::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     v1.mUnk_04 = v1.mUnk_04 & -0x1000;
     v1.mUnk_08 = v1.mUnk_08 & -0x1000;
@@ -34,8 +35,8 @@ BOOL UnkStruct_0217fa64::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217fa64::func_ov089_0217dd98() {
-    if (func_ov010_020db45c((UnkStruct_02132378 *) this) == 0) {
+s32 UnkStruct_0217fa64::func_v0() {
+    if (UnkStruct_021257d0::func_v0() == 0) {
         return 0;
     }
     s32 v1 = ((mUnk_08 & 3) + 1) * 2;

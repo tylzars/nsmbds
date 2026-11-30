@@ -1,6 +1,7 @@
 #include "ov129/code_020ffc98_ov129.h"
+#include "ov129/code_020fe950_ov129.h"
 
-BOOL UnkStruct_020fc7e8::func_ov129_020ffc98() {
+s32 UnkStruct_020fc7e8::func_v0() {
     reg_G2_BG2CNT &= ~3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1210;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;

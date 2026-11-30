@@ -5,6 +5,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_02009560.h"
 #include "main/code_02021108.h"
+#include "ov097/unk_types.h"
 
 UnkStruct_02188844::~UnkStruct_02188844() {}
 
@@ -113,7 +114,7 @@ BOOL UnkStruct_02188844::func_v20() {
 // non-matching: frame, regs, order: mUnk_8c4 pointer in lr vs r3, data_ov097_02188c00 pointer in r3 vs lr,
 // data_ov097_02188c70 pointer in r2 vs ip; asr r6, r0, #8 before str r7, [r3, #4] vs after strh r2, [ip];
 // sub sp, sp, #20 vs sub sp, sp, #16; 157 words differ (first +0x0)
-BOOL UnkStruct_02188844::func_v9() {
+s32 UnkStruct_02188844::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);
     if (data_020cadb4[data_02085a7c] != 0x1000) {
         v1.mUnk_08 -= 0x1000;
@@ -206,17 +207,17 @@ BOOL UnkStruct_02188844::func_v9() {
 
 void UnkStruct_02188844::func_v12() {}
 
-BOOL UnkStruct_02188844::func_v3() {
+s32 UnkStruct_02188844::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_02188844::func_v15() {
+s32 UnkStruct_02188844::func_v15() {
     return mUnk_a04.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x551)) != 0;
 }
 
 // non-matching: size: 12-iteration loop counter in r2 and pointer in r1 vs r1 and r2; last loop ldr r0, [pc, #156]
 // and add sl, r4, r0 vs mov sl, r4, ldr r1, [sl, #16] vs ldr r1, [sl, #2260], i in r9 vs r7; size 0x224 vs 0x21c
-BOOL UnkStruct_02188844::func_ov097_02185fc8() {
+s32 UnkStruct_02188844::func_v0() {
     Unk02185fc8A v1 = *(Unk02185fc8A *) &mUnk_08;
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;

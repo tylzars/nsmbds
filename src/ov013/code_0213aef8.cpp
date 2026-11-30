@@ -43,7 +43,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213b110() {
         mUnk_4a0 = s + 1;
     } else if (s != -1) {
         if (mUnk_488 == 0x3ffff) {
-            Unk0204d2ac *p = func_0204d66c(0x72, 0);
+            UnkStruct_0201325c *p = func_0204d66c(0x72, 0);
             if (p != 0) {
                 mUnk_480 = func_0204d6a8(p->mUnk_04)->mUnk_08;
                 mUnk_488 = mUnk_480 & 0xf;

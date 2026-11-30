@@ -5,7 +5,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 // non-matching: `sub sp, sp, #164`, not `#172`; v1 stored with `str r3, [sp, #4]`, not `[sp, #132]`; `ldr r4, [r4,
 // #60]`, not `[r4, #52]`; no `mov r0, r5` before the func_ov008_020da724 call; `mov r1, #0` at +0x4c and `and r0, r0,
 // #255`, not `mov r0, #0` and `and r1, r1, #255`; size 0x13a0 vs 0x13bc
-s32 UnkStruct_020d2264::func_ov008_020d8a0c() {
+s32 UnkStruct_020d2264::func_v0() {
     s32 v1 = data_02088bdc.mUnk_20;
     u8 v8[16];
     if (func_v13(0, data_0208b720) == 0) {

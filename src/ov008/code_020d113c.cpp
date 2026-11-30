@@ -74,7 +74,7 @@ UnkStruct_020e8c44 *func_ov008_020d1f98(void) {
 
 // non-matching: the slot 6 call after the func_ov008_020d16a0 call has ldr r1, [r6] after mov r0, r6, not ldr r1, [r0];
 // 1 word differs (first +0x284)
-s32 UnkStruct_020e8c44::func_ov008_020cd040() {
+s32 UnkStruct_020e8c44::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
     mUnk_ec.mUnk_04 = 0;
@@ -132,7 +132,7 @@ static inline Vec3 *func_ov008_020d1bf8_inline(UnkStruct_02039208 *p) {
     return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
 }
 
-s32 UnkStruct_020e8c44::func_ov008_020ccf6c() {
+s32 UnkStruct_020e8c44::func_v9() {
     func_01ff9010();
     G3i_LookAt_(func_ov008_020d1bf8_inline(&mUnk_dc), func_ov008_020d1bf8_inline(&mUnk_ec),
                 func_ov008_020d1bf8_inline(&mUnk_cc), 1, &mUnk_9c);
@@ -153,7 +153,7 @@ static inline void func_ov008_020d1884_inline(UnkStruct_02039208 *v, s32 a, s32 
     v->mUnk_0c = c;
 }
 
-s32 UnkStruct_020e8c44::func_ov008_020ccd7c() {
+s32 UnkStruct_020e8c44::func_v6() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     func_01ff9010();

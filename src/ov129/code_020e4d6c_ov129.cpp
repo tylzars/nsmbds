@@ -11,6 +11,7 @@
 #include "code_020625d8.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov129/code_020e41d4_ov129.h"
 
 
 
@@ -82,7 +83,7 @@ void UnkStruct_020e41d4::func_ov129_020e4ee4() {
     data_ov129_02118754 = 188 - (mUnk_170c >> 12);
 }
 
-BOOL UnkStruct_020e41d4::func_ov129_020e508c() {
+s32 UnkStruct_020e41d4::func_v0() {
     void *v1 = func_020087f0(0xea06);
     void *v2 = func_020087f0(0xea05);
     func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
@@ -475,6 +476,6 @@ void UnkStruct_020e582c::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
     mUnk_10 = 80;
 }
 
-s32 UnkStruct_020e561c::func_vd3() {
+s32 UnkStruct_020e561c::func_v3() {
     return 1;
 }

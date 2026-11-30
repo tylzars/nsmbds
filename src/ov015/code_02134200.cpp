@@ -1,4 +1,5 @@
 #include "ov015/code_02134200.h"
+#include "ov015/code_0212f900.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -34,7 +35,7 @@ void UnkStruct_0213473c::func_ov015_02134200(s32 a) {
     mUnk_6dc = 0x50;
 }
 
-BOOL UnkStruct_0213473c::func_ov015_02134328() {
+s32 UnkStruct_0213473c::func_v15() {
     void *b = func_02009cb4(0x4dd);
     void *c = func_02009cb4(0x4dc);
     return mUnk_3f4.func_020192a8((NNSG3dResFileHeader *) b, c, 0, 0, 0) != 0;
@@ -47,7 +48,7 @@ BOOL UnkStruct_0213473c::func_ov015_02134380() {
     return 1;
 }
 
-BOOL UnkStruct_0213473c::func_ov015_021343b8() {
+s32 UnkStruct_0213473c::func_v3() {
     func_ov000_020a4658(&mUnk_120);
     mUnk_4b8.func_0201c01c();
     mUnk_528.func_0201c01c();
@@ -55,7 +56,7 @@ BOOL UnkStruct_0213473c::func_ov015_021343b8() {
     return 1;
 }
 
-void UnkStruct_0213473c::func_ov015_02134400() {
+void UnkStruct_0213473c::func_v12() {
     func_ov000_020a4658(&mUnk_120);
     mUnk_4b8.func_0201c01c();
     mUnk_528.func_0201c01c();

@@ -450,7 +450,7 @@ UnkStruct_020e59dc *func_ov008_020cd950(void) {
 
 // non-matching: mov r4, r0 is first, then ldr r2, [r4] and ldr r3, [r2, #52], not ldr r3, [r0] first with mov r4, r0
 // after mov r1, #0; 6 words differ (first +0x4)
-s32 UnkStruct_020e59dc::func_ov008_020cd8d0() {
+s32 UnkStruct_020e59dc::func_v0() {
     if (((s32(*)(UnkStruct_020e59dc *, s32, s32))((void **) *(void **) this)[13])(this, 0, data_0208b720) == 0) {
         return 0;
     }
@@ -470,7 +470,7 @@ s32 UnkStruct_020e59dc::func_ov008_020cd8d0() {
     return 1;
 }
 
-s32 UnkStruct_020e59dc::func_ov008_020cd86c() {
+s32 UnkStruct_020e59dc::func_v15() {
     for (s32 i = 0; i < 8; i++) {
         if (mUnk_120[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov008_020e59b4[i]), 0, 0) == 0) {
             return 0;
@@ -479,13 +479,13 @@ s32 UnkStruct_020e59dc::func_ov008_020cd86c() {
     return 1;
 }
 
-s32 UnkStruct_020e59dc::func_ov008_020cd864() {
+s32 UnkStruct_020e59dc::func_v3() {
     return 1;
 }
 
-void UnkStruct_020e59dc::func_ov008_020cd860() {}
+void UnkStruct_020e59dc::func_v12() {}
 
-s32 UnkStruct_020e59dc::func_ov008_020cd6e8() {
+s32 UnkStruct_020e59dc::func_v9() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     s32 d = data_020caa38->mUnk_100;

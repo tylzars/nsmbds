@@ -8,21 +8,21 @@ UnkStruct_020dda80::UnkStruct_020dda80() {}
 
 UnkStruct_020e9b98::~UnkStruct_020e9b98() {}
 
-s32 UnkStruct_020e9b98::func_ov008_020dddbc() {
+s32 UnkStruct_020e9b98::func_v6() {
     func_ov008_020df110();
     func_ov008_020e2640();
     return 1;
 }
 
-s32 UnkStruct_020e9b98::func_ov008_020dddd8() {
+s32 UnkStruct_020e9b98::func_v9() {
     func_ov008_020df0d8();
     func_ov008_020e2584();
     return 1;
 }
 
-void UnkStruct_020e9b98::func_ov008_020dddf4() {}
+void UnkStruct_020e9b98::func_v12() {}
 
-s32 UnkStruct_020e9b98::func_ov008_020dddf8() {
+s32 UnkStruct_020e9b98::func_v3() {
     func_ov008_020e29b4();
     func_02009b64();
     func_0200589c();
@@ -30,7 +30,7 @@ s32 UnkStruct_020e9b98::func_ov008_020dddf8() {
     return 1;
 }
 
-s32 UnkStruct_020e9b98::func_ov008_020dde1c() {
+s32 UnkStruct_020e9b98::func_v0() {
     data_ov000_020cadb4[0] = 0x1000;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     func_02061274();
@@ -141,7 +141,7 @@ void UnkStruct_020e9c00::func_ov008_020de348() {
 
 void UnkStruct_020e9c00::func_ov008_020de404() {}
 
-s32 UnkStruct_020e9c00::func_ov008_020ccd7c() {
+s32 UnkStruct_020e9c00::func_v6() {
     func_01ff9010();
     func_ov008_020de2a8();
     return 1;
@@ -151,7 +151,7 @@ static inline Vec3 *func_ov008_020de424_inline(UnkStruct_02039208 *p) {
     return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
 }
 
-s32 UnkStruct_020e9c00::func_ov008_020ccf6c() {
+s32 UnkStruct_020e9c00::func_v9() {
     func_01ff9010();
     G3i_LookAt_(func_ov008_020de424_inline(&mUnk_dc), func_ov008_020de424_inline(&mUnk_ec),
                 func_ov008_020de424_inline(&mUnk_cc), 1, &mUnk_9c);
@@ -168,7 +168,7 @@ s32 UnkStruct_020e9c00::func_ov008_020ccf6c() {
 
 // non-matching: ldr r1, [r1, #32] in the virtual call after the func_ov008_020de31c call, not ldr r1, [r1, #24]; 1 word
 // differs (first +0x168)
-s32 UnkStruct_020e9c00::func_ov008_020cd040() {
+s32 UnkStruct_020e9c00::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
     mUnk_ec.mUnk_04 = 0;
@@ -196,7 +196,7 @@ s32 UnkStruct_020e9c00::func_ov008_020cd040() {
     func_ov008_020de31c(0);
     data_02085a74 = 1;
     data_02085a78 = 0;
-    func_ov008_020ccd7c();
+    func_v6();
     return 1;
 }
 

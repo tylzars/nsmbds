@@ -90,14 +90,14 @@ class UnkStruct_0218ba40 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218ba40();
     virtual ~UnkStruct_0218ba40();
-    BOOL func_ov109_0218a428();
-    virtual BOOL func_v3();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual BOOL func_v15();
     virtual BOOL func_v21();
-    virtual void func_ov000_0209cfc0();
+    virtual void func_v49();
     void func_ov109_02189b20();
     void func_ov109_02189b84();
     void func_ov109_02189b90();

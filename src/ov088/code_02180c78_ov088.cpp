@@ -10,6 +10,7 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
+#include "ov088/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -126,14 +127,14 @@ void UnkStruct_0218258c::func_ov088_02181140(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-BOOL UnkStruct_0218258c::func_v3() {
+s32 UnkStruct_0218258c::func_v3() {
     mUnk_4b0.func_ov000_020ab350();
     mUnk_51c.func_ov000_020ab350();
     mUnk_588.func_ov000_020ab350();
     return TRUE;
 }
 
-BOOL UnkStruct_0218258c::func_v9() {
+s32 UnkStruct_0218258c::func_v9() {
     {
         UnkStruct_02039208 v1 = mUnk_5c;
         v1.mUnk_04 = v1.mUnk_04 & -0x1000;
@@ -175,7 +176,7 @@ BOOL UnkStruct_0218258c::func_v20() {
 
 // non-matching: size, frame: this in r5 vs sl, ldr r4, [r5, #8] vs ldr r7, [sl, #8], lsl sl, r0, #15 vs lsl r8, r0,
 // #15; strb r0, [r5, #1657] vs ldr r0, [pc, #628], add r0, sl, r0 and strb r1, [r0, #1]; size 0x2fc vs 0x308
-BOOL UnkStruct_0218258c::func_ov088_02181320() {
+s32 UnkStruct_0218258c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }

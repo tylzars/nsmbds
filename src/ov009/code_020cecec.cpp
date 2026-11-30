@@ -194,7 +194,7 @@ void UnkStruct_020ce6c4::func_ov009_020cf668() {
     }
 }
 
-BOOL UnkStruct_020ce6c4::func_ov009_020cf7bc() {
+s32 UnkStruct_020ce6c4::func_v9() {
     static Unk020ce6c4Fn v1[5] = {
         &UnkStruct_020ce6c4::func_ov009_020cf668, &UnkStruct_020ce6c4::func_ov009_020cf564,
         &UnkStruct_020ce6c4::func_ov009_020cf314, &UnkStruct_020ce6c4::func_ov009_020cf1b4,

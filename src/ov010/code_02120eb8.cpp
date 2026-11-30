@@ -63,7 +63,7 @@ BOOL UnkStruct_021291d0::func_ov010_02121024(Unk021291d0Fn a, s32 b) {
     return 1;
 }
 
-BOOL UnkStruct_021291d0::func_v6() {
+s32 UnkStruct_021291d0::func_v6() {
     func_ov010_02120fc4(0);
     mUnk_120.func_ov000_020ab2cc();
     mUnk_388 = 0;
@@ -73,7 +73,7 @@ BOOL UnkStruct_021291d0::func_v6() {
 // non-matching: str r0, [sp] and str r3, [sp, #12] before str r1, [sp, #4], and str r3, [sp, #16] after the third strh,
 // not str r1, [sp] and str r0, [sp, #16] before str r3, [sp, #8]; ldrh into r2, r1, ip, not r2, r3, r3; 21 words differ
 // (first +0xc)
-BOOL UnkStruct_021291d0::func_v9() {
+s32 UnkStruct_021291d0::func_v9() {
     if (mUnk_390 != 0) {
         UnkStruct_02039208 v1(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + (mUnk_390 >> 1), mUnk_5c.mUnk_0c);
         UnkStruct_020391f8 v2;
@@ -89,7 +89,7 @@ BOOL UnkStruct_021291d0::func_v9() {
 }
 
 // non-matching: ldr r3, [r3, #60] at +0x10, not ldr r3, [r3, #52]; 1 word differs
-BOOL UnkStruct_021291d0::func_v0() {
+s32 UnkStruct_021291d0::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -103,7 +103,7 @@ BOOL UnkStruct_021291d0::func_v0() {
     return 1;
 }
 
-void UnkStruct_021291d0::func_v15() {
+s32 UnkStruct_021291d0::func_v15() {
     func_ov010_020f6640(mUnk_18c.mUnk_00);
 }
 

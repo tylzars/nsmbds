@@ -4,7 +4,7 @@ static inline BOOL func_ov001_020cc580_inline(u8 i) {
     return data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[i].mUnk_01 != 0;
 }
 
-s32 UnkStruct_020cd0f0::func_ov001_020cc580() {
+s32 UnkStruct_020cd0f0::func_v6() {
     u32 b;
     s32 a;
     a = data_0203996c;

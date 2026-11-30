@@ -1,10 +1,11 @@
 #include "ov025/code_0213bf00_ov025.h"
+#include "ov025/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_021416c4::~UnkStruct_021416c4() {}
 
-BOOL UnkStruct_021416c4::func_v6() {
+s32 UnkStruct_021416c4::func_v6() {
     func_ov025_0213ce5c();
     func_ov025_0213bfec();
     return TRUE;
@@ -29,7 +30,7 @@ void UnkStruct_021416c4::func_ov025_0213bfec() {
     func_ov000_02099884(1);
 }
 
-BOOL UnkStruct_021416c4::func_ov025_0213c084() {
+s32 UnkStruct_021416c4::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_439 = v1 & 0xf;
     u8 v2 = (v1 >> 4) & 0xf;
@@ -265,7 +266,7 @@ void UnkStruct_021416c4::func_ov025_0213c628(Unk02020608 *a, Unk02020608 *b, u8 
             v2.mUnk_04 = data_ov000_020cae1c[v5] + data_ov000_020cada4[v5] + 0x8000;
         }
     }
-    Unk0204ccec *v7 = func_ov000_020a0b64(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
+    UnkStruct_0201325c *v7 = func_ov000_020a0b64(0x1c, mUnk_43b | (v1 << 31), &v2, 0, 0, 0);
     if (v7 != 0) {
         v2.mUnk_04 = data_ov000_020cae1c[v4] + 0x80000;
         v2.mUnk_08 = -0x10000 - data_ov000_020cad94[v4];
@@ -363,7 +364,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(Unk02020608 *a) {
     mUnk_430 = mUnk_430 | (1 << v7);
     mUnk_42a = mUnk_42a | (1 << v8);
     v2.mUnk_08 = -0x20000 - (data_ov000_020cad94[v3] + (v7 << 16));
-    Unk0204ccec *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v5 << 31) | (v9 << 12), &v2, 0, 0, 0);
+    UnkStruct_0201325c *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v5 << 31) | (v9 << 12), &v2, 0, 0, 0);
     if (v10 != 0) {
         v2.mUnk_04 = data_ov000_020cae1c[v3] + 0x80000;
         v2.mUnk_08 = -0x10000 - data_ov000_020cad94[v3];
@@ -439,9 +440,9 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(Unk02020608 *a, s32 b) {
     }
     mUnk_438 = v5;
     v1.mUnk_08 = -0x20000 - (data_ov000_020cad94[v3] + (v5 << 16));
-    Unk0204ccec *v6 = func_ov000_020a0b64(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
+    UnkStruct_0201325c *v6 = func_ov000_020a0b64(0x1c, mUnk_43b | 0x80000000 | v4 << 12, &v1, 0, 0, 0);
     if (v6 != 0) {
-        mUnk_3f4[b] = ((Unk0204d2ac *) v6)->mUnk_04;
+        mUnk_3f4[b] = ((UnkStruct_0201325c *) v6)->mUnk_04;
         c = data_ov000_020cad94[v3];
         v1.mUnk_04 = data_ov000_020cae1c[v3] + 0x80000;
         v1.mUnk_08 = -0x10000 - c;

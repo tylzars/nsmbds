@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0213746c::func_v9() {
+s32 UnkStruct_0213746c::func_v9() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;
     s32 i;

@@ -1,4 +1,5 @@
 #include "ov040/code_02144954.h"
+#include "ov040/code_02143634.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -85,7 +86,7 @@ BOOL UnkStruct_02146884::func_ov040_02144bc8(Unk02146884Fn a, s32 b) {
     return 1;
 }
 
-BOOL UnkStruct_02146884::func_ov040_02144cc0() {
+s32 UnkStruct_02146884::func_v15() {
     void *a = func_02009cb4(0x5b7);
     void *b = func_02009cb4(0x5b6);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {
@@ -124,7 +125,7 @@ UnkStruct_021469c4::~UnkStruct_021469c4() {}
 
 // non-matching: `str r2, [sp, #16]` at +0x48 before the three ldrh/strh pairs, not after them, with the pairs using r2
 // where ip, r3 and r3 are used; 7 words differ
-BOOL UnkStruct_021469c4::func_ov040_02144fc8() {
+s32 UnkStruct_021469c4::func_v9() {
     if (mUnk_536 != 0) {
         func_ov040_021450e0();
         UnkStruct_02039208 a;
@@ -173,7 +174,7 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
     ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a144(b, a, 0);
 }
 
-BOOL UnkStruct_021469c4::func_ov040_02145194() {
+BOOL UnkStruct_021469c4::func_v20() {
     func_ov040_021461f4();
     return 1;
 }

@@ -2,17 +2,18 @@
 #include "main/code_02006b64.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
+#include "ov118/unk_types.h"
 
 UnkStruct_02190048::~UnkStruct_02190048() {}
 
-BOOL UnkStruct_02190048::func_v3() {
+s32 UnkStruct_02190048::func_v3() {
     if (mUnk_12e0 != 0) {
         func_ov118_0218f6a8();
     }
     return TRUE;
 }
 
-BOOL UnkStruct_02190048::func_v9() {
+s32 UnkStruct_02190048::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     func_ov118_0218ed5c(&mUnk_3f4, &mUnk_5c, mUnk_b38, mUnk_12dc, mUnk_cd0);
@@ -36,7 +37,7 @@ static inline s32 func_ov118_0218f188_inline(s32 v3) {
     return v3 + 0x8000;
 }
 
-BOOL UnkStruct_02190048::func_ov118_0218f188() {
+s32 UnkStruct_02190048::func_v0() {
     mUnk_12e0 = 0;
     mUnk_3b4 = 1;
     mUnk_5c.mUnk_0c = 0xc0000;

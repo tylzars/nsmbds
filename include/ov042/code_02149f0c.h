@@ -26,10 +26,11 @@ class UnkStruct_0214ab14 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0214ab14() {}
     virtual ~UnkStruct_0214ab14();
-    virtual BOOL func_v0();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
     BOOL func_ov042_0214baa4(Unk0214ab14Fn a, s32 b);
@@ -37,7 +38,6 @@ public:
     BOOL func_ov042_0214b39c(s32 a);
     BOOL func_ov042_0214b5c8(s32 a);
     BOOL func_ov042_0214b6d8(s32 a);
-    BOOL func_ov042_0214bb84();
     BOOL func_ov042_0214bbf8();
 
     /* 3f4 */ Unk020abcfc mUnk_3f4;

@@ -16,7 +16,7 @@ BOOL func_ov117_0218ddf0(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218e0c4::func_v15() {
+s32 UnkStruct_0218e0c4::func_v15() {
     if (!mUnk_3f4[0].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f5), 0, 0)) {
         return 0;
     }

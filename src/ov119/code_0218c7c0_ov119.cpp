@@ -87,7 +87,7 @@ BOOL UnkStruct_0218e194::func_ov119_0218cc74(s32 a) {
     return FALSE;
 }
 
-BOOL UnkStruct_0218e194::func_v3() {
+s32 UnkStruct_0218e194::func_v3() {
     s32 i;
     for (i = 0; i < 30; i++) {
         mUnk_bdc[i].func_0201c01c();
@@ -98,7 +98,7 @@ BOOL UnkStruct_0218e194::func_v3() {
 
 void UnkStruct_0218e194::func_v12() {}
 
-BOOL UnkStruct_0218e194::func_v9() {
+s32 UnkStruct_0218e194::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     UnkStruct_02039208 v3;

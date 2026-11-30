@@ -2,7 +2,7 @@
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-BOOL UnkStruct_020c8224::func_vd6() {
+s32 UnkStruct_020c8224::func_v6() {
     switch (mUnk_25a0) {
         case 0:
             if (mUnk_25a4 == 1) {

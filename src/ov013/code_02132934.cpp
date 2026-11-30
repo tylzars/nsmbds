@@ -35,7 +35,7 @@ BOOL UnkStruct_021388a8::func_ov013_021339f0() {
     } else if (s == -1) {
         mUnk_ad2 = 0;
     } else if (s == 1) {
-        func_ov000_0209d9fc();
+        func_v31();
         mUnk_d0 += mUnk_aac;
         if (mUnk_aac < 0 && mUnk_d0 <= 0) {
             mUnk_d0 = 0;
@@ -102,7 +102,7 @@ BOOL UnkStruct_021388a8::func_ov013_021337c4() {
         mUnk_a60 = mUnk_a60 + 1;
     } else if (s == -1) {
     } else if (s == 1) {
-        func_ov000_0209d9fc();
+        func_v31();
         func_02012314(210, &mUnk_5c);
         if (mUnk_9c.mUnk_06 != -0x4000) {
             mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x444;
@@ -125,7 +125,7 @@ BOOL UnkStruct_021388a8::func_ov013_021337c4() {
             mUnk_a60 = mUnk_a60 + 1;
         }
     } else if (s == 2) {
-        func_ov000_0209d9fc();
+        func_v31();
         func_02012314(210, &mUnk_5c);
         if (mUnk_9c.mUnk_06 != -0x4000) {
             mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x444;
@@ -166,7 +166,7 @@ BOOL UnkStruct_021388a8::func_ov013_02133544() {
         mUnk_a60 = 1;
     } else if (s == -1) {
     } else if (s == 1) {
-        func_ov000_0209d9fc();
+        func_v31();
         ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
         mUnk_d0 += mUnk_aac;
         if (mUnk_aac < 0 && mUnk_d0 <= 0) {
@@ -204,7 +204,7 @@ BOOL UnkStruct_021388a8::func_ov013_02133544() {
             mUnk_a60 = 2;
         }
     } else if (s == 2) {
-        func_ov000_0209d9fc();
+        func_v31();
         ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         if (mUnk_5c.mUnk_08 + 0x50000 < data_ov000_020cae0c[data_02085a7c] - 0x4000) {
@@ -226,7 +226,7 @@ BOOL UnkStruct_021388a8::func_ov013_0213340c() {
         mUnk_a60 = mUnk_a60 + 1;
     } else if (s == -1) {
     } else if (s == 1) {
-        func_ov000_0209d9fc();
+        func_v31();
         func_02012314(220, &mUnk_5c);
         func_ov013_02132f04();
         if (func_ov013_02133240() != 0) {
@@ -237,7 +237,7 @@ BOOL UnkStruct_021388a8::func_ov013_0213340c() {
             }
         }
     } else if (s == 2) {
-        func_ov000_0209d9fc();
+        func_v31();
         func_02012314(220, &mUnk_5c);
         func_ov013_02132f04();
         if (mUnk_ad8 != 0) {

@@ -1,4 +1,5 @@
 #include "ov129/code_020d22e8_ov129.h"
+#include "ov129/unk_types.h"
 
 void UnkStruct_020d0b14::func_ov129_020d22e8(s32 a) {
     if (mUnk_c0[a].mUnk_30 != 0) {
@@ -328,21 +329,21 @@ void UnkStruct_020d0b14::func_v19(s32 a) {
     mUnk_1810 = 0;
 }
 
-s32 UnkStruct_020d0b14::func_vd9() {
+s32 UnkStruct_020d0b14::func_v9() {
     func_ov129_020d1190();
     func_ov129_020d2898();
     func_ov129_020d0f54();
     return 1;
 }
 
-s32 UnkStruct_020d0b14::func_vd6() {
+s32 UnkStruct_020d0b14::func_v6() {
     (this->*data_ov129_02121ca8[mUnk_1810])();
     func_ov129_020d1028();
     func_ov129_020d0ea4();
     return 1;
 }
 
-BOOL UnkStruct_020d0b14::func_ov129_020d2df8() {
+s32 UnkStruct_020d0b14::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;

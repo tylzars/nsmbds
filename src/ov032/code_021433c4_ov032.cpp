@@ -57,7 +57,7 @@ BOOL UnkStruct_02143a00::func_ov032_0214353c(Unk02143a00Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02143a00::func_v15() {
+s32 UnkStruct_02143a00::func_v15() {
     void *v1 = func_02009cb4(0xc71205f1);
     void *v2 = func_02009cb4(0xc71105f0);
     return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;

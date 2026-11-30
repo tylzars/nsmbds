@@ -25,12 +25,12 @@ struct Unk02151d88A {
 class UnkStruct_02151d88 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02151d88();
-    virtual BOOL func_v0();
-    virtual BOOL func_v3();
-    virtual BOOL func_v6();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v23();
     BOOL func_ov042_02148544();
     BOOL func_ov042_0214863c();

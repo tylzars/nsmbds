@@ -45,4 +45,4 @@ extern Unk02148b1cFn data_ov043_02148b00;
 void func_ov010_020fab64(void);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020f98f4(void);
-Unk0204ccec *func_ov028_0213bf90(UnkStruct_02039208 *a);
+UnkStruct_0201325c *func_ov028_0213bf90(UnkStruct_02039208 *a);

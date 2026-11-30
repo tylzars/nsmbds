@@ -8,6 +8,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
+#include "ov101/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -72,7 +73,7 @@ BOOL UnkStruct_02187180::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::func_v9() {
+s32 UnkStruct_02187180::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
@@ -90,7 +91,7 @@ BOOL UnkStruct_02187180::func_v9() {
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::func_ov101_02186f34() {
+s32 UnkStruct_02187180::func_v0() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -113,7 +114,7 @@ BOOL UnkStruct_02187180::func_ov101_02186f34() {
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::func_v15() {
+s32 UnkStruct_02187180::func_v15() {
     return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
 }
 

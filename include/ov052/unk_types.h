@@ -99,13 +99,10 @@ public:
     void func_ov052_0215422c();
     void func_ov052_02154238();
     void func_ov052_02154244();
-    s32 func_ov052_02154250();
     void func_ov052_021544a0();
     void func_ov052_0215454c();
     void func_ov052_02155b00();
 
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ u8 pad_060[0x4];
     /* 064 */ u8 mUnk_64;
     /* 065 */ u8 mUnk_65;
     /* 066 */ s8 mUnk_66;
@@ -157,7 +154,6 @@ public:
     void func_ov052_021566ec();
     void func_ov052_02156768();
 
-    /* 5c */ u8 pad_5c[0x8];
     /* 64 */ Unk02155d64Fn mUnk_64;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ u8 mUnk_70;
@@ -234,8 +230,6 @@ public:
     void func_ov052_02157790();
     void func_ov052_021577ec();
 
-    /* 5c */ u32 mUnk_5c;
-    /* 60 */ u32 mUnk_60;
     /* 64 */ UnkStruct_02157190 mUnk_64[3];
     /* dc */ UnkStruct_02159464 mUnk_dc[2];
     /* 134 */ UnkStruct_02157190 *mUnk_134[3];

@@ -3,7 +3,7 @@
 // non-matching: size, frame: v4 in case 1: mov r7, #0 before the first cmp r0, #0, not after ldrb r0, [r0]; str r3,
 // [r1, #3120] between its two ldrb loads; v4 in case 3: r0 with movne r0, #1, not r3 with mov r3, #0 before cmp r1, #0;
 // size 0xb70 vs 0xb74
-BOOL UnkStruct_020ee5b0::func_vd6() {
+s32 UnkStruct_020ee5b0::func_v6() {
     if (mUnk_b3 == 0) {
         mUnk_b2 = 1;
         mUnk_b3 = 1;

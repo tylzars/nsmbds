@@ -1,4 +1,5 @@
 #include "ov111/code_021899e0_ov111.h"
+#include "ov111/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -12,7 +13,7 @@ Unk0218a52cFn data_ov111_0218a768 = &UnkStruct_0218a52c::func_ov111_02189df8;
 
 UnkStruct_0218a52c::~UnkStruct_0218a52c() {}
 
-BOOL UnkStruct_0218a52c::func_v3() {
+s32 UnkStruct_0218a52c::func_v3() {
     mUnk_41c.func_ov000_020ab350();
     return 1;
 }
@@ -20,7 +21,7 @@ BOOL UnkStruct_0218a52c::func_v3() {
 // non-matching: frame, pool, order: str r1, [sp, #40] at +0x14 before the ldrh loads of mUnk_9c vs str r3, [sp, #40]
 // after them (+0x3c); ldrh r2, r3, r3 vs ldrh r2, r1, r4 for the strh stores; ldr r1 then ldr r0 at +0x11c vs ldr r0
 // then ldr r1; 14 words differ (first +0xc)
-BOOL UnkStruct_0218a52c::func_v9() {
+s32 UnkStruct_0218a52c::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     v2.mUnk_04 = ((u16 *) &mUnk_9c)[2];
@@ -55,7 +56,7 @@ BOOL UnkStruct_0218a52c::func_v20() {
     return 1;
 }
 
-BOOL UnkStruct_0218a52c::func_ov111_02189cc8() {
+s32 UnkStruct_0218a52c::func_v0() {
     mUnk_4c8 = mUnk_08 & 0xf;
     mUnk_4bc = mUnk_5c.mUnk_08;
     mUnk_4c0 = 0x1000;
@@ -168,7 +169,7 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 func_ov111_0218a2c8(&data_ov111_0218a768);
             } else if (mUnk_4d0 == 3) {
                 mUnk_5c.mUnk_08 = mUnk_4bc;
-                ((Unk0204ccec *) this)->func_0204d08c();
+                ((UnkStruct_0201325c *) this)->func_0204d08c();
                 UnkStruct_020391e8 v3;
                 v3.mUnk_04 = mUnk_5c.mUnk_04 - 0x8000;
                 v3.mUnk_08 = mUnk_5c.mUnk_08 + 0x10000;

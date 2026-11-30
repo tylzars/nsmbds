@@ -1,4 +1,5 @@
 #include "ov049/code_02146c60_ov049.h"
+#include "ov049/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -163,17 +164,17 @@ void func_ov049_021471c4(void) {
 
 UnkStruct_02148004::~UnkStruct_02148004() {}
 
-BOOL UnkStruct_02148004::func_v3() {
+s32 UnkStruct_02148004::func_v3() {
     func_ov049_02147ce4();
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_v9() {
+s32 UnkStruct_02148004::func_v9() {
     (this->*mUnk_578)();
     return 1;
 }
 
-BOOL UnkStruct_02148004::func_ov049_02147384() {
+BOOL UnkStruct_02148004::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
@@ -189,11 +190,11 @@ BOOL UnkStruct_02148004::func_ov049_02147384() {
 // non-matching: size, frame: sub sp, sp, #36 and add sp, sp, #36 vs #44; v1 in r9 vs r7; add r2, r0, #1 vs add fp, r0,
 // #1; and fp, r9, #15 vs and r0, r7, #15 and str r0, [sp, #24]; mov r2, r4 and mov r3, fp vs lsl r8, fp, #16, mov r2,
 // r8 and ldr r3, [sp, #24]; size 0x318 vs 0x31c
-BOOL UnkStruct_02148004::func_ov010_020dae94() {
+s32 UnkStruct_02148004::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    if (UnkStruct_021256bc::func_ov010_020dae94() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return 0;
     }
     u32 v1 = mUnk_08;
@@ -474,7 +475,7 @@ void UnkStruct_02148004::func_ov049_02147d08() {
     v1[2].func_0201c080();
 }
 
-void UnkStruct_02148004::func_ov049_02147d2c() {
+void UnkStruct_02148004::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     mUnk_59d = 1;
 }
 
@@ -482,7 +483,7 @@ void UnkStruct_020a4820::func_ov049_02147d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (v1->mUnk_11c == 1) {
-        v2->func_ov000_02098a10((UnkStruct_02098c78 *) this, v1);
+        v2->func_v61((UnkStruct_02098c78 *) this, v1);
     }
 }
 
@@ -511,7 +512,7 @@ void UnkStruct_02148004::func_ov049_02147e78() {
 
 void UnkStruct_02148004::func_ov049_02147ea8() {}
 
-BOOL UnkStruct_02148004::func_v15() {
+s32 UnkStruct_02148004::func_v15() {
     return mUnk_544.func_ov049_021471a0();
 }
 

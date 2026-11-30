@@ -22,13 +22,13 @@ class UnkStruct_020e9b98 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020e9b98() {}
     virtual ~UnkStruct_020e9b98();
-    virtual s32 func_ov008_020dde1c();
-    virtual s32 func_ov008_020dddf8();
-    virtual s32 func_ov008_020dddbc();
-    virtual s32 func_ov008_020dddd8();
-    virtual void func_ov008_020dddf4();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v12();
 
-    /* 5c */ u8 pad_5c[0xc];
+    /* 64 */ u8 pad_64[0x4];
 };
 
 typedef struct Unk020ee8dc {

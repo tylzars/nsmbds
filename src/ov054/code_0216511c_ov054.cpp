@@ -1,4 +1,5 @@
 #include "ov054/code_0216511c_ov054.h"
+#include "ov054/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -180,7 +181,7 @@ void UnkStruct_021702c8::func_ov054_02165768() {
     mUnk_460 = data_ov000_020ca2cc.mUnk_00;
 }
 
-BOOL UnkStruct_021702c8::func_ov054_021658c4() {
+s32 UnkStruct_021702c8::func_v0() {
     if (func_ov000_020a0bf8((s32) this, mUnk_0c) >= 2) {
         return 0;
     }
@@ -199,7 +200,7 @@ BOOL UnkStruct_021702c8::func_ov054_021658c4() {
     return 1;
 }
 
-BOOL UnkStruct_021702c8::func_v15() {
+s32 UnkStruct_021702c8::func_v15() {
     void *v1;
     switch (mUnk_0c) {
         case 0x116:

@@ -1,6 +1,7 @@
 #include "ov128/code_020e8c54_ov128.h"
+#include "ov128/code_020e4e88_ov128.h"
 
-BOOL UnkStruct_020e6094::func_ov128_020e8c54() {
+s32 UnkStruct_020e6094::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;

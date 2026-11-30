@@ -1,6 +1,7 @@
 #include "ov054/code_02167c7c_ov054.h"
+#include "ov054/unk_types.h"
 
-BOOL UnkStruct_0217084c::func_ov054_02167c7c() {
+s32 UnkStruct_0217084c::func_v0() {
     u16 v1 = mUnk_0c;
     mUnk_408 = mUnk_08;
     mUnk_3f8 = 0;
@@ -98,7 +99,7 @@ BOOL UnkStruct_0217084c::func_ov054_02167c7c() {
                 func_ov000_020995a4((u8) (data_ov000_020ca2a4.mUnk_00b[1] - 1), v12, v13, 0, 0);
             }
         }
-        ((Unk0204ccec *) this)->func_0204d08c();
+        ((UnkStruct_0201325c *) this)->func_0204d08c();
     }
     return 1;
 }

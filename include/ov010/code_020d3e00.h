@@ -16,12 +16,12 @@ typedef BOOL (UnkStruct_020d5240::*Unk020d5240Fn)(u8);
 class UnkStruct_020d5240 : public UnkStruct_020cee6c {
 public:
     virtual ~UnkStruct_020d5240();
-    virtual BOOL func_ov010_020d5400();
-    virtual BOOL func_ov010_020d5358();
-    virtual BOOL func_ov010_020d5398();
-    virtual BOOL func_ov010_020d5390();
-    virtual void func_ov010_020d538c();
-    virtual void func_ov010_020d56dc();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v41();
     BOOL func_ov010_020d561c(u8 a);
     void func_ov010_020d56b0();
     void func_ov010_020d56e0(u8 a);

@@ -51,7 +51,7 @@ BOOL UnkStruct_02185244::func_ov090_021831a8(Unk02185244Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_v15() {
+s32 UnkStruct_02185244::func_v15() {
     return mUnk_544.func_ov090_0217e854();
 }
 

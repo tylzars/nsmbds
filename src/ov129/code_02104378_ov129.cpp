@@ -2,7 +2,7 @@
 
 // non-matching: size, frame: first loop has the pointer in r0 with the address in r1 and no reload of mUnk_1014[i]
 // after the ble; second loop has add r0, r9, r8 stored to [sp, #16], not add fp, r9, r8; size 0xa24 vs 0xa48
-s32 UnkStruct_02105e3c::func_vd9() {
+s32 UnkStruct_02105e3c::func_v9() {
     mUnk_f70.func_ov129_020c1400();
     mUnk_f04++;
     if (mUnk_f04 >= 32) {

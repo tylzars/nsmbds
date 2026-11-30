@@ -1,4 +1,5 @@
 #include "ov054/code_0216705c_ov054.h"
+#include "ov054/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -6,14 +7,14 @@ Unk02170568Fn data_ov054_0217261c = &UnkStruct_02170568::func_ov054_0216732c;
 
 UnkStruct_02170568::~UnkStruct_02170568() {}
 
-BOOL UnkStruct_02170568::func_v3() {
+s32 UnkStruct_02170568::func_v3() {
     mUnk_3f8.func_ov000_020ab350();
     return 1;
 }
 
-void UnkStruct_02170568::func_ov000_0209d9fc() {}
+void UnkStruct_02170568::func_v31() {}
 
-BOOL UnkStruct_02170568::func_v9() {
+s32 UnkStruct_02170568::func_v9() {
     func_0200d578(data_ov054_0216f71c, mUnk_5c.mUnk_04 + mUnk_474, mUnk_5c.mUnk_08 + 0x8000, 0x10, 0, 0, 0, 0, 0, 0);
     return 1;
 }
@@ -30,7 +31,7 @@ BOOL UnkStruct_02170568::func_v20() {
     return 1;
 }
 
-BOOL UnkStruct_02170568::func_ov054_02167208() {
+s32 UnkStruct_02170568::func_v0() {
     mUnk_5c.mUnk_04 += 0x8000;
     mUnk_5c.mUnk_08 -= 0x10000;
     mUnk_6c.mUnk_04 = mUnk_5c.mUnk_04;
@@ -115,7 +116,7 @@ void UnkStruct_02170568::func_ov054_02167414() {
     }
     func_ov000_020af30c(data_ov000_020cad40, (u16) ((mUnk_5c.mUnk_04 - 0x8000) >> 12),
                         (u16) (-((mUnk_5c.mUnk_08 + 0x10000) >> 12)), 9, 0);
-    ((Unk0204ccec *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
 void UnkStruct_02170568::func_ov054_021674ec(UnkStruct_020986e0 *a) {

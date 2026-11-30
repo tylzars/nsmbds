@@ -8,6 +8,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200a234.h"
 #include "main/code_02022a50.h"
+#include "ov070/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -22,19 +23,19 @@ UnkStruct_02177634 *func_ov070_02176ed4(void) {
 // non-matching: order: bl at +0x18 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_02177754::~UnkStruct_02177754() {}
 
-void UnkStruct_02177754::func_ov000_0209d2a0() {
+void UnkStruct_02177754::func_v46() {
     func_ov070_02177314();
 }
 
-void UnkStruct_02177754::func_ov000_0209cbf8() {
+void UnkStruct_02177754::func_v51() {
     func_ov070_02177314();
 }
 
-void UnkStruct_02177754::func_ov000_0209d568() {
+void UnkStruct_02177754::func_v44() {
     func_ov070_02177314();
 }
 
-void UnkStruct_02177754::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02177754::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     if (func_ov070_0217707c_inline(b)) {
         return;
     }
@@ -51,7 +52,7 @@ void UnkStruct_02177754::func_ov070_02177108(s32 a) {
     mUnk_4aa = data_02080304[v1 * 2];
 }
 
-BOOL UnkStruct_02177754::func_v9() {
+s32 UnkStruct_02177754::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3((Vec3 *) &mUnk_f0);
@@ -79,7 +80,7 @@ BOOL UnkStruct_02177754::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02177754::func_ov070_02177248() {
+s32 UnkStruct_02177754::func_v0() {
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
     }
@@ -112,10 +113,10 @@ BOOL UnkStruct_02177754::func_ov070_02177248() {
 void UnkStruct_02177754::func_ov070_02177314() {
     func_02022b64(0xac, &mUnk_5c);
     func_02022b64(0xad, &mUnk_5c);
-    ((Unk0204ccec *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
-BOOL UnkStruct_02177754::func_v15() {
+s32 UnkStruct_02177754::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x56d), 0, 0) == 0) {
         return FALSE;
     }

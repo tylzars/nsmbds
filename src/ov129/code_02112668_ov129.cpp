@@ -6,6 +6,7 @@
 #include "code_02066e64.h"
 #include "code_02066e98.h"
 #include "code_02067258.h"
+#include "ov129/code_0210fc14_ov129.h"
 
 
 
@@ -395,7 +396,7 @@ void UnkStruct_02110428::func_v32() {
     func_ov127_020996ac(8);
 }
 
-s32 UnkStruct_02110428::func_vd9() {
+s32 UnkStruct_02110428::func_v9() {
     func_ov129_021107f8();
     func_ov129_0211137c();
     func_ov129_02110b48();
@@ -410,7 +411,7 @@ s32 UnkStruct_02110428::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_02110428::func_vd6() {
+s32 UnkStruct_02110428::func_v6() {
     (this->*data_ov129_02122640[mUnk_ab0])();
     mUnk_c0.func_ov129_020c0afc();
     mUnk_1bc.func_ov129_020bd48c();
@@ -419,7 +420,7 @@ s32 UnkStruct_02110428::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_02110428::func_ov129_021133d0() {
+s32 UnkStruct_02110428::func_v0() {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;

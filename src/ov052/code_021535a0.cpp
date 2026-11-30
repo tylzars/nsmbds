@@ -1,4 +1,5 @@
 #include "ov052/code_021535a0.h"
+#include "ov052/unk_types.h"
 
 void UnkStruct_0215ae64::func_ov052_0215459c() {
     func_02020580(0, data_ov052_0215af0c[data_ov052_0215c89c]);
@@ -37,7 +38,7 @@ void UnkStruct_0215ae64::func_ov052_021544a0() {
     mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
 }
 
-s32 UnkStruct_0215ae64::func_ov052_02154250() {
+s32 UnkStruct_0215ae64::func_v9() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
         &UnkStruct_0215ae64::func_ov052_02154244, &UnkStruct_0215ae64::func_ov052_02154238,
         &UnkStruct_0215ae64::func_ov052_02154220, &UnkStruct_0215ae64::func_ov052_02153d5c,

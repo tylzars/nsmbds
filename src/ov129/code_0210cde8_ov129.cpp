@@ -1,9 +1,10 @@
 #include "ov129/code_0210cde8_ov129.h"
 #include "main/unk_types.h"
+#include "ov129/code_02107dfc_ov129.h"
 
 
 
-BOOL UnkStruct_021087ac::func_ov129_0210cde8() {
+s32 UnkStruct_021087ac::func_v0() {
     u8 v1 = data_02088804;
     s32 v2 = 0;
     s32 v3 = 0;

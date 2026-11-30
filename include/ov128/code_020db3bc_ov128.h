@@ -12,11 +12,11 @@ class UnkStruct_020db3bc : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020db3bc() {}
     virtual ~UnkStruct_020db3bc();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v3(s32 a);
-    virtual BOOL func_v4(s32 a);
-    BOOL func_ov128_020dc9c4();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
+    virtual BOOL func_v20(s32 a);
     void func_ov128_020dc270();
 
     /* 2ddc */ UnkStruct_ov128_0209dcacD mUnk_2ddc;

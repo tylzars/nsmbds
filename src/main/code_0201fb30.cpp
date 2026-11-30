@@ -1,4 +1,5 @@
 #include "main/code_0201fb30.h"
+#include "main/code_020a0edc.h"
 
 u32 func_020204c0(s32 a) {
     return data_0208b394[a];
@@ -253,18 +254,18 @@ UnkStruct_0201ff20::UnkStruct_0201ff20() {
     mUnk_11f |= 0x40;
 }
 
-BOOL UnkStruct_0201ff20::func_0201ff80() {
-    if (!func_020a0cac() || data_0208b320 != 0 && mUnk_120 == 0) {
+s32 UnkStruct_0201ff20::func_v7() {
+    if (!UnkStruct_020a0edc::func_v7() || data_0208b320 != 0 && mUnk_120 == 0) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201ff20::func_0201ff70(s32 a) {
+void UnkStruct_020a0edc::func_v19(s32 a) {
     mUnk_5c.mUnk_04 += a;
 }
 
-void UnkStruct_0201ff20::func_0201ff68(s32 a) {
+void UnkStruct_020a0edc::func_v18(s32 a) {
     mUnk_5c.mUnk_04 = a;
 }
 

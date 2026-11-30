@@ -16,16 +16,15 @@ class UnkStruct_020cd2b8 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020cd2b8() {}
     virtual ~UnkStruct_020cd2b8();
-    virtual s32 func_ov002_020cd0e0();
-    virtual s32 func_ov002_020cd0ac();
-    virtual s32 func_ov002_020cd098();
-    virtual s32 func_ov002_020cd0a0();
-    virtual void func_ov002_020cd0a8();
-    virtual s32 func_ov002_020cd0d8();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v4();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v15();
     void func_ov002_020cc328();
     void func_ov002_020cc514();
 
-    /* 5c */ u8 pad_5c[8];
     /* 64 */ u8 mUnk_64[0x174];
     /* 1d8 */ s32 mUnk_1d8;
     /* 1dc */ s32 mUnk_1dc;

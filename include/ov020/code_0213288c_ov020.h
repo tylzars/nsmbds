@@ -15,4 +15,3 @@ extern const Unk02132f54 data_ov020_02132f54[];
 
 UnkStruct_02133308 *func_ov020_02132984(void);
 UnkStruct_02133428 *func_ov020_02132e38(void);
-BOOL func_ov010_020db45c(UnkStruct_02133428 *a);

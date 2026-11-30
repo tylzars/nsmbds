@@ -44,20 +44,22 @@ extern s32 data_ov050_021482f4[][2];
 extern u16 data_ov050_021482e4[];
 extern Unk020a47a0 data_ov050_0214830c;
 
+class UnkStruct_02098c78;
+
 class UnkStruct_021483c4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021483c4() {}
     virtual ~UnkStruct_021483c4();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_ov000_0209d84c();
-    virtual void func_ov000_0209d2a0();
-    virtual void func_ov000_0209cfc0();
-    virtual void func_ov000_0209ce08();
-    virtual void func_ov000_0209cbf8();
-    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    BOOL func_ov050_02146e28();
+    virtual void func_v43();
+    virtual void func_v46();
+    virtual void func_v49();
+    virtual void func_v50();
+    virtual void func_v51();
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov050_02146ff0(s32 a);
     BOOL func_ov050_0214702c(s32 a);
     BOOL func_ov050_02147078(s32 a);

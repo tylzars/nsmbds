@@ -3,7 +3,7 @@
 // non-matching: ldrh lr, [fp, r6] and ldrh fp, [r7, r6] at +0xe0 before the four pool loads, not at +0xf0 after them;
 // ldr r5, [r5, r6] at +0x110 and ldr r4, [r4, r6] at +0x11c, not ldr r4, [r4, r6] and ldr r5, [r5, r6]; ldr r3, [r1,
 // #8] at +0xa20, not ldr r5, [r1, #8]; 81 words differ (first +0xd0)
-s32 UnkStruct_020e67ec::func_ov008_020cf7c8() {
+s32 UnkStruct_020e67ec::func_v0() {
     u32 a = mUnk_08;
     u32 b = a & 0xf;
     u32 c = 0;

@@ -519,14 +519,14 @@ void func_ov128_020cce9c(s32 a) {
     }
 }
 
-BOOL UnkStruct_020cbb68::func_vd3() {
+s32 UnkStruct_020cbb68::func_v3() {
     data_ov128_02105c14 = 0;
     data_ov128_02105c1c = 0;
     data_ov128_02105c18 = 0;
     return 1;
 }
 
-BOOL UnkStruct_020cbb68::func_vd9() {
+s32 UnkStruct_020cbb68::func_v9() {
     mUnk_2520.func_ov127_0209dc5c();
     if (mUnk_33cc > 3 && mUnk_33cc < 17) {
         s32 a = -1;
@@ -569,7 +569,7 @@ BOOL UnkStruct_020cbb68::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020cbb68::func_vd6() {
+s32 UnkStruct_020cbb68::func_v6() {
     mUnk_33da++;
     mUnk_2ddc.func_ov127_0209eb84();
     func_ov128_020cd144();

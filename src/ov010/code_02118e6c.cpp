@@ -13,7 +13,7 @@ void func_ov010_02118e6c(void) {
                 v2->func_ov000_02099884(v2->mUnk_3e4);
             }
         }
-        v2 = (UnkStruct_020986e0 *) func_0204d630(2, (Unk0204d2ac *) v2);
+        v2 = (UnkStruct_020986e0 *) func_0204d630(2, (UnkStruct_0201325c *) v2);
     }
 }
 

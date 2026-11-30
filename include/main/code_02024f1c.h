@@ -31,11 +31,9 @@ struct Unk02024fb8 {
 class UnkStruct_0203d330 : public UnkStruct_0203d2d0 {
 public:
     virtual ~UnkStruct_0203d330();
-    BOOL func_02024fb8();
-    BOOL func_02025000();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
 
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ u8 pad_60[0x4];
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
     /* 6c */ s32 mUnk_6c;

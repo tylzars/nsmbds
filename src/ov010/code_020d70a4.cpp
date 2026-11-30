@@ -1,6 +1,6 @@
 #include "ov010/code_020d70a4.h"
 
-BOOL UnkStruct_02124f7c::func_ov010_020d70a4() {
+s32 UnkStruct_02124f7c::func_v0() {
     u32 v1 = mUnk_08;
     s32 v2 = data_02085a7c;
     mUnk_2be = func_0201f000(&mUnk_5c);

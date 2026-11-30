@@ -13,7 +13,7 @@ static inline BOOL func_ov010_020ff85c_inline2(s32 a, s32 b) {
 
 // non-matching: movgt r1, #1 then movle r1, #0 at +0x70, not movle then movgt; mov r0, r5 at +0x24c after ldr r2, [r0,
 // #264], not at +0x238; ldr r0, [r5] at +0x23c, not ldr r2, [r0]; 8 words differ (first +0x70)
-BOOL UnkStruct_021284e8::func_v0() {
+s32 UnkStruct_021284e8::func_v0() {
     Unk02020608 *v1 = (Unk02020608 *) this;
     u8 v2 = v1->mUnk_08 >> 24;
     BOOL v3 = data_02085a84 != 0;

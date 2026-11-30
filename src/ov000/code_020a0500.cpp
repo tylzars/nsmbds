@@ -1,4 +1,6 @@
 #include "ov000/code_020a0500.h"
+#include "main/code_020a0edc.h"
+#include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -239,9 +241,9 @@ UnkStruct_020a11a8::~UnkStruct_020a11a8() {
     func_ov000_020a484c(&mUnk_120);
 }
 
-BOOL UnkStruct_020986e0::func_ov000_020a1154() {
+s32 UnkStruct_020a11a8::func_v7() {
     mUnk_2c0 = 0;
-    if (((UnkStruct_020a0edc *) this)->func_020a0cac() == 0) {
+    if (((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::func_v7() == 0) {
         return 0;
     }
     if (data_02088f48.func_02007cb0() == 0) {
@@ -253,15 +255,15 @@ BOOL UnkStruct_020986e0::func_ov000_020a1154() {
     return 1;
 }
 
-void func_ov000_020a10f0(UnkStruct_020986e0 *a, s32 b) {
-    if ((u8) (data_ov000_020ca850 & a->mUnk_11f) == 0) {
-        func_ov000_020a4714(&a->mUnk_120);
-        if (a->mUnk_0f == 0) {
-            func_ov000_020ab9ac(&a->mUnk_1d0);
-            a->mUnk_288.func_0201d730();
+void UnkStruct_020a11a8::func_v8(s32 b) {
+    if ((u8) (data_ov000_020ca850 & mUnk_11f) == 0) {
+        func_ov000_020a4714(&mUnk_120);
+        if (mUnk_0f == 0) {
+            func_ov000_020ab9ac(&mUnk_1d0);
+            mUnk_288.func_0201d730();
         }
     }
-    func_ov000_020a0ca0(a, b);
+    ((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::func_v8(b);
 }
 
 BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
@@ -330,24 +332,24 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
 
 UnkStruct_020a0edc::~UnkStruct_020a0edc() {}
 
-BOOL func_ov000_020a0d7c(void) {
-    return func_0204d22c() != 0;
+s32 UnkStruct_020a0edc::func_v1() {
+    return UnkStruct_0201325c::func_v1() != 0;
 }
 
-void func_ov000_020a0d70(void *a, s32 b) {
-    func_020131a8(a, b);
+void UnkStruct_020a0edc::func_v2(s32 b) {
+    UnkStruct_0203bce0::func_v2(b);
 }
 
-BOOL func_ov000_020a0d50(Unk0204ccec *a) {
-    return a->func_0204d174() != 0;
+s32 UnkStruct_020a0edc::func_v4() {
+    return UnkStruct_0201325c::func_v4() != 0;
 }
 
-void func_ov000_020a0d44(Unk0204ccec *a, s32 b) {
-    func_0204d0e0(a, b);
+void UnkStruct_020a0edc::func_v5(s32 b) {
+    UnkStruct_0201325c::func_v5(b);
 }
 
-BOOL UnkStruct_020a0edc::func_020a0cac() {
-    if (((Unk01ffd290 *) this)->func_01ffd4f4() == 0) {
+s32 UnkStruct_020a0edc::func_v7() {
+    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v7() == 0) {
         return 0;
     }
     if (data_ov000_020ca850 & mUnk_11f) {
@@ -366,17 +368,17 @@ BOOL UnkStruct_020a0edc::func_020a0cac() {
     return 1;
 }
 
-void func_ov000_020a0ca0(UnkStruct_020986e0 *a, s32 b) {
-    func_01ffd4f0();
+void UnkStruct_020a0edc::func_v8(s32 b) {
+    UnkStruct_0201325c::func_v8(b);
 }
 
 // non-matching: the `ldrb r1, [r4, #285]` / `cmp r1, #0` / `moveq r0, #0` test follows `bne 0x4c` and the `mov r0, #0`
 // return is last, not `mov r0, #0` / `pop {r4, pc}` first with `beq 0x44` over it to the ldrb test; 7 words differ
-BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a) {
-    if (((Unk01ffd290 *) a)->func_01ffd4c0()) {
-        u8 m = (1 << a->mUnk_11c) | 0x80;
+s32 UnkStruct_020a0edc::func_v10() {
+    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v10()) {
+        u8 m = (1 << mUnk_11c) | 0x80;
         if ((u8) (data_ov000_020ca84c & m) == 0) {
-            if (a->mUnk_11d == 0) {
+            if (mUnk_11d == 0) {
                 return 0;
             }
             return 1;
@@ -385,13 +387,13 @@ BOOL func_ov000_020a0c48(UnkStruct_020986e0 *a) {
     return 0;
 }
 
-void func_ov000_020a0c3c(void) {
-    func_01ffd4bc();
+void UnkStruct_020a0edc::func_v11(s32 a) {
+    UnkStruct_0201325c::func_v11(a);
 }
 
 s32 func_ov000_020a0bf8(s32 a, s32 b) {
     s32 n = 0;
-    Unk0204d2ac *p = func_0204d66c(b, 0);
+    UnkStruct_0201325c *p = func_0204d66c(b, 0);
 
     while (p != 0) {
         n++;
@@ -407,7 +409,7 @@ void func_ov000_020a0bb8(UnkStruct_02039208 *a, UnkStruct_020391f8 *b, s32 *c, s
     data_ov000_020ca864 = d;
 }
 
-Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f) {
+UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f) {
     func_ov000_020a0bb8(c, d, e, f);
     return func_02013188(a, func_0204d66c(data_0203bd34, 0), b, 2);
 }

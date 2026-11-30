@@ -95,7 +95,7 @@ void UnkStruct_0218509c::func_ov090_02181d08() {
     v1[2].func_0201c080();
 }
 
-void UnkStruct_0218509c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218509c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     mUnk_59e = 1;
 }
 
@@ -103,7 +103,7 @@ void UnkStruct_020a4820::func_ov090_02181d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (((UnkStruct_0209a0f4 *) v1)->mUnk_11c == 1) {
-        v2->func_ov000_02098a10((UnkStruct_02098c78 *) this, v1);
+        v2->func_v61((UnkStruct_02098c78 *) this, v1);
     }
 }
 
@@ -132,7 +132,7 @@ void UnkStruct_0218509c::func_ov090_02181e78() {
 
 void UnkStruct_0218509c::func_ov090_02181ea8() {}
 
-BOOL UnkStruct_0218509c::func_v15() {
+s32 UnkStruct_0218509c::func_v15() {
     return mUnk_544.func_ov090_0217ef50(mUnk_59f);
 }
 
@@ -148,7 +148,7 @@ UnkStruct_0218509c *func_ov090_02181ee0(void) {
 // non-matching: order: mov r2, #12 vs mov r2, #16 before the second bl after mov r1, #9; 1 word differs (first +0x3c)
 UnkStruct_02185244::~UnkStruct_02185244() {}
 
-BOOL UnkStruct_02185244::func_v3() {
+s32 UnkStruct_02185244::func_v3() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].func_0201c01c();
     v1[1].func_0201c01c();
@@ -156,7 +156,7 @@ BOOL UnkStruct_02185244::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_02185244::func_v9() {
+s32 UnkStruct_02185244::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov090_0217e75c(mUnk_6f8);
@@ -179,11 +179,11 @@ BOOL UnkStruct_02185244::func_v20() {
 // non-matching: size, frame: v1, v3, v4 in r4, r5, r4 vs r5, r4, r5 (ldr r4, [r6, #8]; lsl r5, r2, #16; add r4, r6,
 // #1012); mov r2, #0 before strb r1, [r4, #85] vs after ldrh r3, [r4, #78]; ldr r1, [pc] before orr r3, r3, #3072 vs
 // after it; str r2, [sp, #20] before add r0, r4, #224 vs after mov r3, r2; no mov r4, r5; size 0x218 vs 0x21c
-BOOL UnkStruct_02185244::func_ov010_020dae94() {
+s32 UnkStruct_02185244::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::func_ov010_020dae94() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
     u32 v1 = mUnk_08;

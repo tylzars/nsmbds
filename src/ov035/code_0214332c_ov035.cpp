@@ -3,7 +3,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_02143c2c::func_ov035_0214332c() {
+s32 UnkStruct_02143c2c::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -91,7 +91,7 @@ BOOL UnkStruct_02143c2c::func_ov035_021434ac(s32 a) {
         }
         u32 r = ((UnkStruct_020a8140 *) &mUnk_1d0)->func_ov000_020a917c();
         if (r != 0 && (r & 0x10000000) == 0) {
-            func_ov000_0209cfc0();
+            func_v49();
             return TRUE;
         }
         mUnk_3f4.mUnk_90.func_0201feb8();
@@ -124,22 +124,22 @@ BOOL UnkStruct_02143c2c::func_v23() {
     }
     func_ov000_020a08a4();
     func_ov000_020a0a70();
-    func_ov000_0209d9fc();
+    func_v31();
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
 
-void UnkStruct_02143c2c::func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_02143c2c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     func_ov035_02143428();
 }
 
-void UnkStruct_02143c2c::func_ov000_0209d988() {
+s32 UnkStruct_02143c2c::func_v41() {
     mUnk_2bd = mUnk_3e2;
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov035_02143428();
 }
 
-void UnkStruct_02143c2c::func_ov000_0209cfc0() {
+void UnkStruct_02143c2c::func_v49() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov035_02143428();
 }
@@ -148,7 +148,7 @@ static inline BOOL func_ov000_02098a10_inline(Unk02020608 *p) {
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
-void UnkStruct_02143c2c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02143c2c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     if (func_ov000_02098a10_inline((Unk02020608 *) b)) {
         return;
     }
@@ -156,9 +156,9 @@ void UnkStruct_02143c2c::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_02
     mUnk_3b4 = mUnk_3b4 | 0x2000;
 }
 
-void UnkStruct_02143c2c::func_ov000_02098a90(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_02143c2c::func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {}
 
-BOOL UnkStruct_02143c2c::func_v15() {
+s32 UnkStruct_02143c2c::func_v15() {
     void *v1 = func_02009cb4(0x4b0);
     void *v2 = func_02009cb4(0x4af);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {

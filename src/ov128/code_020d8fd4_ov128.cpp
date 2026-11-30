@@ -1,6 +1,7 @@
 #include "ov128/code_020d8fd4_ov128.h"
+#include "ov128/code_020d4838_ov128.h"
 
-BOOL UnkStruct_020d5a10::func_ov128_020d8fd4() {
+s32 UnkStruct_020d5a10::func_v0() {
     void *v1 = func_020087f0(0xd700);
     if (v1 == NULL) {
         return FALSE;

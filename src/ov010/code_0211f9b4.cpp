@@ -649,7 +649,7 @@ BOOL UnkStruct_021291d0::func_ov010_02120e40(s32 a) {
             break;
         default:
             if (func_02043380((u32 *) &mUnk_38c) == 0) {
-                ((Unk0204ccec *) this)->func_0204d08c();
+                ((UnkStruct_0201325c *) this)->func_0204d08c();
             }
             if (mUnk_38c < 60) {
                 if ((mUnk_38c & 2) != 0) {

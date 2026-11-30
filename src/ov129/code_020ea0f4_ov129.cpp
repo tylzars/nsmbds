@@ -1,4 +1,5 @@
 #include "ov129/code_020ea0f4_ov129.h"
+#include "ov129/code_020e6230_ov129.h"
 
 // non-matching: regs, order: str ip, [lr, #8] after str r4, [lr, #4] vs before the ldr r1 pool load; last array stored
 // with str r4, [sl, #16] and str r7, [r3] vs str r4, [ip] and str r3, [ip, #8]; 30 words differ (first +0x148)
@@ -231,7 +232,7 @@ void UnkStruct_020e7260::func_ov129_020ea76c() {
     func_ov129_020ea0f4();
 }
 
-void UnkStruct_020e7260::func_ov129_020ea7a4() {
+void UnkStruct_020e7260::func_v19(s32 a) {
     if (mUnk_1388 != 0) {
         mUnk_64++;
         if ((u32) mUnk_64 > 9998) {
@@ -247,7 +248,7 @@ void UnkStruct_020e7260::func_ov129_020ea7a4() {
     data_0208b590 &= ~4;
 }
 
-BOOL UnkStruct_020e7260::func_ov129_020ea834() {
+s32 UnkStruct_020e7260::func_v9() {
     func_ov129_020e770c();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf8f0();
@@ -259,7 +260,7 @@ BOOL UnkStruct_020e7260::func_ov129_020ea834() {
     return 1;
 }
 
-BOOL UnkStruct_020e7260::func_ov129_020ea888() {
+s32 UnkStruct_020e7260::func_v6() {
     (this->*data_ov129_02121f8c[mUnk_eac])();
     mUnk_c0.func_ov129_020c0afc();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf920();
@@ -267,7 +268,7 @@ BOOL UnkStruct_020e7260::func_ov129_020ea888() {
     return 1;
 }
 
-BOOL UnkStruct_020e7260::func_ov129_020ea8e8() {
+s32 UnkStruct_020e7260::func_v0() {
     void *v1 = func_020087f0(0xd700);
     if (v1 == NULL) {
         return 0;

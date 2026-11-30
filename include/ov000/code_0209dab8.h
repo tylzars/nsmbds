@@ -4,7 +4,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0200da60.h"
 #include "ov000/code_020986e0.h"
-struct Unk0204d2ac;
+class UnkStruct_0201325c;
 
 struct Unk0209dab8A {
     /* 000 */ u8 pad_000[4];
@@ -27,8 +27,8 @@ struct Unk0209dab8C {
 };
 
 class UnkStruct_020391f8;
-struct Unk0204ccec;
-Unk0204ccec *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
+class UnkStruct_0201325c;
+UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
 void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);

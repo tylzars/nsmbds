@@ -19,8 +19,6 @@ extern u8 data_02039210[];
 
 u8 func_020247a8(u32 a, u32 b);
 u8 func_020247b8(u32 a, u32 b);
-s32 func_02024e2c(UnkStruct_02126a38 *a);
-s32 func_02024c54(UnkStruct_02126a38 *a);
 
 NNSG3dResMdl *func_ov130_021256bc(NNSG3dResFileHeader *a, s32 b, NNSG3dResTex **c);
 s32 func_ov130_02125b4c(Unk0208b604 *a, s32 *b, s32 *c);

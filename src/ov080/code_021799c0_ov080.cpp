@@ -11,6 +11,7 @@
 #include "code_02043380.h"
 #include "code_01ffef50.h"
 #include "code_01ffe660.h"
+#include "ov080/unk_types.h"
 
 static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
     if (a == b) {
@@ -23,7 +24,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_ov080_021799c0::~UnkStruct_ov080_021799c0() {}
 
-void UnkStruct_ov080_021799c0::func_ov080_02179ab0() {
+void UnkStruct_ov080_021799c0::func_v67() {
     if (mUnk_4bc.mUnk_e2 == 0) {
         ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccb90();
     }
@@ -63,7 +64,7 @@ BOOL UnkStruct_ov080_021799c0::func_v20() {
 // non-matching: frame, regs, order: str r0, [sp, #4] then str r0, [sp, #20] before the str r1, [sp, #8] vs str r0, [sp,
 // #8] then str r2, [sp, #4], with the second str to [sp, #20] after ldr r1, [sp, #8]; the ldr of +100 into r2 vs r1; 21
 // words differ (first +0x290)
-BOOL UnkStruct_ov080_021799c0::func_ov080_02179bf4() {
+s32 UnkStruct_ov080_021799c0::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -180,7 +181,7 @@ void UnkStruct_ov080_021799c0::func_ov080_0217a068(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-BOOL UnkStruct_ov080_021799c0::func_v15() {
+s32 UnkStruct_ov080_021799c0::func_v15() {
     void *v1 = func_02009cb4(0x50a);
     void *v2 = func_02009cb4(0x509);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {

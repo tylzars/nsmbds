@@ -1,8 +1,9 @@
 #include "ov129/code_020db350_ov129.h"
+#include "ov129/code_020d8980_ov129.h"
 
 
 
-s32 UnkStruct_020d917c::func_vd6() {
+s32 UnkStruct_020d917c::func_v6() {
     mUnk_129c.func_ov129_020bc9f4();
     mUnk_1a2c++;
     mUnk_12b0.func_ov127_0209eb84();
@@ -101,7 +102,7 @@ void UnkStruct_020d917c::func_v19(s32 a) {
     }
 }
 
-BOOL UnkStruct_020d917c::func_ov129_020db7f4() {
+s32 UnkStruct_020d917c::func_v0() {
     func_ov127_02099af0(16);
     func_ov129_020b98cc();
     void *v1 = func_020087f0(0xcd13);

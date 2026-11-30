@@ -1,6 +1,7 @@
 #include "ov129/code_020ddc4c_ov129.h"
 #include "main/code_0200da60.h"
 #include "code_02046644.h"
+#include "ov129/code_020dbc74_ov129.h"
 
 void UnkStruct_020dbc74::func_ov129_020ddc4c(s32 a) {
     s32 v1 = mUnk_0210[a].mUnk_0c;
@@ -434,7 +435,7 @@ void UnkStruct_020dbc74::func_v19(s32 a) {
     mUnk_1080 = 0;
 }
 
-s32 UnkStruct_020dbc74::func_vd9() {
+s32 UnkStruct_020dbc74::func_v9() {
     mUnk_01fc.func_ov129_020bc9b0();
     mUnk_0100.func_ov129_020c06dc();
     func_ov129_020dd0c4();
@@ -450,7 +451,7 @@ s32 UnkStruct_020dbc74::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020dbc74::func_vd6() {
+s32 UnkStruct_020dbc74::func_v6() {
     mUnk_01fc.func_ov129_020bc9f4();
     (this->*data_ov129_02121e7c[mUnk_1080])();
     mUnk_0100.func_ov129_020c0afc();
@@ -464,7 +465,7 @@ s32 UnkStruct_020dbc74::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020dbc74::func_ov129_020debb8() {
+s32 UnkStruct_020dbc74::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;

@@ -13,7 +13,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 // non-matching: order: mov r2, #12 vs mov r2, #16 before the second bl after mov r1, #9; 1 word differs (first +0x48)
 UnkStruct_02184eec::~UnkStruct_02184eec() {}
 
-BOOL UnkStruct_02184eec::func_v3() {
+s32 UnkStruct_02184eec::func_v3() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].func_0201c01c();
     v1[1].func_0201c01c();
@@ -21,7 +21,7 @@ BOOL UnkStruct_02184eec::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_02184eec::func_v9() {
+s32 UnkStruct_02184eec::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov090_0217e900(&mUnk_6c4, (u16) mUnk_6e6);
@@ -80,11 +80,11 @@ BOOL UnkStruct_02184eec::func_v20() {
 // non-matching: frame, regs, order: add r4, r5, #1012 at +0x88 before mov r1, #253952 vs after it; mov r2, #0 before
 // strh r0, [r4, #78] vs after ldrh r3, [r4, #78]; mov r1, r5 before orr r3, r3, #3072 vs after the str r2, [sp, #16];
 // str r2, [r5, #1756] before mov r0, r5 vs after it; 21 words differ (first +0x88)
-BOOL UnkStruct_02184eec::func_ov010_020dae94() {
+s32 UnkStruct_02184eec::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::func_ov010_020dae94() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
     s32 v1 = (mUnk_08 & 0x30) >> 4;
@@ -238,7 +238,7 @@ void UnkStruct_02184eec::func_ov090_02180bf4(s32 a) {
     }
 }
 
-BOOL UnkStruct_02184eec::func_v15() {
+s32 UnkStruct_02184eec::func_v15() {
     return mUnk_544.func_ov090_0217e9c0();
 }
 

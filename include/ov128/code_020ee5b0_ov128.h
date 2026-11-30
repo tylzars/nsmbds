@@ -90,14 +90,14 @@ class UnkStruct_020ee5b0 : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020ee5b0();
     virtual ~UnkStruct_020ee5b0();
-    virtual BOOL func_vd3();
-    virtual BOOL func_vd6();
-    virtual void func_v3(s32 a);
-    virtual BOOL func_v7();
-    virtual BOOL func_v8();
-    virtual BOOL func_v9();
-    virtual BOOL func_vd9();
-    BOOL func_ov128_020f1f10();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
+    virtual s32 func_v23();
+    virtual s32 func_v24();
+    virtual s32 func_v25();
     void func_ov128_020f075c();
     void func_ov128_020efe70();
     void func_ov128_020f2db4(s32 a);

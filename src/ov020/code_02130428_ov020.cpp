@@ -426,12 +426,12 @@ void UnkStruct_020a4820::func_ov020_021312c8(UnkStruct_020a4820 *b) {
     if (c->mUnk_11c != 1) {
         return;
     }
-    if (d->func_ov000_02098a94((UnkStruct_02098c78 *) this, (UnkStruct_02098c78 *) b) != 0) {
+    if (d->func_v59((UnkStruct_02098c78 *) this, (UnkStruct_02098c78 *) b) != 0) {
         return;
     }
     s32 e = mUnk_3c[0];
     if (e > 0x4000 || e < -0x4000) {
-        d->func_ov000_02098a10((UnkStruct_02098c78 *) this, c);
+        d->func_v61((UnkStruct_02098c78 *) this, c);
         return;
     }
     func_ov011_0212bdb8((UnkStruct_0209a0f4 *) c, -e << 1);

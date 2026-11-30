@@ -269,7 +269,7 @@ void UnkStruct_0218ba40::func_ov109_0218b764(Unk0218b6ecA *b) {
     ((Unk02020608 *) b)->func_ov010_02102108();
 }
 
-BOOL UnkStruct_0218ba40::func_v15() {
+s32 UnkStruct_0218ba40::func_v15() {
     return TRUE;
 }
 

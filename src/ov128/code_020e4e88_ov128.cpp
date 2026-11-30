@@ -1,4 +1,5 @@
 #include "ov128/code_020e4e88_ov128.h"
+#include "ov128/code_020e1108_ov128.h"
 
 // non-matching: size, regs, order: lsl r2, #2 in r7, not r6; ldrb r6 and ldrb r3 both before the first str; ldr r6,
 // [pc, #644] reloaded at +0xb8; 128 - x in sl and the func_02046030 result in r8, not r8 and sl; ldr r2, [r0, #1312]
@@ -322,7 +323,7 @@ void UnkStruct_020e1544::func_ov128_020e5a18() {
     func_ov128_020e2134();
 }
 
-void UnkStruct_020e6064::func_v3(s32 a) {
+void UnkStruct_020e6064::func_v19(s32 a) {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     v1->mUnk_3520 = 0;
     if (a == 16) {
@@ -340,7 +341,7 @@ void UnkStruct_020e6064::func_v3(s32 a) {
     v1->func_ov128_020e5a18();
 }
 
-BOOL UnkStruct_020e6064::func_vd9() {
+s32 UnkStruct_020e6064::func_v9() {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     v1->func_ov128_020e2528();
     v1->func_ov128_020e24f8();
@@ -353,7 +354,7 @@ BOOL UnkStruct_020e6064::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020e6064::func_vd6() {
+s32 UnkStruct_020e6064::func_v6() {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     switch (v1->mUnk_3520) {
         case 0:
@@ -403,7 +404,7 @@ BOOL UnkStruct_020e6064::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020e6064::func_ov128_020e5ccc() {
+s32 UnkStruct_020e6064::func_v0() {
     UnkStruct_020e1544 *v4 = (UnkStruct_020e1544 *) this;
     void *a;
     void *b;

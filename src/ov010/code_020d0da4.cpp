@@ -5,7 +5,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 // non-matching: ldrh r4, [r1] at +0x44 and ldrh r2, [r2, r3] at +0x48, not ldrh r4, [r2, r3] and ldrh r2, [r1]; str r1,
 // [sp, #4] before add r0, sp, #52 at +0x4a0, not after; orr r1, r5, r7 and and r5, r1, #255 at +0x4c0 with mov r3, r5,
 // not orr r5, r7, r5 with and r3, r5, #255 at each call; size 0x5d8 vs 0x5d4
-BOOL UnkStruct_020d0be4::func_v9() {
+s32 UnkStruct_020d0be4::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     if (mUnk_5c8 != 0) {

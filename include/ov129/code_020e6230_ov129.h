@@ -97,7 +97,11 @@ public:
     UnkStruct_020e7260() {
     }
     virtual ~UnkStruct_020e7260();
-    virtual void func_vd5(s32 a);
+    virtual s32 func_v0();
+    virtual void func_v5(s32 a);
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
     void func_ov129_020e770c();
     void func_ov129_020e7710();
     void func_ov129_020e7738(s32 a, s32 b, s32 c);
@@ -145,10 +149,6 @@ public:
     void func_ov129_020ea6f0();
     void func_ov129_020ea730();
     void func_ov129_020ea76c();
-    void func_ov129_020ea7a4();
-    BOOL func_ov129_020ea834();
-    BOOL func_ov129_020ea888();
-    BOOL func_ov129_020ea8e8();
 
     /* c0 */ UnkStruct_020bfab8 mUnk_c0;
     /* 1bc */ Unk020e7260B mUnk_1bc[16];

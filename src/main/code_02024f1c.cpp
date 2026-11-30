@@ -3,7 +3,7 @@
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {
 }
 
-BOOL UnkStruct_0203d330::func_02025000() {
+s32 UnkStruct_0203d330::func_v9() {
     Unk02024fb8 *p = (Unk02024fb8 *) this;
     s32 i;
     if (p->mUnk_64 != 0 && p->mUnk_79 != 0) {
@@ -20,7 +20,7 @@ BOOL UnkStruct_0203d330::func_02025000() {
     return 1;
 }
 
-BOOL UnkStruct_0203d330::func_02024fb8() {
+s32 UnkStruct_0203d330::func_v3() {
     Unk02024fb8 *p = (Unk02024fb8 *) this;
     if (p->mUnk_64 != 0) {
         func_0207ff0c(p->mUnk_64, 0x48, 8, func_ov130_02123dd8);

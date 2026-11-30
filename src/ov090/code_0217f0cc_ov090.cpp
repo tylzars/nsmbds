@@ -37,7 +37,7 @@ void UnkStruct_02184c9c::func_ov090_0217f0cc() {
     func_ov090_0217f82c(&v4, v6);
 }
 
-BOOL UnkStruct_02184c9c::func_v3() {
+s32 UnkStruct_02184c9c::func_v3() {
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].func_0201c01c();
     v1[1].func_0201c01c();
@@ -45,7 +45,7 @@ BOOL UnkStruct_02184c9c::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_02184c9c::func_v9() {
+s32 UnkStruct_02184c9c::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1 = mUnk_6c8;
@@ -90,13 +90,13 @@ BOOL UnkStruct_02184c9c::func_v20() {
 // non-matching: size, frame: v1 in r4 vs r7 (ldr r4, [r5, #8]), v8 in sl vs r6 (ands sl, r4, #2097152), v4 in r9 vs sl,
 // v5 in r6 vs r9 and v9 in r7 vs r8 (add r7, r5, #1012); cmp sl, #0 after str r0, [r5, #1768] vs no cmp there; size
 // 0x340 vs 0x33c
-BOOL UnkStruct_02184c9c::func_ov010_020dae94() {
+s32 UnkStruct_02184c9c::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_6fd = (v1 & 0x800000) >> 23;
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::func_ov010_020dae94() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
     mUnk_6f6 = 0;
@@ -244,7 +244,7 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f9a4(Unk02184c9cFn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_02184c9c::func_v15() {
+s32 UnkStruct_02184c9c::func_v15() {
     return mUnk_544.func_ov090_0217e058(mUnk_6fd);
 }
 
@@ -273,8 +273,8 @@ BOOL UnkStruct_02184dcc::func_v20() {
 // non-matching: frame, pool, regs, order: push {r4, lr} and sub sp, sp, #24 vs push {r4, r5, lr} and sub sp, sp, #20;
 // v1 in ip vs r5 (ldr ip, [r4, #8]) and the lsl ip, r1, #10 temp in ip vs r5; str r1, [sp, #8] before ldr ip, [r4, #96]
 // vs after both ldr loads; 26 words differ
-BOOL UnkStruct_02184dcc::func_ov010_020dae94() {
-    if (UnkStruct_02184c9c::func_ov010_020dae94() != 0) {
+s32 UnkStruct_02184dcc::func_v0() {
+    if (UnkStruct_02184c9c::func_v0() != 0) {
         u32 v1 = mUnk_08;
         mUnk_780 = ((v1 >> 24) & 0xf) + 1;
         mUnk_784 = (v1 >> 28) & 1;

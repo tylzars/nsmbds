@@ -1,4 +1,5 @@
 #include "ov128/code_020d8894_ov128.h"
+#include "ov128/code_020d4838_ov128.h"
 
 void UnkStruct_020d5a10::func_ov128_020d8894() {
     s32 v1 = 0;
@@ -138,7 +139,7 @@ void UnkStruct_020d5a10::func_ov128_020d8bd0() {
             v4 -= 5;
         }
         if (v4 != 4) {
-            func_v3(-1);
+            func_v19(-1);
         } else {
             func_ov128_020ba26c(1);
         }
@@ -178,7 +179,7 @@ void UnkStruct_020d5a10::func_ov128_020d8df0() {
     func_ov128_020d8894();
 }
 
-void UnkStruct_020d5a10::func_ov128_020d8e20(s32 a) {
+void UnkStruct_020d5a10::func_v19(s32 a) {
     if (mUnk_26ac_e.mUnk_c66 != 0) {
         mUnk_26ac_e.mUnk_c64++;
         mUnk_64++;
@@ -206,7 +207,7 @@ void UnkStruct_020d5a10::func_ov128_020d8e20(s32 a) {
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
 }
 
-BOOL UnkStruct_020d5a10::func_ov128_020d8f3c() {
+s32 UnkStruct_020d5a10::func_v9() {
     func_ov128_020bb07c(224, 20, 1);
     func_ov128_020d6298();
     func_ov128_020d6024();
@@ -217,7 +218,7 @@ BOOL UnkStruct_020d5a10::func_ov128_020d8f3c() {
     return TRUE;
 }
 
-BOOL UnkStruct_020d5a10::func_ov128_020d8f8c() {
+s32 UnkStruct_020d5a10::func_v6() {
     (this->*data_ov128_02105f2c[mUnk_26ac_e.mUnk_78c])();
     return TRUE;
 }

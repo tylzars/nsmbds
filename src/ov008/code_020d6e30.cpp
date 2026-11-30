@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-s32 UnkStruct_020d2264::func_ov008_020d6e30() {
+s32 UnkStruct_020d2264::func_v6() {
     UnkStruct_02039208 v1;
     data_ov008_020ee414 = 0;
     if (data_ov008_020ee384 != 0) {

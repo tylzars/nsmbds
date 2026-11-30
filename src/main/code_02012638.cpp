@@ -1,4 +1,5 @@
 #include "main/code_02012638.h"
+#include "main/code_020018ec.h"
 
 void func_0201325c(void) {
     func_02060fac();
@@ -31,23 +32,23 @@ void func_020131d8(u32 a) {
     func_020131fc(11, a);
 }
 
-void func_020131a8(void *a, s32 b) {
+void UnkStruct_0203bce0::func_v2(s32 b) {
     if (b == 1) {
-        ((struct Unk0204ccec *) a)->func_0204d08c();
+        ((UnkStruct_0201325c *) this)->func_0204d08c();
     }
-    ((struct Unk0204ccec *) a)->func_0204d1b8(b);
+    ((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v2(b);
 }
 
-Unk0204ccec *func_02013188(u16 a, void *b, u32 c, u32 d) {
-    Unk0204ccec *p = func_0204c920(a, (Unk0204ccec *) b, c, d);
+UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {
+    UnkStruct_0201325c *p = func_0204c920(a, (UnkStruct_0201325c *) b, c, d);
     if (p->mUnk_0f != 0) {
         return 0;
     }
     return p;
 }
 
-Unk0204ccec *func_02013168(u32 a, u32 b, u32 c) {
-    Unk0204ccec *p = ((Unk0204ccec * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
+UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c) {
+    UnkStruct_0201325c *p = ((UnkStruct_0201325c * (*) (u32, u32, u32)) func_0204c908)(a, b, c);
     if (p->mUnk_0f != 0) {
         return 0;
     }
@@ -58,14 +59,14 @@ void func_02013164(void) {}
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201313c() {
     *(void **) this = data_0203bce0;
-    ((struct Unk0204d2ac *) this)->func_0204d23c();
+    this->UnkStruct_0201325c::~UnkStruct_0201325c();
     operator delete(this);
     return this;
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0201311c() {
     *(void **) this = data_0203bce0;
-    ((struct Unk0204d2ac *) this)->func_0204d23c();
+    this->UnkStruct_0201325c::~UnkStruct_0201325c();
     return this;
 }
 

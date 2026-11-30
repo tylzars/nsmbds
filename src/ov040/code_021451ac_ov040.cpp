@@ -1,11 +1,12 @@
 #include "ov040/code_021451ac_ov040.h"
+#include "ov040/code_02144954.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: pool, regs, order: after the func_ov000_020a0b64 call the add r0, r2, #256 chain ending in str r0, [sp]
 // comes before the add r4, r4, #15 chain vs after it, with lsr r2 vs lsr r3 ending the first chain and r4 then r1 vs r0
 // then r2 holding the second; 21 words differ (first +0x1b0)
-BOOL UnkStruct_021469c4::func_ov040_021451ac() {
+s32 UnkStruct_021469c4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -63,7 +64,7 @@ BOOL UnkStruct_021469c4::func_ov040_021451ac() {
         b.mUnk_0c = w2->mUnk_0c;
         b.mUnk_08 = b.mUnk_08 + 0x10000;
         func_02022220(b);
-        ((Unk0204ccec *) v5)->func_0204d08c();
+        ((UnkStruct_0201325c *) v5)->func_0204d08c();
         Unk021451acA *v6 = (Unk021451acA *) func_0204d66c(0xc0, 0);
         while (1) {
             if (v6 == 0) {
@@ -77,9 +78,9 @@ BOOL UnkStruct_021469c4::func_ov040_021451ac() {
                 b.mUnk_0c = w->mUnk_0c;
                 b.mUnk_08 = b.mUnk_08 + 0x30000;
                 func_02022244(b);
-                ((Unk0204ccec *) v6)->func_0204d08c();
+                ((UnkStruct_0201325c *) v6)->func_0204d08c();
             }
-            v6 = (Unk021451acA *) func_0204d66c(0xc0, (Unk0204d2ac *) v6);
+            v6 = (Unk021451acA *) func_0204d66c(0xc0, (UnkStruct_0201325c *) v6);
         }
     }
     func_ov040_0214623c(&data_ov040_02146c40);
@@ -89,7 +90,7 @@ BOOL UnkStruct_021469c4::func_ov040_021451ac() {
     return TRUE;
 }
 
-BOOL UnkStruct_021469c4::func_v15() {
+s32 UnkStruct_021469c4::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x575), 0, 0) != 0;
 }
 

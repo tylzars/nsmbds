@@ -1,8 +1,9 @@
 #include "ov023/code_0213d2c0_ov023.h"
+#include "ov023/code_0213bf00_ov023.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0213ec04::func_ov023_0213d2c0() {
+s32 UnkStruct_0213ec04::func_v0() {
     u32 b;
     mUnk_ff9 = (mUnk_08 & 7) + 2;
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -175,7 +176,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213da18(Unk0213ec04Fn a, s32 b) {
     return TRUE;
 }
 
-BOOL UnkStruct_0213ec04::func_v15() {
+s32 UnkStruct_0213ec04::func_v15() {
     if (mUnk_3f4[0].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5cc), 0, 0) == 0) {
         return FALSE;
     }
@@ -201,26 +202,26 @@ UnkStruct_0213ec04 *func_ov023_0213dbdc() {
 
 UnkStruct_0213ed58::~UnkStruct_0213ed58() {}
 
-void UnkStruct_0213ed58::func_ov000_0209c994(s32 a, s32 b, s32 c) {
-    UnkStruct_020986e0::func_ov000_0209c994(a, b, c);
+void UnkStruct_0213ed58::func_v63(s32 a, s32 b, s32 c) {
+    UnkStruct_020986e0::func_v63(a, b, c);
     mUnk_340 = 0;
     func_ov023_0213e6bc(data_ov023_0213ed28, 0);
 }
 
-void UnkStruct_0213ed58::func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d) {
-    UnkStruct_020986e0::func_ov000_0209c9d0(a, b, c, d);
+void UnkStruct_0213ed58::func_v62(s32 a, s32 b, s32 c, u8 d) {
+    UnkStruct_020986e0::func_v62(a, b, c, d);
     mUnk_340 = 0;
     func_ov023_0213e6bc(data_ov023_0213ed10, 0);
 }
 
-void UnkStruct_0213ed58::func_ov000_0209cac4() {}
+void UnkStruct_0213ed58::func_v56() {}
 
-BOOL UnkStruct_0213ed58::func_v3() {
+s32 UnkStruct_0213ed58::func_v3() {
     func_ov023_0213e58c();
     return TRUE;
 }
 
-BOOL UnkStruct_0213ed58::func_v9() {
+s32 UnkStruct_0213ed58::func_v9() {
     func_ov000_02099440();
     func_02044814(&data_0208b6e8, mUnk_5c.mUnk_04, mUnk_5c.mUnk_08, mUnk_5c.mUnk_0c);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
@@ -246,7 +247,7 @@ BOOL UnkStruct_0213ed58::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213ed58::func_ov023_0213e028() {
+s32 UnkStruct_0213ed58::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }

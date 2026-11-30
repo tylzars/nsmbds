@@ -2,15 +2,15 @@
 #include "ov000/code_020b2408.h"
 #include "ov000/code_020b29ac.h"
 
-BOOL Unk01ffd290::func_ov000_020b0600() {
-    if (func_01ffd4f4() == 0) {
+BOOL UnkStruct_0201325c::func_ov000_020b0600() {
+    if (UnkStruct_0201325c::func_v7() == 0) {
         return 0;
     }
     return data_ov000_020cac90 != 0;
 }
 
-BOOL Unk01ffd290::func_ov000_020b05c4() {
-    if (func_01ffd4c0() == 0) {
+BOOL UnkStruct_0201325c::func_ov000_020b05c4() {
+    if (UnkStruct_0201325c::func_v10() == 0) {
         return 0;
     }
     return data_ov000_020cac84 != 0;

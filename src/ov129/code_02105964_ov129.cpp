@@ -29,7 +29,7 @@ s32 UnkStruct_02105e3c::func_v23() {
     return UnkStruct_020b9698::func_v23() != 0;
 }
 
-s32 UnkStruct_02105e3c::func_vd3() {
+s32 UnkStruct_02105e3c::func_v3() {
     for (s32 i = 0; i < 4; i++) {
         if (mUnk_1014[i] != 0) {
             delete mUnk_1014[i];
@@ -43,7 +43,7 @@ void UnkStruct_02105e3c::func_v19(s32 a) {
     func_ov129_0210411c();
 }
 
-BOOL UnkStruct_02105e3c::func_ov129_02105b90() {
+s32 UnkStruct_02105e3c::func_v0() {
     func_02006674(1);
     reg_GX_POWCNT &= ~0x8000;
     mUnk_f2c = 1;

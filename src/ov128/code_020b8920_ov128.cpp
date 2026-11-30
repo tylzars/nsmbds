@@ -1,6 +1,6 @@
 #include "ov128/code_020b8920_ov128.h"
 
-BOOL UnkStruct_020bb3b4::func_v21() {
+BOOL UnkStruct_020bb3b4::func_v37() {
     return (mUnk_08 & 0xff) != 0;
 }
 
@@ -389,31 +389,31 @@ u32 UnkStruct_020bb3b4::func_ov128_020b95a8() {
     return (mUnk_08 & 0xff00) >> 8;
 }
 
-void UnkStruct_020bb3b4::func_v10() {
+void UnkStruct_020bb3b4::func_v26() {
     func_02024bec(0x153, 0, 0);
 }
 
-BOOL UnkStruct_020bb3b4::func_v9() {
-    return func_v12() == 0;
+s32 UnkStruct_020bb3b4::func_v25() {
+    return func_v28() == 0;
 }
 
-BOOL UnkStruct_020bb3b4::func_v8() {
-    if (mUnk_24ec != func_v12()) {
-        if (func_v12() == 0) {
-            func_v17();
-        } else if (func_v12() == 1 && mUnk_24ec == 0) {
-            func_v16();
+s32 UnkStruct_020bb3b4::func_v24() {
+    if (mUnk_24ec != func_v28()) {
+        if (func_v28() == 0) {
+            func_v33();
+        } else if (func_v28() == 1 && mUnk_24ec == 0) {
+            func_v32();
         }
-        mUnk_24ec = func_v12();
+        mUnk_24ec = func_v28();
     }
     return 1;
 }
 
-BOOL UnkStruct_020bb3b4::func_v6() {
+BOOL UnkStruct_020bb3b4::func_v22() {
     return 1;
 }
 
-BOOL UnkStruct_020bb3b4::func_v7() {
+s32 UnkStruct_020bb3b4::func_v23() {
     return 1;
 }
 
@@ -511,7 +511,7 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
     }
     switch (mUnk_2506) {
         case 0:
-            func_v15();
+            func_v31();
             break;
         case 1:
             func_02024ad0(&data_ov130_0213ad08);
@@ -523,14 +523,14 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
             }
             break;
         default:
-            func_v15();
+            func_v31();
             break;
     }
 }
 
 // non-matching: no `add r0, r0, #768` after `add r0, r4, r0` before the GXS_LoadOBJPltt call; the pc-relative `ldr`
 // offsets before +0xac are 4 smaller; 34 words differ (first +0x4)
-void UnkStruct_020bb3b4::func_v17() {
+void UnkStruct_020bb3b4::func_v33() {
     data_0208b594 = 0;
     data_0208b590 = 0;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
@@ -548,11 +548,11 @@ void UnkStruct_020bb3b4::func_v17() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (data_0208b590 << 8);
 }
 
-void UnkStruct_020bb3b4::func_v15() {
+void UnkStruct_020bb3b4::func_v31() {
     mUnk_24e8--;
     if (mUnk_24e8 == 0) {
         func_ov130_021235d0();
-        if (func_v11()) {
+        if (func_v27()) {
             func_02023bfc();
         }
     }
@@ -560,8 +560,8 @@ void UnkStruct_020bb3b4::func_v15() {
 
 // non-matching: no `add r1, r1, #768` after `add r1, r4, r1` before the second MIi_CpuCopy32 call; `mov r0, #104857600`
 // and `mov r1, #104857600` separately, not `mov r5, #104857600` with `mov r0, r5` and `mov r1, r5`; size 0x1a0 vs 0x1a4
-void UnkStruct_020bb3b4::func_v16() {
-    if (func_v11()) {
+void UnkStruct_020bb3b4::func_v32() {
+    if (func_v27()) {
         func_02023bd0();
     }
     mUnk_e4 = (reg_GX_POWCNT & 0x8000) >> 15;

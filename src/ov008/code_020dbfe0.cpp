@@ -456,11 +456,11 @@ UnkStruct_020dcea0::UnkStruct_020dcea0() {
     MI_CpuFill8(mUnk_06, 0, 3);
 }
 
-s32 UnkStruct_020dd184::func_ov008_020dcf90() {
+s32 UnkStruct_020dd184::func_v3() {
     return 1;
 }
 
-s32 UnkStruct_020dd184::func_ov008_020dcf98() {
+s32 UnkStruct_020dd184::func_v9() {
     mUnk_b4.func_ov008_020dcb9c();
     for (s32 a = 0; a < 2; a++) {
         mUnk_5c[a].func_ov008_020dcb9c();
@@ -468,7 +468,7 @@ s32 UnkStruct_020dd184::func_ov008_020dcf98() {
     return 1;
 }
 
-s32 UnkStruct_020dd184::func_ov008_020dcfd8() {
+s32 UnkStruct_020dd184::func_v6() {
     mUnk_e0.func_ov008_020dcea0();
     for (s32 a = 0; a < 2; a++) {
         mUnk_5c[a].func_ov008_020dc7d8(&mUnk_e0);
@@ -487,7 +487,7 @@ s32 func_ov008_020dd038(s32 a) {
     return a;
 }
 
-s32 UnkStruct_020dd184::func_ov008_020dd05c() {
+s32 UnkStruct_020dd184::func_v0() {
     mUnk_e0.func_ov008_020dcf04();
     mUnk_b4.func_ov008_020dc74c(&mUnk_e0);
     for (s32 a = 0; a < 2; a++) {

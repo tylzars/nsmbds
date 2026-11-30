@@ -1,6 +1,7 @@
 #include "ov128/code_020edff4_ov128.h"
+#include "ov128/code_020eb6b4_ov128.h"
 
-void UnkStruct_020ee494::func_v3(s32 a) {
+void UnkStruct_020ee494::func_v19(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
     mUnk_3e60.mUnk_0 = data_0208b674.mUnk_00;
     mUnk_3e60.mUnk_2 = data_0208b674.mUnk_02;
@@ -33,7 +34,7 @@ void UnkStruct_020ee494::func_v3(s32 a) {
     func_ov128_020edf6c();
 }
 
-BOOL UnkStruct_020ee494::func_ov128_020ee1b8() {
+s32 UnkStruct_020ee494::func_v0() {
     mUnk_3e40 = 32;
     mUnk_3e44 = mUnk_3e40;
     func_ov128_020ee328();
@@ -64,7 +65,7 @@ BOOL UnkStruct_020ee494::func_ov128_020ee1b8() {
     mUnk_3d40->func_ov128_020ecea4(5);
     func_ov128_020c43f4();
     func_ov127_02099af0(16);
-    func_v3(-1);
+    func_v19(-1);
     return 1;
 }
 

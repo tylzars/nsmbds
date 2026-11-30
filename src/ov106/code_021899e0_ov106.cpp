@@ -54,12 +54,12 @@ void func_ov106_02189b10(void) {
 
 UnkStruct_0218ad74::~UnkStruct_0218ad74() {}
 
-BOOL UnkStruct_0218ad74::func_v3() {
+s32 UnkStruct_0218ad74::func_v3() {
     func_ov106_0218a6a8();
     return TRUE;
 }
 
-BOOL UnkStruct_0218ad74::func_v9() {
+s32 UnkStruct_0218ad74::func_v9() {
     (this->*mUnk_494)();
     return TRUE;
 }
@@ -74,12 +74,12 @@ BOOL UnkStruct_0218ad74::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218ad74::func_ov010_020dae94() {
+s32 UnkStruct_0218ad74::func_v0() {
     func_ov106_0218a7d0();
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021256bc::func_ov010_020dae94() == 0) {
+    if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
     mUnk_f0 = 0x1000;
@@ -464,7 +464,7 @@ void UnkStruct_0218ad74::func_ov106_0218aad8() {
     v2->func_v3((Vec3 *) &mUnk_f0);
 }
 
-BOOL UnkStruct_0218ad74::func_v15() {
+s32 UnkStruct_0218ad74::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5ca), 0, 0) == 0) {
         return FALSE;
     }

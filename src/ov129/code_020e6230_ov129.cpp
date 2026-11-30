@@ -16,10 +16,11 @@
 #include "code_020625d8.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "ov129/code_020e4d6c_ov129.h"
 
 
 
-s32 UnkStruct_020e561c::func_vd9() {
+s32 UnkStruct_020e561c::func_v9() {
     UnkStruct_020391e8 *v4 = &mUnk_2854.mUnk_04;
     s32 v1 = (v4->mUnk_04 >> 12) + 128;
     s32 v2 = func_ov127_02099ae0();
@@ -51,7 +52,7 @@ void func_ov129_020e6324(void) {
     func_020580c4(1, (s16) v2.mUnk_04, (s16) v2.mUnk_08, (s16) v2.mUnk_0c);
 }
 
-s32 UnkStruct_020e561c::func_vd6() {
+s32 UnkStruct_020e561c::func_v6() {
     mUnk_2a28 = func_02022754(mUnk_2a28, 3, 524288, 1048576, -589824, 0);
     Unk02021bf0 *v1 = func_02022a04(mUnk_2a28);
     if (v1 != NULL) {
@@ -206,7 +207,7 @@ void UnkStruct_020e561c::func_ov129_020e6984() {
     mUnk_f04 = data_ov129_02119ff4;
 }
 
-BOOL UnkStruct_020e561c::func_ov129_020e69d0() {
+s32 UnkStruct_020e561c::func_v0() {
     void *v1 = func_020087f0(0xd105);
     void *v2 = func_020087f0(0xd104);
     func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);

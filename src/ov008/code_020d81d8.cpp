@@ -2,7 +2,7 @@
 
 // non-matching: in the loop over mUnk_1438[e], e is kept in [sp, #16] (`ldr r0, [sp, #16]`, `str r0, [sp, #16]`) with a
 // zero in fp, not e in fp with `mov r4, fp`; `sub sp, sp, #36`, not `sub sp, sp, #28`; size 0x85c vs 0x834
-s32 UnkStruct_020d2264::func_ov008_020d81d8() {
+s32 UnkStruct_020d2264::func_v15() {
     s32 v1 = data_02088bdc.mUnk_20;
     s32 a = func_ov008_020ce214(v1, 0);
     s32 b = func_ov008_020ce214(v1, 1);

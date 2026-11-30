@@ -3,7 +3,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_02188054::func_v15() {
+s32 UnkStruct_02188054::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x587), 0, 0) == 0) {
         return FALSE;
     }

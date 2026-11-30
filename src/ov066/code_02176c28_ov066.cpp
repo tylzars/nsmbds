@@ -2,6 +2,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
+#include "ov066/unk_types.h"
 
 static inline BOOL func_ov066_02176c28_inline(s32 a, s32 b) {
     if (a == b) {
@@ -14,7 +15,7 @@ static inline BOOL func_ov066_02176c28_inlineB(Unk02178b04Fn *a, Unk02178b04Fn b
     return *a == b;
 }
 
-void UnkStruct_02178b04::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02178b04::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     Unk02020608 *v1 = (Unk02020608 *) b;
     UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) b;
     if (func_ov066_02176c28_inline(v1->mUnk_7a9, 6)) {
@@ -27,7 +28,7 @@ void UnkStruct_02178b04::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_02
         }
         mUnk_11e = v1->mUnk_11e;
         mUnk_3ee = func_ov000_020a047c(b);
-        UnkStruct_020986e0::func_ov000_0209d2a0();
+        UnkStruct_020986e0::func_v46();
         return;
     }
     if (func_ov066_02176c28_inlineB(&mUnk_570, data_ov066_02178a98)) {
@@ -116,7 +117,7 @@ BOOL UnkStruct_02178b04::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02178b04::func_ov066_02177064() {
+s32 UnkStruct_02178b04::func_v0() {
     s32 v1[2];
     if (func_v13(0xc0, data_0208b720) == 0) {
         return FALSE;

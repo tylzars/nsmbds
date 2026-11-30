@@ -25,7 +25,7 @@ static inline BOOL func_ov010_021031b4_inline3(Unk02020608 *a, Unk02020608Fn1 b)
 // non-matching: v2 in r7, v3 in r5, v4 in r6, v5 in r5, not r5, r6, r7, r6 (+0x10, +0x14, +0x84, +0x90); v10 filled
 // with ldr r1, [r9, #1400] and ldr r1, [r9, #1404] at +0x10c and +0x114, not ldr r1, [r2, #4] and ldr r1, [r2, #8]
 // after add r2, r9, r0; 808 words differ (first +0x10)
-void UnkStruct_021284e8::func_ov000_0209d920(BOOL a) {
+void UnkStruct_021284e8::func_v42(BOOL a) {
     Unk02020608 *v1 = (Unk02020608 *) this;
     s8 v2 = v1->mUnk_11e;
     s32 v3 = v1->mUnk_5c.mUnk_08;

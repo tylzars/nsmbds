@@ -2,10 +2,11 @@
 #include "ov000/code_02099b6c.h"
 #include "main/code_02013c00.h"
 #include "main/code_020204d0.h"
+#include "ov078/unk_types.h"
 
 UnkStruct_0217b4d4::~UnkStruct_0217b4d4() {}
 
-BOOL UnkStruct_0217b4d4::func_v6() {
+s32 UnkStruct_0217b4d4::func_v6() {
     func_ov078_0217b0d0();
     func_ov078_0217afac();
     func_ov078_0217ab34();
@@ -32,7 +33,7 @@ void UnkStruct_0217b4d4::func_ov078_0217ab34() {
     }
 }
 
-BOOL UnkStruct_0217b4d4::func_ov078_0217abcc() {
+s32 UnkStruct_0217b4d4::func_v0() {
     mUnk_423 = mUnk_08 >> 8;
     mUnk_11d = 0;
     mUnk_3b4 = 1;

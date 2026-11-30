@@ -1,6 +1,7 @@
 #include "ov128/code_020c7e58_ov128.h"
+#include "ov128/code_020c4958_ov128.h"
 
-void UnkStruct_020c8224::func_v3(s32 a) {
+void UnkStruct_020c8224::func_v19(s32 a) {
     if (a == 0) {
         if ((u32) mUnk_64 < 0x7cf) {
             mUnk_64++;
@@ -20,7 +21,7 @@ void UnkStruct_020c8224::func_v3(s32 a) {
     func_ov128_020c6c00();
 }
 
-BOOL UnkStruct_020c8224::func_ov128_020c7ee0() {
+s32 UnkStruct_020c8224::func_v0() {
     mUnk_25f0 = (u8(*)[344]) func_02044a6c(88064);
     mUnk_25f4 = (u8(*)[344]) func_02044a6c(88064);
     mUnk_25e4 = 152;
@@ -72,11 +73,11 @@ BOOL UnkStruct_020c8224::func_ov128_020c7ee0() {
     return 1;
 }
 
-void UnkStruct_020c8224::func_vd5(s32 a) {
+void UnkStruct_020c8224::func_v5(s32 a) {
     if (a == 2) {
         func_02044a50(mUnk_25f0);
         func_02044a50(mUnk_25f4);
-        UnkStruct_020bb3b4::func_vd5(a);
+        UnkStruct_020bb3b4::func_v5(a);
     }
 }
 

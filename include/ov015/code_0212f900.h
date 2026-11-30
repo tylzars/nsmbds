@@ -25,6 +25,8 @@ class UnkStruct_0213473c;
 
 typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
 
+class UnkStruct_02098c78;
+
 class UnkStruct_0213473c : public UnkStruct_020986e0 {
 public:
     static void *operator new(unsigned long size) {
@@ -33,12 +35,17 @@ public:
     UnkStruct_0213473c() {
     }
     virtual ~UnkStruct_0213473c();
-    BOOL func_ov015_0212fb00();
-    BOOL func_ov015_0212fdb0();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
+    virtual void func_v44();
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov015_0212fea8();
     void func_ov015_0212ff68(NNSG3dSbcCallBackFunc a);
     void func_ov015_021300f8(void *a);
-    BOOL func_ov015_02130100();
     void func_ov015_0213056c(s32 a, s32 b);
     void func_ov015_021305f4(s32 a, s32 b, s16 c);
     void func_ov015_0213067c(s32 a, s32 b, s16 c);
@@ -58,17 +65,12 @@ public:
     BOOL func_ov015_02132914();
     BOOL func_ov015_02132af8();
     BOOL func_ov015_02132c88();
-    BOOL func_ov015_02133568();
     s32 func_ov015_02132f80();
-    void func_ov015_02133cd0(Unk02099b6c *a, UnkStruct_0209a0f4 *b);
     void func_ov015_02133594(s32 a);
     void func_ov015_0213388c(s32 a);
     void func_ov015_02133a98(s32 a);
     void func_ov015_02134200(s32 a);
-    BOOL func_ov015_02134328();
     BOOL func_ov015_02134380();
-    BOOL func_ov015_021343b8();
-    void func_ov015_02134400();
 
     /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
     /* 4b8 */ UnkStruct_020030e8 mUnk_4b8;

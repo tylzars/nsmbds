@@ -70,7 +70,7 @@ void UnkStruct_02139140::func_v20(s32 a) {
     mUnk_64 = 0;
 }
 
-s8 *UnkStruct_02139140::func_v19(s32 a) {
+s8 * UnkStruct_02139140::func_v19(s32 a) {
     s8 *v1[27] = {
         &data_ov130_021390a0, &data_ov130_021390ac, &data_ov130_02139040, &data_ov130_02139008, &data_ov130_02139048,
         &data_ov130_02139080, &data_ov130_021390b8, &data_ov130_02139090, &data_ov130_02139000, &data_ov130_02139020,

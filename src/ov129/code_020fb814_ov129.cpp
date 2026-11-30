@@ -1,4 +1,5 @@
 #include "ov129/code_020fb814_ov129.h"
+#include "ov129/code_020f9824_ov129.h"
 
 
 
@@ -300,7 +301,7 @@ void UnkStruct_020f9824::func_v19(s32 a) {
     data_0208b590 &= ~1;
 }
 
-s32 UnkStruct_020f9824::func_vd9() {
+s32 UnkStruct_020f9824::func_v9() {
     func_ov129_020f9fb8();
     ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bf8f0();
     ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bf8f0();
@@ -311,7 +312,7 @@ s32 UnkStruct_020f9824::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020f9824::func_vd6() {
+s32 UnkStruct_020f9824::func_v6() {
     func_ov129_020f9de8();
     func_ov129_020f9d1c();
     func_ov129_020faee4();
@@ -327,7 +328,7 @@ s32 UnkStruct_020f9824::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020f9824::func_ov129_020fc280() {
+s32 UnkStruct_020f9824::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;

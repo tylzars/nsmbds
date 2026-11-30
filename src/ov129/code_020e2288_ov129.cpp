@@ -346,11 +346,11 @@ void UnkStruct_020e0b50::func_ov129_020e3164(s32 a, s32 b) {
     }
 }
 
-s32 UnkStruct_020e0a30::func_vd3() {
+s32 UnkStruct_020e0a30::func_v3() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::func_vd9() {
+s32 UnkStruct_020e0a30::func_v9() {
     mUnk_0f5c.func_ov129_020c06dc();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
@@ -377,7 +377,7 @@ s32 UnkStruct_020e0a30::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::func_vd6() {
+s32 UnkStruct_020e0a30::func_v6() {
     data_ov129_02121edc += 2048;
     (this->*mUnk_c0)();
     for (s32 i = 0; i < data_ov129_02119d38; i++) {

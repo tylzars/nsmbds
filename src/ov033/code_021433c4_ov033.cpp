@@ -1,4 +1,5 @@
 #include "ov033/code_021433c4_ov033.h"
+#include "ov033/code_02141e80_ov033.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -42,7 +43,7 @@ void UnkStruct_021446e4::func_ov033_021434c8() {
 
 // non-matching: r5 holds the counter (mov r5, r1; cmp r5, #5) and r4 the add r4, r7, r0, not r4 and r5; ldr fp, [ip,
 // #884] and ldr sl, [r8, #4] use fp and sl, not sl and fp; 37 words differ (first +0x1d8)
-BOOL UnkStruct_021446e4::func_ov033_02143544() {
+s32 UnkStruct_021446e4::func_v0() {
     u32 v1 = mUnk_08 & 1;
     if (func_v13(0x1c0, data_0208b720) == 0) {
         return FALSE;
@@ -380,7 +381,7 @@ BOOL func_ov033_0214425c(void) {
 
 // non-matching: this in fp, not sl; mov r0, #2048 with str r0, [sp, #16], not mov fp, #2048; sub sp, sp, #28, not sub
 // sp, sp, #20; size 0x134 vs 0x11c
-BOOL UnkStruct_021446e4::func_v15() {
+s32 UnkStruct_021446e4::func_v15() {
     s32 v1 = 0;
     s32 v2 = 0;
     s32 v3 = 0;

@@ -6,15 +6,16 @@
 #include "main/code_02006b64.h"
 #include "main/code_0200c7d4.h"
 #include "ov000/code_0209ef98.h"
+#include "ov097/unk_types.h"
 
 UnkStruct_02188984::~UnkStruct_02188984() {}
 
-BOOL UnkStruct_02188984::func_v3() {
+s32 UnkStruct_02188984::func_v3() {
     mUnk_430.func_ov000_020ab350();
     return TRUE;
 }
 
-BOOL UnkStruct_02188984::func_v9() {
+s32 UnkStruct_02188984::func_v9() {
     func_ov097_02186ecc();
     UnkStruct_0218629c *v1 = mUnk_49c;
     UnkStruct_0218629c *v2 = v1 + 1;
@@ -108,7 +109,7 @@ BOOL UnkStruct_02188984::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02188984::func_ov097_021871a8() {
+s32 UnkStruct_02188984::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }

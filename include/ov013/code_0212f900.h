@@ -114,14 +114,25 @@ public:
     /* 14 */ UnkStruct_02039208 mUnk_14;
 };
 
+class UnkStruct_02098c78;
+
 class UnkStruct_021388a8 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021388a8();
     virtual ~UnkStruct_021388a8();
-    BOOL func_ov013_0212fcac();
-    void func_ov013_0212fce4();
-    s32 func_ov013_0212fafc();
-    void func_ov013_0212fb04();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
+    virtual BOOL func_v21();
+    virtual void func_v31();
+    virtual void func_v43();
+    virtual void func_v51();
+    virtual BOOL func_v59(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
+    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     void func_ov013_0212fce8(UnkStruct_02039208 *a, u32 b, u32 c);
     s32 func_ov013_0212fd78();
     s32 func_ov013_0212fdcc();
@@ -151,8 +162,6 @@ public:
     void func_ov013_021308bc();
     void func_ov013_02130a14();
     void func_ov013_02130ae4();
-    BOOL func_ov013_02130c24();
-    BOOL func_ov013_02130c78();
     BOOL func_ov013_02130e34();
     void func_ov013_02131158();
     void func_ov013_021311c4();
@@ -167,7 +176,6 @@ public:
     BOOL func_ov013_02131d0c();
     void func_ov013_02131d5c();
     void func_ov013_02131d7c();
-    BOOL func_ov013_02131dc8();
     BOOL func_ov013_02131fb0();
     BOOL func_ov013_021322f4();
     BOOL func_ov013_02132570();
@@ -286,14 +294,11 @@ public:
     void func_ov013_021378a4(UnkStruct_020205ec *b);
     void func_ov013_02137914(UnkStruct_020205ec *b);
     void func_ov013_021379bc();
-    void func_ov013_02137a14();
-    void func_ov013_02137bec();
     void func_ov013_02137d88(UnkStruct_020205ec *b);
     void func_ov013_02137e38(UnkStruct_020205ec *b);
     void func_ov013_02137ed0(UnkStruct_020205ec *b);
     void func_ov013_0213804c(UnkStruct_020205ec *b);
     void func_ov013_02138154(UnkStruct_020205ec *b);
-    BOOL func_ov013_02138560();
     BOOL func_ov013_02138b64();
     BOOL func_ov013_02138c7c();
     BOOL func_ov013_02138c84();

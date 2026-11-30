@@ -181,7 +181,7 @@ void func_ov010_020f5834(void) {}
 
 void func_ov010_020f5838(void) {}
 
-BOOL UnkStruct_021270c8::func_v15() {
+s32 UnkStruct_021270c8::func_v15() {
     return func_ov010_020f6640(mUnk_3f4.mUnk_00);
 }
 
@@ -191,14 +191,14 @@ UnkStruct_021270c8 *func_ov010_020f584c(void) {
 
 UnkStruct_021271f0::~UnkStruct_021271f0() {}
 
-BOOL UnkStruct_021271f0::func_ov010_020f5958() {
+BOOL UnkStruct_021271f0::func_v20() {
     func_ov010_020f5bb4();
     func_ov000_0209adb0(0);
     mUnk_40c = 0;
     return 1;
 }
 
-BOOL UnkStruct_021271f0::func_v0() {
+s32 UnkStruct_021271f0::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_3f8 = v1 & 0xf;
     mUnk_404 = (v1 >> 4) & 0xf;

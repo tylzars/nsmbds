@@ -486,7 +486,7 @@ void UnkStruct_020ccd94::func_v19(s32 a) {
     mUnk_978 = 0;
 }
 
-s32 UnkStruct_020ccd94::func_vd9() {
+s32 UnkStruct_020ccd94::func_v9() {
     mUnk_8c8.func_ov129_020c1400();
     func_ov129_020cde08();
     func_ov129_020cd120();
@@ -497,7 +497,7 @@ s32 UnkStruct_020ccd94::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020ccd94::func_vd6() {
+s32 UnkStruct_020ccd94::func_v6() {
     (this->*data_ov129_02121c40[mUnk_978])();
     func_ov129_020cdca4();
     func_ov129_020cd380();

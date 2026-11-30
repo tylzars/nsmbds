@@ -1,4 +1,5 @@
 #include "ov060/code_021726c0_ov060.h"
+#include "ov060/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -91,7 +92,7 @@ BOOL UnkStruct_021734f4::func_v21() {
     return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &mUnk_3f4.mUnk_18, (s8) data_02085a7c) != 0;
 }
 
-BOOL UnkStruct_021734f4::func_v9() {
+s32 UnkStruct_021734f4::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1;
@@ -120,7 +121,7 @@ BOOL UnkStruct_021734f4::func_v20() {
 
 // non-matching: size: strb r1, [r0, #3672] and strb r1, [r0, #3673] vs strb r2, [r1, #3672] and strb r2, [r0, #1] after
 // ldr r0, [pc, #200] and add r0, r5, r0; add r1, r4, #2 vs add r1, r0, #4; size 0x10c vs 0x118
-BOOL UnkStruct_021734f4::func_ov060_02172d44() {
+s32 UnkStruct_021734f4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -346,7 +347,7 @@ void UnkStruct_021734f4::func_ov060_021732f8() {
     v2[-1].mUnk_04 = v1 - 0x14000;
 }
 
-BOOL UnkStruct_021734f4::func_v15() {
+s32 UnkStruct_021734f4::func_v15() {
     return mUnk_3f4.func_ov060_021729a4();
 }
 

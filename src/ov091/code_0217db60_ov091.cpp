@@ -6,10 +6,11 @@
 #include "code_02066e98.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "ov091/unk_types.h"
 
 UnkStruct_0217e348::~UnkStruct_0217e348() {}
 
-BOOL UnkStruct_0217e228::func_v9() {
+s32 UnkStruct_0217e228::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     s32 v3 = mUnk_5c.mUnk_0c;
@@ -58,7 +59,7 @@ BOOL UnkStruct_0217e228::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217e228::func_ov091_0217de04() {
+s32 UnkStruct_0217e228::func_v0() {
     mUnk_3b4 = 1;
     func_02066e98(0, (u32 *) mUnk_3f4, 0x84);
     func_ov091_0217dec8();
@@ -106,8 +107,8 @@ BOOL UnkStruct_0217e348::func_v20() {
     return UnkStruct_0217e228::func_v20();
 }
 
-BOOL UnkStruct_0217e348::func_ov091_0217e080() {
-    if (func_ov091_0217de04() == 0) {
+s32 UnkStruct_0217e348::func_v0() {
+    if (UnkStruct_0217e228::func_v0() == 0) {
         return FALSE;
     }
     mUnk_1278 = 0;

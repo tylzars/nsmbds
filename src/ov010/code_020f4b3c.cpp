@@ -1,7 +1,7 @@
 #include "ov010/code_020f4b3c.h"
 #include "ov010/code_020f51f0.h"
 
-BOOL UnkStruct_021270c8::func_v0() {
+s32 UnkStruct_021270c8::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }

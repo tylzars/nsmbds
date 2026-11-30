@@ -1,8 +1,9 @@
 #include "ov129/code_020b9e04_ov129.h"
+#include "ov129/unk_types.h"
 
 // non-matching: regs: 0x296a5800 loaded into r1, not r2; reg_G3_LIGHT_VECTOR address in r3, not ip; 0x7fff in r0, not
 // r1; reg_G3_LIGHT_COLOR address in r2, not r3; 10 words differ (first +0x18)
-void UnkStruct_020b9ce0::func_vd5(s32 a) {
+void UnkStruct_020b9ce0::func_v5(s32 a) {
     if (a == 2) {
         reg_G3_LIGHT_VECTOR = 0x296a5800;
         reg_G3_LIGHT_COLOR = 0x7fff;
@@ -13,29 +14,29 @@ void UnkStruct_020b9ce0::func_vd5(s32 a) {
         func_020087c0(data_ov129_021214cc);
     }
     data_ov130_0213ace0 = 0;
-    UnkStruct_020b9698::func_vd5(a);
+    UnkStruct_020b9698::func_v5(a);
 }
 
-BOOL UnkStruct_020b9ce0::func_vd11(s32 a) {
+void UnkStruct_020b9ce0::func_v11(s32 a) {
     s32 b = reg_GX_VCOUNT;
     if (b > 185 && b <= 192) {
         do {
             b = reg_GX_VCOUNT;
         } while (b < 192);
     }
-    return func_02024c24(this, a);
+    UnkStruct_0203d2d0::func_v11(a);
 }
 
-s32 UnkStruct_020b9ce0::func_vd10() {
-    if (!UnkStruct_020b9698::func_vd10()) {
+s32 UnkStruct_020b9ce0::func_v10() {
+    if (!UnkStruct_020b9698::func_v10()) {
         return 0;
     }
     func_02022be4();
     return 1;
 }
 
-s32 UnkStruct_020b9ce0::func_vd7() {
-    if (!UnkStruct_020b9698::func_vd7()) {
+s32 UnkStruct_020b9ce0::func_v7() {
+    if (!UnkStruct_020b9698::func_v7()) {
         return 0;
     }
     if (data_0208b668 & 1) {
@@ -44,16 +45,16 @@ s32 UnkStruct_020b9ce0::func_vd7() {
     return 1;
 }
 
-void UnkStruct_020b9ce0::func_vd2(s32 a) {
+void UnkStruct_020b9ce0::func_v2(s32 a) {
     if (a == 2) {
         mUnk_708.func_02022dd0(0);
     }
     mUnk_f00 = 0;
-    UnkStruct_020b9698::func_vd2(a);
+    UnkStruct_020b9698::func_v2(a);
 }
 
-BOOL UnkStruct_020b9ce0::func_ov129_020b9f90() {
-    if (!func_ov129_020b9534()) {
+s32 UnkStruct_020b9ce0::func_v1() {
+    if (!UnkStruct_020b9698::func_v1()) {
         return 0;
     }
     mUnk_efc = 0;

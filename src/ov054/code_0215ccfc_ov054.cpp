@@ -85,7 +85,7 @@ void UnkStruct_0216e058::func_ov054_0215cfa0(Unk0216e058Fn a, s32 b) {
     (this->*mUnk_610)(b);
 }
 
-BOOL UnkStruct_0216e058::func_v15() {
+s32 UnkStruct_0216e058::func_v15() {
     NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02009cb4(0x5b4);
     void *v2 = func_02009cb4(0x5b3);
     if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {

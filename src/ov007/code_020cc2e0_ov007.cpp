@@ -4,7 +4,7 @@ UnkStruct_020cc5d8 *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();
 }
 
-s32 UnkStruct_020cc5d8::func_ov007_020cc460() {
+s32 UnkStruct_020cc5d8::func_v0() {
     func_02061274();
     func_02061260();
     func_0206123c();
@@ -47,17 +47,17 @@ s32 UnkStruct_020cc5d8::func_ov007_020cc460() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::func_ov007_020cc458() {
+s32 UnkStruct_020cc5d8::func_v3() {
     return 1;
 }
 
-void UnkStruct_020cc5d8::func_ov007_020cc454() {}
+void UnkStruct_020cc5d8::func_v12() {}
 
-s32 UnkStruct_020cc5d8::func_ov007_020cc44c() {
+s32 UnkStruct_020cc5d8::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::func_ov007_020cc328() {
+s32 UnkStruct_020cc5d8::func_v6() {
     if (data_02088f48.func_02007cb0() == 0) {
         return 1;
     }

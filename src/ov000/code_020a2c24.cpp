@@ -1,5 +1,6 @@
 #include "ov000/code_020a2c24.h"
 #include "registers.h"
+#include "ov000/code_020a1d3c.h"
 
 
 
@@ -12,7 +13,7 @@ void UnkStruct_020a1d3c::func_ov000_020a2c24() {
     func_ov000_020a25ac();
 }
 
-BOOL UnkStruct_020a1d3c::func_ov000_020a2c80() {
+s32 UnkStruct_020a1d3c::func_v6() {
     data_02088bd4 += 1;
     (this->*data_ov000_020ca948[mUnk_63fc])();
     func_ov000_020a3568();
@@ -65,7 +66,7 @@ void UnkStruct_020a1d3c::func_ov000_020a2ce8() {
 
 void UnkStruct_020a1d3c::func_ov000_020a2e48() {}
 
-BOOL UnkStruct_020a1d3c::func_ov000_020a2e4c() {
+s32 UnkStruct_020a1d3c::func_v9() {
     func_0200dc48();
     func_02022be4();
     ((UnkStruct_020bdc78 *) &mUnk_64)->func_ov000_020bd6b4();
@@ -80,11 +81,11 @@ BOOL UnkStruct_020a1d3c::func_ov000_020a2e4c() {
     return TRUE;
 }
 
-void UnkStruct_020a1d3c::func_ov000_020a2ee8() {}
+void UnkStruct_020a1d3c::func_v12() {}
 
 void func_ov000_020a2eec(void) {}
 
-BOOL UnkStruct_020a1d3c::func_ov000_020a2ef0() {
+s32 UnkStruct_020a1d3c::func_v3() {
     if (data_02088f34 != 0) {
         data_02085a20 = 2;
     }
@@ -138,7 +139,7 @@ BOOL UnkStruct_020a1d3c::func_ov000_020a2ef0() {
     return TRUE;
 }
 
-BOOL UnkStruct_020a1d3c::func_ov000_020a30f4() {
+s32 UnkStruct_020a1d3c::func_v15() {
     return func_ov010_020e65b4() != 0;
 }
 
@@ -198,7 +199,7 @@ static inline BOOL func_ov000_020a3310_inline(u8 a) {
 // non-matching: size: mov r1, #0 at +0xa8, movne r0, #1 at +0xb8 and mov r0, #0 at +0xc0, each after a bne, vs mov r2,
 // #0 at +0x90, mov r1, r2 at +0x98 and movne r2, #1 at +0xb8; the same rows again in the second test; size 0x1a4 vs
 // 0x194
-s32 UnkStruct_020a1d3c::func_ov000_020a3310() {
+s32 UnkStruct_020a1d3c::func_v0() {
     data_ov000_020ca86c = 0;
     if (mUnk_640c == 0) {
         data_ov000_020ca8d0 = 0;

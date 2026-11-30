@@ -108,9 +108,10 @@ class UnkStruct_020f7968 : public UnkStruct_020bb3b4 {
 public:
     UnkStruct_020f7968();
     virtual ~UnkStruct_020f7968();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v3(s32 a);
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
     void func_ov128_020f7968();
     void func_ov128_020f7a80();
     void func_ov128_020f7ae4();
@@ -171,7 +172,6 @@ public:
     void func_ov128_020fa8ec();
     void func_ov128_020fa964();
     void func_ov128_020fa9a8();
-    BOOL func_ov128_020fabf0();
 
     /* 2520 */ Unk020f8fb8 mUnk_2520[1];
     /* 25e0 */ Unk020f9fd8 mUnk_25e0[3];

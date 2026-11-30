@@ -9,6 +9,7 @@
 #include "main/code_0200bed4.h"
 #include "main/code_02013c00.h"
 #include "code_02043380.h"
+#include "autoload_2/code_0204d23c.h"
 #include "code_02060f04.h"
 #include "code_0204baf0.h"
 #include "code_02046644.h"
@@ -293,51 +294,41 @@ public:
     /* 0x7d */ u8 pad_7d[3];
 };
 
-class UnkStruct_0201325c {
-public:
-    static void *operator new(unsigned long size);
-    static void operator delete(void *p);
-    UnkStruct_0201325c();
-    virtual ~UnkStruct_0201325c();
-    void func_0201325c();
-    UnkStruct_0201325c *func_0201311c();
-    UnkStruct_0201325c *func_0201313c();
-
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ u32 mUnk_08;
-    /* 0x0c */ u16 mUnk_0c;
-    /* 0x0e */ u8 pad_00e;
-    /* 0x0f */ u8 mUnk_0f;
-    /* 0x10 */ u8 pad_010[0x3];
-    /* 0x13 */ u8 mUnk_13;
-    /* 0x14 */ u8 pad_014[0x48];
-};
-
 class UnkStruct_0203bce0 : public UnkStruct_0201325c {
 public:
     UnkStruct_0203bce0() {}
     virtual ~UnkStruct_0203bce0() {}
+    virtual void func_v2(s32 a);
 };
 
 class UnkStruct_020137b8 : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020137b8();
     virtual ~UnkStruct_020137b8();
+    virtual s32 func_v1();
+    virtual void func_v2(s32 a);
+    virtual s32 func_v4();
+    virtual void func_v5(s32 a);
+    virtual s32 func_v7();
+    virtual void func_v8(s32 a);
+    virtual s32 func_v10();
+    virtual void func_v11(s32 a);
+
+    /* 5c */ u32 mUnk_5c;
+    /* 60 */ u32 mUnk_60;
 };
 
 class UnkStruct_020031f0 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020031f0() {}
     virtual ~UnkStruct_020031f0();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     void func_02003250(s32 a);
-    BOOL func_020032a4();
-    BOOL func_020032ac();
-    BOOL func_020032c8();
-    BOOL func_020034c4();
     void func_02003580();
 
-    /* 0x5c */ s32 mUnk_5c;
-    /* 0x60 */ s32 mUnk_60;
     /* 0x64 */ UnkStruct_02003878 mUnk_64;
     /* 0xe4 */ UnkStruct_02010b34 mUnk_e4;
     /* 0xfc */ s32 mUnk_fc;

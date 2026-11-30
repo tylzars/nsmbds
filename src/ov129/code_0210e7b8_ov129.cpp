@@ -63,7 +63,7 @@ void UnkStruct_0210d5cc::func_ov129_0210ea48() {
     func_ov129_020b8c9c(128, 96, v1, -1, -1, 0x800, 0, 0);
 }
 
-s32 UnkStruct_0210d5cc::func_vd9() {
+s32 UnkStruct_0210d5cc::func_v9() {
     mUnk_c0.func_ov129_020c06dc();
     for (s32 i = 0; i < data_02088804; i++) {
         for (s32 j = 0; j < 3; j++) {
@@ -105,7 +105,7 @@ s32 UnkStruct_0210d5cc::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_0210d5cc::func_vd6() {
+s32 UnkStruct_0210d5cc::func_v6() {
     mUnk_149c.func_ov130_021259e8();
     mUnk_14d4.func_ov130_021259e8();
     func_ov129_0210da30();
@@ -128,7 +128,7 @@ s32 UnkStruct_0210d5cc::func_vd6() {
 
 // non-matching: sched: ldr r2, [r0] before mvn r1, #0 at the func_v19 call vs mvn r1, #0 before ldr r2, [r0]; 2 words
 // differ (first +0x2c0)
-BOOL UnkStruct_0210d5cc::func_ov129_0210eea4() {
+s32 UnkStruct_0210d5cc::func_v0() {
     func_ov127_02099af0(64);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;

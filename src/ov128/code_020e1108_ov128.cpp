@@ -1,6 +1,7 @@
 #include "ov128/code_020e1108_ov128.h"
+#include "ov128/code_020db970_ov128.h"
 
-BOOL UnkStruct_020e1544::func_ov128_020e1108() {
+s32 UnkStruct_020e1544::func_v0() {
     void *a;
     void *b;
     void *c;

@@ -292,7 +292,7 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             }
             data_ov000_020ca8c0 |= 1 << mUnk_756;
             if (func_020202a0() == 2) {
-                ((UnkStruct_020986e0 *) func_02020608(mUnk_756 ^ 1))->func_ov000_0209d43c();
+                ((UnkStruct_020986e0 *) func_02020608(mUnk_756 ^ 1))->func_v45();
             }
             data_ov000_020ca298 = mUnk_756;
             mUnk_3e6 = 1;

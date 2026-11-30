@@ -1,4 +1,5 @@
 #include "ov128/code_020d0940_ov128.h"
+#include "ov128/unk_types.h"
 
 void UnkStruct_020ce2dc::func_ov128_020d0940() {
     for (s32 i = 0; i < 40; i++) {
@@ -45,7 +46,7 @@ void UnkStruct_020ce2dc::func_ov128_020d0a74() {
 
 void UnkStruct_020ce2dc::func_ov128_020d0aac() {}
 
-void UnkStruct_020ce2dc::func_v3(s32 a) {
+void UnkStruct_020ce2dc::func_v19(s32 a) {
     if (mUnk_315c != 0) {
         mUnk_315b++;
     } else {
@@ -62,7 +63,7 @@ void UnkStruct_020ce2dc::func_v3(s32 a) {
     mUnk_3144 = 0;
 }
 
-BOOL UnkStruct_020ce2dc::func_vd9() {
+s32 UnkStruct_020ce2dc::func_v9() {
     func_ov128_020cf230();
     func_ov128_020cf2d4();
     func_ov128_020cee80();
@@ -75,7 +76,7 @@ BOOL UnkStruct_020ce2dc::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020ce2dc::func_vd6() {
+s32 UnkStruct_020ce2dc::func_v6() {
     (this->*data_ov128_02105cbc[mUnk_3144])();
     func_ov128_020cedcc();
     func_ov128_020ce8ec();
@@ -85,7 +86,7 @@ BOOL UnkStruct_020ce2dc::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020ce2dc::func_ov128_020d0be8() {
+s32 UnkStruct_020ce2dc::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT &= ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;

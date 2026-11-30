@@ -1,4 +1,5 @@
 #include "ov048/code_02147c68_ov048.h"
+#include "ov048/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -7,7 +8,7 @@ UnkStruct_02148a5c::~UnkStruct_02148a5c() {}
 // non-matching: frame, regs, order: v5 in r8, not r4; the loop holds &v2 in r5, &v3 in r4, 3 in r6 and 0 in r7, not r6,
 // r5, r7 and r8; ldr r3, [pc] with mov r2, #4096 before the str r3, [sp, #28] stores, not ldr r2, [pc] with mov r1,
 // #4096; 29 words differ (first +0x30)
-BOOL UnkStruct_02148a5c::func_v9() {
+s32 UnkStruct_02148a5c::func_v9() {
     u16 v1 = mUnk_4d6;
     if (mUnk_3d2 != 0 && v1 == 0) {
         v1 = v1 + 16;
@@ -48,7 +49,7 @@ BOOL UnkStruct_02148a5c::func_v20() {
     return 1;
 }
 
-BOOL UnkStruct_02148a5c::func_ov048_02147f10() {
+s32 UnkStruct_02148a5c::func_v0() {
     mUnk_5c.mUnk_0c = 0x180000;
     mUnk_478 = mUnk_5c.mUnk_08;
     mUnk_4c8 = 0;

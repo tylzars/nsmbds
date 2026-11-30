@@ -1,4 +1,5 @@
 #include "ov000/code_020c0140.h"
+#include "ov011/code_0212b160.h"
 
 static inline BOOL func_020c01f4_inline1(s32 a) {
     return data_0208b4f0[a] != 0 && data_0208b4ec[a] != 0;
@@ -132,7 +133,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         return;
     }
     v3 = func_02020608(b);
-    if (func_ov000_020be144(b) == 0 || ((UnkStruct_020a11a8 *) v3)->func_v64() == 0) {
+    if (func_ov000_020be144(b) == 0 || ((UnkStruct_0212c2e4 *) v3)->func_v64() == 0) {
         if (func_020c01f4_inline1(b) == 0) {
             return;
         }

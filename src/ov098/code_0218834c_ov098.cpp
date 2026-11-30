@@ -6,7 +6,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0218972c::func_v9() {
+s32 UnkStruct_0218972c::func_v9() {
     UnkStruct_02039208 v1;
     v1.mUnk_04 = mUnk_3f4.mUnk_20.mUnk_04;
     v1.mUnk_08 = mUnk_3f4.mUnk_20.mUnk_08 - 0x5000;
@@ -31,14 +31,14 @@ BOOL UnkStruct_0218972c::func_v9() {
 
 void UnkStruct_0218972c::func_v12() {}
 
-BOOL UnkStruct_0218972c::func_v3() {
+s32 UnkStruct_0218972c::func_v3() {
     mUnk_3f4.func_0201c01c();
     mUnk_69c[0].func_0201c01c();
     mUnk_69c[1].func_0201c01c();
     return TRUE;
 }
 
-BOOL UnkStruct_0218972c::func_v15() {
+s32 UnkStruct_0218972c::func_v15() {
     if (mUnk_60c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5c3), 0, 0) == 0) {
         return FALSE;
     }

@@ -137,12 +137,12 @@ BOOL Unk02020608::func_ov010_02108e10() {
     return 0;
 }
 
-void UnkStruct_021284e8::func_0201ff70(s32 a) {
+void UnkStruct_021284e8::func_v19(s32 a) {
     mUnk_5c.mUnk_04 += a;
     ((Unk02020608 *) this)->func_ov010_02108e10();
 }
 
-void UnkStruct_021284e8::func_0201ff68(s32 a) {
+void UnkStruct_021284e8::func_v18(s32 a) {
     mUnk_5c.mUnk_04 = a;
     ((Unk02020608 *) this)->func_ov010_02108e10();
 }

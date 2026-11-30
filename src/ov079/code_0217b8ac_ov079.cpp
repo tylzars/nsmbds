@@ -20,7 +20,7 @@ void UnkStruct_0217bac8::func_ov079_0217b910() {
         return;
     }
     mUnk_3ee = mUnk_2bd;
-    UnkStruct_020986e0::func_ov000_0209d568();
+    UnkStruct_020986e0::func_v44();
     mUnk_bc = -0x100;
     mUnk_e4 = -0x1000;
     mUnk_d0 = data_ov079_0217c0ec[mUnk_2bd ^ 1];

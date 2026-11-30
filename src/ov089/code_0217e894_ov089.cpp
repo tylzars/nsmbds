@@ -7,12 +7,13 @@
 #include "main/code_02012638.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
+#include "ov089/unk_types.h"
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 UnkStruct_0217fd20::~UnkStruct_0217fd20() {}
 
-BOOL UnkStruct_0217fd20::func_ov089_0217eccc() {
+s32 UnkStruct_0217fd20::func_v0() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
@@ -64,7 +65,7 @@ BOOL UnkStruct_0217fd20::func_ov089_0217eccc() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217fd20::func_v3() {
+s32 UnkStruct_0217fd20::func_v3() {
     mUnk_420.func_ov000_020ab350();
     mUnk_564.func_0201c01c();
     mUnk_5d4.func_0201c01c();
@@ -72,7 +73,7 @@ BOOL UnkStruct_0217fd20::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217fd20::func_v9() {
+s32 UnkStruct_0217fd20::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
@@ -85,7 +86,7 @@ BOOL UnkStruct_0217fd20::func_v9() {
 
 void UnkStruct_0217fd20::func_v12() {}
 
-void UnkStruct_0217fd20::func_ov000_0209d9fc() {}
+void UnkStruct_0217fd20::func_v31() {}
 
 // non-matching: size: no str r0, [sp, #4] after the ldr r0, [r4, #8] before the lsrs r0, r0, #28; size 0xfc vs 0x100
 BOOL UnkStruct_0217fd20::func_v20() {
@@ -121,7 +122,7 @@ void UnkStruct_0217fd20::func_ov089_0217eea0() {
     mUnk_644.func_0201c080();
 }
 
-BOOL UnkStruct_0217fd20::func_v15() {
+s32 UnkStruct_0217fd20::func_v15() {
     void *v1 = func_02009cb4(0x5f9);
     void *v2 = func_02009cb4(0x5f8);
     if (mUnk_48c.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {

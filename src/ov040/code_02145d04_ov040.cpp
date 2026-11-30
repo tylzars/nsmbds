@@ -1,4 +1,5 @@
 #include "ov040/code_02145d04_ov040.h"
+#include "ov040/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -127,7 +128,7 @@ BOOL UnkStruct_021469c4::func_ov040_02146118() {
     return FALSE;
 }
 
-void UnkStruct_021469c4::func_ov000_0209d988() {
+s32 UnkStruct_021469c4::func_v41() {
     mUnk_d4 = 0x2000;
 }
 
@@ -164,7 +165,7 @@ UnkStruct_021469c4 *func_ov040_021462ec(void) {
 
 UnkStruct_02146aec::~UnkStruct_02146aec() {}
 
-BOOL UnkStruct_02146aec::func_ov040_02146424() {
+s32 UnkStruct_02146aec::func_v0() {
     mUnk_3e6 = 1;
     mUnk_3b4 = 1;
     return TRUE;

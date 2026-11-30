@@ -13,14 +13,14 @@ void func_ov054_021646e0(s32 a, s32 b) {
     data_ov054_0217199c.func_ov054_0216621c(a, b);
 }
 
-BOOL UnkStruct_021702c8::func_v7() {
+s32 UnkStruct_021702c8::func_v7() {
     if (func_ov000_0209adb0(2) == 1) {
         return 0;
     }
-    return func_ov000_0209dab8();
+    return UnkStruct_020986e0::func_v7();
 }
 
-BOOL UnkStruct_021702c8::func_v9() {
+s32 UnkStruct_021702c8::func_v9() {
     func_ov054_02164744();
     func_ov054_02165e68();
     return 1;

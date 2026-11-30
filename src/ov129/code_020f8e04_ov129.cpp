@@ -144,7 +144,7 @@ void UnkStruct_020f53e4::func_v19(s32 a) {
     func_ov129_020f90c4();
 }
 
-s32 UnkStruct_020f53e4::func_vd9() {
+s32 UnkStruct_020f53e4::func_v9() {
     func_ov129_020f5444();
     func_ov129_020f7a9c();
     if ((u32) (mUnk_14c4 - 2) <= 1) {
@@ -158,7 +158,7 @@ s32 UnkStruct_020f53e4::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020f53e4::func_vd6() {
+s32 UnkStruct_020f53e4::func_v6() {
     switch (mUnk_14c4) {
         case 0:
             func_ov129_020f616c();
@@ -223,7 +223,7 @@ s32 UnkStruct_020f53e4::func_vd6() {
 
 // non-matching: regs, sched: add r8, r8, #1 comes before add sl, sl, #1 and add r6, r6, #2 at +0x190, not after them;
 // at the end the pointer is in r0, 1 in r3 and 16 in r2, not r1, r0 and r3; 17 words differ (first +0x190)
-void UnkStruct_020f53e4::func_ov129_020f942c() {
+s32 UnkStruct_020f53e4::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;

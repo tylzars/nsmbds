@@ -66,12 +66,12 @@ typedef void (UnkStruct_021087ac::*Unk021087acFn)();
 
 class UnkStruct_021087ac : public UnkStruct_020b9ce0 {
 public:
-    BOOL func_ov129_0210cde8();
     void func_ov129_0210d2fc();
     virtual ~UnkStruct_021087ac();
-    virtual s32 func_vd3();
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);
     virtual s32 func_v24();

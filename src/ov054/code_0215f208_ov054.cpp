@@ -13,14 +13,6 @@ Unk021718b8 data_ov054_021718b8[5] = {
 Unk0215fe4cFn data_ov054_021718a8[2] = {(Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f6d8,
                                         (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400};
 
-inline UnkStruct_0204d23c::UnkStruct_0204d23c() {
-    ((Unk0204d2ac *) this)->func_0204d2ac();
-}
-
-inline UnkStruct_0204d23c::~UnkStruct_0204d23c() {
-    ((Unk0204d2ac *) this)->func_0204d23c();
-}
-
 static inline BOOL func_ov054_0215f7e4_inline(Unk02020608 *a) {
     return a->mUnk_7a9 == 5;
 }

@@ -50,7 +50,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
                 func_ov000_020a4658(&mUnk_120);
             }
             if (mUnk_450 == 0) {
-                ((Unk0204ccec *) this)->func_0204d08c();
+                ((UnkStruct_0201325c *) this)->func_0204d08c();
                 return 1;
             }
         }

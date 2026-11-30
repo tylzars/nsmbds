@@ -9,12 +9,13 @@
 #include "main/code_0201da28.h"
 #include "main/code_02021d78.h"
 #include "main/code_02003bf8.h"
+#include "ov118/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0218fc44::~UnkStruct_0218fc44() {}
 
-BOOL UnkStruct_0218fc44::func_v3() {
+s32 UnkStruct_0218fc44::func_v3() {
     return TRUE;
 }
 
@@ -25,7 +26,7 @@ BOOL UnkStruct_0218fc44::func_ov118_0218c88c() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_v9() {
+s32 UnkStruct_0218fc44::func_v9() {
     if (mUnk_3fd == 1) {
         UnkStruct_020391e8 v1;
         v1.mUnk_04 = 0x1000;
@@ -60,7 +61,7 @@ BOOL UnkStruct_0218fc44::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_ov118_0218ca24() {
+s32 UnkStruct_0218fc44::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }

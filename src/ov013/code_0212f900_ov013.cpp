@@ -18,7 +18,7 @@ static inline BOOL func_ov013_02130c78_inline(Unk0212f900A *a, Unk0212f900A *b) 
 
 // non-matching: size, frame: `mov ip, #1` before `ldr r1, [r4, #2528]` with the flag tested by `cmp ip, #0`, not `mov r3, #1` after
 // `cmp r2, r3` with the flag tested by `cmp r3, #0`; size 0x1b0 vs 0x1bc
-BOOL UnkStruct_021388a8::func_ov013_02130c78() {
+BOOL UnkStruct_021388a8::func_v20() {
     if (mUnk_ada != 0) {
         mUnk_ada--;
         mUnk_ada &= 3;
@@ -56,7 +56,7 @@ BOOL UnkStruct_021388a8::func_ov013_02130c78() {
     return 1;
 }
 
-BOOL UnkStruct_021388a8::func_ov013_02130c24() {
+s32 UnkStruct_021388a8::func_v9() {
     if (mUnk_9e8 == 0) {
         return 1;
     }
@@ -405,9 +405,9 @@ void UnkStruct_021388a8::func_ov013_0212fce8(UnkStruct_02039208 *a, u32 b, u32 c
     } while (p != 0);
 }
 
-void UnkStruct_021388a8::func_ov013_0212fce4() {}
+void UnkStruct_021388a8::func_v12() {}
 
-BOOL UnkStruct_021388a8::func_ov013_0212fcac() {
+s32 UnkStruct_021388a8::func_v3() {
     func_ov000_020a4658(mUnk_aec);
     func_ov000_020a4658(mUnk_b9c);
     func_ov013_0213885c(2);
@@ -457,11 +457,11 @@ void UnkStruct_0212fae0::func_ov013_0212fb14(UnkStruct_02019948 *a) {
     a[i].func_v3((Vec3 *) &s.mUnk_04);
 }
 
-void UnkStruct_021388a8::func_ov013_0212fb04() {
+void UnkStruct_021388a8::func_v31() {
     mUnk_3f4.func_02019138();
 }
 
-s32 UnkStruct_021388a8::func_ov013_0212fafc() {
+BOOL UnkStruct_021388a8::func_v21() {
     return 0;
 }
 

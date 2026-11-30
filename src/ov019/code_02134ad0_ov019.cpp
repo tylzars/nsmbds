@@ -1,6 +1,7 @@
 #include "ov019/code_02134ad0_ov019.h"
+#include "ov019/code_0212f900_ov019.h"
 
-BOOL UnkStruct_0213746c::func_ov019_02134ad0() {
+s32 UnkStruct_0213746c::func_v0() {
     if (func_v13(0xe0, data_0208b720) == 0) {
         return 0;
     }

@@ -588,11 +588,11 @@ void func_ov129_020d713c(s32 a) {
     }
 }
 
-s32 UnkStruct_020d9000::func_vd3() {
+s32 UnkStruct_020d9000::func_v3() {
     return 1;
 }
 
-s32 UnkStruct_020d9000::func_vd9() {
+s32 UnkStruct_020d9000::func_v9() {
     mUnk_160c.func_ov129_020bc9b0();
     if (mUnk_1f20 != 0) {
         func_ov129_020b9018(mUnk_1f1e, 237, 17, -1, -1);

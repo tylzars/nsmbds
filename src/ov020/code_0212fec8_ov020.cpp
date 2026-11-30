@@ -1,8 +1,9 @@
 #include "ov020/code_0212fec8_ov020.h"
+#include "ov020/unk_types.h"
 
 // non-matching: size: mUnk_834[1].mUnk_00 = 0 stores r1 vs r3; mUnk_834[0].mUnk_00 = n is str r0, [r9, #2100] after the
 // and r2 and and r1 vs add r3, r0, #0 then str r3 between them; size 0x55c vs 0x560
-BOOL UnkStruct_021330a4::func_ov020_0212fec8() {
+s32 UnkStruct_021330a4::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }

@@ -10,8 +10,9 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "registers.h"
+#include "ov128/code_020f717c_ov128.h"
 
-BOOL UnkStruct_020f7968::func_ov128_020fabf0() {
+s32 UnkStruct_020f7968::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
@@ -136,6 +137,6 @@ BOOL UnkStruct_020f7968::func_ov128_020fabf0() {
     func_ov127_020a6c28();
     func_ov127_020a6bd0(1);
     func_ov127_02099af0(32);
-    func_v3(-1);
+    func_v19(-1);
     return TRUE;
 }

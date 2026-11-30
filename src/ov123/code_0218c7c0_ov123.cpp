@@ -8,16 +8,17 @@
 #include "main/code_0200da60.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
+#include "ov123/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_ov123_0218c7c0::~UnkStruct_ov123_0218c7c0() {}
 
-void UnkStruct_ov123_0218c7c0::func_ov010_020cecc8() {
+void UnkStruct_ov123_0218c7c0::func_v68() {
     mUnk_3f4.func_020196dc(8, (Unk020196dc *) &mUnk_4c0);
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_v6() {
+s32 UnkStruct_ov123_0218c7c0::func_v6() {
     if (mUnk_512 != 0) {
         if (func_02011dd4() != 0) {
             func_02011d94(29);
@@ -30,7 +31,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_v6() {
 
 // non-matching: regs, sched: ldrb r1 [+0x51c] before ldrb r0 [+0x51a] vs ldrb r1 [+0x51a] before ldrb r0 [+0x51c]; cmp
 // r0, r1 vs cmp r1, r0; add r0, r1, #1 vs add r0, r0, #1; 4 words differ (first +0xe0)
-BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218c87c() {
+s32 UnkStruct_ov123_0218c7c0::func_v0() {
     mUnk_522 = mUnk_08 & 0xf;
     mUnk_504 = 0;
     mUnk_512 = 0;
@@ -106,7 +107,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218c87c() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov123_0218c7c0::func_v15() {
+s32 UnkStruct_ov123_0218c7c0::func_v15() {
     return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x571), func_02009cb4(0x570), 0, 0, 0) != 0;
 }
 
@@ -117,7 +118,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
         mUnk_2cc = 180;
     } else if (v1 != -1) {
         if (mUnk_2cc == 0) {
-            ((Unk0204ccec *) this)->func_0204d08c();
+            ((UnkStruct_0201325c *) this)->func_0204d08c();
             func_02011e3c(30);
             func_ov000_020a189c(2);
         }

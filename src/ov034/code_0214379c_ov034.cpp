@@ -9,7 +9,7 @@ static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0214539c::func_v15() {
+s32 UnkStruct_0214539c::func_v15() {
     void *v1 = func_02009cb4(0x4bc);
     void *v2 = func_02009cb4(0x4bb);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0) {
@@ -502,7 +502,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144800(s32 a) {
     return FALSE;
 }
 
-void UnkStruct_0214539c::func_ov000_0209cac4() {}
+void UnkStruct_0214539c::func_v56() {}
 
 BOOL UnkStruct_0214539c::func_ov034_02144980() {
     if ((mUnk_3c6[2] & 1) != 0) {

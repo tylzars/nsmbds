@@ -9,13 +9,14 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_020459ac.h"
 #include "code_01ffef50.h"
+#include "ov123/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: size: strb r1 for mUnk_4d4 before the mUnk_4dc and mUnk_4d2 stores and cmp r2, #5 before the mUnk_4d2
 // store; movge r2, r0 vs movge r2, #0; moveq r0, #1 before strbeq r0 for mUnk_4dc vs strbeq r1 with no moveq; size
 // 0x2fc vs 0x2f8
-BOOL UnkStruct_0218f564::func_ov123_0218dbc0() {
+s32 UnkStruct_0218f564::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_4db = v1 & 0xf;
     mUnk_4d7 = (v1 >> 16) & 0xf;
@@ -269,7 +270,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e414() {
         mUnk_4de = mUnk_4de + 1;
     } else if (mUnk_4de != -1) {
         if (mUnk_4dd == 0) {
-            Unk0204d2ac *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
             if (v1 != 0) {
                 mUnk_41c = (UnkStruct_ov123_0218c7c0 *) v1;
                 mUnk_4dd = 1;
@@ -391,7 +392,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e690() {
             }
             mUnk_3f4.mUnk_08 = mUnk_3f4.mUnk_04;
         } else if (mUnk_4dd == 3) {
-            Unk0204d2ac *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
             if (v1 != 0) {
                 mUnk_41c = (UnkStruct_ov123_0218c7c0 *) v1;
                 mUnk_4dd = 4;
@@ -439,7 +440,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         mUnk_4de = mUnk_4de + 1;
     } else if (mUnk_4de != -1) {
         if (mUnk_4dd == 0) {
-            Unk0204d2ac *v1 = func_0204d66c(0x86, 0);
+            UnkStruct_0201325c *v1 = func_0204d66c(0x86, 0);
             if (v1 != 0) {
                 mUnk_41c = (UnkStruct_ov123_0218c7c0 *) v1;
                 mUnk_41c->mUnk_4d0[mUnk_4db] = mUnk_4b8.mUnk_04;

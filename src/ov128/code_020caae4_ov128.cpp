@@ -1,4 +1,5 @@
 #include "ov128/code_020caae4_ov128.h"
+#include "ov128/code_020c832c_ov128.h"
 
 // non-matching: a is set by mov fp, #0 then mov r9, fp at +0x44, not mov r9, #0; the frame is sub sp, sp, #60, not
 // #52; the constants stored to sp slots before the loop are stored and reloaded in a different order; size 0x4d8 vs
@@ -428,7 +429,7 @@ void UnkStruct_020cbb38::func_v19(s32 a) {
     func_02023bbc(0, 0);
 }
 
-BOOL UnkStruct_020cbb38::func_vd9() {
+s32 UnkStruct_020cbb38::func_v9() {
     func_ov128_020c866c();
     func_ov128_020c88e8();
     func_ov128_020c86c8();
@@ -440,7 +441,7 @@ BOOL UnkStruct_020cbb38::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020cbb38::func_vd6() {
+s32 UnkStruct_020cbb38::func_v6() {
     if (mUnk_41aa != 0) {
         mUnk_41aa--;
         if ((s16) mUnk_41aa <= 0) {
@@ -454,7 +455,7 @@ BOOL UnkStruct_020cbb38::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020cbb38::func_ov128_020cb7e8() {
+s32 UnkStruct_020cbb38::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;

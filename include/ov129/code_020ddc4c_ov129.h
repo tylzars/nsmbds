@@ -42,11 +42,11 @@ class UnkStruct_020def04 : public UnkStruct_020b979c {
 public:
     UnkStruct_020def04() {
     }
-    BOOL func_ov129_020e05bc();
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
-    virtual ~UnkStruct_020def04();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
+    virtual ~UnkStruct_020def04();
     BOOL func_ov129_020df06c();
     void func_ov129_020df0ac();
     void func_ov129_020df0b0();

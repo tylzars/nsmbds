@@ -2,7 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_021270c8::func_ov010_020f5134() {
+s32 UnkStruct_021270c8::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1;
@@ -15,7 +15,7 @@ BOOL UnkStruct_021270c8::func_ov010_020f5134() {
     return 1;
 }
 
-BOOL UnkStruct_021270c8::func_ov010_020f51ac() {
+BOOL UnkStruct_021270c8::func_v20() {
     (this->*mUnk_674)(0);
     return 1;
 }

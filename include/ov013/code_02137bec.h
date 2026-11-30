@@ -24,10 +24,7 @@ public:
     /* 4e4 */ u8 pad_4e4[0x10];
 };
 
-void func_ov013_02137d30(UnkStruct_021388a8 *a, Unk02099b6c *b, UnkStruct_020986e0 *c);
 BOOL func_ov013_02138388(UnkStruct_021388a8 *a, Unk02099b6c *b, s32 c);
-void func_ov013_021383dc(UnkStruct_021388a8 *a, Unk02099b6c *b, UnkStruct_020205ec *c);
-BOOL func_ov013_021384ec(UnkStruct_021388a8 *a, Unk02099b6c *b, UnkStruct_02098c78 *c);
 BOOL func_ov013_02138724();
 BOOL func_ov013_0213875c();
 BOOL func_ov013_021387f4();

@@ -8,7 +8,7 @@ BOOL UnkStruct_0213eea8B::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213eea8B::func_ov025_0213ef1c() {
+s32 UnkStruct_0213eea8B::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -26,7 +26,7 @@ BOOL UnkStruct_0213eea8B::func_ov025_0213ef1c() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213eea8B::func_v15() {
+s32 UnkStruct_0213eea8B::func_v15() {
     void *v1 = func_02009cb4(0x5af);
     void *v2 = func_02009cb4(0x5ae);
     return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 3) != 0;

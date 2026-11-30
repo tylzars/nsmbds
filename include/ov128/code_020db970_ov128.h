@@ -284,9 +284,10 @@ extern s32 data_ov128_020fb9c0[];
 class UnkStruct_020e1544 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020e1544();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v3(s32 a);
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
     void func_ov128_020dcc0c();
     void func_ov128_020dcc94();
     void func_ov128_020dcd48();
@@ -356,7 +357,6 @@ public:
     void func_ov128_020e0c00(s32 a);
     void func_ov128_020e0c1c();
     void func_ov128_020e0d18();
-    BOOL func_ov128_020e1108();
     void func_ov128_020e15bc();
     void func_ov128_020e1628();
     void func_ov128_020e166c(s32 a);

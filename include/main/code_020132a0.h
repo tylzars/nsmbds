@@ -7,20 +7,10 @@
 #include "main/code_020018ec.h"
 #include "code_02046644.h"
 #include "itcm/code_01ffd0b0.h"
-struct Unk01ffd290;
-struct Unk0204ccec;
+class UnkStruct_0201325c;
 
-Unk0204ccec *func_02013168(u32 a, u32 b, u32 c);
+UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
 
-struct UnkStruct_02013500 {
-    /* 0x00 */ u8 pad_00[0xc];
-    /* 0x0c */ u16 mUnk_0c;
-    /* 0x0e */ u8 pad_0e[5];
-    /* 0x13 */ u8 mUnk_13;
-    /* 0x14 */ u8 pad_14[0x48];
-    /* 0x5c */ u32 mUnk_5c;
-    /* 0x60 */ u32 mUnk_60;
-};
 
 
 extern u8 data_0203bd28;
@@ -43,7 +33,6 @@ void func_ov052_02152bf0(void);
 }
 
 s32 func_02013050(void *a);
-void func_020131a8(void *a, s32 b);
 void func_02013c00(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
 s32 func_020140a0(UnkStruct_020076ac *a);
 void func_02018ac0(void);
@@ -57,14 +46,6 @@ void func_02011e3c(s32 a);
 
 u32 func_020132a0(void);
 void func_020133a4(void);
-void func_020134b8(void);
-s32 func_020134c4(UnkStruct_02013500 *a);
-void func_020134f4(void);
-s32 func_02013500(UnkStruct_02013500 *a);
-s32 func_020136c8(UnkStruct_02013500 *a, s32 b);
-s32 func_020136e8(UnkStruct_02013500 *a);
-void func_02013718(UnkStruct_02013500 *a, s32 b);
-s32 func_02013764(UnkStruct_02013500 *a);
 u8 func_02013b98(s32 a);
 s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
 s32 func_02013bd0(UnkStruct_020076ac *a);

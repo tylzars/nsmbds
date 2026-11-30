@@ -1,5 +1,6 @@
 #include "ov099/code_02185df4_ov099.h"
 #include "ov000/code_020bb6f0.h"
+#include "ov099/unk_types.h"
 
 Unk021864e4Fn data_ov099_02186614[4] = {
     &UnkStruct_021864e4::func_ov099_021860f0, &UnkStruct_021864e4::func_ov099_02186080,
@@ -89,17 +90,17 @@ BOOL UnkStruct_021864e4::func_v20() {
     return 1;
 }
 
-BOOL UnkStruct_021864e4::func_v9() {
+s32 UnkStruct_021864e4::func_v9() {
     return 1;
 }
 
 void UnkStruct_021864e4::func_v12() {}
 
-BOOL UnkStruct_021864e4::func_v3() {
+s32 UnkStruct_021864e4::func_v3() {
     return 1;
 }
 
-BOOL UnkStruct_021864e4::func_ov099_02186128() {
+s32 UnkStruct_021864e4::func_v0() {
     Unk021864e4A a = *(Unk021864e4A *) &mUnk_08;
     mUnk_2bd = a.mUnk_00 >> 28 & 1;
     mUnk_f0 = 0x1000;

@@ -1,4 +1,6 @@
 #include "ov054/code_021550b8_ov054.h"
+#include "ov054/code_02153db4_ov054.h"
+#include "ov054/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -8,7 +10,7 @@ Unk0216d168Fn data_ov054_02171758 = &UnkStruct_0216d168::func_ov054_02155520;
 // non-matching: regs, sched: mov r0, #512 and rsb r0, r0, #0 before str r0, [r4, #188] vs mov r0, #512 and rsb r1, r0,
 // #0 right after the func_ov000_020a46bc call; zero kept in r1 vs r2 for the strb, strh and str stores after it; 21
 // words differ (first +0x1f8)
-BOOL UnkStruct_0216d168::func_ov054_021550b8() {
+s32 UnkStruct_0216d168::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -73,7 +75,7 @@ BOOL UnkStruct_0216d168::func_ov054_021550b8() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_v15() {
+s32 UnkStruct_0216d168::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x563), 0, 0) != 0;
 }
 
@@ -147,7 +149,7 @@ BOOL UnkStruct_0216d168::func_v28() {
     func_ov000_02099040();
     if (func_ov000_02098fbc() != 0) {
         func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-        func_ov000_0209cd3c();
+        func_v55();
     }
     if ((mUnk_24c & 0x1f40) != 0) {
         mUnk_502 = mUnk_502 + 1;
@@ -343,11 +345,11 @@ BOOL UnkStruct_0216d168::func_ov054_02155be0() {
     return 1;
 }
 
-void UnkStruct_0216d168::func_ov000_0209cac0() {}
+void UnkStruct_0216d168::func_v57() {}
 
-void UnkStruct_0216d168::func_ov000_0209cac4() {}
+void UnkStruct_0216d168::func_v56() {}
 
-void UnkStruct_0216d168::func_ov000_0209d988() {
+s32 UnkStruct_0216d168::func_v41() {
     mUnk_d4 = 0x2000;
 }
 
@@ -425,7 +427,7 @@ UnkStruct_0216d168 *func_ov054_02155ea4(void) {
 
 UnkStruct_0216d298::~UnkStruct_0216d298() {}
 
-BOOL UnkStruct_0216d298::func_v9() {
+s32 UnkStruct_0216d298::func_v9() {
     return 1;
 }
 
@@ -435,7 +437,7 @@ BOOL UnkStruct_0216d298::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0216d298::func_ov054_02155fec() {
+s32 UnkStruct_0216d298::func_v0() {
     mUnk_410 = mUnk_08 & 0xf;
     mUnk_411 = (mUnk_08 >> 20) & 0xf;
     mUnk_414 = (mUnk_08 >> 4) & 0xf;

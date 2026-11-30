@@ -44,10 +44,10 @@ class UnkStruct_ov034_020cee34D : public UnkStruct_020986e0 {
 public:
     UnkStruct_ov034_020cee34D();
     virtual ~UnkStruct_ov034_020cee34D();
-    virtual BOOL func_v9();
-    virtual void func_ov000_0209d9fc();
-    virtual void func_ov010_020ceccc();
-    virtual void func_ov010_020cecc8();
+    virtual s32 func_v9();
+    virtual void func_v31();
+    virtual void func_v66();
+    virtual void func_v67();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ s8 mUnk_49c;
@@ -60,20 +60,22 @@ public:
     /* 4ba */ u8 pad_4ba[2];
 };
 
+class UnkStruct_02098c78;
+
 class UnkStruct_02145214 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02145214() {}
     virtual ~UnkStruct_02145214();
-    virtual BOOL func_v3();
-    virtual BOOL func_v9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
     virtual void func_v12();
-    virtual BOOL func_v15();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_ov000_0209d988();
-    virtual void func_ov000_0209cfc0();
-    virtual void func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d);
-    BOOL func_ov034_021424fc();
+    virtual s32 func_v41();
+    virtual void func_v49();
+    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     s32 func_ov034_02142138(s32 *a);
     BOOL func_ov034_02142660(s32 a);
     BOOL func_ov034_021427f0(s32 a);
@@ -97,11 +99,11 @@ class UnkStruct_0214539c : public UnkStruct_ov034_020cee34D {
 public:
     UnkStruct_0214539c() {}
     virtual ~UnkStruct_0214539c();
-    virtual BOOL func_v9();
-    virtual BOOL func_v15();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_ov000_0209cac4();
-    BOOL func_ov034_02143268();
+    virtual void func_v56();
     BOOL func_ov034_021437f4();
     BOOL func_ov034_021438b4();
     BOOL func_ov034_021439a8();

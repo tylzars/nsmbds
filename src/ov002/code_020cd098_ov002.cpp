@@ -4,28 +4,28 @@ UnkStruct_020cd2b8 *func_ov002_020cd0e8(void) {
     return new UnkStruct_020cd2b8();
 }
 
-s32 UnkStruct_020cd2b8::func_ov002_020cd0e0() {
+s32 UnkStruct_020cd2b8::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_ov002_020cd0d8() {
+s32 UnkStruct_020cd2b8::func_v15() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_ov002_020cd0ac() {
+s32 UnkStruct_020cd2b8::func_v3() {
     func_02009b64();
     u16 a = 0;
     GX_LoadBGPltt(&a, 0, 2);
     return 1;
 }
 
-void UnkStruct_020cd2b8::func_ov002_020cd0a8() {}
+void UnkStruct_020cd2b8::func_v12() {}
 
-s32 UnkStruct_020cd2b8::func_ov002_020cd0a0() {
+s32 UnkStruct_020cd2b8::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_ov002_020cd098() {
+s32 UnkStruct_020cd2b8::func_v4() {
     return 1;
 }
 

@@ -1,8 +1,9 @@
 #include "ov119/code_0218dafc_ov119.h"
+#include "ov119/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0218e194::func_ov119_0218dafc() {
+s32 UnkStruct_0218e194::func_v0() {
     UnkStruct_02039208 v1;
     s32 i;
     if (func_v13(0xa0, data_0208b720) == 0) {
@@ -74,7 +75,7 @@ s32 UnkStruct_0218e194::func_ov119_0218dde8(s32 a) {
     return -mUnk_3f4.mUnk_04->mUnk_02 << 12;
 }
 
-BOOL UnkStruct_0218e194::func_v15() {
+s32 UnkStruct_0218e194::func_v15() {
     s32 i;
     void *v1 = func_02009cb4(0x5e3);
     if (mUnk_440.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) == 0) {

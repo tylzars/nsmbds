@@ -1,6 +1,6 @@
 #include "ov008/code_020cf15c.h"
 
-s32 UnkStruct_020e67ec::func_ov008_020cf15c() {
+s32 UnkStruct_020e67ec::func_v9() {
     u8 a = data_02088bdc.mUnk_28;
     u32 b = data_02088bdc.mUnk_20;
     s32 c = data_02085a7c;

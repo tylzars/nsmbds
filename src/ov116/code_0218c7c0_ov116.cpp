@@ -14,6 +14,7 @@
 #include "code_0205a094.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
+#include "ov116/unk_types.h"
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
@@ -101,7 +102,7 @@ void func_ov116_0218cb74(void) {
 
 UnkStruct_0218efd4::~UnkStruct_0218efd4() {}
 
-BOOL UnkStruct_0218efd4::func_v9() {
+s32 UnkStruct_0218efd4::func_v9() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
@@ -130,7 +131,7 @@ BOOL UnkStruct_0218efd4::func_v20() {
 
 // non-matching: size: mov r0, #1 before str r0, [r4, #948], and strb r1, [r0, #3281] sharing add r0, r4, #4096 vs mov
 // r1, #1 after ldr r0, [pc, #164], and strb r2, [r0, #1] after add r0, r4, r0; size 0xe8 vs 0xf4
-BOOL UnkStruct_0218efd4::func_ov116_0218ce7c() {
+s32 UnkStruct_0218efd4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -392,7 +393,7 @@ void UnkStruct_0218efd4::func_ov116_0218d5dc() {
     MIi_CpuCopy32((u32 *) mUnk_1284, (u32 *) mUnk_141c, 0x198);
 }
 
-BOOL UnkStruct_0218efd4::func_v15() {
+s32 UnkStruct_0218efd4::func_v15() {
     return ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218cb44();
 }
 
@@ -407,7 +408,7 @@ UnkStruct_0218efd4 *func_ov116_0218d678(void) {
 
 UnkStruct_0218f17c::~UnkStruct_0218f17c() {}
 
-BOOL UnkStruct_0218f17c::func_ov116_0218d898() {
+s32 UnkStruct_0218f17c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -471,7 +472,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218d898() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218f17c::func_v9() {
+s32 UnkStruct_0218f17c::func_v9() {
     UnkStruct_02039208 v1(mUnk_648);
     if (mUnk_6b8 != data_ov116_0218f0e8) {
         func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);

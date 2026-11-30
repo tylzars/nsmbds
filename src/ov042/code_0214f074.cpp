@@ -7,10 +7,11 @@
 #include "ov000/code_0209dab8.h"
 #include "main/code_020119e8.h"
 #include "main/code_02005230.h"
+#include "ov042/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_021526e0::func_ov000_02098a90(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021526e0::func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     s32 r4 = mUnk_16c;
     Unk021526e0Fn f = data_ov042_021525d8;
     BOOL e = mUnk_5bc == f;
@@ -47,12 +48,12 @@ BOOL UnkStruct_021526e0::func_v20() {
     func_ov042_021514e4();
     if (func_ov000_02098fbc() != 0) {
         func_ov000_0209ab90(1, 0, 0x18000, 0);
-        func_ov000_0209cd3c();
+        func_v55();
         return 1;
     }
     if (mUnk_628 == 1) {
         if (func_ov000_0209917c(&mUnk_5c) != 0) {
-            func_ov000_0209cd3c();
+            func_v55();
             return 1;
         }
         v1.mUnk_04 = mUnk_5c.mUnk_04;
@@ -74,7 +75,7 @@ BOOL UnkStruct_021526e0::func_v20() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::func_ov042_0214f384() {
+s32 UnkStruct_021526e0::func_v0() {
     if (mUnk_0c == 0x7b) {
         mUnk_628 = 4;
     } else {
@@ -318,7 +319,7 @@ BOOL UnkStruct_021526e0::func_ov042_0214fc28() {
             u32 t = data_ov000_020ca2c0;
             if (((t & 10) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
                 ((t & 20) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
-                func_ov000_02098f7c();
+                func_v53();
                 return 1;
             }
             mUnk_d4 = 0;
@@ -369,7 +370,7 @@ BOOL UnkStruct_021526e0::func_ov042_0214fc28() {
 }
 
 void UnkStruct_021526e0::func_v33() {
-    func_ov000_0209faac();
+    UnkStruct_020986e0::func_v33();
     mUnk_5f0 = mUnk_5f0 & ~0x2500000;
     mUnk_5fc = mUnk_5fc & ~0x100000;
     mUnk_608 = mUnk_608 & ~0x2500000;
@@ -377,7 +378,7 @@ void UnkStruct_021526e0::func_v33() {
 }
 
 void UnkStruct_021526e0::func_v32() {
-    func_ov000_0209faf4();
+    UnkStruct_020986e0::func_v32();
     mUnk_5f0 = mUnk_5f0 | 0x2500000;
     mUnk_5fc = mUnk_5fc | 0x100000;
     mUnk_608 = mUnk_608 | 0x2500000;
@@ -398,7 +399,7 @@ BOOL UnkStruct_021526e0::func_v26() {
             func_ov000_020a4658(&mUnk_120);
             func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
             func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
-            func_ov000_0209c9d0(0, 0x3000, -0x300, 0);
+            func_v62(0, 0x3000, -0x300, 0);
             return 1;
         }
         func_v36();
@@ -410,16 +411,16 @@ BOOL UnkStruct_021526e0::func_v26() {
         func_ov042_02151548(data_ov042_02152600);
         return 1;
     }
-    return func_ov000_0209fb3c();
+    return UnkStruct_020986e0::func_v26();
 }
 
 void UnkStruct_021526e0::func_v36() {
-    func_ov000_020a00ac();
+    UnkStruct_020986e0::func_v36();
     mUnk_618 = 0;
 }
 
 void UnkStruct_021526e0::func_v35() {
-    func_ov000_020a012c();
+    UnkStruct_020986e0::func_v35();
     if ((u32) mUnk_61c > 0x60) {
         mUnk_618 = mUnk_61c;
     }
@@ -430,7 +431,7 @@ void UnkStruct_021526e0::func_v35() {
 }
 
 void UnkStruct_021526e0::func_v39() {
-    func_ov000_0209f354();
+    UnkStruct_020986e0::func_v39();
     mUnk_5f0 = mUnk_5f0 & ~0x2700000;
     mUnk_5fc = mUnk_5fc & ~0x300000;
     mUnk_608 = mUnk_608 & ~0x2700000;
@@ -444,7 +445,7 @@ void UnkStruct_021526e0::func_v39() {
 }
 
 void UnkStruct_021526e0::func_v38() {
-    func_ov000_0209f3d8();
+    UnkStruct_020986e0::func_v38();
     mUnk_5f0 = mUnk_5f0 | 0x2700000;
     mUnk_5fc = mUnk_5fc | 0x300000;
     mUnk_608 = mUnk_608 | 0x2700000;
@@ -461,7 +462,7 @@ void UnkStruct_021526e0::func_v38() {
 }
 
 BOOL UnkStruct_021526e0::func_v30() {
-    func_ov000_0209f0e4();
+    UnkStruct_020986e0::func_v30();
     if (func_ov000_020a6e70(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + 0x6000, 0, -1) != 0) {
         func_v39();
         mUnk_340 = 0;
@@ -481,7 +482,7 @@ BOOL UnkStruct_021526e0::func_v30() {
 
 // non-matching: order: ldr r1, [pc, #20] before str r0, [r4, #832] vs after it; 2 words differ (first +0x44)
 BOOL UnkStruct_021526e0::func_v28() {
-    func_ov000_0209f824();
+    UnkStruct_020986e0::func_v28();
     if (func_ov000_020a6e70(mUnk_5c.mUnk_04, mUnk_5c.mUnk_08 + 0x6000, 0, -1) == 0) {
         return 1;
     }

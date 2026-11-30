@@ -10,6 +10,7 @@
 #include "main/code_02021d78.h"
 #include "code_0204430c.h"
 #include "code_02043380.h"
+#include "ov101/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -139,7 +140,7 @@ BOOL UnkStruct_02186a00::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_02186a00::func_v9() {
+s32 UnkStruct_02186a00::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_550;
     func_ov000_020a04c0(&v1, &v2, 0);
@@ -169,7 +170,7 @@ BOOL UnkStruct_02186a00::func_v9() {
     return TRUE;
 }
 
-BOOL UnkStruct_02186a00::func_ov101_0218665c() {
+s32 UnkStruct_02186a00::func_v0() {
     s8 v1 = mUnk_5f1;
     if (func_v13(0x60, data_0208b720) == 0) {
         return FALSE;
@@ -208,7 +209,7 @@ BOOL UnkStruct_02186a00::func_ov101_0218665c() {
     return TRUE;
 }
 
-BOOL UnkStruct_02186a00::func_v15() {
+s32 UnkStruct_02186a00::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4e3), 0, 0) == 0) {
         return FALSE;
     }

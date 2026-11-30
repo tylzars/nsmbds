@@ -7,6 +7,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200bed4.h"
+#include "ov097/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -97,7 +98,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
     } while (v6 != 0);
 }
 
-BOOL UnkStruct_02188984::func_v15() {
+s32 UnkStruct_02188984::func_v15() {
     return mUnk_400.func_ov097_02186bbc();
 }
 
@@ -169,12 +170,12 @@ void func_ov097_02187810(void) {
 
 UnkStruct_02188aac::~UnkStruct_02188aac() {}
 
-BOOL UnkStruct_02188aac::func_v3() {
+s32 UnkStruct_02188aac::func_v3() {
     mUnk_4a8.func_0201a3e4();
     return TRUE;
 }
 
-BOOL UnkStruct_02188aac::func_v9() {
+s32 UnkStruct_02188aac::func_v9() {
     {
         UnkStruct_02039208 v1(mUnk_5c);
         v1.mUnk_04 = v1.mUnk_04 & -0x1000;
@@ -230,7 +231,7 @@ BOOL UnkStruct_02188aac::func_v20() {
 
 // non-matching: regs: this in r5 vs r4, v1 in r4 vs r6, v3 in r8 vs r7, v4 in r6 vs r5, v5 in r7 vs r8, v6 in r8 vs r7,
 // the asr #12 result before strh [r2, #152] in r7 vs r8; 54 words differ (first +0x1c)
-BOOL UnkStruct_02188aac::func_ov097_02187c74() {
+s32 UnkStruct_02188aac::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }
@@ -462,7 +463,7 @@ void UnkStruct_02188aac::func_ov097_02188460(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-BOOL UnkStruct_02188aac::func_v15() {
+s32 UnkStruct_02188aac::func_v15() {
     void *v1 = func_02009cb4(0x5fd);
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) == 0) {
         return FALSE;

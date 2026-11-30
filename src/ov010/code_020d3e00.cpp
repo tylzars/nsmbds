@@ -1,4 +1,5 @@
 #include "ov010/code_020d3e00.h"
+#include "ov010/code_020d0288.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -13,7 +14,7 @@ void UnkStruct_020d0be4::func_ov010_020d3e00() {
     func_02022b64(0x77, &a);
     func_02022b64(0x78, &a);
     func_02012398(0x7c, (Unk02012038 *) &mUnk_5c);
-    ((Unk0204ccec *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
 // non-matching: sub sp, sp, #8 at entry and add sp, sp, #8 before the return, not sub sp, sp, #24 and add sp, sp, #24;
@@ -380,7 +381,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
                         func_ov000_0209ab04(8, v2);
                     }
                 }
-                ((Unk0204ccec *) this)->func_0204d08c();
+                ((UnkStruct_0201325c *) this)->func_0204d08c();
                 return 1;
             }
         }
@@ -495,7 +496,7 @@ void UnkStruct_020d0be4::func_ov010_020d4d1c() {
         return;
     }
     if (mUnk_5b2 == 0) {
-        ((Unk0204ccec *) this)->func_0204d08c();
+        ((UnkStruct_0201325c *) this)->func_0204d08c();
         return;
     }
     if (mUnk_5b4 != 0) {
@@ -520,7 +521,7 @@ void UnkStruct_020d0be4::func_ov010_020d4db4() {
     mUnk_5b6 = 0;
 }
 
-void UnkStruct_020d0be4::func_ov010_020d4de8() {
+s32 UnkStruct_020d0be4::func_v41() {
     if (mUnk_5ac != 0) {
         return;
     }

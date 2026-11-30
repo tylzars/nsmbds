@@ -66,12 +66,12 @@ class UnkStruct_020db350 : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020db350() {}
     virtual ~UnkStruct_020db350();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v3(s32 a);
-    virtual BOOL func_v4(s32 a);
-    virtual void func_v5();
-    BOOL func_ov128_020db23c();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
+    virtual BOOL func_v20(s32 a);
+    virtual BOOL func_v21();
     void func_ov128_020da4c0();
     void func_ov128_020da578();
     void func_ov128_020da6bc();

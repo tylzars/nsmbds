@@ -1,8 +1,9 @@
 #include "ov054/code_02169d88_ov054.h"
+#include "ov054/unk_types.h"
 
 // non-matching: size: movne r4, #1 after the func_ov010_020cdc4c call and movne r4, ip after the cmpeq r1, r3 vs addne
 // r0, r4, #1 followed by andne r4, r0, #255 at each; size 0x48c vs 0x494
-BOOL UnkStruct_02169a28::func_ov054_02169d88() {
+s32 UnkStruct_02169a28::func_v0() {
     mUnk_5a0 = 0;
     mUnk_598 = 0;
     mUnk_5c0 = 2;

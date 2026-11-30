@@ -1,9 +1,10 @@
 #include "ov128/code_020f1c60_ov128.h"
+#include "ov128/code_020ee5b0_ov128.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_020ee5b0::func_v8() {
-    if (func_v12() == 0) {
+s32 UnkStruct_020ee5b0::func_v24() {
+    if (func_v28() == 0) {
         if (mUnk_6f14 == 0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             func_02023b94(0, mUnk_5c20.mUnk_08 >> 12);
@@ -26,25 +27,25 @@ BOOL UnkStruct_020ee5b0::func_v8() {
             reg_G2S_DB_BG3OFS = (mUnk_5c20.mUnk_08 >> 12) << 16 & 0x1ff0000;
         }
     }
-    return UnkStruct_020bb3b4::func_v8() != 0;
+    return UnkStruct_020bb3b4::func_v24() != 0;
 }
 
-BOOL UnkStruct_020ee5b0::func_v9() {
-    return UnkStruct_020bb3b4::func_v9() != 0;
+s32 UnkStruct_020ee5b0::func_v25() {
+    return UnkStruct_020bb3b4::func_v25() != 0;
 }
 
-BOOL UnkStruct_020ee5b0::func_v7() {
-    return UnkStruct_020bb3b4::func_v7() != 0;
+s32 UnkStruct_020ee5b0::func_v23() {
+    return UnkStruct_020bb3b4::func_v23() != 0;
 }
 
-BOOL UnkStruct_020ee5b0::func_vd3() {
+s32 UnkStruct_020ee5b0::func_v3() {
     if (mUnk_5d0c != 0) {
         func_0204430c(&mUnk_5c74);
     }
     return 1;
 }
 
-void UnkStruct_020ee5b0::func_v3(s32 a) {
+void UnkStruct_020ee5b0::func_v19(s32 a) {
     func_ov128_020b949c(0);
     func_ov128_020f075c();
     if (a != 19) {
@@ -54,7 +55,7 @@ void UnkStruct_020ee5b0::func_v3(s32 a) {
     func_ov128_020efa74();
 }
 
-BOOL UnkStruct_020ee5b0::func_ov128_020f1f10() {
+s32 UnkStruct_020ee5b0::func_v0() {
     func_02006674(1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mUnk_6f14 = 1;

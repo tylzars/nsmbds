@@ -12,11 +12,12 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
+#include "ov088/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_02182454::func_ov088_0218061c() {
-    if (func_ov010_020db45c((UnkStruct_02132378 *) this) == 0) {
+s32 UnkStruct_02182454::func_v0() {
+    if (UnkStruct_021257d0::func_v0() == 0) {
         return FALSE;
     }
     mUnk_bc = 0;

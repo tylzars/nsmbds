@@ -328,7 +328,7 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
 
 void UnkStruct_02123cc0::func_ov010_020ce428() {}
 
-s32 UnkStruct_02123cc0::func_ov010_020ce42c() {
+s32 UnkStruct_02123cc0::func_v6() {
     func_01ff9010();
     data_02085ab4 = data_ov000_020cae1c[data_02085a7c];
     func_ov010_020cdf78();
@@ -339,7 +339,7 @@ static inline Vec3 *func_ov010_020ce46c_inline(UnkStruct_02039208 *p) {
     return p != 0 ? (Vec3 *) ((u8 *) p + 4) : (Vec3 *) p;
 }
 
-s32 UnkStruct_02123cc0::func_ov010_020ce46c() {
+s32 UnkStruct_02123cc0::func_v9() {
     func_01ff9010();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mUnk_dc), func_ov010_020ce46c_inline(&mUnk_ec),
                 func_ov010_020ce46c_inline(&mUnk_cc), 1, &mUnk_9c);
@@ -356,7 +356,7 @@ s32 UnkStruct_02123cc0::func_ov010_020ce46c() {
 
 // non-matching: the func_ov010_020ce42c virtual call is ldr r1, [r1, #32], not ldr r1, [r1, #24]; 1 word differs (first
 // +0xa0)
-s32 UnkStruct_02123cc0::func_ov010_020ce540() {
+s32 UnkStruct_02123cc0::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
     mUnk_ec.mUnk_04 = 0;
@@ -371,7 +371,7 @@ s32 UnkStruct_02123cc0::func_ov010_020ce540() {
     func_ov010_020cdfec(0);
     data_02085a74 = 1;
     data_02085a78 = 0;
-    func_ov010_020ce42c();
+    func_v6();
     return 1;
 }
 
@@ -394,12 +394,12 @@ UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
 UnkStruct_020ce794::~UnkStruct_020ce794() {}
 
-s32 UnkStruct_020ce794::func_ov010_020ce7dc() {
+s32 UnkStruct_020ce794::func_v6() {
     func_01ffded0();
     return 1;
 }
 
-s32 UnkStruct_020ce794::func_ov010_020ce7f4() {
+s32 UnkStruct_020ce794::func_v9() {
     func_ov010_020e6524();
     func_01ff9010();
     return 1;
@@ -412,7 +412,7 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
 // non-matching: str r1, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r1, not after them with the
 // loads into r3, r2 and r2; ldr r1, [r4] before the first virtual call and after mov r0, r4 before the last, not ldr
 // r1, [r0]; 9 words differ (first +0x30)
-BOOL UnkStruct_020ce83c::func_ov010_020ce92c() {
+s32 UnkStruct_020ce83c::func_v9() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
     a.mUnk_08 = mUnk_5c.mUnk_08;
@@ -445,17 +445,17 @@ BOOL UnkStruct_020ce83c::func_ov010_020ce92c() {
     return 1;
 }
 
-void UnkStruct_020ce83c::func_ov010_020ceac0() {}
+void UnkStruct_020ce83c::func_v68() {}
 
-void UnkStruct_020ce83c::func_ov010_020ceac4() {}
+void UnkStruct_020ce83c::func_v67() {}
 
-void UnkStruct_020cee34::func_ov010_020ceac8() {
+void UnkStruct_020cee34::func_v31() {
     mUnk_3f4.mUnk_90.func_0201feb8();
 }
 
 // non-matching: str r0, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r0, not after them with the
 // loads into r2, r1 and r1; 7 words differ (first +0x30)
-BOOL UnkStruct_020cee34::func_ov010_020ceae0() {
+s32 UnkStruct_020cee34::func_v9() {
     UnkStruct_02039208 a;
     a.mUnk_04 = mUnk_5c.mUnk_04;
     a.mUnk_08 = mUnk_5c.mUnk_08;
@@ -467,7 +467,7 @@ BOOL UnkStruct_020cee34::func_ov010_020ceae0() {
     if (mUnk_3d2 != 0) {
         b.mUnk_06 = mUnk_49e;
     }
-    func_ov010_020ceccc();
+    func_v67();
     if (mUnk_4b9 != 0xff) {
         func_02059ed0((Unk0205a094 *) mUnk_3f4.mUnk_58, mUnk_4b9);
     }
@@ -493,10 +493,10 @@ BOOL UnkStruct_020cee34::func_ov010_020ceae0() {
     } else {
         mUnk_3f4.func_v3((Vec3 *) &mUnk_35c.mUnk_04);
     }
-    func_ov010_020cecc8();
+    func_v68();
     return 1;
 }
 
-void UnkStruct_020cee34::func_ov010_020cecc8() {}
+void UnkStruct_020cee34::func_v68() {}
 
-void UnkStruct_020cee34::func_ov010_020ceccc() {}
+void UnkStruct_020cee34::func_v67() {}

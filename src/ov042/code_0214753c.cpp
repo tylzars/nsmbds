@@ -4,7 +4,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_02151d88::func_v9() {
+s32 UnkStruct_02151d88::func_v9() {
     UnkStruct_020391f8 a = mUnk_9c;
     UnkStruct_02039208 b;
     b.mUnk_04 = mUnk_5c.mUnk_04;

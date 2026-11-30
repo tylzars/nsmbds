@@ -19,10 +19,10 @@ public:
     UnkStruct_02125368() {
     }
     virtual ~UnkStruct_02125368();
-    virtual BOOL func_ov010_020da0e4();
-    virtual BOOL func_ov010_020d9fe4();
-    virtual BOOL func_ov010_020da300();
-    virtual BOOL func_ov010_020da000();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
     void func_ov010_020da338(NNSG3dSbcCallBackFunc a);
     void func_ov010_020da3c0(void *a);
     BOOL func_ov010_020da3c8();

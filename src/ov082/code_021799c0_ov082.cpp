@@ -13,6 +13,7 @@
 #include "code_02043380.h"
 #include "code_020459ac.h"
 #include "code_0205a094.h"
+#include "ov082/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -26,9 +27,9 @@ static inline BOOL func_ov082_02179f7c_inline2(s32 a) {
 
 UnkStruct_0217b93c::~UnkStruct_0217b93c() {}
 
-void UnkStruct_0217b93c::func_ov000_0209c9d0(s32 a, s32 b, s32 c, u8 d) {
+void UnkStruct_0217b93c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     s16 v1 = mUnk_9c.mUnk_06;
-    UnkStruct_020986e0::func_ov000_0209c9d0(a, b, c, d);
+    UnkStruct_020986e0::func_v62(a, b, c, d);
     mUnk_9c.mUnk_06 = v1;
 }
 
@@ -47,7 +48,7 @@ BOOL UnkStruct_0217b93c::func_v23() {
     return TRUE;
 }
 
-void UnkStruct_0217b93c::func_ov000_0209d920() {
+void UnkStruct_0217b93c::func_v42() {
     UnkStruct_02039208 v1;
     v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c.mUnk_04);
     if (mUnk_f0 < 0xc00) {
@@ -59,20 +60,20 @@ void UnkStruct_0217b93c::func_ov000_0209d920() {
     func_02012398(0xb6, (Unk02012038 *) &v1);
 }
 
-void UnkStruct_0217b93c::func_ov000_0209d988() {
+s32 UnkStruct_0217b93c::func_v41() {
     mUnk_2bd = mUnk_3e2;
     mUnk_d0 = data_ov000_020c4ed4[mUnk_2bd];
     mUnk_d4 = 0x3000;
     mUnk_d8 = 0;
 }
 
-BOOL UnkStruct_0217b93c::func_v3() {
+s32 UnkStruct_0217b93c::func_v3() {
     return TRUE;
 }
 
 void UnkStruct_0217b93c::func_v12() {}
 
-BOOL UnkStruct_0217b93c::func_v9() {
+s32 UnkStruct_0217b93c::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.mUnk_08 = v1.mUnk_08 + mUnk_8c.mUnk_04.y;
@@ -90,7 +91,7 @@ BOOL UnkStruct_0217b93c::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::func_ov082_02179d28() {
+s32 UnkStruct_0217b93c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -132,7 +133,7 @@ BOOL UnkStruct_0217b93c::func_ov082_02179d28() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::func_v15() {
+s32 UnkStruct_0217b93c::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x55c), 0, 0) != 0;
 }
 

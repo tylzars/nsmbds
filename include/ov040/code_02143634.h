@@ -38,15 +38,15 @@ class UnkStruct_02146884 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02146884() {}
     virtual ~UnkStruct_02146884();
-    BOOL func_ov040_02143cb4();
-    BOOL func_ov040_02143e34();
-    BOOL func_ov040_02144008();
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual s32 func_v15();
+    virtual BOOL func_v20();
     void func_ov040_02144024(s32 a);
     BOOL func_ov040_02144060();
     BOOL func_ov040_02144170();
     BOOL func_ov040_02144954();
     BOOL func_ov040_02144bc8(Unk02146884Fn a, s32 b);
-    BOOL func_ov040_02144cc0();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;

@@ -1,6 +1,6 @@
 #include "ov010/code_020de7d0.h"
 
-void UnkStruct_021261d4::func_ov000_02098a10(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     u8 v1 = (u32) (a->mUnk_30.mUnk_04.z & 0x80000000) >> 31;
     if (func_ov011_0212bba4(b) == 1) {
         if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_021260f4) != 0) {

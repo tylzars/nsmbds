@@ -607,7 +607,7 @@ void UnkStruct_020e6094::func_v19(s32 a) {
     data_0208b590 &= ~1;
 }
 
-BOOL UnkStruct_020e6094::func_vd9() {
+s32 UnkStruct_020e6094::func_v9() {
     func_ov128_020bb07c(224, 20, 1);
     func_ov128_020e6a04();
     func_ov128_020e6a4c();
@@ -617,7 +617,7 @@ BOOL UnkStruct_020e6094::func_vd9() {
     return TRUE;
 }
 
-BOOL UnkStruct_020e6094::func_vd6() {
+s32 UnkStruct_020e6094::func_v6() {
     (this->*data_ov128_021063d0[mUnk_2b68])();
     func_ov128_020e67dc();
     func_ov128_020e6144();

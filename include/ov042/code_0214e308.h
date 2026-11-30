@@ -17,7 +17,7 @@ struct Unk0214e308B {
     /* 59c */ Unk0214e308A mUnk_59c;
 };
 
-Unk0204ccec *func_ov042_0214e420(UnkStruct_02039208 *a, u32 b);
+UnkStruct_0201325c *func_ov042_0214e420(UnkStruct_02039208 *a, u32 b);
 
 extern Unk021526e0Fn data_ov042_021525c0;
 extern Unk021526e0Fn data_ov042_02152610;

@@ -124,10 +124,10 @@ public:
     UnkStruct_020ec240() {
     }
     virtual ~UnkStruct_020ec240();
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    BOOL func_ov129_020ecd40();
     void func_ov129_020ec3e4();
     void func_ov129_020ec414();
     void func_ov129_020ec470();

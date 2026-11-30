@@ -1,11 +1,12 @@
 #include "ov036/code_02143380.h"
 #include "main/code_02009560.h"
+#include "ov036/code_02141e80_ov036.h"
 
 static inline BOOL func_ov036_02143380_inline(Unk02143784Fn *a, Unk02143784Fn *b) {
     return a == b;
 }
 
-void UnkStruct_02143784::func_ov036_02143380() {
+void UnkStruct_02143784::func_v60(UnkStruct_02098c78 *d, UnkStruct_020986e0 *e) {
     s32 b = *(s32 *) (&mUnk_120 + 0x4c);
     u8 a = mUnk_2bd;
     if (!(a == 1 && b > 0)) {

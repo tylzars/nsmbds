@@ -16,11 +16,11 @@ void UnkStruct_020031f0::func_02003250(s32 a) {
     mUnk_104 |= 1 << a;
 }
 
-BOOL UnkStruct_020031f0::func_020032a4() {
+s32 UnkStruct_020031f0::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_020031f0::func_020032ac() {
+s32 UnkStruct_020031f0::func_v9() {
     mUnk_64.func_02003e20();
     return TRUE;
 }
@@ -29,7 +29,7 @@ static inline BOOL func_020032c8_inline(u8 v) {
     return v == 2;
 }
 
-BOOL UnkStruct_020031f0::func_020032c8() {
+s32 UnkStruct_020031f0::func_v6() {
     s32 s;
     s32 f;
     s32 i;
@@ -100,7 +100,7 @@ BOOL UnkStruct_020031f0::func_020032c8() {
     return TRUE;
 }
 
-BOOL UnkStruct_020031f0::func_020034c4() {
+s32 UnkStruct_020031f0::func_v0() {
     u16 s;
 
     s = 0;

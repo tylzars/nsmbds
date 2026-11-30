@@ -211,7 +211,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
     mUnk_2428 = 0;
 }
 
-s32 UnkStruct_020def04::func_vd9() {
+s32 UnkStruct_020def04::func_v9() {
     mUnk_23cc.func_ov129_020bc9b0();
     mUnk_0d6c.func_ov129_020c06dc();
     if (mUnk_2401 == 1) {
@@ -303,7 +303,7 @@ s32 UnkStruct_020def04::func_vd9() {
     return 1;
 }
 
-s32 UnkStruct_020def04::func_vd6() {
+s32 UnkStruct_020def04::func_v6() {
     mUnk_0d6c.func_ov129_020c0afc();
     mUnk_23cc.func_ov129_020bc9f4();
     mUnk_0e68.func_ov130_021259e8();
@@ -329,7 +329,7 @@ s32 UnkStruct_020def04::func_vd6() {
     return 1;
 }
 
-BOOL UnkStruct_020def04::func_ov129_020e05bc() {
+s32 UnkStruct_020def04::func_v0() {
     func_02006674(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1414;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;

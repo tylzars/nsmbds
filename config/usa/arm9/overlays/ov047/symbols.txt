@@ -13,7 +13,7 @@ _ZN18UnkStruct_021482f47func_v9Ev kind:function(arm,size=0x148) addr:0x02147b64
 _ZN18UnkStruct_021482f48func_v12Ev kind:function(arm,size=0x4) addr:0x02147cac
 _ZN18UnkStruct_021482f47func_v3Ev kind:function(arm,size=0x3c) addr:0x02147cb0
 _ZN18UnkStruct_021482f48func_v15Ev kind:function(arm,size=0x58) addr:0x02147cec
-_ZN18UnkStruct_021482f419func_ov047_02147d44Ev kind:function(arm,size=0x3d0) addr:0x02147d44
+_ZN18UnkStruct_021482f47func_v0Ev kind:function(arm,size=0x3d0) addr:0x02147d44
 _Z19func_ov047_02148114v kind:function(arm,size=0xd0) addr:0x02148114
 __sinit_ov047_021481e4 kind:function(arm,size=0x70) addr:0x021481e4
 .p__sinit_ov047_021481e4 kind:data(word) addr:0x02148254

@@ -1,4 +1,5 @@
 #include "ov129/code_020c8630_ov129.h"
+#include "ov129/code_020c5748_ov129.h"
 
 UnkStruct_020c5f08 *func_ov129_020c961c() {
     return new UnkStruct_020c5f08();
@@ -8,15 +9,15 @@ UnkStruct_020c5f08 *func_ov129_020c952c() {
     return new UnkStruct_020c5f08();
 }
 
-void UnkStruct_020c5f08::func_vd5(s32 a) {
+void UnkStruct_020c5f08::func_v5(s32 a) {
     if (a == 2) {
         func_02044a50(mUnk_218);
         func_02044a50(mUnk_21c);
     }
-    UnkStruct_020b9698::func_vd5(a);
+    UnkStruct_020b9698::func_v5(a);
 }
 
-BOOL UnkStruct_020c5f08::func_ov129_020c9134() {
+s32 UnkStruct_020c5f08::func_v0() {
     mUnk_218 = (u8 *) func_02044a6c(0x15000);
     mUnk_21c = (u8 *) func_02044a6c(0x15000);
     mUnk_200 = 152;
@@ -94,7 +95,7 @@ void UnkStruct_020c5f08::func_v19(s32 a) {
     func_ov129_020c8630();
 }
 
-s32 UnkStruct_020c5f08::func_vd6() {
+s32 UnkStruct_020c5f08::func_v6() {
     switch (mUnk_12c) {
         case 0:
             func_ov129_020c8630();
@@ -152,7 +153,7 @@ s32 UnkStruct_020c5f08::func_vd6() {
     return 1;
 }
 
-s32 UnkStruct_020c5f08::func_vd9() {
+s32 UnkStruct_020c5f08::func_v9() {
     mUnk_36c.func_ov129_020bd2a8();
     data_0208b594 = data_0208b594 | 1;
     data_0208b590 = data_0208b590 | 1;

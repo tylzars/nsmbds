@@ -1,6 +1,7 @@
 #include "ov129/code_020cc774_ov129.h"
+#include "ov129/code_020c970c_ov129.h"
 
-BOOL UnkStruct_020c970c::func_ov129_020cc774() {
+s32 UnkStruct_020c970c::func_v0() {
     func_ov129_020b98cc();
     func_ov129_020b97fc();
     void *v1 = func_020087f0(0xcd13);

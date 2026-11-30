@@ -4,12 +4,13 @@
 #include "main/code_02005230.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
+#include "ov117/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0218def4::~UnkStruct_0218def4() {}
 
-BOOL UnkStruct_0218def4::func_v3() {
+s32 UnkStruct_0218def4::func_v3() {
     return TRUE;
 }
 
@@ -20,7 +21,7 @@ BOOL func_ov117_0218c88c(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218def4::func_v9() {
+s32 UnkStruct_0218def4::func_v9() {
     UnkStruct_020391e8 v1(0x1000, 0x1000);
     func_0200d578(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mUnk_5c.mUnk_04, mUnk_5c.mUnk_08,
                   mUnk_404, 0, 3, (s32 *) &v1, mUnk_406, 0, 0);
@@ -33,7 +34,7 @@ BOOL UnkStruct_0218def4::func_v20() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218def4::func_ov117_0218c960() {
+s32 UnkStruct_0218def4::func_v0() {
     u8 v1 = (mUnk_08 >> 28) & 3;
     mUnk_404 = data_ov117_0218de90[v1];
     mUnk_36c.mUnk_04 = 0x100;
@@ -60,7 +61,7 @@ UnkStruct_0218e0c4::~UnkStruct_0218e0c4() {}
 
 // non-matching: size, frame: sub sp, sp, #32 vs #40 at entry; ldr r1, [r4, #8] then and r1, r1, #15 vs ldr r2, [r4, #8]
 // then lsl r1, r2, #28, str r2, [sp, #32], lsr r1, r1, #28; size 0x3f0 vs 0x3f8
-BOOL UnkStruct_0218e0c4::func_ov117_0218cb48() {
+s32 UnkStruct_0218e0c4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -140,7 +141,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218cb48() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218e0c4::func_v9() {
+s32 UnkStruct_0218e0c4::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     func_02044814(&data_0208b6e8, v1.mUnk_04, v1.mUnk_08, v1.mUnk_0c);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);

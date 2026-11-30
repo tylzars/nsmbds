@@ -115,10 +115,10 @@ extern Unk020f55acFn data_ov128_02100a2c;
 class UnkStruct_020f55ac : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020f55ac();
-    virtual BOOL func_vd6();
-    virtual BOOL func_vd9();
-    virtual void func_v3(s32 a);
-    BOOL func_ov128_020f681c();
+    virtual s32 func_v0();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
+    virtual void func_v19(s32 a);
     void func_ov128_020f5734();
     void func_ov128_020f589c();
     void func_ov128_020f5a08();

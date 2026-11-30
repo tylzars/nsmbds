@@ -2,20 +2,20 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_020d5240::func_ov010_020d5358() {
+s32 UnkStruct_020d5240::func_v3() {
     if (mUnk_4e4 != 0) {
         mUnk_41c.func_ov000_020ab350();
     }
     return 1;
 }
 
-void UnkStruct_020d5240::func_ov010_020d538c() {}
+void UnkStruct_020d5240::func_v12() {}
 
-BOOL UnkStruct_020d5240::func_ov010_020d5390() {
+s32 UnkStruct_020d5240::func_v9() {
     return 1;
 }
 
-BOOL UnkStruct_020d5240::func_ov010_020d5398() {
+s32 UnkStruct_020d5240::func_v6() {
     func_ov010_020d56e0(mUnk_4e2);
     if (mUnk_4e4 != 0) {
         mUnk_41c.func_ov000_020ab2cc();
@@ -30,7 +30,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d5398() {
     return 1;
 }
 
-BOOL UnkStruct_020d5240::func_ov010_020d5400() {
+s32 UnkStruct_020d5240::func_v0() {
     u32 v2;
     u32 v1 = mUnk_08;
     v2 = (v1 >> 4) & 3;
@@ -102,7 +102,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 a) {
             mUnk_4dc--;
             func_ov010_020d56b0();
         } else {
-            ((Unk0204ccec *) this)->func_0204d08c();
+            ((UnkStruct_0201325c *) this)->func_0204d08c();
         }
     }
     return 1;
@@ -116,7 +116,7 @@ void UnkStruct_020d5240::func_ov010_020d56b0() {
     }
 }
 
-void UnkStruct_020d5240::func_ov010_020d56dc() {}
+s32 UnkStruct_020d5240::func_v41() {}
 
 void UnkStruct_020d5240::func_ov010_020d56e0(u8 a) {
     if (mUnk_4b4[a] == 0) {
@@ -148,7 +148,7 @@ UnkStruct_021246e8::~UnkStruct_021246e8() {}
 // #12] comes before the strh to [sp, #8] and [sp, #24]; ldrh r1, [sp, #24] comes before and r0, r4, #61440; 26 words
 // differ (first +0x1c)
 
-BOOL UnkStruct_021246e8::func_ov010_020d5954() {
+s32 UnkStruct_021246e8::func_v0() {
     u32 v1 = mUnk_08;
     Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);
     s16 v3 = v1 & 0xff;
@@ -191,7 +191,7 @@ UnkStruct_02124814::~UnkStruct_02124814() {}
 
 // non-matching: lsl #12 into r1, lsr #8 into r0 and the add and strh to [sp, #6] on r1, not lsl into r0, lsr into r1
 // and add and strh on r2; 5 words differ (first +0x178)
-BOOL UnkStruct_02124814::func_ov010_020d5bb0() {
+s32 UnkStruct_02124814::func_v0() {
     u32 v1 = mUnk_08;
     Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);
     Unk020b2074A a;
@@ -248,7 +248,7 @@ UnkStruct_02124814 *func_ov010_020d5db8(void) {
 
 UnkStruct_02124958::~UnkStruct_02124958() {}
 
-BOOL UnkStruct_02124958::func_ov010_020d5ea4() {
+s32 UnkStruct_02124958::func_v0() {
     u32 v1 = mUnk_08;
     Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);
     Unk020b2074A a;
@@ -328,7 +328,7 @@ UnkStruct_02124958 *func_ov010_020d6198(void) {
 
 UnkStruct_02124a78::~UnkStruct_02124a78() {}
 
-BOOL UnkStruct_02124a78::func_ov010_020d6284() {
+s32 UnkStruct_02124a78::func_v0() {
     u32 v1 = mUnk_08;
     Unk020b7f28B a;
     s32 v2 = v1 & 0xff;
@@ -354,11 +354,11 @@ UnkStruct_02124a78 *func_ov010_020d634c(void) {
 
 UnkStruct_02124b98::~UnkStruct_02124b98() {}
 
-BOOL UnkStruct_02124b98::func_ov010_020d6438() {
+s32 UnkStruct_02124b98::func_v6() {
     return 1;
 }
 
-BOOL UnkStruct_02124b98::func_ov010_020d6440() {
+s32 UnkStruct_02124b98::func_v0() {
     u32 v1 = mUnk_08;
     if (v1 & 0x800000) {
         if (data_ov000_020cacd4[0] == 0) {
@@ -385,7 +385,7 @@ UnkStruct_02124b98 *func_ov010_020d64f8(void) {
 
 UnkStruct_02124cb8::~UnkStruct_02124cb8() {}
 
-BOOL UnkStruct_02124cb8::func_ov010_020d65e4() {
+BOOL UnkStruct_02124cb8::func_v20() {
     ((UnkStruct_020986e0 *) this)->func_ov000_0209adb0(2);
     return 1;
 }
@@ -393,7 +393,7 @@ BOOL UnkStruct_02124cb8::func_ov010_020d65e4() {
 // non-matching: lr, not ip, in the and, movne #4 and strb [r1, r0] chain, addne r2, lr, #1 before ldrne ip, [r1, #96];
 // ldr [r1, #100] and ldr [pc, #280] in r3 and r2, not r2 and r3; strh [sp, #8] after rsb r0, r0, #0 and lsl r2, r0, #4;
 // ldr r0, [r1, #96] and mov r1, #128, not ldr r1 and mov r0; 33 words differ (first +0x24)
-BOOL UnkStruct_02124cb8::func_ov010_020d6600() {
+s32 UnkStruct_02124cb8::func_v0() {
     u32 v1 = mUnk_08;
     s32 v2 = data_02085a7c;
     if (v1 & 0xf0000000) {

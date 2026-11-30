@@ -8,6 +8,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "ov129/code_020f6328_ov129.h"
+#include "ov129/code_020f08d4_ov129.h"
 
 Unk020f53e4Fn data_ov129_02122334[8] = {
     &UnkStruct_020f53e4::func_ov129_020f83bc, &UnkStruct_020f53e4::func_ov129_020f8484,
@@ -38,7 +39,7 @@ Unk020f53e4Fn data_ov129_021222d4[5] = {
     &UnkStruct_020f53e4::func_ov129_020f5c6c, &UnkStruct_020f53e4::func_ov129_020f59fc,
     &UnkStruct_020f53e4::func_ov129_020f57e8};
 
-s32 UnkStruct_020f0ae8::func_vd6() {
+s32 UnkStruct_020f0ae8::func_v6() {
     func_ov129_020f19dc();
     func_ov129_020f2034();
     func_ov129_020f33d4();
@@ -89,7 +90,7 @@ s32 UnkStruct_020f0ae8::func_vd6() {
     return 1;
 }
 
-void UnkStruct_020f0ae8::func_ov129_020f4fa8() {
+s32 UnkStruct_020f0ae8::func_v0() {
     data_0208b594 |= 13;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -162,6 +163,7 @@ void UnkStruct_020f0ae8::func_ov129_020f4fa8() {
     mUnk_207e[0] = mUnk_207e[1];
     func_ov129_020f20fc();
     mUnk_68 = 1;
+    return 1;
 }
 
 UnkStruct_020f0ae8 *func_ov129_020f53a4(void) {

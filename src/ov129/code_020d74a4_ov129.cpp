@@ -545,7 +545,7 @@ BOOL UnkStruct_020d9000::func_ov129_020d8840() {
     return TRUE;
 }
 
-s32 UnkStruct_020d9000::func_vd6() {
+s32 UnkStruct_020d9000::func_v6() {
     mUnk_1f34++;
     mUnk_160c.func_ov129_020bc9f4();
     mUnk_129c.func_ov127_0209eb84();

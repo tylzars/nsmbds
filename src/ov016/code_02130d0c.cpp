@@ -13,7 +13,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         mUnk_985 = s + 1;
         Unk02020608 *p = func_02020608(mUnk_981);
         mUnk_983 = mUnk_981;
-        ((UnkStruct_020986e0 *) p)->func_ov000_0209d2a0();
+        ((UnkStruct_020986e0 *) p)->func_v46();
         UnkStruct_02039208 v;
         {
             UnkStruct_02039208 *a = &p->mUnk_5c;

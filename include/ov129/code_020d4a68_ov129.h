@@ -83,14 +83,14 @@ public:
     UnkStruct_020d9000() {
     }
     virtual ~UnkStruct_020d9000();
-    virtual s32 func_vd3();
-    virtual s32 func_vd6();
-    virtual s32 func_vd9();
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v6();
+    virtual s32 func_v9();
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);
     virtual void func_v21();
     BOOL func_ov129_020d8a30();
-    BOOL func_ov129_020d8cfc();
     void func_ov129_020d5f98();
     void func_ov129_020d6098();
     void func_ov129_020d74a4();

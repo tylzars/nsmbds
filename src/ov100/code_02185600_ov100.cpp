@@ -2,8 +2,9 @@
 #include "ov000/code_0209b040.h"
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
+#include "ov100/unk_types.h"
 
-BOOL UnkStruct_02188fe8::func_v3() {
+s32 UnkStruct_02188fe8::func_v3() {
     if (mUnk_478 != 0) {
         UnkStruct_020030e8 *v1 = mUnk_46c;
         if (v1 != 0) {
@@ -64,7 +65,7 @@ UnkStruct_020986e0 **UnkStruct_02188fe8::func_ov100_02185720() {
     return mUnk_470;
 }
 
-BOOL UnkStruct_02188fe8::func_ov100_021857b0() {
+s32 UnkStruct_02188fe8::func_v0() {
     mUnk_3b4 = 1;
     mUnk_478 = 1;
     mUnk_468 = &data_ov100_02188e4c;
@@ -107,8 +108,8 @@ BOOL UnkStruct_021891cc::func_v20() {
     return UnkStruct_02188fe8::func_v20();
 }
 
-BOOL UnkStruct_021891cc::func_ov100_02185b40() {
-    if (UnkStruct_02188fe8::func_ov100_021857b0() == 0) {
+s32 UnkStruct_021891cc::func_v0() {
+    if (UnkStruct_02188fe8::func_v0() == 0) {
         return FALSE;
     }
     mUnk_f0 = 0x1000;

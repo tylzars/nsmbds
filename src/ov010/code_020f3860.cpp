@@ -532,13 +532,13 @@ s32 func_ov010_020f4984(s32 a, s32 b) {
 
 UnkStruct_021270c8::~UnkStruct_021270c8() {}
 
-void UnkStruct_021270c8::func_ov000_02098e7c(UnkStruct_020986e0 *a) {
+void UnkStruct_021270c8::func_v54(UnkStruct_020986e0 *a) {
     mUnk_5e0.func_ov000_020ab350();
     func_ov000_020a4658(&mUnk_120);
-    ((Unk0204ccec *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
-BOOL UnkStruct_021270c8::func_ov010_020f4b1c() {
+s32 UnkStruct_021270c8::func_v3() {
     mUnk_5e0.func_ov000_020ab350();
     func_ov000_020a4658(&mUnk_120);
     return 1;

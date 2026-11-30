@@ -33,13 +33,13 @@ void UnkStruct_0213b30c::func_ov013_0213a414(s32 a) {
     (this->*mUnk_498)(a);
 }
 
-BOOL UnkStruct_0213b30c::func_ov013_0213a3f4() {
+BOOL UnkStruct_0213b30c::func_v20() {
     func_ov013_0213a414(0);
     mUnk_3f4.func_ov000_020ab2cc();
     return 1;
 }
 
-BOOL UnkStruct_0213b30c::func_ov013_0213a320() {
+s32 UnkStruct_0213b30c::func_v0() {
     *(u8 *) ((u8 *) this + 0x4b0) = mUnk_08 & 1;
     mUnk_5c.mUnk_04 = mUnk_5c.mUnk_04 + 0x8000;
     mUnk_f0 = 0x1000;
@@ -61,7 +61,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a320() {
 // non-matching: frame, pool, regs, order: push {r4, r5, r6, lr} with the compare flag in r5, not push {r4, lr} and ip; ldrh r1, [r0, #160] after
 // str r1, [sp, #36], not before it, and the ldrh of +0xa2 and +0xa4 and the later ldr/str rows in another order, with
 // r4 and r6 as extra temporaries; 42 words differ (first +0x0)
-BOOL UnkStruct_0213b30c::func_ov013_0213a1f4() {
+s32 UnkStruct_0213b30c::func_v9() {
     Unk0200c600 s;
     void (UnkStruct_0213b30c::*t)(s32) = data_ov013_0213bd0c;
     if (func_ov013_0213a1f4_inline(&mUnk_498, &t) == 0) {
@@ -80,7 +80,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a1f4() {
     return 1;
 }
 
-BOOL UnkStruct_0213b30c::func_ov013_0213a1d8() {
+s32 UnkStruct_0213b30c::func_v3() {
     mUnk_3f4.func_ov000_020ab350();
     return 1;
 }

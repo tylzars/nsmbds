@@ -43,4 +43,3 @@ void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
 void func_ov127_02099a64(void *a, s32 b, s32 c, s32 d, s32 e);
 s32 func_ov127_02099ae0(void);
 void func_ov127_02099af0(s32 a);
-void func_02024e0c(UnkStruct_02099be0 *a, s32 b);

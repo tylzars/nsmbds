@@ -486,7 +486,7 @@ BOOL UnkStruct_020e1120::func_ov008_020e1a8c() {
     return mUnk_150.func_02018cf4((Unk02018e74B *) &mUnk_04, func_02009cb4(0x435), 0, (u32) mUnk_5c) != 0;
 }
 
-BOOL UnkStruct_020ee2dc::func_ov008_020e1b60() {
+s32 UnkStruct_020ee2dc::func_v3() {
     ((UnkStruct_020e1120 *) &mUnk_8c0)->func_ov008_020e180c();
     ((UnkStruct_020e0a7c *) &mUnk_120)->func_ov008_020e0f98();
     ((UnkStruct_020e0590 *) &mUnk_7c4)->func_ov008_020e090c();

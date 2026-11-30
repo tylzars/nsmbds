@@ -73,7 +73,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
         return;
     }
     data_ov000_020ca880 &= ~8;
-    ((Unk0204ccec *) this)->func_0204d08c();
+    ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
 void UnkStruct_02127840::func_ov010_020fc548() {}

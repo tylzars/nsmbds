@@ -1,4 +1,5 @@
 #include "ov128/code_020eb6b4_ov128.h"
+#include "ov128/code_020e8c54_ov128.h"
 
 
 
@@ -341,7 +342,7 @@ void UnkStruct_020e90c0::func_ov128_020ec258() {
 // non-matching: regs, sched: the inner counter is in r9 (ldr r9, [sp, #8]) and adds r7, r9, r0, not the counter in r7
 // and adds r9, r7, r0; ldr r7, [sp, #20], not ldr r8; mov r1, r8 after ldr r2, [sp], not before ldr r2, [sp, #16]; 25
 // words differ (first +0x4c)
-void UnkStruct_020e90c0::func_v2(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_020e90c0::func_v18(s32 a, s32 b, s32 c, s32 d) {
     s32 e = d / 2;
     for (s32 j = 0; j < d; j++) {
         for (s32 k = 0; k < d; k++) {
@@ -361,11 +362,11 @@ void UnkStruct_020e90c0::func_v2(s32 a, s32 b, s32 c, s32 d) {
     }
 }
 
-void UnkStruct_020e90c0::func_v13() {
+void UnkStruct_020e90c0::func_v29() {
     func_ov127_020996ac(8);
 }
 
-void UnkStruct_020e90c0::func_v3(s32 a) {
+void UnkStruct_020e90c0::func_v19(s32 a) {
     if (a == 0) {
         mUnk_64++;
         if ((u32) mUnk_64 > 0x270e) {
@@ -392,7 +393,7 @@ void UnkStruct_020e90c0::func_v3(s32 a) {
     func_020087c0(v1);
 }
 
-BOOL UnkStruct_020e90c0::func_vd9() {
+s32 UnkStruct_020e90c0::func_v9() {
     func_ov128_020bb07c(224, 20, 1);
     func_ov128_020ea1ac();
     func_ov128_020ea608();
@@ -405,13 +406,13 @@ BOOL UnkStruct_020e90c0::func_vd9() {
     return 1;
 }
 
-BOOL UnkStruct_020e90c0::func_vd6() {
+s32 UnkStruct_020e90c0::func_v6() {
     (this->*data_ov128_02106410[mUnk_2aa8])();
     func_ov128_020ea808();
     return 1;
 }
 
-BOOL UnkStruct_020e90c0::func_ov128_020ec570() {
+s32 UnkStruct_020e90c0::func_v0() {
     *((vu16 *) 0x0400000c) &= ~3;
     *((vu16 *) 0x0400000c) &= ~0x40;
     *((vu32 *) 0x04000018) = 0;
