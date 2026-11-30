@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov025/unk_types.h"
 
-class UnkStruct_0213eea8B : public UnkStruct_020cee34C {
+class UnkStruct_0213eea8B : public UnkStruct_020cee34 {
 public:
     UnkStruct_0213eea8B() {
     }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
@@ -64,32 +65,13 @@ public:
     /* 43d */ u8 pad_43d[3];
 };
 
-class UnkStruct_020cee34C : public UnkStruct_020986e0 {
-public:
-    UnkStruct_020cee34C();
-    virtual ~UnkStruct_020cee34C();
-    virtual s32 func_v9();
-    virtual void func_v31();
-    virtual void func_v67();
-
-    /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ s8 mUnk_49c;
-    /* 49d */ u8 pad_49d;
-    /* 49e */ s16 mUnk_49e;
-    /* 4a0 */ UnkStruct_020391e8 mUnk_4a0;
-    /* 4ac */ UnkStruct_020391e8 mUnk_4ac;
-    /* 4b8 */ u8 mUnk_4b8;
-    /* 4b9 */ u8 mUnk_4b9;
-    /* 4ba */ u8 pad_4ba[2];
-};
-
 class UnkStruct_0213cf84;
 
 typedef BOOL (UnkStruct_0213cf84::*Unk0213cf84Fn)();
 
 class UnkStruct_02098c78;
 
-class UnkStruct_0213cf84 : public UnkStruct_020cee34C {
+class UnkStruct_0213cf84 : public UnkStruct_020cee34 {
 public:
     UnkStruct_0213cf84() {
     }

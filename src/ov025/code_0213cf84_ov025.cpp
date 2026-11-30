@@ -17,7 +17,7 @@ void UnkStruct_0213cf84::func_v67() {
 
 s32 UnkStruct_0213cf84::func_v9() {
     if (mUnk_d14 != 3) {
-        UnkStruct_020cee34C::func_v9();
+        UnkStruct_020cee34::func_v9();
     } else {
         UnkStruct_02039208 v1(mUnk_5c);
         UnkStruct_020391f8 v2(mUnk_9c);
