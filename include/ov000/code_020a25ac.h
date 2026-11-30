@@ -12,7 +12,7 @@ void func_ov010_020e650c(void);
 BOOL func_ov010_020e27d4(void);
 void func_ov010_020fad9c(void);
 void func_ov010_020f9900(void);
-s32 func_ov052_02153a9c(void);
+u8 func_ov052_02153a9c(void);
 u32 func_0202046c(s32 a);
 s32 func_02020570(s32 a);
 s32 func_02011d60(u16 a);
