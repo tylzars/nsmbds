@@ -32,7 +32,7 @@ public:
     /* 0c */ UnkStruct_0201a524 *mUnk_0c;
     /* 10 */ UnkStruct_0201a544 *mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[4];
+    /* 18 */ s32 mUnk_18;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ s16 mUnk_1e;
     /* 20 */ u8 mUnk_20;
