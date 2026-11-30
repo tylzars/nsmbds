@@ -1215,6 +1215,10 @@ libs/autoload_2/src/asm_0207dea0.s:
     .text       start:0x0207dea0 end:0x0207df30
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_0207df30.s:
+    .text       start:0x0207df30 end:0x0207e528
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_0207e528.c:
     .text       start:0x0207e528 end:0x0207e53c
 
