@@ -38,6 +38,7 @@ public:
     virtual ~UnkStruct_0218e0c4();
     BOOL func_ov117_0218cb48();
     virtual BOOL func_v9();
+    virtual BOOL func_v15();
     virtual BOOL func_v20();
     BOOL func_ov117_0218d050(s32 a);
     BOOL func_ov117_0218d3b4(s32 a);

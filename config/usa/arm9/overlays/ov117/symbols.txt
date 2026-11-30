@@ -21,11 +21,11 @@ _ZN18UnkStruct_0218e0c419func_ov117_0218d970Ei kind:function(arm,size=0x1c8) add
 _ZN18UnkStruct_0218e0c419func_ov117_0218db38EMS_FiiEi kind:function(arm,size=0xf8) addr:0x0218db38
 _Z19func_ov117_0218dc30P18UnkStruct_020a4820S0_ kind:function(arm,size=0x9c) addr:0x0218dc30
 _Z19func_ov117_0218dcccP18UnkStruct_0218e0c4P18UnkStruct_020986e0 kind:function(arm,size=0x68) addr:0x0218dccc
-func_ov117_0218dd34 kind:function(arm,size=0x18) addr:0x0218dd34
-func_ov117_0218dd4c kind:function(arm,size=0x38) addr:0x0218dd4c
+_Z19func_ov117_0218dd34P18UnkStruct_0218e0c4P18UnkStruct_020986e0 kind:function(arm,size=0x18) addr:0x0218dd34
+_Z19func_ov117_0218dd4cP18UnkStruct_0218e0c4P18UnkStruct_020986e0 kind:function(arm,size=0x38) addr:0x0218dd4c
 func_ov117_0218dd84 kind:function(arm,size=0x6c) addr:0x0218dd84
-func_ov117_0218ddf0 kind:function(arm,size=0x34) addr:0x0218ddf0
-func_ov117_0218de24 kind:function(arm,size=0x6c) addr:0x0218de24
+_Z19func_ov117_0218ddf0v kind:function(arm,size=0x34) addr:0x0218ddf0
+_Z19func_ov117_0218de24v kind:function(arm,size=0x6c) addr:0x0218de24
 data_ov117_0218de90 kind:data(any) addr:0x0218de90
 data_ov117_0218de94 kind:data(any) addr:0x0218de94
 data_ov117_0218de98 kind:data(any) addr:0x0218de98 ambiguous
