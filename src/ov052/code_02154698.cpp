@@ -79,17 +79,21 @@ void UnkStruct_0215ae64::func_ov052_0215515c() {
     mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
 }
 
-// non-matching: regs: a in r8, b in r7, c in r6, d in r5, f in r4, not r6, r5, r4, r8, r7; 27 words differ (first
-// +0x24)
 void UnkStruct_0215ae64::func_ov052_02154c9c() {
+    u8 d;
+    u8 f;
+    u8 e;
     u8 a = data_ov052_0215c894;
+    Unk02087650 *i;
     u8 b = data_ov052_0215c88c;
     u8 c = data_ov052_0215c89c;
-    u8 d = data_ov052_0215c888;
-    u8 e = mUnk_64;
-    u8 f = mUnk_65;
+    u8 j;
     u16 g;
-    if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
+    d = data_ov052_0215c888;
+    j = data_0208b4f0[0];
+    e = mUnk_64;
+    f = mUnk_65;
+    if ((j != 0 && data_0208b4ec[0] != 0) ? (1) : (0)) {
         switch (func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
             case 2:
                 mUnk_65 = 0;
@@ -99,6 +103,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c894--;
                 }
                 break;
+
             case 3:
                 mUnk_65 = 0;
                 if (data_ov052_0215c894 == 2) {
@@ -107,6 +112,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c894++;
                 }
                 break;
+
             case 4:
                 mUnk_65 = 1;
                 if (data_ov052_0215c88c == 0) {
@@ -115,6 +121,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c88c--;
                 }
                 break;
+
             case 5:
                 mUnk_65 = 1;
                 if (data_ov052_0215c88c == 2) {
@@ -123,6 +130,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c88c++;
                 }
                 break;
+
             case 6:
                 mUnk_65 = 2;
                 if (data_ov052_0215c89c == 0) {
@@ -131,6 +139,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c89c--;
                 }
                 break;
+
             case 7:
                 mUnk_65 = 2;
                 if (data_ov052_0215c89c == 2) {
@@ -139,18 +148,23 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                     data_ov052_0215c89c++;
                 }
                 break;
+
             case 8:
+
             case 9:
                 mUnk_65 = 3;
                 data_ov052_0215c888 ^= 1;
                 break;
+
             case 1:
                 mUnk_64 = 17;
                 mUnk_65 = 4;
                 break;
         }
+
     } else {
-        g = data_02087650[0].mUnk_02;
+        i = (Unk02087650 *) (&data_02087650[0]);
+        g = *((volatile u16 *) (&i->mUnk_02));
         if ((g & 1) != 0) {
             if (f == 4) {
                 mUnk_64 = 17;
@@ -174,6 +188,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c894--;
                     }
                     break;
+
                 case 1:
                     if (b == 0) {
                         data_ov052_0215c88c = 2;
@@ -181,6 +196,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c88c--;
                     }
                     break;
+
                 case 2:
                     if (c == 0) {
                         data_ov052_0215c89c = 2;
@@ -188,10 +204,12 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c89c--;
                     }
                     break;
+
                 case 3:
                     data_ov052_0215c888 ^= 1;
                     break;
             }
+
         } else if ((g & 0x10) != 0) {
             switch (f) {
                 case 0:
@@ -201,6 +219,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c894++;
                     }
                     break;
+
                 case 1:
                     if (b == 2) {
                         data_ov052_0215c88c = 0;
@@ -208,6 +227,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c88c++;
                     }
                     break;
+
                 case 2:
                     if (c == 2) {
                         data_ov052_0215c89c = 0;
@@ -215,6 +235,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
                         data_ov052_0215c89c++;
                     }
                     break;
+
                 case 3:
                     data_ov052_0215c888 ^= 1;
                     break;

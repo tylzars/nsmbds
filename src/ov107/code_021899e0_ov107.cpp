@@ -45,9 +45,8 @@ void UnkStruct_0218a710::func_ov107_02189cc8(s32 a) {
     mUnk_736 += v3;
 }
 
-// non-matching: order: smulbb r1, r2, r1 vs mul r1, r2, r1; 1 words differ (first +0x1c)
 void UnkStruct_0218a710::func_ov107_02189d54() {
-    s32 v1 = data_02080304[((u16) mUnk_73e >> 4) * 2];
+    u32 v1 = data_02080304[((u16) mUnk_73e >> 4) * 2];
     s32 v2 = v1 * mUnk_736;
     mUnk_9c.mUnk_08 = v2 >> 12;
 }

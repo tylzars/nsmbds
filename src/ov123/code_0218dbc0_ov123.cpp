@@ -594,29 +594,28 @@ BOOL UnkStruct_0218f564::func_ov123_0218ee40() {
     return 0;
 }
 
-// non-matching: order: movne r4, r2 vs movne r4, #1 after each of the two ldrsb compares; 2 words differ (first +0x3c)
 BOOL UnkStruct_0218f564::func_ov123_0218ee64() {
     BOOL v2 = 0;
     u32 v1 = 0;
     if (mUnk_413 == 1) {
         func_ov123_0218ef60(&data_ov123_0218f810);
-        v2 = 1;
         if (mUnk_408 != -1) {
             v1 = 1;
         }
+        v2 = 1;
     }
     if (mUnk_413 == 2) {
         func_ov123_0218ef60(&data_ov123_0218f800);
-        v2 = 1;
         if (mUnk_406 != -1) {
             v1 = 1;
         }
+        v2 = 1;
     }
     if (v2 == 0) {
         return 0;
     }
     Unk02020608 *v3 = func_02020608(v1);
-    mUnk_4d9 = (((u32) (mUnk_5c.mUnk_04 - v3->mUnk_5c.mUnk_04)) & 0x80000000) >> 31;
+    mUnk_4d9 = ((u32) (mUnk_5c.mUnk_04 - v3->mUnk_5c.mUnk_04) & 0x80000000) >> 31;
     return 1;
 }
 

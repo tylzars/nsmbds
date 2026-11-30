@@ -6,10 +6,8 @@
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: regs: v8 in r5 vs r8 (ldrb r5, [r0, #748]); v5 in r6 vs r5 (mla r6, r7, r0, r1); v6 in r8 vs r6 (addne
-// r8, r7, #3); subne r0, r0, #98304 and subeq r0, r0, #32768 vs subne r7 and subeq r7; 15 words differ (first +0x10)
 void UnkStruct_02190048::func_ov118_0218f258() {
-    u8 v8 = mUnk_12ec;
+    u32 v8 = mUnk_12ec;
     s32 v7;
     s32 v6;
     Unk0218f098 *v5;
@@ -19,9 +17,23 @@ void UnkStruct_02190048::func_ov118_0218f258() {
         UnkStruct_020391e8 v2;
         if (v1->func_ov118_0218f894(&v2)) {
             s32 v14 = v2.mUnk_04;
-            v7 = v1->mUnk_1d ? v14 - 0x18000 : v14 - 0x8000;
-            v7 = (v7 - 0x800) >> 16;
-            v6 = v1->mUnk_1d ? v7 + 3 : v7 + 1;
+            if (v1->mUnk_1d) {
+                v7 = v14 - 0x18000;
+            } else {
+                v7 = v14 - 0x8000;
+            }
+            v7 = v7 - 0x800;
+            v7 >>= 16;
+            switch (v1->mUnk_1d) {
+                default:
+                    v6 = v7 + 3;
+                    break;
+
+                case 0:
+                    v6 = v7 + 1;
+                    break;
+            }
+
             v5 = &mUnk_3f8[v7];
             do {
                 if ((u32) v7 < v8) {

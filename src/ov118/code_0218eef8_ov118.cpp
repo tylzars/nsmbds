@@ -35,23 +35,25 @@ BOOL UnkStruct_02190048::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs: v1 in r3 vs r1 (ldr r3, [r5, #8]); add r1, r5, #1016 and mla r0, ip, r0, r1 vs add r3, r5, #1016
-// and mla r0, ip, r0, r3; 9 words differ (first +0x28)
+static inline s32 func_ov118_0218f188_inline(s32 v3) {
+    return v3 + 0x8000;
+}
+
 BOOL UnkStruct_02190048::func_ov118_0218f188() {
     mUnk_12e0 = 0;
     mUnk_3b4 = 1;
     mUnk_5c.mUnk_0c = 0xc0000;
     u32 v1 = mUnk_08;
     s32 v2 = (v1 & 0xf) + 1;
-    s32 v3 = -(((v1 & 0xf0) >> 4) + 1) << 16;
+    u32 v3 = -(((v1 & 0xf0) >> 4) + 1) << 16;
     mUnk_12ec = v2;
     mUnk_12e0 = &mUnk_3f8[v2];
-    mUnk_12e8 = v3 + 0x8000;
+    mUnk_12e8 = func_ov118_0218f188_inline(v3);
     func_ov118_0218eeec(&mUnk_3f4, v3);
     func_ov118_0218f708(v3);
     func_ov118_0218f404();
     func_ov118_0218f438();
-    return TRUE;
+    return 1;
 }
 
 void UnkStruct_02190048::func_ov118_0218f220() {

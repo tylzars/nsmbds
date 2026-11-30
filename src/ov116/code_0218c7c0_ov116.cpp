@@ -380,14 +380,11 @@ void UnkStruct_0218efd4::func_ov116_0218d558() {
     } while (v1 < v3);
 }
 
-// non-matching: regs: add r0, r4, #4096 with ldr ip, [r0, #3288] and cmp r1, ip vs add r2, r4, #4096 with ldr r2, [r2,
-// #3288] and cmp r1, r2; ldr r2, [pc, #68] and mov r1, #540672 with rsb r3, r1, #0 vs ldr r1, [pc, #68] and mov r0,
-// #540672 with rsb r3, r0, #0; 7 words differ (first +0x1c)
 void UnkStruct_0218efd4::func_ov116_0218d5dc() {
     func_02066e98(0, (u32 *) mUnk_1284, 0x198);
-    UnkStruct_020030d8 *v3 = mUnk_1cd8;
     s32 v1 = -0x84000;
     UnkStruct_020030d8 *v2 = mUnk_1284;
+    UnkStruct_020030d8 *v3 = mUnk_1cd8;
     do {
         v2->mUnk_04 = v1;
         v2->mUnk_08 = 0x10000;

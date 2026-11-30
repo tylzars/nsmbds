@@ -147,8 +147,6 @@ u32 func_0201883c(u16 *a) {
     }
 }
 
-// non-matching: regs, order: ldr of data_02088850 (ldr r2, [r0, #0]) before the ldrb of data_0208ae0c vs after the muls
-// r1, r0; 4 words differ
 u32 func_020187d0(u16 *a) {
     u16 c = a[1];
     switch (a[0] >> 8) {
@@ -157,19 +155,22 @@ u32 func_020187d0(u16 *a) {
                 Unk020188d0 d;
                 s32 k = data_0208ae0c * 30;
                 Unk02088850 *e = (Unk02088850 *) ((u8 *) data_02088850 + k);
-                if (e->mUnk_1d == 0) {
+                k = *((volatile u8 *) (&e->mUnk_1d));
+                if (k == 0) {
                     e = 0;
                 }
                 func_020188d0(e, &d);
                 return d.mUnk_15;
             }
             return 0;
+
         case 2: {
             u8 f = data_020267c4[c];
             u8 *s = data_0208ae30;
             return s[f] + (s + f)[1];
         }
     }
+
     return 0;
 }
 
@@ -196,8 +197,6 @@ u32 func_0201877c(u8 a) {
     }
 }
 
-// non-matching: regs, order: ldr of data_02088850 (ldr r2, [r0, #0]) before the ldrb of data_0208ae0c vs after the muls
-// r1, r0; 3 words differ
 void func_020186f0(u16 *a) {
     u16 c = a[1];
     switch (a[0] >> 8) {
@@ -207,7 +206,7 @@ void func_020186f0(u16 *a) {
                 s32 i;
                 s32 k = data_0208ae0c * 30;
                 Unk02088850 *e = (Unk02088850 *) ((u8 *) data_02088850 + k);
-                if (e->mUnk_1d == 0) {
+                if ((k = *((volatile u8 *) (&e->mUnk_1d))) == 0) {
                     e = 0;
                 }
                 func_020188d0(e, &d);
@@ -216,6 +215,7 @@ void func_020186f0(u16 *a) {
                 }
             }
             break;
+
         case 2: {
             u8 f = data_020267c4[c];
             func_020185c0(f, data_0208ae08);
@@ -264,27 +264,24 @@ void func_020185c0(u32 a, u32 b) {
     }
 }
 
-// non-matching: regs: g in r2 and h in r1 and n2 in r6 vs g in r1 and h in r2 and n2 in r4 in the loop around strh r0,
-// [r1, #0]; movs r4, #0 before the ldr of data_0208ae10 vs movs r0, #0; 10 words differ
 void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e) {
     u8 *f = (u8 *) data_0208ae48 + 0x20;
     s32 m;
-    data_0208ae40 = (u16 *) (*(u32 *) (f + a * 8 + 16) + (u32) (f + *(u32 *) (f + 4) + 8));
+    u16 n2;
+    data_0208ae40 = (u16 *) (*((u32 *) (f + a * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
     data_0203c30c = a;
     data_0208ae08 = e;
     func_02018978(data_0208ae3c, data_0208ae10, data_0208ae14);
     do {
-        u16 *g;
         u32 h;
-        s32 n2;
+        s32 l;
+        u16 *g;
         s32 j;
         s32 k;
-        s32 l;
-        u8 *n;
-        func_02066e98(0, (u32 *) (data_0208ae44 + ((data_0208ae1c + b) << 5)), data_0208ae10 << 6);
+        func_02066e98(0, (u32 *) (data_0208ae44 + (data_0208ae1c + b << 5)), data_0208ae10 << 6);
         g = data_0208ae3c;
         g += c;
-        h = data_0208ae24 | (data_0208ae1c + b);
+        h = data_0208ae24 | data_0208ae1c + b;
         j = 0;
         n2 = data_0208ae10;
         for (; j < n2; j++) {
@@ -293,18 +290,19 @@ void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e) {
             g++;
             h++;
         }
+
         l = func_0201883c(data_0208ae40);
         if (d == 1) {
-            k = (data_0208ae10 * 8 - l) >> 1;
+            k = data_0208ae10 * 8 - l >> 1;
         } else {
             k = 0;
         }
         m = func_0201877c(k & 7);
-        n = data_0208ae44 + (((k >> 3) + (data_0208ae1c + b)) << 5);
-        j = (((l + (k & 7)) + 7) >> 3) << 5;
-        MIi_CpuCopy32(data_0208ae50, (u32 *) n, j);
-        n += data_0208ae10 * 32;
-        MIi_CpuCopy32(data_0208ae34, (u32 *) n, j);
+        f = data_0208ae44 + ((k >> 3) + (data_0208ae1c + b) << 5);
+        j = l + (k & 7) + 7 >> 3 << 5;
+        MIi_CpuCopy32(data_0208ae50, (u32 *) f, j);
+        f += data_0208ae10 * 32;
+        MIi_CpuCopy32(data_0208ae34, (u32 *) f, j);
         b = b + data_0208ae10 * 2;
         c = c + 0x40;
     } while (m == 0);

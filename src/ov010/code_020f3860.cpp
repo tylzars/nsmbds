@@ -239,26 +239,28 @@ BOOL UnkStruct_020ea010::func_ov010_020f3fc0(s32 b, UnkStruct_020391e8 *c, UnkSt
     return 0;
 }
 
-// non-matching: the first smull is `smull ip, r3, r0, r2`, not `smull r3, r2, r0, r2`; the v1.mUnk_04 store at +0xbc
-// has no `ldr r0, [r5, #4]` before it; the f->mUnk_04 store `str r1, [r4, #4]` has no `ldr r0, [sp, #4]` before it;
-// size 0x1c0 vs 0x1c4
+static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {
+    return *((volatile s32 *) (&e->mUnk_04));
+}
+
 BOOL UnkStruct_020ea010::func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e,
-                         UnkStruct_020391e8 *f) {
+                                             UnkStruct_020391e8 *f) {
     UnkStruct_020391e8 v1;
     UnkStruct_020391e8 v2 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(e, &d->mUnk_04);
+    s32 a;
     if (v2.mUnk_04 != 0) {
         s32 v3 = func_01ffc9c0(v2.mUnk_08, v2.mUnk_04);
-        s32 v4 = e->mUnk_08 - MUL_FIXED12_ROUNDED(v3, e->mUnk_04);
+        s32 v4 = e->mUnk_08 - (s32) ((s64) v3 * e->mUnk_04 + 0x800 >> 12);
         s32 v5 = b - v3;
         if (v5 != 0) {
             s32 v6 = func_01ffc9c0(v4, v5);
             v1.mUnk_04 = v6;
-            v1.mUnk_08 = MUL_FIXED12_ROUNDED(b, v6);
+            v1.mUnk_08 = (s32) ((s64) b * v6 + 0x800 >> 12);
         } else {
             if (v4 != 0) {
                 return 0;
             }
-            v1.mUnk_04 = e->mUnk_04;
+            v1.mUnk_04 = func_ov010_020f40d0_inline(e);
             v1.mUnk_08 = e->mUnk_08;
         }
         if ((u32) v1.mUnk_04 < (u32) c) {
@@ -272,14 +274,15 @@ BOOL UnkStruct_020ea010::func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d
                 v8 = e->mUnk_04;
             }
             if (v1.mUnk_04 >= v7 && v1.mUnk_04 <= v8) {
-                f->mUnk_04 = v1.mUnk_04;
-                f->mUnk_08 = v1.mUnk_08;
+                f->mUnk_04 = ((UnkStruct_020391e8 *) (&v1))->mUnk_04;
+                f->mUnk_08 = ((UnkStruct_020391e8 *) (&v1))->mUnk_08;
                 return 1;
             }
         }
     } else if ((u32) e->mUnk_04 < (u32) c) {
-        v1.mUnk_04 = e->mUnk_04;
-        v1.mUnk_08 = MUL_FIXED12_ROUNDED(b, e->mUnk_04);
+        a = e->mUnk_04;
+        v1.mUnk_04 = a;
+        v1.mUnk_08 = (s32) ((s64) b * a + 0x800 >> 12);
         s32 v9;
         s32 v10;
         if (e->mUnk_08 < d->mUnk_08) {

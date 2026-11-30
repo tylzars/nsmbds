@@ -578,16 +578,13 @@ void Unk0212a86c::func_ov010_020f64a0(u32 b, u32 c) {
     mUnk_04 = c;
 }
 
-// non-matching: stmfd sp!, {lr} with sub sp, sp, #20, not push {r4, lr} with #16; the pool word stored at [sp] is in
-// r3, not r4; the 4096 mask is in r2, not r3; the +4 load is into r3, not ip; the +476 address is in r3, not ip; 24
-// words differ (first +0x0)
 void func_ov010_020f64ac(void *a, UnkStruct_02039208 *b, u16 c) {
     UnkStruct_020f6528 *v2 = (UnkStruct_020f6528 *) a;
     UnkStruct_02039208 v1;
     v1.mUnk_04 = b->mUnk_04;
     v1.mUnk_08 = b->mUnk_08;
-    v1.mUnk_04 &= -0x1000;
     v1.mUnk_0c = b->mUnk_0c;
+    v1.mUnk_04 &= -0x1000;
     v1.mUnk_08 &= -0x1000;
     (v2->*v2->mUnk_1dc)(&v1, c);
 }

@@ -267,7 +267,6 @@ void UnkStruct_0215fe4c::func_ov054_0215fa4c(s32 a) {
     mUnk_8c = v1->mUnk_08;
 }
 
-// non-matching: sched: add r1, r0, #126 before mov ip, #1 and the ble vs after that ble; 3 words differ (first +0x3c)
 BOOL UnkStruct_0215fe4c::func_ov054_0215fabc() {
     s32 v1 = mUnk_82 / 200;
     s32 v2 = 0;
@@ -279,7 +278,7 @@ BOOL UnkStruct_0215fe4c::func_ov054_0215fabc() {
         u16 *v4 = &mUnk_7e;
         v2 = 1;
         for (; v3 < v1; v3++) {
-            *v4 = *v4 | (v2 << v3);
+            mUnk_7e |= v2 << v3;
         }
     }
     return v2;

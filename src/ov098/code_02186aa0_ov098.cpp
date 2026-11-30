@@ -330,12 +330,15 @@ void UnkStruct_02189604::func_ov098_0218744c() {
     }
 }
 
-// non-matching: regs, sched: ldrsb r3, [r1, r2] vs ldrsb r2, [r1, r2]; ldr r2, [pc, #56] vs ldr ip, [pc, #56]; mul ip,
-// r3, r1 vs mul r3, r2, r1; str r2, [sp] before str r1, [sp, #8] vs after it; 6 words differ (first +0x30)
+static inline s8 *func_ov098_0218748c_inline(s16 i) {
+    return &data_ov000_020c4ec4[i];
+}
+
 void UnkStruct_02189604::func_ov098_0218748c(s32 a) {
     Unk02020608 *v1 = func_02020608(a);
     UnkStruct_020391e8 v2(
-        data_ov000_020c4ec4[(u8) (((v1->mUnk_5c.mUnk_04 - mUnk_5c.mUnk_04) & 0x80000000) >> 31)] * 0xc00, 0x3000);
+        *func_ov098_0218748c_inline((vu8) ((v1->mUnk_5c.mUnk_04 - mUnk_5c.mUnk_04 & 0x80000000) >> 31)) * 0xc00,
+        0x3000);
     ((UnkStruct_0209a0f4 *) v1)->func_v29(&v2, 0);
 }
 

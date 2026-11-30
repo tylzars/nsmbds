@@ -481,21 +481,18 @@ Unk0204ccec *UnkStruct_0217b918::func_ov080_0217bd28(Unk02020608 *a) {
     return v6;
 }
 
-// non-matching: frame, regs, order: v2 in lr vs r1, v3 in r3 vs lr, v4 in ip vs r3, v5 in r2 vs ip, v6 in r1 vs r2; ldr
-// ip, [sp, #4] and ldr r1, [sp, #12] before ldr r3, [sp] vs after ldr lr, [sp]; add r2, r3, r2 before the first cmp vs
-// add ip, lr, ip after it; 13 words differ (first +0x18)
 BOOL UnkStruct_0217b918::func_ov080_0217be58(Unk02020608 *a) {
     s32 v1[4];
     func_0201eef8(mUnk_410, v1);
-    UnkStruct_02039208 *v2 = &a->mUnk_5c;
     s32 v3 = v1[0];
-    s32 v4 = v1[1];
     s32 v5 = v3 + v1[2];
+    s32 v4 = v1[1];
     s32 v6 = v4 - v1[3];
+    UnkStruct_02039208 *v2 = &a->mUnk_5c;
     if (v3 <= v2->mUnk_04 && v2->mUnk_04 <= v5 && v4 >= v2->mUnk_08 && v2->mUnk_08 >= v6) {
-        return TRUE;
+        return 1;
     }
-    return FALSE;
+    return 0;
 }
 
 void UnkStruct_0217b918::func_ov080_0217bec8() {

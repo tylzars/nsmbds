@@ -548,14 +548,13 @@ void func_02073ea4(s32 a, s32 b, u32 c) {
     OS_RestoreInterrupts(s);
 }
 
-// non-matching: and r1, r2, #255 in the loop, not mov r1, r2; 2 words differ
 void func_02073ddc(u32 a) {
     Unk02072498E ev;
     u32 s;
     Unk02072498 *p;
     s32 i;
     u8 j;
-
+    s32 b;
     s = OS_DisableInterrupts();
     if (data_02097660 == 1) {
         OS_RestoreInterrupts(s);
@@ -573,9 +572,15 @@ void func_02073ddc(u32 a) {
     p->mUnk_138.mUnk_08 = 0;
     p->mUnk_138.mUnk_0a = 0;
     p->mUnk_138.mUnk_10.mUnk_w = a;
-    for (i = 0; i < 16; i++) {
-        j = i;
-        p->mUnk_1d4[i].mUnk_03 = j;
+    i = 0;
+    b = (s32) i;
+    i = b;
+    if (i < 16) {
+        do {
+            j = b;
+            p->mUnk_1d4[i].mUnk_03 = j;
+            i++;
+        } while (i < 16);
     }
     ev.mUnk_00 = j;
     func_020747d0(&ev);
@@ -585,14 +590,13 @@ void func_02073ddc(u32 a) {
     OS_RestoreInterrupts(s);
 }
 
-// non-matching: and r1, r2, #255 in the loop, not mov r1, r2; 2 words differ
 void func_02073d18(void) {
     Unk02072498E ev;
     u32 s;
     Unk02072498 *p;
     s32 i;
     u8 j;
-
+    s32 a;
     s = OS_DisableInterrupts();
     if (data_02097660 == 0) {
         OS_RestoreInterrupts(s);
@@ -610,9 +614,15 @@ void func_02073d18(void) {
     p->mUnk_138.mUnk_08 = 0;
     p->mUnk_138.mUnk_0a = 0;
     p->mUnk_138.mUnk_10.mUnk_w = 0;
-    for (i = 0; i < 16; i++) {
-        j = i;
-        p->mUnk_1d4[i].mUnk_03 = j;
+    i = 0;
+    a = (u8) i;
+    i = a;
+    if (i < 16) {
+        do {
+            j = a;
+            p->mUnk_1d4[i].mUnk_03 = j;
+            i = i + 1;
+        } while (i < 16);
     }
     ev.mUnk_00 = j;
     func_020747d0(&ev);

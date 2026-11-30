@@ -15,25 +15,27 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020986e0::~UnkStruct_020986e0() {}
 
-// non-matching: regs: ldr r2 and mov r1, #2048 vs ldr r1 and mov r2, #2048; 12 words differ (first +0x8)
 void UnkStruct_02186a00::func_ov101_02185e5c() {
-    mUnk_138 = MUL_FIXED12_ROUNDED(data_ov101_02187410.mUnk_04, mUnk_f0);
-    mUnk_13c = MUL_FIXED12_ROUNDED(data_ov101_02187410.mUnk_08, mUnk_f0);
-    mUnk_140 = MUL_FIXED12_ROUNDED(data_ov101_02187410.mUnk_0c, mUnk_f0);
+    Unk020a47a0 *const a = &data_ov101_02187410;
+    mUnk_138 = (s32) ((s64) a->mUnk_04 * mUnk_f0 + 0x800 >> 12);
+    mUnk_13c = (s32) ((s64) a->mUnk_08 * mUnk_f0 + 0x800 >> 12);
+    mUnk_140 = (s32) ((s64) a->mUnk_0c * mUnk_f0 + 0x800 >> 12);
 }
 
-// non-matching: regs: ldr r2 and mov r1, #2048 vs ldr r1 and mov r2, #2048; 12 words differ (first +0x8)
 void UnkStruct_02186a00::func_ov101_02185ed8() {
-    mUnk_138 = MUL_FIXED12_ROUNDED(data_ov101_021873f4.mUnk_04, mUnk_f0);
-    mUnk_13c = MUL_FIXED12_ROUNDED(data_ov101_021873f4.mUnk_08, mUnk_f0);
-    mUnk_140 = MUL_FIXED12_ROUNDED(data_ov101_021873f4.mUnk_0c, mUnk_f0);
+    Unk020a47a0 *a;
+    a = (Unk020a47a0 *) (&data_ov101_021873f4);
+    mUnk_138 = (s32) ((s64) a->mUnk_04 * mUnk_f0 + 0x800 >> 12);
+    mUnk_13c = (s32) ((s64) a->mUnk_08 * mUnk_f0 + 0x800 >> 12);
+    mUnk_140 = (s32) ((s64) a->mUnk_0c * mUnk_f0 + 0x800 >> 12);
 }
 
-// non-matching: regs: ldr r2 and mov r1, #2048 vs ldr r1 and mov r2, #2048; 12 words differ (first +0x8)
 void UnkStruct_02186a00::func_ov101_02185f54() {
-    mUnk_134 = MUL_FIXED12_ROUNDED(data_ov101_021873d8.mUnk_00, mUnk_f0);
-    mUnk_13c = MUL_FIXED12_ROUNDED(data_ov101_021873d8.mUnk_08, mUnk_f0);
-    mUnk_140 = MUL_FIXED12_ROUNDED(data_ov101_021873d8.mUnk_0c, mUnk_f0);
+    Unk020a47a0 *a;
+    a = (Unk020a47a0 *) (&data_ov101_021873d8);
+    mUnk_134 = (s32) ((s64) a->mUnk_00 * mUnk_f0 + 0x800 >> 12);
+    mUnk_13c = (s32) ((s64) a->mUnk_08 * mUnk_f0 + 0x800 >> 12);
+    mUnk_140 = (s32) ((s64) a->mUnk_0c * mUnk_f0 + 0x800 >> 12);
 }
 
 void UnkStruct_02186a00::func_ov101_02185fd0() {

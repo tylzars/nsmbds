@@ -94,26 +94,27 @@ void UnkStruct_020c0c04::func_ov129_020c0e7c() {
     mUnk_00 = data_ov129_021188cc;
 }
 
-// non-matching: regs: v1 base in r6 and zero in r7, not r7 and r6; v7 in fp and j in ip, not ip and fp; second branch i
-// in r6 and v8 in r8, not r8 and r5; tail v5 in r2, v6 in r3 and i in r4, not r4, r4 and r3; 60 words differ (first
-// +0x20)
 void UnkStruct_020c0c04::func_ov129_020c0f28() {
     s32 v1[4];
     s32 v2[4];
     s32 v3[4];
-    s32 v4[4];
-    s32 j;
-    s32 i;
     s32 v5;
-    s32 v6;
     s32 v7;
+    s32 i;
+    s32 j;
     s32 v8;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 e;
+    s32 v6 = 0;
     if (mUnk_8d == 0) {
+        s32 a;
         for (i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) == 0) {
-                v1[i] = 0;
-            } else {
+            if ((data_02088854[i] & 2) != 0) {
                 v1[i] = func_ov129_020c0370(i);
+            } else {
+                v1[i] = 0;
             }
             if (mUnk_08[i].mUnk_00 != 0) {
                 v1[i] = mUnk_08[i].mUnk_00;
@@ -122,49 +123,56 @@ void UnkStruct_020c0c04::func_ov129_020c0f28() {
             }
             v2[i] = -1;
         }
-        v5 = 0;
+
+        e = 0;
         v6 = 0;
         while (1) {
             v7 = 0;
-            for (j = 0; j < 4; j++) {
-                if (v2[j] == -1) {
+            for (c = 0; c < 4; c++) {
+                if (v2[c] == -1) {
                     v7++;
-                    v8 = v1[j];
+                    a = v1[c];
                     break;
                 }
             }
+
             if (v7 == 0) {
                 break;
             }
             for (j = 0; j < 4; j++) {
-                if (v1[j] > v8 && v2[j] == -1) {
-                    v8 = v1[j];
+                if (v1[j] > a && v2[j] == -1) {
+                    a = v1[j];
                 }
             }
+
             for (j = 0; j < 4; j++) {
-                if (v8 == v1[j]) {
-                    v2[j] = v5;
+                if (a == v1[j]) {
+                    v2[j] = e;
                     v6++;
                 }
             }
-            v5 += v6;
+
+            e += v6;
         }
+
         if (mUnk_91 == 0) {
             for (i = 0; i < 4; i++) {
                 mUnk_08[i].mUnk_17 = v2[i];
             }
         }
     } else if (mUnk_8d == 1) {
-        for (i = 0; i < 4; i++) {
-            if ((data_02088854[i] & 2) != 0) {
-                v3[i] = mUnk_08[i].mUnk_00;
-                v4[i] = -1;
+        s32 v4[4];
+        for (b = 0; b < 4; b++) {
+            if ((data_02088854[b] & 2) != 0) {
+                v3[b] = mUnk_08[b].mUnk_00;
+                v4[b] = -1;
             } else {
-                v3[i] = 0;
-                v4[i] = 4;
+                v3[b] = 0;
+                v4[b] = 4;
             }
         }
-        v5 = 0;
+
+        e = 0;
         v6 = 0;
         while (1) {
             v7 = 0;
@@ -175,6 +183,7 @@ void UnkStruct_020c0c04::func_ov129_020c0f28() {
                     break;
                 }
             }
+
             if (v7 == 0) {
                 break;
             }
@@ -183,20 +192,24 @@ void UnkStruct_020c0c04::func_ov129_020c0f28() {
                     v8 = v3[j];
                 }
             }
+
             v7 = 0;
             for (j = 0; j < 4; j++) {
                 if (v8 == v3[j]) {
-                    v4[j] = v5;
+                    v4[j] = e;
                     v7++;
                 }
             }
-            v5 += v7;
+
+            e += v7;
         }
+
         for (j = 0; j < 4; j++) {
             if (v4[j] == -1 && v3[j] == -1) {
-                v4[j] = v5;
+                v4[j] = e;
             }
         }
+
         if (mUnk_91 == 0) {
             for (i = 0; i < 4; i++) {
                 mUnk_08[i].mUnk_17 = v4[i];
@@ -204,12 +217,13 @@ void UnkStruct_020c0c04::func_ov129_020c0f28() {
         }
     }
     v5 = 0;
-    for (i = 1; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0 && mUnk_08[0].mUnk_17 != mUnk_08[i].mUnk_17) {
+    for (d = 1; d < 4; d++) {
+        if ((data_02088854[d] & 2) != 0 && mUnk_08[0].mUnk_17 != mUnk_08[d].mUnk_17) {
             v5 = 1;
             break;
         }
     }
+
     if (v5 == 0) {
         mUnk_90 = 1;
     }
@@ -223,9 +237,11 @@ void UnkStruct_020c0c04::func_ov129_020c0f28() {
             }
         }
     }
+
     for (i = 0; i < 4; i++) {
         mUnk_08[i].mUnk_10 = 128;
     }
+
     mUnk_00 = data_ov129_021188d4;
     mUnk_88 = 48;
     mUnk_8e = 0;

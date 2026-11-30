@@ -401,19 +401,15 @@ void UnkStruct_020dcb9c::func_ov008_020dcd88(s32 a, s32 b, s32 c) {
     mUnk_00 = v1->mUnk_08;
 }
 
-// non-matching: `ldrsh r1, [r2, r0]` and `strh r1, [r5]` come before `add r0, r2, r4, lsl #2` and `ldrsh r0, [r0, #2]`,
-// not `add r1, r2, r4, lsl #2` and `ldrsh r1, [r1, #2]` before `ldrsh r0, [r2, r0]` and the first strh; 5 words differ
-// (first +0x4c)
 void UnkStruct_020dcb9c::func_ov008_020dce00(Unk020dce00 *a, u32 b) {
     Unk020e39e4 *v1 = &data_ov008_020e39e4[func_ov008_020dd038(data_02088bdc.mUnk_20)];
-    Unk020dce00 *v2 = v1->mUnk_00;
-    if (v2 == NULL) {
-        return;
+    Unk020dce00 *v2;
+    Unk020dce00 c;
+    v2 = v1->mUnk_00;
+    if (v2 != 0 && (u8) b < v1->mUnk_04) {
+        c = (v2 = v1->mUnk_00)[b];
+        *a = c;
     }
-    if ((u8) b >= v1->mUnk_04) {
-        return;
-    }
-    *a = v2[b];
 }
 
 void UnkStruct_020dcb9c::func_ov008_020dce70(s32 a, s32 b, s32 c, s32 d) {

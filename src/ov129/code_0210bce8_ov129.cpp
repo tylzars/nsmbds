@@ -144,16 +144,15 @@ void func_ov129_0210c3cc(s32 a, Unk0210926cA *b, UnkStruct_02039208 *c) {
     v1.func_ov129_0210c440(c);
 }
 
-// non-matching: regs, sched: v2 in ip vs r3 and v4 in ip vs r3, add r3, r2, #524288 before rsb r2, ip, #0 vs after rsb
-// ip, r3, #0, asr r3, r3, #12 vs asr ip, ip, #12, strh r3, [r1] vs strh r0, [r1], sub r0, r0, ip, asr #1 vs sub r0, ip,
-// r3, asr #1; 7 words differ (first +0x4)
 void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b) {
     UnkStruct_02039208 v1 = *a;
     s32 v2 = v1.mUnk_08;
     s32 v3 = v1.mUnk_04;
     s32 v4 = data_ov129_0211b5ac;
-    b->mUnk_00 = (v3 + 0x80000) >> 12;
-    b->mUnk_02 = (-v2 >> 12) - (v4 >> 1);
+    s32 c;
+    c = (-v2 >> 12) - (v4 >> 1);
+    b->mUnk_00 = v3 + 0x80000 >> 12;
+    b->mUnk_02 = c;
 }
 
 // non-matching: size: no sub sp, sp, #8 at entry and no add sp, sp, #8 before bx lr; ldrsh ip, [r0] vs ldrsh r3, [r0];

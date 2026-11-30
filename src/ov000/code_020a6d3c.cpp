@@ -629,8 +629,11 @@ BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d) {
     return 0;
 }
 
-// non-matching: x in r4, y in r6, i in r5, not x in r6, y in r5, i in r4; `and r1, r0, #255` and `mul r0, r1, r0` use r1,
-// not `and r2, r0, #255` and `mul r1, r2, r0`; 29 words differ
+static inline s32 func_ov000_020a6d3c_inline(u32 v, s32 v1) {
+    return data_ov000_020c29d8[v & 0xff].mUnk_0 +
+           (s32) ((s64) (v1 & 0xffff) * data_ov000_020c29d8[v & 0xff].mUnk_4 + 0x800 >> 12);
+}
+
 BOOL Unk020986e0B::func_ov000_020a6d3c(Unk020986e0B *b) {
     u32 v;
     u16 x;
@@ -642,19 +645,22 @@ BOOL Unk020986e0B::func_ov000_020a6d3c(Unk020986e0B *b) {
     do {
         v = func_ov000_020a9cf4(x, y);
         if (v & 0x200000) {
-            s32 v1 = mUnk_04.x;
-            b->mUnk_04.y = -((y << 12 & 0xffff0000) + (data_ov000_020c29d8[v & 0xff].mUnk_0 + MUL_FIXED12_ROUNDED(v1 & 0xffff, data_ov000_020c29d8[v & 0xff].mUnk_4)));
+            u32 v1 = mUnk_04.x;
+            i = y << 12 & 0xffff0000;
+            i += func_ov000_020a6d3c_inline(v, v1);
             b->mUnk_04.x = v1;
+            b->mUnk_04.y = -i;
             b->mUnk_04.z = mUnk_04.z;
             return 1;
         }
         if (v & 0x88990000) {
             b->mUnk_04.x = mUnk_04.x;
-            b->mUnk_04.y = -(u16) (y & 0xfff0) << 12;
+            b->mUnk_04.y = -((u16) (y & 0xfff0)) << 12;
             b->mUnk_04.z = mUnk_04.z;
             return 1;
         }
-        y += 16;
+        y = (u16) (y + 16);
+        y = (u16) y;
         i++;
     } while (i < 16);
     return 0;

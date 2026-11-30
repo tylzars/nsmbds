@@ -308,13 +308,22 @@ void UnkStruct_020b5ad8::func_ov000_020b8184() {
     }
 }
 
-// non-matching: a in r6 and p in r4, not a in r4 and p in r6; k is lsl r0, r5, #17 then lsr r6, r0, #16, not lsl r4, r5, #1 followed by lsl r0, r4, #16
-// and lsr r0, r0, #16 before each add; size 0xfc vs 0x108
+static inline void func_ov000_020b807c_inline(const void *a, void *b, s32 c) {
+    MIi_CpuCopy16(a, b, c);
+}
+
+static inline s32 func_ov000_020b807c_inline2(s32 k) {
+    return (u16) ((u16) k + 8) + 16;
+}
+
+static inline s32 func_ov000_020b807c_inline3(s32 k) {
+    return (u16) ((u16) k + 8) + 16;
+}
+
 void UnkStruct_020b5ad8::func_ov000_020b807c() {
     u8 *p;
     u8 b;
-    s32 k;
-
+    u32 k;
     b = data_ov010_0212943c;
     p = (u8 *) G2_GetBG2CharPtr();
     if (data_ov000_020cac8c & 1) {
@@ -332,10 +341,10 @@ void UnkStruct_020b5ad8::func_ov000_020b807c() {
     }
     k = b << 1;
     mUnk_4ca = b;
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) k + 16) << 6), p + 0x180, 0x80);
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) k + 16) << 6), p + 0x880, 0x80);
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) ((u16) k + 8) + 16) << 6), p + 0x200, 0x80);
-    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (((u16) ((u16) k + 8) + 16) << 6), p + 0x900, 0x80);
+    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u16) k + 16 << 6), p + 0x180, 0x80);
+    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + ((u16) k + 16 << 6), p + 0x880, 0x80);
+    func_ov000_020b807c_inline((u8 *) data_ov000_020cad10 + (func_ov000_020b807c_inline2(k) << 6), p + 0x200, 0x80);
+    MIi_CpuCopy16((u8 *) data_ov000_020cad10 + (func_ov000_020b807c_inline3(k) << 6), p + 0x900, 0x80);
 }
 
 void UnkStruct_020b5ad8::func_ov000_020b7fe4() {

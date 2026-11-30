@@ -78,15 +78,14 @@ BOOL UnkStruct_020a521c::func_ov000_020a4f7c() {
     return mUnk_04 <= 0;
 }
 
-// non-matching: p in r8, q in r7, 121 in r5, 117 in r6 and the zero in r4, not r5, r4, r7, r8 and r6;
-// ldr fp, [pc, #100] is after add r7, sl, #4, not before add r5, sl, #2; 13 words differ
 BOOL UnkStruct_020a521c::func_ov000_020a4ee8() {
-    u16 b = mUnk_00;
+    u16 b;
+    b = mUnk_00;
     if (mUnk_04 > 1) {
         u16 *p = &mUnk_02;
         s16 *q = &mUnk_04;
         do {
-            u32 r = func_ov000_020a9cf4(b, mUnk_02);
+            u32 r = func_ov000_020a9cf4(b = (u16) b, mUnk_02);
             u16 c;
             if (r & 0x20) {
                 c = 117;
@@ -94,11 +93,11 @@ BOOL UnkStruct_020a521c::func_ov000_020a4ee8() {
                 c = 121;
             }
             func_ov000_020af30c(data_ov000_020cad40, b, mUnk_02, c, 0);
-            *p += 16;
-            *q -= 1;
+            mUnk_02 += 16;
+            mUnk_04 -= 1;
         } while (mUnk_04 > 1);
     }
-    return FALSE;
+    return 0;
 }
 
 void UnkStruct_020a521c::func_ov000_020a4e3c() {

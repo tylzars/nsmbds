@@ -83,15 +83,13 @@ void Unk0218258cA::func_ov088_02180d2c() {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs, order: mov r1, #1536 and sub r1, r1, r2, lsl #10 vs lsl r1, r2, #10 and sub r1, r1, #1536; rsb
-// r3, r3, #0 with strh r3, [r0, #40] vs rsb r2, r3, #0 with strh r2, [r0, #40]; 4 words differ (first +0x14)
 void Unk0218258cA::func_ov088_02180e6c(s32 a, s32 b) {
     s32 v1 = a << 9;
     s32 v2 = -v1;
     mUnk_22 = v1;
     s32 v3 = v2 + 0x400;
     mUnk_20 = v2;
-    s32 v4 = b << 10;
+    u32 v4 = b << 10;
     s32 v5 = -v4;
     mUnk_24 = v3;
     mUnk_28 = -v3;

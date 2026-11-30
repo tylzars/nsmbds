@@ -212,8 +212,6 @@ BOOL UnkStruct_0216cda4::func_v15() {
     return TRUE;
 }
 
-// non-matching: sched: movle r0, #1 before movgt r0, #0 at +0x7c vs movgt r0, #0 before movle r0, #1; 2 words differ
-// (first +0x7c)
 BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
     BOOL v5 = func_02020608(a)->mUnk_7ac == 3;
     s32 v1 = 0x10000;
@@ -227,19 +225,17 @@ BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
         v3 = -v3;
     }
     if (v3 > v1) {
-        return FALSE;
+        return 0;
     }
     s32 v4 = mUnk_4b4[a].mUnk_08;
     if (v4 < 0) {
         v4 = -v4;
     }
-    BOOL v6;
     if (v4 > v2) {
-        v6 = FALSE;
+        return 0;
     } else {
-        v6 = TRUE;
+        return 1;
     }
-    return v6;
 }
 
 // non-matching: size: bne 0x34 over mov r0, #12, mla r0, r5, r0, r4, mvn r1, #-2147483648, two str and pop {r4, r5, r6,

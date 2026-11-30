@@ -106,8 +106,6 @@ void func_0205ce80(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-// non-matching: ldr r6, [r9, #28] before the first bl, not ldr r5, [r9, #28] after ldrsh r7, [r9, #32]; r6 and r5 swapped (smull r2, r1, r6, r3, lsr r5, r2, #12,
-// mul r2, r1, r5, rsb r1, r5, #0), not r5 and r6; 10 words differ
 void func_0205cdac(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
@@ -117,16 +115,15 @@ void func_0205cdac(s32 *a, NNSG3dMatAnmResult *b) {
     s32 r;
     s32 d;
     s32 e;
+    s16 f;
+    FX_DivAsync(h = b->mOrigHeight << 12, w = b->mOrigWidth << 12);
+    f = b->mSinCosR[0];
     d = b->mScaleST[1];
-    w = b->mOrigWidth << 12;
-    h = b->mOrigHeight << 12;
-    FX_DivAsync(h, w);
     c = b->mSinCosR[1];
     e = b->mScaleST[0];
-    s = b->mSinCosR[0];
+    r = (s32) ((s64) e * (s = f) >> 12);
+    q = (s32) (d * (s64) c >> 12);
     a[0] = (s32) ((s64) e * c >> 12);
-    r = (s32) ((s64) e * s >> 12);
-    q = (s32) ((s64) d * c >> 12);
     a[5] = q;
     a[1] = (s32) (d * (s64) s >> 12) * FX_GetDivResult() >> 12;
     FX_DivAsync(w, h);

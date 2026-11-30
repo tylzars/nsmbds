@@ -31,18 +31,21 @@ void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
     b->mAxes.mElements[8] = 0x1000 - ((v5 + v14) << 1);
 }
 
-// non-matching: ldr r0, [r4] at +0x8 and ldr r1, [r4, #4] at +0xc, not ldr r0, [r4, #4] and ldr r1, [r4]; 2 words
-// differ (first +0x8)
 void Unk021395d0::func_ov130_02137b44() {
-    s64 v3 = (s64) mUnk_04 * mUnk_04;
-    v3 += (s64) mUnk_00 * mUnk_00;
+    s64 v3;
+    s64 a;
+    s64 b;
+    b = (s64) mUnk_00 * mUnk_00;
+    v3 = (s64) mUnk_04 * mUnk_04;
+    a = b;
+    v3 = (s64) (a + v3);
     s32 v5 = mUnk_08;
     s32 v6 = mUnk_0c;
     v3 += (s64) v5 * v5;
     v3 += (s64) v6 * v6;
     s32 v1 = func_01ffc8a8((s32) (v3 >> 12));
-    mUnk_00 = MUL_FIXED12_ROUNDED(v1, mUnk_00);
-    mUnk_04 = MUL_FIXED12_ROUNDED(v1, mUnk_04);
-    mUnk_08 = MUL_FIXED12_ROUNDED(v1, mUnk_08);
-    mUnk_0c = MUL_FIXED12_ROUNDED(v1, mUnk_0c);
+    mUnk_00 = (s32) ((s64) v1 * mUnk_00 + 0x800 >> 12);
+    mUnk_04 = (s32) ((s64) v1 * mUnk_04 + 0x800 >> 12);
+    mUnk_08 = (s32) ((s64) v1 * mUnk_08 + 0x800 >> 12);
+    mUnk_0c = (s32) ((s64) v1 * mUnk_0c + 0x800 >> 12);
 }

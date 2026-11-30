@@ -125,14 +125,12 @@ void UnkStruct_0218ba40::func_ov109_0218b194() {
     func_ov109_0218b628((Unk0218ba40Fn) &UnkStruct_0218ba40::func_ov109_0218ae20, 1);
 }
 
-// non-matching: regs: v2 in r6 vs ip, v3 in r8 vs r7, v4 in r7 vs r8, the asr #1 result in ip vs lr, the 12 in r5 vs
-// r6, the mul product in lr vs r5; 17 words differ (first +0x5c)
 void UnkStruct_0218ba40::func_ov109_0218b224() {
     s32 i;
-    s32 v5;
-    s32 v3;
     s32 v4;
-    s32 v2;
+    s32 v3;
+    u8 v2;
+    UnkStruct_02039208 *a;
     mUnk_3f3 = mUnk_3f3 ^ 1;
     func_ov109_02189ec4();
     for (i = 0; i < 2; i++) {
@@ -144,11 +142,12 @@ void UnkStruct_0218ba40::func_ov109_0218b224() {
         }
         mUnk_4a0[i].mUnk_034 = v1;
     }
+
     v2 = mUnk_3f4;
     if (v2 == 0) {
         return;
     }
-    if (mUnk_3f8 == NULL) {
+    if (mUnk_3f8 == 0) {
         return;
     }
     v3 = v2;
@@ -165,13 +164,14 @@ void UnkStruct_0218ba40::func_ov109_0218b224() {
         v3--;
         v4++;
     }
-    v5 = v2 + 1;
+
     UnkStruct_02039208 v6 = mUnk_4a0[mUnk_3f3].mUnk_000;
-    UnkStruct_02039208 v7 = mUnk_4a0[(mUnk_3f3 + 1) & 1].mUnk_000;
+    UnkStruct_02039208 v7 = mUnk_4a0[mUnk_3f3 + 1 & 1].mUnk_000;
     mUnk_3f8[0].mUnk_04 = v6.mUnk_04;
     mUnk_3f8[0].mUnk_08 = v6.mUnk_08;
-    mUnk_3f8[v5].mUnk_04 = v7.mUnk_04;
-    mUnk_3f8[v5].mUnk_08 = v7.mUnk_08;
+    a = &v7;
+    mUnk_3f8[v2 + 1].mUnk_04 = a->mUnk_04;
+    mUnk_3f8[v2 + 1].mUnk_08 = v7.mUnk_08;
     func_ov109_02189f60();
 }
 
@@ -234,8 +234,6 @@ void UnkStruct_0218ba40::func_ov109_0218b628(Unk0218ba40Fn a, s32 b) {
     }
 }
 
-// non-matching: regs: v6 in r3 vs ip, a->mUnk_400 loaded into r0 vs r3, v1 in r3 vs r0, v2 in r0 vs r3; 9 words differ
-// (first +0x14)
 void UnkStruct_0218ba40::func_ov109_0218b6ec(Unk0218b6ecA *b) {
     UnkStruct_02039208 v4;
     UnkStruct_02039208 v5;
@@ -244,8 +242,8 @@ void UnkStruct_0218ba40::func_ov109_0218b6ec(Unk0218b6ecA *b) {
     }
     UnkStruct_0218c4d0 *v6 = &mUnk_4a0[0];
     u16 v7 = v6->mUnk_034;
-    s32 v1 = v6->mUnk_000.mUnk_04;
     s32 v2 = mUnk_400[v7];
+    s32 v1 = v6->mUnk_000.mUnk_04;
     s32 v3 = b->mUnk_60;
     if (v2 == 4) {
         if (v3 >= v1 + 0x8000) {

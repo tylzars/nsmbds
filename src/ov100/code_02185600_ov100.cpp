@@ -207,23 +207,20 @@ BOOL UnkStruct_021891cc::func_ov100_02185b40() {
     return TRUE;
 }
 
-// non-matching: regs: lsl r0, r0, #16 and add r0, r3, r0, asr #16 vs lsl r1, r0, #16 and add r1, r3, r1, asr #16; ldr
-// r1, [pc] after the lsl vs ldr r0, [pc]; add r1, r4, r1 vs add r3, r4, r0 with ldrsh r0, [r1] and strh r0, [r1] vs
-// ldrsh r0, [r3] and strh r0, [r3]; 11 words differ (first +0x9c)
 BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
     s8 v1 = mUnk_49c;
     if (v1 == 0) {
         mUnk_49c = v1 + 1;
         mUnk_494 = 0;
     } else if (v1 != -1) {
-        BOOL v2 = FALSE;
+        BOOL v2 = 0;
         if (mUnk_49d != 0) {
             v2 = !(data_0208af3c & mUnk_334);
         }
         if (v2 != 0) {
             func_ov100_02186a38(data_ov100_02189154, 0);
         } else {
-            mUnk_494 = mUnk_494 + (s16) func_ov100_02186728();
+            mUnk_494 += (s16) func_ov100_02186728();
             s16 *v4 = (s16 *) ((u8 *) this + 0x494);
             if (mUnk_494 < 0) {
                 *v4 += 2;
@@ -245,7 +242,7 @@ BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
         }
     }
     func_ov100_02186820();
-    return TRUE;
+    return 1;
 }
 
 BOOL UnkStruct_021891cc::func_ov100_0218606c(s32 a) {

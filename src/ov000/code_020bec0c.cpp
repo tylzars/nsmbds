@@ -231,18 +231,24 @@ void Unk020c090cA::func_ov000_020bf50c(s32 b) {
     data_ov000_020cc0e0[b] = 9;
 }
 
-// non-matching: data_02039208 is loaded into r6 and stored to [sp, #8] before the ldr r2 of data_02085aa4, not loaded
-// into ip and stored after the add of a + b*4 (r6, not lr; b*12 in r6, not lr); stores to data_ov000_020cc150 and
-// data_ov000_020cc154 follow mov r1, r4, not precede it; push {r4, r5, r6, lr}; 23 words differ (first +0x0)
+static inline u32 func_ov000_020bf530_inline(void) {
+    return data_02085aa4;
+}
+
 void Unk020c090cA::func_ov000_020bf530(s32 b) {
     UnkStruct_02039208 v1(0, 0, 0);
-
-    v1.mUnk_04 = mUnk_10[b] & data_02085aa4;
+    s32 a;
+    u32 c;
+    v1.mUnk_04 = mUnk_10[b] & func_ov000_020bf530_inline();
     v1.mUnk_08 = mUnk_18[b];
     func_ov000_020a0b64(mUnk_38[b], mUnk_3c[b], &v1, 0, 0, 0);
     func_02020250(b, 0);
     data_ov000_020cc150[b].mUnk_0 = data_ov000_020cc164.mUnk_04;
-    data_ov000_020cc154[b].mUnk_0 = (s32) data_ov000_020cc164.mUnk_08;
+    c = data_ov000_020cc164.mUnk_08;
+    c = (s32) c;
+    a = c;
+    a = (data_ov000_020cc154[b].mUnk_0 = a);
+    data_ov000_020cc154[b].mUnk_0 = a;
     func_ov000_020bf668(b);
 }
 

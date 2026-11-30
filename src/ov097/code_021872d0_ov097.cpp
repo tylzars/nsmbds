@@ -351,7 +351,6 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs: adds r2, r2, r1 vs adds r2, r1, r2; 1 words differ (first +0xb4)
 void UnkStruct_02188aac::func_ov097_021880e4(s32 a, s32 b) {
     s32 v1 = mUnk_590;
     s32 v2 = data_02080304[((v1 & 0x7fff) >> 4) * 2];
@@ -370,16 +369,19 @@ void UnkStruct_02188aac::func_ov097_021880e4(s32 a, s32 b) {
     }
     switch (a) {
         case 0:
-            v3 = (v3 * mUnk_59c) >> 12;
+            v3 = v3 * mUnk_59c >> 12;
             break;
+
         case 1:
-            v3 = (v3 * mUnk_598) >> 12;
+            v3 = v3 * mUnk_598 >> 12;
             break;
+
         default:
-            v3 = (v3 * mUnk_59a) >> 12;
+            v3 = v3 * mUnk_59a >> 12;
             break;
     }
-    s32 v5 = mUnk_596;
+
+    u32 v5 = mUnk_596;
     v3 = v5 + v3;
     if (v3 < 0) {
         v3 = 0;

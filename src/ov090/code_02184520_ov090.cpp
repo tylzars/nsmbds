@@ -78,21 +78,17 @@ void UnkStruct_02184390::func_ov090_02184788() {
     mUnk_164[3].mUnk_08 = 0xc800;
 }
 
-// non-matching: regs, order: ldr ip, [pc, #144] and str r8, [ip, #4] vs ldr r3, [pc, #144] and str r8, [r3, #4]; add
-// r5, r0, #8 and str r5, [r3] at +0x20 vs add r7, r0, #8 and str r7, [r4] at +0x50; pool word data_0208b494 vs
-// data_ov090_02185484 at +0xb0; 9 words differ (first +0x10)
 void UnkStruct_021847cc::func_ov090_021847cc(UnkStruct_02039208 *a, u16 b) {
     UnkStruct_02039208 v1(0x100000, 0x100000, 0x100000);
-    data_0208b498 = (u32 *) data_ov090_02185484;
-    data_0208b4a0 = 0x12;
-    data_0208b4b4.mUnk_04 = 0x100000;
-    data_0208b4b4.mUnk_08 = 0x100000;
-    data_0208b4b4.mUnk_0c = 0x100000;
     data_0208b494 = (u16 *) mUnk_08;
+    data_0208b4a0 = 0x12;
+    data_0208b498 = (u32 *) data_ov090_02185484;
+    data_0208b4b4.mUnk_08 = (data_0208b4b4.mUnk_04 = 0x100000);
+    data_0208b4b4.mUnk_0c = 0x100000;
     data_0208b49c = mUnk_50;
     data_0208b4a4 = mUnk_54;
     UnkStruct_02039208 v2 = *a;
-    func_02021338((Unk02021338 *) &v2);
+    func_02021338((Unk02021338 *) (&v2));
 }
 
 // non-matching: frame, regs, order: sub sp, sp, #36 vs #76 (add sp, sp, #36 vs #76); str r2, [sp, #4] then str r2, [sp]
