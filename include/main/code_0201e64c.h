@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207ff4c.h"
 #include "main/code_0201da28.h"
 #include "main/code_02012638.h"
 #include "main/code_0201f2e0.h"
@@ -61,7 +62,6 @@ extern u8 data_020cbfc0[];
 extern u8 data_020cbfc4[];
 
 extern "C" {
-void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 }
 
 u32 func_0201f53c(u32 a, u32 b, u32 c);

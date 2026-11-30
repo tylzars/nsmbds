@@ -215,11 +215,11 @@ UnkStruct_020e4010::UnkStruct_020e4010() {
 // [pc, #16] and bx ip; size 0x3c vs 0x24
 void func_ov010_020e4114(void) {
     void (UnkStruct_0201d9b8::*v1)() = &UnkStruct_0201d9b8::func_0201d9e4;
-    func_0207ff4c(data_ov010_0212955c, 16, 0x34, *(void **) &v1);
+    func_0207ff4c(data_ov010_0212955c, 16, 0x34, *(void (**)(void *)) &v1);
 }
 
 void func_ov010_020e4138(void) {
-    func_0207ff4c(data_ov010_0212989c, 16, 0xb8, (void *) func_ov000_020ab110);
+    func_0207ff4c(data_ov010_0212989c, 16, 0xb8, (void (*)(void *)) func_ov000_020ab110);
 }
 
 void UnkStruct_020e6334::func_ov010_020e415c() {

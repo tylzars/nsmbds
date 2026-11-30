@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207ff4c.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
 #include "code_020459ac.h"
@@ -93,7 +94,6 @@ extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {
 struct Unk02044cc8;
-void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 u32 func_0200e854(u32 a);
 void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);

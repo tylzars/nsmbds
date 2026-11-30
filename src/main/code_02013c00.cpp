@@ -218,13 +218,13 @@ UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a) {
 
 UnkStruct_020076ac *func_0201413c(UnkStruct_020076ac *a) {
     a->mUnk_00 = data_0203bd94;
-    func_0207ff4c(&a->mUnk_04, 10, 0x90, (void *) func_02019a10);
+    func_0207ff4c(&a->mUnk_04, 10, 0x90, (void (*)(void *)) func_02019a10);
     return a;
 }
 
 UnkStruct_020076ac *func_02014100(UnkStruct_020076ac *a) {
     a->mUnk_00 = data_0203bd94;
-    func_0207ff4c(&a->mUnk_04, 10, 0x90, (void *) func_02019a10);
+    func_0207ff4c(&a->mUnk_04, 10, 0x90, (void (*)(void *)) func_02019a10);
     func_0204c0b8(a);
     return a;
 }

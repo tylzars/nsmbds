@@ -353,7 +353,7 @@ s32 UnkStruct_0215fe4c::func_v0() {
 }
 
 UnkStruct_0215fe4c::~UnkStruct_0215fe4c() {
-    func_0207ff4c(mUnk_64, 5, 4, (void *) func_02003878);
+    func_0207ff4c(mUnk_64, 5, 4, (void (*)(void *)) func_02003878);
 }
 
 // non-matching: order: ldr r1 and str r1, [r4] before the func_0204d2ac call vs after it; 4 words differ (first +0x8)

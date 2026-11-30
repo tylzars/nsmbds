@@ -161,11 +161,11 @@ void func_ov000_020ba89c(UnkStruct_020b5ad8 *a, s32 b) {
 }
 
 void func_ov000_020ba944(void) {
-    func_0207ff4c(data_ov000_020caed8, 2, 16, (void *) func_02003080);
+    func_0207ff4c(data_ov000_020caed8, 2, 16, (void (*)(void *)) func_02003080);
 }
 
 void func_ov000_020ba968(void) {
-    func_0207ff4c(data_ov000_020caeb8, 2, 16, (void *) func_02003080);
+    func_0207ff4c(data_ov000_020caeb8, 2, 16, (void (*)(void *)) func_02003080);
 }
 
 UnkStruct_020ba98c *UnkStruct_020ba98c::func_ov000_020ba98c() {

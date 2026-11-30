@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207ff4c.h"
 #include "main/code_0200aed8.h"
 #include "main/code_02022a50.h"
 #include "main/code_0200bed4.h"
@@ -53,7 +54,6 @@ extern u8 data_02088a48;
 
 extern "C" {
 void func_02007684(const void *a, u32 b);
-void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_ov055_021726c0(void);
 BOOL func_02009560(u32 a);
 }

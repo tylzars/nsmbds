@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207ff4c.h"
 #include "main/code_020148b4.h"
 #include "code_0204430c.h"
 #include "code_0204baf0.h"
@@ -51,7 +52,6 @@ extern Unk02015ec0Fn data_0203bff4;
 extern Unk02015ec0Fn data_0203bfe4;
 
 extern "C" {
-void func_0207ff4c(void *a, s32 b, s32 c, void *d);
 void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
 }
 
