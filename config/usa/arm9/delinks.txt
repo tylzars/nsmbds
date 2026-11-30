@@ -8,12 +8,24 @@
     .bss        start:0x02043380 end:0x02043380 kind:bss align:32
 
 // provisional: file name and boundaries
+src/main/asm_02000074.s:
+    .text       start:0x02000074 end:0x02000800
+
+// provisional: file name and boundaries
 src/main/code_02000920.cpp:
     .text       start:0x02000920 end:0x02000934
 
 // provisional: file name and boundaries
+src/main/asm_02000934.s:
+    .text       start:0x02000934 end:0x02000a58
+
+// provisional: file name and boundaries
 src/main/code_02000a58.cpp:
     .text       start:0x02000a58 end:0x02000a5c
+
+// provisional: file name and boundaries
+src/main/asm_02000a5c.s:
+    .text       start:0x02000a5c end:0x02000b44
 
 // provisional: file name and boundaries
 src/main/code_02000b44.cpp:
@@ -38,6 +50,10 @@ src/main/code_020018ec.cpp:
 // provisional: file name and boundaries
 src/main/code_02003bf8.cpp:
     .text       start:0x02003bf8 end:0x02004598
+
+// provisional: file name and boundaries
+src/main/asm_02004598.s:
+    .text       start:0x02004598 end:0x020045cc
 
 // provisional: file name and boundaries
 src/main/code_020045cc.cpp:

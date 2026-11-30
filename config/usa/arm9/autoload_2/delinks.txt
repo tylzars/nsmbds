@@ -460,6 +460,10 @@ libs/autoload_2/src/code_02063fec.c:
     .text       start:0x02063fec end:0x02063ff8
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_02063ff8.s:
+    .text       start:0x02063ff8 end:0x02064050
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_02064050.c:
     .text       start:0x02064050 end:0x02064088
 
@@ -512,6 +516,10 @@ libs/autoload_2/src/code_02065a28.c:
     .text       start:0x02065a28 end:0x02065c28
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_02065c44.s:
+    .text       start:0x02065c44 end:0x02065d40
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_02065d40.c:
     .text       start:0x02065d40 end:0x02065e18
 
@@ -540,6 +548,10 @@ libs/autoload_2/src/code_020664bc.c:
     .text       start:0x020664bc end:0x02066804
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_0206689c.s:
+    .text       start:0x0206689c end:0x020668a4
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_020668a4.c:
     .text       start:0x020668a4 end:0x02066960
 
@@ -556,8 +568,16 @@ libs/autoload_2/src/code_020671ac.c:
     .text       start:0x020671ac end:0x020671bc
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_020671bc.s:
+    .text       start:0x020671bc end:0x02067258
+
+// provisional: file name and boundaries
 libs/autoload_2/src/code_02067258.c:
     .text       start:0x02067258 end:0x020673bc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_020673bc.s:
+    .text       start:0x020673bc end:0x020674bc
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_02067510.c:
@@ -1181,6 +1201,10 @@ libs/autoload_2/src/code_0204e924.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207d1b8.c:
     .text       start:0x0207d1b8 end:0x0207d50c
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_0207dea0.s:
+    .text       start:0x0207dea0 end:0x0207df30
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e528.c:
