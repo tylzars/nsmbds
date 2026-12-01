@@ -8,8 +8,7 @@ class UnkStruct_0217e228 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0217e228() {
     }
-    virtual ~UnkStruct_0217e228() {
-    }
+    virtual ~UnkStruct_0217e228();
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual BOOL func_v20();
@@ -28,7 +27,7 @@ class UnkStruct_0217e348 : public UnkStruct_0217e228 {
 public:
     UnkStruct_0217e348() {
     }
-    virtual ~UnkStruct_0217e348();
+    virtual ~UnkStruct_0217e348() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();
 };

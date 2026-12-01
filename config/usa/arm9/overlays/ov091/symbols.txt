@@ -6,12 +6,12 @@ _ZN18UnkStruct_0217e2287func_v0Ev kind:function(arm,size=0x30) addr:0x0217de04
 _ZN18UnkStruct_0217e22819func_ov091_0217de34Ev kind:function(arm,size=0x3c) addr:0x0217de34
 _ZN18UnkStruct_0217e22819func_ov091_0217de70Ev kind:function(arm,size=0x58) addr:0x0217de70
 _ZN18UnkStruct_0217e22819func_ov091_0217dec8Ev kind:function(arm,size=0x70) addr:0x0217dec8
-_ZN18UnkStruct_0217e348D1Ev kind:function(arm,size=0x8c) addr:0x0217df38
-_ZN18UnkStruct_0217e348D0Ev kind:function(arm,size=0x94) addr:0x0217dfc4
+_ZN18UnkStruct_0217e348D1Ev kind:function(arm,size=0x8c) addr:0x0217df38 weak
+_ZN18UnkStruct_0217e348D0Ev kind:function(arm,size=0x94) addr:0x0217dfc4 weak
 _ZN18UnkStruct_0217e3488func_v20Ev kind:function(arm,size=0x28) addr:0x0217e058
 _ZN18UnkStruct_0217e3487func_v0Ev kind:function(arm,size=0x34) addr:0x0217e080
 _ZN18UnkStruct_0217e22819func_ov091_0217e0b4Ev kind:function(arm,size=0xdc) addr:0x0217e0b4
 _Z19func_ov091_0217e190v kind:function(arm,size=0x70) addr:0x0217e190
-data_ov091_0217e228 kind:data(any) addr:0x0217e228
+_ZTV18UnkStruct_0217e228 kind:data(word[69]) addr:0x0217e220
 data_ov091_0217e334 kind:data(any) addr:0x0217e334 ambiguous
-data_ov091_0217e348 kind:data(any) addr:0x0217e348
+_ZTV18UnkStruct_0217e348 kind:data(word[69]) addr:0x0217e340
