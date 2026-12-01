@@ -294,7 +294,7 @@ s32 UnkStruct_02184dcc::func_v0() {
             mUnk_dc.y = 0;
             mUnk_dc.z = 0;
         }
-        ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, 0, 0, &data_ov090_02184bd0, 0);
+        ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, 0, 0, &data_ov090_02184bd0, 0);
         func_ov090_021802e0(&data_ov090_021855e0);
         mUnk_3b4 = 1;
         return TRUE;

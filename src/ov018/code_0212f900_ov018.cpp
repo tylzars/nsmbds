@@ -10,12 +10,12 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_0213250c::~UnkStruct_0213250c() {}
 
 s32 UnkStruct_0213250c::func_v3() {
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
     return 1;
 }
 
 void UnkStruct_0213250c::func_v12() {
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
 }
 
 // non-matching: order: str r3, [sp, #16] before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after ldrh ip, [r4, #164] and
@@ -71,7 +71,7 @@ void UnkStruct_0213250c::func_ov018_0212fbd4() {
     }
     Unk0213250cFn t = data_ov018_02132490;
     if (!func_ov018_0212fbd4_inline(&mUnk_530, &t)) {
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+        mUnk_120.func_ov000_020a46bc();
     }
     mUnk_576 = 0;
 }
@@ -90,9 +90,9 @@ s32 UnkStruct_0213250c::func_v0() {
     mUnk_8c.z = 0;
     mUnk_51c = 0x10000;
     mUnk_520 = 0xa000;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov018_021323fc, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
-    ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov018_021323bc, 0, 0, 0);
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov018_021323fc, 0);
+    mUnk_120.func_ov000_020a46bc();
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov018_021323bc, 0, 0, 0);
     mUnk_578 = 0;
     mUnk_579 = 0;
     mUnk_cc.x = data_ov018_021323e4[mUnk_53e / 30][mUnk_2bd];
@@ -126,10 +126,10 @@ BOOL UnkStruct_0213250c::func_v20() {
     func_ov018_02130390(0);
     mUnk_514 = mUnk_4d8.x - mUnk_5c.x + ((mUnk_2bd != 0 ? -4 : 4) << 12);
     mUnk_518 = mUnk_4d8.y - mUnk_5c.y;
-    mUnk_134 = mUnk_514;
-    mUnk_138 = mUnk_518;
-    mUnk_13c = mUnk_51c;
-    mUnk_140 = mUnk_520;
+    mUnk_120.mUnk_14.mUnk_00 = mUnk_514;
+    mUnk_120.mUnk_14.mUnk_04 = mUnk_518;
+    mUnk_120.mUnk_14.mUnk_08 = mUnk_51c;
+    mUnk_120.mUnk_14.mUnk_0c = mUnk_520;
     func_ov018_0212ff8c();
     func_ov018_0212fbd4();
     Unk0213250cFn t = data_ov018_021324b0;

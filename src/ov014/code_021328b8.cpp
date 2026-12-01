@@ -83,7 +83,7 @@ void UnkStruct_021330fc::func_ov014_02132c04() {
 
 void UnkStruct_021330fc::func_v40() {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) this;
-    if ((u16) (mUnk_1c0 & 0x80) != 0 || (u16) (mUnk_4e8.mUnk_a0 & 0x80) != 0) {
+    if ((u16) (mUnk_120.mUnk_a0 & 0x80) != 0 || (u16) (mUnk_4e8.mUnk_a0 & 0x80) != 0) {
         p->mUnk_3bc = 0x18;
         p->mUnk_3a8 = 0x1000;
     }
@@ -125,7 +125,6 @@ BOOL UnkStruct_021330fc::func_ov014_02132e4c() {
     return 1;
 }
 
-// non-matching: the call at +0x34 goes to _ZN18UnkStruct_020a4820C1Ev (0x020a4820), not func_ov000_020a4868 (0x020a4868); the other words match
 UnkStruct_021330fc *func_ov014_02132e94(void) {
     return new UnkStruct_021330fc();
 }

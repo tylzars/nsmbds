@@ -10,7 +10,7 @@ BOOL UnkStruct_0213250c::func_ov018_021303c4(s32 a) {
         data_ov000_020ca8c0 |= 1;
         func_02011e3c(60);
         mUnk_3e6 = 1;
-        func_ov000_020a4658(&mUnk_120);
+        mUnk_120.func_ov000_020a4658();
         mUnk_579 = 0;
         mUnk_53a = 0;
         mUnk_508 = 0;

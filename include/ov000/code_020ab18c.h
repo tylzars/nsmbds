@@ -6,7 +6,7 @@
 
 
 BOOL func_ov000_020ab918(s32 a, s32 b, u32 c);
-BOOL func_ov000_020ab9ac(UnkStruct_020a8140 *a);
-void func_ov000_020aba48(UnkStruct_020a8140 *a);
+BOOL func_ov000_020ab9ac(UnkStruct_020a6c28 *a);
+void func_ov000_020aba48(UnkStruct_020a6c28 *a);
 
 extern Unk020abcfc *data_ov000_020cabe4;

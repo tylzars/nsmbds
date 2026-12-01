@@ -56,12 +56,12 @@ void UnkStruct_020d0be4::func_ov010_020d2090() {
     }
     mUnk_5c3 = 0;
     mUnk_574 = 7;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov010_021214fc, (Unk020abcfcB *) data_ov010_02121514,
                               (Unk020abcfcB *) data_ov010_0212152c, 0);
-    mUnk_238 = mUnk_5c.x;
+    mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     func_ov010_020d43f4();
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a46bc();
     mUnk_57c = 4;
     mUnk_2bd = (v1 >> 4) & 1;
     mUnk_cc.y = 0x3a00;

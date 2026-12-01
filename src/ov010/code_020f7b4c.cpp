@@ -158,7 +158,7 @@ BOOL UnkStruct_02127324::func_ov010_020f8200() {
     if (v1 > mUnk_5c.x) {
         return 0;
     }
-    UnkStruct_020a8140 *v2 = mUnk_418.mUnk_0c;
+    UnkStruct_020a6c28 *v2 = mUnk_418.mUnk_0c[0];
     for (; v2 != 0; v2 = v2->mUnk_28[0]) {
         UnkStruct_020986e0 *v3 = v2->mUnk_04;
         if (v3 != 0) {

@@ -107,8 +107,6 @@ BOOL func_ov119_0218df34(void) {
     return TRUE;
 }
 
-// non-matching: pool: pool word at +0x154 is _ZN18UnkStruct_020a4820C1Ev vs func_ov000_020a4868; 1 word differs (first
-// +0x154)
 UnkStruct_0218e194 *func_ov119_0218df84(void) {
     return new UnkStruct_0218e194;
 }

@@ -260,9 +260,9 @@ s32 UnkStruct_021388a8::func_v0() {
     mUnk_ec.z = 0x1200;
     func_ov013_02131694();
     (this->*mUnk_a20)();
-    ((UnkStruct_020a4820 *) mUnk_aec)->func_ov000_020a46bc();
+    mUnk_aec.func_ov000_020a46bc();
     (this->*mUnk_a28)();
-    ((UnkStruct_020a4820 *) mUnk_b9c)->func_ov000_020a46bc();
+    mUnk_b9c.func_ov000_020a46bc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;

@@ -7,14 +7,14 @@ s32 UnkStruct_0213cf84::func_v41() {
         UnkStruct_020986e0::func_v41();
         return;
     }
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
     mUnk_dc.y = -0x1000;
     func_v62(data_ov025_02141440[mUnk_3e2], 0x1800, -0x100, 0);
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
 }
 
 void UnkStruct_0213cf84::func_v49() {
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
 }
 
 static inline BOOL func_02098a10_inline(UnkStruct_020986e0 *a) {

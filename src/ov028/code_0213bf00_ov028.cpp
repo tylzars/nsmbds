@@ -139,20 +139,20 @@ s32 UnkStruct_021413e4::func_v0() {
     mUnk_58c = data_ov028_02140e84[mUnk_570];
     mUnk_548 = data_ov028_02140f38[mUnk_570];
     *mUnk_4e4.mUnk_14 = mUnk_548;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov028_02140ef0, 0, (Unk020abcfcB *) data_ov028_02140efc,
                               0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) data_ov028_02140f68, 0);
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(v2, mUnk_ec.x);
     mUnk_4d8 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0xd000);
     mUnk_4dc = MUL_FIXED12_ROUNDED(mUnk_ec.x, 0xb600);
     mUnk_4e0 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0xd000);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
-    mUnk_134 = mUnk_4d4;
-    mUnk_138 = mUnk_4d8;
-    mUnk_13c = mUnk_4dc;
-    mUnk_140 = mUnk_4e0;
+    mUnk_120.func_ov000_020a46bc();
+    mUnk_120.mUnk_14.mUnk_00 = mUnk_4d4;
+    mUnk_120.mUnk_14.mUnk_04 = mUnk_4d8;
+    mUnk_120.mUnk_14.mUnk_08 = mUnk_4dc;
+    mUnk_120.mUnk_14.mUnk_0c = mUnk_4e0;
     mUnk_36c.mUnk_04 = 0x20;
     mUnk_36c.mUnk_08 = 0x20;
     mUnk_384.mUnk_04 = 0;
@@ -196,7 +196,7 @@ s32 UnkStruct_021413e4::func_v0() {
     mUnk_514 = 0;
     mUnk_518 = 0;
     if (mUnk_574 == 0) {
-        mUnk_146 = mUnk_146 & ~0x80;
+        mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 & ~0x80;
         *(u16 *) ((u8 *) this + 0x148) = *(u16 *) ((u8 *) this + 0x148) & ~2;
         func_ov028_02140cac(&data_ov028_02141518);
     } else {
@@ -472,7 +472,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213d120() {
         mUnk_5c1 = mUnk_5c1 + 1;
         mUnk_cc.x = 0;
         mUnk_cc.y = 0x6000;
-        func_ov000_020a4658((u8 *) &mUnk_120);
+        mUnk_120.func_ov000_020a4658();
         mUnk_564 = 0;
         mUnk_5bd = 0;
         mUnk_5b8 = 0;

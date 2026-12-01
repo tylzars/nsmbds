@@ -35,10 +35,10 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3e88() {
         mUnk_530[0] = 0xc0000400;
         mUnk_530[1] = 0;
         mUnk_530[2] = 0;
-        ((UnkStruct_020abcfc *) &mUnk_1d0)
+        ((UnkStruct_020a6c28 *) &mUnk_1d0)
             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) mUnk_530, (Unk020abcfcB *) data_ov010_02121508,
                                   (Unk020abcfcB *) data_ov010_0212152c, 0);
-        mUnk_238 = mUnk_5c.x;
+        mUnk_1d0.mUnk_64.mUnk_04 = mUnk_5c.x;
     } else if (mUnk_59e == 0) {
         if (mUnk_58c == 0) {
             mUnk_5c.x = func_02020608(mUnk_578)->mUnk_5c.x;
@@ -87,7 +87,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3e88() {
                 mUnk_ec.y = 0x1000;
             }
             mUnk_59e = 1;
-            ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+            mUnk_120.func_ov000_020a46bc();
         }
     } else {
         func_ov010_020d475c();
@@ -163,7 +163,7 @@ void UnkStruct_020d0be4::func_ov010_020d410c() {
             func_ov010_020d4eb8(data_ov010_021242f0);
             mUnk_59e = 2;
             mUnk_3f8.func_02019440(1, 0, 0x1000, 0);
-            ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+            mUnk_120.func_ov000_020a46bc();
         } else {
             func_ov010_020d4eb8(data_ov010_021242f8);
         }
@@ -179,7 +179,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d4340() {
         mUnk_5c.y = mUnk_568;
         func_ov010_020d43f4();
         if (mUnk_57c != 3) {
-            ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+            mUnk_120.func_ov000_020a46bc();
         }
     }
     func_ov010_020d4b3c();
@@ -284,7 +284,7 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
         v2.y = mUnk_5c.y;
         v2.z = mUnk_5c.z;
         UnkStruct_02039208 &v3 = mUnk_8c;
-        func_ov000_020a4658(&mUnk_120);
+        mUnk_120.func_ov000_020a4658();
         mUnk_3e4 = 1;
         s32 v4 = 0;
         while (v4 < func_020202a0()) {
@@ -474,7 +474,7 @@ void UnkStruct_020d0be4::func_ov010_020d4b3c() {
 }
 
 void UnkStruct_020d0be4::func_ov010_020d4cf4() {
-    if ((mUnk_24c & 0x1f40) == 0) {
+    if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
         return;
     }
     if ((s32) data_02088b94[2] > 0) {

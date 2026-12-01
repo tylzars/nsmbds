@@ -41,8 +41,8 @@ void UnkStruct_021284e8::func_v42(BOOL a) {
     v1->mUnk_b10 = 0;
     v1->func_ov010_02108e10();
     if (func_ov010_021031b4_inline1(v1)) {
-        u32 v4 = ((UnkStruct_020a94c8 *) v1->mUnk_1d0)->func_ov000_020a92c0((Unk020a94c8D *) v1);
-        s32 v5 = ((UnkStruct_020a8140 *) &v1->mUnk_1d0)->func_ov000_020a8140();
+        u32 v4 = ((UnkStruct_020a6c28 *) v1->mUnk_1d0)->func_ov000_020a92c0((Unk020a94c8D *) v1);
+        s32 v5 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8140();
         s32 v6 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8114(0);
         s32 v7 = ((UnkStruct_020a6c28 *) &v1->mUnk_1d0)->func_ov000_020a8114(1);
         v1->mUnk_9c8 = v1->mUnk_254;

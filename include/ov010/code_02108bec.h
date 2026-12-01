@@ -14,18 +14,6 @@ extern Unk0200ace4 data_ov011_0212e268;
 extern s32 data_ov011_0212e378;
 extern s32 data_ov011_0212e338;
 
-class Unk021090dcA {
-public:
-    Unk021090dcA() {
-        func_ov000_020a4868(mUnk_00);
-    }
-    ~Unk021090dcA() {
-        func_ov000_020a484c(mUnk_00);
-    }
-
-    /* 00 */ u8 mUnk_00[0xb0];
-};
-
 class Unk021090dcB {
 public:
     Unk021090dcB() {
@@ -45,7 +33,7 @@ public:
     virtual void func_v42(BOOL a);
 
     /* 30c */ u8 pad_30c[0x814 - 0x30c];
-    /* 814 */ Unk021090dcA mUnk_814;
+    /* 814 */ UnkStruct_020a4820 mUnk_814;
     /* 8c4 */ Unk021090dcB mUnk_8c4;
     /* 8e0 */ UnkStruct_0212b160 mUnk_8e0;
     /* 8f4 */ u8 pad_8f4[0x914 - 0x8f4];

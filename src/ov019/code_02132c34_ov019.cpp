@@ -34,8 +34,8 @@ void UnkStruct_0213746c::func_ov019_02132c34() {
 
 void UnkStruct_0213746c::func_ov019_02132da0() {
     if (mUnk_8b1 == 0) {
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov019_021371a4, 0);
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov019_021371a4, 0);
+        mUnk_120.func_ov000_020a46bc();
         mUnk_81c.y = data_ov019_021370d8[mUnk_8b2];
         mUnk_8b1++;
     } else if (mUnk_8b1 != -1) {

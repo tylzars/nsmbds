@@ -126,11 +126,11 @@ s32 UnkStruct_0218e0c4::func_v0() {
             break;
     }
     if (mUnk_2bd == 4) {
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218de9c, 0);
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218de9c, 0);
+        mUnk_120.func_ov000_020a46bc();
     } else if (mUnk_2bd == 6) {
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218deb8, 0);
-        ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218deb8, 0);
+        mUnk_120.func_ov000_020a46bc();
     }
     mUnk_520.func_ov000_020ab3b4();
     mUnk_514.mUnk_04 = mUnk_9c.mUnk_04;

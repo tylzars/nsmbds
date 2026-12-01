@@ -32,8 +32,8 @@ s32 UnkStruct_021792e4::func_v0() {
     if (func_ov000_020a76d4(mUnk_5c.x, mUnk_5c.y) == 0) {
         return FALSE;
     }
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov068_0217906c, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov068_0217906c, 0);
+    mUnk_120.func_ov000_020a46bc();
     u8 v7 = mUnk_7bd;
     mUnk_36c.mUnk_04 = 0x30;
     mUnk_36c.mUnk_08 = 0x30;
@@ -41,15 +41,15 @@ s32 UnkStruct_021792e4::func_v0() {
     mUnk_384.mUnk_08 = data_ov068_0217900c[v7];
     mUnk_378.mUnk_04 = 0x10;
     mUnk_378.mUnk_08 = 0x10;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, &data_ov068_02178ff0, &data_ov068_02178ff0, &data_ov068_02178ff0, 0);
     u8 v1 = mUnk_7bd;
     s32 v2 = mUnk_5c.y + data_ov068_0217905c[v1];
     mUnk_4a4.x = mUnk_5c.x + data_ov068_0217904c[v1];
     mUnk_4a4.y = v2;
     mUnk_4a4.z = mUnk_5c.z;
-    mUnk_1d0.mUnk_18 = (Unk020abcfcB *) &mUnk_4a4;
-    ((UnkStruct_020a94c8 *) &mUnk_1d0)->func_ov000_020a9030(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
+    mUnk_1d0.mUnk_18 = &mUnk_4a4;
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a9030(data_ov068_02178fdc[mUnk_7bd], mUnk_7bc);
     mUnk_9c.mUnk_04 = *(s16 *) ((u8 *) this + 0x25c);
     if (mUnk_7bc == 0) {
         mUnk_9c.mUnk_04 = -mUnk_9c.mUnk_04;
@@ -142,9 +142,9 @@ s32 UnkStruct_02179434::func_v0() {
     mUnk_3f0 = mUnk_08 & 1;
     mUnk_5c.z = data_ov000_020c4ed8[mUnk_3f0];
     mUnk_580 = data_ov068_02179088;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_580, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
-    mUnk_1c4 = data_ov000_020c4ec0[mUnk_3f0];
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_580, 0);
+    mUnk_120.func_ov000_020a46bc();
+    mUnk_120.mUnk_a4 = data_ov000_020c4ec0[mUnk_3f0];
     mUnk_8c.x = 0;
     mUnk_8c.y = 0x8000;
     mUnk_8c.z = 0;

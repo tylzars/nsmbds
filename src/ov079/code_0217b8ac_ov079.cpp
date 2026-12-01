@@ -24,7 +24,7 @@ void UnkStruct_0217bac8::func_ov079_0217b910() {
     mUnk_bc = -0x100;
     mUnk_dc.y = -0x1000;
     mUnk_cc.x = data_ov079_0217c0ec[mUnk_2bd ^ 1];
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
 }
 
 void UnkStruct_0217bac8::func_ov079_0217b968() {

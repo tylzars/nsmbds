@@ -89,10 +89,10 @@ BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
 
 void UnkStruct_02148934::func_ov048_02147a34() {
     s32 v2 = 0;
-    UnkStruct_020a8140 *v1 = (UnkStruct_020a8140 *) mUnk_48c.mUnk_10;
+    Unk0201b0e8B *v1 = mUnk_48c.mUnk_10;
     while (v1 != 0) {
         UnkStruct_020986e0 *v3 = v1->mUnk_04;
-        UnkStruct_020a8140 *v4 = v1->mUnk_0c[0];
+        Unk0201b0e8B *v4 = v1->mUnk_0c;
         if (v3->mUnk_11c == 1) {
             v2 = v2 + ((mUnk_5c.x - v3->mUnk_5c.x) >> 13);
         }

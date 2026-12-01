@@ -314,7 +314,7 @@ void UnkStruct_021330a4::func_ov020_02130ee0() {
     UnkStruct_020a4820 *p = mUnk_538;
     UnkStruct_020a4820 *q = (UnkStruct_020a4820 *) mUnk_748;
     do {
-        func_ov000_020a4658((u8 *) p);
+        ((UnkStruct_020a4820 *) p)->func_ov000_020a4658();
         p++;
     } while (p < q);
 }

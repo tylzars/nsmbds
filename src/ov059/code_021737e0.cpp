@@ -193,7 +193,7 @@ void UnkStruct_0217487c::func_ov059_02173ed8(s32 a) {
 
 s32 UnkStruct_0217487c::func_ov059_02173f28() {
     s32 v1 = 0;
-    UnkStruct_020a8140 *v2 = mUnk_484.mUnk_0c;
+    UnkStruct_020a6c28 *v2 = mUnk_484.mUnk_0c[0];
     while (v2 != 0) {
         Unk020abcfcC *v3 = (Unk020abcfcC *) v2->mUnk_04;
         if (v3 != 0 && v3->mUnk_11c == 1) {

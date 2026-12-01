@@ -28,14 +28,10 @@ BOOL func_ov023_0213e8b8() {
     return TRUE;
 }
 
-// non-matching: the pool word at +0xd4 is _ZN18UnkStruct_020a4820C1Ev, not func_ov000_020a4868; 1 word differs (first
-// +0xd4)
 UnkStruct_0213ed58 *func_ov023_0213e90c() {
     return new UnkStruct_0213ed58;
 }
 
-// non-matching: the pool word at +0xd4 is _ZN18UnkStruct_020a4820C1Ev, not func_ov000_020a4868; 1 word differs (first
-// +0xd4)
 UnkStruct_0213ed58 *func_ov023_0213e9f4() {
     return new UnkStruct_0213ed58;
 }

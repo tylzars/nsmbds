@@ -339,7 +339,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
         } else if (mUnk_5ac == 1) {
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
                 mUnk_3f4.func_02019440(0, 0, 0x800, 0);
-                mUnk_146 = mUnk_146 | 0x80;
+                mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 | 0x80;
                 *(u16 *) ((u8 *) this + 0x148) = *(u16 *) ((u8 *) this + 0x148) | 2;
                 func_ov028_02140cac(&data_ov028_021415b0);
                 func_ov010_0211f2ec(v2);

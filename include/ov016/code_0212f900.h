@@ -39,12 +39,7 @@ struct Unk02133a9cA {
 
 class UnkStruct_02133a9c : public UnkStruct_020cee34 {
 public:
-    UnkStruct_02133a9c() {
-        func_ov000_020a4868((u8 *) &mUnk_56c);
-        func_ov000_020a4868((u8 *) &mUnk_61c);
-        func_ov000_020a4868((u8 *) &mUnk_6cc);
-        func_ov000_020a4868((u8 *) &mUnk_77c);
-    }
+    UnkStruct_02133a9c() {}
     virtual ~UnkStruct_02133a9c();
     virtual s32 func_v0();
     virtual s32 func_v3();

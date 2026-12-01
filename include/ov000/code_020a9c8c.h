@@ -27,12 +27,9 @@ struct Unk020c2abc {
 };
 
 u32 func_ov000_020a9cf4(u32 a, u16 b);
-void func_ov000_020ab110(UnkStruct_020a8140 *a);
-UnkStruct_020a8140 *func_ov000_020ab13c(UnkStruct_020a8140 *a);
 s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
-class UnkStruct_020a6c28;
 void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d);
 s32 func_ov000_020af8f0(s32 a, u16 b, u16 c, s32 d);
 u32 func_0202040c(s32 a);

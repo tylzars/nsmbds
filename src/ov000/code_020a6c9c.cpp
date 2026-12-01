@@ -16,7 +16,7 @@ s32 func_ov000_020a6cbc(s32 a, s32 b) {
     return (s32) (((s64) a * data_ov000_020c25e8[b] + 0x800) >> 12);
 }
 
-u8 UnkStruct_020abcfc::func_ov000_020a6ca8() {
+u8 UnkStruct_020a6c28::func_ov000_020a6ca8() {
     if (mUnk_04 != 0) {
         return ((Unk020abcfcC *) mUnk_04)->mUnk_11c;
     }

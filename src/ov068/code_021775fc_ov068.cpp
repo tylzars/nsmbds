@@ -112,7 +112,7 @@ s32 UnkStruct_021792e4::func_v3() {
 BOOL UnkStruct_021792e4::func_ov068_02177ba4(s32 a) {
     s8 v1 = mUnk_7b8;
     if (v1 == 0) {
-        ((UnkStruct_020a94c8 *) &mUnk_1d0)->func_ov000_020a8de8((UnkStruct_020391e8 *) &mUnk_4b4[mUnk_7bb]);
+        ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a8de8((UnkStruct_020391e8 *) &mUnk_4b4[mUnk_7bb]);
         mUnk_7bd = *(u8 *) ((u8 *) this + 0x27d);
         mUnk_7bc = *(u8 *) ((u8 *) this + 0x27e);
         mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
@@ -146,9 +146,9 @@ BOOL UnkStruct_021792e4::func_ov068_02177cb0(s32 a) {
         mUnk_cc.y = (s32) (((s64) mUnk_b4 * data_02080304[v3 * 2] + 0x800) >> 12);
         mUnk_cc.z = 0;
         mUnk_4a4.func_ov000_020a0aac_inline(*(Vec3 *) &mUnk_cc.x);
-        if (((UnkStruct_020a94c8 *) &mUnk_1d0)->func_ov000_020a8d20() == 0) {
+        if (((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a8d20() == 0) {
             mUnk_b4 = 0;
-            func_ov000_020a4658((u8 *) &mUnk_120);
+            mUnk_120.func_ov000_020a4658();
             mUnk_dc.y = -0x4000;
             func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
             mUnk_2bd = ((mUnk_5c.x & 0x8000) >> 15) ^ 1;
@@ -175,14 +175,14 @@ BOOL UnkStruct_021792e4::func_ov068_02177cb0(s32 a) {
         if (mUnk_7bc != 0) {
             mUnk_9c.mUnk_04 = func_01ffcedc(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y,
                                             mUnk_4b4[mUnk_7bb].mUnk_04 - mUnk_4a4.x);
-            ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a4758(mUnk_9c.mUnk_04, 0, 0x8000);
+            mUnk_120.func_ov000_020a4758(mUnk_9c.mUnk_04, 0, 0x8000);
         } else {
             mUnk_9c.mUnk_04 = func_01ffcedc(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y,
                                             mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mUnk_04);
-            ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a4758(-mUnk_9c.mUnk_04, 0, 0x8000);
+            mUnk_120.func_ov000_020a4758(-mUnk_9c.mUnk_04, 0, 0x8000);
         }
-        mUnk_384.mUnk_04 = mUnk_134 >> 12;
-        mUnk_384.mUnk_08 = mUnk_138 >> 12;
+        mUnk_384.mUnk_04 = mUnk_120.mUnk_14.mUnk_00 >> 12;
+        mUnk_384.mUnk_08 = mUnk_120.mUnk_14.mUnk_04 >> 12;
     }
     return TRUE;
 }

@@ -304,24 +304,12 @@ void func_ov000_020a489c(void) {
     data_ov000_020cab14 = data_02088bd8;
 }
 
-u8 *func_ov000_020a4868(u8 *a) {
-    UnkStruct_020a4820 *b = (UnkStruct_020a4820 *) a;
-    *(void **) a = data_ov000_020c6f10;
-    b->mUnk_30.mUnk_00 = data_020391e8;
-    b->func_ov000_020a4808();
-    func_ov000_020a4714(a);
-    return a;
-}
-
-void func_ov000_020a484c(u8 *a) {
-    UnkStruct_020a4820 *b = (UnkStruct_020a4820 *) a;
-    *(void **) a = data_ov000_020c6f10;
-    b->mUnk_30.mUnk_00 = data_020391e8;
-}
-
 UnkStruct_020a4820::UnkStruct_020a4820() {
-    mUnk_30.mUnk_00 = data_020391e8;
-    func_0204c0b8(this);
+    func_ov000_020a4808();
+    func_ov000_020a4714();
+}
+
+UnkStruct_020a4820::~UnkStruct_020a4820() {
 }
 
 void UnkStruct_020a4820::func_ov000_020a4808() {
@@ -356,17 +344,16 @@ void UnkStruct_020a4820::func_ov000_020a4758(s16 b, s32 c, s32 d) {
     e.mUnk_0 = data_020391e8;
 }
 
-void func_ov000_020a4714(u8 *a) {
-    UnkStruct_020a4820 *b = (UnkStruct_020a4820 *) a;
+void UnkStruct_020a4820::func_ov000_020a4714() {
     s32 i;
-    b->mUnk_ac = b->mUnk_a0;
-    b->mUnk_a0 = 0;
-    b->mUnk_a2 = 0;
-    b->mUnk_a5 = 0;
-    b->mUnk_a6 &= ~2;
+    mUnk_ac = mUnk_a0;
+    mUnk_a0 = 0;
+    mUnk_a2 = 0;
+    mUnk_a5 = 0;
+    mUnk_a6 &= ~2;
     for (i = 0; i < 10; i++) {
-        b->mUnk_3c[i] = 0;
-        b->mUnk_64[i] = 0;
+        mUnk_3c[i] = 0;
+        mUnk_64[i] = 0;
     }
 }
 
@@ -386,22 +373,21 @@ void UnkStruct_020a4820::func_ov000_020a46bc() {
     mUnk_a8 = 1;
 }
 
-void func_ov000_020a4658(u8 *a) {
-    UnkStruct_020a4820 *b = (UnkStruct_020a4820 *) a;
-    if (b->mUnk_a8 == 0) {
+void UnkStruct_020a4820::func_ov000_020a4658() {
+    if (mUnk_a8 == 0) {
         return;
     }
-    if (b->mUnk_0c != NULL) {
-        b->mUnk_0c->mUnk_10 = b->mUnk_10;
+    if (mUnk_0c != NULL) {
+        mUnk_0c->mUnk_10 = mUnk_10;
     } else {
-        data_ov000_020caac4 = b->mUnk_10;
+        data_ov000_020caac4 = mUnk_10;
     }
-    if (b->mUnk_10 != NULL) {
-        b->mUnk_10->mUnk_0c = b->mUnk_0c;
+    if (mUnk_10 != NULL) {
+        mUnk_10->mUnk_0c = mUnk_0c;
     } else {
-        data_ov000_020caac8 = b->mUnk_0c;
+        data_ov000_020caac8 = mUnk_0c;
     }
-    b->func_ov000_020a4808();
+    func_ov000_020a4808();
 }
 
 // non-matching: regs, sched: ldrb fp, [sl, #37] (e) before ldrb r2, [sl, #36] (d) with d in r2, f in r8, h in r7, k in r4 and j in

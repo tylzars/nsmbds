@@ -28,10 +28,7 @@ class UnkStruct_02098c78;
 
 class UnkStruct_0218df24 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218df24() {
-        func_ov000_020a4868(mUnk_488);
-        func_ov000_020a4868(mUnk_538);
-    }
+    UnkStruct_0218df24() {}
     virtual ~UnkStruct_0218df24();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -57,8 +54,8 @@ public:
     /* 3f4 */ s8 mUnk_3f4;
     /* 3f5 */ u8 pad_3f5[3];
     /* 3f8 */ UnkStruct_02019948 mUnk_3f8;
-    /* 488 */ u8 mUnk_488[0xb0];
-    /* 538 */ u8 mUnk_538[0xb0];
+    /* 488 */ UnkStruct_020a4820 mUnk_488;
+    /* 538 */ UnkStruct_020a4820 mUnk_538;
     /* 5e8 */ u8 pad_5e8[0xa];
     /* 5f2 */ s8 mUnk_5f2;
     /* 5f3 */ u8 mUnk_5f3;

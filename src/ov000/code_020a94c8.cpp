@@ -3,11 +3,11 @@
 // non-matching: `mov r0, #0` is stored by `str r0, [sp, #16]` and the counter is reloaded with `ldr fp, [sp, #36]` at +0xbc,
 // not kept in fp (`mov fp, #0`, `str fp, [sp, #36]`);
 // `ldrb r4, [sl, #165]` and `mov r3, #16`, not `ldrb r3, [sl, #165]` and `mov r0, #16`; size 0x570 vs 0x590
-u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
+u32 UnkStruct_020a6c28::func_ov000_020a94c8(Unk020a94c8D *a) {
     s32 y;
     u32 z;
     u32 g;
-    Unk020a94c8B *d;
+    Unk020abcfcB *d;
     u32 e;
     u32 f;
     s32 h;
@@ -35,8 +35,8 @@ u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
     z = 0;
     mUnk_a4 = 16;
     mUnk_a5 = 16;
-    mUnk_a0 = z;
-    mUnk_a2 = z;
+    mUnk_a0[0] = z;
+    mUnk_a0[1] = z;
     e = 0;
     f = 0;
     x = 0;
@@ -52,9 +52,9 @@ u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
         t = d->mUnk_04;
     }
     h = 0;
-    u = mUnk_18->mUnk_08 + r;
-    v = mUnk_18->mUnk_08 + t;
-    y = mUnk_18->mUnk_04 + d->mUnk_0c - 0x1000;
+    u = mUnk_18->y + r;
+    v = mUnk_18->y + t;
+    y = mUnk_18->x + d->mUnk_0c - 0x1000;
     w = 0;
     for (; u < v; u += 0x10000) {
         c = func_ov000_020a75cc(y, u);
@@ -72,8 +72,8 @@ u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
         x |= 0x10;
     }
     w = 0;
-    u = mUnk_18->mUnk_08 + r;
-    o = mUnk_18->mUnk_04 - d->mUnk_0c;
+    u = mUnk_18->y + r;
+    o = mUnk_18->x - d->mUnk_0c;
     l = 0;
     for (; u < v; u += 0x10000) {
         c = func_ov000_020a75cc(o, u);
@@ -109,12 +109,12 @@ u32 UnkStruct_020a94c8::func_ov000_020a94c8(Unk020a94c8D *a) {
     g = 0;
     w = 0;
     k = 0;
-    if (mUnk_74 < 0) {
+    if (mUnk_70.mUnk_04 < 0) {
         n = -0x1000 - n;
         u = 1;
         g = 1;
         i = 4;
-    } else if (mUnk_74 == 0) {
+    } else if (mUnk_70.mUnk_04 == 0) {
         u = 2;
     }
     if (r < t) {

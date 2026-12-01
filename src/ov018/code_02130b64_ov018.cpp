@@ -80,7 +80,7 @@ BOOL UnkStruct_0213250c::func_ov018_02130d98(s32 a) {
             mUnk_5c.y + 0x5000 >= data_ov000_020cae0c[data_02085a7c]) {
             v = mUnk_1d0.func_ov000_020a917c();
         } else {
-            mUnk_24c = 0;
+            mUnk_1d0.mUnk_7c = 0;
         }
         if (v != 0) {
             func_02012398(0x1b1, (Unk02012038 *) &mUnk_5c);

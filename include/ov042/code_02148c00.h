@@ -25,29 +25,6 @@
 #include "autoload_2/code_0204c568.h"
 #include "ov042/unk_types.h"
 
-class Unk020a4868F {
-public:
-    Unk020a4868F() {
-        func_ov000_020a4868(mUnk_00);
-    }
-    ~Unk020a4868F() {
-        func_ov000_020a484c(mUnk_00);
-    }
-
-    /* 00 */ u8 mUnk_00[0x14];
-    /* 14 */ Unk020a47a0 mUnk_14;
-    /* 30 */ u8 pad_30[0x5c];
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[4];
-    /* a0 */ u16 mUnk_a0;
-    /* a2 */ u8 pad_a2[8];
-    /* aa */ u8 mUnk_aa;
-    /* ab */ u8 pad_ab[5];
-};
-
 class UnkStruct_020030a4E : public UnkStruct_0201c0f4 {
 public:
     virtual ~UnkStruct_020030a4E() {}
@@ -121,7 +98,7 @@ public:
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020030a4E mUnk_484;
-    /* 4f4 */ Unk020a4868F mUnk_4f4;
+    /* 4f4 */ UnkStruct_020a4820 mUnk_4f4;
     /* 5a4 */ s32 mUnk_5a4;
     /* 5a8 */ s32 mUnk_5a8;
     /* 5ac */ s32 mUnk_5ac;

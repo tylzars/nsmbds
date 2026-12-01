@@ -250,7 +250,7 @@ BOOL Unk02020608::func_ov010_02120130() {
     if (func_ov010_02120a14() != 0) {
         func_ov010_02107e44(2);
         data_ov000_020cab18 = 1;
-        ((UnkStruct_020a94c8 *) mUnk_1d0)->func_ov000_020a92c0((Unk020a94c8D *) this);
+        ((UnkStruct_020a6c28 *) mUnk_1d0)->func_ov000_020a92c0((Unk020a94c8D *) this);
         data_ov000_020cab18 = 0;
         if ((mUnk_24c & 0xe000) != 0 || func_ov010_02120130_inline(mUnk_24c) != 0) {
             func_ov010_0211fb38(((UnkStruct_0212db78 *) ((u8 *) this + 0x2c4))->func_ov011_0212ccbc());

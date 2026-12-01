@@ -327,9 +327,9 @@ void Unk02020608::func_ov010_02107e44(s32 b) {
         mUnk_80c = g11;
         mUnk_810 = g12;
     }
-    ((UnkStruct_020abcfc *) &mUnk_1d0)
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) &mUnk_7e4, (Unk020abcfcB *) &mUnk_7d4,
-                              (Unk020abcfcB *) &mUnk_7f4, (u32) &mUnk_804);
+                              (Unk020abcfcB *) &mUnk_7f4, (Unk020abcfcB *) &mUnk_804);
     func_020437f4(&mUnk_af8, mUnk_6bc->mUnk_38, 0x100, 0x1000, 0x10);
     func_020437f4(&mUnk_afc, mUnk_6bc->mUnk_3c, 0x100, 0x1000, 0x10);
     if (func_ov010_02107e44_inline1(mUnk_76c, 0x11)) {

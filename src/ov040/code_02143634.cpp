@@ -200,7 +200,7 @@ s32 UnkStruct_02146884::func_v0() {
     mUnk_568 = 0;
     mUnk_3e6 = 1;
     mUnk_3b4 = 1;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020ab010((s32) this, data_ov040_021464a4, 0, 0, 0);
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, data_ov040_021464a4, 0, 0, 0);
     if (data_02088bdc.mUnk_20 == 1 || data_02088bdc.mUnk_20 == 4) {
         if (func_020129b0() == 0) {
             if ((*(u32 *) ((u8 *) this + 8) & 1) != 0) {

@@ -217,12 +217,7 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {
     func_ov000_020bdca4((u8 *) this + 0x64);
 }
 
-// non-matching: bl _ZN18UnkStruct_0201325cC2Ev, not bl _ZN18UnkStruct_020a0edcC1Ev; ldr r0, [pc, #92], ldr r1, [pc,
-// #88], str r0, [r4], str r1, [r4, #92] and str r1, [r4, #108] before the bl func_ov000_020a4868 call, not present;
-// size 0x7c vs 0x60
 UnkStruct_020a11a8::UnkStruct_020a11a8() {
-    func_ov000_020a4868(&mUnk_120);
-    func_ov000_020ab13c(&mUnk_1d0);
     mUnk_288.func_0201da00();
     mUnk_1d0.mUnk_24 = &mUnk_288;
     mUnk_288.func_0201d998((Unk0201d174 *) this, 0);
@@ -231,14 +226,9 @@ UnkStruct_020a11a8::UnkStruct_020a11a8() {
     mUnk_2bf = 0;
 }
 
-// non-matching: ldr r0, [pc, #32], ldr r1, [pc, #32], str r0, [r4, #108], str r0, [r4, #92], mov r0, r4, str r1, [r4]
-// and bl _ZN18UnkStruct_0201325cD2Ev after the last func_ov000_020a484c call, not mov r0, r4 and bl
-// _ZN18UnkStruct_020a0edcD1Ev; size 0x60 vs 0x44 (D1) and 0x68 vs 0x4c (D0)
 UnkStruct_020a11a8::~UnkStruct_020a11a8() {
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
     mUnk_288.func_0201d9e4();
-    func_ov000_020ab110(&mUnk_1d0);
-    func_ov000_020a484c(&mUnk_120);
 }
 
 s32 UnkStruct_020a11a8::func_v7() {
@@ -257,7 +247,7 @@ s32 UnkStruct_020a11a8::func_v7() {
 
 void UnkStruct_020a11a8::func_v8(s32 b) {
     if ((u8) (data_ov000_020ca850 & mUnk_11f) == 0) {
-        func_ov000_020a4714(&mUnk_120);
+        mUnk_120.func_ov000_020a4714();
         if (mUnk_0f == 0) {
             func_ov000_020ab9ac(&mUnk_1d0);
             mUnk_288.func_0201d730();

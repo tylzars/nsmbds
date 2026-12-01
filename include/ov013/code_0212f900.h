@@ -372,14 +372,9 @@ public:
     /* ae8 */ s8 mUnk_ae8;
     /* ae9 */ u8 pad_ae9[1];
     /* aea */ s16 mUnk_aea;
-    /* aec */ u8 mUnk_aec[0x14];
-    /* b00 */ Unk020a47a0 mUnk_b00;
-    /* b1c */ u8 pad_b1c[0xb9c - 0xb1c];
-    /* b9c */ u8 mUnk_b9c[0x14];
-    /* bb0 */ Unk020a47a0 mUnk_bb0;
-    /* bcc */ u8 pad_bcc[0xc4c - 0xbcc];
-    /* c4c */ UnkStruct_020a8140 mUnk_c4c;
-    /* ca0 */ u8 pad_ca0[0xd04 - 0xca0];
+    /* aec */ UnkStruct_020a4820 mUnk_aec;
+    /* b9c */ UnkStruct_020a4820 mUnk_b9c;
+    /* c4c */ UnkStruct_020a6c28 mUnk_c4c;
     /* d04 */ s32 mUnk_d04;
     /* d08 */ s32 mUnk_d08;
 };

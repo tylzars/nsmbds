@@ -1,6 +1,10 @@
 #pragma once
 
+#include "main/code_020030d8.h"
+#include "code_0204baf0.h"
+
 #include "types.h"
+#include "ov000/code_020a6c28.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "code_01ffc378.h"
@@ -50,9 +54,14 @@ class UnkStruct_020a4820 {
 public:
     UnkStruct_020a4820();
     virtual ~UnkStruct_020a4820();
+    static void operator delete(void *a) {
+        func_0204c0b8(a);
+    }
     u16 func_ov000_020a445c(Unk02039208 *b, Unk020a47a0 *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);
+    void func_ov000_020a4658();
     void func_ov000_020a46bc();
+    void func_ov000_020a4714();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
     void func_ov000_020a47a0(Unk020ca8b8 *b, Unk020a47a0 *c, u8 d);
     void func_ov000_020a4808();
@@ -76,7 +85,7 @@ public:
     /* 0c */ UnkStruct_020a4820 *mUnk_0c;
     /* 10 */ UnkStruct_020a4820 *mUnk_10;
     /* 14 */ Unk020a47a0 mUnk_14;
-    /* 30 */ Unk020391e8 mUnk_30;
+    /* 30 */ UnkStruct_020391e8 mUnk_30;
     /* 3c */ s32 mUnk_3c[10];
     /* 64 */ s32 mUnk_64[10];
     /* 8c */ s32 mUnk_8c;
@@ -89,7 +98,7 @@ public:
     /* a4 */ u8 mUnk_a4;
     /* a5 */ u8 mUnk_a5;
     /* a6 */ u8 mUnk_a6;
-    /* a7 */ u8 pad_a7;
+    /* a7 */ s8 mUnk_a7;
     /* a8 */ u8 mUnk_a8;
     /* a9 */ u8 mUnk_a9;
     /* aa */ u8 mUnk_aa;
@@ -99,32 +108,6 @@ public:
 };
 
 
-class UnkStruct_020ab0d4 {
-public:
-    UnkStruct_020ab0d4();
-    virtual ~UnkStruct_020ab0d4();
-    u32 func_ov000_020a76ec(UnkStruct_02039208 *a);
-    u32 func_ov000_020a7818(UnkStruct_02039208 *a, s32 b);
-    u32 func_ov000_020a7a4c(UnkStruct_02039208 *a);
-    u32 func_ov000_020a7c34(UnkStruct_02039208 *a);
-
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ UnkStruct_02039208 *mUnk_08;
-    /* 0c */ UnkStruct_02039208 *mUnk_0c;
-    /* 10 */ UnkStruct_02039208 *mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ UnkStruct_02039208 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x2c];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0xc];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ u8 pad_68[0x8];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x1a];
-    /* 8e */ s8 mUnk_8e;
-};
 
 class UnkStruct_020bdc78 {
 public:

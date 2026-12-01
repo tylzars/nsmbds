@@ -216,6 +216,8 @@ void func_ov010_020e4114(void) {
     func_0207ff4c(data_ov010_0212955c, 16, 0x34, *(void (**)(void *)) &v1);
 }
 
+void func_ov000_020ab110(UnkStruct_020a6c28 *a);
+
 void func_ov010_020e4138(void) {
     func_0207ff4c(data_ov010_0212989c, 16, 0xb8, (void (*)(void *)) func_ov000_020ab110);
 }

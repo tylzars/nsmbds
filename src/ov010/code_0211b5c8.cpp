@@ -64,7 +64,7 @@ BOOL Unk02020608::func_ov010_0211b5c8() {
                         mUnk_b4 = 0;
                         mUnk_b8 = 0;
                     }
-                    if ((((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020a9c8c() & 0x1f40) != 0) {
+                    if ((((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a9c8c() & 0x1f40) != 0) {
                         data_ov000_020ca8c0 |= 4 << mUnk_11e;
                         if (mUnk_5c.x < data_ov000_020ca8bc) {
                             mUnk_bad++;

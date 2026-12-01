@@ -275,8 +275,8 @@ void UnkStruct_02178b04::func_v51() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    mUnk_120.func_ov000_020a46bc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;
@@ -300,8 +300,8 @@ void UnkStruct_02178b04::func_v44() {
     }
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    mUnk_120.func_ov000_020a46bc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;
@@ -314,8 +314,8 @@ void UnkStruct_02178b04::func_v43() {
     func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    mUnk_120.func_ov000_020a46bc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;
@@ -325,8 +325,8 @@ void UnkStruct_02178b04::func_v43() {
 void UnkStruct_02178b04::func_v42() {
     func_ov066_02177a40();
     mUnk_580 = data_ov066_021788cc;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, (Unk020a47a0 *) &mUnk_580, 0);
+    mUnk_120.func_ov000_020a46bc();
     mUnk_cc.x = 0;
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;

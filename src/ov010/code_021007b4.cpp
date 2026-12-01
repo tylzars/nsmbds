@@ -130,7 +130,7 @@ BOOL Unk02020608::func_ov010_02100b60(s32 b) {
                 }
             }
         } else if ((mUnk_788 & 0x830000) == 0 &&
-                   !(mUnk_bc7 != 0 && ((UnkStruct_020ab0d4 *) mUnk_1d0)->func_ov000_020a7c34(0) != 0) &&
+                   !(mUnk_bc7 != 0 && ((UnkStruct_020a6c28 *) mUnk_1d0)->func_ov000_020a7c34(0) != 0) &&
                    (mUnk_77c & 0x100000) == 0 && func_ov011_0212c610() != 0) {
             switch (mUnk_7ac) {
                 case 5:

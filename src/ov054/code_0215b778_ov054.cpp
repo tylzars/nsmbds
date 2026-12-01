@@ -434,7 +434,7 @@ s32 UnkStruct_0216e058::func_v0() {
 }
 
 s32 UnkStruct_0216e058::func_ov054_0215c824() {
-    static UnkStruct_020abcfcE v1;
+    static UnkStruct_020a6c28 v1;
     Vec3 v2 = data_ov054_0216c198;
     for (s32 v3 = 0; v3 < 2; v3++) {
         v1.func_ov000_020ab010((s32) this, 0, 0, (Unk020abcfcB *) &v2, 0);
@@ -460,7 +460,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215c934(s32 a) {
     if (v3 == 0) {
         return 0;
     }
-    if (a == 0x80000 && ((UnkStruct_020a8140 *) &mUnk_654)->func_ov000_020aa990(0) != 0) {
+    if (a == 0x80000 && ((UnkStruct_020a6c28 *) &mUnk_654)->func_ov000_020aa990(0) != 0) {
         a = 0xc0000;
     } else if (a == 0xc0000 && func_01fff93c((Unk01fff93c *) &mUnk_654, 0) != 0) {
         a = 0x80000;

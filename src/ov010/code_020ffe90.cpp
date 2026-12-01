@@ -52,7 +52,7 @@ void Unk02020608::func_ov010_020ffe90() {
     mUnk_f8 = v2;
     mUnk_bcb = 0;
     mUnk_b98 = 0;
-    ((UnkStruct_020abcfc *) mUnk_1d0)->func_ov000_020ab0b0();
+    ((UnkStruct_020a6c28 *) mUnk_1d0)->func_ov000_020ab0b0();
     s32 v4 = mUnk_758;
     mUnk_960 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_00, v4);
     mUnk_964 = MUL_FIXED12_ROUNDED(data_ov010_0212288c.mUnk_04, v4);

@@ -23,17 +23,17 @@ BOOL UnkStruct_0217bac8::func_v21() {
 
 s32 UnkStruct_0217bac8::func_v3() {
     if (mUnk_e1c == 2) {
-        func_ov000_020a4658(mUnk_4cc.mUnk_00);
-        func_ov000_020a4658(mUnk_57c.mUnk_00);
-        func_ov000_020a4658(mUnk_62c.mUnk_00);
-        func_ov000_020a4658(mUnk_6dc.mUnk_00);
-        func_ov000_020a4658(mUnk_78c.mUnk_00);
-        func_ov000_020a4658(mUnk_83c.mUnk_00);
-        func_ov000_020a4658(mUnk_8ec.mUnk_00);
-        func_ov000_020a4658(mUnk_99c.mUnk_00);
-        func_ov000_020a4658(mUnk_a4c.mUnk_00);
-        func_ov000_020a4658(mUnk_afc.mUnk_00);
-        func_ov000_020a4658(mUnk_bac.mUnk_00);
+        mUnk_4cc.func_ov000_020a4658();
+        mUnk_57c.func_ov000_020a4658();
+        mUnk_62c.func_ov000_020a4658();
+        mUnk_6dc.func_ov000_020a4658();
+        mUnk_78c.func_ov000_020a4658();
+        mUnk_83c.func_ov000_020a4658();
+        mUnk_8ec.func_ov000_020a4658();
+        mUnk_99c.func_ov000_020a4658();
+        mUnk_a4c.func_ov000_020a4658();
+        mUnk_afc.func_ov000_020a4658();
+        mUnk_bac.func_ov000_020a4658();
     }
     return TRUE;
 }
@@ -87,17 +87,17 @@ BOOL UnkStruct_0217bac8::func_v20() {
                 func_ov000_0209adb0(0);
             }
         }
-        func_ov000_020a4714(mUnk_4cc.mUnk_00);
-        func_ov000_020a4714(mUnk_57c.mUnk_00);
-        func_ov000_020a4714(mUnk_62c.mUnk_00);
-        func_ov000_020a4714(mUnk_6dc.mUnk_00);
-        func_ov000_020a4714(mUnk_78c.mUnk_00);
-        func_ov000_020a4714(mUnk_83c.mUnk_00);
-        func_ov000_020a4714(mUnk_8ec.mUnk_00);
-        func_ov000_020a4714(mUnk_99c.mUnk_00);
-        func_ov000_020a4714(mUnk_a4c.mUnk_00);
-        func_ov000_020a4714(mUnk_afc.mUnk_00);
-        func_ov000_020a4714(mUnk_bac.mUnk_00);
+        mUnk_4cc.func_ov000_020a4714();
+        mUnk_57c.func_ov000_020a4714();
+        mUnk_62c.func_ov000_020a4714();
+        mUnk_6dc.func_ov000_020a4714();
+        mUnk_78c.func_ov000_020a4714();
+        mUnk_83c.func_ov000_020a4714();
+        mUnk_8ec.func_ov000_020a4714();
+        mUnk_99c.func_ov000_020a4714();
+        mUnk_a4c.func_ov000_020a4714();
+        mUnk_afc.func_ov000_020a4714();
+        mUnk_bac.func_ov000_020a4714();
     } else {
         func_ov000_0209adb0(0);
     }

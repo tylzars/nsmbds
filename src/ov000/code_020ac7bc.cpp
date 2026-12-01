@@ -428,7 +428,7 @@ void func_ov000_020acce4(s32 a) {
     data_ov000_020cabf4 = data_ov000_020cac54[a];
 }
 
-u32 UnkStruct_020abcfc::func_ov000_020acc78(u32 a) {
+u32 UnkStruct_020a6c28::func_ov000_020acc78(u32 a) {
     u32 r;
 
     r = func_ov000_020ac7bc(a, 0);
@@ -444,7 +444,7 @@ u32 UnkStruct_020abcfc::func_ov000_020acc78(u32 a) {
 // non-matching: `mov fp, r2` and `str r3, [sp, #12]`, `str r2, [sp, #16]`,
 // not `str r2, [sp, #12]`, `str r3, [sp, #16]` and `str r2, [sp, #20]`; `ldr r1, [sl, #24]` is reloaded before each of the three
 // loads from it, not kept in r3; `ldr r9, [r0]` and `mov r4, r8`, not `ldr r7, [r0]` and `mov r5, r9`; size 0x4c0 vs 0x4bc
-u32 UnkStruct_020abcfc::func_ov000_020ac7bc(u32 a, s32 b) {
+u32 UnkStruct_020a6c28::func_ov000_020ac7bc(u32 a, s32 b) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
@@ -466,13 +466,13 @@ u32 UnkStruct_020abcfc::func_ov000_020ac7bc(u32 a, s32 b) {
     if (!func_ov000_020aaf30(this, &o2)) {
         return 0;
     }
-    o3.x = mUnk_18->mUnk_04;
-    o3.y = mUnk_18->mUnk_08;
-    o3.z = mUnk_18->mUnk_0c;
+    o3.x = mUnk_18->x;
+    o3.y = mUnk_18->y;
+    o3.z = mUnk_18->z;
     o3.x &= data_02085aa4;
-    mUnk_34 = 0;
-    mUnk_28 = 0;
-    mUnk_40 = 0;
+    mUnk_34[0] = 0;
+    mUnk_28[0] = 0;
+    mUnk_40[0] = 0;
     n = data_ov000_020cabe8;
     while (n != 0) {
         if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
@@ -487,7 +487,7 @@ u32 UnkStruct_020abcfc::func_ov000_020ac7bc(u32 a, s32 b) {
         if ((u8) (n->mUnk_6a & 6)) {
             goto next;
         }
-        if (mUnk_04 == (s32) n->mUnk_00) {
+        if (mUnk_04 == n->mUnk_00) {
             goto next;
         }
         if ((u8) (n->mUnk_6a & 0x10) && (mUnk_7c & 0x100)) {
@@ -568,8 +568,8 @@ u32 UnkStruct_020abcfc::func_ov000_020ac7bc(u32 a, s32 b) {
                 }
             }
             if (mUnk_04 != 0) {
-                mUnk_40 = n;
-                mUnk_50 = o3.x - mUnk_40->mUnk_24.mUnk_04;
+                mUnk_40[0] = n;
+                mUnk_50 = o3.x - mUnk_40[0]->mUnk_24.mUnk_04;
             }
         }
         if (h & ~0x400000) {
@@ -587,13 +587,13 @@ next:
         n = n->mUnk_04;
     }
     if (e != 0) {
-        m = mUnk_18->mUnk_08 + 0x8000;
+        m = mUnk_18->y + 0x8000;
         if (o3.y >= m) {
             o3.y = m;
         }
-        mUnk_18->mUnk_04 = o3.x;
-        mUnk_18->mUnk_08 = o3.y;
-        mUnk_18->mUnk_0c = o3.z;
+        mUnk_18->x = o3.x;
+        mUnk_18->y = o3.y;
+        mUnk_18->z = o3.z;
     }
     return r;
 }

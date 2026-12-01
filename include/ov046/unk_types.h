@@ -11,25 +11,6 @@
 
 class UnkStruct_ov046_02146c60;
 
-struct Unk02146c60A {
-    Unk02146c60A() {
-        func_ov000_020a4868((u8 *) this);
-    }
-
-    ~Unk02146c60A() {
-        func_ov000_020a484c((u8 *) this);
-    }
-
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0xa0 - 0x1c];
-    /* a0 */ u16 mUnk_a0;
-    /* a2 */ u8 pad_a2[5];
-    /* a7 */ s8 mUnk_a7;
-    /* a8 */ u8 pad_a8[8];
-};
-
 typedef BOOL (UnkStruct_ov046_02146c60::*Unk02146c60Fn)();
 
 class UnkStruct_02098c78;
@@ -70,7 +51,7 @@ public:
     void func_ov046_02148268();
     BOOL func_ov046_021482b0(Unk02146c60Fn *a);
 
-    /* 4bc */ Unk02146c60A mUnk_4bc;
+    /* 4bc */ UnkStruct_020a4820 mUnk_4bc;
     /* 56c */ s32 mUnk_56c;
     /* 570 */ s32 mUnk_570;
     /* 574 */ s32 mUnk_574;

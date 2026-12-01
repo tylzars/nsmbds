@@ -166,7 +166,7 @@ void UnkStruct_021487fc::func_ov048_02147288() {
 }
 
 void UnkStruct_021487fc::func_ov048_021472f8() {
-    UnkStruct_020a8140 *v1 = (UnkStruct_020a8140 *) mUnk_51c.mUnk_10;
+    Unk0201b0e8B *v1 = mUnk_51c.mUnk_10;
     s32 v2 = 0;
     s32 v3 = 0;
     while (v1 != 0) {
@@ -176,7 +176,7 @@ void UnkStruct_021487fc::func_ov048_021472f8() {
             v3 = v3 + (192 * v5 >> 8);
             v2 = v2 - 0x155;
         }
-        v1 = v1->mUnk_0c[0];
+        v1 = v1->mUnk_0c;
     }
 
     s32 v6 = mUnk_5a1 + v3;

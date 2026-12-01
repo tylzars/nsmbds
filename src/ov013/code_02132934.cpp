@@ -92,8 +92,8 @@ BOOL UnkStruct_021388a8::func_ov013_021337c4() {
         func_ov013_021300b4();
         func_ov010_020f98f4();
         mUnk_ab5 = 1;
-        func_ov000_020a4658(mUnk_aec);
-        func_ov000_020a4658(mUnk_b9c);
+        mUnk_aec.func_ov000_020a4658();
+        mUnk_b9c.func_ov000_020a4658();
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;

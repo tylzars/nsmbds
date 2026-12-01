@@ -34,7 +34,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
         a = 0x1400;
         b = 0x400;
         if (mUnk_ec.y >= 0x1000) {
-            UnkStruct_020a8140 *n = mUnk_3f4.mUnk_0c;
+            UnkStruct_020a6c28 *n = mUnk_3f4.mUnk_0c[0];
             while (n != 0) {
                 UnkStruct_020986e0 *o = n->mUnk_04;
                 u8 t = o->mUnk_11c;
@@ -72,7 +72,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
 void UnkStruct_02186384::func_ov099_021858d8() {
     s32 a;
     s32 b;
-    if (mUnk_3f4.mUnk_0c != 0) {
+    if (mUnk_3f4.mUnk_0c[0] != 0) {
         a = 0x800;
         b = 0x100;
     } else {

@@ -104,7 +104,7 @@ void Unk02020608::func_ov010_02116c44(s32 b) {
 
 BOOL Unk02020608::func_ov010_02116cb4() {
     mUnk_5c.y -= 0x2000;
-    ((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020a9c8c();
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a9c8c();
     s32 v1 = data_0208b3a4[0];
     if (mUnk_5c.x > v1) {
         mUnk_5c.x -= 0x1000;
@@ -132,8 +132,8 @@ BOOL Unk02020608::func_ov010_02116d48() {
     ((UnkStruct_020986e0 *) this)->func_ov000_020a0a70();
     mUnk_788 = 0;
     mUnk_790 = 0;
-    if ((((UnkStruct_020abcfc *) &mUnk_1d0)->func_ov000_020a9c8c() & 0x1f40) != 0) {
-        switch ((s32) ((UnkStruct_020a8140 *) &mUnk_1d0)->func_ov000_020a8140()) {
+    if ((((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a9c8c() & 0x1f40) != 0) {
+        switch ((s32) ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a8140()) {
             case 0x1000:
                 mUnk_788 |= 0x4000;
                 break;

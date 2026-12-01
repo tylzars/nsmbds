@@ -101,7 +101,7 @@ void UnkStruct_021526e0::func_v42() {
 }
 
 void UnkStruct_021526e0::func_v62(s32 a, s32 b, s32 c, u8 d) {
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
     if (mUnk_628 != 1 || (mUnk_08 & 0x10) == 0) {
         mUnk_628 = 2;
         mUnk_ec.x = 0x1c59;

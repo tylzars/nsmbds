@@ -24,10 +24,7 @@ typedef void (UnkStruct_02132200::*Unk02132200Fn)();
 
 class UnkStruct_021320d0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021320d0() {
-        func_ov000_020a4868(mUnk_5dc);
-        func_ov000_020a4868(mUnk_68c);
-    }
+    UnkStruct_021320d0() {}
     virtual ~UnkStruct_021320d0();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -49,8 +46,8 @@ public:
     /* 550 */ UnkStruct_02039208 mUnk_550;
     /* 560 */ UnkStruct_02039208 mUnk_560;
     /* 570 */ Unk020abcfc mUnk_570;
-    /* 5dc */ u8 mUnk_5dc[0xb0];
-    /* 68c */ u8 mUnk_68c[0xb0];
+    /* 5dc */ UnkStruct_020a4820 mUnk_5dc;
+    /* 68c */ UnkStruct_020a4820 mUnk_68c;
     /* 73c */ s32 mUnk_73c;
     /* 740 */ s32 mUnk_740;
     /* 744 */ s32 mUnk_744;

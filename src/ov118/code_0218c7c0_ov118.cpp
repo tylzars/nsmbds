@@ -64,8 +64,8 @@ s32 UnkStruct_0218fc44::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov118_0218fa70, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov118_0218fa70, 0);
+    mUnk_120.func_ov000_020a46bc();
     if ((data_ov000_020ca2cc.mUnk_00 & data_0208af3c) != 0) {
         mUnk_3fe = 1;
         mUnk_3ff = 1;

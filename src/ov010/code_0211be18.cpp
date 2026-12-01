@@ -102,7 +102,7 @@ BOOL Unk02020608::func_ov010_0211c1b8() {
                 case 2:
                     func_ov010_0210da18(0);
                     mUnk_5c.y += mUnk_cc.mUnk_08;
-                    ((UnkStruct_020a8140 *) mUnk_1d0)->func_ov000_020aa990(0);
+                    ((UnkStruct_020a6c28 *) mUnk_1d0)->func_ov000_020aa990(0);
                     if (func_ov010_02117ee4() != 0) {
                         func_ov010_0211ee7c();
                         return 1;

@@ -211,7 +211,7 @@ void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, Unk02020608 *b) {
 
 u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     u32 v1 = 0;
-    if (((UnkStruct_020a8140 *) &mUnk_608)->func_ov000_020aa990(0) != 0) {
+    if (((UnkStruct_020a6c28 *) &mUnk_608)->func_ov000_020aa990(0) != 0) {
         v1 |= 1;
     }
     if (func_01fff93c((Unk01fff93c *) &mUnk_608, 0) != 0) {

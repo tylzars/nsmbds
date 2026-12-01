@@ -581,6 +581,6 @@ void Unk02020608::func_ov010_02103074(s32 b) {
             func_ov010_021006ac(data_ov010_02127ac0, v2);
         }
     }
-    ((UnkStruct_020a94c8 *) mUnk_1d0)->func_ov000_020a9058(v2, v1);
+    ((UnkStruct_020a6c28 *) mUnk_1d0)->func_ov000_020a9058(v2, v1);
     ((void (**)(Unk02020608 *, s32)) mUnk_00)[42](this, 1);
 }

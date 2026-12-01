@@ -69,8 +69,8 @@ s32 UnkStruct_02173694::func_v0() {
     mUnk_8c.x = 0;
     mUnk_8c.y = 0;
     mUnk_8c.z = 0;
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov058_02173638, 0);
-    ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
+    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov058_02173638, 0);
+    mUnk_120.func_ov000_020a46bc();
     mUnk_4b6 = 0;
     mUnk_4b5 = 0;
     mUnk_cc.x = data_ov058_02173630[mUnk_2bd];

@@ -273,7 +273,7 @@ void UnkStruct_0217bff0::func_v50() {
     func_ov080_0217c32c_inline(this, 0x6c);
     func_ov080_0217c32c_inline(this, 0x6d);
     mUnk_3e4 = 1;
-    func_ov000_020a4658(&mUnk_120);
+    mUnk_120.func_ov000_020a4658();
     Unk02020608 *v3 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v4 =
         ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);

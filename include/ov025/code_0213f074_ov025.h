@@ -6,22 +6,6 @@
 #include "code_01fff93c.h"
 #include "code_01ffe660.h"
 
-class UnkStruct_020a4820C {
-public:
-    UnkStruct_020a4820C();
-    ~UnkStruct_020a4820C();
-
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk020ca8b8 *mUnk_04;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ Unk020a47a0 mUnk_14;
-    /* 30 */ u8 pad_30[0x6c];
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u8 pad_a0[6];
-    /* a6 */ u8 mUnk_a6;
-    /* a7 */ u8 pad_a7[9];
-};
-
 class UnkStruct_0213f074;
 
 typedef BOOL (UnkStruct_0213f074::*Unk0213f074Fn)(s32);
@@ -64,7 +48,7 @@ public:
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4[5];
     /* 73c */ Unk0213f074Fn mUnk_73c;
     /* 744 */ Unk020a47a0 mUnk_744;
-    /* 760 */ UnkStruct_020a4820C mUnk_760[5];
+    /* 760 */ UnkStruct_020a4820 mUnk_760[5];
     /* ad0 */ UnkStruct_02039208 mUnk_ad0;
     /* ae0 */ UnkStruct_02003080 mUnk_ae0[0x30];
     /* de0 */ s32 mUnk_de0[0x30];

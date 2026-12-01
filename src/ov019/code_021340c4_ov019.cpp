@@ -140,7 +140,7 @@ void UnkStruct_0213746c::func_ov019_021346ac() {
         }
         func_02012398(0x1be, (Unk02012038 *) &mUnk_5c);
     }
-    if ((mUnk_24c & 0x1f40) == 0) {
+    if ((mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
         return;
     }
     if (mUnk_cc.x > 0) {

@@ -186,12 +186,12 @@ static inline BOOL func_ov059_02173568_inline(UnkStruct_020986e0 *a) {
 }
 
 BOOL UnkStruct_0217472c::func_ov059_02173568() {
-    UnkStruct_020a8140 *v1 = mUnk_42c.mUnk_0c;
+    UnkStruct_020a6c28 *v1 = mUnk_42c.mUnk_0c[0];
     while (v1 != 0) {
         s32 v5;
         UnkStruct_020986e0 *v3 = v1->mUnk_04;
         if (v3 != 0 && func_ov059_02173568_inline(v3)) {
-            s8 v4 = ((UnkStruct_020abcfc *) v1)->mUnk_8e;
+            s8 v4 = ((UnkStruct_020a6c28 *) v1)->mUnk_8e;
             if ((u32) v4 < 2) {
                 v5 = v3->mUnk_5c.x;
                 UnkStruct_02039208 v2;

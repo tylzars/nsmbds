@@ -293,7 +293,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218da5c() {
     while (v1 != 0) {
         UnkStruct_020986e0 *v2 = v1->mUnk_04;
         if (v2->mUnk_11c == 1) {
-            func_02020608(mUnk_1c7);
+            func_02020608(mUnk_120.mUnk_a7);
             return TRUE;
         }
         v1 = v1->mUnk_0c;

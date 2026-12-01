@@ -2,14 +2,6 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020a3e04.h"
 
-inline UnkStruct_020abcfcB::UnkStruct_020abcfcB() {
-    func_ov000_020ab13c((UnkStruct_020a8140 *) this);
-}
-
-inline UnkStruct_020abcfcB::~UnkStruct_020abcfcB() {
-    func_ov000_020ab110((UnkStruct_020a8140 *) this);
-}
-
 inline UnkStruct_0201d9b8B::UnkStruct_0201d9b8B() {
     func_0201da00();
 }
@@ -18,14 +10,6 @@ inline UnkStruct_0201d9b8B::~UnkStruct_0201d9b8B() {
     func_0201d9e4();
 }
 
-inline UnkStruct_020a4820B::UnkStruct_020a4820B() {
-    func_ov000_020a4868((u8 *) this);
-}
-
-inline UnkStruct_020a4820B::~UnkStruct_020a4820B() {
-    func_ov000_020a484c((u8 *) this);
-}
-
-UnkStruct_020abcfcB data_ov010_0212989c[16];
+UnkStruct_020a6c28 data_ov010_0212989c[16];
 UnkStruct_0201d9b8B data_ov010_0212955c[16];
-UnkStruct_020a4820B data_ov010_021294ac;
+UnkStruct_020a4820 data_ov010_021294ac;

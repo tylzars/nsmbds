@@ -42,7 +42,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
             if ((u16) (mUnk_d4e & v4) != 0) {
                 if ((u16) (mUnk_d52 & v4) != 0) {
                     func_ov054_02162c44(i);
-                    func_ov000_020a4658(mUnk_48c[i].mUnk_00);
+                    mUnk_48c[i].func_ov000_020a4658();
                     mUnk_d4e &= (u16) ~v3;
                     mUnk_d50 |= (u16) v3;
                     if (mUnk_d50 == 0xffff) {
@@ -61,10 +61,10 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                         func_02022674(v1.x, v1.y, v1.z);
                     }
                     if ((u16) (mUnk_d4c & v4) != 0) {
-                        ((UnkStruct_020abcfc *) &mUnk_1d0)
+                        ((UnkStruct_020a6c28 *) &mUnk_1d0)
                             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov054_0216c254, 0, 0, 0);
                     } else {
-                        ((UnkStruct_020abcfc *) &mUnk_1d0)
+                        ((UnkStruct_020a6c28 *) &mUnk_1d0)
                             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov054_0216c23c, 0, 0, 0);
                     }
                     {
@@ -72,7 +72,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                         mUnk_5c.x = mUnk_b6c[i].mUnk_04;
                         mUnk_5c.y = mUnk_b6c[i].mUnk_08;
                         mUnk_cc.y = -0x800;
-                        mUnk_25e = -1;
+                        mUnk_1d0.mUnk_8e = -1;
                         u32 v6 = mUnk_1d0.func_ov000_020a917c();
                         if (v6 != 0) {
                             func_ov054_02162c44(i);
@@ -84,7 +84,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                             if ((v6 & 0x10000000) == 0) {
                                 func_02012398(0x42, (Unk02012038 *) &v1);
                             }
-                            func_ov000_020a4658(mUnk_48c[i].mUnk_00);
+                            mUnk_48c[i].func_ov000_020a4658();
                             mUnk_d4e &= (u16) ~v3;
                             mUnk_d50 |= (u16) v3;
                             if (mUnk_d50 == 0xffff) {
@@ -106,7 +106,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                     if ((u16) (mUnk_d50 & v4) == 0) {
                         if (mUnk_b6c[i].mUnk_08 < -0x20000 - (data_ov000_020cad94[mUnk_d5b] + data_ov000_020cada4[mUnk_d5b])) {
                             mUnk_d50 |= (u16) v3;
-                            func_ov000_020a4658(mUnk_48c[i].mUnk_00);
+                            mUnk_48c[i].func_ov000_020a4658();
                         }
                     }
                 }

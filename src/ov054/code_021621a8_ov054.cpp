@@ -249,7 +249,7 @@ void UnkStruct_02170144::func_v54(UnkStruct_020986e0 *a) {
     for (i = 0; i < 10; i++) {
         if ((u16) (mUnk_d4e & (u16) (1 << i)) != 0 && (u16) (mUnk_d50 & (u16) (1 << i)) == 0) {
             func_ov054_02162c44(i);
-            func_ov000_020a4658(mUnk_48c[i].mUnk_00);
+            mUnk_48c[i].func_ov000_020a4658();
             mUnk_d50 |= (u16) (1 << i);
             mUnk_d4e &= (u16) ~(1 << i);
         }
@@ -273,7 +273,7 @@ s32 UnkStruct_02039208::func_ov054_02162f00(u8 b) {
 s32 UnkStruct_02170144::func_v3() {
     s32 i;
     for (i = 0; i < 10; i++) {
-        func_ov000_020a4658(mUnk_48c[i].mUnk_00);
+        mUnk_48c[i].func_ov000_020a4658();
     }
     return 1;
 }

@@ -5,7 +5,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {
 
 // non-matching: `mov r5, r1` and `ldr r8, [r0]` and `ldr r1, [sl, #24]` reloaded before each of the three loads from it,
 // not `mov r6, r1`, `ldr r5, [r0]` and `ldr r3, [sl, #24]` kept in r3; size 0x52c vs 0x520
-u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
+u32 UnkStruct_020a6c28::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
@@ -26,12 +26,12 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
     if (!func_ov000_020aadf8(&o2, b)) {
         return 0;
     }
-    o3.x = mUnk_18->mUnk_04 & data_02085aa4;
-    o3.y = mUnk_18->mUnk_08;
-    o3.z = mUnk_18->mUnk_0c;
-    mUnk_3c = 0;
-    mUnk_30 = 0;
-    mUnk_48 = 0;
+    o3.x = mUnk_18->x & data_02085aa4;
+    o3.y = mUnk_18->y;
+    o3.z = mUnk_18->z;
+    mUnk_34[2] = 0;
+    mUnk_28[2] = 0;
+    mUnk_40[2] = 0;
     n = data_ov000_020cabe8;
     while (n != 0) {
         f = n->mUnk_60;
@@ -50,7 +50,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
         if ((u8) (n->mUnk_6a & 6)) {
             goto next;
         }
-        if (mUnk_04 == (s32) n->mUnk_00) {
+        if (mUnk_04 == n->mUnk_00) {
             goto next;
         }
         o1.x = o2.x;
@@ -143,7 +143,7 @@ u32 UnkStruct_020abcfc::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
                 }
             }
             if (mUnk_04 != 0) {
-                mUnk_48 = n;
+                mUnk_40[2] = n;
             }
         }
         n->mUnk_64 |= h;
@@ -159,16 +159,16 @@ next:
         n = n->mUnk_04;
     }
     if (r != 0) {
-        s32 t = mUnk_18->mUnk_04 & data_02085aa4;
+        s32 t = mUnk_18->x & data_02085aa4;
         if (o3.x >= t + 0x8000) {
             o3.x = t + 0x8000;
         }
         if (o3.x <= t - 0x8000) {
             o3.x = t - 0x8000;
         }
-        mUnk_18->mUnk_04 = o3.x;
-        mUnk_18->mUnk_08 = o3.y;
-        mUnk_18->mUnk_0c = o3.z;
+        mUnk_18->x = o3.x;
+        mUnk_18->y = o3.y;
+        mUnk_18->z = o3.z;
     }
     return r;
 }
