@@ -1,6 +1,7 @@
 #include "ov040/code_02144954.h"
 #include "ov040/code_02143634.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -152,7 +153,7 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
         return;
     }
     mUnk_11e = data_ov000_020ca298;
-    Unk02020608 *p = func_02020608(data_ov000_020ca298);
+    UnkStruct_021284e8 *p = func_02020608(data_ov000_020ca298);
     s32 v = p->mUnk_7ac;
     if (func_ov040_021450e0_inline(v, 0)) {
         b += 0x1000;

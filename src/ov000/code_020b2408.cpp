@@ -1,5 +1,7 @@
 #include "ov000/code_020b2408.h"
 #include "code_01fff93c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 // non-matching: the two element reads at +0x60 and +0x124 are `ldr r1, [r0, r7, lsl #4]` and `ldr r0, [r0, r7, lsl #4]` with their own pool addresses, not `add r1, r1, r7, lsl #4` then `ldr r1, [r1, #8]` and `add r0, r0, r7, lsl #4` then `ldr r0, [r0, #4]`;
 // the first loads are `ldr r3, [pc, #1264]` / `ldr r0, [pc, #1264]` with `ldr r5, [r3, r7, lsl #3]` and `ldr r4, [r0, r7, lsl #3]`, not three pool loads into r0, r4, r1 followed by `ldr r0, [r0, r7, lsl #3]`; size 0x594 vs 0x5a4
@@ -145,7 +147,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
             }
         }
     }
-    Unk02020608 *p = func_02020608(c);
+    UnkStruct_021284e8 *p = func_02020608(c);
     if (p != 0) {
         if (p->mUnk_7b0 != 0) {
             data_ov000_020cae24[c] = 0x1800;

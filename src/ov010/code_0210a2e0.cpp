@@ -1,10 +1,12 @@
 #include "ov010/code_0210a2e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-static inline BOOL func_ov010_0210a2e0_inline1(Unk02020608 *a) {
+static inline BOOL func_ov010_0210a2e0_inline1(UnkStruct_021284e8 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
-BOOL Unk02020608::func_ov010_0210a2e0(Unk02020608 *b, s32 *c) {
+BOOL UnkStruct_021284e8::func_ov010_0210a2e0(UnkStruct_021284e8 *b, s32 *c) {
     if (func_ov010_0210aa0c(b, c) != 0) {
         return 1;
     }

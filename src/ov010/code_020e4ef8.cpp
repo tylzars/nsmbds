@@ -1,6 +1,7 @@
 #include "ov010/code_020e4ef8.h"
 #include "main/code_0201fb30.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -25,7 +26,7 @@ void UnkStruct_020e6334::func_ov010_020e4fac() {
     s32 v1;
     s32 v2;
     if (mUnk_ad == 0) {
-        Unk02020608 *v3 = data_ov000_020ca858(mUnk_2c.x >> 12, mUnk_2c.y >> 12, &v1, &v2);
+        UnkStruct_021284e8 *v3 = data_ov000_020ca858(mUnk_2c.x >> 12, mUnk_2c.y >> 12, &v1, &v2);
         mUnk_ad = mUnk_ad + 1;
         mUnk_a0 = 0;
         mUnk_3c.x = data_ov010_021219bc[v3->mUnk_2bd ^ 1];
@@ -260,7 +261,7 @@ void UnkStruct_020e6334::func_ov010_020e573c() {
 void UnkStruct_020e6334::func_ov010_020e57c0() {}
 
 void UnkStruct_020e6334::func_ov010_020e57c4() {
-    Unk02020608 *v1 = func_02020608(mUnk_af);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_af);
     if (mUnk_a0 != v1->mUnk_2be) {
         func_ov010_020e64f0(mUnk_aa);
         return;

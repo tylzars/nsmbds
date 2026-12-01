@@ -1,6 +1,7 @@
 #include "ov010/code_020dee0c.h"
 #include "ov010/code_020dc99c.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_021261d4::func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     s32 v1 = mUnk_120.mUnk_3c[4];

@@ -198,6 +198,6 @@ extern s32 data_ov000_020cad08;
 extern s16 data_ov000_020c4ec8[2];
 void func_0202000c(s32 a);
 void func_ov010_020f98f4(void);
-void func_ov010_0211f2ec(Unk02020608 *a);
+void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;

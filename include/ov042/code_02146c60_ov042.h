@@ -17,8 +17,8 @@ public:
     BOOL func_ov042_02146e48();
     BOOL func_ov042_02146f7c();
     BOOL func_ov042_021470b0();
-    void func_ov042_021471c4(Unk02020608 *a);
-    BOOL func_ov042_021472c4(Unk02020608 *a);
+    void func_ov042_021471c4(UnkStruct_021284e8 *a);
+    BOOL func_ov042_021472c4(UnkStruct_021284e8 *a);
     BOOL func_ov042_02147334();
     void func_ov042_021473fc();
     BOOL func_ov042_02147444(Unk02151c4cFn *a);

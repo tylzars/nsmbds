@@ -1,5 +1,6 @@
 #include "ov016/code_02130d0c.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov016_02131b38_inline(s32 a, s32 b) {
     return a == b;
@@ -12,7 +13,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
     s8 s = mUnk_985;
     if (s == 0) {
         mUnk_985 = s + 1;
-        Unk02020608 *p = func_02020608(mUnk_981);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_981);
         mUnk_983 = mUnk_981;
         ((UnkStruct_020986e0 *) p)->func_v46();
         UnkStruct_02039208 v;
@@ -34,9 +35,9 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         s32 c = q->z;
         s32 b = q->y;
         s32 d = q->x;
-        p->mUnk_cc.mUnk_04 = d;
-        p->mUnk_cc.mUnk_08 = b;
-        p->mUnk_d8 = c;
+        p->mUnk_cc.x = d;
+        p->mUnk_cc.y = b;
+        p->mUnk_cc.z = c;
         ((UnkStruct_0209a0f4 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
         s32 y = mUnk_92c;
         s32 z = v.z;
@@ -49,7 +50,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         mUnk_cc.x = 0;
         mUnk_cc.y = 0x3000;
     } else if (s == -1) {
-        Unk02020608 *p = func_02020608(mUnk_983);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_983);
         p->mUnk_778 &= ~0x80000;
         func_ov016_02132578();
     } else {
@@ -85,7 +86,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130eb8() {
     } else {
         ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
-        Unk02020608 *p = func_02020608(mUnk_981);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_981);
         UnkStruct_02039208 v;
         UnkStruct_02039208 *a = &p->mUnk_5c;
         s32 w = a->x;
@@ -466,7 +467,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02131b38() {
             mUnk_958--;
         } else {
             s32 w = v1 + (j << 15);
-            Unk02020608 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
+            UnkStruct_021284e8 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
             UnkStruct_02039208 v;
             UnkStruct_02039208 *a = &p->mUnk_5c;
             v.x = a->x;

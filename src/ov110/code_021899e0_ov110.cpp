@@ -13,6 +13,8 @@
 #include "code_020459ac.h"
 #include "code_01ffef50.h"
 #include "ov110/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 typedef UnkStruct_02039208 (*Unk02045bdcFn)(const UnkStruct_02039208 &, const Vec3 &);
 
@@ -181,11 +183,11 @@ BOOL UnkStruct_0218a814::func_ov110_02189f90() {
                 func_ov110_0218a148(1);
                 if (mUnk_4c8 >= 16) {
                     if (mUnk_4ce[0] >= 0) {
-                        Unk02020608 *v2 = func_02020608(0);
+                        UnkStruct_021284e8 *v2 = func_02020608(0);
                         v2->mUnk_77c |= 0x80;
                     }
                     if (mUnk_4ce[1] >= 0) {
-                        Unk02020608 *v3 = func_02020608(1);
+                        UnkStruct_021284e8 *v3 = func_02020608(1);
                         v3->mUnk_77c |= 0x80;
                     }
                 }
@@ -274,9 +276,9 @@ void UnkStruct_0218a814::func_ov110_0218a2ec(s32 a) {
         mUnk_4d3[a] = -1;
         mUnk_4ca[a] = 0;
     } else {
-        Unk02020608 *v1 = func_02020608(mUnk_4d3[a]);
+        UnkStruct_021284e8 *v1 = func_02020608(mUnk_4d3[a]);
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
-        v1->mUnk_cc.mUnk_08 = mUnk_4a4[a].mUnk_08;
+        v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
         func_02012398(0x15e, (Unk02012038 *) &mUnk_5c);
     }

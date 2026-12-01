@@ -8,13 +8,15 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 #include "ov068/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_02179194::~UnkStruct_02179194() {}
 
 void UnkStruct_02179194::func_v50() {
-    Unk02020608 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v3;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);
     s32 v4 = (mUnk_390.mUnk_08 + mUnk_39c.mUnk_08) >> 1;
@@ -68,7 +70,7 @@ s32 UnkStruct_02179194::func_v41() {
 
 s32 UnkStruct_02179194::func_v3() {
     for (s32 i = 0; i < func_020202a0(); i++) {
-        Unk02020608 *v1 = func_02020608(i);
+        UnkStruct_021284e8 *v1 = func_02020608(i);
         if (v1 != 0 && v1->mUnk_688 == this) {
             func_ov011_0212bde0(v1, this);
         }

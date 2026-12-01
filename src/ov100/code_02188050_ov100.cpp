@@ -5,6 +5,8 @@
 #include "main/code_02013c00.h"
 #include "autoload_2/code_0204d23c.h"
 #include "code_01ffef50.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -244,7 +246,7 @@ void UnkStruct_021897a0::func_ov100_021887c8() {
 }
 
 void UnkStruct_021897a0::func_ov100_02188930(s32 a) {
-    Unk02020608 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = func_02020608(a);
     v1->func_ov010_0210dc3c(&mUnk_5c);
     mUnk_5f0[a] = v1->mUnk_5c.x - mUnk_5c.x;
     mUnk_5f8[a] = v1->mUnk_5c.y - mUnk_5c.y;
@@ -286,7 +288,7 @@ static inline BOOL func_ov100_02188ab0_inline(s32 a, s32 b) {
 
 void UnkStruct_02098c78::func_ov100_02188ab0(UnkStruct_02098c78 *b) {
     UnkStruct_021897a0 *v2;
-    Unk02020608 *v1 = (Unk02020608 *) b->mUnk_04;
+    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
     v2 = (UnkStruct_021897a0 *) mUnk_04;
     if (v1->mUnk_11c == 1) {
         if (func_ov000_020a3cc0((UnkStruct_02098c78 *) &v1->mUnk_120) == 0) {

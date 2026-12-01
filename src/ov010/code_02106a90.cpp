@@ -1,10 +1,12 @@
 #include "ov010/code_02106a90.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_02106a90_inline(s32 a, s32 b) {
     return a == b;
 }
 
-void Unk02020608::func_ov010_02106a90() {
+void UnkStruct_021284e8::func_ov010_02106a90() {
     if ((mUnk_788 & 1) != 0) {
         mUnk_b8 = 0;
         return;
@@ -24,7 +26,7 @@ void Unk02020608::func_ov010_02106a90() {
     mUnk_b8 = 0;
 }
 
-void Unk02020608::func_ov010_02106b54() {
+void UnkStruct_021284e8::func_ov010_02106b54() {
     s32 v1 = func_ov011_0212c61c();
     if (v1 != 0) {
         u8 v2 = data_ov011_0212e224[v1];

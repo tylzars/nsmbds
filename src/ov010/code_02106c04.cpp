@@ -1,20 +1,22 @@
 #include "ov010/code_02106c04.h"
 #include "ov000/code_020a6c28.h"
 #include "ov000/code_020a6568.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-static inline BOOL func_ov010_02106c04_inline1(Unk02020608 *a) {
+static inline BOOL func_ov010_02106c04_inline1(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 3;
 }
 
-static inline BOOL func_ov010_02106c04_inline2(Unk02020608 *a) {
+static inline BOOL func_ov010_02106c04_inline2(UnkStruct_021284e8 *a) {
     return a->mUnk_7a9 == 1;
 }
 
-static inline BOOL func_ov010_02106c04_inline3(Unk02020608 *a) {
+static inline BOOL func_ov010_02106c04_inline3(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 4;
 }
 
-static inline BOOL func_ov010_02106c04_inline4(Unk02020608 *a) {
+static inline BOOL func_ov010_02106c04_inline4(UnkStruct_021284e8 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
@@ -31,7 +33,7 @@ static inline BOOL func_ov010_02106c04_inline6(u8 a) {
 
 // non-matching: moveq r5, #4096 at +0x104 and moveq r7, #5120 then beq 0x11c, not bne 0x114 then mov r5, mov r7 and b
 // 0x120; size 0x5d8 vs 0x5dc
-void Unk02020608::func_ov010_02106c04() {
+void UnkStruct_021284e8::func_ov010_02106c04() {
     if ((mUnk_77c & 2) != 0) {
         return;
     }
@@ -200,7 +202,7 @@ void Unk02020608::func_ov010_02106c04() {
     } else {
         BOOL v13 = func_ov010_02106c04_inline5(mUnk_b4);
         if (v13) {
-            v13 = func_ov010_02106c04_inline6(mUnk_27c);
+            v13 = func_ov010_02106c04_inline6(mUnk_1d0.mUnk_ac);
         }
         if (v13) {
             mUnk_b4 = 0;

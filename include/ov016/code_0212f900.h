@@ -91,7 +91,7 @@ public:
     void func_v47();
     void func_v49();
     void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    void func_ov016_021332a4(Unk02020608 *b);
+    void func_ov016_021332a4(UnkStruct_021284e8 *b);
     void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     BOOL func_ov016_021333d4(s32 a);
 
@@ -171,7 +171,7 @@ void func_ov016_021302e0(NNSG3dRS *a);
 void func_ov010_020f98f4();
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s16 d, UnkStruct_02039208 *e, s32 f);
-void func_ov010_0211f2ec(Unk02020608 *a);
+void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 void func_0202000c(s32 a);
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;

@@ -13,11 +13,13 @@
 #include "main/code_0200a234.h"
 #include "main/code_02022a50.h"
 #include "ov070/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline BOOL func_ov070_0217606c_inline(UnkStruct_020986e0 *a) {
-    return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;
+    return ((UnkStruct_021284e8 *) a)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) a)->mUnk_7c1 != 0;
 }
 
 UnkStruct_0217749c::~UnkStruct_0217749c() {}

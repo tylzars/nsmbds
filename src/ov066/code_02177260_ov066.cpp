@@ -3,6 +3,8 @@
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov066_02177260_inline(s32 a, s32 b) {
     if (a == b) {
@@ -14,7 +16,7 @@ static inline BOOL func_ov066_02177260_inline(s32 a, s32 b) {
 BOOL UnkStruct_02178b04::func_ov066_02177260(s32 a) {
     s32 v6;
     s32 v7;
-    Unk02020608 *v1 = func_02020608(mUnk_5e2);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_5e2);
     UnkStruct_020a6c28 *v8 = (UnkStruct_020a6c28 *) &v1->mUnk_1d0;
     v1->mUnk_780 = v1->mUnk_780 | 0x200000;
     s8 v2 = mUnk_5df;

@@ -1,6 +1,7 @@
 #include "ov108/code_021899e0_ov108.h"
 #include "ov108/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mUnk_4cc == a;
@@ -492,7 +493,7 @@ void UnkStruct_ov108_021899e0::func_v49() {
         mUnk_51a = 0x11;
     }
     UnkStruct_0209a0f4 *v1 = (UnkStruct_0209a0f4 *) func_02020608(0);
-    v1->func_v20(((Unk02020608 *) v1)->mUnk_6bc->mUnk_20 + 0x480, 0, 1, 1, 0);
+    v1->func_v20(((UnkStruct_021284e8 *) v1)->mUnk_6bc->mUnk_20 + 0x480, 0, 1, 1, 0);
     s32 v2;
     if (v1->mUnk_5c.x < mUnk_5c.x) {
         v2 = -0x1000;

@@ -12,5 +12,5 @@ BOOL func_ov042_0214a8b0(void);
 
 s32 func_ov042_02148a20(void);
 s32 func_ov042_02148a68(void);
-void func_ov042_02148ab0(UnkStruct_02151d88 *a, Unk02020608 *b);
-void func_ov042_02148b58(UnkStruct_02151d88 *a, Unk02020608 *b);
+void func_ov042_02148ab0(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b);
+void func_ov042_02148b58(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b);

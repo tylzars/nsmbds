@@ -9,6 +9,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_02021d78.h"
 #include "ov120/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -380,7 +381,7 @@ BOOL UnkStruct_0218df24::func_ov120_0218d5e0() {
         {0xe0000, 0, 0x1c0000, 0x20000},
         {0xfff20000, 0, 0x1c0000, 0x20000},
     };
-    Unk02020608 *v2 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
     return func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1[mUnk_3f3], *((s8 *) v2 + 0x11e)) == 0;
 }
 

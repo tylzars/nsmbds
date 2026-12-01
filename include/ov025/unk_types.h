@@ -34,12 +34,12 @@ public:
     void func_ov025_0213bfec();
     BOOL func_ov025_0213c13c();
     void func_ov025_0213c544();
-    void func_ov025_0213c628(Unk02020608 *a, Unk02020608 *b, u8 c);
-    void func_ov025_0213c7ec(Unk02020608 *a);
+    void func_ov025_0213c628(UnkStruct_021284e8 *a, UnkStruct_021284e8 *b, u8 c);
+    void func_ov025_0213c7ec(UnkStruct_021284e8 *a);
     BOOL func_ov025_0213cb90();
     s32 func_ov025_0213cc3c();
-    void func_ov025_0213cc8c(Unk02020608 *a, s32 b);
-    BOOL func_ov025_0213cdec(Unk02020608 *a);
+    void func_ov025_0213cc8c(UnkStruct_021284e8 *a, s32 b);
+    BOOL func_ov025_0213cdec(UnkStruct_021284e8 *a);
     void func_ov025_0213ce5c();
     BOOL func_ov025_0213cea4(Unk021416c4Fn *a);
 

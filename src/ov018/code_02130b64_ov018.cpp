@@ -1,5 +1,7 @@
 #include "ov018/code_02130b64_ov018.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -129,7 +131,7 @@ BOOL UnkStruct_0213250c::func_ov018_02130d98(s32 a) {
 }
 
 BOOL UnkStruct_0213250c::func_ov018_021311a0(s32 a) {
-    Unk02020608 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
     if (mUnk_538 == 0) {
         mUnk_3f4.func_02019440(4, 0, 0x800, 0);
         mUnk_57b = 1;

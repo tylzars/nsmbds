@@ -1,6 +1,8 @@
 #include "ov010/code_0210cc6c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-BOOL Unk02020608::func_ov010_0210cc6c() {
+BOOL UnkStruct_021284e8::func_ov010_0210cc6c() {
     switch (mUnk_b9e) {
         case 0:
             mUnk_b9e++;
@@ -16,7 +18,7 @@ BOOL Unk02020608::func_ov010_0210cc6c() {
             mUnk_7a9 = 7;
             mUnk_7b2 = 2;
             mUnk_b4 = 0;
-            mUnk_cc.mUnk_08 = 0;
+            mUnk_cc.y = 0;
             mUnk_bc = 0;
             func_ov010_021004fc(*(Unk02020608Fn0 *) &data_020848dc);
             break;
@@ -37,7 +39,7 @@ BOOL Unk02020608::func_ov010_0210cc6c() {
     return 1;
 }
 
-BOOL Unk02020608::func_ov010_0210cdac() {
+BOOL UnkStruct_021284e8::func_ov010_0210cdac() {
     switch (mUnk_b9e) {
         case 0:
             mUnk_b9e++;
@@ -58,7 +60,7 @@ BOOL Unk02020608::func_ov010_0210cdac() {
     return 1;
 }
 
-BOOL Unk02020608::func_ov010_0210ce70() {
+BOOL UnkStruct_021284e8::func_ov010_0210ce70() {
     switch (mUnk_b9e) {
         case 0:
             mUnk_b9e++;
@@ -75,16 +77,16 @@ BOOL Unk02020608::func_ov010_0210ce70() {
     return 1;
 }
 
-static inline u32 func_ov010_0210ceec_inline(Unk02020608 *a) {
+static inline u32 func_ov010_0210ceec_inline(UnkStruct_021284e8 *a) {
     return (u32) a->mUnk_7a0;
 }
 
-BOOL Unk02020608::func_ov010_0210ceec() {
+BOOL UnkStruct_021284e8::func_ov010_0210ceec() {
     switch (mUnk_b9e) {
         case 0:
             mUnk_b9e++;
             func_ov010_02120bb8(0x2e, 1, 0, 0x800, 0);
-            mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
+            mUnk_9c.mUnk_06 = func_ov011_0212c27c(mUnk_2bd);
             mUnk_7a9 = 1;
             break;
 

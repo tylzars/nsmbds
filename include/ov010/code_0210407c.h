@@ -58,8 +58,8 @@ struct Unk02104d28 {
     /* 0c */ u16 mUnk_0c;
 };
 
-void func_ov010_02113074(Unk02020608 *a, UnkStruct_020fc988 *b);
-void func_ov010_02114274(Unk02020608 *a, UnkStruct_020fc9f8 *b);
+void func_ov010_02113074(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b);
+void func_ov010_02114274(UnkStruct_021284e8 *a, UnkStruct_020fc9f8 *b);
 
-BOOL func_ov010_021045ec(Unk02020608 *a, s32 b);
-BOOL func_ov010_02104f40(Unk02020608 *a, UnkStruct_020fc988 *b);
+BOOL func_ov010_021045ec(UnkStruct_021284e8 *a, s32 b);
+BOOL func_ov010_02104f40(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b);

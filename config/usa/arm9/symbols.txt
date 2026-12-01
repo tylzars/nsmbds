@@ -1472,6 +1472,7 @@ data_02037450 kind:data(any) addr:0x02037450
 .p__sinit_02026244 kind:data(word) addr:0x020391cc
 data_020391e8 kind:data(any) addr:0x020391e8
 data_020391f8 kind:data(any) addr:0x020391f8
+_ZTV18UnkStruct_02039208 kind:data(any) addr:0x02039200
 data_02039208 kind:data(any) addr:0x02039208
 data_02039210 kind:data(any) addr:0x02039210
 data_02039218 kind:data(any) addr:0x02039218

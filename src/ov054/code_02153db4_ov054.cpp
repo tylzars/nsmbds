@@ -1,5 +1,6 @@
 #include "ov054/code_02153db4_ov054.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -114,7 +115,7 @@ BOOL UnkStruct_0216cef8::func_ov054_02154090() {
 
 void UnkStruct_0216cef8::func_ov054_0215410c() {
     UnkStruct_02039208 v1(0, 0, 0);
-    Unk02020608 *v2 = func_02020608(0);
+    UnkStruct_021284e8 *v2 = func_02020608(0);
     UnkStruct_02039208 *v6 = &v2->mUnk_5c;
     UnkStruct_02039208 v3 = *v6;
     v1.x = v3.x & data_02085aa4;

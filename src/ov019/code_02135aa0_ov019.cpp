@@ -1,4 +1,6 @@
 #include "ov019/code_02135aa0_ov019.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov019_02135ff4_inline(s32 a, s32 b) {
     if (a == b) {
@@ -145,7 +147,7 @@ void UnkStruct_0213746c::func_ov019_02135bf4() {
 // #294912; the selected constant and its cmp use r1, not r0; the sub result and its rsblt use r0, not r1; 9 words
 // differ (first +0x36c)
 void UnkStruct_0213746c::func_ov019_02135ff4() {
-    Unk02020608 *p = func_02020608(0);
+    UnkStruct_021284e8 *p = func_02020608(0);
     if (mUnk_8b0 == 0) {
         mUnk_c4 = 0x10;
         mUnk_cc.x = 0x2000;

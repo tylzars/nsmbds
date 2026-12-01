@@ -1,4 +1,6 @@
 #include "ov020/code_02130428_ov020.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     if (a == b) {
@@ -7,7 +9,7 @@ static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
     return FALSE;
 }
 
-static inline BOOL func_ov020_02130a54_inline_b(Unk02020608 *a) {
+static inline BOOL func_ov020_02130a54_inline_b(UnkStruct_021284e8 *a) {
     if (a->mUnk_79c != 0 || a->mUnk_7c1 != 0) {
         return TRUE;
     }
@@ -197,7 +199,7 @@ BOOL UnkStruct_021330a4::func_ov020_02130a38(s32 a) {
 // non-matching: the loads at +0x40, +0x44 and +0x4c go to r2, r1 and r3, not r3, r2 and r1, summed by add r1, r2, r1,
 // not add r2, r3, r2; ldr r0, [r6, #96] follows addne r1, r1, r0, not precedes it as ldr r2, [r6, #96]; same at +0xa4;
 // 16 words differ (first +0x40)
-void func_ov020_02130a54(UnkStruct_021330a4 *e, Unk02020608 *a) {
+void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
@@ -249,7 +251,7 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, Unk02020608 *a) {
     }
 }
 
-void func_ov020_02130c64(UnkStruct_021330a4 *e, Unk02020608 *a) {
+void func_ov020_02130c64(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
@@ -273,7 +275,7 @@ void func_ov020_02130c64(UnkStruct_021330a4 *e, Unk02020608 *a) {
     }
 }
 
-void func_ov020_02130d6c(UnkStruct_021330a4 *e, Unk02020608 *a) {
+void func_ov020_02130d6c(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }

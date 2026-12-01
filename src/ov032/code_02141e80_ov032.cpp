@@ -1,4 +1,6 @@
 #include "ov032/code_02141e80_ov032.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -56,7 +58,7 @@ void UnkStruct_02143a00::func_v47() {
 }
 
 void UnkStruct_02143a00::func_v44() {
-    Unk02020608 *v2 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v2 = func_02020608(mUnk_11e);
     UnkStruct_02039208 *v3 = &mUnk_8c;
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + v3->x;
@@ -431,7 +433,7 @@ BOOL UnkStruct_02143a00::func_ov032_021430d8(s32 a) {
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_02098c78;
     } else {
         UnkStruct_020391e8 v1;
-        Unk02020608 *v3 = func_ov000_020a069c(&v1.mUnk_04, 0);
+        UnkStruct_021284e8 *v3 = func_ov000_020a069c(&v1.mUnk_04, 0);
         if (v3->mUnk_7b0 != 0) {
             mUnk_590 = 0x38;
             return TRUE;

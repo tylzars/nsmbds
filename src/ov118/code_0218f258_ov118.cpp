@@ -1,6 +1,8 @@
 #include "ov118/code_0218f258_ov118.h"
 #include "ov118/code_0218eef8_ov118.h"
 #include "main/code_02013c00.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_02190048::func_ov118_0218f258() {
     u32 v8 = mUnk_12ec;
@@ -210,7 +212,7 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
     if (b >= 2) {
         return;
     }
-    Unk02020608 *v1 = func_02020608(b);
+    UnkStruct_021284e8 *v1 = func_02020608(b);
     if (v1 == 0) {
         return;
     }

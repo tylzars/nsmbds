@@ -1,4 +1,5 @@
 #include "ov010/code_020f9900.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -547,7 +548,7 @@ void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
 void func_ov010_020fab64(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        Unk02020608 *v1 = func_02020608(i);
+        UnkStruct_021284e8 *v1 = func_02020608(i);
         if (v1 != 0) {
             data_ov010_0212ae64[i] = v1->mUnk_5c.x;
         }

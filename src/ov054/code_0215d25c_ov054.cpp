@@ -1,6 +1,7 @@
 #include "ov054/code_0215d25c_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -243,7 +244,7 @@ void UnkStruct_0215d25c::func_ov054_0215db94() {
     if (data_02085aa4 != 0xfffff) {
         return;
     }
-    Unk02020608 *v1 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
     mUnk_2bd = 0;
     if (mUnk_5c.x >= (v1->mUnk_5c.x & 0xfffff)) {
         mUnk_2bd = 1;

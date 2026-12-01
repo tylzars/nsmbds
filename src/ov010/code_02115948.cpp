@@ -1,16 +1,18 @@
 #include "ov010/code_02115948.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 
 
-static inline BOOL func_ov010_02115bc8_inline(Unk02020608 *a) {
+static inline BOOL func_ov010_02115bc8_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_76c == 0x40;
 }
 
-static inline BOOL func_ov010_02115c30_inline(Unk02020608 *a) {
+static inline BOOL func_ov010_02115c30_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_bb0 == 1;
 }
 
-BOOL Unk02020608::func_ov010_02115948() {
+BOOL UnkStruct_021284e8::func_ov010_02115948() {
     UnkStruct_020391e8 v1;
     switch (mUnk_b9e) {
         case 0:
@@ -30,7 +32,7 @@ BOOL Unk02020608::func_ov010_02115948() {
         default: {
             mUnk_c4 = 0;
             mUnk_b4 = 0;
-            mUnk_cc.mUnk_08 = 0;
+            mUnk_cc.y = 0;
             v1 = ((UnkStruct_020391e8(*)(s32, s32, s32)) func_0200b2ac)(mUnk_b1c, mUnk_b20,
                                                                         (s16) (mUnk_b7a - mUnk_b50));
             mUnk_5c.x = mUnk_b14 + v1.mUnk_04;
@@ -45,7 +47,7 @@ BOOL Unk02020608::func_ov010_02115948() {
     return 1;
 }
 
-BOOL Unk02020608::func_ov010_02115aac(s32 *b) {
+BOOL UnkStruct_021284e8::func_ov010_02115aac(s32 *b) {
     switch (mUnk_b9e) {
         case 0:
             if (b != 0) {
@@ -89,7 +91,7 @@ BOOL Unk02020608::func_ov010_02115aac(s32 *b) {
     return 1;
 }
 
-void Unk02020608::func_ov010_02115bc8() {
+void UnkStruct_021284e8::func_ov010_02115bc8() {
     func_ov010_02120a24();
     func_ov010_021209f4();
     if (func_ov010_02115bc8_inline(this) != 0) {
@@ -99,15 +101,15 @@ void Unk02020608::func_ov010_02115bc8() {
     }
 }
 
-void Unk02020608::func_ov010_02115c30() {
+void UnkStruct_021284e8::func_ov010_02115c30() {
     if (func_ov010_02115c30_inline(this) != 0) {
         return;
     }
-    mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
+    mUnk_9c.mUnk_06 = func_ov011_0212c27c(mUnk_2bd);
     func_ov010_02115ed4(0);
 }
 
-BOOL Unk02020608::func_ov010_02115c70() {
+BOOL UnkStruct_021284e8::func_ov010_02115c70() {
     func_ov010_021041b4();
     func_ov010_02114dd8(0);
     func_ov010_021160a4(1, 0);
@@ -137,11 +139,11 @@ BOOL Unk02020608::func_ov010_02115c70() {
     return 0;
 }
 
-void Unk02020608::func_ov010_02115d88() {
+void UnkStruct_021284e8::func_ov010_02115d88() {
     mUnk_b9e = 2;
 }
 
-void Unk02020608::func_ov010_02115d94() {
+void UnkStruct_021284e8::func_ov010_02115d94() {
     if ((mUnk_77c & 0x100) != 0 && mUnk_b4 == 0) {
         mUnk_77c |= 0x200;
     }
@@ -169,7 +171,7 @@ void Unk02020608::func_ov010_02115d94() {
     }
 }
 
-void Unk02020608::func_ov010_02115e84() {
+void UnkStruct_021284e8::func_ov010_02115e84() {
     mUnk_b9e = 1;
     mUnk_b50 = 150;
     mUnk_b90 = 8;
@@ -178,7 +180,7 @@ void Unk02020608::func_ov010_02115e84() {
     }
 }
 
-void Unk02020608::func_ov010_02115ed4(s32 b) {
+void UnkStruct_021284e8::func_ov010_02115ed4(s32 b) {
     if (mUnk_b4 != 0) {
         func_ov010_02115d88();
     } else {
@@ -187,7 +189,7 @@ void Unk02020608::func_ov010_02115ed4(s32 b) {
     func_ov010_02115fb0(b);
 }
 
-BOOL Unk02020608::func_ov010_02115f10(s32 b) {
+BOOL UnkStruct_021284e8::func_ov010_02115f10(s32 b) {
     if (mUnk_b4 == 0) {
         if ((mUnk_77c & 0x4000) != 0) {
             func_ov010_02115f50();
@@ -198,19 +200,19 @@ BOOL Unk02020608::func_ov010_02115f10(s32 b) {
     return 1;
 }
 
-void Unk02020608::func_ov010_02115f50() {
+void UnkStruct_021284e8::func_ov010_02115f50() {
     mUnk_5c.x = mUnk_b08;
-    mUnk_a2 = mUnk_a2 + mUnk_b84;
-    if (mUnk_a2 > -0x5800 && mUnk_a2 < -0x2800) {
+    mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + mUnk_b84;
+    if (mUnk_9c.mUnk_06 > -0x5800 && mUnk_9c.mUnk_06 < -0x2800) {
         mUnk_2bd = 1;
         return;
     }
-    if (mUnk_a2 > 0x2800 && mUnk_a2 < 0x5800) {
+    if (mUnk_9c.mUnk_06 > 0x2800 && mUnk_9c.mUnk_06 < 0x5800) {
         mUnk_2bd = 0;
     }
 }
 
-void Unk02020608::func_ov010_02115fb0(s32 b) {
+void UnkStruct_021284e8::func_ov010_02115fb0(s32 b) {
     switch (mUnk_76c) {
         case 0:
         case 0x37:

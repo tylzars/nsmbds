@@ -1,4 +1,6 @@
 #include "ov010/code_02111180.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline s32 func_ov010_02111180_inline(s32 a) {
     if (a < 0) {
@@ -7,7 +9,7 @@ static inline s32 func_ov010_02111180_inline(s32 a) {
     return a;
 }
 
-BOOL Unk02020608::func_ov010_02111180() {
+BOOL UnkStruct_021284e8::func_ov010_02111180() {
     switch (mUnk_b9e) {
         case 0:
             mUnk_b9e++;
@@ -39,7 +41,7 @@ BOOL Unk02020608::func_ov010_02111180() {
             }
             mUnk_ae4 = 0xf00;
             if (v2 > 0x400) {
-                mUnk_a2 += mUnk_b4 >> 1;
+                mUnk_9c.mUnk_06 += mUnk_b4 >> 1;
             }
             if (mUnk_b4 < 0) {
                 mUnk_2bd = 1;
@@ -48,7 +50,7 @@ BOOL Unk02020608::func_ov010_02111180() {
             }
             if ((mUnk_788 & 1) != 0) {
                 if ((mUnk_788 & 0x1000000) != 0) {
-                    mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
+                    mUnk_9c.mUnk_06 = func_ov011_0212c27c(mUnk_2bd);
                     func_ov010_021006ac(data_ov010_02127b18, 0);
                     return TRUE;
                 }

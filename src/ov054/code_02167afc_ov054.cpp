@@ -1,4 +1,5 @@
 #include "ov054/code_02167afc_ov054.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -16,7 +17,7 @@ BOOL UnkStruct_0217084c::func_v20() {
 
 void UnkStruct_0217084c::func_ov054_02167be4() {
     if (func_020202a0() == 1) {
-        Unk02020608 *v1 = func_02020608(data_020887f0);
+        UnkStruct_021284e8 *v1 = func_02020608(data_020887f0);
         if (v1->mUnk_2be == mUnk_2be) {
             return;
         }

@@ -10,6 +10,8 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "ov096/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 

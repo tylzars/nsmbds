@@ -13,6 +13,8 @@
 #include "code_01ffbcac.h"
 #include "code_01ffef50.h"
 #include "ov081/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -66,7 +68,7 @@ void UnkStruct_0217b728::func_v47() {
 }
 
 void UnkStruct_0217b728::func_v44() {
-    Unk02020608 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     if (v1->mUnk_7b9 < 10) {
         v1->mUnk_7b9 = v1->mUnk_7b9 + 1;
     }

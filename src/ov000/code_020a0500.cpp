@@ -1,6 +1,8 @@
 #include "ov000/code_020a0500.h"
 #include "main/code_020a0edc.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -258,7 +260,7 @@ void UnkStruct_020a11a8::func_v8(s32 b) {
 
 BOOL UnkStruct_020986e0::func_ov000_020a10a0() {
     for (s32 i = 0; i < 2; i++) {
-        Unk02020608 *p = func_02020608(i);
+        UnkStruct_021284e8 *p = func_02020608(i);
         if (p != NULL && p->mUnk_2be == mUnk_2be) {
             return TRUE;
         }
@@ -579,17 +581,17 @@ BOOL UnkStruct_020986e0::func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b) {
     return v + a->z < -t;
 }
 
-Unk02020608 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
+UnkStruct_021284e8 *UnkStruct_020986e0::func_ov000_020a069c(void *a, void *b) {
     return data_ov000_020ca858((mUnk_5c.x + mUnk_8c.x) >> 12, (mUnk_5c.y + mUnk_8c.y) >> 12,
                                a, b);
 }
 
-Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
+UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i;
     s32 v1 = 0x7fffffff;
-    Unk02020608 *r = 0;
+    UnkStruct_021284e8 *r = 0;
     for (i = 0; i < func_020202a0(); i++) {
-        Unk02020608 *p = func_02020608(i);
+        UnkStruct_021284e8 *p = func_02020608(i);
         if (p != 0) {
             s32 x = (p->mUnk_5c.x + p->mUnk_8c.x >> 12) - a;
             s32 y = (p->mUnk_5c.y + p->mUnk_8c.y >> 12) - b;
@@ -613,15 +615,15 @@ Unk02020608 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
 // non-matching: r is `mov r5, #0` in r5 and v1 is `mvn r4, #-2147483648` in r4, not r in r4 and v1 in r5; `and r1, r1,
 // r2` and `add ip, r3, r3, lsr #31` into ip, not `and r1, r2, r1` and `add r2, r3, r3, lsr #31` into r2; the member
 // loads go to r2 and r1, not ip and r3; 31 words differ
-Unk02020608 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
+UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i = 0;
-    Unk02020608 *r = 0;
+    UnkStruct_021284e8 *r = 0;
     s32 v1;
 
     a &= ((s32) data_02085aa4) >> 12;
     v1 = 0x7fffffff;
     for (i = 0; i < func_020202a0(); i++) {
-        Unk02020608 *p = func_02020608(i);
+        UnkStruct_021284e8 *p = func_02020608(i);
         if (p != 0) {
             s32 m = data_02085aa4;
             s32 h = (m + 1) / 2 >> 12;

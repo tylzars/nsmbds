@@ -82,11 +82,11 @@ public:
     BOOL func_ov054_02155520();
     BOOL func_ov054_021556c4();
     void func_ov054_02155938(s32 a);
-    BOOL func_ov054_02155b6c(Unk02020608 *a, s32 b);
+    BOOL func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b);
     BOOL func_ov054_02155be0();
     void func_ov054_02155ca4();
     BOOL func_ov054_02155cec(Unk0216d168Fn *a);
-    BOOL func_ov054_02155e10(UnkStruct_02098c78 *a, Unk02020608 *b);
+    BOOL func_ov054_02155e10(UnkStruct_02098c78 *a, UnkStruct_021284e8 *b);
     BOOL func_ov054_02155e80();
 
     /* 4a0 */ Unk0216d168Fn *mUnk_4a0;

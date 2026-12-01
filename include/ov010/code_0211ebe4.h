@@ -16,7 +16,7 @@
 #include "main/code_0201fb30.h"
 #include "main/code_02013c00.h"
 
-typedef BOOL (Unk02020608::*Unk0211ed40Fn)(s32);
+typedef BOOL (UnkStruct_021284e8::*Unk0211ed40Fn)(s32);
 
 extern Unk02020608Fn1 data_ov010_02127890;
 extern Unk02020608Fn1 data_ov010_02127898;
@@ -76,5 +76,5 @@ extern Unk02020608Fn1 data_ov010_02128450;
 extern Unk02020608Fn1 data_ov010_02129194;
 extern s8 data_ov010_02122ca0[][0x10];
 
-void func_ov010_0211f2ec(Unk02020608 *a);
+void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 

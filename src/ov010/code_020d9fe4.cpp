@@ -1,5 +1,6 @@
 #include "ov010/code_020d9fe4.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -148,7 +149,7 @@ BOOL UnkStruct_02125368::func_ov010_020da3c8() {
     return 1;
 }
 
-static inline void func_ov010_020da410_inline(Unk02020608 *a, s32 b) {
+static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *a, s32 b) {
     UnkStruct_02039208 *v2 = &a->mUnk_5c;
     UnkStruct_02039208 v1 = *v2;
     v1.y = b;
@@ -244,7 +245,7 @@ BOOL UnkStruct_02125368::func_ov010_020da6a0(s16 *a, s16 b, s16 c) {
     return 0;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(Unk02020608 *a) {
+static inline BOOL func_ov010_020da6ec_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_688 != 0;
 }
 
@@ -254,7 +255,7 @@ static inline BOOL func_ov010_020da6ec_inline(Unk02020608 *a) {
 BOOL UnkStruct_02125368::func_ov010_020da6ec() {
     UnkStruct_02039208 v1;
     if (mUnk_555[0] >= 0) {
-        Unk02020608 *v2 = func_02020608(mUnk_555[0]);
+        UnkStruct_021284e8 *v2 = func_02020608(mUnk_555[0]);
         UnkStruct_02039208 *v8 = &v2->mUnk_5c;
         s32 v5 = v8->x;
         v1.x = v5;
@@ -280,11 +281,11 @@ BOOL UnkStruct_02125368::func_ov010_020da6ec() {
             if (v5 < 0) {
                 v5 = -v5;
             }
-            ((void (*)(Unk02020608 *, s32, s16))(*(void ***) v2)[55])(v2, v3 + MUL_FIXED12_ROUNDED(v5, v7), v4 + 0x600);
+            ((void (*)(UnkStruct_021284e8 *, s32, s16))(*(void ***) v2)[55])(v2, v3 + MUL_FIXED12_ROUNDED(v5, v7), v4 + 0x600);
         }
     }
     if (mUnk_555[1] >= 0) {
-        Unk02020608 *v2 = func_02020608(mUnk_555[1]);
+        UnkStruct_021284e8 *v2 = func_02020608(mUnk_555[1]);
         UnkStruct_02039208 *v8 = &v2->mUnk_5c;
         s32 v5 = v8->x;
         v1.x = v5;
@@ -310,7 +311,7 @@ BOOL UnkStruct_02125368::func_ov010_020da6ec() {
             if (v5 < 0) {
                 v5 = -v5;
             }
-            ((void (*)(Unk02020608 *, s32, s16))(*(void ***) v2)[55])(v2, v3 + MUL_FIXED12_ROUNDED(v5, v7), v4 + 0x600);
+            ((void (*)(UnkStruct_021284e8 *, s32, s16))(*(void ***) v2)[55])(v2, v3 + MUL_FIXED12_ROUNDED(v5, v7), v4 + 0x600);
         }
     }
     return 0;

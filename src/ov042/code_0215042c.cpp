@@ -7,6 +7,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -63,7 +64,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
         mUnk_9c.mUnk_04 = -0x8000;
         if (mUnk_62b == 0) {
             UnkStruct_020391e8 v2;
-            Unk02020608 *r = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
+            UnkStruct_021284e8 *r = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
             if (mUnk_1d0.func_ov000_020aa990(0) == 0) {
                 func_v37((UnkStruct_020986e0 *) r);
                 return 1;
@@ -115,7 +116,7 @@ BOOL UnkStruct_021526e0::func_ov042_0215061c() {
             return 1;
         }
         UnkStruct_020391e8 v3;
-        Unk02020608 *r = func_ov000_020a069c(&v3.mUnk_04, &v3.mUnk_08);
+        UnkStruct_021284e8 *r = func_ov000_020a069c(&v3.mUnk_04, &v3.mUnk_08);
         if (v3.mUnk_04 > -0x40 && v3.mUnk_04 < 0x40) {
             func_v37((UnkStruct_020986e0 *) r);
             return 1;

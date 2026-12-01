@@ -1,5 +1,6 @@
 #include "ov000/code_020c0140.h"
 #include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_020c01f4_inline1(s32 a) {
     return data_0208b4f0[a] != 0 && data_0208b4ec[a] != 0;
@@ -83,7 +84,7 @@ void Unk020c090cA::func_ov000_020c031c(s32 b) {
 void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     u8 v1;
     u8 v2;
-    Unk02020608 *v3;
+    UnkStruct_021284e8 *v3;
     s32 v4;
     s32 v5;
     BOOL v6;

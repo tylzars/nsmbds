@@ -21,7 +21,7 @@ struct Unk0202004c {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unk02020608;
+class UnkStruct_021284e8;
 
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
 public:
@@ -73,9 +73,9 @@ void func_ov000_020bf150(s32 a);
 u32 func_0207e344(u32 a, u32 b);
 }
 
-void func_ov011_0212b384(Unk02020608 *a, s32 b);
+void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b);
 BOOL func_02006790(void);
-Unk02020608 *func_02020608(u32 a);
+UnkStruct_021284e8 *func_02020608(u32 a);
 
 BOOL func_0201fb30(s32 a);
 s32 func_0201fbfc(s32 a);

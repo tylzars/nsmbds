@@ -7,6 +7,8 @@
 #include "main/code_02015590.h"
 #include "code_0205a094.h"
 #include "ov087/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -55,12 +57,12 @@ static inline UnkStruct_020986e0 *func_ov087_0217f388_inline2(UnkStruct_020a4820
 }
 
 void UnkStruct_020a4820::func_ov087_0217f388(UnkStruct_020a4820 *b) {
-    Unk02020608 *v2 = (Unk02020608 *) mUnk_04;
+    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) mUnk_04;
     UnkStruct_020986e0 *v1 = func_ov087_0217f388_inline2(b);
     if (!func_ov087_0217f388_inline(v1->mUnk_11c, 1)) {
         return;
     }
-    if (func_ov087_0217f388_inline(((Unk02020608 *) v1)->mUnk_7ac, 3)) {
+    if (func_ov087_0217f388_inline(((UnkStruct_021284e8 *) v1)->mUnk_7ac, 3)) {
         mUnk_a0 = mUnk_a0 & ~1;
         return;
     }

@@ -1,4 +1,5 @@
 #include "ov025/code_0213e970_ov025.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -18,7 +19,7 @@ void UnkStruct_0213cf84::func_v49() {
 }
 
 static inline BOOL func_02098a10_inline(UnkStruct_020986e0 *a) {
-    return ((Unk02020608 *) a)->mUnk_79c != 0 || ((Unk02020608 *) a)->mUnk_7c1 != 0;
+    return ((UnkStruct_021284e8 *) a)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) a)->mUnk_7c1 != 0;
 }
 
 void UnkStruct_0213cf84::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {

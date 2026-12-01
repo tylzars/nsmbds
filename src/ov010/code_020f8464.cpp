@@ -1,4 +1,5 @@
 #include "ov010/code_020f8464.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -458,7 +459,7 @@ void func_ov010_020f96a0(s32 a, u32 b, u32 c, BOOL d) {
 void func_ov010_020f97dc(s32 a, u32 b, u32 c) {
     func_ov010_020f96a0(a, b, c, 1);
     c ^= 1;
-    Unk02020608 *v1 = func_02020608(c);
+    UnkStruct_021284e8 *v1 = func_02020608(c);
     if (v1 == 0) {
         return;
     }
@@ -471,7 +472,7 @@ void func_ov010_020f97dc(s32 a, u32 b, u32 c) {
 void func_ov010_020f982c(s32 a, u8 b) {
     s32 v1;
     for (v1 = 0; v1 < 2; v1++) {
-        Unk02020608 *v2 = func_02020608(v1);
+        UnkStruct_021284e8 *v2 = func_02020608(v1);
         if (v2 != 0 && b == v2->mUnk_2be) {
             func_ov010_020f96a0(a, b, v1, 0);
         }

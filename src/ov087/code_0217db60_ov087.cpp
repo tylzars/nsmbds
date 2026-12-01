@@ -13,6 +13,7 @@
 #include "code_02043380.h"
 #include "code_0204430c.h"
 #include "ov087/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -242,7 +243,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) == 0) {
         return FALSE;
     }
-    Unk02020608 *v1 = (Unk02020608 *) func_ov000_020a3d68((Unk02099b6c *) &mUnk_120);
+    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_ov000_020a3d68((Unk02099b6c *) &mUnk_120);
     UnkStruct_02039208 v2 = mUnk_5c;
     if ((mUnk_486 & 2) != 0) {
         s32 v3 = v1->mUnk_b4;
@@ -263,7 +264,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
             v1->mUnk_b4 = v3;
         }
     } else {
-        s32 v3 = v1->mUnk_cc.mUnk_08;
+        s32 v3 = v1->mUnk_cc.y;
         s32 v6 = 0;
         u32 v7;
         s32 v4 = v3 < 0 ? -v3 : v3;
@@ -293,7 +294,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
                     v6 = v6 + 0x40;
                 }
             }
-            v1->mUnk_cc.mUnk_08 = v1->mUnk_cc.mUnk_08 + v6;
+            v1->mUnk_cc.y = v1->mUnk_cc.y + v6;
         }
     }
     return TRUE;

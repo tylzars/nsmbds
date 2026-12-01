@@ -1,5 +1,7 @@
 #include "ov042/code_02148544.h"
 #include "ov042/code_02148c00.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -195,7 +197,7 @@ s32 func_ov042_02148a68(void) {
     return 1;
 }
 
-void func_ov042_02148ab0(UnkStruct_02151d88 *a, Unk02020608 *b) {
+void func_ov042_02148ab0(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b) {
     BOOL v1 = b->mUnk_11c == 1;
     if (v1 == 0) {
         return;
@@ -217,7 +219,7 @@ void func_ov042_02148ab0(UnkStruct_02151d88 *a, Unk02020608 *b) {
     }
 }
 
-void func_ov042_02148b58(UnkStruct_02151d88 *a, Unk02020608 *b) {
+void func_ov042_02148b58(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b) {
     BOOL v1 = b->mUnk_11c == 1;
     if (v1 == 0) {
         return;

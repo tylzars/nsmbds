@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_020e39dc.h"
 #include "registers.h"
 #include "ov052/unk_types.h"
 #include "ov000/code_020a1d3c.h"
@@ -33,7 +34,7 @@
 
 void func_ov000_020a3114(void);
 void func_ov010_020e6a28(void);
-void func_ov010_020e3e6c(void);
+
 void func_ov010_020ce60c(u32 a);
 void func_ov010_020fb464(s32 a);
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);

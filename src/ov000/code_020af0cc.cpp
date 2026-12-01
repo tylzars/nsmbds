@@ -1,6 +1,8 @@
 #include "ov000/code_020af0cc.h"
 #include "ov000/code_020b2408.h"
 #include "ov000/code_020b29ac.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 BOOL UnkStruct_0201325c::func_ov000_020b0600() {
     if (UnkStruct_0201325c::func_v7() == 0) {
@@ -355,7 +357,7 @@ u32 Unk020af0cc::func_ov000_020afb68(u32 b, u32 c) {
 void Unk020af0cc::func_ov000_020afa30(u32 b) {
     u32 v;
     u16 i;
-    Unk02020608 *p;
+    UnkStruct_021284e8 *p;
     s32 f;
 
     if (b < 0x100) {

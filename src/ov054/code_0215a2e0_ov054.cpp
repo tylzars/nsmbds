@@ -1,6 +1,7 @@
 #include "ov054/code_0215a2e0_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -81,7 +82,7 @@ BOOL UnkStruct_0216ded8::func_v20() {
     return 1;
 }
 
-void func_ov054_0215a540(UnkStruct_0216ded8 *a, Unk02020608 *b) {
+void func_ov054_0215a540(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
     if (a->mUnk_5c9 > 0) {
         return;
     }
@@ -138,7 +139,7 @@ void func_ov054_0215a540(UnkStruct_0216ded8 *a, Unk02020608 *b) {
 // non-matching: size, frame: sub sp, sp, #16 at entry and each add sp, sp, #16 vs #64; moveq r0, #0 before moveq r1, #2048 and movne
 // r0, #2048 with rsbne r1, r0, #0 vs moveq r1, #2048 before moveq r0, #0 and beq over an unconditional mov r0, #2048;
 // size 0x1e0 vs 0x1e4
-void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, Unk02020608 *b) {
+void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
     if (a->mUnk_5c9 > 0) {
         return;
     }
@@ -191,7 +192,7 @@ void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, Unk02020608 *b) {
     }
 }
 
-void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, Unk02020608 *b) {
+void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
     if (a->mUnk_5c9 > 0) {
         return;
     }
@@ -199,7 +200,7 @@ void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, Unk02020608 *b) {
         return;
     }
     a->mUnk_5f2 = b->mUnk_11e;
-    if (!func_ov054_0215a6f4_inline(b->mUnk_7ac) && b->mUnk_cc.mUnk_08 >= 0) {
+    if (!func_ov054_0215a6f4_inline(b->mUnk_7ac) && b->mUnk_cc.y >= 0) {
         a->func_ov054_0215b024(0x80000);
         return;
     }

@@ -5,6 +5,7 @@
 #include "main/code_0201da28.h"
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -85,7 +86,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218ddc4(s32 a) {
                 func_02022b64(151, &v1);
                 func_ov116_0218eac0(data_ov116_0218f0f0, 0);
             } else if (mUnk_6b0 == 0) {
-                if (((Unk02020608 *) mUnk_634)->func_ov011_0212c52c() != 0) {
+                if (((UnkStruct_021284e8 *) mUnk_634)->func_ov011_0212c52c() != 0) {
                     mUnk_6b0 = 1;
                 }
             } else {

@@ -197,7 +197,7 @@ public:
     s32 func_ov020_0212fb34();
 };
 
-void func_ov010_0211f2ec(Unk02020608 *a);
+void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 void func_ov010_020fab64(void);
 void func_ov048_02146da0(UnkStruct_0201325c *a, s32 *b, s32 *c);
 

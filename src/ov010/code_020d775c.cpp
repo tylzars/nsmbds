@@ -1,4 +1,5 @@
 #include "ov010/code_020d775c.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -211,7 +212,7 @@ UnkStruct_0212509c::~UnkStruct_0212509c() {}
 s32 UnkStruct_0212509c::func_v6() {
     if (!((UnkStruct_020986e0 *) this)->func_ov000_0209adb0(0)) {
         for (s32 v1 = 0; v1 < 2; v1++) {
-            Unk02020608 *v2 = func_02020608(v1);
+            UnkStruct_021284e8 *v2 = func_02020608(v1);
             if (v2 != 0) {
                 u8 v3 = v2->mUnk_11e;
                 s32 v4 = v2->mUnk_5c.x;
@@ -258,7 +259,7 @@ s32 UnkStruct_0212509c::func_v0() {
     mUnk_404 = v1 & 0xf0000;
     mUnk_408 = ((v1 & 0xf00000) >> 20) << 16;
     for (s32 v3 = 0; v3 < 2; v3++) {
-        Unk02020608 *v4 = func_02020608(v3);
+        UnkStruct_021284e8 *v4 = func_02020608(v3);
         if (v4 != 0) {
             if (mUnk_5c.x > v4->mUnk_5c.x) {
                 *(s32 *) ((u8 *) this + 0x418) = 1;

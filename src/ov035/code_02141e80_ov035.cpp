@@ -1,5 +1,7 @@
 #include "ov035/code_02141e80_ov035.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -21,7 +23,7 @@ BOOL UnkStruct_02143b04::func_v21() {
 }
 
 void UnkStruct_02143b04::func_v51() {
-    Unk02020608 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;
@@ -59,7 +61,7 @@ void UnkStruct_02143b04::func_v47() {
 }
 
 void UnkStruct_02143b04::func_v44() {
-    Unk02020608 *p = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_02039208 w(mUnk_5c);
     UnkStruct_02039208 *q = &mUnk_8c;
     w.x = w.x + q->x;

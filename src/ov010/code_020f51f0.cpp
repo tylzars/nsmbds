@@ -1,4 +1,5 @@
 #include "ov010/code_020f51f0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -293,7 +294,7 @@ void UnkStruct_02098c78::func_ov010_020f5c88(UnkStruct_02098c78 *b) {
     if (v3 <= 0) {
         return;
     }
-    if (((Unk02020608 *) v1)->mUnk_7ac == 3) {
+    if (((UnkStruct_021284e8 *) v1)->mUnk_7ac == 3) {
         return;
     }
     if (v2->mUnk_410 != 0) {

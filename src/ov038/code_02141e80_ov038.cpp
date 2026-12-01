@@ -1,6 +1,8 @@
 #include "ov038/code_02141e80_ov038.h"
 #include "ov038/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -173,7 +175,7 @@ BOOL UnkStruct_0214337c::func_ov038_0214270c() {
         mUnk_4e0 = 0x1c000;
         mUnk_4e7 = mUnk_4e7 + 1;
     } else if (mUnk_4e7 != -1) {
-        Unk02020608 *p = func_02020608(mUnk_4e6);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_4e6);
         UnkStruct_02039208 *q = &p->mUnk_5c;
         if (mUnk_4d8 < 0x10000000) {
             mUnk_4d8 = mUnk_4d8 + (data_ov038_021432f8[mUnk_4e4] << 12);

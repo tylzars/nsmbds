@@ -1,9 +1,11 @@
 #include "ov010/code_021160a4.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 // non-matching: a in r8, not r5; b in r7, not r4; c in r6, not r8; v1 in r5, not r6; v5 in r4, not r7; ldr r1, [r8,
 // #180] and ldrsb r0, not ldr r0 and ldrsb r1 (at +0x34 and +0x38); umull r6, r4 pairs, not umull r8, r7; 212 words
 // differ (first +0x8)
-void Unk02020608::func_ov010_021160a4(s32 b, s32 c) {
+void UnkStruct_021284e8::func_ov010_021160a4(s32 b, s32 c) {
     if (mUnk_76c == 0x37) {
         if (func_ov010_02120a14() == 0) {
             return;

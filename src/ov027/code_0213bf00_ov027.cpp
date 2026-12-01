@@ -1,6 +1,8 @@
 #include "ov027/code_0213bf00_ov027.h"
 #include "ov027/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b) {
     return *a == b;
@@ -135,7 +137,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c4fc() {
 }
 
 BOOL UnkStruct_0213cd2c::func_ov027_0213c5a0() {
-    Unk02020608 *v1 = func_02020608(mUnk_54f);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
     if (mUnk_550 == 0) {
         mUnk_54e = 1;
         mUnk_3f4[mUnk_54e].func_02019440(0, 0, 0xc00, 0);
@@ -171,7 +173,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c5a0() {
 }
 
 BOOL UnkStruct_0213cd2c::func_ov027_0213c73c() {
-    Unk02020608 *v1 = func_02020608(mUnk_54f);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_54f);
     if (mUnk_550 == 0) {
         func_02012398(0xa5, (Unk02012038 *) &mUnk_5c);
         mUnk_c0 = -0x2000;
@@ -196,7 +198,7 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213c814() {
     } else if (mUnk_550 != -1) {
         s32 v1;
         s32 v2;
-        Unk02020608 *v3 = func_ov000_020a069c(&v1, &v2);
+        UnkStruct_021284e8 *v3 = func_ov000_020a069c(&v1, &v2);
         if (func_ov000_020a76d4(mUnk_5c.x, mUnk_5c.y + 0x11000) == 0) {
             mUnk_2bd = ((((u32) v1 & 0x80000000) >> 31)) ^ 1;
             s8 v4 = v3->mUnk_11e;

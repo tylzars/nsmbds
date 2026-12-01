@@ -1,6 +1,7 @@
 #include "ov056/code_02173bd8_ov056.h"
 #include "ov056/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -465,8 +466,8 @@ void UnkStruct_02173e1c::func_ov056_02174d98() {
 }
 
 void UnkStruct_02173e1c::func_ov056_02174de4(s32 a) {
-    Unk02020608 *v1 = func_02020608(a);
-    if ((v1->mUnk_24c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
+    UnkStruct_021284e8 *v1 = func_02020608(a);
+    if ((v1->mUnk_1d0.mUnk_7c & 0x1f40) != 0 && v1->mUnk_2be == mUnk_2be) {
         mUnk_696[a] = a;
         v1->mUnk_b4 = 0;
         ((UnkStruct_020986e0 *) v1)->func_v65();

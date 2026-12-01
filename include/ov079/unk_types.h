@@ -98,7 +98,7 @@ public:
     /* cf0 */ s32 mUnk_cf0;
     /* cf4 */ s32 mUnk_cf4;
     /* cf8 */ s32 mUnk_cf8;
-    /* cfc */ Unk02020608 *mUnk_cfc;
+    /* cfc */ UnkStruct_021284e8 *mUnk_cfc;
     /* d00 */ Unk0217bac8Fn mUnk_d00;
     /* d08 */ s32 mUnk_d08;
     /* d0c */ s32 mUnk_d0c;

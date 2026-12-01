@@ -1,5 +1,6 @@
 #include "ov028/code_0213e8fc_ov028.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov028_0213ea90_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
     if (a == b) {
@@ -317,7 +318,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
             return TRUE;
         }
         s32 v1[2];
-        Unk02020608 *v2 = func_ov000_020a069c(&v1[0], &v1[1]);
+        UnkStruct_021284e8 *v2 = func_ov000_020a069c(&v1[0], &v1[1]);
         if (mUnk_590 != 0) {
             mUnk_590 = mUnk_590 - 1;
         }
@@ -329,7 +330,7 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
         if (mUnk_5ac == 0) {
             *(u32 *) ((u8 *) v2 + 0x77c) = *(u32 *) ((u8 *) v2 + 0x77c) | 0x80;
             v2->mUnk_b4 = 0;
-            if ((v2->mUnk_24c & 0x1f40) != 0) {
+            if ((v2->mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
                 v2->func_ov010_0211f34c(0);
                 data_ov000_020ca880 = data_ov000_020ca880 | 1;
                 data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
@@ -369,14 +370,14 @@ BOOL UnkStruct_021413e4::func_ov028_0213f328() {
 
 BOOL UnkStruct_021413e4::func_ov028_0213f608() {
     s32 v1[2];
-    Unk02020608 *v2 = func_ov000_020a069c(&v1[0], &v1[1]);
+    UnkStruct_021284e8 *v2 = func_ov000_020a069c(&v1[0], &v1[1]);
     mUnk_57c = mUnk_57c + 1;
     if (data_ov028_02140eac[mUnk_570] != 0) {
         s32 v3 = v1[0];
         if (v3 < 0) {
             v3 = -v3;
         }
-        if (v3 <= 0x20 && (v2->mUnk_24c & 0x1f40) == 0) {
+        if (v3 <= 0x20 && (v2->mUnk_1d0.mUnk_7c & 0x1f40) == 0) {
             u8 v4 = 0;
             s32 v5 = data_02085a7c;
             if (data_ov000_020cace0[v5] == 1) {
@@ -494,7 +495,7 @@ u32 UnkStruct_021413e4::func_ov028_0213f830() {
 // #4] and ldr r3, [ip, #4] after add r2, r0, #92 and add ip, r0, #140; ldr r1 and str r1, [sp, #48] before the second
 // call, not after it; 59 words differ (first +0x18)
 void UnkStruct_021413e4::func_ov028_0213faac() {
-    Unk02020608 *v1 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 v2 = v1->mUnk_5c;
     UnkStruct_02039208 v3 = v1->mUnk_8c;
     UnkStruct_02039208 v4;

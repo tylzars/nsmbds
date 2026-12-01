@@ -5,5 +5,5 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 
-struct Unk02020608;
+class UnkStruct_021284e8;
 

@@ -1,17 +1,19 @@
 #include "ov010/code_02111f78.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-static inline BOOL func_ov010_02111f78_inline(Unk02020608 *a, s32 b) {
+static inline BOOL func_ov010_02111f78_inline(UnkStruct_021284e8 *a, s32 b) {
     return a->mUnk_7ac == b;
 }
 
-BOOL Unk02020608::func_ov010_02111f78(s32 b) {
+BOOL UnkStruct_021284e8::func_ov010_02111f78(s32 b) {
     switch (mUnk_b9e) {
         case 0:
             mUnk_bc8 = 0;
             mUnk_bc9 = 0;
             mUnk_ba0 = 0;
-            mUnk_a2 = func_ov011_0212c27c(mUnk_2bd);
+            mUnk_9c.mUnk_06 = func_ov011_0212c27c(mUnk_2bd);
             mUnk_b4 = 0;
             mUnk_b8 = 0;
             mUnk_bc = 0;
@@ -115,7 +117,7 @@ BOOL Unk02020608::func_ov010_02111f78(s32 b) {
                             }
                         } else {
                             mUnk_b52++;
-                            mUnk_cc.mUnk_08 = 0;
+                            mUnk_cc.y = 0;
                             mUnk_bc = 0;
                         }
                     } else {
@@ -145,7 +147,7 @@ BOOL Unk02020608::func_ov010_02111f78(s32 b) {
                         }
                     } else if ((mUnk_788 & 1) == 0) {
                         func_ov010_0211287c();
-                        mUnk_cc.mUnk_08 = 0;
+                        mUnk_cc.y = 0;
                     }
                     func_ov010_021127b0();
                     {

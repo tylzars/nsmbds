@@ -1,6 +1,7 @@
 #include "ov010/code_020ddeec.h"
 #include "ov010/code_020dc99c.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
     return a == b;
@@ -9,7 +10,7 @@ static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_021261d4::func_v50() {
-    Unk02020608 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 a;
     u8 v2 = func_ov000_020a047c((UnkStruct_020986e0 *) v1);
     if ((mUnk_08 & 3) > 1) {
@@ -122,7 +123,7 @@ void UnkStruct_021261d4::func_v31() {
 s32 UnkStruct_021261d4::func_v3() {
     s32 v1 = 0;
     while (v1 < func_020202a0()) {
-        Unk02020608 *v2 = func_02020608(v1);
+        UnkStruct_021284e8 *v2 = func_02020608(v1);
         if (v2 != 0 && v2->mUnk_688 == this) {
             func_ov011_0212bde0(v2, this);
         }

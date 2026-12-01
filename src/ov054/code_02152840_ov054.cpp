@@ -1,5 +1,6 @@
 #include "ov054/code_02152840_ov054.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -106,7 +107,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
         mUnk_4eb = mUnk_4eb + 1;
     } else if (mUnk_4eb != -1) {
         for (s32 i = 0; i < func_020202a0(); i++) {
-            Unk02020608 *v1 = func_02020608(i);
+            UnkStruct_021284e8 *v1 = func_02020608(i);
             if (v1 == 0) {
                 continue;
             }
@@ -238,7 +239,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
 // non-matching: size: bne 0x34 over mov r0, #12, mla r0, r5, r0, r4, mvn r1, #-2147483648, two str and pop {r4, r5, r6,
 // pc} vs each of them with eq (moveq, mlaeq, mvneq, streq, popeq) and no bne; size 0xb8 vs 0xb4
 void UnkStruct_0216cda4::func_ov054_021532bc(s32 a) {
-    Unk02020608 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = func_02020608(a);
     if (v1 == 0) {
         mUnk_4b4[a].mUnk_04 = 0x7fffffff;
         mUnk_4b4[a].mUnk_08 = 0x7fffffff;

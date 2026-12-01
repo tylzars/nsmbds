@@ -1,4 +1,6 @@
 #include "main/code_02013c00.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline void func_02013c00_inline(UnkStruct_02039208 *a, Unk020caa38 *b) {
     Vec3 *v = (Vec3 *) ((u8 *) a + 4);
@@ -271,7 +273,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         MTX_MultVec43((Vec3 *) &v1.x, &data_0208b6e8, (Vec3 *) &v1.x);
         func_02013c00_inline(&v1, p);
     } else if (e == 0) {
-        Unk02020608 *o = func_02020608(h);
+        UnkStruct_021284e8 *o = func_02020608(h);
         UnkStruct_02039208 *q = &o->mUnk_5c;
         UnkStruct_02039208 t = *q;
 
@@ -286,7 +288,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         MTX_MultVec43((Vec3 *) &v1.x, &data_0208b6e8, (Vec3 *) &v1.x);
         func_02013c00_inline(&v1, p);
     } else if (e == 3 || e == 4) {
-        Unk02020608 *o = func_02020608(h);
+        UnkStruct_021284e8 *o = func_02020608(h);
         UnkStruct_02039208 *q = &o->mUnk_5c;
         UnkStruct_02039208 t = *q;
         s32 x = ((t.x - data_ov000_020cae1c[0] + 1) & -0x1000) + 0x8000;

@@ -1,6 +1,8 @@
 #include "ov013/code_02136690.h"
 #include "ov013/code_0212f900.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -197,7 +199,7 @@ BOOL UnkStruct_021388a8::func_ov013_02137398(s32 b) {
 }
 
 void UnkStruct_021388a8::func_ov013_02137328(s32 b, s32 c) {
-    func_ov010_020f982c(b, ((Unk02020608 *) func_020205ec())->mUnk_2be);
+    func_ov010_020f982c(b, ((UnkStruct_021284e8 *) func_020205ec())->mUnk_2be);
     UnkStruct_02039208 v;
     s32 d = mUnk_5c.z;
     s32 e = func_0200aca0(0);
@@ -208,7 +210,7 @@ void UnkStruct_021388a8::func_ov013_02137328(s32 b, s32 c) {
 }
 
 void UnkStruct_021388a8::func_ov013_021372c0() {
-    func_ov010_020f982c(3, ((Unk02020608 *) func_020205ec())->mUnk_2be);
+    func_ov010_020f982c(3, ((UnkStruct_021284e8 *) func_020205ec())->mUnk_2be);
     UnkStruct_02039208 v;
     s32 d = mUnk_5c.z;
     s32 e = func_0200aca0(0);

@@ -157,7 +157,7 @@ public:
     void func_ov089_0217f78c();
     BOOL func_ov089_0217f7d4(Unk0217fd20Fn *a);
     void func_ov089_0217f0f4(UnkStruct_0217fd20 *b);
-    void func_ov089_0217f738(Unk02020608 *b);
+    void func_ov089_0217f738(UnkStruct_021284e8 *b);
 
     /* 3f4 */ UnkStruct_02018c3c mUnk_3f4;
     /* 420 */ Unk020abcfc mUnk_420;

@@ -1,10 +1,11 @@
 #include "ov046/code_02148178_ov046.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov046_02148178_inline(Unk02020608 *a) {
+static inline BOOL func_ov046_02148178_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
@@ -12,7 +13,7 @@ void UnkStruct_ov046_02146c60::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e
     if (mUnk_5da != 0) {
         return;
     }
-    if (func_ov046_02148178_inline((Unk02020608 *) b)) {
+    if (func_ov046_02148178_inline((UnkStruct_021284e8 *) b)) {
         return;
     }
     if (func_ov011_0212bba4(b) == 1) {

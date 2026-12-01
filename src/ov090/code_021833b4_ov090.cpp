@@ -8,6 +8,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffef50.h"
 #include "code_02066e98.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -40,7 +41,7 @@ BOOL UnkStruct_02185364::func_v20() {
     func_ov090_021838b8();
     mUnk_3f4.func_v2();
     s32 v1;
-    Unk02020608 *v2;
+    UnkStruct_021284e8 *v2;
     u8 *v3 = mUnk_5e0[0];
     for (v1 = 0; v1 < 2; v1++, v3 += 2) {
         if (v3[0] != 0) {
@@ -130,7 +131,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
                     func_02012398(0x15e, (Unk02012038 *) &mUnk_5c);
                 } else {
                     v6[0] = v2;
-                    if (((Unk02020608 *) v4)->func_ov011_0212c4ec() != 0) {
+                    if (((UnkStruct_021284e8 *) v4)->func_ov011_0212c4ec() != 0) {
                         v6[1] = 1;
                     } else {
                         v6[1] = 0;

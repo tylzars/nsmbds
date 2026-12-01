@@ -1,6 +1,8 @@
 #include "ov052/code_02152cbc.h"
 #include "ov000/code_020a3cc0.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -199,7 +201,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     func_020071d0();
     s32 v27;
     for (v27 = 0; v27 < 2; v27++) {
-        Unk02020608 *v28 = func_02020608(v27);
+        UnkStruct_021284e8 *v28 = func_02020608(v27);
         if (v28 != 0) {
             v28->func_ov010_020ff838();
         }

@@ -1,10 +1,11 @@
 #include "ov010/code_020e39dc.h"
+#include "ov010/code_02108bec.h"
 
 
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline BOOL func_ov010_020e481c_inline(Unk02020608 *a) {
+static inline BOOL func_ov010_020e481c_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 3;
 }
 

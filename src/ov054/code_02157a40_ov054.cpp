@@ -1,6 +1,7 @@
 #include "ov054/code_02157a40_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -504,7 +505,7 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
                 v4 = mUnk_406;
             }
             if (v4 >= 0) {
-                Unk02020608 *v5 = func_02020608(v4);
+                UnkStruct_021284e8 *v5 = func_02020608(v4);
                 Unk0209a23c *v6 = (Unk0209a23c *) &v5->mUnk_cc;
                 s32 v7;
                 if (mUnk_4b4 != 0) {
@@ -517,9 +518,9 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
                 s32 v8 = v6->mUnk_0c;
                 s32 v9 = v6->mUnk_08;
                 s32 v10 = v6->mUnk_04;
-                v5->mUnk_cc.mUnk_04 = v10;
-                v5->mUnk_cc.mUnk_08 = v9;
-                v5->mUnk_d8 = v8;
+                v5->mUnk_cc.x = v10;
+                v5->mUnk_cc.y = v9;
+                v5->mUnk_cc.z = v8;
             }
         }
     }

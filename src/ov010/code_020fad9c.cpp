@@ -1,4 +1,5 @@
 #include "ov010/code_020fad9c.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_020fba20_inline(void) {
     return (data_02089506[data_02085a7c] & 8) == 0;

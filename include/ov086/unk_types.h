@@ -72,19 +72,6 @@ public:
     /* 4e9 */ u8 pad_4e9[3];
 };
 
-struct Unk0217e8fcA {
-    /* 00 */ u8 pad_00[8];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s16 mUnk_1c;
-    /* 1e */ s16 mUnk_1e;
-    /* 20 */ s8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 pad_23;
-};
-
 extern u8 data_ov086_0217eb14[];
 extern s16 data_ov086_0217eb18[2][2];
 extern u32 data_ov086_0217eb20[];

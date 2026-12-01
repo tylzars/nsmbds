@@ -15,6 +15,7 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "ov116/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
     Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
@@ -282,7 +283,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
     s32 v3 = 0;
     do {
         for (Unk0201b0e8B *v4 = mUnk_414[v3].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
-            Unk02020608 *v5 = (Unk02020608 *) v4->mUnk_04;
+            UnkStruct_021284e8 *v5 = (UnkStruct_021284e8 *) v4->mUnk_04;
             if (v5->mUnk_11c != 1) {
                 continue;
             }

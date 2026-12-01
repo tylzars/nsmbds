@@ -11,6 +11,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "itcm/code_01ffd0b0.h"
 #include "ov067/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -111,7 +112,7 @@ BOOL UnkStruct_021759a0::func_ov067_02175cfc() {
         mUnk_4d1 = v1 + 1;
         mUnk_4d0 = 0;
     } else if (v1 != -1) {
-        Unk02020608 *v2 = func_ov000_020a069c(0, 0);
+        UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
         u8 v3 = mUnk_4ce;
         if (v3 == 0 || v3 == 2) {
             if (mUnk_4d0 != 0) {
@@ -282,7 +283,7 @@ s32 UnkStruct_021759a0::func_v41() {
 }
 
 void UnkStruct_021759a0::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    BOOL v1 = ((Unk02020608 *) b)->mUnk_79c != 0 || ((Unk02020608 *) b)->mUnk_7c1 != 0;
+    BOOL v1 = ((UnkStruct_021284e8 *) b)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) b)->mUnk_7c1 != 0;
     if (v1 != 0) {
         return;
     }

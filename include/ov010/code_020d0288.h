@@ -80,7 +80,7 @@ public:
     /* 4a0 */ UnkStruct_02019948 mUnk_4a0;
     /* 530 */ s32 mUnk_530[3];
     /* 53c */ Unk020d0be4Fn mUnk_53c;
-    /* 544 */ struct Unk02020608 *mUnk_544;
+    /* 544 */ struct UnkStruct_021284e8 *mUnk_544;
     /* 548 */ UnkStruct_02039208 mUnk_548;
     /* 558 */ UnkStruct_020391e8 mUnk_558;
     /* 564 */ s32 mUnk_564;

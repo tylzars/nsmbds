@@ -10,6 +10,8 @@
 #include "code_0204430c.h"
 #include "code_0205a094.h"
 #include "ov098/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -329,7 +331,7 @@ static inline s8 *func_ov098_0218748c_inline(s16 i) {
 }
 
 void UnkStruct_02189604::func_ov098_0218748c(s32 a) {
-    Unk02020608 *v1 = func_02020608(a);
+    UnkStruct_021284e8 *v1 = func_02020608(a);
     UnkStruct_020391e8 v2(
         *func_ov098_0218748c_inline((vu8) ((v1->mUnk_5c.x - mUnk_5c.x & 0x80000000) >> 31)) * 0xc00,
         0x3000);

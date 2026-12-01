@@ -1,4 +1,5 @@
 #include "ov017/code_02132188.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -147,7 +148,7 @@ void UnkStruct_ov017_0212f900::func_v50() {
     if (func_ov017_021325a4_inline((s32) mUnk_4bc, (s32) &data_ov017_02133e78)) {
         return;
     }
-    Unk02020608 *p = func_02020608(data_02085a7c);
+    UnkStruct_021284e8 *p = func_02020608(data_02085a7c);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -219,7 +220,7 @@ void UnkStruct_ov017_0212f900::func_v49() {
     if (func_ov017_021325a4_inline((s32) mUnk_4bc, (s32) (&data_ov017_02133e78))) {
         return;
     }
-    Unk02020608 *p = func_02020608(mUnk_582);
+    UnkStruct_021284e8 *p = func_02020608(mUnk_582);
     if (mUnk_57d == 1) {
         mUnk_57d = 0;
         ((UnkStruct_020986e0 *) this)->func_ov000_0209ab90(6, 0, 0x18000, mUnk_11e);
@@ -284,7 +285,7 @@ void UnkStruct_ov017_0212f900::func_v49() {
         }
     }
     p->mUnk_b4 = d;
-    p->mUnk_cc.mUnk_04 = d;
+    p->mUnk_cc.x = d;
     s32 r = func_ov017_021323c4();
     mUnk_4c0 = mUnk_4bc;
     func_ov017_02132f38(&data_ov017_02133e88);
@@ -305,7 +306,7 @@ void UnkStruct_ov017_0212f900::func_v49() {
 // #36]` for the other object, not `add r1, sp, #32` with the stores at [sp, #32] through [sp, #44] and `str r3, [sp,
 // #20]`; 11 words differ
 void UnkStruct_ov017_0212f900::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    s8 s = ((Unk02020608 *) b)->mUnk_7ac;
+    s8 s = ((UnkStruct_021284e8 *) b)->mUnk_7ac;
     if (func_ov017_021325a4_inline(s, 3)) {
         mUnk_582 = b->mUnk_11e;
         mUnk_11e = b->mUnk_11e;
@@ -319,7 +320,7 @@ void UnkStruct_ov017_0212f900::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e
     }
     s32 f = 0;
     if (func_ov017_021325a4_inline(s, 4)) {
-        if ((((Unk02020608 *) b)->mUnk_778 & 0x800000) != 0) {
+        if ((((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) != 0) {
             f = 1;
         }
     }

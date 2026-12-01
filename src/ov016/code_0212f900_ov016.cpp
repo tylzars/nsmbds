@@ -1,5 +1,6 @@
 #include "ov016/code_0212f900.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -470,18 +471,18 @@ BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
         mUnk_94e = 0x3c;
         mUnk_976 = 0;
         mUnk_930 = mUnk_5c.y;
-        Unk02020608 *p = func_02020608(mUnk_981);
-        ((void (*)(Unk02020608 *, s32)) (*(void ***) p)[45])(p, 1);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_981);
+        ((void (*)(UnkStruct_021284e8 *, s32)) (*(void ***) p)[45])(p, 1);
         mUnk_4b8 = 1;
         mUnk_95a = 0;
         mUnk_95c = 0;
         mUnk_95e = 0x20;
     } else if (s == -1) {
-        Unk02020608 *p = func_02020608(mUnk_981);
-        ((void (*)(Unk02020608 *)) (*(void ***) p)[46])(p);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_981);
+        ((void (*)(UnkStruct_021284e8 *)) (*(void ***) p)[46])(p);
     } else {
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
-        Unk02020608 *p = func_02020608(mUnk_981);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_981);
         UnkStruct_02039208 v = p->mUnk_5c;
         v.y = mUnk_8ec.y + 0x6000;
         p->mUnk_5c = v;

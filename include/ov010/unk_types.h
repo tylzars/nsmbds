@@ -366,15 +366,9 @@ public:
     BOOL func_ov010_020e9018(s32 a, s32 b);
     s16 func_ov010_020e9120(s16 *a, s16 b, s16 c);
 
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
+    /* 04 */ s16 mUnk_04[3];
+    /* 0a */ s16 mUnk_0a[3];
+    /* 10 */ s16 mUnk_10[3];
 };
 
 class UnkStruct_020e91dc {
@@ -383,12 +377,13 @@ public:
     virtual ~UnkStruct_020e91dc();
 
     /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ u8 pad_14[4];
+    /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u8 mUnk_20;
+    /* 1c */ s16 mUnk_1c;
+    /* 1e */ s16 mUnk_1e;
+    /* 20 */ s8 mUnk_20;
     /* 21 */ u8 mUnk_21;
+    /* 22 */ s8 mUnk_22;
 };
 
 class UnkStruct_020f46f4 {

@@ -1,4 +1,6 @@
 #include "ov000/code_020b5e8c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_020b5ad8::func_ov000_020b72a4() {
     u32 p;

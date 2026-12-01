@@ -1,6 +1,7 @@
 #include "ov042/code_02149f0c.h"
 #include "ov042/code_02148c00.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -74,7 +75,7 @@ void UnkStruct_0214929c::func_v50() {
         UnkStruct_020986e0::func_v50();
         return;
     }
-    Unk02020608 *r4 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *r4 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v1 =
         ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
     mUnk_3e4 = 1;
@@ -83,7 +84,7 @@ void UnkStruct_0214929c::func_v50() {
     mUnk_4f4.func_ov000_020a4658();
     s32 i;
     for (i = 0; i < func_020202a0(); i++) {
-        Unk02020608 *q = func_02020608(i);
+        UnkStruct_021284e8 *q = func_02020608(i);
         if (q != 0 && (UnkStruct_020986e0 *) q->mUnk_688 == this) {
             func_ov011_0212bde0(q, this);
         }

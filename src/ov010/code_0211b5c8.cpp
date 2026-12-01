@@ -1,10 +1,12 @@
 #include "ov010/code_0211b5c8.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_0211b5c8_inline(s32 a, s32 b) {
     return a == b;
 }
 
-BOOL Unk02020608::func_ov010_0211b5c8() {
+BOOL UnkStruct_021284e8::func_ov010_0211b5c8() {
     switch (mUnk_bad) {
         case 0: {
             if (func_ov010_0211b5c8_inline(mUnk_7ac, 3)) {
@@ -23,19 +25,19 @@ BOOL Unk02020608::func_ov010_0211b5c8() {
             func_ov011_0212b7f0(0x20);
             data_ov000_020ca8c0 |= 0x10000;
             s32 v1 = data_ov000_020caa30;
-            mUnk_6f8[0] = (v1 & 0x1f) << 8;
-            mUnk_6f8[1] = ((v1 & 0x3e0) >> 5) << 8;
-            mUnk_6f8[2] = ((v1 & 0x7c00) >> 10) << 8;
-            mUnk_6fe = -1;
-            mUnk_700[0] = -1;
-            mUnk_700[1] = -1;
+            mUnk_6f4.mUnk_04[0] = (v1 & 0x1f) << 8;
+            mUnk_6f4.mUnk_04[1] = ((v1 & 0x3e0) >> 5) << 8;
+            mUnk_6f4.mUnk_04[2] = ((v1 & 0x7c00) >> 10) << 8;
+            mUnk_6f4.mUnk_0a[0] = -1;
+            mUnk_6f4.mUnk_0a[1] = -1;
+            mUnk_6f4.mUnk_0a[2] = -1;
             s32 v2 = data_ov000_020caa2c;
-            mUnk_710[0] = (v2 & 0x1f) << 8;
-            mUnk_710[1] = ((v2 & 0x3e0) >> 5) << 8;
-            mUnk_710[2] = ((v2 & 0x7c00) >> 10) << 8;
-            mUnk_716[0] = -1;
-            mUnk_716[1] = -1;
-            mUnk_716[2] = -1;
+            mUnk_70c.mUnk_04[0] = (v2 & 0x1f) << 8;
+            mUnk_70c.mUnk_04[1] = ((v2 & 0x3e0) >> 5) << 8;
+            mUnk_70c.mUnk_04[2] = ((v2 & 0x7c00) >> 10) << 8;
+            mUnk_70c.mUnk_0a[0] = -1;
+            mUnk_70c.mUnk_0a[1] = -1;
+            mUnk_70c.mUnk_0a[2] = -1;
             func_ov011_0212b984();
             func_ov010_021060dc();
             mUnk_c0 = -0x4000;
@@ -51,9 +53,9 @@ BOOL Unk02020608::func_ov010_0211b5c8() {
             break;
         default:
             func_020433b0(&mUnk_b68);
-            mUnk_1c4 = 0xff;
+            mUnk_120.mUnk_a4 = 0xff;
             ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
-            mUnk_1c6 &= ~1;
+            mUnk_120.mUnk_a6 &= ~1;
             switch (mUnk_bad) {
                 case 1:
                     func_ov010_02114dd8(0);
@@ -95,7 +97,7 @@ BOOL Unk02020608::func_ov010_0211b5c8() {
                 case 4:
                     if (func_ov010_02117f9c() != 0) {
                         mUnk_bad++;
-                        mUnk_a2 += 1;
+                        mUnk_9c.mUnk_06 += 1;
                         func_ov010_02117f60();
                     }
                     break;

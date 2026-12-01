@@ -1,4 +1,6 @@
 #include "ov000/code_020b063c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -24,7 +26,7 @@ void UnkStruct_020b063c::func_ov000_020b163c(s32 a) {
 }
 
 void UnkStruct_020b063c::func_ov000_020b1510(s32 a) {
-    Unk02020608 *p;
+    UnkStruct_021284e8 *p;
     Unk020b063cA *q;
     Unk020b063cR *r;
     s32 d;

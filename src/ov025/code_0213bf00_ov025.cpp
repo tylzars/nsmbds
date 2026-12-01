@@ -1,5 +1,6 @@
 #include "ov025/code_0213bf00_ov025.h"
 #include "ov025/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -64,10 +65,10 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
         mUnk_436 = 0;
     } else if (mUnk_43c != -1) {
         u8 v5 = 0;
-        Unk02020608 *v4;
-        Unk02020608 *v6;
+        UnkStruct_021284e8 *v4;
+        UnkStruct_021284e8 *v6;
         if (func_020202a0() == 1) {
-            v4 = (Unk02020608 *) func_020205ec();
+            v4 = (UnkStruct_021284e8 *) func_020205ec();
         } else {
             v4 = func_02020608(0);
             v6 = func_02020608(1);
@@ -114,7 +115,7 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
             mUnk_420 = 0;
             if (func_020202a0() == 1) {
                 u8 v7 = 1;
-                v4 = (Unk02020608 *) func_020205ec();
+                v4 = (UnkStruct_021284e8 *) func_020205ec();
                 BOOL v8 = (v4->mUnk_7a9 == 6) ? (1) : (0);
                 if (v8 != 0) {
                     if (v5 == 0) {
@@ -196,13 +197,13 @@ BOOL UnkStruct_021416c4::func_ov025_0213c13c() {
     return 1;
 }
 
-static inline Unk02020608 *func_ov025_0213c544_inline(u32 a) {
+static inline UnkStruct_021284e8 *func_ov025_0213c544_inline(u32 a) {
     return func_02020608(a);
 }
 
 void UnkStruct_021416c4::func_ov025_0213c544() {
     if (func_020202a0() == 1) {
-        Unk02020608 *v4 = (Unk02020608 *) func_020205ec();
+        UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) func_020205ec();
         if (func_ov025_0213cdec(v4) != 0) {
             s32 v2 = mUnk_400.x - v4->mUnk_5c.x;
             if (v2 < 0) {
@@ -213,8 +214,8 @@ void UnkStruct_021416c4::func_ov025_0213c544() {
         mUnk_400.x = v4->mUnk_5c.x;
         return;
     }
-    Unk02020608 *v3 = func_ov025_0213c544_inline(0);
-    Unk02020608 *v1 = func_02020608(1);
+    UnkStruct_021284e8 *v3 = func_ov025_0213c544_inline(0);
+    UnkStruct_021284e8 *v1 = func_02020608(1);
     if (func_ov025_0213cdec(v3) != 0) {
         s32 v2 = mUnk_400.x - v3->mUnk_5c.x;
         if (v2 < 0) {
@@ -233,7 +234,7 @@ void UnkStruct_021416c4::func_ov025_0213c544() {
     mUnk_410.x = v1->mUnk_5c.x;
 }
 
-void UnkStruct_021416c4::func_ov025_0213c628(Unk02020608 *a, Unk02020608 *b, u8 c) {
+void UnkStruct_021416c4::func_ov025_0213c628(UnkStruct_021284e8 *a, UnkStruct_021284e8 *b, u8 c) {
     u8 v1 = 0;
     UnkStruct_02039208 v2;
     v2.x = 0;
@@ -277,7 +278,7 @@ void UnkStruct_021416c4::func_ov025_0213c628(Unk02020608 *a, Unk02020608 *b, u8 
 // non-matching: the pointer in r0 on entry is kept in r8, not r9, and v5 in r9, not r8; mov r2, #1 with ldrh r1, [r0,
 // #48], not mov r1, #1 with ldrh r2, and mov r2, #0 as counter, not mov r1, #0; likewise r3, r2 in the loop ending cmp
 // r3, #9, not r2, r3; 34 words differ (first +0x28)
-void UnkStruct_021416c4::func_ov025_0213c7ec(Unk02020608 *a) {
+void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
     u8 v1 = 0;
     UnkStruct_02039208 v2(0, 0, 0x80000);
     u8 v6;
@@ -387,7 +388,7 @@ BOOL UnkStruct_021416c4::func_ov025_0213cb90() {
         mUnk_43c = mUnk_43c + 1;
         mUnk_432 = 8;
     } else if (mUnk_43c != -1) {
-        Unk02020608 *v1 = (Unk02020608 *) func_020205ec();
+        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_020205ec();
         if (func_ov025_0213cdec(v1) != 0) {
             if (mUnk_432 != 0) {
                 mUnk_432 = mUnk_432 - 1;
@@ -418,7 +419,7 @@ s32 UnkStruct_021416c4::func_ov025_0213cc3c() {
     return v1;
 }
 
-void UnkStruct_021416c4::func_ov025_0213cc8c(Unk02020608 *a, s32 b) {
+void UnkStruct_021416c4::func_ov025_0213cc8c(UnkStruct_021284e8 *a, s32 b) {
     UnkStruct_02039208 v1(0, 0, 0x80000);
     u8 v2 = 0;
     s8 v3 = a->mUnk_11e;
@@ -450,7 +451,7 @@ void UnkStruct_021416c4::func_ov025_0213cc8c(Unk02020608 *a, s32 b) {
     }
 }
 
-BOOL UnkStruct_021416c4::func_ov025_0213cdec(Unk02020608 *a) {
+BOOL UnkStruct_021416c4::func_ov025_0213cdec(UnkStruct_021284e8 *a) {
     s32 v1[4];
     func_0201eef8(mUnk_43a, v1);
     s32 v3 = v1[0];

@@ -10,6 +10,7 @@
 #include "code_020459ac.h"
 #include "code_01ffef50.h"
 #include "ov123/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -596,7 +597,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218ee64() {
     if (v2 == 0) {
         return 0;
     }
-    Unk02020608 *v3 = func_02020608(v1);
+    UnkStruct_021284e8 *v3 = func_02020608(v1);
     mUnk_4d9 = ((u32) (mUnk_5c.x - v3->mUnk_5c.x) & 0x80000000) >> 31;
     return 1;
 }

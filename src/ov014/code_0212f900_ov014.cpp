@@ -1,5 +1,6 @@
 #include "ov014/code_0212f900.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -64,7 +65,7 @@ BOOL UnkStruct_021330fc::func_v20() {
         mUnk_760 &= ~4;
     }
     mUnk_4e8.func_ov000_020a4714();
-    mUnk_75c = func_02020608(data_02085a7c)->mUnk_cc.mUnk_08;
+    mUnk_75c = func_02020608(data_02085a7c)->mUnk_cc.y;
     return 1;
 }
 
@@ -262,7 +263,7 @@ BOOL UnkStruct_021330fc::func_ov014_0213040c() {
         mUnk_796 = 1;
     } else if (s != -1) {
         if (mUnk_7a4 == 0) {
-            Unk02020608 *p = func_02020608(mUnk_7b2);
+            UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
             UnkStruct_02039208 *w = &p->mUnk_5c;
             s32 z = w->z;
             s32 x = w->x;
@@ -271,7 +272,7 @@ BOOL UnkStruct_021330fc::func_ov014_0213040c() {
             p->mUnk_5c.y = y;
             p->mUnk_5c.z = z;
             if (mUnk_798 != 0) {
-                p->mUnk_cc.mUnk_04 = 0;
+                p->mUnk_cc.x = 0;
                 p->mUnk_b4 = 0;
             }
         }
@@ -352,7 +353,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130700() {
 BOOL UnkStruct_021330fc::func_ov014_02130858() {
     s32 s = mUnk_7b4;
     if (s == 0) {
-        Unk02020608 *p = func_02020608(mUnk_7b2);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
         mUnk_7b1 = mUnk_7b2;
         ((UnkStruct_020986e0 *) p)->func_v46();
         UnkStruct_02039208 v;
@@ -360,16 +361,16 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
         v.x = w->x;
         v.y = w->y;
         v.z = w->z;
-        Unk02020608A *q = &p->mUnk_cc;
+        UnkStruct_02039208 *q = &p->mUnk_cc;
         s32 f = v.x < mUnk_5c.x ? -0x6000 : 0x6000;
-        q->mUnk_04 = f;
+        q->x = f;
         p->mUnk_b4 = f;
-        s32 z = ((s32 *) q)[3];
-        s32 y = q->mUnk_08;
-        s32 x = q->mUnk_04;
-        p->mUnk_cc.mUnk_04 = x;
-        p->mUnk_cc.mUnk_08 = y;
-        p->mUnk_d8 = z;
+        s32 z = q->z;
+        s32 y = q->y;
+        s32 x = q->x;
+        p->mUnk_cc.x = x;
+        p->mUnk_cc.y = y;
+        p->mUnk_cc.z = z;
         ((UnkStruct_0209a0f4 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
         s32 t = mUnk_758;
         s32 c = v.z;
@@ -428,7 +429,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130a44() {
         ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         ((UnkStruct_020986e0 *) this)->func_ov000_020991f8();
-        Unk02020608 *p = func_02020608(mUnk_7b2);
+        UnkStruct_021284e8 *p = func_02020608(mUnk_7b2);
         UnkStruct_02039208 w;
         UnkStruct_02039208 *q = &p->mUnk_5c;
         s32 x = q->x;

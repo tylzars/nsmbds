@@ -78,7 +78,7 @@ public:
     /* 0xa8f4 */ Unk020bbbdcJ mUnk_a8f4[2];
 };
 
-Unk02020608 *func_02020608(u32 a);
+UnkStruct_021284e8 *func_02020608(u32 a);
 
 extern u8 data_ov000_020cac70;
 extern u8 data_ov000_020ca850;

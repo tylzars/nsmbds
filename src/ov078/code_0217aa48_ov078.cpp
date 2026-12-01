@@ -3,6 +3,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_020204d0.h"
 #include "ov078/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 UnkStruct_0217b4d4::~UnkStruct_0217b4d4() {}
 
@@ -15,7 +16,7 @@ s32 UnkStruct_0217b4d4::func_v6() {
 
 void UnkStruct_0217b4d4::func_ov078_0217ab34() {
     if (func_020202a0() == 1) {
-        Unk02020608 *v1 = func_02020608(data_020887f0);
+        UnkStruct_021284e8 *v1 = func_02020608(data_020887f0);
         if (((UnkStruct_020986e0 *) v1)->mUnk_2be == mUnk_2be) {
             return;
         }

@@ -11,6 +11,7 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "ov088/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -280,7 +281,7 @@ void UnkStruct_0218258c::func_ov088_02181770() {
     u8 *v2 = mUnk_678;
     for (s32 v3 = 0; v3 < 2; v3++) {
         if (*v2++ != 0) {
-            Unk02020608 *v4 = func_02020608(v3);
+            UnkStruct_021284e8 *v4 = func_02020608(v3);
             if (v4 != 0) {
                 v4->mUnk_5c.x = v4->mUnk_5c.x + v1;
             }
@@ -326,11 +327,11 @@ void UnkStruct_0218258c::func_ov088_02181864(UnkStruct_020986e0 *b, Unk020abcfc 
         s32 v2 = mUnk_5c.x + ((c->mUnk_3c.mUnk_04 + c->mUnk_48.mUnk_04) >> 1);
         if (b->mUnk_5c.x < v2) {
             if (((Unk0218258cB *) this)->mUnk_80 < 0) {
-                ((Unk02020608 *) b)->mUnk_9c4 = ((Unk02020608 *) b)->mUnk_9c4 | 4;
+                ((UnkStruct_021284e8 *) b)->mUnk_9c4 = ((UnkStruct_021284e8 *) b)->mUnk_9c4 | 4;
             }
         } else {
             if (((Unk0218258cB *) this)->mUnk_80 > 0) {
-                ((Unk02020608 *) b)->mUnk_9c4 = ((Unk02020608 *) b)->mUnk_9c4 | 8;
+                ((UnkStruct_021284e8 *) b)->mUnk_9c4 = ((UnkStruct_021284e8 *) b)->mUnk_9c4 | 8;
             }
         }
     }
@@ -346,7 +347,7 @@ void func_ov088_02181938(UnkStruct_0218258c *a, UnkStruct_020986e0 *b) {
     }
     if (((Unk0218258cB *) a)->mUnk_84 < 0) {
         if (func_ov088_02181864_inline2(b)) {
-            ((Unk02020608 *) b)->mUnk_9c4 = ((Unk02020608 *) b)->mUnk_9c4 | 2;
+            ((UnkStruct_021284e8 *) b)->mUnk_9c4 = ((UnkStruct_021284e8 *) b)->mUnk_9c4 | 2;
         }
     }
 }
@@ -361,7 +362,7 @@ void func_ov088_0218199c(UnkStruct_0218258c *a, UnkStruct_020986e0 *b) {
     }
     if (((Unk0218258cB *) a)->mUnk_84 > 0) {
         if (func_ov088_02181864_inline2(b)) {
-            ((Unk02020608 *) b)->mUnk_9c4 = ((Unk02020608 *) b)->mUnk_9c4 | 1;
+            ((UnkStruct_021284e8 *) b)->mUnk_9c4 = ((UnkStruct_021284e8 *) b)->mUnk_9c4 | 1;
         }
     }
 }

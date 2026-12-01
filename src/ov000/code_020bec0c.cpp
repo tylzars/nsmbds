@@ -1,4 +1,6 @@
 #include "ov000/code_020bec0c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_020bec0c_inline1(void) {
     return data_02085a84 ? 1 : 0;

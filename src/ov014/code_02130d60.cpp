@@ -1,6 +1,7 @@
 #include "ov014/code_0212f900.h"
 #include "registers.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -249,7 +250,7 @@ BOOL UnkStruct_021330fc::func_ov014_02131544() {
 }
 
 BOOL UnkStruct_021330fc::func_ov014_02131650() {
-    u8 o = func_02020608(((Unk02020608 *) func_020205ec())->mUnk_11e)->mUnk_2be;
+    u8 o = func_02020608(((UnkStruct_021284e8 *) func_020205ec())->mUnk_11e)->mUnk_2be;
     if (o == mUnk_2be) {
         mUnk_7b0 = 1;
         return 1;

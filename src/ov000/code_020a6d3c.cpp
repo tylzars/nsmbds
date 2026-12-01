@@ -1,5 +1,7 @@
 #include "ov000/code_020a6d3c.h"
 #include "ov000/code_020a5b28.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }

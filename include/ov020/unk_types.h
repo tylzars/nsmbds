@@ -127,7 +127,7 @@ public:
     void func_ov020_021320dc(s32 a);
     BOOL func_ov020_021322a4();
     void func_ov020_0213238c();
-    void func_ov020_02132510(Unk02020608 *a, s32 b);
+    void func_ov020_02132510(UnkStruct_021284e8 *a, s32 b);
     void func_ov020_02132618();
     BOOL func_ov020_02132660(const Unk021331e8Fn *a);
 

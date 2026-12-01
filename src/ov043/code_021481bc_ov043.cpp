@@ -1,5 +1,7 @@
 #include "ov043/code_021481bc_ov043.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -18,7 +20,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
         if (mUnk_ac2 == 0) {
             s32 v2;
             s32 v3;
-            Unk02020608 *v4 = func_ov000_020a069c(&v2, &v3);
+            UnkStruct_021284e8 *v4 = func_ov000_020a069c(&v2, &v3);
             s32 v5 = v2;
             if (v5 < 0) {
                 v5 = -v5;
@@ -26,7 +28,7 @@ BOOL UnkStruct_02148b1c::func_ov043_021481bc(s32 a) {
             if (v5 <= 160) {
                 v4->mUnk_77c = v4->mUnk_77c | 0x80;
                 v4->mUnk_b4 = 0;
-                if ((v4->mUnk_24c & 8000) != 0) {
+                if ((v4->mUnk_1d0.mUnk_7c & 8000) != 0) {
                     v4->mUnk_784 = v4->mUnk_784 | 1;
                     v4->func_ov010_0211f34c(1);
                     data_ov000_020ca880 = data_ov000_020ca880 | 1;

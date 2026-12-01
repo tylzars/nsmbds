@@ -21,6 +21,6 @@ extern u8 data_ov054_0216c16c[];
 extern s8 data_ov054_0216c1b0[];
 extern s8 data_ov054_0216c1ba[];
 
-void func_ov054_0215bfd0(UnkStruct_0216e058 *a, Unk02020608 *b);
-void func_ov054_0215c184(UnkStruct_0216e058 *a, Unk02020608 *b);
-void func_ov054_0215c368(UnkStruct_0216e058 *a, Unk02020608 *b);
+void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);
+void func_ov054_0215c184(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);
+void func_ov054_0215c368(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b);

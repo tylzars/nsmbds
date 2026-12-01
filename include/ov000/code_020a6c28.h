@@ -147,7 +147,7 @@ public:
     /* a9 */ u8 mUnk_a9;
     /* aa */ u8 mUnk_aa;
     /* ab */ u8 mUnk_ab;
-    /* ac */ u8 pad_ac;
+    /* ac */ u8 mUnk_ac;
     /* ad */ u8 mUnk_ad;
     /* ae */ u8 mUnk_ae;
     /* af */ u8 mUnk_af;

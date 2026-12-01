@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov012/code_0212f900.h"
 
+class UnkStruct_021526e0;
 class UnkStruct_ov017_0212f900;
 class UnkStruct_02133d1c;
 
@@ -70,7 +71,7 @@ public:
     void func_ov017_02130cd8();
     void func_ov017_02130d4c();
     BOOL func_ov017_02130de0();
-    void func_ov017_02130fa4(Unk02020608 *a);
+    void func_ov017_02130fa4(UnkStruct_021526e0 *a);
     BOOL func_ov017_02131008();
     BOOL func_ov017_02131124();
     BOOL func_ov017_021311e4();

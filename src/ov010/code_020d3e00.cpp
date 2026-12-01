@@ -1,5 +1,6 @@
 #include "ov010/code_020d3e00.h"
 #include "ov010/code_020d0288.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -288,7 +289,7 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
         mUnk_3e4 = 1;
         s32 v4 = 0;
         while (v4 < func_020202a0()) {
-            Unk02020608 *v5 = func_02020608(v4);
+            UnkStruct_021284e8 *v5 = func_02020608(v4);
             if (v5 != 0 && v5->mUnk_688 == (UnkStruct_020986e0 *) this) {
                 func_ov011_0212bde0(v5, (UnkStruct_020986e0 *) this);
             }
@@ -305,7 +306,7 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
 // ldr [r7, #2432] in r0, not r2 and r3; add r2, sp, #0 and mov r4, #1, not add r5, sp, #0 and mov ip, #1; ldr r1, [r7]
 // before mov r0, r7 at +0x110, not after it; 42 words differ (first +0x34)
 BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
-    Unk02020608 *v1 = mUnk_544;
+    UnkStruct_021284e8 *v1 = mUnk_544;
     if (v1 != 0) {
         s8 v2 = mUnk_5cc;
         if (v2 != -1) {
@@ -334,7 +335,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
                 func_02012398(0x163, (Unk02012038 *) &mUnk_5c);
                 v7 = 1;
             } else if (mUnk_574 == 7) {
-                ((void (**)(Unk02020608 *)) v1->mUnk_00)[70](v1);
+                v1->func_v70();
                 v7 = 2;
             } else if (mUnk_574 == 5) {
                 if (v3 == 3) {
@@ -579,7 +580,7 @@ void UnkStruct_02098c78::func_ov010_020d4f50(UnkStruct_02098c78 *b) {
     if (v3 == -1) {
         v2->mUnk_544 = 0;
     } else {
-        v2->mUnk_544 = (Unk02020608 *) v4;
+        v2->mUnk_544 = (UnkStruct_021284e8 *) v4;
     }
 }
 

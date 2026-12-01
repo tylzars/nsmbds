@@ -10,6 +10,7 @@
 #include "main/code_02021d78.h"
 #include "main/code_02013c00.h"
 #include "ov071/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -316,7 +317,7 @@ BOOL UnkStruct_02179398::func_ov071_021763ac() {
 void UnkStruct_02179398::func_ov071_02176528() {
     u32 v1 = 0;
     u32 v2 = 0;
-    Unk02020608 *v3 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v3 = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 *t = &v3->mUnk_5c;
     UnkStruct_02039208 v4;
     v4.x = t->x;
@@ -345,7 +346,7 @@ void UnkStruct_02179398::func_ov071_02176528() {
 void UnkStruct_02179398::func_ov071_021765fc() {
     u32 v1 = 0;
     u32 v2 = 0;
-    Unk02020608 *v3 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v3 = func_ov000_020a069c(0, 0);
     UnkStruct_02039208 *t = &v3->mUnk_5c;
     UnkStruct_02039208 v4;
     v4.x = t->x;
@@ -462,7 +463,7 @@ void UnkStruct_02179398::func_ov071_02176758(s32 a) {
 // after the `addne`/`subne` pair vs a `bne` over an unconditional `ldrb ip, [r5, #1450]` run; `mov r3, #0` before `cmp
 // r2, #0` vs `cmp r1, #0` before `mov r1, #0`; 131 words differ (first +0xc)
 BOOL UnkStruct_02179398::func_ov071_02176a20() {
-    Unk02020608 *v1 = func_ov000_020a069c(0, 0);
+    UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
     u8 v2 = func_ov000_0209acd4(this, &mUnk_5c);
     u8 v9 = v1->mUnk_2bd;
     UnkStruct_02039208 *t4 = &v1->mUnk_8c;

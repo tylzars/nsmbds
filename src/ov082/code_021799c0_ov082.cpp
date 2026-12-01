@@ -12,6 +12,8 @@
 #include "code_020459ac.h"
 #include "code_0205a094.h"
 #include "ov082/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -150,9 +152,9 @@ BOOL UnkStruct_02098c78::func_ov082_02179f7c(UnkStruct_02098c78 *b) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, this, v1->mUnk_11e) != 0) {
             return TRUE;
         }
-        if (func_ov082_02179f7c_inline(((Unk02020608 *) v1)->mUnk_7ac, 3) != 0 ||
+        if (func_ov082_02179f7c_inline(((UnkStruct_021284e8 *) v1)->mUnk_7ac, 3) != 0 ||
             func_ov082_02179f7c_inline2(data_0208b350[v1->mUnk_11e]) != 0 ||
-            (((Unk02020608 *) v1)->mUnk_778 & 0x400000) != 0) {
+            (((UnkStruct_021284e8 *) v1)->mUnk_778 & 0x400000) != 0) {
             v2->mUnk_3ee = v3 ^ 1;
             v2->mUnk_3b4 = v2->mUnk_3b4 | 0x40;
         } else {

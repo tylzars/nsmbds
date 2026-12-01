@@ -13,6 +13,8 @@
 #include "code_020459ac.h"
 #include "code_02044cc8.h"
 #include "code_0204430c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov089_0217f738_inline(u8 a) {
     if (a == 1) {
@@ -204,7 +206,7 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f5a4() {
                 }
             }
         } else if (mUnk_6e8 == 1) {
-            Unk02020608 *v4 = func_02020608(mUnk_6f4);
+            UnkStruct_021284e8 *v4 = func_02020608(mUnk_6f4);
             if ((v4->mUnk_77c & 0x80000) != 0) {
                 mUnk_6f3 = mUnk_6f4;
                 mUnk_6d8 = 1;
@@ -219,7 +221,7 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f5a4() {
     return TRUE;
 }
 
-void UnkStruct_0217fd20::func_ov089_0217f738(Unk02020608 *b) {
+void UnkStruct_0217fd20::func_ov089_0217f738(UnkStruct_021284e8 *b) {
     if (!func_ov089_0217f738_inline(b->mUnk_11c)) {
         return;
     }

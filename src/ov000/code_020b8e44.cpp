@@ -1,4 +1,6 @@
 #include "ov000/code_020b8e44.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -234,7 +236,7 @@ s32 Unk020bbbdcA::func_ov000_020b9428(Unk020bbbdcG *b, s32 c, s32 d) {
 }
 
 void Unk020bbbdcA::func_ov000_020b9654(s32 b) {
-    Unk02020608 *p;
+    UnkStruct_021284e8 *p;
     s32 n;
     s32 x;
 
@@ -296,7 +298,7 @@ void Unk020bbbdcA::func_ov000_020b9654(s32 b) {
 }
 
 s32 Unk020bbbdcA::func_ov000_020b9820(s32 b, s32 c) {
-    Unk02020608 *p;
+    UnkStruct_021284e8 *p;
 
     p = func_02020608(c);
     switch (mUnk_71f0[c].mUnk_11) {

@@ -8,4 +8,4 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_02013c00.h"
 
-void func_ov010_02109610(Unk02020608 *a);
+void func_ov010_02109610(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

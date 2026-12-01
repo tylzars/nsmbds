@@ -4,6 +4,7 @@
 #include "main/code_0202509c.h"
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -27,7 +28,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         }
         func_ov000_020a085c();
         func_ov000_0209c85c();
-        Unk02020608 *v4 = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
+        UnkStruct_021284e8 *v4 = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
         mUnk_1d0.func_ov000_020aa990(0);
         func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0);
         if ((mUnk_1d0.mUnk_7c & 0xe000) != 0) {

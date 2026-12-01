@@ -1,9 +1,10 @@
 #include "ov054/code_02163c0c_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
-    Unk02020608 *v1 = func_02020608(mUnk_d5b);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_d5b);
     s32 v2;
     s32 b;
     if (data_ov054_0216c2b4[mUnk_d59 * 10 + a] != 0) {
@@ -18,7 +19,7 @@ void UnkStruct_02170144::func_ov054_02163c0c(s32 a) {
     }
     u16 v8 = data_ov054_0216c318[mUnk_d58 * 10 + a];
     b = data_ov000_020cae1c[mUnk_d5b];
-    mUnk_b6c[a].mUnk_04 = b + (v1->mUnk_cc.mUnk_04 << 5) + (v8 << 12);
+    mUnk_b6c[a].mUnk_04 = b + (v1->mUnk_cc.x << 5) + (v8 << 12);
     mUnk_b6c[a].mUnk_08 = v2 - data_ov000_020cad94[mUnk_d5b];
     UnkStruct_020986e0 *v3 = (UnkStruct_020986e0 *) func_0204d66c(0x24, 0);
     if (v3 != 0 && mUnk_2be == v3->mUnk_2be && mUnk_b6c[a].mUnk_04 > v3->mUnk_5c.x - 0x20000) {

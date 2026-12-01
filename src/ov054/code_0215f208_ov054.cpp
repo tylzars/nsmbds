@@ -1,4 +1,5 @@
 #include "ov054/code_0215f208_ov054.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -13,7 +14,7 @@ Unk021718b8 data_ov054_021718b8[5] = {
 Unk0215fe4cFn data_ov054_021718a8[2] = {(Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f6d8,
                                         (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400};
 
-static inline BOOL func_ov054_0215f7e4_inline(Unk02020608 *a) {
+static inline BOOL func_ov054_0215f7e4_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_7a9 == 5;
 }
 
@@ -100,7 +101,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f5fc(UnkStruct_02039208 *a, s32 b) {
 
 void UnkStruct_0215fe4c::func_ov054_0215f62c(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     UnkStruct_02039208 v1(0, 0x1000, 0x100000);
-    Unk02020608 *v2 = (Unk02020608 *) func_020205ec();
+    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) func_020205ec();
     if (v2 != 0) {
         s32 v3 = v2->mUnk_5c.x - b->x;
         if (v3 > 0) {
@@ -157,11 +158,11 @@ void UnkStruct_0215fe4c::func_ov054_0215f794() {
 // non-matching: size: this in r5, v1 in r4, v2 in r6 vs r6, r5, r4; no mov r4, #0 before the ands at +0x44; mov r6, #1
 // and mov r6, #0 with a b between them vs mov r4, #1 before the bne and moveq r4, #0 after the cmp; size 0x150 vs 0x148
 void UnkStruct_0215fe4c::func_ov054_0215f7e4() {
-    if (!func_ov054_0215f7e4_inline((Unk02020608 *) func_020205ec())) {
+    if (!func_ov054_0215f7e4_inline((UnkStruct_021284e8 *) func_020205ec())) {
         s32 v1 = func_02020114((s8) data_02085a7c);
         s32 v2 = 0;
         if ((data_ov000_020ca8c0 & 3) != 0) {
-            if (((Unk02020608 *) func_020205ec())->mUnk_7ac != 3) {
+            if (((UnkStruct_021284e8 *) func_020205ec())->mUnk_7ac != 3) {
                 v2 = 1;
             }
         }
@@ -217,7 +218,7 @@ void UnkStruct_0215fe4c::func_ov054_0215f974() {
     if (func_0202013c((s8) data_02085a7c) <= 0) {
         return;
     }
-    if (func_ov054_0215f7e4_inline((Unk02020608 *) func_020205ec())) {
+    if (func_ov054_0215f7e4_inline((UnkStruct_021284e8 *) func_020205ec())) {
         return;
     }
     if ((data_ov000_020ca8c0 & 3) != 0) {

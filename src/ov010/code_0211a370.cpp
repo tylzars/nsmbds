@@ -1,30 +1,32 @@
 #include "ov010/code_0211a370.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-BOOL Unk02020608::func_ov010_0211a370() {
+BOOL UnkStruct_021284e8::func_ov010_0211a370() {
     switch (mUnk_bad) {
         case 0: {
             mUnk_bad++;
             func_ov011_0212b908();
             func_ov010_02120bb8(0, 0, 0, 0x1000, 0);
-            mUnk_cc.mUnk_04 = 0;
-            mUnk_cc.mUnk_08 = 0;
-            mUnk_d8 = 0;
-            mUnk_a0 = 0;
+            mUnk_cc.x = 0;
+            mUnk_cc.y = 0;
+            mUnk_cc.z = 0;
+            mUnk_9c.mUnk_04 = 0;
             mUnk_b60 = 0;
             s32 v1 = data_ov000_020caa30;
-            mUnk_6f8[0] = (v1 & 0x1f) << 8;
-            mUnk_6f8[1] = ((v1 & 0x3e0) >> 5) << 8;
-            mUnk_6f8[2] = ((v1 & 0x7c00) >> 10) << 8;
-            mUnk_6fe = -1;
-            mUnk_700[0] = -1;
-            mUnk_700[1] = -1;
+            mUnk_6f4.mUnk_04[0] = (v1 & 0x1f) << 8;
+            mUnk_6f4.mUnk_04[1] = ((v1 & 0x3e0) >> 5) << 8;
+            mUnk_6f4.mUnk_04[2] = ((v1 & 0x7c00) >> 10) << 8;
+            mUnk_6f4.mUnk_0a[0] = -1;
+            mUnk_6f4.mUnk_0a[1] = -1;
+            mUnk_6f4.mUnk_0a[2] = -1;
             s32 v2 = data_ov000_020caa2c;
-            mUnk_710[0] = (v2 & 0x1f) << 8;
-            mUnk_710[1] = ((v2 & 0x3e0) >> 5) << 8;
-            mUnk_710[2] = ((v2 & 0x7c00) >> 10) << 8;
-            mUnk_716[0] = -1;
-            mUnk_716[1] = -1;
-            mUnk_716[2] = -1;
+            mUnk_70c.mUnk_04[0] = (v2 & 0x1f) << 8;
+            mUnk_70c.mUnk_04[1] = ((v2 & 0x3e0) >> 5) << 8;
+            mUnk_70c.mUnk_04[2] = ((v2 & 0x7c00) >> 10) << 8;
+            mUnk_70c.mUnk_0a[0] = -1;
+            mUnk_70c.mUnk_0a[1] = -1;
+            mUnk_70c.mUnk_0a[2] = -1;
             switch (mUnk_7ac) {
                 case 3:
                     mUnk_bc1 = 1;
@@ -118,9 +120,9 @@ BOOL Unk02020608::func_ov010_0211a370() {
                     } else if ((v4 & 0x40000) != 0) {
                         mUnk_bad = 12;
                         mUnk_2bd = 0;
-                        mUnk_cc.mUnk_04 = 0;
-                        mUnk_cc.mUnk_08 = 0;
-                        mUnk_d8 = 0;
+                        mUnk_cc.x = 0;
+                        mUnk_cc.y = 0;
+                        mUnk_cc.z = 0;
                         mUnk_b4 = 0x2000;
                         mUnk_b8 = 0x2000;
                         mUnk_c4 = 0xe0;

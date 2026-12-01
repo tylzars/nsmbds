@@ -11,6 +11,7 @@
 #include "main/code_020204d0.h"
 #include "main/code_02022a50.h"
 #include "ov071/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -188,7 +189,7 @@ void UnkStruct_02179894::func_v49() {
 void UnkStruct_02179894::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     if (v1 != 0) {
-        if (((Unk02020608 *) b)->mUnk_7ac == 4 && v1 != 1) {
+        if (((UnkStruct_021284e8 *) b)->mUnk_7ac == 4 && v1 != 1) {
             return;
         }
         if (mUnk_4c9 != 0) {

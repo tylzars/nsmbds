@@ -9,6 +9,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 #include "ov069/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -224,7 +225,7 @@ BOOL UnkStruct_02178464::func_ov069_021762c8() {
         }
         if (mUnk_6f2 == 0) {
             if (mUnk_9c.mUnk_06 == data_ov000_020c4ec8[0] || mUnk_9c.mUnk_06 == data_ov000_020c4ec8[1]) {
-                Unk02020608 *v2 = func_ov000_020a069c(0, 0);
+                UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
                 if (v2->mUnk_2bd == mUnk_2bd) {
                     func_ov069_02178058(&data_ov069_021785c0);
                 } else {
@@ -408,7 +409,7 @@ BOOL UnkStruct_02178464::func_ov069_021769ac() {
                 mUnk_6f2--;
             }
             if (mUnk_6f2 == 0) {
-                Unk02020608 *v2 = func_ov000_020a069c(0, 0);
+                UnkStruct_021284e8 *v2 = func_ov000_020a069c(0, 0);
                 u8 v3 = v2->mUnk_2bd;
                 if (v3 == mUnk_2bd && mUnk_9c.mUnk_06 != 0) {
                     func_ov069_02178058(&data_ov069_021785c0);

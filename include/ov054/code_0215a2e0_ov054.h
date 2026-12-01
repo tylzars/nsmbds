@@ -16,8 +16,8 @@ extern Unk0216ded8Fn data_ov054_0216deac;
 extern Unk0216ded8Fn data_ov054_0216deb4;
 extern Unk0216ded8Fn data_ov054_0216debc;
 
-void func_ov054_0215a540(UnkStruct_0216ded8 *a, Unk02020608 *b);
-void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, Unk02020608 *b);
-void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, Unk02020608 *b);
+void func_ov054_0215a540(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b);
+void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b);
+void func_ov054_0215a8d8(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b);
 BOOL func_ov054_0215b69c(void);
 UnkStruct_0216ded8 *func_ov054_0215b6f0(void);

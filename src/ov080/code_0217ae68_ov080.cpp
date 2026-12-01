@@ -11,6 +11,7 @@
 #include "code_01ffef50.h"
 #include "code_02043380.h"
 #include "ov080/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
     if (a == b) {
@@ -390,10 +391,10 @@ BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
         mUnk_40a = 0;
         mUnk_40c = 0;
     } else if (v1 != -1) {
-        Unk02020608 *v2;
-        Unk02020608 *v3;
+        UnkStruct_021284e8 *v2;
+        UnkStruct_021284e8 *v3;
         if (func_020202a0() == 1) {
-            v2 = (Unk02020608 *) func_020205ec();
+            v2 = (UnkStruct_021284e8 *) func_020205ec();
             if (func_ov080_0217be58(v2) != 0) {
                 func_ov080_0217bc84(v2, 0);
             }
@@ -432,7 +433,7 @@ BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
     return TRUE;
 }
 
-void UnkStruct_0217b918::func_ov080_0217bc84(Unk02020608 *a, s32 b) {
+void UnkStruct_0217b918::func_ov080_0217bc84(UnkStruct_021284e8 *a, s32 b) {
     if (b == 0) {
         if (mUnk_408 != 0) {
             mUnk_408 = mUnk_408 - 1;
@@ -452,7 +453,7 @@ void UnkStruct_0217b918::func_ov080_0217bc84(Unk02020608 *a, s32 b) {
     }
 }
 
-UnkStruct_0201325c *UnkStruct_0217b918::func_ov080_0217bd28(Unk02020608 *a) {
+UnkStruct_0201325c *UnkStruct_0217b918::func_ov080_0217bd28(UnkStruct_021284e8 *a) {
     if (func_ov000_020a0bf8((s32) this, 0x75) >= 6) {
         return 0;
     }
@@ -477,7 +478,7 @@ UnkStruct_0201325c *UnkStruct_0217b918::func_ov080_0217bd28(Unk02020608 *a) {
     return v6;
 }
 
-BOOL UnkStruct_0217b918::func_ov080_0217be58(Unk02020608 *a) {
+BOOL UnkStruct_0217b918::func_ov080_0217be58(UnkStruct_021284e8 *a) {
     s32 v1[4];
     func_0201eef8(mUnk_410, v1);
     s32 v3 = v1[0];

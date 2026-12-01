@@ -41,4 +41,4 @@ extern u8 data_ov010_02122e04[][0x44];
 extern u8 data_ov010_02122948[][0x14];
 
 
-void func_ov010_02102a84(Unk02020608 *a, s32 b, Unk02102a84A *c, UnkStruct_02039208 *d);
+void func_ov010_02102a84(UnkStruct_021284e8 *a, s32 b, Unk02102a84A *c, UnkStruct_02039208 *d);

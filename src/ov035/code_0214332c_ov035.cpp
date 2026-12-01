@@ -1,5 +1,7 @@
 #include "ov035/code_02141e80_ov035.h"
 #include "ov000/code_020986e0.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -38,7 +40,7 @@ void UnkStruct_02143c2c::func_ov035_02143428() {
 }
 
 void UnkStruct_02143c2c::func_ov035_02143484() {
-    UnkStruct_02039208 *p = (UnkStruct_02039208 *) &pad_c8[4];
+    UnkStruct_02039208 *p = &mUnk_cc;
     p->y = p->y + 0x400;
     if (p->y > -0xa00) {
         p->y = -0xa00;
@@ -144,12 +146,12 @@ void UnkStruct_02143c2c::func_v49() {
     func_ov035_02143428();
 }
 
-static inline BOOL func_ov000_02098a10_inline(Unk02020608 *p) {
+static inline BOOL func_ov000_02098a10_inline(UnkStruct_021284e8 *p) {
     return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
 void UnkStruct_02143c2c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    if (func_ov000_02098a10_inline((Unk02020608 *) b)) {
+    if (func_ov000_02098a10_inline((UnkStruct_021284e8 *) b)) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

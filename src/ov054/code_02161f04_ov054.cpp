@@ -1,4 +1,5 @@
 #include "ov054/code_02161f04_ov054.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_02161f04::func_ov054_02161f04() {
     func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0, 0, 0);
@@ -35,7 +36,7 @@ s32 UnkStruct_0216ff78::func_v9() {
 BOOL UnkStruct_0216ff78::func_v20() {
     if (mUnk_519 == 0) {
         if (func_ov054_021622ac() != 0) {
-            Unk02020608 *v1 = func_02020608(0);
+            UnkStruct_021284e8 *v1 = func_02020608(0);
             func_02006740();
             mUnk_49c.func_ov010_020f9d2c();
             mUnk_4bc.mUnk_56 = 1;

@@ -1,6 +1,7 @@
 #include "ov040/code_02145d04_ov040.h"
 #include "ov040/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -109,9 +110,9 @@ BOOL UnkStruct_021469c4::func_ov040_02146118() {
         data_ov000_020ca298 = mUnk_120.mUnk_a7;
         mUnk_120.func_ov000_020a4658();
         func_ov040_0214623c(&data_ov040_02146c48);
-        Unk02020608 *v1;
+        UnkStruct_021284e8 *v1;
         if (func_020202a0() == 1) {
-            v1 = (Unk02020608 *) func_020205ec();
+            v1 = (UnkStruct_021284e8 *) func_020205ec();
         } else {
             v1 = func_02020608(data_ov000_020ca298);
         }

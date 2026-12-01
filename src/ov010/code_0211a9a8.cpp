@@ -1,20 +1,22 @@
 #include "ov010/code_0211a9a8.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
-BOOL Unk02020608::func_ov010_0211a9a8() {
+BOOL UnkStruct_021284e8::func_ov010_0211a9a8() {
     switch (mUnk_bad) {
         case 0:
             mUnk_bad++;
             func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
-            if ((mUnk_24c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
                 func_ov010_02120bb8(0, 0, 0, 0x1000, 0);
             } else {
                 func_ov010_02120bb8(6, 0, 0, 0x1000, 0);
             }
             mUnk_b4 = 0;
-            mUnk_cc.mUnk_04 = 0;
-            mUnk_d8 = 0;
-            if (mUnk_cc.mUnk_08 > 0) {
-                mUnk_cc.mUnk_08 = 0;
+            mUnk_cc.x = 0;
+            mUnk_cc.z = 0;
+            if (mUnk_cc.y > 0) {
+                mUnk_cc.y = 0;
             }
             mUnk_bc = -0x580;
             mUnk_c0 = -0x4000;
@@ -47,21 +49,21 @@ BOOL Unk02020608::func_ov010_0211a9a8() {
     return 1;
 }
 
-BOOL Unk02020608::func_ov010_0211ab7c() {
+BOOL UnkStruct_021284e8::func_ov010_0211ab7c() {
     switch (mUnk_bad) {
         case 0:
             mUnk_bad++;
             func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
-            if ((mUnk_24c & 0x1f40) != 0) {
+            if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
                 func_ov010_02120bb8(0x8e, 1, 0, 0x1000, 0);
             } else {
                 func_ov010_02120bb8(6, 0, 0, 0x1000, 0);
             }
             mUnk_b4 = 0;
-            mUnk_cc.mUnk_04 = 0;
-            mUnk_d8 = 0;
-            if (mUnk_cc.mUnk_08 > 0) {
-                mUnk_cc.mUnk_08 = 0;
+            mUnk_cc.x = 0;
+            mUnk_cc.z = 0;
+            if (mUnk_cc.y > 0) {
+                mUnk_cc.y = 0;
             }
             mUnk_bc = -0x580;
             mUnk_c0 = -0x4000;

@@ -122,9 +122,9 @@ public:
     virtual s32 func_v6();
     void func_ov080_0217b9fc();
     BOOL func_ov080_0217bad0();
-    void func_ov080_0217bc84(Unk02020608 *a, s32 b);
-    UnkStruct_0201325c *func_ov080_0217bd28(Unk02020608 *a);
-    BOOL func_ov080_0217be58(Unk02020608 *a);
+    void func_ov080_0217bc84(UnkStruct_021284e8 *a, s32 b);
+    UnkStruct_0201325c *func_ov080_0217bd28(UnkStruct_021284e8 *a);
+    BOOL func_ov080_0217be58(UnkStruct_021284e8 *a);
     void func_ov080_0217bec8();
     BOOL func_ov080_0217bf10(Unk0217b918Fn *a);
 

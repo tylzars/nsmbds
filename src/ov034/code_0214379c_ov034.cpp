@@ -1,5 +1,6 @@
 #include "ov034/code_0214379c_ov034.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov034_02144a6c_inline(Unk0214539cFn *a, Unk0214539cFn *b) {
     if (a == b) {
@@ -475,7 +476,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144794() {
 
 BOOL UnkStruct_0214539c::func_ov034_02144800(s32 a) {
     u32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a23c(0, 4, a);
-    Unk02020608 *v2 = *(Unk02020608 **) ((u8 *) this + a * 12 + 0x2d4);
+    UnkStruct_021284e8 *v2 = *(UnkStruct_021284e8 **) ((u8 *) this + a * 12 + 0x2d4);
     BOOL v3 = data_0208b350[v2->mUnk_11e] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);
@@ -536,7 +537,7 @@ BOOL UnkStruct_0214539c::func_ov034_021449c4() {
 }
 
 BOOL UnkStruct_0214539c::func_ov034_02144a6c(s32 a) {
-    Unk02020608 *v1 = *(Unk02020608 **) ((u8 *) this + a * 12 + 0x2d4);
+    UnkStruct_021284e8 *v1 = *(UnkStruct_021284e8 **) ((u8 *) this + a * 12 + 0x2d4);
     BOOL v3 = data_0208b350[v1->mUnk_11e] != 0;
     if (v3 != 0) {
         func_ov034_02144c08(a);

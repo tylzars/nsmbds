@@ -8,6 +8,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020af0cc.h"
 #include "ov000/code_020b54f4.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -266,7 +268,7 @@ void UnkStruct_0218ba40::func_ov109_0218b764(Unk0218b6ecA *b) {
     if ((b->mUnk_78c & 2) == 0) {
         return;
     }
-    ((Unk02020608 *) b)->func_ov010_02102108();
+    ((UnkStruct_021284e8 *) b)->func_ov010_02102108();
 }
 
 s32 UnkStruct_0218ba40::func_v15() {

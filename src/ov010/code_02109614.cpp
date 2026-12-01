@@ -1,14 +1,15 @@
 #include "ov010/code_02109614.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov010_02109614_inline1(s32 a, s32 b) {
     return a == b;
 }
 
-static inline BOOL func_ov010_02109614_inline2(Unk02020608 *a) {
+static inline BOOL func_ov010_02109614_inline2(UnkStruct_021284e8 *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
-static inline BOOL func_ov010_02109614_inline3(Unk02020608 *a) {
+static inline BOOL func_ov010_02109614_inline3(UnkStruct_021284e8 *a) {
     return data_0208b350[a->mUnk_11e] != 0;
 }
 
@@ -16,8 +17,8 @@ static inline BOOL func_ov010_02109614_inline3(Unk02020608 *a) {
 // before g.mUnk_08 with the rsb result and #12288 in r1 and r2, not #12288 in r1 stored first (+0x680, +0x73c,
 // +0x914); 64 words differ (first +0x2d0)
 void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
-    Unk02020608 *c = (Unk02020608 *) mUnk_04;
-    Unk02020608 *d = (Unk02020608 *) b->mUnk_04;
+    UnkStruct_021284e8 *c = (UnkStruct_021284e8 *) mUnk_04;
+    UnkStruct_021284e8 *d = (UnkStruct_021284e8 *) b->mUnk_04;
     if (!func_ov010_02109614_inline1(d->mUnk_11c, 1)) {
         b->mUnk_a7 = c->mUnk_11e;
     }
@@ -67,31 +68,31 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
             return;
         }
     }
-    Unk02020608A *x = &c->mUnk_cc;
-    Unk02020608A *y = &d->mUnk_cc;
+    UnkStruct_02039208 *x = &c->mUnk_cc;
+    UnkStruct_02039208 *y = &d->mUnk_cc;
     if (func_ov010_02109614_inline1(c->mUnk_7a9, 2) && func_ov010_02109614_inline1(d->mUnk_7a9, 2)) {
         if (l->y < m->y) {
-            s32 n = y->mUnk_08;
+            s32 n = y->y;
             if (n < 0) {
-                s32 o = x->mUnk_08;
+                s32 o = x->y;
                 if (o < 0) {
                     if (n < o) {
-                        y->mUnk_08 = o;
+                        y->y = o;
                     }
                 } else {
-                    y->mUnk_08 = 0;
+                    y->y = 0;
                 }
             }
         } else {
-            s32 o = x->mUnk_08;
+            s32 o = x->y;
             if (o < 0) {
-                s32 n = y->mUnk_08;
+                s32 n = y->y;
                 if (n < 0) {
                     if (o < n) {
-                        x->mUnk_08 = n;
+                        x->y = n;
                     }
                 } else {
-                    x->mUnk_08 = 0;
+                    x->y = 0;
                 }
             }
         }
@@ -101,7 +102,7 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
         s32 f;
         switch (data_ov010_0212af64) {
             case 3:
-                if (y->mUnk_08 < 0) {
+                if (y->y < 0) {
                     s32 p;
                     if (d->func_ov010_0210abdc() != 0) {
                         p = 1;
@@ -127,7 +128,7 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
                 }
                 break;
             case 2:
-                if (x->mUnk_08 < 0) {
+                if (x->y < 0) {
                     s32 q;
                     if (c->func_ov010_0210abdc() != 0) {
                         q = 1;

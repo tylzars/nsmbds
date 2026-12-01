@@ -1,4 +1,6 @@
 #include "ov010/code_0211870c.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -13,7 +15,7 @@ static inline BOOL func_ov010_0211870c_inline2(s32 a) {
 // non-matching: the three stores of the form [rN, r6, lsl #4] are r4/[r0], r5/[r1], r7/[r2] in that order, not r7/[r2],
 // r5/[r1], r4/[r0], with ldr r0 at +0x3a8 and ldr r2 at +0x3c0, not r2 and r0; v11 in r5, not r4; v12 in r4, not r5
 // (add r5, r1, r6 at +0x46c), each later use follows; 18 words differ (first +0x3a8)
-BOOL Unk02020608::func_ov010_0211870c(s32 b) {
+BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
     UnkStruct_02039208 v1;
     s32 v2 = mUnk_11e;
     BOOL v3 = v2 == data_02085a7c;
@@ -67,9 +69,9 @@ BOOL Unk02020608::func_ov010_0211870c(s32 b) {
                         data_ov000_020caca0[mUnk_11e] = 0;
                         mUnk_b4 = 0;
                         mUnk_b8 = 0;
-                        mUnk_cc.mUnk_04 = 0;
-                        mUnk_cc.mUnk_08 = 0;
-                        mUnk_d8 = 0;
+                        mUnk_cc.x = 0;
+                        mUnk_cc.y = 0;
+                        mUnk_cc.z = 0;
                         s32 v6 = 0;
                         func_ov010_021006ac(data_ov010_02128160, (s32) &v6);
                         mUnk_7ac = 0;

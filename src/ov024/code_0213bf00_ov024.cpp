@@ -1,4 +1,5 @@
 #include "ov024/code_0213bf00_ov024.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *a, Unk0213f470Fn *b) {
     if (a == b) {
@@ -549,7 +550,7 @@ void UnkStruct_0213f470::func_v50() {
         !func_ov024_0213c1c4_inline(mUnk_69c, &data_ov024_0213fa80)) {
         return;
     }
-    Unk02020608 *v1 = func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 a = mUnk_5c;
     UnkStruct_02039208 &v2 = mUnk_8c;
     if (v1->mUnk_7b7 < 10) {

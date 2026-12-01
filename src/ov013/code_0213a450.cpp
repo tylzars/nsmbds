@@ -1,4 +1,6 @@
 #include "ov013/code_0213a450.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

@@ -2,6 +2,7 @@
 #include "ov040/code_02144954.h"
 #include "ov040/code_02141e80_ov040.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -76,7 +77,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         }
         s32 b;
         s32 c;
-        Unk02020608 *r = func_ov000_020a069c(&b, &c);
+        UnkStruct_021284e8 *r = func_ov000_020a069c(&b, &c);
         s32 d = b;
         if (d < 0) {
             d = -d;
@@ -84,7 +85,7 @@ BOOL UnkStruct_02146734::func_ov040_02143634() {
         if (d < data_ov040_02146480[mUnk_524]) {
             r->mUnk_77c |= 0x80;
             r->mUnk_b4 = 0;
-            if ((r->mUnk_24c & 8000) != 0) {
+            if ((r->mUnk_1d0.mUnk_7c & 8000) != 0) {
                 r->func_ov010_0211f34c(1);
                 data_ov000_020ca880 |= 1;
                 func_02011e3c(30);

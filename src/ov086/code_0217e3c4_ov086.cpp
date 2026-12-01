@@ -9,6 +9,8 @@
 #include "code_02043380.h"
 #include "code_0205a094.h"
 #include "ov086/unk_types.h"
+#include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
     return a == b;
@@ -109,15 +111,15 @@ void UnkStruct_020a4820::func_ov086_0217e8fc(UnkStruct_020a4820 *b) {
     if (!func_ov086_0217e8fc_inline(v1->mUnk_11c, 1)) {
         return;
     }
-    if (func_ov086_0217e8fc_inline(((Unk02020608 *) v1)->mUnk_7ac, 3)) {
+    if (func_ov086_0217e8fc_inline(((UnkStruct_021284e8 *) v1)->mUnk_7ac, 3)) {
         return;
     }
     if (v1->func_v64() == 0) {
-        if (!func_ov086_0217e8fc_inline(((Unk02020608 *) v1)->mUnk_7a9, 6)) {
+        if (!func_ov086_0217e8fc_inline(((UnkStruct_021284e8 *) v1)->mUnk_7a9, 6)) {
             return;
         }
     }
-    Unk0217e8fcA *v3 = (Unk0217e8fcA *) ((Unk02020608 *) v1)->pad_6d0;
+    UnkStruct_020e91dc *v3 = &((UnkStruct_021284e8 *) v1)->mUnk_6d0;
     v3->mUnk_21 = 1;
     UnkStruct_02039208 *v4 = &v2->mUnk_5c;
     UnkStruct_02039208 *v5 = &v1->mUnk_5c;
@@ -127,9 +129,9 @@ void UnkStruct_020a4820::func_ov086_0217e8fc(UnkStruct_020a4820 *b) {
         v3->mUnk_18 = v6;
         v3->mUnk_1c = 0;
         v3->mUnk_1e = 10;
-        v3->mUnk_08.x = v4->x;
-        v3->mUnk_08.y = v4->y;
-        v3->mUnk_08.z = v4->z;
+        v3->mUnk_04.x = v4->x;
+        v3->mUnk_04.y = v4->y;
+        v3->mUnk_04.z = v4->z;
         if (v6 < 0) {
             v3->mUnk_22 = 1;
         } else {

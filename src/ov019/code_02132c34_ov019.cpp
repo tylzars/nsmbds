@@ -1,5 +1,6 @@
 #include "ov019/code_02132c34_ov019.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 static inline BOOL func_ov019_02133008_inline(Unk0213746cFn *a, Unk0213746cFn *b) {
     return *a == *b;
@@ -86,7 +87,7 @@ void UnkStruct_0213746c::func_ov019_02133008() {
             Unk0213746cE *p = (Unk0213746cE *) func_0204d6a8(mUnk_7ec);
             if (p != 0) {
                 p->mUnk_4b7 = 0;
-                func_ov042_0214bdf8((Unk02020608 *) p);
+                func_ov042_0214bdf8((UnkStruct_021284e8 *) p);
                 mUnk_7ec = 0;
             }
         }

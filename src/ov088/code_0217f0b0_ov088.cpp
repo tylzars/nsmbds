@@ -16,6 +16,7 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "ov088/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -154,7 +155,7 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     UnkStruct_02039208 v2 = *v5;
     mUnk_3e4 = 1;
     for (s32 i = 0; i < func_020202a0(); i++) {
-        Unk02020608 *v3 = func_02020608(i);
+        UnkStruct_021284e8 *v3 = func_02020608(i);
         if (v3 != 0 && v3->mUnk_688 == this) {
             func_ov011_0212bde0(v3, this);
         }
@@ -463,16 +464,16 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
                 *a = *a + (v2->mUnk_28 - 0x3c000);
                 v1++;
                 if (mUnk_4d4 == 0) {
-                    if ((((Unk02020608 *) v4)->mUnk_788 & 2) != 0) {
+                    if ((((UnkStruct_021284e8 *) v4)->mUnk_788 & 2) != 0) {
                         v3 = 30;
                         *c = *c | 1;
                     }
                 }
-                if ((((Unk02020608 *) v4)->mUnk_788 & 0xc00) != 0) {
+                if ((((UnkStruct_021284e8 *) v4)->mUnk_788 & 0xc00) != 0) {
                     *c = *c | 2;
                 }
                 if (v3 == 0) {
-                    if ((((Unk02020608 *) v4)->mUnk_778 & 0x800000) != 0) {
+                    if ((((UnkStruct_021284e8 *) v4)->mUnk_778 & 0x800000) != 0) {
                         v3 = 30;
                         *b = 1;
                     }
