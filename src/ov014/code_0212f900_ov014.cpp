@@ -371,7 +371,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
         p->mUnk_cc.x = x;
         p->mUnk_cc.y = y;
         p->mUnk_cc.z = z;
-        ((UnkStruct_0209a0f4 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
+        ((UnkStruct_021284e8 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
         s32 t = mUnk_758;
         s32 c = v.z;
         s32 a = v.x;

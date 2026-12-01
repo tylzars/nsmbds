@@ -8,6 +8,7 @@
 #include "main/code_0200aed8.h"
 #include "main/code_0200bed4.h"
 #include "ov097/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -73,7 +74,7 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                             } else {
                                 v13.mUnk_04 = 0xc00;
                             }
-                            ((UnkStruct_0209a0f4 *) v7)->func_v29(&v13, 0);
+                            ((UnkStruct_021284e8 *) v7)->func_v29(&v13, 0);
                             break;
                         }
                     } else if (v7->mUnk_11c == 2) {

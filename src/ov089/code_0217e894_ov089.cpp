@@ -8,6 +8,7 @@
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 #include "ov089/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
@@ -96,7 +97,7 @@ BOOL UnkStruct_0217fd20::func_v20() {
     mUnk_5d4.func_v2();
     mUnk_644.func_v2();
     if (mUnk_6d8 != 0) {
-        UnkStruct_0209a0f4 *v1 = (UnkStruct_0209a0f4 *) func_02020608(mUnk_6f3);
+        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(mUnk_6f3);
         v1->func_v36(this, (UnkStruct_02039208 *) &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
         u32 v2 = mUnk_08;
         u32 v3 = v2 >> 28;

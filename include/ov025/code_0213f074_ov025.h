@@ -10,7 +10,7 @@ class UnkStruct_0213f074;
 
 typedef BOOL (UnkStruct_0213f074::*Unk0213f074Fn)(s32);
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 
 class UnkStruct_0213f074 : public UnkStruct_020986e0 {
 public:
@@ -32,7 +32,7 @@ public:
     virtual void func_v47();
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v63(s32 a, s32 b, s32 c);
-    virtual void func_v66(UnkStruct_0209a0f4 *a, s32 b);
+    virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
     virtual void func_v67();
     void func_ov025_0213fc84();
     void func_ov025_0213fcd0();

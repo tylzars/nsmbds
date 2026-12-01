@@ -1,5 +1,6 @@
 #include "ov015/code_02130c90.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/code_02108bec.h"
 
 BOOL UnkStruct_0213473c::func_ov015_02130c90() {
     if (mUnk_6d8 == 0) {
@@ -29,7 +30,7 @@ BOOL UnkStruct_0213473c::func_ov015_02130c90() {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(mUnk_71c.z, mUnk_ec.z);
         mUnk_719++;
         if (mUnk_719 == 7) {
-            ((UnkStruct_0209a0f4 *) func_02020608(0))->func_v20(0x6480, 0, 0, 1, 0);
+            ((UnkStruct_021284e8 *) func_02020608(0))->func_v20(0x6480, 0, 0, 1, 0);
         }
         if (mUnk_719 >= 0x10) {
             mUnk_35c.x = mUnk_ec.x;

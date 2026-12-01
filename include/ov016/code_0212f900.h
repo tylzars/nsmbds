@@ -21,7 +21,7 @@
 #include "main/code_0200aed8.h"
 #include "main/code_02005230.h"
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 struct Unk020bbbdcA;
 
 struct Unk0202004c;

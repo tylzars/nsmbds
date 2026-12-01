@@ -1,4 +1,5 @@
 #include "ov015/code_02133594.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -11,7 +12,7 @@ void UnkStruct_0213473c::func_ov015_02133594(s32 a) {
     if (mUnk_6dc != 0) {
         return;
     }
-    UnkStruct_0209a0f4 *p = (UnkStruct_0209a0f4 *) func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_02020608(mUnk_11e);
     UnkStruct_02039208 v;
     UnkStruct_02039208 *s = &p->mUnk_5c;
     v.x = s->x;
@@ -64,7 +65,7 @@ void UnkStruct_0213473c::func_ov015_02133594(s32 a) {
         }
     } else {
         mUnk_6e5 = 1;
-        p->func_v25((UnkStruct_0209a0f4 *) this, 0, 0x4000, 0);
+        p->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
         s32 r;
         if (mUnk_2bd == 0) {
             r = 0x3000;
@@ -93,7 +94,7 @@ void UnkStruct_0213473c::func_ov015_0213388c(s32 a) {
         return;
     }
     mUnk_6a8 = 8;
-    UnkStruct_0209a0f4 *p = (UnkStruct_0209a0f4 *) func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_02020608(mUnk_11e);
     UnkStruct_02039208 v;
     UnkStruct_02039208 *s = &p->mUnk_5c;
     v.x = s->x;

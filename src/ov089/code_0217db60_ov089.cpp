@@ -6,6 +6,7 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "ov089/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -84,7 +85,7 @@ BOOL UnkStruct_0217fa64::func_ov089_0217dee8(s32 a) {
 BOOL UnkStruct_0217fa64::func_ov089_0217df40() {
     Unk0201b0e8B *v1 = mUnk_430.mUnk_10;
     while (v1 != 0) {
-        UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) v1->mUnk_04;
+        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) v1->mUnk_04;
         if (v2->mUnk_11c == 1) {
             return TRUE;
         }

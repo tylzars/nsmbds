@@ -5,6 +5,7 @@
 #include "ov010/code_020d9fe4.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -128,7 +129,7 @@ s32 UnkStruct_02184eec::func_ov090_02180b0c() {
     do {
         Unk0201b0e8B *v4 = v2->mUnk_10;
         while (v4 != 0) {
-            UnkStruct_0209a0f4 *v5 = (UnkStruct_0209a0f4 *) v4->mUnk_04;
+            UnkStruct_021284e8 *v5 = (UnkStruct_021284e8 *) v4->mUnk_04;
             if (v5->mUnk_11c == 1) {
                 if (v5->mUnk_788 & 0xc00) {
                     mUnk_6e8 = 4;

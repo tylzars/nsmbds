@@ -1,4 +1,5 @@
 #include "ov014/code_02132264.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -14,10 +15,10 @@ void UnkStruct_021330fc::func_ov014_02132264() {
     UnkStruct_02039208 v;
     s32 v1 = 0;
     s32 v2 = 0;
-    UnkStruct_0209a0f4 *v3;
+    UnkStruct_021284e8 *v3;
     Unk02132264A *n = (Unk02132264A *) mUnk_5b8.mUnk_10;
     while (n != 0) {
-        UnkStruct_0209a0f4 *p = n->mUnk_04;
+        UnkStruct_021284e8 *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -28,7 +29,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
     }
     n = (Unk02132264A *) mUnk_698.mUnk_10;
     while (n != 0) {
-        UnkStruct_0209a0f4 *p = n->mUnk_04;
+        UnkStruct_021284e8 *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -39,7 +40,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
     }
     n = (Unk02132264A *) mUnk_628.mUnk_10;
     while (n != 0) {
-        UnkStruct_0209a0f4 *p = n->mUnk_04;
+        UnkStruct_021284e8 *p = n->mUnk_04;
         if (p->mUnk_11c == 1) {
             v1 = 1;
             v3 = p;
@@ -77,9 +78,9 @@ void UnkStruct_021330fc::func_ov014_02132264() {
                 s32 x2 = q[3];
                 s32 x1 = q[2];
                 s32 x0 = q[1];
-                v3->mUnk_cc.mUnk_04 = x0;
-                v3->mUnk_cc.mUnk_08 = x1;
-                v3->mUnk_d8 = x2;
+                v3->mUnk_cc.x = x0;
+                v3->mUnk_cc.y = x1;
+                v3->mUnk_cc.z = x2;
                 v3->func_v20(0x6000, 0, 1, 1, 0);
             }
             return;
@@ -131,7 +132,7 @@ void UnkStruct_021330fc::func_ov014_02132264() {
         } else {
             Unk021330fcFn t5 = data_ov014_02133060;
             if (func_ov014_02132264_inline(&mUnk_5a8, &t5)) {
-                if (v3->mUnk_cc.mUnk_08 < 0) {
+                if (v3->mUnk_cc.y < 0) {
                     v3->func_v20(0x4000, 0, 1, 1, 0);
                 }
                 if ((v3->mUnk_77c & 0x80000000) == 0) {

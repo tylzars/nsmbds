@@ -281,7 +281,7 @@ BOOL UnkStruct_0218821c::func_ov096_021876ec(s32 a) {
                     mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e & ~0x40;
                 } else {
                     mUnk_4ac.mUnk_4e = mUnk_4ac.mUnk_4e | 0x40;
-                    ((UnkStruct_0209a0f4 *) func_02020608(0))->func_v20(0x1000, 0, 0, 1, 0);
+                    ((UnkStruct_021284e8 *) func_02020608(0))->func_v20(0x1000, 0, 0, 1, 0);
                     func_ov096_02187d08(data_ov096_02188198, 0);
                 }
             }

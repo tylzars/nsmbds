@@ -178,7 +178,7 @@ BOOL UnkStruct_021284e8::func_ov010_021046fc(s32 b, s32 c) {
 
 BOOL UnkStruct_021284e8::func_ov010_021047c0(s32 *b) {
     if ((mUnk_788 & 1) != 0) {
-        func_v29(b, 0);
+        func_v29((UnkStruct_020391e8 *) b, 0);
     } else {
         s32 v1 = b[1] < 0 ? -0x3400 : 0x3400;
         mUnk_b4 = v1;

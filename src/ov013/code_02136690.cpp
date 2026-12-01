@@ -103,7 +103,7 @@ void UnkStruct_021388a8::func_ov013_02137914(UnkStruct_020205ec *b) {
             b->mUnk_b4 = -0x1b00;
         }
     }
-    ((UnkStruct_0209a0f4 *) b)->func_ov011_0212beb8(v, 0, 1, 1, 0);
+    ((UnkStruct_021284e8 *) b)->func_ov011_0212beb8(v, 0, 1, 1, 0);
 }
 
 void UnkStruct_021388a8::func_ov013_021378a4(UnkStruct_020205ec *b) {

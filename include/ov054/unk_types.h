@@ -15,7 +15,7 @@
 #include "ov010/code_020cc2e0_ov010.h"
 #include "ov010/code_020d9fe4.h"
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 
 typedef struct Unk020ca8f4 {
     /* 00 */ s32 mUnk_00;
@@ -421,7 +421,7 @@ extern Unk02169a28Fn data_ov054_0217269c;
 extern Unk02169a28Fn data_ov054_021726a4;
 extern Unk02169a28Fn data_ov054_021726ac;
 void func_ov054_0216b780(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
-void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_0209a0f4 *b);
+void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b);
 void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
 extern Unk020abcfcFn data_ov054_0216c448[];
 extern Unk020abcfcFn data_ov054_0216c450[];
@@ -440,12 +440,12 @@ public:
     virtual BOOL func_v20();
     BOOL func_ov054_02156124();
     BOOL func_ov054_02156274();
-    void func_ov054_021564c0(UnkStruct_0209a0f4 *a);
+    void func_ov054_021564c0(UnkStruct_021284e8 *a);
     void func_ov054_02156564();
     BOOL func_ov054_021565ac(Unk0216d298Fn *a);
 
     /* 3f4 */ s32 mUnk_3f4[4];
-    /* 404 */ UnkStruct_0209a0f4 *mUnk_404;
+    /* 404 */ UnkStruct_021284e8 *mUnk_404;
     /* 408 */ Unk0216d298Fn *mUnk_408;
     /* 40c */ s32 mUnk_40c;
     /* 410 */ u8 mUnk_410;
@@ -621,7 +621,7 @@ public:
     BOOL func_ov054_02158be8();
     BOOL func_ov054_02158d3c();
     BOOL func_ov054_02158e8c();
-    void func_ov054_02159118(UnkStruct_0209a0f4 *a);
+    void func_ov054_02159118(UnkStruct_021284e8 *a);
     void func_ov054_0215914c();
     void func_ov054_021591f8();
     BOOL func_ov054_02159240(Unk0216d9f4Fn *a);

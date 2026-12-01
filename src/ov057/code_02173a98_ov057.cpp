@@ -1,5 +1,6 @@
 #include "ov057/code_02173a98_ov057.h"
 #include "ov057/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -47,13 +48,13 @@ void UnkStruct_02175764::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
     if (func_ov000_02098a10_inline(v1) != 0) {
         return;
     }
-    UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) b;
+    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) b;
     if (func_ov011_0212bba4(b) == 1) {
         UnkStruct_020391e8 v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mUnk_5c, this)], 0x4000);
         v2->func_v27(&v3);
         mUnk_8a6 = 0x40;
     } else {
-        v2->func_v25((UnkStruct_0209a0f4 *) this, 0, 0x4000, 0);
+        v2->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
     }
 }
 

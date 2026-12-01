@@ -10,6 +10,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffe660.h"
 #include "code_02061d7c.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -190,7 +191,7 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
     do {
         Unk0201b0e8B *v1 = v3->mUnk_10;
         while (v1 != 0) {
-            UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) v1->mUnk_04;
+            UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) v1->mUnk_04;
             if (v2->mUnk_11c == 1) {
                 return TRUE;
             }

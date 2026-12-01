@@ -131,7 +131,7 @@ void UnkStruct_0213250c::func_v50() {
     if (mUnk_53c != 0) {
         return;
     }
-    UnkStruct_0209a0f4 *p = (UnkStruct_0209a0f4 *) func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_02020608(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -179,7 +179,7 @@ void UnkStruct_0213250c::func_v51() {
     if (mUnk_524 != 0) {
         return;
     }
-    UnkStruct_0209a0f4 *p = (UnkStruct_0209a0f4 *) func_02020608(mUnk_11e);
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_02020608(mUnk_11e);
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -218,7 +218,7 @@ void UnkStruct_0213250c::func_v43() {
 
 // non-matching: bcc to the end after cmp r0, #90 at +0x20c, with no ldr r1, [sp, #16], ldr r0, [r7, #96] and cmp r1, r0 before the b, not bcs over them; pool loads and branch targets after it differ by 0x10; size 0x40c vs 0x41c
 void UnkStruct_0213250c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_0209a0f4 *p = (UnkStruct_0209a0f4 *) b;
+    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b;
     UnkStruct_02039208 *q = &p->mUnk_5c;
     UnkStruct_02039208 v;
     v.x = q->x;
@@ -310,7 +310,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
                 func_02012398(0x151, (Unk02012038 *) &mUnk_5c);
             }
         } else {
-            p->func_v25((UnkStruct_0209a0f4 *) this, 0, 0x4000, 0);
+            p->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
         }
     }
 }

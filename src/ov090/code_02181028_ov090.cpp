@@ -4,6 +4,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
 #include "main/code_02021d78.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -245,7 +246,7 @@ s32 UnkStruct_0218509c::func_ov090_02181ad8() {
     do {
         Unk0201b0e8B *v3 = v1->mUnk_10;
         while (v3 != 0) {
-            UnkStruct_0209a0f4 *v4 = (UnkStruct_0209a0f4 *) v3->mUnk_04;
+            UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v3->mUnk_04;
             if (v4->mUnk_11c == 1) {
                 if (((UnkStruct_020986e0 *) v4)->mUnk_1d0.mUnk_7c & 8000) {
                     return 1;

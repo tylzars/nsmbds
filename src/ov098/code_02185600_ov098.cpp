@@ -259,7 +259,7 @@ void UnkStruct_021894a8::func_ov098_02186124(s32 a) {
     UnkStruct_021284e8 *v1 = func_02020608(a);
     UnkStruct_020391e8 v2(
         *func_ov098_02186124_inline((v1->mUnk_5c.x - mUnk_5c.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
-    ((UnkStruct_0209a0f4 *) v1)->func_v29(&v2, 0);
+    ((UnkStruct_021284e8 *) v1)->func_v29(&v2, 0);
 }
 
 void UnkStruct_021894a8::func_ov098_021861a0() {

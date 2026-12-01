@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_02108bec.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a3e04.h"
@@ -17,9 +18,9 @@
 class UnkStruct_0218f17c;
 class UnkStruct_02098c78;
 
-class UnkStruct_ov116_0209a0f4B : public UnkStruct_0209a0f4 {
+class UnkStruct_ov116_0209a0f4B : public UnkStruct_021284e8 {
 public:
-    virtual void func_v67();
+    virtual BOOL func_v67();
 };
 
 typedef BOOL (UnkStruct_0218f17c::*Unk0218f17cFn)(s32);

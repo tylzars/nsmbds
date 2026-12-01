@@ -1,6 +1,7 @@
 #include "ov119/code_0218d0bc_ov119.h"
 #include "ov000/code_020a3e04.h"
 #include "ov011/code_0212b160.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -130,7 +131,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                             s16 v11 = mUnk_3204[v2];
                             if (v11 > v10) {
                                 if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                    ((UnkStruct_0209a0f4 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
+                                    ((UnkStruct_021284e8 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
                                                         data_ov119_0218e0e4[v8], 0, 1, 0);
                                 }
                             }
@@ -175,7 +176,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                                 s16 v11 = mUnk_3204[v2];
                                 if (v11 > v10) {
                                     if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                        ((UnkStruct_0209a0f4 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
+                                        ((UnkStruct_021284e8 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
                                                             data_ov119_0218e0e4[v8], 0, 1, 0);
                                     }
                                 }

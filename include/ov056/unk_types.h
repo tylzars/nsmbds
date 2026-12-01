@@ -7,7 +7,7 @@
 #include "ov000/code_020a3e04.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 class UnkStruct_ov056_021726c0;
 
 typedef BOOL (UnkStruct_ov056_021726c0::*Unk021726c0Fn)();
@@ -27,7 +27,7 @@ public:
     virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     virtual void func_v68();
-    virtual void func_v69(UnkStruct_0209a0f4 *a, s32 b);
+    virtual void func_v69(UnkStruct_021284e8 *a, s32 b);
     void func_ov056_02172d7c(NNSG3dSbcCallBackFunc a);
     void func_ov056_02172e10(void *a);
     BOOL func_ov056_02172e18();

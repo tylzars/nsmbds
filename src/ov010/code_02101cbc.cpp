@@ -444,7 +444,7 @@ BOOL UnkStruct_021284e8::func_ov010_02102ad4() {
     return 1;
 }
 
-BOOL UnkStruct_0209a0f4::func_ov010_02102aec(s32 b) {
+BOOL UnkStruct_021284e8::func_ov010_02102aec(s32 b) {
     UnkStruct_021284e8 *a = (UnkStruct_021284e8 *) this;
     if (a->mUnk_7ac != a->mUnk_7ab || a->mUnk_ba6 != 0) {
         return 0;

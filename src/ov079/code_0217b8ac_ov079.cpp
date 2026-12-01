@@ -4,6 +4,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
 #include "main/code_0202509c.h"
+#include "ov010/code_02108bec.h"
 
 
 
@@ -12,7 +13,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 void UnkStruct_0217bac8::func_ov079_0217b8ac() {
     u8 v2 = func_ov000_0209acd4(this, &mUnk_5c);
     UnkStruct_020391e8 v1(data_ov079_0217c134[v2], 0x2000);
-    ((UnkStruct_0209a0f4 *) func_02020608(data_02085a7c))->func_v27(&v1);
+    ((UnkStruct_021284e8 *) func_02020608(data_02085a7c))->func_v27(&v1);
 }
 
 void UnkStruct_0217bac8::func_ov079_0217b910() {

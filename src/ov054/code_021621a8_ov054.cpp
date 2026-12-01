@@ -103,7 +103,7 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         mUnk_40.z = v3;
         mUnk_30.x = (v1->mUnk_5c.x & data_02085aa4) - 0x10000 - data_ov000_020cae1c[0];
         {
-            UnkStruct_02039208 v4 = func_ov011_0212bbdc((UnkStruct_0209a0f4 *) v1);
+            UnkStruct_02039208 v4 = func_ov011_0212bbdc((UnkStruct_021284e8 *) v1);
             mUnk_30.y = v4.y + 0x8000 + data_ov000_020cad94[0];
         }
         v2.x = func_ov000_020be490() << 12;

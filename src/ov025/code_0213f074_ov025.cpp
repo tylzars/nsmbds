@@ -504,7 +504,7 @@ BOOL UnkStruct_0213f074::func_ov025_021404c0(s32 a) {
                 s32 v2;
                 UnkStruct_021284e8 *v3 = func_ov000_020a069c(0, &v2);
                 {
-                    UnkStruct_02039208 v4 = func_ov011_0212bbdc((UnkStruct_0209a0f4 *) v3);
+                    UnkStruct_02039208 v4 = func_ov011_0212bbdc((UnkStruct_021284e8 *) v3);
                     v1.x = v4.x;
                     v1.y = v4.y;
                     v1.z = v4.z;

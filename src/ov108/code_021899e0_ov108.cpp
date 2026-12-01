@@ -492,7 +492,7 @@ void UnkStruct_ov108_021899e0::func_v49() {
         mUnk_4b8 = 1;
         mUnk_51a = 0x11;
     }
-    UnkStruct_0209a0f4 *v1 = (UnkStruct_0209a0f4 *) func_02020608(0);
+    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(0);
     v1->func_v20(((UnkStruct_021284e8 *) v1)->mUnk_6bc->mUnk_20 + 0x480, 0, 1, 1, 0);
     s32 v2;
     if (v1->mUnk_5c.x < mUnk_5c.x) {

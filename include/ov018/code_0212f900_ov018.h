@@ -24,7 +24,7 @@
 #include "code_01ffbcac.h"
 
 class UnkStruct_0213250c;
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 struct Unk0202004c;
 
 typedef BOOL (UnkStruct_0213250c::*Unk0213250cFn)(s32);

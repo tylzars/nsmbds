@@ -41,7 +41,7 @@ void UnkStruct_0213746c::func_v66(UnkStruct_021284e8 *a, s32 b) {
     s32 v = b + a->mUnk_6bc->mUnk_20;
     if (a->mUnk_7ac == 4) {
         v = MUL_FIXED12_ROUNDED(v, 0xd00);
-    } else if (func_ov011_0212bb90((UnkStruct_0209a0f4 *) a)) {
+    } else if (func_ov011_0212bb90((UnkStruct_021284e8 *) a)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);
     }
     func_ov011_0212be70(a, v, 0, 0, 1, a->mUnk_7b8);

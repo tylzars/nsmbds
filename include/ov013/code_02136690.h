@@ -23,7 +23,7 @@ struct Unk0213b484 {
 
 typedef BOOL (UnkStruct_021388a8::*Unk021388a8FnB)(s32);
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_0211f2ec();

@@ -213,7 +213,7 @@ void UnkStruct_021284e8::func_ov010_0210ae90(UnkStruct_021284e8 *b, s32 *c) {
 
 void UnkStruct_021284e8::func_ov010_0210aef4(s32 *b, s32 c, s32 d) {
     UnkStruct_020391e8 v1(*b, func_ov011_0212b210(0x3000));
-    ((UnkStruct_0209a0f4 *) this)->func_v29(&v1, c);
+    ((UnkStruct_021284e8 *) this)->func_v29(&v1, c);
     if (d != 0) {
         data_ov010_0212afe0.func_ov010_0210b06c();
     }

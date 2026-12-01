@@ -1,4 +1,5 @@
 #include "ov054/code_0216b2b0_ov054.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -118,10 +119,10 @@ void UnkStruct_02169a28::func_ov054_0216b350() {
 
 void UnkStruct_02169a28::func_ov054_0216b634() {
     if (mUnk_5d8 != -1 && mUnk_5aa != 0) {
-        ((UnkStruct_0209a0f4 *) func_02020608(mUnk_5d8))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
+        ((UnkStruct_021284e8 *) func_02020608(mUnk_5d8))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
     }
     if (mUnk_5d9 != -1 && mUnk_5ac != 0) {
-        ((UnkStruct_0209a0f4 *) func_02020608(mUnk_5d9))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
+        ((UnkStruct_021284e8 *) func_02020608(mUnk_5d9))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
     }
 }
 
@@ -175,7 +176,7 @@ void func_ov054_0216b780(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b) {
     }
 }
 
-void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_0209a0f4 *b) {
+void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b) {
     BOOL v1 = b->mUnk_11c == 1;
     if (v1) {
         s8 v2 = b->mUnk_11e;
@@ -188,16 +189,16 @@ void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_0209a0f4 *b) {
     if (!v3) {
         return;
     }
-    if (b->mUnk_340 == 5) {
+    if (((UnkStruct_020986e0 *) b)->mUnk_340 == 5) {
         return;
     }
     if (a->mUnk_5e0 == 0) {
         return;
     }
-    u16 v4 = b->mUnk_2c6;
+    u16 v4 = ((UnkStruct_020986e0 *) b)->mUnk_2c6;
     if ((v4 & 1) != 0) {
-        b->mUnk_2c6 = v4 & ~1;
-        u8 v5 = b->mUnk_3de;
+        ((UnkStruct_020986e0 *) b)->mUnk_2c6 = v4 & ~1;
+        u8 v5 = ((UnkStruct_020986e0 *) b)->mUnk_3de;
         u8 v6 = a->mUnk_3dd;
         if (v5 != 2) {
             if (v5 == 0) {
@@ -211,8 +212,8 @@ void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_0209a0f4 *b) {
         }
         a->mUnk_3dd = v6;
     }
-    b->mUnk_3b4 |= 0x80;
-    b->mUnk_3e2 = (u32) ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
+    ((UnkStruct_020986e0 *) b)->mUnk_3b4 |= 0x80;
+    ((UnkStruct_020986e0 *) b)->mUnk_3e2 = (u32) ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
 }
 
 void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b) {

@@ -55,8 +55,8 @@ BOOL UnkStruct_021413e4::func_ov028_0213d4a8() {
             mUnk_596 = mUnk_596 - 1;
             if (mUnk_596 == 1) {
                 UnkStruct_021284e8 *v1 = func_02020608(mUnk_5bf);
-                ((UnkStruct_0209a0f4 *) v1)->func_v46();
-                ((UnkStruct_0209a0f4 *) v1)->func_v20(v1->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
+                ((UnkStruct_021284e8 *) v1)->func_v46();
+                ((UnkStruct_021284e8 *) v1)->func_v20(v1->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);
                 UnkStruct_02039208 v8 = v1->mUnk_5c;
                 s32 v2 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0xea00);
                 s32 v3 = v8.x;

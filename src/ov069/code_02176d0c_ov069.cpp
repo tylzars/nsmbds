@@ -549,7 +549,7 @@ void UnkStruct_02178464::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         return;
     }
     ((UnkStruct_021284e8 *) b)->mUnk_b4 = 0;
-    func_ov011_0212bdb8((UnkStruct_0209a0f4 *) b, -v4 * 2);
+    func_ov011_0212bdb8((UnkStruct_021284e8 *) b, -v4 * 2);
 }
 
 void UnkStruct_02178464::func_ov069_02178010() {

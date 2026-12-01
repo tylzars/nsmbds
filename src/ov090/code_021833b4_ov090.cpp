@@ -53,7 +53,7 @@ BOOL UnkStruct_02185364::func_v20() {
                 v3[0] = v3[0] - 1;
                 if (v3[0] == 0) {
                     if (v3[1] != 0) {
-                        ((UnkStruct_0209a0f4 *) v2)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
+                        ((UnkStruct_021284e8 *) v2)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
                         func_02012398(0x15e, (Unk02012038 *) &mUnk_5c);
                     }
                 }
@@ -121,7 +121,7 @@ void UnkStruct_02185364::func_ov090_021838b8() {
     s32 v2 = 5;
     s32 v3 = 16;
     do {
-        UnkStruct_0209a0f4 *v4 = (UnkStruct_0209a0f4 *) v1->mUnk_04;
+        UnkStruct_021284e8 *v4 = (UnkStruct_021284e8 *) v1->mUnk_04;
         if (v4->mUnk_11c == 1) {
             s8 v5 = v4->mUnk_11e;
             if ((u32) v5 < 2) {

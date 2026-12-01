@@ -443,7 +443,7 @@ BOOL UnkStruct_02143a00::func_ov032_021430d8(s32 a) {
             return TRUE;
         }
         v1.mUnk_08 = v3->mUnk_5c.y - (mUnk_5c.y + mUnk_8c.y);
-        func_ov011_0212bbdc((UnkStruct_0209a0f4 *) v3);
+        func_ov011_0212bbdc((UnkStruct_021284e8 *) v3);
         s32 v5 = v1.mUnk_04;
         if (v5 < 0) {
             v5 = -v5;

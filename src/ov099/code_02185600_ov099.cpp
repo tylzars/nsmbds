@@ -9,6 +9,7 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 #include "ov099/unk_types.h"
+#include "ov010/code_02108bec.h"
 
 UnkStruct_02186384::~UnkStruct_02186384() {}
 
@@ -40,7 +41,7 @@ void UnkStruct_02186384::func_ov099_021857c0() {
                 u8 t = o->mUnk_11c;
                 BOOL v1 = t == 1;
                 if (v1 != 0) {
-                    ((UnkStruct_0209a0f4 *) o)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
+                    ((UnkStruct_021284e8 *) o)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
                 } else {
                     BOOL v2 = t == 2;
                     if (v2 != 0) {

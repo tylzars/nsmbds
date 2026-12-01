@@ -38,7 +38,7 @@ BOOL UnkStruct_02133a9c::func_ov016_02130d0c() {
         p->mUnk_cc.x = d;
         p->mUnk_cc.y = b;
         p->mUnk_cc.z = c;
-        ((UnkStruct_0209a0f4 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
+        ((UnkStruct_021284e8 *) p)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
         s32 y = mUnk_92c;
         s32 z = v.z;
         s32 w = v.x;

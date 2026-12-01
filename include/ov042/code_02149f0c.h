@@ -11,7 +11,7 @@ typedef BOOL (UnkStruct_0214ab14::*Unk0214ab14Fn)(s32);
 
 struct Unk02149f0cA {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_0209a0f4 *mUnk_04;
+    /* 04 */ UnkStruct_021284e8 *mUnk_04;
     /* 08 */ u8 pad_08[4];
     /* 0c */ Unk02149f0cA *mUnk_0c;
 };
@@ -62,8 +62,8 @@ public:
 
 UnkStruct_0214a9b4 *func_ov042_0214a8f8();
 UnkStruct_0214929c *func_ov042_0214a95c();
-void func_ov042_0214b024(UnkStruct_0214ab14 *a, UnkStruct_0209a0f4 *b);
-void func_ov042_0214b0cc(UnkStruct_0214ab14 *a, UnkStruct_0209a0f4 *b);
+void func_ov042_0214b024(UnkStruct_0214ab14 *a, UnkStruct_021284e8 *b);
+void func_ov042_0214b0cc(UnkStruct_0214ab14 *a, UnkStruct_021284e8 *b);
 
 extern Unk0214ab14Fn data_ov042_021521f8;
 extern Unk0214ab14Fn data_ov042_02152200;

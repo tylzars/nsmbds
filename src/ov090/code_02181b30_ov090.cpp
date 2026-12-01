@@ -10,6 +10,7 @@
 #include "code_01ffc3d8.h"
 #include "code_01ffc968.h"
 #include "code_01ffef50.h"
+#include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -102,7 +103,7 @@ void UnkStruct_0218509c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
 void UnkStruct_020a4820::func_ov090_02181d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
-    if (((UnkStruct_0209a0f4 *) v1)->mUnk_11c == 1) {
+    if (((UnkStruct_021284e8 *) v1)->mUnk_11c == 1) {
         v2->func_v61((UnkStruct_02098c78 *) this, v1);
     }
 }
@@ -557,7 +558,7 @@ void UnkStruct_02185244::func_ov090_02182cac() {
 }
 
 BOOL UnkStruct_02185244::func_ov090_0218306c(Unk0201b0e8B *a) {
-    UnkStruct_0209a0f4 *v1 = (UnkStruct_0209a0f4 *) a->mUnk_04;
+    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) a->mUnk_04;
     if (func_ov090_0218306c_inline(v1->mUnk_11c, 2)) {
         return func_ov090_0218306c_inline(v1->mUnk_340, 9);
     }

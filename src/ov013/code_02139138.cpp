@@ -166,7 +166,7 @@ s32 UnkStruct_021388a8::func_ov013_02139c88() {
                     0) {
                     return 2;
                 }
-                ((UnkStruct_0209a0f4 *) p)->func_v25((UnkStruct_0209a0f4 *) this, 0, 0x4000, 0);
+                ((UnkStruct_021284e8 *) p)->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
                 return 1;
             }
         }

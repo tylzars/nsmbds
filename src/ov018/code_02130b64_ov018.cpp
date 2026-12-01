@@ -37,7 +37,7 @@ BOOL UnkStruct_0213250c::func_ov018_02130b64(s32 a) {
         mUnk_35c.z = MUL_FIXED12_ROUNDED(v.z, mUnk_ec.z);
         mUnk_57f++;
         if (mUnk_57f == 7) {
-            ((UnkStruct_0209a0f4 *) func_02020608(0))->func_v20(0x6480, 0, 1, 1, 0);
+            ((UnkStruct_021284e8 *) func_02020608(0))->func_v20(0x6480, 0, 1, 1, 0);
         }
         if (mUnk_57f >= 16) {
             mUnk_35c.x = mUnk_ec.x;

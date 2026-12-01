@@ -436,7 +436,7 @@ void UnkStruct_020a4820::func_ov020_021312c8(UnkStruct_020a4820 *b) {
         d->func_v61((UnkStruct_02098c78 *) this, c);
         return;
     }
-    func_ov011_0212bdb8((UnkStruct_0209a0f4 *) c, -e << 1);
+    func_ov011_0212bdb8((UnkStruct_021284e8 *) c, -e << 1);
     c->mUnk_b4 = 0;
 }
 

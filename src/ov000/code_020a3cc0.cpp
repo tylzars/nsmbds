@@ -1,4 +1,5 @@
 #include "ov000/code_020a3cc0.h"
+#include "ov010/code_02108bec.h"
 
 BOOL UnkStruct_02098c78::func_ov000_020a3cc0(UnkStruct_02098c78 *a) {
     UnkStruct_020986e0 *b = mUnk_04;
@@ -21,8 +22,8 @@ BOOL UnkStruct_02098c78::func_ov000_020a3cc0(UnkStruct_02098c78 *a) {
     return f - i[3] <= g - h[3];
 }
 
-UnkStruct_0209a0f4 *func_ov000_020a3d68(Unk02099b6c *a) {
-    return (UnkStruct_0209a0f4 *) func_02020608(a->mUnk_a7);
+UnkStruct_021284e8 *func_ov000_020a3d68(Unk02099b6c *a) {
+    return (UnkStruct_021284e8 *) func_02020608(a->mUnk_a7);
 }
 
 void func_ov000_020a3d78(s32 a) {

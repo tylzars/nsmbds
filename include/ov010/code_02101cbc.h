@@ -11,7 +11,7 @@
 #include "main/code_02013c00.h"
 #include "code_02043380.h"
 
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 
 struct Unk02102a84A {
     /* 00 */ u8 pad_00[4];

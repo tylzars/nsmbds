@@ -195,12 +195,12 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f5a4() {
                 UnkStruct_ov089_0209a0f4B *v1 = (UnkStruct_ov089_0209a0f4B *) func_02020608(mUnk_6f4);
                 if (v1->func_v59() != 0) {
                     mUnk_6e8 = 1;
-                    UnkStruct_02039208 *v5 = &((UnkStruct_0209a0f4 *) v1)->mUnk_5c;
+                    UnkStruct_02039208 *v5 = &((UnkStruct_021284e8 *) v1)->mUnk_5c;
                     UnkStruct_02039208 v2 = *v5;
                     UnkStruct_02039208 v3 = v2;
                     v3.x = mUnk_5c.x;
                     v3.y = mUnk_5c.y + 0x18000;
-                    ((UnkStruct_0209a0f4 *) v1)->func_v60(&v3);
+                    ((UnkStruct_021284e8 *) v1)->func_v60(&v3);
                     data_ov000_020ca898 = data_ov000_020ca898 | 0x10;
                     data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
                 }

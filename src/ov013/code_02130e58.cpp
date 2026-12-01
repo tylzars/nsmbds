@@ -1,4 +1,5 @@
 #include "ov013/code_02130e58.h"
+#include "ov010/code_02108bec.h"
 
 void UnkStruct_021388a8::func_ov013_021316dc() {
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
@@ -191,7 +192,7 @@ void UnkStruct_021388a8::func_ov013_02131048() {
 // non-matching: `ldr r0, [r5, #1400]` and `ldr r0, [r5, #1404]` for the second and third words,
 // not `add r2, r5, r0` with `ldr r0, [r2, #4]` and `ldr r0, [r2, #8]`; size 0xd4 vs 0xe0
 void UnkStruct_021388a8::func_ov013_02130f68() {
-    UnkStruct_0209a0f4 *r5 = (UnkStruct_0209a0f4 *) func_02020608(0);
+    UnkStruct_021284e8 *r5 = (UnkStruct_021284e8 *) func_02020608(0);
     UnkStruct_02039208 v = func_ov011_0212bbdc(r5);
     UnkStruct_02039208 w = *(UnkStruct_02039208 *) ((u8 *) r5 + 0x570);
     s16 t = func_02043b6c(v.x - mUnk_a6c.x, -(v.y - mUnk_a6c.y));
@@ -224,7 +225,7 @@ BOOL UnkStruct_021388a8::func_ov013_02130f08() {
 // non-matching: `ldr r0, [r5, #1400]` and `ldr r0, [r5, #1404]` for the second and third words,
 // not `add r2, r5, r0` with `ldr r0, [r2, #4]` and `ldr r0, [r2, #8]`; size 0xa4 vs 0xb0
 void UnkStruct_021388a8::func_ov013_02130e58() {
-    UnkStruct_0209a0f4 *r5 = (UnkStruct_0209a0f4 *) func_02020608(0);
+    UnkStruct_021284e8 *r5 = (UnkStruct_021284e8 *) func_02020608(0);
     UnkStruct_02039208 v = func_ov011_0212bbdc(r5);
     UnkStruct_02039208 w = *(UnkStruct_02039208 *) ((u8 *) r5 + 0x570);
     if (v.y - 0x10000 >= mUnk_a6c.y) {

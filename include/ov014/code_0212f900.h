@@ -67,7 +67,7 @@ public:
     void func_ov014_02132afc();
     void func_ov014_02132b80();
     void func_ov014_02132c04();
-    void func_ov014_021329ec(UnkStruct_0209a0f4 *a, s32 b);
+    void func_ov014_021329ec(UnkStruct_021284e8 *a, s32 b);
     void func_v40();
     BOOL func_ov014_02132e4c();
 
@@ -190,7 +190,7 @@ void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020fa838(s32 a);
 
 struct Unk0202004c;
-class UnkStruct_0209a0f4;
+class UnkStruct_021284e8;
 void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);
 extern u8 data_ov000_020cac80;

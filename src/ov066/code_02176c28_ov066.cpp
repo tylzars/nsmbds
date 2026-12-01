@@ -19,7 +19,7 @@ static inline BOOL func_ov066_02176c28_inlineB(Unk02178b04Fn *a, Unk02178b04Fn b
 
 void UnkStruct_02178b04::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b;
-    UnkStruct_0209a0f4 *v2 = (UnkStruct_0209a0f4 *) b;
+    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) b;
     if (func_ov066_02176c28_inline(v1->mUnk_7a9, 6)) {
         mUnk_3c6[v1->mUnk_11e] = 0x20;
         return;
@@ -94,7 +94,7 @@ void UnkStruct_02178b04::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         if (func_ov011_0212bba4(b) == 1) {
             return;
         }
-        v2->func_v25((UnkStruct_0209a0f4 *) this, 0, 0x4000, 0);
+        v2->func_v25((UnkStruct_021284e8 *) this, 0, 0x4000, 0);
     }
 }
 
