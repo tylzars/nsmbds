@@ -16,7 +16,7 @@
 class UnkStruct_020cc5d8 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020cc5d8() {}
-    virtual ~UnkStruct_020cc5d8();
+    virtual ~UnkStruct_020cc5d8() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v6();
@@ -27,7 +27,7 @@ public:
     /* 68 */ s32 mUnk_68[6];
 };
 
-UnkStruct_020cc5d8 *func_ov007_020cc5d8(void);
+UnkStruct_0201325c *func_ov007_020cc5d8(void);
 
 extern u16 data_ov007_020cc628[6];
 extern s32 data_ov007_020cc634[6];

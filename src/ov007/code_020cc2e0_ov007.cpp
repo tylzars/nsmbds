@@ -1,8 +1,13 @@
 #include "ov007/code_020cc2e0_ov007.h"
+#include "autoload_2/code_0204c568.h"
 
-UnkStruct_020cc5d8 *func_ov007_020cc5d8(void) {
+UnkStruct_0201325c *func_ov007_020cc5d8(void) {
     return new UnkStruct_020cc5d8();
 }
+
+Unk0204c9a4V data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
+u16 data_ov007_020cc628[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
+s32 data_ov007_020cc634[6] = {0, 1, 10, 11, 9, 8};
 
 s32 UnkStruct_020cc5d8::func_v0() {
     func_02061274();
@@ -84,4 +89,3 @@ s32 UnkStruct_020cc5d8::func_v6() {
     return 1;
 }
 
-UnkStruct_020cc5d8::~UnkStruct_020cc5d8() {}
