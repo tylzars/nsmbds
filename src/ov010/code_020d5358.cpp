@@ -149,7 +149,6 @@ UnkStruct_021246e8::~UnkStruct_021246e8() {}
 // non-matching: the ldrh of [r0, #2], [r0, #2] and [r0, #6] go to r1, lr and ip, not r3, ip and r3; the strh to [sp,
 // #12] comes before the strh to [sp, #8] and [sp, #24]; ldrh r1, [sp, #24] comes before and r0, r4, #61440; 26 words
 // differ (first +0x1c)
-
 s32 UnkStruct_021246e8::func_v0() {
     u32 v1 = mUnk_08;
     Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);

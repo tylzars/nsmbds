@@ -384,6 +384,8 @@ void func_0200984c(void) {
     data_0208b690 = func_0200981c;
 }
 
+// non-matching: size: func_02009394's result goes to r1 with `mov r1, r0`, not `lsl r1, r0, #16` and `lsr r1, r1, #16`;
+// size 0x20 vs 0x24
 void func_02009828(void *a, u32 b) {
     func_02044418((struct Unk0204430c *) a, (u16) func_02009394(b));
 }
@@ -421,6 +423,9 @@ static inline BOOL func_02009560_inline(u32 d) {
     return d;
 }
 
+// non-matching: regs, sched: the free slot pointer is in r7 (`mov r7, #0` at +0x8), the second loop counter in r5 and
+// the end bound in r9 (`add r9, r8, r0`), not r9, r7 and r5; the loop tail runs `add r5, r5, #1`, `cmp r5, #16`,
+// `add r6, r6, #16`, not `add r6, r6, #16`, `add r7, r7, #1`, `cmp r7, #16`; 22 words differ (first +0x8)
 BOOL func_02009560(u32 a) {
     u32 e;
     u32 s;

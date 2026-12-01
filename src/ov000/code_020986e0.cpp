@@ -2757,13 +2757,13 @@ BOOL UnkStruct_020986e0::func_ov000_0209a4f0(UnkStruct_020a4820 *a, UnkStruct_02
     return FALSE;
 }
 
-// non-matching: `mla r4, r3, r4, r0` saved by `str r4, [sp, #24]` with the counters in r9, r8 and lr,
-// not `mla lr, r3, r4, r0` with the counters in sl, r9 and r6;
-// the stores to [sp, #4] through [sp, #32] come in another order; 131 words differ
 static inline s32 func_ov000_0209a23c_inline(UnkStruct_020986e0 *o) {
     return *((volatile s32 *) (&o->mUnk_120.mUnk_14.mUnk_04));
 }
 
+// non-matching: frame, regs, order: `mla r4, r3, r4, r0` saved by `str r4, [sp, #24]` with the counters in r9, r8 and lr,
+// not `mla lr, r3, r4, r0` with the counters in sl, r9 and r6;
+// the stores to [sp, #4] through [sp, #32] come in another order; 119 words differ (first +0xc)
 u32 UnkStruct_020986e0::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
     Unk0209a23c *m;
     u8 p = 0;

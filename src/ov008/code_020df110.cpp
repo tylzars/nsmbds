@@ -548,6 +548,8 @@ s32 func_ov008_020e03d4(u32 a) {
 
 UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
 
+// non-matching: size: D1 and D0 each have one more member destructor call (`ldr r0, [pc]`, `add r0, r4, r0`, `bl`)
+// before the `add r0, r4, #508` call; size 0x94 vs 0x88 (D1), 0x9c vs 0x90 (D0)
 UnkStruct_020ee2dc::~UnkStruct_020ee2dc() {}
 
 UnkStruct_02039208 *func_ov008_020e0528(void) {

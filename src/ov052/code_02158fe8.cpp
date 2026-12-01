@@ -511,6 +511,9 @@ UnkStruct_02157190::UnkStruct_02157190() {
     mUnk_26 = 0;
 }
 
+// non-matching: size: `push {r4, lr}` and a `bl` of the base constructor, then the vtable word to [r4] and zero to
+// [r4, #40], not the base stores inline (two data words to [r0] and [r0, #4], [r0, #16], `strb` zero to [r0, #38]) then
+// the vtable word to [r0] and zero to [r0, #40] with `bx lr`; size 0x28 vs 0x38
 UnkStruct_02159464::UnkStruct_02159464() : mUnk_28(0) {}
 
 UnkStruct_021570b0 *func_ov052_02159388(void) {
