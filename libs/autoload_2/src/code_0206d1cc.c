@@ -7,7 +7,7 @@
 extern Unk0206d1cc data_020961e8;
 extern Unk0206d2c4 data_02096210[];
 extern volatile s32 data_020961d4;
-extern s32 data_020961d8;
+extern volatile s32 data_020961d8;
 extern u16 data_020961d0;
 extern u8 data_020961f8[];
 extern s32 data_020961e0;
@@ -94,7 +94,6 @@ void func_0206d468(u32 a, u32 b, s32 c) {
     func_0206d618(e);
 }
 
-// non-matching: ldr lr, [pc, #92] with str r0, [lr] after mov r1, #2, not ldr r1, [pc, #92] with str r0, [r1] before mov r2, r0; 6 words differ
 s32 func_0206d3b0(u32 a, u32 b) {
     if (func_0206d68c() == 0) {
         return 1;

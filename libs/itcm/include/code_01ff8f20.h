@@ -13,7 +13,7 @@ typedef struct Unk02092bb0 {
 } Unk02092bb0;
 
 extern Unk02092bb0 *data_02092bb0;
-extern u32 data_02092bb4;
+extern volatile u32 data_02092bb4;
 
 void func_01ff8f20(u32 a, const void *b, u32 c);
 

@@ -279,8 +279,8 @@ u16 UnkStruct_020b063c::func_ov000_020b0c48(u16 a, u16 b, u16 c, s32 d) {
     u16 *p;
     u16 v;
 
-    e = data_ov000_020cae64[d][0] >> 12;
-    f = -data_ov000_020cae74[d][0] >> 12;
+    e = data_ov000_020cae60[d][1] >> 12;
+    f = -data_ov000_020cae70[d][1] >> 12;
     if (mUnk_a8e8 != 0) {
         g = e - 16;
         h = f - 16;
@@ -346,8 +346,8 @@ void UnkStruct_020b063c::func_ov000_020b0acc(s32 a) {
     mUnk_a8ec = v;
     data_ov000_020ca8d0 |= 0x100;
     data_ov000_020cac74 = 1;
-    mUnk_a8d0 = data_ov000_020cae60[a][0] + ((data_ov000_020cae64[a][0] - data_ov000_020cae60[a][0]) >> 1);
-    mUnk_a8d4 = ((data_ov000_020cae70[a][0] - data_ov000_020cae74[a][0]) >> 1) - data_ov000_020cae70[a][0];
+    mUnk_a8d0 = data_ov000_020cae60[a][0] + ((data_ov000_020cae60[a][1] - data_ov000_020cae60[a][0]) >> 1);
+    mUnk_a8d4 = ((data_ov000_020cae70[a][0] - data_ov000_020cae70[a][1]) >> 1) - data_ov000_020cae70[a][0];
     mUnk_a8e0 = data_ov000_020caf20[a].mUnk_00;
     mUnk_a8e4 = data_ov000_020caf40[a].mUnk_00;
     func_ov000_020b0be4(0xf4);
@@ -417,16 +417,16 @@ void UnkStruct_020b063c::func_ov000_020b0714(s32 a) {
     if (mUnk_a8e8 != 0) {
         mUnk_a8e8 = 0;
     } else {
-        mUnk_a8e8 = (data_ov000_020cae64[a][0] - data_ov000_020cae60[a][0]) >> 12;
+        mUnk_a8e8 = (data_ov000_020cae60[a][1] - data_ov000_020cae60[a][0]) >> 12;
     }
     x = (data_ov000_020caf20[a].mUnk_00 & -0x1000) - (e->mUnk_04 << 12);
     y = (data_ov000_020caf40[a].mUnk_00 & -0x1000) - (e->mUnk_06 << 12);
     v = MUL_FIXED12_ROUNDED(e->mUnk_08, x) + MUL_FIXED12_ROUNDED(e->mUnk_0c, y) + (e->mUnk_04 << 12);
     o1.x = v;
-    mUnk_a8d8 = data_ov000_020cae64[a][0] - (v - data_ov000_020cae60[a][0]);
+    mUnk_a8d8 = data_ov000_020cae60[a][1] - (v - data_ov000_020cae60[a][0]);
     w = MUL_FIXED12_ROUNDED(e->mUnk_10, x) + MUL_FIXED12_ROUNDED(e->mUnk_14, y) + (e->mUnk_06 << 12);
     o1.y = w;
-    mUnk_a8dc = -data_ov000_020cae74[a][0] - (w - -data_ov000_020cae70[a][0]);
+    mUnk_a8dc = -data_ov000_020cae70[a][1] - (w - -data_ov000_020cae70[a][0]);
     mUnk_a8cc = (s32) func_0204c0c4(0x2000);
     k = (u16) (mUnk_a8dc >> 12) & 0xfff0;
     g = k + 0x170;

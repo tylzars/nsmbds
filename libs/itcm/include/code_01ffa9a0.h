@@ -12,7 +12,7 @@ typedef struct Unk01ffa9a0 {
     /* 04 */ u64 mUnk_4;
 } Unk01ffa9a0;
 
-extern u64 data_020945ac;
+extern volatile u64 data_020945ac;
 
 u64 func_01ffa9a0(void);
 

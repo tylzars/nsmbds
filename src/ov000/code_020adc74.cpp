@@ -51,7 +51,7 @@ void Unk020bbbdcA::func_ov000_020adc74(Unk020bbbdcD *b, u16 c) {
             if (g->mUnk_04 < i) {
                 g->mUnk_04 = i;
             } else {
-                s16 l = (s16) (data_ov000_020cae64[c][0] >> 12) - k - j;
+                s16 l = (s16) (data_ov000_020cae60[c][1] >> 12) - k - j;
                 if (g->mUnk_04 > l) {
                     g->mUnk_04 = l;
                 }

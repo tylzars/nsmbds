@@ -86,7 +86,7 @@ BOOL UnkStruct_021284e8::func_ov010_02108e10() {
                 return 1;
             }
         } else {
-            s32 v4 = data_ov000_020cae64[v1][0] - 0x1000;
+            s32 v4 = data_ov000_020cae60[v1][1] - 0x1000;
             if (v2 >= v4) {
                 mUnk_5c.x = v4;
                 mUnk_790 |= 0x4000;

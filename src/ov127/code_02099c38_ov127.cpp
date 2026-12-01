@@ -170,53 +170,51 @@ void func_ov127_0209a468(void) {
     }
 }
 
-// non-matching: `add sp, sp, #4` at +0x54 before `strb r2, [r1, r4]`, not after it; 2 words differ (first +0x54)
 void func_ov127_0209a4a8(s32 a, s16 b) {
     if (data_ov127_020b6f50->func_v27() == 2) {
-        data_ov127_020b6f74[b] = 0;
+        data_ov127_020b6f74[0][b] = 0;
         return;
     }
     if (a == -1) {
-        data_ov127_020b6f74[b] = 0;
-        data_ov127_020b6f77[b] = 0;
+        data_ov127_020b6f74[0][b] = 0;
+        data_ov127_020b6f74[1][b] = 0;
         return;
     }
     if (a == 0) {
-        data_ov127_020b6f77[b] = 0;
+        data_ov127_020b6f74[1][b] = 0;
     } else {
-        data_ov127_020b6f74[b] = 0;
+        data_ov127_020b6f74[0][b] = 0;
     }
 }
 
-// non-matching: `add sp, sp, #4` at +0x54 before `strb r2, [r1, r4]`, not after it; 2 words differ (first +0x54)
 void func_ov127_0209a53c(s32 a, s32 b) {
     if (data_ov127_020b6f50->func_v27() == 2) {
-        data_ov127_020b6f74[b] = 1;
+        data_ov127_020b6f74[0][b] = 1;
         return;
     }
     if (a == -1) {
-        data_ov127_020b6f74[b] = 1;
-        data_ov127_020b6f77[b] = 1;
+        data_ov127_020b6f74[0][b] = 1;
+        data_ov127_020b6f74[1][b] = 1;
         return;
     }
     if (a == 0) {
-        data_ov127_020b6f77[b] = 1;
+        data_ov127_020b6f74[1][b] = 1;
     } else {
-        data_ov127_020b6f74[b] = 1;
+        data_ov127_020b6f74[0][b] = 1;
     }
 }
 
 BOOL func_ov127_0209a5d0(s32 a, s32 b) {
     if (data_ov127_020b6f50->func_v27() == 2) {
-        return data_ov127_020b6f74[b];
+        return data_ov127_020b6f74[0][b];
     }
     if (a == -1) {
-        return data_ov127_020b6f74[b] != 0 || data_ov127_020b6f77[b] != 0;
+        return data_ov127_020b6f74[0][b] != 0 || data_ov127_020b6f74[1][b] != 0;
     }
     if (a == 0) {
-        return data_ov127_020b6f77[b];
+        return data_ov127_020b6f74[1][b];
     }
-    return data_ov127_020b6f74[b];
+    return data_ov127_020b6f74[0][b];
 }
 
 void UnkStruct_020b7260::func_ov127_0209a66c() {

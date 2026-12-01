@@ -9,7 +9,7 @@
 
 extern u16 data_020945a4;
 extern u32 data_020945a8;
-extern u64 data_020945ac;
+extern volatile u64 data_020945ac;
 extern u16 data_020945b4;
 extern u32 data_020945b8[2];
 extern u16 data_020945c0;
@@ -93,7 +93,6 @@ void func_020665e0(void) {
     OS_DisableIrqMask(16);
 }
 
-// non-matching: ldr r3, [pc, #76] before str r2, [r0], not after it; 2 words differ
 void func_02066544(void) {
     if (data_020945a4 != 0) {
         return;
@@ -109,8 +108,6 @@ void func_02066544(void) {
     data_020945a8 = 0;
 }
 
-// non-matching: ldr r3, [r2] with adds ip, r3, r0 after it and ldr r3, [r2, #4] later,
-// not ldr ip, [r2] and ldr r3, [r2, #4] before adds ip, ip, r0; 3 words differ
 void func_020664bc(void) {
     data_020945ac += 1;
     if (data_020945a8 != 0) {

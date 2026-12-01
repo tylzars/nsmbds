@@ -146,7 +146,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
-        v15 = data_ov000_020cae64[v6][0];
+        v15 = data_ov000_020cae60[v6][1];
         s32 v16 = v15 - 1;
         if (v16 == 0xfffff) {
             data_ov000_020ca8d0 |= 0x1000;

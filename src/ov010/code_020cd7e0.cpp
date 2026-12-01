@@ -207,14 +207,14 @@ UnkStruct_02039208 UnkStruct_02123cc0::func_ov010_020cdeb0(s32 a, s32 b, s32 c) 
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
         r.x = a & data_02085aa4;
         if (data_02085a98 == 2) {
-            s32 k = data_ov000_020cae64[data_02085a7c][0];
+            s32 k = data_ov000_020cae60[data_02085a7c][1];
             if (r.x < k / 2) {
                 r.x = r.x + k;
             }
         }
         r.y = b;
         r.z = 0;
-        data_02085ab0 = r.x - data_ov000_020cae64[data_02085a7c][0] / 2;
+        data_02085ab0 = r.x - data_ov000_020cae60[data_02085a7c][1] / 2;
     } else {
         r.x = a;
         r.y = b;

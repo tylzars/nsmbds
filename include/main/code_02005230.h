@@ -50,8 +50,6 @@ extern u32 data_0208598c;
 extern u32 data_02085994;
 extern u32 data_02085990;
 extern UnkStruct_020859b8 data_020859b8;
-extern u32 data_020859c8[];
-extern u8 data_020859d8[];
 extern void (*data_020859a4)(void);
 extern u8 data_0208599c;
 extern Unk01ff85c8 data_020859a8;

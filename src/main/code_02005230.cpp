@@ -244,8 +244,8 @@ void func_0200578c(void) {
 
 void func_02005734(void) {
     MI_CpuFill8(data_020859b8.mUnk_00, 0, 16);
-    MI_CpuFill8(data_020859c8, 0, 16);
-    MI_CpuFill8(data_020859d8, 0, 4);
+    MI_CpuFill8(data_020859b8.mUnk_10, 0, 16);
+    MI_CpuFill8(data_020859b8.mUnk_20, 0, 4);
     func_020058b0(func_0200578c);
 }
 
@@ -256,12 +256,10 @@ void func_02005700(void) {
     func_0200589c();
 }
 
-// non-matching: push {r4, lr} at entry, the three address loads and `mov ip, #1` before the first str, and pop {r4, pc} at the end,
-// not no push, the loads between the stores, `mov r2, #1` before strb and bx lr; size 0x30 vs 0x2c
 void func_020056d4(s32 a, u32 b, u32 c) {
     data_020859b8.mUnk_00[a] = b;
-    data_020859c8[a] = c;
-    data_020859d8[a] = 1;
+    data_020859b8.mUnk_10[a] = c;
+    data_020859b8.mUnk_20[a] = 1;
 }
 
 void func_020056a8(void) {

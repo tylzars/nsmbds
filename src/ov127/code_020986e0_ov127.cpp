@@ -650,7 +650,7 @@ void func_ov127_020998f8(void) {
         data_ov127_020b7a10[i].mUnk_2a = 0;
     }
 
-    u8 *p = data_ov127_020b6f74;
+    u8 *p = data_ov127_020b6f74[0];
     for (a = 0; a < 3; a++) {
         p[0] = 0;
         p[3] = 0;
