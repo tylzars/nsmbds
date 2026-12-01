@@ -86,8 +86,6 @@ public:
 
 extern UnkStruct_0201a524 *data_0208ae60;
 extern UnkStruct_0201a524 *data_0208ae64;
-extern u32 data_0208ae68;
-extern Unk0201a544Fn data_0208ae6c[2];
 extern Unk0201a544Fn data_0203c53c;
 extern Unk0201a544Fn data_0203c534;
 extern u32 data_02085aa4;

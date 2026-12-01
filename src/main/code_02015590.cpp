@@ -223,28 +223,21 @@ void UnkStruct_02015ec0::func_02015c6c(u32 *a) {
     }
 }
 
-// non-matching: in the search loop p in r2, v1 in r3, k0 in r5, k1 in r4, the compared words in r1 and f in r3, not r3, r4, r6, r5, r2 and r4; 20 words differ
+// non-matching: in the search loop the end in r2, k0 in r5, k1 in r4, the compared words in r1 and f in r3 (add r3, r3, #8) vs the end in r4, k0 in r6, k1 in r5, the compared words in r2 and f in r4; 19 words differ
 void UnkStruct_02015ec0::func_02015b38(u32 *a) {
-    if (!(data_02089514 & 1)) {
-        data_02089514 |= 1;
-        data_0203c184[0].mUnk_08 = data_0203bfec;
-        data_0203c184[1].mUnk_08 = data_0203c014;
-        data_0203c184[2].mUnk_08 = data_0203bfcc;
-        data_0203c184[3].mUnk_08 = data_0203c00c;
-        data_0203c184[4].mUnk_08 = data_0203bff4;
-        data_0203c184[5].mUnk_08 = data_0203bfe4;
-    }
+    static Unk0203c184 v2[6] = {
+        {1, 0, data_0203bfec}, {1, 1, data_0203c014}, {1, 2, data_0203bfcc},
+        {1, 3, data_0203c00c}, {1, 4, data_0203bff4}, {1, 5, data_0203bfe4},
+    };
     u32 k0 = a[0];
     u32 k1 = a[1];
-    Unk0203c184 *v1 = data_0203c1e4;
-    Unk0203c184 *p = data_0203c184;
-    while (p < v1) {
+    Unk0203c184 *p;
+    for (p = v2; p < v2 + 6; p++) {
         if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
             Unk02015ec0Fn *f = &p->mUnk_08;
             (this->**f)();
             return;
         }
-        p++;
     }
 }
 

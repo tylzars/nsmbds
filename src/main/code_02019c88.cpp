@@ -2,19 +2,13 @@
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
 
-// non-matching: push {r4, r5, r6, lr} with no sub sp, sp, #4 at entry and no add sp, sp, #4 before the popeq,
-// the data_0208ae68 value in r6 and the data_0208ae6c address in lr, not push {r4, r5, r6, r7, lr} with them in r7 and r4; size 0xa4 vs 0xb0
 u32 UnkStruct_0201a544::func_0201a784(s32 a) {
     if (mUnk_08 == NULL) {
         return 2;
     }
-    if (!(data_0208ae68 & 1)) {
-        data_0208ae68 |= 1;
-        data_0208ae6c[0] = data_0203c53c;
-        data_0208ae6c[1] = data_0203c534;
-    }
+    static Unk0201a544Fn v1[2] = {data_0203c53c, data_0203c534};
     mUnk_1b = 30;
-    return (this->*data_0208ae6c[mUnk_08->mUnk_20])(a);
+    return (this->*v1[mUnk_08->mUnk_20])(a);
 }
 
 u32 UnkStruct_0201a544::func_0201a6f0(s32 a) {
