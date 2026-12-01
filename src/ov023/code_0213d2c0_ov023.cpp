@@ -331,8 +331,6 @@ void UnkStruct_0213ed58::func_ov023_0213e2e0() {
     mUnk_9c.mUnk_06 = data_02080304[c * 2 + 1];
 }
 
-// non-matching: the pool word at +0xf8 is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs
-// (first +0xf8)
 void UnkStruct_0213ed58::func_ov023_0213e37c() {
     UnkStruct_020030d8 *p = mUnk_81c;
     UnkStruct_020030d8 *q = p + 4;

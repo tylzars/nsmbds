@@ -178,8 +178,6 @@ void UnkStruct_020a04a4::func_ov127_020a263c() {
     }
 }
 
-// non-matching: the pool word at +0x1d8 holds the address of _ZN18UnkStruct_02039208D1Ev, not
-// _ZN18UnkStruct_02003080D1Ev; 1 words differ (first +0x1d8)
 void UnkStruct_020a04a4::func_ov127_020a2738() {
     if (mUnk_30 == data_ov127_020b1b94) {
         return;

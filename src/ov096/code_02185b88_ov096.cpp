@@ -62,7 +62,6 @@ s32 UnkStruct_02188054::func_v0() {
     return TRUE;
 }
 
-// non-matching: order: ldr r0, [pc, #200] at +0x1c8 vs ldr r0, [pc, #180]; size 0x29c vs 0x298
 BOOL UnkStruct_02188054::func_ov096_02185f3c(s32 a) {
     s8 v1 = mUnk_784;
     if (v1 == 0) {
@@ -216,8 +215,6 @@ BOOL UnkStruct_02188054::func_ov096_02186438(Unk02188054FnA a, s32 b) {
     return TRUE;
 }
 
-// non-matching: order: the pool word at +0xfc is _ZN18UnkStruct_02039208D1Ev vs _ZN18UnkStruct_02003080D1Ev; 1 word
-// differs
 void UnkStruct_02188054::func_ov096_0218650c() {
     func_01ff9010();
     func_ov096_02186930();
@@ -330,8 +327,6 @@ void UnkStruct_02188054::func_ov096_02186888() {
     } while (v2 < v3);
 }
 
-// non-matching: order: the pool word at +0xfc is _ZN18UnkStruct_02039208D1Ev vs _ZN18UnkStruct_02003080D1Ev; 1 word
-// differs
 void UnkStruct_02188054::func_ov096_02186930() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v4 = (UnkStruct_02185d68 *) &mUnk_6e8;

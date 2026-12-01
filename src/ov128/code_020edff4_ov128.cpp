@@ -99,8 +99,6 @@ inline UnkStruct_020ee494::UnkStruct_020ee494() {
     mUnk_3e30.func_ov128_020ecba0();
 }
 
-// non-matching: order: the two pool words at +0xf8 and +0xfc hold the UnkStruct_020d4b9c destructor and constructor
-// symbols, not func_ov128_020eca84 and func_ov128_020ee598; 2 words differ (first +0xf8)
 UnkStruct_020ee494 *func_ov128_020ee494(void) {
     return new UnkStruct_020ee494();
 }

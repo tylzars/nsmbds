@@ -514,8 +514,6 @@ BOOL UnkStruct_0210a80c::func_ov129_0210a5f4() {
     return 0;
 }
 
-// non-matching: order: the pool word at +0x15c is _ZN18UnkStruct_02039208D1Ev vs _ZN18UnkStruct_02003080D1Ev; 1 words
-// differ (first +0x15c)
 void UnkStruct_0210a80c::func_ov129_0210a650(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     static UnkStruct_02039208 v1(0, 0, 0x1000);
     mUnk_10 = *a;

@@ -247,8 +247,6 @@ BOOL func_ov090_02180f0c(void) {
     return func_ov010_020daecc();
 }
 
-// non-matching: order: mov r2, #12 vs mov r2, #16 before the func_02080050 call that follows mov r1, #9 with the
-// UnkStruct_0200314c constructor in r3; 1 word differs (first +0x90)
 UnkStruct_02184eec *func_ov090_02180f24(void) {
     return new UnkStruct_02184eec;
 }

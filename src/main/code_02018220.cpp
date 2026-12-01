@@ -35,8 +35,6 @@ void func_02018a88(void *a) {
     data_0208ae4c = a;
 }
 
-// non-matching: size: data_0203c30c store of -1 loaded from a pool word (ldr r1, [pc, #24]) before movs r1, #0 vs movs
-// r1, #0 then mvns r2, r1 before the strh; size 0x50 vs 0x4c
 void func_02018a3c(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g) {
     func_02018a14(a, b, c, d, e, f, g);
     MIi_CpuClear16(data_0208ae20, d, 0x800);

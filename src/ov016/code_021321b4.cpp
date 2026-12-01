@@ -559,8 +559,6 @@ BOOL func_ov016_021335d0() {
     return 1;
 }
 
-// non-matching: size: four `ldr r0, [pc]` and `add r0, r4, r0` pairs at +0x8c, +0x98, +0xa4 and +0xb0 follow the stores
-// through r1 (`str r1, [r4, #2188]`), not present, with the stores through r0; size 0xe8 vs 0xb8
 UnkStruct_02133a9c *func_ov016_02133630() {
     return new UnkStruct_02133a9c();
 }

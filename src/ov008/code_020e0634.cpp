@@ -436,7 +436,6 @@ BOOL UnkStruct_020e1120::func_ov008_020e180c() {
     return 1;
 }
 
-// non-matching: the pool word at +0x204 is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs
 BOOL UnkStruct_020e1120::func_ov008_020e1830() {
     if (mUnk_185 == 0) {
         if (mUnk_186 != 0) {

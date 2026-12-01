@@ -434,8 +434,6 @@ void UnkStruct_021821b4::func_ov088_0217eee8() {
     } while (v2 < v3);
 }
 
-// non-matching: order: the pool word at +0x10c is _ZN18UnkStruct_02039208D1Ev vs _ZN18UnkStruct_02003080D1Ev; 1 word
-// differs
 void UnkStruct_021821b4::func_ov088_0217ef5c() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v4 = v1 + 4;

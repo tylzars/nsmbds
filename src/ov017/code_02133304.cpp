@@ -129,8 +129,6 @@ BOOL UnkStruct_02133d1c::func_ov017_02133768(Unk02133d1cFn a, s32 b) {
     return 1;
 }
 
-// non-matching: the pool words at +0x50 and +0x54 point to _ZN18UnkStruct_02039208D1Ev (0x0200ac80) and _ZN18UnkStruct_02039208C1Ev (0x0200ac90),
-// not to 0x02003080 and 0x02003180; the instructions are identical; 2 pool words differ
 UnkStruct_02133d1c *func_ov017_0213383c(void) {
     return new UnkStruct_02133d1c();
 }

@@ -33,9 +33,6 @@ BOOL func_ov012_02130e9c(void) {
     return 1;
 }
 
-// non-matching: only ldr r0, [pc, #12] and str r0, [r4] follow the bl at +0x14,
-// with no str r1, [r4] before add r0, r4, #1012 and the bl after it, and no str r1, [r4, #1156] and str r1, [r4,
-// #1168]; size 0x30 vs 0x54
 UnkStruct_02132200 *func_ov012_02130ed0(void) {
     return new UnkStruct_02132200();
 }
@@ -236,8 +233,6 @@ BOOL UnkStruct_02132378::func_ov012_021317a4(Unk02132378Fn a, s32 b) {
     return 1;
 }
 
-// non-matching: no bl at +0x18 after the beq, no ldr r0, [pc, #124] before add r5, r4, #1012,
-// and no str r1, [r4] before the bl after add r0, r4, #1072; size 0xa0 vs 0xbc
 UnkStruct_02132378 *func_ov012_02131888(void) {
     return new UnkStruct_02132378();
 }

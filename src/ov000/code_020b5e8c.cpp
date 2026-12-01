@@ -287,7 +287,6 @@ void UnkStruct_020b5ad8::func_ov000_020b6924() {
     MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) (v + 16) << 6), (void *) (p + 0x8800), 0x180);
 }
 
-// non-matching: `add r1, r5, #1024` and `ldrb r2, [r0]` with `cmp r2, r0` and `strh r2, [r1, #196]`, not `add r2, r5, #1024` and `ldrb r1, [r0]` with `cmp r1, r0` and `strh r1, [r2, #196]`; 5 words differ
 void UnkStruct_020b5ad8::func_ov000_020b67a8() {
     s32 r6;
     u16 x;

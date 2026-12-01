@@ -1,7 +1,5 @@
 #include "ov128/code_020f075c_ov128.h"
 
-// non-matching: order: the pool word at +0x31c holds the address of _ZN18UnkStruct_02039208D1Ev, not
-// _ZN18UnkStruct_02003080D1Ev; 1 words differ (first +0x31c)
 void UnkStruct_020ee5b0::func_ov128_020f075c() {
     mUnk_6f1c = 5824;
     mUnk_6f20 = 400;
