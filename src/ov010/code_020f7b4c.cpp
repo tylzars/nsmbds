@@ -79,8 +79,8 @@ s32 UnkStruct_02127324::func_v0() {
     return 1;
 }
 
-// non-matching: lsl fp, sl, #4 at +0x58 and add r5, r5, fp at +0x110 inside the loop, not lsl r1, r7, #4 in each pass
-// at +0x60; sub sp, sp, #12 with str r1, [sp, #8], not sub sp, sp, #4; size 0x24c vs 0x204
+// non-matching: the loop end and the 0x8000 word are computed before the loop with 0x3f8 and 0x3fc kept as pointers,
+// not after the first stores with [r0, #1020] read in place; the loop pointer in r5, not r6; size 0x21c vs 0x204
 void UnkStruct_02127324::func_ov010_020f7f28() {
     s32 v1 = ((mUnk_4e0 - 0x4000) << 16) >> 4;
     s32 v2 = v1 / 4;
@@ -93,7 +93,7 @@ void UnkStruct_02127324::func_ov010_020f7f28() {
     Unk02127324A *v4 = &mUnk_4b4[4];
     u32 v5 = 0x4000000;
     do {
-        s32 v6 = (v5 << 4) >> 16;
+        u16 v6 = v5 >> 12;
         v3->mUnk_00 = 0x8000;
         v3->mUnk_04 = v6;
         s32 v8 = (v6 >> 4) * 2;
@@ -102,7 +102,7 @@ void UnkStruct_02127324::func_ov010_020f7f28() {
         v3++;
         v5 += v2;
     } while (v3 < v4);
-    s32 v7 = (v5 << 4) >> 16;
+    u16 v7 = v5 >> 12;
     v3->mUnk_00 = 0x10000;
     v3->mUnk_04 = v7;
     s32 v9 = (v7 >> 4) * 2;

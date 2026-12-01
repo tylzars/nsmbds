@@ -4,44 +4,41 @@
 #include "code_01ffe8e0.h"
 #include "itcm/code_01ffef50.h"
 
-// non-matching: ldr r2, [r0, #24] after str r0, [sp], not ldr r5, [r0, #24] before it;
-// zero stored to [sp, #12], [sp, #20] and [sp, #24], not [sp, #20], [sp, #28] and [sp, #32];
-// lsr r5, r0, #16, lsr r6, r2, #16 and mov r9, #1, not lsr r7, lsr r6 and mov r5, #1; size 0x678 vs 0x670
 u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
-    UnkStruct_02039208 *d;
-    s32 e;
-    s32 f;
-    u32 g;
-    u32 h;
-    u32 i;
-    s32 j;
+    u32 z2;
+    u32 z;
+    s32 y;
     u32 k;
     s32 l;
     s32 m;
     s32 n;
     s32 o;
     s32 p;
-    u32 q;
     s32 r;
-    u32 s;
-    s32 t;
+    u16 g2;
+    u16 s;
     s32 u;
-    s32 v;
+    u16 h1;
+    u16 q;
     s32 w;
-    u32 x;
-    s32 y;
-    u32 z;
+    s32 f;
+    s32 e;
+    u16 g;
+    u16 h;
+    s32 j;
+    s32 j2;
+    u32 i;
+    UnkStruct_02039208 *d;
+    u16 x;
+    s32 v;
+    s32 a1;
+    s32 i1;
     s32 f1;
     s32 g1;
-    u32 h1;
-    s32 i1;
-    u32 k1;
-    u32 k2;
-    u32 k3;
-    s32 k4;
-    s32 k5;
 
     d = mUnk_18;
+    f = -d->y;
+    e = d->x;
     k = 0;
     m = 0;
     n = 0;
@@ -49,14 +46,12 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     if (mUnk_1c->x < 0) {
         n = 1;
     }
-    f = -d->y;
-    e = d->x;
     o = func_ov000_020a7fd4();
     p = mUnk_a9;
     j = 1;
-    g = (u32)((e & 0xffff0000) << 4) >> 16;
-    h = (u32)((f & 0xffff0000) << 4) >> 16;
-    q = h;
+    g = (e & ~0xffff) >> 12;
+    q = (f & ~0xffff) >> 12;
+    h = q;
     i = func_ov000_020a9cf4(g, h);
     if (i == 0x80000000 || i == 0x10000) {
         goto fin;
@@ -74,19 +69,14 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
         mUnk_b4 = 1;
     }
     if (j != 0 && mUnk_1c->y <= 0 && mUnk_b6 != 0) {
-        f = (f & 0xffff0000) + 0xffff;
         l = 2;
         m = 1;
+        f = (f & 0xffff0000) + 0xffff;
     }
     r = f;
+    g2 = g;
     s = q;
-    t = e & 0xffff;
-    k1 = g + 16;
-    k2 = g - 16;
-    k3 = q - 16;
-    k4 = 0;
-    k5 = 1;
-    j = e & 0xf000;
+    j2 = e & 0xf000;
 again:
     for (u = 0; u < l; u++) {
         if (mUnk_b5 != 0) {
@@ -97,7 +87,7 @@ again:
         if (i & 0x200000) {
             if ((i & 0x002000ff) == 0x0020000a) {
                 v = (f & 0xffff0000) - 1;
-                x = (u32)((v & 0xffff0000) << 4) >> 16;
+                x = (v & ~0xffff) >> 12;
                 z = func_ov000_020a9cf4(g, x);
                 if (z & 0x200000) {
                     i = z;
@@ -107,7 +97,7 @@ again:
                 }
             }
             y = i & 0xff;
-            w = data_ov000_020c29d8[y].mUnk_0 + (s32)(((s64)t * data_ov000_020c29d8[y].mUnk_4 + 0x800) >> 12);
+            w = data_ov000_020c29d8[y].mUnk_0 + (s32)(((s64)(e & 0xffff) * data_ov000_020c29d8[y].mUnk_4 + 0x800) >> 12);
             if ((f & 0xffff) >= w - 1) {
                 f1 = func_ov000_020aabfc(i, b);
                 if (f1 != 0) {
@@ -168,31 +158,31 @@ again:
         if (m != 0) {
             m = 0;
             f += 0x4000;
-            h = (u32)((f & 0xffff0000) << 4) >> 16;
-            i = func_ov000_020a9cf4(g, h);
+            h = (f & ~0xffff) >> 12;
             s = h;
+            i = func_ov000_020a9cf4(g, h);
         }
     }
     if (c != 0) {
         c = 0;
-        h1 = k1;
         i1 = 0;
-        if (j < 0x8000) {
-            h1 = k2;
-            i1 = 1;
-        }
         h = q;
         f = r;
-        z = func_ov000_020a9cf4(h1, q);
-        for (x = 0; x < 4; x++) {
-            i = func_01ffef50(z, j, x, i1);
+        h1 = g + 16;
+        if (j2 < 0x8000) {
+            h1 = g - 16;
+            i1 = 1;
+        }
+        z2 = func_ov000_020a9cf4(h1, q);
+        for (a1 = 0; a1 < 4; a1++) {
+            i = func_01ffef50(z2, j2, a1, i1);
             if (i != 0) {
                 goto again;
             }
         }
-        i = func_ov000_020a9cf4(h1, k3);
-        for (; x < 8; x++) {
-            z = func_01ffef50(i, j, x, i1);
+        i = func_ov000_020a9cf4(h1, q - 16);
+        for (; a1 < 8; a1++) {
+            z = func_01ffef50(i, j2, a1, i1);
             if (z != 0) {
                 i = z;
                 goto again;
@@ -202,7 +192,7 @@ again:
 done:
     mUnk_b6 = 0;
 fin:
-    mUnk_94 = g;
+    mUnk_94 = g2;
     mUnk_96 = s;
     if (k & 0x200) {
         if (mUnk_84 == 0) {

@@ -1,4 +1,5 @@
 #include "ov000/code_020a521c.h"
+#include "ov000/code_020a9c8c.h"
 
 u16 UnkStruct_020a521c::func_ov000_020a5af8(u16 a) {
     if (mUnk_0c == 1) {

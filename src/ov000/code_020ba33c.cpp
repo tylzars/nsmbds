@@ -259,20 +259,17 @@ s32 Unk020bbbdcA::func_ov000_020baa5c() {
     return 1;
 }
 
-// non-matching: the data_ov000_020caf20 element is in r4 and the data_ov000_020caf40 element in r3 with the
-// data_ov000_020cac74 byte in r1, not in r5, r4 and r3; the lsl of the first element is before the second element load,
-// not after both loads; 10 words differ (first +0x10)
 void Unk020ba33cA::func_ov000_020bace8(s32 b) {
-    u32 x;
-    u32 y;
+    u16 x;
+    u16 y;
 
-    x = (u32) (data_ov000_020caf20[b].mUnk_00 << 4) >> 16;
-    y = (u32) (data_ov000_020caf40[b].mUnk_00 << 4) >> 16;
+    x = data_ov000_020caf20[b].mUnk_00 >> 12;
+    y = data_ov000_020caf40[b].mUnk_00 >> 12;
     if (data_ov000_020cac74 == 5) {
         return;
     }
     if (mUnk_494[b].mUnk_00 == 0xff00) {
-        x = (u16) (x + mUnk_a8e8);
+        x += mUnk_a8e8;
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
         func_ov000_020bb250(b, x);

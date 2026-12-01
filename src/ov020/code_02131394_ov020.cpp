@@ -48,8 +48,6 @@ s32 UnkStruct_021331e8::func_v3() {
     return TRUE;
 }
 
-// non-matching: ldrsh r3, [r0, #160], ldrsh r3, [r0, #162] and ldrsh r1, [sp, #56], not ldrh lr, ldrh ip and ldrh r1,
-// [sp, #56]; each strh follows its own load, not both ldrh first; 9 words differ (first +0x90)
 s32 UnkStruct_021331e8::func_v9() {
     if (func_ov020_021316a8_inline(data_02085a84, 0)) {
         if (mUnk_4e2 != 0) {

@@ -26,7 +26,6 @@ public:
     /* 0x0c */ s32 mUnk_0c;
 };
 
-u32 func_ov000_020a9cf4(u32 a, u16 b);
 void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
 
 extern s32 data_ov000_020cad40;

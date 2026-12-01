@@ -4,19 +4,17 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020adc74.h"
 #include "ov000/code_020986e0.h"
+#include "itcm/code_01ffef50.h"
 
-// non-matching: add r2, r0, r2 then rsb r2, r2, #0 before add r0, r6, r1 with lsl r5, r0, #4 and lsr fp, r5, #16, not add r0, r0, r2, add fp, r6, r1 and rsb r0, r0, #0 with lsl r1, fp, #4; the spill slots hold other values (ldr r1, [sp, #28] vs ldr r1, [sp, #32]); popcs {r4, r5, r6, r7, r8, r9, sl, fp, lr} then bxcs lr, not popcs {..., pc}; mov r1, #0 and cmp r1, #0 for the flag tests, not moveq r0, #0 and cmp r0, #0; size 0x584 vs 0x57c
 u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     u32 p;
-    u32 x;
-    u32 y;
-    s32 h2;
-    s32 k;
-    s32 l;
+    s32 i;
+    u16 k;
+    u16 l;
     s32 m;
     s32 n;
     u32 o;
-    s32 i;
+    s32 h2;
     UnkStruct_02039208 *g;
     u32 q;
     s32 h;
@@ -28,16 +26,14 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     g = mUnk_18;
     q = 0;
     h = g->x;
-    i = h + b;
     h2 = g->y + c;
-    x = i << 4;
-    y = -h2 << 4;
-    k = x >> 16;
-    l = y >> 16;
-    m = ((x >> 16) & 0xfff0) << 12;
-    n = -(((y >> 16) & 0xfff0) << 12);
+    i = h + b;
+    k = i >> 12;
+    l = -h2 >> 12;
+    m = (k & 0xfff0) << 12;
+    n = -((l & 0xfff0) << 12);
     p = 0;
-    j = ((u32 (*)(s32, s32)) func_ov000_020a9cf4)(k, l);
+    j = func_ov000_020a9cf4(k, l);
     o = 0x08990000;
     if (mUnk_7c & 0x200) {
         o &= ~0x800000;
@@ -89,10 +85,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
         }
     }
     if (j & o) {
-        s = 0;
-        if ((j & 0x100000) && (d & 0x2000000) && (!(j & 0x100) || (d & 0x8000000))) {
-            s = 1;
-        }
+        s = func_01ffe0e4_inline(j, d);
         if (s != 0) {
             if (func_0209e7d0(m, n, j & 0xff, 1, e & 0xff, 0, mUnk_8e, func_ov000_020a6ca8()) != 0) {
                 q |= 0x80000000;
@@ -106,8 +99,12 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
             if ((j & 0x100) && (d & 0x8000000)) {
                 return 0;
             }
-        } else if ((j & 0x1000000) && (d & 0x1800) && !(mUnk_a8 & 2)) {
-            t = func_ov000_020a5b28(j, k, l, mUnk_1c->x < 0, mUnk_8e);
+        } else if ((j & 0x1000000) && (d & 0x1800) && !(u8)(mUnk_a8 & 2)) {
+            u8 v = 0;
+            if (mUnk_1c->x < 0) {
+                v = 1;
+            }
+            t = func_ov000_020a5b28(j, k, l, v, mUnk_8e);
             if (t >= 0) {
                 mUnk_a8 |= 2;
                 if (t == 0) {
@@ -121,8 +118,8 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                 r = 0x7000;
             }
         } else {
-            p = 1;
             r = 0xf000;
+            p = 1;
         }
         if (p != 0) {
             h &= ~0xfff;
@@ -150,10 +147,11 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
                         t = s;
                     }
                 }
-                h += 0xfff;
+                h += 0xfffLL;
             }
+            h += t;
             if (t != 0 && !(d & 0xc0000000)) {
-                mUnk_18->x = h + t;
+                mUnk_18->x = h;
             }
             if (t != 0) {
                 if (e != 0) {
@@ -186,8 +184,8 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
         } else {
             mUnk_b0 |= 8;
         }
-        if (mUnk_b1 < (s8)j) {
-            mUnk_b1 = j;
+        if (mUnk_b1 < (s8)(u8)j) {
+            mUnk_b1 = (u8)j;
         }
     } else if (j & 0x08990000) {
         mUnk_b0 |= 0x80;

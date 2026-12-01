@@ -1,5 +1,6 @@
 #include "ov000/code_020a3e04.h"
 #include "main/code_020a0edc.h"
+#include "ov000/code_020a9c8c.h"
 
 
 
@@ -278,7 +279,7 @@ void func_ov000_020a4970(s32 a, s32 b, s32 c, s32 d, s32 e) {
     f.func_ov000_020a4aa4();
 }
 
-BOOL func_ov000_020a48b8(u32 a) {
+BOOL func_ov000_020a48b8(u32 a, s32 b, s32 c) {
     if ((a & 0x1000000) && (a & 0x10000)) {
         switch (a & 31) {
             case 6:

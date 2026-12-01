@@ -1,4 +1,5 @@
 #include "ov000/code_020a5b28.h"
+#include "ov000/code_020a9c8c.h"
 
 void UnkStruct_020a6568::func_ov000_020a62d0() {
     u16 n;

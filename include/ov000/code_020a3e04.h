@@ -41,5 +41,5 @@ BOOL func_ov000_020a4328(s32 a, s32 b, s32 c, s32 d);
 BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov000_020a4434(void);
 void func_ov000_020a489c(void);
-BOOL func_ov000_020a48b8(u32 a);
+BOOL func_ov000_020a48b8(u32 a, s32 b, s32 c);
 void func_ov000_020a4970(s32 a, s32 b, s32 c, s32 d, s32 e);

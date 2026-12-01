@@ -143,12 +143,11 @@ s32 UnkStruct_020cd5c8::func_ov010_020cdb64() {
     return v;
 }
 
-// non-matching: the pointer to data_02085a3c is in r3 and x in r4 (lsl r4, r0, #4), not in ip and r3; ldr lr, [pc, #44]
-// comes before strh r0, [ip, r4] near the end, not after it; 6 words differ (first +0x8)
+// non-matching: ldr lr, [pc, #44] comes before strh r0, [ip, r4] near the end, not after it; 2 words differ
 void func_ov010_020cdb80(u32 a, u32 b, u32 c) {
-    u32 x = (a << 4) >> 16;
-    u32 y = (b << 4) >> 16;
-    u8 k = data_02085a3c;
+    u16 x = a >> 12;
+    u16 y = b >> 12;
+    u16 k = data_02085a3c;
     s32 j = 32;
     for (s32 i = 0; i < 32; i++) {
         if (k == data_ov010_02129220[i].mUnk_00 && x == data_ov010_02129220[i].mUnk_02 &&
@@ -169,12 +168,10 @@ void func_ov010_020cdb80(u32 a, u32 b, u32 c) {
     data_ov010_02129220[j].mUnk_06 = c;
 }
 
-// non-matching: k in ip and i in lr, not k in lr and i in ip; a << 4 is lsl r3, r0, #4 and b << 4 is lsl r0, r1, #4,
-// not in place in r0 and r1; 10 words differ (first +0xc)
 u16 func_ov010_020cdc4c(u32 a, u32 b) {
-    u32 x = (a << 4) >> 16;
-    u32 y = (b << 4) >> 16;
-    u8 k = data_02085a3c;
+    u16 x = a >> 12;
+    u16 y = b >> 12;
+    u16 k = data_02085a3c;
     for (s32 i = 0; i < 32; i++) {
         if (k == data_ov010_02129220[i].mUnk_00 && x == data_ov010_02129220[i].mUnk_02 &&
             y == data_ov010_02129220[i].mUnk_04) {

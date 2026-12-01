@@ -69,15 +69,16 @@ u32 UnkStruct_020a6c28::func_01fff700(const Unk020abcfcB *b, u32 c) {
     return h;
 }
 
-// non-matching: lsl r0, r8, #16 / lsr r0, r0, #16 and lsl r1, r7, #16 / lsr r1, r1, #16 before the first call, not mov r0, r8 and mov r1, r7;
-// the two values stored by strne r1, [sp, #28] and strne r0, [sp, #32], not by strne r1, [sp, #20] and strne r0, [sp, #24];
-// ldr r1, [sp, #24] and ldr r0, [sp, #20] before the later call, not ldr r0, [sp, #28]; size 0x458 vs 0x470
+// non-matching: ldr r4 of 0x88990000 and the d & 0x4000 test before the mUnk_84 store, not after it; in the last
+// block s in r4, the clamp in r1 and -f in r1, not r1, r3 and r4; 35 words differ
 u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
-    UnkStruct_02039208 *e;
     s32 f;
     s32 g;
-    s32 h;
-    s32 i;
+    s32 v;
+    s32 w;
+    UnkStruct_02039208 *e;
+    u16 h;
+    u16 i;
     u32 j;
     u32 k;
     s32 l;
@@ -89,23 +90,19 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     s32 r;
     s32 s;
     s32 t;
-    s32 v;
-    s32 w;
-    u32 x;
-    u32 y;
+    s32 a;
 
     e = mUnk_18;
     f = e->y;
     g = -(f + c);
-    y = (e->x + b) << 4;
-    h = y >> 16;
-    x = g << 4;
-    i = x >> 16;
+    h = (e->x + b) >> 12;
+    i = g >> 12;
     j = func_ov000_020a9cf4(h, i);
     if (j == 0x100007) {
         return 0;
     }
     k = 0;
+    v = 0;
     if (mUnk_84 == 0) {
         mUnk_84 = j;
     }
@@ -120,8 +117,6 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
         o |= 0x400000;
     }
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
-    v = 0;
-    w = 0;
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
             func_ov000_020ae638(data_ov000_020cad40, j, h, i);
@@ -131,10 +126,9 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
             func_ov000_020aad48(h, i, j, &u);
         }
     } else if ((d & 0x02002000) == 0x02002000 && (j & 0x1c0000) && !(j & 0x20000000)) {
+        p = 1;
         if (j & 0x40000) {
             p = 0;
-        } else {
-            p = 1;
         }
         if (j & 0x80000) {
             p = 2;
@@ -150,7 +144,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
         if (!(d & 0x10000000)) {
             k |= 0x100;
         }
-    } else if ((d & 0x02002000) == 0x02002000 && (d & 0x1800) && func_ov000_020a48b8(j) != 0 &&
+    } else if ((d & 0x02002000) == 0x02002000 && (d & 0x1800) && func_ov000_020a48b8(j, h, i) != 0 &&
                func_ov000_020a5b28(j, h, i, 2, mUnk_8e) != -1) {
     } else {
         if ((j & 0x10000000) && ((j & 4) || (j & 3) == 2)) {
@@ -165,7 +159,8 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
             if (j & 0x140000) {
                 k |= 0x80000000;
             }
-            if ((j & 0x100000) && (d & 0x2000000) && (!(j & 0x100) || (d & 0x8000000)) && (d & 0x10000000)) {
+            a = func_01ffe0e4_inline(j, d);
+            if (a != 0 && (d & 0x10000000)) {
                 return 0;
             }
             if (j & 0x8000000) {
@@ -220,30 +215,25 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     return k;
 }
 
-// non-matching: ldr r0, [sl, #24], ldr r3, [r0, #8] and ldr r0, [r0, #4], not ldr r4, [sl, #24], ldr r0, [r4, #8] and ldr r3, [r4, #4];
-// lsl r0, r0, #16 / lsr r0, r0, #16 and lsl r1, r7, #16 / lsr r1, r1, #16 before the first call, not ldr r1, [sp, #16] and mov r0, r7; size 0x284 vs 0x29c
 u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
     UnkStruct_02039208 *f;
     s32 g;
-    s32 h;
-    s32 i;
+    u16 h;
+    u16 i;
     u32 j;
     u32 k;
     s32 l;
     s32 m;
     s32 n;
-    u32 p;
-    u32 q;
+    s32 s;
 
     f = mUnk_18;
     g = -(f->y + c);
-    p = g << 4;
-    h = p >> 16;
-    q = (f->x + b) << 4;
-    i = q >> 16;
+    i = (f->x + b) >> 12;
+    h = g >> 12;
     j = func_ov000_020a9cf4(i, h);
-    l = ((p >> 16) & 0xfff0) << 12;
-    m = ((q >> 16) & 0xfff0) << 12;
+    l = (h & 0xfff0) << 12;
+    m = (i & 0xfff0) << 12;
     n = -l;
     k = 0;
     if (func_ov000_020a9d3c(i, h) != 0) {
@@ -258,7 +248,8 @@ u32 UnkStruct_020a6c28::func_01ffeff4(s32 b, s32 c, u32 d, Unk01ffeff4D *e) {
                 k |= 0x80000000;
             }
         } else if (j & 0x100000) {
-            if ((d & 0x2000000) && (!(j & 0x100) || (d & 0x8000000))) {
+            s = func_01ffe0e4_inline(j, d);
+            if (s != 0) {
                 if (func_0209e7d0(m, n, j & 0xff, 1, 3, 0, mUnk_8e, func_ov000_020a6ca8()) != 0) {
                     k |= 0x80000000;
                 } else if (d & 0x4000000) {

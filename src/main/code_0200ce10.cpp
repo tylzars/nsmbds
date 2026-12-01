@@ -45,7 +45,7 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
 // non-matching: `orrlt r8, r0, #16` with no and before it, not `andlt r0, r0, #255`, `orrlt r0, r0, #16`
 // and `andlt r8, r0, #255`; the compare after the `ldr r0, [pc, #632]` loads uses `addhi` and `subhi`, not `addgt` and `subgt`;
 // the pool loads are `ldr r4, [pc, #700]` and `ldr r5, [pc, #700]` at +8 and +0xc, not `[pc, #716]`; size 0x2f4 vs 0x304
-void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, Unk0200c600 *i, u32 j) {
+void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u32 j) {
     s32 m[4];
     Unk0200c600 v;
     Unk0200c600 w;

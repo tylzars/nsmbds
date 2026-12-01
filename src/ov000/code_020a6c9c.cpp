@@ -1,4 +1,5 @@
 #include "ov000/code_020a6c9c.h"
+#include "ov000/code_020a9c8c.h"
 
 s32 func_ov000_020a6d18(s32 a, s32 b) {
     return func_ov000_020a9cf4((u16) (a >> 12), -(b >> 12));

@@ -9,3 +9,19 @@ typedef struct Unk01ffeff4D {
 } Unk01ffeff4D;
 
 extern "C" u32 func_01ffef50(u32 a, s32 b, u32 c, u32 d);
+
+// Shared by the ITCM block checks: the 0x100000 block flag, allowed by d unless the block needs 0x8000000 too.
+static inline BOOL func_01ffe0e4_inline(u32 j, u32 d) {
+    BOOL s;
+
+    if (!(j & 0x100000)) {
+        s = FALSE;
+    } else if (!(d & 0x2000000)) {
+        s = FALSE;
+    } else if ((j & 0x100) && !(d & 0x8000000)) {
+        s = FALSE;
+    } else {
+        s = TRUE;
+    }
+    return s;
+}

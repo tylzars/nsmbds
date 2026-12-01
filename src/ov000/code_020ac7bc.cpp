@@ -3,8 +3,8 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-// non-matching: `stmfd sp!, {lr}` and `sub sp, sp, #4` at entry with `ldr lr, [pc, #136]`, `lsl lr, r1, #4`, `addne sp, sp, #4` and `ldmfdne sp!, {pc}`,
-// not no push, no sub and `bxne lr`; size 0x134 vs 0x124
+// non-matching: `stmfd sp!, {lr}` and `sub sp, sp, #4` at entry with the data_ov000_020caef8 address in lr and the
+// data_ov000_020cacbc load after the two stores, not no push, that load before the stores and `bxne lr`; size 0x134 vs 0x124
 void Unk020bbbdcA::func_ov000_020adb50(s32 b) {
     Unk020bbbdcG *g;
     Unk020bbbdcG *h;
@@ -28,7 +28,7 @@ void Unk020bbbdcA::func_ov000_020adb50(s32 b) {
     t->mUnk_0c = data_ov000_020cadb4[b];
     if (data_ov000_020cacbc == 30) {
         h = &g[1];
-        h->mUnk_04 = (s16) (g[0].mUnk_04 - ((data_ov000_020caf20[b].mUnk_00 << 4) >> 16)) + (data_ov000_020caf24[b].mUnk_00 >> 12);
+        h->mUnk_04 = (s16) (g[0].mUnk_04 - ((s16) (data_ov000_020caf20[b].mUnk_00 >> 12))) + (data_ov000_020caf24[b].mUnk_00 >> 12);
         h->mUnk_08 = g[0].mUnk_08;
         h->mUnk_0c = g[0].mUnk_0c;
         h->mUnk_10 = g[0].mUnk_10;

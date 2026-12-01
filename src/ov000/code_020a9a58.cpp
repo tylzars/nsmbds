@@ -1,18 +1,17 @@
 #include "ov000/code_020a9a58.h"
+#include "ov000/code_020a9c8c.h"
 
-// non-matching: a in r5, this in r6 and the flag word in r4, not a in r4, this in r5 and the flag word in r7;
-// `add r0, r0, r9` and `add r1, r1, r8` against `add r0, r0, r8` and `add r2, r1, r9`; size 0x238 vs 0x234
 u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
-    u32 r;
-    u32 s;
     u32 t;
     u32 f;
-    s32 h;
-    s32 v1;
-    s32 v2;
     const Unk020abcfcB *p;
     Unk0201cd7c *q;
     u8 g;
+    s32 v1;
+    u32 s;
+    s32 h;
+    u32 r;
+    s32 v2;
 
     BOOL c;
 
@@ -75,16 +74,17 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
             v2 = p->mUnk_04;
         }
         for (; v1 < v2; v1 += 0x10000) {
-            if (func_ov000_020a9cf4(((u32) ((mUnk_18->x + v1) << 4)) >> 16, ((u32) ((-(mUnk_18->y + h)) << 4)) >> 16) != 0xa000) {
+            if (func_ov000_020a9cf4((u16) ((mUnk_18->x + v1) >> 12), -(mUnk_18->y + h) >> 12) != 0xa000) {
                 r &= ~0x800000;
             }
         }
-        if (func_ov000_020a9cf4(((u32) ((mUnk_18->x + v2) << 4)) >> 16, ((u32) ((-(mUnk_18->y + h)) << 4)) >> 16) != 0xa000) {
+        if (func_ov000_020a9cf4((u16) ((mUnk_18->x + v2) >> 12), -(mUnk_18->y + h) >> 12) != 0xa000) {
             r &= ~0x800000;
         }
     }
     t = r & ~0x400;
-    if (a->mUnk_7ac == 4) {
+    c = a->mUnk_7ac == 4;
+    if (c) {
         t &= ~0x1000;
     }
     return r | func_ov000_020aa990(t);
