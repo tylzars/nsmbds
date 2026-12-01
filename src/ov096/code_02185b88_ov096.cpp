@@ -138,9 +138,6 @@ BOOL UnkStruct_02188054::func_ov096_021861d4(s32 a) {
     return TRUE;
 }
 
-// non-matching: size: no ldrsh r0, [sp] before add r0, r0, #72 and before sub r0, r0, #72; mov r1, #72 and mvn r1, #71
-// after the strh r0, [sp] and ldrsh r0, [sp] vs before the add and the sub; rsbgt r0, r0, #72 vs subgt r0, r1, r0; size
-// 0x15c vs 0x164
 void UnkStruct_02188054::func_ov096_0218626c() {
     s16 v1;
     if (func_ov096_021867f0(&v1) != 0) {
@@ -165,13 +162,13 @@ void UnkStruct_02188054::func_ov096_0218626c() {
         s16 v2;
         if (v1 < 0) {
             v2 = 0x48;
-            v1 = v1 + 0x48;
+            v1 += 0x48;
             if (v1 > 0) {
-                v2 = v2 - v1;
+                v2 -= v1;
             }
         } else {
             v2 = -0x48;
-            v1 = v1 - 0x48;
+            v1 -= 0x48;
             if (v1 < 0) {
                 v2 = v2 - v1;
             }

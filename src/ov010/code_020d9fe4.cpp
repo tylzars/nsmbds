@@ -9,11 +9,8 @@ s32 UnkStruct_02125368::func_v3() {
     return 1;
 }
 
-// non-matching: the shift base is `mov ip, #1` with the load in r6 and the mask in lr, not r4 with the load in lr and
-// the mask in ip; `mov r0, #1` before the strb to [r5, #285], not `mov r0, r4`; push {r4, r5, r6, lr} with no sub sp,
-// sp, #4, not push {r4, r5, lr} with sub sp, sp, #4; size 0xe0 vs 0xe4
 BOOL UnkStruct_02125368::func_v20() {
-    BOOL v1 = 1;
+    BOOL v1;
     s8 v2 = mUnk_557[0];
     if (v2 != 0) {
         mUnk_557[0] = v2 - 1;
@@ -22,6 +19,7 @@ BOOL UnkStruct_02125368::func_v20() {
     if (v2 != 0) {
         mUnk_557[1] = v2 - 1;
     }
+    v1 = 1;
     if (mUnk_33c != 0) {
         if ((data_0208af3c & ((u64) v1 << (mUnk_33c - 1))) == 0) {
             mUnk_11d = 0;

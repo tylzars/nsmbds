@@ -449,9 +449,6 @@ void UnkStruct_02110428::func_ov129_02111eb0(s32 a) {
     func_ov129_02112590(a);
 }
 
-// non-matching: size: a in r4, a * 36 in r6, this in r5 vs a in r6, a * 36 in r4, this in r7; add r1, r5, #684 and
-// ldrh r2, [r1, r6] vs add r2, r7, r4 and ldrh r1, [r0, #172]; add r0, r5, r6 before each strbge/strblt [r0, #702] vs
-// the stores through r2; size 0x21c vs 0x218
 void UnkStruct_02110428::func_ov129_02111ef0(s32 a) {
     if (mUnk_2a0[a].mUnk_14 != 0) {
         mUnk_2a0[a].mUnk_14--;
@@ -481,7 +478,7 @@ void UnkStruct_02110428::func_ov129_02111ef0(s32 a) {
         if (mUnk_2a0[a].mUnk_12 != 0) {
             return;
         }
-        mUnk_2a0[a].mUnk_0c += 0x8000;
+        mUnk_2a0[a].mUnk_0c = mUnk_2a0[a].mUnk_0c + 0x8000;
         mUnk_2a0[a].mUnk_1d = 6;
         if (mUnk_2a0[a].mUnk_21 != 0) {
             func_ov130_021232a8(0x177);

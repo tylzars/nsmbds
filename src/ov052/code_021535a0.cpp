@@ -282,9 +282,6 @@ void UnkStruct_0215ae64::func_ov052_021539c8() {
     mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 - (data_ov052_0215af00[data_ov052_0215c890] << 12);
 }
 
-// non-matching: regs: strh r1, [r6, r0] with add r6, sl, lr, lsl #1 and lsl r0, r7, #1 instead of strh r2, [r1, r0]
-// with add r0, sl, lr, lsl #1 and lsl r1, r7, #1, in each of the four loop nests; loop counters and bases in other
-// registers; 70 words differ (first +0x44)
 void UnkStruct_0215ae64::func_ov052_02153780() {
     s32 a;
     s32 b;
@@ -301,10 +298,9 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
     s32 k;
     for (i = 0; i < a; i++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = p + j * 32;
             s32 v = 0x60a6 + j * 32;
             for (k = 0; k < 3; k++) {
-                q[k] = v + k;
+                (&p[j * 32])[k] = k + v;
             }
         }
         p += 3;
@@ -316,7 +312,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
             u16 *q = p + j * 32;
             s32 v = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
-                q[k] = v + k;
+                (&p[j * 32])[k] = k + v;
             }
         }
         p += 3;
@@ -327,7 +323,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
             u16 *q = p + j * 32;
             s32 v = 0x60a9 + j * 32;
             for (k = 0; k < 3; k++) {
-                q[k] = v + k;
+                (&p[j * 32])[k] = k + v;
             }
         }
         p -= 3;
@@ -339,7 +335,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
             u16 *q = p + j * 32;
             s32 v = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
-                q[k] = v + k;
+                (&p[j * 32])[k] = k + v;
             }
         }
         p -= 3;

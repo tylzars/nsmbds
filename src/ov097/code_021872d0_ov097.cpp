@@ -276,8 +276,6 @@ s32 UnkStruct_02188aac::func_v0() {
     return TRUE;
 }
 
-// non-matching: size: asrs r1, r1, #14 vs asrs r2, r1, #14 at +0xa0; add r1, r0, r1 and rsb r2, r1, #0 vs rsb r1, r0,
-// #0 and sub r2, r1, r2 at +0xa8; sub r2, r1, r0 vs rsb r1, r0, #0 and add r2, r1, r2 at +0xd8; size 0x1ec vs 0x1f0
 BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
     s32 v1 = mUnk_5a0;
     if (v1 == 0) {
@@ -296,12 +294,12 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
             if (v6 < 0) {
                 s32 v8 = v7 >> 14;
                 if (v8 < 0) {
-                    s32 v9 = -v6;
+                    u32 v9 = -v6;
                     mUnk_596 = v9 - v8;
                     mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
                     mUnk_590 = 0x8000 - mUnk_590;
                 } else {
-                    s32 v9 = -v6;
+                    u32 v9 = -v6;
                     mUnk_596 = v9 + v8;
                     mUnk_590 = func_ov010_020f4984(v6, mUnk_596);
                 }

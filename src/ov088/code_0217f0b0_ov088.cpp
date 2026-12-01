@@ -220,8 +220,6 @@ BOOL UnkStruct_021822f4::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs: and r2, r4, #256 and lsr r1, r0, #12 vs and r1, r4, #256 and lsr r0, r0, #12; mov r0, #0 stored
-// to [r6, #1233] and r1 compared by cmp r1, #2 vs mov r1, #0 and r0 compared; 8 words differ (first +0x120)
 s32 UnkStruct_021822f4::func_v0() {
     mUnk_4c4 = 0;
     mUnk_44c.func_0201bd60(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
@@ -255,8 +253,8 @@ s32 UnkStruct_021822f4::func_v0() {
             break;
     }
     mUnk_4c4 = v1 & 0x100;
-    u32 v3 = (v1 & 0x3000) >> 12;
     mUnk_4d1 = 0;
+    u32 v3 = (v1 & 0x3000) >> 12;
     mUnk_4ce = v3;
     switch (v3) {
         case 2:

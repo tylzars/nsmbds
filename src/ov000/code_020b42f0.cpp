@@ -1,8 +1,5 @@
 #include "ov000/code_020b42f0.h"
 
-// non-matching: 0x81 branch second loop m in r5, p in r4, not r4 and r5 (+0x3c8); +0x848 d->mUnk_00 and d->mUnk_04 in
-// r3 and r1, element and 1 - d->mUnk_04 in r3 and r0, not r1, r3, r0, r1; 0x83 branch third loop m in r5 and n in r4,
-// not r4 and r5 (+0x900); 25 words differ (first +0x3c8)
 void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk020b42f0B *d) {
     s32 l;
     s32 i;
@@ -10,6 +7,9 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
     s32 o;
     s32 p;
     s32 e;
+    s32 f;
+    s32 g;
+    s32 h;
 
     if (*a->mUnk_c00 == 0x80) {
         s32 j;
@@ -104,8 +104,8 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         }
         if (b > 0 && d->mUnk_18 != 0) {
             m = d->mUnk_20 - 1;
-            for (p = 0; p < d->mUnk_08; p++) {
-                e = c - p;
+            for (g = 0; g < d->mUnk_08; g++) {
+                e = c - g;
                 if (e < 0) {
                     break;
                 }
@@ -227,7 +227,8 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
             }
             a->mUnk_c0c = a->mUnk_c16 + b + d->mUnk_04 - 1;
             a->mUnk_c0e = a->mUnk_c18 + e;
-            l = d->mUnk_00[n] + (1 - d->mUnk_04) * -3;
+            f = (1 - d->mUnk_04) * -3;
+            l = d->mUnk_00[n] + f;
             for (j = d->mUnk_04 - 1; j >= 0; j--) {
                 if (b + j < 0) {
                     break;
@@ -243,8 +244,8 @@ void UnkStruct_020b42f0::func_ov000_020b42f0(Unk020b42f0A *a, s32 b, s32 c, Unk0
         }
         if (b > 0 && d->mUnk_18 != 0) {
             m = 0;
-            for (n = 0; n < d->mUnk_08; n++) {
-                e = c + n;
+            for (h = 0; h < d->mUnk_08; h++) {
+                e = c + h;
             if (e >= a->mUnk_c1c) {
                     break;
                 }

@@ -190,29 +190,30 @@ UnkStruct_02179398 *func_ov071_0217752c(void) {
 
 UnkStruct_021794b4::~UnkStruct_021794b4() {}
 
-// non-matching: size, frame: addeq r0, r1, #1 and strbeq r0, [r4, #1232] followed by a second beq vs bne after cmp r1,
-// #0 and unpredicated add r0, r1, #1 and strb followed by b; size 0x150 vs 0x154
 BOOL UnkStruct_02177be4::func_ov071_02177644(s32 a) {
     UnkStruct_02039208 v1 = data_ov000_020ca918;
     UnkStruct_020391e8 v2;
     s8 v3 = mUnk_4d0;
     if (v3 != -1) {
-        if (v3 == 0) {
-            mUnk_4d0 = v3 + 1;
-        } else {
-            v2.mUnk_04 = v1.x - mUnk_5c.x;
-            v2.mUnk_08 = v1.y - mUnk_5c.y;
-            func_02043674(&mUnk_9c.mUnk_06, (s16) (func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000), 16, 0x2000,
-                          0x100);
-            if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
-                if (mUnk_3f4.mUnk_b0 != 0) {
-                    mUnk_3f4.func_02018fb8(0, 10, 0, 0x1000, 0);
+        switch (v3) {
+            case 0:
+                mUnk_4d0 = v3 + 1;
+                break;
+            default:
+                v2.mUnk_04 = v1.x - mUnk_5c.x;
+                v2.mUnk_08 = v1.y - mUnk_5c.y;
+                s16 r = func_02043b6c(-v2.mUnk_08, -v2.mUnk_04) - 0x4000;
+                func_02043674(&mUnk_9c.mUnk_06, r, 16, 0x2000, 0x100);
+                if (data_ov000_020ca874 != 0 && (v2.mUnk_04 < 0 ? -v2.mUnk_04 : v2.mUnk_04) < 0x20000) {
+                    if (mUnk_3f4.mUnk_b0 != 0) {
+                        mUnk_3f4.func_02018fb8(0, 10, 0, 0x1000, 0);
+                    }
+                } else {
+                    if (mUnk_3f4.mUnk_b0 != 1) {
+                        mUnk_3f4.func_02018fb8(1, 10, 0, 0x1000, 0);
+                    }
                 }
-            } else {
-                if (mUnk_3f4.mUnk_b0 != 1) {
-                    mUnk_3f4.func_02018fb8(1, 10, 0, 0x1000, 0);
-                }
-            }
+                break;
         }
     }
     return 1;

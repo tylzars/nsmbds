@@ -382,8 +382,6 @@ s32 UnkStruct_0217b918::func_v0() {
     return TRUE;
 }
 
-// non-matching: size: movne r7, #1 vs orrne r0, r7, #1 and andne r7, r0, #255 at the first conditional after the
-// func_ov080_0217be58 call; size 0x1b0 vs 0x1b4
 BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
     s8 v1 = mUnk_413;
     if (v1 == 0) {
@@ -405,7 +403,7 @@ BOOL UnkStruct_0217b918::func_ov080_0217bad0() {
             if (mUnk_40f == 0) {
                 u8 v4 = 0;
                 if (v2 != 0 && func_ov080_0217be58(v2) != 0) {
-                    v4 = v4 | 1;
+                    v4 |= 1;
                 }
                 if (v3 != 0 && func_ov080_0217be58(v3) != 0) {
                     v4 = v4 | 2;

@@ -120,9 +120,6 @@ UnkStruct_0201325c *UnkStruct_0201325c::func_0204d078() {
     return 0;
 }
 
-// non-matching: regs, sched: ldr r1, [sl] before mov fp, r0 with mov r0, sl after it, not mov fp, r0 then mov r0, sl
-// then ldr r1, [r0] (also before mov r4, r0 and mov r6, r0); t in r9 (ands r9, r1, #16; cmp r9, #0), not r6; 14 words
-// differ
 s32 UnkStruct_0201325c::func_v13(u32 a, s32 b) {
     s32 f;
     Unk0204cdbc *r7;
@@ -167,7 +164,8 @@ s32 UnkStruct_0201325c::func_v13(u32 a, s32 b) {
     }
     if (r7 == 0) {
         r7 = (Unk0204cdbc *) func_02045240(-1, (Unk02044cc8 *) b, 32);
-        a = r7->mUnk_04 & 0x10;
+        a = r7->mUnk_04;
+        a &= 0x10;
         if (a != 0) {
             func_02045040((Unk02044cc8 *) r7, 16, 16);
         }

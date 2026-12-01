@@ -30,8 +30,6 @@ s32 UnkStruct_ov123_0218c7c0::func_v6() {
     return TRUE;
 }
 
-// non-matching: regs, sched: ldrb r1 [+0x51c] before ldrb r0 [+0x51a] vs ldrb r1 [+0x51a] before ldrb r0 [+0x51c]; cmp
-// r0, r1 vs cmp r1, r0; add r0, r1, #1 vs add r0, r0, #1; 4 words differ (first +0xe0)
 s32 UnkStruct_ov123_0218c7c0::func_v0() {
     mUnk_522 = mUnk_08 & 0xf;
     mUnk_504 = 0;
@@ -53,7 +51,7 @@ s32 UnkStruct_ov123_0218c7c0::func_v0() {
         mUnk_51c = ((func_0200e6f4() & 0x7fff) * 6) >> 15;
         mUnk_51b = ((func_0200e6f4() & 0x7fff) * 6) >> 15;
         if (mUnk_51a == mUnk_51c) {
-            mUnk_51c = mUnk_51c + 1;
+            mUnk_51c++;
             if (mUnk_51c >= 6) {
                 mUnk_51c = v1;
             }

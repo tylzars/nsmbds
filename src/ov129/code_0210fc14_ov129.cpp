@@ -321,9 +321,9 @@ void UnkStruct_02110428::func_ov129_02110840() {
     (this->*data_ov129_02122628[mUnk_a8c[0].mUnk_11])(0);
 }
 
-// non-matching: size: orr r1, r1, #14336 after bic r1, r1, #16128 vs orr r1, r1, #6144 then orr r1, r1, #8192; size
-// 0x27c vs 0x280
 void UnkStruct_02110428::func_ov129_02110894() {
+    u32 a;
+
     mUnk_a8c[0].mUnk_10 = 1;
     mUnk_a8c[0].mUnk_12 = 0;
     mUnk_a8c[0].mUnk_11 = 0;
@@ -356,7 +356,8 @@ void UnkStruct_02110428::func_ov129_02110894() {
     }
     mUnk_a8c[0].mUnk_08 = 0x4000;
     mUnk_a8c[0].mUnk_0e = 16;
-    reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f00) | 0x1800 | 0x2000;
+    a = (reg_G2_WINOUT & ~0x3f00) | 0x1800;
+    reg_G2_WINOUT = a | 0x2000;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
     data_0208b588 = 4;

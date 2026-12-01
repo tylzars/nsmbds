@@ -9,15 +9,10 @@
 #include "main/code_0201fb30.h"
 #include "main/code_02024f1c.h"
 
-// non-matching: mUnk_1c9 is loaded into r1 and mUnk_1ca into r0 (+0x18c, +0x218), not mUnk_1ca into r1 and mUnk_1c9
-// into r0, with add r0, r1, #1, not add r0, r0, #1; data_ov130_02137bf0 in r6, quotient in r7, table base in r2, not
-// r2, r6, r3
-// (+0x4d0); 12 words differ (first +0x18c)
 s32 UnkStruct_02138d48::func_v6() {
     u8 v1;
     u8 v2;
     u32 v3;
-    s32 v4;
     u16 v7;
     u8 *v5;
     v1 = mUnk_1cd == 3 ? 7 : 5;
@@ -57,7 +52,7 @@ s32 UnkStruct_02138d48::func_v6() {
                     mUnk_1b4 = 0;
                     mUnk_1c4 = mUnk_1c4 + 1;
                     mUnk_1c9 = (func_0200e6f4() >> 18) % v2;
-                    if (mUnk_1c9 == mUnk_1ca) {
+                    if (mUnk_1ca == mUnk_1c9) {
                         mUnk_1c9++;
                         if (mUnk_1c9 == v2) {
                             mUnk_1c9 = 0;
@@ -75,8 +70,8 @@ s32 UnkStruct_02138d48::func_v6() {
             } else if (mUnk_1b4 == mUnk_1b8) {
                 mUnk_1b4 = 0;
                 mUnk_1c9 = (func_0200e6f4() >> 18) % v2;
-                if (mUnk_1c9 == mUnk_1ca) {
-                    mUnk_1c9 = mUnk_1c9 + 1;
+                if (mUnk_1ca == mUnk_1c9) {
+                    mUnk_1c9++;
                     if (mUnk_1c9 == v2) {
                         mUnk_1c9 = 0;
                     }
@@ -159,39 +154,41 @@ s32 UnkStruct_02138d48::func_v6() {
                     mUnk_1c6 = v1;
                 }
                 v5 = &data_ov130_0213acac[mUnk_1c6];
-                if (*v5 == 0) {
-                    *v5 = 1;
-                    func_ov130_021232bc(131);
-                    mUnk_1ac = 90;
-                    mUnk_1a8 = 0;
-                    v4 = mUnk_1cd * 6 + mUnk_1c6;
-                    v3 = (u32) data_ov130_02137bf0 / 10;
-                    v7 = data_ov130_02138d0c[v4];
-                    if (v3 != 0) {
-                        s32 v6 = 0;
-                        do {
-                            if (v7 == data_ov130_02137df8[v6][0]) {
-                                data_ov130_02137df0 = v6;
-                                data_0203d318 = data_ov130_02137df8[v6][0];
-                                func_ov130_02122780();
-                                data_ov130_021395ec = data_ov130_02137df8[v6][0];
-                                data_ov130_02137dec = data_ov130_02137dfa[v6][0];
-                                data_ov130_02137de0 = data_ov130_02137dfc[v6][0];
-                                data_ov130_02137de8 = data_ov130_02137dfe[v6][0];
-                                data_ov130_021395e4 = data_ov130_02137e00[v6][0];
-                                break;
-                            }
-                            v6 = v6 + 1;
-                        } while (v6 < v3);
-                    }
-                    func_ov130_0212ef70(0);
-                    data_ov130_0213acb4 = 0;
-                    func_0201846c(129, 0, 0, 1, 0);
-                    mUnk_1a4 = 0;
-                    mUnk_1b0 = 90;
-                    mUnk_1c5 = 6;
-                } else {
-                    func_ov130_021232bc(130);
+                switch (*v5) {
+                    case 0:
+                        *v5 = 1;
+                        func_ov130_021232bc(131);
+                        mUnk_1ac = 90;
+                        mUnk_1a8 = 0;
+                        v7 = data_ov130_02138d0c[mUnk_1cd * 6 + mUnk_1c6];
+                        v3 = (u32) data_ov130_02137bf0 / 10;
+                        if (v3 != 0) {
+                            s32 v6 = 0;
+                            do {
+                                if (v7 == data_ov130_02137df8[v6][0]) {
+                                    data_ov130_02137df0 = v6;
+                                    data_0203d318 = data_ov130_02137df8[v6][0];
+                                    func_ov130_02122780();
+                                    data_ov130_021395ec = data_ov130_02137df8[v6][0];
+                                    data_ov130_02137dec = data_ov130_02137dfa[v6][0];
+                                    data_ov130_02137de0 = data_ov130_02137dfc[v6][0];
+                                    data_ov130_02137de8 = data_ov130_02137dfe[v6][0];
+                                    data_ov130_021395e4 = data_ov130_02137e00[v6][0];
+                                    break;
+                                }
+                                v6 = v6 + 1;
+                            } while (v6 < v3);
+                        }
+                        func_ov130_0212ef70(0);
+                        data_ov130_0213acb4 = 0;
+                        func_0201846c(129, 0, 0, 1, 0);
+                        mUnk_1a4 = 0;
+                        mUnk_1b0 = 90;
+                        mUnk_1c5 = 6;
+                        break;
+                    default:
+                        func_ov130_021232bc(130);
+                        break;
                 }
             }
             break;

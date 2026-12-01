@@ -68,8 +68,6 @@ void UnkStruct_021388a8::func_ov013_02139004() {
     *(s16 *) ((u8 *) this + 0xa4) = 0;
 }
 
-// non-matching: size: cmp r1, #0 before str r0, [sp, #8], then movgt r1, #0 .. strgt r0, [r4, #1248] predicated, not str r0,
-// [sp, #8] before the cmp and ble 0x78 over unpredicated mov r1, #0 .. str r0, [r4, #1248]; size 0xb8 vs 0xbc
 void UnkStruct_021388a8::func_ov013_02138f48() {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_020205ec();
     UnkStruct_020391e8 v;
@@ -78,12 +76,12 @@ void UnkStruct_021388a8::func_ov013_02138f48() {
     s32 s = data_ov013_0213b678[(mUnk_08 >> 8) & 3];
     v.mUnk_04 = v.mUnk_04 - 0x30000;
     v.mUnk_08 = v.mUnk_08 + s;
-    if (s <= 0) {
-        *(s32 *) ((u8 *) this + 0x4dc) = 0;
-        *(s32 *) ((u8 *) this + 0x4e0) = 0x20000;
-    } else {
+    if (s > 0) {
         *(s32 *) ((u8 *) this + 0x4dc) = 0;
         *(s32 *) ((u8 *) this + 0x4e0) = -0x20000;
+    } else {
+        *(s32 *) ((u8 *) this + 0x4dc) = 0;
+        *(s32 *) ((u8 *) this + 0x4e0) = 0x20000;
     }
     *(s32 *) ((u8 *) this + 0x4d0) = v.mUnk_04;
     *(s32 *) ((u8 *) this + 0x4d4) = v.mUnk_08;

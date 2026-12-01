@@ -383,22 +383,24 @@ UnkStruct_0217f770 *func_ov087_0217eb3c(void) {
     return new UnkStruct_0217f770;
 }
 
-// non-matching: size: addeq r0, r2, #1 and three more conditional ops, then beq, vs bne before add r0, r2, #1 and b
-// after strb r0, [r4, #285]; size 0xa0 vs 0xa4
 BOOL UnkStruct_0217f8b0::func_ov087_0217eba4(s32 a) {
     s8 v1 = mUnk_4e4;
-    if (v1 == -1) {
-    } else if (v1 == 0) {
-        mUnk_4e4 = v1 + 1;
-        mUnk_11d = 1;
-    } else {
-        func_ov087_0217ee2c();
-        s32 v2 = func_020437f4(&mUnk_ec.x, 0x1200, 0x200, 0x1000, 0x10);
-        mUnk_ec.z = mUnk_ec.x;
-        mUnk_ec.y = mUnk_ec.z;
-        if (v2 == 0) {
-            func_ov087_0217eee0(data_ov087_0217f88c, 0);
-            return TRUE;
+    if (v1 != -1) {
+        switch (v1) {
+            case 0:
+                mUnk_4e4 = v1 + 1;
+                mUnk_11d = 1;
+                break;
+            default:
+                func_ov087_0217ee2c();
+                s32 v2 = func_020437f4(&mUnk_ec.x, 0x1200, 0x200, 0x1000, 0x10);
+                mUnk_ec.z = mUnk_ec.x;
+                mUnk_ec.y = mUnk_ec.z;
+                if (v2 == 0) {
+                    func_ov087_0217eee0(data_ov087_0217f88c, 0);
+                    return TRUE;
+                }
+                break;
         }
     }
     return TRUE;

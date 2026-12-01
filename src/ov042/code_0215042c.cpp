@@ -382,9 +382,6 @@ BOOL UnkStruct_021526e0::func_ov042_02150f18() {
     return 1;
 }
 
-// non-matching: regs, sched: ldr r1, [r4, #1520] with orr r1 and add r0, r4, r0 before str r0, [sp] vs ldr r0, [r4,
-// #1520] with orr r0 and add r3, r4, r1; mov r1, r4, add r0, r4, #464, add r2, r4, r2, add r3, r4, #1520 vs add r2, r4,
-// r0, mov r1, r4, add r3, r4, #1520, add r0, r4, #464; 16 words differ (first +0xf4)
 BOOL UnkStruct_021526e0::func_ov042_02151358() {
     s32 s = mUnk_629;
     if (s == 0) {
@@ -409,9 +406,9 @@ BOOL UnkStruct_021526e0::func_ov042_02151358() {
         mUnk_120.mUnk_14.mUnk_08 = 0x6000;
         mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
     } else if (mUnk_627 == 0) {
-        mUnk_5f0 = mUnk_5f0 | 0xc0000000;
-        mUnk_5fc = mUnk_5fc | 0xc0000000;
-        mUnk_608 = mUnk_608 | 0xc0000000;
+        mUnk_5f0 |= 0xc0000000;
+        mUnk_5fc |= 0xc0000000;
+        mUnk_608 |= 0xc0000000;
         ((UnkStruct_020a6c28 *) &mUnk_1d0)
             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) &mUnk_5fc, (Unk020abcfcB *) &mUnk_5f0,
                                   (Unk020abcfcB *) &mUnk_608, 0);

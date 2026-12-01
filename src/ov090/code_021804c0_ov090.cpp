@@ -78,9 +78,6 @@ BOOL UnkStruct_02184eec::func_v20() {
     return TRUE;
 }
 
-// non-matching: frame, regs, order: add r4, r5, #1012 at +0x88 before mov r1, #253952 vs after it; mov r2, #0 before
-// strh r0, [r4, #78] vs after ldrh r3, [r4, #78]; mov r1, r5 before orr r3, r3, #3072 vs after the str r2, [sp, #16];
-// str r2, [r5, #1756] before mov r0, r5 vs after it; 21 words differ (first +0x88)
 s32 UnkStruct_02184eec::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
@@ -113,7 +110,7 @@ s32 UnkStruct_02184eec::func_v0() {
     mUnk_6d4.mUnk_04 = 0;
     mUnk_6d4.mUnk_08 = 0x32000;
     func_ov090_02180bf4(0);
-    v3[0].func_0201c080();
+    mUnk_3f4[0].func_0201c080();
     v3[1].func_0201c080();
     v3[2].func_0201c080();
     mUnk_6e4 = 0;

@@ -520,8 +520,6 @@ void UnkStruct_021891cc::func_ov100_021868d0() {
     mUnk_4a2 = 1;
 }
 
-// non-matching: size: rsb r3, r3, #4096 after the orr vs mov lr, #4096 before the smull and sub r3, lr, r3 after the
-// orr; size 0xe0 vs 0xe4
 void UnkStruct_021891cc::func_ov100_021868f8() {
     if (mUnk_4a2 == 1) {
         s16 v1 = mUnk_498;
@@ -537,7 +535,8 @@ void UnkStruct_021891cc::func_ov100_021868f8() {
             u16 v4 = mUnk_49a + 0x1000;
             mUnk_49a = v4;
             s32 v6 = MUL_FIXED12_ROUNDED(v2, data_02080304[(v4 >> 4) * 2 + 1]);
-            v3 = 0x1000 - v6;
+            v3 = 0x1000;
+            v3 -= v6;
         }
         mUnk_498 = v2;
         mUnk_496 = v3;

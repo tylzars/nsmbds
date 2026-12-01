@@ -2,12 +2,8 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: the data_ov000_020cacec and data_ov000_020cace4 address loads use r2 and r3, not r3 and r2; the 0x1000
-// in r7 and the data_ov000_020cac6c and data_ov000_020cad58 addresses in r6 and r5, not r6, r5 and r3; the mUnk_6b8
-// loop zero in r6, not r3; k in r6 and m in r5, not r3 and r6; 55 words differ (first +0xf0)
 u32 Unk020bbbdcA::func_ov000_020bb6f0() {
     u16 i;
-    u16 k;
     u16 j;
     u8 m;
     u8 n;
@@ -61,29 +57,29 @@ u32 Unk020bbbdcA::func_ov000_020bb6f0() {
     data_ov000_020cad38 = NULL;
     data_ov000_020cad54 = 0;
     data_ov000_020cad2c = 0;
-    q = mUnk_6b8;
     for (j = 0; j < 64; j++) {
-        q[j].mUnk_00 = 0;
-        q[j].mUnk_02 = 0;
-        q[j].mUnk_04 = 0;
+        q = &mUnk_6b8[j];
+        q->mUnk_00 = 0;
+        q->mUnk_02 = 0;
+        q->mUnk_04 = 0;
     }
     mUnk_8b8 = 0;
-    for (k = 0; k < 16; k++) {
-        *((u8 *) this + k * 0x304 + 0x7b24) = 0;
+    for (i = 0; i < 16; i++) {
+        *((u8 *) this + i * 0x304 + 0x7b24) = 0;
         for (m = 0; m < 4; m++) {
-            *((u8 *) this + k * 0x304 + m * 0xc0 + 0x78e1) = 0;
-            *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + 0x782c) = 0;
-            *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + 0x7830) = 0;
-            *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + 0x7834) = 0;
-            *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + 0x7838) = 0;
+            *((u8 *) this + i * 0x304 + m * 0xc0 + 0x78e1) = 0;
+            *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + 0x782c) = 0;
+            *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + 0x7830) = 0;
+            *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + 0x7834) = 0;
+            *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + 0x7838) = 0;
             for (n = 0; n < 8; n++) {
-                *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + n * 20 + 0x7840) = 0;
-                *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + n * 20 + 0x7844) = 0;
-                *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + n * 20 + 0x7848) = 0;
-                *(s32 *) ((u8 *) this + k * 0x304 + m * 0xc0 + n * 20 + 0x784c) = 0;
+                *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x7840) = 0;
+                *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x7844) = 0;
+                *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x7848) = 0;
+                *(s32 *) ((u8 *) this + i * 0x304 + m * 0xc0 + n * 20 + 0x784c) = 0;
             }
         }
-        data_ov000_020cae98[k] = 0xffff;
+        data_ov000_020cae98[i] = 0xffff;
     }
     data_ov000_020cac74 = 0;
     mUnk_a8cc = 0;

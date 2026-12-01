@@ -236,8 +236,13 @@ s32 UnkStruct_0211baac::func_v6() {
     return 1;
 }
 
-// non-matching: size, frame: this in r7 and i in r6 vs this in sl and i in r9; ldrb r9, [r5, r6, lsl #2] loaded once
-// and reused by cmp r9, #0 at +0x104 vs ldrb r0, [r5, r9, lsl #2] before each cmp r0, #0; size 0x258 vs 0x264
+static inline BOOL func_ov129_02114414_inline(u32 n) {
+    if (data_0208b4c8[n].mUnk_00 != 0 && data_0208b4c8[n].mUnk_01 != 0) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void UnkStruct_0211baac::func_ov129_02114414() {
     if (mUnk_2c18 == 0) {
         return;
@@ -249,7 +254,7 @@ void UnkStruct_0211baac::func_ov129_02114414() {
                 mUnk_2c1c[i] = 0;
                 continue;
             }
-            BOOL v10 = data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[i].mUnk_01 != 0;
+            BOOL v10 = func_ov129_02114414_inline(i);
             if (v10 != 0) {
                 mUnk_29f8[i].mUnk_0 = data_0208b4c8[i].mUnk_02;
                 mUnk_2a08[i].mUnk_0 = mUnk_29f8[i].mUnk_0;

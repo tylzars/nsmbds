@@ -395,8 +395,6 @@ void UnkStruct_0210d70c::func_ov129_0210f834() {
     }
 }
 
-// non-matching: size: ldr r1, [pc, #24] and ldr r0, [pc, #12] with str r1, [sp] before str r0, [sp, #12] vs one ldr r0,
-// [pc, #12] feeding str r0, [sp, #12] then str r0, [sp]; size 0x14c vs 0x144
 void UnkStruct_0210d70c::func_ov129_0210f99c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
     if (mUnk_4d == 1) {
         return;

@@ -65,10 +65,6 @@ BOOL UnkStruct_ov056_021726c0::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs, order: mov r0, #0 before str r0, [r4, #1188] vs mov r2, #0 before str r2, [r4, #1188], with mov
-// r1, #57344 vs mov r0, #57344, mov r2, #40 vs mov r1, #40 and add r2, r4, #1280 vs add r3, r4, #1280; the last else
-// has strh r0, [r2, #116] before ldrb r3, [r4, #701] vs strh r2, [r3, #116] after lsl r1, r1, #1; 39 words differ
-// (first +0x118)
 s32 UnkStruct_ov056_021726c0::func_v0() {
     if (mUnk_0c == 0x44) {
         mUnk_58e = 0;
@@ -122,9 +118,10 @@ s32 UnkStruct_ov056_021726c0::func_v0() {
     } else if (mUnk_58e == 1) {
         func_ov056_02173a4c(&data_ov056_02175954);
     } else {
+        s16 a = data_ov056_02175294[mUnk_2bd];
         mUnk_570.mUnk_04 = 0;
         mUnk_570.mUnk_06 = 0x4000;
-        mUnk_570.mUnk_08 = data_ov056_02175294[mUnk_2bd];
+        mUnk_570.mUnk_08 = a;
         func_ov056_02173a4c(&data_ov056_0217594c);
     }
     return TRUE;
