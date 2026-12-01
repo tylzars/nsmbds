@@ -9,7 +9,7 @@
 #include "main/code_0201fb30.h"
 #include "main/code_02021d78.h"
 #include "main/code_0202509c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 extern Unk02020608Fn1 data_ov010_021282f0;
 extern Unk02020608Fn1 data_ov010_02127dd8;

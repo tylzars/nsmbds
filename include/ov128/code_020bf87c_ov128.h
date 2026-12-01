@@ -8,7 +8,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02021108.h"
 #include "main/code_020018ec.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 void func_ov128_020bf87c(void);
 void func_ov128_020bf984(void);

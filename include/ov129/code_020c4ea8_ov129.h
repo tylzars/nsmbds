@@ -10,7 +10,7 @@
 #include "main/code_0202509c.h"
 #include "code_01ffc9dc.h"
 #include "code_01ffc968.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 
 extern s32 data_ov129_021189a4;

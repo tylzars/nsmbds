@@ -7,7 +7,7 @@
 #include "ov000/code_020a25ac.h"
 #include "main/code_02013c00.h"
 #include "code_01ffc3d8.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "main/code_02012638.h"
 
 extern Unk021330a4Fn data_ov020_02133020;

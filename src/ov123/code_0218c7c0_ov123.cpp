@@ -16,7 +16,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_ov123_0218c7c0::~UnkStruct_ov123_0218c7c0() {}
 
 void UnkStruct_ov123_0218c7c0::func_v68() {
-    mUnk_3f4.func_020196dc(8, (Unk020196dc *) &mUnk_4c0);
+    mUnk_3f4.func_020196dc(8, &mUnk_4c0);
 }
 
 s32 UnkStruct_ov123_0218c7c0::func_v6() {

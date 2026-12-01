@@ -251,11 +251,11 @@ s32 UnkStruct_021087ac::func_v9() {
     }
     UnkStruct_02039208 v3(0, 0, -4088);
     if (func_ov129_0210d2e4(data_020887f0) != 0) {
-        func_02045808((Unk02039208 *) &v3, 0x2000);
-        func_02045760((Unk02039208 *) &v3, 0x1000);
+        func_02045808((UnkStruct_02039208 *) &v3, 0x2000);
+        func_02045760((UnkStruct_02039208 *) &v3, 0x1000);
     } else {
-        func_02045808((Unk02039208 *) &v3, -0x2000);
-        func_02045760((Unk02039208 *) &v3, -0x1000);
+        func_02045808((UnkStruct_02039208 *) &v3, -0x2000);
+        func_02045760((UnkStruct_02039208 *) &v3, -0x1000);
     }
     func_020580c4(0, (s16) v3.x, (s16) v3.y, (s16) v3.z);
     NNS_G3dGlbLightColor(0, 0x7fff);

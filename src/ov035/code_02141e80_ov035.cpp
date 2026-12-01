@@ -346,7 +346,7 @@ s32 UnkStruct_02143b04::func_v9() {
         mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag & ~4;
     }
     mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
-    mUnk_3f4.func_020196dc(1, (Unk020196dc *) &mUnk_4a4);
+    mUnk_3f4.func_020196dc(1, &mUnk_4a4);
     VEC_Subtract((Vec3 *) &mUnk_4a4.x, (Vec3 *) &mUnk_5c.x, (Vec3 *) &mUnk_4a4.x);
     return TRUE;
 }

@@ -71,9 +71,9 @@ BOOL UnkStruct_02133a9c::func_ov016_02132454() {
     b.y = t->y;
     b.z = t->z;
     UnkStruct_02039208 d =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&a, (Vec3 *) &b.x);
+        func_02045bdc(&a, (Vec3 *) &b.x);
     UnkStruct_02039208 c =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&d, (Vec3 *) &mUnk_8fc.x);
+        func_02045b90(&d, (Vec3 *) &mUnk_8fc.x);
     c.z = 0;
     u8 r = func_ov000_0209acd4(this, &mUnk_5c);
     if (mUnk_2bd == r) {

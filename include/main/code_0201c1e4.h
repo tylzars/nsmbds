@@ -4,9 +4,8 @@
 #include "main/code_0200a234.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0201cd7c.h"
-#include "code_020459ac.h"
-#include "code_02043380.h"
-struct Unk020391e8;
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_02043380.h"
 
 struct Unk0201c1e4A {
     /* 00 */ s32 mUnk_00;

@@ -57,12 +57,12 @@ void func_ov129_020c3820() {
 
 void func_ov129_020c36b4() {
     UnkStruct_02039208 v1(0, 0, -4088);
-    func_02045808((Unk02039208 *) &v1, -8192);
-    func_02045760((Unk02039208 *) &v1, -12288);
+    func_02045808((UnkStruct_02039208 *) &v1, -8192);
+    func_02045760((UnkStruct_02039208 *) &v1, -12288);
     reg_G3_LIGHT_VECTOR =
         ((s16) v1.x >> 3 & 0x3ff) | ((s16) v1.y >> 3 & 0x3ff) << 10 | ((s16) v1.z >> 3 & 0x3ff) << 20;
     UnkStruct_02039208 v2(0, 0, -4088);
-    func_02045808((Unk02039208 *) &v2, -8192);
+    func_02045808((UnkStruct_02039208 *) &v2, -8192);
     reg_G3_LIGHT_VECTOR = ((s16) v2.x >> 3 & 0x3ff) | ((s16) v2.y >> 3 & 0x3ff) << 10 |
                           ((s16) v2.z >> 3 & 0x3ff) << 20 | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x7fff;

@@ -66,7 +66,7 @@ void UnkStruct_021284e8::func_v42(BOOL a) {
                 v12.mRows[3].y = 0;
                 v12.mRows[3].x = 0;
                 MTX_MultVec43((Vec3 *) &v11.x, &v12, (Vec3 *) &v11.x);
-                func_02045abc((Unk02039208 *) &v11, 0x249);
+                func_02045abc((UnkStruct_02039208 *) &v11, 0x249);
                 VEC_Add((Vec3 *) ((u8 *) &v10 + 4), (Vec3 *) &v11.x, (Vec3 *) ((u8 *) &v10 + 4));
                 v1->mUnk_a88 = func_020227bc(v1->mUnk_a88, 0x85, v10.x, v10.y, v10.z, 0);
             } else {

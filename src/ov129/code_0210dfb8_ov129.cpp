@@ -92,8 +92,8 @@ void UnkStruct_0210d5cc::func_ov129_0210dfb8() {
                     s32 t = mUnk_1bc[f].mUnk_04.mUnk_08 - e;
                     h.mUnk_04 = mUnk_1bc[f].mUnk_04.mUnk_04 - d;
                     h.mUnk_08 = t;
-                    if (func_02045cd0((Unk020391e8 *) &h)) {
-                        func_02045f14((Unk020391e8 *) &h, g);
+                    if (func_02045cd0((UnkStruct_020391e8 *) &h)) {
+                        func_02045f14((UnkStruct_020391e8 *) &h, g);
                     }
                     UnkStruct_020391e8 k;
                     k.mUnk_04 = d;

@@ -1,6 +1,6 @@
 #include "itcm/code_01ffd0b0.h"
 #include "code_01ff825c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
 

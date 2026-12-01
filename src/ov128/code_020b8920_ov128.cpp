@@ -473,9 +473,6 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
 void UnkStruct_020bb3b4::func_ov128_020b9850() {
     u32 a;
     Unk02044280 b;
-    Unk02044280 c;
-    Unk02044280 d;
-    Unk02044280 e;
     u16 f = data_02087652[data_02087634].mUnk_00;
     if ((f & 0x40) || (f & 0x80) || (f & 0x20) || (f & 0x10)) {
         func_ov130_021232bc(9);
@@ -487,9 +484,9 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
     if (func_02021514(&a) && mUnk_2506 < 0) {
         b.mUnk_0 = data_0208b4c8[a].mUnk_02;
         b.mUnk_2 = data_0208b4c8[a].mUnk_03;
-        func_02044280(&c, &b, &mUnk_24f4);
-        func_02044280(&d, &b, &mUnk_24f8);
-        func_02044280(&e, &b, &mUnk_24fc);
+        Unk02044280 c = func_02044280(&b, &mUnk_24f4);
+        Unk02044280 d = func_02044280(&b, &mUnk_24f8);
+        Unk02044280 e = func_02044280(&b, &mUnk_24fc);
         if (func_ov128_020b9850_inline(c.mUnk_0) < 96 && func_ov128_020b9850_inline(c.mUnk_2) < 24) {
             func_ov130_021232bc(30);
             mUnk_2506 = 0;

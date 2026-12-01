@@ -440,10 +440,10 @@ void UnkStruct_020b7260::func_ov127_0209c6d8() {
     e.mUnk_04 = 0;
     e.mUnk_08 = 0xc0;
     for (i = 0; i < 32; i++) {
-        UnkStruct_020030d8 f = ((UnkStruct_020030d8(*)(UnkStruct_020030d8 *, s32 *)) func_02045ff4)(&d, &c.mUnk_04);
-        ((void (*)(UnkStruct_020030d8 *, s32)) func_02045c28)(&a, 0x800);
-        ((void (*)(UnkStruct_020030d8 *, s32)) func_02045c28)(&c, 0x800);
-        UnkStruct_020030d8 g = ((UnkStruct_020030d8(*)(UnkStruct_020030d8 *, s32 *)) func_02045ff4)(&b, &a.mUnk_04);
+        UnkStruct_020030d8 f = func_02045ff4(&d, &c.mUnk_04);
+        func_02045c28(&a, 0x800);
+        func_02045c28(&c, 0x800);
+        UnkStruct_020030d8 g = func_02045ff4(&b, &a.mUnk_04);
         u32 h = func_020442b0((u32 *) data_0208b5e8) & 0x7fffffff;
         func_ov127_0209cd2c(0, ((s32) ((h >> 19) * 60) >> 12) + 90, &f, &g, &e, 0);
     }

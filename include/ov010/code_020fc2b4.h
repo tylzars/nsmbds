@@ -13,7 +13,7 @@
 #include "main/code_02013c00.h"
 #include "code_0204de10.h"
 #include "code_0204430c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 struct Unk02122c94A {
     /* 00 */ u8 pad_00[0x34];

@@ -191,7 +191,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d25b8() {
         a.y = mUnk_568 - mUnk_5c.y;
         a.z = 0;
         a = ((UnkStruct_020986e0 *) this)->func_ov000_02098814(a);
-        func_02045abc((Unk02039208 *) &a, 0x4000);
+        func_02045abc((UnkStruct_02039208 *) &a, 0x4000);
         mUnk_cc.x = a.x;
         mUnk_cc.y = a.y;
         mUnk_cc.z = 0;

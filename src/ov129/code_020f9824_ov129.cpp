@@ -3,7 +3,7 @@
 #include "ov129/code_020e7774_ov129.h"
 #include "main/code_0200e73c.h"
 #include "main/code_0202509c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02055adc.h"
 
 
@@ -63,7 +63,7 @@ void UnkStruct_020f994c::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     } else {
-        func_02043f10((Unk020391e8 *) &mUnk_04, (Unk020391e8 *) &mUnk_24, 2048, 4096);
+        func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
     }
 }
 
@@ -123,7 +123,7 @@ void UnkStruct_020f9914::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     } else {
-        func_02043f10((Unk020391e8 *) &mUnk_04, (Unk020391e8 *) &mUnk_24, 2048, 4096);
+        func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
     }
 }
 

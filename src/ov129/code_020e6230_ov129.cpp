@@ -7,7 +7,7 @@
 #include "main/code_02021108.h"
 #include "main/code_02021d78.h"
 #include "main/unk_types.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 #include "code_020580c4.h"
 #include "code_0205803c.h"
@@ -41,13 +41,13 @@ s32 UnkStruct_020e561c::func_v9() {
 
 void func_ov129_020e6324(void) {
     UnkStruct_02039208 v1(0, 0, -4088);
-    func_02045808((Unk02039208 *) &v1, 0);
-    func_02045760((Unk02039208 *) &v1, 12288);
+    func_02045808((UnkStruct_02039208 *) &v1, 0);
+    func_02045760((UnkStruct_02039208 *) &v1, 12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
     UnkStruct_02039208 v2(0, 0, -4088);
-    func_02045808((Unk02039208 *) &v2, 0);
-    func_02045760((Unk02039208 *) &v2, 12288);
+    func_02045808((UnkStruct_02039208 *) &v2, 0);
+    func_02045760((UnkStruct_02039208 *) &v2, 12288);
     NNS_G3dGlbLightColor(1, 0x7fff);
     func_020580c4(1, (s16) v2.x, (s16) v2.y, (s16) v2.z);
 }
@@ -398,7 +398,7 @@ void UnkStruct_020e7368::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
-    func_02043f10((Unk020391e8 *) &mUnk_04, (Unk020391e8 *) &mUnk_24, 2048, 4096);
+    func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
 }
 
 void UnkStruct_020e7368::func_v3(UnkStruct_020391e8 *a, s16 b) {
@@ -460,7 +460,7 @@ void UnkStruct_020e7330::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
-    func_02043f10((Unk020391e8 *) &mUnk_04, (Unk020391e8 *) &mUnk_24, 2048, 4096);
+    func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
 }
 
 void UnkStruct_020e7330::func_v3(UnkStruct_020391e8 *a, s16 b) {

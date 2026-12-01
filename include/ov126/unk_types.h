@@ -9,7 +9,7 @@
 #include "main/code_02012638.h"
 #include "main/code_02021108.h"
 #include "main/unk_types.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 #include "code_0204baf0.h"
 
 class UnkStruct_0209a8c0;

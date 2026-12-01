@@ -503,7 +503,7 @@ void UnkStruct_020bfee8::func_ov128_020be278() {
     func_02043464(&mUnk_08.mUnk_04, mUnk_14.mUnk_04, mUnk_20.mUnk_04);
     func_02043464(&mUnk_08.mUnk_08, mUnk_14.mUnk_08, mUnk_20.mUnk_08);
     UnkStruct_020391e8 a =
-        ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(&mUnk_14, &mUnk_08.mUnk_04);
+        func_02045fb8(&mUnk_14, &mUnk_08.mUnk_04);
     if (a.mUnk_04 == 0 && a.mUnk_08 == 0) {
         if (func_0204354c(&mUnk_2c, 0, 1) != 0) {
             func_ov130_021232a8(0x10d);

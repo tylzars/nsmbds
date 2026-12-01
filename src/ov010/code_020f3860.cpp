@@ -209,7 +209,7 @@ BOOL UnkStruct_020ea010::func_ov010_020f3fc0(s32 b, UnkStruct_020391e8 *c, UnkSt
     if (v1 != 0 && d->mUnk_04 != 0 && (v1 ^ d->mUnk_04) >= 0) {
         return 0;
     }
-    UnkStruct_020391e8 v2 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(d, &c->mUnk_04);
+    UnkStruct_020391e8 v2 = func_02045fb8(d, &c->mUnk_04);
     if (v2.mUnk_04 != 0) {
         s32 v3 = func_01ffc9c0(v2.mUnk_08, v2.mUnk_04);
         s32 v4 = d->mUnk_08 - MUL_FIXED12_ROUNDED(v3, d->mUnk_04);
@@ -244,7 +244,7 @@ static inline s32 func_ov010_020f40d0_inline(UnkStruct_020391e8 *e) {
 BOOL UnkStruct_020ea010::func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d, UnkStruct_020391e8 *e,
                                              UnkStruct_020391e8 *f) {
     UnkStruct_020391e8 v1;
-    UnkStruct_020391e8 v2 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(e, &d->mUnk_04);
+    UnkStruct_020391e8 v2 = func_02045fb8(e, &d->mUnk_04);
     s32 a;
     if (v2.mUnk_04 != 0) {
         s32 v3 = func_01ffc9c0(v2.mUnk_08, v2.mUnk_04);

@@ -8,7 +8,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_ov056_021726c0::~UnkStruct_ov056_021726c0() {}
 
 void UnkStruct_ov056_021726c0::func_v68() {
-    mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_550);
+    mUnk_3f4.func_020196dc(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;
     mUnk_560.z = mUnk_550.z;

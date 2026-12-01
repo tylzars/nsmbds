@@ -7,7 +7,7 @@
 #include "main/code_0200a234.h"
 #include "code_01ffc918.h"
 #include "code_01ffc9dc.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 
 void func_ov129_020bd4d8(s32 a);

@@ -4,7 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "code_01ffe660.h"
 #include "code_0204430c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
@@ -21,7 +21,7 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 UnkStruct_02178464::~UnkStruct_02178464() {}
 
 void UnkStruct_02178464::func_v68() {
-    mUnk_3f4.func_020196dc(5, (Unk020196dc *) &mUnk_6c4);
+    mUnk_3f4.func_020196dc(5, &mUnk_6c4);
     if (mUnk_6f8 != 0) {
         UnkStruct_02039208 v1 = mUnk_6c4;
         s32 v3 = v1.y + mUnk_6d8;

@@ -5,8 +5,8 @@
 #include "main/code_0201b518.h"
 #include "main/code_0202509c.h"
 #include "main/code_02021108.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 
 void UnkStruct_020f0ae8::func_ov129_020f3f1c() {
     for (s32 i = 0; i < 48; i++) {

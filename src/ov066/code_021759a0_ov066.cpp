@@ -449,7 +449,7 @@ s32 UnkStruct_02178b04::func_v9() {
             mUnk_3f4[1].mUnk_04.mFlag = mUnk_3f4[1].mUnk_04.mFlag & ~4;
         }
         mUnk_3f4[1].func_v3((Vec3 *) &mUnk_35c.x);
-        mUnk_3f4[1].func_020196dc(4, (Unk020196dc *) &mUnk_59c);
+        mUnk_3f4[1].func_020196dc(4, &mUnk_59c);
     }
     return TRUE;
 }

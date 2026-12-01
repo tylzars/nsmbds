@@ -27,12 +27,6 @@ extern s8 data_ov010_02129480[3];
 
 extern UnkStruct_020a4820 data_ov010_021294ac;
 
-class UnkStruct_0201d9b8B : public UnkStruct_0201d9b8 {
-public:
-    UnkStruct_0201d9b8B();
-    ~UnkStruct_0201d9b8B();
-};
-
 class UnkStruct_020e683c;
 extern UnkStruct_020e683c *data_ov010_0212a420;
 

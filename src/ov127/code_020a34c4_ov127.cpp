@@ -221,8 +221,8 @@ void UnkStruct_020a4bb0::func_ov127_020a3cdc() {
 
 void UnkStruct_020a4bb0::func_ov127_020a3e3c() {
     UnkStruct_02039208 t =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_18, (Vec3 *) &mUnk_04.x);
-    if (func_020458b0((Unk02039208 *) &t) != 0) {
+        func_02045b90(&mUnk_18, (Vec3 *) &mUnk_04.x);
+    if (func_020458b0((UnkStruct_02039208 *) &t) != 0) {
         mUnk_28.x = t.x;
         mUnk_28.y = t.y;
         mUnk_28.z = t.z;

@@ -13,7 +13,7 @@
 #include "main/code_020a0edc.h"
 #include "code_01ffef50.h"
 #include "autoload_2/code_0204c568.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02061d7c.h"
 
 class UnkStruct_021291d0;

@@ -12,9 +12,9 @@
 #include "main/code_020018ec.h"
 #include "main/unk_types.h"
 #include "code_02063894.h"
-#include "code_02043fe0.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043fe0.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 
 UnkStruct_02138da0 data_ov130_0213acb8;
 
@@ -109,10 +109,7 @@ s32 UnkStruct_02138de4::func_v6() {
             for (s32 v1 = 0; v1 < 4; v1++) {
                 mUnk_68[v1].func_ov130_021301c0();
             }
-            Unk020391e8 v2;
-            func_02045fb8(&v2, (Unk020391e8 *) &mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mUnk_04);
-            s32 v3 = func_02045dbc(&v2) == 0;
-            v2.mUnk_00 = data_020391e8;
+            s32 v3 = func_02045dbc(&func_02045fb8((UnkStruct_020391e8 *) &mUnk_68[3].mUnk_00, &mUnk_68[3].mUnk_0c.mUnk_04)) == 0;
             if (v3 != 0) {
                 mUnk_88c.mUnk_58 = 1;
                 mUnk_8ec.mUnk_4c = 1;
@@ -123,7 +120,7 @@ s32 UnkStruct_02138de4::func_v6() {
         case 1:
             mUnk_88c.func_v2();
             mUnk_8ec.func_v2();
-            func_02043fe0((Unk02043fe0 *) &mUnk_f8, (Unk02043fe0 *) &mUnk_104, 0x400, 0x20000, 0x800);
+            func_02043fe0((UnkStruct_020391e8 *) &mUnk_f8, (UnkStruct_020391e8 *) &mUnk_104, 0x400, 0x20000, 0x800);
             if ((!func_ov130_02131120_inline_b(mUnk_88c.mUnk_3c)) == 1 &&
                 (!func_ov130_02131120_inline_b(mUnk_8ec.mUnk_3c)) == 1 && mUnk_f8.mUnk_04 == mUnk_104.mUnk_04) {
                 mUnk_64 = 2;

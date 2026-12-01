@@ -7,7 +7,7 @@
 #include "ov000/code_020af0cc.h"
 #include "main/code_0200ce10.h"
 #include "main/code_0201e64c.h"
-#include "code_01fff93c.h"
+#include "itcm/code_01fff93c.h"
 #include "code_01ffef50.h"
 #include "autoload_2/code_0204c568.h"
 

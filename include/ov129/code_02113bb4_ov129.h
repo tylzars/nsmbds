@@ -12,7 +12,7 @@
 #include "main/code_02021108.h"
 #include "main/code_0202509c.h"
 #include "main/unk_types.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"

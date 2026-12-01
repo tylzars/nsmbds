@@ -11,10 +11,10 @@
 #include "main/code_02021108.h"
 #include "main/code_02013c00.h"
 #include "code_01ffc968.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02059220.h"
 #include "code_0204430c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_0205a70c.h"
 

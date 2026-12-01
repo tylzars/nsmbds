@@ -9,8 +9,8 @@
 #include "code_01ffe660.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_0205a094.h"
 #include "ov082/unk_types.h"
 #include "ov011/code_0212b160.h"
@@ -51,7 +51,7 @@ BOOL UnkStruct_0217b93c::func_v23() {
 
 void UnkStruct_0217b93c::func_v42() {
     UnkStruct_02039208 v1;
-    v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+    v1 = func_02045bdc(&mUnk_5c, &mUnk_8c);
     if (mUnk_ec.x < 0xc00) {
         func_02022220(v1);
     } else {

@@ -10,7 +10,7 @@
 #include "main/code_0202509c.h"
 #include "main/code_02018fb8.h"
 #include "code_0204430c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_01ffbcac.h"
 #include "code_01ffef50.h"
 #include "ov081/unk_types.h"

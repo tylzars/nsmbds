@@ -22,7 +22,7 @@ void func_ov000_020a3b24(u32 a) {
     }
     Unk020c2544 *b = &data_ov000_020c2544[a];
     UnkStruct_02039208 v1(b->mUnk_00, b->mUnk_02, b->mUnk_04);
-    ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&v1);
+    func_02045908(&v1);
     func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
     NNS_G3dGlbLightColor(0, b->mUnk_06);
     func_ov000_020a3c40(0, &UnkStruct_02039208(v1.x, v1.y, v1.z));
@@ -34,7 +34,7 @@ void func_ov000_020a3b24(u32 a) {
 }
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b) {
-    ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(b);
+    func_02045908(b);
     data_ov000_020caa84[a].x = b->x;
     data_ov000_020caa84[a].y = b->y;
     data_ov000_020caa84[a].z = b->z;

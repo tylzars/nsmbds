@@ -9,7 +9,7 @@
 #include "ov129/code_020bf864_ov129.h"
 #include "ov129/code_020c970c_ov129.h"
 #include "main/code_0200a234.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 class UnkStruct_020e42a4 : public UnkStruct_020bf8a4 {
 public:

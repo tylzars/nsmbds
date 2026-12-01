@@ -1,10 +1,7 @@
 #include "main/code_02018fb8.h"
+#include "main/code_0200a234.h"
 
-UnkStruct_02019c18::~UnkStruct_02019c18() {
-    mUnk_40.mUnk_00 = data_020391e8;
-    mUnk_34.mUnk_00 = data_020391e8;
-    mUnk_28.mUnk_00 = data_020391e8;
-}
+UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
 UnkStruct_02019bc8::UnkStruct_02019bc8() {
 }
@@ -167,7 +164,7 @@ BOOL UnkStruct_02019948::func_0201972c(s32 a, MtxFx43 *b) {
     return func_02019740(&mUnk_58->mNodeInfo, a, b);
 }
 
-BOOL UnkStruct_02019948::func_020196dc(s32 a, Unk020196dc *b) {
+BOOL UnkStruct_02019948::func_020196dc(s32 a, UnkStruct_02039208 *b) {
     MtxFx43 m;
     if (func_02019740(&mUnk_58->mNodeInfo, a, &m) == 0) {
         return 0;
@@ -175,9 +172,9 @@ BOOL UnkStruct_02019948::func_020196dc(s32 a, Unk020196dc *b) {
     s32 z = m.mRows[3].z;
     s32 y = m.mRows[3].y;
     s32 x = m.mRows[3].x;
-    b->mUnk_04 = x;
-    b->mUnk_08 = y;
-    b->mUnk_0c = z;
+    b->x = x;
+    b->y = y;
+    b->z = z;
     return 1;
 }
 

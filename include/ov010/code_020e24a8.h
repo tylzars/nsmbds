@@ -44,4 +44,4 @@ extern s32 data_ov010_02121930[][2];
 extern s32 data_ov010_02121958[][2];
 extern s32 data_ov010_02121980[][2];
 extern UnkStruct_020a6c28 data_ov010_0212989c[16];
-extern UnkStruct_0201d9b8B data_ov010_0212955c[16];
+extern UnkStruct_0201d9b8 data_ov010_0212955c[16];

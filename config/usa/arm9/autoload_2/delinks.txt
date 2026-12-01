@@ -4,11 +4,11 @@
     .bss        start:0x02085880 end:0x02085880 kind:bss align:32
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02043380.c:
+src/autoload_2/code_02043380.cpp:
     .text       start:0x02043380 end:0x02043fe0
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02043fe0.c:
+src/autoload_2/code_02043fe0.cpp:
     .text       start:0x02043fe0 end:0x020442dc
 
 // provisional: file name and boundaries
@@ -21,11 +21,11 @@ libs/autoload_2/src/code_0204430c.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02044cc8.c:
-    .text       start:0x02044cc8 end:0x020459ac
+    .text       start:0x02044cc8 end:0x02045760
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020459ac.c:
-    .text       start:0x020459ac end:0x02046080
+src/autoload_2/code_02045760.cpp:
+    .text       start:0x02045760 end:0x02046080
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02046080.c:

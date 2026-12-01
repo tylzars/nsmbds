@@ -10,7 +10,7 @@
 #include "main/code_020204d0.h"
 #include "ov000/code_020986e0.h"
 #include "code_01ffe660.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 class UnkStruct_02039208;
 class UnkStruct_021284e8;

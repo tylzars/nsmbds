@@ -20,10 +20,10 @@ s32 UnkStruct_021330fc::func_v3() {
 }
 
 void UnkStruct_021330fc::func_v68() {
-    mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_728);
-    mUnk_3f4.func_020196dc(3, (Unk020196dc *) &mUnk_738);
-    mUnk_3f4.func_020196dc(5, (Unk020196dc *) &mUnk_708);
-    mUnk_3f4.func_020196dc(6, (Unk020196dc *) &mUnk_718);
+    mUnk_3f4.func_020196dc(2, &mUnk_728);
+    mUnk_3f4.func_020196dc(3, &mUnk_738);
+    mUnk_3f4.func_020196dc(5, &mUnk_708);
+    mUnk_3f4.func_020196dc(6, &mUnk_718);
 }
 
 BOOL UnkStruct_021330fc::func_v20() {

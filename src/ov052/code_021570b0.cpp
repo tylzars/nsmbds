@@ -225,7 +225,7 @@ void UnkStruct_02157190::func_v0() {
     }
     switch (mUnk_26) {
         case 1:
-            func_02043fe0((Unk02043fe0 *) &mUnk_04, (Unk02043fe0 *) &mUnk_10, 0x400, 0x30000, 0x800);
+            func_02043fe0((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_10, 0x400, 0x30000, 0x800);
             if ((mUnk_04.mUnk_04 >> 12) == 0) {
                 mUnk_26 = 0;
             }

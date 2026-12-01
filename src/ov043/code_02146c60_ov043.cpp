@@ -29,7 +29,7 @@ BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
 
 void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {
     UnkStruct_02039208 v1 =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(a, (Vec3 *) &b->x);
+        func_02045b90(a, (Vec3 *) &b->x);
     mUnk_9c[c] = 0;
     x = a->x;
     y = a->y;

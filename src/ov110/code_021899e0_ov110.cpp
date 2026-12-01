@@ -11,7 +11,7 @@
 #include "main/code_020a0edc.h"
 #include "autoload_2/code_0204c568.h"
 #include "code_0204430c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_01ffef50.h"
 #include "ov110/unk_types.h"
 #include "ov011/code_0212b160.h"
@@ -313,7 +313,7 @@ void UnkStruct_0218a814::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
                                                             ((Unk02045bdcFn) func_02045bdc)(v3, v4));
     v6.z = 0;
     v6 = func_ov000_02098814(v6);
-    func_02045abc((Unk02039208 *) &v6, 0x1700);
+    func_02045abc((UnkStruct_02039208 *) &v6, 0x1700);
     s32 v9 = b->mUnk_11e;
     mUnk_4d3[v9] = v9;
     mUnk_4ca[v9] = 4;

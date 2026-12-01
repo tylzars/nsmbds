@@ -12,7 +12,7 @@
 #include "ov000/code_020a3e04.h"
 #include "ov011/code_0212b160.h"
 #include "ov011/code_0212c6b0.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 extern s32 data_ov010_02122904[];
 extern u32 data_ov010_02122a70[][5];

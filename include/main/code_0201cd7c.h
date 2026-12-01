@@ -5,9 +5,9 @@
 #include "main/code_0201b518.h"
 #include "main/code_0200aed8.h"
 #include "main/code_0200a234.h"
-#include "code_020459ac.h"
+#include "main/code_020030d8.h"
+#include "autoload_2/code_02045760.h"
 #include "code_0204baf0.h"
-struct Unk020391e8;
 
 class UnkStruct_0201d9b8;
 
@@ -60,9 +60,8 @@ typedef s32 (UnkStruct_0201d9b8::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s
 
 class UnkStruct_0201d9b8 {
 public:
-    UnkStruct_0201d9b8 *func_0201d9b8();
-    void func_0201d9e4();
-    void func_0201da00();
+    UnkStruct_0201d9b8();
+    virtual ~UnkStruct_0201d9b8();
     void func_0201d998(Unk0201d174 *a, u8 b);
     void func_0201d960(UnkStruct_02039208 *a, u8 b);
     void func_0201d954(Unk0201cd7c *a);
@@ -77,14 +76,13 @@ public:
     s32 func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
     s32 func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
 
-    /* 00 */ u8 *mUnk_00;
     /* 04 */ Unk0201d174 *mUnk_04;
     /* 08 */ UnkStruct_02039208 *mUnk_08;
     /* 0c */ UnkStruct_0201d9b8 *mUnk_0c;
     /* 10 */ Unk0201cd7c *mUnk_10;
     /* 14 */ Unk0201cd7c *mUnk_14;
     /* 18 */ void *mUnk_18;
-    /* 1c */ Unk020391e8 mUnk_1c;
+    /* 1c */ UnkStruct_020391e8 mUnk_1c;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s16 mUnk_2c;
     /* 2e */ u8 pad_2e[2];
@@ -95,8 +93,8 @@ public:
 };
 
 void func_0201d708(s32 a);
+void func_0201d9e4(void *a);
 
-extern u8 data_0203c628[];
 extern u8 data_ov000_020ca850;
 extern Unk0201d174 *data_020ca8b8;
 extern u32 data_02085aa4;

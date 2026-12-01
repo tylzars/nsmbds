@@ -55,7 +55,7 @@ s32 UnkStruct_02105e3c::func_v9() {
     }
     func_ov127_0209a024((void *) data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
     UnkStruct_02039208 d(0, 0, -4088);
-    func_02045808((Unk02039208 *) &d, -8192);
+    func_02045808((UnkStruct_02039208 *) &d, -8192);
     func_020580c4(0, (s16) d.x, (s16) d.y, (s16) d.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     for (s32 i = 0; i < 4; i++) {

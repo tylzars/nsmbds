@@ -9,7 +9,7 @@
 #include "main/code_0200a234.h"
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "main/code_02010d6c.h"
 #include "autoload_2/code_0204c568.h"
 #include "main/code_0202509c.h"
@@ -57,7 +57,7 @@ public:
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
-    u16 func_ov000_020a445c(Unk02039208 *b, Unk020a47a0 *c, u8 d, s32 e);
+    u16 func_ov000_020a445c(UnkStruct_02039208 *b, Unk020a47a0 *c, u8 d, s32 e);
     u16 func_ov000_020a44b0(s32 b);
     void func_ov000_020a4658();
     void func_ov000_020a46bc();

@@ -31,7 +31,7 @@ BOOL UnkStruct_0218e194::func_v21() {
     UnkStruct_02039208 v1;
     s32 i;
     mUnk_34f6[0] = 0;
-    v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)((UnkStruct_02039208 *) &mUnk_83c[0],
+    v1 = func_02045bdc((UnkStruct_02039208 *) &mUnk_83c[0],
                                                                                (Vec3 *) &mUnk_3034[0].x);
     v2.mUnk_08 = data_ov119_0218e138[0] + 0x10000;
     v2.mUnk_0c = data_ov119_0218e138[0] + 0x18000;
@@ -42,7 +42,7 @@ BOOL UnkStruct_0218e194::func_v21() {
     }
     for (i = 1; i < 29; i++) {
         mUnk_34f6[i] = 0;
-        v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)((UnkStruct_02039208 *) &mUnk_83c[i],
+        v1 = func_02045bdc((UnkStruct_02039208 *) &mUnk_83c[i],
                                                                                    (Vec3 *) &mUnk_3034[i].x);
         v2.mUnk_08 = data_ov119_0218e138[mUnk_3530[i]] + 0x6000;
         v2.mUnk_0c = data_ov119_0218e138[mUnk_3530[i]] + 0x6000;
@@ -62,7 +62,7 @@ BOOL UnkStruct_0218e194::func_ov119_0218cc74(s32 a) {
     Unk0200ace4 v2;
     UnkStruct_02039208 v1;
     if (a != 0) {
-        v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)((UnkStruct_02039208 *) &mUnk_83c[a],
+        v1 = func_02045bdc((UnkStruct_02039208 *) &mUnk_83c[a],
                                                                                    (Vec3 *) &mUnk_3034[a].x);
         v2.mUnk_08 = data_ov119_0218e138[mUnk_3530[a]] + 0x6000;
         v2.mUnk_0c = data_ov119_0218e138[mUnk_3530[a]] + 0x6000;
@@ -73,7 +73,7 @@ BOOL UnkStruct_0218e194::func_ov119_0218cc74(s32 a) {
             return TRUE;
         }
     } else {
-        v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)((UnkStruct_02039208 *) &mUnk_83c[0],
+        v1 = func_02045bdc((UnkStruct_02039208 *) &mUnk_83c[0],
                                                                                    (Vec3 *) &mUnk_3034[0].x);
         v2.mUnk_08 = data_ov119_0218e138[0] + 0x10000;
         v2.mUnk_0c = data_ov119_0218e138[0] + 0x18000;

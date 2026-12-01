@@ -12,17 +12,9 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-inline UnkStruct_02019c18::UnkStruct_02019c18() {
-    ((UnkStruct_020391e8 *) &mUnk_28)->UnkStruct_020391e8::~UnkStruct_020391e8();
-    ((UnkStruct_020391e8 *) &mUnk_34)->UnkStruct_020391e8::~UnkStruct_020391e8();
-    ((UnkStruct_020391e8 *) &mUnk_40)->UnkStruct_020391e8::~UnkStruct_020391e8();
-}
+inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
-inline UnkStruct_02019c18::~UnkStruct_02019c18() {
-    ((UnkStruct_020391e8 *) &mUnk_40)->UnkStruct_020391e8::~UnkStruct_020391e8();
-    ((UnkStruct_020391e8 *) &mUnk_34)->UnkStruct_020391e8::~UnkStruct_020391e8();
-    ((UnkStruct_020391e8 *) &mUnk_28)->UnkStruct_020391e8::~UnkStruct_020391e8();
-}
+inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
 // non-matching: size, frame: add fp, sl, #464 after the ldr r1 pool load vs before mov r5, #0; v6 in r9 vs r7, v7 in r8
 // vs r6, the data_ov097_02188968 pointer in r6 vs r4, 0 and 1 constants in r4 and r5 vs r8 and r9; mov fp, #12288 vs

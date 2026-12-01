@@ -33,8 +33,7 @@ BOOL UnkStruct_021284e8::func_ov010_02115948() {
             mUnk_c4 = 0;
             mUnk_b4 = 0;
             mUnk_cc.y = 0;
-            v1 = ((UnkStruct_020391e8(*)(s32, s32, s32)) func_0200b2ac)(mUnk_b1c, mUnk_b20,
-                                                                        (s16) (mUnk_b7a - mUnk_b50));
+            v1 = func_0200b2ac(mUnk_b1c, mUnk_b20, mUnk_b7a - mUnk_b50);
             mUnk_5c.x = mUnk_b14 + v1.mUnk_04;
             mUnk_5c.y = mUnk_b18 + v1.mUnk_08;
             if (mUnk_b7a == 0) {

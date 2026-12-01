@@ -121,7 +121,7 @@ UnkStruct_021284e8 *UnkStruct_0218ff00::func_ov118_0218e288(s32 *a) {
                 UnkStruct_02039208 v4 = *v5;
                 v3.mUnk_04 = v4.x - mUnk_5c.x;
                 v3.mUnk_08 = v4.y - mUnk_5c.y;
-                *a = func_02045e10((Unk020391e8 *) &v3);
+                *a = func_02045e10((UnkStruct_020391e8 *) &v3);
             }
             return v2;
         }

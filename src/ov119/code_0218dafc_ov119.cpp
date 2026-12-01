@@ -62,7 +62,7 @@ s32 UnkStruct_0218e194::func_v0() {
         mUnk_a0c[i].x = mUnk_83c[i].x;
         mUnk_a0c[i].y = mUnk_83c[i].y;
         mUnk_a0c[i].z = mUnk_83c[i].z;
-        UnkStruct_02039208 v2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+        UnkStruct_02039208 v2 = func_02045b90(
             (UnkStruct_02039208 *) &mUnk_83c[i], (Vec3 *) &mUnk_5c.x);
         mUnk_3034[i].x = v2.x;
         mUnk_3034[i].y = v2.y;

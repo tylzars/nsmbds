@@ -222,12 +222,10 @@ void UnkStruct_020d917c::func_ov129_020da728() {
     mUnk_1a30 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            Unk020391e8 v1;
-            v1.mUnk_00 = data_020391e8;
-            v1.mUnk_04 = data_ov129_021199d4[i];
-            v1.mUnk_08 = 0x8000;
-            mUnk_17c4[i].func_ov129_020d93d8(&v1);
-            v1.mUnk_00 = data_020391e8;
+            {
+                UnkStruct_020391e8 v1(data_ov129_021199d4[i], 0x8000);
+                mUnk_17c4[i].func_ov129_020d93d8(&v1);
+            }
             mUnk_17c4[i].mUnk_50 = 0;
             mUnk_1620[i].func_ov129_020d97b8();
         }

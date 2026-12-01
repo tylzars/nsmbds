@@ -35,7 +35,6 @@ u32 UnkStruct_020a6c28::func_01ffe8e0(u32 b, s32 c) {
     s32 g1;
     u32 h1;
     s32 i1;
-    Unk01ffe8e0L j1;
     u32 k1;
     u32 k2;
     u32 k3;
@@ -123,16 +122,15 @@ again:
                 }
                 if (b & 0x20000000) {
                     if (mUnk_04 != 0 && mUnk_1c->y > 0) {
-                        func_0200b2ac(&j1,
-                                      mUnk_04->mUnk_6c.x - (data_ov000_020c285c[y].mUnk_0 + (g << 12)),
-                                      mUnk_04->mUnk_6c.y - (data_ov000_020c285c[y].mUnk_4 + (-h << 12)),
-                                      -data_ov000_020c2614[y].mUnk_0);
-                        if (j1.mUnk_8 > -0x1000) {
+                        UnkStruct_020391e8 j1 =
+                            func_0200b2ac(mUnk_04->mUnk_6c.x - (data_ov000_020c285c[y].mUnk_0 + (g << 12)),
+                                          mUnk_04->mUnk_6c.y - (data_ov000_020c285c[y].mUnk_4 + (-h << 12)),
+                                          -data_ov000_020c2614[y].mUnk_0);
+                        if (j1.mUnk_08 > -0x1000) {
                             mUnk_1c->y = -128;
                             b &= ~0x20000000;
                             k |= 0x80;
                         }
-                        j1.mUnk_0 = data_020391e8;
                     }
                 }
                 if (!(b & 0xe0000000)) {

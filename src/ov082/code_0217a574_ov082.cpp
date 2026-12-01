@@ -10,7 +10,7 @@
 #include "code_01ffbcac.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_0205a094.h"
 #include "ov082/unk_types.h"
 
@@ -121,7 +121,7 @@ s32 UnkStruct_0217babc::func_v9() {
         mUnk_3f4.mUnk_04.mFlag &= ~4;
     }
     mUnk_3f4.func_v3((Vec3 *) &mUnk_35c.x);
-    mUnk_3f4.func_020196dc(7, (Unk020196dc *) &mUnk_53c);
+    mUnk_3f4.func_020196dc(7, &mUnk_53c);
     MtxFx43 v4;
     Vec3 v3 = data_ov082_0217b8c0;
     mUnk_3f4.func_0201972c(data_ov082_0217b8a8[mUnk_2bd], &v4);

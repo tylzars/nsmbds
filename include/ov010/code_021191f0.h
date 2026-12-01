@@ -19,7 +19,7 @@
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "main/code_020119e8.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 typedef struct Unk02119ed4 {
     /* 00 */ s32 mUnk_00;

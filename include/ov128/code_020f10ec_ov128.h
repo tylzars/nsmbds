@@ -9,5 +9,5 @@
 #include "main/code_02021108.h"
 #include "main/code_02021d78.h"
 #include "main/code_02023f80.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"

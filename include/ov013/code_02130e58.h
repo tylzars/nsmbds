@@ -6,7 +6,7 @@
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
 #include "code_01ffbcac.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 typedef void (UnkStruct_021388a8::*Unk021388a8Fn)();
 

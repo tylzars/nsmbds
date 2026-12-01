@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_0204baf0.h"
 #include "code_01ffe8e0.h"
 #include "main/unk_types.h"

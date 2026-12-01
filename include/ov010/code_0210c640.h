@@ -13,7 +13,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02021d78.h"
 #include "main/code_0201c1e4.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 struct Unk0210c640A {
     /* 00 */ s32 mUnk_00;

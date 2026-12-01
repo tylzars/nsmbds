@@ -6,7 +6,7 @@
 #include "main/code_0202509c.h"
 #include "main/code_02006b64.h"
 #include "code_01ff9010.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
 

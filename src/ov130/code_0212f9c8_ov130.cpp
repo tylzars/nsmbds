@@ -14,7 +14,7 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02066e98.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 
 
 
@@ -142,7 +142,7 @@ void UnkStruct_0213008c::func_ov130_021301c0() {
         mUnk_20--;
         return;
     }
-    func_02043fe0((Unk02043fe0 *) &mUnk_00, (Unk02043fe0 *) &mUnk_0c, 0x400, mUnk_18, 0x800);
+    func_02043fe0((UnkStruct_020391e8 *) &mUnk_00, (UnkStruct_020391e8 *) &mUnk_0c, 0x400, mUnk_18, 0x800);
 }
 
 void UnkStruct_0213008c::func_ov130_02130200(s32 a, s32 b) {

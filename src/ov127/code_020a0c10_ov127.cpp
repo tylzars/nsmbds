@@ -124,24 +124,24 @@ void UnkStruct_020a04a4::func_ov127_020a0f94() {
                 u1.x = p->x;
                 u1.y = p->y;
                 u1.z = p->z;
-                UnkStruct_02039208 v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+                UnkStruct_02039208 v1 = func_02045b90(
                     &mUnk_e4, (Vec3 *) &u1.x);
                 p = data_ov127_020b8714[i]->func_v1();
                 UnkStruct_02039208 u2;
                 u2.x = p->x;
                 u2.y = p->y;
                 u2.z = p->z;
-                if (func_020458b0((Unk02039208 *) &u2)) {
+                if (func_020458b0((UnkStruct_02039208 *) &u2)) {
                     UnkStruct_02039208 w;
                     c = VEC_DotProduct((Vec3 *) ((u8 *) &u2 + 4), (Vec3 *) &v1.x);
                     if (c > 0) {
                         func_ov127_020a0f94_inline(
-                            &w, (Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
+                            &w, (Vec3 *) &func_02045bdc(
                                     &u1,
-                                    (Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(&u2, c)
+                                    (Vec3 *) &func_02045b24(&u2, c)
                                         .x)
                                     .x);
-                        n = func_020459fc((Unk02039208 *) &mUnk_e4, (Vec3 *) &w.x);
+                        n = func_020459fc((UnkStruct_02039208 *) &mUnk_e4, (Vec3 *) &w.x);
                         if (n < m) {
                             m = n;
                             q = data_ov127_020b8714[i];
@@ -155,17 +155,17 @@ void UnkStruct_020a04a4::func_ov127_020a0f94() {
         }
         if (q) {
             UnkStruct_02039208 f =
-                ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_e4, (Vec3 *) &e.x);
-            if (!func_020458b0((Unk02039208 *) &f)) {
+                func_02045b90(&mUnk_e4, (Vec3 *) &e.x);
+            if (!func_020458b0((UnkStruct_02039208 *) &f)) {
                 f.x = 0x1000;
                 f.y = 0;
                 f.z = 0;
             }
             func_ov127_020a0f94_inline(
                 &mUnk_104,
-                (Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
+                (Vec3 *) &func_02045bdc(
                     &mUnk_e4,
-                    (Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(&f, 0x40000).x)
+                    (Vec3 *) &func_02045b24(&f, 0x40000).x)
                     .x);
             c = mUnk_104.x;
             if (c < -0x68000) {
@@ -181,13 +181,13 @@ void UnkStruct_020a04a4::func_ov127_020a0f94() {
                 c = 0xa0000;
             }
             mUnk_104.y = c;
-            UnkStruct_02039208 k = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 k = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             c = VEC_Mag((Vec3 *) &mUnk_04);
-            if (func_020458b0((Unk02039208 *) &k)) {
+            if (func_020458b0((UnkStruct_02039208 *) &k)) {
                 func_ov127_020a0f94_inline(
                     &mUnk_f4,
-                    (Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(&k, c).x);
+                    (Vec3 *) &func_02045b24(&k, c).x);
             } else {
                 c = MUL_FIXED12_ROUNDED(c, 0xb50);
                 mUnk_f4.x = c;
@@ -299,27 +299,27 @@ void UnkStruct_020a04a4::func_ov127_020a16c8() {
         mUnk_104.x = mUnk_14;
         mUnk_104.y = mUnk_1c;
         {
-            UnkStruct_02039208 t1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t1 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t1.x;
             mUnk_f4.y = t1.y;
             mUnk_f4.z = t1.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     } else if (a && b && mUnk_104.y == mUnk_1c) {
         mUnk_104.x = mUnk_10;
         mUnk_104.y = mUnk_18;
         {
-            UnkStruct_02039208 t2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t2 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t2.x;
             mUnk_f4.y = t2.y;
             mUnk_f4.z = t2.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     }
     if (mUnk_f4.x > 0) {
@@ -342,12 +342,12 @@ void UnkStruct_020a04a4::func_ov127_020a1878() {
     UnkStruct_02039208 t2(mUnk_10, mUnk_18, 0);
     {
         UnkStruct_02039208 t3 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&t1, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&t1, (Vec3 *) &mUnk_e4.x);
         a = VEC_Mag((Vec3 *) ((u8 *) &t3 + 4));
     }
     {
         UnkStruct_02039208 t4 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&t2, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&t2, (Vec3 *) &mUnk_e4.x);
         b = VEC_Mag((Vec3 *) ((u8 *) &t4 + 4));
     }
     if (b < a) {
@@ -361,17 +361,17 @@ void UnkStruct_020a04a4::func_ov127_020a1878() {
     }
     {
         UnkStruct_02039208 t5 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_104, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&mUnk_104, (Vec3 *) &mUnk_e4.x);
         mUnk_f4.x = t5.x;
         mUnk_f4.y = t5.y;
         mUnk_f4.z = t5.z;
     }
-    if (!func_020458b0((Unk02039208 *) &mUnk_f4)) {
+    if (!func_020458b0((UnkStruct_02039208 *) &mUnk_f4)) {
         mUnk_f4.x = mUnk_04;
         mUnk_f4.y = mUnk_08;
         mUnk_f4.z = mUnk_0c;
     } else {
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
     }
     mUnk_30 = data_ov127_020b1b54;
 }
@@ -385,27 +385,27 @@ void UnkStruct_020a04a4::func_ov127_020a1a0c() {
         mUnk_104.x = mUnk_10;
         mUnk_104.y = mUnk_1c;
         {
-            UnkStruct_02039208 t1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t1 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t1.x;
             mUnk_f4.y = t1.y;
             mUnk_f4.z = t1.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     } else if (a && b && mUnk_104.y == mUnk_1c) {
         mUnk_104.x = mUnk_14;
         mUnk_104.y = mUnk_18;
         {
-            UnkStruct_02039208 t2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t2 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t2.x;
             mUnk_f4.y = t2.y;
             mUnk_f4.z = t2.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     }
     if (mUnk_f4.x > 0) {
@@ -428,12 +428,12 @@ void UnkStruct_020a04a4::func_ov127_020a1bbc() {
     UnkStruct_02039208 t2(mUnk_14, mUnk_18, 0);
     {
         UnkStruct_02039208 t3 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&t1, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&t1, (Vec3 *) &mUnk_e4.x);
         a = VEC_Mag((Vec3 *) ((u8 *) &t3 + 4));
     }
     {
         UnkStruct_02039208 t4 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&t2, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&t2, (Vec3 *) &mUnk_e4.x);
         b = VEC_Mag((Vec3 *) ((u8 *) &t4 + 4));
     }
     if (b < a) {
@@ -447,17 +447,17 @@ void UnkStruct_020a04a4::func_ov127_020a1bbc() {
     }
     {
         UnkStruct_02039208 t5 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_104, (Vec3 *) &mUnk_e4.x);
+            func_02045b90(&mUnk_104, (Vec3 *) &mUnk_e4.x);
         mUnk_f4.x = t5.x;
         mUnk_f4.y = t5.y;
         mUnk_f4.z = t5.z;
     }
-    if (!func_020458b0((Unk02039208 *) &mUnk_f4)) {
+    if (!func_020458b0((UnkStruct_02039208 *) &mUnk_f4)) {
         mUnk_f4.x = mUnk_04;
         mUnk_f4.y = mUnk_08;
         mUnk_f4.z = mUnk_0c;
     } else {
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
     }
     mUnk_30 = data_ov127_020b1b3c;
 }
@@ -507,27 +507,27 @@ void UnkStruct_020a04a4::func_ov127_020a1e90() {
             mUnk_104.y = mUnk_1c;
         }
         {
-            UnkStruct_02039208 t1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t1 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t1.x;
             mUnk_f4.y = t1.y;
             mUnk_f4.z = t1.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     } else if (a && b && mUnk_104.y == mUnk_1c) {
         mUnk_104.x = (mUnk_10 + mUnk_14) >> 1;
         mUnk_104.y = mUnk_18;
         {
-            UnkStruct_02039208 t2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 t2 = func_02045b90(
                 &mUnk_104, (Vec3 *) &mUnk_e4.x);
             mUnk_f4.x = t2.x;
             mUnk_f4.y = t2.y;
             mUnk_f4.z = t2.z;
         }
-        { UnkStruct_02039208 u = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_f4); }
-        func_02045abc((Unk02039208 *) &mUnk_f4, mUnk_138);
+        { UnkStruct_02039208 u = func_02045908(&mUnk_f4); }
+        func_02045abc((UnkStruct_02039208 *) &mUnk_f4, mUnk_138);
         mUnk_14c = 0;
     }
     if (mUnk_f4.x > 0) {

@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_01ffef50.h"
 #include "main/code_0200a234.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 struct Unk0201e1d4A {
     /* 00 */ s16 mUnk_00;

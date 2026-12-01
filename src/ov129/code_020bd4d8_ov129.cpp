@@ -37,14 +37,14 @@ void func_ov129_020bd664(void) {
             for (s32 j = i + 1; j < data_ov129_021219e8; j++) {
                 if (data_ov129_021219ec[i].func_v3() != data_ov129_021219ec[j].func_v3()) {
                     if (data_ov129_021219ec[j].func_v2() != 0) {
-                        UnkStruct_02039208 v1 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+                        UnkStruct_02039208 v1 = func_02045b90(
                             &data_ov129_021219ec[i].mUnk_18, (Vec3 *) &data_ov129_021219ec[j].mUnk_18.x);
                         s32 v2 = VEC_Mag((Vec3 *) ((u8 *) &v1 + 4));
                         if (v2 < 98304) {
                             UnkStruct_02039208 v3(v1);
-                            if (func_020458b0((Unk02039208 *) &v3) != 0) {
+                            if (func_020458b0((UnkStruct_02039208 *) &v3) != 0) {
                                 UnkStruct_02039208 v4 =
-                                    ((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(&v3, 98304 - v2);
+                                    func_02045b24(&v3, 98304 - v2);
                                 data_ov129_021219ec[i].mUnk_18.func_ov000_020a0aac_inline(v4);
                                 func_ov129_020bd664_inline(&data_ov129_021219ec[j].mUnk_18, v4);
                                 data_ov129_021219ec[i].mUnk_28.func_ov000_020a0aac_inline(v3);

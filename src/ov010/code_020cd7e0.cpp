@@ -254,7 +254,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
         v.z = q->z;
         s16 t = data_ov010_02123c90[i].mUnk_00;
         v.y = v.y + (data_ov010_02123c8c[i].mUnk_00 - 0x1000);
-        func_02044120((Unk02044120 *) &mUnk_110, (Unk02044120 *) &v, 0x110, 0x1000000, 0x100);
+        func_02044120((UnkStruct_02039208 *) &mUnk_110, (UnkStruct_02039208 *) &v, 0x110, 0x1000000, 0x100);
         func_020437f4(&mUnk_128, mUnk_12c, 0x110, 0x1000000, 0x100);
         if ((data_ov000_020ca8c0 & 0x200) != 0) {
             func_020433f8((s16 *) &mUnk_130, t, 0x100);

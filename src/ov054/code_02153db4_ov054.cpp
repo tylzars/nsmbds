@@ -460,7 +460,7 @@ BOOL UnkStruct_0216d168::func_v26() {
 }
 
 void UnkStruct_0216d168::func_v68() {
-    mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_4b4);
+    mUnk_3f4.func_020196dc(2, &mUnk_4b4);
 }
 
 void UnkStruct_0216d168::func_v67() {}

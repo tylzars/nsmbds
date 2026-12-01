@@ -494,15 +494,10 @@ void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_020392
     v2.x = b->x;
     v2.y = b->y;
     v2.z = b->z;
-    if (func_020458b0((Unk02039208 *) &v1) != 0 && func_020458b0((Unk02039208 *) &v2) != 0) {
-        s32 s = FX_Sqrt((VEC_DotProduct(&((Unk02039208 *) &v2)->mUnk_04, (Vec3 *) &v1.x) + 0x1000) << 1);
+    if (func_020458b0(&v1) != 0 && func_020458b0(&v2) != 0) {
+        s32 s = FX_Sqrt((VEC_DotProduct((Vec3 *) ((u8 *) &v2 + 4), (Vec3 *) &v1.x) + 0x1000) << 1);
         UnkStruct_02039208 v3(v1.x, v1.y, v1.z);
-        Unk02039208 t;
-        func_02045958(&t, (Unk02039208 *) &v1, (Vec3 *) &v2.x, (Vec3 *) &v3.x);
-        v1.x = t.mUnk_04.x;
-        v1.y = t.mUnk_04.y;
-        v1.z = t.mUnk_04.z;
-        ((UnkStruct_02039208 *) &t)->UnkStruct_02039208::~UnkStruct_02039208();
+        v1 = func_02045958(&v1, (Vec3 *) &v2.x, (Vec3 *) &v3.x);
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {
             s32 v5 = func_01ffc9c0(0x1000, s);

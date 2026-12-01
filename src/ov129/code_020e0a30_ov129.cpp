@@ -1,5 +1,5 @@
 #include "ov129/code_020e0a30_ov129.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "main/code_02010094.h"
 
 
@@ -53,5 +53,5 @@ void UnkStruct_020e0bb0::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
-    func_02043f10((Unk020391e8 *) &mUnk_04, (Unk020391e8 *) &mUnk_24, 2048, 4096);
+    func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
 }

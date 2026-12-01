@@ -7,7 +7,7 @@
 #include "main/code_0200aed8.h"
 #include "main/code_0201c1e4.h"
 #include "main/code_02023f04.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 
 extern void *data_ov128_0210123c;
 extern s32 data_ov128_020fba58[];

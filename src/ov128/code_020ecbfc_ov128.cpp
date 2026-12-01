@@ -10,7 +10,7 @@ void UnkStruct_020d4b9c::func_ov128_020ecbfc() {
     }
     mUnk_04.mUnk_04 += mUnk_1c.mUnk_04;
     func_02043464(&mUnk_04.mUnk_08, mUnk_10.mUnk_08, 6144);
-    func_02045f14((Unk020391e8 *) &mUnk_1c, 3840);
+    func_02045f14((UnkStruct_020391e8 *) &mUnk_1c, 3840);
 }
 
 void UnkStruct_020d4b9c::func_ov128_020ecc68(s32 b, s32 c) {

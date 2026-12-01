@@ -8,8 +8,8 @@
 #include "main/code_02022a50.h"
 #include "main/code_0200da60.h"
 #include "code_01ffc9dc.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 
 extern Unk020a04a4Fn data_ov127_020b1b34;

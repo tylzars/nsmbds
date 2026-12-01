@@ -15,7 +15,7 @@
 #include "main/code_02021108.h"
 #include "main/code_02023f80.h"
 #include "main/unk_types.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
 

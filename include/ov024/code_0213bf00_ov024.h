@@ -19,23 +19,13 @@
 #include "main/code_0201cd7c.h"
 #include "main/code_020018ec.h"
 #include "code_0204430c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_01ffef50.h"
 #include "code_01ffe660.h"
 
 class UnkStruct_0213f470;
 
 typedef BOOL (UnkStruct_0213f470::*Unk0213f470Fn)();
-
-class UnkStruct_0201d9b8C : public UnkStruct_0201d9b8 {
-public:
-    UnkStruct_0201d9b8C() {
-        func_0201da00();
-    }
-    ~UnkStruct_0201d9b8C() {
-        func_0201d9e4();
-    }
-};
 
 class UnkStruct_020a4820;
 
@@ -73,7 +63,7 @@ public:
 
     /* 4bc */ UnkStruct_020194e0 mUnk_4bc;
     /* 564 */ UnkStruct_020a6c28 mUnk_564;
-    /* 61c */ UnkStruct_0201d9b8C mUnk_61c;
+    /* 61c */ UnkStruct_0201d9b8 mUnk_61c;
     /* 650 */ UnkStruct_02039208 mUnk_650;
     /* 660 */ UnkStruct_02039208 mUnk_660;
     /* 670 */ UnkStruct_02039208 mUnk_670;

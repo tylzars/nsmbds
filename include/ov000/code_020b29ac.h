@@ -2,7 +2,7 @@
 
 #include "ov000/unk_types.h"
 #include "types.h"
-#include "code_01fff93c.h"
+#include "itcm/code_01fff93c.h"
 #include "ov000/code_020af0cc.h"
 
 class UnkStruct_020b2408;

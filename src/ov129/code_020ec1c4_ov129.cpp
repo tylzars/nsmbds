@@ -283,9 +283,9 @@ void UnkStruct_020ecfd8::func_ov129_020ed064() {
         if (mUnk_500[i] != 0) {
             mUnk_000[i].mUnk_04 += mUnk_1e0[i].mUnk_04;
             mUnk_000[i].mUnk_08 += mUnk_1e0[i].mUnk_08;
-            s32 v1 = (s64) (func_02045e10((Unk020391e8 *) (&mUnk_1e0[i])) * 6 / 8);
-            if (func_02045cd0((Unk020391e8 *) (&mUnk_1e0[i])) != 0) {
-                func_02045f14((Unk020391e8 *) (&mUnk_1e0[i]), v1);
+            s32 v1 = (s64) (func_02045e10((UnkStruct_020391e8 *) (&mUnk_1e0[i])) * 6 / 8);
+            if (func_02045cd0((UnkStruct_020391e8 *) (&mUnk_1e0[i])) != 0) {
+                func_02045f14((UnkStruct_020391e8 *) (&mUnk_1e0[i]), v1);
             }
             mUnk_3c0[i]++;
             if (mUnk_3c0[i] >= 15) {

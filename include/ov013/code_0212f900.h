@@ -11,7 +11,7 @@
 #include "code_01ffbcac.h"
 #include "code_01ffbc3c.h"
 #include "code_01ffb720.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_0204430c.h"
 #include "code_02059220.h"
 

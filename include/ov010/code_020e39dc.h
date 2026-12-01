@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ov010/code_020e24a8.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 BOOL func_ov010_020e3d90(s8 a, UnkStruct_02039208 *b, u8 c);
 BOOL func_ov010_020e3dec(s8 a, UnkStruct_02039208 *b, u8 c, UnkStruct_02039208 *d);

@@ -4,12 +4,12 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void func_ov128_020c22e4(void) {
     UnkStruct_02039208 a(0, 0, -4088);
-    func_02045808((Unk02039208 *) &a, 8192);
-    func_02045760((Unk02039208 *) &a, 0);
+    func_02045808((UnkStruct_02039208 *) &a, 8192);
+    func_02045760((UnkStruct_02039208 *) &a, 0);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_020580c4(0, (s16) a.x, (s16) a.y, (s16) a.z);
     UnkStruct_02039208 b(0, 0, -4088);
-    func_02045808((Unk02039208 *) &b, -8192);
+    func_02045808((UnkStruct_02039208 *) &b, -8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_020580c4(0, (s16) b.x, (s16) b.y, (s16) b.z);
     for (s32 c = 0; c < data_ov128_02104c94; c++) {

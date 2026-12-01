@@ -102,7 +102,7 @@ BOOL UnkStruct_0218e194::func_v20() {
             mUnk_1c44[i].func_ov000_020a46bc();
         }
         {
-            UnkStruct_02039208 v3 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+            UnkStruct_02039208 v3 = func_02045b90(
                 (UnkStruct_02039208 *) &mUnk_83c[i], (Vec3 *) &mUnk_5c.x);
             mUnk_3034[i].x = v3.x;
             mUnk_3034[i].y = v3.y;

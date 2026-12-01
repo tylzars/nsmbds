@@ -446,7 +446,7 @@ void UnkStruct_021483c4::func_v46() {
 void UnkStruct_021483c4::func_v50() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v2 =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+        func_02045bdc(&mUnk_5c, &mUnk_8c);
     mUnk_120.func_ov000_020a4658();
     if (v1->mUnk_7b7 < 10) {
         v1->mUnk_7b7 = v1->mUnk_7b7 + 1;

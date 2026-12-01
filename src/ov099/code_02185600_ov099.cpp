@@ -5,7 +5,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200bed4.h"
 #include "code_01ff9010.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02061d7c.h"
 #include "registers.h"
 #include "ov099/unk_types.h"

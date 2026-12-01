@@ -8,7 +8,7 @@
 #include "main/code_0200aed8.h"
 #include "main/code_0202509c.h"
 #include "main/code_02013c00.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 struct Unk02107e44B {
     /* 00 */ Unk0200ace4 mUnk_00[16];

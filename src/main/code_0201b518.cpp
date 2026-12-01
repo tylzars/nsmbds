@@ -210,48 +210,27 @@ UnkStruct_020030a4::UnkStruct_020030a4() {
 }
 
 void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c) {
-    Unk0200b2ac t;
-    Unk0200b2ac u;
-
     mUnk_04 = a;
-    t.mUnk_00 = data_020391e8;
-    t.mUnk_04 = b->mUnk_04;
-    t.mUnk_08 = b->mUnk_08;
-    u.mUnk_00 = data_020391e8;
-    u.mUnk_04 = c->mUnk_04;
-    u.mUnk_08 = c->mUnk_08;
-    func_0201b8c0(&t, &u);
-    u.mUnk_00 = data_020391e8;
-    t.mUnk_00 = data_020391e8;
+    func_0201b8c0(*b, *c);
     func_v2();
-    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
+    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
 }
 
 void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     func_v2();
-    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
+    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
 }
 
-void UnkStruct_020030a4::func_0201b8c0(Unk0200b2ac *a, Unk0200b2ac *b) {
-    s32 c;
-    s32 d;
-    s32 e;
-    d = *((volatile s32 *) (&a->mUnk_04));
-    if ((c = d) < b->mUnk_04) {
-        d = *((volatile s32 *) (&a->mUnk_04));
-        mUnk_58.mUnk_04 = d;
-        mUnk_58.mUnk_08 = a->mUnk_08;
-        mUnk_64.mUnk_04 = b->mUnk_04;
-        mUnk_64.mUnk_08 = b->mUnk_08;
-        return;
+void UnkStruct_020030a4::func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
+    if (a.mUnk_04 < b.mUnk_04) {
+        mUnk_58 = a;
+        mUnk_64 = b;
+    } else {
+        mUnk_58 = b;
+        mUnk_64 = a;
     }
-    e = *((volatile s32 *) (&b->mUnk_04));
-    mUnk_58.mUnk_04 = (s64) e;
-    mUnk_58.mUnk_08 = b->mUnk_08;
-    mUnk_64.mUnk_04 = a->mUnk_04;
-    mUnk_64.mUnk_08 = a->mUnk_08;
 }
 
 void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
@@ -295,46 +274,23 @@ UnkStruct_0201afec::UnkStruct_0201afec() {
 
 void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c,
                                        UnkStruct_020030d8 *d, UnkStruct_020030d8 *e) {
-    Unk0200b2ac t;
-    Unk0200b2ac u;
-
     mUnk_04 = a;
-    t.mUnk_00 = data_020391e8;
-    t.mUnk_04 = b->mUnk_04;
-    t.mUnk_08 = b->mUnk_08;
-    u.mUnk_00 = data_020391e8;
-    u.mUnk_04 = c->mUnk_04;
-    u.mUnk_08 = c->mUnk_08;
-    func_0201b67c(&t, &u);
-    u.mUnk_00 = data_020391e8;
-    t.mUnk_00 = data_020391e8;
+    func_0201b67c(*b, *c);
     mUnk_88.mUnk_04 = d->mUnk_04;
     mUnk_88.mUnk_08 = d->mUnk_08;
     mUnk_94.mUnk_04 = e->mUnk_04;
     mUnk_94.mUnk_08 = e->mUnk_08;
     func_v2();
-    mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
+    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
 }
 
-static inline s32 func_0201b67c_inline(Unk0200b2ac *a) {
-    return *((volatile s32 *) (&a->mUnk_04));
-}
-
-void UnkStruct_0201afec::func_0201b67c(Unk0200b2ac *a, Unk0200b2ac *b) {
-    u32 c = 0;
-    s32 d;
-    if (a->mUnk_04 < b->mUnk_04) {
-        mUnk_58.mUnk_04 = (s64) func_0201b67c_inline(a);
-        mUnk_58.mUnk_08 = a->mUnk_08;
-        mUnk_64.mUnk_04 = b->mUnk_04;
-        mUnk_64.mUnk_08 = b->mUnk_08;
+void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
+    if (a.mUnk_04 < b.mUnk_04) {
+        mUnk_58 = a;
+        mUnk_64 = b;
     } else {
-        d = *((volatile s32 *) (&b->mUnk_04));
-        c = d;
-        mUnk_58.mUnk_04 = c;
-        mUnk_58.mUnk_08 = b->mUnk_08;
-        mUnk_64.mUnk_04 = a->mUnk_04;
-        mUnk_64.mUnk_08 = a->mUnk_08;
+        mUnk_58 = b;
+        mUnk_64 = a;
     }
 }
 

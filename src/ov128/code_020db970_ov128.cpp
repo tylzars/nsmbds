@@ -143,7 +143,7 @@ void UnkStruct_020db4a4::func_v1(s32 a) {
             func_02043464(&mUnk_0c.mUnk_04, mUnk_18.mUnk_04, mUnk_24.mUnk_04);
             func_02043464(&mUnk_0c.mUnk_08, mUnk_18.mUnk_08, mUnk_24.mUnk_08);
             func_02043464(&mUnk_30, 0x4000, 0x300);
-            if (func_02045ddc((Unk020391e8 *) &mUnk_0c, &mUnk_18.mUnk_04) != 0) {
+            if (func_02045ddc((UnkStruct_020391e8 *) &mUnk_0c, &mUnk_18.mUnk_04) != 0) {
                 return;
             }
             if (mUnk_30 != 0x4000) {
@@ -245,8 +245,8 @@ void UnkStruct_020db4a4::func_ov128_020dc050(s32 a) {
     mUnk_18.mUnk_04 = ((a % 5 << 5) + 48) << 12;
     mUnk_18.mUnk_08 = (a / 5 * 48) << 12;
     mUnk_36 = a;
-    mUnk_24 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(&mUnk_18, &mUnk_0c.mUnk_04);
-    func_02045f14((Unk020391e8 *) &mUnk_24, 0x124);
+    mUnk_24 = func_02045fb8(&mUnk_18, &mUnk_0c.mUnk_04);
+    func_02045f14((UnkStruct_020391e8 *) &mUnk_24, 0x124);
     if (mUnk_24.mUnk_04 < 0) {
         mUnk_24.mUnk_04 = -mUnk_24.mUnk_04;
     }

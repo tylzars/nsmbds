@@ -27,16 +27,16 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     UnkStruct_02039208 v3(a[0] << 12, a[1] << 12, 0);
     UnkStruct_02039208 v4(b[0] << 12, b[1] << 12, 0);
     mUnk_0c =
-        *(Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(
-             &((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&v3, (Vec3 *) &v4.x), 0x800)
+        *(Vec3 *) &func_02045b24(
+             &func_02045bdc(&v3, (Vec3 *) &v4.x), 0x800)
              .x;
     *(Vec3 *) &mUnk_28.x =
-        *(Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&v4, (Vec3 *) &v3.x)
+        *(Vec3 *) &func_02045b90(&v4, (Vec3 *) &v3.x)
              .x;
-    ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_28);
+    func_02045908(&mUnk_28);
     UnkStruct_02039208 v5(0, 0, 0x1000);
     mUnk_1c =
-        *(Vec3 *) &((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_020459ac)(&mUnk_28, (Vec3 *) &v5.x)
+        *(Vec3 *) &func_020459ac(&mUnk_28, (Vec3 *) &v5.x)
              .x;
     if ((mUnk_1c.y < 0 && c == 0) || (mUnk_1c.y > 0 && c != 0)) {
         mUnk_1c.x = -mUnk_1c.x;
@@ -48,11 +48,11 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     mUnk_58.x = -mUnk_1c.x;
     mUnk_58.y = -mUnk_1c.y;
     mUnk_58.z = -mUnk_1c.z;
-    func_02045abc((Unk02039208 *) &mUnk_58, 0x800);
+    func_02045abc((UnkStruct_02039208 *) &mUnk_58, 0x800);
     func_ov129_020c4ea8_inline(&v3, &mUnk_0c);
     func_ov129_020c4ea8_inline(&v4, &mUnk_0c);
     s32 v6 = 0x1000;
-    s32 v7 = func_020459fc((Unk02039208 *) &v3, (Vec3 *) &v4.x);
+    s32 v7 = func_020459fc((UnkStruct_02039208 *) &v3, (Vec3 *) &v4.x);
     if (v7 > 0x80000) {
         v6 = func_01ffc9c0(v7, 0x80000);
         s32 v8 = func_01ffc968(v6);

@@ -8,7 +8,7 @@
 #include "main/code_02005eb0.h"
 #include "main/code_02022a50.h"
 #include "autoload_2/code_0204d23c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_01ffef50.h"
 #include "ov123/unk_types.h"
 #include "ov010/code_02108bec.h"
@@ -473,7 +473,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         } else if (mUnk_4dd == 5) {
             UnkStruct_02039208 v2(mUnk_4cc - mUnk_5c.x, 0, 0);
             v2 = func_ov000_02098814(v2);
-            func_02045abc((Unk02039208 *) &v2, 0x4000);
+            func_02045abc((UnkStruct_02039208 *) &v2, 0x4000);
             mUnk_cc.x = v2.x;
             mUnk_cc.y = 0;
             mUnk_cc.z = 0;
@@ -493,7 +493,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e8f4() {
         } else if (mUnk_4dd == 7) {
             UnkStruct_02039208 v4(mUnk_4b8.x - mUnk_5c.x, 0, 0);
             v4 = func_ov000_02098814(v4);
-            func_02045abc((Unk02039208 *) &v4, 0x4000);
+            func_02045abc((UnkStruct_02039208 *) &v4, 0x4000);
             mUnk_cc.x = v4.x;
             mUnk_cc.y = 0;
             mUnk_cc.z = 0;

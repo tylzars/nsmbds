@@ -3,7 +3,7 @@
 #include "main/code_02021108.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02023f80.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_0207d1b8.h"
 
 void UnkStruct_02126a38::func_ov130_02126c7c() {

@@ -9,7 +9,7 @@
 #include "main/code_0201fb30.h"
 #include "main/code_0201a834.h"
 #include "main/code_02013c00.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 class UnkStruct_021284e8;
 

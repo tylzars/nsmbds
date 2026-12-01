@@ -42,15 +42,15 @@ void UnkStruct_0209f188::func_ov127_0209f240() {
     func_ov127_0209f240_inline((UnkStruct_02039208D *) &mUnk_10, (Vec3 *) &mUnk_20.x);
     a = data_02080304[(((u16) (mUnk_00.y >> 1)) >> 4) * 2];
     UnkStruct_02039208 t1(a, 0, a);
-    func_02045abc((Unk02039208 *) &t1, 0x400);
+    func_02045abc((UnkStruct_02039208 *) &t1, 0x400);
     UnkStruct_02039208 t2 =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_10, (Vec3 *) &t1.x);
+        func_02045bdc(&mUnk_10, (Vec3 *) &t1.x);
     d = func_ov127_0209f240_inlineC((UnkStruct_02039208D *) &mUnk_30, (Vec3 *) &t2.x);
-    UnkStruct_02039208 t3 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(&mUnk_30, d);
-    func_02045abc((Unk02039208 *) &t3, 0x300);
+    UnkStruct_02039208 t3 = func_02045b24(&mUnk_30, d);
+    func_02045abc((UnkStruct_02039208 *) &t3, 0x300);
     func_ov127_0209f240_inlineB((UnkStruct_02039208D *) &mUnk_10, (Vec3 *) &t3.x);
     UnkStruct_02039208 t4(t2.x, t2.y, t2.z);
-    if (func_020458b0((Unk02039208 *) &t4)) {
+    if (func_020458b0((UnkStruct_02039208 *) &t4)) {
         Unk021395d0 q2;
         Unk021395d0 q = data_ov130_021395d0;
         func_ov130_02137528(&q2, &mUnk_30, &t4);
@@ -75,7 +75,7 @@ void UnkStruct_0209f188::func_ov127_0209f3e8(UnkStruct_02039208 a, UnkStruct_020
     mUnk_30.x = v.x;
     mUnk_30.y = v.y;
     mUnk_30.z = v.z;
-    func_02045808((Unk02039208 *) &mUnk_30, (s16) func_0200e6f4());
+    func_02045808((UnkStruct_02039208 *) &mUnk_30, (s16) func_0200e6f4());
     mUnk_40 = data_ov130_021395d0;
     func_ov130_02137528(&mUnk_40, (UnkStruct_02039208 *) &v, &mUnk_30);
     mUnk_50 = 1;

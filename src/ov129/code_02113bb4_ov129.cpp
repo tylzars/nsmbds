@@ -184,7 +184,7 @@ s32 UnkStruct_0211baac::func_v9() {
     v1.x = 0;
     v1.y = 0;
     v1.z = -4088;
-    func_02045808((Unk02039208 *) &v1, -0x4000);
+    func_02045808((UnkStruct_02039208 *) &v1, -0x4000);
     reg_G3_LIGHT_VECTOR = ((s16) v1.x >> 3 & 0x3ff) | (((s16) v1.y >> 3 & 0x3ff) << 10) |
                           (((s16) v1.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;

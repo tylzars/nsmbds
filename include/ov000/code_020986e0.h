@@ -18,7 +18,7 @@
 #include "code_02044cc8.h"
 #include "main/code_0201cd7c.h"
 #include "autoload_2/code_0204c568.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "main/code_02021d78.h"
 #include "autoload_2/code_0204d23c.h"
 #include "main/code_0201f624.h"

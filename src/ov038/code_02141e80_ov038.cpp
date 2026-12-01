@@ -36,7 +36,7 @@ s32 UnkStruct_0214337c::func_v9() {
 void UnkStruct_0214337c::func_v50() {
     UnkStruct_02039208 a;
     UnkStruct_020986e0::func_v50();
-    a = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+    a = func_02045bdc(&mUnk_5c, &mUnk_8c);
     func_02022b64(0x9d, &a);
     func_02022b64(0x9e, &a);
 }
@@ -49,7 +49,7 @@ void UnkStruct_0214337c::func_v49() {
 void UnkStruct_0214337c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_02039208 v;
     UnkStruct_020986e0::func_v62(a, b, c, d);
-    v = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+    v = func_02045bdc(&mUnk_5c, &mUnk_8c);
     func_02022b64(0x9d, &v);
     func_02022b64(0x9e, &v);
 }

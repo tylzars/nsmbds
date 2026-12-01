@@ -156,9 +156,9 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
     s32 c;
     s32 d;
     s32 e;
-    func_02045808((Unk02039208 *) &v1, -0x1000);
-    func_02045760((Unk02039208 *) &v1, 0x1000);
-    func_02045760((Unk02039208 *) &v2, mUnk_2e8);
+    func_02045808((UnkStruct_02039208 *) &v1, -0x1000);
+    func_02045760((UnkStruct_02039208 *) &v1, 0x1000);
+    func_02045760((UnkStruct_02039208 *) &v2, mUnk_2e8);
     reg_G3_LIGHT_VECTOR = (((s16) v1.x >> 3) & 0x3ff) | ((((s16) v1.y >> 3) & 0x3ff) << 10) |
                           ((((s16) v1.z >> 3) & 0x3ff) << 20);
     reg_G3_LIGHT_VECTOR = (((s16) v2.x >> 3) & 0x3ff) | ((((s16) v2.y >> 3) & 0x3ff) << 10) |

@@ -10,7 +10,7 @@
 #include "main/code_0200aed8.h"
 #include "registers.h"
 #include "code_01ffc918.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 
 void func_ov129_020c3878(s32 a);

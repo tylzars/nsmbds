@@ -11,6 +11,6 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02007f70.h"
 #include "main/code_02021108.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02063894.h"

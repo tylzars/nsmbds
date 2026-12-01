@@ -16,7 +16,7 @@
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "main/code_0200da60.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 extern u32 data_ov010_021229fc[][2];
 extern u32 data_ov010_021227bc[][2];

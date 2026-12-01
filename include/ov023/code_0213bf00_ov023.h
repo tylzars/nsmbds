@@ -11,8 +11,8 @@
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
 #include "code_01ffef50.h"
-#include "code_020459ac.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_02043380.h"
 
 class UnkStruct_0213ec04;
 

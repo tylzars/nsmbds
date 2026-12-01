@@ -102,7 +102,7 @@ s32 UnkStruct_ov010_020f9a44::func_ov010_020f9acc(u8 a) {
             c = *((volatile s16 *) (&v6[mUnk_1b].mUnk_00));
             v1.mUnk_04 = b - (c << 12);
             v1.mUnk_08 = mUnk_00->mUnk_5c.y + (func_ov010_020f9acc_inline(v7) << 12);
-            v1 = ((UnkStruct_020391e8(*)(s32, s32, s32)) func_0200b2ac)(v1.mUnk_04, v1.mUnk_08, mUnk_18);
+            v1 = func_0200b2ac(v1.mUnk_04, v1.mUnk_08, mUnk_18);
             if (v1.mUnk_04 < 0) {
                 v1.mUnk_04 = 0;
                 if (mUnk_1b != 0 && v5 != 0) {
@@ -363,7 +363,7 @@ s32 Unk020fa730A::func_ov010_020fa444(UnkStruct_02039208 *b) {
             for (i = 0; i < v5; i++, v7++) {
                 v1.mUnk_04 = (v7->mUnk_00 << 12) - v2.mUnk_04;
                 v1.mUnk_08 = (v7->mUnk_02 << 12) - v2.mUnk_08;
-                s32 v8 = func_02045e10((Unk020391e8 *) &v1);
+                s32 v8 = func_02045e10((UnkStruct_020391e8 *) &v1);
                 if (v8 < v4) {
                     v3 = i;
                     v4 = v8;
@@ -385,7 +385,7 @@ s32 Unk020fa730A::func_ov010_020fa524(s32 b) {
         v2.mUnk_08 = v5->mUnk_02;
         v1.mUnk_04 = (v5[1].mUnk_00 - v2.mUnk_04) << 12;
         v1.mUnk_08 = (v5[1].mUnk_02 - v2.mUnk_08) << 12;
-        v3 += func_02045e10((Unk020391e8 *) &v1);
+        v3 += func_02045e10((UnkStruct_020391e8 *) &v1);
     }
     return v3;
 }
@@ -403,7 +403,7 @@ s32 Unk020fa730A::func_ov010_020fa5c4(s32 b) {
             v4++;
             v1.mUnk_04 = (v4->mUnk_00 - v2.mUnk_04) << 12;
             v1.mUnk_08 = (v4->mUnk_02 - v2.mUnk_08) << 12;
-            v3 += func_02045e10((Unk020391e8 *) &v1);
+            v3 += func_02045e10((UnkStruct_020391e8 *) &v1);
         }
     }
     return v3;
@@ -423,7 +423,7 @@ s32 Unk020fa730A::func_ov010_020fa67c() {
             v4++;
             v1.mUnk_04 = (v4->mUnk_00 - v2.mUnk_04) << 12;
             v1.mUnk_08 = (v4->mUnk_02 - v2.mUnk_08) << 12;
-            v3 += func_02045e10((Unk020391e8 *) &v1);
+            v3 += func_02045e10((UnkStruct_020391e8 *) &v1);
         }
     }
     return v3;

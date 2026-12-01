@@ -10,7 +10,7 @@
 #include "main/code_02013c00.h"
 #include "main/unk_types.h"
 #include "code_01ffef50.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "ov080/unk_types.h"
 #include "ov010/code_02108bec.h"
 

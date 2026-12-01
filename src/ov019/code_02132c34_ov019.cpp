@@ -363,7 +363,7 @@ void UnkStruct_0213746c::func_ov019_02133f98(s32 a) {
     if (mUnk_937[a] != 0) {
         mUnk_937[a]--;
         {
-            UnkStruct_02039208 v = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
+            UnkStruct_02039208 v = func_02045bdc(
                 &mUnk_5c, (Vec3 *) &mUnk_d44[a].x);
             e = v;
         }

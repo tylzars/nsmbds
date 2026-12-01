@@ -13,7 +13,7 @@
 #include "main/code_0202509c.h"
 #include "code_0205a094.h"
 #include "code_02059220.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 #include "code_0204430c.h"
 #include "code_01ffbcac.h"
 #include "code_01ffc9dc.h"

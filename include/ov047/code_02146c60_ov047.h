@@ -9,7 +9,7 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_02013c00.h"
 #include "main/code_020a0edc.h"
-#include "code_020459ac.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_02043380.h"
 
 BOOL func_ov047_02147454(void);

@@ -15,7 +15,7 @@
 #include "main/code_02016e98.h"
 #include "main/code_02021108.h"
 #include "code_01ffef50.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02046644.h"
 #include "code_0205582c.h"
 #include "code_0206f53c.h"

@@ -21,7 +21,7 @@
 #include "main/code_0201fb30.h"
 #include "main/code_02021d78.h"
 #include "autoload_2/code_0204c568.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_0205a70c.h"
 
 struct Unk02128604 {

@@ -9,7 +9,7 @@
 #include "ov011/code_0212b160.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201fb30.h"
-#include "code_01fff93c.h"
+#include "itcm/code_01fff93c.h"
 
 extern Unk02020608Fn1 data_ov010_021282d0;
 

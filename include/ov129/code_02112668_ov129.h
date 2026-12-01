@@ -15,7 +15,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0202509c.h"
 #include "registers.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 
 class UnkStruct_02113934 {
 public:

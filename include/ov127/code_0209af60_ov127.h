@@ -9,6 +9,6 @@
 #include "main/code_02023f04.h"
 #include "main/code_0200da60.h"
 #include "code_01ffc968.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_0207fcd4.h"

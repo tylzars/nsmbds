@@ -1,78 +1,52 @@
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 
-void func_02043f10(Unk020391e8 *a, Unk020391e8 *b, s32 c, s32 d) {
-    Unk020391e8 e;
-    Unk020391e8 f;
-    Unk020391e8 g;
-    Unk020391e8 h;
+void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
+    UnkStruct_020391e8 e;
 
-    e.mUnk_00 = data_020391e8;
     if (func_02045e2c(a, &b->mUnk_04)) {
-        func_02045fb8(&f, a, &b->mUnk_04);
-        func_02045f60(&g, &f, c);
-        e.mUnk_04 = g.mUnk_04;
-        e.mUnk_08 = g.mUnk_08;
-        g.mUnk_00 = data_020391e8;
-        f.mUnk_00 = data_020391e8;
+        e = func_02045f60(&func_02045fb8(a, &b->mUnk_04), c);
         if (func_02045e10(&e) > d) {
-            func_02045d1c(&h, &e);
-            h.mUnk_00 = data_020391e8;
+            func_02045d1c(&e);
             func_02045f14(&e, d);
         }
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
     }
-    e.mUnk_00 = data_020391e8;
 }
 
-// non-matching: add r0, sp, #4 before the first movs r1, r0, not add r0, sp, #0; add r0, r4, #4 and mov r2, r0 before the third call,
-// not mov r2, r4, cmp r4, #0, addne r2, r4, #4, cmp r4, #0, addne r4, r4, #4 and mov r0, r4; size 0xd0 vs 0xe0
-BOOL func_02043e30(Unk02039208 *a, Unk02039208 *b, s32 c) {
-    Unk02039208 d;
-    Unk02039208 e;
-    s32 f;
+BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
     if (c != 0) {
-        func_02045b90(&d, a, &b->mUnk_04);
-        f = VEC_Mag(&d.mUnk_04);
+        UnkStruct_02039208 d = func_02045b90(a, (Vec3 *) &b->x);
+        s32 f = VEC_Mag((Vec3 *) ((u8 *) &d + 4));
         if (f == 0 || f <= c) {
-            a->mUnk_04.x = b->mUnk_04.x;
-            a->mUnk_04.y = b->mUnk_04.y;
-            a->mUnk_04.z = (u8) b->mUnk_04.z;
-            d.mUnk_00 = data_02039208;
+            a->x = b->x;
+            a->y = b->y;
+            a->z = b->z;
             return 1;
         }
-        func_02045b24(&e, &d, func_01ffc9c0(c, f));
-        VEC_Subtract(&a->mUnk_04, &e.mUnk_04, &a->mUnk_04);
-        e.mUnk_00 = data_02039208;
-        d.mUnk_00 = data_02039208;
+        UnkStruct_02039208 e = func_02045b24(&d, func_01ffc9c0(c, f));
+        VEC_Subtract(a, &e, a);
     } else {
-        if (func_02045a80(a, &b->mUnk_04)) {
+        if (func_02045a80(a, (Vec3 *) &b->x)) {
             return 1;
         }
     }
     return 0;
 }
 
-BOOL func_02043d5c(Unk020391e8 *a, Unk020391e8 *b, s32 c) {
-    Unk020391e8 d;
-    Unk020391e8 e;
-    s32 f;
-
+BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
     if (c != 0) {
-        func_02045fb8(&d, a, &b->mUnk_04);
-        f = func_02045e10(&d);
+        UnkStruct_020391e8 d = func_02045fb8(a, &b->mUnk_04);
+        s32 f = func_02045e10(&d);
         if (f == 0 || f <= c) {
             a->mUnk_04 = b->mUnk_04;
             a->mUnk_08 = b->mUnk_08;
-            d.mUnk_00 = data_020391e8;
             return TRUE;
         }
-        func_02045f60(&e, &d, func_01ffc9c0(c, f));
+        UnkStruct_020391e8 e = func_02045f60(&d, func_01ffc9c0(c, f));
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
-        e.mUnk_00 = data_020391e8;
-        d.mUnk_00 = data_020391e8;
     } else {
         if (func_02045e5c(a, &b->mUnk_04)) {
             return TRUE;
@@ -81,8 +55,8 @@ BOOL func_02043d5c(Unk020391e8 *a, Unk020391e8 *b, s32 c) {
     return FALSE;
 }
 
-s16 func_02043d30(Unk02039208 *a, Unk02039208 *b) {
-    return func_02043b6c(b->mUnk_04.x - a->mUnk_04.x, b->mUnk_04.z - a->mUnk_04.z);
+s16 func_02043d30(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
+    return func_02043b6c(b->x - a->x, b->z - a->z);
 }
 
 void func_02043d10(void) {
@@ -368,17 +342,15 @@ s32 func_02043790(s32 a, s32 b) {
 }
 
 BOOL func_02043750(s32 a, s32 b, s32 c) {
-    s32 e;
     if (b < c) {
-        enum { K0 } d = 0;
-        if (a >= b && a <= c) {
+        BOOL d = 0;
+        if ((a >= b && a <= c) != 0) {
             d = 1;
         }
         return d;
     } else {
         BOOL d = 0;
-        e = a >= c && a <= b;
-        if (e) {
+        if ((a >= c && a <= b) != 0) {
             d = 1;
         }
         return d;

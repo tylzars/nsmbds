@@ -34,19 +34,6 @@ struct Unk02018fb8B {
     /* 04 */ u8 mUnk_04;
 };
 
-struct Unk02019c18 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct Unk020196dc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unk027e00c8 {
     /* 00 */ u8 pad_00[0xfc];
     /* fc */ u32 mUnk_fc;
@@ -70,9 +57,9 @@ public:
     void func_0201a1fc();
     void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_020030d8 *h, u8 i, u8 j);
 
-    /* 28 */ Unk02019c18 mUnk_28;
-    /* 34 */ Unk02019c18 mUnk_34;
-    /* 40 */ Unk02019c18 mUnk_40;
+    /* 28 */ UnkStruct_020391e8 mUnk_28;
+    /* 34 */ UnkStruct_020391e8 mUnk_34;
+    /* 40 */ UnkStruct_020391e8 mUnk_40;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
@@ -84,6 +71,8 @@ public:
     UnkStruct_02019bc8();
     virtual ~UnkStruct_02019bc8();
 };
+
+class UnkStruct_02039208;
 
 class UnkStruct_02019948 : public UnkStruct_02019bc8 {
 public:
@@ -103,7 +92,7 @@ public:
     NNSG3dResDict *func_020197d4();
     s32 func_020197bc(s32 a);
     BOOL func_0201972c(s32 a, MtxFx43 *b);
-    BOOL func_020196dc(s32 a, Unk020196dc *b);
+    BOOL func_020196dc(s32 a, UnkStruct_02039208 *b);
     BOOL func_0201967c(s32 a);
 
     /* 04 */ NNSG3dRenderObj mUnk_04;

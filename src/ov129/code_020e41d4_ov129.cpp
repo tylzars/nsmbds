@@ -178,8 +178,8 @@ void UnkStruct_020e41d4::func_ov129_020e4840() {
 
 void func_ov129_020e4944(void) {
     UnkStruct_02039208 v1(0, 0, -4088);
-    func_02045808((Unk02039208 *) &v1, 0);
-    func_02045760((Unk02039208 *) &v1, 12288);
+    func_02045808((UnkStruct_02039208 *) &v1, 0);
+    func_02045760((UnkStruct_02039208 *) &v1, 12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
 }

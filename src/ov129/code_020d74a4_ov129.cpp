@@ -110,12 +110,8 @@ void UnkStruct_020d9000::func_ov129_020d78c8() {
     mUnk_1f14 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            Unk020391e8 v1;
-            v1.mUnk_00 = data_020391e8;
-            v1.mUnk_04 = data_ov129_021197e8[i];
-            v1.mUnk_08 = 32768;
+            UnkStruct_020391e8 v1(data_ov129_021197e8[i], 32768);
             mUnk_1cc0[i].func_ov129_020d5490(&v1);
-            v1.mUnk_00 = data_020391e8;
         }
     }
     func_ov130_02122d50();
@@ -320,7 +316,7 @@ void UnkStruct_020d9000::func_ov129_020d80c8() {
     s32 i = 0;
     UnkStruct_020d5ee8 *v1 = mUnk_1bc0;
     for (; i < 4; i++) {
-        if (func_02045e2c((Unk020391e8 *) &v1->mUnk_04, &v1->mUnk_10.mUnk_04) != 0) {
+        if (func_02045e2c((UnkStruct_020391e8 *) &v1->mUnk_04, &v1->mUnk_10.mUnk_04) != 0) {
             return;
         }
         v1++;
@@ -338,7 +334,7 @@ void UnkStruct_020d9000::func_ov129_020d8134() {
     UnkStruct_020d5ee8 *v1 = mUnk_1bc0;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (func_02045e2c((Unk020391e8 *) &v1->mUnk_10, &v1->mUnk_04.mUnk_04) != 0) {
+            if (func_02045e2c((UnkStruct_020391e8 *) &v1->mUnk_10, &v1->mUnk_04.mUnk_04) != 0) {
                 return;
             }
         }
@@ -409,7 +405,7 @@ void UnkStruct_020d9000::func_ov129_020d82c0() {
     UnkStruct_020d5ee8 *v3 = mUnk_1bc0;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            if (func_02045e2c((Unk020391e8 *) (&v3->mUnk_10), &v3->mUnk_04.mUnk_04) != 0) {
+            if (func_02045e2c((UnkStruct_020391e8 *) (&v3->mUnk_10), &v3->mUnk_04.mUnk_04) != 0) {
                 return;
             }
         }
@@ -537,7 +533,7 @@ BOOL UnkStruct_020d9000::func_ov129_020d8840() {
     s32 i = 0;
     UnkStruct_020d5ee8 *v1 = mUnk_1bc0;
     for (; i < 4; i++) {
-        if (func_02045e2c((Unk020391e8 *) &v1->mUnk_04, &v1->mUnk_10.mUnk_04) != 0) {
+        if (func_02045e2c((UnkStruct_020391e8 *) &v1->mUnk_04, &v1->mUnk_10.mUnk_04) != 0) {
             return FALSE;
         }
         v1++;

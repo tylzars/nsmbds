@@ -14,7 +14,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_02023f80.h"
 #include "ov000/code_020c0140.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_01ffe660.h"
 
 extern u32 data_ov010_021226f8[];

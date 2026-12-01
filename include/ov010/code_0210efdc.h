@@ -16,7 +16,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_02013c00.h"
 #include "main/code_02003bf8.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 extern Unk02020608Fn1 data_ov010_02127e90;
 extern Unk02020608Fn1 data_ov010_02127e88;

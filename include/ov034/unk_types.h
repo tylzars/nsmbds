@@ -28,7 +28,7 @@
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
 #include "autoload_2/code_0204c568.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 
 class UnkStruct_02145214;
 class UnkStruct_0214539c;

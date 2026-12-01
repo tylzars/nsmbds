@@ -334,7 +334,7 @@ void UnkStruct_021330a4::func_ov020_02130f1c() {
     }
     for (s32 i = 0; i < 3; i++) {
         UnkStruct_020391e8 v2;
-        v2 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(&v1, &mUnk_84c[i].mUnk_04);
+        v2 = func_02045ff4(&v1, &mUnk_84c[i].mUnk_04);
         mUnk_538[i].mUnk_14.mUnk_00 = v2.mUnk_04;
         mUnk_538[i].mUnk_14.mUnk_04 = v2.mUnk_08;
     }

@@ -6,7 +6,7 @@
 #include "ov128/code_020ba9ac_ov128.h"
 #include "main/code_0202509c.h"
 #include "main/code_02003bf8.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 void func_ov128_020beb10(void);
 void func_ov128_020beb90(void);

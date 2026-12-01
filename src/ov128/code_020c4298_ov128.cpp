@@ -7,7 +7,7 @@ void func_ov128_020c4298(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
-    func_02045808((Unk02039208 *) &a, -8192);
+    func_02045808((UnkStruct_02039208 *) &a, -8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

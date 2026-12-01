@@ -10,7 +10,7 @@
 #include "main/code_02023f04.h"
 #include "main/code_02023f80.h"
 #include "main/code_020018ec.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 
 extern u16 *data_ov128_020fffa4[];
 extern u16 *data_ov128_020fff98[];

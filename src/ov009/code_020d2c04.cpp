@@ -371,9 +371,7 @@ s32 UnkStruct_020daaec::func_v0() {
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
     UnkStruct_02039208 v(0, -0x1000, -0x1000);
-    Unk02039208 t;
-    func_02045908(&t, (Unk02039208 *) &v);
-    ((UnkStruct_02039208 *) &t)->UnkStruct_02039208::~UnkStruct_02039208();
+    func_02045908((UnkStruct_02039208 *) &v);
     for (s32 i = 0; i < 4; i++) {
         {
             UnkStruct_02039208 x(v.x, v.y, v.z);

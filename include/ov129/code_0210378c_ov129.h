@@ -8,7 +8,7 @@
 #include "ov129/code_020bf08c_ov129.h"
 #include "main/code_020a0edc.h"
 #include "code_0204baf0.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 #include "main/code_02023f04.h"
 #include "main/code_0200e73c.h"
 #include "main/code_0200da60.h"
@@ -19,7 +19,7 @@
 #include "code_0205803c.h"
 #include "code_020580c4.h"
 #include "code_02066e64.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 
 class UnkStruct_02105e3c;
 

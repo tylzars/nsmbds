@@ -1,7 +1,7 @@
 #include "ov071/code_021759a0_ov071.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020986e0.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_01ffef50.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
@@ -21,12 +21,12 @@ s32 UnkStruct_02179398::func_v9() {
     if (mUnk_564 != 0) {
         UnkStruct_020cee34::func_v9();
         UnkStruct_02039208 v1;
-        mUnk_3f4.func_020196dc(0, (Unk020196dc *) &v1);
+        mUnk_3f4.func_020196dc(0, &v1);
         mUnk_4f8 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&v1, (Vec3 *) &mUnk_5c.x);
+            func_02045b90(&v1, (Vec3 *) &mUnk_5c.x);
         mUnk_4f8.y = mUnk_4f8.y - 0x6000;
-        mUnk_3f4.func_020196dc(4, (Unk020196dc *) &mUnk_508);
-        mUnk_3f4.func_020196dc(3, (Unk020196dc *) &mUnk_518);
+        mUnk_3f4.func_020196dc(4, &mUnk_508);
+        mUnk_3f4.func_020196dc(3, &mUnk_518);
     } else {
         UnkStruct_02039208 v3(mUnk_5c);
         UnkStruct_020391f8 v4(mUnk_9c);

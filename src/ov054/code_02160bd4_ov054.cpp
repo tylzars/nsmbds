@@ -10,7 +10,7 @@ void UnkStruct_02160bd4::func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d) {
 }
 
 s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
-    UnkStruct_020391e8 v1 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(b, &a->mUnk_04);
+    UnkStruct_020391e8 v1 = func_02045fb8(b, &a->mUnk_04);
     c->mUnk_04 = v1.mUnk_04;
     c->mUnk_08 = v1.mUnk_08;
     v1.mUnk_04 += 0x80;
@@ -49,7 +49,7 @@ UnkStruct_0200314c *UnkStruct_02160bd4::func_ov054_02160d10(UnkStruct_020391e8 *
         s32 v6 = 0;
         UnkStruct_020391e8 *v7;
         for (v3 = mUnk_1c, v7 = v3 + 1; v7 < v2; v3++, v7++) {
-            v6 += func_02045ddc((Unk020391e8 *) v3, &v7->mUnk_04);
+            v6 += func_02045ddc((UnkStruct_020391e8 *) v3, &v7->mUnk_04);
             *v5++ = v6;
         }
         v3 = mUnk_1c;
@@ -213,7 +213,7 @@ Unk02161f04A *UnkStruct_02161f04::func_ov054_021612c8(UnkStruct_020391e8 *a, Unk
         s32 v8 = 0;
         UnkStruct_020391e8 *v9;
         for (v5 = mUnk_20, v9 = v5 + 1; v9 < v4; v5++, v9++) {
-            v8 += func_02045ddc((Unk020391e8 *) v5, &v9->mUnk_04);
+            v8 += func_02045ddc((UnkStruct_020391e8 *) v5, &v9->mUnk_04);
             *v7++ = v8;
         }
         v5 = mUnk_20;
@@ -260,7 +260,7 @@ Unk02161f04A *UnkStruct_02161f04::func_ov054_021614c8(Unk02161f04A *a, UnkStruct
 }
 
 s32 UnkStruct_02161f04::func_ov054_02161540(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
-    UnkStruct_020391e8 v1 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(b, &a->mUnk_04);
+    UnkStruct_020391e8 v1 = func_02045fb8(b, &a->mUnk_04);
     v1.mUnk_04 += 0x80;
     v1.mUnk_04 >>= 8;
     v1.mUnk_08 += 0x80;
@@ -296,11 +296,11 @@ UnkStruct_020391e8 *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
         (v3++)->mUnk_08 = v2->mUnk_08;
         v2++;
     } while (v3 < v4);
-    UnkStruct_020391e8 v5 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
+    UnkStruct_020391e8 v5 = func_02045fb8(
         (UnkStruct_020391e8 *) v2, &v2[-1].mUnk_04);
     v5.mUnk_04 = v5.mUnk_04 << 1;
     v5.mUnk_08 = v5.mUnk_08 << 1;
-    UnkStruct_020391e8 v6 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(&v5, &v2[-1].mUnk_04);
+    UnkStruct_020391e8 v6 = func_02045ff4(&v5, &v2[-1].mUnk_04);
     v3->mUnk_04 = v6.mUnk_04;
     v3->mUnk_08 = v6.mUnk_08;
     return v3 + 1;
@@ -346,11 +346,11 @@ UnkStruct_020391e8 *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
         (v3++)->mUnk_08 = v2->mUnk_08;
         v2++;
     } while (v3 < v4);
-    UnkStruct_020391e8 v5 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
+    UnkStruct_020391e8 v5 = func_02045fb8(
         (UnkStruct_020391e8 *) v2, &v2[-1].mUnk_04);
     v5.mUnk_04 = v5.mUnk_04 << 1;
     v5.mUnk_08 = v5.mUnk_08 << 1;
-    UnkStruct_020391e8 v6 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(&v5, &v2[-1].mUnk_04);
+    UnkStruct_020391e8 v6 = func_02045ff4(&v5, &v2[-1].mUnk_04);
     v3->mUnk_04 = v6.mUnk_04;
     v3->mUnk_08 = v6.mUnk_08;
     return v3 + 1;

@@ -78,7 +78,7 @@ void UnkStruct_0214929c::func_v50() {
     }
     UnkStruct_021284e8 *r4 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v1 =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+        func_02045bdc(&mUnk_5c, &mUnk_8c);
     mUnk_3e4 = 1;
     mUnk_120.func_ov000_020a4658();
     mUnk_484.func_0201c01c();

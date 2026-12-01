@@ -47,7 +47,7 @@ public:
     virtual ~UnkStruct_0201afec();
     virtual void func_v2();
     virtual void func_v4();
-    void func_0201b67c(Unk0200b2ac *a, Unk0200b2ac *b);
+    void func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b);
     void func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d, UnkStruct_020030d8 *e);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;

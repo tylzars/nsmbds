@@ -4,7 +4,7 @@
 #include "main/code_0200ce10.h"
 #include "code_0205582c.h"
 #include "code_02046644.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "main/code_020119e8.h"
 struct Unk02055978;
 

@@ -11,7 +11,7 @@ Unk0215d25cFn data_ov054_0217189c = &UnkStruct_0215d25c::func_ov054_0215d7f0;
 UnkStruct_0215d25c::~UnkStruct_0215d25c() {}
 
 void UnkStruct_0215d25c::func_v68() {
-    mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_550);
+    mUnk_3f4.func_020196dc(2, &mUnk_550);
     mUnk_560.x = mUnk_550.x;
     mUnk_560.y = mUnk_550.y;
     mUnk_560.z = mUnk_550.z;

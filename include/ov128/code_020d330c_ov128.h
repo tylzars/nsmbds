@@ -7,5 +7,5 @@
 #include "main/code_0200da60.h"
 #include "main/code_0201c1e4.h"
 #include "main/code_020018ec.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"

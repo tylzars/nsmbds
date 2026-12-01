@@ -38,7 +38,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
         v9.mUnk_04 *= v4;
         v9.mUnk_08 *= v4;
         {
-            UnkStruct_020391e8 v10 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(
+            UnkStruct_020391e8 v10 = func_02045ff4(
                 (UnkStruct_020391e8 *) b, &v9.mUnk_04);
             u32 v11 = (u16) (s16) (v10.mUnk_04 >> 6) | ((u16) (s16) (v10.mUnk_08 >> 6) << 16);
             reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
@@ -46,7 +46,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
             reg_G3_VTX_16 = 0;
         }
         {
-            UnkStruct_020391e8 v12 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
+            UnkStruct_020391e8 v12 = func_02045fb8(
                 (UnkStruct_020391e8 *) b, &v9.mUnk_04);
             u16 v27 = (u16) (s16) (v5 >> 8);
             u32 v13 = (u16) (s16) (v12.mUnk_04 >> 6) | ((u16) (s16) (v12.mUnk_08 >> 6) << 16);
@@ -65,14 +65,14 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
             v16.mUnk_04 *= v4;
             v16.mUnk_08 *= v4;
             {
-                UnkStruct_020391e8 v17 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(
+                UnkStruct_020391e8 v17 = func_02045ff4(
                     (UnkStruct_020391e8 *) b, &v16.mUnk_04);
                 u32 v18 = (u16) (s16) (v17.mUnk_04 >> 6) | ((u16) (s16) (v17.mUnk_08 >> 6) << 16);
                 reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
                 reg_G3_VTX_XY = v18;
             }
             {
-                UnkStruct_020391e8 v19 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
+                UnkStruct_020391e8 v19 = func_02045fb8(
                     (UnkStruct_020391e8 *) b, &v16.mUnk_04);
                 u32 v20 = (u16) (s16) (v19.mUnk_04 >> 6) | ((u16) (s16) (v19.mUnk_08 >> 6) << 16);
                 v6 = v14;
@@ -88,14 +88,14 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
         v22.mUnk_04 *= v4;
         v22.mUnk_08 *= v4;
         {
-            UnkStruct_020391e8 v23 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045ff4)(
+            UnkStruct_020391e8 v23 = func_02045ff4(
                 (UnkStruct_020391e8 *) b, &v22.mUnk_04);
             u32 v24 = (u16) (s16) (v23.mUnk_04 >> 6) | ((u16) (s16) (v23.mUnk_08 >> 6) << 16);
             reg_G3_TEXCOORD = (u16) (s16) (b->mUnk_0c >> 8);
             reg_G3_VTX_XY = v24;
         }
         {
-            UnkStruct_020391e8 v25 = ((UnkStruct_020391e8(*)(UnkStruct_020391e8 *, s32 *)) func_02045fb8)(
+            UnkStruct_020391e8 v25 = func_02045fb8(
                 (UnkStruct_020391e8 *) b, &v22.mUnk_04);
             u32 v26 = (u16) (s16) (v25.mUnk_04 >> 6) | ((u16) (s16) (v25.mUnk_08 >> 6) << 16);
             reg_G3_TEXCOORD = v7 | (u16) (s16) (b->mUnk_0c >> 8);

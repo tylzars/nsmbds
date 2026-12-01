@@ -10,8 +10,8 @@
 #include "code_01ff8f20.h"
 #include "code_01ff9010.h"
 #include "code_01ffc9dc.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_020580c4.h"
 #include "code_0207fcd4.h"
 

@@ -9,7 +9,7 @@
 #include "code_02063894.h"
 #include "main/code_0200bed4.h"
 #include "main/code_02013c00.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "autoload_2/code_0204d23c.h"
 #include "code_02060f04.h"
 #include "code_0204baf0.h"
@@ -155,7 +155,7 @@ public:
     virtual ~UnkStruct_020030a4();
     virtual void func_v2();
     void func_0201b88c(s32 a, s32 b, s32 c, s32 d);
-    void func_0201b8c0(Unk0200b2ac *a, Unk0200b2ac *b);
+    void func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b);
     void func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e);
     void func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8 *b, UnkStruct_020030d8 *c);
 
@@ -218,8 +218,8 @@ struct Unk0200b510A {
 
 class UnkStruct_0200b39c {
 public:
-    void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i);
-    void func_0200b3f4(s32 a, s32 b, s32 c, u8 d, u8 e, Unk020391e8 *f, u16 g, void *h, u8 i);
+    void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
+    void func_0200b3f4(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
     s32 func_0200b44c();
     void func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e);
 

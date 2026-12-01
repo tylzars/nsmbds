@@ -15,7 +15,7 @@
 #include "code_01ff9010.h"
 #include "code_02044cc8.h"
 #include "code_02063b4c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02066e64.h"
 
 extern u8 data_ov129_021189fc[];

@@ -185,7 +185,7 @@ void UnkStruct_020e4010::func_ov010_020e3f58() {
             v2.mUnk_04 = v3->mUnk_3c.x;
             v2.mUnk_08 = v3->mUnk_3c.y;
             v3->mUnk_58.func_0200b3f4(v3->mUnk_0c.x, v3->mUnk_0c.y + 0x4000,
-                                      (u8) (v3->mUnk_84 | (v3->mUnk_85 ^ 1)), 0, 3, (Unk020391e8 *) &v2, 0, v1, 0);
+                                      (u8) (v3->mUnk_84 | (v3->mUnk_85 ^ 1)), 0, 3, &v2, 0, v1, 0);
         }
         v3++;
     }
@@ -210,11 +210,8 @@ UnkStruct_020e4010::UnkStruct_020e4010() {
     }
 }
 
-// non-matching: sub sp, sp, #12 frame with ldr r3, [r1] and ldr ip, [r1, #4] stored to [sp] and [sp, #4], not ldr r3,
-// [pc, #16] and bx ip; size 0x3c vs 0x24
 void func_ov010_020e4114(void) {
-    void (UnkStruct_0201d9b8::*v1)() = &UnkStruct_0201d9b8::func_0201d9e4;
-    func_0207ff4c(data_ov010_0212955c, 16, 0x34, *(void (**)(void *)) &v1);
+    func_0207ff4c(data_ov010_0212955c, 16, 0x34, func_0201d9e4);
 }
 
 void func_ov000_020ab110(UnkStruct_020a6c28 *a);

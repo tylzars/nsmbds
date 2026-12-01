@@ -14,9 +14,9 @@ UnkStruct_ov017_0212f900::~UnkStruct_ov017_0212f900() {
 }
 
 void UnkStruct_ov017_0212f900::func_v68() {
-    mUnk_3f4.func_020196dc(5, (Unk020196dc *) &mUnk_4c8);
+    mUnk_3f4.func_020196dc(5, &mUnk_4c8);
     mUnk_4c8.y -= 0x4000;
-    mUnk_3f4.func_020196dc(6, (Unk020196dc *) &mUnk_4d8);
+    mUnk_3f4.func_020196dc(6, &mUnk_4d8);
 }
 
 BOOL UnkStruct_ov017_0212f900::func_v20() {

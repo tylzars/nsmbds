@@ -4,7 +4,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02006b64.h"
 #include "main/code_02023f80.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
@@ -168,7 +168,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
         mUnk_097c[i].mUnk_2c = v2 + (i * 65536) / mUnk_2414;
         mUnk_097c[i].mUnk_08.mUnk_04 = 0;
         mUnk_097c[i].mUnk_08.mUnk_08 = 196608;
-        func_02045c28((Unk02039208 *) &mUnk_097c[i].mUnk_08, (s16) mUnk_097c[i].mUnk_2c);
+        func_02045c28((UnkStruct_020391e8 *) &mUnk_097c[i].mUnk_08, (s16) mUnk_097c[i].mUnk_2c);
         mUnk_097c[i].mUnk_08.mUnk_04 += 524288;
         mUnk_097c[i].mUnk_08.mUnk_08 += 393216;
         mUnk_097c[i].mUnk_00 = 1;

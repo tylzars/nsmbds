@@ -4,10 +4,9 @@
 #include "code_0207ff4c.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
-#include "code_020459ac.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
-struct Unk02039208;
 struct Unk02044cc8;
 
 struct Unk02087650 {
@@ -141,6 +140,11 @@ public:
         z = c;
     }
     UnkStruct_02039208(const UnkStruct_02039208 &a) {
+        x = a.x;
+        y = a.y;
+        z = a.z;
+    }
+    UnkStruct_02039208(const Vec3 &a) {
         x = a.x;
         y = a.y;
         z = a.z;

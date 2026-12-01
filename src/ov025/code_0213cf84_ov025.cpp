@@ -487,7 +487,7 @@ BOOL UnkStruct_0213cf84::func_ov025_0213df5c() {
             v8.y = v13->y;
             v8.z = v13->z;
             UnkStruct_02039208 v9 =
-                ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&v8, (Vec3 *) &mUnk_5c.x);
+                func_02045b90(&v8, (Vec3 *) &mUnk_5c.x);
             s16 v10;
             if (mUnk_2bd != 0) {
                 v10 = func_02043b6c(v9.x, -v9.y) + 0x4000;
@@ -497,7 +497,7 @@ BOOL UnkStruct_0213cf84::func_ov025_0213df5c() {
             func_020433f8(&mUnk_9c.mUnk_04, v10, 0x100);
             v9.z = 0;
             v9 = func_ov000_02098814(v9);
-            func_02045abc((Unk02039208 *) &v9, 0xc00);
+            func_02045abc((UnkStruct_02039208 *) &v9, 0xc00);
             mUnk_cc.x = v9.x;
             mUnk_cc.y = v9.y;
             mUnk_cc.z = 0;

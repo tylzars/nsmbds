@@ -163,10 +163,10 @@ BOOL UnkStruct_021759a0::func_ov067_02175cfc() {
             }
             func_020433f8((s16 *) &mUnk_9c.mUnk_04, v4, 0x100);
             UnkStruct_02039208 f =
-                ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&e, (Vec3 *) &mUnk_5c.x);
+                func_02045b90(&e, (Vec3 *) &mUnk_5c.x);
             f.z = 0;
             f = func_ov000_02098814(f);
-            func_02045abc((Unk02039208 *) &f, 0xc00);
+            func_02045abc((UnkStruct_02039208 *) &f, 0xc00);
             s32 v10 = f.x;
             s32 v11 = f.y;
             mUnk_cc.x = v10;

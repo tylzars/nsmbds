@@ -45,9 +45,9 @@ void UnkStruct_020f3388::func_ov128_020f4f64() {
         for (s32 i = 0; i < 3; i++) {
             mUnk_20[i].mUnk_04 += mUnk_44[i].mUnk_04;
             mUnk_20[i].mUnk_08 += mUnk_44[i].mUnk_08;
-            s32 v1 = func_02045e10((Unk020391e8 *) &mUnk_44[i]) * 6 / 8;
-            if (func_02045cd0((Unk020391e8 *) &mUnk_44[i]) != 0) {
-                func_02045f14((Unk020391e8 *) &mUnk_44[i], v1);
+            s32 v1 = func_02045e10((UnkStruct_020391e8 *) &mUnk_44[i]) * 6 / 8;
+            if (func_02045cd0((UnkStruct_020391e8 *) &mUnk_44[i]) != 0) {
+                func_02045f14((UnkStruct_020391e8 *) &mUnk_44[i], v1);
             }
         }
     }

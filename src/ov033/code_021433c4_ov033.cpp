@@ -211,7 +211,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143ad0() {
             v3.x = 0;
             v3.y = 0;
             v3.z = 0xd000;
-            func_02045760((Unk02039208 *) &v3, mUnk_9c.mUnk_06);
+            func_02045760((UnkStruct_02039208 *) &v3, mUnk_9c.mUnk_06);
             Vec3 *v4 = (Vec3 *) ((u8 *) &v2 + 4);
             VEC_Add(v4, (Vec3 *) &v3.x, v4);
             mUnk_3f4 = func_02022890(mUnk_3f4, 0xb5, v2, 0, 0, 0, 0);

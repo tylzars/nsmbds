@@ -15,7 +15,7 @@ void UnkStruct_020e6334::func_ov010_020e4ef8() {
     v1[1] = 0;
     v2.mUnk_04 = 0x1000;
     v2.mUnk_08 = 0x1000;
-    mUnk_14.func_0200b3f4(mUnk_2c.x, mUnk_2c.y + 0x4000, mUnk_b0 & 0xff, 0, 3, (Unk020391e8 *) &v2, 0, v1,
+    mUnk_14.func_0200b3f4(mUnk_2c.x, mUnk_2c.y + 0x4000, mUnk_b0 & 0xff, 0, 3, &v2, 0, v1,
                           0);
 }
 
@@ -108,7 +108,7 @@ void UnkStruct_020e6334::func_ov010_020e51c8() {
         a.x = mUnk_2c.x - v4;
         a.y = c;
         a.z = 0;
-        if (func_02043e30((Unk02039208 *) (&a), (Unk02039208 *) (&b), 0x8000) == 1) {
+        if (func_02043e30((UnkStruct_02039208 *) (&a), (UnkStruct_02039208 *) (&b), 0x8000) == 1) {
             if (func_020202c0(mUnk_af) < v1) {
                 func_020202d0(mUnk_af, v1);
             }

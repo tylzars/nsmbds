@@ -42,7 +42,7 @@ void UnkStruct_020ee5b0::func_ov128_020f075c() {
     mUnk_5c50.x = v1.x;
     mUnk_5c50.y = v1.y;
     mUnk_5c50.z = v1.z;
-    { UnkStruct_02039208 v2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&mUnk_5c50); }
+    { UnkStruct_02039208 v2 = func_02045908(&mUnk_5c50); }
     mUnk_5c60 = data_ov130_021395d0;
     func_ov130_02137528(&mUnk_5c60, &v1, &mUnk_5c50);
     mUnk_5c60.func_ov130_02137b44();

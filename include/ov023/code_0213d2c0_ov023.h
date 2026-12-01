@@ -6,7 +6,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02018b1c.h"
 #include "code_01ffe660.h"
-#include "code_01fff93c.h"
+#include "itcm/code_01fff93c.h"
 #include "main/code_02021d78.h"
 #include "main/code_02009560.h"
 

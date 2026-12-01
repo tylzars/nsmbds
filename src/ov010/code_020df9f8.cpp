@@ -403,7 +403,7 @@ BOOL UnkStruct_02126428::func_v20() {
     BOOL v1 = data_02085a84 != 0;
     if (v1) {
         UnkStruct_02039208 v2 =
-            ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+            func_02045bdc(&mUnk_5c, &mUnk_8c);
         if (func_ov000_020a76d4(v2.x, v2.y)) {
             func_v55();
             return 1;

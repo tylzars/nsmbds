@@ -68,12 +68,8 @@ void UnkStruct_0201b074::func_v2() {
     mUnk_88 = mUnk_4c;
 }
 
-// non-matching: size, frame: ldr r1, [pc, #308] stored by str r1, [sp], not ldr r5, [pc, #304] stored by str r5, [sp];
-// ldr r4, [pc, #128] with add r5, sp, #12 before ldrb r0, [r7, #50] and str r4, [sp, #12], not add r4, sp, #12 and str
-// r5, [sp, #12]; size 0x14c vs 0x144
 void UnkStruct_0201b074::func_v3() {
     UnkStruct_020030d8 l;
-    Unk0200b2ac m;
     Unk0201b0e8B *n;
     Unk0200b2ac *q;
     s16 d;
@@ -99,10 +95,7 @@ void UnkStruct_0201b074::func_v3() {
             do {
                 if ((u8) (n->mUnk_32 & 4) == 0) {
                     q = n->mUnk_08;
-                    func_0200b2ac((struct Unk01ffe8e0L *) (&m), n->mUnk_20, n->mUnk_24, d);
-                    l.mUnk_04 = m.mUnk_04;
-                    m.mUnk_00 = data_020391e8;
-                    l.mUnk_08 = m.mUnk_08;
+                    l = func_0200b2ac(n->mUnk_20, n->mUnk_24, d);
                     q->mUnk_04 = l.mUnk_04 + mUnk_64.mUnk_04;
                     if ((mUnk_4e & 0x40) == 0) {
                         q->mUnk_08 = l.mUnk_08 + mUnk_64.mUnk_08;
@@ -212,15 +205,11 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
             }
             {
                 UnkStruct_020030d8 l;
-                Unk0200b2ac m;
 
                 l.mUnk_04 = d + mUnk_00->mUnk_5c.x - a->mUnk_28[1].mUnk_04;
                 l.mUnk_08 = h + mUnk_00->mUnk_5c.y - a->mUnk_28[1].mUnk_08;
-                func_0200b2ac((struct Unk01ffe8e0L *) &m, l.mUnk_04, l.mUnk_08, (s16) -w);
-                m.mUnk_00 = data_020391e8;
-                l.mUnk_04 = m.mUnk_04;
-                l.mUnk_08 = m.mUnk_08;
-                mUnk_10 = m.mUnk_08 - h;
+                l = func_0200b2ac(l.mUnk_04, l.mUnk_08, -w);
+                mUnk_10 = l.mUnk_08 - h;
                 v1 = (a->mUnk_23 & 2) ? 0 : -h;
                 k = a->mUnk_14 - h * 2;
                 if (mUnk_10 > k || mUnk_10 < v1) {
@@ -309,15 +298,11 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
             }
             {
                 UnkStruct_020030d8 l;
-                Unk0200b2ac m;
 
                 l.mUnk_04 = d + (a->mUnk_28[i].mUnk_04 - mUnk_00->mUnk_5c.x);
                 l.mUnk_08 = h + (a->mUnk_28[i].mUnk_08 - mUnk_00->mUnk_5c.y);
-                func_0200b2ac((struct Unk01ffe8e0L *) &m, l.mUnk_04, l.mUnk_08, (s16) -w);
-                m.mUnk_00 = data_020391e8;
-                l.mUnk_04 = m.mUnk_04;
-                l.mUnk_08 = m.mUnk_08;
-                mUnk_10 = v1 + (m.mUnk_08 - h);
+                l = func_0200b2ac(l.mUnk_04, l.mUnk_08, -w);
+                mUnk_10 = v1 + (l.mUnk_08 - h);
                 mUnk_14 = l.mUnk_08 - h;
                 v3 = a->mUnk_14;
                 if (!(a->mUnk_23 & 2)) {

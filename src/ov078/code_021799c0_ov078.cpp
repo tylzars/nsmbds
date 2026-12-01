@@ -7,7 +7,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02018b1c.h"
 #include "main/code_020204d0.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "ov078/unk_types.h"
 #include "ov010/code_02108bec.h"
 

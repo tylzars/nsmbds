@@ -11,7 +11,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_0204430c.h"
 #include "ov011/code_0212b160.h"
@@ -87,9 +87,9 @@ BOOL UnkStruct_0217fd20::func_ov089_0217f14c() {
                 } else {
                     func_02012398(0x140, &mUnk_5c);
                 }
-                UnkStruct_02039208 v2 = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(
+                UnkStruct_02039208 v2 = func_02045b90(
                     &mUnk_544, (Vec3 *) &mUnk_534.x);
-                ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(&v2);
+                func_02045908(&v2);
                 s16 v4[3];
                 v4[0] = v2.x;
                 v4[1] = v2.y;

@@ -3,7 +3,7 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "code_01ffef50.h"
 #include "code_01ffe660.h"
 #include "ov010/code_02108bec.h"
@@ -278,7 +278,7 @@ void UnkStruct_0217bff0::func_v50() {
     mUnk_120.func_ov000_020a4658();
     UnkStruct_021284e8 *v3 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v4 =
-        ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, &mUnk_8c);
+        func_02045bdc(&mUnk_5c, &mUnk_8c);
     if (v3->mUnk_7b7 < 10) {
         v3->mUnk_7b7 = v3->mUnk_7b7 + 1;
     }

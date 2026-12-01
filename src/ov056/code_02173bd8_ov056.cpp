@@ -31,11 +31,11 @@ s32 UnkStruct_02173e1c::func_v3() {
 }
 
 void UnkStruct_02173e1c::func_v68() {
-    mUnk_3f4.func_020196dc(5, (Unk020196dc *) &mUnk_640);
+    mUnk_3f4.func_020196dc(5, &mUnk_640);
     if (mUnk_2bd != 0) {
-        mUnk_3f4.func_020196dc(4, (Unk020196dc *) &mUnk_620);
+        mUnk_3f4.func_020196dc(4, &mUnk_620);
     } else {
-        mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_620);
+        mUnk_3f4.func_020196dc(2, &mUnk_620);
     }
     if (mUnk_682 == 0) {
         return;

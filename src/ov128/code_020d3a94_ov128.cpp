@@ -159,7 +159,7 @@ void UnkStruct_020d0eac::func_ov128_020d4024() {
                 UnkStruct_020d0f3c *e = &mUnk_2538[i];
                 UnkStruct_020391e8 *u = (UnkStruct_020391e8 *) (&e->mUnk_18[0]);
                 q = *u;
-                e->func_ov128_020d25e4(func_02045ddc((Unk020391e8 *) (&q), &p.mUnk_04));
+                e->func_ov128_020d25e4(func_02045ddc((UnkStruct_020391e8 *) (&q), &p.mUnk_04));
             }
 
             func_ov130_021232bc(9);

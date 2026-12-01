@@ -11,7 +11,7 @@
 #include "ov011/code_0212b160.h"
 #include "ov000/code_020adc74.h"
 #include "main/code_02013c00.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 
 extern Unk02020608Fn1 data_ov010_02128320;

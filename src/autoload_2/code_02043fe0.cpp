@@ -1,0 +1,74 @@
+#include "autoload_2/code_02043fe0.h"
+#include "autoload_2/code_02045760.h"
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+// non-matching: umull ip, r1, r3, r1 then adds r1, ip, r2 with no adc and ldr r0, [r0] after the str, not umull r3, r1, r3, r1, adds r2, r2, r3, adc r1, r1, r2 and mov r0, r1; size 0x28 vs 0x2c
+u32 func_020442b0(u32 *a) {
+    u64 x = (u64) *a * 0x19660d + 0x3c6ef35f;
+    *a = (u32) x;
+    return *a;
+}
+
+Unk02044280 func_02044280(Unk02044280 *b, Unk02044280 *c) {
+    return Unk02044280(b->mUnk_0 - c->mUnk_0, b->mUnk_2 - c->mUnk_2);
+}
+
+s32 func_02044120(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, s32 d, s32 e) {
+    UnkStruct_02039208 f;
+
+    if (func_02045a40(a, (Vec3 *) &b->x)) {
+        f = func_02045b90(a, (Vec3 *) &b->x);
+        s32 h = VEC_Mag((Vec3 *) ((u8 *) &f + 4));
+        if (h < e) {
+            a->x = b->x;
+            a->y = b->y;
+            a->z = b->z;
+        } else {
+            s32 i = (s32) (((s64) h * c + 0x800) >> 12);
+            func_02045abc(&f, c);
+            if (i != 0) {
+                if (i > d) {
+                    func_02045abc(&f, func_01ffc9c0(d, i));
+                } else if (i < e) {
+                    func_02045abc(&f, func_01ffc9c0(e, i));
+                }
+                VEC_Subtract(a, &f, a);
+            } else {
+                a->x = b->x;
+                a->y = b->y;
+                a->z = b->z;
+            }
+        }
+    }
+    return func_020459fc(a, (Vec3 *) &b->x);
+}
+
+s32 func_02043fe0(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d, s32 e) {
+    UnkStruct_020391e8 f;
+
+    if (func_02045e2c(a, &b->mUnk_04)) {
+        f = func_02045fb8(a, &b->mUnk_04);
+        s32 h = func_02045e10(&f);
+        if (h < e) {
+            a->mUnk_04 = b->mUnk_04;
+            a->mUnk_08 = b->mUnk_08;
+        } else {
+            s32 i = (s32) (((s64) h * c + 0x800) >> 12);
+            func_02045f14(&f, c);
+            if (i != 0) {
+                if (i > d) {
+                    func_02045f14(&f, func_01ffc9c0(d, i));
+                } else if (i < e) {
+                    func_02045f14(&f, func_01ffc9c0(e, i));
+                }
+                a->mUnk_04 -= f.mUnk_04;
+                a->mUnk_08 -= f.mUnk_08;
+            } else {
+                a->mUnk_04 = b->mUnk_04;
+                a->mUnk_08 = b->mUnk_08;
+            }
+        }
+    }
+    return func_02045ddc(a, &b->mUnk_04);
+}

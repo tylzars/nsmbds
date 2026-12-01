@@ -7,7 +7,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200a234.h"
 #include "main/code_020204d0.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_01ffe660.h"
 #include "code_01ffef50.h"
 

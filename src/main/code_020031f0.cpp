@@ -191,16 +191,12 @@ UnkStruct_020031f0 *func_02003844(void) {
 void UnkStruct_02003878::func_02003878() {}
 
 void UnkStruct_02003878::func_0200387c() {
-    Unk020391e8 l;
-
     func_020434d8(&mUnk_78, 0, 1);
     if (mUnk_78 & 1) {
         return;
     }
-    l.mUnk_08 = l.mUnk_04 = mUnk_64;
-    l.mUnk_00 = data_020391e8;
+    UnkStruct_020391e8 l(mUnk_64, mUnk_64);
     mUnk_10.func_0200b39c(mUnk_40, mUnk_42, 0, mUnk_7c, 0, &l, 0, 0, 0);
-    l.mUnk_00 = data_020391e8;
 }
 
 void UnkStruct_02003878::func_02003904() {

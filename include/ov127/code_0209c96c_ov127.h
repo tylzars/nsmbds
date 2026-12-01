@@ -6,8 +6,8 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0200da60.h"
 #include "code_01ffc968.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 
 void func_ov127_0209c96c(void);
 void func_ov127_0209c9ac(void);

@@ -294,7 +294,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
         a = -a;
     }
     {
-        UnkStruct_02039208 e = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(
+        UnkStruct_02039208 e = func_02045b24(
             &d, (s32) (((s64) VEC_DotProduct((Vec3 *) &mUnk_40.x, (Vec3 *) &d.x) * 5120 + 0x800) >> 12));
         VEC_Subtract((Vec3 *) &mUnk_40.x, (Vec3 *) &e.x, (Vec3 *) &mUnk_40.x);
     }
@@ -316,7 +316,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
         mUnk_6c = func_02022890(mUnk_6c, 8, h, NULL, NULL, NULL, NULL);
     }
     {
-        UnkStruct_02039208 i = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, s32)) func_02045b24)(
+        UnkStruct_02039208 i = func_02045b24(
             &d, (s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
         VEC_Add((Vec3 *) &mUnk_40.x, (Vec3 *) &i.x, (Vec3 *) &mUnk_40.x);
     }

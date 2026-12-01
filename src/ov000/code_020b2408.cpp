@@ -1,5 +1,5 @@
 #include "ov000/code_020b2408.h"
-#include "code_01fff93c.h"
+#include "itcm/code_01fff93c.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
@@ -13,9 +13,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     s32 j;
     s32 k;
 
-    l.mUnk_00 = data_020391e8;
     if (data_ov000_020caca0[c] != 0) {
-        l.mUnk_00 = data_020391e8;
         return;
     }
     s32 n0 = -data_ov000_020cae70[c][0];
@@ -25,7 +23,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     l.mUnk_e = n1 >> 12;
     l.mUnk_10 = data_ov000_020cae60[c][0] >> 12;
     l.mUnk_12 = data_ov000_020cae60[c][1] >> 12;
-    l.mUnk_08 = b << 12;
+    l.mUnk_00.mUnk_08 = b << 12;
     if (e < 0) {
         e = 0x4000 - e;
     } else {
@@ -154,5 +152,4 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
         }
     }
     func_ov000_020b8780(a, b, c);
-    l.mUnk_00 = data_020391e8;
 }

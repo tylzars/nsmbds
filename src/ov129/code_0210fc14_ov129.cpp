@@ -1,5 +1,5 @@
 #include "ov129/code_0210fc14_ov129.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "ov129/code_02111158_ov129.h"
 
 Unk02110428FnB data_ov129_02122640[5] = {
@@ -38,15 +38,15 @@ void UnkStruct_0210d70c::func_ov129_0210fc14() {
         if (mUnk_60.mUnk_04 != 0 || mUnk_60.mUnk_08 != 0) {
             mUnk_04.mUnk_04 += mUnk_60.mUnk_04;
             mUnk_04.mUnk_08 += mUnk_60.mUnk_08;
-            s32 v1 = func_02045e10((Unk020391e8 *) &mUnk_60);
+            s32 v1 = func_02045e10((UnkStruct_020391e8 *) &mUnk_60);
             if (v1 - 0x200 < 0) {
                 mUnk_60.mUnk_04 = 0;
                 mUnk_60.mUnk_08 = 0;
-            } else if (func_02045cd0((Unk020391e8 *) &mUnk_60) == 0) {
+            } else if (func_02045cd0((UnkStruct_020391e8 *) &mUnk_60) == 0) {
                 mUnk_60.mUnk_04 = 0;
                 mUnk_60.mUnk_08 = 0;
             } else {
-                func_02045f14((Unk020391e8 *) &mUnk_60, v1 - 0x200);
+                func_02045f14((UnkStruct_020391e8 *) &mUnk_60, v1 - 0x200);
             }
         } else if (data_0208b4c8[mUnk_00].mUnk_00 != 0) {
             UnkStruct_020391e8 v2;
@@ -54,9 +54,9 @@ void UnkStruct_0210d70c::func_ov129_0210fc14() {
             mUnk_04.mUnk_08 = (data_0208b4c8[mUnk_00].mUnk_03 - mUnk_40.mUnk_08) << 12;
             v2.mUnk_04 = mUnk_04.mUnk_04 - mUnk_10.mUnk_04;
             v2.mUnk_08 = mUnk_04.mUnk_08 - mUnk_10.mUnk_08;
-            s32 v3 = func_02045e10((Unk020391e8 *) &v2);
+            s32 v3 = func_02045e10((UnkStruct_020391e8 *) &v2);
             if (mUnk_4c == 1 && v3 >= 0x10000) {
-                if (func_02045cd0((Unk020391e8 *) &v2) != 0) {
+                if (func_02045cd0((UnkStruct_020391e8 *) &v2) != 0) {
                     mUnk_04.mUnk_04 = mUnk_10.mUnk_04;
                     mUnk_04.mUnk_08 = mUnk_10.mUnk_08;
                     mUnk_04.mUnk_04 += v2.mUnk_04;
@@ -93,7 +93,7 @@ void UnkStruct_0210d70c::func_ov129_0210fc14() {
                     mUnk_04.mUnk_08 += v2.mUnk_08;
                 }
             } else if (v3 >= 0x4000) {
-                if (func_02045cd0((Unk020391e8 *) &v2) != 0) {
+                if (func_02045cd0((UnkStruct_020391e8 *) &v2) != 0) {
                     mUnk_04.mUnk_04 = mUnk_10.mUnk_04;
                     mUnk_04.mUnk_08 = mUnk_10.mUnk_08;
                     mUnk_04.mUnk_04 += v2.mUnk_04;
@@ -155,8 +155,7 @@ void UnkStruct_0210d70c::func_ov129_021100f0(s32 a, UnkStruct_020391e8 *b) {
 // non-matching: size, frame: push {r4, r5, lr}, sub sp, sp, #12 and str r3, [sp] before the func_02045fb8 call vs push
 // {r4, lr}, sub sp, sp, #16 and str r1, [sp] after the cmp r2, #147456; size 0x80 vs 0x78
 BOOL UnkStruct_0210d734::func_ov129_0211017c(UnkStruct_020391e8 *a) {
-    UnkStruct_020391e8 v1;
-    func_02045fb8((Unk020391e8 *) &v1, (Unk020391e8 *) &mUnk_00, &a->mUnk_04);
+    UnkStruct_020391e8 v1 = func_02045fb8((UnkStruct_020391e8 *) &mUnk_00, &a->mUnk_04);
     s32 v2 = v1.mUnk_08;
     s32 v3 = v1.mUnk_04;
     s32 v4 = (s32) (((s64) v2 * v2 + 0x800) >> 12);

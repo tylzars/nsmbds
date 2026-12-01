@@ -14,7 +14,7 @@
 #include "main/code_0201c1e4.h"
 #include "main/code_02023f04.h"
 #include "main/code_020018ec.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 #include "code_0206320c.h"

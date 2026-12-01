@@ -11,7 +11,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_02023f80.h"
 #include "main/unk_types.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 extern void **data_ov128_020feefc[];
 extern s32 data_ov128_020feee4[];

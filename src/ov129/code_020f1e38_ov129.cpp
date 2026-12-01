@@ -4,7 +4,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_0200e73c.h"
 #include "main/code_0202509c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 
 void UnkStruct_020f0ae8::func_ov129_020f1e38() {
     for (s32 i = 0; i < 8; i++) {

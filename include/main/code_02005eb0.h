@@ -11,7 +11,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_02064dd8.h"
 #include "code_02063b4c.h"
-#include "code_02043fe0.h"
+#include "autoload_2/code_02043fe0.h"
 struct Unk02064dd8;
 
 typedef struct UnkStruct_02005eb0 {

@@ -8,8 +8,8 @@
 #include "main/code_02013c00.h"
 #include "code_01ffb79c.h"
 #include "code_01ffbcac.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 

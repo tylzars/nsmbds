@@ -31,7 +31,7 @@
 #include "code_0204430c.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02045760.h"
 #include "ov040/unk_types.h"
 
 class UnkStruct_02146734;

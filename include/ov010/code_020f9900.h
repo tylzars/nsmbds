@@ -8,7 +8,7 @@
 #include "ov000/code_020af0cc.h"
 #include "main/code_0201e64c.h"
 #include "main/code_02005eb0.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 
 class Unk020f9fdcC : public Vec3 {
 public:

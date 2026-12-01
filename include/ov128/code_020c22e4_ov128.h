@@ -9,7 +9,7 @@
 #include "main/code_02022a50.h"
 #include "main/code_02013c00.h"
 #include "main/code_0200aed8.h"
-#include "code_02043380.h"
+#include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 #include "code_0204430c.h"
 #include "code_0205803c.h"

@@ -15,8 +15,8 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "main/code_0200a234.h"
 #include "main/code_020046d8.h"
 
@@ -29,7 +29,7 @@ public:
     virtual UnkStruct_020391e8 func_v3();
     virtual UnkStruct_020391e8 func_v4();
     virtual UnkStruct_020391e8 func_v5();
-    void func_ov129_020d5490(Unk020391e8 *a);
+    void func_ov129_020d5490(UnkStruct_020391e8 *a);
     BOOL func_ov129_020d5544(s16 *b, s16 *c);
 
     /* 74 */ UnkStruct_020391e8 *mUnk_74;

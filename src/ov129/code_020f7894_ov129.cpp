@@ -5,8 +5,8 @@
 #include "main/code_0200e73c.h"
 #include "main/code_0201b518.h"
 #include "main/code_02021108.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 

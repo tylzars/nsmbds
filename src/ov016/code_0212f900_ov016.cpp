@@ -62,7 +62,7 @@ void UnkStruct_02133a9c::func_v68() {
         Vec3 t = data_ov016_02133768;
         MTX_MultVec43(&t, &m, (Vec3 *) &mUnk_8ec.x);
     }
-    mUnk_3f4.func_020196dc(8, (Unk020196dc *) &mUnk_8fc);
+    mUnk_3f4.func_020196dc(8, &mUnk_8fc);
 }
 
 void UnkStruct_02133a9c::func_v40() {

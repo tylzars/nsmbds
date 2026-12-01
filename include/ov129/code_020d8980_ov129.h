@@ -59,7 +59,7 @@ public:
     virtual UnkStruct_020391e8 func_v3();
     virtual UnkStruct_020391e8 func_v4();
     virtual UnkStruct_020391e8 func_v5();
-    void func_ov129_020d93d8(Unk020391e8 *a);
+    void func_ov129_020d93d8(UnkStruct_020391e8 *a);
 
     /* 74 */ UnkStruct_020391e8 mUnk_74;
     /* 80 */ UnkStruct_020391e8 mUnk_80;

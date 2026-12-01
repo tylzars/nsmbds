@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_020654f8.h"
-#include "code_02043380.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -99,11 +98,6 @@ void *func_02045650(void *a, s32 b);
 void func_02045690(void);
 void func_020456c0(void *a, void *b);
 void func_020456f8(void *a, void *b);
-void func_02045760(Unk02039208 *self, s32 a);
-void func_02045808(Unk02039208 *self, s32 a);
-s32 func_020458b0(Unk02039208 *self);
-void func_02045908(Unk02039208 *out, Unk02039208 *in);
-void func_02045958(Unk02039208 *out, Unk02039208 *a, Vec3 *b, Vec3 *c);
 
 #ifdef __cplusplus
 }

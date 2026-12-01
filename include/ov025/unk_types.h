@@ -18,8 +18,8 @@
 #include "main/code_0201e64c.h"
 #include "code_0204430c.h"
 #include "autoload_2/code_0204d23c.h"
-#include "code_02043380.h"
-#include "code_020459ac.h"
+#include "autoload_2/code_02043380.h"
+#include "autoload_2/code_02045760.h"
 
 class UnkStruct_021416c4;
 
