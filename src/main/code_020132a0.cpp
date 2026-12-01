@@ -214,8 +214,8 @@ UnkStruct_020137b8::UnkStruct_020137b8() {
     p = (UnkStruct_020137b8 *) this;
     p->mUnk_13 |= 1;
     p->mUnk_13 |= 4;
-    data_020ca850 = 0;
-    data_020ca84c = 0;
+    data_ov000_020ca850 = 0;
+    data_ov000_020ca84c = 0;
     data_02088f34 = 0;
 }
 

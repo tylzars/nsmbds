@@ -104,7 +104,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                     mUnk_48c[i].mUnk_14.mUnk_00 = v8;
                     mUnk_48c[i].mUnk_14.mUnk_04 = v7;
                     if ((u16) (mUnk_d50 & v4) == 0) {
-                        if (mUnk_b6c[i].mUnk_08 < -0x20000 - (data_020cad94[mUnk_d5b] + data_020cada4[mUnk_d5b])) {
+                        if (mUnk_b6c[i].mUnk_08 < -0x20000 - (data_ov000_020cad94[mUnk_d5b] + data_ov000_020cada4[mUnk_d5b])) {
                             mUnk_d50 |= (u16) v3;
                             func_ov000_020a4658(mUnk_48c[i].mUnk_00);
                         }

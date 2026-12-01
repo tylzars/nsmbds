@@ -126,10 +126,10 @@ BOOL UnkStruct_021388a8::func_ov013_02138dec() {
 
 BOOL UnkStruct_021388a8::func_ov013_02138d74() {
     s32 i = data_02085a7c;
-    if (mUnk_5c.x + 0x14000 < data_020cae1c[i] - 0x20000) {
+    if (mUnk_5c.x + 0x14000 < data_ov000_020cae1c[i] - 0x20000) {
         return 1;
     }
-    s32 z = data_020cad94[i];
+    s32 z = data_ov000_020cad94[i];
     s32 y = mUnk_5c.y;
     if (y - 0x14000 > 0x20000 - z) {
         return 1;

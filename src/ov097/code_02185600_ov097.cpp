@@ -116,7 +116,7 @@ BOOL UnkStruct_02188844::func_v20() {
 // sub sp, sp, #20 vs sub sp, sp, #16; 157 words differ (first +0x0)
 s32 UnkStruct_02188844::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);
-    if (data_020cadb4[data_02085a7c] != 0x1000) {
+    if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {
         v1.y -= 0x1000;
     }
     UnkStruct_020030d8 *v2 = mUnk_8c4;

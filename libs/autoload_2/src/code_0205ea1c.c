@@ -12,6 +12,7 @@
 #include "code_0206a2f0.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
+#include "code_02067e84.h"
 
 extern Unk0205ed80 *data_02093744;
 
@@ -20,7 +21,6 @@ extern void FatDisposeCallback(void *a, s32 b, void *c, s32 d);
 extern void SymbolDisposeCallback(void *a, s32 b, void *c, s32 d);
 extern s32 FS_ConvertPathToFileID(void *a, char *b);
 extern s32 FS_OpenFileFast(void *a, Unk0205f034F b);
-extern void SND_FlushCommand(s32 a);
 
 void func_0205ea1c(u32 a, void *b) {
     data_02093744->mUnk_84->mUnk_0c[a].mUnk_08 = b;

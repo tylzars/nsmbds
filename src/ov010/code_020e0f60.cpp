@@ -314,7 +314,7 @@ BOOL UnkStruct_02126428::func_ov010_020e1694() {
 
 void UnkStruct_02126428::func_ov010_020e19ac() {
     if (mUnk_458 == 0) {
-        if (mUnk_5c.y - 0x10000 <= -data_020cad94[func_02020608(data_02085a7c)->mUnk_11e]) {
+        if (mUnk_5c.y - 0x10000 <= -data_ov000_020cad94[func_02020608(data_02085a7c)->mUnk_11e]) {
             mUnk_458 = 1;
         }
     } else if (mUnk_458 == 1) {

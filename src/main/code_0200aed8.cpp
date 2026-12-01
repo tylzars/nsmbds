@@ -11,14 +11,14 @@ void func_0200b87c(void) {
     s32 i;
 
     for (i = 0; i < 28; i++) {
-        data_0212f62c[i].mUnk_04 = 0;
+        data_ov011_0212f62c[i].mUnk_04 = 0;
     }
 }
 
 void func_0200b83c(s32 a) {
-    if (data_0212f62c[a].mUnk_04 == 0) {
-        func_0200b7d0(data_0212f62c[a].mUnk_00);
-        data_0212f62c[a].mUnk_04 = 1;
+    if (data_ov011_0212f62c[a].mUnk_04 == 0) {
+        func_0200b7d0(data_ov011_0212f62c[a].mUnk_00);
+        data_ov011_0212f62c[a].mUnk_04 = 1;
     }
 }
 
@@ -64,7 +64,7 @@ void func_0200b758(Unk0200b758 *a, s32 b) {
 }
 
 void func_0200b740(s32 a) {
-    func_0200b708(data_0212f62c[a].mUnk_00);
+    func_0200b708(data_ov011_0212f62c[a].mUnk_00);
 }
 
 void func_0200b708(Unk0200b758 *a) {
@@ -263,13 +263,13 @@ BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     s32 o;
 
     k = 0;
-    if (!(data_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
+    if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
         w = b->mUnk_08 + 0x50000;
         m = data_02085aa4;
         x = a->mUnk_04 + b->mUnk_00 - w;
-        h = data_020cada4[c];
+        h = data_ov000_020cada4[c];
         y = (x & m) - (m + 1);
-        l = data_020cae1c[c];
+        l = data_ov000_020cae1c[c];
         t = y - l;
         h = h + w * 2;
         o = t + w * 2;
@@ -300,21 +300,21 @@ BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
         } else {
             r = b->mUnk_0c + 0x100000;
         }
-        return (u32) (-(q + r + data_020cad94[c]) + r * 2) > (u32) (data_020cad8c[c] + r * 2);
+        return (u32) (-(q + r + data_ov000_020cad94[c]) + r * 2) > (u32) (data_ov000_020cad8c[c] + r * 2);
     }
 }
 
 u16 func_0200b0f0(s32 a) {
-    return data_020cae98[a];
+    return data_ov000_020cae98[a];
 }
 
-// non-matching: same size, frame (sub sp, sp, #36) and push; 28 words differ from +0xc to +0x7c: data_020ca8d0 is
-// loaded at +0x2c into r2, not at +0x40 into ip; the data_020cad94 pool word at +0x20 into ip, not at +0x4c into r5;
+// non-matching: same size, frame (sub sp, sp, #36) and push; 28 words differ from +0xc to +0x7c: data_ov000_020ca8d0 is
+// loaded at +0x2c into r2, not at +0x40 into ip; the data_ov000_020cad94 pool word at +0x20 into ip, not at +0x4c into r5;
 // no add r6, r5 of 0x50000 right after ldr r5, [r1, #8]; the sums before the first compare use other registers
 BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     s32 w;
     s32 r;
-    u32 f = data_020ca8d0;
+    u32 f = data_ov000_020ca8d0;
     w = b->mUnk_08 + 0x50000;
     if ((u8) (data_0208b168[0]->mUnk_02 & 8)) {
         r = b->mUnk_0c + 0xc0000;
@@ -322,13 +322,13 @@ BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
         r = b->mUnk_0c + 0x100000;
     }
     UnkStruct_02039208 o(w, r, 0);
-    UnkStruct_02039208 u(a->mUnk_04 + b->mUnk_00 - o.x - data_020cae1c[c], -(a->mUnk_08 + b->mUnk_04 + o.y + data_020cad94[c]), 0);
+    UnkStruct_02039208 u(a->mUnk_04 + b->mUnk_00 - o.x - data_ov000_020cae1c[c], -(a->mUnk_08 + b->mUnk_04 + o.y + data_ov000_020cad94[c]), 0);
     if (!(f & 0x1000) && func_0200b0f0(d) != 0x27) {
-        if ((u32) (u.x + o.x * 2) > (u32) (data_020cada4[c] + o.x * 2)) {
+        if ((u32) (u.x + o.x * 2) > (u32) (data_ov000_020cada4[c] + o.x * 2)) {
             return 1;
         }
     }
-    return (u32) (u.y + o.y * 2) > (u32) (data_020cad8c[c] + o.y * 2);
+    return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
 }
 
 BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {

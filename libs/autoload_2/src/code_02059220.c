@@ -12,15 +12,14 @@
 #include "code_02057a8c.h"
 #include "code_02057f10.h"
 #include "code_02066e98.h"
+#include "code_0205a340.h"
+#include "code_0205a050.h"
 
 extern void func_01ff9010(void);
 extern s32 G3X_GetClipMtx(void *a);
 extern s32 G3X_GetVectorMtx(void *a);
 extern void G3X_Init(void);
 extern void func_02058184(void);
-extern void *NNS_G3dGetTex(u32 *a);
-extern void *NNS_G3dGetMdlSet(u32 *a);
-extern void NNS_G3dMdlSetMdlFogEnableFlag(Unk0205a094 *a, u32 b, s32 c);
 
 extern u32 data_027e00c8[];
 extern s32 data_027e0114[];
@@ -370,7 +369,7 @@ BOOL func_02059b68(u32 *a) {
         fb = 1;
         f9 = 1;
         f8 = 1;
-        tex = NNS_G3dGetTex(a);
+        tex = (void *)NNS_G3dGetTex((NNSG3dResFileHeader *)a);
         if (tex != 0) {
             v7 = NNS_G3dTexGetRequiredSize(tex);
             v6 = NNS_G3dTex4x4GetRequiredSize(tex);
@@ -412,7 +411,7 @@ BOOL func_02059b68(u32 *a) {
             func_02057a14(tex, 1);
         }
         if (a[0] == 0x30444d42) {
-            void *m = NNS_G3dGetMdlSet(a);
+            void *m = (void *)NNS_G3dGetMdlSet((const NNSG3dResFileHeader *)a);
 
             if (tex != 0) {
                 func_0205768c(m, tex);
@@ -460,7 +459,7 @@ void func_02059e90(Unk0205a094 *a, s32 b) {
     u32 i;
 
     for (i = 0; i < a->mUnk_18; i++) {
-        NNS_G3dMdlSetMdlFogEnableFlag(a, i, b);
+        NNS_G3dMdlSetMdlFogEnableFlag((NNSG3dResMdl *)a, i, b);
     }
 }
 

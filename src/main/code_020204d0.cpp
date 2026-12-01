@@ -8,7 +8,7 @@ void func_020204d0(s32 a, s32 b) {
 s32 func_020204e0(u32 a) {
     s32 t = data_02085a84 != 0;
     if (t) {
-        if (data_0215c89c == 2) {
+        if (data_ov052_0215c89c == 2) {
             return data_0208b364[a];
         }
     }
@@ -37,7 +37,7 @@ void func_02020580(s32 a, s32 b) {
 }
 
 void func_02020590(u32 a, u32 b, u32 c, s32 d, s32 e) {
-    data_0208b35c[a] = func_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+    data_0208b35c[a] = _Z19func_ov000_020a0b64tjP18UnkStruct_02039208P18UnkStruct_020391f8PiPa(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
 s32 func_020205ec(void) {
@@ -99,8 +99,8 @@ s32 func_02020700(void) {
         func_02020c64();
         func_020207f4();
     }
-    func_0212df4c();
-    func_0212e1a4();
+    _Z19func_ov011_0212df4cv();
+    _Z19func_ov011_0212e1a4v();
     return 1;
 }
 

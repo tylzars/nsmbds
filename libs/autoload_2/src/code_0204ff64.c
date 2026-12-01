@@ -1,5 +1,6 @@
 #include "code_0204ff64.h"
 #include "code_020533dc.h"
+#include "code_020539c4.h"
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -14,7 +15,6 @@ extern void func_0205500c(ParticleInstance *a, Unk0204ff64F *b, s32 c);
 extern void func_02054fb4(ParticleInstance *a, Unk0204ff64F *b, s32 c);
 extern void func_02054f6c(ParticleInstance *a, Unk0204ff64F *b, s32 c);
 extern void func_02054f18(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_020539c4(Unk0204ff64N *a, ParticleList *b, MtxFx43 *c);
 
 // non-matching: n in r4 (mov r4, #0), the ldr r5, [r8] pointer in r5, the ldrh r6, [r8, #28] value in r6 and the loop index in r7,
 // not n in r6, the pointer in r4, the ldrh value in r7 and the loop index in r5;
@@ -49,7 +49,7 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
     }
     if (r->mUnk_40 == 0 || b->mUnk_4c < r->mUnk_40) {
         if (b->mUnk_4c % b->mUnk_84 == 0 && b->mUnk_24_0 == 0 && b->mUnk_24_1 == 0 && b->mUnk_24_4 != 0) {
-            func_020539c4(b, &a->mUnk_1c, a->mUnk_44);
+            func_020539c4((Unk020539c4 *)b, &a->mUnk_1c, a->mUnk_44);
         }
     }
     if (h.mUnk_b8 != 0) {

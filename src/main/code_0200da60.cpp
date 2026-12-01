@@ -361,8 +361,8 @@ void func_0200dc48(void) {
     UnkStruct_020030d8 *e;
     s32 r;
 
-    data_0208770c = func_01ffc9c0(0x1000, data_020cadb4[data_02085a7c]);
-    data_020876fc = func_01ffc9c0(0x1000, data_020cadb4[data_02085a7c]);
+    data_0208770c = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
+    data_020876fc = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
     q = &data_020caef8[data_02085a7c];
     f = data_0203ab68;
     n = data_020877e0;

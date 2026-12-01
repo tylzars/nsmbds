@@ -127,9 +127,9 @@ BOOL UnkStruct_02018b68::func_02018b68(u32 *a, u32 b) {
 }
 
 void func_02018b40(void) {
-    func_02009190(data_02026ae4[func_02153a80()], 0);
+    func_02009190(data_02026ae4[_Z19func_ov052_02153a80v()], 0);
 }
 
 void func_02018b1c(void) {
-    func_020090f8(data_02026ae4[func_02153a80()]);
+    func_020090f8(data_02026ae4[_Z19func_ov052_02153a80v()]);
 }

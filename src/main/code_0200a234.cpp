@@ -23,10 +23,10 @@ BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     y = a->mUnk_08 + b->mUnk_04;
     p = b->mUnk_08;
     q = b->mUnk_0c;
-    if (x - p - data_020cae1c[c] + (p << 1) > data_020cada4[c] + (p << 1)) {
+    if (x - p - data_ov000_020cae1c[c] + (p << 1) > data_ov000_020cada4[c] + (p << 1)) {
         return 1;
     }
-    return (q << 1) - (y + q + data_020cad94[c]) > data_020cad8c[c] + (q << 1);
+    return (q << 1) - (y + q + data_ov000_020cad94[c]) > data_ov000_020cad8c[c] + (q << 1);
 }
 
 // non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not sub sp, sp, #36 @ 0x24 and add sp, sp, #36; ldr r6, [r1] before ldr lr, [r4], not ldr ip, [r4] before ldr r6, [r1];
@@ -44,14 +44,14 @@ BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     u32 g;
     m = data_02085aa4;
     x = (a->mUnk_04 + b->mUnk_00 - b->mUnk_08 & m) - (m + 1);
-    v1 = data_020cada4[c] + (b->mUnk_08 << 1);
+    v1 = data_ov000_020cada4[c] + (b->mUnk_08 << 1);
     y = x & m;
     n = 0;
-    f = data_020cae1c[c];
+    f = data_ov000_020cae1c[c];
     if (x - f + (b->mUnk_08 << 1) <= v1) {
         n++;
     }
-    e = y - data_020cae1c[c];
+    e = y - data_ov000_020cae1c[c];
     if (e + (b->mUnk_08 << 1) <= v1) {
         n++;
     }
@@ -59,23 +59,23 @@ BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
         n++;
     }
     g = f + m;
-    if (y - (data_020cae1c[c] - (m + 1)) + b->mUnk_08 * 2 <= v1) {
+    if (y - (data_ov000_020cae1c[c] - (m + 1)) + b->mUnk_08 * 2 <= v1) {
         n++;
     }
     if (n == 0) {
         return 1;
     }
     d = a->mUnk_08 + b->mUnk_04;
-    u = (b->mUnk_0c << 1) - (d + b->mUnk_0c + data_020cad94[c]);
-    return u > data_020cad8c[c] + (b->mUnk_0c << 1);
+    u = (b->mUnk_0c << 1) - (d + b->mUnk_0c + data_ov000_020cad94[c]);
+    return u > data_ov000_020cad8c[c] + (b->mUnk_0c << 1);
 }
 
 s32 func_0200acc4(s32 a) {
-    return data_020cae1c[a] + (data_020cada4[a] >> 1);
+    return data_ov000_020cae1c[a] + (data_ov000_020cada4[a] >> 1);
 }
 
 s32 func_0200aca0(s32 a) {
-    return -(data_020cad94[a] + (data_020cad8c[a] >> 1));
+    return -(data_ov000_020cad94[a] + (data_ov000_020cad8c[a] >> 1));
 }
 
 UnkStruct_02039208::UnkStruct_02039208() {

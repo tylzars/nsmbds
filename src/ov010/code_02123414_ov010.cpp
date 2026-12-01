@@ -5,4 +5,4 @@ public:
 
 inline UnkStruct_02123414::UnkStruct_02123414() {}
 
-static UnkStruct_02123414 data_ov010_02123414;
+static UnkStruct_02123414 __sinit_ov010_02123414;

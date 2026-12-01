@@ -86,10 +86,10 @@ extern u8 data_020887f0;
 extern s16 data_020262ec[];
 extern u32 data_02085aa4;
 extern u32 data_02085ad4[];
-extern s32 data_020cad8c[];
-extern s32 data_020cad94[];
-extern s32 data_020cada4[];
-extern s32 data_020cae1c[];
+extern s32 data_ov000_020cad8c[];
+extern s32 data_ov000_020cad94[];
+extern s32 data_ov000_020cada4[];
+extern s32 data_ov000_020cae1c[];
 extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {

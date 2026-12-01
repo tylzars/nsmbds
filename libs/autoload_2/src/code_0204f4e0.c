@@ -4,12 +4,12 @@
 #include "code_0204ff64.h"
 #include "code_02054a64.h"
 #include "code_02063b4c.h"
+#include "code_020539c4.h"
 
 extern void func_02063c18(void);
 extern void func_02063b4c(void);
 extern void func_02063e34(void);
 extern void func_02063c60(void);
-extern void func_020539c4(s32 a, u8 *b, MtxFx43 *c);
 extern void func_02050aa4(Unk0204f4e0E *a);
 extern void func_02050aa0(Unk0204f4e0E *a);
 extern void func_02052a8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
@@ -268,7 +268,7 @@ s32 func_0204fce4(s32 a, s32 b) {
 }
 
 void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
-    func_020539c4(b, c, a->mUnk_44);
+    func_020539c4((Unk020539c4 *)b, (ParticleList *)c, a->mUnk_44);
 }
 
 void func_0204fd34(Unk0204f4e0M *a) {

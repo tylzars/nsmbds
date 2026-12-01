@@ -139,7 +139,7 @@ s32 UnkStruct_02178b04::func_v0() {
     ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a46bc();
     if (mUnk_08 & 0x100) {
         s32 v3 = v2->mUnk_11e;
-        mUnk_5c.x = data_020cae1c[v3] + MUL_FIXED12_ROUNDED(data_ov000_020cadb4[v3], 0x80000);
+        mUnk_5c.x = data_ov000_020cae1c[v3] + MUL_FIXED12_ROUNDED(data_ov000_020cadb4[v3], 0x80000);
         mUnk_2bd = 0;
         mUnk_ec.x = 1;
         mUnk_ec.y = 1;

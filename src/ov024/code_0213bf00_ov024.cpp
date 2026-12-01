@@ -10,7 +10,7 @@ static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *a, Unk0213f470Fn *b
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_0213f470::func_v8(s32 a) {
-    u8 v1 = data_020ca850 & mUnk_11f;
+    u8 v1 = data_ov000_020ca850 & mUnk_11f;
     if (v1 == 0 && mUnk_0f == 0) {
         func_ov000_020ab9ac((UnkStruct_020a8140 *) &mUnk_564);
     }

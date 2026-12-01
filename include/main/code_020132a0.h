@@ -23,8 +23,8 @@ extern UnkStruct_020076ac *data_02085b14;
 extern u8 data_02087630;
 extern u8 data_02088f2c;
 extern u8 data_02088f34;
-extern u8 data_020ca850;
-extern u8 data_020ca84c;
+extern u8 data_ov000_020ca850;
+extern u8 data_ov000_020ca84c;
 extern u8 data_020887fc;
 extern u8 data_0203bd88[];
 

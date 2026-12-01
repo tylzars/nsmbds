@@ -170,7 +170,7 @@ s32 UnkStruct_0203d330::func_v6() {
                 func_0200e7b8(0);
                 func_0200e748();
                 func_0200ee9c(func_ov130_02122770, 0, 90, 1);
-                data_02137de4 = 0x14a;
+                data_ov130_02137de4 = 0x14a;
                 mUnk_6c = 4;
             } else {
                 mUnk_70--;
@@ -180,7 +180,7 @@ s32 UnkStruct_0203d330::func_v6() {
             }
             break;
         case 4:
-            func_02024bec(data_02137de4, 0, 0x7fff);
+            func_02024bec(data_ov130_02137de4, 0, 0x7fff);
             mUnk_6c = 5;
             break;
     }

@@ -78,8 +78,8 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
 s32 UnkStruct_0217749c::func_ov070_02175c14(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 v1;
     s8 v2 = a->mUnk_11e;
-    v1.x = data_020cae1c[v2];
-    v1.x = v1.x + data_020cada4[v2];
+    v1.x = data_ov000_020cae1c[v2];
+    v1.x = v1.x + data_ov000_020cada4[v2];
     v1.x = v1.x + 0x10000;
     v1.y = mUnk_5c.y;
     v1.z = 0x80000;

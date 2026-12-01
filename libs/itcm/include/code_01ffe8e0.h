@@ -73,18 +73,18 @@ typedef struct Unk020c2614 {
     /* 02 */ s16 mUnk_2;
 } Unk020c2614;
 
-extern u8 data_020c25c0[];
-extern Unk020c29d8 data_020c29d8[];
-extern Unk020c285c data_020c285c[];
-extern Unk020c2614 data_020c2614[];
+extern u8 data_ov000_020c25c0[];
+extern Unk020c29d8 data_ov000_020c29d8[];
+extern Unk020c285c data_ov000_020c285c[];
+extern Unk020c2614 data_ov000_020c2614[];
 extern u8 data_020391e8[];
 
-u32 func_020a9cf4(u16 a, u16 b);
+u32 _Z19func_ov000_020a9cf4jt(u16 a, u16 b);
 u32 func_01ffef50(u32 a, s32 b, u32 c, u32 d);
-s32 func_020a7fd4(Unk01ffe8e0 *a);
-u8 func_020a7fb4(Unk01ffe8e0 *a, s32 b);
-u32 func_020aabfc(Unk01ffe8e0 *a, u32 b, u32 c);
-void func_020aaba8(Unk01ffe8e0 *a, u32 b);
+s32 _ZN18UnkStruct_020a6c2819func_ov000_020a7fd4Ev(Unk01ffe8e0 *a);
+u8 _ZN18UnkStruct_020a6c2819func_ov000_020a7fb4Ej(Unk01ffe8e0 *a, s32 b);
+u32 _ZN18UnkStruct_020abcfc19func_ov000_020aabfcEjj(Unk01ffe8e0 *a, u32 b, u32 c);
+void _ZN18UnkStruct_020abcfc19func_ov000_020aaba8Ej(Unk01ffe8e0 *a, u32 b);
 void func_0200b2ac(Unk01ffe8e0L *a, s32 b, s32 c, s16 d);
 
 u32 func_01ffe8e0(Unk01ffe8e0 *a, u32 b, s32 c);

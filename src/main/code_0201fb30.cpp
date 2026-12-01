@@ -6,7 +6,7 @@ u32 func_020204c0(s32 a) {
 }
 
 void func_0202048c(s32 a) {
-    if (((data_020ca8b4 + 0xfff) >> 12) != 0) {
+    if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
         data_0208b394[a]++;
     }
 }

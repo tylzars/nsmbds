@@ -10,6 +10,7 @@
 #include "code_02066e98.h"
 #include "code_0206c648.h"
 #include "code_02065cb0.h"
+#include "code_020659f8.h"
 
 extern u8 data_02092bf8[];
 extern u8 data_02092bec[];
@@ -74,7 +75,6 @@ extern s32 func_0207e344(s32 a, s32 b);
 extern void SND_SetupChannelPcm(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 extern void SND_SetupAlarm(s32 a, s32 b, s32 c, void (*d)(Unk0205e464 *a), void *e);
-extern void OS_InitMessageQueue(void *a, void *b, s32 c);
 
 void func_0205d4b0(Unk0205d4b0 *a) {
     Unk0205d4b0H *h = a->mUnk_00;
@@ -800,7 +800,7 @@ void func_0205e878(s32 a) {
         return;
     }
     data_027e0390 = 0;
-    OS_InitMessageQueue(data_02093550, data_02093570, 8);
+    OS_InitMessageQueue((OSMessageQueue *)data_02093550, (OSMessage *)data_02093570, 8);
     func_020651e4((Unk02064dd8 *)data_02093684, (void (*)(u32))func_0205e130, 0, (u8 *)data_027e0834, 1024, a);
     data_027e038c = 1;
     func_02064fcc((Unk02064dd8 *)data_02093684);

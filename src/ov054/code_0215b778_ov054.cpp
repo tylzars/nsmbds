@@ -145,7 +145,7 @@ BOOL UnkStruct_0216e058::func_v20() {
     if (mUnk_647 <= 0) {
         if ((mUnk_70c.mUnk_64 & 0x20000000) != 0) {
             s32 v1 = data_02085a7c;
-            if ((u8) (data_020ca850 & 0x24) != 0) {
+            if ((u8) (data_ov000_020ca850 & 0x24) != 0) {
                 return 1;
             }
             s32 v2 = func_ov000_0209acd4(this, &mUnk_5c) ^ 1;

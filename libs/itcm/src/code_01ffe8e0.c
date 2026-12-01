@@ -48,13 +48,13 @@ u32 func_01ffe8e0(Unk01ffe8e0 *a, u32 b, s32 c) {
     }
     f = -d->mUnk_8;
     e = d->mUnk_4;
-    o = func_020a7fd4(a);
+    o = _ZN18UnkStruct_020a6c2819func_ov000_020a7fd4Ev(a);
     p = a->mUnk_a9;
     j = 1;
     g = (u32)((e & 0xffff0000) << 4) >> 16;
     h = (u32)((f & 0xffff0000) << 4) >> 16;
     q = h;
-    i = func_020a9cf4(g, h);
+    i = _Z19func_ov000_020a9cf4jt(g, h);
     if (i == 0x80000000 || i == 0x10000) {
         goto fin;
     }
@@ -62,7 +62,7 @@ u32 func_01ffe8e0(Unk01ffe8e0 *a, u32 b, s32 c) {
         a->mUnk_b5 = a->mUnk_b4;
         a->mUnk_b4 = 0;
         if (q > a->mUnk_96) {
-            if (data_020c25c0[p] != data_020c25c0[i & 0xff]) {
+            if (data_ov000_020c25c0[p] != data_ov000_020c25c0[i & 0xff]) {
                 j = 0;
             }
         }
@@ -87,7 +87,7 @@ u32 func_01ffe8e0(Unk01ffe8e0 *a, u32 b, s32 c) {
 again:
     for (u = 0; u < l; u++) {
         if (a->mUnk_b5 != 0) {
-            if (func_020a9cf4(g, h - 16) & 0x200000) {
+            if (_Z19func_ov000_020a9cf4jt(g, h - 16) & 0x200000) {
                 i = 0x20000a;
             }
         }
@@ -95,7 +95,7 @@ again:
             if ((i & 0x002000ff) == 0x0020000a) {
                 v = (f & 0xffff0000) - 1;
                 x = (u32)((v & 0xffff0000) << 4) >> 16;
-                z = func_020a9cf4(g, x);
+                z = _Z19func_ov000_020a9cf4jt(g, x);
                 if (z & 0x200000) {
                     i = z;
                     f = v;
@@ -104,9 +104,9 @@ again:
                 }
             }
             y = i & 0xff;
-            w = data_020c29d8[y].mUnk_0 + (s32)(((s64)t * data_020c29d8[y].mUnk_4 + 0x800) >> 12);
+            w = data_ov000_020c29d8[y].mUnk_0 + (s32)(((s64)t * data_ov000_020c29d8[y].mUnk_4 + 0x800) >> 12);
             if ((f & 0xffff) >= w - 1) {
-                f1 = func_020aabfc(a, i, b);
+                f1 = _ZN18UnkStruct_020abcfc19func_ov000_020aabfcEjj(a, i, b);
                 if (f1 != 0) {
                     k = f1 & 0x8000000;
                     goto done;
@@ -120,9 +120,9 @@ again:
                 if (b & 0x20000000) {
                     if (a->mUnk_4 != 0 && a->mUnk_1c->mUnk_8 > 0) {
                         func_0200b2ac(&j1,
-                                      a->mUnk_4->mUnk_70 - (data_020c285c[y].mUnk_0 + (g << 12)),
-                                      a->mUnk_4->mUnk_74 - (data_020c285c[y].mUnk_4 + (-h << 12)),
-                                      -data_020c2614[y].mUnk_0);
+                                      a->mUnk_4->mUnk_70 - (data_ov000_020c285c[y].mUnk_0 + (g << 12)),
+                                      a->mUnk_4->mUnk_74 - (data_ov000_020c285c[y].mUnk_4 + (-h << 12)),
+                                      -data_ov000_020c2614[y].mUnk_0);
                         if (j1.mUnk_8 > -0x1000) {
                             a->mUnk_1c->mUnk_8 = -128;
                             b &= ~0x20000000;
@@ -141,15 +141,15 @@ again:
                     if (y == 10) {
                         a->mUnk_b2 = 2;
                     } else {
-                        a->mUnk_b2 = func_020a7fb4(a, n);
+                        a->mUnk_b2 = _ZN18UnkStruct_020a6c2819func_ov000_020a7fb4Ej(a, n);
                     }
                 } else {
                     a->mUnk_a9 = 10;
                     a->mUnk_b2 = 2;
                 }
-                func_020aaba8(a, i);
+                _ZN18UnkStruct_020abcfc19func_ov000_020aaba8Ej(a, i);
                 if (p != 10) {
-                    if (func_020a7fd4(a) != o) {
+                    if (_ZN18UnkStruct_020a6c2819func_ov000_020a7fd4Ev(a) != o) {
                         a->mUnk_ac |= 1;
                     }
                 }
@@ -167,7 +167,7 @@ again:
             m = 0;
             f += 0x4000;
             h = (u32)((f & 0xffff0000) << 4) >> 16;
-            i = func_020a9cf4(g, h);
+            i = _Z19func_ov000_020a9cf4jt(g, h);
             s = h;
         }
     }
@@ -181,14 +181,14 @@ again:
         }
         h = q;
         f = r;
-        z = func_020a9cf4(h1, q);
+        z = _Z19func_ov000_020a9cf4jt(h1, q);
         for (x = 0; x < 4; x++) {
             i = func_01ffef50(z, j, x, i1);
             if (i != 0) {
                 goto again;
             }
         }
-        i = func_020a9cf4(h1, k3);
+        i = _Z19func_ov000_020a9cf4jt(h1, k3);
         for (; x < 8; x++) {
             z = func_01ffef50(i, j, x, i1);
             if (z != 0) {

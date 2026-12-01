@@ -360,7 +360,7 @@ void UnkStruct_020d0f3c::func_ov128_020d14b8() {
             t.mUnk_04 += q.mUnk_04;
             t.mUnk_08 += q.mUnk_08;
             s32 h = func_01ffc968((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-            func_ov130_0212632c(0, data_ov128_020b3f14[0], t.mUnk_04 >> 12, t.mUnk_08 >> 12, -1, -1, h, (u16) c);
+            func_ov130_0212632c(0, data_ov127_020b3f14[0], t.mUnk_04 >> 12, t.mUnk_08 >> 12, -1, -1, h, (u16) c);
         }
         k += 512;
         l += 6144;
@@ -404,7 +404,7 @@ void UnkStruct_020d0f3c::func_ov128_020d1844() {
                 g.mUnk_04 += b.mUnk_04;
                 g.mUnk_08 += b.mUnk_08;
                 s32 h = e != 0 ? 4096 : func_01ffc968((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
-                func_ov130_0212632c(1, data_ov128_020b3f14[e], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, h, (u16) c);
+                func_ov130_0212632c(1, data_ov127_020b3f14[e], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, h, (u16) c);
             } else if (mUnk_00 == data_ov128_020ff2b4) {
                 if (mUnk_a4 > 26 && mUnk_a4 < 48) {
                     UnkStruct_020391e8 g(0, -81920);
@@ -416,7 +416,7 @@ void UnkStruct_020d0f3c::func_ov128_020d1844() {
                     ((void (*)(UnkStruct_020391e8 *, s32)) func_02045c28)(&g, c);
                     g.mUnk_04 += b.mUnk_04;
                     g.mUnk_08 += b.mUnk_08;
-                    func_ov130_0212632c(1, data_ov128_020b3ee4[m], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, 4096,
+                    func_ov130_0212632c(1, data_ov127_020b3ee4[m], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, 4096,
                                         (u16) (c & 0xf800));
                 }
             }

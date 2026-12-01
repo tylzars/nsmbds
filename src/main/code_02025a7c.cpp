@@ -6,4 +6,4 @@ public:
 inline UnkStruct_02025a7c::UnkStruct_02025a7c() {
 }
 
-static UnkStruct_02025a7c data_02025a7c;
+static UnkStruct_02025a7c __sinit_02025a7c;

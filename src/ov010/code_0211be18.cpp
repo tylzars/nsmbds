@@ -48,8 +48,8 @@ void Unk02020608::func_ov010_0211be68() {
     s32 v7 = data_02080304[v5 * 2];
     s32 v9 = data_02080304[v5 * 2 + 1];
     s32 v8 = v4 << 12;
-    UnkStruct_02039208 v1(v2->mUnk_00 + data_020cae1c[v3] + (s32) (((s64) v9 * v8 + 0x800) >> 12),
-                          v2->mUnk_04 - data_020cad94[v3] + (s32) (((s64) v7 * v8 + 0x800) >> 12), 0);
+    UnkStruct_02039208 v1(v2->mUnk_00 + data_ov000_020cae1c[v3] + (s32) (((s64) v9 * v8 + 0x800) >> 12),
+                          v2->mUnk_04 - data_ov000_020cad94[v3] + (s32) (((s64) v7 * v8 + 0x800) >> 12), 0);
     func_ov010_020fdbcc(&v1);
     func_ov011_0212b838(0x128, &mUnk_5c);
     func_02020300(v3, 4000);

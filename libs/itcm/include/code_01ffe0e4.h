@@ -29,7 +29,7 @@ typedef struct Unk01ffe0e4 {
     /* b1 */ s8 mUnk_b1;
 } Unk01ffe0e4;
 
-extern s32 data_020cab18;
+extern s32 data_ov000_020cab18;
 
 u32 func_01ffe0e4(Unk01ffe0e4 *a, s32 b, s32 c, u32 d, u32 e, u32 f);
 

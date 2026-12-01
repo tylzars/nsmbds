@@ -56,23 +56,23 @@ typedef struct Unk02012038 {
     /* 0c */ s32 mUnk_c;
 } Unk02012038;
 
-extern Unk020c26ac data_020c26ac[][2];
+extern Unk020c26ac data_ov000_020c26ac[][2];
 extern u8 data_02039208[];
-extern s32 data_020cad40;
-extern u16 data_020cab10;
-extern u16 data_020cab0c;
+extern s32 data_ov000_020cad40;
+extern u16 data_ov000_020cab10;
+extern u16 data_ov000_020cab0c;
 
-u32 func_020a9cf4(u16 a, u16 b);
-s32 func_020a9d3c(void *a, s32 b, s32 c);
-void func_0209e2c8(s32 a, s32 b, u32 c);
-s32 func_020a6ca8(void *a);
+u32 _Z19func_ov000_020a9cf4jt(u16 a, u16 b);
+s32 _ZN18UnkStruct_020abcfc19func_ov000_020a9d3cEii(void *a, s32 b, s32 c);
+void _Z19func_ov000_0209e2c8jii(s32 a, s32 b, u32 c);
+s32 _ZN18UnkStruct_020abcfc19func_ov000_020a6ca8Ev(void *a);
 s32 func_0209e7d0(s32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-void func_0209e660(s32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g);
-void func_020ae638(s32 a, u32 b, s32 c, s32 d);
-void func_020aad48(void *a, s32 b, s32 c, u32 d, Unk02012038 *e);
-s32 func_020a48b8(u32 a, s32 b, s32 c);
-s32 func_020a5b28(u32 a, s32 b, s32 c, s32 d, s32 e);
-s32 func_020aabe4(void *a, u32 b);
+void _Z19func_ov000_0209e660jijihah(s32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g);
+void _Z19func_ov000_020ae638ijii(s32 a, u32 b, s32 c, s32 d);
+void _ZN18UnkStruct_020abcfc19func_ov000_020aad48EiiiP18UnkStruct_02039208(void *a, s32 b, s32 c, u32 d, Unk02012038 *e);
+s32 _Z19func_ov000_020a48b8j(u32 a, s32 b, s32 c);
+s32 _Z19func_ov000_020a5b28jiiha(u32 a, s32 b, s32 c, s32 d, s32 e);
+s32 _ZN18UnkStruct_020abcfc19func_ov000_020aabe4Ej(void *a, u32 b);
 BOOL func_02012398(u32 a, Unk02012038 *b);
 s32 func_020200d4(s32 a, s32 b);
 

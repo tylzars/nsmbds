@@ -82,7 +82,7 @@ public:
 
 extern u32 data_02026ae4[];
 
-u32 func_02153a80(void);
+u32 _Z19func_ov052_02153a80v(void);
 void func_02018f58(void *a);
 void func_020090f8(u32 a);
 BOOL func_02009190(u32 a, s32 b);

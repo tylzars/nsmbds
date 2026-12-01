@@ -154,7 +154,7 @@ void UnkStruct_0213746c::func_ov019_021332ec(s32 a) {
                     (Unk0213746cF *) ((u8 *) this + 0xd44) + a);
             mUnk_d74[a].mUnk_04 += data_ov019_02137114[a];
             mUnk_d74[a].mUnk_08 += data_ov019_02137120[a];
-            s32 v = -0x40000 - (data_020cad94[0] + data_020cad8c[0]);
+            s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
             if (mUnk_d44[a].y < v) {
                 mUnk_d44[a].y = v;
                 mUnk_3e4 |= 1 << a;

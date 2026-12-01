@@ -17,7 +17,7 @@ extern u8 data_02088804;
 extern u8 data_020887f0;
 extern u8 data_02088800;
 extern u16 data_0208883c;
-extern u16 data_02137de4;
+extern u16 data_ov130_02137de4;
 extern u8 data_0208b594;
 extern u8 data_0208b590;
 class UnkStruct_02023920;

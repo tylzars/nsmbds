@@ -28,11 +28,11 @@ extern s32 data_0208b35c[];
 extern s32 data_0208b364[];
 extern s32 data_0208b3d4[2][4];
 extern s32 data_0208b3f4[2][4];
-extern u8 data_0215c89c;
+extern u8 data_ov052_0215c89c;
 
-s32 func_020a0b64(u16 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-void func_0212df4c(void);
-void func_0212e1a4(void);
+s32 _Z19func_ov000_020a0b64tjP18UnkStruct_02039208P18UnkStruct_020391f8PiPa(u16 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+void _Z19func_ov011_0212df4cv(void);
+void _Z19func_ov011_0212e1a4v(void);
 s32 func_0204e87c(s32 a, s32 b);
 
 void func_020204d0(s32 a, s32 b);

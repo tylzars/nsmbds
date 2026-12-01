@@ -61,7 +61,7 @@ extern u32 data_0208b384[];
 extern u32 data_0208b37c[];
 extern s32 data_0208b374[];
 extern s32 data_0208b36c[];
-extern s32 data_020ca8b4;
+extern s32 data_ov000_020ca8b4;
 extern s32 data_0208b394[];
 
 void func_ov000_0209ab04(s32 a, s32 b);

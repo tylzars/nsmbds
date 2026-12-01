@@ -6,7 +6,7 @@ void func_01ffe0a8(Unk01ffdbb8 *a, u32 b, u32 c) {
     u8 e;
 
     d = b & 0xf0ff;
-    e = data_020c2598[d >> 12];
+    e = data_ov000_020c2598[d >> 12];
     if (a->mUnk_a4[c] > e) {
         a->mUnk_a4[c] = e;
         a->mUnk_a0[c] = d;

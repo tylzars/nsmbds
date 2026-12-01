@@ -1152,15 +1152,15 @@ extern u8 data_0203c044[];
 #include "code_0204430c.h"
 extern u32 data_02026634[];
 extern Unk020caa38 *data_020caa38;
-extern s32 data_020caa3c;
+extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_020caa54;
 extern MtxFx43 data_0208b6e8;
-extern Unk0200bed4A data_0212ea00;
-extern Unk0200bed4A data_0212e700;
-extern Unk0200bed4A data_0212e9e8;
-extern Unk0200bed4A data_0212f54c;
-extern s32 data_020cada4[];
-extern s32 data_020cad8c[];
+extern Unk0200bed4A data_ov011_0212ea00;
+extern Unk0200bed4A data_ov011_0212e700;
+extern Unk0200bed4A data_ov011_0212e9e8;
+extern Unk0200bed4A data_ov011_0212f54c;
+extern s32 data_ov000_020cada4[];
+extern s32 data_ov000_020cad8c[];
 
 extern "C" {
 void func_02080050(void *a, s32 b, s32 c, void *d, void *e);

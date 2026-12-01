@@ -97,7 +97,7 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
         n = 1;
     }
     if (n != 0) {
-        mUnk_ae[b] = data_0215c8a0[b];
+        mUnk_ae[b] = data_ov052_0215c8a0[b];
     } else {
         mUnk_ae[b] = 0;
     }

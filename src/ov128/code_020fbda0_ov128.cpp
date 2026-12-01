@@ -5,4 +5,4 @@ public:
 
 inline UnkStruct_020fbda0::UnkStruct_020fbda0() {}
 
-static UnkStruct_020fbda0 data_ov128_020fbda0;
+static UnkStruct_020fbda0 __sinit_ov128_020fbda0;

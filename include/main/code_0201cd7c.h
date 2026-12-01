@@ -97,7 +97,7 @@ public:
 void func_0201d708(s32 a);
 
 extern u8 data_0203c628[];
-extern u8 data_020ca850;
+extern u8 data_ov000_020ca850;
 extern Unk0201d174 *data_020ca8b8;
 extern u32 data_02085aa4;
 extern s16 data_02080304[];

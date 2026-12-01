@@ -38,7 +38,7 @@ u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
     }
     if (a->mUnk_10 != 0) {
         d = a->mUnk_10->mUnk_0 | c;
-        if (data_020cab18 != 0) {
+        if (data_ov000_020cab18 != 0) {
             d &= ~0x1800;
         }
         *(a->mUnk_a4 + f + 2) = a->mUnk_a4[f];

@@ -1263,13 +1263,13 @@ extern s32 data_ov128_020ff198;
 extern s16 data_ov128_020fb778[];
 extern s32 data_ov128_020fb78c[];
 extern u16 data_ov128_02105d20;
-extern u32 *data_ov128_020b3eb4[];
+extern u32 *data_ov127_020b3eb4[];
 extern u16 data_ov128_02105d24;
 extern u16 data_ov128_02105d2c[];
 extern u16 data_ov128_02105d48[];
 extern void *data_ov128_02105d68[];
-extern void *data_ov128_020b3f14[];
-extern void *data_ov128_020b3ee4[];
+extern void *data_ov127_020b3f14[];
+extern void *data_ov127_020b3ee4[];
 
 class UnkStruct_020d0f3c {
 public:

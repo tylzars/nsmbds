@@ -93,8 +93,8 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
         func_0200b580((Unk0200b580 *) data_ov000_020ca00c[data_02085a50], (Unk0200b580A **) 0x0216f554,
                       func_02020570(b), 2, 3);
     } else {
-        v1 = data_0215c8a0[b];
-        v2 = data_0215c8a0[b ^ 1];
+        v1 = data_ov052_0215c8a0[b];
+        v2 = data_ov052_0215c8a0[b ^ 1];
         if (v1 != mUnk_ae[b] || v2 != mUnk_ae[b ^ 1]) {
             v4 = func_ov052_02153a64();
             if (v1 == v4 || v2 == v4) {

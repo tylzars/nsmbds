@@ -46,15 +46,15 @@ struct Unk0212f62c {
 
 
 extern s32 data_02085a7c;
-extern u32 data_020ca8d0;
-extern s32 data_020cad94[];
-extern s32 data_020cae1c[];
-extern s32 data_020cada4[];
-extern s32 data_020cad8c[];
-extern u16 data_020cae98[];
+extern u32 data_ov000_020ca8d0;
+extern s32 data_ov000_020cad94[];
+extern s32 data_ov000_020cae1c[];
+extern s32 data_ov000_020cada4[];
+extern s32 data_ov000_020cad8c[];
+extern u16 data_ov000_020cae98[];
 extern u32 data_02085aa4;
 extern u32 data_02087700;
-extern Unk0212f62c data_0212f62c[];
+extern Unk0212f62c data_ov011_0212f62c[];
 extern s16 data_02080304[];
 
 extern "C" {

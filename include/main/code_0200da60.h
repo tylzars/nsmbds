@@ -25,7 +25,7 @@ public:
 };
 
 extern UnkStruct_020030d8 data_02087720[];
-extern s32 data_020cadb4[];
+extern s32 data_ov000_020cadb4[];
 extern u8 data_0203ab68[];
 extern u32 data_0202630c[];
 extern u16 data_020876e0;

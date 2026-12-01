@@ -202,7 +202,7 @@ void func_ov042_02148ab0(UnkStruct_02151d88 *a, Unk02020608 *b) {
     }
     BOOL v2 = b->mUnk_7ac == 3;
     if (v2 != 0 && a->mUnk_a24 != 0) {
-        if ((u8) (data_020ca850 & 4) != 0) {
+        if ((u8) (data_ov000_020ca850 & 4) != 0) {
             return;
         }
         if ((data_ov000_020ca8d0 & 1) != 0) {
@@ -222,7 +222,7 @@ void func_ov042_02148b58(UnkStruct_02151d88 *a, Unk02020608 *b) {
     if (v1 == 0) {
         return;
     }
-    if ((u8) (data_020ca850 & 4) != 0) {
+    if ((u8) (data_ov000_020ca850 & 4) != 0) {
         return;
     }
     if ((data_ov000_020ca8d0 & 1) != 0) {

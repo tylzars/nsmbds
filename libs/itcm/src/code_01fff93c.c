@@ -49,7 +49,7 @@ u32 func_01fff93c(Unk01fff93c *a, u32 b) {
     a->mUnk_ac &= ~1;
     if (a->mUnk_8 != 0) {
         e = a->mUnk_8->mUnk_0;
-        if (data_020cab18 != 0) {
+        if (data_ov000_020cab18 != 0) {
             e &= ~0x1800;
         }
         if (a->mUnk_9b != 4) {
@@ -138,13 +138,13 @@ void func_01fffc20(void) {
     u16 a;
 
     a = data_02085a7c;
-    if (data_020cac94 == 0) {
+    if (data_ov000_020cac94 == 0) {
         if (data_020cad00[a] != 0) {
             if (func_01ff83fc(2) == 1) {
                 MI_StopDma(2);
             }
         }
-        if (data_020cad50[a] != 0) {
+        if (data_ov000_020cad50[a] != 0) {
             if (func_01ff83fc(1) == 1) {
                 MI_StopDma(1);
             }
@@ -152,11 +152,11 @@ void func_01fffc20(void) {
     } else {
         if (data_020cad00[a] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, data_020cac94 == 1 ? data_020cad18 : data_020cad34, (void *) &reg_G2_BG1OFS, 2);
+            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_020cad18 : data_020cad34, (void *) &reg_G2_BG1OFS, 2);
         }
-        if (data_020cad50[a] != 0) {
+        if (data_ov000_020cad50[a] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, data_020cac94 == 1 ? data_020cad20 : data_020cad1c, (void *) 0x04000038, 4);
+            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_020cad20 : data_020cad1c, (void *) 0x04000038, 4);
         }
     }
 }
@@ -192,7 +192,7 @@ u32 func_01fffe10(Unk01fffe10 *a, Unk01fffe10B *b) {
     if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_c || b->mUnk_16 >= b->mUnk_e) {
         return 1;
     }
-    e = func_020b30e8(a, (u16) d, (u16) b->mUnk_16);
+    e = _ZN18UnkStruct_020b240819func_ov000_020b30e8Eii(a, (u16) d, (u16) b->mUnk_16);
     b->mUnk_1c = e;
     if (e == 1) {
         return 1;
@@ -200,7 +200,7 @@ u32 func_01fffe10(Unk01fffe10 *a, Unk01fffe10B *b) {
     if (e == 0) {
         return 0;
     }
-    f = data_020cb1e0[e][(u16) ((((b->mUnk_14 >> 4) & 15) + (b->mUnk_16 & 0xf0)))];
+    f = data_ov000_020cb1e0[e][(u16) ((((b->mUnk_14 >> 4) & 15) + (b->mUnk_16 & 0xf0)))];
     b->mUnk_1a = f;
     g = b->mUnk_18;
     if ((g & 0xf000 & f) == 0) {
@@ -220,5 +220,5 @@ u32 func_01fffe10(Unk01fffe10 *a, Unk01fffe10B *b) {
     k = h << 4;
     m = b->mUnk_16 & 15;
     k += m;
-    return (data_020c8884[k] & data_020c77f8[b->mUnk_14 & 15]) != 0;
+    return (data_ov000_020c8884[k] & data_ov000_020c77f8[b->mUnk_14 & 15]) != 0;
 }

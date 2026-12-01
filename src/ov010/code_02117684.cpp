@@ -467,12 +467,12 @@ BOOL Unk02020608::func_ov010_02118554() {
                     }
                     break;
                 case 2:
-                    data_020cbfc0[v3] = 1;
+                    data_ov000_020cbfc0[v3] = 1;
                     func_ov010_02118f0c(data_0208b0a0[v3]->mUnk_0e);
                     mUnk_bad++;
                     break;
                 case 3:
-                    if (data_020cbfc0[v3] == 0 || (data_02087652[data_02087634].mUnk_00 & 0x2000) != 0) {
+                    if (data_ov000_020cbfc0[v3] == 0 || (data_02087652[data_02087634].mUnk_00 & 0x2000) != 0) {
                         mUnk_bad++;
                         data_02089506[v3] |= 5;
                     }

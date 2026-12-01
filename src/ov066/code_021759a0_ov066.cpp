@@ -144,7 +144,7 @@ Unk0209bf10B *UnkStruct_0217895c::func_ov066_02175e28(Unk02020608 *a) {
     } else {
         v2 = v2 | v3 << 12;
     }
-    v1.x = data_020cae1c[v3] + data_020cada4[v3] + 0x8000;
+    v1.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000;
     Unk0209bf10B *v4 = func_ov000_0209c178(0x28, v2, &v1);
     if (v4 != 0) {
         ((UnkStruct_02178b04 *) v4)->mUnk_5b0 = mUnk_04;

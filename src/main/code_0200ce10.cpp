@@ -60,7 +60,7 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
             d = (d & ~0x30) | 0x10;
         }
     }
-    c = -c - data_020cad94[n];
+    c = -c - data_ov000_020cad94[n];
     b -= data_02085ab4;
     if ((j & 2) == 0) {
         b &= data_02085aa4;

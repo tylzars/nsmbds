@@ -65,8 +65,8 @@ BOOL UnkStruct_02151c4c::func_ov042_02146e48() {
                 v1.y = 0;
                 v1.z = 0;
                 for (u8 i = 4; i < 8; i++) {
-                    v1.x = data_ov042_021517ec[i] + data_020cae1c[mUnk_40c];
-                    v1.y = -(data_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
+                    v1.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mUnk_40c];
+                    v1.y = -(data_ov000_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
                     v1.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &v1, 0, 0, 0);
                     func_02012398(104, (Unk02012038 *) &v1);
@@ -93,8 +93,8 @@ BOOL UnkStruct_02151c4c::func_ov042_02146f7c() {
                 v1.y = 0;
                 v1.z = 0;
                 for (u8 i = 0; i < 4; i++) {
-                    v1.x = data_ov042_021517ec[i] + data_020cae1c[mUnk_40c];
-                    v1.y = -(data_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
+                    v1.x = data_ov042_021517ec[i] + data_ov000_020cae1c[mUnk_40c];
+                    v1.y = -(data_ov000_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
                     v1.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &v1, 0, 0, 0);
                     func_02012398(104, (Unk02012038 *) &v1);
@@ -119,7 +119,7 @@ BOOL UnkStruct_02151c4c::func_ov042_021470b0() {
             if (mUnk_404 == 30) {
                 s8 v2 = v1->mUnk_11e;
                 UnkStruct_02039208 v3;
-                v3.x = data_020cae1c[v2] + data_020cada4[v2] + 0x40000;
+                v3.x = data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] + 0x40000;
                 v3.y = v1->mUnk_5c.y;
                 v3.z = 0;
                 func_02012398(104, (Unk02012038 *) &v3);
@@ -139,9 +139,9 @@ void UnkStruct_02151c4c::func_ov042_021471c4(Unk02020608 *a) {
     v1.y = 0;
     v1.z = 0x80000;
     s8 v2 = a->mUnk_11e;
-    v1.x = data_020cae1c[v2] + data_020cada4[v2] + 0x8000;
+    v1.x = data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] + 0x8000;
     if (mUnk_408 == 0) {
-        v1.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - data_020cad94[v2];
+        v1.y = ((((func_ov000_0209a0e8() >> 18) & 0x7f) + 32) << 12) - data_ov000_020cad94[v2];
     } else if (mUnk_408 == 1) {
         v1.y = a->mUnk_5c.y + a->mUnk_8c.y;
     } else {

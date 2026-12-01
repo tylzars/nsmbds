@@ -97,7 +97,7 @@ void UnkStruct_0213746c::func_ov019_02131d94() {
                 mUnk_80c.z = 0x1c0000;
             }
             VEC_Add((Unk0213746cF *) ((u8 *) this + 0x80c), (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) ((u8 *) this + 0x80c));
-            s32 v = -0x40000 - (data_020cad94[0] + data_020cad8c[0]);
+            s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
             if (mUnk_80c.y < v) {
                 mUnk_80c.y = v;
                 mUnk_81c.y = 0;
@@ -167,7 +167,7 @@ void UnkStruct_0213746c::func_ov019_021321d8() {
     } else if (mUnk_8b1 != -1 && (mUnk_3e4 & 8) == 0) {
         func_ov019_02133268();
         VEC_Add((Unk0213746cF *) ((u8 *) this + 0x80c), (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) ((u8 *) this + 0x80c));
-        s32 v = -0x40000 - (data_020cad94[0] + data_020cad8c[0]);
+        s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
         if (mUnk_80c.y < v) {
             mUnk_80c.y = v;
             mUnk_81c.y = 0;
