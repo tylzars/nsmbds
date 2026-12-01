@@ -921,6 +921,7 @@ extern s16 data_ov128_02105d1c;
 extern s16 data_ov128_02105d28;
 
 class UnkStruct_020d4b9c;
+class UnkStruct_020eca84;
 extern UnkStruct_020d4b9c *data_ov128_02105ed8;
 extern UnkStruct_020d4b9c *data_ov128_02105ed4;
 
@@ -930,9 +931,9 @@ extern s16 data_ov128_021060e0;
 
 extern UnkStruct_020db4a4 *data_ov128_021060e4;
 
-extern UnkStruct_020d4b9c *data_ov128_021064e8;
+extern UnkStruct_020eca84 *data_ov128_021064e8;
 
-extern UnkStruct_020d4b9c *data_ov128_021064f0;
+extern UnkStruct_020eca84 *data_ov128_021064f0;
 
 extern u32 data_ov128_021064f4;
 

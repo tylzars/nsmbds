@@ -90,7 +90,7 @@ public:
     /* 2eac */ Unk020ee494Fn mUnk_2eac;
     /* 2eb4 */ UnkStruct_020c2008 mUnk_2eb4[4];
     /* 3374 */ UnkStruct_020c2740 mUnk_3374[3];
-    /* 3d40 */ UnkStruct_020d4b9c mUnk_3d40[5];
+    /* 3d40 */ UnkStruct_020eca84 mUnk_3d40[5];
     /* 3e30 */ UnkStruct_020eca9c mUnk_3e30;
     /* 3e3c */ s32 mUnk_3e3c;
     /* 3e40 */ s32 mUnk_3e40;

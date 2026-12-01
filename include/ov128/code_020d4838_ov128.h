@@ -44,6 +44,22 @@ public:
     void func_ov128_020d4d2c();
     void func_ov128_020d4d78();
     void func_ov128_020d4eec(s32 b);
+
+    /* 00 */ UnkStruct_020d4b9c *mUnk_00;
+    /* 04 */ UnkStruct_020391e8 mUnk_04;
+    /* 10 */ UnkStruct_020391e8 mUnk_10;
+    /* 1c */ UnkStruct_020391e8 mUnk_1c;
+    /* 28 */ s16 mUnk_28;
+    /* 2a */ s16 mUnk_2a;
+    /* 2c */ s16 mUnk_2c;
+    /* 2e */ u8 pad_2e[0x2];
+};
+
+// a second copy of UnkStruct_020d4b9c's code, with its own constructor and destructor
+class UnkStruct_020eca84 {
+public:
+    UnkStruct_020eca84() {}
+    ~UnkStruct_020eca84() {}
     void func_ov128_020ecbb0();
     void func_ov128_020ecbfc();
     void func_ov128_020ecc68(s32 b, s32 c);
@@ -51,7 +67,7 @@ public:
     void func_ov128_020ecd00();
     void func_ov128_020ecea4(s32 b);
 
-    /* 00 */ UnkStruct_020d4b9c *mUnk_00;
+    /* 00 */ UnkStruct_020eca84 *mUnk_00;
     /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ UnkStruct_020391e8 mUnk_10;
     /* 1c */ UnkStruct_020391e8 mUnk_1c;

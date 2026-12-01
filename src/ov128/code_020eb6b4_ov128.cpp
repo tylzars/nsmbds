@@ -483,11 +483,8 @@ UnkStruct_020e90c0 *func_ov128_020ec91c(void) {
     return new UnkStruct_020e90c0();
 }
 
-// non-matching: order: the pool word at +0x7c holds the UnkStruct_020d4b9c destructor symbol, not func_ov128_020eca84;
-// 1 word differs (first +0x7c)
 UnkStruct_020ee494::~UnkStruct_020ee494() {}
 
-UnkStruct_020d4b9c::~UnkStruct_020d4b9c() {}
 
 void UnkStruct_020eca9c::func_ov128_020eca9c(s32 a) {
     if (mUnk_04 == 0) {
@@ -531,7 +528,7 @@ void UnkStruct_020eca9c::func_ov128_020ecba0() {
     mUnk_08 = 0;
 }
 
-void UnkStruct_020d4b9c::func_ov128_020ecbb0() {
+void UnkStruct_020eca84::func_ov128_020ecbb0() {
     if (mUnk_2c == 0) {
         return;
     }

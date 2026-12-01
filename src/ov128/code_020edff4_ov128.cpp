@@ -103,4 +103,3 @@ UnkStruct_020ee494 *func_ov128_020ee494(void) {
     return new UnkStruct_020ee494();
 }
 
-UnkStruct_020d4b9c::UnkStruct_020d4b9c() {}
