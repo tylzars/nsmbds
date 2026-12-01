@@ -51,7 +51,7 @@ public:
     /* f4 */ s32 mUnk_f4;
 };
 
-UnkStruct_020cccc8 *func_ov005_020cccf0(void);
+UnkStruct_0201325c *func_ov005_020cccf0(void);
 
-extern u32 data_ov005_020ccd18[];
-extern s32 data_ov005_020ccd28[];
+extern const u32 data_ov005_020ccd18[4];
+extern const s32 data_ov005_020ccd28[4];
