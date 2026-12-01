@@ -80,8 +80,6 @@ void UnkStruct_02110428::func_ov129_021128a4() {
     }
 }
 
-// non-matching: sched: str r0, [sp] and ldr r1, [sp] vs str r0, [sp, #4] and ldr r1, [sp, #4]; str r0, [sp, #4] and ldr
-// r0, [sp, #4] vs str r0, [sp] and ldr r0, [sp]; 4 words differ (first +0xf4)
 void UnkStruct_02110428::func_ov129_0211291c() {
     s32 v1 = mUnk_64;
     if (v1 >= 5) {
@@ -102,9 +100,9 @@ void UnkStruct_02110428::func_ov129_0211291c() {
     }
     s32 v3 = data_ov129_0211623c[v1 + v2];
     mUnk_ad9 = v3;
-    u32 v4 = (u32) (((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15) << 28) >> 16;
-    s32 v5 = ((((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 3) + 0x60) << 12;
-    s32 v6 = ((((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15) << 3) + 0x60) << 12;
+    u32 v4 = (u32) ((func_0200e6f4() >> 16 & 0x7fff) * 16 >> 15 << 28) >> 16;
+    s32 v5 = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
+    u32 v6 = ((func_0200e6f4() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
     s32 i = 0;
     if (v3 <= 0) {
         return;
@@ -113,15 +111,15 @@ void UnkStruct_02110428::func_ov129_0211291c() {
     s32 v8 = data_ov129_021161cc[v1];
     do {
         if (v7 == 0) {
-            mUnk_2a0[i].mUnk_00 = ((((func_0200e6f4() >> 16 & 0x7fff) * 15 >> 15) << 4) + 16) << 12;
-            mUnk_2a0[i].mUnk_04 = ((((func_0200e6f4() >> 16 & 0x7fff) * 11 >> 15) << 4) + 16) << 12;
+            mUnk_2a0[i].mUnk_00 = ((func_0200e6f4() >> 16 & 0x7fff) * 15 >> 15 << 4) + 16 << 12;
+            mUnk_2a0[i].mUnk_04 = ((func_0200e6f4() >> 16 & 0x7fff) * 11 >> 15 << 4) + 16 << 12;
             mUnk_2a0[i].mUnk_0c = (func_0200e6f4() >> 16 & 0x7fff) * 32 >> 15 << 11;
         } else {
             mUnk_2a0[i].mUnk_00 = v5;
             mUnk_2a0[i].mUnk_04 = v6;
             mUnk_2a0[i].mUnk_0c = 0x10000 / v3 * i + v4;
         }
-        mUnk_2a0[i].mUnk_1f = v8;
+        mUnk_2a0[i].mUnk_1f = (s32) v8;
         mUnk_2a0[i].mUnk_0e = 0;
         mUnk_2a0[i].mUnk_10 = 0;
         mUnk_2a0[i].mUnk_12 = 0;

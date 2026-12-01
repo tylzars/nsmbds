@@ -99,15 +99,13 @@ void func_0207ec78(Unk0207e614 *a, Unk0207e614F *b, u32 *c, u32 d) {
     func_0207e548(a, b, b->mUnk_00 + c[1]);
 }
 
-// non-matching: add r7, sp, #12, add sl, sp, #16, add fp, sp, #20, add r9, sp, #4, add r8, sp, #8 in that order, not add r9, sp, #4 first;
-// beq 0x1c4 then b 0x1d0, not bne 0x1d0 then b 0x1c4; 7 words differ
 u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c) {
     Unk0207f730 t;
     u32 w[3];
     u32 s[4];
     u8 *p;
     u8 op;
-
+    u32 d;
     t.mUnk_00.mUnk_00 = b->mUnk_00;
     t.mUnk_00.mUnk_04 = b->mUnk_04;
     t.mUnk_00.mUnk_08 = b->mUnk_08;
@@ -125,47 +123,71 @@ u8 *func_0207ea9c(Unk0207e614 *a, Unk0207e614F *b, u32 *c) {
     op = func_0207fac4(&t);
     for (;;) {
         switch (op) {
-        case 12:
-            p = t.mUnk_00.mUnk_08;
-            w[0] = p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24;
-            func_0207e880(func_0207e7e8(p + 5, &w[1]), &w[2]);
-            if (func_0207fcd4((const u8 *)a->mUnk_00, (const u8 *)w[0], c) != 0) {
+            case 12:
+                p = t.mUnk_00.mUnk_08;
+                w[0] = p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24;
+                func_0207e880(func_0207e7e8(p + 5, &w[1]), &w[2]);
+                d = w[0];
+                if (func_0207fcd4((const u8 *) a->mUnk_00, (const u8 *) d, c) != 0) {
+                    goto L;
+                }
+                d = (s32) d;
+                break;
+
+            case 15:
+                p = func_0207e7e8(t.mUnk_00.mUnk_08 + 1, &s[0]);
+                p = func_0207e7e8(p, &s[1]);
+                s[3] = (u32) func_0207e880(p, &s[2]);
+                if (func_0207ece0(a->mUnk_00, s) == 0) {
+                    func_0207ec78(a, b, s, (u32) t.mUnk_00.mUnk_08);
+                }
+                break;
+
+            case 1:
+
+            case 14:
+
+            default:
+                func_0207fee0();
                 goto L;
-            }
-            break;
-        case 15:
-            p = func_0207e7e8(t.mUnk_00.mUnk_08 + 1, &s[0]);
-            p = func_0207e7e8(p, &s[1]);
-            s[3] = (u32) func_0207e880(p, &s[2]);
-            if (func_0207ece0(a->mUnk_00, s) == 0) {
-                func_0207ec78(a, b, s, (u32) t.mUnk_00.mUnk_08);
-            }
-            break;
-        case 1:
-        case 14:
-        default:
-            func_0207fee0();
-            goto L;
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 13:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-            break;
+
+            case 0:
+
+            case 2:
+
+            case 3:
+
+            case 4:
+
+            case 5:
+
+            case 6:
+
+            case 7:
+
+            case 8:
+
+            case 9:
+
+            case 10:
+
+            case 11:
+
+            case 13:
+
+            case 16:
+
+            case 17:
+
+            case 18:
+
+            case 19:
+                break;
         }
+
         op = func_0207f730(&t);
     }
+
 L:
     return t.mUnk_00.mUnk_08;
 }

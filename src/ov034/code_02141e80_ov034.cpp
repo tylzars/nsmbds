@@ -67,16 +67,15 @@ void UnkStruct_020194e0::func_ov034_02142104(u32 b, u32 c) {
     v1->mTexPlttBase = v2 + v3;
 }
 
-// non-matching: push {r4, lr} and ldrb r4, [r0, #701] at +0x4, not stmfd sp!, {lr}, sub sp, sp, #4 and mov lr, r0 at
-// entry with ldrb ip; ldr ip, [r1, #4] at +0x8, not ldr r2, [r1, #4] at +0x20; size 0x58 vs 0x68
 s32 UnkStruct_02145214::func_ov034_02142138(s32 *a) {
     u32 v4 = mUnk_2bd;
     s32 v5 = data_ov000_020c4ec4[v4 ^ 1];
     s32 v1 = a[1] * v5 + mUnk_5c.x;
-    s32 v2 = mUnk_5c.y + a[2];
+    s32 v2;
     if (v4 != 0) {
         v1 = v1 - 0x1000;
     }
+    v2 = (s64) (mUnk_5c.y + a[2]);
     v2 = v2 + 0x1000;
     s32 v3 = func_ov000_020a6d18(v1, v2);
     if (v3 & 0x4000000) {

@@ -277,9 +277,9 @@ void UnkStruct_020ccb50::func_ov010_020ccc80(UnkStruct_02039208 *a) {
     mUnk_e2 = 0;
 }
 
-// non-matching: rsb r1, r2, #16384 and mov r4, #16384 vs mov r3, #16384, sub r1, r3, r2 and mov r4,
-// r3; sub sp, sp, #12, not sub sp, sp, #36; smull/adds/adc temporaries and the loop registers rotate (smull r4, r3, r6,
-// r3 against smull r3, r4, r5, r3); size 0x220 vs 0x224
+// non-matching: size, frame: rsb r1, r2, #16384 and mov r4, #16384 vs mov r3, #16384, sub r1, r3, r2 and
+// mov r4, r3; sub sp, sp, #12, not sub sp, sp, #36; smull/adds/adc temporaries and the loop registers rotate (smull r4,
+// r3, r6, r3 against smull r3, r4, r5, r3); size 0x220 vs 0x224
 void UnkStruct_020ccb50::func_ov010_020cccf8() {
     s32 q = 0x4000;
     u16 e = mUnk_e0;
@@ -390,8 +390,8 @@ void UnkStruct_020ccb50::func_ov010_020cd14c() {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: ldr r4, [r3, #8] and add r1, ip, #4096 vs ldr r1, [r3, #8] and add r4, ip, #4096; add
-// lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 vs
+// non-matching: regs: ldr r4, [r3, #8] and add r1, ip, #4096 vs ldr r1, [r3, #8] and add r4, ip, #4096;
+// add lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 vs
 // r1, r4, r2, ip, r2 in other order; 15 words differ (first +0x98)
 void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     Unk020cccf8 *e = func_ov010_020f4800((Unk020cccf8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
@@ -435,19 +435,16 @@ void UnkStruct_020cd5c8::func_ov010_020cd400(s32 a, s32 b, u16 c, s32 d) {
     func_ov010_020cd420();
 }
 
-// non-matching: ldrh r0, [r7, #164] then ldr ip, [pc, #392] then ldr r2, [r7, #160], not ldrh r1, [r7, #164] then ldr
-// r0, [r7, #160] then ldr r2, [pc, #388]; the two table values and the smull/adds/adc temporaries up to the bl are in
-// other registers (smull r5, r4, r2, r6 against smull ip, r3, r0, r6); 39 words differ (first +0xc)
 void UnkStruct_020cd5c8::func_ov010_020cd420() {
     s32 i = mUnk_a4 >> 4;
     s32 r = mUnk_a0;
-    s32 h = r >> 1;
-    s32 k = data_02080304[i * 2 + 1];
-    s32 s = data_02080304[i * 2];
-    mUnk_90.mUnk_04 = MUL_FIXED12_ROUNDED(r, k);
-    mUnk_90.mUnk_08 = MUL_FIXED12_ROUNDED(r, s);
+    s32 k;
+    s64 s = data_02080304[(s32) (i * 2)];
+    k = (s64) data_02080304[i * 2 + 1];
+    mUnk_90.mUnk_04 = (s32) ((s64) ((s64) r) * k + 0x800 >> 12);
+    mUnk_90.mUnk_08 = (s32) ((s64) r * s + 0x800 >> 12);
     s32 w = mUnk_9c >> 1;
-    s32 q = MUL_FIXED12_ROUNDED(w, w) - MUL_FIXED12_ROUNDED(h, h);
+    s32 q = (s32) ((s64) w * (s64) w + 0x800 >> 12) - (s32) ((r >> 1) * (s64) (r >> 1) + 0x800 >> 12);
     if (q < 0) {
         q = 0;
     }
@@ -455,8 +452,8 @@ void UnkStruct_020cd5c8::func_ov010_020cd420() {
     if (mUnk_a6 & 1) {
         v = -v;
     }
-    mUnk_00[1].mUnk_04 = MUL_FIXED12_ROUNDED(v, s);
-    mUnk_00[1].mUnk_08 = MUL_FIXED12_ROUNDED(v, -k);
+    mUnk_00[1].mUnk_04 = (s32) ((s64) v * s + 0x800 >> 12);
+    mUnk_00[1].mUnk_08 = (s32) ((s64) v * -k + 0x800 >> 12);
     mUnk_00[1].mUnk_04 = mUnk_00[1].mUnk_04 + (mUnk_90.mUnk_04 >> 1);
     mUnk_00[1].mUnk_08 = mUnk_00[1].mUnk_08 + (mUnk_90.mUnk_08 >> 1);
     mUnk_00[0].mUnk_04 = -mUnk_00[1].mUnk_04;

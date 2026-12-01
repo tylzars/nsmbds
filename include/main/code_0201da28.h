@@ -39,11 +39,14 @@ struct Unk0201e1d4C {
     /* 13 */ u8 mUnk_13;
 };
 
-struct Unk0201f184 {
+struct Unk0201ed98A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
+};
+
+struct Unk0201f184 : Unk0201ed98A {
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;

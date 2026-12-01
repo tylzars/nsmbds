@@ -108,23 +108,21 @@ void func_02055298(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-// non-matching: ldrh r6, [r0, #38] with asr r5, r6, #5 and ldrh r9, [r4] with asr r8, r9, #5, not ldrh r9, [r0, #38] with asr r7, r9, #5 and ldrh r8, [r4] with asr r6, r8, #5; the and, sub and add results sit in other registers throughout; 41 words differ
 void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+    s32 k = 0;
     Unk020550e4 *d;
-    Unk020550e4Src *e;
-    u16 f;
     u16 g;
-    s32 h;
+    u16 f;
+    Unk020550e4Src *e;
+    s32 p;
+    s32 h = 0;
+    s32 l = 0;
     s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    s32 m;
     s32 n;
     s32 o;
-    s32 p;
+    s32 j;
+    s32 m;
     s32 q;
-
     d = b->mUnk_08;
     e = b->mUnk_00;
     n = d->mUnk_04;
@@ -138,34 +136,36 @@ void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
         f = d->mUnk_00;
         g = e->mUnk_26;
         h = f & 31;
-        i = (f >> 5) & 31;
-        j = (f >> 10) & 31;
+        i = f >> 5 & 31;
+        j = f >> 10 & 31;
         k = g & 31;
-        l = (g >> 5) & 31;
-        m = (g >> 10) & 31;
+        l = g >> 5 & 31;
+        m = g >> 10 & 31;
         if (d->mUnk_08_2 == 0) {
-            a->mColor = k | (l << 5) | (m << 10);
+            a->mColor = k | l << 5 | m << 10;
             return;
         }
         q = c - n;
         o = o - n;
-        a->mColor = (h + q * (k - h) / o) | ((i + q * (l - i) / o) << 5) | ((j + q * (m - j) / o) << 10);
+        a->mColor = h + q * (k - h) / o | i + q * (l - i) / o << 5 | j + q * (m - j) / o << 10;
     } else if (c < p) {
+        p = d->mUnk_06;
+        p = p;
         f = d->mUnk_02;
         g = e->mUnk_26;
         h = f & 31;
-        i = (f >> 5) & 31;
-        j = (f >> 10) & 31;
+        i = f >> 5 & 31;
         k = g & 31;
-        l = (g >> 5) & 31;
-        m = (g >> 10) & 31;
+        l = g >> 5 & 31;
+        m = g >> 10 & 31;
+        j = f >> 10 & 31;
         if (d->mUnk_08_2 == 0) {
-            a->mColor = h | (i << 5) | (j << 10);
+            a->mColor = h | i << 5 | j << 10;
             return;
         }
         q = c - o;
         p = p - o;
-        a->mColor = (k + q * (h - k) / p) | ((l + q * (i - l) / p) << 5) | ((m + q * (j - m) / p) << 10);
+        a->mColor = k + q * (h - k) / p | l + q * (i - l) / p << 5 | m + q * (j - m) / p << 10;
     } else {
         a->mColor = d->mUnk_02;
     }

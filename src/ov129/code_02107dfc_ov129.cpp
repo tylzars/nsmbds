@@ -329,19 +329,17 @@ void UnkStruct_021089d0::func_ov129_02108dc0(s32 a) {
     func_ov129_02108d0c();
 }
 
-// non-matching: order: mov sl, r0 at +0x8 and both pool ldr (+0xc, +0x10) before ldrsb r1 and ldrb r0 vs ldr r1 at
-// +0x8, mov sl, r0, ldrsb r0, mov r7, #0, cmp r0, #74 and only then ldr r0, ldrb r0; 14 words differ (first +0x8)
 void UnkStruct_02109004::func_ov129_02108df8() {
     s32 d;
     s32 e;
     s32 a = 0;
     s32 b = 0;
     s32 c = 0;
+    d = mUnk_04.mUnk_04;
+    e = mUnk_04.mUnk_08;
     if (data_0203bcd4 != 74) {
         b = 2;
     }
-    d = mUnk_04.mUnk_04;
-    e = mUnk_04.mUnk_08;
     if (mUnk_14 & 1 << data_020887f0) {
         c = 1;
         if (func_0204354c(&mUnk_1a, 50, 1)) {
@@ -363,6 +361,7 @@ void UnkStruct_02109004::func_ov129_02108df8() {
             a++;
         }
     }
+
     if (c != 0) {
         func_ov127_0209a024(data_ov129_0211d498[mUnk_18 + 2], d - 10 + b, e, -1, -1);
     }

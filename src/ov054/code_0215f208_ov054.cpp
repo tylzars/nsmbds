@@ -236,14 +236,12 @@ BOOL UnkStruct_0215fe4c::func_ov054_0215f9dc() {
     return TRUE;
 }
 
-// non-matching: size: blt over the data_020848dc copy and a bx lr after it vs ldrge, strge and bxge on that copy; size
-// 0x44 vs 0x40
 void UnkStruct_0215fe4c::func_ov054_0215fa0c(s32 a) {
-    if (a >= 2) {
+    if (a < 2) {
+        mUnk_94 = data_ov054_021718a8[a];
+    } else {
         mUnk_94 = 0;
-        return;
     }
-    mUnk_94 = data_ov054_021718a8[a];
 }
 
 void UnkStruct_0215fe4c::func_ov054_0215fa4c(s32 a) {

@@ -233,21 +233,24 @@ void UnkStruct_020030a4::func_0201b918(Unk0201a834A *a, s32 b, s32 c, s32 d, s32
     mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
 }
 
-// non-matching: size: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip,
-// [r0, #92]` taking the loaded registers, not `ldr ip, [r1, #4]`, `ldr r3, [r2, #4]` and `cmp ip, r3` with `ldr r3,
-// [r1, #4]` and `ldr r3, [r2, #4]` reloaded before each `str r3, [r0, #92]`; size 0x50 vs 0x58
 void UnkStruct_020030a4::func_0201b8c0(Unk0200b2ac *a, Unk0200b2ac *b) {
-    if (a->mUnk_04 < b->mUnk_04) {
-        mUnk_58.mUnk_04 = a->mUnk_04;
+    s32 c;
+    s32 d;
+    s32 e;
+    d = *((volatile s32 *) (&a->mUnk_04));
+    if ((c = d) < b->mUnk_04) {
+        d = *((volatile s32 *) (&a->mUnk_04));
+        mUnk_58.mUnk_04 = d;
         mUnk_58.mUnk_08 = a->mUnk_08;
         mUnk_64.mUnk_04 = b->mUnk_04;
         mUnk_64.mUnk_08 = b->mUnk_08;
-    } else {
-        mUnk_58.mUnk_04 = b->mUnk_04;
-        mUnk_58.mUnk_08 = b->mUnk_08;
-        mUnk_64.mUnk_04 = a->mUnk_04;
-        mUnk_64.mUnk_08 = a->mUnk_08;
+        return;
     }
+    e = *((volatile s32 *) (&b->mUnk_04));
+    mUnk_58.mUnk_04 = (s64) e;
+    mUnk_58.mUnk_08 = b->mUnk_08;
+    mUnk_64.mUnk_04 = a->mUnk_04;
+    mUnk_64.mUnk_08 = a->mUnk_08;
 }
 
 void UnkStruct_020030a4::func_0201b88c(s32 a, s32 b, s32 c, s32 d) {
@@ -312,17 +315,22 @@ void UnkStruct_0201afec::func_0201b6d4(Unk0201a834A *a, UnkStruct_020030d8 *b, U
     mUnk_44 = func_02045e10((struct Unk020391e8 *) &mUnk_2c);
 }
 
-// non-matching: size: `ldr ip, [r2, #4]`, `ldr r3, [r1, #4]` and `cmp r3, ip` with `str r3, [r0, #92]` and `str ip,
-// [r0, #92]` taking the loaded registers, not `ldr ip, [r1, #4]`, `ldr r3, [r2, #4]` and `cmp ip, r3` with `ldr r3,
-// [r1, #4]` and `ldr r3, [r2, #4]` reloaded before each `str r3, [r0, #92]`; size 0x50 vs 0x58
+static inline s32 func_0201b67c_inline(Unk0200b2ac *a) {
+    return *((volatile s32 *) (&a->mUnk_04));
+}
+
 void UnkStruct_0201afec::func_0201b67c(Unk0200b2ac *a, Unk0200b2ac *b) {
+    u32 c = 0;
+    s32 d;
     if (a->mUnk_04 < b->mUnk_04) {
-        mUnk_58.mUnk_04 = a->mUnk_04;
+        mUnk_58.mUnk_04 = (s64) func_0201b67c_inline(a);
         mUnk_58.mUnk_08 = a->mUnk_08;
         mUnk_64.mUnk_04 = b->mUnk_04;
         mUnk_64.mUnk_08 = b->mUnk_08;
     } else {
-        mUnk_58.mUnk_04 = b->mUnk_04;
+        d = *((volatile s32 *) (&b->mUnk_04));
+        c = d;
+        mUnk_58.mUnk_04 = c;
         mUnk_58.mUnk_08 = b->mUnk_08;
         mUnk_64.mUnk_04 = a->mUnk_04;
         mUnk_64.mUnk_08 = a->mUnk_08;

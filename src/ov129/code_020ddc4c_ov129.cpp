@@ -63,9 +63,11 @@ void UnkStruct_020dbc74::func_ov129_020dddf8(s32 a) {
     mUnk_0210[a].mUnk_16 = 0;
 }
 
-// non-matching: regs, order: v2 << 12 is lsl r2, r6, #12 then cmp r2, r0, not cmp r0, r6, lsl #12; v5 in sl, not r6; v7
-// in r8, not r7; i in r9, not r8; v4 in fp, not r9; v4 + i in r3, not ip; 48 words differ (first +0xd4)
 void UnkStruct_020dbc74::func_ov129_020dde78(s32 a) {
+    s32 b;
+    u32 c;
+    s32 d;
+    s32 e;
     mUnk_0210[a].mUnk_00 += mUnk_0210[a].mUnk_08;
     mUnk_0210[a].mUnk_04 += mUnk_0210[a].mUnk_0c;
     mUnk_0210[a].mUnk_0c += 1024;
@@ -76,7 +78,7 @@ void UnkStruct_020dbc74::func_ov129_020dde78(s32 a) {
         mUnk_0210[a].mUnk_04 = v2 << 12;
         mUnk_0210[a].mUnk_0c = 0;
         if (mUnk_0210[a].mUnk_08 == 0) {
-            s32 v3 = ((func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15) & 1;
+            s32 v3 = (func_0200e6f4() >> 16 & 0x7fff) * 2 >> 15 & 1;
             if (v3 != 0) {
                 mUnk_0210[a].mUnk_08 = 3072;
             } else {
@@ -84,20 +86,27 @@ void UnkStruct_020dbc74::func_ov129_020dde78(s32 a) {
             }
         }
     }
-    if (mUnk_0210[a].mUnk_04 != (v2 << 12)) {
+    c = mUnk_0210[a].mUnk_04;
+    if (c != v2 << 12) {
         return;
     }
-    s32 v4 = (v1 - 3) << 3;
-    s32 v5 = mUnk_0210[a].mUnk_00 >> 12;
+    s32 v4 = v1 - 3 << 3;
     for (s32 i = 0; i < 8; i++) {
         s32 v7 = 2;
+        s32 v5 = mUnk_0210[a].mUnk_00 >> 12;
+        d = (mUnk_0710[v4 + i].mUnk_00 >> 12) - v5;
         if (mUnk_109b == 1) {
             v7 = 3;
-        } else if (mUnk_109b == 2) {
-            v7 = 5;
+            b = mUnk_0710[(u32) v4 + i].mUnk_00 >> 12;
+            e = b - v5;
+        } else {
+            if (mUnk_109b == 2) {
+                v7 = 5;
+            }
+            b = mUnk_0710[v4 + i].mUnk_00 >> 12;
+            e = b - v5;
         }
-        if ((mUnk_0710[v4 + i].mUnk_00 >> 12) - v5 > -6 && (mUnk_0710[v4 + i].mUnk_00 >> 12) - v5 < 6 &&
-            mUnk_0710[v4 + i].mUnk_18 == 0 && (s32) mUnk_0710[v4 + i].mUnk_17 <= v7) {
+        if (d > -6 && e < 6 && mUnk_0710[v4 + i].mUnk_18 == 0 && (s32) mUnk_0710[v4 + i].mUnk_17 <= v7) {
             mUnk_0710[v4 + i].mUnk_17++;
             mUnk_0210[a].mUnk_15 = 3;
             mUnk_0210[a].mUnk_0c = 512;

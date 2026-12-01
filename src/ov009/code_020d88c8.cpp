@@ -188,12 +188,16 @@ UnkStruct_020d8c50 *func_ov009_020d8fb4(void) {
     return new UnkStruct_020d8c50();
 }
 
-// non-matching: ldrb ip, [r3, r1, lsl #2] at +0x18 before the ldrsb ip, [r3, r2] at +0x30, with a second pool load
-// of data_ov009_020d9930 at +0x20, not add r2, r3, r1, lsl #2 and ldrsb ip, [r2, #1] before the ldrb; size 0x80 vs 0x78
 void UnkStruct_020d8fe8::func_ov009_020d8fe8(s32 a) {
+    s8 c;
+    u32 d;
+    s32 b;
     mUnk_00 = 0;
-    mUnk_14.x = -0x20000 - (data_ov009_020d9930[a].mUnk_00 << 12);
-    mUnk_14.y = data_ov009_020d9930[a].mUnk_01 << 12;
+    c = ((Unk020d9930 *) (&data_ov009_020d9930[a]))->mUnk_01;
+    d = ((Unk020d9930 *) (&data_ov009_020d9930[a]))->mUnk_00;
+    b = c << 1 << 11;
+    mUnk_14.x = -0x20000 - (d << 12);
+    mUnk_14.y = b;
     mUnk_14.z = 0;
     mUnk_01 = a;
     mUnk_08 = 0x733;

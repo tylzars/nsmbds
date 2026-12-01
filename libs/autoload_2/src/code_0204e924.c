@@ -65,14 +65,12 @@ extern s32 data_02085304;
 extern s32 data_02085308;
 extern s32 data_0208530c;
 
-// non-matching: in the last loop the counter is in r7 and the halfword base in r9 (ldrsh r0, [r9, r1], mov r8, r9),
-// not counter in r9 and base in r7 (ldrsh r1, [r7, r0]); ldr r0, [r4] not ldr r3, [r4]; 22 words differ
 void func_0204e924(void) {
     s32 i;
     Unk0204e924A *p;
     s16 *h;
-    s16 *q;
-
+    u32 a;
+    s32 b;
     if (data_0208fba4 == 0) {
         return;
     }
@@ -98,7 +96,7 @@ void func_0204e924(void) {
         if (p->mUnk_00 != 0) {
             if (p->mUnk_10 == 0) {
                 if (p->mUnk_0c != 0) {
-                    func_0205de98((Unk0205d4b0H *)p, 0);
+                    func_0205de98((Unk0205d4b0H *) p, 0);
                     p->mUnk_04 = -1;
                     p->mUnk_08 = -1;
                     data_0208fbac = -0x100;
@@ -108,6 +106,7 @@ void func_0204e924(void) {
             }
         }
     }
+
     if (data_0208fbec != 0) {
         if (func_0204e304(29, 40) == 0) {
             func_0204dcb4(0x7f, 30);
@@ -135,14 +134,18 @@ void func_0204e924(void) {
         func_0204e2f8(25, 1, 0, 1);
     }
     if (func_0204e3f8() != 0) {
+        s16 *q;
         h = data_0208fc00;
         q = h;
-        for (i = 0; i < 4; i++, q++) {
-            if ((u16) (s16) (h[i] + 1) <= 1) {
-                func_0205db3c((Unk0205d4b0H *)&data_0208fc08[data_0208fbf8], i, q);
+        for (b = 0; b < 4; b++, q++) {
+            a = data_0208fc00[b];
+            a = (s32) a;
+            if ((u16) ((s16) (a + 1)) <= 1) {
+                func_0205db3c((Unk0205d4b0H *) (&data_0208fc08[data_0208fbf8]), b, q);
             } else {
-                h[i] = 0;
-                func_0205db0c((Unk0205d4b0H *)&data_0208fc08[data_0208fbf8], i, h[i]);
+                h = data_0208fc00;
+                h[b] = 0;
+                func_0205db0c((Unk0205d4b0H *) (&data_0208fc08[data_0208fbf8]), b, h[b]);
             }
         }
     }

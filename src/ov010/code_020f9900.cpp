@@ -555,14 +555,21 @@ void func_ov010_020fab64(void) {
     data_ov010_0212ae48 = 0;
 }
 
-// non-matching: strb r2, [r0], #1 comes before add r2, r2, #1 and cmp r2, #4 with the pointer in r0, not after the cmp
-// as strb r0, [r1], #1 after mov r0, r2; size 0x24 vs 0x28
 void func_ov010_020fabb0(s32 a) {
     s32 i;
     u8 *v1 = data_ov010_0212ae74[a];
-    for (i = 0; i < 4; i++) {
-        *v1 = i;
-        v1++;
+    s64 b;
+    u32 c;
+    i = 0;
+    c = (s64) i;
+    i = c;
+    if (i < 4) {
+        do {
+            b = c;
+            i = i + 1;
+            *v1 = b;
+            ++v1;
+        } while (i < 4);
     }
 }
 

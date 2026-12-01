@@ -29,19 +29,21 @@ void UnkStruct_02187180::func_ov101_02186b84() {
     mUnk_4ac[1].y = mUnk_5c.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v3);
 }
 
-// non-matching: size: addeq r1, r3, #1 and strbeq r1, [r0, #1238] after cmp r3, #0, then beq vs bne after cmp r3, #0,
-// then add r1, r3, #1, strb r1, [r0, #1238] and b; size 0x4c vs 0x50
 BOOL UnkStruct_02187180::func_ov101_02186c5c(s32 a) {
     s8 v1 = mUnk_4d6;
     if (v1 != -1) {
-        if (v1 != 0) {
-            mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_4d4;
-            func_ov101_02186b84();
-        } else {
-            mUnk_4d6 = v1 + 1;
+        switch (v1) {
+            case 0:
+                mUnk_4d6 = v1 + 1;
+                break;
+
+            default:
+                mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + mUnk_4d4;
+                func_ov101_02186b84();
+                break;
         }
     }
-    return TRUE;
+    return 1;
 }
 
 void UnkStruct_02187180::func_ov101_02186cac(s32 a) {

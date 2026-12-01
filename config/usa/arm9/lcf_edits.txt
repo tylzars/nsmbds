@@ -1050,10 +1050,10 @@ alias func_0201ec88 _Z13func_0201ec88j 0
 alias func_0201ed0c _Z13func_0201ed0cj 0
 alias func_0201ed38 _Z13func_0201ed38j 0
 alias func_0201ed50 _Z13func_0201ed50j 0
-alias func_0201ed98 _Z13func_0201ed98P11Unk0201f184S0_ 0
+alias func_0201ed98 _Z13func_0201ed98P12Unk0201ed98AS0_ 0
 alias func_0201ee60 _Z13func_0201ee60P18UnkStruct_02039208P11Unk0201f184 0
 alias func_0201eef8 _Z13func_0201eef8jPi 0
-alias func_0201ef94 _Z13func_0201ef94P11Unk0201f184 0
+alias func_0201ef94 _Z13func_0201ef94P12Unk0201ed98A 0
 alias func_0201f000 _Z13func_0201f000P18UnkStruct_02039208 0
 alias func_0201f06c _Z13func_0201f06cj 0
 alias func_0201f090 _Z13func_0201f090j 0

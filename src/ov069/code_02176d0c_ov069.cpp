@@ -327,9 +327,8 @@ void UnkStruct_02178464::func_ov069_02177718() {
     func_ov000_02099884(1);
 }
 
-// non-matching: regs, sched: sub r1, r0, #32768 at +0xfc vs sub r0, r0, #32768; add r1, r2, r1 after ldr ip, [r4, #96]
-// vs add r1, r2, r0 before it; 5 words differ (first +0xfc)
 void UnkStruct_02178464::func_ov069_02177864() {
+    s32 a;
     if (mUnk_6ea != 0) {
         func_ov069_02177c08();
     }
@@ -354,9 +353,11 @@ void UnkStruct_02178464::func_ov069_02177864() {
     mUnk_6ee = mUnk_6ec;
     s32 v2 = (s32) mUnk_6f8 << 12;
     s32 v3 = mUnk_6d8 + (mUnk_6c4.y - mUnk_5c.y);
-    v3 += (s32) (((s64) v2 * 0x10000 + 0x800) >> 12);
+    v3 += (s32) ((s64) v2 * 0x10000 + 0x800 >> 12);
     v3 -= 0x8000;
-    func_ov000_0209ee64(mUnk_5c.x - 0x8000, mUnk_5c.y + v3, 2, 1, 0, mUnk_11e, 0);
+    a = mUnk_5c.y;
+    a += v3;
+    func_ov000_0209ee64(mUnk_5c.x - 0x8000, a, 2, 1, 0, mUnk_11e, 0);
     Unk02178464Fn *v5 = mUnk_6d4;
     BOOL e1 = v5 == &data_ov069_02178590;
     if (!e1) {

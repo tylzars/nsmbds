@@ -117,7 +117,7 @@ u8 func_0201f000(UnkStruct_02039208 *a) {
   return 0xff;
 }
 
-u8 func_0201ef94(Unk0201f184 *a) {
+u8 func_0201ef94(Unk0201ed98A *a) {
   Unk0201f184 *p = (Unk0201f184 *) data_0208b168[7];
   u32 i;
   for (i = 0; i < data_0208b130[7]; i++, p++)
@@ -172,7 +172,7 @@ BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b) {
 }
 
 // non-matching: push {r4, r5, lr} with sub sp, sp, #4 at entry and add sp, sp, #4 before each pop, not push {r4, r5, r6, lr} with sub sp, sp, #16; the first loads are `ldrh r4, [r0, #4]` and `ldrh r3, [r0]`, not `ldrh r3, [r1, #4]` and `ldrh ip, [r1]`; 47 words differ
-BOOL func_0201ed98(Unk0201f184 *a, Unk0201f184 *b) {
+BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
     s16 v1 = a->mUnk_00 + ((u32) a->mUnk_04 >> 1);
     s16 v2 = a->mUnk_02 + ((u32) a->mUnk_06 >> 1);
     s16 v3 = b->mUnk_00 + ((u32) b->mUnk_04 >> 1);
