@@ -452,9 +452,9 @@ Unk020fa730A *func_ov010_020fa77c(u8 a) {
     return 0;
 }
 
-UnkStruct_020fa7c8::UnkStruct_020fa7c8() {}
+UnkStruct_020fa7c8::~UnkStruct_020fa7c8() {}
 
-UnkStruct_020fa7c8::UnkStruct_020fa7c8(s32 a) {}
+UnkStruct_020fa7c8::UnkStruct_020fa7c8() {}
 
 void func_ov010_020fa838(s32 a) {
     s32 i;

@@ -193,7 +193,6 @@ void func_02021808(void) {
     }
 }
 
-// non-matching: `add sp, sp, #4` and `ldmfd sp!, {pc}` follow the loop at +0x60 and +0x64, not present at the end; size 0x68 vs 0x60
 s32 func_020217a0(Unk020217a0 *a, u32 b, u32 c) {
     for (;;) {
         if (a->mUnk_00 == -1) {

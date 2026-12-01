@@ -286,7 +286,6 @@ BOOL UnkStruct_0216cda4::func_v20() {
     return TRUE;
 }
 
-// non-matching: order: bl at +0x48 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_0216cda4::~UnkStruct_0216cda4() {}
 
 s32 UnkStruct_0216cda4::func_v9() {

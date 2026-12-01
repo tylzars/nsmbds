@@ -178,7 +178,6 @@ s32 UnkStruct_02170098::func_v15() {
                ->func_02018e74((Unk02018e74B *) &mUnk_120.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;
 }
 
-// non-matching: order: bl at +0x14 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_02170098::~UnkStruct_02170098() {}
 
 UnkStruct_02170098::UnkStruct_02170098() {}

@@ -115,7 +115,6 @@ UnkStruct_0217749c *func_ov070_02175dc0(void) {
     return new UnkStruct_0217749c;
 }
 
-// non-matching: order: bl at +0x30 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_02177634::~UnkStruct_02177634() {}
 
 void UnkStruct_02177634::func_v46() {

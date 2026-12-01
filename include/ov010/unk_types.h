@@ -438,7 +438,7 @@ struct Unk020fa118A {
 class UnkStruct_020fa7c8 {
 public:
     UnkStruct_020fa7c8();
-    UnkStruct_020fa7c8(s32 a);
+    ~UnkStruct_020fa7c8();
     virtual void func_ov010_020fa118(s32 a);
     BOOL func_ov010_020f9fdc(s32 a);
     void func_ov010_020fa24c();

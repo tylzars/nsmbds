@@ -359,4 +359,4 @@ void UnkStruct_02016258::func_02016268(u32 a) {
     }
 }
 
-UnkStruct_0201659c data_0208adcc;
+UnkStruct_02016428 data_0208adcc;

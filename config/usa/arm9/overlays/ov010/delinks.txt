@@ -11,11 +11,11 @@ src/ov010/code_020cc2e0_ov010.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020cd7e0.cpp:
-    .text       start:0x020cd7e0 end:0x020ced44
+    .text       start:0x020cd7e0 end:0x020cecd0
 
 // provisional: file name and boundaries
 src/ov010/code_020ced44.cpp:
-    .text       start:0x020ced44 end:0x020d0288
+    .text       start:0x020cecd0 end:0x020d0288
 
 // provisional: file name and boundaries
 src/ov010/code_020d0288.cpp:

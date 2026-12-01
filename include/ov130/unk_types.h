@@ -212,6 +212,8 @@ public:
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
     void func_ov130_02135230(s32 a);
     void func_ov130_021352a0();
     void func_ov130_021353f8();

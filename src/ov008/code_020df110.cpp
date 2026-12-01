@@ -545,6 +545,8 @@ s32 func_ov008_020e03d4(u32 a) {
     return data_ov008_020ea3a8[a];
 }
 
+UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
+
 UnkStruct_020ee2dc::~UnkStruct_020ee2dc() {}
 
 UnkStruct_02039208 *func_ov008_020e0528(void) {

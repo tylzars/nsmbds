@@ -423,7 +423,6 @@ UnkStruct_02143b04 *func_ov035_02143094(void) {
     return new UnkStruct_02143b04;
 }
 
-// non-matching: call: the bl at +0x18 reaches _ZN18UnkStruct_02018f28D1Ev, not func_02018f58; 0 words differ
 UnkStruct_02143c2c::~UnkStruct_02143c2c() {}
 
 s32 UnkStruct_02143c2c::func_v3() {

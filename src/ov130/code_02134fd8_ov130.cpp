@@ -104,6 +104,14 @@ void UnkStruct_02136170::func_ov130_02135230(s32 a) {
     }
 }
 
+void UnkStruct_02136170::func_v9() {
+    UnkStruct_02023920::func_v9();
+}
+
+void UnkStruct_02136170::func_v8() {
+    UnkStruct_02023920::func_v8();
+}
+
 void UnkStruct_02136170::func_ov130_021352a0() {
     mUnk_0f = 0;
     mUnk_0e = 1;

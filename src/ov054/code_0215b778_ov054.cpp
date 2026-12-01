@@ -3,7 +3,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: order: bl at +0x40 to _ZN18UnkStruct_02018f28D1Ev vs func_02018f58; 0 words differ
 UnkStruct_0216e058::~UnkStruct_0216e058() {}
 
 BOOL UnkStruct_0216e058::func_v21() {

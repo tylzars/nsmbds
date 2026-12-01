@@ -4,7 +4,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: order: the bl at +0x74 reaches _ZN18UnkStruct_02018f28D1Ev, not func_02018f58; 0 words differ
 UnkStruct_02148b1c::~UnkStruct_02148b1c() {}
 
 // non-matching: sched: ldr r1, [r7, #4] before ldr r2, [r0, #72], adc r3, r4, #0 and lsr r4, ip, #12, not after the
