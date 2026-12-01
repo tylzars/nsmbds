@@ -12,6 +12,8 @@
 
 typedef struct Unk0204c9a4V {
     /* 00 */ UnkStruct_0201325c *(*mUnk_00)(void);
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
 } Unk0204c9a4V;
 
 typedef struct Unk0204cac0 {
