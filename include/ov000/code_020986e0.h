@@ -676,16 +676,10 @@ extern s16 data_0208b350[];
 extern s32 data_02085a7c;
 extern u32 data_02085aa4;
 
-struct Unk0209da0c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-};
 
 extern s32 data_ov000_020cadac[];
 extern s16 data_02080304[];
 extern u8 data_ov000_020ca850;
-extern Unk0209da0c data_ov000_020ca4cc[];
 
 void func_ov054_021646e0(s32 a, s32 b);
 s32 func_020200d4(s32 a, s32 b);
@@ -743,18 +737,6 @@ extern s16 data_0208b350[];
 extern s32 data_ov000_020cad40;
 extern Unk0209dab8B data_ov000_020ca32c[];
 
-struct Unk0209b040B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
 
 struct Unk0209b7e8A {
     /* 00 */ s32 mUnk_00;
@@ -939,7 +921,6 @@ extern s16 data_ov000_020c4ec8[2];
 extern s32 data_ov000_020c4ed8[2];
 extern u16 data_ov000_020c4ee0[14];
 extern u16 data_ov000_020c5010[326];
-extern Unk0209b040B data_ov000_020c529c[326];
 extern u8 data_ov000_020ca29c;
 extern u8 data_ov000_020ca288;
 extern u8 data_ov000_020ca284;

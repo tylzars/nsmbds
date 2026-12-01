@@ -16,14 +16,22 @@ struct Unk0201f624B {
     /* 04 */ u8 pad_04[4];
 };
 
-struct Unk020ca4cc {
+struct Unk0209da0c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u16 mUnk_08;
 };
 
-struct Unk020c529c {
-    /* 00 */ u8 pad_00[0x12];
+struct Unk0209b040B {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
 };
 
@@ -32,8 +40,8 @@ extern u8 data_02085a1c;
 extern Unk0209b040A *data_0208b1a0[];
 extern u32 data_0208b220[];
 extern u32 data_0208b2a0[];
-extern Unk020ca4cc data_020ca4cc[];
-extern Unk020c529c data_020c529c[];
+extern Unk0209da0c data_ov000_020ca4cc[];
+extern Unk0209b040B data_ov000_020c529c[326];
 
 u16 *func_ov000_02098788(u32 a);
 

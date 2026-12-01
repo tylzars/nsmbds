@@ -1,5 +1,8 @@
 #include "code_01ffe660.h"
 
+extern s32 data_ov000_020cab18;
+extern Unk020cabfc data_ov000_020cabfc;
+
 static inline u32 func_01ffe778_inline(u8 *a, const Unk020cabfc *p, u32 x, u32 y) {
     u8 *t;
     u32 (*f)(void *, u32, u32, u32);
@@ -55,7 +58,7 @@ u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c) {
         }
 
         if ((d & 0x200) == 0) {
-            g = func_01ffe778_inline((u8 *) a, &data_020cabfc, d, f);
+            g = func_01ffe778_inline((u8 *) a, &data_ov000_020cabfc, d, f);
             if (g != 0) {
                 i = e & ~(0x15 << f);
                 e = i | g;

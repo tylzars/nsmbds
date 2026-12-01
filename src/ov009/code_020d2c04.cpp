@@ -363,7 +363,7 @@ s32 UnkStruct_020daaec::func_v9() {
 // before the vtable call, not ldr r1, [r0]; 23 words differ (first +0x4)
 s32 UnkStruct_020daaec::func_v0() {
     data_ov000_020caa3c = 0x1000;
-    func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
+    func_01ffbbe0(&data_ov000_020caa54);
     mUnk_ec.x = 0;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0;

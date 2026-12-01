@@ -17,7 +17,7 @@ void Unk020bbbdcA::func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d) {
     s32 k;
     Unk0201f340 *p;
     u8 q;
-    Unk020bbbdcT *t;
+    Unk0200ace4 *t;
     Unk020bbbdcH *s0;
 
     data_ov000_020cac8c = 0;
@@ -146,11 +146,11 @@ void Unk020bbbdcA::func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d) {
         s0->mUnk_00[g].mUnk_14 = 0x1000;
     }
     t = data_ov000_020caef8;
-    t[c].mUnk_0 = 0x1000;
+    t[c].mUnk_00 = 0x1000;
     t += c;
-    t->mUnk_4 = 0;
-    t->mUnk_8 = 0;
-    t->mUnk_c = 0x1000;
+    t->mUnk_04 = 0;
+    t->mUnk_08 = 0;
+    t->mUnk_0c = 0x1000;
     mUnk_a8c4[c] = 0;
     if (c == data_020887f0 || d != 0) {
         data_ov000_020cad0c = 23;

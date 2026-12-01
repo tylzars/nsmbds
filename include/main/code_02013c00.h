@@ -1153,7 +1153,7 @@ extern u8 data_0203c044[];
 extern u32 data_02026634[];
 extern Unk020caa38 *data_020caa38;
 extern s32 data_ov000_020caa3c;
-extern MtxFx43 data_020caa54;
+extern MtxFx43 data_ov000_020caa54;
 extern MtxFx43 data_0208b6e8;
 extern Unk0200bed4A data_ov011_0212ea00;
 extern Unk0200bed4A data_ov011_0212e700;

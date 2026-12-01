@@ -4,6 +4,7 @@
 #include "ov000/code_020c4608.h"
 #include "types.h"
 #include "main/code_0200a234.h"
+#include "main/code_0200aed8.h"
 #include "main/code_0201da28.h"
 #include "main/code_0201e64c.h"
 #include "main/code_0201f2e0.h"
@@ -237,13 +238,6 @@ struct Unk020bbbdcA {
 
 typedef void (Unk020c356cA::*Unk020bbbdcFn)(u32);
 
-struct Unk020bbbdcT {
-    /* 0 */ s32 mUnk_0;
-    /* 4 */ s32 mUnk_4;
-    /* 8 */ s32 mUnk_8;
-    /* c */ s32 mUnk_c;
-};
-
 extern u8 data_ov000_020cac8c;
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;
@@ -264,7 +258,6 @@ extern u8 data_ov000_020cac94;
 extern s32 data_ov000_020caedc[][4];
 extern s32 data_ov000_020caee0[][4];
 extern s32 data_ov000_020caee4[][4];
-extern Unk020bbbdcT data_ov000_020caef8[];
 extern u8 data_ov000_020caca4[];
 extern u8 data_02085a5c;
 extern u8 data_ov000_020cace0[];

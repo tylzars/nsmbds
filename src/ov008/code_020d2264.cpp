@@ -478,7 +478,7 @@ void UnkStruct_020d2264::func_ov008_020d2264(s32 a) {
     v2.z = 0x1000;
     MtxFx43 *v3;
     v3 = &data_0208b6e8;
-    *v3 = data_020caa54;
+    *v3 = data_ov000_020caa54;
     u32 d;
     MTX_MultVec43((Vec3 *) (&v1.x), v3, (Vec3 *) (&v1.x));
     func_ov008_020d2264_inline(&v1, v4);

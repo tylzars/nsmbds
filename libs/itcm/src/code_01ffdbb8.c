@@ -1,6 +1,10 @@
 #include "code_01ffdbb8.h"
 #include "registers.h"
 
+extern Unk01ffdbb8 *data_ov000_020caac8;
+extern BOOL (*data_ov000_020caacc[])(Unk01ffdbb8 *a, Unk01ffdbb8 *b);
+extern u8 data_ov000_020c2598[];
+
 void func_01ffe0a8(Unk01ffdbb8 *a, u32 b, u32 c) {
     u32 d;
     u8 e;
@@ -26,7 +30,7 @@ void func_01ffded0(void) {
     u8 j;
     u32 k;
     s32 l;
-    a = data_020caac8;
+    a = data_ov000_020caac8;
     if (a == 0) {
         return;
     }
@@ -47,7 +51,7 @@ void func_01ffded0(void) {
                     if ((f & g) != 0 && (l & c) != 0) {
                         k = a->mUnk_a4[0];
                         if (k == 0xff || b->mUnk_a4[0] == 0xff || k == b->mUnk_a4[0]) {
-                            if (data_020caacc[(u8) (a->mUnk_a4[6] + (b->mUnk_a4[6] << 2))](a, b) != 0) {
+                            if (data_ov000_020caacc[(u8) (a->mUnk_a4[6] + (b->mUnk_a4[6] << 2))](a, b) != 0) {
                                 a->mUnk_a0[0] |= g;
                                 b->mUnk_a0[0] |= c;
                                 if (h != 0) {

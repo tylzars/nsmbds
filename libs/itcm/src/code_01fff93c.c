@@ -1,6 +1,20 @@
 #include "code_01fff93c.h"
 #include "registers.h"
 
+extern Unk020cabfc data_ov000_020cabec;
+extern Unk020cabfc data_ov000_020cab5c[];
+extern u8 data_ov000_020cac94;
+extern u16 data_ov000_020cad00[];
+extern u16 data_ov000_020cad50[];
+extern const void *data_ov000_020cad18;
+extern const void *data_ov000_020cad34;
+extern const void *data_ov000_020cad20;
+extern const void *data_ov000_020cad1c;
+extern u16 *data_ov000_020cb1e0[];
+
+extern u16 data_ov000_020c8884[];
+extern u16 data_ov000_020c77f8[];
+
 static inline u32 func_01fff93c_inline(u8 *a, const Unk020cabfc *p, u32 x) {
     u8 *t;
     u32 (*f)(void *, u32, u32);
@@ -90,7 +104,7 @@ u32 func_01fff93c(Unk01fff93c *a, u32 b) {
                 c = ((u32 (*)(Unk01fff93c *, Unk01fff93cB *, u32)) func_01fff700)(a, a->mUnk_8, e);
             }
             if (!(e & 0x200)) {
-                g = func_01fff93c_inline((u8 *) a, &data_020cabec, e);
+                g = func_01fff93c_inline((u8 *) a, &data_ov000_020cabec, e);
                 if (g != 0) {
                     c = (c & ~0x1f40) | g;
                 }
@@ -130,7 +144,7 @@ u32 func_01fff93c(Unk01fff93c *a, u32 b) {
     a->mUnk_58 = 0;
     a->mUnk_5c = 0;
     a->mUnk_60 = 0;
-    func_01fff93c_inlineB((u8 *) a, &data_020cab5c[a->mUnk_9a]);
+    func_01fff93c_inlineB((u8 *) a, &data_ov000_020cab5c[a->mUnk_9a]);
     return c;
 }
 
@@ -139,7 +153,7 @@ void func_01fffc20(void) {
 
     a = data_02085a7c;
     if (data_ov000_020cac94 == 0) {
-        if (data_020cad00[a] != 0) {
+        if (data_ov000_020cad00[a] != 0) {
             if (func_01ff83fc(2) == 1) {
                 MI_StopDma(2);
             }
@@ -150,13 +164,13 @@ void func_01fffc20(void) {
             }
         }
     } else {
-        if (data_020cad00[a] != 0) {
+        if (data_ov000_020cad00[a] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_020cad18 : data_020cad34, (void *) &reg_G2_BG1OFS, 2);
+            func_01ff8420(2, data_ov000_020cac94 == 1 ? data_ov000_020cad18 : data_ov000_020cad34, (void *) &reg_G2_BG1OFS, 2);
         }
         if (data_ov000_020cad50[a] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_020cad20 : data_020cad1c, (void *) 0x04000038, 4);
+            func_01ff8420(1, data_ov000_020cac94 == 1 ? data_ov000_020cad20 : data_ov000_020cad1c, (void *) 0x04000038, 4);
         }
     }
 }

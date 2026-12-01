@@ -7,7 +7,7 @@
 #include "main/code_0200ce10.h"
 
 
-extern Unk0200ace4 data_020caef8[];
+extern Unk0200ace4 data_ov000_020caef8[];
 
 struct Unk0200b2ac {
     /* 00 */ u8 *mUnk_00;

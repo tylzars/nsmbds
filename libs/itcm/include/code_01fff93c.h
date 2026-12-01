@@ -80,18 +80,6 @@ typedef struct Unk01fffe10B {
 } Unk01fffe10B;
 
 extern s32 data_02085a7c;
-extern Unk020cabfc data_020cabec;
-extern Unk020cabfc data_020cab5c[];
-extern u8 data_ov000_020cac94;
-extern u16 data_020cad00[];
-extern u16 data_ov000_020cad50[];
-extern const void *data_020cad18;
-extern const void *data_020cad34;
-extern const void *data_020cad20;
-extern const void *data_020cad1c;
-extern u16 *data_ov000_020cb1e0[];
-extern u16 data_ov000_020c8884[];
-extern u16 data_ov000_020c77f8[];
 
 u32 _ZN18UnkStruct_020b240819func_ov000_020b30e8Eii(Unk01fffe10 *a, u32 b, u32 c);
 

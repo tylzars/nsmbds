@@ -30,7 +30,7 @@ void func_0201f624(s32 a, s32 b) {
     Unk0209b040A *p;
     Unk0209b040A *o;
     Unk0201f624B *h;
-    Unk020ca4cc *x;
+    Unk0209da0c *x;
     u16 t0;
     u16 t1;
     u16 t2;
@@ -67,7 +67,7 @@ void func_0201f624(s32 a, s32 b) {
         r = (u8 *) func_0204c0c4(n);
         q = r;
         c = 0;
-        x = data_020ca4cc;
+        x = data_ov000_020ca4cc;
         for (u = 0; u < n; u++, p++, q++) {
             d = (Unk0201f518 *) func_ov000_02098788(p->mUnk_00);
             if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) data_0208b168[13])[d->mUnk_00]) {
@@ -87,14 +87,14 @@ void func_0201f624(s32 a, s32 b) {
                 p->mUnk_00 = 0xffff;
                 continue;
             }
-            if (data_020c529c[p->mUnk_00].mUnk_12 & 1) {
+            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 1) {
                 if (func_0201f624_inline() != 0) {
                     *q = 0xff;
                     p->mUnk_00 = 0xffff;
                     continue;
                 }
             }
-            if (data_020c529c[p->mUnk_00].mUnk_12 & 2) {
+            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 2) {
                 if (func_0201f624_inline() == 0) {
                     *q = 0xff;
                     p->mUnk_00 = 0xffff;
@@ -127,7 +127,7 @@ void func_0201f624(s32 a, s32 b) {
                 p->mUnk_00 = 0xffff;
                 continue;
             }
-            if (data_020c529c[p->mUnk_00].mUnk_12 & 8) {
+            if (data_ov000_020c529c[p->mUnk_00].mUnk_12 & 8) {
                 *q = 31;
             } else {
                 v.x = p->mUnk_02 << 16;

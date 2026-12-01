@@ -11,7 +11,7 @@ UnkStruct_020e58f0 *func_ov008_020cd2c0(void) {
 // 1 word differs (first +0x230)
 s32 UnkStruct_020e58f0::func_v0() {
     data_ov000_020caa3c = 0x1000;
-    func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
+    func_01ffbbe0(&data_ov000_020caa54);
     mUnk_ec.x = 0;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0;

@@ -72,7 +72,7 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
     }
     b = (s32) ((((s64) b * data_0208770c) + 0x800) >> 12) >> 12;
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
-    func_0200b8a4(&data_020caef8[n], (Unk0200ace4 *) m);
+    func_0200b8a4(&data_ov000_020caef8[n], (Unk0200ace4 *) m);
     if (g != NULL) {
         m[0] = func_01ffc9c0(m[0], g[1]);
         m[3] = func_01ffc9c0(m[3], g[2]);

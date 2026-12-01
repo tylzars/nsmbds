@@ -41,9 +41,6 @@ typedef struct Unk01ffdbb8 {
     /* a4 */ u8 mUnk_a4[8];
 } Unk01ffdbb8;
 
-extern Unk01ffdbb8 *data_020caac8;
-extern BOOL (*data_020caacc[])(Unk01ffdbb8 *a, Unk01ffdbb8 *b);
-extern u8 data_ov000_020c2598[];
 extern u32 data_02085aa4;
 
 

@@ -76,7 +76,7 @@ UnkStruct_020e8c44 *func_ov008_020d1f98(void) {
 // 1 word differs (first +0x284)
 s32 UnkStruct_020e8c44::func_v0() {
     data_ov000_020caa3c = 0x1000;
-    func_01ffbbe0((MtxFx43 *) &data_ov000_020caa54);
+    func_01ffbbe0(&data_ov000_020caa54);
     mUnk_ec.x = 0;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0;
@@ -196,7 +196,7 @@ s32 UnkStruct_020e8c44::func_v6() {
     func_020446f4(&data_0208b6e8, mUnk_fc.mUnk_06);
     func_020448b4(&data_0208b6e8, mUnk_fc.mUnk_04);
     MTX_MultVec43((Vec3 *) &b.x, &data_0208b6e8, (Vec3 *) &b.x);
-    *(MtxFx43 *) &data_ov000_020caa54 = data_0208b6e8;
+    data_ov000_020caa54 = data_0208b6e8;
     VEC_Add((Vec3 *) ((u8 *) &b + 4), (Vec3 *) &a.x, (Vec3 *) ((u8 *) &b + 4));
     UnkStruct_02039208 c;
     s32 h = data_ov008_020ee3ec;

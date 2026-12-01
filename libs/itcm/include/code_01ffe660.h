@@ -41,8 +41,6 @@ typedef struct Unk020cabfc {
     /* 04 */ s32 mUnk_4;
 } Unk020cabfc;
 
-extern s32 data_ov000_020cab18;
-extern Unk020cabfc data_020cabfc;
 
 
 u32 func_01ffe778(Unk01ffe778 *a, u32 *b, u32 c);

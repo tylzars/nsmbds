@@ -8,7 +8,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {
 void Unk020bbbdcA::func_ov000_020adb50(s32 b) {
     Unk020bbbdcG *g;
     Unk020bbbdcG *h;
-    Unk020bbbdcT *t;
+    Unk0200ace4 *t;
 
     g = mUnk_a864[b].mUnk_00;
     if (mUnk_a8ea != 0) {
@@ -23,9 +23,9 @@ void Unk020bbbdcA::func_ov000_020adb50(s32 b) {
         g[0].mUnk_14 = data_ov000_020cadb4[b];
     }
     t = data_ov000_020caef8;
-    t[b].mUnk_0 = data_ov000_020cadb4[b];
+    t[b].mUnk_00 = data_ov000_020cadb4[b];
     t += b;
-    t->mUnk_c = data_ov000_020cadb4[b];
+    t->mUnk_0c = data_ov000_020cadb4[b];
     if (data_ov000_020cacbc == 30) {
         h = &g[1];
         h->mUnk_04 = (s16) (g[0].mUnk_04 - ((data_ov000_020caf20[b].mUnk_00 << 4) >> 16)) + (data_ov000_020caf24[b].mUnk_00 >> 12);
