@@ -10,13 +10,13 @@ class UnkStruct_02039208;
 struct Unk02044280 {
     Unk02044280() {}
     Unk02044280(s16 a, s16 b) {
-        mUnk_0 = a;
-        mUnk_2 = b;
+        mUnk_00 = a;
+        mUnk_02 = b;
     }
     ~Unk02044280() {}
 
-    /* 00 */ s16 mUnk_0;
-    /* 02 */ s16 mUnk_2;
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
 };
 
 u32 func_020442b0(u32 *a);

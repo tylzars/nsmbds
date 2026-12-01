@@ -81,8 +81,8 @@ void func_020484b0(Unk020484b0 *a) {
         if (a->mUnk_08 != 0) {
             return;
         }
-        c->mUnk_28 = a->mUnk_14.mUnk_b.mUnk_16 + 14;
-        data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_b.mUnk_18 + 14;
+        c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
+        data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
         if (data_0208b7c4->mUnk_20 == 0) {
             func_02074450(1, 0, d, func_020484b0);
             return;
@@ -126,14 +126,14 @@ void func_020484b0(Unk020484b0 *a) {
         if (a->mUnk_04 != 10) {
             return;
         }
-        i = &a->mUnk_14.mUnk_a;
-        switch (i->mUnk_0) {
+        i = &a->mUnk_14.mUnk_0a;
+        switch (i->mUnk_00) {
         case 1:
             if (i->mUnk_0c == 0) {
                 func_02074498(1, func_020484b0);
                 return;
             }
-            d->mUnk_b0c = i->mUnk_4;
+            d->mUnk_b0c = i->mUnk_04;
             d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
             func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080, func_020484b0);
             return;

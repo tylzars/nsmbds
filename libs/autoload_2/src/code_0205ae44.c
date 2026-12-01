@@ -167,7 +167,7 @@ void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     p = (const u8 *) d + c[1];
     f = c[0];
     i = b >> 12;
-    if (i == d->mUnk_4 - 1) {
+    if (i == d->mUnk_04 - 1) {
         if (f & 0xc0000000) {
             if (f & 0x40000000) {
                 i = (i & 1) + (i >> 1);
@@ -175,7 +175,7 @@ void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 i = (i & 3) + (i >> 2);
             }
         }
-        if (d->mUnk_8 & 2) {
+        if (d->mUnk_08 & 2) {
             x = b & 0xfff;
             if (f & 0x20000000) {
                 g = ((s16 *) p)[i];

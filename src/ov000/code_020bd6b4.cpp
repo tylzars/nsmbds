@@ -310,7 +310,7 @@ s32 func_ov000_020be490(void) {
 
 void Unk020c090cA::func_ov000_020be4cc(s32 b) {
     func_0200419c(11, (void *) 0x0215c36c, 0, ((Unk020c090cA *) ((u8 *) this + b))->mUnk_b2, 0, 0, 0, 0, 0,
-                  mUnk_94[b].mUnk_0 >> 12, mUnk_94[b].mUnk_4 >> 12);
+                  mUnk_94[b].mUnk_00 >> 12, mUnk_94[b].mUnk_04 >> 12);
 }
 
 void Unk020c090cA::func_ov000_020be52c(s32 b, s32 c) {
@@ -369,7 +369,7 @@ void Unk020c090cA::func_ov000_020be674(s32 b, s32 c) {
 
 void Unk020c090cA::func_ov000_020be7e8(s32 b) {
     func_ov000_020be828(b);
-    func_ov000_020be674(mUnk_7c[b].mUnk_0 >> 12, -(mUnk_7c[b].mUnk_4 >> 12));
+    func_ov000_020be674(mUnk_7c[b].mUnk_00 >> 12, -(mUnk_7c[b].mUnk_04 >> 12));
 }
 
 void Unk020c090cA::func_ov000_020be828(s32 b) {
@@ -383,8 +383,8 @@ void Unk020c090cA::func_ov000_020be828(s32 b) {
     s32 e;
 
     k = b * 12;
-    v3 = ((Unk020c090cA *) ((u8 *) this + k))->mUnk_7c[0].mUnk_0 >> 12;
-    v4 = ((Unk020c090cA *) ((u8 *) this + k))->mUnk_7c[0].mUnk_4 >> 12;
+    v3 = ((Unk020c090cA *) ((u8 *) this + k))->mUnk_7c[0].mUnk_00 >> 12;
+    v4 = ((Unk020c090cA *) ((u8 *) this + k))->mUnk_7c[0].mUnk_04 >> 12;
     v5 = (s32) data_ov000_020cc2c4;
     v1 = v3 - v5;
     v2 = -v4;

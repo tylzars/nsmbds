@@ -59,8 +59,8 @@ public:
     Unk0211baacA();
     ~Unk0211baacA() {}
 
-    /* 0 */ s16 mUnk_0;
-    /* 2 */ s16 mUnk_2;
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
 };
 
 class UnkStruct_0211baac;

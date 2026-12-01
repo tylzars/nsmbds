@@ -201,8 +201,8 @@ s32 UnkStruct_021305c4::func_v3(s32 a) {
             return 0;
         }
     }
-    *((vu16 *) 0x0400100c) = mUnk_210.mUnk_e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_210.mUnk_7 << 7 |
-                             mUnk_210.mUnk_8 << 8 | mUnk_210.mUnk_2 << 2;
+    *((vu16 *) 0x0400100c) = mUnk_210.mUnk_0e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_210.mUnk_07 << 7 |
+                             mUnk_210.mUnk_08 << 8 | mUnk_210.mUnk_02 << 2;
     func_02023b80(0, 0);
     func_02023b30(0, 0);
     func_02023b44(mUnk_214, mUnk_218);
@@ -223,7 +223,7 @@ void UnkStruct_021305c4::func_v2() {
     data_0208b590 = 24;
     mUnk_210 = func_ov130_021304e0_inline();
     reg_G2S_DB_BG2CNT =
-        (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_210.mUnk_7 << 7) | ((mUnk_210.mUnk_8 + 2) << 8) | (mUnk_210.mUnk_2 << 2);
+        (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_210.mUnk_07 << 7) | ((mUnk_210.mUnk_08 + 2) << 8) | (mUnk_210.mUnk_02 << 2);
     func_02023b80(256, 0);
     func_02023b30(256, 0);
     mUnk_214 = data_0208b5a4;

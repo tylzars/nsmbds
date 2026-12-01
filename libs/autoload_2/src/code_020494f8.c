@@ -41,10 +41,10 @@ BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)
 {
   Unk020494f8 s;
   Unk0208b7c4 *g = data_0208b7c4;
-  s.mUnk_00.f.mUnk_a = a;
+  s.mUnk_00.f.mUnk_0a = a;
   s.mUnk_04 = c;
-  s.mUnk_00.f.mUnk_c = d;
-  s.mUnk_00.f.mUnk_b = (u8) (g->mUnk_28 >> 8);
+  s.mUnk_00.f.mUnk_0c = d;
+  s.mUnk_00.f.mUnk_0b = (u8) (g->mUnk_28 >> 8);
   s.mUnk_08 = g->mUnk_28;
   return func_0207439c(b, &s, 9, func_02049578);
 }

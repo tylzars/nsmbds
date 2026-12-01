@@ -18,9 +18,9 @@ typedef struct Unk01ff8be0 {
 
 typedef struct Unk01ff8ca0 {
     /* 00 */ u8 pad_0[4];
-    /* 04 */ s32 mUnk_4;
-    /* 08 */ s32 mUnk_8;
-    /* 0c */ s32 mUnk_c;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[5];
     /* 15 */ u8 mUnk_15;
     /* 16 */ u8 mUnk_16;
@@ -30,9 +30,9 @@ typedef struct Unk01ff8ca0 {
 } Unk01ff8ca0;
 
 typedef struct Unk01ff8e44 {
-    /* 00 */ u32 mUnk_0;
-    /* 04 */ Unk01ff8ca0 *mUnk_4;
-    /* 08 */ u32 mUnk_8;
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ Unk01ff8ca0 *mUnk_04;
+    /* 08 */ u32 mUnk_08;
     /* 0c */ u8 pad_c[4];
     /* 10 */ u32 mUnk_10;
     /* 14 */ u8 pad_14[4];
@@ -52,10 +52,10 @@ typedef struct Unk01ff8e44 {
 } Unk01ff8e44;
 
 typedef struct Unk01ff8c50 {
-    /* 000 */ u8 *mUnk_0;
-    /* 004 */ Unk01ff8e44 *mUnk_4;
-    /* 008 */ u32 mUnk_8;
-    /* 00c */ u32 mUnk_c[32];
+    /* 000 */ u8 *mUnk_00;
+    /* 004 */ Unk01ff8e44 *mUnk_04;
+    /* 008 */ u32 mUnk_08;
+    /* 00c */ u32 mUnk_0c[32];
     /* 08c */ u8 mUnk_8c[0x38];
     /* 0c4 */ u32 mUnk_c4;
     /* 0c8 */ u8 pad_c8[0xc];

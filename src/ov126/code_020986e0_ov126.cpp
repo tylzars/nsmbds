@@ -181,13 +181,13 @@ s32 UnkStruct_0209a850::func_v2() {
         case 1:
             Unk020995dcA v1 = func_ov126_020995dc_inline();
             mUnk_404 = v1;
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_404.mUnk_7 << 7) | 0x600 | (mUnk_404.mUnk_2 << 2);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_404.mUnk_07 << 7) | 0x600 | (mUnk_404.mUnk_02 << 2);
             break;
         case 2:
             func_ov126_02099700();
         case 3:
-            *((vu16 *) 0x0400100c) = mUnk_404.mUnk_e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_404.mUnk_7 << 7 |
-                                     mUnk_404.mUnk_8 << 8 | mUnk_404.mUnk_2 << 2;
+            *((vu16 *) 0x0400100c) = mUnk_404.mUnk_0e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_404.mUnk_07 << 7 |
+                                     mUnk_404.mUnk_08 << 8 | mUnk_404.mUnk_02 << 2;
             break;
     }
     mUnk_40c = -1;

@@ -90,7 +90,7 @@ void func_020492a0(void) {
         if ((m & a) != 0) {
             if (f == 0) {
                 f = e;
-            } else if (f->mUnk_00.f.mUnk_a != e->mUnk_00.f.mUnk_a || f->mUnk_04 != e->mUnk_04) {
+            } else if (f->mUnk_00.f.mUnk_0a != e->mUnk_00.f.mUnk_0a || f->mUnk_04 != e->mUnk_04) {
                 a = a & ~m;
             }
         }
@@ -105,13 +105,13 @@ void func_020492a0(void) {
     if (f == 0) {
         return;
     }
-    if (f->mUnk_00.f.mUnk_a == 0) {
-        f->mUnk_00.f.mUnk_a = 1;
-    } else if (f->mUnk_00.f.mUnk_a == 2) {
-        f->mUnk_00.f.mUnk_a = 3;
+    if (f->mUnk_00.f.mUnk_0a == 0) {
+        f->mUnk_00.f.mUnk_0a = 1;
+    } else if (f->mUnk_00.f.mUnk_0a == 2) {
+        f->mUnk_00.f.mUnk_0a = 3;
         h->mUnk_355c = h->mUnk_355c & ~a;
     }
-    if (func_020494f8(f->mUnk_00.f.mUnk_a, a, f->mUnk_04, 1) == 0) {
+    if (func_020494f8(f->mUnk_00.f.mUnk_0a, a, f->mUnk_04, 1) == 0) {
         return;
     }
     h->mUnk_3554 = 1;
@@ -385,28 +385,28 @@ void func_02048890(Unk02048890M *p) {
         e->mUnk_09 = d->mUnk_08.b[1];
         e->mUnk_0a = d->mUnk_08.b[2];
         e->mUnk_0b = d->mUnk_08.b[3];
-        if (d->mUnk_00.f.mUnk_a == 0) {
+        if (d->mUnk_00.f.mUnk_0a == 0) {
             h = (Unk02048890 *) data_0208b7c4->mUnk_440;
-            x = d->mUnk_08.b[0] | (d->mUnk_00.f.mUnk_b << 8);
+            x = d->mUnk_08.b[0] | (d->mUnk_00.f.mUnk_0b << 8);
             if (h->mUnk_3560 != 0 || x != data_0208b7c4->mUnk_28) {
                 h->mUnk_3560 = 1;
                 h->mUnk_3568 = h->mUnk_3568 | (1 << i);
                 h->mUnk_355c = h->mUnk_355c | (1 << i);
                 return;
             }
-            n = func_0204916c(h, d->mUnk_04, d->mUnk_00.f.mUnk_c);
+            n = func_0204916c(h, d->mUnk_04, d->mUnk_00.f.mUnk_0c);
             if (n != 0) {
                 h->mUnk_354c = h->mUnk_354c | (1 << i);
                 h->mUnk_0000[i].mUnk_04 = n->mUnk_8c;
                 n->mUnk_84 = n->mUnk_84 + 1;
                 y = 1 << i;
             } else {
-                n = func_020490f4(h, d->mUnk_04, d->mUnk_00.f.mUnk_c);
+                n = func_020490f4(h, d->mUnk_04, d->mUnk_00.f.mUnk_0c);
                 n->mUnk_88 = n->mUnk_88 | (1 << i);
                 y = 1 << i;
             }
             h->mUnk_355c = h->mUnk_355c | y;
-        } else if (d->mUnk_00.f.mUnk_a == 2) {
+        } else if (d->mUnk_00.f.mUnk_0a == 2) {
             h = (Unk02048890 *) data_0208b7c4->mUnk_440;
             s = OS_DisableInterrupts();
             h->mUnk_354c = h->mUnk_354c | (1 << i);

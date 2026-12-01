@@ -14,10 +14,10 @@
 #include "code_02066e64.h"
 
 typedef struct Unk020fbc28 {
-    /* 00 */ u16 mUnk_0;
-    /* 02 */ u16 mUnk_2;
-    /* 04 */ u16 mUnk_4;
-    /* 06 */ u16 mUnk_6;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
 } Unk020fbc28;
 extern Unk020fbc28 data_ov128_020fbc28[];
 extern void *data_ov128_02104178[];

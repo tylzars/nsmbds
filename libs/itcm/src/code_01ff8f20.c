@@ -11,18 +11,18 @@ void func_01ff8f20(u32 a, const void *b, u32 c) {
 
     d = data_02092bb0;
     if (d != 0) {
-        if (data_02092bb4 != 0 && d->mUnk_0 + 1 + c <= 0xc0) {
-            e = d->mUnk_0;
-            d->mUnk_0 = e + 1;
-            data_02092bb0->mUnk_4[e] = a;
+        if (data_02092bb4 != 0 && d->mUnk_00 + 1 + c <= 0xc0) {
+            e = d->mUnk_00;
+            d->mUnk_00 = e + 1;
+            data_02092bb0->mUnk_04[e] = a;
             if (c == 0) {
                 return;
             }
-            func_02066f28(b, &data_02092bb0->mUnk_4[data_02092bb0->mUnk_0], c * 4);
-            data_02092bb0->mUnk_0 += c;
+            func_02066f28(b, &data_02092bb0->mUnk_04[data_02092bb0->mUnk_00], c * 4);
+            data_02092bb0->mUnk_00 += c;
             return;
         }
-        if (d->mUnk_0 != 0) {
+        if (d->mUnk_00 != 0) {
             func_01ff9010();
         } else if (data_02092bb4 != 0) {
             func_01ff9144();

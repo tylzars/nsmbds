@@ -21,17 +21,17 @@ void Unk020ba33cA::func_ov000_020ba33c(s32 b) {
     data_ov000_020caf3c[b].mUnk_00 = y;
     c = func_ov000_020ba33c_inline();
     if (y + 0xc0000 > 0x1f0000) {
-        if (c.mUnk_e != 3) {
+        if (c.mUnk_0e != 3) {
             return;
         }
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8000 | (c.mUnk_7 << 7) | ((c.mUnk_8 + 2) << 8) | (c.mUnk_2 << 2) |
-                        (c.mUnk_d << 13);
+        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8000 | (c.mUnk_07 << 7) | ((c.mUnk_08 + 2) << 8) | (c.mUnk_02 << 2) |
+                        (c.mUnk_0d << 13);
     } else {
-        if (c.mUnk_e == 3) {
+        if (c.mUnk_0e == 3) {
             return;
         }
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_7 << 7) | (mUnk_7218[b] << 8) | (c.mUnk_2 << 2) |
-                        (c.mUnk_d << 13);
+        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_07 << 7) | (mUnk_7218[b] << 8) | (c.mUnk_02 << 2) |
+                        (c.mUnk_0d << 13);
     }
 }
 
@@ -61,14 +61,14 @@ void Unk020ba33cA::func_ov000_020ba49c(s32 b) {
     x = 0x140000 - MUL_FIXED12_ROUNDED(r, m) + mUnk_47c[b].mUnk_08;
     c = func_ov000_020ba33c_inline();
     if (x < 0x10000) {
-        if (c.mUnk_e == 3) {
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4000 | (c.mUnk_7 << 7) | (c.mUnk_8 << 8) | (c.mUnk_2 << 2) |
-                            (c.mUnk_d << 13);
+        if (c.mUnk_0e == 3) {
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4000 | (c.mUnk_07 << 7) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
+                            (c.mUnk_0d << 13);
         }
     } else {
-        if (c.mUnk_e != 3) {
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_7 << 7) | (c.mUnk_8 << 8) | (c.mUnk_2 << 2) |
-                            (c.mUnk_d << 13);
+        if (c.mUnk_0e != 3) {
+            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_07 << 7) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
+                            (c.mUnk_0d << 13);
         }
     }
     y = x - func_ov000_020b8bdc(this, b);

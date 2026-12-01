@@ -10,8 +10,8 @@
 
 struct Unk01fffe10B {
     /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ s16 mUnk_c;
-    /* 0e */ s16 mUnk_e;
+    /* 0c */ s16 mUnk_0c;
+    /* 0e */ s16 mUnk_0e;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;

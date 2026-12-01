@@ -14,7 +14,7 @@ typedef struct Unk02078f50E {
 } Unk02078f50E;
 
 typedef struct Unk02078f50 {
-    /* 000 */ ParentParameter mUnk_0;
+    /* 000 */ ParentParameter mUnk_00;
     /* 038 */ u8 pad_38[8];
     /* 040 */ u8 mUnk_40[0x400];
     /* 440 */ u8 mUnk_440[0xc0];

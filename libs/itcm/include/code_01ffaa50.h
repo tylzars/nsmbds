@@ -9,11 +9,11 @@ extern "C" {
 #endif
 
 typedef struct Unk01ffad7c {
-    /* 00 */ u8 mUnk_0[4];
-    /* 04 */ u16 mUnk_4;
-    /* 06 */ u8 mUnk_6[2];
-    /* 08 */ u32 mUnk_8;
-    /* 0c */ u32 mUnk_c;
+    /* 00 */ u8 mUnk_00[4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 mUnk_06[2];
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u16 mUnk_14[1];
 } Unk01ffad7c;

@@ -11,7 +11,7 @@ u32 func_020442b0(u32 *a) {
 }
 
 Unk02044280 func_02044280(Unk02044280 *b, Unk02044280 *c) {
-    return Unk02044280(b->mUnk_0 - c->mUnk_0, b->mUnk_2 - c->mUnk_2);
+    return Unk02044280(b->mUnk_00 - c->mUnk_00, b->mUnk_02 - c->mUnk_02);
 }
 
 s32 func_02044120(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, s32 d, s32 e) {

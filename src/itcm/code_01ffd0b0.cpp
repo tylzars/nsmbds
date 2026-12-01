@@ -20,11 +20,11 @@ static inline s32 func_01ffd524_inline(u8 *a, const Unk01ffd524 *p) {
     u8 *t;
     s32 (*f)(void *);
 
-    t = a + (p->mUnk_4 >> 1);
-    if (p->mUnk_4 & 1) {
-        f = *(s32 (**)(void *)) (*(u8 **) t + p->mUnk_0);
+    t = a + (p->mUnk_04 >> 1);
+    if (p->mUnk_04 & 1) {
+        f = *(s32 (**)(void *)) (*(u8 **) t + p->mUnk_00);
     } else {
-        f = (s32 (*)(void *)) p->mUnk_0;
+        f = (s32 (*)(void *)) p->mUnk_00;
     }
     return f(t);
 }
@@ -33,11 +33,11 @@ static inline void func_01ffd524_inline2(u8 *a, const Unk01ffd524 *p, s32 x) {
     u8 *t;
     void (*f)(void *, s32);
 
-    t = a + (p->mUnk_4 >> 1);
-    if (p->mUnk_4 & 1) {
-        f = *(void (**)(void *, s32)) (*(u8 **) t + p->mUnk_0);
+    t = a + (p->mUnk_04 >> 1);
+    if (p->mUnk_04 & 1) {
+        f = *(void (**)(void *, s32)) (*(u8 **) t + p->mUnk_00);
     } else {
-        f = (void (*)(void *, s32)) p->mUnk_0;
+        f = (void (*)(void *, s32)) p->mUnk_00;
     }
     f(t, x);
 }

@@ -11,7 +11,7 @@ typedef Unk02064dd8 Unk01ff8548;
 typedef Unk02065528 Unk01ff85c8;
 
 typedef struct Unk020942ac {
-    /* 00 */ Unk01ff8548 *mUnk_0;
+    /* 00 */ Unk01ff8548 *mUnk_00;
 } Unk020942ac;
 
 extern u32 data_020942a0;

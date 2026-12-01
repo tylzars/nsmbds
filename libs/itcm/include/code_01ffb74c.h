@@ -7,10 +7,10 @@ extern "C" {
 #endif
 
 typedef struct Unk01ffb74c {
-    s32 mUnk_0;
-    s32 mUnk_4;
-    s32 mUnk_8;
-    s32 mUnk_c;
+    s32 mUnk_00;
+    s32 mUnk_04;
+    s32 mUnk_08;
+    s32 mUnk_0c;
     s32 mUnk_10;
     s32 mUnk_14;
     s32 mUnk_18;

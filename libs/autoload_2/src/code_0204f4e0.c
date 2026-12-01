@@ -78,7 +78,7 @@ s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
         p = e->mUnk_00;
         r = 0;
         if (p->mUnk_10 != 0) {
-            r = b(p->mUnk_10, p->mUnk_04.mUnk_a == 2);
+            r = b(p->mUnk_10, p->mUnk_04.mUnk_0a == 2);
             func_02063ba4((u8 *) e->mUnk_00 + p->mUnk_0c, r, p->mUnk_10);
         }
         e->mUnk_08 = r;
@@ -100,7 +100,7 @@ s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
         if (p->mUnk_04.mUnk_g != 0) {
             e->mUnk_04 = a->mUnk_2c[p->mUnk_04.mUnk_h].mUnk_04;
         } else {
-            r = b(p->mUnk_08, p->mUnk_04.mUnk_a == 5);
+            r = b(p->mUnk_08, p->mUnk_04.mUnk_0a == 5);
             func_02063cd0((u8 *) e->mUnk_00 + 32, r, p->mUnk_08);
             e->mUnk_04 = r;
         }
@@ -207,8 +207,8 @@ void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
         g = &a->mUnk_2c[i];
         x = (Unk0204f4e0X *) ((u8 *) b + o);
         g->mUnk_00 = x;
-        g->mUnk_10 = 1 << (x->mUnk_04.mUnk_b + 3);
-        g->mUnk_12 = 1 << (x->mUnk_04.mUnk_c + 3);
+        g->mUnk_10 = 1 << (x->mUnk_04.mUnk_0b + 3);
+        g->mUnk_12 = 1 << (x->mUnk_04.mUnk_0c + 3);
         g->mUnk_0c = x->mUnk_04;
         o += x->mUnk_1c;
     }
@@ -225,12 +225,12 @@ Unk0204f4e0M *func_0204fb24(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f) 
     MI_CpuFill8(m, 0, 76);
     m->mUnk_34 = b;
     m->mUnk_36 = c;
-    m->mUnk_a = e;
-    m->mUnk_b = f;
-    m->mUnk_c = m->mUnk_a;
-    m->mUnk_d = d;
-    m->mUnk_e = 0;
-    m->mUnk_f = 0;
+    m->mUnk_0a = e;
+    m->mUnk_0b = f;
+    m->mUnk_0c = m->mUnk_0a;
+    m->mUnk_0d = d;
+    m->mUnk_0e = 0;
+    m->mUnk_0f = 0;
     m->mUnk_00 = a;
     m->mUnk_04.mUnk_04 = 0;
     m->mUnk_10.mUnk_04 = 0;
@@ -301,7 +301,7 @@ void func_0204fda4(Unk0204f4e0M *a) {
         return;
     }
     func_02050aa4(&a->mUnk_2c[e->mUnk_14->mUnk_0f]);
-    switch (e->mUnk_14->mUnk_b) {
+    switch (e->mUnk_14->mUnk_0b) {
     case 0:
         f = func_02052a8c;
         break;

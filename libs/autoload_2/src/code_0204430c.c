@@ -45,7 +45,7 @@ s32 func_02044c70(Unk02044ba0 *a, s32 b) {
     s32 c;
 
     func_020451f8(a);
-    c = a->mUnk_0->mUnk_44(a, b);
+    c = a->mUnk_00->mUnk_44(a, b);
     func_020451dc(a);
     return c;
 }
@@ -71,7 +71,7 @@ s32 func_02044bf4(Unk02044ba0 *a) {
     s32 b;
 
     func_020451f8(a);
-    b = a->mUnk_0->mUnk_4c(a);
+    b = a->mUnk_00->mUnk_4c(a);
     if (b == 0 && (a->mUnk_10 & 0x4000)) {
         func_020045ec();
     }
@@ -91,11 +91,11 @@ u32 func_02044ba0(Unk02044ba0 *a) {
     if (b == 0) {
         return 0;
     }
-    c = b + (a->mUnk_4 - (u32) a);
-    if (func_02044e20(a->mUnk_c, a, c) < 0) {
+    c = b + (a->mUnk_04 - (u32) a);
+    if (func_02044e20(a->mUnk_0c, a, c) < 0) {
         return 0;
     }
-    a->mUnk_8 = b;
+    a->mUnk_08 = b;
     return c;
 }
 
@@ -334,10 +334,10 @@ void func_02044444(Unk02044444 *a) {
     u32 g;
 
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
-        a->mUnk_0 = data_02080224.mUnk_0;
-        a->mUnk_2 = data_02080224.mUnk_2;
-        a->mUnk_4 = data_02080224.mUnk_4;
-        a->mUnk_6 = data_02080224.mUnk_6;
+        a->mUnk_00 = data_02080224.mUnk_00;
+        a->mUnk_02 = data_02080224.mUnk_02;
+        a->mUnk_04 = data_02080224.mUnk_04;
+        a->mUnk_06 = data_02080224.mUnk_06;
         return;
     }
     g = func_0206be58();
@@ -348,82 +348,82 @@ void func_02044444(Unk02044444 *a) {
             f += 9;
         }
         c = &data_0208b6a0[f];
-        if (c->mUnk_4 != 0) {
+        if (c->mUnk_04 != 0) {
             e = 1;
         }
-        if (c->mUnk_6 != 0) {
-            b[d].mUnk_4 = 0;
+        if (c->mUnk_06 != 0) {
+            b[d].mUnk_04 = 0;
         } else {
-            b[d].mUnk_0 = c->mUnk_0;
-            b[d].mUnk_2 = c->mUnk_2;
-            b[d].mUnk_4 = c->mUnk_4;
-            b[d].mUnk_6 = c->mUnk_6;
+            b[d].mUnk_00 = c->mUnk_00;
+            b[d].mUnk_02 = c->mUnk_02;
+            b[d].mUnk_04 = c->mUnk_04;
+            b[d].mUnk_06 = c->mUnk_06;
         }
     }
-    if (b[3].mUnk_4 != 0 && b[2].mUnk_4 != 0 && b[1].mUnk_4 != 0) {
+    if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {
         func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[2]);
-    } else if (b[0].mUnk_4 != 0 && b[1].mUnk_4 != 0 && b[2].mUnk_4 != 0) {
+    } else if (b[0].mUnk_04 != 0 && b[1].mUnk_04 != 0 && b[2].mUnk_04 != 0) {
         func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[1]);
     } else if (e == 0) {
-        data_0208b698.mUnk_4 = 0;
-        data_0208b698.mUnk_0 = 255;
-        data_0208b698.mUnk_2 = 255;
-        data_0208b698.mUnk_6 = 0;
+        data_0208b698.mUnk_04 = 0;
+        data_0208b698.mUnk_00 = 255;
+        data_0208b698.mUnk_02 = 255;
+        data_0208b698.mUnk_06 = 0;
     }
-    a->mUnk_0 = data_0208b698.mUnk_0;
-    a->mUnk_2 = data_0208b698.mUnk_2;
-    a->mUnk_4 = data_0208b698.mUnk_4;
-    a->mUnk_6 = data_0208b698.mUnk_6;
+    a->mUnk_00 = data_0208b698.mUnk_00;
+    a->mUnk_02 = data_0208b698.mUnk_02;
+    a->mUnk_04 = data_0208b698.mUnk_04;
+    a->mUnk_06 = data_0208b698.mUnk_06;
 }
 
 Unk0204430c *func_02044430(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_0;
+    data_0208b694 = a->mUnk_00;
     return a;
 }
 
 void func_02044418(Unk0204430c *a, u16 b) {
-    a->mUnk_4 = 0;
-    a->mUnk_2 = 0;
-    a->mUnk_3 = 0;
-    a->mUnk_0 = b;
+    a->mUnk_04 = 0;
+    a->mUnk_02 = 0;
+    a->mUnk_03 = 0;
+    a->mUnk_00 = b;
 }
 
 void *func_020443d4(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_0;
+    data_0208b694 = a->mUnk_00;
     if (data_0208b690 == 0) {
         return 0;
     }
-    a->mUnk_4 = data_0208b690(a->mUnk_0);
-    return a->mUnk_4;
+    a->mUnk_04 = data_0208b690(a->mUnk_00);
+    return a->mUnk_04;
 }
 
 void func_020443a8(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_0;
-    func_02044a50(a->mUnk_4);
-    a->mUnk_4 = 0;
+    data_0208b694 = a->mUnk_00;
+    func_02044a50(a->mUnk_04);
+    a->mUnk_04 = 0;
 }
 
 void *func_02044358(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_0;
-    if (a->mUnk_2 == 0) {
+    data_0208b694 = a->mUnk_00;
+    if (a->mUnk_02 == 0) {
         if (func_020443d4(a) == 0) {
             return 0;
         }
     }
-    if (a->mUnk_2 >= 255) {
+    if (a->mUnk_02 >= 255) {
         return 0;
     }
-    a->mUnk_2++;
-    return a->mUnk_4;
+    a->mUnk_02++;
+    return a->mUnk_04;
 }
 
 void func_0204430c(Unk0204430c *a) {
-    data_0208b694 = a->mUnk_0;
-    if (a->mUnk_2 == 0) {
+    data_0208b694 = a->mUnk_00;
+    if (a->mUnk_02 == 0) {
         return;
     }
-    a->mUnk_2--;
-    if (a->mUnk_2 != 0) {
+    a->mUnk_02--;
+    if (a->mUnk_02 != 0) {
         return;
     }
     func_020443a8(a);

@@ -14,10 +14,10 @@ static inline s32 func_ov128_020c39d8_inlineB(UnkStruct_02039208 *a, const Vec3 
 // ldrsh r3, [r1] before ldrsh r0, [r2]; str r6, [sp, #52] at +0xa0, not [sp, #56], the stores through +0xd4 4 bytes
 // lower; size 0x894 vs 0x8c0
 void UnkStruct_020c2740::func_ov128_020c39d8(s16 *b, s16 *c) {
-    mUnk_68.mUnk_0 = b[0];
-    mUnk_68.mUnk_2 = b[1];
-    mUnk_6c.mUnk_0 = c[0];
-    mUnk_6c.mUnk_2 = c[1];
+    mUnk_68.mUnk_00 = b[0];
+    mUnk_68.mUnk_02 = b[1];
+    mUnk_6c.mUnk_00 = c[0];
+    mUnk_6c.mUnk_02 = c[1];
     b[0] = b[0] - 128;
     b[1] = -b[1];
     c[0] = c[0] - 128;

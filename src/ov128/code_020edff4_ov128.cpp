@@ -3,10 +3,10 @@
 
 void UnkStruct_020ee494::func_v19(s32 a) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
-    mUnk_3e60.mUnk_0 = data_0208b674.mUnk_00;
-    mUnk_3e60.mUnk_2 = data_0208b674.mUnk_02;
-    mUnk_3e5c.mUnk_0 = data_0208b674.mUnk_00;
-    mUnk_3e5c.mUnk_2 = data_0208b674.mUnk_02;
+    mUnk_3e60.mUnk_00 = data_0208b674.mUnk_00;
+    mUnk_3e60.mUnk_02 = data_0208b674.mUnk_02;
+    mUnk_3e5c.mUnk_00 = data_0208b674.mUnk_00;
+    mUnk_3e5c.mUnk_02 = data_0208b674.mUnk_02;
     func_ov128_020ed810();
     mUnk_64 = 0;
     if ((u32) mUnk_64 > 9998) {

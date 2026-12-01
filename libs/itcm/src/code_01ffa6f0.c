@@ -86,11 +86,11 @@ void func_01ffa78c(u32 a, void (*b)(u32), u32 c) {
     g = &data_027e0058[a];
     e = a;
     e += 8;
-    h->mUnk_0 = b;
-    data_027e0060[a].mUnk_0 = c;
+    h->mUnk_00 = b;
+    data_027e0060[a].mUnk_00 = c;
     f = OS_EnableIrqMask(1 << e);
     d = f;
-    data_027e005c[a].mUnk_0 = d & 1 << e;
+    data_027e005c[a].mUnk_00 = d & 1 << e;
 }
 
 void func_01ffa6f0(u32 a, void (*b)(u32)) {
@@ -108,9 +108,9 @@ void func_01ffa6f0(u32 a, void (*b)(u32)) {
                 ((void (**)(u32)) data_027e0000)[i] = b;
             }
             if (p != 0) {
-                p->mUnk_0 = b;
-                p->mUnk_8 = 0;
-                p->mUnk_4 = 1;
+                p->mUnk_00 = b;
+                p->mUnk_08 = 0;
+                p->mUnk_04 = 1;
             }
         }
     }

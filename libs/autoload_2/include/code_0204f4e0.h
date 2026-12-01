@@ -16,14 +16,14 @@ typedef struct Unk0204f4e0L {
 } Unk0204f4e0L;
 
 typedef struct Unk0204f4e0H {
-    /* 00 */ u32 mUnk_a : 4;
+    /* 00 */ u32 mUnk_0a : 4;
     /* 00 */ u32 mUnk_t : 2;
     /* 00 */ u32 mUnk_p : 2;
     /* 00 */ u32 mUnk_b8 : 1;
     /* 00 */ u32 mUnk_b9 : 1;
     /* 00 */ u32 mUnk_b10 : 1;
     /* 00 */ u32 mUnk_b11 : 1;
-    /* 00 */ u32 mUnk_c : 2;
+    /* 00 */ u32 mUnk_0c : 2;
     /* 00 */ u32 mUnk_b14 : 1;
     /* 00 */ u32 mUnk_b15 : 1;
     /* 00 */ u32 mUnk_b16 : 1;
@@ -43,11 +43,11 @@ typedef struct Unk0204f4e0H {
 } Unk0204f4e0H;
 
 typedef struct Unk0204f4e0S {
-    /* 00 */ u32 mUnk_a : 24;
-    /* 00 */ u32 mUnk_d : 2;
-    /* 00 */ u32 mUnk_e : 2;
-    /* 00 */ u32 mUnk_f : 3;
-    /* 00 */ u32 mUnk_c : 1;
+    /* 00 */ u32 mUnk_0a : 24;
+    /* 00 */ u32 mUnk_0d : 2;
+    /* 00 */ u32 mUnk_0e : 2;
+    /* 00 */ u32 mUnk_0f : 3;
+    /* 00 */ u32 mUnk_0c : 1;
 } Unk0204f4e0S;
 
 typedef struct Unk0204f4e0R {
@@ -87,11 +87,11 @@ typedef struct Unk0204f4e0R {
 } Unk0204f4e0R;
 
 typedef struct Unk0204f4e0A {
-    /* 00 */ u16 mUnk_a : 7;
-    /* 00 */ u16 mUnk_b : 2;
-    /* 00 */ u16 mUnk_c : 2;
-    /* 00 */ u16 mUnk_d : 1;
-    /* 00 */ u16 mUnk_e : 4;
+    /* 00 */ u16 mUnk_0a : 7;
+    /* 00 */ u16 mUnk_0b : 2;
+    /* 00 */ u16 mUnk_0c : 2;
+    /* 00 */ u16 mUnk_0d : 1;
+    /* 00 */ u16 mUnk_0e : 4;
     /* 02 */ u8 mUnk_02[13];
     /* 0f */ u8 mUnk_0f;
     /* 10 */ u32 mUnk_10_a : 2;
@@ -114,12 +114,12 @@ typedef struct Unk0204f4e0F {
 } Unk0204f4e0F;
 
 typedef struct Unk0204f4e0W {
-    /* 00 */ u32 mUnk_a : 4;
-    /* 00 */ u32 mUnk_b : 4;
-    /* 00 */ u32 mUnk_c : 4;
-    /* 00 */ u32 mUnk_d : 2;
-    /* 00 */ u32 mUnk_e : 2;
-    /* 00 */ u32 mUnk_f : 1;
+    /* 00 */ u32 mUnk_0a : 4;
+    /* 00 */ u32 mUnk_0b : 4;
+    /* 00 */ u32 mUnk_0c : 4;
+    /* 00 */ u32 mUnk_0d : 2;
+    /* 00 */ u32 mUnk_0e : 2;
+    /* 00 */ u32 mUnk_0f : 1;
     /* 00 */ u32 mUnk_g : 1;
     /* 00 */ u32 mUnk_h : 8;
     /* 00 */ u32 mUnk_i : 6;
@@ -249,12 +249,12 @@ typedef struct Unk0204f4e0M {
     /* 32 */ u16 mUnk_32;
     /* 34 */ u16 mUnk_34;
     /* 36 */ u16 mUnk_36;
-    /* 38 */ u32 mUnk_a : 6;
-    /* 38 */ u32 mUnk_b : 6;
-    /* 38 */ u32 mUnk_c : 6;
-    /* 38 */ u32 mUnk_d : 6;
-    /* 38 */ u32 mUnk_e : 1;
-    /* 38 */ u32 mUnk_f : 7;
+    /* 38 */ u32 mUnk_0a : 6;
+    /* 38 */ u32 mUnk_0b : 6;
+    /* 38 */ u32 mUnk_0c : 6;
+    /* 38 */ u32 mUnk_0d : 6;
+    /* 38 */ u32 mUnk_0e : 1;
+    /* 38 */ u32 mUnk_0f : 7;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ Unk0204f4e0N *mUnk_40;
     /* 44 */ MtxFx43 *mUnk_44;

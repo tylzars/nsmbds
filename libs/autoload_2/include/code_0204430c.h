@@ -10,33 +10,33 @@ extern "C" {
 #endif
 
 typedef struct Unk0204430c {
-    /* 00 */ u16 mUnk_0;
-    /* 02 */ u8 mUnk_2;
-    /* 03 */ u8 mUnk_3;
-    /* 04 */ void *mUnk_4;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ void *mUnk_04;
 } Unk0204430c;
 
 typedef struct Unk02044444 {
-    /* 00 */ u16 mUnk_0;
-    /* 02 */ u16 mUnk_2;
-    /* 04 */ u16 mUnk_4;
-    /* 06 */ u16 mUnk_6;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
 } Unk02044444;
 
 struct Unk02044ba0;
 
 typedef struct Unk02044bf4 {
-    /* 00 */ u8 mUnk_0[0x44];
+    /* 00 */ u8 mUnk_00[0x44];
     /* 44 */ s32 (*mUnk_44)(struct Unk02044ba0 *, s32);
     /* 48 */ u8 mUnk_48[4];
     /* 4c */ s32 (*mUnk_4c)(struct Unk02044ba0 *);
 } Unk02044bf4;
 
 typedef struct Unk02044ba0 {
-    /* 00 */ Unk02044bf4 *mUnk_0;
-    /* 04 */ u32 mUnk_4;
-    /* 08 */ u32 mUnk_8;
-    /* 0c */ s32 mUnk_c;
+    /* 00 */ Unk02044bf4 *mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ NNSFndHeapHandle mUnk_14;
 } Unk02044ba0;

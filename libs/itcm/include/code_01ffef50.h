@@ -7,9 +7,9 @@ extern "C" {
 #endif
 
 typedef struct Unk020c26ac {
-    /* 00 */ s32 mUnk_0;
-    /* 04 */ u8 mUnk_4;
-    /* 05 */ u8 mUnk_5;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u8 mUnk_04;
+    /* 05 */ u8 mUnk_05;
     /* 06 */ u8 pad_6[2];
 } Unk020c26ac;
 

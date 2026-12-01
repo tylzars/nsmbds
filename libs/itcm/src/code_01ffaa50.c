@@ -78,7 +78,7 @@ void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     const s16 *l;
     const u16 *m;
 
-    k = (const s16 *) ((u8 *) d + d->mUnk_c);
+    k = (const s16 *) ((u8 *) d + d->mUnk_0c);
     l = (const s16 *) ((u8 *) d + d->mUnk_10);
     e = c[0];
     m = (const u16 *) ((u8 *) d + c[1]);
@@ -241,7 +241,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         d->mFlag = 7;
     } else {
         p = (const u32 *) q + 1;
-        if (c & 0xfff && a->mUnk_8 & 1) {
+        if (c & 0xfff && a->mUnk_08 & 1) {
             t = 1;
         } else {
             t = 0;
@@ -292,7 +292,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
                 }
                 p += 2;
             } else {
-                if (func_01ffb15c(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_c), (const s16 *) ((u8 *) a + a->mUnk_10),
+                if (func_01ffb15c(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_0c), (const s16 *) ((u8 *) a + a->mUnk_10),
                                   *p)) {
                     s32 w5 = d->mRot.mElements[5];
                     s32 w0 = d->mRot.mElements[0];
@@ -365,7 +365,7 @@ BOOL func_01ffad38(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
 
     d = b->mResAnm;
     e = b->mFrame;
-    f = d->mUnk_4 << 12;
+    f = d->mUnk_04 << 12;
     if (e >= f) {
         e = f - 1;
     } else if (e < 0) {

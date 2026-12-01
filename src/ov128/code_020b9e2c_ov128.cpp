@@ -8,12 +8,12 @@ void UnkStruct_020bb3b4::func_v30() {
         return;
     }
     func_ov130_02123624();
-    mUnk_24f4.mUnk_0 = -128;
-    mUnk_24f4.mUnk_2 = 64;
-    mUnk_24f8.mUnk_0 = 384;
-    mUnk_24f8.mUnk_2 = 128;
-    mUnk_24fc.mUnk_0 = 128;
-    mUnk_24fc.mUnk_2 = 240;
+    mUnk_24f4.mUnk_00 = -128;
+    mUnk_24f4.mUnk_02 = 64;
+    mUnk_24f8.mUnk_00 = 384;
+    mUnk_24f8.mUnk_02 = 128;
+    mUnk_24fc.mUnk_00 = 128;
+    mUnk_24fc.mUnk_02 = 240;
     mUnk_b2 = 0;
     mUnk_2506 = -1;
     mUnk_2500 = 0;

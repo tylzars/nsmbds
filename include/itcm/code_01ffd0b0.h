@@ -13,8 +13,8 @@
 
 
 typedef struct Unk01ffd524 {
-    /* 00 */ s32 mUnk_0;
-    /* 04 */ s32 mUnk_4;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
 } Unk01ffd524;
 
 extern Unk01ff85c8 data_020859a8;

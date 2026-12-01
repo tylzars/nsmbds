@@ -8,15 +8,15 @@ extern "C" {
 #endif
 
 typedef struct Unk027e0058 {
-    /* 00 */ void (*mUnk_0)(u32);
-    /* 04 */ u32 mUnk_4;
-    /* 08 */ u32 mUnk_8;
+    /* 00 */ void (*mUnk_00)(u32);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
 } Unk027e0058;
 
 typedef struct Unk027e005c {
-    /* 00 */ u32 mUnk_0;
-    /* 04 */ u32 mUnk_4;
-    /* 08 */ u32 mUnk_8;
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
 } Unk027e005c;
 
 extern u8 data_027e0000[];

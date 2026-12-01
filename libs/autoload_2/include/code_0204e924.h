@@ -7,9 +7,9 @@ extern "C" {
 #endif
 
 typedef struct Unk0204f334B {
-    /* 00 */ u32 mUnk_a : 14;
-    /* 00 */ u32 mUnk_b : 1;
-    /* 00 */ u32 mUnk_c : 17;
+    /* 00 */ u32 mUnk_0a : 14;
+    /* 00 */ u32 mUnk_0b : 1;
+    /* 00 */ u32 mUnk_0c : 17;
 } Unk0204f334B;
 
 typedef struct Unk0204f334N {
@@ -17,9 +17,9 @@ typedef struct Unk0204f334N {
     /* 04 */ struct Unk0204f334N *mUnk_04;
     /* 08 */ u8 mUnk_08[0x18];
     /* 20 */ Unk0204f334B **mUnk_20;
-    /* 24 */ u32 mUnk_a : 3;
-    /* 24 */ u32 mUnk_b : 1;
-    /* 24 */ u32 mUnk_c : 28;
+    /* 24 */ u32 mUnk_0a : 3;
+    /* 24 */ u32 mUnk_0b : 1;
+    /* 24 */ u32 mUnk_0c : 28;
 } Unk0204f334N;
 
 typedef struct Unk0204f334L {
@@ -35,9 +35,9 @@ typedef struct Unk0204f334 {
     /* 1c */ u8 mUnk_1c[0xc];
     /* 28 */ u8 *mUnk_28;
     /* 2c */ u8 mUnk_2c[0xc];
-    /* 38 */ u32 mUnk_a : 24;
-    /* 38 */ u32 mUnk_b : 1;
-    /* 38 */ u32 mUnk_c : 7;
+    /* 38 */ u32 mUnk_0a : 24;
+    /* 38 */ u32 mUnk_0b : 1;
+    /* 38 */ u32 mUnk_0c : 7;
     /* 3c */ s32 mUnk_3c;
     /* 40 */ Unk0204f334N *mUnk_40;
     /* 44 */ s32 mUnk_44;

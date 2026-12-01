@@ -9,9 +9,9 @@
 #include "code_02063894.h"
 
 struct Unk020c090cB {
-    /* 0 */ s32 mUnk_0;
-    /* 4 */ s32 mUnk_4;
-    /* 8 */ s32 mUnk_8;
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk020c090cC {

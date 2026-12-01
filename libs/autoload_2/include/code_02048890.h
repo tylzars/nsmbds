@@ -11,9 +11,9 @@ extern "C" {
 typedef union Unk02048890B {
     /* 00 */ u32 w;
     struct {
-        /* 00 */ u32 mUnk_a : 4;
-        /* 00 */ u32 mUnk_b : 4;
-        /* 00 */ u32 mUnk_c : 24;
+        /* 00 */ u32 mUnk_0a : 4;
+        /* 00 */ u32 mUnk_0b : 4;
+        /* 00 */ u32 mUnk_0c : 24;
     } f;
 } Unk02048890B;
 

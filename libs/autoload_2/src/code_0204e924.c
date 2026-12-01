@@ -340,7 +340,7 @@ Unk0204f334N *func_0204f334(Unk0204f334 *a, s32 b, s32 c, void *d, void (*e)(Unk
             e(n, d);
         }
         SPLList_PushFront((ParticleList *)&a->mUnk_04, (ParticleInstance *)n);
-        if ((**n->mUnk_20).mUnk_b != 0) {
+        if ((**n->mUnk_20).mUnk_0b != 0) {
             n = 0;
         }
     }
@@ -354,7 +354,7 @@ Unk0204f334N *func_0204f3b8(Unk0204f334 *a, s32 b, s32 c) {
         n = (Unk0204f334N *)SPLList_PopFront((ParticleList *)&a->mUnk_10);
         func_020507b4((Unk0204f4e0N *)n, (Unk0204f4e0F *)(a->mUnk_28 + (b << 5)), (Vec3 *)c);
         SPLList_PushFront((ParticleList *)&a->mUnk_04, (ParticleInstance *)n);
-        if ((**n->mUnk_20).mUnk_b != 0) {
+        if ((**n->mUnk_20).mUnk_0b != 0) {
             n = 0;
         }
     }
@@ -366,14 +366,14 @@ void func_0204f428(Unk0204f334 *a, s32 b) {
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     a->mUnk_44 = b;
-    if (a->mUnk_b == 0) {
+    if (a->mUnk_0b == 0) {
         n = a->mUnk_04.mUnk_00;
         if (n == 0) {
             return;
         }
         do {
             a->mUnk_40 = n;
-            if (n->mUnk_b == 0) {
+            if (n->mUnk_0b == 0) {
                 func_0204fd34((Unk0204f4e0M *)a);
             }
             n = n->mUnk_00;
@@ -385,7 +385,7 @@ void func_0204f428(Unk0204f334 *a, s32 b) {
         }
         do {
             a->mUnk_40 = n;
-            if (n->mUnk_b == 0) {
+            if (n->mUnk_0b == 0) {
                 func_0204fd34((Unk0204f4e0M *)a);
             }
             n = n->mUnk_04;

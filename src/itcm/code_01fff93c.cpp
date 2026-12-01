@@ -201,7 +201,7 @@ u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
     b->mUnk_1a = 0;
     b->mUnk_1c = 0;
     d = b->mUnk_14;
-    if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_c || b->mUnk_16 >= b->mUnk_e) {
+    if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
         return 1;
     }
     e = func_ov000_020b30e8((u16) d, (u16) b->mUnk_16);

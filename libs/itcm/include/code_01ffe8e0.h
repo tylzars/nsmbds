@@ -7,19 +7,19 @@ extern "C" {
 #endif
 
 typedef struct Unk020c29d8 {
-    /* 00 */ s32 mUnk_0;
-    /* 04 */ s32 mUnk_4;
-    /* 08 */ s32 mUnk_8;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
 } Unk020c29d8;
 
 typedef struct Unk020c285c {
-    /* 00 */ s32 mUnk_0;
-    /* 04 */ s32 mUnk_4;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
 } Unk020c285c;
 
 typedef struct Unk020c2614 {
-    /* 00 */ s16 mUnk_0;
-    /* 02 */ s16 mUnk_2;
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
 } Unk020c2614;
 
 extern u8 data_ov000_020c25c0[];

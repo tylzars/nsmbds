@@ -66,17 +66,17 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
     data_ov000_020cc0e0[b] = 0;
     m = func_0200e6f4();
     m = ((m & 0x7fff) * 90) >> 15;
-    data_ov000_020cc150[b].mUnk_0 = 0x1000;
+    data_ov000_020cc150[b].mUnk_00 = 0x1000;
     data_ov000_020cc0e8[b] = m;
-    data_ov000_020cc154[b].mUnk_0 = 0x1000;
+    data_ov000_020cc154[b].mUnk_00 = 0x1000;
     data_ov000_020cc0d0[b] = 0;
     mUnk_20[b] = 0;
     data_ov000_020cc0d8[b] = 0;
     mUnk_30[b] = 0;
     k = 0;
     for (i = 0; i < 3; i++) {
-        mUnk_c8[i].mUnk_0 = 0x1000;
-        mUnk_c8[i].mUnk_4 = 0x1000;
+        mUnk_c8[i].mUnk_00 = 0x1000;
+        mUnk_c8[i].mUnk_04 = 0x1000;
         mUnk_f4[i] = 0;
         if ((u8) (data_02085a2c & (1 << i)) != 0 || func_02012a3c(i) != 0) {
             mUnk_e8[i] = 0xff;
@@ -102,11 +102,11 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
         mUnk_ae[b] = 0;
     }
     mUnk_b0[b] = 1;
-    mUnk_7c[b].mUnk_0 = 0;
-    mUnk_7c[b].mUnk_4 = 0;
-    mUnk_94[b].mUnk_0 = 0x100000;
-    mUnk_94[b].mUnk_4 = 0;
-    MI_CpuFill8((u8 *) &mUnk_94[1].mUnk_8, 0, 4);
+    mUnk_7c[b].mUnk_00 = 0;
+    mUnk_7c[b].mUnk_04 = 0;
+    mUnk_94[b].mUnk_00 = 0x100000;
+    mUnk_94[b].mUnk_04 = 0;
+    MI_CpuFill8((u8 *) &mUnk_94[1].mUnk_08, 0, 4);
     mUnk_b2 = 0;
     mUnk_b3 = 0xfb;
     func_ov000_020bde28();

@@ -31,7 +31,7 @@ void func_01ff85fc(void) {
         c->mUnk_00 = 1;
         return;
     }
-    a = data_020942ac->mUnk_0;
+    a = data_020942ac->mUnk_00;
     b = func_01ff86e8();
     if (a == b) {
         return;

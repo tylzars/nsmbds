@@ -771,13 +771,13 @@ public:
 };
 
 struct Unk021305c4A {
-    u16 mUnk_0 : 2;
-    u16 mUnk_2 : 4;
-    u16 mUnk_6 : 1;
-    u16 mUnk_7 : 1;
-    u16 mUnk_8 : 5;
-    u16 mUnk_d : 1;
-    u16 mUnk_e : 2;
+    u16 mUnk_00 : 2;
+    u16 mUnk_02 : 4;
+    u16 mUnk_06 : 1;
+    u16 mUnk_07 : 1;
+    u16 mUnk_08 : 5;
+    u16 mUnk_0d : 1;
+    u16 mUnk_0e : 2;
 };
 
 class UnkStruct_021305c4 : public UnkStruct_021371a0 {

@@ -435,9 +435,9 @@ void UnkStruct_020bb3b4::func_ov128_020b96d8() {
     p[2] = &mUnk_24fc;
     for (i = 0; i < 2; i++) {
         if (i == mUnk_2506) {
-            func_ov127_02099c38(data_ov128_02100e44[i * 2 + 1], p[i]->mUnk_0, p[i]->mUnk_2, 0);
+            func_ov127_02099c38(data_ov128_02100e44[i * 2 + 1], p[i]->mUnk_00, p[i]->mUnk_02, 0);
         } else {
-            func_ov127_02099c38(data_ov128_02100e44[i * 2], p[i]->mUnk_0, p[i]->mUnk_2, 0);
+            func_ov127_02099c38(data_ov128_02100e44[i * 2], p[i]->mUnk_00, p[i]->mUnk_02, 0);
         }
     }
     q = data_ov128_02101214;
@@ -477,21 +477,21 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
     if ((f & 0x40) || (f & 0x80) || (f & 0x20) || (f & 0x10)) {
         func_ov130_021232bc(9);
     }
-    func_0204354c(&mUnk_24f4.mUnk_0, 128, 16);
-    func_0204354c(&mUnk_24f8.mUnk_0, 128, 16);
-    func_0204354c(&mUnk_24fc.mUnk_2, 144, 5);
+    func_0204354c(&mUnk_24f4.mUnk_00, 128, 16);
+    func_0204354c(&mUnk_24f8.mUnk_00, 128, 16);
+    func_0204354c(&mUnk_24fc.mUnk_02, 144, 5);
     a = data_020887f0;
     if (func_02021514(&a) && mUnk_2506 < 0) {
-        b.mUnk_0 = data_0208b4c8[a].mUnk_02;
-        b.mUnk_2 = data_0208b4c8[a].mUnk_03;
+        b.mUnk_00 = data_0208b4c8[a].mUnk_02;
+        b.mUnk_02 = data_0208b4c8[a].mUnk_03;
         Unk02044280 c = func_02044280(&b, &mUnk_24f4);
         Unk02044280 d = func_02044280(&b, &mUnk_24f8);
         Unk02044280 e = func_02044280(&b, &mUnk_24fc);
-        if (func_ov128_020b9850_inline(c.mUnk_0) < 96 && func_ov128_020b9850_inline(c.mUnk_2) < 24) {
+        if (func_ov128_020b9850_inline(c.mUnk_00) < 96 && func_ov128_020b9850_inline(c.mUnk_02) < 24) {
             func_ov130_021232bc(30);
             mUnk_2506 = 0;
             mUnk_2504 = 16;
-        } else if (func_ov128_020b9850_inline(d.mUnk_0) < 64 && func_ov128_020b9850_inline(d.mUnk_2) < 19) {
+        } else if (func_ov128_020b9850_inline(d.mUnk_00) < 64 && func_ov128_020b9850_inline(d.mUnk_02) < 19) {
             func_ov130_021232bc(31);
             mUnk_2506 = 1;
             mUnk_2504 = 0;

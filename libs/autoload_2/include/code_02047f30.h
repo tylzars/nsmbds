@@ -56,10 +56,10 @@ typedef struct Unk02048204 {
 } Unk02048204;
 
 typedef struct Unk0204873c {
-    /* 00 */ u32 mUnk_0 : 4;
+    /* 00 */ u32 mUnk_00 : 4;
     /* 00 */ u32 mUnk_0b : 4;
     /* 00 */ u32 mUnk_0c : 24;
-    /* 04 */ s32 mUnk_4;
+    /* 04 */ s32 mUnk_04;
 } Unk0204873c;
 
 typedef struct Unk020484b0 {
@@ -69,12 +69,12 @@ typedef struct Unk020484b0 {
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u8 mUnk_0c[8];
     /* 14 */ union {
-        Unk0204873c mUnk_a;
+        Unk0204873c mUnk_0a;
         struct {
             u16 mUnk_14;
             s16 mUnk_16;
             s16 mUnk_18;
-        } mUnk_b;
+        } mUnk_0b;
     } mUnk_14;
 } Unk020484b0;
 

@@ -34,7 +34,7 @@ void func_020798c4(WirelessMessage *a) {
                 data_02098048->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(7, WM_SetParentParameter(func_020798c4, &data_02098048->mUnk_0));
+            func_02078384(7, WM_SetParentParameter(func_020798c4, &data_02098048->mUnk_00));
             return;
         case 7:
             data_02098048->mUnk_51c(21, a);

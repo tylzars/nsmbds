@@ -310,7 +310,7 @@ s32 UnkStruct_020b2408::func_ov000_020b303c(s32 b, s32 c, s32 d) {
 void UnkStruct_020b2408::func_ov000_020b2f98(Unk01fffe10B *b) {
     u32 k;
 
-    if (b->mUnk_14 < b->mUnk_10 || b->mUnk_14 >= b->mUnk_12 || b->mUnk_16 < b->mUnk_c || b->mUnk_16 >= b->mUnk_e) {
+    if (b->mUnk_14 < b->mUnk_10 || b->mUnk_14 >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
         b->mUnk_1a = 0;
         b->mUnk_1c = 1;
         return;

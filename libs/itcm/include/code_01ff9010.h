@@ -9,10 +9,10 @@ extern "C" {
 typedef struct UnkStruct_01ff9010 UnkStruct_01ff9010;
 
 typedef struct Unk01ff91dc {
-    u32 mUnk_0;
-    u32 mUnk_4;
-    u32 mUnk_8;
-    u32 mUnk_c;
+    u32 mUnk_00;
+    u32 mUnk_04;
+    u32 mUnk_08;
+    u32 mUnk_0c;
     u32 mUnk_10;
     u32 mUnk_14;
     u32 mUnk_18;
@@ -28,8 +28,8 @@ typedef struct Unk01ff91dc {
 } Unk01ff91dc;
 
 typedef struct Unk01ff9898 {
-    u32 mUnk_0;
-    u8 mUnk_4[0x24];
+    u32 mUnk_00;
+    u8 mUnk_04[0x24];
     s32 mUnk_28[9];
     u32 mUnk_4c;
     u32 mUnk_50;
@@ -37,9 +37,9 @@ typedef struct Unk01ff9898 {
 } Unk01ff9898;
 
 typedef struct Unk01ff9710 {
-    u8 mUnk_0[8];
-    void *mUnk_8;
-    void (*mUnk_c)(Unk01ff91dc *a, void *b, u32 c);
+    u8 mUnk_00[8];
+    void *mUnk_08;
+    void (*mUnk_0c)(Unk01ff91dc *a, void *b, u32 c);
     void *mUnk_10;
     s32 (*mUnk_14)(Unk01ff9898 *a, void *b, u32 c);
     void *mUnk_18;
@@ -52,10 +52,10 @@ typedef struct Unk01ff9710 {
 } Unk01ff9710;
 
 typedef struct Unk01ff9084 {
-    u8 mUnk_0[4];
-    u32 mUnk_4;
-    u32 mUnk_8;
-    u32 mUnk_c;
+    u8 mUnk_00[4];
+    u32 mUnk_04;
+    u32 mUnk_08;
+    u32 mUnk_0c;
     u32 mUnk_10;
     u32 mUnk_14;
     u8 mUnk_18[4];
@@ -69,10 +69,10 @@ typedef struct Unk01ff9084 {
 } Unk01ff9084;
 
 struct UnkStruct_01ff9010 {
-    u8 *mUnk_0;
-    Unk01ff9710 *mUnk_4;
-    u32 mUnk_8;
-    u8 mUnk_c[8];
+    u8 *mUnk_00;
+    Unk01ff9710 *mUnk_04;
+    u32 mUnk_08;
+    u8 mUnk_0c[8];
     void (*mUnk_14)(UnkStruct_01ff9010 *a);
     void (*mUnk_18)(UnkStruct_01ff9010 *a);
     void (*mUnk_1c)(UnkStruct_01ff9010 *a);

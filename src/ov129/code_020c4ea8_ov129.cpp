@@ -8,10 +8,10 @@ static inline void func_ov129_020c4ea8_inline(UnkStruct_02039208 *a, Vec3 *b) {
 // and no second ldrsh of [r1] and [r2] in the swap; add r0, sp, #60 before the func_ov129_020c4520 call and
 // ldr r1, [sp, #60] then str r1, [r4] after it, not mov r0, fp; size 0x898 vs 0x8a0
 void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
-    mUnk_68.mUnk_0 = a[0];
-    mUnk_68.mUnk_2 = a[1];
-    mUnk_6c.mUnk_0 = b[0];
-    mUnk_6c.mUnk_2 = b[1];
+    mUnk_68.mUnk_00 = a[0];
+    mUnk_68.mUnk_02 = a[1];
+    mUnk_6c.mUnk_00 = b[0];
+    mUnk_6c.mUnk_02 = b[1];
     a[0] = a[0] - 128;
     a[1] = -a[1];
     b[0] = b[0] - 128;

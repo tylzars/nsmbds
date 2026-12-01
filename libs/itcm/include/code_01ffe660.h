@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 typedef struct Unk020cabfc {
-    /* 00 */ s32 mUnk_0;
-    /* 04 */ s32 mUnk_4;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
 } Unk020cabfc;
 
 

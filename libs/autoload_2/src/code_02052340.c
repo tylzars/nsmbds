@@ -38,7 +38,7 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     }
     l = b->mUnk_30;
     i = MUL_FIXED12_ROUNDED(l, RES->mUnk_34);
-    switch (RES->mUnk_4c.mUnk_f) {
+    switch (RES->mUnk_4c.mUnk_0f) {
     case 0:
         i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
         l = MUL_FIXED12_ROUNDED(l, b->mUnk_34);
@@ -58,7 +58,7 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         f.x = b->mUnk_08.x + b->mUnk_38.x;
         f.y = b->mUnk_08.y + b->mUnk_38.y;
         f.z = b->mUnk_08.z + b->mUnk_38.z;
-        if (RES->mUnk_4c.mUnk_c == 0) {
+        if (RES->mUnk_4c.mUnk_0c == 0) {
             VEC_Normalize(&b->mUnk_14, &g);
         } else {
             VEC_Normalize(&b->mUnk_08, &g);
@@ -83,7 +83,7 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         if (w < 0) {
             w = -w;
         }
-        w = MUL_FIXED12_ROUNDED(0x1000 - w, (s32) (RES->mUnk_4c.mUnk_a >> 8));
+        w = MUL_FIXED12_ROUNDED(0x1000 - w, (s32) (RES->mUnk_4c.mUnk_0a >> 8));
         l = MUL_FIXED12_ROUNDED(l, 0x1000 + w);
         e.mRows[0].x = MUL_FIXED12_ROUNDED(g.x, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(g.y, i);
@@ -121,7 +121,7 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         if (w < 0) {
             w = -w;
         }
-        w = MUL_FIXED12_ROUNDED(0x1000 - w, (s32) (RES->mUnk_4c.mUnk_a >> 8));
+        w = MUL_FIXED12_ROUNDED(0x1000 - w, (s32) (RES->mUnk_4c.mUnk_0a >> 8));
         l = MUL_FIXED12_ROUNDED(l, 0x1000 + w);
         e.mRows[0].x = MUL_FIXED12_ROUNDED(g.x, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(g.y, i);
