@@ -1,0 +1,3 @@
+# source_path original_name our_name: pair a placeholder-named second copy of an inline function with our symbol
+src/main/code_0200a234.cpp func_0200ac80 _ZN18UnkStruct_02039208D1Ev
+src/main/code_0200a234.cpp func_0200ac90 _ZN18UnkStruct_02039208C1Ev

@@ -157,9 +157,9 @@ s32 UnkStruct_02188844::func_v9() {
     v4->mUnk_06 = (v8 - 0x10000) >> 8;
     data_0208b494 = (u16 *) data_ov097_02188c70;
     data_0208b498 = (u32 *) data_ov097_02188c00;
-    data_0208b4b4.mUnk_04 = mUnk_ec.x;
-    data_0208b4b4.mUnk_08 = mUnk_ec.y;
-    data_0208b4b4.mUnk_0c = mUnk_ec.z;
+    data_0208b4b4.x = mUnk_ec.x;
+    data_0208b4b4.y = mUnk_ec.y;
+    data_0208b4b4.z = mUnk_ec.z;
     data_0208b4a0 = 0x1c;
     data_0208b49c = mUnk_a0c[1];
     data_0208b4a4 = mUnk_a14;

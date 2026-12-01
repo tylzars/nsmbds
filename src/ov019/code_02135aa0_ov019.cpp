@@ -198,8 +198,8 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
                 mUnk_dc.x = 0x400;
                 mUnk_cc.y = 0x3800;
                 func_02012398(0x151, (Unk02012038 *) &mUnk_5c);
-                e.x = mUnk_5c.x + mUnk_d14[0].mUnk_04 + mUnk_978[0].mUnk_04;
-                e.y = mUnk_5c.y + mUnk_d14[0].mUnk_08;
+                e.x = mUnk_5c.x + mUnk_d14[0].x + mUnk_978[0].mUnk_04;
+                e.y = mUnk_5c.y + mUnk_d14[0].y;
                 e.z = 0x200000;
                 func_02022134(0x13, e);
                 func_02022134(0x14, e);

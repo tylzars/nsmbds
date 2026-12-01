@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
 #include "main/code_020076ac.h"
 #include "main/code_0200e73c.h"
@@ -95,15 +96,7 @@ public:
     /* 0x0a */ u8 pad_0a[2];
 };
 
-class UnkStruct_02003080 {
-public:
-    UnkStruct_02003080();
-    virtual ~UnkStruct_02003080() {}
-
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-};
+typedef UnkStruct_02039208 UnkStruct_02003080;
 
 class UnkStruct_02003090 {
 public:

@@ -12,7 +12,7 @@ void UnkStruct_0213746c::func_ov019_021340c4(s32 a) {
         mUnk_934[a]--;
         {
             UnkStruct_02039208 v = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
-                &mUnk_5c, (Vec3 *) &mUnk_d44[a].mUnk_04);
+                &mUnk_5c, (Vec3 *) &mUnk_d44[a].x);
             e = v;
         }
         e.z += 0x5000;
@@ -32,7 +32,7 @@ void UnkStruct_0213746c::func_ov019_02134240(s32 a) {
     UnkStruct_02039208 e;
     {
         UnkStruct_02039208 v = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
-            &mUnk_5c, (Vec3 *) &mUnk_d44[a].mUnk_04);
+            &mUnk_5c, (Vec3 *) &mUnk_d44[a].x);
         e = v;
     }
     e.z += 0x5000;

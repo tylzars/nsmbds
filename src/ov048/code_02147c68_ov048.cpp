@@ -30,7 +30,7 @@ s32 UnkStruct_02148a5c::func_v9() {
     u8 v5 = v1;
     for (u8 i = 0; i < 8; i++) {
         if (mUnk_488[i] != 0) {
-            func_0200d578(data_0216fd78[mUnk_4b8[i] + 7], mUnk_3f8[i].mUnk_04, mUnk_3f8[i].mUnk_08, v5, 0, 3,
+            func_0200d578(data_0216fd78[mUnk_4b8[i] + 7], mUnk_3f8[i].x, mUnk_3f8[i].y, v5, 0, 3,
                           (s32 *) &v2, (u16) mUnk_9c.mUnk_04, &v3, 0);
         }
     }

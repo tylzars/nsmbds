@@ -14,28 +14,28 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
         }
         mUnk_3e4 = mUnk_3e4 | (u8) (1 << a);
         s32 t = mUnk_5c.y + (a << 16);
-        mUnk_468[a].mUnk_04 = mUnk_5c.x;
-        mUnk_468[a].mUnk_08 = t;
-        mUnk_468[a].mUnk_0c = 0x180000;
+        mUnk_468[a].x = mUnk_5c.x;
+        mUnk_468[a].y = t;
+        mUnk_468[a].z = 0x180000;
         u32 r5 = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
         u32 r3 = (func_0200e6f4() & 0x7fff) * 9;
-        mUnk_4e8[a].mUnk_04 = data_ov042_021519bc[a] + ((r3 >> 15) << 8);
-        mUnk_4e8[a].mUnk_08 = data_ov042_0215195c[r5];
-        mUnk_4e8[a].mUnk_0c = 0;
+        mUnk_4e8[a].x = data_ov042_021519bc[a] + ((r3 >> 15) << 8);
+        mUnk_4e8[a].y = data_ov042_0215195c[r5];
+        mUnk_4e8[a].z = 0;
         func_02012398(0x171, (Unk02012038 *) &mUnk_5c);
         *p = *p + 1;
     } else if (*p != -1) {
-        mUnk_4e8[a].mUnk_08 -= 0x380;
-        if (mUnk_4e8[a].mUnk_08 < -0x6000) {
-            mUnk_4e8[a].mUnk_08 = -0x6000;
+        mUnk_4e8[a].y -= 0x380;
+        if (mUnk_4e8[a].y < -0x6000) {
+            mUnk_4e8[a].y = -0x6000;
         }
-        Vec3 *v = (Vec3 *) &mUnk_468[a].mUnk_04;
-        VEC_Add(v, (Vec3 *) &mUnk_4e8[a].mUnk_04, v);
+        Vec3 *v = (Vec3 *) &mUnk_468[a].x;
+        VEC_Add(v, (Vec3 *) &mUnk_4e8[a].x, v);
         mUnk_6e4[a] += data_ov042_0215199c[a];
         s32 m = 1 << a;
         mUnk_6f4[a] += data_ov042_0215197c[a];
         mUnk_464 = mUnk_464 & (u8) ~m;
-        if (mUnk_468[a].mUnk_08 < -(data_020cad94[0] + data_020cad8c[0] + 0x40000)) {
+        if (mUnk_468[a].y < -(data_020cad94[0] + data_020cad8c[0] + 0x40000)) {
             mUnk_464 = mUnk_464 | (u8) m;
         }
     }

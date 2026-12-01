@@ -1,11 +1,5 @@
 #include "ov127/code_0209f188_ov127.h"
 
-inline UnkStruct_02003080::UnkStruct_02003080() {
-    mUnk_04 = 0;
-    mUnk_08 = 0x1000;
-    mUnk_0c = 0;
-}
-
 void UnkStruct_0209f188::func_ov127_0209f188() {
     MtxFx43 m;
     func_ov130_021379bc(&mUnk_40, &m);
@@ -67,7 +61,7 @@ void UnkStruct_0209f188::func_ov127_0209f240() {
 }
 
 void UnkStruct_0209f188::func_ov127_0209f3e8(UnkStruct_02039208 a, UnkStruct_02039208 b) {
-    static UnkStruct_02003080 v;
+    static UnkStruct_02039208 v(0, 0x1000, 0);
     mUnk_00.x = a.x;
     mUnk_00.y = a.y;
     mUnk_00.z = a.z;
@@ -78,9 +72,9 @@ void UnkStruct_0209f188::func_ov127_0209f3e8(UnkStruct_02039208 a, UnkStruct_020
     mUnk_20.y = -0x40;
     mUnk_20.z = 0;
     mUnk_e4 = 0xb4;
-    mUnk_30.x = v.mUnk_04;
-    mUnk_30.y = v.mUnk_08;
-    mUnk_30.z = v.mUnk_0c;
+    mUnk_30.x = v.x;
+    mUnk_30.y = v.y;
+    mUnk_30.z = v.z;
     func_02045808((Unk02039208 *) &mUnk_30, (s16) func_0200e6f4());
     mUnk_40 = data_ov130_021395d0;
     func_ov130_02137528(&mUnk_40, (UnkStruct_02039208 *) &v, &mUnk_30);

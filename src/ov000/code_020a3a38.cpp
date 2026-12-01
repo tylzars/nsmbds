@@ -35,9 +35,9 @@ void func_ov000_020a3b24(u32 a) {
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b) {
     ((UnkStruct_02039208(*)(UnkStruct_02039208 *)) func_02045908)(b);
-    data_ov000_020caa84[a].mUnk_04 = b->x;
-    data_ov000_020caa84[a].mUnk_08 = b->y;
-    data_ov000_020caa84[a].mUnk_0c = b->z;
+    data_ov000_020caa84[a].x = b->x;
+    data_ov000_020caa84[a].y = b->y;
+    data_ov000_020caa84[a].z = b->z;
 }
 
 void func_ov000_020a3c9c(void) {

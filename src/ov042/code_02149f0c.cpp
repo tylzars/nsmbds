@@ -300,9 +300,9 @@ s32 UnkStruct_0214ab14::func_v9() {
         for (i = 0; i < mUnk_461; i++) {
             s32 m = 1 << i;
             if ((mUnk_464 & (u8) m) == 0) {
-                v.x = mUnk_468[i].mUnk_04;
-                v.y = mUnk_468[i].mUnk_08;
-                v.z = mUnk_468[i].mUnk_0c;
+                v.x = mUnk_468[i].x;
+                v.y = mUnk_468[i].y;
+                v.z = mUnk_468[i].z;
                 s16 t6 = mUnk_6f4[i];
                 s16 t4 = mUnk_6e4[i];
                 w.mUnk_04 = t4;

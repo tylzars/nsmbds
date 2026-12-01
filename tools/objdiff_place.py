@@ -67,4 +67,14 @@ for unit in cfg["units"]:
     if len(theirs) == 1 and theirs[0] != ours:   # several: the file holds more than one original file (split it)
         unit.setdefault("symbol_mappings", {})[theirs[0]] = ours
 
+# Second copies of one inline function (the same structor emitted by two files) can't share a config name: the copy
+# gets a placeholder name, and objdiff_pairs.txt (`source_path original_name our_name`) pairs it with what we emit.
+pairs = arm9 / "objdiff_pairs.txt"
+if pairs.exists():
+    by_src = {u.get("metadata", {}).get("source_path"): u for u in cfg["units"]}
+    for line in pairs.read_text().splitlines():
+        words = line.split("#")[0].split()
+        if len(words) == 3 and words[0] in by_src:
+            by_src[words[0]].setdefault("symbol_mappings", {})[words[1]] = words[2]
+
 cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")

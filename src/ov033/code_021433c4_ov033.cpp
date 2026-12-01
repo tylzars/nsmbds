@@ -82,9 +82,9 @@ s32 UnkStruct_021446e4::func_v0() {
     mUnk_4e4 = data_ov033_0214451c;
     ((UnkStruct_020abcfc *) &mUnk_42c)->func_ov000_020ab010((s32) this, &mUnk_4e4, 0, 0, 0);
     for (s32 i = 0; i < 120; i++) {
-        mUnk_4f4[i].mUnk_04 = mUnk_5c.x;
-        mUnk_4f4[i].mUnk_08 = mUnk_5c.y;
-        mUnk_4f4[i].mUnk_0c = mUnk_5c.z;
+        mUnk_4f4[i].x = mUnk_5c.x;
+        mUnk_4f4[i].y = mUnk_5c.y;
+        mUnk_4f4[i].z = mUnk_5c.z;
         mUnk_e54[i] = mUnk_9c.mUnk_06;
     }
     for (s32 i = 0; i < 31; i++) {
@@ -114,9 +114,9 @@ s32 UnkStruct_021446e4::func_v0() {
             v4 = v4 + 0x78;
         }
         mUnk_17c0[i] = v4;
-        mUnk_136c[i].mUnk_04 = mUnk_5c.x;
-        mUnk_136c[i].mUnk_08 = mUnk_5c.y;
-        mUnk_136c[i].mUnk_0c = mUnk_5c.z;
+        mUnk_136c[i].x = mUnk_5c.x;
+        mUnk_136c[i].y = mUnk_5c.y;
+        mUnk_136c[i].z = mUnk_5c.z;
         mUnk_13bc[i] = mUnk_9c.mUnk_06;
         mUnk_13c6[i] = mUnk_9c.mUnk_08;
         mUnk_410.mUnk_00 = v6;
@@ -130,8 +130,8 @@ s32 UnkStruct_021446e4::func_v0() {
         mUnk_410.mUnk_16 = v14;
         mUnk_410.mUnk_18 = v15;
         s32 v5 = data_ov000_020c4ec4[mUnk_2bd];
-        mUnk_410.mUnk_00 = mUnk_136c[i].mUnk_04 + ((v5 * data_ov033_021445c4[i].mUnk_00) << v1) - mUnk_136c[0].mUnk_04;
-        mUnk_410.mUnk_04 = mUnk_136c[i].mUnk_08 + (data_ov033_021445c4[i].mUnk_04 << v1) - mUnk_136c[0].mUnk_08;
+        mUnk_410.mUnk_00 = mUnk_136c[i].x + ((v5 * data_ov033_021445c4[i].mUnk_00) << v1) - mUnk_136c[0].x;
+        mUnk_410.mUnk_04 = mUnk_136c[i].y + (data_ov033_021445c4[i].mUnk_04 << v1) - mUnk_136c[0].y;
         mUnk_410.mUnk_08 = data_ov033_021445c4[i].mUnk_08 << v1;
         mUnk_410.mUnk_0c = data_ov033_021445c4[i].mUnk_0c << v1;
         ((UnkStruct_020a4820 *) &mUnk_13d0[i])->func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_410, 0);
@@ -262,7 +262,7 @@ BOOL UnkStruct_021446e4::func_ov033_02143db0() {
         u32 v1 = mUnk_08 & 1;
         mUnk_3fe = mUnk_17c0[0];
         for (s32 i = 0; i < 120; i++) {
-            mUnk_c74[i] = mUnk_4f4[i].mUnk_08;
+            mUnk_c74[i] = mUnk_4f4[i].y;
         }
         mUnk_3ff = 0x20;
         mUnk_9c.mUnk_06 = data_ov033_021444fc[mUnk_2bd];

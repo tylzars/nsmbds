@@ -29,7 +29,7 @@ UnkStruct_0213ec04::~UnkStruct_0213ec04() {}
 BOOL UnkStruct_0213ec04::func_ov023_0213c0b8(s32 a) {
     Unk0200ace4 r;
     UnkStruct_02039208 b;
-    b = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, (Vec3 *) &mUnk_904[a].mUnk_04);
+    b = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c, (Vec3 *) &mUnk_904[a].x);
     b.y = b.y + 0x8000;
     r.mUnk_00 = 0;
     r.mUnk_04 = 0;
@@ -152,7 +152,7 @@ s32 UnkStruct_0213ec04::func_v9() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         if (!(mUnk_ff2 & (1 << i))) {
             a = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c,
-                                                                                      (Vec3 *) &mUnk_904[i].mUnk_04);
+                                                                                      (Vec3 *) &mUnk_904[i].x);
             a.y = a.y + 0x8000;
             b.mUnk_04 = mUnk_9c.mUnk_04;
             b.mUnk_06 = mUnk_9c.mUnk_06;
@@ -208,7 +208,7 @@ void UnkStruct_0213ec04::func_v48() {
 void UnkStruct_0213ec04::func_v43() {
     if (mUnk_ffb == 0) {
         UnkStruct_02039208 a = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(
-            &mUnk_5c, (Vec3 *) &mUnk_904[mUnk_ffb].mUnk_04);
+            &mUnk_5c, (Vec3 *) &mUnk_904[mUnk_ffb].x);
         a.x = a.x & data_02085aa4;
         UnkStruct_020986e0 *b = (UnkStruct_020986e0 *) func_ov000_020a0b64(0x42, 5, &a, 0, 0, 0);
         if (b != 0) {
@@ -297,8 +297,8 @@ void UnkStruct_0213ec04::func_v40() {
 BOOL UnkStruct_0213ec04::func_v20() {
     func_ov023_0213d9b0(0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
-        s32 a = mUnk_904[i].mUnk_08;
-        s32 b = mUnk_904[i].mUnk_04;
+        s32 a = mUnk_904[i].y;
+        s32 b = mUnk_904[i].x;
         mUnk_994[i].mUnk_14.mUnk_00 = b;
         mUnk_994[i].mUnk_14.mUnk_04 = a + 0x8000;
         func_ov000_020a4714((u8 *) &mUnk_994[i]);
@@ -331,7 +331,7 @@ BOOL UnkStruct_0213ec04::func_v24() {
         b.y = mUnk_cc.y;
         b.z = mUnk_cc.z;
         mUnk_5c = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c,
-                                                                                        (Vec3 *) &mUnk_904[i].mUnk_04);
+                                                                                        (Vec3 *) &mUnk_904[i].x);
         mUnk_cc.x = mUnk_ffc[i].mUnk_04;
         mUnk_cc.y = mUnk_ffc[i].mUnk_08;
         mUnk_cc.z = 0;
@@ -341,9 +341,9 @@ BOOL UnkStruct_0213ec04::func_v24() {
         mUnk_ffc[i].mUnk_08 = mUnk_cc.y;
         UnkStruct_02039208 c =
             ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_5c, (Vec3 *) &a.x);
-        mUnk_904[i].mUnk_04 = c.x;
-        mUnk_904[i].mUnk_08 = c.y;
-        mUnk_904[i].mUnk_0c = c.z;
+        mUnk_904[i].x = c.x;
+        mUnk_904[i].y = c.y;
+        mUnk_904[i].z = c.z;
         mUnk_cc.x = b.x;
         mUnk_cc.y = b.y;
         mUnk_cc.z = b.z;
@@ -376,7 +376,7 @@ BOOL UnkStruct_0213ec04::func_v23() {
         b.y = mUnk_cc.y;
         b.z = mUnk_cc.z;
         mUnk_5c = ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045bdc)(&mUnk_5c,
-                                                                                        (Vec3 *) &mUnk_904[i].mUnk_04);
+                                                                                        (Vec3 *) &mUnk_904[i].x);
         mUnk_cc.x = mUnk_ffc[i].mUnk_04;
         mUnk_cc.y = mUnk_ffc[i].mUnk_08;
         mUnk_cc.z = 0;
@@ -386,9 +386,9 @@ BOOL UnkStruct_0213ec04::func_v23() {
         mUnk_ffc[i].mUnk_08 = mUnk_cc.y;
         UnkStruct_02039208 c =
             ((UnkStruct_02039208(*)(UnkStruct_02039208 *, Vec3 *)) func_02045b90)(&mUnk_5c, (Vec3 *) &a.x);
-        mUnk_904[i].mUnk_04 = c.x;
-        mUnk_904[i].mUnk_08 = c.y;
-        mUnk_904[i].mUnk_0c = c.z;
+        mUnk_904[i].x = c.x;
+        mUnk_904[i].y = c.y;
+        mUnk_904[i].z = c.z;
         mUnk_cc.x = b.x;
         mUnk_cc.y = b.y;
         mUnk_cc.z = b.z;

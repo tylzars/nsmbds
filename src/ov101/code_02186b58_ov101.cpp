@@ -23,10 +23,10 @@ void UnkStruct_02187180::func_ov101_02186b84() {
     s32 v4 = MUL_FIXED12_ROUNDED(data_ov101_02187430[0], v3);
     mUnk_134 = v5;
     mUnk_138 = v4 - 0x3000;
-    mUnk_4ac[0].mUnk_04 = mUnk_5c.x + v5;
-    mUnk_4ac[0].mUnk_08 = mUnk_5c.y + v4;
-    mUnk_4ac[1].mUnk_04 = mUnk_5c.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v2);
-    mUnk_4ac[1].mUnk_08 = mUnk_5c.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v3);
+    mUnk_4ac[0].x = mUnk_5c.x + v5;
+    mUnk_4ac[0].y = mUnk_5c.y + v4;
+    mUnk_4ac[1].x = mUnk_5c.x + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v2);
+    mUnk_4ac[1].y = mUnk_5c.y + MUL_FIXED12_ROUNDED(data_ov101_02187430[1], v3);
 }
 
 // non-matching: size: addeq r1, r3, #1 and strbeq r1, [r0, #1238] after cmp r3, #0, then beq vs bne after cmp r3, #0,
@@ -104,7 +104,7 @@ s32 UnkStruct_02187180::func_v0() {
     mUnk_4d4 = data_ov101_0218742c[(v1 >> 4) & 1];
     mUnk_9c.mUnk_08 = data_ov101_02187438[v1 & 3];
     for (s32 i = 0; i < 2; i++) {
-        mUnk_4ac[i].mUnk_0c = mUnk_5c.z;
+        mUnk_4ac[i].z = mUnk_5c.z;
     }
     ((UnkStruct_020a4820 *) &mUnk_120)->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov101_02187440, 0);
     mUnk_1ca = 1;

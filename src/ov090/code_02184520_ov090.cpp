@@ -83,8 +83,8 @@ void UnkStruct_021847cc::func_ov090_021847cc(UnkStruct_02039208 *a, u16 b) {
     data_0208b494 = (u16 *) mUnk_08;
     data_0208b4a0 = 0x12;
     data_0208b498 = (u32 *) data_ov090_02185484;
-    data_0208b4b4.mUnk_08 = (data_0208b4b4.mUnk_04 = 0x100000);
-    data_0208b4b4.mUnk_0c = 0x100000;
+    data_0208b4b4.y = (data_0208b4b4.x = 0x100000);
+    data_0208b4b4.z = 0x100000;
     data_0208b49c = mUnk_50;
     data_0208b4a4 = mUnk_54;
     UnkStruct_02039208 v2 = *a;

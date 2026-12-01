@@ -295,9 +295,9 @@ void func_02021338(Unk02021338 *a) {
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
-    s32 z2 = data_0208b4b4.mUnk_0c;
-    s32 y2 = data_0208b4b4.mUnk_08;
-    s32 x2 = data_0208b4b4.mUnk_04;
+    s32 z2 = data_0208b4b4.z;
+    s32 y2 = data_0208b4b4.y;
+    s32 x2 = data_0208b4b4.x;
     reg_G3_MTX_SCALE = x2;
     reg_G3_MTX_SCALE = y2;
     reg_G3_MTX_SCALE = z2;
@@ -396,10 +396,4 @@ void func_02021108(Unk02021108A *a) {
     func_0200b26c(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }
 
-inline UnkStruct_02003080::UnkStruct_02003080() {
-    mUnk_04 = 0;
-    mUnk_08 = 0;
-    mUnk_0c = 0;
-}
-
-UnkStruct_02003080 data_0208b4b4;
+UnkStruct_02039208 data_0208b4b4(0, 0, 0);
