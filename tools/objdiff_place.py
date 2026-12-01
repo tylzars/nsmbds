@@ -38,4 +38,33 @@ for line in edits_path.read_text().splitlines():
     units = {Path(u["name"]).name: u for u in cfg["units"]}
     if stem(stub) in units and stem(unit) in units:
         units[stem(stub)]["base_path"] = units[stem(unit)]["base_path"]
+
+# A C++ file's static initializer is named after the file by the compiler (`__sinit_code_02025a44.cpp`), while the
+# original's symbol keeps its config name: map the two so objdiff scores the function instead of leaving it unpaired.
+arm9 = edits_path.parent
+ranges, sinits = {}, {}
+for dl in arm9.rglob("delinks.txt"):
+    mod, cur = dl.parent, None
+    for line in dl.read_text().splitlines():
+        if line and not line[0].isspace() and line.rstrip().endswith(":") and "/" in line:
+            cur = line.rstrip()[:-1]
+            continue
+        words = line.split()
+        if cur and len(words) >= 3 and words[1].startswith("start:"):
+            ranges.setdefault(cur, []).append((mod, int(words[1][8:], 16), int(words[2][6:], 16)))
+for sy in arm9.rglob("symbols.txt"):
+    for line in sy.read_text().splitlines():
+        words = line.split()
+        if words and words[0].startswith("__sinit_") and "kind:function" in line:
+            addr = next(int(w[7:], 16) for w in words if w.startswith("addr:0x"))
+            sinits.setdefault(sy.parent, []).append((addr, words[0]))
+for unit in cfg["units"]:
+    src = unit.get("metadata", {}).get("source_path")
+    if not src or not src.endswith((".c", ".cpp")):
+        continue
+    ours = "__sinit_" + Path(src).name
+    theirs = [name for mod, start, end in ranges.get(src, []) for addr, name in sinits.get(mod, []) if start <= addr < end]
+    if len(theirs) == 1 and theirs[0] != ours:   # several: the file holds more than one original file (split it)
+        unit.setdefault("symbol_mappings", {})[theirs[0]] = ours
+
 cfg_path.write_text(json.dumps(cfg, indent=2) + "\n")
