@@ -389,8 +389,6 @@ BOOL func_0204a500(void **a) {
     return r;
 }
 
-// non-matching: ldrh ip, [r3, #12] before the first and r2, r2, r5, lsr #16, not after the fifth,
-// and and r5, ip, r5, lsr #16 before strh r2, [r3, #2], not after strh r1, [r3, #4]; 9 words differ
 void func_0204a46c(s32 a) {
     u32 i;
     u16 m;
@@ -406,6 +404,7 @@ void func_0204a46c(s32 a) {
         data_0208b838[6] &= m;
         OS_RestoreInterrupts(i);
         func_020785e8(a);
+        return;
     }
 }
 

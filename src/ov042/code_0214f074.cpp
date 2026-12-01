@@ -479,14 +479,13 @@ BOOL UnkStruct_021526e0::func_v30() {
     return 1;
 }
 
-// non-matching: order: ldr r1, [pc, #20] before str r0, [r4, #832] vs after it; 2 words differ (first +0x44)
 BOOL UnkStruct_021526e0::func_v28() {
     UnkStruct_020986e0::func_v28();
-    if (func_ov000_020a6e70(mUnk_5c.x, mUnk_5c.y + 0x6000, 0, -1) == 0) {
+    if (func_ov000_020a6e70(mUnk_5c.x, mUnk_5c.y + 0x6000, 0, -1) != 0) {
+        func_v33();
+        mUnk_340 = 0;
+        func_ov042_02151548(data_ov042_021525b0);
         return 1;
     }
-    func_v33();
-    mUnk_340 = 0;
-    func_ov042_02151548(data_ov042_021525b0);
     return 1;
 }

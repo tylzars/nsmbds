@@ -431,8 +431,6 @@ s32 func_0206e4fc(s32 a) {
     return p->mUnk_00->mUnk_00 == 0;
 }
 
-// non-matching: ldr r0, [pc, #24] before str r1, [r4, #24] and mov r1, #3 after ldr r0, [r0], not str r1, [r4, #24] before ldr r0, [pc, #20]
-// and mov r1, #3 before ldr r0, [r0]; 4 words differ
 void func_0206e30c(s32 a) {
     Unk0206e084B *p = data_020962e0.mUnk_00;
     u32 b;
@@ -440,76 +438,76 @@ void func_0206e30c(s32 a) {
 
     MI_CpuFill8(&p->mUnk_18, 0, 0x48);
     p->mUnk_04 = a;
-    if (a == 0) {
-        return;
-    }
-    b = 1 << ((a >> 8) & 0xff);
-    c = a & 0xff;
-    p->mUnk_18 = b;
-    p->mUnk_40 = 0xff;
-    if (c == 1) {
-        switch (b) {
-            case 0x200:
-                p->mUnk_20 = 0x10;
-                p->mUnk_24 = 1;
-                p->mUnk_28 = 5;
-                p->mUnk_40 = 0xf0;
-                break;
-            case 0x2000:
-                p->mUnk_20 = 0x20;
-                p->mUnk_24 = 2;
-                p->mUnk_28 = 5;
-                p->mUnk_40 = 0;
-                break;
-            case 0x10000:
-                p->mUnk_20 = 0x80;
-                p->mUnk_24 = 2;
-                p->mUnk_28 = 10;
-                p->mUnk_40 = 0;
-                break;
-            default:
-                goto fail;
-        }
-        p->mUnk_1c = p->mUnk_20;
-        return;
-    } else if (c == 2) {
-        switch (b) {
-            case 0x40000:
-                p->mUnk_2c = 0x19;
-                p->mUnk_30 = 300;
-                p->mUnk_3c = 300;
-                p->mUnk_38 = 5000;
-                p->mUnk_34 = 5000;
-                break;
-            case 0x80000:
-            case 0x100000:
-                p->mUnk_2c = 0x19;
-                p->mUnk_30 = 300;
-                p->mUnk_3c = 300;
-                p->mUnk_38 = 5000;
-                break;
-            default:
-                goto fail;
-        }
-        p->mUnk_1c = 0x10000;
-        p->mUnk_20 = 0x100;
-        p->mUnk_24 = 3;
-        p->mUnk_28 = 5;
-        return;
-    } else if (c == 3) {
-        if (b == 0x2000 || b == 0x8000) {
-            p->mUnk_20 = b;
-            p->mUnk_1c = b;
-            p->mUnk_24 = 2;
-            p->mUnk_40 = 0;
+    if (a != 0) {
+        b = 1 << ((a >> 8) & 0xff);
+        c = a & 0xff;
+        p->mUnk_18 = b;
+        p->mUnk_40 = 0xff;
+        if (c == 1) {
+            switch (b) {
+                case 0x200:
+                    p->mUnk_20 = 0x10;
+                    p->mUnk_24 = 1;
+                    p->mUnk_28 = 5;
+                    p->mUnk_40 = 0xf0;
+                    break;
+                case 0x2000:
+                    p->mUnk_20 = 0x20;
+                    p->mUnk_24 = 2;
+                    p->mUnk_28 = 5;
+                    p->mUnk_40 = 0;
+                    break;
+                case 0x10000:
+                    p->mUnk_20 = 0x80;
+                    p->mUnk_24 = 2;
+                    p->mUnk_28 = 10;
+                    p->mUnk_40 = 0;
+                    break;
+                default:
+                    goto fail;
+            }
+            p->mUnk_1c = p->mUnk_20;
             return;
+        } else if (c == 2) {
+            switch (b) {
+                case 0x40000:
+                    p->mUnk_2c = 0x19;
+                    p->mUnk_30 = 300;
+                    p->mUnk_3c = 300;
+                    p->mUnk_38 = 5000;
+                    p->mUnk_34 = 5000;
+                    break;
+                case 0x80000:
+                case 0x100000:
+                    p->mUnk_2c = 0x19;
+                    p->mUnk_30 = 300;
+                    p->mUnk_3c = 300;
+                    p->mUnk_38 = 5000;
+                    break;
+                default:
+                    goto fail;
+            }
+            p->mUnk_1c = 0x10000;
+            p->mUnk_20 = 0x100;
+            p->mUnk_24 = 3;
+            p->mUnk_28 = 5;
+            return;
+        } else if (c == 3) {
+            if (b == 0x2000 || b == 0x8000) {
+                p->mUnk_20 = b;
+                p->mUnk_1c = b;
+                p->mUnk_24 = 2;
+                p->mUnk_40 = 0;
+                return;
+            }
         }
+    fail:
+        c = 0;
+        p->mUnk_04 = c;
+        p->mUnk_18 = c;
+        data_020962e0.mUnk_00->mUnk_00 = 3;
+        return;
     }
-fail:
-    c = 0;
-    p->mUnk_04 = c;
-    p->mUnk_18 = c;
-    data_020962e0.mUnk_00->mUnk_00 = 3;
 }
 
 void func_0206e2c4(void (*a)(void *a)) {

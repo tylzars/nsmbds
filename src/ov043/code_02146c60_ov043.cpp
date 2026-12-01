@@ -9,22 +9,20 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_02148b1c::~UnkStruct_02148b1c() {}
 
-// non-matching: sched: ldr r1, [r7, #4] before ldr r2, [r0, #72], adc r3, r4, #0 and lsr r4, ip, #12, not after the
-// lsr; 4 words differ (first +0x68)
 BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
-    if (mUnk_9c[b] >= mUnk_80[b]) {
-        return 1;
+    if (mUnk_9c[b] < mUnk_80[b]) {
+        mUnk_9c[b] = mUnk_9c[b] + 1;
+        s32 v1 = mUnk_9c[b];
+        s32 v2 = MUL_FIXED12_ROUNDED(mUnk_10[b], (v1 * (mUnk_80[b] - v1)) << 12);
+        s32 v3 = mUnk_48[b];
+        func_020434d8(&a->x, x, v3);
+        a->y = a->y - mUnk_2c[b];
+        func_020434d8(&a->y, y, mUnk_64[b]);
+        a->y = a->y + v2;
+        mUnk_2c[b] = v2;
+        return 0;
     }
-    mUnk_9c[b] = mUnk_9c[b] + 1;
-    s32 v1 = mUnk_9c[b];
-    s32 v2 = MUL_FIXED12_ROUNDED(mUnk_10[b], (v1 * (mUnk_80[b] - v1)) << 12);
-    s32 v3 = mUnk_48[b];
-    func_020434d8(&a->x, x, v3);
-    a->y = a->y - mUnk_2c[b];
-    func_020434d8(&a->y, y, mUnk_64[b]);
-    a->y = a->y + v2;
-    mUnk_2c[b] = v2;
-    return 0;
+    return 1;
 }
 
 void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02003080 *b, s32 c, s32 d, s32 e) {

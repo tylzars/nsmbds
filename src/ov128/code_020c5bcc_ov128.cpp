@@ -11,8 +11,6 @@ BOOL UnkStruct_020c8224::func_ov128_020c5bcc(UnkStruct_020391e8 *a, UnkStruct_02
     return mUnk_25ed;
 }
 
-// non-matching: ldr r7, [pc, #104] comes before mul r5, r1, r2, not after it, and str ip, [r4, r5] comes before add r1,
-// r0, r7, not after it; 4 words differ (first +0x164)
 BOOL UnkStruct_020c8224::func_ov128_020c5c44(s32 a, s32 b) {
     s32 d = mUnk_2520[a].mUnk_04;
     s32 c = mUnk_2520[a].mUnk_08 + 192;
@@ -57,14 +55,14 @@ BOOL UnkStruct_020c8224::func_ov128_020c5c44(s32 a, s32 b) {
         mUnk_2520[a].mUnk_08 = c - 192;
         return TRUE;
     }
-    if (mUnk_25f4[d][c] < 2) {
-        return FALSE;
+    if (mUnk_25f4[d][c] >= 2) {
+        mUnk_2554[a] = b;
+        mUnk_2550[a] = mUnk_25f4[d][c];
+        mUnk_2520[a].mUnk_04 = d;
+        mUnk_2520[a].mUnk_08 = c - 192;
+        s32 f = 500 * (mUnk_2520[a].mUnk_08 + 212) / (mUnk_25e4 + 212);
+        func_ov130_021231c8(333, 6, 0, f, func_ov130_02123200(mUnk_2520[a].mUnk_04 << 12));
+        return TRUE;
     }
-    mUnk_2554[a] = b;
-    mUnk_2550[a] = mUnk_25f4[d][c];
-    mUnk_2520[a].mUnk_04 = d;
-    mUnk_2520[a].mUnk_08 = c - 192;
-    s32 f = 500 * (mUnk_2520[a].mUnk_08 + 212) / (mUnk_25e4 + 212);
-    func_ov130_021231c8(333, 6, 0, f, func_ov130_02123200(mUnk_2520[a].mUnk_04 << 12));
-    return TRUE;
+    return FALSE;
 }
