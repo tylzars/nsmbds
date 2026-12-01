@@ -490,7 +490,7 @@ void UnkStruct_ov056_021726c0::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e
     if (mUnk_340 == 2) {
         return;
     }
-    s32 v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;

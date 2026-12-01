@@ -36,7 +36,7 @@ void UnkStruct_0213473c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
     if (func_ov015_02133cd0_inline(((UnkStruct_0209a0f4 *) b)->mUnk_7ac, 3)) {
         c = 0;
     }
-    s32 v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, c, 0, 1);
+    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, c, 0, 1);
     mUnk_34c = t;
     if (mUnk_6ea == 1) {
         if (v1 == 1) {

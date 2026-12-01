@@ -227,7 +227,7 @@ s32 UnkStruct_0213ed58::func_v9() {
 }
 
 BOOL UnkStruct_0213ed58::func_v20() {
-    if (((UnkStruct_0209a0f4 *) this)->func_ov000_0209adb0(0) != 0) {
+    if (((UnkStruct_020986e0 *) this)->func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
     func_ov023_0213e680(0);

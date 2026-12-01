@@ -500,7 +500,7 @@ void UnkStruct_021483c4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
     Unk021483c4Fn v2 = data_ov050_02148358;
     BOOL v3 = mUnk_4b4 == v2;
     if (v3 != 0) {
-        v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
+        v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
     }
     if (v1 == 1) {
         func_v49();

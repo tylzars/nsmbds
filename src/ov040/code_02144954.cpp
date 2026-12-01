@@ -164,7 +164,7 @@ void UnkStruct_021469c4::func_ov040_021450e0() {
             a += 0x1000;
         }
     }
-    ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a144(b, a, 0);
+    ((UnkStruct_020986e0 *) this)->func_ov000_0209a144(b, a, 0);
 }
 
 BOOL UnkStruct_021469c4::func_v20() {

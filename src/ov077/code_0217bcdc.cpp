@@ -5,7 +5,7 @@ void UnkStruct_0217c6b8::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
     if (func_ov011_0212bba4(b) == 1) {
         return;
     }
-    s32 v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 0, 1);
+    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 0, 1);
     if (v1 == 1) {
         UnkStruct_020986e0::func_v42();
         mUnk_340 = 0;

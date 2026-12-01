@@ -157,7 +157,7 @@ void UnkStruct_02179194::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         }
     }
 hit: {
-    s32 r = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 r = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     if (r != 0) {
         if (r != 1) {
             return;

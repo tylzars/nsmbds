@@ -128,7 +128,7 @@ s32 UnkStruct_02145214::func_v9() {
 
 void UnkStruct_02145214::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     s32 v1 = a->mUnk_30.z;
-    s32 v2 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
             func_ov000_020a0b5c(b->mUnk_11e);

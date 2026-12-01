@@ -493,7 +493,7 @@ void UnkStruct_02143784::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         v2 = v1;
         v1 = 1;
     }
-    s32 v3 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, v2, 1, 1);
+    s32 v3 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, v2, 1, 1);
     if (v3 != 0) {
         if (v3 == 2) {
             return;

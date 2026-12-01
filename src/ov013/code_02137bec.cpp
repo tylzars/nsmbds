@@ -315,7 +315,7 @@ BOOL func_ov013_02138388(UnkStruct_021388a8 *a, Unk02099b6c *b, s32 c) {
     if ((u16) (b->mUnk_a0 & 1) == 0) {
         return 0;
     }
-    return ((UnkStruct_0209a0f4 *) a)->func_ov000_0209a4f0(b, func_ov000_020a3d68(b), c) != 0;
+    return ((UnkStruct_020986e0 *) a)->func_ov000_0209a4f0(b, func_ov000_020a3d68(b), c) != 0;
 }
 
 void UnkStruct_021388a8::func_ov013_02138154(UnkStruct_020205ec *b) {

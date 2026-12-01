@@ -246,7 +246,7 @@ void UnkStruct_0213250c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
             if (p->mUnk_7ac == 4) {
                 mUnk_34c = -1;
             }
-            r = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
+            r = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
             mUnk_34c = k;
         }
         if (r == 1) {

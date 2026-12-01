@@ -27,7 +27,7 @@ void UnkStruct_0213cf84::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         if (mUnk_340 == 2) {
             return;
         }
-        s32 v3 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+        s32 v3 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
         if (v3 != 0) {
             if (v3 == 2) {
                 return;

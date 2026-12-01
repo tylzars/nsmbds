@@ -474,7 +474,7 @@ BOOL UnkStruct_0214539c::func_ov034_02144794() {
 }
 
 BOOL UnkStruct_0214539c::func_ov034_02144800(s32 a) {
-    u32 v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a23c(0, 4, a);
+    u32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a23c(0, 4, a);
     Unk02020608 *v2 = *(Unk02020608 **) ((u8 *) this + a * 12 + 0x2d4);
     BOOL v3 = data_0208b350[v2->mUnk_11e] != 0;
     if (v3 != 0) {

@@ -165,7 +165,7 @@ BOOL UnkStruct_0213d88c::func_ov026_0213c5e4(UnkStruct_020986e0 *a) {
 
 void UnkStruct_0213d88c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
     u8 v1 = ((u32) a->mUnk_30.z & 0x80000000) >> 31;
-    s32 v2 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {
             mUnk_11e = b->mUnk_11e;

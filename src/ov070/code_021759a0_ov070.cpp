@@ -165,7 +165,7 @@ void UnkStruct_02177634::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         b->func_v25(this, 0, 0x4000, 0);
         return;
     }
-    s32 v1 = ((UnkStruct_0209a0f4 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
     switch (v1) {
         case 0:
             if (func_ov070_0217606c_inline(b)) {
