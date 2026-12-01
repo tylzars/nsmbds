@@ -533,19 +533,3 @@ void func_ov008_020e2d0c(void) {
 void func_ov008_020e2d20(void) {
     data_ov008_020f1648 = 0;
 }
-
-// non-matching: one function for all four; no bl func_02014820, func_ov008_020d1478 or func_ov008_020d0614, three fewer
-// bl func_0207fec0, and no copy into data_ov008_020ee4b4
-void (UnkStruct_020e58f0::*data_ov008_020ee34c[])() = {&UnkStruct_020e58f0::func_ov008_020ccd78};
-void (UnkStruct_020e58f0::*data_ov008_020ee344[])() = {&UnkStruct_020e58f0::func_ov008_020ccd74};
-void (UnkStruct_020e59dc::*data_ov008_020ee354[])() = {&UnkStruct_020e59dc::func_ov008_020cd664,
-                                                       &UnkStruct_020e59dc::func_ov008_020cd5dc};
-void (UnkStruct_020e59dc::*data_ov008_020ee364[])() = {&UnkStruct_020e59dc::func_ov008_020cd5e8,
-                                                       &UnkStruct_020e59dc::func_ov008_020cd54c};
-
-UnkStruct_02039208 data_ov008_020ee48c;
-
-void (UnkStruct_020e8c44::*data_ov008_020ee604[])() = {&UnkStruct_020e8c44::func_ov008_020d1880,
-                                                       &UnkStruct_020e8c44::func_ov008_020d1808};
-void (UnkStruct_020e8c44::*data_ov008_020ee614[])() = {&UnkStruct_020e8c44::func_ov008_020d1850,
-                                                       &UnkStruct_020e8c44::func_ov008_020d16cc};

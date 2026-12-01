@@ -15,7 +15,5 @@ typedef struct Unk020e2dfc {
 } Unk020e2dfc;
 extern Unk020e2dfc data_ov008_020e2dfc[];
 
-BOOL func_ov008_020d0548(u32 *a);
-void func_ov008_020d0614(u32 *a);
 s32 func_ov008_020d0620(void);
 s32 func_ov008_020d0644(void);
