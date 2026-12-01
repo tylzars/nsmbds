@@ -27,15 +27,14 @@ _Z19func_ov004_020ccbf0v kind:function(arm,size=0x28) addr:0x020ccbf0
 data_ov004_020ccc18 kind:data(any) addr:0x020ccc18
 data_ov004_020ccc28 kind:data(any) addr:0x020ccc28
 data_ov004_020ccc38 kind:data(any) addr:0x020ccc38
-__sinit_ov004_020ccc58 kind:function(arm,size=0x58) addr:0x020ccc58
-.p__sinit_ov004_020ccc58 kind:data(word) addr:0x020cccb0
+__sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 local
+.p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local
 data_ov004_020cccc0 kind:data(any) addr:0x020cccc0
-data_ov004_020cccd0 kind:data(any) addr:0x020cccd0
-data_ov004_020ccd18 kind:data(any) addr:0x020ccd18
-data_ov004_020ccd20 kind:data(any) addr:0x020ccd20
-data_ov004_020ccd28 kind:data(any) addr:0x020ccd28
+_ZTV18UnkStruct_020cc59c kind:data(word[20]) addr:0x020cccc8
+@4028 kind:data(any) addr:0x020ccd18 local
+@4030 kind:data(any) addr:0x020ccd20 local
+@4026 kind:data(any) addr:0x020ccd28 local
 data_ov004_020ccd30 kind:data(any) addr:0x020ccd30 ambiguous
 data_ov004_020ccd3c kind:data(any) addr:0x020ccd3c
-data_ov004_020ccd40 kind:data(any) addr:0x020ccd40 ambiguous
-data_ov004_020ccd64 kind:data(any) addr:0x020ccd64
-data_ov004_020ccdc0 kind:bss addr:0x020ccdc0
+_ZTV18UnkStruct_020ccb0c kind:data(word[22]) addr:0x020ccd5c
+data_ov004_020ccdc0 kind:bss(size=0x18) addr:0x020ccdc0

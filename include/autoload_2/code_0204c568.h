@@ -16,6 +16,12 @@ typedef struct Unk0204c9a4V {
     /* 06 */ u16 mUnk_06;
 } Unk0204c9a4V;
 
+// an entry that also has a function at +8 (main reads it through Unk0201f3a4B::mUnk_08)
+typedef struct Unk0204c9a4W {
+    /* 00 */ Unk0204c9a4V mUnk_00;
+    /* 08 */ BOOL (*mUnk_08)(void);
+} Unk0204c9a4W;
+
 typedef struct Unk0204cac0 {
     /* 00 */ u8 mUnk_00[0x10];
     /* 10 */ UnkStruct_0201325c *mUnk_10;

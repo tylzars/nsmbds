@@ -321,7 +321,7 @@ void UnkStruct_020a4820::func_ov000_020a4808() {
     mUnk_a8 = 0;
 }
 
-void UnkStruct_020a4820::func_ov000_020a47a0(UnkStruct_020a0edc *b, Unk020a47a0 *c, u8 d) {
+void UnkStruct_020a4820::func_ov000_020a47a0(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d) {
     mUnk_04 = b;
     mUnk_14.mUnk_00 = c->mUnk_00;
     mUnk_14.mUnk_04 = c->mUnk_04;

@@ -1,26 +1,64 @@
 #include "ov022/code_0213bf00_ov022.h"
 #include "ov022/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0213c55c::~UnkStruct_0213c55c() {}
+Unk0213c55cFn data_ov022_0213c680 = &UnkStruct_0213c55c::func_ov022_0213c034;
 
-s32 UnkStruct_0213c55c::func_v6() {
-    func_ov022_0213c388();
+Unk0204c9a4W data_ov022_0213c548 = {{func_ov022_0213c490, 0x40, 0x4e}, func_ov022_0213c45c};
+
+UnkStruct_0201325c *func_ov022_0213c490() {
+    return new UnkStruct_0213c55c;
+}
+
+BOOL func_ov022_0213c45c() {
+    func_02009c64(0xc70904d1, 0);
+    func_02009c64(0xc70804d0, 0);
     return TRUE;
 }
 
-s32 UnkStruct_0213c55c::func_v0() {
-    u32 a = mUnk_08;
-    mUnk_2bd = a & 0xf;
-    mUnk_3f8 = (a >> 4) & 0xf;
-    mUnk_11d = 0;
-    mUnk_3b4 = 1;
-    mUnk_8c.x = 0x10000;
-    mUnk_8c.y = -0x10000;
-    mUnk_8c.z = 0;
-    func_ov022_0213c3d0(&data_ov022_0213c680);
+BOOL UnkStruct_0213c55c::func_ov022_0213c3d0(const Unk0213c55cFn *a) {
+    if (mUnk_3f4 != a) {
+        if (mUnk_3f4 != 0) {
+            mUnk_400 = -1;
+            (this->*(*mUnk_3f4))();
+        }
+        mUnk_3f4 = a;
+        mUnk_400 = 0;
+        (this->*(*mUnk_3f4))();
+    }
     return TRUE;
+}
+
+void UnkStruct_0213c55c::func_ov022_0213c388() {
+    if (mUnk_3f4 == 0) {
+        func_ov022_0213c3d0(&data_ov022_0213c680);
+    }
+    (this->*(*mUnk_3f4))();
+}
+
+void UnkStruct_0213c55c::func_ov022_0213c2ec() {
+    if (func_ov000_020a0bf8((s32) this, 0x53) >= 8) {
+        return;
+    }
+    u32 a = mUnk_2bd << 4;
+    UnkStruct_02039208 v1(mUnk_5c);
+    v1.x = v1.x + data_ov022_0213c4c8[mUnk_2bd];
+    v1.y = v1.y + data_ov022_0213c4e8[mUnk_2bd];
+    func_ov000_0209c178(0x94, a | 2, &v1);
+}
+
+void UnkStruct_0213c55c::func_ov022_0213c248() {
+    if (func_ov000_020a0bf8((s32) this, 0x23) >= 8) {
+        return;
+    }
+    u32 a = mUnk_2bd | 0x40000000;
+    UnkStruct_02039208 v1(mUnk_5c);
+    v1.x = v1.x + data_ov022_0213c4f8[mUnk_2bd];
+    v1.y = v1.y + data_ov022_0213c4d8[mUnk_2bd];
+    v1.z = -0x100000;
+    func_ov000_0209c178(0x1c, a, &v1);
 }
 
 BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
@@ -79,57 +117,26 @@ BOOL UnkStruct_0213c55c::func_ov022_0213c034() {
     return TRUE;
 }
 
-void UnkStruct_0213c55c::func_ov022_0213c248() {
-    if (func_ov000_020a0bf8((s32) this, 0x23) >= 8) {
-        return;
-    }
-    u32 a = mUnk_2bd | 0x40000000;
-    UnkStruct_02039208 v1(mUnk_5c);
-    v1.x = v1.x + data_ov022_0213c4f8[mUnk_2bd];
-    v1.y = v1.y + data_ov022_0213c4d8[mUnk_2bd];
-    v1.z = -0x100000;
-    func_ov000_0209c178(0x1c, a, &v1);
-}
-
-void UnkStruct_0213c55c::func_ov022_0213c2ec() {
-    if (func_ov000_020a0bf8((s32) this, 0x53) >= 8) {
-        return;
-    }
-    u32 a = mUnk_2bd << 4;
-    UnkStruct_02039208 v1(mUnk_5c);
-    v1.x = v1.x + data_ov022_0213c4c8[mUnk_2bd];
-    v1.y = v1.y + data_ov022_0213c4e8[mUnk_2bd];
-    func_ov000_0209c178(0x94, a | 2, &v1);
-}
-
-void UnkStruct_0213c55c::func_ov022_0213c388() {
-    if (mUnk_3f4 == 0) {
-        func_ov022_0213c3d0(&data_ov022_0213c680);
-    }
-    (this->*(*mUnk_3f4))();
-}
-
-BOOL UnkStruct_0213c55c::func_ov022_0213c3d0(const Unk0213c55cFn *a) {
-    if (mUnk_3f4 != a) {
-        if (mUnk_3f4 != 0) {
-            mUnk_400 = -1;
-            (this->*(*mUnk_3f4))();
-        }
-        mUnk_3f4 = a;
-        mUnk_400 = 0;
-        (this->*(*mUnk_3f4))();
-    }
+s32 UnkStruct_0213c55c::func_v0() {
+    u32 a = mUnk_08;
+    mUnk_2bd = a & 0xf;
+    mUnk_3f8 = (a >> 4) & 0xf;
+    mUnk_11d = 0;
+    mUnk_3b4 = 1;
+    mUnk_8c.x = 0x10000;
+    mUnk_8c.y = -0x10000;
+    mUnk_8c.z = 0;
+    func_ov022_0213c3d0(&data_ov022_0213c680);
     return TRUE;
 }
 
-BOOL func_ov022_0213c45c() {
-    func_02009c64(0xc70904d1, 0);
-    func_02009c64(0xc70804d0, 0);
+s32 UnkStruct_0213c55c::func_v6() {
+    func_ov022_0213c388();
     return TRUE;
 }
 
-UnkStruct_0213c55c *func_ov022_0213c490() {
-    return new UnkStruct_0213c55c;
-}
-
-Unk0213c55cFn data_ov022_0213c680 = &UnkStruct_0213c55c::func_ov022_0213c034;
+const u16 data_ov022_0213c4c0[4] = {0x71, 0x71, 0xe2, 0};
+const s32 data_ov022_0213c4d8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
+const s32 data_ov022_0213c4e8[4] = {-0x10000, -0x20000, -0x18000, -0x18000};
+const s32 data_ov022_0213c4c8[4] = {0x10000, 0x10000, 0x8000, 0x18000};
+const s32 data_ov022_0213c4f8[4] = {0x10000, 0x10000, 0x8000, 0x18000};

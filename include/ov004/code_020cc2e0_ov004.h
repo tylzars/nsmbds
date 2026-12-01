@@ -22,11 +22,18 @@
 #include "code_02056c7c.h"
 #include "code_01ffef50.h"
 
-UnkStruct_020cc59c *func_ov004_020cc5bc(void);
-UnkStruct_020ccb0c *func_ov004_020ccbf0(void);
+UnkStruct_0201325c *func_ov004_020cc5bc(void);
+UnkStruct_0201325c *func_ov004_020ccbf0(void);
 
-extern s32 data_ov004_020ccc18[];
-extern s32 data_ov004_020ccc28[];
-extern s32 data_ov004_020ccc38[];
-extern Unk0200bed4A *data_ov004_020ccd3c[];
+extern const s32 data_ov004_020ccc18[4];
+extern const s32 data_ov004_020ccc28[4];
+extern const s32 data_ov004_020ccc38[8];
+extern Unk0200bed4A *data_ov004_020ccd3c[8];
+extern Unk0200bed4A data_ov054_0216f614;
+extern Unk0200bed4A data_ov054_0216f62c;
+extern Unk0200bed4A data_ov054_0216f634;
+extern Unk0200bed4A data_ov054_0216f63c;
+extern Unk0200bed4A data_ov054_0216f644;
+extern Unk0200bed4A data_ov054_0216f64c;
+extern Unk0200bed4A data_ov054_0216f654;
 extern void (UnkStruct_020ccaf4::*data_ov004_020ccdc0[3])();

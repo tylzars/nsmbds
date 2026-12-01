@@ -15,7 +15,7 @@ class UnkStruct_021759a0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_021759a0() {
     }
-    virtual ~UnkStruct_021759a0();
+    virtual ~UnkStruct_021759a0() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v12();
@@ -45,16 +45,16 @@ public:
     /* 4d2 */ u8 pad_4d2[2];
 };
 
-extern u16 data_ov067_02176698[];
-extern s16 data_ov067_0217669c[];
-extern s32 data_ov067_021766a0[];
-extern s32 data_ov067_021766a8[];
-extern s32 data_ov067_021766b0[];
-extern s32 data_ov067_021766b8[];
-extern s32 data_ov067_021766c0[];
-extern s32 data_ov067_021766c8[];
-extern s32 data_ov067_021766d0[];
-extern Unk020a47a0 data_ov067_021766d8;
+extern const u16 data_ov067_02176698[2];
+extern const s16 data_ov067_0217669c[2];
+extern const s32 data_ov067_021766a0[2];
+extern const s32 data_ov067_021766a8[2];
+extern const s32 data_ov067_021766b0[2];
+extern const s32 data_ov067_021766b8[2];
+extern const s32 data_ov067_021766c0[2];
+extern const s32 data_ov067_021766c8[2];
+extern const s32 data_ov067_021766d0[2];
+extern const Unk020a47a0 data_ov067_021766d8;
 extern u16 data_ov067_021768a0;
 extern Unk021759a0Fn data_ov067_021768a4;
 extern Unk021759a0Fn data_ov067_021768ac;
