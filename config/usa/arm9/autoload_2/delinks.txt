@@ -1211,6 +1211,10 @@ libs/autoload_2/src/code_0207d1b8.c:
     .text       start:0x0207d1b8 end:0x0207d50c
 
 // provisional: file name and boundaries
+libs/autoload_2/src/asm_0207d50c.s:
+    .text       start:0x0207d50c end:0x0207dea0
+
+// provisional: file name and boundaries
 libs/autoload_2/src/asm_0207dea0.s:
     .text       start:0x0207dea0 end:0x0207df30
 
@@ -1225,6 +1229,10 @@ libs/autoload_2/src/code_0207e528.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e53c.c:
     .text       start:0x0207e53c end:0x0207e548
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_0207e548.c:
+    .text       start:0x0207e548 end:0x0207e5c4
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e5c4.c:
@@ -1267,9 +1275,21 @@ libs/autoload_2/src/code_0207ff0c.c:
     .text       start:0x0207ff0c end:0x0207ff4c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0207ff4c.c:
-    .text       start:0x0207ff4c end:0x0207ff9c
+libs/autoload_2/src/code_0207ff4c.cpp:
+    .text       start:0x0207ff4c end:0x0207ffb4
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020801c4.c:
-    .text       start:0x020801c4 end:0x0208020c
+libs/autoload_2/src/code_0207ffb4.cpp:
+    .text       start:0x0207ffb4 end:0x02080050
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02080050.cpp:
+    .text       start:0x02080050 end:0x02080104
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_02080104.cpp:
+    .text       start:0x02080104 end:0x020801c4
+
+// provisional: file name and boundaries
+libs/autoload_2/src/code_020801c4.cpp:
+    .text       start:0x020801c4 end:0x02080224

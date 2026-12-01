@@ -10,7 +10,7 @@ extern s16 data_02084478[];
 extern Unk02085638 data_02085638;
 extern Unk0206054cE data_02085650[24];
 
-extern void func_02066f28(void);
+extern void func_02066f28(const u32 *a, u32 *b, u32 c);
 extern void func_0205e0b4(void *a);
 extern void func_0205e020(void *a, s32 b);
 extern void SNDi_SetSurroundDecay(s32 a);
@@ -227,20 +227,15 @@ void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     }
 }
 
-// non-matching: and r2, r4, #255 @ 0xff after add r4, r4, #1 with cmp r2, r5, not cmp r4, r5; size 0x4c vs 0x48
-static inline s32 func_02060660_inline(u8 i, u32 n) {
-    return i < n;
-}
-
 void func_02060660(s16 *a, s16 *b, u32 c) {
     u32 n;
     s32 i;
     n = c >> 1;
-    for (i = 0; func_02060660_inline(i, n); i++) {
+    for (i = 0; i < n; i++) {
         a[i] = a[i] + b[i] + 1 >> 1;
     }
 
-    func_02066f28();
+    func_02066f28((const u32 *) a, (u32 *) b, c);
 }
 
 void func_0206054c(void) {

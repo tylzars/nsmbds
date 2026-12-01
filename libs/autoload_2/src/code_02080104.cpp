@@ -1,0 +1,38 @@
+#include "code_02080104.h"
+#include "code_0204baf0.h"
+#include "code_020801c4.h"
+
+extern "C" void *func_02080104(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *)) {
+    u8 *p;
+    u8 *q;
+    u8 *r;
+
+    p = (u8 *) func_0204c0c4(a * b + c);
+    if (p == NULL) {
+        return NULL;
+    }
+    if (c != 0) {
+        *(u32 *) (p + c - 4) = a;
+        if (c >= 8) {
+            *(u32 *) (p + c - 8) = b;
+        }
+    }
+    if (d != NULL) {
+        q = p + c;
+        r = q;
+        try {
+            while (a != 0) {
+                d(r);
+                r += b;
+                a--;
+            }
+        } catch (...) {
+            if (e != NULL) {
+                func_020801c4((u32) q, (u32) r, b, (void (*)(u32)) e);
+            }
+            func_0204c0ac(p);
+            throw;
+        }
+    }
+    return p + c;
+}

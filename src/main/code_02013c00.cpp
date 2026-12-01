@@ -214,7 +214,7 @@ u32 UnkStruct_020141b8::func_020141b8() {
 
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a) {
     a->mUnk_00 = data_0203bd94;
-    func_02080050(&a->mUnk_04, 10, 0x90, (void *) func_02019a30, (void *) func_02019a10);
+    func_02080050((u8 *) &a->mUnk_04, 10, 0x90, (void (*)(u8 *)) func_02019a30, (void (*)(u8 *)) func_02019a10);
     return a;
 }
 

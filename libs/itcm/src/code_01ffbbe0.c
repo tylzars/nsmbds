@@ -1,24 +1,21 @@
 #include "code_01ffbbe0.h"
 
-// non-matching: single ldr r3, [r0, #4] / str r3, [r1, #4] pairs with str ip, [r1, #12] and str r2, [r1, #60],
-// not four ldm r0!, {r2, r3, r4} with stmia r1!, {r2, r3, r4, ip} between stmfd sp!, {r4} and ldmfd sp!, {r4}; size 0x7c vs 0x34
+// non-matching: size: a counted loop of ldr r3, [r0, #n] / str r3, [r1, #n] with str r2, [r1, #12], a pointer compare and a trailing str r0, [r1, #-4],
+// not four ldm r0!, {r2, r3, r4} with stmia r1!, {r2, r3, r4, ip} between stmfd sp!, {r4} and ldmfd sp!, {r4}; size 0x40 vs 0x34
 void func_01ffbc08(const MtxFx43 *a, MtxFx44 *b) {
-    b->mRows[0].x = a->mRows[0].x;
-    b->mRows[0].y = a->mRows[0].y;
-    b->mRows[0].z = a->mRows[0].z;
-    b->mRows[0].wComponent = 0;
-    b->mRows[1].x = a->mRows[1].x;
-    b->mRows[1].y = a->mRows[1].y;
-    b->mRows[1].z = a->mRows[1].z;
-    b->mRows[1].wComponent = 0;
-    b->mRows[2].x = a->mRows[2].x;
-    b->mRows[2].y = a->mRows[2].y;
-    b->mRows[2].z = a->mRows[2].z;
-    b->mRows[2].wComponent = 0;
-    b->mRows[3].x = a->mRows[3].x;
-    b->mRows[3].y = a->mRows[3].y;
-    b->mRows[3].z = a->mRows[3].z;
-    b->mRows[3].wComponent = 0x1000;
+    const s32 *s = (const s32 *) a;
+    s32 *d = (s32 *) b;
+    s32 *e = d + 16;
+    s32 w = 0;
+    do {
+        d[0] = s[0];
+        d[1] = s[1];
+        d[2] = s[2];
+        d[3] = w;
+        d += 4;
+        s += 3;
+    } while (d < e);
+    d[-1] = 0x1000;
 }
 
 // non-matching: str r0, [r0, #8] and str r1, [r0] through str r1, [r0, #44] after mov r1, #0, not mov r2, #4096 @ 0x1000, mov r3, #0 and six stmia r0!, {r2, r3} / {r1, r3} pairs; size 0x38 vs 0x28

@@ -331,7 +331,7 @@ void UnkStruct_020148b4::func_020157b0(s32 a) {
 UnkStruct_020148b4 *func_020156b0(UnkStruct_020148b4 *a) {
     func_02016a4c(a);
     *(void **)a = data_0203c064;
-    func_02080050(a->mUnk_0018, 16, 0x15c, (void *)func_02016104, (void *)func_020160dc);
+    func_02080050((u8 *) a->mUnk_0018, 16, 0x15c, (void (*)(u8 *)) func_02016104, (void (*)(u8 *)) func_020160dc);
     a->mUnk_15d8 = 0;
     a->mUnk_15dc = 0;
     a->mUnk_15e0 = 0;
@@ -341,7 +341,7 @@ UnkStruct_020148b4 *func_020156b0(UnkStruct_020148b4 *a) {
     a->mUnk_15e8 = 0;
     func_0201657c(&a->mUnk_15ec);
     func_02016390(&a->mUnk_1628);
-    func_02080050(&a->mUnk_1664, 4, 100, (void *)func_02016408, (void *)func_020163e8);
+    func_02080050((u8 *) &a->mUnk_1664, 4, 100, (void (*)(u8 *)) func_02016408, (void (*)(u8 *)) func_020163e8);
     func_02015ec0((UnkStruct_02015ec0 *)&a->mUnk_17f4, a);
     Unk02015258 *e = (Unk02015258 *)((u8 *)a + 0x15d8);
     Unk02015258 *p = a->mUnk_0018;

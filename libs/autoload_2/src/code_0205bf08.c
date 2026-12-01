@@ -264,24 +264,25 @@ void func_0205c908(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
 }
 
-// non-matching: push {r4, r5, lr} with sub sp, sp, #4 and add sp, sp, #4, not push {r4, r5, r6, lr};
-// ldr r4, [r1, #36] and mul ip, r4, r5, not ldr ip, [r1, #36] and mul lr, ip, r5;
-// ldr ip, [r1, #40] after the first product, not ldr r6, [r1, #40] before mul r4, r6, r2; size 0x88 vs 0x84
+// non-matching: regs: the second product built in ip / lr / r2 (mul ip, r6, r2; rsb r2, r2, #0; ldr lr, [r1, #28]),
+// not in r4 / r5 / r2 (mul r4, r6, r2; rsb r5, r2, #0; ldr r2, [r1, #28]); same size
 void func_0205c884(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 x;
     s32 y;
+    s32 t;
 
     a[0] = b->mScaleST[0];
     a[5] = b->mScaleST[1];
     a[1] = 0;
+    t = b->mTransST[1];
     w = b->mOrigWidth;
     h = b->mOrigHeight;
     x = -w * 2048 - b->mTransST[0] * w;
     a[12] = (s32) (((s64) b->mScaleST[0] * x) >> 8) + (w << 15);
-    y = b->mTransST[1] * h + -h * 2048;
-    a[13] = (s32) (((s64) b->mScaleST[1] * y) >> 8) + (h << 15);
+    y = t * h + -h * 2048;
+    a[13] = (s32) (((s64) b->mScaleST[1] * y) >> 8) + (b->mOrigHeight << 15);
     a[4] = 0;
 }
 

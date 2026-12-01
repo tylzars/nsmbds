@@ -123,7 +123,7 @@ extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cad8c[];
 
 extern "C" {
-void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
+void func_02080050(u8 *a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *));
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 

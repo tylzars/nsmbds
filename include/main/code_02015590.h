@@ -53,7 +53,7 @@ extern Unk02015ec0Fn data_0203bff4;
 extern Unk02015ec0Fn data_0203bfe4;
 
 extern "C" {
-void func_02080050(void *a, s32 b, s32 c, void *d, void *e);
+void func_02080050(u8 *a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *));
 }
 
 void func_02016a4c(void *a);

@@ -158,6 +158,11 @@ PATH_COMPILERS = {
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
     # "libs/nds/": ["-inline on,noauto"],
+    "libs/autoload_2/src/code_0207ff4c.cpp": ["-Cpp_exceptions off"],
+    "libs/autoload_2/src/code_0207ffb4.cpp": ["-Cpp_exceptions off"],
+    "libs/autoload_2/src/code_02080050.cpp": ["-Cpp_exceptions off"],
+    "libs/autoload_2/src/code_02080104.cpp": ["-Cpp_exceptions off"],
+    "libs/autoload_2/src/code_020801c4.cpp": ["-Cpp_exceptions off"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
 # ARM-only folder or file. An ARM function inside a Thumb file can be written between `#pragma thumb off` and
@@ -167,6 +172,11 @@ PATH_DROP_FLAGS = {
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
     # "src/": ["-thumb"],
+    "libs/autoload_2/src/code_0207ff4c.cpp": ["-Cpp_exceptions on"],
+    "libs/autoload_2/src/code_0207ffb4.cpp": ["-Cpp_exceptions on"],
+    "libs/autoload_2/src/code_02080050.cpp": ["-Cpp_exceptions on"],
+    "libs/autoload_2/src/code_02080104.cpp": ["-Cpp_exceptions on"],
+    "libs/autoload_2/src/code_020801c4.cpp": ["-Cpp_exceptions on"],
 }
 
 
