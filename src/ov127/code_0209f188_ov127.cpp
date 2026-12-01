@@ -125,7 +125,7 @@ void UnkStruct_0209f540::func_ov127_0209f620() {
     mUnk_00 = data_ov127_020b1b1c;
 }
 
-void UnkStruct_0209f540::func_ov127_0209f778() {}
+void UnkStruct_0209dc3c::func_ov127_0209f778() {}
 
 void UnkStruct_0209f540::func_ov127_0209f77c() {
     mUnk_13f8.func_ov130_021251b0((Unk0205a70c *) mUnk_14b4.mUnk_04, 0, 0, 0x800, 0);
