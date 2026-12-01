@@ -1,4 +1,5 @@
 #include "ov109/code_0218c2e4_ov109.h"
+#include "main/code_020119e8.h"
 #include "ov109/code_021899e0_ov109.h"
 #include "code_01ffef50.h"
 #include "main/code_020018ec.h"
@@ -40,7 +41,7 @@ BOOL UnkStruct_0218c4d0::func_ov109_0218c2e4() {
     if (v5 >= 0x10000) {
         UnkStruct_0218ba40 *v6 = mUnk_0a4;
         if (this == &v6->mUnk_4a0[v6->mUnk_3f3]) {
-            func_02012398(0x85, (Unk02012038 *) this);
+            func_02012398(0x85, &mUnk_000);
             mUnk_0a4->func_ov109_0218a03c();
             mUnk_0a4->func_ov109_02189f60();
         }

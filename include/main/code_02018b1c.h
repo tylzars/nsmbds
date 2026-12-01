@@ -31,6 +31,8 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
+struct Unk020daf10A;
+
 class UnkStruct_02018b68 {
 public:
     UnkStruct_02018b68();
@@ -38,6 +40,7 @@ public:
     BOOL func_02018b68(u32 *a, u32 b);
     BOOL func_02018b98(u32 *a, u32 b);
     BOOL func_02018bc8(NNSG3dResFileHeader *a);
+    Unk020daf10A *func_ov010_020f5f38(Unk020daf10A *b, u32 c, u32 d, u32 e);
     u32 func_ov010_020f5fc4(u32 b);
     u32 func_ov010_020f5ff0(u32 b);
     BOOL func_ov010_020f62d4();
@@ -82,7 +85,6 @@ public:
 
 extern u32 data_02026ae4[];
 
-u32 _Z19func_ov052_02153a80v(void);
 void func_02018f58(void *a);
 void func_020090f8(u32 a);
 BOOL func_02009190(u32 a, s32 b);

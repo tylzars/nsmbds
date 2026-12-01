@@ -1,4 +1,5 @@
 #include "main/code_0201da28.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -292,9 +293,9 @@ void func_0201dc04(void) {
             } else if (data_0208af44[i] & 2) {
                 s32 v = data_0208af84[i];
                 if (v == 64 || v == 128 || v == 192) {
-                    func_02012398(x, (Unk02012038 *) y);
+                    func_02012398(x, y);
                 } else if ((v & 63) == 0) {
-                    func_02012398(w, (Unk02012038 *) z);
+                    func_02012398(w, z);
                 }
             }
         }

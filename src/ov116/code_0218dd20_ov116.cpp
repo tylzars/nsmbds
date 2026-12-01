@@ -1,4 +1,5 @@
 #include "ov116/code_0218dd20_ov116.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "main/code_02009560.h"
@@ -27,7 +28,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218dd6c(s32 a) {
     if (mUnk_6c0 == 0) {
         mUnk_120.func_ov000_020a4658();
         if (a == 0) {
-            func_02012398(0xb6, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0xb6, &mUnk_5c);
         }
         mUnk_6c0++;
     }
@@ -113,7 +114,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e058(s32 a) {
     if (mUnk_6c0 == 0) {
         mUnk_120.func_ov000_020a4658();
         mUnk_648.z = 0x200000;
-        func_02012398(0xb6, (Unk02012038 *) &mUnk_648);
+        func_02012398(0xb6, &mUnk_648);
         mUnk_6c2 = 4;
         if (mUnk_634 != 0) {
             mUnk_648.y -= 0x4000;
@@ -339,7 +340,7 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e850(s32 a) {
         mUnk_6ac = 46;
         mUnk_6b4 = 0;
         mUnk_6c5 = 0;
-        func_02012398(0xb5, (Unk02012038 *) &mUnk_648);
+        func_02012398(0xb5, &mUnk_648);
         mUnk_6c0++;
     } else if (mUnk_6c0 != -1) {
         mUnk_6ac--;
@@ -426,7 +427,7 @@ void UnkStruct_0218f17c::func_v51() {
     func_ov116_0218eac0(data_ov116_0218f148, 0);
 }
 
-void UnkStruct_0218f17c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218f17c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     mUnk_634 = (UnkStruct_ov116_0209a0f4B *) b;
     if (!func_ov116_0218ec28_inline(mUnk_634) && !func_ov116_0218ec28_inlineB(mUnk_634)) {
         mUnk_634->func_v67();

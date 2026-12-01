@@ -1,4 +1,5 @@
 #include "ov000/code_020a9c8c.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020a6c28.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
@@ -22,8 +23,8 @@ void UnkStruct_020a6c28::func_ov000_020ab05c() {
     mUnk_b2 = 2;
     mUnk_9a = 3;
     mUnk_9e = 3;
-    mUnk_a4 = 3;
-    mUnk_a5 = 3;
+    mUnk_a4[0] = 3;
+    mUnk_a4[1] = 3;
     mUnk_b0 = 0;
     mUnk_af = 0;
     mUnk_b4 = 0;
@@ -157,7 +158,7 @@ void UnkStruct_020a6c28::func_ov000_020aad48(s32 a, s32 b, s32 c, UnkStruct_0203
         ((void (*)(s32, s32, s32, s32, s32)) func_ov000_020af30c)(data_ov000_020cad40, a, b, 0, 0);
     }
     d->func_ov000_020aad00(c);
-    func_02012398(364, (Unk02012038 *) d);
+    func_02012398(364, d);
 }
 
 void UnkStruct_02039208::func_ov000_020aad00(u32 b) {
@@ -270,7 +271,7 @@ void UnkStruct_020a6c28::func_ov000_020aaae4() {
 }
 
 u32 UnkStruct_020a6c28::func_ov000_020aa990(u32 a) {
-    UnkStruct_020a6c28 *t = (UnkStruct_020a6c28 *) this;
+    UnkStruct_020a6c28 *t = this;
     u32 r;
     u32 f;
     data_ov000_020cab10 = 0xffff;
@@ -456,7 +457,7 @@ u32 UnkStruct_020a6c28::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
                     func_020200d4(mUnk_8e, 10);
                 }
                 if (c & 0x4000000) {
-                    func_02012398(376, (Unk02012038 *) &o);
+                    func_02012398(376, &o);
                 }
                 r |= 0x100000;
             } else if (v & 0x48990000) {
@@ -544,7 +545,7 @@ u32 UnkStruct_020a6c28::func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d
                         r |= 0x100000;
                     }
                     if (c & 0x4000000) {
-                        func_02012398(376, (Unk02012038 *) &o);
+                        func_02012398(376, &o);
                     }
                 } else if (c & 0x1000000) {
                     func_ov000_0209e7d0(v3, v4, v & 0xff, 1, 2, 1, mUnk_8e, func_ov000_020a6ca8());
@@ -729,7 +730,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9c8c() {
     mUnk_b1 = -1;
     mUnk_70.mUnk_04 = 0;
     mUnk_70.mUnk_08 = 0;
-    r |= func_01fff93c((Unk01fff93c *) this, 0);
+    r |= func_01fff93c(0);
     if (mUnk_24 != 0) {
         if (mUnk_24->func_0201d834(r, 0, 0) != 0) {
             mUnk_7c |= 0x400;

@@ -1,4 +1,5 @@
 #include "ov017/code_02133040.h"
+#include "main/code_020119e8.h"
 #include "ov017/unk_types.h"
 #include "ov000/code_020986e0.h"
 
@@ -27,7 +28,7 @@ void UnkStruct_020a4820::func_ov017_02133138(UnkStruct_020a4820 *b) {
     q->mUnk_400[i].y = s->y;
     q->mUnk_400[i].z = 0x200000;
     q->mUnk_3fc->mUnk_574 = 1;
-    func_02012398(data_ov017_02133cf8[i], (Unk02012038 *) &q->mUnk_400[i]);
+    func_02012398(data_ov017_02133cf8[i], &q->mUnk_400[i]);
 }
 
 void UnkStruct_02133d1c::func_ov017_02133200(UnkStruct_ov017_0212f900 *b) {

@@ -70,7 +70,7 @@ void func_ov000_020a1470(u32 a, u32 b);
 void func_ov000_020a151c(s32 a, s32 b, s32 c);
 void func_ov000_020a1580(void);
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c);
-void func_ov000_020a16a8(void);
+void func_ov000_020a16a8(u8 a);
 void func_ov000_020a16f0(void);
 void func_ov000_020a1730(void);
 void func_ov000_020a1758(void);

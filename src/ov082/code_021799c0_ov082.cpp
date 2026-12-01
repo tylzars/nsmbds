@@ -1,4 +1,5 @@
 #include "ov082/code_021799c0_ov082.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_02005230.h"
@@ -57,7 +58,7 @@ void UnkStruct_0217b93c::func_v42() {
         func_02022244(v1);
     }
     func_ov000_02099884(1);
-    func_02012398(0xb6, (Unk02012038 *) &v1);
+    func_02012398(0xb6, &v1);
 }
 
 s32 UnkStruct_0217b93c::func_v41() {
@@ -111,7 +112,7 @@ s32 UnkStruct_0217b93c::func_v0() {
     mUnk_4c0 = 0x8000;
     mUnk_4c4 = 0x7000;
     mUnk_4c8 = 0x7000;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov082_0217b888, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov082_0217b888, 0);
     mUnk_120.mUnk_14.mUnk_00 = mUnk_4bc;
     mUnk_120.mUnk_14.mUnk_04 = mUnk_4c0;
     mUnk_120.mUnk_14.mUnk_08 = mUnk_4c4;
@@ -142,11 +143,11 @@ BOOL func_ov082_02179f58(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_02098c78::func_ov082_02179f7c(UnkStruct_02098c78 *b) {
+BOOL UnkStruct_020a4820::func_ov082_02179f7c(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v2;
     u8 v3;
-    UnkStruct_020986e0 *v1 = b->mUnk_04;
-    v2 = mUnk_04;
+    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
+    v2 = (UnkStruct_020986e0 *) mUnk_04;
     v3 = v2->func_ov000_020a0444(v1);
     if (v1->mUnk_11c == 1) {
         if (func_ov000_02098dd8(v2->mUnk_5c.y, this, v1->mUnk_11e) != 0) {
@@ -161,10 +162,10 @@ BOOL UnkStruct_02098c78::func_ov082_02179f7c(UnkStruct_02098c78 *b) {
             v1->func_v25(v2, 0, 0x4000, 0);
         }
     } else if (v1->mUnk_11c == 2) {
-        if ((b->mUnk_28 & 0x400) != 0 || v1->mUnk_0c == 0x9c) {
+        if ((b->mUnk_14.mUnk_14 & 0x400) != 0 || v1->mUnk_0c == 0x9c) {
             v1->mUnk_3ee = v3;
             v1->mUnk_3b4 = v1->mUnk_3b4 | 0x40;
-            func_02012398(0x70, (Unk02012038 *) &v2->mUnk_5c);
+            func_02012398(0x70, &v2->mUnk_5c);
         }
     }
     return TRUE;
@@ -230,7 +231,7 @@ BOOL UnkStruct_0217b93c::func_ov082_0217a0ac(s32 a) {
             mUnk_3b4 = mUnk_3b4 | 0x40;
             return TRUE;
         }
-        func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0);
+        mUnk_1d0.func_01ffe778(0, 0);
         if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
             mUnk_3b4 = mUnk_3b4 | 0x40;
             return TRUE;

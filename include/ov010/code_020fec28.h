@@ -23,11 +23,6 @@ typedef struct Unk02166f24 {
     /* bc */ s32 mUnk_bc;
 } Unk02166f24;
 
-typedef struct Unk0212288c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0212288c;
-
 extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
 extern u8 data_ov010_0212ae75[][4];
@@ -38,7 +33,7 @@ extern Unk02020608Fn0 data_ov010_02127980;
 extern Unk02020608Fn1 data_ov010_02127d10;
 extern Unk02020608Fn1 data_ov010_021278d8;
 extern Unk02020608Fn1 data_ov010_02127aa0;
-extern Unk0212288c data_ov010_0212288c;
+extern Unk020a47a0 data_ov010_0212288c;
 extern u32 data_ov010_02122690[];
 
 Unk02166f24 *func_ov054_02166f24(Unk02166f24 *a);

@@ -22,7 +22,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
     if (c) {
         s = 1;
     }
-    t = func_01fff93c((Unk01fff93c *) this, s);
+    t = func_01fff93c(s);
     r |= t;
     if (mUnk_34[0] != 0) {
         if (a->mUnk_778 & 0x800000) {

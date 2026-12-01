@@ -37,7 +37,7 @@ public:
     }
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213f470 : public UnkStruct_020cee34 {
 public:
@@ -53,8 +53,8 @@ public:
     virtual void func_v44();
     virtual void func_v49();
     virtual void func_v50();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v68();
     void func_ov024_0213c520(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);
@@ -123,8 +123,8 @@ extern const s32 data_ov024_0213f120[];
 extern const s32 data_ov024_0213f12c[];
 extern const s32 data_ov024_0213f138[];
 extern const s16 data_ov024_0213f144[];
-extern const s16 data_ov024_0213f15c[];
-extern const s16 data_ov024_0213f178[];
+extern Unk020a47a0 data_ov024_0213f15c;
+extern Unk020a47a0 data_ov024_0213f178;
 extern const s16 data_ov024_0213f194[];
 extern Unk0213f470Fn data_ov024_0213fa60;
 extern Unk0213f470Fn data_ov024_0213fa68;

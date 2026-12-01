@@ -1,4 +1,5 @@
 #include "ov019/code_02135aa0_ov019.h"
+#include "main/code_020119e8.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
@@ -36,7 +37,7 @@ void UnkStruct_0213746c::func_ov019_02135aa0() {
             mUnk_99c[i].func_ov000_020ab2cc();
             mUnk_ae0[i].func_ov000_020ab2cc();
         }
-        func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
+        mUnk_1d0.func_01fff93c(0);
         func_ov000_020998e4(0x300, 0x1000, 0x800);
         func_ov019_02133288();
         if (mUnk_8ba != data_ov019_0213703c[mUnk_8b2]) {
@@ -81,7 +82,7 @@ void UnkStruct_0213746c::func_ov019_02135bf4() {
             mUnk_99c[i].func_ov000_020ab2cc();
             mUnk_ae0[i].func_ov000_020ab2cc();
         }
-        func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
+        mUnk_1d0.func_01fff93c(0);
         func_ov000_020998e4(0x300, 0x1000, 0x800);
         func_ov019_02133288();
         if (mUnk_8b2 != 0) {
@@ -168,7 +169,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
         data_ov000_020ca86c = 1;
         mUnk_d74[0].mUnk_04 = 0;
         mUnk_8ad = 0;
-        func_02012398(0x1be, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1be, &mUnk_5c);
         mUnk_8b0++;
     } else if (mUnk_8b0 == -1) {
         mUnk_c4 = 0;
@@ -181,7 +182,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
             mUnk_99c[i].func_ov000_020ab2cc();
             mUnk_ae0[i].func_ov000_020ab2cc();
         }
-        func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
+        mUnk_1d0.func_01fff93c(0);
         func_ov000_020998e4(0x300, 0x1000, 0x800);
         if (mUnk_3f4.mUnk_1d != 0) {
             if (mUnk_8ad != 0) {
@@ -199,7 +200,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
                 mUnk_cc.x = 0;
                 mUnk_dc.x = 0x400;
                 mUnk_cc.y = 0x3800;
-                func_02012398(0x151, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x151, &mUnk_5c);
                 e.x = mUnk_5c.x + mUnk_d14[0].x + mUnk_978[0].mUnk_04;
                 e.y = mUnk_5c.y + mUnk_d14[0].y;
                 e.z = 0x200000;

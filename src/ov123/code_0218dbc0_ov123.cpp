@@ -1,4 +1,5 @@
 #include "ov123/code_0218dbc0_ov123.h"
+#include "main/code_020119e8.h"
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/code_020a1d3c.h"
@@ -351,7 +352,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e5c8() {
             mUnk_4d6 = 9;
             mUnk_4d5 = (mUnk_4d5 + 1) & 3;
             if (mUnk_4d7 == 1) {
-                func_02012398(0x18a, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x18a, &mUnk_5c);
             }
         }
     }
@@ -368,7 +369,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218e690() {
         mUnk_cc.y = 0x7000;
         mUnk_cc.z = 0;
         mUnk_bc = -0x600;
-        func_02012398(0x18c, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x18c, &mUnk_5c);
     } else if (mUnk_4de != -1) {
         if (mUnk_4dd == 0) {
             func_ov000_020a08a4();
@@ -555,7 +556,7 @@ void UnkStruct_0218f564::func_ov123_0218eccc(u8 a) {
     func_02022b64(0x77, &v2);
     func_02022b64(0x78, &v2);
     func_ov000_020a0b64(0x20, a | 0x30, &v1, 0, 0, 0);
-    func_02012398(0x174, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x174, &mUnk_5c);
 }
 
 void UnkStruct_0218f564::func_ov123_0218ed84(u8 a) {
@@ -567,7 +568,7 @@ void UnkStruct_0218f564::func_ov123_0218ed84(u8 a) {
     func_02022b64(0x77, &v2);
     func_02022b64(0x78, &v2);
     func_ov000_020a0b64(0x20, v3, &v1, 0, 0, 0);
-    func_02012398(0x174, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x174, &mUnk_5c);
 }
 
 BOOL UnkStruct_0218f564::func_ov123_0218ee40() {

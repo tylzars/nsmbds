@@ -1,4 +1,5 @@
 #include "ov098/code_02186aa0_ov098.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020af0cc.h"
 #include "ov000/code_020b16a0.h"
@@ -310,7 +311,7 @@ BOOL UnkStruct_02189604::func_ov098_02187230() {
         func_ov098_02187700(&data_ov098_021899b8);
         if (mUnk_2cd == 0) {
             mUnk_2cd = 0x10;
-            func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x70, &mUnk_5c);
         }
         return TRUE;
     }

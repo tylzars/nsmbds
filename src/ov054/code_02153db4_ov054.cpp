@@ -1,4 +1,5 @@
 #include "ov054/code_02153db4_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 
@@ -130,14 +131,14 @@ void UnkStruct_0216cef8::func_ov054_0215410c() {
         v4 = 2;
     }
     if (v4 == 2) {
-        func_02012398(0x17e, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x17e, &mUnk_5c);
     }
     func_ov000_020a0b64(0x1f, data_ov054_0216bfb8[v4], &v1, 0, 0, 0);
 }
 
 BOOL UnkStruct_0216cef8::func_ov054_02154208() {
     if ((mUnk_4a4.mUnk_64 & 0x400000) != 0) {
-        func_02020354(*(s8 *) (func_020205ec() + 0x11e));
+        func_02020354(func_020205ec()->mUnk_11e);
         data_ov000_020ca2d4[mUnk_51c] = data_ov000_020ca2d4[mUnk_51c] + 1;
         UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y + 0x8000, 0x200000);
         func_02022b64(0xea, &v1);
@@ -243,9 +244,9 @@ s32 UnkStruct_0216d030::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     if (((v1 >> 16) & 0xf) != 0) {
-        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov054_0216bfe4, 0);
+        mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216bfe4, 0);
     } else {
-        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov054_0216bfc8, 0);
+        mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216bfc8, 0);
     }
     mUnk_120.func_ov000_020a46bc();
     if (mUnk_510 != 0) {
@@ -397,7 +398,7 @@ void UnkStruct_0216d030::func_ov054_02154c4c() {
     func_02006868(mUnk_50c);
     func_ov000_0209ab90(4, 0, 0x18000, 0);
     func_ov010_020cdb80(mUnk_4f0.x, mUnk_4f0.y, 1);
-    func_02012398(0x123, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x123, &mUnk_5c);
     if (mUnk_516 != 0) {
         BOOL v2 = 0;
         if (mUnk_504 == 0) {
@@ -458,8 +459,8 @@ BOOL UnkStruct_0216d168::func_v26() {
     return TRUE;
 }
 
-BOOL UnkStruct_0216d168::func_v68() {
-    return mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_4b4);
+void UnkStruct_0216d168::func_v68() {
+    mUnk_3f4.func_020196dc(2, (Unk020196dc *) &mUnk_4b4);
 }
 
 void UnkStruct_0216d168::func_v67() {}

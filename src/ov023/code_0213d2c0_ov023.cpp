@@ -34,7 +34,7 @@ s32 UnkStruct_0213ec04::func_v0() {
         mUnk_904[i].z = 0;
         mUnk_fd4 = data_ov023_0213eaf8;
         mUnk_fd4.mUnk_04 = a;
-        mUnk_994[i].func_ov000_020a47a0((Unk020ca8b8 *) this, &mUnk_fd4, 0);
+        mUnk_994[i].func_ov000_020a47a0(this, &mUnk_fd4, 0);
         if (i == 0) {
             mUnk_994[0].mUnk_14.mUnk_08 = 0x4000;
             mUnk_994[0].mUnk_14.mUnk_0c = 0x4000;
@@ -141,7 +141,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
             mUnk_2bd = mUnk_2bd ^ 1;
             mUnk_cc.x = -mUnk_cc.x;
         }
-        if (func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0) != 0) {
+        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
             mUnk_2bd = mUnk_2bd ^ 1;
             mUnk_cc.x = -mUnk_cc.x;
         }
@@ -249,7 +249,7 @@ s32 UnkStruct_0213ed58::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, (Unk020abcfcB *) &data_ov023_0213eb8c, 0, 0, 0);
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov023_0213ebb4, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov023_0213ebb4, 0);
     mUnk_120.func_ov000_020a46bc();
     func_ov023_0213e2e0();
     mUnk_554 = *(Unk0213ed58Fn *) &data_020848dc;
@@ -307,7 +307,7 @@ BOOL UnkStruct_0213ed58::func_ov023_0213e1ec(s32 a) {
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         if (mUnk_cc.y < 0) {
-            if (func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0) != 0) {
+            if (mUnk_1d0.func_01fff93c(0) != 0) {
                 func_ov023_0213e6bc(data_ov023_0213ed18, 0);
             }
         }
@@ -354,7 +354,7 @@ void UnkStruct_0213ed58::func_ov023_0213e490() {
     UnkStruct_020a4820 *p = mUnk_55c;
     UnkStruct_020a4820 *q = p + 4;
     do {
-        ((UnkStruct_020a4820 *) p)->func_ov000_020a4714();
+        p->func_ov000_020a4714();
         p++;
     } while (p < q);
 }
@@ -409,7 +409,7 @@ void UnkStruct_0213ed58::func_ov023_0213e5c0() {
     UnkStruct_020a4820 *r = mUnk_55c;
     UnkStruct_020a4820 *s = r + 4;
     do {
-        r->func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov023_0213eb98, 0);
+        r->func_ov000_020a47a0(this, &data_ov023_0213eb98, 0);
         r->func_ov000_020a46bc();
         r++;
     } while (r < s);

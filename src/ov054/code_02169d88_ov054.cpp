@@ -1,4 +1,5 @@
 #include "ov054/code_02169d88_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 
@@ -209,7 +210,7 @@ void UnkStruct_02169a28::func_ov054_0216a44c() {
     mUnk_8c.y = 0x8000;
     mUnk_8c.z = 0;
     mUnk_578 = 0x8000;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov054_0216c498, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216c498, 0);
     mUnk_4d8 = 0;
     mUnk_4dc = 0x8000;
     mUnk_4e0 = 0x8000;
@@ -349,7 +350,7 @@ void UnkStruct_02169a28::func_ov054_0216a890(s32 a) {
     func_02022b64(0x76, &v1);
     func_02022b64(0x77, &v1);
     func_02022b64(0x78, &v1);
-    func_02012398(7, (Unk02012038 *) &mUnk_5c);
+    func_02012398(7, &mUnk_5c);
 }
 
 BOOL UnkStruct_02169a28::func_ov054_0216a944() {
@@ -485,7 +486,7 @@ BOOL UnkStruct_02169a28::func_ov054_0216ad58() {
         mUnk_5c3 = v1 + 1;
         mUnk_5ba = 1;
         mUnk_5bc = 2;
-        func_02012398(8, (Unk02012038 *) &mUnk_5c);
+        func_02012398(8, &mUnk_5c);
         if (mUnk_580 == 0) {
             mUnk_4bc.mUnk_04 = 0x4000;
         } else if (mUnk_580 == 1) {

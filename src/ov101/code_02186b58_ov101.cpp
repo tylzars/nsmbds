@@ -108,7 +108,7 @@ s32 UnkStruct_02187180::func_v0() {
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mUnk_5c.z;
     }
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov101_02187440, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov101_02187440, 0);
     mUnk_120.mUnk_aa = 1;
     mUnk_120.func_ov000_020a46bc();
     func_ov101_02186b84();

@@ -1,4 +1,5 @@
 #include "ov090/code_02181b30_ov090.h"
+#include "main/code_020119e8.h"
 #include "ov090/code_0217db60_ov090.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
@@ -96,7 +97,7 @@ void UnkStruct_0218509c::func_ov090_02181d08() {
     v1[2].func_0201c080();
 }
 
-void UnkStruct_0218509c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0218509c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     mUnk_59e = 1;
 }
 
@@ -104,7 +105,7 @@ void UnkStruct_020a4820::func_ov090_02181d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (((UnkStruct_021284e8 *) v1)->mUnk_11c == 1) {
-        v2->func_v61((UnkStruct_02098c78 *) this, v1);
+        v2->func_v61(this, v1);
     }
 }
 
@@ -199,15 +200,15 @@ s32 UnkStruct_02185244::func_v0() {
     mUnk_6f0 = data_ov090_02184bf8[(v1 & 0x100) >> 8];
     UnkStruct_020030e8 *v4 = mUnk_3f4;
     mUnk_704 = v3;
-    v4[0].func_0201bd60((Unk0201a834A *) this, 0, 0, v3, 0, 0, 0, 0, 0);
+    v4[0].func_0201bd60(this, 0, 0, v3, 0, 0, 0, 0, 0);
     v4[0].mUnk_55 = 11;
     v4[0].mUnk_4e = 0x180;
     v4[0].mUnk_4e = v4[0].mUnk_4e | 0xc00;
-    v4[1].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
+    v4[1].func_0201bd60(this, 0, 0, 0, 0xb509, 0, -0x2000, 0, 0);
     v4[1].mUnk_55 = 11;
     v4[1].mUnk_4e = 0x100;
     v4[1].mUnk_4e = v4[1].mUnk_4e | 0x800;
-    v4[2].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
+    v4[2].func_0201bd60(this, 0, 0, 0, 0, -0xb509, 0x2000, 0, 0);
     v4[2].mUnk_55 = 11;
     v4[2].mUnk_4e = 0x80;
     v4[2].mUnk_4e = v4[2].mUnk_4e | 0x400;
@@ -332,7 +333,7 @@ BOOL UnkStruct_02185244::func_ov090_02182840() {
     s8 v1 = mUnk_70c;
     if (v1 == 0) {
         mUnk_70c = v1 + 1;
-        func_02012398(0x12d, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x12d, &mUnk_5c);
     } else if (v1 == -1) {
         mUnk_708 = 0;
         mUnk_70d = 16;
@@ -411,7 +412,7 @@ BOOL UnkStruct_02185244::func_ov090_02182a90() {
     s8 v1 = mUnk_70c;
     if (v1 == 0) {
         mUnk_70c = v1 + 1;
-        func_02012398(0x12e, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x12e, &mUnk_5c);
     } else if (v1 == -1) {
         mUnk_708 = -0x8000;
         mUnk_70d = 16;

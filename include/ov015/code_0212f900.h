@@ -23,7 +23,7 @@ class UnkStruct_0213473c;
 
 typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213473c : public UnkStruct_020986e0 {
 public:
@@ -40,7 +40,7 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v44();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov015_0212fea8();
     void func_ov015_0212ff68(NNSG3dSbcCallBackFunc a);
     void func_ov015_021300f8(void *a);

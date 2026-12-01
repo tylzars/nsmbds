@@ -121,11 +121,11 @@ u32 UnkStruct_020a6c28::func_ov000_020a91dc(s32 a, s32 b, s32 c, s32 d) {
 
 u32 UnkStruct_020a6c28::func_ov000_020a917c() {
     u32 r;
-    UnkStruct_020a6c28 *p = (UnkStruct_020a6c28 *) this;
+    UnkStruct_020a6c28 *p = this;
 
     r = 0;
     p->mUnk_b1 = -1;
-    r |= func_01fff93c((Unk01fff93c *) this, 0);
+    r |= func_01fff93c(0);
     if (p->mUnk_24 != 0) {
         if (p->mUnk_24->func_0201d834(r, 0, 0)) {
             r |= 0x400;
@@ -137,9 +137,9 @@ u32 UnkStruct_020a6c28::func_ov000_020a917c() {
 
 // non-matching: no orr r0, r0, #0 after the func_01ffe778 call; size 0x1c vs 0x20
 u32 UnkStruct_020a6c28::func_ov000_020a915c(s32 *a, u32 b) {
-    UnkStruct_020a6c28 *p = (UnkStruct_020a6c28 *) this;
+    UnkStruct_020a6c28 *p = this;
 
-    func_01ffe778((Unk01ffe778 *) this, (u32 *) a, b);
+    func_01ffe778((u32 *) a, b);
     p->mUnk_64.mUnk_04 = p->mUnk_18->x;
 }
 
@@ -152,14 +152,14 @@ u32 UnkStruct_020a6c28::func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_020
     func_ov000_020aafc0(a, b, c, d, e, f, 0);
     mUnk_b1 = -1;
     r = 0;
-    r |= func_01fff93c((Unk01fff93c *) this, 0);
+    r |= func_01fff93c(0);
     if (mUnk_24 != 0) {
         if (mUnk_24->func_0201d834(r, 0, 0)) {
             mUnk_7c |= 0x400;
         }
     }
     func_ov000_020aa990(0);
-    func_01ffe778((Unk01ffe778 *) this, 0, 0);
+    func_01ffe778(0, 0);
     return mUnk_7c;
 }
 
@@ -326,10 +326,10 @@ u32 UnkStruct_020a6c28::func_ov000_020a8c70() {
 
     mUnk_b0 &= ~1;
     v = mUnk_08->mUnk_00 & ~0x7c00000;
-    r = func_01ffe8e0((Unk01ffe8e0 *) this, v, 0);
+    r = func_01ffe8e0(v, 0);
     if (r == 0) {
         mUnk_a9 = 10;
-        r = func_01fff290((Unk01ffeff4 *) this, 0, 0, v);
+        r = func_01fff290(0, 0, v);
     }
     mUnk_7c &= 0x6fffe0bf;
     mUnk_7c |= r;
@@ -514,7 +514,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a8680() {
 
     mUnk_b0 &= ~8;
     mUnk_18->x += 0x1000;
-    r = func_01ffe0e4((Unk01ffe0e4 *) this, 0, 0, mUnk_10->mUnk_00 & ~0x7c00000, 0, 0);
+    r = func_01ffe0e4(0, 0, mUnk_10->mUnk_00 & ~0x7c00000, 0, 0);
     mUnk_7c &= ~0x80000003;
     mUnk_7c |= r;
     if (r != 0) {
@@ -595,7 +595,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a83ac() {
 
     mUnk_b0 &= ~4;
     mUnk_18->x -= 0x1000;
-    r = func_01ffe0e4((Unk01ffe0e4 *) this, 0, 0, mUnk_10->mUnk_00 & ~0x7c00000, 1, 1);
+    r = func_01ffe0e4(0, 0, mUnk_10->mUnk_00 & ~0x7c00000, 1, 1);
     mUnk_7c &= ~0x80000003;
     mUnk_7c |= r;
     if (r != 0) {

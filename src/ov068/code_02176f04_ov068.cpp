@@ -30,7 +30,7 @@ BOOL UnkStruct_02179194::func_ov068_02176f04(s32 a) {
         func_ov000_0209c85c();
         UnkStruct_021284e8 *v4 = func_ov000_020a069c(&v2.mUnk_04, &v2.mUnk_08);
         mUnk_1d0.func_ov000_020aa990(0);
-        func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0);
+        mUnk_1d0.func_01ffe778(0, 0);
         if ((mUnk_1d0.mUnk_7c & 0xe000) != 0) {
             mUnk_57e = 1;
             mUnk_cc.y = 0;

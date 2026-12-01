@@ -1,4 +1,5 @@
 #include "ov046/code_02146c60_ov046.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a0500.h"
 #include "main/code_02013c00.h"
@@ -79,14 +80,14 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_02146e94() {
     mUnk_570 = 0;
     mUnk_574 = 0x10000;
     mUnk_578 = 0x10000;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov046_02148438, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov046_02148438, 0);
     mUnk_120.mUnk_14.mUnk_00 = mUnk_56c;
     mUnk_120.mUnk_14.mUnk_04 = mUnk_570;
     mUnk_120.mUnk_14.mUnk_08 = mUnk_574;
     mUnk_120.mUnk_14.mUnk_0c = mUnk_578;
     mUnk_120.mUnk_aa = 1;
     mUnk_120.func_ov000_020a46bc();
-    mUnk_4bc.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov046_0214841c, 0);
+    mUnk_4bc.func_ov000_020a47a0(this, &data_ov046_0214841c, 0);
     mUnk_4bc.func_ov000_020a46bc();
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_4a0.mUnk_04 = 0;
@@ -135,11 +136,11 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_021470c8() {
     if (v1 == 0) {
         mUnk_5e1 = v1 + 1;
         mUnk_5ce = 0x40;
-        func_02012398(0x99, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x99, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            func_02012398(0x94, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x94, &mUnk_5c);
         }
         mUnk_5bc = v2;
         mUnk_5c4 -= 0x200;
@@ -196,10 +197,10 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_02147278() {
     } else {
         v2 = (mUnk_3f4.mUnk_90.mUnk_04 + 0x1000) & -0x1000;
         if (v2 == 0x10000 && mUnk_5bc != v2) {
-            func_02012398(0x93, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x93, &mUnk_5c);
         }
         if (v2 == 0x2a000 && mUnk_5bc != v2) {
-            func_02012398(0x94, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x94, &mUnk_5c);
         }
         mUnk_5bc = v2;
         if (v2 == 0x21000 && mUnk_5d8 == 0) {

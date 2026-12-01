@@ -1,4 +1,5 @@
 #include "ov082/code_0217a574_ov082.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_0200aed8.h"
@@ -161,9 +162,9 @@ BOOL UnkStruct_0217babc::func_ov082_0217ada8(UnkStruct_020986e0 *a) {
     return FALSE;
 }
 
-void UnkStruct_0217babc::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    u8 v1 = ((u32) a->mUnk_30.z & 0x80000000) >> 31;
-    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+void UnkStruct_0217babc::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+    u8 v1 = ((u32) a->mUnk_3c[0] & 0x80000000) >> 31;
+    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0);
     switch (v2) {
         case 1:
             mUnk_11e = b->mUnk_11e;
@@ -207,7 +208,7 @@ s32 UnkStruct_0217babc::func_v0() {
     mUnk_34c = 0x6f;
     ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, &data_ov082_0217b8d8, &data_ov082_0217b8cc, &data_ov082_0217b8e4, 0);
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov082_0217b8f0, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov082_0217b8f0, 0);
     mUnk_120.func_ov000_020a46bc();
     func_ov082_0217b740(data_ov082_0217ba88);
     return TRUE;
@@ -261,7 +262,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b100() {
                 ((UnkStruct_020986e0 *) v3)->mUnk_cc.x = data_ov082_0217b8b8[mUnk_2bd];
                 ((UnkStruct_020986e0 *) v3)->mUnk_cc.y = 0;
                 ((UnkStruct_020986e0 *) v3)->mUnk_cc.z = 0;
-                func_02012398(0xb4, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xb4, &mUnk_5c);
             }
         }
     }
@@ -298,7 +299,7 @@ BOOL UnkStruct_0217babc::func_ov082_0217b38c() {
     s8 v1 = mUnk_59c;
     if (v1 == 0) {
         mUnk_3f4.func_02019440(1, 0x40000000, 0x800, 0);
-        func_02012398(0xb3, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0xb3, &mUnk_5c);
         mUnk_59b = 1;
         mUnk_55c.x = mUnk_53c.x;
         mUnk_55c.y = mUnk_53c.y;

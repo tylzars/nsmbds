@@ -1,8 +1,9 @@
 #include "ov008/code_020e0634.h"
+#include "main/code_020119e8.h"
 
 void UnkStruct_020e0590::func_ov008_020e0634() {
     if (data_ov008_020f1464 == 0 && mUnk_90.func_0201fd1c(0x2d) == 0 && mUnk_90.func_0201fd1c(10) != 0) {
-        func_02012398(0x16d, (Unk02012038 *) &mUnk_e4);
+        func_02012398(0x16d, &mUnk_e4);
     }
     if (mUnk_f8 == 1 && (u16) (mUnk_90.mUnk_04 >> 12) == 0 && mUnk_e4.x >= 0x80000) {
         data_ov008_020f146c = 0;

@@ -1,4 +1,5 @@
 #include "ov056/code_02173bd8_ov056.h"
+#include "main/code_020119e8.h"
 #include "ov056/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
@@ -87,8 +88,8 @@ s32 UnkStruct_02173e1c::func_v0() {
     mUnk_610.mUnk_08 = 0x8000;
     mUnk_610.mUnk_0c = 0;
     ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &mUnk_610, 0, 0, 0);
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov056_021752f4, 0);
-    mUnk_4bc.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov056_02175310, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov056_021752f4, 0);
+    mUnk_4bc.func_ov000_020a47a0(this, &data_ov056_02175310, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4bc.func_ov000_020a46bc();
     mUnk_56c = 0;
@@ -216,8 +217,8 @@ BOOL UnkStruct_02173e1c::func_ov056_021744ec() {
                 mUnk_68e = 0x2d;
                 func_ov056_0217514c(&data_ov056_0217596c);
                 func_ov010_020f982c(3, mUnk_2be);
-                func_02012398(0x8a, (Unk02012038 *) &mUnk_5c);
-                func_ov056_02174de4(*(s8 *) (func_020205ec() + 0x11e));
+                func_02012398(0x8a, &mUnk_5c);
+                func_ov056_02174de4(func_020205ec()->mUnk_11e);
             } else {
                 mUnk_692 = 0;
                 func_ov056_0217514c(&data_ov056_0217595c);
@@ -492,7 +493,7 @@ void UnkStruct_02173e1c::func_ov056_02174e90() {
     v2.y = 0x1000;
     v2.z = 0x1000;
     func_ov010_020e69a4(2, &v1, 0, mUnk_2bd, (s32) &v2);
-    func_02012398(0x135, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x135, &mUnk_5c);
 }
 
 void UnkStruct_02173e1c::func_v51() {
@@ -530,11 +531,11 @@ void UnkStruct_02173e1c::func_v49() {
     mUnk_4bc.func_ov000_020a4658();
 }
 
-void UnkStruct_02173e1c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02173e1c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mUnk_340 == 2) {
         return;
     }
-    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;

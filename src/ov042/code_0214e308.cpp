@@ -1,4 +1,5 @@
 #include "ov042/code_0214e308.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020986e0.h"
 #include "code_01ffe660.h"
@@ -115,7 +116,7 @@ void UnkStruct_021526e0::func_v62(s32 a, s32 b, s32 c, u8 d) {
 }
 
 s32 UnkStruct_021526e0::func_v41() {
-    func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x70, &mUnk_5c);
     s32 s = mUnk_340;
     if (s != 0) {
         if (s == 9) {
@@ -238,7 +239,7 @@ s32 UnkStruct_021526e0::func_v9() {
     return 1;
 }
 
-void UnkStruct_021526e0::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_021526e0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mUnk_627 != 0) {
         return;
     }
@@ -250,7 +251,7 @@ void UnkStruct_021526e0::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
     u32 u = (*(u32 *) ((u8 *) a + 0x3c) & 0x80000000) >> 31;
     u8 r5 = u;
     s32 r4 = *(s32 *) ((u8 *) a + 0x64);
-    if (func_ov011_0212bba4((UnkStruct_020986e0 *) b) == 1) {
+    if (func_ov011_0212bba4(b) == 1) {
         if ((r5 == 0 && b->mUnk_b4 > 0) || (r5 != 0 && b->mUnk_b4 < 0)) {
             b->mUnk_b4 = 0;
         }

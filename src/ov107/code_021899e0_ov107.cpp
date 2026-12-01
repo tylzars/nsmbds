@@ -1,4 +1,5 @@
 #include "ov107/code_021899e0_ov107.h"
+#include "main/code_020a0edc.h"
 #include "ov107/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -57,7 +58,7 @@ s32 UnkStruct_0218a710::func_ov107_02189d84() {
     s16 v7;
     if (v1 != NULL) {
         for (; v1 != NULL; v1 = v1->mUnk_04) {
-            s32 v5 = ((Unk02189d84A *) v1->mUnk_00)->mUnk_11e;
+            s32 v5 = v1->mUnk_00->mUnk_11e;
             if ((u32) v5 < 2) {
                 if (v1->mUnk_10 > v2) {
                     v2 = v1->mUnk_10;
@@ -132,7 +133,7 @@ s32 UnkStruct_0218a710::func_ov107_02189fe4() {
     s32 v3 = 0;
     if (v1 != NULL) {
         for (; v1 != NULL; v1 = v1->mUnk_04) {
-            if ((u32) ((Unk02189d84A *) v1->mUnk_00)->mUnk_11e < 2) {
+            if ((u32) v1->mUnk_00->mUnk_11e < 2) {
                 v3++;
                 if (v1->mUnk_10 > v2) {
                     v2 = v1->mUnk_10;
@@ -276,7 +277,7 @@ s32 UnkStruct_0218a710::func_v0() {
             v6 = 0;
         }
     }
-    mUnk_6b4.func_02019fb0((Unk02019d20 *) this, mUnk_724, mUnk_728, mUnk_72c, 0, 0, 0, 0, NULL, 1, v6);
+    mUnk_6b4.func_02019fb0(this, mUnk_724, mUnk_728, mUnk_72c, 0, 0, 0, 0, NULL, 1, v6);
     mUnk_6b4.func_0201a448();
     mUnk_730 = 0;
     UnkStruct_020030d8 v7;

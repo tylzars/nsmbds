@@ -32,7 +32,7 @@ struct Unk021799c0A {
     /* e3 */ u8 pad_e3;
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_ov080_021799c0 : public UnkStruct_020cee34 {
 public:
@@ -49,7 +49,7 @@ public:
     virtual void func_v46();
     virtual void func_v49();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     void func_ov080_02179fe0(NNSG3dSbcCallBackFunc a);
     void func_ov080_0217a068(void *a);
@@ -140,7 +140,7 @@ public:
     /* 413 */ s8 mUnk_413;
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0217bff0 : public UnkStruct_020cee34 {
 public:
@@ -152,7 +152,7 @@ public:
     virtual void func_v43();
     virtual void func_v49();
     virtual void func_v50();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov080_0217c2bc();
     BOOL func_ov080_0217c32c();
     BOOL func_ov080_0217c450();

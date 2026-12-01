@@ -128,15 +128,8 @@ typedef struct Unk020b4a14 {
 } Unk020b4a14;
 extern Unk020b4a14 data_ov127_020b4a14;
 
-typedef struct Unk020ca8b8 {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 pad_6c[0x64];
-    /* d0 */ s32 mUnk_d0;
-} Unk020ca8b8;
-extern Unk020ca8b8 *data_ov000_020ca8b8;
+class UnkStruct_020a0edc;
+extern UnkStruct_020a0edc *data_ov000_020ca8b8;
 
 
 typedef struct Unk020cabec {

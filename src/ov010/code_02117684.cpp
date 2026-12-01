@@ -28,7 +28,7 @@ BOOL UnkStruct_021284e8::func_ov010_02117684(s32 b) {
                 break;
         }
     }
-    if (func_01ffe778((Unk01ffe778 *) &mUnk_1d0, (u32 *) &mUnk_b4, 0) != 0) {
+    if (mUnk_1d0.func_01ffe778((u32 *) &mUnk_b4, 0) != 0) {
         mUnk_ae4 = 0x1000;
         mUnk_b4 = 0;
         mUnk_b8 = 0;

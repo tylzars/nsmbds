@@ -17,11 +17,6 @@ class UnkStruct_0218a710;
 
 typedef s32 (UnkStruct_0218a710::*Unk021899e0Fn)();
 
-struct Unk02189d84A {
-    /* 000 */ u8 pad_000[0x11e];
-    /* 11e */ s8 mUnk_11e;
-};
-
 struct Unk0218a3b0A {
     /* 00 */ u32 mUnk_00 : 4;
     /* 04 */ u32 mUnk_04 : 4;

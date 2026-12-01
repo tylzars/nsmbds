@@ -24,7 +24,7 @@ public:
     /* 4e4 */ u8 pad_4e4[0x10];
 };
 
-BOOL func_ov013_02138388(UnkStruct_021388a8 *a, Unk02099b6c *b, s32 c);
+BOOL func_ov013_02138388(UnkStruct_021388a8 *a, UnkStruct_020a4820 *b, s32 c);
 BOOL func_ov013_02138724();
 BOOL func_ov013_0213875c();
 BOOL func_ov013_021387f4();

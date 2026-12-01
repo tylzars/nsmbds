@@ -9,7 +9,7 @@ static inline BOOL func_ov046_02148178_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
 }
 
-void UnkStruct_ov046_02146c60::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_ov046_02146c60::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (mUnk_5da != 0) {
         return;
     }

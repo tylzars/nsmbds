@@ -105,7 +105,7 @@ void UnkStruct_021284e8::func_ov010_0211f020() {
 
 void UnkStruct_021284e8::func_ov010_0211f048() {
     for (s32 v1 = 0; v1 < 2; v1++) {
-        UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) data_0208b35c[v1];
+        UnkStruct_021284e8 *v2 = data_0208b35c[v1];
         if (v2 != 0 && mUnk_11e != v2->mUnk_11e) {
             v2->func_ov010_0211f090();
         }

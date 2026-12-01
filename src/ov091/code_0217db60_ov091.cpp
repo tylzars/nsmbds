@@ -93,7 +93,7 @@ void UnkStruct_0217e228::func_ov091_0217dec8() {
     UnkStruct_020030a4 *v2 = v1 + 32;
     s32 v3 = 0;
     do {
-        v1->func_0201b918((Unk0201a834A *) this, v3, 0, v3 + 0x8000, 0);
+        v1->func_0201b918(this, v3, 0, v3 + 0x8000, 0);
         v1->mUnk_4e |= 1;
         v1->func_0201c080();
         v1++;

@@ -14,7 +14,7 @@ struct Unk0216d030A {
     /* 0c */ s32 mUnk_0c;
 };
 
-class UnkStruct_0216d030 : public UnkStruct_02123dc4 {
+class UnkStruct_0216d030 : public UnkStruct_020ce83c {
 public:
     UnkStruct_0216d030() {
     }
@@ -58,7 +58,7 @@ public:
 class UnkStruct_0216d168;
 typedef BOOL (UnkStruct_0216d168::*Unk0216d168Fn)();
 
-class UnkStruct_0216d168 : public UnkStruct_02123dc4 {
+class UnkStruct_0216d168 : public UnkStruct_020ce83c {
 public:
     UnkStruct_0216d168() {
     }
@@ -76,7 +76,7 @@ public:
     virtual void func_v56();
     virtual void func_v57();
     virtual void func_v67();
-    virtual BOOL func_v68();
+    virtual void func_v68();
     void func_ov054_02155390(NNSG3dSbcCallBackFunc a);
     void func_ov054_0215545c(void *a);
     BOOL func_ov054_02155520();
@@ -86,7 +86,7 @@ public:
     BOOL func_ov054_02155be0();
     void func_ov054_02155ca4();
     BOOL func_ov054_02155cec(Unk0216d168Fn *a);
-    BOOL func_ov054_02155e10(UnkStruct_02098c78 *a, UnkStruct_021284e8 *b);
+    BOOL func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b);
     BOOL func_ov054_02155e80();
 
     /* 4a0 */ Unk0216d168Fn *mUnk_4a0;

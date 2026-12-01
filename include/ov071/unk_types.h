@@ -36,7 +36,7 @@ class UnkStruct_02178264;
 
 typedef BOOL (UnkStruct_02178264::*Unk02178264Fn)(s32);
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_02178264 : public UnkStruct_020986e0 {
 public:
@@ -46,7 +46,7 @@ public:
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02177cb0(s32 a);
     BOOL func_ov071_02177d48(s32 a);
     void func_ov071_02177e0c(s32 a);
@@ -69,7 +69,7 @@ class UnkStruct_02179894;
 
 typedef BOOL (UnkStruct_02179894::*Unk02179894Fn)(s32);
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_02179894 : public UnkStruct_020986e0 {
 public:
@@ -83,9 +83,9 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v49();
-    virtual BOOL func_v59(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02178824(s32 a);
     BOOL func_ov071_0217892c(s32 a);
     void func_ov071_02178534();
@@ -112,7 +112,7 @@ class UnkStruct_02179398;
 
 typedef BOOL (UnkStruct_02179398::*Unk02179398Fn)();
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_02179398 : public UnkStruct_020cee34 {
 public:
@@ -121,7 +121,7 @@ public:
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02175cc4();
     BOOL func_ov071_02176184();
     BOOL func_ov071_02176298();

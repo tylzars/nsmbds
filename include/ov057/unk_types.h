@@ -141,7 +141,7 @@ struct Unk02175764A {
 class UnkStruct_02175764;
 typedef BOOL (UnkStruct_02175764::*Unk02175764Fn)(s32);
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_02175764 : public UnkStruct_020986e0 {
 public:
@@ -154,7 +154,7 @@ public:
     virtual void func_v44();
     virtual void func_v46();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov057_0217416c(s32 a);
     BOOL func_ov057_02174224(s32 a);
     BOOL func_ov057_0217430c(s32 a);

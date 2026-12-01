@@ -1,4 +1,5 @@
 #include "ov010/code_020d84ec.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -27,7 +28,7 @@ void UnkStruct_ov010_02125228::func_v72(UnkStruct_020986e0 *a) {
     func_02020354(a->mUnk_11e);
     UnkStruct_02039208 *v3 = &v1;
     VEC_Add((Vec3 *) ((u8 *) v3 + 4), (Vec3 *) ((u8 *) v2 + 4), (Vec3 *) ((u8 *) v3 + 4));
-    func_02012398(0x70, (Unk02012038 *) &v1);
+    func_02012398(0x70, &v1);
     ((UnkStruct_020986e0 *) this)->func_ov000_02099884(1);
 }
 

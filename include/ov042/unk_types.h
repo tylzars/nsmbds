@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02018fb8.h"
 
@@ -46,19 +47,7 @@ typedef struct Unk02151ae0 {
 } Unk02151ae0;
 extern Unk02151ae0 data_ov042_02151ae0;
 
-typedef struct Unk02151afc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
-} Unk02151afc;
-extern Unk02151afc data_ov042_02151afc;
+extern Unk020a47a0 data_ov042_02151afc;
 extern s16 data_ov042_02151a78[];
 struct Unk02151a7c {
     s16 mUnk_00[2];
@@ -109,7 +98,7 @@ public:
 class UnkStruct_021526e0;
 typedef BOOL (UnkStruct_021526e0::*Unk021526e0Fn)();
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_021526e0 : public UnkStruct_020986e0 {
 public:
@@ -140,8 +129,8 @@ public:
     virtual void func_v46();
     virtual void func_v47();
     virtual void func_v50();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov042_0214e4d8(UnkStruct_020986e0 *a);
     BOOL func_ov042_02151548(Unk021526e0Fn a);
@@ -162,16 +151,7 @@ public:
     /* 52c */ UnkStruct_02019948 mUnk_52c;
     /* 5bc */ Unk021526e0Fn mUnk_5bc;
     /* 5c4 */ Unk021526e0Fn mUnk_5c4;
-    /* 5cc */ s32 mUnk_5cc;
-    /* 5d0 */ s32 mUnk_5d0;
-    /* 5d4 */ s32 mUnk_5d4;
-    /* 5d8 */ s32 mUnk_5d8;
-    /* 5dc */ u8 mUnk_5dc;
-    /* 5dd */ u8 mUnk_5dd;
-    /* 5de */ u16 mUnk_5de;
-    /* 5e0 */ u16 mUnk_5e0;
-    /* 5e2 */ u16 mUnk_5e2;
-    /* 5e4 */ s32 mUnk_5e4;
+    /* 5cc */ Unk020a47a0 mUnk_5cc;
     /* 5e8 */ s32 mUnk_5e8;
     /* 5ec */ s32 mUnk_5ec;
     /* 5f0 */ s32 mUnk_5f0;

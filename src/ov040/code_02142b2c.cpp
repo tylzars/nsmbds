@@ -1,4 +1,5 @@
 #include "ov040/code_02142b2c.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -19,7 +20,7 @@ void UnkStruct_02146734::func_ov040_02142bd0(u32 a) {
     v1.x += 0x8000;
     v1.y -= 0x8000;
     func_02022220(v1);
-    func_02012398(0x177, (Unk02012038 *) &v1);
+    func_02012398(0x177, &v1);
     mUnk_4f8.y += 0x10000;
     mUnk_52e = mUnk_52e + 1;
     mUnk_52c = 8;
@@ -39,7 +40,7 @@ void UnkStruct_02146734::func_ov040_02142cb0(u32 a, UnkStruct_02039208 *b, BOOL 
         v1.x += 0x18000;
         v1.y -= 0x8000;
         func_02022220(v1);
-        func_02012398(0x177, (Unk02012038 *) &v1);
+        func_02012398(0x177, &v1);
     }
     if (mUnk_524 == 0 || mUnk_524 == 4) {
         if (mUnk_52e >= a) {
@@ -62,7 +63,7 @@ void UnkStruct_02146734::func_ov040_02142e28(u32 a, BOOL b) {
         v1.x += 0x8000;
         v1.y -= 0x8000;
         func_02022220(v1);
-        func_02012398(0x177, (Unk02012038 *) &v1);
+        func_02012398(0x177, &v1);
     }
     mUnk_4f8.y += 0x10000;
     mUnk_52e = mUnk_52e + 1;
@@ -100,7 +101,7 @@ BOOL UnkStruct_02146734::func_ov040_02142f74() {
         switch (mUnk_53b) {
         case 0:
             if (mUnk_3f4.mUnk_90.func_0201fe34() != 0) {
-                func_02012398(0x195, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x195, &mUnk_5c);
                 mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
                 mUnk_53b = 1;
                 mUnk_cc.x = 0x3000;
@@ -152,7 +153,7 @@ BOOL UnkStruct_02146734::func_ov040_02143190() {
                 mUnk_cc.x = 0x1c00;
                 mUnk_cc.y = 0x6000;
                 mUnk_532 = mUnk_532 + 1;
-                func_02012398(0x195, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x195, &mUnk_5c);
                 mUnk_3f4.func_02019440(4, 0x40000000, 0x800, 0);
                 mUnk_53b = 1;
             }
@@ -171,7 +172,7 @@ BOOL UnkStruct_02146734::func_ov040_02143190() {
             if (mUnk_1d0.func_ov000_020a917c() != 0) {
                 mUnk_cc.x = 0;
                 mUnk_cc.y = 0;
-                func_02012398(55, (Unk02012038 *) &mUnk_5c);
+                func_02012398(55, &mUnk_5c);
             }
             switch (mUnk_532) {
             case 0:
@@ -232,7 +233,7 @@ BOOL UnkStruct_02146734::func_ov040_02143488() {
         }
         mUnk_536 = mUnk_536 - 1;
         if (mUnk_536 == 0) {
-            func_02012398(0x193, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x193, &mUnk_5c);
         }
     }
     return TRUE;

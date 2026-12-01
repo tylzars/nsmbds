@@ -1,4 +1,5 @@
 #include "ov015/code_021327a0.h"
+#include "main/code_020119e8.h"
 
 void UnkStruct_0213473c::func_ov015_021327a0() {
     mUnk_cc.x = 0;
@@ -133,10 +134,10 @@ BOOL UnkStruct_0213473c::func_ov015_02132c88() {
         if (func_020129b0() != 0) {
             s32 t = mUnk_3f4.mUnk_90.mUnk_04 >> 12;
             if ((u16) t == 0 && mUnk_69c == 0) {
-                func_02012398(0xbb, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbb, &mUnk_5c);
                 mUnk_69c = 1;
             } else if ((u16) t == 0x42 && mUnk_69c == 1) {
-                func_02012398(0xbc, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbc, &mUnk_5c);
                 mUnk_69c = 0;
             }
             if ((mUnk_334 & data_0208af3c) != 0) {
@@ -146,10 +147,10 @@ BOOL UnkStruct_0213473c::func_ov015_02132c88() {
         } else {
             s32 t = mUnk_3f4.mUnk_90.mUnk_04 >> 12;
             if ((u16) t == 0 && mUnk_69c == 0) {
-                func_02012398(0xbb, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbb, &mUnk_5c);
                 mUnk_69c = 1;
             } else if ((u16) t == 0x42 && mUnk_69c == 1) {
-                func_02012398(0xbc, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbc, &mUnk_5c);
                 mUnk_69c = 0;
             }
             if ((mUnk_334 & data_0208af3c) != 0) {

@@ -39,6 +39,7 @@ extern u32 data_0203aeb4[][2];
 extern u8 data_02037450[];
 
 extern "C" {
+BOOL func_02012398(u32 a, UnkStruct_02039208 *b);
 }
 
 s32 func_ov000_020ad01c(s32 a, s32 b);

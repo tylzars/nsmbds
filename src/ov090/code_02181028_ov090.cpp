@@ -66,17 +66,17 @@ s32 UnkStruct_0218509c::func_v0() {
     s32 v10 = v8 + 0x6000;
     mUnk_594 = v10;
     UnkStruct_020030e8 *v11 = mUnk_3f4;
-    v11[0].func_0201bd60((Unk0201a834A *) this, 0, v9, v9 + 0x21000, v10, -v10, 0, 0, 0);
+    v11[0].func_0201bd60(this, 0, v9, v9 + 0x21000, v10, -v10, 0, 0, 0);
     v11[0].mUnk_55 = 11;
     v11[0].mUnk_4e = 0x180;
     v11[0].mUnk_51 = 1;
     v11[0].mUnk_4e = v11[0].mUnk_4e | 0xc00;
-    v11[1].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0x1138c, 0, -0x12e4, 0, 0);
+    v11[1].func_0201bd60(this, 0, 0, 0, 0x1138c, 0, -0x12e4, 0, 0);
     v11[1].mUnk_55 = 11;
     v11[1].mUnk_4e = 0x100;
     v11[1].mUnk_51 = 1;
     v11[1].mUnk_4e = v11[1].mUnk_4e | 0x800;
-    v11[2].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, -0x1138c, 0x12e4, 0, 0);
+    v11[2].func_0201bd60(this, 0, 0, 0, 0, -0x1138c, 0x12e4, 0, 0);
     v11[2].mUnk_55 = 11;
     v11[2].mUnk_4e = 0x80;
     v11[2].mUnk_51 = 1;
@@ -87,7 +87,7 @@ s32 UnkStruct_0218509c::func_v0() {
     }
     mUnk_544.func_ov090_0217ef24(v6 > v5 ? v6 : v5, v4 << 16, v7);
     mUnk_598 = 0;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov090_02184bdc, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov090_02184bdc, 0);
     if (v6 > (v4 << 16)) {
         mUnk_120.mUnk_14.mUnk_08 = v8 + 0x9000;
     } else {

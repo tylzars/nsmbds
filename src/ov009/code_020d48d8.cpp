@@ -1,4 +1,5 @@
 #include "ov009/code_020d48d8.h"
+#include "main/code_020119e8.h"
 #include "ov009/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -124,7 +125,7 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
         } else if (mUnk_128 >= 0x28) {
             mUnk_128 = 0;
             mUnk_120 = mUnk_120 | 1;
-            func_02012398(0x102, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x102, &mUnk_5c);
         }
     }
     if (mUnk_130->mUnk_004 != 6) {
@@ -149,7 +150,7 @@ void UnkStruct_020d5238::func_ov009_020d4f20() {
     mUnk_128 = 0;
     mUnk_122 = 0;
     mUnk_12c = 0x16000;
-    func_02012398(0x102, (Unk02012038 *) (&mUnk_5c));
+    func_02012398(0x102, &mUnk_5c);
   }
   else
   {
@@ -165,7 +166,7 @@ void UnkStruct_020d5238::func_ov009_020d4fbc() {
     mUnk_128 = 0;
     mUnk_12c = 0x7000;
     mUnk_122 = 0;
-    func_02012398(0x105, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x105, &mUnk_5c);
 }
 
 s32 UnkStruct_020d5238::func_v6() {
@@ -272,7 +273,7 @@ void UnkStruct_020d52d0::func_ov009_020d5424() {
 void UnkStruct_020d52d0::func_ov009_020d5480() {
     u32 v1 = ((u32) mUnk_120.mUnk_90.mUnk_04 << 4) >> 16;
     if (v1 == 3 || v1 == 13) {
-        func_02012398(0x104, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x104, &mUnk_5c);
     }
     mUnk_1dc = func_02022890(mUnk_1dc, 7, mUnk_5c, NULL, NULL, NULL, NULL);
     if (mUnk_5c.x <= 0x120000) {
@@ -309,7 +310,7 @@ void UnkStruct_020d52d0::func_ov009_020d5578() {
 void UnkStruct_020d52d0::func_ov009_020d55b0() {
     u16 v1 = data_ov009_020d98d4[mUnk_1e0];
     if (v1 == (u32) (mUnk_120.mUnk_90.mUnk_04 << 4) >> 16) {
-        func_02012398(0x104, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x104, &mUnk_5c);
         mUnk_1e0 = mUnk_1e0 + 1;
     }
     if (mUnk_120.mUnk_90.func_0201fe34() != 1) {
@@ -325,7 +326,7 @@ void UnkStruct_020d52d0::func_ov009_020d55b0() {
 void UnkStruct_020d52d0::func_ov009_020d5634() {
     u16 v1 = data_ov009_020d98e0[mUnk_1e0];
     if (v1 == (u32) (mUnk_120.mUnk_90.mUnk_04 << 4) >> 16) {
-        func_02012398(0x104, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x104, &mUnk_5c);
         if (mUnk_08 != 0 && mUnk_1e0 == 1) {
             func_02011e7c(0x6e, 0);
         }

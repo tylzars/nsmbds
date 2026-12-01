@@ -1,4 +1,5 @@
 #include "ov015/code_02134200.h"
+#include "main/code_020119e8.h"
 #include "ov015/code_0212f900.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
@@ -16,7 +17,7 @@ void UnkStruct_0213473c::func_ov015_02134200(s32 a) {
         }
         ((UnkStruct_020986e0 *) this)->func_ov000_0209ab90(data_ov015_02134524[c / 0x1e - 1], 0, 0x18000, 0);
     }
-    func_02012398(0xc0, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0xc0, &mUnk_5c);
     mUnk_120.func_ov000_020a4658();
     mUnk_610 = 0x10000;
     mUnk_4b8.func_0201c01c();

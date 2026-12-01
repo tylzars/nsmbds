@@ -1,4 +1,5 @@
 #include "ov059/code_02174160.h"
+#include "main/code_020119e8.h"
 #include "ov059/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -58,7 +59,7 @@ BOOL UnkStruct_021749a4::func_ov059_0217441c(s32 a) {
         mUnk_dc.y = 0x8000;
         mUnk_dc.z = 0;
         mUnk_bc = 0;
-        func_02012398(0x1c1, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1c1, &mUnk_5c);
     } else if (v1 != -1) {
         if (func_ov000_0209adb0(0) != 0) {
             return TRUE;

@@ -1,4 +1,5 @@
 #include "ov000/code_020b063c.h"
+#include "main/code_020119e8.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
@@ -159,7 +160,7 @@ void UnkStruct_020b063c::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
                 }
                 data_ov000_020cacb8[b] = i + 1;
                 data_ov000_020cacc4[b] = 0;
-                func_02012398(0x13d, (Unk02012038 *) 0);
+                func_02012398(0x13d, 0);
                 return;
             }
         }
@@ -167,7 +168,7 @@ void UnkStruct_020b063c::func_ov000_020b1194(Unk020b063cB *a, u8 b) {
             continue;
         }
         data_ov000_020cacc4[b]++;
-        func_02012398(0x13c, (Unk02012038 *) 0);
+        func_02012398(0x13c, 0);
         s->mUnk_10++;
     }
 }
@@ -439,7 +440,7 @@ void UnkStruct_020b063c::func_ov000_020b0714(s32 a) {
     o2.x = mUnk_a8d0;
     o2.y = -mUnk_a8d4;
     o2.z = 0;
-    func_02012398(0x8a, (Unk02012038 *) &o2);
+    func_02012398(0x8a, &o2);
 }
 
 // non-matching: `mla r2, r1, r2, ip` with the loaded values in r1 and the pointer in r3 for `ldrne r1, [r3]`,

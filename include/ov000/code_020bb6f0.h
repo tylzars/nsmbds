@@ -6,19 +6,12 @@
 #include "ov000/code_020bc67c.h"
 #include "code_02046644.h"
 
-struct Unk020bb6f0A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unk020bb6f0B {
     /* 000 */ u8 pad_000[0x2c];
     /* 02c */ s32 mUnk_2c;
 };
 
-extern Unk020bb6f0A data_ov000_020ca928[];
+extern UnkStruct_02039208 data_ov000_020ca928[];
 extern u8 data_ov000_020cacd0[];
 extern u8 data_ov000_020cac9c;
 extern u8 data_ov000_020cace0[];

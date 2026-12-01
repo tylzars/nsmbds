@@ -90,9 +90,9 @@ public:
     void func_v46();
     void func_v47();
     void func_v49();
-    void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov016_021332a4(UnkStruct_021284e8 *b);
-    void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov016_021333d4(s32 a);
 
     /* 4bc */ UnkStruct_02019948 mUnk_4bc;

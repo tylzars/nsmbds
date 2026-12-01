@@ -6,6 +6,9 @@
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/code_020e9620.h"
+#include "ov010/code_020f51f0.h"
+#include "ov010/code_020f3860.h"
+#include "ov010/code_020d9fe4.h"
 
 class UnkStruct_02126e40;
 
@@ -86,10 +89,3 @@ extern Unk0218ad74Fn data_ov106_0218ad48;
 extern Unk0218ad74FnA data_ov106_0218ad50;
 extern Unk0218ad74Fn data_ov106_0218ad58;
 
-void func_ov010_020f5f08(s32 a);
-void func_ov010_020f5ee0(void);
-void func_ov010_020f5eb4(void);
-void func_ov010_020f5d4c(Unk020daf10A *a);
-void func_ov010_020f5f90(UnkStruct_ov106_021899e0 *a, Unk020daf10A *b, u32 c, u32 d, u32 e);
-BOOL func_ov010_020e9a54(void);
-BOOL func_ov010_020daecc(void);

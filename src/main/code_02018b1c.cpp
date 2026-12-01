@@ -1,4 +1,5 @@
 #include "main/code_02018b1c.h"
+#include "ov052/code_021535a0.h"
 
 UnkStruct_02018f28::UnkStruct_02018f28() {
     mUnk_04 = 0;
@@ -127,9 +128,9 @@ BOOL UnkStruct_02018b68::func_02018b68(u32 *a, u32 b) {
 }
 
 void func_02018b40(void) {
-    func_02009190(data_02026ae4[_Z19func_ov052_02153a80v()], 0);
+    func_02009190(data_02026ae4[func_ov052_02153a80()], 0);
 }
 
 void func_02018b1c(void) {
-    func_020090f8(data_02026ae4[_Z19func_ov052_02153a80v()]);
+    func_020090f8(data_02026ae4[func_ov052_02153a80()]);
 }

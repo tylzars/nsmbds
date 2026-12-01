@@ -1,4 +1,5 @@
 #include "ov000/code_020bec0c.h"
+#include "ov052/code_021535a0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
@@ -184,7 +185,7 @@ void func_ov000_020bf150(s32 a) {
     }
 
     if (i == 5) {
-        if (data_02085a08 != 0 || _Z19func_ov052_02153a80v() == 4) {
+        if (data_02085a08 != 0 || func_ov052_02153a80() == 4) {
             i = 4;
         }
     }

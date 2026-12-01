@@ -1,4 +1,5 @@
 #include "ov012/code_02130e10.h"
+#include "main/code_020119e8.h"
 #include "ov010/unk_types.h"
 #include "ov000/code_020986e0.h"
 
@@ -49,7 +50,7 @@ s32 UnkStruct_02132378::func_v3() {
 
 // non-matching: the pool word at +0x104 is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs
 s32 UnkStruct_02132378::func_v9() {
-    if (func_ov012_02131100_inline(mUnk_3f4.mUnk_3a, 0)) {
+    if (func_ov012_02131100_inline(mUnk_42e, 0)) {
         return 1;
     }
     UnkStruct_02039208 a(mUnk_5c);
@@ -79,7 +80,7 @@ s32 UnkStruct_02132378::func_v0() {
     }
     mUnk_3f4.func_ov010_020db118(0);
     func_ov010_020db43c();
-    mUnk_430.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
+    mUnk_430.func_0201bd60(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_430.mUnk_4e = 4;
     u32 f = mUnk_08;
     mUnk_514 = 0;
@@ -247,7 +248,7 @@ BOOL UnkStruct_02131d04::func_ov012_02131944(s32 a) {
         } else if (s == 1) {
             if (data_ov012_02132548 != 0) {
                 mUnk_1dc = s + 1;
-                func_02012398(0x12b, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x12b, &mUnk_5c);
                 mUnk_1d8 = mUnk_1d8 + 0x2000;
             }
         } else {

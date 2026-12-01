@@ -1,4 +1,6 @@
 #include "ov010/code_020d8628.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 
 BOOL UnkStruct_ov010_02125228::func_v66() {
@@ -97,10 +99,10 @@ BOOL UnkStruct_ov010_02125228::func_v66() {
     } else if (mUnk_4c0 == 9) {
         mUnk_4e3 = (v1 >> 12) & 0xf;
         if (mUnk_4e3 >= 2) {
-            mUnk_4e3 = ((UnkStruct_020986e0 *) func_020205ec())->mUnk_11e;
+            mUnk_4e3 = func_020205ec()->mUnk_11e;
         }
         func_ov010_020d9dcc(&data_ov010_02129404);
-        func_02012398(0x16c, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x16c, &mUnk_5c);
         UnkStruct_ov010_02125228::func_v67();
     } else if (mUnk_4c0 == 10) {
         func_ov010_020d9dcc(&data_ov010_02129424);

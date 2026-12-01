@@ -24,7 +24,7 @@ class UnkStruct_0213d88c;
 
 typedef BOOL (UnkStruct_0213d88c::*Unk0213d88cFn)();
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213d88c : public UnkStruct_020986e0 {
 public:
@@ -40,8 +40,8 @@ public:
     virtual BOOL func_v23();
     virtual void func_v43();
     virtual void func_v49();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov026_0213c5e4(UnkStruct_020986e0 *a);
     BOOL func_ov026_0213ca74();
@@ -79,14 +79,14 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
     return *a == b;
 }
 
-void func_ov026_0213c030(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b);
+void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL func_ov026_0213ca30(void);
 
 extern s16 data_ov026_0213d780[];
 extern s16 data_ov026_0213d784[];
 extern s32 data_ov026_0213d788[];
 extern s32 data_ov026_0213d794[];
-extern s32 data_ov026_0213d7a0[];
+extern Unk020a47a0 data_ov026_0213d7a0;
 extern Unk0213d88cFn data_ov026_0213d7c0;
 extern Unk0213d88cFn data_ov026_0213d7c8;
 extern Unk0213d88cFn data_ov026_0213d7d0;

@@ -333,7 +333,7 @@ void UnkStruct_020b2408::func_ov000_020b2c58(Unk01fffe10B *b, s32 c, u32 d, s32 
         if (f == 0) {
             if (b->mUnk_1c == 0) {
                 b->mUnk_18 = 0x8000;
-                func_01fffd5c((Unk01fffe10 *) this, b, 0, 0, -16, 1);
+                func_01fffd5c(b, 0, 0, -16, 1);
                 f = b->mUnk_16 << 12;
             } else if (b->mUnk_1c == 1) {
                 f = data_ov000_020cad74[d];
@@ -355,14 +355,14 @@ void UnkStruct_020b2408::func_ov000_020b2c58(Unk01fffe10B *b, s32 c, u32 d, s32 
                 }
             }
             if (e != 0) {
-                while (func_01fffe10((Unk01fffe10 *) this, b) == 1) {
+                while (func_01fffe10(b) == 1) {
                     b->mUnk_16 += 1;
                 }
                 f = b->mUnk_16 << 12;
-            } else if (func_01fffe10((Unk01fffe10 *) this, b) != 0) {
+            } else if (func_01fffe10(b) != 0) {
                 f = data_ov000_020cad74[d];
             } else {
-                func_01fffd5c((Unk01fffe10 *) this, b, 0, 0, -16, 1);
+                func_01fffd5c(b, 0, 0, -16, 1);
                 f = b->mUnk_16 << 12;
             }
         }
@@ -406,7 +406,7 @@ void UnkStruct_020b2408::func_ov000_020b29ac(Unk01fffe10B *b, s32 c, u32 d, s32 
             f = mUnk_a8f4[d].mUnk_04;
             if (f == 0) {
                 b->mUnk_18 = 0x4000;
-                func_01fffd5c((Unk01fffe10 *) this, b, 0, 0, 16, -1);
+                func_01fffd5c(b, 0, 0, 16, -1);
                 b->mUnk_16 += 1;
                 f = b->mUnk_16 << 12;
             }
@@ -414,7 +414,7 @@ void UnkStruct_020b2408::func_ov000_020b29ac(Unk01fffe10B *b, s32 c, u32 d, s32 
             f = mUnk_57c[d];
         } else {
             b->mUnk_18 = 0x4000;
-            func_01fffd5c((Unk01fffe10 *) this, b, 0, 0, 16, -1);
+            func_01fffd5c(b, 0, 0, 16, -1);
             b->mUnk_16 += 1;
             f = b->mUnk_16 << 12;
         }
@@ -434,10 +434,10 @@ void UnkStruct_020b2408::func_ov000_020b29ac(Unk01fffe10B *b, s32 c, u32 d, s32 
                         mUnk_722c[d] &= ~0x4000;
                     }
                 }
-                if (func_01fffe10((Unk01fffe10 *) this, b) != 0) {
+                if (func_01fffe10(b) != 0) {
                     f = mUnk_57c[d];
                 } else {
-                    func_01fffd5c((Unk01fffe10 *) this, b, 0, 0, 16, -1);
+                    func_01fffd5c(b, 0, 0, 16, -1);
                     b->mUnk_16 += 1;
                     f = b->mUnk_16 << 12;
                 }

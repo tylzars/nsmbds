@@ -1,4 +1,5 @@
 #include "ov013/code_0213aef8.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
@@ -77,7 +78,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213aef8() {
         mUnk_4a8 = 1;
         mUnk_4aa = 2;
         mUnk_4a4 = *(u8 *) ((u8 *) this + 0x33c) - 1;
-        func_02012398(8, (Unk02012038 *) &mUnk_5c);
+        func_02012398(8, &mUnk_5c);
         mUnk_3f4.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, (void *) func_ov013_0213b2dc,
                                      (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);
         mUnk_4a0 = mUnk_4a0 + 1;

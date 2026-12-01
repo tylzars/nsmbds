@@ -98,15 +98,15 @@ s32 UnkStruct_02184eec::func_v0() {
     mUnk_6c4.y = mUnk_6c4.y + 0x32000;
     s32 v2 = (v1 << 16) + 0xe000;
     mUnk_6e0 = v2;
-    v3[0].func_0201bd60((Unk0201a834A *) this, 0, 0x32000, 0x3e000, v2, -v2, 0, 0, 0);
+    v3[0].func_0201bd60(this, 0, 0x32000, 0x3e000, v2, -v2, 0, 0, 0);
     v3[0].mUnk_4e = 0x180;
     v3[0].mUnk_50 = 1;
     v3[0].mUnk_4e = v3[0].mUnk_4e | 0xc00;
-    v3[1].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
+    v3[1].func_0201bd60(this, 0, 0, 0, 0x14330, 0, 0, 0, 0);
     v3[1].mUnk_4e = 0x100;
     v3[1].mUnk_50 = 1;
     v3[1].mUnk_4e = v3[1].mUnk_4e | 0x800;
-    v3[2].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
+    v3[2].func_0201bd60(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
     v3[2].mUnk_4e = 0x80;
     v3[2].mUnk_50 = 1;
     v3[2].mUnk_4e = v3[2].mUnk_4e | 0x400;

@@ -16,7 +16,7 @@ static inline BOOL func_ov010_02109614_inline3(UnkStruct_021284e8 *a) {
 // non-matching: y in r1 and the c->mUnk_7a9 temp in r0, not r0 and r1 (+0x2d0); both t in r1, not r0; g.mUnk_04 stored
 // before g.mUnk_08 with the rsb result and #12288 in r1 and r2, not #12288 in r1 stored first (+0x680, +0x73c,
 // +0x914); 64 words differ (first +0x2d0)
-void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
+void UnkStruct_020a4820::func_ov010_02109614(UnkStruct_020a4820 *b) {
     UnkStruct_021284e8 *c = (UnkStruct_021284e8 *) mUnk_04;
     UnkStruct_021284e8 *d = (UnkStruct_021284e8 *) b->mUnk_04;
     if (!func_ov010_02109614_inline1(d->mUnk_11c, 1)) {
@@ -28,7 +28,7 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
     if (!func_ov010_02109614_inline1(d->mUnk_11c, 1)) {
         return;
     }
-    if (b->mUnk_24 != 0) {
+    if (b->mUnk_14.mUnk_10 != 0) {
         return;
     }
     s32 e = mUnk_3c[0];
@@ -36,7 +36,7 @@ void Unk02099b6c::func_ov010_02109614(Unk02099b6c *b) {
     s32 j = mUnk_64[0];
     s32 k = b->mUnk_64[0];
     UnkStruct_020391e8 g;
-    UnkStruct_0209ae88 *w = &mUnk_30;
+    UnkStruct_020391e8 *w = &mUnk_30;
     UnkStruct_020391e8 h(*(UnkStruct_020391e8 *) w);
     UnkStruct_02039208 *l = &c->mUnk_5c;
     UnkStruct_02039208 *m = &d->mUnk_5c;

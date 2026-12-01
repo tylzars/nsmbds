@@ -1646,7 +1646,7 @@ void func_ov127_0209a2d8(void *a, s32 b, s32 c, void *d);
 extern void *data_ov129_0211d564[];
 extern void *data_ov129_0211d540;
 void func_ov127_02099fd0(void *a, s32 b, s32 c, void *d);
-void func_ov130_02122d28(void);
+s32 func_ov130_02122d28(void);
 BOOL func_ov130_02122d78(void);
 void func_ov130_02135230(void *a, s32 b);
 s32 func_ov130_02123200(s32 a);

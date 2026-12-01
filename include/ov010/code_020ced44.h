@@ -112,7 +112,7 @@ extern s32 data_ov010_02121438[2];
 extern s32 data_ov010_02121440[3];
 extern s32 data_ov010_0212144c[3];
 extern u16 data_ov010_02121458[10];
-extern s32 data_ov010_0212146c[7];
+extern Unk020a47a0 data_ov010_0212146c;
 extern s32 data_ov010_02121488[9];
 extern u8 data_ov010_02124020[40];
 extern Unk020cf544Fn data_ov010_02129348;

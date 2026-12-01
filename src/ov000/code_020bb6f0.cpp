@@ -121,11 +121,11 @@ u32 Unk020bbbdcA::func_ov000_020bb6f0() {
     func_ov000_020bc884();
     ((UnkStruct_020b063c *) this)->func_ov000_020b1f6c();
     for (i = 0; i < func_02046c34(); i++) {
-        Unk020bb6f0A *e = &data_ov000_020ca928[i];
+        UnkStruct_02039208 *e = &data_ov000_020ca928[i];
         UnkStruct_02039208 v;
-        v.x = e->mUnk_04;
-        v.y = e->mUnk_08;
-        v.z = e->mUnk_0c;
+        v.x = e->x;
+        v.y = e->y;
+        v.z = e->z;
         func_ov000_020bbbdc((Unk020bbbdcD *) &v, i, 1);
     }
     return 1;

@@ -1,4 +1,5 @@
 #include "ov000/code_020a3e04.h"
+#include "main/code_020a0edc.h"
 
 
 
@@ -319,7 +320,7 @@ void UnkStruct_020a4820::func_ov000_020a4808() {
     mUnk_a8 = 0;
 }
 
-void UnkStruct_020a4820::func_ov000_020a47a0(Unk020ca8b8 *b, Unk020a47a0 *c, u8 d) {
+void UnkStruct_020a4820::func_ov000_020a47a0(UnkStruct_020a0edc *b, Unk020a47a0 *c, u8 d) {
     mUnk_04 = b;
     mUnk_14.mUnk_00 = c->mUnk_00;
     mUnk_14.mUnk_04 = c->mUnk_04;
@@ -454,10 +455,10 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
 
 u16 UnkStruct_020a4820::func_ov000_020a445c(Unk02039208 *b, Unk020a47a0 *c, u8 d, s32 e) {
     func_ov000_020a47a0(data_ov000_020ca8b8, c, d);
-    Unk020ca8b8 *f = data_ov000_020ca8b8;
-    f->mUnk_60 = b->mUnk_04.x;
-    f->mUnk_64 = b->mUnk_04.y;
-    f->mUnk_68 = b->mUnk_04.z;
+    UnkStruct_020a0edc *f = data_ov000_020ca8b8;
+    f->mUnk_5c.x = b->mUnk_04.x;
+    f->mUnk_5c.y = b->mUnk_04.y;
+    f->mUnk_5c.z = b->mUnk_04.z;
     return func_ov000_020a44b0(e);
 }
 
@@ -468,8 +469,8 @@ void func_ov000_020a4434(void) {
 }
 
 BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Unk020ca8b8 *f = a->mUnk_04;
-    Unk020ca8b8 *g = b->mUnk_04;
+    UnkStruct_020a0edc *f = a->mUnk_04;
+    UnkStruct_020a0edc *g = b->mUnk_04;
     if (f == g) {
         return FALSE;
     }
@@ -478,10 +479,10 @@ BOOL func_ov000_020a4344(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020391e8 e;
     Unk020a47a0 *h = &a->mUnk_14;
     Unk020a47a0 *i = &b->mUnk_14;
-    c.mUnk_04 = h->mUnk_00 + f->mUnk_60;
-    c.mUnk_08 = h->mUnk_04 + f->mUnk_64;
-    d.mUnk_04 = i->mUnk_00 + g->mUnk_60;
-    d.mUnk_08 = i->mUnk_04 + g->mUnk_64;
+    c.mUnk_04 = h->mUnk_00 + f->mUnk_5c.x;
+    c.mUnk_08 = h->mUnk_04 + f->mUnk_5c.y;
+    d.mUnk_04 = i->mUnk_00 + g->mUnk_5c.x;
+    d.mUnk_08 = i->mUnk_04 + g->mUnk_5c.y;
     e.mUnk_04 = d.mUnk_04 - c.mUnk_04;
     e.mUnk_08 = d.mUnk_08 - c.mUnk_08;
     if (func_02045e10((Unk020391e8 *) &e) <= (h->mUnk_08 + h->mUnk_0c + i->mUnk_08 + i->mUnk_0c) / 2) {
@@ -521,15 +522,15 @@ BOOL func_ov000_020a4264(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 BOOL func_ov000_020a40a4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Unk020ca8b8 *c = a->mUnk_04;
-    Unk020ca8b8 *d = b->mUnk_04;
+    UnkStruct_020a0edc *c = a->mUnk_04;
+    UnkStruct_020a0edc *d = b->mUnk_04;
     if (c == d) {
         return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
-    s32 h = e->mUnk_00 + c->mUnk_60;
-    s32 g = f->mUnk_00 + d->mUnk_60;
+    s32 h = e->mUnk_00 + c->mUnk_5c.x;
+    s32 g = f->mUnk_00 + d->mUnk_5c.x;
     s32 i = h - g;
     if (i < 0) {
         i = -i;
@@ -537,8 +538,8 @@ BOOL func_ov000_020a40a4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (i - (e->mUnk_08 + f->mUnk_08) >= 0) {
         return 0;
     }
-    s32 j = e->mUnk_04 + c->mUnk_64;
-    s32 k = f->mUnk_04 + d->mUnk_64;
+    s32 j = e->mUnk_04 + c->mUnk_5c.y;
+    s32 k = f->mUnk_04 + d->mUnk_5c.y;
     s32 l = h - e->mUnk_08;
     s32 m = h + e->mUnk_08;
     s32 o = j + a->mUnk_8c;
@@ -605,15 +606,15 @@ BOOL func_ov000_020a3fc4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
 }
 
 BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
-    Unk020ca8b8 *c = a->mUnk_04;
-    Unk020ca8b8 *d = b->mUnk_04;
+    UnkStruct_020a0edc *c = a->mUnk_04;
+    UnkStruct_020a0edc *d = b->mUnk_04;
     if (c == d) {
         return 0;
     }
     Unk020a47a0 *e = &a->mUnk_14;
     Unk020a47a0 *f = &b->mUnk_14;
-    s32 g = e->mUnk_04 + c->mUnk_64;
-    s32 h = f->mUnk_04 + d->mUnk_64;
+    s32 g = e->mUnk_04 + c->mUnk_5c.y;
+    s32 h = f->mUnk_04 + d->mUnk_5c.y;
     s32 i = g - h;
     if (i < 0) {
         i = -i;
@@ -621,8 +622,8 @@ BOOL func_ov000_020a3e04(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (i - (e->mUnk_0c + f->mUnk_0c) >= 0) {
         return 0;
     }
-    s32 j = e->mUnk_00 + c->mUnk_60;
-    s32 k = f->mUnk_00 + d->mUnk_60;
+    s32 j = e->mUnk_00 + c->mUnk_5c.x;
+    s32 k = f->mUnk_00 + d->mUnk_5c.x;
     s32 o = j + a->mUnk_8c;
     s32 q = j + a->mUnk_90;
     s32 n = j + a->mUnk_94;

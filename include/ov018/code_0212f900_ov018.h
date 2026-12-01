@@ -36,7 +36,7 @@ struct Unk02130324 {
     /* 49c */ s32 mUnk_49c;
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213250c : public UnkStruct_020986e0 {
 public:
@@ -51,7 +51,7 @@ public:
     virtual void func_v43();
     virtual void func_v50();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov018_0212fb84();
     void func_ov018_0212fbd4();
     void func_ov018_0212ff8c();
@@ -155,5 +155,5 @@ extern u8 data_ov018_02132418[][4];
 
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
-void func_ov040_021462c8(void);
-void func_ov050_0214822c(void);
+s32 func_ov040_021462c8(void);
+s32 func_ov050_0214822c(void);

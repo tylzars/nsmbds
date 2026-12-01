@@ -19,7 +19,7 @@
 #include "code_02062ac8.h"
 #include "code_01ffbcac.h"
 #include "code_01ff9010.h"
-#include "code_01ffdbb8.h"
+#include "itcm/code_01ffdbb8.h"
 
 struct Unk02129220 {
     /* 00 */ u16 mUnk_00;

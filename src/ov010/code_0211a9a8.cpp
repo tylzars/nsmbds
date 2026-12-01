@@ -6,7 +6,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211a9a8() {
     switch (mUnk_bad) {
         case 0:
             mUnk_bad++;
-            func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
+            mUnk_1d0.func_01fff93c(0);
             if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
                 func_ov010_02120bb8(0, 0, 0, 0x1000, 0);
             } else {
@@ -53,7 +53,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211ab7c() {
     switch (mUnk_bad) {
         case 0:
             mUnk_bad++;
-            func_01fff93c((Unk01fff93c *) &mUnk_1d0, 0);
+            mUnk_1d0.func_01fff93c(0);
             if ((mUnk_1d0.mUnk_7c & 0x1f40) != 0) {
                 func_ov010_02120bb8(0x8e, 1, 0, 0x1000, 0);
             } else {

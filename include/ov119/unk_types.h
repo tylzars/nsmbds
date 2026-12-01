@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
+#include "ov010/unk_types.h"
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/unk_types.h"
@@ -18,30 +19,6 @@
 #include "main/code_020a0edc.h"
 #include "code_020459ac.h"
 #include "code_0204430c.h"
-
-struct Unk020fa118B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-};
-
-class UnkStruct_020fa7c8E {
-public:
-    UnkStruct_020fa7c8E();
-    ~UnkStruct_020fa7c8E();
-    virtual void func_ov010_020fa118(s32 a);
-    BOOL func_ov010_020f9fdc(s32 a);
-    BOOL func_ov010_020fa33c(u8 a, UnkStruct_02039208 *b, UnkStruct_02039208 *c, s32 *d, u32 e, u8 f);
-
-    /* 04 */ Unk020fa118B *mUnk_04;
-    /* 08 */ u8 pad_08[0x22];
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[2];
-};
 
 extern const u32 data_ov119_0218e110[5];
 extern const s32 data_ov119_0218e124[5];
@@ -69,7 +46,7 @@ public:
     s32 func_ov119_0218dde8(s32 a);
     BOOL func_ov119_0218cc74(s32 a);
 
-    /* 3f4 */ UnkStruct_020fa7c8E mUnk_3f4;
+    /* 3f4 */ UnkStruct_020fa7c8 mUnk_3f4;
     /* 424 */ UnkStruct_02039208 mUnk_424;
     /* 434 */ s16 mUnk_434;
     /* 436 */ s16 mUnk_436;

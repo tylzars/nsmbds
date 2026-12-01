@@ -1,4 +1,5 @@
 #include "ov015/code_02131dbc.h"
+#include "main/code_020119e8.h"
 
 // non-matching: data_ov000_020cadec[0] stays in r5 for both compares and data_ov000_020cad6c[0] stays in r1, with no second
 // `ldr r0, [pc, ...]` and `ldr r0, [r0]` before the second compare of each pair; size 0x9d0 vs 0x9e4
@@ -18,7 +19,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
         switch (mUnk_6da) {
         case 0:
             if ((u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
-                func_02012398(0xbd, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbd, &mUnk_5c);
             }
             if (mUnk_cc.y >= mUnk_c0) {
                 mUnk_6a4 = (func_0200e6f4() & 0x6000) >> 13;
@@ -54,7 +55,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
             ((UnkStruct_020986e0 *) this)->func_ov000_020a08c4();
             ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
             if ((u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
-                func_02012398(0xbd, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbd, &mUnk_5c);
             }
             BOOL v = 0;
             if (mUnk_6e2 == 0 && mUnk_6e3 == 0) {
@@ -142,7 +143,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
                 mUnk_bc = -0xc00;
                 mUnk_698 = 0;
                 mUnk_3f4.func_02018fb8(0, 10, 0x40000000, 0x800, 0);
-                func_02012398(0xc1, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xc1, &mUnk_5c);
                 mUnk_6e6 = 1;
                 mUnk_6e5 = 0;
                 mUnk_6da = 3;
@@ -237,7 +238,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
             ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
             ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
             if ((u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
-                func_02012398(0xbd, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0xbd, &mUnk_5c);
             }
             s32 y = mUnk_678;
             s32 z = mUnk_3f4.mUnk_90.mUnk_08;

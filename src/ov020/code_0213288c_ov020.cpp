@@ -116,7 +116,7 @@ s32 UnkStruct_02133428::func_v0() {
     mUnk_384.mUnk_08 = -8;
     mUnk_378.mUnk_04 = 0x40;
     mUnk_378.mUnk_08 = 0x10;
-    mUnk_430.func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
+    mUnk_430.func_0201bd60(this, 0, 0, 0, 0x44000, -0x4000, 0, 0, 0);
     mUnk_430.func_0201c080();
     s32 c = b->mUnk_0c;
     s32 d = b->mUnk_08;

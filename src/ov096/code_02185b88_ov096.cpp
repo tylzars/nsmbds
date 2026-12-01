@@ -366,7 +366,7 @@ void UnkStruct_02188054::func_ov096_02186ab8() {
     UnkStruct_02185d68 *v1 = mUnk_4b8;
     UnkStruct_02185d68 *v2 = (UnkStruct_02185d68 *) &mUnk_6e8;
     do {
-        v1->mUnk_00.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
+        v1->mUnk_00.func_0201bd60(this, 0, 0, 0x8000, 0x14000, -0x14000, 0, 0, 0);
         s32 v3 = mUnk_5c.y;
         s32 v4 = mUnk_5c.x;
         v1->mUnk_70.mUnk_04 = v4;

@@ -1,4 +1,5 @@
 #include "ov054/code_021636f0_ov054.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -82,7 +83,7 @@ BOOL UnkStruct_02170144::func_ov054_021636f0() {
                                 func_02022528(v1.x, v1.y, v1.z);
                             }
                             if ((v6 & 0x10000000) == 0) {
-                                func_02012398(0x42, (Unk02012038 *) &v1);
+                                func_02012398(0x42, &v1);
                             }
                             mUnk_48c[i].func_ov000_020a4658();
                             mUnk_d4e &= (u16) ~v3;

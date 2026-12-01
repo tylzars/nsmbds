@@ -10,7 +10,7 @@ s32 UnkStruct_0218e194::func_v0() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return FALSE;
     }
-    mUnk_3f4.func_ov010_020fa33c(mUnk_08 & 0xf, &mUnk_424, OFFSET_PTR(UnkStruct_02039208, this, 0xcc), &mUnk_b4, 0, 0);
+    mUnk_3f4.func_ov010_020fa33c(mUnk_08 & 0xf, &mUnk_424, &mUnk_cc, &mUnk_b4, 0, 0);
     mUnk_5c.x = mUnk_424.x;
     mUnk_5c.y = mUnk_424.y;
     mUnk_5c.z = mUnk_424.z;

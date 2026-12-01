@@ -151,7 +151,7 @@ s32 UnkStruct_0201325c::func_01ffd290() {
             break;
 
         case 0:
-            b = (UnkStruct_0201325c *) ((UnkStruct_0201325c *) this)->func_0204d078();
+            b = (UnkStruct_0201325c *) func_0204d078();
             if (b != 0) {
                 d = b->mUnk_13;
                 if (d & 1 || d & 2) {

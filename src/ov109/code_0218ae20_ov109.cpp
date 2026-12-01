@@ -91,7 +91,7 @@ void UnkStruct_0218ba40::func_ov109_0218b01c() {
     mUnk_5c.y = v4.y;
     mUnk_5c.z = v4.z;
     s32 v5 = v3 >> 1;
-    mUnk_41c.func_0201bd60((Unk0201a834A *) this, 0, 0, 0, v5, -v5, 0, 0, NULL);
+    mUnk_41c.func_0201bd60(this, 0, 0, 0, v5, -v5, 0, 0, NULL);
     mUnk_41c.func_0201c080();
 }
 
@@ -367,7 +367,7 @@ void UnkStruct_0218ac40::func_ov109_0218bc8c() {
     v5->mUnk_5c.y = v2.y;
     v5->mUnk_5c.z = v2.z;
     UnkStruct_02039208 v3(0x1000, 0x1000, 0x1000);
-    mUnk_098.func_0201bd60((Unk0201a834A *) mUnk_108, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, (UnkStruct_020030d8 *) &v3);
+    mUnk_098.func_0201bd60((UnkStruct_020a0edc *) mUnk_108, 0x8000, 0, 0, 0x8000, -0x8000, 0, 0, (UnkStruct_020030d8 *) &v3);
     mUnk_098.mUnk_51 = 1;
     mUnk_098.mUnk_4e = mUnk_098.mUnk_4e & ~0x40;
     mUnk_098.mUnk_4e = mUnk_098.mUnk_4e | 0x2000;

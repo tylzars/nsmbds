@@ -1,4 +1,5 @@
 #include "ov098/code_02188920_ov098.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
@@ -65,8 +66,8 @@ s32 UnkStruct_02189884::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     mUnk_9c.mUnk_04 = -0x4000;
-    mUnk_48c.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov098_02189358, 0);
+    mUnk_48c.func_0201bd60(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov098_02189358, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4fc = 0;
     mUnk_500 = 0;
@@ -209,7 +210,7 @@ BOOL UnkStruct_02189884::func_ov098_02188f0c(s32 a) {
                         mUnk_500 = 0;
                         mUnk_502 = 0x3000;
                         mUnk_4fc = 0;
-                        func_02012398(0xad, (Unk02012038 *) &mUnk_5c);
+                        func_02012398(0xad, &mUnk_5c);
                     }
                     mUnk_50a = 1;
                     break;
@@ -246,7 +247,7 @@ void UnkStruct_02189884::func_ov098_021890d8() {
             return;
         }
     }
-    func_02012398(0xae, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0xae, &mUnk_5c);
 }
 
 s32 UnkStruct_02189884::func_ov098_02189150() {

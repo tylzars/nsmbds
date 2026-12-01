@@ -1,4 +1,5 @@
 #include "ov117/code_0218c7c0_ov117.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_0200aed8.h"
 #include "main/code_02005230.h"
@@ -128,10 +129,10 @@ s32 UnkStruct_0218e0c4::func_v0() {
             break;
     }
     if (mUnk_2bd == 4) {
-        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218de9c, 0);
+        mUnk_120.func_ov000_020a47a0(this, &data_ov117_0218de9c, 0);
         mUnk_120.func_ov000_020a46bc();
     } else if (mUnk_2bd == 6) {
-        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov117_0218deb8, 0);
+        mUnk_120.func_ov000_020a47a0(this, &data_ov117_0218deb8, 0);
         mUnk_120.func_ov000_020a46bc();
     }
     mUnk_520.func_ov000_020ab3b4();
@@ -188,7 +189,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d050(s32 a) {
         mUnk_594 = mUnk_594 + 1;
     } else if (v1 == -1) {
         mUnk_514.mUnk_08 = mUnk_9c.mUnk_08;
-        func_02012398(0xb, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0xb, &mUnk_5c);
     } else {
         switch (mUnk_2bd) {
             case 0:
@@ -276,7 +277,7 @@ BOOL UnkStruct_0218e0c4::func_ov117_0218d3b4(s32 a) {
 BOOL UnkStruct_0218e0c4::func_ov117_0218d450(s32 a) {
     s16 v1 = mUnk_594;
     if (v1 == 0) {
-        func_02012398(0xb, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0xb, &mUnk_5c);
         mUnk_514.mUnk_08 = mUnk_9c.mUnk_08;
         mUnk_594 = mUnk_594 + 1;
     } else if (v1 != -1) {

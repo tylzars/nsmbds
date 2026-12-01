@@ -1,4 +1,5 @@
 #include "ov054/code_0215a2e0_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
@@ -38,7 +39,7 @@ BOOL UnkStruct_0216ded8::func_v20() {
             }
             func_020200d4((s8) v7, 10);
             func_ov010_020e653c(0x16, &mUnk_5c, 0, 0, mUnk_11e, v3 | v1);
-            func_02012398(0x177, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x177, &mUnk_5c);
             if (mUnk_5f0 >= 4) {
                 func_ov054_0215acd0(0xc0000);
             }
@@ -215,7 +216,7 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     if (((UnkStruct_020a6c28 *) &mUnk_608)->func_ov000_020aa990(0) != 0) {
         v1 |= 1;
     }
-    if (func_01fff93c((Unk01fff93c *) &mUnk_608, 0) != 0) {
+    if (mUnk_608.func_01fff93c(0) != 0) {
         v1 |= 2;
     }
     u32 *v2;
@@ -224,7 +225,7 @@ u32 UnkStruct_0216ded8::func_ov054_0215a964() {
     } else {
         v2 = 0;
     }
-    u32 v3 = func_01ffe778((Unk01ffe778 *) &mUnk_608, v2, 0);
+    u32 v3 = mUnk_608.func_01ffe778(v2, 0);
     if ((v3 & 0x15) != 0) {
         v1 |= 4;
     }
@@ -347,7 +348,7 @@ BOOL UnkStruct_0216ded8::func_ov054_0215acd0(s32 a) {
             return 0;
         }
         func_02022244(v4);
-        func_02012398(7, (Unk02012038 *) &v3);
+        func_02012398(7, &v3);
         v6->mUnk_33c = data_ov000_020ca2a4.mUnk_00;
         ((UnkStruct_020986e0 *) v6)->mUnk_334 = data_ov000_020ca2cc.mUnk_00;
         mUnk_600 = v6->mUnk_04;

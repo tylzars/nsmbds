@@ -1,4 +1,5 @@
 #include "ov008/code_020df110.h"
+#include "main/code_020119e8.h"
 
 void func_ov008_020df110(void) {
     switch (data_ov008_020ee8b0) {
@@ -576,7 +577,7 @@ void UnkStruct_020e0590::func_ov008_020e0590() {
         return;
     }
     if (((u32) (mUnk_90.mUnk_04 << 4) >> 16) == 0x31) {
-        func_02012398(0x192, (Unk02012038 *) &mUnk_e4);
+        func_02012398(0x192, &mUnk_e4);
     }
     func_02019138();
 }

@@ -58,7 +58,7 @@ struct Unk0213746cC {
 };
 
 class UnkStruct_021284e8;
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213746c : public UnkStruct_020986e0 {
 public:
@@ -78,7 +78,7 @@ public:
     virtual void func_v51();
     virtual void func_v56();
     virtual void func_v57();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
     void func_ov019_0212f918();
     void func_ov019_021309b8();

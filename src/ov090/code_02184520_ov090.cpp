@@ -57,7 +57,7 @@ void UnkStruct_02184390::func_ov090_02184628(UnkStruct_021854d4 *a) {
             UnkStruct_020391e8 v7;
             v7.mUnk_04 = v2[v3 + 1].mUnk_04;
             v7.mUnk_08 = v2[v3 + 1].mUnk_08;
-            mUnk_14[v3].func_0201b964((Unk0201a834A *) a, &v6, &v7);
+            mUnk_14[v3].func_0201b964((UnkStruct_020a0edc *) a, &v6, &v7);
         }
         mUnk_14[v3].func_0201c080();
     }

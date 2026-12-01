@@ -1,4 +1,5 @@
 #include "ov054/code_02152840_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 
@@ -122,7 +123,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
                 continue;
             }
             func_ov010_020cdb80(mUnk_5c.x, mUnk_5c.y, 1);
-            func_02012398(0x17f, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x17f, &mUnk_5c);
             func_ov000_0209ab90(4, 0, mUnk_8c.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mUnk_33c != 0) {

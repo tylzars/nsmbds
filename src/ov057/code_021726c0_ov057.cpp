@@ -27,7 +27,7 @@ void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b)
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0, 0, 0);
 }
 
 BOOL UnkStruct_ov057_021726c0::func_ov057_021727b0() {

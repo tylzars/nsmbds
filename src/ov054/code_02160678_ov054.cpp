@@ -5,9 +5,9 @@
 // non-matching: frame, regs, order: each packed value loads mUnk_04 before mUnk_08 (ldr r0, [sp, #48] vs ldr r0,
 // [sp, #52]) with the b->mUnk_0c load inside it vs after the orr; first mov r9, r7 after the reg_G3_TEXCOORD store vs
 // before it; cmp r7, r8 before str r4, [sp, #56] and str r4, [sp, #32] vs after them; 122 words differ (first +0x170)
-void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, Unk02160bd4A *b, Unk02160bd4A *c) {
+void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_0200314c *b, UnkStruct_0200314c *c) {
     UnkStruct_020391e8 v1;
-    Unk02160bd4A *v2;
+    UnkStruct_0200314c *v2;
     for (v2 = b + 1; v2 < c; v2++) {
         if (func_ov054_02160c0c((UnkStruct_020391e8 *) b, (UnkStruct_020391e8 *) v2, &v1) != 0) {
             break;

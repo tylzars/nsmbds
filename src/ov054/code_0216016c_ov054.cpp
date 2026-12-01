@@ -13,8 +13,8 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[1].mUnk_08 = mUnk_24;
             v1[2].mUnk_04 = ((mUnk_38 - mUnk_20) << 1) + mUnk_20;
             v1[2].mUnk_08 = ((mUnk_3c - mUnk_24) << 1) + mUnk_24;
-            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((Unk020cccf8 *) &v1[0], (Unk020cccf8 *) &v1[3],
-                                                            (Unk020cccf8 *) &mUnk_40[0], 4, 0x400);
+            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((UnkStruct_020391e8 *) &v1[0], (UnkStruct_020391e8 *) &v1[3],
+                                                            (UnkStruct_020391e8 *) &mUnk_40[0], 4, 0x400);
             break;
         case 2: {
             v1[0].mUnk_04 = (mUnk_14 + mUnk_20) >> 1;
@@ -25,8 +25,8 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[2].mUnk_08 = (mUnk_3c + mUnk_24) >> 1;
             mUnk_40[0].mUnk_04 = mUnk_14;
             mUnk_40[0].mUnk_08 = mUnk_18;
-            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((Unk020cccf8 *) &v1[0], (Unk020cccf8 *) &v1[3],
-                                                            (Unk020cccf8 *) &mUnk_40[1], 4, 0x400);
+            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((UnkStruct_020391e8 *) &v1[0], (UnkStruct_020391e8 *) &v1[3],
+                                                            (UnkStruct_020391e8 *) &mUnk_40[1], 4, 0x400);
             Unk0215fed0A *v2 = mUnk_130;
             mUnk_130 = v2 + 1;
             v2->mUnk_04 = mUnk_38;
@@ -46,8 +46,8 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[4].mUnk_08 = (mUnk_3c + mUnk_30) >> 1;
             mUnk_40[0].mUnk_04 = mUnk_14;
             mUnk_40[0].mUnk_08 = mUnk_18;
-            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((Unk020cccf8 *) &v1[0], (Unk020cccf8 *) &v1[5],
-                                                            (Unk020cccf8 *) &mUnk_40[1], 4, 0x400);
+            mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((UnkStruct_020391e8 *) &v1[0], (UnkStruct_020391e8 *) &v1[5],
+                                                            (UnkStruct_020391e8 *) &mUnk_40[1], 4, 0x400);
             Unk0215fed0A *v2 = mUnk_130;
             mUnk_130 = v2 + 1;
             v2->mUnk_04 = mUnk_38;

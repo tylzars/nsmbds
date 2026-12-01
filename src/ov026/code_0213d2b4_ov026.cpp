@@ -65,7 +65,7 @@ BOOL UnkStruct_0213d88c::func_ov026_0213d500() {
             func_ov026_0213d684(data_ov026_0213d860);
             return TRUE;
         }
-        if (func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0) != 0) {
+        if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
             func_ov026_0213d684(data_ov026_0213d858);
             return TRUE;
         }

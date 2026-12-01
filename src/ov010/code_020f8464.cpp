@@ -393,11 +393,11 @@ void Unk020f8e78::func_ov010_020f9588(s32 b, s32 c) {
 
 void Unk020f8e78::func_ov010_020f95ac() {
   UnkStruct_02018b68 *v2;
-  Unk020daf10A *v1 = ((UnkStruct_020daf10 *) this)->func_ov010_020f5f38(&mUnk_28[0], 0x30000, 0, 9);
+  Unk020daf10A *v1 = mUnk_00[0].func_ov010_020f5f38(&mUnk_28[0], 0x30000, 0, 9);
   v2 = &mUnk_00[1];
   for (; v2 < (UnkStruct_02018b68 *) (&mUnk_28[0]); v2++, v1++)
   {
-    func_ov010_020f5f90((UnkStruct_020daf10 *) v2, v1, 0x30000, 0, 0);
+    func_ov010_020f5f90(v2, v1, 0x30000, 0, 0);
   }
 
 }

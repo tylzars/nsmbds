@@ -86,7 +86,7 @@ void UnkStruct_02188fe8::func_ov100_02185828(Unk02188e4cA *a, UnkStruct_020030e8
     Unk02188e4cB *v1 = a->mUnk_00;
     UnkStruct_020030e8 *v2 = b + a->mUnk_04;
     for (; b < v2; b++) {
-        b->func_0201bd60((Unk0201a834A *) this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
+        b->func_0201bd60(this, 0, 0, v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, 0, 0);
         b->mUnk_55 = 11;
         b->mUnk_4e |= 0xc00;
         v1++;

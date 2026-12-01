@@ -47,7 +47,7 @@ public:
     /* 4da */ u8 pad_4da[2];
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0217babc : public UnkStruct_020986e0 {
 public:
@@ -62,7 +62,7 @@ public:
     virtual BOOL func_v21();
     virtual void func_v31();
     virtual void func_v49();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov082_0217a6ac();
     BOOL func_ov082_0217ada8(UnkStruct_020986e0 *a);
     BOOL func_ov082_0217b100();

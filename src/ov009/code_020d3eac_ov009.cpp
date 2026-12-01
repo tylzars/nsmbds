@@ -1,4 +1,6 @@
 #include "ov009/code_020d3eac_ov009.h"
+#include "ov011/code_0212d6a0.h"
+#include "ov011/code_0212e180.h"
 
 BOOL func_ov009_020d3eac(void) {
     Unk020207f4A *c;
@@ -164,7 +166,7 @@ BOOL func_ov009_020d3eac(void) {
     func_02009c64(0x6e5, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
-    _Z19func_ov011_0212df4cv();
-    _Z19func_ov011_0212e1a4v();
+    func_ov011_0212df4c();
+    func_ov011_0212e1a4();
     return 1;
 }

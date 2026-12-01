@@ -95,7 +95,7 @@ struct Unk021261d4B {
     /* 08 */ s32 mUnk_08;
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_021261d4 : public UnkStruct_020986e0 {
 public:
@@ -116,8 +116,8 @@ public:
     virtual s32 func_v41();
     virtual void func_v49();
     virtual void func_v50();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
     virtual BOOL func_v67(UnkStruct_020986e0 *a);

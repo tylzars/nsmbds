@@ -162,7 +162,7 @@ void UnkStruct_020b5ad8::func_ov000_020b9304(s32 a, s32 b, s32 c) {
     if (t->mUnk_71f0[c].mUnk_11 != 0) {
         y = t->func_ov000_020b9820(y, c);
     }
-    z = ((UnkStruct_020b5ad8 *) this)->func_ov000_020b9900((u8 *) p, y, c);
+    z = func_ov000_020b9900((u8 *) p, y, c);
     if ((u8) (data_ov000_020ca880 & 8) == 0) {
         if (data_ov000_020cac80 == 0) {
             p->mUnk_06 = z >> 12;

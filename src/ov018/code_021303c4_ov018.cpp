@@ -1,4 +1,5 @@
 #include "ov018/code_021303c4_ov018.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
@@ -101,7 +102,7 @@ BOOL UnkStruct_0213250c::func_ov018_021303c4(s32 a) {
                     func_02022b64(0x113, &x);
                     x.y = x.y - 0x8000;
                     func_ov000_020a0b64(0x12e, 0, &x, 0, &h, 0);
-                    func_02012398(0x173, (Unk02012038 *) &mUnk_5c);
+                    func_02012398(0x173, &mUnk_5c);
                     func_ov054_021646e0(mUnk_5c.x, 3);
                     UnkStruct_02039208 y(mUnk_5c);
                     func_ov000_020a0b64(0x5d, 0, &y, 0, 0, 0);
@@ -165,7 +166,7 @@ BOOL UnkStruct_0213250c::func_ov018_021303c4(s32 a) {
                 }
                 G3X_SetFogTable(mUnk_548);
                 if (mUnk_508 == 0) {
-                    func_02012398(0x1b3, (Unk02012038 *) &mUnk_5c);
+                    func_02012398(0x1b3, &mUnk_5c);
                 }
                 mUnk_508 = func_02022824(mUnk_508, 6, mUnk_5c, 0, 0, 0, (s32 *) func_02021cfc());
                 mUnk_50c = func_02022824(mUnk_50c, 7, mUnk_5c, 0, 0, 0, (s32 *) func_02021cfc());

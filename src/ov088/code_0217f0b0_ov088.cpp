@@ -1,4 +1,5 @@
 #include "ov088/code_0217f0b0_ov088.h"
+#include "main/code_020119e8.h"
 #include "registers.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
@@ -35,7 +36,7 @@ void UnkStruct_021821b4::func_ov088_0217f0e4() {
     UnkStruct_020030e8 *v1 = mUnk_4c8;
     UnkStruct_020030e8 *v2 = v1 + 4;
     do {
-        v1->func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
+        v1->func_0201bd60(this, 0, 0, 0x8000, 0x34000, -0x34000, 0, 0, 0);
         v1++;
     } while (v1 < v2);
 }
@@ -76,7 +77,7 @@ s32 UnkStruct_021821b4::func_v15() {
     if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4a9), 0, 0) == 0) {
         return FALSE;
     }
-    return ((UnkStruct_020daf10 *) &mUnk_484)->func_ov010_020db1b4(0x613);
+    return mUnk_484.func_ov010_020db1b4(0x613);
 }
 
 BOOL func_ov088_0217f354(void) {
@@ -133,7 +134,7 @@ void UnkStruct_0217f418::func_ov088_0217f590() {
         *v1 = 0;
         v1++;
     } while (v1 < v2);
-    ((UnkStruct_020daf10 *) this)->func_ov010_020f5f38(mUnk_08, 0, 0, 9);
+    mUnk_00.func_ov010_020f5f38(mUnk_08, 0, 0, 9);
 }
 
 BOOL UnkStruct_02018b68::func_ov088_0217f5cc() {
@@ -162,7 +163,7 @@ void UnkStruct_020986e0::func_ov088_0217f734() {
     }
     v1.func_ov000_020a0aac_inline(v2);
     func_02022220(v1);
-    func_02012398(0x70, (Unk02012038 *) &v1);
+    func_02012398(0x70, &v1);
     func_ov000_02099884(1);
     func_ov000_0209ab90(1, 0, 0x18000, data_02085a7c);
 }
@@ -223,7 +224,7 @@ BOOL UnkStruct_021822f4::func_v20() {
 // to [r6, #1233] and r1 compared by cmp r1, #2 vs mov r1, #0 and r0 compared; 8 words differ (first +0x120)
 s32 UnkStruct_021822f4::func_v0() {
     mUnk_4c4 = 0;
-    mUnk_44c.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
+    mUnk_44c.func_0201bd60(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, 0);
     u32 v2;
     u32 v1 = mUnk_08;
     if ((v1 & 0x100000) != 0 && data_02085a1c == 0) {

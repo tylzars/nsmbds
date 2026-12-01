@@ -16,7 +16,7 @@
 #include "main/code_020a0edc.h"
 
 class UnkStruct_0218f17c;
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_ov116_0209a0f4B : public UnkStruct_021284e8 {
 public:
@@ -55,11 +55,11 @@ extern Unk0218f17cFn data_ov116_0218f160;
 
 class UnkStruct_ov116_0218c7c0 : public UnkStruct_02018b68 {
 public:
-    void func_ov116_0218c7c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d);
+    void func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     void func_ov116_0218c844();
     void func_ov116_0218c89c(s32 a, s32 b);
     void func_ov116_0218c960(s32 a, s32 b);
-    void func_ov116_0218ca24(Unk020cccf8 *a, Unk020cccf8 *b);
+    void func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
     BOOL func_ov116_0218cb44();
 
     /* 08 */ Unk020daf10A mUnk_08;
@@ -116,7 +116,7 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov116_0218dd6c(s32 a);
     BOOL func_ov116_0218ddc4(s32 a);
     BOOL func_ov116_0218e058(s32 a);

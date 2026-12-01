@@ -256,8 +256,8 @@ s32 UnkStruct_02188aac::func_v0() {
     mUnk_5c.z = 0x100000;
     s32 v5 = v3 << 16;
     mUnk_58c = v5;
-    mUnk_4a8.func_0201a2f8((Unk02019d20 *) this, 0, 0, 0xd000, -0x8000 - (v3 << 16), 0, 0,
-                           (Unk02019e18 *) ((u8 *) this + 0xec), 1, 1);
+    mUnk_4a8.func_0201a2f8(this, 0, 0, 0xd000, -0x8000 - (v3 << 16), 0, 0,
+                           (UnkStruct_020030d8 *) ((u8 *) this + 0xec), 1, 1);
     mUnk_4a8.func_0201a448();
     u32 v6 = (v1 & 0x10) >> 4;
     mUnk_5a2 = v6;

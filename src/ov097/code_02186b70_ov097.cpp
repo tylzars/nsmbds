@@ -4,7 +4,7 @@
 void UnkStruct_021863d8::func_ov097_02186b70() {
     UnkStruct_02018b68 *v1 = mUnk_00;
     UnkStruct_02018b68 *v3 = &mUnk_00[3];
-    Unk020daf10H *v2 = mUnk_18;
+    Unk020daf10A *v2 = mUnk_18;
     do {
         func_ov010_020f5f90(v1, v2, 0x10000, 0, 0);
         v1++;

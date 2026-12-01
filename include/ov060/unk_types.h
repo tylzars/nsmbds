@@ -34,7 +34,7 @@ struct Unk021734f4B {
 
 class UnkStruct_ov060_021726c0 {
 public:
-    void func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d);
+    void func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
     void func_ov060_02172958();
     BOOL func_ov060_021729a4();
 

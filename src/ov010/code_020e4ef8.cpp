@@ -1,4 +1,5 @@
 #include "ov010/code_020e4ef8.h"
+#include "main/code_020119e8.h"
 #include "main/code_0201fb30.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
@@ -111,7 +112,7 @@ void UnkStruct_020e6334::func_ov010_020e51c8() {
             if (func_020202c0(mUnk_af) < v1) {
                 func_020202d0(mUnk_af, v1);
             }
-            func_02012398(0x17b, (Unk02012038 *) (&mUnk_2c));
+            func_02012398(0x17b, &mUnk_2c);
             func_ov010_020e64f0(mUnk_aa);
             return;
         }

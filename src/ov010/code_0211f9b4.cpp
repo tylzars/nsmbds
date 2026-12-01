@@ -458,7 +458,7 @@ void UnkStruct_021284e8::func_ov010_02120938(s32 b) {
         return;
     }
     mUnk_9b4 = b;
-    Unk0212f714B *v2 = data_ov011_0212f714[v1] + mUnk_9b4;
+    Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_9b4;
     void *v3 = func_02009cb4(data_ov011_0212e228[v1]);
     if (v3 == NULL) {
         return;

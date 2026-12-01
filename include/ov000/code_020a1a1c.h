@@ -6,6 +6,8 @@
 #include "ov000/code_020b8e44.h"
 #include "main/code_0201fb30.h"
 
+class UnkStruct_021284e8;
+
 struct Unk020c6ddc {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -20,4 +22,4 @@ extern s8 data_ov000_020ca298;
 void func_ov010_020e3e24(void);
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
 u32 func_ov010_020fb5dc(u32 a, u32 b, u32 c);
-s32 func_ov011_0212b1d4(s32 a);
+s32 func_ov011_0212b1d4(UnkStruct_021284e8 *a);

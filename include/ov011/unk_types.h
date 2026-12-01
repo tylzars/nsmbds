@@ -4,6 +4,16 @@
 #include "main/code_02018fb8.h"
 #include "main/code_02018b1c.h"
 
+typedef struct Unk0212f714 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 pad_0e[2];
+} Unk0212f714;
+
+extern Unk0212f714 *data_ov011_0212f714[];
+
 struct Unk020876b2 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x16];

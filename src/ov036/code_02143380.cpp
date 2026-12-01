@@ -6,7 +6,7 @@ static inline BOOL func_ov036_02143380_inline(Unk02143784Fn *a, Unk02143784Fn *b
     return a == b;
 }
 
-void UnkStruct_02143784::func_v60(UnkStruct_02098c78 *d, UnkStruct_020986e0 *e) {
+void UnkStruct_02143784::func_v60(UnkStruct_020a4820 *d, UnkStruct_020986e0 *e) {
     s32 b = mUnk_120.mUnk_3c[4];
     u8 a = mUnk_2bd;
     if (!(a == 1 && b > 0)) {

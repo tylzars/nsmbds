@@ -1,6 +1,9 @@
 #include "main/code_020204d0.h"
 #include "main/code_0201fb30.h"
 #include "ov010/code_02108bec.h"
+#include "ov000/code_020986e0.h"
+#include "ov011/code_0212d6a0.h"
+#include "ov011/code_0212e180.h"
 
 void func_020204d0(s32 a, s32 b) {
     data_0208b394[a] = b;
@@ -37,19 +40,19 @@ void func_02020580(s32 a, s32 b) {
     data_0208b364[a] = b;
 }
 
-void func_02020590(u32 a, u32 b, u32 c, s32 d, s32 e) {
-    data_0208b35c[a] = _Z19func_ov000_020a0b64tjP18UnkStruct_02039208P18UnkStruct_020391f8PiPa(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+void func_02020590(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
+    data_0208b35c[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
-s32 func_020205ec(void) {
+UnkStruct_021284e8 *func_020205ec(void) {
     return data_0208b35c[data_02085a7c];
 }
 
 UnkStruct_021284e8 *func_02020608(u32 a) {
-    return (UnkStruct_021284e8 *) data_0208b35c[a];
+    return data_0208b35c[a];
 }
 
-void func_02020618(s32 a, s32 b) {
+void func_02020618(UnkStruct_021284e8 *a, s32 b) {
     data_0208b35c[b] = a;
 }
 
@@ -58,7 +61,7 @@ void func_02020628(void) {
     s32 j;
     for (i = 0; i < 2; i++) {
         s32 t;
-        data_0208b35c[i] = 0;
+        data_0208b35c[i] = NULL;
         data_0208b364[i] = 5;
         data_0208b37c[i] = 0;
         data_0208b384[i] = 0;
@@ -100,8 +103,8 @@ s32 func_02020700(void) {
         func_02020c64();
         func_020207f4();
     }
-    _Z19func_ov011_0212df4cv();
-    _Z19func_ov011_0212e1a4v();
+    func_ov011_0212df4c();
+    func_ov011_0212e1a4();
     return 1;
 }
 

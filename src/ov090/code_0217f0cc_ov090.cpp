@@ -128,15 +128,15 @@ s32 UnkStruct_02184c9c::func_v0() {
     s32 v7 = (v6 << 16) + 0xe000;
     mUnk_6ec = v7;
     UnkStruct_020030e8 *v9 = mUnk_3f4;
-    v9[0].func_0201bd60((Unk0201a834A *) this, 0, v5, v5 + 0xc000, v7, -v7, 0, 0, 0);
+    v9[0].func_0201bd60(this, 0, v5, v5 + 0xc000, v7, -v7, 0, 0, 0);
     v9[0].mUnk_55 = 11;
     v9[0].mUnk_4e = 0x180;
     v9[0].mUnk_4e = v9[0].mUnk_4e | 0xc00;
-    v9[1].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, 0x14330, 0, 0, 0);
+    v9[1].func_0201bd60(this, 0, 0, 0, 0, 0x14330, 0, 0, 0);
     v9[1].mUnk_55 = 11;
     v9[1].mUnk_4e = 0x100;
     v9[1].mUnk_4e = v9[1].mUnk_4e | 0x800;
-    v9[2].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
+    v9[2].func_0201bd60(this, 0, 0, 0, 0, -0x14330, 0, 0, 0);
     v9[2].mUnk_55 = 11;
     v9[2].mUnk_4e = 0x80;
     v9[2].mUnk_4e = v9[2].mUnk_4e | 0x400;
@@ -331,7 +331,7 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
             func_ov000_020a08c4();
             func_ov000_0209c85c();
             mUnk_6c8.x = mUnk_5c.x;
-            if (func_01ffe778((Unk01ffe778 *) &mUnk_1d0, 0, 0) != 0) {
+            if (mUnk_1d0.func_01ffe778(0, 0) != 0) {
                 mUnk_2bd = mUnk_2bd ^ 1;
                 mUnk_dc.x = mUnk_778[mUnk_2bd];
                 mUnk_cc.x = -mUnk_cc.x;

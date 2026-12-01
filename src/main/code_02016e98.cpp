@@ -1,4 +1,5 @@
 #include "main/code_02016e98.h"
+#include "main/code_020119e8.h"
 
 void UnkStruct_02017768::func_02017a80() {
     mUnk_a8 = -1;

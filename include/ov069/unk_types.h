@@ -9,7 +9,7 @@
 #include "main/code_020018ec.h"
 
 class UnkStruct_02178464;
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 typedef BOOL (UnkStruct_02178464::*Unk02178464Fn)();
 
@@ -26,8 +26,8 @@ public:
     virtual void func_v49();
     virtual void func_v50();
     virtual void func_v51();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v68();
     BOOL func_ov069_021762c8();

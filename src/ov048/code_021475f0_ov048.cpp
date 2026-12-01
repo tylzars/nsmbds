@@ -1,4 +1,5 @@
 #include "ov048/code_021475f0_ov048.h"
+#include "main/code_020119e8.h"
 #include "ov048/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -42,7 +43,7 @@ s32 UnkStruct_02148934::func_v0() {
     mUnk_502 = mUnk_500;
     mUnk_3f4 = *(Unk02148934Fn *) &data_020848dc;
     func_ov048_02147af0(data_ov048_02148908, 0);
-    mUnk_48c.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
+    mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.func_0201c080();
     return 1;
 }
@@ -80,7 +81,7 @@ BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
         s32 v2 = mUnk_502;
         s32 v3 = mUnk_500;
         if ((v2 >= 0 && v3 < 0) || (v2 <= 0 && v3 > 0)) {
-            func_02012398(0x83, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x83, &mUnk_5c);
         }
         mUnk_502 = mUnk_500;
     }

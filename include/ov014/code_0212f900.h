@@ -42,7 +42,7 @@ public:
     void func_ov014_02131a18();
     BOOL func_ov014_02131650();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v42();
     virtual void func_v43();
     virtual void func_v44();
@@ -184,7 +184,7 @@ extern Unk020a47a0 data_ov014_02132fb8;
 extern Unk020abcfcB data_ov014_02132f84;
 extern Unk020abcfcB data_ov014_02132f74;
 
-void func_ov040_021462c8(void);
+s32 func_ov040_021462c8(void);
 UnkStruct_021330fc *func_ov014_02132e94(void);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020fa838(s32 a);

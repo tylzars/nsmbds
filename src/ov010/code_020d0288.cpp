@@ -1,4 +1,5 @@
 #include "ov010/code_020d0288.h"
+#include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -119,7 +120,7 @@ BOOL UnkStruct_020cf544::func_ov010_020d07e8() {
             v1 = v2;
         }
         if (!func_ov010_020d060c(v1)) {
-            func_02012398(0x16c, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x16c, &mUnk_5c);
             mUnk_2cc = 8;
             if (mUnk_cc.y < 0) {
                 mUnk_cc.y = -mUnk_cc.y;
@@ -154,9 +155,9 @@ BOOL UnkStruct_020cf544::func_ov010_020d08f8(Unk020cf544Fn *a) {
     return 1;
 }
 
-void UnkStruct_02098c78::func_ov010_020d0984(UnkStruct_02098c78 *b) {
-    UnkStruct_020986e0 *v1 = b->mUnk_04;
-    UnkStruct_020986e0 *v2 = mUnk_04;
+void UnkStruct_020a4820::func_ov010_020d0984(UnkStruct_020a4820 *b) {
+    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
+    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (v1->mUnk_11c != 2) {
         return;
     }

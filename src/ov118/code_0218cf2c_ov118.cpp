@@ -1,4 +1,5 @@
 #include "ov118/code_0218cf2c_ov118.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
@@ -44,7 +45,7 @@ void UnkStruct_0218fd9c::func_ov118_0218d16c(s32 a) {
 }
 
 void UnkStruct_0218fd9c::func_ov118_0218d178() {
-    mUnk_484.func_0201bd60((Unk0201a834A *) this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0,
+    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0,
                            (UnkStruct_020030d8 *) &mUnk_ec);
     mUnk_484.mUnk_51 = 1;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
@@ -281,7 +282,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d9f8(s32 a) {
         mUnk_4fc = mUnk_4fc + 1;
     } else if (v1 != -1) {
         if (func_ov118_0218da5c() != 0) {
-            func_02012398(0x5f, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x5f, &mUnk_5c);
             func_ov118_0218dbc8();
         }
     }

@@ -40,7 +40,7 @@ public:
     /* 18 */ u8 pad_18[8];
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_021446e4 : public UnkStruct_020986e0 {
 public:
@@ -63,8 +63,8 @@ public:
     virtual void func_v44();
     virtual void func_v46();
     virtual void func_v50();
-    virtual void func_v60(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v63(s32 a, s32 b, s32 c);
     void func_ov033_02142e20();

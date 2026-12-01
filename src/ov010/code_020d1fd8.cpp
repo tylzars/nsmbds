@@ -1,4 +1,5 @@
 #include "ov010/code_020d1fd8.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -227,7 +228,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d25b8() {
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         if (mUnk_568 >= mUnk_5c.y) {
             mUnk_3f4->mUnk_51e |= 1 << mUnk_5bd;
-            func_02012398(0x18b, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x18b, &mUnk_5c);
             ((UnkStruct_0201325c *) this)->func_0204d08c();
         }
     }

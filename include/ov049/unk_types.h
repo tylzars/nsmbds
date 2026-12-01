@@ -63,7 +63,7 @@ public:
     /* 30 */ s32 mUnk_30;
 };
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_02148004 : public UnkStruct_021256bc {
 public:
@@ -75,7 +75,7 @@ public:
     virtual s32 func_v9();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov049_02147718();
     BOOL func_ov049_021477d0();
     BOOL func_ov049_021478a0();

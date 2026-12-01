@@ -12,11 +12,11 @@ static inline BOOL func_ov019_02130e20_inline(s32 a, s32 b) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-void UnkStruct_0213746c::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_0213746c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u8 c;
     UnkStruct_020391e8 e;
-    c = ((u32) a->mUnk_30.z & 0x80000000) >> 31 ^ 1;
-    s32 r = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 1);
+    c = ((u32) a->mUnk_3c[0] & 0x80000000) >> 31 ^ 1;
+    s32 r = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 1);
     if (r != 0) {
         b->mUnk_b4 = data_ov019_0213704c[c];
         if (r == 1) {
@@ -41,7 +41,7 @@ void UnkStruct_0213746c::func_v66(UnkStruct_021284e8 *a, s32 b) {
     s32 v = b + a->mUnk_6bc->mUnk_20;
     if (a->mUnk_7ac == 4) {
         v = MUL_FIXED12_ROUNDED(v, 0xd00);
-    } else if (func_ov011_0212bb90((UnkStruct_021284e8 *) a)) {
+    } else if (func_ov011_0212bb90(a)) {
         v = MUL_FIXED12_ROUNDED(v, 0xd80);
     }
     func_ov011_0212be70(a, v, 0, 0, 1, a->mUnk_7b8);

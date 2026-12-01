@@ -90,7 +90,7 @@ s32 UnkStruct_0213250c::func_v0() {
     mUnk_8c.z = 0;
     mUnk_51c = 0x10000;
     mUnk_520 = 0xa000;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov018_021323fc, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov018_021323fc, 0);
     mUnk_120.func_ov000_020a46bc();
     ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov018_021323bc, 0, 0, 0);
     mUnk_578 = 0;

@@ -6,8 +6,8 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 // non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr
 // r1, [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip,
 // lr, r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
-void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020cccf8 *b, Unk020cccf8 *c, Unk020cccf8 *d) {
-    Unk020cccf8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
+void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
+    UnkStruct_020391e8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     reg_G3_TEXPLTT_BASE = mUnk_14;
     s32 v2 = d->mUnk_04;
@@ -20,7 +20,7 @@ void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, Unk020
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x2000000;
     reg_G3_VTX_XY = v3 | 0xfc000000;
-    Unk020cccf8 *v5 = d;
+    UnkStruct_020391e8 *v5 = d;
     d++;
     do {
         u32 v7 = (u16) ((d->mUnk_04 - v2) << 8 >> 16);
@@ -98,7 +98,7 @@ s32 UnkStruct_021734f4::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
-    mUnk_3f4.func_ov060_021726c0(&v1, (Unk020cccf8 *) mUnk_151c, (Unk020cccf8 *) mUnk_1e64, (Unk020cccf8 *) mUnk_16cc);
+    mUnk_3f4.func_ov060_021726c0(&v1, (UnkStruct_020391e8 *) mUnk_151c, (UnkStruct_020391e8 *) mUnk_1e64, (UnkStruct_020391e8 *) mUnk_16cc);
     return TRUE;
 }
 
@@ -320,7 +320,7 @@ void UnkStruct_021734f4::func_ov060_02173280() {
     UnkStruct_020030a4 *v2 = mUnk_1e68;
     UnkStruct_020030d8 *v3 = mUnk_136c;
     do {
-        v1->func_0201b918((Unk0201a834A *) this, v3[0].mUnk_04, v3[0].mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
+        v1->func_0201b918(this, v3[0].mUnk_04, v3[0].mUnk_08, v3[1].mUnk_04, v3[1].mUnk_08);
         v1->mUnk_55 = 11;
         v1->func_0201c080();
         v1++;

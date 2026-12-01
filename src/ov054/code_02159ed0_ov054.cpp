@@ -4,11 +4,11 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0216ded8::~UnkStruct_0216ded8() {}
 
-BOOL UnkStruct_0216ded8::func_v59(UnkStruct_02098c78 *a, UnkStruct_02098c78 *b) {
+BOOL UnkStruct_0216ded8::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return 1;
 }
 
-void UnkStruct_0216ded8::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {}
+void UnkStruct_0216ded8::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 s32 UnkStruct_0216ded8::func_v3() {
     mUnk_6c0.func_ov000_020ab350();

@@ -244,7 +244,7 @@ void UnkStruct_02123cc0::func_ov010_020cdfec(s32 a) {
 // [r5, #228] and [r5, #232], not held in r8 and r7 (push {r4, r5, r6, lr}, not push {r4, r5, r6, r7, r8, lr}); size
 // 0x228 vs 0x220
 void UnkStruct_02123cc0::func_ov010_020ce018() {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_020205ec();
+    UnkStruct_021284e8 *p = func_020205ec();
     s32 i = func_ov011_0212b1d4(p);
     if ((data_ov000_020ca8c0 & 0x2000) == 0) {
         UnkStruct_02039208 v;
@@ -286,7 +286,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
 }
 
 void UnkStruct_02123cc0::func_ov010_020ce238() {
-    UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) func_020205ec();
+    UnkStruct_021284e8 *p = func_020205ec();
     s32 i = func_ov011_0212b1d4(p);
     mUnk_128 = data_ov000_020cada4[data_02085a7c] >> 1;
     mUnk_12c = data_ov010_02123c88[i].mUnk_00;

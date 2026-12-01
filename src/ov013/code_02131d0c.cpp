@@ -1,4 +1,5 @@
 #include "ov013/code_02131d0c.h"
+#include "main/code_020119e8.h"
 #include "ov013/code_0212f900.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
@@ -102,9 +103,9 @@ BOOL UnkStruct_021388a8::func_ov013_02132570() {
             mUnk_ad8 = 60;
             mUnk_a60 = 2;
         } else if (mUnk_ad8 == 140) {
-            func_02012398(211, (Unk02012038 *) &mUnk_5c);
+            func_02012398(211, &mUnk_5c);
         } else if (mUnk_ad8 == 122) {
-            func_02012398(225, (Unk02012038 *) &mUnk_5c);
+            func_02012398(225, &mUnk_5c);
         }
     } else if (s == 2) {
         if (mUnk_ad8 != 0) {
@@ -215,9 +216,9 @@ BOOL UnkStruct_021388a8::func_ov013_02131fb0() {
             mUnk_ad8 = 60;
             mUnk_a60 = 2;
         } else if (mUnk_ad8 == 170) {
-            func_02012398(211, (Unk02012038 *) &mUnk_5c);
+            func_02012398(211, &mUnk_5c);
         } else if (mUnk_ad8 == 146) {
-            func_02012398(225, (Unk02012038 *) &mUnk_5c);
+            func_02012398(225, &mUnk_5c);
         }
     } else if (s == 2) {
         if (mUnk_ad8 != 0) {

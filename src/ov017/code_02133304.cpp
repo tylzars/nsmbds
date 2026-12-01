@@ -1,4 +1,5 @@
 #include "ov017/code_02133304.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -6,7 +7,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {
 BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
     if (mUnk_45d == 0) {
         mUnk_3e9 = 1;
-        mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov017_02133964, 0);
+        mUnk_120.func_ov000_020a47a0(this, &data_ov017_02133964, 0);
         mUnk_420 = 0;
         mUnk_424 = -0x8000;
         mUnk_428 = 0x4000;
@@ -24,7 +25,7 @@ BOOL UnkStruct_02133d1c::func_ov017_02133304(s32 a) {
         mUnk_454 = 9;
         mUnk_456 = 3;
         mUnk_458 = 0;
-        func_02012398(0x5d, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x5d, &mUnk_5c);
         mUnk_45d = mUnk_45d + 1;
     } else if (mUnk_45d == -1) {
         mUnk_3e9 = 0;

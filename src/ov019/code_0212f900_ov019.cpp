@@ -1,4 +1,5 @@
 #include "ov019/code_0212f900_ov019.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
@@ -68,7 +69,7 @@ void UnkStruct_0213746c::func_ov019_0212f99c(UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, (Unk02012038 *) &f);
+        func_02012398(0x151, &f);
     } else {
         if (mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -109,7 +110,7 @@ void UnkStruct_0213746c::func_ov019_0212fb74(UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, (Unk02012038 *) &f);
+        func_02012398(0x151, &f);
     } else {
         if (mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -148,7 +149,7 @@ void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
             }
             func_02022134(0x14, f);
             func_02022134(0x15, f);
-            func_02012398(0x151, (Unk02012038 *) &f);
+            func_02012398(0x151, &f);
         } else {
             if (a->mUnk_8ac == 0) {
                 e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -201,7 +202,7 @@ void UnkStruct_0213746c::func_ov019_0212ff78(UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, (Unk02012038 *) &f);
+        func_02012398(0x151, &f);
     } else {
         if (mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -242,7 +243,7 @@ void UnkStruct_0213746c::func_ov019_02130150(UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, (Unk02012038 *) &f);
+        func_02012398(0x151, &f);
     } else {
         if (mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -283,7 +284,7 @@ void func_ov019_02130328(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         }
         func_02022134(0x14, f);
         func_02022134(0x15, f);
-        func_02012398(0x151, (Unk02012038 *) &f);
+        func_02012398(0x151, &f);
     } else {
         if (a->mUnk_8ac == 0) {
             e.mUnk_04 = data_ov000_020c4ec4[c] * 0x1800;
@@ -391,7 +392,7 @@ void UnkStruct_0213746c::func_v51() {
     s32 v = mUnk_870;
     func_ov019_02130ff8(0x1000);
     s32 w = mUnk_870 >> 12;
-    func_02012398(0x1ae, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x1ae, &mUnk_5c);
     if (w > (v >> 12)) {
         s32 c = mUnk_80c.y - mUnk_5c.y + 0x18000;
         s32 d = mUnk_80c.x - mUnk_5c.x;
@@ -413,7 +414,7 @@ void UnkStruct_0213746c::func_v42() {
         e.mUnk_08 = c;
         func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mUnk_11e);
     }
-    func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x70, &mUnk_5c);
 }
 
 void UnkStruct_0213746c::func_v46() {
@@ -440,9 +441,9 @@ void UnkStruct_0213746c::func_ov019_021309b8() {
     mUnk_858.z = 0;
     func_ov019_021366b8(data_ov019_02137378);
     func_ov019_0213651c(data_ov019_02137428);
-    func_02012398(0x1af, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x1af, &mUnk_5c);
     if (p->mUnk_778 & 0x800000) {
-        func_02012398(0x1b2, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1b2, &mUnk_5c);
     }
 }
 
@@ -450,7 +451,7 @@ void UnkStruct_0213746c::func_v50() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e;
     if (p->mUnk_778 & 0x800000) {
-        func_02012398(0x1b2, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x1b2, &mUnk_5c);
     }
     p->mUnk_b4 = data_ov019_0213704c[mUnk_3ee ^ 1];
     func_ov011_0212be70(p, 0x4000, 0, 0, 1, 0);
@@ -510,5 +511,5 @@ void UnkStruct_0213746c::func_v43() {
         e.mUnk_08 = c;
         func_ov000_0209ab90(data_ov019_02137180[w - 1], e.mUnk_04, e.mUnk_08, mUnk_11e);
     }
-    func_02012398(0x1ae, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x1ae, &mUnk_5c);
 }

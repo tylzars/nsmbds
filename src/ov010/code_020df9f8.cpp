@@ -419,7 +419,7 @@ BOOL UnkStruct_02126428::func_v20() {
 s32 UnkStruct_02126428::func_v0() {
     u32 v2 = mUnk_08;
     u16 v1 = mUnk_0c;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov010_02121854, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov010_02121854, 0);
     mUnk_452 = 0;
     mUnk_428 = 0;
     if (v1 == 0x55) {

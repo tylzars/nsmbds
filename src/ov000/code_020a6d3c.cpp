@@ -1,4 +1,5 @@
 #include "ov000/code_020a6d3c.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020a5b28.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
@@ -514,7 +515,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     func_020200d4(c, 10);
                 }
                 if (m3 != 0) {
-                    func_02012398(0x178, (Unk02012038 *) &o);
+                    func_02012398(0x178, &o);
                 }
             } else if (v >= 40 && v < 43) {
                 if (m4 != 0) {
@@ -530,7 +531,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                     func_02020300(q->mUnk_11e, 100);
                     func_ov000_020af30c(data_ov000_020cad40, x, y, 0, 0);
                     o.func_ov000_020aad00(v);
-                    func_02012398(0x16c, (Unk02012038 *) &o);
+                    func_02012398(0x16c, &o);
                 }
             } else if (v & 0x40000) {
                 if (m6 != 0) {
@@ -539,13 +540,13 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
             } else if ((v & 0x100000) && m7 != 0 && (!(v & 0x100) || m8 != 0)) {
                 func_ov000_0209e660(v1 << 12, v3, v & 0xff, 1, b, c, d);
                 if (m3 != 0) {
-                    func_02012398(0x178, (Unk02012038 *) &o);
+                    func_02012398(0x178, &o);
                 }
             } else if (v & 0x80000) {
                 if (m7 != 0) {
                     func_ov000_0209e7d0(v1 << 12, v3, v & 0xff, 2, b, 0, c, d);
                     if (m3 != 0) {
-                        func_02012398(0x178, (Unk02012038 *) &o);
+                        func_02012398(0x178, &o);
                     }
                 }
             }

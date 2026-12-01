@@ -1,4 +1,5 @@
 #include "ov000/code_020adc74.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -300,7 +301,7 @@ void Unk020bbbdcA::func_ov000_020ae700() {
                 func_ov000_020af30c((s32) this, p->mUnk_00, p->mUnk_02, p->mUnk_06, 0);
                 v.x = p->mUnk_00 << 12;
                 v.y = -(p->mUnk_02 << 12);
-                func_02012398(0x12a, (Unk02012038 *) &v);
+                func_02012398(0x12a, &v);
             }
         }
     }

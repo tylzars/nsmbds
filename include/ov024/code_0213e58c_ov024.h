@@ -21,7 +21,7 @@ class UnkStruct_0213f93c;
 
 typedef BOOL (UnkStruct_0213f93c::*Unk0213f93cFn)();
 
-class UnkStruct_02098c78;
+class UnkStruct_020a4820;
 
 class UnkStruct_0213f93c : public UnkStruct_020986e0 {
 public:
@@ -34,7 +34,7 @@ public:
     virtual void func_v12();
     virtual s32 func_v15();
     virtual void func_v51();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov024_0213ecc0();
     void func_ov024_0213ef20();
     BOOL func_ov024_0213ef68(Unk0213f93cFn *a);
@@ -54,7 +54,7 @@ public:
     /* 1cc3 */ u8 pad_1cc3;
 };
 
-extern const s16 data_ov024_0213f230[];
+extern Unk020a47a0 data_ov024_0213f230;
 extern Unk0213f93cFn data_ov024_0213fac0;
 
 BOOL func_ov024_0213effc(void);

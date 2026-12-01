@@ -70,8 +70,8 @@ void func_020123d8(void) {
     func_02011f5c();
 }
 
-BOOL func_02012398(u32 a, Unk02012038 *b) {
-    return func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], (UnkStruct_02039208 *) b, 127, 0);
+BOOL func_02012398(u32 a, UnkStruct_02039208 *b) {
+    return func_02012038(data_0203aeb0[a][0], data_0203aeb4[a][0], b, 127, 0);
 }
 
 void func_02012354(u32 a, UnkStruct_02039208 *b, s32 c) {

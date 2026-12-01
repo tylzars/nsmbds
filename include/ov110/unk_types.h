@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_020cd7e0.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
@@ -9,24 +10,9 @@
 class UnkStruct_0218a814;
 typedef BOOL (UnkStruct_0218a814::*Unk0218a814Fn)();
 
-class UnkStruct_02123dc4D : public UnkStruct_020986e0 {
-public:
-    UnkStruct_02123dc4D() {
-    }
-    virtual ~UnkStruct_02123dc4D() {
-    }
+class UnkStruct_020a4820;
 
-    /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_020391e8 mUnk_484;
-    /* 490 */ UnkStruct_020391e8 mUnk_490;
-    /* 49c */ u8 mUnk_49c;
-    /* 49d */ u8 mUnk_49d;
-    /* 49e */ u8 pad_49e[2];
-};
-
-class UnkStruct_02098c78;
-
-class UnkStruct_0218a814 : public UnkStruct_02123dc4D {
+class UnkStruct_0218a814 : public UnkStruct_020ce83c {
 public:
     UnkStruct_0218a814() {
     }
@@ -40,7 +26,7 @@ public:
     virtual void func_v44();
     virtual void func_v46();
     virtual void func_v49();
-    virtual void func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b);
+    virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov110_02189de0();
     BOOL func_ov110_02189e78();
     BOOL func_ov110_02189efc();

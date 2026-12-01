@@ -1,4 +1,5 @@
 #include "ov040/code_02144954.h"
+#include "main/code_020119e8.h"
 #include "ov040/code_02143634.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
@@ -20,7 +21,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
         case 0:
             if ((data_ov000_020ca8c0 & 0x200000) != 0) {
                 mUnk_3f4.func_02019440(3, 0x40000000, 0x1000, 0);
-                func_02012398(0x19a, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x19a, &mUnk_5c);
                 mUnk_562 = 1;
             }
             break;
@@ -31,7 +32,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
                 mUnk_cc.x = 0x2000;
                 mUnk_cc.y = 0;
                 mUnk_562 = 2;
-                func_02012398(0x199, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x199, &mUnk_5c);
                 data_ov000_020ca8c0 |= 0x40000;
             }
             break;
@@ -59,7 +60,7 @@ BOOL UnkStruct_02146884::func_ov040_02144954() {
                         mUnk_564 = mUnk_564 - 1;
                         if (mUnk_564 == 0) {
                             func_02022b64(225, &mUnk_52c);
-                            func_02012398(0x16e, (Unk02012038 *) &mUnk_52c);
+                            func_02012398(0x16e, &mUnk_52c);
                         }
                     }
                 }

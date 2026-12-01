@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_020d9fe4.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018b1c.h"
@@ -41,11 +42,6 @@ struct Unk02188c70 {
     /* 06 */ s16 mUnk_06;
 };
 
-struct Unk020daf10H {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-};
-
 struct Unk021872d0A {
     /* 00 */ u8 pad_00[4];
     /* 04 */ UnkStruct_020986e0 *mUnk_04;
@@ -58,8 +54,6 @@ struct Unk021872d0A {
     /* 8e */ s8 mUnk_8e;
 };
 
-void func_ov010_020f5f90(UnkStruct_02018b68 *a, Unk020daf10H *b, u32 c, u32 d, u32 e);
-void func_ov010_020f5d4c(Unk020daf10H *a);
 s32 func_ov010_020f4984(s32 a, s32 b);
 
 extern UnkStruct_02039208 data_ov010_0212acf0;
@@ -150,7 +144,7 @@ public:
     BOOL func_ov097_021875a8();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00[3];
-    /* 18 */ Unk020daf10H mUnk_18[3];
+    /* 18 */ Unk020daf10A mUnk_18[3];
 };
 
 class UnkStruct_02188984 : public UnkStruct_020986e0 {
@@ -199,7 +193,7 @@ public:
     BOOL func_ov097_021877e0();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
-    /* 08 */ Unk020daf10H mUnk_08[2];
+    /* 08 */ Unk020daf10A mUnk_08[2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s16 mUnk_20;

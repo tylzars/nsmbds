@@ -1,4 +1,5 @@
 #include "ov019/code_02131aec_ov019.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
@@ -309,7 +310,7 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
             if (p != 0) {
                 p->mUnk_4b7 = 0;
                 func_ov019_021329c0(p);
-                func_02012398(0x1b7, (Unk02012038 *) ((u8 *) this + 0x80c));
+                func_02012398(0x1b7, &mUnk_80c);
             }
             mUnk_7ec = 0;
         }

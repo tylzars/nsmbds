@@ -295,7 +295,7 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     s32 c = MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]);
     mUnk_00[0].mUnk_04 = -c >> 1;
     mUnk_00[0].mUnk_08 = -s >> 1;
-    Unk020cccf8 *p = mUnk_00;
+    UnkStruct_020391e8 *p = mUnk_00;
     do {
         p[1].mUnk_04 = p[0].mUnk_04;
         p[1].mUnk_08 = p[0].mUnk_08;
@@ -371,9 +371,9 @@ void UnkStruct_020ccb50::func_ov010_020cd09c() {
 // and asr r1, r1, #16; lsl r4, r4, #11 then asr r4, r4, #16, not lsl ip, r4, #11 then asr r4, ip, #16; add lr, r4,
 // #4096 in the loop, not add r4, r4, #4096; 14 words differ (first +0x44)
 void UnkStruct_020ccb50::func_ov010_020cd14c() {
-    Unk020cccf8 *e = func_ov010_020f4800(mUnk_00, &mUnk_00[4], &mUnk_00[4], 4, 0x400);
+    UnkStruct_020391e8 *e = func_ov010_020f4800(mUnk_00, &mUnk_00[4], &mUnk_00[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
-    Unk020cccf8 *p = &mUnk_00[4];
+    UnkStruct_020391e8 *p = &mUnk_00[4];
     s32 a = p->mUnk_04 + 0x1000;
     s32 y = p->mUnk_08 + 0x80000;
     u16 h = (u16) ((y << 11) >> 16);
@@ -394,7 +394,7 @@ void UnkStruct_020ccb50::func_ov010_020cd14c() {
 // add lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 vs
 // r1, r4, r2, ip, r2 in other order; 15 words differ (first +0x98)
 void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
-    Unk020cccf8 *e = func_ov010_020f4800((Unk020cccf8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
+    UnkStruct_020391e8 *e = func_ov010_020f4800((UnkStruct_020391e8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
     s32 z = a->z;
     s32 y = a->y;
     s32 x = a->x;
@@ -409,7 +409,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
-    Unk020cccf8 *p = &mUnk_00[3];
+    UnkStruct_020391e8 *p = &mUnk_00[3];
     s32 x0 = p->mUnk_04;
     s32 f = x0 + 0x1000;
     s32 g = p->mUnk_08 + 0x80000;

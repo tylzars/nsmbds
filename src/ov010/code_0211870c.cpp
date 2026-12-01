@@ -97,7 +97,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                     }
                     mUnk_2be = data_0208b0a0[v2]->mUnk_12;
                     if (v3 != 0) {
-                        ((void (*)(u8)) func_ov000_020a16a8)(mUnk_2be);
+                        func_ov000_020a16a8(mUnk_2be);
                         func_ov010_020ce624(v2);
                     }
                     func_ov010_020fabd8(func_0201e460(data_0208b094[v2]), (u8) v2);

@@ -68,7 +68,7 @@ void UnkStruct_0217db60::func_ov090_0217dd50(s32 a, s32 b) {
     s32 v1 = ((u32) (-b << 16) >> 6) - 0x800;
     mUnk_14 = v1;
     mUnk_16 = v1 + 0x800 + (b << 11);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0x50000, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_0217db60::func_ov090_0217dda4(s32 a) {
@@ -87,7 +87,7 @@ void func_ov090_0217ddf4(u32 a) {
 void UnkStruct_0217de10::func_ov090_0217de10(UnkStruct_02039208 *a, s32 b) {
     func_ov090_0217dea4(b);
     ((UnkStruct_ov090_02160bd4D *) this)
-        ->func_ov054_02160cc4(a, (Unk020cccf8 *) mUnk_138, (Unk020cccf8 *) &mUnk_15c, &mUnk_15c, mUnk_0a8, 0);
+        ->func_ov054_02160cc4(a, (UnkStruct_020391e8 *) mUnk_138, (UnkStruct_020391e8 *) &mUnk_15c, &mUnk_15c, mUnk_0a8, 0);
 }
 
 void UnkStruct_0217de10::func_ov090_0217de58(s32 a, u8 b, s32 c, u16 d) {
@@ -193,7 +193,7 @@ void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
 
 void UnkStruct_0217e190::func_ov090_0217e33c(s32 a) {
     func_ov090_0217e36c(a);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0, 0, 0);
 }
 
 void UnkStruct_0217e190::func_ov090_0217e36c(s32 a) {
@@ -289,7 +289,7 @@ void UnkStruct_0217e4f0::func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b) {
 void UnkStruct_0217e4f0::func_ov090_0217e66c(s32 a, s32 b) {
     func_ov090_0217e6b8(a);
     func_ov090_0217e6ac(b);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0x50000, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_0217e4f0::func_ov090_0217e6ac(s32 a) {
@@ -449,7 +449,7 @@ void UnkStruct_0217e9fc::func_ov090_0217eba0(s32 a, s32 b) {
     s32 v1 = ((u32) (-b << 15) >> 6) - 0x400;
     mUnk_14 = v1;
     mUnk_16 = v1 + 0x400 + (b << 10);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0x50000, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_0217e9fc::func_ov090_0217ebf4(s32 a) {

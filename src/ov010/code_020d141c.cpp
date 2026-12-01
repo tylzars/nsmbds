@@ -4,7 +4,7 @@
 // non-matching: this in r7, v1 in r6, v6 in r4, v7 in r5, not r4, r5, r6, r7; mov r3, #0 at +0x20, not mov r5, #0; 292
 // words differ (first +0x8)
 BOOL UnkStruct_020d0be4::func_v0() {
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov010_02121564, 0xff);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov010_02121564, 0xff);
     mUnk_5c7 = 0;
     mUnk_5c6 = 0;
     mUnk_5c5 = 0;

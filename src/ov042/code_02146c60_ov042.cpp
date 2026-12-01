@@ -1,4 +1,5 @@
 #include "ov042/code_02146c60_ov042.h"
+#include "main/code_020119e8.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
@@ -71,7 +72,7 @@ BOOL UnkStruct_02151c4c::func_ov042_02146e48() {
                     v1.y = -(data_ov000_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
                     v1.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &v1, 0, 0, 0);
-                    func_02012398(104, (Unk02012038 *) &v1);
+                    func_02012398(104, &v1);
                 }
             }
         }
@@ -99,7 +100,7 @@ BOOL UnkStruct_02151c4c::func_ov042_02146f7c() {
                     v1.y = -(data_ov000_020cad94[mUnk_40c] + data_ov042_0215180c[i]);
                     v1.z = 0x80000;
                     func_ov000_020a0b64(27, i + 2, &v1, 0, 0, 0);
-                    func_02012398(104, (Unk02012038 *) &v1);
+                    func_02012398(104, &v1);
                 }
             }
         }
@@ -113,7 +114,7 @@ BOOL UnkStruct_02151c4c::func_ov042_021470b0() {
         mUnk_40d = v0 + 1;
         mUnk_404 = 31;
     } else if (v0 != -1) {
-        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_020205ec();
+        UnkStruct_021284e8 *v1 = func_020205ec();
         if (func_ov042_021472c4(v1) != 0) {
             if (mUnk_404 != 0) {
                 mUnk_404 = mUnk_404 - 1;
@@ -124,7 +125,7 @@ BOOL UnkStruct_02151c4c::func_ov042_021470b0() {
                 v3.x = data_ov000_020cae1c[v2] + data_ov000_020cada4[v2] + 0x40000;
                 v3.y = v1->mUnk_5c.y;
                 v3.z = 0;
-                func_02012398(104, (Unk02012038 *) &v3);
+                func_02012398(104, &v3);
             }
             if (mUnk_404 == 0) {
                 mUnk_404 = ((func_ov000_0209a0e8() >> 16) & 0x3f) + 240;
@@ -169,7 +170,7 @@ BOOL UnkStruct_02151c4c::func_ov042_021472c4(UnkStruct_021284e8 *a) {
 
 BOOL UnkStruct_02151c4c::func_ov042_02147334() {
     if (func_020202a0() == 1) {
-        UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_020205ec();
+        UnkStruct_021284e8 *v1 = func_020205ec();
         s32 v2 = v1->mUnk_5c.x;
         if (mUnk_3f8 <= v2 && mUnk_3fc >= v2) {
             return 1;

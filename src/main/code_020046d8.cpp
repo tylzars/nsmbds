@@ -1,4 +1,5 @@
 #include "main/code_020046d8.h"
+#include "main/code_020119e8.h"
 #include "registers.h"
 
 void func_020051ec(void) {

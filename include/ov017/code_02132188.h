@@ -19,6 +19,6 @@ extern Unk0212f900Fn data_ov017_02133e58;
 extern Unk0212f900Fn data_ov017_02133e80;
 extern Unk0212f900Fn data_ov017_02133e88;
 
-void func_ov042_021516f0(void);
+s32 func_ov042_021516f0(void);
 UnkStruct_ov017_0212f900 *func_ov017_02133000(void);
 BOOL func_ov017_02132fc4(void);

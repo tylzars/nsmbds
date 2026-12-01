@@ -105,8 +105,7 @@ void func_ov000_020a16f0(void) {
     func_02044f34((Unk02044cc8 *) data_0208b730);
 }
 
-void func_ov000_020a16a8(void) {
-    u32 a;
+void func_ov000_020a16a8(u8 a) {
     s32 i = func_ov000_020baa2c(a);
     func_020098cc(data_ov000_020c6d54[i], 0x4000);
     func_02009980(data_ov000_020c6d54[i], 0);

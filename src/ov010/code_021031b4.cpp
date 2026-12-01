@@ -27,7 +27,7 @@ static inline BOOL func_ov010_021031b4_inline3(UnkStruct_021284e8 *a, Unk0202060
 // with ldr r1, [r9, #1400] and ldr r1, [r9, #1404] at +0x10c and +0x114, not ldr r1, [r2, #4] and ldr r1, [r2, #8]
 // after add r2, r9, r0; 808 words differ (first +0x10)
 void UnkStruct_021284e8::func_v42(BOOL a) {
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) this;
+    UnkStruct_021284e8 *v1 = this;
     s8 v2 = v1->mUnk_11e;
     s32 v3 = v1->mUnk_5c.y;
     v3 += v1->mUnk_8c.y;

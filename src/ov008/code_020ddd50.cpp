@@ -1,4 +1,5 @@
 #include "ov008/code_020ddd50.h"
+#include "main/code_020119e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -206,7 +207,7 @@ UnkStruct_020e9c00 *func_ov008_020de6a8(void) {
 
 void func_ov008_020de72c(s32 a, s32 b, s32 c) {
     UnkStruct_02039208 v(a, b, 0x76543210);
-    func_02012398(c, (Unk02012038 *) &v);
+    func_02012398(c, &v);
 }
 
 s32 UnkStruct_020eeaa4::func_ov008_020de770() {

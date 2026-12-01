@@ -296,7 +296,7 @@ void UnkStruct_021284e8::func_ov010_02117204() {
 BOOL UnkStruct_021284e8::func_ov010_0211727c(u16 *b) {
     u8 v2 = data_0208b090[mUnk_11e];
     u8 v3 = data_0208b088[mUnk_11e];
-    Unk020fa730A *v5 = (Unk020fa730A *) func_ov010_020fa77c(v2);
+    Unk020fa730A *v5 = func_ov010_020fa77c(v2);
     UnkStruct_020391e8 v4;
     Unk020fa118A *v6 = (Unk020fa118A *) data_0208b168[11] + (v5->mUnk_02 + mUnk_b60);
     *b = v6->mUnk_0e;
@@ -335,7 +335,7 @@ void UnkStruct_021284e8::func_ov010_0211743c() {
     u8 v1 = data_0208b088[mUnk_11e];
     u8 v2 = data_0208b090[mUnk_11e];
     UnkStruct_020391e8 v3;
-    Unk020fa730A *v4 = (Unk020fa730A *) func_ov010_020fa77c(v2);
+    Unk020fa730A *v4 = func_ov010_020fa77c(v2);
     mUnk_b60 = v1 == 1 ? (s16) (v4->mUnk_04 - 2) : 1;
     Unk020fa118A *v5 = (Unk020fa118A *) data_0208b168[11] + (v4->mUnk_02 + mUnk_b60);
     v3.mUnk_04 = (v5->mUnk_00 << 12) - mUnk_5c.x;

@@ -1,4 +1,5 @@
 #include "ov010/code_02120eb8.h"
+#include "main/code_020119e8.h"
 
 static inline BOOL func_ov010_021213a0_inline(UnkStruct_020986e0 *a) {
     return a->mUnk_11c == 1;
@@ -15,7 +16,7 @@ BOOL UnkStruct_021291d0::func_ov010_02120eb8(s32 a) {
         default:
             if (v1 == 1) {
                 mUnk_394 = v1 + 1;
-                func_02012398(0x4f, (Unk02012038 *) &mUnk_5c);
+                func_02012398(0x4f, &mUnk_5c);
             }
             mUnk_390 = mUnk_390 + 0x1000;
             if (mUnk_390 > 0x30000) {

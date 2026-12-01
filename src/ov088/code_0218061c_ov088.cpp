@@ -32,7 +32,7 @@ s32 UnkStruct_02182454::func_v0() {
     mUnk_4a0.z = 0;
     mUnk_3f4.func_ov010_020db118(0);
     s32 v3 = (v2 << 15) + 0x4000;
-    mUnk_430.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
+    mUnk_430.func_0201bd60(this, 0, 0, 0x8000, v3, -v3, 0, 0, 0);
     mUnk_4d9 = (v1 & 0x100000) >> 20;
     mUnk_4b0 = *(Unk02182454FnA *) &data_020848dc;
     u32 v4 = v1 & 0x100;

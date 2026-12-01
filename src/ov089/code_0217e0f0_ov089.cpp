@@ -39,7 +39,7 @@ s32 UnkStruct_0217fbb4::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     mUnk_9c.mUnk_08 = 0;
-    mUnk_484.func_0201bd60((Unk0201a834A *) this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
+    mUnk_484.func_0201bd60(this, 0, 0, 0x8000, 0x84000, -0x84000, 0, 0, 0);
     mUnk_484.mUnk_50 = 1;
     mUnk_4f4 = *(Unk0217fbb4FnA *) &data_020848dc;
     u32 v2 = v1 & 0x10000000;

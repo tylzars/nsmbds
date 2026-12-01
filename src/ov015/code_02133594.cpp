@@ -1,4 +1,5 @@
 #include "ov015/code_02133594.h"
+#include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
@@ -20,12 +21,12 @@ void UnkStruct_0213473c::func_ov015_02133594(s32 a) {
     v.z = s->z;
     if (mUnk_6ea == 1) {
         if (func_ov015_02133594_inline(p->mUnk_7ac, 3)) {
-            func_02012398(0x1af, (Unk02012038 *) &mUnk_5c);
-            func_02012398(0x14e, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x1af, &mUnk_5c);
+            func_02012398(0x14e, &mUnk_5c);
             func_ov015_02134200(0x5a);
             func_020200d4(0, 10);
         } else {
-            func_02012398(0x1b2, (Unk02012038 *) &mUnk_5c);
+            func_02012398(0x1b2, &mUnk_5c);
             func_ov015_02134200(0x3c);
         }
         v.z += 0x40000;
@@ -100,12 +101,12 @@ void UnkStruct_0213473c::func_ov015_0213388c(s32 a) {
     v.x = s->x;
     v.y = s->y;
     v.z = s->z;
-    func_02012398(0x1ae, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x1ae, &mUnk_5c);
     func_ov015_02134200(0x1e);
     p->mUnk_b4 = -p->mUnk_b4;
     p->func_v20(0x4480, 0, 0, 1, 0);
     if (mUnk_6de >= 0x5a) {
-        func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x70, &mUnk_5c);
         if (mUnk_6ea == 1) {
             func_ov015_02132e98(data_ov015_021346e0, 0);
         } else {
@@ -138,12 +139,12 @@ void UnkStruct_0213473c::func_ov015_02133a98(s32 a) {
     if (func_ov015_0213388c_inline(&mUnk_6d0, &w)) {
         return;
     }
-    func_02012398(0x1ae, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x1ae, &mUnk_5c);
     func_ov015_02134200(10);
     if (mUnk_6de < 0x5a) {
         return;
     }
-    func_02012398(0x70, (Unk02012038 *) &mUnk_5c);
+    func_02012398(0x70, &mUnk_5c);
     if (mUnk_6ea == 1) {
         func_ov015_02132e98(data_ov015_021346f8, 0);
         return;

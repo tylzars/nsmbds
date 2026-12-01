@@ -57,7 +57,7 @@ void UnkStruct_ov049_02146c60::func_ov049_02146e04(s32 a, s32 b) {
     s32 v1 = ((u32) (-b << 15) >> 6) - 0x400;
     mUnk_14 = v1;
     mUnk_16 = v1 + 0x400 + (b << 10);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0x50000, 0, 0);
+    func_ov010_020f5f90(&mUnk_00, &mUnk_08, 0x50000, 0, 0);
 }
 
 void UnkStruct_ov049_02146c60::func_ov049_02146e58(s32 a) {
@@ -212,17 +212,17 @@ s32 UnkStruct_02148004::func_v0() {
     s32 v8 = v7 << 15;
     mUnk_590 = v5;
     mUnk_594 = v8;
-    v12[0].func_0201bd60((Unk0201a834A *) this, 0, v6, v6 + 0x21000, v8, -v8, 0, 0, 0);
+    v12[0].func_0201bd60(this, 0, v6, v6 + 0x21000, v8, -v8, 0, 0, 0);
     v12[0].mUnk_55 = 0xb;
     v12[0].mUnk_4e = 0x180;
     v12[0].mUnk_51 = 1;
     v12[0].mUnk_4e = v12[0].mUnk_4e | 0x4c00;
-    v12[1].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, 0);
+    v12[1].func_0201bd60(this, 0, 0, 0, 0x17f47, 0, -0x12e4, 0, 0);
     v12[1].mUnk_55 = 0xb;
     v12[1].mUnk_4e = 0x100;
     v12[1].mUnk_51 = 1;
     v12[1].mUnk_4e = v12[1].mUnk_4e | 0x4800;
-    v12[2].func_0201bd60((Unk0201a834A *) this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, 0);
+    v12[2].func_0201bd60(this, 0, 0, 0, 0, -0x17f47, 0x12e4, 0, 0);
     v12[2].mUnk_55 = 0xb;
     v12[2].mUnk_4e = 0x80;
     v12[2].mUnk_51 = 1;
@@ -234,7 +234,7 @@ s32 UnkStruct_02148004::func_v0() {
     s32 v10 = v5 > v3 ? v5 : v3;
     mUnk_544.func_ov049_02147174(v10, v2 << 16, v7);
     mUnk_598 = 0;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov049_02147f5c, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov049_02147f5c, 0);
     if (v5 > (v2 << 16)) {
         mUnk_120.mUnk_14.mUnk_08 = v8 + 0x9000;
     } else {
@@ -473,7 +473,7 @@ void UnkStruct_02148004::func_ov049_02147d08() {
     v1[2].func_0201c080();
 }
 
-void UnkStruct_02148004::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
+void UnkStruct_02148004::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     mUnk_59d = 1;
 }
 
@@ -481,7 +481,7 @@ void UnkStruct_020a4820::func_ov049_02147d38(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
     UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
     if (v1->mUnk_11c == 1) {
-        v2->func_v61((UnkStruct_02098c78 *) this, v1);
+        v2->func_v61(this, v1);
     }
 }
 

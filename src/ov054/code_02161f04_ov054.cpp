@@ -1,10 +1,11 @@
 #include "ov054/code_02161f04_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
 void UnkStruct_02161f04::func_ov054_02161f04() {
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_08, 0, 0, 0);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_10, 0x10000, 1, 1);
-    func_ov010_020f5f90((UnkStruct_020daf10 *) this, &mUnk_18, 0, 2, 2);
+    func_ov010_020f5f90(this, &mUnk_08, 0, 0, 0);
+    func_ov010_020f5f90(this, &mUnk_10, 0x10000, 1, 1);
+    func_ov010_020f5f90(this, &mUnk_18, 0, 2, 2);
 }
 
 BOOL UnkStruct_02161f04::func_ov054_02161f5c() {
@@ -40,7 +41,7 @@ BOOL UnkStruct_0216ff78::func_v20() {
             func_02006740();
             mUnk_49c.func_ov010_020f9d2c();
             mUnk_4bc.mUnk_56 = 1;
-            func_02012398(0x13a, (Unk02012038 *) &v1->mUnk_5c);
+            func_02012398(0x13a, &v1->mUnk_5c);
             mUnk_519 = 1;
             mUnk_3e9 = 1;
             mUnk_3e4 = 1;

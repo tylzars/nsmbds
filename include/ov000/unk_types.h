@@ -33,7 +33,7 @@ extern UnkStruct_020391e8 data_ov000_020cc170;
 extern UnkStruct_020391e8 data_ov000_020cc17c;
 extern UnkStruct_020391e8 data_ov000_020cc188;
 
-struct Unk020ca8b8;
+class UnkStruct_020a0edc;
 class UnkStruct_020a4820;
 typedef void (*Unk020a4820Fn)(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
 
@@ -63,8 +63,26 @@ public:
     void func_ov000_020a46bc();
     void func_ov000_020a4714();
     void func_ov000_020a4758(s16 b, s32 c, s32 d);
-    void func_ov000_020a47a0(Unk020ca8b8 *b, Unk020a47a0 *c, u8 d);
+    void func_ov000_020a47a0(UnkStruct_020a0edc *b, Unk020a47a0 *c, u8 d);
     void func_ov000_020a4808();
+    void func_ov010_02109614(UnkStruct_020a4820 *b);
+    void func_ov000_02098c78(UnkStruct_020a4820 *a);
+    void func_ov000_0209997c(UnkStruct_020a4820 *a);
+    BOOL func_ov000_020a3cc0(UnkStruct_020a4820 *a);
+    void func_ov010_020d0984(UnkStruct_020a4820 *b);
+    void func_ov010_020d4f50(UnkStruct_020a4820 *b);
+    void func_ov010_020e3198(UnkStruct_020a4820 *b);
+    void func_ov010_020e7ac4(UnkStruct_020a4820 *b);
+    void func_ov010_020f5c88(UnkStruct_020a4820 *b);
+    void func_ov012_021307c0(UnkStruct_020a4820 *b);
+    void func_ov012_0213082c(UnkStruct_020a4820 *b);
+    void func_ov034_02141f58(UnkStruct_020a4820 *b);
+    BOOL func_ov054_021634f4(UnkStruct_020a4820 *b);
+    BOOL func_ov082_02179f7c(UnkStruct_020a4820 *b);
+    void func_ov100_02188ab0(UnkStruct_020a4820 *b);
+    void func_ov101_02185d9c(UnkStruct_020a4820 *b);
+    void func_ov101_02186ac4(UnkStruct_020a4820 *b);
+    void func_ov118_0218cdb4(UnkStruct_020a4820 *b);
     void func_ov017_02133138(UnkStruct_020a4820 *b);
     void func_ov020_021312c8(UnkStruct_020a4820 *b);
     void func_ov023_0213c1bc(UnkStruct_020a4820 *b);
@@ -80,7 +98,7 @@ public:
     BOOL func_ov121_0218cc34(UnkStruct_020a4820 *b);
     BOOL func_ov121_0218d700(UnkStruct_020a4820 *b);
 
-    /* 04 */ Unk020ca8b8 *mUnk_04;
+    /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ u8 pad_08[4];
     /* 0c */ UnkStruct_020a4820 *mUnk_0c;
     /* 10 */ UnkStruct_020a4820 *mUnk_10;

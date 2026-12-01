@@ -1,4 +1,5 @@
 #include "ov042/code_02147fec.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -37,7 +38,7 @@ BOOL UnkStruct_02151d88::func_v23() {
         mUnk_804.y = data_ov042_02151844[(func_0200e6f4() & 0x7fff) * 4 >> 15];
         mUnk_814.y = data_ov042_02151844[(func_0200e6f4() & 0x7fff) * 4 >> 15];
         mUnk_a1c = data_ov042_0215183c[mUnk_a3e];
-        func_02012398(0x171, (Unk02012038 *) (&a));
+        func_02012398(0x171, &a);
         mUnk_a39 = 1;
         mUnk_a36 = 600;
         mUnk_668.func_ov000_020ab350();

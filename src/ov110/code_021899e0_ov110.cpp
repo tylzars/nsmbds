@@ -1,4 +1,5 @@
 #include "ov110/code_021899e0_ov110.h"
+#include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020a0500.h"
@@ -63,7 +64,7 @@ s32 UnkStruct_0218a814::func_v0() {
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
-    mUnk_120.func_ov000_020a47a0((Unk020ca8b8 *) this, &data_ov110_0218a724, 0);
+    mUnk_120.func_ov000_020a47a0(this, &data_ov110_0218a724, 0);
     mUnk_120.mUnk_aa = 1;
     mUnk_120.func_ov000_020a46bc();
     mUnk_484.mUnk_04 = 0;
@@ -280,7 +281,7 @@ void UnkStruct_0218a814::func_ov110_0218a2ec(s32 a) {
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
         v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
-        func_02012398(0x15e, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x15e, &mUnk_5c);
     }
 }
 
@@ -298,8 +299,8 @@ void UnkStruct_0218a814::func_v46() {
     UnkStruct_020986e0::func_v46();
 }
 
-void UnkStruct_0218a814::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    UnkStruct_020986e0 *v1 = a->mUnk_04;
+void UnkStruct_0218a814::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+    UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) a->mUnk_04;
     UnkStruct_02039208 *v10 = &v1->mUnk_5c;
     UnkStruct_02039208 v2 = *v10;
     UnkStruct_02039208 *v11 = &b->mUnk_5c;

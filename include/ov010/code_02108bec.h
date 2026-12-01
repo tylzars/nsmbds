@@ -14,15 +14,6 @@ extern Unk0200ace4 data_ov011_0212e268;
 extern s32 data_ov011_0212e378;
 extern s32 data_ov011_0212e338;
 
-class Unk021090dcB {
-public:
-    Unk021090dcB() {
-        mUnk_00.func_0201af74();
-    }
-
-    /* 00 */ UnkStruct_0201a834 mUnk_00;
-};
-
 class UnkStruct_021284e8 : public UnkStruct_0212c2e4 {
 public:
     UnkStruct_021284e8();
@@ -561,7 +552,7 @@ public:
     void func_ov010_02120bb8(s32 b, s32 c, s32 d, s32 e, u16 f);
 
     /* 814 */ UnkStruct_020a4820 mUnk_814;
-    /* 8c4 */ Unk021090dcB mUnk_8c4;
+    /* 8c4 */ UnkStruct_0201a544 mUnk_8c4;
     /* 8e0 */ UnkStruct_0212b160 mUnk_8e0;
     /* 8f4 */ u8 pad_8f4[0x914 - 0x8f4];
     /* 914 */ UnkStruct_020391f8 mUnk_914;

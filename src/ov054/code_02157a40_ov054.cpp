@@ -1,4 +1,5 @@
 #include "ov054/code_02157a40_ov054.h"
+#include "main/code_020119e8.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
@@ -192,9 +193,9 @@ void UnkStruct_0216d774::func_ov054_021581fc() {
     UnkStruct_02039208 v1(mUnk_5c);
     func_ov000_020a0b64(0x1f, v2 | 0x80000 | (v4 << 31) | (v3 << 5), &v1, 0, 0, 0);
     if (v2 != 2) {
-        func_02012398(0x174, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x174, &mUnk_5c);
     } else {
-        func_02012398(0x16c, (Unk02012038 *) &mUnk_5c);
+        func_02012398(0x16c, &mUnk_5c);
     }
 }
 

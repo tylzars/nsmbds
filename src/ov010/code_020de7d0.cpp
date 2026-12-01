@@ -1,7 +1,7 @@
 #include "ov010/code_020de7d0.h"
 
-void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) {
-    u8 v1 = (u32) (a->mUnk_30.z & 0x80000000) >> 31;
+void UnkStruct_021261d4::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
+    u8 v1 = (u32) (a->mUnk_3c[0] & 0x80000000) >> 31;
     if (func_ov011_0212bba4(b) == 1) {
         if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_021260f4) != 0) {
             mUnk_3ee = v1;
@@ -9,7 +9,7 @@ void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
             mUnk_3b4 = mUnk_3b4 | 0x8000;
             return;
         }
-        if (((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0) == 1) {
+        if (((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0) == 1) {
             mUnk_cc.y = 0;
             if (func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_02126054) != 0 ||
                 func_ov010_020de3a8_inline(&mUnk_40c, data_ov010_021260e4) != 0 ||
@@ -48,7 +48,7 @@ void UnkStruct_021261d4::func_v61(UnkStruct_02098c78 *a, UnkStruct_020986e0 *b) 
         func_v37(b);
         return;
     }
-    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c((Unk02099b6c *) a, 0x480, 1, 0);
+    s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 != 1) {
             return;
