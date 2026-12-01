@@ -1,5 +1,5 @@
-// non-matching: sub sp, sp, #12 and add sp, sp, #12, not sub sp, sp, #20 and add sp, sp, #20; mov r2, #168 before both vec_ctor calls, not mov r2, #16;
-// no str r3, [sp, #12] and str r2, [sp, #16] after str r2, [r0, #604]; size 0x1094 vs 0x109c
+// non-matching: pool: the words at +0xef0 and +0xef8 are _ZN18UnkStruct_02039208D1Ev and _ZN18UnkStruct_02039208C1Ev,
+// not the _ZN18UnkStruct_02003080D1Ev and _ZN18UnkStruct_02003080C1Ev copies with the same code
 #include "ov000/code_020c356c.h"
 
 UnkStruct_02039208 data_ov000_020caeb8[2];
@@ -34,7 +34,7 @@ Unk020c356cFn data_ov000_020cb3e0[76] = {
 Unk020c356cFn data_ov000_020cae80[3] = {
     data_ov000_020c731c, data_ov000_020c72f4, data_ov000_020c72fc,
 };
-Unk020c356cFn data_ov000_020cb640[76] = {
+Unk020c356cFnB data_ov000_020cb640[76] = {
     data_ov000_020c732c, 0, data_ov000_020c750c, data_ov000_020c7344, 0, data_ov000_020c7354,
     data_ov000_020c735c, 0, data_ov000_020c7364, data_ov000_020c736c, data_ov000_020c74b4,
     data_ov000_020c74ac, data_ov000_020c749c, data_ov000_020c737c, data_ov000_020c748c, data_ov000_020c7484,

@@ -1,6 +1,6 @@
-// non-matching: ldr r2 (vtable) before ldr r0 for each of the last three objects, not after it; the 0x10cc and 0xefe
-// pair loaded into ip and r3 before the first str, not ldr r1 then ldr r2 between the str [r0, #4] and str [r0, #8];
-// size 0x124 vs 0x120
+// non-matching: order, regs: for data_ov000_020cc170, data_ov000_020cc17c and data_ov000_020cc188 the vtable ldr r2
+// comes before ldr r0 and both ldr of the constructor arguments (ip, r3) come before the first str, not ldr r0, ldr r2,
+// ldr r1, str r2, [r0], ldr r3; 12 words differ (first +0x58)
 #include "ov000/code_020c4d64.h"
 
 UnkStruct_020030d8 data_ov000_020cc14c[2];

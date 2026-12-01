@@ -1,9 +1,5 @@
 #include "ov127/unk_types.h"
-#include "main/code_02003bf8.h"
 
-// non-matching: no `str r3, [sp, #4]` and `str r2, [sp, #8]` after loading the data_020848dc words, `sub sp, sp, #8`
-// not `#16`; data_ov127_020b18f8 address in r2 and data_ov127_020b17b0 address in r1, not r1 and r2; size 0x7b0 vs
-// 0x7b8
 UnkStruct_020b7260 data_ov127_020b7260[6];
 
 Unk0200bed4A *data_ov127_020b71a4[47] = {
@@ -69,7 +65,7 @@ Unk020b7a10Fn data_ov127_020b6fd4[2] = {
 };
 
 Unk020b7260Fn data_ov127_020b70a4[16] = {
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
     data_ov127_020b18f0,
     data_ov127_020b18e8,
     data_ov127_020b18e0,
@@ -88,7 +84,7 @@ Unk020b7260Fn data_ov127_020b70a4[16] = {
 };
 
 Unk020b7260Fn data_ov127_020b7024[16] = {
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
     data_ov127_020b1870,
     data_ov127_020b1868,
     data_ov127_020b1860,
@@ -101,17 +97,17 @@ Unk020b7260Fn data_ov127_020b7024[16] = {
     data_ov127_020b1810,
     data_ov127_020b1818,
     data_ov127_020b1848,
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
     data_ov127_020b1798,
     data_ov127_020b1878,
 };
 
 Unk020b7260Fn data_ov127_020b7124[16] = {
-    *(Unk020b7260Fn *) &data_020848dc,
-    *(Unk020b7260Fn *) &data_020848dc,
-    *(Unk020b7260Fn *) &data_020848dc,
-    *(Unk020b7260Fn *) &data_020848dc,
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
+    0,
+    0,
+    0,
+    0,
     data_ov127_020b1800,
     data_ov127_020b17f8,
     data_ov127_020b17f0,
@@ -119,8 +115,8 @@ Unk020b7260Fn data_ov127_020b7124[16] = {
     data_ov127_020b17e0,
     data_ov127_020b17d8,
     data_ov127_020b1778,
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
     data_ov127_020b17c8,
-    *(Unk020b7260Fn *) &data_020848dc,
+    0,
     data_ov127_020b17c0,
 };

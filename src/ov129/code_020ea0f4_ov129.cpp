@@ -1,8 +1,6 @@
 #include "ov129/code_020ea0f4_ov129.h"
 #include "ov129/code_020e6230_ov129.h"
 
-// non-matching: regs, order: str ip, [lr, #8] after str r4, [lr, #4] vs before the ldr r1 pool load; last array stored
-// with str r4, [sl, #16] and str r7, [r3] vs str r4, [ip] and str r3, [ip, #8]; 30 words differ (first +0x148)
 Unk020e7260FnB data_ov129_02121f8c[4] = {
     &UnkStruct_020e7260::func_ov129_020ea76c, &UnkStruct_020e7260::func_ov129_020ea730,
     &UnkStruct_020e7260::func_ov129_020ea6f0, &UnkStruct_020e7260::func_ov129_020ea49c};
@@ -18,12 +16,12 @@ Unk020e7260Fn data_ov129_02121f5c[3] = {&UnkStruct_020e7260::func_ov129_020e825c
                                         &UnkStruct_020e7260::func_ov129_020e8214,
                                         &UnkStruct_020e7260::func_ov129_020e7eb4};
 
+Unk020e7260Fn data_ov129_02121f4c[2] = {&UnkStruct_020e7260::func_ov129_020e80fc,
+                                        &UnkStruct_020e7260::func_ov129_020e7f9c};
+
 Unk020e7260Fn data_ov129_02121f74[3] = {&UnkStruct_020e7260::func_ov129_020e7afc,
                                         &UnkStruct_020e7260::func_ov129_020e7a98,
                                         &UnkStruct_020e7260::func_ov129_020e7a08};
-
-Unk020e7260Fn data_ov129_02121f4c[2] = {&UnkStruct_020e7260::func_ov129_020e80fc,
-                                        &UnkStruct_020e7260::func_ov129_020e7f9c};
 
 void UnkStruct_020e7260::func_ov129_020ea0f4() {
     s32 v2 = 0;
