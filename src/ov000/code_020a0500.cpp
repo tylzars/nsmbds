@@ -107,9 +107,9 @@ void func_ov000_020a16f0(void) {
 
 void func_ov000_020a16a8(u8 a) {
     s32 i = func_ov000_020baa2c(a);
-    func_020098cc(data_ov000_020c6d54[i], 0x4000);
-    func_02009980(data_ov000_020c6d54[i], 0);
-    func_02009980(data_ov000_020c6d64[i], 0x400);
+    func_020098cc(data_ov000_020c6d54[0][i], 0x4000);
+    func_02009980(data_ov000_020c6d54[0][i], 0);
+    func_02009980(data_ov000_020c6d54[1][i], 0x400);
 }
 
 Unk02015258 *func_ov000_020a163c(s32 a, s32 b, void *c) {
@@ -220,7 +220,7 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {
 
 UnkStruct_020a11a8::UnkStruct_020a11a8() {
     mUnk_1d0.mUnk_24 = &mUnk_288;
-    mUnk_288.func_0201d998((Unk0201d174 *) this, 0);
+    mUnk_288.func_0201d998(this, 0);
     mUnk_288.mUnk_18 = &mUnk_1d0;
     mUnk_2bc = 0;
     mUnk_2bf = 0;

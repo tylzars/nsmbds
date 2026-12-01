@@ -13,14 +13,7 @@
 #include "types.h"
 struct Unk0205a094;
 
-struct Unk020caa38 {
-    /* 00 */ u8 pad_00[0xd0];
-    /* d0 */ Vec3 mUnk_d0;
-    /* dc */ u8 pad_dc[4];
-    /* e0 */ Vec3 mUnk_e0;
-    /* ec */ u8 pad_ec[0x14];
-    /* 100 */ s16 mUnk_100;
-};
+class UnkStruct_020a0edc;
 
 class UnkStruct_021284e8;
 
@@ -118,7 +111,7 @@ extern u8 data_0203c044[];
 #include "code_02059220.h"
 #include "code_0204430c.h"
 extern u32 data_02026634[];
-extern Unk020caa38 *data_020caa38;
+extern UnkStruct_020a0edc *data_ov000_020caa38;
 extern s32 data_ov000_020caa3c;
 extern MtxFx43 data_ov000_020caa54;
 extern MtxFx43 data_0208b6e8;

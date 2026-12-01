@@ -70,7 +70,7 @@ s32 UnkStruct_020e9b98::func_v0() {
     data_02085a88 = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     data_02085e0c = 0;
-    data_ov000_020caa38 = func_02013188(0x144, this, 0, 0);
+    data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x144, this, 0, 0);
     data_ov000_020cada4[0] = 0x100000;
     data_ov000_020cad8c[0] = 0xc0000;
     func_ov008_020e2d20();

@@ -25,7 +25,7 @@ extern Unk02148934Fn data_ov048_02148908;
 extern Unk02148934Fn data_ov048_02148910;
 extern Unk02148934Fn data_ov048_02148918;
 extern Unk02148a5cFn data_ov048_02148b80;
-extern Unk0200bed4A *data_0216fd78[];
+extern Unk0200bed4A *data_ov054_0216fd78[];
 
 class UnkStruct_021487fc : public UnkStruct_020986e0 {
 public:

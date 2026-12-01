@@ -247,4 +247,4 @@ extern Unk0218fd9cFn data_ov118_0218fd68;
 extern Unk0218fd9cFn data_ov118_0218fd70;
 extern Unk0218fd9cFn data_ov118_0218fd78;
 extern Unk0218fd9cFn data_ov118_0218fd80;
-extern Unk0200bed4A *data_0216f710;
+extern Unk0200bed4A *data_ov054_0216f710;

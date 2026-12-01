@@ -99,7 +99,7 @@ extern s16 data_ov012_02131f38[];
 extern s32 data_ov012_02131f48[];
 extern s32 data_ov012_02131f58[];
 extern s32 data_ov012_02131f74[];
-extern Unk0200bed4A *data_0216fd50[];
+extern Unk0200bed4A *data_ov054_0216fd50[];
 
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 extern s32 data_ov000_020ca8bc;

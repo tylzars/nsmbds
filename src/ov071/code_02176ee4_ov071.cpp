@@ -401,7 +401,7 @@ void UnkStruct_02178264::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 
 s32 UnkStruct_02178264::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c.x, mUnk_5c.y, 0);
-    func_0200d578(data_0216fd78[0], v1.x, v1.y, 0, 0, 3, 0, 0, 0, 0);
+    func_0200d578(data_ov054_0216fd78[0], v1.x, v1.y, 0, 0, 3, 0, 0, 0, 0);
     return 1;
 }
 

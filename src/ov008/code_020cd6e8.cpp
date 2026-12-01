@@ -488,7 +488,7 @@ void UnkStruct_020e59dc::func_v12() {}
 s32 UnkStruct_020e59dc::func_v9() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
-    s32 d = data_020caa38->mUnk_100;
+    s32 d = *(s16 *) &data_ov000_020caa38->mUnk_fc.x;
     a.y = 0;
     for (s32 i = 0; i < 8; i++) {
         u16 e;

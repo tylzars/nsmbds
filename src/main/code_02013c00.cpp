@@ -2,9 +2,9 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
-static inline void func_02013c00_inline(UnkStruct_02039208 *a, Unk020caa38 *b) {
+static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
     Vec3 *v = (Vec3 *) ((u8 *) a + 4);
-    VEC_Add(v, &b->mUnk_d0, v);
+    VEC_Add(v, &b->mUnk_cc, v);
 }
 
 void func_0201486c(s32 a, s32 b, s32 *c) {
@@ -251,7 +251,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
     UnkStruct_02039208 v2;
     s32 h;
     s32 s = data_ov000_020caa3c;
-    Unk020caa38 *p = data_020caa38;
+    UnkStruct_020a0edc *p = data_ov000_020caa38;
     s32 k;
 
     v2.x = (s32) (((s64) b[0] * s + 0x800) >> 12);

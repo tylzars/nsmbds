@@ -1,5 +1,7 @@
 #include "main/code_0201cd7c.h"
 #include "main/code_0201c1e4.h"
+#include "main/code_020a0edc.h"
+#include "main/unk_types.h"
 
 typedef BOOL (UnkStruct_0201c1e4::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
 
@@ -17,7 +19,7 @@ UnkStruct_0201d9b8::UnkStruct_0201d9b8() {
 
 UnkStruct_0201d9b8::~UnkStruct_0201d9b8() {}
 
-void UnkStruct_0201d9b8::func_0201d998(Unk0201d174 *a, u8 b) {
+void UnkStruct_0201d9b8::func_0201d998(UnkStruct_020a0edc *a, u8 b) {
     mUnk_04 = a;
     mUnk_08 = &a->mUnk_5c;
     mUnk_30 = b;
@@ -26,7 +28,7 @@ void UnkStruct_0201d9b8::func_0201d998(Unk0201d174 *a, u8 b) {
 }
 
 void UnkStruct_0201d9b8::func_0201d960(UnkStruct_02039208 *a, u8 b) {
-    mUnk_04 = data_020ca8b8;
+    mUnk_04 = data_ov000_020ca8b8;
     mUnk_08 = a;
     mUnk_30 = b;
     mUnk_32 = 0;
@@ -285,7 +287,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             }
         } else if (h & 2 && mUnk_33 == 0) {
             if (v.y <= y1) {
-                if (mUnk_04->mUnk_74 >= a->mUnk_40) {
+                if (mUnk_04->mUnk_6c.y >= a->mUnk_40) {
                     p = 1;
                 }
             }
@@ -293,7 +295,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             if (h & 8) {
                 c &= ~1;
             } else if (h & 4) {
-                if (a->mUnk_48 > mUnk_04->mUnk_d4) {
+                if (a->mUnk_48 > mUnk_04->mUnk_cc.y) {
                     c &= ~1;
                 }
             }
@@ -383,7 +385,7 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             }
         } else if (h & 2 && mUnk_33 == 0) {
             if (l1.mUnk_08 <= 0) {
-                if (mUnk_04->mUnk_74 >= a->mUnk_40) {
+                if (mUnk_04->mUnk_6c.y >= a->mUnk_40) {
                     p = 1;
                 }
             }
@@ -391,12 +393,12 @@ s32 UnkStruct_0201d9b8::func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
             if (h & 8) {
                 c &= ~1;
             } else if (h & 4) {
-                if (a->mUnk_48 > mUnk_04->mUnk_d4) {
+                if (a->mUnk_48 > mUnk_04->mUnk_cc.y) {
                     c &= ~1;
                 }
             }
             if (c & 1) {
-                UnkStruct_020391e8 l2 = func_0200b2ac(mUnk_04->mUnk_70 - x1, mUnk_04->mUnk_74 - y1, n);
+                UnkStruct_020391e8 l2 = func_0200b2ac(mUnk_04->mUnk_6c.x - x1, mUnk_04->mUnk_6c.y - y1, n);
                 if (l2.mUnk_08 > -0x1000) {
                     c &= ~1;
                 }

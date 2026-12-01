@@ -116,4 +116,4 @@ extern Unk0217f8b0Fn data_ov087_0217f87c;
 extern Unk0217f8b0Fn data_ov087_0217f884;
 extern Unk0217f8b0Fn data_ov087_0217f88c;
 extern Unk0217f8b0Fn data_ov087_0217f894;
-extern Unk0200bed4A *data_0216f714;
+extern Unk0200bed4A *data_ov054_0216f714;

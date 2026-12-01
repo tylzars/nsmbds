@@ -459,16 +459,16 @@ void UnkStruct_020d2264::func_ov008_020d23b4(Unk020d23b4 *a) {
     func_02059f10(mUnk_c90->mUnk_58, mUnk_20d0[3]);
 }
 
-static inline void func_ov008_020d2264_inline(UnkStruct_02039208 *a, Unk020caa38 *b) {
+static inline void func_ov008_020d2264_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
     Vec3 *v = (Vec3 *) ((u8 *) a + 4);
-    VEC_Add(v, &b->mUnk_e0, v);
+    VEC_Add(v, &b->mUnk_dc, v);
 }
 
 void UnkStruct_020d2264::func_ov008_020d2264(s32 a) {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
     s32 b;
-    Unk020caa38 *v4 = data_020caa38;
+    UnkStruct_020a0edc *v4 = data_ov000_020caa38;
     v1.x = 0;
     v1.y = 0;
     v1.z = -0x10000;

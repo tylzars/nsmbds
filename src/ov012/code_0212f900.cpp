@@ -36,7 +36,7 @@ s32 UnkStruct_021320d0::func_v9() {
         UnkStruct_02039208 c;
         c.x = mUnk_740 + 0xc000;
         c.y = mUnk_73c;
-        func_0200d578(data_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
+        func_0200d578(data_ov054_0216fd50[mUnk_754 - 1], c.x, c.y, 12, 0, 1, 0, 0, 0, 0);
     } else {
         a.x = mUnk_550.x;
         a.y = mUnk_550.y;
@@ -53,7 +53,7 @@ s32 UnkStruct_021320d0::func_v9() {
             UnkStruct_02039208 d(mUnk_5c);
             d.x = d.x - 0x10000;
             d.y = mUnk_73c;
-            func_0200d578(data_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
+            func_0200d578(data_ov054_0216fd50[mUnk_754 - 1], d.x, d.y, 12, 0, 1, 0, 0, 0, 0);
         }
     }
     return 1;
@@ -381,7 +381,7 @@ UnkStruct_021320d0 *func_ov012_021308cc(void) {
 
 // non-matching: str r1, [r4] then bl _ZN18UnkStruct_020cee34D2Ev only, no str r0, [r4], str r1, [r4, #1168], str r1,
 // [r4, #1156] and add r0, r4, #1012 with bl, no second str r1, [r4], no five stores to [r4, #924] to [r4, #876], no
-// three stores to [r4, #860], [r4, #796] and [r4, #780], no bl 0x20a11a8; size 0x20 vs 0x80 (D1) and 0x28 vs 0x88 (D0)
+// three stores to [r4, #860], [r4, #796] and [r4, #780], no bl _ZN18UnkStruct_020a11a8D1Ev; size 0x20 vs 0x80 (D1) and 0x28 vs 0x88 (D0)
 UnkStruct_02132200::~UnkStruct_02132200() {}
 
 s32 UnkStruct_02132200::func_v3() {

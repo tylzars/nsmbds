@@ -19,7 +19,8 @@ typedef struct Unk01ffd524 {
 
 extern Unk01ff85c8 data_020859a8;
 extern Unk01ff85c8 data_020859b0;
-extern u8 *data_020dbbac;
+typedef struct Unk020dbbac Unk020dbbac;
+extern Unk020dbbac *data_ov009_020dbbac;
 extern s32 data_ov000_020cad40;
 
 void _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev(void *a);

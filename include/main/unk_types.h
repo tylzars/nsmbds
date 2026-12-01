@@ -396,7 +396,8 @@ extern u8 data_ov000_020ca888;
 
 extern s32 data_ov000_020ca8bc;
 
-extern s32 data_ov000_020ca8d4;
+struct Unk02022cb4;
+extern Unk02022cb4 *data_ov000_020ca8d4;
 
 extern s32 data_ov000_020caa3c;
 

@@ -77,7 +77,7 @@ s32 UnkStruct_0213b30c::func_v9() {
         v.mUnk_08 = 0x1000;
         s.mUnk_00 = 0;
         s.mUnk_02 = -8;
-        func_0200d578(data_0216fda4[data_ov013_0213b6dc[mUnk_4a8]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0,
+        func_0200d578(data_ov054_0216fda4[data_ov013_0213b6dc[mUnk_4a8]], mUnk_5c.x, mUnk_5c.y, 0, 0, 0,
                       (s32 *) &v, *(u16 *) &a.mUnk_08, &s, 0);
     }
     return 1;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov128/shared_ov129.h"
 #include "registers.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020b8920_ov128.h"
@@ -31,12 +32,6 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 
-typedef struct Unk0213ad34B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-} Unk0213ad34B;
 extern Unk0213ad34B data_ov130_0213ad34[2][192];
 
 class UnkStruct_020d4b9c {

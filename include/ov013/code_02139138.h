@@ -62,4 +62,4 @@ extern u32 data_ov013_0213b698[];
 extern u16 data_ov013_0213b6dc[];
 extern void (UnkStruct_0213b30c::*data_ov013_0213bd0c)(s32);
 extern void (UnkStruct_0213b30c::*data_ov013_0213bd14)(s32);
-extern Unk0200bed4A *data_0216fda4[];
+extern Unk0200bed4A *data_ov054_0216fda4[];

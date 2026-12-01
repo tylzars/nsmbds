@@ -34,7 +34,7 @@ public:
     BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
 
     /* 00 */ u8 pad_00[4];
-    /* 04 */ Unk0201d174 *mUnk_04;
+    /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ UnkStruct_02039208 *mUnk_08;
     /* 0c */ u8 pad_0c[4];
     /* 10 */ Unk0201c1e4B *mUnk_10;

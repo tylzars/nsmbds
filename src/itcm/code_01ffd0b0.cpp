@@ -233,7 +233,7 @@ void func_01ffd0b4(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev(data_020dbbac + 0xf0);
+    _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev((u8 *) data_ov009_020dbbac + 0xf0);
 }
 
 void func_01ffd0b0(void) {

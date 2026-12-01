@@ -182,7 +182,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
             func_02020590(v22, func_02020260(v22), v19 | (v25 << 24), v24, v20);
         }
     }
-    data_ov000_020caa38 = func_02013188(0x13c, this, 0, 0);
+    data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);
     func_ov000_0209c350();
     func_ov000_020a76e8();
     data_02088f48.func_020083cc(2, 0, 0);

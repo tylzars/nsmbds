@@ -40,7 +40,7 @@ UnkStruct_02132200 *func_ov012_02130ed0(void) {
 
 // non-matching: size: mov r0, r4 and the return right after bl _ZN18UnkStruct_02018b68D1Ev, no str r0, [r4] before add
 // r0, r4, #1012, no str r0, [r4] and str r1, [r4] pair, no five stores to [r4, #924] to [r4, #876], no three stores to
-// [r4, #860], [r4, #796] and [r4, #780], no bl 0x20a11a8; size 0x88 vs 0xdc (D1) and 0x90 vs 0xe4 (D0)
+// [r4, #860], [r4, #796] and [r4, #780], no bl _ZN18UnkStruct_020a11a8D1Ev; size 0x88 vs 0xdc (D1) and 0x90 vs 0xe4 (D0)
 UnkStruct_02132378::~UnkStruct_02132378() {}
 
 s32 UnkStruct_02132378::func_v3() {
