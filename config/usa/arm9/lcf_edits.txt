@@ -1050,7 +1050,7 @@ alias func_0201ec64 __arraydtor$2736 0
 alias func_0201ec88 _Z13func_0201ec88j 0
 alias func_0201ed0c _Z13func_0201ed0cj 0
 alias func_0201ed38 _Z13func_0201ed38j 0
-alias func_0201ed50 _Z13func_0201ed50j 0
+alias func_0201ed50 _Z13func_0201ed50jPv 0
 alias func_0201ed98 _Z13func_0201ed98P12Unk0201ed98AS0_ 0
 alias func_0201ee60 _Z13func_0201ee60P18UnkStruct_02039208P11Unk0201f184 0
 alias func_0201eef8 _Z13func_0201eef8jPi 0
@@ -7162,7 +7162,7 @@ alias func_ov128_020bbc00 _Z19func_ov128_020bbc00v 0
 alias func_ov128_020bbc90 _Z19func_ov128_020bbc90v 0
 alias func_ov128_020bbd50 _ZN18UnkStruct_020bbd50D1Ev 0
 alias func_ov128_020bbd84 _ZN18UnkStruct_020bbd50D0Ev 0
-alias func_ov128_020bbdc0 _Z19func_ov128_020bbdc0v 0
+alias func_ov128_020bbdc0 _ZN18UnkStruct_020bbd5019func_ov128_020bbdc0Ev 0
 alias func_ov128_020bbe90 _ZN18UnkStruct_020bbd508func_v27Ev 0
 alias func_ov128_020bbe98 _ZN18UnkStruct_020bbd507func_v5Ei 0
 alias func_ov128_020bbeec _ZN18UnkStruct_020bbd508func_v10Ev 0

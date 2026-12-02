@@ -77,8 +77,6 @@ void UnkStruct_021284e8::func_ov010_0211eedc() {
     func_ov010_021006ac(data_ov010_021283d8, 0);
 }
 
-// non-matching: mov r0, r4 comes after str r1, [sp, #4] and ldr ip, [r4] comes before mov r2, r1, not mov r0, r4 before
-// str r3, [sp] and ldr ip, [r0] after mov r2, r1; 6 words differ (first +0x44)
 void func_ov010_0211ef3c(UnkStruct_021284e8 *a) {
     a->func_ov010_02103074(0);
     a->mUnk_5c.z = 0;

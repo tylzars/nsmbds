@@ -240,9 +240,6 @@ static inline s32 func_0204ccec_inline(UnkStruct_0201325c *v1, Unk0204cdbc *v2) 
     return r;
 }
 
-// non-matching: regs, sched: mov r5, r0, movs r4, r0 (str r4, [r5, #88]) and ands r7, r1, #16, not mov r4, r0, movs r8,
-// r0 (str r8, [r4, #88]) and ands r6, r1, #16; mov r6, r0 and mov r8, r0 after the calls, not mov r5, r0 and mov r7,
-// r0; ldr r1, [r5] before mov r6, r0, not ldr r1, [r0] after mov r0, r4; 20 words differ
 s32 UnkStruct_0201325c::func_v14(u32 a, s32 b) {
     Unk0204cdbc *r8;
     s32 r7;

@@ -145,8 +145,6 @@ void func_ov088_0217f5fc(void) {
     func_02009c64(0x4ac, 0);
 }
 
-// non-matching: size: ldr r0, [pc, #72] at +0x38 vs ldr r0, [pc, #64] reading the pool word of the earlier ldr r1 at
-// +0x18; ldr r1, [pc, #52] at +0x50 vs ldr r1, [pc, #48]; size 0x90 vs 0x8c (D1) and 0x98 vs 0x94 (D0)
 UnkStruct_021822f4::~UnkStruct_021822f4() {}
 
 void UnkStruct_020986e0::func_ov088_0217f734() {
@@ -522,8 +520,6 @@ UnkStruct_021822f4 *func_ov088_021803e0(void) {
     return new UnkStruct_021822f4();
 }
 
-// non-matching: size: ldr r0, [pc, #80] at +0x58 vs ldr r0, [pc, #64] reading the pool word of the earlier ldr r1 at
-// +0x20; size 0xb4 vs 0xb0 (D1) and 0xbc vs 0xb8 (D0)
 UnkStruct_02182454::~UnkStruct_02182454() {}
 
 s32 UnkStruct_02182454::func_v3() {

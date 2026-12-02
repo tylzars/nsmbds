@@ -396,6 +396,7 @@ public:
     virtual s32 func_v10();
     virtual BOOL func_v27();
     virtual void func_v36();
+    void func_ov128_020bbdc0();
 
     /* 2520 */ UnkStruct_0209ce28 mUnk_2520;
     /* 25e8 */ UnkStruct_02023180 mUnk_25e8;

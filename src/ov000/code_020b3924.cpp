@@ -219,7 +219,7 @@ void UnkStruct_020b4d94::func_ov000_020b3d00(Unk020b4d94A *a) {
     }
 }
 
-// non-matching: no mov r1, r9 after mov r0, r4 at +0xd8 before the func_0201ed50 call; size 0x3d8 vs 0x3dc
+// non-matching: 24 words differ from +0x1cc (register allocation)
 void UnkStruct_020b4d94::func_ov000_020b3924(u32 b) {
     Unk020b4d94A s;
     u16 *p9;
@@ -245,7 +245,7 @@ void UnkStruct_020b4d94::func_ov000_020b3924(u32 b) {
         p6 = (u16 *) func_02045040((Unk02044cc8 *) data_0208b730, 0x800, -4);
         q2 = (u16 *) func_02045040((Unk02044cc8 *) data_0208b730, 0x2000, -4);
     }
-    func_0201ed50(b);
+    func_0201ed50(b, p9);
     func_02008934(0xc0010258, p8);
     func_02008934(0xc0000257, q0);
     if (data_ov000_020cacbc != 0xffff && data_ov000_020c7fc4[data_ov000_020cacbc] != 0x7a5) {

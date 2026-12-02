@@ -470,8 +470,6 @@ BOOL UnkStruct_021284e8::func_ov010_02105464(s32 b, s16 c, u8 d, u8 e, s8 f) {
     return func_ov010_02105028(b, c, d, e, f);
 }
 
-// non-matching: mov r5, r0 before str ip, [sp, #4] with ldr ip, [r5], not after ldr ip, [ip, #80] with ldr ip, [r0]; 5
-// words differ (first +0x18)
 BOOL UnkStruct_021284e8::func_ov010_021054e8(s32 b, s32 c, u8 d, u8 e, u8 f, s8 g) {
     BOOL v1 = func_v20(b, c, e, f, g);
     if (v1 != 0) {

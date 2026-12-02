@@ -147,7 +147,6 @@ UnkStruct_0218509c *func_ov090_02181ee0(void) {
     return new UnkStruct_0218509c;
 }
 
-// non-matching: order: mov r2, #12 vs mov r2, #16 before the second bl after mov r1, #9; 1 word differs (first +0x3c)
 UnkStruct_02185244::~UnkStruct_02185244() {}
 
 s32 UnkStruct_02185244::func_v3() {

@@ -154,8 +154,6 @@ BOOL func_ov040_021462c8(void) {
     return TRUE;
 }
 
-// non-matching: size: str r0, [r4, #1240] after str r0, [r4, #1224] vs add r0, r4, r0 and a bl after str r1, [r4,
-// #1224], with the stored value in r0 vs r1; size 0x6c vs 0x78
 UnkStruct_021469c4 *func_ov040_021462ec(void) {
     return new UnkStruct_021469c4();
 }

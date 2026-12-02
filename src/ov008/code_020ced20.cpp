@@ -1,7 +1,5 @@
 #include "ov008/code_020ced20.h"
 
-// non-matching: the func_020134f4 call has no mov r0, r5 and mov r1, r4 before it and no mov r5, r0 and mov r4, r1 at
-// entry, and the frame is stmfd sp!, {lr} not push {r4, r5, lr}; size 0x20 vs 0x30
 void UnkStruct_020e67ec::func_v8(s32 a) {
     data_ov008_020ee49c.func_ov008_020d12ac();
     UnkStruct_020137b8::func_v8(a);

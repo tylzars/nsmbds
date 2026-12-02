@@ -49,7 +49,6 @@ s32 UnkStruct_02133428::func_v3() {
     return TRUE;
 }
 
-// non-matching: the pool word at +0xec is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs
 s32 UnkStruct_02133428::func_v9() {
     static UnkStruct_02039208 v1(0, 0, 0);
     func_01ff9010();

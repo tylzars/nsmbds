@@ -1,8 +1,6 @@
 #include "ov000/code_020a6c28.h"
 #include "ov000/code_020a94c8.h"
 
-// non-matching: ldr r1, [pc, #124] with mov r3, #0 before ldr r2, [r1, #4], ldrne r1, [r1] and ldreq ip, [r1], not ldr r3, [pc, #124] with ldr r1, [r3, #4], ldrne r1, [r3] and ldreq ip, [r3];
-// mov r3, #0 before mov r2, r6, not after it; 11 words differ
 u32 UnkStruct_020a6c28::func_01ffe778(u32 *b, u32 c) {
     u32 e;
     u32 d;

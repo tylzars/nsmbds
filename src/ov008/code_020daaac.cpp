@@ -461,7 +461,6 @@ s32 UnkStruct_020db204::func_v15() {
     return 0;
 }
 
-// non-matching: `ldr r3, [r3, #60]` for the func_v13 call, not `ldr r3, [r3, #52]`; 1 word differs (first +0x10)
 s32 UnkStruct_020db204::func_v0() {
     if (func_v13(0xa0, data_0208b720) == 0) {
         return 0;

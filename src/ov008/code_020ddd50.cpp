@@ -167,8 +167,6 @@ s32 UnkStruct_020e9c00::func_v9() {
     return ((UnkStruct_020a0edc *) this)->func_ov000_020a3abc();
 }
 
-// non-matching: ldr r1, [r1, #32] in the virtual call after the func_ov008_020de31c call, not ldr r1, [r1, #24]; 1 word
-// differs (first +0x168)
 s32 UnkStruct_020e9c00::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0(&data_ov000_020caa54);

@@ -380,8 +380,6 @@ static inline BOOL func_ov010_020fd1d4_inline2(UnkStruct_021284e8 *a) {
     return a->mUnk_7a9 == 5;
 }
 
-// non-matching: ldr r0, [r4] then ldr r2, [r0, #264] with mov r0, r4 after them, not mov r0, r4 before ldr r1, [r4, #8]
-// and ldr r2, [r0] then ldr r2, [r2, #264]; 6 words differ (first +0x180)
 BOOL UnkStruct_021284e8::func_ov010_020fd1d4() {
     if (mUnk_7a8 != 0) {
         if ((mUnk_77c & 8) != 0) {

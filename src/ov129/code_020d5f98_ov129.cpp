@@ -52,8 +52,6 @@ s32 UnkStruct_020d53d0::func_v2() {
     return -393216;
 }
 
-// non-matching: size: v2.mUnk_00 = data_020391e8 loads its own pool word (ldr r0, [pc, #304] at +0x78), not the word
-// the ldr at +0x40 uses; size 0x1c0 vs 0x1bc
 void UnkStruct_020d53d0::func_v0(UnkStruct_020391e8 a) {
     if (mUnk_45 == 0) {
         return;

@@ -194,13 +194,12 @@ BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
     return 0;
 }
 
-// non-matching: the data_0203c960 pointer is `ldr r2, [pc, #44]` in r2 and the 0x7a5 constant in r1, not in r3 and r2; `mov r1, #0` before the func_02008934 call, not absent; size 0x4c vs 0x48
-u32 func_0201ed50(u32 a) {
+u32 func_0201ed50(u32 a, void *b) {
     if (a < 0xb9) {
         s32 v = data_0203c960[a];
 
         if (v != 0x7a5) {
-            func_02008934(v, 0);
+            func_02008934(v, b);
             return 1;
         }
     }

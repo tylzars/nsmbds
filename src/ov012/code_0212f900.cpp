@@ -378,9 +378,6 @@ UnkStruct_021320d0 *func_ov012_021308cc(void) {
     return new UnkStruct_021320d0();
 }
 
-// non-matching: str r1, [r4] then bl _ZN18UnkStruct_020cee34D2Ev only, no str r0, [r4], str r1, [r4, #1168], str r1,
-// [r4, #1156] and add r0, r4, #1012 with bl, no second str r1, [r4], no five stores to [r4, #924] to [r4, #876], no
-// three stores to [r4, #860], [r4, #796] and [r4, #780], no bl _ZN18UnkStruct_020a11a8D2Ev; size 0x20 vs 0x80 (D1) and 0x28 vs 0x88 (D0)
 UnkStruct_02132200::~UnkStruct_02132200() {}
 
 s32 UnkStruct_02132200::func_v3() {

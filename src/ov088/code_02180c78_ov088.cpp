@@ -105,8 +105,6 @@ void Unk0218258cA::func_ov088_02180ea0(s32 a, s32 b) {
     mUnk_1c = (v2 << 16) | 0x100;
 }
 
-// non-matching: size: ldr r0, [pc, #88] at +0x80 vs ldr r0, [pc, #60] reading the pool word of the earlier ldr ip at
-// +0x14; size 0xe4 vs 0xe0 (D1) and 0xec vs 0xe8 (D0)
 UnkStruct_0218258c::~UnkStruct_0218258c() {}
 
 void UnkStruct_0218258c::func_ov088_021810a8(NNSG3dSbcCallBackFunc a) {

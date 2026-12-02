@@ -505,7 +505,6 @@ void UnkStruct_020db3bc::func_v19(s32 a) {
     data_ov128_020fe5c0 = 1;
 }
 
-// non-matching: no mov r0, r4 before the func_ov128_020bbdc0 call; size 0x12c vs 0x130
 s32 UnkStruct_020db3bc::func_v0() {
     void *v1;
     void *v2;

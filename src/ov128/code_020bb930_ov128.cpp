@@ -109,7 +109,7 @@ void func_ov128_020bbc90(void) {
     reg_G2S_DB_BG2CNT &= ~0x40;
 }
 
-void func_ov128_020bbdc0(void) {
+void UnkStruct_020bbd50::func_ov128_020bbdc0() {
     void *v1 = func_020087f0(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;

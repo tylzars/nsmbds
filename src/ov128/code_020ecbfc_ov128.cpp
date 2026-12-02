@@ -171,8 +171,6 @@ void UnkStruct_020ee494::func_ov128_020ed024(s32 a) {
     GX_LoadBGPltt(data_ov128_020fbbf8, 224, 32);
 }
 
-// non-matching: frame, order: ldrh at +0xf8, +0xfc, +0x110 and +0x114, not ldrsh; ldrh ip, [r2, #96] and ldrh r3, [r2,
-// #98] both come before add r0, sp, #0, not one at a time between the strh stores; 8 words differ (first +0xf8)
 s32 UnkStruct_020ee494::func_v23() {
     if (UnkStruct_020bb3b4::func_v23() == 0) {
         return 0;

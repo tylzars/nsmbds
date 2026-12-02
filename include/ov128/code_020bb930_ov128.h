@@ -20,7 +20,6 @@ void func_ov128_020bbb10(void);
 void func_ov128_020bbb2c(void);
 void func_ov128_020bbc00(void);
 void func_ov128_020bbc90(void);
-void func_ov128_020bbdc0(void);
 void func_ov128_020bc120(s32 a);
 void func_ov128_020bc130(void);
 void func_ov128_020bc140(void);
