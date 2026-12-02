@@ -800,7 +800,7 @@ alias func_02016dc8 _ZN18UnkStruct_020170ac13func_02016dc8Ev 0
 alias func_020167a8 _ZN18UnkStruct_02016614D1Ev 0
 alias func_02016a24 _ZN18UnkStruct_020167f4D1Ev 0
 
-alias func_02000b44 _Z13func_02000b44v 0
+alias func_02000b44 _Z13func_02000b44j 0
 alias func_02001000 _Z13func_02001000v 0
 alias func_0200102c _Z13func_0200102cj 0
 alias func_02001050 _Z13func_02001050j 0

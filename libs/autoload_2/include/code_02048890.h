@@ -106,7 +106,7 @@ void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c);
 Unk02048890N *func_020490bc(Unk02048890 *h, s32 a);
 Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b);
 Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b);
-void func_020491b4(Unk02048890 *h, Unk02048890N *n);
+void func_020491b4(Unk02048890 *h, Unk02048890N *n, u32 k);
 void func_020492a0(void);
 
 #ifdef __cplusplus

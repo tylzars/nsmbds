@@ -17,8 +17,8 @@ extern void OS_GetMacAddress(void *a);
 
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern s32 func_0207077c(void (*a)(Unk0204ae54 *));
-extern s32 func_02070f0c(void (*a)(Unk0204ae54 *), void *b, u16 c, void *d, u16 e, s32 f);
+extern s32 func_0207077c(void (*a)(void *), struct Unk0207077c *b);
+extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 
 extern s32 data_0208b808;
 extern u16 data_0208b7ac;
@@ -132,7 +132,7 @@ BOOL func_0204b898(void) {
     }
     data_0208b880.mUnk_06 = WM_GetDispersionScanPeriod();
     data_0208b880.mUnk_00 = data_0208b980;
-    r = func_0207077c(func_0204b748);
+    r = func_0207077c((void (*)(void *)) func_0204b748, (struct Unk0207077c *) &data_0208b880);
     if (r == 2) {
         return 1;
     }
@@ -312,7 +312,7 @@ void func_0204b414(Unk0204ae54 *m) {
 BOOL func_0204b39c(void) {
     s32 r;
 
-    r = func_02070f0c(func_0204b27c, data_0208be40, (u16) data_0208b828, data_0208bb40, (u16) data_0208b7bc, 1);
+    r = func_02070f0c((void (*)(void *)) func_0204b27c, data_0208be40, (u16) data_0208b828, (u32) data_0208bb40, (u16) data_0208b7bc, 1);
     if (r == 2) {
         return 1;
     }

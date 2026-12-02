@@ -3,11 +3,12 @@
 #include "code_02066e64.h"
 #include "code_01ffa438.h"
 
-extern s32 func_02072230(Unk02072498 *a, u8 *b, s32 c);
+typedef struct Unk02072230 Unk02072230;
+extern s32 func_02072230(Unk02072230 *a, void *b, s32 c);
 extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
 extern s32 func_02075b50(s32 a, s32 b, s32 c);
 extern s32 func_0207507c(u32 a, s32 b);
-extern s32 func_02074ecc(u16 a);
+extern s32 func_02074ecc(void);
 extern s32 func_02074b6c(void);
 
 extern Unk02072498E data_02097710;
@@ -61,7 +62,7 @@ s32 func_020749e0(void) {
     } else if (f[2] != 0) {
         r = func_0207507c(2, f[2]);
     } else if (f[1] != 0) {
-        r = func_02074ecc(f[1]);
+        r = func_02074ecc();
     } else {
         r = func_02074b6c();
     }
@@ -433,7 +434,7 @@ s32 func_02074100(u8 *a, s32 b) {
     if (r != 0) {
         return r;
     }
-    r = func_02072230(c, a, b);
+    r = func_02072230((Unk02072230 *) c, a, b);
     if (r != 0) {
         return r;
     }
@@ -504,7 +505,7 @@ s32 func_02073f74(u8 *a, s32 b) {
     if (r != 0) {
         return r;
     }
-    r = func_02072230(c, a, b);
+    r = func_02072230((Unk02072230 *) c, a, b);
     if (r != 0) {
         return r;
     }

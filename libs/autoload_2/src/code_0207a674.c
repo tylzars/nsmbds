@@ -26,12 +26,12 @@ extern void _Z13func_020045ecv(void);
 extern void func_020651b8(void);
 extern u16 func_02064080(OSLockWord *a);
 extern s32 func_02064120(u16 a);
-extern void func_02063fec(s32 a);
+extern s32 func_02063fec(u16 a);
 extern void func_02065d0c(void);
 extern u16 WM_GetAllowedChannel(void);
 extern s32 func_02070ccc(void *a, s32 b, void *c, u16 d, s32 e, s32 f, s32 g);
 extern s32 func_02070f78(void *a, void *b, u16 c, void *d, u16 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern void func_020774e4(void *a, s32 b);
+extern void func_020774e4(void (*a)(s32, s32, s32), s32 b);
 extern u32 func_0207796c(u32 a, u16 b, void*c);
 extern void func_02077a34(void);
 extern void func_02078358(u32 a, u32 b);
@@ -480,10 +480,10 @@ void func_0207b298(Unk0207b298 *a) {
         if (a->mUnk_3c == data_02098088->mUnk_05e4) {
             DC_InvalidateRange(&data_02098088->mUnk_04c0, 0xc0);
             func_0207796c((u32) (func_0207b124), a->mUnk_12, &data_02098088->mUnk_04c0);
-            func_020774e4(func_0207b124, 1);
+            func_020774e4((void (*)(s32, s32, s32)) func_0207b124, 1);
         }
     case 4:
-        func_020774e4(func_0207b124, 0);
+        func_020774e4((void (*)(s32, s32, s32)) func_0207b124, 0);
         if (data_02098088->mUnk_5ef8 != 0) {
             func_0207b37c();
         } else {
@@ -1154,7 +1154,7 @@ void func_0207c790(u32 a) {
     }
 }
 
-void func_0207c7f4(s32 a, Unk0207c81c *b) {
+void func_0207c7f4(u16 a, Unk0207c81c *b) {
     if (b->mUnk_00 == 0) {
         func_02063fec(a);
     }

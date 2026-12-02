@@ -11,7 +11,7 @@ extern s32 func_020739c0(u8*a, s32 b, u8 c, u32 d, u32 e);
 extern s32 func_02073864(u8*a, s32 b, u8 c, u32 d, u32 e);
 extern s32 func_02073604(u8*a, s32 b, u8 c, const void*d, u8 e);
 
-s32 func_02072230(Unk02072230 *a, void *b) {
+s32 func_02072230(Unk02072230 *a, void *b, s32 n) {
     s32 r;
     s32 i;
     u32 t;

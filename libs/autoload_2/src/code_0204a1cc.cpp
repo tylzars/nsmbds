@@ -21,14 +21,14 @@ extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
 extern void func_02065d0c(void);
 extern s32 func_02070504(s32 a);
-extern s32 func_02071880(void *a, s32 b, void *c);
+extern s32 func_02071880(WMDataSharingInfo *a, void *b, void *c);
 extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
 extern s32 func_020788a4(s32 a);
 extern u32 func_02078bdc(s32 a, s32 b);
-extern s32 func_02078cf0(void *a, void *b, s32 c, s32 d, s32 e);
+extern s32 func_02078cf0(u32 a, struct Unk02078cf0 *b, u32 c, u32 d, u32 e);
 
 extern u16 data_0208b838[7];
 extern Unk02044cc8 *data_0208b7fc;
@@ -228,7 +228,7 @@ s32 func_0204a940(s32 a) {
 }
 
 BOOL func_0204a8d8(s32 a) {
-    s32 r = func_02071880(data_0208c8a0, a, data_0208bc40);
+    s32 r = func_02071880((WMDataSharingInfo *) data_0208c8a0, (void *) a, data_0208bc40);
 
     if (r == 7) {
         return 1;
@@ -333,7 +333,7 @@ void func_0204a640(s32 a, s32 b) {
     data_0208b838[5] = x.mUnk_16[5];
     data_0208b838[6] = x.mUnk_16[6];
     data_0208b7b0 = func_02045040(data_0208b7fc, 0xc000, 32);
-    if (func_02078cf0(data_0208b7b0, &x, a, b, 1) != 0) {
+    if (func_02078cf0((u32) data_0208b7b0, (Unk02078cf0 *) &x, a, b, 1) != 0) {
         func_020045ec();
     }
     func_02078bdc(0x100, 3);

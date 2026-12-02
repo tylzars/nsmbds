@@ -92,7 +92,7 @@ s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g,
     return func_0207101c(a, b, c, d, (u32) e, &m);
 }
 
-s32 func_02070f0c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f) {
+s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f) {
     Unk02070e48 m;
 
     func_02066e98(0, (u32 *)&m, 28);

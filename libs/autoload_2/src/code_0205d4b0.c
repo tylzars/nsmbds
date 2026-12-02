@@ -40,14 +40,14 @@ extern u8 data_027e0834[];
 
 extern void SND_SetPlayerVolume(s32 a, s32 b);
 extern void SND_StopSeq(s32 a);
-extern void func_02067a54(s32 a);
-extern void SND_PrepareSeq(s32 a);
+extern void func_02067a54(u32 a, u32 b);
+extern void SND_PrepareSeq(s32 a, const void *b, u32 c, const void *d);
 extern void SND_SetTrackAllocatableChannel(s32 a, u32 b, u32 c);
 extern s32 func_02067db4(void);
 extern u32 func_020684fc(void);
 extern u32 SND_IsFinishedCommandTag(u32 a);
 extern void SND_StartPreparedSeq(s32 a);
-extern void func_020679ac(s32 a);
+extern void func_020679ac(u32 a, u32 b);
 extern void SND_SetPlayerLocalVariable(s32 a, s32 b, s32 c);
 extern void SND_SetPlayerTempoRatio(s32 a, s32 b);
 extern void SND_SetTrackPan(s32 a, u32 b, s32 c);
@@ -173,7 +173,7 @@ void func_0205d738(Unk0205d4b0 *a, s32 b) {
     if (b == a->mUnk_2e) {
         return;
     }
-    func_02067a54(a->mUnk_3c);
+    func_02067a54(a->mUnk_3c, b);
     a->mUnk_2e = b;
 }
 
@@ -193,14 +193,14 @@ void func_0205d774(Unk0205d4b0 *a, s32 b) {
     a->mUnk_2c = 2;
 }
 
-void func_0205d7c4(Unk0205d4b0 *a) {
+void func_0205d7c4(Unk0205d4b0 *a, const void *b, u32 c, const void *d) {
     Unk0205d6e4G *g = a->mUnk_04;
-    s32 c;
+    s32 n;
 
-    SND_PrepareSeq(a->mUnk_3c);
-    c = g->mUnk_1c;
-    if (c != 0) {
-        SND_SetTrackAllocatableChannel(a->mUnk_3c, 65535, c);
+    SND_PrepareSeq(a->mUnk_3c, b, c, d);
+    n = g->mUnk_1c;
+    if (n != 0) {
+        SND_SetTrackAllocatableChannel(a->mUnk_3c, 65535, n);
     }
     func_0205d69c(a);
     a->mUnk_30 = func_02067db4();
@@ -306,8 +306,8 @@ void func_0205da40(void) {
     }
 }
 
-s32 func_0205daf4(s32 a) {
-    func_020679ac(a);
+s32 func_0205daf4(s32 a, s16 b) {
+    func_020679ac(a, b);
     return 1;
 }
 

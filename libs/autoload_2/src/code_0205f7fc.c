@@ -42,7 +42,7 @@ typedef struct Unk0205d4b0H Unk0205d4b0H;
 extern Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
 extern void *func_0205d6e4(s32 a, Unk0205d4b0 *b);
 extern void func_0205d81c(Unk0205d4b0 *a);
-extern void func_0205d7c4(void *a, void *b, u32 c, void *d);
+extern void func_0205d7c4(Unk0205d4b0 *a, const void *b, u32 c, const void *d);
 extern void func_0205dd00(Unk0205d4b0H *a, s32 b);
 extern void func_0205dc9c(Unk0205d4b0H *a, s32 b);
 extern void func_0205db80(Unk0205d4b0H *a, s32 b, s32 c);

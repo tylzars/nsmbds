@@ -26,7 +26,7 @@ extern void func_02073ea4(s32 a, s32 b, u32 c);
 extern s32 func_02074450(s32 a, s32 b, void*c, u32 d);
 extern s32 func_020743f8(s32 a, s32 b, void*c, s32 d, void*e, u32 f);
 extern s32 func_02074498(s32 a, u32 b);
-extern void func_02074588(void *a, s32 b, void *c, void *d, s32 e, s32 f);
+extern s32 func_02074588(struct Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f);
 extern void func_02074764(u32 a);
 extern s32 func_0207472c(s32 a);
 
@@ -239,7 +239,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, 0x8c0);
-        func_02074588(l->mUnk_004, 0x20000, data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
+        func_02074588((Unk02072fc4N *) l->mUnk_004, 0x20000, data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
         return;

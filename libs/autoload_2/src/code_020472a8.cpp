@@ -16,20 +16,20 @@
 
 typedef struct Unk02065528 Unk02065528;
 extern void OS_SleepThread(Unk02065528 *a);
-extern u32 func_0207ce20(void);
+extern s32 func_0207ce20(struct Unk0207ce20 *a);
 extern u64 func_01ffa9a0(void);
 extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern s32 func_02070504(s32 a);
-extern u32 func_02065054(void *a);
+extern s32 func_02065054(struct Unk02064dd8 *a);
 extern void func_02064fcc(void *a);
-extern void func_02065068(void *a);
+extern void func_02065068(struct Unk02064dd8 *a);
 extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u32 f);
-extern void func_020491b4(void *a, void *b, u32 c);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
+extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
 extern void func_02048f3c(Unk02048890 *a, Unk02048890N *b);
 
 extern u32 data_0208b7b8;
@@ -96,7 +96,7 @@ static inline BOOL func_020472a8_inline(Unk0208c0c0 *a, Unk0208c0c0 *b) {
 void func_020472a8(Unk0208c0c0 *a) {
     u32 i;
 
-    if (func_0207ce20() != 0) {
+    if (func_0207ce20((struct Unk0207ce20 *) a) != 0) {
         data_0208b7b8 = 1;
         return;
     }
@@ -352,12 +352,12 @@ void func_02047c90(u16 *a) {
 void func_02047cac(void) {
     u8 *p = (u8 *)&data_0208c3c0;
 
-    if (func_02065054(p + 0x400) == 0) {
+    if (func_02065054((Unk02064dd8 *) (p + 0x400)) == 0) {
         p += 0x400;
         do {
             func_02064fcc(p);
-            func_02065068(p);
-        } while (func_02065054(p) == 0);
+            func_02065068((Unk02064dd8 *) p);
+        } while (func_02065054((Unk02064dd8 *) p) == 0);
     }
 }
 
@@ -405,7 +405,7 @@ void func_02047d48(void *a) {
             r->mUnk_a0 = l1;
             r->mUnk_9c = l2;
             s = OS_DisableInterrupts();
-            func_020491b4(q, r, l1);
+            func_020491b4((Unk02048890 *) q, (Unk02048890N *) r, l1);
             OS_RestoreInterrupts(s);
         } else {
             FS_CloseFile((FSFile *)r->mUnk_38);

@@ -38,7 +38,7 @@ typedef struct Unk0207101c {
 s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 s32 func_02070e48(void (*a)(void *), u16 b);
 s32 func_02070e90(void (*a)(void *), void *b);
-s32 func_02070f0c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f);
+s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *f);
 

@@ -26,7 +26,7 @@ extern void func_0204dcb4(s32 a, s32 b);
 extern s32 func_02060244(void*a, s32 b);
 extern void func_0205d1e8(void);
 extern s32 func_0205ffdc(s32 a, void*b);
-extern s32 func_0205ffa8(s32 a);
+extern s32 func_0205ffa8(u32 a, void *b);
 extern void func_0205e878(s32 a);
 extern s32 func_02060bec(void*a, void*b, s32 c);
 extern void func_0205d218(void);
@@ -282,7 +282,7 @@ s32 func_0204f194(s32 a) {
     if (data_0208fbb8 == 0) {
         return 0;
     }
-    r = func_0205ffa8(a);
+    r = func_0205ffa8(a, data_0208fbb8);
     if (r != 0) {
         data_0208fbd0 = func_0205f2d4((Unk0205f15c *)data_0208fbb8);
     }

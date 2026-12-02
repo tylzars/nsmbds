@@ -29,7 +29,8 @@ extern void func_02065d0c(void);
 extern s32 func_02078484(void *a, s32 b, s32 c);
 extern void func_020045ec(void);
 extern s32 func_0207e344(s32 a, s32 b);
-extern void func_02078124(void *a, void *b, u16 c);
+struct Unk02077340;
+extern void func_02078124(struct Unk02077340 *a, const void *b, u32 c, u16 d);
 extern s32 func_02078470(void);
 extern s32 func_0207845c(void);
 extern u8 func_020783fc(void);
@@ -823,8 +824,8 @@ void func_02075688(s32 a, Unk02075688M *b) {
     case 28:
         for (k = 0; k < 16; k++) {
             if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
-                func_02078124(data_0209804c->mUnk_1788[k].mUnk_0e4, data_0209804c->mUnk_1340[0],
-                              data_0209804c->mUnk_1788[k].mUnk_5c6);
+                func_02078124((struct Unk02077340 *) data_0209804c->mUnk_1788[k].mUnk_0e4, data_0209804c->mUnk_1340[0],
+                              data_0209804c->mUnk_1788[k].mUnk_5c6, data_0209804c->mUnk_1788[k].mUnk_5c8);
                 data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
             }
         }

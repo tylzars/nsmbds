@@ -211,7 +211,7 @@ void func_0207c6e8(s32 a);
 void func_0207c734(Unk0207c414 *a);
 void func_0207c754(s32 a);
 void func_0207c790(u32 a);
-void func_0207c7f4(s32 a, Unk0207c81c *b);
+void func_0207c7f4(u16 a, Unk0207c81c *b);
 void func_0207c81c(u16 a, Unk0207c81c *b);
 void func_0207c89c(Unk0207c89c *a);
 void func_0207c8d0(Unk0207c89c *a);

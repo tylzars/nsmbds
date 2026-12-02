@@ -16,7 +16,7 @@ extern u32 OS_GetTickLo(void);
 extern u64 func_01ffa9a0(void);
 
 extern s32 func_0207b570(void);
-extern void func_0207b6e4(void *a, void *b);
+extern void func_0207b6e4(struct Unk0207b6e4 *a, void *b);
 extern void func_0207b548(void*a);
 extern void func_0207b474(void*a, u32 b);
 extern void func_0204a0d0(void);
@@ -96,7 +96,7 @@ u32 func_02046644(void *a) {
     MI_CpuCopy8(b.mUnk_16.mNickName, b.mUnk_02, b.mUnk_01 * 2);
     b.mUnk_00 = (b.mUnk_00 & ~0xf0) | 0x70;
     data_0208b7d8 = func_02044a8c((s32)func_0207b570(), 32);
-    func_0207b6e4(data_0208b7d8, &b);
+    func_0207b6e4((Unk0207b6e4 *) data_0208b7d8, &b);
     func_0207b548((void (*)(u32)) func_020467f8);
     func_0207b474((void (*)(u16)) func_02046818, (u32) (data_0208b7d4));
     t = func_01ffa9a0();

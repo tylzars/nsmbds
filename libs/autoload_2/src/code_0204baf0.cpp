@@ -16,7 +16,7 @@ extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);
 extern void func_02044b20(s32 a, void *b);
 extern void *func_02044b2c(s32 a, u32 b);
-extern s32 func_02070f0c(void (*a)(Unk0204baf0 *), void *b, u16 c, void *d, u16 e, s32 f);
+extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 extern void func_0204a8b0(void);
 
 extern WMDataSharingInfo data_0208d0c0;
@@ -294,7 +294,7 @@ u32 func_0204bc8c(void) {
         return 1;
     }
     func_0204c09c(4);
-    a = func_02070f0c(func_0204bb80, data_0208be40, data_0208b828, data_0208bb40, data_0208b7bc, 1);
+    a = func_02070f0c((void (*)(void *)) func_0204bb80, data_0208be40, data_0208b828, (u32) data_0208bb40, data_0208b7bc, 1);
     if (a == 2) {
         return 1;
     }
