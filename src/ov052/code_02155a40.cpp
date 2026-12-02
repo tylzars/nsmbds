@@ -15,8 +15,8 @@ void UnkStruct_0215ae64::func_ov052_02155cf8() {
 void UnkStruct_0215ae64::func_ov052_02155c9c() {
     func_02008784(0xc90e, (void *) HW_BG_PLTT);
     func_02008784(0xc910, (void *) HW_OBJ_PLTT);
-    func_02066f28((const u32 *) HW_BG_PLTT, (u32 *) HW_DB_BG_PLTT, 0xe0);
-    func_02066f28((const u32 *) HW_OBJ_PLTT, (u32 *) HW_DB_OBJ_PLTT, 0x1a0);
+    MIi_CpuCopyFast((const u32 *) HW_BG_PLTT, (u32 *) HW_DB_BG_PLTT, 0xe0);
+    MIi_CpuCopyFast((const u32 *) HW_OBJ_PLTT, (u32 *) HW_DB_OBJ_PLTT, 0x1a0);
 }
 
 void UnkStruct_0215ae64::func_ov052_02155ba8() {

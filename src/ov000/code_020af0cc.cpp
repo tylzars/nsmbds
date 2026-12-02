@@ -64,8 +64,8 @@ void Unk020af0cc::func_ov000_020b035c() {
     BOOL b;
 
     mUnk_0464 = 1;
-    func_02066e98(0, (u32 *) mUnk_0064, 0x200);
-    func_02066e98(0, (u32 *) mUnk_0264, 0x200);
+    MIi_CpuClear32(0, (u32 *) mUnk_0064, 0x200);
+    MIi_CpuClear32(0, (u32 *) mUnk_0264, 0x200);
     for (i = 0; i < 0x80; i++) {
         data_ov000_020cafe0[i] = 0;
     }

@@ -54,7 +54,7 @@ s32 UnkStruct_021284e8::func_v0() {
     v1->mUnk_70c.mUnk_0a[1] = -1;
     v1->mUnk_70c.mUnk_0a[2] = -1;
     v1->func_ov010_020fd114();
-    func_01ffbbe0(&v1->mUnk_68c);
+    MTX_Identity43_(&v1->mUnk_68c);
     s32 v8 = 0;
     UnkStruct_021284e8 *v7 = v1;
     do {

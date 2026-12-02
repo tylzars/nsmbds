@@ -24,7 +24,7 @@ void func_02063c18(void);
 void func_02063c60(void);
 void func_02063cd0(const void *a, u32 b, u32 c);
 void func_02063e34(void);
-void GX_SendFifo48B(const void *a, void *b);
+void GX_SendFifo48B(const void *pSrc, void *pDest);
 s32 func_02063ed8(void);
 void func_02063f54(void);
 void func_02063f88(s32 a, u32 b, s32 c);

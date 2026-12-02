@@ -18,32 +18,6 @@ void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205b12c(NNSG3dJntAnmResult *a);
 void func_0205b280(NNSG3dJntAnmResult *a);
 
-// non-matching: single str r2, [r0], str r1, [r0, #4] to str r1, [r0, #28], not mov r3, #0 with stmia r0!, {r2, r3} and stmia r0!, {r1, r3}
-// pairs; size 0x30 vs 0x24
-void func_01ffb6fc(MtxFx33 *a) {
-    s32 *p;
-
-    p = a->mElements;
-    p[8] = 0x1000;
-    *p++ = 0x1000;
-    *p++ = 0;
-    *p++ = 0;
-    *p++ = 0;
-    *p++ = 0x1000;
-    *p++ = 0;
-    *p++ = 0;
-    *p++ = 0;
-}
-
-// non-matching: single str r2, [r0], str r1, [r0, #4], str r1, [r0, #8] and str r2, [r0, #12], not mov r3, #0 with stmia r0!, {r2, r3} and stmia r0!, {r1, r2};
-// size 0x1c vs 0x18
-void func_01ffb6e4(s32 *a) {
-    *a++ = 0x1000;
-    *a++ = 0;
-    *a++ = 0;
-    *a++ = 0x1000;
-}
-
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     s32 b;
     s32 c;
@@ -409,7 +383,7 @@ BOOL func_01ffaa50(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
         x->mFuncAnm(a, x, x->mMapData[c] & 0xff);
         return 1;
     }
-    func_02066edc(0, (u32 *)a, 0x58);
+    MIi_CpuClearFast(0, (u32 *)a, 0x58);
     a->mFlag = -1;
     do {
         m = b->mMapData[c];

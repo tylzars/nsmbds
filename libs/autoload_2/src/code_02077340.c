@@ -96,7 +96,7 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     data_02098040 = e;
     data_02098048 = f;
     data_0209804c = g;
-    func_02066e98(0, (u32 *)f, 0x1e00);
+    MIi_CpuClear32(0, (u32 *)f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
     for (i = 0; i < b->mUnk_01; i++) {
@@ -416,7 +416,7 @@ void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c) {
     e = func_020781a8(b->mUnk_10, a, 0) == 0;
     if (d | e) {
         a->mUnk_4b2 = 1;
-        func_02066edc(0, (u32 *)a, 0x220);
+        MIi_CpuClearFast(0, (u32 *)a, 0x220);
     }
     a->mUnk_4b8 = b->mUnk_14;
     if (c != 0) {
@@ -679,7 +679,7 @@ void func_02077a74(u32 a, u16 b, u32 c) {
 }
 
 void func_02077a34(void) {
-    func_02066edc(0, (u32 *)data_02097edc, 0x5910);
+    MIi_CpuClearFast(0, (u32 *)data_02097edc, 0x5910);
     data_02097edc->mUnk_0c = 1;
 }
 

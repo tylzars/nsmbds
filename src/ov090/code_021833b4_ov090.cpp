@@ -105,7 +105,7 @@ s32 UnkStruct_02185364::func_v0() {
     mUnk_3f4.mUnk_4e = v7;
     mUnk_3f4.func_0201c080();
     mUnk_464.func_ov090_0217e478(v4);
-    func_02066e98(0, (u32 *) mUnk_5e0, 4);
+    MIi_CpuClear32(0, (u32 *) mUnk_5e0, 4);
     mUnk_5f8 = 0;
     mUnk_5fc = 0;
     func_ov090_021839a4();

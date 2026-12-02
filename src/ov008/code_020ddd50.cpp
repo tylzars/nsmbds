@@ -169,7 +169,7 @@ s32 UnkStruct_020e9c00::func_v9() {
 
 s32 UnkStruct_020e9c00::func_v0() {
     data_ov000_020caa3c = 0x1000;
-    func_01ffbbe0(&data_ov000_020caa54);
+    MTX_Identity43_(&data_ov000_020caa54);
     mUnk_ec.x = 0;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0;

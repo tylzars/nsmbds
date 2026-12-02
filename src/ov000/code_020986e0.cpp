@@ -1728,8 +1728,8 @@ void func_ov000_0209c350(void) {
     reg_G3X_FOG_COLOR = 0x1f001f;
     G3X_SetFogTable(data_ov000_020c1ff0);
     G3X_SetFog(1, 0, 6, 0);
-    func_02066edc(0, (u32 *) data_ov000_020ca3cc, 0x100);
-    func_02066edc(0, (u32 *) data_ov000_020ca64c, 0x100);
+    MIi_CpuClearFast(0, (u32 *) data_ov000_020ca3cc, 0x100);
+    MIi_CpuClearFast(0, (u32 *) data_ov000_020ca64c, 0x100);
     for (i = 0; i < 10; i++) {
         data_ov000_020ca32c[i].mUnk_00 = 0;
     }

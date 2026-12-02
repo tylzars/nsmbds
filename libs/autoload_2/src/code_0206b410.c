@@ -121,5 +121,5 @@ void func_0206b410(DGTHash2Context *a, u8 *b, ...) {
     b[18] = g >> 8;
     b[19] = g;
     a->mBufferLen = 0;
-    func_02066e98(0, (u32 *)&a, 4);
+    MIi_CpuClear32(0, (u32 *)&a, 4);
 }

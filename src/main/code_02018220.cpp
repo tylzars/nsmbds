@@ -53,7 +53,7 @@ void func_020189d8(u8 *a, u16 b) {
     data_0208ae44 = a;
     data_0208ae20 = b;
     data_0208ae1c = b + 1;
-    func_02066e98(0, (u32 *) (a + b * 32), 0x20);
+    MIi_CpuClear32(0, (u32 *) (a + b * 32), 0x20);
     data_0208ae28 = 0;
 }
 
@@ -121,8 +121,8 @@ void func_02018884(u8 a) {
         b = 0x3c;
     }
     b <<= 5;
-    func_02066e98(0, data_0208ae50, b);
-    func_02066e98(0, data_0208ae34, b);
+    MIi_CpuClear32(0, data_0208ae50, b);
+    MIi_CpuClear32(0, data_0208ae34, b);
 }
 
 u32 func_0201883c(u16 *a) {
@@ -276,7 +276,7 @@ void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e) {
         u16 *g;
         s32 j;
         s32 k;
-        func_02066e98(0, (u32 *) (data_0208ae44 + (data_0208ae1c + b << 5)), data_0208ae10 << 6);
+        MIi_CpuClear32(0, (u32 *) (data_0208ae44 + (data_0208ae1c + b << 5)), data_0208ae10 << 6);
         g = data_0208ae3c;
         g += c;
         h = data_0208ae24 | data_0208ae1c + b;
@@ -313,7 +313,7 @@ void func_020183c0(Unk02088850 *a, u8 *b, s32 c, u32 d, u32 e) {
     s32 i;
     u8 *h;
     u32 j;
-    func_02066e98(0, (u32 *) b, c << 6);
+    MIi_CpuClear32(0, (u32 *) b, c << 6);
     func_020188d0(a, &f);
     if (f.mUnk_14 != 0) {
         if (d == 1) {

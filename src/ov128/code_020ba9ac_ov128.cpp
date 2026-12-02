@@ -192,8 +192,8 @@ void UnkStruct_020bb3b4::func_v35(s32 param_1) {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     func_02023ba8(0, 200);
     data_0208b594 = data_0208b594 & ~2;
-    func_02066edc(0, (u32 *) G2_GetBG1CharPtr(), 32);
-    func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1CharPtr(), 32);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
     u32 a = G2_GetBG1CharPtr();
     u32 b = G2_GetBG1ScrPtr();
     func_02018a3c((u8 *)a, 128, 0, (u16 *)(b + 2048), 100, 24, 12);

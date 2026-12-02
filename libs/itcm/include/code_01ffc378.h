@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-void func_01ffc3a4(const MtxFx44 *a, MtxFx43 *b);
-void func_01ffc378(MtxFx44 *a);
+void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);
+void MTX_Identity44_(MtxFx44 *dst);
 
 #ifdef __cplusplus
 }

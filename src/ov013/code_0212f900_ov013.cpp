@@ -188,15 +188,15 @@ void func_ov013_021305ec(Unk02021108A *a) {
     }
     r7 = p->mUnk_ad2;
     *(u32 *) r4 &= ~2;
-    func_01ffb720((const MtxFx33 *) &r4->mUnk_28, &m);
+    MTX_Copy33To43_((const MtxFx33 *) &r4->mUnk_28, &m);
     s16 s = data_02080304[1];
     s16 c = data_02080304[0];
-    func_01ffbc54(&n, c, s);
+    MTX_RotX43_(&n, c, s);
     MTX_Concat43(&m, &n, &m);
-    func_01ffbc74(&n, c, s);
+    MTX_RotY43_(&n, c, s);
     MTX_Concat43(&m, &n, &m);
     s32 i = (r7 >> 4) * 2;
-    func_01ffbc90(&n, data_02080304[i], data_02080304[i + 1]);
+    MTX_RotZ43_(&n, data_02080304[i], data_02080304[i + 1]);
     MTX_Concat43(&m, &n, &m);
     func_0200b26c(m.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct MtxFx22;
+
 struct Unk0200bed4A {
     void func_ov127_02099c7c(s32 b, s32 c, void *d);
     union {
@@ -99,7 +101,7 @@ extern Unk02026314 data_02026314[];
 
 extern "C" {
 s32 func_01ffc9c0(s32 a, s32 b);
-void func_01ffb6e4(s32 *a);
+void MTX_Identity22_(struct MtxFx22 *dst);
 }
 
 BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);

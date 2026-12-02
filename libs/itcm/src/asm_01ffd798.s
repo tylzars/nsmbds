@@ -1,0 +1,75 @@
+    .text
+    .extern data_027e0000
+    .extern OSi_CpuClear32
+
+    .arm
+
+// Disables interrupts, waits for a handshake on the register at 0x04000180, clears two blocks, then loads r0 to sl from memory and jumps to the address held at 0x027ffe24.
+    .global OSi_DoBoot
+    .type OSi_DoBoot, @function
+OSi_DoBoot:
+    // write the base address to 0x04000208 (bit 0 is 0: interrupts off)
+    mov ip, #67108864
+    str ip, [ip, #520]
+    // r1 = data_027e0000 + 0x3ffc: clear it
+    ldr r1, OSi_DoBoot_base
+    add r1, r1, #16320
+    add r1, r1, #60
+    mov r0, #0
+    str r0, [r1]
+    // r1 = 0x04000180
+    ldr r1, OSi_DoBoot_reg
+OSi_DoBoot_wait_for_1:
+    // wait until the low 4 bits read are 1
+    ldrh r0, [r1]
+    and r0, r0, #15
+    cmp r0, #1
+    bne OSi_DoBoot_wait_for_1
+    // write 0x100 (the 1 in bits 8 to 11)
+    mov r0, #256
+    strh r0, [r1]
+    // clear 0x80 bytes at 0x027ffd80, keeping the word at 0x027ffd9c
+    mov r0, #0
+    ldr r3, OSi_DoBoot_kept
+    ldr r4, [r3]
+    ldr r1, OSi_DoBoot_block_a
+    mov r2, #128
+    bl OSi_CpuClear32
+    str r4, [r3]
+    // clear 0x80 bytes at 0x027fff80
+    ldr r1, OSi_DoBoot_block_b
+    mov r2, #128
+    bl OSi_CpuClear32
+    // wait until the low 4 bits read are no longer 1
+    ldr r1, OSi_DoBoot_reg
+OSi_DoBoot_wait_while_1:
+    ldrh r0, [r1]
+    and r0, r0, #15
+    cmp r0, #1
+    beq OSi_DoBoot_wait_while_1
+    // write 0
+    mov r0, #0
+    strh r0, [r1]
+    // ip = lr = the word at 0x027ffe24
+    ldr r3, OSi_DoBoot_target_base
+    ldr ip, [r3, #36]
+    mov lr, ip
+    // r0 to sl = the cleared words at 0x027fff80: all zero
+    ldr fp, OSi_DoBoot_block_b
+    ldmia fp, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl}
+    // fp = 0; jump
+    mov fp, #0
+    bx ip
+OSi_DoBoot_base:
+    .word data_027e0000
+OSi_DoBoot_reg:
+    .word 0x04000180
+OSi_DoBoot_kept:
+    .word 0x027ffd9c
+OSi_DoBoot_block_a:
+    .word 0x027ffd80
+OSi_DoBoot_block_b:
+    .word 0x027fff80
+OSi_DoBoot_target_base:
+    .word 0x027ffe00
+    .size OSi_DoBoot, . - OSi_DoBoot

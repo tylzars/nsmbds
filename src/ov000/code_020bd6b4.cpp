@@ -235,11 +235,11 @@ void func_ov000_020be084(void *a) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
-        func_02066f28((u32 *) data_ov000_020cbfe8, (u32 *) (HW_DB_OBJ_PLTT + 0xa0), 0x20);
-        func_02066f28((u32 *) ((u8 *) data_ov000_020cbfe8 + 0x80), (u32 *) (HW_DB_OBJ_PLTT + 0x120), 0xa0);
+        MIi_CpuCopyFast((u32 *) data_ov000_020cbfe8, (u32 *) (HW_DB_OBJ_PLTT + 0xa0), 0x20);
+        MIi_CpuCopyFast((u32 *) ((u8 *) data_ov000_020cbfe8 + 0x80), (u32 *) (HW_DB_OBJ_PLTT + 0x120), 0xa0);
     } else {
-        func_02066f28((u32 *) ((u8 *) data_ov000_020cbfdc + 0xa0), (u32 *) (HW_DB_OBJ_PLTT + 0xa0), 0x20);
-        func_02066f28((u32 *) ((u8 *) data_ov000_020cbfdc + 0x120), (u32 *) (HW_DB_OBJ_PLTT + 0x120), 0xa0);
+        MIi_CpuCopyFast((u32 *) ((u8 *) data_ov000_020cbfdc + 0xa0), (u32 *) (HW_DB_OBJ_PLTT + 0xa0), 0x20);
+        MIi_CpuCopyFast((u32 *) ((u8 *) data_ov000_020cbfdc + 0x120), (u32 *) (HW_DB_OBJ_PLTT + 0x120), 0xa0);
     }
 }
 

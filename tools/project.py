@@ -122,6 +122,7 @@ PATH_COMPILERS = {
     "libs/autoload_2/src/code_02062f5c.c": "1.2/base",
     "libs/autoload_2/src/code_0206320c.c": "1.2/base",
     "libs/autoload_2/src/code_02063b4c.c": "1.2/base",
+    "libs/autoload_2/src/code_02063ed8.c": "1.2/base",
     "libs/autoload_2/src/code_02064120.c": "1.2/base",
     "libs/autoload_2/src/code_02064dd8.c": "1.2/base",
     "libs/autoload_2/src/code_02065778.c": "1.2/base",
@@ -187,7 +188,6 @@ PATH_DROP_FLAGS = {
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
     "libs/autoload_2/src/code_020442dc.cpp": ["-thumb"],
-    "libs/autoload_2/src/code_020671ac.c": ["-thumb"],
     # "src/": ["-thumb"],
     "libs/autoload_2/src/code_0207ff4c.cpp": ["-Cpp_exceptions on"],
     "libs/autoload_2/src/code_0207ffb4.cpp": ["-Cpp_exceptions on"],

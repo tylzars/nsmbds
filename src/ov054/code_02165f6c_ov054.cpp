@@ -102,7 +102,7 @@ void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {
 }
 
 void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
-    func_02066e98(0, (u32 *) &mUnk_8c0, 0x380);
+    MIi_CpuClear32(0, (u32 *) &mUnk_8c0, 0x380);
     func_ov054_021665f0(c->x + mUnk_c74);
     Unk0217199cA *v1 = &mUnk_000[0];
     Unk0217199cB *v9 = &mUnk_8c0;

@@ -25,7 +25,7 @@ extern void (*data_02097ed0)(void);
 extern u8 data_02097ecc;
 extern u32 data_020848b0[];
 
-extern void MIi_CpuClear32(s32 a, void *b, s32 c);
+extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void func_02065d0c(void);
 extern u32 func_02078484(u32 a, s32 b, u16 c);
 extern void func_020045ec(void);
@@ -903,7 +903,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
     }
     if (a == 17) {
         cb = data_0209804c->mUnk_14e4;
-        MIi_CpuClear32(0, data_0209804c, 32000);
+        MIi_CpuClearFast(0, data_0209804c, 32000);
         data_0209804c = 0;
         if (cb != 0) {
             cb(0, 12, 0);

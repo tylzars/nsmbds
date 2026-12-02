@@ -139,7 +139,7 @@ s32 func_020703bc(void *a) {
         return 6;
     }
     DC_InvalidateRange(w->mUnk_04, 0x7c0);
-    func_02066f28((const u32 *)w->mUnk_04, (u32 *)a, 0x7c0);
+    MIi_CpuCopyFast((const u32 *)w->mUnk_04, (u32 *)a, 0x7c0);
     return 0;
 }
 

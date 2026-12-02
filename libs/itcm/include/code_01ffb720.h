@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_01ffb720(const MtxFx33 *a, MtxFx43 *b);
+void MTX_Copy33To43_(const MtxFx33 *src, MtxFx43 *dst);
 
 #ifdef __cplusplus
 }

@@ -3,6 +3,6 @@
 
 #pragma thumb on
 void func_02005ea8(u32 a, u32 b, u32 c) {
-    func_02066edc(a, (u32 *) b, c);
+    MIi_CpuClearFast(a, (u32 *) b, c);
 }
 #pragma thumb off

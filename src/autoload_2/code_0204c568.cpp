@@ -11,7 +11,7 @@
 extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
-extern void func_02064050(u16 a);
+extern "C" void OS_ReleaseLockID(u16 lockID);
 extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
 extern void func_0206e920(void);
 extern s32 func_0206e4fc(s32 a);
@@ -407,11 +407,11 @@ s32 func_0204c7f4(void *a, u8 *b) {
     func_0206df8c((u16) r5);
     if (func_0206e4fc((s32) (a)) == 0) {
         func_0206df7c((u16) r5);
-        func_02064050((u16) r5);
+        OS_ReleaseLockID((u16) r5);
         return 1;
     }
     func_0206df7c((u16) r5);
-    func_02064050((u16) r5);
+    OS_ReleaseLockID((u16) r5);
     MI_CpuFill8(data_0208fae0, 0, 8);
     p = data_0208fae0;
     for (i = 0; i < 8; i++) {
@@ -476,17 +476,17 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     p = v1;
     if (func_0206e658((u32) (p), r7, 10, 0, (void*) (0), 0, 8, 10, 2) != 1 || func_0206e658((u32) (a), r7 + 10, b, 0, (void*) (0), 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
-        func_02064050(v2);
+        OS_ReleaseLockID(v2);
         return 1;
     }
     func_0206df7c(v2);
     func_0206df8c(v2);
     if (func_0206e658((u32) (p), r8, 10, 0, (void*) (0), 0, 8, 10, 2) != 1 || func_0206e658((u32) (a), r8 + 10, b, 0, (void*) (0), 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
-        func_02064050(v2);
+        OS_ReleaseLockID(v2);
         return 1;
     }
     func_0206df7c(v2);
-    func_02064050(v2);
+    OS_ReleaseLockID(v2);
     return 0;
 }

@@ -27,7 +27,7 @@ void Unk0217199c::func_ov054_021665f0(s32 b) {
 }
 
 void Unk0217199cA::func_ov054_0216672c(s32 b, u32 c) {
-    func_02066e98(0, (u32 *) this, 0x100);
+    MIi_CpuClear32(0, (u32 *) this, 0x100);
     mUnk_100 = data_ov054_021703d4;
     mUnk_108 = b;
     mUnk_10c = c;

@@ -182,7 +182,7 @@ s32 UnkStruct_020e67ec::func_v0() {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e10;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x4c10;

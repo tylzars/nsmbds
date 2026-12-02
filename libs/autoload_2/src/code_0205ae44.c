@@ -58,7 +58,7 @@ void func_0205b12c(NNSG3dJntAnmResult *a) {
             k = (node->mFlag & 0xf0) >> 4;
             x = p[0];
             y = p[1];
-            func_020671ac(&a->mRot);
+            MI_Zero36B(&a->mRot);
             a->mRot.mElements[k] = (node->mFlag & 0x100) ? -0x1000 : 0x1000;
             a->mRot.mElements[data_020802e0[k][0]] = x;
             a->mRot.mElements[data_020802e1[k][0]] = y;

@@ -52,7 +52,7 @@ void UnkStruct_020ce6c4::func_ov009_020d2cd8() {
 }
 
 void UnkStruct_020ce6c4::func_ov009_020d2d74() {
-    func_02066edc(0xc0, (u32 *) HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
     void *a = func_02009c64(0x79d, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x79e, 0), a);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
@@ -222,7 +222,7 @@ s32 UnkStruct_020ce6c4::func_v6() {
 }
 
 void UnkStruct_020ce6c4::func_ov009_020d34a0() {
-    func_02066edc(0xc0, (u32 *) HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0xc0, (u32 *) HW_DB_OAM, 0x400);
     void *a = func_02009c64(0x7a0, 0);
     func_02004564(0, (Unk02003bf8E *) func_02009c64(0x7a1, 0), a);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
@@ -361,7 +361,7 @@ s32 UnkStruct_020daaec::func_v9() {
 // before the vtable call, not ldr r1, [r0]; 23 words differ (first +0x4)
 s32 UnkStruct_020daaec::func_v0() {
     data_ov000_020caa3c = 0x1000;
-    func_01ffbbe0(&data_ov000_020caa54);
+    MTX_Identity43_(&data_ov000_020caa54);
     mUnk_ec.x = 0;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0;

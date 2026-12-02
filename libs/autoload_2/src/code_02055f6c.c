@@ -55,7 +55,7 @@ u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u
     if ((u8) ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff)) & 1) {
         m -= (u32) f.mEnd;
         m = (u32) g.mStart;
-        func_02066e98(0, f.mEnd, m);
+        MIi_CpuClear32(0, f.mEnd, m);
     }
     h.mStart = k;
     h.mEnd = g.mStart;
@@ -255,7 +255,7 @@ u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
         }
         l = (u8) ((u32) j) - (u32) j;
         if ((u16) (a->mAttribute & 0xff) & 1) {
-            func_02066e98(0, j, l);
+            MIi_CpuClear32(0, j, l);
         }
     } else {
         i.mStart = (u8 *) (c + (u32) b);

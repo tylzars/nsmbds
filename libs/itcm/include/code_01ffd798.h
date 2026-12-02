@@ -21,8 +21,8 @@ void func_01ffdaac(u32 a, u32 b, u32 c, u32 d);
 void func_01ffda6c(void);
 void func_01ffd98c(void);
 void func_01ffd85c(u32 a, u8 *b, s32 c);
-void func_01ffd848(u32 a, s32 b, s32 c);
-void func_01ffd798(void);
+void OSi_CpuClear32(u32 a, void *b, u32 c);
+void OSi_DoBoot(void);
 
 #ifdef __cplusplus
 }

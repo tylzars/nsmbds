@@ -24,7 +24,7 @@ void UnkStruct_020148b4::func_02015474() {
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
             DC_FlushRange(p->mUnk_0c, p->mUnk_10);
-            func_02066f28((const u32 *) p->mUnk_0c, (u32 *) (void *) p->mUnk_14, p->mUnk_10);
+            MIi_CpuCopyFast((const u32 *) p->mUnk_0c, (u32 *) (void *) p->mUnk_14, p->mUnk_10);
             p->func_02015fe8();
         }
     }

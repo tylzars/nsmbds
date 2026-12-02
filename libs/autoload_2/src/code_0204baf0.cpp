@@ -13,7 +13,7 @@
 extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
-extern void func_02064050(u16 a);
+extern "C" void OS_ReleaseLockID(u16 lockID);
 extern void func_02044b20(s32 a, void *b);
 extern void *func_02044b2c(s32 a, u32 b);
 extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
@@ -102,7 +102,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
 
         if (f != 0) {
             if (func_0204c114_inline(a, b) == j) {
-                func_02064050(g);
+                OS_ReleaseLockID(g);
                 return 0;
             }
         }
@@ -112,7 +112,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     if (func_0206e658((u32) (h), (u32) d, 10, 0, (void*) (0), 0, 6, 1, 0) != 1 ||
         func_0206e658((u32) (h + 10), (u32) a, b, 0, (void*) (0), 0, 6, 1, 0) != 1) {
         func_0206df7c(g);
-        func_02064050(g);
+        OS_ReleaseLockID(g);
         return 1;
     }
     func_0206df7c(g);
@@ -121,21 +121,21 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     l = data_0208fae0;
     for (i = 0; i < 8; i++, k++, l++) {
         if (*l != k[2]) {
-            func_02064050(g);
+            OS_ReleaseLockID(g);
             return (f != 0) ? (2) : (3);
         }
     }
 
     m = func_0204c114_inline(a, b);
     if (m != j) {
-        func_02064050(g);
+        OS_ReleaseLockID(g);
         return 2;
     }
     ((void (*)(s32)) func_0206df8c)(g);
     func_0206e658((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
     func_0206e658((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
     func_0206df7c(g);
-    func_02064050((s8) ((u16) g));
+    OS_ReleaseLockID((s8) ((u16) g));
     return 0;
 }
 

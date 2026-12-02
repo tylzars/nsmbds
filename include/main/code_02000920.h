@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02000920(u32 a, u32 *b, u32 c);
+extern "C" void INITi_CpuClear32(u32 value, u32 *dest, u32 byteCount);

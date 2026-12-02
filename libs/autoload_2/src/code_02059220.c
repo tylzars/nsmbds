@@ -91,10 +91,10 @@ void func_02059220(Unk02058424 *a, u32 b) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8[63] & 1) {
-            func_01ffbc08((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
+            MTX_Copy43To44_((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
             MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t1, (MtxFx44 *)c);
         } else if (data_027e00c8[63] & 2) {
-            func_01ffbc08((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
+            MTX_Copy43To44_((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
             MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t2, (MtxFx44 *)c);
         }
         g0[0] = c[12];
@@ -114,18 +114,18 @@ void func_02059220(Unk02058424 *a, u32 b) {
         }
         if (data_027e00c8[63] & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
-            func_02066ec4((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
         } else if (data_027e00c8[63] & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
-            func_02066ec4((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *)data_02085534, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32((const u32 *)data_0208553c, &reg_G3X_GXFIFO, 60);
         } else {
-            func_02066ec4((const u32 *)data_02085530, &reg_G3X_GXFIFO, 72);
+            MIi_CpuSend32((const u32 *)data_02085530, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -195,10 +195,10 @@ void func_020595b0(Unk02058424 *a, u32 b) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8[63] & 1) {
-            func_01ffbc08((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
+            MTX_Copy43To44_((const MtxFx43 *)(func_02057f50()), (MtxFx44 *)t1);
             MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t1, (MtxFx44 *)c);
         } else if (data_027e00c8[63] & 2) {
-            func_01ffbc08((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
+            MTX_Copy43To44_((const MtxFx43 *)data_027e0114, (MtxFx44 *)t2);
             MTX_Concat44((const MtxFx44 *)c, (const MtxFx44 *)t2, (MtxFx44 *)c);
         }
         g0[0] = c[12];
@@ -209,18 +209,18 @@ void func_020595b0(Unk02058424 *a, u32 b) {
         g1[2] = VEC_Mag((const Vec3 *)(c + 8));
         if (data_027e00c8[63] & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
-            func_02066ec4((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *)(func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
         } else if (data_027e00c8[63] & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            func_02066ec4((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
-            func_02066ec4((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *)data_020854ec, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *)(func_02057ff0()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            func_02066ec4((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32((const u32 *)data_020854f4, &reg_G3X_GXFIFO, 60);
         } else {
-            func_02066ec4((const u32 *)data_020854e8, &reg_G3X_GXFIFO, 72);
+            MIi_CpuSend32((const u32 *)data_020854e8, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -445,7 +445,7 @@ void func_02059df0(void *a, void *b) {
     if (a != 0) {
         while (G3X_GetClipMtx(m) != 0) {
         }
-        func_01ffc3a4((const MtxFx44 *)m, (MtxFx43 *)a);
+        MTX_Copy44To43_((const MtxFx44 *)m, (MtxFx43 *)a);
     }
     if (b != 0) {
         while (G3X_GetVectorMtx(b) != 0) {

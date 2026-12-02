@@ -277,8 +277,8 @@ void UnkStruct_02160bd4::func_ov054_0216159c(UnkStruct_02039208 *a, s32 b) {
 }
 
 void UnkStruct_02160bd4::func_ov054_0216160c(u8 a, s32 b) {
-    func_02066e98(0, (u32 *) mUnk_238, 0x30);
-    func_02066e98(0, (u32 *) mUnk_2a4, 12);
+    MIi_CpuClear32(0, (u32 *) mUnk_238, 0x30);
+    MIi_CpuClear32(0, (u32 *) mUnk_2a4, 12);
     func_ov054_02160bd4(a, b, 0x10000, 2);
 }
 
@@ -327,8 +327,8 @@ void UnkStruct_02161f04::func_ov054_02161758(UnkStruct_02039208 *a, s32 b, s32 c
 }
 
 void UnkStruct_02161f04::func_ov054_021617c8() {
-    func_02066e98(0, (u32 *) mUnk_2c8, 0x30);
-    func_02066e98(0, (u32 *) mUnk_334, 12);
+    MIi_CpuClear32(0, (u32 *) mUnk_2c8, 0x30);
+    MIi_CpuClear32(0, (u32 *) mUnk_334, 12);
     func_ov054_02161f04();
 }
 

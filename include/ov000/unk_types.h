@@ -251,8 +251,8 @@ extern UnkStruct_02039208 data_ov000_020caed8[2];
 class UnkStruct_020a3a5c : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020a3a5c() {
-        func_01ffc378(&mUnk_5c);
-        func_01ffbbe0(&mUnk_9c);
+        MTX_Identity44_(&mUnk_5c);
+        MTX_Identity43_(&mUnk_9c);
     }
     virtual ~UnkStruct_020a3a5c();
 

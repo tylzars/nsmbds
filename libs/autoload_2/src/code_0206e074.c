@@ -575,7 +575,7 @@ void func_0206e084(void) {
     a = (u8) 0;
     p->mUnk_18 = 0;
     p->mUnk_00 = (Unk0206e084B *) data_02096280;
-    func_02066edc(0, (u32 *)data_02096280, 0x60);
+    MIi_CpuClearFast(0, (u32 *)data_02096280, 0x60);
     DC_FlushRange(data_02096280, 0x60);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         MI_CpuCopy8(&((OSSystemWork *) 0x027ffc00)->mRomHeader, (void *) 0x027ffa80, 0x160);

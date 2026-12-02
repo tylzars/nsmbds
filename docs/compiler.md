@@ -67,6 +67,7 @@
 | libs/autoload_2/src/code_02062f5c.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0206320c.c | 15 | 0 | 1.2/base |
 | libs/autoload_2/src/code_02063b4c.c | 6 | 0 | 1.2/base |
+| libs/autoload_2/src/code_02063ed8.c | 3 | 2 | 1.2/base |
 | libs/autoload_2/src/code_02064120.c | 8 | 4 | 1.2/base |
 | libs/autoload_2/src/code_02064dd8.c | 20 | 8 | 1.2/base |
 | libs/autoload_2/src/code_02065778.c | 1 | 0 | 1.2/base |

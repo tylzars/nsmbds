@@ -21,10 +21,10 @@ extern MtxFx43 data_0208022c;
 extern s16 data_02080304[];
 
 void func_020045ec(void);
-void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
-void func_01ffbc90(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
+void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
+void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 u32 func_0206be58(void);
 void func_0206c170(void);
 
@@ -175,7 +175,7 @@ void func_02044a24(MtxFx43 *a, s32 b, s32 c, s32 d) {
 void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d) {
     MtxFx43 e;
 
-    func_01ffbc3c(&e, b, c, d);
+    MTX_Scale43_(&e, b, c, d);
     MTX_Concat43(&e, a, a);
 }
 
@@ -270,19 +270,19 @@ void func_02044774(MtxFx43 *a, s32 b, s32 c, s32 d) {
 void func_02044734(MtxFx43 *a, s32 b) {
     s32 c = (u16) b >> 4;
 
-    func_01ffbc54(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotX43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
 void func_020446f4(MtxFx43 *a, s32 b) {
     s32 c = (u16) b >> 4;
 
-    func_01ffbc74(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotY43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
 void func_020446b4(MtxFx43 *a, s32 b) {
     s32 c = (u16) b >> 4;
 
-    func_01ffbc90(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotZ43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
 }
 
 void func_020446b0(void) {

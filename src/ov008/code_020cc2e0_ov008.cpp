@@ -60,7 +60,7 @@ s32 UnkStruct_020e5888::func_v0() {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x100;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
@@ -76,7 +76,7 @@ s32 UnkStruct_020e5888::func_v0() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    func_02066edc(0, (u32 *) G2S_GetBG0ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (u32 *) G2S_GetBG0ScrPtr(), 0x800);
     data_02085e0c = 0;
     func_ov008_020cd478();
     func_02009a30(0xc0080787, 0, 0);
@@ -160,7 +160,7 @@ s32 UnkStruct_020e5830::func_v0() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x2810;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG1OFS = 0;
-    func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     GXS_LoadBGPltt(&data_ov008_020ee340, 0, 2);
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, -16);

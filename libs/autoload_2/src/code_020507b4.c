@@ -4,8 +4,8 @@
 #include "registers.h"
 #include "code_02054a64.h"
 
-extern void func_01ffbbe0(MtxFx43 *a);
-extern void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
+extern void MTX_Identity43_(MtxFx43 *dst);
+extern void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 extern s16 data_02080304[];
@@ -137,7 +137,7 @@ void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     m1.mRows[0].x = b->mUnk_22;
     data_0208532c[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](data_02080304[(b->mUnk_20 >> 4) * 2],
                                                         data_02080304[(b->mUnk_20 >> 4) * 2 + 1], &m1);
-    func_01ffbbe0(&m3);
+    MTX_Identity43_(&m3);
     if (a->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
         VEC_Normalize(&b->mUnk_14, &v0);
     } else {
@@ -179,7 +179,7 @@ void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
             y = 0x7fff - x;
             break;
     }
-    func_01ffbc3c(&m2, x, y, y);
+    MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
     if (((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_00.mUnk_b23 == 0) {
         m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
@@ -234,7 +234,7 @@ void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     m1.mRows[0].x = b->mUnk_22;
     data_0208532c[a->mUnk_40->mUnk_20->mUnk_00->mUnk_g](data_02080304[(b->mUnk_20 >> 4) * 2],
                                                         data_02080304[(b->mUnk_20 >> 4) * 2 + 1], &m1);
-    func_01ffbbe0(&m3);
+    MTX_Identity43_(&m3);
     if (((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_4c.mUnk_0c == 0) {
         VEC_Normalize(&b->mUnk_14, &v0);
     } else {
@@ -276,7 +276,7 @@ void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
             y = 0x7fff - x;
             break;
     }
-    func_01ffbc3c(&m2, x, y, y);
+    MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
     if (((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_00.mUnk_b23 == 0) {
         m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
@@ -346,7 +346,7 @@ void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
             y = 0x7fff - x;
             break;
     }
-    func_01ffbc3c(&m2, x, y, y);
+    MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
     if (((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_00.mUnk_b23 == 0) {
         m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;
@@ -414,7 +414,7 @@ void func_02051870(Unk0204f4e0M *a, Unk0204f4e0P *b) {
             y = 0x7fff - x;
             break;
     }
-    func_01ffbc3c(&m2, x, y, y);
+    MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
     if (((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_00.mUnk_b23 == 0) {
         m0.mRows[3].x = b->mUnk_08.x + b->mUnk_38.x;

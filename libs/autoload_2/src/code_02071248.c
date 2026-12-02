@@ -42,7 +42,7 @@ s32 func_02071c74(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
     if (k == 0) {
         x = func_0206f480();
     }
-    func_02066edc(0, (u32 *)a, 0x820);
+    MIi_CpuClearFast(0, (u32 *)a, 0x820);
     a->mWriteIndex = 0;
     a->mSendIndex = 0;
     a->mReadIndex = 0;

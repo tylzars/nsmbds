@@ -615,8 +615,8 @@ void func_0205e29c(void) {
         return;
     }
     g->mUnk_1c = 0;
-    func_02066e98(0, g->mUnk_0c, g->mUnk_14);
-    func_02066e98(0, g->mUnk_10, g->mUnk_14);
+    MIi_CpuClear32(0, g->mUnk_0c, g->mUnk_14);
+    MIi_CpuClear32(0, g->mUnk_10, g->mUnk_14);
     DC_FlushRange(g->mUnk_0c, g->mUnk_14);
     DC_FlushRange(g->mUnk_10, g->mUnk_14);
     SND_StartTimer(g->mUnk_24, g->mUnk_28, g->mUnk_2c >= 0 ? 1 << g->mUnk_2c : 0, 0);
@@ -809,7 +809,7 @@ s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *
     if (data_02093590.mUnk_00 != 0) {
         return 0;
     }
-    func_02066e98(0, a, b);
+    MIi_CpuClear32(0, a, b);
     DC_FlushRange(a, b);
     return func_0205e464(1, a, (u8 *) a + ((u32) b >> 1), (u32) b >> 1, c, 0, 0, 1, d, 127, 0, 127, e, f, g);
 }

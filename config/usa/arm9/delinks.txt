@@ -16,7 +16,7 @@ src/main/asm_02000800.s:
     .text       start:0x02000800 end:0x02000920
 
 // provisional: file name and boundaries
-src/main/code_02000920.cpp:
+src/main/asm_02000920.s:
     .text       start:0x02000920 end:0x02000934
 
 // provisional: file name and boundaries
@@ -110,7 +110,15 @@ src/main/code_0200a234.cpp:
 
 // provisional: file name and boundaries
 src/main/code_0200aed8.cpp:
-    .text       start:0x0200aed8 end:0x0200b8c8
+    .text       start:0x0200aed8 end:0x0200b358
+
+// provisional: file name and boundaries
+src/main/asm_0200b358.s:
+    .text       start:0x0200b358 end:0x0200b39c
+
+// provisional: file name and boundaries
+src/main/code_0200b39c.cpp:
+    .text       start:0x0200b39c end:0x0200b8c8
 
 // provisional: file name and boundaries
 src/main/code_0200b8c8.cpp:

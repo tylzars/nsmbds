@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void func_01ffbc3c(MtxFx43 *a, s32 b, s32 c, s32 d);
-void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
-void func_01ffbc90(MtxFx43 *a, s32 b, s32 c);
+void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
+void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
+void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 
 #ifdef __cplusplus
 }

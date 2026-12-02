@@ -13,8 +13,8 @@ void func_02062530(void) {
         func_02066b08(data_02085714, (void *) 0x04000330, 0, 16, 0, 0);
         func_02066cd4(data_02085714, (void *) 0x04000360, 0, 96);
     } else {
-        func_02066e98(0, (void *) 0x04000330, 16);
-        func_02066e98(0, (void *) 0x04000360, 96);
+        MIi_CpuClear32(0, (void *) 0x04000330, 16);
+        MIi_CpuClear32(0, (void *) 0x04000360, 96);
     }
     i = 0;
     i = (s16) i;

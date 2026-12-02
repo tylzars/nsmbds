@@ -2,7 +2,7 @@
     .extern _Z13func_02004c24v
     .extern data_027e0000
     .extern func_01ffd5e4
-    .extern func_02000920
+    .extern INITi_CpuClear32
     .extern func_02000934
     .extern func_020009e0
     .extern func_02000a5c
@@ -44,17 +44,17 @@ Entry:
     mov r0, #0
     ldr r1, Entry_dtcm
     mov r2, #16384
-    bl func_02000920
+    bl INITi_CpuClear32
     // fill palette RAM (0x05000000, 0x400 bytes) with 0
     mov r0, #0
     ldr r1, Entry_palette
     mov r2, #1024
-    bl func_02000920
+    bl INITi_CpuClear32
     // fill OAM (0x07000000, 0x400 bytes) with 0x200 (bit 9 of attribute 0: object hidden)
     mov r0, #512
     ldr r1, Entry_oam
     mov r2, #1024
-    bl func_02000920
+    bl INITi_CpuClear32
     // decompress the static module: its compressed end is module parameters +0x14 (0: not compressed)
     ldr r1, Entry_module_params
     ldr r0, [r1, #20]

@@ -165,7 +165,7 @@ void UnkStruct_02136170::func_ov130_021353f8() {
     s32 v3;
     s32 v4;
     s32 v1 = data_ov130_0213acf4 == 0 ? 1 : 0;
-    func_02066e98(0x80807f7f, (u32 *) data_ov130_0213ad34[v1], 768);
+    MIi_CpuClear32(0x80807f7f, (u32 *) data_ov130_0213ad34[v1], 768);
     v3 = mUnk_1c >> 12;
     Unk0213ad34 *v2 = data_ov130_0213ad34[v1];
     for (v4 = 0; v4 < 96; v4++) {
@@ -204,7 +204,7 @@ void UnkStruct_02136170::func_ov130_021354f8() {
     v1 = data_ov130_0213acf4 == 0 ? 1 : 0;
     v2 = data_ov130_0213ad34[v1];
     v3 = 0;
-    func_02066e98(0x80807f7f, (u32 *) v2, 768);
+    MIi_CpuClear32(0x80807f7f, (u32 *) v2, 768);
     v4 = mUnk_1c;
     if (v4 > 0) {
         v5 = (s32) (((s64) -96 << 32) / v4) + 0x100000;

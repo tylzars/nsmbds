@@ -32,7 +32,7 @@ s32 UnkStruct_020cc300::func_v0() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x2810;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG1OFS = 0;
-    func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
     mUnk_64 = 0;
     mUnk_68 = 0;
     mUnk_6c = 0;

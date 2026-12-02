@@ -116,8 +116,8 @@ BOOL UnkStruct_0218efd4::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
-    func_02066e98(0x10000, (u32 *) mUnk_1bc0, mUnk_1cd4);
-    func_02066e98(0x10000, (u32 *) mUnk_1c48, mUnk_1cd4);
+    MIi_CpuClear32(0x10000, (u32 *) mUnk_1bc0, mUnk_1cd4);
+    MIi_CpuClear32(0x10000, (u32 *) mUnk_1c48, mUnk_1cd4);
     func_ov116_0218d528();
     func_ov116_0218d298();
     func_ov116_0218d200();
@@ -379,7 +379,7 @@ void UnkStruct_0218efd4::func_ov116_0218d558() {
 }
 
 void UnkStruct_0218efd4::func_ov116_0218d5dc() {
-    func_02066e98(0, (u32 *) mUnk_1284, 0x198);
+    MIi_CpuClear32(0, (u32 *) mUnk_1284, 0x198);
     s32 v1 = -0x84000;
     UnkStruct_020030d8 *v2 = mUnk_1284;
     UnkStruct_020030d8 *v3 = mUnk_1cd8;

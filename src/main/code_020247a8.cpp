@@ -44,8 +44,8 @@ void func_0202486c(void) {
     p->mUnk_00 = 0xc0;
     p->mUnk_04 = 0;
     MIi_CpuCopy32((u32 *) data_0208b608, (u32 *) (data_0208b608 + 1), 24);
-    func_02066f28((u32 *) data_0208b608, (u32 *) (data_0208b608 + 4), 0x3e0);
-    func_02066f28((u32 *) data_0208b608, (u32 *) data_0208b604, 0x400);
+    MIi_CpuCopyFast((u32 *) data_0208b608, (u32 *) (data_0208b608 + 4), 0x3e0);
+    MIi_CpuCopyFast((u32 *) data_0208b608, (u32 *) data_0208b604, 0x400);
     data_0208b600 = 0;
     data_0208b610 = 0;
     data_0208b60c = 0;

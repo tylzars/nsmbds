@@ -29,7 +29,7 @@ void func_020642e4(void) {
     }
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[0] = -1;
     ((OSSystemWork *) 0x027ffc00)->mLockIdFlagMain[1] = -0x10000;
-    func_02066e98(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
+    MIi_CpuClear32(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     func_020641e0(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);

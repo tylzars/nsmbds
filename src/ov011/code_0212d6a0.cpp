@@ -130,7 +130,7 @@ UnkStruct_0212db78::UnkStruct_0212db78() {
     mUnk_68.func_0201fe9c(0, 0, 0, 0);
     m = mUnk_1cc;
     for (i = 0; i < 10; i++) {
-        func_01ffbbe0(m);
+        MTX_Identity43_(m);
         m++;
     }
 }

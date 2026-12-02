@@ -336,8 +336,8 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
     }
     if (m == 0) {
         p = (u8 *) a + d * 32;
-        func_02066f28((const u32 *) b, (u32 *) p, 0x40);
-        func_02066f28((const u32 *) c, (u32 *) (p + 0x400), 0x40);
+        MIi_CpuCopyFast((const u32 *) b, (u32 *) p, 0x40);
+        MIi_CpuCopyFast((const u32 *) c, (u32 *) (p + 0x400), 0x40);
         return;
     }
     switch (m) {
@@ -355,8 +355,8 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
         break;
     }
     p = (u8 *) a + s * d;
-    func_02066f28((const u32 *) b, (u32 *) p, 0x40);
-    func_02066f28((const u32 *) c, (u32 *) (p + 0x40), 0x40);
+    MIi_CpuCopyFast((const u32 *) b, (u32 *) p, 0x40);
+    MIi_CpuCopyFast((const u32 *) c, (u32 *) (p + 0x40), 0x40);
 }
 
 void func_0200e944(u32 a, u32 b, u32 c) {

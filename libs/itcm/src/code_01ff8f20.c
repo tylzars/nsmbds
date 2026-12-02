@@ -17,7 +17,7 @@ void func_01ff8f20(u32 a, const void *b, u32 c) {
             if (c == 0) {
                 return;
             }
-            func_02066f28(b, &data_02092bb0->mUnk_04[data_02092bb0->mUnk_00], c * 4);
+            MIi_CpuCopyFast(b, &data_02092bb0->mUnk_04[data_02092bb0->mUnk_00], c * 4);
             data_02092bb0->mUnk_00 += c;
             return;
         }
@@ -30,5 +30,5 @@ void func_01ff8f20(u32 a, const void *b, u32 c) {
         func_01ff9144();
     }
     reg_G3X_GXFIFO = a;
-    func_02066ec4(b, (void *) &reg_G3X_GXFIFO, c * 4);
+    MIi_CpuSend32(b, (void *) &reg_G3X_GXFIFO, c * 4);
 }

@@ -49,7 +49,7 @@ void func_01ffda6c(void) {
     }
     reg_OS_IME = 0;
     func_01ffd98c();
-    func_01ffd798();
+    OSi_DoBoot();
 }
 
 void func_01ffd98c(void) {
@@ -127,34 +127,4 @@ void func_01ffd85c(u32 a, u8 *b, s32 c) {
         } while (f & 0x80000000);
         a += 0x200;
     } while (e < c);
-}
-
-// non-matching: bxge lr then str r0, [r1], #4 and cmp r1, r2 with blt 0xc, not add ip, r1, r2 then stmialt r1!, {r0} and blt 0x4; size 0x1c vs 0x14
-void func_01ffd848(u32 a, s32 b, s32 c) {
-    s32 d;
-
-    d = b + c;
-    while (b < d) {
-        *(u32 *) b = a;
-        b += 4;
-    }
-}
-
-// non-matching: push {r4, lr}, blx r0 and pop {r4, lr} then bx lr, not no push, ldr ip, [r3, #36], ldm fp, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl} and bx ip; size 0xb4 vs 0xb0
-void func_01ffd798(void) {
-    u32 a;
-
-    *(vu32 *) 0x04000208 = 0x04000000;
-    *(u32 *) 0x027e3ffc = 0;
-    while ((reg_PXI_SUBPINTF & 0xf) != 1) {
-    }
-    reg_PXI_SUBPINTF = 0x100;
-    a = *(u32 *) 0x027ffd9c;
-    func_01ffd848(0, 0x027ffd80, 0x80);
-    *(u32 *) 0x027ffd9c = a;
-    func_01ffd848(0, 0x027fff80, 0x80);
-    while ((reg_PXI_SUBPINTF & 0xf) == 1) {
-    }
-    reg_PXI_SUBPINTF = 0;
-    ((void (*)(void)) *(u32 *) 0x027ffe24)();
 }

@@ -57,7 +57,7 @@ s32 UnkStruct_02138af8::func_v0() {
     u32 v3 = *(u32 *) v2 >> 8;
     func_02067258((const u8 *) v2, (u16 *) G2_GetBG3CharPtr());
     u32 *v10 = (u32 *) G2S_GetBG3CharPtr();
-    func_02066f28((const u32 *) G2_GetBG3CharPtr(), v10, v3);
+    MIi_CpuCopyFast((const u32 *) G2_GetBG3CharPtr(), v10, v3);
     func_020087c0(v2);
     void *v4 = func_020087f0(0xc809);
     GX_LoadBGPltt(v4, 0, 0x200);
@@ -69,7 +69,7 @@ s32 UnkStruct_02138af8::func_v0() {
     u32 v6 = *(u32 *) v5 >> 8;
     func_02067258((const u8 *) v5, (u16 *) G2_GetBG3ScrPtr());
     u32 *v11 = (u32 *) G2S_GetBG3ScrPtr();
-    func_02066f28((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
+    MIi_CpuCopyFast((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
     func_020087c0(v5);
     func_02008784(0xd500, (void *) G2S_GetBG2ScrPtr());
     func_02008784(0xc80e, (void *) 0x06600000);

@@ -44,7 +44,7 @@ void func_020554c8(Unk020554c8 *a, ParticleInstance *b) {
         break;
     case 2:
         d = a->mUnk_00 >> 4;
-        func_01ffb784((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotZ33_(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     }
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);

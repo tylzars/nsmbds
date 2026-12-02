@@ -24,58 +24,6 @@ extern s32 data_02094294;
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 
-void func_02063f88(s32 a, u32 b, s32 c) {
-    u32 m;
-    Unk02063b4c *d;
-    d = (Unk02063b4c *) (&data_027e0088[a]);
-    d->mUnk_00 = b;
-    m = 1 << a + 3;
-    d = (Unk02063b4c *) (&data_027e0090[a]);
-    d->mUnk_00 = c;
-    OS_EnableIrqMask(m);
-    d = &data_027e008c[a];
-    d->mUnk_00 = 1;
-}
-
-// non-matching: str r2, [r0, #3964] and str r1, [r0, #2432] from one base in r0, not add r0, ip, #12288 and add r0, ip, #16256 with str r2, [r0, -r1]; size 0x24 vs 0x34
-extern u8 data_00000600[];
-
-void func_02063f54(void) {
-    *(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
-    *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) = 0x7bf9dd5b;
-}
-
-s32 func_02063ed8(void) {
-    u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
-
-    if (*p != 0x7bf9dd5b) {
-        return 1;
-    }
-    if (data_02094294 != 0 && *(u32 *) (data_02094294 + (u32) p) != 0x597dfbd9) {
-        return 2;
-    }
-    if (*(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) != 0xfddb597d) {
-        return 3;
-    }
-    return 0;
-}
-
-// non-matching: mov ip, r1 then ldm r3, {r0, r1, r2} / stm ip, {r0, r1, r2} four times, not ldm r0!, {r2, r3, ip} / stm r1, {r2, r3, ip} four times; size 0x28 vs 0x24
-void GX_SendFifo48B(const void *a, void *b) {
-    Unk02063b4c *p;
-    Unk02063b4c *q = (Unk02063b4c *) b;
-    Unk02063b4c *c;
-    p = c;
-    c = (Unk02063b4c *) a;
-    *q = *p;
-    *q = *p;
-    p = p;
-    *q = *p;
-    *q = (p = p)[0];
-    p = p + 1;
-    p += 1;
-}
-
 void func_02063e34(void) {
     s32 r = func_02061204();
 

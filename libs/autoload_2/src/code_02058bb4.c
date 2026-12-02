@@ -28,7 +28,7 @@ void func_02058bb4(Unk02058bb4A *a) {
     e = (Unk02058bb4M *) ((u8 *) b + b->mUnk_10);
     f = 0;
     h = a->mUnk_00 + 3;
-    func_02066edc(0, (u32 *) (&g), 84);
+    MIi_CpuClearFast(0, (u32 *) (&g), 84);
     func_01ff9010();
     *((vu32 *) 0x04000440) = 0;
     *((vu32 *) 0x0400044c) = 1;

@@ -333,12 +333,12 @@ void func_0200dd94(void) {
   a = data_0202630c[0];
   a = (s32) a;
   b = data_0202630c[1];
-  func_0200b358(a, b, (u32 *) data_020877e0, 0x400);
-  func_0200b358(a, b, (u32 *) data_02087be0, 0x400);
-  func_0200b358(a, b, (u32 *) data_02087fe0, 0x400);
-  func_0200b358(a, b, (u32 *) data_020883e0, 0x400);
-  func_02066edc(0, (u32 *) (u32) data_02087760, 0x40);
-  func_02066edc(0, (u32 *) (u32) data_020877a0, 0x40);
+  FillWordPairs(a, b, (u32 *) data_020877e0, 0x400);
+  FillWordPairs(a, b, (u32 *) data_02087be0, 0x400);
+  FillWordPairs(a, b, (u32 *) data_02087fe0, 0x400);
+  FillWordPairs(a, b, (u32 *) data_020883e0, 0x400);
+  MIi_CpuClearFast(0, (u32 *) (u32) data_02087760, 0x40);
+  MIi_CpuClearFast(0, (u32 *) (u32) data_020877a0, 0x40);
   data_020876e4 = 0x80;
   data_020876f4 = 0;
   data_020876e8 = 0x7f;

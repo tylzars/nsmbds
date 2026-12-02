@@ -1,9 +1,9 @@
 #include "code_020580c4.h"
 #include "code_01ff8f20.h"
 
-extern void func_01ffbbe0(MtxFx43 *a);
-extern void func_01ffc378(MtxFx44 *a);
-extern void func_01ffb6fc(MtxFx33 *a);
+extern void MTX_Identity43_(MtxFx43 *dst);
+extern void MTX_Identity44_(MtxFx44 *dst);
+extern void MTX_Identity33_(MtxFx33 *dst);
 
 extern NNSG3dGlb data_027e00c8;
 
@@ -34,8 +34,8 @@ void func_02058184(void) {
     data_027e00c8.mCmd2 = 0x60293130;
     data_027e00c8.mCmd3 = 0x33333333;
     data_027e00c8.mCmd4 = 0x002a1b19;
-    func_01ffbbe0(&data_027e00c8.mCameraMtx);
-    func_01ffc378(&data_027e00c8.mProjMtx);
+    MTX_Identity43_(&data_027e00c8.mCameraMtx);
+    MTX_Identity44_(&data_027e00c8.mProjMtx);
     data_027e00c8.mLightVec[0] = 0x2d8b62d8;
     data_027e00c8.mLightVec[1] = 0x40000200;
     data_027e00c8.mLightVec[2] = 0x800001ff;
@@ -51,7 +51,7 @@ void func_02058184(void) {
     data_027e00c8.mPrmBaseTrans.x = 0;
     data_027e00c8.mPrmBaseTrans.y = 0;
     data_027e00c8.mPrmBaseTrans.z = 0;
-    func_01ffb6fc(&data_027e00c8.mPrmBaseRot);
+    MTX_Identity33_(&data_027e00c8.mPrmBaseRot);
     data_027e00c8.mPrmBaseScale.x = 0x1000;
     data_027e00c8.mPrmBaseScale.y = 0x1000;
     data_027e00c8.mPrmBaseScale.z = 0x1000;

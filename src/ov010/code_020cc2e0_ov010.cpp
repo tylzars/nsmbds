@@ -39,9 +39,9 @@ void UnkStruct_020cc2e0B::func_ov010_020cc420(UnkStruct_02039208 *a, u8 b) {
     mUnk_04 = x;
     mUnk_08 = y;
     mUnk_0c = z;
-    func_02066e98(0, (u32 *) mUnk_2f8, 0x7c);
-    func_02066e98(0, (u32 *) mUnk_374, 0x7c);
-    func_02066e98(0, (u32 *) mUnk_3f0, 0x7c);
+    MIi_CpuClear32(0, (u32 *) mUnk_2f8, 0x7c);
+    MIi_CpuClear32(0, (u32 *) mUnk_374, 0x7c);
+    MIi_CpuClear32(0, (u32 *) mUnk_3f0, 0x7c);
     mUnk_46c = 0;
     mUnk_478 = 0x1000;
     mUnk_484 = 0;

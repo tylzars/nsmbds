@@ -27,7 +27,7 @@ void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dRes
 }
 
 void func_02057dc4(NNSG3dRenderObj *a, NNSG3dResMdl *b) {
-    func_02066e98(0, (u32 *)a, 0x54);
+    MIi_CpuClear32(0, (u32 *)a, 0x54);
     a->mFuncBlendMat = data_020853fc;
     a->mFuncBlendJnt = data_020853f8;
     a->mFuncBlendVis = data_020853f4;

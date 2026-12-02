@@ -11,7 +11,7 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
     u8 p;
     volatile s32 q;
     u32 r;
-    func_01ffb6e4(m);
+    MTX_Identity22_((MtxFx22 *) m);
     if (g != 0) {
         m[0] = func_01ffc9c0(m[0], g[1]);
         m[3] = func_01ffc9c0(m[3], g[2]);

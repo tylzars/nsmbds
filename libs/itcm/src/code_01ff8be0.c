@@ -7,9 +7,9 @@ void func_01ff8e44(Unk01ff8e44 *a) {
     Unk01ff8c50 b;
 
     if ((a->mUnk_00 & 0x10) == 0x10) {
-        func_02066e98(0, (u32 *)a->mUnk_3c, 8);
-        func_02066e98(0, (u32 *)a->mUnk_44, 8);
-        func_02066e98(0, (u32 *)a->mUnk_4c, 8);
+        MIi_CpuClear32(0, (u32 *)a->mUnk_3c, 8);
+        MIi_CpuClear32(0, (u32 *)a->mUnk_44, 8);
+        MIi_CpuClear32(0, (u32 *)a->mUnk_4c, 8);
         if (a->mUnk_08 != 0) {
             func_020598e0((u32 *)a->mUnk_3c, (Unk020598e0 *)a->mUnk_08);
         }
@@ -41,7 +41,7 @@ void func_01ff8dd8(Unk01ff8c50 *a) {
 }
 
 void func_01ff8c50(Unk01ff8c50 *a, Unk01ff8e44 *b) {
-    func_02066edc(0, (u32 *)a, 0x188);
+    MIi_CpuClearFast(0, (u32 *)a, 0x188);
     a->mUnk_c4 = 1;
     a->mUnk_08 = 1;
     if (b->mUnk_30 != 0) {

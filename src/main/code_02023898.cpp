@@ -19,10 +19,10 @@ void func_02023e6c(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_VBlankIntr(1);
     func_02061474(0x1ff);
-    func_02066edc(0, (u32 *) 0x06800000, 0xa4000);
+    MIi_CpuClearFast(0, (u32 *) 0x06800000, 0xa4000);
     func_02060fac();
-    func_02066edc(0xc0, (u32 *) 0x07000000, 0x400);
-    func_02066edc(0, (u32 *) 0x05000000, 0x400);
+    MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);
+    MIi_CpuClearFast(0, (u32 *) 0x05000000, 0x400);
     data_0208b5e4 = 0;
     data_0208b5d8 = 0;
     data_0208b5dc = 0;

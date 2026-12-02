@@ -343,7 +343,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
 }
 
 void UnkStruct_0215ae64::func_ov052_02153760() {
-    func_02066f28((const u32 *) 0x05000460, (u32 *) 0x05000440, 0x20);
+    MIi_CpuCopyFast((const u32 *) 0x05000460, (u32 *) 0x05000440, 0x20);
 }
 
 void func_ov052_021535a0(void) {

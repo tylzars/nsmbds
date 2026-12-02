@@ -10,7 +10,7 @@ extern s16 data_02084478[];
 extern Unk02085638 data_02085638;
 extern Unk0206054cE data_02085650[24];
 
-extern void func_02066f28(const u32 *a, u32 *b, u32 c);
+extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
 struct Unk0205df74;
 extern void func_0205e0b4(struct Unk0205df74 *a);
 extern void func_0205e020(struct Unk0205df74 *a, s32 b);
@@ -235,7 +235,7 @@ void func_02060660(s16 *a, s16 *b, u32 c) {
         a[i] = a[i] + b[i] + 1 >> 1;
     }
 
-    func_02066f28((const u32 *) a, (u32 *) b, c);
+    MIi_CpuCopyFast((const u32 *) a, (u32 *) b, c);
 }
 
 void func_0206054c(void) {
