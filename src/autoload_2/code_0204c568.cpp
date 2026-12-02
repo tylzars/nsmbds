@@ -12,7 +12,7 @@ extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);
-extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void*e, s32 f, u32 g, u32 h, u32 i);
+extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
 extern void func_0206e920(void);
 extern s32 func_0206e4fc(s32 a);
 extern u64 func_01ffa9a0(void);

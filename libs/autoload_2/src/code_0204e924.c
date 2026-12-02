@@ -23,14 +23,14 @@ typedef struct Unk0204e924B {
 extern s32 func_0204e52c(s32 a);
 extern s32 func_0204e3f8(void);
 extern void func_0204dcb4(s32 a, s32 b);
-extern s32 func_02060244(void*a, s32 b);
+extern s32 func_02060244(void *a, s32 b);
 extern void func_0205d1e8(void);
-extern s32 func_0205ffdc(s32 a, void*b);
+extern s32 func_0205ffdc(s32 a, void *b);
 extern s32 func_0205ffa8(u32 a, void *b);
 extern void func_0205e878(s32 a);
-extern s32 func_02060bec(void*a, void*b, s32 c);
+extern s32 func_02060bec(void *a, void *b, s32 c);
 extern void func_0205d218(void);
-extern s32 func_02060290(void*a);
+extern s32 func_02060290(void *a);
 
 extern s32 data_0208fba4;
 extern s32 data_0208fba8;

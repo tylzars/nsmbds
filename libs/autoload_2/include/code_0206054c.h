@@ -33,7 +33,7 @@ void func_02060a40(void);
 void func_02060a44(void *a, void *b, s32 c, s32 d, Unk02085638 *e);
 void func_02060ad8(s32 a);
 void func_02060bbc(void);
-s32 func_02060bec(void*a, void*b, s32 c);
+s32 func_02060bec(void *a, void *b, s32 c);
 
 #ifdef __cplusplus
 }

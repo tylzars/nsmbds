@@ -15,7 +15,7 @@ typedef struct Unk0206dea4 {
 s32 func_0206dea4(Unk0206dea4 *a);
 void func_0206df7c(u16 a);
 void func_0206df8c(u16 a);
-void func_0206df9c(u32 a);
+void func_0206df9c(u16 a);
 
 #ifdef __cplusplus
 }

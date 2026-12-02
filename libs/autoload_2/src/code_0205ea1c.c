@@ -61,7 +61,7 @@ s32 func_0205ead8(u32 a) {
     return f->mUnk_0c[a].mUnk_04;
 }
 
-void*func_0205eb00(s32 a) {
+void *func_0205eb00(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -84,7 +84,7 @@ void*func_0205eb00(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205eb64(s32 a) {
+void *func_0205eb64(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -107,7 +107,7 @@ void*func_0205eb64(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205ebc8(s32 a) {
+void *func_0205ebc8(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -130,7 +130,7 @@ void*func_0205ebc8(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205ec2c(s32 a) {
+void *func_0205ec2c(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -153,7 +153,7 @@ void*func_0205ec2c(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205ec90(s32 a) {
+void *func_0205ec90(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -176,7 +176,7 @@ void*func_0205ec90(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205ecf4(s32 a) {
+void *func_0205ecf4(s32 a) {
     Unk0205ed80 *s = data_02093744;
     Unk0205eb00I *i = s->mUnk_8c;
     Unk0205eb00T *t;
@@ -199,7 +199,7 @@ void*func_0205ecf4(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void*func_0205ed58(void) {
+void *func_0205ed58(void) {
     return data_02093744;
 }
 
@@ -378,7 +378,7 @@ s32 func_0205f2d4(Unk0205f15c *a) {
     return -1;
 }
 
-void *func_0205f320(Unk0205f15c *a, s32 b, Unk0205f320Cb c, void *d, s32 e) {
+void *func_0205f320(Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e) {
     Unk0205f320B *p = func_02056868(a->mUnk_00, ((b + 31) & ~31) + 32, 32);
     NNSFndList *l;
 
@@ -442,7 +442,7 @@ Unk0205f15c *func_0205f45c(void *a, u32 b) {
     return 0;
 }
 
-s32 func_0205f4e4(SNDWaveArc*a, SNDBankData*b, u32 c, u32 d, void*e) {
+s32 func_0205f4e4(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e) {
     SNDInstPos pos;
     SNDInstPos tmp;
     SNDInstData inst;
@@ -508,7 +508,7 @@ void func_0205f688(void *a, s32 b, void *c, s32 d) {
     SND_InvalidateWaveData(a, a + b);
 }
 
-void func_0205f6d8(void*a, s32 b, void*c, u32 d) {
+void func_0205f6d8(void *a, s32 b, void *c, u32 d) {
     func_0205f798(a, c, d);
     SND_DestroyWaveArc(a);
 }

@@ -113,7 +113,7 @@ typedef struct Unk02074b6cO {
 s32 func_02074b6c(void);
 void func_02074e30(Unk02074b6cT *a);
 s32 func_02074ecc(void);
-s32 func_0207507c(u32 a, s32 b);
+s32 func_0207507c(u32 a, u16 b);
 void func_020750c0(void *a);
 
 #ifdef __cplusplus

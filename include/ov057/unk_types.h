@@ -131,13 +131,6 @@ extern Unk02173200Fn data_ov057_021756a8;
 extern s32 data_ov057_021754cc;
 extern s32 data_ov057_021754d0;
 
-struct Unk02175764A {
-    /* 000 */ u8 pad_000[0x79c];
-    /* 79c */ s16 mUnk_79c;
-    /* 79e */ u8 pad_79e[0x7c1 - 0x79e];
-    /* 7c1 */ u8 mUnk_7c1;
-};
-
 class UnkStruct_02175764;
 typedef BOOL (UnkStruct_02175764::*Unk02175764Fn)(s32);
 

@@ -39,7 +39,8 @@ extern Unk0208fd48 data_0208fd48[];
 
 extern s32 func_0204e3f8(void);
 extern s32 func_0205f2d4(struct Unk0205f15c *a);
-extern s32 func_0205ed68(void *a);
+struct Unk0205ed80;
+extern struct Unk0205ed80 *func_0205ed68(struct Unk0205ed80 *a);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
@@ -357,11 +358,11 @@ s32 func_0204da18(void) {
 void func_0204da6c(s32 a) {
     switch (a) {
     case 0:
-        data_0208fbb0 = func_0205ed68(&data_0208fc28);
+        data_0208fbb0 = (s32) func_0205ed68((struct Unk0205ed80 *) &data_0208fc28);
         data_0208fba8 = 1;
         break;
     case 1:
-        data_0208fbb0 = func_0205ed68(&data_0208fcb8);
+        data_0208fbb0 = (s32) func_0205ed68((struct Unk0205ed80 *) &data_0208fcb8);
         break;
     }
 }

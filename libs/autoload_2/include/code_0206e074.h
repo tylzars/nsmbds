@@ -23,7 +23,7 @@ void func_0206e2c4(void (*a)(void *a));
 void func_0206e30c(s32 a);
 s32 func_0206e4fc(s32 a);
 u32 func_0206e644(void);
-s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void*e, s32 f, u32 g, u32 h, u32 i);
+s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
 void func_0206e74c(Unk0206dfdc *a);
 void (*func_0206e908(void))(Unk0206ebdc *a);
 s32 func_0206e914(void);

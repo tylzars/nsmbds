@@ -45,7 +45,7 @@ void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags) {
 }
 
 // Sets up capture unit capture to record into buffer; the flags go into the top five bits of one word.
-void SND_SetupCapture(s32 capture, s32 format, void*buffer, s32 length, s32 loopFlag, s32 in, s32 out) {
+void SND_SetupCapture(s32 capture, s32 format, void *buffer, s32 length, s32 loopFlag, s32 in, s32 out) {
     PushCommand_impl(0x11, (u32) buffer, length,
                      (capture << 31) | (format << 30) | (loopFlag << 29) | (in << 28) | (out << 27), 0);
 }
@@ -80,7 +80,7 @@ void SND_SetChannelVolume(u32 chBitMask, int volume, int shift) {
 }
 
 // Sets up channel chNo to play PCM wave data; the settings are packed into the last three words.
-void SND_SetupChannelPcm(s32 chNo, s32 format, const void*dataaddr, s32 loop, s32 loopStart, s32 loopLen, s32 volume, s32 shift, s32 timer, s32 pan) {
+void SND_SetupChannelPcm(s32 chNo, s32 format, const void *dataaddr, s32 loop, s32 loopStart, s32 loopLen, s32 volume, s32 shift, s32 timer, s32 pan) {
     PushCommand_impl(0xe, chNo | (timer << 16), (u32) dataaddr, (volume << 24) | (shift << 22) | loopLen,
                      (loop << 26) | (format << 24) | (pan << 16) | loopStart);
 }

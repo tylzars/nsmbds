@@ -233,9 +233,6 @@ void UnkStruct_0213746c::func_ov019_0213386c(s32 a) {
     }
 }
 
-// non-matching: in each of the two e.mUnk_04 blocks, mov r0, #0 and str r0, [sp, #16] come before str r1, [sp, #8],
-// not mov r2, #0 and str r2, [sp, #16] after str r0, [sp, #8]; e.mUnk_04 sum in r1, mUnk_5c.mUnk_08 sum in r2, not r0,
-// r3; 24 words differ (first +0x16c)
 void UnkStruct_0213746c::func_ov019_02133924(s32 a) {
     UnkStruct_02039208 e;
     if (mUnk_940[a] == 0) {
@@ -262,7 +259,7 @@ void UnkStruct_0213746c::func_ov019_02133924(s32 a) {
                     e.x = mUnk_5c.x + mUnk_d14[a].x - 0xd000;
                     e.z = 0;
                     e.y = mUnk_5c.y + mUnk_d14[a].y;
-                    Unk0213746cE *o = func_ov042_02149424(&e, 0x20000011);
+                    Unk0213746cE *o = (Unk0213746cE *) func_ov042_02149424(&e, 0x20000011, 0);
                     o->mUnk_d0 = -0x2800;
                     mUnk_93a[a] = 6;
                     func_ov019_02134240(a);
@@ -273,7 +270,7 @@ void UnkStruct_0213746c::func_ov019_02133924(s32 a) {
                     e.x = mUnk_5c.x + mUnk_d14[a].x + 0xd000;
                     e.z = 0;
                     e.y = mUnk_5c.y + mUnk_d14[a].y;
-                    Unk0213746cE *o = func_ov042_02149424(&e, 0x20000001);
+                    Unk0213746cE *o = (Unk0213746cE *) func_ov042_02149424(&e, 0x20000001, 0);
                     o->mUnk_d0 = 0x2000;
                     mUnk_93a[a] = 6;
                     func_ov019_02134240(a);
@@ -343,7 +340,7 @@ void UnkStruct_0213746c::func_ov019_02133ccc(s32 a) {
                             mUnk_5c.x + mUnk_d14[a].x + data_ov000_020c4ec4[(s64) mUnk_950[a]] * 0xd000;
                         e.y = mUnk_5c.y + mUnk_d14[a].y;
                         e.z = 0;
-                        Unk0213746cE *o = func_ov042_02149424(&e, mUnk_950[a] << 4 | 0x10000001);
+                        Unk0213746cE *o = (Unk0213746cE *) func_ov042_02149424(&e, mUnk_950[a] << 4 | 0x10000001, 0);
                         o->mUnk_d0 = data_ov019_0213707c[mUnk_950[a]];
                         func_ov010_020f982c(4, mUnk_2be);
                         func_ov019_02134240(a);

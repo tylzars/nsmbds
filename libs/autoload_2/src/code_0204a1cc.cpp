@@ -26,7 +26,7 @@ extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
-extern s32 func_020788a4(s32 a);
+extern s32 func_020788a4(u16 a);
 extern u32 func_02078bdc(s32 a, s32 b);
 extern s32 func_02078cf0(u32 a, struct Unk02078cf0 *b, u32 c, u32 d, u32 e);
 
@@ -341,7 +341,7 @@ void func_0204a640(s32 a, s32 b) {
     func_02049da4(1);
 }
 
-void func_0204a5e8(const u8 **a, s32 b) {
+void func_0204a5e8(const u8 **a, u16 b) {
     func_02049da4(2);
     if (func_020788a4(b) != 0) {
         func_02049da4(7);

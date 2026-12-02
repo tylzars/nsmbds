@@ -2,9 +2,9 @@
 
 extern void func_0206e184(u32 a, u32 b);
 extern void CARDi_LockResource(u32 a, u32 b);
-extern void func_020640b8(u32 a);
+extern s32 func_020640b8(u16 a);
 
-void func_0206df9c(u32 a) {
+void func_0206df9c(u16 a) {
     func_020640b8(a);
     func_0206e184(a, 1);
 }

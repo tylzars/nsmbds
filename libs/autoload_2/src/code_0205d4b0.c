@@ -55,8 +55,9 @@ extern void SND_SetTrackPitch(s32 a, u32 b, s32 c);
 extern void SND_SetTrackVolume(s32 a, u32 b, s32 c);
 extern void SND_SetTrackMuteEx(s32 a, u32 b, s32 c);
 extern void SND_SetPlayerChannelPriority(s32 a, s32 b);
+struct Unk0205f15c;
 extern s32 func_0205f388(struct Unk0205f15c *a);
-extern void *func_0205f320(void *a, s32 b, void (*c)(void *a, s32 b, s32 c, s32 d), s32 d, s32 e);
+extern void *func_0205f320(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
 extern struct Unk0205f15c *func_0205f45c(void *a, u32 b);
 extern void func_0205d2e4(s32 a);
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
@@ -69,8 +70,8 @@ extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_0205d304(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 func_0207e344(s32 a, s32 b);
-extern void SND_SetupChannelPcm(s32 a, s32 b, const void*c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-extern void SND_SetupCapture(s32 a, s32 b, void*c, s32 d, s32 e, s32 f, s32 g);
+extern void SND_SetupChannelPcm(s32 a, s32 b, const void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
+extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 
 void func_0205d4b0(Unk0205d4b0 *a) {
     Unk0205d4b0H *h = a->mUnk_00;
@@ -474,7 +475,7 @@ void func_0205de98(Unk0205d4b0H *a, s32 b) {
 }
 
 s32 func_0205dea8(s32 a, void *b, s32 c) {
-    Unk0205d6e4B *p = func_0205f320(b, c + 20, (void (*)(void *, s32, s32, s32)) func_0205d460, 0, 0);
+    Unk0205d6e4B *p = func_0205f320((struct Unk0205f15c *) b, c + 20, (void (*)(void *, s32, void *, s32)) func_0205d460, 0, 0);
     void *h;
 
     if (p == 0) {

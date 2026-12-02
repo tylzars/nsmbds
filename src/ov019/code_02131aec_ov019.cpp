@@ -279,7 +279,7 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
         mUnk_69c.func_02019440(6, 0x40000000, 0x800, 0);
         mUnk_69c.mUnk_90.mUnk_04 = 0;
         if (mUnk_7ec == 0) {
-            Unk0213746cE *p = func_ov042_0214bdc4(&mUnk_5c, 0);
+            Unk0213746cE *p = (Unk0213746cE *) func_ov042_0214bdc4(&mUnk_5c, 0);
             if (p != 0) {
                 p->mUnk_4ac = mUnk_04;
                 p->mUnk_4b7 = 1;

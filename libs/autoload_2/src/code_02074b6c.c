@@ -17,9 +17,10 @@ extern u32 data_02097ec8;
 extern void func_020045ec(void);
 extern void func_0207495c(u32 a);
 extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
-extern s32 func_0207a5a4(Unk02074b6cT *a);
-extern void func_0207a414(Unk02074b6cT *a, void (*b)(Unk02074b6cT *a), s32 c, s32 d);
-extern s32 func_02076c50(s32 a, s32 b, void *c);
+struct Unk0207a414;
+extern u32 func_0207a5a4(struct Unk0207a414 *a);
+extern void func_0207a414(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
+extern s32 func_02076c50(s32 a, u16 b, void *c);
 
 void func_020750c0(void *a) {
     u16 i;
@@ -38,7 +39,7 @@ void func_020750c0(void *a) {
     }
 }
 
-s32 func_0207507c(u32 a, s32 b) {
+s32 func_0207507c(u32 a, u16 b) {
     Unk02074b6cM m;
     m.mUnk_00 = a;
     func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
@@ -160,7 +161,7 @@ s32 func_02074b6c(void) {
     q = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5cc;
     if (func_0207a294((Unk0207a294 *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
-        if (func_0207a5a4(t) == 0) {
+        if (func_0207a5a4((struct Unk0207a414 *) t) == 0) {
             if (q->mUnk_00 != 0) {
                 q->mUnk_00 = q->mUnk_00 - 1;
             } else {
@@ -180,7 +181,7 @@ s32 func_02074b6c(void) {
                 best->mUnk_00 = addr & ~31;
                 t->mUnk_10 = best;
                 t->mUnk_14 = q;
-                func_0207a414(t, func_02074e30, 0, 4);
+                func_0207a414((struct Unk0207a414 *) t, (void *) func_02074e30, 0, 4);
             }
         }
         return 21;

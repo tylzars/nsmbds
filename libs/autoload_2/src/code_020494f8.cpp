@@ -32,7 +32,7 @@ extern u16 *data_02085208[];
 extern void func_02065d0c(void);
 extern void func_020045ec(void);
 extern void func_020492a0(void);
-extern s32 func_0207439c(u16 a, void*b, s32 c, u32 d);
+extern s32 func_0207439c(u16 a, void *b, s32 c, u32 d);
 extern void func_02078794(void);
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)

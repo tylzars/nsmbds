@@ -30,7 +30,8 @@ extern u8 data_020802bf[][4];
 
 void func_01ff8f20(u32 a, const void *b, u32 c);
 void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
-void func_020671ac(s32 *a);
+struct MtxFx33;
+void func_020671ac(struct MtxFx33 *a);
 
 static inline u8 *func_01ff9898_inline(u8 *e, u32 i) {
     return e + *((u16 *) e) * i;
@@ -130,7 +131,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
                     w = (l & 0xf0) >> 4;
                     y = *((s16 *) f);
                     z = *((s16 *) (f + 2));
-                    func_020671ac(r->mUnk_28);
+                    func_020671ac((struct MtxFx33 *) r->mUnk_28);
                     f += 4;
                     r->mUnk_28[w] = (*((u16 *) e) & 0x100) ? (-0x1000) : (0x1000);
                     r->mUnk_28[data_020802bc[w][0]] = y;

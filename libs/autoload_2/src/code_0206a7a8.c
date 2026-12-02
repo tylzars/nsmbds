@@ -13,7 +13,7 @@
 #include "code_02063ff8.h"
 
 extern void func_0206e920(void);
-extern void func_0206e9a4(u32 a, u32 b, void *c, u32 d, void (*e)(FSArchive *), FSArchive *f, u32 g);
+extern void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g);
 extern void func_020045ec(void);
 
 extern u32 data_020960f8;
@@ -53,7 +53,7 @@ void func_0206aab4(FSArchive *a) {
 }
 
 s32 func_0206aa68(FSArchive *a, void *b, u32 c, u32 d) {
-    func_0206e9a4(data_02096100, c, b, d, func_0206aab4, a, 1);
+    func_0206e9a4(data_02096100, c, (u32) b, d, (void (*)(void *)) func_0206aab4, a, 1);
     return 6;
 }
 

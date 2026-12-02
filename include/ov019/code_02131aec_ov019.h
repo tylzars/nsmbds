@@ -27,4 +27,5 @@ struct Unk0213746cE {
     /* 4b7 */ u8 mUnk_4b7;
 };
 
-Unk0213746cE *func_ov042_0214bdc4(UnkStruct_02039208 *a, s32 b);
+class UnkStruct_0201325c;
+UnkStruct_0201325c *func_ov042_0214bdc4(UnkStruct_02039208 *a, s32 b);

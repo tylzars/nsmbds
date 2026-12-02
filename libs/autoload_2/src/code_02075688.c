@@ -17,7 +17,8 @@ extern u8 data_02085750[];
 extern Unk02076718L *data_0208574c;
 extern void AutoloadCallback(void);
 extern void func_0207a3ac(void *a);
-extern void func_0207a338(Unk02076718Q *a, u32 b, u32 c, void *d, s32 e);
+struct Unk0207a294;
+extern void func_0207a338(struct Unk0207a294 *a, u32 b, u32 c, u8 *d, u32 e);
 extern Unk02097ed8 *data_02097ed8;
 extern void (*data_02097ed4)(void *a);
 extern void (*data_02097ed0)(void);
@@ -26,21 +27,23 @@ extern u32 data_020848b0[];
 
 extern void MIi_CpuClear32(s32 a, void *b, s32 c);
 extern void func_02065d0c(void);
-extern s32 func_02078484(void *a, s32 b, s32 c);
+extern u32 func_02078484(u32 a, s32 b, u16 c);
 extern void func_020045ec(void);
 extern s32 func_0207e344(s32 a, s32 b);
 struct Unk02077340;
 extern void func_02078124(struct Unk02077340 *a, const void *b, u32 c, u16 d);
 extern s32 func_02078470(void);
-extern s32 func_0207845c(void);
+extern u16 func_0207845c(void);
 extern u8 func_020783fc(void);
-extern void func_02077fb8(s32 a, s32 b, s32 c);
+extern void func_02077fb8(s32 a, u16 b, s32 c);
 extern s32 func_020783dc(void);
-extern void func_0207825c(void *a, void *b, void *c);
-extern void func_020780b8(void *a);
+struct Unk0207825c;
+extern void func_0207825c(struct Unk02077340 *a, struct Unk0207825c *b, void *c);
+extern void func_020780b8(struct Unk02077340 *a);
 extern s32 func_0207a5d0(void);
 extern void func_0207a5bc(void *a);
-extern void func_0207a5ec(void *a, s32 b);
+struct Unk02098080;
+extern void func_0207a5ec(struct Unk02098080 *a, u32 b);
 
 void func_020772c4(s32 a) {
     if (data_02097ed8->mUnk_05 == data_02097edc->mUnk_10[a].mUnk_4b3) {
@@ -191,10 +194,10 @@ Unk02097edcE *func_02076c8c(s32 a) {
     return &data_02097edc->mUnk_10[a];
 }
 
-s32 func_02076c50(s32 a, s32 b, void *c) {
+s32 func_02076c50(s32 a, u16 b, void *c) {
     DC_FlushRange(c, (a + 31) & ~31);
     func_02065d0c();
-    return func_02078484(c, a, b);
+    return func_02078484((u32) c, a, b);
 }
 
 u16 func_02076c08(const u16 *a, s32 b) {
@@ -302,7 +305,7 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
             func_0207a3ac(p);
             p += 112;
             rem -= 112;
-            func_0207a338(q, 0, 352, b, 3);
+            func_0207a338((struct Unk0207a294 *) q, 0, 352, (u8 *) b, 3);
             nm = a->mUnk_08;
             i = 0;
             while (i < 3 && nm[i] != 0) {
@@ -327,24 +330,24 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
             base = a->mUnk_24;
             FS_SeekFile((FSFile *)a, x->mUnk_04 - base, 0);
             func_0206a2f0((FSFile *)a, p, b->mUnk_028[1]);
-            func_0207a338(q, x->mUnk_04, b->mUnk_028[1], p, 3);
+            func_0207a338((struct Unk0207a294 *) q, x->mUnk_04, b->mUnk_028[1], (u8 *) p, 3);
             p += b->mUnk_028[1];
             FS_SeekFile((FSFile *)a, x->mUnk_08 - base, 0);
             func_0206a2f0((FSFile *)a, p, b->mUnk_038[1]);
-            func_0207a338(q, x->mUnk_08, b->mUnk_038[1], p, 3);
+            func_0207a338((struct Unk0207a294 *) q, x->mUnk_08, b->mUnk_038[1], (u8 *) p, 3);
             ok = 1;
         } else if (rem >= 52224) {
             base = a->mUnk_24;
             i = x->mUnk_04;
             FS_SeekFile((FSFile *)a, i - base, 0);
             func_0206a2f0((FSFile *)a, p, 17408);
-            func_0207a338(q, i, 17408, p, 3);
+            func_0207a338((struct Unk0207a294 *) q, i, 17408, (u8 *) p, 3);
             FS_SeekFile((FSFile *)a, i + 17408 - base, 0);
             func_0206a2f0((FSFile *)a, p + 17408, 17408);
-            func_0207a338(q, i + 17408, 17408, p + 17408, 2);
+            func_0207a338((struct Unk0207a294 *) q, i + 17408, 17408, (u8 *) (p + 17408), 2);
             FS_SeekFile((FSFile *)a, i + 34816 - base, 0);
             func_0206a2f0((FSFile *)a, p + 34816, 17408);
-            func_0207a338(q, i + 34816, 17408, p + 34816, 2);
+            func_0207a338((struct Unk0207a294 *) q, i + 34816, 17408, (u8 *) (p + 34816), 2);
             ok = 1;
         }
         FS_SeekFile((FSFile *)a, off, 0);
@@ -435,9 +438,9 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    func_0207825c(data_0209804c->mUnk_1788[idx].mUnk_0e4, a, data_0209804c->mUnk_1300);
+    func_0207825c((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct Unk0207825c *) a, data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
-    func_020780b8(data_0209804c->mUnk_1788[idx].mUnk_0e4);
+    func_020780b8((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
     data_0209804c->mUnk_1788[idx].mUnk_597 = data_02097ecc++;
     data_0209804c->mUnk_1788[idx].mUnk_5c6 = 1;
     data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_18 = b;
@@ -446,7 +449,7 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mUnk_0c != 0) {
         if (func_0207a5d0() == 0) {
             func_0207a5bc(&data_0209804c->mUnk_7ce0);
-            func_0207a5ec(data_0209804c->mUnk_74e0, 2048);
+            func_0207a5ec((struct Unk02098080 *) data_0209804c->mUnk_74e0, 2048);
         }
     }
     data_0209804c->mUnk_1788[idx].mUnk_5ca = 1;

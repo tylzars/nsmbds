@@ -17,8 +17,8 @@ extern u64 func_01ffa9a0(void);
 
 extern s32 func_0207b570(void);
 extern void func_0207b6e4(struct Unk0207b6e4 *a, void *b);
-extern void func_0207b548(void*a);
-extern void func_0207b474(void*a, u32 b);
+extern void func_0207b548(void *a);
+extern void func_0207b474(void *a, u32 b);
 extern void func_0204a0d0(void);
 extern void func_0204a0ec(void);
 extern void func_0204a230(void);

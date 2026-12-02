@@ -11,16 +11,16 @@ extern Unk02085638 data_02085638;
 extern Unk0206054cE data_02085650[24];
 
 extern void func_02066f28(const u32 *a, u32 *b, u32 c);
-extern void func_0205e0b4(void *a);
-extern void func_0205e020(void *a, s32 b);
+struct Unk0205df74;
+extern void func_0205e0b4(struct Unk0205df74 *a);
+extern void func_0205e020(struct Unk0205df74 *a, s32 b);
 extern void SNDi_SetSurroundDecay(s32 a);
 extern void func_0205e90c(void);
-extern s32 func_0205e948(void *a, void *b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, Unk02085638 *e),
-                         void *g);
+extern s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
 
-s32 func_02060bec(void*a, void*b, s32 c) {
+s32 func_02060bec(void *a, void *b, s32 c) {
     func_02060ad8(c);
-    return func_0205e948(a, b, 0, 32000, 2, func_02060a44, &data_02085638);
+    return func_0205e948(a, (s32) b, 0, 32000, 2, (void (*)(void *, void *, s32, s32, void *)) func_02060a44, &data_02085638);
 }
 
 void func_02060bbc(void) {
@@ -253,7 +253,7 @@ void func_0206054c(void) {
             continue;
         }
         if (p->mUnk_110_2 && p->mUnk_118 != 0) {
-            func_0205e0b4(p);
+            func_0205e0b4((struct Unk0205df74 *) p);
             p->mUnk_110_1 = 1;
             p->mUnk_110_2 = 0;
         }
@@ -265,7 +265,7 @@ void func_0206054c(void) {
         a = data_02084478[func_02060cb0((Unk02060cb0 *)p->mUnk_e8) >> 8];
         r = a + r;
         if (r != p->mUnk_158) {
-            func_0205e020(p, r);
+            func_0205e020((struct Unk0205df74 *) p, r);
             p->mUnk_158 = r;
         }
         if (p->mUnk_110_3 && NNSi_SndFaderIsFinished((NNSSndFader *)p->mUnk_e8) != 0) {

@@ -33,8 +33,8 @@ void UnkStruct_02175764::func_v42() {
     func_ov057_02175268(data_ov057_021756e8, 0);
 }
 
-static inline BOOL func_ov000_02098a10_inline(Unk02175764A *a) {
-    return a->mUnk_79c != 0 || a->mUnk_7c1 != 0;
+static inline BOOL func_ov000_02098a10_inline(UnkStruct_021284e8 *p) {
+    return p->mUnk_79c != 0 || p->mUnk_7c1 != 0;
 }
 
 static inline u8 func_ov000_02098a10_inline2(UnkStruct_02039208 *b, void *a) {
@@ -45,11 +45,10 @@ void UnkStruct_02175764::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     if (mUnk_8a6 != 0) {
         return;
     }
-    Unk02175764A *v1 = (Unk02175764A *) b;
-    if (func_ov000_02098a10_inline(v1) != 0) {
+    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) b;
+    if (func_ov000_02098a10_inline(v2) != 0) {
         return;
     }
-    UnkStruct_021284e8 *v2 = (UnkStruct_021284e8 *) b;
     if (func_ov011_0212bba4(b) == 1) {
         UnkStruct_020391e8 v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mUnk_5c, this)], 0x4000);
         v2->func_v27(&v3);

@@ -8,7 +8,7 @@ extern Unk0209804c *data_0209804c;
 extern u32 data_02085768;
 
 extern void func_02078384(u16 a, s32 b);
-extern s32 func_02070f78(WirelessMessageCallback a, void *b, s32 c, void *d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
+extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_0207a13c(void);
 extern u32 func_0207a1b0(void);
 extern void func_020045ec(void);
@@ -67,7 +67,7 @@ void func_020798c4(WirelessMessage *a) {
                         data_0209804c->mUnk_131c = 1;
                         d = data_02098048->mUnk_52c == 0;
                         e = data_02098048;
-                        func_02078384(14, func_02070f78(func_020798c4, e->mUnk_504, e->mUnk_51a, e->mUnk_40,
+                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, e->mUnk_504, e->mUnk_51a, (u32) e->mUnk_40,
                                                         e->mUnk_518, d, 0, 0, 0, 1, 1));
                         return;
                     }

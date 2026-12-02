@@ -4,7 +4,7 @@ u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 void PMi_DummyCallback(u32 result, void *arg);
 void PMi_WaitBusy(void);
 u32 func_0206d1cc(u16 registerAddr, u16 data);
-u32 func_0206d288(u16 registerAddr, u16*buffer);
+u32 func_0206d288(u16 registerAddr, u16 *buffer);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
 // Sends the power-off utility command (14) and returns.

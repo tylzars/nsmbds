@@ -222,7 +222,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         d = func_02044b3c(data_0208b720, e, -4);
         data_020858a8 = d;
     }
-    func_020651e4((Unk02064dd8 *) data_020858ac, a, b, (u8 *) d + e, e, c);
+    func_020651e4((Unk02064dd8 *) data_020858ac, (void (*)(u32)) a, (u32) b, (u8 *) d + e, e, c);
     func_02064f50((struct Unk02064dd8 *) data_020858ac, 0x400);
     func_020456c0(data_020858ac, (void *) data_0208b72c);
     func_02064fcc((struct Unk02064dd8 *) data_020858ac);

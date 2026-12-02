@@ -22,7 +22,8 @@ extern void func_02000b44(u32 a);
 extern void func_020045ec(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
-extern void OS_WakeupThread(void *a);
+struct Unk01ff85c8;
+extern void OS_WakeupThread(struct Unk01ff85c8 *a);
 extern void MI_StopDma(u32 a);
 extern u32 func_0206621c(void);
 extern void func_02065d0c(void);
@@ -65,7 +66,7 @@ void func_0206ee38(void) {
     f = d->mUnk_3c;
     g = OS_DisableInterrupts();
     d->mUnk_114 &= ~0x4c;
-    OS_WakeupThread((Unk02065528 *)&d->mUnk_10c);
+    OS_WakeupThread((struct Unk01ff85c8 *) &d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)d->mUnk_44);
     }
@@ -216,7 +217,7 @@ void func_0206eacc(void *a) {
     f = d->mUnk_3c;
     g = OS_DisableInterrupts();
     d->mUnk_114 &= ~0x4c;
-    OS_WakeupThread((Unk02065528 *)&d->mUnk_10c);
+    OS_WakeupThread((struct Unk01ff85c8 *) &d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)d->mUnk_44);
     }
@@ -345,7 +346,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     k = a->mUnk_3c;
     l = OS_DisableInterrupts();
     a->mUnk_114 &= ~0x4c;
-    OS_WakeupThread((Unk02065528 *)&a->mUnk_10c);
+    OS_WakeupThread((struct Unk01ff85c8 *) &a->mUnk_10c);
     if (a->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)a->mUnk_44);
     }
@@ -355,7 +356,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     }
 }
 
-s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void*e, s32 f, u32 g, u32 h, u32 i) {
+s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i) {
     Unk0206dfdc *const p = &data_020962e0;
     u32 j;
     u32 k = 0x02000b6c;
@@ -418,7 +419,7 @@ s32 func_0206e4fc(s32 a) {
     e = p->mUnk_3c;
     b = OS_DisableInterrupts();
     p->mUnk_114 &= ~0x4c;
-    OS_WakeupThread((Unk02065528 *)&p->mUnk_10c);
+    OS_WakeupThread((struct Unk01ff85c8 *) &p->mUnk_10c);
     if (p->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)p->mUnk_44);
     }
@@ -558,7 +559,7 @@ void func_0206e184(u32 a, u32 b) {
         if (p->mUnk_0c == 0) {
             p->mUnk_08 = -3;
             p->mUnk_18 = 0;
-            OS_WakeupThread((Unk02065528 *)&p->mUnk_10);
+            OS_WakeupThread((struct Unk01ff85c8 *) &p->mUnk_10);
         }
     }
     p->mUnk_00->mUnk_00 = 0;

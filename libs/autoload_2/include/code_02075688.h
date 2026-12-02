@@ -132,7 +132,7 @@ void func_02076684(Unk02076684R *a, u32 b, u32 c, s32 d);
 s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c);
 u32 func_02076b84(Unk02076718F *a);
 u16 func_02076c08(const u16 *a, s32 b);
-s32 func_02076c50(s32 a, s32 b, void *c);
+s32 func_02076c50(s32 a, u16 b, void *c);
 Unk02097edcE *func_02076c8c(s32 a);
 void func_02076cbc(s32 a);
 void func_02076d50(s32 a);

@@ -166,11 +166,11 @@ void func_020059a8(void) {
 
     data_020859a0++;
     if (data_020859a0 >= data_0203996c && data_0208599c != 0) {
-        OS_WakeupThread(&data_020859a8);
+        OS_WakeupThread((struct Unk01ff85c8 *) &data_020859a8);
         data_020859a0 = 0;
         func_02023c78();
     }
-    OS_WakeupThread(&data_020859b0);
+    OS_WakeupThread((struct Unk01ff85c8 *) &data_020859b0);
     p = (u32 *) data_027e0000;
     p[0xffe] |= 1;
     func_02023c54();

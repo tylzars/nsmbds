@@ -56,7 +56,7 @@ void func_0206f258(u32 a, u32 b, s32 c) {
     d = &data_020962e0;
     f->mUnk_114 &= ~0x20;
     e = *((void *volatile *) (&f->mUnk_104));
-    func_02064fcc(e);
+    func_02064fcc((struct Unk02064dd8 *) e);
 }
 
 void func_0206f1fc(void *a) {

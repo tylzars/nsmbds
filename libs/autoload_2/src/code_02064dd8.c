@@ -16,7 +16,8 @@ extern Unk02064dd8 data_020942c4;
 extern Unk02064dd8 data_02094384;
 extern u8 data_0209450c[];
 
-extern void OS_WakeupThread(void *a);
+struct Unk01ff85c8;
+extern void OS_WakeupThread(struct Unk01ff85c8 *a);
 extern void func_01ff85fc(void);
 extern void func_020045ec(void);
 extern void func_02065ae4(Unk02064dd8 *a);
@@ -176,7 +177,7 @@ void func_020650a4(void) {
     }
     func_02065448(a);
     a->mUnk_64 = 2;
-    OS_WakeupThread((Unk02065528 *)&a->mUnk_9c);
+    OS_WakeupThread((struct Unk01ff85c8 *) &a->mUnk_9c);
     func_02064df0();
     func_01ff85fc();
     func_020045ec();

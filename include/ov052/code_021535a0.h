@@ -36,7 +36,7 @@ u8 func_ov052_02153a80(void);
 u8 func_ov052_02153a9c(void);
 
 void func_ov053_0215cc9c(void);
-s32 func_ov053_0215cc60(void);
+Unk02044cc8 *func_ov053_0215cc60(void);
 void func_ov000_020a3168(void);
 
 extern u32 data_ov000_020c6d54[2][4];

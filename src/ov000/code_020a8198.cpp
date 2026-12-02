@@ -69,7 +69,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a92c0(Unk020a94c8D *a) {
     mUnk_64.mUnk_04 = mUnk_18->x;
     t = mUnk_18->y;
     mUnk_64.mUnk_08 = t;
-    func_ov000_020a489c(t);
+    func_ov000_020a489c();
     return r;
 }
 

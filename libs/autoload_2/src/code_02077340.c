@@ -50,13 +50,14 @@ extern void func_020770cc(s32 a);
 extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
 extern u16 func_02076c08(const u16 *a, s32 b);
-extern void func_020720e4(s32 a, void *b, u32 c, u32 d, u32 e, u8 f);
+extern s32 func_020720e4(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
 extern s32 func_02070504(s32 a);
 extern void func_02075dd0(void (*a)(s32,s32,s32));
-extern void func_02075688(u32 a, void *b);
+struct Unk02075688M;
+extern void func_02075688(s32 a, struct Unk02075688M *b);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_020045ec(void);
-extern s32 func_02070550(void (*a)(void*), u32 b);
+extern s32 func_02070550(void (*a)(void *), u32 b);
 extern void func_0207a3c0(void (*a)(void));
 extern void func_0207a13c(void);
 extern void func_02078f50(WirelessMessage *a);
@@ -213,7 +214,7 @@ s32 func_020788c8(u16 a) {
     MIi_CpuClear16(0, data_0209804c->mUnk_1788, 0x5d40);
     MI_CpuFill8(data_0209804c->mUnk_1754, 0, 30);
     data_02098048->mUnk_524 = 1;
-    data_02098048->mUnk_51c = func_02075688;
+    data_02098048->mUnk_51c = (void (*)(u32, void *)) func_02075688;
     data_02098048->mUnk_508 = func_020798c4;
     data_02098048->mUnk_034 = data_02098048->mUnk_500;
     data_02098048->mUnk_518 = (data_02098048->mUnk_034 + 35) & ~31;
@@ -363,7 +364,7 @@ s32 func_02078470(void) {
     return data_02098048->mUnk_008;
 }
 
-s32 func_0207845c(void) {
+u16 func_0207845c(void) {
     return data_02098048->mUnk_00c;
 }
 
@@ -396,7 +397,7 @@ void func_02078384(u16 a, s32 b) {
     data_02098048->mUnk_51c(0xff, &c);
 }
 
-void func_02078374(void*a) {
+void func_02078374(void *a) {
     data_02097edc = a;
 }
 
@@ -511,7 +512,7 @@ void func_02078060(void) {
     data_02097ee8.mUnk_11 = 0;
 }
 
-void func_02077fb8(s32 a, s32 b, s32 c) {
+void func_02077fb8(s32 a, u16 b, s32 c) {
     while (1) {
         switch (data_02097ee8.mUnk_0c) {
             case 0:
@@ -580,7 +581,7 @@ void func_02077ec0(void) {
     data_02097ee8.mUnk_0c = 3;
 }
 
-void func_02077d48(u32 a, u32 b, u32 c) {
+void func_02077d48(u32 a, u16 b, u32 c) {
     u8 *d;
     u8 *e;
 
@@ -618,7 +619,7 @@ void func_02077d18(void) {
     data_02097ee8.mUnk_0c = 5;
 }
 
-void func_02077a74(u32 a, u32 b, u32 c) {
+void func_02077a74(u32 a, u16 b, u32 c) {
     u32 d;
     Unk02097f10 *h;
     s32 g;
@@ -682,7 +683,7 @@ void func_02077a34(void) {
     data_02097edc->mUnk_0c = 1;
 }
 
-u32 func_0207796c(u32 a, u16 b, void*c) {
+u32 func_0207796c(u32 a, u16 b, void *c) {
     s32 d;
     Unk02097ed8 *e;
     if (func_02077944(c) == 0) {

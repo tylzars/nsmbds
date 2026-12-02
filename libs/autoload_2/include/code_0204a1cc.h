@@ -54,7 +54,7 @@ void func_0204a2e4(s32 a);
 void func_0204a3a8(s32 a);
 void func_0204a46c(s32 a);
 BOOL func_0204a500(const u8 **a);
-void func_0204a5e8(const u8 **a, s32 b);
+void func_0204a5e8(const u8 **a, u16 b);
 void func_0204a640(s32 a, s32 b);
 u16 func_0204a76c(void);
 BOOL func_0204a77c(void);

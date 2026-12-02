@@ -24,9 +24,9 @@ extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern s32 func_02070504(s32 a);
 extern s32 func_02065054(struct Unk02064dd8 *a);
-extern void func_02064fcc(void *a);
+extern void func_02064fcc(struct Unk02064dd8 *a);
 extern void func_02065068(struct Unk02064dd8 *a);
-extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u32 f);
+extern void func_020651e4(struct Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
 extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
@@ -355,7 +355,7 @@ void func_02047cac(void) {
     if (func_02065054((Unk02064dd8 *) (p + 0x400)) == 0) {
         p += 0x400;
         do {
-            func_02064fcc(p);
+            func_02064fcc((struct Unk02064dd8 *) p);
             func_02065068((Unk02064dd8 *) p);
         } while (func_02065054((Unk02064dd8 *) p) == 0);
     }
@@ -366,8 +366,8 @@ void func_02047cf0(void)
   Unk0208c3c0 * const p = &data_0208c3c0;
   p->mUnk_4c4 = 0;
   p->mUnk_4c0 = p->mUnk_4c4;
-  func_020651e4(p->mUnk_400, func_02047d48, p, p->mUnk_400, 0x400, 15);
-  func_02064fcc(p->mUnk_400);
+  func_020651e4((struct Unk02064dd8 *) p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, (u8 *) p->mUnk_400, 0x400, 15);
+  func_02064fcc((struct Unk02064dd8 *) p->mUnk_400);
 }
 
 // non-matching: zero in r7, q+0x3000 in r6, r in sl, i in r9, not zero in r6, q+0x3000 in r7, r in r9, i in sl; the i loop forms &r->mUnk_c0[off] by add
@@ -417,7 +417,7 @@ void func_02047d48(void *a) {
 }
 
 void func_02047e94(void) {
-    func_02064fcc(data_0208c7c0);
+    func_02064fcc((struct Unk02064dd8 *) data_0208c7c0);
 }
 
 void func_02047ea8(u32 a) {

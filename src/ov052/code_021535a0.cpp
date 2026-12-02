@@ -356,8 +356,8 @@ void func_ov052_021535a0(void) {
     func_02009510((u32) SDK_OVERLAY_OV053_ID);
     func_02009190(9, 0);
     func_ov053_0215cc9c();
-    func_02009190(0, func_ov053_0215cc60());
-    func_02009190(7, func_ov053_0215cc60());
+    func_02009190(0, (s32) func_ov053_0215cc60());
+    func_02009190(7, (s32) func_ov053_0215cc60());
     s32 i;
     s32 j;
     for (i = 0; i < 2; i++) {

@@ -19,24 +19,26 @@ extern void func_0205ea1c(u32 a, void *b);
 extern void *func_0205ea38(u32 a);
 extern s32 func_0205ea60(u32 a, void *b, u32 c, s32 d);
 extern s32 func_0205ead8(u32 a);
-extern void*func_0205eb00(s32 a);
-extern void*func_0205eb64(s32 a);
-extern void*func_0205ebc8(s32 a);
-extern void*func_0205ec2c(s32 a);
-extern void*func_0205ec90(s32 a);
-extern void*func_0205ecf4(s32 a);
-extern void*func_0205ed58(void);
-extern void *func_0205f320(void *a, s32 b, void (*c)(void *a, s32 b, void *c, u32 d), void *d, void *e);
-extern s32 func_0205f4e4(SNDWaveArc*a, SNDBankData*b, u32 c, u32 d, void*e);
-extern void func_0205f6d8(void*a, s32 b, void*c, u32 d);
+extern void *func_0205eb00(s32 a);
+extern void *func_0205eb64(s32 a);
+extern void *func_0205ebc8(s32 a);
+extern void *func_0205ec2c(s32 a);
+extern void *func_0205ec90(s32 a);
+extern void *func_0205ecf4(s32 a);
+extern void *func_0205ed58(void);
+struct Unk0205f15c;
+extern void *func_0205f320(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
+extern s32 func_0205f4e4(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e);
+extern void func_0205f6d8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f6f8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f730(void *a, s32 b, void *c, u32 d);
 extern void func_0205f768(void *a, s32 b, void *c, u32 d);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205df3c(s32 a, s32 b);
 extern s32 func_0205dea8(s32 a, void *b, s32 c);
-extern void func_0205e108(void *a);
-extern void func_0205e08c(void *a);
+struct Unk0205df74;
+extern void func_0205e108(struct Unk0205df74 *a);
+extern void func_0205e08c(struct Unk0205df74 *a);
 typedef struct Unk0205d4b0 Unk0205d4b0;
 typedef struct Unk0205d4b0H Unk0205d4b0H;
 extern Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
@@ -54,7 +56,7 @@ void func_02060474(Unk0205f7fcP *a) {
         func_02065b9c((Unk02065a28 *)(data_02093784 + 0x4c8));
     }
     if (a->mUnk_110_1) {
-        func_0205e08c(a);
+        func_0205e08c((struct Unk0205df74 *) a);
     }
     if (a->mUnk_110_0) {
         a->mUnk_16c(a);
@@ -85,7 +87,7 @@ void func_020603d4(Unk0205f7fcP *a) {
     }
     a->mUnk_120--;
     if (a->mUnk_120 == 0) {
-        func_0205e108(a);
+        func_0205e108((struct Unk0205df74 *) a);
     }
 }
 
@@ -113,7 +115,7 @@ void func_02060330(void *a) {
     OS_RestoreInterrupts(s);
 }
 
-s32 func_02060290(void*a) {
+s32 func_02060290(void *a) {
     s32 i;
     Unk0205f7fcQ *p;
     s32 j;
@@ -138,7 +140,7 @@ s32 func_02060290(void*a) {
     return 1;
 }
 
-s32 func_02060244(void*a, s32 b) {
+s32 func_02060244(void *a, s32 b) {
     Unk0205f7fcL *l;
 
     l = func_0205ecf4(b);
@@ -213,7 +215,7 @@ s32 func_0205fffc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g,
     return 1;
 }
 
-s32 func_0205ffdc(s32 a, void*b) {
+s32 func_0205ffdc(s32 a, void *b) {
     return func_0205fe80(a, b) == 0;
 }
 
@@ -400,7 +402,7 @@ void *func_0205fafc(u32 a, void (*b)(void *a, s32 b, void *c, u32 d), void *c, v
     if (e == 0) {
         return 0;
     }
-    r = func_0205f320(e, s + 32, b, c, d);
+    r = func_0205f320((struct Unk0205f15c *) e, s + 32, (void (*)(void *, s32, void *, s32)) b, c, (s32) d);
     if (r == 0) {
         return 0;
     }
@@ -491,7 +493,7 @@ void *func_0205f7fc(u32 a, void *b, s32 c) {
             return 0;
         }
         d = (c) ? (func_0205ed58()) : (0);
-        r = func_0205f320(b, q + 32, func_0205f6d8, d, (void *) a);
+        r = func_0205f320((struct Unk0205f15c *) b, q + 32, (void (*)(void *, s32, void *, s32)) func_0205f6d8, d, (s32) a);
         if (r == 0) {
             return 0;
         }

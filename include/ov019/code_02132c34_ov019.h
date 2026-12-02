@@ -35,4 +35,5 @@ extern s32 data_ov019_02137150[];
 extern s32 data_ov019_02137160[];
 
 void func_ov010_020f982c(s32 a, u8 b);
-Unk0213746cE *func_ov042_02149424(UnkStruct_02039208 *a, u32 b);
+class UnkStruct_0201325c;
+UnkStruct_0201325c *func_ov042_02149424(UnkStruct_02039208 *a, u32 b, u32 c);
