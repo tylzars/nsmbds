@@ -51,8 +51,8 @@ extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
 extern u16 func_02076c08(void *a, u32 b);
 extern void func_020720e4(s32 a, void *b, u32 c, u32 d, u32 e, u8 f);
-extern s32 func_02070504(WirelessMessageCallback a);
-extern void func_02075dd0(u32 a);
+extern s32 func_02070504(s32 a);
+extern void func_02075dd0(void (*a)(s32,s32,s32));
 extern void func_02075688(u32 a, void *b);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_020045ec(void);
@@ -180,11 +180,11 @@ s32 func_02078adc(void) {
         if (a != 2) {
             return 8;
         }
-        func_02070504(data_02098048->mUnk_508);
+        func_02070504((s32) (data_02098048->mUnk_508));
         data_02098048->mUnk_50d = 1;
         return 0;
     }
-    func_02070504(data_02098048->mUnk_508);
+    func_02070504((s32) (data_02098048->mUnk_508));
     data_02098048->mUnk_50d = 1;
     func_0207a13c();
     return 0;
@@ -201,7 +201,7 @@ s32 func_020788c8(u16 a) {
     data_02098044 = (void *) (((u32) data_0209804c + 0x7d1f) & ~31);
     c = (u32) data_0209804c->mUnk_14e4;
     MIi_CpuClear16(0, data_0209804c->mUnk_1340, 0x69c0);
-    func_02075dd0(c);
+    func_02075dd0((void (*)(s32,s32,s32)) (c));
     data_0209804c->mUnk_1318 = data_02098048->mUnk_500 - 6;
     func_0207c754(data_02098048->mUnk_502);
     func_0207c734((Unk0207c414 *)data_0209804c->mUnk_1538);

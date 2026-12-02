@@ -113,7 +113,7 @@ void func_02060330(void *a) {
     OS_RestoreInterrupts(s);
 }
 
-s32 func_02060290(void *a) {
+s32 func_02060290(void*a) {
     s32 i;
     Unk0205f7fcQ *p;
     s32 j;
@@ -138,7 +138,7 @@ s32 func_02060290(void *a) {
     return 1;
 }
 
-s32 func_02060244(void *a, u32 b) {
+s32 func_02060244(void*a, s32 b) {
     Unk0205f7fcL *l;
 
     l = func_0205ecf4(b);

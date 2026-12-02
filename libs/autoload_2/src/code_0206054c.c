@@ -18,7 +18,7 @@ extern void func_0205e90c(void);
 extern s32 func_0205e948(void *a, void *b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, Unk02085638 *e),
                          void *g);
 
-s32 func_02060bec(void *a, void *b, s32 c) {
+s32 func_02060bec(void*a, void*b, s32 c) {
     func_02060ad8(c);
     return func_0205e948(a, b, 0, 32000, 2, func_02060a44, &data_02085638);
 }

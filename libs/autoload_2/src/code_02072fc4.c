@@ -5,7 +5,7 @@
 
 extern s32 func_02072230(Unk02072498 *a, u8 *b, s32 c);
 extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
-extern s32 func_02075b50(u32 a, u32 b, void *c);
+extern s32 func_02075b50(s32 a, s32 b, s32 c);
 extern s32 func_0207507c(u32 a, s32 b);
 extern s32 func_02074ecc(u16 a);
 extern s32 func_02074b6c(void);
@@ -115,7 +115,7 @@ s32 func_0207490c(u32 a, u16 b) {
     u16 t;
 
     t = b;
-    return func_02075b50(a, 13, &t);
+    return func_02075b50(a, 13, (s32) (&t));
 }
 
 u32 func_020748fc(void) {

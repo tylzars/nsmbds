@@ -355,7 +355,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     }
 }
 
-s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i) {
+s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void*e, s32 f, u32 g, u32 h, u32 i) {
     Unk0206dfdc *const p = &data_020962e0;
     u32 j;
     u32 k = 0x02000b6c;

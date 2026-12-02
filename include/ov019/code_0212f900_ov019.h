@@ -257,7 +257,7 @@ extern s32 data_ov019_021370b4[];
 extern s32 data_ov019_0213712c[];
 extern Vec3 data_ov019_02137144;
 
-void func_ov010_021045ec(UnkStruct_021284e8 *a, UnkStruct_020391e8 *b);
+s32 func_ov010_021045ec(UnkStruct_021284e8*a, s32 b);
 void func_ov042_0214bdf8(UnkStruct_021284e8 *a);
 
 void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b);

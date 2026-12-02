@@ -144,7 +144,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210449c() {
     return 0;
 }
 
-BOOL func_ov010_021045ec(UnkStruct_021284e8 *a, s32 b) {
+s32 func_ov010_021045ec(UnkStruct_021284e8*a, s32 b) {
     a->func_ov010_02104c9c();
     a->func_ov011_0212b838(0x150, &a->mUnk_5c);
     a->mUnk_788 |= 1;

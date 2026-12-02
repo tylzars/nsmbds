@@ -12,8 +12,8 @@ extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);
-extern s32 func_0206e658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
-extern s32 func_0206e920(void);
+extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void*e, s32 f, u32 g, u32 h, u32 i);
+extern void func_0206e920(void);
 extern s32 func_0206e4fc(s32 a);
 extern u64 func_01ffa9a0(void);
 extern void func_02066544(void);
@@ -477,14 +477,14 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     func_0206df8c(v2);
     r7 = (u32) (r7 + r8);
     p = v1;
-    if (func_0206e658(p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 || func_0206e658(a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (func_0206e658((u32) (p), r7, 10, 0, (void*) (0), 0, 8, 10, 2) != 1 || func_0206e658((u32) (a), r7 + 10, b, 0, (void*) (0), 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
         func_02064050(v2);
         return 1;
     }
     func_0206df7c(v2);
     func_0206df8c(v2);
-    if (func_0206e658(p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 || func_0206e658(a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (func_0206e658((u32) (p), r8, 10, 0, (void*) (0), 0, 8, 10, 2) != 1 || func_0206e658((u32) (a), r8 + 10, b, 0, (void*) (0), 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
         func_02064050(v2);
         return 1;

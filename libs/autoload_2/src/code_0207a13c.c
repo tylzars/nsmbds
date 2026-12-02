@@ -12,7 +12,7 @@ extern u16 data_02085758;
 extern u16 data_0208575c;
 extern u16 data_02085760;
 
-extern s32 func_02070504(WirelessMessageCallback a);
+extern s32 func_02070504(s32 a);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_0207a674(void *a);
 extern u32 func_02064e94(void *a);
@@ -241,7 +241,7 @@ u32 func_0207a1b0(void) {
 void func_0207a13c(void) {
     s32 a;
 
-    a = func_02070504(func_020798c4);
+    a = func_02070504((s32) (func_020798c4));
     func_02078384(0x80, a);
     a = WM_SetLifeTime(func_020798c4, data_02085760, data_02085758, data_02085754, data_0208575c);
     func_02078384(0x1d, a);

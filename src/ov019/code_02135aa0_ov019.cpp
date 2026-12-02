@@ -196,7 +196,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
                 mUnk_3f4.func_ov019_02136f58(this, data_ov019_02137064[0], 0, 0x400, 0x10, 0);
                 w.mUnk_04 = 0x4800;
                 w.mUnk_08 = 0;
-                func_ov010_021045ec(p, &w);
+                func_ov010_021045ec(p, (s32) (&w));
                 mUnk_cc.x = 0;
                 mUnk_dc.x = 0x400;
                 mUnk_cc.y = 0x3800;

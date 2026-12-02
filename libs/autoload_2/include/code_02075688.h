@@ -115,12 +115,12 @@ typedef struct Unk02076684R {
 } Unk02076684R;
 
 void func_02075688(s32 a, Unk02075688M *b);
-void func_02075b50(s32 a, s32 b, s32 c);
+s32 func_02075b50(s32 a, s32 b, s32 c);
 void func_02075b8c(s32 a, s32 b, s32 c);
 s32 func_02075bdc(s32 a, s32 b);
 s32 func_02075cd8(s32 a);
 u8 *func_02075d34(s32 a);
-void func_02075dd0(void (*a)(s32 a, s32 b, s32 c));
+void func_02075dd0(void (*a)(s32,s32,s32));
 s32 func_02075dfc(s32 a, u32 b, u32 c);
 s32 func_02075f10(s32 a, u32 b, u32 c);
 s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);

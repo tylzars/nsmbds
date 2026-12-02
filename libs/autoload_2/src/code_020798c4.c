@@ -145,7 +145,7 @@ void func_020798c4(WirelessMessage *a) {
                 return;
             }
             func_02070424(1, 0, 0);
-            func_02070504(0);
+            func_02070504((s32) (0));
         case 2:
             if (a->mResultCode != 0) {
                 data_02098048->mUnk_526 = 0;

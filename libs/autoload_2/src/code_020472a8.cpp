@@ -22,7 +22,7 @@ extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern u32 func_02070504(void (*a)(u16 *));
+extern s32 func_02070504(s32 a);
 extern u32 func_02065054(void *a);
 extern void func_02064fcc(void *a);
 extern void func_02065068(void *a);
@@ -302,7 +302,7 @@ u32 func_02047a94(s32 a)
   {
     func_0204a960((s32) func_02047bdc);
   }
-  if (func_02070504(func_02047c90) != 0)
+  if (func_02070504((s32) (func_02047c90)) != 0)
   {
     func_02046ca4();
     return 0;
