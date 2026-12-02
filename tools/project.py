@@ -73,6 +73,7 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
+    "libs/autoload_2/src/code_02065f2c.c": "1.2/base",
     "libs/": "1.2/base",  # verified: MI_Init matches with base and not with sp3
     # verified 11-27 (docs/compiler.md, "Library files on 1.2/sp3"): every autoload_2 file has functions that match
     # only on 1.2/sp3 (= sp4) and none only on base; ITCM files are set one by one
@@ -347,5 +348,7 @@ def tcm_module(addr: int):
 LCF_SYMBOLS = {
     # "SDK_IRQ_STACKSIZE": "0x1000",
     # "SDK_SYS_STACKSIZE": "0",
+    "data_00000000": "0",
     "data_00000600": "0x600",
+    "data_027e0840": "0x027e0840",
 }

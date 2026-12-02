@@ -57,17 +57,17 @@ void func_02065448(Unk02064dd8 *a) {
     }
 }
 
-// non-matching: mov r4, #0 with cmp r4, #0, ldrle r0, [pc, #228], suble r6, r0, r4 and ble 0x70 around mov r0, #1536 / adds r0, r4, r0 / sub r6, r1, r0, not ldr ip, [pc, #252] with
-// cmp ip, #0, ldrle, suble r4, r0, ip, ldrgt, ldrgt, addgt r1, r1, #16256 @ 0x3f80, subgt r0, r1, r0 and subgt r4, r0, ip; ldr r0, [pc, #272] then ldr r0, [r0], not ldr r3 then ldr r0, [r3]; size 0x158 vs 0x15c
-static inline u8 *func_020652ec_inline(void) {
-    return *((u8 *volatile *) (&data_02094384.mUnk_90));
-}
+extern u8 data_00000000[];
+extern u8 data_00000600[];
+extern u8 data_027e0840[];
 
 void func_020652ec(void) {
-    u8 *t;
+    s32 k;
     u8 *e;
+    u8 *t;
+
     if (data_020942b0 == 0) {
-        enum { K0 } k = 0;
+        k = (s32) data_00000000;
         data_02094384.mUnk_70 = 16;
         data_020942b4.mUnk_08 = &data_02094384;
         data_020942b4.mUnk_04 = &data_02094384;
@@ -76,24 +76,18 @@ void func_020652ec(void) {
         data_02094384.mUnk_68 = 0;
         data_02094384.mUnk_74 = 0;
         if (k <= 0) {
-            e = (u8 *) 0x027e0840 - k;
+            e = data_027e0840 - k;
         } else {
-            e += 0x3f80;
-            e = data_027e0000;
-            e -= 0x600 + (s64) k;
+            e = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - k;
         }
         data_020942ac = &data_020942b8;
         data_020942b0 = 1;
-        t = data_027e0000 + 0x3f80 - 0x600;
-        data_02094384.mUnk_94 = t;
-        t = data_027e0000 + 0x3f80 - 0x600;
-        data_02094384.mUnk_94 = t;
-        t = data_027e0000 + 0x3f80 - 0x600;
+        t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
         data_02094384.mUnk_94 = t;
         data_02094384.mUnk_90 = e;
         data_02094384.mUnk_98 = 0;
-        *((u32 *) (t - 4)) = 0xfddb597d;
-        *((u32 *) func_020652ec_inline()) = 0x7bf9dd5b;
+        *(u32 *) (t - 4) = 0xfddb597d;
+        *(u32 *) data_02094384.mUnk_90 = 0x7bf9dd5b;
         data_02094384.mUnk_a0 = 0;
         data_02094384.mUnk_9c = 0;
         data_020942b4.mUnk_00 = 0;
