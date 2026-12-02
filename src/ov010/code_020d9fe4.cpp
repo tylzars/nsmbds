@@ -2,6 +2,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 
+inline UnkStruct_02125368::~UnkStruct_02125368() {}
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_02125368::func_v3() {
@@ -364,12 +366,8 @@ UnkStruct_02125368 *func_ov010_020daaec(void) {
     return new UnkStruct_02125368();
 }
 
-// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4,
-// #780] and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
 UnkStruct_021255a0::~UnkStruct_021255a0() {}
 
-// non-matching: D1 and D0 store the vtable in r1, then `bl ~UnkStruct_02125368`, with no stores to [r4, #924] to [r4,
-// #780] and no add r0, r4, #1184 after it; size 0x20 vs 0x9c (D1) and 0x28 vs 0xa4 (D0)
 UnkStruct_02125484::~UnkStruct_02125484() {}
 
 // non-matching: 1 in lr with `stmfd sp!, {lr}`, `sub sp, sp, #4` and `ldmfd sp!, {pc}`, not in ip with `bx lr`; `and
