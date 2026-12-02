@@ -73,6 +73,7 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
+    "libs/itcm/src/code_01ffb74c.c": "2.0/sp1p5",   # 1.2 loads 0x1000 from a pool word; 2.0 builds it with movs/lsls
     "libs/": "1.2/base",  # verified: MI_Init matches with base and not with sp3
     # verified 11-27 (docs/compiler.md, "Library files on 1.2/sp3"): every autoload_2 file has functions that match
     # only on 1.2/sp3 (= sp4) and none only on base; ITCM files are set one by one
@@ -172,6 +173,9 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
+    "libs/itcm/src/code_01ffb74c.c": ["-thumb"],
+    "libs/autoload_2/src/code_020442dc.cpp": ["-thumb"],
+    "libs/autoload_2/src/code_020671ac.c": ["-thumb"],
     # "src/": ["-thumb"],
     "libs/autoload_2/src/code_0207ff4c.cpp": ["-Cpp_exceptions on"],
     "libs/autoload_2/src/code_0207ffb4.cpp": ["-Cpp_exceptions on"],
