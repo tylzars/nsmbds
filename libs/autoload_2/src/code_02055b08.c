@@ -31,16 +31,10 @@ void func_02055be4(NNSFndList *a, void *b) {
     a->mCount++;
 }
 
-// non-matching: add r3, r3, r0, not add r3, r3, lr, before str r2, [r3, #4]; str r2, [r1, lr], not str r2, [r1, r3], after the second ldrh r3, [r0, #10]; 2 words differ
-static inline u16 func_02055b70_inline(NNSFndList *a) {
-    return *((volatile u16 *) (&a->mLinkOffset));
-}
-
 void func_02055b70(NNSFndList *a, void *b, void *c) {
     NNSFndLink *d;
     NNSFndLink *e;
     void *f;
-    u32 g;
     if (b == 0) {
         func_02055c40(a, c);
         return;
@@ -49,14 +43,13 @@ void func_02055b70(NNSFndList *a, void *b, void *c) {
         func_02055be4(a, c);
         return;
     }
-    d = (NNSFndLink *) ((u8 *) b + a->mLinkOffset);
-    e = (NNSFndLink *) ((u8 *) c + a->mLinkOffset);
-    f = d->mPrevObject;
+    e = OFFSET_PTR(NNSFndLink, c, a->mLinkOffset);
+    f = OFFSET_PTR(NNSFndLink, b, a->mLinkOffset)->mPrevObject;
+    d = OFFSET_PTR(NNSFndLink, f, a->mLinkOffset);
     e->mPrevObject = f;
     e->mNextObject = b;
-    ((NNSFndLink *) ((u8 *) f + g))->mNextObject = c;
-    g = func_02055b70_inline(a);
-    d->mPrevObject = c;
+    d->mNextObject = c;
+    OFFSET_PTR(NNSFndLink, b, a->mLinkOffset)->mPrevObject = c;
     a->mCount++;
 }
 

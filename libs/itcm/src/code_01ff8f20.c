@@ -4,7 +4,6 @@
 void func_01ff9010(void);
 void func_01ff9144(void);
 
-// non-matching: returns are pop {r4, r5, r6, lr} then bx lr, not pop {r4, r5, r6, pc}; size 0xf4 vs 0xf0
 void func_01ff8f20(u32 a, const void *b, u32 c) {
     Unk02092bb0 *d;
     u32 e;

@@ -134,14 +134,9 @@ BOOL UnkStruct_02138b6c::func_ov013_02138d74() {
     return y + 0x14000 < -0xe0000 - z;
 }
 
-// non-matching: str r5, [sp, #16] before ldrh r5, [r4, #160] and the three ldrh load into r5, not lr, ip, ip, with
-// str r5, [sp, #16] after strh ip, [sp, #24]; 7 words differ (first +0x34)
 BOOL UnkStruct_02138b6c::func_ov013_02138c90() {
     UnkStruct_02039208 v = mUnk_5c;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = (u16) mUnk_9c.mUnk_04;
-    r.mUnk_06 = (u16) mUnk_9c.mUnk_06;
-    r.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 r = mUnk_9c;
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
     func_02044888(&data_0208b6e8, r.mUnk_06);
     func_0204485c(&data_0208b6e8, r.mUnk_08);

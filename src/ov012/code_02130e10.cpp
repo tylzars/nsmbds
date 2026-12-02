@@ -38,9 +38,6 @@ UnkStruct_02132200 *func_ov012_02130ed0(void) {
     return new UnkStruct_02132200();
 }
 
-// non-matching: size: mov r0, r4 and the return right after bl _ZN18UnkStruct_02018b68D1Ev, no str r0, [r4] before add
-// r0, r4, #1012, no str r0, [r4] and str r1, [r4] pair, no five stores to [r4, #924] to [r4, #876], no three stores to
-// [r4, #860], [r4, #796] and [r4, #780], no bl _ZN18UnkStruct_020a11a8D2Ev; size 0x88 vs 0xdc (D1) and 0x90 vs 0xe4 (D0)
 UnkStruct_02132378::~UnkStruct_02132378() {}
 
 s32 UnkStruct_02132378::func_v3() {
@@ -48,7 +45,6 @@ s32 UnkStruct_02132378::func_v3() {
     return 1;
 }
 
-// non-matching: the pool word at +0x104 is _ZN18UnkStruct_02039208D1Ev, not _ZN18UnkStruct_02003080D1Ev; 1 word differs
 s32 UnkStruct_02132378::func_v9() {
     if (func_ov012_02131100_inline(mUnk_42e, 0)) {
         return 1;
@@ -298,17 +294,9 @@ s32 UnkStruct_02131d04::func_v6() {
     return 1;
 }
 
-// non-matching: ldr r0, [pc, #164] before add r2, r3, r2 and str r0, [sp] before str r1, [sp, #4], not after them;
-// ldrh temporaries in r3, r2, r3 (ldrh r3, [r4, #160]) and str r1, [sp, #16] before the three strh,
-// not ldrh into r2, r1, ip and str r3, [sp, #16] after them; 14 words differ
 s32 UnkStruct_02131d04::func_v9() {
     UnkStruct_02039208 a(mUnk_5c.x, mUnk_5c.y + mUnk_1d8, mUnk_5c.z);
-    u16 p = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 q = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = p;
-    b.mUnk_06 = q;
-    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     mUnk_120.mUnk_60 = data_0208b6e8;
@@ -316,7 +304,6 @@ s32 UnkStruct_02131d04::func_v9() {
     return 1;
 }
 
-// non-matching: ldr r3, [r3, #60] at +0xc, not ldr r3, [r3, #52]; 1 word differs
 s32 UnkStruct_02131d04::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;

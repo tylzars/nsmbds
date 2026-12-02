@@ -4,6 +4,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline UnkStruct_020dab3c::~UnkStruct_020dab3c() {}
 
 void UnkStruct_020ce6c4::func_ov009_020d2c04() {
     if (mUnk_77 == 0) {
@@ -317,9 +318,6 @@ UnkStruct_020ce6c4 *func_ov009_020d38a8(void) {
     return new UnkStruct_020ce6c4();
 }
 
-// non-matching: one str of data_ov009_020daaec to [r4] then a bl to the UnkStruct_020dab3c destructor, not that str
-// followed by the stores of data_ov009_020dab3c, data_02039208 at +0xcc/+0xdc/+0xec, data_020391f8 at +0xfc,
-// data_ov000_020c6eb4 and data_0203bce0 and a bl func_0204d23c; size 0x20 vs 0x64 (destructor), 0x28 vs 0x6c (deleting)
 UnkStruct_020daaec::~UnkStruct_020daaec() {}
 
 void UnkStruct_020daaec::func_ov009_020d39a4(s32 a, s32 b, s32 c, s32 d) {
@@ -399,4 +397,3 @@ UnkStruct_020daaec *func_ov009_020d3d74(void) {
     return new UnkStruct_020daaec();
 }
 
-UnkStruct_020dab3c::~UnkStruct_020dab3c() {}

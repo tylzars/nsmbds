@@ -4,16 +4,9 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0214539c::~UnkStruct_0214539c() {}
 
-// non-matching: str r1, [sp, #16] at +0x40 before ldrh r1, [r4, #164] and strh r1, [sp, #24], not after them with ldrh
-// r2 and strh r2; 3 words differ (first +0x40)
 s32 UnkStruct_0214539c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = v1;
-    b.mUnk_06 = v2;
-    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     a.x = a.x + mUnk_4ac.mUnk_04;
     a.y = a.y + mUnk_4ac.mUnk_08;
     func_ov000_02099440();

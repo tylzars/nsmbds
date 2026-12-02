@@ -66,17 +66,9 @@ s32 UnkStruct_0213d88c::func_v3() {
 
 void UnkStruct_0213d88c::func_v12() {}
 
-// non-matching: the three ldrh of mUnk_a0, mUnk_a2, mUnk_a4 (r5, lr, r3) come before the first strh, not the third
-// after the first two strh; mov r5, #1 comes after the cmp r2, ip, not before it; 17 words differ (first +0x30)
 s32 UnkStruct_0213d88c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
-    u16 v3 = *(u16 *) &mUnk_9c.mUnk_08;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = v1;
-    b.mUnk_06 = v2;
-    b.mUnk_08 = v3;
+    UnkStruct_020391f8 b = mUnk_9c;
     if (func_ov026_0213c1d4_inline(&mUnk_4bc, data_ov026_0213d870)) {
         return TRUE;
     }

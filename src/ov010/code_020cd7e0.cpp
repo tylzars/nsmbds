@@ -4,6 +4,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
 void UnkStruct_020cd5c8::func_ov010_020cd7e0() {
     s32 v = mUnk_c0;
@@ -189,9 +190,6 @@ void func_ov010_020cdcd0(void) {
     }
 }
 
-// non-matching: stores at [r4] and [r4, #272] then a bl to the UnkStruct_02123d10 destructor, not those stores followed
-// by stores at [r4], [r4, #252], [r4, #236], [r4, #220], [r4, #204] and [r4] twice and a bl func_0204d23c; size 0x2c vs
-// 0x68 (D1), 0x34 vs 0x70 (D0)
 UnkStruct_02123cc0::~UnkStruct_02123cc0() {}
 
 void UnkStruct_02123cc0::func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e) {
@@ -351,8 +349,6 @@ s32 UnkStruct_02123cc0::func_v9() {
     return ((UnkStruct_020a0edc *) this)->func_ov000_020a3abc();
 }
 
-// non-matching: the func_ov010_020ce42c virtual call is ldr r1, [r1, #32], not ldr r1, [r1, #24]; 1 word differs (first
-// +0xa0)
 s32 UnkStruct_02123cc0::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0(&data_ov000_020caa54);
@@ -387,7 +383,6 @@ UnkStruct_02123cc0 *func_ov010_020ce658(void) {
     return new UnkStruct_02123cc0();
 }
 
-UnkStruct_02123d10::~UnkStruct_02123d10() {}
 
 UnkStruct_020ce794::~UnkStruct_020ce794() {}
 
@@ -406,15 +401,9 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();
 }
 
-// non-matching: str r1, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r1, not after them with the
-// loads into r3, r2 and r2; ldr r1, [r4] before the first virtual call and after mov r0, r4 before the last, not ldr
-// r1, [r0]; 9 words differ (first +0x30)
 s32 UnkStruct_020ce83c::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-    b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     func_v67();
     if (mUnk_49d != 0xff) {
         func_02059ed0((Unk0205a094 *) mUnk_3f4.mUnk_58, mUnk_49d);
@@ -447,14 +436,9 @@ void UnkStruct_020cee34::func_v31() {
     mUnk_3f4.mUnk_90.func_0201feb8();
 }
 
-// non-matching: str r0, [sp, #16] comes before the three ldrh/strh pairs, each loaded into r0, not after them with the
-// loads into r2, r1 and r1; 7 words differ (first +0x30)
 s32 UnkStruct_020cee34::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-    b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     if (mUnk_3d2 != 0) {
         b.mUnk_06 = mUnk_49e;
     }

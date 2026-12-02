@@ -157,6 +157,7 @@ PATH_COMPILERS = {
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
+    "libs/itcm/src/code_01ff8f20.c": ["-interworking"],
     # "libs/nds/": ["-inline on,noauto"],
     "libs/autoload_2/src/code_0207ff4c.cpp": ["-Cpp_exceptions off"],
     "libs/autoload_2/src/code_0207ffb4.cpp": ["-Cpp_exceptions off"],

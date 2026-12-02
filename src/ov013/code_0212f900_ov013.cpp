@@ -64,14 +64,9 @@ s32 UnkStruct_021388a8::func_v9() {
     return 1;
 }
 
-// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
-// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_02130ae4() {
     UnkStruct_02039208 v = mUnk_5c;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = (u16) mUnk_9c.mUnk_04;
-    r.mUnk_06 = (u16) mUnk_9c.mUnk_06;
-    r.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 r = mUnk_9c;
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
     func_020448e0(&data_0208b6e8, r.mUnk_04, r.mUnk_06, r.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
@@ -93,14 +88,9 @@ void UnkStruct_021388a8::func_ov013_02130ae4() {
     }
 }
 
-// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
-// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_02130a14() {
     UnkStruct_02039208 v = mUnk_5c;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = (u16) mUnk_9c.mUnk_04;
-    r.mUnk_06 = (u16) mUnk_9c.mUnk_06;
-    r.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 r = mUnk_9c;
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
     func_020448e0(&data_0208b6e8, r.mUnk_04, r.mUnk_06, r.mUnk_08);
     mUnk_4b8.mUnk_60 = data_0208b6e8;
@@ -108,14 +98,9 @@ void UnkStruct_021388a8::func_ov013_02130a14() {
     p->func_v3((Vec3 *) &mUnk_ec.x);
 }
 
-// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
-// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_021308bc() {
     UnkStruct_02039208 v = mUnk_5c;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = (u16) mUnk_9c.mUnk_04;
-    r.mUnk_06 = (u16) mUnk_9c.mUnk_06;
-    r.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 r = mUnk_9c;
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
     func_020448e0(&data_0208b6e8, r.mUnk_04, r.mUnk_06, r.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
@@ -140,14 +125,9 @@ void UnkStruct_021388a8::func_ov013_021308bc() {
     }
 }
 
-// non-matching: regs, sched: `str r5, [sp, #16]` comes before `ldrh r5, [r4, #160]`, not after the `strh ip, [sp, #24]` store; the
-// halfwords at [r4, #160], [r4, #162] and [r4, #164] load into r5, not lr, ip and ip; 7 words differ
 void UnkStruct_021388a8::func_ov013_0213077c() {
     UnkStruct_02039208 v = mUnk_5c;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = (u16) mUnk_9c.mUnk_04;
-    r.mUnk_06 = (u16) mUnk_9c.mUnk_06;
-    r.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 r = mUnk_9c;
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
     func_020448e0(&data_0208b6e8, r.mUnk_04, r.mUnk_06, r.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;

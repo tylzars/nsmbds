@@ -185,53 +185,43 @@ void UnkStruct_020ccd94::func_ov129_020cf814() {
     func_02023b30(0, (mUnk_3c0[2].mUnk_04 >> 12) + 224);
 }
 
-// non-matching: regs: add r0, r5, r0 and ldrh r0, [r7, r0] at +0xa4, not add r0, r0, r7 and ldrh r0, [r0, r5];
-// add r8, r0, r4, lsl #1 at +0xf8, not add r8, r0, r6, lsl #1; second loop counter in r6, not r7;
-// 18 words differ (first +0xa4)
 void UnkStruct_020ccd94::func_ov129_020cf914(s32 a) {
-    s32 *v1 = &mUnk_3c0[a].mUnk_04;
-    s32 v2 = 27;
+    s32 v1 = 27;
     if (mUnk_3c0[a].mUnk_04 < mUnk_3c0[a].mUnk_08) {
-        v2 = -3;
+        v1 = -3;
     }
-    s32 v3 = v2 + (mUnk_3c0[a].mUnk_04 >> 15);
-    s32 v4 = (v3 & 32) << 5;
-    v4 += (v3 & 31) << 5;
-    u8 *v5;
+    s32 v2 = v1 + (mUnk_3c0[a].mUnk_04 >> 15);
+    s32 v3 = (v2 & 32) << 5;
+    v3 += (v2 & 31) << 5;
+    u16 *v4;
     if (a == 0) {
-        v5 = (u8 *) G2_GetBG0ScrPtr() + v4 * 2;
+        v4 = (u16 *) G2_GetBG0ScrPtr() + v3;
     } else if (a == 1) {
-        v5 = (u8 *) G2_GetBG2ScrPtr() + v4 * 2;
+        v4 = (u16 *) G2_GetBG2ScrPtr() + v3;
     } else {
-        v5 = (u8 *) G2_GetBG3ScrPtr() + v4 * 2;
+        v4 = (u16 *) G2_GetBG3ScrPtr() + v3;
     }
-    s32 i = 0;
-    s32 v7 = i;
-    s32 v8 = v3 << 6;
-    s32 v6 = data_ov129_021150b8[a] * 2;
-    for (; i < 32; i++) {
-        MIi_CpuClear16(*(u16 *) ((u8 *) G2_GetBG3CharPtr() + v8 + v6 + v7), v5, 2);
-        v5 += 2;
-        v7 += 2;
+    s32 v5 = data_ov129_021150b8[a];
+    for (s32 v6 = 0; v6 < 32; v6++) {
+        u8 *v11 = (u8 *) G2_GetBG3CharPtr() + (v2 << 6) + v6 * 2;
+        MIi_CpuClear16(*(u16 *) (v11 + (v5 << 1)), v4, 2);
+        v4++;
     }
-    s32 v9 = v2 + ((*v1 + 0xe0000) >> 15);
-    s32 v10 = (v9 & 32) << 5;
-    v10 += (v9 & 31) << 5;
-    u8 *v11;
+    s32 v7 = v1 + ((mUnk_3c0[a].mUnk_04 + 0xe0000) >> 15);
+    s32 v8 = (v7 & 32) << 5;
+    v8 += (v7 & 31) << 5;
+    u16 *v9;
     if (a == 0) {
-        v11 = (u8 *) G2S_GetBG0ScrPtr() + v10 * 2;
+        v9 = (u16 *) G2S_GetBG0ScrPtr() + v8;
     } else if (a == 1) {
-        v11 = (u8 *) G2S_GetBG2ScrPtr() + v10 * 2;
+        v9 = (u16 *) G2S_GetBG2ScrPtr() + v8;
     } else {
-        v11 = (u8 *) G2S_GetBG3ScrPtr() + v10 * 2;
+        v9 = (u16 *) G2S_GetBG3ScrPtr() + v8;
     }
-    i = 0;
-    v7 = i;
-    v8 = v9 << 6;
-    for (; i < 32; i++) {
-        MIi_CpuClear16(*(u16 *) ((u8 *) G2_GetBG3CharPtr() + v8 + v6 + v7), v11, 2);
-        v11 += 2;
-        v7 += 2;
+    for (s32 v10 = 0; v10 < 32; v10++) {
+        u8 *v11 = (u8 *) G2_GetBG3CharPtr() + (v7 << 6) + v10 * 2;
+        MIi_CpuClear16(*(u16 *) (v11 + (v5 << 1)), v9, 2);
+        v9++;
     }
 }
 

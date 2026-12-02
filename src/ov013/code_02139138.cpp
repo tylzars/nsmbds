@@ -61,17 +61,11 @@ s32 UnkStruct_0213b30c::func_v0() {
     return 1;
 }
 
-// non-matching: frame, pool, regs, order: push {r4, r5, r6, lr} with the compare flag in r5, not push {r4, lr} and ip; ldrh r1, [r0, #160] after
-// str r1, [sp, #36], not before it, and the ldrh of +0xa2 and +0xa4 and the later ldr/str rows in another order, with
-// r4 and r6 as extra temporaries; 42 words differ (first +0x0)
 s32 UnkStruct_0213b30c::func_v9() {
     Unk0200c600 s;
     void (UnkStruct_0213b30c::*t)(s32) = data_ov013_0213bd0c;
     if (func_ov013_0213a1f4_inline(&mUnk_498, &t) == 0) {
-        UnkStruct_020391f8 a;
-        a.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-        a.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-        a.mUnk_08 = (u16) mUnk_9c.mUnk_08;
+        UnkStruct_020391f8 a = mUnk_9c;
         UnkStruct_020391e8 v;
         v.mUnk_04 = 0x1000;
         v.mUnk_08 = 0x1000;

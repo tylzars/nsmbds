@@ -2,6 +2,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
+inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 UnkStruct_020e58f0 *func_ov008_020cd2c0(void) {
     return new UnkStruct_020e58f0();
@@ -136,9 +137,6 @@ void UnkStruct_020e58f0::func_ov008_020cccd4() {
     (this->*mUnk_108)();
 }
 
-// non-matching: one str of data_ov008_020e58f0 then a bl to the UnkStruct_020e5940 destructor, not that str followed by
-// the stores of data_ov008_020e5940, data_02039208 at +0xcc/+0xdc/+0xec, data_020391f8 at +0xfc, data_ov000_020c6eb4
-// and data_0203bce0 and a bl func_0204d23c; size 0x20 vs 0x64 (destructor), size 0x28 vs 0x6c (deleting destructor)
 UnkStruct_020e58f0::~UnkStruct_020e58f0() {}
 
 void (UnkStruct_020e58f0::*data_ov008_020ee34c[])() = {&UnkStruct_020e58f0::func_ov008_020ccd78};

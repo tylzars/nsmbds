@@ -325,17 +325,9 @@ BOOL UnkStruct_02143b04::func_v20() {
     return TRUE;
 }
 
-// non-matching: size: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them with
-// ldrh ip and strh ip; the VEC_Subtract arguments are add r0, r4, r0 and mov r2, r0 at +0xf8, not an adds/addne pair
-// for each; size 0x138 vs 0x140
 s32 UnkStruct_02143b04::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = v1;
-    b.mUnk_06 = v2;
-    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
@@ -436,16 +428,9 @@ void UnkStruct_02143c2c::func_v12() {
     mUnk_120.func_ov000_020a4658();
 }
 
-// non-matching: sched: str r3, [sp, #16] at +0x4c before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after them
-// with ldrh ip and strh ip; 3 words differ (first +0x4c)
 s32 UnkStruct_02143c2c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = v1;
-    b.mUnk_06 = v2;
-    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);

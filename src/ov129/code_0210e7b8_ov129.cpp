@@ -126,9 +126,9 @@ s32 UnkStruct_0210d5cc::func_v6() {
     return 1;
 }
 
-// non-matching: sched: ldr r2, [r0] before mvn r1, #0 at the func_v19 call vs mvn r1, #0 before ldr r2, [r0]; 2 words
-// differ (first +0x2c0)
 s32 UnkStruct_0210d5cc::func_v0() {
+    s32 a;
+    u32 b;
     func_ov127_02099af0(64);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;
@@ -140,13 +140,15 @@ s32 UnkStruct_0210d5cc::func_v0() {
     v1 = func_020087f0(0xe404);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG2ScrPtr());
     func_020087c0(v1);
-    MIi_CpuClear16(0x37f, (u8 *) G2_GetBG2ScrPtr() + 0x800, 0x800);
+    b = G2_GetBG2ScrPtr() + 0x800;
+    MIi_CpuClear16(0x37f, (void *) b, 0x800);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x5610;
     v1 = func_020087f0(0xe405);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG3ScrPtr());
     func_020087c0(v1);
-    MIi_CpuClear16(0x37f, (u8 *) G2_GetBG3ScrPtr() + 0x800, 0x800);
+    a = G2_GetBG3ScrPtr() + 0x800;
+    MIi_CpuClear16(0x37f, (void *) a, 0x800);
     v1 = func_020087f0(0xe406);
     func_02067258((u8 *) v1, (u16 *) G2_GetBG3CharPtr());
     func_020087c0(v1);

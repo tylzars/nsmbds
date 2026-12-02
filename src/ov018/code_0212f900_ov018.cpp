@@ -18,16 +18,9 @@ void UnkStruct_0213250c::func_v12() {
     mUnk_120.func_ov000_020a4658();
 }
 
-// non-matching: order: str r3, [sp, #16] before ldrh r3, [r4, #164] and strh r3, [sp, #24], not after ldrh ip, [r4, #164] and
-// strh ip, [sp, #24]; 3 words differ (first +0x4c)
 s32 UnkStruct_0213250c::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
-    u16 c = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 d = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = c;
-    b.mUnk_06 = d;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
     func_02044814(&data_0208b6e8, a.x, a.y, a.z);
     func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);

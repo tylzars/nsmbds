@@ -29,16 +29,9 @@ BOOL UnkStruct_0213cd2c::func_ov027_0213bff8(UnkStruct_020986e0 *a) {
     return FALSE;
 }
 
-// non-matching: str r0, [sp, #16] comes before the ldrh of [r5, #164] and strh r0, [sp, #24] after str r3, [sp, #28],
-// not ldrh r1 and strh r1, [sp, #24] first with str r0, [sp, #16] after str r3, [sp, #28]; 3 words differ (first +0x40)
 s32 UnkStruct_0213cd2c::func_v9() {
     UnkStruct_02039208 a = mUnk_5c;
-    u16 v1 = *(u16 *) &mUnk_9c.mUnk_04;
-    u16 v2 = *(u16 *) &mUnk_9c.mUnk_06;
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = v1;
-    b.mUnk_06 = v2;
-    b.mUnk_08 = *(u16 *) &mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b = mUnk_9c;
     UnkStruct_02039208 c;
     u32 v4 = mUnk_08;
     if (mUnk_3d2 != 0) {
