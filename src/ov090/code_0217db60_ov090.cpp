@@ -466,40 +466,36 @@ void func_ov090_0217ec44(void) {
     func_02009c64(0x532, 0);
 }
 
-// non-matching: regs, order: v2 in r1 vs r2 (lsl r1, r1, #16), v4 in r0 vs r1 (lsl r0, r0, #16 at +0x48), v5 in r9 vs
-// r0 (lsl r9, r2, #16); reg_G3_TEXCOORD address in r5 vs r6, reg_G3_BEGIN_VTXS address in r6 vs r7, the value 1 in r7
-// vs r8, reg_G3_TEXIMAGE_PARAM address in r8 vs r9, reg_G3_VTX_XY address in ip vs lr, reg_G3_END_VTXS address in r0 vs
-// r1; ldr r3, [r4, #16] at +0x4c vs +0x44; 56 words differ (first +0x28)
 void UnkStruct_0217ec74::func_ov090_0217ec74(UnkStruct_02039208 *a, s32 b, s32 c) {
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
-    u32 v2 = (u16) (b << 8 >> 16) << 16;
-    s16 v3 = c << 10 >> 16;
-    u32 v4 = (u16) v3 << 16;
-    reg_G3_TEXPLTT_BASE = mUnk_10;
-    u32 v5 = (u16) (v3 + 0x400) << 16;
-    reg_G3_TEXIMAGE_PARAM = mUnk_0c;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v2;
-    reg_G3_VTX_16 = 0xfe00;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = v2 | 0x100;
-    reg_G3_VTX_XY = 0x200;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v4 | 0x200;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v4 | 0xfe00;
-    reg_G3_END_VTXS = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_08;
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = v4 | 0xfe00;
-    reg_G3_TEXCOORD = 0x1000100;
-    reg_G3_VTX_XY = v4 | 0x200;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = v5 | 0x200;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_XY = v5 | 0xfe00;
-    reg_G3_END_VTXS = 0;
+    u32 v1 = (u16) (b << 8 >> 16) << 16;
+    s32 v2 = c << 10 >> 16;
+    u32 v3 = (u16) v2 << 16;
+    *((vu32 *) 0x040004ac) = mUnk_10;
+    s32 v4 = (u16) ((s16) (v2 + 0x400)) << 16;
+    *((vu32 *) 0x040004a8) = mUnk_0c;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = v1;
+    *((vu32 *) 0x0400048c) = 0xfe00;
+    *((vu32 *) 0x0400048c) = 0;
+    *((vu32 *) 0x04000488) = v1 | 0x100;
+    *((vu32 *) 0x04000494) = 0x200;
+    *((vu32 *) 0x04000488) = 0x100;
+    *((vu32 *) 0x04000494) = v3 | 0x200;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x04000494) = v3 | 0xfe00;
+    *((vu32 *) 0x04000504) = 0;
+    *((vu32 *) 0x040004a8) = mUnk_08;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x04000488) = 0x1000000;
+    *((vu32 *) 0x04000494) = v3 | 0xfe00;
+    *((vu32 *) 0x04000488) = 0x1000100;
+    *((vu32 *) 0x04000494) = v3 | 0x200;
+    *((vu32 *) 0x04000488) = 0x100;
+    *((vu32 *) 0x04000494) = v4 | (u32) 0x200;
+    *((vu32 *) 0x04000488) = 0;
+    *((vu32 *) 0x04000494) = v4 | 0xfe00u;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 void UnkStruct_0217ec74::func_ov090_0217edb0() {

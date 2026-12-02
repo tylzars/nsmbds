@@ -471,25 +471,19 @@ s32 UnkStruct_0216d620::func_ov054_02157898() {
     return -1;
 }
 
-// non-matching: frame, regs, order: v2 in lr vs r1, v3 in r2 vs lr, v8 in r1 vs ip, v4 in ip vs r0, v9 in r0 vs r2, v6
-// in r2 vs ip, v7 in r1 vs r2; 12 words differ (first +0x18)
 BOOL UnkStruct_0216d620::func_ov054_021578c4(UnkStruct_021284e8 *a) {
     s32 v1[4];
     func_0201eef8(mUnk_429, v1);
-    UnkStruct_02039208 *v2 = &a->mUnk_5c;
     s32 v3 = v1[0];
-    s32 v8 = v1[2];
-    s32 v4 = v2->x;
+    s32 v4 = v3 + v1[2];
     s32 v5 = v1[1];
-    s32 v9 = v1[3];
-    s32 v6 = v3 + v8;
-    s32 v7 = v5 - v9;
-    if (v3 <= v4 && v4 <= v6 && v5 >= v2->y && v2->y >= v7) {
+    s32 v6 = v5 - v1[3];
+    UnkStruct_02039208 *v2 = &a->mUnk_5c;
+    if (v3 <= v2->x && v2->x <= v4 && v5 >= v2->y && v2->y >= v6) {
         return 1;
     }
     return 0;
 }
-
 void UnkStruct_0216d620::func_ov054_02157934() {
     if (mUnk_418 == 0) {
         func_ov054_0215797c(&data_ov054_02171780);

@@ -163,27 +163,23 @@ s32 UnkStruct_02170144::func_ov054_02164370() {
 }
 
 void UnkStruct_02170144::func_ov054_021643c8() {
-    if (mUnk_484.mUnk_00 == 0) {
+    if (mUnk_484 == 0) {
         func_ov054_0216441c(data_ov054_021700f0);
     }
-    (this->*(*(Unk02170144Fn *) &mUnk_484))();
+    (this->*mUnk_484)();
 }
 
-// non-matching: regs, order: add r3, sp, #12 at +0xc and ldr r1, [r3] vs ldr r0, [pc, #184] and ldr r1, [sp, #12]; ldr
-// r1, [r0, #4] before ldr r0, [r3, #4] vs ldr r1, [r3, #4] before ldr r0, [r0, #4]; ldr r1, [sp, #12] and ldr r2, [sp,
-// #16] after str r1, [r4, #1156] vs ldr r2, [sp, #12] and ldr r1, [sp, #16] before ldr r0, [pc, #64]; 14 words differ
-// (first +0xc)
-BOOL UnkStruct_02170144::func_ov054_0216441c(Unk021700e8 a) {
-    if (*(Unk02170144Fn *) &mUnk_484 != *(Unk02170144Fn *) &a) {
-        if (mUnk_484.mUnk_00 != 0) {
+BOOL UnkStruct_02170144::func_ov054_0216441c(Unk02170144Fn a) {
+    if (mUnk_484 != a) {
+        if (mUnk_484 != 0) {
             mUnk_d70 = -1;
-            (this->*(*(Unk02170144Fn *) &mUnk_484))();
+            (this->*mUnk_484)();
         }
         mUnk_484 = a;
         mUnk_d70 = 0;
-        (this->*(*(Unk02170144Fn *) &mUnk_484))();
+        (this->*mUnk_484)();
     }
-    return 1;
+    return TRUE;
 }
 
 UnkStruct_02170144 *func_ov054_021644ec(void) {

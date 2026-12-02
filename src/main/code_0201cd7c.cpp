@@ -137,25 +137,22 @@ void UnkStruct_0201d9b8::func_0201d6f4(s16 a, u32 b) {
     }
 }
 
-// non-matching: mov r5, r1 before ldrb r1, [r4] and mov r6, r0 after it, with and r0, r1, #36,
-// not mov r6, r0 first, then ldrb r0, [r4] and mov r5, r1; 4 words differ
 s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
     s32 r;
     s16 v;
     u8 k;
     u8 f;
     s32 i;
-
     f = data_ov000_020ca850 & 0x24;
-    k = a->mUnk_50;
     i = 0;
     if (f != 0) {
         i = 1;
     }
+    k = a->mUnk_50;
     r = (this->*data_0208aebc.mUnk_00[k][i])(a, b, c, 0, d);
     if (r != 0) {
         mUnk_31 = k;
-        if (mUnk_18 != NULL) {
+        if (mUnk_18 != 0) {
             if (a->mUnk_55 != 0) {
                 func_ov000_020aab74(mUnk_18, a->mUnk_55);
             } else {

@@ -133,48 +133,37 @@ void UnkStruct_020c3ab0::func_ov129_020c3d84() {
     }
 }
 
-// non-matching: regs, order: i in r7 (cmp r7, #0) and v5 in fp (str r0, [fp], #4), not i in fp and v5 in r7; 14 words
-// differ (first +0x8)
 void UnkStruct_020c3ab0::func_ov129_020c3bb0() {
-    Vec3 v1;
-    Vec3 v2;
-    Vec3 *v3 = mUnk_74;
-    Vec3 *v4 = mUnk_1f4;
-    s32 i;
-    u32 *v5 = mUnk_2f4;
-    s32 j;
-    Vec3 *v6 = &v1;
-    Vec3 *v7 = &v2;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            v6->x = 0;
-            v6->y = 0;
-            v6->z = 0;
-            v7->x = 0;
-            v7->y = 0;
-            v7->z = 0;
-            if (j == 0) {
-                VEC_Subtract(v3, v3 + 1, v6);
-            } else if (j == 3) {
-                VEC_Subtract(v3 - 1, v3, v6);
+    Vec3 *a = mUnk_74;
+    Vec3 *b = mUnk_1f4;
+    u32 *c = mUnk_2f4;
+    for (s32 d = 0; d < 4; d++) {
+        for (s32 e = 0; e < 4; e++) {
+            Vec3 f = {0, 0, 0};
+            Vec3 g = {0, 0, 0};
+            if (e == 0) {
+                VEC_Subtract(a, a + 1, &f);
+            } else if (e == 3) {
+                VEC_Subtract(a - 1, a, &f);
             } else {
-                VEC_Subtract(v3 - 1, v3 + 1, v6);
+                VEC_Subtract(a - 1, a + 1, &f);
             }
-            if (i == 0) {
-                VEC_Subtract(v3, v3 + 4, v7);
-            } else if (i == 3) {
-                VEC_Subtract(v3 - 4, v3, v7);
+            if (d == 0) {
+                VEC_Subtract(a, a + 4, &g);
+            } else if (d == 3) {
+                VEC_Subtract(a - 4, a, &g);
             } else {
-                VEC_Subtract(v3 - 4, v3 + 4, v7);
+                VEC_Subtract(a - 4, a + 4, &g);
             }
-            VEC_CrossProduct(v6, v7, v4);
-            VEC_Normalize(v4, v4);
-            v4->x = (s32) (((s64) v4->x * 4088 + 0x800) >> 12);
-            v4->y = (s32) (((s64) v4->y * 4088 + 0x800) >> 12);
-            v4->z = (s32) (((s64) v4->z * 4088 + 0x800) >> 12);
-            *v5++ = (v4->x >> 3 & 0x3ff) | (v4->y >> 3 & 0x3ff) << 10 | (v4->z >> 3 & 0x3ff) << 20;
-            v3++;
-            v4++;
+            VEC_CrossProduct(&f, &g, b);
+            VEC_Normalize(b, b);
+            b->x = (s32) (((s64) b->x * 4088 + 0x800) >> 12);
+            b->y = (s32) (((s64) b->y * 4088 + 0x800) >> 12);
+            b->z = (s32) (((s64) b->z * 4088 + 0x800) >> 12);
+            *c = ((b->x >> 3) & 0x3ff) | (((b->y >> 3) & 0x3ff) << 10) | (((b->z >> 3) & 0x3ff) << 20);
+            a++;
+            b++;
+            c++;
         }
     }
 }

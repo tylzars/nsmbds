@@ -437,24 +437,14 @@ UnkStruct_020c2008::~UnkStruct_020c2008() {
 
 UnkStruct_020c2008::UnkStruct_020c2008() {}
 
-// non-matching: n is in r4, not ip; p is in lr, not r4; the data_ov128_020fe640 address is in ip and its value in r3,
-// not r3 and lr; 11 words differ (first +0x10)
 BOOL func_ov128_020c21d4(void) {
-    s32 i = 0;
-    s32 n = data_ov128_02104c94;
-    if (n > 0) {
-        UnkStruct_020c2008 *p = data_ov128_02104ca8;
-        do {
-            if (!(p->mUnk_7c == data_ov128_020fe640)) {
-                return 0;
-            }
-            i++;
-            p++;
-        } while (i < n);
+    for (s32 v1 = 0; v1 < data_ov128_02104c94; v1++) {
+        if (data_ov128_02104ca8[v1].mUnk_7c != data_ov128_020fe640) {
+            return 0;
+        }
     }
     return 1;
 }
-
 void func_ov128_020c225c(void) {
     s32 i = 0;
     data_ov128_02104c5c = 256;

@@ -819,15 +819,6 @@ struct Unk021700e8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
-extern Unk021700e8 data_ov054_021700e8;
-extern Unk021700e8 data_ov054_021700f0;
-extern Unk021700e8 data_ov054_021700f8;
-extern Unk021700e8 data_ov054_02170100;
-extern Unk021700e8 data_ov054_02170108;
-extern Unk021700e8 data_ov054_02170110;
-extern Unk021700e8 data_ov054_02170118;
-extern Unk021700e8 data_ov054_02170120;
-extern Unk021700e8 data_ov054_02170128;
 extern Unk0200bed4A data_ov054_0216f838;
 
 class UnkStruct_02162628 {
@@ -883,6 +874,15 @@ public:
 
 class UnkStruct_02170144;
 typedef void (UnkStruct_02170144::*Unk02170144Fn)();
+extern Unk02170144Fn data_ov054_021700e8;
+extern Unk02170144Fn data_ov054_021700f0;
+extern Unk02170144Fn data_ov054_021700f8;
+extern Unk02170144Fn data_ov054_02170100;
+extern Unk02170144Fn data_ov054_02170108;
+extern Unk02170144Fn data_ov054_02170110;
+extern Unk02170144Fn data_ov054_02170118;
+extern Unk02170144Fn data_ov054_02170120;
+extern Unk02170144Fn data_ov054_02170128;
 
 class UnkStruct_02170144 : public UnkStruct_020986e0 {
 public:
@@ -905,10 +905,10 @@ public:
     void func_ov054_02164244(s32 a);
     s32 func_ov054_02164370();
     void func_ov054_021643c8();
-    BOOL func_ov054_0216441c(Unk021700e8 a);
+    BOOL func_ov054_0216441c(Unk02170144Fn a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ Unk021700e8 mUnk_484;
+    /* 484 */ Unk02170144Fn mUnk_484;
     /* 48c */ UnkStruct_020a4820 mUnk_48c[10];
     /* b6c */ UnkStruct_020030d8 mUnk_b6c[10];
     /* be4 */ UnkStruct_020030d8 mUnk_be4[10];
