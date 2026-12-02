@@ -122,8 +122,6 @@ UnkStruct_02146884 *func_ov040_02144e20(void) {
     return new UnkStruct_02146884();
 }
 
-// non-matching: `bl _ZN18UnkStruct_02039208D1Ev` with r0 = this + 0x4d8 right after `str r2, [r4]` in place of the inline
-// `str r1, [r4, #1240]` store; 3 words fewer (size 0x94 vs 0xa0 for D1, 0x9c vs 0xa8 for D0)
 UnkStruct_021469c4::~UnkStruct_021469c4() {}
 
 s32 UnkStruct_021469c4::func_v9() {

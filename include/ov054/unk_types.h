@@ -837,8 +837,7 @@ public:
     BOOL func_ov054_021624bc();
 
     /* 00 */ UnkStruct_020194e0 *mUnk_00;
-    /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ u8 pad_14[0x1c];
+    /* 04 */ UnkStruct_0200abc4 mUnk_04;
     /* 30 */ UnkStruct_02039208 mUnk_30;
     /* 40 */ UnkStruct_02039208 mUnk_40;
     /* 50 */ s32 mUnk_50;

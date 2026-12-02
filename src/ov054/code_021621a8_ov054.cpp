@@ -110,17 +110,15 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         v2.x = func_ov000_020be490() << 12;
         v2.y = -(data_ov000_020cad8c[0] + 0x20000);
         v2.z = 0x200000;
-        ((UnkStruct_0200abc4 *) &mUnk_04)->func_0200abc4((Unk0200abc4 *) &v2, (s32) &mUnk_30, 0x60000, 0x40);
+        mUnk_04.func_0200abc4((Unk0200abc4 *) &v2, (s32) &mUnk_30, 0x60000, 0x40);
         return 0;
     }
-    if (((UnkStruct_0200abc4 *) &mUnk_04)->func_0200ab24((Unk0200abc4 *) &mUnk_30) != 0) {
+    if (mUnk_04.func_0200ab24((Unk0200abc4 *) &mUnk_30) != 0) {
         return 1;
     }
     return 0;
 }
 
-// non-matching: size: str r2, [r0, #4] and bx lr vs add r0, r4, #4 and bl _ZN18UnkStruct_02039208C1Ev with push {r4,
-// lr} and pop {r4, pc}; size 0x4c vs 0x5c
 UnkStruct_02162628::UnkStruct_02162628() {
     mUnk_40.x = 0x600;
     mUnk_40.y = 0x600;

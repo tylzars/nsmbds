@@ -181,8 +181,6 @@ UnkStruct_0216cef8 *func_ov054_021543ec(void) {
     return new UnkStruct_0216cef8;
 }
 
-// non-matching: size: str r1, [r4, #1184] after str r1, [r4, #1232] vs add r0, r4, #1184 before it and a bl after it;
-// size 0x94 vs 0x98 (D1), 0x9c vs 0xa0 (D0)
 UnkStruct_0216d030::~UnkStruct_0216d030() {}
 
 s32 UnkStruct_0216d030::func_v3() {
@@ -445,8 +443,6 @@ BOOL UnkStruct_0216d030::func_ov054_02154e60() {
     return TRUE;
 }
 
-// non-matching: size: str r0, [r4, #1184] after str r1, [r4] vs add r0, r4, #1184 and a bl at that place; size 0x68 vs
-// 0x6c
 UnkStruct_0216d030 *func_ov054_02154e94(void) {
     return new UnkStruct_0216d030;
 }

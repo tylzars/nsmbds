@@ -78,7 +78,13 @@ s32 func_0200aca0(s32 a) {
     return -(data_ov000_020cad94[a] + (data_ov000_020cad8c[a] >> 1));
 }
 
-UnkStruct_02039208::UnkStruct_02039208() {
+inline UnkStruct_02039208::UnkStruct_02039208() {
+}
+
+UnkStruct_0200abc4::~UnkStruct_0200abc4() {
+}
+
+UnkStruct_0200abc4::UnkStruct_0200abc4() {
 }
 
 void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
@@ -87,9 +93,9 @@ void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     s32 v;
 
     mUnk_28 = 0;
-    mUnk_04 = a->mUnk_04;
-    mUnk_08 = a->mUnk_08;
-    mUnk_0c = a->mUnk_0c;
+    mUnk_00.x = a->mUnk_04;
+    mUnk_00.y = a->mUnk_08;
+    mUnk_00.z = a->mUnk_0c;
     mUnk_14 = c;
     mUnk_18 = 0;
     mUnk_24 = d;
@@ -117,9 +123,9 @@ BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     mUnk_28++;
     b = ((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1) << 11) * mUnk_10 + 0x800;
     r = (s32) ((s64) b >> 12);
-    func_020434d8(&a->mUnk_04, mUnk_04, mUnk_1c);
+    func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
     a->mUnk_08 -= mUnk_18;
-    func_020434d8(&a->mUnk_08, mUnk_08, mUnk_20);
+    func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);
     a->mUnk_08 += r;
     mUnk_18 = r;
     return 0;

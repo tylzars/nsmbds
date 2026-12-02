@@ -16,8 +16,6 @@ void func_ov054_02161f8c(void) {
     func_02009c64(0x609, 0);
 }
 
-// non-matching: size: str r1, [r4, #1216] after add r0, r4, #1012 vs add r0, r4, #1216 and a bl after str r1, [r4,
-// #1260]; size 0x78 vs 0x7c (D1), 0x80 vs 0x84 (D0)
 UnkStruct_0216ff78::~UnkStruct_0216ff78() {}
 
 s32 UnkStruct_0216ff78::func_v3() {
