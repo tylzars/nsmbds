@@ -51,11 +51,9 @@ void UnkStruct_020c2008::func_ov128_020c002c() {
     mUnk_84.mUnk_90.func_0201feb8();
 }
 
-// non-matching: add r0, r4, #36 and mov r2, r0 before the VEC_Add call, not adds r2, r4, #32 / addne r2, r2, #4 and
-// adds r0, r4, #32 / addne r0, r0, #4; size 0x34 vs 0x3c
 void UnkStruct_020c2008::func_ov128_020c014c() {
     func_02043464(&mUnk_40.y, data_ov128_02104c70, mUnk_50);
-    VEC_Add((Vec3 *) &mUnk_20.x, (Vec3 *) &mUnk_40.x, (Vec3 *) &mUnk_20.x);
+    mUnk_20.func_ov000_020a0aac_inline(mUnk_40);
 }
 
 void UnkStruct_020c2008::func_ov128_020c0188() {
@@ -295,8 +293,8 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     }
     {
         UnkStruct_02039208 e = func_02045b24(
-            &d, (s32) (((s64) VEC_DotProduct((Vec3 *) &mUnk_40.x, (Vec3 *) &d.x) * 5120 + 0x800) >> 12));
-        VEC_Subtract((Vec3 *) &mUnk_40.x, (Vec3 *) &e.x, (Vec3 *) &mUnk_40.x);
+            &d, (s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
+        mUnk_40.func_ov128_020c0abc_inline(e);
     }
     b = func_01ffc9c0(b, b + a);
     mUnk_50 = data_ov128_02104c5c;
@@ -318,7 +316,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     {
         UnkStruct_02039208 i = func_02045b24(
             &d, (s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));
-        VEC_Add((Vec3 *) &mUnk_40.x, (Vec3 *) &i.x, (Vec3 *) &mUnk_40.x);
+        mUnk_40.func_ov000_020a0aac_inline(i);
     }
     s32 j = mUnk_40.x;
     if (j < -4096) {

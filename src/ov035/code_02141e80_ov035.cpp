@@ -347,7 +347,7 @@ s32 UnkStruct_02143b04::func_v9() {
     }
     mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
     mUnk_3f4.func_020196dc(1, &mUnk_4a4);
-    VEC_Subtract((Vec3 *) &mUnk_4a4.x, (Vec3 *) &mUnk_5c.x, (Vec3 *) &mUnk_4a4.x);
+    mUnk_4a4.func_ov128_020c0abc_inline(mUnk_5c);
     return TRUE;
 }
 

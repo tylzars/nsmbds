@@ -71,15 +71,15 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     }
     {
         UnkStruct_02039208 e = func_02045b24(
-            &d, (s32) (((s64) VEC_DotProduct((Vec3 *) &mUnk_40.x, (Vec3 *) &d.x) * 4608 + 0x800) >> 12));
-        VEC_Subtract((Vec3 *) &mUnk_40.x, (Vec3 *) &e.x, (Vec3 *) &mUnk_40.x);
+            &d, (s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
+        mUnk_40.func_ov128_020c0abc_inline(e);
     }
     s32 c = func_01ffc9c0(b, b + a);
     mUnk_50 = data_ov128_02104c5c;
     {
         UnkStruct_02039208 f = func_02045b24(
             &d, (s32) (((s64) c * data_ov128_02104c74 + 0x800) >> 12));
-        VEC_Add((Vec3 *) &mUnk_40.x, (Vec3 *) &f.x, (Vec3 *) &mUnk_40.x);
+        mUnk_40.func_ov000_020a0aac_inline(f);
     }
     s32 j = mUnk_40.x;
     if (j < -4096) {

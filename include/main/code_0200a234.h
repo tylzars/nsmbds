@@ -154,6 +154,12 @@ public:
     void func_ov000_020a0aac_inline(const Vec3 &b) {
         VEC_Add(this, (Vec3 *) &b, this);
     }
+    void func_ov128_020c0abc_inline(const Vec3 &b) {
+        VEC_Subtract(this, (Vec3 *) &b, this);
+    }
+    s32 func_ov128_020c0abc_inline2(const Vec3 &b) {
+        return VEC_DotProduct(this, (Vec3 *) &b);
+    }
 };
 
 
