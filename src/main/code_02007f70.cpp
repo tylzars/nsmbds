@@ -1,5 +1,8 @@
 #include "main/code_02007f70.h"
+#include "main/code_0200a234.h"
 #include "registers.h"
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void *func_020089a0(FSFile *a, s32 b) {
     void *e;
@@ -292,7 +295,7 @@ void UnkStruct_020076ac::func_02007f70() {
     s32 c;
     s32 d;
     u8 *p;
-    s32 e[3];
+    UnkStruct_02039208 e;
     s32 f;
     u8 *q;
 
@@ -386,22 +389,22 @@ void UnkStruct_020076ac::func_02007f70() {
                 q = &mUnk_5c0[c];
                 f = 31;
                 if (*q >= 8) {
-                    e[0] = 0x1000;
-                    e[1] = 0x1000;
-                    e[2] = mUnk_5ac[c];
+                    e.x = 0x1000;
+                    e.y = 0x1000;
+                    e.z = mUnk_5ac[c];
                 } else {
                     s32 t = (0x1000 - mUnk_5ac[c]) * 384;
                     if (t < 0x1000) {
                         t = 0x1000;
                     }
-                    e[0] = t;
-                    e[1] = t;
-                    e[2] = t;
+                    e.x = t;
+                    e.y = t;
+                    e.z = t;
                     if (*q != 0 && mUnk_5ac[c] < 0x400) {
                         f = mUnk_5ac[c] >> 5;
                     }
                 }
-                func_02013ba8(this, *q, e, 0, f, mUnk_5a8);
+                func_02013ba8(this, *q, (s32 *) &e, 0, f, mUnk_5a8);
                 break;
             default:
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);

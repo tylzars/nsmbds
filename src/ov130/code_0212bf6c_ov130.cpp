@@ -209,7 +209,7 @@ s32 UnkStruct_02138bc8::func_v6() {
             if (mUnk_c68 == 0) {
                 func_02024ad0(&data_ov130_0213ad08);
                 data_ov130_0213ad08.func_ov130_02135230(0);
-                data_ov130_0213ad08.func_v4(1);
+                data_ov130_0213ad08.func_v4(1, 0);
                 mUnk_c6f = 11;
             }
             break;

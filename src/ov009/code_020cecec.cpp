@@ -257,9 +257,6 @@ void UnkStruct_020ce6c4::func_ov009_020cf9b0() {
     }
 }
 
-// non-matching: the data_02087650[0].mUnk_02 & 2 test is ands r0, r1, #2 on the earlier ldrh r1, not ldr r0 at +0x15c
-// and ldrh r0, [r0, #2] at +0x164 after the strb to mUnk_65; the 3 is in r0 (mov r0, #3), not r1; size 0x308 vs
-// 0x310
 void UnkStruct_020ce6c4::func_ov009_020cf9e0() {
     s32 b;
     s32 a = mUnk_a0;
@@ -306,13 +303,13 @@ void UnkStruct_020ce6c4::func_ov009_020cf9e0() {
         mUnk_6e = 2;
         mUnk_65 = 3;
         mUnk_67 = 3;
-        if ((data_02087650[0].mUnk_02 & 2) != 0) {
+        if ((*(vu16 *) &data_02087650[0].mUnk_02 & 2) != 0) {
             func_02012398(234, 0);
         } else {
             func_02012398(233, 0);
         }
     } else {
-        c = data_02087650[data_02087634].mUnk_02;
+        c = data_02087652[data_02087634].mUnk_00;
         if ((c & 0x80) != 0 || (c & 1) != 0) {
             if (mUnk_6e < 2) {
                 mUnk_6e++;

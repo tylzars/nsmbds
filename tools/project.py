@@ -347,4 +347,5 @@ def tcm_module(addr: int):
 LCF_SYMBOLS = {
     # "SDK_IRQ_STACKSIZE": "0x1000",
     # "SDK_SYS_STACKSIZE": "0",
+    "data_00000600": "0x600",
 }

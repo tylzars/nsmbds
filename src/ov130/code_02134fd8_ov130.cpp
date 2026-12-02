@@ -434,11 +434,11 @@ void UnkStruct_02136170::func_ov130_02135b24() {
     }
 }
 
-s32 UnkStruct_02136170::func_v4(s32 a) {
+s32 UnkStruct_02136170::func_v4(s32 a, s32 b) {
     u16 v1;
     if (mUnk_10 == 0 || mUnk_10 == 2) {
         if (mUnk_14 == 1) {
-            return UnkStruct_02023920::func_v4(a);
+            return UnkStruct_02023920::func_v4(a, b);
         }
         if (a == 0) {
             mUnk_20 = -0x200000;

@@ -15,7 +15,7 @@ public:
     virtual ~UnkStruct_02023a8c();
     virtual void func_v2();
     virtual s32 func_v3(s32 a, s32 b);
-    virtual s32 func_v4(s32 a);
+    virtual s32 func_v4(s32 a, s32 b);
     virtual s32 func_v5();
     virtual s32 func_v6();
     virtual s32 func_v7();

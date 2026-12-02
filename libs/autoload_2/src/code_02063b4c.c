@@ -38,32 +38,25 @@ void func_02063f88(s32 a, u32 b, s32 c) {
 }
 
 // non-matching: str r2, [r0, #3964] and str r1, [r0, #2432] from one base in r0, not add r0, ip, #12288 and add r0, ip, #16256 with str r2, [r0, -r1]; size 0x24 vs 0x34
-void func_02063f54(void) {
-    *(u32 *) (data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
-    *(u32 *) (data_027e0000 + 0x3f80 - 0x600) = 0x7bf9dd5b;
-}
+extern u8 data_00000600[];
 
-// non-matching: the base in r2 (ldr r2, [pc, #92]; ldr r1, [r2]; and r2, r2, #255 @ 0xff), not in r3 with add r1, r3, #16256 @ 0x3f80 and sub r2, r1, r0 before ldr r1, [r2]; size 0x78 vs 0x7c
-static inline u8 func_02063ed8_inline(u8 *p) {
-    return (u8) p;
+void func_02063f54(void) {
+    *(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
+    *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) = 0x7bf9dd5b;
 }
 
 s32 func_02063ed8(void) {
-    u8 *p = data_027e0000 + 0x3f80 - 0x600;
-    u32 a;
-    s32 b;
-    b = (s16) b;
-    b = func_02063ed8_inline(p);
-    if (*((u32 *) p) != 0x7bf9dd5b) {
+    u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
+
+    if (*p != 0x7bf9dd5b) {
         return 1;
     }
-    if ((u32) (*((s32 *) (&data_02094294))) != 0 && *((u32 *) (*((s32 *) (&data_02094294)) + b)) != (u32) 0x597dfbd9) {
+    if (data_02094294 != 0 && *(u32 *) (data_02094294 + (u32) p) != 0x597dfbd9) {
         return 2;
     }
-    if (*((u32 *) (0xf7c + (u16) (a + 0x3000))) != 0xfddb597d) {
+    if (*(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) != 0xfddb597d) {
         return 3;
     }
-    a = (s8) data_027e0000;
     return 0;
 }
 
