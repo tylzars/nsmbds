@@ -172,7 +172,7 @@ void UnkStruct_0213250c::func_ov018_0212ff8c() {
         if (p == 0) {
             return;
         }
-        p->mUnk_49c = *(s32 *) ((u8 *) this + 4);
+        p->mUnk_49c = mUnk_04;
         if (mUnk_57a < 4) {
             mUnk_57a++;
             mUnk_528 = 80;

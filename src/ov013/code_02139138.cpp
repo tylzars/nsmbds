@@ -43,7 +43,7 @@ BOOL UnkStruct_0213b30c::func_v20() {
 }
 
 s32 UnkStruct_0213b30c::func_v0() {
-    *(u8 *) ((u8 *) this + 0x4b0) = mUnk_08 & 1;
+    mUnk_4b0 = mUnk_08 & 1;
     mUnk_5c.x = mUnk_5c.x + 0x8000;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
@@ -140,15 +140,15 @@ void UnkStruct_021388a8::func_ov013_02139e40() {
 }
 
 BOOL UnkStruct_021388a8::func_ov013_02139df8(s32 b) {
-    if (*(s32 *) ((u8 *) this + 0x4b0) == 0) {
+    if (mUnk_3f4.mUnk_bc == 0) {
         return 1;
     }
     return (this->**(Unk021388a8FnB *) ((u8 *) this + 0x4b0))(b);
 }
 
 s32 UnkStruct_021388a8::func_ov013_02139c88() {
-    if ((u16) (*(u16 *) ((u8 *) this + 0x1c0) & 1) != 0) {
-        UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_ov000_020a3d68((UnkStruct_020a4820 *) ((u8 *) this + 0x120));
+    if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
+        UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) func_ov000_020a3d68(&mUnk_120);
         if (func_ov013_02139c88_inline(data_0208b350[p->mUnk_11e]) == 0) {
             if (func_ov011_0212bba4(p) == 1) {
                 func_02012398(0x125, &mUnk_5c);
@@ -163,7 +163,7 @@ s32 UnkStruct_021388a8::func_ov013_02139c88() {
                 return 1;
             }
             if (func_ov013_02139c88_inline_79c(p) == 0) {
-                if (func_ov000_02098dd8(mUnk_5c.y, (UnkStruct_020a4820 *) ((u8 *) this + 0x120), p->mUnk_11e) !=
+                if (func_ov000_02098dd8(mUnk_5c.y, &mUnk_120, p->mUnk_11e) !=
                     0) {
                     return 2;
                 }
@@ -283,7 +283,7 @@ BOOL UnkStruct_021388a8::func_ov013_02139658() {
             }
             if (*(s16 *) ((u8 *) this + 0x4ec) > 0) {
                 func_020433f8((s16 *) ((u8 *) this + 0x4ee), *(s16 *) ((u8 *) this + 0x4ea), 0x100);
-                *(s16 *) ((u8 *) this + 0xa4) = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
+                mUnk_9c.mUnk_08 = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
                 s32 i = *(u16 *) ((u8 *) this + 0x4ee) >> 4;
                 mUnk_cc.x = (s32) (((s64) data_02080304[i * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mUnk_cc.y = (s32) (((s64) data_02080304[i * 2] * 0xa00 + 0x800) >> 12);
@@ -330,7 +330,7 @@ BOOL UnkStruct_021388a8::func_ov013_02139290() {
             }
             if (*(s16 *) ((u8 *) this + 0x4ec) > 0) {
                 func_020433f8((s16 *) ((u8 *) this + 0x4ee), *(s16 *) ((u8 *) this + 0x4ea), 0x100);
-                *(s16 *) ((u8 *) this + 0xa4) = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
+                mUnk_9c.mUnk_08 = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
                 s32 i = *(u16 *) ((u8 *) this + 0x4ee) >> 4;
                 s32 k = *(s32 *) ((u8 *) this + 0x4e4);
                 mUnk_cc.x = (s32) (((s64) k * data_02080304[i * 2 + 1] + 0x800) >> 12);
@@ -357,7 +357,7 @@ BOOL UnkStruct_021388a8::func_ov013_02139290() {
             }
             if (*(s16 *) ((u8 *) this + 0x4ec) > 0) {
                 func_020433f8((s16 *) ((u8 *) this + 0x4ee), *(s16 *) ((u8 *) this + 0x4ea), 0x100);
-                *(s16 *) ((u8 *) this + 0xa4) = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
+                mUnk_9c.mUnk_08 = *(s16 *) ((u8 *) this + 0x4ee) + 0x8000;
                 s32 i = *(u16 *) ((u8 *) this + 0x4ee) >> 4;
                 mUnk_cc.x = (s32) (((s64) data_02080304[i * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mUnk_cc.y = (s32) (((s64) data_02080304[i * 2] * 0xa00 + 0x800) >> 12);
@@ -392,12 +392,12 @@ BOOL UnkStruct_021388a8::func_ov013_02139138() {
     }
     data_ov013_0213bbc8 = (s8) (data_ov013_0213bbc8 + 1) % 5;
     *(s8 *) ((u8 *) this + 0x4f2) = data_ov013_0213bbc8;
-    ((UnkStruct_020a4820 *) ((u8 *) this + 0x120))->func_ov000_020a47a0(this, &data_ov013_0213b6c0, 0);
-    ((UnkStruct_020a4820 *) ((u8 *) this + 0x120))->func_ov000_020a46bc();
-    mUnk_cc.x = data_ov013_0213b680[*(u8 *) ((u8 *) this + 0x2bd)];
+    mUnk_120.func_ov000_020a47a0(this, &data_ov013_0213b6c0, 0);
+    mUnk_120.func_ov000_020a46bc();
+    mUnk_cc.x = data_ov013_0213b680[mUnk_2bd];
     mUnk_cc.y = 0;
     mUnk_cc.z = 0;
-    *(u16 *) ((u8 *) this + 0x2c6) = 0x2ff0;
+    mUnk_2c6 = 0x2ff0;
     mUnk_36c.mUnk_04 = 0x30;
     mUnk_36c.mUnk_08 = 4;
     mUnk_384.mUnk_04 = 0;

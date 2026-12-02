@@ -77,7 +77,7 @@ BOOL UnkStruct_0213b30c::func_ov013_0213aef8() {
         p->func_ov010_0211f2a4();
         mUnk_4a8 = 1;
         mUnk_4aa = 2;
-        mUnk_4a4 = *(u8 *) ((u8 *) this + 0x33c) - 1;
+        mUnk_4a4 = mUnk_33c - 1;
         func_02012398(8, &mUnk_5c);
         mUnk_3f4.func_ov000_020ab81c(this, -0x8000, 0x4000, 0x8000, 0, (void *) func_ov013_0213b2dc,
                                      (Unk020abcfcFn) func_ov013_0213b2d8, (Unk020abcfcFn) func_ov013_0213b2d4, 0, 0, 0);

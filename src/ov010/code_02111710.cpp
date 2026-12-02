@@ -220,7 +220,7 @@ BOOL UnkStruct_021284e8::func_ov010_02111dec() {
 void UnkStruct_021284e8::func_ov010_02111e80() {
     if (mUnk_76c != 0x37) {
         func_ov010_02120bb8(0x37, 0, 0, 0x1000, 0);
-        func_ov010_02120a04((u16) (((UnkStruct_0212db78 *) ((u8 *) this + 0x2c4))->func_ov011_0212ccac() - 1));
+        func_ov010_02120a04((u16) (mUnk_2c4.func_ov011_0212ccac() - 1));
     }
     func_ov010_021209e0(-0x1000);
     s32 v1 = 1;

@@ -416,7 +416,7 @@ void Unk020bbbdcA::func_ov000_020aeb70(s32 b) {
     ((Unk020adc74D *) ((u8 *) this + 0x494))[b].mUnk_00 = d;
     f = (data_ov000_020caf20[b].mUnk_00 >> 12) - 0x80;
     if (d == 0xff00) {
-        f = f + *((u16 *) ((u8 *) this + 0xa8e8));
+        f = f + *(&mUnk_a8e8);
     }
     f &= 0xfff0;
     g = (u16) ((data_ov000_020caf40[b].mUnk_00 >> 12) - 0x80) & 0xfff0;
@@ -560,5 +560,5 @@ void Unk020bbbdcA::func_ov000_020aef4c(s32 b) {
     w.y += y;
     w.z = 0;
     func_ov000_020a04c0(&v, 0, 1);
-    func_ov010_020f453c((u8 *) this + 0xbbc, &v, &w, k, *(u16 *) ((u8 *) this + 0xa8ea));
+    func_ov010_020f453c((u8 *) this + 0xbbc, &v, &w, k, mUnk_a8ea);
 }

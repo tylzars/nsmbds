@@ -58,8 +58,8 @@ void UnkStruct_021284e8::func_ov010_0211cb84() {
         if (mUnk_76c != 0x62) {
             func_ov010_02120bb8(0x62, 0, 0, 0x1000, 0);
         }
-        BOOL v4 = ((UnkStruct_020e9170 *) ((u8 *) this + 0x6f4))->func_ov010_020e9018(0, 16);
-        BOOL v5 = ((UnkStruct_020e9170 *) ((u8 *) this + 0x70c))->func_ov010_020e9018(0, 16);
+        BOOL v4 = mUnk_6f4.func_ov010_020e9018(0, 16);
+        BOOL v5 = mUnk_70c.func_ov010_020e9018(0, 16);
         if (v4 == 1 && v5 == 1) {
             mUnk_bad++;
             mUnk_77c |= 8;

@@ -331,7 +331,7 @@ void UnkStruct_020d2264::func_ov008_020d4278() {
     mUnk_20f4 = mUnk_1f24[mUnk_2214].y;
     mUnk_cc.y = 0x2000;
     mUnk_dc.y = -0x4000;
-    *(s32 *) ((u8 *) this + 0xbc) = -0x100;
+    mUnk_bc = -0x100;
     func_02022b64(2, &mUnk_1f24[mUnk_2214]);
     func_02022b64(3, &mUnk_1f24[mUnk_2214]);
     func_02012398(30, 0);

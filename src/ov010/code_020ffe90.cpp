@@ -192,8 +192,7 @@ static inline BOOL func_ov010_021002c4_inline(void) {
 }
 
 BOOL UnkStruct_021284e8::func_ov010_021002c4() {
-    if (!((UnkStruct_0212db78 *) ((u8 *) this + 0x2c4))
-             ->func_ov011_0212db00(mUnk_7aa, data_ov010_02122690[mUnk_7aa])) {
+    if (!mUnk_2c4.func_ov011_0212db00(mUnk_7aa, data_ov010_02122690[mUnk_7aa])) {
         return 0;
     }
     if (!func_ov010_021002c4_inline()) {

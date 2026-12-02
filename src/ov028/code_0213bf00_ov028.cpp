@@ -203,7 +203,7 @@ s32 UnkStruct_021413e4::func_v0() {
         func_ov028_02140cac(&data_ov028_02141518);
     } else {
         mUnk_2c6 = 0x80;
-        *(u16 *) ((u8 *) this + 0x2c8) = 0;
+        mUnk_2c8 = 0;
         mUnk_5c.z = 0xc0000;
         mUnk_33c = 0;
         mUnk_33d = 0;

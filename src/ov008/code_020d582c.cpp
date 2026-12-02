@@ -287,7 +287,7 @@ BOOL UnkStruct_020d2264::func_ov008_020d63e4(s32 a) {
                 func_02012398(0x17, 0);
             } else {
                 mUnk_2250[0] = func_02022890(mUnk_2250[0], data_ov008_020e93ec[mUnk_22e9],
-                                             *(UnkStruct_02039208 *) ((u8 *) this + 0x1e1c), 0, 0, 0, 0);
+                                             mUnk_1e1c, 0, 0, 0, 0);
             }
             if (((UnkStruct_0212db78 *) ((u8 *) &mUnk_120[mUnk_22e8] + 4))->func_ov011_0212cc8c(7) != 0 ||
                 ((UnkStruct_0212db78 *) ((u8 *) &mUnk_120[mUnk_22e8] + 4))->func_ov011_0212cc8c(0x26) != 0) {

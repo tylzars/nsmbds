@@ -114,8 +114,8 @@ BOOL UnkStruct_021792e4::func_ov068_02177ba4(s32 a) {
     s8 v1 = mUnk_7b8;
     if (v1 == 0) {
         ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a8de8((UnkStruct_020391e8 *) &mUnk_4b4[mUnk_7bb]);
-        mUnk_7bd = *(u8 *) ((u8 *) this + 0x27d);
-        mUnk_7bc = *(u8 *) ((u8 *) this + 0x27e);
+        mUnk_7bd = mUnk_1d0.mUnk_ad;
+        mUnk_7bc = mUnk_1d0.mUnk_ae;
         mUnk_7b4 = data_ov000_020c4ec4[mUnk_7bc];
         u8 v2 = mUnk_7b9;
         mUnk_7b9 = mUnk_7bb;

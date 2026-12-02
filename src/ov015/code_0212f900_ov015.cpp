@@ -73,7 +73,7 @@ s32 UnkStruct_0213473c::func_v0() {
 s32 UnkStruct_0213473c::func_v9() {
     UnkStruct_02039208 v(mUnk_5c);
     func_02044814(&data_0208b6e8, v.x, v.y, v.z);
-    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, *(s16 *) ((u8 *) this + 0xa4));
+    func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_718 == 0) {
         ((UnkStruct_020986e0 *) this)->func_ov000_02099440();

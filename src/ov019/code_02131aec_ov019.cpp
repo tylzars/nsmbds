@@ -281,7 +281,7 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
         if (mUnk_7ec == 0) {
             Unk0213746cE *p = func_ov042_0214bdc4(&mUnk_5c, 0);
             if (p != 0) {
-                p->mUnk_4ac = *(s32 *) ((u8 *) this + 4);
+                p->mUnk_4ac = mUnk_04;
                 p->mUnk_4b7 = 1;
                 p->mUnk_2bd = mUnk_8bb;
                 p->mUnk_a2 = mUnk_84c.mUnk_06;

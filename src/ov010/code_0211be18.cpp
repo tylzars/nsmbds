@@ -293,8 +293,8 @@ BOOL UnkStruct_021284e8::func_ov010_0211c61c(s32 b) {
                     }
                     break;
                 case 2: {
-                    BOOL v1 = ((UnkStruct_020e9170 *) ((u8 *) this + 0x6f4))->func_ov010_020e9018(data_ov000_020caa30, 16);
-                    BOOL v2 = ((UnkStruct_020e9170 *) ((u8 *) this + 0x70c))->func_ov010_020e9018(data_ov000_020caa2c, 16);
+                    BOOL v1 = mUnk_6f4.func_ov010_020e9018(data_ov000_020caa30, 16);
+                    BOOL v2 = mUnk_70c.func_ov010_020e9018(data_ov000_020caa2c, 16);
                     if (v1 == 1) {
                         if (v2 == 1) {
                             mUnk_bad++;

@@ -44,7 +44,7 @@ s32 UnkStruct_020d5240::func_v0() {
     u8 v3 = (v1 >> 16) & 3;
     s8 v4 = v3;
     mUnk_11e = v4;
-    *(s8 *) ((u8 *) this + 0x25e) = v4;
+    mUnk_1d0.mUnk_8e = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
         BOOL v7 = func_02020608(v3)->mUnk_7ac == 3;

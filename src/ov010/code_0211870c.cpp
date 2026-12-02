@@ -77,8 +77,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                         mUnk_7ac = 0;
                         mUnk_7ad = mUnk_7ac;
                         mUnk_7ab = mUnk_7ad;
-                        ((UnkStruct_0212db78 *) ((u8 *) this + 0x2c4))
-                            ->func_ov011_0212ce00(mUnk_b9d, data_ov010_02122ca0[mUnk_7ab][0]);
+                        mUnk_2c4.func_ov011_0212ce00(mUnk_b9d, data_ov010_02122ca0[mUnk_7ab][0]);
                         func_ov010_02120938(0);
                         func_ov010_020ffe90();
                         mUnk_79c = 0x23;

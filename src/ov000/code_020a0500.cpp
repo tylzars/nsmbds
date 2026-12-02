@@ -435,7 +435,7 @@ void UnkStruct_020986e0::func_ov000_020a0aac(UnkStruct_02039208 *a) {
 }
 
 void UnkStruct_020986e0::func_ov000_020a0a70() {
-    UnkStruct_02039208 v = func_ov000_020a0acc((UnkStruct_02039208 *) ((u8 *) this + 0xcc));
+    UnkStruct_02039208 v = func_ov000_020a0acc(&mUnk_cc);
     func_ov000_020a0aac(&v);
 }
 

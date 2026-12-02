@@ -30,7 +30,7 @@ s32 UnkStruct_021469c4::func_v0() {
         ->func_ov000_020ab010((s32) this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_49d = 0xff;
-    if (*(u32 *) ((u8 *) this + 8) & 1) {
+    if (mUnk_08 & 1) {
         s32 v1 = data_ov000_020cae1c[0] << 4 >> 16;
         ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50(v1, 1);
         ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50((s16) (v1 + 0x100), 0);

@@ -91,7 +91,7 @@ s32 UnkStruct_02177754::func_v0() {
     mUnk_378.mUnk_04 = 0x10;
     mUnk_378.mUnk_08 = 0x10;
     mUnk_2c6 = 0x230;
-    *(u16 *) ((u8 *) this + 0x2c8) = 0;
+    mUnk_2c8 = 0;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;

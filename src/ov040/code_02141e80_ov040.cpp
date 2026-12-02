@@ -15,7 +15,7 @@ void UnkStruct_02146734::func_v12() {}
 
 s32 UnkStruct_02146734::func_v0() {
     mUnk_538 = 0;
-    u32 v1 = *(u32 *) ((u8 *) this + 8);
+    u32 v1 = mUnk_08;
     mUnk_524 = v1 & 0xf;
     mUnk_528 = (v1 >> 4) & 1;
     mUnk_520 = (v1 >> 20) & 0xff;

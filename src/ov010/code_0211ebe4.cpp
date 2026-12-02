@@ -267,8 +267,7 @@ void UnkStruct_021284e8::func_ov010_0211f758(s32 b) {
     mUnk_7ad = mUnk_7ac;
     mUnk_7ac = mUnk_7ab;
     if (mUnk_b9d != data_ov010_02122ca0[mUnk_7ab][0]) {
-        ((UnkStruct_0212db78 *) ((u8 *) this + 0x2c4))
-            ->func_ov011_0212ce00(mUnk_b9d, data_ov010_02122ca0[mUnk_7ab][0]);
+        mUnk_2c4.func_ov011_0212ce00(mUnk_b9d, data_ov010_02122ca0[mUnk_7ab][0]);
     }
     func_ov010_02108c94();
     mUnk_758 = mUnk_6bc->mUnk_00;
