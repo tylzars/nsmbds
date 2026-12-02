@@ -351,7 +351,7 @@ void UnkStruct_020c0c04::func_ov129_020c173c() {
         mUnk_08[i].mUnk_1c = 0;
         mUnk_08[i].mUnk_0c = 0;
     }
-    mUnk_00 = *(Unk020c0c04Fn *) &data_020848dc;
+    mUnk_00 = 0;
     mUnk_8f = 0;
     mUnk_90 = 0;
     mUnk_91 = 0;

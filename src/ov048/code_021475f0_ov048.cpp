@@ -41,7 +41,7 @@ s32 UnkStruct_02148934::func_v0() {
     mUnk_505 = 0;
     mUnk_500 = 0;
     mUnk_502 = mUnk_500;
-    mUnk_3f4 = *(Unk02148934Fn *) &data_020848dc;
+    mUnk_3f4 = 0;
     func_ov048_02147af0(data_ov048_02148908, 0);
     mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.func_0201c080();

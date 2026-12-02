@@ -24,7 +24,7 @@ BOOL UnkStruct_021284e8::func_ov010_02111180() {
             mUnk_b52 = 0;
             mUnk_778 |= 0x400000;
             mUnk_780 |= 4;
-            func_ov010_021004fc(*(Unk02020608Fn0 *) &data_020848dc);
+            func_ov010_021004fc(0);
             break;
         case -1:
             mUnk_778 &= ~0x400000;

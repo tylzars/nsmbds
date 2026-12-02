@@ -49,7 +49,7 @@ s32 UnkStruct_0217fa64::func_v0() {
     s32 v2 = v1 << 15;
     mUnk_430.func_0201bd60(this, 0, 0, 0x8000, v2 + 0x4000, -(v2 + 0x4000), 0, 0, 0);
     mUnk_430.func_0201c080();
-    mUnk_4b0 = *((Unk0217fa64Fn *) (&data_020848dc));
+    mUnk_4b0 = 0;
     func_ov089_0217dfa8(data_ov089_0217fa40, 0);
     return 1;
 }

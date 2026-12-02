@@ -63,7 +63,7 @@ BOOL UnkStruct_020e6334::func_ov010_020e5ac4(s32 a, UnkStruct_02039208 *b, u32 c
     mUnk_3c.x = 0;
     mUnk_3c.y = 0;
     mUnk_3c.z = 0;
-    Unk020e6334Fn v2 = *(Unk020e6334Fn *) &data_020848dc;
+    Unk020e6334Fn v2 = 0;
     mUnk_0c = v2;
     mUnk_04 = v1[mUnk_ac].mUnk_08;
     (this->*v1[mUnk_ac].mUnk_00)();

@@ -295,7 +295,7 @@ s32 UnkStruct_02177be4::func_v15() {
 UnkStruct_02177be4::~UnkStruct_02177be4() {}
 
 UnkStruct_02177be4::UnkStruct_02177be4() {
-    Unk02177be4Fn v1 = *(Unk02177be4Fn *) &data_020848dc;
+    Unk02177be4Fn v1 = 0;
     mUnk_4b8 = v1;
     mUnk_4c0 = v1;
     mUnk_ec.x = 0x1000;
@@ -440,7 +440,7 @@ UnkStruct_02178264::~UnkStruct_02178264() {
 UnkStruct_02178264::UnkStruct_02178264() {
     UnkStruct_02039208 v1 = ((UnkStruct_020986e0 *) func_ov000_020a069c(0, 0))->func_ov000_020a0728();
     mUnk_2bd = !(mUnk_5c.x < v1.x);
-    Unk02178264Fn v2 = *(Unk02178264Fn *) &data_020848dc;
+    Unk02178264Fn v2 = 0;
     mUnk_404 = v2;
     mUnk_40c = v2;
     mUnk_3f4.x = mUnk_5c.x;

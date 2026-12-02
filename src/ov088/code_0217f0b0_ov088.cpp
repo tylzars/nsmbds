@@ -270,7 +270,7 @@ s32 UnkStruct_021822f4::func_v0() {
     mUnk_4ca = (s16) (v4 << 6);
     mUnk_4d0 = 0;
     mUnk_4d2 = 0;
-    mUnk_4bc = *(Unk021822f4FnA *) &data_020848dc;
+    mUnk_4bc = 0;
     if (v2 == 2) {
         func_ov088_021802d4(data_ov088_021822c0, 0);
     } else {

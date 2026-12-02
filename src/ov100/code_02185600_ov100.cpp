@@ -130,7 +130,7 @@ s32 UnkStruct_021891cc::func_v0() {
     if (v9 != 0) {
         v8->func_ov010_020ea010();
     }
-    mUnk_48c = *(Unk021891ccFn *) &data_020848dc;
+    mUnk_48c = 0;
     u32 v3 = (v1 & 0x300) >> 8;
     u32 v4 = (v1 & 0x1000000) >> 24;
     switch (v3) {

@@ -91,7 +91,7 @@ s32 UnkStruct_0218ad74::func_v0() {
     s32 v3 = (v2 * 16 - 8) << 12;
     mUnk_4bc = v3;
     mUnk_4c4 = v3 + (((v1 & 0xf0) - 8) << 12);
-    mUnk_49c = *(Unk0218ad74Fn *) &data_020848dc;
+    mUnk_49c = 0;
     s32 v4 = v1 & 0x10000000;
     mUnk_4d0 = v4;
     if (v4 != 0) {

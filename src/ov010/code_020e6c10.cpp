@@ -143,7 +143,7 @@ void UnkStruct_020e73e0::func_ov010_020e7144() {
 void UnkStruct_020e73e0::func_ov010_020e7188() {
     mUnk_a8 = 0;
     mUnk_b0 = -1;
-    Unk020e73e0Fn v1 = *(Unk020e73e0Fn *) &data_020848dc;
+    Unk020e73e0Fn v1 = 0;
     mUnk_0c = v1;
     mUnk_04 = v1;
     mUnk_ac = 0;

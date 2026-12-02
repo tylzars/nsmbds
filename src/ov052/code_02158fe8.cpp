@@ -175,7 +175,7 @@ void UnkStruct_02159b68::func_ov052_02159eb0(s32 a) {
         }
         mUnk_00 = v1->mUnk_08;
     } else {
-        mUnk_00 = *(Unk02159b68FnB *) &data_020848dc;
+        mUnk_00 = 0;
     }
 }
 
@@ -324,7 +324,7 @@ void UnkStruct_02159680::func_ov052_02159a68(s32 a, UnkStruct_0215954c *b) {
         }
         mUnk_00 = v1->mUnk_08;
     } else {
-        mUnk_00 = *(Unk02159680FnB *) &data_020848dc;
+        mUnk_00 = 0;
     }
 }
 

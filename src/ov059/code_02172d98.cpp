@@ -92,7 +92,7 @@ s32 UnkStruct_0217472c::func_v0() {
     s32 v7 = mUnk_3f4.func_ov059_0217277c(mUnk_4b0);
     mUnk_42c.func_ov000_020ab81c(this, -0x10000, v7 + 0x10000, 0x10000, 0, 0, 0, 0, 0, 0, 0);
     mUnk_42c.func_ov000_020ab3b4();
-    mUnk_498 = *(Unk0217472cFn *) &data_020848dc;
+    mUnk_498 = 0;
     func_ov059_0217368c(data_ov059_021746f0, 0);
     return TRUE;
 }

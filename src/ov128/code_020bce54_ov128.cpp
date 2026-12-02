@@ -450,7 +450,7 @@ void UnkStruct_020be0d4::func_ov128_020bde4c(s32 a) {
     };
     mUnk_18 = a;
     mUnk_00 = b[mUnk_18];
-    mUnk_10 = *(Unk020be0d4Fn *) &data_020848dc;
+    mUnk_10 = 0;
     if (mUnk_00 == 0) {
         return;
     }

@@ -116,7 +116,7 @@ s32 UnkStruct_02185cd8::func_v15() {
 UnkStruct_02185cd8::~UnkStruct_02185cd8() {}
 
 UnkStruct_02185cd8::UnkStruct_02185cd8() {
-    Unk02185cd8Fn v1 = *(Unk02185cd8Fn *) &data_020848dc;
+    Unk02185cd8Fn v1 = 0;
     mUnk_5c8 = v1;
     mUnk_5d0 = v1;
     mUnk_5e9 = func_ov101_02185d8c(mUnk_08);

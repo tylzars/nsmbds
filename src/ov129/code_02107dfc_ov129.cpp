@@ -272,7 +272,7 @@ BOOL UnkStruct_021089d0::func_ov129_02108bf0() {
 void UnkStruct_021089d0::func_ov129_02108c38() {
     if (func_02043464(&mUnk_14, 0, 1)) {
         func_ov129_0210ac14();
-        mUnk_00 = *(Unk021089d0Fn *) &data_020848dc;
+        mUnk_00 = 0;
     }
 }
 

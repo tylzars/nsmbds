@@ -407,7 +407,7 @@ BOOL UnkStruct_021388a8::func_ov013_02134054() {
             mUnk_ad8--;
         }
         if (func_ov013_02133c9c_inline(mUnk_ad8)) {
-            mUnk_9e8 = *(Unk021388a8Fn *) &data_020848dc;
+            mUnk_9e8 = 0;
             mUnk_a60 = -1;
         }
     }

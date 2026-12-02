@@ -51,7 +51,7 @@ s32 UnkStruct_02188054::func_v0() {
     func_ov096_02186850();
     u32 v1 = mUnk_08;
     mUnk_785 = (v1 & 0x100000) >> 20;
-    mUnk_6f0 = *(Unk02188054FnA *) &data_020848dc;
+    mUnk_6f0 = 0;
     u32 v2 = v1 & 0x10000000;
     mUnk_77c = v2;
     if (v2 != 0) {

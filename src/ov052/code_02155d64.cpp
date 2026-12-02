@@ -82,5 +82,5 @@ void UnkStruct_02155d64::func_ov052_02155d64() {
     func_0200e7b8(0);
     mUnk_6c = 1;
     func_02011e7c(0x20, 0);
-    mUnk_64 = *(Unk02155d64Fn *) &data_020848dc;
+    mUnk_64 = 0;
 }

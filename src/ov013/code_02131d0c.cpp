@@ -153,7 +153,7 @@ BOOL UnkStruct_021388a8::func_ov013_021322f4() {
             func_ov013_0213885c(2);
         }
         if (func_ov013_02132570_inline(mUnk_ad8)) {
-            mUnk_9e8 = *(Unk021388a8Fn *) &data_020848dc;
+            mUnk_9e8 = 0;
             mUnk_a60 = -1;
         }
     }

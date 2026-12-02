@@ -52,7 +52,6 @@ struct Unk02003bf8B {
 extern UnkFunc_02003bf8 data_020396e4;
 extern UnkFunc_02003bf8 data_020396f4;
 extern UnkFunc_02003bf8 data_020396ec;
-extern UnkFunc_02003bf8 data_020848dc;
 extern u8 data_0203974c[];
 extern void *data_0203978c[];
 extern Unk02003bf8E *data_0208588c[2];

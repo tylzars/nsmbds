@@ -122,7 +122,7 @@ s32 UnkStruct_02187180::func_v15() {
 UnkStruct_02187180::~UnkStruct_02187180() {}
 
 UnkStruct_02187180::UnkStruct_02187180() {
-    Unk02187180Fn v1 = *(Unk02187180Fn *) &data_020848dc;
+    Unk02187180Fn v1 = 0;
     mUnk_49c = v1;
     mUnk_4a4 = v1;
     mUnk_ec.x = 0x1000;

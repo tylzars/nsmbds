@@ -104,7 +104,7 @@ s32 UnkStruct_021291d0::func_v15() {
 UnkStruct_021291d0::~UnkStruct_021291d0() {}
 
 UnkStruct_021291d0::UnkStruct_021291d0() {
-    Unk021291d0Fn v1 = (Unk021291d0Fn &) data_020848dc;
+    Unk021291d0Fn v1 = 0;
     mUnk_378 = v1;
     mUnk_380 = v1;
 }

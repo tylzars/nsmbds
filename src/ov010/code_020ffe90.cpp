@@ -4,7 +4,7 @@
 
 void UnkStruct_021284e8::func_ov010_020ffe90() {
     func_02020230(mUnk_11e, 0);
-    Unk02020608Fn0 v1 = *(Unk02020608Fn0 *) &data_020848dc;
+    Unk02020608Fn0 v1 = 0;
     mUnk_998 = v1;
     mUnk_9a0 = v1;
     mUnk_770 = 0;

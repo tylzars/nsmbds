@@ -23,7 +23,7 @@ u8 *UnkStruct_02018160::func_v7() {
 
 UnkStruct_02017768::UnkStruct_02017768() {
     mUnk_04 = 0;
-    mUnk_08 = *(Unk02017768Fn *) &data_020848dc;
+    mUnk_08 = 0;
     mUnk_98 = 0;
     mUnk_9c = 0;
     mUnk_a0 = 0;
@@ -52,7 +52,7 @@ void UnkStruct_02017768::func_02018060() {
 }
 
 void UnkStruct_02017768::func_0201803c() {
-    mUnk_08 = *(Unk02017768Fn *) &data_020848dc;
+    mUnk_08 = 0;
     func_02017768();
 }
 

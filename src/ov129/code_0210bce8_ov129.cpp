@@ -405,7 +405,7 @@ void UnkStruct_021087ac::func_ov129_0210cd34() {
 
 void UnkStruct_021087ac::func_ov129_0210cd60() {
     if (data_02088804 == 2) {
-        mUnk_f18.mUnk_00 = *(Unk021089d0Fn *) &data_020848dc;
+        mUnk_f18.mUnk_00 = 0;
         func_ov129_0210ccf4();
         return;
     }

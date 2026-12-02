@@ -60,7 +60,7 @@ BOOL func_ov010_0210c640(UnkStruct_021284e8 *a, Unk0210c640A *b) {
             } else {
                 a->mUnk_9c.mUnk_06 = a->func_ov011_0212c27c(a->mUnk_2bd);
             }
-            a->func_ov010_021004fc(*(Unk02020608Fn0 *) &data_020848dc);
+            a->func_ov010_021004fc(0);
             break;
         }
         case -1:

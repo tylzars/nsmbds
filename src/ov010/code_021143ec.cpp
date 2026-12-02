@@ -190,7 +190,7 @@ BOOL UnkStruct_021284e8::func_ov010_02114978() {
             mUnk_b52 = mUnk_2bd;
             mUnk_2bd ^= 1;
             mUnk_b8 = 0;
-            func_ov010_021004fc(*(Unk02020608Fn0 *) &data_020848dc);
+            func_ov010_021004fc(0);
             break;
         case -1:
             mUnk_7b1 = 0;

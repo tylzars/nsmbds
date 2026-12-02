@@ -236,7 +236,7 @@ void UnkStruct_02003bf8::func_02003cc8() {
         mUnk_68 = 0x2000;
     }
     mUnk_00 = data_020396e4;
-    mUnk_08 = data_020848dc;
+    mUnk_08 = 0;
 }
 
 void UnkStruct_02003bf8::func_02003bf8() {

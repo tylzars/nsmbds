@@ -17,7 +17,7 @@ BOOL func_ov010_02112a20(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b) {
             a->mUnk_780 |= 4;
             break;
         case -1:
-            a->func_ov010_0210045c(*(Unk02020608Fn0 *) &data_020848dc);
+            a->func_ov010_0210045c(0);
             a->mUnk_778 &= ~0x80000000;
             a->mUnk_77c &= ~0x2000;
             a->mUnk_780 &= ~0x2084;
@@ -28,7 +28,7 @@ BOOL func_ov010_02112a20(UnkStruct_021284e8 *a, UnkStruct_020fc988 *b) {
             a->func_ov010_02107e44(0);
             break;
         default:
-            a->func_ov010_0210045c(*(Unk02020608Fn0 *) &data_020848dc);
+            a->func_ov010_0210045c(0);
             switch (a->mUnk_b9e) {
                 case 1:
                     a->mUnk_780 &= ~0x80;

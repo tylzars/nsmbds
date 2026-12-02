@@ -98,7 +98,7 @@ s32 UnkStruct_0218509c::func_v0() {
     mUnk_59e = 0;
     mUnk_59c = v13;
     mUnk_578 = data_ov090_02185030;
-    mUnk_580 = *(Unk0218509cFnB *) &data_020848dc;
+    mUnk_580 = 0;
     if (data_ov000_020ca2cc.mUnk_00 != 0) {
         mUnk_59b = 1;
         func_ov090_02181da4(data_ov090_02185000, 0);

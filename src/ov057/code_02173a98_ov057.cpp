@@ -129,7 +129,7 @@ s32 UnkStruct_02175764::func_v0() {
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_3f4.func_ov057_021734ec(&mUnk_884);
     mUnk_8a6 = 0;
-    mUnk_7c4 = *(Unk02175764Fn *) &data_020848dc;
+    mUnk_7c4 = 0;
     mUnk_8a5 = 0;
     mUnk_8a3 = 0;
     mUnk_8a4 = 0;

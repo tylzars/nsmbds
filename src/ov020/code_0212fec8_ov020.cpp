@@ -138,7 +138,7 @@ s32 UnkStruct_021330a4::func_v0() {
     mUnk_8b2 = 0;
     mUnk_8b7 = 0;
     mUnk_890 = &mUnk_834[mUnk_8b7];
-    mUnk_888 = *(Unk021330a4Fn *) &data_020848dc;
+    mUnk_888 = 0;
     if (m != 0) {
         func_ov020_02130428(0);
     } else {

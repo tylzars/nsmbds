@@ -10,7 +10,7 @@ UnkStruct_020e6334::UnkStruct_020e6334() {
     mUnk_aa = 0;
     mUnk_ab = 0;
     mUnk_ac = 0;
-    Unk020e6334Fn v1 = *(Unk020e6334Fn *) &data_020848dc;
+    Unk020e6334Fn v1 = 0;
     mUnk_04 = v1;
     mUnk_0c = v1;
 }

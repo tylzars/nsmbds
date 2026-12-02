@@ -218,7 +218,7 @@ s32 UnkStruct_0218258c::func_v0() {
     mUnk_668.x = mUnk_5c.x;
     mUnk_668.y = mUnk_5c.y;
     mUnk_668.z = mUnk_5c.z;
-    mUnk_67c = *(Unk0218258cFnA *) &data_020848dc;
+    mUnk_67c = 0;
     if (((v1 & 0x100000) >> 20) != 0) {
         func_ov088_02181a90(data_ov088_02182568, 0);
     } else {

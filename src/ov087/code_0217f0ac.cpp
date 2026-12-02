@@ -47,7 +47,7 @@ s32 UnkStruct_0217f8b0::func_v15() {
 UnkStruct_0217f8b0::~UnkStruct_0217f8b0() {}
 
 UnkStruct_0217f8b0::UnkStruct_0217f8b0() {
-    Unk0217f8b0Fn v1 = *(Unk0217f8b0Fn *) &data_020848dc;
+    Unk0217f8b0Fn v1 = 0;
     mUnk_4c8 = v1;
     mUnk_4d0 = v1;
 }

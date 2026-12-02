@@ -169,7 +169,7 @@ s32 UnkStruct_02189664::func_v0() {
     mUnk_484[1].func_0201c080();
     mUnk_9c.mUnk_08 = 0;
     mUnk_56d = 0x40;
-    mUnk_564 = *(Unk02189664Fn *) &data_020848dc;
+    mUnk_564 = 0;
     func_ov100_02187960(data_ov100_02189638, 0);
     return TRUE;
 }
