@@ -3,6 +3,7 @@
 #include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 Unk0214929cFn data_ov042_02152828 = &UnkStruct_0214929c::func_ov042_02149af0;
 

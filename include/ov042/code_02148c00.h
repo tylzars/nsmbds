@@ -1,5 +1,6 @@
 #pragma once
 
+#include "main/code_020018ec.h"
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
@@ -24,14 +25,6 @@
 #include "code_0204430c.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov042/unk_types.h"
-
-class UnkStruct_020030a4E : public UnkStruct_0201c0f4 {
-public:
-    virtual ~UnkStruct_020030a4E() {}
-
-    /* 58 */ UnkStruct_020391e8 mUnk_58;
-    /* 64 */ UnkStruct_020391e8 mUnk_64;
-};
 
 class UnkStruct_02148fb0 : public UnkStruct_020986e0 {
 public:
@@ -97,7 +90,7 @@ public:
     BOOL func_ov042_0214a824(void *a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ UnkStruct_020030a4E mUnk_484;
+    /* 484 */ UnkStruct_020030a4 mUnk_484;
     /* 4f4 */ UnkStruct_020a4820 mUnk_4f4;
     /* 5a4 */ s32 mUnk_5a4;
     /* 5a8 */ s32 mUnk_5a8;

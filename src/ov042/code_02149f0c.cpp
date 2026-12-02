@@ -5,6 +5,7 @@
 #include "ov010/code_02108bec.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+inline UnkStruct_020030a4::~UnkStruct_020030a4() {}
 
 BOOL UnkStruct_0214929c::func_ov042_02149f0c() {
     UnkStruct_021284e8 *r5;
@@ -264,14 +265,10 @@ BOOL func_ov042_0214a8d4() {
     return 1;
 }
 
-// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl
-// to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
 UnkStruct_0214a9b4 *func_ov042_0214a8f8() {
     return new UnkStruct_0214a9b4();
 }
 
-// non-matching: the 0x58-byte member construction is inline stores (vtable pointer, +0x58..+0x6c words) instead of a bl
-// to its constructor; 0x40 bytes larger, push of r5 and sp adjustment extra
 UnkStruct_0214929c *func_ov042_0214a95c() {
     return new UnkStruct_0214929c();
 }
