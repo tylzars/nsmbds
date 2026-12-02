@@ -2,6 +2,9 @@
 #include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
 
+extern char SDK_OVERLAY_OV127_ID[];
+extern char SDK_OVERLAY_OV129_ID[];
+
 
 
 static inline BOOL func_0202509c_inline(void) {
@@ -12,14 +15,12 @@ UnkStruct_0203d330 *func_0202584c(void) {
     return new UnkStruct_0203d330();
 }
 
-// non-matching: size: mov r0, #127 @ 0x7f, not ldr r0, [pc, #28] @ 0x3c; ldr r0, [pc, #20] @ 0x3c, not ldr r0, [pc,
-// #24] @ 0x40; size 0x40 vs 0x44
 void func_02025808(s32 a) {
     if (func_02009800() == 0) {
         return;
     }
-    func_02009510(0x7f);
-    func_02009510((u16) ((s8) ((u8) 0x81)));
+    func_02009510((u32) SDK_OVERLAY_OV127_ID);
+    func_02009510((u32) SDK_OVERLAY_OV129_ID);
     func_ov130_02122f84(4, 0);
 }
 

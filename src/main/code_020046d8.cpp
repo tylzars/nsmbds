@@ -2,6 +2,9 @@
 #include "main/code_020119e8.h"
 #include "registers.h"
 
+extern char SDK_OVERLAY_OV000_ID[];
+extern char SDK_OVERLAY_OV001_ID[];
+
 void func_020051ec(void) {
     s32 a;
 
@@ -185,15 +188,12 @@ void func_02004e20(void) {
     func_02012764();
 }
 
-// non-matching: mov r0, #1 before each of the two calls with stmfd sp!, {lr} and sub sp, sp, #4,
-// not ldr r4, [pc, #20] at entry with mov r0, r4 before each call and push {r4, lr}; 6 words differ
 void func_02004dfc(u32 a) {
-    func_02009510(1);
+    func_02009510((u32) SDK_OVERLAY_OV001_ID);
     func_ov001_020cceb4();
-    func_020094b8(1);
+    func_020094b8((u32) SDK_OVERLAY_OV001_ID);
 }
 
-// non-matching: mov r0, #0 before the first func_02009510 call, not ldr r0, [pc, #52] with one more pool word at the end; size 0x68 vs 0x6c
 void func_02004d90(s32 p) {
     u32 a;
 
@@ -201,7 +201,7 @@ void func_02004d90(s32 p) {
     if (a != 0) {
         func_020125e8();
     }
-    func_02009510(0);
+    func_02009510((u32) SDK_OVERLAY_OV000_ID);
     func_02004dfc(a);
     func_0200a0b4();
     data_0203981c = func_020050ec;

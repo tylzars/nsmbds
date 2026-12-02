@@ -9,6 +9,8 @@
 #include "code_020689f0.h"
 #include "registers.h"
 
+extern char SDK_OVERLAY_OV130_ID[];
+
 #pragma thumb on
 s32 func_020236a4(void) {
     data_ov130_02139638 = 1;
@@ -139,10 +141,9 @@ void func_02023434(void) {
     func_02023460();
 }
 
-// non-matching: size: movs r0, #130 @ 0x82 vs ldr r0, [pc, #116] @ (0x78); 0xb4 bytes vs 0xb8
 void func_0202337c(u32 b) {
     u32 a;
-    func_02009510(0x82);
+    func_02009510((u32) SDK_OVERLAY_OV130_ID);
     data_0208b528 = 1;
     a = func_02046c88();
     func_ov130_02123904();

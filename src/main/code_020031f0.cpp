@@ -2,6 +2,10 @@
 #include "main/code_02025f50.h"
 #include "registers.h"
 
+extern char SDK_OVERLAY_OV010_ID[];
+extern char SDK_OVERLAY_OV011_ID[];
+extern char SDK_OVERLAY_OV052_ID[];
+
 UnkStruct_020031f0::~UnkStruct_020031f0() {}
 
 void UnkStruct_020031f0::func_02003250(s32 a) {
@@ -170,14 +174,12 @@ void func_020037b4(s32 p) {
     data_0208ae58 = 1;
 }
 
-// non-matching: size: the three func_02009510 calls take r0 from mov r0, #11 / #10 / #52, not ldr r0, [pc, #44]; no
-// three trailing words after the final ldmfd; size 0x54 vs 0x60
 void func_020037e4(s32 param_0) {
     func_0200917c(9, 0);
     func_0200917c(5, 0);
-    func_02009510(0xb);
-    func_02009510(0xa);
-    func_02009510(0x34);
+    func_02009510((u32) SDK_OVERLAY_OV011_ID);
+    func_02009510((u32) SDK_OVERLAY_OV010_ID);
+    func_02009510((u32) SDK_OVERLAY_OV052_ID);
     func_ov052_021535a0();
     func_020125c4();
     func_02011c64();
