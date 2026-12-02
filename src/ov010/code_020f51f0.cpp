@@ -583,24 +583,22 @@ void func_ov010_020f64ac(void *a, UnkStruct_02039208 *b, u16 c) {
     (v2->*v2->mUnk_1dc)(&v1, c);
 }
 
-// non-matching: `and r0, r3, #3` is in r0 and stored before the `ldr r0, [sp, #32]`, not `and r1, r3, #3` stored after
-// it; `and r6, r3, #1` and `and r5, r3, #2` are at +0x20 and +0x24, not +0x38 and +0x44; d is in r3, not lr;
-// 19 words differ (first +0x10)
 void UnkStruct_020f6528::func_ov010_020f6528(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     u32 v1 = c & 1;
-    u32 v2 = c & 2;
+    u32 v2;
     mUnk_1e4 = a;
-    mUnk_1e8 = c & 3;
     if (b >= 3) {
         b = 0;
     }
+    mUnk_1e8 = c & 3;
+    mUnk_1eb = f;
+    v2 = c & 2;
     if (d >= 3) {
         d = 1;
     }
     if (e >= 3) {
         e = 1;
     }
-    mUnk_1eb = f;
     if (v1 != 0) {
         if (d == 2) {
             d = 1;

@@ -4,16 +4,12 @@
 
 extern u16 data_02094248[2];
 
-
-// non-matching: mvn r3, r0, ldrh ip, [r1, #2], ldrh r2, [r1], orr r2, r2, ip and and r2, r3, r2,
-// not mvn ip, r0, ldrh r2, [r1, #2], ldrh r3, [r1], orr r2, r3, r2 and and r2, ip, r2;
-// ldmfd sp!, {pc} at the end, not ldmfd sp!, {lr} then bx lr; size 0x2b4 vs 0x2b8
 void func_02061ac4(s32 a) {
     u16 b = data_02094248[1];
     u16 c = data_02094248[0];
 
-    data_02094248[1] = a;
     data_02094248[0] = ~a & (c | b);
+    data_02094248[1] = a;
     switch (a) {
     case 8:
         reg_GX_VRAMCNT_D = 0x81;

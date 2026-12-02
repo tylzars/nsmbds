@@ -32,29 +32,39 @@ BOOL UnkStruct_021854d4::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs, sched: add r2, r4, #768 and ldrsh r1, [r2, #254] vs add r1, r4, #768 and ldrsh r1, [r1, #254];
-// ldr r1, [pc, #184] and ldrh r3, [r1, #4] vs ldr r2 and ldrh r3, [r2, #4]; ldr, sub, str, ldr, str, ldr, str on [r4,
-// #100], [r4, #104], [r4, #96] vs three ldr then sub and three str; 23 words differ (first +0x34)
+static inline u32 func_v0_inline(u32 c) {
+    return c - 0x32000;
+}
+
 s32 UnkStruct_021854d4::func_v0() {
-    if (func_v13(0x40, data_0208b720) == 0) {
-        return FALSE;
+    s32 a;
+    s32 b;
+    u32 c;
+    s32 d;
+    if (func_v13(0x40, data_0208b720) != 0) {
+        mUnk_3fe = 0;
+        mUnk_400 = 0x8001;
+        mUnk_402 = 0;
+        mUnk_424 = 0;
+        Unk02184c00 v1 = data_ov090_02184c00;
+        mUnk_426 = v1.mUnk_00[mUnk_08 & 3];
+        a = mUnk_5c.z;
+        d = mUnk_5c.x;
+        b = d;
+        c = mUnk_5c.y;
+        c = func_v0_inline(c);
+        mUnk_414.x = b;
+        mUnk_414.y = c;
+        mUnk_414.z = a;
+        mUnk_428.func_ov090_02184ab8(mUnk_3fe);
+        s32 v2 = mUnk_08 >> 4 & 3;
+        mUnk_480.mUnk_10 = v2;
+        mUnk_480.func_ov090_02184788();
+        mUnk_480.mUnk_194.func_ov090_0217dd50(0xc800, v2);
+        func_ov090_02184230(data_ov090_02185470, 0);
+        return TRUE;
     }
-    mUnk_3fe = 0;
-    mUnk_400 = 0x8001;
-    mUnk_402 = 0;
-    mUnk_424 = 0;
-    Unk02184c00 v1 = data_ov090_02184c00;
-    mUnk_426 = v1.mUnk_00[mUnk_08 & 3];
-    mUnk_414.y = mUnk_5c.y - 0x32000;
-    mUnk_414.z = mUnk_5c.z;
-    mUnk_414.x = mUnk_5c.x;
-    mUnk_428.func_ov090_02184ab8(mUnk_3fe);
-    s32 v2 = (mUnk_08 >> 4) & 3;
-    mUnk_480.mUnk_10 = v2;
-    mUnk_480.func_ov090_02184788();
-    mUnk_480.mUnk_194.func_ov090_0217dd50(0xc800, v2);
-    func_ov090_02184230(data_ov090_02185470, 0);
-    return TRUE;
+    return FALSE;
 }
 
 BOOL UnkStruct_021854d4::func_ov090_02183e8c(s32 a) {

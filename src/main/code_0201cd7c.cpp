@@ -50,19 +50,13 @@ Unk0201cd7c *UnkStruct_0201d9b8::func_0201d940() {
     return r;
 }
 
-// non-matching: x in r4 and f in r4, the data_0208ae98 address in r5 and mUnk_10 in r5,
-// not x in r5, f in r6, the data_0208ae98 address in r4 and mUnk_10 in r4;
-// ldrb x comes before the ldr of the data_0208ae98 address, not after the str of 0x80000000; 10 words differ
 s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
     s32 t;
     u8 f;
     Unk0201cd7c *y;
-    u8 x;
-
+    f = data_ov000_020ca850 & 0x24;
     data_0208ae98 = 0x80000000;
-    x = data_ov000_020ca850;
     data_0208ae8c = mUnk_10;
-    f = x & 0x24;
     mUnk_10 = NULL;
     y = (Unk0201cd7c *) data_0208ae94;
     mUnk_14 = NULL;
@@ -79,6 +73,7 @@ s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
             }
         }
     }
+
     return mUnk_14 != NULL;
 }
 
