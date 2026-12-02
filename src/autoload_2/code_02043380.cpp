@@ -357,18 +357,17 @@ BOOL func_02043750(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: andgt r1, r5, #255 @ 0xff, not movgt r1, r5, after the second cmp r1, r5; 1 words differ
 s32 func_02043674(s16 *a, s32 b, s32 c, s32 d, s32 e) {
     s16 f;
-    s16 g;
+    s32 g;
     f = b - *a;
     if (*a != b) {
-        g = f / c;
+        g = (s16) (f / c);
         if (g > e || g < -e) {
             if (g > d) {
-                g = (u8) d;
+                g = d;
             } else if (g < -d) {
-                g = -d;
+                g = (s16) -d;
             }
             *a += g;
         } else if (f >= (u8) 0) {

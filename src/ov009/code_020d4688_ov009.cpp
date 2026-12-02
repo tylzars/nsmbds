@@ -36,12 +36,10 @@ void UnkStruct_020d4968::func_ov009_020d4718(s32 a) {
     mUnk_004.func_ov011_0212cd64((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
 }
 
-// non-matching: lsl r0, r7, #16 and lsr r0, r0, #16 before str r0, [sp, #4], not str r7, [sp, #4]; add r0, r6, #4 after
-// ldr r3, [r4, #12], not before str r2, [sp]; size 0xc8 vs 0xc0
 void UnkStruct_020d4968::func_ov009_020d47a0(s32 a, s32 b) {
     mUnk_3cc = a;
     Unk020d9718 *v1 = &data_ov009_020d9718[mUnk_3cc];
-    u32 v2;
+    u16 v2;
     if (b == 0) {
         if (v1->mUnk_08 >= 0) {
             v2 = 0;

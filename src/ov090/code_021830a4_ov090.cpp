@@ -23,14 +23,17 @@ void UnkStruct_02185244::func_ov090_021830a4() {
     v2[2].mUnk_58.mUnk_08 = mUnk_704;
 }
 
-// non-matching: size, frame: push {r4, r5, lr} and sub sp, sp, #4 vs push {r4, r5, r6, lr} with no sub; mov r2, r0 vs
-// none; bl before the second smull and rsb r0, r5, #0 vs after both smull and adds sequences; size 0x84 vs 0x78
 s32 UnkStruct_02185244::func_ov090_021830f4(u16 a) {
     s16 v1 = data_02080304[(a >> 4) * 2 + 1];
     s32 v3 = mUnk_700;
-    s32 v2 = mUnk_6f0;
-    s32 v4 = v2 + MUL_FIXED12_ROUNDED(v2, -v1);
-    mUnk_544.func_ov090_0217e734(MUL_FIXED12_ROUNDED(v3, v1) + 0x18000);
+    s32 v2;
+    s32 v4;
+    u32 b;
+    v2 = mUnk_6f0;
+    v4 = v2;
+    b = (s64) v2 * -v1 + 0x800 >> 12;
+    v4 = (vu32) b + v4;
+    mUnk_544.func_ov090_0217e734((s32) ((s64) v3 * v1 + 0x800 >> 12) + 0x18000);
     return v4;
 }
 

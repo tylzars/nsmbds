@@ -313,13 +313,15 @@ void func_0200a594(void) {
     }
 }
 
-// non-matching: lsl r5, r0, #2 with ldrh lr, [r4, r5], strh r1, [r4, r5] and strh r1, [r0, #2], not lsl lr, r0, #2 with ldrh ip, [r4, lr], strh r1, [r4, lr] and add r5, r4, r0, lsl #2 with strh r1, [r5, #2];
-// and r3, r0, #255 @ 0xff with lsl r0, r3, #1, not lsl r0, r0, #1; 9 words differ
+static inline u16 func_0200a508_inline(u32 a) {
+    return *((volatile u16 *) (&data_02087650[a].mUnk_00));
+}
+
 void func_0200a508(u32 a, u32 b) {
     u16 o;
     u32 t;
-    Unk02087650 *p;
     Unk02087650 *c;
+    Unk02087650 *d;
     if ((b & 0x30) == 0x30) {
         b &= ~0x30;
     }
@@ -334,12 +336,13 @@ void func_0200a508(u32 a, u32 b) {
         }
         c = &data_02087650[a];
     }
-    o = data_02087650[a].mUnk_00;
+    o = func_0200a508_inline(a);
     t = b ^ o;
-    data_02087650[a].mUnk_00 = b;
+    d = &data_02087650[a];
+    d->mUnk_00 = b;
     b &= t;
-    p->mUnk_02 = b;
-    data_02087640[(u8) a] = o & t;
+    d->mUnk_02 = b;
+    data_02087640[a] = o & t;
 }
 
 BOOL func_0200a4c8(u32 *a, u32 b) {

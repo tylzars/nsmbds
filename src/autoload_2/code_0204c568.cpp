@@ -427,8 +427,6 @@ s32 func_0204c7f4(void *a, u8 *b) {
     return 0;
 }
 
-// non-matching: regs: r6 and r8 swapped: lsl r6, r6, #7, asr r8, r3, #8 and add r8, sp, #20, not lsl r8, r6, #7, asr
-// r6, r3, #8 and add r6, sp, #20; 11 words differ
 s32 func_0204c568(u8 *a, u32 b, u32 c) {
     u8 v1[10];
     s32 r7;
@@ -439,12 +437,15 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     u8 *p;
     u32 d;
     u32 e;
+    u32 g;
+    u32 f;
     if (func_02046c88() != 0) {
         return 1;
     }
     r7 = func_0206e644() >> 1;
     r8 = c << 7;
-    r8 = (u32) r8;
+    f = (u32) r8;
+    r8 = f;
     if (r7 <= r8) {
         return 1;
     }
@@ -459,8 +460,10 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     i = 0;
     while (i < b) {
         s = s << 1 & 0xfffe | s >> 15 & 1;
-        r8 = *((volatile u8 *) (&a[i]));
-        s = s ^ r8 & 0xff;
+        p = a;
+        p += i;
+        g = *((volatile u8 *) p);
+        s = s ^ g & 0xff;
         i++;
     }
 

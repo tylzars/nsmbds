@@ -298,7 +298,6 @@ BOOL Unk0204d82c::func_0204d82c() {
     return 1;
 }
 
-// non-matching: this in r6, b in r5, &mUnk_06 in r4, zero in r7, the compare value reused as the call argument (no reload after ldr r2, [r0]); size 0xa4 vs 0xa8 (this in r5, b in r4, &mUnk_06 in r7, zero in r6, argument reloaded)
 s16 Unk0204d82c::func_0204d860(s32 b) {
     if (mUnk_08 == 0 || mUnk_04 == 2) {
         return 2;
@@ -311,7 +310,7 @@ s16 Unk0204d82c::func_0204d860(s32 b) {
             }
             mUnk_06++;
             mUnk_12 = 0;
-        } while (b != 0 && mUnk_08[mUnk_06] != 0);
+        } while (b != 0 && mUnk_08[(s64) mUnk_06] != 0);
     }
     return mUnk_04;
 }

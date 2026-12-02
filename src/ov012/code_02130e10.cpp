@@ -238,24 +238,29 @@ UnkStruct_02132378 *func_ov012_02131888(void) {
     return new UnkStruct_02132378();
 }
 
-// non-matching: size: addeq r0, r1, #1, strbeq r0, [r4, #476] and beq at +0x20 to +0x28, not bne, add r0, r1, #1, strb
-// r0, [r4, #476] and b; size 0x98 vs 0x9c
 BOOL UnkStruct_02131d04::func_ov012_02131944(s32 a) {
-    s32 s = mUnk_1dc;
+    s32 s;
+    s = mUnk_1dc;
     if (s != -1) {
-        if (s == 0) {
-            mUnk_1dc = s + 1;
-        } else if (s == 1) {
-            if (data_ov012_02132548 != 0) {
+        switch (s) {
+            case 0:
                 mUnk_1dc = s + 1;
-                func_02012398(0x12b, &mUnk_5c);
-                mUnk_1d8 = mUnk_1d8 + 0x2000;
-            }
-        } else {
-            mUnk_1d8 = mUnk_1d8 + 0x2000;
-            if (mUnk_1d8 > -0x1000) {
-                mUnk_1d8 = -0x1000;
-            }
+                break;
+            default:
+                s = mUnk_1dc;
+                if (s == 1) {
+                    if (data_ov012_02132548 != 0) {
+                        mUnk_1dc = s + 1;
+                        func_02012398(0x12b, &mUnk_5c);
+                        mUnk_1d8 = mUnk_1d8 + 0x2000;
+                    }
+                } else {
+                    mUnk_1d8 = mUnk_1d8 + 0x2000;
+                    if (mUnk_1d8 > -0x1000) {
+                        mUnk_1d8 = -0x1000;
+                    }
+                }
+                break;
         }
     }
     return 1;

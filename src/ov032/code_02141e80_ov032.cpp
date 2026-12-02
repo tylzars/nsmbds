@@ -468,15 +468,15 @@ void UnkStruct_02143a00::func_ov032_021432a8() {
     MTX_MultVec43(&v2, &v1, (Vec3 *) &mUnk_4b4.x);
 }
 
-// non-matching: bne 0x4c over the ldrb r1, [r0, #1431] block, not ldrbeq r1, [r0, #1431] through orreq r1, r2, r0 then
-// beq 0x60; and r1, r1, #255 at +0x74 before the call; size 0xa8 vs 0xa0
 void UnkStruct_02143a00::func_ov032_02143324() {
     UnkStruct_02039208 v1(mUnk_4a4);
-    u32 v2;
-    if ((mUnk_598 & 2) == 0) {
-        v2 = mUnk_2bd | (u8) (mUnk_597 << 1);
+    u8 v2;
+    if (mUnk_598 & 2) {
+        v2 = (u8) (mUnk_598 & 1);
+        v2 |= (u8) (mUnk_2bd << 1);
     } else {
-        v2 = (u8) (mUnk_598 & 1) | (u8) (mUnk_2bd << 1);
+        v2 = (u8) mUnk_2bd;
+        v2 |= (u8) ((u32) ((s16) mUnk_597) << 1);
     }
     UnkStruct_02039208 v3(0x1e99, 0x1e99, 0x1e99);
     v1.func_ov010_020e3d4c(v2, &v3);

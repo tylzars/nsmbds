@@ -139,22 +139,22 @@ void UnkStruct_021388a8::func_ov013_02131230() {
     mUnk_aec.mUnk_14.mUnk_0c = data_ov013_0213b604.mUnk_0c;
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before the pop; size 0x64 vs 0x6c
 void UnkStruct_021388a8::func_ov013_021311c4() {
     mUnk_aec.func_ov000_020a47a0(this, &data_ov013_0213b5cc, 0);
-    s32 x = mUnk_a6c.x - mUnk_5c.x;
-    s32 y = mUnk_a6c.y - mUnk_5c.y;
+    UnkStruct_02039208 v(mUnk_a6c.x - mUnk_5c.x, mUnk_a6c.y - mUnk_5c.y, 0);
+    s32 x = v.x;
+    s32 y = v.y;
     mUnk_aec.mUnk_14.mUnk_00 = x + 0x12000;
     mUnk_aec.mUnk_14.mUnk_04 = y - 0x12000;
     mUnk_aec.mUnk_14.mUnk_08 = 0xe000;
     mUnk_aec.mUnk_14.mUnk_0c = 0x1c000;
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before the pop; size 0x64 vs 0x6c
 void UnkStruct_021388a8::func_ov013_02131158() {
     mUnk_aec.func_ov000_020a47a0(this, &data_ov013_0213b5cc, 0);
-    s32 x = mUnk_a6c.x - mUnk_5c.x;
-    s32 y = mUnk_a6c.y - mUnk_5c.y;
+    UnkStruct_02039208 v(mUnk_a6c.x - mUnk_5c.x, mUnk_a6c.y - mUnk_5c.y, 0);
+    s32 x = v.x;
+    s32 y = v.y;
     mUnk_aec.mUnk_14.mUnk_00 = x + 0x12000;
     mUnk_aec.mUnk_14.mUnk_04 = y - 0x1a000;
     mUnk_aec.mUnk_14.mUnk_08 = 0x14000;

@@ -255,14 +255,11 @@ BOOL UnkStruct_020e73e0::func_ov010_020e8b74() {
     return 0;
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before the pop; size 0x140 vs 0x148
 BOOL UnkStruct_020e73e0::func_ov010_020e8c80() {
     if (mUnk_b2 == 0) {
         mUnk_9c = 0x800;
         mUnk_9e = 1;
-        mUnk_3c.x = -0x1c00;
-        mUnk_3c.y = 0x4c00;
-        mUnk_3c.z = 0;
+        mUnk_3c = UnkStruct_02039208(-0x1c00, 0x4c00, 0);
         mUnk_74 = -0x300;
         mUnk_70 = -0x4800;
         mUnk_b2 = mUnk_b2 + 1;

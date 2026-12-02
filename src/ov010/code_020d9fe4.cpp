@@ -108,17 +108,15 @@ void UnkStruct_02125368::func_ov010_020da338(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
-// non-matching: v2 in r0, not ip, for `ldrbne r0, [r0, #174]`, `mvneq r0, #0` and `cmp r0, #1`; 3 words differ (first
-// +0x10)
 void func_ov010_020da360(NNSG3dRS *a) {
-    NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
-    NNSG3dRenderObj *v5 = a->mRenderObj;
     s32 v2;
     if ((a->mFlag & 0x10) != 0) {
         v2 = a->mCurrentNodeDesc;
     } else {
         v2 = -1;
     }
+    NNSG3dJntAnmResult *v1 = a->mJntAnmResult;
+    NNSG3dRenderObj *v5 = a->mRenderObj;
     UnkStruct_02125368 *v3 = (UnkStruct_02125368 *) v5->mPtrUser;
     if (v3 == 0) {
         return;

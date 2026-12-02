@@ -16,8 +16,6 @@ extern s32 data_027e0114[];
 extern s32 data_027e0184[];
 extern s32 data_027e01a8[];
 
-// non-matching: asr r1, r1, #4, asr r0, r0, #4, lsl r1, r1, #8, lsl r0, r0, #8, asr r2, r1, #16 and lsl r0, r2, #16,
-// not asr r2, r1, #4, asr r1, r0, #4, lsl r0, r2, #8, lsl r1, r1, #8 and asr r0, r0, #16; 7 words differ
 void func_02058424(Unk02058424 *a) {
     u32 l0;
     u32 l4;
@@ -27,8 +25,7 @@ void func_02058424(Unk02058424 *a) {
     s32 c[16];
     u32 st;
     u32 f;
-
-    if (!(a->mUnk_08 & 0x200) && (a->mUnk_08 & 1)) {
+    if (!(a->mUnk_08 & 0x200) && a->mUnk_08 & 1) {
         func_02059df0(m, 0);
         l0 = 30;
         func_01ff8f20(19, &l0, 1);
@@ -38,11 +35,11 @@ void func_02058424(Unk02058424 *a) {
             data_02085478[1] = a->mUnk_b0->mUnk_10;
             func_01ff8f20(data_02085478[0], &data_02085478[1], 1);
         }
-        st = a->mUnk_40 ? a->mUnk_99 : 0;
+        st = (a->mUnk_40) ? (a->mUnk_99) : (0);
         if (st == 1) {
             a->mUnk_08 &= ~0x40;
             a->mUnk_40(a);
-            st = a->mUnk_40 ? a->mUnk_99 : 0;
+            st = (a->mUnk_40) ? (a->mUnk_99) : (0);
             f = a->mUnk_08 & 0x40;
         } else {
             f = 0;
@@ -51,7 +48,6 @@ void func_02058424(Unk02058424 *a) {
             Unk02058424R *r = a->mUnk_b0;
             u32 h = r->mUnk_2e;
             u32 w = r->mUnk_2c;
-
             data_020854a8[0] = w << 15;
             data_020854a8[5] = -h << 15;
             data_020854a8[12] = w << 15;
@@ -61,21 +57,19 @@ void func_02058424(Unk02058424 *a) {
         if (st == 2) {
             a->mUnk_08 &= ~0x40;
             a->mUnk_40(a);
-            st = a->mUnk_40 ? a->mUnk_99 : 0;
+            st = (a->mUnk_40) ? (a->mUnk_99) : (0);
             f = a->mUnk_08 & 0x40;
         } else {
             f = 0;
         }
         if (f == 0) {
             Unk0205a094B *p = a->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *)((u8 *)p + 4 + p->mUnk_0a);
-            Unk0205a094E *e = (Unk0205a094E *)((u8 *)d + d->mUnk_00 * a->mUnk_00[1]);
-            Unk0205a094M *k = (Unk0205a094M *)((u8 *)p + e->mUnk_04);
+            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
+            Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * a->mUnk_00[1]);
+            Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
             u32 g = k->mUnk_1e;
-
             if (g & 0x2000) {
-                u8 *q = (u8 *)k + 0x2c;
-
+                u8 *q = (u8 *) k + 0x2c;
                 if (!(g & 2)) {
                     q += 8;
                 }
@@ -107,15 +101,16 @@ void func_02058424(Unk02058424 *a) {
                 func_01ff8f20(25, m, 12);
             }
             func_01ff9010();
-            reg_G3_MTX_MODE = 0;
-            reg_G3_MTX_PUSH = 0;
-            reg_G3_MTX_IDENTITY = 0;
+            *((vu32 *) 0x04000440) = 0;
+            *((vu32 *) 0x04000444) = 0;
+            *((vu32 *) 0x04000454) = 0;
             while (G3X_GetClipMtx(c) != 0) {
             }
-            reg_G3_MTX_POP = 1;
-            reg_G3_MTX_MODE = 3;
+
+            *((vu32 *) 0x04000448) = 1;
+            *((vu32 *) 0x04000440) = 3;
             func_01ff8f20(22, c, 16);
-            l4 = (u16)((c[12] >> 4 << 8) >> 16) | ((u16)((c[13] >> 4 << 8) >> 16) << 16);
+            l4 = (u16) ((s16) (c[12] >> 4 << 2 >> 10)) | (u16) (c[13] >> 4 << 8 >> 16) << 16;
             func_01ff8f20(34, &l4, 1);
         }
         l8 = 2;
@@ -126,8 +121,6 @@ void func_02058424(Unk02058424 *a) {
     a->mUnk_00 += 3;
 }
 
-// non-matching: lsl r1, r5, #19 then lsl r0, r4, #19 with asr r2, r1, #16 and lsl r0, r2, #16,
-// not lsl r0, r5, #19 then lsl r1, r4, #19 with asr r0, r0, #16 and lsl r0, r0, #16; 5 words differ
 void func_020587b4(Unk02058424 *a) {
     u32 l0;
     u32 l4;
@@ -168,7 +161,7 @@ void func_020587b4(Unk02058424 *a) {
             v[1] = -h << 15;
             v[2] = 0x10000;
             func_01ff8f20(27, v, 3);
-            x = (u16)((s32)(w << 19) >> 16);
+            x = (u16) ((s16) (w << 3));
             y = (u16)((s32)(h << 19) >> 16);
             l4 = x | (y << 16);
             func_01ff8f20(34, &l4, 1);

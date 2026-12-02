@@ -415,16 +415,15 @@ void UnkStruct_0213ed58::func_ov023_0213e5c0() {
     } while (r < s);
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before bx lr; size 0x30 vs 0x38
 void UnkStruct_0213ed58::func_ov023_0213e648() {
-    Unk0200ace4 v;
-    v.mUnk_04 = mUnk_5c.x;
-    v.mUnk_08 = mUnk_5c.y;
+    UnkStruct_02039208 v;
+    v.x = mUnk_5c.x;
+    v.y = mUnk_5c.y;
     UnkStruct_020030d8 *p = mUnk_84c;
     UnkStruct_020030d8 *q = p + 64;
     do {
-        p->mUnk_04 = v.mUnk_04;
-        p->mUnk_08 = v.mUnk_08;
+        p->mUnk_04 = v.x;
+        p->mUnk_08 = v.y;
         p++;
     } while (p < q);
 }

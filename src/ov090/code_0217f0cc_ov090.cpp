@@ -18,19 +18,19 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_02184c9c::~UnkStruct_02184c9c() {}
 
-// non-matching: regs: v1 in r4 vs r5 (ldrh r4, [r0, #246]) and v2 in r5 vs r4 (ldr r5, [r6, #1764]) through the lsl,
-// smull and asr uses; mul r2, r4, r2 vs mul r0, r2, r0; ldr r3, [pc, #84] vs ldr r4, [pc, #84]; 23 words differ (first
-// +0x10)
 void UnkStruct_02184c9c::func_ov090_0217f0cc() {
     u16 v1 = mUnk_6f6;
     s32 v5 = (u16) ((u16) (v1 * 2) + 0x8000) >> 4;
     s32 v2 = mUnk_6e4;
-    s32 v3 = v2 + MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
+    u32 a;
+    a = (s64) v2 * data_02080304[v5 * 2 + 1] + 0x800 >> 12;
+    s32 v3 = (s32) a + v2;
     v3 = v3 + mUnk_6e8;
+    v3 = (u32) v3;
     mUnk_544.func_ov090_0217df68(v3);
     mUnk_6c8.y = mUnk_5c.y + (v3 >> 1);
     mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
-    u32 v6 = (u32) ((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2] << 4) >> 16;
+    u32 v6 = (u16) ((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2] >> 12);
     mUnk_6fa = v6;
     UnkStruct_020391e8 v4;
     v4.mUnk_04 = mUnk_6c8.x - mUnk_5c.x;

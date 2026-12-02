@@ -101,28 +101,24 @@ void UnkStruct_020cc5e8::func_ov009_020cc5e8(u8 a) {
     mUnk_01 = a;
 }
 
-// non-matching: after cmp r0, #1 the reg_GX_DISPCNT &= ~0xe000 path is movne r1, #67108864 / ldrne / bicne / strne /
-// bxne lr before the block with orr r0, r0, #8192, not bne to a block after it with mov r2, #67108864; size 0xb8 vs
-// 0xbc
 void UnkStruct_020cc5e8::func_ov009_020cc5f8() {
-    if (mUnk_00 == 0) {
+    if (mUnk_00 != 0) {
+        mUnk_00 = 0;
+        u8 b = mUnk_01;
+        if (mUnk_02 != b) {
+            mUnk_02 = b;
+            if (mUnk_02 == 1) {
+                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
+                reg_G2_WININ = (u32) ((reg_G2_WININ & ~0x3f) | 0x1e) | 0x20;
+                reg_G2_WINOUT = (u32) ((reg_G2_WINOUT & ~0x3f) | 0x1f) | 0x20;
+                reg_G2_WIN0H = 0xff;
+                reg_G2_WIN0V = 0xa0c0;
+                return;
+            }
+            reg_GX_DISPCNT &= ~0xe000;
+        }
         return;
     }
-    mUnk_00 = 0;
-    u8 b = mUnk_01;
-    if (mUnk_02 == b) {
-        return;
-    }
-    mUnk_02 = b;
-    if (mUnk_02 == 1) {
-        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-        reg_G2_WININ = (u32) ((reg_G2_WININ & ~0x3f) | 0x1e) | 0x20;
-        reg_G2_WINOUT = (u32) ((reg_G2_WINOUT & ~0x3f) | 0x1f) | 0x20;
-        reg_G2_WIN0H = 0xff;
-        reg_G2_WIN0V = 0xa0c0;
-        return;
-    }
-    reg_GX_DISPCNT &= ~0xe000;
 }
 
 void UnkStruct_020cc5e8::func_ov009_020cc6b4() {

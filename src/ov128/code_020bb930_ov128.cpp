@@ -51,28 +51,34 @@ void func_ov128_020bbb10(void) {
     GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
 }
 
-// non-matching: ip holds c << 5 and steps by #256, r3 steps by #8 for the strh, with no lsl r2, lr, #5 or add r9, r0,
-// r4, lsl #3 in the inner loop; fp is pushed and sub sp, sp, #4 follows; size 0xe0 vs 0xd4
 void func_ov128_020bbb2c(void) {
     s32 a;
-    s32 b;
-    s32 c;
     s32 d;
-    s32 e;
+    s32 b;
+    Unk021043a0 *h;
     s32 g;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
+    u32 c;
+    *((vu32 *) 0x04001000) = *((vu32 *) 0x04001000) & ~0x60 | 0x20;
+    g = 0;
     for (a = 0; a < 128; a++) {
-        data_ov128_021043a0[a].mUnk_00 = 0;
+        h = &data_ov128_021043a0[a];
+        h->mUnk_00 = 0;
         data_ov128_021043a0[a].mUnk_04 = 0;
     }
-    g = 0;
-    for (b = 0, c = 0; b < 192; b += 64, c += 8) {
-        for (d = 0, e = 0; d < 256; d += 64, e += 8) {
-            data_ov128_021043a0[g].mUnk_00 = (b & 0xff) | 0xc0000c00 | ((d & 0x1ff) << 16);
-            *(u16 *) &data_ov128_021043a0[g].mUnk_04 = (e + (c << 5)) | 0xf000;
-            g++;
+
+    for (b = 0, c = 0; b < 192; b += 64, c = (s32) (c + 8)) {
+        s32 e;
+        d = 0, e = 0;
+        if (d < 256) {
+            do {
+                data_ov128_021043a0[g].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
+                *((u16 *) (&(&data_ov128_021043a0[g])->mUnk_04)) = e + (c << 5) | 0xf000;
+                d += 64, e += 8;
+                g = g + 1u;
+            } while (d < 256);
         }
     }
+
     func_02007684(data_ov128_021043a0, 1024);
     GXS_LoadOAM(data_ov128_021043a0, 0, 1024);
 }

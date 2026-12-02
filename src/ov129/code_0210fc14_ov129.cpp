@@ -152,15 +152,13 @@ void UnkStruct_0210d70c::func_ov129_021100f0(s32 a, UnkStruct_020391e8 *b) {
     mUnk_40.mUnk_08 = 14;
 }
 
-// non-matching: size, frame: push {r4, r5, lr}, sub sp, sp, #12 and str r3, [sp] before the func_02045fb8 call vs push
-// {r4, lr}, sub sp, sp, #16 and str r1, [sp] after the cmp r2, #147456; size 0x80 vs 0x78
 BOOL UnkStruct_0210d734::func_ov129_0211017c(UnkStruct_020391e8 *a) {
     UnkStruct_020391e8 v1 = func_02045fb8((UnkStruct_020391e8 *) &mUnk_00, &a->mUnk_04);
     s32 v2 = v1.mUnk_08;
     s32 v3 = v1.mUnk_04;
     s32 v4 = (s32) (((s64) v2 * v2 + 0x800) >> 12);
     s32 v5 = (s32) (((s64) v3 * v3 + 0x800) >> 12);
-    return v4 + v5 <= 0x24000;
+    return v5 + v4 <= 0x24000;
 }
 
 void UnkStruct_0210d734::func_ov129_021101f4() {

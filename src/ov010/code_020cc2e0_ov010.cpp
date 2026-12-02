@@ -348,20 +348,23 @@ void UnkStruct_020ccb50::func_ov010_020ccfc0() {
 
 void UnkStruct_020ccb50::func_ov010_020cd098() {}
 
-// non-matching: ldr ip, [r0, #180] and sub r3, r3, #4096 in place, not ldr lr, [r0, #180] and sub ip, r3, #4096;
-// the lsl #11 and asr #16 pairs use ip, r3, lr vs r3, ip, r3; 7 words differ (first +0x38)
 void UnkStruct_020ccb50::func_ov010_020cd09c() {
-    reg_G3_BEGIN_VTXS = 1;
-    reg_G3_VTX_16 = 0x40000080;
-    reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = 0x4000ff80;
+    s32 a;
+    *((vu32 *) 0x04000500) = 1;
+    *((vu32 *) 0x0400048c) = 0x40000080;
+    *((vu32 *) 0x0400048c) = 0;
+    *((vu32 *) 0x04000494) = 0x4000ff80;
     s32 x = mUnk_ac.x;
     s32 y = mUnk_ac.y;
     s32 z = x - 0x1000;
-    u16 h = (u16) ((y << 11) >> 16);
-    reg_G3_VTX_XY = (u16) ((z << 11) >> 16) | (h << 16);
-    reg_G3_VTX_XY = (u16) (((mUnk_ac.x + 0x1000) << 11) >> 16) | (h << 16);
-    reg_G3_END_VTXS = 0;
+    u16 h = (u16) ((s16) (y >> 5));
+    a = z << 11;
+    a = a;
+    *((vu32 *) 0x04000494) = (u16) (a >> 16) | h << 16;
+    y = mUnk_ac.x + 0x1000 << 11;
+    y >>= 16;
+    *((vu32 *) 0x04000494) = (u16) y | h << 16;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 void UnkStruct_020ccb50::func_ov010_020cd14c() {

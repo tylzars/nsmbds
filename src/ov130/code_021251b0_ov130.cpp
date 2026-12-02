@@ -256,23 +256,21 @@ UnkStruct_02125ae8::~UnkStruct_02125ae8() {}
 
 UnkStruct_02125ae8::UnkStruct_02125ae8() {}
 
-// non-matching: p in r6 is `mov r6, r0` before the loop and `add r6, r6, #32` at +0x84, not `add r6, r0, r7, lsl #3` at
-// +0x44; d[0] loads into lr and d[3] into r4, not r4 and r6, and the four `lsl #12` write r6, lr, ip, r5, not r4, ip,
-// r5, r6; size 0xe0 vs 0xdc
 s32 func_ov130_02125b4c(Unk0208b604 *a, s32 *b, s32 *c) {
     u32 *d = (u32 *) c;
-    u32 v1 = (d[0] << 12) >> 16;
-    u32 v2 = (d[1] << 12) >> 16;
-    u32 v3 = (d[2] << 12) >> 16;
-    u32 v4 = (d[3] << 12) >> 16;
+    u32 v1 = (u16) (d[0] >> 4);
+    u32 v2 = (u16) (d[1] >> 4);
+    u32 v3 = (u16) (d[2] >> 4);
+    u32 v4 = d[3] << 12 >> 16;
     s32 n = *b;
     s32 i;
-    for (i = 0; i < n; i += 4) {
+    for (i = 0; i < n; i = (s32) (i + 4)) {
         Unk0208b604 *p = &a[i];
         if (v1 == p[0].mUnk_06 && v2 == p[1].mUnk_06 && v3 == p[2].mUnk_06 && v4 == p[3].mUnk_06) {
             return i >> 2;
         }
     }
+
     if (n >= 128) {
         return -1;
     }

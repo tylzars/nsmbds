@@ -44,16 +44,14 @@ BOOL UnkStruct_0213ec04::func_ov023_0213c0b8(s32 a) {
     return FALSE;
 }
 
-// non-matching: addne r1, r4, r0, strbne, movne, addne and strbne at +0x18 are conditional on ne before the final pop,
-// not unconditional after popeq {r4, pc}; size 0x30 vs 0x34
 BOOL UnkStruct_0213ec04::func_ov023_0213c188(UnkStruct_020a4820 *a) {
     s8 i = func_ov023_0213c4a4(a);
-    if (i == -1) {
-        return FALSE;
+    if (i != -1) {
+        mUnk_ffb = i;
+        mUnk_108c[i] = 1;
+        return TRUE;
     }
-    mUnk_ffb = i;
-    mUnk_108c[i] = 1;
-    return TRUE;
+    return FALSE;
 }
 
 void UnkStruct_020a4820::func_ov023_0213c1bc(UnkStruct_020a4820 *b) {

@@ -390,35 +390,41 @@ void UnkStruct_020a4820::func_ov000_020a4658() {
     func_ov000_020a4808();
 }
 
-// non-matching: regs, sched: ldrb fp, [sl, #37] (e) before ldrb r2, [sl, #36] (d) with d in r2, f in r8, h in r7, k in r4 and j in
-// r5, not ldrb r1, [sl, #36] first with d in r1, f in r7, h in r5, k in r8 and j in r4; ldrh r0, [r4, #18] after the
-// beq, not ldrh r1, [r8, #18] before ldrh r4, [r8, #20]; 21 words differ
 u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
     UnkStruct_020a4820 *c = data_ov000_020caac8;
     u8 d;
     u8 e;
-    u16 f;
     u16 g;
     u16 h;
-    u16 i;
     u16 j;
+    u16 n;
+    Unk020a47a0 *a;
     mUnk_ac = mUnk_a0;
     if ((u8) (mUnk_a6 & 3) == 0) {
+        u16 f;
         d = mUnk_14.mUnk_10;
-        e = mUnk_14.mUnk_11;
         f = (u16) (1 << d);
+        e = mUnk_14.mUnk_11;
         g = mUnk_14.mUnk_12;
         h = (u16) (1 << e);
-        if (c != NULL) {
+        if (c != 0) {
+            u16 i;
             do {
+                u16 m;
                 if (c != this) {
                     if ((u8) (mUnk_a6 & 3) == 0) {
                         if ((u8) (c->mUnk_a6 & 3) == 0) {
                             Unk020a47a0 *k = &c->mUnk_14;
-                            i = (u16) (1 << k->mUnk_10);
-                            j = k->mUnk_14;
+                            d = *((volatile u8 *) (&k->mUnk_10));
+                            i = (u16) (1 << d);
+                            k = (Unk020a47a0 *) (&c->mUnk_14);
+                            n = k->mUnk_12;
+                            m = *((volatile u16 *) (&k->mUnk_14));
+                            m = (u16) m;
+                            j = m;
                             if ((g & i) != 0) {
-                                if ((k->mUnk_12 & f) != 0) {
+                                if ((n & f) != 0) {
+                                    a = (Unk020a47a0 *) (&c->mUnk_14);
                                     u8 l = mUnk_a4;
                                     if (l == 0xff || c->mUnk_a4 == 0xff || l == c->mUnk_a4) {
                                         if (data_ov000_020caacc[(u8) (mUnk_aa + (c->mUnk_aa << 2))](this, c) != 0) {
@@ -426,17 +432,17 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                                             c->mUnk_a0 |= f;
                                             if (e != 0) {
                                                 if ((j & h) != 0) {
-                                                    c->mUnk_a2 |= h;
+                                                    c->mUnk_a2 = (u16) (c->mUnk_a2 | h);
                                                 } else {
                                                     mUnk_a5 |= 1;
                                                     c->mUnk_a5 |= 2;
                                                 }
                                             }
-                                            if (mUnk_14.mUnk_18 != NULL) {
+                                            if (mUnk_14.mUnk_18 != 0) {
                                                 mUnk_14.mUnk_18(this, c);
                                             }
-                                            if (k->mUnk_18 != NULL) {
-                                                k->mUnk_18(c, this);
+                                            if (a->mUnk_18 != 0) {
+                                                a->mUnk_18(c, this);
                                             }
                                         }
                                     }
@@ -446,7 +452,7 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                     }
                 }
                 c = c->mUnk_0c;
-            } while (c != NULL);
+            } while (c != 0);
         }
     }
     return mUnk_a0;

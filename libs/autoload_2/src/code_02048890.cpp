@@ -118,7 +118,6 @@ void func_020492a0(void) {
     h->mUnk_354c = h->mUnk_354c & ~a;
 }
 
-// non-matching: len in ip (sub ip, r2, r0; cmp ip, #1024; str ip, [sp]), not r0; mov r0, r6, not add r0, r6, #4, before the func_02074588 call; 4 words differ
 void func_020491b4(Unk02048890 *h, Unk02048890N *n) {
     u32 s;
     s32 m;
@@ -140,7 +139,7 @@ void func_020491b4(Unk02048890 *h, Unk02048890N *n) {
                 buf = n->mUnk_c0[0];
             }
             a = c;
-            func_02074588(&n->mUnk_00, a, &data_0208025c, buf, len, 0);
+            func_02074588(&n->mUnk_04, a, &data_0208025c, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;

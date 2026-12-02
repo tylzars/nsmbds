@@ -265,23 +265,20 @@ void UnkStruct_0218a814::func_ov110_0218a2ac() {
     func_ov110_0218a2ec(1);
 }
 
-// non-matching: size: bne 0x68 after cmp r1, #0 before add r1, r5, r4, mvn r2, #0, strb r2, [r1, #1235], mov r1, #0 and
-// strh r1, [r0, #202] vs those instructions as addeq, mvneq, strbeq, moveq, strheq, then addeq sp and popeq; size 0xb4
-// vs 0xb0
 void UnkStruct_0218a814::func_ov110_0218a2ec(s32 a) {
     if (mUnk_4ca[a] != 0) {
         u16 *v2 = mUnk_4ca;
         v2[a] = v2[a] - 1;
     }
-    if (mUnk_4ca[a] == 0) {
-        mUnk_4d3[a] = -1;
-        mUnk_4ca[a] = 0;
-    } else {
+    if (mUnk_4ca[a] != 0) {
         UnkStruct_021284e8 *v1 = func_02020608(mUnk_4d3[a]);
         v1->mUnk_b4 = mUnk_4a4[a].mUnk_04;
         v1->mUnk_cc.y = mUnk_4a4[a].mUnk_08;
         mUnk_4ce[a] = a;
         func_02012398(0x15e, &mUnk_5c);
+    } else {
+        mUnk_4d3[a] = -1;
+        mUnk_4ca[a] = 0;
     }
 }
 

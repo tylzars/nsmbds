@@ -143,7 +143,6 @@ s32 UnkStruct_020cd5c8::func_ov010_020cdb64() {
     return v;
 }
 
-// non-matching: ldr lr, [pc, #44] comes before strh r0, [ip, r4] near the end, not after it; 2 words differ
 void func_ov010_020cdb80(u32 a, u32 b, u32 c) {
     u16 x = a >> 12;
     u16 y = b >> 12;
@@ -159,13 +158,13 @@ void func_ov010_020cdb80(u32 a, u32 b, u32 c) {
             j = i;
         }
     }
-    if (j >= 32) {
+    if (j < 32) {
+        data_ov010_02129220[j].mUnk_00 = k;
+        data_ov010_02129220[j].mUnk_02 = x;
+        data_ov010_02129220[j].mUnk_04 = y;
+        data_ov010_02129220[j].mUnk_06 = c;
         return;
     }
-    data_ov010_02129220[j].mUnk_00 = k;
-    data_ov010_02129220[j].mUnk_02 = x;
-    data_ov010_02129220[j].mUnk_04 = y;
-    data_ov010_02129220[j].mUnk_06 = c;
 }
 
 u16 func_ov010_020cdc4c(u32 a, u32 b) {

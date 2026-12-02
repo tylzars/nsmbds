@@ -66,31 +66,29 @@ void UnkStruct_ov116_0218c7c0::func_ov116_0218c960(s32 a, s32 b) {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs: the [r5, #8] load and the lsl #8 value in r1 and r0 vs r0 and r1 (+0x28), r3 and r2 vs r2 and
-// r3 (+0x9c), and the asr #16 results in r6 and r7 vs r7 and r6 (+0xac); 10 words differ (first +0x28)
 void UnkStruct_ov116_0218c7c0::func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
     func_ov010_020f5d4c(&mUnk_08);
-    reg_G3_BEGIN_VTXS = 3;
-    s32 v1 = (s16) ((a->mUnk_04) >> 8);
-    s32 v3 = (s16) ((a->mUnk_08) >> 6);
-    s32 v2 = (s16) ((a->mUnk_04) >> 6);
-    reg_G3_TEXCOORD = (u16) v1;
-    reg_G3_VTX_16 = (u16) v2 | (u16) v3 << 16;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = (u16) v1 | 0x2300000;
-    reg_G3_VTX_XY = -0x4c00000 | (u16) v2;
+    *((vu32 *) 0x04000500) = 3;
+    s32 v3 = (s16) (a->mUnk_08 >> 6);
+    s32 v1 = (s16) (a->mUnk_04 >> 8);
+    s32 v2 = (s16) (a->mUnk_04 >> 6);
+    *((vu32 *) 0x04000488) = (u16) v1;
+    *((vu32 *) 0x0400048c) = (u16) v2 | (u16) v3 << 16;
+    *((vu32 *) 0x0400048c) = 0;
+    *((vu32 *) 0x04000488) = (u16) v1 | 0x2300000;
+    *((vu32 *) 0x04000494) = -0x4c00000 | (u16) v2;
     a++;
     do {
-        s32 v5 = (s16) ((a->mUnk_04) >> 8);
-        s32 v6 = (s16) ((a->mUnk_04) >> 6);
-        s32 v7 = (s16) ((a->mUnk_08) >> 6);
+        s32 v6 = (s16) (a->mUnk_04 >> 6);
+        s32 v7 = (s16) (a->mUnk_08 >> 6);
+        s32 v5 = (s16) (a->mUnk_04 >> 8);
         a++;
-        reg_G3_TEXCOORD = (u16) v5;
-        reg_G3_VTX_XY = (u16) v6 | (u16) v7 << 16;
-        reg_G3_TEXCOORD = (u16) v5 | 0x2300000;
-        reg_G3_VTX_XY = -0x4c00000 | (u16) v6;
+        *((vu32 *) 0x04000488) = (u16) v5;
+        *((vu32 *) 0x04000494) = (u16) v6 | (u16) v7 << 16;
+        *((vu32 *) 0x04000488) = (u16) v5 | 0x2300000;
+        *((vu32 *) 0x04000494) = -0x4c00000 | (u16) v6;
     } while (a < b);
-    reg_G3_END_VTXS = 0;
+    *((vu32 *) 0x04000504) = 0;
 }
 
 BOOL UnkStruct_ov116_0218c7c0::func_ov116_0218cb44() {

@@ -483,9 +483,6 @@ void UnkStruct_020ee494::func_ov128_020edd94() {
     mUnk_2eac = data_ov128_021006d0;
 }
 
-// non-matching: regs, order: mul ip, r4, r3 and mla r4, lr, r0, ip, not mul r3, r4, r3 and mla r4, ip, r0, r3; ldrh r3,
-// [r1, #92] and ldrh r2, [r1, #94] before the mla, not ldrsh lr, [r1, #92] before it and ldrsh r3, [r1, #94] after it;
-// 11 words differ (first +0x9c)
 void UnkStruct_020ee494::func_ov128_020ede00() {
     func_ov128_020c438c();
     mUnk_3e3c--;
@@ -502,8 +499,8 @@ void UnkStruct_020ee494::func_ov128_020ede00() {
         return;
     }
     s32 a = func_01ffc9c0(mUnk_3e3c << 12, 368640);
-    s32 b = data_ov128_020fb348 * a + data_ov128_020fb344 * (4096 - a);
     Unk02044280 v1 = mUnk_3e5c;
+    s32 b = data_ov128_020fb348 * a + data_ov128_020fb344 * (4096 - a);
     mUnk_3e5c.mUnk_00 = b >> 12;
     mUnk_3e5c.mUnk_02 = data_ov128_020fb340;
     mUnk_3e5c.mUnk_02 += (s32) (func_0200e6a4() - 2048) * 4 >> 12;
@@ -511,17 +508,27 @@ void UnkStruct_020ee494::func_ov128_020ede00() {
     mUnk_3e58 = func_ov130_02123120(mUnk_3e58, 1, 319, 2, 0, func_ov130_02123200(b), 0, 0);
 }
 
-// non-matching: size: a in lr, not r4; b in ip, not lr; stmfd sp!, {lr} and sub sp, sp, #4 at entry, not push {r4,
-// lr}; the zero for the [r2, #3672] store in r3, not ip; size 0x6c vs 0x64
+static inline u32 func_ov128_020edf6c_inline(u32 c) {
+    return (u32) c;
+}
+
 void UnkStruct_020ee494::func_ov128_020edf6c() {
+    u32 c;
+    s16 b;
+    s32 d;
     mUnk_3e3c = 90;
+    s32 e;
     s16 a = data_ov128_020fb348;
-    s16 b = data_ov128_020fb340;
     mUnk_3e60.mUnk_00 = a;
+    b = data_ov128_020fb340;
     mUnk_3e60.mUnk_02 = b;
     mUnk_3e5c.mUnk_00 = a;
     mUnk_3e5c.mUnk_02 = b;
-    mUnk_3e58 = 0;
+    c = (u8) 0;
+    e = func_ov128_020edf6c_inline(c);
+    d = e;
+    c = d;
+    mUnk_3e58 = c;
     mUnk_2eac = data_ov128_021006c8;
 }
 

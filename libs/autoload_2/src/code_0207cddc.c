@@ -4,11 +4,8 @@
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
 
-
-// non-matching: one ldrh r1, [sp] compared against both constants, not ldrh r1, [sp] repeated before the second cmp r1, r0; size 0xa8 vs 0xac
 s32 func_0207ce20(Unk0207ce20 *a) {
     u16 t[4];
-
     if (a == 0) {
         return 0;
     }
@@ -17,7 +14,7 @@ s32 func_0207ce20(Unk0207ce20 *a) {
     }
     MI_CpuCopy8(a->mUnk_50, t, 8);
     DC_StoreRange(t, 8);
-    if (a->mUnk_44 == 0 && (t[0] == 0x2348 || t[0] == 0xbd8a)) {
+    if (a->mUnk_44 == 0 && (*((volatile u16 *) (&t[0])) == 0x2348 || t[0] == 0xbd8a)) {
         if (t[3] == 4) {
             return 1;
         }

@@ -369,16 +369,14 @@ void UnkStruct_020e6334::func_ov010_020e4550() {
     }
 }
 
-// non-matching: str r0, [sp, #40] at +0x24, not after the third strh; v1 and ldr r1, [sl, #176] in r1, not r3 and r0; b
-// in fp and add r0, sp, #24, not a in fp and add r1, sp, #40; 25 words differ (first +0xc)
 void UnkStruct_020e6334::func_ov010_020e4710() {
-    u8 v1 = (mUnk_b0 >> 8) & 0xf;
-    UnkStruct_02039208 a;
+    u8 v1 = mUnk_b0 >> 8 & 0xf;
+    s32 i;
     if (v1 >= 8) {
         v1 = 0;
     }
+    UnkStruct_02039208 a;
     UnkStruct_020391f8 b(mUnk_6c);
-    s32 i;
     UnkStruct_020e6320 *v2 = mUnk_144;
     for (i = 0; i < mUnk_90; i++) {
         a.x = v2->mUnk_04.x;

@@ -358,21 +358,17 @@ void UnkStruct_021330a4::func_ov020_02131000() {
     } while (p < q);
 }
 
-// non-matching: no sub sp, sp, #40 at entry and no add sp, sp, #40 before bx lr; size 0x38 vs 0x40
 void UnkStruct_021330a4::func_ov020_02131044() {
-    s32 a;
-    s32 b;
+    UnkStruct_020391e8 w;
     if (mUnk_8b8 != 0) {
-        a = mUnk_8a0;
-        b = 0;
+        w.mUnk_04 = mUnk_8a0;
+        w.mUnk_08 = 0;
     } else {
-        a = 0;
-        b = mUnk_8a0;
+        w.mUnk_04 = 0;
+        w.mUnk_08 = mUnk_8a0;
     }
-    mUnk_748[0].mUnk_58.mUnk_04 = a + 0x1000;
-    mUnk_748[0].mUnk_58.mUnk_08 = b;
-    mUnk_748[1].mUnk_58.mUnk_04 = a + mUnk_894;
-    mUnk_748[1].mUnk_58.mUnk_08 = b;
+    mUnk_748[0].mUnk_58 = UnkStruct_020391e8(w.mUnk_04 + 0x1000, w.mUnk_08);
+    mUnk_748[1].mUnk_58 = UnkStruct_020391e8(w.mUnk_04 + mUnk_894, w.mUnk_08);
 }
 
 void UnkStruct_021330a4::func_ov020_02131084(s32 a) {
