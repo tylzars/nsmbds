@@ -141,7 +141,6 @@ BOOL Unk0204d46c::func_0204d46c() {
     return 1;
 }
 
-// non-matching: size: ldrh lr, [r1, #12] before the loop with cmp lr, r3 then bcs and cmp r3, lr inside it, not cmp ip, r3 then bls and ldrh r3, [r1, #12] reloaded inside the loop; size 0x78 vs 0x7c
 BOOL Unk0204d428::func_0204d4e4(Unk0204d46cN *b) {
     Unk0204d46cN *p = (Unk0204d46cN *) mUnk_00;
     Unk0204d46cN *q;
@@ -152,17 +151,10 @@ BOOL Unk0204d428::func_0204d4e4(Unk0204d46cN *b) {
     if (p == 0) {
         return func_020438e8((Unk02043750 *) this, (Unk02043750 *) b);
     }
-    if (b->mUnk_0c < p->mUnk_0c) {
+    if (p->mUnk_0c > b->mUnk_0c) {
         return func_02043990((Unk02043750 *) this, (Unk02043750 *) b, 0);
     }
-    for (;;) {
-        q = p->mUnk_04;
-        if (q == 0) {
-            break;
-        }
-        if (q->mUnk_0c > b->mUnk_0c) {
-            break;
-        }
+    for (; (q = p->mUnk_04) != 0 && q->mUnk_0c <= *(volatile u16 *) &b->mUnk_0c;) {
         p = q;
     }
     return func_02043990((Unk02043750 *) this, (Unk02043750 *) b, (Unk02043750 *) p);

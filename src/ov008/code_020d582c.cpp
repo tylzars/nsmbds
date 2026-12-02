@@ -1,8 +1,9 @@
 #include "ov008/code_020d582c.h"
 
-// non-matching: this in r9 and a in r8, not r7 and r6; `sub sp, sp, #4` at entry and `add sp, sp, #4` before the
-// pop, with no sl in the push; `mov r1, #12` before the mul in the loop, not `mov r8, #12` before it; size 0xd0
-// vs 0xc8
+static inline Unk020ee424 *func_ov008_020d582c_inline(volatile u8 i) {
+    return &data_ov008_020ee424[i];
+}
+
 void UnkStruct_020d2264::func_ov008_020d582c() {
     func_ov008_020daaac();
     for (s32 a = 0; a < 2; a++) {
@@ -14,7 +15,7 @@ void UnkStruct_020d2264::func_ov008_020d582c() {
             u8 b = mUnk_22d8[a][0];
             if (b != 0xff) {
                 u8 c = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][a][0];
-                Unk020ee424A *d = data_ov008_020ee424[c].mUnk_00 + b;
+                Unk020ee424A *d = func_ov008_020d582c_inline(c)->mUnk_00 + b;
                 func_ov008_020d59a8(a, d);
             } else {
                 func_ov008_020d58f4(a);

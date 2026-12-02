@@ -1,18 +1,31 @@
 #include "ov054/code_0216016c_ov054.h"
 
-// non-matching: regs, sched: ldr r2, [r4, #32] before ldr r1, [r4, #20] vs ldr r1, [r4, #20] before ldr r2, [r4, #32]
-// (also at +0x88, +0xb8, +0xd0); add r5, r5, lr with asr r5, r5, #1 and str r5, [r0, #56] vs lr in each; 11 words
-// differ (first +0x70)
 void UnkStruct_0215fed0::func_ov054_0216016c() {
     static UnkStruct_020030d8 v1[5];
+    s32 a;
+    u32 b;
+    s32 c;
+    s32 d;
+    s32 e;
     switch (mUnk_134) {
         case 1:
-            v1[0].mUnk_04 = ((mUnk_14 - mUnk_20) << 1) + mUnk_20;
-            v1[0].mUnk_08 = ((mUnk_18 - mUnk_24) << 1) + mUnk_24;
+            b = mUnk_14;
+            b -= mUnk_20;
+            b <<= 1;
+            v1[0].mUnk_04 = b + mUnk_20;
+            a = mUnk_18;
+            a -= mUnk_24;
+            a <<= 1;
+            v1[0].mUnk_08 = a + mUnk_24;
             v1[1].mUnk_04 = mUnk_20;
             v1[1].mUnk_08 = mUnk_24;
-            v1[2].mUnk_04 = ((mUnk_38 - mUnk_20) << 1) + mUnk_20;
-            v1[2].mUnk_08 = ((mUnk_3c - mUnk_24) << 1) + mUnk_24;
+            d = mUnk_38;
+            d -= mUnk_20;
+            v1[2].mUnk_04 = (d << 1) + mUnk_20;
+            c = mUnk_3c;
+            c -= mUnk_24;
+            c <<= 1;
+            v1[2].mUnk_08 = c + mUnk_24;
             mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((UnkStruct_020391e8 *) &v1[0], (UnkStruct_020391e8 *) &v1[3],
                                                             (UnkStruct_020391e8 *) &mUnk_40[0], 4, 0x400);
             break;
@@ -43,7 +56,9 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[3].mUnk_04 = mUnk_2c;
             v1[3].mUnk_08 = mUnk_30;
             v1[4].mUnk_04 = (mUnk_38 + mUnk_2c) >> 1;
-            v1[4].mUnk_08 = (mUnk_3c + mUnk_30) >> 1;
+            e = mUnk_3c;
+            e += mUnk_30;
+            v1[4].mUnk_08 = e >> 1;
             mUnk_40[0].mUnk_04 = mUnk_14;
             mUnk_40[0].mUnk_08 = mUnk_18;
             mUnk_130 = (Unk0215fed0A *) func_ov010_020f4800((UnkStruct_020391e8 *) &v1[0], (UnkStruct_020391e8 *) &v1[5],
