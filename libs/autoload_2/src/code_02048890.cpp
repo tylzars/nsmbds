@@ -9,7 +9,7 @@
 extern void func_020045ec(void);
 
 extern s32 func_0207472c(s32 a);
-extern void func_020744c4(s32 a);
+extern struct Unk02072fc4N *func_020744c4(u32 a);
 extern void func_02047e94(void);
 extern u32 func_02073ce0(u8*a, s32 b);
 extern u32 func_02073c48(u8*a, s32 b);

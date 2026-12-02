@@ -38,7 +38,7 @@ extern s32 data_0208fbbc;
 extern Unk0208fd48 data_0208fd48[];
 
 extern s32 func_0204e3f8(void);
-extern s32 func_0205f2d4(s32 a);
+extern s32 func_0205f2d4(struct Unk0205f15c *a);
 extern s32 func_0205ed68(void *a);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
@@ -349,7 +349,7 @@ s32 func_0204da18(void) {
     }
     r = func_0205dea8(0, (void *)data_0208fbb8, 0x1d8a8);
     if (r != 0) {
-        data_0208fbd0 = func_0205f2d4(data_0208fbb8);
+        data_0208fbd0 = func_0205f2d4((Unk0205f15c *) data_0208fbb8);
     }
     return r;
 }
