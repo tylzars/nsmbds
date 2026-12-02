@@ -46,7 +46,10 @@ public:
     BOOL func_ov011_0212dce4(BOOL a, u32 b, u32 c, u16 d, u16 e, BOOL f);
 
     /* 04 */ UnkStruct_02019948 mUnk_04;
-    /* 94 */ UnkStruct_02018c3c mUnk_94;
+    /* 94 */ UnkStruct_02018f28 mUnk_94;
+    /* ac */ s32 mUnk_ac;
+    /* b0 */ u16 mUnk_b0;
+    /* b4 */ UnkStruct_0201fe74 mUnk_b4;
     /* c0 */ u8 mUnk_c0;
     /* c1 */ s8 mUnk_c1;
 };

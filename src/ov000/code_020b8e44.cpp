@@ -455,7 +455,7 @@ void UnkStruct_020b5ad8::func_ov000_020b9aa8(s32 a, s32 b, s32 c, s32 d) {
         y = t->func_ov000_020b9cc4(y, ((Unk020bbbdcD *) c)->mUnk_04, d);
     }
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) == 0 || t->mUnk_470 < 0x100) {
-        y = func_ov000_020b9900((u8 *) a, y, d);
+        y = func_ov000_020ba1b4((u8 *) a, y, d);
     }
     data_ov000_020caf20[d].mUnk_00 = y;
 }
