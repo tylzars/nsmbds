@@ -45,7 +45,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     return r;
 }
 
-s32 func_02070550(void (*a)(void *), u32 b) {
+s32 func_02070550(void (*a)(void*), u32 b) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -143,7 +143,7 @@ s32 func_020703bc(void *a) {
     return 0;
 }
 
-u32 func_02070344(void) {
+s32 func_02070344(void) {
     Unk0206f9e4 *w;
 
     w = func_0206fa5c();
@@ -158,7 +158,7 @@ u32 func_02070344(void) {
     return (w->mUnk_04->mUnk_3c + 31) & ~31;
 }
 
-u32 func_0207025c(void) {
+s32 func_0207025c(void) {
     Unk0206f9e4 *w;
     s32 f;
     u32 n;

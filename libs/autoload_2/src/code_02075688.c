@@ -32,7 +32,7 @@ extern s32 func_0207e344(s32 a, s32 b);
 extern void func_02078124(void *a, void *b, u16 c);
 extern s32 func_02078470(void);
 extern s32 func_0207845c(void);
-extern s32 func_020783fc(void);
+extern u8 func_020783fc(void);
 extern void func_02077fb8(s32 a, s32 b, s32 c);
 extern s32 func_020783dc(void);
 extern void func_0207825c(void *a, void *b, void *c);

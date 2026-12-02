@@ -24,7 +24,7 @@ extern s32 data_02094294;
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 
-void func_02063f88(u32 a, u32 b, u32 c) {
+void func_02063f88(s32 a, u32 b, s32 c) {
     u32 m;
     Unk02063b4c *d;
     d = (Unk02063b4c *) (&data_027e0088[a]);

@@ -56,7 +56,7 @@ extern void func_02075dd0(u32 a);
 extern void func_02075688(u32 a, void *b);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_020045ec(void);
-extern void func_02070550(WirelessMessageCallback a, u32 b);
+extern s32 func_02070550(void (*a)(void*), u32 b);
 extern void func_0207a3c0(void (*a)(void));
 extern void func_0207a13c(void);
 extern void func_02078f50(WirelessMessage *a);
@@ -146,7 +146,7 @@ u32 func_02078c80(u32 a, u32 b, u32 c) {
     return (s32) (0x14a + (a + 38) * 4 + c * (((b + 32) << 2) + 0x70)) < 0x15e0;
 }
 
-u32 func_02078bdc(u32 a, u16 b) {
+u32 func_02078bdc(s32 a, s32 b) {
     u32 c;
 
     c = OS_DisableInterrupts();
@@ -287,7 +287,7 @@ void func_020785e8(u32 a) {
     s32 c;
     u16 e;
     u32 f;
-    func_02070550(func_020798c4, a);
+    func_02070550((void (*)(void*)) (func_020798c4), a);
     if (a == 0) {
         return;
     }
@@ -359,11 +359,11 @@ u32 func_02078484(u32 a, u16 b, u16 c) {
     return 1;
 }
 
-u32 func_02078470(void) {
+s32 func_02078470(void) {
     return data_02098048->mUnk_008;
 }
 
-u16 func_0207845c(void) {
+s32 func_0207845c(void) {
     return data_02098048->mUnk_00c;
 }
 
@@ -375,7 +375,7 @@ u8 func_020783fc(void) {
            (a->mUnk_016 != 0 ? 8 : 0);
 }
 
-u32 func_020783dc(void) {
+s32 func_020783dc(void) {
     return data_02098048->mUnk_50d == 1;
 }
 
@@ -396,7 +396,7 @@ void func_02078384(u16 a, s32 b) {
     data_02098048->mUnk_51c(0xff, &c);
 }
 
-void func_02078374(Unk02077340G *a) {
+void func_02078374(void*a) {
     data_02097edc = a;
 }
 
@@ -511,7 +511,7 @@ void func_02078060(void) {
     data_02097ee8.mUnk_11 = 0;
 }
 
-void func_02077fb8(u32 a, u32 b, u32 c) {
+void func_02077fb8(s32 a, s32 b, s32 c) {
     while (1) {
         switch (data_02097ee8.mUnk_0c) {
             case 0:
@@ -682,7 +682,7 @@ void func_02077a34(void) {
     data_02097edc->mUnk_0c = 1;
 }
 
-u32 func_0207796c(u32 a, u16 b, Unk02077768 *c) {
+u32 func_0207796c(u32 a, u16 b, void*c) {
     s32 d;
     Unk02097ed8 *e;
     if (func_02077944(c) == 0) {

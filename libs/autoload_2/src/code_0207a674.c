@@ -32,10 +32,10 @@ extern u16 WM_GetAllowedChannel(void);
 extern s32 func_02070ccc(void *a, s32 b, void *c, u16 d, s32 e, s32 f, s32 g);
 extern s32 func_02070f78(void *a, void *b, u16 c, void *d, u16 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_020774e4(void *a, s32 b);
-extern void func_0207796c(void *a, u16 b, void *c);
+extern u32 func_0207796c(u32 a, u16 b, void*c);
 extern void func_02077a34(void);
-extern void func_02078358(void *a, void *b);
-extern void func_02078374(void *a);
+extern void func_02078358(u32 a, u32 b);
+extern void func_02078374(void*a);
 
 void func_0207a674(Unk0207a674 *a) {
     Unk0207a674Q *q;
@@ -86,7 +86,7 @@ void func_0207a674(Unk0207a674 *a) {
     func_020651b8();
 }
 
-s32 func_0207a78c(u32 a, void *b) {
+s32 func_0207a78c(u32 a, void*b) {
     u32 e;
     Unk0207af04 *p;
 
@@ -104,7 +104,7 @@ s32 func_0207a78c(u32 a, void *b) {
     return 1;
 }
 
-s32 func_0207a7f8(u32 a, void *b) {
+s32 func_0207a7f8(u32 a, void*b) {
     u32 e;
     Unk0207af04 *p;
 
@@ -479,7 +479,7 @@ void func_0207b298(Unk0207b298 *a) {
     case 5:
         if (a->mUnk_3c == data_02098088->mUnk_05e4) {
             DC_InvalidateRange(&data_02098088->mUnk_04c0, 0xc0);
-            func_0207796c(func_0207b124, a->mUnk_12, &data_02098088->mUnk_04c0);
+            func_0207796c((u32) (func_0207b124), a->mUnk_12, &data_02098088->mUnk_04c0);
             func_020774e4(func_0207b124, 1);
         }
     case 4:
@@ -526,7 +526,7 @@ void func_0207b37c(void) {
     }
 }
 
-void func_0207b474(void *a, u32 b) {
+void func_0207b474(void*a, u32 b) {
     data_02098088->mUnk_05dc = a;
     data_02098088->mUnk_05e4 = b;
     data_02098088->mUnk_0584 = 0;
@@ -547,7 +547,7 @@ void func_0207b4e8(s32 a, void *b) {
     }
 }
 
-void func_0207b548(void *a) {
+void func_0207b548(void*a) {
     u32 e = OS_DisableInterrupts();
 
     data_02098088->mUnk_05e0 = a;
@@ -619,7 +619,7 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
     MI_CpuCopy8(b, data_02098088->mUnk_05c4, 22);
     func_02078374(data_02098088->mUnk_05e8);
     func_02077a34();
-    func_02078358(func_0207b190, func_0207b174);
+    func_02078358((u32) (func_0207b190), (u32) (func_0207b174));
 }
 
 void func_0207b798(void) {
@@ -760,7 +760,7 @@ void func_0207bb24(Unk0207b298 *a) {
 
 void func_0207bbb8(void) {
     Unk0207b1ec m;
-    s32 r = func_02070550((void (*)(void *))func_0207bb24, 0);
+    s32 r = func_02070550((void (*)(void*)) ((void (*)(void *))func_0207bb24), 0);
     Unk0207c1e4 *p;
 
     if (r == 2) {

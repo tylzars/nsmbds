@@ -38,7 +38,7 @@ void func_020750c0(void *a) {
     }
 }
 
-s32 func_0207507c(u8 a, s32 b) {
+s32 func_0207507c(u32 a, s32 b) {
     Unk02074b6cM m;
     m.mUnk_00 = a;
     func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);

@@ -27,7 +27,7 @@ void func_02063e34(void);
 void GX_SendFifo48B(const void *a, void *b);
 s32 func_02063ed8(void);
 void func_02063f54(void);
-void func_02063f88(u32 a, u32 b, u32 c);
+void func_02063f88(s32 a, u32 b, s32 c);
 
 #ifdef __cplusplus
 }

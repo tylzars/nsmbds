@@ -8,16 +8,16 @@
 
 extern void func_020045ec(void);
 
-extern s32 func_0207472c(u16 a);
+extern s32 func_0207472c(s32 a);
 extern void func_020744c4(s32 a);
 extern void func_02047e94(void);
-extern u32 func_02073ce0(void *a, u16 b);
-extern u32 func_02073c48(void *a, u16 b);
-extern void func_020742d4(u16 a);
+extern u32 func_02073ce0(u8*a, s32 b);
+extern u32 func_02073c48(u8*a, s32 b);
+extern s32 func_020742d4(u16 a);
 extern void func_02073c80(u32 a, u16 b);
-extern void func_02073bf8(u32 a, u16 b);
+extern void func_02073bf8(u8*a, s32 b);
 extern void func_02074588(void *a, u32 b, void *c, void *d, s32 e, s32 f);
-extern void func_02074680(u32 a, u32 b);
+extern s32 func_02074680(s32 a, s32 b);
 
 extern Unk0208b7c4 *data_0208b7c4;
 extern u8 data_0208025c;
@@ -340,7 +340,7 @@ void func_02048c50(Unk02048c50 *a) {
             h->mUnk_3558 = h->mUnk_3558 | (1 << a->mUnk_12);
             func_02073c80(x, y);
         } else {
-            func_02073bf8(x, y);
+            func_02073bf8((u8*) (x), y);
         }
         break;
     case 25:

@@ -19,16 +19,16 @@ extern void func_0205ea1c(u32 a, void *b);
 extern void *func_0205ea38(u32 a);
 extern s32 func_0205ea60(u32 a, void *b, u32 c, s32 d);
 extern s32 func_0205ead8(u32 a);
-extern void *func_0205eb00(u32 a);
-extern void *func_0205eb64(u32 a);
-extern void *func_0205ebc8(u32 a);
-extern void *func_0205ec2c(u32 a);
-extern void *func_0205ec90(u32 a);
-extern void *func_0205ecf4(u32 a);
-extern void *func_0205ed58(void);
+extern void*func_0205eb00(s32 a);
+extern void*func_0205eb64(s32 a);
+extern void*func_0205ebc8(s32 a);
+extern void*func_0205ec2c(s32 a);
+extern void*func_0205ec90(s32 a);
+extern void*func_0205ecf4(s32 a);
+extern void*func_0205ed58(void);
 extern void *func_0205f320(void *a, s32 b, void (*c)(void *a, s32 b, void *c, u32 d), void *d, void *e);
-extern s32 func_0205f4e4(void *a, void *b, u32 c, u32 d, void *e);
-extern void func_0205f6d8(void *a, s32 b, void *c, u32 d);
+extern s32 func_0205f4e4(SNDWaveArc*a, SNDBankData*b, u32 c, u32 d, void*e);
+extern void func_0205f6d8(void*a, s32 b, void*c, u32 d);
 extern void func_0205f6f8(void *a, s32 b, void *c, u32 d);
 extern void func_0205f730(void *a, s32 b, void *c, u32 d);
 extern void func_0205f768(void *a, s32 b, void *c, u32 d);
@@ -213,7 +213,7 @@ s32 func_0205fffc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g,
     return 1;
 }
 
-s32 func_0205ffdc(u32 a, void *b) {
+s32 func_0205ffdc(s32 a, void*b) {
     return func_0205fe80(a, b) == 0;
 }
 
@@ -349,7 +349,7 @@ s32 func_0205fc38(u32 a, u32 b, void *c, s32 d, void **e) {
             return rc;
         }
         if ((m->mUnk_03 & 1) && f != 0) {
-            if (func_0205f4e4(w, r, i, m->mUnk_00, c) == 0) {
+            if (func_0205f4e4(w, r, i, (u32) (m->mUnk_00), c) == 0) {
                 return 9;
             }
         }

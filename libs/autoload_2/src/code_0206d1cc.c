@@ -133,7 +133,7 @@ u32 func_0206d2c4(u32 a, u16 *b, PMCallback c, void *d) {
     return 0;
 }
 
-u32 func_0206d288(u32 a, u16 *b) {
+u32 func_0206d288(u16 a, u16*b) {
     u32 r;
     u32 c;
 
@@ -156,7 +156,7 @@ u32 func_0206d208(u32 a, u32 b, PMCallback c, void *d) {
     return 0;
 }
 
-u32 func_0206d1cc(u32 a, u32 b) {
+u32 func_0206d1cc(u16 a, u16 b) {
     u32 r;
     u32 c;
 

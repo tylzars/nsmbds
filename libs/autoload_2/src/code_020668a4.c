@@ -15,7 +15,7 @@ void func_0206692c(void) {
 }
 
 // non-matching: a in r4, b in r8, s in r7, m in r6 and the 1 in r5, not a in r5, b in sl, s in r8, m in r9 and the 1 in r7; pop {r4, r5, r6, r7, r8, r9, sl, pc}, not pop {r4, r5, r6, r7, r8, r9, sl, lr} then bx lr; size 0x84 vs 0x88
-void func_020668a4(u32 a, u32 b) {
+void func_020668a4(u16 a, u16 b) {
     u32 s = OS_DisableInterrupts();
     u32 m = a & data_020945dc & 0x1ff;
     s32 i;

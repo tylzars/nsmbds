@@ -20,9 +20,9 @@ typedef struct Unk0206d2c4 {
     /* 04 */ u16 *mUnk_04;
 } Unk0206d2c4;
 
-u32 func_0206d1cc(u32 a, u32 b);
+u32 func_0206d1cc(u16 a, u16 b);
 u32 func_0206d208(u32 a, u32 b, PMCallback c, void *d);
-u32 func_0206d288(u32 a, u16 *b);
+u32 func_0206d288(u16 a, u16*b);
 u32 func_0206d2c4(u32 a, u16 *b, PMCallback c, void *d);
 u32 PM_SendUtilityCommandAsync(u32 a, PMCallback b, void *c);
 s32 func_0206d3b0(u32 a, u32 b);

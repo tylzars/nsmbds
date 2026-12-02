@@ -24,14 +24,13 @@ void SND_SetOutputSelector(int left, int right, int channel1, int channel3);
 void SND_InvalidateWaveData(const void *start, const void *end);
 void SND_InvalidateBankData(const void *start, const void *end);
 void SND_InvalidateSeqData(const void *start, const void *end);
-void SND_SetupChannelPcm(int chNo, int format, const void *dataaddr, int loop, int loopStart, int loopLen, u32 volume,
-                         int shift, int timer, int pan);
+void SND_SetupChannelPcm(s32 chNo, s32 format, const void*dataaddr, s32 loop, s32 loopStart, s32 loopLen, s32 volume, s32 shift, s32 timer, s32 pan);
 void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 void SND_UnlockChannel(u32 chBitMask, u32 flags);
 void SND_LockChannel(u32 chBitMask, u32 flags);
 void SND_SetTrackMuteEx(int playerNo, u32 trackBitMask, int mute);
 void SND_SetupAlarm(int alarmNo, u32 tick, u32 period, SNDAlarmHandler handler, void *arg);
-void SND_SetupCapture(int capture, int format, void *buffer, u32 length, u32 loopFlag, u32 in, u32 out);
+void SND_SetupCapture(s32 capture, s32 format, void*buffer, s32 length, s32 loopFlag, s32 in, s32 out);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_SetTrackAllocatableChannel(int playerNo, u32 trackBitMask, u32 chBitMask);

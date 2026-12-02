@@ -48,12 +48,12 @@ typedef struct Unk02070658 {
 } Unk02070658;
 
 Unk02070158E *func_02070158(Unk02070158 *a, u32 b);
-u32 func_0207025c(void);
-u32 func_02070344(void);
+s32 func_0207025c(void);
+s32 func_02070344(void);
 s32 func_020703bc(void *a);
 s32 func_02070424(u16 a, void (*b)(void *), void *c);
 s32 func_02070504(s32 a);
-s32 func_02070550(void (*a)(void *), u32 b);
+s32 func_02070550(void (*a)(void*), u32 b);
 s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e);
 
 #ifdef __cplusplus

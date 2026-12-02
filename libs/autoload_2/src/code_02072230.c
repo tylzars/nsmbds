@@ -1,15 +1,15 @@
 #include "code_02072230.h"
 #include "code_02066e98.h"
 
-extern u32 func_020748d4(void);
+extern void func_020748d4(void);
 extern u32 func_020748fc(void);
-extern u32 func_020748a0(void);
-extern u32 func_020748b0(void);
-extern s32 func_02073afc(void *a, u16 b, u8 c, u32 d, u32 e);
+extern s16 func_020748a0(void);
+extern s16 func_020748b0(void);
+extern s32 func_02073afc(u8*a, s32 b, u8 c, u32 d, u32 e);
 extern void func_02073368(void *a, u32 b, void *c, u32 d);
-extern s32 func_020739c0(void *a, u16 b, u8 c, u32 d, u32 e);
-extern s32 func_02073864(void *a, u16 b, u8 c, u32 d, u32 e);
-extern s32 func_02073604(void *a, u16 b, u8 c, u32 *d, u8 e);
+extern s32 func_020739c0(u8*a, s32 b, u8 c, u32 d, u32 e);
+extern s32 func_02073864(u8*a, s32 b, u8 c, u32 d, u32 e);
+extern s32 func_02073604(u8*a, s32 b, u8 c, const void*d, u8 e);
 
 s32 func_02072230(Unk02072230 *a, void *b) {
     s32 r;

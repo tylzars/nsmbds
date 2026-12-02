@@ -14,7 +14,7 @@ extern void func_0206df7c(u16 a);
 extern void func_02064050(u16 a);
 extern s32 func_0206e658(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern s32 func_0206e920(void);
-extern s32 func_0206e4fc(void *a);
+extern s32 func_0206e4fc(s32 a);
 extern u64 func_01ffa9a0(void);
 extern void func_02066544(void);
 extern u64 _ll_udiv(u64 a, u64 b);
@@ -408,7 +408,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
         return 1;
     }
     func_0206df8c((u16) r5);
-    if (func_0206e4fc(a) == 0) {
+    if (func_0206e4fc((s32) (a)) == 0) {
         func_0206df7c((u16) r5);
         func_02064050((u16) r5);
         return 1;

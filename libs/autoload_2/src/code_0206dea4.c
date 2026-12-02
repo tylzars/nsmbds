@@ -9,11 +9,11 @@ void func_0206df9c(u32 a) {
     func_0206e184(a, 1);
 }
 
-void func_0206df8c(u32 a) {
+void func_0206df8c(u16 a) {
     CARDi_LockResource(a, 2);
 }
 
-void func_0206df7c(u32 a) {
+void func_0206df7c(u16 a) {
     func_0206e184(a, 2);
 }
 

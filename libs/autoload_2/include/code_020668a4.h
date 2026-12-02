@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020668a4(u32 a, u32 b);
+void func_020668a4(u16 a, u16 b);
 void func_0206692c(void);
 
 #ifdef __cplusplus

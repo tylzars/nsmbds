@@ -14,12 +14,12 @@ extern Unk0208c0c0 data_0208c0c0[4];
 extern Unk0208e7e0 data_0208e7e0[4];
 
 extern u64 func_01ffa9a0(void);
-extern s32 func_0207b058(void);
-extern s32 func_0207af04(void *a);
-extern s32 func_0207b5c4(void);
+extern void func_0207b058(void);
+extern s32 func_0207af04(u32 a);
+extern void func_0207b5c4(void);
 extern void func_02044a50(void *a);
-extern s32 func_0207a78c(s32 a, Unk0208c0c0 *b);
-extern s32 func_0207a7f8(s32 a, Unk0208e7e0 *b);
+extern s32 func_0207a78c(u32 a, void*b);
+extern s32 func_0207a7f8(u32 a, void*b);
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;
@@ -108,7 +108,7 @@ BOOL func_02046240(void *a) {
             return 0;
         }
     }
-    if (func_0207af04(a)) {
+    if (func_0207af04((u32) (a))) {
         return 1;
     }
     func_020462e8();

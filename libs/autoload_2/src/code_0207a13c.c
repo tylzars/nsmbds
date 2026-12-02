@@ -36,7 +36,7 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
     OS_RestoreInterrupts(c);
 }
 
-u32 func_0207a5d0(void) {
+s32 func_0207a5d0(void) {
     return data_02098080 != 0;
 }
 

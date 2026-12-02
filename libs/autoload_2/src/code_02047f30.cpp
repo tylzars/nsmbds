@@ -14,21 +14,21 @@ extern s32 data_0208b7ec;
 extern s32 data_0208b80c;
 extern u8 data_0208025c[];
 
-extern u32 func_0207e344(u32 a, u32 b);
+extern s32 func_0207e344(s32 a, s32 b);
 extern void func_020045ec(void);
 extern void func_02047cac(void);
 extern void func_02047cf0(void);
 extern void func_02048dfc(void);
 extern void func_02065d0c(void);
 extern void func_02073d18(void);
-extern void func_02073ddc(void *a);
-extern void func_02073ea4(s32 a, s32 b, void *c);
-extern void func_02074450(s32 a, s32 b, void *c, void *d);
-extern void func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, void *f);
-extern void func_02074498(s32 a, void *b);
+extern void func_02073ddc(u32 a);
+extern void func_02073ea4(s32 a, s32 b, u32 c);
+extern s32 func_02074450(s32 a, s32 b, void*c, u32 d);
+extern s32 func_020743f8(s32 a, s32 b, void*c, s32 d, void*e, u32 f);
+extern s32 func_02074498(s32 a, u32 b);
 extern void func_02074588(void *a, s32 b, void *c, void *d, s32 e, s32 f);
-extern void func_02074764(u16 a);
-extern u32 func_0207472c(u16 a);
+extern void func_02074764(u32 a);
+extern s32 func_0207472c(s32 a);
 
 static inline void func_02047f30_inline(void *a) {
     if (a) {
@@ -85,7 +85,7 @@ void func_020484b0(Unk020484b0 *a) {
         c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
         data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
         if (data_0208b7c4->mUnk_20 == 0) {
-            func_02074450(1, 0, d, func_020484b0);
+            func_02074450(1, 0, d, (u32) (func_020484b0));
             return;
         }
         if (data_0208b7c4->mUnk_1c == 0) {
@@ -103,7 +103,7 @@ void func_020484b0(Unk020484b0 *a) {
         data_0208b7c4->mUnk_20 = f;
         func_020487c0(d, data_0208b7c4->mUnk_24);
         d->mUnk_040[b] = data_0208b7c4->mUnk_20;
-        func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, func_020484b0);
+        func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, (u32) (func_020484b0));
         return;
     case 4:
         if (a->mUnk_08 != 0) {
@@ -131,12 +131,12 @@ void func_020484b0(Unk020484b0 *a) {
         switch (i->mUnk_00) {
         case 1:
             if (i->mUnk_0c == 0) {
-                func_02074498(1, func_020484b0);
+                func_02074498(1, (u32) (func_020484b0));
                 return;
             }
             d->mUnk_b0c = i->mUnk_04;
             d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
-            func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080, func_020484b0);
+            func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080, (u32) (func_020484b0));
             return;
         case 3:
             g = c->mUnk_1c;
@@ -231,7 +231,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_356c = i->mUnk_28;
         DC_FlushRange(j, 0x3570);
         func_02065d0c();
-        func_02073ea4(i->mUnk_28, i->mUnk_2c, func_02048890);
+        func_02073ea4(i->mUnk_28, i->mUnk_2c, (u32) (func_02048890));
         func_020496c0((FSFile *)f, g);
         l = j->mUnk_3540;
         j->mUnk_3540 = l->mUnk_000;
@@ -278,7 +278,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         g->mUnk_b0c = 0;
         DC_FlushRange(g, 0xb10);
         func_02065d0c();
-        func_02073ddc(func_020484b0);
+        func_02073ddc((u32) (func_020484b0));
         f->mUnk_0c = 1;
         return;
     }
@@ -295,7 +295,7 @@ void func_020480a4(void) {
         b = (Unk02048120 *) a->mUnk_440;
         func_020703bc(b->mUnk_340);
         func_02074764(b->mUnk_4c8);
-        func_02074498(1, func_020484b0);
+        func_02074498(1, (u32) (func_020484b0));
     } else {
         a->mUnk_0c = 2;
         if (data_0208b7c4->mUnk_10 != 0) {

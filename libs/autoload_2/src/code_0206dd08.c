@@ -9,7 +9,7 @@ extern u16 data_02096238;
 extern BOOL RTCi_ReadRawTimeAsync(void);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void func_0206d788(u32 a, u32 b, s32 c);
+extern void func_0206d788(s32 a, u32 b, s32 c);
 
 void func_0206ddc8(void) {
     s32 a;

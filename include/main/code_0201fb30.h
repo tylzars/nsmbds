@@ -70,7 +70,7 @@ void func_ov010_020f9f50(void);
 void func_ov010_020f9ee0(void);
 void func_ov010_020f9ea4(void);
 void func_ov000_020bf150(s32 a);
-u32 func_0207e344(u32 a, u32 b);
+s32 func_0207e344(s32 a, s32 b);
 }
 
 void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b);

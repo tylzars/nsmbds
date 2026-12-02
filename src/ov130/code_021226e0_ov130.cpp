@@ -292,7 +292,7 @@ BOOL func_ov130_02122d50(void) {
     return func_ov130_021234fc(30, 0x6777);
 }
 
-u16 func_ov130_02122d78(void) {
+s32 func_ov130_02122d78(void) {
     return func_0205dd20(1);
 }
 

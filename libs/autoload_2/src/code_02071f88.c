@@ -4,7 +4,7 @@
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 func_0206fa6c(void *a, u32 b);
 
-s32 func_02071f88(void (*a)(void *), u16 b, u16 c, u16 d, u16 e) {
+s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e) {
     Unk02071f88 m;
     s32 r;
 

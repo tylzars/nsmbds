@@ -432,7 +432,7 @@ BOOL func_0204b0e4(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = func_02070550((void (*)(void *))func_0204b0b4, 0);
+    r = func_02070550((void (*)(void*)) ((void (*)(void *))func_0204b0b4), 0);
     if (r == 2) {
         return 1;
     }

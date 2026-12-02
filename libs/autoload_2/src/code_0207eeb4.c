@@ -3,7 +3,7 @@
 #include "code_0207f730.h"
 #include "code_0207fcd4.h"
 
-extern u32 func_0207e344(u32 a, u32 b);
+extern s32 func_0207e344(s32 a, s32 b);
 
 static inline u8 *func_0207eeb4_inline(u8 *p, u32 *v) {
     *v = p[0] | p[1] << 8 | p[2] << 16 | p[3] << 24;

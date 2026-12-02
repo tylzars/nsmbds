@@ -6,7 +6,7 @@ extern SNDCommand *data_02094610;
 extern u32 data_02094614;
 extern u32 data_02094630;
 
-u32 func_02067db4(void) {
+s32 func_02067db4(void) {
     u32 r;
     u32 s = OS_DisableInterrupts();
 

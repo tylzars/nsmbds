@@ -25,7 +25,7 @@ extern s32 func_0204e3f8(void);
 extern void func_0204dcb4(s32 a, s32 b);
 extern void func_02060244(Unk0204e924B *a, s32 b);
 extern void func_0205d1e8(void);
-extern s32 func_0205ffdc(s32 a, void *b);
+extern s32 func_0205ffdc(s32 a, void*b);
 extern s32 func_0205ffa8(s32 a);
 extern void func_0205e878(s32 a);
 extern void func_02060bec(s32 a, s32 b, s32 c);

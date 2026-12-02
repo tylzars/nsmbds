@@ -21,7 +21,7 @@ extern u16 data_020945d4;
 extern u16 data_020945d8;
 
 extern void func_020045ec(void);
-extern void func_02063f88(s32 a, void (*b)(void), s32 c);
+extern void func_02063f88(s32 a, u32 b, s32 c);
 extern void func_01ffda6c(void);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
@@ -116,5 +116,5 @@ void func_020664bc(void) {
         reg_OS_TM0CNT_H = 0xc1;
         data_020945a8 = 0;
     }
-    func_02063f88(0, func_020664bc, 0);
+    func_02063f88(0, (u32) (func_020664bc), 0);
 }

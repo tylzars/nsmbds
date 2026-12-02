@@ -265,7 +265,7 @@ void func_0204bd2c(Unk0204baf0 *a) {
         if (data_0208b7e0 == 0 || data_0208b7e0() != 0) {
             data_0208b7ac |= b;
         } else {
-            c = func_02070550(0, a->mUnk_10);
+            c = func_02070550((void (*)(void*)) (0), a->mUnk_10);
             if (c != 2) {
                 func_0204c078(c);
                 func_0204c09c(9);

@@ -63,14 +63,14 @@ extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern void SND_StartTimer(u32 a, u32 b, u32 c, u32 d);
 extern u32 SND_FlushCommand(u32 a);
 extern void SND_WaitForCommandProc(u32 a);
-extern s32 func_02068534(s32 a);
+extern u16 func_02068534(s32 a);
 extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_0205d304(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 func_0207e344(s32 a, s32 b);
-extern void SND_SetupChannelPcm(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
+extern void SND_SetupChannelPcm(s32 a, s32 b, const void*c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
+extern void SND_SetupCapture(s32 a, s32 b, void*c, s32 d, s32 e, s32 f, s32 g);
 
 void func_0205d4b0(Unk0205d4b0 *a) {
     Unk0205d4b0H *h = a->mUnk_00;

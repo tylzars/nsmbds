@@ -22,12 +22,12 @@ extern BOOL func_0204b1a8(void);
 extern void func_02065d0c(void);
 extern s32 func_02070504(void *a);
 extern s32 func_02071880(void *a, s32 b, void *c);
-extern s32 func_02071f88(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(s32 a);
 extern s32 func_020788a4(s32 a);
-extern void func_02078bdc(s32 a, s32 b);
+extern u32 func_02078bdc(s32 a, s32 b);
 extern s32 func_02078cf0(void *a, void *b, s32 c, s32 d, s32 e);
 
 extern u16 data_0208b838[7];
@@ -86,7 +86,7 @@ void func_0204ad88(Unk0204a1ccE *a) {
 }
 
 s32 func_0204ad60(s32 a, s32 b) {
-    return func_02071f88(a, 3, 17, b, 30);
+    return func_02071f88((void (*)(void*)) (a), 3, 17, b, 30);
 }
 
 u16 func_0204ad28(void) {
