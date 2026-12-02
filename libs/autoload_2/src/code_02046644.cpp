@@ -165,7 +165,7 @@ u32 func_020468c4(u32 a) {
     data_0208b820 = 0;
     switch (func_02049d94()) {
     case 1:
-        func_0204a5e8((void **) data_0208b81c, data_020851f8);
+        func_0204a5e8((const u8 **) data_0208b81c, data_020851f8);
         break;
     case 2:
         data_0208b820 = 1;
@@ -422,7 +422,7 @@ Unk0208c0c0 *func_02047194(void) {
     return data_0208c0c0;
 }
 
-u32 func_020471a0(void *a, void *b) {
+u32 func_020471a0(void *a, u8 *b) {
     u64 t;
 
     if (data_0208b7dc != 0) {
@@ -444,7 +444,7 @@ u32 func_020471a0(void *a, void *b) {
             }
         } while (func_0204afcc() != 1);
     }
-    if (func_0204b978((void *) func_020472a8, b, 0) != 0) {
+    if (func_0204b978((void (*)(void *)) func_020472a8, (u16 *) b, 0) != 0) {
         return 1;
     }
     func_02046ca4();

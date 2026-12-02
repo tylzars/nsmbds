@@ -169,7 +169,7 @@ void func_020496c0(FSFile *a, s32 b) {
         }
     }
     intr = OS_DisableInterrupts();
-    buf = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, total, 0);
+    buf = (u32 *) data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, total, 0);
     OS_RestoreInterrupts(intr);
     *buf = o;
     t = buf + 1;
@@ -184,12 +184,12 @@ void func_020496c0(FSFile *a, s32 b) {
 
     if (d) {
         s32 k;
-        enum { K0 } l;
+        enum Unk020496c0Enum { K0 } l;
         m = s + h->mUnk_48;
         k = 2;
         r = *((u32 *volatile *) (&q[0]));
         t = r + 1;
-        l = *q[0] >> 3;
+        l = (Unk020496c0Enum) (*q[0] >> 3);
         for (; k < 4; k++) {
             p = q[k];
             n = 0;
@@ -201,7 +201,7 @@ void func_020496c0(FSFile *a, s32 b) {
                 t[l * 2] += s;
                 (t + 1)[l * 2] += s;
                 w[n].mUnk_18 = l;
-                l++;
+                l = (Unk020496c0Enum) (l + 1);
                 e += 8;
             }
         }

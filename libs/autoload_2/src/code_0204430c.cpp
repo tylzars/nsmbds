@@ -1,4 +1,5 @@
 #include "code_0204430c.h"
+#include "code_02044cc8.h"
 #include "code_01ffbcac.h"
 #include "code_02056714.h"
 #include "code_0206c0c4.h"
@@ -6,6 +7,8 @@
 #include "code_0206b7b8.h"
 #include "code_0206be58.h"
 #include "code_01ffa438.h"
+
+extern "C" {
 
 extern void *(*data_0208b690)(u16);
 extern u32 data_0208b694;
@@ -24,14 +27,8 @@ void func_01ffbc74(MtxFx43 *a, s32 b, s32 c);
 void func_01ffbc54(MtxFx43 *a, s32 b, s32 c);
 u32 func_0206be58(void);
 void func_0206c170(void);
-typedef struct Unk02044cc8 Unk02044cc8;
-void func_02044d94(Unk02044cc8 *a, void *b);
-void *func_02045040(Unk02044cc8 *a, u32 b, s32 c);
-void *func_02045338(s32 a, Unk02044cc8 *b);
-u32 func_02044e20(Unk02044cc8 *a, s32 b, s32 c);
-void func_020451f8(Unk02044cc8 *a);
-void func_020451dc(Unk02044cc8 *a);
-void func_02044cc8(void);
+
+}
 
 s32 func_02044cb8(s32 a, s32 b) {
     return func_02055e18((NNSFndList *)b);
@@ -41,12 +38,11 @@ s32 func_02044cb0(void) {
     return -1;
 }
 
-// non-matching: ldr r1, [r5] before mov r0, r5 and ldr r2, [r1, #68], not mov r0, r5 then ldr r2, [r0] then mov r1, r4 then ldr r2, [r2, #68]; 4 words differ
 s32 func_02044c70(Unk02044ba0 *a, s32 b) {
     s32 c;
 
     func_020451f8((Unk02044cc8 *)a);
-    c = a->mUnk_00->mUnk_44(a, b);
+    c = a->func_v17(b);
     func_020451dc((Unk02044cc8 *)a);
     return c;
 }
@@ -67,12 +63,11 @@ s32 func_02044c40(void) {
     return 0;
 }
 
-// non-matching: ldr r1, [r5] before mov r0, r5, not mov r0, r5 then ldr r1, [r0]; 2 words differ
 s32 func_02044bf4(Unk02044ba0 *a) {
     s32 b;
 
     func_020451f8((Unk02044cc8 *)a);
-    b = a->mUnk_00->mUnk_4c(a);
+    b = a->func_v19();
     if (b == 0 && (a->mUnk_10 & 0x4000)) {
         func_020045ec();
     }
@@ -137,7 +132,7 @@ void func_02044b20(s32 a, void *b) {
 }
 
 void func_02044b14(u32 a) {
-    func_02044cc8();
+    ((void (*)(void)) func_02044cc8)();
 }
 
 void *func_02044af8(s32 a, void *b, u32 c) {

@@ -341,7 +341,7 @@ void func_0204a640(s32 a, s32 b) {
     func_02049da4(1);
 }
 
-void func_0204a5e8(void **a, s32 b) {
+void func_0204a5e8(const u8 **a, s32 b) {
     func_02049da4(2);
     if (func_020788a4(b) != 0) {
         func_02049da4(7);
@@ -353,7 +353,7 @@ void func_0204a5e8(void **a, s32 b) {
     func_020045ec();
 }
 
-BOOL func_0204a500(void **a) {
+BOOL func_0204a500(const u8 **a) {
     FSFile f;
     FSFile *h;
     BOOL r = 0;

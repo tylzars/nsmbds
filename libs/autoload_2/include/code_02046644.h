@@ -35,7 +35,7 @@ u32 func_02046ecc(void *a);
 u32 func_02046f9c(void);
 u32 func_02046fdc(u32 a);
 Unk0208c0c0 *func_02047194(void);
-u32 func_020471a0(void *a, void *b);
+u32 func_020471a0(void *a, u8 *b);
 
 u16 func_0204afdc(void);
 u16 func_0204a76c(void);

@@ -63,7 +63,7 @@ BOOL func_0204b6dc(void);
 BOOL func_0204b710(void);
 void func_0204b748(Unk0204ae54 *m);
 BOOL func_0204b898(void);
-BOOL func_0204b978(void *a, u16 *b, u16 c);
+BOOL func_0204b978(void (*a)(void *), u16 *b, u16 c);
 void func_0204b9fc(void);
 void func_0204ba10(Unk0204ae54 *m);
 BOOL func_0204ba40(void);

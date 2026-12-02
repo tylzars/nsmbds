@@ -23,23 +23,35 @@ typedef struct Unk02044444 {
     /* 06 */ u16 mUnk_06;
 } Unk02044444;
 
-struct Unk02044ba0;
+class Unk02044ba0 {
+public:
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual void func_v6();
+    virtual void func_v7();
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
+    virtual void func_v11();
+    virtual void func_v12();
+    virtual void func_v13();
+    virtual void func_v14();
+    virtual void func_v15();
+    virtual void func_v16();
+    virtual s32 func_v17(s32 a);
+    virtual void func_v18();
+    virtual s32 func_v19();
 
-typedef struct Unk02044bf4 {
-    /* 00 */ u8 mUnk_00[0x44];
-    /* 44 */ s32 (*mUnk_44)(struct Unk02044ba0 *, s32);
-    /* 48 */ u8 mUnk_48[4];
-    /* 4c */ s32 (*mUnk_4c)(struct Unk02044ba0 *);
-} Unk02044bf4;
-
-typedef struct Unk02044ba0 {
-    /* 00 */ Unk02044bf4 *mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ NNSFndHeapHandle mUnk_14;
-} Unk02044ba0;
+};
 
 s32 func_02044cb8(s32 a, s32 b);
 s32 func_02044cb0(void);

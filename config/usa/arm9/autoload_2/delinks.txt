@@ -12,15 +12,15 @@ src/autoload_2/code_02043fe0.cpp:
     .text       start:0x02043fe0 end:0x020442dc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020442dc.c:
+libs/autoload_2/src/code_020442dc.cpp:
     .text       start:0x020442dc end:0x0204430c
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204430c.c:
+libs/autoload_2/src/code_0204430c.cpp:
     .text       start:0x0204430c end:0x02044cc8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02044cc8.c:
+libs/autoload_2/src/code_02044cc8.cpp:
     .text       start:0x02044cc8 end:0x02045760
 
 // provisional: file name and boundaries
@@ -28,39 +28,39 @@ src/autoload_2/code_02045760.cpp:
     .text       start:0x02045760 end:0x02046080
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02046080.c:
+libs/autoload_2/src/code_02046080.cpp:
     .text       start:0x02046080 end:0x02046644
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02046644.c:
+libs/autoload_2/src/code_02046644.cpp:
     .text       start:0x02046644 end:0x020472a8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020472a8.c:
+libs/autoload_2/src/code_020472a8.cpp:
     .text       start:0x020472a8 end:0x02047f30
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02047f30.c:
+libs/autoload_2/src/code_02047f30.cpp:
     .text       start:0x02047f30 end:0x02048890
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_02048890.c:
+libs/autoload_2/src/code_02048890.cpp:
     .text       start:0x02048890 end:0x020494f8
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_020494f8.c:
+libs/autoload_2/src/code_020494f8.cpp:
     .text       start:0x020494f8 end:0x0204a1cc
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204a1cc.c:
+libs/autoload_2/src/code_0204a1cc.cpp:
     .text       start:0x0204a1cc end:0x0204ae54
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204ae54.c:
+libs/autoload_2/src/code_0204ae54.cpp:
     .text       start:0x0204ae54 end:0x0204baf0
 
 // provisional: file name and boundaries
-libs/autoload_2/src/code_0204baf0.c:
+libs/autoload_2/src/code_0204baf0.cpp:
     .text       start:0x0204baf0 end:0x0204c568
 
 // provisional: file name and boundaries

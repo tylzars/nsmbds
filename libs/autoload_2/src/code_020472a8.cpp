@@ -46,8 +46,8 @@ extern u16 data_0208b794;
 extern u64 data_0208b830;
 extern u32 data_0208b820;
 extern u32 data_0208b7f4;
-extern void *data_0208b72c;
-extern void *data_0208b7fc;
+extern Unk02044ba0 *data_0208b72c;
+extern Unk02044ba0 *data_0208b7fc;
 extern u32 data_0208b81c;
 extern u32 data_0208b7c8;
 extern u8 data_0208b848[];
@@ -209,7 +209,7 @@ void func_02047750(u16 *a) {
 }
 
 void func_0204776c(u64 a) {
-    void *p = data_0208b72c;
+    Unk02044ba0 *p = data_0208b72c;
 
     data_0208b7fc = p;
     data_0208b820 = 0;
@@ -334,9 +334,9 @@ void *func_02047c0c(void *a, s32 b, void *c) {
     s = func_02044b78(data_0208b7fc, 0x8000);
     func_02044b78(data_0208b7fc, s | 0x2000);
     if (c == 0) {
-        c = func_02045040(data_0208b7fc, b, 0x20);
+        c = func_02045040((Unk02044cc8 *) data_0208b7fc, b, 0x20);
     } else {
-        func_02044d94(data_0208b7fc, c);
+        func_02044d94((Unk02044cc8 *) data_0208b7fc, c);
         c = 0;
     }
     func_02044b78(data_0208b7fc, s);

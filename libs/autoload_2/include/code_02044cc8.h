@@ -2,12 +2,13 @@
 
 #include "types.h"
 #include "code_020654f8.h"
+#include "code_02055e74.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct Unk02044cc8;
+typedef struct Unk02044cc8 Unk02044cc8;
 
 typedef struct Unk0208514c {
     /* 00 */ struct Unk02044cc8 *(*mUnk_00)(struct Unk02044cc8 *self);
@@ -28,20 +29,37 @@ typedef struct Unk0208514c {
     /* 3c */ u32 (*mUnk_3c)(struct Unk02044cc8 *self, s32 a);
 } Unk0208514c;
 
-typedef struct Unk02044cc8 {
-    /* 00 */ Unk0208514c *mUnk_00;
+class Unk02044cc8 {
+public:
+    virtual Unk02044cc8 *func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3();
+    virtual void func_v4();
+    virtual void func_v5();
+    virtual void *func_v6(u32 a, s32 b);
+    virtual void func_v7(void *a);
+    virtual void func_v8();
+    virtual void func_v9();
+    virtual void func_v10();
+    virtual u32 func_v11(s32 a, s32 b);
+    virtual u32 func_v12(s32 a);
+    virtual u32 func_v13();
+    virtual void func_v14();
+    virtual u32 func_v15(s32 a);
+
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
-    /* 0c */ struct Unk02044cc8 *mUnk_0c;
+    /* 0c */ Unk02044cc8 *mUnk_0c;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ void *mUnk_14;
+    /* 14 */ NNSFndHeapHandle mUnk_14;
     /* 18 */ OSMutex mUnk_18;
-} Unk02044cc8;
+};
 
 u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_02044d08(Unk02044cc8 *self);
 void func_02044d1c(Unk02044cc8 *self);
-void func_02044d38(void *a, void *b);
+void func_02044d38(void *a, NNSFndHeapHandle b);
 void func_02044d50(Unk02044cc8 *self, void *a);
 void func_02044d70(Unk02044cc8 *self, void *a);
 void func_02044d94(Unk02044cc8 *self, void *a);
@@ -90,8 +108,8 @@ Unk02044cc8 *func_020454e8(Unk02044cc8 *self);
 void func_02045508(Unk02044cc8 *self);
 Unk02044cc8 *func_02045518(Unk02044cc8 *self);
 void func_02045538(Unk02044cc8 *self);
-Unk02044cc8 *func_02045548(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, void *d);
-Unk02044cc8 *func_02045570(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, void *d);
+Unk02044cc8 *func_02045548(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d);
+Unk02044cc8 *func_02045570(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d);
 void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c);
 void func_020455d8(void);
 void *func_02045650(void *a, s32 b);

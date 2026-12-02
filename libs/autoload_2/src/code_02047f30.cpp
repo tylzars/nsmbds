@@ -72,6 +72,7 @@ void func_020484b0(Unk020484b0 *a) {
     Unk02048ed4 *g;
     u32 h;
     Unk0204873c *i;
+    FSArchive *j;
 
     b = func_0207472c(a->mUnk_0a);
     c = data_0208b7c4;
@@ -139,10 +140,10 @@ void func_020484b0(Unk020484b0 *a) {
             return;
         case 3:
             g = c->mUnk_1c;
-            f = g->mUnk_08;
+            j = g->mUnk_08;
             c->mUnk_1c = 0;
             g->mUnk_2c = g->mUnk_2c + g->mUnk_38;
-            FS_NotifyArchiveAsyncEnd(f, 0);
+            FS_NotifyArchiveAsyncEnd(j, 0);
             return;
         }
         return;
@@ -153,7 +154,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     Unk0208b7c4 *e;
     u16 f;
 
-    e = c(d, 0x39c0, 0);
+    e = (Unk0208b7c4 *) c(d, 0x39c0, 0);
     if (e == 0) {
         func_020045ec();
     }
@@ -311,7 +312,7 @@ void func_02047f30(void) {
     Unk0208b7c4 *d;
     Unk02048120 *e;
     Unk02048ed4 *f;
-    void *g;
+    FSArchive *g;
 
     a = data_0208b7c4;
     b = OS_DisableInterrupts();

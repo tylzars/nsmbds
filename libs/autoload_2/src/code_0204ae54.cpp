@@ -91,7 +91,7 @@ void func_0204b9fc(void) {
     data_0208b7b4 = 1;
 }
 
-BOOL func_0204b978(void *a, u16 *b, u16 c) {
+BOOL func_0204b978(void (*a)(void *), u16 *b, u16 c) {
     func_0204c09c(2);
     data_0208b7f8 = a;
     data_0208b7a4 = c;
@@ -255,7 +255,7 @@ BOOL func_0204b504(void) {
         return 1;
     }
     func_0204c09c(3);
-    f = data_0208b7f0 != 0;
+    f = data_0208b7f0 != 0 ? 1 : 0;
     r = func_02070658((void (*)(void *))func_0204b414, (u16 *)data_0208b980, (void *)0, 1, f);
     if (r == 2) {
         return 1;
