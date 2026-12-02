@@ -391,7 +391,7 @@ s32 UnkStruct_020daaec::func_v0() {
     mUnk_cc.y = -(a + data_ov000_020cad8c[0]);
     mUnk_cc.z = 0;
     func_ov009_020d39a4(data_ov000_020cad8c[0], 0, 0, data_ov000_020cada4[0]);
-    ((s32(*)(UnkStruct_020daaec *))((void **) *(void **) this)[6])(this);
+    func_v6();
     return 1;
 }
 

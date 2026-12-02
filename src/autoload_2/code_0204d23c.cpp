@@ -298,14 +298,14 @@ BOOL Unk0204d82c::func_0204d82c() {
     return 1;
 }
 
-// non-matching: size: a in r6, b in r5, a+6 in r4 and zero in r7, not a in r5, b in r4, a+6 in r7 and zero in r6; ldr r2, [r6] before mov r0, r6 in the loop, not mov r0, r5 then ldr r2, [r0]; size 0xa4 vs 0xa8
+// non-matching: this in r6, b in r5, &mUnk_06 in r4, zero in r7, the compare value reused as the call argument (no reload after ldr r2, [r0]); size 0xa4 vs 0xa8 (this in r5, b in r4, &mUnk_06 in r7, zero in r6, argument reloaded)
 s16 Unk0204d82c::func_0204d860(s32 b) {
     if (mUnk_08 == 0 || mUnk_04 == 2) {
         return 2;
     }
     if (mUnk_08[mUnk_06] != 0) {
         do {
-            mUnk_04 = mUnk_00->mUnk_08(this, mUnk_08[mUnk_06]);
+            mUnk_04 = func_v2(mUnk_08[mUnk_06]);
             if (mUnk_04 != 2) {
                 break;
             }
@@ -316,7 +316,6 @@ s16 Unk0204d82c::func_0204d860(s32 b) {
     return mUnk_04;
 }
 
-// non-matching: regs, sched: a->mUnk_06 in r2 with ldr r1, [r5, #8] then ldr r0, [r5] and mov r0, r5 after them, not a->mUnk_06 in r3 with mov r0, r5 first; 9 words differ
 void Unk0204d82c::func_0204d908() {
     if (mUnk_08 == 0) {
         return;
@@ -326,7 +325,7 @@ void Unk0204d82c::func_0204d908() {
     }
     mUnk_06--;
     while (mUnk_06 >= 0) {
-        mUnk_00->mUnk_0c(this, mUnk_08[mUnk_06]);
+        func_v3(mUnk_08[mUnk_06]);
         mUnk_06--;
     }
 }

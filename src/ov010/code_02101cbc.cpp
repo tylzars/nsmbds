@@ -569,8 +569,6 @@ void UnkStruct_021284e8::func_ov010_02102e68() {
     func_ov010_021002a0();
 }
 
-// non-matching: ldr r1, [r5] before mov r0, r5, then ldr r2, [r1, #168] before mov r1, #1, not mov r0, r5, ldr r2,
-// [r0], mov r1, #1, ldr r2, [r2, #168]; 4 words differ (first +0x11c)
 void UnkStruct_021284e8::func_ov010_02103074(s32 b) {
     u8 v1 = mUnk_b4 < 0;
     u8 v2;

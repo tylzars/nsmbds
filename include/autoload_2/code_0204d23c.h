@@ -115,26 +115,21 @@ typedef struct Unk0204d428 {
     /* 04 */ s32 mUnk_04;
 } Unk0204d428;
 
-struct Unk0204d82c;
-
-typedef struct Unk0204d82cV {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s16 (*mUnk_08)(struct Unk0204d82c *a, s32 b);
-    /* 0c */ void (*mUnk_0c)(struct Unk0204d82c *a, s32 b);
-} Unk0204d82cV;
-
-typedef struct Unk0204d82c {
+class Unk0204d82c {
+public:
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual s16 func_v2(s32 b);
+    virtual void func_v3(s32 b);
     BOOL func_0204d82c();
     s16 func_0204d860(s32 b);
     void func_0204d908();
-    /* 00 */ Unk0204d82cV *mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s32 *mUnk_08;
     /* 0c */ u8 mUnk_0c[6];
     /* 12 */ s16 mUnk_12;
-} Unk0204d82c;
+};
 
 typedef struct Unk0208fc08 {
     /* 00 */ u8 mUnk_00[16];

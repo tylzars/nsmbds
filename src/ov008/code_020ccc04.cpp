@@ -7,8 +7,6 @@ UnkStruct_020e58f0 *func_ov008_020cd2c0(void) {
     return new UnkStruct_020e58f0();
 }
 
-// non-matching: ldr r1, [r6] in the vtable call after the func_ov008_020ccd48 call, not ldr r1, [r0];
-// 1 word differs (first +0x230)
 s32 UnkStruct_020e58f0::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0(&data_ov000_020caa54);
@@ -48,7 +46,7 @@ s32 UnkStruct_020e58f0::func_v0() {
     mUnk_118 = 0x113000;
     mUnk_11c = -0xb00;
     func_ov008_020ccd48(0);
-    ((s32(*)(UnkStruct_020e58f0 *))((void **) *(void **) this)[6])(this);
+    func_v6();
     return 1;
 }
 

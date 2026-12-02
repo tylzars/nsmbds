@@ -1,4 +1,5 @@
 #include "ov129/code_020b9e04_ov129.h"
+#include "main/code_02025f50.h"
 #include "ov129/unk_types.h"
 
 // non-matching: regs: 0x296a5800 loaded into r1, not r2; reg_G3_LIGHT_VECTOR address in r3, not ip; 0x7fff in r0, not
@@ -477,15 +478,13 @@ void UnkStruct_020ba4b8::func_ov129_020baffc() {
     mUnk_08 = data_ov129_021186b0;
 }
 
-// non-matching: regs: ldr r1, [r2, #24] and blx r1 at +0x20, not ldr r2, [r2, #24] and blx r2; 2 words differ (first
-// +0x20)
 void UnkStruct_020ba4b8::func_ov129_020bb084() {
     UnkStruct_020b9698 *a = data_ov129_021214c0;
-    if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[6])(data_0208b614) != 0) {
+    if (((UnkStruct_02023a8c *) data_0208b614)->func_v6() != 0) {
         if (func_ov129_020ba500() == 0) {
             return;
         }
-        ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[3])(data_0208b614, 30, 0);
+        ((UnkStruct_02023a8c *) data_0208b614)->func_v3(30, 0);
         func_ov127_020996ac(47);
         a->func_ov127_02098c8c(mUnk_20);
         mUnk_24 = 0;
@@ -495,7 +494,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb084() {
         return;
     }
     if (func_ov129_020bb58c() != 0) {
-        if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[7])(data_0208b614) != 0) {
+        if (((UnkStruct_02023a8c *) data_0208b614)->func_v7() != 0) {
             return;
         }
         ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[4])(data_0208b614, 30, 0);
@@ -510,7 +509,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb084() {
     if (func_ov129_020bb568() == 0) {
         return;
     }
-    if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[7])(data_0208b614) != 0) {
+    if (((UnkStruct_02023a8c *) data_0208b614)->func_v7() != 0) {
         return;
     }
     ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[4])(data_0208b614, 30, 0);

@@ -78,8 +78,6 @@ s32 UnkStruct_0201325c::func_v4() {
     return 1;
 }
 
-// non-matching: sched: ldr r1, [r4] before mov r0, r4 ahead of blx r1, not mov r0, r4 before ldr r1, [r0]; 2 words
-// differ
 void UnkStruct_0201325c::func_v5(s32 a) {
     if (a != 2) {
         return;

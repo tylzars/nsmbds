@@ -111,7 +111,6 @@ BOOL UnkStruct_021284e8::func_ov010_0210d044() {
     return 1;
 }
 
-// non-matching: the vtable load before the blx r2 is ldr r2, [r4], not ldr r2, [r0]; 1 words differ (first +0xcc)
 BOOL UnkStruct_021284e8::func_ov010_0210d3bc(s32 b) {
     switch (mUnk_b9e) {
         case 0:
