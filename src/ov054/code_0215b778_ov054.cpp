@@ -339,7 +339,7 @@ void UnkStruct_0216e058::func_ov054_0215c3f4() {
     v1.mUnk_10 = (void *) func_ov054_0215c184;
     v1.mUnk_14 = (Unk020abcfcFn) func_ov054_0215c368;
     v1.mUnk_18 = (Unk020abcfcFn) func_ov054_0215bfd0;
-    mUnk_70c.func_ov000_020ab7b8(this, &v1, 0, 0, (UnkStruct_020391e8 *) ((u8 *) this + 0xec));
+    mUnk_70c.func_ov000_020ab7b8(this, &v1, 0, 0, (UnkStruct_020391e8 *) &mUnk_ec);
     mUnk_70c.mUnk_60 = 0x40000;
     mUnk_70c.mUnk_6b = 16;
     mUnk_70c.func_ov000_020ab3b4();

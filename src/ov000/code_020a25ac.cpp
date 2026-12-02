@@ -22,7 +22,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
         func_ov010_020e650c();
         func_ov010_020e27d4();
     }
-    ((UnkStruct_02023180 *) ((u8 *) this + 0x160))->func_02022c3c();
+    mUnk_160.func_02022c3c();
     func_ov010_020fad9c();
     func_ov010_020f9900();
     if (data_02088f48.func_02007cb0() == 0) {

@@ -142,7 +142,7 @@ BOOL UnkStruct_021792e4::func_ov068_02177cb0(s32 a) {
         mUnk_7b8 = mUnk_7b8 + 1;
     } else if (v1 != -1 && mUnk_b4 != 0) {
         UnkStruct_02039208 v2;
-        s32 v3 = *(u16 *) ((u8 *) this + 0x25c) >> 4;
+        s32 v3 = (u16) mUnk_1d0.mUnk_8c >> 4;
         mUnk_cc.x = (s32) (((s64) mUnk_b4 * data_02080304[v3 * 2 + 1] + 0x800) >> 12);
         mUnk_cc.y = (s32) (((s64) mUnk_b4 * data_02080304[v3 * 2] + 0x800) >> 12);
         mUnk_cc.z = 0;

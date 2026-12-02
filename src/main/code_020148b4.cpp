@@ -9,7 +9,7 @@ void UnkStruct_020148b4::func_02015524() {
 }
 
 void UnkStruct_020148b4::func_020154dc() {
-    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
+    Unk02015258 *v1 = &mUnk_0018[16];
     Unk02015258 *p = mUnk_0018;
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
@@ -19,7 +19,7 @@ void UnkStruct_020148b4::func_020154dc() {
 }
 
 void UnkStruct_020148b4::func_02015474() {
-    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
+    Unk02015258 *v1 = &mUnk_0018[16];
     Unk02015258 *p = mUnk_0018;
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
@@ -75,7 +75,7 @@ void UnkStruct_020148b4::func_02015294(u32 *a) {
 // r0, not r1; 11 words differ
 Unk02015258 *UnkStruct_020148b4::func_02015258() {
     Unk02015258 *p = mUnk_0018;
-    Unk02015258 *v1 = (Unk02015258 *) ((u8 *) this + 0x15d8);
+    Unk02015258 *v1 = &mUnk_0018[16];
     while (p < v1) {
         if (p->mUnk_14 == 0) {
             return p;

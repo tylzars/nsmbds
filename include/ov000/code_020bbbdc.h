@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov000/unk_types.h"
+#include "ov010/unk_types.h"
 #include "ov000/code_020c4608.h"
 #include "types.h"
 #include "main/code_0200a234.h"
@@ -147,7 +148,13 @@ struct Unk020bbbdcA {
     void func_ov000_020bc884();
     /* 000 */ u8 pad_000[0x5c];
     /* 5c */ s32 mUnk_5c[2];
-    /* 64 */ u8 pad_64[0x470 - 0x64];
+    /* 64 */ u8 pad_64[0x464 - 0x64];
+    /* 464 */ u16 mUnk_464;
+    /* 466 */ u8 pad_466[2];
+    /* 468 */ u16 mUnk_468;
+    /* 46a */ u16 mUnk_46a;
+    /* 46c */ u16 mUnk_46c;
+    /* 46e */ u16 mUnk_46e;
     /* 470 */ u16 mUnk_470;
     /* 472 */ u16 mUnk_472;
     /* 474 */ u16 mUnk_474;
@@ -193,7 +200,8 @@ struct Unk020bbbdcA {
     /* 648 */ u8 pad_648[0x6b8 - 0x648];
     /* 6b8 */ Unk020bbbdcK mUnk_6b8[64];
     /* 8b8 */ u16 mUnk_8b8;
-    /* 8ba */ u8 pad_8ba[0x19d8 - 0x8ba];
+    /* 8ba */ u8 pad_8ba[0xbbc - 0x8ba];
+    /* bbc */ UnkStruct_020f46f4 mUnk_bbc;
     /* 19d8 */ Unk020ac7bcC mUnk_19d8[16][4][16];
     /* 71d8 */ s32 mUnk_71d8[2];
     /* 71e0 */ s32 mUnk_71e0[2];

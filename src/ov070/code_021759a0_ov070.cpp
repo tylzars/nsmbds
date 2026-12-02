@@ -322,7 +322,7 @@ BOOL UnkStruct_02177634::func_ov070_02176808(s32 a) {
         func_02022b64(0x18, &mUnk_5c);
         func_02022b64(0x19, &mUnk_5c);
         func_02012398(0x69, &mUnk_5c);
-        *(u16 *) ((u8 *) this + 0x148) = 0;
+        mUnk_120.mUnk_14.mUnk_14 = 0;
         mUnk_120.mUnk_14.mUnk_08 = 0x12000;
         mUnk_120.mUnk_14.mUnk_0c = 0x12000;
         mUnk_2c6 = 0x67f0;

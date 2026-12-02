@@ -281,7 +281,7 @@ BOOL UnkStruct_0213d88c::func_ov026_0213ca74() {
         mUnk_4f1 = 0;
         mUnk_120.mUnk_14.mUnk_11 = 10;
         mUnk_120.mUnk_14.mUnk_12 = 0x13;
-        *(u16 *) ((u8 *) this + 0x148) = 0;
+        mUnk_120.mUnk_14.mUnk_14 = 0;
         mUnk_120.mUnk_14.mUnk_08 = 0x12000;
         mUnk_120.mUnk_14.mUnk_0c = 0x12000;
         mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov026_0213c030;

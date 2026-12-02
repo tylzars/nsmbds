@@ -25,8 +25,8 @@ void UnkStruct_0213746c::func_ov019_02131b3c(s32 a) {
     v.y = 0;
     v.z = 0;
     MTX_MultVec43(&v, &m, (Vec3 *) &mUnk_d14[a].x);
-    VEC_Subtract((Unk0213746cF *) ((u8 *) this + 0xd14) + a, (Vec3 *) &mUnk_5c.x,
-                 (Unk0213746cF *) ((u8 *) this + 0xd14) + a);
+    VEC_Subtract((Unk0213746cF *) mUnk_d14 + a, (Vec3 *) &mUnk_5c.x,
+                 (Unk0213746cF *) mUnk_d14 + a);
 }
 
 BOOL UnkStruct_0213746c::func_v20() {
@@ -99,7 +99,7 @@ void UnkStruct_0213746c::func_ov019_02131d94() {
             if (mUnk_81c.y < 0) {
                 mUnk_80c.z = 0x1c0000;
             }
-            VEC_Add((Unk0213746cF *) ((u8 *) this + 0x80c), (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) ((u8 *) this + 0x80c));
+            VEC_Add((Unk0213746cF *) &mUnk_80c, (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) &mUnk_80c);
             s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
             if (mUnk_80c.y < v) {
                 mUnk_80c.y = v;
@@ -169,7 +169,7 @@ void UnkStruct_0213746c::func_ov019_021321d8() {
         mUnk_8b1++;
     } else if (mUnk_8b1 != -1 && (mUnk_3e4 & 8) == 0) {
         func_ov019_02133268();
-        VEC_Add((Unk0213746cF *) ((u8 *) this + 0x80c), (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) ((u8 *) this + 0x80c));
+        VEC_Add((Unk0213746cF *) &mUnk_80c, (Vec3 *) &mUnk_81c.x, (Unk0213746cF *) &mUnk_80c);
         s32 v = -0x40000 - (data_ov000_020cad94[0] + data_ov000_020cad8c[0]);
         if (mUnk_80c.y < v) {
             mUnk_80c.y = v;
@@ -184,11 +184,11 @@ void UnkStruct_0213746c::func_ov019_021322c0() {
         mUnk_69c.func_02019440(7, 0x40000000, 0x800, 0);
         mUnk_69c.mUnk_90.mUnk_04 = 0;
         mUnk_8bd = 0x28;
-        *(u16 *) ((u8 *) this + 0x148) = 0;
+        mUnk_120.mUnk_14.mUnk_14 = 0;
         mUnk_81c.y = 0x2000;
         mUnk_8b1++;
     } else if (mUnk_8b1 == -1) {
-        *(u16 *) ((u8 *) this + 0x148) = 0xffde;
+        mUnk_120.mUnk_14.mUnk_14 = 0xffde;
     } else {
         mUnk_80c.x = mUnk_5c.x + mUnk_d44[0].x;
         mUnk_80c.z = mUnk_5c.z + mUnk_d44[0].z;

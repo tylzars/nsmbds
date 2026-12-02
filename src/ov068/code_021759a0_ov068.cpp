@@ -139,7 +139,7 @@ BOOL UnkStruct_02179194::func_ov068_02175fc0(UnkStruct_020986e0 *a) {
 }
 
 void UnkStruct_02179194::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    u8 v1 = ((*(u32 *) ((u8 *) this + 0x15c) & 0x80000000) >> 31) ^ 1;
+    u8 v1 = (((u32) mUnk_120.mUnk_3c[0] & 0x80000000) >> 31) ^ 1;
     Unk02179194Fn f1 = data_ov068_021790f8;
     BOOL e1 = mUnk_52c == f1;
     if (e1) {

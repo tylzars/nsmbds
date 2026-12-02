@@ -403,7 +403,7 @@ BOOL func_ov000_020ace0c(s32 a) {
 
 UnkStruct_020b063c *UnkStruct_020b063c::func_ov000_020acdc4() {
     *(void **) this = data_ov000_020c7b90;
-    func_ov010_020f4714((u8 *) this + 0xbbc);
+    func_ov010_020f4714(&mUnk_bbc);
     *(void **) this = data_0203bce0;
     this->UnkStruct_0201325c::~UnkStruct_0201325c();
     operator delete(this);
@@ -412,7 +412,7 @@ UnkStruct_020b063c *UnkStruct_020b063c::func_ov000_020acdc4() {
 
 UnkStruct_020b063c *UnkStruct_020b063c::func_ov000_020acd84() {
     *(void **) this = data_ov000_020c7b90;
-    func_ov010_020f4714((u8 *) this + 0xbbc);
+    func_ov010_020f4714(&mUnk_bbc);
     *(void **) this = data_0203bce0;
     this->UnkStruct_0201325c::~UnkStruct_0201325c();
     return this;

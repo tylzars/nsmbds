@@ -199,7 +199,7 @@ s32 UnkStruct_021413e4::func_v0() {
     mUnk_518 = 0;
     if (mUnk_574 == 0) {
         mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 & ~0x80;
-        *(u16 *) ((u8 *) this + 0x148) = *(u16 *) ((u8 *) this + 0x148) & ~2;
+        mUnk_120.mUnk_14.mUnk_14 = mUnk_120.mUnk_14.mUnk_14 & ~2;
         func_ov028_02140cac(&data_ov028_02141518);
     } else {
         mUnk_2c6 = 0x80;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02018fb8.h"
 #include "main/code_02018b1c.h"
+#include "main/code_0200a234.h"
 
 typedef struct Unk0212f714 {
     /* 00 */ u32 mUnk_00;
@@ -28,10 +29,7 @@ public:
     UnkStruct_0212b160();
     virtual ~UnkStruct_0212b160();
 
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ UnkStruct_02039208 mUnk_04;
 };
 
 struct Unk0212db78A {

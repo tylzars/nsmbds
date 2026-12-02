@@ -229,12 +229,12 @@ BOOL UnkStruct_021284e8::func_ov010_02113814() {
             switch (mUnk_7ac) {
                 case 3: {
                     UnkStruct_02039208 v1;
-                    Vec3 *v2 = (Vec3 *) ((u8 *) this + 0x544);
+                    Vec3 *v2 = &mUnk_2c4.mUnk_1cc[3].mRows[3];
                     v1.x = v2->x;
                     v1.y = v2->y;
                     v1.z = v2->z;
                     func_02022b64(0x92, &v1);
-                    Vec3 *v3 = (Vec3 *) ((u8 *) this + 0x514);
+                    Vec3 *v3 = &mUnk_2c4.mUnk_1cc[2].mRows[3];
                     v1.x = v3->x;
                     v1.y = v3->y;
                     v1.z = v3->z;

@@ -47,7 +47,7 @@ void UnkStruct_020cf544::func_ov010_020d0490() {
     UnkStruct_02039208 a(mUnk_4c4);
     UnkStruct_0201325c *v1 = func_ov000_020a0b64(0x42, ((mUnk_4f8 - 1) << 4) | 7, &a, 0, 0, 0);
     if (v1 != 0) {
-        v1->func_ov010_020d823c(*(void **) ((u8 *) this + 4));
+        v1->func_ov010_020d823c((void *) mUnk_04);
     }
     mUnk_4f8--;
 }

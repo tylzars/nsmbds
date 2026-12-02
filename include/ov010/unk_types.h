@@ -387,6 +387,8 @@ public:
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }
+
+    /* 004 */ u8 pad_004[0xe1c - 0x4];
 };
 
 struct Unk020fa118A {

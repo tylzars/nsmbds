@@ -125,7 +125,7 @@ s32 UnkStruct_02178464::func_v0() {
     mUnk_688.mUnk_10 = (void *) func_ov069_02177adc;
     mUnk_688.mUnk_14 = 0;
     mUnk_688.mUnk_18 = (Unk020abcfcFn) func_ov069_02177a7c;
-    mUnk_61c.func_ov000_020ab7b8(this, &mUnk_688, 0, 0, (UnkStruct_020391e8 *) ((u8 *) this + 0xec));
+    mUnk_61c.func_ov000_020ab7b8(this, &mUnk_688, 0, 0, (UnkStruct_020391e8 *) &mUnk_ec);
     mUnk_61c.func_ov000_020ab3b4();
     mUnk_6b4.mUnk_00 = 1;
     mUnk_6b4.mUnk_04 = 0x8000;

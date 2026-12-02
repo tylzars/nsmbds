@@ -218,7 +218,7 @@ BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
             func_ov100_02186a38(data_ov100_02189154, 0);
         } else {
             mUnk_494 += (s16) func_ov100_02186728();
-            s16 *v4 = (s16 *) ((u8 *) this + 0x494);
+            s16 *v4 = &mUnk_494;
             if (mUnk_494 < 0) {
                 *v4 += 2;
                 if (mUnk_494 > 0) {

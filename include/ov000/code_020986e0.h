@@ -327,7 +327,8 @@ public:
     /* 3dd */ u8 mUnk_3dd;
     /* 3de */ u8 mUnk_3de;
     /* 3df */ u8 mUnk_3df;
-    /* 3e0 */ u8 pad_3e0[2];
+    /* 3e0 */ u8 mUnk_3e0;
+    /* 3e1 */ u8 mUnk_3e1;
     /* 3e2 */ u8 mUnk_3e2;
     /* 3e3 */ u8 mUnk_3e3;
     /* 3e4 */ u8 mUnk_3e4;

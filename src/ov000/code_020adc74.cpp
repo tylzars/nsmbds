@@ -241,10 +241,10 @@ void Unk020bbbdcA::func_ov000_020ae534() {
     if (!f) {
         return;
     }
-    for (i = 0; i < *(u16 *) ((u8 *) this + 0x464); i++) {
+    for (i = 0; i < mUnk_464; i++) {
         MIi_CpuCopy16(data_ov000_020cafe0[i + 0x40], data_ov000_020cafe0[i], 0x200);
     }
-    *(u16 *) ((u8 *) this + 0x46e) = *(u16 *) ((u8 *) this + 0x46c);
+    mUnk_46e = mUnk_46c;
 }
 
 BOOL func_ov000_020ae5c4(void) {
@@ -294,7 +294,7 @@ void Unk020bbbdcA::func_ov000_020ae700() {
     Unk020adc74A *p;
 
     for (i = 0; i < 0x40; i++) {
-        p = (Unk020adc74A *) ((u8 *) this + 0x6b8) + i;
+        p = (Unk020adc74A *) mUnk_6b8 + i;
         if (p->mUnk_04 != 0) {
             p->mUnk_04--;
             if (p->mUnk_04 == 0) {
@@ -428,10 +428,10 @@ void Unk020bbbdcA::func_ov000_020aeb70(s32 b) {
     h = data_ov000_020caf20[b].mUnk_00 >> 12;
     j = data_ov000_020caf40[b].mUnk_00 >> 12;
     j = (u16) j;
-    *((u16 *) ((u8 *) this + 0x468)) = h - 0x70 & 0xfff0;
-    *((u16 *) ((u8 *) this + 0x46a)) = h + 0x170 & 0xfff0;
-    *((u16 *) ((u8 *) this + 0x46c)) = j - 0x70 & 0xfff0;
-    *((u16 *) ((u8 *) this + 0x46e)) = j + 0x170 & 0xfff0;
+    mUnk_468 = h - 0x70 & 0xfff0;
+    mUnk_46a = h + 0x170 & 0xfff0;
+    mUnk_46c = j - 0x70 & 0xfff0;
+    mUnk_46e = j + 0x170 & 0xfff0;
     BOOL k = data_02085a84 != 0;
     data_ov000_020cac94 = 0;
     if (k) {
@@ -560,5 +560,5 @@ void Unk020bbbdcA::func_ov000_020aef4c(s32 b) {
     w.y += y;
     w.z = 0;
     func_ov000_020a04c0(&v, 0, 1);
-    func_ov010_020f453c((u8 *) this + 0xbbc, &v, &w, k, mUnk_a8ea);
+    func_ov010_020f453c(&mUnk_bbc, &v, &w, k, mUnk_a8ea);
 }

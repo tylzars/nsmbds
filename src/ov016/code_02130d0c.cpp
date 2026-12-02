@@ -129,9 +129,9 @@ BOOL UnkStruct_02133a9c::func_ov016_02130ff4() {
         s32 z = 0;
         mUnk_cc.x = z;
         mUnk_bc = -0x300;
-        *(s32 *) ((u8 *) this + 0xe0) = z;
-        *(s32 *) ((u8 *) this + 0xe4) = -0x4000;
-        *(s32 *) ((u8 *) this + 0xe8) = z;
+        mUnk_dc.x = z;
+        mUnk_dc.y = -0x4000;
+        mUnk_dc.z = z;
         func_ov016_021323d0();
         func_02012398(0xc4, &mUnk_5c);
     } else if (s != -1) {

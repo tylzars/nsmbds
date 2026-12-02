@@ -171,7 +171,7 @@ void func_ov000_020ba968(void) {
 UnkStruct_020ba98c *UnkStruct_020ba98c::func_ov000_020ba98c() {
     *(void **) this = data_ov000_020c940c;
     *(void **) this = data_ov000_020c7b90;
-    func_ov010_020f4714((u8 *) this + 0xbbc);
+    func_ov010_020f4714(&mUnk_bbc);
     *(void **) this = data_0203bce0;
     this->UnkStruct_0201325c::~UnkStruct_0201325c();
     return this;
@@ -180,7 +180,7 @@ UnkStruct_020ba98c *UnkStruct_020ba98c::func_ov000_020ba98c() {
 UnkStruct_020ba98c *UnkStruct_020ba98c::func_ov000_020ba9d8() {
     *(void **) this = data_ov000_020c940c;
     *(void **) this = data_ov000_020c7b90;
-    func_ov010_020f4714((u8 *) this + 0xbbc);
+    func_ov010_020f4714(&mUnk_bbc);
     *(void **) this = data_0203bce0;
     this->UnkStruct_0201325c::~UnkStruct_0201325c();
     operator delete(this);

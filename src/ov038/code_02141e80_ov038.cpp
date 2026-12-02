@@ -55,7 +55,7 @@ void UnkStruct_0214337c::func_v62(s32 a, s32 b, s32 c, u8 d) {
 }
 
 void UnkStruct_0214337c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    u8 v1 = (*(u32 *) ((u8 *) this + 0x15c) & 0x80000000) >> 31;
+    u8 v1 = ((u32) mUnk_120.mUnk_3c[0] & 0x80000000) >> 31;
     s32 v2 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v2 != 0) {
         if (v2 == 1) {

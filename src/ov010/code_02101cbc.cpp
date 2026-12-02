@@ -370,9 +370,9 @@ UnkStruct_02039208 UnkStruct_021284e8::func_ov010_0210280c() {
 }
 
 void UnkStruct_021284e8::func_ov010_02102950(s32 b, s32 c, s32 d) {
-    mUnk_8e0.mUnk_08 = b;
-    mUnk_8e0.mUnk_0c = c;
-    mUnk_8e0.mUnk_10 = d;
+    mUnk_8e0.mUnk_04.x = b;
+    mUnk_8e0.mUnk_04.y = c;
+    mUnk_8e0.mUnk_04.z = d;
 }
 
 void UnkStruct_021284e8::func_ov010_02102960(s32 b) {

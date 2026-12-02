@@ -10,6 +10,7 @@
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020c356c.h"
 #include "ov000/unk_types.h"
+#include "ov010/unk_types.h"
 #include "main/code_020119e8.h"
 
 struct Unk020b063cB {
@@ -139,7 +140,8 @@ public:
     /* 5b4 */ u8 pad_5b4[0x678 - 0x5b4];
     /* 678 */ s32 mUnk_678[2][4];
     /* 698 */ s32 mUnk_698[2][4];
-    /* 6b8 */ u8 pad_6b8[0x19d8 - 0x6b8];
+    /* 6b8 */ u8 pad_6b8[0xbbc - 0x6b8];
+    /* bbc */ UnkStruct_020f46f4 mUnk_bbc;
     /* 19d8 */ Unk020b063cD mUnk_19d8[16][4][16];
     /* 71d8 */ u8 pad_71d8[0x7294 - 0x71d8];
     /* 7294 */ Unk020b063cF mUnk_7294[16];

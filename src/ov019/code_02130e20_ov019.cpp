@@ -73,8 +73,8 @@ s32 UnkStruct_0213746c::func_v3() {
     }
     mUnk_764.func_ov000_020ab350();
     s32 i;
-    Unk020abcfc *p = (Unk020abcfc *) ((u8 *) this + 0x99c);
-    Unk020abcfc *q = (Unk020abcfc *) ((u8 *) this + 0xae0);
+    Unk020abcfc *p = mUnk_99c;
+    Unk020abcfc *q = mUnk_ae0;
     for (i = 0; i < 3; i++) {
         p->func_ov000_020ab350();
         q->func_ov000_020ab350();

@@ -192,7 +192,7 @@ void UnkStruct_020b063c::func_ov000_020b10b4(Unk020b063cB *a, u8 b) {
     }
     x = -a->mUnk_08;
     for (j = 0; j < n; j++) {
-        r = (Unk020b063cB *) ((u8 *) this + 0x782c + i * 0x304 + j * 0xc0);
+        r = &mUnk_7824[i].mUnk_000[j].mUnk_08;
         if (r->mUnk_00 < x && r->mUnk_04 > x) {
             if (r->mUnk_08 < a->mUnk_04 && r->mUnk_0c > a->mUnk_04) {
                 *q = j + 1;
@@ -461,5 +461,4 @@ void UnkStruct_020b063c::func_ov000_020b0678(s32 a) {
 }
 
 UnkStruct_020b063c::UnkStruct_020b063c() {
-    func_ov010_020f4724((u8 *) this + 0xbbc);
 }

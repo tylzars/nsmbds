@@ -310,7 +310,7 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
             }
             mUnk_120.mUnk_14.mUnk_11 = 10;
             mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 | 0x1b3;
-            *(u16 *) ((u8 *) this + 0x148) = 0;
+            mUnk_120.mUnk_14.mUnk_14 = 0;
             mUnk_120.mUnk_14.mUnk_00 = 0;
             mUnk_120.mUnk_14.mUnk_04 = 0;
             mUnk_120.mUnk_14.mUnk_08 = 0x12000;

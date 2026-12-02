@@ -26,8 +26,8 @@ s32 UnkStruct_020d5240::func_v6() {
     mUnk_405[1] = -1;
     mUnk_407[0] = -1;
     mUnk_407[1] = -1;
-    *(u8 *) ((u8 *) this + 0x3e0) = 0;
-    *(u8 *) ((u8 *) this + 0x3e1) = 0;
+    mUnk_3e0 = 0;
+    mUnk_3e1 = 0;
     mUnk_3c6[2] = 0;
     return 1;
 }

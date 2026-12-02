@@ -66,7 +66,7 @@ void UnkStruct_020d2264::func_ov008_020d5b28() {
             mUnk_2208 = mUnk_2208 - 1;
             if (mUnk_2208 == 0) {
                 func_02012398(0x17, 0);
-                func_02022b64(data_ov008_020e943c[mUnk_22e9], (UnkStruct_02039208 *) ((u8 *) this + 0x1e1c));
+                func_02022b64(data_ov008_020e943c[mUnk_22e9], &mUnk_1e1c);
                 mUnk_120[mUnk_22e8].func_ov008_020dda80(1, 0);
                 mUnk_221c = 1;
             }
@@ -188,7 +188,7 @@ void UnkStruct_020d2264::func_ov008_020d5e64() {
                             func_ov008_020d6284();
                             mUnk_221c = 1;
                             func_02022b64(data_ov008_020e943c[mUnk_22e9],
-                                          (UnkStruct_02039208 *) ((u8 *) this + 0x1e1c));
+                                          &mUnk_1e1c);
                             return;
                         }
                     }
@@ -196,7 +196,7 @@ void UnkStruct_020d2264::func_ov008_020d5e64() {
             }
             if (mUnk_1e18[0] != 0xff) {
                 func_02012398(0x16, 0);
-                func_02022b64(data_ov008_020e943c[mUnk_22e9], (UnkStruct_02039208 *) ((u8 *) this + 0x1e1c));
+                func_02022b64(data_ov008_020e943c[mUnk_22e9], &mUnk_1e1c);
             }
             func_ov008_020d6384();
             if ((u16) (data_ov008_020ee424[data_02088bdc.mUnk_28].mUnk_08 & 0x10) != 0 &&
@@ -274,14 +274,14 @@ BOOL UnkStruct_020d2264::func_ov008_020d63e4(s32 a) {
             }
             if (v2 < 16) {
                 if ((a & 2) != 0) {
-                    func_02022b64(data_ov008_020e943c[mUnk_22e9], (UnkStruct_02039208 *) ((u8 *) this + 0x1e1c));
+                    func_02022b64(data_ov008_020e943c[mUnk_22e9], &mUnk_1e1c);
                 }
                 mUnk_22ea = 0;
             }
         } else {
             if (v2 > 16) {
                 if ((a & 1) != 0) {
-                    func_02022b64(data_ov008_020e943c[mUnk_22e9], (UnkStruct_02039208 *) ((u8 *) this + 0x1e1c));
+                    func_02022b64(data_ov008_020e943c[mUnk_22e9], &mUnk_1e1c);
                 }
                 mUnk_22ea = 1;
                 func_02012398(0x17, 0);
