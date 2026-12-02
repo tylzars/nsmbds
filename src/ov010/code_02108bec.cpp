@@ -29,7 +29,7 @@ void UnkStruct_021284e8::func_ov010_02108bec() {
 }
 
 void UnkStruct_021284e8::func_ov010_02108c94() {
-    mUnk_6bc = (Unk0209a6d4 *) data_ov010_02122c94[mUnk_7ac].mUnk_00;
+    mUnk_6bc = data_ov010_02122c94[mUnk_7ac].mUnk_00;
     mUnk_b9d = data_ov010_02122c94[mUnk_7ac].mUnk_0c;
     mUnk_2c4.mUnk_3c1 = mUnk_b9d;
     mUnk_bb6 = data_ov010_02122c94[mUnk_7ac].mUnk_0d;

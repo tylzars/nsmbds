@@ -13,11 +13,11 @@ extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 // non-matching: b in r8 and a in r9 (mov r8, r1; mov r9, r0), not b in r6 and a in r7; ldrsh r7, [r8, #34] and ldrsh r5, [r8, #32], not ldrsh r3, [r6, #34] and ldrsh r9, [r6, #32];
 // and r6, r0, #255 @ 0xff after the first smull block, not present; add r4, r4, #0, not sub r2, r2, #4096 @ 0x1000; later registers shifted throughout; 64 words differ
 static inline s32 func_0205d048_inline(NNSG3dMatAnmResult *b) {
-    return *((volatile s32 *) (&((s32 *) b->mScaleST)[1]));
+    return *((volatile s32 *) (&b->mScaleST[1]));
 }
 
 static inline s32 func_0205d048_inline2(NNSG3dMatAnmResult *b) {
-    return *((volatile s32 *) (&((s32 *) b->mScaleST)[0]));
+    return *((volatile s32 *) (&b->mScaleST[0]));
 }
 
 void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
@@ -35,8 +35,8 @@ void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
     w = b->mOrigWidth << 12;
     h = b->mOrigHeight << 12;
     FX_DivAsync(h, w);
-    c = ((s16 *) b->mSinCosR)[1];
-    s = ((s16 *) b->mSinCosR)[0];
+    c = (b->mSinCosR)[1];
+    s = (b->mSinCosR)[0];
     d = *((volatile s32 *) (&b->mScaleST[1]));
     r = (s32) ((s64) b->mScaleST[0] * s >> 12);
     r = (u8) r;

@@ -253,8 +253,8 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                 if (v9 == 0 || v10 != 0) {
                     u32 v11 = v8->mUnk_11e;
                     if (v11 < 2) {
-                        ((u8 *) &v1)[v11] = 1;
-                        if (((u8 *) &mUnk_1e58)[v11] == 0) {
+                        (&v1.mUnk_00)[v11] = 1;
+                        if ((&mUnk_1e58.mUnk_00)[v11] == 0) {
                             func_02022b64(v4, &v24->mUnk_5c);
                         }
                         s32 v14;

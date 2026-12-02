@@ -14,12 +14,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "main/code_0202509c.h"
 
-typedef struct Unk020c7eac {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x1a];
-    /* 1c */ u16 mUnk_1c;
-} Unk020c7eac;
-extern Unk020c7eac data_ov000_020c7eac;
+extern u16 data_ov000_020c7eac[];
 
 typedef struct Unk020cac04 {
     /* 00 */ s32 mUnk_00;
@@ -177,8 +172,7 @@ extern Unk020cad30 *data_ov000_020cad30;
 typedef struct Unk020cad3c Unk020cad3c;
 extern Unk020cad3c *data_ov000_020cad3c;
 
-typedef struct Unk020cad44 Unk020cad44;
-extern Unk020cad44 *data_ov000_020cad44;
+extern u8 *data_ov000_020cad44;
 
 typedef struct Unk020cad48 Unk020cad48;
 extern Unk020cad48 *data_ov000_020cad48;

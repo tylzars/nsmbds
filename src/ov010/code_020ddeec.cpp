@@ -162,9 +162,7 @@ s32 UnkStruct_021261d4::func_v41() {
 s32 UnkStruct_021261d4::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-    b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    b = mUnk_9c;
     if (mUnk_471 == 2) {
         a.y = a.y - 0x6000;
     }

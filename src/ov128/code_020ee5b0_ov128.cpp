@@ -71,7 +71,7 @@ BOOL UnkStruct_020ee5b0::func_ov128_020ee9a0(UnkStruct_02039208 *a) {
     }
     s32 v3 = v1 >> 12;
     s32 v4 = v2 >> 12;
-    u16 v5 = *(u16 *) ((u8 *) this + v3 / 16 * 736 + v4 / 16 * 2 + 0x2dda);
+    u16 v5 = mUnk_2dda[v3 / 16][v4 / 16];
     s32 v7 = v4 & 15;
     s32 v6 = v3 & 15;
     s32 v8 = v6 + v7;
@@ -200,9 +200,9 @@ BOOL UnkStruct_020ee5b0::func_ov128_020eecac(UnkStruct_02039208 *a) {
     }
     u16 v3;
     if (v1 < 0) {
-        v3 = *(u16 *) ((u8 *) this + (v2 >> 12) / 16 * 736 + 0x2dda);
+        v3 = mUnk_2dda[(v2 >> 12) / 16][0];
     } else {
-        v3 = *(u16 *) ((u8 *) this + (v2 >> 12) / 16 * 736 + (v1 >> 12) / 16 * 2 + 0x2dda);
+        v3 = mUnk_2dda[(v2 >> 12) / 16][(v1 >> 12) / 16];
     }
     s32 v4 = v1 >> 12;
     s32 v5 = v2 >> 12;

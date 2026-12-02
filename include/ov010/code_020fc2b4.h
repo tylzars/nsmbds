@@ -15,13 +15,8 @@
 #include "code_0204430c.h"
 #include "autoload_2/code_02043380.h"
 
-struct Unk02122c94A {
-    /* 00 */ u8 pad_00[0x34];
-    /* 34 */ s32 mUnk_34;
-};
-
 struct Unk02122c94 {
-    /* 00 */ Unk02122c94A *mUnk_00;
+    /* 00 */ Unk0209a6d4 *mUnk_00;
     /* 04 */ u8 pad_04[4];
     /* 08 */ Unk0200ace4 *mUnk_08;
     /* 0c */ s8 mUnk_0c;

@@ -109,7 +109,7 @@ u32 func_0200fae0(u8 a) {
     u8 i;
     Unk02046e98 *p;
 
-    ((u8 *) &data_020888e0)[4] = a;
+    data_020888e0.mUnk_04 = a;
     r = 0;
     if (data_020887f8 == 2) {
         if (func_02046c88() != 0) {

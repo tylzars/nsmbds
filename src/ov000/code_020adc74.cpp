@@ -172,7 +172,7 @@ void func_ov000_020adff0(s32 a) {
         }
     }
     data_ov000_020cad28 = 0;
-    data_ov000_020cad44 = (Unk020cad44 *) func_02009bc8(0x400);
+    data_ov000_020cad44 = (u8 *) func_02009bc8(0x400);
     data_ov000_020cad48 = 0;
     data_ov000_020cad4c = 0;
     data_ov000_020cad3c = 0;
@@ -285,7 +285,7 @@ void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d) {
         }
     }
     r = func_ov000_020b0308((Unk020af0cc *) a, c, d);
-    (data_ov000_020cafe0[r] + ((c & 0xf0) >> 4))[d & 0xf0] = data_ov000_020c7eac.mUnk_00;
+    (data_ov000_020cafe0[r] + ((c & 0xf0) >> 4))[d & 0xf0] = data_ov000_020c7eac[0];
 }
 
 void Unk020bbbdcA::func_ov000_020ae700() {
@@ -506,7 +506,7 @@ void Unk020bbbdcA::func_ov000_020aeda0(s32 b) {
 }
 
 void func_ov000_020aeef4(void) {
-    u16 i = data_ov000_020c7eac.mUnk_00 << 2;
+    u16 i = data_ov000_020c7eac[0] << 2;
     u16 v;
 
     MIi_CpuClear16(0x1ff, (void *) G2_GetBG3ScrPtr(), 0x6000);

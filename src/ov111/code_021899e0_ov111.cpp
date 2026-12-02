@@ -25,9 +25,7 @@ s32 UnkStruct_0218a52c::func_v3() {
 s32 UnkStruct_0218a52c::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
-    v2.mUnk_04 = ((u16 *) &mUnk_9c)[2];
-    v2.mUnk_06 = ((u16 *) &mUnk_9c)[3];
-    v2.mUnk_08 = ((u16 *) &mUnk_9c)[4];
+    v2 = mUnk_9c;
     v1.x = mUnk_5c.x;
     v1.y = mUnk_5c.y;
     func_ov000_020a04c0(&v1, &v2, 1);

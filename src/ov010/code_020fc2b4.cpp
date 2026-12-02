@@ -229,9 +229,7 @@ BOOL UnkStruct_021284e8::func_ov010_020fcacc() {
     data_ov010_0212afd0.y =
         MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mUnk_ec.y, v6), mUnk_afc), mUnk_b00);
     UnkStruct_020391f8 v1;
-    v1.mUnk_04 = mUnk_9c.mUnk_04;
-    v1.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-    v1.mUnk_08 = mUnk_9c.mUnk_08;
+    v1 = mUnk_9c;
     func_ov000_020a04c0(&data_ov010_0212afc0, &v1, 1);
     switch (mUnk_76c) {
         case 0x5d:

@@ -11,10 +11,7 @@
 #include "main/code_02018fb8.h"
 
 typedef struct Unk02184c00 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 00 */ s16 mUnk_00[4];
 } Unk02184c00;
 extern Unk02184c00 data_ov090_02184c00;
 

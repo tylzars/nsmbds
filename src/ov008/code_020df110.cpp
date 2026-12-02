@@ -252,7 +252,7 @@ BOOL func_ov008_020df8e8(void) {
 // ldr fp loads the data_ov008_020eee64 base before the loop, not ldr r1 inside it; q in r8 and the data_ov008_020efa64
 // base in r6, not r9 and r7; 36 words differ (first +0x38)
 BOOL func_ov008_020df92c(s32 a) {
-    *(s32 *) ((u8 *) data_ov008_020ee8e4 + a * 12) = (*(s32 *) ((u8 *) data_ov008_020ee8e4 + a * 12) + 1) & 0x3f;
+    data_ov008_020ee8dc[a].mUnk_08 = (data_ov008_020ee8dc[a].mUnk_08 + 1) & 0x3f;
     s32 v1 = ((u8 *) data_ov008_020ee8dc)[a * 12];
     s32 v2 = data_ov008_020ee8dd[a * 12];
     BOOL v3 = 1;
@@ -305,10 +305,10 @@ void func_ov008_020dfa74(s32 a) {
 }
 
 // non-matching: add r8, r2, r3 before the cmp r9, r0, not r7 after the popgt; p in r8 and v4 in r7, not r7 and r8;
-// ldrsh into r0 and ldr into r1 with add r0, r1, r0, not ldrsh into r1 and ldr into r0 with add r0, r0, r1; 18 words
-// differ (first +0x24)
+// ldrsh into r0 and ldr into r1 with add r0, r0, r1, not ldrsh into r1 and ldr into r0 with add r0, r1, r0; 13 words
+// differ (first +0x38)
 void func_ov008_020dfb10(s32 a, s32 b) {
-    s32 v1 = ((u8 *) data_ov008_020ee8dc)[a * 12];
+    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
     s32 v2 = data_ov008_020ee8dd[a * 12];
     if (v1 > v2) {
         return;

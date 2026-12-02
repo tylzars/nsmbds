@@ -46,7 +46,7 @@ void UnkStruct_021284e8::func_ov010_0211fb38(u32 b) {
     mUnk_ba6 = 6;
     mUnk_784 |= 0x40;
     func_ov010_02120bb8(0x20, 0, 0, -0x1000, (b >> 12) & 0xffff);
-    mUnk_ae0 = *(s32 *) data_ov010_02122c94[mUnk_7ad].mUnk_00;
+    mUnk_ae0 = data_ov010_02122c94[mUnk_7ad].mUnk_00->mUnk_00;
     s32 v1 = mUnk_adc;
     if (v1 < 0) {
         v1 = -v1;
@@ -76,7 +76,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211fc24() {
         mUnk_b9d = v2->mUnk_0c;
         mUnk_2c4.mUnk_3c1 = mUnk_b9d;
         mUnk_bb6 = v2->mUnk_0d;
-        mUnk_758 = *(s32 *) data_ov010_02122c94[v1].mUnk_00;
+        mUnk_758 = data_ov010_02122c94[v1].mUnk_00->mUnk_00;
         mUnk_b0c = 0;
         mUnk_ba6 = 3;
         s32 v3 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
@@ -295,7 +295,7 @@ void UnkStruct_021284e8::func_ov010_02120344() {
     mUnk_9c.mUnk_04 = 0;
     mUnk_cc.y = 0;
     mUnk_ba7 = 0;
-    mUnk_ae0 = *(s32 *) data_ov010_02122c94[mUnk_7ab].mUnk_00;
+    mUnk_ae0 = data_ov010_02122c94[mUnk_7ab].mUnk_00->mUnk_00;
     mUnk_adc = (mUnk_ae0 - mUnk_758) / 68;
     func_ov010_020fdc6c();
     func_02020128(mUnk_11e, 0);
@@ -319,13 +319,13 @@ BOOL UnkStruct_021284e8::func_ov010_021204cc() {
     }
     mUnk_758 = mUnk_758 + mUnk_adc;
     if (mUnk_adc < 0) {
-        s32 v1 = *(s32 *) data_ov010_02122c94[mUnk_7ab].mUnk_00;
+        s32 v1 = data_ov010_02122c94[mUnk_7ab].mUnk_00->mUnk_00;
         if (mUnk_758 < v1) {
             mUnk_758 = v1;
             func_ov010_021205d4();
         }
     } else if (mUnk_adc > 0) {
-        s32 v1 = *(s32 *) data_ov010_02122c94[mUnk_7ab].mUnk_00;
+        s32 v1 = data_ov010_02122c94[mUnk_7ab].mUnk_00->mUnk_00;
         if (mUnk_758 > v1) {
             mUnk_758 = v1;
             func_ov010_021205d4();
@@ -359,9 +359,9 @@ void UnkStruct_021284e8::func_ov010_02120618() {
     c = (Unk02122c94 *) (&data_ov010_02122c94[mUnk_7ab]);
     c = data_ov010_02122c94;
     c += mUnk_7ab;
-    s32 v1 = *((s32 *) c->mUnk_00) - mUnk_758;
+    s32 v1 = c->mUnk_00->mUnk_00 - mUnk_758;
     mUnk_adc = v1 / 60;
-    mUnk_6bc = (Unk0209a6d4 *) data_ov010_02122c94[mUnk_7ac].mUnk_00;
+    mUnk_6bc = data_ov010_02122c94[mUnk_7ac].mUnk_00;
     mUnk_ba7 = 60;
 }
 
