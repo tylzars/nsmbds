@@ -59,8 +59,9 @@ void func_02065448(Unk02064dd8 *a) {
 
 extern u8 data_00000000[];
 extern u8 data_00000600[];
-extern u8 data_027e0840[];
 
+// non-matching: the address of data_020942b0 loaded again for the store of 1, not kept in r3 from the first test;
+// k in r5, not ip; size 0x164 vs 0x15c
 void func_020652ec(void) {
     s32 k;
     u8 *e;
@@ -76,7 +77,7 @@ void func_020652ec(void) {
         data_02094384.mUnk_68 = 0;
         data_02094384.mUnk_74 = 0;
         if (k <= 0) {
-            e = data_027e0840 - k;
+            e = (u8 *) 0x027e0840 - k;
         } else {
             e = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - k;
         }

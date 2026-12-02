@@ -32,6 +32,20 @@
 | libs/autoload_2/src/code_02060f04.c | 38/38 | 28/38 | 1.2/base |
 | libs/autoload_2/src/code_0206f9e4.c to code_02072230.c (10 wireless files) | 36/41 | 6/41 | 1.2/base |
 | libs/autoload_2/src/code_0206929c.c | 1 | 0 | 1.2/base |
+| libs/itcm/src/code_01ff8720.c | 3/8 | 3/8 | 1.2/sp3 (open functions return `ldmfd {pc}`; closer on sp3) |
+| libs/autoload_2/src/code_02065f2c.c | 1 | 0 | 1.2/base (eight `ldmfd {lr}; bx lr` returns) |
+| libs/autoload_2/src/code_02061ac4.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_02062530.c | 1 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_020662d4.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_020668a4.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_02068edc.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_0206ccf0.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_0206d788.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_0206dfdc.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_0206f558.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_02075178.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_02078f50.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
+| libs/autoload_2/src/code_020798c4.c | 0 | 0 | 1.2/base (`ldmfd {lr}; bx lr` returns; closer on base) |
 | libs/autoload_2/src/code_02069af8.c | 3 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0206a230.c | 1 | 0 | 1.2/base |
 | libs/autoload_2/src/code_0206a618.c | 1 | 0 | 1.2/base |

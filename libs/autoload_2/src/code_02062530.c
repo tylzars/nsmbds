@@ -6,7 +6,6 @@
 extern u32 data_02085714;
 
 
-// non-matching: ends ldmfd sp!, {pc} with no bx lr after it, not ldmfd sp!, {lr} then bx lr; size 0xa4 vs 0xa8
 void func_02062530(void) {
     s32 i;
     u16 a;

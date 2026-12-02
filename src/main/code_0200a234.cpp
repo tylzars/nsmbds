@@ -113,22 +113,19 @@ void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     mUnk_1c = v;
 }
 
-// non-matching: umull r2, r0, r1, r0 and mov r3, #0 after lsr r4, r0, #12, not smull r2, r3, r1, r0 and adc r3, r3, #0 there; 2 words differ
 BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     s32 r;
-    u32 b;
-    if (mUnk_28 >= mUnk_24) {
-        return 1;
+    if (mUnk_28 < mUnk_24) {
+        mUnk_28++;
+        r = (s32) ((s64) ((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
+        func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
+        a->mUnk_08 -= mUnk_18;
+        func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);
+        a->mUnk_08 += r;
+        mUnk_18 = r;
+        return 0;
     }
-    mUnk_28++;
-    b = ((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1) << 11) * mUnk_10 + 0x800;
-    r = (s32) ((s64) b >> 12);
-    func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
-    a->mUnk_08 -= mUnk_18;
-    func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);
-    a->mUnk_08 += r;
-    mUnk_18 = r;
-    return 0;
+    return 1;
 }
 
 // non-matching: the zero store strh sl, [r0, r1] comes first and the 8 store strh r3, [r0, r1] after strh sl, [r8, r1], not the 8 store first;

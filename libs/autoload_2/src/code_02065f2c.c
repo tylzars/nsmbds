@@ -4,7 +4,6 @@ extern s32 data_02094510;
 extern u8 data_027e0000[];
 extern u8 data_00000000[];
 extern u8 data_00000600[];
-extern u8 data_027e0840[];
 extern u32 func_02065778(void);
 
 void *func_02065f2c(s32 a) {
@@ -26,13 +25,13 @@ void *func_02065f2c(s32 a) {
             u32 hi = lo + 0x3f80 - (u32) data_00000600;
             s32 k = (s32) data_00000000;
             if (k == 0) {
-                if (lo < (u32) data_027e0840) {
-                    lo = (u32) data_027e0840;
+                if (lo < (u32) 0x027e0840) {
+                    lo = (u32) 0x027e0840;
                 }
                 return (void *) lo;
             }
             if (k < 0) {
-                return (void *) ((u32) data_027e0840 - k);
+                return (void *) ((u32) 0x027e0840 - k);
             }
             return (void *) (hi - k);
         }

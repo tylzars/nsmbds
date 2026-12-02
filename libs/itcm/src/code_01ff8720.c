@@ -86,7 +86,7 @@ void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_14 = b->mUnk_22;
     a->mUnk_04 = -b->mUnk_20 * FX_GetDivResult() >> 12;
     FX_DivAsync(f, g);
-    a->mUnk_30 = b->mUnk_2c * ((u8) 0x1000 - (b->mUnk_20 + b->mUnk_22)) << 3;
+    a->mUnk_30 = b->mUnk_2c * (0x1000 - (b->mUnk_20 + b->mUnk_22)) << 3;
     a->mUnk_34 = b->mUnk_2e * (b->mUnk_20 - b->mUnk_22 + 0x1000) << 3;
     a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
 }
@@ -122,7 +122,7 @@ void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_14 = b->mUnk_22;
     a->mUnk_04 = -b->mUnk_20 * FX_GetDivResult() >> 12;
     FX_DivAsync(c, d);
-    a->mUnk_30 = (b->mUnk_2c * ((s8) 0x1000 - (b->mUnk_20 + b->mUnk_22)) << 3) - (b->mUnk_24 * b->mUnk_2c << 4);
+    a->mUnk_30 = (b->mUnk_2c * (0x1000 - (b->mUnk_20 + b->mUnk_22)) << 3) - (b->mUnk_24 * b->mUnk_2c << 4);
     a->mUnk_34 = (b->mUnk_2e * (b->mUnk_20 - b->mUnk_22 + 0x1000) << 3) + (b->mUnk_28 * b->mUnk_2e << 4);
     a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
 }

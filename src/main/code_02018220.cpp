@@ -333,25 +333,26 @@ void func_020183c0(Unk02088850 *a, u8 *b, s32 c, u32 d, u32 e) {
     }
 }
 
-// non-matching: regs, order: ldr of data_02088850 (ldr r2, [r1, #0]) before movs r1, #30 vs after muls r0, r1; 3 words
-// differ
 void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e) {
     u16 *f;
     u32 g;
     s32 i;
-    Unk02088850 *j = (Unk02088850 *) (a * 30 + (u32) data_02088850);
+    Unk02088850 *j;
+    j = (Unk02088850 *) (a * 30 + (u32) data_02088850);
     if (j->mUnk_1d == 0) {
+        j = (Unk02088850 *) ((vu32) (a * 30 + data_02088850));
         j = 0;
     }
-    func_020183c0(j, data_0208ae44 + ((data_0208ae1c + data_0208ae28) << 5), c, d, e);
+    func_020183c0(j, data_0208ae44 + (data_0208ae1c + data_0208ae28 << 5), c, d, e);
     f = data_0208ae38 + b;
-    g = data_0208ae24 | (data_0208ae1c + data_0208ae28);
+    g = data_0208ae24 | data_0208ae1c + data_0208ae28;
     for (i = 0; i < c; i++) {
         f[0] = g;
         f[0x20] = g + c;
         f++;
         g++;
     }
+
     data_0208ae28 += c * 2;
 }
 

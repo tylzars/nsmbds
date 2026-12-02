@@ -73,6 +73,19 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # Sources under these paths (folders or single files; the longest matching prefix wins) compile with another
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
+    "libs/itcm/src/code_01ff8720.c": "1.2/sp3",
+    "libs/autoload_2/src/code_020798c4.c": "1.2/base",
+    "libs/autoload_2/src/code_02078f50.c": "1.2/base",
+    "libs/autoload_2/src/code_02075178.c": "1.2/base",
+    "libs/autoload_2/src/code_0206f558.c": "1.2/base",
+    "libs/autoload_2/src/code_0206dfdc.c": "1.2/base",
+    "libs/autoload_2/src/code_0206d788.c": "1.2/base",
+    "libs/autoload_2/src/code_0206ccf0.c": "1.2/base",
+    "libs/autoload_2/src/code_02068edc.c": "1.2/base",
+    "libs/autoload_2/src/code_020668a4.c": "1.2/base",
+    "libs/autoload_2/src/code_020662d4.c": "1.2/base",
+    "libs/autoload_2/src/code_02062530.c": "1.2/base",
+    "libs/autoload_2/src/code_02061ac4.c": "1.2/base",
     "libs/autoload_2/src/code_02065f2c.c": "1.2/base",
     "libs/": "1.2/base",  # verified: MI_Init matches with base and not with sp3
     # verified 11-27 (docs/compiler.md, "Library files on 1.2/sp3"): every autoload_2 file has functions that match
@@ -350,5 +363,4 @@ LCF_SYMBOLS = {
     # "SDK_SYS_STACKSIZE": "0",
     "data_00000000": "0",
     "data_00000600": "0x600",
-    "data_027e0840": "0x027e0840",
 }

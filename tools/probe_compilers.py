@@ -300,7 +300,7 @@ def main() -> None:
     ap.add_argument("source", type=Path)
     ap.add_argument("--flags", action="append", default=None,
                     help="optimization flag set(s) to try (default: several)")
-    ap.add_argument("--only", help="substring filter on compiler dirs")
+    ap.add_argument("--only", help="substring filter on compiler dirs (comma list: any)")
     ap.add_argument("--unit", help="probe with the build's compiler and complete flags for this source path "
                                    "(e.g. src/Main/Some/Unit.c); with --flags, only -O/-inline/-ipa are replaced")
     ap.add_argument("-v", "--verbose", action="store_true")
@@ -330,7 +330,7 @@ def main() -> None:
         flag_sets = [f"{f} -thumb".strip() for f in flag_sets]
     compilers = sorted(p.parent for p in MWCC_ROOT.glob("*/*/mwccarm.exe"))
     if a.only:
-        compilers = [c for c in compilers if a.only in str(c)]
+        compilers = [c for c in compilers if any(o in str(c) for o in a.only.split(","))]   # a comma list: any of them
 
     out_dir = ROOT / "build/probe"
     out_dir.mkdir(parents=True, exist_ok=True)
