@@ -69,13 +69,12 @@ UnkStruct_02019948::UnkStruct_02019948() {
 UnkStruct_02019948::~UnkStruct_02019948() {
 }
 
-// non-matching: ldr r0, [r5, #88] and cmp r0, #0 after the func_02019b7c call, not ldr r1, [r5, #88] and cmp r1, #0; 2 words differ
 BOOL UnkStruct_02019948::func_02019948(NNSG3dResFileHeader *a, u32 b, s32 c) {
     mUnk_58 = func_02019b7c(a, b, &mUnk_5c);
     if (mUnk_58 == 0) {
         return 0;
     }
-    ((void (*)(NNSG3dRenderObj *)) func_02057dc4)(&mUnk_04);
+    func_02057dc4(&mUnk_04, (NNSG3dResMdl *) mUnk_58);
     mUnk_04.mPtrUser = 0;
     func_02059f10((struct Unk0205a094 *) mUnk_58, c);
     func_0205a2d8((struct Unk0205a094 *) mUnk_58, 0, 0x80);

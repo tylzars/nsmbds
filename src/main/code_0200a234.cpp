@@ -128,8 +128,6 @@ BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     return 1;
 }
 
-// non-matching: the zero store strh sl, [r0, r1] comes first and the 8 store strh r3, [r0, r1] after strh sl, [r8, r1], not the 8 store first;
-// the pool words from +0x12c are in a different order (data_0208767c first, not data_02087664); 2 words differ
 void func_0200a9d0(void) {
     s32 i;
     s32 j;
@@ -139,12 +137,12 @@ void func_0200a9d0(void) {
     data_02087674 = 0;
     for (i = 0; i < 2; i++) {
         data_02087660[i] = 0;
-        data_0208767c[i] = 0;
         data_02087664[i] = 0;
         data_0208768c[i] = 0;
-        data_02087684[i] = 16;
         data_02087688[i] = 0;
+        data_02087684[i] = 16;
         data_02087680[i] = 8;
+        data_0208767c[i] = 0;
         for (j = 0; j < 4; j++) {
             data_020876a0[i][j] = 0;
             data_02087690[i][j] = 0;
