@@ -79,9 +79,6 @@ BOOL UnkStruct_02170144::func_ov054_02163f5c() {
     return 1;
 }
 
-// non-matching: regs: add r8, r4, #3328 and ldrsb r7, [r8, #91] vs add r9, r4, #3328 and ldrsb r7, [r9, #91]; add r9,
-// r4, r6 and ldrb r7, [r9, #3430] vs add r8, r4, r6 and ldrb r7, [r8, #3430]; ldr r9, [r5, #3048] and add r7, r5, #3072
-// vs ldr r7, [r5, #3048] and add r8, r5, #3072; 28 words differ (first +0x11c)
 BOOL UnkStruct_02170144::func_ov054_0216400c() {
     s32 i;
     if (mUnk_d70 == 0) {
@@ -116,7 +113,7 @@ BOOL UnkStruct_02170144::func_ov054_0216400c() {
                 }
                 mUnk_b6c[i].mUnk_04 += mUnk_be4[i].mUnk_04;
                 mUnk_b6c[i].mUnk_08 += mUnk_be4[i].mUnk_08;
-                mUnk_cd4[i].mUnk_04 += (mUnk_be4[i].mUnk_04 << 14) >> 16;
+                mUnk_cd4[i].mUnk_04 += (s16) ((mUnk_be4[i].mUnk_04) >> 2);
                 mUnk_c5c[i].mUnk_04 += 16;
                 if (mUnk_c5c[i].mUnk_04 > 0x800) {
                     mUnk_c5c[i].mUnk_04 = 0x800;

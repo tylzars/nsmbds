@@ -56,8 +56,8 @@ s32 UnkStruct_02184c9c::func_v9() {
     return TRUE;
 }
 
-// non-matching: regs: add r1, ip, r1 vs add r1, r1, ip at +0x94; asr r2, r4, #4 vs asr r1, r4, #4 and mul r2, r4, r2 vs
-// mul r0, r2, r0 with mUnk_6f8 in r4 vs r2; str r3, [sp] vs str r4, [sp]; 13 words differ (first +0x94)
+// non-matching: regs: add r1, ip, r1 vs add r1, r1, ip at +0x94 (the operands of one add swapped); 1 words differ
+// (first +0x94)
 BOOL UnkStruct_02184c9c::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
@@ -73,7 +73,7 @@ BOOL UnkStruct_02184c9c::func_v20() {
         mUnk_6c8.y = mUnk_5c.y + (v3 >> 1);
         mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
     }
-    u32 v7 = (u32) ((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2] << 4) >> 16;
+    u32 v7 = (u16) (((u16) mUnk_6f8 * data_02080304[(v1 >> 4) * 2]) >> 12);
     mUnk_6fa = v7;
     {
         UnkStruct_020391e8 v4;

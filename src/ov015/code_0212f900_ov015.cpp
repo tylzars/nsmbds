@@ -275,8 +275,6 @@ void UnkStruct_0213473c::func_ov015_02130768(s32 a) {
     (this->*mUnk_6d0)(a);
 }
 
-// non-matching: `add r0, r4, #1536` and `ldrsh r1, [r0, #218]` with `strh r1, [r0, #218]`,
-// not `add r1, r4, #1536` and `ldrsh r0, [r1, #218]` with `strh r0, [r1, #218]`; 44 words differ
 BOOL UnkStruct_0213473c::func_ov015_021307bc() {
     if (mUnk_6d8 == 0) {
         *(s8 *) ((u8 *) func_02020608(0) + 0x7b7) = 0;
@@ -314,7 +312,7 @@ BOOL UnkStruct_0213473c::func_ov015_021307bc() {
                 }
                 break;
             case 1:
-                if (((u32) mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16 == 0x22) {
+                if ((u16) (((u32) mUnk_3f4.mUnk_90.mUnk_04) >> 12) == 0x22) {
                     mUnk_6f2 = 1;
                     mUnk_6f1 = 6;
                     mUnk_6da = 2;

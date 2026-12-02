@@ -131,7 +131,6 @@ void UnkStruct_0213d88c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
 }
 
-// non-matching: mov r2, #196608 comes before the ldr r1, [pc, #24], not after it; 2 words differ (first +0xd0)
 void UnkStruct_0213d88c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     if (b->mUnk_0c == 0x79) {
         func_ov026_0213d1a0();
@@ -150,6 +149,7 @@ void UnkStruct_0213d88c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     if ((v3 == 1 && v1 > 0) || (v3 == 0 && v1 < 0)) {
         mUnk_4e8 = 0x30000;
         func_ov026_0213d684(data_ov026_0213d7d0);
+        return;
     }
 }
 

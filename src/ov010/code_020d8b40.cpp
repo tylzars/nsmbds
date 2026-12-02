@@ -534,11 +534,10 @@ void UnkStruct_ov010_02125228::func_v71() {
     ((UnkStruct_0201325c *) this)->func_0204d08c();
 }
 
-// non-matching: lsl r1, r3, #20 before lsr r1, r1, #16, not lsl r1, r3, #4; 1 words differ (first +0x34)
 BOOL UnkStruct_ov010_02125228::func_ov010_020d9c78() {
     if (mUnk_444.mUnk_64 & 0x400000) {
         if (mUnk_4c0 == 0) {
-            func_ov000_020af844((Unk020af0cc *) data_ov000_020cad40, mUnk_408.x << 4, -(mUnk_408.y >> 12));
+            func_ov000_020af844((Unk020af0cc *) data_ov000_020cad40, mUnk_408.x >> 12, -(mUnk_408.y >> 12));
         }
         ((UnkStruct_0201325c *) this)->func_0204d08c();
         return 1;

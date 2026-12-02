@@ -516,9 +516,8 @@ void func_ov010_020f6304(void) {
     func_02009c64(0x52d, 0);
 }
 
-// non-matching: `lsl r6, r4, #8` and `lsl r5, r3, #8` before the loop with `add r6, r6, r5` in it, not `lsl r0, r5, #8`
-// inside the loop with `add r5, r5, r4`; `asr r0, r0, #16` after each `lsl r0, r0, #11` is followed by `lsl r0, r0,
-// #16` and `asr r2, r0, #16` (+0x64, +0x8c); v8 in r8 and the end pointer in r4, not sl and r9; size 0xdc vs 0xc4
+// non-matching: size: ldrh [r0, #52] in r2 and the pool load before mvn r1, #95 vs ldrh into r1 after add sl, r0, #8;
+// the table products in r4, r3, sl vs r5, r7; size 0xcc vs 0xc4
 void UnkStruct_020f601c::func_ov010_020f631c() {
     s32 v1 = (mUnk_34 >> 4) * 2;
     s32 v2 = data_02080304[v1 + 1];
@@ -530,11 +529,11 @@ void UnkStruct_020f601c::func_ov010_020f631c() {
     s16 *v8 = mUnk_08;
     do {
         s32 v9 = v5 + 0x100000;
-        v8[2] = (-v5 << 11) >> 16;
-        v8[5] = (-v5 << 11) >> 16;
+        v8[2] = (s16) ((-v5) >> 5);
+        v8[5] = (s16) ((-v5) >> 5);
         s32 v11 = func_01ffc9c0(v4 << 8, v9);
-        v8[0] = (v11 << 11) >> 16;
-        v8[3] = (v11 << 11) >> 16;
+        v8[0] = (s16) ((v11) >> 5);
+        v8[3] = (s16) ((v11) >> 5);
         s32 v12 = func_01ffc9c0(0x2000000, v9);
         v8[1] = v12 >> 5;
         v8[4] = -v12 >> 5;

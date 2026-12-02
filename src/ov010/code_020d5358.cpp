@@ -391,9 +391,9 @@ BOOL UnkStruct_02124cb8::func_v20() {
     return 1;
 }
 
-// non-matching: lr, not ip, in the and, movne #4 and strb [r1, r0] chain, addne r2, lr, #1 before ldrne ip, [r1, #96];
-// ldr [r1, #100] and ldr [pc, #280] in r3 and r2, not r2 and r3; strh [sp, #8] after rsb r0, r0, #0 and lsl r2, r0, #4;
-// ldr r0, [r1, #96] and mov r1, #128, not ldr r1 and mov r0; 33 words differ (first +0x24)
+// non-matching: lr, not ip, in the and, movne #4 and strb [r1, r0] chain, with addne r2, lr, #1 before the ldrne
+// [r1, #96] and the andne after the strne; ldr r0, [r1, #96] and mov r1, #128, not ldr r1 and mov r0, through the
+// asr #12 / strh [sp, #6] / ldrsh / add #16 rows; 16 words differ (first +0x24)
 s32 UnkStruct_02124cb8::func_v0() {
     u32 v1 = mUnk_08;
     s32 v2 = data_02085a7c;
@@ -412,8 +412,8 @@ s32 UnkStruct_02124cb8::func_v0() {
         s32 v4;
         Unk020b3124A a;
         a.mUnk_06 = -(mUnk_5c.y >> 12);
-        a.mUnk_04 = a.mUnk_06 - ((s32) ((mUnk_08 & 0xff0) << 16) >> 16);
-        v4 = (s32) (-data_ov000_020cae70[v2][0] << 4) >> 16;
+        a.mUnk_04 = a.mUnk_06 - ((s16) ((mUnk_08 & 0xff0) >> 0));
+        v4 = (s16) ((-data_ov000_020cae70[v2][0]) >> 12);
         if (v4 > a.mUnk_04) {
             a.mUnk_04 = v4;
         }

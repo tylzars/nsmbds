@@ -109,9 +109,8 @@ BOOL UnkStruct_021702c8::func_ov054_021649c8(s32 a) {
     return 1;
 }
 
-// non-matching: regs: lsl r4, r1, #1 and mla r3, ip, r3, lr vs lsl lr, r1, #1 and mla r3, ip, r3, r4; ldr r2, [r0,
-// #1100] and ldrsh r2, [r1, r2] vs ldr r1, [r0, #1100] and ldrsh r2, [r2, r1] at +0x19c and +0x2bc; 19 words differ
-// (first +0x24)
+// non-matching: regs: the doubled index (lsl #1) in r4 and the [r0, #1108] load in lr vs lr and r4, from +0x24 to
+// +0x44; 5 words differ (first +0x24)
 void UnkStruct_021702c8::func_ov054_02164a84() {
     if (mUnk_448 == 0) {
         s32 v1 = mUnk_44c >> 5;
@@ -156,7 +155,7 @@ void UnkStruct_021702c8::func_ov054_02164a84() {
         data_ov000_020cadac[data_02085a7c] = data_ov000_020cae0c[data_02085a7c];
         data_ov000_020cae0c[data_02085a7c] = mUnk_40c.y;
     } else if (mUnk_448 == 2) {
-        s32 v4 = (s32) ((u32) (mUnk_44c << 25) >> 16) >> 4;
+        s32 v4 = (s32) ((u16) ((mUnk_44c) >> -9)) >> 4;
         s32 v5 = MUL_FIXED12_ROUNDED(mUnk_450, data_02080304[v4 * 2]);
         mUnk_40c.y = v5 + (mUnk_5c.y + mUnk_430);
         data_ov000_020cadac[data_02085a7c] = data_ov000_020cae0c[data_02085a7c];
@@ -181,7 +180,7 @@ void UnkStruct_021702c8::func_ov054_02164a84() {
             mUnk_448 = 0;
             return;
         }
-        s32 v6 = (s32) ((u32) (mUnk_44c << 25) >> 16) >> 4;
+        s32 v6 = (s32) ((u16) ((mUnk_44c) >> -9)) >> 4;
         s32 v7 = MUL_FIXED12_ROUNDED(data_02080304[v6 * 2], 0x3000);
         mUnk_40c.y = v7 + (mUnk_5c.y + mUnk_430);
         data_ov000_020cadac[data_02085a7c] = data_ov000_020cae0c[data_02085a7c];

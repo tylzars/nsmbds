@@ -1,8 +1,8 @@
 #include "ov097/code_021863d8_ov097.h"
 #include "registers.h"
 
-// non-matching: size: c in r8 vs r5, d >> 6 in r6 vs r4; ldrsh r9, [r6], #2 vs ldrsh r9, [r6] followed by a separate
-// add r6, r6, #2; size 0x7c4 vs 0x798
+// non-matching: size: c in r8 vs r5; asr r5, r2, #16 / asr r4, r3, #16 / asr r6, r6, #6 vs the >> 6 first in r4 and
+// the >> 16 values in r8 and r6, followed by lsl/asr #16 re-narrowing pairs at +0x4c; size 0x7a4 vs 0x798
 void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 c, s32 d, s32 e) {
     if (e != 0) {
         s32 v1 = b[0];
@@ -21,7 +21,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
         s32 v5 = c < 5 ? (c - 1) << 8 : 0x400;
         s32 v6 = v4 + v5;
         s32 v7 = c < 5 ? (c - 1) << 14 : 0x10000;
-        s16 v8 = (v7 << 8) >> 16;
+        s16 v8 = (s16) ((v7) >> 8);
         reg_G3_TEXCOORD = (u16) v8 | 0x1000000;
         reg_G3_VTX_XY = (u16) v3 << 16 | (u16) v6;
         reg_G3_TEXCOORD = 0;
@@ -101,7 +101,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
             } while (b < v2);
         }
         s16 v16 = *b;
-        s16 v17 = (v8 << 8) >> 16;
+        s16 v17 = (s16) ((v8) >> 8);
         s16 v18 = v3;
         s16 v19 = v16 + 320;
         s16 v20 = v16 - 704;
@@ -150,7 +150,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
             } while (b < v2);
         }
         s16 v16 = *b;
-        s16 v17 = (v8 << 8) >> 16;
+        s16 v17 = (s16) ((v8) >> 8);
         s16 v18 = v3;
         s16 v19 = v16 + 320;
         s16 v20 = v16 - 704;
@@ -199,7 +199,7 @@ void UnkStruct_021863d8::func_ov097_021863d8(UnkStruct_02039208 *a, s16 *b, s32 
             } while (b < v2);
         }
         s16 v16 = *b;
-        s16 v17 = (v8 << 8) >> 16;
+        s16 v17 = (s16) ((v8) >> 8);
         s16 v18 = v3;
         s16 v19 = v16 + 320;
         s16 v20 = v16 - 704;

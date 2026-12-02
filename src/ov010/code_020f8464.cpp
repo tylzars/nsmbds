@@ -301,14 +301,11 @@ void Unk020f8e78::func_ov010_020f9114() {
                         mUnk_ac, mUnk_ae);
 }
 
-// non-matching: the first lsl #10 result is in r3 (lsl r3, r1, #10 at +0x18), not r1; mov r1, #65536 and str r1,
-// [sp] at +0x1c, not mov r3, #65536 and str r3, [sp]; asr r5, r3, #16 at +0x28, not asr r5, r1, #16; 4 words differ
-// (first +0x18)
 void Unk020f8e78::func_ov010_020f9170() {
     s32 v3 = 0;
     v3 += mUnk_b8;
-    s32 v1 = (mUnk_98 << 10) >> 16;
-    s32 v2 = (mUnk_9c << 10) >> 16;
+    s32 v1 = (s16) ((mUnk_98) >> 6);
+    s32 v2 = (s16) ((mUnk_9c) >> 6);
     func_ov010_020f9434(&mUnk_28[3], 0, v3, 0x10000, v1, v2, mUnk_aa, mUnk_ac);
     func_ov010_020f9434(&mUnk_28[5], 0, v3, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
 }
@@ -346,14 +343,14 @@ void Unk020f8e78::func_ov010_020f92ac() {
     func_ov010_020f9434(&mUnk_28[8], 0, 0x8000, 0x10000, v3, v4, mUnk_ae, mUnk_b0);
 }
 
-// non-matching: ldr r1, [sp, #28] at +0x1c followed by lsl r1, r1, #16 and lsr r2, r1, #16, not ldrh r1, [sp, #28]
-// (likewise for the other three stack loads); push {r4, r5, r6, r7, r8, lr} without sub sp, sp, #4, not push {r4, r5,
-// r6, r7, lr} with it; size 0xec vs 0xd4
+// non-matching: frame: push {r4, r5, r6, r7, r8, lr} without a frame vs push {r4, r5, r6, r7, lr} with sub sp, sp,
+// #4; the four stack arguments loaded with ldr and narrowed with lsl/lsr #16 in another order than the asr/lsl #16
+// pairs; 47 words differ (first +0x0)
 void Unk020f8e78::func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i) {
     func_ov010_020f5d4c(b);
-    u16 v1 = (c << 8) >> 16;
-    u16 v3 = (e << 8) >> 16;
-    u16 v2 = (d << 8) >> 16;
+    u16 v1 = (u16) ((c) >> 8);
+    u16 v3 = (u16) ((e) >> 8);
+    u16 v2 = (u16) ((d) >> 8);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = v1 << 16;
     reg_G3_VTX_XY = (u16) h | ((u16) f << 16);

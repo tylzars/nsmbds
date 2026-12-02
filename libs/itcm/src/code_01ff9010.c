@@ -32,7 +32,6 @@ void func_01ff8f20(u32 a, const void *b, u32 c);
 void func_02066da4(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
 void func_020671ac(s32 *a);
 
-// non-matching: bne 0x348, not bne 0x344, at +0x17c; 1 words differ
 static inline u8 *func_01ff9898_inline(u8 *e, u32 i) {
     return e + *((u16 *) e) * i;
 }
@@ -158,8 +157,8 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
                 }
                 a->mUnk_e8(r, f, a->mUnk_00, *((u16 *) e));
             }
-            a->mUnk_b4 = r;
         }
+        a->mUnk_b4 = r;
     }
     if (c == 2) {
         a->mUnk_08 &= ~0x40;

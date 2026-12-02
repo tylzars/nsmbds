@@ -9,9 +9,8 @@ s32 UnkStruct_02124f7c::func_v7() {
     return UnkStruct_020986e0::func_v7();
 }
 
-// non-matching: y1 in lr: lsl r0, lr, #16 and lsr r2, r0, #16 before the first [r4, #1056] load, not lsr r0, r0, #16
-// after the second str r2, [sl]; x in r6: orr r0, r5, r0, lsr #16 before the second str r3, [r1], not after it;
-// [r4, #1152] in r1 and [r4, #1148] in r2, not r2 and r1; 49 words differ (first +0x108)
+// non-matching: regs: [r4, #1152] in r2 and [r4, #1148] in r1 vs r1 and r2, so the two orr at +0x114 and +0x11c take
+// their operands the other way; 4 words differ (first +0x108)
 s32 UnkStruct_02124f7c::func_v9() {
     UnkStruct_02039208 v1;
     func_ov010_020d6ff8();
@@ -46,17 +45,17 @@ s32 UnkStruct_02124f7c::func_v9() {
             reg_G3_TEXIMAGE_PARAM = mUnk_3f8;
             reg_G3_TEXPLTT_BASE = mUnk_3fc;
             reg_G3_BEGIN_VTXS = 1;
-            reg_G3_TEXCOORD = (u16) (((mUnk_478 + (mUnk_41c.mUnk_04 + mUnk_44c.mUnk_04)) << 8) >> 16) |
-                              ((u16) (((mUnk_41c.mUnk_08 + mUnk_44c.mUnk_08) << 8) >> 16) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mUnk_478 + (mUnk_41c.mUnk_04 + mUnk_44c.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mUnk_41c.mUnk_08 + mUnk_44c.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_10 = ((x >> 6) & 0x3ff) | (((y1 >> 6) & 0x3ff) << 10);
-            reg_G3_TEXCOORD = (u16) (((mUnk_478 + (mUnk_41c.mUnk_04 + mUnk_44c.mUnk_04)) << 8) >> 16) |
-                              ((u16) (((mUnk_428.mUnk_08 + mUnk_44c.mUnk_08) << 8) >> 16) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mUnk_478 + (mUnk_41c.mUnk_04 + mUnk_44c.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mUnk_428.mUnk_08 + mUnk_44c.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
-            reg_G3_TEXCOORD = (u16) (((mUnk_478 + (mUnk_428.mUnk_04 + mUnk_44c.mUnk_04)) << 8) >> 16) |
-                              ((u16) (((mUnk_428.mUnk_08 + mUnk_44c.mUnk_08) << 8) >> 16) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mUnk_478 + (mUnk_428.mUnk_04 + mUnk_44c.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mUnk_428.mUnk_08 + mUnk_44c.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x1 | ((u16) y << 16);
-            reg_G3_TEXCOORD = (u16) (((mUnk_478 + (mUnk_428.mUnk_04 + mUnk_44c.mUnk_04)) << 8) >> 16) |
-                              ((u16) (((mUnk_41c.mUnk_08 + mUnk_44c.mUnk_08) << 8) >> 16) << 16);
+            reg_G3_TEXCOORD = (u16) ((s16) ((mUnk_478 + (mUnk_428.mUnk_04 + mUnk_44c.mUnk_04)) >> 8)) |
+                              ((u16) ((s16) ((mUnk_41c.mUnk_08 + mUnk_44c.mUnk_08) >> 8)) << 16);
             reg_G3_VTX_XY = (u16) x1 | ((u16) y1 << 16);
             reg_G3_END_VTXS = 0;
         }

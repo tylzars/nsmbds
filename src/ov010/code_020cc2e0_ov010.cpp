@@ -54,9 +54,6 @@ void UnkStruct_020cc2e0B::func_ov010_020cc420(UnkStruct_02039208 *a, u8 b) {
     mUnk_470 = data_ov010_02123c00;
 }
 
-// non-matching: each pair of loads from [r2, #4]/[r2, #8], [r2, #8]/[r2, #4] and [r2, #16]/[r2, #20] is into ip and r3
-// in the other order (ldr ip, [r2, #8] then ldr r3, [r2, #4], not ldr r3, [r2, #8] then ldr ip, [r2, #4]), with the
-// lsl/asr/lsr temporaries swapped to match; 22 words differ (first +0x84)
 void UnkStruct_020cc2e0B::func_ov010_020cc4cc() {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
@@ -77,18 +74,18 @@ void UnkStruct_020cc2e0B::func_ov010_020cc4cc() {
     Unk020cc4cc *p = mUnk_10;
     s32 f = p->mUnk_08 + 0x80000;
     s32 g = p->mUnk_04;
-    u16 h = (u16) ((f << 10) >> 16);
-    reg_G3_VTX_16 = (u16) ((g << 10) >> 16) | (h << 16);
+    u16 h = (u16) ((s16) ((f) >> 6));
+    reg_G3_VTX_16 = (u16) ((s16) ((g) >> 6)) | (h << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) ((p->mUnk_10 << 10) >> 16) | (h << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((p->mUnk_10) >> 6)) | (h << 16);
     Unk020cc4cc *e = p + 31;
     while (p < e) {
         s32 a = p->mUnk_04;
         s32 b = p->mUnk_08;
-        reg_G3_VTX_XY = (u16) ((a << 10) >> 16) | ((u16) ((b << 10) >> 16) << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((a) >> 6)) | ((u16) ((s16) ((b) >> 6)) << 16);
         s32 c = p->mUnk_10;
         s32 d = p->mUnk_14;
-        reg_G3_VTX_XY = (u16) ((c << 10) >> 16) | ((u16) ((d << 10) >> 16) << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((c) >> 6)) | ((u16) ((s16) ((d) >> 6)) << 16);
         p++;
     }
     reg_G3_END_VTXS = 0;
@@ -367,32 +364,26 @@ void UnkStruct_020ccb50::func_ov010_020cd09c() {
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: lsl r3, r1, #11 before lsl r1, r4, #11 and asr ip, r3, #16, not lsl r1, r1, #11 before lsl r3, r4, #11
-// and asr r1, r1, #16; lsl r4, r4, #11 then asr r4, r4, #16, not lsl ip, r4, #11 then asr r4, ip, #16; add lr, r4,
-// #4096 in the loop, not add r4, r4, #4096; 14 words differ (first +0x44)
 void UnkStruct_020ccb50::func_ov010_020cd14c() {
     UnkStruct_020391e8 *e = func_ov010_020f4800(mUnk_00, &mUnk_00[4], &mUnk_00[4], 4, 0x400);
     reg_G3_BEGIN_VTXS = 3;
     UnkStruct_020391e8 *p = &mUnk_00[4];
     s32 a = p->mUnk_04 + 0x1000;
     s32 y = p->mUnk_08 + 0x80000;
-    u16 h = (u16) ((y << 11) >> 16);
-    reg_G3_VTX_16 = (u16) ((a << 11) >> 16) | (h << 16);
+    u16 h = (u16) ((s16) ((y) >> 5));
+    reg_G3_VTX_16 = (u16) ((s16) ((a) >> 5)) | (h << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) (((a - 0x2000) << 11) >> 16) | (h << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((a - 0x2000) >> 5)) | (h << 16);
     do {
         s32 u = p->mUnk_04 + 0x1000;
-        u16 g = (u16) ((p->mUnk_08 << 11) >> 16);
-        reg_G3_VTX_XY = (u16) ((u << 11) >> 16) | (g << 16);
-        reg_G3_VTX_XY = (u16) (((u - 0x2000) << 11) >> 16) | (g << 16);
+        u16 g = (u16) ((s16) ((p->mUnk_08) >> 5));
+        reg_G3_VTX_XY = (u16) ((s16) ((u) >> 5)) | (g << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 5)) | (g << 16);
         p++;
     } while (p < e);
     reg_G3_END_VTXS = 0;
 }
 
-// non-matching: regs: ldr r4, [r3, #8] and add r1, ip, #4096 vs ldr r1, [r3, #8] and add r4, ip, #4096;
-// add lr, r4, #4096 in the loop, not add ip, r4, #4096; the lsl #10 and asr #16 pairs use r4, r1, lr, ip, r2 vs
-// r1, r4, r2, ip, r2 in other order; 15 words differ (first +0x98)
 void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     UnkStruct_020391e8 *e = func_ov010_020f4800((UnkStruct_020391e8 *) this, &mUnk_00[3], &mUnk_00[3], 8, 0x200);
     s32 z = a->z;
@@ -413,15 +404,15 @@ void UnkStruct_020cd5c8::func_ov010_020cd264(UnkStruct_02039208 *a) {
     s32 x0 = p->mUnk_04;
     s32 f = x0 + 0x1000;
     s32 g = p->mUnk_08 + 0x80000;
-    u16 h = (u16) ((g << 10) >> 16);
-    reg_G3_VTX_16 = (u16) ((f << 10) >> 16) | (h << 16);
+    u16 h = (u16) ((s16) ((g) >> 6));
+    reg_G3_VTX_16 = (u16) ((s16) ((f) >> 6)) | (h << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_VTX_XY = (u16) (((x0 - 0x1000) << 10) >> 16) | (h << 16);
+    reg_G3_VTX_XY = (u16) ((s16) ((x0 - 0x1000) >> 6)) | (h << 16);
     while (p < e) {
         s32 u = p->mUnk_04 + 0x1000;
-        u16 k = (u16) ((p->mUnk_08 << 10) >> 16);
-        reg_G3_VTX_XY = (u16) ((u << 10) >> 16) | (k << 16);
-        reg_G3_VTX_XY = (u16) (((u - 0x2000) << 10) >> 16) | (k << 16);
+        u16 k = (u16) ((s16) ((p->mUnk_08) >> 6));
+        reg_G3_VTX_XY = (u16) ((s16) ((u) >> 6)) | (k << 16);
+        reg_G3_VTX_XY = (u16) ((s16) ((u - 0x2000) >> 6)) | (k << 16);
         p++;
     }
     reg_G3_END_VTXS = 0;

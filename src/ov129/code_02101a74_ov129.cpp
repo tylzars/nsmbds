@@ -417,10 +417,9 @@ void UnkStruct_020c984cB::func_ov129_02102c3c() {
     func_ov129_02102a48(&mUnk_74, 16);
 }
 
-// non-matching: size: no stmfd sp!, {lr} and sub sp, sp, #4 at entry, and bx lr, not add sp, sp, #4 and ldmfd sp!,
-// {pc}; the data_020887f0 ldrb is in r2 and the mUnk_44 ldr in r1 before the first cmp, not r1 and r2; mul in ip, not
-// lr; size 0x17c vs 0x180
 void UnkStruct_020c984cB::func_ov129_02102c64() {
+    s32 a;
+    s32 b;
     mUnk_04.mUnk_04 = mUnk_04.mUnk_04 + ((data_0208b4c8[mUnk_44].mUnk_02 - mUnk_5c.mUnk_04) << 12);
     mUnk_04.mUnk_08 = mUnk_04.mUnk_08 + ((data_0208b4c8[mUnk_44].mUnk_03 - mUnk_5c.mUnk_08) << 12);
     if (mUnk_44 == data_020887f0) {
@@ -431,13 +430,15 @@ void UnkStruct_020c984cB::func_ov129_02102c64() {
     } else if (mUnk_44 < data_020887f0) {
         s32 v3 = mUnk_04.mUnk_08;
         s32 v4 = mUnk_04.mUnk_04;
+        b = (v3 - 0x28000) * (((data_02088804 - 1 - mUnk_44) << 3) + 1);
         mUnk_80.mUnk_04 = ((((v4 >> 12) - 116) * (72 - (v3 >> 12)) / 32) << 12) + 0x74000;
-        mUnk_80.mUnk_08 = 0x28000 - (v3 - 0x28000) * (((data_02088804 - 1 - mUnk_44) << 3) + 1) / 8;
+        mUnk_80.mUnk_08 = 0x28000 - b / 8;
     } else {
         s32 v5 = mUnk_04.mUnk_08;
         s32 v6 = mUnk_04.mUnk_04;
+        a = (data_02088804 - 1 - mUnk_44) << 3;
         mUnk_80.mUnk_04 = ((((v6 >> 12) - 116) * (72 - (v5 >> 12)) / 32) << 12) + 0x74000;
-        mUnk_80.mUnk_08 = 0x28000 - (v5 - 0x28000) * (((data_02088804 - 1 - mUnk_44) << 3) + 9) / 8;
+        mUnk_80.mUnk_08 = 0x28000 - (v5 - 0x28000) * (a + 9) / 8;
     }
     mUnk_5c.mUnk_04 = data_0208b4c8[mUnk_44].mUnk_02;
     mUnk_5c.mUnk_08 = data_0208b4c8[mUnk_44].mUnk_03;

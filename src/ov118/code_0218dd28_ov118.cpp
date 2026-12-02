@@ -385,8 +385,6 @@ UnkStruct_0218ff00 *func_ov118_0218ecbc(void) {
     return new UnkStruct_0218ff00;
 }
 
-// non-matching: regs: ldr r6, [r4, #4] and ldr r2, [r4, #8] vs ldr r2, [r4, #4] and ldr r6, [r4, #8] after str ip,
-// [r3]; asr lr, r6, #16 and lsl r2, lr, #16 vs asr r2, r2, #16 and lsl r2, r2, #16; 7 words differ (first +0xa4)
 void func_ov118_0218ed5c(u16 *a, UnkStruct_02039208 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d,
                          UnkStruct_020391e8 *e) {
     UnkStruct_020391e8 *v1 = func_ov010_020f4800((UnkStruct_020391e8 *) c, (UnkStruct_020391e8 *) d, (UnkStruct_020391e8 *) e, 4, 0x400);
@@ -405,8 +403,8 @@ void func_ov118_0218ed5c(u16 *a, UnkStruct_02039208 *b, UnkStruct_020391e8 *c, U
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_COLOR = 0x3ff;
-    u16 v6 = (e->mUnk_04 << 10) >> 16;
-    u16 v7 = (e->mUnk_08 << 10) >> 16;
+    u16 v6 = (s16) ((e->mUnk_04) >> 6);
+    u16 v7 = (s16) ((e->mUnk_08) >> 6);
     reg_G3_VTX_16 = v6 | (v7 << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_COLOR = 0x210;
@@ -414,8 +412,8 @@ void func_ov118_0218ed5c(u16 *a, UnkStruct_02039208 *b, UnkStruct_020391e8 *c, U
     e++;
     do {
         reg_G3_COLOR = 0x3ff;
-        u16 v8 = (e->mUnk_04 << 10) >> 16;
-        u16 v9 = (e->mUnk_08 << 10) >> 16;
+        u16 v8 = (s16) ((e->mUnk_04) >> 6);
+        u16 v9 = (s16) ((e->mUnk_08) >> 6);
         reg_G3_VTX_XY = v8 | (v9 << 16);
         reg_G3_COLOR = 0x210;
         e++;

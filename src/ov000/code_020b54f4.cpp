@@ -250,11 +250,9 @@ void UnkStruct_020b4d94::func_ov000_020b566c(Unk020b4d94A *a, u32 c) {
     a->mUnk_c10 = ((u16 *) (&data_ov000_020c7eac))[data_ov000_020c77b8[c]];
 }
 
-// non-matching: `ldr r3, [r1, #3072]` then `add r0, r1, #3072` and `ldrb r3, [r3, r2]`,
-// not `ldr r0, [r1, #3072]`, `add r3, r1, #3072` and `ldrb ip, [r0, r2]`; 12 words differ
 void UnkStruct_020b4d94::func_ov000_020b5634(Unk020b4d94A *a, s32 b) {
     a->mUnk_c10 = a->mUnk_c00[b] & 0xff;
-    a->mUnk_c10 = a->mUnk_c10 | ((u32) ((a->mUnk_c00[b + 1] & 0xff) << 24) >> 16);
+    a->mUnk_c10 = a->mUnk_c10 | ((u16) ((a->mUnk_c00[b + 1] & 0xff) >> -8));
 }
 
 void UnkStruct_020b4d94::func_ov000_020b54f4(Unk020b4d94A *a) {

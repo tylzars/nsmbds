@@ -611,8 +611,6 @@ BOOL UnkStruct_02133a9c::func_ov016_02131f74() {
     return 1;
 }
 
-// non-matching: ldr r1, [r4, #2192] and the shifted value in r1 with the pool load (ldr r0, [pc, #40]) in r0,
-// not ldr r0, [r4, #2192] with the shifted value in r0 and the pool load in r3; 7 words differ
 BOOL UnkStruct_02133a9c::func_ov016_021320d8() {
     s8 s = mUnk_985;
     if (s == 0) {
@@ -626,7 +624,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021320d8() {
             func_ov016_02133544(&data_ov016_02133be8);
             func_ov010_020f982c(7, mUnk_2be);
             mUnk_94c = 1;
-            s16 h = (u32) ((mUnk_88c.x - 0x20000) << 4) >> 16;
+            s16 h = (u16) ((mUnk_88c.x - 0x20000) >> 12);
             ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020acf50(h, 1);
         }
     }

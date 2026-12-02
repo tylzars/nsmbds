@@ -318,10 +318,8 @@ void UnkStruct_0215d25c::func_ov054_0215dda4(s32 a) {
     }
 }
 
-// non-matching: regs: mul r1, r0, r2 and ldrh r0, [r0, #180] with lsl/lsr result in r1 vs mul r2, r0, r2 and ldrh r1,
-// [r0, #180] with lsl/lsr result in r0, the cmp rows after it using r1 vs r0; 11 words differ (first +0x1c)
 void UnkStruct_0215d25c::func_ov054_0215de14() {
-    u32 v1 = (((func_0200e6f4() & 0x7fff) * 10) << 1) >> 16;
+    u32 v1 = (u16) (((func_0200e6f4() & 0x7fff) * 10) >> 15);
     s32 v2;
     if (mUnk_5b4 == 0) {
         if (v1 <= 2) {
