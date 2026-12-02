@@ -32,12 +32,12 @@ void UnkStruct_02138af8::func_ov130_02128d50() {
 }
 
 void UnkStruct_02138af8::func_ov130_02128dc8(s32 a) {
-    func_02018a14(G2_GetBG0CharPtr(), 0, 15, G2_GetBG0ScrPtr(), 612, 24, 4);
+    func_02018a14((u8 *)G2_GetBG0CharPtr(), 0, 15, (u16 *)G2_GetBG0ScrPtr(), 612, 24, 4);
     func_0201846c((s16) a, 0, 0, 1, 0);
 }
 
 void UnkStruct_02138af8::func_ov130_02128e30() {
-    func_02018a14(G2S_GetBG0CharPtr(), 0, 15, G2S_GetBG0ScrPtr(), 0, 32, 32);
+    func_02018a14((u8 *)G2S_GetBG0CharPtr(), 0, 15, (u16 *)G2S_GetBG0ScrPtr(), 0, 32, 32);
     u16 v1 = 0;
     for (s32 v2 = 0; v2 < 4; v1++, v2++) {
         func_0201832c(v2, (v1 + 1) * 96 + 8, 16, 1, 0);

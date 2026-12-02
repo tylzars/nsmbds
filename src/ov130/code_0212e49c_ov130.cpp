@@ -59,8 +59,8 @@ s32 UnkStruct_02138c98::func_v0() {
     v4 = func_020087f0(0xc80a);
     GXS_LoadOBJPltt(v4, 0, 0x200);
     func_020087c0(v4);
-    func_02018a3c(G2S_GetBG0CharPtr(), 0, 15, G2S_GetBG0ScrPtr(), 0, 32, 32);
-    func_02018a3c(G2_GetBG1CharPtr(), 0, 15, G2_GetBG1ScrPtr(), 612, 24, 4);
+    func_02018a3c((u8 *)G2S_GetBG0CharPtr(), 0, 15, (u16 *)G2S_GetBG0ScrPtr(), 0, 32, 32);
+    func_02018a3c((u8 *)G2_GetBG1CharPtr(), 0, 15, (u16 *)G2_GetBG1ScrPtr(), 612, 24, 4);
     if (func_02046c78() != 0) {
         func_0201846c(118, 0, 0, 1, 0);
         func_ov130_021347e4(118, 6);

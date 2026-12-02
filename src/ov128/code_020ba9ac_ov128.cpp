@@ -196,7 +196,7 @@ void UnkStruct_020bb3b4::func_v35(s32 param_1) {
     func_02066edc(0, (u32 *) G2_GetBG1ScrPtr(), 2048);
     u32 a = G2_GetBG1CharPtr();
     u32 b = G2_GetBG1ScrPtr();
-    func_02018a3c(a, 128, 0, b + 2048, 100, 24, 12);
+    func_02018a3c((u8 *)a, 128, 0, (u16 *)(b + 2048), 100, 24, 12);
     func_0201846c(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mUnk_98 = func_02060f04();

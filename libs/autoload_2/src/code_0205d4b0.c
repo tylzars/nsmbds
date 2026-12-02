@@ -1,4 +1,5 @@
 #include "code_0205d4b0.h"
+#include "code_0205d1b0.h"
 #include "code_02055adc.h"
 #include "code_02055ca0.h"
 #include "code_02060d10.h"
@@ -11,6 +12,9 @@
 #include "code_0206c648.h"
 #include "code_02065cb0.h"
 #include "code_020659f8.h"
+typedef void (*SNDAlarmHandler)(void *);
+extern void SND_SetupAlarm(s32 a, u32 b, u32 c, SNDAlarmHandler d, void *e);
+extern s32 func_020684a8(s32 a, s32 b);
 
 extern u8 data_02092bf8[];
 extern u8 data_02092bec[];
@@ -37,44 +41,36 @@ extern u8 data_027e0834[];
 extern void SND_SetPlayerVolume(s32 a, s32 b);
 extern void SND_StopSeq(s32 a);
 extern void func_02067a54(s32 a);
-extern void func_0205d400(Unk0205d4b0 *a, s32 b);
 extern void SND_PrepareSeq(s32 a);
-extern void SND_SetTrackAllocatableChannel(s32 a, s32 b, s32 c);
+extern void SND_SetTrackAllocatableChannel(s32 a, u32 b, u32 c);
 extern s32 func_02067db4(void);
 extern u32 func_020684fc(void);
-extern s32 SND_IsFinishedCommandTag(s32 a);
+extern u32 SND_IsFinishedCommandTag(u32 a);
 extern void SND_StartPreparedSeq(s32 a);
 extern void func_020679ac(s32 a);
 extern void SND_SetPlayerLocalVariable(s32 a, s32 b, s32 c);
-extern s32 func_020684a8(s32 a);
 extern void SND_SetPlayerTempoRatio(s32 a, s32 b);
-extern void SND_SetTrackPan(s32 a, s32 b, s32 c);
-extern void SND_SetTrackPitch(s32 a, s32 b, s32 c);
-extern void SND_SetTrackVolume(s32 a, s32 b, s32 c);
-extern void SND_SetTrackMuteEx(s32 a, s32 b, s32 c);
+extern void SND_SetTrackPan(s32 a, u32 b, s32 c);
+extern void SND_SetTrackPitch(s32 a, u32 b, s32 c);
+extern void SND_SetTrackVolume(s32 a, u32 b, s32 c);
+extern void SND_SetTrackMuteEx(s32 a, u32 b, s32 c);
 extern void SND_SetPlayerChannelPriority(s32 a, s32 b);
 extern s32 func_0205f388(void *a);
 extern void *func_0205f320(void *a, s32 b, void (*c)(void *a, s32 b, s32 c, s32 d), s32 d, s32 e);
 extern void *func_0205f45c(void *a, s32 b);
-extern void func_0205d460(void *a, s32 b, s32 c, s32 d);
 extern void func_0205d2e4(s32 a);
-extern void SND_StopTimer(s32 a, s32 b, s32 c, s32 d);
-extern void SND_StartTimer(s32 a, s32 b, s32 c, s32 d);
-extern void SND_FlushCommand(s32 a);
-extern void SND_WaitForCommandProc(s32 a);
+extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
+extern void SND_StartTimer(u32 a, u32 b, u32 c, u32 d);
+extern u32 SND_FlushCommand(u32 a);
+extern void SND_WaitForCommandProc(u32 a);
 extern s32 func_02068534(s32 a);
-extern void SND_SetChannelVolume(s32 a, s32 b, s32 c);
-extern void func_0205d388(s32 a);
-extern void func_0205d348(s32 a);
+extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 extern s32 func_0205d304(void);
-extern s32 func_0205d364(s32 a);
-extern s32 func_0205d3b8(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 func_0207e344(s32 a, s32 b);
 extern void SND_SetupChannelPcm(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
-extern void SND_SetupAlarm(s32 a, s32 b, s32 c, void (*d)(Unk0205e464 *a), void *e);
 
 void func_0205d4b0(Unk0205d4b0 *a) {
     Unk0205d4b0H *h = a->mUnk_00;
@@ -193,7 +189,7 @@ void func_0205d774(Unk0205d4b0 *a, s32 b) {
         return;
     }
     func_02060ce4((Unk02060cb0 *)a->mUnk_1c, 0, b);
-    func_0205d400(a, 0);
+    func_0205d400((Unk0205d400 *) a, 0);
     a->mUnk_2c = 2;
 }
 
@@ -323,26 +319,17 @@ s32 func_0205db0c(Unk0205d4b0H *a, s32 b, s32 c) {
     return 1;
 }
 
-// non-matching: ldrb r1, [r3, #45] and ldrb r1, [r3, #60], not ldrb r0, [r3, #45] and ldrb r0, [r3, #60]; 2 words differ
 s32 func_0205db3c(Unk0205d4b0H *a, s32 b, s16 *c) {
     Unk0205d4b0 *p = a->mUnk_00;
-    u8 d;
-    s32 e;
-    u8 f;
-    u8 g;
-    u8 h;
+
     if (p == 0) {
         return 0;
     }
-    g = *((volatile u8 *) (&p->mUnk_2d));
-    f = g;
-    if ((h = h) == 0) {
+    if (p->mUnk_2d == 0) {
         *c = -1;
         return 1;
     }
-    e = *((volatile u8 *) (&p->mUnk_3c));
-    *c = func_020684a8(d);
-    d = e;
+    *c = func_020684a8(p->mUnk_3c, b);
     return 1;
 }
 
@@ -487,7 +474,7 @@ void func_0205de98(Unk0205d4b0H *a, s32 b) {
 }
 
 s32 func_0205dea8(s32 a, void *b, s32 c) {
-    Unk0205d6e4B *p = func_0205f320(b, c + 20, func_0205d460, 0, 0);
+    Unk0205d6e4B *p = func_0205f320(b, c + 20, (void (*)(void *, s32, s32, s32)) func_0205d460, 0, 0);
     void *h;
 
     if (p == 0) {
@@ -737,7 +724,7 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
     SND_SetupChannelPcm(3, l40, c, h != 0 ? 1 : 2, 0, r7, j, 0, fp, l);
     SND_SetupCapture(1, l36, c, r7, h, f, g);
     if (r6 >= 0) {
-        SND_SetupAlarm(r6, l48 + r5, l48, func_0205e19c, t);
+        SND_SetupAlarm(r6, l48 + r5, l48, (SNDAlarmHandler) func_0205e19c, t);
     }
     if (a == 1) {
         SND_SetOutputSelector(1, 2, 1, 1);

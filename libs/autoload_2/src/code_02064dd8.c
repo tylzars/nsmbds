@@ -2,6 +2,8 @@
 #include "code_0206f53c.h"
 #include "code_02065528.h"
 #include "code_02066e98.h"
+#include "code_01ff8160.h"
+#include "code_01ffa438.h"
 
 extern u8 data_027e0000[];
 extern u8 *data_0209429c;
@@ -14,12 +16,8 @@ extern Unk02064dd8 data_020942c4;
 extern Unk02064dd8 data_02094384;
 extern u8 data_0209450c[];
 
-extern u32 OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(u32 a);
 extern void OS_WakeupThread(void *a);
 extern void func_01ff85fc(void);
-extern void func_01ff8164(Unk02064dd8 *a);
-extern void func_01ffa7d8(u32 a);
 extern void func_020045ec(void);
 extern void func_02065ae4(Unk02064dd8 *a);
 
@@ -155,7 +153,7 @@ void func_02065148(Unk02064dd8 *a, u32 b) {
         a->mUnk_04 = b;
         a->mUnk_00 |= 0x80;
         a->mUnk_64 = 1;
-        func_01ff8164(a);
+        func_01ff8164((u8 *)a);
     } else {
         func_02065104(b);
     }
@@ -183,7 +181,7 @@ void func_020650a4(void) {
     }
     func_02065448(a);
     a->mUnk_64 = 2;
-    OS_WakeupThread(&a->mUnk_9c);
+    OS_WakeupThread((Unk02065528 *)&a->mUnk_9c);
     func_02064df0();
     func_01ff85fc();
     func_020045ec();

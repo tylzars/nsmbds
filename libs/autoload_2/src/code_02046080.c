@@ -2,6 +2,7 @@
 #include "code_02066e98.h"
 #include "code_0206f9e4.h"
 #include "code_02046644.h"
+#include "code_02070944.h"
 
 extern s32 data_0208b7c8;
 extern s32 data_0208b7c0;
@@ -13,8 +14,6 @@ extern Unk0208c0c0 data_0208c0c0[4];
 extern Unk0208e7e0 data_0208e7e0[4];
 
 extern u64 func_01ffa9a0(void);
-extern s32 WM_Disable(void (*a)(void));
-extern s32 WM_Enable(void (*a)(void));
 extern s32 func_0207b058(void);
 extern s32 func_0207af04(void *a);
 extern s32 func_0207b5c4(void);
@@ -137,7 +136,7 @@ void func_020461ac(void) {
 
 BOOL func_02046160(void) {
     if (WM_Init(data_0208d8e0, 1) == 0) {
-        if (WM_Enable(func_020461ac) == 2) {
+        if (WM_Enable((WirelessMessageCallback)func_020461ac) == 2) {
             return 1;
         }
         func_02046090();
@@ -153,7 +152,7 @@ BOOL func_02046090(void) {
     u64 a;
 
     if (data_0208b7c8 != 0) {
-        if (WM_Disable(func_0204614c) != 2) {
+        if (WM_Disable((WirelessMessageCallback)func_0204614c) != 2) {
             return 0;
         }
         a = func_01ffa9a0();

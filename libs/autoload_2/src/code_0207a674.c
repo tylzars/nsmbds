@@ -8,6 +8,7 @@
 #include "code_02075688.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
+#include "code_02070944.h"
 
 extern Unk0207b6e4 *data_02098088;
 extern Unk0207c1e4 *data_0209808c;
@@ -28,9 +29,6 @@ extern s32 func_02064120(u16 a);
 extern void func_02063fec(s32 a);
 extern void func_02065d0c(void);
 extern u16 WM_GetAllowedChannel(void);
-extern s32 WM_EndScan(void *a);
-extern s32 WM_Reset(void *a);
-extern s32 WM_EndMP(void *a);
 extern s32 func_02070ccc(void *a, s32 b, void *c, u16 d, s32 e, s32 f, s32 g);
 extern s32 func_02070f78(void *a, void *b, u16 c, void *d, u16 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_020774e4(void *a, s32 b);
@@ -380,7 +378,7 @@ void func_0207af9c(Unk0207b298 *a) {
 }
 
 void func_0207b018(void) {
-    s32 r = WM_EndScan(func_0207af9c);
+    s32 r = WM_EndScan((WirelessMessageCallback)func_0207af9c);
 
     if (r != 2) {
         func_0207b1ec(11, r);
@@ -721,7 +719,7 @@ void func_0207ba28(Unk0207b298 *a) {
 
 void func_0207bab8(void) {
     Unk0207b1ec m;
-    s32 r = WM_Reset(func_0207ba28);
+    s32 r = WM_Reset((WirelessMessageCallback)func_0207ba28);
     Unk0207c1e4 *p;
 
     if (r == 2) {
@@ -806,7 +804,7 @@ void func_0207bcc0(void) {
     Unk0207c1e4 *p;
 
     data_0209808c->mUnk_1c = 1;
-    r = WM_EndMP(func_0207bc34);
+    r = WM_EndMP((WirelessMessageCallback)func_0207bc34);
     if (r == 2) {
         return;
     }

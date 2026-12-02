@@ -11,7 +11,7 @@ extern void OS_SpinWait(u32 a);
 extern void func_02065d0c(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern void WaitByLoop(u32 a);
+extern void WaitByLoop(s32 a);
 extern void func_0206f3dc(u32 a, u32 b, s32 c);
 
 void func_0206f30c(u32 a) {

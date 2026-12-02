@@ -1,8 +1,8 @@
 #include "code_02067258.h"
+#include "code_01ffa438.h"
 
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
 extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
-extern void func_01ffa4ac(u32 a, const void *b, void *c, u32 d);
 
 void func_02067330(u32 a, const void *b, void *c, u32 d) {
     vu32 *p;
@@ -15,7 +15,7 @@ void func_02067330(u32 a, const void *b, void *c, u32 d) {
     p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    func_01ffa4ac(a, b, c, 0xaf000001);
+    func_01ffa4ac(a, (u8 *)b, (u32)c, 0xaf000001);
 }
 
 // non-matching: ldr r2, [r0, #4]! and lsr r7, r2, #8 with pople {r4-sl, lr} / bxle lr, not ldr r8, [r0], #4, lsr sl, r8, #8 and ble 0xd0; orr r7, r7, r9, lsl r4, not orr r3, r3, r9, lsl r2;

@@ -1,7 +1,7 @@
 #include "code_02057ba8.h"
 #include "code_02066e98.h"
+#include "code_01ff8be0.h"
 
-extern void func_01ff8be0(u32 *a);
 
 extern NNSG3dFuncAnmBlendMat data_020853fc;
 extern NNSG3dFuncAnmBlendJnt data_020853f8;
@@ -74,22 +74,21 @@ void func_02057d08(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
     c->mNext = b;
 }
 
-// non-matching: c in r1 (ldr r1, [r4, #8], ldrb r0, [r1]), not r2; 2 words differ
 void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
     void *c;
 
     c = b->mResAnm;
     switch (*(u8 *) c) {
     case 'M':
-        func_01ff8be0(a->mHintMatAnmExist);
+        func_01ff8be0(a->mHintMatAnmExist, (Unk01ff8be0 *) b);
         func_02057d08(&a->mAnmMat, b);
         break;
     case 'J':
-        func_01ff8be0(a->mHintJntAnmExist);
+        func_01ff8be0(a->mHintJntAnmExist, (Unk01ff8be0 *) b);
         func_02057d08(&a->mAnmJnt, b);
         break;
     case 'V':
-        func_01ff8be0(a->mHintVisAnmExist);
+        func_01ff8be0(a->mHintVisAnmExist, (Unk01ff8be0 *) b);
         func_02057d08(&a->mAnmVis, b);
         break;
     }

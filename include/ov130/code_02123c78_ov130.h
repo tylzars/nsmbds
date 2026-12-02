@@ -14,7 +14,7 @@ typedef struct Unk02123e40 {
 extern MtxFx43 data_027e0114;
 extern u8 data_ov130_02138680[][4];
 
-void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, s32 e);
+void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, u8 e);
 
 void *func_ov130_021249cc(Unk0204430c *a);
 Unk0204430c *func_ov130_021249d8(Unk0204430c *a);

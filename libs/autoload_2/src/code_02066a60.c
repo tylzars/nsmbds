@@ -1,12 +1,10 @@
 #include "code_02066a60.h"
 #include "code_01ffa438.h"
+#include "code_01ffd798.h"
 
 extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
 extern void MI_WaitDma(u32 a);
-extern void func_01ffdb44(u32 a, const void *b, void *c, u32 d);
-extern void func_01ffdb0c(u32 a, vu32 *b, void *c, u32 d);
-extern void func_01ffdaac(u32 a, vu32 *b, void *c, u32 d);
 
 void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
     if (c == 0) {
@@ -50,7 +48,7 @@ void func_02066cd4(u32 a, void *b, u32 c, u32 d) {
     }
     s = OS_DisableInterrupts();
     *(vu32 *) (0x040000e0 + a * 4) = c;
-    func_01ffdaac(a, (vu32 *) (0x040000e0 + a * 4), b, (d >> 2) | 0x85000000);
+    func_01ffdaac(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
     OS_RestoreInterrupts(s);
     while (*p & 0x80000000) {
     }
@@ -66,7 +64,7 @@ void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d) {
     p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    func_01ffdb44(a, b, c, (d >> 2) | 0x84000000);
+    func_01ffdb44(a, (u32)b, (u32)c, (d >> 2) | 0x84000000);
     while (*p & 0x80000000) {
     }
 }
@@ -81,7 +79,7 @@ void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d) {
     p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    func_01ffdb44(a, b, c, (d >> 1) | 0x80000000);
+    func_01ffdb44(a, (u32)b, (u32)c, (d >> 1) | 0x80000000);
     while (*p & 0x80000000) {
     }
 }
@@ -100,12 +98,12 @@ void func_02066b08(u32 a, void *b, u32 c, u32 d, void (*e)(u32), u32 f) {
         func_01ffa78c(a, e, f);
         s = OS_DisableInterrupts();
         *(vu32 *) (0x040000e0 + a * 4) = c;
-        func_01ffdb0c(a, (vu32 *) (0x040000e0 + a * 4), b, (d >> 2) | 0xc5000000);
+        func_01ffdb0c(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0xc5000000);
         OS_RestoreInterrupts(s);
     } else {
         s = OS_DisableInterrupts();
         *(vu32 *) (0x040000e0 + a * 4) = c;
-        func_01ffdb0c(a, (vu32 *) (0x040000e0 + a * 4), b, (d >> 2) | 0x85000000);
+        func_01ffdb0c(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
         OS_RestoreInterrupts(s);
     }
 }

@@ -481,14 +481,14 @@ s32 UnkStruct_0209a868::func_v3(s32 a) {
 }
 
 void UnkStruct_0209a868::func_v4(s32 a) {
-    func_02018a14(G2_GetBG0CharPtr(), 0, 0, G2_GetBG0ScrPtr(), 612, 24, 4);
+    func_02018a14((u8 *)G2_GetBG0CharPtr(), 0, 0, (u16 *)G2_GetBG0ScrPtr(), 612, 24, 4);
     func_0201846c(a, 0, 0, 1, 0);
     data_0208b594 |= 5;
 }
 
 void UnkStruct_0209a868::func_v5(s32 a) {
     s32 v1 = a == 161 ? 96 : 128;
-    func_02018a14(G2S_GetBG1CharPtr(), 0, 0, G2S_GetBG1ScrPtr(), 0, 32, 32);
+    func_02018a14((u8 *)G2S_GetBG1CharPtr(), 0, 0, (u16 *)G2S_GetBG1ScrPtr(), 0, 32, 32);
     func_0201846c(a, 0, v1, 1, 0);
     data_0208b590 |= 6;
 }

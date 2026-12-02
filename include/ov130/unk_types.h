@@ -1170,7 +1170,7 @@ extern u8 data_0208ae0c;
 
 extern u16 data_0208ae28;
 
-void func_020189a8(u32 a, u32 b, u32 c, u32 d);
+void func_020189a8(u16 *a, u32 b, u8 c, u8 d);
 
 extern s16 data_0208b5b4;
 

@@ -8,29 +8,20 @@
 #include "code_02055e84.h"
 #include "code_02055f30.h"
 #include "code_02065d40.h"
+#include "code_01ffa438.h"
+#include "code_0204430c.h"
+#include "code_02055f6c.h"
+#include "code_02056694.h"
+#include "code_020567a4.h"
 
 extern void func_020045ec(void);
-extern s32 func_01ffa6a0(void);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 
-extern void func_02056830(void *a, s32 b);
-extern u32 func_02056694(void *a);
-extern u32 func_02055f6c(void *a);
-extern u32 func_020567f4(void *a, s32 b);
-extern void func_02056868(void *a, void *b, s32 c);
-extern void func_020560e0(void *a, void *b, s32 c);
-extern void func_020568a8(void *a);
-extern void func_0205611c(void *a);
 extern void func_02065a70(OSMutex *a);
 extern void func_02065b2c(OSMutex *a);
 extern void func_02065b9c(OSMutex *a);
-extern void *func_020568b4(void *a, s32 b, u16 c);
-extern void *func_02056128(void *a, s32 b, u16 c);
 extern void *func_02064e60(void (*a)(void *, void *));
 extern void func_02064de0(void *a, void *b);
 extern void *func_02064dd8(void *a);
-extern void func_02044b48(void *a);
 
 extern Unk0208514c data_0208514c;
 extern Unk0208514c data_020850f4;
@@ -94,12 +85,12 @@ void func_02044d94(Unk02044cc8 *self, void *a) {
     func_020451dc(self);
 }
 
-u32 func_02044e00(Unk02044cc8 *self) {
-    return func_02056694(self->mUnk_14);
+u32 func_02044e00(Unk02044cc8 *self, void *a, u32 b) {
+    return func_02056694(self->mUnk_14, a, b);
 }
 
-u32 func_02044e10(Unk02044cc8 *self) {
-    return func_02055f6c(self->mUnk_14);
+u32 func_02044e10(Unk02044cc8 *self, void *a, u32 b) {
+    return func_02055f6c(self->mUnk_14, a, b);
 }
 
 // non-matching: ldr r1, [r6] before mov r0, r6 and ldr r3, [r1, #44], not mov r0, r6 then ldr r3, [r0] and ldr r3, [r3, #44]; 4 words differ
@@ -186,11 +177,11 @@ s32 func_02044fa4(void) {
 }
 
 void func_02044fac(Unk02044cc8 *self, void *a, s32 b) {
-    func_02056868(self->mUnk_14, a, func_02045014(b, 4));
+    func_02056868(self->mUnk_14, (u32) a, func_02045014(b, 4));
 }
 
 void func_02044fe0(Unk02044cc8 *self, void *a, s32 b) {
-    func_020560e0(self->mUnk_14, a, func_02045014(b, 4));
+    func_020560e0(self->mUnk_14, (u32) a, func_02045014(b, 4));
 }
 
 s32 func_02045014(s32 a, u32 b) {
@@ -492,7 +483,7 @@ void func_02045690(void) {
 
 void func_020456c0(void *a, void *b) {
     if (a == data_020942b4[1]) {
-        func_02044b48(b);
+        func_02044b48((s32)b);
     } else {
         func_02064de0(a, b);
     }

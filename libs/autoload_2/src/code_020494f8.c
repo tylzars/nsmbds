@@ -1,4 +1,5 @@
 #include "code_020494f8.h"
+#include "code_0204a1cc.h"
 #include "code_0208b7c4.h"
 #include "code_020696d0.h"
 #include "code_0206a284.h"
@@ -33,9 +34,6 @@ extern void func_020045ec(void);
 extern void func_020492a0(void);
 extern BOOL func_0207439c(u16 a, void *b, s32 c, void (*d)(Unk02049578 *));
 extern void func_02078794(void);
-extern void func_0204a3a8(u32 a);
-extern void func_0204a46c(u32 a);
-extern void func_0204a2e4(void);
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)
 {
@@ -368,8 +366,6 @@ void func_02049da4(u16 a) {
     data_0208b838.mUnk_00 = a;
 }
 
-// non-matching: regs: in case 14 the data_0208b838 address is in r0 (ldr r0, [pc, #252]), the constant 1 in r4 (mov r4, #1) and the halfwords in r1 and r3,
-// not r1 (ldr r1), ip (mov ip, #1), r2 and r4; 9 words differ
 void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     u32 intr;
     u16 m;
@@ -423,7 +419,7 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     case 14:
         data_0208b838.mUnk_04 &= ~(1 << a);
         data_0208b838.mUnk_06 |= 1 << a;
-        func_0204a2e4();
+        func_0204a2e4(a);
         break;
     case 7:
         data_0208b838.mUnk_08 &= ~(1 << a);

@@ -37,14 +37,16 @@ extern void func_0205df3c(s32 a, s32 b);
 extern s32 func_0205dea8(s32 a, void *b, s32 c);
 extern void func_0205e108(void *a);
 extern void func_0205e08c(void *a);
-extern void *func_0205d828(void *a, s32 b, s32 c);
-extern void *func_0205d6e4(s32 a, void *b);
-extern void func_0205d81c(void *a);
+typedef struct Unk0205d4b0 Unk0205d4b0;
+typedef struct Unk0205d4b0H Unk0205d4b0H;
+extern Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
+extern void *func_0205d6e4(s32 a, Unk0205d4b0 *b);
+extern void func_0205d81c(Unk0205d4b0 *a);
 extern void func_0205d7c4(void *a, void *b, u32 c, void *d);
-extern void func_0205dd00(void *a, s32 b);
-extern void func_0205dc9c(void *a, s32 b);
-extern void func_0205db80(void *a, s32 b, s32 c);
-extern void func_0205dba8(void *a, s32 b);
+extern void func_0205dd00(Unk0205d4b0H *a, s32 b);
+extern void func_0205dc9c(Unk0205d4b0H *a, s32 b);
+extern void func_0205db80(Unk0205d4b0H *a, s32 b, s32 c);
+extern void func_0205dba8(Unk0205d4b0H *a, s32 b);
 
 void func_02060474(Unk0205f7fcP *a) {
     func_02065b9c((Unk02065a28 *)data_02093c5c);

@@ -7,34 +7,30 @@
 #include "code_02046644.h"
 #include "code_02047f30.h"
 #include "code_020494f8.h"
+#include "code_0204a1cc.h"
+#include "code_0204ae54.h"
 #include "code_0206a2f0.h"
 #include "code_0206a7a8.h"
 #include "code_02070ccc.h"
 #include "code_01ffa438.h"
 
+typedef struct Unk02065528 Unk02065528;
+extern void OS_SleepThread(Unk02065528 *a);
 extern u32 func_0207ce20(void);
-extern void func_0204b000(void);
 extern u64 func_01ffa9a0(void);
 extern u32 OS_GetTickLo(void);
-extern void func_0204afec(u32 a, u32 b);
-extern u32 func_0204aa18(u32 a, u32 b, u32 c);
 extern void func_020480a4(void);
-extern u32 func_0204abc0(void);
-extern u32 func_0204aef8(void);
-extern u32 func_0204afcc(void);
-extern u32 func_0204ad28(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern u32 func_0204a77c(void);
-extern void func_0204a960(u32 (*a)(u8 *));
 extern u32 func_02070504(void (*a)(u16 *));
 extern u32 func_02065054(void *a);
 extern void func_02064fcc(void *a);
 extern void func_02065068(void *a);
 extern void func_020651e4(void *a, void (*b)(void *), void *c, void *d, u32 e, u32 f);
-extern void OS_SleepThread(void *a);
 extern void func_020491b4(void *a, void *b, u32 c);
-extern void func_02048f3c(void *a, void *b);
+typedef struct Unk02048890 Unk02048890;
+typedef struct Unk02048890N Unk02048890N;
+extern void func_02048f3c(Unk02048890 *a, Unk02048890N *b);
 
 extern u32 data_0208b7b8;
 extern u16 data_0208b798;
@@ -116,7 +112,7 @@ void func_020472a8(Unk0208c0c0 *a) {
     }
 }
 
-u32 func_020473bc(u32 a, u8 b, u32 c, u32 d) {
+u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
     u64 t;
 
     if (data_0208b7dc != 0) {
@@ -126,7 +122,7 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u32 d) {
     data_0208b7c0 = 0;
     data_0208b7d4 = a;
     data_020851f4 = b;
-    func_0204b000();
+    func_0204b000(a);
     if (data_0208b800 == 0) {
         if (func_0204785c() == 0) {
             return 0;
@@ -304,7 +300,7 @@ u32 func_02047a94(s32 a)
   }
   if (a != 0)
   {
-    func_0204a960(func_02047bdc);
+    func_0204a960((s32) func_02047bdc);
   }
   if (func_02070504(func_02047c90) != 0)
   {
@@ -414,7 +410,7 @@ void func_02047d48(void *a) {
         } else {
             FS_CloseFile((FSFile *)r->mUnk_38);
             s = OS_DisableInterrupts();
-            func_02048f3c(q, r);
+            func_02048f3c((Unk02048890 *)q, (Unk02048890N *)r);
             OS_RestoreInterrupts(s);
         }
     }

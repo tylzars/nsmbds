@@ -37,9 +37,9 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
 
-void func_02018a14(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-void func_02018a3c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-void func_0201832c(u32 a, u16 b, u32 c, u32 d, u32 e);
+void func_02018a14(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
+void func_02018a3c(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
+void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e);
 void func_0201846c(u32 a, u32 b, u32 c, u32 d, u32 e);
 void func_02023b30(u32 a, u32 b);
 void func_02023b44(u32 a, u32 b);
@@ -49,7 +49,7 @@ void func_02023b6c(u32 a, u32 b);
 void func_02023b80(u32 a, u32 b);
 void func_02023bd0(void);
 void func_02024ee0(void);
-void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g);
 
 void func_02023f80(u32 a, u32 b, BOOL c);
 void func_0202411c(void);

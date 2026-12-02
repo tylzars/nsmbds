@@ -8,14 +8,15 @@
 #include "code_02075178.h"
 #include "code_0207a674.h"
 
+typedef struct Unk0207a294 Unk0207a294;
+extern u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d);
 extern Unk0209804c *data_0209804c;
 extern u8 data_02085748;
 extern u32 data_02097ec8;
 
 extern void func_020045ec(void);
-extern void func_0207495c(void);
+extern void func_0207495c(u32 a);
 extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
-extern s32 func_0207a294(Unk02074b6cP *a, u32 b, void *c);
 extern s32 func_0207a5a4(Unk02074b6cT *a);
 extern void func_0207a414(Unk02074b6cT *a, void (*b)(Unk02074b6cT *a), s32 c, s32 d);
 extern s32 func_02076c50(s32 a, s32 b, void *c);
@@ -115,9 +116,9 @@ void func_02074e30(Unk02074b6cT *a) {
     }
 }
 
-// non-matching: counter in r0 (mov r0, #0; cmp r0, #16) with ldr r1, [r5] and mla r2, r1, r4, r2, not counter in r1 with ldr r0, [r5] and mla r3, r0, r4, r2;
-// ldr r7, [sp, #16], ldrb r4, [r2, #1317] and mla r0, r4, r3, r5, not ldr r6, [sp, #16], ldr r3, [sp, #12] and mla r5, r2, r4, r5;
-// the last loop uses add r2, r6, ip, lsl #4 and ldr r0, [r2, #60], not add lr, r6, #48 with add r0, lr, ip, lsl #4 and ldr r0, [r0, #12]; size 0x2b8 vs 0x2c4
+// non-matching: after func_0207c660, data_0209804c in r7 and the index in r5 (mla r2, r5, r4, r7), not r5 and r2
+// (mla r5, r2, r4, r5); the last loop uses add r2, r6, ip, lsl #4 and ldr r0, [r2, #60], not add lr, r6, #48 with
+// add r0, lr, ip, lsl #4 and ldr r0, [r0, #12]; size 0x2bc vs 0x2c4
 s32 func_02074b6c(void) {
     Unk02074b6cM m;
     Unk02074b6cO o;
@@ -144,7 +145,7 @@ s32 func_02074b6c(void) {
     if (i == 16) {
         return 21;
     }
-    func_0207495c();
+    func_0207495c(data_0209804c->mUnk_1525);
     if (func_02075fc0(&o, &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4,
                       data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0,
                       &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525]) == 0) {
@@ -157,7 +158,7 @@ s32 func_02074b6c(void) {
     addr = (o.mUnk_08 - data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4.mUnk_00[o.mUnk_0c]) +
            data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5d0[o.mUnk_0c];
     q = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5cc;
-    if (func_0207a294(q, addr, p) == 0) {
+    if (func_0207a294((Unk0207a294 *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
         if (func_0207a5a4(t) == 0) {
             if (q->mUnk_00 != 0) {

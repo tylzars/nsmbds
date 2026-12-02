@@ -9,6 +9,7 @@
 #include "code_02067258.h"
 #include "code_0206f010.h"
 #include "code_02065cb0.h"
+#include "code_01ffa438.h"
 
 extern Unk0206dfdc data_020962e0;
 extern u8 data_02096280[];
@@ -21,13 +22,10 @@ extern void func_02000b44(u32 a);
 extern void func_020045ec(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
 extern void OS_WakeupThread(void *a);
 extern void MI_StopDma(u32 a);
 extern u32 func_0206621c(void);
 extern void func_02065d0c(void);
-extern void func_01ffa6f0(u32 a, void (*b)(void));
 extern void func_0206f1fc(void *a);
 extern void func_0206f258(u32 a, u32 b, s32 c);
 extern s32 func_0206f010(Unk0206ebdc *a);
@@ -67,7 +65,7 @@ void func_0206ee38(void) {
     f = d->mUnk_3c;
     g = OS_DisableInterrupts();
     d->mUnk_114 &= ~0x4c;
-    OS_WakeupThread(&d->mUnk_10c);
+    OS_WakeupThread((Unk02065528 *)&d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)d->mUnk_44);
     }
@@ -127,7 +125,7 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
         }
         DC_InvalidateRange((void *) f, g);
         func_02065d0c();
-        func_01ffa6f0(0x80000, func_0206ee38);
+        func_01ffa6f0(0x80000, (void (*)(u32))func_0206ee38);
         OS_ResetRequestIrqMask(0x80000);
         OS_EnableIrqMask(0x80000);
         OS_RestoreInterrupts(l);
@@ -218,7 +216,7 @@ void func_0206eacc(void *a) {
     f = d->mUnk_3c;
     g = OS_DisableInterrupts();
     d->mUnk_114 &= ~0x4c;
-    OS_WakeupThread(&d->mUnk_10c);
+    OS_WakeupThread((Unk02065528 *)&d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)d->mUnk_44);
     }
@@ -347,7 +345,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     k = a->mUnk_3c;
     l = OS_DisableInterrupts();
     a->mUnk_114 &= ~0x4c;
-    OS_WakeupThread(&a->mUnk_10c);
+    OS_WakeupThread((Unk02065528 *)&a->mUnk_10c);
     if (a->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)a->mUnk_44);
     }
@@ -420,7 +418,7 @@ s32 func_0206e4fc(s32 a) {
     e = p->mUnk_3c;
     b = OS_DisableInterrupts();
     p->mUnk_114 &= ~0x4c;
-    OS_WakeupThread(&p->mUnk_10c);
+    OS_WakeupThread((Unk02065528 *)&p->mUnk_10c);
     if (p->mUnk_114 & 0x10) {
         func_02064fcc((Unk02064dd8 *)p->mUnk_44);
     }
@@ -560,7 +558,7 @@ void func_0206e184(u32 a, u32 b) {
         if (p->mUnk_0c == 0) {
             p->mUnk_08 = -3;
             p->mUnk_18 = 0;
-            OS_WakeupThread(&p->mUnk_10);
+            OS_WakeupThread((Unk02065528 *)&p->mUnk_10);
         }
     }
     p->mUnk_00->mUnk_00 = 0;

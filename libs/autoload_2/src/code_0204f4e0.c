@@ -5,18 +5,17 @@
 #include "code_02054a64.h"
 #include "code_02063b4c.h"
 #include "code_020539c4.h"
+#include "code_020507b4.h"
+#include "code_02052a8c.h"
 
 extern void func_02063c18(void);
 extern void func_02063b4c(void);
 extern void func_02063e34(void);
 extern void func_02063c60(void);
 extern void func_02050aa4(Unk0204f4e0E *a);
-extern void func_02050aa0(Unk0204f4e0E *a);
-extern void func_02052a8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_02052f04(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02051870(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b);
@@ -303,7 +302,7 @@ void func_0204fda4(Unk0204f4e0M *a) {
     func_02050aa4(&a->mUnk_2c[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
     case 0:
-        f = func_02052a8c;
+        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) func_02052a8c;
         break;
     case 1:
         f = func_02051bf8;
@@ -341,7 +340,7 @@ void func_0204fe80(Unk0204f4e0M *a) {
     func_02050aa4(&a->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
     case 0:
-        f = func_02052f04;
+        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) func_02052f04;
         break;
     case 1:
         f = func_02052340;
@@ -359,7 +358,7 @@ void func_0204fe80(Unk0204f4e0M *a) {
     if (r->mUnk_00.mUnk_b11 != 0) {
         g = func_02050aa4;
     } else {
-        g = func_02050aa0;
+        g = (void (*)(Unk0204f4e0E *)) func_02050aa0;
     }
     p = n->mUnk_08;
     if (p == 0) {

@@ -22,13 +22,13 @@ void UnkStruct_0212da50::func_v6() {
 }
 
 void UnkStruct_0212da50::func_v5(s32 a) {
-    func_02018a14(G2S_GetBG0CharPtr(), 0, 15, G2S_GetBG0ScrPtr(), 132, 24, 6);
+    func_02018a14((u8 *)G2S_GetBG0CharPtr(), 0, 15, (u16 *)G2S_GetBG0ScrPtr(), 132, 24, 6);
     func_0201846c(a, 0, 0, 1, 0);
     data_0208b590 |= 3;
 }
 
 void UnkStruct_0212da50::func_v4(s32 a) {
-    func_02018a14(G2_GetBG1CharPtr(), 0, 15, G2_GetBG1ScrPtr(), 612, 24, 4);
+    func_02018a14((u8 *)G2_GetBG1CharPtr(), 0, 15, (u16 *)G2_GetBG1ScrPtr(), 612, 24, 4);
     func_0201846c(a, 0, 0, 1, 0);
     data_0208b594 |= 6;
 }

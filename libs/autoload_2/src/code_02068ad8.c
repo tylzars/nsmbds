@@ -4,13 +4,10 @@
 #include "code_01ff80e0.h"
 #include "code_01ff81a8.h"
 #include "code_02064dd8.h"
+#include "code_01ffa438.h"
 
 extern u16 data_020960e4;
-extern void (*data_027e0394[])(u32 a, u32 b);
 extern s32 (*data_0208484c[])(FSFile *a);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 a);
-extern void func_01ffa6f0(u32 a, void (*b)(void));
 extern void func_01ffa7ec(void);
 
 static inline s32 FSi_TranslateCommand_inline(FSFile *a) {
@@ -88,7 +85,7 @@ void func_02068b44(void) {
         }
         reg_PXI_SUBP_FIFO_CNT = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
-        func_01ffa6f0(0x40000, func_01ffa7ec);
+        func_01ffa6f0(0x40000, (void (*)(u32))func_01ffa7ec);
         OS_EnableIrqMask(0x40000);
         j = 0;
         for (;;) {
@@ -115,7 +112,7 @@ void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b)) {
     u32 s = OS_DisableInterrupts();
     OSSystemWork *w = (OSSystemWork *) 0x027ffc00;
 
-    data_027e0394[a] = b;
+    data_027e0394[a] = (void (*)(u32, u32, u32))b;
     if (b != 0) {
         w->mPxiHandleChecker[0] |= 1 << a;
     } else {

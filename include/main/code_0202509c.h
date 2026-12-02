@@ -32,7 +32,7 @@ void func_02023b30(u32 a, u32 b);
 void func_020246f4(void);
 void func_020246d0(void);
 void func_02018ac0(void);
-void func_02018a3c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+void func_02018a3c(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
 void func_0201846c(u32 a, u32 b, u32 c, u32 d, u32 e);
 BOOL func_02023370(void);
 void func_02024bec(u32 a, u32 b, u32 c);

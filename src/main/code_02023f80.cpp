@@ -123,7 +123,7 @@ void func_02024244(u32 a, u32 b) {
     {
         u32 p = G2S_GetBG1CharPtr();
         u32 q = G2S_GetBG1ScrPtr();
-        func_02018a3c(p, 0, 15, q, 228, 24, 12);
+        func_02018a3c((u8 *)p, 0, 15, (u16 *)q, 228, 24, 12);
     }
     func_0201846c(a, 0, 0, 1, 0);
 }
@@ -192,7 +192,7 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         {
             u32 p = G2S_GetBG1CharPtr();
             u32 q = G2S_GetBG1ScrPtr();
-            func_02018a3c(p, 0, 15, q, 228, 24, 12);
+            func_02018a3c((u8 *)p, 0, 15, (u16 *)q, 228, 24, 12);
         }
         func_0201846c(a, 0, 0, 1, 0);
         func_02023b58(0, b);

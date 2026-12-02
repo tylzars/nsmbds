@@ -1,6 +1,7 @@
 #include "code_0204ff64.h"
 #include "code_020533dc.h"
 #include "code_020539c4.h"
+#include "code_02054a64.h"
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
@@ -9,12 +10,6 @@ typedef struct Unk0204ff64E {
     s32 mUnk_04;
 } Unk0204ff64E;
 
-extern void func_02055298(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_020550e4(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_0205500c(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_02054fb4(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_02054f6c(ParticleInstance *a, Unk0204ff64F *b, s32 c);
-extern void func_02054f18(ParticleInstance *a, Unk0204ff64F *b, s32 c);
 
 // non-matching: n in r4 (mov r4, #0), the ldr r5, [r8] pointer in r5, the ldrh r6, [r8, #28] value in r6 and the loop index in r7,
 // not n in r6, the pointer in r4, the ldrh value in r7 and the loop index in r5;
@@ -53,20 +48,20 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
         }
     }
     if (h.mUnk_b8 != 0) {
-        d[n].mUnk_00 = func_02055298;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02055298;
         d[n].mUnk_04 = f->mUnk_04->mUnk_08_0;
         n++;
     }
     if (h.mUnk_b9 != 0 && f->mUnk_08->mUnk_08_0 == 0) {
-        d[n].mUnk_00 = func_020550e4;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_020550e4;
         d[n++].mUnk_04 = f->mUnk_08->mUnk_08_1;
     }
     if (h.mUnk_b10 != 0) {
-        d[n].mUnk_00 = func_0205500c;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_0205500c;
         d[n++].mUnk_04 = f->mUnk_0c->mUnk_02_8;
     }
     if (h.mUnk_b11 != 0 && f->mUnk_10->mUnk_08_16 == 0) {
-        d[n].mUnk_00 = func_02054fb4;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054fb4;
         d[n].mUnk_04 = f->mUnk_10->mUnk_08_17;
         n++;
     }
@@ -119,12 +114,12 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
     if (h.mUnk_b16 != 0) {
         n = 0;
         if (g->mUnk_00_1 != 0) {
-            e[n].mUnk_00 = func_02054f6c;
+            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054f6c;
             e[n].mUnk_04 = n;
             n++;
         }
         if (g->mUnk_00_2 != 0) {
-            e[n].mUnk_00 = func_02054f18;
+            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054f18;
             e[n].mUnk_04 = 0;
             n++;
         }

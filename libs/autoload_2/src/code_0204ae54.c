@@ -1,25 +1,22 @@
 #include "code_0204ae54.h"
+#include "code_0204a1cc.h"
 #include "code_0206f53c.h"
 #include "code_0204baf0.h"
 #include "code_02070158.h"
 #include "code_02071248.h"
 #include "code_0207cddc.h"
 #include "code_02065cb0.h"
+#include "code_02070944.h"
+#include "code_0207087c.h"
+#include "code_02071efc.h"
+#include "code_020721ac.h"
 
 extern u16 WM_GetAllowedChannel(void);
-extern s32 WM_Reset(void (*a)(Unk0204ae54 *));
-extern s32 WM_EndMP(void (*a)(Unk0204ae54 *));
-extern s32 WM_EndScan(void (*a)(Unk0204ae54 *));
-extern s32 WM_EndParent(void (*a)(Unk0204ae54 *));
-extern s32 WM_StartKeySharing(void *a, u16 b);
-extern s32 WM_SetWEPKey(void (*a)(Unk0204ae54 *), void *b, void *c);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern void OS_GetMacAddress(void *a);
 
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern u32 func_0204ad60(u16 (*a)(void), u16 b);
-extern u16 func_0204ad88(void);
 extern s32 func_0207077c(void (*a)(Unk0204ae54 *));
 extern s32 func_02070f0c(void (*a)(Unk0204ae54 *), void *b, u16 c, void *d, u16 e, s32 f);
 
@@ -51,7 +48,7 @@ BOOL func_0204bab4(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_EndMP(func_0204ba74);
+    r = WM_EndMP((WirelessMessageCallback)func_0204ba74);
     if (r == 2) {
         return 1;
     }
@@ -74,7 +71,7 @@ void func_0204ba74(Unk0204ae54 *m) {
 BOOL func_0204ba40(void) {
     s32 r;
 
-    r = WM_EndParent(func_0204ba10);
+    r = WM_EndParent((WirelessMessageCallback)func_0204ba10);
     if (r == 2) {
         return 1;
     }
@@ -195,7 +192,7 @@ BOOL func_0204b710(void) {
 BOOL func_0204b6dc(void) {
     s32 r;
 
-    r = WM_EndScan(func_0204b648);
+    r = WM_EndScan((WirelessMessageCallback)func_0204b648);
     if (r == 2) {
         return 1;
     }
@@ -229,7 +226,7 @@ BOOL func_0204b5dc(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_SetWEPKey(func_0204b594, data_0208b7f0(data_0208b860, data_0208b980), data_0208b860);
+    r = WM_SetWEPKey((WirelessMessageCallback)func_0204b594, (u32)data_0208b7f0(data_0208b860, data_0208b980), data_0208b860);
     if (r == 2) {
         return 1;
     }
@@ -384,7 +381,7 @@ BOOL func_0204b210(void) {
         return 0;
     }
     func_0204c09c(6);
-    r = WM_StartKeySharing(data_0208d0c0, 13);
+    r = WM_StartKeySharing((WMDataSharingInfo *)data_0208d0c0, 13);
     if (r == 0) {
         return 1;
     }
@@ -411,7 +408,7 @@ BOOL func_0204b16c(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_EndMP(func_0204b128);
+    r = WM_EndMP((WirelessMessageCallback)func_0204b128);
     if (r == 2) {
         return 1;
     }
@@ -456,7 +453,7 @@ BOOL func_0204b078(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_Reset(func_0204b044);
+    r = WM_Reset((WirelessMessageCallback)func_0204b044);
     if (r == 2) {
         return 1;
     }
@@ -544,5 +541,5 @@ u16 func_0204ae54(u16 a) {
             }
         } while (((1 << (a - 1)) & c) == 0);
     }
-    return func_0204ad60(func_0204ad88, a);
+    return func_0204ad60((s32) func_0204ad88, a);
 }

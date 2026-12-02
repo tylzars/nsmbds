@@ -1,5 +1,7 @@
 #include "code_01ff9010.h"
 #include "code_02066e98.h"
+#include "code_01ff8548.h"
+#include "code_01ffa244.h"
 
 typedef struct Unk01ff9144 {
     u32 mUnk_00;
@@ -26,9 +28,7 @@ extern u8 data_020802bd[][4];
 extern u8 data_020802be[][4];
 extern u8 data_020802bf[][4];
 
-void func_01ff8f20(u32 a, u32 *b, u32 c);
-void func_01ff8714(void);
-void func_01ffa244(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
+void func_01ff8f20(u32 a, const void *b, u32 c);
 void func_02066da4(u32 a, void *b, u32 c, void (*d)(void), volatile u32 *e);
 void func_020671ac(s32 *a);
 
@@ -460,9 +460,9 @@ void func_01ff9084(u32 *a, u32 b) {
     func_01ff9010();
     data_02092bb4 = 1;
     if (data_02092bb8 != 0) {
-        func_02066da4(data_02085714, a, b, func_01ff8714, &data_02092bb4);
+        func_02066da4(data_02085714, a, b, (void (*)(void))func_01ff8714, &data_02092bb4);
     } else {
-        func_01ffa244(data_02085714, a, b, func_01ff8714, &data_02092bb4);
+        func_01ffa244(data_02085714, a, b, (void (*)(u32))func_01ff8714, (u32)&data_02092bb4);
     }
 }
 

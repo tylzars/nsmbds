@@ -13,14 +13,11 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_02067e84.h"
+#include "code_0205e9f8.h"
+#include "code_0206a300.h"
 
 extern Unk0205ed80 *data_02093744;
 
-extern void InfoDisposeCallback(void *a, s32 b, void *c, s32 d);
-extern void FatDisposeCallback(void *a, s32 b, void *c, s32 d);
-extern void SymbolDisposeCallback(void *a, s32 b, void *c, s32 d);
-extern s32 FS_ConvertPathToFileID(void *a, char *b);
-extern s32 FS_OpenFileFast(void *a, Unk0205f034F b);
 
 void func_0205ea1c(u32 a, void *b) {
     data_02093744->mUnk_84->mUnk_0c[a].mUnk_08 = b;
@@ -239,7 +236,7 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
         return 0;
     }
     if (b != 0) {
-        a->mUnk_8c = func_0205f320(b, a->mUnk_1c, InfoDisposeCallback, a, 0);
+        a->mUnk_8c = func_0205f320(b, a->mUnk_1c, (Unk0205f320Cb)InfoDisposeCallback, a, 0);
         if (a->mUnk_8c == 0) {
             return 0;
         }
@@ -250,7 +247,7 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
         if (n != a->mUnk_1c) {
             return 0;
         }
-        a->mUnk_84 = func_0205f320(b, a->mUnk_24, FatDisposeCallback, a, 0);
+        a->mUnk_84 = func_0205f320(b, a->mUnk_24, (Unk0205f320Cb)FatDisposeCallback, a, 0);
         if (a->mUnk_84 == 0) {
             return 0;
         }
@@ -262,7 +259,7 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
             return 0;
         }
         if (c != 0 && a->mUnk_14 != 0) {
-            a->mUnk_88 = func_0205f320(b, a->mUnk_14, SymbolDisposeCallback, a, 0);
+            a->mUnk_88 = func_0205f320(b, a->mUnk_14, (Unk0205f320Cb)SymbolDisposeCallback, a, 0);
             if (a->mUnk_88 == 0) {
                 return 0;
             }
@@ -282,11 +279,11 @@ s32 func_0205f034(Unk0205ed80 *a, char *b, void *c, s32 d) {
     a->mUnk_8c = 0;
     a->mUnk_84 = 0;
     a->mUnk_88 = 0;
-    if (FS_ConvertPathToFileID(&a->mUnk_7c, b) == 0) {
+    if (FS_ConvertPathToFileID((FSFileID *)&a->mUnk_7c, (const u8 *)b) == 0) {
         return 0;
     }
     FS_InitFile((FSFile *)a->mUnk_34);
-    if (FS_OpenFileFast(a->mUnk_34, a->mUnk_7c) == 0) {
+    if (FS_OpenFileFast((FSFile *)a->mUnk_34, *(FSFileID *)&a->mUnk_7c) == 0) {
         return 0;
     }
     a->mUnk_30 = 1;
@@ -301,11 +298,11 @@ void func_0205f0c0(Unk0205ed80 *a, char *b, void *c, s32 d) {
     a->mUnk_8c = 0;
     a->mUnk_84 = 0;
     a->mUnk_88 = 0;
-    if (FS_ConvertPathToFileID(&a->mUnk_7c, b) == 0) {
+    if (FS_ConvertPathToFileID((FSFileID *)&a->mUnk_7c, (const u8 *)b) == 0) {
         return;
     }
     FS_InitFile((FSFile *)a->mUnk_34);
-    if (FS_OpenFileFast(a->mUnk_34, a->mUnk_7c) == 0) {
+    if (FS_OpenFileFast((FSFile *)a->mUnk_34, *(FSFileID *)&a->mUnk_7c) == 0) {
         return;
     }
     a->mUnk_30 = 1;

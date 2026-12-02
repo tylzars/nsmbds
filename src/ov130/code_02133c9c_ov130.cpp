@@ -80,11 +80,11 @@ s32 UnkStruct_02138f3c::func_v0() {
         func_02023b30(0, 0);
         data_0208b590 = 28;
         func_02006674(1);
-        func_02018a3c((u32) G2_GetBG1CharPtr(), 0, 15, (u32) G2_GetBG1ScrPtr(), 34, 28, 2);
+        func_02018a3c((u8 *)G2_GetBG1CharPtr(), 0, 15, (u16 *)G2_GetBG1ScrPtr(), 34, 28, 2);
         func_0201846c(data_ov130_02137dec, 0, 0, 1, 0);
-        func_020189a8((u32) G2_GetBG1ScrPtr(), 0xc2, 28, 12);
+        func_020189a8((u16 *)G2_GetBG1ScrPtr(), 0xc2, 28, 12);
         func_0201846c(data_ov130_02137de0, data_0208ae28, 0, 0, 0);
-        func_02018a3c((u32) G2S_GetBG0CharPtr(), 0, 0, (u32) G2S_GetBG0ScrPtr(), 0, 32, 32);
+        func_02018a3c((u8 *)G2S_GetBG0CharPtr(), 0, 0, (u16 *)G2S_GetBG0ScrPtr(), 0, 32, 32);
         if (func_ov130_02137508() == 2) {
             for (v1 = 0; v1 < data_02088804; v1++) {
                 v2 = 0;

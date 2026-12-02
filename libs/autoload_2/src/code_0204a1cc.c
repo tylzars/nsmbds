@@ -10,6 +10,8 @@
 #include "code_0204baf0.h"
 #include "code_02075688.h"
 #include "code_02065cb0.h"
+#include "code_02070944.h"
+#include "code_020711a0.h"
 
 extern void func_020045ec(void);
 extern BOOL func_0204b504(void);
@@ -21,9 +23,6 @@ extern void func_02065d0c(void);
 extern s32 func_02070504(void *a);
 extern s32 func_02071880(void *a, s32 b, void *c);
 extern s32 func_02071f88(s32 a, s32 b, s32 c, s32 d, s32 e);
-extern s32 WM_GetSharedDataAddress(void *a, void *b, s32 c);
-extern s32 WM_End(void *a);
-extern s32 WM_Initialize(void *a, void *b, s32 c);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(s32 a);
@@ -156,7 +155,7 @@ BOOL func_0204ab44(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_Initialize(data_0208d8e0, func_0204aae4, 1);
+    r = WM_Initialize(data_0208d8e0, (WirelessMessageCallback)func_0204aae4, 1);
     if (r == 2) {
         return 1;
     }
@@ -225,7 +224,7 @@ void func_0204a960(s32 a) {
 }
 
 s32 func_0204a940(s32 a) {
-    return WM_GetSharedDataAddress(data_0208c8a0, data_0208bc40, a);
+    return (s32)WM_GetSharedDataAddress((WMDataSharingInfo *)data_0208c8a0, (WMDataSet *)data_0208bc40, a);
 }
 
 BOOL func_0204a8d8(s32 a) {
@@ -296,7 +295,7 @@ void func_0204a7bc(void) {
 
 BOOL func_0204a77c(void) {
     func_0204c09c(3);
-    if (WM_End(func_0204b010) == 2) {
+    if (WM_End((WirelessMessageCallback)func_0204b010) == 2) {
         return 1;
     }
     func_0204c09c(9);

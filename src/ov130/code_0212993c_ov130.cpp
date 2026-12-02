@@ -96,8 +96,8 @@ s32 UnkStruct_02138af8::func_v0() {
         data_0208b590 |= 5;
     }
     mUnk_5c = 0;
-    func_02018a3c(G2S_GetBG0CharPtr(), 0, 15, G2S_GetBG0ScrPtr(), 0, 32, 32);
-    func_02018a3c(G2_GetBG0CharPtr(), 0, 15, G2_GetBG0ScrPtr(), 0, 32, 32);
+    func_02018a3c((u8 *)G2S_GetBG0CharPtr(), 0, 15, (u16 *)G2S_GetBG0ScrPtr(), 0, 32, 32);
+    func_02018a3c((u8 *)G2_GetBG0CharPtr(), 0, 15, (u16 *)G2_GetBG0ScrPtr(), 0, 32, 32);
     if (mUnk_33c <= 1) {
         func_ov130_02128dc8(149);
     } else {
