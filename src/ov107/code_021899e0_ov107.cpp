@@ -93,25 +93,29 @@ s32 UnkStruct_0218a710::func_ov107_02189d84() {
     return v4;
 }
 
-// non-matching: size: no mov lr, #8192 and rsbs r1, r1, #8192 vs subs r1, lr, r1; add r1, r0, r1 then rsb r1, r1, #0 vs
-// rsb r1, r0, #0 then sub r1, r1, r2; sub r1, r1, r0 vs rsb r1, r0, #0 then add r1, r1, r2; asrs r1, r2, #1 vs asrs r2,
-// r2, #1 in the v1 < 0 path; size 0x13c vs 0x144
 void UnkStruct_0218a710::func_ov107_02189ea0() {
     s32 v1 = mUnk_9c.mUnk_08;
-    s32 v2 = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mUnk_6b4.mUnk_18, data_02080304[((u16) v1 >> 4) * 2 + 1]), 0x500);
-    s32 v3 = 0x2000 - mUnk_736;
+    s32 v2 =
+        (s32) ((s64) ((s32) ((s64) mUnk_6b4.mUnk_18 * data_02080304[((u16) v1 >> 4) * 2 + 1] + 0x800 >> 12)) * 0x500 +
+                   0x800 >>
+               12);
+    s32 v3;
+    u32 a;
+    v3 = 0x2000;
+    v3 -= mUnk_736;
     if (v3 < 0) {
         return;
     }
-    s32 v4 = MUL_FIXED12_ROUNDED(v2, v3);
+    s32 v4 = (s32) ((s64) v2 * v3 + 0x800 >> 12);
     if (v1 < 0) {
         v4 >>= 1;
         if (v4 < 0) {
-            mUnk_736 = -v1 - v4;
+            a = -v1;
+            mUnk_736 = a - v4;
             mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
             mUnk_73e = 0x8000 - mUnk_73e;
         } else {
-            mUnk_736 = -v1 + v4;
+            mUnk_736 = (s32) (-v1) + v4;
             mUnk_73e = func_ov010_020f4984(v1, mUnk_736);
         }
     } else {
