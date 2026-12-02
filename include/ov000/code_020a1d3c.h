@@ -2,6 +2,7 @@
 
 #include "ov000/unk_types.h"
 #include "ov000/code_020bd6b4.h"
+#include "ov010/unk_types.h"
 #include "types.h"
 #include "code_0204de10.h"
 #include "code_01ffef50.h"
@@ -14,34 +15,6 @@
 #include "main/code_0202509c.h"
 
 class UnkStruct_02039208;
-
-class UnkStruct_020e2978 {
-public:
-    UnkStruct_020e2978();
-
-    /* 0x00 */ u8 pad_00[4];
-};
-
-class UnkStruct_020e40a0 {
-public:
-    UnkStruct_020e40a0();
-
-    /* 0x000 */ u8 pad_000[0x8c4];
-};
-
-class UnkStruct_020e68cc {
-public:
-    UnkStruct_020e68cc();
-
-    /* 0x0000 */ u8 pad_0000[0x3aa8];
-};
-
-class UnkStruct_020e6e34 {
-public:
-    UnkStruct_020e6e34();
-
-    /* 0x0000 */ u8 pad_0000[0x169c];
-};
 
 class UnkStruct_020a1d3c : public UnkStruct_020137b8 {
 public:
@@ -66,10 +39,10 @@ public:
 
     /* 0x0064 */ UnkStruct_020bdcc8 mUnk_64;
     /* 0x0160 */ UnkStruct_02023180 mUnk_160;
-    /* 0x0954 */ UnkStruct_020e2978 mUnk_954;
-    /* 0x0958 */ UnkStruct_020e40a0 mUnk_958;
-    /* 0x121c */ UnkStruct_020e68cc mUnk_121c;
-    /* 0x4cc4 */ UnkStruct_020e6e34 mUnk_4cc4;
+    /* 0x0954 */ UnkStruct_020e2948 mUnk_954;
+    /* 0x0958 */ UnkStruct_020e4010 mUnk_958;
+    /* 0x121c */ UnkStruct_020e683c mUnk_121c;
+    /* 0x4cc4 */ UnkStruct_020e6da4 mUnk_4cc4;
     /* 0x6360 */ UnkStruct_02019948 mUnk_6360;
     /* 0x63f0 */ UnkStruct_020391e8 mUnk_63f0;
     /* 0x63fc */ s32 mUnk_63fc;

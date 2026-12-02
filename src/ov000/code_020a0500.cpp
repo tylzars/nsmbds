@@ -205,18 +205,7 @@ void func_ov000_020a140c(void) {
     data_ov000_020ca8d0 &= ~4;
 }
 
-// non-matching: str r2, [r1, #1008] after the func_ov000_020bdca4 call, then a second bl _ZN18UnkStruct_02019948D1Ev
-// and a second bl _ZN18UnkStruct_02023180D1Ev, not before the first bl _ZN18UnkStruct_02019948D1Ev with each called
-// once; size 0xa8 vs 0x94 (D1) and 0xb0 vs 0x9c (D0)
-UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {
-    mUnk_6360.UnkStruct_02019948::~UnkStruct_02019948();
-    func_ov010_020e6df0(&mUnk_4cc4);
-    func_ov010_020e6888(&mUnk_121c);
-    func_ov010_020e405c(&mUnk_958);
-    func_ov010_020e2968(&mUnk_954);
-    mUnk_160.UnkStruct_02023180::~UnkStruct_02023180();
-    func_ov000_020bdca4(&mUnk_64);
-}
+UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 
 UnkStruct_020a11a8::UnkStruct_020a11a8() {
     mUnk_1d0.mUnk_24 = &mUnk_288;
