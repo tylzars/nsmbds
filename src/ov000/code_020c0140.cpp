@@ -2,6 +2,10 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
+extern u8 data_ov053_0216f4c4[];
+
+extern u8 data_ov053_0216f554[];
+
 static inline BOOL func_020c01f4_inline1(s32 a) {
     return data_0208b4f0[a] != 0 && data_0208b4ec[a] != 0;
 }
@@ -90,8 +94,8 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     BOOL v6;
 
     if (!func_020c03c8_inline1()) {
-        func_0200b580((Unk0200b580 *) 0x0216f4c4, (Unk0200b580A **) 0x0216f554, func_02020334(b), 8, 1);
-        func_0200b580((Unk0200b580 *) data_ov000_020ca00c[data_02085a50], (Unk0200b580A **) 0x0216f554,
+        func_0200b580((Unk0200b580 *) &data_ov053_0216f4c4, (Unk0200b580A **) &data_ov053_0216f554, func_02020334(b), 8, 1);
+        func_0200b580((Unk0200b580 *) data_ov000_020ca00c[data_02085a50], (Unk0200b580A **) &data_ov053_0216f554,
                       func_02020570(b), 2, 3);
     } else {
         v1 = data_ov052_0215c8a0[b];

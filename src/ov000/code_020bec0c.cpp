@@ -3,12 +3,18 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
+extern u8 data_ov053_0216f4c4[];
+
+extern u8 data_ov053_0216f354[];
+
+extern u8 data_ov053_0216f164[];
+
 static inline BOOL func_020bec0c_inline1(void) {
     return data_02085a84 ? 1 : 0;
 }
 
 void Unk020c090cA::func_ov000_020bec0c() {
-    func_0200419c(10, (void *) 0x0216f4c4, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
+    func_0200419c(10, (void *) &data_ov053_0216f4c4, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
 }
 
 void Unk020c090cA::func_ov000_020bec60() {
@@ -43,7 +49,7 @@ void Unk020c090cA::func_ov000_020becc4() {
     v4 = (s32) (data_02085ab8 * 212) / 4096;
     switch (mUnk_73) {
         case 2:
-            func_0200419c(8, (void *) 0x0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - (s32) data_ov000_020cc2c4, 4);
+            func_0200419c(8, (void *) &data_ov053_0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - (s32) data_ov000_020cc2c4, 4);
             break;
         case 0:
             if (data_ov000_020cc0d4 == 0) {
@@ -56,7 +62,7 @@ void Unk020c090cA::func_ov000_020becc4() {
             mUnk_74 = 0;
             break;
         case 1:
-            func_0200419c(8, (void *) 0x0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - (s32) data_ov000_020cc2c4, mUnk_0c);
+            func_0200419c(8, (void *) &data_ov053_0216f164, 0, 0, 0, 0, 0, 0, 0, v4 - (s32) data_ov000_020cc2c4, mUnk_0c);
             if (((Unk020bde4cA *) this)->func_ov000_020bde4c() != 0) {
                 mUnk_73 = 2;
                 data_ov000_020cc0d4 = 0;
@@ -71,13 +77,13 @@ void Unk020c090cA::func_ov000_020beef0() {
                       -(s32) data_ov000_020cc2c4, 0);
         func_0200419c(5, (void *) data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4,
                       0);
-        func_0200419c(3, (void *) 0x0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
+        func_0200419c(3, (void *) &data_ov053_0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
     } else {
         func_0200419c(1, (void *) data_ov000_020ca1b4[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0,
                       -(s32) data_ov000_020cc2c4, 0);
         func_0200419c(2, (void *) data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4,
                       0);
-        func_0200419c(0, (void *) 0x0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
+        func_0200419c(0, (void *) &data_ov053_0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
     }
 }
 

@@ -4027,7 +4027,6 @@ from:0x0206d34c kind:arm_call to:0x0206d68c module:autoload(2)
 from:0x0206d37c kind:arm_call to:0x0206cf30 module:autoload(2)
 from:0x0206d390 kind:arm_call to:0x0206cf30 module:autoload(2)
 from:0x0206d3a0 kind:load to:0x020961e8 module:autoload(3)
-from:0x0206d3a4 kind:load to:0x02006300 module:main
 from:0x0206d3c0 kind:arm_call to:0x0206d68c module:autoload(2)
 from:0x0206d3e8 kind:arm_call to:0x0206cf30 module:autoload(2)
 from:0x0206d418 kind:arm_call to:0x0206cc00 module:autoload(2)
@@ -4226,7 +4225,6 @@ from:0x0206ee08 kind:arm_call to:0x01ff8128 module:itcm
 from:0x0206ee10 kind:arm_call to:0x01ffa6c0 module:itcm
 from:0x0206ee14 kind:arm_call to:0x0206ef18 module:autoload(2)
 from:0x0206ee24 kind:load to:0x020962e0 module:autoload(3)
-from:0x0206ee28 kind:load to:0x01ff8000 module:itcm
 from:0x0206ee34 kind:load to:0x0206ee38 module:autoload(2)
 from:0x0206ee48 kind:arm_call to:0x01ff8378 module:itcm
 from:0x0206ee7c kind:arm_call to:0x01ff80e0 module:itcm

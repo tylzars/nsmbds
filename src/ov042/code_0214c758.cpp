@@ -330,9 +330,9 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
             s32 l14 = i;
             s32 l10 = 22;
             for (; i < 2; i++) {
-                s32 v3 = func_ov000_020af8f0(*(s32 *) 0x020cad40, r8, r7, data_02085a7c);
+                s32 v3 = func_ov000_020af8f0(*(s32 *) &data_ov000_020cad40, r8, r7, data_02085a7c);
                 if ((v3 & 0x1c0000) != 0) {
-                    func_ov000_020af30c(*(s32 *) 0x020cad40, r8, r7, l8, l8);
+                    func_ov000_020af30c(*(s32 *) &data_ov000_020cad40, r8, r7, l8, l8);
                     UnkStruct_02039208 o(r8 << 12, v1, 0x200000);
                     u32 q;
                     if ((v3 & 0x40000) != 0) {

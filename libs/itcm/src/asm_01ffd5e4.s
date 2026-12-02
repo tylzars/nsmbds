@@ -3,6 +3,7 @@
     .extern CPi_RestoreContext
     .extern data_027e0000
     .extern data_027e0834
+    .extern data_020942b4
     .arm
 
 // IRQ dispatch: when IME (0x04000208) is on and IE & IF (0x04000210, 0x04000214) has a bit set, takes the lowest set bit, acknowledges it in IF, and jumps to its handler in the table at data_027e0000 (one word per bit) with lr = func_01ffd63c, which runs when the handler returns.
@@ -173,7 +174,7 @@ func_01ffd63c_wait_queue:
     .word data_027e0834
 func_01ffd63c_thread_info:
     // u16 reschedule flag, +4 current thread, +8 thread list, +0xc switch callback
-    .word 0x020942b4
+    .word data_020942b4
 func_01ffd63c_save_cp_context:
     // saves the divide/square-root unit state
     .word CP_SaveContext
