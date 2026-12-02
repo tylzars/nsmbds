@@ -82,7 +82,7 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     result->mRows[3].z = -(s32) DOT3_FIXED12(result->mRows[0].z, src->mRows[3].x, result->mRows[1].z, src->mRows[3].y,
                                              result->mRows[2].z, src->mRows[3].z);
     if (result == &resultBuffer) {
-        MI_Copy48B((const Unk02066f98 *)&resultBuffer, (Unk02066f98 *)dst);
+        MI_Copy48B(&resultBuffer, dst);
     }
     return 0;
 }

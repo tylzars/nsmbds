@@ -1,7 +1,7 @@
     .text
     .arm
 
-// Sets the bit of number r0 (64 to 127) in the pair of words at 0x027fffb0.
+// Sets the bit of number r0 (64 to 127) in a pair of words.
     .global OS_ReleaseLockID
     .type OS_ReleaseLockID, @function
 OS_ReleaseLockID:

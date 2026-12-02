@@ -2,22 +2,6 @@
 
 #include "types.h"
 
-typedef struct Unk02066f60 {
-    u32 a[8];
-} Unk02066f60;
-
-typedef struct Unk02066f7c {
-    u32 a[9];
-} Unk02066f7c;
-
-typedef struct Unk02066f98 {
-    u32 a[12];
-} Unk02066f98;
-
-typedef struct Unk02066fbc {
-    u32 a[16];
-} Unk02066fbc;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
