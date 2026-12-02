@@ -241,9 +241,6 @@ void UnkStruct_021320d0::func_ov012_021302e4() {
     func_ov000_0209ee64(d, e, 0, 1, 0, -1, 2);
 }
 
-// non-matching: no `mov r1, #1` before the `ldr r1, [r1, #180]` and `blx r1` call at +0x17c,
-// and `lsl r0, r0, #20` with no `sub r0, r2, #18` before the loop's `lsl r0, r0, #16`, not `lsl r0, r0, #4`
-// with `sub r0, r2, #18`; size 0x2b8 vs 0x2c0
 BOOL UnkStruct_021320d0::func_ov012_0213042c() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0 && ((data_ov000_020ca8b4 + 0xfff) >> 12) != 0) {
         mUnk_756 = mUnk_120.mUnk_a7;
@@ -278,20 +275,19 @@ BOOL UnkStruct_021320d0::func_ov012_0213042c() {
             }
             data_ov000_020ca8c0 |= 1 << mUnk_756;
             if (func_020202a0() == 2) {
-                ((UnkStruct_020986e0 *) func_02020608(mUnk_756 ^ 1))->func_v45();
+                func_02020608(mUnk_756 ^ 1)->func_v45(1);
             }
             data_ov000_020ca298 = mUnk_756;
             mUnk_3e6 = 1;
             p->mUnk_7b7 = 0;
             if (f == 0) {
-                u16 t = (mUnk_744 - p->mUnk_5c.y) << 4;
+                u16 t = (mUnk_744 - p->mUnk_5c.y) >> 12;
                 u16 n = 0;
                 if ((s16) t < 0) {
                     t = 0;
                 }
-                while (t - 18 >= 0) {
-                    t = t - 18;
-                    n = n + 1;
+                for (; t - 18 >= 0; n++) {
+                    t -= 18;
                 }
                 if (n >= 7) {
                     n = 7;

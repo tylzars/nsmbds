@@ -1046,7 +1046,7 @@ alias func_0201e864 _Z13func_0201e864hi 0
 alias func_0201e8c4 _Z13func_0201e8c4P12Unk0201e1d4C 0
 alias func_0201e944 _Z13func_0201e944iii 0
 alias func_0201ec30 _Z13func_0201ec30j 0
-alias func_0201ec64 __arraydtor$2736 0
+alias func_0201ec64 __arraydtor$2784 0
 alias func_0201ec88 _Z13func_0201ec88j 0
 alias func_0201ed0c _Z13func_0201ed0cj 0
 alias func_0201ed38 _Z13func_0201ed38j 0
@@ -14764,3 +14764,6 @@ alias func_020442b0 _Z13func_020442b0Pj 0
 alias func_0200b2ac _Z13func_0200b2aciis 0
 
 
+
+alias _Z13func_0206e4fci func_0206e4fc 0
+alias _Z13func_0206e658jjjjPvijjj func_0206e658 0

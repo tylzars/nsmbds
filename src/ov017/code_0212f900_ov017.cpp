@@ -305,9 +305,9 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213027c() {
     return 1;
 }
 
-// non-matching: ldr r1, [r0] and ldr r1, [r1, #180] with no mov r1, #1 before the blx at +0x44, not ldr r2, [r0], mov r1, #1 and ldr r2, [r2, #180];
-// ldr r1, [sp, #32] and ldr r1, [sp, #36] reload before the stores to [r0, #100] and [r0, #104] at +0x184 to +0x190,
-// not str r1 and str r2 from the loads through add r2, r0, #92; 77 words differ
+// non-matching: ldr r2, [r4, #100], add and str, then ldr r2, [r4, #104] and str at +0xd8, not the three loads before the three
+// stores; ldr r1, [sp, #32] and ldr r1, [sp, #36] reload before the stores to [r0, #100] and [r0, #104] at +0x184 to +0x190,
+// not str r1 and str r2 from the loads through add r2, r0, #92; size 0x2ac vs 0x2a8
 BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
     s8 s = mUnk_584;
     if (s == 0) {
@@ -315,7 +315,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
         mUnk_ec.x = 0x1000;
         mUnk_ec.y = 0x1000;
         mUnk_ec.z = 0x1000;
-        ((UnkStruct_020986e0 *) func_02020608(mUnk_582))->func_v45();
+        func_02020608(mUnk_582)->func_v45(1);
         mUnk_57c = 0;
         mUnk_4b8 = 1;
         mUnk_55a = 0;
