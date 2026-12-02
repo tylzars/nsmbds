@@ -275,7 +275,7 @@ void UnkStruct_021284e8::func_ov010_02100558(s32 b) {
     mUnk_b9c = mUnk_2bd;
     if ((mUnk_778 & 0x200000) == 0 && (mUnk_778 & 0x40400020) == 0 && (mUnk_77c & 0x400) == 0 &&
         mUnk_bbe == 0) {
-        Unk02020608Fn1 v1 = *(Unk02020608Fn1 *) &data_ov010_02127970;
+        Unk02020608Fn1 v1 = data_ov010_02127970;
         if (func_ov010_02100558_inline2(&mUnk_980, &v1)) {
             if (mUnk_b4 * data_ov011_0212e230[mUnk_2bd] < 0) {
                 mUnk_2bd ^= 1;

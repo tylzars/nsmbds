@@ -140,20 +140,25 @@ BOOL UnkStruct_02178464::func_ov069_02177110() {
     return TRUE;
 }
 
-// non-matching: regs: v6 in lr vs r3 (add lr, r0, #92 at +0x2c), v4 in r3 vs r2 (mov r3, #0 at +0x44), v5 in r2 vs r3
-// (subs r2, ip, r1 at +0x70); 9 words differ (first +0x2c)
 void UnkStruct_02178464::func_ov069_0217723c() {
+    UnkStruct_021284e8 *v1;
+    s32 v5;
+    s32 v2;
+    s8 v3;
+    s32 v4;
+    UnkStruct_02039208 *v6;
+
     if (mUnk_6f8 == 0) {
         return;
     }
     if (mUnk_6e8 == 0) {
         return;
     }
-    UnkStruct_021284e8 *v1 = func_020205ec();
-    UnkStruct_02039208 *v6 = &v1->mUnk_5c;
-    s32 v2 = v6->x + v1->mUnk_120.mUnk_14.mUnk_00;
-    s8 v3 = v1->mUnk_7ac;
-    s32 v4 = 0;
+    v1 = func_020205ec();
+    v6 = &v1->mUnk_5c;
+    v2 = v6->x + v1->mUnk_120.mUnk_14.mUnk_00;
+    v3 = v1->mUnk_7ac;
+    v4 = 0;
     if (v3 == 3) {
         return;
     }
@@ -163,7 +168,7 @@ void UnkStruct_02178464::func_ov069_0217723c() {
     if (mUnk_5c.y - 0x4000 >= v6->y) {
         return;
     }
-    s32 v5 = v2 - mUnk_5c.x;
+    v5 = v2 - mUnk_5c.x;
     if (v5 < 0) {
         v5 = -v5;
     }

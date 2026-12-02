@@ -145,14 +145,14 @@ void UnkStruct_020f53e4::func_ov129_020f7c50(s32 a, s32 b, s32 c) {
     s32 i = 0;
     s32 j = 0;
     s32 v1 = a - 1;
-    s32 v2 = b - 1;
+    b = b - 1;
     for (; i < 2; i++) {
-        s32 v3 = v2 + i;
+        s32 v3 = b + i;
         s32 v4 = (v3 & 7) << 2;
-        s32 v5 = (v3 >> 3) << 5;
+        v3 = (v3 >> 3) << 5;
         for (j = 0; j < 2; j++) {
             a = v1 + j;
-            u8 *v6 = (u8 *) G2S_GetBG2CharPtr() + ((v5 + (a >> 3)) << 5);
+            u8 *v6 = (u8 *) G2S_GetBG2CharPtr() + ((v3 + (a >> 3)) << 5);
             *(u32 *) (v6 + v4) |= c << ((a & 7) << 2);
         }
     }
@@ -414,7 +414,8 @@ void UnkStruct_020f53e4::func_ov129_020f8484(s32 a) {
     } else {
         mUnk_1bc[a].mUnk_39 = 2;
         s32 v5 = 32 - (mUnk_1bc[a].mUnk_04 >> 12);
-        s32 v6 = 128 - (mUnk_1bc[a].mUnk_00 >> 12);
+        s32 v6 = 128;
+        v6 -= (mUnk_1bc[a].mUnk_00 >> 12);
         s64 v7 = v6 * v6 + v5 * v5;
         s32 v8 = func_02046030(v7);
         if (v8 >= 16) {

@@ -60,9 +60,6 @@ BOOL UnkStruct_ov080_021799c0::func_v20() {
     return TRUE;
 }
 
-// non-matching: frame, regs, order: str r0, [sp, #4] then str r0, [sp, #20] before the str r1, [sp, #8] vs str r0, [sp,
-// #8] then str r2, [sp, #4], with the second str to [sp, #20] after ldr r1, [sp, #8]; the ldr of +100 into r2 vs r1; 21
-// words differ (first +0x290)
 s32 UnkStruct_ov080_021799c0::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
@@ -135,9 +132,9 @@ s32 UnkStruct_ov080_021799c0::func_v0() {
         mUnk_378.mUnk_08 = 0;
     }
     UnkStruct_02039208 v2(mUnk_5c.x, mUnk_5c.y + 0x8000, mUnk_5c.z - 0x20000);
-    UnkStruct_02039208 v3;
     mUnk_5cc = 0x40000;
     mUnk_5d4 = mUnk_5cc;
+    UnkStruct_02039208 v3;
     mUnk_5b0.x = v2.x;
     mUnk_5b0.y = v2.y;
     mUnk_5b0.z = v2.z;

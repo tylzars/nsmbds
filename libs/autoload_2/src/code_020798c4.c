@@ -14,12 +14,9 @@ extern u32 func_0207a1b0(void);
 extern void func_020045ec(void);
 extern void OS_SpinWait(u32 a);
 
-// non-matching: each return is pop {r4, pc} after add sp, sp, #32, not pop {r4, lr} followed by bx lr (31 times); size 0x7dc vs 0x878
 void func_020798c4(WirelessMessage *a) {
-    u32 b;
     u32 c;
-    u16 d;
-    Unk02078f50 *e;
+    u32 b;
 
     switch (a->mCommand) {
         case 0:
@@ -65,10 +62,8 @@ void func_020798c4(WirelessMessage *a) {
                     data_02098048->mUnk_51c(0, a);
                     if (data_02098048->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
                         data_0209804c->mUnk_131c = 1;
-                        d = data_02098048->mUnk_52c == 0;
-                        e = data_02098048;
-                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, e->mUnk_504, e->mUnk_51a, (u32) e->mUnk_40,
-                                                        e->mUnk_518, d, 0, 0, 0, 1, 1));
+                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, data_02098048->mUnk_504, data_02098048->mUnk_51a, (u32) data_02098048->mUnk_40,
+                                                        data_02098048->mUnk_518, (u16) (data_02098048->mUnk_52c == 0 ? 1 : 0), 0, 0, 0, 1, 1));
                         return;
                     }
                     if (func_0207a1b0() == 0) {
@@ -108,8 +103,7 @@ void func_020798c4(WirelessMessage *a) {
             }
         case 15:
             if (data_0209804c->mUnk_74c8 != 0) {
-                c = 0;
-                for (b = 0; b < 15; b++) {
+                for (c = 0, b = 0; b < 15; b++) {
                     if (data_0209804c->mUnk_14e8[b] != 0) {
                         c++;
                         if (c >= 2) {
@@ -179,8 +173,10 @@ void func_020798c4(WirelessMessage *a) {
                 case 22:
                     func_020045ec();
                     return;
+                case 23:
+                    break;
             }
-            return;
+            break;
         default:
             data_02098048->mUnk_51c(0x100, a);
             return;

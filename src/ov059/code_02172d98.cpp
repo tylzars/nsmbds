@@ -56,9 +56,6 @@ BOOL UnkStruct_0217472c::func_v20() {
     return TRUE;
 }
 
-// non-matching: size, frame: ldr r0, [pc, #336] shared by str r0, [sp, #32] and str r0, [sp, #48] vs ldr r0 and ldr r1
-// pool loads with str r1, [sp, #48] before lsr r0, r0, #4; ldr r2, [sp, #52] and ldr r1, [sp, #56] vs ldr r2, [r5, #96]
-// and ldr r1, [r5, #100]; submi r3 and addpl r3 vs submi ip and addpl ip; size 0x228 vs 0x224
 s32 UnkStruct_0217472c::func_v0() {
     mUnk_4a0 = 0;
     mUnk_4a4 = 0;
@@ -78,13 +75,20 @@ s32 UnkStruct_0217472c::func_v0() {
         }
     }
     u32 v3 = mUnk_08;
-    UnkStruct_02039208 v2 = mUnk_5c;
-    s32 v4 = (s32) ((v3 & 0x1f0) >> 4) << 27 >> 11;
-    v2.x += (v4 < 0 ? v4 - 0x20000 : v4 + 0x30000);
-    v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
-    mUnk_4a4 = (UnkStruct_0217487c *) func_ov000_020a0b64(0xcb, 0, &v2, 0, 0, 0);
-    if (mUnk_4a4 == 0) {
-        return FALSE;
+    {
+        s32 v4 = (s32) ((v3 & 0x1f0) >> 4) << 27 >> 11;
+        if (v4 < 0) {
+            v4 -= 0x20000;
+        } else {
+            v4 += 0x30000;
+        }
+        UnkStruct_02039208 v2 = mUnk_5c;
+        v2.x += v4;
+        v2.y += (s32) ((v3 & 0x1f000) >> 12) << 27 >> 11;
+        mUnk_4a4 = (UnkStruct_0217487c *) func_ov000_020a0b64(0xcb, 0, &v2, 0, 0, 0);
+        if (mUnk_4a4 == 0) {
+            return FALSE;
+        }
     }
     mUnk_4b7 = v3 & 0xf;
     mUnk_4b8 = (v3 & 0xf00000) >> 20;

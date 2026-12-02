@@ -272,23 +272,17 @@ s32 UnkStruct_020cf544::func_v3() {
 
 void UnkStruct_020cf544::func_v12() {}
 
-// non-matching: str of data_020391f8 to [sp, #40] before the three ldrh/strh pairs, each loaded into r3, not after them
-// with ldrh into lr, ip, ip; data_ov010_02121488[mUnk_4f0] in lr, the zero stores in ip and mUnk_3f4.mUnk_08 << 3 in
-// r2, not ip, r2 and lr; 24 words differ (first +0x18)
 s32 UnkStruct_020cf544::func_v9() {
     UnkStruct_02039208 a(mUnk_5c);
-    UnkStruct_020391f8 b;
-    b.mUnk_04 = *(u16 *) &mUnk_9c.mUnk_04;
-    b.mUnk_06 = *(u16 *) &mUnk_9c.mUnk_06;
-    b.mUnk_08 = mUnk_9c.mUnk_08;
+    UnkStruct_020391f8 b(mUnk_9c);
     func_ov000_020a04c0(&a, &b, 1);
-    s32 v2 = mUnk_3f4.mUnk_08;
+    s32 v2;
     s32 v1 = data_ov010_02121488[mUnk_4f0];
     if (v1 == 0) {
         v1 = data_ov010_0212944c;
     }
-    v2 = v2 << 3;
-    s32 v3 = 16;
+    v2 = mUnk_3f4.mUnk_08 << 3;
+    u8 v3 = 16;
     if (mUnk_4f4 == 1) {
         v2 = 0x8000;
         v3 = 0;

@@ -6,6 +6,18 @@
 #include "main/code_0200e73c.h"
 #include "code_0204430c.h"
 
+struct Unk02124000A {
+    /* 00 */ s16 x;
+    /* 02 */ s16 y;
+
+    Unk02124000A() {}
+    Unk02124000A(const Unk02124000A &a) {
+        x = a.x;
+        y = a.y;
+    }
+    ~Unk02124000A() {}
+};
+
 typedef struct Unk02123e40 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;

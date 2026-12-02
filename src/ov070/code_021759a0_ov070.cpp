@@ -185,8 +185,6 @@ void UnkStruct_02177634::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     }
 }
 
-// non-matching: regs, order: sub r4, r4, #1, lsl r4, r4, #7 and rsb r7, r4, #4096 before ldr r0, [r8, #104] vs sub r0,
-// r4, #1, mov r4, #4096 and sub r4, r4, r0, lsl #7 after it; data_02039208 in r4 vs r5; 17 words differ (first +0x2a8)
 s32 UnkStruct_02177634::func_v9() {
     if (mUnk_84c == data_ov070_02177600) {
         return TRUE;
@@ -216,7 +214,8 @@ s32 UnkStruct_02177634::func_v9() {
     if (mUnk_84c == data_ov070_021775d8) {
         s32 v7 = mUnk_854 >> 4;
         s32 v8 = mUnk_85a - 1;
-        s32 v9 = 0x1000 - (v8 << 7);
+        s32 v9 = 0x1000;
+        v9 -= (v8 << 7);
         UnkStruct_02039208 v10(mUnk_5c.x + (data_02080304[v7 * 2 + 1] << 2),
                                mUnk_5c.y + (data_02080304[v7 * 2] << 2), mUnk_5c.z + 0x1f000);
         UnkStruct_02039208 v11(v9, v9, v9);

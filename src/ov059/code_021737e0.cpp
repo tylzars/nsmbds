@@ -86,7 +86,6 @@ s32 UnkStruct_0217487c::func_v0() {
     return TRUE;
 }
 
-// non-matching: size: rsb r0, r5, #131072 vs mov r0, #131072 and sub r0, r0, r5; size 0x9c vs 0xa0
 BOOL UnkStruct_0217487c::func_ov059_02173bd4(s32 a) {
     s8 v1 = mUnk_504;
     if (v1 == 0) {
@@ -94,7 +93,9 @@ BOOL UnkStruct_0217487c::func_ov059_02173bd4(s32 a) {
         func_02012398(0x1c0, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
-        s32 v3 = ((0x20000 - v2) >> 2) + 0x200;
+        s32 v3 = 0x20000;
+        v3 -= v2;
+        v3 = (v3 >> 2) + 0x200;
         if (v3 > 0x2000) {
             v3 = 0x2000;
         }
@@ -110,9 +111,6 @@ BOOL UnkStruct_0217487c::func_ov059_02173bd4(s32 a) {
     return TRUE;
 }
 
-// non-matching: size: ldrb r1, [r5, #1286] and rsb r2, r4, #65536 vs mov r0, #65536, sub r2, r0, r4 and then ldrb r1,
-// [r5, #1286]; mov r0, #8192 and asr r1, r2, r1 before rsb r0, r0, #0 vs mov r0, #8192 and rsb r0, r0, #0 before asr
-// r1, r2, r1; size 0xb8 vs 0xbc
 BOOL UnkStruct_0217487c::func_ov059_02173c74(s32 a) {
     s8 v1 = mUnk_504;
     if (v1 == 0) {
@@ -120,7 +118,9 @@ BOOL UnkStruct_0217487c::func_ov059_02173c74(s32 a) {
         func_02012398(0x1bf, &mUnk_5c);
     } else if (v1 != -1) {
         s32 v2 = mUnk_484.mUnk_3c.mUnk_08;
-        s32 v3 = ((0x10000 - v2) >> mUnk_506) - 0x200;
+        s32 v3 = 0x10000;
+        v3 -= v2;
+        v3 = (v3 >> mUnk_506) - 0x200;
         if (v3 < -0x2000) {
             v3 = -0x2000;
         }

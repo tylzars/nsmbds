@@ -24,8 +24,6 @@ s32 UnkStruct_021413e4::func_v3() {
 
 void UnkStruct_021413e4::func_v12() {}
 
-// non-matching: ldr r2 and mvn r1, #21 vs ldr r1 and mvn r2, #21; strh r1, [sp, #26] before str r2,
-// [sp, #44] and strh r3, [sp, #24], not after both; 5 words differ (first +0x84)
 void UnkStruct_021413e4::func_v68() {
     UnkStruct_02039208 v1;
     if (mUnk_2bd != 0) {
@@ -37,15 +35,15 @@ void UnkStruct_021413e4::func_v68() {
     u16 v2 = mUnk_584;
     if (v2 == 0) {
         if (mUnk_5be == 2) {
-            mUnk_5be = mUnk_5be - 1;
+            mUnk_5be -= 1;
             v2 = 1;
         }
     }
     if (v2 != 0) {
         s16 v4[2];
-        UnkStruct_020391e8 v3;
         v4[0] = 0;
         v4[1] = -0x16;
+        UnkStruct_020391e8 v3;
         v3.mUnk_04 = 0x1000;
         v3.mUnk_08 = 0x1000;
         mUnk_4bc.func_0200b3f4(mUnk_51c.x, mUnk_51c.y, mUnk_2bd, 0, 3, &v3, mUnk_9c.mUnk_04, v4, 0);

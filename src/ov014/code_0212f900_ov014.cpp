@@ -401,9 +401,6 @@ BOOL UnkStruct_021330fc::func_ov014_02130858() {
     return 1;
 }
 
-// non-matching: frame, regs, order: `ldr r2, [r4, #100]` before `ldr r3, [r4, #96]` with `add r2, r2, #311296`, `str
-// r3, [sp, #8]` and `str r2, [sp, #12]`, not `ldr r3, [r4, #100]` first with `add r3, r3, #311296`, `str r2, [sp, #8]`
-// and `str r3, [sp, #12]`; the second copy uses `add r1, r0, #92` as base, not `add r3, r0, #92`; 14 words differ
 BOOL UnkStruct_021330fc::func_ov014_02130a44() {
     s32 s = mUnk_7b4;
     if (s == 0) {
@@ -415,12 +412,7 @@ BOOL UnkStruct_021330fc::func_ov014_02130a44() {
         mUnk_cc.z = 0;
         mUnk_2cc = 0x20;
         UnkStruct_02039208 v = mUnk_5c;
-        s32 z = mUnk_5c.z;
-        s32 y = mUnk_5c.y;
-        s32 x = mUnk_5c.x;
-        v.x = x;
-        v.y = y + 0x4c000;
-        v.z = z;
+        v.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x4c000, mUnk_5c.z);
         func_02022134(11, v);
         func_02022134(12, v);
         func_02022134(13, v);
@@ -434,10 +426,9 @@ BOOL UnkStruct_021330fc::func_ov014_02130a44() {
         UnkStruct_02039208 w;
         UnkStruct_02039208 *q = &p->mUnk_5c;
         s32 x = q->x;
-        s32 y = q->y;
-        s32 z = q->z;
         w.x = x;
-        w.y = y;
+        w.y = q->y;
+        s32 z = q->z;
         w.z = z;
         s32 t = mUnk_718.y;
         w.y = t;

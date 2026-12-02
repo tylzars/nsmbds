@@ -3,36 +3,33 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 
-// non-matching: `mov r5, r1` and `ldr r8, [r0]` and `ldr r1, [sl, #24]` reloaded before each of the three loads from it,
-// not `mov r6, r1`, `ldr r5, [r0]` and `ldr r3, [sl, #24]` kept in r3; size 0x52c vs 0x520
 u32 UnkStruct_020a6c28::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;
     UnkStruct_02039208 o3;
-    Unk020abcfc *n;
-    u32 r;
-    u32 h;
-    u32 f;
-    u32 g;
     u32 i;
-    s32 j;
+    s32 p;
+    u32 h;
+    u32 r;
     s32 k;
     s32 l;
-    u32 m;
-    s32 p;
+    u32 g;
+    Unk020abcfc *n;
+    s32 m;
+    s32 j;
+    u32 f;
 
     r = 0;
     h = 0;
     if (!func_ov000_020aadf8(&o2, b)) {
         return 0;
     }
-    o3.x = mUnk_18->x & data_02085aa4;
-    o3.y = mUnk_18->y;
-    o3.z = mUnk_18->z;
+    o3 = *mUnk_18;
+    o3.x &= data_02085aa4;
     mUnk_34[2] = 0;
     mUnk_28[2] = 0;
-    mUnk_40[2] = 0;
     n = data_ov000_020cabe8;
+    mUnk_40[2] = 0;
     while (n != 0) {
         f = n->mUnk_60;
         if ((u8) (n->mUnk_6b & 1) && (a & 0x2000)) {
@@ -54,14 +51,14 @@ u32 UnkStruct_020a6c28::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
             goto next;
         }
         o1.x = o2.x;
-        o1.x += o3.x;
         o1.y = o2.y;
         o1.z = o2.z;
-        o1.z += o3.y;
+        o1.x += o3.x;
         o1.y += o3.y;
+        o1.z += o3.y;
+        k = c + n->mUnk_24.mUnk_04;
+        l = c + n->mUnk_30.mUnk_04;
         j = n->mUnk_24.mUnk_08;
-        k = n->mUnk_24.mUnk_04 + c;
-        l = n->mUnk_30.mUnk_04 + c;
         i = 0;
         if (o1.y <= j) {
             if (o1.y >= n->mUnk_30.mUnk_08) {
@@ -153,7 +150,7 @@ u32 UnkStruct_020a6c28::func_ov000_020abcfc(u32 a, u32 b, s32 c) {
             n->mUnk_6a |= 8;
         }
         if (n->mUnk_20 != 0 && mUnk_04 != 0) {
-            n->mUnk_20(n->mUnk_00);
+            ((void (*)(void *, void *)) n->mUnk_20)(n->mUnk_00, mUnk_04);
         }
 next:
         n = n->mUnk_04;
@@ -166,9 +163,7 @@ next:
         if (o3.x <= t - 0x8000) {
             o3.x = t - 0x8000;
         }
-        mUnk_18->x = o3.x;
-        mUnk_18->y = o3.y;
-        mUnk_18->z = o3.z;
+        *mUnk_18 = o3;
     }
     return r;
 }

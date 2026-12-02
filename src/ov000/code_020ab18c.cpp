@@ -249,16 +249,10 @@ void Unk020abcfc::func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, UnkStruct_0203
     }
 }
 
-// non-matching: `add r0, sp, #0` and `str r0, [sp]` with the later stores at [sp, #12], [sp, #16] and [sp, #20],
-// not `add r0, sp, #12` and `str r0, [sp, #12]` with the stores at [sp], [sp, #4]
-// and [sp, #8]; `add r1, sp, #12` against `add r1, sp, #0`; 11 words differ
 void Unk020abcfc::func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c) {
     if (c == 0) {
         if (mUnk_6b & 2) {
-            UnkStruct_020391e8 u =
-                func_02045fb8(a, &mUnk_3c.mUnk_04);
-            mUnk_54.mUnk_04 = u.mUnk_04;
-            mUnk_54.mUnk_08 = u.mUnk_08;
+            mUnk_54 = func_02045fb8(a, &mUnk_3c.mUnk_04);
         }
         mUnk_3c.mUnk_04 = a->mUnk_04;
         mUnk_3c.mUnk_08 = a->mUnk_08;
@@ -269,10 +263,7 @@ void Unk020abcfc::func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 
         t.mUnk_04 = MUL_FIXED12_ROUNDED(a->mUnk_04, c->mUnk_04);
         t.mUnk_08 = MUL_FIXED12_ROUNDED(a->mUnk_08, c->mUnk_08);
         if (mUnk_6b & 2) {
-            UnkStruct_020391e8 u =
-                func_02045fb8(&t, &mUnk_3c.mUnk_04);
-            mUnk_54.mUnk_04 = u.mUnk_04;
-            mUnk_54.mUnk_08 = u.mUnk_08;
+            mUnk_54 = func_02045fb8(&t, &mUnk_3c.mUnk_04);
         }
         mUnk_3c.mUnk_04 = t.mUnk_04;
         mUnk_3c.mUnk_08 = t.mUnk_08;

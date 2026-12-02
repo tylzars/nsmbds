@@ -350,19 +350,15 @@ void UnkStruct_020a0edc::func_v8(s32 b) {
     UnkStruct_0201325c::func_v8(b);
 }
 
-// non-matching: the `ldrb r1, [r4, #285]` / `cmp r1, #0` / `moveq r0, #0` test follows `bne 0x4c` and the `mov r0, #0`
-// return is last, not `mov r0, #0` / `pop {r4, pc}` first with `beq 0x44` over it to the ldrb test; 7 words differ
 s32 UnkStruct_020a0edc::func_v10() {
-    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v10()) {
-        u8 m = (1 << mUnk_11c) | 0x80;
-        if ((u8) (data_ov000_020ca84c & m) == 0) {
-            if (mUnk_11d == 0) {
-                return 0;
-            }
-            return 1;
-        }
+    if (!((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v10() ||
+        (u8) (data_ov000_020ca84c & (u8) ((1 << mUnk_11c) | 0x80)) != 0) {
+        return 0;
     }
-    return 0;
+    if (mUnk_11d == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 void UnkStruct_020a0edc::func_v11(s32 a) {
@@ -602,19 +598,27 @@ UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
 // r2` and `add ip, r3, r3, lsr #31` into ip, not `and r1, r2, r1` and `add r2, r3, r3, lsr #31` into r2; the member
 // loads go to r2 and r1, not ip and r3; 31 words differ
 UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
-    s32 i = 0;
-    UnkStruct_021284e8 *r = 0;
+    s32 i;
     s32 v1;
+    UnkStruct_021284e8 *p;
+    s32 m;
+    s32 y;
+    s32 h;
+    s32 x;
+    s32 d2;
+
+    i = 0;
+    UnkStruct_021284e8 *r = 0;
 
     a &= ((s32) data_02085aa4) >> 12;
     v1 = 0x7fffffff;
     for (i = 0; i < func_020202a0(); i++) {
-        UnkStruct_021284e8 *p = func_02020608(i);
+        p = func_02020608(i);
         if (p != 0) {
-            s32 m = data_02085aa4;
-            s32 h = (m + 1) / 2 >> 12;
-            s32 x = ((p->mUnk_5c.x + p->mUnk_8c.x) & m) >> 12;
-            s32 y = (p->mUnk_5c.y + p->mUnk_8c.y) >> 12;
+            m = data_02085aa4;
+            h = (m + 1) / 2 >> 12;
+            x = ((p->mUnk_5c.x + p->mUnk_8c.x) & m) >> 12;
+            y = (p->mUnk_5c.y + p->mUnk_8c.y) >> 12;
             x -= a;
             if (x < 0) {
                 if (x < -h) {
@@ -624,7 +628,7 @@ UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
                 x = -(h * 2 - x);
             }
             y -= b;
-            s32 d2 = y * y + x * x;
+            d2 = y * y + x * x;
             if (v1 > d2) {
                 if (c != 0) {
                     *c = x;

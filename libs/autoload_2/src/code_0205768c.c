@@ -17,47 +17,34 @@ void func_02057a14(NNSG3dResTex *a, BOOL b) {
     }
 }
 
-// non-matching: mov r9, r3 and ldr r3, [r9] before mov fp, r1, with ldrh r0, [fp] and add r0, sl, r0 after the ldreq/streq pair,
-// not mov fp, r1 first, ldr r1, [r9] and ldrh r3, [fp] with add r0, sl, r3 and str r0, [sp, #4] before the ldrne; cmp r1, #0 with beq then cmp r1, #0 with ble,
-// not cmp r0, #0 with one bls; streq r4, [r7, #36], not moveq r0, r4 then str r0, [r6, #36]; the loop ends blt, not bcc; size 0x120 vs 0x118
 void func_020578fc(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d) {
-    u8 *e;
     u32 f;
-    s32 g;
+    u32 k;
+    u32 g;
     u8 *h;
+    u32 l;
     u16 i;
     Unk0205768cE *j;
-    u32 k;
-    u32 l;
     u32 m;
+    u8 *e;
 
+    e = (u8 *) a + b->mUnk_00;
+    g = 0;
     if ((d->mUnk_00 & 0x1c000000) != 0x14000000) {
         f = c->mTexInfo.mVramKey & 0xffff;
     } else {
         f = c->mTex4x4Info.mVramKey & 0xffff;
     }
-    e = (u8 *) a + b->mUnk_00;
-    g = 0;
-    if (b->mUnk_02 > 0) {
         for (; g < b->mUnk_02; g++) {
             h = (u8 *) &a->mDict + a->mDict.mOfsEntry;
             j = (Unk0205768cE *) ((u8 *) a + *(u32 *) (h + *(u16 *) h * e[g] + 4));
             j->mUnk_14 |= d->mUnk_00 + f;
             k = d->mUnk_04 & 0x7ff;
             l = (d->mUnk_04 >> 11) & 0x7ff;
-            if (k == j->mUnk_20) {
-                j->mUnk_24 = 0x1000;
-            } else {
-                j->mUnk_24 = func_01ffc9c0(k << 12, j->mUnk_20 << 12);
-            }
+            j->mUnk_24 = (k == j->mUnk_20) ? 0x1000 : func_01ffc9c0(k << 12, j->mUnk_20 << 12);
             i = j->mUnk_22;
-            if (l == i) {
-                j->mUnk_28 = 0x1000;
-            } else {
-                j->mUnk_28 = func_01ffc9c0(l << 12, i << 12);
-            }
+            j->mUnk_28 = (l == i) ? 0x1000 : func_01ffc9c0(l << 12, i << 12);
         }
-    }
     b->mUnk_03 |= 1;
 }
 

@@ -3,20 +3,16 @@
 #include "main/code_0201c1e4.h"
 #include "main/code_02021108.h"
 
-// non-matching: b in r0 with ldrb r2, [r1, #1366] before add r1, r9, r8, lsl #6, not b in r1 with add r0, r9, r8, lsl
-// #6 before ldrb r2, [r0, #1366]; i in r1 and the table pointer in r0 (ldrne r0, [r5, r0, lsl #2]), not i in r0 and the
-// pointer in r1; 13 words differ (first +0x2c)
 void UnkStruct_020cbb38::func_ov128_020c9c78() {
     for (s32 a = 0; a < 112; a++) {
         if (mUnk_2520[a].mUnk_39 != 0) {
             s32 b = mUnk_2520[a].mUnk_34;
-            s32 h = mUnk_2520[a].mUnk_36;
             s32 c = 1;
             if (b == 3) {
                 c = 0;
             }
             s32 i = mUnk_2520[a].mUnk_35;
-            u8 d = h != 0 ? data_ov128_020fed64[b][i] : data_ov128_020fed54[b][i];
+            u8 d = mUnk_2520[a].mUnk_36 != 0 ? data_ov128_020fed64[b][i] : data_ov128_020fed54[b][i];
             s32 e = mUnk_2520[a].mUnk_00 >> 12;
             s32 f = mUnk_2520[a].mUnk_04;
             s32 g = f >> 12;

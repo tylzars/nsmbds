@@ -20,28 +20,34 @@ void UnkStruct_0212db78::func_ov011_0212d104(UnkStruct_02019948 *a) {
 // non-matching: sub sp, sp, #12 with `mov sl, #0`, `str sl, [sp, #4]` and `add fp, r0, #64` before the first load,
 // not sub sp, sp, #20 with `ldrb r1, [r0, #960]` first and the extra stores
 // `str r0, [sp, #8]` and `str r0, [sp, #16]`; size 0x108 vs 0x120
+static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
+    Unk020207f4B *x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));
+    x->mUnk_14 = func_020201d8(v);
+}
 void UnkStruct_0212db78::func_ov011_0212cfe4() {
-    s32 i;
-    u32 j;
-    u32 k;
-    Unk0212db78A *p;
     NNSG3dResMat *m;
+    u32 k;
+    u32 j;
     NNSG3dResDictEntryHeader *e;
+    u32 i;
+    u32 d;
     Unk020207f4B *x;
     u32 *t;
-
+    u32 *q;
+    Unk0212db78A *p;
+    q = data_ov011_0212f850[mUnk_3c0];
     p = mUnk_40;
     for (i = 0; i < 2; i++) {
         m = p->mUnk_00->func_020197fc();
         x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) ((u8 *) m + m->mDict.mOfsEntry + 8));
-        x->mUnk_14 = func_020201d8(data_ov011_0212f850[mUnk_3c0][i]);
+        x->mUnk_14 = func_020201d8(q[i]);
         t = data_ov011_0212f870[mUnk_3c0][i];
-        for (j = i; j < 4; j++) {
+        for (j = 0; j < 4; j++) {
             m = p->mUnk_04[j]->func_020197fc();
-            for (k = i; k < m->mDict.mNumEntry; k++) {
-                e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
-                x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));
-                x->mUnk_14 = func_020201d8(t[j] + k);
+            d = t[j];
+            for (k = 0; k < m->mDict.mNumEntry; k++) {
+                func_ov011_0212cfe4_inline(m, k, d + k);
             }
         }
         p++;

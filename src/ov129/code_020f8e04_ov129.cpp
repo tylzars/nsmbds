@@ -223,6 +223,9 @@ s32 UnkStruct_020f53e4::func_v6() {
 
 // non-matching: regs, sched: add r8, r8, #1 comes before add sl, sl, #1 and add r6, r6, #2 at +0x190, not after them;
 // at the end the pointer is in r0, 1 in r3 and 16 in r2, not r1, r0 and r3; 17 words differ (first +0x190)
+static inline void func_020f53e4_v0_inline(void *d, u16 v, u32 n) {
+    MIi_CpuClear16(v, d, n);
+}
 s32 UnkStruct_020f53e4::func_v0() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
@@ -251,7 +254,7 @@ s32 UnkStruct_020f53e4::func_v0() {
     s32 v4 = 0;
     for (s32 i = 0; i < 24; i++) {
         for (s32 j = 0; j < 32; v4++, j++) {
-            MIi_CpuClear16(v4, (u16 *) G2S_GetBG2ScrPtr() + j + i * 32, 2);
+            func_020f53e4_v0_inline((u16 *) G2S_GetBG2ScrPtr() + j + i * 32, v4, 2);
         }
     }
     func_ov127_020992bc(0, 2, 0);
@@ -292,6 +295,7 @@ s32 UnkStruct_020f53e4::func_v0() {
     mUnk_14d0[1] = mUnk_14d0[2];
     mUnk_14d0[0] = mUnk_14d0[1];
     mUnk_14c4 = 1;
+    return TRUE;
 }
 
 UnkStruct_020f53e4 *func_ov129_020f97ec(void) {

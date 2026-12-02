@@ -64,19 +64,24 @@ BOOL UnkStruct_02185364::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs, sched: v1 in r2 vs r0 (ldr r2, [r6, #8]); (v1 & 7) + 1 in r3 vs r2; v4 in r5 vs r4; v7 in r4 vs
-// r5; v5 in r1 and v6 in r0 vs r2 and r1; lsr r1, r0, #4 before and r0, r2, #7 vs after it; 37 words differ (first
-// +0x4c)
 s32 UnkStruct_02185364::func_v0() {
+    u32 v7;
+    u32 v2;
+    u32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    u32 v1;
+
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
-    u32 v1 = mUnk_08;
-    u32 v2 = (v1 & 0x30) >> 4;
-    u32 v3 = (v1 & 7) + 1;
+    v1 = mUnk_08;
+    v3 = (v1 & 7) + 1;
+    v2 = (v1 & 0x30) >> 4;
     if (v2 != 1) {
         if (v2 == 2) {
             mUnk_5c.x = mUnk_5c.x + 0x8000;
@@ -84,15 +89,15 @@ s32 UnkStruct_02185364::func_v0() {
     } else {
         mUnk_5c.x = mUnk_5c.x - 0x8000;
     }
-    s32 v4 = (v3 << 16) + 0x4000;
+    v4 = (v3 << 16) + 0x4000;
     mUnk_5c.y = mUnk_5c.y - v4;
     mUnk_5e4.x = mUnk_5c.x;
     mUnk_5e4.y = mUnk_5c.y;
     mUnk_5e4.z = mUnk_5c.z;
     mUnk_5e4.y = mUnk_5e4.y + (v4 >> 1);
-    s32 v5 = 0x34000;
-    s32 v6 = -0x34000;
-    u32 v7 = 2;
+    v5 = 0x34000;
+    v6 = -0x34000;
+    v7 = 2;
     if (v1 & 0x100) {
         v7 = v7 | 0x80;
         v5 = v5 - 0x4000;

@@ -33,6 +33,16 @@ typedef struct Unk02057268C {
     /* 04 */ struct Unk02057268C *mUnk_04;
 } Unk02057268C;
 
+typedef struct Unk0205735cA {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+} Unk0205735cA;
+
+typedef struct Unk0205735cB {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ Unk0205735cA mUnk_02[1];
+} Unk0205735cB;
+
 typedef struct Unk02057268D {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

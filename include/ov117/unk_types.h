@@ -7,6 +7,12 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020a0edc.h"
 
+struct Unk0218e0c4A {
+    u32 mUnk_0 : 4;
+    u32 mUnk_4 : 24;
+    u32 mUnk_28 : 4;
+};
+
 class UnkStruct_0218def4;
 class UnkStruct_0218e0c4;
 

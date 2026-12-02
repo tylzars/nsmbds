@@ -291,8 +291,8 @@ void UnkStruct_0201fe74::func_0201fe9c(u32 a, u32 b, s32 c, u16 d) {
     mUnk_08 = c;
 }
 
-u32 UnkStruct_0201fe74::func_0201fe88() {
-    return ((mUnk_00 & 0x3fffffff) << 4) >> 16;
+u16 UnkStruct_0201fe74::func_0201fe88() {
+    return (mUnk_00 & 0x3fffffff) >> 12;
 }
 
 void UnkStruct_0201fe74::func_0201fe74(u32 a) {
@@ -306,53 +306,50 @@ BOOL UnkStruct_0201fe74::func_0201fe34() {
     return mUnk_04 >= (s32) (mUnk_00 & 0x3fffffff) - 1;
 }
 
-// non-matching: mUnk_04 in r6 and a << 12 in r4, not mUnk_04 in r4 and a << 12 in r6; `mov r1, r5` before `add r0, r0, r5`, not after it;
-// no `mov r0, r1` before the call; size 0x114 vs 0x118
 BOOL UnkStruct_0201fe74::func_0201fd1c(s32 a) {
     u32 m;
-    s32 p;
-    s32 q;
-    s32 n;
     s32 x;
-    s32 r;
     u32 f;
+    s32 r;
+    s32 n;
+    s32 p;
 
     m = mUnk_00;
     p = mUnk_04;
     x = a << 12;
-    q = p + mUnk_08;
+    a = p + mUnk_08;
     n = m & 0x3fffffff;
     f = m & 0xc0000000;
     if (f == 0) {
-        if (q < 0) {
-            r = (q + n) % n;
+        if (a < 0) {
+            r = (a + n) % n;
             if ((x >= 0 && x < p) || (r <= x && x < n)) {
                 return 1;
             }
-        } else if (q >= n) {
-            r = q % n;
+        } else if (a >= n) {
+            r = a % n;
             if ((p <= x && x < n) || x < r) {
                 return 1;
             }
-        } else if (p <= q) {
-            if (p <= x && x < q) {
+        } else if (p <= a) {
+            if (p <= x && x < a) {
                 return 1;
             }
-        } else if (q <= x && x < p) {
+        } else if (a <= x && x < p) {
             return 1;
         }
     } else {
-        if (q < 0) {
-            q = 0;
+        if (a < 0) {
+            a = 0;
         }
-        if (q >= n) {
-            q = n - 1;
+        if (a >= n) {
+            a = n - 1;
         }
-        if (p <= q) {
-            if (p <= x && x < q) {
+        if (p <= a) {
+            if (x >= p && x < a) {
                 return 1;
             }
-        } else if (q <= x && x < p) {
+        } else if (x >= a && x < p) {
             return 1;
         }
     }

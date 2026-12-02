@@ -163,9 +163,6 @@ s32 UnkStruct_0213f074::func_v3() {
 
 void UnkStruct_0213f074::func_v12() {}
 
-// non-matching: ldr fp, [pc, #412] before mov r6, r8, not after add r5, r8, #1012; in the else branch ldr r0, [r8,
-// #244], asr and str r0, [sp, #24] come before ldr r0, [r8, #248], not ldr r1, [r8, #248] and ldr r0, [r8, #244] ahead
-// of both asr; 10 words differ (first +0x34)
 s32 UnkStruct_0213f074::func_v9() {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
@@ -188,9 +185,7 @@ s32 UnkStruct_0213f074::func_v9() {
                 v2.y = mUnk_35c.y;
                 v2.z = mUnk_35c.z;
             } else {
-                v2.y = mUnk_ec.y >> 1;
-                v2.z = mUnk_ec.z >> 1;
-                v2.x = mUnk_ec.x >> 1;
+                v2.func_ov010_02105640_inline(mUnk_ec.x >> 1, mUnk_ec.y >> 1, mUnk_ec.z >> 1);
             }
             if (mUnk_1056 != 0) {
                 func_02059f50((Unk0205a094 *) mUnk_3f4[i].mUnk_58, 2);

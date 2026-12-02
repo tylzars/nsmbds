@@ -16,7 +16,6 @@ void func_020051ec(void) {
     data_0208596c = 7;
 }
 
-// non-matching: ldrgt r0, [pc, #36] and ldrbgt r0, [r0] after cmp r4, #0, not ldr r0, [pc, #40] before cmp r4, #0 and an unconditional ldrb r0, [r0]; 3 words differ
 void func_02005198(void) {
     s32 a;
     a = 180;
@@ -24,8 +23,9 @@ void func_02005198(void) {
         data_0208596c = 0;
     }
     while (1) {
+        s32 b = data_02039810;
         if (a > 0) {
-            a -= data_02039810;
+            a -= b;
         } else {
             func_02005230();
         }
@@ -209,20 +209,19 @@ void func_02004d90(s32 p) {
     data_02039824 = func_020050c0;
 }
 
-// non-matching: e is read by ldr r1, [sp, #24] and ldr ip, [sp, #24] at each use with push {r4, r5, r6, lr} and sub sp, sp, #8,
-// not once by ldr r7, [sp, #32] before the bne with push {r4, r5, r6, r7, lr} and sub sp, sp, #12; 19 words differ
 BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
     if (data_0208589c != 0) {
         a(b);
         return 1;
     }
     data_0208589c = 1;
+    s32 f = e;
     if (d == 0) {
         data_020858a4 = data_0208b720;
-        d = func_02044b3c(data_0208b720, e, -4);
+        d = func_02044b3c(data_0208b720, f, -4);
         data_020858a8 = d;
     }
-    func_020651e4((Unk02064dd8 *) data_020858ac, (void (*)(u32)) a, (u32) b, (u8 *) d + e, e, c);
+    func_020651e4((Unk02064dd8 *) data_020858ac, (void (*)(u32)) a, (u32) b, (u8 *) d + f, f, c);
     func_02064f50((struct Unk02064dd8 *) data_020858ac, 0x400);
     func_020456c0(data_020858ac, (void *) data_0208b72c);
     func_02064fcc((struct Unk02064dd8 *) data_020858ac);

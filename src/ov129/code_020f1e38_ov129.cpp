@@ -298,25 +298,21 @@ void UnkStruct_020f0ae8::func_ov129_020f2994(s32 a) {
     }
 }
 
-// non-matching: size: ldr r6, [ip, r4] at +0x94 and asr r6, r6, #12 at +0xb4 instead of ldr r3, [ip, r4] at +0x84 and
-// asr r3, r3, #12 at +0xa8; add r3, r5, r0 instead of add lr, r5, r0; size 0x258 vs 0x254
 void UnkStruct_020f0ae8::func_ov129_020f29fc(s32 a) {
     if (mUnk_e50[a].mUnk_28 != 255) {
         mUnk_e50[a].mUnk_18 =
             func_ov130_02123120(mUnk_e50[a].mUnk_18, 1, 222, 4, 0, 0, func_ov130_02123200(mUnk_e50[a].mUnk_00), 0);
     }
     mUnk_e50[a].mUnk_00 += mUnk_e50[a].mUnk_08;
-    s32 v2 = mUnk_e50[a].mUnk_00;
     s32 *v3 = &mUnk_e50[a].mUnk_00;
+    s32 v2 = mUnk_e50[a].mUnk_00 >> 12;
     s32 v4 = 8192;
     if (mUnk_2088 >= 30) {
         v4 = 6144;
     }
-    u8 v5 = mUnk_e50[a].mUnk_26;
     s32 *v6 = &mUnk_e50[a].mUnk_08;
-    v2 >>= 12;
     u8 *v7 = &mUnk_e50[a].mUnk_26;
-    if (v5) {
+    if (mUnk_e50[a].mUnk_26) {
         if (v2 >= 192) {
             if (*v6 >= v4 >> 1) {
                 *v6 -= 128;

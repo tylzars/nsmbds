@@ -217,16 +217,20 @@ UnkStruct_0212748c *func_ov010_020f8e14(void) {
     return new UnkStruct_0212748c();
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before the popeq or before the final pop; size 0xec
-// vs 0xf8
+static inline void func_ov010_020f8e78_inline1(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+
+static inline void func_ov010_020f8e78_inline2(s32 x, s32 y, s32 z) {
+    UnkStruct_02039208 v = UnkStruct_02039208(x, y, z);
+    func_ov010_020f8e78_inline1(v.x, v.y, v.z);
+}
+
 void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b) {
     Unk020f8e78 *v1 = (Unk020f8e78 *) a;
-    s32 v2 = b->z;
-    s32 v3 = b->y;
-    s32 v4 = b->x;
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_TRANS = v2;
+    func_ov010_020f8e78_inline2(b->x, b->y, b->z);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -330,7 +334,7 @@ void Unk020f8e78::func_ov010_020f92ac() {
     reg_G3_VTX_16 = (u16) mUnk_aa | ((u16) v1 << 16);
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = (u16) mUnk_aa | ((u16) v2 << 16);
+    reg_G3_VTX_XY = (u16) mUnk_aa | (v2 << 16);
     reg_G3_TEXCOORD = 0x01000100;
     reg_G3_VTX_XY = (u16) mUnk_ac | ((u16) v2 << 16);
     reg_G3_TEXCOORD = 0x00800100;

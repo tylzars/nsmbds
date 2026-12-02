@@ -17,9 +17,6 @@ void UnkStruct_020cc2e0::func_ov009_020cc304() {
     mUnk_00 = 1;
 }
 
-// non-matching: no push {r4, lr} or sub sp, sp, #16 at entry (stmfd sp!, {lr} and sub sp, sp, #4) and add sp, sp, #4 /
-// ldmfd sp!, {pc} at both returns; ldr lr, [pc, #168] after the last mul, not before the add at +0x100; mul ip, lr, ip,
-// not mul r4, ip, r4; 44 words differ (first +0x0)
 void UnkStruct_020cc2e0::func_ov009_020cc310() {
     if (mUnk_08 == 0) {
         switch (mUnk_00) {
@@ -63,9 +60,7 @@ void UnkStruct_020cc2e0::func_ov009_020cc310() {
     s16 a = mUnk_10;
     u16 b = a;
     mUnk_04 = (mUnk_08 * data_02080304[(b >> 4) * 2 + 1]) >> 12;
-    p->mUnk_cc.x = data_ov000_020cae1c[0] & -0x1000;
-    p->mUnk_cc.y = -((data_ov000_020cad94[0] & -0x1000) + data_ov000_020cad8c[0] + mUnk_04);
-    p->mUnk_cc.z = 0;
+    p->mUnk_cc = UnkStruct_02039208(data_ov000_020cae1c[0] & -0x1000, -((data_ov000_020cad94[0] & -0x1000) + data_ov000_020cad8c[0] + mUnk_04), 0);
 }
 
 void UnkStruct_020cc2e0::func_ov009_020cc4d0() {

@@ -15,9 +15,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: size: strb r1 for mUnk_4d4 before the mUnk_4dc and mUnk_4d2 stores and cmp r2, #5 before the mUnk_4d2
-// store; movge r2, r0 vs movge r2, #0; moveq r0, #1 before strbeq r0 for mUnk_4dc vs strbeq r1 with no moveq; size
-// 0x2fc vs 0x2f8
 s32 UnkStruct_0218f564::func_v0() {
     u32 v1 = mUnk_08;
     mUnk_4db = v1 & 0xf;
@@ -41,12 +38,12 @@ s32 UnkStruct_0218f564::func_v0() {
         mUnk_4dc = 1;
     } else if (mUnk_4d7 == 3) {
         s32 v2 = data_02088bdc.mUnk_38;
-        mUnk_4d4 = 1;
-        mUnk_4dc = 0;
-        mUnk_4d2 = 0;
         if (v2 >= 5) {
             v2 = 0;
         }
+        mUnk_4dc = 0;
+        mUnk_4d2 = 0;
+        mUnk_4d4 = 1;
         if (mUnk_4db == v2) {
             mUnk_4dc = 1;
         }

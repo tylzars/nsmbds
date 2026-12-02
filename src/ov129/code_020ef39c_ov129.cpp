@@ -291,19 +291,22 @@ void UnkStruct_020ee918::func_ov129_020efb4c(s32 a) {
     mUnk_04 = mUnk_08;
 }
 
-// non-matching: regs, sched: ldr r1, [r0, #1492] before ldr r2, [r0, #1488], not ldr r3, [r0, #1488] before ldr r2,
-// [r0, #1492]; lsl r1, r1, #4 and lsl r0, r2, #4 before cmp sl, r3 and ldr r8, [r2, #1360], not after them; 10 words
-// differ (first +0x48)
 void UnkStruct_020f07e4::func_ov129_020efbf4() {
+    s16 v2;
+    s32 v1;
+    s16 v3;
+    s32 v6;
+    s32 v5;
+    s32 v4;
     if ((data_0208b594 & 8) == 0) {
         return;
     }
-    for (s32 v1 = 0; v1 < 2; v1++) {
-        s32 v5 = mUnk_35cc.mUnk_04;
-        s32 v6 = mUnk_35cc.mUnk_08;
-        s16 v2 = v5 >> 12;
-        s16 v3 = v6 >> 12;
-        s32 v4 = mUnk_34f4[v1].mUnk_5c;
+    for (v1 = 0; v1 < 2; v1++) {
+        v4 = mUnk_34f4[v1].mUnk_5c;
+        v5 = mUnk_35cc.mUnk_04;
+        v6 = mUnk_35cc.mUnk_08;
+        v2 = v5 >> 12;
+        v3 = v6 >> 12;
         if (v1 == data_020887f0) {
             func_ov129_020b90e4(v1, v2, v3 - 24, 0, -1);
             func_ov129_020b8ef4(v2, v3, v4, 0, -1, 0, 60);

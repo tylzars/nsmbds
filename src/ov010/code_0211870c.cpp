@@ -12,13 +12,22 @@ static inline BOOL func_ov010_0211870c_inline2(s32 a) {
     return a != 0;
 }
 
-// non-matching: the three stores of the form [rN, r6, lsl #4] are r4/[r0], r5/[r1], r7/[r2] in that order, not r7/[r2],
-// r5/[r1], r4/[r0], with ldr r0 at +0x3a8 and ldr r2 at +0x3c0, not r2 and r0; v11 in r5, not r4; v12 in r4, not r5
-// (add r5, r1, r6 at +0x46c), each later use follows; 18 words differ (first +0x3a8)
 BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
+    s32 v2;
+    BOOL v3;
+    u8 v4;
+    s32 v5;
+    s32 v6;
+    u8 *v12;
+    u8 v7;
+    u8 *v11;
+    u8 v13;
+    u8 v14;
+    BOOL v15;
+
     UnkStruct_02039208 v1;
-    s32 v2 = mUnk_11e;
-    BOOL v3 = v2 == data_02085a7c;
+    v2 = mUnk_11e;
+    v3 = v2 == data_02085a7c;
     switch (mUnk_bad) {
         case -1:
             break;
@@ -28,7 +37,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
             if (b != 0) {
                 mUnk_b68 = 1;
             } else {
-                u8 v4 = data_0208b098[v2];
+                v4 = data_0208b098[v2];
                 if ((u8) (v4 & 8) != 0) {
                     data_02089508[v2] = 1;
                 } else if ((u8) (v4 & 2) != 0) {
@@ -43,7 +52,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
             data_02089506[v2] |= 0x28;
             data_ov000_020ca88c |= (u8) (1 << v2);
             {
-                s32 v5 = func_0201e020(v2);
+                v5 = func_0201e020(v2);
                 if (v3 != 0) {
                     if (((data_ov000_020ca8b4 + 0xfff) >> 12) != 0 && v5 < 0x70 && v5 != data_02088b70) {
                         func_02011df4(30);
@@ -72,7 +81,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                         mUnk_cc.x = 0;
                         mUnk_cc.y = 0;
                         mUnk_cc.z = 0;
-                        s32 v6 = 0;
+                        v6 = 0;
                         func_ov010_021006ac(data_ov010_02128160, (s32) &v6);
                         mUnk_7ac = 0;
                         mUnk_7ad = mUnk_7ac;
@@ -88,7 +97,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                         v1 = func_0201e64c(data_0208b094[v2], v2);
                         mUnk_5c.x = v1.x;
                         mUnk_5c.y = v1.y;
-                        u8 v7 = data_0208b0a0[v2]->mUnk_0e;
+                        v7 = data_0208b0a0[v2]->mUnk_0e;
                         if (v7 != 2 && v7 != 14 && v7 != 15) {
                             mUnk_77c &= ~8;
                             mUnk_7b5 = 1;
@@ -108,9 +117,9 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                     v1.x = mUnk_5c.x;
                     v1.y = mUnk_5c.y;
                     v1.z = mUnk_5c.z;
-                    data_ov000_020caebc[v2][0] = v1.x;
-                    data_ov000_020caec0[v2][0] = v1.y;
-                    data_ov000_020caec4[v2][0] = v1.z;
+                    data_ov000_020caeb8[v2].x = v1.x;
+                    data_ov000_020caeb8[v2].y = v1.y;
+                    data_ov000_020caeb8[v2].z = v1.z;
                     ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020bbbdc((Unk020bbbdcD *) &data_ov000_020caeb8[v2],
                                         (u16) v2, 0);
                     mUnk_bad++;
@@ -125,12 +134,12 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                     func_ov000_0209c2f8((u8) v2);
                     ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020ad06c();
                     mUnk_bad++;
-                    u8 *v11 = &data_0208b098[v2];
+                    v11 = &data_0208b098[v2];
                     if ((u8) (*v11 & 8) != 0) {
                         data_02089508[v2] = 1;
                     } else {
-                        u8 *v12 = &data_02089508[v2];
-                        u8 v13 = *v12;
+                        v12 = &data_02089508[v2];
+                        v13 = *v12;
                         if (v13 == 8) {
                             *v12 = 9;
                         } else if (v13 == 9) {
@@ -145,11 +154,11 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                         *v11 &= ~1;
                     }
                     data_02089506[v2] |= 5;
-                    u8 v14 = 1 << v2;
+                    v14 = 1 << v2;
                     *v11 &= ~8;
                     data_ov000_020ca88c &= ~v14;
                     if (v3 != 0) {
-                        BOOL v15 = 1;
+                        v15 = 1;
                         if (func_ov010_0211870c_inline2(data_02085a84)) {
                             if ((mUnk_780 & 0x100) != 0 || (mUnk_784 & 4) != 0) {
                                 v15 = 0;

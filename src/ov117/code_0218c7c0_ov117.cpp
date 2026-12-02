@@ -62,15 +62,13 @@ UnkStruct_0218def4 *func_ov117_0218c9f8(void) {
 
 UnkStruct_0218e0c4::~UnkStruct_0218e0c4() {}
 
-// non-matching: size, frame: sub sp, sp, #32 vs #40 at entry; ldr r1, [r4, #8] then and r1, r1, #15 vs ldr r2, [r4, #8]
-// then lsl r1, r2, #28, str r2, [sp, #32], lsr r1, r1, #28; size 0x3f0 vs 0x3f8
 s32 UnkStruct_0218e0c4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mUnk_3b4 = 1;
-    u32 v1 = mUnk_08;
-    mUnk_2bd = v1 & 0xf;
+    Unk0218e0c4A v1 = *(Unk0218e0c4A *) &mUnk_08;
+    mUnk_2bd = v1.mUnk_0;
     mUnk_5c.z = 0x60000;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;

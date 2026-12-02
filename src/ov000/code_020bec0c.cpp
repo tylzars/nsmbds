@@ -481,10 +481,11 @@ void Unk020c090cA::func_ov000_020bfe9c(s32 b) {
 void func_ov000_020bffdc(s32 a, u32 b) {
     func_02020250(a, b);
     data_ov000_020cc0e8[a] = 15;
-    data_ov000_020cc150[a].mUnk_00 = 0x1333 - data_ov000_020cc0e8[a] * 0x133;
-    data_ov000_020cc0d0[a] = 0;
+    s32 v = 0x1333 - data_ov000_020cc0e8[a] * 0x133;
     data_ov000_020cc0e0[a] = 8;
-    data_ov000_020cc154[a].mUnk_00 = 0x1333 - data_ov000_020cc0e8[a] * 0x133;
+    data_ov000_020cc150[a].mUnk_00 = v;
+    data_ov000_020cc154[a].mUnk_00 = v;
+    data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;
     if (a == data_02085a7c) {
         func_02012398(0x17d, 0);

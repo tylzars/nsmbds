@@ -100,12 +100,12 @@ void UnkStruct_020cd5c8::func_ov010_020cda1c(s32 a, s32 b) {
     if (c < 0) {
         d = (s16) -d;
     }
-    s32 t = (s16) (v + d);
+    a = (s16) (v + d);
     s32 y = 0;
-    if ((s16) (c ^ (s16) (y - t)) < 0) {
-        t = y;
+    if ((s16) (c ^ (s16) (y - a)) < 0) {
+        a = y;
     }
-    mUnk_e6 = t;
+    mUnk_e6 = a;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cdaa0() {
@@ -234,9 +234,6 @@ void UnkStruct_02123cc0::func_ov010_020cdfec(s32 a) {
     mUnk_124 = 1;
 }
 
-// non-matching: w.mUnk_08 and w.mUnk_0c are reloaded with ldr r0, [sp, #48] and ldr r0, [sp, #52] for the stores to
-// [r5, #228] and [r5, #232], not held in r8 and r7 (push {r4, r5, r6, lr}, not push {r4, r5, r6, r7, r8, lr}); size
-// 0x228 vs 0x220
 void UnkStruct_02123cc0::func_ov010_020ce018() {
     UnkStruct_021284e8 *p = func_020205ec();
     s32 i = func_ov011_0212b1d4(p);
@@ -255,9 +252,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
         }
     }
     UnkStruct_02039208 x = func_ov010_020cdeb0(mUnk_110.x, mUnk_110.y, mUnk_110.z);
-    mUnk_cc.x = x.x;
-    mUnk_cc.y = x.y;
-    mUnk_cc.z = x.z;
+    mUnk_cc.func_ov010_02105640_inline(x.x, x.y, x.z);
     UnkStruct_02039208 w;
     w.x = 0;
     w.y = 0;
@@ -271,11 +266,10 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     w.x = w.x + x.x;
     w.y = w.y + x.y;
     w.z = w.z + x.z;
-    mUnk_dc.x = w.x;
-    mUnk_dc.y = w.y;
-    mUnk_dc.z = w.z;
+    mUnk_dc.func_ov010_02105640_inline(w.x, w.y, w.z);
+    s32 h;
     s32 q = mUnk_128;
-    s32 h = (q * 3) / 4;
+    h = (q * 3) / 4;
     func_ov010_020cddf4(h, -h, -q, q, func_01ffc9c0(q, 0x80000));
 }
 
@@ -293,21 +287,17 @@ void UnkStruct_02123cc0::func_ov010_020ce238() {
     mUnk_130 = 0;
 }
 
-// non-matching: ldr r6, [r1, r4, lsl #2] follows two pool loads, not ldr r6, [r3, ..] after three; mov r2, #0 and str
-// r2, [sp] come before the pool load for the +0xfff constant, not mov r3, #0 and str r3, [sp] after it; the first load
-// after the call is ldr r0, [sp, #12], not ldr r3, [sp, #20]; size 0x12c vs 0x124
 void UnkStruct_02123cc0::func_ov010_020ce304() {
     s32 k = data_02085a7c;
     s32 b = data_ov000_020cada4[k];
     s32 c = data_ov000_020cad8c[k];
     s32 d = data_ov000_020cad94[k];
-    s32 f = (d + 0xfff) & -0x1000;
+    d = (d + 0xfff) & -0x1000;
     s32 e = data_ov000_020cae1c[k];
     s32 g = (e + 0xfff) & -0x1000;
-    UnkStruct_02039208 v = func_ov010_020cdeb0(g, -(c + f), 0);
-    mUnk_cc.x = v.x;
-    mUnk_cc.y = v.y;
-    mUnk_cc.z = v.z;
+    d = -(c + d);
+    UnkStruct_02039208 v = func_ov010_020cdeb0(g, d, 0);
+    mUnk_cc.func_ov010_02105640_inline(v.x, v.y, v.z);
     UnkStruct_02039208 w;
     w.x = 0;
     w.y = 0;
@@ -315,9 +305,7 @@ void UnkStruct_02123cc0::func_ov010_020ce304() {
     w.x = w.x + v.x;
     w.y = w.y + v.y;
     w.z = w.z + v.z;
-    mUnk_dc.x = w.x;
-    mUnk_dc.y = w.y;
-    mUnk_dc.z = w.z;
+    mUnk_dc.func_ov010_02105640_inline(w.x, w.y, w.z);
     func_ov010_020cddf4(c, 0, 0, b, data_ov000_020cadb4[k]);
 }
 

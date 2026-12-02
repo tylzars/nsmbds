@@ -107,9 +107,14 @@ s32 UnkStruct_02125918::func_v0() {
     return 1;
 }
 
-// non-matching: v2 in r3, not r2; v3 in r2, not r0; v5 in r0, not r5; v6 in r5, not ip; v9 in r5, not r3;
-// ldrb of mUnk_4db goes to r0 and ldr of mUnk_5c.mUnk_08 to r2, not r2 and r0; 28 words differ (first +0x48)
 BOOL UnkStruct_02125918::func_ov010_020db9a0(s32 a) {
+    s32 v8;
+    s32 v6;
+    s32 v2;
+    s32 v7;
+    s32 v5;
+    s32 v9;
+    s32 v4;
     s32 v1 = mUnk_4da;
     if (v1 == 0) {
         mUnk_4da = v1 + 1;
@@ -118,35 +123,35 @@ BOOL UnkStruct_02125918::func_ov010_020db9a0(s32 a) {
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
     } else if (v1 != -1) {
-        s32 v2 = mUnk_4db & 1;
-        s32 v3 = mUnk_5c.y;
-        s32 v4 = mUnk_4d8;
-        s32 v5 = (v2 + 1) & 1;
-        s32 v6 = mUnk_4a0[v2];
-        s32 v7 = mUnk_4a0[v5];
+        v2 = mUnk_4db & 1;
+        v1 = mUnk_5c.y;
+        v4 = mUnk_4d8;
+        v5 = (v2 + 1) & 1;
+        v6 = mUnk_4a0[v2];
+        v7 = mUnk_4a0[v5];
         if (v2 != 0) {
-            v3 = -v3;
+            v1 = -v1;
             v6 = -v6;
             v7 = -v7;
         }
-        s32 v8 = (v7 - v3) >> 4;
-        s32 v9 = ((v3 - v6) >> 4) + 0x200;
-        v8 = v8 + 0x200;
+        v9 = v1 - v6;
+        v8 = ((v7 - v1) >> 4) + 0x200;
+        v9 = (v9 >> 4) + 0x200;
         if (v9 >= v8) {
             v9 = v8;
         }
         if (v9 > v4) {
             v9 = v4;
         }
-        v3 = v3 + v9;
-        if (v3 >= v7) {
-            v3 = v7;
+        v1 = v1 + v9;
+        if (v1 >= v7) {
+            v1 = v7;
             mUnk_4db = v5;
         }
         if (v2 != 0) {
-            v3 = -v3;
+            v1 = -v1;
         }
-        mUnk_5c.y = v3;
+        mUnk_5c.y = v1;
         if (mUnk_4d4 != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
                 func_ov010_020dbba0(data_ov010_021258f4, 0);
@@ -232,7 +237,6 @@ s32 UnkStruct_02125a6c::func_v9() {
     return 1;
 }
 
-// non-matching: no sub sp, sp, #16 after the push and no add sp, sp, #16 before either return; size 0x80 vs 0x8c
 BOOL UnkStruct_02125a6c::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
@@ -241,9 +245,7 @@ BOOL UnkStruct_02125a6c::func_v20() {
     ((UnkStruct_02132378 *) this)->func_ov010_020db360();
     mUnk_438.mUnk_58.mUnk_04 = mUnk_4d8 + mUnk_4c8;
     mUnk_438.mUnk_58.mUnk_08 = 0;
-    mUnk_8c.x = mUnk_4d8 + mUnk_4c8;
-    mUnk_8c.y = 0;
-    mUnk_8c.z = 0;
+    mUnk_8c = UnkStruct_02039208(mUnk_4d8 + mUnk_4c8, 0, 0);
     mUnk_438.func_v2();
     return 1;
 }
@@ -305,29 +307,36 @@ s32 UnkStruct_02125a6c::func_v0() {
     return 1;
 }
 
-// non-matching: v2 in ip, not r3; v3 in r3, not r1; v5 in r1, not r5; v6 in r5, not ip; v9 in r5, not r4; add r1, r0,
-// #1024, not add r2, r0, #1024; strbge of v5 before movge r5, #0 and movge r3, r6, not after both; 31 words differ
-// (first +0x38)
 BOOL UnkStruct_02125a6c::func_ov010_020dc298(s32 a) {
-    s32 v1 = mUnk_4e4;
+    s32 v1;
+    s32 v2;
+    s32 v4;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v5;
+    s32 v9;
+    s32 v3;
+
+    v1 = mUnk_4e4;
     if (v1 == 0) {
         mUnk_4e4 = v1 + 1;
         mUnk_438.func_0201c080();
     } else if (v1 != -1) {
-        s32 v2 = mUnk_2bd & 1;
-        s32 v3 = mUnk_4c8;
-        s32 v4 = mUnk_4e0;
-        s32 v5 = (v2 + 1) & 1;
-        s32 v6 = mUnk_4cc[v2];
-        s32 v7 = mUnk_4cc[v5];
+        v2 = mUnk_2bd & 1;
+        v3 = mUnk_4c8;
+        v4 = mUnk_4e0;
+        v5 = (v2 + 1) & 1;
+        v6 = mUnk_4cc[v2];
+        v7 = mUnk_4cc[v5];
         if (v2 != 0) {
             v3 = -v3;
             v6 = -v6;
             v7 = -v7;
         }
-        s32 v8 = (v7 - v3) >> 4;
-        s32 v9 = ((v3 - v6) >> 4) + 0x200;
-        v8 = v8 + 0x200;
+        v9 = v3 - v6;
+        v8 = ((v7 - v3) >> 4) + 0x200;
+        v9 = (v9 >> 4) + 0x200;
         if (v9 >= v8) {
             v9 = v8;
         }

@@ -152,8 +152,6 @@ void func_020608a0(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     }
 }
 
-// non-matching: e in r6 (rsbs r6, sl, #24; cmp r7, r6), not r8; in the h loop add r2, sl, r7 / ldr r4, [r2, #24] / ldr r2, [r2, #28] and add r5, r3, r7, lsl #3 before the stores str r4, [r5, #24],
-// not add r6, r3, sl, lsl #3 / add r5, r6, r7, lsl #3 / ldr r2, [r5, #24] stored through add r4, r3, r7, lsl #3 before ldr r2, [r5, #28]; 11 words differ
 void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     u32 n;
     u32 m;
@@ -217,8 +215,10 @@ void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
         b[idx] = y;
     }
 
-    for (h = 0; h < (e = 24 - m); h++) {
-        d->mUnk_18[h] = d->mUnk_18[m + h];
+    e = 24 - m;
+    for (h = 0; h < e; h++) {
+        d->mUnk_18[h].mUnk_00 = (&d->mUnk_18[m])[h].mUnk_00;
+        d->mUnk_18[h].mUnk_04 = (&d->mUnk_18[m])[h].mUnk_04;
     }
 
     for (j = 0; j < m; j++) {

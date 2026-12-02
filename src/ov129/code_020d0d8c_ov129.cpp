@@ -6,22 +6,18 @@ void UnkStruct_020d0b14::func_ov129_020d0d8c(s32 a) {
     if (mUnk_1790[a].mUnk_0c != 0) {
         return;
     }
-    s32 v1 = a & 4;
-    s32 v2 = a & 2;
     s32 v4 = a & 3;
     for (s32 i = 0; i < 84; i++) {
-        if (mUnk_c0[i].mUnk_38 != 0 && mUnk_c0[i].mUnk_37 == 5 && (v1 != 0 ? 1 : 0) == mUnk_c0[i].mUnk_40 &&
-            mUnk_c0[i].mUnk_36 == (v2 != 0 ? 1 : 0)) {
-            if ((v4 & 1) != 0) {
-                if (mUnk_c0[i].mUnk_04 >= 0x60000) {
+        s32 p = (a & 4) != 0 ? 1 : 0;
+        s32 q = (a & 2) != 0 ? 1 : 0;
+        if (mUnk_c0[i].mUnk_38 != 0 && mUnk_c0[i].mUnk_37 == 5 && p == mUnk_c0[i].mUnk_40 && q == mUnk_c0[i].mUnk_36) {
+            if (((a & 3) & 1) && mUnk_c0[i].mUnk_04 >= 0x60000) {
                     mUnk_c0[i].mUnk_37 = 6;
                     mUnk_c0[i].mUnk_3b = 0;
-                }
-            } else {
-                if (mUnk_c0[i].mUnk_04 <= 0x60000) {
+            }
+            if (!((a & 3) & 1) && mUnk_c0[i].mUnk_04 <= 0x60000) {
                     mUnk_c0[i].mUnk_37 = 6;
                     mUnk_c0[i].mUnk_3b = 0;
-                }
             }
         }
     }

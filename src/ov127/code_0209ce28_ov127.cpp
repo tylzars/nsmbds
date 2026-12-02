@@ -32,16 +32,10 @@ void UnkStruct_0209ce28::func_ov127_0209cf5c(Vec3 *a, s32 *b, s32 *c) {
     *b = (MUL_FIXED12_ROUNDED(g, 0x7f800) + 0x7f800) >> 12;
 }
 
-// non-matching: `ldr r1, [pc, #504]` feeds the stores to [sp, #16], [sp, #32] and [sp, #48] and is repeated at +0x68
-// and +0xa8, not `ldr r5, [pc, #504]` held in r5 with `mov r1, r5` at +0x68 and `mov r0, r5` at +0xa8; 15 words differ
-// (first +0x8)
 void UnkStruct_0209ce28::func_ov127_0209d094() {
-    UnkStruct_02039208 v1;
+    UnkStruct_02039208 v1(mUnk_b8);
     UnkStruct_02039208 v2;
     UnkStruct_02039208 v3;
-    v1.x = mUnk_b8.x;
-    v1.y = mUnk_b8.y;
-    v1.z = mUnk_b8.z;
     VEC_Subtract(&mUnk_a0, &mUnk_ac, (Vec3 *) &v2.x);
     if (func_020458b0((UnkStruct_02039208 *) &v2)) {
         func_02045958((UnkStruct_02039208 *) &v3, (Vec3 *) &v2.x, (Vec3 *) &v1.x);

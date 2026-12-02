@@ -26,7 +26,7 @@ struct Unk02122c94 {
 
 extern Unk02122c94 data_ov010_02122c94[];
 extern u32 data_ov010_021228e4[];
-extern Unk020c722c data_ov010_021280c0;
+extern Unk02020608Fn1 data_ov010_021280c0;
 
 void func_ov052_021594c4(void);
 void func_ov054_02166cb8(void);

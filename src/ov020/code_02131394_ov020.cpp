@@ -427,11 +427,9 @@ void UnkStruct_021331e8::func_ov020_021320dc(s32 a) {
     }
 }
 
-// non-matching: b in r8, k in r7, b - k in r4, j in r6 and p in r5, not r4, r5, r7, r8 and r6; no ldrh r0, [r6, #8]
-// before ldr r2, [r6] and ldr r1, [r6, #4], the stored value being r2 loaded at +0x80 (strh r2, [r3, #8]); size 0xe4 vs
-// 0xe8
 BOOL UnkStruct_021331e8::func_ov020_021322a4() {
     s32 i;
+    s32 j;
     s32 a = 0;
     for (i = 0; i < 32; i++) {
         if (data_ov000_020ca4cc[i].mUnk_08 != 0) {
@@ -442,17 +440,17 @@ BOOL UnkStruct_021331e8::func_ov020_021322a4() {
         return FALSE;
     }
     mUnk_4de = a;
-    s32 b = a - 1;
-    if (b > 0) {
-        s32 k;
-        for (k = 0; k < b; k++) {
-            for (s32 j = 0; j < b - k; j++) {
+    i = a - 1;
+    if (i > 0) {
+        for (a = 0; a < i; a++) {
+            s32 m = i - a;
+            for (j = 0; j < m; j++) {
                 Unk0209da0c *p = &data_ov000_020ca4cc[j];
                 Unk0209da0c *q = &data_ov000_020ca4cc[j + 1];
                 if (p->mUnk_08 > q->mUnk_08) {
-                    u16 c = p->mUnk_08;
                     s32 d = p->mUnk_00;
                     s32 e = p->mUnk_04;
+                    u16 c = (*(volatile Unk0209da0c *) p).mUnk_08;
                     p->mUnk_00 = q->mUnk_00;
                     p->mUnk_04 = q->mUnk_04;
                     p->mUnk_08 = q->mUnk_08;

@@ -100,14 +100,12 @@ void func_0200fdf0(void) {
     }
 }
 
-// non-matching: r in r7, n in r6, i in sl, p in r5, the data_02088850 address in r8 and the 30 * i product in r4, not sl, r8, r7, r9, r4 and r6;
-// the case 2 block (cmp sl, #0) comes after the case 1 block (mov r0, #30), not before it;
-// the case 1 stores reload ldr r0, [r8] before each store, not once by ldr r1, [r4] with the second store through r3; size 0x314 vs 0x310
 u32 func_0200fae0(u8 a) {
     u32 r;
-    u8 n;
     u8 i;
     Unk02046e98 *p;
+    u8 n;
+    u8 j;
 
     data_020888e0.mUnk_04 = a;
     r = 0;
@@ -142,20 +140,12 @@ u32 func_0200fae0(u8 a) {
         func_02005230();
     }
     n = 0;
-    for (i = 0; i < data_0208882c; i++) {
-        p = (Unk02046e98 *) func_02046e98(i);
+    for (j = 0; j < data_0208882c; j++) {
+        p = (Unk02046e98 *) func_02046e98(j);
         if (p != NULL) {
             switch (p->mUnk_04) {
-            case 1:
-                data_02088850[i].mUnk_00 = p->mUnk_08;
-                data_02088850[i].mUnk_01 = p->mUnk_09;
-                data_02088850[i].mUnk_02 = p->mUnk_0a;
-                MI_CpuCopy8(p->mUnk_1e, data_02088850[i].mUnk_16, 6);
-                data_02088850[i].mUnk_1c = p->mUnk_24;
-                data_02088850[i].mUnk_1d = 1;
-                break;
             case 2:
-                if (i == 0) {
+                if (j == 0) {
                     if (data_020887fc == 4) {
                         if (data_02088814 == 2) {
                             r |= 1;
@@ -163,6 +153,16 @@ u32 func_0200fae0(u8 a) {
                     }
                 }
                 break;
+            case 1: {
+                Unk02088850 *q = &data_02088850[j];
+                q->mUnk_00 = p->mUnk_08;
+                q->mUnk_01 = p->mUnk_09;
+                q->mUnk_02 = p->mUnk_0a;
+                MI_CpuCopy8(p->mUnk_1e, data_02088850[j].mUnk_16, 6);
+                data_02088850[j].mUnk_1c = p->mUnk_24;
+                data_02088850[j].mUnk_1d = 1;
+                break;
+            }
             case 3:
                 break;
             case 19:
@@ -175,9 +175,9 @@ u32 func_0200fae0(u8 a) {
                 n++;
                 break;
             }
-            data_02088854[i] |= 1;
+            data_02088854[j] |= 1;
         } else {
-            data_02088854[i] &= ~1;
+            data_02088854[j] &= ~1;
         }
     }
     if (n == data_02088804) {

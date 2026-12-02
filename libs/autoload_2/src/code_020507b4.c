@@ -308,6 +308,15 @@ void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
 // r1, [r6, #60], not ldr r2 and ldr r0; ldrsh r4, [r4, #52] after orr r1, r1, r0, lsl #24, not before asrs r2, r3, #5;
 // ldr r0, [r6, #64] reloaded before each str r0, [r1], not one load then ldr r3, [r1, #12]; lsr r1, r3, #5 and lsr r3,
 // r5, #25, not asr; size 0x39c vs 0x388
+static inline void func_020514e8_inline2(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+static inline void func_020514e8_inline(s32 m, s32 p, s32 l) {
+    reg_G3_POLYGON_ATTR = (p << 24) | (l << 16) | m | 0xc0;
+    reg_G3_POLYGON_ATTR;
+}
 void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     MtxFx43 m0;
     MtxFx43 m1;
@@ -316,12 +325,12 @@ void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 y;
     s32 s;
     s32 t;
-    u32 c;
-    u32 d;
+    s32 c;
+    s32 d;
 
     s = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
     t = ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_34;
-    reg_G3_POLYGON_ATTR = a->mUnk_3c | 0xc0 | (b->mUnk_2e_c << 24) | ((s >> 5) << 16);
+    func_020514e8_inline(a->mUnk_3c, b->mUnk_2e_c, s >> 5);
     if ((s >> 5) == 0) {
         return;
     }
@@ -359,9 +368,7 @@ void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         m0.mRows[3].y = b->mUnk_08.y + b->mUnk_38.y - ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.y;
         m0.mRows[3].z = b->mUnk_08.z + b->mUnk_38.z - ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        reg_G3_MTX_TRANS = ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.x;
-        reg_G3_MTX_TRANS = ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.y;
-        reg_G3_MTX_TRANS = ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.z;
+        func_020514e8_inline2(((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.x, ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.y, ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)->mUnk_04.z);
         G3_MultMtx43(a->mUnk_44);
         G3_MultMtx43(&m0);
     }

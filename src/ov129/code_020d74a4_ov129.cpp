@@ -246,17 +246,21 @@ void UnkStruct_020d9000::func_ov129_020d7a80() {
     func_ov129_020d7a48();
 }
 
-// non-matching: regs: v3 in r8, v1 in r6 and v2 in r7, not v3 in r6, v1 in r7 and v2 in r8; 9 words differ (first
-// +0x18)
 void UnkStruct_020d9000::func_ov129_020d7e50() {
+    s32 i;
+    s32 v2;
+    s32 v1;
+    UnkStruct_020d5ee8 *v3;
+    UnkStruct_020391e8 *v4;
+
     mUnk_1f10 = 1;
-    s32 i = 0;
-    UnkStruct_020d5ee8 *v3 = mUnk_1bc0;
+    i = 0;
+    v3 = mUnk_1bc0;
     for (; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
-            UnkStruct_020391e8 *v4 = &v3->mUnk_04;
-            s32 v2 = (v4->mUnk_04 >> 12) + 128;
-            s32 v1 = (v4->mUnk_08 >> 12) + 120;
+            v4 = &v3->mUnk_04;
+            v2 = (v4->mUnk_04 >> 12) + 128;
+            v1 = (v4->mUnk_08 >> 12) + 120;
             if (i != data_020887f0) {
                 v1 += 64;
             }

@@ -241,6 +241,9 @@ Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c) {
 }
 
 // non-matching: mask in sl, p in r9, n in r8 and ldr fp, [pc, #304] at entry before cmp r7, fp, not mask at [sp], p in sl, n in fp and ldr r0, [pc, #132] before cmp r7, r0; ldrb r1, [r9, #64] before ldrb r0, [r9, #65], not after it; size 0x168 vs 0x16c
+static inline s32 func_0205d8d4_inline(s32 v) {
+    return data_02084478[v];
+}
 void func_0205d8d4(void) {
     u32 mask = func_020684fc();
     Unk0205d4b0 *p = NNS_FndGetNextListObject((NNSFndList *)data_02092bf8, 0);
@@ -261,8 +264,13 @@ void func_0205d8d4(void) {
             func_0205d4b0(p);
         } else {
             NNSi_SndFaderUpdate((NNSSndFader *)p->mUnk_1c);
-            v = data_02084478[p->mUnk_04->mUnk_20] + (data_02084478[p->mUnk_40] + data_02084478[p->mUnk_41]);
-            v = data_02084478[func_02060cb0((Unk02060cb0 *)p->mUnk_1c) >> 8] + v;
+            {
+            s32 v1 = func_0205d8d4_inline(p->mUnk_41);
+            s32 v2 = func_0205d8d4_inline(p->mUnk_40);
+            s32 v3 = func_0205d8d4_inline(p->mUnk_04->mUnk_20);
+            s32 v4 = func_0205d8d4_inline(func_02060cb0((Unk02060cb0 *)p->mUnk_1c) >> 8);
+            v = v4 + (v3 + (v2 + v1));
+            }
             if (v < -723) {
                 v = -723;
             } else if (v > 0) {

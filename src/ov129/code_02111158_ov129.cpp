@@ -331,14 +331,12 @@ void UnkStruct_02110428::func_ov129_02111a90() {
                 v3 = 1;
             }
             void *v4 = data_ov127_020b491c[v2];
-            s32 v5 = mUnk_2a0[v1].mUnk_00;
-            s32 v6 = mUnk_2a0[v1].mUnk_04;
             if (mUnk_2a0[v1].mUnk_22 != data_020887f0) {
                 if (mUnk_ab0 == 2 && mUnk_2a0[v1].mUnk_18 == 5) {
                     v4 = data_ov129_02120b94[v2];
                 }
             }
-            func_ov130_02125c28(1, v4, v5 >> 12, v6 >> 12, -1, mUnk_2a0[v1].mUnk_1b, 0x1000, 0x1000, 0, v3);
+            func_ov130_02125c28(1, v4, mUnk_2a0[v1].mUnk_00 >> 12, mUnk_2a0[v1].mUnk_04 >> 12, -1, mUnk_2a0[v1].mUnk_1b, 0x1000, 0x1000, 0, v3);
         }
     }
 }
@@ -369,14 +367,15 @@ void UnkStruct_02110428::func_ov129_02111b78() {
 // r0, r1; mov r2, r0 then ldr r1, [sp, #4] and orr r1, r1, r2 vs ldr r1, [sp, #4] and orr r1, r0, r1; size 0x1d4 vs
 // 0x1d0
 void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
+    s32 i;
     if (mUnk_2a0[a].mUnk_1c != 0) {
         return;
     }
-    s32 v2 = 0;
     s32 v1 = 1 << a;
-    for (; v2 < 4; v2++) {
-        s32 v3 = func_ov129_020b9200(v2);
-        if ((v1 & func_02010f00(v3, (u32) mUnk_298.mUnk_04)) != 0) {
+    for (i = 0; i < 4; i++) {
+        s32 v3 = func_ov129_020b9200(i);
+        u32 k0 = func_02010f00(v3, (u32) mUnk_298.mUnk_04);
+        if ((k0 & v1) != 0) {
             mUnk_2a0[a].mUnk_1c = 1;
             mUnk_2a0[a].mUnk_1b = 0;
             mUnk_2a0[a].mUnk_18 = 5;
@@ -394,11 +393,13 @@ void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
             return;
         }
     }
+    s32 v7;
+    s32 v8;
     s32 v4 = 0;
     s32 v5 = 0;
     for (s32 v6 = 0; v6 < 5; v6++) {
-        s32 v7 = (mUnk_2a0[a].mUnk_00 >> 12) - data_ov129_02116214[v6 * 2];
-        s32 v8 = (mUnk_2a0[a].mUnk_04 >> 12) - data_ov129_02116214[v6 * 2 + 1];
+        v7 = (mUnk_2a0[a].mUnk_00 >> 12) - data_ov129_02116214[v6 * 2];
+        v8 = (mUnk_2a0[a].mUnk_04 >> 12) - data_ov129_02116214[v6 * 2 + 1];
         s32 *v9 = (s32 *) (G2S_GetBG0CharPtr() + (((v7 >> 3) + ((v8 >> 3) << 5)) << 5));
         if (((v9[v8 & 7] >> ((v7 & 7) << 2)) & 15) == 0) {
             v4++;
@@ -413,7 +414,8 @@ void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
     if (v5 == 0) {
         return;
     }
-    func_02010fa0((u32) mUnk_298.mUnk_04, v1 | func_02010f00(data_020887f0, (u32) mUnk_298.mUnk_04));
+    u32 k = func_02010f00(data_020887f0, (u32) mUnk_298.mUnk_04) | v1;
+    func_02010fa0((u32) mUnk_298.mUnk_04, k);
 }
 
 void UnkStruct_02110428::func_ov129_02111df4(s32 a) {

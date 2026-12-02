@@ -14,15 +14,16 @@ void func_0206692c(void) {
     }
 }
 
-// non-matching: a in r4, b in r8, s in r7, m in r6 and the 1 in r5, not a in r5, b in sl, s in r8, m in r9 and the 1 in r7; pop {r4, r5, r6, r7, r8, r9, sl, pc}, not pop {r4, r5, r6, r7, r8, r9, sl, lr} then bx lr; size 0x84 vs 0x88
+static inline u32 func_020668a4_inline(void) {
+    return OS_DisableInterrupts();
+}
+
 void func_020668a4(u16 a, u16 b) {
-    u32 s = OS_DisableInterrupts();
+    u32 s = func_020668a4_inline();
     u32 m = a & data_020945dc & 0x1ff;
     s32 i;
-
     for (;;) {
         u32 t;
-
         i = 31 - func_0206689c(m);
         if (i < 0) {
             break;
@@ -30,9 +31,10 @@ void func_020668a4(u16 a, u16 b) {
         t = ~(1 << i);
         m &= t;
         if (b == data_020945e0[i]) {
-            data_020945dc &= t;
             data_020945e0[i] = 0;
+            data_020945dc &= t;
         }
     }
+
     OS_RestoreInterrupts(s);
 }

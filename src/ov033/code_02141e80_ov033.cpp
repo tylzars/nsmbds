@@ -378,15 +378,11 @@ void UnkStruct_021446e4::func_ov033_0214309c() {
 // [r2, #1984], and v1 is in ip not r3 (and ip, r5, #1 vs and r3, r6, #1); size 0x1b8 vs 0x1bc
 void UnkStruct_021446e4::func_ov033_02143208() {
     u32 v1 = mUnk_08 & 1;
-    mUnk_4f4[mUnk_17c0[0]].x = mUnk_5c.x;
-    mUnk_4f4[mUnk_17c0[0]].y = mUnk_5c.y;
-    mUnk_4f4[mUnk_17c0[0]].z = mUnk_5c.z;
+    mUnk_4f4[mUnk_17c0[0]] = mUnk_5c;
     mUnk_e54[mUnk_17c0[0]] = mUnk_9c.mUnk_06;
     for (s32 i = 0; i < 5; i++) {
         u8 v2 = mUnk_17c0[i];
-        mUnk_136c[i].x = mUnk_4f4[v2].x;
-        mUnk_136c[i].y = mUnk_4f4[v2].y;
-        mUnk_136c[i].z = mUnk_4f4[v2].z;
+        mUnk_136c[i] = UnkStruct_02039208(mUnk_4f4[v2].x, mUnk_4f4[v2].y, mUnk_4f4[v2].z);
         mUnk_13bc[i] = mUnk_e54[mUnk_17c0[i]];
         if (mUnk_340 == 0) {
             if (i == 0) {

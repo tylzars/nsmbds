@@ -155,7 +155,7 @@ void func_02078794(void);
 void func_020785e8(u32 a);
 void func_020785d8(u16 a);
 s32 func_02078588(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e);
-u32 func_02078484(u32 a, u16 b, u16 c);
+u32 func_02078484(u32 a, s32 b, s32 c);
 s32 func_02078470(void);
 u16 func_0207845c(void);
 u8 func_020783fc(void);

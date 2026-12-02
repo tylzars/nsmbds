@@ -288,8 +288,8 @@ UnkStruct_020391e8 *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
     UnkStruct_020391e8 *v1 = mUnk_268;
     UnkStruct_020391e8 *v2 = mUnk_238;
     UnkStruct_020391e8 *v3 = v1 + 1;
-    UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_04 = v2->mUnk_04;
+    UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_08 = v2->mUnk_08;
     do {
         v3->mUnk_04 = v2->mUnk_04;
@@ -338,8 +338,8 @@ UnkStruct_020391e8 *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
     UnkStruct_020391e8 *v1 = mUnk_2f8;
     UnkStruct_020391e8 *v2 = mUnk_2c8;
     UnkStruct_020391e8 *v3 = v1 + 1;
-    UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_04 = v2->mUnk_04;
+    UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_08 = v2->mUnk_08;
     do {
         v3->mUnk_04 = v2->mUnk_04;

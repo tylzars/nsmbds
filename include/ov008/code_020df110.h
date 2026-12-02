@@ -39,10 +39,6 @@ public:
 
 class Unk020ee2dcB {
 public:
-    ~Unk020ee2dcB() {
-        ((UnkStruct_02018f28 *) this)->UnkStruct_02018f28::~UnkStruct_02018f28();
-    }
-
     /* 00 */ UnkStruct_02018f28 mUnk_00;
     /* 18 */ u8 pad_18[8];
 };

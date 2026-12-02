@@ -2,8 +2,6 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
-// non-matching: ldr r1, [r6, #128] with no add r0, r6, #124 before it, then ldr r1, [r0, #4] in the target; size 0x4c4
-// vs 0x4c8
 BOOL UnkStruct_021284e8::func_ov010_0210b5ec(s32 b) {
     UnkStruct_0201a524 *v1 = mUnk_8c4.mUnk_08;
     mUnk_b52 = 0;
@@ -73,7 +71,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210b5ec(s32 b) {
                 UnkStruct_020fc9f8 v2;
                 v2.mUnk_04 = 0;
                 if (mUnk_b54 == 1) {
-                    s32 v3 = (s32) (((s64) mUnk_7c.x * 0x1800 + 0x800) >> 12);
+                    s32 v3 = (s32) (((s64) (*(UnkStruct_02039208 *) (s32) &mUnk_7c).x * 0x1800 + 0x800) >> 12);
                     if (((UnkStruct_020986e0 *) this)->func_ov011_0212c8cc() != 0) {
                         v3 -= 0x1800;
                     } else if (((UnkStruct_020986e0 *) this)->func_ov011_0212c8bc() != 0) {

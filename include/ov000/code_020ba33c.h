@@ -72,14 +72,17 @@ struct Unk020ba33cA {
     /* a91c */ s32 mUnk_a91c[3][2];
 };
 
-struct Unk020ba33c {
-    u16 mUnk_00 : 2;
-    u16 mUnk_02 : 4;
-    u16 mUnk_06 : 1;
-    u16 mUnk_07 : 1;
-    u16 mUnk_08 : 5;
-    u16 mUnk_0d : 1;
-    u16 mUnk_0e : 2;
+union Unk020ba33c {
+    u16 raw;
+    struct {
+        u16 mUnk_00 : 2;
+        u16 mUnk_02 : 4;
+        u16 mUnk_06 : 1;
+        u16 mUnk_07 : 1;
+        u16 mUnk_08 : 5;
+        u16 mUnk_0d : 1;
+        u16 mUnk_0e : 2;
+    };
 };
 
 void func_ov000_020ba944(void);

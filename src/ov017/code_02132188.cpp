@@ -303,9 +303,6 @@ void UnkStruct_ov017_0212f900::func_v49() {
     mUnk_57f++;
 }
 
-// non-matching: frame: the 12-byte object's stores at [sp, #36] .. [sp, #44] and the 16-byte object at [sp, #20] .. [sp,
-// #32] vs the 12-byte object at [sp, #20] .. [sp, #28] and the 16-byte object at [sp, #32] .. [sp, #44]; 11 words differ
-// (first +0xec)
 void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s8 s = ((UnkStruct_021284e8 *) b)->mUnk_7ac;
     if (func_ov017_021325a4_inline(s, 3)) {
@@ -336,11 +333,7 @@ void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e
             v.x = q->x;
             v.y = q->y;
             v.z = q->z;
-            UnkStruct_02039208 w;
-            w.x = v.x;
-            w.y = v.y;
-            w.z = v.z + 0x40000;
-            func_02022b64(0xe2, &w);
+            func_02022b64(0xe2, &UnkStruct_02039208(v.x, v.y, v.z + 0x40000));
         }
         ((UnkStruct_020986e0 *) this)->func_ov000_0209cfc4(b);
         mUnk_582 = b->mUnk_11e;

@@ -331,31 +331,29 @@ s32 func_02078588(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e) {
     return f;
 }
 
-// non-matching: push {r4, lr} with sub sp, sp, #8, mov r3, r0 and mov r4, r1, not push {r4, r5, lr} with sub sp, sp, #4, lsl r3, r1, #16, lsr r2, r3, #16,
-// lsl ip, r2, #16, lsr r4, ip, #16 and ldr r5, [ip] at entry; size 0xfc vs 0x104
-u32 func_02078484(u32 a, u16 b, u16 c) {
+u32 func_02078484(u32 a, s32 b, s32 c) {
     Unk02098048 *d;
     s32 e;
+    u16 f = b;
+    u16 g = c;
 
     d = data_02098048;
     if (d->mUnk_528 == 0 || d->mUnk_526 == 1) {
         return 1;
     }
-    if (d->mUnk_524 == 1) {
-        e = func_02078588(d->mUnk_508, a, b, d->mUnk_52c == 0 ? 1000 : 0, c);
-        if (e == 2) {
-            data_02098048->mUnk_50c = 1;
-            e = 0;
-        }
-        return e;
-    }
-    if (d->mUnk_524 == 2) {
-        e = func_02078588(func_02078f50, a, b, 0, c);
-        if (e == 2) {
-            data_02098048->mUnk_50c = 1;
-            e = 0;
-        }
-        return e;
+    switch (d->mUnk_524) {
+        case 1:
+            e = func_02078588(d->mUnk_508, a, f, d->mUnk_52c == 0 ? 1000 : 0, g);
+            if (e == 2) {
+                data_02098048->mUnk_50c = 1;
+            }
+            return e == 2 ? 0 : e;
+        case 2:
+            e = func_02078588(func_02078f50, a, f, 0, g);
+            if (e == 2) {
+                data_02098048->mUnk_50c = 1;
+            }
+            return e == 2 ? 0 : e;
     }
     return 1;
 }

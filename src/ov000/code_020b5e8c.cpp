@@ -158,6 +158,7 @@ void UnkStruct_020b5ad8::func_ov000_020b6e34() {
 }
 
 // non-matching: this is `mov r7, r0` in r7 and `ldr r6, [r1]` in r6, not in r6 and r5; after `cmp r0, #15` the C has `rsbeq r0, r2, #172032` stored to [sp, #4] and `rsbeq r1, r1, #1376256` stored to [sp, #8], not `rsbeq r0, r2, #1376256` stored to [sp, #8] and `rsbeq r1, r1, #172032` stored to [sp, #4]; 69 words differ
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 void UnkStruct_020b5ad8::func_ov000_020b6b5c() {
     s32 r5;
     u16 *p;
@@ -176,7 +177,7 @@ void UnkStruct_020b5ad8::func_ov000_020b6b5c() {
     if (mUnk_4e4 < p[r1 & 1]) {
         return;
     }
-    r1 = r1 + 1;
+    r1 += 1;
     mUnk_4e4 = 0;
     if (!(r1 & 0x8000)) {
         if ((r1 & 0xff) >= data_ov000_020c725c[(r1 >> 8) & 3]) {
@@ -201,15 +202,15 @@ void UnkStruct_020b5ad8::func_ov000_020b6b5c() {
         v.x = v.x & 0xff000;
         v.y = v.y & 0x1ff000;
         if (mUnk_4ac[r5].mUnk_00 == 15) {
-            v.y = 0x150000 - v.y;
             v.x = 0x2a000 - v.x;
+            v.y = 0x150000 - v.y;
         } else {
-            v.y = 0x148000 - v.y;
             v.x = 0x38000 - v.x;
+            v.y = 0x148000 - v.y;
         }
+        v.x += data_ov000_020caf20[r5].mUnk_00;
         v.y += data_ov000_020caf40[r5].mUnk_00;
         v.y *= -1;
-        v.x += data_ov000_020caf20[r5].mUnk_00;
         v.z = 0;
         v.func_ov054_02162f00(mUnk_478[r5]);
         v.x = v.x + 0x100000;

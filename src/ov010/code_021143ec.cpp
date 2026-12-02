@@ -547,8 +547,6 @@ BOOL UnkStruct_021284e8::func_ov010_0211552c() {
     return 1;
 }
 
-// non-matching: each v5 copy of mUnk_544 / mUnk_514 loads ldr r0, [r8, #1348], #1352, #1356, not ldr r1, [r8, #1348]
-// then add r2, r8, r0 and ldr r0, [r2, #4], ldr r0, [r2, #8]; size 0x1e0 vs 0x1f8
 void UnkStruct_021284e8::func_ov010_02115720() {
     s32 v2;
     s32 v4;
@@ -560,14 +558,16 @@ void UnkStruct_021284e8::func_ov010_02115720() {
     if (v1 != 0) {
         switch (mUnk_7ac) {
             case 3: {
+                s32 *p = &mUnk_2c4.mUnk_1cc[3].mRows[3].x;
                 UnkStruct_02039208 v5;
                 v5.x = mUnk_2c4.mUnk_1cc[3].mRows[3].x;
-                v5.y = mUnk_2c4.mUnk_1cc[3].mRows[3].y;
-                v5.z = mUnk_2c4.mUnk_1cc[3].mRows[3].z;
+                v5.y = p[1];
+                v5.z = p[2];
                 mUnk_ab8 = func_02022890(mUnk_ab8, 0x94, v5, 0, 0, 0, 0);
                 v5.x = mUnk_2c4.mUnk_1cc[2].mRows[3].x;
-                v5.y = mUnk_2c4.mUnk_1cc[2].mRows[3].y;
-                v5.z = mUnk_2c4.mUnk_1cc[2].mRows[3].z;
+                Vec3 *q = (Vec3 *) &mUnk_2c4.mUnk_1cc[2].mRows[3].x;
+                v5.y = q->y;
+                v5.z = q->z;
                 mUnk_ab4 = func_02022890(mUnk_ab4, 0x94, v5, 0, 0, 0, 0);
                 break;
             }

@@ -6,7 +6,7 @@ UnkStruct_020d2264::~UnkStruct_020d2264() {}
 
 UnkStruct_020d2264::UnkStruct_020d2264() {}
 
-u8 func_ov008_020da724(void) {
+u8 UnkStruct_020d2264::func_ov008_020da724() {
     return func_ov008_020da730();
 }
 

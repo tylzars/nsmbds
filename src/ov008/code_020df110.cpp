@@ -248,9 +248,6 @@ BOOL func_ov008_020df8e8(void) {
     return v1;
 }
 
-// non-matching: v3 in r9, not fp; rsb r2, r1, #80 after asr r1, r1, #9, not sub r2, r5, r1, asr #9 with mov r5, #80;
-// ldr fp loads the data_ov008_020eee64 base before the loop, not ldr r1 inside it; q in r8 and the data_ov008_020efa64
-// base in r6, not r9 and r7; 36 words differ (first +0x38)
 BOOL func_ov008_020df92c(s32 a) {
     data_ov008_020ee8dc[a].mUnk_08 = (data_ov008_020ee8dc[a].mUnk_08 + 1) & 0x3f;
     s32 v1 = ((u8 *) data_ov008_020ee8dc)[a * 12];
@@ -265,7 +262,8 @@ BOOL func_ov008_020df92c(s32 a) {
             } else {
                 v3 = 0;
                 s32 v5 = (((data_ov008_020eee64[v1] + data_ov008_020ee8dc[a].mUnk_08) & 31) << 11) >> 4;
-                s32 v6 = 80 - ((data_02080304[(v5 << 1) + 1] + 0x1000) >> 9);
+                s32 v6 = 80;
+                v6 -= ((data_02080304[(v5 << 1) + 1] + 0x1000) >> 9);
                 if (v6 < 16) {
                     v6 = 16;
                 }
@@ -304,32 +302,28 @@ void func_ov008_020dfa74(s32 a) {
     }
 }
 
-// non-matching: add r8, r2, r3 before the cmp r9, r0, not r7 after the popgt; p in r8 and v4 in r7, not r7 and r8;
-// ldrsh into r0 and ldr into r1 with add r0, r0, r1, not ldrsh into r1 and ldr into r0 with add r0, r1, r0; 13 words
-// differ (first +0x38)
 void func_ov008_020dfb10(s32 a, s32 b) {
     s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
     s32 v2 = data_ov008_020ee8dd[a * 12];
     if (v1 > v2) {
         return;
     }
-    Unk020ee8dc *p = (Unk020ee8dc *) ((u8 *) data_ov008_020ee8dc + a * 12);
     do {
         s32 v3 = data_ov008_020efa64[v1];
         if (v3 > 0) {
             if (b == 0 || v3 <= 0x400) {
                 s32 v4 = v3 >> 6;
-                s32 v5 = data_ov008_020ef064[v1];
                 if (v4 > 8) {
                     v4 = 8;
                 }
-                s32 v6 = (((p->mUnk_08 % v5) << 16) / v5) & 0xffff;
+                s32 v6 = (((((Unk020ee8dc *) ((u8 *) data_ov008_020ee8dc + a * 12))->mUnk_08 % data_ov008_020ef064[v1]) << 16) / data_ov008_020ef064[v1]) & 0xffff;
                 s32 v7 = (data_02080304[((v6 >> 4) << 1) + 1] + 0x1000) * v4 >> 9;
-                data_ov008_020ef864[v1] += v7 - (v4 << 3);
+                v7 -= v4 << 3;
+                data_ov008_020ef864[v1] += v7;
             }
         }
         v1++;
-    } while (v1 <= p->mUnk_01);
+    } while (v1 <= ((Unk020ee8dc *) ((u8 *) data_ov008_020ee8dc + a * 12))->mUnk_01);
 }
 
 BOOL func_ov008_020dfc08(void) {
@@ -418,13 +412,12 @@ void func_ov008_020dfe5c(s32 a, u8 *b, s32 c) {
             }
             data_ov008_020ef264[v3] = v1 - func_ov008_020e03d4(b[i]);
             data_ov008_020ef464[v3] = a;
-            s32 v4 = data_ov008_020ef264[v3];
             data_ov008_020eec64[v3] = ((b[i] & 15) << 1) + ((b[i] & 0x70) << 2);
             data_ov008_020eea24[v3] = b[i];
-            if (v4 > 124) {
-                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (v4 - 124)) * 2 + 80) << 4;
+            if (data_ov008_020ef264[v3] > 124) {
+                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (data_ov008_020ef264[v3] - 124)) * 2 + 80) << 4;
             } else {
-                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (124 - v4)) * 2 + 80) << 4;
+                data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (124 - data_ov008_020ef264[v3])) * 2 + 80) << 4;
             }
             data_ov008_020efa64[data_ov008_020ee8c4] = data_ov008_020ef664[data_ov008_020ee8c4];
             v3 = data_ov008_020ee8c4;
@@ -548,8 +541,6 @@ s32 func_ov008_020e03d4(u32 a) {
 
 UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
 
-// non-matching: size: D1 and D0 each have one more member destructor call (`ldr r0, [pc]`, `add r0, r4, r0`, `bl`)
-// before the `add r0, r4, #508` call; size 0x94 vs 0x88 (D1), 0x9c vs 0x90 (D0)
 UnkStruct_020ee2dc::~UnkStruct_020ee2dc() {}
 
 UnkStruct_02039208 *func_ov008_020e0528(void) {

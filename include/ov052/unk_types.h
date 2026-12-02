@@ -8,11 +8,23 @@
 #include "main/code_0202509c.h"
 #include "main/code_020030d8.h"
 
+struct Unk02159fd4A {
+    /* 0 */ s16 x;
+    /* 2 */ s16 y;
+
+    Unk02159fd4A() {}
+    Unk02159fd4A(const Unk02159fd4A &a) {
+        x = a.x;
+        y = a.y;
+    }
+    ~Unk02159fd4A() {}
+};
+
 class UnkStruct_021570b0;
 
 class UnkStruct_02157190 {
 public:
-    UnkStruct_02157190();
+    UnkStruct_02157190() : mUnk_26(0) {}
     ~UnkStruct_02157190() {}
     virtual void func_v0();
     virtual void func_v1();

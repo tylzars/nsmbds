@@ -275,11 +275,9 @@ void UnkStruct_0215ae64::func_ov052_02153a1c() {
     data_02088f48.func_02007bb4();
 }
 
-// non-matching: size: sub r2, ip, r2, lsl #12 instead of lsl r2, r2, #12, rsb r2, r2, #0 and add r2, ip, r2; sub r1,
-// r2, r1, lsl #12 instead of lsl r1, r1, #12, rsb r1, r1, #0 and add r1, r2, r1; size 0x44 vs 0x54
 void UnkStruct_0215ae64::func_ov052_021539c8() {
-    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04 - (data_ov052_0215aef4[data_ov052_0215c890] << 12);
-    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 - (data_ov052_0215af00[data_ov052_0215c890] << 12);
+    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04 + (s32) ((u32) -(data_ov052_0215aef4[data_ov052_0215c890] << 12));
+    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 + (s32) (u32) -(data_ov052_0215af00[data_ov052_0215c890] << 12);
 }
 
 void UnkStruct_0215ae64::func_ov052_02153780() {

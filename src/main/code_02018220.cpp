@@ -356,15 +356,14 @@ void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e) {
     data_0208ae28 += c * 2;
 }
 
-// non-matching: regs, order: bics r4, r0 on (g >> 3) << 3 vs asrs r1, r4, #3 and lsls r1, r1, #3; ldrb r6, [r0, #16]
-// for e before the loop vs ldrb r1, [r7, #16] inside the loop; second copy loop has p in r5 and j in r4 vs p in r4 and
-// j in r5; 44 words differ
 void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, u8 e) {
     Unk020188d0 f;
     func_020188d0(a, &f);
     if (f.mUnk_14 != 0) {
         s32 g;
         s32 i;
+        s32 j;
+        u8 *p;
         if (d == 1) {
             g = (0x60 - f.mUnk_15) >> 1;
         } else {
@@ -372,13 +371,12 @@ void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, u8 e) {
         }
         func_02018884(g & 7);
         i = g >> 3;
-        data_0208ae2c += i << 3;
+        data_0208ae2c += (u32) i << 3;
         for (i = 0; i < f.mUnk_14; i++) {
-            func_020185c0(f.mUnk_00[i], e);
+            func_020185c0(f.mUnk_00[i], *(volatile u8 *) &e);
         }
         if (b != 1) {
-            u8 *p = (u8 *) 0x06400000 + (data_020267d4[c] << 7);
-            s32 j;
+            p = (u8 *) 0x06400000 + (data_020267d4[c] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(data_0208ae50 + j * 32, (u32 *) p, 0x80);
                 MIi_CpuCopy32(data_0208ae34 + j * 32, (u32 *) (p + 0x80), 0x80);
@@ -386,8 +384,7 @@ void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, u8 e) {
             }
         }
         if (b != 0) {
-            u8 *p = (u8 *) 0x06600000 + (data_020267d4[c] << 7);
-            s32 j;
+            p = (u8 *) 0x06600000 + (data_020267d4[c] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(data_0208ae50 + j * 32, (u32 *) p, 0x80);
                 MIi_CpuCopy32(data_0208ae34 + j * 32, (u32 *) (p + 0x80), 0x80);

@@ -55,8 +55,16 @@ void UnkStruct_020b7260::func_ov127_0209b9e4() {
 // non-matching: `rsb r0, r1, #8192` with no `mov r4, #8192` before the `movge`; zeros stored by `str r1, [sp, #12]`,
 // not `str r1, [r5, #4]` after `add r5, sp, #8`; a in r7, the data_02080304 pointer in r6, `add r8, sp, #24` in r8, not
 // r8, r7, r6; size 0x1d4 vs 0x1d8
+static inline void func_ov127_0209ba00_inline(void *a) {
+    s32 *p = (s32 *) a;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+}
+
 void UnkStruct_020b7260::func_ov127_0209ba00() {
-    Unk0200bed4A *p = mUnk_48;
+    Unk0200bed4A *p;
     s32 d;
     s32 m[4];
     s32 n[4];
@@ -68,17 +76,17 @@ void UnkStruct_020b7260::func_ov127_0209ba00() {
     if (mUnk_24 == 0) {
         return;
     }
+    p = mUnk_48;
     if (mUnk_24 < 0x18000) {
+        s32 v = 0x2000;
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
-            d = func_01ffc968(0x2000 - MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000)));
+            v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
+            d = func_01ffc968(v);
         }
         s32 *e = m;
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        func_ov127_0209ba00_inline(e);
         m[0] = d;
         m[3] = d;
         do {
@@ -86,8 +94,8 @@ void UnkStruct_020b7260::func_ov127_0209ba00() {
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
         a = mUnk_24 - 0x18000;
-        f = n;
         do {
+            f = n;
             s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
             k = ((u16) s >> 4) * 2;
             t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
@@ -102,11 +110,8 @@ void UnkStruct_020b7260::func_ov127_0209ba00() {
     }
 }
 
-// non-matching: `rsb r0, r1, #8192` with no `mov r4, #8192` before the `movge`; zeros stored by `str r1, [sp, #12]`,
-// not `str r1, [r5, #4]` after `add r5, sp, #8`; a in r7, the data_02080304 pointer in r6, `add r8, sp, #24` in r8, not
-// r8, r7, r6; size 0x1d4 vs 0x1d8
 void UnkStruct_020b7260::func_ov127_0209bbd8() {
-    Unk0200bed4A *p = mUnk_48;
+    Unk0200bed4A *p;
     s32 d;
     s32 m[4];
     s32 n[4];
@@ -118,17 +123,17 @@ void UnkStruct_020b7260::func_ov127_0209bbd8() {
     if (mUnk_24 == 0) {
         return;
     }
+    p = mUnk_48;
     if (mUnk_24 < 0x18000) {
+        s32 v = 0x2000;
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
-            d = func_01ffc968(0x2000 - MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000)));
+            v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
+            d = func_01ffc968(v);
         }
         s32 *e = m;
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        func_ov127_0209ba00_inline(e);
         m[0] = d;
         m[3] = d;
         do {
@@ -136,8 +141,8 @@ void UnkStruct_020b7260::func_ov127_0209bbd8() {
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
         a = mUnk_24 - 0x18000;
-        f = n;
         do {
+            f = n;
             s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
             k = ((u16) s >> 4) * 2;
             t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
@@ -235,7 +240,7 @@ void UnkStruct_020b7260::func_ov127_0209bfc4() {
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         d = func_01ffc968(a);
-        s32 *e = m;
+        s32 *const e = m;
         e[0] = 0;
         e[1] = 0;
         e[2] = 0;
@@ -301,7 +306,7 @@ void UnkStruct_020b7260::func_ov127_0209c210() {
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         d = func_01ffc968(a);
-        s32 *e = m;
+        s32 *const e = m;
         e[0] = 0;
         e[1] = 0;
         e[2] = 0;
@@ -367,7 +372,7 @@ void UnkStruct_020b7260::func_ov127_0209c464() {
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         d = func_01ffc968(a);
-        s32 *e = m;
+        s32 *const e = m;
         e[0] = 0;
         e[1] = 0;
         e[2] = 0;
@@ -414,9 +419,6 @@ void UnkStruct_020b7260::func_ov127_0209c6b0() {
     }
 }
 
-// non-matching: this in r4, the vtable pointer in r3 and 0 in r7, not r5, r4 and r3; `str sl, [r6, #4]` and
-// `str r0, [r6, #8]` come after the guarded func_0207fec0 call, not `str r3, [r0, #4]` and `str r5, [r0, #8]` before
-// it; 40 words differ (first +0x8)
 void UnkStruct_020b7260::func_ov127_0209c6d8() {
     s32 i;
     mUnk_24 = 0;
@@ -433,12 +435,8 @@ void UnkStruct_020b7260::func_ov127_0209c6d8() {
     UnkStruct_020030d8 c;
     c.mUnk_04 = 0;
     c.mUnk_08 = -0x4000;
-    UnkStruct_020030d8 d;
-    d.mUnk_04 = mUnk_10.mUnk_00 << 12;
-    d.mUnk_08 = mUnk_10.mUnk_02 << 12;
-    static UnkStruct_020030d8 e;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0xc0;
+    UnkStruct_020030d8 d(mUnk_10.mUnk_00 << 12, mUnk_10.mUnk_02 << 12);
+    static UnkStruct_020030d8 e(0, 0xc0);
     for (i = 0; i < 32; i++) {
         UnkStruct_020030d8 f = func_02045ff4(&d, &c.mUnk_04);
         func_02045c28(&a, 0x800);

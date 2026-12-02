@@ -89,7 +89,6 @@ void UnkStruct_0217fd20::func_v12() {}
 
 void UnkStruct_0217fd20::func_v31() {}
 
-// non-matching: size: no str r0, [sp, #4] after the ldr r0, [r4, #8] before the lsrs r0, r0, #28; size 0xfc vs 0x100
 BOOL UnkStruct_0217fd20::func_v20() {
     func_ov089_0217f78c();
     mUnk_420.func_ov000_020ab2cc();
@@ -99,8 +98,8 @@ BOOL UnkStruct_0217fd20::func_v20() {
     if (mUnk_6d8 != 0) {
         UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(mUnk_6f3);
         v1->func_v36(this, (UnkStruct_02039208 *) &mUnk_534, (s16) -mUnk_6e4, (s16) (mUnk_6e0 + 0x4400));
-        u32 v2 = mUnk_08;
-        u32 v3 = v2 >> 28;
+        Unk0217fd20B v2 = *(Unk0217fd20B *) &mUnk_08;
+        u32 v3 = v2.mUnk_28;
         s32 v4;
         if (v3 != 0) {
             v4 = v3 - 1;

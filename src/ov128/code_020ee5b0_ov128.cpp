@@ -205,7 +205,7 @@ BOOL UnkStruct_020ee5b0::func_ov128_020eecac(UnkStruct_02039208 *a) {
         v3 = mUnk_2dda[(v2 >> 12) / 16][(v1 >> 12) / 16];
     }
     s32 v4 = v1 >> 12;
-    s32 v5 = v2 >> 12;
+    const s32 v5 = v2 >> 12;
     s32 v6 = v4 & 15;
     s32 v7 = v5 & 15;
     s32 v8 = v7 + v6;

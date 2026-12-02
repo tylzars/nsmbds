@@ -3,9 +3,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: v3 in r7 from add r7, r9, r1 at +0x28 and add r7, r7, #4 at +0x164, not add r7, r2, r4 after each str
-// r0, [r1, #1668]; ldr r0, [sl, #1688] at +0x108 and a second cmp r0, #0 at +0x144, not add r0, r9, #4096 then ldr r0,
-// [r0, #1688]; size 0x18c vs 0x194
 BOOL UnkStruct_020e6da4::func_ov010_020e6c10() {
     mUnk_1698 = (Unk02044cc8 *) func_02045230(0x50, (Unk02044cc8 *) data_0208b720);
     s32 i = 0;
@@ -13,24 +10,24 @@ BOOL UnkStruct_020e6da4::func_ov010_020e6c10() {
     for (; i < 5; i++) {
         switch (i) {
             case 0:
-                mUnk_1684[i] = new UnkStruct_020e7a3c();
-                v3 = &mUnk_1684[i];
+                mUnk_1684[(u32) i] = new UnkStruct_020e7a3c();
+                v3 = &mUnk_1684[(u32) i];
                 break;
             case 1:
-                mUnk_1684[i] = new UnkStruct_020e7e78();
-                v3 = &mUnk_1684[i];
+                mUnk_1684[(u32) i] = new UnkStruct_020e7e78();
+                v3 = &mUnk_1684[(u32) i];
                 break;
             case 2:
-                mUnk_1684[i] = new UnkStruct_020e82cc();
-                v3 = &mUnk_1684[i];
+                mUnk_1684[(u32) i] = new UnkStruct_020e82cc();
+                v3 = &mUnk_1684[(u32) i];
                 break;
             case 3:
-                mUnk_1684[i] = new UnkStruct_020e8aec();
-                v3 = &mUnk_1684[i];
+                mUnk_1684[(u32) i] = new UnkStruct_020e8aec();
+                v3 = &mUnk_1684[(u32) i];
                 break;
             case 4:
-                mUnk_1684[i] = new UnkStruct_020e8f90();
-                v3 = &mUnk_1684[i];
+                mUnk_1684[(u32) i] = new UnkStruct_020e8f90();
+                v3 = &mUnk_1684[(u32) i];
                 break;
             default:
                 continue;
@@ -39,9 +36,7 @@ BOOL UnkStruct_020e6da4::func_ov010_020e6c10() {
         s32 v2 = (*v3)->func_v2();
         func_02044b48(v1);
         if (v2 == 0) {
-            if (*v3 != 0) {
-                delete *v3;
-            }
+            delete *v3;
             *v3 = 0;
         }
     }

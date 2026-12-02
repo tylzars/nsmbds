@@ -20,6 +20,10 @@ public:
         mUnk_08 = b;
     }
     virtual ~UnkStruct_020391e8() {}
+    void func_ov000_020a8de8_inline(s32 a, s32 b) {
+        mUnk_04 = a;
+        mUnk_08 = b;
+    }
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;

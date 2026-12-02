@@ -5,9 +5,6 @@
 #include "code_0206dea4.h"
 
 
-// non-matching: each early return is popeq {r4, r5, pc}, not popeq {r4, r5, lr} then bxeq lr;
-// moveq r0, #1 with streq r0, [r2] and strne r5, [r2] (also movne r0, #1 with strne and streq),
-// not cmp r0, #4 and bne 0x284 around mov r0, #1 and str r0, [r2] then str r5, [r2]; size 0x55c vs 0x580
 void func_0206d788(s32 param_0, u32 a, s32 b) {
     s32 *c;
     s32 d;
@@ -65,10 +62,13 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
             break;
         case 6:
             c = data_0209623c.mUnk_08;
-            if (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode == 4) {
-                c[0] = 1;
-            } else {
-                c[0] = 0;
+            switch (SYSTEM_WORK->mRealTimeClock.mStatus2.mValue.mIntrMode) {
+                case 4:
+                    c[0] = 1;
+                    break;
+                default:
+                    c[0] = 0;
+                    break;
             }
             break;
         case 7:

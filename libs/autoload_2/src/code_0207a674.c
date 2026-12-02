@@ -223,9 +223,7 @@ void func_0207aa2c(Unk0207aa2c *a) {
     }
 }
 
-// non-matching: strh r0, [sp] then b 0x21c before mov r0, #8 and strh r0, [sp], not present (target runs b 0x214 into mov r0, #8); size 0x30c vs 0x308
 void func_0207abfc(s32 a, Unk0207abfc *b) {
-    s32 e;
     switch (a) {
         case 11:
             func_0207b4e8(3, 0);
@@ -265,6 +263,7 @@ void func_0207abfc(s32 a, Unk0207abfc *b) {
 
         case 255: {
             u16 c;
+            u16 rc;
             u16 v = b->mUnk_02;
             if (data_02098088->mUnk_05e0 == 0) {
                 return;
@@ -281,23 +280,23 @@ void func_0207abfc(s32 a, Unk0207abfc *b) {
                 case 8:
 
                 case 9:
-                    c = 9;
-                    break;
-
-                default:
-                    c = 8;
+                    rc = 9;
                     break;
 
                 case 15:
+                default:
+                    rc = 8;
                     break;
             }
 
+            c = rc;
             data_02098088->mUnk_05e0(19, &c);
             break;
         }
 
         case 256: {
             u16 d;
+            u16 rd;
             u16 v = b->mUnk_00;
             if (data_02098088->mUnk_05e0 == 0) {
                 return;
@@ -324,18 +323,16 @@ void func_0207abfc(s32 a, Unk0207abfc *b) {
                 case 25:
 
                 case 29:
-                    d = e;
-                    e = (u32) 9;
-                    break;
-
-                default:
-                    d = 8;
+                    rd = 9;
                     break;
 
                 case 9:
+                default:
+                    rd = 8;
                     break;
             }
 
+            d = rd;
             data_02098088->mUnk_05e0(19, &d);
             break;
         }
@@ -904,8 +901,6 @@ void func_0207beb0(Unk0207b6e4 *a, void *b) {
     p->mUnk_00(255, &n);
 }
 
-// non-matching: addls pc, pc, r0, lsl #2 right after one compare, not bgt 0x88, cmp r0, #0 and addge pc, pc, r0, lsl #2 with a separate cmp r0, #26;
-// size 0xe8 vs 0x100
 void func_0207bfd4(Unk0207b298 *a) {
     s32 v;
 
@@ -917,14 +912,8 @@ void func_0207bfd4(Unk0207b298 *a) {
     }
     v = a->mUnk_08;
     switch (v) {
-    case 0:
     case 1:
     case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 8:
         break;
     case 9:
         if (data_0209808c->mUnk_00 != 0) {
@@ -935,6 +924,10 @@ void func_0207bfd4(Unk0207b298 *a) {
         if (data_0209808c->mUnk_00 != 0) {
             data_0209808c->mUnk_00(6, a);
         }
+        break;
+    default:
+        break;
+    case 26:
         break;
     }
 }

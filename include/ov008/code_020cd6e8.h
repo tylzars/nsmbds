@@ -38,7 +38,7 @@ typedef struct Unk020e79c4 {
     /* 08 */ u8 (*mUnk_08)[2];
     /* 0c */ Unk020ee408 *mUnk_0c;
     /* 10 */ Unk020ee404 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ Unk020ee3fc *mUnk_14;
     /* 18 */ Unk020ee3fc *mUnk_18;
     /* 1c */ u8 **mUnk_1c;
     /* 20 */ u16 mUnk_20;

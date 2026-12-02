@@ -164,28 +164,26 @@ s32 UnkStruct_0201d9b8::func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-// non-matching: ldrb r1, [r4] before mov r7, r0 and and r0, r1, #36 before ldrb r9, [r6, #80],
-// not mov r7, r0 first, then ldrb r0, [r4], ldrb r9, [r6, #80] and and r0, r0, #36; 5 words differ
 s32 UnkStruct_0201d9b8::func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d) {
-    s32 r;
     s16 v;
+    s32 m;
+    s32 r;
+    s32 i;
     u8 k;
     u8 f;
-    s32 i;
-    s32 m;
     Unk0201d49cFn *e;
 
     f = data_ov000_020ca850 & 0x24;
-    k = a->mUnk_50;
     i = 0;
     if (f != 0) {
         i = 1;
     }
+    k = a->mUnk_50;
     e = &data_0208aebc.mUnk_00[k][i];
     r = (this->*e[0])(a, b, c, 0, d);
     if (r == 0) {
         m = data_02085aa4;
-        r = (this->*e[0])(a, b, c, m + 1, d);
+        r = (this->*e[0])(a, b, c, 1 + m, d);
     }
     if (r == 0) {
         m = data_02085aa4;

@@ -1,22 +1,21 @@
 #include "ov000/code_020ba33c.h"
 
 static inline Unk020ba33c func_ov000_020ba33c_inline() {
-    return *(Unk020ba33c *) &reg_G2_BG1CNT;
+    return *(volatile Unk020ba33c *) &reg_G2_BG1CNT;
 }
 
-// non-matching: m in r2 and the mUnk_08 load in ip, not m in r3 and that load in r2, with smull r3, r2, r0, r2 and add
-// r6, ip, r2, not smull ip, r3, r0, r3 and add r6, r3, r2; no ldrsh r2, [sp, #2] after the ldrh r1, [sp, #2]; size
-// 0x15c vs 0x160
 void Unk020ba33cA::func_ov000_020ba33c(s32 b) {
     s32 r;
     s32 m;
     s32 x;
     s32 y;
+    s32 t;
     Unk020ba33c c;
 
     r = func_ov000_020b8c54(this, b);
     m = data_ov000_020c7b48[mUnk_47c[b].mUnk_04 & 15];
-    x = MUL_FIXED12_ROUNDED(r, m) + mUnk_47c[b].mUnk_08;
+    t = MUL_FIXED12_ROUNDED(r, m);
+    x = t + mUnk_47c[b].mUnk_08;
     y = x - func_ov000_020b8bdc(this, b);
     data_ov000_020caf3c[b].mUnk_00 = y;
     c = func_ov000_020ba33c_inline();
@@ -24,14 +23,14 @@ void Unk020ba33cA::func_ov000_020ba33c(s32 b) {
         if (c.mUnk_0e != 3) {
             return;
         }
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8000 | (c.mUnk_07 << 7) | ((c.mUnk_08 + 2) << 8) | (c.mUnk_02 << 2) |
+        reg_G2_BG1CNT = (c.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0x8000) | ((c.mUnk_08 + 2) << 8) | (c.mUnk_02 << 2) |
                         (c.mUnk_0d << 13);
     } else {
         if (c.mUnk_0e == 3) {
             return;
         }
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_07 << 7) | (mUnk_7218[b] << 8) | (c.mUnk_02 << 2) |
-                        (c.mUnk_0d << 13);
+        s32 v = mUnk_7218[b];
+        reg_G2_BG1CNT = (c.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) | (v << 8) | (c.mUnk_02 << 2) | (c.mUnk_0d << 13);
     }
 }
 
@@ -47,27 +46,27 @@ void Unk020ba33cA::func_ov000_020ba604(s32 b) {
     data_ov000_020caf3c[b].mUnk_00 = x - func_ov000_020b8bdc(this, b);
 }
 
-// non-matching: m in r4 and the mUnk_08 load in r1, not m in r3 and that load in r3; the ldrh r3, [r2] is before the
-// mla, not after the smull; no ldrsh r0, [sp, #2] before the bge; size 0x164 vs 0x168
 void Unk020ba33cA::func_ov000_020ba49c(s32 b) {
     s32 r;
     s32 m;
     s32 x;
     s32 y;
+    s32 t;
     Unk020ba33c c;
 
     r = func_ov000_020b8c74(this, b);
     m = data_ov000_020c7b48[mUnk_47c[b].mUnk_04 & 15];
-    x = 0x140000 - MUL_FIXED12_ROUNDED(r, m) + mUnk_47c[b].mUnk_08;
+    t = 0x140000 - MUL_FIXED12_ROUNDED(r, m);
+    x = t + mUnk_47c[b].mUnk_08;
     c = func_ov000_020ba33c_inline();
     if (x < 0x10000) {
         if (c.mUnk_0e == 3) {
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x4000 | (c.mUnk_07 << 7) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
+            reg_G2_BG1CNT = (c.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0x4000) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
                             (c.mUnk_0d << 13);
         }
     } else {
         if (c.mUnk_0e != 3) {
-            reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0xc000 | (c.mUnk_07 << 7) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
+            reg_G2_BG1CNT = (c.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0xc000) | (c.mUnk_08 << 8) | (c.mUnk_02 << 2) |
                             (c.mUnk_0d << 13);
         }
     }
@@ -233,7 +232,7 @@ s32 Unk020bbbdcA::func_ov000_020baa5c() {
             v.y = data_ov000_020caeb8[i].y;
             v.z = data_ov000_020caeb8[i].z;
             ((UnkStruct_020b2408 *) this)
-                ->func_ov000_020b2408((s16) ((v.x << 4) >> 16), (s16) (-(v.y >> 12)), i, 0);
+                ->func_ov000_020b2408(((v.x << 4) >> 16), (s16) (-(v.y >> 12)), i, 0);
             func_ov000_020adc74((Unk020bbbdcD *) &v, i);
             func_ov000_020adb50(i);
             func_ov000_020adadc(i);
@@ -336,14 +335,14 @@ void Unk020ba33cA::func_ov000_020baefc(s32 b, u32 c) {
             g = (u16) (((u32) (mUnk_7838[mUnk_478[b]].mUnk_000[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_00 << 4) >>
                         16) &
                        0xfff0);
-            if ((s16) e >= (s16) g) {
-                f = 0;
-            } else {
+            if (!((s16) e >= (s16) g)) {
                 f = f - (u16) (g - e);
+            } else {
+                f = 0;
             }
         }
         ((Unk020af0cc *) this)->func_ov000_020afe68(e, mUnk_46c, f);
-        e = e - 16;
+        e -= 16;
     } else {
         e = d;
     }
@@ -369,14 +368,14 @@ void Unk020ba33cA::func_ov000_020bb010(s32 b, u32 c) {
             g = (u16) (((u32) (mUnk_7838[mUnk_478[b]].mUnk_000[(u8) (data_ov000_020cacd8[b] - 1)].mUnk_00 << 4) >>
                         16) &
                        0xfff0);
-            if ((s16) e <= (s16) g) {
-                f = 0;
-            } else {
+            if (!((s16) e <= (s16) g)) {
                 f = f + (u16) (e - g);
+            } else {
+                f = 0;
             }
         }
         ((Unk020af0cc *) this)->func_ov000_020afe68(e, mUnk_46c, f);
-        e = e + 16;
+        e += 16;
     } else {
         e = d;
     }
@@ -387,7 +386,6 @@ void Unk020ba33cA::func_ov000_020bb010(s32 b, u32 c) {
 // differ (first +0x38)
 void Unk020ba33cA::func_ov000_020bb124(s32 b, u32 c) {
     u16 d;
-    s32 g;
     u16 e;
     u16 f;
     s32 h;
@@ -395,32 +393,32 @@ void Unk020ba33cA::func_ov000_020bb124(s32 b, u32 c) {
     d = (u16) (c - (u16) (0x80 - mUnk_7228[b])) & 0xfff0;
     f = mUnk_470;
     e = mUnk_468;
-    g = d & f;
+    b = d & f;
     h = e & f;
-    if (g == 0) {
+    if (b == 0) {
         if ((e & 0xff00) != 0) {
-            g = (u16) (f + 1);
+            b = (u16) (f + 1);
             if (h == 0) {
                 h = (u16) (f + 17);
                 mUnk_468 = h;
             }
         }
-    } else if ((g & 0xff00) != 0) {
+    } else if ((b & 0xff00) != 0) {
         if (h == 0) {
             h = (u16) (f + 1);
             mUnk_468 = h;
-        } else if (g >= f - 15) {
+        } else if (b >= f - 15) {
             h = (u16) (f + 17);
             mUnk_468 = h;
         }
     } else if (h >= (f & 0xff00)) {
         h = 0;
     }
-    if (h == g) {
+    if (h == b) {
         return;
     }
-    if ((s16) h <= (s16) g) {
-        h = (u16) (g & 0xfff0);
+    if ((s16) h <= (s16) b) {
+        h = (u16) (b & 0xfff0);
     } else {
         ((Unk020af0cc *) this)->func_ov000_020afe68(h, mUnk_46c, 0);
         h = (u16) (h - 16);

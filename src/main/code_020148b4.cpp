@@ -70,19 +70,17 @@ void UnkStruct_020148b4::func_02015294(u32 *a) {
     }
 }
 
-// non-matching: `add r1, r0, r1` forms v1 in r1 and the return 0 is `mov r0, #0` at the end after `bcc`,
-// not v1 in r3 (`add r3, r0, r1`) with `mov r0, #0` before the first test and `bxcs lr`; `ldr r0, [r2, #20]` loads into
-// r0, not r1; 11 words differ
 Unk02015258 *UnkStruct_020148b4::func_02015258() {
-    Unk02015258 *p = mUnk_0018;
     Unk02015258 *v1 = &mUnk_0018[16];
-    while (p < v1) {
+    Unk02015258 *p = mUnk_0018;
+    Unk02015258 *r = 0;
+    for (; p < v1; p++) {
         if (p->mUnk_14 == 0) {
-            return p;
+            r = p;
+            break;
         }
-        p++;
     }
-    return 0;
+    return r;
 }
 
 static inline Unk02015258B *func_0201518c_inline(Unk02015258 *s) {

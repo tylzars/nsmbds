@@ -423,7 +423,7 @@ u32 func_0202046c(s32 a);
 void func_0202047c(u32 a, u32 b);
 void func_02020300(u32 a, s32 b);
 
-void func_ov000_0209eefc(s32 a, s32 b, u32 c, u32 d, u8 e, s8 f, u16 g);
+void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
 void func_ov000_0209ee64(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
 u32 func_ov000_0209ece4(s32 a, s32 b);
 BOOL func_ov000_0209e7d0(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h);

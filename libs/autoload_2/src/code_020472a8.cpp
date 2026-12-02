@@ -376,9 +376,9 @@ void func_02047d48(void *a) {
     Unk02047d48q *q = (Unk02047d48q *) data_0208b7c4->mUnk_440;
     u32 l1 = 1;
     u32 l2 = 2;
+    s32 i;
     u32 s;
     Unk02047d48 *r;
-    s32 i;
     u32 off;
 
     for (;;) {

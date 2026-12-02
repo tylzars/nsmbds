@@ -247,7 +247,7 @@ void Unk020bbbdcA::func_ov000_020ae534() {
     mUnk_46e = mUnk_46c;
 }
 
-BOOL func_ov000_020ae5c4(void) {
+BOOL Unk020bbbdcA::func_ov000_020ae5c4() {
     if (func_02010f68(0, data_ov000_020cad84.mUnk_04) == 0xaa) {
         if (func_02010f68(1, data_ov000_020cad84.mUnk_04) == 0xaa) {
             func_02010fd4(data_ov000_020cad84.mUnk_04, 0);
@@ -259,7 +259,7 @@ BOOL func_ov000_020ae5c4(void) {
 }
 
 // non-matching: `ldr r1, [pc, #44]` before `ldr ip, [pc, #44]`, and `ldrh r5, [r1]` before `ldr r4, [ip, r0, lsl #2]` with `strh r5, [r1, r0]`, not `ldr ip, [pc, #44]` before `ldr r1, [pc, #44]`, `ldr r4, [ip, r0, lsl #2]` before `ldrh r0, [r1]` and `strh r0, [r3, r1]`; 8 words differ
-void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d) {
+void func_ov000_020ae638(s32 a, u32 b, u16 c, u16 d) {
     u16 e;
     Unk020adc74A *p;
     u32 r;

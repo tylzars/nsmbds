@@ -38,21 +38,22 @@ extern s32 data_0208b818;
 extern void *data_0208b72c;
 extern u8 data_0208fae0[8];
 
-static inline u16 func_0204c114_inline(u8 *p, u32 n) {
-    u16 s = 0;
-    u32 i;
-    for (i = 0; i < 8; i++) {
-        s += data_0208fae0[i];
-    }
-    for (i = 0; i < n; i++) {
-        s = (u16)((((s << 1) & 0xfffe) | ((s >> 15) & 1)) ^ p[i]);
-    }
-    return s;
-}
-
 // non-matching: the sum in r1 (mov r1, #0; mov r3, r1) and lsr r2, r1, #16 value in r2, not the sum in r2 (mov r2, #0; mov r0, r2) and lsr r1, r1, #16 value in r1;
 // in the last loop asr ip, r1, #15 is before ldrb r6, [sl, r0] and eor r1, r1, r6 has no and r6, r6, #255,
 // not ldrb r6 first and eor r2, r6, r2, lsr #16 after and r6, r6, #255; size 0x450 vs 0x454
+static inline u16 func_0204c114_inline(u8 *p, u32 n) {
+    u16 s = 0;
+    u8 *q = data_0208fae0;
+    u32 i;
+    for (i = 0; i < 8; i++, q++) {
+        s += *q;
+    }
+    for (i = 0; i < n; i++) {
+        s = (u16)(((s << 1) & 0xfffe) | ((s >> 15) & 1));
+        s = (u16)(s ^ (p[i] & 0xff));
+    }
+    return s;
+}
 u32 func_0204c114(u8 *a, u32 b, u32 c) {
     u8 d[10];
     s32 g;
@@ -127,16 +128,16 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
 
     m = func_0204c114_inline(a, b);
-    if (m != j) {
-        OS_ReleaseLockID(g);
-        return 2;
+    if (m == j) {
+        func_0206df8c((u16) g);
+        func_0206e658((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
+        func_0206e658((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
+        func_0206df7c(g);
+        OS_ReleaseLockID(((u16) g));
+        return 0;
     }
-    ((void (*)(s32)) func_0206df8c)(g);
-    func_0206e658((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
-    func_0206e658((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
-    func_0206df7c(g);
-    OS_ReleaseLockID((s8) ((u16) g));
-    return 0;
+    OS_ReleaseLockID(g);
+    return 2;
 }
 
 void *func_0204c0f8(u32 a) {
@@ -250,31 +251,31 @@ u32 func_0204be88(void) {
 // the data_0208b7ac |= b block (ldrh r1, [r0]; orr r1, r1, r4) follows the blx r0 test directly, not the func_02070550 call block; size 0x158 vs 0x15c
 void func_0204bd2c(Unk0204baf0 *a) {
     u16 b;
-    s32 c;
     u16 d;
+    s32 c;
 
-    b = 1 << a->mUnk_10;
     d = a->mUnk_02;
     if (d != 0) {
         func_0204c078(d);
         func_0204c09c(9);
         return;
     }
+    b = 1 << a->mUnk_10;
     switch (a->mUnk_08) {
     case 7:
-        if (data_0208b7e0 == 0 || data_0208b7e0() != 0) {
-            data_0208b7ac |= b;
-        } else {
+        if (!(data_0208b7e0 == 0 || data_0208b7e0() != 0)) {
             c = func_02070550((void (*)(void*)) (0), a->mUnk_10);
             if (c != 2) {
                 func_0204c078(c);
                 func_0204c09c(9);
             }
+        } else {
+            data_0208b7ac |= b;
         }
         break;
     case 9:
-        data_0208b7ac &= ~b;
         data_0208b7a0 = a->mUnk_12;
+        data_0208b7ac = data_0208b7ac & (~b);
         break;
     case 0:
         if (func_0204bc8c() == 0) {

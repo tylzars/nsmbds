@@ -89,7 +89,7 @@ BOOL func_020091a4(u32 a, s32 b, s32 c);
 void func_02009288(void *a, s32 b);
 void *func_020092b0(u32 a, u32 b, s32 c, s32 d);
 u16 func_0200936c(u32 a);
-u16 func_02009394(u32 a);
+u32 func_02009394(u32 a);
 void func_020093f8(s32 a, s32 b);
 BOOL func_02009410(u16 a);
 void func_02009424(void);

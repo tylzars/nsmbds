@@ -44,22 +44,11 @@ void func_0206ef18(void) {
 
 // non-matching: ldr r7, [pc, #200] at entry with mov r0, r7 and beq 0x50, not ldr r0, [pc, #204], bne 0xcc and ldr r7, [pc, #132] after the first bl;
 // bic r0, r1, #76 before str r0, [r7, #276], not str r0, [r7, #276] straight after mov r4, r0; size 0xdc vs 0xe0
-void func_0206ee38(void) {
-    Unk0206dfdc *d = &data_020962e0;
+static inline void func_0206ee38_inline(void) {
+    Unk0206dfdc *const d = &data_020962e0;
     void (*e)(void *a);
     void *f;
     u32 g;
-
-    MI_StopDma(data_020962e0.mUnk_28);
-    data_020962e0.mUnk_1c += 0x200;
-    data_020962e0.mUnk_20 += 0x200;
-    data_020962e0.mUnk_24 -= 0x200;
-    if (data_020962e0.mUnk_24 != 0) {
-        func_0206ef18();
-        return;
-    }
-    OS_DisableIrqMask(0x80000);
-    OS_ResetRequestIrqMask(0x80000);
     func_0206f30c(func_0206eb78());
     d->mUnk_00->mUnk_00 = 0;
     e = d->mUnk_38;
@@ -73,6 +62,20 @@ void func_0206ee38(void) {
     OS_RestoreInterrupts(g);
     if (e != 0) {
         e(f);
+    }
+}
+void func_0206ee38(void) {
+
+    MI_StopDma(data_020962e0.mUnk_28);
+    data_020962e0.mUnk_1c += 0x200;
+    data_020962e0.mUnk_20 += 0x200;
+    data_020962e0.mUnk_24 -= 0x200;
+    if (data_020962e0.mUnk_24 == 0) {
+    OS_DisableIrqMask(0x80000);
+    OS_ResetRequestIrqMask(0x80000);
+    func_0206ee38_inline();
+    } else {
+        func_0206ef18();
     }
 }
 
@@ -138,31 +141,33 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
 // non-matching: ldr r9, [pc, #224] before mov sl, r0 and ldr r8, [r9, #32] before and r1, r0, r4, not mov sl, r0 first and ldr r8, [r9, #32] after bne 0x50;
 // str r0, [r9, #28] straight after its add, not three stores after the three adds; size 0xfc vs 0x100
 void func_0206ebdc(Unk0206ebdc *a) {
+    u32 p3;
+    u32 f;
+    u32 g;
+    u32 c;
+    u32 b;
     Unk0206dfdc *d = &data_020962e0;
     u32 *e;
-    u32 b;
-    u32 c;
-    u32 f;
 
     while (1) {
         b = (u32) d->mUnk_1c;
-        c = b & ~0x1ff;
         e = (u32 *) d->mUnk_20;
+        c = b & ~0x1ff;
         if (c != b || ((u32) e & 3) != 0 || d->mUnk_24 < 0x200) {
             e = a->mUnk_20;
             a->mUnk_08 = c;
         }
         CARDi_SetRomOp((c >> 8) | 0xb7000000, c << 24);
-        reg_MI_MCCNT1 = a->mUnk_04;
         f = 0;
+        reg_MI_MCCNT1 = a->mUnk_04;
         for (;;) {
-            u32 g = reg_MI_MCCNT1;
+            g = reg_MI_MCCNT1;
 
             if (g & 0x800000) {
-                u32 h = reg_MI_MCD1;
+                c = reg_MI_MCD1;
 
-                if (f < 0x200) {
-                    e[f] = h;
+                if (0x200 > f) {
+                    e[f] = c;
                     f++;
                 }
             }
@@ -173,13 +178,13 @@ void func_0206ebdc(Unk0206ebdc *a) {
         if (e == (u32 *) d->mUnk_20) {
             u8 *p1 = d->mUnk_1c;
             u8 *p2 = d->mUnk_20;
-            u32 p3 = d->mUnk_24;
+            p3 = d->mUnk_24;
 
-            p1 += 0x200;
             p2 += 0x200;
-            p3 -= 0x200;
-            d->mUnk_1c = p1;
+            p1 += 0x200;
             d->mUnk_20 = p2;
+            d->mUnk_1c = p1;
+            p3 -= 0x200;
             d->mUnk_24 = p3;
             if (p3 == 0) {
                 return;

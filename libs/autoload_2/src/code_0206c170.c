@@ -21,15 +21,12 @@ void func_0206c4c0(void) {
     } while (*a == 1);
 }
 
-// non-matching: ldrh ip, [r1, #52] with orr r2, ip, r2, lsl r0,
-// and ldr lr, [r2, #16] with strh r3, [lr, ip], not ldrh r4, [r1, #52] with orr r2, r4, r2, lsl r0, and ldr r4, [r2, #16] with strh r3, [r4, lr];
-// bne 0x1d4 before cmp r0, #1, not beq 0x18c, cmp r0, #1 and beq 0x1f0 before cmp r0, #2; size 0x2bc vs 0x2c0
 void func_0206c200(u32 a, u32 b, u32 c) {
-    Unk0206c200 d;
-    Unk0206c200 e;
     u32 f;
     u32 g;
     u16 h;
+    Unk0206c200 d;
+    Unk0206c200 e;
     Unk0206bab8 *i;
 
     h = b;
@@ -47,8 +44,8 @@ void func_0206c200(u32 a, u32 b, u32 c) {
             data_02096178.mUnk_0c = 0;
         }
         d.mUnk_00 = *(u16 *) 0x027fffaa;
-        d.mUnk_02 = *(u16 *) 0x027fffac;
         i = &data_02096178.mUnk_10[data_02096178.mUnk_0c];
+        d.mUnk_02 = *(u16 *) 0x027fffac;
         i->mUnk_00 = d.mUnk_00_0;
         i->mUnk_02 = d.mUnk_00_12;
         i->mUnk_04 = (u8) d.mUnk_00_24;
@@ -63,7 +60,8 @@ void func_0206c200(u32 a, u32 b, u32 c) {
     }
     switch (h & 0xff) {
         case 0:
-            if (f == 0) {
+            switch (f) {
+            case 0:
                 e.mUnk_00 = *(u16 *) 0x027fffaa;
                 e.mUnk_02 = *(u16 *) 0x027fffac;
                 data_02096178.mUnk_32 = 0;
@@ -71,24 +69,27 @@ void func_0206c200(u32 a, u32 b, u32 c) {
                 data_02096178.mUnk_06 = e.mUnk_00_12;
                 data_02096178.mUnk_08 = (u8) e.mUnk_00_24;
                 data_02096178.mUnk_0a = (u8) e.mUnk_00_25;
-            } else if (f == 1) {
+                break;
+            case 1:
                 data_02096178.mUnk_32 = 2;
-            } else if (f == 2) {
+                break;
+            case 2:
                 data_02096178.mUnk_32 = 0;
+                break;
             }
             data_02096178.mUnk_36 &= ~(1 << f);
             if (data_02096178.mUnk_00 != 0) {
                 data_02096178.mUnk_00(f, 0, 0);
             }
             break;
+        case 4:
+            g = 3;
+            goto L1;
         case 2:
             g = 1;
             goto L1;
         case 3:
             g = 2;
-            goto L1;
-        case 4:
-            g = 3;
         L1:
             data_02096178.mUnk_34 |= 1 << f;
             data_02096178.mUnk_36 &= ~(1 << f);

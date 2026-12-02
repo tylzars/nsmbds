@@ -109,45 +109,46 @@ static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
     reg_G3_VTX_16 = (u16) c;
 }
 
-// non-matching: size, frame: sub sp, sp, #20 vs sub sp, sp, #12; i in r9 and the zero stored by reg_G3_SPE_EMI in r8 vs
-// sl; mov r3, #2048 then str r3, [sp, #12] vs mov fp, #2048 and no [sp, #12] store; ldr r2, [pc, #344] at +0xf0 vs ldr
-// ip, [pc, #416] at +0x98; size 0x264 vs 0x258
 s32 UnkStruct_02186384::func_v9() {
     func_01ff9010();
-    reg_G3_MTX_PUSH = 0;
+    *((vu32 *) 0x04000444) = 0;
     G3_LoadMtx43(&data_02085b20);
     s32 i = 0;
     s32 v1 = mUnk_5c.x;
     s32 v3 = mUnk_5c.z;
     s32 v2 = mUnk_5c.y;
-    reg_G3_MTX_TRANS = v1 - 0x30000;
-    reg_G3_MTX_TRANS = v2;
-    reg_G3_MTX_TRANS = v3;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_MTX_SCALE = 0x100000;
-    reg_G3_DIF_AMB = 0xc318;
-    reg_G3_SPE_EMI = 0;
-    reg_G3_TEXIMAGE_PARAM = mUnk_488;
-    reg_G3_TEXPLTT_BASE = mUnk_48c;
-    reg_G3_POLYGON_ATTR = 0x1f00c0;
-    reg_G3_BEGIN_VTXS = 3;
-    s32 a = 0;
-    s64 c = MUL_FIXED12_ROUNDED(0x1000 - mUnk_ec.y, 0x20000);
-    s32 b = 0;
+    *((vu32 *) 0x04000470) = v1 - 0x30000;
+    *((vu32 *) 0x04000470) = v2;
+    *((vu32 *) 0x04000470) = v3;
+    *((vu32 *) 0x0400046c) = 0x100000;
+    *((vu32 *) 0x0400046c) = 0x100000;
+    *((vu32 *) 0x0400046c) = 0x100000;
+    *((vu32 *) 0x040004c0) = 0xc318;
+    *((vu32 *) 0x040004c4) = 0;
+    *((vu32 *) 0x040004a8) = mUnk_488;
+    *((vu32 *) 0x040004ac) = mUnk_48c;
+    *((vu32 *) 0x040004a4) = 0x1f00c0;
+    *((vu32 *) 0x04000500) = 3;
+    s64 c = (s32) ((s64) (0x1000 - mUnk_ec.y) * 0x20000 + 0x800 >> 12);
     s32 d = 0;
-    for (i = 0; i < 9; i++) {
-        func_ov099_tex_inline(0, b << 8 >> 16);
-        s32 e = data_02080304[(u16) a >> 4 << 1];
-        s32 g = MUL_FIXED12_ROUNDED(c, e);
-        func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, d);
-        func_ov099_tex_inline(0x600, b << 8 >> 16);
-        func_ov099_vtx_inline((g + 0x60000) << 8 >> 16, mUnk_4a2 * i, d);
-        a += 0x1000;
-        b -= 0x8000;
+    i = 0;
+    if (i < 9) {
+        s32 a = 0;
+        s32 b = 0;
+        do {
+            func_ov099_tex_inline(0, b << 8 >> 16);
+            s32 e = data_02080304[(u16) a >> 4 << 1];
+            s32 g = (s32) ((s64) c * e + 0x800 >> 12);
+            func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, d);
+            func_ov099_tex_inline(0x600, b << 8 >> 16);
+            func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, d);
+            a += 0x1000;
+            b = (s32) (b - 0x8000);
+            i++;
+        } while (i < 9);
     }
-    reg_G3_END_VTXS = d;
-    reg_G3_MTX_POP = 1;
+    *((vu32 *) 0x04000504) = d;
+    *((vu32 *) 0x04000448) = 1;
     return 1;
 }
 

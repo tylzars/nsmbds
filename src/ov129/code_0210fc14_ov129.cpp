@@ -22,9 +22,6 @@ Unk02110428Fn data_ov129_02122628[3] = {&UnkStruct_02110428::func_ov129_021107e0
                                         &UnkStruct_02110428::func_ov129_02110630,
                                         &UnkStruct_02110428::func_ov129_02110608};
 
-// non-matching: size, frame: ldr r2, [r4, #100] and cmp r2, #0 vs ldr r0, [r4, #100] and cmp r0, #0; ldr r1, [r4, #8]
-// then add r1, r1, r2 with no second load of [r4, #100] vs ldr r2, [r4, #8], ldr r1, [r4, #100], add r1, r2, r1; size
-// 0x4d8 vs 0x4dc
 void UnkStruct_0210d70c::func_ov129_0210fc14() {
     mUnk_4e = 0;
     mUnk_4d = 0;
@@ -35,7 +32,7 @@ void UnkStruct_0210d70c::func_ov129_0210fc14() {
     }
     func_ov129_0210fb08();
     if (mUnk_58 == 1) {
-        if (mUnk_60.mUnk_04 != 0 || mUnk_60.mUnk_08 != 0) {
+        if (*(volatile s32 *) &mUnk_60.mUnk_04 != 0 || mUnk_60.mUnk_08 != 0) {
             mUnk_04.mUnk_04 += mUnk_60.mUnk_04;
             mUnk_04.mUnk_08 += mUnk_60.mUnk_08;
             s32 v1 = func_02045e10((UnkStruct_020391e8 *) &mUnk_60);
@@ -52,8 +49,7 @@ void UnkStruct_0210d70c::func_ov129_0210fc14() {
             UnkStruct_020391e8 v2;
             mUnk_04.mUnk_04 = (data_0208b4c8[mUnk_00].mUnk_02 - mUnk_40.mUnk_04) << 12;
             mUnk_04.mUnk_08 = (data_0208b4c8[mUnk_00].mUnk_03 - mUnk_40.mUnk_08) << 12;
-            v2.mUnk_04 = mUnk_04.mUnk_04 - mUnk_10.mUnk_04;
-            v2.mUnk_08 = mUnk_04.mUnk_08 - mUnk_10.mUnk_08;
+            v2.func_ov000_020a8de8_inline(mUnk_04.mUnk_04 - mUnk_10.mUnk_04, mUnk_04.mUnk_08 - mUnk_10.mUnk_08);
             s32 v3 = func_02045e10((UnkStruct_020391e8 *) &v2);
             if (mUnk_4c == 1 && v3 >= 0x10000) {
                 if (func_02045cd0((UnkStruct_020391e8 *) &v2) != 0) {

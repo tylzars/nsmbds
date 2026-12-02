@@ -210,20 +210,19 @@ void func_ov008_020ce0a0(void) {
     func_ov008_020cdcf8();
 }
 
-// non-matching: g in r7 and e in r5, not g in r5 and e in r7; ldrh r3, [r3, #32] then mov r5, r6 and ands r7, r3, #255
-// before the data_ov008_020e79c4 pool load, not ldrh r5 then the pool load then mov r7, r6; 9 words differ (first
-// +0x34)
 u32 func_ov008_020cdf9c(void) {
     Unk020e79c4A *h;
     u32 a = 0;
     u32 b = 0;
     u8 c;
-    u8 g;
     for (c = 0; c < 8; c++) {
-        u32 d = 0;
-        g = data_ov008_020e79c4[c].mUnk_20;
+        u32 e;
+        u32 d;
+        d = 0;
+        u16 g1 = data_ov008_020e79c4[c].mUnk_20;
         h = data_ov008_020e79c4[c].mUnk_00;
-        u32 e = 0;
+        e = 0;
+        u8 g = g1;
         for (u8 f = 0; f < g; f++) {
             if ((h->mUnk_08 & 1) != 0) {
                 for (s32 i = 0; i < 3; i++) {
@@ -448,10 +447,8 @@ UnkStruct_020e59dc *func_ov008_020cd950(void) {
     return new UnkStruct_020e59dc();
 }
 
-// non-matching: mov r4, r0 is first, then ldr r2, [r4] and ldr r3, [r2, #52], not ldr r3, [r0] first with mov r4, r0
-// after mov r1, #0; 6 words differ (first +0x4)
 s32 UnkStruct_020e59dc::func_v0() {
-    if (((s32(*)(UnkStruct_020e59dc *, s32, s32))((void **) *(void **) this)[13])(this, 0, data_0208b720) == 0) {
+    if (func_v13(0, data_0208b720) == 0) {
         return 0;
     }
     mUnk_5c.x = 0;

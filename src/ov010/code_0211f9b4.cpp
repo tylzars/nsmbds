@@ -536,8 +536,6 @@ void UnkStruct_021284e8::func_ov010_02120a98() {
     }
 }
 
-// non-matching: each a->mUnk_7ac == 5 test uses moveq r5, #33 and ldrne r5, [r2, r1, lsl #3] predicated, not bne with
-// mov r5, #33 and mov r0, #1760 followed by b; size 0x238 vs 0x25c
 void UnkStruct_021284e8::func_ov010_02120bb8(s32 b, s32 c, s32 d, s32 e, u16 f) {
     mUnk_76c = b;
     mUnk_9a8 = d;
@@ -570,37 +568,49 @@ void UnkStruct_021284e8::func_ov010_02120bb8(s32 b, s32 c, s32 d, s32 e, u16 f) 
             v4 = data_ov010_02122750[v8][0];
             break;
         case 1:
-            if (mUnk_7ac != 5) {
-                v5 = data_ov010_0212275c[v8][0];
-                v4 = data_ov010_02122760[v8][0];
-            } else {
-                v5 = 0x21;
-                v4 = 0x6e0;
+            switch (mUnk_7ac) {
+                case 5:
+                    v5 = 0x21;
+                    v4 = 0x6e0;
+                    break;
+                default:
+                    v5 = data_ov010_0212275c[v8][0];
+                    v4 = data_ov010_02122760[v8][0];
+                    break;
             }
             break;
         case 2:
-            if (mUnk_7ac != 5) {
-                v5 = data_ov010_0212276c[v8][0];
-                v4 = data_ov010_02122770[v8][0];
-            } else {
-                v5 = 0x20;
-                v4 = 0x6e0;
+            switch (mUnk_7ac) {
+                case 5:
+                    v5 = 0x20;
+                    v4 = 0x6e0;
+                    break;
+                default:
+                    v5 = data_ov010_0212276c[v8][0];
+                    v4 = data_ov010_02122770[v8][0];
+                    break;
             }
             break;
         case 3:
-            if (mUnk_7ac != 5) {
-                v5 = v1->mUnk_04;
-            } else {
-                v5 = 0x23;
-                v4 = 0x6e0;
+            switch (mUnk_7ac) {
+                case 5:
+                    v5 = 0x23;
+                    v4 = 0x6e0;
+                    break;
+                default:
+                    v5 = v1->mUnk_04;
+                    break;
             }
             break;
         case 4:
-            if (mUnk_7ac != 5) {
-                v5 = v1->mUnk_04;
-            } else {
-                v5 = 0x22;
-                v4 = 0x6e0;
+            switch (mUnk_7ac) {
+                case 5:
+                    v5 = 0x22;
+                    v4 = 0x6e0;
+                    break;
+                default:
+                    v5 = v1->mUnk_04;
+                    break;
             }
             break;
         case 7:
@@ -612,11 +622,14 @@ void UnkStruct_021284e8::func_ov010_02120bb8(s32 b, s32 c, s32 d, s32 e, u16 f) 
             }
             break;
         case 0x61:
-            if (mUnk_7ac == 5) {
-                v5 = 0x24;
-                v4 = 0x6e0;
-            } else {
-                v5 = v1->mUnk_04;
+            switch (mUnk_7ac) {
+                case 5:
+                    v5 = 0x24;
+                    v4 = 0x6e0;
+                    break;
+                default:
+                    v5 = v1->mUnk_04;
+                    break;
             }
             break;
         default:

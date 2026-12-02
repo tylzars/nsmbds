@@ -351,18 +351,20 @@ UnkStruct_020e7330::~UnkStruct_020e7330() {}
 
 UnkStruct_020e7368::~UnkStruct_020e7368() {}
 
-// non-matching: regs, order: ldrsh r2, [r6, #32] and ldrb r0, [r1] first, ldr r1, [r6, #44] and ldr r3, [r6, #8] after
-// the cmp, not ldr r0, [r6, #44] and ldr r4, [r6, #8] first; v1 in r5 and v2 in r4, not v1 in r4 and v2 in r5; 29 words
-// differ (first +0x10)
 void UnkStruct_020e7368::func_v2() {
+    s32 v4 = mUnk_04.mUnk_04 >> 12;
+    s32 v5 = (mUnk_24.mUnk_08 - 196608) >> 12;
     if (mUnk_20 != data_020887f0) {
-        func_ov127_02099e54(data_ov129_0211bc44[30], mUnk_04.mUnk_04 >> 12, (mUnk_24.mUnk_08 - 196608) >> 12, 0);
+        func_ov127_02099e54(data_ov129_0211bc44[30], v4, v5, 0);
     }
-    s32 v1 = mUnk_04.mUnk_08 >> 12;
+    s32 v2;
+    s32 v1;
+    s32 x = mUnk_04.mUnk_04;
+    v1 = mUnk_04.mUnk_08 >> 12;
     if (v1 >= 240) {
         v1 = 240;
     }
-    s32 v2 = mUnk_04.mUnk_04 >> 12;
+    v2 = x >> 12;
     if (v2 >= 240) {
         v2 = 240;
     }
@@ -412,18 +414,20 @@ void UnkStruct_020e7368::func_v3(UnkStruct_020391e8 *a, s16 b) {
     mUnk_10 = 64;
 }
 
-// non-matching: regs, order: ldrsh r2, [r6, #32] and ldrb r0, [r1] first, ldr r1, [r6, #44] and ldr r3, [r6, #8] after
-// the cmp, not ldr r0, [r6, #44] and ldr r4, [r6, #8] first; v1 in r5 and v2 in r4, not v1 in r4 and v2 in r5; 29 words
-// differ (first +0x10)
 void UnkStruct_020e7330::func_v2() {
+    s32 v4 = mUnk_04.mUnk_04 >> 12;
+    s32 v5 = (mUnk_24.mUnk_08 + 65536) >> 12;
     if (mUnk_20 != data_020887f0) {
-        func_ov127_02099e54(data_ov129_0211bc44[30], mUnk_04.mUnk_04 >> 12, (mUnk_24.mUnk_08 + 65536) >> 12, 0);
+        func_ov127_02099e54(data_ov129_0211bc44[30], v4, v5, 0);
     }
-    s32 v1 = mUnk_04.mUnk_08 >> 12;
+    s32 v2;
+    s32 v1;
+    s32 x = mUnk_04.mUnk_04;
+    v1 = mUnk_04.mUnk_08 >> 12;
     if (v1 <= 8) {
         v1 = 8;
     }
-    s32 v2 = mUnk_04.mUnk_04 >> 12;
+    v2 = x >> 12;
     if (v2 >= 248) {
         v2 = 248;
     }

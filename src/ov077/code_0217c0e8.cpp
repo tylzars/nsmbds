@@ -43,33 +43,28 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217c1e8() {
     return (this->*(*mUnk_1348))();
 }
 
-// non-matching: size, frame: push {r4, r5, r6, r7, lr} vs push {r4, r5, lr}; ldrb r2, [r1, #1987] first vs
-// ldr lr, [r0, #96] first; str r5, [r6, #916] vs str r1, [r4, #916] after ldr r1, [r4, #852]; size 0xfc vs 0x100
 void UnkStruct_0217c6b8::func_ov077_0217c0e8() {
+    s32 i;
+    s32 v4;
+    s32 v5;
     UnkStruct_02039208 a;
     a.x = mUnk_5c.x - mUnk_1350.x;
     a.y = mUnk_5c.y - mUnk_1350.y;
+    v4 = a.x / 3;
+    v5 = a.y / 3;
     if (mUnk_17c3 == 0) {
         a.z = -0x10000;
     } else {
         a.z = mUnk_5c.z - 0x20000;
     }
-    s32 v4 = a.x / 3;
-    s32 v5 = a.y / 3;
-    mUnk_1370[2].x = mUnk_1350.x;
-    mUnk_1370[2].y = mUnk_1350.y;
-    mUnk_1370[2].z = mUnk_1350.z;
-    mUnk_1370[1].x = mUnk_1370[2].x;
-    mUnk_1370[1].y = mUnk_1370[2].y;
-    mUnk_1370[1].z = mUnk_1370[2].z;
+    mUnk_1370[2] = mUnk_1350;
+    mUnk_1370[1] = mUnk_1370[2];
     mUnk_1370[1].x = mUnk_1370[1].x + v4;
     mUnk_1370[1].y = mUnk_1370[1].y + v5;
-    mUnk_1370[0].x = mUnk_1370[1].x;
-    mUnk_1370[0].y = mUnk_1370[1].y;
-    mUnk_1370[0].z = mUnk_1370[1].z;
+    mUnk_1370[0] = mUnk_1370[1];
     mUnk_1370[0].x = mUnk_1370[0].x + v4;
     mUnk_1370[0].y = mUnk_1370[0].y + v5;
-    for (s32 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         mUnk_1370[i].z = a.z - i * 0x1000;
     }
 }

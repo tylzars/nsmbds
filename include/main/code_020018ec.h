@@ -219,7 +219,7 @@ struct Unk0200b510A {
 class UnkStruct_0200b39c {
 public:
     void func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
-    void func_0200b3f4(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
+    void func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i);
     s32 func_0200b44c();
     void func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e);
 

@@ -234,6 +234,7 @@ void UnkStruct_0213ec04::func_ov023_0213c8f8() {
         func_ov023_0213d1cc();
         return;
     }
+    s32 f;
     s32 a = 0;
     s32 i;
     s32 b = 0;
@@ -253,26 +254,29 @@ void UnkStruct_0213ec04::func_ov023_0213c8f8() {
         }
     }
     mUnk_cc.x = data_ov023_0213eb14[b - 1][mUnk_2bd];
-    s32 d = 0;
-    for (s32 i = 0; i < mUnk_ff9; i++) {
-        s32 e = 1 << i;
+    s32 g;
+    g = 0;
+    for (i = 0; i < mUnk_ff9; i++) {
+        u32 e = 1 << i;
         if (!(mUnk_ff0 & e)) {
-            d++;
-            if (i >= mUnk_ffb) {
+            g++;
+            if (i < mUnk_ffb) {
+                if (!(mUnk_ff4 & e)) {
+                    mUnk_ffc[i].mUnk_04 = 0;
+                    mUnk_ffc[i].mUnk_08 = ((a - 1 - i) << 10) + 0x3400;
+                }
+            } else {
                 mUnk_ffc[i].mUnk_04 = 0;
                 mUnk_ffc[i].mUnk_08 = 0;
-            } else if (!(mUnk_ff4 & e)) {
-                mUnk_ffc[i].mUnk_04 = 0;
-                mUnk_ffc[i].mUnk_08 = ((a - 1 - i) << 10) + 0x3400;
             }
             mUnk_ff4 |= (u16) e;
         }
     }
-    s32 f = 0;
+    f = 0;
     for (s32 i = 0; i < mUnk_ff9; i++) {
         if (!(mUnk_ff0 & (1 << i))) {
             f++;
-            mUnk_1068[i] = mUnk_5c.y + ((d - f) << 16);
+            mUnk_1068[i] = mUnk_5c.y + ((g - f) << 16);
         }
     }
 }
@@ -365,6 +369,9 @@ BOOL UnkStruct_0213ec04::func_v24() {
 // non-matching: the vtable stores for a and b are to [sp] and [sp, #16], not [sp, #4] and [sp, #20]; mov fp, r9 at
 // +0x50 where str r9, [sp] is, and add r1, sl, #92 in the loop, not add fp, sl, #92 before it with mov r1, fp; size
 // 0x1f8 vs 0x200
+static inline UnkStruct_02039208 zqi0(Vec3 * p1, UnkStruct_02039208 * p0) {
+    return func_02045bdc(p0, p1);
+}
 BOOL UnkStruct_0213ec04::func_v23() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
@@ -376,8 +383,7 @@ BOOL UnkStruct_0213ec04::func_v23() {
         b.x = mUnk_cc.x;
         b.y = mUnk_cc.y;
         b.z = mUnk_cc.z;
-        mUnk_5c = func_02045bdc(&mUnk_5c,
-                                                                                        (Vec3 *) &mUnk_904[i].x);
+        mUnk_5c = zqi0((Vec3 *) &mUnk_904[i].x, &mUnk_5c);
         mUnk_cc.x = mUnk_ffc[i].mUnk_04;
         mUnk_cc.y = mUnk_ffc[i].mUnk_08;
         mUnk_cc.z = 0;

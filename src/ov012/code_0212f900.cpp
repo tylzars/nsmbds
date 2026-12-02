@@ -330,7 +330,6 @@ BOOL UnkStruct_021320d0::func_ov012_02130734(Unk021320d0Fn *a) {
     return 1;
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before each of the three returns; size 0x5c vs 0x6c
 void UnkStruct_020a4820::func_ov012_021307c0(UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) b->mUnk_04;
     if (func_ov012_0212fcac_inline(((UnkStruct_021284e8 *) p)->mUnk_7ac, 3)) {
@@ -342,9 +341,7 @@ void UnkStruct_020a4820::func_ov012_021307c0(UnkStruct_020a4820 *b) {
     UnkStruct_02039208 *w = &p->mUnk_5c;
     s32 y = w->y;
     s32 z = w->z;
-    p->mUnk_5c.x = data_ov000_020ca2b4;
-    p->mUnk_5c.y = y;
-    p->mUnk_5c.z = z;
+    p->mUnk_5c = UnkStruct_02039208(data_ov000_020ca2b4, y, z);
     p->mUnk_b4 = 0;
 }
 

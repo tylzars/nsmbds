@@ -295,14 +295,23 @@ s32 UnkStruct_0218df24::func_ov120_0218d2bc(s32 a) {
 // non-matching: regs, sched: add r0, r0, #1 and str r0, [r5, #1548] before the loads of [r5, #1552] to [r5, #1564] vs
 // after them, with [r5, #1564] in r3 vs ip; add r3, r5, r0 and ldr r1, [r3, #4] vs add r4, r5, r0 and ldr r2, [r4, #4],
 // ldr r1, [sp, #4] after the ands vs before the add; 27 words differ (first +0x70)
+static inline s32 func_ov120_0218d2d4_inline(UnkStruct_0218df24 *a, Unk0218df24Fn *f, s32 b) {
+    return (a->**f)(b);
+}
+
+static inline s32 func_ov120_0218d2d4_inline2(UnkStruct_0218df24 *a, Unk0218df24Fn f, s32 b) {
+    return (a->*f)(b);
+}
+
 void UnkStruct_0218df24::func_ov120_0218d2d4() {
     u32 v1;
     if (((mUnk_08 >> 24) & 3) == 0) {
         UnkStruct_0218e058 *v2 = &data_ov120_0218e058[mUnk_5f3];
         v1 = (mUnk_608 + data_02088bd8 - v2->mUnk_04) % (u32) (mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c);
     } else {
+        s32 n = mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c;
         mUnk_60c++;
-        mUnk_60c %= (u32) (mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c);
+        mUnk_60c %= (u32) n;
         v1 = mUnk_60c;
     }
     s32 v3 = 0;
@@ -313,13 +322,19 @@ void UnkStruct_0218df24::func_ov120_0218d2d4() {
             v5 = 0;
             break;
         case 1:
-            v5 = (this->*mUnk_5f8)(v3);
+            {
+                s32 k = v3;
+                v5 = (this->*mUnk_5f8)(k);
+            }
             break;
         case 2:
             v5 = 0x100000;
             break;
         case 3:
-            v5 = (this->*mUnk_600)(v3);
+            {
+                s32 k = v3;
+                v5 = (this->*mUnk_600)(k);
+            }
             break;
         case -1:
             return;

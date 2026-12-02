@@ -21,7 +21,7 @@ s32 UnkStruct_0218972c::func_v0() {
     if (mUnk_7ac == 0) {
         mUnk_7ac = 0x80000;
     }
-    s32 v2 = (u8) v1.mUnk_18;
+    s32 v2 = v1.mUnk_18;
     mUnk_77c[0].mUnk_04 = 0;
     mUnk_77c[0].mUnk_08 = 0;
     mUnk_77c[1].mUnk_04 = mUnk_7ac;

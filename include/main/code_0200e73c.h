@@ -138,7 +138,7 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e);
 void func_0200e944(u32 a, u32 b, u32 c);
 void func_0200e874(u32 a, u32 b, u8 c);
 u32 func_0200e854(u32 a);
-void func_0200e7d0(Unk0200e7d0 *a, u32 b);
+Unk0200e7d0 func_0200e7d0(u32 a);
 void func_0200e7c4(u32 p);
 void func_0200e7b8(u32 p);
 s32 func_0200e7ac(u32 p);

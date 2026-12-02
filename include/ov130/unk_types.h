@@ -770,14 +770,17 @@ public:
     /* 210 */ s16 mUnk_210;
 };
 
-struct Unk021305c4A {
-    u16 mUnk_00 : 2;
-    u16 mUnk_02 : 4;
-    u16 mUnk_06 : 1;
-    u16 mUnk_07 : 1;
-    u16 mUnk_08 : 5;
-    u16 mUnk_0d : 1;
-    u16 mUnk_0e : 2;
+union Unk021305c4A {
+    u16 raw;
+    struct {
+        u16 mUnk_00 : 2;
+        u16 mUnk_02 : 4;
+        u16 mUnk_06 : 1;
+        u16 mUnk_07 : 1;
+        u16 mUnk_08 : 5;
+        u16 mUnk_0d : 1;
+        u16 mUnk_0e : 2;
+    };
 };
 
 class UnkStruct_021305c4 : public UnkStruct_021371a0 {

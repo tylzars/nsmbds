@@ -213,17 +213,16 @@ s32 UnkStruct_021305c4::func_v3(s32 a) {
 }
 
 static inline Unk021305c4A func_ov130_021304e0_inline() {
-    return *(Unk021305c4A *) &reg_G2S_DB_BG2CNT;
+    volatile Unk021305c4A &v1 = *(volatile Unk021305c4A *) &reg_G2S_DB_BG2CNT;
+    return v1;
 }
 
-// non-matching: no ldrsh r0, [sp] twice after strh r1, [sp] and before ldrh r5, [sp]; ldrh ip, [r2] and lsl r3, r5,
-// #24, not ldrh r3, [r2] and lsl ip, r5, #24; size 0xdc vs 0xe4
 void UnkStruct_021305c4::func_v2() {
     data_0208b594 = 24;
     data_0208b590 = 24;
     mUnk_210 = func_ov130_021304e0_inline();
     reg_G2S_DB_BG2CNT =
-        (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_210.mUnk_07 << 7) | ((mUnk_210.mUnk_08 + 2) << 8) | (mUnk_210.mUnk_02 << 2);
+        (mUnk_210.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) | ((mUnk_210.mUnk_08 + 2) << 8) | (mUnk_210.mUnk_02 << 2);
     func_02023b80(256, 0);
     func_02023b30(256, 0);
     mUnk_214 = data_0208b5a4;

@@ -4,6 +4,10 @@
 // non-matching: no mov r0, sl before the bl at +0x14; no mov r9, #44 or add r9, r9, #40 in the loop, c in r9, not r8;
 // the constant in fp is stored by str fp, [sp, #4] in each iteration, not loaded by ldr r2 before the first call and
 // ldr r0 after the second; size 0x278 vs 0x288
+static inline void func_020cbb68_v0_inline(u16 a, void *b, u32 c, u32 d) {
+    MIi_CpuClear16(a, (void *) ((u32) b + c), d);
+}
+
 s32 UnkStruct_020cbb68::func_v0() {
     func_ov127_02099af0(32);
     func_ov128_020bbdc0();
@@ -14,7 +18,7 @@ s32 UnkStruct_020cbb68::func_v0() {
     void *v3 = func_020087f0(0xcd14);
     void *v4 = func_020087f0(0xcd07);
     func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
-    MIi_CpuClear16(0, (void *) (HW_OBJ_VRAM + 0x3000), 0x1000);
+    func_020cbb68_v0_inline(0, (void *) HW_OBJ_VRAM, 0x3000, 0x1000);
     GX_LoadOBJPltt(v2, 0, 32);
     func_02067258((u8 *) v3, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v4, 0, 256);
@@ -37,13 +41,14 @@ s32 UnkStruct_020cbb68::func_v0() {
     if (mUnk_2ddc.func_ov127_0209ec2c() == 0) {
         return 0;
     }
+    s32 d = 44;
     s32 c;
-    s32 d;
-    for (c = 0, d = 44; c < 5; c++, d += 40) {
-        UnkStruct_020391e8 e(0x2c000 + c * 0x28000, 0x80000);
+    for (c = 0; c < 5; c++) {
+        UnkStruct_020391e8 e(d << 12, 0x80000);
         mUnk_314c[c].func_ov128_020cc614(&e);
         e.mUnk_08 = 0x10000;
         mUnk_328c[c].func_ov128_020cc614(&e);
+        d += 40;
     }
     mUnk_33cc = 0;
     mUnk_33ce = 0;

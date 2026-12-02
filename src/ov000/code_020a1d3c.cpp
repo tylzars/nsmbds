@@ -1,6 +1,14 @@
 #include "ov000/code_020a1d3c.h"
 #include "code_0206f53c.h"
 
+static inline BOOL func_ov000_020a1d3c_inline() {
+    return data_020887fc != 0 && data_020887fc != 9;
+}
+
+static inline BOOL func_ov000_020a1d3c_inline2() {
+    return func_ov000_020a1d3c_inline() && data_020887fc != 8;
+}
+
 // non-matching: `mov r1, #0` then `mov r2, r1` at +0x29c, not `mov r2, #0` then `mov r1, r2`;
 // `strb r4, [r0]` before `add r1, r5, #24576` at +0x7f0, not after it; 4 words differ
 void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
@@ -69,21 +77,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                 if (m & 1) {
                     func_02012398(0xe9, 0);
                     if (data_ov000_020ca89c == 0) {
-                        u8 n = data_020887fc;
-                        BOOL q;
-                        BOOL p = FALSE;
-                        q = FALSE;
-                        if (n != 0) {
-                            if (n != 9) {
-                                p = TRUE;
-                            }
-                        }
-                        if (p) {
-                            if (n != 8) {
-                                q = TRUE;
-                            }
-                        }
-                        if (q) {
+                        if (func_ov000_020a1d3c_inline2()) {
                             if (func_02046c5c()) {
                                 if (func_02046c88() == 0) {
                                     data_02085ad4[0] = data_02088bdc.mUnk_348;

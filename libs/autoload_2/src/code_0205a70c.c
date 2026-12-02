@@ -91,7 +91,8 @@ L2:
 
     w = 1;
 L3:
-    t = (u8) func_01ffb15c((MtxFx33 *)u, (const s16 *)p5, (const s16 *)p4, p8[i]);
+    t = 0;
+    t |= func_01ffb15c((MtxFx33 *)u, (const s16 *)p5, (const s16 *)p4, p8[i]);
 
     t |= func_01ffb15c((MtxFx33 *)v, (const s16 *)p5, (const s16 *)p4, p8[j]);
     a[0] = u[0] * w + (f * (v[0] - u[0]) >> 12);
@@ -238,16 +239,14 @@ void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
         }
         k = i & 3;
         if (k == 0) {
-            i >>= 2;
-            goto L1;
+            goto L3;
         }
         if (i > lim) {
             i = k + (lim >> 2);
             goto L1;
         }
         if (!(i & 1)) {
-            j = i >> 2;
-            goto L2;
+            goto L4;
         }
         if (i & 2) {
             k = i >> 2;
@@ -257,13 +256,18 @@ void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
             k = j + 1;
         }
         if (fl & 0x20000000) {
-            a[0] = (h[j].mUnk_00 * 3 + h[k].mUnk_00) >> 2;
-            a[1] = (h[j].mUnk_02 * 3 + h[k].mUnk_02) >> 2;
+            a[0] = (h[j].mUnk_00 + h[j].mUnk_00 * 2 + h[k].mUnk_00) >> 2;
+            a[1] = (h[j].mUnk_02 + h[j].mUnk_02 * 2 + h[k].mUnk_02) >> 2;
         } else {
-            a[0] = (s32)(((s64)q[j].mUnk_00 * 3 + q[k].mUnk_00) >> 2);
-            a[1] = (s32)(((s64)q[j].mUnk_04 * 3 + q[k].mUnk_04) >> 2);
+            a[0] = (s32)((((s64)q[j].mUnk_00 << 1) + q[j].mUnk_00 + q[k].mUnk_00) >> 2);
+            a[1] = (s32)((((s64)q[j].mUnk_04 << 1) + q[j].mUnk_04 + q[k].mUnk_04) >> 2);
         }
         return;
+    L4:
+        j = i >> 2;
+        goto L2;
+    L3:
+        i >>= 2;
     }
 L1:
     if (!(fl & 0x20000000)) {
@@ -276,10 +280,10 @@ L1:
     return;
 L2:
     if (fl & 0x20000000) {
-        a[0] = (h[j].mUnk_00 + h[j + 1].mUnk_00) >> 1;
-        a[1] = (h[j].mUnk_02 + h[j + 1].mUnk_02) >> 1;
+        a[0] = (h[j].mUnk_00 + (h + j)[1].mUnk_00) >> 1;
+        a[1] = (h[j].mUnk_02 + (h + j)[1].mUnk_02) >> 1;
     } else {
-        a[0] = (q[j].mUnk_00 + q[j + 1].mUnk_00) >> 1;
-        a[1] = (q[j].mUnk_04 + q[j + 1].mUnk_04) >> 1;
+        a[0] = (q[j].mUnk_00 + (q + j)[1].mUnk_00) >> 1;
+        a[1] = (q[j].mUnk_04 + (q + j)[1].mUnk_04) >> 1;
     }
 }

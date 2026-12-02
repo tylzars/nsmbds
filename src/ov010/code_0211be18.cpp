@@ -174,21 +174,14 @@ BOOL UnkStruct_021284e8::func_ov010_0211c3d0() {
     return 1;
 }
 
-// non-matching: v1 in r2, not ip (ldrsb at +0x10, strb [sp, #8] at +0x1c); [r4, #100] in r1 and [r4, #96] in r2, not r2
-// and r1 (add at +0x50, str at +0x54); ldrsb r0, [sp, #8] before the func_020200b4 call, not mov r0, ip; 8 words differ
-// (first +0x10)
 BOOL UnkStruct_021284e8::func_ov010_0211c434() {
-    s8 v1 = mUnk_11e;
+    s8 v8 = mUnk_11e;
+    s8 v1 = v8;
     UnkStruct_02039208 v2;
     switch (mUnk_bad) {
         case 0:
             mUnk_bad++;
-            s32 v3 = mUnk_5c.y;
-            s32 v4 = mUnk_5c.z;
-            s32 v7 = mUnk_5c.x;
-            mUnk_92c.x = v7;
-            mUnk_92c.y = v3 + 0x30000;
-            mUnk_92c.z = v4;
+            mUnk_92c.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x30000, mUnk_5c.z);
             func_ov010_0211c5d4();
             func_ov011_0212b908();
             s32 v5 = mUnk_5c.y;
@@ -209,7 +202,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211c434() {
             }
             switch (mUnk_bad) {
                 case 1:
-                    if (func_020200b4(v1) == 2) {
+                    if (func_020200b4(v8) == 2) {
                         mUnk_77c &= ~8;
                         func_ov011_0212b838(0x16a, &mUnk_5c);
                         mUnk_bad++;

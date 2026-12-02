@@ -278,9 +278,8 @@ void UnkStruct_020db350::func_ov128_020d9de8(s32 a) {}
 // reloaded with ldr r0, [sp, #12], not stored after the first smull; v2 in r9 and v4 in r8, not r8 and r9; size 0x198
 // vs 0x194
 void UnkStruct_020db350::func_ov128_020d9dec(s32 a) {
-    u16 *v1 = data_ov128_020ff75c[mUnk_33b2];
-    s32 v2 = v1[a * 2];
-    s32 v3 = v1[a * 2 + 1];
+    u16 v2 = data_ov128_020ff75c[mUnk_33b2][a * 2];
+    u16 v3 = data_ov128_020ff75c[mUnk_33b2][a * 2 + 1];
     s32 v4 = v2 - (mUnk_314c[a].mUnk_00 >> 12);
     s32 v5 = v3 - (mUnk_314c[a].mUnk_04 >> 12);
     mUnk_314c[a].mUnk_0c = func_02043b6c(v5, v4);
@@ -296,8 +295,6 @@ void UnkStruct_020db350::func_ov128_020d9dec(s32 a) {
     mUnk_314c[a].mUnk_14 = 1;
 }
 
-// non-matching: mov sl, #24 and mla lr, r5, sl, r4 are before the inner loop with add lr, lr, #24 advancing, not inside
-// it as mov sl, #24, mla sl, r6, sl, r4 and add r6, r6, #1; size 0x148 vs 0x14c
 void UnkStruct_020db350::func_ov128_020d9f80() {
     func_ov128_020d9a00();
     func_ov128_020d94b8();
@@ -318,16 +315,11 @@ void UnkStruct_020db350::func_ov128_020d9f80() {
     if (mUnk_9c == 0) {
         s32 v2;
         for (v2 = 0; v2 < data_ov128_020fb8c4[mUnk_33b2]; v2++) {
-            s32 v3 = data_ov128_020fb854[mUnk_33b2];
             s32 v4 = 255;
-            s32 v5;
-            s32 v6 = v2 * v3;
-            s32 v7 = v6;
-            for (v5 = 0; v5 < v3; v5++) {
-                if (mUnk_314c[v7].mUnk_13 != 0) {
-                    v4 = v5 + v6;
+            for (s32 v5 = 0; v5 < data_ov128_020fb854[mUnk_33b2]; v5++) {
+                if (mUnk_314c[v2 * data_ov128_020fb854[mUnk_33b2] + v5].mUnk_13 != 0) {
+                    v4 = v5 + v2 * data_ov128_020fb854[mUnk_33b2];
                 }
-                v7++;
             }
             if (v4 != 255) {
                 mUnk_314c[v4].mUnk_14 = 6;

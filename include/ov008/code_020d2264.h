@@ -181,6 +181,7 @@ public:
     /* 2060 */ UnkStruct_020391e8 mUnk_2060;
     /* 206c */ Unk020ee424A *mUnk_206c;
     /* 2070 */ void (UnkStruct_020d2264::*mUnk_2070)();
+    u8 func_ov008_020da724();
     void func_ov008_020daaac();
     /* 2078 */ s32 mUnk_2078;
     /* 207c */ s32 mUnk_207c;
@@ -240,7 +241,8 @@ public:
     /* 229c */ u16 mUnk_229c;
     /* 229e */ u8 pad_229e[2];
     /* 22a0 */ s32 mUnk_22a0[4];
-    /* 22b0 */ u8 mUnk_22b0[30];
+    /* 22b0 */ u8 mUnk_22b0[25];
+    /* 22c9 */ u8 mUnk_22c9[5];
     /* 22ce */ u8 mUnk_22ce[8];
     /* 22d6 */ u8 mUnk_22d6[2];
     /* 22d8 */ u8 mUnk_22d8[2][2];

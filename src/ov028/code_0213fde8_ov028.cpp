@@ -297,19 +297,14 @@ void UnkStruct_021413e4::func_ov028_0214069c(UnkStruct_020a4820 *a, UnkStruct_02
     func_ov028_02140a90(b);
 }
 
-// non-matching: str r3, [sp, #32] at +0x34 and str r3, [sp, #48] at +0x4c before the two func_02045bdc calls, not one
-// str lr, [sp, #48] after them; str r0, [sp, #48] at +0xc8 as well; size 0xe4 vs 0xdc
 void UnkStruct_021413e4::func_ov028_02140894() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v2;
     UnkStruct_02039208 v3;
     UnkStruct_02039208 v4 = func_02045bdc((UnkStruct_02039208 *) &mUnk_5c, (Vec3 *) &mUnk_8c);
-    UnkStruct_02039208 v5 = func_02045bdc((UnkStruct_02039208 *) &v1->mUnk_5c, (Vec3 *) &v1->mUnk_8c);
-    v3.x = v5.x;
-    v3.y = v5.y;
-    v3.z = v5.z;
-    v2.x = (v5.x + v4.x) >> 1;
-    v2.y = (v5.y + v4.y) >> 1;
+    v3 = func_02045bdc((UnkStruct_02039208 *) &v1->mUnk_5c, (Vec3 *) &v1->mUnk_8c);
+    v2.x = (v3.x + v4.x) >> 1;
+    v2.y = (v3.y + v4.y) >> 1;
     v2.z = 0x200000;
     func_02022b64(0xb6, &v2);
     func_02022b64(0xb7, &v2);

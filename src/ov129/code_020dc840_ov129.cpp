@@ -493,20 +493,23 @@ void UnkStruct_020dbc74::func_ov129_020dd904() {
     }
 }
 
-// non-matching: regs: v3 in r8 and v2 in r9 on both sides; mov r9, #0 then mov r8, r9, mov r7, r9, mov r4, r9, mov r5,
-// r9, not mov r8, #0 then mov r9, r8 and copies from r8; 5 words differ (first +0x78)
 void UnkStruct_020dbc74::func_ov129_020dd958() {
+    s32 v2;
+    s32 i;
+    s32 v3;
+    s32 j;
+    s32 k;
     s32 v1[3];
     s32 v4[3];
-    for (s32 i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         v1[i] = (((func_0200e6f4() >> 16) & 0x7fff) << 3) >> 15;
     }
-    for (s32 j = 0; j < 3; j++) {
+    for (j = 0; j < 3; j++) {
         v4[j] = (v1[j] + ((((func_0200e6f4() >> 16) & 0x7fff) * 6) >> 15) + 1) & 7;
     }
-    s32 v2 = 0;
-    s32 v3 = 0;
-    for (s32 k = 0; k < 24; k++) {
+    v3 = 0;
+    v2 = 0;
+    for (k = 0; k < 24; k++) {
         mUnk_0710[k].mUnk_00 = (v2 * 32 + 16) << 12;
         mUnk_0710[k].mUnk_04 = data_ov129_02115640[v3] << 12;
         mUnk_0710[k].mUnk_15 = 1;
@@ -517,8 +520,8 @@ void UnkStruct_020dbc74::func_ov129_020dd958() {
         func_ov129_020dbdfc(k);
         v2++;
         if (v2 >= 8) {
-            v2 = 0;
             v3++;
+            v2 = 0;
         }
     }
     mUnk_0710[v1[0]].mUnk_18 = 1;

@@ -23,6 +23,10 @@ typedef struct Unk02044444 {
     /* 06 */ u16 mUnk_06;
 } Unk02044444;
 
+typedef struct Unk02044444A {
+    /* 00 */ u16 mUnk_00[4];
+} Unk02044444A;
+
 class Unk02044ba0 {
 public:
     virtual void func_v0();

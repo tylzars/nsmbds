@@ -384,10 +384,8 @@ void func_0200984c(void) {
     data_0208b690 = func_0200981c;
 }
 
-// non-matching: size: func_02009394's result goes to r1 with `mov r1, r0`, not `lsl r1, r0, #16` and `lsr r1, r1, #16`;
-// size 0x20 vs 0x24
 void func_02009828(void *a, u32 b) {
-    func_02044418((struct Unk0204430c *) a, (u16) func_02009394(b));
+    func_02044418((struct Unk0204430c *) a, func_02009394(b));
 }
 
 void *func_0200981c(u32 a) {

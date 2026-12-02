@@ -27,7 +27,7 @@ typedef struct Unk020e6e38 {
 } Unk020e6e38;
 extern Unk020e6e38 data_ov008_020e6e38[];
 
-extern s32 data_ov008_020ee41c;
+extern Unk020ee3fc *data_ov008_020ee41c;
 extern u32 data_ov008_020e2d44[];
 extern u32 data_ov008_020e2d8c[];
 extern u8 data_ov008_020e5a30[];

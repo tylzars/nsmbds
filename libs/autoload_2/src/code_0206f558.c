@@ -40,8 +40,6 @@ done:
     return c;
 }
 
-// non-matching: popne {r4, r5, r6, r7, r8, r9, sl, fp, pc} at each return, not popne {r4, r5, r6, r7, r8, r9, sl, fp, lr} then bxne lr;
-// the first ldr r0, [pc, #912], not [pc, #952]; size 0x3bc vs 0x3e4
 void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
     u32 l;
     Unk0206f480 *p = data_02096b4c;
@@ -54,7 +52,6 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
     u8 *g;
     u8 *f;
     u32 h;
-    u32 o;
     Unk0206f558P *n;
     if (c != 0) {
         return;
@@ -120,14 +117,14 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
         if (d == 8 || d == 12) {
             if (d == 8) {
                 g = (u8 *) (&b->mUnk_0a);
-                h = b->mUnk_2c;
                 f = b->mUnk_14;
                 i = b->mUnk_08;
                 j = b->mUnk_10;
                 k = b->mUnk_12;
+                h = b->mUnk_2c;
                 l = b->mUnk_2e;
                 m = 0;
-            } else {
+            } else if (d == 12) {
                 h = b->mUnk_16;
                 j = 0;
                 i = b->mUnk_08;
@@ -162,15 +159,9 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
                 } else {
                     MIi_CpuClear16(0, data_02096bbc, 24);
                 }
-                if (m == 0) {
-                    o = h;
-                } else {
-                    o = l;
-                    l = h;
-                }
+                ((Unk0206f558P *) &data_02096b98)->mUnk_40 = m == 0 ? h : l;
+                ((Unk0206f558P *) &data_02096b98)->mUnk_42 = m == 0 ? l : h;
                 n = (Unk0206f558P *) (&data_02096b98);
-                n->mUnk_40 = o;
-                n->mUnk_42 = l;
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
                     if (p->mUnk_0cc[d] != 0) {

@@ -15,13 +15,37 @@ extern s32 (*data_02085344)(void);
 
 // non-matching: each test branches directly (beq, bne, bcs after the cmp), not through moveq r0, #1, movne r0, #1, moveq r0, #0 and cmp r0, #0
 // before the branch; size 0xd8 vs 0x158
+static inline BOOL func_02057520_inline1(NNSiFndArchiveHeader *a, u32 s) {
+    if (a != 0 && a->mSignature == s) {
+        return 1;
+    }
+    return 0;
+}
+static inline BOOL func_02057520_inline2(NNSiFndArchiveHeader *a, u32 s) {
+    if (a != 0 && a->mVersion >= s) {
+        return 1;
+    }
+    return 0;
+}
+static inline BOOL func_02057520_inline3(NNSiFndArchiveHeader *a, u32 s, u32 v) {
+    BOOL r;
+    if (a != 0) {
+        r = func_02057520_inline1(a, s) ? 1 : 0;
+        if (r) {
+            r = func_02057520_inline2(a, v) ? 1 : 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
 u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     u32 c;
     Unk02057268B *d;
 
-    if (a != 0 && ((a != 0 && a->mSignature == 0x4e465452) ? 1 : 0) != 0 && ((a != 0 && a->mVersion >= 0x100) ? 1 : 0) != 0) {
+    if (func_02057520_inline3(a, 0x4e465452, 0x100)) {
         c = 0;
-    } else if (a != 0 && ((a != 0 && a->mSignature == 0x4e465452) ? 1 : 0) != 0 && ((a != 0 && a->mVersion >= 1) ? 1 : 0) != 0) {
+    } else if (func_02057520_inline3(a, 0x4e465452, 1)) {
         c = 1;
     } else {
         func_020045ec();
@@ -84,13 +108,8 @@ void func_02057430(NNSiFndArchiveHeader *a) {
     } while (d < a->mDataBlocks);
 }
 
-// non-matching: ldrh r2, [r0, #4] and ldr r3, [pc, #196], not ldrh r3, [r0, #4] and ldr r2, [pc, #188]; ldrh ip, [r0, #12] and add r2, r0, #14,
-// not ldrh r3, [r0, #12], add r0, r0, #12 and add r0, r0, #2; ends with lsl r0, r3, #16 and lsr r0, r0, #16, not mov r0, r2; size 0xdc vs 0xd4
 u16 func_0205735c(Unk02057268D *a, u32 b) {
-    u32 c;
-    u16 *d;
-    u16 *e;
-    u16 *f;
+    u16 c;
 
     c = 0xffff;
     switch (a->mUnk_04) {
@@ -100,21 +119,27 @@ u16 func_0205735c(Unk02057268D *a, u32 b) {
     case 1:
         c = *(u16 *) ((u8 *) a + (b - a->mUnk_00) * 2 + 12);
         break;
-    case 2:
-        d = (u16 *) ((u8 *) a + 14);
-        e = d + (a->mUnk_0c - 1) * 2;
+    case 2: {
+        Unk0205735cB *q;
+        Unk0205735cA *d;
+        Unk0205735cA *e;
+        Unk0205735cA *f;
+        q = (Unk0205735cB *) ((u8 *) a + 12);
+        d = q->mUnk_02;
+        e = &q->mUnk_02[q->mUnk_00 - 1];
         while (d <= e) {
-            f = d + (e - d) / 4 / 2 * 2;
-            if (f[0] < b) {
-                d = f + 2;
-            } else if (b < f[0]) {
-                e = f - 2;
+            f = d + (e - d) / 2;
+            if (f->mUnk_00 < b) {
+                d = f + 1;
+            } else if (b < f->mUnk_00) {
+                e = f - 1;
             } else {
-                c = f[1];
+                c = f->mUnk_02;
                 break;
             }
         }
         break;
+    }
     }
     return c;
 }
@@ -186,7 +211,7 @@ void func_020571c4(u32 a, u32 b) {
 u32 func_0205708c(u32 a, u32 b, u32 c) {
     u32 d;
     u32 e;
-    u32 f;
+    s32 f;
     u32 g;
     u32 h;
     u32 i;
@@ -221,7 +246,9 @@ u32 func_0205708c(u32 a, u32 b, u32 c) {
         }
     } else {
         e = data_0208fea0.mUnk_04;
-        if (e >= a) {
+        if (!(e >= a)) {
+            h = 0;
+        } else {
             i = e - a;
             if (b != 0) {
                 g = i & 7;
@@ -240,8 +267,6 @@ u32 func_0205708c(u32 a, u32 b, u32 c) {
             } else {
                 h = 0;
             }
-        } else {
-            h = 0;
         }
     }
     if (h != 0) {
@@ -318,19 +343,76 @@ void func_02056ec4(void) {
 // non-matching: lsr r8, r7, #1, not lsr lr, r7, #1; ldr r4, [r5, #4] before ldr lr, [r5], not ldr r9, [r5, #4] before ldr r4, [r5]; and r4, r4, #255 @ 0xff after them
 // (also and r0, lr, #255 and and r0, r0, #255), not present; add r3, r2, r0 with and r0, r0, r3, lsr #3, not add r8, r3, r2 with and r0, r0, r8, lsr #3;
 // no cmp r0, #0 with moveq r0, #0 and popeq before the final ldr r0, [pc, #36]; size 0x184 vs 0x188
-u32 func_02056d3c(u32 a, u32 b) {
-    u32 d;
-    u32 c;
+static inline BOOL func_02056d3c_inline(u32 *i, u32 c, u32 d) {
     s32 e;
-    Unk02056c7cA *f;
-    Unk02056c7cA *g;
+    u32 a;
+    volatile Unk02056c7cA *f;
+    volatile Unk02056c7cA *g;
+
+    for (e = 0; e < 2; e++) {
+        f = data_02085348[e];
+        if (f->mUnk_08 == 0) {
+            continue;
+        }
+        if (f->mUnk_04 - f->mUnk_00 < c) {
+            continue;
+        }
+        switch (f->mUnk_10) {
+            case 0:
+                g = &data_02085364[1];
+                break;
+
+            case 3:
+                g = &data_02085364[2];
+                break;
+
+            default:
+                g = 0;
+                break;
+        }
+
+        if (g->mUnk_08 == 0) {
+            continue;
+        }
+        if (g->mUnk_04 - g->mUnk_00 < d) {
+            continue;
+        }
+        a = f->mUnk_00;
+        f->mUnk_00 = a + c;
+        g->mUnk_00 += d;
+        *i = a + f->mUnk_14;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static inline BOOL func_02056d3c_inline2(u32 *i, u32 c) {
+    s32 e;
+    volatile Unk02056c7cA *f;
+
+    for (e = 0; e < 5; e++) {
+        f = data_02085350[e];
+        if (f->mUnk_08 == 0) {
+            continue;
+        }
+        if (f->mUnk_04 - f->mUnk_00 < c) {
+            continue;
+        }
+        f->mUnk_04 -= c;
+        *i = f->mUnk_04 + f->mUnk_14;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+u32 func_02056d3c(u32 a, u32 b) {
     u32 i;
-    u32 h;
-    u32 j;
+    u32 c;
+
     if (a == 0) {
         c = 16;
     } else {
-        j = 15;
+        u32 j = 15;
         j += a;
         c = j & ~15;
     }
@@ -338,66 +420,14 @@ u32 func_02056d3c(u32 a, u32 b) {
         return 0;
     }
     if (b != 0) {
-        d = c >> 1;
-        for (e = 0; e < 2; e++) {
-            f = data_02085348[e];
-            if (f->mUnk_08 == 0) {
-                continue;
-            }
-            if ((u8) f->mUnk_04 - f->mUnk_00 < c) {
-                continue;
-            }
-            switch (f->mUnk_10) {
-                case 0:
-                    g = &data_02085364[1];
-                    break;
-
-                case 3:
-                    g = &data_02085364[2];
-                    break;
-
-                default:
-                    g = 0;
-                    break;
-            }
-
-            if (g->mUnk_08 == 0) {
-                continue;
-            }
-            i = g->mUnk_00;
-            if (g->mUnk_04 - i < d) {
-                continue;
-            }
-            a = f->mUnk_00;
-            a = a;
-            a = (u8) a;
-            a = (u8) a;
-            f->mUnk_00 = a + c;
-            g->mUnk_00 += d;
-            i = a + f->mUnk_14;
-            goto done;
-        }
-
-        return 0;
+        a = func_02056d3c_inline(&i, c, c >> 1);
     } else {
-        for (e = 0; e < 5; e++) {
-            f = data_02085350[e];
-            if (f->mUnk_08 == 0) {
-                continue;
-            }
-            if (f->mUnk_04 - f->mUnk_00 < c) {
-                continue;
-            }
-            h = *((volatile u32 *) (&f->mUnk_04));
-            f->mUnk_04 = (u8) h - c;
-            i = f->mUnk_04 + f->mUnk_14;
-            goto done;
-        }
-
-        return 0;
+        a = func_02056d3c_inline2(&i, c);
     }
-done:
-    return i >> 3 & 0xffff | c >> 4 << 16 | b << 31;
+    if (a) {
+        return i >> 3 & 0xffff | c >> 4 << 16 | b << 31;
+    }
+    return 0;
 }
 
 s32 func_02056d34(void) {

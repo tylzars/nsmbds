@@ -155,25 +155,26 @@ void UnkStruct_0215fe4c::func_ov054_0215f794() {
     func_ov054_0215fa4c(0);
 }
 
-// non-matching: size: this in r5, v1 in r4, v2 in r6 vs r6, r5, r4; no mov r4, #0 before the ands at +0x44; mov r6, #1
-// and mov r6, #0 with a b between them vs mov r4, #1 before the bne and moveq r4, #0 after the cmp; size 0x150 vs 0x148
 void UnkStruct_0215fe4c::func_ov054_0215f7e4() {
     if (!func_ov054_0215f7e4_inline(func_020205ec())) {
         s32 v1 = func_02020114((s8) data_02085a7c);
         s32 v2 = 0;
-        if ((data_ov000_020ca8c0 & 3) != 0) {
-            if ((func_020205ec())->mUnk_7ac != 3) {
-                v2 = 1;
-            }
+        if ((data_ov000_020ca8c0 & 3) == 0 || (func_020205ec())->mUnk_7ac == 3) {
+        } else {
+            v2 = 1;
         }
         BOOL v3 = func_0202013c((s8) data_02085a7c) == 0;
-        v2 = v2 || v3;
+        BOOL v4 = TRUE;
+        if (v2 == 0 && v3 == 0) {
+            v4 = FALSE;
+        }
+        v2 = v4;
         if (mUnk_82 < v1) {
             s32 v5 = 5;
             if (v2 != 0) {
                 v5 = 15;
             }
-            mUnk_82 = mUnk_82 + v5;
+            mUnk_82 += v5;
             if (mUnk_82 > v1) {
                 mUnk_82 = v1;
             }

@@ -91,25 +91,16 @@ s32 UnkStruct_0213473c::func_v9() {
     return 1;
 }
 
-// non-matching: order: `mov r0, #0` with `str r0, [sp, #60]`, `[sp, #64]` and `[sp, #68]` before `add r0, sp, #60`, and
-// `ldr r2, [pc, #92]` after the stores, not `ldr r2, [pc, #96]` and `add r0, sp, #60` first with `mov r1, #0` and `str
-// r1, [r0]`, `[r0, #4]`, `[r0, #8]`; the same at [sp, #72]; 12 words differ
 void UnkStruct_0213473c::func_ov015_0212fea8() {
     MtxFx43 m;
     mUnk_3f4.func_0201972c(5, &m);
     Vec3 a = data_ov015_02134500;
     MTX_MultVec43(&a, &m, (Vec3 *) &mUnk_628.x);
     mUnk_3f4.func_0201972c(3, &m);
-    Vec3 b;
-    b.x = 0;
-    b.y = 0;
-    b.z = 0;
+    Vec3 b = {0, 0, 0};
     MTX_MultVec43(&b, &m, (Vec3 *) &mUnk_638.x);
     mUnk_3f4.func_0201972c(7, &m);
-    Vec3 c;
-    c.x = 0;
-    c.y = 0;
-    c.z = 0;
+    Vec3 c = {0, 0, 0};
     MTX_MultVec43(&c, &m, (Vec3 *) &mUnk_648.x);
 }
 

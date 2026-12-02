@@ -417,9 +417,14 @@ void UnkStruct_02039208::func_ov129_0210a138(UnkStruct_02039208 *b, s32 c) {
     }
 }
 
-// non-matching: frame: q stored at [sp, #192] vs [sp, #288]; the stores of v5, v6, v7 at [sp, #204], [sp, #220], [sp,
-// #236] vs [sp, #192], [sp, #208], [sp, #224]; the three func_02045b24 results at [sp, #252], [sp, #268], [sp, #284] vs
-// [sp, #240], [sp, #256], [sp, #272]; 43 words differ (first +0x110)
+static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
+    s32 q[3];
+    q[0] = a;
+    q[1] = b;
+    q[2] = c;
+    func_01ff8f20(0x1b, q, 3);
+}
+
 void UnkStruct_0210a80c::func_ov129_0210a1ac() {
     s32 a;
     s32 b;
@@ -454,11 +459,7 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
     b = 1;
     func_01ff8f20(0x10, &b, 1);
     func_01ff8f20(0x17, &v4, 12);
-    s32 q[3];
-    q[0] = 0x100000;
-    q[1] = 0x100000;
-    q[2] = 0x100000;
-    func_01ff8f20(0x1b, q, 3);
+    func_ov129_0210a1ac_inline1(0x100000, 0x100000, 0x100000);
     c = 3;
     func_01ff8f20(0x10, &c, 1);
     func_01ff8f20(0x15, NULL, 0);

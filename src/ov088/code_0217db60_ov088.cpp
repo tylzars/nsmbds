@@ -427,8 +427,7 @@ void UnkStruct_021821b4::func_ov088_0217eee8() {
     UnkStruct_020030e8 *v3 = v2 + 4;
     do {
         s32 v4 = (u16) v1 >> 4;
-        v2->mUnk_58.mUnk_04 = data_02080304[v4 * 2 + 1] * 0x60;
-        v2->mUnk_58.mUnk_08 = data_02080304[v4 * 2] * 0x60;
+        v2->mUnk_58 = UnkStruct_020391e8(data_02080304[v4 * 2 + 1] * 0x60, data_02080304[v4 * 2] * 0x60);
         v1 += 0x4000;
         v2++;
     } while (v2 < v3);

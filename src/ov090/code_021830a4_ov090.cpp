@@ -14,12 +14,12 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 void UnkStruct_02185244::func_ov090_021830a4() {
     s32 v1 = mUnk_6f4;
     UnkStruct_020030e8 *v2 = mUnk_3f4;
-    s32 v3 = (v1 >> 1) + 0xe000;
+    s32 v3 = (v1 >> 1);
+    v3 += 0xe000;
     s32 v4 = -v3;
     v2->func_0201bbe4(v4, v3);
-    v2[1].mUnk_58.mUnk_04 = (v1 >> 1) + 0xe000;
-    v2[1].mUnk_58.mUnk_08 = mUnk_704;
     v2[2].mUnk_58.mUnk_04 = v4;
+    v2[1].mUnk_58 = UnkStruct_020391e8((v1 >> 1) + 0xe000, mUnk_704);
     v2[2].mUnk_58.mUnk_08 = mUnk_704;
 }
 

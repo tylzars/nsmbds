@@ -265,7 +265,7 @@ void UnkStruct_020d2264::func_ov008_020d3e7c() {
                 func_02022b64(0, &mUnk_1f24[mUnk_2214]);
                 func_02022b64(1, &mUnk_1f24[mUnk_2214]);
                 func_ov008_020cdcf8();
-                ((u8 *) this + mUnk_2214)[0x22c9] = 0;
+                mUnk_22c9[mUnk_2214] = 0;
                 for (s32 a = 0; a < 2; a++) {
                     mUnk_2258[a].mUnk_00 = 0;
                     mUnk_2258[a].mUnk_04 = 0;

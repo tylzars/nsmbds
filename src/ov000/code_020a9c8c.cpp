@@ -351,8 +351,8 @@ u32 UnkStruct_020a6c28::func_ov000_020aa6e0(Unk020abcfcB *a, u32 b) {
         v2 = p;
     }
     t = a->mUnk_0c;
-    r = 0;
     n1 = 0;
+    r = 0;
     n2 = 0;
     for (i = v1; i < v2; i += 0x10000) {
         r |= func_ov000_020aa3c4(i, t, b);
@@ -491,10 +491,20 @@ u32 UnkStruct_020a6c28::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
 }
 
 static inline BOOL func_ov000_020aa11c_inline(u32 v, u32 c) {
-    return (v & 0x100000) && (c & 0x2000000) && (!(v & 0x100) || (c & 0x8000000));
+    if (!(v & 0x100000)) {
+        return FALSE;
+    }
+    if (!(c & 0x2000000)) {
+        return FALSE;
+    }
+    if ((v & 0x100) && !(c & 0x8000000)) {
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // non-matching: the four `ands` tests before the `cmp r0, #0` branch to `mov r0, #1` / `mov r0, #0`, not `moveq r0, #0` after each `ands`; size 0x2a4 vs 0x2a8
+
 u32 UnkStruct_020a6c28::func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
     u32 r;
     u16 v1;

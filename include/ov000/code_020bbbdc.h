@@ -125,6 +125,7 @@ struct Unk020bbbdcA {
     void func_ov000_020adb50(s32 b);
     void func_ov000_020adc74(Unk020bbbdcD *b, u16 c);
     void func_ov000_020ae454(s32 b);
+    BOOL func_ov000_020ae5c4();
     void func_ov000_020ae534();
     void func_ov000_020ae700();
     void func_ov000_020aea4c(s32 b);
@@ -263,9 +264,6 @@ extern u8 data_ov000_020caccc[];
 extern u8 data_ov000_020cacb4[];
 extern volatile u16 data_ov000_020cad00[];
 extern u8 data_ov000_020cac94;
-extern s32 data_ov000_020caedc[][4];
-extern s32 data_ov000_020caee0[][4];
-extern s32 data_ov000_020caee4[][4];
 extern u8 data_ov000_020caca4[];
 extern u8 data_02085a5c;
 extern u8 data_ov000_020cace0[];

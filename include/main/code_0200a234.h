@@ -151,6 +151,11 @@ public:
     }
     virtual ~UnkStruct_02039208() {
     }
+    void func_ov010_02105640_inline(s32 a, s32 b, s32 c) {
+        x = a;
+        y = b;
+        z = c;
+    }
     void func_ov000_020a0aac_inline(const Vec3 &b) {
         VEC_Add(this, (Vec3 *) &b, this);
     }

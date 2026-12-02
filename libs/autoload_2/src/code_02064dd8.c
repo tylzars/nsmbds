@@ -65,29 +65,29 @@ extern u8 data_00000600[];
 // k in r5, not ip; size 0x164 vs 0x15c
 void func_020652ec(void) {
     s32 k;
-    u8 *e;
     u8 *t;
+    u8 *e;
 
     if (data_020942b0 == 0) {
-        k = (s32) data_00000000;
-        data_02094384.mUnk_70 = 16;
-        data_020942b4.mUnk_08 = &data_02094384;
-        data_020942b4.mUnk_04 = &data_02094384;
-        data_02094384.mUnk_6c = 0;
         data_02094384.mUnk_64 = 1;
-        data_02094384.mUnk_68 = 0;
+        data_02094384.mUnk_70 = 16;
+        k = (s32) data_00000000;
+        data_020942b4.mUnk_08 = &data_02094384;
         data_02094384.mUnk_74 = 0;
+        data_02094384.mUnk_6c = 0;
+        data_020942b4.mUnk_04 = &data_02094384;
+        data_02094384.mUnk_68 = 0;
         if (k <= 0) {
             e = (u8 *) 0x027e0840 - k;
         } else {
             e = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - k;
         }
         data_020942ac = &data_020942b8;
-        data_020942b0 = 1;
         t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
-        data_02094384.mUnk_94 = t;
         data_02094384.mUnk_90 = e;
+        data_02094384.mUnk_94 = t;
         data_02094384.mUnk_98 = 0;
+        data_020942b0 = 1;
         *(u32 *) (t - 4) = 0xfddb597d;
         *(u32 *) data_02094384.mUnk_90 = 0x7bf9dd5b;
         data_02094384.mUnk_a0 = 0;

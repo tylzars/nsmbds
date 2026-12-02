@@ -27,9 +27,10 @@ void UnkStruct_020c2008::func_ov128_020bffdc() {
     mUnk_84.mUnk_60 = data_0208b6e8;
 }
 
-// non-matching: ldr r0, [r4, #108] (b) is before ldr ip, [r4, #44], not after ldr r2, [r4, #36]; 4 words differ (first
-// +0xb0)
 void UnkStruct_020c2008::func_ov128_020c002c() {
+    s32 c;
+    s32 d;
+    s32 e;
     mUnk_30.x = mUnk_20.x;
     mUnk_30.y = mUnk_20.y;
     mUnk_30.z = mUnk_20.z;
@@ -37,12 +38,18 @@ void UnkStruct_020c2008::func_ov128_020c002c() {
         (this->*mUnk_7c)();
     }
     func_ov128_020c014c();
-    if (mUnk_40.y > (s32) (((s64) mUnk_54 * 2891 + 0x800) >> 12)) {
+    if (mUnk_40.y > (s32) ((s64) mUnk_54 * 2891 + 0x800 >> 12)) {
+        c = mUnk_20.z;
         if (mUnk_84.mUnk_a0 == func_0205a70c(data_ov128_02104cf4.mUnk_04, 0)) {
+            c = mUnk_20.z;
+            c = (u32) c;
+            d = mUnk_20.y;
+            e = mUnk_20.x;
+            c = mUnk_20.z;
             u32 b = mUnk_6c;
             {
-                UnkStruct_02039208 a(mUnk_20.x, mUnk_20.y, mUnk_20.z);
-                b = func_02022890(b, 8, a, NULL, NULL, NULL, NULL);
+                UnkStruct_02039208 a(e, d, c);
+                b = func_02022890(b, 8, a, 0, 0, 0, 0);
             }
             mUnk_6c = b;
         }
@@ -286,8 +293,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     s32 a = mUnk_14;
     s32 b = mUnk_18;
     s16 c[3];
-    UnkStruct_02039208 *p = &mUnk_04;
-    UnkStruct_02039208 d(p->x, p->y, p->z);
+    UnkStruct_02039208 d((&mUnk_04)->x, (&mUnk_04)->y, (&mUnk_04)->z);
     if (a < 0) {
         a = -a;
     }

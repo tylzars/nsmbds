@@ -1,11 +1,9 @@
 #include "ov128/code_020c5bcc_ov128.h"
 
-// non-matching: a in r5 and b in lr, not r6 and r5; ldr r1, [r5, #4] at +0x24 comes before the [#8] load, not after ldr
-// ip, [r6, #8]; push {r4, r5, lr} and sub sp, sp, #12, not push {r4, r5, r6, lr} and sub sp, sp, #16; 18 words differ
 BOOL UnkStruct_020c8224::func_ov128_020c5bcc(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
     mUnk_25ed = 0;
     mUnk_25ec = 1;
-    mUnk_25d8 = *a;
+    mUnk_25d8.func_ov000_020a8de8_inline(a->mUnk_04, a->mUnk_08);
     func_ov127_02099044(a->mUnk_04, a->mUnk_08, b->mUnk_04, b->mUnk_08, mUnk_36e8, 1);
     mUnk_25ec = 0;
     return mUnk_25ed;

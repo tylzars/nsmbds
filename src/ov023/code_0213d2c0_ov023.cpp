@@ -64,7 +64,6 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
         }
         for (i = 0; i < mUnk_ff9; i++) {
             mUnk_1095[i] = mUnk_1095[i] + 1;
-            s32 c = mUnk_904[i].x;
             s32 d;
             s32 e;
             if (mUnk_1095[i] & 16) {
@@ -74,7 +73,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
                 d = 0x400;
                 e = 0x2a0;
             }
-            mUnk_904[i].x = c + d;
+            mUnk_904[i].x = mUnk_904[i].x + d;
             if (!(mUnk_ff0 & (1 << i))) {
                 mUnk_109e[i] = mUnk_109e[i] + e;
             }
@@ -84,9 +83,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
                 UnkStruct_02039208 v2(mUnk_cc);
                 mUnk_5c = func_02045bdc(
                     &mUnk_5c, (Vec3 *) &mUnk_904[i].x);
-                mUnk_cc.x = mUnk_ffc[i].mUnk_04;
-                mUnk_cc.y = mUnk_ffc[i].mUnk_08;
-                mUnk_cc.z = 0;
+                mUnk_cc.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
                 func_ov000_020a0a70();
                 func_ov000_020a08a4();
                 if (!(mUnk_ff0 & (1 << i))) {
@@ -359,27 +356,37 @@ void UnkStruct_0213ed58::func_ov023_0213e490() {
     } while (p < q);
 }
 
-// non-matching: no sub sp, sp, #16 at entry and no add sp, sp, #16 before the pop, with push {r4, lr} not push {r4, r5,
-// r6, lr}; mla ip, lr, r2, r0 with [ip, #2128] offsets, not add lr, r0, r2 and mla r4, ip, r2, lr; size 0xb4 vs 0xc8
 void UnkStruct_0213ed58::func_ov023_0213e4c4() {
+    UnkStruct_02039208 v;
+    UnkStruct_020030d8 *w = mUnk_84c;
     s32 a = mUnk_b4e;
+    UnkStruct_020030d8 *g;
     mUnk_b4e = a + 1;
-    mUnk_84c[a & 63].mUnk_04 = mUnk_5c.x;
-    mUnk_84c[a & 63].mUnk_08 = mUnk_5c.y;
+    g = &w[a & 63];
+    v = mUnk_5c;
+    g->mUnk_04 = v.x;
+    g->mUnk_08 = v.y;
     UnkStruct_020030d8 *p = mUnk_81c;
     UnkStruct_020030d8 *q = p + 4;
     do {
         a -= 8;
-        p->mUnk_04 = mUnk_84c[a & 63].mUnk_04;
-        p->mUnk_08 = mUnk_84c[a & 63].mUnk_08;
+        g = &mUnk_84c[a & 63];
+        p->mUnk_04 = g->mUnk_04;
+        p->mUnk_08 = g->mUnk_08;
         p++;
     } while (p < q);
+    UnkStruct_020030d8 *t = mUnk_81c;
     UnkStruct_020a4820 *r = mUnk_55c;
     UnkStruct_020a4820 *s = r + 4;
-    UnkStruct_020030d8 *t = mUnk_81c;
     do {
-        r->mUnk_14.mUnk_00 = t->mUnk_04 - mUnk_5c.x;
-        r->mUnk_14.mUnk_04 = t->mUnk_08 - mUnk_5c.y + 0x4000;
+        s32 a1 = t->mUnk_04;
+        s32 b1 = t->mUnk_08;
+        s32 c1 = mUnk_5c.x;
+        s32 d1 = mUnk_5c.y;
+        a1 -= c1;
+        b1 -= d1;
+        r->mUnk_14.mUnk_00 = a1;
+        r->mUnk_14.mUnk_04 = b1 + 0x4000;
         r++;
         t++;
     } while (r < s);

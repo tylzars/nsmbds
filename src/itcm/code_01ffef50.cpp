@@ -88,8 +88,6 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     s32 p;
     s32 q;
     s32 r;
-    s32 s;
-    s32 t;
     s32 a;
 
     e = mUnk_18;
@@ -192,21 +190,21 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
                     d &= ~0x40000000;
                 }
                 if (func_ov000_020aabe4(j) != 0 && (d & 0xc0000000) == 0) {
-                    s = -(g & w);
-                    t = -f & -0x1000;
+                    b = -(g & w);
+                    c = -f & -0x1000;
                     if (mUnk_70.mUnk_08 != 0) {
                         r = mUnk_70.mUnk_08 - 0x1000;
                         if (r > -0x2000) {
                             r = -0x2000;
                         }
-                        if (s < r) {
-                            s = r;
+                        if (b < r) {
+                            b = r;
                         }
-                        if (s > 0) {
-                            s = 0;
+                        if (b > 0) {
+                            b = 0;
                         }
                     }
-                    mUnk_18->y = -(t + s);
+                    mUnk_18->y = -(c + b);
                 }
                 k |= 0x100;
             }

@@ -319,7 +319,7 @@ BOOL UnkStruct_ov010_02125228::func_v67() {
         } else {
             v2 = mUnk_4e0;
         }
-        s32 v3 = ((UnkStruct_020986e0 *) this)->func_ov000_02098798(0);
+        u8 v3 = ((UnkStruct_020986e0 *) this)->func_ov000_02098798(0);
         if (mUnk_4c0 == 0) {
             if (mUnk_4c4 != 0) {
                 v3 = 32;

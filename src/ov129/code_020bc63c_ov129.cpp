@@ -1,8 +1,5 @@
 #include "ov129/code_020bba38_ov129.h"
 
-// non-matching: order: after `subs r2, r1, #128` the C copies it with `mov r3, r2` and negates with `rsbmi r3, r2, #0`,
-// then `sub r1, r0, #56` into r1, not `rsbmi r2, r2, #0` in place and `sub r3, r0, #56` before `cmp r2, #72`; 46 words
-// differ (first +0x1c8)
 void UnkStruct_020bc97c::func_ov129_020bc63c() {
     if (mUnk_38 == 0) {
         return;
@@ -55,12 +52,14 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
             }
         }
     }
-    v3 = data_0208b4c8[v1].mUnk_02 - 128;
-    s32 v8 = data_0208b4c8[v1].mUnk_03 - 56;
-    if (v3 < 0) {
-        v3 = -v3;
+    s32 v8;
+    s32 v7 = data_0208b4c8[v1].mUnk_02;
+    v7 -= 128;
+    v8 = data_0208b4c8[v1].mUnk_03 - 56;
+    if (v7 < 0) {
+        v7 = -v7;
     }
-    if (v3 < 72) {
+    if (v7 < 72) {
         if (v8 < 0) {
             v8 = -v8;
         }
@@ -80,13 +79,13 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         return;
     }
     s32 v9 = data_0208b4c8[v1].mUnk_02 - 128;
+    s32 v10 = data_0208b4c8[v1].mUnk_03 - 93;
     if (v9 < 0) {
         v9 = -v9;
     }
     if (v9 >= 72) {
         return;
     }
-    s32 v10 = data_0208b4c8[v1].mUnk_03 - 93;
     if (v10 < 0) {
         v10 = -v10;
     }
@@ -94,8 +93,10 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         return;
     }
     func_v1(1);
-    UnkStruct_020391e8 v11 = func_v2();
-    func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mUnk_68, -1, 14);
+    {
+        UnkStruct_020391e8 v11 = func_v2();
+        func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mUnk_68, -1, 14);
+    }
     mUnk_6c = 90;
 }
 

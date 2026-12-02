@@ -55,9 +55,6 @@ void UnkStruct_02133a9c::func_ov016_021323d0() {
     func_020220d8(0x13, v, &w);
 }
 
-// non-matching: frame, order: `add r0, sp, #32` at +0x34 and `add r0, sp, #48` at +0x6c with `str r1, [sp, #60]` and `ldr r1, [sp,
-// #56]`, not `add r0, sp, #48` at +0x34 and `add r0, sp, #32` at +0x6c with `str r1, [sp, #44]` and `ldr r1, [sp,
-// #40]`; 36 words differ
 BOOL UnkStruct_02133a9c::func_ov016_02132454() {
     UnkStruct_021284e8 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
     UnkStruct_02039208 a;
@@ -70,10 +67,8 @@ BOOL UnkStruct_02133a9c::func_ov016_02132454() {
     b.x = t->x;
     b.y = t->y;
     b.z = t->z;
-    UnkStruct_02039208 d =
-        func_02045bdc(&a, (Vec3 *) &b.x);
     UnkStruct_02039208 c =
-        func_02045b90(&d, (Vec3 *) &mUnk_8fc.x);
+        func_02045b90(&func_02045bdc(&a, (Vec3 *) &b.x), (Vec3 *) &mUnk_8fc.x);
     c.z = 0;
     u8 r = func_ov000_0209acd4(this, &mUnk_5c);
     if (mUnk_2bd == r) {
@@ -352,7 +347,7 @@ void UnkStruct_02133a9c::func_v49() {
         UnkStruct_021284e8 *p = func_02020608(mUnk_97d);
         UnkStruct_02039208 v;
         UnkStruct_02039208 *t = &p->mUnk_5c;
-        s32 v1 = t->x;
+        const s32 v1 = t->x;
         s32 v2 = t->y;
         s32 v3 = t->z;
         v.x = v1;

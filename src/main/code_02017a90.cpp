@@ -1,5 +1,21 @@
 #include "main/code_02017a90.h"
 
+static inline void *func_02017a90_inline1() {
+    return (void *) 0x6400000;
+}
+
+static inline void *func_02017a90_inline2() {
+    return (void *) 0x6600000;
+}
+
+static inline void *func_02017a90_inline3(u32 a) {
+    return (u8 *) func_02017a90_inline1() + a;
+}
+
+static inline void *func_02017a90_inline4(u32 a) {
+    return (u8 *) func_02017a90_inline2() + a;
+}
+
 UnkStruct_02018160::UnkStruct_02018160() {
 }
 
@@ -61,7 +77,6 @@ void UnkStruct_02017768::func_02017ff8(s32 *a) {
     func_020179a0(a, 0xe34, 1);
 }
 
-// non-matching: the 0x6602000 and 0x6602e00 arguments of the two func_0201596c calls are `ldr r1, [pc, #368]` and `ldr r1, [pc, #200]`, not `mov r1, #106954752` followed by `add r1, r1, #8192` and `add r1, r1, #11776`; 85 words differ
 void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
     s32 v;
     s32 w;
@@ -70,7 +85,7 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
     mUnk_08 = data_0203c2bc;
     func_02017768();
     v = 0;
-    p = func_0201596c(func_02014a9c(), 0x6602000, 0x1c, 4, mUnk_04, &v);
+    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mUnk_04, &v);
     if (p != NULL) {
         func_020161d8(p, data_02026698, 4);
         p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
@@ -83,7 +98,7 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
         func_020175c0(data_02026698, 4, (Unk020148b4B *) mUnk_10, 0x100, (u16) b, 0);
     }
     w = 1;
-    p = func_0201596c(func_02014a9c(), 0x6602e00, 0x1c, 4, mUnk_04, &w);
+    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mUnk_04, &w);
     if (p != NULL) {
         func_020161d8(p, data_02026698, 4);
         p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
@@ -105,7 +120,6 @@ void UnkStruct_02017768::func_02017e14(s32 *a) {
     func_020179a0(a, 0xeb8, 0);
 }
 
-// non-matching: the two address arguments are each one `ldr r1, [pc, #272]` / `ldr r1, [pc, #156]`, not an ldr followed by `add r1, r1, #104857600`; size 0x17c vs 0x184
 void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
     UnkStruct_020148b4 *r;
     s32 v8;
@@ -116,7 +130,7 @@ void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
     func_02017768();
     r = func_02014a9c();
     v8 = 0x13;
-    p = func_0201596c(r, 0x6400000 + 0x1d700, 0x12, 2, mUnk_04, &v8);
+    p = func_0201596c(r, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mUnk_04, &v8);
     if (p != NULL) {
         func_020161d8(p, data_020266f8, 5);
         p->mUnk_152 = func_02017740(0x10, func_020161b0(p), 0);
@@ -125,7 +139,7 @@ void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
     }
     v12 = 0x14;
     func_02015874(r, 0, (UnkStruct_02016614 *) data_0208adcc);
-    p = func_0201596c(r, 0x6400000 + 0x1db80, 0x12, 2, mUnk_04, &v12);
+    p = func_0201596c(r, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mUnk_04, &v12);
     if (p != NULL) {
         func_020161d8(p, data_020266f8, 5);
         p->mUnk_152 = func_02017740(0x10, func_020161b0(p), 0);
@@ -138,13 +152,12 @@ void UnkStruct_02017768::func_02017c90(s32 a, s32 b, s32 c, s32 d) {
     mUnk_a4 = d;
 }
 
-// non-matching: this is in r6 and a in r7 (`mov r6, r0`, `mov r7, r1`), not r7 and r6; the address argument is `ldr r1, [pc, #132]`, not `mov r1, #106954752` followed by `add r1, r1, #12288`; 35 words differ
 void UnkStruct_02017768::func_02017bc4(s32 *a, s32 b, s32 c) {
     Unk02015258 *p;
 
     mUnk_08 = data_0203c2cc;
     func_02017768();
-    p = func_0201596c(func_02014a9c(), 0x6603000, 0x20, 4, mUnk_04, a);
+    p = func_0201596c(func_02014a9c(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mUnk_04, a);
     if (p != NULL) {
         func_020161d8(p, data_020266c8, 4);
         p->mUnk_152 = func_02017740(0x20, func_020161b0(p), 0);
@@ -165,7 +178,6 @@ void UnkStruct_02017768::func_02017b94() {
     func_02017a90();
 }
 
-// non-matching: `ldr r1, [pc, #96]` comes after `str r0, [sp, #4]`, not before `mov r2, #2` as `ldr r1, [pc, #108]` followed by `add r1, r1, #104857600`; size 0x100 vs 0x104
 void UnkStruct_02017768::func_02017a90() {
     if (mUnk_a8 < 0) {
         return;
@@ -183,7 +195,7 @@ void UnkStruct_02017768::func_02017a90() {
     UnkStruct_02018160 v;
     v.func_02018170(s);
     UnkStruct_020148b4 *r = func_02014a9c();
-    Unk02015258 *p = func_020158e4(r, 0x6400000 + 0x1c600, 2, 2, &v, func_02014ab4());
+    Unk02015258 *p = func_020158e4(r, (u32) func_02017a90_inline3(0x1c600), 2, 2, &v, func_02014ab4());
     if (p != NULL) {
         func_020161d8(p, data_0202668c, 1);
         p->mUnk_14c[0] = 0xd;

@@ -214,8 +214,6 @@ void UnkStruct_0218ba40::func_ov109_0218a03c() {
     mUnk_3f8[0].mUnk_08 = v4.y;
 }
 
-// non-matching: regs: in the second loop v1 + 1 in r1 and i in r2 vs v1 + 1 in r2 and i in r1; 6 words differ (first
-// +0xa4)
 void UnkStruct_0218ba40::func_ov109_0218a0d8() {
     s32 i;
     s32 v1 = mUnk_3f4;
@@ -234,7 +232,7 @@ void UnkStruct_0218ba40::func_ov109_0218a0d8() {
     } else {
         UnkStruct_02039208 *v5 = &mUnk_4a0[1].mUnk_000;
         UnkStruct_02039208 v3 = *v5;
-        for (i = 0; i < v1 + 1; i++) {
+        for (i = 0; i < (s32) v1 + 1; i++) {
             mUnk_3f8[i].mUnk_04 = v3.x;
             mUnk_3f8[i].mUnk_08 = v3.y;
             v3.x += 0x10000;
@@ -249,23 +247,21 @@ void UnkStruct_0218ba40::func_ov109_0218a1e0() {
     Unk020fa730A *v1 = func_ov010_020fa77c((mUnk_08 >> 4) & 0xf);
     Unk02189c28A *v2 = (Unk02189c28A *) data_0208b168[11] + v1->mUnk_02;
     s32 v3 = (mUnk_08 >> 16) & 0xff;
-    s32 v5;
     s32 v4;
     s32 v12 = v2[v3].mUnk_02;
     v4 = (v2[v3].mUnk_00 << 12) & 0xffff0000;
-    v5 = (-v12 << 12) & 0xffff0000;
     UnkStruct_02039208 v6;
     UnkStruct_02039208 v7;
     UnkStruct_02039208 v8;
-    s32 v11 = mUnk_5c.z;
     v6.x = v4;
-    v6.y = v5;
+    v6.y = (-v12 << 12) & 0xffff0000;
+    s32 v11 = mUnk_5c.z;
     v6.z = v11;
     v7.x = v4 + ((mUnk_3f4 + 1) << 16);
-    v7.y = v5;
+    v7.y = (-v12 << 12) & 0xffff0000;
     v7.z = v11;
     v8.x = v4;
-    v8.y = v5;
+    v8.y = (-v12 << 12) & 0xffff0000;
     v8.z = v11;
     s32 v9 = mUnk_3f4 + 2;
     s32 v10 = mUnk_404;

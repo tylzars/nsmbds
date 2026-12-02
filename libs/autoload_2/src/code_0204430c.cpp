@@ -318,22 +318,15 @@ void func_020445e0(void) {
     }
 }
 
-// non-matching: push {r4-r9, lr} and sub sp, sp, #36 at entry, not push {r4-r9, sl, lr} and sub sp, sp, #32;
-// each ldrh/strh pair of the *a copy is ldrh r1 then strh r1, not ldrh r2, ldrh r1, strh r2; the loop starts mov lr, #0 and mov r5, lr, not mov r5, #0 and
-// mov r6, r5, and copies with ldrh r9, [r6], not ldrh sl, [ip, r8]; size 0x194 vs 0x19c
 void func_02044444(Unk02044444 *a) {
     Unk02044444 b[4];
-    Unk02044444 *c;
     s32 d;
     s32 e;
     s32 f;
     u32 g;
 
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
-        a->mUnk_00 = data_02080224.mUnk_00;
-        a->mUnk_02 = data_02080224.mUnk_02;
-        a->mUnk_04 = data_02080224.mUnk_04;
-        a->mUnk_06 = data_02080224.mUnk_06;
+        *(Unk02044444A *) a = *(Unk02044444A *) &data_02080224;
         return;
     }
     g = func_0206be58();
@@ -343,17 +336,16 @@ void func_02044444(Unk02044444 *a) {
         if (f < 0) {
             f += 9;
         }
-        c = &data_0208b6a0[f];
-        if (c->mUnk_04 != 0) {
+        if (((Unk02044444A *) data_0208b6a0)[f].mUnk_00[2] != 0) {
             e = 1;
         }
-        if (c->mUnk_06 != 0) {
+        if (((const Unk02044444A *) data_0208b6a0)[f].mUnk_00[3] != 0) {
             b[d].mUnk_04 = 0;
         } else {
-            b[d].mUnk_00 = c->mUnk_00;
-            b[d].mUnk_02 = c->mUnk_02;
-            b[d].mUnk_04 = c->mUnk_04;
-            b[d].mUnk_06 = c->mUnk_06;
+            ((Unk02044444A *) b)[d].mUnk_00[0] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[0];
+            ((Unk02044444A *) b)[d].mUnk_00[1] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[1];
+            ((Unk02044444A *) b)[d].mUnk_00[2] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[2];
+            ((Unk02044444A *) b)[d].mUnk_00[3] = ((Unk02044444A *) data_0208b6a0)[f].mUnk_00[3];
         }
     }
     if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {
@@ -366,10 +358,7 @@ void func_02044444(Unk02044444 *a) {
         data_0208b698.mUnk_02 = 255;
         data_0208b698.mUnk_06 = 0;
     }
-    a->mUnk_00 = data_0208b698.mUnk_00;
-    a->mUnk_02 = data_0208b698.mUnk_02;
-    a->mUnk_04 = data_0208b698.mUnk_04;
-    a->mUnk_06 = data_0208b698.mUnk_06;
+    *(Unk02044444A *) a = *(Unk02044444A *) &data_0208b698;
 }
 
 Unk0204430c *func_02044430(Unk0204430c *a) {

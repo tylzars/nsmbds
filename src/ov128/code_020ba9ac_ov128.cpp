@@ -96,14 +96,13 @@ void func_ov128_020bae54(s32 a) {
     func_ov128_020b8934(72, 12, a, 1, -1, 2, 10);
 }
 
-// non-matching: b in r4, not r5; no `mov r4, #244` after `mov r1, #12`; `rsb r1, r1, #244` instead of `sub r1, r4, r1`;
-// `sub sp, sp, #16`, not `sub sp, sp, #12`; size 0x7c vs 0x80
 void func_ov128_020baeb4(s32 a, s32 b) {
+    s32 x = 244;
     if (a >= data_ov128_020fb2a8[b]) {
         a = data_ov128_020fb2a8[b];
     }
-    func_ov128_020b8934(244, 12, a, 1, -1, 1, 10);
-    func_ov127_02099ea8(data_ov128_02100dec[4], 244 - (68 - ((6 - b) << 3)), 12, -1, -1);
+    func_ov128_020b8934(x, 12, a, 1, -1, 1, 10);
+    func_ov127_02099ea8(data_ov128_02100dec[4], x -= (68 - ((6 - b) << 3)), 12, -1, -1);
 }
 
 void func_ov128_020baf34(s32 a) {

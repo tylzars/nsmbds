@@ -88,9 +88,9 @@ public:
     void func_02019838(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
     NNSG3dResMatData *func_0201980c(u32 a);
     NNSG3dResMat *func_020197fc();
-    s32 func_020197e0(s32 a);
+    s32 func_020197e0(u8 *a);
     NNSG3dResDict *func_020197d4();
-    s32 func_020197bc(s32 a);
+    s32 func_020197bc(u8 *a);
     BOOL func_0201972c(s32 a, MtxFx43 *b);
     BOOL func_020196dc(s32 a, UnkStruct_02039208 *b);
     BOOL func_0201967c(s32 a);

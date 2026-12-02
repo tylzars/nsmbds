@@ -227,27 +227,26 @@ void Unk020af0cc::func_ov000_020afe68(u16 b, u16 c, u16 d) {
     }
 }
 
-// non-matching: each and with a shifted word (and r1, r9, r3, lsr #16 and and r0, fp, r0, lsr #16) is followed by lsl #16 and lsr #16 into r9,
-// not stored directly (and r9, r9, r2, lsr #16); size 0x12c vs 0x11c
 void func_ov000_020afd4c(Unk020af0cc *a, u16 b, u16 c) {
-    u32 m;
+    u16 m;
     u16 *p;
     u16 i;
     u16 r;
     u16 *q;
 
-    m = (data_02085aa4 << 4) >> 16;
+    m = data_02085aa4 >> 12;
     b &= m;
     p = (u16 *) data_ov000_020cad30;
     for (i = 0; i < 0x20; i++) {
         if (b < 0x2000) {
             q = data_ov000_020cafe0[func_ov000_020b0308(a, b, c)] + ((b & 0xf0) >> 4);
-            r = q[c & 0xf0];
+            r = *(u16 *) ((u8 *) q + (c & 0xf0) * 2);
             r = a->func_ov000_020aff70(r, b, c) << 2;
             MIi_CpuCopy16(p + r, a->func_ov000_020b02bc(b, c), 4);
             MIi_CpuCopy16(p + (u16) (r + 2), a->func_ov000_020b02bc(b, c + 8), 4);
         }
-        b = m & (u16) (b + 0x10);
+        b += 0x10;
+        b &= m;
     }
 }
 
@@ -591,12 +590,11 @@ void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
     }
     r = data_ov000_020cac6c;
     if (r < 0x40) {
-        u32 v5 = c & 0xfff0;
         Unk020af0ccA *v6 = p->mUnk_08bc;
         Unk020af0ccA *e2 = &v6[r];
 
-        v6[r].mUnk_00 = (s32) p->func_ov000_020b02bc(b, v5);
-        e2->mUnk_04 = (s32) p->func_ov000_020b02bc(b, v5 + 8);
+        v6[r].mUnk_00 = (s32) p->func_ov000_020b02bc(b, (c & 0xfff0));
+        e2->mUnk_04 = (s32) p->func_ov000_020b02bc(b, (c & 0xfff0) + 8);
         e2->mUnk_08 = f << 2;
         r++;
     }

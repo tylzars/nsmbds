@@ -436,9 +436,6 @@ BOOL UnkStruct_0213cf84::func_ov025_0213ddf0() {
     return TRUE;
 }
 
-// non-matching: after the func_ov000_02098814 call ldr r1, [sp, #116] then ldr r4, [sp, #120] and str r1, [sp, #72]
-// before str r4, [sp, #76], not ldr r4 then ldr r1 and str r1, [sp, #76] before str r4, [sp, #72]; ldr r2, [sp, #76]
-// after ldr r1, [sp, #72], not before it; 11 words differ (first +0x2d0)
 BOOL UnkStruct_0213cf84::func_ov025_0213df5c() {
     if (mUnk_d49 == 0) {
         mUnk_d49 = mUnk_d49 + 1;
@@ -498,9 +495,7 @@ BOOL UnkStruct_0213cf84::func_ov025_0213df5c() {
             v9.z = 0;
             v9 = func_ov000_02098814(v9);
             func_02045abc((UnkStruct_02039208 *) &v9, 0xc00);
-            mUnk_cc.x = v9.x;
-            mUnk_cc.y = v9.y;
-            mUnk_cc.z = 0;
+            mUnk_cc.func_ov010_02105640_inline(v9.x, v9.y, 0);
             func_ov000_020a0a70();
             UnkStruct_020391e8 v12;
             s32 v14 = v8.x - mUnk_5c.x;

@@ -220,19 +220,33 @@ void UnkStruct_020d53d0::func_ov129_020d6814() {
     }
 }
 
-// non-matching: regs, sched: v2 in r6, v4 in r5, v5 in lr, this in fp, not v2 in r5, v4 in lr, v5 in ip, this in r6; 87
-// words differ (first +0x8)
 s32 UnkStruct_020d53d0::func_ov129_020d6834() {
+    s32 v2;
+    s32 v3;
+    s32 k;
+    s32 v6;
+    s32 v4;
+    s32 v7;
+    s32 v8;
+    s32 v11;
+    s32 v13;
+    s32 v14;
+    s32 v15;
+    s32 v16;
+    s32 v5;
+    s16 j;
+    s32 v10;
+
     s16 v1[6] = {0, 0, 0, 0, 0, 0};
-    s32 v2 = 0;
-    s32 v4 = 6;
-    s32 v3 = 0;
-    s32 v5 = 6;
+    v2 = 0;
+    v4 = 6;
+    v3 = 0;
+    v5 = 6;
     for (s16 i = 0; i < 5; i++) {
         v1[this[i].mUnk_42]++;
     }
-    for (s16 j = 0; j < 6; j++) {
-        s32 v6 = v1[j];
+    for (j = 0; j < 6; j++) {
+        v6 = v1[j];
         if (v2 <= v6) {
             v3 = v2;
             v5 = v4;
@@ -245,12 +259,12 @@ s32 UnkStruct_020d53d0::func_ov129_020d6834() {
     }
     if (v2 == v3 && v2 > 1 && v3 > 1) {
         for (s32 i = 0; i < 5; i++) {
-            s32 v7 = this[i].mUnk_42;
+            v7 = this[i].mUnk_42;
             if (v4 == v7) {
                 break;
             }
             if (v5 == v7) {
-                s32 v8 = v5;
+                v8 = v5;
                 v5 = v4;
                 v4 = v8;
                 break;
@@ -258,13 +272,11 @@ s32 UnkStruct_020d53d0::func_ov129_020d6834() {
         }
     }
     Unk021155c4 v9 = data_ov129_021155c4;
-    for (s32 v10 = 4; v10 > 0; v10--) {
-        for (s32 k = 0; k < v10; k++) {
-            s32 v11 = v9.mUnk_00[k];
-            s32 v12 = v9.mUnk_00[k + 1];
-            s32 v13 = this[v11].mUnk_42;
-            s32 v14 = this[v12].mUnk_42;
-            s32 v15;
+    for (v10 = 4; v10 > 0; v10--) {
+        for (k = 0; k < v10; k++) {
+            v11 = v9.mUnk_00[k];
+            v13 = this[v11].mUnk_42;
+            v14 = this[v9.mUnk_00[k + 1]].mUnk_42;
             if (v13 == v4 && v2 > 1) {
                 v15 = -2;
             } else if (v13 == v5 && v3 > 1) {
@@ -272,7 +284,6 @@ s32 UnkStruct_020d53d0::func_ov129_020d6834() {
             } else {
                 v15 = 0;
             }
-            s32 v16;
             if (v14 == v4 && v2 > 1) {
                 v16 = -2;
             } else if (v14 == v5 && v3 > 1) {
@@ -281,14 +292,13 @@ s32 UnkStruct_020d53d0::func_ov129_020d6834() {
                 v16 = 0;
             }
             if (v15 > v16) {
-                v9.mUnk_00[k] = v12;
+                v9.mUnk_00[k] = v9.mUnk_00[k + 1];
                 v9.mUnk_00[k + 1] = v11;
             }
         }
     }
     for (s32 i = 0; i < 5; i++) {
-        s32 v17 = this[i].mUnk_42;
-        if ((v4 == v17 && v2 > 1) || (v5 == v17 && v3 > 1)) {
+        if ((v4 == this[i].mUnk_42 && v2 > 1) || (v5 == this[i].mUnk_42 && v3 > 1)) {
             this[i].mUnk_47 = 1;
         } else {
             this[i].mUnk_47 = 0;

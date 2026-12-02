@@ -42,8 +42,6 @@ void UnkStruct_020e67ec::func_ov008_020cefd4() {
     mUnk_87e = 1;
 }
 
-// non-matching: the (u8) func_020201b8(0) argument stored at [sp, #20] has lsl r0, r0, #24 and asr r0, r0, #24 around
-// the str; the and r0, r0, #255 comes before ldr r1, [sp, #60] instead of after it; size 0x24c vs 0x244
 void UnkStruct_020e67ec::func_ov008_020ced90() {
     s32 a;
     s32 b;

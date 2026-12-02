@@ -130,8 +130,6 @@ s32 UnkStruct_0213f93c::func_v15() {
     return FALSE;
 }
 
-// non-matching: mov r1, #0 at +0xa4, not mov r1, r3; mov ip, #176 and mov lr, #176 at +0xa8 and +0xac, not one mov ip,
-// #176; no ldr r6 and add r6, r4, r6 before the first mla; size 0x21c vs 0x210
 BOOL UnkStruct_0213f93c::func_ov024_0213ecc0() {
     s8 v1 = mUnk_1cc2;
     if (v1 == 0) {
@@ -139,7 +137,6 @@ BOOL UnkStruct_0213f93c::func_ov024_0213ecc0() {
         mUnk_484.func_02018c74(0, 0, 0x1000, 0);
     } else if (v1 != -1) {
         s32 v2;
-        u8 i = 0;
         if (mUnk_1cbe == 0) {
             v2 = 0xc0;
         } else {
@@ -150,22 +147,29 @@ BOOL UnkStruct_0213f93c::func_ov024_0213ecc0() {
         } else {
             mUnk_1cb8 = (s16) mUnk_1cb8 - v2;
         }
+        u8 i = 0;
         s32 v3 = 12;
         for (; i < mUnk_1cba; i++) {
             mUnk_4b4[i].mUnk_a0 = 0;
             s32 v5 = (mUnk_1cb8 >> 4) * 2;
             mUnk_1ab4[i].x = v3 * data_02080304[v5 + 1];
             mUnk_1ab4[i].y = v3 * data_02080304[v5];
-            mUnk_4b4[i].mUnk_14.mUnk_00 = mUnk_1ab4[i].x;
-            mUnk_4b4[i].mUnk_14.mUnk_04 = mUnk_1ab4[i].y + 0x8000;
+            s32 x = mUnk_1ab4[i].x;
+            s32 y = mUnk_1ab4[i].y + 0x8000;
+            mUnk_4b4[i].mUnk_14.mUnk_00 = x;
+            mUnk_4b4[i].mUnk_14.mUnk_04 = y;
             if (mUnk_1cbc == 1) {
                 mUnk_4b4[i + mUnk_1cba].mUnk_a0 = 0;
                 s32 v7 = (u16) (s16) ((s16) mUnk_1cb8 + 0x8000) >> 4;
                 v7 = v7 * 2;
                 mUnk_1ab4[i + mUnk_1cba].x = v3 * data_02080304[v7 + 1];
                 mUnk_1ab4[i + mUnk_1cba].y = v3 * data_02080304[v7];
-                mUnk_4b4[i + mUnk_1cba].mUnk_14.mUnk_00 = mUnk_1ab4[i + mUnk_1cba].x;
-                mUnk_4b4[i + mUnk_1cba].mUnk_14.mUnk_04 = mUnk_1ab4[i + mUnk_1cba].y + 0x8000;
+                s32 k = i + mUnk_1cba;
+                s32 x = mUnk_1ab4[k].x;
+                s32 y = mUnk_1ab4[k].y + 0x8000;
+                UnkStruct_020a4820 *q = &mUnk_4b4[k];
+                q->mUnk_14.mUnk_00 = x;
+                q->mUnk_14.mUnk_04 = y;
             }
             v3 += 12;
         }

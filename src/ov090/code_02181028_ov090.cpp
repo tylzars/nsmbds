@@ -54,7 +54,7 @@ s32 UnkStruct_0218509c::func_v0() {
         return FALSE;
     }
     s32 v4 = v2 + 1;
-    s32 v5 = v4 << 16;
+    const s32 v5 = v4 << 16;
     mUnk_58c = v5;
     mUnk_588 = v5;
     mUnk_5c.y = mUnk_5c.y - (v4 << 16);

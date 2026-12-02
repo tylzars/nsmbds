@@ -244,8 +244,6 @@ BOOL UnkStruct_02178464::func_ov069_021762c8() {
     return TRUE;
 }
 
-// non-matching: size: lsl r0, r0, #16 and lsr ip, r0, #16 after the func_0201fe88 call and str ip, [sp] vs no lsl or
-// lsr and str r0, [sp]; size 0x1fc vs 0x1f4
 BOOL UnkStruct_02178464::func_ov069_02176424() {
     s8 v1 = mUnk_704;
     if (v1 == 0) {

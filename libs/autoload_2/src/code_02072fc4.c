@@ -889,7 +889,6 @@ s32 func_0207348c(u32 a, s32 b) {
     return -1;
 }
 
-// non-matching: cmp r4, #0 before mov r0, #0, ldr r4, [r4, #40] before add r0, r0, #1 and cmp r4, #0 with bne 0x28 at the end of the first loop, not mov r0, #0 before cmp r4, #0, add r0, r0, #1 before ldr r4, [r4, #40] and b 0x20 back to the top; size 0x9c vs 0x98
 u8 *func_020733f4(u32 a, s32 b) {
     Unk02072fc4N *n;
     u32 i;
@@ -897,10 +896,16 @@ u8 *func_020733f4(u32 a, s32 b) {
 
     n = func_020747c0();
     if (a < 1000) {
-        for (i = 0; n != 0; i++, n = n->mUnk_28) {
+        i = 0;
+        while (TRUE) {
+            if (n == 0) {
+                break;
+            }
             if (i == a) {
                 return (u8 *) n + b * func_020748a0();
             }
+            i++;
+            n = n->mUnk_28;
         }
         return 0;
     }

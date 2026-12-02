@@ -14,9 +14,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: size, frame: `str r3, [sp, #60]` before the three ldrh/strh pairs vs after them, each pair through r3 vs ip, r4, r4;
-// [r5, #100] loaded into ip vs lr; `mov r3, #0` and `mov ip, r0` vs `mov ip, #0`, `orr r3, r4, ip` vs `orr r3, r4, r0`;
-// size 0x1d4 vs 0x1d0
 s32 UnkStruct_02179398::func_v9() {
     if (mUnk_564 != 0) {
         UnkStruct_020cee34::func_v9();
@@ -25,23 +22,24 @@ s32 UnkStruct_02179398::func_v9() {
         mUnk_4f8 =
             func_02045b90(&v1, (Vec3 *) &mUnk_5c.x);
         mUnk_4f8.y = mUnk_4f8.y - 0x6000;
-        mUnk_3f4.func_020196dc(4, &mUnk_508);
-        mUnk_3f4.func_020196dc(3, &mUnk_518);
+        mUnk_3f4.func_020196dc(4, &mUnk_518);
+        mUnk_3f4.func_020196dc(3, &mUnk_528);
     } else {
         UnkStruct_02039208 v3(mUnk_5c);
         UnkStruct_020391f8 v4(mUnk_9c);
         v3.y = v3.y + mUnk_554;
         func_ov000_020a04c0(&v3, &v4, 1);
-        u32 v5 = 0;
+        u8 v5 = 0;
         if (mUnk_598 != 1) {
             v5 = mUnk_2bd != 0;
         }
-        u32 v6 = func_ov000_02098798(0);
+        u8 v6 = func_ov000_02098798(0);
         UnkStruct_020391e8 v7(0x1000, 0x1000);
         Unk0200c600 v8;
         v8.mUnk_00 = 0;
         v8.mUnk_02 = 0;
-        func_0200d578(data_ov054_0216fb34[mUnk_59e], v3.x, v3.y, v5 | v6, 0, 3, (s32 *) &v7,
+        v5 |= v6;
+        func_0200d578(data_ov054_0216fb34[mUnk_59e], v3.x, v3.y, v5, 0, 3, (s32 *) &v7,
                       *(u16 *) &mUnk_9c.mUnk_04, &v8, 0);
     }
     return 1;

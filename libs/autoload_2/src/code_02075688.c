@@ -27,7 +27,7 @@ extern u32 data_020848b0[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void func_02065d0c(void);
-extern u32 func_02078484(u32 a, s32 b, u16 c);
+extern u32 func_02078484(u32 a, s32 b, s32 c);
 extern void func_020045ec(void);
 extern s32 func_0207e344(s32 a, s32 b);
 struct Unk02077340;
@@ -361,7 +361,7 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
                 r.mUnk_0c = c;
                 func_02076684(&r, 16384, 32768, 1);
                 for (; l->mUnk_04 != 0; l++) {
-                    func_02076684(&r, l->mUnk_00, l->mUnk_04 + l->mUnk_00, 0);
+                    func_02076684(&r, l->mUnk_00, l->mUnk_00 + l->mUnk_04, 0);
                 }
                 i = (u32) AutoloadCallback - b->mUnk_028[0];
                 *(u32 *) (q->mUnk_48 + i) = 0xe12fff1e;
@@ -802,7 +802,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
             slot = data_0209804c->mUnk_1526[id1];
             if (slot != -1) {
                 k = slot;
-                data_0209804c->mUnk_1788[k].mUnk_5c6 = data_0209804c->mUnk_1788[k].mUnk_5c6 & ~(1 << id);
+                data_0209804c->mUnk_1788[k].mUnk_5c6 &= ~(1 << id);
                 data_0209804c->mUnk_1788[k].mUnk_5c8 = data_0209804c->mUnk_1788[k].mUnk_5c8 | (1 << id);
                 data_0209804c->mUnk_1526[id1] = -1;
                 data_0209804c->mUnk_1788[k].mUnk_5c4 = data_0209804c->mUnk_1788[k].mUnk_5c4 & ~(1 << id);

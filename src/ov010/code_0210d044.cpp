@@ -23,8 +23,6 @@ static inline BOOL func_ov010_0210dc3c_inline2(Unk02020608Fn1 *a, Unk02020608Fn1
     return !func_ov010_0210dc3c_inline1(a, b);
 }
 
-// non-matching: the first two ldr [pc] loads go to r1 (data_02039208) and r0 (used in add r3, r7, r0), not r0 and r1
-// (add r3, r7, r1); ldr r0, [r7, #1204] comes after the add r3, not before it; 8 words differ (first +0x188)
 BOOL UnkStruct_021284e8::func_ov010_0210d044() {
     switch (mUnk_b9e) {
         case 0:
@@ -64,11 +62,10 @@ BOOL UnkStruct_021284e8::func_ov010_0210d044() {
                 UnkStruct_02039208 v4;
                 Vec3 *v5 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
                 s32 v6 = v5->x;
-                s32 v7 = v5->y;
                 v4.x = v6;
-                v4.y = v7;
+                v4.y = v5->y;
                 v4.z = v5->z;
-                if (func_ov000_020a764c(v6, v7, 0x4000000) != 0) {
+                if (func_ov000_020a764c(v6, v4.y, 0x4000000) != 0) {
                     func_ov010_020fe004(&v4);
                     func_ov011_0212b838(0xf3, &mUnk_5c);
                 }

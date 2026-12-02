@@ -266,14 +266,11 @@ void UnkStruct_020a04a4::func_ov127_020a2930() {
     }
 }
 
-// non-matching: no ldr r0, [r5, #32] after ble in either arm (str r0, [r5, #232] follows ble); `ldr r1, [pc, #160]`
-// after adds r0, r5, #228, not before str r0, [r5, #240]; adds r2, r5, #228 after ldr r0, [r5, #36] in the first arm,
-// not before str r0, [r5, #232]; size 0x1cc vs 0x1d4
 void UnkStruct_020a04a4::func_ov127_020a2b74(Unk020a710c *a) {
     static UnkStruct_02039208 v1(-0x100000, 0, 0);
     static UnkStruct_02039208 v2(0x100000, 0, 0);
     *(Unk020a710c *) this = *a;
-    if (mUnk_20 > 0) {
+    if (((const UnkStruct_020a04a4 *) this)->mUnk_20 > 0) {
         mUnk_e4.x = mUnk_20;
         mUnk_e4.y = mUnk_24;
         mUnk_e4.z = mUnk_28;
@@ -350,14 +347,11 @@ void UnkStruct_020a04a4::func_ov127_020a2d48() {
     }
 }
 
-// non-matching: no ldr r0, [r5, #32] after ble in either arm (str r0, [r5, #232] follows ble); `ldr r1, [pc, #160]`
-// after adds r0, r5, #228, not before str r0, [r5, #240]; adds r2, r5, #228 after ldr r0, [r5, #36] in the first arm,
-// not before str r0, [r5, #232]; size 0x1cc vs 0x1d4
 void UnkStruct_020a04a4::func_ov127_020a2f54(Unk020a710c *a) {
     static UnkStruct_02039208 v1(-0x100000, 0, 0);
     static UnkStruct_02039208 v2(0x100000, 0, 0);
     *(Unk020a710c *) this = *a;
-    if (mUnk_20 > 0) {
+    if (((const UnkStruct_020a04a4 *) this)->mUnk_20 > 0) {
         mUnk_e4.x = mUnk_20;
         mUnk_e4.y = mUnk_24;
         mUnk_e4.z = mUnk_28;

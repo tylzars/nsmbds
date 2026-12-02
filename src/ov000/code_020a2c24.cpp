@@ -213,6 +213,14 @@ static inline BOOL func_ov000_020a3310_inline(u8 a) {
 // non-matching: size: mov r1, #0 at +0xa8, movne r0, #1 at +0xb8 and mov r0, #0 at +0xc0, each after a bne, vs mov r2,
 // #0 at +0x90, mov r1, r2 at +0x98 and movne r2, #1 at +0xb8; the same rows again in the second test; size 0x1a4 vs
 // 0x194
+static inline BOOL func_ov000_020a3b08_inline() {
+    return data_020887fc != 0 && data_020887fc != 9;
+}
+
+static inline BOOL func_ov000_020a3b08_inline2() {
+    return func_ov000_020a3b08_inline() && data_020887fc != 8;
+}
+
 s32 UnkStruct_020a1d3c::func_v0() {
     data_ov000_020ca86c = 0;
     if (mUnk_640c == 0) {
@@ -227,19 +235,13 @@ s32 UnkStruct_020a1d3c::func_v0() {
         if (!func_v13(0x60, data_0208b720)) {
             return 0;
         }
-        u8 k = data_020887fc;
-        BOOL f = k != 0 && k != 9;
-        BOOL g = f && k != 8;
-        if (g) {
+        if (func_ov000_020a3b08_inline2()) {
             func_0200e7c4(0);
         }
         data_02088b54 = 0;
         mUnk_640c = 1;
     }
-    u8 l = data_020887fc;
-    BOOL m = l != 0 && l != 9;
-    BOOL n = m && l != 8;
-    if (n) {
+    if (func_ov000_020a3b08_inline2()) {
         if (func_0200e7ac(0) == 0) {
             return -1;
         }

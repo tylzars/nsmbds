@@ -183,15 +183,13 @@ BOOL UnkStruct_0216d774::func_ov054_02158150() {
     return 1;
 }
 
-// non-matching: regs, sched: ldr r1, [r4, #104] with orr r0, r5, #524288 and orr r0, r0, r2, lsl #31 vs ldr r0, [r4,
-// #104] with orr r1, r5, #524288 and orr r1, r1, r2, lsl #31; orr r1, r0, ip, lsl #5 before add r2, sp, #8 vs after it;
-// 6 words differ (first +0x4c)
 void UnkStruct_0216d774::func_ov054_021581fc() {
     s32 v2 = data_ov054_0216c0e8[(u16) ((mUnk_4b8 << 2) + mUnk_4ba)];
     u8 v3 = mUnk_4c0;
     u8 v4 = mUnk_4c2;
+    u32 e = v2 | 0x80000 | (v4 << 31) | (v3 << 5);
     UnkStruct_02039208 v1(mUnk_5c);
-    func_ov000_020a0b64(0x1f, v2 | 0x80000 | (v4 << 31) | (v3 << 5), &v1, 0, 0, 0);
+    func_ov000_020a0b64(0x1f, e, &v1, 0, 0, 0);
     if (v2 != 2) {
         func_02012398(0x174, &mUnk_5c);
     } else {

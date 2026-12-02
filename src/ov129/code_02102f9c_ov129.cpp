@@ -61,15 +61,13 @@ void UnkStruct_02105e3c::func_ov129_021030ec() {
                 s32 k = (s32) (((s64) h * h + 0x800) >> 12);
                 for (s32 j = i + 1; j < 4; j++) {
                     if ((data_02088854[j] & 2) != 0) {
-                        Unk02105e3cB *n = mUnk_1014[j];
-                        if (n->mUnk_0c <= 0 && n->mUnk_17c == 0) {
-                            s32 q = n->mUnk_78 * 5 / 4;
+                        if (mUnk_1014[j]->mUnk_0c <= 0 && mUnk_1014[j]->mUnk_17c == 0) {
+                            s32 q = mUnk_1014[j]->mUnk_78 * 5 / 4;
                             s32 r = (s32) (((s64) q * q + 0x800) >> 12);
                             UnkStruct_020391e8 v1;
                             Unk02105e3cB *x = mUnk_1014[j];
                             Unk02105e3cB *y = mUnk_1014[i];
-                            v1.mUnk_04 = y->mUnk_10.mUnk_04 - x->mUnk_10.mUnk_04;
-                            v1.mUnk_08 = y->mUnk_10.mUnk_08 - x->mUnk_10.mUnk_08;
+                            v1 = UnkStruct_020391e8(y->mUnk_10.mUnk_04 - x->mUnk_10.mUnk_04, y->mUnk_10.mUnk_08 - x->mUnk_10.mUnk_08);
                             if (func_02045dbc((UnkStruct_020391e8 *) &v1) < k + r) {
                                 UnkStruct_020391e8 v2;
                                 UnkStruct_020391e8 v3;
@@ -123,8 +121,7 @@ void UnkStruct_02105e3c::func_ov129_021030ec() {
                                     v2.mUnk_08 -= 0x1000;
                                 }
                                 Unk02105e3cB *z = mUnk_1014[i];
-                                z->mUnk_48.mUnk_04 = v2.mUnk_04;
-                                z->mUnk_48.mUnk_08 = v2.mUnk_08;
+                                z->mUnk_48 = UnkStruct_020391e8(v2.mUnk_04, v2.mUnk_08);
                                 z->mUnk_0c = e;
                                 z = mUnk_1014[j];
                                 z->mUnk_48.mUnk_04 = v3.mUnk_04;
@@ -167,31 +164,29 @@ void UnkStruct_02105e3c::func_ov129_02103578() {
     }
 }
 
-// non-matching: size, frame: push without fp and no sub sp, sp, #4 at entry; the address in r7 starts at add r7, r2,
-// sl, lsl #1 and steps by add r7, r7, #4 with the counter in r9, not fp = r0 + r1 with add r9, fp, r7, lsl #1 per
-// iteration; size 0x148 vs 0x14c
 void UnkStruct_02105e3c::func_ov129_02103640(s32 a, s32 b) {
     if (b == 1) {
-        s32 c = (a & 15) << 6;
+        s32 c = a & 15;
+        c <<= 6;
         for (s32 i = 0; i < 16; i++) {
             u16 d = mUnk_1044[i][a];
-            u16 *e = &mUnk_9e44[c];
+            u16 *e = &mUnk_9e44[c + i * 2];
             MIi_CpuClear16(data_ov129_02115fc0[d][0], e, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][1], e + 1, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][2], e + 32, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][3], e + 33, 2);
-            c += 2;
         }
     } else {
-        s32 c = ((a & 15) << 6) + 0x400;
+        s32 c = a & 15;
+        c <<= 6;
+        c += 0x400;
         for (s32 i = 0; i < 16; i++) {
             u16 d = mUnk_1044[i][a];
-            u16 *e = &mUnk_9e44[c];
+            u16 *e = &mUnk_9e44[c + i * 2];
             MIi_CpuClear16(data_ov129_02115fc0[d][0], e, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][1], e + 1, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][2], e + 32, 2);
             MIi_CpuClear16(data_ov129_02115fc0[d][3], e + 33, 2);
-            c += 2;
         }
     }
 }

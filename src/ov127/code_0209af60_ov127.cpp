@@ -201,24 +201,23 @@ void UnkStruct_020b7260::func_ov127_0209b5e0() {
     s32 c;
     s32 d;
     s32 m[4];
-    s32 *e = m;
     do {
         c = a - b;
+        d = 0x1000;
         if (c < 0) {
             c = -c;
         }
-        d = 0x1000;
         if (c < 0x1000) {
             d += (s32) (((s64) (0x1000 - c) * 0x400 + 0x800) >> 12);
         }
         d = func_01ffc968(d);
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        m[1] = 0;
+        m[0] = 0;
+        m[2] = 0;
+        m[3] = 0;
         m[0] = d;
         m[3] = d;
-        func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+        func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         b += 0x1000;
     } while ((p++)->mUnk_06 != 0xffff);
 }
@@ -229,9 +228,6 @@ void UnkStruct_020b7260::func_ov127_0209b6a8() {
     }
 }
 
-// non-matching: the zero stored to [sp, #12], [sp, #24] and [sp, #36] is in r1, not r4; `str sl, [r6, #4]` and
-// `str r0, [r6, #8]` follow the `bl`, not `str r4, [r0, #4]` and `str r5, [r0, #8]` before it; `str r3, [sp, #44]`
-// comes before the two `ldrsh` rows from [r0, #16] and [r0, #18], not after them; 38 words differ (first +0x8)
 void UnkStruct_020b7260::func_ov127_0209b6d0() {
     s32 i;
     mUnk_24 = 0;
@@ -247,12 +243,8 @@ void UnkStruct_020b7260::func_ov127_0209b6d0() {
     UnkStruct_020030d8 c;
     c.mUnk_04 = 0;
     c.mUnk_08 = -0x4000;
-    UnkStruct_020030d8 d;
-    d.mUnk_04 = mUnk_10.mUnk_00 << 12;
-    d.mUnk_08 = mUnk_10.mUnk_02 << 12;
-    static UnkStruct_020030d8 e;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0xc0;
+    UnkStruct_020030d8 d(mUnk_10.mUnk_00 << 12, mUnk_10.mUnk_02 << 12);
+    static UnkStruct_020030d8 e(0, 0xc0);
     for (i = 0; i < 32; i++) {
         UnkStruct_020030d8 f = func_02045ff4(&d, &c.mUnk_04);
         func_02045c28(&a, 0x800);

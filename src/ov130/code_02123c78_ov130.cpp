@@ -55,9 +55,6 @@ void UnkStruct_02124000::func_ov130_02123e18() {
     }
 }
 
-// non-matching: v3 in r5, v4 in r4 (ldrsh [r7, #4], [r7, #6] after ldrb r0, [r7, #67]), not strh [sp, #24], [sp, #26]
-// and ldrsh reloads before each call; v2 in r6 and this in r7, not r4 and r5; push {r4, r5, r6, r7, lr}, not push {r4,
-// r5, lr}; size 0x138 vs 0x140
 void UnkStruct_02124000::func_v3() {
     s32 v2;
     if (mUnk_44 != 0) {
@@ -73,15 +70,16 @@ void UnkStruct_02124000::func_v3() {
     } else {
         v2 = -1;
     }
-    s16 v3 = mUnk_04;
-    s16 v4 = mUnk_06;
+    Unk02124000A p;
+    p.x = mUnk_04;
+    p.y = mUnk_06;
     if (mUnk_43 != 1) {
-        func_ov130_02125c28(0, ((void **) &data_02042590)[mUnk_42 + 0xd3], v3, v4, -1, -1, 0x1000, 0x1000, 0, -1);
-        func_ov130_02125c28(0, ((void **) &data_02042590)[mUnk_40], v3, v4, v2, -1, 0x1000, 0x1000, 0, -1);
+        func_ov130_02125c28(0, ((void **) &data_02042590)[mUnk_42 + 0xd3], p.x, p.y, -1, -1, 0x1000, 0x1000, 0, -1);
+        func_ov130_02125c28(0, ((void **) &data_02042590)[mUnk_40], p.x, p.y, v2, -1, 0x1000, 0x1000, 0, -1);
     }
     if (mUnk_43 != 0) {
-        func_ov130_02126290(((void **) &data_02042590)[mUnk_42 + 0xd3], v3, v4);
-        func_ov130_021262dc(((void **) &data_02042590)[mUnk_40], v3, v4, v2, -1);
+        func_ov130_02126290(((void **) &data_02042590)[mUnk_42 + 0xd3], p.x, p.y);
+        func_ov130_021262dc(((void **) &data_02042590)[mUnk_40], p.x, p.y, v2, -1);
     }
 }
 

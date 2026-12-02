@@ -449,35 +449,39 @@ void UnkStruct_02099be0::func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, 
 
 // non-matching: lsl r5, r8, #12 at entry and add r1, r6, r1 after each Get call, not add r7, r6, r8, lsl #12 at entry
 // and add r1, r0, r5; size 0x2bc vs 0x29c
+static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
+    MIi_CpuClear16(v, d, n);
+}
 void UnkStruct_02099be0::func_ov127_020992bc(u8 a, s32 b, s32 c) {
     s32 i;
+    s32 v;
     mUnk_6c = a;
     mUnk_70 = b;
-    for (i = 0; i < 0x300; i++) {
+    for (i = 0, v = (u32) i + (c << 12); i < 0x300; i++, v++) {
         switch (mUnk_70) {
             case 0:
                 if (mUnk_6c != 0) {
-                    MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2_GetBG0ScrPtr() + i * 2), 2);
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG0ScrPtr() + i, v, 2);
                 }
-                MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2S_GetBG0ScrPtr() + i * 2), 2);
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG0ScrPtr() + i, v, 2);
                 break;
             case 1:
                 if (mUnk_6c != 0) {
-                    MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2_GetBG1ScrPtr() + i * 2), 2);
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG1ScrPtr() + i, v, 2);
                 }
-                MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2S_GetBG1ScrPtr() + i * 2), 2);
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG1ScrPtr() + i, v, 2);
                 break;
             case 2:
                 if (mUnk_6c != 0) {
-                    MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2_GetBG2ScrPtr() + i * 2), 2);
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG2ScrPtr() + i, v, 2);
                 }
-                MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2S_GetBG2ScrPtr() + i * 2), 2);
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG2ScrPtr() + i, v, 2);
                 break;
             case 3:
                 if (mUnk_6c != 0) {
-                    MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2_GetBG3ScrPtr() + i * 2), 2);
+                    func_ov127_020992bc_inline((u16 *) G2_GetBG3ScrPtr() + i, v, 2);
                 }
-                MIi_CpuClear16((u16) (i + (c << 12)), (void *) (G2S_GetBG3ScrPtr() + i * 2), 2);
+                func_ov127_020992bc_inline((u16 *) G2S_GetBG3ScrPtr() + i, v, 2);
                 break;
             default:
                 return;

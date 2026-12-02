@@ -224,9 +224,7 @@ void func_02021654(void) {
     for (i = 0; i < 4; i++) {
         Unk02021654 *p = data_0208b4d8[i];
         if (p == NULL) {
-            Unk0200e7d0 v;
-            func_0200e7d0(&v, i);
-            func_020215fc(i, v);
+            func_020215fc(i, func_0200e7d0(i));
         } else {
             func_020215fc(i, p->mUnk_04);
         }

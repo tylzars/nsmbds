@@ -162,8 +162,6 @@ void UnkStruct_0210beb4::func_ov129_0210ad10() {
     mUnk_10.mUnk_60 = data_0208b6e8;
 }
 
-// non-matching: size, frame: mov r4, #7 at +0x2d8 vs mov r0, #8 at +0x2d4 and sub r4, r0, #1 at +0x2dc before the
-// do-while loop; size 0x360 vs 0x364
 void UnkStruct_0210beb4::func_ov129_0210ad74() {
     u16 a = data_ov127_020b6f48;
     s32 b = func_ov129_0210d2e4(mUnk_24c);
@@ -228,14 +226,14 @@ void UnkStruct_0210beb4::func_ov129_0210ad74() {
     s32 v15 = 2;
     func_01ff8f20(64, &v15, 1);
     u16 *v16 = data_ov129_0211617c;
-    s32 i = 7;
-    do {
+    s32 i = 8;
+    while (i-- != 0) {
         u32 v17[2];
         v17[0] = v16[0] | (v16[1] << 16);
         v17[1] = 0;
         func_01ff8f20(35, v17, 2);
         v16 += 3;
-    } while (i-- != 0);
+    }
     func_01ff8f20(65, NULL, 0);
     func_01ff9010();
 }

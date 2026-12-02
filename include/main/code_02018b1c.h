@@ -22,7 +22,7 @@ public:
     BOOL func_0201fd1c(s32 a);
     BOOL func_0201fe34();
     void func_0201fe74(u32 a);
-    u32 func_0201fe88();
+    u16 func_0201fe88();
     void func_0201fe9c(u32 a, u32 b, s32 c, u16 d);
     void func_0201feb8();
 

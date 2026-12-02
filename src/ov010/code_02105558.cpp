@@ -38,8 +38,6 @@ BOOL UnkStruct_021284e8::func_ov010_02105558(s32 b, s32 c, s32 d, s16 e, s32 f, 
     return 0;
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, lr}, not {r4, r5, r6, r7, r8, r9, sl, lr}; str to [r0, #96] and [r0, #100]
-// come before the last smull (+0x84, +0xc4), not after the last smull (+0xdc, +0xe4); 56 words differ (first +0x0)
 void UnkStruct_021284e8::func_ov010_02105640(UnkStruct_02039208 *b, s32 c, s16 d) {
     mUnk_9c.mUnk_04 = 0x4000 - c;
     mUnk_9c.mUnk_06 = d;
@@ -54,9 +52,7 @@ void UnkStruct_021284e8::func_ov010_02105640(UnkStruct_02039208 *b, s32 c, s16 d
     s32 v9 = data_02080304[(v3 >> 4) * 2 + 1];
     s32 v10 = MUL_FIXED12_ROUNDED(v6, v9);
     s32 v11 = MUL_FIXED12_ROUNDED(v6, v8);
-    mUnk_5c.x = b->x + v11;
-    mUnk_5c.y = b->y + v7;
-    mUnk_5c.z = b->z + v10;
+    mUnk_5c.func_ov010_02105640_inline(b->x + v11, b->y + v7, b->z + v10);
 }
 
 BOOL func_ov010_02105738(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b, UnkStruct_02039208 *c, s32 d, s16 e) {

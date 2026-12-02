@@ -4,7 +4,7 @@ static inline BOOL func_02006968_inline(void) {
     return data_02085a84 != 0;
 }
 
-void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8, u8 param_9, s8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 param_17) {
+void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 param_17) {
   UnkStruct_020131fc a;
   u16 b;
   u8 n;
@@ -27,8 +27,8 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
   func_02020290(param_7);
   func_02020270(0, param_8);
   func_02020270(1, param_9);
-  func_020201c8(0, param_10);
-  func_020201c8(1, param_10);
+  func_020201c8(0, (s8) param_10);
+  func_020201c8(1, (s8) param_10);
   *((u32 *) (&a)) = 0;
   a.mUnk_02 = b;
   a.mUnk_01 = param_11;
@@ -198,25 +198,20 @@ void func_0200658c(void) {
     data_02085af0.mUnk_10 = data_02085ab8;
 }
 
-// non-matching: data_02085af0 in r4 and the mUnk_228 address as its own load (`add r2, r3, r2, lsl #2`, counter in r3, `strb r1, [r2, r3, lsl #1]`), not
-// data_02085af0 in r3, data_02088bdc in r0, counter in r4 and `strb r0, [r1, #552]`;
-// the mUnk_20 load comes before the mUnk_0c load, not after it; size 0xf4 vs 0xec
 void func_020064a0(void) {
     s32 i;
-    u8 (*q)[2];
-    u32 t;
+    s32 j;
 
     func_02020580(0, data_02085af0.mUnk_00);
     func_0202041c(0, data_02085af0.mUnk_04);
     func_02020344(0, data_02085af0.mUnk_08);
     func_020201c8(0, data_02085af0.mUnk_14);
     func_02020250(0, data_02085af0.mUnk_15);
-    t = data_02085af0.mUnk_0c;
-    q = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20];
-    data_02088bdc.mUnk_34 = t;
+    data_02088bdc.mUnk_34 = data_02085af0.mUnk_0c;
+    j = data_02088bdc.mUnk_20;
     for (i = 0; i < 2; i++) {
-        q[i][0] = data_02085af0.mUnk_19[i];
-        q[i][1] = data_02085af0.mUnk_1b[i];
+        data_02088bdc.mUnk_228.mUnk_00[j][i][0] = data_02085af0.mUnk_19[i];
+        data_02088bdc.mUnk_228.mUnk_00[j][i][1] = data_02085af0.mUnk_1b[i];
     }
     data_02085a04 = data_02085af0.mUnk_16;
     data_02085a30 = data_02085af0.mUnk_17;
@@ -345,7 +340,6 @@ void func_02005eb0(void) {
     s32 c;
     u16 d;
     u32 i;
-    u32 *e;
     u16 *b;
 
     b = data_020859ec;
@@ -371,7 +365,7 @@ void func_02005eb0(void) {
     if (d != 0xffff) {
         func_02006370(&a, b + 0xe0, data_020398c0, d, data_0208fae8);
     }
-    e = data_020859f8;
+    u32 *const e = data_020859f8;
     if (e != NULL) {
         for (i = 0; i < 18; i++) {
             func_02006370(&a, b + (i + 2) * 32 + 20, data_020398d8, data_02026258 + i * 3, e[i]);

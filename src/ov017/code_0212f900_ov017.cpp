@@ -305,9 +305,6 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213027c() {
     return 1;
 }
 
-// non-matching: ldr r2, [r4, #100], add and str, then ldr r2, [r4, #104] and str at +0xd8, not the three loads before the three
-// stores; ldr r1, [sp, #32] and ldr r1, [sp, #36] reload before the stores to [r0, #100] and [r0, #104] at +0x184 to +0x190,
-// not str r1 and str r2 from the loads through add r2, r0, #92; size 0x2ac vs 0x2a8
 BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
     s8 s = mUnk_584;
     if (s == 0) {
@@ -326,9 +323,7 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
         mUnk_cc.x = 0;
         mUnk_cc.y = -0x4000;
         UnkStruct_02039208 v(mUnk_5c);
-        v.x = mUnk_5c.x;
-        v.y = mUnk_5c.y + 0x18000;
-        v.z = mUnk_5c.z;
+        v.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
         func_02022134(23, v);
         func_02022134(24, v);
         func_02022134(25, v);
@@ -339,11 +334,10 @@ BOOL UnkStruct_ov017_0212f900::func_ov017_0213040c() {
     } else {
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         UnkStruct_021284e8 *p = func_02020608(mUnk_581);
-        UnkStruct_02039208 w(p->mUnk_5c);
+        UnkStruct_02039208 *q = &p->mUnk_5c;
+        UnkStruct_02039208 w(*q);
         w.y = mUnk_4d8.y;
-        p->mUnk_5c.x = w.x;
-        p->mUnk_5c.y = w.y;
-        p->mUnk_5c.z = w.z;
+        p->mUnk_5c.func_ov010_02105640_inline(w.x, w.y, w.z);
         u32 r = mUnk_1d0.func_ov000_020a917c();
         if (r != 0) {
             mUnk_cc.y = 0;

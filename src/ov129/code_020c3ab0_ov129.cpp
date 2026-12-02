@@ -1,7 +1,7 @@
 #include "ov129/code_020c3ab0_ov129.h"
 
-Unk020c3ab0Fn func_ov129_020c4520() {
-    return data_ov129_021189cc;
+void UnkStruct_020c3ab0::func_ov129_020c4520() {
+    mUnk_00 = data_ov129_021189cc;
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c42c8() {
@@ -37,8 +37,8 @@ void UnkStruct_020c3ab0::func_ov129_020c42c8() {
     func_ov129_020c3bb0();
 }
 
-Unk020c3ab0Fn func_ov129_020c42ac() {
-    return data_ov129_021189d4;
+void UnkStruct_020c3ab0::func_ov129_020c42ac() {
+    mUnk_00 = data_ov129_021189d4;
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c4218() {

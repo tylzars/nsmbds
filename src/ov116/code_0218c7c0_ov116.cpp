@@ -128,16 +128,15 @@ BOOL UnkStruct_0218efd4::func_v20() {
     return TRUE;
 }
 
-// non-matching: size: mov r0, #1 before str r0, [r4, #948], and strb r1, [r0, #3281] sharing add r0, r4, #4096 vs mov
-// r1, #1 after ldr r0, [pc, #164], and strb r2, [r0, #1] after add r0, r4, r0; size 0xe8 vs 0xf4
 s32 UnkStruct_0218efd4::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
     mUnk_3b4 = 1;
     mUnk_5c.z = 0x180000;
-    mUnk_1cd0[0] = 0;
-    mUnk_1cd0[1] = 0;
+    u8 *p = (u8 *) mUnk_1cd0;
+    p[0] = 0;
+    p[1] = 0;
     s32 v1 = mUnk_08 & 0xf;
     ((UnkStruct_ov116_0218c7c0 *) &mUnk_3f4)->func_ov116_0218c844();
     s32 v2 = (v1 + 1) * 2;

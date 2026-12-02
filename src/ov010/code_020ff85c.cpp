@@ -74,8 +74,7 @@ s32 UnkStruct_021284e8::func_v0() {
     v1->mUnk_dc.y = 0;
     v1->mUnk_dc.z = 0;
     v1->mUnk_c8 = 0x80;
-    void (*v12)(UnkStruct_021284e8 *, u8) = (*(void (***)(UnkStruct_021284e8 *, u8)) this)[66];
-    v12(this, (v1->mUnk_08 >> 16) & 0xf);
+    func_v66((v1->mUnk_08 >> 16) & 0xf);
     v1->func_ov010_020ffe90();
     switch (v1->mUnk_7ac) {
         case 3:

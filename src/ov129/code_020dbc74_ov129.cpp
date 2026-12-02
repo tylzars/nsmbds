@@ -33,17 +33,26 @@ void UnkStruct_020dbc74::func_ov129_020dbcd4() {
 // non-matching: regs, sched: i in r9, not r8; v1 in sl, not r5; the i * 32 offset in r5, not r6; j in r6, not r7; v5 in
 // r8, not sl; v6 in r7, not r9; 19 words differ (first +0x20)
 void UnkStruct_020dbc74::func_ov129_020dbd48(s32 a) {
-    u32 v1 = data_ov129_02115638[mUnk_0710[a].mUnk_1b];
-    s32 v2 = mUnk_0710[a].mUnk_00 >> 15;
-    s32 v3 = mUnk_0710[a].mUnk_04 >> 15;
-    u32 v4 = (u16) (v2 - 2 + ((v3 - 2) << 5)) * 2;
-    for (s32 i = 0; i < 4; i++) {
-        u16 *v5 = (u16 *) ((u8 *) ((u16 *) G2S_GetBG2ScrPtr() + i * 32) + v4);
-        u16 v6 = v1;
-        for (s32 j = 0; j < 4; j++) {
+    s32 v3;
+    u16 *v5;
+    u32 v4;
+    u16 v6;
+    s32 i;
+    s32 j;
+    s32 v2;
+    u32 v1;
+
+    v1 = data_ov129_02115638[mUnk_0710[a].mUnk_1b];
+    v2 = mUnk_0710[a].mUnk_00 >> 15;
+    v3 = mUnk_0710[a].mUnk_04 >> 15;
+    v4 = (u16) (v2 - 2 + ((v3 - 2) << 5)) * 2;
+    for (i = 0; i < 4; i++) {
+        v5 = (u16 *) ((u8 *) ((u16 *) G2S_GetBG2ScrPtr() + i * 32) + v4);
+        v6 = v1;
+        for (j = 0; j < 4; j++) {
             MIi_CpuClear16(v6, v5, 2);
-            v6++;
             v5++;
+            v6++;
         }
         v1 += 32;
     }

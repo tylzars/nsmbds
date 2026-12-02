@@ -613,7 +613,6 @@ BOOL UnkStruct_020986e0::func_v30() {
     return TRUE;
 }
 
-// non-matching: `ldr r1, [r4]` before `mov r0, r4` at +0x90, not `mov r0, r4` before `ldr r1, [r0]`; 2 words differ
 s32 UnkStruct_020986e0::func_v6() {
     func_v40();
     if (mUnk_340 == 0) {
@@ -625,8 +624,7 @@ s32 UnkStruct_020986e0::func_v6() {
     } else if (mUnk_340 == 3) {
         func_v24();
     } else if (mUnk_340 == 4) {
-        void (**vt)(UnkStruct_020986e0 *) = *(void (***)(UnkStruct_020986e0 *)) this;
-        vt[25](this);
+        ((UnkStruct_020a0048 *) this)->func_v25();
     } else if (mUnk_340 == 5) {
         func_v26();
     } else if (mUnk_340 == 6) {
@@ -643,7 +641,7 @@ s32 UnkStruct_020986e0::func_v6() {
     }
 }
 
-void func_ov000_0209eefc(s32 a, s32 b, u32 c, u32 d, u8 e, s8 f, u16 g) {
+void func_ov000_0209eefc(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g) {
     UnkStruct_02039208 v;
     v.x = a;
     v.y = b;
@@ -1916,7 +1914,7 @@ BOOL func_ov000_0209bddc(Unk0209b040A *a, Unk0209b040B *b, s32 c) {
     v1 = b->mUnk_04 << 4;
     k = a->mUnk_04 + b->mUnk_0a << 4;
     j = a->mUnk_02 + b->mUnk_08;
-    j = (s32) j;
+    j = j;
     v3 = (j << 4) + (v1 >> 1);
     v4 = k + (v2 >> 1);
     if ((u8) (f & 0x20)) {
@@ -2281,7 +2279,7 @@ void func_ov000_0209b320(s32 a) {
                 r.mUnk_04 = e->mUnk_04 << 4;
                 r.mUnk_06 = e->mUnk_06 << 4;
                 z = func_0201ef94(&r);
-                if ((z = (s32) z) == t) {
+                if ((z = z) == t) {
                     if (p->mUnk_00 == 0x12a) {
                         if ((u8) (data_0208b168[0]->mUnk_02 & 0x20)) {
                             if (data_02085aa4 != 0xfffff) {
@@ -2887,12 +2885,8 @@ u32 UnkStruct_020986e0::func_ov000_0209a23c(s32 a, u32 b, s32 c) {
         }
     }
     j = m->mUnk_0c;
-    o->mUnk_cc.x = m->mUnk_04;
-    o->mUnk_cc.y = m->mUnk_08;
-    o->mUnk_cc.z = j;
-    h->x = h->x;
-    h->y = q->y;
-    h->z = q->z;
+    o->mUnk_cc.func_ov010_02105640_inline(m->mUnk_04, m->mUnk_08, j);
+    h->func_ov010_02105640_inline(h->x, q->y, q->z);
     return f;
 }
 

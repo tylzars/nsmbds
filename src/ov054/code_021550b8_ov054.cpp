@@ -9,9 +9,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 Unk0216d168Fn data_ov054_02171750 = &UnkStruct_0216d168::func_ov054_021556c4;
 Unk0216d168Fn data_ov054_02171758 = &UnkStruct_0216d168::func_ov054_02155520;
 
-// non-matching: regs, sched: mov r0, #512 and rsb r0, r0, #0 before str r0, [r4, #188] vs mov r0, #512 and rsb r1, r0,
-// #0 right after the func_ov000_020a46bc call; zero kept in r1 vs r2 for the strb, strh and str stores after it; 21
-// words differ (first +0x1f8)
 s32 UnkStruct_0216d168::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
@@ -56,9 +53,7 @@ s32 UnkStruct_0216d168::func_v0() {
     mUnk_120.mUnk_14.mUnk_08 = mUnk_4ac;
     mUnk_120.mUnk_14.mUnk_0c = mUnk_4b0;
     mUnk_120.func_ov000_020a46bc();
-    mUnk_8c.x = mUnk_4a4;
-    mUnk_8c.y = mUnk_4a8;
-    mUnk_8c.z = 0;
+    mUnk_8c.func_ov010_02105640_inline(mUnk_4a4, mUnk_4a8, 0);
     mUnk_506 = 0;
     mUnk_505 = 0;
     mUnk_4ec[0] = 0;

@@ -525,8 +525,14 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
     }
 }
 
-// non-matching: no `add r0, r0, #768` after `add r0, r4, r0` before the GXS_LoadOBJPltt call; the pc-relative `ldr`
-// offsets before +0xac are 4 smaller; 34 words differ (first +0x4)
+static inline void *func_v32_inline() {
+    return (void *) HW_OBJ_VRAM;
+}
+
+static inline void *func_v33_inline(UnkStruct_020bb3b4 *a) {
+    return a->mUnk_20e8;
+}
+
 void UnkStruct_020bb3b4::func_v33() {
     data_0208b594 = 0;
     data_0208b590 = 0;
@@ -537,7 +543,7 @@ void UnkStruct_020bb3b4::func_v33() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (data_0208b58c << 13);
     func_0206134c(mUnk_98);
     GX_LoadOBJPltt(mUnk_20e8, 32, 480);
-    GXS_LoadOBJPltt(mUnk_20e8 + 0x300, 0, 64);
+    GXS_LoadOBJPltt((u8 *) func_v33_inline(this) + 0x300, 0, 64);
     MIi_CpuCopy32((u32 *) mUnk_e8, (u32 *) HW_OBJ_VRAM, 4096);
     data_0208b594 = mUnk_dc;
     data_0208b590 = mUnk_e0;
@@ -555,8 +561,6 @@ void UnkStruct_020bb3b4::func_v31() {
     }
 }
 
-// non-matching: no `add r1, r1, #768` after `add r1, r4, r1` before the second MIi_CpuCopy32 call; `mov r0, #104857600`
-// and `mov r1, #104857600` separately, not `mov r5, #104857600` with `mov r0, r5` and `mov r1, r5`; size 0x1a0 vs 0x1a4
 void UnkStruct_020bb3b4::func_v32() {
     if (func_v27()) {
         func_02023bd0();
@@ -574,13 +578,14 @@ void UnkStruct_020bb3b4::func_v32() {
     mUnk_98 = func_02060f04();
     func_0206134c(256);
     MIi_CpuCopy32((u32 *) (HW_OBJ_PLTT + 0x20), (u32 *) mUnk_20e8, 480);
-    MIi_CpuCopy32((u32 *) HW_DB_OBJ_PLTT, (u32 *) (mUnk_20e8 + 0x300), 64);
+    MIi_CpuCopy32((u32 *) HW_DB_OBJ_PLTT, (u32 *) ((u8 *) func_v33_inline(this) + 0x300), 64);
     GX_LoadOBJPltt(&data_ov130_021387c8, 32, 160);
     GXS_LoadOBJPltt(data_ov128_020fdfc0, 0, 64);
     MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
-    MIi_CpuCopy32((u32 *) HW_OBJ_VRAM, (u32 *) mUnk_e8, 4096);
-    func_02067258(data_ov128_020fe000, (u16 *) HW_OBJ_VRAM);
+    void *const v1 = func_v32_inline();
+    MIi_CpuCopy32((u32 *) v1, (u32 *) mUnk_e8, 4096);
+    func_02067258(data_ov128_020fe000, (u16 *) v1);
     func_02007684(mUnk_e8, 4096);
     func_02007684(mUnk_20e8, 1024);
     data_0208b594 = 18;

@@ -470,7 +470,7 @@ void UnkStruct_020f0ae8::func_ov129_020f17e0() {
     for (i = 0; i < 10; i++, v3 = (UnkStruct_020f0ae8 *) ((u8 *) v3 + 20)) {
         if (v3->mUnk_10e8[0].mUnk_0f != 0) {
             s32 v4[4];
-            s32 v5 = (s32) (((s64) data_02080304[1] * v3->mUnk_10e8[0].mUnk_08 + 0x800) >> 12);
+            const s32 v5 = (s32) (((s64) data_02080304[1] * v3->mUnk_10e8[0].mUnk_08 + 0x800) >> 12);
             s32 v6 = (s32) (((s64) data_02080304[0] * v3->mUnk_10e8[0].mUnk_08 + 0x800) >> 12);
             v4[0] = v5;
             v4[1] = v6;

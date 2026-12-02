@@ -64,8 +64,7 @@ void UnkStruct_020c2008::func_ov128_020c0db8() {
 void UnkStruct_020c2008::func_ov128_020c0ff0() {
     s32 a = mUnk_14;
     s32 b = mUnk_18;
-    UnkStruct_02039208 *p = &mUnk_04;
-    UnkStruct_02039208 d(p->x, p->y, p->z);
+    UnkStruct_02039208 d((&mUnk_04)->x, (&mUnk_04)->y, (&mUnk_04)->z);
     if (a < 0) {
         a = -a;
     }

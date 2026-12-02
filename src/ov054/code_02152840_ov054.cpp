@@ -129,7 +129,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
             if (mUnk_33c != 0) {
                 u8 v3 = (mUnk_08 & 0xf000) >> 12;
                 BOOL v5 = v2 == 0;
-                func_ov000_020995a4((u8) (mUnk_33c - 1), v2 == 0 ? 0x36 : 0, (u8) (v3 ^ 1), v3, (u8) v5);
+                func_ov000_020995a4(mUnk_33c - 1, v2 == 0 ? 0x36 : 0, (u8) (v3 ^ 1), v3, v5);
             }
             u8 v4 = (mUnk_08 & 0xf0000) >> 16;
             if (v4 != 0) {
@@ -237,21 +237,19 @@ BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
     }
 }
 
-// non-matching: size: bne 0x34 over mov r0, #12, mla r0, r5, r0, r4, mvn r1, #-2147483648, two str and pop {r4, r5, r6,
-// pc} vs each of them with eq (moveq, mlaeq, mvneq, streq, popeq) and no bne; size 0xb8 vs 0xb4
 void UnkStruct_0216cda4::func_ov054_021532bc(s32 a) {
     UnkStruct_021284e8 *v1 = func_02020608(a);
-    if (v1 == 0) {
-        mUnk_4b4[a].mUnk_04 = 0x7fffffff;
-        mUnk_4b4[a].mUnk_08 = 0x7fffffff;
-        return;
-    }
+    if (v1 != 0) {
     UnkStruct_02039208 *v2 = &v1->mUnk_5c;
     UnkStruct_02039208 *v3 = &v1->mUnk_8c;
     mUnk_4b4[a].mUnk_04 = v2->x + v3->x;
     mUnk_4b4[a].mUnk_04 &= data_02085aa4;
     mUnk_4b4[a].mUnk_04 -= mUnk_5c.x + mUnk_8c.x;
     mUnk_4b4[a].mUnk_08 = (v2->y + v3->y) - (mUnk_5c.y + mUnk_8c.y);
+    return;
+    }
+        mUnk_4b4[a].mUnk_04 = 0x7fffffff;
+        mUnk_4b4[a].mUnk_08 = 0x7fffffff;
 }
 
 s32 UnkStruct_0216cda4::func_v0() {

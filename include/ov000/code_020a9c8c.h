@@ -30,7 +30,7 @@ u32 func_ov000_020a9cf4(u32 a, u16 b);
 s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
-void func_ov000_020ae638(s32 a, u32 b, s32 c, s32 d);
+void func_ov000_020ae638(s32 a, u32 b, u16 c, u16 d);
 s32 func_ov000_020af8f0(s32 a, u16 b, u16 c, s32 d);
 u32 func_0202040c(s32 a);
 BOOL func_02020354(s32 a);

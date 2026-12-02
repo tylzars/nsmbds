@@ -4,8 +4,6 @@ static inline u32 func_ov002_020cc514_inline(void) {
     return ((vu16 *) data_02087648)[0];
 }
 
-// non-matching: size: ldr r2 before sub r3, r0, #1 vs after it; lsl r0, r0, #24 and asr r0, r0, #24 between the and r0,
-// r0, #255 and str r0, [sp, #20] vs none; size 0xb8c vs 0xb84
 void UnkStruct_020cd2b8::func_ov002_020cc514() {
     u32 a = data_02087634;
     if ((data_02087652[a].mUnk_00 & 4) != 0) {
@@ -335,14 +333,14 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
     u8 h;
     u8 i;
     u8 j;
-    if (data_ov002_020cd304 == 0) {
-        h = 1;
-        j = h;
-        i = 0;
-    } else {
+    if (data_ov002_020cd304 != 0) {
         h = data_ov002_020cd220[data_ov002_020cd304 - 1];
         i = data_ov002_020cd240[(data_ov002_020cd304 - 1) * 2];
         j = data_ov002_020cd241[(data_ov002_020cd304 - 1) * 2];
+    } else {
+        h = 1;
+        j = h;
+        i = 0;
     }
     if (mUnk_1e8 == -2) {
         mUnk_1e8 = -1;

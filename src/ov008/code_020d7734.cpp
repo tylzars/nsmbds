@@ -4,7 +4,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 // non-matching: `str r2, [sp, #176]` at +0x1c, not `str r2, [sp, #180]`, and the pointer at `str r0, [sp, #76]`, not
 // `[sp, #80]`; in the loop over e, e in r9 and mUnk_1cc8[e] in r7, not e in r5 and r8; mUnk_1e2c[e] stored with
-// `str r1, [r2, #3632]`, not `str r1, [r7]`; size 0xa8c vs 0xa98
+// `str r1, [r2, #3632]`, not `str r1, [r7]`; size 0xa88 vs 0xa98
 s32 UnkStruct_020d2264::func_v9() {
     Vec3 v8;
     Vec3 v9;
@@ -111,7 +111,7 @@ s32 UnkStruct_020d2264::func_v9() {
     }
     s32 c;
     for (c = 0; c < 5; c++) {
-        if (mUnk_22b0[25 + c] != 0) {
+        if (mUnk_22c9[c] != 0) {
             func_02044814(&data_0208b6e8, mUnk_1f24[c].x, mUnk_1f24[c].y, mUnk_1f24[c].z);
             func_020448e0(&data_0208b6e8, mUnk_1f74[c].mUnk_04, mUnk_1f74[c].mUnk_06, mUnk_1f74[c].mUnk_08);
             mUnk_1438[c].func_v4(&data_0208b6e8, (Vec3 *) &mUnk_ec.x);

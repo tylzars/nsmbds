@@ -39,9 +39,6 @@ static inline void func_01fff93c_inlineB(u8 *a, const Unk020cac04 *p) {
     f(t);
 }
 
-// non-matching: ldrb r1, [r7, #154] with strb r1, [r7, #155], not ldrb r2 and strb r2; no mov r2, r1 before mov r4, r6;
-// bne 0x15c and bne 0x174 after ands r0, r0, #1, not beq 0x158 and b 0x17c;
-// ldr r1, [pc, #328] with ldr r2, [r1, #4], not ldr r3, [pc, #328] with ldr r1, [r3, #4]; size 0x2dc vs 0x2e4
 u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
     u32 c;
     u32 e;
@@ -95,14 +92,16 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
             mUnk_a9 = 10;
             mUnk_b2 = 2;
             d &= ~2;
-            f = mUnk_08->mUnk_00 & 1;
-            if (f == 0) {
-                c = func_01fff86c(mUnk_08, e);
-            } else if (f == 1) {
-                c = func_01fff700(mUnk_08, e);
+            switch (mUnk_08->mUnk_00 & 1) {
+                case 0:
+                    c = func_01fff86c(mUnk_08, e);
+                    break;
+                case 1:
+                    c = func_01fff700(mUnk_08, e);
+                    break;
             }
             if (!(e & 0x200)) {
-                g = func_01fff93c_inline((u8 *) this, (const Unk020cac04 *) &data_ov000_020cabec, e);
+                g = (this->**(u32 (UnkStruct_020a6c28::**)(u32, u32)) &data_ov000_020cabec)(e, 0);
                 if (g != 0) {
                     c = (c & ~0x1f40) | g;
                 }

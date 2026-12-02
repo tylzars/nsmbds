@@ -19,13 +19,9 @@ s32 UnkStruct_0218a52c::func_v3() {
     return 1;
 }
 
-// non-matching: frame, pool, order: str r1, [sp, #40] at +0x14 before the ldrh loads of mUnk_9c vs str r3, [sp, #40]
-// after them (+0x3c); ldrh r2, r3, r3 vs ldrh r2, r1, r4 for the strh stores; ldr r1 then ldr r0 at +0x11c vs ldr r0
-// then ldr r1; 14 words differ (first +0xc)
 s32 UnkStruct_0218a52c::func_v9() {
     UnkStruct_02039208 v1;
-    UnkStruct_020391f8 v2;
-    v2 = mUnk_9c;
+    UnkStruct_020391f8 v2(mUnk_9c);
     v1.x = mUnk_5c.x;
     v1.y = mUnk_5c.y;
     func_ov000_020a04c0(&v1, &v2, 1);

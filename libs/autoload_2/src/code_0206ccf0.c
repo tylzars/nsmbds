@@ -70,7 +70,7 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
     while (SYSTEM_WORK->mVblankCount == f) {
     }
     g = (u16) (a | (top << 5) | (bottom << 6));
-    b = (u16) (b | c);
+    b = (b | c);
     do {
     } while (func_0206d3b0(g, b) != 0);
     func_01ffa6ac();

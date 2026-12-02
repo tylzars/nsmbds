@@ -51,7 +51,8 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         break;
     case 3:
         i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);
-        l = 0x7fff - i;
+        l = 0x7fff;
+        l -= i;
         break;
     }
     if (RES->mUnk_00.mUnk_b23 == 0) {
@@ -94,9 +95,7 @@ void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b) {
         e.mRows[2].x = 0;
         e.mRows[2].y = 0;
         e.mRows[2].z = 0x1000;
-        e.mRows[3].x = f.x;
-        e.mRows[3].y = f.y;
-        e.mRows[3].z = f.z;
+        e.mRows[3] = f;
         reg_G3_MTX_IDENTITY = 0;
         G3_MultMtx43(&e);
     } else {

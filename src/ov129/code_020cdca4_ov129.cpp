@@ -538,7 +538,7 @@ void UnkStruct_020ccd94::func_ov129_020cf044(s32 a) {
         }
         return;
     }
-    s32 v4 = mUnk_c0[a].mUnk_08;
+    s32 v4 = ((const UnkStruct_020ccd94 *) this)->mUnk_c0[a].mUnk_08;
     s32 v3 = 4;
     if (v4 < 0) {
         v3 += 120;

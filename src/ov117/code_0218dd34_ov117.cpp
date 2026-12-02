@@ -33,8 +33,11 @@ void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b) {
     }
 }
 
-// non-matching: size: no cmp r0, #0 after movne r0, #0 before bx lr vs cmp r0, #0 there; size 0x14 vs 0x18
 BOOL func_ov117_0218dd34(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b) {
     BOOL v1 = b->mUnk_11c == 2;
-    return v1;
+    if (v1) {
+        return (s32) v1;
+    } else {
+        return (u32) v1;
+    }
 }

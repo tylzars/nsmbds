@@ -172,23 +172,28 @@ BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b) {
 }
 
 // non-matching: push {r4, r5, lr} with sub sp, sp, #4 at entry and add sp, sp, #4 before each pop, not push {r4, r5, r6, lr} with sub sp, sp, #16; the first loads are `ldrh r4, [r0, #4]` and `ldrh r3, [r0]`, not `ldrh r3, [r1, #4]` and `ldrh ip, [r1]`; 47 words differ
+static inline s16 func_0201ed98_inline(s16 v) {
+    if (v < 0) {
+        v = -v;
+    }
+    return v;
+}
 BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
-    s16 v1 = a->mUnk_00 + ((u32) a->mUnk_04 >> 1);
-    s16 v2 = a->mUnk_02 + ((u32) a->mUnk_06 >> 1);
-    s16 v3 = b->mUnk_00 + ((u32) b->mUnk_04 >> 1);
-    s16 v4 = b->mUnk_02 + ((u32) b->mUnk_06 >> 1);
-    s16 v5 = v1 - v3;
-    s16 v6 = v2 - v4;
-    s16 v7 = (a->mUnk_04 + b->mUnk_04) / 2;
-    s16 v8 = (a->mUnk_06 + b->mUnk_06) / 2;
-
-    if (v5 < 0) {
-        v5 = -v5;
-    }
-    if (v6 < 0) {
-        v6 = -v6;
-    }
-    if (v5 - v7 < 0 && v6 - v8 < 0) {
+    Unk0201ed98B p;
+    p.x = a->mUnk_00 + ((u32) a->mUnk_04 >> 1);
+    p.y = a->mUnk_02 + ((u32) a->mUnk_06 >> 1);
+    Unk0201ed98B q;
+    q.x = b->mUnk_00 + ((u32) b->mUnk_04 >> 1);
+    q.y = b->mUnk_02 + ((u32) b->mUnk_06 >> 1);
+    Unk0201ed98B r;
+    r.x = (a->mUnk_04 + b->mUnk_04) / 2;
+    r.y = (a->mUnk_06 + b->mUnk_06) / 2;
+    Unk0201ed98B d;
+    d.x = p.x - q.x;
+    d.x = func_0201ed98_inline(d.x);
+    d.y = p.y - q.y;
+    d.y = func_0201ed98_inline(d.y);
+    if (d.x - r.x < 0 && d.y - r.y < 0) {
         return 1;
     }
     return 0;

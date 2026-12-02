@@ -124,7 +124,7 @@ void func_ov010_020e694c(void) {
     data_ov010_0212a680->func_ov010_020e6a40();
 }
 
-void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s16 d, UnkStruct_02039208 *e, s32 f) {
+void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_02039208 *e, s32 f) {
     data_ov010_0212a680->func_ov010_020e6b60(a, b, c, d, e, f);
 }
 

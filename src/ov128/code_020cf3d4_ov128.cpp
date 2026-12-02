@@ -262,7 +262,8 @@ void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
             }
         }
     }
-    if (c << 12 != mUnk_2520[a].mUnk_04) {
+    s32 k = mUnk_2520[a].mUnk_04;
+    if (k != c << 12) {
         return;
     }
     s32 e = (b - 3) << 3;

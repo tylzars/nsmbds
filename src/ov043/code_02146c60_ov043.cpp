@@ -15,9 +15,9 @@ BOOL UnkStruct_02147050::func_ov043_02146ec0(UnkStruct_02003080 *a, s32 b) {
         s32 v1 = mUnk_9c[b];
         s32 v2 = MUL_FIXED12_ROUNDED(mUnk_10[b], (v1 * (mUnk_80[b] - v1)) << 12);
         s32 v3 = mUnk_48[b];
-        func_020434d8(&a->x, x, v3);
+        func_020434d8(&a->x, mUnk_00.x, v3);
         a->y = a->y - mUnk_2c[b];
-        func_020434d8(&a->y, y, mUnk_64[b]);
+        func_020434d8(&a->y, mUnk_00.y, mUnk_64[b]);
         a->y = a->y + v2;
         mUnk_2c[b] = v2;
         return 0;
@@ -29,9 +29,9 @@ void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02
     UnkStruct_02039208 v1 =
         func_02045b90(a, (Vec3 *) &b->x);
     mUnk_9c[c] = 0;
-    x = a->x;
-    y = a->y;
-    z = a->z;
+    mUnk_00.x = a->x;
+    mUnk_00.y = a->y;
+    mUnk_00.z = a->z;
     mUnk_2c[c] = 0;
     mUnk_80[c] = e;
     mUnk_10[c] = func_01ffc9c0(d << 3, (mUnk_80[c] * mUnk_80[c]) << 12) >> 1;
@@ -48,11 +48,9 @@ void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02
     mUnk_48[c] = v4;
 }
 
-// non-matching: size: two stores to [r0], a vtable of its own then data_02039208's, not one; size 0x1c vs 0x10
 UnkStruct_02147050::~UnkStruct_02147050() {}
 
-// non-matching: size: two stores to [r0], a vtable of its own then data_02039208's, not one; size 0x1c vs 0x10
-UnkStruct_02147060::~UnkStruct_02147060() {}
+UnkStruct_02147050::UnkStruct_02147050() {}
 
 s32 UnkStruct_02148b1c::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);

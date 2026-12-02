@@ -376,8 +376,6 @@ BOOL UnkStruct_021284e8::func_ov010_02104fe8(s32 b) {
     return func_ov010_02104f40(this, &v1);
 }
 
-// non-matching: ldrh r2, [r0, #142] before the UnkStruct_020fc988 constructor call, not ldrsh r2, [r0, #142]; 1 words
-// differ (first +0x238)
 BOOL UnkStruct_021284e8::func_ov010_02105028(s32 b, s16 c, u8 d, u8 e, s8 f) {
     UnkStruct_020fc9f8 v1;
     if (func_ov010_02104368_inline(this, data_ov010_02127fa8) != 0) {

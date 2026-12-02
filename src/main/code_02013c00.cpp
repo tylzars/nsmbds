@@ -2,6 +2,8 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
+inline UnkStruct_02039208::UnkStruct_02039208() {}
+
 static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
     Vec3 *v = (Vec3 *) ((u8 *) a + 4);
     VEC_Add(v, &b->mUnk_cc, v);
@@ -242,10 +244,6 @@ BOOL UnkStruct_020076ac::func_020140a0() {
     return TRUE;
 }
 
-// non-matching: v1 and v2 are each followed by a bl at +0x20 and +0x28,
-// not stored at entry by str r5, [sp] and str r5, [sp, #16] with ldr r5, [pc, #1128];
-// in the a == 9 case sub r1, r0, r1, lsl #8 follows mov r0, #393216 and rsb r0, r0, #0,
-// not lsl r0, r0, #8, rsb r0, r0, #0 and sub r0, r0, #393216; size 0x4a8 vs 0x4a0
 void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
@@ -266,7 +264,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
         if (a == 8) {
             v1.y = ((0x1000 - b[2]) << 8) + 0x60000;
         } else if (a == 9) {
-            v1.y = -((0x1000 - b[2]) << 8) - 0x60000;
+            v1.y = (0x1000 - b[2]) * -0x100 - 0x60000;
             h = -0x8000;
         }
         data_0208b6e8 = data_ov000_020caa54;

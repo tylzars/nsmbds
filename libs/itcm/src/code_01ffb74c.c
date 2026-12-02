@@ -3,8 +3,8 @@
 // non-matching: size: stores written as str with offsets and 0x1000 loaded from a pool word, not stmia r0! register lists with movs/lsls #12; larger than 0x1c bytes
 void func_01ffb768(Unk01ffb74c *a, s32 b, s32 c) {
     a->mUnk_00 = c;
-    a->mUnk_20 = c;
     a->mUnk_04 = 0;
+    a->mUnk_20 = c;
     a->mUnk_0c = 0;
     a->mUnk_14 = 0;
     a->mUnk_1c = 0;

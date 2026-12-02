@@ -429,7 +429,7 @@ public:
 class UnkStruct_020fc988 {
 public:
     UnkStruct_020fc988();
-    UnkStruct_020fc988(s32 a, u16 b, u8 c);
+    UnkStruct_020fc988(s32 a, s16 b, u8 c);
     virtual ~UnkStruct_020fc988();
 
     /* 04 */ s32 mUnk_04;

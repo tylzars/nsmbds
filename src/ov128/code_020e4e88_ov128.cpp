@@ -246,8 +246,6 @@ void UnkStruct_020e1544::func_ov128_020e57f0(s32 a) {
     func_ov128_020e4c20(a);
 }
 
-// non-matching: size, regs: v1 in r4 with push {r4, lr} and pop {r4, pc}, not in lr with stmfd sp!, {lr}, sub sp, sp,
-// #4 at entry and add sp, sp, #4 before each ldmfd; size 0xe8 vs 0x104
 void UnkStruct_020e1544::func_ov128_020e5914() {
     s32 v1;
     if (mUnk_352c == 0) {
@@ -281,7 +279,7 @@ void UnkStruct_020e1544::func_ov128_020e5914() {
             mUnk_2520B[v1].mUnk_2c = 4;
             mUnk_3536 = v1 + 1;
             if (mUnk_3530 == 0) {
-                mUnk_3530 = 1;
+                mUnk_3530++;
                 return;
             }
             func_ov130_021232a8(0x13b);

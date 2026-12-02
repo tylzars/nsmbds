@@ -146,27 +146,27 @@ s32 UnkStruct_020fc7e8::func_ov129_020fe63c(s32 a, s32 b, s32 c, s32 d, s32 e) {
     if (!func_ov129_020fe72c(a, b)) {
         return 0;
     }
-    s32 v1 = a + d;
-    s32 v2 = b + e;
-    s32 v3 = mUnk_19c[v1][v2];
+    a = a + d;
+    b = b + e;
+    s32 v3 = mUnk_19c[a][b];
     if (v3 == -1 || c == v3) {
         return 0;
     }
-    v1 += d;
-    v2 += e;
+    a += d;
+    b += e;
     for (s32 i = 2;; i++) {
-        if (!func_ov129_020fe72c(v1, v2)) {
+        if (!func_ov129_020fe72c(a, b)) {
             return 0;
         }
-        s32 v4 = mUnk_19c[v1][v2];
+        s32 v4 = mUnk_19c[a][b];
         if (v4 == -1) {
             return 0;
         }
         if (c == v4) {
             return i;
         }
-        v1 += d;
-        v2 += e;
+        a += d;
+        b += e;
     }
 }
 

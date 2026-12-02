@@ -30,9 +30,6 @@ void UnkStruct_020f55ac::func_ov128_020f5e90() {
     mUnk_36a0 = 60;
 }
 
-// non-matching: regs, sched: the +0x528 load goes through r1 into r2 (sub r2, r2, r7), not r0 into r0; str fp, [sp,
-// #16] comes before add r0, r0, #6144, and cmp r5, #32768 comes after sub r1, r1, r6, not right after asr r5, r0, #1;
-// 11 words differ (first +0x2b8)
 void UnkStruct_020f55ac::func_ov128_020f5ec0() {
     mUnk_3694++;
     if (mUnk_3694 >= 999999) {
@@ -100,8 +97,7 @@ void UnkStruct_020f55ac::func_ov128_020f5ec0() {
                     if (v8 >= 0x8000) {
                         v8 = 0x8000;
                     }
-                    v9.mUnk_04 = mUnk_2520.mUnk_04.mUnk_04 - v7;
-                    v9.mUnk_08 = mUnk_2520.mUnk_04.mUnk_08 - v6;
+                    v9.func_ov000_020a8de8_inline(mUnk_2520.mUnk_04.mUnk_04 - v7, mUnk_2520.mUnk_04.mUnk_08 - v6);
                     if (func_02045cd0((UnkStruct_020391e8 *) &v9) != 0) {
                         func_02045f14((UnkStruct_020391e8 *) &v9, v8);
                     }

@@ -512,20 +512,20 @@ void UnkStruct_020ee918::func_v0() {
     s32 v2 = mUnk_10.mUnk_04 >> 12;
     s32 v3 = mUnk_10.mUnk_08 >> 12;
     s32 v6 = v2 + 16;
-    s32 v7 = v3 + 24;
+    v3 = v3 + 24;
     void *v5;
-    if (mUnk_3f == 0) {
-        v5 = data_ov129_0212213c[data_ov129_0211a7a0[v4]];
-    } else {
+    if (mUnk_3f != 0) {
         v5 = data_ov129_0212213c[data_ov129_0211a7a0[v4] + 19];
+    } else {
+        v5 = data_ov129_0212213c[data_ov129_0211a7a0[v4]];
     }
     if (v1 == 6) {
-        func_ov127_0209a024(v5, v6, v7, -1, -1);
+        func_ov127_0209a024(v5, v6, v3, -1, -1);
         return;
     }
     if (mUnk_0c->mUnk_40 == data_020887f0) {
-        func_ov127_02099dc8(v5, v6, v7, -1, -1);
+        func_ov127_02099dc8(v5, v6, v3, -1, -1);
         return;
     }
-    func_ov127_02099ea8(v5, 256 - v6, 192 - v7, -1, -1);
+    func_ov127_02099ea8(v5, 256 - v6, 192 - v3, -1, -1);
 }

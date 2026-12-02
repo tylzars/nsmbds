@@ -309,6 +309,10 @@ u16 func_0204a76c(void) {
 // non-matching: seven zero stores strh r0, [sp, #26] to strh r0, [sp, #38] each followed by its ldrh and the strh to [r2],
 // not zero stores through add r1, sp, #26 (strh r0, [r1] to strh r0, [r1, #12]) before the ldrh loads;
 // orr ip, r2, r1 with strb ip, [sp, #4] after add r1, sp, #6, not orr r2, r2, r1 and strb r2, [sp, #4] before add r0, sp, #44; size 0x128 vs 0x12c
+typedef struct {
+    u16 mUnk_00[7];
+} Unk0204a640;
+
 void func_0204a640(s32 a, s32 b) {
     Unk0204a1ccB x;
     Unk0204a1ccC o;
@@ -318,13 +322,14 @@ void func_0204a640(s32 a, s32 b) {
     x.mUnk_01 = o.mUnk_18;
     MI_CpuCopy8(o.mUnk_04, x.mUnk_02, o.mUnk_18 * 2);
     x.mUnk_00 &= ~0xf0;
-    x.mUnk_16[0] = 0;
-    x.mUnk_16[1] = 0;
-    x.mUnk_16[2] = 0;
-    x.mUnk_16[3] = 0;
-    x.mUnk_16[4] = 0;
-    x.mUnk_16[5] = 0;
-    x.mUnk_16[6] = 0;
+    u16 *q1 = x.mUnk_16;
+    q1[0] = 0;
+    q1[1] = 0;
+    q1[2] = 0;
+    q1[3] = 0;
+    q1[4] = 0;
+    q1[5] = 0;
+    q1[6] = 0;
     data_0208b838[0] = x.mUnk_16[0];
     data_0208b838[1] = x.mUnk_16[1];
     data_0208b838[2] = x.mUnk_16[2];

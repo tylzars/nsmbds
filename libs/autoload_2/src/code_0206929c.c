@@ -44,6 +44,13 @@ s32 func_020694b8(FSFile *a) {
 
 // non-matching: movne r0, r5 after cmp r8, #47 then movne r2, r5 / moveq r2, r6 / ands r0, r2, r0 after cmp r8, #92, not a second beq after cmp r8, #47, then movne r0, r5 and cmp r0, #0
 // after cmp r8, #92; size 0x220 vs 0x21c
+static inline BOOL func_0206929c_inline(u32 c) {
+    BOOL b = FALSE;
+    if (c != 0 && c != '/' && c != '\\') {
+        b = TRUE;
+    }
+    return b;
+}
 s32 func_0206929c(FSFile *a) {
     struct FSDirEntry e;
     const u8 *p;
@@ -55,7 +62,7 @@ s32 func_0206929c(FSFile *a) {
     d = a->mFindDirectory;
     FSi_TranslateCommand(a, 2);
     while (*p != 0) {
-        for (l = 0; b = ((c = p[l]) != 0 && c != '/') & c != '\\', b; l++) {
+        for (l = 0; func_0206929c_inline(c = p[l]); l++) {
         }
 
         if (c != 0 || d != 0) {

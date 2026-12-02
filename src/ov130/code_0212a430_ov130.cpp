@@ -37,10 +37,9 @@ void UnkStruct_0212aec4::func_ov130_0212a4f8(u8 *a) {
     s32 v1 = mUnk_4c;
     for (v2 = 0; v1 != a[v2]; v2++) {
     }
-    mUnk_04 = 384;
     mUnk_06 = v2 * data_ov130_02138b4c[data_02088804 - 1] + data_ov130_02138b48[data_02088804 - 1];
-    mUnk_40.mUnk_04 = 0x80000;
-    mUnk_40.mUnk_08 = mUnk_06 << 12;
+    mUnk_04 = 384;
+    mUnk_40.func_ov000_020a8de8_inline(0x80000, mUnk_06 << 12);
     UnkStruct_020391e8 v3(mUnk_40.mUnk_04, mUnk_40.mUnk_08);
     func_ov130_021244e8(&v3, 0x10000);
 }

@@ -211,9 +211,6 @@ void func_ov010_020f9f50(void) {
     data_ov010_0212ad58 = 0;
 }
 
-// non-matching: addne r0, r0, #4 comes before add r1, r1, #4, not after it; ldr r0, [r6, #28] before ldr r2, [r6, #16]
-// and ldr r7, [r6, #12] before the first smull, not after them; smull r3, r2 and smlal r3, r2 use r3 and r2, not ip
-// and r3; 14 words differ (first +0x78)
 BOOL UnkStruct_020fa7c8::func_ov010_020f9fdc(s32 *a) {
     BOOL v1 = 0;
     mUnk_2c = 0;
@@ -224,10 +221,12 @@ BOOL UnkStruct_020fa7c8::func_ov010_020f9fdc(s32 *a) {
                 mUnk_26--;
                 mUnk_2a |= 4;
             } else {
-                VEC_Add((Unk020f9fdcC *) mUnk_14, (Vec3 *) &mUnk_18->x, (Unk020f9fdcC *) mUnk_14);
-                s32 v2 = mUnk_08.mUnk_08 - mUnk_14->y;
+                mUnk_14->func_ov000_020a0aac_inline(*mUnk_18);
                 s32 v3 = mUnk_08.mUnk_04 - mUnk_14->x;
-                if ((s64) v3 * v3 + (s64) v2 * v2 < (s64) *mUnk_1c * *mUnk_1c) {
+                s32 v2 = mUnk_08.mUnk_08 - mUnk_14->y;
+                s64 l = (s64) v3 * v3;
+ l += (s64) v2 * v2;
+ if (l < (s64) *mUnk_1c * *mUnk_1c) {
                     mUnk_2c = mUnk_04[mUnk_24].mUnk_0e;
                     if (mUnk_2c & 1) {
                         mUnk_2a |= 0xc;
@@ -469,9 +468,6 @@ void func_ov010_020fa838(s32 a) {
     }
 }
 
-// non-matching: v4 in r6, not r5; the data_ov010_0212ae44[i] address in r5, not r6; v10 in r5, not r6; the [sp, #68]
-// reload is in r5 after add r0, sl, sl, lsr #31 with its asr in r3, not in fp before it with its asr in r6; the umull,
-// mla and adc chain uses fp, not r3; 19 words differ (first +0x68)
 void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
     s32 v6;
     u32 v1 = b & 3;
@@ -481,7 +477,7 @@ void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
     UnkStruct_020986e0 *v5;
     u8 i;
     s32 v7;
-    u32 v4 = b & 8;
+    b = b & 8;
     for (i = 0; i < 2; i++) {
         v5 = (UnkStruct_020986e0 *) func_02020608(i);
         if (v5 == 0) {
@@ -498,7 +494,7 @@ void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
             v7 = x - v6;
             v8 = v7 < 0 ? -v7 : v7;
             s32 v9 = data_ov000_020cadb4[i];
-            if (v4 == 0 && v1 == 0) {
+            if (b == 0 && v1 == 0) {
                 if (v2 != 0) {
                     func_ov010_020facfc(0x1200, 16, i, 1);
                 } else if (v9 >= 0x1000) {
@@ -517,8 +513,8 @@ void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
                     func_ov010_020facfc(v9, v11, i, 1);
                 }
             }
-            v8 /= 2;
             s32 v13 = (s32) (((s64) v9 * 0x68000 + 0x800) >> 12);
+            v8 /= 2;
             if (v8 > v13) {
                 v8 = v13;
             }
@@ -529,7 +525,7 @@ void UnkStruct_02039208::func_ov010_020fa888(u32 b, u8 c) {
             UnkStruct_02039208 *v16 = &v5->mUnk_5c;
             UnkStruct_02039208 v15(*v16);
             if (v3 != 0) {
-                func_02043464(&data_ov010_0212ae64[i], v4 == 0 ? v14 : v15.x, 0x3000);
+                func_02043464(&data_ov010_0212ae64[i], b == 0 ? v14 : v15.x, 0x3000);
                 v15.x = data_ov010_0212ae64[i];
             } else {
                 data_ov010_0212ae64[i] = v14;

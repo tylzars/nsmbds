@@ -158,12 +158,21 @@ UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
 
 // non-matching: size: mov r1, #1536 and rsb sl, r1, #0 vs mov r0, #3072 and rsb r3, r0, #0; add r0, sl, #1536 inside
 // the loop vs add r0, r3, #1536 before it; umull ip, r3, r4, r5 vs umull r5, lr, r4, ip; size 0x190 vs 0x1ac
+static inline void func_ov090_0217e190_inline(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
+static inline void func_ov090_0217e190_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
 void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 3;
-    s16 v1 = mUnk_10;
-    s16 v2 = mUnk_12;
+    s32 v1 = mUnk_10;
+    s32 v2 = mUnk_12;
     u32 v3 = (u16) v1 << 16;
     u32 v4 = (u16) v2 << 16;
     s16 v5 = -0xc00;
@@ -172,20 +181,19 @@ void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1800000;
     reg_G3_VTX_XY = v4 | (u16) v5;
-    v5 = v5 + 0x600;
+    v5 += 0x600;
     s32 v6 = 0x2000;
     s32 v7 = 0x180;
     for (s32 i = 0; i < 4; i++) {
         s32 v8 = data_02080304[(v6 >> 4) * 2];
-        u16 v9 = v5;
-        v5 = v5 + 0x600;
-        v6 = (u16) (v6 + 0x2000);
+            v6 = (u16) (v6 + 0x2000);
         u16 v10 = (s16) v7;
         reg_G3_TEXCOORD = v10;
         s32 v11 = MUL_FIXED12_ROUNDED(b, v8) >> 6;
-        reg_G3_VTX_XY = v9 | (u16) (v1 + v11) << 16;
+        func_ov090_0217e190_inline(v5, v1 + v11);
         reg_G3_TEXCOORD = v10 | 0x1800000;
-        reg_G3_VTX_XY = v9 | (u16) (v2 - v11) << 16;
+        func_ov090_0217e190_inline(v5, v2 - v11);
+        v5 = v5 + 0x600;
         v7 = v7 + 0x180;
     }
     reg_G3_END_VTXS = 0;
@@ -243,22 +251,20 @@ void func_ov090_0217e4d8(void) {
     func_ov090_0217e3e4();
 }
 
-// non-matching: regs: b + (v0 >> 1) in r6 vs r4 (add r6, r4, r2, asr #1) and the value 1 stored to reg_G3_BEGIN_VTXS in
-// r4 vs r6 (mov r4, #1); 5 words differ (first +0x40)
 void UnkStruct_0217e4f0::func_ov090_0217e4f0(UnkStruct_02039208 *a, s32 b) {
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     s32 v0 = -b;
+    reg_G3_BEGIN_VTXS = 1;
     s32 v1 = v0 >> 1;
     u16 v2 = (v1 - 0x10000) << 10 >> 16;
     u16 v3 = v1 << 10 >> 16;
     b = b + (v0 >> 1);
     u16 v5 = b << 10 >> 16;
-    u16 v6 = (b + 0x10000) << 10 >> 16;
-    reg_G3_BEGIN_VTXS = 1;
     u16 v7 = mUnk_10;
     u16 v8 = mUnk_12;
     reg_G3_TEXCOORD = 0;
+    u16 v6 = (b + 0x10000) << 10 >> 16;
     reg_G3_VTX_16 = v2 | v7 << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;

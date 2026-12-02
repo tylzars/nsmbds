@@ -18,6 +18,18 @@ static inline BOOL func_ov013_02130c78_inline(Unk0212f900A *a, Unk0212f900A *b) 
 
 // non-matching: size, frame: `mov ip, #1` before `ldr r1, [r4, #2528]` with the flag tested by `cmp ip, #0`, not `mov r3, #1` after
 // `cmp r2, r3` with the flag tested by `cmp r3, #0`; size 0x1b0 vs 0x1bc
+static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212f900A *b) {
+    const Unk0212f900A *p = a;
+    const Unk0212f900A *q = b;
+    BOOL r = 1;
+    if (p->mUnk_00 == q->mUnk_00) {
+        if (p->mUnk_04 == q->mUnk_04 || p->mUnk_00 == 0) {
+            r = 0;
+        }
+    }
+    return r == 0;
+}
+
 BOOL UnkStruct_021388a8::func_v20() {
     if (mUnk_ada != 0) {
         mUnk_ada--;
@@ -37,11 +49,9 @@ BOOL UnkStruct_021388a8::func_v20() {
         func_ov010_020fa838(mUnk_5c.x);
     }
     Unk0212f900A t = data_ov013_0213b760;
-    if (!func_ov013_02130c78_inline(&mUnk_9e0, &t) && mUnk_ab5 != 2) {
+    if (!func_021388a8_v20_inline(&mUnk_9e0, &t) && mUnk_ab5 != 2) {
         UnkStruct_02039208 v;
-        v.x = mUnk_a6c.x;
-        v.y = mUnk_a6c.y - 0x8000;
-        v.z = mUnk_a6c.z;
+        v.func_ov010_02105640_inline(mUnk_a6c.x, mUnk_a6c.y - 0x8000, mUnk_a6c.z);
         {
             UnkStruct_02039208 w = v;
             func_0202004c((Unk0202004c *) &w);
@@ -211,15 +221,14 @@ void UnkStruct_021388a8::func_ov013_02130540() {
     mUnk_3f4.func_02018fb8(*((volatile u16 *) ((s32) (t + mUnk_a68))), 4, 0, 0x800, 0);
 }
 
-// non-matching: frame, regs, sched: `strh r3, [sp, #16]`, `strh r5, [sp, #8]`, `strh r4, [sp, #10]` in that order, not [sp, #10], [sp,
-// #16], [sp, #8]; `ldrsb r2, [r1, #104]` loads into r2 and `add r1, sp, #14` into r1, with `lsl ip, r2, #1` and `ldrh
-// r2, [r1, ip]`, not `ldrsb r1, [r1, #104]` into r1 and `add r3, sp, #14` into r3 with `lsl r2, r1, #1` and `ldrh r1,
-// [r3, r2]`; 11 words differ
 void UnkStruct_021388a8::func_ov013_021304bc() {
-    u16 t[3] = {data_ov013_0213b3dc[0], data_ov013_0213b3dc[1], data_ov013_0213b3dc[2]};
-    u16 u[3] = {data_ov013_0213b39c[0], data_ov013_0213b39c[1], data_ov013_0213b39c[2]};
+    struct T3 {
+        u16 a[3];
+    };
+    T3 t = *(T3 *) data_ov013_0213b3dc;
+    T3 u = *(T3 *) data_ov013_0213b39c;
     s32 i = mUnk_a68;
-    mUnk_3f4.func_02018fb8(t[i], 10, 0, u[i], 0);
+    mUnk_3f4.func_02018fb8(t.a[i], 10, 0, u.a[i], 0);
 }
 
 void UnkStruct_021388a8::func_ov013_02130414() {

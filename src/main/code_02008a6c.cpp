@@ -70,7 +70,7 @@ void func_020093f8(s32 a, s32 b) {
     }
 }
 
-u16 func_02009394(u32 a) {
+u32 func_02009394(u32 a) {
     BOOL t;
     if (a & 0xffff0000) {
         t = data_02085a84 != 0;
@@ -347,7 +347,6 @@ void *func_02008a6c(FSFile *a, s32 b) {
     MIUncompContextLZ ctx;
     s32 z;
     MIUncompContextLZ *c;
-    s32 q;
 
     r = 0;
     h = 0;
@@ -382,7 +381,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
                         c = &ctx;
-                        while ((q = func_020085ac(a, m, z)) != -1 && func_020673bc(c, m) != 0) {
+                        while ((z = func_020085ac(a, m, z)) != -1 && func_020673bc(c, m) != 0) {
                         }
                     }
                 }

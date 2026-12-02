@@ -32,8 +32,6 @@ static inline BOOL func_02046090_inline(u64 a) {
     return b;
 }
 
-// non-matching: data_0208c0c0[i] = a is an ldm sl!/stmia lr! loop (subs ip, ip, #1) and the __memcpy of b a ldrb r1, [r3], #1 loop (subs r2, r2, #1),
-// not unrolled strh r1, [r4, r2] / strb r2, [r0, #4] copies with ldrh from [sp, #N]; i gets lsl #16 / asr #16 chains after add r0, r0, #1; size 0x184 vs 0x24c
 Unk0208c0c0 *func_020463f8(void) {
     Unk0208c0c0 a;
     Unk0208e7e0 b;
@@ -48,20 +46,11 @@ Unk0208c0c0 *func_020463f8(void) {
                     MI_CpuFill8(&data_0208c0c0[i], 0, sizeof(Unk0208c0c0));
                 }
                 if (func_0207a7f8(i, &b)) {
-                    __memcpy(&data_0208e7e0[i], &b, sizeof(data_0208e7e0[i]));
-                    i = (s8) i + 1;
-                    i = (s8) i;
-                    i = (u8) i;
-                    i = (s32) i;
-                    i = (s8) i;
-                    i = (s16) i;
-                    i = (s16) i;
-                    i = (s16) i;
-                    i = (s32) i;
+                    data_0208e7e0[i] = b;
                 } else {
                     MI_CpuFill8(&data_0208e7e0[i], 0, sizeof(Unk0208e7e0));
-                    i = i + 1;
                 }
+                i++;
             } while (i < 4);
         }
     }

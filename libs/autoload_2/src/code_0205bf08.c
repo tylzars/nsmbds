@@ -12,45 +12,38 @@ extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 
 // non-matching: b in r8 and a in r9 (mov r8, r1; mov r9, r0), not b in r6 and a in r7; ldrsh r7, [r8, #34] and ldrsh r5, [r8, #32], not ldrsh r3, [r6, #34] and ldrsh r9, [r6, #32];
 // and r6, r0, #255 @ 0xff after the first smull block, not present; add r4, r4, #0, not sub r2, r2, #4096 @ 0x1000; later registers shifted throughout; 64 words differ
-static inline s32 func_0205d048_inline(NNSG3dMatAnmResult *b) {
-    return *((volatile s32 *) (&b->mScaleST[1]));
+static inline s32 func_0205d048_inline(s32 a, s32 b) {
+    return (s32) ((s64) a * b >> 12);
 }
-
-static inline s32 func_0205d048_inline2(NNSG3dMatAnmResult *b) {
-    return *((volatile s32 *) (&b->mScaleST[0]));
-}
-
 void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
-    s32 w;
-    s32 h;
+    s32 w = b->mOrigWidth << 12;
+    s32 h = b->mOrigHeight << 12;
     s32 c;
     s32 s;
-    s32 p;
+    s32 cs;
+    s32 ct;
     s32 r;
-    s32 t;
     s64 u;
     s64 v;
-    s32 d;
-    u16 e;
-    w = b->mOrigWidth << 12;
-    h = b->mOrigHeight << 12;
+    s32 sx;
+    s32 sy;
     FX_DivAsync(h, w);
-    c = (b->mSinCosR)[1];
-    s = (b->mSinCosR)[0];
-    d = *((volatile s32 *) (&b->mScaleST[1]));
-    r = (s32) ((s64) b->mScaleST[0] * s >> 12);
-    r = (u8) r;
-    a[0] = (s32) ((s64) b->mScaleST[0] * c >> 12);
-    a[5] = (s32) ((s64) d * c >> 12);
-    a[1] = (t = (s32) ((s64) b->mScaleST[1] * s >> 12)) * FX_GetDivResult() >> 12;
+    c = b->mSinCosR[1];
+    s = b->mSinCosR[0];
+    sx = b->mScaleST[0];
+    sy = b->mScaleST[1];
+    a[0] = func_0205d048_inline(sx, c);
+    r = func_0205d048_inline(sx, s);
+    ct = func_0205d048_inline(sy, c);
+    a[5] = ct;
+    a[1] = func_0205d048_inline(sy, s) * FX_GetDivResult() >> 12;
     FX_DivAsync(w, h);
-    u = (s64) b->mTransST[0] * s - (s64) b->mTransST[1] * c >> 12;
-    v = b->mTransST[0] * (s64) c + (s64) b->mTransST[1] * s >> 12;
-    p = 0;
-    p += (s32) ((s64) d * c >> 12) + (s32) (u * func_0205d048_inline(b) >> 12);
-    e = *((volatile u16 *) (&b->mOrigWidth));
-    a[12] = (r - (s32) (v * func_0205d048_inline2(b) >> 12)) * e << 4;
-    a[13] = -b->mOrigHeight * (p - (s8) 0x1000) << 4;
+    u = ((s64) b->mTransST[0] * b->mSinCosR[0] - (s64) b->mTransST[1] * b->mSinCosR[1]) >> 12;
+    v = ((s64) b->mTransST[0] * b->mSinCosR[1] + (s64) b->mTransST[1] * b->mSinCosR[0]) >> 12;
+    sy = ct + (s32) (u * b->mScaleST[1] >> 12);
+    sx = r - (s32) (v * b->mScaleST[0] >> 12);
+    a[12] = b->mOrigWidth * sx << 4;
+    a[13] = -b->mOrigHeight * (sy - 0x1000) << 4;
     a[4] = -r * FX_GetDivResult() >> 12;
 }
 
@@ -166,7 +159,6 @@ void func_0205cc9c(s32 *a, NNSG3dMatAnmResult *b) {
     a[13] = 0;
 }
 
-// non-matching: ldr r0, [sp] then add r1, sp, #4 and mov r2, #18 before the final bl, not add r1, sp, #0, ldr r0, [sp] and add r1, r1, #4; size 0x188 vs 0x18c
 void func_0205cb10(NNSG3dMatAnmResult *a) {
     s32 v[19];
     if (a->mFlag & 8) {
@@ -209,7 +201,7 @@ void func_0205cb10(NNSG3dMatAnmResult *a) {
         v[7] = (s32) ((s64) a->mMagH * v[7] >> 12);
         v[15] = (s32) ((s64) a->mMagH * v[15] >> 12);
     }
-    func_01ff8f20(v[0], &v[1], 18);
+    func_01ff8f20(v[0], (u32 *) v + 1, 18);
 }
 
 void func_0205c9fc(s32 *a, NNSG3dMatAnmResult *b) {
@@ -359,24 +351,28 @@ void func_0205c5e8(s32 *a, NNSG3dMatAnmResult *b) {
     a[13] = 0;
 }
 
-// non-matching: ldrne ip, [pc, #276] and ldreq ip, [pc, #272] followed by one str ip, [sp], zero stored from r0, not ldrne r0, strne r0, [sp], ldreq r0 and
-// streq r0, [sp], zero stored from r1 (mov r1, #0); add r1, sp, #4, not add r1, sp, #0; size 0x140 vs 0x148
 void func_0205c4a0(NNSG3dMatAnmResult *a) {
     s32 v[19];
+    s32 z;
 
-    v[0] = (a->mFlag & 8) ? 0x101610 : 0x101810;
-    v[17] = 0x1000;
+    z = 0;
+    if (a->mFlag & 8) {
+        v[0] = 0x101610;
+    } else {
+        v[0] = 0x101810;
+    }
     v[1] = 3;
     v[18] = 2;
-    v[16] = 0;
-    v[13] = 0;
-    v[12] = 0;
-    v[11] = 0;
-    v[10] = 0;
-    v[9] = 0;
-    v[8] = 0;
-    v[5] = 0;
-    v[4] = 0;
+    v[16] = z;
+    v[13] = z;
+    v[12] = z;
+    v[11] = z;
+    v[10] = z;
+    v[9] = z;
+    v[8] = z;
+    v[5] = z;
+    v[4] = z;
+    v[17] = 0x1000;
     data_020855f8[a->mFlag & 7](&v[2], a);
     if (a->mMagW != 0x1000) {
         v[2] = (s32) (((s64) a->mMagW * v[2]) >> 12);
@@ -388,7 +384,7 @@ void func_0205c4a0(NNSG3dMatAnmResult *a) {
         v[7] = (s32) (((s64) a->mMagH * v[7]) >> 12);
         v[15] = (s32) (((s64) a->mMagH * v[15]) >> 12);
     }
-    func_01ff8f20(v[0], &v[1], 18);
+    func_01ff8f20(v[0], (u32 *) v + 1, 18);
 }
 
 void func_0205c370(NNSG3dJntAnmResult *a) {
@@ -469,8 +465,6 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
 }
 
-// non-matching: mov r2, #2 and mov r1, #3, not mov r2, #3 and mov r1, #2 (str r2, [sp, #56], not str r1, [sp, #56]); ands r1, r1, #4 with ldr r1, [r0], not ldr r2, [r0] and ands r1, r2, #4;
-// ldr r0, [sp] then add r1, sp, #4 and mov r2, #14 before the final bl, not add r1, sp, #0, ldr r0, [sp] and add r1, r1, #4; size 0x1c0 vs 0x1c4
 void func_0205bf84(NNSG3dMatAnmResult *a) {
     s32 v[15];
     u32 b;
@@ -483,6 +477,7 @@ void func_0205bf84(NNSG3dMatAnmResult *a) {
     } else {
         v[0] = 0x101910;
     }
+    v[1] = 3;
     v[13] = 0;
     v[14] = 2;
     v[10] = 0;
@@ -492,8 +487,8 @@ void func_0205bf84(NNSG3dMatAnmResult *a) {
     v[5] = 0;
     v[4] = 0;
     v[3] = 0;
-    v[1] = 3;
-    if (a->mFlag & 4) {
+    e = a->mFlag;
+    if (e & 4) {
         v[11] = 0;
         v[12] = 0;
         if (a->mFlag & 1) {
@@ -525,7 +520,7 @@ void func_0205bf84(NNSG3dMatAnmResult *a) {
         v[12] = (s32) ((s64) a->mMagH * v[12] >> 12);
     }
     b = v[0];
-    func_01ff8f20(b, &v[1], 14);
+    func_01ff8f20(b, (u32 *) v + 1, 14);
 }
 
 void func_0205bf08(NNSG3dJntAnmResult *a) {

@@ -174,6 +174,14 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 a) {
 
 // non-matching: movne r0, #1 / mov r0, #0 then cmp r0, #0 after the two ldrb tests, not mov r2, #0 before the first
 // ldrb and movne r2, #1 then cmp r2, #0; size 0xc8 vs 0xc4
+static inline BOOL func_ov128_020dbe9c_inline2(u8 a) {
+    BOOL r = FALSE;
+    if (data_0208b4c8[a].mUnk_00 != 0) {
+        r = data_0208b4c8[a].mUnk_01 != 0;
+    }
+    return r;
+}
+
 BOOL UnkStruct_020db4a4::func_ov128_020dbe9c() {
     u8 v1;
     s32 v3;
@@ -183,7 +191,7 @@ BOOL UnkStruct_020db4a4::func_ov128_020dbe9c() {
     }
     if (func_ov128_020db878() == 0) {
         v1 = data_0208b4c4;
-        if (func_ov128_020dbe9c_inline(v1) != 0) {
+        if (func_ov128_020dbe9c_inline2(v1)) {
             v3 = data_0208b4c8[v1].mUnk_02 - (mUnk_0c.mUnk_04 >> 12);
             v4 = data_0208b4c8[v1].mUnk_03 - (mUnk_0c.mUnk_08 >> 12);
             if (v3 > 7 && v3 < 40 && v4 > 0 && v4 < 49) {

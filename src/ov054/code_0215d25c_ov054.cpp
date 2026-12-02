@@ -137,7 +137,6 @@ void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-// non-matching: size, frame: no cmp r0, r1 between movgt r3, #1 and the bgt that follows it; size 0x368 vs 0x364
 BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
     s8 v6 = mUnk_5bd;
     if (v6 == 0) {
@@ -172,7 +171,8 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
                         s32 v3 = mUnk_5c.y;
                         if (mUnk_588 > v3) {
                             v2 = 1;
-                        } else if (mUnk_584 >= v3) {
+                        }
+                        if (mUnk_588 <= v3 && mUnk_584 >= v3) {
                             v2 = 1;
                         }
                     }
@@ -219,8 +219,8 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
             UnkStruct_02039208 v4 = mUnk_560;
             UnkStruct_02039208 v5(0x1000, 0x1000, 0x1000);
             func_ov010_020e6964(1, &v4, 0, mUnk_2bd | 0x10, &v5, 0);
-            func_02012398(0x135, &mUnk_5c);
             mUnk_5b6 = 3;
+            func_02012398(0x135, &mUnk_5c);
         }
         func_ov054_0215db54();
         mUnk_3f4.mUnk_90.func_0201feb8();

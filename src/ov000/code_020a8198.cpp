@@ -136,12 +136,13 @@ u32 UnkStruct_020a6c28::func_ov000_020a917c() {
     return r;
 }
 
-// non-matching: no orr r0, r0, #0 after the func_01ffe778 call; size 0x1c vs 0x20
 u32 UnkStruct_020a6c28::func_ov000_020a915c(s32 *a, u32 b) {
     UnkStruct_020a6c28 *p = this;
 
-    func_01ffe778((u32 *) a, b);
+    u32 r = 0;
+    r |= func_01ffe778((u32 *) a, b);
     p->mUnk_64.mUnk_04 = p->mUnk_18->x;
+    return r;
 }
 
 u32 UnkStruct_020a6c28::func_ov000_020a9090(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s8 *c, const Unk020abcfcB *d, Unk020abcfcB *e, Unk020abcfcB *f, UnkStruct_0201d9b8 *g, u8 h) {
@@ -187,8 +188,7 @@ void UnkStruct_020a6c28::func_ov000_020a8de8(UnkStruct_020391e8 *a) {
 
     b.mUnk_04 = a->mUnk_04;
     b.mUnk_08 = a->mUnk_08;
-    c.mUnk_04 = mUnk_18->x;
-    c.mUnk_08 = mUnk_18->y;
+    c.func_ov000_020a8de8_inline(mUnk_18->x, mUnk_18->y);
     switch (mUnk_ad) {
     case 0:
         if (c.mUnk_08 != b.mUnk_08) {

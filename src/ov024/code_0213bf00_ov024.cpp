@@ -199,7 +199,6 @@ BOOL UnkStruct_0213f470::func_ov024_0213c664() {
     return FALSE;
 }
 
-// non-matching: no cmp r0, #0 and beq before the ldrb r1, [r5, #1732] at +0x1c0; size 0x3c4 vs 0x3cc
 BOOL UnkStruct_0213f470::func_ov024_0213c710() {
     s8 v1 = mUnk_6c6;
     if (v1 == 0) {
@@ -255,7 +254,7 @@ BOOL UnkStruct_0213f470::func_ov024_0213c710() {
                     mUnk_690.mUnk_04 = 0;
                 }
             }
-        } else {
+        } else if (mUnk_2cc != 0) {
             mUnk_6c4 = mUnk_6c4 + 1;
             func_ov024_0213cd4c();
             mUnk_690.mUnk_04 = mUnk_690.mUnk_04 + data_ov024_0213f0e0[(mUnk_6c4 >> 2) & 1];
@@ -264,7 +263,7 @@ BOOL UnkStruct_0213f470::func_ov024_0213c710() {
         if (mUnk_5c.y - mUnk_650.y < 0x10000) {
             v2 = FALSE;
             if (mUnk_6c3 == 0) {
-                if (((mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) == 0x37) {
+                if (((u32) (mUnk_3f4.mUnk_90.mUnk_04 << 4) >> 16) == 0x37) {
                     v2 = TRUE;
                 }
             }

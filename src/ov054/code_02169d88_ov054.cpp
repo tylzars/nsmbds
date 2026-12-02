@@ -3,8 +3,6 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 
-// non-matching: size: movne r4, #1 after the func_ov010_020cdc4c call and movne r4, ip after the cmpeq r1, r3 vs addne
-// r0, r4, #1 followed by andne r4, r0, #255 at each; size 0x48c vs 0x494
 s32 UnkStruct_02169a28::func_v0() {
     mUnk_5a0 = 0;
     mUnk_598 = 0;
@@ -90,10 +88,10 @@ s32 UnkStruct_02169a28::func_v0() {
     if (mUnk_588 == 0) {
         if (mUnk_57c != 0) {
             if (func_ov010_020cdc4c(mUnk_56c.mUnk_04, mUnk_56c.mUnk_08) != 0) {
-                v4 = v4 + 1;
+                v4++;
             } else if (data_ov000_020ca2a4.mUnk_00b[0] != 0) {
                 if ((data_0208af3c & ((u64) 1 << (data_ov000_020ca2a4.mUnk_00b[0] - 1))) != 0) {
-                    v4 = v4 + 1;
+                    v4++;
                 }
             }
             if (v4 != 0) {

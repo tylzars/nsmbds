@@ -137,7 +137,8 @@ void UnkStruct_020f0ae8::func_ov129_020f4128(s32 a) {
         s32 b = mUnk_188[a].mUnk_00 >> 12;
         s32 c;
         if (mUnk_188[a].mUnk_3c == 0) {
-            c = 64 - (mUnk_188[a].mUnk_04 >> 12);
+            c = 64;
+            c -= (mUnk_188[a].mUnk_04 >> 12);
         } else {
             c = -96 - (mUnk_188[a].mUnk_04 >> 12);
         }

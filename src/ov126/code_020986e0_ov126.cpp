@@ -167,12 +167,10 @@ void UnkStruct_0209a850::func_ov126_020996c8(s32 a) {
 }
 
 static inline Unk020995dcA func_ov126_020995dc_inline() {
-    Unk020995dcA v1 = *(Unk020995dcA *) &reg_G2S_DB_BG2CNT;
+    volatile Unk020995dcA &v1 = *(volatile Unk020995dcA *) &reg_G2S_DB_BG2CNT;
     return v1;
 }
 
-// non-matching: size: no ldrsh r2, [sp] twice between strh r2, [sp] and ldrh r2, [sp]; ldrh r2, [r0] and lsl r1, r3,
-// #24 vs ldrh r1, [r0] and lsl r2, r3, #24; size 0xe4 vs 0xec
 s32 UnkStruct_0209a850::func_v2() {
     switch (mUnk_40c) {
         case 0:
@@ -181,7 +179,7 @@ s32 UnkStruct_0209a850::func_v2() {
         case 1:
             Unk020995dcA v1 = func_ov126_020995dc_inline();
             mUnk_404 = v1;
-            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (mUnk_404.mUnk_07 << 7) | 0x600 | (mUnk_404.mUnk_02 << 2);
+            reg_G2S_DB_BG2CNT = mUnk_404.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mUnk_404.mUnk_02 << 2;
             break;
         case 2:
             func_ov126_02099700();
@@ -345,9 +343,6 @@ static inline BOOL func_ov126_02098ea8_inline(s32 a) {
     return v1;
 }
 
-// non-matching: regs, order: v4 in r5 vs r9, data_ov130_02137dec in r9 vs r8, data_ov130_021395f4 in r8 vs r6,
-// data_ov130_02137de8 in r7 vs r5, data_ov130_02137de0 in r6 vs r7; ldr r3, [r5, #4] after strh r3, [r5, #42] vs ldr
-// sl, [r9, #4] before strh r2, [r9, #40]; 27 words differ
 void UnkStruct_0209a8c0::func_ov126_02098ea8() {
     s32 v1;
     s32 v2;
@@ -387,22 +382,12 @@ void UnkStruct_0209a8c0::func_ov126_02098ea8() {
         return;
     }
     data_ov130_02137df4 = v1;
-    Unk02137f60D *v4 = (Unk02137f60D *) &data_ov130_02139604;
     Unk02137f60D *v5 = &data_ov130_02137f60[v1];
-    v4->mUnk_00 = v5->mUnk_00;
-    v4->mUnk_02 = v5->mUnk_02;
-    v4->mUnk_03 = v5->mUnk_03;
-    v4->mUnk_04 = v5->mUnk_04;
-    v4->mUnk_08 = v5->mUnk_08;
-    v4->mUnk_0c = v5->mUnk_0c;
-    data_ov130_02139614 = v5->mUnk_10;
-    v4->mUnk_24 = v5->mUnk_24;
-    v4->mUnk_28 = v5->mUnk_28;
-    v4->mUnk_2a = v5->mUnk_2a;
-    data_ov130_02137dec = v4->mUnk_28;
-    data_ov130_021395f4 = v4->mUnk_04;
-    data_ov130_02137de8 = v4->mUnk_03;
-    data_ov130_02137de0 = v4->mUnk_2a;
+    (*(Unk02137f60D *) &data_ov130_02139604) = *v5;
+    data_ov130_02137dec = (*(Unk02137f60D *) &data_ov130_02139604).mUnk_28;
+    data_ov130_02137de0 = (*(Unk02137f60D *) &data_ov130_02139604).mUnk_2a;
+    data_ov130_021395f4 = (*(Unk02137f60D *) &data_ov130_02139604).mUnk_04;
+    data_ov130_02137de8 = (*(Unk02137f60D *) &data_ov130_02139604).mUnk_03;
     func_02024bec(337, 0, 0);
     func_ov126_02099bd0(v1);
     func_ov130_021232bc(15);
@@ -487,7 +472,12 @@ void UnkStruct_0209a868::func_v4(s32 a) {
 }
 
 void UnkStruct_0209a868::func_v5(s32 a) {
-    s32 v1 = a == 161 ? 96 : 128;
+    u16 v1;
+    if (a == 161) {
+        v1 = 96;
+    } else {
+        v1 = 128;
+    }
     func_02018a14((u8 *)G2S_GetBG1CharPtr(), 0, 0, (u16 *)G2S_GetBG1ScrPtr(), 0, 32, 32);
     func_0201846c(a, 0, v1, 1, 0);
     data_0208b590 |= 6;

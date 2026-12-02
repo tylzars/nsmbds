@@ -188,11 +188,10 @@ void UnkStruct_020f0ae8::func_ov129_020f3728(s32 a) {
 void UnkStruct_020f0ae8::func_ov129_020f3848(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
     s32 j;
-    s32 e = a - 1;
-    s32 f = b - 1;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            s32 v1 = f + i;
+            s32 e = a - 1;
+            s32 v1 = b - 1 + i;
             s32 v3 = (v1 & 7) << 2;
             s32 v4 = (v1 >> 3) << 5;
             s32 v2 = e + j;

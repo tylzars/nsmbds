@@ -1,18 +1,11 @@
 #include "main/code_02010d6c.h"
 
-static inline u32 func_02011058_inline(u8 g) {
-    u32 f;
-    u32 h;
+static inline BOOL func_02011058_inline2() {
+    return data_020887fc != 0 && data_020887fc != 9;
+}
 
-    f = 0;
-    h = 0;
-    if (g != 0 && g != 9) {
-        f = 1;
-    }
-    if (f && g != 8) {
-        h = 1;
-    }
-    return h;
+static inline BOOL func_02011058_inline() {
+    return func_02011058_inline2() && data_020887fc != 8;
 }
 
 void func_02011988(void) {
@@ -263,7 +256,6 @@ BOOL func_02011328(u32 a) {
     return func_02011238(41, (u8) (1 << a));
 }
 
-// non-matching: the first `movne #1` and `cmp` use r3 and the second use r0, not the first in r0 and the second in r3; 4 words differ
 BOOL func_02011238(u32 a, u32 b) {
     s32 i;
     u8 g;
@@ -271,8 +263,7 @@ BOOL func_02011238(u32 a, u32 b) {
     u32 h;
     u32 k;
 
-    g = data_020887fc;
-    h = func_02011058_inline(g);
+    h = func_02011058_inline();
     if (h) {
         k = data_02088800 == 2 ? 1 : 0;
         if (!k) {
@@ -293,7 +284,6 @@ BOOL func_02011238(u32 a, u32 b) {
     return 1;
 }
 
-// non-matching: the first `movne #1` and `cmp` use r2 and the second use r1, not the first in r1 and the second in r2; 4 words differ
 BOOL func_02011058(void) {
     u32 a;
     u32 b;
@@ -307,8 +297,7 @@ BOOL func_02011058(void) {
     u32 m;
     u32 n;
 
-    g = data_020887fc;
-    h = func_02011058_inline(g);
+    h = func_02011058_inline();
     if (!h) {
         data_02088a50 = 0;
         return 1;

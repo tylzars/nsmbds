@@ -154,8 +154,6 @@ s32 UnkStruct_0218258c::func_v9() {
     return TRUE;
 }
 
-// non-matching: size: strb r0, [r4, #1657] vs add r0, r4, r0 and strb r1, [r0, #1] with ldr r0, [pc, #52] before mov
-// r1, #0; size 0x84 vs 0x90
 BOOL UnkStruct_0218258c::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
@@ -165,8 +163,9 @@ BOOL UnkStruct_0218258c::func_v20() {
     mUnk_4b0.func_ov000_020ab2cc();
     mUnk_51c.func_ov000_020ab2cc();
     mUnk_588.func_ov000_020ab2cc();
-    mUnk_678[0] = 0;
-    mUnk_678[1] = 0;
+    u8 *p = (u8 *) mUnk_678;
+    p[0] = 0;
+    p[1] = 0;
     mUnk_668.x = mUnk_5c.x;
     mUnk_668.y = mUnk_5c.y;
     mUnk_668.z = mUnk_5c.z;

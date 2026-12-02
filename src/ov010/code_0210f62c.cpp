@@ -261,8 +261,6 @@ BOOL UnkStruct_021284e8::func_ov010_0210fda4() {
     return 1;
 }
 
-// non-matching: addeq/moveq/strheq for 30 and addne/movne/strhne for 60 after cmp r0, #0, not bne with an add, mov,
-// strh in each branch and a b after the first; size 0x288 vs 0x290
 BOOL UnkStruct_021284e8::func_ov010_0210ff04() {
     s32 v1;
     switch (mUnk_b9e) {
@@ -274,10 +272,13 @@ BOOL UnkStruct_021284e8::func_ov010_0210ff04() {
             mUnk_cc.y = 0;
             mUnk_9c.mUnk_06 = 0;
             func_ov010_02120bb8(0x3e, 0, 0, 0x800, 0);
-            if (mUnk_7ac == 0) {
-                mUnk_b50 = 30;
-            } else {
-                mUnk_b50 = 60;
+            switch (mUnk_7ac) {
+                case 0:
+                    mUnk_b50 = 30;
+                    break;
+                default:
+                    mUnk_b50 = 60;
+                    break;
             }
             mUnk_7a9 = 4;
             mUnk_77c |= 2;

@@ -126,26 +126,24 @@ void UnkStruct_02159fd4::func_ov052_0215a120(UnkStruct_0215954c *a, void *b) {
     }
 }
 
-// non-matching: size, frame: v4 and v5 copy is ldrh r1, [sp, #24] then strh r1, [sp, #28], not ldrsh r1, [sp, #28] then
-// strh r1, [sp, #24]; v6 copy is ldrh ip, [r0, #12] then strh ip, [sp, #32], not ldrsh r0, [r2, r6]; no add r6, r6, #4;
-// size 0x140 vs 0x14c
 void UnkStruct_02159fd4::func_ov052_02159fd4(UnkStruct_0215954c *a) {
     s32 v1 = func_ov052_02153a9c();
     s32 v2 = 0;
     s32 i;
+    Unk02159fd4A v5;
     Unk0215af30 *v3 = &data_ov052_0215af30[a->mUnk_03];
     if (mUnk_08 == 1) {
         Unk02003bf8D v4;
         func_0200429c(&v4, v3->mUnk_00);
-        Unk02003bf8D v5 = v4;
+        v5 = *(Unk02159fd4A *) &v4;
         func_0200d87c(data_ov052_0215c634[1], v5.x, v5.y, v2, 0, 0, (s32 *) &mUnk_34[0], 0, 0, 0);
         v2++;
     }
     for (i = 0; i < v1; i++) {
         if ((mUnk_92 >> i) & 1) {
-            Unk02003bf8D v6 = mUnk_0c[mUnk_08][i];
-            v6.x += mUnk_7c[i];
-            func_0200d87c(data_ov052_0215c634[0], v6.x, v6.y, 0, 0, 0, (s32 *) &mUnk_34[v2 + i], 0, 0, 0);
+            v5 = *(Unk02159fd4A *) &mUnk_0c[mUnk_08][i];
+            v5.x += mUnk_7c[i];
+            func_0200d87c(data_ov052_0215c634[0], v5.x, v5.y, 0, 0, 0, (s32 *) &mUnk_34[v2 + i], 0, 0, 0);
         }
     }
 }
@@ -281,17 +279,17 @@ void UnkStruct_02159b68::func_ov052_02159c1c(UnkStruct_0215954c *a) {
     }
 }
 
-// non-matching: frame, order: v3 and v4 copy is ldrh r1, [sp, #24] then strh r1, [sp, #28], not ldrsh r1, [sp, #28]
-// then strh r1, [sp, #24]; v3 address is add r4, sp, #24, not add r4, sp, #28; 7 words differ (first +0x34)
 void UnkStruct_02159b68::func_ov052_02159b68(UnkStruct_0215954c *a) {
     Unk0215c734 *v1 = &data_ov052_0215c734[a->mUnk_03];
     s32 *v2 = v1->mUnk_04;
     s32 i;
     for (i = 0; i < mUnk_0b; i++, v2++) {
         if ((mUnk_0a >> i) & 1) {
+            volatile Unk02003bf8D v4;
             Unk02003bf8D v3;
             func_0200429c(&v3, *v2);
-            Unk02003bf8D v4 = v3;
+            v4.x = v3.x;
+            v4.y = v3.y;
             func_0200d87c(v1->mUnk_00, v4.x, v4.y, 0, 0, 0, NULL, 0, NULL, 0);
         }
     }
@@ -507,13 +505,7 @@ void func_ov052_021594c4(void) {
     }
 }
 
-UnkStruct_02157190::UnkStruct_02157190() {
-    mUnk_26 = 0;
-}
 
-// non-matching: size: `push {r4, lr}` and a `bl` of the base constructor, then the vtable word to [r4] and zero to
-// [r4, #40], not the base stores inline (two data words to [r0] and [r0, #4], [r0, #16], `strb` zero to [r0, #38]) then
-// the vtable word to [r0] and zero to [r0, #40] with `bx lr`; size 0x28 vs 0x38
 UnkStruct_02159464::UnkStruct_02159464() : mUnk_28(0) {}
 
 UnkStruct_021570b0 *func_ov052_02159388(void) {

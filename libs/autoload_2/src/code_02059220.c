@@ -313,25 +313,25 @@ void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d) {
             t.mUnk_30 = k->mUnk_24;
             t.mUnk_34 = k->mUnk_28;
             q = &k->mUnk_2c;
-            if (k->mUnk_1e & 2) {
-                t.mUnk_00 |= 1;
-            } else {
+            if (!(k->mUnk_1e & 2)) {
                 t.mUnk_18 = q[0];
                 t.mUnk_1c = q[1];
                 q += 2;
-            }
-            if (k->mUnk_1e & 4) {
-                t.mUnk_00 |= 2;
             } else {
+                t.mUnk_00 |= 1;
+            }
+            if (!(k->mUnk_1e & 4)) {
                 t.mUnk_20 = ((s16 *)q)[0];
                 t.mUnk_22 = ((s16 *)q)[1];
                 q = (u32 *)((s16 *)q + 2);
-            }
-            if (k->mUnk_1e & 8) {
-                t.mUnk_00 |= 4;
             } else {
+                t.mUnk_00 |= 2;
+            }
+            if (!(k->mUnk_1e & 8)) {
                 t.mUnk_24 = q[0];
                 t.mUnk_28 = q[1];
+            } else {
+                t.mUnk_00 |= 4;
             }
             fn(&t);
         }

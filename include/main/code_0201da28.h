@@ -39,6 +39,14 @@ struct Unk0201e1d4C {
     /* 13 */ u8 mUnk_13;
 };
 
+struct Unk0201ed98B {
+    /* 00 */ s16 x;
+    /* 02 */ s16 y;
+    inline Unk0201ed98B() {}
+    inline Unk0201ed98B(const Unk0201ed98B &o) { x = o.x; y = o.y; }
+    inline ~Unk0201ed98B() {}
+};
+
 struct Unk0201ed98A {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

@@ -318,7 +318,7 @@ void UnkStruct_021702c8::func_ov054_02165cb8() {
         return;
     }
     s32 v5 = (mUnk_440 - 0x1000 + mUnk_444) & 0x1ff000;
-    s32 v4 = mUnk_440 - 0x1000;
+    const s32 v4 = mUnk_440 - 0x1000;
     G3_LoadMtx43(v8);
     reg_G3_MTX_TRANS = v4;
     reg_G3_MTX_TRANS = mUnk_40c.y;

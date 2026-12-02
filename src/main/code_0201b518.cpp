@@ -55,24 +55,18 @@ void UnkStruct_0201c0f4::func_0201c01c() {
 
 void UnkStruct_0201c0f4::func_v2() {}
 
-// non-matching: size, frame: push {r4, r5, r6, r7, r8, r9, sl, fp, lr} and sub sp, sp, #12 with the sign words in r9
-// and fp (`asr r9, sl, #31`), not push {r4, r5, r6, r7, r8, r9, lr} and sub sp, sp, #36 with the sign words stored by
-// `str r3, [sp, #4]` and `str r3, [sp, #12]`; size 0x160 vs 0x17c
 void UnkStruct_0201c0f4::func_v3() {
     s32 i;
-    s64 s;
-    s64 c;
-    s32 dx;
-    s32 dy;
+    s32 s;
+    s32 c;
     Unk0201b0e8B *n;
     Unk0200b2ac *o;
 
     i = ((u16) mUnk_4c >> 4) * 2;
     n = mUnk_10;
-    dy = mUnk_20.mUnk_08 - mUnk_38.mUnk_08;
     s = data_02080304[i];
-    dx = mUnk_20.mUnk_04 - mUnk_38.mUnk_04;
     c = data_02080304[i + 1];
+    UnkStruct_02039208 d(mUnk_20.mUnk_04 - mUnk_38.mUnk_04, mUnk_20.mUnk_08 - mUnk_38.mUnk_08, 0);
     if (n == 0) {
         return;
     }
@@ -81,10 +75,10 @@ void UnkStruct_0201c0f4::func_v3() {
             o = n->mUnk_08;
             if (mUnk_51 == 1) {
                 if (!(u8) (n->mUnk_32 & 8)) {
-                    o->mUnk_04 += dx;
+                    o->mUnk_04 += d.x;
                 }
                 if (!(mUnk_4e & 0x40)) {
-                    o->mUnk_08 += dy;
+                    o->mUnk_08 += d.y;
                 }
             } else {
                 s32 x;
@@ -93,7 +87,8 @@ void UnkStruct_0201c0f4::func_v3() {
                 x = (s32) (((s64) n->mUnk_28 * c + 0x800) >> 12);
                 y = (s32) (((s64) n->mUnk_28 * s + 0x800) >> 12);
                 if (!(u8) (n->mUnk_32 & 8)) {
-                    o->mUnk_04 = (o->mUnk_04 & ~data_02085aa4) + ((mUnk_20.mUnk_04 + x) & data_02085aa4);
+                    s32 t = mUnk_20.mUnk_04 + x;
+                    o->mUnk_04 = (o->mUnk_04 & ~data_02085aa4) + (t & data_02085aa4);
                 }
                 if (!(mUnk_4e & 0x40)) {
                     o->mUnk_08 = mUnk_20.mUnk_08 + y;

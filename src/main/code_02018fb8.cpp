@@ -133,7 +133,7 @@ NNSG3dResMat *UnkStruct_02019948::func_020197fc() {
     return OFFSET_PTR(NNSG3dResMat, mUnk_58, mUnk_58->mOfsMat);
 }
 
-s32 UnkStruct_02019948::func_020197e0(s32 a) {
+s32 UnkStruct_02019948::func_020197e0(u8 *a) {
     return func_0205a390((struct Unk0205a390 *) &func_020197fc()->mDict, (struct Unk0205a390K *) a);
 }
 
@@ -141,7 +141,7 @@ NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
     return &mUnk_58->mNodeInfo;
 }
 
-s32 UnkStruct_02019948::func_020197bc(s32 a) {
+s32 UnkStruct_02019948::func_020197bc(u8 *a) {
     return func_0205a390((struct Unk0205a390 *) func_020197d4(), (struct Unk0205a390K *) a);
 }
 

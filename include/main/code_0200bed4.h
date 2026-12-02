@@ -90,6 +90,18 @@ struct Unk0200c600 {
     /* 02 */ s16 mUnk_02;
 };
 
+struct Unk0200c600A {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+
+    Unk0200c600A() {}
+    Unk0200c600A(const Unk0200c600A &a) {
+        mUnk_00 = a.mUnk_00;
+        mUnk_02 = a.mUnk_02;
+    }
+    ~Unk0200c600A() {}
+};
+
 extern s32 data_020876f8;
 extern Unk02087fe0 data_02087fe0[];
 extern u16 data_020876ec;

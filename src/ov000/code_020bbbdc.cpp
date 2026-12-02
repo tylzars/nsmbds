@@ -72,11 +72,11 @@ void Unk020bbbdcA::func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d) {
     mUnk_5d0[c].mUnk_08 = 0;
     mUnk_5d0[c].mUnk_0c = 0;
     mUnk_5d0[c].mUnk_18 = 0;
-    data_ov000_020caedc[c][0] = 0;
-    data_ov000_020caee0[c][0] = 0;
+    data_ov000_020caed8[c].x = 0;
+    data_ov000_020caed8[c].y = 0;
     data_ov000_020caca4[c] = 0;
     data_ov000_020cacd4[c] = 0;
-    data_ov000_020caee4[c][0] = 0;
+    data_ov000_020caed8[c].z = 0;
     mUnk_71f0[c].mUnk_08 = 0;
     mUnk_71f0[c].mUnk_0c = 0;
     mUnk_71f0[c].mUnk_10 = 0;

@@ -142,9 +142,14 @@ s32 UnkStruct_02125dec::func_v0() {
     return 1;
 }
 
-// non-matching: v2 in r3, v3 in r2, v5 in r0, v6 in r5, not r2, r0, r5, ip; sub for v7 - v3 before sub for v3 - v6, not
-// after it; 31 words differ (first +0x70)
 BOOL UnkStruct_02125dec::func_ov010_020dcee8(s32 a) {
+    s32 v8;
+    s32 v6;
+    s32 v2;
+    s32 v7;
+    s32 v5;
+    s32 v9;
+    s32 v4;
     s32 v1 = mUnk_54e;
     if (v1 == 0) {
         mUnk_54e = v1 + 1;
@@ -158,38 +163,38 @@ BOOL UnkStruct_02125dec::func_ov010_020dcee8(s32 a) {
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
     } else {
-        s32 v2 = mUnk_54f & 1;
-        s32 v3 = mUnk_5c.y;
-        s32 v4 = mUnk_54c;
-        s32 v5 = (v2 + 1) & 1;
-        s32 v6 = mUnk_53c[v2];
-        s32 v7 = mUnk_53c[v5];
+        v2 = mUnk_54f & 1;
+        v1 = mUnk_5c.y;
+        v4 = mUnk_54c;
+        v5 = (v2 + 1) & 1;
+        v6 = mUnk_53c[v2];
+        v7 = mUnk_53c[v5];
         if (v2 != 0) {
-            v3 = -v3;
+            v1 = -v1;
             v6 = -v6;
             v7 = -v7;
         }
-        s32 v8 = (v7 - v3) >> 4;
-        s32 v9 = ((v3 - v6) >> 4) + 0x200;
-        v8 = v8 + 0x200;
+        v9 = v1 - v6;
+        v8 = ((v7 - v1) >> 4) + 0x200;
+        v9 = (v9 >> 4) + 0x200;
         if (v9 >= v8) {
             v9 = v8;
         }
         if (v9 > v4) {
             v9 = v4;
         }
-        v3 = v3 + v9;
-        if (v3 >= v7) {
+        v1 = v1 + v9;
+        if (v1 >= v7) {
             v9 = 0;
-            v3 = v7;
+            v1 = v7;
             mUnk_54f = v5;
         }
         if (v2 != 0) {
             v9 = -v9;
-            v3 = -v3;
+            v1 = -v1;
         }
         mUnk_cc.y = v9;
-        mUnk_5c.y = v3;
+        mUnk_5c.y = v1;
         if (mUnk_548 != 0) {
             if ((data_0208af3c & mUnk_334) == 0) {
                 func_ov010_020dd12c(data_ov010_02125db8, 0);
@@ -342,29 +347,37 @@ s32 UnkStruct_02125f48::func_v0() {
     return 1;
 }
 
-// non-matching: v2 in ip, v3 in r3, v5 in r1, v6 in r5, not r3, r1, r5, ip; sub for v7 - v3 before sub for v3 - v6, not
-// after it; strbge of mUnk_2bd before the two movge, not after them; 31 words differ (first +0x4c)
 BOOL UnkStruct_02125f48::func_ov010_020dd7e0(s32 a) {
-    s32 v1 = mUnk_564;
+    s32 v1;
+    s32 v2;
+    s32 v4;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v5;
+    s32 v9;
+    s32 v3;
+
+    v1 = mUnk_564;
     if (v1 == 0) {
         mUnk_564 = v1 + 1;
         mUnk_4c4 = *(Unk02125f48FnB *) &data_ov010_02125ef8;
         mUnk_4cc.func_ov000_020ab3b4();
     } else if (v1 != -1) {
-        s32 v2 = mUnk_2bd & 1;
-        s32 v3 = mUnk_54c;
-        s32 v4 = mUnk_560;
-        s32 v5 = (v2 + 1) & 1;
-        s32 v6 = mUnk_550[v2];
-        s32 v7 = mUnk_550[v5];
+        v2 = mUnk_2bd & 1;
+        v3 = mUnk_54c;
+        v4 = mUnk_560;
+        v5 = (v2 + 1) & 1;
+        v6 = mUnk_550[v2];
+        v7 = mUnk_550[v5];
         if (v2 != 0) {
             v3 = -v3;
             v6 = -v6;
             v7 = -v7;
         }
-        s32 v8 = (v7 - v3) >> 4;
-        s32 v9 = ((v3 - v6) >> 4) + 0x200;
-        v8 = v8 + 0x200;
+        v9 = v3 - v6;
+        v8 = ((v7 - v3) >> 4) + 0x200;
+        v9 = (v9 >> 4) + 0x200;
         if (v9 >= v8) {
             v9 = v8;
         }

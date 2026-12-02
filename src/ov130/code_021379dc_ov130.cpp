@@ -15,7 +15,8 @@ void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
     s32 v7 = MUL_FIXED12_ROUNDED(v1, v3);
     s32 v8 = MUL_FIXED12_ROUNDED(v3, v3);
     s32 v11 = MUL_FIXED12_ROUNDED(v4, v1);
-    s32 v9 = 0x1000 - ((v5 + v8) << 1);
+    s32 v9 = 0x1000;
+    v9 -= ((v5 + v8) << 1);
     s32 v10 = MUL_FIXED12_ROUNDED(v3, v2);
     s64 v12 = (s64) v4 * v3;
     s64 v13 = (s64) v4 * v2;
@@ -28,7 +29,9 @@ void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
     b->mAxes.mElements[5] = (v10 + v11) << 1;
     b->mAxes.mElements[6] = ((s32) ((v13 + 0x800) >> 12) + v7) << 1;
     b->mAxes.mElements[7] = (v10 - v11) << 1;
-    b->mAxes.mElements[8] = 0x1000 - ((v5 + v14) << 1);
+    s32 t2 = 0x1000;
+    t2 -= ((v5 + v14) << 1);
+    b->mAxes.mElements[8] = t2;
 }
 
 void Unk021395d0::func_ov130_02137b44() {

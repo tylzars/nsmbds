@@ -337,17 +337,11 @@ void UnkStruct_021284e8::func_ov010_021027c4() {
     func_ov010_0211eda0(data_ov010_02127a98, 0);
 }
 
-// non-matching: sub sp, sp, #4 and add sp, sp, #4, not #52; v1 in ip, v2 in lr, v3 in r6, v5 in r3, v6 in r2, not r5,
-// r4, lr, r2, r6; the mUnk_4b4 and mUnk_4e4 addresses in r4 and r5, not r3 and ip; 29 words differ (first +0x4)
 UnkStruct_02039208 UnkStruct_021284e8::func_ov010_0210280c() {
-    Vec3 *w1 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
     Vec3 *w2 = &mUnk_2c4.mUnk_1cc[1].mRows[3];
-    s32 v1 = w1->x;
-    s32 v2 = w1->y;
-    s32 v3 = w1->z;
-    s32 v4 = w2->x;
-    s32 v5 = w2->y;
-    s32 v6 = w2->z;
+    Vec3 *w1 = &mUnk_2c4.mUnk_1cc[0].mRows[3];
+    UnkStruct_02039208 q(*w2);
+    UnkStruct_02039208 p(*w1);
     if (func_ov010_02102534_inline1(this)) {
         switch (mUnk_76c) {
             case 1:
@@ -362,11 +356,13 @@ UnkStruct_02039208 UnkStruct_021284e8::func_ov010_0210280c() {
             case 30:
             case 56:
             case 57:
-            case 58:
-                return UnkStruct_02039208(v1 + ((v4 - v1) >> 1), v2 + ((v5 - v2) >> 1), v3 + ((v6 - v3) >> 1));
+            case 58: {
+                UnkStruct_02039208 s((q.x - p.x) >> 1, (q.y - p.y) >> 1, (q.z - p.z) >> 1);
+                return UnkStruct_02039208(p.x + s.x, p.y + s.y, p.z + s.z);
+            }
         }
     }
-    return UnkStruct_02039208(v1, v2, v3);
+    return UnkStruct_02039208(p.x, p.y, p.z);
 }
 
 void UnkStruct_021284e8::func_ov010_02102950(s32 b, s32 c, s32 d) {
@@ -512,8 +508,6 @@ void UnkStruct_021284e8::func_ov010_02102d78(UnkStruct_02039208 *b, s16 c, u8 d)
     func_ov010_02103074(0);
 }
 
-// non-matching: VEC_Add arguments are `add r0, r4, #92`, `add r0, r0, #4`, `mov r2, r0`, not `adds r2, r4, #92`,
-// `addne r2, r2, #4`, `adds r0, r4, #92`, `addne r0, r0, #4`; size 0x208 vs 0x20c
 void UnkStruct_021284e8::func_ov010_02102e68() {
     if ((mUnk_780 & 0x10) != 0) {
         return;
@@ -539,8 +533,7 @@ void UnkStruct_021284e8::func_ov010_02102e68() {
         func_ov010_021042fc();
         func_ov010_02109180();
         if (!func_ov010_02102108_inline(mUnk_7a9, 6)) {
-            UnkStruct_02039208 *q = &mUnk_5c;
-            VEC_Add((Vec3 *) ((u8 *) q + 4), &mUnk_94c, (Vec3 *) ((u8 *) q + 4));
+            mUnk_5c.func_ov000_020a0aac_inline(mUnk_94c);
         }
         if (!func_ov010_02102108_inline(mUnk_7ac, 3) && !func_ov010_02102534_inline1(this) &&
             (mUnk_77c & 0x40) != 0) {

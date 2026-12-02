@@ -106,8 +106,7 @@ void UnkStruct_02127324::func_ov010_020f7f28() {
     v3->mUnk_00 = 0x10000;
     v3->mUnk_04 = v7;
     s32 v9 = (v7 >> 4) * 2;
-    mUnk_404.mUnk_04 = mUnk_3f4.x;
-    mUnk_404.mUnk_08 = mUnk_3f4.y;
+    mUnk_404.func_ov000_020a8de8_inline(mUnk_3f4.x, mUnk_3f4.y);
     mUnk_404.mUnk_04 += (s32) (((s64) v10[v9 + 1] * 0x10000 + 0x800) >> 12);
     mUnk_404.mUnk_08 += (s32) (((s64) v10[v9] * 0x10000 + 0x800) >> 12);
     mUnk_3f4.x += (s32) (((s64) v10[v9 + 1] * 0x8000 + 0x800) >> 12);
@@ -150,28 +149,32 @@ BOOL UnkStruct_02127324::func_ov010_020f8158() {
     return 0;
 }
 
-// non-matching: mov r1, r5 and mov r2, r5 before blx r3 with ldr r3, [r0] and ldr r3, [r3, #236], not ldr r1, [r0] and
-// ldr r1, [r1, #236] before blx r1; ldr r8, [r9, #4] and ldr r7, [r8, #96], not ldr r7, [r9, #4] and ldr r8, [r7,
-// #96]; size 0x12c vs 0x124
 BOOL UnkStruct_02127324::func_ov010_020f8200() {
-    s32 v1 = data_ov000_020cae1c[(s8) data_02085a7c] + 0xa000;
+    s32 v1;
+    UnkStruct_020a6c28 *v2;
+    BOOL v4;
+    s8 v5;
+    s32 v6;
+    UnkStruct_020986e0 *v3;
+
+    v1 = data_ov000_020cae1c[(s8) data_02085a7c] + 0xa000;
     if (v1 > mUnk_5c.x) {
         return 0;
     }
-    UnkStruct_020a6c28 *v2 = mUnk_418.mUnk_0c[0];
+    v2 = mUnk_418.mUnk_0c[0];
     for (; v2 != 0; v2 = v2->mUnk_28[0]) {
-        UnkStruct_020986e0 *v3 = v2->mUnk_04;
+        v3 = v2->mUnk_04;
         if (v3 != 0) {
-            BOOL v4 = func_ov010_020f8200_inline(v3);
+            v4 = func_ov010_020f8200_inline(v3);
             if (v4 != 0) {
-                s8 v5 = *(s8 *) ((u8 *) v2 + 0x8e);
+                v5 = *(s8 *) ((u8 *) v2 + 0x8e);
                 if ((u32) v5 < 2) {
-                    s32 v6 = v3->mUnk_5c.x;
+                    v6 = v3->mUnk_5c.x;
                     UnkStruct_02039208 v7;
                     func_ov000_020aaf30(&v3->mUnk_1d0, &v7);
                     if (v6 + v7.x > mUnk_5c.x - 0x10000) {
                         if (v6 + v7.y < mUnk_5c.x + 0x10000) {
-                            if (v3->func_v59(0, 0) == 0) {
+                            if (((UnkStruct_0212c2e4 *) v3)->func_v59() == 0) {
                                 continue;
                             }
                             mUnk_410 = v3;

@@ -1,4 +1,5 @@
 #include "ov129/code_0210bce8_ov129.h"
+#include "autoload_2/code_02043fe0.h"
 #include "registers.h"
 #include "main/code_0202509c.h"
 #include "main/code_02003bf8.h"
@@ -155,12 +156,11 @@ void func_ov129_0210c404(UnkStruct_02039208 *a, Unk0210926cA *b) {
     b->mUnk_02 = c;
 }
 
-// non-matching: size: no sub sp, sp, #8 at entry and no add sp, sp, #8 before bx lr; ldrsh ip, [r0] vs ldrsh r3, [r0];
-// str ip, [r1, #4] before ldr r2, [r2] vs str r2, [r1, #4] after rsb r0, r0, #0; mov r3, #0 with str r3, [r1, #12] vs
-// mov r0, #0 with str r0, [r1, #12]; size 0x48 vs 0x50
 void Unk0210926cA::func_ov129_0210c440(UnkStruct_02039208 *b) {
-    b->x = (mUnk_00 - 128) << 12;
-    b->y = -(s16) (mUnk_02 + ((data_ov129_0211b5ac << 15) >> 16)) << 12;
+    s32 d = data_ov129_0211b5ac;
+    Unk02044280 v(mUnk_00, mUnk_02);
+    b->x = (v.mUnk_00 - 128) << 12;
+    b->y = -(s16) (v.mUnk_02 + ((d << 15) >> 16)) << 12;
     b->z = 0;
 }
 

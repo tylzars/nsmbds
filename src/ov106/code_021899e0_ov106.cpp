@@ -140,9 +140,6 @@ BOOL UnkStruct_0218ad74::func_ov106_02189eec(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs, order: v1 in r5 vs r6, v6 in r7 vs r5, v8 in r6 vs r7 (add r7, sl, r1 vs add r5, sl, r1; mov r6,
-// r5 vs mov r7, r6); add r4, r7, #4 vs add fp, r5, #4; add fp, sl, #1024 vs add r4, sl, #1024; add r0, sl, #96 and str
-// r0, [sp] after add r4, r7, #4 vs before add r5, sl, r1; 26 words differ (first +0x1b0)
 BOOL UnkStruct_0218ad74::func_ov106_02189fe4(s32 a) {
     if (mUnk_4d6 == 0) {
         mUnk_4d6++;
@@ -202,24 +199,21 @@ BOOL UnkStruct_0218ad74::func_ov106_02189fe4(s32 a) {
             mUnk_4cc = v4;
             func_ov106_0218a654();
             if (v3 != 0) {
-                v1 = 0;
-                mUnk_4ac.x = v1;
-                mUnk_4ac.y = v1;
-                mUnk_4ac.z = v1;
+                mUnk_4ac.x = 0;
+                mUnk_4ac.y = 0;
+                mUnk_4ac.z = 0;
                 mUnk_4d8 = -1;
                 UnkStruct_020e9f24 *v7 = mUnk_4a4;
                 UnkStruct_020e9f24 *v10 = v7 + 2;
-                UnkStruct_02039208 *v6 = &mUnk_4ac;
                 do {
-                    for (u32 v8 = v1; v8 < 2; v8++) {
+                    for (u32 v8 = 0; v8 < 2; v8++) {
                         if (v7->func_ov010_020e9f38(v8) != 0) {
                             UnkStruct_02039208 *v9 = v7->func_ov010_020e9f24();
                             if (v9 != 0) {
                                 mUnk_4ac.x = v9->x;
                                 mUnk_4ac.y = v9->y;
                                 mUnk_4ac.z = v9->z;
-                                VEC_Subtract(v6, (Vec3 *) &mUnk_5c.x,
-                                             v6);
+                                mUnk_4ac.func_ov128_020c0abc_inline(mUnk_5c);
                             }
                             mUnk_4d8 = v8;
                             break;
@@ -384,28 +378,26 @@ BOOL UnkStruct_0218ad74::func_ov106_0218a848(Unk0218ad74Fn a, s32 b) {
     return TRUE;
 }
 
-// non-matching: regs, order: v1 in r0 vs r1 (ldr r1, [r9, #1216] before ldr r4, [r9, #100] vs after the ldr r2, [r9,
-// #1224]); str r3, [ip] vs str r3, [r2]; mov r1, #4096 vs mov r2, #4096 with and ip, ip, r1 vs and r0, r0, r2; add r8,
-// r0, #16384 vs add r8, r1, #16384; 31 words differ (first +0x1c)
 void UnkStruct_0218ad74::func_ov106_0218a92c() {
     func_ov106_0218aad8();
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
+    s32 v8;
+    s32 v6;
+    s32 v3;
     s32 v1 = mUnk_5c.x;
-    s32 v8 = v1 + 0x4000;
-    s32 v6 = v1 + mUnk_4c0;
-    s32 v3 = mUnk_4c8 + (mUnk_5c.y - mUnk_4c4);
-    s32 v5 = mUnk_5c.z;
     s32 v2 = mUnk_5c.y;
+    v3 = mUnk_4c8 + (mUnk_5c.y - mUnk_4c4);
+    v8 = v1 + 0x4000;
     s32 v4 = -(mUnk_4c8 + 0x4000);
+    v6 = v1 + mUnk_4c0;
+    s32 v5 = mUnk_5c.z;
     reg_G3_MTX_PUSH = 0;
     {
         UnkStruct_02039208 v7;
-        v7.z = v5 - 0x800;
-        v7.y = v2 + 0x4000;
-        v7.y = v7.y & -0x1000;
-        v7.x = v1;
-        v7.x = v7.x & -0x1000;
+        v7.func_ov010_02105640_inline(v1, v2 + 0x4000, v5 - 0x800);
+        v7.x &= -0x1000;
+        v7.y &= -0x1000;
         mUnk_484.func_ov106_021899e0(&v7, v4 & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;

@@ -223,46 +223,52 @@ s32 func_0205ffa8(u32 a, void *b) {
     return func_0205fde4(a, 255, b, 1, 0) == 0;
 }
 
-// non-matching: add r6, r8, #4 before cmp r0, #0 and mov r7, #0 after it, not mov r7, #0 first with add r6, r8, #4 after the bls; 3 words differ
 s32 func_0205fe80(u32 a, void *b) {
     Unk0205f7fcT *t;
     u32 i;
     Unk0205f7fcE *e;
     s32 rc;
-
     t = func_0205eb00(a);
     if (t == 0) {
         return 1;
     }
     i = 0;
     e = t->mUnk_04;
-    for (; i < t->mUnk_00; i++, e++) {
-        switch (e->mUnk_00) {
-            case 0:
-                rc = func_0205fde4(e->mUnk_04, e->mUnk_01, b, 1, 0);
-                if (rc != 0) {
-                    return rc;
-                }
-                break;
-            case 3:
-                rc = func_0205fd80(e->mUnk_04, e->mUnk_01, b, 1, 0);
-                if (rc != 0) {
-                    return rc;
-                }
-                break;
-            case 1:
-                rc = func_0205fc38(e->mUnk_04, e->mUnk_01, b, 1, 0);
-                if (rc != 0) {
-                    return rc;
-                }
-                break;
-            case 2:
-                rc = func_0205fb9c(e->mUnk_04, e->mUnk_01, b, 1, 0);
-                if (rc != 0) {
-                    return rc;
-                }
-                break;
-        }
+    if (i < t->mUnk_00) {
+        e = t->mUnk_04;
+        do {
+            switch (e->mUnk_00) {
+                case 0:
+                    rc = func_0205fde4(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    if (rc != 0) {
+                        return rc;
+                    }
+                    break;
+
+                case 3:
+                    rc = func_0205fd80(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    if (rc != 0) {
+                        return rc;
+                    }
+                    break;
+
+                case 1:
+                    rc = func_0205fc38(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    if (rc != 0) {
+                        return rc;
+                    }
+                    break;
+
+                case 2:
+                    rc = func_0205fb9c(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    if (rc != 0) {
+                        return rc;
+                    }
+                    break;
+            }
+
+            i++, e++;
+        } while (i < t->mUnk_00);
     }
     return 0;
 }

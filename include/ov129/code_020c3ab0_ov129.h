@@ -26,7 +26,10 @@ public:
     void func_ov129_020c3d84();
     void func_ov129_020c41e4();
     void func_ov129_020c4218();
+    void func_ov129_020c42ac();
     void func_ov129_020c42c8();
+    void func_ov129_020c4520();
+    void func_ov129_020c4764();
     void func_ov129_020c453c();
     BOOL func_ov129_020c4780();
     void func_ov129_020c4ea8(s16 *a, s16 *b, s32 c);
@@ -65,5 +68,3 @@ extern Unk020c3ab0Fn data_ov129_021189d4;
 extern Unk020c3ab0Fn data_ov129_021189c4;
 extern UnkStruct_020c3ab0 *data_ov129_02121bf0[];
 
-Unk020c3ab0Fn func_ov129_020c4520();
-Unk020c3ab0Fn func_ov129_020c42ac();

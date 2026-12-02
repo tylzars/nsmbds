@@ -137,9 +137,6 @@ void func_ov054_0215a540(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
     }
 }
 
-// non-matching: size, frame: sub sp, sp, #16 at entry and each add sp, sp, #16 vs #64; moveq r0, #0 before moveq r1, #2048 and movne
-// r0, #2048 with rsbne r1, r0, #0 vs moveq r1, #2048 before moveq r0, #0 and beq over an unconditional mov r0, #2048;
-// size 0x1e0 vs 0x1e4
 void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
     if (a->mUnk_5c9 > 0) {
         return;
@@ -163,18 +160,14 @@ void func_ov054_0215a6f4(UnkStruct_0216ded8 *a, UnkStruct_021284e8 *b) {
             UnkStruct_020391e8 v1;
             s32 v2 = a->mUnk_5ec;
             if (v2 > 0) {
-                v1.mUnk_04 = -0x800;
-                v1.mUnk_08 = 0;
+                v1 = UnkStruct_020391e8(-0x800, 0);
             } else if (v2 < 0) {
-                v1.mUnk_04 = 0x800;
-                v1.mUnk_08 = 0;
-            } else if (func_ov000_0209acd4(a, &a->mUnk_5c) == 0) {
-                v1.mUnk_04 = 0x800;
-                v1.mUnk_08 = 0;
-            } else {
-                v1.mUnk_04 = -0x800;
-                v1.mUnk_08 = 0;
-            }
+                v1 = UnkStruct_020391e8(0x800, 0);
+            } else if (func_ov000_0209acd4(a, &a->mUnk_5c) != 0) {
+ v1 = UnkStruct_020391e8(-0x800, 0);
+ } else {
+ v1 = UnkStruct_020391e8(0x800, 0);
+ }
             b->mUnk_b4 = v1.mUnk_04;
             b->mUnk_b8 = v1.mUnk_04;
             break;

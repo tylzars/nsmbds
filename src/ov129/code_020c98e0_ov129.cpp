@@ -105,10 +105,8 @@ BOOL UnkStruct_020c970c::func_ov129_020c9cfc(s32 a) {
     return 0;
 }
 
-// non-matching: size: mUnk_8348 != 0 reloads with ldr r2, [r2, #840] and cmp r2, #0, not cmp ip, #0 on the loaded ip;
-// size 0x9c vs 0x90
 BOOL UnkStruct_020c970c::func_ov129_020c9da8(s32 a) {
-    if (mUnk_8348 != data_ov129_02118ec4 && mUnk_8348 != 0) {
+    if (mUnk_8348 != data_ov129_02118ec4) {
         return 0;
     }
     if (a != mUnk_8244) {

@@ -458,10 +458,6 @@ void UnkStruct_02133a9c::func_ov016_021309ac() {
     func_02012354(0x1b0, &mUnk_5c, data_ov016_021336e8[i]);
 }
 
-// non-matching: ldr r2, [r0, #96], ldr r1, [r0, #100] and ldr r1, [r0, #104] at +0xe0 to +0xf0,
-// not add r2, r0, #92 then ldr r3, [r2, #4], ldr r1, [r2, #8] and ldr r2, [r2, #12];
-// ldr r1, [sp, #12] and ldr r1, [sp, #16] before str r1, [r0, #104] at +0x108 to +0x114,
-// not str r2, [r0, #104] from the loaded register; size 0x22c vs 0x228
 BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
     s8 s = mUnk_985;
     if (s == 0) {
@@ -484,9 +480,10 @@ BOOL UnkStruct_02133a9c::func_ov016_02130a1c() {
     } else {
         ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
         UnkStruct_021284e8 *p = func_02020608(mUnk_981);
-        UnkStruct_02039208 v = p->mUnk_5c;
+        UnkStruct_02039208 *q = &p->mUnk_5c;
+        UnkStruct_02039208 v(*q);
         v.y = mUnk_8ec.y + 0x6000;
-        p->mUnk_5c = v;
+        p->mUnk_5c.func_ov010_02105640_inline(v.x, v.y, v.z);
         if (mUnk_5c.y <= mUnk_930 - 0x8000) {
             mUnk_5c.y = mUnk_930 - 0x8000;
         }

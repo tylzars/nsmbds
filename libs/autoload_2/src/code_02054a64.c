@@ -191,24 +191,18 @@ void func_0205500c(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     a->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) data_0208fe88 >> 24)) >> 8))) >> 8;
 }
 
-// non-matching: push {r4, lr} with no sub sp, sp, #4, ldr r4, [r1, #16] and the running sum in ip with add ip, ip, r1 before cmp r2, ip, not push {r4, r5, lr}, sub sp, sp, #4, ldr r5, [r1, #16] and the sum in lr with add lr, lr, ip at the loop end; size 0x44 vs 0x58
 void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     Unk02054fb4 *d;
     s32 e;
     s32 f;
     s32 g;
     s32 h;
-
     d = b->mUnk_10;
-    g = d->mUnk_08;
-    f = 0;
-    for (e = 0; e < g; e++) {
-        h = d->mUnk_09;
-        if (c < f + h) {
+    for (e = 0; e < d->mUnk_08; e++) {
+        if (c < (e + 1) * d->mUnk_09) {
             a->mTextureIndex = d->mUnk_00[e];
             return;
         }
-        f += h;
     }
 }
 

@@ -7,9 +7,6 @@
 
 
 
-// non-matching: size, frame: mUnk_5c.mUnk_04 is loaded into r2 at +0x48 and reused by add r1, r1, r2 at +0x68, not
-// loaded into r0 at +0x48 and again by ldr r1, [r4, #96] before the add; every later row is one instruction earlier;
-// size 0x4d4 vs 0x4d8
 void UnkStruct_020f6f14::func_ov128_020f717c() {
     mUnk_4d = 0;
     mUnk_10.mUnk_04 = mUnk_04.mUnk_04;
@@ -19,7 +16,7 @@ void UnkStruct_020f6f14::func_ov128_020f717c() {
     }
     func_ov128_020f708c();
     if (mUnk_58 == 1) {
-        if (mUnk_5c.mUnk_04 != 0 || mUnk_5c.mUnk_08 != 0) {
+        if (*(volatile s32 *) &mUnk_5c.mUnk_04 != 0 || mUnk_5c.mUnk_08 != 0) {
             mUnk_04.mUnk_04 += mUnk_5c.mUnk_04;
             mUnk_04.mUnk_08 += mUnk_5c.mUnk_08;
             s32 v1 = func_02045e10((UnkStruct_020391e8 *) &mUnk_5c);

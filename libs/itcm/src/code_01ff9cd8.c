@@ -28,7 +28,6 @@ extern u32 data_02090cc0[][6];
 extern u32 data_02090cc4[][6];
 extern void (*data_01ff8e24[])(void *a, Unk01ffa0fc *b);
 
-// non-matching: mov r3, #4096 @ 0x1000 and mov r0, #3 with str r0, [sp, #4] and str r3, [sp, #68], not mov r3, #3 and mov r0, #4096 with str r0, [sp, #68] and str r3, [sp, #4]; 4 words differ
 void func_01ffa0fc(Unk01ffa0fc *a) {
     Unk01ffa0fcLocal x;
     u32 z;
@@ -38,10 +37,10 @@ void func_01ffa0fc(Unk01ffa0fc *a) {
     } else {
         x.mUnk_00 = 0x101810;
     }
-    x.mUnk_44 = 0x1000;
+    x.mUnk_04 = 3;
     x.mUnk_48 = 2;
     x.mUnk_40 = z;
-    x.mUnk_04 = 3;
+    x.mUnk_44 = 0x1000;
     x.mUnk_20[5] = z;
     x.mUnk_20[4] = z;
     x.mUnk_20[3] = z;

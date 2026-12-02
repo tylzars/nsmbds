@@ -1,11 +1,9 @@
 #include "ov129/code_020c453c_ov129.h"
 
-Unk020c3ab0Fn func_ov129_020c4764() {
-    return data_ov129_021189c4;
+void UnkStruct_020c3ab0::func_ov129_020c4764() {
+    mUnk_00 = data_ov129_021189c4;
 }
 
-// non-matching: size, frame: sub sp, sp, #48 at entry and add r0, sp, #40 before the func_ov129_020c42ac call, then ldr
-// r2, [sp, #40] and str r2, [r0] after it, not sub sp, sp, #40 and ldr r0, [sp] with no copy; size 0x23c vs 0x228
 void UnkStruct_020c3ab0::func_ov129_020c453c() {
     func_02043464(&mUnk_3c.x, 4096, 256);
     func_02043464(&mUnk_3c.y, 4096, 256);
@@ -31,6 +29,6 @@ void UnkStruct_020c3ab0::func_ov129_020c453c() {
     }
     func_ov129_020c3bb0();
     if (func_0204354c(&mUnk_338, 0, 1)) {
-        mUnk_00 = func_ov129_020c42ac();
+        func_ov129_020c42ac();
     }
 }

@@ -10,64 +10,47 @@ BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s8 c) {
     return func_0200adf8(a, b, c);
 }
 
-// non-matching: push {r4, r5, lr} and sub sp, sp, #4 with the pool loads (ldr ip, [pc, #132]) first and a->mUnk_04, b->mUnk_00 loaded after them,
-// not push {r4, r5, r6, r7, lr} and sub sp, sp, #36 with ldr r6, [r0, #4] and ldr r5, [r1] first;
-// the return expression is lsl r3, r4, #1 then sub r1, r3, r1, not rsb r2, r4, #0 then add r2, r2, r0, lsl #1; 35 words differ
 BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
-    u32 x;
-    u32 y;
-    u32 p;
-    u32 q;
-
-    x = a->mUnk_04 + b->mUnk_00;
-    y = a->mUnk_08 + b->mUnk_04;
-    p = b->mUnk_08;
-    q = b->mUnk_0c;
-    if (x - p - data_ov000_020cae1c[c] + (p << 1) > data_ov000_020cada4[c] + (p << 1)) {
+    s32 px = a->mUnk_04 + b->mUnk_00;
+    s32 py = a->mUnk_08 + b->mUnk_04;
+    UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
+    UnkStruct_02039208 u(px - o.x - data_ov000_020cae1c[c], -(py + o.y + data_ov000_020cad94[c]), 0);
+    if ((u32) (u.x + o.x * 2) > (u32) (data_ov000_020cada4[c] + o.x * 2)) {
         return 1;
     }
-    return (q << 1) - (y + q + data_ov000_020cad94[c]) > data_ov000_020cad8c[c] + (q << 1);
+    return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
 }
 
 // non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not sub sp, sp, #36 @ 0x24 and add sp, sp, #36; ldr r6, [r1] before ldr lr, [r4], not ldr ip, [r4] before ldr r6, [r1];
 // the four range checks in r5/r6/r7/lr (and r7, lr, r6; add r6, lr, #1; sub r5, r6, ip; andls r5, r5, #255) differ from r7/ip/lr (and r6, r6, ip; add lr, ip, #1; sub r7, r6, r5; andls r7, r7, #255); size 0x118 vs 0x114
 BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
-    u32 m;
-    u32 x;
-    u32 y;
-    s32 v1;
     u8 n;
-    u32 u;
-    u32 d;
-    u32 e;
-    s32 f;
-    u32 g;
-    m = data_02085aa4;
-    x = (a->mUnk_04 + b->mUnk_00 - b->mUnk_08 & m) - (m + 1);
-    v1 = data_ov000_020cada4[c] + (b->mUnk_08 << 1);
-    y = x & m;
+    UnkStruct_02039208 z(0, 0, 0);
+    u32 m = data_02085aa4;
+    UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
+    s32 l = data_ov000_020cae1c[c];
+    s32 w = data_ov000_020cada4[c] + o.x * 2;
+    u32 x = (a->mUnk_04 + b->mUnk_00 - o.x) & m;
+    s32 e = m + 1;
+    x -= e;
     n = 0;
-    f = data_ov000_020cae1c[c];
-    if (x - f + (b->mUnk_08 << 1) <= v1) {
+    if ((u32) (x - l + o.x * 2) <= (u32) w) {
         n++;
     }
-    e = y - data_ov000_020cae1c[c];
-    if (e + (b->mUnk_08 << 1) <= v1) {
+    x = x & m;
+    if ((u32) (x - l + o.x * 2) <= (u32) w) {
         n++;
     }
-    if (y - (g + 1) + b->mUnk_08 * 2 <= v1) {
+    if ((u32) (x - (l + e) + o.x * 2) <= (u32) w) {
         n++;
     }
-    g = f + m;
-    if (y - (data_ov000_020cae1c[c] - (m + 1)) + b->mUnk_08 * 2 <= v1) {
+    if ((u32) (x - (l - e) + o.x * 2) <= (u32) w) {
         n++;
     }
     if (n == 0) {
         return 1;
     }
-    d = a->mUnk_08 + b->mUnk_04;
-    u = (b->mUnk_0c << 1) - (d + b->mUnk_0c + data_ov000_020cad94[c]);
-    return u > data_ov000_020cad8c[c] + (b->mUnk_0c << 1);
+    return (u32) ((b->mUnk_0c << 1) - (a->mUnk_08 + b->mUnk_04 + b->mUnk_0c + data_ov000_020cad94[c])) > (u32) (data_ov000_020cad8c[c] + (b->mUnk_0c << 1));
 }
 
 s32 func_0200acc4(s32 a) {
@@ -271,7 +254,6 @@ u32 func_0200a6e4(s32 a) {
 // k in r9, j in sl, b in r5 and v in r8, not r4, lr, r1 and ip; size 0x148 vs 0x150
 void func_0200a594(void) {
     s32 i;
-    s32 j;
     u32 k;
     u32 b;
     u32 v;
@@ -289,19 +271,19 @@ void func_0200a594(void) {
     }
     for (k = 0; k < 4; k++) {
         v = data_02087650[k].mUnk_02;
-        j = 0;
-        data_02087648[k] = j;
-        for (; j < 16; j++) {
-            b = 1 << j;
+        i = 0;
+        data_02087648[k] = i;
+        for (; i < 16; i++) {
+            b = 1 << i;
             if (b & v) {
                 data_02087648[k] |= b;
                 data_02087638[k] = 16;
             } else if (b & data_02087650[k].mUnk_00) {
-                if (data_02087638[k] != 0) {
-                    data_02087638[k]--;
-                } else {
+                if (data_02087638[k] == 0) {
                     data_02087648[k] |= b;
                     data_02087638[k] = 8;
+                } else {
+                    data_02087638[k]--;
                 }
             }
         }

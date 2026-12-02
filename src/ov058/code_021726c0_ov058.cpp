@@ -42,15 +42,13 @@ BOOL UnkStruct_02173694::func_v20() {
     return TRUE;
 }
 
-// non-matching: regs, order: ldr r3, [r1, r2, lsl #2] and ldr r1, [r5, #116] vs ldr ip, [r0, r2, lsl #2] and ldr r3,
-// [r5, #116], with cmp r1, r3 vs cmp r3, ip; ldr ip, [r5, #104] and ldr r3, [r5, #96] before the str r2, [sp] vs after
-// the str r1, [sp]; 15 words differ (first +0x14)
 void UnkStruct_02173694::func_ov058_02172908() {
-    s32 v1 = data_ov000_020cadac[data_02085a7c];
     s32 v2 = data_ov000_020cae0c[data_02085a7c];
+    s32 v1 = data_ov000_020cadac[data_02085a7c];
     if ((mUnk_6c.y <= v1 && v2 < mUnk_5c.y) || (mUnk_5c.y < v2 && v1 <= mUnk_6c.y)) {
         func_ov054_021646e0(mUnk_5c.x, 2);
-        UnkStruct_02039208 v3(mUnk_5c.x, v2, mUnk_5c.z);
+        UnkStruct_02039208 v3;
+        v3.func_ov010_02105640_inline(mUnk_5c.x, v2, mUnk_5c.z);
         func_02022b64(0x10e, &v3);
         func_02022b64(0x10f, &v3);
         func_02022b64(0x113, &v3);
