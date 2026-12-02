@@ -123,22 +123,20 @@ void UnkStruct_020e1544::func_ov128_020e0490() {
     }
 }
 
-// non-matching: order: v2 is folded into the branches, with no mov ip, #0, movne ip, #1 or cmp ip, #0; later ldrb reads
-// use [r3, r2] with lsl r2, r2, #2, not [r2, lsl #2]; no push {r4, lr}; size 0xa8 vs 0xac
 void UnkStruct_020e1544::func_ov128_020e04a8(s32 a) {
     u8 v1;
     s32 v2;
     v1 = data_0208b4c4;
     v2 = 0;
     if (data_0208b4c8[v1].mUnk_00 != 0) {
-        if (data_0208b4c8[v1].mUnk_01 != 0) {
-            v2 = 1;
-        }
+        v2 = data_0208b4c8[v1].mUnk_01 != 0;
     }
     if (v2 != 0) {
-        mUnk_2d98[a].mUnk_10 = ((mUnk_2d98[a].mUnk_00 >> 12) - data_0208b4c8[v1].mUnk_02) << 12;
-        mUnk_2d98[a].mUnk_14 = ((mUnk_2d98[a].mUnk_04 >> 12) - data_0208b4c8[v1].mUnk_03) << 12;
+        s32 v3 = (mUnk_2d98[a].mUnk_00 >> 12) - data_0208b4c8[v1].mUnk_02;
+        s32 v4 = (mUnk_2d98[a].mUnk_04 >> 12) - data_0208b4c8[v1].mUnk_03;
         mUnk_2d98[a].mUnk_35 = 1;
+        mUnk_2d98[a].mUnk_10 = v3 << 12;
+        mUnk_2d98[a].mUnk_14 = v4 << 12;
         mUnk_2d98[a].mUnk_37 = 0;
     }
     func_ov128_020de024();
