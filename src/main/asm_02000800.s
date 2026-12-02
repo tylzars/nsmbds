@@ -11,90 +11,119 @@
     .extern main
     .arm
 
+// Program entry: turns IME off, sets up CP15 (func_02000a5c), the supervisor, IRQ and system stacks in data TCM, clears data TCM, palette and OAM, decompresses the static module (func_02000934), copies the autoload blocks (func_020009e0), clears the zero-initialised section named in the module parameters, installs func_01ffd5e4 as the IRQ handler, runs three init calls and jumps to main with lr = 0xffff0000.
     .global Entry
     .type Entry, @function
 Entry:
+    // ip = 0x04000000; writing it to 0x04000208 (IME) stores 0 in its bit 0: interrupts off
     mov ip, #67108864
     str ip, [ip, #520]
+    // CP15: caches, protection regions and TCMs
     bl func_02000a5c
+    // supervisor mode (0x13): sp = data TCM + 0x3fc0
     mov r0, #19
     msr cpsr_c, r0
-    ldr r0, Entry_fc
+    ldr r0, Entry_dtcm
     add r0, r0, #16320
     mov sp, r0
+    // IRQ mode (0x12): sp = data TCM + 0x3fc0 - 0x40 - 4
     mov r0, #18
     msr cpsr_c, r0
-    ldr r0, Entry_fc
+    ldr r0, Entry_dtcm
     add r0, r0, #16320
     sub r0, r0, #64
     sub sp, r0, #4
-    ldr r1, Entry_100
+    // r1 = below the 0x600 bytes kept for the IRQ stack
+    ldr r1, Entry_irq_stack_size
     sub r1, r0, r1
+    // system mode (0x1f): sp = r1 - 4
     mov r0, #31
     msr cpsr_fsxc, r0
     sub sp, r1, #4
+    // fill data TCM (0x4000 bytes) with 0
     mov r0, #0
-    ldr r1, Entry_fc
+    ldr r1, Entry_dtcm
     mov r2, #16384
     bl func_02000920
+    // fill palette RAM (0x05000000, 0x400 bytes) with 0
     mov r0, #0
-    ldr r1, Entry_104
+    ldr r1, Entry_palette
     mov r2, #1024
     bl func_02000920
+    // fill OAM (0x07000000, 0x400 bytes) with 0x200 (bit 9 of attribute 0: object hidden)
     mov r0, #512
-    ldr r1, Entry_108
+    ldr r1, Entry_oam
     mov r2, #1024
     bl func_02000920
-    ldr r1, Entry_10c
+    // decompress the static module: its compressed end is module parameters +0x14 (0: not compressed)
+    ldr r1, Entry_module_params
     ldr r0, [r1, #20]
     bl func_02000934
+    // copy the autoload blocks to their addresses
     bl func_020009e0
-    ldr r0, Entry_10c
+    // r1 = zeroed section start (+0xc), r2 = zeroed section end (+0x10), r3 = the start again
+    ldr r0, Entry_module_params
     ldr r1, [r0, #12]
     ldr r2, [r0, #16]
     mov r3, r1
     mov r0, #0
-Entry_a0:
+Entry_clear_zeroed_section:
+    // zero that section a word at a time
     cmp r1, r2
     strcc r0, [r1], #4
-    bcc Entry_a0
+    bcc Entry_clear_zeroed_section
+    // from the 32-byte line holding the zeroed section start
     bic r1, r3, #31
-Entry_b0:
+Entry_flush_zeroed_section_lines:
+    // drain the write buffer, invalidate the instruction cache line, clean and invalidate the data cache line
     mcr p15, 0, r0, c7, c10, 4
     mcr p15, 0, r1, c7, c5, 1
     mcr p15, 0, r1, c7, c14, 1
+    // next line until the zeroed section end
     add r1, r1, #32
     cmp r1, r2
-    blt Entry_b0
-    ldr r1, Entry_110
+    blt Entry_flush_zeroed_section_lines
+    // the word in the shared work area (address from the pool) = 0
+    ldr r1, Entry_cleared_word
     str r0, [r1]
-    ldr r1, Entry_fc
+    // data TCM + 0x3ffc = func_01ffd5e4: the IRQ handler address
+    ldr r1, Entry_dtcm
     add r1, r1, #16320
     add r1, r1, #60
-    ldr r0, Entry_114
+    ldr r0, Entry_irq_handler
     str r0, [r1]
+    // three init calls
     bl func_0207e528
     bl _Z13func_02004c24v
     bl func_0207fca4
-    ldr r1, Entry_118
-    ldr lr, Entry_11c
+    // jump to main; a return from main goes to 0xffff0000
+    ldr r1, Entry_main
+    ldr lr, Entry_return_address
     bx r1
-Entry_fc:
+Entry_dtcm:
+    // data TCM base: the stacks and the IRQ handler address
     .word data_027e0000
-Entry_100:
+Entry_irq_stack_size:
+    // bytes kept for the IRQ stack
     .word 0x00000600
-Entry_104:
+Entry_palette:
+    // palette RAM
     .word 0x05000000
-Entry_108:
+Entry_oam:
+    // OAM (object attributes)
     .word 0x07000000
-Entry_10c:
+Entry_module_params:
+    // module parameters: +0xc zeroed section start, +0x10 zeroed section end, +0x14 compressed static module end
     .word 0x02000b48
-Entry_110:
+Entry_cleared_word:
+    // a word of the shared work area, set to 0 at start
     .word 0x027fff9c
-Entry_114:
+Entry_irq_handler:
+    // the IRQ dispatch function
     .word func_01ffd5e4
-Entry_118:
+Entry_main:
     .word main
-Entry_11c:
+Entry_return_address:
+    // lr for main: 0xffff0000
     .word 0xffff0000
     .size Entry, . - Entry

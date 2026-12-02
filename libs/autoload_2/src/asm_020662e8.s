@@ -6,13 +6,16 @@
     .extern func_02066240
     .arm
 
+// Saves the interrupted program's registers into the exception context at data_02094520, from the block func_02066260 pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 = bit 0 of that sp. Context layout: +0 the interrupted cpsr, +4..+0x34 r0-r12, +0x38 sp, +0x3c lr, +0x40 pc, +0x64 the first of those four words, +0x6c r0 on entry, +0x70 the block address, +0x74 the cpsr now, +0x7c the interrupted mode's spsr.
     .global func_020662e8
     .type func_020662e8, @function
 func_020662e8:
-    ldr r1, func_020662e8_8c
+    // r1 = the context; +0x74 = the cpsr now, +0x6c = r0 (bit 0 of sp on entry to the handler)
+    ldr r1, func_020662e8_context
     mrs r2, cpsr
     str r2, [r1, #116]
     str r0, [r1, #108]
+    // r0-r3 from the pushed block into +4..+0x10
     ldr r0, [ip]
     str r0, [r1, #4]
     ldr r0, [ip, #4]
@@ -21,11 +24,15 @@ func_020662e8:
     str r0, [r1, #12]
     ldr r0, [ip, #12]
     str r0, [r1, #16]
+    // r2 = sp on entry to the handler, from the block, bit 0 cleared
     ldr r2, [ip, #16]
     bic r2, r2, #1
+    // r4-r11 (still untouched) into +0x14..+0x30
     add r0, r1, #20
     stmia r0, {r4, r5, r6, r7, r8, r9, sl, fp}
+    // +0x70 = the block address
     str ip, [r1, #112]
+    // the four words at that sp: +0x64 = the first, +0 = the interrupted cpsr (kept in r3), +0x34 = r12, +0x40 = pc
     ldr r0, [r2]
     str r0, [r1, #100]
     ldr r3, [r2, #4]
@@ -34,52 +41,66 @@ func_020662e8:
     str r0, [r1, #52]
     ldr r0, [r2, #12]
     str r0, [r1, #64]
+    // switch to the interrupted mode (IRQ off: |0x80, ARM state: &~0x20), keeping the cpsr now in r0
     mrs r0, cpsr
     orr r3, r3, #128
     bic r3, r3, #32
     msr cpsr_fsxc, r3
+    // that mode's sp, lr and spsr into +0x38, +0x3c and +0x7c
     str sp, [r1, #56]
     str lr, [r1, #60]
     mrs r2, spsr
     str r2, [r1, #124]
+    // back to the exception mode
     msr cpsr_fsxc, r0
     bx lr
-func_020662e8_8c:
+func_020662e8_context:
+    // the exception context
     .word data_02094520
     .size func_020662e8, . - func_020662e8
 
+// Calls the user exception callback (data_02094514) with the context data_02094520 and the argument data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the call; returns at once when no callback is set.
     .global func_02066378
     .type func_02066378, @function
 func_02066378:
     stmfd sp!, {lr}
     sub sp, sp, #4
-    ldr r0, func_02066378_5c
+    // no callback (0): return
+    ldr r0, func_02066378_callback
     ldr r0, [r0]
     cmp r0, #0
     addeq sp, sp, #4
     ldmeqfd sp!, {lr}
     bxeq lr
+    // switch to system mode with IRQ off (cpsr = 0x9f) and keep the same stack
     mov r0, sp
-    ldr r1, func_02066378_60
+    ldr r1, func_02066378_system_mode_irq_off
     msr cpsr_fsxc, r1
     mov sp, r0
+    // protection unit on
     bl func_02066230
-    ldr r1, func_02066378_64
-    ldr r0, func_02066378_5c
+    // callback(context, argument)
+    ldr r1, func_02066378_argument
+    ldr r0, func_02066378_callback
     ldr r1, [r1]
     ldr r2, [r0]
-    ldr r0, func_02066378_68
+    ldr r0, func_02066378_context
     blx r2
+    // protection unit off
     bl func_02066240
     add sp, sp, #4
     ldmfd sp!, {lr}
     bx lr
-func_02066378_5c:
+func_02066378_callback:
+    // the user exception callback (0: none)
     .word data_02094514
-func_02066378_60:
+func_02066378_system_mode_irq_off:
+    // cpsr: system mode (0x1f), IRQ disabled (0x80)
     .word 0x0000009f
-func_02066378_64:
+func_02066378_argument:
+    // the callback's second argument
     .word data_02094518
-func_02066378_68:
+func_02066378_context:
+    // the exception context, the callback's first argument
     .word data_02094520
     .size func_02066378, . - func_02066378
