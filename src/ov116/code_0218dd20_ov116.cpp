@@ -180,8 +180,6 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e058(s32 a) {
     return TRUE;
 }
 
-// non-matching: frame: sub sp, sp, #88 vs sub sp, sp, #104 at entry and at each return; every [sp, #N] from +0x2e0 on
-// is 16 lower, e.g. add r1, sp, #16 vs add r1, sp, #32; 22 words differ (first +0x4)
 BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
     if (mUnk_6c0 == 0) {
         mUnk_6b4 = 0;
@@ -258,7 +256,8 @@ BOOL UnkStruct_0218f17c::func_ov116_0218e2c4(s32 a) {
         mUnk_648.z = mUnk_5c.z;
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
             if (mUnk_634 == 0) {
-                mUnk_648.y = mUnk_5c.y - 0x4000;
+                UnkStruct_02039208 z(mUnk_5c);
+                mUnk_648.y = z.y - 0x4000;
             }
             func_ov116_0218eac0(data_ov116_0218f128, 0);
         } else if (mUnk_634 != 0) {

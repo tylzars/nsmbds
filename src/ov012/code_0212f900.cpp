@@ -59,8 +59,6 @@ s32 UnkStruct_021320d0::func_v9() {
     return 1;
 }
 
-// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 at the end, not sub sp, sp, #20 and add sp, sp, #20; 2 words
-// differ
 s32 UnkStruct_021320d0::func_v6() {
     UnkStruct_021284e8 *p = func_02020608(data_02085a7c);
     mUnk_570.func_ov000_020ab350();
@@ -75,7 +73,8 @@ s32 UnkStruct_021320d0::func_v6() {
         s32 y = w->y;
         s32 z = w->z;
         if (w->x >= mUnk_5c.x + 0x18000) {
-            p->mUnk_b4 = 0;
+            UnkStruct_02039208 zz(0, 0, 0);
+            p->mUnk_b4 = zz.x;
             p->mUnk_5c.x = mUnk_5c.x + 0x18000;
             p->mUnk_5c.y = y;
             p->mUnk_5c.z = z;

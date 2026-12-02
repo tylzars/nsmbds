@@ -479,8 +479,6 @@ void UnkStruct_ov108_021899e0::func_v43() {
     func_ov108_0218ab00();
 }
 
-// non-matching: frame: sub sp, sp, #12 at entry and add sp, sp, #12 before the pop vs sub sp, sp, #28 and add sp, sp,
-// #28; 2 words differ (first +0x4)
 void UnkStruct_ov108_021899e0::func_v49() {
     mUnk_516++;
     if (mUnk_516 >= 3) {
@@ -496,7 +494,8 @@ void UnkStruct_ov108_021899e0::func_v49() {
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_02020608(0);
     v1->func_v20(((UnkStruct_021284e8 *) v1)->mUnk_6bc->mUnk_20 + 0x480, 0, 1, 1, 0);
     s32 v2;
-    if (v1->mUnk_5c.x < mUnk_5c.x) {
+    UnkStruct_02039208 v3(v1->mUnk_5c);
+    if (v3.x < mUnk_5c.x) {
         v2 = -0x1000;
     } else {
         v2 = 0x1000;

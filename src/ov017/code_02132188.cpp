@@ -303,9 +303,9 @@ void UnkStruct_ov017_0212f900::func_v49() {
     mUnk_57f++;
 }
 
-// non-matching: frame: `add r1, sp, #20` with the stores `str lr, [sp, #20]` through `str r2, [sp, #32]`, and `str r3, [sp,
-// #36]` for the other object, not `add r1, sp, #32` with the stores at [sp, #32] through [sp, #44] and `str r3, [sp,
-// #20]`; 11 words differ
+// non-matching: frame: the 12-byte object's stores at [sp, #36] .. [sp, #44] and the 16-byte object at [sp, #20] .. [sp,
+// #32] vs the 12-byte object at [sp, #20] .. [sp, #28] and the 16-byte object at [sp, #32] .. [sp, #44]; 11 words differ
+// (first +0xec)
 void UnkStruct_ov017_0212f900::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     s8 s = ((UnkStruct_021284e8 *) b)->mUnk_7ac;
     if (func_ov017_021325a4_inline(s, 3)) {

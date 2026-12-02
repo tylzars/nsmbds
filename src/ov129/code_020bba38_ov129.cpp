@@ -86,9 +86,6 @@ void UnkStruct_020bbea0::func_v1() {
     }
 }
 
-// non-matching: size, frame: v3.mUnk_00 = data_020391e8 loads a second pool word after the func_02045fb8 call (ldr r1,
-// [pc, #160] at +0x78), not the pool word already in r0 before ldr r2, [sp, #28]; same for v5 and v6; size 0x124 vs
-// 0x118
 void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
     mUnk_20.mUnk_04 = a->mUnk_04;
     mUnk_20.mUnk_08 = a->mUnk_08;
@@ -101,12 +98,17 @@ void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
     UnkStruct_020391e8 v1;
     if (c >= 0) {
         UnkStruct_020391e8 v2 = func_ov129_020bbef0(mUnk_3c);
-        v1 = func_02045fb8((UnkStruct_020391e8 *) &v2, &mUnk_04.mUnk_04);
+        UnkStruct_020391e8 v3 = func_02045fb8((UnkStruct_020391e8 *) &v2, &mUnk_04.mUnk_04);
+        v1 = v3;
     } else {
         UnkStruct_020391e8 v4 = func_ov129_020bbf50(mUnk_3c);
-        v1 = func_02045fb8((UnkStruct_020391e8 *) &v4, &mUnk_04.mUnk_04);
+        UnkStruct_020391e8 v5 = func_02045fb8((UnkStruct_020391e8 *) &v4, &mUnk_04.mUnk_04);
+        v1 = v5;
     }
-    mUnk_2c = func_02045e88((UnkStruct_020391e8 *) &v1, 0x20000);
+    {
+        UnkStruct_020391e8 v6 = func_02045e88((UnkStruct_020391e8 *) &v1, 0x20000);
+        mUnk_2c = v6;
+    }
     mUnk_38 = func_01ffc9c0(func_02045e10((UnkStruct_020391e8 *) &v1), 0x20000);
 }
 

@@ -121,8 +121,6 @@ void UnkStruct_020def04::func_ov129_020dfc48() {
     }
 }
 
-// non-matching: frame: sub sp, sp, #20 and add sp, sp, #20, not #28; the last loop keeps its counter in r4 with
-// the zero stores through r3, not the counter in r3 with zero in r2; 21 words differ (first +0x4)
 void UnkStruct_020def04::func_v19(s32 a) {
     if (a == -1) {
         mUnk_242e = 0;
@@ -142,8 +140,11 @@ void UnkStruct_020def04::func_v19(s32 a) {
     mUnk_0ea0.mUnk_28 = func_ov127_02099ae0();
     mUnk_0e68.func_ov130_02125760(3);
     mUnk_241c = -1;
-    mUnk_23e0.mUnk_04 = 0;
-    mUnk_23e0.mUnk_08 = 0;
+    {
+        UnkStruct_020391e8 z(0, 0);
+        mUnk_23e0.mUnk_04 = z.mUnk_04;
+        mUnk_23e0.mUnk_08 = z.mUnk_08;
+    }
     mUnk_23ec.mUnk_04 = mUnk_23e0.mUnk_04;
     mUnk_23ec.mUnk_08 = mUnk_23e0.mUnk_08;
     func_ov127_02099af0(32);

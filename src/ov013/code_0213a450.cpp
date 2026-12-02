@@ -4,9 +4,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: frame: sub sp, sp, #44 and add sp, sp, #44 vs #60 at both ends; str r1, [sp, #28] and str r1, [sp, #28]
-// later vs [sp, #44], str r3, [sp, #32] vs [sp, #48], str r1, [sp, #36] vs [sp, #52], str r7, [sp, #40] vs [sp, #56],
-// str r6, [sp, #36] vs [sp, #52]; 8 words differ (first +0x4)
 BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
     s16 s = mUnk_4a0;
     if (s == 0) {
@@ -82,7 +79,8 @@ BOOL UnkStruct_0213b30c::func_ov013_0213a450(s32 a) {
                 if ((data_ov000_020ca8c0 & 0x80000) != 0) {
                     data_ov000_020ca8c0 = data_ov000_020ca8c0 | 0x20000;
                     if (mUnk_488 == 8) {
-                        mUnk_4ac = 0;
+                        UnkStruct_02039208 z(0, 0, 0);
+                        mUnk_4ac = z.x;
                         mUnk_4a2 = 3;
                         mUnk_490 = 60;
                     } else if (func_020129b0() != 0) {

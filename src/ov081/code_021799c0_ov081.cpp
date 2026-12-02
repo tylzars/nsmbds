@@ -234,8 +234,6 @@ BOOL UnkStruct_0217b728::func_ov081_0217a1f8(s32 a) {
     return TRUE;
 }
 
-// non-matching: frame: sub sp, sp, #16 at entry and add sp, sp, #16 before pop vs sub sp, sp, #32 and add sp, sp, #32;
-// 2 words differ (first +0x4)
 BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
     s8 v1 = mUnk_5fd;
     if (v1 == 0) {
@@ -247,7 +245,8 @@ BOOL UnkStruct_0217b728::func_ov081_0217a34c(s32 a) {
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         if (func_ov000_020990d4() != 0) {
-            mUnk_cc.y = 0;
+            UnkStruct_02039208 v4(0, 0, 0);
+            mUnk_cc.y = v4.y;
         }
         if (v2.mUnk_08 < 0) {
             v2.mUnk_08 = -v2.mUnk_08;

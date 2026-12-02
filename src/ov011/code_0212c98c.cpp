@@ -148,8 +148,8 @@ void UnkStruct_0212db78::func_ov011_0212ccd4(s32 a) {
     mUnk_28.mUnk_04 = a << 12;
 }
 
-u32 UnkStruct_0212db78::func_ov011_0212ccc4() {
-    return ((u32) mUnk_28.mUnk_04 << 4) >> 16;
+u16 UnkStruct_0212db78::func_ov011_0212ccc4() {
+    return mUnk_28.mUnk_04 >> 12;
 }
 
 s32 UnkStruct_0212db78::func_ov011_0212ccbc() {

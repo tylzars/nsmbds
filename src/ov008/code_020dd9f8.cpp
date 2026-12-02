@@ -18,8 +18,6 @@ void UnkStruct_020dda80::func_ov008_020dd9f8(s32 a) {
     mUnk_004.func_ov011_0212cd64((Unk02018e74A *) v4, v2->mUnk_04, v2->mUnk_08, v2->mUnk_0c);
 }
 
-// non-matching: `lsl r0, r0, #16` and `lsr r4, r0, #16` after the func_ov011_0212ccc4 call, not `mov r4, r0`; size
-// 0x114 vs 0x110
 void UnkStruct_020dda80::func_ov008_020dda80(s32 a, s32 b) {
     mUnk_3cc = a;
     Unk020e4010B *v1 = &data_ov008_020e4010[mUnk_3cc];

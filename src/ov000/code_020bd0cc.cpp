@@ -2,8 +2,6 @@
 #include "ov000/code_020bec0c.h"
 #include "registers.h"
 
-// non-matching: the pool word at +0x28 refers to the UnkStruct_020ba98c vtable symbol, not data_ov000_020c940c; 1 words
-// differ (first +0x28)
 UnkStruct_020ba98c *func_ov000_020bd0cc(void) {
     return new UnkStruct_020ba98c;
 }

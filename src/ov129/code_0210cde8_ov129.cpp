@@ -246,14 +246,13 @@ void UnkStruct_0210d5cc::func_ov129_0210d8c4() {
     }
 }
 
-// non-matching: regs: v1 in r1 and v3 in r0 vs v1 in r0 and v3 in r1; 9 words differ (first +0x24)
 void UnkStruct_0210d5cc::func_ov129_0210da30() {
     if (data_ov130_02139600 == 0) {
         return;
     }
     s32 v1 = mUnk_151c;
     s32 v2 = 0;
-    s32 v3 = v1;
+    s32 v3 = mUnk_151c;
     if (v1 < 0) {
         v3 = -v1;
     }

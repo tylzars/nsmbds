@@ -72,8 +72,6 @@ UnkStruct_020e8c44 *func_ov008_020d1f98(void) {
     return new UnkStruct_020e8c44();
 }
 
-// non-matching: the slot 6 call after the func_ov008_020d16a0 call has ldr r1, [r6] after mov r0, r6, not ldr r1, [r0];
-// 1 word differs (first +0x284)
 s32 UnkStruct_020e8c44::func_v0() {
     data_ov000_020caa3c = 0x1000;
     func_01ffbbe0(&data_ov000_020caa54);
@@ -121,7 +119,7 @@ s32 UnkStruct_020e8c44::func_v0() {
     data_02085a74 = 1;
     data_02085a78 = 1;
     func_ov008_020d16a0(0);
-    ((s32(*)(UnkStruct_020e8c44 *))((void **) *(void **) this)[6])(this);
+    func_v6();
     return 1;
 }
 

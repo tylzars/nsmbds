@@ -98,6 +98,8 @@ public:
     virtual ~UnkStruct_020ba98c();
     UnkStruct_020ba98c *func_ov000_020ba98c();
     UnkStruct_020ba98c *func_ov000_020ba9d8();
+
+    /* a8f0 */ u8 pad_a8f0[0x60];
 };
 
 extern u8 data_ov000_020c940c[];

@@ -84,7 +84,7 @@ public:
     void func_ov011_0212ccf0();
     BOOL func_ov011_0212cce0();
     void func_ov011_0212ccd4(s32 a);
-    u32 func_ov011_0212ccc4();
+    u16 func_ov011_0212ccc4();
     s32 func_ov011_0212ccbc();
     u32 func_ov011_0212ccac();
     void func_ov011_0212cca4(s32 a);

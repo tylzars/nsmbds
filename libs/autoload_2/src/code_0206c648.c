@@ -145,7 +145,6 @@ u32 func_0206c788(void) {
     return ((OSSystemWork *) 0x027ffc00)->mMicLastAddress;
 }
 
-// non-matching: lsl r0, r2, #24 after and r2, r4, #32512 @ 0x7f00, not lsl r0, r2, #8; 1 words differ
 void func_0206c648(u32 a, u32 b, u32 c) {
     u32 e;
     u32 d;
@@ -161,9 +160,8 @@ void func_0206c648(u32 a, u32 b, u32 c) {
             f(6, data_020961b4.mUnk_08);
         }
     }
-    e >>= 16;
-    e = (u16) ((b & 0x7f00) << 8);
     d = (u16) (b & 0xff);
+    e = (u16) ((b & 0x7f00) >> 8);
     switch (d) {
         case 0:
             g = 0;

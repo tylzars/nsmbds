@@ -90,7 +90,6 @@ BOOL UnkStruct_0217bff0::func_ov080_0217c450() {
     return TRUE;
 }
 
-// non-matching: order: mov r1, #0 vs mov r1, r4 before the str r1, [r5, #212]; 1 words differ (first +0x128)
 BOOL UnkStruct_0217bff0::func_ov080_0217c5f8() {
     s8 v1 = mUnk_4d9;
     if (v1 == 0) {
@@ -107,10 +106,10 @@ BOOL UnkStruct_0217bff0::func_ov080_0217c5f8() {
         UnkStruct_02039208 v2(mUnk_5c.x + data_ov080_0217d300[mUnk_2bd], mUnk_5c.y, mUnk_5c.z);
         func_02022b64(0x6e, &v2);
     } else if (v1 != -1) {
-        s32 v3 = 0;
         if (mUnk_4d4 != 0) {
             mUnk_4d4 = mUnk_4d4 - 1;
         }
+        s32 v3 = 0;
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         if (mUnk_1d0.func_ov000_020a917c() != 0) {
