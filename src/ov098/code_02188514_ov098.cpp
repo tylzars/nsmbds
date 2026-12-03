@@ -5,9 +5,6 @@
 #include "main/code_02013c00.h"
 #include "ov098/unk_types.h"
 
-// non-matching: frame, regs, order: push {r4, lr} vs push {r4, r5, r6, lr}; v2 in r0 vs r3 and the reload of [sp, #24]
-// into r2 vs r0; ldr lr, [pc, #680] vs ldr ip; add ip, sp, #76 at +0x6c vs add r5, sp, #64 and add lr, sp, #76, both
-// before str r0, [r4, #1920]; 54 words differ (first +0x0)
 s32 UnkStruct_0218972c::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
@@ -21,22 +18,19 @@ s32 UnkStruct_0218972c::func_v0() {
     if (mUnk_7ac == 0) {
         mUnk_7ac = 0x80000;
     }
-    s32 v2 = v1.mUnk_18;
+    s32 v2 = (u8) v1.mUnk_18;
+    if (v2 >= 8) {
+        v2 -= 16;
+    }
     mUnk_77c[0].mUnk_04 = 0;
     mUnk_77c[0].mUnk_08 = 0;
     mUnk_77c[1].mUnk_04 = mUnk_7ac;
     mUnk_77c[1].mUnk_08 = -0x8000;
     mUnk_77c[2].mUnk_04 = mUnk_7ac;
     mUnk_77c[2].mUnk_08 = -0x8000;
-    if (v2 >= 8) {
-        v2 = v2 - 16;
-    }
     mUnk_77c[3].mUnk_04 = mUnk_7ac << 1;
     mUnk_77c[3].mUnk_08 = v2 << 16;
-    mUnk_3f4.func_0201b6d4(this, &UnkStruct_020391e8(mUnk_77c[0].mUnk_04, mUnk_77c[0].mUnk_08),
-                           &UnkStruct_020391e8(mUnk_77c[3].mUnk_04, mUnk_77c[3].mUnk_08),
-                           &UnkStruct_020391e8(mUnk_77c[1].mUnk_04, mUnk_77c[1].mUnk_08),
-                           &UnkStruct_020391e8(mUnk_77c[2].mUnk_04, mUnk_77c[2].mUnk_08));
+    mUnk_3f4.func_0201b6d4(this, &UnkStruct_020391e8(mUnk_77c[0]), &UnkStruct_020391e8(mUnk_77c[3]), &UnkStruct_020391e8(mUnk_77c[1]), &UnkStruct_020391e8(mUnk_77c[2]));
     mUnk_3f4.func_0201c080();
     mUnk_69c[0].func_0201bd60(this, mUnk_77c[0].mUnk_04, mUnk_77c[0].mUnk_08, 0x3000, 0x8000, -0x8000,
                               0, 0, 0);

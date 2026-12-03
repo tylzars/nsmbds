@@ -138,8 +138,6 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
     return b;
 }
 
-// non-matching: ldr r9, [pc, #224] before mov sl, r0 and ldr r8, [r9, #32] before and r1, r0, r4, not mov sl, r0 first and ldr r8, [r9, #32] after bne 0x50;
-// str r0, [r9, #28] straight after its add, not three stores after the three adds; size 0xfc vs 0x100
 void func_0206ebdc(Unk0206ebdc *a) {
     u32 p3;
     u32 f;
@@ -148,13 +146,13 @@ void func_0206ebdc(Unk0206ebdc *a) {
     u32 b;
     Unk0206dfdc *d = &data_020962e0;
     u32 *e;
+    u32 *v1 = a->mUnk_20;
 
     while (1) {
         b = (u32) d->mUnk_1c;
-        e = (u32 *) d->mUnk_20;
         c = b & ~0x1ff;
-        if (c != b || ((u32) e & 3) != 0 || d->mUnk_24 < 0x200) {
-            e = a->mUnk_20;
+        if (c != b || ((u32) (e = (u32 *) d->mUnk_20) & 3) != 0 || d->mUnk_24 < 0x200) {
+            e = v1;
             a->mUnk_08 = c;
         }
         CARDi_SetRomOp((c >> 8) | 0xb7000000, c << 24);
@@ -176,16 +174,12 @@ void func_0206ebdc(Unk0206ebdc *a) {
             }
         }
         if (e == (u32 *) d->mUnk_20) {
-            u8 *p1 = d->mUnk_1c;
-            u8 *p2 = d->mUnk_20;
-            p3 = d->mUnk_24;
-
-            p2 += 0x200;
-            p1 += 0x200;
-            d->mUnk_20 = p2;
-            d->mUnk_1c = p1;
-            p3 -= 0x200;
-            d->mUnk_24 = p3;
+            u8 *v2 = *(u8 *volatile *) &data_020962e0.mUnk_1c + 0x200;
+            u8 *v3 = *(u8 *volatile *) &data_020962e0.mUnk_20 + 0x200;
+            p3 = data_020962e0.mUnk_24 - 0x200;
+            data_020962e0.mUnk_1c = v2;
+            data_020962e0.mUnk_20 = v3;
+            data_020962e0.mUnk_24 = p3;
             if (p3 == 0) {
                 return;
             }
@@ -203,33 +197,13 @@ u32 func_0206eb78(void) {
     return reg_MI_MCD1;
 }
 
-// non-matching: ldr r7, [pc, #136] before the beq, not ldr r7, [pc, #120] after blx r1; 5 words differ
 void func_0206eacc(void *a) {
-    Unk0206dfdc *d;
     Unk0206ebdc *p = &data_02096920;
-    void (*e)(void *a);
-    void *f;
-    u32 g;
-    s32 b;
-    b = func_0206f010(p);
-    d = &data_020962e0;
-    if (b != 0) {
+
+    if (func_0206f010(p) != 0) {
         p->mUnk_00(p);
     }
-    func_0206f30c(func_0206eb78());
-    d->mUnk_00->mUnk_00 = 0;
-    e = d->mUnk_38;
-    f = d->mUnk_3c;
-    g = OS_DisableInterrupts();
-    d->mUnk_114 &= ~0x4c;
-    OS_WakeupThread((struct Unk01ff85c8 *) &d->mUnk_10c);
-    if (d->mUnk_114 & 0x10) {
-        func_02064fcc((Unk02064dd8 *)d->mUnk_44);
-    }
-    OS_RestoreInterrupts(g);
-    if (e != 0) {
-        e(f);
-    }
+    func_0206ee38_inline();
 }
 
 void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g) {
@@ -571,13 +545,10 @@ void func_0206e184(u32 a, u32 b) {
     OS_RestoreInterrupts(c);
 }
 
-// non-matching: mvn r3, #2 stored by str r3, [r4, #8] after mov r2, #96 @ 0x60, then str ip, [r4, #12], not mvn r2, #2 stored by str r2, [r4, #8] before mov r2, #96, then str r0, [r4, #12]; 4 words differ
 void func_0206e084(void) {
     Unk0206dfdc *p = &data_020962e0;
-    u8 a;
-    p->mUnk_08 = -3;
-    p->mUnk_0c = a;
-    a = (u8) 0;
+    *(volatile s32 *) &p->mUnk_08 = -3;
+    *(volatile s32 *) &p->mUnk_0c = 0;
     p->mUnk_18 = 0;
     p->mUnk_00 = (Unk0206e084B *) data_02096280;
     MIi_CpuClearFast(0, (u32 *)data_02096280, 0x60);

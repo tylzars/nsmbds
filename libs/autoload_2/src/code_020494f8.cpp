@@ -87,51 +87,41 @@ u32 func_020495e0(u32 *a) {
     return r;
 }
 
-// non-matching: d set by moveq r0, #0 / streq r0, [sp], not bne then mov r0, #0 / str r0, [sp]; extra add r0, sp, #188 @ 0xbc after the first bl before mov r1, #0;
-// no movne r9, sl after movne sl, #0 and no mov r9, sl before the func_0206a2f0 call (and sl, r3, #255 instead); str r7, [r0], not str r9, [r0]; the loops after
-// differ in registers (add r9, r0, #4, not add r7, r0, #4) and str r0, [sp, #12], not [sp, #4]; size 0x3c4 vs 0x3b4
 void func_020496c0(FSFile *a, s32 b) {
     Unk020496c0 hd;
     FSFile f;
     u32 s;
     Unk020496c0B v[4];
     u32 z[4];
-    u32 m;
-    s32 total;
-    u32 *buf;
     s32 d;
-    u8 *e;
-    u32 *t;
+    u32 *buf;
+    s32 total;
+    u32 m;
     u32 *q[4];
     s32 i;
-    s32 y;
-    Unk020496c0 *h;
     u32 o;
+    Unk020496c0 *h;
+    u32 *t;
     u32 intr;
     u32 *p;
-    Unk020496c0C *w;
     BOOL c;
-    u32 g;
     s32 x;
-    s32 n;
     u32 j;
-    u32 *r;
     total = 0;
     c = a == 0;
-    d = (!c) ? ((b != 0) ? (1) : (0)) : (0);
+    d = !c && b != 0;
     FS_InitFile(&f);
     func_0206a7e4(&f, 0, 0x7fffffff);
     if (c) {
         s = 0;
-        g = 0;
+        o = s;
         h = (Unk020496c0 *) 0x027ffe00;
     } else {
         h = &hd;
-        n = a->mPosition - a->mProp.w.mUnk_04;
+        s32 n = a->mPosition - a->mProp.w.mUnk_04;
         s = n + a->mProp.w.mUnk_04;
-        s = (u8) s;
+        o = s;
         func_0206a2f0(a, h, 0x60);
-        g = s;
         FS_SeekFile(a, n, 0);
     }
     if (!d) {
@@ -144,12 +134,9 @@ void func_020496c0(FSFile *a, s32 b) {
         v[3].mUnk_00 = h->mUnk_58;
         v[3].mUnk_04 = h->mUnk_5c;
     } else {
-        u32 u;
-        u = 0;
-        v[0].mUnk_00 = ((u32 *) 0x027ffe48)[0];
-        v[0].mUnk_04 = ((u32 *) 0x027ffe48)[1];
-        v[1].mUnk_00 = ((u32 *) 0x027ffe40)[0];
-        v[1].mUnk_04 = ((u32 *) 0x027ffe40)[1];
+        o = 0;
+        v[0] = *(Unk020496c0B *) 0x027ffe48;
+        v[1] = *(Unk020496c0B *) 0x027ffe40;
         v[2].mUnk_00 = h->mUnk_50 + s;
         v[2].mUnk_04 = h->mUnk_54;
         v[3].mUnk_00 = h->mUnk_58 + s;
@@ -179,30 +166,33 @@ void func_020496c0(FSFile *a, s32 b) {
         *p = v[i].mUnk_04;
         FS_SeekFile(&f, o + v[i].mUnk_00, 0);
         func_0206a2f0(&f, p + 1, *p);
-        t = (u32 *) ((u8 *) t + z[i] + 4);
+        t = (u32 *) ((u8 *) t + (z[i] + 4));
     }
 
     if (d) {
         s32 k;
-        enum Unk020496c0Enum { K0 } l;
+        s32 y;
+        Unk020496c0B *vv;
+        u32 l;
+        Unk020496c0C *w;
+        s32 n;
+        Unk020496c0B *e;
+        vv = (Unk020496c0B *) (q[0] + 1);
+        l = *q[0] >> 3;
         m = s + h->mUnk_48;
-        k = 2;
-        r = *((u32 *volatile *) (&q[0]));
-        t = r + 1;
-        l = (Unk020496c0Enum) (*q[0] >> 3);
-        for (; k < 4; k++) {
+        e = &vv[l];
+        for (k = 2; k < 4; k++) {
             p = q[k];
-            n = 0;
             w = (Unk020496c0C *) (p + 1);
             y = *p >> 5;
-            for (; n < y; n++) {
+            for (n = 0; n < y; n++) {
                 FS_SeekFile(&f, m + (w[n].mUnk_18 << 3), 0);
-                func_0206a2f0(&f, e = (u8 *) (t + l * 2), 8);
-                t[l * 2] += s;
-                (t + 1)[l * 2] += s;
+                func_0206a2f0(&f, e, 8);
+                vv[l].mUnk_00 += s;
+                vv[l].mUnk_04 += s;
                 w[n].mUnk_18 = l;
-                l = (Unk020496c0Enum) (l + 1);
-                e += 8;
+                l++;
+                e++;
             }
         }
 

@@ -183,20 +183,19 @@ BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     p = c + d;
     e = p[4];
     a->mElements[4] = e >> 3;
+    t = e & 7;
     f = c[d];
     a->mElements[0] = f >> 3;
+    t = f & 7 | t << 3;
     g = p[1];
     a->mElements[1] = g >> 3;
+    t = g & 7 | t << 3;
     h = p[2];
     a->mElements[2] = h >> 3;
-    t = e & 7;
-    g = f & 7 | t << 3;
-    t = g;
-    t = g & 7 | t << 3;
     t = h & 7 | t << 3;
     e = p[3];
-    t = e & 7 | t << 3;
     a->mElements[3] = e >> 3;
+    t = e & 7 | t << 3;
     a->mElements[5] = t << 19 >> 19;
     return 1;
 }

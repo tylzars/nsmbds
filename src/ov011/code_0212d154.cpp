@@ -1,9 +1,6 @@
 #include "ov011/code_0212d154.h"
 
-// non-matching: no ldr r0, [sp, #108] / str r0, [sp, #108] after the push; the mUnk_3c3 byte is in ip with and r0, ip, #4, not in r0 with and r2, r0, #4;
-// the mUnk_40 element pointer is in r1 (add r1, r4, r5), not r2 (add r2, r5, r1), and later tests reload r1 from sl+0x300; ands r0, r0, #255 after each and, not ands r2, r2, #255;
-// 289 rows differ from +0xc on; size 0x548 vs 0x54c
-void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c, BOOL d, u32 e, u16 f, BOOL g) {
+void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c, BOOL d, u32 e, u32 f, BOOL g) {
     NNSG3dResMatData *m;
     NNSG3dResMatData *m0;
     NNSG3dResMatData *m2;
@@ -48,11 +45,11 @@ void UnkStruct_0212db78::func_ov011_0212d154(MtxFx43 *a, Unk02018e74A *b, u32 c,
     t = h->mUnk_04[mUnk_3c2];
     switch (mUnk_3c2) {
     case 0:
-        m0 = mUnk_40[mUnk_3c1].mUnk_04[0]->func_0201980c(1);
+        m0 = mUnk_40[mUnk_3c1].mUnk_04[mUnk_3c2]->func_0201980c(1);
         m0->mTexPlttBase = data_ov011_0212e534[c] + func_020201f8(data_ov011_0212e544[mUnk_3c0][mUnk_3c1]);
         break;
     case 2:
-        m2 = mUnk_40[mUnk_3c1].mUnk_04[2]->func_0201980c(1);
+        m2 = mUnk_40[mUnk_3c1].mUnk_04[mUnk_3c2]->func_0201980c(1);
         m2->mTexPlttBase = data_ov011_0212e534[c] + func_020201f8(data_ov011_0212e564[mUnk_3c0][mUnk_3c1]);
         break;
     }

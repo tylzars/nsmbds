@@ -421,26 +421,21 @@ static inline BOOL func_02009560_inline(u32 d) {
     return d;
 }
 
-// non-matching: regs, sched: the free slot pointer is in r7 (`mov r7, #0` at +0x8), the second loop counter in r5 and
-// the end bound in r9 (`add r9, r8, r0`), not r9, r7 and r5; the loop tail runs `add r5, r5, #1`, `cmp r5, #16`,
-// `add r6, r6, #16`, not `add r6, r6, #16`, `add r7, r7, #1`, `cmp r7, #16`; 22 words differ (first +0x8)
 BOOL func_02009560(u32 a) {
-    u32 e;
-    u32 s;
-    u32 i;
-    u32 z;
     Unk02085d0c *t;
+    u32 i;
+    u32 s;
+    u32 j;
+    Unk02085d0c *q;
+    u32 r;
+    u32 z;
+    u32 e;
     Unk02085d0c *p;
     FSOverlayInfo info;
     FSFileID id;
-    u32 v[4];
 
-    v[0] = 0;
-    v[1] = 0;
-    v[2] = 0;
-    v[3] = 0;
-    t = 0;
     p = data_02085d0c;
+    t = 0;
     for (i = 0; i < 16; i++, p++) {
         if (p->mUnk_00 == a) {
             p->mUnk_0c++;
@@ -458,26 +453,26 @@ BOOL func_02009560(u32 a) {
     s = (u32) info.mRamAddress;
     z = info.mRamSize + info.mBssSize;
     e = s + z;
-    p = data_02085d0c;
-    for (i = 0; i < 16; i++, p++) {
-        if (p->mUnk_00 == a || p->mUnk_00 == -1) {
+    q = data_02085d0c;
+    for (j = 0; j < 16; q++, j++) {
+        if (q->mUnk_00 == a || q->mUnk_00 == -1) {
             continue;
         }
-        if (p->mUnk_04 + p->mUnk_08 <= s || e <= p->mUnk_04) {
+        if (q->mUnk_04 + q->mUnk_08 <= s || e <= q->mUnk_04) {
             continue;
         }
-        if (p->mUnk_0c == 0) {
-            func_02008588(v[0], p->mUnk_00);
-            func_020085a0(&info, v[1], p->mUnk_00);
-            if (func_02009560_inline(v[2]) != 0) {
+        if (q->mUnk_0c == 0) {
+            func_02008588(0, q->mUnk_00);
+            func_020085a0(&info, 0, q->mUnk_00);
+            if (func_02009560_inline(0) != 0) {
                 return 0;
             }
             func_02009798(&info);
-            p->mUnk_00 = -1;
-            p->mUnk_04 = v[3];
-            p->mUnk_08 = v[3];
+            q->mUnk_00 = -1;
+            q->mUnk_04 = 0;
+            q->mUnk_08 = 0;
             if (t == 0) {
-                t = p;
+                t = q;
             }
         } else {
             func_020045ec();
@@ -489,9 +484,9 @@ BOOL func_02009560(u32 a) {
         t->mUnk_08 = z;
         t->mUnk_0c++;
     }
-    i = func_02008594(0, a);
+    r = func_02008594(0, a);
     if (data_020887f8 != 0) {
         func_02046bb4();
     }
-    return i != 0;
+    return r != 0;
 }

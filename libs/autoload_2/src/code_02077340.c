@@ -539,7 +539,6 @@ void func_02077fb8(s32 a, u16 b, s32 c) {
     }
 }
 
-// non-matching: movne r1, r0 right after the cmp, not a second beq 0x70 before an unpredicated mov r1, r0; size 0xa8 vs 0xac
 u32 func_02077f0c(void) {
     Unk02077340 *a;
     Unk02077340 *b;
@@ -552,10 +551,12 @@ u32 func_02077f0c(void) {
         return 0;
     }
     b = data_02097ee8.mUnk_04;
-    if (b != 0 && (b = b->mUnk_4bc) != 0) {
-        a = b;
+    if (b == 0 || b->mUnk_4bc == 0) {
+        b = a;
+    } else {
+        b = b->mUnk_4bc;
     }
-    data_02097ee8.mUnk_04 = a;
+    data_02097ee8.mUnk_04 = b;
     func_02078060();
     data_02097ee8.mUnk_0e = data_02097ee8.mUnk_04->mUnk_4b4;
     data_02097ee8.mUnk_0c = 2;

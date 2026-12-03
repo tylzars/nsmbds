@@ -334,7 +334,6 @@ s32 func_02008cd8(u32 a, void *b, u32 c) {
     return func_02008d14(id, b, c);
 }
 
-// non-matching: after the func_020085ac call in the while loop the C has `mvn r1, #0` then `cmp r0, r1`, not `mov r2, r0`, `mvn r0, #0` and `cmp r2, r0`; size 0x268 vs 0x26c
 void *func_02008a6c(FSFile *a, s32 b) {
     void *r;
     s32 h;
@@ -381,7 +380,8 @@ void *func_02008a6c(FSFile *a, s32 b) {
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
                         c = &ctx;
-                        while ((z = func_020085ac(a, m, z)) != -1 && func_020673bc(c, m) != 0) {
+                        s32 w;
+                        while ((w = func_020085ac(a, m, z)) != -1 && func_020673bc(c, m, w) != 0) {
                         }
                     }
                 }

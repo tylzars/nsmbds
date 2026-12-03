@@ -196,19 +196,19 @@ BOOL UnkStruct_021330a4::func_ov020_02130a38(s32 a) {
     return TRUE;
 }
 
-// non-matching: the loads at +0x40, +0x44 and +0x4c go to r2, r1 and r3, not r3, r2 and r1, summed by add r1, r2, r1,
-// not add r2, r3, r2; ldr r0, [r6, #96] follows addne r1, r1, r0, not precedes it as ldr r2, [r6, #96]; same at +0xa4;
-// 16 words differ (first +0x40)
 void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     if (data_ov000_020ca8c0 & 3) {
         return;
     }
     if (func_ov020_02130a54_inline(a->mUnk_11c, 2)) {
-        s32 b = ((e->mUnk_870[0].mUnk_04 + e->mUnk_870[1].mUnk_04) >> 1) + e->mUnk_5c.x;
+        s32 b = e->mUnk_870[0].mUnk_04;
+        b += e->mUnk_870[1].mUnk_04;
+        b = e->mUnk_5c.x + (b >> 1);
+        s32 v3 = a->mUnk_5c.x;
         if (e->mUnk_8b8 != 0) {
             b += e->mUnk_8a0;
         }
-        if (a->mUnk_5c.x < b) {
+        if (v3 < b) {
             ((UnkStruct_020986e0 *) a)->mUnk_2bf |= 2;
         } else {
             ((UnkStruct_020986e0 *) a)->mUnk_2bf |= 1;
@@ -218,8 +218,10 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     if (!func_ov020_02130a54_inline(a->mUnk_11c, 1)) {
         return;
     }
-    s32 c = e->mUnk_870[0].mUnk_04 + e->mUnk_870[1].mUnk_04;
-    c = e->mUnk_5c.x + (c >> 1);
+    s32 v2 = e->mUnk_870[0].mUnk_04;
+    v2 += e->mUnk_870[1].mUnk_04;
+    s32 c = e->mUnk_5c.x;
+    c += v2 >> 1;
     s32 d = a->mUnk_5c.x;
     if (e->mUnk_8b8 != 0) {
         c += e->mUnk_8a0;

@@ -3,8 +3,10 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 
-// non-matching: the two element reads at +0x60 and +0x124 are `ldr r1, [r0, r7, lsl #4]` and `ldr r0, [r0, r7, lsl #4]` with their own pool addresses, not `add r1, r1, r7, lsl #4` then `ldr r1, [r1, #8]` and `add r0, r0, r7, lsl #4` then `ldr r0, [r0, #4]`;
-// the first loads are `ldr r3, [pc, #1264]` / `ldr r0, [pc, #1264]` with `ldr r5, [r3, r7, lsl #3]` and `ldr r4, [r0, r7, lsl #3]`, not three pool loads into r0, r4, r1 followed by `ldr r0, [r0, r7, lsl #3]`; size 0x594 vs 0x5a4
+static inline UnkStruct_02039208 *func_020b2408_inline(u32 c) {
+    return &data_ov000_020caed8[c];
+}
+
 void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     Unk01fffe10B l;
     s32 e;
@@ -16,18 +18,17 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     if (data_ov000_020caca0[c] != 0) {
         return;
     }
-    s32 n0 = -data_ov000_020cae70[c][0];
-    s32 n1 = -data_ov000_020cae70[c][1];
-    e = data_ov000_020caed8[c].y;
-    l.mUnk_0c = n0 >> 12;
-    l.mUnk_0e = n1 >> 12;
+    l.mUnk_0c = -data_ov000_020cae70[c][0] >> 12;
+    l.mUnk_0e = -data_ov000_020cae70[c][1] >> 12;
     l.mUnk_10 = data_ov000_020cae60[c][0] >> 12;
     l.mUnk_12 = data_ov000_020cae60[c][1] >> 12;
     l.mUnk_00.mUnk_08 = b << 12;
-    if (e < 0) {
-        e = 0x4000 - e;
+    e = 0x4000;
+    s32 q = func_020b2408_inline(c)->y;
+    if (q < 0) {
+        e -= q;
     } else {
-        e = 0x4000 + e;
+        e += q;
     }
     if (e >= 0x6000) {
         e = 0x6000;
@@ -42,11 +43,12 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     l.mUnk_18 = 0x4000;
     func_ov000_020b2f98(&l);
     func_ov000_020b29ac(&l, e, c, d);
-    f = data_ov000_020caed8[c].x;
-    if (f < 0) {
-        f = 0x4000 - f;
+    f = 0x4000;
+    s32 q2 = func_020b2408_inline(c)->x;
+    if (q2 < 0) {
+        f -= q2;
     } else {
-        f = 0x4000 + f;
+        f += q2;
     }
     l.mUnk_16 = b;
     l.mUnk_18 = 0x2000;
@@ -127,7 +129,8 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     j = data_ov000_020cadc4[c];
     k = data_ov000_020cadf4[c];
     if (k - j == 0x101000) {
-        data_ov000_020cadc4[c] = j + 0x1000;
+        j += 0x1000;
+        data_ov000_020cadc4[c] = j;
     }
     BOOL m = data_02085a84 != 0;
     if (m == 0) {
@@ -137,7 +140,7 @@ void UnkStruct_020b2408::func_ov000_020b2408(s32 a, s32 b, u32 c, s32 d) {
     }
     if (data_ov010_0212ae58 == 0) {
         data_ov000_020cae24[c] = 0x1000;
-        if ((data_ov000_020ca850 & 4) == 0) {
+        if ((u8) (data_ov000_020ca850 & 4) == 0) {
             if (k - data_ov000_020cadc4[c] >= data_ov000_020cada4[c]) {
                 if (mUnk_57c[c] - data_ov000_020cad74[c] >= data_ov000_020cad8c[c]) {
                     data_ov000_020cae24[c] = 0x1800;

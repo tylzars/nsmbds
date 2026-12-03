@@ -92,37 +92,35 @@ void func_0201e35c(s32 a, s32 b) {
     data_0208b0a0[b] = p + i;
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, r9, sl, fp, lr} with the stack arguments read by `ldr r4, [sp, #56]` and `ldrb r0, [sp, #60]`,
-// and the pool loads (`ldr sl, [pc, #176]`, `ldr r7, [pc, #172]`) issued ahead of the matching strb and strh stores,
-// not push {r4, r5, r6, r7, r8, r9, lr} with `ldr r4, [sp, #48]`, `ldrb r0, [sp, #52]` and each pool load next to its store; size 0x18c vs 0x188
 void func_0201e1d4(s32 a, s32 b, s32 c, u8 d, s32 e, u8 f) {
     u8 g = e | 0xc0;
     if (a & 0x8000) {
         g = g & ~0x40;
     }
-    if (f == 255) {
+    u8 h = f;
+    if (h == 255) {
         UnkStruct_02039208 v;
         v.x = a;
         v.y = b;
         v.z = 0;
-        func_0201f000(&v);
+        h = func_0201f000(&v);
     }
-    data_0208b0d4[c].mUnk_00 = c;
+    data_0208b0cc[c].mUnk_08 = c;
     data_0208b0cc[c].mUnk_00 = a >> 16;
-    data_0208b0ce[c].mUnk_00 = -b >> 16;
-    data_0208b0d0[c].mUnk_00 = 0;
-    data_0208b0d2[c].mUnk_00 = 0;
-    data_0208b0d5[c].mUnk_00 = 0;
-    data_0208b0d6[c].mUnk_00 = 0;
-    data_0208b0d7[c].mUnk_00 = 0;
-    data_0208b0d8[c].mUnk_00 = 0;
-    data_0208b0d9[c].mUnk_00 = 16;
-    data_0208b0da[c].mUnk_00 = d;
-    data_0208b0db[c].mUnk_00 = g;
-    data_0208b0dc[c].mUnk_00 = 0;
-    data_0208b0dd[c].mUnk_00 = 0;
-    data_0208b0de[c].mUnk_00 = f;
-    data_0208b0df[c].mUnk_00 = 0;
+    data_0208b0cc[c].mUnk_02 = -b >> 16;
+    data_0208b0cc[c].mUnk_04 = 0;
+    data_0208b0cc[c].mUnk_06 = 0;
+    data_0208b0cc[c].mUnk_09 = 0;
+    data_0208b0cc[c].mUnk_0a = 0;
+    data_0208b0cc[c].mUnk_0b = 0;
+    data_0208b0cc[c].mUnk_0c = 0;
+    data_0208b0cc[c].mUnk_0d = 16;
+    data_0208b0cc[c].mUnk_0e = d;
+    data_0208b0cc[c].mUnk_0f = g;
+    data_0208b0cc[c].mUnk_10 = 0;
+    data_0208b0cc[c].mUnk_11 = 0;
+    data_0208b0cc[c].mUnk_12 = h;
+    data_0208b0cc[c].mUnk_13 = 0;
     data_0208b0a0[c] = &data_0208b0cc[c];
     data_0208b094[c] = -(c + 1);
     data_0208b09c = data_02085a94;
@@ -199,11 +197,9 @@ void func_0201dfe8(void) {
     }
 }
 
-// non-matching: ands r1, r3, #1 and and r2, r2, #255 @ 0xff, not and r1, r3, #1 and ands r1, r1, #255 @ 0xff; 2 words differ
 void func_0201df90(s32 a, s32 b, s32 c) {
-    data_0208b0b8[a].mUnk_00 = b;
-    data_0208b0bc[a].mUnk_00 = (u8) c;
-    if ((data_0208b098[a] & 1) == (u8) 0) {
+    data_0208b0b4[a].func_ov000_020a8de8_inline(b, c);
+    if ((u8) (data_0208b098[a] & 1) == 0) {
         data_0208b08c[a] = 0;
     } else {
         data_0208b08c[a] = 1;

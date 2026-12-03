@@ -4,26 +4,51 @@
 #include "autoload_2/code_02043380.h"
 
 
-typedef struct Unk0204d2acB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-} Unk0204d2acB;
-
 class UnkStruct_0201325c;
 
-typedef struct Unk0204d2acN {
-    s32 func_0204d6dc();
+struct Unk0204d2acD {
+    Unk0204d2acD() {}
+    Unk0204d2acD(UnkStruct_0201325c *o) : mUnk_00(0), mUnk_04(0), mUnk_08(o) {}
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ UnkStruct_0201325c *mUnk_08;
+};
+
+struct Unk0204d2acB : public Unk0204d2acD {
+    Unk0204d2acB(UnkStruct_0201325c *o) {
+        Unk0204d2acB *b = this;
+        b->mUnk_00 = 0;
+        b->mUnk_04 = 0;
+        b->mUnk_08 = o;
+        b->mUnk_0c = 0;
+        b->mUnk_0e = 0;
+    }
+    ~Unk0204d2acB();
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u16 mUnk_0e;
+};
+
+struct Unk0204d2acC : public Unk0204d2acD {
+    Unk0204d2acC(UnkStruct_0201325c *o) : Unk0204d2acD(o) {}
+    ~Unk0204d2acC();
+};
+
+struct Unk0204d2acA {
+    Unk0204d2acA(UnkStruct_0201325c *o) {
+        func_02043b58(&mUnk_00);
+        mUnk_10 = o;
+    }
     /* 00 */ Unk02043750 mUnk_00;
     /* 10 */ UnkStruct_0201325c *mUnk_10;
+};
+
+struct Unk0204d2acN : public Unk0204d2acA {
+    Unk0204d2acN(UnkStruct_0201325c *o) : Unk0204d2acA(o), mUnk_14(o), mUnk_24(o), mUnk_34(o) {}
+    s32 func_0204d6dc();
     /* 14 */ Unk0204d2acB mUnk_14;
     /* 24 */ Unk0204d2acB mUnk_24;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ UnkStruct_0201325c *mUnk_3c;
-} Unk0204d2acN;
+    /* 34 */ Unk0204d2acC mUnk_34;
+};
 
 class UnkStruct_0201325c {
 public:
@@ -142,8 +167,6 @@ typedef struct Unk0208fd48 {
     /* 0c */ u8 mUnk_0c[8];
 } Unk0208fd48;
 
-void func_0204d560(void *a);
-void func_0204d57c(void *a);
 void func_0204d598(void);
 UnkStruct_0201325c *func_0204d630(s32 a, UnkStruct_0201325c *b);
 UnkStruct_0201325c *func_0204d66c(s32 a, UnkStruct_0201325c *b);

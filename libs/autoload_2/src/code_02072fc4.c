@@ -512,13 +512,11 @@ s32 func_02073f74(u8 *a, s32 b) {
     return func_02073b90(a, 0xffff, 0);
 }
 
-// non-matching: and r1, r2, #255 in the loop, not mov r1, r2; 2 words differ
 void func_02073ea4(s32 a, s32 b, u32 c) {
     Unk02072498E ev;
     u32 s;
     Unk02072498 *p;
     s32 i;
-    u8 j;
 
     s = OS_DisableInterrupts();
     if (data_02097660 == 1) {
@@ -538,10 +536,9 @@ void func_02073ea4(s32 a, s32 b, u32 c) {
     p->mUnk_138.mUnk_0a = 0;
     p->mUnk_138.mUnk_10.mUnk_w = c;
     for (i = 0; i < 16; i++) {
-        j = i;
-        p->mUnk_1d4[i].mUnk_03 = j;
+        p->mUnk_1d4[i].mUnk_03 = 0;
     }
-    ev.mUnk_00 = j;
+    ev.mUnk_00 = 0;
     func_020747d0(&ev);
     func_020748c0();
     func_02074880(a - 14);
@@ -955,7 +952,6 @@ void func_02073314(Unk02072498B *a, s32 b) {
     a->mUnk_14[b >> 5] |= 1 << (b & 31);
 }
 
-// non-matching: str r8, [r0, #8], mov r0, r8 and the pop {r4, r5, r6, r7, r8, lr} before cmp r8, r7 and bne 0x34, with beq 0x74 and b 0x84, not after them with cmp r8, r7 and bne 0x34 then b 0x8c and beq 0x7c; 9 words differ
 s32 func_0207327c(Unk02072498B *a) {
     s32 i;
     s32 j;
@@ -973,7 +969,7 @@ s32 func_0207327c(Unk02072498B *a) {
     p = base + (i >> 5);
     j = i;
     k = i & 31;
-    do {
+    for (;;) {
         if (*p & (1 << k)) {
             i++;
             if (i < n) {
@@ -987,11 +983,14 @@ s32 func_0207327c(Unk02072498B *a) {
                 k = 0;
                 p = base;
             }
+            if (i == j) {
+                break;
+            }
         } else {
             a->mUnk_08 = i;
             return i;
         }
-    } while (i != j);
+    }
     return -1;
 }
 

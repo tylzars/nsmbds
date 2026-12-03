@@ -238,9 +238,6 @@ void UnkStruct_020f6528::func_ov010_020f6798(UnkStruct_02039208 *a, u16 b) {
     }
 }
 
-// non-matching: ldr r4, [pc, #228] at +0xc4 and ldr ip, [pc, #228] at +0xc8, not ldr r5 and ldr r4; add r4, lr, #4 at
-// +0xd8 with str ip, [r4] at +0xf0, not add ip, lr, #4 and str r4, [ip]; the same swap at +0x128 and +0x164; 20 words
-// differ (first +0xc4)
 void UnkStruct_020f6528::func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e) {
     Unk0212a86c **v1 = mUnk_1c0;
     if (d == 0) {
@@ -248,35 +245,45 @@ void UnkStruct_020f6528::func_ov010_020f7158(u32 a, u32 b, u32 c, u32 d, u32 e) 
             *v1++ = &mUnk_00[data_ov010_021225b8[c]];
         } else {
             *v1++ = &mUnk_00[data_ov010_021225e0[a][c][0]];
-            *v1++ = &mUnk_00[data_ov010_021225e0[a][c][1]];
+            Unk0212a86c *v2 = mUnk_00;
+            v2 += data_ov010_021225e0[a][c][1];
+            *v1++ = v2;
         }
     } else if (d == 2) {
         if (b != 0) {
             *v1++ = &mUnk_00[0x12];
         } else {
             *v1++ = &mUnk_00[data_ov010_021225cc[a][0]];
-            *v1++ = &mUnk_00[data_ov010_021225cc[a][1]];
+            Unk0212a86c *v2 = mUnk_00;
+            v2 += data_ov010_021225cc[a][1];
+            *v1++ = v2;
         }
     }
     if (b != 0) {
         *v1++ = &mUnk_00[data_ov010_021225c0[c]];
     } else {
         *v1++ = &mUnk_00[data_ov010_021225ec[a][c][0]];
-        *v1++ = &mUnk_00[data_ov010_021225ec[a][c][1]];
+        Unk0212a86c *v2 = mUnk_00;
+        v2 += data_ov010_021225ec[a][c][1];
+        *v1++ = v2;
     }
     if (e == 0) {
         if (b != 0) {
             *v1++ = &mUnk_00[data_ov010_021225bc[c]];
         } else {
             *v1++ = &mUnk_00[data_ov010_021225d4[a][c][0]];
-            *v1++ = &mUnk_00[data_ov010_021225d4[a][c][1]];
+            Unk0212a86c *v2 = mUnk_00;
+            v2 += data_ov010_021225d4[a][c][1];
+            *v1++ = v2;
         }
     } else if (e == 2) {
         if (b != 0) {
             *v1++ = &mUnk_00[0x11];
         } else {
             *v1++ = &mUnk_00[data_ov010_021225c4[a][0]];
-            *v1++ = &mUnk_00[data_ov010_021225c4[a][1]];
+            Unk0212a86c *v2 = mUnk_00;
+            v2 += data_ov010_021225c4[a][1];
+            *v1++ = v2;
         }
     }
     mUnk_1d8 = v1;

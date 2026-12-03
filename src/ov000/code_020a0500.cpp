@@ -170,19 +170,16 @@ void func_ov000_020a151c(s32 a, s32 b, s32 c) {
     data_ov000_020ca9b0.func_020145f8(0, 0);
 }
 
-// non-matching: a is copied with `mov r5, r0` and `ldr r1, [r1, r5, lsl #3]` is loaded after the func_02014a9c call,
-// not used from r0 with `ldr r5, [ip, r0, lsl #3]` before it; `ldrne r0, [pc, #80]`, `movne r1, #1` and `movne r0,
-// #13`, not `mov r0, #13` before the ldrne; 16 words differ
 void func_ov000_020a1470(u32 a, u32 b) {
     u8 n = data_ov000_020c6d94[a][0];
-    s32 k;
-
     data_ov000_020ca89c = 1;
     data_ov000_020ca8a4 = n;
-    ((UnkStruct_02016258 *) &func_02014a9c()->mUnk_1628)->func_02016268(data_ov000_020c6d98[a][0]);
+    u32 v = data_ov000_020c6d98[a][0];
+    UnkStruct_020148b4 *q = func_02014a9c();
+    ((UnkStruct_02016258 *) &q->mUnk_1628)->func_02016268(v);
+    s32 k = 13;
     if (b != 0) {
         data_ov000_020ca890 = 1;
-        k = 13;
     } else {
         data_ov000_020ca8a4 = 8;
         k = 14;
@@ -594,16 +591,13 @@ UnkStruct_021284e8 *func_ov000_020a05f8(s32 a, s32 b, s32 *c, s32 *d) {
     return r;
 }
 
-// non-matching: r is `mov r5, #0` in r5 and v1 is `mvn r4, #-2147483648` in r4, not r in r4 and v1 in r5; `and r1, r1,
-// r2` and `add ip, r3, r3, lsr #31` into ip, not `and r1, r2, r1` and `add r2, r3, r3, lsr #31` into r2; the member
-// loads go to r2 and r1, not ip and r3; 31 words differ
 UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
     s32 i;
-    s32 v1;
-    UnkStruct_021284e8 *p;
-    s32 m;
     s32 y;
     s32 h;
+    UnkStruct_021284e8 *p;
+    s32 m;
+    s32 v1;
     s32 x;
     s32 d2;
 
@@ -616,9 +610,10 @@ UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
         p = func_02020608(i);
         if (p != 0) {
             m = data_02085aa4;
-            h = (m + 1) / 2 >> 12;
-            x = ((p->mUnk_5c.x + p->mUnk_8c.x) & m) >> 12;
             y = (p->mUnk_5c.y + p->mUnk_8c.y) >> 12;
+            h = (m + 1) / 2 >> 12;
+            x = p->mUnk_5c.x + p->mUnk_8c.x;
+            x = (x & m) >> 12;
             x -= a;
             if (x < 0) {
                 if (x < -h) {
@@ -628,15 +623,15 @@ UnkStruct_021284e8 *func_ov000_020a0500(s32 a, s32 b, s32 *c, s32 *d) {
                 x = -(h * 2 - x);
             }
             y -= b;
-            d2 = y * y + x * x;
+            d2 = x * x + y * y;
             if (v1 > d2) {
                 if (c != 0) {
                     *c = x;
                 }
+                r = p;
                 if (d != 0) {
                     *d = y;
                 }
-                r = p;
                 v1 = d2;
             }
         }

@@ -80,9 +80,10 @@ void UnkStruct_0211baac::func_ov129_02113d4c() {
     GX_LoadBGPltt(data_ov129_02116278, 32, 32);
 }
 
-// non-matching: size, frame: add r8, sl, r0 and add r7, sl, r0 before the loop vs add r8, r1, r0 and add r7, r2, r0
-// inside it; add r3, sl, r9, lsl #2 once vs add r0, sl, r9, lsl #2 again before the second ldrsh [r0, #248]; size 0x228
-// vs 0x224
+static inline s16 func_ov129_0211baac_inline(volatile s16 *p) {
+    return *p;
+}
+
 s32 UnkStruct_0211baac::func_v23() {
     if (UnkStruct_020b9698::func_v23() == 0) {
         return 0;
@@ -100,21 +101,21 @@ s32 UnkStruct_0211baac::func_v23() {
     s32 v3 = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mUnk_2c20[i] != 0) {
-            Unk0211baacA *v7;
-            if (mUnk_2a08[i].mUnk_00 < 24 || mUnk_29f8[i].mUnk_00 < 24 ||
+            if (mUnk_2a08[i].mUnk_00 < 24 && mUnk_29f8[i].mUnk_00 < 24 ||
                 mUnk_2a08[i].mUnk_00 > 232 && mUnk_29f8[i].mUnk_00 > 232) {
                 func_ov130_021232bc(9);
             } else {
                 Unk02044280 v4;
                 Unk02044280 v5;
-                v4.mUnk_00 = (&mUnk_2a08[i])->mUnk_00;
+                v4.mUnk_00 = func_ov129_0211baac_inline(&mUnk_2a08[i].mUnk_00);
                 v4.mUnk_02 = mUnk_2a08[i].mUnk_02;
-                v7 = &mUnk_29f8[i];
                 v5.mUnk_00 = mUnk_29f8[i].mUnk_00;
                 v5.mUnk_02 = mUnk_29f8[i].mUnk_02;
                 if (func_ov129_021140f4(&v4, &v5, i) != 0) {
+                    s32 v6 = func_ov129_0211baac_inline(&mUnk_2a08[i].mUnk_00);
+                    s32 v7 = mUnk_29f8[i].mUnk_00;
                     mUnk_29f4 += 128;
-                    func_ov130_02123270(318, ((&mUnk_2a08[i])->mUnk_00 + v7->mUnk_00) << 11);
+                    func_ov130_02123270(318, (v6 + v7) << 11);
                 } else {
                     func_ov130_021232bc(9);
                 }

@@ -22,7 +22,7 @@ typedef struct Unk01ffa0fcLocal {
     u32 mUnk_48;
 } Unk01ffa0fcLocal;
 
-extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c);
+extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
 extern Unk02090cbc data_02090cbc[];
 extern u32 data_02090cc0[][6];
 extern u32 data_02090cc4[][6];
@@ -173,7 +173,6 @@ void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
     }
 }
 
-// non-matching: ldrb lr, [r3, #1] and mla r2, ip, lr, r2, not ldrb r3, [r3, #1] and mla r2, lr, r3, r2; ldr r3, [pc, #48] with ldrh ip, [r5, r2] and blx r3, not ldr ip, [pc, #48] with ldrh lr, [r5, r2] and blx ip; 7 words differ
 void func_01ff9d90(UnkStruct_01ff9cd8 *a, u32 b) {
     u32 c;
     u8 *d;
@@ -183,10 +182,10 @@ void func_01ff9d90(UnkStruct_01ff9cd8 *a, u32 b) {
     c = a->mUnk_08;
     if ((c & 0x200) == 0 && (c & 1) != 0 && (c & 2) == 0) {
         d = a->mUnk_dc;
-        g = *((volatile u8 *) (&a->mUnk_00[1]));
+        g = *((u8 *) (&a->mUnk_00[1]));
         e = d + *((u16 *) (d + 6));
         f = d + *((u32 *) (e + *((u16 *) e) * g + 4));
-        data_02085498[*((u16 *) f)](a, b, f);
+        data_02085498[*((u16 *) f)](a, b, f, g);
     }
     a->mUnk_00 += 2;
 }

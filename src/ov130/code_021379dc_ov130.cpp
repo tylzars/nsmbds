@@ -2,36 +2,25 @@
 #include "ov000/code_020b16a0.h"
 #include "code_01ffc8a8.h"
 
-// non-matching: ldr r4, [r0] at +0x8 and mov ip, #2048 at +0x1c, not ldr r2, [r0] and mov r0, #2048; ldr r2, [r0, #4]
-// before the first smull, not ldr r8, [r0, #4] after it; str r0, [sp, #4], str r0, [sp, #8] and str r3, [sp], not
-// str r2, [sp, #8], str r5, [sp, #4] and str r9, [sp]; 84 words differ (first +0x8)
 void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
-    s32 v1 = a->mUnk_00;
-    s32 v3 = a->mUnk_08;
-    s32 v2 = a->mUnk_04;
-    s32 v4 = a->mUnk_0c;
-    s32 v5 = MUL_FIXED12_ROUNDED(v1, v1);
-    s32 v6 = MUL_FIXED12_ROUNDED(v1, v2);
-    s32 v7 = MUL_FIXED12_ROUNDED(v1, v3);
-    s32 v8 = MUL_FIXED12_ROUNDED(v3, v3);
-    s32 v11 = MUL_FIXED12_ROUNDED(v4, v1);
-    s32 v9 = 0x1000;
-    v9 -= ((v5 + v8) << 1);
-    s32 v10 = MUL_FIXED12_ROUNDED(v3, v2);
-    s64 v12 = (s64) v4 * v3;
-    s64 v13 = (s64) v4 * v2;
-    s32 v14 = MUL_FIXED12_ROUNDED(v2, v2);
-    b->mAxes.mElements[0] = 0x1000 - ((v14 + v8) << 1);
-    b->mAxes.mElements[1] = (v6 + (s32) ((v12 + 0x800) >> 12)) << 1;
-    b->mAxes.mElements[2] = (v7 - (s32) ((v13 + 0x800) >> 12)) << 1;
-    b->mAxes.mElements[3] = (v6 - (s32) ((v12 + 0x800) >> 12)) << 1;
-    b->mAxes.mElements[4] = v9;
-    b->mAxes.mElements[5] = (v10 + v11) << 1;
-    b->mAxes.mElements[6] = ((s32) ((v13 + 0x800) >> 12) + v7) << 1;
-    b->mAxes.mElements[7] = (v10 - v11) << 1;
-    s32 t2 = 0x1000;
-    t2 -= ((v5 + v14) << 1);
-    b->mAxes.mElements[8] = t2;
+    s32 v1 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_00);
+    s32 v2 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_04);
+    s32 v3 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_08);
+    s32 v4 = MUL_FIXED12_ROUNDED(a->mUnk_08, a->mUnk_08);
+    s32 v5 = MUL_FIXED12_ROUNDED(a->mUnk_08, a->mUnk_04);
+    s32 v6 = MUL_FIXED12_ROUNDED(a->mUnk_04, a->mUnk_04);
+    s32 v7 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00);
+    s32 v8 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_04);
+    s32 v9 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_08);
+    b->mAxes.mElements[0] = 0x1000 - ((v6 + v4) << 1);
+    b->mAxes.mElements[1] = (v2 + v9) << 1;
+    b->mAxes.mElements[2] = (v3 - v8) << 1;
+    b->mAxes.mElements[3] = (v2 - v9) << 1;
+    b->mAxes.mElements[4] = 0x1000 - ((v1 + v4) << 1);
+    b->mAxes.mElements[5] = (v5 + v7) << 1;
+    b->mAxes.mElements[6] = (v8 + v3) << 1;
+    b->mAxes.mElements[7] = (v5 - v7) << 1;
+    b->mAxes.mElements[8] = 0x1000 - ((v1 + v6) << 1);
 }
 
 void Unk021395d0::func_ov130_02137b44() {

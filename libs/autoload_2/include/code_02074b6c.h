@@ -97,6 +97,8 @@ typedef struct Unk0209804c {
     /* 7ce0 */ Unk02074b6cT mUnk_7ce0;
 } Unk0209804c;
 
+#define UNK_0209804C_E(g) (((Unk0209804c *)((u8 *)data_0209804c + (g) * sizeof(Unk02074b6cE)))->mUnk_1788[0])
+
 typedef struct Unk02074b6cM {
     /* 00 */ u8 mUnk_00;
     /* 02 */ u16 mUnk_02;

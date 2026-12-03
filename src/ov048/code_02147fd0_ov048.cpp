@@ -132,13 +132,12 @@ void UnkStruct_02148a5c::func_ov048_021483ec() {
     }
 }
 
-// non-matching: sched: sub r1, r1, #16384 is before lsl r0, r0, #16, not after it; 2 words differ (first +0x3c)
 void UnkStruct_02148a5c::func_ov048_02148450() {
     for (u8 i = 0; i < 8; i++) {
         if (mUnk_488[i] == 0) {
             mUnk_488[i] = 1;
-            u32 v1 = func_ov000_0209a0e8() >> 16;
-            mUnk_3f8[i].x = mUnk_5c.x - 0x4000 + (((v1 & 7) << 16) >> 4);
+            u16 v1 = func_ov000_0209a0e8() >> 16 & 7;
+            mUnk_3f8[i].x = mUnk_5c.x - 0x4000 + (v1 << 12);
             mUnk_3f8[i].y = mUnk_5c.y + 0x8000;
             mUnk_3f8[i].z = mUnk_5c.z;
             mUnk_4a8[i] = 0;

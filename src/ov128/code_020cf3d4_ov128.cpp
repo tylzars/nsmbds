@@ -241,17 +241,17 @@ void UnkStruct_020ce2dc::func_ov128_020cfd3c(s32 a) {
     mUnk_2520[a].mUnk_16 = 0;
 }
 
-// non-matching: c is in r8, not r6, and the stores at +0xa8 and +0xb0 use r6 and r7, not r7 and r8; the final compare
-// is lsl r1, r8, #12 then cmp r1, r0, not cmp r0, r6, lsl #12; mvn at +0x118 writes r8, not r7; size 0x1d0 vs 0x1cc
+static inline s32 func_ov128_020cfdf0_inline(s32 b) {
+    return data_ov128_020fb70c[b] - data_ov128_020fb67c[b];
+}
 void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
     mUnk_2520[a].mUnk_00 += mUnk_2520[a].mUnk_08;
     mUnk_2520[a].mUnk_04 += mUnk_2520[a].mUnk_0c;
     mUnk_2520[a].mUnk_0c += 1024;
     func_ov128_020d0210(a);
     s32 b = mUnk_2520[a].mUnk_14;
-    s32 c = data_ov128_020fb70c[b] - data_ov128_020fb67c[b];
-    if (mUnk_2520[a].mUnk_04 >> 12 > c) {
-        mUnk_2520[a].mUnk_04 = c << 12;
+    if (mUnk_2520[a].mUnk_04 >> 12 > func_ov128_020cfdf0_inline(b)) {
+        mUnk_2520[a].mUnk_04 = func_ov128_020cfdf0_inline(b) << 12;
         mUnk_2520[a].mUnk_0c = 0;
         if (mUnk_2520[a].mUnk_08 == 0) {
             s32 d = ((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 2 >> 15) & 1;
@@ -263,7 +263,7 @@ void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
         }
     }
     s32 k = mUnk_2520[a].mUnk_04;
-    if (k != c << 12) {
+    if (k != func_ov128_020cfdf0_inline(b) << 12) {
         return;
     }
     s32 e = (b - 3) << 3;

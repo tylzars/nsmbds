@@ -7,7 +7,7 @@
 #include "code_0204baf0.h"
 
 class UnkStruct_02015ec0;
-typedef void (UnkStruct_02015ec0::*Unk02015ec0Fn)();
+typedef void (UnkStruct_02015ec0::*Unk02015ec0Fn)(u32 *a);
 
 struct Unk0203c184 {
     /* 00 */ u32 mUnk_00;

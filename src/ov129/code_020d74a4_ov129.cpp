@@ -421,22 +421,19 @@ void UnkStruct_020d9000::func_ov129_020d82c0() {
     func_ov129_020d81a8();
 }
 
-// non-matching: size: v2 in lr (and lr, r0, #255 at +0x30), with the data_02088854 and data_020887f0 loads in r0, not
-// v2 in r0 with those loads in r1; size 0xe8 vs 0xec
 void UnkStruct_020d9000::func_ov129_020d8418() {
     func_ov127_020996ac(47);
     s32 v1 = data_ov129_02121d9c;
     u8 v2 = (mUnk_bc + (v1 & 255)) & 3;
     if (v1 < 4 && (data_02088854[v2] & 2) != 0) {
-        u8 v3 = data_020887f0;
-        if (v2 == v3) {
+        if (v2 == data_020887f0) {
             data_0208b594 |= 4;
             mUnk_1f10 = 1;
         } else {
             mUnk_1f10 = 0;
             data_0208b594 &= ~4;
-            func_ov127_0209987c(v2 + 28, 128, 96, 0, -1, 4);
         }
+        func_ov127_0209987c(v2 + 28, 128, 96, 0, -1, 4);
     }
     mUnk_97c = data_ov129_02119770;
 }

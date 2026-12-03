@@ -199,14 +199,10 @@ UnkStruct_020e4010::~UnkStruct_020e4010() {
     data_ov010_02129484 = 0;
 }
 
-// non-matching: strb r0, [r1] before cmp r2, #3 and add r1, r1, #1 after it, not cmp r2, #3 and then strb r0, [r1], #1;
-// size 0x78 vs 0x74
 UnkStruct_020e4010::UnkStruct_020e4010() {
     data_ov010_02129484 = this;
-    s32 i = 0;
-    s8 *v1 = data_ov010_02129480;
-    while (i < 3) {
-        *v1++ = i++;
+    for (s32 i = 0; i < 3; i++) {
+        data_ov010_02129480[i] = 0;
     }
 }
 

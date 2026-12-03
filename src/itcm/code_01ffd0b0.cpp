@@ -9,48 +9,20 @@ extern u8 data_0208fb28[];
 extern u8 data_0208fb38[];
 extern u8 data_0208fb48[];
 
-static const Unk01ffd524 data_01ffd198 = {0x20, 1};
-static const Unk01ffd524 data_01ffd1a0 = {0x24, 1};
-static const Unk01ffd524 data_01ffd1a8 = {0x28, 1};
-static const Unk01ffd524 data_01ffd1b0 = {0x18, 1};
-static const Unk01ffd524 data_01ffd1b8 = {0x1c, 1};
-static const Unk01ffd524 data_01ffd1c0 = {0x2c, 1};
+static const Unk01ffd524FnB data_01ffd198 = &UnkStruct_0201325c::func_v8;
+static const Unk01ffd524FnA data_01ffd1a0 = &UnkStruct_0201325c::func_v9;
+static const Unk01ffd524FnA data_01ffd1a8 = &UnkStruct_0201325c::func_v10;
+static const Unk01ffd524FnA data_01ffd1b0 = &UnkStruct_0201325c::func_v6;
+static const Unk01ffd524FnA data_01ffd1b8 = &UnkStruct_0201325c::func_v7;
+static const Unk01ffd524FnB data_01ffd1c0 = &UnkStruct_0201325c::func_v11;
 
-static inline s32 func_01ffd524_inline(u8 *a, const Unk01ffd524 *p) {
-    u8 *t;
-    s32 (*f)(void *);
-
-    t = a + (p->mUnk_04 >> 1);
-    if (p->mUnk_04 & 1) {
-        f = *(s32 (**)(void *)) (*(u8 **) t + p->mUnk_00);
-    } else {
-        f = (s32 (*)(void *)) p->mUnk_00;
-    }
-    return f(t);
-}
-
-static inline void func_01ffd524_inline2(u8 *a, const Unk01ffd524 *p, s32 x) {
-    u8 *t;
-    void (*f)(void *, s32);
-
-    t = a + (p->mUnk_04 >> 1);
-    if (p->mUnk_04 & 1) {
-        f = *(void (**)(void *, s32)) (*(u8 **) t + p->mUnk_00);
-    } else {
-        f = (void (*)(void *, s32)) p->mUnk_00;
-    }
-    f(t, x);
-}
-
-// non-matching: size, frame: push {r4-r7, lr} with ldr r7, [sp, #32], ldr r4, [sp, #48] and ldrne r1, [sp, #36] / ldreq r1, [sp, #36] reads,
-// not push {r4, r5, lr} with add r1, sp, #28, add r3, sp, #20, add ip, sp, #36 and ldrne r1, [r1] / ldreq r1, [r3] reads; size 0xb4 vs 0xc0
-s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d) {
+s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d) {
     s32 e;
     s32 f;
 
-    e = func_01ffd524_inline((u8 *)a, &c);
+    e = (a->*c)();
     if (e != 0) {
-        e = func_01ffd524_inline((u8 *)a, &b);
+        e = (a->*b)();
         if (e == -1) {
             f = 3;
         } else if (e == 1) {
@@ -61,7 +33,7 @@ s32 func_01ffd524(void *a, Unk01ffd524 b, Unk01ffd524 c, Unk01ffd524 d) {
     } else {
         f = 0;
     }
-    func_01ffd524_inline2((u8 *)a, &d, f);
+    (a->*d)(f);
     return e;
 }
 
@@ -114,9 +86,6 @@ static inline BOOL func_01ffd290_inline2(u8 a) {
     return b;
 }
 
-// non-matching: size: ldrsb r1, [r4, #19], not ldrb r1, [r4, #19]; mov r1, #0 before cmp r0, #1 and moveq r1, #1, not cmp r0, #1, moveq r1, #1 and movne r1, #0;
-// ldrh r1, [r4, #54] and ldrh r0, [r4, #52] (likewise #70 and #68), not add r0, r4, #40 with ldrh r1, [r0, #14] and ldrh r0, [r0, #12]; ands r0, r0, #255 @ 0xff before the bne
-// after cmp r0, #2, not cmp r0, #0; size 0x224 vs 0x22c
 static inline BOOL func_01ffd290_inline4(u8 a) {
     return a == 1 ? TRUE : FALSE;
 }
@@ -205,11 +174,11 @@ s32 UnkStruct_0201325c::func_01ffd290() {
 }
 
 void func_01ffd22c(void *a) {
-    func_01ffd524(a, data_01ffd1b0, data_01ffd1b8, data_01ffd198);
+    func_01ffd524((UnkStruct_0201325c *) a, data_01ffd1b0, data_01ffd1b8, data_01ffd198);
 }
 
 void func_01ffd1c8(void *a) {
-    func_01ffd524(a, data_01ffd1a0, data_01ffd1a8, data_01ffd1c0);
+    func_01ffd524((UnkStruct_0201325c *) a, data_01ffd1a0, data_01ffd1a8, data_01ffd1c0);
 }
 
 void func_01ffd158(void) {

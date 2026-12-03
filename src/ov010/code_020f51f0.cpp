@@ -420,20 +420,16 @@ u32 UnkStruct_02018b68::func_ov010_020f5ff0(u32 b) {
     return v1 & 0x3ff0ffff;
 }
 
-// non-matching: v4 is loaded into r8 before v3 into r3, so the first smull is `smull r6, ip, r8, r1`, not `smull r1,
-// r6, r3, r8`; v1 is in r1 and v2 in r7, not r8 and r9; the table base is in r3, not r1; b in r7, not r6; 31 words
-// differ (first +0x10)
 void UnkStruct_020f601c::func_ov010_020f601c(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
-    s32 v1 = data_02080304[(mUnk_34 >> 4) * 2 + 1];
-    s32 v2 = data_02080304[(mUnk_34 >> 4) * 2];
-    s32 v3 = a->x;
-    s32 v4 = a->z;
-    s32 v5 = MUL_FIXED12_ROUNDED(v3, v1);
-    s32 v6 = MUL_FIXED12_ROUNDED(v4, v2);
-    s32 v7 = MUL_FIXED12_ROUNDED(v3, v2) - MUL_FIXED12_ROUNDED(v4, v1);
+    s16 v1 = data_02080304[(mUnk_34 >> 4) * 2 + 1];
+    s16 v2 = data_02080304[(mUnk_34 >> 4) * 2];
+    s32 v5 = MUL_FIXED12_ROUNDED(a->x, v1);
+    v5 += MUL_FIXED12_ROUNDED(a->z, v2);
+    s32 v7 = MUL_FIXED12_ROUNDED(a->x, v2);
+    v7 -= MUL_FIXED12_ROUNDED(a->z, v1);
     s32 v10 = v7 + 0x100000;
     b->z = -v7;
-    b->x = func_01ffc9c0((v5 + v6) << 8, v10);
+    b->x = func_01ffc9c0(v5 << 8, v10);
     b->y = func_01ffc9c0(a->y << 8, v10);
 }
 

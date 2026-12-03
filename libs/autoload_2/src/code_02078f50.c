@@ -24,13 +24,11 @@ extern u32 func_020787d4(void);
 extern void func_020045ec(void);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 
-// non-matching: ldr r4, [r1] with ldr r2, [r4, #1308] and each return as pop {r4, r5, r6, r7, r8, pc}, not ldr r5, [r1] with ldr r2, [r5, #1308] and pop {r4, r5, r6, r7, r8, lr} followed by bx lr (26 times); size 0x810 vs 0x89c
 void func_02078f50(WirelessMessage *a) {
-    s32 e;
-    Unk02078f50E *f;
-    s32 d;
-    Unk02078f50E *c;
     Unk02078f50 *b;
+    Unk02078f50E *f;
+    s32 e;
+    Unk02078f50E *c;
 
     b = data_02098048;
     switch (a->mCommand) {
@@ -73,30 +71,22 @@ void func_02078f50(WirelessMessage *a) {
                 case 3:
                     return;
                 case 5:
-                    d = b->mUnk_5e0;
                     f = b->mUnk_600;
-                    e = 0;
-                    if (d > 0) {
-                        c = f;
-                        do {
-                            if (a->mMacAddress[0] == c->mUnk_c0.mMacAddress[0] &&
-                                a->mMacAddress[1] == c->mUnk_c0.mMacAddress[1] &&
-                                a->mMacAddress[2] == c->mUnk_c0.mMacAddress[2] &&
-                                a->mMacAddress[3] == c->mUnk_c0.mMacAddress[3] &&
-                                a->mMacAddress[4] == c->mUnk_c0.mMacAddress[4] &&
-                                a->mMacAddress[5] == c->mUnk_c0.mMacAddress[5]) {
-                                c = &f[e];
-                                c->mUnk_c0.mGameInfoLength = a->mGameInfoLength;
-                                c->mUnk_c0.mGameInfo = a->mGameInfo;
-                                c = &b->mUnk_600[e];
-                                DC_InvalidateRange(c, 0xc0);
-                                MI_DmaCopy16(data_02098040, b->mUnk_440, c, 0xc0);
-                                b->mUnk_5ec = e;
-                                goto done;
-                            }
-                            e++;
-                            c++;
-                        } while (e < d);
+                    for (e = 0; e < b->mUnk_5e0; e++) {
+                        if (a->mMacAddress[0] == f[e].mUnk_c0.mMacAddress[0] &&
+                                a->mMacAddress[1] == f[e].mUnk_c0.mMacAddress[1] &&
+                                a->mMacAddress[2] == f[e].mUnk_c0.mMacAddress[2] &&
+                                a->mMacAddress[3] == f[e].mUnk_c0.mMacAddress[3] &&
+                                a->mMacAddress[4] == f[e].mUnk_c0.mMacAddress[4] &&
+                                a->mMacAddress[5] == f[e].mUnk_c0.mMacAddress[5]) {
+                            f[e].mUnk_c0.mGameInfoLength = a->mGameInfoLength;
+                            f[e].mUnk_c0.mGameInfo = a->mGameInfo;
+                            c = &b->mUnk_600[e];
+                            DC_InvalidateRange(c, 0xc0);
+                            MI_DmaCopy16(data_02098040, b->mUnk_440, c, 0xc0);
+                            b->mUnk_5ec = e;
+                            goto done;
+                        }
                     }
                     if (e < 16) {
                         c = &f[e];

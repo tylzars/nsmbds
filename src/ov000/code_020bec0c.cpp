@@ -475,16 +475,11 @@ void Unk020c090cA::func_ov000_020bfe9c(s32 b) {
     (this->*v1[mUnk_ac[b]])(b);
 }
 
-// non-matching: the product with 0x133 in r5 and a*12 in r8, not ip and r5; the cmp r4, r2 is before the str to
-// data_ov000_020cc150, not after the last store; push {r4, r5, r6, r7, r8, r9, lr} and sub sp, sp, #4, not push
-// {r4, r5, r6, r7, r8, lr} alone; size 0xb8 vs 0xac
 void func_ov000_020bffdc(s32 a, u32 b) {
     func_02020250(a, b);
     data_ov000_020cc0e8[a] = 15;
-    s32 v = 0x1333 - data_ov000_020cc0e8[a] * 0x133;
     data_ov000_020cc0e0[a] = 8;
-    data_ov000_020cc150[a].mUnk_00 = v;
-    data_ov000_020cc154[a].mUnk_00 = v;
+    data_ov000_020cc14c[a].func_ov000_020a8de8_inline(0x1333 - data_ov000_020cc0e8[a] * 0x133, 0x1333 - data_ov000_020cc0e8[a] * 0x133);
     data_ov000_020cc0d0[a] = 0;
     data_ov000_020cc0d8[a] = 0;
     if (a == data_02085a7c) {

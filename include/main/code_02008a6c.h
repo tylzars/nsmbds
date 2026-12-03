@@ -56,7 +56,7 @@ struct Unk02044cc8;
 void func_02065c50(void);
 void func_02065c7c(void);
 void func_020671c4(void *a, void *b);
-BOOL func_020673bc(MIUncompContextLZ *a, void *b);
+s32 func_020673bc(MIUncompContextLZ *a, void *b, u32 c);
 }
 
 void func_020045ec(void);

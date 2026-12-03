@@ -26,31 +26,34 @@ s32 UnkStruct_021702c8::func_v9() {
     return 1;
 }
 
-// non-matching: size, frame: push {r4, lr} vs push {r4, r5, r6, lr}; no sub sp, sp, #16 at entry and no add sp, sp, #16
-// before the pop; size 0xe0 vs 0xf4
 void UnkStruct_021702c8::func_ov054_02164744() {
-    s8 v1 = data_02085a7c;
-    s32 v2 = 0x10000;
+    s32 v6;
+    s32 v4;
+    s32 v2;
+    s8 v1;
+    s32 v3;
+    v1 = data_02085a7c;
+    v2 = 0x10000;
     if (mUnk_479 == 0) {
         v2 = 0x100000;
     }
-    s32 v3 = data_ov000_020caf20[v1].mUnk_00;
-    s32 v4 = mUnk_5c.x;
-    s32 v5;
-    if ((data_ov000_020ca8c0 & 0x2000) == 0) {
+    UnkStruct_02039208 v5(mUnk_5c);
+    v3 = ((s32 (*)[4]) data_ov000_020caf20)[v1][0];
+    v4 = mUnk_5c.x;
+    v5.x = v3 - v4;
+    if (data_ov000_020ca8c0 & 0x2000) {
+        v6 = v3 - mUnk_438;
+        mUnk_5c.x -= v6;
+        mUnk_444 += v6;
+        v5.x = ((s32 (*)[4]) data_ov000_020caf20)[v1][0] - mUnk_5c.x;
+    } else {
         mUnk_440 = data_ov000_020cae1c[v1];
         mUnk_444 = 0;
-        v5 = v3 - v4;
-    } else {
-        s32 v6 = v3 - mUnk_438;
-        mUnk_5c.x = v4 - v6;
-        mUnk_444 += v6;
-        v5 = data_ov000_020caf20[v1].mUnk_00 - mUnk_5c.x;
     }
-    mUnk_438 = data_ov000_020caf20[v1].mUnk_00;
-    if (v5 >= v2) {
+    mUnk_438 = ((s32 (*)[4]) data_ov000_020caf20)[v1][0];
+    if (v5.x >= v2) {
         mUnk_5c.x += v2;
-    } else if (v5 <= -v2) {
+    } else if (v5.x <= -v2) {
         mUnk_5c.x -= v2;
     }
     if (mUnk_5c.x < data_ov000_020cae60[v1][0]) {
@@ -109,14 +112,12 @@ BOOL UnkStruct_021702c8::func_ov054_021649c8(s32 a) {
     return 1;
 }
 
-// non-matching: regs: the doubled index (lsl #1) in r4 and the [r0, #1108] load in lr vs lr and r4, from +0x24 to
-// +0x44; 5 words differ (first +0x24)
 void UnkStruct_021702c8::func_ov054_02164a84() {
     if (mUnk_448 == 0) {
         s32 v1 = mUnk_44c >> 5;
         s32 v2 = mUnk_42c >> 5;
-        mUnk_454 = v2 * data_ov054_0216c390[v1 * 2] + mUnk_454;
-        s32 v3 = mUnk_454 * data_ov054_0216c391[v1 * 2];
+        mUnk_454 += v2 * data_ov054_0216c390[v1].mUnk_00;
+        s32 v3 = mUnk_454 * data_ov054_0216c391[v1].mUnk_00;
         if (mUnk_47a != 0) {
             v3 = -v3;
         }

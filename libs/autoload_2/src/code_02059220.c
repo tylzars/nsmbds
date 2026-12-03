@@ -258,7 +258,6 @@ void func_020598e0(u32 *a, Unk020598e0 *b) {
     } while (b != 0);
 }
 
-// non-matching: addeq sp, sp, #108 and popeq {r4, r5, r6, r7, pc} after the first ands, not beq 0x198; ldreq and ldrsheq else blocks predicated, not after bne 0x140 and bne 0x16c; ldrne r0, [sp, #28] before the last ldreq, not after the streq; size 0x204 vs 0x208
 void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d) {
     u32 w[7];
     Unk02059950T t;
@@ -335,18 +334,18 @@ void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d) {
             }
             fn(&t);
         }
-        r = (u8 *)a + a->mUnk_0c;
-        dd2 = (Unk0205a094D *)(r + *(u16 *)(r + 6));
-        e2 = (Unk0205a094E *)((u8 *)dd2 + dd2->mUnk_00 * c);
-        rr = (s32 *)(r + e2->mUnk_04);
-        func_01ff9084((u32 *)((u8 *)rr + rr[2]), rr[3]);
-        y = a->mUnk_20;
-        if (y != 0x1000) {
-            s1[0] = y;
-            s1[1] = y;
-            s1[2] = y;
-            func_01ff8f20(27, s1, 3);
-        }
+    }
+    r = (u8 *)a + a->mUnk_0c;
+    dd2 = (Unk0205a094D *)(r + *(u16 *)(r + 6));
+    e2 = (Unk0205a094E *)((u8 *)dd2 + dd2->mUnk_00 * c);
+    rr = (s32 *)(r + e2->mUnk_04);
+    func_01ff9084((u32 *)((u8 *)rr + rr[2]), rr[3]);
+    y = a->mUnk_20;
+    if (y != 0x1000) {
+        s1[0] = y;
+        s1[1] = y;
+        s1[2] = y;
+        func_01ff8f20(27, s1, 3);
     }
 }
 

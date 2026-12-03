@@ -91,43 +91,43 @@ void UnkStruct_021847cc::func_ov090_021847cc(UnkStruct_02039208 *a, u16 b) {
     func_02021338((Unk02021338 *) (&v2));
 }
 
-// non-matching: frame, regs, order: sub sp, sp, #36 vs #76 (add sp, sp, #36 vs #76); str r2, [sp, #4] then str r2, [sp]
-// vs str r2, [sp] then str r2, [sp, #4]; v5 in r8 vs r9, v6 in sl vs r8, v7 in r9 vs sl; ldrsh r6, [r2, r4] and ldrsh
-// r7, [r2, r5] vs r4 and r5; 97 words differ (first +0x4)
 void UnkStruct_021847cc::func_ov090_02184890(UnkStruct_02039208 *a, s32 b) {
-    s32 v1 = b / 7;
-    s16 v2 = v1;
-    s32 v3 = 2;
-    s32 v4 = 0x1000;
+    s32 v2;
+    s32 v3;
+    s16 v8;
+    s32 v7;
+    s32 v5;
+    s32 v6;
+    s32 v4;
+    v2 = (s16) (b / 7);
+    v3 = 2;
+    v4 = 0x1000;
     mUnk_08[0][0] = -192;
     mUnk_08[0][1] = -800;
     mUnk_08[1][0] = 192;
     mUnk_08[1][1] = -800;
-    s32 v5 = 0;
-    s32 v6 = -0x32000;
-    s32 v7 = 1;
-    s16 v8 = 0;
+    v8 = 0;
+    v5 = 0;
+    v6 = -0x32000;
+    v7 = 1;
     do {
         s32 v9 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2];
         s32 v10 = data_02080304[((u16) (v8 + 0x4000) >> 4) * 2 + 1];
-        v5 = v5 + MUL_FIXED12_ROUNDED(v10, 0xc800);
-        v6 = v6 + MUL_FIXED12_ROUNDED(v9, 0xc800);
+        UnkStruct_020391e8 v13(MUL_FIXED12_ROUNDED(v10, 0xc800), MUL_FIXED12_ROUNDED(v9, 0xc800));
+        v5 += v13.mUnk_04;
+        v6 += v13.mUnk_08;
         if (v7 == 7) {
-            a->x = v5;
-            a->y = v6;
-            a->z = v4;
+            *a = UnkStruct_02039208(v5, v6, v4);
         }
         s32 v11 = data_02080304[((u16) v8 >> 4) * 2];
         s32 v12 = data_02080304[((u16) v8 >> 4) * 2 + 1];
+        UnkStruct_020391e8 v14(MUL_FIXED12_ROUNDED(v12, 0xc000), MUL_FIXED12_ROUNDED(v11, 0xc000));
+        mUnk_08[v3][0] = (v5 - v14.mUnk_04) >> 8;
+        mUnk_08[v3][1] = (v6 - v14.mUnk_08) >> 8;
+        mUnk_08[v3 + 1][0] = (v5 + v14.mUnk_04) >> 8;
+        mUnk_08[v3 + 1][1] = (v6 + v14.mUnk_08) >> 8;
         v7++;
         v8 = v8 + v2;
-        s32 v13 = MUL_FIXED12_ROUNDED(v12, 0xc000);
-        mUnk_08[v3][0] = (v5 - v13) >> 8;
-        s32 v14 = (v5 + v13) >> 8;
-        s32 v15 = MUL_FIXED12_ROUNDED(v11, 0xc000);
-        mUnk_08[v3][1] = (v6 - v15) >> 8;
-        mUnk_08[v3 + 1][0] = v14;
-        mUnk_08[v3 + 1][1] = (v6 + v15) >> 8;
         v3 += 2;
     } while (v7 < 9);
 }

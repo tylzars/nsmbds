@@ -79,38 +79,42 @@ s32 UnkStruct_02127324::func_v0() {
     return 1;
 }
 
-// non-matching: the loop end and the 0x8000 word are computed before the loop with 0x3f8 and 0x3fc kept as pointers,
-// not after the first stores with [r0, #1020] read in place; the loop pointer in r5, not r6; size 0x21c vs 0x204
 void UnkStruct_02127324::func_ov010_020f7f28() {
-    s32 v1 = ((mUnk_4e0 - 0x4000) << 16) >> 4;
-    s32 v2 = v1 / 4;
-    const s16 *v10 = data_02080304;
+    s32 v5;
+    Unk02127324A *v3;
+    Unk02127324A *v4;
+    s32 v2;
+    s32 v1 = (mUnk_4e0 - 0x4000) << 16;
+    v1 >>= 4;
     mUnk_3f4.x = 0;
     mUnk_3f4.y = 0;
     mUnk_3f4.z = 0;
     mUnk_3f4.z = -0x80000;
-    Unk02127324A *v3 = mUnk_4b4;
-    Unk02127324A *v4 = &mUnk_4b4[4];
-    u32 v5 = 0x4000000;
+    v3 = mUnk_4b4;
+    v4 = v3 + 4;
+    v2 = v1 / 4;
+    v5 = 0x4000000;
     do {
         u16 v6 = v5 >> 12;
         v3->mUnk_00 = 0x8000;
         v3->mUnk_04 = v6;
         s32 v8 = (v6 >> 4) * 2;
-        mUnk_3f4.x += (s32) (((s64) v10[v8 + 1] * 0x8000 + 0x800) >> 12);
-        mUnk_3f4.y += (s32) (((s64) v10[v8] * 0x8000 + 0x800) >> 12);
+        mUnk_3f4.x += MUL_FIXED12_ROUNDED(0x8000, data_02080304[v8 + 1]);
+        mUnk_3f4.y += MUL_FIXED12_ROUNDED(0x8000, data_02080304[v8]);
         v3++;
         v5 += v2;
     } while (v3 < v4);
     u16 v7 = v5 >> 12;
     v3->mUnk_00 = 0x10000;
     v3->mUnk_04 = v7;
-    s32 v9 = (v7 >> 4) * 2;
     mUnk_404.func_ov000_020a8de8_inline(mUnk_3f4.x, mUnk_3f4.y);
-    mUnk_404.mUnk_04 += (s32) (((s64) v10[v9 + 1] * 0x10000 + 0x800) >> 12);
-    mUnk_404.mUnk_08 += (s32) (((s64) v10[v9] * 0x10000 + 0x800) >> 12);
-    mUnk_3f4.x += (s32) (((s64) v10[v9 + 1] * 0x8000 + 0x800) >> 12);
-    mUnk_3f4.y += (s32) (((s64) v10[v9] * 0x8000 + 0x800) >> 12);
+    s32 v9 = (v7 >> 4) * 2;
+    s16 c = data_02080304[v9 + 1];
+    s16 s = data_02080304[v9];
+    mUnk_404.mUnk_04 += MUL_FIXED12_ROUNDED(0x10000, c);
+    mUnk_404.mUnk_08 += MUL_FIXED12_ROUNDED(0x10000, s);
+    mUnk_3f4.x += MUL_FIXED12_ROUNDED(0x8000, c);
+    mUnk_3f4.y += MUL_FIXED12_ROUNDED(0x8000, s);
     mUnk_3f4.y -= 0x2000;
 }
 

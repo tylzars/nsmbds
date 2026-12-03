@@ -277,16 +277,17 @@ BOOL func_020438b0(Unk02043750 *a, Unk02043750 *b) {
     return TRUE;
 }
 
-// non-matching: push {r4, r5, lr} and sub sp, sp, #4 at entry, not push {r4, r5, r6, lr};
-// f in r4, e in r5, g in ip, not r5, r6, r4; smull lr, ip, r2, ip, not smull r4, lr, ip, r2;
-// sub r2, r4, r5, not add r2, r5, r2; size 0xc4 vs 0xbc
+static inline s32 func_020437f4_inline(s32 a, s32 b) {
+    return ((s64) a * b + 0x800) >> 12;
+}
+
 s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e) {
     s32 f;
     s32 g;
 
     f = *a;
     if (f != b) {
-        g = (s32) (((s64) (b - f) * c + 0x800) >> 12);
+        g = func_020437f4_inline(b - f, c);
         if (g >= e || g <= -e) {
             if (g > d) {
                 g = d;
@@ -302,10 +303,13 @@ s32 func_020437f4(s32 *a, s32 b, s32 c, s32 d, s32 e) {
                     *a = b;
                 }
             }
-        } else if (g > -e) {
-            *a = f - e;
-            if (*a < b) {
-                *a = b;
+        } else {
+            s32 n = -e;
+            if (g > n) {
+                *a = f + n;
+                if (*a < b) {
+                    *a = b;
+                }
             }
         }
     }

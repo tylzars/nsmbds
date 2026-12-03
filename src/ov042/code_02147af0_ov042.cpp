@@ -16,7 +16,6 @@ s32 UnkStruct_02151d88::func_v6() {
     return 1;
 }
 
-// non-matching: 21 words differ from +0x11c: mUnk_08 is loaded into r1 and the constant 0 for the strh stores sits in r0, expected r0 and r3; same size
 s32 UnkStruct_02151d88::func_v0() {
     if (mUnk_0c == 248) {
         mUnk_a24 = 1;
@@ -54,16 +53,16 @@ s32 UnkStruct_02151d88::func_v0() {
     mUnk_934 = 0;
     mUnk_936 = 0;
     mUnk_938 = 0;
-    s32 v2 = 0;
     for (i = 0; i < 16; i++) {
-        mUnk_940[i].mUnk_00 = v2;
-        mUnk_940[i].mUnk_02 = v2;
-        mUnk_940[i].mUnk_04 = v2;
+        mUnk_940[i].mUnk_00 = 0;
+        mUnk_940[i].mUnk_02 = 0;
+        mUnk_940[i].mUnk_04 = 0;
     }
-    mUnk_a39 = v2;
-    mUnk_a38 = v2;
+    mUnk_a39 = 0;
+    mUnk_a38 = 0;
+    s32 v2 = 0;
     if (mUnk_a24 == 0) {
-        mUnk_a2c = v2;
+        mUnk_a2c = 0;
         mUnk_5c.x = mUnk_5c.x - 0x8000;
         mUnk_ec.x = 0x1000;
         mUnk_ec.y = 0x1000;

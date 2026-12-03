@@ -1,8 +1,6 @@
 #include "ov000/code_020c090c.h"
 #include "registers.h"
 
-// non-matching: after the func_0200e6f4 call the product is mul r0, r1, r0 then lsr r7, r0, #15 and the index times 12 is mul r5, r9, r2,
-// not mul r5, r1, r0 then lsr r5, r5, #15 and mul r3, r9, r2; 12 words differ
 void Unk020c090cA::func_ov000_020c090c(s32 b) {
     void *p;
     void *q;
@@ -66,9 +64,8 @@ void Unk020c090cA::func_ov000_020c090c(s32 b) {
     data_ov000_020cc0e0[b] = 0;
     m = func_0200e6f4();
     m = ((m & 0x7fff) * 90) >> 15;
-    data_ov000_020cc150[b].mUnk_00 = 0x1000;
     data_ov000_020cc0e8[b] = m;
-    data_ov000_020cc154[b].mUnk_00 = 0x1000;
+    data_ov000_020cc14c[b].func_ov000_020a8de8_inline(0x1000, 0x1000);
     data_ov000_020cc0d0[b] = 0;
     mUnk_20[b] = 0;
     data_ov000_020cc0d8[b] = 0;

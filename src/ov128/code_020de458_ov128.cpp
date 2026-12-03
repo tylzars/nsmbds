@@ -222,17 +222,13 @@ void UnkStruct_020e1544::func_ov128_020dec7c(s32 a) {
     }
 }
 
-// non-matching: size, frame, regs, order: mul r7, r1, r0 vs mul r8, r1, r0; mla r0, r8, r0, r6 with
-// ldrb r1, [r0, #8] vs mla r0, r9, r4, sl, add r2, r0, #12288 and ldrb r0, [r2, #2708]; str r0, [sp,
-// #8] at +0x60, not after add r2, r4, r8; retry path has ldr r5, [pc] before mov r0, r5, not mov r0, r6; size 0x24c vs
-// 0x234
 void UnkStruct_020e1544::func_ov128_020deda4(s32 a) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    Unk020e1544J *v6;
+    s32 v6;
     s32 i;
     v1 = 0;
     for (i = 0; i < 4; i++) {
@@ -247,19 +243,23 @@ void UnkStruct_020e1544::func_ov128_020deda4(s32 a) {
     if (mUnk_2520[a].mUnk_04 >> 12 < 0) {
         return;
     }
-    v2 = func_02046030((s64) mUnk_2520[a].mUnk_0c * mUnk_2520[a].mUnk_0c +
-                       (s64) mUnk_2520[a].mUnk_08 * mUnk_2520[a].mUnk_08) *
-         9 / 10;
+    s32 *v7 = &mUnk_2520[a].mUnk_08;
+    s32 *v8 = &mUnk_2520[a].mUnk_0c;
+    v2 = func_02046030((s64) *v7 * *v7 + (s64) *v8 * *v8);
+    v2 = v2 * 9 / 10;
     v3 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
-    v6 = &mUnk_3a8c[v3];
-    while (v6->mUnk_08 == 0) {
+    for (;;) {
+        if (mUnk_3a8c[v3].mUnk_08 != 0) {
+            break;
+        }
         v3 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
-        v6 = &mUnk_3a8c[v3];
     }
     mUnk_2520[a].mUnk_26 =
-        func_02043b6c(v6->mUnk_04 - mUnk_2520[a].mUnk_04 >> 12, v6->mUnk_00 - mUnk_2520[a].mUnk_00 >> 12);
-    mUnk_2520[a].mUnk_08 = (s32) (((s64) data_02080304[(mUnk_2520[a].mUnk_26 >> 4) * 2 + 1] * v2 + 0x800) >> 12);
-    mUnk_2520[a].mUnk_0c = (s32) (((s64) data_02080304[(mUnk_2520[a].mUnk_26 >> 4) * 2] * v2 + 0x800) >> 12);
+        func_02043b6c(mUnk_3a8c[v3].mUnk_04 - mUnk_2520[a].mUnk_04 >> 12, mUnk_3a8c[v3].mUnk_00 - mUnk_2520[a].mUnk_00 >> 12);
+    v6 = data_02080304[(mUnk_2520[a].mUnk_26 >> 4) * 2 + 1];
+    mUnk_2520[a].mUnk_08 = MUL_FIXED12_ROUNDED(v6, v2);
+    v6 = data_02080304[(mUnk_2520[a].mUnk_26 >> 4) * 2];
+    mUnk_2520[a].mUnk_0c = MUL_FIXED12_ROUNDED(v6, v2);
     v4 = mUnk_2520[a].mUnk_36 * 384 / 40;
     v5 = func_ov130_02123200(mUnk_2520[a].mUnk_00);
     func_ov130_021231c8(0x12d, 6, 0, v4 - 128, v5);

@@ -231,23 +231,15 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
 
 }
 
-// non-matching: ldr r5, [pc, #512] with mov r4, r6 and mov r2, r5, not ldr r4, [pc, #516] with mov r5, r6 and mov r2, r4; ldr fp, [pc, #268] with asr sl, r0, #31 and asr r9, r4, #31,
-// not ldr sl, [pc, #272] with asr r9, r0, #31 and asr fp, r4, #31; no mov r3, sl before mov r7, #128 @ 0x80, with umull r6, r3, r1, r0 and mla r3, r1, sl, r3, not umull r6, r5, r1, r0 and mla r5, r1, r9, r5;
-// strb r2, [fp, r1] and ldrb r1, [fp, r1], not strb r2, [r3, r1] and ldrb r1, [r3, r1]; mov r3, #192 @ 0xc0 with strh r3, [r0], not mov r4, #192 with strh r4, [r0]; size 0x2c0 vs 0x2c4
 void UnkStruct_020076ac::func_020076ac(s32 v1) {
     s32 v;
     s32 a;
     s32 b;
     u16 c;
-    vu8 *p;
     s32 d;
     s32 e;
-    vu8 *q;
     s32 f;
     s32 g;
-    s32 h;
-    u32 i;
-    vu8 *j;
     switch (mUnk_5c0[v1]) {
         case 0:
             v = mUnk_5ac[v1];
@@ -261,60 +253,44 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
             break;
 
         case 1:
-            q = data_02085c38;
-            e = 0;
-            if (e < 96) {
-                do {
-                    v = mUnk_5ac[v1];
-                    a = (s32) (((s64) v << 8) + 0x800 >> 12) - (e << 7) / 96;
-                    if (a < 0) {
-                        a = 0;
-                    } else if (a > 128) {
-                        a = 128;
-                    }
-                    (p = data_02085c38)[191 - e] = a;
-                    i = p[191 - e];
-                    *q = i;
-                    e++;
-                    q++;
-                } while (e < 96);
+            for (e = 0; e < 96; e++) {
+                a = (s32) (((s64) mUnk_5ac[v1] << 8) + 0x800 >> 12) - (e << 7) / 96;
+                if (a < 0) {
+                    a = 0;
+                } else if (a > 128) {
+                    a = 128;
+                }
+                data_02085c38[191 - e] = a;
+                data_02085c38[e] = data_02085c38[191 - e];
             }
-            *((vu16 *) 0x04000040) = p[0] << 8 & 0xff00 | 0x80;
+            *((vu16 *) 0x04000040) = data_02085c38[0] << 8 & 0xff00 | 0x80;
             *((vu16 *) 0x04000044) = 192;
-            *((vu16 *) 0x04000042) = 256 - p[0] & 0xff | 0x8000;
+            *((vu16 *) 0x04000042) = 256 - data_02085c38[0] & 0xff | 0x8000;
             *((vu16 *) 0x04000046) = 192;
             break;
 
         case 2:
             a = 4096 - mUnk_5ac[v1];
             d = func_01ffc9c0(0x1000, a);
-            p = data_02085c38;
-            q = data_02085c38;
-            e = 0;
-            if (e < 96) {
-                do {
-                    b = (s32) ((s64) (96 - e) * d + 0x800 >> 12);
-                    if (b >= 192 || a == 0) {
+            for (e = 0; e < 96; e++) {
+                b = (s32) ((s64) (96 - e) * d + 0x800 >> 12);
+                if (b >= 192 || a == 0) {
+                    g = 128;
+                } else {
+                    f = data_02039f80[b];
+                    g = 128 - ((s32) ((s64) a * f + 0x800 >> 12) >> 12);
+                    if (g < 0) {
+                        g = 0;
+                    } else if (g > 128) {
                         g = 128;
-                    } else {
-                        f = data_02039f80[b];
-                        h = 12;
-                        g = 128 - ((s32) ((s64) a * f + 0x800 >> h) >> 12);
-                        if (g < 0) {
-                            g = 0;
-                        } else if (g > 128) {
-                            g = 128;
-                        }
                     }
-                    p[191 - e] = g;
-                    *j = p[191 - e];
-                    j += 1;
-                    e++;
-                } while (e < 96);
+                }
+                data_02085c38[191 - e] = g;
+                data_02085c38[e] = data_02085c38[191 - e];
             }
-            *((vu16 *) 0x04000040) = p[0] << 8 & 0xff00 | 0x80;
+            *((vu16 *) 0x04000040) = data_02085c38[0] << 8 & 0xff00 | 0x80;
             *((vu16 *) 0x04000044) = 192;
-            *((vu16 *) 0x04000042) = 256 - p[0] & 0xff | 0x8000;
+            *((vu16 *) 0x04000042) = 256 - data_02085c38[0] & 0xff | 0x8000;
             *((vu16 *) 0x04000046) = 192;
             break;
     }

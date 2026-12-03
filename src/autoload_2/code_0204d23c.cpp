@@ -45,46 +45,28 @@ extern void func_0205df54(s32 a, s32 b);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
 UnkStruct_0201325c::~UnkStruct_0201325c() {
-    func_0204d57c(&mUnk_14.mUnk_34);
-    func_0204d560(&mUnk_14.mUnk_24);
-    func_0204d560(&mUnk_14.mUnk_14);
 }
 
-// non-matching: size: a in r5, n in r4 and zero in r0 with direct stores such as str r0, [r4, #24], not a in r4, n in r5, zero in r1 and add r0, r5, #20 before str r1, [r0, #4]; size 0x178 vs 0x17c
-UnkStruct_0201325c::UnkStruct_0201325c() {
-    Unk0204d2acN *n = &mUnk_14;
-    UnkStruct_0201325c *p;
-    u16 s;
-    u16 t;
+static inline void func_0204d2ac_inline(Unk0204d2acB *a, u16 v) {
+    Unk0204d2acB *b = a;
+    b->mUnk_0c = v;
+    b->mUnk_0e = v;
+}
 
-    func_02043b58(&n->mUnk_00);
-    n->mUnk_10 = this;
-    n->mUnk_14.mUnk_00 = 0;
-    n->mUnk_14.mUnk_04 = 0;
-    n->mUnk_14.mUnk_08 = this;
-    n->mUnk_14.mUnk_0c = 0;
-    n->mUnk_14.mUnk_0e = 0;
-    n->mUnk_24.mUnk_00 = 0;
-    n->mUnk_24.mUnk_04 = 0;
-    n->mUnk_24.mUnk_08 = this;
-    n->mUnk_24.mUnk_0c = 0;
-    n->mUnk_24.mUnk_0e = 0;
-    n->mUnk_34 = 0;
-    n->mUnk_38 = 0;
-    n->mUnk_3c = this;
+UnkStruct_0201325c::UnkStruct_0201325c() : mUnk_14(this) {
+    UnkStruct_0201325c *p;
+    u16 *e;
+
     mUnk_04 = data_02085224;
-    mUnk_08 = data_0208fb04;
     data_02085224++;
+    mUnk_08 = data_0208fb04;
     mUnk_0c = data_0208faf4;
     mUnk_12 = data_0208faec;
-    func_02043acc((Unk02043750 *) &data_0208fb0c, &n->mUnk_00, (Unk02043750 *) data_0208faf8);
-    func_020438b0((Unk02043750 *) &data_0208fb58[n->func_0204d6dc()], (Unk02043750 *) &n->mUnk_34);
-    s = *(u16 *) ((u8 *) ((void **) data_0208fb98)[mUnk_0c] + 4);
-    n->mUnk_14.mUnk_0c = s;
-    n->mUnk_14.mUnk_0e = s;
-    t = *(u16 *) ((u8 *) ((void **) data_0208fb98)[mUnk_0c] + 6);
-    n->mUnk_24.mUnk_0c = t;
-    n->mUnk_24.mUnk_0e = t;
+    func_02043acc((Unk02043750 *) &data_0208fb0c, &mUnk_14.mUnk_00, (Unk02043750 *) data_0208faf8);
+    func_020438b0((Unk02043750 *) &data_0208fb58[mUnk_14.func_0204d6dc()], (Unk02043750 *) &mUnk_14.mUnk_34);
+    e = ((u16 **) data_0208fb98)[mUnk_0c];
+    func_0204d2ac_inline(&mUnk_14.mUnk_14, e[2]);
+    func_0204d2ac_inline(&mUnk_14.mUnk_24, e[3]);
     p = func_0204d078();
     if (p != 0) {
         if ((p->mUnk_13 & 1) || (p->mUnk_13 & 2)) {
@@ -160,16 +142,14 @@ BOOL Unk0204d428::func_0204d4e4(Unk0204d46cN *b) {
     return func_02043990((Unk02043750 *) this, (Unk02043750 *) b, (Unk02043750 *) p);
 }
 
-// non-matching: regs: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
-void func_0204d560(void *a) {
-    if (data_0208fb08 == a) {
+Unk0204d2acB::~Unk0204d2acB() {
+    if (data_0208fb08 == this) {
         data_0208fb08 = 0;
     }
 }
 
-// non-matching: regs: moveq r0, #0 and streq r0, [r1], not moveq r2, #0 and streq r2, [r1]; 2 words differ
-void func_0204d57c(void *a) {
-    if (data_0208fb08 == a) {
+Unk0204d2acC::~Unk0204d2acC() {
+    if (data_0208fb08 == this) {
         data_0208fb08 = 0;
     }
 }
@@ -207,7 +187,7 @@ UnkStruct_0201325c *func_0204d6a8(s32 a) {
 }
 
 s32 Unk0204d2acN::func_0204d6dc() {
-    return mUnk_3c->mUnk_04 & 7;
+    return mUnk_34.mUnk_08->mUnk_04 & 7;
 }
 
 s32 func_0204d6ec(s32 a) {

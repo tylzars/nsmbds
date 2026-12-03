@@ -393,8 +393,6 @@ void UnkStruct_ov046_02146c60::func_ov046_02147884(s32 a) {
     func_ov000_020a0a70();
 }
 
-// non-matching: regs: d.mUnk_04 from ldr [sp, #40] is in r3, not r1, for the cmp, rsblt and movge; smull r2, r1, r3, r0
-// and smull r2, r1, ip, r0, not smull r2, r1, r0, r1 and smull r2, r1, r0, ip; 8 words differ (first +0x118)
 BOOL UnkStruct_ov046_02146c60::func_ov046_02147a18() {
     s32 v1 = mUnk_5e1;
     if (v1 == 0) {
@@ -428,10 +426,12 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_02147a18() {
                 &(UnkStruct_02039208 &) func_02045b90(
                     &a, (Vec3 *) &mUnk_5c.x),
                 (Vec3 *) &b.x);
-            s32 v4 =
-                MUL_FIXED12_ROUNDED(d.x < 0 ? -d.x : d.x, d.x < 0 ? -d.x : d.x);
-            s32 v5 =
-                MUL_FIXED12_ROUNDED(d.y < 0 ? -d.y : d.y, d.y < 0 ? -d.y : d.y);
+            s32 a1 = d.x < 0 ? -d.x : d.x;
+            s32 a2 = d.x < 0 ? -d.x : d.x;
+            s32 v4 = MUL_FIXED12_ROUNDED(a1, a2);
+            s32 a3 = d.y < 0 ? -d.y : d.y;
+            s32 a4 = d.y < 0 ? -d.y : d.y;
+            s32 v5 = MUL_FIXED12_ROUNDED(a3, a4);
             BOOL v6 = 0;
             if (v4 + v5 <= 0x3840000) {
                 if (data_0208b350[p->mUnk_11e] != 0) {

@@ -57,28 +57,40 @@ s32 UnkStruct_0215fe4c::func_v6() {
     return TRUE;
 }
 
-// non-matching: size, frame: this in r5 vs r4; push {r4, r5, r6, r7, r8, lr} and sub sp, sp, #16 vs push {r4, r5, r6,
-// r7, lr} and sub sp, sp, #20; ldrh r0, [r5, #126] at +0x34 vs ldrh r3, [r4, #126]; size 0x19c vs 0x1a0
 void UnkStruct_0215fe4c::func_ov054_0215f400() {
-    s8 v1 = mUnk_88;
+    s32 a;
+    s32 e;
+    s32 v7;
+    s32 v5;
+    u16 v10;
+    s32 v3;
+    s8 v1;
+    s32 v2;
+    s32 v4;
+    s32 v6;
+    v1 = mUnk_88;
     if ((u8) v1 < 5) {
         mUnk_7e = mUnk_7e & ~(1 << v1);
     }
     mUnk_88 = -1;
-    u16 v10 = mUnk_7e;
+    v10 = mUnk_7e;
     if (v10 != 0) {
-        s32 v2 = data_020876fc;
-        s32 v3 = data_02085a7c;
-        s32 v4 = data_ov000_020cad94[v3];
-        s32 v5 = data_ov000_020cae1c[v3];
-        s32 v6 = data_ov000_020cadb4[v3];
-        s32 v7 = -v4 + (0x8000 - MUL_FIXED12_ROUNDED(v2, 0x8000));
-        s32 v8;
-        for (v8 = 0; v8 < 5; v8++) {
+        v2 = data_020876fc;
+        v3 = data_02085a7c;
+        v4 = data_ov000_020cad94[v3];
+        v5 = data_ov000_020cae1c[v3];
+        v6 = data_ov000_020cadb4[v3];
+        v7 = -v4;
+        v7 += 0x8000 - MUL_FIXED12_ROUNDED(v2, 0x8000);
+        for (s32 v8 = 0; v8 < 5; v8++) {
             if ((v10 & (1 << v8)) != 0) {
                 UnkStruct_02039208 v9(v5, v7, 0x100000);
-                v9.x = v5 + MUL_FIXED12_ROUNDED(mUnk_64[v8].mUnk_00 << 12, v6);
-                v9.y = v7 - MUL_FIXED12_ROUNDED(((mUnk_7a + mUnk_64[v8].mUnk_02) << 12) + 0x8000, v6);
+                e = mUnk_64[v8].mUnk_00 << 12;
+                a = ((mUnk_7a + mUnk_64[v8].mUnk_02) << 12) + 0x8000;
+                v4 = MUL_FIXED12_ROUNDED(a, v6);
+                v3 = MUL_FIXED12_ROUNDED(e, v6);
+                v9.x += v3;
+                v9.y -= v4;
                 (this->*mUnk_9c)(&v9, v8);
                 mUnk_88 = v8;
                 return;

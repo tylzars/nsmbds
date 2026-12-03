@@ -1626,6 +1626,12 @@ void func_ov127_0209a468(void);
 void func_ov127_0209c96c(void);
 void func_ov127_0209c9ac(void);
 void func_ov127_02098df8(void);
+struct Unk0208b614V {
+    virtual void func_v0();
+    virtual void func_v1();
+    virtual void func_v2();
+    virtual void func_v3(s32 a, s32 b);
+};
 void func_ov127_020996ac(s32 a);
 void func_ov127_0209a3d8(void);
 void func_ov127_0209a368(void);

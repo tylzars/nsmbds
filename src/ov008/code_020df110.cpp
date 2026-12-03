@@ -391,9 +391,6 @@ void func_ov008_020dfcc0(s32 a) {
     data_ov008_020ee8b0 = 2;
 }
 
-// non-matching: b[i] address in r9 and v3 in sl, not sl and r9; ldrb r3, [r9] at +0xa4 before ldr r0, [pc, #352], not
-// after it; sub r1, r0, #124 before ldr r0, [sp, #8], not after it (rsb at +0x104 likewise); 36 words differ (first
-// +0x5c)
 void func_ov008_020dfe5c(s32 a, u8 *b, s32 c) {
     s32 v1 = 128 - (func_ov008_020e035c(b, 40) >> 1);
     s32 v2 = a - 88;
@@ -420,15 +417,14 @@ void func_ov008_020dfe5c(s32 a, u8 *b, s32 c) {
                 data_ov008_020ef664[data_ov008_020ee8c4] = ((v2 + (124 - data_ov008_020ef264[v3])) * 2 + 80) << 4;
             }
             data_ov008_020efa64[data_ov008_020ee8c4] = data_ov008_020ef664[data_ov008_020ee8c4];
-            v3 = data_ov008_020ee8c4;
-            data_ov008_020eee64[v3] = (func_0200693c() & 0x7c) >> 2;
-            data_ov008_020ef064[v3] = ((func_0200693c() & 0x7c) >> 2) + 10;
-            data_ov008_020ef864[v3] = 0;
-            data_ov008_020efc64[v3] = 0;
-            data_ov008_020efe64[v3] = 0;
+            data_ov008_020eee64[data_ov008_020ee8c4] = (func_0200693c() & 0x7c) >> 2;
+            data_ov008_020ef064[data_ov008_020ee8c4] = ((func_0200693c() & 0x7c) >> 2) + 10;
+            data_ov008_020ef864[data_ov008_020ee8c4] = 0;
+            data_ov008_020efc64[data_ov008_020ee8c4] = 0;
+            data_ov008_020efe64[data_ov008_020ee8c4] = 0;
             for (s32 j = 0; j < 4; j++) {
-                data_ov008_020f0c64[j][v3] = 0;
-                data_ov008_020f0464[j][v3] = 0;
+                data_ov008_020f0c64[j][data_ov008_020ee8c4] = 0;
+                data_ov008_020f0464[j][data_ov008_020ee8c4] = 0;
             }
             v3 = data_ov008_020ee8c4;
             u16 v6 = func_01ffcedc(data_ov008_020ef464[v3] - 96, data_ov008_020ef264[v3] - 124);
@@ -575,10 +571,9 @@ void UnkStruct_020e0590::func_ov008_020e0590() {
     func_02019138();
 }
 
-// non-matching: the 0 for str [r4, #148] and the 1 for strb are in r1, not r0, and the data_ov008_020f1468 address in
-// r0, not r1; 5 words differ (first +0x28)
-void UnkStruct_020e0590::func_ov008_020e05ec() {
+BOOL UnkStruct_020e0590::func_ov008_020e05ec() {
     func_02018fb8(0, 4, 0x40000000, 0x1000, 0);
     mUnk_90.mUnk_04 = 0;
     data_ov008_020f1468 = 1;
+    return TRUE;
 }

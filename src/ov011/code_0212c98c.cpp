@@ -39,18 +39,17 @@ void UnkStruct_0212db78::func_ov011_0212cfe4() {
     q = data_ov011_0212f850[mUnk_3c0];
     p = mUnk_40;
     for (i = 0; i < 2; i++) {
-        m = p->mUnk_00->func_020197fc();
+        m = p[i].mUnk_00->func_020197fc();
         x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) ((u8 *) m + m->mDict.mOfsEntry + 8));
         x->mUnk_14 = func_020201d8(q[i]);
         t = data_ov011_0212f870[mUnk_3c0][i];
         for (j = 0; j < 4; j++) {
-            m = p->mUnk_04[j]->func_020197fc();
+            m = p[i].mUnk_04[j]->func_020197fc();
             d = t[j];
             for (k = 0; k < m->mDict.mNumEntry; k++) {
                 func_ov011_0212cfe4_inline(m, k, d + k);
             }
         }
-        p++;
     }
 }
 

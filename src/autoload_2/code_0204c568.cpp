@@ -36,12 +36,12 @@ extern Unk02043750 data_0208fb48;
 extern Unk0204d0e0 data_0208fb58[];
 extern Unk0204c9a4V **data_0208fb98;
 extern s32 data_020852a8;
-extern Unk01ffd524 data_02085228;
-extern Unk01ffd524 data_02085230;
-extern Unk01ffd524 data_02085238;
-extern Unk01ffd524 data_02085240;
-extern Unk01ffd524 data_02085248;
-extern Unk01ffd524 data_02085250;
+extern Unk01ffd524FnB data_02085228;
+extern Unk01ffd524FnA data_02085230;
+extern Unk01ffd524FnA data_02085238;
+extern Unk01ffd524FnA data_02085240;
+extern Unk01ffd524FnA data_02085248;
+extern Unk01ffd524FnB data_02085250;
 
 s32 UnkStruct_0201325c::func_v0() {
     return 1;
@@ -298,12 +298,12 @@ void UnkStruct_0201325c::func_0204cc04() {
 }
 
 s32 func_0204cba0(void *p) {
-    return func_01ffd524(p, data_02085240, data_02085238, data_02085228);
+    return func_01ffd524((UnkStruct_0201325c *) p, data_02085240, data_02085238, data_02085228);
 }
 
 s32 Unk0204cb20::func_0204cb20() {
     u16 a = mUnk_0c;
-    s32 r = func_01ffd524(this, data_02085230, data_02085248, data_02085250);
+    s32 r = func_01ffd524((UnkStruct_0201325c *) this, data_02085230, data_02085248, data_02085250);
     if (r == 1) {
         func_0204c948(a);
     }

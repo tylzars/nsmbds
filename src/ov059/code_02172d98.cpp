@@ -3,17 +3,18 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-static inline u16 func_ov059_02172d98_inline(s32 a, s32 b, s32 c) {
-    s32 v1 = ((b - 31) * a) >> 16;
-    s32 v2 = ((c - 31) * a) >> 16;
-    return (v1 + 31) | ((v2 + 31) << 5) | ((v2 + 31) << 10);
+static inline s32 func_ov059_02172d98_inline(s32 a, s32 b) {
+    a -= 31;
+    a *= b;
+    a >>= 16;
+    a += 31;
+    return a;
 }
 
-// non-matching: size: mvn r0, #30 and one mul r0, r1, r0 vs mov r2, #31, mov r0, #0, sub ip, r2, #31, sub r2, r0, #31
-// and two mul (r3, ip, r1 and r0, r2, r1); one add r1, r0, #31 vs add r1, r1, #31 and add r0, r0, #31; lsl r0, r1, #5
-// and orr r0, r0, #31 vs orr r0, r0, r1, lsl #5; size 0x28 vs 0x3c
 u16 Unk0217472cA::func_ov059_02172d98(s32 a) {
-    return func_ov059_02172d98_inline(a, 31, 0);
+    s32 b = func_ov059_02172d98_inline(31, a);
+    s32 c = func_ov059_02172d98_inline(0, a);
+    return b | (c << 5) | (c << 10);
 }
 
 UnkStruct_0217472c::~UnkStruct_0217472c() {}

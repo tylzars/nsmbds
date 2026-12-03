@@ -1,8 +1,5 @@
 #include "ov052/code_02155540.h"
 
-// non-matching: regs, order: `ldr r2, [r4, #308]` at +0x28c and `ldr ip, [r4, #304]` at +0x29c, not `ldr r1` and `ldr
-// r6`; `asr lr, r3, #12` at +0x2a0 precedes the first `str r0`, not follows it; the orr into r3 at +0x2c8 follows the
-// third `str r0`, not the first; the pool words at +0x4b8 and +0x4c0 are exchanged; 18 words differ (first +0x284)
 s32 UnkStruct_0215ae64::func_v0() {
     func_02006ca4();
     func_02061274();
@@ -63,12 +60,13 @@ s32 UnkStruct_0215ae64::func_v0() {
     mUnk_12c.mUnk_08 = 0x100000;
     mUnk_138.mUnk_04 = mUnk_12c.mUnk_04;
     mUnk_138.mUnk_08 = mUnk_12c.mUnk_08;
-    s32 v1 = ((mUnk_12c.mUnk_08 >> 12) << 16 & 0x1ff0000) | (mUnk_12c.mUnk_04 >> 12 & 0x1ff);
+    s32 x = mUnk_12c.mUnk_04 >> 12;
+    s32 y = mUnk_12c.mUnk_08 >> 12;
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2S_DB_BG0OFS = 0;
-    reg_G2S_DB_BG1OFS = v1;
-    reg_G2S_DB_BG2OFS = v1;
+    reg_G2S_DB_BG1OFS = (x & 0x1ff) | (y << 16 & 0x1ff0000);
+    reg_G2S_DB_BG2OFS = (x & 0x1ff) | (y << 16 & 0x1ff0000);
     reg_G2S_DB_BG3OFS = 0;
     func_02020628();
     func_0201df50();

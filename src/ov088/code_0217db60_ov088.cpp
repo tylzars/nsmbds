@@ -415,16 +415,16 @@ void UnkStruct_021821b4::func_ov088_0217eeb4() {
     } while (v1 < v2);
 }
 
-// non-matching: frame, regs, order: sub sp, sp, #4 and add sp, sp, #4 vs sub sp, sp, #12 and add sp, sp, #12; ldr r4,
-// [pc, #80] and lsl r5, r3, #1 vs ldr r5, [pc, #80] and lsl lr, r3, #1; ldrsh lr, [r4, r3] and smulbb lr, lr, ip vs
-// ldrsh r4, [r5, r3] and mul lr, r4, ip; 9 words differ (first +0x4)
 void UnkStruct_021821b4::func_ov088_0217eee8() {
     s32 v1 = mUnk_9c.mUnk_08;
     UnkStruct_020030e8 *v2 = mUnk_4c8;
     UnkStruct_020030e8 *v3 = v2 + 4;
     do {
         s32 v4 = (u16) v1 >> 4;
-        v2->mUnk_58 = UnkStruct_020391e8(data_02080304[v4 * 2 + 1] * 0x60, data_02080304[v4 * 2] * 0x60);
+        s32 v5;
+        v5 = data_02080304[v4 * 2 + 1];
+        v5 = v5 * 0x60U;
+        v2->mUnk_58 = UnkStruct_020391e8(v5, data_02080304[v4 * 2] * 0x60);
         v1 += 0x4000;
         v2++;
     } while (v2 < v3);

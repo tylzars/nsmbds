@@ -240,25 +240,18 @@ void UnkStruct_0217bac8::func_ov079_0217af00() {
     }
 }
 
-// non-matching: frame, regs, order: v4 in lr vs r0, v2 in ip vs r1, v3 in r2 vs lr, v5 in r1 vs ip, v7 in r0 vs r2, v8
-// in r2 vs ip, v9 in r1 vs r2; cmp r2, ip before ldr r3, [sp, #4] vs cmp lr, r1 after ldr r2, [sp, #12]; 12 words
-// differ (first +0x30)
 BOOL UnkStruct_0217bac8::func_ov079_0217af9c(UnkStruct_020986e0 *a, u8 b) {
     s32 v1[9];
     if (func_ov000_02098908(a, b) != 0) {
         return TRUE;
     }
     func_0201eef8(b, v1);
-    UnkStruct_02039208 *v4 = &a->mUnk_5c;
-    s32 v2 = v4->x;
-    s32 v3 = v1[0];
-    s32 v5 = v1[2];
-    s32 v6 = v1[1];
-    s32 v7 = v1[3];
-    s32 v8 = v3 + v5;
-    s32 v9 = v6 - v7;
-    s32 v10 = v4->y;
-    if (v3 <= v2 && v2 <= v8 && v6 >= v10 && v10 >= v9) {
+    s32 c = v1[0] + v1[2];
+    s32 d = v1[1] - v1[3];
+    UnkStruct_02039208 *v = &a->mUnk_5c;
+    s32 x = v->x;
+    s32 y = v->y;
+    if (v1[0] <= x && x <= c && v1[1] >= y && y >= d) {
         return TRUE;
     }
     return FALSE;
@@ -422,8 +415,6 @@ void UnkStruct_0217bac8::func_ov079_0217b188() {
     mUnk_bac.mUnk_98 = v17;
 }
 
-// non-matching: regs: asr r1, r1, #1 before asr r2, r2, #1 at the end of each branch vs asr r2, r2, #1 before asr r1,
-// r1, #1; 4 words differ (first +0x88)
 void UnkStruct_0217bac8::func_ov079_0217b558(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c, s32 d, s32 e, s32 f) {
     s32 v1 = a->x - mUnk_5c.x;
     s32 v2 = b->x - mUnk_5c.x;
@@ -432,39 +423,41 @@ void UnkStruct_0217bac8::func_ov079_0217b558(UnkStruct_02039208 *a, UnkStruct_02
     s32 v6;
     s32 v5;
     s32 v7;
+    s32 v8;
+    s32 v9;
     if (mUnk_2bd == 0) {
         v6 = v1 - v2;
         v5 = v3 - v4;
-        mUnk_d08 = e - (v5 >> 1);
-        mUnk_d0c = -(f + (v5 >> 1));
-        v7 = v4 + (v5 >> 1);
+        v9 = v6 >> 1;
+        v8 = v5 >> 1;
+        mUnk_d08 = e - v8;
+        mUnk_d0c = -(f + v8);
+        v7 = v4 + v8;
         mUnk_d10 = (v3 + c) - v7;
         mUnk_d14 = (v3 - d) - v7;
-        mUnk_cec = v2 + (v6 >> 1);
+        mUnk_cec = v2 + v9;
         mUnk_cf0 = v7;
-        v5 = v5 >> 1;
-        v6 = v6 >> 1;
     } else {
         v6 = v2 - v1;
         v5 = v4 - v3;
-        mUnk_d08 = c - (v5 >> 1);
-        mUnk_d0c = -(d + (v5 >> 1));
-        v7 = v3 + (v5 >> 1);
+        v9 = v6 >> 1;
+        v8 = v5 >> 1;
+        mUnk_d08 = c - v8;
+        mUnk_d0c = -(d + v8);
+        v7 = v3 + v8;
         mUnk_d10 = (v4 + e) - v7;
         mUnk_d14 = (v4 - f) - v7;
-        mUnk_cec = v1 + (v6 >> 1);
+        mUnk_cec = v1 + v9;
         mUnk_cf0 = v7;
-        v5 = v5 >> 1;
-        v6 = v6 >> 1;
     }
-    if (v6 < 0) {
-        v6 = -v6;
+    if (v9 < 0) {
+        v9 = -v9;
     }
-    mUnk_cf4 = v6;
-    if (v5 < 0) {
-        v5 = -v5;
+    mUnk_cf4 = v9;
+    if (v8 < 0) {
+        v8 = -v8;
     }
-    mUnk_cf8 = v5;
+    mUnk_cf8 = v8;
 }
 
 void UnkStruct_0217bac8::func_ov079_0217b660() {

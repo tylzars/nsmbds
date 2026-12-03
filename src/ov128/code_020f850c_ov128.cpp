@@ -5,9 +5,6 @@
 #include "main/code_02023f04.h"
 #include "main/unk_types.h"
 
-// non-matching: size, frame: v2 is stored by str r0, [sp, #4] at +0x14 and reloaded by ldr r0, [sp, #4] at +0x228, not
-// kept in r9; data_0208b5e8 is in r5, not fp; v1 << 12 is in r8, not r7; mov fp, #3 at +0x5c has no match (ldrne r6,
-// [sp, #16]); size 0x30c vs 0x304
 void UnkStruct_020f7968::func_ov128_020f850c() {
     s32 v1 = 224;
     s32 v2 = 0;
@@ -37,10 +34,11 @@ void UnkStruct_020f7968::func_ov128_020f850c() {
         mUnk_2618[v2].mUnk_18 = 0;
         s32 v6 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 8 >> 15;
         if ((v6 == 1 || v6 == 3 || v6 == 6) && mUnk_2b39 == 0) {
-            s32 v7 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
+            u32 v3 = func_020442b0((u32 *) data_0208b5e8);
             mUnk_2618[v2].mUnk_10 = 524288;
             mUnk_2618[v2].mUnk_14 = v1 << 12;
             mUnk_2618[v2].mUnk_2e = 3;
+            s32 v7 = (v3 >> 16 & 0x7fff) * 4 >> 15;
             mUnk_2618[v2].mUnk_00 = mUnk_2618[v2].mUnk_10 + (data_ov128_020fbd80[v7] << 12);
             mUnk_2618[v2].mUnk_04 = mUnk_2618[v2].mUnk_14 + (data_ov128_020fbd90[v7] << 12);
             mUnk_2618[v2].mUnk_24 = data_ov128_020fbd4c[v7];
@@ -55,11 +53,12 @@ void UnkStruct_020f7968::func_ov128_020f850c() {
         } else {
             mUnk_2b39 = 0;
         }
+        u32 v9 = v2;
         mUnk_2618[v2 + 1].mUnk_28 = 1;
         mUnk_2618[v2 + 1].mUnk_29 = 1;
         mUnk_2618[v2 + 1].mUnk_28 = 1;
         mUnk_2618[v2 + 1].mUnk_29 = 1;
-        mUnk_2618[v2 + 1].mUnk_2b = mUnk_2618[v2].mUnk_2b ^ 1;
+        mUnk_2618[v2 + 1].mUnk_2b = mUnk_2618[v9].mUnk_2b ^ 1;
         s32 v8 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 3 >> 15;
         mUnk_2618[v2 + 1].mUnk_00 = ((v4 + v8 + 1 & 3) * 48 + 56) << 12;
         mUnk_2618[v2 + 1].mUnk_04 = v1 << 12;
@@ -68,8 +67,11 @@ void UnkStruct_020f7968::func_ov128_020f850c() {
         mUnk_2618[v2 + 1].mUnk_2e = 0;
         mUnk_2618[v2 + 1].mUnk_1e = 0;
         mUnk_2618[v2 + 1].mUnk_18 = 0;
+        if (v1 >= 640) {
+            break;
+        }
         v2 += 2;
-    } while (v1 < 640);
+    } while (1);
 }
 
 void UnkStruct_020f7968::func_ov128_020f8810() {

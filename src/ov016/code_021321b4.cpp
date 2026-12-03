@@ -2,8 +2,6 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
-
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_02133a9c::func_ov016_021321b4() {
@@ -298,10 +296,6 @@ void UnkStruct_02133a9c::func_v46() {}
 
 void UnkStruct_02133a9c::func_v47() {}
 
-// non-matching: `ldr r2, [r5, #100]` before `ldr r3, [r5, #96]` with `str r3, [sp, #12]` and `str r2, [sp, #16]`,
-// not `ldr r3, [r5, #100]` first with `str r2, [sp, #12]` and `str r3, [sp, #16]`;
-// the copy loads r3, r2, r1 with `str r1, [sp, #52]` before the stores to [sp, #56], not ip, r3, r2 with `str r1, [sp,
-// #52]` after them; 19 words differ
 void UnkStruct_02133a9c::func_v49() {
     if (mUnk_977 == 1) {
         mUnk_977 = 0;
@@ -315,12 +309,7 @@ void UnkStruct_02133a9c::func_v49() {
         func_020200d4(mUnk_11e, 10);
         func_02012398(0x1af, &mUnk_5c);
         UnkStruct_02039208 w(mUnk_5c);
-        s32 y = mUnk_5c.y;
-        s32 z = mUnk_5c.z;
-        s32 x = mUnk_5c.x;
-        w.x = x;
-        w.y = y + 0x4c000;
-        w.z = z;
+        w.func_ov010_02105640_inline(mUnk_5c.x, mUnk_5c.y + 0x4c000, mUnk_5c.z);
         func_02022134(0x16, w);
         func_02022134(0x17, w);
         func_02022134(0x18, w);
@@ -345,17 +334,9 @@ void UnkStruct_02133a9c::func_v49() {
         mUnk_cc.x = data_ov016_0213371c[i ^ 1];
     } else {
         UnkStruct_021284e8 *p = func_02020608(mUnk_97d);
-        UnkStruct_02039208 v;
         UnkStruct_02039208 *t = &p->mUnk_5c;
-        const s32 v1 = t->x;
-        s32 v2 = t->y;
-        s32 v3 = t->z;
-        v.x = v1;
-        v.y = v2;
-        v.z = v3;
-        v.x = v1;
-        v.y = v2;
-        v.z = v3;
+        UnkStruct_02039208 v((const Vec3 *) &t->x);
+        v = v;
         if (func_ov016_02132960_inline((s32) mUnk_90c, (s32) &data_ov016_02133c40) && mUnk_960 != 0) {
             ((UnkStruct_021284e8 *) p)->func_v46();
             ((UnkStruct_021284e8 *) p)->func_v20(p->mUnk_6bc->mUnk_20 + 0x580, 0, 1, 1, 0);

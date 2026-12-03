@@ -7,6 +7,10 @@
 extern "C" {
 #endif
 
+typedef struct Unk0207f730C {
+    /* 00 */ u8 mUnk_00 : 8;
+} Unk0207f730C;
+
 typedef struct Unk0207f730 {
     /* 00 */ Unk0207e614F mUnk_00;
     /* 18 */ Unk0207e614 mUnk_18;

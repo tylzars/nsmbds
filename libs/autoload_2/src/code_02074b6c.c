@@ -117,9 +117,6 @@ void func_02074e30(Unk02074b6cT *a) {
     }
 }
 
-// non-matching: after func_0207c660, data_0209804c in r7 and the index in r5 (mla r2, r5, r4, r7), not r5 and r2
-// (mla r5, r2, r4, r5); the last loop uses add r2, r6, ip, lsl #4 and ldr r0, [r2, #60], not add lr, r6, #48 with
-// add r0, lr, ip, lsl #4 and ldr r0, [r0, #12]; size 0x2bc vs 0x2c4
 s32 func_02074b6c(void) {
     Unk02074b6cM m;
     Unk02074b6cO o;
@@ -128,6 +125,7 @@ s32 func_02074b6c(void) {
     Unk02074b6cP *q;
     Unk02074b6cT *t;
     Unk02074b6cS *best;
+    Unk02074b6cS *v1;
     s32 k;
     u8 i;
 
@@ -156,20 +154,21 @@ s32 func_02074b6c(void) {
     m.mUnk_02 = data_0209804c->mUnk_1525;
     m.mUnk_04 = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0;
     p = (void *)func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
-    addr = (o.mUnk_08 - data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4.mUnk_00[o.mUnk_0c]) +
-           data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5d0[o.mUnk_0c];
-    q = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5cc;
+    addr = (o.mUnk_08 - UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
+           UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5d0[o.mUnk_0c];
+    q = UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5cc;
     if (func_0207a294((Unk0207a294 *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
         if (func_0207a5a4((struct Unk0207a414 *) t) == 0) {
             if (q->mUnk_00 != 0) {
                 q->mUnk_00 = q->mUnk_00 - 1;
             } else {
+                v1 = q->mUnk_30;
                 best = 0;
                 for (k = 0; k < 4; k++) {
-                    if (q->mUnk_30[k].mUnk_0c == 2) {
-                        if (best == 0 || best->mUnk_00 > q->mUnk_30[k].mUnk_00) {
-                            best = &q->mUnk_30[k];
+                    if (v1[k].mUnk_0c == 2) {
+                        if (best == 0 || best->mUnk_00 > v1[k].mUnk_00) {
+                            best = &v1[k];
                         }
                     }
                 }

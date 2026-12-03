@@ -57,82 +57,67 @@ void UnkStruct_020b5ad8::func_ov000_020b7194() {
     MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) (v + 32) << 6), (void *) (p + 0x8a00), 0x100);
 }
 
-// non-matching: `ldrb r9, [sl, #1322]` and `ldrb r8, [sl, #1323]` load into r9 and r8 with `mov r6, #0` and `mov r7, r0`, not into r7 and r6 with `mov r8, #0` and `mov r9, r0`; the element is `add r0, sl, #1280` then `add r2, r0, r6, lsl #2`, not `add r0, sl, r8, lsl #2` then `add r5, r0, #1280`;
-// `mvnle r0, r0` with no `mvn r2, #0` / `sub r0, r2, r0` pair; size 0x2c0 vs 0x2c8
 void Unk020bbbdcA::func_ov000_020b6ecc() {
-    u8 e;
-    u8 f;
-    u8 r7;
-    u8 r6;
-    u32 t;
     u32 p;
     u16 i;
-    u16 v;
-    u16 w;
-    u16 n;
-    s32 m;
-    u8 b;
-    u8 *k;
-    Unk020bbbdcN *r;
-
-    t = (u32) (data_0208af3c >> 13);
-    r7 = mUnk_52a;
-    f = t & 7;
-    r6 = mUnk_52b;
-    e = f ^ r7;
+    u32 t = (u32) (data_0208af3c >> 13);
+    u8 r7 = mUnk_52a;
+    u8 f = t & 7;
+    u8 r6 = mUnk_52b;
+    u8 e = f ^ r7;
     p = G2_GetBG2CharPtr();
     for (i = 0; i < 3; i++) {
-        k = &data_ov000_020c7238[i];
-        b = *k;
+        u8 *k = data_ov000_020c7238 + i;
+        u8 b = *k;
         if (r6 & b) {
-            r = &mUnk_500[i];
-            r[1].mUnk_00++;
-            v = r->mUnk_02;
-            if (r[1].mUnk_00 >= data_ov000_020c733c[v]) {
-                r[1].mUnk_00 = 0;
+            mUnk_502[i].mUnk_02++;
+            u16 v = mUnk_502[i].mUnk_00;
+            if (mUnk_502[i].mUnk_02 >= data_ov000_020c733c[v]) {
+                mUnk_502[i].mUnk_02 = 0;
                 b = *k;
                 if (r7 & b) {
-                    v = v - 1;
+                    v--;
                     if ((s16) v <= 0) {
                         v = 0;
-                        r6 = r6 & ~b;
+                        r6 &= -1 - b;
                     }
                 } else {
                     v = v + 1;
                     if (v >= 3) {
-                        r6 = r6 & ~b;
                         v = 3;
+                        r6 &= -1 - b;
                     }
                 }
-                mUnk_500[i].mUnk_02 = v;
-                m = v * 3;
+                mUnk_502[i].mUnk_00 = v;
+                s32 m = v * 3;
                 MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) m << 6), (void *) (p + data_ov000_020c7264[i]), 0xc0);
-                n = (u16) m + 12;
-                MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) n << 6), (void *) (p + data_ov000_020c7264[i] + 0x800), 0xc0);
+                m = (u16) m;
+                m += 12;
+                MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) m << 6), (void *) (p + data_ov000_020c7264[i] + 0x800), 0xc0);
             }
         } else if (e & b) {
             if (r7 & b) {
-                r7 = r7 & ~b;
+                r7 &= -1 - b;
             } else {
-                r7 = r7 | b;
+                r7 |= b;
             }
-            r6 = r6 | b;
-            mUnk_500[i + 1].mUnk_00 = 0;
+            r6 |= b;
+            mUnk_502[i].mUnk_02 = 0;
         }
     }
     mUnk_52a = r7;
     mUnk_52b = r6;
-    mUnk_500[4].mUnk_00++;
-    if (mUnk_500[4].mUnk_00 < 6) {
+    mUnk_502[3].mUnk_02++;
+    if (mUnk_502[3].mUnk_02 < 6) {
         return;
     }
-    mUnk_500[4].mUnk_00 = 0;
-    mUnk_500[3].mUnk_02++;
-    if (mUnk_500[3].mUnk_02 >= 8) {
-        mUnk_500[3].mUnk_02 = 0;
+    mUnk_502[3].mUnk_02 = 0;
+    mUnk_502[3].mUnk_00++;
+    if (mUnk_502[3].mUnk_00 >= 8) {
+        mUnk_502[3].mUnk_00 = 0;
     }
     p = G2_GetBG3CharPtr();
-    w = data_ov000_020c7628[mUnk_500[3].mUnk_02];
+    u16 w = data_ov000_020c7628[mUnk_502[3].mUnk_00];
     MIi_CpuCopy16((u8 *) data_ov000_020cad38 + (w << 6), (void *) (p + 0x4000), 0x100);
     MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) (w + 16) << 6), (void *) (p + 0x4100), 0x100);
     MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) (w + 32) << 6), (void *) (p + 0x4200), 0x100);

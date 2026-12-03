@@ -163,11 +163,10 @@ s32 UnkStruct_02184eec::func_ov090_02180bd4() {
     return (b << 16 >> 18) - a;
 }
 
-// non-matching: size, frame: sub sp, sp, #40 vs sub sp, sp, #56 at entry; lsl r2, r1, #16 at +0x8 vs ldr r2, [pc, #736]; asr
-// r4, r2, #16 vs asr r5, r3, #16; first umull r9, r8, r6, r2 vs umull r6, r9, r0, r3; size 0x308 vs 0x300
 void UnkStruct_02184eec::func_ov090_02180bf4(s32 a) {
-    UnkStruct_020030e8 *v1 = mUnk_3f4;
+    UnkStruct_020391e8 *v11 = &mUnk_6d4;
     s16 v2 = a;
+    UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].mUnk_4c = v2;
     s32 v3 = 0;
     if (v2 >= -0x2000 && v2 <= 0x2000) {
@@ -190,12 +189,21 @@ void UnkStruct_02184eec::func_ov090_02180bf4(s32 a) {
         }
     }
     s32 v4 = (a >> 4) * 2;
-    s32 v5 = data_02080304[v4];
     s32 v6 = data_02080304[v4 + 1];
+    s32 v5 = data_02080304[v4];
     s32 v7 = mUnk_6e0;
     s32 v8 = 0x3e000;
-    v1[1].mUnk_58.mUnk_04 = MUL_FIXED12_ROUNDED(v7, v6) - MUL_FIXED12_ROUNDED(v5, v8) + mUnk_6d4.mUnk_04;
-    v1[1].mUnk_58.mUnk_08 = MUL_FIXED12_ROUNDED(v7, v5) + MUL_FIXED12_ROUNDED(v6, v8) + mUnk_6d4.mUnk_08;
+    UnkStruct_020391e8 v12;
+    v12.mUnk_04 = MUL_FIXED12_ROUNDED(v7, v6);
+    s32 v14 = MUL_FIXED12_ROUNDED(v5, v8);
+    v12.mUnk_04 -= v14;
+    v12.mUnk_08 = MUL_FIXED12_ROUNDED(v7, v5);
+    s32 v15 = MUL_FIXED12_ROUNDED(v6, v8);
+    v12.mUnk_08 += v15;
+    v12.mUnk_04 += v11->mUnk_04;
+    v12.mUnk_08 += v11->mUnk_08;
+    v1[1].mUnk_58.mUnk_04 = v12.mUnk_04;
+    v1[1].mUnk_58.mUnk_08 = v12.mUnk_08;
     s16 v9;
     if (v2 < -0x1800) {
         v9 = v2;
@@ -214,8 +222,15 @@ void UnkStruct_02184eec::func_ov090_02180bf4(s32 a) {
             v1[1].mUnk_55 = 0;
         }
     }
-    v1[2].mUnk_58.mUnk_04 = MUL_FIXED12_ROUNDED(-v7, v6) - MUL_FIXED12_ROUNDED(v5, v8) + mUnk_6d4.mUnk_04;
-    v1[2].mUnk_58.mUnk_08 = MUL_FIXED12_ROUNDED(-v7, v5) + MUL_FIXED12_ROUNDED(v6, v8) + mUnk_6d4.mUnk_08;
+    UnkStruct_020391e8 v13;
+    v13.mUnk_04 = MUL_FIXED12_ROUNDED(-v7, v6);
+    v13.mUnk_04 -= v14;
+    v13.mUnk_08 = MUL_FIXED12_ROUNDED(-v7, v5);
+    v13.mUnk_08 += v15;
+    v13.mUnk_04 += v11->mUnk_04;
+    v13.mUnk_08 += v11->mUnk_08;
+    v1[2].mUnk_58.mUnk_04 = v13.mUnk_04;
+    v1[2].mUnk_58.mUnk_08 = v13.mUnk_08;
     s16 v10 = v2;
     if (v2 <= 0x1800) {
         v10 = a + 0x12e4;

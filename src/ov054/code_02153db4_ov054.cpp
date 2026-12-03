@@ -363,11 +363,15 @@ BOOL UnkStruct_0216d030::func_ov054_02154b44() {
     return TRUE;
 }
 
-// non-matching: size: no sub sp, sp, #40 at entry and no add sp, sp, #40 before pop {r4, pc}; size 0x50 vs 0x58
 BOOL UnkStruct_0216d030::func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A *b, s32 c) {
-    s32 v1 = a->y + b->mUnk_04;
-    return (u32) (b->mUnk_0c * 2 - (v1 + b->mUnk_0c + data_ov000_020cad94[c])) >
-           (u32) (data_ov000_020cad8c[c] + b->mUnk_0c * 2);
+    UnkStruct_020391e8 q;
+    UnkStruct_020391e8 r;
+    UnkStruct_02039208 p;
+    q.mUnk_08 = b->mUnk_04;
+    r.mUnk_08 = b->mUnk_0c;
+    p.y = a->y + q.mUnk_08;
+    return (u32) (r.mUnk_08 * 2 - (p.y + r.mUnk_08 + data_ov000_020cad94[c])) >
+           (u32) (data_ov000_020cad8c[c] + r.mUnk_08 * 2);
 }
 
 s32 UnkStruct_0216d030::func_v41() {}

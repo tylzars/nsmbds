@@ -73,8 +73,6 @@ BOOL UnkStruct_0218ba40::func_ov109_0218afe8() {
     return FALSE;
 }
 
-// non-matching: size, frame: ldr r1 of the vtable constant for the stores to [sp, #24] and [sp, #40], and ldr ip before
-// the store to [sp, #56], vs ldr lr kept for all three; size 0x100 vs 0xfc
 void UnkStruct_0218ba40::func_ov109_0218b01c() {
     UnkStruct_02039208 v1;
     UnkStruct_02039208 v2;
@@ -82,11 +80,14 @@ void UnkStruct_0218ba40::func_ov109_0218b01c() {
     v1 = *v6;
     UnkStruct_02039208 *v7 = &mUnk_4a0[1].mUnk_000;
     v2 = *v7;
+    UnkStruct_02039208 v4;
     s32 v3 = v1.x + 0x10000 - v2.x;
     if (v3 < 0) {
         v3 = -v3;
     }
-    UnkStruct_02039208 v4(v2.x + (v3 >> 1), v2.y + 0x2000, v2.z);
+    v4.x = v2.x + (v3 >> 1);
+    v4.y = v2.y + 0x2000;
+    v4.z = v2.z;
     mUnk_5c.x = v4.x;
     mUnk_5c.y = v4.y;
     mUnk_5c.z = v4.z;

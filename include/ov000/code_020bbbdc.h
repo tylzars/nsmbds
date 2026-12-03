@@ -171,8 +171,9 @@ struct Unk020bbbdcA {
     /* 4ca */ u16 mUnk_4ca;
     /* 4cc */ u16 mUnk_4cc;
     /* 4ce */ u8 pad_4ce[0x500 - 0x4ce];
-    /* 500 */ Unk020bbbdcN mUnk_500[3];
-    /* 50c */ u8 pad_50c[0x524 - 0x50c];
+    /* 500 */ u8 pad_500[2];
+    /* 502 */ Unk020bbbdcN mUnk_502[4];
+    /* 512 */ u8 pad_512[0x524 - 0x512];
     /* 524 */ s32 mUnk_524;
     /* 528 */ u16 mUnk_528;
     /* 52a */ u8 mUnk_52a;

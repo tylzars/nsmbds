@@ -49,23 +49,19 @@ void func_ov000_020bc870(void) {
     data_ov000_020cad0c = 31;
 }
 
-// non-matching: w in sl, not r6, s in r8 and h in r6, not sl and r8; mul r4, sl, r0 before the func_0201f0f4 call, not
-// mla r1, r6, r2, r1 after the func_0201f220 call; k in r7, not [sp, #24], and no mla r0, r6, r1, r0 stored to [sp,
-// #16] before the second loop; size 0x350 vs 0x364
 void Unk020bbbdcA::func_ov000_020bc884() {
-    s32 w;
-    u8 *v1;
-    u8 *s;
     u8 *d;
-    Unk020bc67cA *e;
-    Unk020bc67cA *g;
     u8 i;
-    u8 k;
-    u16 j;
-    u32 h;
     u32 t;
-    s32 q;
+    u8 *s;
+    Unk020bc67cA *g;
+    Unk020bc67cA *e;
+    u8 *v1;
+    u32 h;
+    u16 j;
     u16 z;
+    s32 w;
+    u8 *v2;
 
     w = data_02085a7c;
     v1 = (u8 *) func_02045040((Unk02044cc8 *) data_0208b730, 0x2000, -4);
@@ -87,31 +83,31 @@ void Unk020bbbdcA::func_ov000_020bc884() {
             }
         }
     }
-    mUnk_4ae[w].mUnk_02 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(data_0208b0a0[w]->mUnk_12)))->mUnk_0c;
-    s = (u8 *) G2_GetBG3ScrPtr();
+    mUnk_4ae[(u32) w].mUnk_02 = ((Unk0201f2e0 *) func_0201f220(func_0201f0f4(data_0208b0a0[w]->mUnk_12)))->mUnk_0c;
+    v2 = (u8 *) G2_GetBG3ScrPtr();
     g = (Unk020bc67cA *) data_0208b168[4];
-    for (k = 0; k < data_0208b130[4]; k++, g++) {
+    for (i = 0; i < data_0208b130[4]; g++, i++) {
         z = g->mUnk_02;
         if (z != 0xffff) {
             if (g->mUnk_0c != 0xffff) {
                 h = data_ov000_020c97e4[(u8) z];
                 if (h != 0x7a5) {
                     func_02008784(h, v1);
-                    MIi_CpuCopy16(v1, s, 0x2000);
+                    MIi_CpuCopy16(v1, v2, 0x2000);
                 }
             }
-            data_ov000_020cae98[k] = (u8) z;
+            data_ov000_020cae98[i] = (u8) z;
             t = mUnk_4ae[w].mUnk_02;
-            if (t != 0xffff && (q = t & 0xf0) >= 0x40) {
+            if (t != 0xffff && ((s32) (t & 0xf0)) >= 0x40) {
                 if (h != 0x7a5) {
                     if (data_ov000_020cad5c[w] == 0) {
                         data_ov000_020cad5c[w] = (s32) func_0204c0c4(0x1000);
                     }
-                    s = (u8 *) G2_GetBG3ScrPtr();
-                    if (q == 0x40) {
-                        MIi_CpuCopy16(s + 0x1000, (void *) data_ov000_020cad5c[w], 0x1000);
+                    v2 = (u8 *) G2_GetBG3ScrPtr();
+                    if (((s32) (t & 0xf0)) == 0x40) {
+                        MIi_CpuCopy16(v2 + 0x1000, (void *) data_ov000_020cad5c[w], 0x1000);
                     } else {
-                        MIi_CpuCopy16(s, (void *) data_ov000_020cad5c[w], 0x1000);
+                        MIi_CpuCopy16(v2, (void *) data_ov000_020cad5c[w], 0x1000);
                     }
                 }
                 if (t != 0xffff) {
@@ -123,8 +119,8 @@ void Unk020bbbdcA::func_ov000_020bc884() {
                 if (data_ov000_020cad5c[w] == 0) {
                     data_ov000_020cad5c[w] = (s32) func_0204c0c4(0x1000);
                 }
-                s = (u8 *) G2_GetBG3ScrPtr();
-                MIi_CpuCopy16(s + 0x1000, (void *) data_ov000_020cad5c[w], 0x1000);
+                v2 = (u8 *) G2_GetBG3ScrPtr();
+                MIi_CpuCopy16(v2 + 0x1000, (void *) data_ov000_020cad5c[w], 0x1000);
             }
         }
     }

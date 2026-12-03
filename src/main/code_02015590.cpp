@@ -223,7 +223,6 @@ void UnkStruct_02015ec0::func_02015c6c(u32 *a) {
     }
 }
 
-// non-matching: in the search loop the end in r2, k0 in r5, k1 in r4, the compared words in r1 and f in r3 (add r3, r3, #8) vs the end in r4, k0 in r6, k1 in r5, the compared words in r2 and f in r4; 19 words differ
 void UnkStruct_02015ec0::func_02015b38(u32 *a) {
     static Unk0203c184 v2[6] = {
         {1, 0, data_0203bfec}, {1, 1, data_0203c014}, {1, 2, data_0203bfcc},
@@ -231,11 +230,12 @@ void UnkStruct_02015ec0::func_02015b38(u32 *a) {
     };
     u32 k0 = a[0];
     u32 k1 = a[1];
+    Unk0203c184 *e = v2 + 6;
     Unk0203c184 *p;
-    for (p = v2; p < v2 + 6; p++) {
+    for (p = v2; p < e; p++) {
         if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
             Unk02015ec0Fn *f = &p->mUnk_08;
-            (this->**f)();
+            (this->**f)(a);
             return;
         }
     }

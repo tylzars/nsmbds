@@ -275,14 +275,13 @@ void UnkStruct_021416c4::func_ov025_0213c628(UnkStruct_021284e8 *a, UnkStruct_02
     }
 }
 
-// non-matching: the pointer in r0 on entry is kept in r8, not r9, and v5 in r9, not r8; mov r2, #1 with ldrh r1, [r0,
-// #48], not mov r1, #1 with ldrh r2, and mov r2, #0 as counter, not mov r1, #0; likewise r3, r2 in the loop ending cmp
-// r3, #9, not r2, r3; 34 words differ (first +0x28)
 void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
+    s32 v11;
     u8 v1 = 0;
     UnkStruct_02039208 v2(0, 0, 0x80000);
     u8 v6;
     u8 v7;
+    u8 i;
     s8 v3 = a->mUnk_11e;
     u8 v4 = a->mUnk_2bd;
     s32 v5 = a->mUnk_b4;
@@ -292,7 +291,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
         if ((s8) v6 < 0) {
             v6 = 3;
         }
-        for (u8 i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++) {
             if ((mUnk_42e & (1 << v6)) == 0) {
                 break;
             }
@@ -308,7 +307,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
         if ((s8) v7 < 0) {
             v7 = 8;
         }
-        for (u8 i = 0; i < 8; i++) {
+        for (i = 0; i < 8; i++) {
             if ((mUnk_430 & (1 << v7)) == 0) {
                 break;
             }
@@ -320,10 +319,10 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
     }
     if (mUnk_43b != 6) {
         if (v4 != 0) {
-            v5 = 0;
+            v11 = 0;
             v2.x = data_ov000_020cae1c[v3] - 0x10000 - (v6 << 16);
         } else {
-            v5 = 1;
+            v11 = 1;
             v2.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000 + (v6 << 16);
         }
     } else {
@@ -331,7 +330,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
             v1 = 1;
         }
         v2.x = data_ov000_020cae1c[v3] + data_ov000_020cada4[v3] + 0x8000 + (v6 << 16);
-        v5 = 1;
+        v11 = 1;
     }
     u8 v8 = (func_0200e6f4() & 0x7fff) * 9 >> 15;
     s32 v9;
@@ -350,7 +349,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
             if ((s8) v8 < 0) {
                 v8 = 8;
             }
-            for (u8 i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++) {
                 if ((mUnk_42a & (1 << v8)) == 0) {
                     break;
                 }
@@ -365,7 +364,7 @@ void UnkStruct_021416c4::func_ov025_0213c7ec(UnkStruct_021284e8 *a) {
     mUnk_430 = mUnk_430 | (1 << v7);
     mUnk_42a = mUnk_42a | (1 << v8);
     v2.y = -0x20000 - (data_ov000_020cad94[v3] + (v7 << 16));
-    UnkStruct_0201325c *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v5 << 31) | (v9 << 12), &v2, 0, 0, 0);
+    UnkStruct_0201325c *v10 = func_ov000_020a0b64(0x1c, mUnk_43b | (v11 << 31) | (v9 << 12), &v2, 0, 0, 0);
     if (v10 != 0) {
         v2.x = data_ov000_020cae1c[v3] + 0x80000;
         v2.y = -0x10000 - data_ov000_020cad94[v3];

@@ -463,9 +463,6 @@ void UnkStruct_02185244::func_ov090_02182c94() {
     func_ov090_021830a4();
 }
 
-// non-matching: size: v1 in r4 and r5 vs r8 and r9 (umull r3, r2, r4, r1 vs umull r3, r2, r8, r1); v2 in r9 vs r7 (ldr
-// r9, [sl, #1252]); mov r0, #-2147483648 inside the first loop before adds vs mov r4, #-2147483648 before it; ldr fp,
-// [sl, #1780] vs ldr r0, [sl, #1780] after the first mla; size 0x3c8 vs 0x3c0
 void UnkStruct_02185244::func_ov090_02182cac() {
     s64 v1;
     Unk0201b0e8B *v2;
@@ -482,7 +479,9 @@ void UnkStruct_02185244::func_ov090_02182cac() {
                 v2->mUnk_32 = v2->mUnk_32 | 8;
             } else {
                 s32 v3 = v2->mUnk_28 - mUnk_6fc / 2 - 0x19509;
-                s32 v4 = mUnk_6f4 / 2 + (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) + 0x19509;
+                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32);
+                v4 += mUnk_6f4 / 2;
+                v4 += 0x19509;
                 if (v4 < 0) {
                     v4 = 0;
                 }
@@ -494,7 +493,10 @@ void UnkStruct_02185244::func_ov090_02182cac() {
                 v2->mUnk_32 = v2->mUnk_32 | 8;
             } else {
                 s32 v3 = v2->mUnk_28 - mUnk_6fc / 2 - 0xe000;
-                v2->mUnk_28 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) + mUnk_6f4 / 2 + 0xe000;
+                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32);
+                v4 += mUnk_6f4 / 2;
+                v4 += 0xe000;
+                v2->mUnk_28 = v4;
             }
         }
         for (v2 = mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
@@ -530,14 +532,20 @@ void UnkStruct_02185244::func_ov090_02182cac() {
                 v2->mUnk_28 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509;
             }
         }
+        s32 v7 = 0xb509;
         for (v2 = mUnk_3f4[1].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
             if (func_ov090_0218306c(v2) != 0) {
                 v2->mUnk_32 = v2->mUnk_32 | 8;
             } else {
-                s32 v3 = v2->mUnk_28 + 0xb509 + mUnk_6fc + 0x1c000;
-                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32) - 0xb509 - mUnk_6f4 - 0x1c000;
-                if (v4 > 0xb509) {
-                    v4 = 0xb509;
+                s32 v3 = v2->mUnk_28 + v7;
+                v3 += mUnk_6fc;
+                v3 += 0x1c000;
+                s32 v4 = (s32) (((s64) v1 * v3 + 0x80000000LL) >> 32);
+                v4 -= v7;
+                v4 -= mUnk_6f4;
+                v4 -= 0x1c000;
+                if (v4 > v7) {
+                    v4 = v7;
                 }
                 v2->mUnk_28 = v4;
             }

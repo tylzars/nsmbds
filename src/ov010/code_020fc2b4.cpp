@@ -301,7 +301,7 @@ void UnkStruct_021284e8::func_ov010_020fcf6c(s32 b) {
     mUnk_2c4.func_ov011_0212d154(
             &data_0208b6e8, (Unk02018e74A *) &data_ov010_0212afd0, mUnk_bb6, b,
             (u16) ((mUnk_6f4.mUnk_04[0] >> 8) | ((mUnk_6f4.mUnk_04[1] >> 8) << 5) | ((mUnk_6f4.mUnk_04[2] >> 8) << 10)),
-            (mUnk_70c.mUnk_04[0] >> 8) | ((mUnk_70c.mUnk_04[1] >> 8) << 5) | ((mUnk_70c.mUnk_04[2] >> 8) << 10), mUnk_780 & 0x20);
+            (u16) ((mUnk_70c.mUnk_04[0] >> 8) | ((mUnk_70c.mUnk_04[1] >> 8) << 5) | ((mUnk_70c.mUnk_04[2] >> 8) << 10)), mUnk_780 & 0x20);
 }
 
 static inline BOOL func_ov010_020fd00c_inline(UnkStruct_021284e8 *a) {

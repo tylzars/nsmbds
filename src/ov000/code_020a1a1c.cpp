@@ -1,9 +1,6 @@
 #include "ov000/code_020a1a1c.h"
 #include "ov000/code_020986e0.h"
 
-// non-matching: regs: ldrsb ip, adc r0 and ldr lr in the data_ov000_020cadfc update vs ldrsb r3, adc r4 and ldr r2; ldr
-// ip, mov r5, #128, mul r4 and ldrb r4 before str ip, [sp, #8] and again before str ip, [sp, #24] vs ldr r5, mov r4,
-// #128, mul ip and ldrb ip; 26 words differ (first +0xb8)
 void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     func_0200a814();
     func_02021808();
@@ -25,9 +22,10 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
         func_ov010_020facfc(a, 0x25, (u8) data_ov000_020ca298, 0);
     }
     if (data_ov000_020ca8c0 & 0x8000) {
-        s32 c = data_ov000_020ca298;
-        s64 w = (s64) b * 0x800 + 0x800;
-        data_ov000_020cadfc[c] -= (s32) (w >> 12);
+        b = MUL_FIXED12_ROUNDED(b, 0x800);
+        s32 z = data_ov000_020cadfc[data_ov000_020ca298];
+        z -= b;
+        data_ov000_020cadfc[data_ov000_020ca298] = z;
         mUnk_6400 -= 1;
         if (mUnk_6400 == 0) {
             data_ov000_020ca8c0 &= ~0x8000;

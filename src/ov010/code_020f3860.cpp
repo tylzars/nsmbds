@@ -186,18 +186,16 @@ BOOL UnkStruct_020ea010::func_ov010_020f3e1c(UnkStruct_020391e8 *b, UnkStruct_02
     return v3;
 }
 
-// non-matching: d->mUnk_08 (v4) is in lr, not r5; c->mUnk_04 (v5) is in r5, not r6; c->mUnk_08 (v6) is in r6, not r4;
-// 14 words differ (first +0x8)
 BOOL UnkStruct_020ea010::func_ov010_020f3f30(s32 b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
-    s32 v3 = d->mUnk_04;
-    s32 v4 = d->mUnk_08;
-    s32 v1 = MUL_FIXED12_ROUNDED(v3, v3) + MUL_FIXED12_ROUNDED(v4, v4) - b;
+    s32 v1 = MUL_FIXED12_ROUNDED(d->mUnk_04, d->mUnk_04);
+    v1 += MUL_FIXED12_ROUNDED(d->mUnk_08, d->mUnk_08);
+    v1 -= b;
     if (v1 == 0) {
         return 1;
     }
-    s32 v5 = c->mUnk_04;
-    s32 v6 = c->mUnk_08;
-    s32 v2 = MUL_FIXED12_ROUNDED(v5, v5) + MUL_FIXED12_ROUNDED(v6, v6) - b;
+    s32 v2 = MUL_FIXED12_ROUNDED(c->mUnk_04, c->mUnk_04);
+    v2 += MUL_FIXED12_ROUNDED(c->mUnk_08, c->mUnk_08);
+    v2 -= b;
     if ((v1 ^ v2) < 0) {
         return 1;
     }

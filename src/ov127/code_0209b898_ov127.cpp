@@ -5,7 +5,6 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
     Unk0200bed4A *p;
     s32 b;
     s32 d;
-    s32 m[4];
     u32 f;
     s32 g;
     s32 h;
@@ -17,11 +16,7 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
     f = (s32) ((s64) func_01ffc9c0(a, 0x1000) * 0x1000 + 0x800 >> 12);
     b = f;
     d = func_01ffc968(a);
-    s32 *const e = m;
-    e[0] = 0;
-    e[1] = 0;
-    e[2] = 0;
-    e[3] = 0;
+    s32 m[4] = {0};
     m[0] = d;
     m[3] = d;
     b = 0x1000 - b;
@@ -35,7 +30,7 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
         h = (s32) h;
         g = h * 16;
         g = g >> 16;
-        func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+        func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
     } while ((p++)->mUnk_06 != 0xffff);
 }
 
@@ -52,106 +47,77 @@ void UnkStruct_020b7260::func_ov127_0209b9e4() {
     mUnk_10.mUnk_02 = 0x60;
 }
 
-// non-matching: `rsb r0, r1, #8192` with no `mov r4, #8192` before the `movge`; zeros stored by `str r1, [sp, #12]`,
-// not `str r1, [r5, #4]` after `add r5, sp, #8`; a in r7, the data_02080304 pointer in r6, `add r8, sp, #24` in r8, not
-// r8, r7, r6; size 0x1d4 vs 0x1d8
-static inline void func_ov127_0209ba00_inline(void *a) {
-    s32 *p = (s32 *) a;
-    p[0] = 0;
-    p[1] = 0;
-    p[2] = 0;
-    p[3] = 0;
-}
-
 void UnkStruct_020b7260::func_ov127_0209ba00() {
-    Unk0200bed4A *p;
-    s32 d;
-    s32 m[4];
-    s32 n[4];
-    s32 *f;
-    u16 a;
-    s32 s;
-    s32 t;
-    s32 k;
     if (mUnk_24 == 0) {
         return;
     }
-    p = mUnk_48;
+    Unk0200bed4A *p = mUnk_48;
     if (mUnk_24 < 0x18000) {
         s32 v = 0x2000;
+        s32 d;
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
             v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
             d = func_01ffc968(v);
         }
-        s32 *e = m;
-        func_ov127_0209ba00_inline(e);
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         do {
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
-        a = mUnk_24 - 0x18000;
+        u16 a = mUnk_24 - 0x18000;
         do {
-            f = n;
-            s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
-            k = ((u16) s >> 4) * 2;
-            t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
+            s32 n[4];
+            s32 s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
+            s32 k = ((u16) s >> 4) * 2;
+            s32 t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
             s = MUL_FIXED12_ROUNDED(data_02080304[k], 0x1000);
             n[0] = t;
             n[3] = t;
             n[1] = s;
             n[2] = -s;
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, f);
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, n);
             a += 0x4000;
         } while ((p++)->mUnk_06 != 0xffff);
     }
 }
 
 void UnkStruct_020b7260::func_ov127_0209bbd8() {
-    Unk0200bed4A *p;
-    s32 d;
-    s32 m[4];
-    s32 n[4];
-    s32 *f;
-    u16 a;
-    s32 s;
-    s32 t;
-    s32 k;
     if (mUnk_24 == 0) {
         return;
     }
-    p = mUnk_48;
+    Unk0200bed4A *p = mUnk_48;
     if (mUnk_24 < 0x18000) {
         s32 v = 0x2000;
+        s32 d;
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
             v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
             d = func_01ffc968(v);
         }
-        s32 *e = m;
-        func_ov127_0209ba00_inline(e);
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         do {
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
-        a = mUnk_24 - 0x18000;
+        u16 a = mUnk_24 - 0x18000;
         do {
-            f = n;
-            s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
-            k = ((u16) s >> 4) * 2;
-            t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
+            s32 n[4];
+            s32 s = MUL_FIXED12_ROUNDED(data_02080304[(a >> 4) * 2], 0x800);
+            s32 k = ((u16) s >> 4) * 2;
+            s32 t = MUL_FIXED12_ROUNDED(data_02080304[k + 1], 0x1000);
             s = MUL_FIXED12_ROUNDED(data_02080304[k], 0x1000);
             n[0] = t;
             n[3] = t;
             n[1] = s;
             n[2] = -s;
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, f);
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, n);
             a += 0x4000;
         } while ((p++)->mUnk_06 != 0xffff);
     }
@@ -215,200 +181,160 @@ void UnkStruct_020b7260::func_ov127_0209bfa0() {
     mUnk_28 = ((mUnk_2c + 1) * 4 + 30) << 12;
 }
 
-// non-matching: `add r9, sl, #72` before the `cmp r3, #0`, not after the `popeq`; b in r6 and zeros stored by
-// `str r1, [sp, #12]`, not b in r5 and `str r1, [r4, #4]` after `add r4, sp, #8`; a in r7, b in r6, the 0x1000 copy in
-// r5, `add r8, sp, #24` in r8, not r8, r7, r6, r5; 54 words differ (first +0x10)
 void UnkStruct_020b7260::func_ov127_0209bfc4() {
-    Unk0200bed4A *p = mUnk_48;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 q;
-    s32 m[4];
-    s32 n[4];
     if (mUnk_24 == 0) {
         return;
     }
+    Unk0200bed4A *p = mUnk_48;
+    s32 a;
+    s32 b;
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x100);
             b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1400), 0x1400);
         } else {
             a = 0x1400 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0x66);
-            q = func_01ffc9c0(a - 0x1000, 0x400);
+            s32 q = func_01ffc9c0(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        d = func_01ffc968(a);
-        s32 *const e = m;
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        s32 d = func_01ffc968(a);
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         b = 0x1000 - b;
         do {
-            c = ((Unk0200bed4B *) p)->x;
+            s32 c = ((Unk0200bed4B *) p)->x;
             if (c > 256) {
                 c = (s16) (c - 512);
             }
-            func_ov127_02099984(p, mUnk_10.mUnk_00 - ((c * b * 16) >> 16), mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+            c = c * b;
+            s32 g = c * 16 >> 16;
+            func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
-        a = (mUnk_24 - 0x1e000) >> 2;
-        b = 0x1000;
-        s32 *f = n;
+        s32 a2 = (mUnk_24 - 0x1e000) >> 2;
+        s32 b2 = 0x1000;
         do {
-            c = a - b;
+            s32 c = a2 - b2;
+            s32 d = 0x1000;
             if (c < 0) {
                 c = -c;
             }
-            d = 0x1000;
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x400);
             }
             d = func_01ffc968(d);
-            f[0] = 0;
-            f[1] = 0;
-            f[2] = 0;
-            f[3] = 0;
+            s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, f);
-            b += 0x1000;
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, n);
+            b2 += 0x1000;
         } while ((p++)->mUnk_06 != 0xffff);
     }
 }
 
-// non-matching: `add r9, sl, #72` before the `cmp r2, #0`, not after the `popeq`; b in r6 and zeros stored by
-// `str r1, [sp, #12]`, not b in r5 and `str r1, [r4, #4]` after `add r4, sp, #8`; a in r7, b in r6, the 0x1000 copy in
-// r5, `add r8, sp, #24` in r8, not r8, r7, r6, r5; 54 words differ (first +0x10)
 void UnkStruct_020b7260::func_ov127_0209c210() {
-    Unk0200bed4A *p = mUnk_48;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 q;
-    s32 m[4];
-    s32 n[4];
     if (mUnk_24 == 0) {
         return;
     }
+    Unk0200bed4A *p = mUnk_48;
+    s32 a;
+    s32 b;
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x133);
             b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1800), 0x1400);
         } else {
             a = 0x1800 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0xcc);
-            q = func_01ffc9c0(a - 0x1000, 0x800);
+            s32 q = func_01ffc9c0(a - 0x1000, 0x800);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        d = func_01ffc968(a);
-        s32 *const e = m;
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        s32 d = func_01ffc968(a);
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         b = 0x1000 - b;
         do {
-            c = ((Unk0200bed4B *) p)->x;
+            s32 c = ((Unk0200bed4B *) p)->x;
             if (c > 256) {
                 c = (s16) (c - 512);
             }
-            func_ov127_02099984(p, mUnk_10.mUnk_00 - ((c * b * 16) >> 16), mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+            c = c * b;
+            c = c * 16;
+            s32 g = c >> 16;
+            func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
-        a = (mUnk_24 - 0x1e000) >> 2;
-        b = 0x1000;
-        s32 *f = n;
+        s32 a2 = (mUnk_24 - 0x1e000) >> 2;
+        s32 b2 = 0x1000;
         do {
-            c = a - b;
+            s32 c = a2 - b2;
+            s32 d = 0x1000;
             if (c < 0) {
                 c = -c;
             }
-            d = 0x1000;
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x800);
             }
             d = func_01ffc968(d);
-            f[0] = 0;
-            f[1] = 0;
-            f[2] = 0;
-            f[3] = 0;
+            s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, f);
-            b += 0x1000;
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, n);
+            b2 += 0x1000;
         } while ((p++)->mUnk_06 != 0xffff);
     }
 }
 
-// non-matching: `add r9, sl, #72` before the `cmp r3, #0`, not after the `popeq`; b in r6 and zeros stored by
-// `str r1, [sp, #12]`, not b in r5 and `str r1, [r4, #4]` after `add r4, sp, #8`; a in r7, b in r6, the 0x1000 copy in
-// r5, `add r8, sp, #24` in r8, not r8, r7, r6, r5; 54 words differ (first +0x10)
 void UnkStruct_020b7260::func_ov127_0209c464() {
-    Unk0200bed4A *p = mUnk_48;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-    s32 q;
-    s32 m[4];
-    s32 n[4];
     if (mUnk_24 == 0) {
         return;
     }
+    Unk0200bed4A *p = mUnk_48;
+    s32 a;
+    s32 b;
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x100);
             b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1400), 0x1400);
         } else {
             a = 0x1400 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0x66);
-            q = func_01ffc9c0(a - 0x1000, 0x400);
+            s32 q = func_01ffc9c0(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        d = func_01ffc968(a);
-        s32 *const e = m;
-        e[0] = 0;
-        e[1] = 0;
-        e[2] = 0;
-        e[3] = 0;
+        s32 d = func_01ffc968(a);
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         b = 0x1000 - b;
         do {
-            c = ((Unk0200bed4B *) p)->x;
+            s32 c = ((Unk0200bed4B *) p)->x;
             if (c > 256) {
                 c = (s16) (c - 512);
             }
-            func_ov127_02099984(p, mUnk_10.mUnk_00 - ((c * b * 16) >> 16), mUnk_10.mUnk_02, mUnk_1c, mUnk_18, e);
+            c = c * b;
+            c = c * 16;
+            s32 g = c >> 16;
+            func_ov127_02099984(p, mUnk_10.mUnk_00 - g, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);
         } while ((p++)->mUnk_06 != 0xffff);
     } else {
-        a = (mUnk_24 - 0x1e000) >> 2;
-        b = 0x1000;
-        s32 *f = n;
+        s32 a2 = (mUnk_24 - 0x1e000) >> 2;
+        s32 b2 = 0x1000;
         do {
-            c = a - b;
+            s32 c = a2 - b2;
+            s32 d = 0x1000;
             if (c < 0) {
                 c = -c;
             }
-            d = 0x1000;
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x400);
             }
             d = func_01ffc968(d);
-            f[0] = 0;
-            f[1] = 0;
-            f[2] = 0;
-            f[3] = 0;
+            s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
-            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, f);
-            b += 0x1000;
+            func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, n);
+            b2 += 0x1000;
         } while ((p++)->mUnk_06 != 0xffff);
     }
 }

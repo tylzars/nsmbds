@@ -5,12 +5,10 @@ void UnkStruct_020ba4b8::func_ov129_020bb380() {
     mUnk_08 = data_ov129_02118600;
 }
 
-// non-matching: regs: a in r4 and this in r5 (mov r5, r0 at +0xc, ldr r4, [r1] at +0x10), not a in r5 and this in r4;
-// 17 words differ (first +0xc)
 void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     UnkStruct_020b9698 *a = data_ov129_021214c0;
     if (func_ov129_020bb58c() != 0) {
-        ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[3])(data_0208b614, 30, 0);
+        ((Unk0208b614V *) data_0208b614)->func_v3(30, 0);
         func_ov127_020996ac(47);
         a->func_ov127_02098c8c(mUnk_20);
         mUnk_24 = 0;
@@ -28,7 +26,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     if (func_ov129_020bb568() == 0) {
         return;
     }
-    ((void (*)(Unk0208b614 *, s32, s32))((void **) data_0208b614->mUnk_00)[3])(data_0208b614, 30, 0);
+    ((Unk0208b614V *) data_0208b614)->func_v3(30, 0);
     func_ov127_020996ac(47);
     a->func_ov127_02098c8c(mUnk_20);
     mUnk_24 = 0;

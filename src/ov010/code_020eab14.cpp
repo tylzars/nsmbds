@@ -52,9 +52,6 @@ void UnkStruct_020ea010::func_ov010_020eab14() {
     }
 }
 
-// non-matching: the [r4, #64] load at +0x24 is in ip, not r3; the mask from rsb at +0x28 is in r3, not r2; the pool
-// load at +0x34 is in r2, not r3; v2 is in lr (+0x64) and v3 in ip (+0x6c), not ip and lr; 16 words differ (first
-// +0x24)
 void UnkStruct_020ea010::func_ov010_020eacd8() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_38.mUnk_04;
@@ -63,12 +60,13 @@ void UnkStruct_020ea010::func_ov010_020eacd8() {
     mUnk_2c.mUnk_04 = mUnk_2c.mUnk_04 * 0xe42;
     mUnk_2c.mUnk_04 = mUnk_2c.mUnk_04 >> 12;
     mUnk_2c.mUnk_08 = -(mUnk_2c.mUnk_04 >> 1);
-    s32 v2 = mUnk_38.mUnk_04;
-    s32 v3 = mUnk_38.mUnk_08;
-    mUnk_38.mUnk_04 = v2 + mUnk_2c.mUnk_04;
-    mUnk_38.mUnk_08 = v3 & -0x10000;
-    mUnk_38.mUnk_08 = mUnk_38.mUnk_08 + 0xffff;
-    mUnk_38.mUnk_08 = mUnk_38.mUnk_08 - ((mUnk_38.mUnk_04 - (v2 & -0x10000)) >> 1);
+    s32 v3 = mUnk_38.mUnk_08 & -0x10000;
+    s32 v2 = mUnk_38.mUnk_04 & -0x10000;
+    mUnk_38.mUnk_04 += mUnk_2c.mUnk_04;
+    mUnk_38.mUnk_08 = v3;
+    mUnk_38.mUnk_08 += 0xffff;
+    s32 v7 = mUnk_38.mUnk_04 - v2;
+    mUnk_38.mUnk_08 -= v7 >> 1;
     if (func_ov010_020f4294()) {
         UnkStruct_020391e8 v6;
         mUnk_38.mUnk_04 = v1.mUnk_04;

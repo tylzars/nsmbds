@@ -117,7 +117,7 @@ struct Unk02089524 {
 };
 
 class UnkStruct_020148b4;
-typedef void (UnkStruct_020148b4::*Unk020148b4A)();
+typedef void (UnkStruct_020148b4::*Unk020148b4A)(u32 *a);
 
 struct Unk0203c244 {
     /* 00 */ u32 mUnk_00;

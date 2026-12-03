@@ -61,45 +61,37 @@ void func_02065448(Unk02064dd8 *a) {
 extern u8 data_00000000[];
 extern u8 data_00000600[];
 
-// non-matching: the address of data_020942b0 loaded again for the store of 1, not kept in r3 from the first test;
-// k in r5, not ip; size 0x164 vs 0x15c
 void func_020652ec(void) {
-    s32 k;
     u8 *t;
     u8 *e;
-
-    if (data_020942b0 == 0) {
-        data_02094384.mUnk_64 = 1;
-        data_02094384.mUnk_70 = 16;
-        k = (s32) data_00000000;
-        data_020942b4.mUnk_08 = &data_02094384;
-        data_02094384.mUnk_74 = 0;
-        data_02094384.mUnk_6c = 0;
-        data_020942b4.mUnk_04 = &data_02094384;
-        data_02094384.mUnk_68 = 0;
-        if (k <= 0) {
-            e = (u8 *) 0x027e0840 - k;
-        } else {
-            e = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - k;
-        }
-        data_020942ac = &data_020942b8;
-        t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
-        data_02094384.mUnk_90 = e;
-        data_02094384.mUnk_94 = t;
-        data_02094384.mUnk_98 = 0;
-        data_020942b0 = 1;
-        *(u32 *) (t - 4) = 0xfddb597d;
-        *(u32 *) data_02094384.mUnk_90 = 0x7bf9dd5b;
-        data_02094384.mUnk_a0 = 0;
-        data_02094384.mUnk_9c = 0;
-        data_020942b4.mUnk_00 = 0;
-        data_020942b4.mUnk_02 = 0;
-        *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
-        func_02064e60(0);
-        func_020651e4(&data_020942c4, (void (*)(u32)) func_01ffa7d8, 0, data_0209450c, 200, 31);
-        data_020942c4.mUnk_70 = 32;
-        data_020942c4.mUnk_64 = 1;
+    if (data_020942b0 != 0) {
+        return;
     }
+    data_020942b0 = 1;
+    data_020942ac = &data_020942b8;
+    data_02094384.mUnk_70 = 16;
+    data_02094384.mUnk_6c = 0;
+    data_02094384.mUnk_64 = 1;
+    data_02094384.mUnk_68 = 0;
+    data_02094384.mUnk_74 = 0;
+    data_020942b4.mUnk_08 = &data_02094384;
+    data_020942b4.mUnk_04 = &data_02094384;
+    e = (s32) data_00000000 <= 0 ? (u8 *) 0x027e0840 - (s32) data_00000000 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - (s32) data_00000000;
+    t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
+    data_02094384.mUnk_94 = t;
+    data_02094384.mUnk_90 = e;
+    data_02094384.mUnk_98 = 0;
+    ((u32 *) t)[-1] = 0xfddb597d;
+    *(u32 *) data_02094384.mUnk_90 = 0x7bf9dd5b;
+    data_02094384.mUnk_a0 = 0;
+    data_02094384.mUnk_9c = 0;
+    data_020942b4.mUnk_00 = 0;
+    data_020942b4.mUnk_02 = 0;
+    *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
+    func_02064e60(0);
+    func_020651e4(&data_020942c4, (void (*)(u32)) func_01ffa7d8, 0, data_0209450c, 200, 31);
+    data_020942c4.mUnk_70 = 32;
+    data_020942c4.mUnk_64 = 1;
 }
 
 void func_020651e4(Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {

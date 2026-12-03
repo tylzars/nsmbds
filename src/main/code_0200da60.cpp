@@ -350,22 +350,17 @@ void func_0200dd94(void) {
   data_020876f8 = 0;
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, r9, sl, lr} with no fp and sub sp, sp, #16, not #20; no `mov sl, #0` before the loop and no `add sl, sl, #4` inside it; the loop counter is `mov r8, #0` in r8 and the copy of sp `add r9, sp, #0` in r9, not r9 and fp; size 0x144 vs 0x14c
 void func_0200dc48(void) {
     Unk0200ace4 m;
+    s32 j;
     s32 i;
     Unk0200ace4 *q;
-    u8 *f;
-    Unk02087fe0 *n;
-    UnkStruct_020030d8 *e;
 
     data_0208770c = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
     data_020876fc = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
     q = &data_ov000_020caef8[data_02085a7c];
-    f = data_0203ab68;
-    n = data_020877e0;
-    e = data_02087720;
-    for (i = 0; i < 4; i++) {
+    u8 *f = data_0203ab68;
+    for (i = j = 0; i < 4; i++) {
         func_0200b8a4(q, &m);
         if (*f & 1) {
             m.mUnk_00 = -m.mUnk_00;
@@ -373,30 +368,28 @@ void func_0200dc48(void) {
         if (*f & 2) {
             m.mUnk_0c = -m.mUnk_0c;
         }
+        Unk02087fe0 *n = &data_020877e0[j];
         n[0].mUnk_06 = m.mUnk_00 >> 4;
         n[1].mUnk_06 = m.mUnk_04 >> 4;
         n[2].mUnk_06 = m.mUnk_08 >> 4;
         n[3].mUnk_06 = m.mUnk_0c >> 4;
-        n += 4;
-        i = func_01ffc9c0(0x1000, m.mUnk_00);
-        if (i < 0) {
-            i = -i;
+        j += 4;
+        s32 t = func_01ffc9c0(0x1000, m.mUnk_00);
+        if (t < 0) {
+            t = -t;
         }
-        e->mUnk_04 = i;
-        i = func_01ffc9c0(0x1000, m.mUnk_0c);
-        if (i < 0) {
-            i = -i;
+        data_02087720[i].mUnk_04 = t;
+        t = func_01ffc9c0(0x1000, m.mUnk_0c);
+        if (t < 0) {
+            t = -t;
         }
-        e->mUnk_08 = i;
+        data_02087720[i].mUnk_08 = t;
         f++;
-        e++;
     }
 }
 
-// non-matching: in each copy loop ldrh sl, [ip, r9] loads into sl, not ldrh r9, [ip, r9]; ldr r9, [r2, sl, lsl #3] comes before add lr, r2, sl, lsl #3, not after it;
-// the second word is copied by ldr sl, [lr, #4] and str sl, [r9, #4], not ldrh sl, [lr, #4] and strh sl, [r9, #4]; 34 words differ
 void func_0200da60(void) {
-    u32 i;
+    unsigned long i;
     u32 j;
     s32 k;
     s32 n2;
@@ -426,7 +419,8 @@ void func_0200da60(void) {
         }
         k += n;
     }
-    for (k = i = 0; i < 8; i++) {
+    k = 0;
+    for (i = 0; i < 8; i++) {
         n2 = data_020877a0[i].mUnk_04;
         d = k + n2 - 1;
         s = data_020877a0[i].mUnk_00;

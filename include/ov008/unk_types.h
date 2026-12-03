@@ -400,7 +400,7 @@ extern s32 data_ov008_020ee8b0;
 
 extern s32 data_ov008_020ee8c0;
 
-extern u32 data_ov008_020ee8c4;
+extern s32 data_ov008_020ee8c4;
 
 extern s32 data_ov008_020ee8c8;
 

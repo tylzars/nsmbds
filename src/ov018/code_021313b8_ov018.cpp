@@ -217,7 +217,6 @@ void UnkStruct_0213250c::func_v43() {
     func_ov018_021317f0(data_ov018_021324e0, 0);
 }
 
-// non-matching: bcc to the end after cmp r0, #90 at +0x20c, with no ldr r1, [sp, #16], ldr r0, [r7, #96] and cmp r1, r0 before the b, not bcs over them; pool loads and branch targets after it differ by 0x10; size 0x40c vs 0x41c
 void UnkStruct_0213250c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     UnkStruct_021284e8 *p = (UnkStruct_021284e8 *) b;
     UnkStruct_02039208 *q = &p->mUnk_5c;
@@ -264,7 +263,13 @@ void UnkStruct_0213250c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
                 }
                 func_ov018_02132164(30);
             }
-            if (mUnk_53e >= 90) {
+            if (mUnk_53e < 90) {
+                if (v.x < mUnk_5c.x) {
+                    r = 0;
+                } else if (r == 1) {
+                    r = 1;
+                }
+            } else {
                 if (func_ov018_021318d8_inline(p->mUnk_7ac, 3)) {
                     func_ov018_021317f0(data_ov018_021324f0, 0);
                 } else {

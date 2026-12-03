@@ -74,21 +74,18 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
     func_ov054_02160450();
 }
 
-// non-matching: regs: v8 in r1 vs r4 (ldr r1, [r0, #304]), v2 in ip vs r2, v4 in r2 vs r1, v7 in r1 vs ip (sub r1, r1,
-// #12), v14 in lr vs ip (ldr lr, [lr, #8]); 16 words differ (first +0x8)
 void UnkStruct_0215fed0::func_ov054_02160450() {
     Unk0215fed0A *v1 = mUnk_40;
-    Unk0215fed0A *v8 = mUnk_130;
-    s32 *v4 = mUnk_f4;
+    Unk0215fed0A *v7 = mUnk_130 - 1;
     Unk0215fed0A *v3 = v1;
-    s32 *v2 = v4;
+    s32 *v2 = mUnk_f4;
+    s32 *v4 = v2;
     s32 v5 = v1[0].mUnk_08;
     s32 v6 = v1[1].mUnk_08;
-    Unk0215fed0A *v7 = v8 - 1;
     if (v6 < v5) {
-        s32 v8 = v6 - v2[1];
-        if (v8 > v5 - v2[0]) {
-            v2[0] = v5 - v8;
+        s32 v17 = v6 - v2[1];
+        if (v17 > v5 - v2[0]) {
+            v2[0] = v5 - v17;
         }
     }
     v1++;

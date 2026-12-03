@@ -287,23 +287,18 @@ void UnkStruct_020076ac::func_020083cc(u8 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: the constants 2, 63, 0x1000 and 0x40 are stored to [sp, #20], [sp, #40], [sp, #36], [sp, #32], [sp, #24]
-// and [sp, #28] after `mov r0, #0` and `str r0, [sp, #8]`,
-// not to [sp, #12], [sp, #36], [sp, #32], [sp, #28], [sp, #20], [sp, #40] and [sp, #24] after `mov r1, #0`; size 0x464 vs 0x45c
 void UnkStruct_020076ac::func_02007f70() {
     s32 i;
-    s32 c;
-    s32 d;
-    u8 *p;
-    UnkStruct_02039208 e;
     s32 f;
     u8 *q;
+    s32 d;
+    s32 c;
+    UnkStruct_02039208 e;
 
     c = data_02085a7c;
     d = 0;
     for (i = 0; i < 2; i++) {
-        p = (u8 *) this + i;
-        if (p[0x5be] == 0) {
+        if (mUnk_5be[i] == 0) {
             continue;
         }
         if (i == c) {
@@ -312,13 +307,13 @@ void UnkStruct_020076ac::func_02007f70() {
         if (mUnk_5c5 != 0) {
             continue;
         }
-        if (p[0x5be] & 2) {
+        if (mUnk_5be[i] & 2) {
             mUnk_5ac[i] += mUnk_5b4[i];
             if (mUnk_5ac[i] > 0) {
                 continue;
             }
             mUnk_5ac[i] = 0;
-            p[0x5be] = 0;
+            mUnk_5be[i] = 0;
             data_02085a28 &= ~(1 << i);
             if (i != c) {
                 continue;
@@ -337,13 +332,13 @@ void UnkStruct_020076ac::func_02007f70() {
                 reg_OS_IME = 1;
             }
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, data_02085c24, data_02085c34, data_02085c30, data_02085c2c);
-        } else if (p[0x5be] & 0x10) {
+        } else if (mUnk_5be[i] & 0x10) {
             mUnk_5ac[i] += mUnk_5b4[i];
             if (mUnk_5ac[i] < 0x1000) {
                 continue;
             }
             mUnk_5ac[i] = 0x1000;
-            p[0x5be] = 0x40;
+            mUnk_5be[i] = 0x40;
             data_02085a28 &= ~(1 << i);
             if (i != c) {
                 continue;
@@ -372,8 +367,7 @@ void UnkStruct_020076ac::func_02007f70() {
         }
     }
     if (d != 0) {
-        p = &mUnk_5bc[c];
-        if ((u8) (*p & 1) != 0) {
+        if ((u8) (mUnk_5bc[c] & 1) != 0) {
             switch (mUnk_5c2) {
             case 1:
                 func_020076ac(c);
@@ -404,14 +398,14 @@ void UnkStruct_020076ac::func_02007f70() {
                         f = mUnk_5ac[c] >> 5;
                     }
                 }
-                func_02013ba8(this, *q, (s32 *) &e, 0, f, mUnk_5a8);
+                func_02013ba8(this, *q, &e.x, 0, f, mUnk_5a8);
                 break;
             default:
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
                 break;
             }
         }
-        if ((u8) (*p & 2) != 0) {
+        if ((u8) (mUnk_5bc[c] & 2) != 0) {
             G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mUnk_5a4 * mUnk_5ac[c]) >> 12);
         }
     }

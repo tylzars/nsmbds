@@ -86,7 +86,7 @@ public:
     void func_ov008_020e0558();
     BOOL func_ov008_020e0564();
     void func_ov008_020e0590();
-    void func_ov008_020e05ec();
+    BOOL func_ov008_020e05ec();
     BOOL func_ov008_020e06f4();
     void func_ov008_020e0634();
     BOOL func_ov008_020e0834(s32 a);

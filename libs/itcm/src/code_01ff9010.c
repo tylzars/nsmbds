@@ -19,7 +19,7 @@ extern volatile u32 data_02092bb4;
 extern Unk01ff9144 *data_02092bb0;
 extern u32 data_02092bb8;
 extern u32 data_02085714;
-extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c);
+extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c, u32 d);
 extern Unk027e00c8 data_027e00c8;
 extern Unk01ff91dc data_0208feb0[];
 extern u32 data_0208029c[];
@@ -410,41 +410,24 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     }
 }
 
-// non-matching: regs: ands r3, r5, #512 and ldrb r2, [r2, #1], not ands r0, r5, #512 and ldrb r3, [r2, #1]; ldr r3, [pc, #56] with ldrh lr, [r6, #10], ldrh ip, [r5, lr] and mla r2, ip, r2, lr, not ldr ip, [pc, #56] with ldrh r2, [r6, #10], ldrh lr, [r5, r2] and mla r2, lr, r3, r2; ldr r3, [r3, ip, lsl #2] and blx r3, not ldr ip, [ip, lr, lsl #2] and blx ip; 10 words differ
-void func_01ff915c(UnkStruct_01ff9010 *a, void *b)
-{
-  u8 *d;
-  u32 o;
-  u32 h;
-  u8 *e;
-  s32 f;
-  u8 c;
-  u32 i;
-  h = a->mUnk_08;
-  i = h & 0x200;
-  if (!i)
-  {
-    u32 p;
-    u8 *g;
-    c = *((u8 *) (&a->mUnk_00[1]));
-    if (h & 1 || !(h & 8) || i != a->mUnk_ad)
-    {
-      i = c;
-      d = a->mUnk_d8;
-      e = d + 4;
-      o = (u16) o;
-      f = (u32) o;
-      o = f;
-      o = *((u16 *) (d + 10));
-      g = e;
-      g += o;
-      g = g + *((u16 *) g) * i;
-      p = *((u32 *) (g + 4));
-      data_02085488[*((u16 *) (d + p))](a, b, d + p);
+void func_01ff915c(UnkStruct_01ff9010 *a, void *b) {
+    u32 h;
+    u8 *d;
+    u8 *e;
+    u8 *f;
+    u32 c;
+
+    h = a->mUnk_08;
+    if ((h & 0x200) == 0) {
+        c = *((u8 *) (&a->mUnk_00[1]));
+        if ((h & 1) != 0 || (h & 8) == 0 || c != a->mUnk_ad) {
+            d = a->mUnk_d8;
+            e = d + 4 + *((u16 *) (d + 10));
+            f = d + *((u32 *) (e + *((u16 *) e) * c + 4));
+            data_02085488[*((u16 *) f)](a, b, f, c);
+        }
     }
-    i = c;
-  }
-  a->mUnk_00 += 2;
+    a->mUnk_00 += 2;
 }
 
 void func_01ff9144(void) {

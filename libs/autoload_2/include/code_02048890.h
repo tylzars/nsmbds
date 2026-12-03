@@ -8,6 +8,10 @@
 extern "C" {
 #endif
 
+typedef struct Unk02048890B2 {
+    /* 00 */ u8 mUnk_00[2];
+} Unk02048890B2;
+
 typedef union Unk02048890B {
     /* 00 */ u32 w;
     struct {

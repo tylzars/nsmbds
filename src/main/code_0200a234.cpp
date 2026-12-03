@@ -21,36 +21,35 @@ BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
 }
 
-// non-matching: sub sp, sp, #4 at entry and add sp, sp, #4 before each return, not sub sp, sp, #36 @ 0x24 and add sp, sp, #36; ldr r6, [r1] before ldr lr, [r4], not ldr ip, [r4] before ldr r6, [r1];
-// the four range checks in r5/r6/r7/lr (and r7, lr, r6; add r6, lr, #1; sub r5, r6, ip; andls r5, r5, #255) differ from r7/ip/lr (and r6, r6, ip; add lr, ip, #1; sub r7, r6, r5; andls r7, r7, #255); size 0x118 vs 0x114
 BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
-    u8 n;
+    u8 v1;
+    u32 x;
     UnkStruct_02039208 z(0, 0, 0);
-    u32 m = data_02085aa4;
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
-    s32 l = data_ov000_020cae1c[c];
-    s32 w = data_ov000_020cada4[c] + o.x * 2;
-    u32 x = (a->mUnk_04 + b->mUnk_00 - o.x) & m;
-    s32 e = m + 1;
-    x -= e;
-    n = 0;
-    if ((u32) (x - l + o.x * 2) <= (u32) w) {
-        n++;
+    s32 v2 = data_ov000_020cae1c[c];
+    s32 v3 = data_ov000_020cada4[c] + o.x * 2;
+    x = a->mUnk_04 + b->mUnk_00 - o.x;
+    x &= data_02085aa4;
+    x -= data_02085aa4 + 1;
+    v1 = 0;
+    if ((u32) (x - v2 + o.x * 2) <= (u32) v3) {
+        v1++;
     }
-    x = x & m;
-    if ((u32) (x - l + o.x * 2) <= (u32) w) {
-        n++;
+    x = x & data_02085aa4;
+    if ((u32) (x - v2 + o.x * 2) <= (u32) v3) {
+        v1++;
     }
-    if ((u32) (x - (l + e) + o.x * 2) <= (u32) w) {
-        n++;
+    if ((u32) (x - (v2 + (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+        v1++;
     }
-    if ((u32) (x - (l - e) + o.x * 2) <= (u32) w) {
-        n++;
+    if ((u32) (x - (v2 - (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+        v1++;
     }
-    if (n == 0) {
+    if (v1 == 0) {
         return 1;
     }
-    return (u32) ((b->mUnk_0c << 1) - (a->mUnk_08 + b->mUnk_04 + b->mUnk_0c + data_ov000_020cad94[c])) > (u32) (data_ov000_020cad8c[c] + (b->mUnk_0c << 1));
+    s32 v4 = a->mUnk_08 + b->mUnk_04;
+    return (u32) ((b->mUnk_0c << 1) - (v4 + b->mUnk_0c + data_ov000_020cad94[c])) > (u32) (data_ov000_020cad8c[c] + (b->mUnk_0c << 1));
 }
 
 s32 func_0200acc4(s32 a) {

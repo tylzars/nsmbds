@@ -69,8 +69,6 @@ u32 UnkStruct_020a6c28::func_01fff700(const Unk020abcfcB *b, u32 c) {
     return h;
 }
 
-// non-matching: ldr r4 of 0x88990000 and the d & 0x4000 test before the mUnk_84 store, not after it; in the last
-// block s in r4, the clamp in r1 and -f in r1, not r1, r3 and r4; 35 words differ
 u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     s32 f;
     s32 g;
@@ -99,11 +97,11 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     if (j == 0x100007) {
         return 0;
     }
-    k = 0;
-    v = 0;
     if (mUnk_84 == 0) {
         mUnk_84 = j;
     }
+    k = 0;
+    v = 0;
     l = (i & 0xfff0) << 12;
     m = (h & 0xfff0) << 12;
     n = -l;
@@ -190,8 +188,8 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
                     d &= ~0x40000000;
                 }
                 if (func_ov000_020aabe4(j) != 0 && (d & 0xc0000000) == 0) {
-                    b = -(g & w);
                     c = -f & -0x1000;
+                    b = -(g & w);
                     if (mUnk_70.mUnk_08 != 0) {
                         r = mUnk_70.mUnk_08 - 0x1000;
                         if (r > -0x2000) {

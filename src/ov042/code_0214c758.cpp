@@ -281,7 +281,6 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d344() {
     return 1;
 }
 
-// non-matching: regs: same size; the halfword from +0x4b0 is in r4 (not r6), the table base in r3 (not r2), the first sum of 8 in r2 (not r4) and the two u16 sums in r8/r7 (not r7/r8)
 BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
     s8 s = mUnk_4b6;
     if (s == 0) {
@@ -321,10 +320,13 @@ BOOL UnkStruct_0214bcec::func_ov042_0214d420() {
         u16 r6 = mUnk_4b0;
         if (r6 < 9) {
             s32 i = 0;
-            u16 r5 = (0xfff0 & (mUnk_5c.x >> 12)) + 8;
-            u16 r4 = (0xfff0 & (-mUnk_5c.y >> 12)) + 8;
-            u16 r8 = data_ov042_02151a4c[r6] + r5;
-            u16 r7 = data_ov042_02151a4c[r6 + 9] + r4;
+            s32 r4a = -mUnk_5c.y >> 12;
+            s32 r4 = (r4a & 0xfff0) + 8;
+            s32 r5 = (0xfff0 & (mUnk_5c.x >> 12)) + 8;
+            u16 r8 = (u16) r5;
+            u16 r7 = (u16) r4;
+            r8 += data_ov042_02151a4c[r6];
+            r7 += data_ov042_02151a4c[r6 + 9];
             s32 v1 = -r7 << 12;
             s32 l8 = i;
             s32 v2 = i;

@@ -304,6 +304,300 @@ function does not belong here.
 - Products through an inline function and products through the macro set up the sign words of their operands in a different order before a loop; values kept in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the inline: `func_0200b8c8`, `func_0200c7d4`.
 - A local with a vtable store at each return is a real class with an inline destructor; a member copy from an array of the class is one assignment: `func_0200ce10`, `func_0200c7d4`.
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is passed on shows that the parameter is already narrow: `func_0200d578`.
+- A frame that nothing is stored to: objects of a class with a destructor, default constructed and filled field by field, keep their stack slots while their fields live in registers; the slot sizes say which classes: `func_ov054_02154b8c`, `func_ov054_02164744`.
+- A counter that is kept up but not read in the loop: the source indexes with it (`n = &table[j];` ... `j += 4;`) and the compiler walks a pointer beside it: `func_0200dc48`.
+- A vtable address kept in one register for several locals: the locals are declared together (default constructed) and filled later, not built one at a time: `func_ov109_0218b01c`.
+- `if (c) { long } else { short }` gives the short half predicated in front and one branch over the long half; with the halves swapped in the source the compiler emits two branches: `func_ov054_02164744`.
+- A global table read again after a store to a member of `this`: the table is declared as plain integers, not as a struct with integer fields; the struct read is kept in a register: `func_ov054_02164744`.
+- Two fixed-point products added to a vector: the arguments are computed into locals, the second product is written first, and the sums are `+=` and `-=` on the members: `func_ov054_0215f400`.
+- A vector copied through three loads and stores is one whole-object assignment, also between array elements; a new object built from the three members adds stack space: `func_ov033_02143208`.
+- A zero set up after a loop counter and stored in the loop, then used as the next loop's counter: each loop starts its own counter with 0 and the stored value is the literal 0: `func_ov025_02140004`.
+- Two fields read at one index: take a pointer to the element first: `func_ov109_0218a1e0`.
+- A local read from memory and used only in the next statement is moved into that statement, even past a call inside it. When the read stays before the call, the call has its own statement and its result its own local: `func_ov000_020a1470`.
+- A masked sum whose operands come out in the wrong order: the sum is a local of its own and the mask is applied on the next line, `x = a + b; x = (x & m) >> 12;`: `func_ov000_020a0500`.
+- A sum of two squares compared against a limit: build it in steps, `v = a * a; v += b * b; v -= limit;`, not as one expression: `func_ov010_020f3f30`.
+- A parameter register that nothing reuses although registers are short: the parameter is passed on to a later call, also through a member pointer: `func_02015294`, `func_02015b38`.
+- A test of a point against a rectangle: the far edges are computed first, then a pointer to the point and its two fields, then one `&&` chain on the array elements: `func_ov000_02098908`, `func_ov079_0217af9c`.
+- A scroll register written from a position: take x and y as whole numbers into locals first and combine them in each register write, `(x & 0x1ff) | (y << 16 & 0x1ff0000)`; the repeated expression is shared: `UnkStruct_0215ae64::func_v0`.
+- A negated limit that is added later as `add`: name it in a block, `s32 n = -e; if (g > n) { *a = f + n; }`; with the product through an inline: `func_020437f4`.
+- Sums that go into a class object: each coordinate is a local computed before the constructor call, and a choice between two addends is one conditional expression: `func_0200b000`.
+- A product whose two loads come in the wrong order although the operands are right: pass them to an inline product; the first argument is loaded first: `UnkStruct_0218972c::func_v20`.
+- All rows equal but the registers of one sum: build the sum in steps on one local, `v = a; v += b;`, or keep the first half in its own local: `func_ov020_02130a54`, `func_ov088_02181864`, `func_ov042_0214d420`. The same holds for a field that is read, updated and masked: mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2 = f.x & m;`), then update the fields, and keep the difference in its own local: `func_ov010_020eacd8`.
+- A squared absolute value: both absolute values are locals of their own, `s32 a = d.x < 0 ? -d.x : d.x; s32 b = ...;`, and the product takes the two locals: `func_ov046_02147a18`.
+- Two tables four bytes apart, both indexed with the stride of one class: they are two members of one array of that class; use its setter, `data_ov000_020cc14c[a].func_ov000_020a8de8_inline(x, y)`, with the whole expression written as both arguments: `func_ov000_020bffdc`, `func_ov000_020c090c`, `func_0201df90`.
+- `and` then `ands` with 255 on the same value: the masked bit is cast, `(u8) (x & 1) == 0`: `func_0201df90`.
+- Two byte tables one byte apart, indexed with `x * 2`: an array of a two-byte struct indexed with `x`; the plain element type differs in registers from the `x * 2` form: `func_ov054_02164a84`.
+- A rounded product that replaces its factor: assign it back to the factor, `b = MUL_FIXED12_ROUNDED(b, k);`, and update the table element through a local, `s32 z = t[i]; z -= b; t[i] = z;`: `func_ov000_020a1a1c`.
+- A pointer stepped once per pass, right but for its register: index it with the loop counter, `p[i]`, instead of `p++`: `func_ov011_0212cfe4`.
+- A member's address in one register and a copy of it in another: the copy comes from the local (`v2 = mUnk_f4; v4 = v2;`), and an end pointer is one expression, `v7 = mUnk_130 - 1`: `func_ov054_02160450`.
+- Nested copy loops lifted as do-while with hand-stepped offsets: write them as plain nested `for` loops, with the row and column offsets (`y * 8`, `x * 4`, the product) in locals at the level where they are computed and the block pointer stepped in the `for` header, `x++, v2 += 32`; the product local is `s32`: `func_02014ec8`.
+- A local array cleared and then partly set, `add r4, sp, #8` with `str` through r4 and then `str [sp, #8]`: declare it at that point with `s32 m[4] = {0};`, not four stores or a clearing inline; declare the other locals where they are first used too: `func_ov127_0209bfc4`, `func_ov127_0209c210`, `func_ov127_0209c464`.
+- The same zero stored to several stack slots before a loop and loaded back as call arguments: plain literal `0` arguments, hoisted by the compiler, not a local array of zeros; each loop has its own counter and pointer: `func_02009560`.
+- Lifted loops with a stepped pointer, a kept table address and `if (i < n) { do { ... } while (i < n); }`: a plain `for` with the table indexed each time, `t[191 - i] = a; t[i] = t[191 - i];`: `func_020076ac`.
+- A call result tested and passed to the next call of a loop condition: its own local, `while ((w = f(a, m, z)) != -1 && g(c, m, w) != 0)`, while the size argument keeps its register: `func_02008a6c`.
+- `add r1, r1, ip` against `add r1, ip, r1` after a product: add in steps, `v = product; v += a; v += b;`: `UnkStruct_02184c9c::func_v20`. Products of two table values stored into a class object: each product in two steps, `s32 x = t[i]; x *= k;`: `func_ov086_0217e054`.
+- Model file code (model set, model, material set, entry of a dictionary): small inlines for each step, the dictionary entry by index among them (a constant index folds to the fixed offset), and one set of locals for all blocks: `func_020207f4`.
+- A stored zero that shares its register with the loop counter, and is not hoisted: the stored value is the counter itself, `data_0208b084 = i;`: `func_0201e944`.
+- `smull`/`umull` with the call result as the 64-bit operand first: keep the result in an `s64` local, `s64 r = f(x, y); s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;`: `func_ov054_021612c8`, `func_ov054_02160d10`.
+- Extra stack slots or a member reached through a raw pointer: use the member arrays directly, `mUnk_5be[i]`, with no pointer local, and pass a vector's fields as `&e.x`: `func_02007f70`.
+- The vtable of a local object stored again right after a call: the object lives in a block of its own around the call, `{ C v(x, y); f(&v); }`. Two bytes stored through the address of a byte array member: a small clearing inline with a stepped pointer: `UnkStruct_0218258c::func_v0`.
+- A byte mask kept on a bit field (`and #255` early): cast it when read, and adjust the sign right there, before any stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;`. Temporaries passed by address are copy built from the member objects: `f(&C(m[0]), &C(m[3]))`: `UnkStruct_0218972c::func_v0`.
+- Two coordinates packed into one register word where the y half is converted first and finished last: keep both in `s16` locals declared once for the whole function and set again for every point, y before x (`y = p.y >> 6; x = p.x >> 6; v = (u16) x | ((u16) y << 16);`). Locals in an inner block, or an inline, fold back into the expression: `UnkStruct_02160bd4::func_ov054_02160678`.
+- A loop that runs once and is still a loop with a counter and a test: the limit is an unsigned array count and the counter is signed, `for (s32 i = 0; i < sizeof(a) / sizeof(a[0]); i++)`. With a literal limit the loop folds away: `UnkStruct_021388a8::func_ov013_02134054`.
+- A pool literal for every field of one table entry is still one struct array: index the array and name the fields (`t[c].a = 0; t[c].b = 0;`), and the compiler folds each field offset into its own literal. Stores to one array stay in source order; stores to separate arrays get reordered: `func_0201e1d4`.
+- A second call with no load of its first argument takes the result of the first call: keep it in a local (`r = f(0x1000, s); t = r; u = f(r, w);`). A value stored to a table and used again without a load is a local too, and so is a product operand whose register stays live across the multiply (`k = (x - y) << 12`). Late `return`s that branch to the end are a nested `if (a && b) { ... }`: `Unk020bbbdcA::func_ov000_020ad690`.
+- A table entry address formed first and the field loaded from it (`add r1, base, c, lsl #4; ldr [r1, #8]`) where the direct index folds the offset into the literal: an inline that returns the entry's address, `f(c)->y`. A constant base kept in a register for both arms of a sign test: set the result to it first, then step (`e = 0x4000; s32 q = f(c)->y; if (q < 0) e -= q; else e += q;`): `UnkStruct_020b2408::func_ov000_020b2408`.
+- A bit cleared with `mvn r, #0; sub r, r, b; and` is `x &= -1 - b`, not `~b`. An index that needs `i + 1` in one place and `i` in another, or `[1].field` beside `.field`, means the array starts at another offset: move the array in the struct until every use is a plain `a[i].field`: `Unk020bbbdcA::func_ov000_020b6ecc`.
+- Two fields loaded last-first (`ldrsh [g, #6]` then `ldrsh [g, #4]`), both before the stores to two global arrays: an inline that takes the values, `f(2, g->x, g->y)` with `a[i] = x; b[i] = y;` in it. Direct `a[2] = g->x;` keeps each load behind the store before it: `Unk020bbbdcA::func_ov000_020ad270`.
+- A caller that passes a word with no `lsl`/`lsr` to a function that reads it with `ldrh` from the stack: the parameter is `u32` and the function reads its low half. Matching the caller needs the type changed in the callee. A `switch` case that reuses the shifted switch value as an index (`add r0, r2, r0` from `lsl r0, r3, #2` before the compare) indexes with the variable, `a[x]`, not with the case number: `UnkStruct_0212db78::func_ov011_0212d154`.
+- A rotation (`x * c + z * s`, `x * s - z * c`) whose two products are combined before the later uses: `s16` sine and cosine locals and each result built in steps, `s32 a = x * c; a += z * s;`: `UnkStruct_020f601c::func_ov010_020f601c`.
+- A table value loaded once and multiplied twice later: `s16` locals for it, read before the first product, with `MUL_FIXED12_ROUNDED(constant, value)`. A table pointer kept in a register is the table indexed directly, not a local copy of its address. Registers of the constants in the prologue follow the order of named pieces: splitting the shift pair (`v = (m - 0x4000) << 16; v >>= 4;`) swapped the last two: `UnkStruct_02127324::func_ov010_020f7f28`.
+- A parameter read as `ldr r1, [sp, #32]` for its second word but `add r1, sp, #28; ldrne r2, [r1]` for its first, with `asr #1`, `ands #1` and a table load, is a pointer to member function called with `(a->*c)()`, not a struct of two words; constants such as `{0x20, 1}` beside it are `&Class::func_v8` (offset of the virtual function, low bit set): `func_01ffd524`.
+- A store `strh r0, [r3, r1]` whose base and index were built first, with the stored value loaded after the base: step one pointer (`q = table[r] + a; q += b; *q = value;`) instead of indexing twice in one expression: `func_ov000_020ae638`.
+- A register written with several fields packed by `orr`, then a shift pair or a load between them that lands earlier than a one-line expression puts it: the write is an inline that takes every field as its own argument, including the constant ones (`inline(a->x, 0, 3, a->y, n >> 5, 0)`), so the constants fold after the first `orr`. Three stores to the same register are one inline taking the three values: one load of the base pointer, then all three loads, then the stores: `func_020514e8`, `func_02051870`, `func_02050b8c`, `func_0205103c`.
+- The same packed write from bitfields, where a compare (`cmp rX, #2`) has to stay after the store: the inline's parameters are an enum type (or u32), not s32: `func_02050aa4`.
+- Two table entries at `i` and `i + 1` passed to a call: the index is a local set before the other stores (`i = (x >> 4) * 2;`), one shift shared by both: `func_020514e8`.
+- Four pairs of writes built from corner values: one inline for each register pair taking plain `(x, y)` s16 parameters, called with `c - 0x1000` and `c + 0x1000` written out each time: `func_020535f8`.
+- Fields loaded far ahead of their first use, between the steps of a packed register write (`ldrsh` of a factor, `ldr` of a pointer member): each is a local set before the write (`t = r->x; w = a->y;`), and the rounded product uses the local: `func_02052a8c`, `func_02052f04`, `func_02051bf8`.
+- A chain of `cmp rX, #0/#1/#2/#3` with `bne` to the next test, and one `and rX, rX, #255` before it: `if`/`else if` on a u8 local holding the bitfield, not a `switch`: `func_02052f04`.
+- A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last: the assignments are written column by column (all `.x`, then all `.y`, then all `.z`): `func_02051bf8`, `func_02052340`.
+- Two paths of one function that each set a result and share their last `mov r, #0`, with the other early failures keeping their own `movhi`/`b`: each path is an inline returning the result, with an early `return 0` for the middle test and one `return 0` at its end: `func_0205708c`.
+- A loop storing `i * n` to a word array and passing `&block[i * n]`, with two induction registers (`add r8, #n` and `add r7, #n`): the block is indexed as rows (`((u8 (*)[0x400]) p)[i]`) and the word is `i * 0x400`; no running offset variable: `func_02047d48`.
+- A search loop whose "wrapped around" test sits right after the index reset and before the found case: an endless loop with `if (i == start) break;` inside the not-found branch: `func_0207327c`.
+- A store at `base + (a - b)` that loads `b`, then `a`, then `base` into consecutive registers: name all three in locals
+  in that order and add the difference to the base local (`v = p->f; c = (u32) fn; z = q->g; z += c - v; *(u32 *) z = k;`).
+- A loop test on a field that reloads the field inside the body: read the test through another type, so the two loads
+  are not shared.
+- A pointer loaded, tested, and called without reloading its register: the callback takes the first argument still in
+  `r0`; give the function pointer its real parameter instead of `(void)`.
+- A byte loaded twice, once for a `switch` and once in the first case: read the `switch` value through a cast of the
+  pointer.
+- Two limits set before a loop, the first from a `?:` and the second from the next field: store the fields first, then
+  compute both limits as expressions.
+- A small function that keeps its argument in `r0` to the end and loads a zero into another register returns `this`: it
+  is a destructor. Make the argument's type a class with that destructor, and the calls in the owner's destructor go
+  away (members and bases are destroyed by the compiler).
+- A constructor that fills members in order before its own stores: give the members and bases inline constructors and
+  use the initializer list. A member whose fields are reached through `add r0, rN, #off` after the first store copies
+  `this` into a local pointer in its inline.
+- A pool address loaded once into a saved register at the start of a block, and used for every field and for `&p->f`
+  after calls: the pointer is `T *const p = &data` at the start of an inline. A plain `T *p` is folded into `&data`.
+- `if (p == 0 || p->next == 0) { p = def; } else { p = p->next; }` gives a branch over a `mov`; setting a default first
+  gives a conditional `mov`.
+- Before spelling a loop, read where its branch goes: a `mov` of the counter in front of the branch target is a stored
+  constant (`p[i] = 0`), not the counter.
+- A compare whose flags nothing reads, at the end of an `if` block: the block assigned the value the variable already
+  has. Write the assignment; only the last compare survives.
+- `rsblt rA, rB, #0` then `movge rA, rB` is `v = x < 0 ? -x : x`; `mov rA, rB` ahead of the compare is a copy followed
+  by an `if`.
+- `movne rA, #1` / `moveq rA, #0` then `cmp rA, #0` inside a chain of conditions, or a chain that ends in one compare
+  against zero, is an inline returning a `BOOL`.
+- Constants loaded into registers and then used in arithmetic that could have been folded (`mov r2, #31`,
+  `sub r2, r2, #31`): an inline that changes its own parameter step by step (`a -= 31; a *= b; a >>= 16;`), called with
+  constants.
+- A byte loaded once and tested with `ands r1, r0, #n`, then used again as r0 in the next block -> one of the two
+  reads is an 8-bit bit-field of a struct and the other a plain `*p`; two plain reads give `ands r0, r1` (func_0207f730).
+- An early return where a later part of the function runs without it: a large `if` that ends before the last part, not
+  around it, gives `beq` to that part where the larger `if` gives `popeq` (func_02059950).
+- One index or pointer used in several loops whose registers do not follow one variable -> a separate local for each
+  loop: declared locals are numbered in declaration order, while the later uses of one shared local are numbered after
+  all of them, in order of first use. Read the wanted order off the registers (the lowest free register goes to the last
+  declared) (func_0201f624).
+- A predicated short arm followed by `bCC` over a long arm that keeps its branches -> `if (long arm) else (short
+  arm)`, the long arm written first (func_0201f624).
+- Two loads of one byte in a compare and in the assignment after it -> the compare reads through a `const` pointer, so
+  the second load stays (func_0201f624).
+- `for (j = 0, g = x; ...)` against `g = x;` before the loop: with the step start first, the address of x is kept off
+  the register of j (func_0201f624).
+- `this` and a pointer local swapped (r4 / r5) in a function with calls through a vtable -> a real virtual call, not a
+  call through a cast member of the table (UnkStruct_020ba4b8::func_ov129_020bb3ac).
+- The index of a later loop and a sum beside it swapped (r5 / r6) -> the index is an `unsigned long`, the type of a
+  subscript; `u32` and `s32` indexes are converted at each use and the converted value gets its own number
+  (func_0200da60).
+- A difference of two table words kept over a call in a register that is not the one of a local -> the tables are
+  declared `const` and the expression is written at every use; its register follows where it is first used again
+  (UnkStruct_020ce2dc::func_ov128_020cfdf0).
+- Registers of a later loop in the order index, count, mask, stepped pointer -> the count is a local of an earlier loop
+  set to 0 again, and the mask is written `1 << i` at each use; a new local for either is numbered before the pointer
+  (UnkStruct_0213ec04::func_ov023_0213c8f8).
+- A halved size whose register lies between those of two locals -> a local for it declared between them; the same size
+  written twice as an expression is numbered after every local (func_ov000_0209bddc).
+- Two values that swap r0 / r1 in the last part of a function where both locals are used a second time -> the local that
+  has its first statement earlier (`s32 e = 0;` at the top) gets the lower number (func_ov000_0209bddc).
+- A value left in r3 (or the next argument register) up to a call through a pointer, with the pointer itself in ip -> the
+  value is one more argument of the call (func_01ff9d90, func_01ff915c).
+- Packed low bits gathered from several words -> the packing statement stands right after each load, and each mask takes
+  its own load; check that a register difference is not a wrong operand (func_01ffb15c).
+- An index read from a global in several parts, in a register above a later address -> the global has the sign of its
+  compare, and a part that calls between its stores reads the global itself, not a local (func_ov008_020dfe5c).
+- A loop limit whose register is taken before that of a byte read ahead of the loop -> the limit stands in the loop
+  condition (`e < b->n`), not in a local, and the body writes `f[e].x`, not a stepped pointer (func_02078f50).
+- A load that takes the register after the address of its store -> the store names the element (`f[e].x = y;`), not a
+  pointer set before it (func_02078f50).
+- A local that takes its register before the sum of a loop run twice in the function -> the loop is written out with a
+  declared local for the sum, not an inline (func_0204c114).
+- A last store of 1 made as `mov r0, #1; strb r0, [r1]`, with the address in r1 -> the function returns that 1; a table
+  of member functions that casts the entry names the return type (UnkStruct_020e0590::func_ov008_020e05ec).
+- A value that is cut to 16 bits (`lsl #16`, `lsr #16`) just before a call, and the cut is not repeated in the loop
+  around the call, has a `u16` parameter in the callee's prototype. Writing the cast at the call or in the local gives
+  other registers and another stack size. `func_0206ccf0` calls `func_0206d3b0(u32 a, u16 b)`.
+- `cmp` with the local on the left and the freshly loaded global on the right can come from a helper inline that
+  returns the global: `while (f == helper())`.
+- A register set to 0 early and added once to a length (`mov r9, #0`, later `add r1, r9, r8`) is a running position:
+  `n = 0; ... copy(p + n, m); n += m; ... copy(p + n, 2)`. An `and #255` in its place means a wrong cast.
+- A temporary that reuses an older local in our source can need a local of its own: the separate local changes which
+  later ranges of the old one are coloured first.
+- Before reading a `mov r1, r2` at a loop head as `j = i`, look where the loop branches back to. If it goes after the
+  `mov`, the copy is made once, and it is the loop's 0 start value copied for a store of 0 inside the loop.
+- One more `lsl #16`, `asr #16` than ours in a chain of 16-bit sums is a sum done in steps on an `s16` local
+  (`l = x - k; l -= j;`): each step cuts the value again. One long expression cuts it once.
+- `sub r3, r3, r5, asr #16` next to a later `asr r5, r5, #16` is an `s32` local cast to `s16` at each use.
+- `add r3, r4, #24` before stores at small offsets from r3 is a second pointer local (`v = g + 1`). Writing `g++` or
+  reusing `g` folds the 24 into the store offsets.
+- `lsr r5, r7, #12`, `bic r7, r5, #15` with the loaded value in r7 too: one variable changed by compound assignments
+  (`n >>= 12; n &= ~0xf;`). `n = (n >> 12) & ~0xf;` makes the variable two values that can get two registers.
+- `str r2, [r1]` with `add r1, r1, #4` right after it and no `str r2, [r1], #4`: another statement stands between the
+  store and the pointer step in the source (`*p = x; v += 0x10; p++;`).
+- A base address computed again after a call that took it as an argument is a local set after the call.
+- 16 bytes of frame that nothing touches and stack parameters loaded after the first call, not at entry: two pair objects
+  with an empty destructor, one made from the parameters (`Pair q(d, e); p += q;`). A `+=` that reads the other pair
+  through getters numbers the two loaded values after the loop's stepped address
+  (UnkStruct_020fc7e8::func_ov129_020fe63c).
+- Constants set up before a loop come in an order that depends on the loop's blocks. Statements after an if/else (the
+  block where the two arms meet) can change that order: move a statement from before the if/else to after it
+  (UnkStruct_020bcfc4::func_ov129_020bd2a8).
+- A call that looks like it has one argument less in a second arm: r0 can still hold the 0 stored to the stack just
+  before, so the first argument is 0, not the other arm's value.
+- `sub sp` larger than the spills by the size of a small class, with nothing stored there: the sums are members of local
+  objects of that class (12 bytes for `UnkStruct_020391e8`), one object per use. A position kept in its own register or
+  stack slot and read with both offsets is a pointer local to the member.
+- Rounded products: the `adds`/`adc` pairs come in source order. When the first pair belongs to the product that is used
+  once and the second to the one used again later, write them in steps (`p.x = a * b; p.x -= c;`), because a shared
+  product inside one expression is calculated first. Keep the shared product in a local to change its register
+  (UnkStruct_02184eec::func_ov090_02180bf4).
+- Members read more than once into registers that do not fit a local for each: read the member directly in every
+  expression (`a->mUnk_00 * a->mUnk_04`). The loads are still done once, but their registers change
+  (func_ov130_021379dc). Likewise write `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.
+- Rounded products that the original calculates in declaration order, before the sums that use them, when ours are
+  calculated inside the sums: assign each product to the variable that held its first factor
+  (`s32 v8 = table[i]; v8 = MUL(v8, v7);`), because a product in its own new variable moves to its first use. The same
+  for the angle and the length when two objects are handled one after the other: one variable, assigned again for the
+  second (UnkStruct_020f0ae8::func_ov129_020f46bc).
+- The order of these statements decides which table load has which register; the `adds`/`adc` pairs fix the order of the
+  products, so only the loads can move. Check also which product goes in which sum (cosine with sine).
+- Absolute value of a member of a local pair (`rsbmi`/`lslmi`/`asrmi` in place): `if (d.x < 0) d.x = -d.x;` on the member,
+  not an inline. Values that are used last (here the limits) are also written last; that changes which of them the
+  loads start with (func_0201ed98).
+- A value shifted once for a local and once inside an `add` with a shifted operand: shift it where it is loaded
+  (`s32 v4 = table[a] >> 12;`). The order of the address constants follows the first use of each table, and a value
+  used twice is calculated where its last user stands, so move the users (`v10 = w >> 1;`) as a group to move the whole
+  chain (func_ov000_0209b320).
+- Two rotations that share two products: step statements for each sum, `s32 x = MUL(a, c); s32 p = MUL(b, s); x -= p;`,
+  and the second rotation's statements after the first result is stored. Objects built from two sums whose members are
+  read in member order: the sums in locals first, then the constructor call (UnkStruct_02184c9c::func_ov090_0217f82c).
+- Two products made together in a loop whose frame is 12 bytes larger per pair, and the two table values loaded before
+  both -> an object built from the products, its members added afterwards; a counter's spill slot after a 16-bit step's
+  -> `s32 v = (s16) (b / 7);` declared first (UnkStruct_021847cc::func_ov090_02184890).
+- A halfword element of a struct array inside a large struct, changed in place: `add r, base, index * size` first and then
+  `add #hi; ldrh [#lo]` -> the array index added to the base pointer (`((T *) ((u8 *) p + i * sizeof(E)))->arr[0].m |= x`),
+  not `p->arr[i].m |= x`. `and #255; and #15; ... orr lsl #4` -> a 4-bit field. An index recomputed as `b - 1` at some uses
+  and copied with `mov` at others -> a local for it and `b - 1` written out in those statements (func_02075178).
+- A loop over an array member with both `add r, p, #off` outside it and `[base, index]` inside -> a local pointer to the
+  array set before the result variable and declared before the counter (func_02074b6c).
+- Two loops over lists with the second loop's pointer in a register below the first loop's counters -> one pointer variable
+  for both loops; `v.x = v.y = v.z = 0` stores the last member first (func_0204ff64).
+- A direction flag coloured before `this`, and three counters of separate loops in the lowest register -> a separate
+  variable for the flag declared first, and one counter variable for all the loops
+  (UnkStruct_021416c4::func_ov025_0213c7ec).
+- A value read once at the top that takes the last register, where ours gives it an early one -> a `T *const p = global;`
+  declaration at the top; `ldr [r, #100]!` and then `[r, #4]` -> `u32 *p = &g[25];` with `p[0]`, `p[1]`. `mov r, #0` before
+  a search loop although the variable is already 0 there -> `g = 0;` written again (func_02005eb0).
+- A constant of a 64-bit rounding hoisted in some loops only, or two constants folded where the original adds them one by
+  one -> step statements after the product: `s32 v = (s32) (... >> 32); v += a / 2; v += 0xe000;`; a limit also used in the
+  sums is a local (UnkStruct_02185244::func_ov090_02182cac).
+- An address of a local kept in a register for two byte reads (`add r2, sp, #20; ldrb [r2]; ldrb [r2, #1]`) -> read through a
+  volatile pointer made with a cast (`volatile u8 *p = (u8 *) (void *) a;`); `x == 4 ? 1 : 0` tested `!= 0` keeps a zero in
+  each stack slot; locals declared in the order of their registers (UnkStruct_0218efd4::func_ov116_0218d298).
+- `b - cmp 0, beq; cmp 2, beq; b` chains -> `switch` with those cases; a zero that stays in one register across calls -> a
+  second local for another value read before it (`s32 k = g->x; s32 z = 0;`) (func_020492a0).
+- `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`); two halves of a pair copied from
+  a fixed address -> struct copy `v[0] = *(T *) 0x027ffe48;`; `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;`
+  (func_020496c0).
+- The product's operand loaded before the global of the next statement -> the rounded product in a local first, then the
+  global updated, then the sum (`v = MUL_FIXED12_ROUNDED(a->x, f); seed = ...; e->x = v + ...;`); one local reused for a
+  following product too (func_020536b0).
+- The same element address computed twice (`mla` again instead of the shared value, or an index not stepped with the loop) ->
+  one of the two indexes through an unsigned cast (`a[(u32) i]`); a counter kept on the stack -> the pointer stepped before
+  the counter in the loop header (`g++, i++`), the counter variable shared with an earlier loop; a masked value on the stack
+  above a shared address -> written twice, not in a local (Unk020bbbdcA::func_ov000_020bc884).
+- Pointers of a run of loops in other registers in each loop -> own locals per loop, declared in the opposite order of their
+  registers; a step value computed before the stores of the body -> its statement first in the body; a limit kept on the
+  stack -> a local set with the pointers (UnkStruct_020cc2e0B::func_ov010_020cc6b0).
+- A loop with its test at the top and `b` back to it -> `for (;;) { if (cond) break; ... }` with the element indexed in full,
+  not through a pointer; `smull` with the factors swapped -> the first factor in a local (`v = table[i]; x =
+  MUL_FIXED12_ROUNDED(v, n);`); two squared fields loaded after both addresses -> local pointers to the fields; a product
+  scaled in a second statement (`v = f(..); v = v * 9 / 10;`) takes a lower register (UnkStruct_020e1544::func_ov128_020deda4).
+- In a nested loop, values that depend only on the outer counter take their registers from how they are written: `v4 = (y & 7)
+  << 2;` in one expression gets the higher register, `v3 = y >> 3; v3 <<= 5;` in two statements gets the lower one. Compute
+  all of them in the inner loop from `s32 y = b - 1 + i;`. `mov sl, r1` for a parameter that is then replaced in the loop ->
+  copy it first and assign it (`s32 v1 = a; ... a = v1 - 1 + j;`) (UnkStruct_020f53e4::func_ov129_020f7c50).
+- A second `*p++ = &table[i];` whose pointer step takes the lower register (`add ip, lr, #4` while the table addresses take r4 and
+  r5) -> build the value in two steps, `T *v = table; v += i; *p++ = v;` (UnkStruct_020f6528::func_ov010_020f7158).
+- The address of a member object passed to a method in a loop, kept in `fp` and computed first before the loop (`add fp, sl,
+  #464`, then the constants) -> a pointer in two steps beside the call, `T *v = (T *) this; v = (T *) ((u8 *) v + 0x1d0);`
+  (UnkStruct_02188984::func_ov097_021872d0).
+- The offset of an array element kept in a late register (`r6`) and used for two stores -> a `u32` offset local added to the base
+  as an integer, `v = i * 12; e = (T *) ((u32) h + v);` twice; a plain index shares it in an early register (func_02048890).
+- A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> keep the raw result in a `u32`
+  local and scale it after the stores (UnkStruct_020f7968::func_ov128_020f850c).
+- `and #7; lsl #16; add .., lsr #4` -> a `u16` local scaled by 12, `u16 v = f() >> 16 & 7; x + (v << 12)`
+  (UnkStruct_02148a5c::func_ov048_02148450).
+- `add r1, r4, #140` before `add r0, r0, #4` for a call that takes the address of a member object and a copy -> take the member's
+  address in two steps after the copy (`T *v = (T *) this; v = (T *) ((u8 *) v + 0x8c);`)
+  (UnkStruct_ov010_02125228::func_ov010_020d9890).
+- A compare whose flags nothing reads, then `b` to the end -> an if that only sets a local that is not read again, with an else
+  if on that same local (`if (a < b) { r = 0; } else if (r == 1) { r = 1; }`), in the first arm of the if
+  (UnkStruct_0213250c::func_v61).
+- A constant set again in an arm where the local already holds it (`movlt r2, #2048` after `mov r2, #2048`) -> the local is
+  declared with that value before an earlier if that joins again (the `if (v2 < 0) v2 = -v2;`), not between that if and the
+  arms; a value known only across a join is set again (UnkStruct_021483c4::func_ov050_02147618).
+- The zero stored in a loop and a local that starts at zero share one register, a copy of the index's zero made after the last
+  store before the loop -> literal zeros in and after the loop, and `s32 v = 0;` after the loop (UnkStruct_02151d88::func_v0).
+- A field array in `this` stepped by its element size, its address made among the values loaded before the loop -> a declared
+  pointer, `T *p = mUnk_NN;`, before those locals, `for (...; p++, i++)`; the increment order follows the two in the for
+  (UnkStruct_021446e4::func_v0).
+- A loop with no jump to its test, the first test and the bottom test in different compares (`bls` / `bcc`) and a value made
+  before it -> `if (0 < n) { do { … i++; } while ((u32) i < n); }` with the value's whole expression and the base address
+  inside the loop (func_020577b4).
+- Two halvings at the end of both arms in the wrong order, each half also used as a shifted operand before -> a local for
+  each half, made before the first use in the wanted order, not a shift at the end (UnkStruct_0217bac8::func_ov079_0217b558).
+- `mul` of a table halfword where a twin product is `smulbb`, the product in the register of the index before it -> the value
+  in a local, multiplied in its own statement: `s32 v; v = t[i]; v = v * 0x60U;` (UnkStruct_021821b4::func_ov088_0217eee8).
+- A byte address made from products and a small masked offset, the mask made before the products instead of after -> the masked
+  part indexes a typed pointer, `(u32 *) (p + big) + (y & 7)`; a loop index numbered after the locals used inside the loop is
+  declared after them at the top (UnkStruct_020ee494::func_v18).
+- A global read several times and the global plus one, both kept in registers numbered after the locals -> the global and the
+  sum written out at each use, no locals for them; `(a + b - c) & m` as two statements gives `and r6, r6, m`; a sum whose last
+  operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`) (func_0200ace4).
+- A member tested earlier is loaded again through a pointer kept in a register (`ldrsh r1, [r8]`) although nothing was stored
+  in between, and the pointer is made inside the loop -> the later reads go through an inline that takes a `volatile` pointer;
+  two values loaded before a `+=` that follows in the source -> both in locals declared before it (UnkStruct_0211baac::func_v23).
+- Three members read, then three sums, then three stores, not `add, str` pairs -> the stores go to the global itself
+  (`data_x.a = v;`), not through a pointer to it; a member read again right after it was compared -> a `volatile` read
+  (func_0206ebdc). A parameter's array address made at entry before the other constants -> a local for it declared before them.
+- A fixed memory address that is loaded into a saved register before a call and dereferenced only after it -> a variable placed at
+  the address (`extern T data_x : 0x027ffe40;`) and a local `T *v = (T *) (u32) &data_x;`; a plain constant pointer is loaded
+  again after the call (func_0206a820).
+- Constants for stores to a global's members, each stored before the next constant is made, with the stores kept in source
+  order -> two of the members are written through a `volatile` type (func_0206e084).
+- Three members stored twice into a new object and the vtable word stored only after them -> the object is built by a constructor
+  whose base class constructor copies the members (`: Base(*a) {}`), followed by `v = v;` (UnkStruct_02133a9c::func_v49).
+- A conditional store placed late, after values made for the code that follows, and the next bit test after a spill -> the zero
+  locals used further down are set after the `if` of the store, not before it (UnkStruct_020a6c28::func_01fff290).
+- Two absolute differences of table entries loaded together -> the four entries read into locals first, then the two differences
+  with their own `if (a < 0)`; registers handed down in the wrong order to values living through a loop -> the order of their
+  declarations (the one with the lowest register last); a counter and its limit swapped in one of two similar loops -> that loop's
+  limit in its own variable (UnkStruct_0218ba40::func_ov109_02189c28).
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.

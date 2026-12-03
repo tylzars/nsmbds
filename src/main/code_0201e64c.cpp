@@ -171,28 +171,25 @@ BOOL func_0201ee60(UnkStruct_02039208 *a, Unk0201f184 *b) {
     return y < t + 0x80000 + (b->mUnk_06 << 12);
 }
 
-// non-matching: push {r4, r5, lr} with sub sp, sp, #4 at entry and add sp, sp, #4 before each pop, not push {r4, r5, r6, lr} with sub sp, sp, #16; the first loads are `ldrh r4, [r0, #4]` and `ldrh r3, [r0]`, not `ldrh r3, [r1, #4]` and `ldrh ip, [r1]`; 47 words differ
-static inline s16 func_0201ed98_inline(s16 v) {
-    if (v < 0) {
-        v = -v;
-    }
-    return v;
-}
 BOOL func_0201ed98(Unk0201ed98A *a, Unk0201ed98A *b) {
     Unk0201ed98B p;
+    Unk0201ed98B q;
+    Unk0201ed98B r;
+    Unk0201ed98B d;
     p.x = a->mUnk_00 + ((u32) a->mUnk_04 >> 1);
     p.y = a->mUnk_02 + ((u32) a->mUnk_06 >> 1);
-    Unk0201ed98B q;
     q.x = b->mUnk_00 + ((u32) b->mUnk_04 >> 1);
     q.y = b->mUnk_02 + ((u32) b->mUnk_06 >> 1);
-    Unk0201ed98B r;
+    d.x = p.x - q.x;
+    if (d.x < 0) {
+        d.x = -d.x;
+    }
+    d.y = p.y - q.y;
+    if (d.y < 0) {
+        d.y = -d.y;
+    }
     r.x = (a->mUnk_04 + b->mUnk_04) / 2;
     r.y = (a->mUnk_06 + b->mUnk_06) / 2;
-    Unk0201ed98B d;
-    d.x = p.x - q.x;
-    d.x = func_0201ed98_inline(d.x);
-    d.y = p.y - q.y;
-    d.y = func_0201ed98_inline(d.y);
     if (d.x - r.x < 0 && d.y - r.y < 0) {
         return 1;
     }
@@ -243,23 +240,24 @@ u32 func_0201ec30(u32 a) {
     return 1;
 }
 
-// non-matching: mov r9, #0, not mov r3, #0, at the loop start; ldrh r8, [r4] and ldrh r3, [r4, #2] with cmp r8, r6 and cmp r3, r5, not ldrh r9, [r4] and ldrh r8, [r4, #2] with cmp r9, r6 and cmp r8, r5;
-// the reset block has strb r5, [r0] before mvn r6, #0, mov r3, #2 and movcs r2, r5, not mvn r6, #0 then strb r3, [r0], mov r5, #2 and movcs r2, #0; add r5, r3, r1 with ldrb r0, [r5], not add r4, r3, r1 with ldrb r0, [r4]; size 0x2f0 vs 0x2ec
 u32 func_0201e944(s32 a, s32 b, s32 c) {
-    Unk0201e1d4C *p;
+    s32 x;
     s32 n;
-    s32 i;
+    s32 y;
+    u8 f;
+    s32 w;
+    s32 h;
     u32 d;
+    Unk0201e1d4C *p;
+    s32 i;
     a &= data_02085aa4;
     b = -b;
     p = func_0201e450();
     n = func_0201e3f0();
     for (i = 0; i < n; i++, p++) {
-        s32 x = p->mUnk_00 << 12;
-        u8 f = p->mUnk_0f;
-        s32 w;
-        s32 h;
-        s32 y = p->mUnk_02 << 12;
+        f = p->mUnk_0f;
+        x = p->mUnk_00 << 12;
+        y = p->mUnk_02 << 12;
         if (f & 0x80) {
             continue;
         }
@@ -323,7 +321,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
         if (p->mUnk_11 != 0) {
             u8 t;
             data_0208b09c = -1;
-            data_0208b084 = 0;
+            data_0208b084 = i;
             data_ov000_020cbfc0[c] = 2;
             t = p->mUnk_11 - 1;
             if (t >= 8) {
@@ -331,6 +329,7 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
             }
             data_ov000_020cbfc4[c] = t;
         } else {
+            func_0201e8c4(p);
             u8 *q = &data_0208b098[c];
             *q &= ~6;
             data_02089508[c] = (d = func_02013b98(func_02020260(c)));
@@ -351,7 +350,6 @@ u32 func_0201e944(s32 a, s32 b, s32 c) {
                     *q |= 4;
                 }
             }
-            func_0201e8c4(p);
         }
         return 1;
     }

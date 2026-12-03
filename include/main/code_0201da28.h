@@ -3,17 +3,8 @@
 #include "types.h"
 #include "code_01ffef50.h"
 #include "main/code_0200a234.h"
+#include "main/code_020030d8.h"
 #include "autoload_2/code_02043380.h"
-
-struct Unk0201e1d4A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[18];
-};
-
-struct Unk0201e1d4B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 pad_01[19];
-};
 
 struct Unk0201e1d4C {
     /* 00 */ u16 mUnk_00;
@@ -33,7 +24,7 @@ struct Unk0201e1d4C {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 pad_10;
+    /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 mUnk_13;
@@ -111,24 +102,10 @@ extern u8 data_0208b094[];
 extern u8 data_0208b098[];
 extern s32 data_0208b09c;
 extern Unk0201e1d4C *data_0208b0a0[];
+extern UnkStruct_020391e8 data_0208b0b4[];
 extern Unk0201df90 data_0208b0b8[];
 extern Unk0201df90 data_0208b0bc[];
 extern Unk0201e1d4C data_0208b0cc[];
-extern Unk0201e1d4A data_0208b0ce[];
-extern Unk0201e1d4A data_0208b0d0[];
-extern Unk0201e1d4A data_0208b0d2[];
-extern Unk0201e1d4B data_0208b0d4[];
-extern Unk0201e1d4B data_0208b0d5[];
-extern Unk0201e1d4B data_0208b0d6[];
-extern Unk0201e1d4B data_0208b0d7[];
-extern Unk0201e1d4B data_0208b0d8[];
-extern Unk0201e1d4B data_0208b0d9[];
-extern Unk0201e1d4B data_0208b0da[];
-extern Unk0201e1d4B data_0208b0db[];
-extern Unk0201e1d4B data_0208b0dc[];
-extern Unk0201e1d4B data_0208b0dd[];
-extern Unk0201e1d4B data_0208b0de[];
-extern Unk0201e1d4B data_0208b0df[];
 extern u32 data_0208b130[14];
 
 extern "C" {

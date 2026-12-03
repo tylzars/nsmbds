@@ -14,22 +14,26 @@ void *func_0205a70c(Unk0205a70c *a, u32 b) {
     return 0;
 }
 
-// non-matching: add sl, r3, r8 and add r4, r3, r7, not add r4, r3, r8 and add r8, r3, r7 (ldrh r3, [r4, r0] and mov r2, sl, not ldrh r3, [r8, r0] and mov r2, r4);
-// and r8, r1, r0 and mul r1, r8, r1 throughout, not and sl, r1, r0 and mul r1, sl, r1; and r7, r0, #255 @ 0xff, not orr r7, r0, #0; 21 words differ
 void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
-    u32 i = b >> 12;
-    u32 n = d->mUnk_04 - 1;
-    u8 *p5 = (u8 *) d + d->mUnk_0c;
-    u16 *p8;
-    u32 fl = c->mUnk_00;
+    u32 i;
+    u32 n;
+    u8 *p5;
+    u8 *p4;
+    u32 fl;
     u32 j;
     u32 lim;
-    u8 *p4 = (u8 *) d + d->mUnk_10;
-    s32 w;
     s32 f;
+    s32 w;
+    u16 *p8;
     s32 u[9];
     s32 v[9];
     u32 t;
+
+    i = b >> 12;
+    n = d->mUnk_04 - 1;
+    p5 = (u8 *) d + d->mUnk_0c;
+    fl = c->mUnk_00;
+    p4 = (u8 *) d + d->mUnk_10;
     p8 = (u16 *) ((u8 *) d + c->mUnk_04);
     if (i == n) {
         if (fl & 0xc0000000) {

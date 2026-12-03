@@ -225,9 +225,6 @@ void UnkStruct_0213ec04::func_v42() {
     func_ov023_0213c8f8();
 }
 
-// non-matching: the second loop has i in r7, e in r6 and d in r8, not r5, r7 and r6; addge, strge and strge at +0x168
-// are predicated, not a bge to +0x194; the third loop has mov r6, #1 and sub r4, r8, r1, not mov r7, #1 and sub r4, r6,
-// r1; size 0x230 vs 0x234
 void UnkStruct_0213ec04::func_ov023_0213c8f8() {
     if (mUnk_ffb == 0) {
         mUnk_2bd = mUnk_3ee;
@@ -254,14 +251,12 @@ void UnkStruct_0213ec04::func_ov023_0213c8f8() {
         }
     }
     mUnk_cc.x = data_ov023_0213eb14[b - 1][mUnk_2bd];
-    s32 g;
-    g = 0;
+    b = 0;
     for (i = 0; i < mUnk_ff9; i++) {
-        u32 e = 1 << i;
-        if (!(mUnk_ff0 & e)) {
-            g++;
+        if (!(mUnk_ff0 & (1 << i))) {
+            b++;
             if (i < mUnk_ffb) {
-                if (!(mUnk_ff4 & e)) {
+                if (!(mUnk_ff4 & (1 << i))) {
                     mUnk_ffc[i].mUnk_04 = 0;
                     mUnk_ffc[i].mUnk_08 = ((a - 1 - i) << 10) + 0x3400;
                 }
@@ -269,14 +264,14 @@ void UnkStruct_0213ec04::func_ov023_0213c8f8() {
                 mUnk_ffc[i].mUnk_04 = 0;
                 mUnk_ffc[i].mUnk_08 = 0;
             }
-            mUnk_ff4 |= (u16) e;
+            mUnk_ff4 |= (u16) (1 << i);
         }
     }
     f = 0;
     for (s32 i = 0; i < mUnk_ff9; i++) {
         if (!(mUnk_ff0 & (1 << i))) {
             f++;
-            mUnk_1068[i] = mUnk_5c.y + ((g - f) << 16);
+            mUnk_1068[i] = mUnk_5c.y + ((b - f) << 16);
         }
     }
 }

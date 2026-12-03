@@ -4,9 +4,10 @@
 
 
 
-// non-matching: size, frame: v8 in r7, v10 in r6 vs r6, r7; v1[v8] in fp vs [sp, #12], no ldr r1, [sp, #12] before ldr
-// r3, [r1, #100] and strb [fp, #1984] vs ldr r0, [sp, #12]; strb [r0, #1984]; ldr r2, [r9, #1064] before ldr r1, [r4,
-// #1920] vs ldr r2, [r4, #1920] before ldr r1, [r9, #1064]; size 0x5b4 vs 0x5b8
+static inline s32 func_v20_inline(s32 a, s32 b) {
+    return ((s64) a * b + 0x800) >> 12;
+}
+
 BOOL UnkStruct_0218972c::func_v20() {
     UnkStruct_020986e0 *v1[2];
     s32 v2 = 0;
@@ -25,18 +26,19 @@ BOOL UnkStruct_0218972c::func_v20() {
     }
     if (v2 == 2) {
         if (v1[0]->mUnk_5c.x > v1[1]->mUnk_5c.x) {
-            UnkStruct_020986e0 *v6 = v1[0];
+            UnkStruct_020986e0 *vT = v1[0];
             v1[0] = v1[1];
-            v1[1] = v6;
+            v1[1] = vT;
         }
     }
-    s32 v8 = 0;
     u32 v7 = 0;
+    u8 v10;
+    s32 v8 = 0;
     if (v2 > 0) {
         v4 = FALSE;
         for (; v8 < v2; v8++) {
             s32 v19 = v8 + 1;
-            u8 v10 = v1[v8]->mUnk_11e;
+            v10 = v1[v8]->mUnk_11e;
             u8 v11 = 1 << v10;
             mUnk_77c[v19].mUnk_04 = v1[v8]->mUnk_5c.x - mUnk_5c.x;
             v7 |= v11;
@@ -44,7 +46,7 @@ BOOL UnkStruct_0218972c::func_v20() {
                 (&mUnk_5cc)[v10].mUnk_00 =
                     v1[v8]->mUnk_5c.y -
                     (mUnk_5c.y +
-                     func_01ffc9c0((s32) ((s64) mUnk_3f4.mUnk_2c.mUnk_08 * mUnk_77c[v19].mUnk_04 + 0x800 >> 12),
+                     func_01ffc9c0(func_v20_inline(mUnk_77c[v19].mUnk_04, mUnk_3f4.mUnk_2c.mUnk_08),
                                    mUnk_3f4.mUnk_2c.mUnk_04));
             }
             s32 v12 = mUnk_77c[v19].mUnk_04;

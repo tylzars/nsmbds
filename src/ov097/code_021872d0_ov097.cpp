@@ -16,9 +16,6 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
-// non-matching: size, frame: add fp, sl, #464 after the ldr r1 pool load vs before mov r5, #0; v6 in r9 vs r7, v7 in r8
-// vs r6, the data_ov097_02188968 pointer in r6 vs r4, 0 and 1 constants in r4 and r5 vs r8 and r9; mov fp, #12288 vs
-// str to [sp, #20] and ldr r1, [sp, #20] in the loop; sub sp, sp, #36 vs #44; size 0x294 vs 0x2c8
 void UnkStruct_02188984::func_ov097_021872d0() {
     Unk021872d0A *v1 = (Unk021872d0A *) mUnk_430.mUnk_0c[1];
     if (v1 != 0) {
@@ -31,9 +28,10 @@ void UnkStruct_02188984::func_ov097_021872d0() {
                     if ((u32) v4 < 2) {
                         s32 v5 = v1->mUnk_18->mUnk_04;
                         if (mUnk_49c[0].func_ov097_0218629c(v5 + 0x3000 - mUnk_5c.x, v4)) {
+                            UnkStruct_020a6c28 *v18 = (UnkStruct_020a6c28 *) this;
+                            v18 = (UnkStruct_020a6c28 *) ((u8 *) v18 + 0x1d0);
                             mUnk_3f4[1] = v5 + 0x3000 - mUnk_5c.x;
-                            ((UnkStruct_020a6c28 *) &mUnk_1d0)
-                                ->func_ov000_020ab010((s32) this, 0, (Unk020abcfcB *) mUnk_3f4, 0, 0);
+                            v18->func_ov000_020ab010((s32) this, 0, (Unk020abcfcB *) mUnk_3f4, 0, 0);
                             mUnk_1d0.mUnk_8e = v4;
                             mUnk_11e = v4;
                         }
@@ -53,34 +51,39 @@ void UnkStruct_02188984::func_ov097_021872d0() {
             UnkStruct_0218629c *v8 = mUnk_49c;
             UnkStruct_0218629c *v9 = (UnkStruct_0218629c *) mUnk_4b4;
             do {
-                if (!(v8->mUnk_00 == data_ov097_02188968)) {
+                BOOL v15 = v8->mUnk_00 != data_ov097_02188968;
+                BOOL v16 = v15 == 0;
+                if (!v16) {
                     s32 v10 = v8->mUnk_08 + mUnk_5c.x;
                     BOOL v11 = v7->mUnk_11c == 1;
                     if (v11) {
                         s32 v12 = v7->mUnk_5c.x - v10;
                         if (v12 >= -0x10000 && v12 < 0x10000) {
                             UnkStruct_020391e8 v13;
-                            v13.mUnk_08 = 0x3000;
                             if (v12 < 0) {
                                 v13.mUnk_04 = -0xc00;
                             } else {
                                 v13.mUnk_04 = 0xc00;
                             }
+                            v13.mUnk_08 = 0x3000;
                             ((UnkStruct_021284e8 *) v7)->func_v29(&v13, 0);
                             break;
                         }
-                    } else if (v7->mUnk_11c == 2) {
-                        s32 v14 = v7->mUnk_5c.x - v10;
-                        if (v14 >= -0x10000 && v14 < 0x10000 && v7->mUnk_340 != 5 && v7->mUnk_0c != 0x42 &&
-                            v7->mUnk_3d4 == 0) {
-                            if ((v7->mUnk_2c6 & 1) != 0) {
-                                v7->mUnk_2c6 = v7->mUnk_2c6 & ~1;
+                    } else {
+                        BOOL v17 = v7->mUnk_11c == 2;
+                        if (v17) {
+                            s32 v14 = v7->mUnk_5c.x - v10;
+                            if (v14 >= -0x10000 && v14 < 0x10000 && v7->mUnk_340 != 5 && v7->mUnk_0c != 0x42 &&
+                                v7->mUnk_3d4 == 0) {
+                                if ((v7->mUnk_2c6 & 1) != 0) {
+                                    v7->mUnk_2c6 = v7->mUnk_2c6 & ~1;
+                                }
+                                v7->mUnk_3d4 = 8;
+                                v7->func_ov000_020a0b5c(v8->mUnk_14);
+                                v7->mUnk_3b4 = v7->mUnk_3b4 | 0x80;
+                                v7->mUnk_3e2 = (v14 & 0x80000000) >> 31;
+                                break;
                             }
-                            v7->mUnk_3d4 = 8;
-                            v7->func_ov000_020a0b5c(v8->mUnk_14);
-                            v7->mUnk_3b4 = v7->mUnk_3b4 | 0x80;
-                            v7->mUnk_3e2 = (u32) v14 >> 31;
-                            break;
                         }
                     }
                 }

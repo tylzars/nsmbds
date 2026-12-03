@@ -52,7 +52,6 @@ void UnkStruct_020148b4::func_020153e0(u32 *a) {
     func_0201518c(a);
 }
 
-// non-matching: in the search loop the end in r2, k0 in r5, k1 in r4, the compared words in r1 and f in r3 (add r3, r3, #8) vs the end in r4, k0 in r6, k1 in r5, the compared words in r2 and f in r4; 19 words differ
 void UnkStruct_020148b4::func_02015294(u32 *a) {
     static Unk0203c244 v2[7] = {
         {1, 0, data_0203bfdc}, {1, 1, data_0203bffc}, {1, 2, data_0203bfc4}, {1, 3, data_0203c01c},
@@ -60,11 +59,12 @@ void UnkStruct_020148b4::func_02015294(u32 *a) {
     };
     u32 k0 = a[0];
     u32 k1 = a[1];
+    Unk0203c244 *e = v2 + 7;
     Unk0203c244 *p;
-    for (p = v2; p < v2 + 7; p++) {
+    for (p = v2; p < e; p++) {
         if (p->mUnk_00 == k0 && p->mUnk_04 == k1) {
             Unk020148b4A *f = &p->mUnk_08;
-            (this->**f)();
+            (this->**f)(a);
             return;
         }
     }
@@ -157,45 +157,26 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     }
 }
 
-// non-matching: regs, sched: lsl r6, r0, #3 and lsl r3, r5, #2, not lsl lr, r0, #3 and lsl ip, r5, #2; lsl r7, r8, #2 before the bcs
-// 0xfc, not lsl r3, r8, #2 after it; mov lr, r9 and mov ip, r1 with add r0, r6, ip and mul r2, r3, r0, not mov r7, r9
-// and mov r6, r1 with add r0, lr, r6 and mul r2, r0, ip; add sl, r7, r5, not add sl, r3, r5; 14 words differ
 void UnkStruct_020148b4::func_02014ec8(Unk02014ec8A *a) {
     u32 w;
     u32 h;
     u32 v1 = mUnk_15d8->mUnk_18;
-    u32 b;
-    u32 c;
     func_02014dbc(&w, &h, a->mUnk_08);
     u8 *v2 = mUnk_15d8->mUnk_0c + a->mUnk_04 * 32;
-    u32 y = a->mUnk_02;
-    u32 v3 = y + h;
-    b = v3;
-    for (; y < b; y++) {
-        u32 x = a->mUnk_00;
-        u32 v6 = x + w;
-        u32 x4 = x * 4;
-        u32 v4 = (u32) (y * 8);
-        if (x < v6) {
-            u32 v5 = v1 * 4;
-            u32 d;
-            do {
-                u8 *q = v2;
-                u32 j;
-                for (j = 0; j < 8; j++) {
-                    u32 v7 = (v4 + j) * v5;
-                    for (d = 0; d < 4; d++) {
-                        c = mUnk_15d8->mUnk_08[(u32) v7 + (x4 + d)];
-                        *(q++) = c;
-                    }
+    u32 ye = a->mUnk_02 + h;
+    for (u32 y = a->mUnk_02; y < ye; y++) {
+        u32 v4y = y * 8;
+        u32 xe = a->mUnk_00 + w;
+        for (u32 x = a->mUnk_00; x < xe; x++, v2 += 32) {
+            s32 x4 = x * 4;
+            u8 *q = v2;
+            for (u32 j = 0; j < 8; j++) {
+                s32 v7 = (v4y + j) * (v1 * 4);
+                for (u32 d = 0; d < 4; d++) {
+                    *q++ = mUnk_15d8->mUnk_08[v7 + (x4 + d)];
                 }
-
-                x4 += 4;
-                v2 += 32;
-                x++;
-            } while (x < v6);
+            }
         }
-        v4 += 8;
     }
 }
 

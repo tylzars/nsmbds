@@ -344,20 +344,21 @@ void UnkStruct_020e1544::func_ov128_020e4640() {
     MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
 }
 
-// non-matching: order: a stays in r1 and c is copied to sl, not a copied to sl and c to r9; v1 in r9 and v2 in r8, not
-// r8 and r7; ldr r1, [r4, r2] and str r0, [r4, r2] with the shifted index in r4, not [r2, r6]; size 0x78 vs 0x7c
 void UnkStruct_020e1544::func_ov128_020e46e8(s32 a, s32 b, s32 c) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 i;
+    s32 j;
     s32 v4;
-    u32 *v5;
-    for (v1 = 0; v1 < 2; v1++) {
-        for (v2 = 0; v2 < 2; v2++) {
-            v3 = b - 1 + v1;
-            v4 = a - 1 + v2;
-            v5 = (u32 *) (G2S_GetBG2CharPtr() + (((v3 >> 3 << 5) + (v4 >> 3)) << 5));
-            v5[v3 & 7] |= c << ((v4 & 7) << 2);
+    s32 v3;
+    s32 v1 = a;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            s32 v2 = b - 1 + i;
+            a = v1 - 1 + j;
+            v4 = (v2 & 7) << 2;
+            v3 = v2 >> 3;
+            v3 <<= 5;
+            u8 *v5 = (u8 *) G2S_GetBG2CharPtr() + ((v3 + (a >> 3)) << 5);
+            *(u32 *) (v5 + v4) |= c << ((a & 7) << 2);
         }
     }
 }

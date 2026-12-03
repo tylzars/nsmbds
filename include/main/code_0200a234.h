@@ -115,7 +115,18 @@ public:
 };
 
 
-class UnkStruct_02039208 : public Vec3 {
+class Unk02039208A : public Vec3 {
+public:
+    Unk02039208A() {
+    }
+    Unk02039208A(const Vec3 &a) {
+        x = a.x;
+        y = a.y;
+        z = a.z;
+    }
+};
+
+class UnkStruct_02039208 : public Unk02039208A {
 public:
     UnkStruct_02039208();
     s32 func_ov000_0209c590(UnkStruct_02039208 *b, s32 c, BOOL d);
@@ -148,6 +159,8 @@ public:
         x = a.x;
         y = a.y;
         z = a.z;
+    }
+    UnkStruct_02039208(const Vec3 *a) : Unk02039208A(*a) {
     }
     virtual ~UnkStruct_02039208() {
     }

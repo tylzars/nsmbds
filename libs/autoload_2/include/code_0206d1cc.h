@@ -25,7 +25,7 @@ u32 func_0206d208(u32 a, u32 b, PMCallback c, void *d);
 u32 func_0206d288(u16 a, u16 *b);
 u32 func_0206d2c4(u32 a, u16 *b, PMCallback c, void *d);
 u32 PM_SendUtilityCommandAsync(u32 a, PMCallback b, void *c);
-s32 func_0206d3b0(u32 a, u32 b);
+s32 func_0206d3b0(u32 a, u16 b);
 void func_0206d468(u32 a, u32 b, s32 c);
 void func_0206d554(void);
 void func_0206d618(u32 a);

@@ -341,8 +341,6 @@ s32 UnkStruct_0213f074::func_v0() {
     return TRUE;
 }
 
-// non-matching: k is set by mov r3, #0 and j by mov r2, r3, not j by mov r2, #0 and k by mov r3, r2 before the loop; 2
-// words differ (first +0xa0)
 void UnkStruct_0213f074::func_ov025_02140004() {
     ((UnkStruct_020a6c28 *) &mUnk_1d0)
         ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov025_021414c8, (Unk020abcfcB *) data_ov025_021414bc,
@@ -366,13 +364,13 @@ void UnkStruct_0213f074::func_ov025_02140004() {
         mUnk_ae0[i].y = mUnk_5c.y;
         mUnk_ae0[i].z = mUnk_5c.z;
     }
-    s32 k = 0;
+    s32 k;
     s32 j;
     for (j = 0; j < 0x30; j++) {
         mUnk_ea0[j] = 1;
-        mUnk_de0[j] = k;
+        mUnk_de0[j] = 0;
     }
-    for (; k < 0x30; k++) {
+    for (k = 0; k < 0x30; k++) {
         mUnk_f60[k] = mUnk_9c.mUnk_08;
     }
     if (mUnk_11d != 0) {

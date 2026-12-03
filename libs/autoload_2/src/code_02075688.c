@@ -241,9 +241,6 @@ u32 func_02076b84(Unk02076718F *a) {
     return r;
 }
 
-// non-matching: the last loop tests ldr r2, [r4, #4] and uses r2 in add r2, r2, r1, not tests ldr r0, [r4, #4] and reloads ldr r2, [r4, #4] before mov r0, r7;
-// ldr r1, [sp, #76], ldr r0, [sp, #68] and mov r2, #352 before sub fp, r1, r0, not ldr r2, ldr r1, ldr r0 (pool word) and sub fp, r2, r1 before mov r2, #352;
-// final sub r0, r1, r0 and str r3, [r2, r0], not sub r1, r2, r1 and str r0, [r3, r1]; size 0x468 vs 0x46c
 s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
     s32 ok;
     s32 opened;
@@ -287,8 +284,8 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
             opened = 1;
             FS_InitFile((FSFile *)&file);
             FS_OpenFileDirect((FSFile *)&file, (FSArchive *)((void *)func_02069c50((const u8 *)&data_02085750, 3)), 0, base + 136, -1);
-            off = file.mUnk_2c - file.mUnk_24;
             a = &file;
+            off = a->mUnk_2c - a->mUnk_24;
             MI_CpuCopy8(rom, b, 352);
             b->mUnk_060 |= 0x406000;
         }
@@ -360,11 +357,16 @@ s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c) {
                 r.mUnk_08 = (u8 *) (q->mUnk_48 - b->mUnk_020);
                 r.mUnk_0c = c;
                 func_02076684(&r, 16384, 32768, 1);
-                for (; l->mUnk_04 != 0; l++) {
+                for (; ((s32 *) l)[1] != 0; l++) {
                     func_02076684(&r, l->mUnk_00, l->mUnk_00 + l->mUnk_04, 0);
                 }
-                i = (u32) AutoloadCallback - b->mUnk_028[0];
-                *(u32 *) (q->mUnk_48 + i) = 0xe12fff1e;
+                {
+                    u32 v = b->mUnk_028[0];
+                    u32 c = (u32) AutoloadCallback;
+                    u8 *z = q->mUnk_48;
+                    z += c - v;
+                    *(u32 *) z = 0xe12fff1e;
+                }
             }
         }
         if (ok != 0) {
@@ -771,8 +773,6 @@ s32 func_02075b50(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: ldrh r9, [sl, r5] and strh r9, [sl, r5] address through a pool word (ldr r9, [pc, #812]) plus index r5,
-// not add r9, r3, #7424 then ldrh sl, [r9, #78]; ldr r2, [r0] and ldrsb r5, [r3, #38], not ldr r5, [r0] and ldrsb r3, [r2, #38]; size 0x4d4 vs 0x4c8
 void func_02075688(s32 a, Unk02075688M *b) {
     s32 i;
     u8 k;
@@ -802,10 +802,10 @@ void func_02075688(s32 a, Unk02075688M *b) {
             slot = data_0209804c->mUnk_1526[id1];
             if (slot != -1) {
                 k = slot;
-                data_0209804c->mUnk_1788[k].mUnk_5c6 &= ~(1 << id);
-                data_0209804c->mUnk_1788[k].mUnk_5c8 = data_0209804c->mUnk_1788[k].mUnk_5c8 | (1 << id);
+                UNK_0209804C_E(k).mUnk_5c6 &= ~(1 << id);
+                UNK_0209804C_E(k).mUnk_5c8 |= 1 << id;
                 data_0209804c->mUnk_1526[id1] = -1;
-                data_0209804c->mUnk_1788[k].mUnk_5c4 = data_0209804c->mUnk_1788[k].mUnk_5c4 & ~(1 << id);
+                UNK_0209804C_E(k).mUnk_5c4 &= ~(1 << id);
             }
             if (data_0209804c->mUnk_1536 & (1 << b->mUnk_10)) {
                 data_0209804c->mUnk_1535--;

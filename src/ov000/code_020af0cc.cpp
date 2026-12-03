@@ -602,64 +602,64 @@ void Unk020af0cc::func_ov000_020af2dc() {
     func_ov010_020f4588(mUnk_0bbc);
 }
 
-// non-matching: sub sp, sp, #12 at entry and add sp, sp, #12 before the popls, not #20;
-// the four [r1, lsl #2] table loads are at +0x20, +0x50, +0x54 and +0x58, not +0x30, +0x34, +0x48 and +0x54 (ldr sl, [r4, r1, lsl #2]); size 0x204 vs 0x210
 void Unk020af0cc::func_ov000_020af0cc(s32 b) {
     u32 e;
-    u32 f;
     u32 g;
     u32 h;
     u32 m;
-    u32 n;
     u32 w;
     u32 v1;
-    u32 i;
     u32 j;
-    u8 *v2;
+    u32 i;
+    u32 v5;
     u8 v;
-    u8 v3;
+    u32 n;
     u32 *v4;
+    u8 *v2;
+    u8 v3;
+    u8 *p0;
 
     data_ov000_020caca8[b] = 0;
     v3 = data_0208b168[0]->mUnk_02 & 0x20;
     e = data_ov000_020cae1c[b];
-    f = data_ov000_020cad94[b];
+    n = data_ov000_020cad94[b];
     g = data_ov000_020cada4[b];
+    w = g + (e & 0xffff);
     h = data_ov000_020cad8c[b];
+    v1 = h + (n & 0xffff);
     m = (e >> 12) & ~0xf;
     if (v3) {
         if (data_02085aa8 != 0) {
             m &= mUnk_0470;
         }
     }
-    n = (f >> 12) & ~0xf;
-    w = (g + (e & 0xffff) + 0xffff) >> 16;
-    v1 = (h + (f & 0xffff) + 0xffff) >> 16;
+    n >>= 12;
+    n &= ~0xf;
+    w = (w + 0xffff) >> 16;
+    v1 = (v1 + 0xffff) >> 16;
     func_ov010_020f451c(mUnk_0bc0, 0);
+    p0 = mUnk_0bc0;
     v2 = data_ov000_020cad44;
     for (i = 0; i < v1; i++) {
-        u32 v5 = m;
+        v5 = m;
+        u32 q = ((n & 0x100) << 1) + (n & 0xf0);
 
-        v4 = (u32 *) &mUnk_0bc0[(v1 - i) * 0x70];
+        v4 = (u32 *) (p0 + (v1 - i) * 0x70);
         for (j = 0; j < w; j++) {
-            v = v2[(n & 0xf0) + ((n & 0x100) << 1) + ((v5 & 0xf0) >> 4) + (v5 & 0x100)];
+            v = (v2 + q + ((v5 & 0xf0) >> 4))[v5 & 0x100];
             if (v >= 0x5e && v <= 0x61) {
-                v = mUnk_0494[6].mUnk_02 + 0x5e;
+                v = (u8) mUnk_0494[6].mUnk_02 + 0x5e;
                 data_ov000_020caca8[b] |= 1;
             }
             if (v >= 0x5a && v <= 0x5d) {
-                v = mUnk_0494[6].mUnk_02 + 0x5a;
+                v = (u8) mUnk_0494[6].mUnk_02 + 0x5a;
                 data_ov000_020caca8[b] |= 1;
             }
             if ((u8) (v + 0x88) <= 1) {
                 data_ov000_020caca8[b] |= 2;
             }
+            *v4 = v != 0 ? (u32) &mUnk_1560[v] : 0;
             v5 += 0x10;
-            if (v != 0) {
-                *v4 = (u32) &mUnk_1560[v];
-            } else {
-                *v4 = 0;
-            }
             v4++;
         }
         n += 0x10;

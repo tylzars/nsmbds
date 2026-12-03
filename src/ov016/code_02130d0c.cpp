@@ -441,9 +441,6 @@ BOOL UnkStruct_02133a9c::func_ov016_0213198c() {
     return 1;
 }
 
-// non-matching: this in r9, not sl, with push {r4, r5, r6, r7, r8, r9, lr}, not push {r4, r5, r6, r7, r8, r9, sl, fp, lr};
-// mov r2, #6 and mov r2, #1 inside the loop, not mov r4, #1 and mov fp, #6 before it;
-// add r0, r9, #2304 recomputed in the loop, not stored by str r0, [sp]; str r1, [sp] at +0xfc, not str r1, [sp, #4]; size 0x330 vs 0x338
 BOOL UnkStruct_02133a9c::func_ov016_02131b38() {
     s8 s = mUnk_985;
     if (s == 0) {
@@ -460,49 +457,42 @@ BOOL UnkStruct_02133a9c::func_ov016_02131b38() {
         }
         mUnk_980 = ((func_0200e6f4() & 0x7fff) << 1) >> 15;
     } else if (s != -1) {
-        s32 v1 = mUnk_88c.x + 0x20000;
         u8 k = mUnk_97f;
-        u8 j = mUnk_980;
-        v1 += k << 16;
+        s32 w = mUnk_88c.x + 0x20000 + (k << 16) + (mUnk_980 << 15);
         if (mUnk_958 != 0) {
             mUnk_958--;
         } else {
-            s32 w = v1 + (j << 15);
             UnkStruct_021284e8 *p = ((UnkStruct_020986e0 *) this)->func_ov000_020a069c(0, 0);
-            UnkStruct_02039208 v;
             UnkStruct_02039208 *a = &p->mUnk_5c;
+            UnkStruct_02039208 v;
             v.x = a->x;
             v.y = a->y;
             v.z = a->z;
             s32 d = 0x20000;
-            u8 i = 0;
-            u32 v2 = 1;
-            s32 v3 = 6;
-            u8 *q = &mUnk_97f;
             if (func_ov016_02131b38_inline(p->mUnk_7ac, 3)) {
                 d = 0x40000;
             }
-            do {
+            for (u8 i = 0; i < 6; i++) {
                 if (w - d > v.x) {
                     break;
                 }
                 if (w + d < v.x) {
                     break;
                 }
-                mUnk_97f = ((func_0200e6f4() & 0x7fff) * v3) >> 15;
+                mUnk_97f = ((func_0200e6f4() & 0x7fff) * 6) >> 15;
                 if (k < 6) {
-                    *q += 6;
+                    mUnk_97f += 6;
                 }
-                if (((v2 << mUnk_97f) & mUnk_968) != 0) {
-                    (*q)++;
+                if (((1 << mUnk_97f) & mUnk_968) != 0) {
+                    mUnk_97f++;
                 }
                 k = mUnk_97f;
-                w = mUnk_88c.x + 0x20000 + (k << 16);
+                w = mUnk_88c.x + 0x20000;
+                w += k << 16;
                 if (w >= mUnk_88c.x + 0xc8000) {
                     w = mUnk_88c.x + 0xc8000;
                 }
-                i++;
-            } while (i < 6);
+            }
             mUnk_968 = 0;
             mUnk_968 |= 1 << mUnk_97f;
             mUnk_5c.x = w;

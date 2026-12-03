@@ -56,8 +56,6 @@ s32 UnkStruct_02184c9c::func_v9() {
     return TRUE;
 }
 
-// non-matching: regs: add r1, ip, r1 vs add r1, r1, ip at +0x94 (the operands of one add swapped); 1 words differ
-// (first +0x94)
 BOOL UnkStruct_02184c9c::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
@@ -67,8 +65,9 @@ BOOL UnkStruct_02184c9c::func_v20() {
     if (mUnk_08 & 0x200000) {
         s32 v2 = mUnk_6e4;
         s32 v5 = (u16) ((u16) (v1 * 2) + 0x8000) >> 4;
-        s32 v3 = v2 + MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
-        v3 = v3 + mUnk_6e8;
+        s32 v3 = MUL_FIXED12_ROUNDED(v2, data_02080304[v5 * 2 + 1]);
+        v3 += v2;
+        v3 += mUnk_6e8;
         mUnk_544.func_ov090_0217df68(v3);
         mUnk_6c8.y = mUnk_5c.y + (v3 >> 1);
         mUnk_6f0 = mUnk_6e0 + (v3 >> 1);
@@ -201,9 +200,6 @@ BOOL UnkStruct_02184c9c::func_ov090_0217f7e4() {
     return FALSE;
 }
 
-// non-matching: frame, regs, order: sub sp, sp, #4 vs sub sp, sp, #28 at entry and the add sp at exit; ldrsh sl, [r5,
-// r0] before ldrsh ip, [r5, r0] vs ldrsh ip, [r4, r0] before ldrsh sl, [r4, r0]; first smull r5, lr, r7, sl vs smull
-// r5, fp, r6, ip; 44 words differ (first +0x4)
 void UnkStruct_02184c9c::func_ov090_0217f82c(UnkStruct_020391e8 *a, s32 b) {
     UnkStruct_020030e8 *v9 = mUnk_3f4;
     s32 v2 = mUnk_6f0;
@@ -215,13 +211,23 @@ void UnkStruct_02184c9c::func_ov090_0217f82c(UnkStruct_020391e8 *a, s32 b) {
     s32 v10 = (b >> 4) * 2;
     s32 v3 = data_02080304[v10 + 1];
     s32 v4 = data_02080304[v10];
-    s32 v5 = MUL_FIXED12_ROUNDED(v1, v3) - MUL_FIXED12_ROUNDED(v2, v4);
-    s32 v6 = MUL_FIXED12_ROUNDED(v1, v4) + MUL_FIXED12_ROUNDED(v2, v3);
-    s32 v7 = MUL_FIXED12_ROUNDED(-v1, v3) - MUL_FIXED12_ROUNDED(v2, v4);
-    s32 v8 = MUL_FIXED12_ROUNDED(-v1, v4) + MUL_FIXED12_ROUNDED(v2, v3);
-    v9[1].mUnk_58 = UnkStruct_020391e8(v5 + a->mUnk_04, v6 + a->mUnk_08);
+    s32 v5 = MUL_FIXED12_ROUNDED(v1, v3);
+    s32 v11 = MUL_FIXED12_ROUNDED(v2, v4);
+    v5 -= v11;
+    s32 v6 = MUL_FIXED12_ROUNDED(v1, v4);
+    s32 v12 = MUL_FIXED12_ROUNDED(v2, v3);
+    v6 += v12;
+    s32 v13 = v5 + a->mUnk_04;
+    s32 v14 = v6 + a->mUnk_08;
+    v9[1].mUnk_58 = UnkStruct_020391e8(v13, v14);
     v9[1].mUnk_4c = b - 0x12e4;
-    v9[2].mUnk_58 = UnkStruct_020391e8(v7 + a->mUnk_04, v8 + a->mUnk_08);
+    s32 v7 = MUL_FIXED12_ROUNDED(-v1, v3);
+    v7 -= v11;
+    s32 v8 = MUL_FIXED12_ROUNDED(-v1, v4);
+    v8 += v12;
+    s32 v15 = v7 + a->mUnk_04;
+    s32 v16 = v8 + a->mUnk_08;
+    v9[2].mUnk_58 = UnkStruct_020391e8(v15, v16);
     v9[2].mUnk_4c = b + 0x12e4;
 }
 

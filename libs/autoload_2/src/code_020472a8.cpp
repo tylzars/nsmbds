@@ -370,16 +370,11 @@ void func_02047cf0(void)
   func_02064fcc((struct Unk02064dd8 *) p->mUnk_400);
 }
 
-// non-matching: zero in r7, q+0x3000 in r6, r in sl, i in r9, not zero in r6, q+0x3000 in r7, r in r9, i in sl; the i loop forms &r->mUnk_c0[off] by add
-// r1, r5, r8, not a pointer stepped by add r7, r7, #1024; size 0x148 vs 0x14c
 void func_02047d48(void *a) {
     Unk02047d48q *q = (Unk02047d48q *) data_0208b7c4->mUnk_440;
-    u32 l1 = 1;
-    u32 l2 = 2;
     s32 i;
     u32 s;
     Unk02047d48 *r;
-    u32 off;
 
     for (;;) {
         s = OS_DisableInterrupts();
@@ -395,17 +390,15 @@ void func_02047d48(void *a) {
         OS_RestoreInterrupts(s);
         if (r->mUnk_80 == 1) {
             func_0206a7e4((FSFile *)r->mUnk_38, r->mUnk_90, r->mUnk_94);
-            off = 0;
             for (i = 0; i < 2; i++) {
-                r->mUnk_a4[i] = off;
-                func_0206a2f0((FSFile *)r->mUnk_38, &r->mUnk_c0[off], 0x400);
-                off += 0x400;
+                r->mUnk_a4[i] = i * 0x400;
+                func_0206a2f0((FSFile *)r->mUnk_38, ((u8 (*)[0x400]) r->mUnk_c0)[i], 0x400);
             }
             r->mUnk_98 = 0;
-            r->mUnk_a0 = l1;
-            r->mUnk_9c = l2;
+            r->mUnk_a0 = 1;
+            r->mUnk_9c = 2;
             s = OS_DisableInterrupts();
-            func_020491b4((Unk02048890 *) q, (Unk02048890N *) r, l1);
+            func_020491b4((Unk02048890 *) q, (Unk02048890N *) r, 1);
             OS_RestoreInterrupts(s);
         } else {
             FS_CloseFile((FSFile *)r->mUnk_38);

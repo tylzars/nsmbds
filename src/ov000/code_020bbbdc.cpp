@@ -106,8 +106,8 @@ void Unk020bbbdcA::func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d) {
     mUnk_52a = 0;
     mUnk_52b = 7;
     for (g = 0; g < 3; g++) {
-        (&mUnk_500[g])[1].mUnk_00 = 0x100;
-        mUnk_500[g].mUnk_02 = 3;
+        mUnk_502[g].mUnk_02 = 0x100;
+        mUnk_502[g].mUnk_00 = 3;
     }
     if (data_ov000_020cacbc == 0x17) {
         func_ov000_020b6ecc();

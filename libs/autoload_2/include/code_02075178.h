@@ -17,6 +17,11 @@ typedef struct Unk02075178 {
     /* 30 */ u8 mUnk_30[1];
 } Unk02075178;
 
+typedef struct Unk02075178U {
+    /* 00 */ u8 mUnk_0_0 : 4;
+    /* 00 */ u8 mUnk_0_4 : 4;
+} Unk02075178U;
+
 void func_02075178(u8 *a, u32 b);
 
 #ifdef __cplusplus

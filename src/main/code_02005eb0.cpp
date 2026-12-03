@@ -330,19 +330,14 @@ void func_020061e4(void) {
     func_0200626c(b + 0x40, c, 0x160);
 }
 
-// non-matching: b in r6, e in r5 and i in r8 (stride in r7), not b in r8, e in r7, i in r6 (stride in r5);
-// after the loop data_020859f8 is reloaded with `ldr r2, [r0]` for each of the [25] and [26] calls, not loaded once into r4 and advanced
-// by `add r4, r4, #100`; 77 words differ
 void func_02005eb0(void) {
+    u16 *const b = data_020859ec;
     UnkStruct_020942b4_B *f;
     s32 g;
     UnkStruct_02005eb0 a;
     s32 c;
     u16 d;
-    u32 i;
-    u16 *b;
 
-    b = data_020859ec;
     a.mUnk_00 = 0xd000;
     a.mUnk_02 = 0xd000;
     func_020063ac(&a, b, (char *) data_02088bb4);
@@ -367,11 +362,12 @@ void func_02005eb0(void) {
     }
     u32 *const e = data_020859f8;
     if (e != NULL) {
-        for (i = 0; i < 18; i++) {
+        for (u32 i = 0; i < 18; i++) {
             func_02006370(&a, b + (i + 2) * 32 + 20, data_020398d8, data_02026258 + i * 3, e[i]);
         }
-        func_02006370(&a, b + 0x294, data_020398e4, data_020859f8[25]);
-        func_02006370(&a, b + 0x2b4, data_020398f0, data_020859f8[26]);
+        u32 *p = &data_020859f8[25];
+        func_02006370(&a, b + 0x294, data_020398e4, p[0]);
+        func_02006370(&a, b + 0x2b4, data_020398f0, p[1]);
     } else {
         func_02006370(&a, b + 0x214, data_020398fc, data_020859f0);
         func_02006370(&a, b + 0x254, data_02039908, data_020859e4);
@@ -389,10 +385,11 @@ void func_02005eb0(void) {
         func_02006370(&a, b + 0x80, data_02039938, g);
         return;
     }
+    s32 h = 0;
     f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_08;
     while (f != NULL) {
-        g = func_02064f6c((struct Unk02064dd8 *) f);
-        if (g != 0) {
+        h = func_02064f6c((struct Unk02064dd8 *) f);
+        if (h != 0) {
             break;
         }
         f = f->mUnk_68;
@@ -400,5 +397,5 @@ void func_02005eb0(void) {
     if (f == NULL) {
         return;
     }
-    func_02006370(&a, b + 0x80, data_02039944, g, f->mUnk_6c, f->mUnk_98);
+    func_02006370(&a, b + 0x80, data_02039944, h, f->mUnk_6c, f->mUnk_98);
 }

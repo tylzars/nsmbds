@@ -42,7 +42,7 @@ void UnkStruct_020e0590::func_ov008_020e0768() {
 BOOL UnkStruct_020e0590::func_ov008_020e0834(s32 a) {
     static BOOL (UnkStruct_020e0590::*v1[4])() = {
         &UnkStruct_020e0590::func_ov008_020e0760, &UnkStruct_020e0590::func_ov008_020e06f4,
-        (BOOL(UnkStruct_020e0590::*)()) & UnkStruct_020e0590::func_ov008_020e05ec,
+        &UnkStruct_020e0590::func_ov008_020e05ec,
         &UnkStruct_020e0590::func_ov008_020e0564};
     if (a < 4) {
         if ((this->*v1[a])() != 0) {

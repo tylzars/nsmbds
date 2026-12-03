@@ -13,8 +13,6 @@ static inline s32 func_02068edc_inline(FSFile *a) {
     return 0;
 }
 
-// non-matching: popeq {r4-fp, pc} and popcc {r4-fp, pc}, not popeq {r4-fp, lr} then bxeq lr and popcc {r4-fp, lr} then bxcc lr; movls r5, #1 / movls r5, #2 / movhi r5, #3 and mov r2, r5,
-// not r8 and mov r2, r8, with no mov r9, #0 before the ldr r0, [r0] there; and r1, r5, #255 @ 0xff before ldr r0, [pc, #348]; size 0x3ac vs 0x3c0
 s32 func_02068edc(FSFile *a) {
     FSArchive *arc;
     Unk02068edc e;
@@ -110,15 +108,17 @@ s32 func_02068edc(FSFile *a) {
     }
     {
         u32 n = 0;
+        u32 m;
         if (*((u32 *) arc) <= 0xff) {
-            b = 1;
+            m = 1;
         } else if (*((u32 *) arc) <= 0xff00) {
-            b = 2;
+            m = 2;
         } else {
-            b = 3;
+            m = 3;
         }
-        MI_CpuCopy8(arc, p, b);
-        MI_CpuCopy8(data_0208571c, p + (u8) (n + b), 2);
+        MI_CpuCopy8(arc, p + n, m);
+        n += m;
+        MI_CpuCopy8(data_0208571c, p + n, 2);
     }
     FSi_SeekDirDirect(&f, b);
     if (c != 0x10000) {
@@ -148,9 +148,9 @@ s32 func_02068edc(FSFile *a) {
             if (FSi_TranslateCommand(&f, 3) == 0) {
                 do {
                     if (e.mUnk_0c != 0 && e.mUnk_04 == b) {
-                        b = e.mUnk_10;
-                        MI_CpuCopy8(e.mUnk_14, p + i - b, b);
-                        i = i - b;
+                        u32 k = e.mUnk_10;
+                        MI_CpuCopy8(e.mUnk_14, p + i - k, k);
+                        i = i - k;
                         break;
                     }
                 } while (FSi_TranslateCommand(&f, 3) == 0);

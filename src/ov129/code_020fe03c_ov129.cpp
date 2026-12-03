@@ -139,34 +139,29 @@ s32 UnkStruct_020fc7e8::func_ov129_020fe618(s32 a, s32 b, s32 c) {
     return func_ov129_020fe63c(a, b, c, -1, 0);
 }
 
-// non-matching: frame, regs, order: sub sp, sp, #4 and ldr r9, [sp, #40] / ldr r8, [sp, #44] before the first
-// func_ov129_020fe72c call, not sub sp, sp, #20 and ldr r5, [sp, #56] / ldr r4, [sp, #60] after it; mov r5, #2 not mov
-// r7, #2; the loop adds use r7, r4, r6, r5, not r7, r6, r9, r8
 s32 UnkStruct_020fc7e8::func_ov129_020fe63c(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    if (!func_ov129_020fe72c(a, b)) {
+    Unk020fc7e8P p(a, b);
+    if (!func_ov129_020fe72c(p.mUnk_00, p.mUnk_04)) {
         return 0;
     }
-    a = a + d;
-    b = b + e;
-    s32 v3 = mUnk_19c[a][b];
+    Unk020fc7e8P q(d, e);
+    p += q;
+    s32 v3 = mUnk_19c[p.mUnk_00][p.mUnk_04];
     if (v3 == -1 || c == v3) {
         return 0;
     }
-    a += d;
-    b += e;
-    for (s32 i = 2;; i++) {
-        if (!func_ov129_020fe72c(a, b)) {
+    p += q;
+    for (s32 i = 2;; i++, p += q) {
+        if (!func_ov129_020fe72c(p.mUnk_00, p.mUnk_04)) {
             return 0;
         }
-        s32 v4 = mUnk_19c[a][b];
+        s32 v4 = mUnk_19c[p.mUnk_00][p.mUnk_04];
         if (v4 == -1) {
             return 0;
         }
         if (c == v4) {
             return i;
         }
-        a += d;
-        b += e;
     }
 }
 

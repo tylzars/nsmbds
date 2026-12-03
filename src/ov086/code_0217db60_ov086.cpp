@@ -100,8 +100,6 @@ void UnkStruct_0217eb74::func_ov086_0217e020() {
     } while (v1 < v2);
 }
 
-// non-matching: size: no sub sp, sp, #16 after the push and no add sp, sp, #16 before the pop vs sub sp, sp, #16 and
-// add sp, sp, #16; size 0x80 vs 0x88
 void UnkStruct_0217eb74::func_ov086_0217e054() {
     UnkStruct_020030e8 *v3;
     UnkStruct_020030e8 *v7;
@@ -112,15 +110,12 @@ void UnkStruct_0217eb74::func_ov086_0217e054() {
     v3 = mUnk_4b8;
     v7 = v3 + 3;
     do {
-        s32 v4 = ((u16) v1 >> 4) * 2;
-        s16 v6;
-        s16 v5;
-        v5 = data_02080304[v4 + 1];
-        v6 = data_02080304[v4];
-        UnkStruct_020391e8 w(v5, v6);
- w.mUnk_04 *= v2;
- w.mUnk_08 *= v2;
- v3->mUnk_58 = w;
+        s32 v4 = (u16) v1 >> 4;
+        s32 v5 = data_02080304[v4 * 2 + 1];
+        v5 *= v2;
+        s32 v6 = data_02080304[v4 * 2];
+        v6 *= v2;
+        v3->mUnk_58 = UnkStruct_020391e8(v5, v6);
         v3++;
         v1 = v1 + 0x5555;
     } while (v3 < v7);

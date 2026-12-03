@@ -270,12 +270,7 @@ void UnkStruct_0218efd4::func_ov116_0218d200() {
     }
 }
 
-// non-matching: size: the zero stores through add r1, sp, #8 and add r0, sp, #4 vs str r5, [sp, #4] and add r0, sp,
-// #20; the last stores ldrb r0, [sp, #4] with strb r0, [r1, #3280] and ldrb r0, [sp, #5] with strb r0, [r1, #3281] vs
-// add r2, sp, #20 with ldrb r3, [r2], and ldr r0, [pc, #48] with strb r2, [r0, #1]; the second-loop table pointer in r9
-// vs r2 with ldr r2, [r9] vs ldr r8, [r2]; size 0x288 vs 0x290
 void UnkStruct_0218efd4::func_ov116_0218d298() {
-    s32 v2[4] = {0, 0, 0, 0};
     u8 v1[2] = {0, 0};
     s32 v3 = 0;
     do {
@@ -286,37 +281,38 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
             }
             s32 v6 = v5->mUnk_7ac;
             u32 v7 = v5->mUnk_778 & 0x800000;
-            if ((v6 == 4 ? 1 : v2[0]) != 0 && v7 == 0) {
+            if ((v6 == 4 ? 1 : 0) != 0 && v7 == 0) {
                 v5->mUnk_784 |= 0x10;
                 continue;
             }
-            if ((u32) v5->mUnk_11e >= 2) {
+            s32 v15 = v5->mUnk_11e;
+            if ((u32) v15 >= 2) {
                 continue;
             }
-            v1[v5->mUnk_11e] = 1;
-            if (mUnk_1cd0[v5->mUnk_11e] == 0) {
+            v1[v15] = 1;
+            if (mUnk_1cd0[v15] == 0) {
                 v5->func_ov011_0212bf00();
             }
             s32 v8 = v5->mUnk_7ac;
-            s32 *v14;
-            s32 *v13;
-            s32 v12;
-            s32 v11;
-            s32 v10 = v3;
             s32 v9 = v3;
-            if ((v8 == 3 ? 1 : v2[1]) != 0) {
+            s32 v11;
+            s32 *v13;
+            s32 v10 = v3;
+            s32 v12;
+            s32 *v14;
+            if ((v8 == 3 ? 1 : 0) != 0) {
                 v9 -= 2;
                 v10 -= 1;
                 v13 = data_ov116_0218ef54;
                 v11 = v9 + 7;
                 v14 = data_ov116_0218ef70;
                 v12 = v10 + 7;
-            } else if ((v8 == 4 ? 1 : v2[2]) != 0) {
+            } else if ((v8 == 4 ? 1 : 0) != 0) {
                 v11 = v3 + 2;
                 v13 = data_ov116_0218ef2c;
                 v14 = data_ov116_0218ef14;
                 v12 = v11;
-            } else if ((v8 == 0 ? 1 : v2[3]) != 0) {
+            } else if ((v8 == 0 ? 1 : 0) != 0) {
                 v9 -= 1;
                 v13 = data_ov116_0218ef34;
                 v14 = data_ov116_0218ef1c;
@@ -329,7 +325,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
                 v14 = data_ov116_0218ef24;
                 v12 = v3 + 2;
             }
-            for (; v9 < v11; v9++, v13++) {
+            for (; v9 < v11; v13++, v9++) {
                 if (v9 > 2 && v9 < mUnk_1ce4 - 1) {
                     s32 v15 = *v13;
                     mUnk_1bc0[v9] = v15;
@@ -338,7 +334,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
                     }
                 }
             }
-            for (; v10 < v12; v10++, v14++) {
+            for (; v10 < v12; v14++, v10++) {
                 if (v10 > 2 && v10 < mUnk_1ce4 - 1) {
                     s32 v15 = *v14;
                     mUnk_1c48[v10] = v15;
@@ -350,8 +346,12 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
         }
         v3++;
     } while (v3 < mUnk_1ce4 + 1);
-    mUnk_1cd0[0] = v1[0];
-    mUnk_1cd0[1] = v1[1];
+    u8 *v19 = mUnk_1cd0;
+    volatile u8 *v16 = (u8 *) (void *) v1;
+    u8 v17 = v16[0];
+    u8 v18 = v16[1];
+    v19[0] = v17;
+    v19[1] = v18;
 }
 
 void UnkStruct_0218efd4::func_ov116_0218d528() {

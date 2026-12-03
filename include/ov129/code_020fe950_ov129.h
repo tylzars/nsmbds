@@ -29,6 +29,20 @@ public:
     /* 2c */ UnkStruct_02125ae8D mUnk_2c;
 };
 
+struct Unk020fc7e8P {
+    Unk020fc7e8P(s32 a, s32 b) : mUnk_00(a), mUnk_04(b) {}
+    ~Unk020fc7e8P() {}
+    s32 inlineGet00() const { return mUnk_00; }
+    s32 inlineGet04() const { return mUnk_04; }
+    void operator+=(const Unk020fc7e8P &a) {
+        mUnk_00 += a.inlineGet00();
+        mUnk_04 += a.inlineGet04();
+    }
+
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
 class UnkStruct_020fc7e8 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020fc7e8() {

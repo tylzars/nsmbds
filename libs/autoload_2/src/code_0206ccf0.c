@@ -16,23 +16,24 @@ extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);
 extern void func_01ffa6ac(void);
 extern u32 func_0206d05c(u32 a, u32 b);
-extern s32 func_0206d3b0(u32 a, u32 b);
+extern s32 func_0206d3b0(u32 a, u16 b);
 
-// non-matching: sub sp, sp, #20 and pop {r4-fp, pc}, not sub sp, sp, #28 and pop {r4-fp, lr}; a, b, c in r5, r4, r7 with the mov r6, #0 flag and ldrh sl, [r1],
-// not a, b, c in sl, r9, fp with mov r8, #0 and ldrh r4, [r1]; the stack slots at sp+4 to sp+16 are four lower than sp+8 to sp+20;
-// cmp r1, r0 after ldr r0, [sp, #16], not cmp r0, r1; size 0x23c vs 0x240
+static inline u32 func_0206ccf0_inline(void) {
+    return SYSTEM_WORK->mVblankCount;
+}
+
 void func_0206ccf0(u32 a, u32 b, u32 c) {
     u32 irq;
     u32 mask;
     u32 lcd;
     u32 top;
     u32 bottom;
-    u16 ime;
+    u32 h = 0;
     u32 d;
     u32 e;
     volatile u32 f;
     u32 g;
-    u32 h = 0;
+    u16 ime;
 
     PMi_ExecuteList(data_020961dc);
     ime = reg_OS_IME;
@@ -59,20 +60,20 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
     PM_GetBackLight(&top, &bottom);
     func_0206d05c(2, 0);
     f = SYSTEM_WORK->mVblankCount;
-    while (SYSTEM_WORK->mVblankCount == f) {
+    while (f == func_0206ccf0_inline()) {
     }
     f = SYSTEM_WORK->mVblankCount;
     reg_GX_DISPCNT &= ~0x30000;
     reg_GXS_DB_DISPCNT &= ~0x10000;
-    while (SYSTEM_WORK->mVblankCount == f) {
+    while (f == func_0206ccf0_inline()) {
     }
     f = SYSTEM_WORK->mVblankCount;
-    while (SYSTEM_WORK->mVblankCount == f) {
+    while (f == func_0206ccf0_inline()) {
     }
     g = (u16) (a | (top << 5) | (bottom << 6));
-    b = (b | c);
-    do {
-    } while (func_0206d3b0(g, b) != 0);
+    b = b | c;
+    while (func_0206d3b0(g, b) != 0) {
+    }
     func_01ffa6ac();
     OS_SpinWait(0x332340);
     if (a & 8) {

@@ -353,8 +353,6 @@ BOOL UnkStruct_021388a8::func_ov013_021343c8() {
     return 1;
 }
 
-// non-matching: the i loop is one straight-line body with no add r7, r7, #1, cmp r7, #1 and bcc, not a loop ending at bcc 0x260;
-// this in r8, not r4; size 0x350 vs 0x374
 BOOL UnkStruct_021388a8::func_ov013_02134054() {
     s8 s = mUnk_a60;
     if (s == 0) {
@@ -391,17 +389,22 @@ BOOL UnkStruct_021388a8::func_ov013_02134054() {
         func_ov013_0212fce8(a1, mUnk_d04, 1);
         func_ov013_0212fce8(a2, mUnk_d08, 7);
         UnkStruct_02039208 v;
-        for (u32 i = 0; i < 1; i++) {
-            v.x = a1[i].x;
-            v.y = a1[i].y;
+        s32 i;
+        UnkStruct_02039208 *s1 = a1;
+        for (i = 0; i < sizeof(a1) / sizeof(a1[0]); i++) {
+            v.x = (*s1).x;
+            v.y = (*s1).y;
             v.z = 0x270000;
             mUnk_8c0[i].func_ov013_0212fc14(&v);
+            s1++;
         }
-        for (u32 j = 0; j < 7; j++) {
-            v.x = a2[j].x;
-            v.y = a2[j].y;
+        UnkStruct_02039208 *cursor = a2;
+        for (s32 j = 0; j < sizeof(a2) / sizeof(a2[0]); j++) {
+            v.x = (*cursor).x;
+            v.y = (*cursor).y;
             v.z = 0x270000;
             mUnk_8c0[j + 1].func_ov013_0212fc14(&v);
+            cursor++;
         }
         if (mUnk_ad8 != 0) {
             mUnk_ad8--;

@@ -105,7 +105,6 @@ u8 func_0207fac4(Unk0207f730 *a) {
     return a->mUnk_00.mUnk_08 != 0 ? *a->mUnk_00.mUnk_08 & 0x1f : 0;
 }
 
-// non-matching: ldrb r1, [r2] with ands r0, r1, #128, not ldrb r0, [r2] with ands r1, r0, #128; beq 0x10 then b 0x330, not bne 0x330 then b 0x10; ldr r2, [r6, #8] kept in r2 for add r0, r2, #1, not reloaded with ldr r0, [r6, #8] before mov r1, r5; size 0x390 vs 0x394
 static inline u8 func_0207f730_inline(Unk0207f730 *a) {
     return *a->mUnk_00.mUnk_08 & 0x1f;
 }
@@ -120,116 +119,116 @@ u8 func_0207f730(Unk0207f730 *a) {
     c = &a->mUnk_18;
     for (;;) {
         p = a->mUnk_00.mUnk_08;
-        if (p != 0 && (*p & 0x80) == 0) {
-            break;
-        }
+        if (p == 0 || (*p & 0x80) != 0) {
         func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
         if (a->mUnk_00.mUnk_04 == 0) {
             func_0207fee0();
         }
         func_0207e614(c, &a->mUnk_00);
-        if (a->mUnk_00.mUnk_08 != 0) {
-            goto D;
+        if (a->mUnk_00.mUnk_08 == 0) {
+            continue;
         }
+        break;
+        }
+        switch (((Unk0207f730C *) p)->mUnk_00 & 0x1f) {
+        case 2:
+            q = func_0207e880(p + 1, &s[0]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 3:
+            q = func_0207e880(p + 1, &s[1]);
+            q = func_0207e880(q, &s[2]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 4:
+            q = func_0207e880(p + 1, &s[3]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 5:
+            q = func_0207e880(p + 1, &s[4]);
+            q = func_0207e7e8(q, &s[5]);
+            q = func_0207e7e8(q, &s[6]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 6:
+            q = func_0207e880(p + 1, &s[7]);
+            q = func_0207e880(q, &s[8]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 7:
+            q = func_0207e880(p + 1, &s[9]);
+            q = func_0207e880(q, &s[10]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 8:
+            q = func_0207e880(p + 1, &s[11]);
+            q = func_0207e880(q, &s[12]);
+            q = func_0207e880(q, &s[13]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 9:
+            q = func_0207e880(p + 1, &s[14]);
+            q = func_0207e880(q, &s[15]);
+            q = func_0207e7e8(q, &s[16]);
+            q = func_0207e7e8(q, &s[17]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 10:
+            q = func_0207e880(p + 1, &s[18]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 11:
+            q = func_0207e880(p + 1, &s[19]);
+            q = func_0207e880(q, &s[20]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 12:
+            q = func_0207e7e8(p + 5, &s[21]);
+            q = func_0207e880(q, &s[22]);
+            a->mUnk_00.mUnk_08 = q;
+            break;
+        case 13:
+            q = func_0207e880(p + 1, &s[23]);
+            a->mUnk_00.mUnk_08 = q;
+            break;
+        case 15:
+            q = func_0207e7e8(p + 1, &s[24]);
+            q = func_0207e7e8(q, &s[25]);
+            q = func_0207e880(q, &s[26]);
+            a->mUnk_00.mUnk_08 = q + s[24] * 4;
+            break;
+        case 16:
+            q = func_0207e880(p + 1, &s[27]);
+            q = func_0207e880(q, &s[28]);
+            s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
+            q = func_0207e880(q + 4, &s[29]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 17:
+            q = func_0207e880(p + 1, &s[31]);
+            q = func_0207e880(q, &s[33]);
+            q = func_0207e880(q + 1, &s[32]);
+            q = func_0207e880(q, &s[34]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 18:
+            q = func_0207e880(p + 1, &s[35]);
+            q = func_0207e880(q + 1, &s[36]);
+            q = func_0207e7e8(q, &s[37]);
+            a->mUnk_00.mUnk_08 = q + 4;
+            break;
+        case 19:
+            q = func_0207e880(p + 1, &s[38]);
+            a->mUnk_00.mUnk_08 = q;
+            break;
+        default:
+            func_0207fee0();
+            break;
+        }
+        break;
     }
-    switch (*p & 0x1f) {
-    case 2:
-        q = func_0207e880(p + 1, &s[0]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 3:
-        q = func_0207e880(p + 1, &s[1]);
-        q = func_0207e880(q, &s[2]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 4:
-        q = func_0207e880(p + 1, &s[3]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 5:
-        q = func_0207e880(p + 1, &s[4]);
-        q = func_0207e7e8(q, &s[5]);
-        q = func_0207e7e8(q, &s[6]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 6:
-        q = func_0207e880(p + 1, &s[7]);
-        q = func_0207e880(q, &s[8]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 7:
-        q = func_0207e880(p + 1, &s[9]);
-        q = func_0207e880(q, &s[10]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 8:
-        q = func_0207e880(p + 1, &s[11]);
-        q = func_0207e880(q, &s[12]);
-        q = func_0207e880(q, &s[13]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 9:
-        q = func_0207e880(p + 1, &s[14]);
-        q = func_0207e880(q, &s[15]);
-        q = func_0207e7e8(q, &s[16]);
-        q = func_0207e7e8(q, &s[17]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 10:
-        q = func_0207e880(p + 1, &s[18]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 11:
-        q = func_0207e880(p + 1, &s[19]);
-        q = func_0207e880(q, &s[20]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 12:
-        q = func_0207e7e8(p + 5, &s[21]);
-        q = func_0207e880(q, &s[22]);
-        a->mUnk_00.mUnk_08 = q;
-        break;
-    case 13:
-        q = func_0207e880(p + 1, &s[23]);
-        a->mUnk_00.mUnk_08 = q;
-        break;
-    case 15:
-        q = func_0207e7e8(p + 1, &s[24]);
-        q = func_0207e7e8(q, &s[25]);
-        q = func_0207e880(q, &s[26]);
-        a->mUnk_00.mUnk_08 = q + s[24] * 4;
-        break;
-    case 16:
-        q = func_0207e880(p + 1, &s[27]);
-        q = func_0207e880(q, &s[28]);
-        s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
-        q = func_0207e880(q + 4, &s[29]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 17:
-        q = func_0207e880(p + 1, &s[31]);
-        q = func_0207e880(q, &s[33]);
-        q = func_0207e880(q + 1, &s[32]);
-        q = func_0207e880(q, &s[34]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 18:
-        q = func_0207e880(p + 1, &s[35]);
-        q = func_0207e880(q + 1, &s[36]);
-        q = func_0207e7e8(q, &s[37]);
-        a->mUnk_00.mUnk_08 = q + 4;
-        break;
-    case 19:
-        q = func_0207e880(p + 1, &s[38]);
-        a->mUnk_00.mUnk_08 = q;
-        break;
-    default:
-        func_0207fee0();
-        break;
-    }
-D:
     while ((t = func_0207f730_inline(a)) == 1) {
-        func_0207e880(a->mUnk_00.mUnk_08 + 1, &s[39]);
+        func_0207e880(*(u8 *volatile *) &a->mUnk_00.mUnk_08 + 1, &s[39]);
         a->mUnk_00.mUnk_08 += s[39];
     }
     return t;

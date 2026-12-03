@@ -183,19 +183,21 @@ void UnkStruct_020f0ae8::func_ov129_020f3728(s32 a) {
     }
 }
 
-// non-matching: size: c in sl, not r9; e in r8, not r5; j in r9 loaded from `ldr r9, [sp, #8]`, not r7 from `ldr r7,
-// [sp, #4]`; `mov r0, #0` after `sub r0, r2, #1`, and no `mov sl, r1` at entry; size 0xd8 vs 0xdc
 void UnkStruct_020f0ae8::func_ov129_020f3848(s32 a, s32 b, s32 c, s32 d) {
+    s32 v8;
     s32 i;
     s32 j;
+    s32 v4;
+    s32 v3;
+    s32 v1 = a;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            s32 e = a - 1;
-            s32 v1 = b - 1 + i;
-            s32 v3 = (v1 & 7) << 2;
-            s32 v4 = (v1 >> 3) << 5;
-            s32 v2 = e + j;
-            s32 v8 = v2 >> 3;
+            s32 v2 = b - 1 + i;
+            a = v1 - 1 + j;
+            v8 = a >> 3;
+            v3 = v2 >> 3;
+            v3 <<= 5;
+            v4 = (v2 & 7) << 2;
             u32 v5;
             if (data_020887f0 & 1) {
                 if (d) {
@@ -210,8 +212,8 @@ void UnkStruct_020f0ae8::func_ov129_020f3848(s32 a, s32 b, s32 c, s32 d) {
                     v5 = G2_GetBG2CharPtr();
                 }
             }
-            u8 *v6 = (u8 *) v5 + ((v8 + v4) << 5);
-            *(u32 *) (v6 + v3) |= c << ((v2 & 7) << 2);
+            u8 *v6 = (u8 *) v5 + ((v8 + v3) << 5);
+            *(u32 *) (v6 + v4) |= c << ((a & 7) << 2);
         }
     }
 }

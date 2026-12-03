@@ -401,8 +401,6 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9634() {
     return 1;
 }
 
-// non-matching: ldr r1, [r4, #96] and str r1, [sp, #4], not ldr r2 and str r2; add r0, r0, #4 before that str and
-// add r1, r4, #140 after ldr r2, [r4, #100], not the two swapped; 4 words differ (first +0x90)
 BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
     s8 v1 = mUnk_4e4;
     if (v1 == 0) {
@@ -416,8 +414,9 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d9890() {
             s32 v2 = data_02085a7c;
             if (data_ov000_020cace0[v2] == 2) {
                 if (data_ov000_020cae0c[v2] >= mUnk_5c.y) {
-                    UnkStruct_02039208 *v5 = &mUnk_8c;
                     UnkStruct_02039208 v3(mUnk_5c);
+                    UnkStruct_02039208 *v5 = (UnkStruct_02039208 *) this;
+                    v5 = (UnkStruct_02039208 *) ((u8 *) v5 + 0x8c);
                     UnkStruct_02039208 *v4 = &v3;
                     VEC_Add((Vec3 *) ((u8 *) v4 + 4), (Vec3 *) ((u8 *) v5 + 4), (Vec3 *) ((u8 *) v4 + 4));
                     v3.y += 0x8000;

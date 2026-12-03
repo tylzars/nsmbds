@@ -3,6 +3,11 @@
 #include "types.h"
 #include "code_0204f4e0.h"
 
+typedef enum {
+    UNK_02050AA4_0,
+    UNK_02050AA4_7 = 7
+} Unk02050aa4A;
+
 #ifdef __cplusplus
 extern "C" {
 #endif

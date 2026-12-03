@@ -7,22 +7,14 @@ extern s32 data_0208fe88;
 
 extern void MTX_RotAxis43(MtxFx43 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
 
-// non-matching: d in r7 and e in r6, not d in r6 and e in r7; add ip, r8, #56 and add fp, r6, #56 used by ldm/stm,
-// not add r0, r7, #56 kept by str r0, [sp, #12] and reloaded by ldr r3, [sp, #12] for stm r3, {r0, r1, r2};
-// stack slots [sp, #12] to [sp, #28], not [sp, #16] to [sp, #32]; size 0x30c vs 0x314
 void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
-    Unk020536b0Info *d;
     ParticleInstance *e;
-    Vec3 *q;
+    Unk020536b0Info *d;
     s32 f;
     s32 g;
     s32 h;
     s32 i;
-    s32 k;
-    s32 m;
-    s32 n;
-    s32 o;
-    s32 p;
+    s32 v;
 
     d = b->mUnk_20->mUnk_14;
     g = d->mUnk_08 << 12;
@@ -32,28 +24,26 @@ void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
     if (h <= 0) {
         return;
     }
-    m = 0;
-    n = 0;
-    o = 0;
-    p = 0;
-    k = 0x1000;
     do {
         e = SPLList_PopFront(c);
         if (e == 0) {
             return;
         }
         SPLList_PushFront(&b->mUnk_14, e);
-        q = &e->mEmitterPosition;
         e->mOffset = a->mOffset;
+        v = MUL_FIXED12_ROUNDED(a->mVelocity.x, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.x = MUL_FIXED12_ROUNDED(a->mVelocity.x, f) + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        e->mVelocity.x = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        v = MUL_FIXED12_ROUNDED(a->mVelocity.y, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.y = MUL_FIXED12_ROUNDED(a->mVelocity.y, f) + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        e->mVelocity.y = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        v = MUL_FIXED12_ROUNDED(a->mVelocity.z, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.z = MUL_FIXED12_ROUNDED(a->mVelocity.z, f) + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        *q = a->mEmitterPosition;
-        e->mSize = (((a->mSize * a->mScale) >> 12) * (d->mUnk_09 + 1)) >> 6;
-        e->mScale = k;
+        e->mVelocity.z = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        e->mEmitterPosition = a->mEmitterPosition;
+        v = (a->mSize * a->mScale) >> 12;
+        e->mSize = (v * (d->mUnk_09 + 1)) >> 6;
+        e->mScale = 0x1000;
         if (d->mUnk_00_6 != 0) {
             e->mColor = d->mUnk_0a;
         } else {
@@ -63,12 +53,12 @@ void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
         e->mAnimAlpha = 31;
         switch (d->mUnk_00_3) {
         case 0:
-            e->mAngle = n;
-            e->mAngleSpeed = n;
+            e->mAngle = 0;
+            e->mAngleSpeed = 0;
             break;
         case 1:
             e->mAngle = a->mAngle;
-            e->mAngleSpeed = m;
+            e->mAngleSpeed = 0;
             break;
         case 2:
             e->mAngle = a->mAngle;
@@ -76,41 +66,33 @@ void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
             break;
         }
         e->mLife = d->mUnk_06;
-        e->mAge = o;
+        e->mAge = 0;
         e->mTextureIndex = d->mUnk_0f;
-        e->mSecondTimeScale = 0xffff / (a->mLife >> 1);
+        e->mSecondTimeScale = 0xffff / (a->mLife / 2);
         e->mFirstTimeScale = 0xffff / a->mLife;
-        e->mSecondTimeOffset = p;
+        e->mSecondTimeOffset = 0;
         i++;
     } while (i < d->mUnk_0c);
 }
 
-// non-matching: an extra and r2, r2, #255 @ 0xff right after sub r5, r2, #4096, before add r4, r2, #4096; size 0xbc vs 0xb8
-static inline s32 func_020535f8_inline(s32 h, s16 e) {
-    return (s32) e >> 6 & 0x3ff | h << 10;
+static inline void func_020535f8_inline2(s16 x, s16 y) {
+    *((vu32 *) 0x04000490) = x >> 6 & 0x3ff | (y >> 6 & 0x3ff) << 10;
+}
+
+static inline void func_020535f8_inline(s32 s, s32 t) {
+    *((vu32 *) 0x04000488) = (u32) (u16) (s >> 8) | (u32) (u16) (t >> 8) << 16;
 }
 
 void func_020535f8(s32 a, s32 b, s32 c, s32 d) {
-    s32 f;
-    s32 h;
-    s32 j;
-    s16 e;
-    enum { K0 } g;
-    f = (u32) (b << 8) >> 16;
-    g = (s16) (d + 0x1000);
-    h = g >> 6 & 0x3ff;
-    e = (u8) c;
-    e += 0x1000;
-    j = (s16) (d - 0x1000) >> 6 & 0x3ff;
     *((vu32 *) 0x04000500) = 1;
-    *((vu32 *) 0x04000488) = 0;
-    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | h << 10;
-    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16;
-    *((vu32 *) 0x04000490) = func_020535f8_inline(h, e);
-    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16 | f << 16;
-    *((vu32 *) 0x04000490) = e >> 6 & 0x3ff | j << 10;
-    *((vu32 *) 0x04000488) = f << 16;
-    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | j << 10;
+    func_020535f8_inline(0, 0);
+    func_020535f8_inline2(c - 0x1000, d + 0x1000);
+    func_020535f8_inline(a, 0);
+    func_020535f8_inline2(c + 0x1000, d + 0x1000);
+    func_020535f8_inline(a, b);
+    func_020535f8_inline2(c + 0x1000, d - 0x1000);
+    func_020535f8_inline(0, b);
+    func_020535f8_inline2(c - 0x1000, d - 0x1000);
     *((vu32 *) 0x04000504) = 0;
 }
 

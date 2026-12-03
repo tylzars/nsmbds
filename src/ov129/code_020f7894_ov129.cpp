@@ -140,21 +140,21 @@ void UnkStruct_020f53e4::func_ov129_020f7ba8() {
     MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
 }
 
-// non-matching: regs, sched: v1 in r6, v4 in r4, v5 in r5, not r5, r6, r4; mov r8, #0 and str r8, [sp] after the two
-// sub instructions at the entry, not before them; 13 words differ (first +0x10)
 void UnkStruct_020f53e4::func_ov129_020f7c50(s32 a, s32 b, s32 c) {
-    s32 i = 0;
-    s32 j = 0;
-    s32 v1 = a - 1;
-    b = b - 1;
-    for (; i < 2; i++) {
-        s32 v3 = b + i;
-        s32 v4 = (v3 & 7) << 2;
-        v3 = (v3 >> 3) << 5;
+    s32 i;
+    s32 j;
+    s32 v4;
+    s32 v3;
+    s32 v1 = a;
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
-            a = v1 + j;
-            u8 *v6 = (u8 *) G2S_GetBG2CharPtr() + ((v3 + (a >> 3)) << 5);
-            *(u32 *) (v6 + v4) |= c << ((a & 7) << 2);
+            s32 v2 = b - 1 + i;
+            a = v1 - 1 + j;
+            v4 = (v2 & 7) << 2;
+            v3 = v2 >> 3;
+            v3 <<= 5;
+            u8 *v5 = (u8 *) G2S_GetBG2CharPtr() + ((v3 + (a >> 3)) << 5);
+            *(u32 *) (v5 + v4) |= c << ((a & 7) << 2);
         }
     }
 }
