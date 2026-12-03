@@ -19,7 +19,7 @@ s32 UnkStruct_020d2264::func_v6() {
     for (s32 b = 0; b < 2; b++) {
         for (s32 c = 0; c < 3; c++) {
             mUnk_2238[b][c] =
-                func_02022890(mUnk_2238[b][c], data_ov008_020e9508[c], (&data_ov008_020ee63c)[b], 0, 0, 0, 0);
+                func_02022890(mUnk_2238[b][c], data_ov008_020e9508[c], data_ov008_020ee63c[b], 0, 0, 0, 0);
         }
     }
     if (mUnk_2270 != 0) {

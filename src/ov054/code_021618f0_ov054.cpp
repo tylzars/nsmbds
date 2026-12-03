@@ -1,10 +1,5 @@
 #include "ov054/code_021618f0_ov054.h"
 
-
-
-// non-matching: frame, regs, order: b in r8 vs r7 (mov r8, r2), v2 in r7 vs r6, v6 in r5 vs r9 (ldr r5, [r2, r0, lsl
-// #2]), v8 in r4 vs r8, v7 in r6 vs r4 (sub r6, r2, r1), str sl vs r9 at [sp, #84]; lsl r2, r2, #4 right after str r2,
-// [sp, #64] vs after str r2, [sp, #68]; 177 words differ (first +0xc)
 void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A *b, Unk02161f04A *c) {
     Unk02161f04A *v2;
     s32 v4;
@@ -12,6 +7,8 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     s32 v6;
     s32 v7;
     u16 v8;
+    s16 v38;
+    s16 v39;
     if (b == c) {
         return;
     }
@@ -38,19 +35,23 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     reg_G3_BEGIN_VTXS = 2;
     v7 = b->mUnk_0c - v5;
     v8 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
-    u32 v9;
-    u32 v10;
+    unsigned long v9;
+    unsigned long v10;
     {
         s32 v11 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
-        UnkStruct_020391e8 v12(data_02080304[v11 * 2 + 1], data_02080304[v11 * 2]);
-        v12.mUnk_08 <<= 4;
+        UnkStruct_020391e8 v12;
+        v12.mUnk_04 = data_02080304[v11 * 2 + 1];
         v12.mUnk_04 <<= 4;
+        v12.mUnk_08 = data_02080304[v11 * 2];
+        v12.mUnk_08 <<= 4;
         u32 v13;
         {
             UnkStruct_020391e8 v14 = func_02045ff4(
                 (UnkStruct_020391e8 *) b, &v12.mUnk_04);
             v13 = (u16) (s16) (v7 >> 8);
-            u32 v15 = (u16) (s16) (v14.mUnk_04 >> 6) | ((u16) (s16) (v14.mUnk_08 >> 6) << 16);
+            v38 = v14.mUnk_04 >> 6;
+            v39 = v14.mUnk_08 >> 6;
+            u32 v15 = (u16) v38 | ((u16) v39 << 16);
             v9 = (u16) (s16) (v6 >> 8) << 16;
             reg_G3_TEXCOORD = v13 | v9;
             reg_G3_VTX_16 = v15;
@@ -59,7 +60,9 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
         {
             UnkStruct_020391e8 v16 = func_02045fb8(
                 (UnkStruct_020391e8 *) b, &v12.mUnk_04);
-            u32 v17 = (u16) (s16) (v16.mUnk_04 >> 6) | ((u16) (s16) (v16.mUnk_08 >> 6) << 16);
+            v38 = v16.mUnk_04 >> 6;
+            v39 = v16.mUnk_08 >> 6;
+            u32 v17 = (u16) v38 | ((u16) v39 << 16);
             v10 = (u16) (s16) ((v6 + 0x40000) >> 8) << 16;
             reg_G3_TEXCOORD = v13 | v10;
             reg_G3_VTX_XY = v17;
@@ -68,30 +71,35 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     b = v2 + 1;
     v2 += 2;
     for (; v2 < c; v2++) {
-        v1 = func_02045fb8((UnkStruct_020391e8 *) v2,
-                                                                                  &b->mUnk_04);
+        v1 = func_02045fb8((UnkStruct_020391e8 *) v2, &b->mUnk_04);
         s32 v19 = b->mUnk_0c - v5;
         u16 v20 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
         s32 v21 = (u16) (s16) (v8 + (s16) ((((s16) ((s16) v20 - v8)) >> 1) + 0x4000)) >> 4;
-        UnkStruct_020391e8 v22(data_02080304[v21 * 2 + 1], data_02080304[v21 * 2]);
+        UnkStruct_020391e8 v22;
+        v22.mUnk_04 = data_02080304[v21 * 2 + 1];
         v22.mUnk_04 <<= 4;
+        v22.mUnk_08 = data_02080304[v21 * 2];
         v22.mUnk_08 <<= 4;
-        u32 v23;
+        s16 v40;
+        s16 v41;
         u32 v24;
         u32 v25;
         {
             UnkStruct_020391e8 v26 = func_02045ff4(
                 (UnkStruct_020391e8 *) b, &v22.mUnk_04);
             v25 = (u16) (s16) (v19 >> 8);
-            v23 = (u16) (s16) (v26.mUnk_04 >> 6) | ((u16) (s16) (v26.mUnk_08 >> 6) << 16);
+            v40 = v26.mUnk_04 >> 6;
+            v41 = v26.mUnk_08 >> 6;
             reg_G3_TEXCOORD = v9 | v25;
-            reg_G3_VTX_XY = v23;
+            reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
         }
         {
             UnkStruct_020391e8 v27 = func_02045fb8(
                 (UnkStruct_020391e8 *) b, &v22.mUnk_04);
-            v24 = (u16) (s16) (v27.mUnk_04 >> 6) | ((u16) (s16) (v27.mUnk_08 >> 6) << 16);
+            v38 = v27.mUnk_04 >> 6;
+            v39 = v27.mUnk_08 >> 6;
             reg_G3_TEXCOORD = v10 | v25;
+            v24 = (u16) v38 | ((u16) v39 << 16);
             reg_G3_VTX_XY = v24;
         }
         s32 v28 = b->mUnk_10;
@@ -105,7 +113,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
             v10 = (u16) (s16) ((v29 + 0x40000) >> 8) << 16;
             reg_G3_BEGIN_VTXS = 2;
             reg_G3_TEXCOORD = v9;
-            reg_G3_VTX_XY = v23;
+            reg_G3_VTX_XY = (u16) v40 | ((u16) v41 << 16);
             reg_G3_TEXCOORD = v10;
             reg_G3_VTX_XY = v24;
         }
@@ -113,24 +121,30 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
         v8 = v20;
     }
     {
-        s32 v30 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
-        UnkStruct_020391e8 v31(data_02080304[v30 * 2 + 1], data_02080304[v30 * 2]);
-        v31.mUnk_08 <<= 4;
-        v31.mUnk_04 <<= 4;
-        u32 v32;
         s32 v37 = b->mUnk_0c - v5;
+        s32 v30 = (u16) (s16) ((s16) v8 + 0x4000) >> 4;
+        UnkStruct_020391e8 v31;
+        v31.mUnk_04 = data_02080304[v30 * 2 + 1];
+        v31.mUnk_04 <<= 4;
+        v31.mUnk_08 = data_02080304[v30 * 2];
+        v31.mUnk_08 <<= 4;
+        u32 v32;
         {
             UnkStruct_020391e8 v33 = func_02045ff4(
                 (UnkStruct_020391e8 *) b, &v31.mUnk_04);
             v32 = (u16) (s16) (v37 >> 8);
-            u32 v34 = (u16) (s16) (v33.mUnk_04 >> 6) | ((u16) (s16) (v33.mUnk_08 >> 6) << 16);
+            v38 = v33.mUnk_04 >> 6;
+            v39 = v33.mUnk_08 >> 6;
+            u32 v34 = (u16) v38 | ((u16) v39 << 16);
             reg_G3_TEXCOORD = v9 | v32;
             reg_G3_VTX_XY = v34;
         }
         {
             UnkStruct_020391e8 v35 = func_02045fb8(
                 (UnkStruct_020391e8 *) b, &v31.mUnk_04);
-            u32 v36 = (u16) (s16) (v35.mUnk_04 >> 6) | ((u16) (s16) (v35.mUnk_08 >> 6) << 16);
+            v38 = v35.mUnk_04 >> 6;
+            v39 = v35.mUnk_08 >> 6;
+            u32 v36 = (u16) v38 | ((u16) v39 << 16);
             reg_G3_TEXCOORD = v10 | v32;
             reg_G3_VTX_XY = v36;
         }

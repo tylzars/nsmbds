@@ -179,14 +179,10 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     }
 }
 
-// non-matching: ldr r6, [r0], mov r3, sl before str r3, [r6] and add sl, r6, #1088, not ldr sl, [r0], mov r3, #1 and add r9, sl, #1088; mov r5, #0 and
-// mov r8, r9 (str r5, [r8, #132]), not mov r7, #0 and mov r6, r8 (str r7, [r8, #132]);
-// ldr r0, [sp, #48] before str r5, [r2, #1348], not after it; 38 words differ
 void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, s32 f, s32 g) {
     u32 h;
     Unk0208b7c4 *i;
     Unk02048204 *j;
-    Unk020487c0 *k;
     Unk020487c0 *l;
     Unk020487c0 *m;
 
@@ -195,23 +191,22 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         data_0208b7ec = 1;
         func_02048404(a, b, c, d);
         OS_RestoreInterrupts(h);
-        i = data_0208b7c4;
+        i = *(Unk0208b7c4 *volatile *) &data_0208b7c4;
         j = (Unk02048204 *) i->mUnk_440;
         i->mUnk_00 = 1;
         MI_CpuFill8(j, 0, 0x3570);
         DC_FlushRange(j, 0x3570);
         func_02065d0c();
-        k = j->mUnk_00c0;
-        j->mUnk_3540 = k;
-        l = k;
+        l = j->mUnk_00c0;
+        j->mUnk_3540 = l;
         for (;;) {
             l->mUnk_000 = l + 1;
             FS_InitFile((FSFile *)l->mUnk_038);
             l->mUnk_084 = 0;
             l->mUnk_080 = 0;
-            l->mUnk_08c = (l + 0x10001) - k;
+            l->mUnk_08c = (l + 0x10001) - j->mUnk_00c0;
             m = l->mUnk_000;
-            if ((u32) m >= (u32) &j->mUnk_3540) {
+            if (m >= &j->mUnk_00c0[6]) {
                 l->mUnk_000 = 0;
                 break;
             }
@@ -221,8 +216,8 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_354c = 0;
         j->mUnk_3554 = 0;
         j->mUnk_3544 = 0;
-        i->mUnk_28 = e;
         j->mUnk_3548 = 0;
+        i->mUnk_28 = e;
         j->mUnk_3558 = 1;
         j->mUnk_355c = 0;
         j->mUnk_3560 = 0;

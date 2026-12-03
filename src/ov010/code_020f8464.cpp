@@ -322,24 +322,26 @@ void Unk020f8e78::func_ov010_020f9208() {
                         mUnk_ac, mUnk_ae);
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, r9, lr} and sub sp, sp, #20, not push {r4, r5, r6, r7, r8, lr} and sub sp,
-// sp, #24; ldrh r3, [r6, #170] at +0x4c, not ldrh r7, [r6, #170]
+static inline void func_ov010_020f92ac_inline1(s16 a, s16 b, s16 x, s16 y, s16 z) {
+    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
+    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
 void Unk020f8e78::func_ov010_020f92ac() {
     s16 v1 = mUnk_94 >> 6;
     s16 v2 = mUnk_98 >> 6;
     func_ov010_020f5d4c(&mUnk_28[0]);
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0x800000;
-    reg_G3_VTX_16 = (u16) mUnk_aa | ((u16) v1 << 16);
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = (u16) mUnk_aa | (v2 << 16);
-    reg_G3_TEXCOORD = 0x01000100;
-    reg_G3_VTX_XY = (u16) mUnk_ac | ((u16) v2 << 16);
-    reg_G3_TEXCOORD = 0x00800100;
-    reg_G3_VTX_XY = (u16) mUnk_ac | ((u16) v1 << 16);
+    func_ov010_020f92ac_inline1(0, 0x80, mUnk_aa, v1, 0);
+    func_ov010_020f92ac_inline2(0, 0x100, mUnk_aa, v2);
+    func_ov010_020f92ac_inline2(0x100, 0x100, mUnk_ac, v2);
+    func_ov010_020f92ac_inline2(0x100, 0x80, mUnk_ac, v1);
     reg_G3_END_VTXS = 0;
-    func_ov010_020f9434(&mUnk_28[2], 0x8000, 0x10000, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
+    func_ov010_020f9434(v1 ? &mUnk_28[2] : &mUnk_28[2], 0x8000, 0x10000, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
     s16 v3 = mUnk_9c >> 6;
     s16 v4 = mUnk_a0 >> 6;
     func_ov010_020f9434(&mUnk_28[6], 0, 0x8000, 0x10000, v3, v4, mUnk_aa, mUnk_ac);

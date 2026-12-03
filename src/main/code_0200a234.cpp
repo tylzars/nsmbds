@@ -234,14 +234,12 @@ u32 func_0200a6e4(s32 a) {
     return r;
 }
 
-// non-matching: the data_02087650 address is loaded once before the outer loop into fp,
-// not by ldr r1, [pc, #176] each outer pass and again by ldr r5, [pc, #104] in the else branch;
-// k in r9, j in sl, b in r5 and v in r8, not r4, lr, r1 and ip; size 0x148 vs 0x150
 void func_0200a594(void) {
     s32 i;
-    u32 k;
-    u32 b;
+    unsigned long k;
+    s32 j;
     u32 v;
+    u32 b;
 
     data_02087630 = 0;
     if (data_020887e0 != 0) {
@@ -256,19 +254,19 @@ void func_0200a594(void) {
     }
     for (k = 0; k < 4; k++) {
         v = data_02087650[k].mUnk_02;
-        i = 0;
-        data_02087648[k] = i;
-        for (; i < 16; i++) {
-            b = 1 << i;
+        j = 0;
+        data_02087648[k] = j;
+        for (; j < 16; j++) {
+            b = 1 << j;
             if (b & v) {
                 data_02087648[k] |= b;
                 data_02087638[k] = 16;
             } else if (b & data_02087650[k].mUnk_00) {
-                if (data_02087638[k] == 0) {
+                if (data_02087638[k] != 0) {
+                    data_02087638[k]--;
+                } else {
                     data_02087648[k] |= b;
                     data_02087638[k] = 8;
-                } else {
-                    data_02087638[k]--;
                 }
             }
         }

@@ -1355,7 +1355,6 @@ data_ov008_020ee614 kind:bss addr:0x020ee614
 data_ov008_020ee624 kind:bss addr:0x020ee624
 data_ov008_020ee630 kind:bss addr:0x020ee630
 data_ov008_020ee63c kind:bss addr:0x020ee63c
-data_ov008_020ee64c kind:bss addr:0x020ee64c
 data_ov008_020ee65c kind:bss addr:0x020ee65c
 data_ov008_020ee6fc kind:bss addr:0x020ee6fc
 data_ov008_020ee79c kind:bss addr:0x020ee79c

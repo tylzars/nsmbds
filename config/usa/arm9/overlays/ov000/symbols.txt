@@ -1538,9 +1538,6 @@ data_ov000_020cc14c kind:bss addr:0x020cc14c
 data_ov000_020cc150 kind:bss addr:0x020cc150
 data_ov000_020cc154 kind:bss addr:0x020cc154
 data_ov000_020cc164 kind:bss addr:0x020cc164
-data_ov000_020cc170 kind:bss addr:0x020cc170
-data_ov000_020cc17c kind:bss addr:0x020cc17c
-data_ov000_020cc188 kind:bss addr:0x020cc188
 data_ov000_020cc194 kind:bss addr:0x020cc194
 data_ov000_020cc1d4 kind:bss addr:0x020cc1d4
 data_ov000_020cc214 kind:bss addr:0x020cc214

@@ -469,38 +469,68 @@ u32 func_ov000_020a7560(u32 a, s32 b, s32 c, u32 d) {
     return func_ov000_020a764c(a + c, b, d);
 }
 
-// non-matching: sub sp, sp, #148 with `str r4, [sp, #20]` and `str r5, [sp, #128]`, not sub sp, sp, #164 with `mov r8, #0`, `str r4, [sp, #40]`
-// and `str r8, [sp, #28]`; `str r0, [sp, #88]`, `[sp, #96]`, `[sp, #100]` after reloading [sp, #20], not [sp, #96], [sp, #100] after reloading [sp, #28];
-// size 0x490 vs 0x4c0
+static inline BOOL func_ov000_020a70a0_inline1() {
+    return data_02085a84 != 0 ? 1 : 0;
+}
+
+static inline BOOL func_ov000_020a70a0_inline2(u32 a, u32 b, u32 c) {
+    if (!(a & 0x100000)) {
+        return 0;
+    }
+    if (b == 0) {
+        return 0;
+    }
+    if ((a & 0x100) && c == 0) {
+        return 0;
+    }
+    return 1;
+}
+
 void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
-    Unk020a70a0B *q = mUnk_04;
-    s32 f = 0;
-    UnkStruct_02039208 o;
-    u16 n1 = mUnk_1c >> 11;
-    u16 n2 = mUnk_20 >> 11;
-    u16 x0 = (q->mUnk_60 + mUnk_14 - mUnk_1c) >> 12;
-    u16 y = -(q->mUnk_64 + mUnk_18 + mUnk_20) >> 12;
-    u16 i;
+    u16 x0;
+    u16 n1;
+    u16 n2;
+    s32 f;
     u16 j;
-    u16 x;
-    u32 v;
-    s32 v1;
+    u16 i;
+    Unk020a70a0B *q;
+    u32 m1;
+    u32 m2;
+    u32 m3;
+    u32 m4;
+    u32 m5;
+    u32 m6;
+    u32 m7;
+    u32 m8;
     s32 v2;
     s32 v3;
+    u32 v;
+    u16 x;
+    u16 y;
+    s32 v1;
     s32 g;
     s8 e;
-    u32 m1 = a & 0x1800;
-    u32 m2 = a & 0x2000;
-    u32 m3 = a & 0x4000000;
-    u32 m4 = a & 0x200000;
-    u32 m5 = a & 0x100000;
-    u32 m6 = a & 0x400000;
-    u32 m7 = a & 0x2000000;
-    u32 m8 = a & 0x8000000;
+    q = mUnk_04;
+    f = 0;
+    y = -(q->mUnk_64 + mUnk_18 + mUnk_20) >> 12;
+    x0 = (q->mUnk_60 + mUnk_14 - mUnk_1c) >> 12;
+    n1 = mUnk_1c >> 11;
+    n2 = mUnk_20 >> 11;
+    m1 = a & 0x1800;
+    m2 = a & 0x2000;
+    m3 = a & 0x4000000;
+    m4 = a & 0x200000;
+    m5 = a & 0x100000;
+    m6 = a & 0x400000;
+    m7 = a & 0x2000000;
+    m8 = a & 0x8000000;
+    UnkStruct_02039208 o;
     for (j = 0; j <= n2; j += 16) {
+        i = 0;
+        x = x0;
         v2 = -(((y & 0xfff0) + 8) << 12);
         v3 = -((y & 0xfff0) << 12);
-        for (i = 0, x = x0; i <= n1; i += 16, x += 16) {
+        for (; i <= n1; x += 16, i += 16) {
             v = func_ov000_020a9cf4(x, y);
             o.y = v2;
             o.z = 0;
@@ -532,7 +562,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
             } else if (v & 0x20000) {
                 if (m5 != 0) {
                     e = q->mUnk_11e;
-                    if (data_02085a84 != 0) {
+                    if (func_ov000_020a70a0_inline1()) {
                         func_ov000_0209aad0((u32) &o, func_0202040c(e), e);
                     }
                     func_02020354(e);
@@ -545,7 +575,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
                 if (m6 != 0) {
                     func_ov000_0209e7d0(v1 << 12, v3, v & 0xff, 0, b, 0, c, d);
                 }
-            } else if ((v & 0x100000) && m7 != 0 && (!(v & 0x100) || m8 != 0)) {
+            } else if (func_ov000_020a70a0_inline2(v, m7, m8)) {
                 func_ov000_0209e660(v1 << 12, v3, v & 0xff, 1, b, c, d);
                 if (m3 != 0) {
                     func_02012398(0x178, &o);

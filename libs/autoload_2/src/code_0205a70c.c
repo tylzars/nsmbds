@@ -216,11 +216,10 @@ L3:
     a[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
 }
 
-// non-matching: push {r4, r5, r6, r7, lr} with mov ip, #3 before smlabb r1, r5, ip, r6 and umull r6, r5, r4, ip, not push {r4, r5, lr} with add r4, ip, ip, lsl #1 and the lsl #1, adds and adc sequences; ldr ip, [r2] before ldr r2, [r2, #4], not after ldr r4, [r2, #4]; lsreq r5, r1, #2 then b 0x194, not beq 0x15c; size 0x220 vs 0x218
 void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
-    u32 fl = c->mUnk_00;
     u32 i = b >> 12;
     u8 *p = d + c->mUnk_04;
+    u32 fl = c->mUnk_00;
     Unk0205aa80W *q = (Unk0205aa80W *)p;
     Unk0205aa80H *h = (Unk0205aa80H *)p;
     u32 lim;
@@ -263,8 +262,15 @@ void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
             a[0] = (h[j].mUnk_00 + h[j].mUnk_00 * 2 + h[k].mUnk_00) >> 2;
             a[1] = (h[j].mUnk_02 + h[j].mUnk_02 * 2 + h[k].mUnk_02) >> 2;
         } else {
-            a[0] = (s32)((((s64)q[j].mUnk_00 << 1) + q[j].mUnk_00 + q[k].mUnk_00) >> 2);
-            a[1] = (s32)((((s64)q[j].mUnk_04 << 1) + q[j].mUnk_04 + q[k].mUnk_04) >> 2);
+            {
+                s32 v1 = q[j].mUnk_00;
+                a[0] = (s32)((((s64)v1 << 1) + v1 + (fl ? q[k].mUnk_00 : q[k].mUnk_00)) >> 2);
+            }
+            {
+                s32 v1 = q[j].mUnk_04;
+                s64 v2 = ((s64)v1 << 1) + v1;
+                a[1] = (s32)((v2 + q[k].mUnk_04) >> 2);
+            }
         }
         return;
     L4:
@@ -274,12 +280,12 @@ void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
         i >>= 2;
     }
 L1:
-    if (!(fl & 0x20000000)) {
-        a[0] = q[i].mUnk_00;
-        a[1] = q[i].mUnk_04;
-    } else {
+    if (fl & 0x20000000) {
         a[0] = h[i].mUnk_00;
         a[1] = h[i].mUnk_02;
+    } else {
+        a[0] = q[i].mUnk_00;
+        a[1] = q[i].mUnk_04;
     }
     return;
 L2:

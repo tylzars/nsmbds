@@ -1,12 +1,9 @@
-// non-matching: order, size: the first object at +0x38 stores the vtable from r6, then r5 and r4, before the next
-// constructor's argument loads, not `mov r2, r6`, `str r2, [r0]` and each store right after its load; the pool has
-// two fewer words; size 0x458 vs 0x460
 #include "ov008/code_020d2264.h"
 
-UnkStruct_02039208 data_ov008_020ee63c(0x40c000, 0x8000, 0xc000);
-// non-matching: data_ov008_020ee64c is stored with str r6, [r0] and str r4, [r0, #8], not mov r2, r6 and mov r3, r4
-// before each store; size 0x458 vs 0x460
-UnkStruct_02039208 data_ov008_020ee64c(0x434000, 0x8000, 0xc000);
+UnkStruct_02039208 data_ov008_020ee63c[2] = {
+    UnkStruct_02039208(0x40c000, 0x8000, 0xc000),
+    UnkStruct_02039208(0x434000, 0x8000, 0xc000),
+};
 
 void (UnkStruct_020d2264::*data_ov008_020ee65c[])() = {
     &UnkStruct_020d2264::func_ov008_020d6e1c, &UnkStruct_020d2264::func_ov008_020d6a40,

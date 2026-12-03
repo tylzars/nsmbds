@@ -675,18 +675,17 @@ void func_0205e370(void) {
     g->mUnk_00 = 0;
 }
 
-// non-matching: a in fp and d in r6 with mvn r8, #0 before ldr r7, [pc, #788], not a at [sp, #24], d in sl and mvn r6, #0 after str r2, [sp, #44]; the flag in r9 (moveq r9, #1), not r7; b and c stored at [sp, #24] and [sp, #28], not [sp, #28] and [sp, #32]; the three movne/streq stores use other slots; size 0x35c vs 0x358
 s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
                   void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o) {
     s32 fp;
-    s32 r7;
-    s32 r6 = -1;
-    s32 r5;
+    Unk0205e464B l36;
+    Unk0205e464A l40;
     s32 l44 = 0;
     s32 l48;
-    s32 l40;
-    s32 l36;
     s32 s;
+    s32 r7;
+    s32 r6 = -1;
+    u32 r5;
     Unk0205e464 *t = &data_02093590;
 
     DC_FlushRange(b, d);
@@ -694,17 +693,22 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
     r7 = e == 1 ? 1 : 0;
     fp = _s32_div_f(0x00ffb0ff, i);
     if (n != 0) {
+        u32 v = d;
+
+        if (r7 == 0) {
+            v >>= 1;
+        }
         fp = (fp + 16) & ~31;
         s = fp >> 5;
-        l48 = s * func_0207e344(r7 != 0 ? d : (u32) d >> 1, m);
+        l48 = s * func_0207e344(v, m);
         r5 = 32;
         if (r7 == 0) {
-            r5 = (u32) r5 >> 1;
+            r5 >>= 1;
         }
         r5 = r5 * s;
     }
-    l40 = r7 != 0 ? 0 : 1;
-    l36 = r7 != 0 ? 1 : 0;
+    l40 = r7 != 0 ? UNK_0205E464_A_0 : UNK_0205E464_A_1;
+    l36 = r7 != 0 ? UNK_0205E464_B_1 : UNK_0205E464_B_0;
     if (a != 2) {
         l44 = 10;
     }
@@ -727,11 +731,10 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
         func_0205d348(3);
         return 0;
     }
-    r7 = (u32) d >> 2;
-    SND_SetupChannelPcm(1, l40, b, h != 0 ? 1 : 2, 0, r7, j, 0, fp, k);
-    SND_SetupCapture(0, l36, b, r7, h, f, g);
-    SND_SetupChannelPcm(3, l40, c, h != 0 ? 1 : 2, 0, r7, j, 0, fp, l);
-    SND_SetupCapture(1, l36, c, r7, h, f, g);
+    SND_SetupChannelPcm(1, l40, b, h != 0 ? 1 : 2, 0, (u32) d >> 2, j, 0, fp, k);
+    SND_SetupCapture(0, l36, b, (u32) d >> 2, h, f, g);
+    SND_SetupChannelPcm(3, l40, c, h != 0 ? 1 : 2, 0, (u32) d >> 2, j, 0, fp, l);
+    SND_SetupCapture(1, l36, c, (u32) d >> 2, h, f, g);
     if (r6 >= 0) {
         SND_SetupAlarm(r6, l48 + r5, l48, (SNDAlarmHandler) func_0205e19c, t);
     }

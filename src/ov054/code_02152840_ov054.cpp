@@ -100,8 +100,6 @@ BOOL UnkStruct_0216cda4::func_ov054_02153804(s32 a) {
     return (this->*mUnk_4a4)(a);
 }
 
-// non-matching: regs, sched: the 0 and the 1 of the flag are in another register and the and of the flag comes after the
-// second cmp r4, #0, not before it; 18 words differ (first +0xec)
 BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
     if (mUnk_4eb == 0) {
         mUnk_4eb = mUnk_4eb + 1;
@@ -126,9 +124,13 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
             func_ov000_0209ab90(4, 0, mUnk_8c.y + mUnk_4cc[i].mUnk_08 + 0x18000, i);
             u8 v2 = (mUnk_08 & 0xf00000) >> 20;
             if (mUnk_33c != 0) {
+                s32 v5;
                 u8 v3 = (mUnk_08 & 0xf000) >> 12;
-                func_ov000_020995a4(mUnk_33c - 1, v2 == 0 ? 0x36 : 0, (u8) (v3 ^ 1), v3,
-                                    (u8) (v2 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1));
+                v5 = mUnk_33c - 1;
+                s32 v8 = v3 ^ 1;
+                u8 v6 = (u8) (v2 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1);
+                u8 v9 = v5;
+                func_ov000_020995a4(v9, v2 != 0 ? 0 : 0x36, (u8) v8, v3, (u8) v6);
             }
             u8 v4 = (mUnk_08 & 0xf0000) >> 16;
             if (v4 != 0) {

@@ -116,17 +116,17 @@ void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
 }
 
-// non-matching: pop {r4, lr} then bx lr, not pop {r4, pc}; ldr r3, [r1, #40], lsl lr, r4, #1, smull ip, r3, r4, r3 and rsb r1, lr, #8192,
-// not ldr ip, [r1, #40], lsl r3, r4, #1, smull lr, ip, r4, ip, rsb r4, r3, #0 and add r1, r4, #8192; 14 words differ
 void func_01ff8768(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
+    s32 d;
 
     a->mUnk_00 = b->mUnk_18;
     a->mUnk_14 = b->mUnk_1c;
     a->mUnk_04 = 0;
     c = (s32) (((s64) b->mUnk_18 * b->mUnk_24) >> 8);
     a->mUnk_30 = b->mUnk_2c * -c;
-    a->mUnk_34 = b->mUnk_2e * (s32) (((s64) b->mUnk_28 * b->mUnk_1c) >> 8) + (b->mUnk_2e * (-(b->mUnk_1c * 2) + 0x2000) << 3);
+    d = -2 * b->mUnk_1c;
+    a->mUnk_34 = b->mUnk_2e * (s32) (((s64) b->mUnk_1c * b->mUnk_28) >> 8) + (b->mUnk_2e * (d + 0x2000) << 3);
     a->mUnk_10 = 0;
 }
 

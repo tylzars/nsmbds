@@ -27,36 +27,34 @@ static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     s32 g;
 
     b = a->mElements[5];
+    g = a->mElements[0];
+    f = a->mElements[3];
     c = a->mElements[1];
     d = a->mElements[4];
     e = a->mElements[2];
-    f = a->mElements[3];
-    g = a->mElements[0];
     a->mElements[6] = (c * b - e * d) >> 12;
     a->mElements[7] = (e * f - g * b) >> 12;
     a->mElements[8] = (g * d - c * f) >> 12;
 }
 
-// non-matching: push {r4, r5, r6, r7, r8, lr} with sub sp, sp, #72, not push {r4-r9, lr} with sub sp, sp, #76; ldr r7, [r3, #12], ldr r5, [r2] and mov r4, r0,
-// not ldr r5, [r3, #12], ldr ip, [r2] and mov r6, r0; lsr r5, r0, #1, not lsr r7, r0, #1 and lsrne r9, r0, #2; size 0x3ec vs 0x3f0
 void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     MtxFx33 x;
     MtxFx33 y;
+    const s16 *k;
+    const s16 *l;
     u32 e;
     u32 f;
     u32 g;
-    u32 h;
     u32 i;
-    u32 j;
-    const s16 *k;
-    const s16 *l;
     const u16 *m;
+    u32 h;
+    u32 j;
 
+    f = b >> 12;
     k = (const s16 *) ((u8 *) d + d->mUnk_0c);
     l = (const s16 *) ((u8 *) d + d->mUnk_10);
     e = c[0];
     m = (const u16 *) ((u8 *) d + c[1]);
-    f = b >> 12;
     if (e & 0xc0000000) {
         g = (e & 0x1fff0000) >> 16;
         if (e & 0x40000000) {
@@ -77,14 +75,14 @@ void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 goto single;
             }
             if (f & 1) {
+                j = 0;
                 if (f & 2) {
                     i = f >> 2;
                     f = i + 1;
                 } else {
-                    f >>= 2;
-                    i = f + 1;
+                    i = f >> 2;
+                    f = i++;
                 }
-                j = 0;
                 j |= func_01ffb15c(a, k, l, m[f]);
                 j |= func_01ffb15c(&x, k, l, m[i]);
                 a->mElements[0] = a->mElements[0] * 3 + x.mElements[0];
@@ -110,15 +108,11 @@ void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
         }
         f >>= 2;
     }
-single:
-    if (!func_01ffb15c(a, k, l, m[f])) {
-        return;
-    }
-    func_01ffb2f4_inline(a);
-    return;
+    goto single;
 pair:
-    j = func_01ffb15c(a, k, l, m[h]);
-    j |= func_01ffb15c(&y, k, l, m[h + 1]);
+    j = 0;
+    j |= func_01ffb15c(a, k, l, m[h]);
+    j |= func_01ffb15c(&y, k, l, (&m[h])[1]);
     a->mElements[0] += y.mElements[0];
     a->mElements[1] += y.mElements[1];
     a->mElements[2] += y.mElements[2];
@@ -132,6 +126,12 @@ pair:
         a->mElements[7] += y.mElements[7];
         a->mElements[8] += y.mElements[8];
         VEC_Normalize(&a->mRows[2], &a->mRows[2]);
+        return;
+    }
+    func_01ffb2f4_inline(a);
+    return;
+single:
+    if (!func_01ffb15c(a, k, l, m[f])) {
         return;
     }
     func_01ffb2f4_inline(a);

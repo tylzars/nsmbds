@@ -199,13 +199,7 @@ void func_02006ee8(void) {
 }
 
 UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
-
-// non-matching: size, frame: m is `mvn r6, #0` in r6, not `mvn r7, #0` in r7; push {r4, r5, r6, lr} with no r7 and no
-// sub sp, sp, #4 at entry; the data_ address ldr instructions after the func_0200a784 calls are in a different order;
-// size 0x1e8 vs 0x1f0
 void func_02006cf4(void) {
-    s32 m = -1;
-
     func_02044308(data_02085a70, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
@@ -228,13 +222,13 @@ void func_02006cf4(void) {
     data_02085a48 = 0;
     data_02085a20 = 0;
     data_02085a58 = 0;
-    data_02085a24 = 0;
-    data_02085aa4 = m;
-    data_02085a28 = 0;
-    data_02085aa8 = m;
-    data_02085a90 = m;
+    data_02085aa4 = -1;
+    data_02085aa8 = -1;
     data_02085abc = 16;
+    data_02085a24 = 0;
+    data_02085a28 = 0;
     data_02085a0c = 0;
+    data_02085a90 = -1;
     data_02085aac = 0;
     data_02085a54 = 0;
     data_02085a74 = 0;

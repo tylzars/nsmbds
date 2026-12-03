@@ -80,6 +80,9 @@ typedef struct Unk0205df74 {
     /* 4c */ u8 mUnk_4c[1];
 } Unk0205df74;
 
+typedef enum { UNK_0205E464_A_0, UNK_0205E464_A_1 } Unk0205e464A;
+typedef enum { UNK_0205E464_B_0, UNK_0205E464_B_1 } Unk0205e464B;
+
 typedef struct Unk0205e464 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;

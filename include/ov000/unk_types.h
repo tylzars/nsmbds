@@ -24,10 +24,7 @@ extern Unk020cac04 data_ov000_020cac04;
 class UnkStruct_020a0edc;
 extern UnkStruct_020a0edc *data_ov000_020caa38;
 
-extern UnkStruct_020391e8 data_ov000_020cc164;
-extern UnkStruct_020391e8 data_ov000_020cc170;
-extern UnkStruct_020391e8 data_ov000_020cc17c;
-extern UnkStruct_020391e8 data_ov000_020cc188;
+extern UnkStruct_020391e8 data_ov000_020cc164[4];
 
 class UnkStruct_020a0edc;
 class UnkStruct_020a4820;

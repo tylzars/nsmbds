@@ -593,13 +593,10 @@ void func_ov130_02123768(void) {
     func_0205d1e8();
 }
 
-// non-matching: data_ov130_02139650 pool word loaded into r1 at +0x20, not r0; data_ov130_02139670 word at +0x24 into
-// r0 and data_ov130_02138660 word at +0x2c into r1, not data_ov130_02138660 at +0x24 into r1 and data_ov130_02139670 at
-// +0x2c into r0; str r2, [r1] at +0x28, not str r2, [r0]; 4 words differ (first +0x20)
 void func_ov130_02123824(s32 a) {
     func_0205d218();
     data_ov130_02139650 = func_0205f45c(func_02044a6c(0x100000), 0x100000);
-    if (func_0205f034(&data_ov130_02139670, data_ov130_02138660, data_ov130_02139650, 0) == 0) {
+    if (func_0205f034(&data_ov130_02139670, a ? data_ov130_02138660 : data_ov130_02138660, data_ov130_02139650, 0) == 0) {
         if (func_02046c88() != 0) {
             func_020651b8();
         }

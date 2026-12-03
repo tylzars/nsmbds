@@ -2360,56 +2360,54 @@ void func_ov000_0209b320(s32 a) {
     } while (p->mUnk_00 != 0xffff);
 }
 
-// non-matching: ldr r4, [r3, r0, lsl #2] and ldr r3, [r2, r0, lsl #2] after ldr r3, [pc, #604], ldr r1, [pc, #600] and ldr r2, [pc, #600], not ldr r9, [r4, r0, lsl #2], ldr r2, [r2, r0, lsl #2]
-// and ldr r3, [r3, r0, lsl #2] after four pool loads ending ldr r4, [pc, #608]; and r0, r4, #255 @ 0xff before asr r2, r0, #12, not present; sub r7, r4, #32 and sub r4, r1, r7, not sub r0, r0, #32 and sub r9, r3, r0; size 0x2d4 vs 0x2e0
+static inline s32 func_ov000_0209b040_inline1(s32 x) {
+    return x < 0 ? -x : x;
+}
 void func_ov000_0209b040(s32 a) {
     u8 t = func_02020608(a)->mUnk_2be;
     u32 n = data_0208b220[t];
-    Unk0209b040A *v1;
     Unk0209b040B *e;
+    Unk0209b040A *v1;
     u8 *v2;
     u16 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 x0;
-    s32 w;
-    s32 y0;
-    s32 h0;
-    s32 v8;
-    s32 v9;
+    u32 i;
     s32 v10;
+    s32 v8;
     s32 v11;
-    u8 v12;
+    s32 v9;
+    s32 x0;
+    s32 x1;
+    s32 y0;
+    s32 y1;
+    s32 w;
+    s32 h0;
+    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
     s32 d;
     s32 q;
-    s32 i;
-    u16 b;
-    s32 c;
-    u32 f;
     if (n == 0) {
         return;
     }
-    v5 = data_ov000_020cada4[a];
-    v7 = data_ov000_020cad94[a];
-    v7 = (u8) v7;
-    v4 = data_ov000_020cad8c[a];
-    v6 = data_ov000_020cae1c[a];
-    x0 = (v6 >> 12) - 32;
-    w = (v5 >> 12) + 48 + (v6 >> 12) - x0;
-    y0 = (v7 >> 12) - 16;
-    h0 = ((u8) v4 >> 12) + 32 + (v7 >> 12) - y0;
-    v8 = x0 + (w >> 1);
-    v9 = y0 + (h0 >> 1);
-    v10 = w >> 1;
-    v11 = h0 >> 1;
     v1 = data_0208b1a0[t];
-    v3 = data_ov000_020ca64c + data_0208b2a0[t];
     v2 = data_ov000_020ca3cc + data_0208b2a0[t];
+    v3 = data_ov000_020ca64c + data_0208b2a0[t];
+    s32 v7 = data_ov000_020cad8c[a];
+    s32 v5 = data_ov000_020cada4[a];
+    s32 v4 = data_ov000_020cae1c[a] >> 12;
+    s32 v6 = data_ov000_020cad94[a] >> 12;
+    y1 = (v7 >> 12) + 32 + v6;
+    y0 = v6 - 16;
+    h0 = y1 - y0;
+    v9 = y0 + (h0 >> 1);
+    v11 = h0 >> 1;
+    x1 = (v5 >> 12) + 48 + v4;
+    x0 = v4 - 32;
+    w = x1 - x0;
+    v8 = x0 + (w >> 1);
+    v10 = w >> 1;
+
     for (i = 0; i != n; i++) {
         if (!(*v2 & 1)) {
             u16 h;
@@ -2423,37 +2421,24 @@ void func_ov000_0209b040(s32 a) {
                 }
             }
             if (e->mUnk_12 & 4) {
-                b++;
+                h++;
             } else {
-                v12 = e->mUnk_04 << 4;
-                v13 = e->mUnk_06 << 4;
-                c = v1->mUnk_02 + e->mUnk_08 << 4;
-                v14 = c + ((s32) v12 >> 1);
-                v15 = (v1->mUnk_04 + e->mUnk_0a << 4) + (v13 >> 1);
-                d = v8 - v14;
-                if (d < 0) {
-                    d = -d;
-                }
-                q = ((s16) q < 0) ? (-q) : (v10 + (v12 >> 1));
+                v14 = (v1->mUnk_02 + e->mUnk_08 << 4) + ((v12 = e->mUnk_04 << 4) >> 1);
+                v15 = (v1->mUnk_04 + e->mUnk_0a << 4) + ((v13 = e->mUnk_06 << 4) >> 1);
+                d = func_ov000_0209b040_inline1(v8 - v14);
+                q = func_ov000_0209b040_inline1(v10 + (v12 >> 1));
                 if (d <= q) {
-                    d = v9 - v15;
-                    if (d < 0) {
-                        d = -d;
-                    }
-                    q = v11 + (v13 >> 1);
-                    if (q < 0) {
-                        q = -q;
-                    }
+                    d = func_ov000_0209b040_inline1(v9 - v15);
+                    q = func_ov000_0209b040_inline1(v11 + (v13 >> 1));
                     if (d <= q) {
                         h++;
                     }
                 }
-                if (b != 0) {
+                if (h != 0) {
                     if (func_020202a0() == 2) {
-                        f = data_02088f48.mUnk_5be[a ^ 1] & 0x49;
-                        if (!((u8) f)) {
+                        if (!((u8) (data_02088f48.mUnk_5be[a ^ 1] & 0x49))) {
                             if (func_ov000_0209bddc(v1, e, a ^ 1)) {
-                                b = 0;
+                                h = 0;
                             }
                         }
                     }

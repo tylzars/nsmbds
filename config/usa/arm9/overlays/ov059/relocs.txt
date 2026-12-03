@@ -1,6 +1,6 @@
 from:0x02172704 kind:arm_call to:0x02172d98 module:overlay(59)
 from:0x02172750 kind:arm_call to:0x021727e0 module:overlay(59)
-from:0x02172d68 kind:load to:0x02080704 module:autoload(2)
+from:0x02172d68 kind:load to:0x02080304 add:0x400 module:autoload(2)
 from:0x02172d90 kind:load to:0x02080304 module:autoload(2)
 from:0x02172dec kind:arm_call to:0x020ab8b8 module:overlay(0)
 from:0x02172e24 kind:arm_call to:0x020a11a8 module:overlay(0)

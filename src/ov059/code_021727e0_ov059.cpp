@@ -1,22 +1,25 @@
 #include "ov059/code_021727e0_ov059.h"
 
-static inline void func_ov059_021727e0_inline(Unk021727e0A *a) {
+static inline void func_ov059_021727e0_inline(Unk021727e0A *b) {
+    Unk021727e0A *a = b;
     reg_G3_TEXIMAGE_PARAM = a->mUnk_00;
     reg_G3_TEXPLTT_BASE = a->mUnk_04;
 }
 
-// non-matching: size, frame: sub sp, sp, #76 vs sub sp, sp, #84; lsl r2, r4, #15 vs mov r4, #16384 and add r4, r4,
-// #16384; mov r4, #98304 vs mov r4, #131072 and sub r4, r4, #32768; size 0x5a0 vs 0x5b8
 void Unk0217472cA::func_ov059_021727e0(s32 a) {
+    s32 v13;
     s16 v1 = mUnk_34;
+    s32 v5 = 0x4000;
+    s32 v6 = 0x20000;
+    u16 v11 = 0x1000;
+    v13 = MUL_FIXED12_ROUNDED(v1, v5) << 12 >> 16;
+    s32 v4 = v13;
+    s16 v3 = -0x1000;
+    v3 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+    v6 -= 0x8000;
     func_ov059_021727e0_inline(&mUnk_00);
-    s32 v2 = 0x1000;
-    s16 v3 = -v2 - (MUL_FIXED12_ROUNDED(a, data_02080704) >> 4);
-    s16 v4 = MUL_FIXED12_ROUNDED(v1, 0x4000) << 12 >> 16;
-    s32 v7 = 1;
-    s32 v5 = v7 * 0x4000 + 0x4000;
-    s32 v6 = 0x20000 - v5;
-    reg_G3_BEGIN_VTXS = v7;
+    v5 += 0x4000;
+    reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
     reg_G3_VTX_16 = 0xf000;
     reg_G3_VTX_16 = 0;
@@ -29,41 +32,40 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     reg_G3_VTX_XY = (u16) v3 | v9;
     reg_G3_END_VTXS = 0;
     func_ov059_021727e0_inline(&mUnk_10);
-    s32 v10 = v6 >> 8;
-    reg_G3_BEGIN_VTXS = v7;
+    reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
     reg_G3_VTX_XY = 0;
     reg_G3_TEXCOORD = 0x2000100;
-    reg_G3_VTX_XY = v2;
+    reg_G3_VTX_XY = 0x1000;
     reg_G3_TEXCOORD = 0x1c00100;
     reg_G3_VTX_XY = (u16) (s16) -v3 | v9;
     reg_G3_TEXCOORD = 0x1c00000;
     reg_G3_VTX_XY = v9;
     reg_G3_END_VTXS = 0;
-    u16 v11 = v2 + 0x1000;
-    s16 v12 = MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]);
-    s16 v13 = MUL_FIXED12_ROUNDED(v5, v1) << 12 >> 16;
-    s16 v14 = -v2 - (v12 >> 4);
-    s32 v15 = 0x20000 - v7 * 0x4000;
-    s32 v8 = v7;
+    s16 v14;
     u32 v16;
-    do {
-        u32 v17 = (u16) (v15 << 8 >> 16) << 16;
+    s32 v15 = 0x1c000;
+    v13 = MUL_FIXED12_ROUNDED(v5, v1) << 12 >> 16;
+    v11 += 0x1000;
+    v14 = -0x1000;
+    v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+    for (s32 v7 = 1; v7 < 8; v7++) {
         func_ov059_021727e0_inline(&mUnk_00);
-        reg_G3_BEGIN_VTXS = v8;
+        u32 v17 = (u16) (v15 << 8 >> 16) << 16;
+        reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = v17;
         reg_G3_VTX_XY = (u16) v3 | (u16) v4 << 16;
         reg_G3_TEXCOORD = v17 | 0x100;
         reg_G3_VTX_XY = (u16) v4 << 16;
-        u32 v18 = (u16) (s16) v10 << 16;
-        v16 = (u16) v13 << 16;
+        u32 v18 = (u16) (s16) (v6 >> 8) << 16;
         reg_G3_TEXCOORD = v18 | 0x100;
+        v16 = (u16) v13 << 16;
         reg_G3_VTX_XY = v16;
         reg_G3_TEXCOORD = v18;
         reg_G3_VTX_XY = (u16) v14 | v16;
         reg_G3_END_VTXS = 0;
         func_ov059_021727e0_inline(&mUnk_10);
-        reg_G3_BEGIN_VTXS = v8;
+        reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = v17;
         reg_G3_VTX_XY = (u16) v4 << 16;
         reg_G3_TEXCOORD = v17 | 0x100;
@@ -73,20 +75,19 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
         reg_G3_TEXCOORD = v18;
         reg_G3_VTX_XY = v16;
         reg_G3_END_VTXS = 0;
-        v10 -= 0x40;
-        v15 = v6;
-        v6 = v15 - 0x4000;
-        v5 += 0x4000;
         v3 = v14;
         v4 = v13;
+        v15 = v6;
+        v6 -= 0x4000;
+        v5 += 0x4000;
         v13 = MUL_FIXED12_ROUNDED(v5, v1) << 12 >> 16;
-        v11 = v11 + 0x1000;
-        v7++;
-        v14 = -v2 - ((s32) (((s64) a * (s64) data_02080304[v11 >> 4 << 1] + 0x800) >> 12) >> 4);
-    } while (v7 < 8);
+        v11 += 0x1000;
+        v14 = -0x1000;
+        v14 -= MUL_FIXED12_ROUNDED(a, data_02080304[v11 >> 4 << 1]) >> 4;
+    }
     func_ov059_021727e0_inline(&mUnk_08);
     u16 v19 = (s16) (v4 + 0x1000);
-    reg_G3_BEGIN_VTXS = v8;
+    reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = v16 | 0xf000;
     reg_G3_TEXCOORD = 0x1000100;
@@ -97,7 +98,7 @@ void Unk0217472cA::func_ov059_021727e0(s32 a) {
     reg_G3_VTX_XY = v19 << 16 | 0xf000;
     reg_G3_END_VTXS = 0;
     func_ov059_021727e0_inline(&mUnk_18);
-    reg_G3_BEGIN_VTXS = v8;
+    reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = v16;
     reg_G3_TEXCOORD = 0x1000100;

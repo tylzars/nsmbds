@@ -60,6 +60,10 @@ typedef struct Unk02048890N {
     /* c0 */ u8 mUnk_c0[2][0x400];
 } Unk02048890N;
 
+typedef struct Unk02048890Q {
+    u8 mUnk_00[2];
+} Unk02048890Q;
+
 typedef struct Unk02048890E {
     /* 00 */ Unk02048890B mUnk_00;
     /* 04 */ u32 mUnk_04;

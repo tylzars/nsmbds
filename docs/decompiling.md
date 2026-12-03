@@ -598,6 +598,85 @@ function does not belong here.
   with their own `if (a < 0)`; registers handed down in the wrong order to values living through a loop -> the order of their
   declarations (the one with the lowest register last); a counter and its limit swapped in one of two similar loops -> that loop's
   limit in its own variable (UnkStruct_0218ba40::func_ov109_02189c28).
+- Arguments of a call prepared in pieces around two `cond ? a : b` arguments (`sub` and `eor` first, their `and #255` later) ->
+  each piece in its own local before the call, the narrowing one in a `u8` local placed before the last conditional; the local of
+  the first piece declared before the others (UnkStruct_0216cda4::func_ov054_02153604).
+- The address of the second argument is loaded before the address of the first one -> a `cond ? x : x` with the same value in both
+  arms as that argument: the condition goes away and the value is still worked out first (func_ov130_02123824; also the first
+  argument, an address made before the stores that precede the call: Unk020f8e78::func_ov010_020f92ac).
+- `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v` (func_01ff8768).
+- A loop over an array inside a struct whose start, limit and zero come in the order zero, start, limit -> index the array itself:
+  `l - j->arr` and `l->next >= &j->arr[6]`, no locals for the start and no address of the member after the array (func_02048204).
+- `mul r, i, #size` worked out once and shared by two element accesses, in a register above later locals -> the byte offset in a local
+  declared before those locals, the elements reached with a cast of base + offset (func_02048890).
+- `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and the last term
+  added in the next statement, or the last term read through `cond ? x : x` (func_0205ac2c).
+- A long run of stores of constants where only two pool-address registers are swapped from the start -> the stores of another constant
+  (-1, 16) leave their place in the source and are only sorted together in the output: move one of them between the later zero stores
+  (func_02006cf4).
+- A shift result that is spilled only after the next value is ready, with the shift in r2 instead of r1 -> the
+  conditional value worked out in a local before the statements that round and shift; a flag tested in several places
+  with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values each time
+  (func_0205e464).
+- A shift of a local that is also the product (`mov rN, #32; lsreq rN, rN, #1; mul r0, rN, r0; mov rN, r0`) -> the same
+  u32 local set, shifted in an `if` and multiplied (func_0205e464).
+- Several table loads at the head of a function with registers that fit only in another order -> the pointers of the
+  loop are read first (each indexed by the same value), then the four values (two of them shifted where they are read),
+  then the sums of one axis complete, then the other axis (func_ov000_0209b040).
+- Two halfword values worked out before the word store that precedes them -> in that block the two arrays are addressed
+  by name (not through the walking pointers, which start after it), the values in s16 locals set before both stores
+  (UnkStruct_02188844::func_v9).
+- Compare of a value placed before a three-instruction sum where the sum should come first -> counters of the following
+  loop that are zeroed several statements early are zeroed right before the loop instead (fewer values in use at the
+  sum) (UnkStruct_020a6c28::func_ov000_020a94c8).
+- `a |= b` written as its own statement before a masked store of a member, then `z |= a & mask` after it -> the `orr`
+  gets the register after the one of the stored value (UnkStruct_020a6c28::func_ov000_020a94c8).
+- A mask kept in r3 through a block although it is only shifted after it, with the zero of the block in r6 -> the
+  masked and shifted value set in one statement between the other reads, before the conditional, its local declared
+  first (UnkStruct_02184c9c::func_v0).
+- A sum whose terms come out in the other order (`add sl, r1, r2` for product + base, then the member) -> the sum in
+  three statements, `v = product; v += base; v += member;` (UnkStruct_02184c9c::func_v0).
+- A counter compared unsigned that is hoisted as two values (an address of the loop not moved out of it while a constant
+  address is) -> the counter is `unsigned long`, not `u32` (func_0200a594).
+- Failed tests that branch to one shared `return 0` at the end, where early returns give a conditional return at each test
+  -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (func_01ffdbb8, func_01ffdd88).
+- Two halves whose signs are fixed under conditions interleaved -> a local for each, both divided first, then the two `if`s.
+- Values read by a shared inline block in the wrong registers -> order the reads by the registers wanted, the value with the
+  last choice first (func_01ffb2f4).
+- A zero kept in a register and OR-ed with the first call result, where it folds to `orr #0` -> set the zero before the `if`
+  that precedes the call; `orr #0` -> set it right before the call (func_01ffb2f4).
+- An index one past the other in a saved register that is coloured too early -> `f = i++` (func_01ffb2f4).
+- `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (func_01ffb2f4).
+- A flag (`hd & 32`) computed after the calls where it should be kept in a saved register before them -> an equal-arm
+  conditional on that flag (`c ? x : x`) applied to a value read between (func_0207eeb4).
+- One shared local in several `switch` cases takes the wrong register in one of them -> give that case its own local
+  (func_0207eeb4).
+- A value stored to its stack slot and loaded again though nothing takes its address -> `volatile` local (func_0207eeb4).
+- Zeros loaded on each failed part of a test, then `cmp r0, #0` (`ldreq r0, [sp]`, `movne r0, r4`) -> the test is an inline
+  function with `return 0` for each part and `return 1` at the end (Unk020a70a0::func_ov000_020a70a0).
+- Stack slots of kept values follow the declaration order of the locals -> declare the locals in slot order.
+- A class local's vtable store late among the first statements -> declare it after the other locals are set.
+- The counter of an inner loop set before the values worked out ahead of the loop -> set it as a statement before them,
+  not in the `for`.
+- A packed value written before a test and again inside the branch, written out in full in both places instead of kept
+  in a local, is kept in a register that is picked after the byte read and the shifted half.
+- A local class whose members are stored, shifted and stored one after the other is written as four statements in that
+  order (set, shift, set, shift), not as a constructor call with the shifts after it.
+- A difference that the last block reads before the calls is a local declared at the top of that block.
+- In a start-up function, class objects built one after the other where only the first stores its members from shared
+  registers, and each later one loads its address first and stores each member right after its load, are one array with
+  an initializer list (`T data[2] = { T(1, 2), T(3, 4) };`), also when each has its own destructor registration.
+- A constant built in two instructions (`mov r, #0x4000; add r, r, #0x4000` or `mov` then `sub`) and then stepped in a
+  loop is `s32 v = 0x4000; v += 0x4000;` with the loop step also `v += c`. The sum folds when the loop is written
+  `do { } while` with the counter set earlier; a plain `for (s32 i = 1; i < 8; i++)` with the next values computed at the
+  end of the body keeps it.
+- A 64 bit product of a stepped value that is replaced by a running 64 bit sum (`adds`/`adc` of two stack pairs per turn)
+  while the stepped value itself is still updated: same plain `for`, product written after the step at the body's end and
+  once before the loop.
+- A constant kept in one register for both a product before the loop and one at the loop's end (`sub r, k, x, asr #4`):
+  `v = -0x1000;` then `v -= x >> 4;` in two statements instead of `-0x1000 - (x >> 4)`.
+- A value with a stack slot after those of the compiler's own temporaries is a local used for two separate purposes
+  (here also the value before the loop, copied on into another local).
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.
