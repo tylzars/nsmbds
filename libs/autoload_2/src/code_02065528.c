@@ -2,32 +2,6 @@
 
 extern u32 data_020942a4;
 
-// non-matching: sub r1, r2, #64 @ 0x40 with str r1, [r0, #56] and ands r1, r0, #1, not sub r2, r2, #64 @ 0x40 with str r2, [r0, #56] and ands r1, r1, #1; 3 words differ
-void func_0206560c(Unk02064dd8 *a, void (*b)(u32), u8 *c) {
-    u32 d;
-    b = (void (*)(u32))((u32) b + 4);
-    a->mUnk_40 = (u32) b;
-    a->mUnk_44 = c;
-    c -= 64;
-    a->mUnk_38 = c;
-    a->mUnk_00 = (d & 1) ? (63) : (31);
-    d = (u32) b;
-    a->mUnk_04 = 0;
-    a->mUnk_08 = 0;
-    a->mUnk_0c = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0;
-    a->mUnk_18 = 0;
-    a->mUnk_1c = 0;
-    a->mUnk_20 = 0;
-    a->mUnk_24 = 0;
-    a->mUnk_28 = 0;
-    a->mUnk_2c = 0;
-    a->mUnk_30 = 0;
-    a->mUnk_34 = 0;
-    a->mUnk_3c = 0;
-}
-
 u32 func_020655f4(void) {
     data_020942a4 = data_020942a4 + 1;
     return data_020942a4;

@@ -6,20 +6,6 @@ extern void func_020689f0(void);
 extern void func_020045ec(void);
 extern u16 data_02096174;
 extern Unk02096178 data_02096178;
-extern Unk020961b4 data_020961b4;
-
-void func_0206c4d8(u32 a, u32 b) {
-    data_020961b4.mUnk_0c = a;
-}
-
-// non-matching: ldr r1, [pc, #12] with ldr r0, [r1], not ldr ip, [pc, #12] with ldr r0, [ip]; 2 words differ
-void func_0206c4c0(void) {
-    vu32 *a;
-
-    a = &data_020961b4.mUnk_00;
-    do {
-    } while (*a == 1);
-}
 
 void func_0206c200(u32 a, u32 b, u32 c) {
     u32 f;
