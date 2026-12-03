@@ -377,13 +377,9 @@ BOOL func_ov033_0214425c(void) {
     return TRUE;
 }
 
-// non-matching: this in fp, not sl; mov r0, #2048 with str r0, [sp, #16], not mov fp, #2048; sub sp, sp, #28, not sub
-// sp, sp, #20; size 0x134 vs 0x11c
 s32 UnkStruct_021446e4::func_v15() {
-    s32 v1 = 0;
-    s32 v2 = 0;
-    s32 v3 = 0;
     for (s32 i = 0; i < 5; i++) {
+        UnkStruct_020194e0 *q = &mUnk_f84[i];
         void *v4 = func_02009cb4(data_ov033_0214452c[i]);
         void *v5 = func_02009cb4(data_ov033_02144540[i]);
         if (mUnk_f84[i].func_02019530((NNSG3dResFileHeader *) v4, v5, 0, 0, 0) == 0) {
@@ -391,11 +387,11 @@ s32 UnkStruct_021446e4::func_v15() {
         }
         void *v6 = func_02009cb4(data_ov033_02144554[i]);
         if (((UnkStruct_02018c3c *) &mUnk_12cc[i])
-                ->func_02018e74((Unk02018e74B *) &mUnk_f84[i].mUnk_04, v6, v1, (u32) mUnk_f84[i].mUnk_5c) == 0) {
+                ->func_02018e74((Unk02018e74B *) &q->mUnk_04, v6, 0, (u32) mUnk_f84[i].mUnk_5c) == 0) {
             return FALSE;
         }
-        mUnk_f84[i].func_02019440(v2, v2, 0x800, v2);
-        *mUnk_12cc[i].mUnk_14 = v3;
+        mUnk_f84[i].func_02019440(0, 0, 0x800, 0);
+        *mUnk_12cc[i].mUnk_14 = 0;
     }
     return TRUE;
 }

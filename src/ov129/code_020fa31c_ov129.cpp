@@ -527,25 +527,28 @@ void UnkStruct_020f9824::func_ov129_020fb258(s32 a) {
     }
 }
 
-// non-matching: size: v6 in r9, not r6; i of the first loop in r0, not r2; v2 in r6, not r0; a second ldr r1, [sl,
-// #3056] before the next ldr r1, [fp, r1, lsl #2]; size 0x1b8 vs 0x1b4
 void UnkStruct_020f9824::func_ov129_020fb330() {
     s32 v1;
+    s32 v4;
+    s32 v3;
+    s32 ii;
+    s32 v6;
     do {
         mUnk_f42 = 0;
-        s32 v6 = mUnk_bf4;
+        v6 = mUnk_bf4;
         for (s32 i = 0; i < v6; i++) {
             s32 v2 = mUnk_bf8 - 4;
+            s32 w = mUnk_bf0;
             mUnk_c00[i] = data_ov129_0211acc0[v2][i] << 12;
             mUnk_c90[i] = data_ov129_0211accc[v2][i] << 12;
-            mUnk_e5e[i] = data_ov129_0211b05c[mUnk_bf0][i];
-            mUnk_e82[i] = data_ov129_0211b05c[mUnk_bf0][i];
+            mUnk_e5e[i] = data_ov129_0211b05c[w][i];
+            mUnk_e82[i] = data_ov129_0211b05c[(u32) w][i];
             mUnk_eee[i] = 0;
             v6 = mUnk_bf4;
         }
-        s32 v3 = mUnk_bfc;
-        for (s32 i = 0; i < v3; i++) {
-            s32 v4 = (func_0200e6f4() >> 16 & 0x7fff) * v6 >> 15;
+        v3 = mUnk_bfc;
+        for (ii = 0; ii < v3; ii++) {
+            v4 = (func_0200e6f4() >> 16 & 0x7fff) * v6 >> 15;
             func_ov129_020fb258(v4);
             mUnk_f12[mUnk_f42] = v4;
             mUnk_f42++;

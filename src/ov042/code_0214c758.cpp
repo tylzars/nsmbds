@@ -11,26 +11,27 @@
 #include "main/code_02013c00.h"
 #include "ov042/code_0214b39c.h"
 
-// non-matching: frame, pool, regs, order: same size; the two address adds at +0x30 and +0x38 use r3 and r2 (not r5 and r1); the stores of the pair at [sp] come before the stores to [sp, #8]..[sp, #20] instead of after the vtable store and field loads; the ldrh/strh pairs from +0xa0..+0xa4 are loaded in r5/r3 order (not ip/r3) and the three pool words are loaded in a different order
+static inline BOOL func_ov042_0214c758_inline(Unk0214bcecFn *a, Unk0214bcecFn b) {
+    return *a == b;
+}
+
 s32 UnkStruct_0214bcec::func_v9() {
     if (mUnk_4b7 != 0) {
         Unk0214c758A *p = (Unk0214c758A *) func_0204d6a8(mUnk_4ac);
         if (p != 0) {
             Unk0214c758B *q = &p->mUnk_83c;
-            Unk0214c758C *r = &p->mUnk_84c;
             mUnk_5c.x = q->mUnk_04;
             mUnk_5c.y = q->mUnk_08;
             mUnk_5c.z = q->mUnk_0c;
+            Unk0214c758C *r = &p->mUnk_84c;
             mUnk_9c.mUnk_04 = r->mUnk_04;
             mUnk_9c.mUnk_06 = r->mUnk_06;
             mUnk_9c.mUnk_08 = r->mUnk_08;
         }
     }
-    Unk0214bcecFn f = data_ov042_02152398;
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
-    BOOL e = mUnk_49c == f;
-    if (e) {
+    if (func_ov042_0214c758_inline(&mUnk_49c, data_ov042_02152398)) {
         return 1;
     }
     func_ov000_020a04c0(&v1, &v2, 1);

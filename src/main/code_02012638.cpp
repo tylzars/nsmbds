@@ -181,11 +181,8 @@ u32 func_02012d70(u32 a, Unk02088bdc *b) {
     return func_02012d98(a, b);
 }
 
-void func_02012d6c(u32 a) {}
+void func_02012d6c(u32 a, Unk02088bdc *b) {}
 
-// non-matching: the copy back into data_02088bdc is ldr r1, [sp, #4] then str r1, [sl, #4] pairs through r1,
-// not twelve ldr loads into r3, r2, r1, r0, r9, sl, ... before the str run (str r3, [ip]);
-// the ldm/stm and ldrb copies use other registers (ldrb r8, [sp, #92] vs ldrb r5, [sp, #92]); 57 words differ
 void func_02012abc(Unk02012abc *a) {
     Unk02088bdc s = data_02088bdc;
     s32 i;
@@ -220,19 +217,18 @@ void func_02012abc(Unk02012abc *a) {
             a->mUnk_10 = 0;
         }
     }
-    Unk02088bdcB *d = &data_02088bdc;
-    *d = s;
-    data_02088c20 = s.mUnk_44;
+    *(Unk02088bdcB *) &data_02088bdc = s;
+    data_02088bdc.mUnk_44 = s.mUnk_44;
     data_02088bdc.mUnk_54 = s.mUnk_54;
     data_02088bdc.mUnk_58 = s.mUnk_58;
     data_02088bdc.mUnk_5c = s.mUnk_5c;
     data_02088bdc.mUnk_5d = s.mUnk_5d;
     data_02088bdc.mUnk_5e = s.mUnk_5e;
     data_02088bdc.mUnk_5f = s.mUnk_5f;
-    data_02088c3c = s.mUnk_60;
-    data_02088c4c = s.mUnk_70;
-    data_02088d14 = s.mUnk_138;
-    data_02088e04 = s.mUnk_228;
+    data_02088bdc.mUnk_60 = s.mUnk_60;
+    data_02088bdc.mUnk_70 = s.mUnk_70;
+    data_02088bdc.mUnk_138 = s.mUnk_138;
+    data_02088bdc.mUnk_228 = s.mUnk_228;
 }
 
 s32 func_02012a20(void) {
@@ -358,26 +354,23 @@ void func_02012714(void) {
     data_02088b60 = 57;
 }
 
-// non-matching: regs, sched: zero in fp, -1 in sl, 1 in r9 and -2 in r8, not r6, r5, r4 and lr; from +0x5c the stores
-// run in a different order (the zero stores through r7 and r6 come before the str sl, [lr] run, not interleaved with
-// str r4, [r3], str r5, [r2] and str lr, [r0]); 33 words differ
 void func_02012638(void) {
     data_02088b84 = 0;
+    data_02088b70 = -1;
+    data_02088b6c = 0;
+    data_02088b74 = 1;
+    data_02088b64 = -1;
     data_02088b94[0] = 0;
+    data_02088b4c = 0x100;
     data_02088b94[1] = 0;
     data_02088b94[2] = 0;
     data_02088b94[3] = 0;
-    data_02088b8c[0] = 0;
-    data_02088b8c[1] = 0;
-    data_02088b6c = 0;
-    data_02088b7c = 0;
-    data_02088b50 = 0;
-    data_02088b70 = -1;
-    data_02088b64 = -1;
-    data_02088b80 = -1;
-    data_02088b74 = 1;
-    data_02088b78 = 1;
-    data_02088b4c = 0x100;
     data_02088b88 = -2;
     data_02088b68 = -2;
+    data_02088b80 = -1;
+    data_02088b7c = 0;
+    data_02088b8c[0] = 0;
+    data_02088b8c[1] = 0;
+    data_02088b50 = 0;
+    data_02088b78 = 1;
 }

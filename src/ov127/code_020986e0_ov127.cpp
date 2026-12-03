@@ -453,11 +453,11 @@ static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
     MIi_CpuClear16(v, d, n);
 }
 void UnkStruct_02099be0::func_ov127_020992bc(u8 a, s32 b, s32 c) {
-    s32 i;
     s32 v;
+    s32 i;
     mUnk_6c = a;
     mUnk_70 = b;
-    for (i = 0, v = (u32) i + (c << 12); i < 0x300; i++, v++) {
+    for (i = 0, v = i, v += c << 12; i < 0x300; v++, i++) {
         switch (mUnk_70) {
             case 0:
                 if (mUnk_6c != 0) {

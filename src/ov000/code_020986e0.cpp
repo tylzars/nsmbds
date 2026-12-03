@@ -3212,7 +3212,7 @@ void UnkStruct_020986e0::func_ov000_02099884(u8 a) {
     }
 }
 
-void UnkStruct_020986e0::func_ov000_020995a4(u32 a, s32 b, BOOL c, u8 d, BOOL e) {
+void UnkStruct_020986e0::func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e) {
     if (c == 0) {
         if (b != 0) {
             if (d == 0) {

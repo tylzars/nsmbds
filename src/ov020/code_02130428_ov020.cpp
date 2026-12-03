@@ -18,7 +18,7 @@ static inline BOOL func_ov020_02130a54_inline_b(UnkStruct_021284e8 *a) {
 
 // non-matching: this in r5, b in r4 and c in r7, not r6, r5 and r4; mov r6, r7 and cmp r0, r6, not mov r1, r4 and cmp
 // r0, r4; ldr r0, [r2] after adds r1, ip, r0, not before add r3, r7, r3; 177 words differ (first +0x8)
-BOOL UnkStruct_021330a4::func_ov020_02130428(s32 a) {
+BOOL UnkStruct_021330a4::func_ov020_02130428() {
     u32 b = mUnk_8b0;
     u8 c = mUnk_8b5;
     s32 d = b * 2 + c * 4 + mUnk_834[0].mUnk_08 + mUnk_834[1].mUnk_08;

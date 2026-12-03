@@ -119,16 +119,14 @@ void func_ov000_020b02ac(u16 a) {
     data_ov000_020cacbc = a;
 }
 
-// non-matching: v1 (ldrh from data_ov000_020cacbc) in r0 and v in ip, not ip and r0;
-// the t sums use r4 and ip vs ip and r0 (and r4, r3, #240 vs and ip, r3, #240); 88 words differ
 u16 Unk020af0cc::func_ov000_020aff70(u16 b, u16 c, u16 d) {
-    u32 k;
-    u16 v1;
+    u16 k;
     u16 t;
     u16 v2;
-    u32 v;
     u16 *v3;
     u8 x;
+    s32 v1;
+    u32 v;
 
     t = (d & 0x100) << 1;
     t = (c & 0x100) + t;
@@ -187,20 +185,18 @@ u16 Unk020af0cc::func_ov000_020aff70(u16 b, u16 c, u16 d) {
     }
     if (v == 0) {
         v3 = data_ov000_020c74d4;
-        if (v3[0] != 0xffff) {
-            for (k = 0; v3[k] != 0xffff; k++) {
-                if (b == v3[k]) {
-                    (data_ov000_020cad44)[v2] = data_ov000_020c723c[k];
-                    return b;
-                }
+        for (k = 0; v3[k] != 0xffff; k++) {
+            if (b == v3[k]) {
+                (data_ov000_020cad44)[v2] = data_ov000_020c723c[k];
+                return b;
             }
         }
     }
-    if (v == 0) {
-        (data_ov000_020cad44)[v2] = v;
-    } else {
+    if (v != 0) {
         (data_ov000_020cad44)[v2] = v;
         b = data_ov000_020c7eac[0];
+    } else {
+        (data_ov000_020cad44)[v2] = v;
     }
     return b;
 }
@@ -459,11 +455,10 @@ BOOL Unk020af0cc::func_ov000_020af790(u16 b, u16 c) {
     return (p[t] & data_ov000_020c77d8[(b & 0xf0) >> 4]) != 0;
 }
 
-// non-matching: k in r2 and g in r3 in the table search, not r3 and r2; h in r6 and v1 in r1, not r1 and r6;
-// no lsl r1, fp, #16 and lsr r1, r1, #16 before add r1, fp, #8 at +0x3f4; size 0x47c vs 0x484
 void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
     Unk020af0cc *p = (Unk020af0cc *) a;
     u16 *q;
+    u16 k;
     u16 f;
     u16 g;
     s32 n;
@@ -474,8 +469,6 @@ void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
     u16 i;
     u16 j;
     u8 r;
-    u16 k;
-    u16 *t;
     u16 v2;
     u16 y;
 
@@ -501,17 +494,16 @@ void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
         {
             BOOL e2 = data_02085a84 != 0;
             if (!e2) {
-                t = &data_ov000_020c7818;
                 k = 0;
                 g = 0;
-                if (t[0] != 0xffff) {
+                if ((&data_ov000_020c7818)[0] != 0xffff) {
                     do {
                         k++;
-                        if (*q == t[k]) {
+                        if (*q == (&data_ov000_020c7818)[k]) {
                             g++;
                             break;
                         }
-                    } while (t[k] != 0xffff);
+                    } while ((&data_ov000_020c7818)[k] != 0xffff);
                 }
                 if (g != 0) {
                     func_ov000_020af844(p, b, c);
@@ -522,16 +514,18 @@ void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
         *q = f;
     }
     h = p->mUnk_7228[n];
-    x = ((u32) data_ov000_020caf20[n].mUnk_00 << 4) >> 16;
     i = h + 0x170;
     j = 0x80 - h;
+    x = (u16) (data_ov000_020caf20[n].mUnk_00 >> 12);
     v1 = data_0208b168[0]->mUnk_02 & 0x20;
     if (v1) {
         u16 v3;
         u16 v4;
 
-        v3 = (x - j) & p->mUnk_0470;
-        v4 = (x + i) & p->mUnk_0470;
+        s32 v7 = x - j;
+        s32 v8 = x + i;
+        v3 = v7 & p->mUnk_0470;
+        v4 = v8 & p->mUnk_0470;
         r = 0;
         if (v3 < v4) {
             if (v3 < b) {
@@ -594,7 +588,7 @@ void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e) {
         Unk020af0ccA *e2 = &v6[r];
 
         v6[r].mUnk_00 = (s32) p->func_ov000_020b02bc(b, (c & 0xfff0));
-        e2->mUnk_04 = (s32) p->func_ov000_020b02bc(b, (c & 0xfff0) + 8);
+        e2->mUnk_04 = (s32) p->func_ov000_020b02bc(b, (u16) (c & 0xfff0) + 8);
         e2->mUnk_08 = f << 2;
         r++;
     }

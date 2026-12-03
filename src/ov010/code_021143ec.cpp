@@ -120,8 +120,7 @@ void UnkStruct_021284e8::func_ov010_021147a4(u8 b, s8 c) {
     }
     s32 v1 = mUnk_b4 < 0 ? -mUnk_b4 : mUnk_b4;
     if (b != 0) {
-        if ((mUnk_790 & 1) != 0 || (mUnk_788 & 0x30000) != 0 || mUnk_ba3 == 0 || (mUnk_77c & 1) != 0 ||
-            v1 < 0x3000) {
+        if ((mUnk_790 & 1) != 0 || (mUnk_788 & 0x30000) != 0 || mUnk_ba3 == 0 || (mUnk_77c & 1) != 0 || v1 < 0x3000) {
             mUnk_ba0 = 0;
         }
         if ((mUnk_790 & 1) != 0 || (mUnk_788 & 0x30000) != 0 || mUnk_ba3 == 0 || (mUnk_77c & 1) != 0) {
@@ -310,9 +309,10 @@ BOOL UnkStruct_021284e8::func_ov010_02114dd8(s32 b) {
     return 0;
 }
 
-// non-matching: v3 / v5 copy loads ldr r2, [r5, #1252], #1256, #1260, not ldr r1, [r5, #1252], add r2, r5, r0, ldr r0,
-// [r2, #4], ldr r2, [r2, #8]; mUnk_788 test: table base r0, mUnk_788 r2, byte r1, not base r1, mUnk_788 r0, byte r2;
-// size 0x40c vs 0x434
+static inline u32 func_ov010_02114e9c_inline(UnkStruct_021284e8 *a) {
+    return a->mUnk_788 & 0xc00;
+}
+
 BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
     s8 v1 = mUnk_b9e;
     switch (v1) {
@@ -356,13 +356,15 @@ BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
                             switch (mUnk_7ac) {
                                 case 3: {
                                     UnkStruct_02039208 v3;
-                                    v3.x = mUnk_2c4.mUnk_1cc[1].mRows[3].x;
-                                    v3.y = mUnk_2c4.mUnk_1cc[1].mRows[3].y;
-                                    v3.z = mUnk_2c4.mUnk_1cc[1].mRows[3].z;
+                                    Vec3 *p1 = (Vec3 *) &mUnk_2c4.mUnk_1cc[1].mRows[3];
+                                    v3.x = p1->x;
+                                    v3.y = p1->y;
+                                    v3.z = p1->z;
                                     func_02022b64(0x91, &v3);
-                                    v3.x = mUnk_2c4.mUnk_1cc[0].mRows[3].x;
-                                    v3.y = mUnk_2c4.mUnk_1cc[0].mRows[3].y;
-                                    v3.z = mUnk_2c4.mUnk_1cc[0].mRows[3].z;
+                                    Vec3 *p0 = (Vec3 *) &mUnk_2c4.mUnk_1cc[0].mRows[3];
+                                    v3.x = p0->x;
+                                    v3.y = p0->y;
+                                    v3.z = p0->z;
                                     func_02022b64(0x91, &v3);
                                     break;
                                 }
@@ -383,20 +385,23 @@ BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
                 case 2: {
                     s32 v4 = func_ov011_0212c61c();
                     if (func_ov011_0212c8ec() != 0 ||
-                        (v4 != 0 && ((mUnk_788 & 0xc00) & data_ov011_0212e250[data_ov011_0212e224[v4]]) != 0)) {
+                        (v4 != 0 &&
+                         (func_ov010_02114e9c_inline(this) & data_ov011_0212e250[data_ov011_0212e224[v4]]) != 0)) {
                         mUnk_b9e++;
                         func_ov011_0212b838(data_ov010_021226e0[mUnk_7aa], &mUnk_5c);
                         func_ov010_02120bb8(0x4b, 0, 0, func_ov010_021143ec_inline(this) != 0 ? 0x1000 : 0x3000, 0);
                         switch (mUnk_7ac) {
                             case 3: {
                                 UnkStruct_02039208 v5;
-                                v5.x = mUnk_2c4.mUnk_1cc[1].mRows[3].x;
-                                v5.y = mUnk_2c4.mUnk_1cc[1].mRows[3].y;
-                                v5.z = mUnk_2c4.mUnk_1cc[1].mRows[3].z;
+                                Vec3 *p1 = (Vec3 *) &mUnk_2c4.mUnk_1cc[1].mRows[3];
+                                v5.x = p1->x;
+                                v5.y = p1->y;
+                                v5.z = p1->z;
                                 func_02022b64(0x91, &v5);
-                                v5.x = mUnk_2c4.mUnk_1cc[0].mRows[3].x;
-                                v5.y = mUnk_2c4.mUnk_1cc[0].mRows[3].y;
-                                v5.z = mUnk_2c4.mUnk_1cc[0].mRows[3].z;
+                                Vec3 *p0 = (Vec3 *) &mUnk_2c4.mUnk_1cc[0].mRows[3];
+                                v5.x = p0->x;
+                                v5.y = p0->y;
+                                v5.z = p0->z;
                                 func_02022b64(0x91, &v5);
                                 break;
                             }
@@ -425,17 +430,12 @@ BOOL UnkStruct_021284e8::func_ov010_02114e9c(s32 b) {
     return 1;
 }
 
-// non-matching: mov r7, #1 for v3 is before cmp r2, #3 and mov r6, #0 for v4 after it, with moveq r0, r7, not moveq r0,
-// #1 before both movs; v5 copy loads ldr r0, [r8, #1252], #1256, #1260, not ldr r1, [r8, #1252], add r2, r8, r0, ldr
-// r0, [r2, #4], ldr r0, [r2, #8]; size 0x244 vs 0x25c
 void UnkStruct_021284e8::func_ov010_021152d0() {
-    s32 v3;
-    s32 v4;
+    s32 v3 = 1;
+    s32 v4 = 0;
     s32 v2;
     s32 v1 = mUnk_b4;
     v2 = data_ov010_02122d84[((v1 < 0 ? -v1 : v1) >> 8) & 0x1f];
-    v3 = 1;
-    v4 = 0;
     if (func_ov010_021143ec_inline(this) != 0) {
         v2 >>= 1;
         if (v2 < 0x1000) {
@@ -446,13 +446,15 @@ void UnkStruct_021284e8::func_ov010_021152d0() {
         switch (mUnk_7ac) {
             case 3: {
                 UnkStruct_02039208 v5;
-                v5.x = mUnk_2c4.mUnk_1cc[1].mRows[3].x;
-                v5.y = mUnk_2c4.mUnk_1cc[1].mRows[3].y;
-                v5.z = mUnk_2c4.mUnk_1cc[1].mRows[3].z;
+                Vec3 *p1 = (Vec3 *) &mUnk_2c4.mUnk_1cc[1].mRows[3];
+                v5.x = p1->x;
+                v5.y = p1->y;
+                v5.z = p1->z;
                 mUnk_ab0 = func_02022890(mUnk_ab0, 0x93, v5, 0, 0, 0, 0);
-                v5.x = mUnk_2c4.mUnk_1cc[0].mRows[3].x;
-                v5.y = mUnk_2c4.mUnk_1cc[0].mRows[3].y;
-                v5.z = mUnk_2c4.mUnk_1cc[0].mRows[3].z;
+                Vec3 *p0 = (Vec3 *) &mUnk_2c4.mUnk_1cc[0].mRows[3];
+                v5.x = p0->x;
+                v5.y = p0->y;
+                v5.z = p0->z;
                 mUnk_aac = func_02022890(mUnk_aac, 0x93, v5, 0, 0, 0, 0);
                 break;
             }

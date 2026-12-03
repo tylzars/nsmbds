@@ -30,7 +30,9 @@ struct Unk0200bed4B {
             u32 y : 8;
             u32 mUnk_08 : 2;
             u32 m : 2;
-            u32 mUnk_0c : 4;
+            u32 mUnk_0c : 1;
+            u32 mUnk_0d : 1;
+            u32 mUnk_0e : 2;
             u32 x : 9;
             u32 a : 5;
             u32 mUnk_1e : 2;
@@ -101,6 +103,10 @@ struct Unk0200c600A {
     }
     ~Unk0200c600A() {}
 };
+
+inline s32 func_0200b8c8_inline(s32 a, s32 b) {
+    return ((s64) a * b + 0x800) >> 12;
+}
 
 extern s32 data_020876f8;
 extern Unk02087fe0 data_02087fe0[];

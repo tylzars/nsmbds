@@ -26,3 +26,21 @@ void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
 Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g);
+
+static inline void func_ov130_02126780_inline(Unk0208b604 *a, s32 b, s32 c, s32 d, u32 e, u32 f, s32 g, u32 h, u32 i, u32 j, s32 k,
+                                              s32 l) {
+    if (g == 0x100 || g == 0x300) {
+        if (e == 3) {
+            *(u32 *) a = g | (h | (((c & 0xff) | (l << 25)) | (e << 10) | (f << 12)) | ((b & 0x1ff) << 16));
+        } else {
+            *(u32 *) a = g | (h | (((c & 0xff) | ((l << 25) | (i << 13))) | (e << 10) | (f << 12)) | ((b & 0x1ff) << 16));
+        }
+    } else {
+        if (e == 3) {
+            *(u32 *) a = g | (h | ((c & 0xff) | (e << 10) | (f << 12)) | ((b & 0x1ff) << 16));
+        } else {
+            *(u32 *) a = g | (h | ((c & 0xff) | (i << 13) | (e << 10) | (f << 12)) | ((b & 0x1ff) << 16));
+        }
+    }
+    a->mUnk_04 = j | (d << 10) | (k << 12);
+}

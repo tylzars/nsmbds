@@ -1,8 +1,5 @@
 #include "ov128/code_020f10ec_ov128.h"
 
-// non-matching: size, frame: v4 in case 1: mov r7, #0 before the first cmp r0, #0, not after ldrb r0, [r0]; str r3,
-// [r1, #3120] between its two ldrb loads; v4 in case 3: r0 with movne r0, #1, not r3 with mov r3, #0 before cmp r1, #0;
-// size 0xb70 vs 0xb74
 s32 UnkStruct_020ee5b0::func_v6() {
     if (mUnk_b3 == 0) {
         mUnk_b2 = 1;
@@ -28,7 +25,6 @@ s32 UnkStruct_020ee5b0::func_v6() {
             }
             break;
         case 1: {
-            s32 v4 = 0;
             if (mUnk_6f18 > 0) {
                 mUnk_6f18--;
                 if (mUnk_6f18 == 0) {
@@ -36,6 +32,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
                 }
             }
             u8 v3 = data_0208b4c4;
+            s32 v4 = 0;
             u8 v5 = data_0208b4c8[v3].mUnk_00;
             if (v5 != 0) {
                 if (data_0208b4c8[v3].mUnk_01 != 0) {
@@ -43,8 +40,10 @@ s32 UnkStruct_020ee5b0::func_v6() {
                 }
             }
             if (v4 != 0) {
+                s32 v6 = data_0208b4c8[v3].mUnk_03;
                 mUnk_5c2c.mUnk_04 = data_0208b4c8[v3].mUnk_02;
-                mUnk_5c2c.mUnk_08 = data_0208b4c8[v3].mUnk_03;
+                v6 = (u8) v6;
+                mUnk_5c2c.mUnk_08 = v6;
             } else if (v5 != 0) {
                 UnkStruct_020391e8 v5;
                 s32 v6 = data_0208b4c8[v3].mUnk_02;
@@ -158,10 +157,10 @@ s32 UnkStruct_020ee5b0::func_v6() {
             }
         case 3: {
             mUnk_b2 = 0;
-            s32 v4 = 0;
             if (mUnk_6f2c > 0) {
                 mUnk_6f2c--;
             }
+            s32 v4 = 0;
             u8 v3 = data_0208b4c4;
             if (data_0208b4c8[v3].mUnk_00 != 0) {
                 if (data_0208b4c8[v3].mUnk_01 != 0) {

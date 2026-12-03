@@ -50,8 +50,6 @@ s32 UnkStruct_0213ec04::func_v0() {
     return 1;
 }
 
-// non-matching: the vtable pointer is in fp and 1 in r4, not r4 and fp; the mUnk_1095 load is ldrb r2, [r0, #149], not
-// ldrb r1; d is in r1 for the ldrne and ldreq from [sp, #4] and [sp, #12], not r3; size 0x478 vs 0x474
 BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
     if (mUnk_ffa == 0) {
         mUnk_ffa = mUnk_ffa + 1;
@@ -75,7 +73,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
             }
             mUnk_904[i].x = mUnk_904[i].x + d;
             if (!(mUnk_ff0 & (1 << i))) {
-                mUnk_109e[i] = mUnk_109e[i] + e;
+                mUnk_109e[i] += e;
             }
             if (mUnk_ff4 != 0 && (mUnk_ff4 & (1 << i))) {
                 mUnk_1068[i] = mUnk_1068[i] + ((UnkStruct_021284e8 *) this)->mUnk_7c.y;
@@ -105,11 +103,8 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
                 }
                 mUnk_ffc[i].mUnk_04 = mUnk_cc.x;
                 mUnk_ffc[i].mUnk_08 = mUnk_cc.y;
-                UnkStruct_02039208 w = func_02045b90(
+                mUnk_904[i] = func_02045b90(
                     &mUnk_5c, (Vec3 *) &v1.x);
-                mUnk_904[i].x = w.x;
-                mUnk_904[i].y = w.y;
-                mUnk_904[i].z = w.z;
                 mUnk_cc.x = v2.x;
                 mUnk_cc.y = v2.y;
                 mUnk_cc.z = v2.z;
@@ -120,10 +115,10 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
         }
         if (mUnk_1d0.func_ov000_020a917c()) {
             UnkStruct_02039208 v3;
-            for (s32 j = mUnk_ff9 - 1; j > 0; j--) {
-                if (!(mUnk_ff0 & (1 << j)) && !(mUnk_ff4 & (1 << j))) {
+            for (i = mUnk_ff9 - 1; i > 0; i--) {
+                if (!(mUnk_ff0 & (1 << i)) && !(mUnk_ff4 & (1 << i))) {
                     v3 = func_02045bdc(
-                        &mUnk_5c, (Vec3 *) &mUnk_904[j].x);
+                        &mUnk_5c, (Vec3 *) &mUnk_904[i].x);
                     func_020223e4(v3.x, v3.y, v3.z);
                     break;
                 }

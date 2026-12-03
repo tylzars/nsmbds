@@ -305,19 +305,19 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
     }
 }
 
-// non-matching: ldrsb [r0, #172] in r5 and mov r4, #0 in r4, not r4 and r5; first word of data_ov010_02124590 in r3 and
-// ldr [r7, #2432] in r0, not r2 and r3; add r2, sp, #0 and mov r4, #1, not add r5, sp, #0 and mov ip, #1; ldr r1, [r7]
-// before mov r0, r7 at +0x110, not after it; 42 words differ (first +0x34)
+static inline BOOL func_ov010_020d475c_inline1(UnkStruct_021284e8 *v1, Unk020d0be4Fn a) {
+    return *(Unk020d0be4Fn *) ((u8 *) v1 + 0x980) == a;
+}
+
 BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
     UnkStruct_021284e8 *v1 = mUnk_544;
     if (v1 != 0) {
         s8 v2 = mUnk_5cc;
         if (v2 != -1) {
+            s32 v7 = 0;
             s8 v3 = v1->mUnk_7ac;
-            Unk020d0be4Fn v4 = data_ov010_02124590;
             s32 v5 = 0;
-            BOOL v8 = v4 == *(Unk020d0be4Fn *) ((u8 *) v1 + 0x980);
-            if (v8) {
+            if (func_ov010_020d475c_inline1(v1, data_ov010_02124590)) {
                 v5 = 1;
             }
             if (*((u8 *) v1 + 0x7c2) != 0) {
@@ -331,7 +331,7 @@ BOOL UnkStruct_020d0be4::func_ov010_020d475c() {
                 mUnk_5cc = -1;
                 return 0;
             }
-            s32 v7 = 0;
+            v7 = 0;
             u32 v6 = func_02020240(v2);
             if (mUnk_574 == 1) {
                 v1->func_ov011_0212b878(600);

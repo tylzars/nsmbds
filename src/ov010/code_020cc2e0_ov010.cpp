@@ -274,13 +274,18 @@ void UnkStruct_020ccb50::func_ov010_020ccc80(UnkStruct_02039208 *a) {
     mUnk_e2 = 0;
 }
 
-// non-matching: size, frame: rsb r1, r2, #16384 and mov r4, #16384 vs mov r3, #16384, sub r1, r3, r2 and
-// mov r4, r3; sub sp, sp, #12, not sub sp, sp, #36; smull/adds/adc temporaries and the loop registers rotate (smull r4,
-// r3, r6, r3 against smull r3, r4, r5, r3); size 0x220 vs 0x224
+static inline s32 func_ov010_020cccf8_inline(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
 void UnkStruct_020ccb50::func_ov010_020cccf8() {
-    s32 q = 0x4000;
+    u16 q = 0x4000;
     u16 e = mUnk_e0;
-    u16 n = e + (u16) (((u32) ((q - e) << 16) >> 20) + 0x40);
+    u16 d = q;
+    d -= e;
+    d >>= 4;
+    d += 0x40;
+    u16 n = e + d;
     if (n >= 0x4000) {
         mUnk_e2 = 1;
         mUnk_bc = data_ov010_02123c20;
@@ -288,30 +293,31 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     }
     s32 i = (u16) (n - 0x4000) >> 4;
     mUnk_e0 = n;
-    s32 s = MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]);
-    s32 c = MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]);
-    mUnk_00[0].mUnk_04 = -c >> 1;
-    mUnk_00[0].mUnk_08 = -s >> 1;
+    UnkStruct_020391e8 r(func_ov010_020cccf8_inline(mUnk_d8, data_02080304[i * 2 + 1]),
+                         func_ov010_020cccf8_inline(mUnk_d8, data_02080304[i * 2]));
+    mUnk_00[0].mUnk_04 = -r.mUnk_04 >> 1;
+    mUnk_00[0].mUnk_08 = -r.mUnk_08 >> 1;
     UnkStruct_020391e8 *p = mUnk_00;
+    UnkStruct_020391e8 *e1 = &mUnk_00[3];
     do {
         p[1].mUnk_04 = p[0].mUnk_04;
         p[1].mUnk_08 = p[0].mUnk_08;
-        p[1].mUnk_04 += c;
-        p[1].mUnk_08 += s;
-        c = -c;
+        p[1].mUnk_04 += r.mUnk_04;
+        p[1].mUnk_08 += r.mUnk_08;
+        r.mUnk_04 = -r.mUnk_04;
         p++;
-    } while (p < &mUnk_00[3]);
+    } while (p < e1);
     s32 j = mUnk_dc >> 4;
-    s32 v1 = data_02080304[j * 2];
     s32 v2 = data_02080304[j * 2 + 1];
-    p = mUnk_00;
+    s32 v1 = data_02080304[j * 2];
+    UnkStruct_020391e8 *p2 = mUnk_00;
+    UnkStruct_020391e8 *e2 = &mUnk_00[4];
     do {
-        s32 y = p->mUnk_08;
-        s32 x = p->mUnk_04;
-        p->mUnk_04 = MUL_FIXED12_ROUNDED(x, v2) - MUL_FIXED12_ROUNDED(y, v1);
-        p->mUnk_08 = MUL_FIXED12_ROUNDED(x, v1) + MUL_FIXED12_ROUNDED(y, v2);
-        p++;
-    } while (p < &mUnk_00[4]);
+        UnkStruct_020391e8 w(MUL_FIXED12_ROUNDED(p2->mUnk_04, v2) - MUL_FIXED12_ROUNDED(p2->mUnk_08, v1),
+                             MUL_FIXED12_ROUNDED(p2->mUnk_04, v1) + MUL_FIXED12_ROUNDED(p2->mUnk_08, v2));
+        *p2 = w;
+        p2++;
+    } while (p2 < e2);
     mUnk_c4 = data_ov010_02123c18;
 }
 

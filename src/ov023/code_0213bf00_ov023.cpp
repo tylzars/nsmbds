@@ -321,9 +321,6 @@ BOOL UnkStruct_0213ec04::func_v20() {
     return TRUE;
 }
 
-// non-matching: the vtable stores for a and b are to [sp] and [sp, #16], not [sp, #4] and [sp, #20]; mov fp, r9 at
-// +0x50 where str r9, [sp] is, and add r1, sl, #92 in the loop, not add fp, sl, #92 before it with mov r1, fp; size
-// 0x1f8 vs 0x200
 BOOL UnkStruct_0213ec04::func_v24() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
@@ -337,18 +334,12 @@ BOOL UnkStruct_0213ec04::func_v24() {
         b.z = mUnk_cc.z;
         mUnk_5c = func_02045bdc(&mUnk_5c,
                                                                                         (Vec3 *) &mUnk_904[i].x);
-        mUnk_cc.x = mUnk_ffc[i].mUnk_04;
-        mUnk_cc.y = mUnk_ffc[i].mUnk_08;
-        mUnk_cc.z = 0;
+        mUnk_cc.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
         func_ov000_020a0a70();
         func_ov000_020a08a4();
         mUnk_ffc[i].mUnk_04 = mUnk_cc.x;
         mUnk_ffc[i].mUnk_08 = mUnk_cc.y;
-        UnkStruct_02039208 c =
-            func_02045b90(&mUnk_5c, (Vec3 *) &a.x);
-        mUnk_904[i].x = c.x;
-        mUnk_904[i].y = c.y;
-        mUnk_904[i].z = c.z;
+        mUnk_904[i] = func_02045b90(&mUnk_5c, (Vec3 *) &a.x);
         mUnk_cc.x = b.x;
         mUnk_cc.y = b.y;
         mUnk_cc.z = b.z;
@@ -366,12 +357,6 @@ BOOL UnkStruct_0213ec04::func_v24() {
     return TRUE;
 }
 
-// non-matching: the vtable stores for a and b are to [sp] and [sp, #16], not [sp, #4] and [sp, #20]; mov fp, r9 at
-// +0x50 where str r9, [sp] is, and add r1, sl, #92 in the loop, not add fp, sl, #92 before it with mov r1, fp; size
-// 0x1f8 vs 0x200
-static inline UnkStruct_02039208 zqi0(Vec3 * p1, UnkStruct_02039208 * p0) {
-    return func_02045bdc(p0, p1);
-}
 BOOL UnkStruct_0213ec04::func_v23() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
@@ -383,19 +368,13 @@ BOOL UnkStruct_0213ec04::func_v23() {
         b.x = mUnk_cc.x;
         b.y = mUnk_cc.y;
         b.z = mUnk_cc.z;
-        mUnk_5c = zqi0((Vec3 *) &mUnk_904[i].x, &mUnk_5c);
-        mUnk_cc.x = mUnk_ffc[i].mUnk_04;
-        mUnk_cc.y = mUnk_ffc[i].mUnk_08;
-        mUnk_cc.z = 0;
+        mUnk_5c = func_02045bdc(&mUnk_5c, (Vec3 *) &mUnk_904[i].x);
+        mUnk_cc.func_ov010_02105640_inline(mUnk_ffc[i].mUnk_04, mUnk_ffc[i].mUnk_08, 0);
         func_ov000_020a0a70();
         func_ov000_020a08a4();
         mUnk_ffc[i].mUnk_04 = mUnk_cc.x;
         mUnk_ffc[i].mUnk_08 = mUnk_cc.y;
-        UnkStruct_02039208 c =
-            func_02045b90(&mUnk_5c, (Vec3 *) &a.x);
-        mUnk_904[i].x = c.x;
-        mUnk_904[i].y = c.y;
-        mUnk_904[i].z = c.z;
+        mUnk_904[i] = func_02045b90(&mUnk_5c, (Vec3 *) &a.x);
         mUnk_cc.x = b.x;
         mUnk_cc.y = b.y;
         mUnk_cc.z = b.z;

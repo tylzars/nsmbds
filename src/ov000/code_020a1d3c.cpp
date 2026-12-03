@@ -9,8 +9,6 @@ static inline BOOL func_ov000_020a1d3c_inline2() {
     return func_ov000_020a1d3c_inline() && data_020887fc != 8;
 }
 
-// non-matching: `mov r1, #0` then `mov r2, r1` at +0x29c, not `mov r2, #0` then `mov r1, r2`;
-// `strb r4, [r0]` before `add r1, r5, #24576` at +0x7f0, not after it; 4 words differ
 void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
     switch (mUnk_6400) {
     case 0:
@@ -239,5 +237,6 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
         mUnk_642a[mUnk_6428] = 1;
         mUnk_6420 = 0;
         mUnk_6400 = 2;
+        return;
     }
 }

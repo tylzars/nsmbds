@@ -15,9 +15,10 @@ static inline BOOL func_ov010_0210efdc_inline3(UnkStruct_021284e8 *a) {
     return (u8) (a->mUnk_1d0.mUnk_ac & 1) != 0;
 }
 
-// non-matching: no r7 in the push and pop lists and sub sp, sp, #8, not #12; v13 is in r1 with add r2, r4, #2816 again
-// at +0x470, not v13 in r5 and one add r2; ldr r0, [pc] is before ldr r1, [r4, #1300]; v9 is ldreq/ldrne r1, [pc], not
-// bne over ldr r0, [pc] and b; v10 is ldr r5 before cmp r0, #0, not after that b; size 0x64c vs 0x650
+static inline s32 func_ov010_0210efdc_inline4(s32 a, s32 b) {
+    return MUL_FIXED12_ROUNDED(a, b);
+}
+
 BOOL UnkStruct_021284e8::func_ov010_0210efdc() {
     switch (mUnk_b9e) {
         case 0:
@@ -64,7 +65,11 @@ BOOL UnkStruct_021284e8::func_ov010_0210efdc() {
                     func_ov010_0210f62c();
                 } else {
                     s32 v3 = mUnk_b4;
-                    if (func_ov010_0210efdc_inline2(v3) && func_ov010_0210efdc_inline3(this)) {
+                    BOOL v14 = func_ov010_0210efdc_inline2(v3);
+                    if (v14) {
+                        v14 = func_ov010_0210efdc_inline3(this);
+                    }
+                    if (v14) {
                         func_ov010_0210f62c();
                     } else if ((mUnk_788 & 1) != 0) {
                         s32 v4 = mUnk_6bc->mUnk_04;
@@ -128,39 +133,38 @@ BOOL UnkStruct_021284e8::func_ov010_0210efdc() {
                                     mUnk_cc.y *= -1;
                                 }
                             } else {
-                                s16 *v13 = data_02080304;
-                                mUnk_b4 = MUL_FIXED12_ROUNDED(v6, v13[((u16) mUnk_b7e >> 4) * 2 + 1]);
+                                const s16 *v13 = data_02080304;
+                                mUnk_b4 = func_ov010_0210efdc_inline4(v6, v13[((u16) mUnk_b7e >> 4) * 2 + 1]);
                                 mUnk_b8 = mUnk_b4;
-                                s32 v8 = v6;
-                                if (v8 < 0) {
-                                    v8 = -v8;
-                                }
-                                mUnk_cc.y = MUL_FIXED12_ROUNDED(v8, v13[((u16) mUnk_b7e >> 4) * 2]);
+                                mUnk_cc.y =
+                                    func_ov010_0210efdc_inline4((v6 < 0 ? -v6 : v6), v13[((u16) mUnk_b7e >> 4) * 2]);
                             }
                         }
-                        if (func_020433b0(&mUnk_b50) == 0) {
-                            mUnk_77c &= ~0x20;
-                        } else {
+                        if (func_020433b0(&mUnk_b50) != 0) {
                             mUnk_bc = 0;
                             mUnk_77c |= 0x20;
+                        } else {
+                            mUnk_77c &= ~0x20;
                         }
                     }
                 }
                 Vec3 *p = &mUnk_2c4.mUnk_1cc[2].mRows[3];
                 (Vec3 &) mUnk_734 = *p;
                 Unk0200ace4 *v9;
-                if (mUnk_7ac == 0) {
-                    v9 = &data_ov010_021228c4;
-                } else {
-                    v9 = &data_ov010_021228d4;
+                switch (mUnk_7ac) {
+                    case 0:
+                        v9 = &data_ov010_021228c4;
+                        break;
+                    default:
+                        v9 = &data_ov010_021228d4;
+                        break;
                 }
-                s32 v10 = mUnk_758;
-                s32 v11 = MUL_FIXED12_ROUNDED(v9->mUnk_04, v10);
-                s32 v12 = MUL_FIXED12_ROUNDED(v9->mUnk_00, v10);
-                mUnk_814.mUnk_14.mUnk_00 = data_ov011_0212e230[mUnk_2bd] * v12;
+                s32 v11 = MUL_FIXED12_ROUNDED(v9->mUnk_04, mUnk_758);
+                mUnk_814.mUnk_14.mUnk_00 = data_ov011_0212e230[mUnk_2bd] * MUL_FIXED12_ROUNDED(v9->mUnk_00, mUnk_758);
                 mUnk_814.mUnk_14.mUnk_04 = v11;
+                s32 v15 = MUL_FIXED12_ROUNDED(v9->mUnk_0c, mUnk_758);
                 mUnk_814.mUnk_14.mUnk_08 = MUL_FIXED12_ROUNDED(v9->mUnk_08, mUnk_758);
-                mUnk_814.mUnk_14.mUnk_0c = MUL_FIXED12_ROUNDED(v9->mUnk_0c, mUnk_758);
+                mUnk_814.mUnk_14.mUnk_0c = v15;
                 mUnk_814.mUnk_14.mUnk_11 = 5;
                 func_ov010_020ff684();
                 if (func_ov010_0210efdc_inline1(mUnk_7ac, 3)) {

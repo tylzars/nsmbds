@@ -321,16 +321,18 @@ void UnkStruct_021284e8::func_ov010_0210db4c(s32 b, s32 c, UnkStruct_02039208 *d
     mUnk_ae4 = c;
 }
 
-// non-matching: ip loaded from [r0, #2796] and r8 from [r0, #2800], not [r0, #2800] and [r0, #2796]; the str to [r0,
-// #96] comes after the sub r4, r7, r5, not before the adc r1, r8, #0; 15 words differ (first +0x34)
+static inline s32 func_ov010_0210db78_inline1(s32 a, s32 b) {
+    return MUL_FIXED12_ROUNDED(a, b);
+}
+
 void UnkStruct_021284e8::func_ov010_0210db78(s32 b, s32 c, s32 d) {
     s32 v1 = data_02080304[((u16) b >> 4) * 2];
     s32 v2 = data_02080304[((u16) b >> 4) * 2 + 1];
     mUnk_9c.mUnk_06 = mUnk_9b0 + b;
-    s32 v4 = mUnk_93c.z + (MUL_FIXED12_ROUNDED(v2, mUnk_af0) - MUL_FIXED12_ROUNDED(v1, mUnk_aec));
-    s32 v3 = mUnk_93c.x + (MUL_FIXED12_ROUNDED(v2, mUnk_aec) + MUL_FIXED12_ROUNDED(v1, mUnk_af0));
-    mUnk_5c.x = v3;
-    mUnk_5c.z = v4;
+    s32 v3 = func_ov010_0210db78_inline1(v2, mUnk_aec) + func_ov010_0210db78_inline1(v1, mUnk_af0);
+    s32 v4 = func_ov010_0210db78_inline1(v2, mUnk_af0) - func_ov010_0210db78_inline1(v1, mUnk_aec);
+    mUnk_5c.x = mUnk_93c.x + v3;
+    mUnk_5c.z = mUnk_93c.z + v4;
     mUnk_ae4 = c;
     mUnk_b0c = d;
 }

@@ -2,7 +2,7 @@
 #include "code_01ffb74c.h"
 
 extern s32 data_0208fe88;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern Vec3s16 data_02080294;
 
 void func_020556dc(Vec3s16 *a, void *b, Vec3 *c) {

@@ -1,18 +1,15 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02021d78.h"
 
-// non-matching: size, frame: mov r1, #0 and str r1, [sp] before mov sl, r0, then mov r3, r1 vs mov r2, #0 and str r2,
-// [sp] after str r1, [sp, #48]; mov r8, r0 before beq and mov r7, r0 after vs mov r7, r0 before and mov r8, r0 after;
-// lsl r1, r7, #16 vs asr r0, r7, #4 and lsl r1, r0, #11; size 0x67c vs 0x678
 void Unk02105e3cB::func_ov129_02106a18() {
     UnkStruct_020391e8 a;
-    s32 b = 0;
+    s32 b;
     for (s32 i = 0; i < 32; i++) {
-        mUnk_118[i] = b;
-        mUnk_138[i] = b;
-        mUnk_158[i] = b;
+        mUnk_118[i] = 0;
+        mUnk_138[i] = 0;
+        mUnk_158[i] = 0;
     }
-    mUnk_178 = b;
+    mUnk_178 = b = 0;
     s32 c = func_ov129_02106044(&mUnk_10);
     UnkStruct_020391e8 d;
     s32 e = 0;
@@ -53,11 +50,13 @@ void Unk02105e3cB::func_ov129_02106a18() {
             }
             g += 0x800;
         }
+        s32 j;
+        s32 l;
         s16 k = 0;
         UnkStruct_020391e8 h(0, 0);
         if (f != 0) {
-            for (i = 0; i < 32; i++) {
-                if (mUnk_118[i] == 1) {
+            for (j = 0; j < 32; j++) {
+                if (mUnk_118[j] == 1) {
                     UnkStruct_020391e8 m(0, 0x800);
                     func_02045c28((UnkStruct_020391e8 *) &m, k);
                     h.mUnk_04 += m.mUnk_04;
@@ -75,8 +74,8 @@ void Unk02105e3cB::func_ov129_02106a18() {
             mUnk_10.mUnk_08 -= h.mUnk_08;
         } else if (c == 1) {
             s32 n = 1;
-            for (i = 0; i < 32; i++) {
-                if (mUnk_158[i] == 1) {
+            for (l = 0; l < 32; l++) {
+                if (mUnk_158[l] == 1) {
                     UnkStruct_020391e8 m(0, 0x1000);
                     func_02045c28((UnkStruct_020391e8 *) &m, k);
                     h.mUnk_04 += m.mUnk_04;
@@ -108,14 +107,15 @@ void Unk02105e3cB::func_ov129_02106a18() {
         }
     }
     mUnk_17a = 0;
-    UnkStruct_020391e8 q(0, 0);
+    UnkStruct_020391e8 q;
     UnkStruct_020391e8 r;
-    s32 t = 0;
-    for (s32 i = 0; i < 32; i++, t += 0x10000) {
+    q.mUnk_04 = 0;
+    q.mUnk_08 = 0;
+    for (s32 i = 0; i < 32; i++) {
         if (mUnk_138[i] == 1) {
             r.mUnk_04 = 0;
             r.mUnk_08 = 0x1000;
-            func_02045c28((UnkStruct_020391e8 *) &r, (s16) (t / 32));
+            func_02045c28((UnkStruct_020391e8 *) &r, (s16) ((i << 16) / 32));
             q.mUnk_04 -= r.mUnk_04;
             q.mUnk_08 -= r.mUnk_08;
         }

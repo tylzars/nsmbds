@@ -65,8 +65,6 @@ void UnkStruct_021284e8::func_ov010_0211fb38(u32 b) {
     func_020121e4(data_ov010_02122688[mUnk_7aa]);
 }
 
-// non-matching: a in r6, not r7; data_ov010_02122c94 loaded again by ldr r3, [pc, #308] at +0x5c, not kept in r5 by ldr
-// r5, [pc, #368]; moveq r0, #1 before movne r0, #0 at +0x114, not after it; no sub sp, sp, #4; size 0x1a0 vs 0x1a4
 BOOL UnkStruct_021284e8::func_ov010_0211fc24() {
     if (mUnk_ba7 == 0) {
         mUnk_baf = mUnk_7ac == 5;
@@ -76,7 +74,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211fc24() {
         mUnk_b9d = v2->mUnk_0c;
         mUnk_2c4.mUnk_3c1 = mUnk_b9d;
         mUnk_bb6 = v2->mUnk_0d;
-        mUnk_758 = data_ov010_02122c94[v1].mUnk_00->mUnk_00;
+        mUnk_758 = v2->mUnk_00->mUnk_00;
         mUnk_b0c = 0;
         mUnk_ba6 = 3;
         s32 v3 = MUL_FIXED12_ROUNDED(mUnk_758, 0xe66);
@@ -91,7 +89,18 @@ BOOL UnkStruct_021284e8::func_ov010_0211fc24() {
                 if (mUnk_7ad == 5) {
                     mUnk_baf = (v4 & 1) != 0;
                 }
-                mUnk_bb6 = (v4 & 1) == 0;
+                {
+                    s32 t;
+                    switch (v4 & 1) {
+                        default:
+                            t = 0;
+                            break;
+                        case 0:
+                            t = 1;
+                            break;
+                    }
+                    mUnk_bb6 = t;
+                }
                 break;
             case 5:
                 if (mUnk_7ad == 2) {

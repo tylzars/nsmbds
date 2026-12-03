@@ -1,8 +1,5 @@
 #include "ov128/code_020c5e28_ov128.h"
 
-// non-matching: size: the mUnk_25a0 = 0 store at +0x2a8 is predicated (addlt r0, movlt r1, strlt r1, addlt sp, poplt)
-// before the mov r1, #60 block, not behind blt at +0x2a8 with the same stores and pop after that block at +0x2d0; size
-// 0xaac vs 0xab0
 void UnkStruct_020c8224::func_ov128_020c5e28() {
     s32 a;
     for (a = 0; a < mUnk_2598; a++) {
@@ -51,47 +48,50 @@ void UnkStruct_020c8224::func_ov128_020c5e28() {
                     }
                     break;
             }
-            if (d == 1) {
-                func_ov130_02123270(111, mUnk_2520[b].mUnk_04 << 12);
-                func_ov130_02123270(335, mUnk_2520[b].mUnk_04 << 12);
-                mUnk_2584[b] = 1;
-                mUnk_259c++;
-                if (mUnk_259c < mUnk_2598) {
-                    continue;
-                }
-                mUnk_3678++;
-                mUnk_36ec++;
-                if (mUnk_36ec > 9999) {
-                    mUnk_36ec = 9999;
-                }
-                switch (data_ov128_020fb4a0[mUnk_36d8].mUnk_18) {
-                    case 0:
-                        break;
-                    case 1:
-                        if (mUnk_3678 % 2 == 0) {
+            switch (d) {
+                case 1:
+                    func_ov130_02123270(111, mUnk_2520[b].mUnk_04 << 12);
+                    func_ov130_02123270(335, mUnk_2520[b].mUnk_04 << 12);
+                    mUnk_2584[b] = 1;
+                    mUnk_259c++;
+                    if (mUnk_259c < mUnk_2598) {
+                        continue;
+                    }
+                    mUnk_3678++;
+                    mUnk_36ec++;
+                    if (mUnk_36ec > 9999) {
+                        mUnk_36ec = 9999;
+                    }
+                    switch (data_ov128_020fb4a0[mUnk_36d8].mUnk_18) {
+                        case 0:
+                            break;
+                        case 1:
+                            if (mUnk_3678 % 2 == 0) {
+                                mUnk_366c += 5;
+                            }
+                            break;
+                        case 2:
                             mUnk_366c += 5;
-                        }
-                        break;
-                    case 2:
-                        mUnk_366c += 5;
-                        break;
-                }
-                if (mUnk_366c > 100) {
-                    mUnk_366c = 100;
-                }
-                if (mUnk_3678 >= 5) {
+                            break;
+                    }
+                    if (mUnk_366c > 100) {
+                        mUnk_366c = 100;
+                    }
+                    if (mUnk_3678 >= 5) {
+                        mUnk_36c4 = 60;
+                        mUnk_25a0 = 2;
+                        mUnk_25a4 = 1;
+                        return;
+                    }
+                    mUnk_25a0 = 0;
+                    break;
+                default:
+                    func_ov130_02123270(112, mUnk_2520[b].mUnk_04 << 12);
                     mUnk_36c4 = 60;
                     mUnk_25a0 = 2;
-                    mUnk_25a4 = 1;
-                    return;
-                }
-                mUnk_25a0 = 0;
-                return;
+                    mUnk_25a5 = 1;
+                    break;
             }
-            func_ov130_02123270(112, mUnk_2520[b].mUnk_04 << 12);
-            mUnk_36c4 = 60;
-            mUnk_25a0 = 2;
-            mUnk_25a5 = 1;
             return;
         }
         if (c < -192 || c >= 152) {

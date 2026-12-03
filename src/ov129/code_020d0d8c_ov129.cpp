@@ -1,21 +1,19 @@
 #include "ov129/code_020d0d8c_ov129.h"
 
-// non-matching: frame, regs, order: `sub sp, sp, #4` and `mov fp, r0` at entry, not `sub sp, sp, #12` and `str r0,
-// [sp]`; `and r5, r1, #1` before the loop, not `ands r6, r2, #1` inside it; 55 words differ (first +0x4)
 void UnkStruct_020d0b14::func_ov129_020d0d8c(s32 a) {
     if (mUnk_1790[a].mUnk_0c != 0) {
         return;
     }
-    s32 v4 = a & 3;
     for (s32 i = 0; i < 84; i++) {
         s32 p = (a & 4) != 0 ? 1 : 0;
         s32 q = (a & 2) != 0 ? 1 : 0;
         if (mUnk_c0[i].mUnk_38 != 0 && mUnk_c0[i].mUnk_37 == 5 && p == mUnk_c0[i].mUnk_40 && q == mUnk_c0[i].mUnk_36) {
-            if (((a & 3) & 1) && mUnk_c0[i].mUnk_04 >= 0x60000) {
+            s32 v4 = a & 3;
+            if ((v4 & 1) && mUnk_c0[i].mUnk_04 >= 0x60000) {
                     mUnk_c0[i].mUnk_37 = 6;
                     mUnk_c0[i].mUnk_3b = 0;
             }
-            if (!((a & 3) & 1) && mUnk_c0[i].mUnk_04 <= 0x60000) {
+            if (!(v4 & 1) && mUnk_c0[i].mUnk_04 <= 0x60000) {
                     mUnk_c0[i].mUnk_37 = 6;
                     mUnk_c0[i].mUnk_3b = 0;
             }
@@ -332,90 +330,86 @@ void UnkStruct_020d0b14::func_ov129_020d17b4(s32 a) {
     }
 }
 
-// non-matching: regs: the mul result is in r2, not ip (`mul r2, r1, r2`), the add r0, #192 base in r7, not r4, and the
-// ldr at +0x18 loads into r3, not r2; same instructions in the same order; 99 words differ (first +0xc)
 void UnkStruct_020d0b14::func_ov129_020d1918(s32 a) {
     s32 v4 = 0;
-    s32 *v9 = &mUnk_c0[a].mUnk_00;
-    s32 *v10 = &mUnk_c0[a].mUnk_04;
-    s32 v2 = *v9 >> 12;
-    s32 v3 = *v10 >> 12;
+    s32 v2 = mUnk_c0[a].mUnk_00 >> 12;
+    s32 v3 = mUnk_c0[a].mUnk_04 >> 12;
     if (v2 + 12 > 256) {
         mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
-        *v9 = 999424;
+        mUnk_c0[a].mUnk_00 = 999424;
     } else if (v2 - 12 < 0) {
         mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
-        *v9 = 49152;
+        mUnk_c0[a].mUnk_00 = 49152;
     }
     if (v3 + 12 > 184) {
         mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
-        *v10 = 704512;
+        mUnk_c0[a].mUnk_04 = 704512;
     } else if (v3 - 12 < 8) {
         mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
-        *v10 = 81920;
+        mUnk_c0[a].mUnk_04 = 81920;
     }
-    s32 v5 = *v9 >> 12;
-    s32 v6 = *v10 >> 12;
-    if (v5 - 12 < 56 && v6 - 12 < 72) {
-        s32 v7 = v5 - 8;
-        s32 v8 = v6 - 24;
+    v2 = mUnk_c0[a].mUnk_00 >> 12;
+    v3 = mUnk_c0[a].mUnk_04 >> 12;
+    if (v2 - 12 < 56 && v3 - 12 < 72) {
+        s32 v7 = v2 - 8;
+        s32 v8 = v3 - 24;
         if (v7 > v8) {
-            *v9 = 278528;
+            mUnk_c0[a].mUnk_00 = 278528;
             mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
         } else if (v7 < v8) {
-            *v10 = 344064;
+            mUnk_c0[a].mUnk_04 = 344064;
             mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
         } else {
-            *v9 = 278528;
-            *v10 = 344064;
+            mUnk_c0[a].mUnk_00 = 278528;
+            mUnk_c0[a].mUnk_04 = 344064;
             mUnk_c0[a].mUnk_2c = mUnk_c0[a].mUnk_2c + 0x8000;
         }
         v4 = 1;
     }
-    if (v5 - 12 < 56 && v6 + 12 > 136) {
-        s32 v7 = v5 - 8;
-        s32 v8 = 184 - v6;
+    if (v2 - 12 < 56 && v3 + 12 > 136) {
+        s32 v7 = v2 - 8;
+        s32 v8 = 184 - v3;
         if (v7 > v8) {
-            *v9 = 278528;
+            mUnk_c0[a].mUnk_00 = 278528;
             mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
         } else if (v7 < v8) {
-            *v10 = 507904;
+            mUnk_c0[a].mUnk_04 = 507904;
             mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
         } else {
-            *v9 = 278528;
-            *v10 = 507904;
+            mUnk_c0[a].mUnk_00 = 278528;
+            mUnk_c0[a].mUnk_04 = 507904;
             mUnk_c0[a].mUnk_2c = mUnk_c0[a].mUnk_2c + 0x8000;
         }
         v4 = 2;
     }
-    if (v5 + 12 > 200 && v6 - 12 < 72) {
-        s32 v7 = 248 - v5;
-        s32 v8 = v6 - 24;
+    if (v2 + 12 > 200 && v3 - 12 < 72) {
+        s32 v7 = 248 - v2;
+        s32 v8 = v3 - 24;
         if (v7 > v8) {
-            *v9 = 770048;
+            mUnk_c0[a].mUnk_00 = 770048;
             mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
         } else if (v7 < v8) {
-            *v10 = 344064;
+            mUnk_c0[a].mUnk_04 = 344064;
             mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
         } else {
-            *v9 = 770048;
-            *v10 = 344064;
+            mUnk_c0[a].mUnk_00 = 770048;
+            mUnk_c0[a].mUnk_04 = 344064;
             mUnk_c0[a].mUnk_2c = mUnk_c0[a].mUnk_2c + 0x8000;
         }
         v4 = 3;
     }
-    if (v5 + 12 > 200 && v6 + 12 > 136) {
-        s32 v7 = 248 - v5;
-        s32 v8 = 184 - v6;
+    if (v2 + 12 > 200 && v3 + 12 > 136) {
+        s32 v7 = 248 - v2;
+        s32 v8 = 184 - v3;
         if (v7 > v8) {
-            *v9 = 770048;
+            mUnk_c0[a].mUnk_00 = 770048;
             mUnk_c0[a].mUnk_2c = 0x8000 - mUnk_c0[a].mUnk_2c;
         } else if (v7 < v8) {
-            *v10 = 507904;
+            mUnk_c0[a].mUnk_04 = 507904;
             mUnk_c0[a].mUnk_2c = -mUnk_c0[a].mUnk_2c;
         } else {
-            *v9 = 770048;
-            *v10 = 507904;
+            mUnk_c0[a].mUnk_00 = 770048;
+            mUnk_c0[a].mUnk_04 = 507904;
             mUnk_c0[a].mUnk_2c = mUnk_c0[a].mUnk_2c + 0x8000;
         }
         v4 = 4;

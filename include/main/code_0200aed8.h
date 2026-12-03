@@ -55,7 +55,7 @@ extern u16 data_ov000_020cae98[];
 extern u32 data_02085aa4;
 extern u32 data_02087700;
 extern Unk0212f62c data_ov011_0212f62c[];
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 
 extern "C" {
 s32 func_020202a0(void);

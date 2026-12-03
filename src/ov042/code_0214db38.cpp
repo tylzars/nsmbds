@@ -4,8 +4,6 @@
 #include "main/code_02009560.h"
 #include "ov000/code_020986e0.h"
 
-// non-matching: regs: t in r2 vs r0, the 0x15 constant in r0 vs r1, mUnk_1d0.mUnk_7c in r1 vs r2; the lsl, ands and eor use
-// those registers; 6 words differ (first +0x158)
 BOOL UnkStruct_0214bcec::func_ov042_0214db38(s32 a) {
     s32 s = mUnk_4b6;
     if (s == 0) {
@@ -40,9 +38,8 @@ BOOL UnkStruct_0214bcec::func_ov042_0214db38(s32 a) {
         }
         mUnk_1d0.func_ov000_020aa990(v);
         func_ov000_02099040();
-        u8 t = mUnk_2bd;
-        if ((mUnk_1d0.mUnk_7c & (0x15 << t)) != 0) {
-            mUnk_2bd = t ^ 1;
+        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+            mUnk_2bd ^= 1;
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             mUnk_cc.x = -mUnk_cc.x >> 1;
         }

@@ -207,9 +207,7 @@ void UnkStruct_0209dcac::func_ov127_0209eb84() {
     mUnk_184.func_ov127_0209d81c();
 }
 
-// non-matching: the three strh stores to mUnk_2e4, mUnk_2e6 and mUnk_2e8 use `add r0, r5, #512` as base and `mov r1,
-// #1` for the 1, not `add r1, r5, #512` as base and `mov r0, #1`; 5 words differ (first +0x240)
-void UnkStruct_0209dcac::func_ov127_0209ec2c() {
+BOOL UnkStruct_0209dcac::func_ov127_0209ec2c() {
     void *v;
     mUnk_35c = func_ov130_02124a00(&mUnk_2ec);
     v = func_ov130_021249cc(&mUnk_2fc);
@@ -259,6 +257,7 @@ void UnkStruct_0209dcac::func_ov127_0209ec2c() {
     mUnk_2e4 = 0;
     mUnk_2e6 = 1;
     mUnk_2e8 = 0;
+    return TRUE;
 }
 
 void UnkStruct_0209dcac::func_ov127_0209eea8(NNSG3dRS *a) {

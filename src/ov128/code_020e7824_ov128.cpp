@@ -152,44 +152,46 @@ void UnkStruct_020e6094::func_ov128_020e7b1c(s32 a) {
     }
 }
 
-// non-matching: size: data_ov128_020fffa4 is loaded into fp before the first loop, not by ldr inside it; mul uses ldr
-// r2, [r4, #2936], not r6; the mUnk_2e9e increment uses ldrb r0, [r1, #3742], not [r4]; size 0x1e0 vs 0x1e4
 void UnkStruct_020e6094::func_ov128_020e7c00() {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
-    s32 v6;
     s32 v7;
+    s32 v3;
+    s32 v12;
     s32 v8;
+    s32 v1;
+    s32 v6;
+    s32 v11;
+    s32 v4;
+    u32 v2;
+    s32 v10;
+    s32 v9;
     do {
         mUnk_2e9e = 0;
-        for (v1 = 0; v1 < mUnk_2b78; v1++) {
+        for (v1 = 0, v9 = mUnk_2b78; v1 < v9; v1++, v9 = mUnk_2b78) {
             v2 = mUnk_2b7c - 4;
+            v10 = mUnk_2b74;
             mUnk_2b84[v1] = data_ov128_020fffa4[v2][v1] << 12;
             mUnk_2c14[v1] = data_ov128_020fff98[v2][v1] << 12;
-            mUnk_2dde[v1] = data_ov128_0210039c[mUnk_2b74][v1];
-            mUnk_2e02[v1] = data_ov128_0210039c[mUnk_2b74][v1];
+            mUnk_2dde[v1] = data_ov128_0210039c[v10][v1];
+            mUnk_2e02[v1] = ((u8 *) ((u32 *) data_ov128_0210039c)[v10])[v1];
         }
-        v3 = mUnk_2b80;
-        for (v4 = 0; v4 < v3; v4++) {
-            v5 = mUnk_2b78 * (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) >> 15;
+        for (v4 = 0, v3 = mUnk_2b80; v4 < v3; v4++) {
+            v5 = v9 * (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) >> 15;
             func_ov128_020e7b1c(v5);
             mUnk_2e6e[mUnk_2e9e] = v5;
-            mUnk_2e9e = mUnk_2e9e + 1;
+            mUnk_2e9e++;
         }
         v6 = 0;
-        for (v1 = 0; v1 < mUnk_2b78; v1++) {
-            if (mUnk_2dde[v1] != mUnk_2e02[v1]) {
+        for (v11 = 0; v11 < mUnk_2b78; v11++) {
+            if (mUnk_2dde[v11] != mUnk_2e02[v11]) {
                 v6++;
                 break;
             }
         }
         v7 = 0;
-        for (v1 = 0; v1 < v3; v1++) {
-            for (v8 = v1 + 1; v8 < v3; v8++) {
-                if (mUnk_2e6e[v1] == mUnk_2e6e[v8]) {
+        for (v12 = 0; v12 < v3; v12++) {
+            for (v8 = v12 + 1; v8 < v3; v8++) {
+                if (mUnk_2e6e[v12] == mUnk_2e6e[v8]) {
                     v7++;
                     break;
                 }

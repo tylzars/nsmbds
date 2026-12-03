@@ -412,8 +412,18 @@ void UnkStruct_020dbc74::func_ov129_020dd52c(s32 a) {
     }
 }
 
-// non-matching: size: first data_0208b4c8 test flag in ip (mov ip, #0), not r3; second test starts with cmp r3, #0 and
-// beq and has no ldrb r1, [r1, r2] of its own; size 0x2e4 vs 0x2f0
+static inline BOOL func_ov129_020dd614_inline1(s32 k) {
+    BOOL r = FALSE;
+    if (data_0208b4c8[k].mUnk_00 != 0 && data_0208b4c8[k].mUnk_01 != 0) {
+        r = TRUE;
+    }
+    return r;
+}
+
+static inline BOOL func_ov129_020dd614_inline2(u8 k) {
+    return data_0208b4c8[k].mUnk_00 != 0 && data_0208b4c8[k].mUnk_01 != 0;
+}
+
 void UnkStruct_020dbc74::func_ov129_020dd614(s32 a) {
     if (mUnk_0710[a].mUnk_1c != 0 && mUnk_0710[a].mUnk_1c != 9) {
         mUnk_0710[a].mUnk_12++;
@@ -433,18 +443,13 @@ void UnkStruct_020dbc74::func_ov129_020dd614(s32 a) {
         return;
     }
     u8 v1 = mUnk_1097;
-    BOOL v2 = FALSE;
-    if (data_0208b4c8[v1].mUnk_00 != 0 && data_0208b4c8[v1].mUnk_01 != 0) {
-        v2 = TRUE;
-    }
-    if (!v2) {
+    if (!func_ov129_020dd614_inline1(v1)) {
         return;
     }
     if ((data_02088854[v1] & 2) == 0) {
         return;
     }
-    s32 v3 = data_0208b4c8[v1].mUnk_00 != 0 && data_0208b4c8[v1].mUnk_01 != 0;
-    if (!v3) {
+    if (!func_ov129_020dd614_inline2(v1)) {
         return;
     }
     s32 v4 = data_0208b4c8[v1].mUnk_02 - (mUnk_0710[a].mUnk_00 >> 12);
@@ -465,7 +470,7 @@ void UnkStruct_020dbc74::func_ov129_020dd614(s32 a) {
         func_ov129_020ddab8(a);
         func_ov130_021232a8(120);
     } else {
-        func_ov129_020dc6cc(mUnk_1097, mUnk_0710[a].mUnk_00, mUnk_0710[a].mUnk_04);
+        func_ov129_020dc6cc(mUnk_0710[a].mUnk_00, mUnk_0710[a].mUnk_04, mUnk_1097);
         func_ov129_020dd30c(a);
         mUnk_0710[a].mUnk_16 = 0;
         s32 v6 = ((mUnk_0710[a].mUnk_00 >> 12) - 128) >> 1;

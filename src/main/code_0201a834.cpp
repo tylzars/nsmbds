@@ -35,7 +35,7 @@ void UnkStruct_0201b074::func_0201b420(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
 void UnkStruct_0201b074::func_v2() {
     UnkStruct_020a0edc *p;
     UnkStruct_02039208 *r;
-    s16 *t;
+    const s16 *t;
     u16 w;
     s32 i;
     s32 j;
@@ -158,45 +158,46 @@ BOOL UnkStruct_0201a544::func_0201ae24(UnkStruct_02019c88 *a) {
     return (this->*data_0208ae7c[a->mUnk_20])(a);
 }
 
-// non-matching: size, frame: h in fp and x in r8, not r8 and fp; the 64-bit shifted values before the loop are built in
-// a different order with different spill slots (str r3, [sp, #44] at +0xa4 before the first lsl r6, r4, #14, not str
-// r1, [sp, #44] after rsb r1, r3, #0 and the ldrsh loads); size 0x30c vs 0x304
 BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
-    s32 f;
-    u16 w;
-    s32 h;
-    s32 v1;
-    s32 u;
-    s32 x;
-    s32 y;
-    s32 z;
     s32 s;
-    s32 c;
+    s32 h;
+    u16 w;
+    s32 y;
+    s32 k;
+    s32 f;
+    s32 u;
     s32 v2;
     s32 d;
-    s32 e;
     s32 g;
-    s32 k;
+    s32 v1;
     UnkStruct_0201a544 *p;
+    s32 c;
     UnkStruct_0201a544 *q;
+    s32 z;
+    s32 x;
+    s32 e;
+    s32 tp;
 
     f = 1;
     if (mUnk_19 == a->mUnk_22) {
         w = a->func_v2();
-        e = mUnk_00->mUnk_5c.y;
-        v2 = a->mUnk_14 - 0x4000;
-        h = mUnk_00->mUnk_8c.y;
         s = data_02080304[(w >> 4) * 2];
         c = data_02080304[(w >> 4) * 2 + 1];
+        e = mUnk_00->mUnk_5c.y;
+        h = mUnk_00->mUnk_8c.y;
         d = mUnk_00->mUnk_8c.x;
+        tp = e + h * 2;
         g = mUnk_00->mUnk_5c.x;
+        v2 = a->mUnk_14 - 0x4000;
         for (u = 0x4000; u <= v2; u += 0x8000) {
-            x = g - (a->mUnk_28[1].mUnk_04 - (s32) (((s64) u * s + 0x800) >> 12));
-            y = (s32) (((s64) u * c + 0x800) >> 12) + a->mUnk_28[1].mUnk_08;
+            s32 p2 = (s32) (((s64) u * c + 0x800) >> 12);
+            y = p2 + a->mUnk_28[1].mUnk_08;
+            s32 p1 = (s32) (((s64) u * s + 0x800) >> 12);
+            x = g - (a->mUnk_28[1].mUnk_04 - p1);
             if (x > 0x4000 || x < -0x4000) {
                 continue;
             }
-            z = e + h * 2 - y;
+            z = tp - y;
             if (z > 0x4000 || z < -0x4000) {
                 z = e - y;
                 if (z > 0x4000 || z < -0x4000) {
@@ -210,86 +211,88 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
                 l.mUnk_08 = h + mUnk_00->mUnk_5c.y - a->mUnk_28[1].mUnk_08;
                 l = func_0200b2ac(l.mUnk_04, l.mUnk_08, -w);
                 mUnk_10 = l.mUnk_08 - h;
-                v1 = (a->mUnk_23 & 2) ? 0 : -h;
                 k = a->mUnk_14 - h * 2;
-                if (mUnk_10 > k || mUnk_10 < v1) {
-                    continue;
-                }
-                p = a->mUnk_10;
-                for (q = p; q != NULL; q = q->mUnk_04) {
-                    if (q == this) {
-                        f = 0;
-                        break;
+                v1 = (a->mUnk_23 & 2) ? 0 : -h;
+                if (mUnk_10 <= k && mUnk_10 >= v1) {
+                    p = a->mUnk_10;
+                    for (q = p; q != NULL; q = q->mUnk_04) {
+                        if (q == this) {
+                            f = 0;
+                            break;
+                        }
                     }
+                    if (f != 0) {
+                        mUnk_04 = p;
+                        a->mUnk_10 = this;
+                    }
+                    if (x < 0) {
+                        a->mUnk_24 |= 1;
+                    } else {
+                        a->mUnk_24 |= 2;
+                    }
+                    return 1;
                 }
-                if (f != 0) {
-                    mUnk_04 = p;
-                    a->mUnk_10 = this;
-                }
-                if (x < 0) {
-                    a->mUnk_24 |= 1;
-                } else {
-                    a->mUnk_24 |= 2;
-                }
-                return 1;
             }
         }
     }
     return 0;
 }
 
-// non-matching: i in r8, t in r5, v1 in r7 and h in r6, not r5, r8, r6 and r7;
-// u is spilled at [sp, #4] and v2 at [sp, #8], not [sp, #24] and [sp, #4]; size 0x2f4 vs 0x2ec
 BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
     s32 f;
-    s32 i;
-    s32 v1;
-    s32 h;
-    s32 t;
-    s32 u;
+    s32 s;
+    s32 v3;
+    s32 sl;
+    s32 x;
+    s32 z;
+    UnkStruct_0201a544 *q;
+    s32 c;
     s32 v2;
     u16 w;
-    s32 s;
-    s32 c;
-    s32 x;
-    s32 y;
-    s32 z;
-    s32 v3;
-    s32 d;
-    s32 e;
-    s32 g;
-    UnkStruct_0201a544 *q;
     UnkStruct_0201a544 *r;
+    s32 d;
+    s32 g;
+    s32 t;
+    s32 h;
+    s32 e;
+    s32 v1;
+    s32 y;
+    s32 i;
+    s32 tp;
+    s32 u;
 
     f = 1;
     if (mUnk_19 == a->mUnk_22) {
         t = 0x4000;
         e = mUnk_00->mUnk_5c.y;
+        v1 = 0;
         v2 = a->mUnk_14 - 0x4000;
         h = mUnk_00->mUnk_8c.y;
+        tp = e + h * 2;
         d = mUnk_00->mUnk_8c.x;
         g = mUnk_00->mUnk_5c.x;
-        i = v1 = 0;
-        for (u = t; u <= v2; u += 0x8000, t += 0x8000) {
-            w = (u16) a->mUnk_64[i];
-            v3 = a->mUnk_58[i];
+        for (u = 0x4000, i = 0; u <= v2; u += 0x8000, t += 0x8000) {
+            w = a->mUnk_64[i];
             s = data_02080304[(w >> 4) * 2];
             c = data_02080304[(w >> 4) * 2 + 1];
-            if (t >= v3) {
+            sl = a->mUnk_58[i];
+            if (t >= sl) {
                 i++;
-                t -= v3;
-                v1 += v3;
-                w = w + a->mUnk_64[i];
+                t -= sl;
+                v1 += sl;
+                w += a->mUnk_64[i];
                 s = data_02080304[(w >> 4) * 2];
                 c = data_02080304[(w >> 4) * 2 + 1];
             }
-            y = a->mUnk_28[i].mUnk_08 - (s32) (((s64) t * c + 0x800) >> 12);
-            x = (s32) (((s64) t * s + 0x800) >> 12) + a->mUnk_28[i].mUnk_04;
+            s32 p1 = (s32) (((s64) t * c + 0x800) >> 12);
+            s32 p2 = (s32) (((s64) t * s + 0x800) >> 12);
+            y = a->mUnk_28[i].mUnk_08 - p1;
+            x = p2 + a->mUnk_28[i].mUnk_04;
             z = g - x;
             if (z > 0x4000 || z < -0x4000) {
                 continue;
             }
-            v3 = e + h * 2 - y;
+            v3 = tp - y;
             if (v3 > 0x4000 || v3 < -0x4000) {
                 v3 = e - y;
                 if (v3 > 0x4000 || v3 < -0x4000) {
@@ -308,27 +311,26 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
                 if (!(a->mUnk_23 & 2)) {
                     v3 += h;
                 }
-                if (mUnk_10 < h * 2 || mUnk_10 > v3) {
-                    continue;
-                }
-                q = a->mUnk_10;
-                for (r = q; r != NULL; r = r->mUnk_04) {
-                    if (r == this) {
-                        f = 0;
-                        break;
+                if (mUnk_10 >= h * 2 && mUnk_10 <= v3) {
+                    q = a->mUnk_10;
+                    for (r = q; r != NULL; r = r->mUnk_04) {
+                        if (r == this) {
+                            f = 0;
+                            break;
+                        }
                     }
+                    if (f != 0) {
+                        mUnk_04 = q;
+                        a->mUnk_10 = this;
+                    }
+                    if (z < 0) {
+                        a->mUnk_24 |= 1;
+                    } else {
+                        a->mUnk_24 |= 2;
+                    }
+                    mUnk_1a = i;
+                    return 1;
                 }
-                if (f != 0) {
-                    mUnk_04 = q;
-                    a->mUnk_10 = this;
-                }
-                if (z < 0) {
-                    a->mUnk_24 |= 1;
-                } else {
-                    a->mUnk_24 |= 2;
-                }
-                mUnk_1a = i;
-                return 1;
             }
         }
     }

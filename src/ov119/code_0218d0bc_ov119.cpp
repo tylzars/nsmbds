@@ -5,9 +5,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: regs, order: this in r5 vs r6, i in r4 vs r5, the constant 1 in r6 vs r7, the base for mUnk_bdc[i] in
-// r9 vs r4, the address of mUnk_3204[v2] in r7 vs r9; from +0x888 the loads of data_ov119_0218e138, mUnk_3530[i] and
-// mUnk_3034[i].mUnk_04 are in a different order; 158 words differ (first +0x8)
 BOOL UnkStruct_0218e194::func_v20() {
     s32 v1 = mUnk_83c[0].x + 0x50000;
     s32 i;
@@ -58,6 +55,7 @@ BOOL UnkStruct_0218e194::func_v20() {
     }
     for (i = 0; i < 29; i++) {
         s16 v2;
+        Unk0201b0e8B *v4;
         mUnk_3513[i]++;
         v2 = mUnk_438 - i * 8;
         if (v2 < 0) {
@@ -109,7 +107,6 @@ BOOL UnkStruct_0218e194::func_v20() {
             mUnk_3034[i].z = v3.z;
         }
         if (mUnk_34bc[i] == 0) {
-            Unk0201b0e8B *v4;
             s32 v15 = mUnk_3034[i].y;
             s32 v16 = mUnk_3034[i].x;
             mUnk_bdc[i].mUnk_58.mUnk_04 = v16;
@@ -154,13 +151,12 @@ BOOL UnkStruct_0218e194::func_v20() {
             mUnk_bdc[i].func_v2();
             mUnk_bdc[i].func_v3();
             if (i == 0) {
-                Unk0201b0e8B *v12;
                 s32 v17 = mUnk_3034[i].y - 0x2000;
                 s32 v18 = mUnk_3034[i].x + 0x2e000;
                 mUnk_bdc[29].mUnk_58.mUnk_04 = v18;
                 mUnk_bdc[29].mUnk_58.mUnk_08 = v17;
-                for (v12 = mUnk_bdc[29].mUnk_10; v12 != 0; v12 = v12->mUnk_0c) {
-                    UnkStruct_020986e0 *v5 = v12->mUnk_04;
+                for (v4 = mUnk_bdc[29].mUnk_10; v4 != 0; v4 = v4->mUnk_0c) {
+                    UnkStruct_020986e0 *v5 = v4->mUnk_04;
                     if (v5 != 0) {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;
@@ -199,11 +195,10 @@ BOOL UnkStruct_0218e194::func_v20() {
                 mUnk_bdc[29].func_v2();
                 mUnk_bdc[29].func_v3();
             }
-            s32 v13 = mUnk_3034[i].y;
-            u8 v20 = mUnk_3530[i];
+            s32 v13 = mUnk_3034[i].y - data_ov119_0218e138[mUnk_3530[i]] + 0x8000;
             s32 v14 = mUnk_3034[i].x;
             mUnk_1c44[i].mUnk_14.mUnk_00 = v14;
-            mUnk_1c44[i].mUnk_14.mUnk_04 = v13 - data_ov119_0218e138[v20] + 0x8000;
+            mUnk_1c44[i].mUnk_14.mUnk_04 = v13;
             s32 v19 = data_ov119_0218e138[mUnk_3530[i]];
             mUnk_1c44[i].mUnk_14.mUnk_08 = v19;
             mUnk_1c44[i].mUnk_14.mUnk_0c = v19;

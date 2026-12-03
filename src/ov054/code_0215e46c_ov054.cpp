@@ -5,9 +5,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: size, frame: v14 in r2 vs r6 (sub r2, r2, #1 vs sub r6, r4, #1), v30 in r1 vs r2 (bic r1, r1, #4096
-// vs bic r2, r1, #4096); a second ldr r0, [pc, #1084] and cmp r2, r0 before str r2, [r1] vs one cmp r6, r0;
-// mov r4, #0 vs mov r1, #0 and mov r4, r1 before the beq; size 0xa38 vs 0xa34
 void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     data_02085e0c = 1;
     u32 v1 = mUnk_08;
@@ -143,18 +140,14 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         data_ov000_020caed8[v8].z = v9;
     }
     data_ov000_020cad40 = (s32) func_02013188(0x12f, this, 0, 0);
-    u32 v30 = data_ov000_020ca8d0 & ~0x1000;
-    data_ov000_020ca8d0 = v30;
+    data_ov000_020ca8d0 &= ~0x1000;
     s32 v13 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
-        v13 = data_ov000_020cae60[data_02085a7c][1];
-        s32 v14 = v13 - 1;
-        if (v14 == 0xfffff) {
-            data_ov000_020ca8d0 = v30 | 0x1000;
-        }
+        s32 v14 = data_ov000_020cae60[data_02085a7c][1] - 1;
         data_02085aa4 = v14;
         v13 = 2;
         if (v14 == 0xfffff) {
+            data_ov000_020ca8d0 |= 0x1000;
             v14 = 0;
             v13 = 1;
         }
@@ -178,8 +171,8 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
         func_02020618(v19, v20);
         if ((v15 & (1 << v20)) != 0) {
             s32 v23 = func_0201e4a8(data_ov000_020ca8f4.mUnk_08[v20]);
-            func_02020590(v20, func_02020260(v20), ((v16 & 0xf) << 16) | ((u8) v23 << 24),
-                          &data_ov000_020ca928[v20], v18);
+            func_02020590(v20, func_02020260(v20), ((v16 & 0xf) << 16) | ((u8) v23 << 24), &data_ov000_020ca928[v20],
+                          v18);
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);

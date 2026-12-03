@@ -492,18 +492,14 @@ u32 UnkStruct_021413e4::func_ov028_0213f830() {
     return v2;
 }
 
-// non-matching: ldr r3, [r0, #96] and ldr r3, [r0, #144] with str r3, [sp, #4] and str r3, [sp, #20], not ldr r1, [r2,
-// #4] and ldr r3, [ip, #4] after add r2, r0, #92 and add ip, r0, #140; ldr r1 and str r1, [sp, #48] before the second
-// call, not after it; 59 words differ (first +0x18)
-static inline UnkStruct_02039208 zqi0(Vec3 * p1, UnkStruct_02039208 * p0) {
-    return func_02045bdc(p0, p1);
-}
 void UnkStruct_021413e4::func_ov028_0213faac() {
     UnkStruct_021284e8 *v1 = func_ov000_020a069c(0, 0);
-    UnkStruct_02039208 v2 = v1->mUnk_5c;
-    UnkStruct_02039208 v3 = v1->mUnk_8c;
-    UnkStruct_02039208 v4 = zqi0((Vec3 *) &v3.x, (UnkStruct_02039208 *) &v2);
-    UnkStruct_02039208 v5 = func_02045b90((UnkStruct_02039208 *) &mUnk_5c, (Vec3 *) &v4.x);
+    UnkStruct_02039208 *q2 = &v1->mUnk_5c;
+    UnkStruct_02039208 v2(*q2);
+    UnkStruct_02039208 *q3 = &v1->mUnk_8c;
+    UnkStruct_02039208 v3(*q3);
+    UnkStruct_02039208 v5 = func_02045b90((UnkStruct_02039208 *) &mUnk_5c,
+                                          (Vec3 *) &func_02045bdc((UnkStruct_02039208 *) &v2, &v3).x);
     v5.y = mUnk_5c.y - v2.y;
     v5.z = 0;
     if (mUnk_2bd == func_ov000_0209acd4(this, &mUnk_5c)) {

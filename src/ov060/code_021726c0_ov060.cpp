@@ -3,9 +3,19 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: regs, sched: v2 in r3 vs lr at +0x50; ldr r1, [r5, #4] and ldr r0, [r5, #8] vs ldr r0, [r5, #4] and ldr
-// r1, [r5, #8] at +0x68; mov lr, r5 and add r7, lr, #60 vs mov r8, r5 and add r0, r8, #60; loop temporaries in r8, ip,
-// lr, r0 vs r7, r2, r1, r8; 103 words differ (first +0x50)
+static inline void func_ov060_021726c0_inline1(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
+
+static inline void func_ov060_021726c0_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
+static inline void func_ov060_021726c0_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
 void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
     UnkStruct_020391e8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
@@ -13,23 +23,22 @@ void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStr
     s32 v2 = d->mUnk_04;
     reg_G3_TEXIMAGE_PARAM = mUnk_0c;
     reg_G3_BEGIN_VTXS = 3;
-    u32 v3 = (u16) (d->mUnk_04 << 10 >> 16);
-    u32 v4 = (u16) (d->mUnk_08 << 10 >> 16);
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v3 | v4 << 16;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x2000000;
-    reg_G3_VTX_XY = v3 | 0xfc000000;
+    s16 v3 = d->mUnk_04 >> 6;
+    s16 v4 = d->mUnk_08 >> 6;
+    func_ov060_021726c0_inline1(0, 0);
+    func_ov060_021726c0_inline2(v3, v4, 0);
+    func_ov060_021726c0_inline1(0, 0x200);
+    func_ov060_021726c0_inline3(v3, -0x400);
     UnkStruct_020391e8 *v5 = d;
     d++;
     do {
-        u32 v7 = (u16) ((d->mUnk_04 - v2) << 8 >> 16);
-        u32 v8 = (u16) (d->mUnk_04 << 10 >> 16);
-        u32 v9 = (u16) (d->mUnk_08 << 10 >> 16);
-        reg_G3_TEXCOORD = v7;
-        reg_G3_VTX_XY = v8 | v9 << 16;
-        reg_G3_TEXCOORD = v7 | 0x2000000;
-        reg_G3_VTX_XY = v8 | 0xfc000000;
+        s16 v7 = (d->mUnk_04 - v2) >> 8;
+        s16 v8 = d->mUnk_04 >> 6;
+        s16 v9 = d->mUnk_08 >> 6;
+        func_ov060_021726c0_inline1(v7, 0);
+        func_ov060_021726c0_inline3(v8, v9);
+        func_ov060_021726c0_inline1(v7, 0x200);
+        func_ov060_021726c0_inline3(v8, -0x400);
         d++;
     } while (d < v5 + 5);
     reg_G3_END_VTXS = 0;
@@ -38,13 +47,13 @@ void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStr
     reg_G3_TEXIMAGE_PARAM = mUnk_08;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        u32 v7 = (u16) ((d->mUnk_04 - v2) << 8 >> 16);
-        u32 v8 = (u16) (d->mUnk_04 << 10 >> 16);
-        u32 v9 = (u16) (d->mUnk_08 << 10 >> 16);
-        reg_G3_TEXCOORD = v7;
-        reg_G3_VTX_XY = v8 | v9 << 16;
-        reg_G3_TEXCOORD = v7 | 0x2000000;
-        reg_G3_VTX_XY = v8 | 0xfc000000;
+        s16 v7 = (d->mUnk_04 - v2) >> 8;
+        s16 v8 = d->mUnk_04 >> 6;
+        s16 v9 = d->mUnk_08 >> 6;
+        func_ov060_021726c0_inline1(v7, 0);
+        func_ov060_021726c0_inline3(v8, v9);
+        func_ov060_021726c0_inline1(v7, 0x200);
+        func_ov060_021726c0_inline3(v8, -0x400);
         d++;
     } while (d < v1 - 4);
     reg_G3_END_VTXS = 0;
@@ -53,13 +62,13 @@ void UnkStruct_ov060_021726c0::func_ov060_021726c0(UnkStruct_02039208 *a, UnkStr
     reg_G3_TEXIMAGE_PARAM = mUnk_10;
     reg_G3_BEGIN_VTXS = 3;
     do {
-        u32 v7 = (u16) ((d->mUnk_04 - v2) << 8 >> 16);
-        u32 v8 = (u16) (d->mUnk_04 << 10 >> 16);
-        u32 v9 = (u16) (d->mUnk_08 << 10 >> 16);
-        reg_G3_TEXCOORD = v7;
-        reg_G3_VTX_XY = v8 | v9 << 16;
-        reg_G3_TEXCOORD = v7 | 0x2000000;
-        reg_G3_VTX_XY = v8 | 0xfc000000;
+        s16 v7 = (d->mUnk_04 - v2) >> 8;
+        s16 v8 = d->mUnk_04 >> 6;
+        s16 v9 = d->mUnk_08 >> 6;
+        func_ov060_021726c0_inline1(v7, 0);
+        func_ov060_021726c0_inline3(v8, v9);
+        func_ov060_021726c0_inline1(v7, 0x200);
+        func_ov060_021726c0_inline3(v8, -0x400);
         d++;
     } while (d < v1);
     reg_G3_END_VTXS = 0;

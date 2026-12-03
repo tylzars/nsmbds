@@ -47,7 +47,7 @@ extern s32 data_ov000_020c6d98[][2];
 extern u32 data_ov000_020c6d54[2][4];
 class UnkStruct_021284e8;
 extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern s32 data_02085ac4;
 extern u16 data_02085a6c;
 extern s32 data_02085a84;

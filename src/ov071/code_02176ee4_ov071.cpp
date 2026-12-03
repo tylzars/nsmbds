@@ -435,11 +435,9 @@ UnkStruct_02178264::~UnkStruct_02178264() {
     data_ov000_020ca874 = 0;
 }
 
-// non-matching: sched: movge r1, #1 before movlt r1, #0 vs movlt r1, #0 before movge r1, #1; 2 words differ (first
-// +0x4c)
 UnkStruct_02178264::UnkStruct_02178264() {
     UnkStruct_02039208 v1 = ((UnkStruct_020986e0 *) func_ov000_020a069c(0, 0))->func_ov000_020a0728();
-    mUnk_2bd = !(mUnk_5c.x < v1.x);
+    mUnk_2bd = mUnk_5c.x < v1.x ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     Unk02178264Fn v2 = 0;
     mUnk_404 = v2;
     mUnk_40c = v2;

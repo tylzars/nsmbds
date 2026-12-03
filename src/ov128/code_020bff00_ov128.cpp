@@ -286,17 +286,25 @@ void UnkStruct_020c2008::func_ov128_020c0824() {
     func_020433f8(&mUnk_58.mUnk_06, (s16) c, 3072);
 }
 
-// non-matching: add r0, r6, #68 (and mov r2, r0) before each VEC call, not adds r0, r6, #64 / addne r0, r0, #4; the
-// first func_02022890 local at sp+52 and the last func_02045b24 result at sp+100, not sp+68 and sp+52; strh to [sp,
-// #14] is before the strh to [sp, #16], not after it; size 0x2e8 vs 0x2fc
+static inline void func_ov128_020c0abc_inline1(u32 a, s32 x, s32 y, s32 z, s16 *c) {
+    UnkStruct_02039208 v(x, y, z);
+    func_02022890(0, a, v, c, 0, 0, 0);
+}
+
+static inline u32 func_ov128_020c0abc_inline3(u32 a, s32 x, s32 y, s32 z) {
+    UnkStruct_02039208 v(x, y, z);
+    return func_02022890(a, 8, v, 0, 0, 0, 0);
+}
+
 void UnkStruct_020c2008::func_ov128_020c0abc() {
     s32 a = mUnk_14;
     s32 b = mUnk_18;
     s16 c[3];
-    UnkStruct_02039208 d((&mUnk_04)->x, (&mUnk_04)->y, (&mUnk_04)->z);
     if (a < 0) {
         a = -a;
     }
+    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e = func_02045b24(
             &d, (s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
@@ -307,18 +315,9 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
     c[0] = d.x;
     c[1] = d.y;
     c[2] = d.z;
-    {
-        UnkStruct_02039208 f(mUnk_20.x, mUnk_20.y, mUnk_20.z);
-        func_02022890(0, 6, f, c, NULL, NULL, NULL);
-    }
-    {
-        UnkStruct_02039208 g(mUnk_20.x, mUnk_20.y, mUnk_20.z);
-        func_02022890(0, 7, g, c, NULL, NULL, NULL);
-    }
-    {
-        UnkStruct_02039208 h(mUnk_20.x, mUnk_20.y, mUnk_20.z);
-        mUnk_6c = func_02022890(mUnk_6c, 8, h, NULL, NULL, NULL, NULL);
-    }
+    func_ov128_020c0abc_inline1(6, mUnk_20.x, mUnk_20.y, mUnk_20.z, c);
+    func_ov128_020c0abc_inline1(7, mUnk_20.x, mUnk_20.y, mUnk_20.z, c);
+    mUnk_6c = func_ov128_020c0abc_inline3(mUnk_6c, mUnk_20.x, mUnk_20.y, mUnk_20.z);
     {
         UnkStruct_02039208 i = func_02045b24(
             &d, (s32) (((s64) data_ov128_02104c78 * b + 0x800) >> 12));

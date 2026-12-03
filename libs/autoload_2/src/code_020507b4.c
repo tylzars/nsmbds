@@ -8,7 +8,7 @@ extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 
 void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     Unk0204f4e0R *r;

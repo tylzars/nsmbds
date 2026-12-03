@@ -3,9 +3,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: regs, sched: ldrsh r1 and ands r0, r1 vs ldrsh r0 and ands r1, r0 at the mUnk_17ba tests; ands r1, r1,
-// #32768 before sub r2, r3, r2 vs sub r5, r3, r2 before ands r0, r0, #32768; v3 in r3 vs r5, v4 in r3 vs r1; 59 words
-// differ (first +0x350)
 BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
     if (mUnk_17c0 == 0) {
         ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020a9030(0, mUnk_2bd);
@@ -86,15 +83,18 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
         mUnk_17c3 = 1;
         mUnk_17c0 = mUnk_17c0 + 1;
     } else if (mUnk_17c0 != -1) {
-        s32 v1 = mUnk_17ba;
         s32 v2;
+        s32 v9;
         s32 v3;
+        s32 v4;
+        s32 v1;
+        v1 = mUnk_17ba;
         if ((v1 & 0x4000) == 0) {
+            v3 = mUnk_1370[0].x - mUnk_5c.x;
             v2 = mUnk_1370[0].x - mUnk_1370[2].x;
             if (v2 < 0) {
                 v2 = -v2;
             }
-            v3 = mUnk_1370[0].x - mUnk_5c.x;
             if ((v1 & 0x8000) == 0) {
                 if (mUnk_2bd == 0) {
                     v3 = v3 - 0x4000;
@@ -116,11 +116,11 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
             mUnk_1298.mUnk_14.mUnk_0c = 0x4000;
         } else {
             v3 = mUnk_1370[0].y;
-            v2 = v3 - mUnk_1370[2].y;
-            if (v2 < 0) {
-                v2 = -v2;
+            v4 = v3 - mUnk_5c.y;
+            v9 = v3 - mUnk_1370[2].y;
+            if (v9 < 0) {
+                v9 = -v9;
             }
-            s32 v4 = v3 - mUnk_5c.y;
             if ((v1 & 0x8000) == 0) {
                 if (mUnk_2bd == 0) {
                     v4 = v4 - 0x4000;
@@ -139,7 +139,7 @@ BOOL UnkStruct_0217c6b8::func_ov077_0217a3d8() {
                 mUnk_1298.mUnk_14.mUnk_04 = v4;
             }
             mUnk_1298.mUnk_14.mUnk_08 = 0x4000;
-            mUnk_1298.mUnk_14.mUnk_0c = v2;
+            mUnk_1298.mUnk_14.mUnk_0c = v9;
         }
         switch (mUnk_17b6) {
             case 0: {

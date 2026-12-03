@@ -10,7 +10,7 @@
 
 
 
-static inline s16 *func_ov129_02112668_inline(s32 i) {
+static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
 }
 
@@ -349,34 +349,34 @@ void UnkStruct_02110428::func_ov129_0211314c() {
     mUnk_ab0 = 1;
 }
 
-// non-matching: size, frame: sub sp, sp, #36 vs sub sp, sp, #28; asr r0, r9, #2 and and r0, r9, #7 before the inner
-// loop into [sp, #8] and [sp, #12] vs after the bl inside it; mvn r2, r2, lsl r0 vs mvn r3, #0 and eor r2, r3, r2, lsl
-// r0; y in r9 vs r6, x in r7 vs r9; size 0x170 vs 0x154
 void UnkStruct_02110428::func_v18(s32 a, s32 b, s32 c, s32 d) {
-    s32 v1 = d / 2;
-    if (d <= 0) {
-        return;
-    }
-    s32 v2 = b - v1;
-    s32 v3 = a - v1;
-    for (s32 i = 0; i < d; i++) {
-        for (s32 j = 0; j < d; j++) {
+    s32 v4;
+    u8 *v8;
+    s32 y;
+    u32 v5;
+    u32 *v6;
+    s32 j;
+    s32 v7;
+    s32 i;
+    s32 v1;
+    v1 = d / 2;
+    i = 0;
+    for (; i < d; i++) {
+        for (j = 0; j < d; j++) {
             if ((data_ov129_0211b99c[i] & (1 << (j * 4))) != 0) {
-                s32 v4 = j + v3;
-                if (v4 >= 0 && v4 < 256 && v2 >= -0xc0 - data_ov127_020b6f54 && v2 >= 0 && v2 < 0xc0) {
-                    u32 v5;
-                    u32 v8 = G2S_GetBG0CharPtr();
-                    s32 v9 = v4 / 8;
-                    s32 v10 = v2 / 8;
-                    u32 *v6 = (u32 *) (v8 + ((v9 + (v10 << 5)) << 5) + ((v2 & 7) << 2));
+                v4 = a - v1 + j;
+                y = b - v1 + i;
+                if (v4 >= 0 && v4 < 256 && y >= -0xc0 - data_ov127_020b6f54 && y >= 0 && y < 0xc0) {
+                    v8 = (u8 *) G2S_GetBG0CharPtr();
+                    v6 = (u32 *) (v8 + (v4 / 8 + (y / 8) * 32) * 32);
+                    v6 += y & 7;
                     MIi_CpuCopy32(v6, &v5, 4);
-                    s32 v7 = (v4 & 7) * 4;
-                    v5 = (v5 & ~(15 << v7)) | (c << v7);
+                    v7 = (v4 & 7) * 4;
+                    v5 = (v5 & (0xffffffff ^ (15 << v7))) | (c << v7);
                     MIi_CpuCopy32(&v5, v6, 4);
                 }
             }
         }
-        v2++;
     }
 }
 

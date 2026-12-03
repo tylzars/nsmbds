@@ -9,8 +9,6 @@ s32 UnkStruct_02124f7c::func_v7() {
     return UnkStruct_020986e0::func_v7();
 }
 
-// non-matching: regs: [r4, #1152] in r2 and [r4, #1148] in r1 vs r1 and r2, so the two orr at +0x114 and +0x11c take
-// their operands the other way; 4 words differ (first +0x108)
 s32 UnkStruct_02124f7c::func_v9() {
     UnkStruct_02039208 v1;
     func_ov010_020d6ff8();
@@ -37,7 +35,7 @@ s32 UnkStruct_02124f7c::func_v9() {
     reg_G3_MTX_SCALE = 0x100000;
     reg_G3_DIF_AMB = 0xffff;
     reg_G3_SPE_EMI = 0;
-    reg_G3_POLYGON_ATTR = 0x8080 | (mUnk_480 << 24) | (mUnk_47c << 16);
+    reg_G3_POLYGON_ATTR = (mUnk_47c << 16) | ((mUnk_480 << 24) | 0x8080);
     for (s16 y = 0; y < mUnk_46a; y = y + mUnk_466) {
         for (s16 x = 0; x < mUnk_468; x = x + mUnk_464) {
             s16 x1 = x + mUnk_464;

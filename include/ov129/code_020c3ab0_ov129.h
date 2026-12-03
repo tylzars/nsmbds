@@ -35,13 +35,10 @@ public:
     void func_ov129_020c4ea8(s16 *a, s16 *b, s32 c);
 
     /* 00 */ Unk020c3ab0Fn mUnk_00;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ Vec3 mUnk_1c;
+    /* 08 */ UnkStruct_02039208 mUnk_08;
+    /* 18 */ UnkStruct_02039208 mUnk_18;
     /* 28 */ UnkStruct_02039208 mUnk_28;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ Vec3 mUnk_3c;
+    /* 38 */ UnkStruct_02039208 mUnk_38;
     /* 48 */ UnkStruct_02039208 mUnk_48;
     /* 58 */ UnkStruct_02039208 mUnk_58;
     /* 68 */ Unk02044280 mUnk_68;

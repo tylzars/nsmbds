@@ -520,20 +520,22 @@ void Unk021395d0::func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d) {
     d->mUnk_0c = MUL_FIXED12_ROUNDED(mUnk_0c, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mUnk_0c, c);
 }
 
-// non-matching: a1 in r3 and b2 in ip, not ip and r3; b0 in r4 and b3 in r6, not r6 and r4 (smull at +0x14, +0x2c);
-// the smull and spill stores from +0x10c are in a different order; 52 words differ (first +0x8)
+static inline s32 func_ov130_021377e8_inline(s32 a, s32 b) {
+    return (a * (s64) b + 0x800) >> 12;
+}
+
 void Unk021395d0::func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c) {
+    s32 b0 = b->mUnk_00;
     s32 a0 = mUnk_00;
-    s32 a1 = mUnk_04;
+    s32 b3 = b->mUnk_0c;
+    s32 b2 = b->mUnk_08;
     s32 a2 = mUnk_08;
     s32 a3 = mUnk_0c;
-    s32 b0 = b->mUnk_00;
     s32 b1 = b->mUnk_04;
-    s32 b2 = b->mUnk_08;
-    s32 b3 = b->mUnk_0c;
-    c->mUnk_00 = MUL_FIXED12_ROUNDED(a1, b2) + (MUL_FIXED12_ROUNDED(a3, b0) + MUL_FIXED12_ROUNDED(a0, b3)) -
+    s32 a1 = mUnk_04;
+    c->mUnk_00 = MUL_FIXED12_ROUNDED(a1, b2) + (func_ov130_021377e8_inline(a3, b0) + func_ov130_021377e8_inline(a0, b3)) -
                  MUL_FIXED12_ROUNDED(a2, b1);
-    c->mUnk_04 = MUL_FIXED12_ROUNDED(a2, b0) + (MUL_FIXED12_ROUNDED(a3, b1) + MUL_FIXED12_ROUNDED(a1, b3)) -
+    c->mUnk_04 = MUL_FIXED12_ROUNDED(a2, b0) + (MUL_FIXED12_ROUNDED(a3, b1) + func_ov130_021377e8_inline(a1, b3)) -
                  MUL_FIXED12_ROUNDED(a0, b2);
     c->mUnk_08 = MUL_FIXED12_ROUNDED(a0, b1) + (MUL_FIXED12_ROUNDED(a3, b2) + MUL_FIXED12_ROUNDED(a2, b3)) -
                  MUL_FIXED12_ROUNDED(a1, b0);

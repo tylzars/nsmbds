@@ -1,4 +1,5 @@
 #include "ov129/code_020d3638_ov129.h"
+#include "autoload_2/data_02080304.h"
 
 Unk020d3018FnB data_ov129_02121d58[3] = {&UnkStruct_020d3018::func_ov129_020d4d74,
                                          &UnkStruct_020d3018::func_ov129_020d4d34,
@@ -15,19 +16,24 @@ Unk020d3018Fn data_ov129_02121d38[2] = {&UnkStruct_020d3018::func_ov129_020d46c8
 Unk020d3018Fn data_ov129_02121d48[2] = {&UnkStruct_020d3018::func_ov129_020d3910,
                                         &UnkStruct_020d3018::func_ov129_020d3638};
 
-// non-matching: size: the second a == 0 pair is subeq/subne after cmp r9, #0 with no branch, not bne +0x170 with ldrb
-// r5, [r5, r9, lsl #2] and ldrb r4, [r4, r9, lsl #2] in each arm; v1 in r8 and v2 in r7, not r2 and r3; size 0x2b0 vs
-// 0x2d8
+static inline s32 func_ov129_020d3638_inline1(u32 k) {
+    return data_0208b4c8[k].mUnk_02;
+}
+
+static inline s32 func_ov129_020d3638_inline2(u32 k) {
+    return data_0208b4c8[k].mUnk_03;
+}
+
 void UnkStruct_020d3018::func_ov129_020d3638(s32 a) {
     if (data_0208b4c8[a].mUnk_00 == 0) {
         mUnk_4c0[a].mUnk_2a = 0;
         return;
     }
-    s32 v1;
     s32 v2;
+    s32 v1;
     if (a == 0) {
-        v1 = data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_1c >> 12);
         v2 = data_0208b4c8[a].mUnk_02 - (mUnk_4c0[a].mUnk_18 >> 12);
+        v1 = data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_1c >> 12);
         if (v1 + 24 >= 176) {
             v1 = 152;
         }
@@ -35,8 +41,8 @@ void UnkStruct_020d3018::func_ov129_020d3638(s32 a) {
             v1 = 40;
         }
     } else {
-        v1 = -32 - data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_1c >> 12);
         v2 = 256 - data_0208b4c8[a].mUnk_02 - (mUnk_4c0[a].mUnk_18 >> 12);
+        v1 = -32 - data_0208b4c8[a].mUnk_03 - (mUnk_4c0[a].mUnk_1c >> 12);
         if (v1 - 24 < -208) {
             v1 = -184;
         }
@@ -52,32 +58,30 @@ void UnkStruct_020d3018::func_ov129_020d3638(s32 a) {
     }
     mUnk_4c0[a].mUnk_00 = v2 << 12;
     mUnk_4c0[a].mUnk_04 = v1 << 12;
-    s32 v3;
-    s32 v4;
     if (a == 0) {
-        v3 = data_0208b4c8[a].mUnk_02 - v2;
-        v4 = data_0208b4c8[a].mUnk_03 - v1;
+        v2 = func_ov129_020d3638_inline1(a) - v2;
+        v1 = func_ov129_020d3638_inline2(a) - v1;
     } else {
-        v3 = 256 - data_0208b4c8[a].mUnk_02 - v2;
-        v4 = -32 - data_0208b4c8[a].mUnk_03 - v1;
+        v2 = 256 - func_ov129_020d3638_inline1(a) - v2;
+        v1 = -32 - func_ov129_020d3638_inline2(a) - v1;
     }
-    mUnk_4c0[a].mUnk_18 = v3 << 12;
-    mUnk_4c0[a].mUnk_1c = v4 << 12;
-    s32 v5 = mUnk_4c0[a].mUnk_0c - mUnk_4c0[a].mUnk_04;
-    s32 v6 = mUnk_4c0[a].mUnk_08 - mUnk_4c0[a].mUnk_00;
-    if (func_02046030((s64) v5 * v5 + (s64) v6 * v6) >> 12 < 8) {
+    mUnk_4c0[a].mUnk_18 = v2 << 12;
+    mUnk_4c0[a].mUnk_1c = v1 << 12;
+    v2 = mUnk_4c0[a].mUnk_08 - mUnk_4c0[a].mUnk_00;
+    v1 = mUnk_4c0[a].mUnk_0c - mUnk_4c0[a].mUnk_04;
+    if (func_02046030((s64) v2 * v2 + (s64) v1 * v1) >> 12 < 8) {
         return;
     }
     mUnk_4c0[a].mUnk_08 = mUnk_4c0[a].mUnk_00;
     mUnk_4c0[a].mUnk_0c = mUnk_4c0[a].mUnk_04;
-    if ((s64) v6 * mUnk_4c0[a].mUnk_10 < 0 || (s64) v5 * mUnk_4c0[a].mUnk_14 < 0) {
+    if ((s64) v2 * mUnk_4c0[a].mUnk_10 < 0 || (s64) v1 * mUnk_4c0[a].mUnk_14 < 0) {
         if (a == data_020887f0) {
             func_ov130_021232a8(202);
         }
         mUnk_4c0[a].mUnk_24 = 10;
     }
-    mUnk_4c0[a].mUnk_10 = v6;
-    mUnk_4c0[a].mUnk_14 = v5;
+    mUnk_4c0[a].mUnk_10 = v2;
+    mUnk_4c0[a].mUnk_14 = v1;
 }
 
 void UnkStruct_020d3018::func_ov129_020d3910(s32 a) {
@@ -109,8 +113,6 @@ void UnkStruct_020d3018::func_ov129_020d3910(s32 a) {
     mUnk_4c0[a].mUnk_14 = 0;
 }
 
-// non-matching: size, frame: ldrsh r1, [r0, #2] and ldrsh r3, [r0] of data_02080304 inside the loop, not before it with
-// str r0, [sp, #8] and [sp, #12]; mov sl, r0 at entry, not str r0, [sp, #16]; size 0x118 vs 0x128
 void UnkStruct_020d3018::func_ov129_020d3a40() {
     for (s32 i = 0; i < 2; i++) {
         if (mUnk_4c0[i].mUnk_29 != 0) {
@@ -118,14 +120,10 @@ void UnkStruct_020d3018::func_ov129_020d3a40() {
             s32 v4 = mUnk_4c0[i].mUnk_04 >> 12;
             if (mUnk_672[data_020887f0] != 0) {
                 v4 = -32 - v4;
-                v3 = 256;
-                v3 -= v3;
+                v3 = 256 - v3;
             }
             s32 v5[4];
-            v5[0] = (s32) (((s64) data_02080304[1] * mUnk_4c0[i].mUnk_20 + 0x800) >> 12);
-            v5[3] = v5[0];
-            v5[1] = (s32) (((s64) data_02080304[0] * mUnk_4c0[i].mUnk_20 + 0x800) >> 12);
-            v5[2] = -v5[1];
+            data_02080304_inline4(v5, 0, mUnk_4c0[i].mUnk_20);
             func_ov127_0209a1a8(data_ov129_02121254[i], v3, v4, -1, 1, v5);
             func_ov127_0209a1a8(data_ov129_02121254[2], v3 + 3, v4 + 3, -1, 1, v5);
         }
@@ -298,8 +296,6 @@ BOOL UnkStruct_020d3018::func_ov129_020d3d9c(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs, order: v1 in r5, v3 in lr and v4 in ip, not lr, ip and r5; the add r6, r0, r1, lsl #6 base in r6,
-// not r5; 44 words differ (first +0x20)
 void UnkStruct_020d3018::func_ov129_020d4064(s32 a) {
     s32 v6;
     s32 v4;
@@ -308,8 +304,6 @@ void UnkStruct_020d3018::func_ov129_020d4064(s32 a) {
     s32 v1;
     s32 v3;
     s32 v7;
-    s32 v8;
-    s32 v9;
 
     if (mUnk_c0[a].mUnk_31 == 0) {
         return;
@@ -339,8 +333,6 @@ void UnkStruct_020d3018::func_ov129_020d4064(s32 a) {
     }
     if (v1 != 3 && v1 != 4) {
         v7 = (mUnk_c0[a].mUnk_08 >> 7) + 4096;
-        v8 = data_02080304[1];
-        v9 = data_02080304[0];
         if (mUnk_c0[a].mUnk_34 != 0) {
             v7 = 4096;
             v3 = 0;
@@ -349,10 +341,7 @@ void UnkStruct_020d3018::func_ov129_020d4064(s32 a) {
             v7 = 2048;
         }
         s32 v10[4];
-        v10[0] = (s32) (((s64) v8 * v7 + 0x800) >> 12);
-        v10[3] = v10[0];
-        v10[1] = (s32) (((s64) v9 * v7 + 0x800) >> 12);
-        v10[2] = -v10[1];
+        data_02080304_inline4(v10, 0, v7);
         func_ov127_0209a1a8(data_ov129_021196b0[v2], v4, v5, -1, v3, v10);
     } else {
         func_ov127_0209a024(data_ov129_021196b0[v2], v4, v5, -1, v3);

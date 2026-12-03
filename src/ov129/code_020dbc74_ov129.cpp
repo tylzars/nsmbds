@@ -1,4 +1,5 @@
 #include "ov129/code_020dbc74_ov129.h"
+#include "autoload_2/data_02080304.h"
 
 UnkStruct_020dbc74::~UnkStruct_020dbc74() {}
 
@@ -30,31 +31,27 @@ void UnkStruct_020dbc74::func_ov129_020dbcd4() {
     func_02023b80(0, v1);
 }
 
-// non-matching: regs, sched: i in r9, not r8; v1 in sl, not r5; the i * 32 offset in r5, not r6; j in r6, not r7; v5 in
-// r8, not sl; v6 in r7, not r9; 19 words differ (first +0x20)
 void UnkStruct_020dbc74::func_ov129_020dbd48(s32 a) {
-    s32 v3;
-    u16 *v5;
-    u32 v4;
-    u16 v6;
+    s32 x;
+    u16 *p;
+    s32 v1;
+    u16 o;
+    u16 v;
+    s32 y;
     s32 i;
     s32 j;
-    s32 v2;
-    u32 v1;
-
     v1 = data_ov129_02115638[mUnk_0710[a].mUnk_1b];
-    v2 = mUnk_0710[a].mUnk_00 >> 15;
-    v3 = mUnk_0710[a].mUnk_04 >> 15;
-    v4 = (u16) (v2 - 2 + ((v3 - 2) << 5)) * 2;
+    x = mUnk_0710[a].mUnk_00 >> 15;
+    y = mUnk_0710[a].mUnk_04 >> 15;
+    o = (u16) (x - 2 + ((y - 2) << 5));
     for (i = 0; i < 4; i++) {
-        v5 = (u16 *) ((u8 *) ((u16 *) G2S_GetBG2ScrPtr() + i * 32) + v4);
-        v6 = v1;
+        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
+        v = i * 32 + v1;
         for (j = 0; j < 4; j++) {
-            MIi_CpuClear16(v6, v5, 2);
-            v5++;
-            v6++;
+            MIi_CpuClear16(v, p, 2);
+            p++;
+            v++;
         }
-        v1 += 32;
     }
 }
 
@@ -321,23 +318,14 @@ void UnkStruct_020dbc74::func_ov129_020dc748() {
     }
 }
 
-// non-matching: frame, regs, order: data_02080304 in ip and the two ldrsh into r4 and ip, not r4 and r6 / r4; ldrb [r0,
-// #3770] into r3 after the str r6, [sp, #16], not into r6 before the last orr; 25 words differ (first +0x34)
 void UnkStruct_020dbc74::func_ov129_020dc76c() {
     if (mUnk_0eb9 == 0) {
         return;
     }
-    s32 v1 = mUnk_0eb4 >> 4;
-    s32 v2 = mUnk_0ea4;
-    s32 v3 = mUnk_0ea8;
-    s16 v4 = data_02080304[v1 * 2 + 1];
-    s16 v5 = data_02080304[v1 * 2];
-    s32 v6[4];
-    s32 v7 = (s32) (((s64) v4 * 0x1000 + 0x800) >> 12);
-    s32 v8 = (s32) (((s64) v5 * 0x1000 + 0x800) >> 12);
-    v6[2] = -v8;
-    v6[0] = v7;
-    v6[1] = v8;
-    v6[3] = v7;
-    func_ov127_0209a240(data_ov127_020b41fc[mUnk_0eba], v2 >> 12, v3 >> 12, -1, v6);
+    s32 x = mUnk_0ea4 >> 12;
+    s32 y = mUnk_0ea8 >> 12;
+    s32 k = mUnk_0eba;
+    s32 m[4];
+    data_02080304_inline4(m, mUnk_0eb4, 0x1000);
+    func_ov127_0209a240(data_ov127_020b41fc[k], x, y, -1, m);
 }

@@ -39,7 +39,7 @@ extern u16 *data_ov000_020cad18;
 extern s32 *data_ov000_020cad1c;
 extern s32 *data_ov000_020cad20;
 extern u8 data_ov000_020ca880;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern s32 data_ov000_020c7b08[][2];
 extern s32 data_ov000_020c7b0c[][2];
 extern u8 data_0203bce0[];

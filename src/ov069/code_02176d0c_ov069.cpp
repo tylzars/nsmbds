@@ -230,22 +230,19 @@ BOOL UnkStruct_02178464::func_ov069_02177424() {
     return mUnk_6fe != 0;
 }
 
-// non-matching: regs, sched: v4 in r0 vs r2 (add r0, r0, #92 at +0x18), v2 in r2 vs r1 (subs r2, r3, r2 at +0x2c), sub
-// r0, r1, r0 before cmp r2, r5 vs after it; 9 words differ (first +0x18)
+static inline s32 func_ov069_0217743c_inline(s32 a) {
+    return a < 0 ? -a : a;
+}
+
 BOOL UnkStruct_02178464::func_ov069_0217743c(s32 a, s32 b) {
-    UnkStruct_021284e8 *v1 = func_020205ec();
-    UnkStruct_02039208 *v4 = &v1->mUnk_5c;
-    s32 v2 = v4->x - mUnk_5c.x;
-    s32 v3 = v4->y - mUnk_5c.y;
+    UnkStruct_02039208 *v4 = &func_020205ec()->mUnk_5c;
+    s32 x = v4->x;
+    s32 y = v4->y;
+    s32 v2 = func_ov069_0217743c_inline(x - mUnk_5c.x);
+    s32 v3 = y - mUnk_5c.y;
     UnkStruct_02039208 v5 = mUnk_5c;
-    if (v2 < 0) {
-        v2 = -v2;
-    }
     if (v2 < a) {
-        if (v3 < 0) {
-            v3 = -v3;
-        }
-        if (v3 < b) {
+        if (func_ov069_0217743c_inline(v3) < b) {
             return TRUE;
         }
     }

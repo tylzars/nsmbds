@@ -9,15 +9,17 @@ static inline BOOL func_ov010_020fc214_inline(void) {
     return data_02085a84 != 0;
 }
 
-// non-matching: i is in sl and v3 in r8 (ldrsh r8, [r0, r1] at +0x14c), not i in r8 and v3 in sl; the
-// data_ov010_0212ae3c pointer is stored at [sp] (+0x64) and v4 at [sp, #4] (+0x15c), not [sp, #4] and [sp]; 31 words
-// differ (first +0x64)
 void func_ov010_020fad9c(void) {
-    s32 i;
-    s32 j;
+    s32 v5;
+    s32 v6;
     s32 v1;
+    s32 v3;
+    s32 j;
+    s32 i;
     s32 v2;
-    s32 v6 = data_ov010_0212ae58;
+    u32 v4;
+
+    v6 = data_ov010_0212ae58;
     if (v6 != 0) {
         switch (v6) {
             case 1:
@@ -57,8 +59,8 @@ void func_ov010_020fad9c(void) {
                 }
             }
             if (j < 4) {
-                s32 v3 = data_ov010_021276d4[j];
-                u8 v4 = func_02020608(i)->mUnk_2be;
+                v3 = data_ov010_021276d4[j];
+                v4 = func_02020608(i)->mUnk_2be;
                 if (func_0201f090(v4) <= 0x100 || func_0201f06c(v4) <= 0xc0) {
                     v3 = 0x1000;
                 }
@@ -80,7 +82,7 @@ void func_ov010_020fad9c(void) {
             }
             data_ov010_0212ae6c[i] = data_ov000_020cadb4[i];
             if (v1 != 0) {
-                s32 v5 = (s32) (((s64) data_ov010_0212ae7c[i] * data_ov010_0212ae94[i] + 0x800) >> 12);
+                v5 = (s32) (((s64) data_ov010_0212ae7c[i] * data_ov010_0212ae94[i] + 0x800) >> 12);
                 if (data_ov010_0212ae3c[i] != 0) {
                     v5 = func_ov000_020b05ac(v5);
                 }

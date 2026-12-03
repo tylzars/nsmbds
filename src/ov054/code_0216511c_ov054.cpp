@@ -300,10 +300,21 @@ void UnkStruct_021702c8::func_ov054_02165bf0() {
     data_ov054_0217199c.func_ov054_02166264(&v1, mUnk_434);
 }
 
-// non-matching: regs, order: ldr ip, [pc, #248] and str r4, [ip] vs ldr r1, [pc, #240] and str r4, [r1]; mov r2, #524288 and str r2,
-// [r0] twice in a row vs mov ip, #524288 with lsl r1, r5, #8 between the two str ip, [r0]; v6 in r2 vs r4 and v7 in r1
-// vs r3; 49 words differ (first +0x6c)
+static inline void func_ov054_02165cb8_inline2(s16 a, s16 c) {
+    reg_G3_TEXCOORD = (u16) a | (u16) c << 16;
+}
+
+static inline void func_ov054_02165cb8_inline(s32 x, s32 y, s32 z) {
+    reg_G3_MTX_TRANS = x;
+    reg_G3_MTX_TRANS = y;
+    reg_G3_MTX_TRANS = z;
+}
+
 void UnkStruct_021702c8::func_ov054_02165cb8() {
+    s32 v5;
+    s32 v4;
+    s16 v6;
+    s16 v7;
     s32 v1 = data_02085a7c;
     const void *v8 = &data_02085b20;
     if (mUnk_434 == 0) {
@@ -317,30 +328,28 @@ void UnkStruct_021702c8::func_ov054_02165cb8() {
     if (mUnk_40c.y - 0x40000 > v2) {
         return;
     }
-    s32 v5 = (mUnk_440 - 0x1000 + mUnk_444) & 0x1ff000;
-    const s32 v4 = mUnk_440 - 0x1000;
+    v4 = mUnk_440 - 0x1000;
+    v5 = (v4 + mUnk_444) & 0x1ff000;
     G3_LoadMtx43(v8);
-    reg_G3_MTX_TRANS = v4;
-    reg_G3_MTX_TRANS = mUnk_40c.y;
-    reg_G3_MTX_TRANS = mUnk_40c.z;
+    func_ov054_02165cb8_inline(v4, mUnk_40c.y, mUnk_40c.z);
     reg_G3_MTX_SCALE = 0x80000;
     reg_G3_MTX_SCALE = 0x80000;
-    u16 v6 = v5 << 8 >> 16;
-    u16 v7 = (v5 + 0x181000) << 8 >> 16;
     reg_G3_MTX_SCALE = 0x1000;
     reg_G3_DIF_AMB = 0xffff;
     reg_G3_SPE_EMI = 0;
     reg_G3_POLYGON_ATTR = 0x1f0080;
     reg_G3_TEXIMAGE_PARAM = mUnk_41c;
     reg_G3_TEXPLTT_BASE = mUnk_420;
+    v6 = v5 >> 8;
+    v7 = (v5 + 0x181000) >> 8;
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = v6;
+    func_ov054_02165cb8_inline2(v6, 0);
     reg_G3_VTX_10 = 0;
-    reg_G3_TEXCOORD = v6 | 0x4000000;
+    func_ov054_02165cb8_inline2(v6, 0x400);
     reg_G3_VTX_XY = 0xf8000000;
-    reg_G3_TEXCOORD = v7 | 0x4000000;
+    func_ov054_02165cb8_inline2(v7, 0x400);
     reg_G3_VTX_XY = 0xf8003020;
-    reg_G3_TEXCOORD = v7;
+    func_ov054_02165cb8_inline2(v7, 0);
     reg_G3_VTX_XY = 0x3020;
     reg_G3_END_VTXS = 0;
 }

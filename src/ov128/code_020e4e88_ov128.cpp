@@ -1,17 +1,25 @@
 #include "ov128/code_020e4e88_ov128.h"
 #include "ov128/code_020e1108_ov128.h"
+#include "autoload_2/data_02080304.h"
 
-// non-matching: size, regs, order: lsl r2, #2 in r7, not r6; ldrb r6 and ldrb r3 both before the first str; ldr r6,
-// [pc, #644] reloaded at +0xb8; 128 - x in sl and the func_02046030 result in r8, not r8 and sl; ldr r2, [r0, #1312]
-// before ldr r1, [r0, #1316] ahead of the mla; size 0x34c vs 0x35c
+static inline s32 func_ov128_020e4e88_inline1(s32 k) {
+    return data_0208b4c8[k].mUnk_02;
+}
+
+static inline s32 func_ov128_020e4e88_inline2(s32 k) {
+    return data_0208b4c8[k].mUnk_03;
+}
+
 void UnkStruct_020e1544::func_ov128_020e4e88(s32 a) {
     s32 v1;
-    s32 v4;
     s32 v2;
-    s32 v3;
     if (data_0208b4c8[data_0208b4c4].mUnk_00 != 0) {
-        mUnk_2520B[a].mUnk_00 = mUnk_2520B[a].mUnk_10 + (data_0208b4c8[data_0208b4c4].mUnk_02 << 12);
-        mUnk_2520B[a].mUnk_04 = mUnk_2520B[a].mUnk_14 + (data_0208b4c8[data_0208b4c4].mUnk_03 << 12);
+        s32 x = data_0208b4c8[data_0208b4c4].mUnk_02;
+        s32 y = data_0208b4c8[data_0208b4c4].mUnk_03;
+        x = mUnk_2520B[a].mUnk_10 + (x << 12);
+        mUnk_2520B[a].mUnk_00 = x;
+        y = mUnk_2520B[a].mUnk_14 + (y << 12);
+        mUnk_2520B[a].mUnk_04 = y;
         v1 = mUnk_2520B[a].mUnk_00 >> 12;
         v2 = mUnk_2520B[a].mUnk_04 >> 12;
         if (v1 >= 248) {
@@ -26,10 +34,13 @@ void UnkStruct_020e1544::func_ov128_020e4e88(s32 a) {
         if (v2 <= 8) {
             mUnk_2520B[a].mUnk_04 = 0x8000;
         }
-        mUnk_2520B[a].mUnk_10 = ((mUnk_2520B[a].mUnk_00 >> 12) - data_0208b4c8[data_0208b4c4].mUnk_02) << 12;
-        mUnk_2520B[a].mUnk_14 = ((mUnk_2520B[a].mUnk_04 >> 12) - data_0208b4c8[data_0208b4c4].mUnk_03) << 12;
-        v1 = func_02046030((128 - (mUnk_2520B[a].mUnk_00 >> 12)) * (128 - (mUnk_2520B[a].mUnk_00 >> 12)) +
-                           (32 - (mUnk_2520B[a].mUnk_04 >> 12)) * (32 - (mUnk_2520B[a].mUnk_04 >> 12)));
+        v1 = (mUnk_2520B[a].mUnk_00 >> 12) - func_ov128_020e4e88_inline1(data_0208b4c4);
+        v2 = (mUnk_2520B[a].mUnk_04 >> 12) - func_ov128_020e4e88_inline2(data_0208b4c4);
+        mUnk_2520B[a].mUnk_10 = v1 << 12;
+        mUnk_2520B[a].mUnk_14 = v2 << 12;
+        v2 = 128 - (mUnk_2520B[a].mUnk_00 >> 12);
+        v1 = 32 - (mUnk_2520B[a].mUnk_04 >> 12);
+        v1 = func_02046030(v2 * v2 + v1 * v1);
         v2 = mUnk_2520B[a].mUnk_2c;
         mUnk_2520B[a].mUnk_2c = v1;
         if (v1 > v2) {
@@ -40,14 +51,18 @@ void UnkStruct_020e1544::func_ov128_020e4e88(s32 a) {
             }
         }
     } else {
+        s32 q;
+        s32 p;
+        s32 r;
+        s32 z;
         mUnk_2520B[a].mUnk_39 = 2;
-        v1 = 32 - (mUnk_2520B[a].mUnk_04 >> 12);
-        v2 = 128 - (mUnk_2520B[a].mUnk_00 >> 12);
-        v3 = v2 * v2 + v1 * v1;
-        v4 = func_02046030(v3);
-        if (v4 >= 16) {
-            mUnk_2520B[a].mUnk_34 = func_02043b6c(v1, v2);
-            mUnk_2520B[a].mUnk_20 = func_02046030(v3) << 8;
+        q = 128 - (mUnk_2520B[a].mUnk_00 >> 12);
+        p = 32 - (mUnk_2520B[a].mUnk_04 >> 12);
+        z = q * q + p * p;
+        r = func_02046030(z);
+        if (r >= 16) {
+            mUnk_2520B[a].mUnk_34 = func_02043b6c(p, q);
+            mUnk_2520B[a].mUnk_20 = func_02046030(z) << 8;
             mUnk_2520B[a].mUnk_20 += mUnk_2520B[a].mUnk_20 >> 3;
             mUnk_2520B[a].mUnk_20 += 6144;
             if (mUnk_2520B[a].mUnk_20 >= 37888) {
@@ -59,13 +74,12 @@ void UnkStruct_020e1544::func_ov128_020e4e88(s32 a) {
                 mUnk_352c = 1;
             }
             mUnk_2520B[a].mUnk_08 =
-                (s32) (((s64) data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2 + 1] * mUnk_2520B[a].mUnk_20 + 0x800) >>
-                       12);
+                data_02080304_inline1(data_02080304_inline3(mUnk_2520B[a].mUnk_34), mUnk_2520B[a].mUnk_20);
             mUnk_2520B[a].mUnk_0c =
-                (s32) (((s64) data_02080304[(mUnk_2520B[a].mUnk_34 >> 4) * 2] * mUnk_2520B[a].mUnk_20 + 0x800) >> 12);
+                data_02080304_inline1(data_02080304_inline2(mUnk_2520B[a].mUnk_34), mUnk_2520B[a].mUnk_20);
             mUnk_2520B[a].mUnk_36 = 0;
             mUnk_2520B[a].mUnk_32 = mUnk_2520B[a].mUnk_08 >> 2;
-            if (v4 >= 64) {
+            if (r >= 64) {
                 func_ov130_021232a8(0x125);
             } else {
                 func_ov130_021232a8(0x124);

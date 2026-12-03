@@ -2,10 +2,7 @@
 #include "main/code_02023f80.h"
 
 static inline s32 func_ov129_020c6b74_inline(s32 a) {
-    if (a < 0) {
-        a = -a;
-    }
-    return a;
+    return a < 0 ? -a : a;
 }
 
 static inline s32 func_ov129_020c6b74_inline2(UnkStruct_020c5f08 *p, UnkStruct_020030d8 *a, UnkStruct_020030d8 *b) {
@@ -28,8 +25,6 @@ static inline s32 func_ov129_020c6b74_inline3(UnkStruct_020c5f08 *p, UnkStruct_0
     return p->func_ov129_020c7574(&v1, &v2) == 1;
 }
 
-// non-matching: regs: v18 in r3 and v20 in fp, not v18 in fp and v20 in r2; v19 in r2 and v21 in ip, not v19 in ip and
-// v21 in r3; 13 words differ (first +0x528)
 void UnkStruct_020c5f08::func_ov129_020c6b74() {
     if (mUnk_214 >= 255) {
         return;
@@ -140,12 +135,10 @@ void UnkStruct_020c5f08::func_ov129_020c6b74() {
                     }
                 }
             } else if (mUnk_20c[i] == 0) {
-                s32 v18 = v1 - mUnk_134[i].mUnk_04;
-                s32 v20 = v18 < 0 ? -v18 : v18;
-                s32 v19 = mUnk_194[i].mUnk_04 - mUnk_134[i].mUnk_04;
-                s32 v21 = v19 < 0 ? -v19 : v19;
+                s32 v20 = func_ov129_020c6b74_inline(v1 - mUnk_134[i].mUnk_04);
+                s32 v21 = func_ov129_020c6b74_inline(mUnk_194[i].mUnk_04 - mUnk_134[i].mUnk_04);
                 if (v20 >= v21) {
-                    if (func_ov129_020c6b74_inline(v18) >= 32) {
+                    if (func_ov129_020c6b74_inline(v1 - mUnk_134[i].mUnk_04) >= 32) {
                         if (v1 < mUnk_134[i].mUnk_04) {
                             mUnk_164[i].mUnk_04 = mUnk_134[i].mUnk_04 - 64;
                         } else {
@@ -155,7 +148,7 @@ void UnkStruct_020c5f08::func_ov129_020c6b74() {
                         mUnk_164[i].mUnk_08 = mUnk_1c4[i].mUnk_08;
                     }
                 } else {
-                    if (func_ov129_020c6b74_inline(v19) >= 32) {
+                    if (func_ov129_020c6b74_inline(mUnk_194[i].mUnk_04 - mUnk_134[i].mUnk_04) >= 32) {
                         if (mUnk_194[i].mUnk_04 < mUnk_134[i].mUnk_04) {
                             mUnk_164[i].mUnk_04 = mUnk_134[i].mUnk_04 - 64;
                         } else {

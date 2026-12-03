@@ -2,8 +2,6 @@
 #include "main/code_02025f50.h"
 #include "ov129/unk_types.h"
 
-// non-matching: regs: 0x296a5800 loaded into r1, not r2; reg_G3_LIGHT_VECTOR address in r3, not ip; 0x7fff in r0, not
-// r1; reg_G3_LIGHT_COLOR address in r2, not r3; 10 words differ (first +0x18)
 void UnkStruct_020b9ce0::func_v5(s32 a) {
     if (a == 2) {
         reg_G3_LIGHT_VECTOR = 0x296a5800;
@@ -62,7 +60,7 @@ s32 UnkStruct_020b9ce0::func_v1() {
     return 1;
 }
 
-void func_ov129_020b9fb4(void) {
+void UnkStruct_020b9ce0::func_ov129_020b9fb4() {
     data_0208b5f8 = 0;
 }
 

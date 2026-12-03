@@ -1,8 +1,8 @@
 #include "ov129/code_0210378c_ov129.h"
 
-// non-matching: size, frame: first loop has the pointer in r0 with the address in r1 and no reload of mUnk_1014[i]
-// after the ble; second loop has add r0, r9, r8 stored to [sp, #16], not add fp, r9, r8; size 0xa24 vs 0xa48
 s32 UnkStruct_02105e3c::func_v9() {
+    s32 e;
+    s32 f;
     mUnk_f70.func_ov129_020c1400();
     mUnk_f04++;
     if (mUnk_f04 >= 32) {
@@ -17,15 +17,15 @@ s32 UnkStruct_02105e3c::func_v9() {
             func_ov127_02099dc8(data_ov129_02120714[mUnk_1004[data_020887f0]], 32, 32, -1, 0);
         }
     }
-    s32 a = data_020887f0;
-    if (mUnk_1014[a] != 0) {
+    f = data_020887f0;
+    if (mUnk_1014[f] != 0) {
         if ((mUnk_f6c >= 30 && mUnk_f28 == 0) || mUnk_f28 == 1) {
             Unk02105e3cB *b = mUnk_1014[data_020887f0];
-            func_ov129_020b90e4(a, (b->mUnk_10.mUnk_04 - mUnk_f3c[a].mUnk_04) >> 12,
-                                ((b->mUnk_10.mUnk_08 + b->mUnk_78 - mUnk_f3c[a].mUnk_08) >> 12) - 248, -1, -1);
+            func_ov129_020b90e4(f, (b->mUnk_10.mUnk_04 - mUnk_f3c[f].mUnk_04) >> 12,
+                                ((b->mUnk_10.mUnk_08 + b->mUnk_78 - mUnk_f3c[f].mUnk_08) >> 12) - 248, -1, -1);
             func_ov127_0209a024(
-                data_ov129_0211ea68[a], (mUnk_1014[a]->mUnk_10.mUnk_04 - mUnk_f3c[data_020887f0].mUnk_04) >> 12,
-                ((mUnk_1014[a]->mUnk_10.mUnk_08 + mUnk_1014[a]->mUnk_78 - mUnk_f3c[data_020887f0].mUnk_08) >> 12) - 256,
+                data_ov129_0211ea68[f], (mUnk_1014[f]->mUnk_10.mUnk_04 - mUnk_f3c[data_020887f0].mUnk_04) >> 12,
+                ((mUnk_1014[f]->mUnk_10.mUnk_08 + mUnk_1014[f]->mUnk_78 - mUnk_f3c[data_020887f0].mUnk_08) >> 12) - 256,
                 -1, 0);
         }
         func_ov127_0209a024(
@@ -38,10 +38,10 @@ s32 UnkStruct_02105e3c::func_v9() {
                             -1, 0);
     }
     for (s32 i = 0; i < 4; i++) {
-        s32 e = data_020887f0;
+        e = data_020887f0;
         if (i != e && mUnk_1014[i] != 0) {
             if (mUnk_f28 == 0 || mUnk_1024[i] > 0) {
-                Unk02105e3cB *b = mUnk_1014[i];
+                Unk02105e3cB *b = ((const UnkStruct_02105e3c *) this)->mUnk_1014[i];
                 func_ov129_020b90e4(i, (b->mUnk_10.mUnk_04 - mUnk_f3c[e].mUnk_04) >> 12,
                                     ((b->mUnk_10.mUnk_08 - b->mUnk_78 - mUnk_f3c[e].mUnk_08) >> 12) - 280, -1, -1);
             }
@@ -66,9 +66,9 @@ s32 UnkStruct_02105e3c::func_v9() {
     func_ov129_02103578();
     for (s32 i = 0; i < 128; i++) {
         if (mUnk_7044[i] == 1) {
-            s32 e = data_020887f0;
-            s32 f = mUnk_7144[i].mUnk_08;
-            if (f >= mUnk_f3c[e].mUnk_08 - 0x20000) {
+            e = data_020887f0;
+            f = mUnk_7144[i].mUnk_08;
+            if (f >= mUnk_f3c[data_020887f0].mUnk_08 - 0x20000) {
                 if (f < mUnk_f3c[e].mUnk_08 + 0x1a0000 + (func_ov127_02099ae0() << 12)) {
                     if (mUnk_9344[i] == 1) {
                         s32 g = (mUnk_f04 / 4) & 7;
@@ -92,9 +92,9 @@ s32 UnkStruct_02105e3c::func_v9() {
     }
     for (s32 i = 0; i < 128; i++) {
         if (mUnk_95c4[i] == 1) {
-            s32 e = data_020887f0;
-            s32 f = mUnk_9844[i].mUnk_08;
-            if (f >= mUnk_f3c[e].mUnk_08 - 0x40000) {
+            e = data_020887f0;
+            f = mUnk_9844[i].mUnk_08;
+            if (f >= mUnk_f3c[data_020887f0].mUnk_08 - 0x40000) {
                 if (f < mUnk_f3c[e].mUnk_08 + 0x1c0000 + (func_ov127_02099ae0() << 12)) {
                     switch (mUnk_9644[i]) {
                         case 0:
@@ -131,10 +131,10 @@ s32 UnkStruct_02105e3c::func_v9() {
         }
         func_ov129_020b8c9c(128, 96, j, -1, -1, 2048, 0, 0);
     } else if (mUnk_f28 == 1 || mUnk_f28 == 2 || (mUnk_f28 == 3 && mUnk_f38 > 0) || (mUnk_f28 == 4 && mUnk_f34 <= 60)) {
-        s32 p;
         s32 j = mUnk_f08;
         s32 k = j / 60;
         s32 n = j % 60 * 100 / 60;
+        s32 p;
         if (mUnk_f1c < 600) {
             p = 12;
         } else if (mUnk_f1c >= 630) {
@@ -144,7 +144,7 @@ s32 UnkStruct_02105e3c::func_v9() {
         }
         func_ov129_020b8ef4(132, p, k, -1, -1, 1, 0);
         func_ov129_020b8ef4(156, p, n / 10, -1, -1, 1, 0);
-        s32 q = n - n / 10 * 10;
+        s32 q = n % 10;
         if (q == 5 || q == 0) {
             func_ov129_020b8ef4(172, p, q, -1, -1, 1, 0);
         } else {

@@ -1,8 +1,6 @@
 #include "ov020/code_0212fec8_ov020.h"
 #include "ov020/unk_types.h"
 
-// non-matching: size: mUnk_834[1].mUnk_00 = 0 stores r1 vs r3; mUnk_834[0].mUnk_00 = n is str r0, [r9, #2100] after the
-// and r2 and and r1 vs add r3, r0, #0 then str r3 between them; size 0x55c vs 0x560
 s32 UnkStruct_021330a4::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
@@ -107,8 +105,10 @@ s32 UnkStruct_021330a4::func_v0() {
         mUnk_8a8 = 0;
         mUnk_8ac = n;
     }
-    mUnk_834[1].mUnk_00 = 0;
-    mUnk_834[0].mUnk_00 = n;
+    s32 z = 0;
+    mUnk_834[1].mUnk_00 = z;
+    z += n;
+    mUnk_834[0].mUnk_00 = z;
     s32 o = (a & 0xf0000) >> 16;
     s32 p = (a & 0xf00000) >> 20;
     if (n < 0) {
@@ -119,7 +119,7 @@ s32 UnkStruct_021330a4::func_v0() {
         mUnk_834[1].mUnk_08 = (p + 1) << 4;
     }
     Unk02132eb0 *q = &data_ov020_02132eb0[(a & 0x300) >> 8];
-    mUnk_dc = UnkStruct_02039208(0, -q->mUnk_00, 0);
+    mUnk_dc.func_ov010_02105640_inline(0, -q->mUnk_00, 0);
     if (n < 0) {
         mUnk_834[0].mUnk_04 = -q->mUnk_00;
         mUnk_834[0].mUnk_06 = -q->mUnk_02;
@@ -131,14 +131,16 @@ s32 UnkStruct_021330a4::func_v0() {
         mUnk_834[1].mUnk_04 = -q->mUnk_00;
         mUnk_834[1].mUnk_06 = -q->mUnk_02;
     }
-    mUnk_8b0 = (m - 1) * q->mUnk_05;
+    s32 z2 = m - 1;
+    z2 *= q->mUnk_05;
+    mUnk_8b0 = z2;
     mUnk_8b5 = q->mUnk_04;
     mUnk_8b2 = 0;
     mUnk_8b7 = 0;
     mUnk_890 = &mUnk_834[mUnk_8b7];
     mUnk_888 = 0;
     if (m != 0) {
-        func_ov020_02130428(0);
+        func_ov020_02130428();
     } else {
         func_ov020_02131394(data_ov020_02133050, 0);
     }
@@ -165,10 +167,13 @@ s32 UnkStruct_021330a4::func_v0() {
                                      0);
     }
     mUnk_4bc.mUnk_6b = 2;
-    if (((a & 0x60000000) >> 29) == 1) {
-        mUnk_4bc.mUnk_6a = 0xa0;
-    } else if (((a & 0x60000000) >> 29) == 2) {
-        mUnk_4bc.mUnk_6a = 0x40;
+    switch ((a & 0x60000000) >> 29) {
+        case 1:
+            mUnk_4bc.mUnk_6a = 0xa0;
+            break;
+        case 2:
+            mUnk_4bc.mUnk_6a = 0x40;
+            break;
     }
     mUnk_4bc.func_ov000_020ab3b4();
     return TRUE;

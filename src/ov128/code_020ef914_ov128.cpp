@@ -50,57 +50,50 @@ void UnkStruct_020ee5b0::func_ov128_020efa74() {
     }
 }
 
-// non-matching: size: v1 in r4, not r7; v2 in r7, not r9; data_ov128_020fbc28 in r9, not r6; the constant 2 in
-// r8, not r5; j is added with add r1, r1, r5, not add r1, r1, r8, lsl #1; mov fp, #0 comes before the and r2, r1, #15;
-// size 0x3a0 vs 0x350
+static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
+    MIi_CpuClear16(v, p, n);
+}
+
 void UnkStruct_020ee5b0::func_ov128_020efb20(s32 a, s32 b) {
     if (b == 1) {
-        s32 v1 = (a & 15) * 128;
-        s32 j = 0;
-        u8 *v2 = (u8 *) this + a * 2;
+        s32 v1 = (a & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            u16 v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_00;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_02;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + v1) + j + 1, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_04;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + v1) + j + 32, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_06;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + v1) + j + 33, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_00;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_02;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + v1) + j + 1, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_04;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + v1) + j + 32, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_06;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + v1) + j + 33, 2);
-            v2 += 736;
-            j += 2;
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_00, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + v1 + i * 2 + 1,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_02, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + v1 + i * 2 + 32,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_04, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr()) + v1 + i * 2 + 33,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_06, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_00, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + v1 + i * 2 + 1,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_02, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + v1 + i * 2 + 32,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_04, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr()) + v1 + i * 2 + 33,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_06, 2);
         }
     } else {
-        s32 v1 = (a & 15) * 128;
-        s32 j = 0;
-        u8 *v2 = (u8 *) this + a * 2;
+        s32 v1 = (a & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            u16 v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_00;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + 0x800 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_02;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + 0x802 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_04;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + 0x840 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_06;
-            MIi_CpuClear16(v3, (u16 *) (G2_GetBG2ScrPtr() + 0x842 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_00;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + 0x800 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_02;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + 0x802 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_04;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + 0x840 + v1) + j, 2);
-            v3 = data_ov128_020fbc28[*(u16 *) (v2 + 0x2dda)].mUnk_06;
-            MIi_CpuClear16(v3, (u16 *) (G2S_GetBG2ScrPtr() + 0x842 + v1) + j, 2);
-            v2 += 736;
-            j += 2;
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1024) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_00, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1025) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_02, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1056) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_04, 2);
+            func_ov128_020efb20_inline(((u16 *) G2_GetBG2ScrPtr() + 1057) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_06, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1024) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_00, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1025) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_02, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1056) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_04, 2);
+            func_ov128_020efb20_inline(((u16 *) G2S_GetBG2ScrPtr() + 1057) + v1 + i * 2,
+                                       data_ov128_020fbc28[mUnk_2dda[i][a]].mUnk_06, 2);
         }
     }
 }

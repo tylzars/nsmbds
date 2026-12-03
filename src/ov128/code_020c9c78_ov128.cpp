@@ -78,9 +78,13 @@ void UnkStruct_020cbb38::func_ov128_020c9d54() {
 
 void UnkStruct_020cbb38::func_ov128_020c9ec4(s32 a) {}
 
-// non-matching: a << 6 in ip, b in r5 and c in r4, not r5, r4 and r3; the c * 20 product in r3, not r5; 15 words
-// differ
 void UnkStruct_020cbb38::func_ov128_020c9ec8(s32 a) {
+    s32 f;
+    s32 b;
+    s32 c;
+    s32 g;
+    s32 e;
+    s32 h;
     if (mUnk_2520[a].mUnk_30 != 0) {
         mUnk_2520[a].mUnk_30--;
         if ((s16) mUnk_2520[a].mUnk_30 < 0) {
@@ -88,16 +92,17 @@ void UnkStruct_020cbb38::func_ov128_020c9ec8(s32 a) {
         }
         return;
     }
-    s32 b = mUnk_2520[a].mUnk_3c;
-    s32 c = 0;
+    b = mUnk_2520[a].mUnk_3c;
+    c = 0;
     while (b >= 10) {
         b -= 10;
         c++;
     }
-    s32 f = mUnk_2520[a].mUnk_00 >> 12;
-    s32 g = c * 20 - 192;
-    s32 e = b * 16 + 56;
-    s32 h = mUnk_2520[a].mUnk_04 >> 12;
+    g = c * 20 - 192;
+    b *= 16;
+    e = b + 56;
+    f = mUnk_2520[a].mUnk_00 >> 12;
+    h = mUnk_2520[a].mUnk_04 >> 12;
     if (e == f && g == h) {
         mUnk_2520[a].mUnk_3b = 4;
         if (mUnk_2520[a].mUnk_36 != 0) {

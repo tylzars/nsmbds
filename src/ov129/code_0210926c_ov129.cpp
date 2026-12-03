@@ -2,36 +2,38 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: regs, order: a in r7 and b in fp, with `mov r0, #20` stored to [sp] and `ldrne r9, [sp]` for b << 1, vs
-// a at [sp] and b in r7 with `lslne r8, r7, #1`; &mUnk_260 in r8 vs sl, &v2 in sl vs r9, c in r9 vs r8; `add r0, sp,
-// #8`, `add r0, sp, #20` and `add r0, sp, #24` vs `add r0, r9, #4`, `mov r0, fp` and `add r0, fp, #4`; 27 words differ
 void UnkStruct_0210beb4::func_ov129_0210926c() {
-    UnkStruct_02108954 *v1 = data_ov129_021224f8;
-    s32 a = 177;
-    s32 b = 10;
-    for (s32 i = 0; i < data_ov129_02122514; i++) {
+    UnkStruct_02108954 *v1;
+    s32 i;
+    s32 d;
+    d = 10;
+    v1 = data_ov129_021224f8;
+    for (i = 0; i < data_ov129_02122514; i++) {
         if ((func_ov129_0210d2e4(mUnk_24c) != 0 && v1->mUnk_80.mUnk_02 < 0) ||
             (func_ov129_0210d2e4(mUnk_24c) == 0 && v1->mUnk_80.mUnk_02 >= 0)) {
             if (v1->mUnk_08 == data_ov129_0211b5e0) {
+                UnkStruct_02039208 &p = mUnk_260;
                 UnkStruct_02039208 v2 = func_02045b90(
-                    &mUnk_260, (Vec3 *) &v1->mUnk_84.x);
-                s32 c = VEC_Mag(&v2);
+                    &p, (Vec3 *) &v1->mUnk_84.x);
+                UnkStruct_02039208 &wv2 = v2;
+                s32 c = VEC_Mag(&wv2);
                 if (c < 0x18000) {
-                    if (func_020458b0((UnkStruct_02039208 *) &v2) != 0) {
-                        func_02045abc((UnkStruct_02039208 *) &v2, 0x18000 - c);
-                        mUnk_260.func_ov000_020a0aac_inline(v2);
+                    if (func_020458b0((UnkStruct_02039208 *) &wv2) != 0) {
+                        func_02045abc((UnkStruct_02039208 *) &wv2, 0x18000 - c);
+                        p.func_ov000_020a0aac_inline(v2);
                     }
                 }
             } else if (v1->mUnk_08 == data_ov129_0211b5d8) {
                 UnkStruct_02039208 v3 = func_02045b90(
                     &mUnk_260, (Vec3 *) &v1->mUnk_84.x);
-                if (VEC_Mag(&v3) < 0x18000) {
-                    if (func_020458b0((UnkStruct_02039208 *) &v3) != 0) {
-                        func_ov130_021232a8(a);
-                        s32 d = b;
+                UnkStruct_02039208 &wv3 = v3;
+                if (VEC_Mag(&wv3) < 0x18000) {
+                    if (func_020458b0((UnkStruct_02039208 *) &wv3) != 0) {
+                        func_ov130_021232a8(177);
+                        d = 10;
                         if (data_02088804 == 3) {
                             if (func_ov129_0210d2e4(mUnk_24c) != 0) {
-                                d = b << 1;
+                                d = d << 1;
                             }
                         }
                         mUnk_250 = d;

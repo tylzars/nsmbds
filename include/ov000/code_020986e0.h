@@ -139,6 +139,8 @@ public:
     /* 2c0 */ s32 mUnk_2c0;
 };
 
+enum Unk020986e0A { UNK_020986e0_A_0, UNK_020986e0_A_1 };
+
 class UnkStruct_020986e0 : public UnkStruct_020a11a8 {
 public:
     UnkStruct_020986e0();
@@ -200,7 +202,7 @@ public:
     u8 func_ov000_02098798(u32 a);
     void func_ov000_020988ac(u32 a);
     void func_ov000_020988d0(u32 a);
-    void func_ov000_020995a4(u32 a, s32 b, BOOL c, u8 d, BOOL e);
+    void func_ov000_020995a4(u8 a, s32 b, BOOL c, u8 d, BOOL e);
     void func_ov000_020988f0(UnkStruct_02039208 *a);
     UnkStruct_02039208 func_ov000_02098814(UnkStruct_02039208 &a);
     s32 func_ov000_02099040();
@@ -379,7 +381,7 @@ extern u32 data_02085aa4;
 
 
 extern s32 data_ov000_020cadac[];
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern u8 data_ov000_020ca850;
 
 void func_ov054_021646e0(s32 a, s32 b);

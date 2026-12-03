@@ -35,11 +35,14 @@ BOOL UnkStruct_0218509c::func_v20() {
     return TRUE;
 }
 
-// non-matching: size, frame: sub sp, sp, #36 vs sub sp, sp, #44 at entry and each add sp; v1 in r9 vs r6 (ldr r9, [sl,
-// #8]); v2 in r4 vs r5 (lsr r4, r1, #4) and v3 in r5 vs r4 (lsr r5, r0, #8); cmp r5, r4 vs cmp r4, r5; size 0x330 vs
-// 0x338
 s32 UnkStruct_0218509c::func_v0() {
-    u32 v1 = mUnk_08;
+    s32 v4;
+    s32 v9;
+    UnkStruct_020030e8 *v11;
+    u32 v1;
+    s32 v5;
+    s32 v6;
+    v1 = mUnk_08;
     u32 v2 = (v1 & 0xf0) >> 4;
     u32 v3 = (v1 & 0xf00) >> 8;
     if (v3 < v2) {
@@ -53,19 +56,19 @@ s32 UnkStruct_0218509c::func_v0() {
     if (UnkStruct_021256bc::func_v0() == 0) {
         return FALSE;
     }
-    s32 v4 = v2 + 1;
-    const s32 v5 = v4 << 16;
+    v4 = v2 + 1;
+    v5 = v4 << 16;
     mUnk_58c = v5;
     mUnk_588 = v5;
-    mUnk_5c.y = mUnk_5c.y - (v4 << 16);
-    s32 v6 = ((v3 + 1) << 16) - 0x1000;
+    mUnk_5c.y -= v5;
+    v6 = ((v3 + 1) << 16) - 0x1000;
     s32 v7 = v1 & 0xf;
     s32 v8 = v7 << 15;
     mUnk_590 = v6;
-    s32 v9 = v5 >> 1;
+    v9 = v5 >> 1;
     s32 v10 = v8 + 0x6000;
     mUnk_594 = v10;
-    UnkStruct_020030e8 *v11 = mUnk_3f4;
+    v11 = mUnk_3f4;
     v11[0].func_0201bd60(this, 0, v9, v9 + 0x21000, v10, -v10, 0, 0, 0);
     v11[0].mUnk_55 = 11;
     v11[0].mUnk_4e = 0x180;
@@ -85,10 +88,10 @@ s32 UnkStruct_0218509c::func_v0() {
         UnkStruct_020391e8 v12(0, v9);
         func_ov090_02181c94(&v12, v9 + 0x21000);
     }
-    mUnk_544.func_ov090_0217ef24(v6 > v5 ? v6 : v5, v4 << 16, v7);
+    mUnk_544.func_ov090_0217ef24(v6 > v5 ? v6 : v5, (u32) v4 << 16, v7);
     mUnk_598 = 0;
     mUnk_120.func_ov000_020a47a0(this, &data_ov090_02184bdc, 0);
-    if (v6 > (v4 << 16)) {
+    if (v6 > (s32) ((u32) v4 << 16)) {
         mUnk_120.mUnk_14.mUnk_08 = v8 + 0x9000;
     } else {
         mUnk_120.mUnk_14.mUnk_08 = v8 + 0x11000;

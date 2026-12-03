@@ -1,4 +1,5 @@
 #include "ov128/code_020b8920_ov128.h"
+#include "autoload_2/data_02080304.h"
 
 BOOL UnkStruct_020bb3b4::func_v37() {
     return (mUnk_08 & 0xff) != 0;
@@ -96,21 +97,17 @@ void func_ov128_020b8934(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     func_ov127_02099a64(data_ov128_02103088[v[0] + g], a, b, d, e);
 }
 
-// non-matching: h in lr (`mov lr, #0` at +0x18), not r0 (`mov r0, #0` at +0x1c); `mov sl, r0` at +0x1c, not +0x10; the
-// smull sequences from +0x7c use r0-r3, ip, fp, not r1-r3, ip, fp, lr; `cmp lr, #0` at +0xe4, not `cmp r0, #0`; 45
-// words differ (first +0x10)
 void func_ov128_020b8cac(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g) {
-    s32 h;
-    s32 i;
     s32 j;
-    s32 k;
+    s32 i;
+    s32 h;
     s32 m[4];
     if (c >= 9999) {
         c = 9999;
     }
     h = 0;
-    j = 0;
     i = 0;
+    j = 0;
     while (c >= 1000) {
         c -= 1000;
         h++;
@@ -123,11 +120,7 @@ void func_ov128_020b8cac(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g) {
         c -= 10;
         j++;
     }
-    k = g >> 4;
-    m[0] = (s32) (((s64) data_02080304[k * 2 + 1] * f + 0x800) >> 12);
-    m[1] = (s32) (((s64) data_02080304[k * 2] * f + 0x800) >> 12);
-    m[2] = -m[1];
-    m[3] = m[0];
+    data_02080304_inline4(m, g, f);
     if (h != 0) {
         func_ov127_02099984(data_ov128_02103088[h], a - 48, b, d, e, m);
         func_ov127_02099984(data_ov128_02103088[i], a - 16, b, d, e, m);

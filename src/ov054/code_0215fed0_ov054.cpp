@@ -1,15 +1,23 @@
 #include "ov054/code_0215fed0_ov054.h"
 
-// non-matching: regs: a in r7, v1 in r5, zero in ip, v5 in r1 vs r6, lr, r1, ip; 50 words differ (first +0xc)
 void UnkStruct_0215fed0::func_ov054_0215fed0(UnkStruct_02039208 *a) {
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    Unk0215fed0A *v5;
+    s32 *v6;
+    u32 v7;
+    u32 v8;
+    Unk0215fed0A *v1;
     if (mUnk_134 == 0) {
         return;
     }
     func_ov054_0216016c();
-    Unk0215fed0A *v1 = mUnk_130;
-    s32 v2 = a->z;
-    s32 v3 = a->y;
-    s32 v4 = a->x;
+    v5 = mUnk_40;
+    v1 = mUnk_130;
+    v2 = a->z;
+    v3 = a->y;
+    v4 = a->x;
     reg_G3_MTX_TRANS = v4;
     reg_G3_MTX_TRANS = v3;
     reg_G3_MTX_TRANS = v2;
@@ -25,23 +33,22 @@ void UnkStruct_0215fed0::func_ov054_0215fed0(UnkStruct_02039208 *a) {
     reg_G3_TEXIMAGE_PARAM = mUnk_08;
     reg_G3_TEXPLTT_BASE = mUnk_0c;
     reg_G3_BEGIN_VTXS = 3;
-    Unk0215fed0A *v5 = mUnk_40;
-    s32 *v6 = mUnk_f4;
-    u32 v7 = (u16) (v5->mUnk_04 << 9 >> 16);
+    v6 = mUnk_f4;
+    v7 = (u16) (s16) (v5->mUnk_04 >> 7);
     reg_G3_TEXCOORD = v7;
-    reg_G3_VTX_16 = (u16) (v5->mUnk_04 << 10 >> 16) | (u16) (v5->mUnk_08 << 10 >> 16) << 16;
+    reg_G3_VTX_16 = (u16) (s16) (v5->mUnk_04 >> 6) | (u16) (s16) (v5->mUnk_08 >> 6) << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = v7 | 0x800000;
-    reg_G3_VTX_XY = (u16) (v5->mUnk_04 << 10 >> 16) | (u16) ((v5->mUnk_08 - *v6) << 10 >> 16) << 16;
-    Unk0215fed0A *v9 = v5 + 1;
+    reg_G3_VTX_XY = (u16) (s16) (v5->mUnk_04 >> 6) | (u16) (s16) ((v5->mUnk_08 - *v6) >> 6) << 16;
+    v5++;
     v6++;
-    while (v9 < v1) {
-        u32 v8 = (u16) (v9->mUnk_04 << 9 >> 16);
+    while (v5 < v1) {
+        v8 = (u16) (s16) (v5->mUnk_04 >> 7);
         reg_G3_TEXCOORD = v8;
-        reg_G3_VTX_XY = (u16) (v9->mUnk_04 << 10 >> 16) | (u16) (v9->mUnk_08 << 10 >> 16) << 16;
+        reg_G3_VTX_XY = (u16) (s16) (v5->mUnk_04 >> 6) | (u16) (s16) (v5->mUnk_08 >> 6) << 16;
         reg_G3_TEXCOORD = v8 | 0x800000;
-        reg_G3_VTX_XY = (u16) (v9->mUnk_04 << 10 >> 16) | (u16) ((v9->mUnk_08 - *v6) << 10 >> 16) << 16;
-        v9++;
+        reg_G3_VTX_XY = (u16) (s16) (v5->mUnk_04 >> 6) | (u16) (s16) ((v5->mUnk_08 - *v6) >> 6) << 16;
+        v5++;
         v6++;
     }
     reg_G3_END_VTXS = 0;

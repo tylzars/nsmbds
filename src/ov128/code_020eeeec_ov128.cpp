@@ -1,20 +1,16 @@
 #include "ov128/code_020eeeec_ov128.h"
 
-// non-matching: regs, order: mov r2, #0 before mov sl, r0, not after; the first loop stores r1 from mov r1, r2, not ldr
-// r0, [sp, #16] inside the loop; ldr r4, [r0, #3044], ldr r3, [r0, #3040] and the pool ldr r2 all before the stores to
-// [sp, #160] to [sp, #168], not interleaved with them; 20 words differ (first +0xc)
 void UnkStruct_020ee5b0::func_ov128_020eeeec() {
     s32 v3;
     UnkStruct_020391e8 a;
-    s32 i = 0;
-    s32 v1 = i;
-    for (; i < 32; i++) {
-        mUnk_5d10[i] = v1;
-        mUnk_5d30[i] = v1;
-        mUnk_5d50[i] = v1;
+    s32 v1;
+    for (s32 i = 0; i < 32; i++) {
+        mUnk_5d10[i] = 0;
+        mUnk_5d30[i] = 0;
+        mUnk_5d50[i] = 0;
     }
-    mUnk_6efc = v1;
-    s32 v2 = func_ov128_020ee9a0((UnkStruct_02039208 *) &UnkStruct_020391e8(mUnk_5bdc.mUnk_04, mUnk_5bdc.mUnk_08));
+    mUnk_6efc = v1 = 0;
+    s32 v2 = func_ov128_020ee9a0((UnkStruct_02039208 *) &UnkStruct_020391e8(mUnk_5bdc));
     s32 k = 0;
     UnkStruct_020391e8 b;
     do {

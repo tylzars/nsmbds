@@ -1,8 +1,5 @@
 #include "ov128/code_020d7e28_ov128.h"
 
-// non-matching: size, frame: v8 is `add r4, sl, r0` before the func_020442b0 call and `strb r0, [r4, r9]`, not r4 = r5
-// + pool word after it with `strb r1, [r0, #542]`; `ldr r6, [sp, #24]`, not r7; `ldrb r0, [r7]` for the `+=`, not `ldrb
-// r0, [r2, #542]`; size 0x560 vs 0x568
 void UnkStruct_020d5a10::func_ov128_020d7e28() {
     u8 v1 = data_ov128_020ff54c[mUnk_26ac_e.mUnk_982];
     if (v1 == 1) {
@@ -31,14 +28,15 @@ void UnkStruct_020d5a10::func_ov128_020d7e28() {
                 mUnk_26ac_e.mUnk_1ec[v2] = (0x30 + v5 * 32) << 12;
                 mUnk_26ac_e.mUnk_afa[v2] = 1;
                 mUnk_26ac_e.mUnk_a0a[v2] = 0;
-                u8 *v8 = &mUnk_26ac_e.mUnk_b72[v2];
-                *v8 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
-                if (mUnk_26ac_e.mUnk_c67 == *v8) {
-                    *v8 += (u8) ((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 3 >> 15) + 1;
-                    *v8 &= 3;
+                u32 t = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
+                mUnk_26ac_e.mUnk_b72[v2] = t;
+                if (mUnk_26ac_e.mUnk_c67 == mUnk_26ac_e.mUnk_b72[v2]) {
+                    u32 w = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff);
+                    mUnk_26ac_e.mUnk_b72[v2] += (u8) (w * 3 >> 15) + 1;
+                    mUnk_26ac_e.mUnk_b72[v2] &= 3;
                 }
                 if (v2 == mUnk_26ac_e.mUnk_c63 - 1) {
-                    *v8 = mUnk_26ac_e.mUnk_c67;
+                    mUnk_26ac_e.mUnk_b72[v2] = mUnk_26ac_e.mUnk_c67;
                 }
                 v2++;
             }
@@ -52,15 +50,15 @@ void UnkStruct_020d5a10::func_ov128_020d7e28() {
                 mUnk_26ac_e.mUnk_1ec[v2] = (0x10 + v5 * 32) << 12;
                 mUnk_26ac_e.mUnk_afa[v2] = 1;
                 mUnk_26ac_e.mUnk_a0a[v2] = 0;
-                u8 *v8 = &mUnk_26ac_e.mUnk_b72[v2];
-                mUnk_26ac_e.mUnk_b72[v2] = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
+                u32 t = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15;
+                mUnk_26ac_e.mUnk_b72[v2] = t;
                 if (mUnk_26ac_e.mUnk_c67 == mUnk_26ac_e.mUnk_b72[v2]) {
-                    mUnk_26ac_e.mUnk_b72[v2] +=
-                        (u8) ((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 3 >> 15) + 1;
+                    u32 w = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff);
+                    mUnk_26ac_e.mUnk_b72[v2] += (u8) (w * 3 >> 15) + 1;
                     mUnk_26ac_e.mUnk_b72[v2] &= 3;
                 }
                 if (v2 == mUnk_26ac_e.mUnk_c63 - 1) {
-                    *v8 = mUnk_26ac_e.mUnk_c67;
+                    mUnk_26ac_e.mUnk_b72[v2] = mUnk_26ac_e.mUnk_c67;
                 }
                 v2++;
             }
@@ -73,17 +71,17 @@ void UnkStruct_020d5a10::func_ov128_020d7e28() {
             mUnk_26ac_e.mUnk_1ec[v2] = -0x5000;
             mUnk_26ac_e.mUnk_afa[v2] = 1;
             mUnk_26ac_e.mUnk_a0a[v2] = 0;
-            mUnk_26ac_e.mUnk_b72[v2] = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 3 >> 15;
-            u8 *v8 = &mUnk_26ac_e.mUnk_b72[v2];
+            u32 t = func_020442b0((u32 *) data_0208b5e8);
+            mUnk_26ac_e.mUnk_b72[v2] = (t >> 16 & 0x7fff) * 3 >> 15;
             if (mUnk_26ac_e.mUnk_c67 == mUnk_26ac_e.mUnk_b72[v2]) {
-                mUnk_26ac_e.mUnk_b72[v2] +=
-                    (u8) (((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 2 >> 15) + 1);
+                u32 w = func_020442b0((u32 *) data_0208b5e8);
+                mUnk_26ac_e.mUnk_b72[v2] += (u8) (((w >> 16 & 0x7fff) * 2 >> 15) + 1);
                 if (mUnk_26ac_e.mUnk_b72[v2] >= 3) {
-                    *v8 = 0;
+                    mUnk_26ac_e.mUnk_b72[v2] = 0;
                 }
             }
             if (v2 == mUnk_26ac_e.mUnk_c63 - 1) {
-                *v8 = mUnk_26ac_e.mUnk_c67;
+                mUnk_26ac_e.mUnk_b72[v2] = mUnk_26ac_e.mUnk_c67;
             }
             v2++;
         }

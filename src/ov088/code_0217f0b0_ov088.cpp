@@ -90,41 +90,52 @@ UnkStruct_021821b4 *func_ov088_0217f384(void) {
     return new UnkStruct_021821b4();
 }
 
-// non-matching: size, frame: sub sp, sp, #12 and mov sl, r0 vs sub sp, sp, #20 and str r0, [sp]; mov r1, #2560 after
-// the first func_ov010_020f5d4c call vs mov r1, #3584 and rsb r9, r1, #0 before it; mov fp, #1 and mov r7, #0 vs mov
-// r0, #1 with str r0, [sp, #8] and mov r6, #0; mov r4, #256 vs mov r0, #256 with str r0, [sp, #12]; size 0x15c vs 0x178
+static inline void func_ov088_0217f418_inline1(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
+
+static inline void func_ov088_0217f418_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
+static inline void func_ov088_0217f418_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
 void UnkStruct_0217f418::func_ov088_0217f418(UnkStruct_02039208 *a, u16 b) {
     a->func_ov010_020f5ddc(&data_ov010_0212acf0, b);
-    func_ov010_020f5d4c(&mUnk_08[mUnk_50[0]]);
+    u8 *v2 = mUnk_50;
+    u8 *v3 = v2 + 7;
     s16 v1 = -0xe00;
-    v1 = v1 + 0x400;
+    func_ov010_020f5d4c(&mUnk_08[*v2]);
     reg_G3_BEGIN_VTXS = 1;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = 0x0200f200;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x1000000;
-    reg_G3_VTX_XY = 0xfe00f200;
-    reg_G3_TEXCOORD = 0x01000100;
-    reg_G3_VTX_XY = (u16) v1 | 0xfe000000;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = (u16) v1 | 0x2000000;
+    func_ov088_0217f418_inline1(0, 0);
+    func_ov088_0217f418_inline2(v1, 0x200, 0);
+    func_ov088_0217f418_inline1(0, 0x100);
+    func_ov088_0217f418_inline3(v1, -0x200);
+    v1 += 0x400;
+    func_ov088_0217f418_inline1(0x100, 0x100);
+    func_ov088_0217f418_inline3(v1, -0x200);
+    func_ov088_0217f418_inline1(0x100, 0);
+    func_ov088_0217f418_inline3(v1, 0x200);
     reg_G3_END_VTXS = 0;
-    u8 *v2 = &mUnk_50[1];
+    v2++;
     do {
         func_ov010_020f5d4c(&mUnk_08[*v2]);
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_XY = (u16) v1 | 0x2000000;
-        reg_G3_TEXCOORD = 0x1000000;
-        reg_G3_VTX_XY = (u16) v1 | 0xfe000000;
-        reg_G3_TEXCOORD = 0x01000100;
-        v1 = v1 + 0x400;
-        reg_G3_VTX_XY = (u16) v1 | 0xfe000000;
-        reg_G3_TEXCOORD = 0x100;
-        reg_G3_VTX_XY = (u16) v1 | 0x2000000;
+        func_ov088_0217f418_inline1(0, 0);
+        func_ov088_0217f418_inline3(v1, 0x200);
+        func_ov088_0217f418_inline1(0, 0x100);
+        func_ov088_0217f418_inline3(v1, -0x200);
+        v1 += 0x400;
+        func_ov088_0217f418_inline1(0x100, 0x100);
+        func_ov088_0217f418_inline3(v1, -0x200);
+        func_ov088_0217f418_inline1(0x100, 0);
+        func_ov088_0217f418_inline3(v1, 0x200);
         reg_G3_END_VTXS = 0;
         v2++;
-    } while (v2 < &mUnk_50[7]);
+    } while (v2 < v3);
 }
 
 void UnkStruct_0217f418::func_ov088_0217f590() {

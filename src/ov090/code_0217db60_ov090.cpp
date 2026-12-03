@@ -6,8 +6,19 @@
 #include "ov000/code_020ac7bc.h"
 #include "main/code_02009560.h"
 
-// non-matching: regs: v9 in r7 vs r6 (lsr r7, r0, #16) and v5 << 16 in r6 vs r7 (lsl r6, r5, #16) through the orr uses;
-// 13 words differ (first +0x90)
+static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
+
+static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
+static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
 void UnkStruct_0217db60::func_ov090_0217db60(UnkStruct_02039208 *a, s32 b) {
     s32 v1 = a->z;
     s32 v2 = a->y;
@@ -25,41 +36,38 @@ void UnkStruct_0217db60::func_ov090_0217db60(UnkStruct_02039208 *a, s32 b) {
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;
-    u16 v5 = mUnk_10;
-    u16 v6 = mUnk_12;
+    s16 v5 = mUnk_10;
+    s16 v6 = mUnk_12;
     s16 v8 = v4 + 0x800;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) v4 | v5 << 16;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x1800000;
-    reg_G3_VTX_XY = (u16) v4 | v6 << 16;
-    reg_G3_TEXCOORD = 0x1800200;
-    reg_G3_VTX_XY = (u16) v8 | v6 << 16;
-    reg_G3_TEXCOORD = 0x200;
-    reg_G3_VTX_XY = (u16) v8 | v5 << 16;
+    func_ov090_0217db60_inline1(0, 0);
+    func_ov090_0217db60_inline2(v4, v5, 0);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(v4, v6);
+    func_ov090_0217db60_inline1(0x200, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline1(0x200, 0);
+    func_ov090_0217db60_inline3(v8, v5);
     s16 v10 = mUnk_16;
-    u16 v9 = v8;
     while (v8 < v10) {
-        reg_G3_TEXCOORD = 0x200;
-        reg_G3_VTX_XY = v9 | v5 << 16;
-        v8 = v8 + 0x800;
-        reg_G3_TEXCOORD = 0x1800200;
-        reg_G3_VTX_XY = v9 | v6 << 16;
-        reg_G3_TEXCOORD = 0x1800400;
-        reg_G3_VTX_XY = v6 << 16 | (u16) v8;
-        v9 = v8;
-        reg_G3_TEXCOORD = 0x400;
-        reg_G3_VTX_XY = v5 << 16 | (u16) v8;
+        func_ov090_0217db60_inline1(0x200, 0);
+        func_ov090_0217db60_inline3(v8, v5);
+        func_ov090_0217db60_inline1(0x200, 0x180);
+        func_ov090_0217db60_inline3(v8, v6);
+        v8 += 0x800;
+        func_ov090_0217db60_inline1(0x400, 0x180);
+        func_ov090_0217db60_inline3(v8, v6);
+        func_ov090_0217db60_inline1(0x400, 0);
+        func_ov090_0217db60_inline3(v8, v5);
     }
-    s16 v12 = v8 + 0x800;
-    reg_G3_TEXCOORD = 0x600;
-    reg_G3_VTX_XY = v9 | v5 << 16;
-    reg_G3_TEXCOORD = 0x1800600;
-    reg_G3_VTX_XY = v9 | v6 << 16;
-    reg_G3_TEXCOORD = 0x1800800;
-    reg_G3_VTX_XY = (u16) v12 | v6 << 16;
-    reg_G3_TEXCOORD = 0x800;
-    reg_G3_VTX_XY = (u16) v12 | v5 << 16;
+    func_ov090_0217db60_inline1(0x600, 0);
+    func_ov090_0217db60_inline3(v8, v5);
+    func_ov090_0217db60_inline1(0x600, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    v8 += 0x800;
+    func_ov090_0217db60_inline1(0x800, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline1(0x800, 0);
+    func_ov090_0217db60_inline3(v8, v5);
     reg_G3_END_VTXS = 0;
 }
 
@@ -156,45 +164,39 @@ void func_ov090_0217e088(u32 a) {
 
 UnkStruct_0217e0a8::~UnkStruct_0217e0a8() {}
 
-// non-matching: size: mov r1, #1536 and rsb sl, r1, #0 vs mov r0, #3072 and rsb r3, r0, #0; add r0, sl, #1536 inside
-// the loop vs add r0, r3, #1536 before it; umull ip, r3, r4, r5 vs umull r5, lr, r4, ip; size 0x190 vs 0x1ac
-static inline void func_ov090_0217e190_inline(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
-}
-
-static inline void func_ov090_0217e190_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
-}
-
 void UnkStruct_0217e190::func_ov090_0217e190(UnkStruct_02039208 *a, s32 b) {
+    s16 v2;
+    s32 v1;
+    s16 v5;
+    s32 v6;
+    s32 i;
+    s32 v7;
+    s32 v8;
+    s32 v11;
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 3;
-    s32 v1 = mUnk_10;
-    s32 v2 = mUnk_12;
-    u32 v3 = (u16) v1 << 16;
-    u32 v4 = (u16) v2 << 16;
-    s16 v5 = -0xc00;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = v3 | (u16) v5;
+    v1 = mUnk_10;
+    v2 = mUnk_12;
+    v5 = -0xc00;
+    func_ov090_0217db60_inline1(0, 0);
+    reg_G3_VTX_16 = (u16) v5 | ((u16) v1 << 16);
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x1800000;
-    reg_G3_VTX_XY = v4 | (u16) v5;
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(v5, v2);
     v5 += 0x600;
-    s32 v6 = 0x2000;
-    s32 v7 = 0x180;
-    for (s32 i = 0; i < 4; i++) {
-        s32 v8 = data_02080304[(v6 >> 4) * 2];
-            v6 = (u16) (v6 + 0x2000);
-        u16 v10 = (s16) v7;
-        reg_G3_TEXCOORD = v10;
-        s32 v11 = MUL_FIXED12_ROUNDED(b, v8) >> 6;
-        func_ov090_0217e190_inline(v5, v1 + v11);
-        reg_G3_TEXCOORD = v10 | 0x1800000;
-        func_ov090_0217e190_inline(v5, v2 - v11);
-        v5 = v5 + 0x600;
-        v7 = v7 + 0x180;
+    v6 = 0x2000;
+    v7 = 0x180;
+    for (i = 0; i < 4; i++) {
+        v8 = data_02080304[(v6 >> 4) * 2];
+        v11 = MUL_FIXED12_ROUNDED(b, v8) >> 6;
+        func_ov090_0217db60_inline1(v7, 0);
+        func_ov090_0217db60_inline3(v5, v1 + v11);
+        func_ov090_0217db60_inline1(v7, 0x180);
+        func_ov090_0217db60_inline3(v5, v2 - v11);
+        v5 += 0x600;
+        v6 = (u16) (v6 + 0x2000);
+        v7 += 0x180;
     }
     reg_G3_END_VTXS = 0;
 }
@@ -405,48 +407,43 @@ void func_ov090_0217e9e4(void) {
     func_ov090_0217e8ec();
 }
 
-// non-matching: regs: v9 in r7 vs r6 (lsr r7, r0, #16) and v5 << 16 in r6 vs r7 (lsl r6, r5, #16) through the orr uses;
-// 13 words differ (first +0x50)
 void UnkStruct_0217e9fc::func_ov090_0217e9fc(UnkStruct_02039208 *a) {
     a->func_ov010_020f5d70(&data_ov010_0212acf0);
     func_ov010_020f5d4c(&mUnk_08);
     reg_G3_BEGIN_VTXS = 1;
     s16 v4 = mUnk_14;
-    u16 v5 = mUnk_10;
-    u16 v6 = mUnk_12;
+    s16 v5 = mUnk_10;
+    s16 v6 = mUnk_12;
     s16 v8 = v4 + 0x400;
-    reg_G3_TEXCOORD = 0;
-    reg_G3_VTX_16 = (u16) v4 | v5 << 16;
-    reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = 0x1800000;
-    reg_G3_VTX_XY = (u16) v4 | v6 << 16;
-    reg_G3_TEXCOORD = 0x1800100;
-    reg_G3_VTX_XY = (u16) v8 | v6 << 16;
-    reg_G3_TEXCOORD = 0x100;
-    reg_G3_VTX_XY = (u16) v8 | v5 << 16;
+    func_ov090_0217db60_inline1(0, 0);
+    func_ov090_0217db60_inline2(v4, v5, 0);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(v4, v6);
+    func_ov090_0217db60_inline1(0x100, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline1(0x100, 0);
+    func_ov090_0217db60_inline3(v8, v5);
     s16 v10 = mUnk_16;
-    u16 v9 = v8;
     while (v8 < v10) {
-        reg_G3_TEXCOORD = 0x100;
-        reg_G3_VTX_XY = v9 | v5 << 16;
-        v8 = v8 + 0x400;
-        reg_G3_TEXCOORD = 0x1800100;
-        reg_G3_VTX_XY = v9 | v6 << 16;
-        reg_G3_TEXCOORD = 0x1800200;
-        reg_G3_VTX_XY = v6 << 16 | (u16) v8;
-        v9 = v8;
-        reg_G3_TEXCOORD = 0x200;
-        reg_G3_VTX_XY = v5 << 16 | (u16) v8;
+        func_ov090_0217db60_inline1(0x100, 0);
+        func_ov090_0217db60_inline3(v8, v5);
+        func_ov090_0217db60_inline1(0x100, 0x180);
+        func_ov090_0217db60_inline3(v8, v6);
+        v8 += 0x400;
+        func_ov090_0217db60_inline1(0x200, 0x180);
+        func_ov090_0217db60_inline3(v8, v6);
+        func_ov090_0217db60_inline1(0x200, 0);
+        func_ov090_0217db60_inline3(v8, v5);
     }
-    s16 v12 = v8 + 0x400;
-    reg_G3_TEXCOORD = 0x700;
-    reg_G3_VTX_XY = v9 | v5 << 16;
-    reg_G3_TEXCOORD = 0x1800700;
-    reg_G3_VTX_XY = v9 | v6 << 16;
-    reg_G3_TEXCOORD = 0x1800800;
-    reg_G3_VTX_XY = (u16) v12 | v6 << 16;
-    reg_G3_TEXCOORD = 0x800;
-    reg_G3_VTX_XY = (u16) v12 | v5 << 16;
+    func_ov090_0217db60_inline1(0x700, 0);
+    func_ov090_0217db60_inline3(v8, v5);
+    func_ov090_0217db60_inline1(0x700, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    v8 += 0x400;
+    func_ov090_0217db60_inline1(0x800, 0x180);
+    func_ov090_0217db60_inline3(v8, v6);
+    func_ov090_0217db60_inline1(0x800, 0);
+    func_ov090_0217db60_inline3(v8, v5);
     reg_G3_END_VTXS = 0;
 }
 

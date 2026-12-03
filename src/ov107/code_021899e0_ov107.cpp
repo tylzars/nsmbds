@@ -233,8 +233,6 @@ s32 UnkStruct_0218a710::func_v15() {
     return mUnk_3f4.func_ov054_02160c7c(0x5c2);
 }
 
-// non-matching: regs: v9 in r2 vs r3 (mul r2, r3, r2 vs mul r3, r2, r0), ldrsh r3, [r1, #52] vs ldrsh r2, [r1, #52],
-// ldr r0, [sp, #32] vs ldr r4, [sp, #32]; 6 words differ (first +0x174)
 s32 UnkStruct_0218a710::func_v0() {
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
@@ -271,7 +269,7 @@ s32 UnkStruct_0218a710::func_v0() {
     }
     if (mUnk_783 == 0) {
         mUnk_736 = v1.mUnk_04 << 10;
-        mUnk_73e = (data_02088bd8 * mUnk_734) + (((s32) (v1.mUnk_08 << 28)) >> 16);
+        mUnk_73e = mUnk_734 * data_02088bd8 + (s16) (v1.mUnk_08 << 12);
         func_ov107_02189d54();
         for (v5 = 0; v5 < 32; v5++) {
             mUnk_740[v5] = mUnk_9c.mUnk_08;

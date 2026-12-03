@@ -290,9 +290,6 @@ s32 UnkStruct_02182064::func_v15() {
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5d9), 0, 0) != 0;
 }
 
-// non-matching: pool, regs, order: mov r3, #262144 and mov r1, #458752 vs mov r3, #458752 and mov lr, #262144; add r0,
-// r4, #1024 after lsl r2, r0, #6 vs add r1, r4, #1024 before the lsl; smull r6, r5, lr, r0 and adc r0, r5, #0 vs smull
-// r6, r1, r5, r0 and adc r0, r1, #0; 33 words differ (first +0x38)
 s32 UnkStruct_02182064::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
@@ -307,7 +304,7 @@ s32 UnkStruct_02182064::func_v0() {
     mUnk_ec.z = v2;
     mUnk_4f4 = v1.mUnk_18 << 10;
     mUnk_4fa = v1.mUnk_14 << 6;
-    mUnk_4f8 = mUnk_4fa * data_02088bd8 + ((u32) (v1.mUnk_10 << 28) >> 16);
+    mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
     mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
     mUnk_484.func_0201bd60(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0,
                            (UnkStruct_020030d8 *) &mUnk_ec);

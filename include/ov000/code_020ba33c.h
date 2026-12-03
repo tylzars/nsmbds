@@ -39,10 +39,10 @@ struct Unk020ba33cA {
     void func_ov000_020bace8(s32 b);
     void func_ov000_020bae04(s32 b);
     void func_ov000_020bae80(s32 b);
-    void func_ov000_020baefc(s32 b, u32 c);
-    void func_ov000_020bb010(s32 b, u32 c);
-    void func_ov000_020bb124(s32 b, u32 c);
-    void func_ov000_020bb250(s32 b, u32 c);
+    void func_ov000_020baefc(s32 b, u16 c);
+    void func_ov000_020bb010(s32 b, u16 c);
+    void func_ov000_020bb124(s32 b, u16 c);
+    void func_ov000_020bb250(s32 b, u16 c);
     /* 000 */ u8 pad_000[0x468];
     /* 468 */ u16 mUnk_468;
     /* 46a */ u16 mUnk_46a;

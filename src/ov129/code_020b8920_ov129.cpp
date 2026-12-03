@@ -1,5 +1,6 @@
 #include "ov129/code_020b8920_ov129.h"
 #include "ov129/unk_types.h"
+#include "autoload_2/data_02080304.h"
 
 void UnkStruct_020b9698::func_v31() {}
 
@@ -95,13 +96,10 @@ void func_ov129_020b8924(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     func_ov127_02099a64(data_ov129_021201a8[v[0] + g], a, b, d, e);
 }
 
-// non-matching: p in r1 (`mov r1, #0` at +0x1c, `add r1, r1, #1` at +0x48), not r0; `mov sl, r0` at +0x20, not +0x10;
-// the smull block from +0x80 uses other registers and stack slots, m at [sp, #16], not [sp, #20]; size 0x250 vs 0x258
 void func_ov129_020b8c9c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g, s32 h) {
     s32 p;
     s32 j;
     s32 i;
-    s32 k;
     s32 m[4];
     if (c >= 9999) {
         c = 9999;
@@ -121,11 +119,7 @@ void func_ov129_020b8c9c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, u16 g, s32 h)
         c -= 10;
         j++;
     }
-    k = g >> 4;
-    m[0] = (s32) (((s64) data_02080304[k * 2 + 1] * f + 0x800) >> 12);
-    m[1] = (s32) (((s64) data_02080304[k * 2] * f + 0x800) >> 12);
-    m[2] = -m[1];
-    m[3] = m[0];
+    data_02080304_inline4(m, g, f);
     if (p != 0) {
         func_ov127_02099984(data_ov129_021201a8[p + h], a - 48, b, d, e, m);
         func_ov127_02099984(data_ov129_021201a8[i + h], a - 16, b, d, e, m);

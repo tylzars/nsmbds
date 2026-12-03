@@ -1,6 +1,6 @@
 #include "autoload_2/code_02045760.h"
 
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 
 #define FX12_MUL(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 

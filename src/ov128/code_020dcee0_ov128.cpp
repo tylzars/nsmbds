@@ -465,9 +465,6 @@ void UnkStruct_020e1544::func_ov128_020ddfa8(s32 a, s32 b, s32 c) {
     }
 }
 
-// non-matching: size, frame: 108, 148 and 34 are stored at [sp, #32], [sp, #40], [sp, #36], not 108, 34, 148; v6 is
-// kept in [sp, #4] and v4 in r8, not v4 in [sp, #4] and v6 in [sp, #8]; v7 is in r7 and v8 in fp, not r8 and r7; size
-// 0x3b8 vs 0x3c8
 void UnkStruct_020e1544::func_ov128_020de024() {
     s32 v1;
     s32 v2;
@@ -489,17 +486,18 @@ void UnkStruct_020e1544::func_ov128_020de024() {
         for (v2 = 0; v2 < 2; v2++) {
             if (v2 == 0) {
                 v3 = 108;
-                v5 = mUnk_2d98[v1].mUnk_04 >> 12;
+                v7 = 34;
                 v4 = mUnk_2d98[v1].mUnk_00 >> 12;
+                v5 = mUnk_2d98[v1].mUnk_04 >> 12;
                 if (v5 >= 34) {
                     v6 = v5 + 4;
                 } else {
                     v6 = v5 - 4;
                 }
-                v7 = 34;
                 v4 -= 4;
             } else {
                 v3 = 148;
+                v7 = 34;
                 v5 = mUnk_2d98[v1].mUnk_04 >> 12;
                 v4 = mUnk_2d98[v1].mUnk_00 >> 12;
                 if (v5 >= 34) {
@@ -507,7 +505,6 @@ void UnkStruct_020e1544::func_ov128_020de024() {
                 } else {
                     v6 = v5 - 4;
                 }
-                v7 = 34;
                 v4 += 4;
             }
             v8 = v4 - v3;
@@ -522,10 +519,11 @@ void UnkStruct_020e1544::func_ov128_020de024() {
             }
             if (v9 >= v11) {
                 mUnk_3ad4 = v9 / 2;
-                if (v8 == 0) {
-                    func_ov128_020ddfa8(v3, v7, 2);
-                } else if (v8 > 0) {
-                    do {
+                for (;;) {
+                    if (v8 == 0) {
+                        func_ov128_020ddfa8(v3, v7, 2);
+                        break;
+                    } else if (v8 > 0) {
                         v3++;
                         mUnk_3ad4 += v11;
                         if (mUnk_3ad4 > v9) {
@@ -537,9 +535,10 @@ void UnkStruct_020e1544::func_ov128_020de024() {
                             mUnk_3ad4 -= v9;
                         }
                         func_ov128_020ddfa8(v3, v7, 2);
-                    } while (v3 != v4);
-                } else {
-                    do {
+                        if (v3 == v4) {
+                            break;
+                        }
+                    } else {
                         v3--;
                         mUnk_3ad4 += v11;
                         if (mUnk_3ad4 > v9) {
@@ -551,14 +550,18 @@ void UnkStruct_020e1544::func_ov128_020de024() {
                             mUnk_3ad4 -= v9;
                         }
                         func_ov128_020ddfa8(v3, v7, 2);
-                    } while (v3 != v4);
+                        if (v3 == v4) {
+                            break;
+                        }
+                    }
                 }
             } else {
                 mUnk_3ad4 = v11 / 2;
-                if (v10 == 0) {
-                    func_ov128_020ddfa8(v3, v7, 2);
-                } else if (v10 > 0) {
-                    do {
+                for (;;) {
+                    if (v10 == 0) {
+                        func_ov128_020ddfa8(v3, v7, 2);
+                        break;
+                    } else if (v10 > 0) {
                         v7++;
                         mUnk_3ad4 += v9;
                         if (mUnk_3ad4 > v11) {
@@ -570,9 +573,10 @@ void UnkStruct_020e1544::func_ov128_020de024() {
                             mUnk_3ad4 -= v11;
                         }
                         func_ov128_020ddfa8(v3, v7, 2);
-                    } while (v7 != v6);
-                } else {
-                    do {
+                        if (v7 == v6) {
+                            break;
+                        }
+                    } else {
                         v7--;
                         mUnk_3ad4 += v9;
                         if (mUnk_3ad4 > v11) {
@@ -584,7 +588,10 @@ void UnkStruct_020e1544::func_ov128_020de024() {
                             mUnk_3ad4 -= v11;
                         }
                         func_ov128_020ddfa8(v3, v7, 2);
-                    } while (v7 != v6);
+                        if (v7 == v6) {
+                            break;
+                        }
+                    }
                 }
             }
         }

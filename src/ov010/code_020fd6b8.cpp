@@ -257,9 +257,6 @@ static inline BOOL func_ov010_020fe118_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 4;
 }
 
-// non-matching: ldr ip, [r4, #104] and ldr r1, [r4, #96] before cmp r0, #1, ldr r5, [r4, #1896] after rsbeq r2, not ldr
-// r1, [r4, #104] then ldr r5; add r2, ip, #131072 at +0x160, not add r3, r1, #131072 at +0x154; add r3, r2, r1, not add
-// r2, r1, r2; 8 words differ (first +0x140)
 void UnkStruct_021284e8::func_ov010_020fe118() {
     s32 v3;
     if (mUnk_76c == 0x41) {
@@ -287,19 +284,7 @@ void UnkStruct_021284e8::func_ov010_020fe118() {
             } else if (v2 < 0x10000) {
                 if (func_ov010_021209c0(0) != 0 || func_ov010_021209c0(0x13) != 0) {
                     v3 = 0x1800;
-                    s32 v4 = mUnk_5c.z;
-                    s32 v5 = mUnk_768;
-                    s32 v6;
-                    if (mUnk_2bd == 1) {
-                        v6 = -0x10000;
-                    } else {
-                        v6 = 0x10000;
-                    }
-                    v4 = v4 + 0x20000;
-                    v6 = mUnk_5c.x + v6;
-                    v1.x = v6;
-                    v1.y = v5;
-                    v1.z = v4;
+                    v1.func_ov010_02105640_inline(mUnk_5c.x + (mUnk_2bd == 1 ? -0x10000 : 0x10000), mUnk_768, mUnk_5c.z + 0x20000);
                     func_02022b64(0x10e, &v1);
                     func_02022b64(0x10f, &v1);
                     func_02022b64(0x113, &v1);

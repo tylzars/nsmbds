@@ -453,16 +453,19 @@ static inline void func_ov010_020f5ee0_inline() {
     reg_G3_SPE_EMI = 0;
 }
 
-// non-matching: the loads from a are +4 into ip, +12 into r3, +8 into r1, not +4 into r6, +8 into r2, +12 into r1; mov
-// of 0x20000 is into r3, not r4; v4 is in r2 with the end pointer in r4, not v4 in r3 and the end in r2; push {r4, r5,
-// lr} with sub sp, sp, #20, not {r4, r5, r6, lr} and #16; 51 words differ (first +0x0)
+static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+}
+
+static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
 void UnkStruct_020f601c::func_ov010_020f60f0(UnkStruct_02039208 *a) {
     func_01ff9010();
     G3_LoadMtx43(&data_02085b20);
-    UnkStruct_02039208 v6;
-    v6.x = a->x;
-    v6.y = a->y;
-    v6.z = a->z;
+    UnkStruct_02039208 v6(*a);
     s32 v1 = v6.x;
     s32 v2 = v6.y;
     const s32 v3 = v6.z;
@@ -482,17 +485,16 @@ void UnkStruct_020f601c::func_ov010_020f60f0(UnkStruct_02039208 *a) {
     func_ov010_020f5d4c_inline(&mUnk_2c);
     reg_G3_BEGIN_VTXS = 3;
     s16 *v4 = mUnk_08;
+    s16 *v9 = v4 + 18;
     s32 v5 = 0;
     do {
-        reg_G3_TEXCOORD = (u16) (s16) v5;
-        reg_G3_VTX_16 = (u16) v4[0] | ((u16) v4[1] << 16);
-        reg_G3_VTX_16 = (u16) v4[2];
-        reg_G3_TEXCOORD = (u16) (s16) v5 | 0x4000000;
-        reg_G3_VTX_16 = (u16) v4[3] | ((u16) v4[4] << 16);
-        reg_G3_VTX_16 = (u16) v4[5];
+        func_ov010_020f60f0_inline1(v5, 0);
+        func_ov010_020f60f0_inline2(v4[0], v4[1], v4[2]);
+        func_ov010_020f60f0_inline1(v5, 0x400);
+        func_ov010_020f60f0_inline2(v4[3], v4[4], v4[5]);
         v4 += 6;
         v5 += 0x600;
-    } while (v4 < &mUnk_08[18]);
+    } while (v4 < v9);
     reg_G3_END_VTXS = 0;
 }
 
@@ -516,31 +518,42 @@ void func_ov010_020f6304(void) {
     func_02009c64(0x52d, 0);
 }
 
-// non-matching: size: ldrh [r0, #52] in r2 and the pool load before mvn r1, #95 vs ldrh into r1 after add sl, r0, #8;
-// the table products in r4, r3, sl vs r5, r7; size 0xcc vs 0xc4
 void UnkStruct_020f601c::func_ov010_020f631c() {
-    s32 v1 = (mUnk_34 >> 4) * 2;
-    s32 v2 = data_02080304[v1 + 1];
-    s32 v3 = data_02080304[v1];
-    s32 v4 = v2 * -96;
+    s32 v3;
+    s16 *v8;
+    s32 k;
+    s32 v11;
+    s16 *e;
+    s32 v9;
+    s32 v1;
+    s32 v6;
+    s32 v4;
+    s32 v7;
+    s32 v2;
+    s32 v12;
+    v8 = mUnk_08;
+    k = (mUnk_34 >> 4) * 2;
+    v2 = data_02080304[k + 1];
+    v3 = data_02080304[k];
+    v4 = v2 * -96;
     v1 = v3 * -96;
-    s32 v6 = v3 * 96;
-    s32 v7 = v2 * 96;
-    s16 *v8 = mUnk_08;
+    v6 = v3 * 96;
+    v7 = v2 * 96;
+    e = v8 + 18;
     do {
-        s32 v9 = v1 + 0x100000;
         v8[2] = (s16) ((-v1) >> 5);
         v8[5] = (s16) ((-v1) >> 5);
-        s32 v11 = func_01ffc9c0(v4 << 8, v9);
+        v9 = v1 + 0x100000;
+        v11 = func_01ffc9c0((s32) ((u32) v4 << 8), v9);
         v8[0] = (s16) ((v11) >> 5);
         v8[3] = (s16) ((v11) >> 5);
-        s32 v12 = func_01ffc9c0(0x2000000, v9);
+        v12 = func_01ffc9c0(0x2000000, v9);
         v8[1] = v12 >> 5;
         v8[4] = -v12 >> 5;
         v8 += 6;
         v1 += v6;
         v4 += v7;
-    } while (v8 < &mUnk_08[18]);
+    } while (v8 < e);
 }
 
 BOOL func_ov010_020f63e0(Unk0212a86c *a) {

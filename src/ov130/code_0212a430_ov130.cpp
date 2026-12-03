@@ -29,17 +29,17 @@ BOOL UnkStruct_0212aec4::func_ov130_0212a4cc() {
     return 0;
 }
 
-// non-matching: v1 in ip (ldr ip, [r0, #76]), not r4, with stmfd sp!, {lr} and sub sp, sp, #12, not push {r4, lr} and
-// sub sp, sp, #16; strh r3, [r0, #4] before the first ldr r1, [pc, #100], not after the mla; mla ip, r2, ip, lr, not
-// mla r4, r2, lr, r4; 30 words differ (first +0x0)
 void UnkStruct_0212aec4::func_ov130_0212a4f8(u8 *a) {
     s32 v2;
     s32 v1 = mUnk_4c;
     for (v2 = 0; v1 != a[v2]; v2++) {
     }
-    mUnk_06 = v2 * data_ov130_02138b4c[data_02088804 - 1] + data_ov130_02138b48[data_02088804 - 1];
+    s32 y;
+    y = v2 * data_ov130_02138b4c[data_02088804 - 1] + data_ov130_02138b48[data_02088804 - 1];
     mUnk_04 = 384;
-    mUnk_40.func_ov000_020a8de8_inline(0x80000, mUnk_06 << 12);
-    UnkStruct_020391e8 v3(mUnk_40.mUnk_04, mUnk_40.mUnk_08);
+    mUnk_06 = y;
+    y = mUnk_06;
+    mUnk_40.func_ov000_020a8de8_inline(0x80000, y << 12);
+    UnkStruct_020391e8 v3(mUnk_40);
     func_ov130_021244e8(&v3, 0x10000);
 }

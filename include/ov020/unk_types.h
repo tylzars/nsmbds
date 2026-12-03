@@ -36,7 +36,7 @@ public:
     virtual BOOL func_v21();
     s32 func_ov020_0212fb10();
     s32 func_ov020_0212fb34();
-    BOOL func_ov020_02130428(s32 a);
+    BOOL func_ov020_02130428();
     BOOL func_ov020_0213078c(s32 a);
     BOOL func_ov020_0213083c(s32 a);
     BOOL func_ov020_021308e0(s32 a);

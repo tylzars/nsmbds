@@ -394,20 +394,14 @@ void UnkStruct_0212fae0::func_ov013_0212fc14(UnkStruct_02039208 *a) {
     mUnk_04.mUnk_08 += mUnk_10;
 }
 
-// non-matching: size, frame: push {r4, r5, r6, lr} and `pop {r4, r5, r6, pc}` with no r7 and r8, not push {r4, r5, r6, r7, r8, lr};
-// `ldr r1, [r0, #24]`, `ldr r2, [r0, #28]` and `ldr r3, [r0, #32]`, not `add r3, r0, #20` with `ldr r1, [r3, #4]`;
-// `ldrh lr, [r0, #8]` loads into lr, not `ldrh r7, [r0, #8]` into r7 and `ldrh r6, [r0, #10]` into r6; `str r6, [sp,
-// #28]`, not `str r8, [sp, #28]`; size 0xfc vs 0x100
 void UnkStruct_0212fae0::func_ov013_0212fb14(UnkStruct_02019948 *a) {
     s32 i = mUnk_00;
     if (i < 0 || i >= 6) {
         return;
     }
-    UnkStruct_02039208 v = mUnk_14;
-    UnkStruct_020391f8 r;
-    r.mUnk_04 = *(u16 *) ((u8 *) this + 8);
-    r.mUnk_06 = *(u16 *) ((u8 *) this + 10);
-    r.mUnk_08 = *(u16 *) ((u8 *) this + 12);
+    UnkStruct_02039208 *q = &mUnk_14;
+    UnkStruct_02039208 v(*q);
+    UnkStruct_020391f8 r(*(UnkStruct_020391f8 *) ((u8 *) this + 4));
     UnkStruct_02039208 s;
     s.x = 0x1000;
     s.y = 0x1000;

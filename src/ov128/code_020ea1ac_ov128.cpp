@@ -269,20 +269,28 @@ void UnkStruct_020e90c0::func_ov128_020ea958() {
     mUnk_2adf = 1;
 }
 
-// non-matching: frame, regs, order: v1 is loaded into r1 at +1334 and v5 into r3 at +1316, not into sl and r1 after the
-// +1342 load; cmp r1, #0 precedes the +1341 load, not cmp sl, #0 after the str r0, [sp, #12]; the selector is movne sl,
-// r7 / moveq sl, r6, not mov ip, r4 / movne ip, r9; i in r8 and this in r9, not r5 and r6; 29 words differ
 void UnkStruct_020e90c0::func_ov128_020eaa20() {
     for (s32 i = 0; i < 16; i++) {
         if (mUnk_2520[i].mUnk_1a != 0) {
-            u8 v1 = mUnk_2520[i].mUnk_16;
-            s32 v2 = mUnk_2520[i].mUnk_00;
-            u8 v3 = mUnk_2520[i].mUnk_1d;
-            u8 v4 = mUnk_2520[i].mUnk_1e;
-            s32 v5 = mUnk_2520[i].mUnk_04;
-            u8 v6 = mUnk_2520[i].mUnk_1b;
-            func_ov130_02125c28(1, data_ov127_020b491c[v4 * 7 + v3], v2 >> 12, v5 >> 12, -1, v6, 4096, 4096, 0,
-                                v1 != 0 ? 1 : -1);
+            s32 v5;
+            s32 v2;
+            s32 v6;
+            s32 v4;
+            u8 v3;
+            s32 q;
+            u8 v1;
+            s32 w = -1;
+            v2 = mUnk_2520[i].mUnk_00 >> 12;
+            v4 = mUnk_2520[i].mUnk_1e;
+            v6 = mUnk_2520[i].mUnk_1b;
+            v1 = mUnk_2520[i].mUnk_16;
+            v3 = mUnk_2520[i].mUnk_1d;
+            v5 = mUnk_2520[i].mUnk_04 >> 12;
+            q = v4 * 7 + v3;
+            if (v1 != 0) {
+                w = 1;
+            }
+            func_ov130_02125c28(1, data_ov127_020b491c[q], v2, v5, -1, v6, 4096, 4096, 0, w);
         }
     }
 }

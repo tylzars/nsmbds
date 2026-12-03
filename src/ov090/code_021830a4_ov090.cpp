@@ -8,19 +8,19 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-// non-matching: frame, regs, order: sub sp, sp, #4 vs #12 (add sp, sp, #4 vs #12); v1 in r0 vs r5, v3 in r4 vs r2, v4
-// in r5 vs r4; mov r2, r4 before the call vs none; no asr r0, r5, #1 and add r0, r0, #57344 after the call vs both
-// there; ldr r0, [r7, #1796] twice vs ldr r1, [r7, #1796] once; 14 words differ (first +0x4)
+static inline s32 func_ov090_021830a4_inline(const s32 &a) {
+    return (a >> 1) + 0xe000;
+}
+
 void UnkStruct_02185244::func_ov090_021830a4() {
-    s32 v1 = mUnk_6f4;
     UnkStruct_020030e8 *v2 = mUnk_3f4;
-    s32 v3 = (v1 >> 1);
-    v3 += 0xe000;
+    s32 v1 = mUnk_6f4;
+    s32 v3 = (v1 >> 1) + 0xe000;
     s32 v4 = -v3;
     v2->func_0201bbe4(v4, v3);
-    v2[2].mUnk_58.mUnk_04 = v4;
-    v2[1].mUnk_58 = UnkStruct_020391e8((v1 >> 1) + 0xe000, mUnk_704);
-    v2[2].mUnk_58.mUnk_08 = mUnk_704;
+    s32 v6 = mUnk_704;
+    v2[1].mUnk_58 = UnkStruct_020391e8(func_ov090_021830a4_inline(v1), v6);
+    v2[2].mUnk_58.func_ov000_020a8de8_inline(v4, v6);
 }
 
 s32 UnkStruct_02185244::func_ov090_021830f4(u16 a) {

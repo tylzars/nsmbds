@@ -5,14 +5,14 @@ void UnkStruct_020c3ab0::func_ov129_020c4764() {
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c453c() {
-    func_02043464(&mUnk_3c.x, 4096, 256);
-    func_02043464(&mUnk_3c.y, 4096, 256);
-    func_02043464(&mUnk_3c.z, 4096, 256);
+    func_02043464(&mUnk_38.x, 4096, 256);
+    func_02043464(&mUnk_38.y, 4096, 256);
+    func_02043464(&mUnk_38.z, 4096, 256);
     func_ov129_020c4780();
     mUnk_33c = mUnk_33c + mUnk_33e;
     s32 v1 = -data_02080304[(mUnk_33c >> 4) * 2];
-    s32 v2 = (s32) (((s64) mUnk_1c.x * v1 + 0x800) >> 12);
-    s32 v3 = (s32) (((s64) mUnk_1c.y * v1 + 0x800) >> 12);
+    s32 v2 = (s32) (((s64) mUnk_18.x * v1 + 0x800) >> 12);
+    s32 v3 = (s32) (((s64) mUnk_18.y * v1 + 0x800) >> 12);
     Vec3 *v4 = mUnk_134;
     Vec3 *v5 = mUnk_74;
     s32 *v6 = mUnk_2b4;

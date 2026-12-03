@@ -132,8 +132,11 @@ void UnkStruct_020c2740::func_ov128_020c2840() {
     }
 }
 
-// non-matching: the z load ldr r1, [r9, #8] follows the first reg_G3_VTX_16 store, not ldr r9, [r8, #8] before the
-// shifts; f and g in r9 and r8, not r8 and r7; h and k in r7 and r6, not r6 and r5; size 0x46c vs 0x458
+static inline void func_ov128_020c2a14_inline(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) z;
+}
+
 void UnkStruct_020c2740::func_ov128_020c2a14() {
     MtxFx43 b;
     MtxFx43 a;
@@ -152,49 +155,45 @@ void UnkStruct_020c2740::func_ov128_020c2a14() {
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_TEXIMAGE_PARAM = 0x8da70000 | ((u32) data_ov128_02104dd4 >> 3);
     reg_G3_TEXPLTT_BASE = (u32) data_ov128_02104dd8 >> 4;
-    reg_G3_POLYGON_ATTR = ((mUnk_336 + 1) << 24) | 130 | (mUnk_341 << 16);
+    reg_G3_POLYGON_ATTR = (mUnk_341 << 16) | (((mUnk_336 + 1) << 24) | 130);
     reg_G3_DIF_AMB = data_ov128_020fb34c[mUnk_33e] | (data_ov128_020fb354[mUnk_33e] << 16);
     reg_G3_SPE_EMI = 0x8000;
     for (s32 c = 0; c < 3; c++) {
-        s32 d = c * 4;
-        s32 e = (c + 1) * 4;
-        Vec3 *f = &mUnk_74[d];
-        Vec3 *g = &mUnk_74[e];
-        u32 *h = &mUnk_2f4[d];
-        u32 *k = &mUnk_2f4[e];
+        Vec3 *f = &mUnk_74[c * 4];
+        Vec3 *g = &mUnk_74[(c + 1) * 4];
+        u32 *h = &mUnk_2f4[c * 4];
+        u32 *k = &mUnk_2f4[(c + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = data_ov128_020fb35c[d + l];
-            reg_G3_NORMAL = -*h++ & 0x3fffffff;
-            reg_G3_VTX_16 = (u16) ((f->x << 8) >> 16) | ((u16) ((f->y << 8) >> 16) << 16);
-            reg_G3_VTX_16 = (u16) ((f->z << 8) >> 16);
+            reg_G3_TEXCOORD = data_ov128_020fb35c[c * 4 + l];
+            reg_G3_NORMAL = -*h & 0x3fffffff;
+            h++;
+            func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
             f++;
-            reg_G3_TEXCOORD = data_ov128_020fb35c[e++];
-            reg_G3_NORMAL = -*k++ & 0x3fffffff;
-            reg_G3_VTX_16 = (u16) ((g->x << 8) >> 16) | ((u16) ((g->y << 8) >> 16) << 16);
-            reg_G3_VTX_16 = (u16) ((g->z << 8) >> 16);
+            reg_G3_TEXCOORD = data_ov128_020fb35c[(c + 1) * 4 + l];
+            reg_G3_NORMAL = -*k & 0x3fffffff;
+            k++;
+            func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
             g++;
         }
         reg_G3_END_VTXS = 0;
     }
     for (s32 c = 0; c < 3; c++) {
-        s32 d = c * 4;
-        s32 e = (c + 1) * 4;
-        Vec3 *f = &mUnk_74[d];
-        Vec3 *g = &mUnk_74[e];
-        u32 *h = &mUnk_2f4[d];
-        u32 *k = &mUnk_2f4[e];
+        Vec3 *f = &mUnk_74[c * 4];
+        Vec3 *g = &mUnk_74[(c + 1) * 4];
+        u32 *h = &mUnk_2f4[c * 4];
+        u32 *k = &mUnk_2f4[(c + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
         for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = data_ov128_020fb35c[e++];
-            reg_G3_NORMAL = -*k++ & 0x3fffffff;
-            reg_G3_VTX_16 = (u16) ((g->x << 8) >> 16) | ((u16) ((g->y << 8) >> 16) << 16);
-            reg_G3_VTX_16 = (u16) ((g->z << 8) >> 16);
+            reg_G3_TEXCOORD = data_ov128_020fb35c[(c + 1) * 4 + l];
+            reg_G3_NORMAL = *k;
+            k++;
+            func_ov128_020c2a14_inline(g->x >> 8, g->y >> 8, g->z >> 8);
             g++;
-            reg_G3_TEXCOORD = data_ov128_020fb35c[d + l];
-            reg_G3_NORMAL = -*h++ & 0x3fffffff;
-            reg_G3_VTX_16 = (u16) ((f->x << 8) >> 16) | ((u16) ((f->y << 8) >> 16) << 16);
-            reg_G3_VTX_16 = (u16) ((f->z << 8) >> 16);
+            reg_G3_TEXCOORD = data_ov128_020fb35c[c * 4 + l];
+            reg_G3_NORMAL = *h;
+            h++;
+            func_ov128_020c2a14_inline(f->x >> 8, f->y >> 8, f->z >> 8);
             f++;
         }
         reg_G3_END_VTXS = 0;

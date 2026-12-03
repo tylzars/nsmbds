@@ -17,19 +17,14 @@
 #include "code_020625d8.h"
 #include "code_02063894.h"
 
-// non-matching: v4 in r6 (mov r6, #3 at +0xf8), not r4; the ldr at +0xc8 into r4, not r5; v7 in r5 and v1 in r6, not r6
-// and r5 (+0x454, +0x460); v10 in r7, v6 in r6, v5 in r2, not r2, r1, r7 (mov r7, #0 at +0x4b0); add r3, sp, #12 in r3,
-// not r4; 61 words differ (first +0xc8)
 s32 UnkStruct_02138bc8::func_v0() {
-    s32 v3;
     u8 v4;
+    s32 v3;
     u8 v5;
-    u8 v1;
     u8 v6;
     u8 v7;
-    u8 v8;
+    u8 v1;
     u8 v9;
-    u8 v10;
     u8 v11[4];
     void *v12;
     func_02024ee0();
@@ -145,11 +140,14 @@ s32 UnkStruct_02138bc8::func_v0() {
             }
             v7 = v7 + 1;
         } while (v7 < 4);
+        u8 v10;
+        u8 v16;
+        u8 v8;
         v10 = 0;
-        for (v6 = 0; v6 < 4; v6++) {
+        for (v16 = 0; v16 < 4; v16++) {
             v8 = 0;
             for (v5 = 0; v5 < mUnk_c6e; v5++) {
-                if (v6 == data_ov130_0213acd0[v5]) {
+                if (v16 == data_ov130_0213acd0[v5]) {
                     v8 = v8 + 1;
                     v11[v5] = v10;
                 }

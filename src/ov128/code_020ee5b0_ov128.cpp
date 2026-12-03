@@ -177,9 +177,6 @@ BOOL UnkStruct_020ee5b0::func_ov128_020eeb84(UnkStruct_02039208 *a) {
     return 0;
 }
 
-// non-matching: size: no stmfd sp!, {lr} and sub sp, sp, #4 at entry, and each return is bx lr, not add sp, sp, #4 and
-// ldmfd sp!, {pc}; v2 >> 12 is kept in r1 (asr r1, r1, #12), with no asr r2, r1, #12 after the ldrh ip, [r0, #218]; v7
-// in r2, not r1; asr ip, r3, #4 in the second branch, not asr lr, r3, #4; size 0x1e8 vs 0x240
 BOOL UnkStruct_020ee5b0::func_ov128_020eecac(UnkStruct_02039208 *a) {
     s32 v1 = a->y;
     if (v1 < -0x20000) {
@@ -205,8 +202,8 @@ BOOL UnkStruct_020ee5b0::func_ov128_020eecac(UnkStruct_02039208 *a) {
         v3 = mUnk_2dda[(v2 >> 12) / 16][(v1 >> 12) / 16];
     }
     s32 v4 = v1 >> 12;
-    const s32 v5 = v2 >> 12;
     s32 v6 = v4 & 15;
+    const s32 v5 = v2 >> 12;
     s32 v7 = v5 & 15;
     s32 v8 = v7 + v6;
     s32 v9 = v7 - v6;

@@ -3,10 +3,9 @@
 #include "ov042/code_02149f0c.h"
 #include "ov000/code_020986e0.h"
 
-// non-matching: the VEC_Add arguments are formed with adds and a conditional addne #4 on the element address; the two
-// s16 updates and the mask of 1 << a are in a different order; r4 and r5 are swapped between the pointer to the s8
-// element and the shift result; 0x1c bytes smaller
 BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
+    u32 r5;
+    u32 r3;
     s8 *p = &mUnk_714[a];
     if (*p == 0) {
         if (a == 0) {
@@ -18,8 +17,8 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
         mUnk_468[a].x = mUnk_5c.x;
         mUnk_468[a].y = t;
         mUnk_468[a].z = 0x180000;
-        u32 r5 = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
-        u32 r3 = (func_0200e6f4() & 0x7fff) * 9;
+        r5 = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
+        r3 = (func_0200e6f4() & 0x7fff) * 9;
         mUnk_4e8[a].x = data_ov042_021519bc[a] + ((r3 >> 15) << 8);
         mUnk_4e8[a].y = data_ov042_0215195c[r5];
         mUnk_4e8[a].z = 0;
@@ -30,14 +29,15 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b39c(s32 a) {
         if (mUnk_4e8[a].y < -0x6000) {
             mUnk_4e8[a].y = -0x6000;
         }
-        Vec3 *v = (Vec3 *) &mUnk_468[a].x;
+        UnkStruct_02039208 *v = (UnkStruct_02039208 *) &mUnk_468[a];
         VEC_Add(v, (Vec3 *) &mUnk_4e8[a].x, v);
         mUnk_6e4[a] += data_ov042_0215199c[a];
-        s32 m = 1 << a;
         mUnk_6f4[a] += data_ov042_0215197c[a];
+        s32 m = 1 << a;
+        u8 *q = &mUnk_464;
         mUnk_464 = mUnk_464 & (u8) ~m;
         if (mUnk_468[a].y < -(data_ov000_020cad94[0] + data_ov000_020cad8c[0] + 0x40000)) {
-            mUnk_464 = mUnk_464 | (u8) m;
+            *q = *q | (u8) m;
         }
     }
     return 1;
@@ -64,8 +64,8 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b5c8(s32 a) {
     return 1;
 }
 
-// non-matching: size: the byte at +0x460, the constant 1 and 1 << a are in r1, r2, r3 vs r2, r3, r1; the stores to
-// [sp, #16]..[sp, #28] and the loads before them are in a different order; 0xc bytes smaller
+inline UnkStruct_02039208::UnkStruct_02039208() {}
+
 BOOL UnkStruct_0214ab14::func_ov042_0214b6d8(s32 a) {
     s8 *p = &mUnk_714[a];
     if (*p == 0) {
@@ -112,8 +112,11 @@ BOOL UnkStruct_0214ab14::func_ov042_0214b6d8(s32 a) {
         } else if (mUnk_704[a] != 0) {
             mUnk_704[a]--;
             if (mUnk_704[a] == 0) {
-                s32 y = mUnk_5c.y + ((a << 16) + 0x8000);
-                UnkStruct_02039208 e(mUnk_5c.x, y, 0);
+                UnkStruct_02039208 e;
+                e.x = mUnk_5c.x;
+                s32 y = (a << 16) + 0x8000;
+                e.y = mUnk_5c.y + y;
+                e.z = 0;
                 if (e.y < -(data_ov000_020cad94[0] - 0x8000) && -(data_ov000_020cad94[0] + data_ov000_020cad8c[0] + 0x8000) < e.y) {
                     u8 d = (mUnk_2bd & m) >> a;
                     func_ov042_02149424(&e, (d << 4) | 1, 10);

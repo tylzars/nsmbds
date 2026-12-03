@@ -211,6 +211,7 @@ public:
     virtual s32 func_v25();
     virtual s32 func_v27();
     virtual void func_v30();
+    void func_ov129_020b9fb4();
 
     /* c0 */ u8 pad_c0[0x8];
     /* c8 */ UnkStruct_0209ce28 mUnk_c8[8];

@@ -31,32 +31,38 @@ u8 func_ov130_02132dac(s32 a) {
     return data_ov130_02138f0c[a + func_ov130_0212f084() * 4];
 }
 
-// non-matching: case 1 stores 103 to [sp, #4] and counts in fp, not 103 in fp and the count at [sp, #4]; y in sl, not
-// r8 (case 1) or r9 (cases 3, 5); case 2 x in r8 and flag in r7, not r7 and r8; flag in r9, not sl, in cases 3 and 5;
-// 79 words differ (first +0x38)
 void UnkStruct_02138f3c::func_ov130_02132dfc() {
     switch (data_ov130_021395f4) {
         case 1: {
-            for (s32 v1 = 0, v2 = 56; v1 < 5; v1++, v2 += 24) {
-                func_ov130_02126290(((void **) &data_02042590)[51], 103, v2);
-                func_ov130_02126290(((void **) &data_02042590)[46], 119, v2);
-                s32 v3 = 0;
-                s32 v4 = 136;
-                for (s32 v5 = 0; v5 < 6; v5++, v4 += 8) {
+            s32 v1;
+            s32 v5;
+            s32 v3;
+            s32 v2;
+            s32 v4;
+            v2 = 56;
+            for (v1 = 0; v1 < 5; v1++) {
+                v4 = 103;
+                func_ov130_02126290(((void **) &data_02042590)[51], v4, v2);
+                func_ov130_02126290(((void **) &data_02042590)[46], v4 + 16, v2);
+                v4 += 33;
+                v3 = 0;
+                for (v5 = 0; v5 < 6; v5++, v4 += 8) {
                     if (v3 != 0 || mUnk_4cf[v1][v5] != 0 || v5 == 5) {
                         v3 = 1;
                         func_ov130_02126290(((void **) &data_02042590)[mUnk_4cf[v1][v5] + 4], v4, v2);
                     }
                 }
+                v2 += 24;
             }
             break;
         }
         case 2: {
+            s32 v2;
             s32 v1 = 96;
             func_ov130_02126290(((void **) &data_02042590)[60], v1, 64);
             v1 += 24;
             func_ov130_021262dc(((void **) &data_02042590)[46], v1, 64, 0, -1);
-            s32 v2 = 0;
+            v2 = 0;
             for (s32 v3 = 0; v3 < 6; v3++, v1 += 8) {
                 if (v2 != 0 || mUnk_4cf[0][v3] != 0 || v3 == 5) {
                     v2 = 1;
@@ -66,22 +72,33 @@ void UnkStruct_02138f3c::func_ov130_02132dfc() {
             break;
         }
         case 3: {
-            for (s32 v1 = 0, v2 = 56; v1 < 5; v1++, v2 += 24) {
-                s32 v3 = 0;
-                s32 v4 = 136;
+            s32 v3;
+            s32 v1;
+            s32 v2;
+            s32 v4;
+            v2 = 56;
+            for (v1 = 0; v1 < 5; v1++) {
+                v4 = 136;
+                v3 = 0;
                 for (s32 v5 = 0; v5 < 6; v5++, v4 += 8) {
                     if (v3 != 0 || mUnk_4cf[v1][v5] != 0 || v5 == 5) {
                         v3 = 1;
                         func_ov130_02126290(((void **) &data_02042590)[mUnk_4cf[v1][v5] + 4], v4, v2);
                     }
                 }
+                v2 += 24;
             }
             break;
         }
         case 5: {
-            for (s32 v1 = 0, v2 = 56; v1 < 5; v1++, v2 += 24) {
-                s32 v3 = 0;
-                s32 v4 = 128;
+            s32 v3;
+            s32 v1;
+            s32 v2;
+            s32 v4;
+            v2 = 56;
+            for (v1 = 0; v1 < 5; v1++) {
+                v4 = 128;
+                v3 = 0;
                 for (s32 v5 = 0; v5 < 6; v5++) {
                     if (v3 != 0 || mUnk_4cf[v1][v5] != 0 || v5 == 5) {
                         v3 = 1;
@@ -96,6 +113,7 @@ void UnkStruct_02138f3c::func_ov130_02132dfc() {
                         v4 += 8;
                     }
                 }
+                v2 += 24;
             }
             break;
         }

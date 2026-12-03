@@ -12,7 +12,7 @@ void func_02004564(void *a, Unk02003bf8E *b, void *c) {
     data_02085884[1] = (Unk02055a0c *) c;
 }
 
-void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
+void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *d, u16 e, s32 v1, s32 v2, u8 f, s32 g) {
     Unk02003bf8F w;
     Unk02003bf8D q;
     s32 i;

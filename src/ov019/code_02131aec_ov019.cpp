@@ -317,13 +317,11 @@ void UnkStruct_0213746c::func_ov019_021327a4() {
     }
 }
 
-// non-matching: v in ip (lsr ip, r1, #15; add ip, ip, #5) and mUnk_8bb in lr (ldrb lr, [r5, #2235]), not v in lr and
-// mUnk_8bb in ip; 6 words differ (first +0x34)
 void UnkStruct_0213746c::func_ov019_021329c0(Unk0213746cE *a) {
     func_02020608(0);
     UnkStruct_020391e8 e;
-    u32 v = (func_0200e6f4() & 0x7fff) * 5 >> 15;
-    s32 c = (v + 5) * data_ov000_020c4ec4[mUnk_8bb];
+    u32 v = ((func_0200e6f4() & 0x7fff) * 5 >> 15) + 5;
+    s32 c = v * data_ov000_020c4ec4[mUnk_8bb];
     e.mUnk_04 = c * 0x500 + data_ov019_0213705c[mUnk_8bb];
     e.mUnk_08 = 0x3800;
     a->mUnk_2bd = mUnk_8bb;

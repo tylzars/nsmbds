@@ -1,4 +1,5 @@
 #include "ov128/code_020de458_ov128.h"
+#include "autoload_2/data_02080304.h"
 
 void UnkStruct_020e1544::func_ov128_020de458(s32 a) {
     for (s32 i = 0; i < 2; i++) {
@@ -166,25 +167,15 @@ void UnkStruct_020e1544::func_ov128_020deaac() {
     }
 }
 
-// non-matching: regs, order: loop pointer in r6 and counter in r5, not r8 and r7; v1 address in r8, not r5; -1 in r7,
-// not r4; ldrb [r1, #1363] follows the str r9, [sp, #16], not before the first smull; str to [sp, #4] before [sp, #8],
-// not after; 47 words differ (first +0x8)
 void UnkStruct_020e1544::func_ov128_020deb24() {
-    s32 v1[4];
-    s32 i;
-    for (i = 0; i < 30; i++) {
+    for (s32 i = 0; i < 30; i++) {
         if (mUnk_2520[i].mUnk_2d != 0) {
-            s32 v2 = mUnk_2520[i].mUnk_24 >> 4;
-            s32 v3 = mUnk_2520[i].mUnk_20;
-            s32 v4 = (s32) (((s64) data_02080304[v2 * 2 + 1] * v3 + 0x800) >> 12);
-            s32 v5 = (s32) (((s64) data_02080304[v2 * 2] * v3 + 0x800) >> 12);
-            v1[1] = v5;
-            v1[0] = v4;
-            v1[2] = -v5;
-            v1[3] = v4;
-            func_ov127_0209a240(data_ov128_02102e08[mUnk_2520[i].mUnk_33],
-                                (mUnk_2520[i].mUnk_00 + mUnk_2520[i].mUnk_10) >> 12,
-                                (mUnk_2520[i].mUnk_04 + mUnk_2520[i].mUnk_14) >> 12, -1, v1);
+            s32 m[4];
+            s32 k = mUnk_2520[i].mUnk_33;
+            s32 x = (mUnk_2520[i].mUnk_00 + mUnk_2520[i].mUnk_10) >> 12;
+            s32 y = (mUnk_2520[i].mUnk_04 + mUnk_2520[i].mUnk_14) >> 12;
+            data_02080304_inline4(m, mUnk_2520[i].mUnk_24, mUnk_2520[i].mUnk_20);
+            func_ov127_0209a240(data_ov128_02102e08[k], x, y, -1, m);
         }
     }
 }

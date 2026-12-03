@@ -46,9 +46,6 @@ void UnkStruct_020b7a10::func_ov127_0209cafc() {
     (this->*data_ov127_020b6fd4[mUnk_2e])();
 }
 
-// non-matching: `push {r4, r5, r6, lr}` with no `sub sp, sp, #4`, not `push {r4, r5, r6, r7, lr}` and `sub sp, sp, #4`;
-// `ldr r4, [r5, #36]` once after the `str r3, [r5, #8]`, not `ldr ip, [r5, #36]` before it and `ldr r2, [r5, #36]`
-// after the `smull`; size 0xdc vs 0xe8
 void UnkStruct_020b7a10::func_ov127_0209cb3c() {
     s32 a;
     s32 b;
@@ -57,9 +54,10 @@ void UnkStruct_020b7a10::func_ov127_0209cb3c() {
     }
     a = func_01ffc9c0(mUnk_2a << 12, mUnk_2c << 12);
     b = func_01ffc9c0((mUnk_2c - mUnk_2a) << 12, mUnk_2c << 12);
+    s32 c = MUL_FIXED12_ROUNDED(a, a);
+    s32 d = mUnk_10.mUnk_08 - mUnk_1c.mUnk_08;
     mUnk_04.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_10.mUnk_04, a) + MUL_FIXED12_ROUNDED(mUnk_1c.mUnk_04, b);
-    mUnk_04.mUnk_08 =
-        mUnk_1c.mUnk_08 + MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(a, a), mUnk_10.mUnk_08 - mUnk_1c.mUnk_08);
+    mUnk_04.mUnk_08 = mUnk_1c.mUnk_08 + MUL_FIXED12_ROUNDED(c, d);
 }
 
 void UnkStruct_020b7a10::func_ov127_0209cc24() {

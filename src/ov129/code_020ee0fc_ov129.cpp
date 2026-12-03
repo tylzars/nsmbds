@@ -492,9 +492,6 @@ BOOL UnkStruct_020ee93c::func_ov129_020ef214() {
     return v3;
 }
 
-// non-matching: size, frame: push {r4, lr} with sub sp, sp, #8, not push {r4, r5, lr} with sub sp, sp, #4; v4 in r4 via
-// mul r4, lr, r1, not mul lr, r2, r1; the mUnk_3f == 0 load of v5 ends in b after bne, not ldreq ending in beq; size
-// 0x130 vs 0x12c
 void UnkStruct_020ee918::func_v0() {
     if (mUnk_3e == 0) {
         return;
@@ -508,11 +505,10 @@ void UnkStruct_020ee918::func_v0() {
             return;
         }
     }
-    s32 v4 = (mUnk_3c + 1) * 5 + (mUnk_34 >> 12);
-    s32 v2 = mUnk_10.mUnk_04 >> 12;
-    s32 v3 = mUnk_10.mUnk_08 >> 12;
-    s32 v6 = v2 + 16;
-    v3 = v3 + 24;
+    s32 v6 = (mUnk_10.mUnk_04 >> 12) + 16;
+    s32 v3 = (mUnk_10.mUnk_08 >> 12) + 24;
+    s32 v4 = (mUnk_3c + 1) * 5;
+    v4 += mUnk_34 >> 12;
     void *v5;
     if (mUnk_3f != 0) {
         v5 = data_ov129_0212213c[data_ov129_0211a7a0[v4] + 19];

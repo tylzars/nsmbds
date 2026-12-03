@@ -399,15 +399,16 @@ void UnkStruct_0210beb4::func_ov129_0210b634() {
     mUnk_008 = data_ov129_0211b648;
 }
 
-// non-matching: order: strh r2, [r0, #160] before the second ldrb vs both ldrb before strh r1, [r0, #160] and strh r2,
-// [r0, #162]; add r0, r4, #512 at +0x28 vs +0x34, and add r2, r4, #624 before the ldrsh vs after the second add r0, r4,
-// #512; 8 words differ (first +0x28)
 void UnkStruct_0210beb4::func_ov129_0210b718() {
     s32 a = mUnk_24c;
     if (data_0208b4c8[a].mUnk_00 != 0) {
-        mUnk_2a0.mUnk_00 = data_0208b4c8[a].mUnk_02;
-        mUnk_2a0.mUnk_02 = data_0208b4c8[a].mUnk_03;
-        s16 d = mUnk_2a0.mUnk_02;
+        s16 d;
+        s16 e;
+        d = data_0208b4c8[a].mUnk_03;
+        e = data_0208b4c8[a].mUnk_02;
+        mUnk_2a0.mUnk_00 = e;
+        mUnk_2a0.mUnk_02 = d;
+        d = mUnk_2a0.mUnk_02;
         if (d < 96) {
             d = 96;
         }

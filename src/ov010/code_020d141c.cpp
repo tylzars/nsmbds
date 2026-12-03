@@ -1,8 +1,6 @@
 #include "ov010/code_020d141c.h"
 #include "ov010/code_02108bec.h"
 
-// non-matching: this in r7, v1 in r6, v6 in r4, v7 in r5, not r4, r5, r6, r7; mov r3, #0 at +0x20, not mov r5, #0; 292
-// words differ (first +0x8)
 BOOL UnkStruct_020d0be4::func_v0() {
     mUnk_120.func_ov000_020a47a0(this, &data_ov010_02121564, 0xff);
     mUnk_5c7 = 0;
@@ -32,7 +30,10 @@ BOOL UnkStruct_020d0be4::func_v0() {
     mUnk_384.mUnk_08 = 0x10;
     mUnk_378.mUnk_04 = 0x20;
     mUnk_378.mUnk_08 = 0x20;
-    u32 v1 = mUnk_08;
+    u32 v7;
+    u32 v6;
+    u32 v1;
+    v1 = mUnk_08;
     if (mUnk_0c == 0x20) {
         if (((v1 >> 4) & 0xf) >= 3) {
             func_ov010_020d1fd8();
@@ -41,6 +42,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
         }
         return 1;
     }
+    v7 = (v1 >> 5) & 3;
     mUnk_574 = v1 & 0x1f;
     mUnk_2bd = mUnk_08 >> 31;
     mUnk_584 = v1 & 0x200;
@@ -49,7 +51,6 @@ BOOL UnkStruct_020d0be4::func_v0() {
     mUnk_57c = (v1 >> 28) & 7;
     mUnk_594 = (v1 >> 24) & 0xf;
     mUnk_578 = (v1 >> 16) & 3;
-    u32 v7 = (v1 >> 5) & 3;
     mUnk_5a4 = v7;
     mUnk_580 = (v1 >> 18) & 3;
     mUnk_590 = (v1 >> 12) & 1;
@@ -68,7 +69,7 @@ BOOL UnkStruct_020d0be4::func_v0() {
     mUnk_5c0 = 1;
     mUnk_5ca = 0;
     mUnk_3b4 &= ~6;
-    u32 v6 = v1 & 0x80;
+    v6 = v1 & 0x80;
     if (mUnk_574 == 10 || mUnk_574 == 18) {
         ((UnkStruct_020a6c28 *) &mUnk_1d0)
             ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov010_021214fc,

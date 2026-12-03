@@ -85,27 +85,26 @@ void UnkStruct_020cd5c8::func_ov010_020cda10() {
     func_ov010_020cdad0();
 }
 
-// non-matching: z - v is rsb r3, ip, #0, not mov r3, #0 then sub r3, r3, ip; the second rsblt/lsllt/asrlt runs on r1,
-// not lr after asr lr, r1, #16; the last negate is rsb r1, r2, #0, not mov lr, #0 then sub r2, lr, r1, asr #16; size
-// 0x7c vs 0x84
 void UnkStruct_020cd5c8::func_ov010_020cda1c(s32 a, s32 b) {
-    s32 v = (s16) mUnk_e6;
-    s32 z = 0;
-    s32 d = (s16) (z - v);
-    s32 c = d;
+    s16 v = mUnk_e6;
+    s16 d = 0;
+    d -= v;
+    s16 c = d;
     if (d < 0) {
-        d = (s16) -d;
+        d = -d;
     }
-    d = (s16) (b + (s16) (d >> a));
+    d >>= a;
+    d += b;
     if (c < 0) {
-        d = (s16) -d;
+        d = -d;
     }
-    a = (s16) (v + d);
-    s32 y = 0;
-    if ((s16) (c ^ (s16) (y - a)) < 0) {
-        a = y;
+    v += d;
+    s16 e = 0;
+    e -= v;
+    if ((s16) (c ^ e) < 0) {
+        v = 0;
     }
-    mUnk_e6 = a;
+    mUnk_e6 = v;
 }
 
 void UnkStruct_020cd5c8::func_ov010_020cdaa0() {

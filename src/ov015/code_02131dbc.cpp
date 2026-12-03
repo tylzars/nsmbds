@@ -1,8 +1,6 @@
 #include "ov015/code_02131dbc.h"
 #include "main/code_020119e8.h"
 
-// non-matching: data_ov000_020cadec[0] stays in r5 for both compares and data_ov000_020cad6c[0] stays in r1, with no second
-// `ldr r0, [pc, ...]` and `ldr r0, [r0]` before the second compare of each pair; size 0x9d0 vs 0x9e4
 BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
     if (mUnk_6d8 == 0) {
         func_ov015_021327a0();
@@ -103,7 +101,7 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
                     w = 1;
                 }
             } else {
-                if (mUnk_5c.x <= data_ov000_020cad6c[0] + ((mUnk_694 - 24) << 12)) {
+                if (mUnk_5c.x <= ((mUnk_694 - 24) << 12) + data_ov000_020cad6c[0]) {
                     w = 1;
                 }
             }
@@ -250,23 +248,22 @@ BOOL UnkStruct_0213473c::func_ov015_02131dbc(s32 a) {
                     }
                     mUnk_3f4.mUnk_90.mUnk_08 = t;
                 }
-                if (mUnk_688 + mUnk_67c == mUnk_3f4.mUnk_90.mUnk_08 && (u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
+                s32 n = mUnk_688 + mUnk_67c;
+                if (n == mUnk_3f4.mUnk_90.mUnk_08 && (u16) (mUnk_3f4.mUnk_90.mUnk_04 >> 12) == 0) {
                     mUnk_680 += 0xa00;
                     mUnk_cc.y = mUnk_680;
                     mUnk_688 = mUnk_688 + mUnk_67c;
                 }
             }
-            if (mUnk_69c == 0) {
-                if (mUnk_678 == mUnk_3f4.mUnk_90.mUnk_08) {
-                    mUnk_c0 = 0x1800;
-                    mUnk_6da = 0;
-                    if (mUnk_6de < 30) {
-                        mUnk_bc = 0x80;
-                    } else if (mUnk_6de < 60) {
-                        mUnk_bc = 0x200;
-                    } else {
-                        mUnk_bc = 0x400;
-                    }
+            if (mUnk_69c == 0 && mUnk_678 == mUnk_3f4.mUnk_90.mUnk_08) {
+                mUnk_c0 = 0x1800;
+                mUnk_6da = 0;
+                if (mUnk_6de < 30) {
+                    mUnk_bc = 0x80;
+                } else if (mUnk_6de < 60) {
+                    mUnk_bc = 0x200;
+                } else {
+                    mUnk_bc = 0x400;
                 }
             } else if (mUnk_69c != 0) {
                 mUnk_69c--;

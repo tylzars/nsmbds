@@ -1,4 +1,5 @@
 #include "ov128/code_020ce2dc_ov128.h"
+#include "autoload_2/data_02080304.h"
 
 UnkStruct_020ce2dc::~UnkStruct_020ce2dc() {}
 
@@ -30,76 +31,70 @@ void UnkStruct_020ce2dc::func_ov128_020ce324() {
     func_02023b80(0, b);
 }
 
-// non-matching: sub sp, sp, #12 with str r0, [sp] and str r9, [sp, #4], not sub sp, sp, #4 with str r8, [sp]; e in r5
-// steps by add r5, r5, #64, not r6 by add r6, r6, #32; c in fp, not r8; d in sl, not r5; size 0xbc vs 0xac
 void UnkStruct_020ce2dc::func_ov128_020ce398(s32 a) {
-    u16 b = (mUnk_2980[a].mUnk_00 >> 15) - 2 + (((mUnk_2980[a].mUnk_04 >> 15) - 2) << 5);
-    u32 i = b * 2;
-    s32 c;
-    s32 d = 0xe310;
-    s32 e = 0;
-    for (c = 0; c < 4; c++) {
-        u8 *f = (u8 *) ((u16 *) G2S_GetBG2ScrPtr() + e) + i;
-        u16 g = d;
-        s32 h;
-        for (h = 0; h < 4; h++) {
-            MIi_CpuClear16(g, f, 2);
-            g++;
-            f += 2;
+    s32 x;
+    u16 *p;
+    s32 y;
+    s32 v1;
+    u16 v;
+    u32 o;
+    s32 i;
+    s32 j;
+    x = mUnk_2980[a].mUnk_00 >> 15;
+    y = mUnk_2980[a].mUnk_04 >> 15;
+    v1 = 0xe310;
+    o = (u16) (x - 2 + ((y - 2) << 5));
+    for (i = 0; i < 4; i++) {
+        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
+        v = i * 32 + v1;
+        for (j = 0; j < 4; j++) {
+            MIi_CpuClear16(v, p, 2);
+            p++;
+            v++;
         }
-        e += 32;
-        d += 32;
     }
 }
 
-// non-matching: f is kept in [sp] (ldr r0, [sp] / add r0, r0, #1 / str r0, [sp] at +0xc4), not in fp; g in fp, not r6;
-// h in r9, not r5; add r5, r5, #64, not add r5, r5, #32; size 0xf0 vs 0xe0
 void UnkStruct_020ce2dc::func_ov128_020ce444(s32 a) {
-    u16 b = 0xe380 + mUnk_2980[a].mUnk_1b * 4;
-    s32 c = mUnk_2980[a].mUnk_00 >> 12;
-    s32 d = mUnk_2980[a].mUnk_04 >> 12;
+    u16 v1;
+    s32 y;
+    u16 *p;
+    u16 v;
+    u16 o;
+    s32 i;
+    s32 j;
+    s32 x;
+    x = mUnk_2980[a].mUnk_00 >> 12;
+    y = mUnk_2980[a].mUnk_04 >> 12;
+    v1 = 0xe380 + mUnk_2980[a].mUnk_1b * 4;
     if (mUnk_2980[a].mUnk_1b == 9) {
-        b = 512;
+        v1 = 512;
     }
-    u16 e = ((c >> 3) - 2) + (((d >> 3) - 2) << 5);
-    s32 f;
-    s32 g = 0;
-    s32 h = b;
-    for (f = 0; f < 4; f++) {
-        u32 i = G2S_GetBG2ScrPtr() + g * 2 + e * 2;
-        u16 j = h;
-        s32 k;
-        for (k = 0; k < 4; k++) {
-            if (b == 512) {
-                j = b;
+    o = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));
+    for (i = 0; i < 4; i++) {
+        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
+        v = i * 32 + v1;
+        for (j = 0; j < 4; j++) {
+            if (v1 == 512) {
+                v = v1;
             }
-            MIi_CpuClear16(j, (void *) i, 2);
-            j++;
-            i += 2;
+            MIi_CpuClear16(v, p, 2);
+            p++;
+            v++;
         }
-        g += 32;
-        h += 32;
     }
 }
 
-// non-matching: ldr r2, [r3, #300] comes before the data_02080304 loads and ldr r0, [r3, #296] after them at +0x88, not
-// ldr r1, [r3, #296] and ldr r2, [r3, #300] before them; ldrh [r0, #56] loads into r1, not r0; 39 words differ (first
-// +0x20)
 void UnkStruct_020ce2dc::func_ov128_020ce524() {
     if (mUnk_3128[0].mUnk_15 == 0) {
         return;
     }
-    s32 a = (mUnk_3128[0].mUnk_10 >> 4) * 2;
+    s32 k = mUnk_3128[0].mUnk_16;
     s32 b = mUnk_3128[0].mUnk_00 >> 12;
     s32 c = mUnk_3128[0].mUnk_04 >> 12;
-    s32 d = (s32) (((s64) data_02080304[a + 1] * 0x1000 + 0x800) >> 12);
-    s32 e = (s32) (((s64) data_02080304[a] * 0x1000 + 0x800) >> 12);
     s32 f[4];
-    f[0] = d;
-    f[1] = e;
-    f[2] = -e;
-    f[3] = d;
-    func_ov127_0209a240(data_ov127_020b41fc[mUnk_3128[0].mUnk_16], b, c, -1, f);
+    data_02080304_inline4(f, mUnk_3128[0].mUnk_10, 0x1000);
+    func_ov127_0209a240(data_ov127_020b41fc[k], b, c, -1, f);
 }
 
 void UnkStruct_020ce2dc::func_ov128_020ce5fc(s32 a) {

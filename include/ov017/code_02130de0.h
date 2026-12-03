@@ -28,7 +28,7 @@ extern Unk0212f900Fn data_ov017_02133e90;
 extern Unk0212f900Fn data_ov017_02133e98;
 extern Unk0212f900Fn data_ov017_02133ea0;
 extern Unk0212f900Fn data_ov017_02133ea8;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern u64 data_0208af3c;
 extern s32 data_02085a7c;
 extern u32 data_02085aa4;

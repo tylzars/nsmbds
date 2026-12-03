@@ -306,9 +306,6 @@ BOOL UnkStruct_02179194::func_ov068_021767c0(s32 a) {
     return TRUE;
 }
 
-// non-matching: regs: v2 in r2 and the mUnk_1d0.mUnk_7c load in r0 (ldrb r2 and ldr r0 at +0xe4/+0xe8) vs r0 and r2; lsl r1,
-// r1, r2 vs lsl r1, r1, r0; ands r0, r1, r0 vs ands r1, r2, r1; eor r0, r2, #1 vs eor r0, r0, #1; 5 words differ (first
-// +0xe4)
 BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
     s8 v1 = mUnk_582;
     if (v1 == 0) {
@@ -333,9 +330,8 @@ BOOL UnkStruct_02179194::func_ov068_02176914(s32 a) {
         if ((mUnk_1d0.mUnk_7c & 0xe000) != 0) {
             mUnk_cc.y = 0;
         }
-        u8 v2 = mUnk_2bd;
-        if (((0x15 << v2) & mUnk_1d0.mUnk_7c) != 0) {
-            mUnk_2bd = v2 ^ 1;
+        if ((mUnk_1d0.mUnk_7c & (0x15 << mUnk_2bd)) != 0) {
+            mUnk_2bd ^= 1;
             mUnk_cc.x = -mUnk_cc.x;
             mUnk_dc.x = -mUnk_dc.x;
         }

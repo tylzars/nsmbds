@@ -1,7 +1,9 @@
 #include "ov008/code_020d81d8.h"
 
-// non-matching: in the loop over mUnk_1438[e], e is kept in [sp, #16] (`ldr r0, [sp, #16]`, `str r0, [sp, #16]`) with a
-// zero in fp, not e in fp with `mov r4, fp`; `sub sp, sp, #36`, not `sub sp, sp, #28`; size 0x85c vs 0x834
+static inline Unk02018e74B *func_02019948_inline(UnkStruct_02019948 *a) {
+    return (Unk02018e74B *) &a->mUnk_04;
+}
+
 s32 UnkStruct_020d2264::func_v15() {
     s32 v1 = data_02088bdc.mUnk_20;
     s32 a = func_ov008_020ce214(v1, 0);
@@ -97,7 +99,7 @@ s32 UnkStruct_020d2264::func_v15() {
         if (mUnk_1148[e].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x624), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_1388[e].func_02018cf4((Unk02018e74B *) &mUnk_1148[e].mUnk_04, func_02009cb4(0x625), e,
+        if (mUnk_1388[e].func_02018cf4(func_02019948_inline(&mUnk_1148[e]), func_02009cb4(0x625), e,
                                        (u32) mUnk_1148[e].mUnk_5c) == 0) {
             return 0;
         }
@@ -106,10 +108,10 @@ s32 UnkStruct_020d2264::func_v15() {
         if (mUnk_1438[e].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x621), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_1708[e].func_02018cf4((Unk02018e74B *) &mUnk_1438[e].mUnk_04, func_02009cb4(0x620), 0, 0) == 0) {
+        if (mUnk_1708[e].func_02018cf4(func_02019948_inline(&mUnk_1438[e]), func_02009cb4(0x620), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_17e4[e].func_02018cf4((Unk02018e74B *) &mUnk_1438[e].mUnk_04, func_02009cb4(0x622), 0,
+        if (mUnk_17e4[e].func_02018cf4(func_02019948_inline(&mUnk_1438[e]), func_02009cb4(0x622), 0,
                                        (u32) mUnk_1438[e].mUnk_5c) == 0) {
             return 0;
         }

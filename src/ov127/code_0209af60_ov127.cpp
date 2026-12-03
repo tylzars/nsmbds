@@ -191,16 +191,12 @@ void UnkStruct_020b7260::func_ov127_0209b5bc() {
     mUnk_10.mUnk_02 = -(data_ov127_020b6f54 + 0x60);
 }
 
-// non-matching: e in r6 (`add r6, sp, #8`) and `mov r5, r7` in r5, not r5 and r6; `mov r7, #4096` before `add r9, sl,
-// #72`, not after; `rsb r1, r1, #4096` with `adc r0, r2, r4`, not `rsb r2, r1, #4096` with `adc r1, r3, #0`; 24 words
-// differ (first +0x10)
 void UnkStruct_020b7260::func_ov127_0209b5e0() {
     Unk0200bed4A *p = mUnk_48;
     s32 a = mUnk_24 >> 2;
     s32 b = 0x1000;
     s32 c;
     s32 d;
-    s32 m[4];
     do {
         c = a - b;
         d = 0x1000;
@@ -211,10 +207,7 @@ void UnkStruct_020b7260::func_ov127_0209b5e0() {
             d += (s32) (((s64) (0x1000 - c) * 0x400 + 0x800) >> 12);
         }
         d = func_01ffc968(d);
-        m[1] = 0;
-        m[0] = 0;
-        m[2] = 0;
-        m[3] = 0;
+        s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
         func_ov127_02099984(p, mUnk_10.mUnk_00, mUnk_10.mUnk_02, mUnk_1c, mUnk_18, m);

@@ -30,7 +30,7 @@ public:
     void func_ov127_0209e81c();
     void func_ov127_0209e8bc();
     void func_ov127_0209eb84();
-    void func_ov127_0209ec2c();
+    BOOL func_ov127_0209ec2c();
     void func_ov127_0209eea8(NNSG3dRS *a);
 
     /* 00 */ Unk0209dcacFn mUnk_00;

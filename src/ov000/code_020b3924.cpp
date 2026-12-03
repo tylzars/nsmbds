@@ -122,104 +122,122 @@ void UnkStruct_020b4d94::func_ov000_020b3f8c(Unk020b4d94A *a) {
     }
 }
 
-// non-matching: each scan loop is ldrb r0, [r3, #3]! then add r8, r8, #3 and cmp r0, #254, not ldrb r0, [r2] then addne r2, r2, #3 and addne r7, r7, #3;
-// the index is in r8 (mov r8, #0 at +0x14), not r7; size 0x270 vs 0x28c
 void UnkStruct_020b4d94::func_ov000_020b3d00(Unk020b4d94A *a) {
-    s32 t;
     s32 i;
+    s32 t;
     s32 j;
     s32 k;
     s32 m;
-    s32 n;
-    s32 o;
     u8 *p;
     u8 *q;
-    u8 c;
-
+    s32 n;
+    s32 o;
     p = a->mUnk_c00;
     j = 0;
     for (;;) {
-        c = p[j];
-        if ((c & 2) == 2 || c == 0xff) {
+        if ((p[(u32) j] & 2) == 2) {
             break;
         }
         q = p + j;
-        while (*q != 0xfe) {
+        if (*q == 0xff) {
+            break;
+        }
+        for (;;) {
+            if (*q == 0xfe) {
+                break;
+            }
             q += 3;
             j += 3;
         }
-        j += 1;
+        j++;
     }
-    if (p[j] == 0xff) {
-        a->mUnk_c0c = a->mUnk_c16;
-        a->mUnk_c0e = a->mUnk_c18;
-        t = 0;
-        for (i = 0; i < a->mUnk_c1c; i++) {
-            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
-            t++;
-            if (t >= j) {
-                t = 0;
-            }
-        }
-        return;
-    }
-    k = j;
     q = p + j;
-    while (*q != 0xfe) {
-        q += 3;
-        k += 3;
-    }
-    k += 1;
-    for (;;) {
-        c = p[k];
-        if ((c & 2) != 2 || c == 0xff) {
-            break;
-        }
-        q = p + k;
-        while (*q != 0xfe) {
+    if (*q != 0xff) {
+        k = j;
+        for (;;) {
+            if (*q == 0xfe) {
+                break;
+            }
             q += 3;
             k += 3;
         }
-        k += 1;
-    }
-    m = k;
-    q = p + k;
-    n = 0;
-    while (*q != 0xff) {
-        if (*q == 0xfe) {
-            n++;
+        k++;
+        for (;;) {
+            if ((p[(u32) k] & 2) != 2) {
+                break;
+            }
+            q = p + k;
+            if (*q == 0xff) {
+                break;
+            }
+            for (;;) {
+                if (*q == 0xfe) {
+                    break;
+                }
+                q += 3;
+                k += 3;
+            }
+            k++;
         }
-        q++;
-        m++;
+        m = k;
+        p += k;
+        n = 0;
+        for (;;) {
+            if (*p == 0xfe) {
+                n++;
+            }
+            if (*p == 0xff) {
+                break;
+            }
+            p++;
+            m++;
+        }
+        o = a->mUnk_c1c - n;
+        a->mUnk_c0c = a->mUnk_c16;
+        a->mUnk_c0e = a->mUnk_c18;
+        i = 0;
+        t = 0;
+        for (; i < a->mUnk_c1c; i++) {
+            if (t >= j) {
+                break;
+            }
+            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            t++;
+        }
+        t = j;
+        for (; i < a->mUnk_c1c; i++) {
+            if (i >= o) {
+                break;
+            }
+            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            t++;
+            if (t >= k) {
+                t = j;
+            }
+        }
+        t = k;
+        for (; i < a->mUnk_c1c; i++) {
+            if (t >= m) {
+                break;
+            }
+            func_ov000_020b4d94(a, &t, a->mUnk_c1a);
+            t++;
+        }
+        return;
     }
-    o = a->mUnk_c1c - n;
-    i = 0;
     a->mUnk_c0c = a->mUnk_c16;
     a->mUnk_c0e = a->mUnk_c18;
+    i = 0;
     t = 0;
-    while (i < a->mUnk_c1c && t < j) {
+    for (; i < a->mUnk_c1c; i++) {
         func_ov000_020b4d94(a, &t, a->mUnk_c1a);
         t++;
-        i++;
-    }
-    t = j;
-    while (i < a->mUnk_c1c && i < o) {
-        func_ov000_020b4d94(a, &t, a->mUnk_c1a);
-        i++;
-        t++;
-        if (t >= k) {
-            t = j;
+        if (t >= j) {
+            t = 0;
         }
-    }
-    t = k;
-    while (i < a->mUnk_c1c && t < m) {
-        func_ov000_020b4d94(a, &t, a->mUnk_c1a);
-        i++;
-        t++;
     }
 }
 
-// non-matching: 24 words differ from +0x1cc (register allocation)
 void UnkStruct_020b4d94::func_ov000_020b3924(u32 b) {
     Unk020b4d94A s;
     u16 *p9;
@@ -263,24 +281,22 @@ void UnkStruct_020b4d94::func_ov000_020b3924(u32 b) {
         s.mUnk_c14 = p9[i];
         s.mUnk_c16 = p9[i + 1];
         s.mUnk_c18 = p9[i + 2];
-        s.mUnk_c1a = p9[i + 3];
-        s.mUnk_c1c = p9[i + 4];
         v = s.mUnk_c14;
         k = ((u32) v << 17) >> 16;
+        s.mUnk_c1a = p9[i + 3];
+        s.mUnk_c1c = p9[i + 4];
         if (v != 0x1fff) {
             if (v < 0x1000) {
                 s.mUnk_c12 = p8[k];
                 w = p8[(u16) (k + 1)];
                 s.mUnk_c00 = (u8 *) q0 + s.mUnk_c12;
             } else if (v >= 0x2000) {
-                k = (u16) (k & 0x1fff);
-                s.mUnk_c12 = p6[k];
-                w = p6[(u16) (k + 1)];
+                s.mUnk_c12 = p6[(u16) (k & 0x1fff)];
+                w = p6[(u16) ((u16) (k & 0x1fff) + 1)];
                 s.mUnk_c00 = (u8 *) q2 + s.mUnk_c12;
             } else {
-                k = (u16) (k & 0x1fff);
-                s.mUnk_c12 = p7[k];
-                w = p7[(u16) (k + 1)];
+                s.mUnk_c12 = p7[(u16) (k & 0x1fff)];
+                w = p7[(u16) ((u16) (k & 0x1fff) + 1)];
                 s.mUnk_c00 = (u8 *) q1 + s.mUnk_c12;
             }
             s.mUnk_c04 = w;

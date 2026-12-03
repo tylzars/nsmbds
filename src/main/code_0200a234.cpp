@@ -211,41 +211,27 @@ void func_0200a784(u32 a, u32 b) {
     }
 }
 
-// non-matching: ldr lr, [pc, #92], ldr r1, [r3], ldr r0, [lr] and ldrb r2, [r1], not ldr r2, [pc, #92], ldr r0, [r3], ldr lr, [r2] and ldrb r1, [r0]; and r4, r4, #255 @ 0xff with str r5, [lr],
-// not add lr, lr, #1 with str lr, [r2]; add r1, r1, #1 before str r1, [r3], not str r5, [r3]; ands lr, r2, #1 / ands r2, r2, #2 and ldrhne in lr, r4, not r2, r1; 16 words differ
 u32 func_0200a6e4(s32 a) {
-    s32 n;
-    s32 *c;
-    u8 **q;
-    s32 *m;
-    u8 *p;
     u32 r;
     u8 v;
-    u32 b;
     if (a != 0) {
         return 0;
     }
-    c = &data_02087678;
-    n = *c;
-    if (n == 0) {
+    if (data_02087678 == 0) {
         return 0;
     }
-    q = &data_0208766c;
-    m = &data_02087668;
-    p = *q;
-    v = *(p++);
-    (*m)++;
+    u8 *p = data_0208766c;
+    v = *p;
+    data_0208766c = p + 1;
+    data_02087678--;
+    data_02087668++;
     r = (u16) (v & 0xf0);
-    n = (u8) n - 1;
     if (v & 1) {
         r |= data_020876b0[0].mUnk_16;
     }
     if (v & 2) {
-        n = data_020876b0[0].mUnk_02;
-        b |= n;
+        r |= data_020876b0[0].mUnk_02;
     }
-    *c = n;
-    *q = p;
     return r;
 }
 

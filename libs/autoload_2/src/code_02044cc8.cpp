@@ -25,7 +25,7 @@ extern Unk0208514c data_0208514c;
 extern Unk0208514c data_020850f4;
 extern Unk0208514c data_020851a4;
 extern u16 data_020850e8;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
 extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
 extern s32 data_0208b71c;

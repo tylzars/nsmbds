@@ -84,7 +84,7 @@ s32 UnkStruct_02127324::func_v0() {
 void UnkStruct_02127324::func_ov010_020f7f28() {
     s32 v1 = ((mUnk_4e0 - 0x4000) << 16) >> 4;
     s32 v2 = v1 / 4;
-    s16 *v10 = data_02080304;
+    const s16 *v10 = data_02080304;
     mUnk_3f4.x = 0;
     mUnk_3f4.y = 0;
     mUnk_3f4.z = 0;

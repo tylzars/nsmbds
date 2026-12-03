@@ -215,14 +215,13 @@ s32 UnkStruct_02188844::func_v15() {
     return mUnk_a04.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x551)) != 0;
 }
 
-// non-matching: size: 12-iteration loop counter in r2 and pointer in r1 vs r1 and r2; last loop ldr r0, [pc, #156]
-// and add sl, r4, r0 vs mov sl, r4, ldr r1, [sl, #16] vs ldr r1, [sl, #2260], i in r9 vs r7; size 0x224 vs 0x21c
 s32 UnkStruct_02188844::func_v0() {
+    u32 i;
     Unk02185fc8A v1 = *(Unk02185fc8A *) &mUnk_08;
     if (!func_v13(0x40, data_0208b720)) {
         return FALSE;
     }
-    for (u32 i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {
         if (!mUnk_a04.func_02018b98(&mUnk_a0c[i], i)) {
             return FALSE;
         }
@@ -242,20 +241,18 @@ s32 UnkStruct_02188844::func_v0() {
     u8 v2 = v1.mUnk_01 & 1;
     Unk021885b0 *v3 = data_ov097_02188808[v2];
     mUnk_a28 = data_ov097_021887f0[v2];
-    for (u32 i = 0; i < 12; i++) {
+    for (i = 0; i < 12; i++) {
         mUnk_8c4[i].mUnk_04 = v3[i].mUnk_00 - 0x80000;
         mUnk_8c4[i].mUnk_08 = v3[i].mUnk_04;
         mUnk_954[i].mUnk_04 = v3[i].mUnk_04;
         mUnk_954[i].mUnk_08 = v3[i].mUnk_08;
     }
-    UnkStruct_020030d8 *v4 = mUnk_8c4;
-    for (u32 i = 0; i < 11; i++) {
-        mUnk_3f4[i].func_0201b918(this, v4[0].mUnk_04, v4[0].mUnk_08, v4[1].mUnk_04, v4[1].mUnk_08);
+    for (i = 0; i < 11; i++) {
+        mUnk_3f4[i].func_0201b918(this, mUnk_8c4[i].mUnk_04, mUnk_8c4[i].mUnk_08, (mUnk_8c4 + 1)[i].mUnk_04, (mUnk_8c4 + 1)[i].mUnk_08);
         mUnk_3f4[i].mUnk_4e |= 0x23;
         mUnk_3f4[i].mUnk_51 = 1;
         mUnk_3f4[i].mUnk_55 = 14;
         mUnk_3f4[i].func_0201c080();
-        v4++;
     }
     mUnk_3b4 = 1;
     return TRUE;

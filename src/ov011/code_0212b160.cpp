@@ -775,7 +775,6 @@ void func_ov011_0212b384(UnkStruct_021284e8 *a, s32 b) {
     data_ov000_020cacd0[b] = data_ov000_020ca850 & 4;
 }
 
-// non-matching: ldr r0, [pc, #36] then ldr r0, [r0, #844] at +0x98, not ldr r1, [pc, #36] then ldr r0, [r1, #844]; 2 words differ
 BOOL UnkStruct_0212c2e4::func_ov011_0212b2bc() {
     if (mUnk_7b3 == 0) {
         s32 i = mUnk_11e;
@@ -792,7 +791,7 @@ BOOL UnkStruct_0212c2e4::func_ov011_0212b2bc() {
         } else if (r != 0) {
             func_ov000_020a189c(0);
         } else {
-            func_02012d6c(data_02088bdc.mUnk_34c);
+            func_02012d6c(data_02088bdc.mUnk_34c, &data_02088bdc);
             func_ov000_020a183c(14, 0);
         }
     }

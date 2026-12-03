@@ -4,6 +4,7 @@
 #include "autoload_2/code_02043380.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+#include "autoload_2/data_02080304.h"
 
 void UnkStruct_020f53e4::func_ov129_020f6328() {
     for (s32 i = 0; i < 16; i++) {
@@ -223,8 +224,6 @@ void UnkStruct_020f53e4::func_ov129_020f6a34(s32 a) {
     func_ov129_020f805c(mUnk_e7c[a].mUnk_00 >> 12, mUnk_e7c[a].mUnk_04 >> 12, mUnk_e7c[a].mUnk_39 & 1, a);
 }
 
-// non-matching: regs, order: the address of mUnk_e7c[a] is in r0 at +0xc, not r4; the ldr of +3712 comes before the ldr
-// of +3708, not after it; r3 holds the address after the func_02043b6c call, not r2; 53 words differ (first +0xc)
 void UnkStruct_020f53e4::func_ov129_020f6ae0(s32 a) {
     if (mUnk_e7c[a].mUnk_32 != 0) {
         mUnk_e7c[a].mUnk_32--;
@@ -233,12 +232,21 @@ void UnkStruct_020f53e4::func_ov129_020f6ae0(s32 a) {
         }
         return;
     }
-    s32 v1 = data_ov129_02115ba0[data_ov129_02115a28[data_02088804] + a];
-    mUnk_e7c[a].mUnk_30 = func_02043b6c(-128 - (mUnk_e7c[a].mUnk_04 >> 12), v1 - (mUnk_e7c[a].mUnk_00 >> 12));
+    s32 y;
+    s32 v1;
+    s32 i;
+    s32 x;
+    i = data_ov129_02115a28[data_02088804];
+    v1 = data_ov129_02115ba0[i + a];
+    x = mUnk_e7c[a].mUnk_00 >> 12;
+    y = mUnk_e7c[a].mUnk_04 >> 12;
+    x = v1 - x;
+    y = -128 - y;
+    mUnk_e7c[a].mUnk_30 = func_02043b6c(y, x);
     mUnk_e7c[a].mUnk_00 +=
-        (s32) (((s64) data_02080304[((mUnk_e7c[a].mUnk_30 >> 4) << 1) + 1] * mUnk_e7c[a].mUnk_10 + 0x800) >> 12);
+        data_02080304_inline1(data_02080304[((mUnk_e7c[a].mUnk_30 >> 4) << 1) + 1], mUnk_e7c[a].mUnk_10);
     mUnk_e7c[a].mUnk_04 +=
-        (s32) (((s64) data_02080304[(mUnk_e7c[a].mUnk_30 >> 4) << 1] * mUnk_e7c[a].mUnk_10 + 0x800) >> 12);
+        data_02080304_inline1(data_02080304[(mUnk_e7c[a].mUnk_30 >> 4) << 1], mUnk_e7c[a].mUnk_10);
     mUnk_e7c[a].mUnk_10 += 0x100;
     s32 v3 = (mUnk_e7c[a].mUnk_00 >> 12) - v1;
     s32 v4 = (mUnk_e7c[a].mUnk_04 >> 12) + 128;

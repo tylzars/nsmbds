@@ -47,10 +47,6 @@ s32 UnkStruct_020bfab8::func_ov129_020c0680(s32 a) {
     }
 }
 
-// non-matching: size, frame: v1 (ldrsh at +0xb8) in r0 with rsbne r1, r0, #0, not r1 with rsbne r0, r1, #0; the pool
-// load before umull in r1, not r0; v5 in r1, not r0; each func_ov127_02099a64 call with v3 * 4 + 2 loads the pool word
-// before lsl r2, r7, #2 and sub r1, r1, r2, not lsl r1 / add r1 / sub r1, r0, r1 first; ldr r0, [pc, #1008] at +0x20,
-// not [pc, #1000]; size 0x428 vs 0x420
 void UnkStruct_020bfab8::func_ov129_020c06dc() {
     if (mUnk_d0 != 0) {
         func_ov129_020b90e4(data_020887f0, mUnk_c8 >> 12, mUnk_cc >> 12, mUnk_d1, -1);
@@ -86,11 +82,11 @@ void UnkStruct_020bfab8::func_ov129_020c06dc() {
             }
             if (mUnk_fa != 0 && v1 < 0) {
                 if (mUnk_f0 == 1) {
-                    s32 v14 = v5 - (v3 * 4 + 2);
-                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], v14, v6, v7, -1);
+                    v5 -= v3 * 4 + 2;
+                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], v5, v6, v7, -1);
                 } else {
-                    s32 v14 = v5 - (v3 * 8 + 2);
-                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], v14, v6, v7, -1);
+                    v5 -= v3 * 8 + 2;
+                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], v5, v6, v7, -1);
                 }
                 v5 = ((mUnk_04.mUnk_04 + mUnk_68[i].mUnk_00) >> 12) + 4;
             }

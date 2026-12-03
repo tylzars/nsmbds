@@ -144,9 +144,10 @@ void UnkStruct_0213746c::func_ov019_02135bf4() {
     }
 }
 
-// non-matching: sub r0, r2, r1 comes before the moveq r1/movne r1 pair, not between movne r0, #360448 and moveq r0,
-// #294912; the selected constant and its cmp use r1, not r0; the sub result and its rsblt use r0, not r1; 9 words
-// differ (first +0x36c)
+static inline s32 func_ov019_02135ff4_inline2(s32 a) {
+    return a < 0 ? -a : a;
+}
+
 void UnkStruct_0213746c::func_ov019_02135ff4() {
     UnkStruct_021284e8 *p = func_02020608(0);
     if (mUnk_8b0 == 0) {
@@ -221,10 +222,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
         } else {
             s32 d = p->mUnk_5c.x - mUnk_5c.x;
             s32 t = func_ov019_02135ff4_inline(p->mUnk_7ac, 3) ? 0x58000 : 0x48000;
-            if (d < 0) {
-                d = -d;
-            }
-            if (d >= t) {
+            if (func_ov019_02135ff4_inline2(d) >= t) {
                 return;
             }
             func_020433f8(&mUnk_9c.mUnk_04, 0x1000, 0x100);

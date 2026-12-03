@@ -58,16 +58,14 @@ void UnkStruct_020c2008::func_ov128_020c0db8() {
     func_020433f8(&mUnk_58.mUnk_06, (s16) c, 3072);
 }
 
-// non-matching: each VEC_ argument is add r0, r6, #68 (and mov r2, r0), not adds r0, r6, #64 / addne r0, r0, #4; c is
-// in r5 for smull r4, r3, r5, r3, not r0 in smull r3, r0, r2, r0; d is read from add r0, r6, #4 with ldr r3, [r0, #12]
-// first, not add r2, r6, #4 with ldr r1, [r2, #4] first; size 0x1e4 vs 0x1f4
 void UnkStruct_020c2008::func_ov128_020c0ff0() {
     s32 a = mUnk_14;
     s32 b = mUnk_18;
-    UnkStruct_02039208 d((&mUnk_04)->x, (&mUnk_04)->y, (&mUnk_04)->z);
     if (a < 0) {
         a = -a;
     }
+    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 d(*p1);
     {
         UnkStruct_02039208 e = func_02045b24(
             &d, (s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
@@ -77,7 +75,7 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
     mUnk_50 = data_ov128_02104c5c;
     {
         UnkStruct_02039208 f = func_02045b24(
-            &d, (s32) (((s64) c * data_ov128_02104c74 + 0x800) >> 12));
+            &d, (s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
         mUnk_40.func_ov000_020a0aac_inline(f);
     }
     s32 j = mUnk_40.x;

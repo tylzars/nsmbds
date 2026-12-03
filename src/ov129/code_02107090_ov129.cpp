@@ -50,9 +50,6 @@ static inline BOOL func_ov129_021071e0_inline(s32 a) {
     return b;
 }
 
-// non-matching: pool, regs, sched: str r1, [r4, #88] precedes the second ldrb, not both ldrb before str r0, [r4, #88];
-// same at +0x160 with str r2; the pool ldr pairs at +0xbc/+0xd4 and +0x150/+0x154 load the other word; 12 words differ
-// (first +0x98)
 void Unk02105e3cB::func_ov129_021071e0() {
     s32 a = (mUnk_04->func_ov129_02104f04(mUnk_08) + 8) << 12;
     if (a < mUnk_44) {
@@ -67,18 +64,18 @@ void Unk02105e3cB::func_ov129_021071e0() {
         }
     }
     if (func_ov129_021071e0_inline(mUnk_08) != 0) {
-        u8 f = data_0208b4c8[mUnk_08].mUnk_02;
-        u8 e = data_0208b4c8[mUnk_08].mUnk_03;
-        mUnk_54.mUnk_04 = f;
+        s32 e = data_0208b4c8[mUnk_08].mUnk_03;
+        mUnk_54.mUnk_04 = data_0208b4c8[mUnk_08].mUnk_02;
+        e = (u8) e;
         mUnk_54.mUnk_08 = e;
     } else if (data_0208b4c8[mUnk_08].mUnk_00 != 0) {
         UnkStruct_020391e8 v1;
         v1.mUnk_04 = ((data_0208b4c8[mUnk_08].mUnk_02 - mUnk_54.mUnk_04) << 12) / 296;
         v1.mUnk_08 = ((data_0208b4c8[mUnk_08].mUnk_03 - mUnk_54.mUnk_08) << 12) / 296;
         func_02045f14(&v1, ((mUnk_04->func_ov129_02104f04(mUnk_08) + 8) << 12) / 8);
-        u8 h = data_0208b4c8[mUnk_08].mUnk_02;
-        u8 g = data_0208b4c8[mUnk_08].mUnk_03;
-        mUnk_54.mUnk_04 = h;
+        s32 g = data_0208b4c8[mUnk_08].mUnk_03;
+        mUnk_54.mUnk_04 = data_0208b4c8[mUnk_08].mUnk_02;
+        g = (u8) g;
         mUnk_54.mUnk_08 = g;
         if (func_02045e10(&v1) >= 0x400) {
             v1.mUnk_04 = 0;

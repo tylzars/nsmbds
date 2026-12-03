@@ -8,12 +8,6 @@ static inline BOOL func_ov010_020ff85c_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 5;
 }
 
-static inline BOOL func_ov010_020ff85c_inline2(s32 a, s32 b) {
-    return a > b;
-}
-
-// non-matching: movgt r1, #1 then movle r1, #0 at +0x70, not movle then movgt; mov r0, r5 at +0x24c after ldr r2, [r0,
-// #264], not at +0x238; ldr r0, [r5] at +0x23c, not ldr r2, [r0]; 8 words differ (first +0x70)
 s32 UnkStruct_021284e8::func_v0() {
     UnkStruct_021284e8 *v1 = this;
     u8 v2 = v1->mUnk_08 >> 24;
@@ -24,7 +18,7 @@ s32 UnkStruct_021284e8::func_v0() {
     v1->mUnk_7ac = func_020201b8(v1->mUnk_11e);
     v1->mUnk_7ab = v1->mUnk_7ac;
     v1->mUnk_7ad = v1->mUnk_7ab;
-    v1->mUnk_2bd = func_ov010_020ff85c_inline2(v1->mUnk_5c.x, func_0200acc4(v1->mUnk_11e));
+    v1->mUnk_2bd = v1->mUnk_5c.x <= func_0200acc4(v1->mUnk_11e) ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
     s32 v4 = 0x700;
     if (func_02009cb4(0x601) != 0 || func_02009cb4(0x607) != 0) {
         v4 += 0x100;
@@ -167,8 +161,7 @@ s32 UnkStruct_021284e8::func_v0() {
             v1->func_ov010_02103074(0);
             break;
     }
-    ((UnkStruct_020a4820 *) &v1->mUnk_120)->func_ov000_020a47a0(this,
-                        &data_ov010_0212288c, 0);
+    ((UnkStruct_020a4820 *) &v1->mUnk_120)->func_ov000_020a47a0(this, &data_ov010_0212288c, 0);
     ((UnkStruct_020a4820 *) &v1->mUnk_120)->func_ov000_020a46bc();
     mUnk_814.func_ov000_020a47a0(this, &data_ov010_021228a8, 0);
     mUnk_8c4.func_0201af68(this, 0);

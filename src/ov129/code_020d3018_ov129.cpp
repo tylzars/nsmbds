@@ -1,4 +1,5 @@
 #include "ov129/code_020d3018_ov129.h"
+#include "autoload_2/data_02080304.h"
 
 UnkStruct_020d3018::~UnkStruct_020d3018() {}
 
@@ -97,8 +98,6 @@ void UnkStruct_020d3018::func_ov129_020d3410() {
     }
 }
 
-// non-matching: size: ldrsh sl, [r6, #2] at +0x3c and ldrsh ip, [r6] at +0x84 inside the loop, not ldrsh r5, [r1, #2]
-// and ldrsh r4, [r1] before it; size 0xec vs 0xe8
 void UnkStruct_020d3018::func_ov129_020d3430() {
     for (s32 i = 0; i < 16; i++) {
         if (mUnk_518[i].mUnk_0d != 0) {
@@ -109,10 +108,7 @@ void UnkStruct_020d3018::func_ov129_020d3430() {
                 v3 = 256 - v3;
             }
             s32 v5[4];
-            v5[0] = (s32) (((s64) data_02080304[1] * mUnk_518[i].mUnk_08 + 0x800) >> 12);
-            v5[3] = v5[0];
-            v5[1] = (s32) (((s64) data_02080304[0] * mUnk_518[i].mUnk_08 + 0x800) >> 12);
-            v5[2] = -v5[1];
+            data_02080304_inline4(v5, 0, mUnk_518[i].mUnk_08);
             func_ov127_0209a1a8(data_ov129_02120e88, v3, v4, -1, 1, v5);
         }
     }

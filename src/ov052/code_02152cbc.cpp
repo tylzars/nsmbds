@@ -10,9 +10,6 @@ static inline BOOL func_ov052_02152cbc_inline(s32 a) {
     return a != 0;
 }
 
-// non-matching: frame, pool, regs, order: `bic r1`, `orreq r0, r1` and v16 in r2 (`cmp r2, r0` twice), not `bic r2`,
-// `orreq r0, r2` and v16 in r6 (one `cmp r6, r0`); v19 in r7, v23 in r6 (`add r6, sp, #28`), v24 in r5, not r5, r7, r6;
-// `str r0, [r1]` at +0x258, not `strb r0, [r1]`; pool word at +0x8b4; 80 words differ (first +0x238)
 void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_02085e0c = 1;
     u32 v1 = mUnk_08;
@@ -76,13 +73,13 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     if (func_ov052_02152cbc_inline(data_02085a84)) {
         data_ov000_020ca898 |= 4;
     }
-    data_ov000_020ca8a0 = 0;
-    data_ov000_020ca87c = 0;
     data_ov000_020ca870 = 0;
     data_ov000_020ca880 = 8;
     data_ov000_020ca888 = 0;
-    data_ov000_020ca878 = 0;
     data_ov000_020ca8c0 = 0;
+    data_ov000_020ca87c = 0;
+    data_ov000_020ca878 = 0;
+    data_ov000_020ca8a0 = 0;
     mUnk_642a[0] = 0;
     mUnk_642a[1] = 0;
     mUnk_6420 = 0;
@@ -146,14 +143,11 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
-        v15 = data_ov000_020cae60[v6][1];
-        s32 v16 = v15 - 1;
-        if (v16 == 0xfffff) {
-            data_ov000_020ca8d0 |= 0x1000;
-        }
+        s32 v16 = data_ov000_020cae60[v6][1] - 1;
         data_02085aa4 = v16;
         v15 = 2;
         if (v16 == 0xfffff) {
+            data_ov000_020ca8d0 |= 0x1000;
             v16 = 0;
             v15 = 1;
         }
@@ -170,16 +164,14 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     if ((u8) (data_0208b168[0]->mUnk_02 & 2) != 0) {
         v18 = 1;
     }
-    u32 v19 = (v18 & 0xf) << 16;
     UnkStruct_020391f8 *v20 = NULL;
     UnkStruct_021284e8 *v21 = NULL;
-    u8 *v23 = v4;
-    UnkStruct_02039208 *v24 = data_ov000_020ca928;
-    for (v22 = 0; v22 < 2; v22++, v23++, v24++) {
+    for (v22 = 0; v22 < 2; v22++) {
         func_02020618(v21, v22);
         if ((v17 & (1 << v22)) != 0) {
-            u8 v25 = func_0201e4a8(*v23);
-            func_02020590(v22, func_02020260(v22), v19 | (v25 << 24), v24, v20);
+            s32 v25 = func_0201e4a8(v4[v22]);
+            func_02020590(v22, func_02020260(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24), &data_ov000_020ca928[v22],
+                          v20);
         }
     }
     data_ov000_020caa38 = (UnkStruct_020a0edc *) func_02013188(0x13c, this, 0, 0);

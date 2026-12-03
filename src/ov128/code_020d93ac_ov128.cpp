@@ -274,9 +274,10 @@ void UnkStruct_020db350::func_ov128_020d9cac(s32 a) {
 
 void UnkStruct_020db350::func_ov128_020d9de8(s32 a) {}
 
-// non-matching: regs, order: the mUnk_08 load is stored with str r0, [sp, #12] before the data_02080304 pool load and
-// reloaded with ldr r0, [sp, #12], not stored after the first smull; v2 in r9 and v4 in r8, not r8 and r9; size 0x198
-// vs 0x194
+static inline s32 func_ov128_020d9dec_inline(s32 a, s32 b) {
+    return (s32) (((s64) a * b + 0x800) >> 12);
+}
+
 void UnkStruct_020db350::func_ov128_020d9dec(s32 a) {
     u16 v2 = data_ov128_020ff75c[mUnk_33b2][a * 2];
     u16 v3 = data_ov128_020ff75c[mUnk_33b2][a * 2 + 1];
@@ -284,9 +285,9 @@ void UnkStruct_020db350::func_ov128_020d9dec(s32 a) {
     s32 v5 = v3 - (mUnk_314c[a].mUnk_04 >> 12);
     mUnk_314c[a].mUnk_0c = func_02043b6c(v5, v4);
     mUnk_314c[a].mUnk_00 +=
-        (s32) (((s64) mUnk_314c[a].mUnk_08 * data_02080304[(mUnk_314c[a].mUnk_0c >> 4) * 2 + 1] + 0x800) >> 12);
+        func_ov128_020d9dec_inline(data_02080304[(mUnk_314c[a].mUnk_0c >> 4) * 2 + 1], mUnk_314c[a].mUnk_08);
     mUnk_314c[a].mUnk_04 +=
-        (s32) (((s64) mUnk_314c[a].mUnk_08 * data_02080304[(mUnk_314c[a].mUnk_0c >> 4) * 2] + 0x800) >> 12);
+        func_ov128_020d9dec_inline(data_02080304[(mUnk_314c[a].mUnk_0c >> 4) * 2], mUnk_314c[a].mUnk_08);
     if (v4 < -6 || v4 > 6 || v5 < -6 || v5 > 6) {
         return;
     }

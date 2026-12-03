@@ -31,9 +31,6 @@ static inline BOOL func_ov013_02137a14_inline_fn(Unk021388a8Fn *a, Unk021388a8Fn
     return *a == *b;
 }
 
-// non-matching: regs, order: ldr ip, [pc, #240] and mov r3, #98304 come before cmp r1, #2 and add r1, r4, #2560 before subeq r0, r0,
-// #10, not ldr r3, [pc, #240] before the cmp and mov r3, #98304 after ldr r1, [r3, r1, lsl #2] with add r0, r4, #2560
-// after strbne; 20 words differ (first +0xd4)
 void UnkStruct_021388a8::func_v51() {
     Unk021388a8Fn t = data_ov013_0213b7f8;
     if (func_ov013_02137a14_inline_fn((Unk021388a8Fn *) &mUnk_9e0, &t)) {
@@ -53,8 +50,9 @@ void UnkStruct_021388a8::func_v51() {
     } else {
         mUnk_ad5 = mUnk_ad5 - 3;
     }
+    s32 k = data_02085a7c;
     mUnk_ad6 = mUnk_ad6 - 1;
-    ((UnkStruct_020986e0 *) this)->func_ov000_0209ab90(data_ov013_0213b4f8[mUnk_ad6], 0, 0x18000, data_02085a7c);
+    ((UnkStruct_020986e0 *) this)->func_ov000_0209ab90(data_ov013_0213b4f8[mUnk_ad6], 0, 0x18000, k);
     if (func_ov013_02137a14_inline_s8(mUnk_ad5)) {
         mUnk_aec.func_ov000_020a4658();
         mUnk_b9c.func_ov000_020a4658();

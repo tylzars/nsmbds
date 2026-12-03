@@ -342,20 +342,23 @@ void UnkStruct_020e90c0::func_ov128_020ec258() {
     mUnk_2aa8 = 1;
 }
 
-// non-matching: regs, sched: the inner counter is in r9 (ldr r9, [sp, #8]) and adds r7, r9, r0, not the counter in r7
-// and adds r9, r7, r0; ldr r7, [sp, #20], not ldr r8; mov r1, r8 after ldr r2, [sp], not before ldr r2, [sp, #16]; 25
-// words differ (first +0x4c)
 void UnkStruct_020e90c0::func_v18(s32 a, s32 b, s32 c, s32 d) {
-    s32 e = d / 2;
-    for (s32 j = 0; j < d; j++) {
-        for (s32 k = 0; k < d; k++) {
+    s32 x;
+    s32 y;
+    u32 v;
+    s32 e;
+    u32 *p;
+    s32 j;
+    s32 k;
+    e = d / 2;
+    for (j = 0; j < d; j++) {
+        for (k = 0; k < d; k++) {
             if ((data_ov128_02100604[j] & 1 << k * 4) != 0) {
-                u32 *p;
-                u32 v;
-                s32 x = k + (a - e);
-                s32 y = j + (b - e);
+                x = k + (a - e);
+                y = j + (b - e);
                 if (x >= 0 && x < 256 && y >= -0xc0 - data_ov127_020b6f54 && y >= 0 && y < 192) {
-                    p = (u32 *) (G2S_GetBG0CharPtr() + ((x / 8 + y / 8 * 32) * 32) + (y & 7) * 4);
+                    p = (u32 *) (G2S_GetBG0CharPtr() + ((x / 8 + y / 8 * 32) * 32));
+                    p += y & 7;
                     MIi_CpuCopy32(p, &v, 4);
                     v = v & (-1 ^ 15 << (x & 7) * 4) | c << (x & 7) * 4;
                     MIi_CpuCopy32(&v, p, 4);

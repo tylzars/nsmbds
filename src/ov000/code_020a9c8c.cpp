@@ -331,7 +331,6 @@ u32 UnkStruct_020a6c28::func_ov000_020aa8ac(Unk020abcfcB *a, u32 b) {
     return r;
 }
 
-// non-matching: `mov r8, #0` comes before `ldr r0, [sp, #16]` with `mov fp, r8` and `mov r5, r8`, not `mov fp, #0` after `ldr r0, [r0, #12]` with `mov r8, #0` and `mov r5, fp`; `ands r0, r8, #-2147483648` comes after `str r0, [sp, #32]`, not between `strh r2, [r0]` and `ldr r0, [sp, #16]`; 20 words differ
 u32 UnkStruct_020a6c28::func_ov000_020aa6e0(Unk020abcfcB *a, u32 b) {
     s32 n1;
     u32 r;
@@ -342,6 +341,7 @@ u32 UnkStruct_020a6c28::func_ov000_020aa6e0(Unk020abcfcB *a, u32 b) {
     s32 t;
     s32 i;
     Unk020abcfcF f;
+    r = 0;
     v2 = a->mUnk_08;
     p = a->mUnk_04;
     if (p < v2) {
@@ -352,7 +352,6 @@ u32 UnkStruct_020a6c28::func_ov000_020aa6e0(Unk020abcfcB *a, u32 b) {
     }
     t = a->mUnk_0c;
     n1 = 0;
-    r = 0;
     n2 = 0;
     for (i = v1; i < v2; i += 0x10000) {
         r |= func_ov000_020aa3c4(i, t, b);
@@ -370,15 +369,15 @@ u32 UnkStruct_020a6c28::func_ov000_020aa6e0(Unk020abcfcB *a, u32 b) {
     if (r & 0xe000) {
         n1++;
     }
-    data_ov000_020cab0c = 0xffff;
     data_ov000_020cab10 = 0xffff;
+    data_ov000_020cab0c = 0xffff;
     t = a->mUnk_0c;
-    f.mUnk_08 = 0;
     if (r & 0x80000000) {
         v1 -= 0x1000;
         v2 += 0x1000;
         r &= ~0x80000000;
     }
+    f.mUnk_08 = 0;
     for (; v1 < v2; v1 += 0x10000) {
         r |= func_ov000_020aa11c(v1, t, b, &f);
         if (r & 0x100000) {

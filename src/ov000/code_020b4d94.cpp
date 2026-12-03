@@ -1,20 +1,18 @@
 #include "ov000/code_020b4d94.h"
 
-// non-matching: d in r5 (ldr r5, [r2]) and the e copy in r7 (mov r7, r6) with the loop counter in r7, not d in r7, the copy in r5 and the counter in r5;
-// the spill slots [sp, #4] and [sp, #12] are swapped (str r7, [sp, #12] at +0x78 vs str r5, [sp, #4]);
-// ldr r5, [pc, #1292] at +0x240 is ldr r6 in the target; 100 words differ
 void UnkStruct_020b4d94::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
     u8 *n;
-    u32 m;
-    s32 l;
-    s32 k;
-    s32 j;
+    s32 p;
+    s32 d;
+    s32 e;
+    s32 f;
     s32 h;
     s32 i;
     s32 g;
-    s32 f;
-    s32 e;
-    s32 d;
+    s32 j;
+    s32 k;
+    s32 l;
+    u32 m;
 
     d = *b;
     e = d;
@@ -80,18 +78,18 @@ void UnkStruct_020b4d94::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
                     }
                 }
                 if (i >= d && a->mUnk_c00[i] == 4) {
-                    d = e;
+                    p = e;
                     j = c - (i / 3 + 1);
                     for (; h < j; h++) {
-                        func_ov000_020b5634(a, d + 1);
+                        func_ov000_020b5634(a, p + 1);
                         func_ov000_020b597c(a);
                         if (a->mUnk_c0a != 0xffff) {
                             func_ov000_020b54f4(a);
                         }
                         a->mUnk_c0c--;
-                        d -= 3;
-                        if (d <= i) {
-                            d = e;
+                        p -= 3;
+                        if (p <= i) {
+                            p = e;
                         }
                     }
                     for (; h < c; h++) {
@@ -198,9 +196,8 @@ void UnkStruct_020b4d94::func_ov000_020b4d94(Unk020b4d94A *a, s32 *b, s32 c) {
         l = c - k;
         j = d;
         h = 0;
-        i = d;
-        for (; h < c; h++, i += 3) {
-            if (i >= e) {
+        for (; h < c; h++) {
+            if (d + h * 3 >= e) {
                 break;
             }
             func_ov000_020b5634(a, j + 1);

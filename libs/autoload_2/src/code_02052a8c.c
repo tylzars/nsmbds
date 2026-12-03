@@ -5,7 +5,7 @@
 #include "registers.h"
 
 extern void func_020535f8(s32 a, s32 b, s32 c, s32 d);
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 
 // non-matching: push {r4-r9, sl, lr}, sub sp, sp, #64 and a in r7, b in r6, not push {r4-r9, sl, fp, lr}, sub sp, sp, #60 and a in r9, b in r8; smull and umull temporaries (smull r4, r3, r5, r3 vs smull r7, r2, r6, r7) and stack slots (str r3, [sp, #36] vs str ip, [sp, #48]) differ throughout; size 0x4ac vs 0x498
 void func_02052f04(Unk02052a8c *a, ParticleInstance *b) {

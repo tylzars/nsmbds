@@ -282,8 +282,6 @@ void UnkStruct_02160bd4::func_ov054_0216160c(u8 a, s32 b) {
     func_ov054_02160bd4(a, b, 0x10000, 2);
 }
 
-// non-matching: size, frame: no mov r1, r4 inside the loop and str r0, [r4, #8] before add r4, r4, #12 vs str r0, [r1,
-// #8] after it; mla r2, r1, r2, r4 with sub r1, r2, #12 vs mla r0, r1, r2, r4 with sub r2, r0, #12; size 0xb4 vs 0xb8
 UnkStruct_020391e8 *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
     UnkStruct_020391e8 *v1 = mUnk_268;
     UnkStruct_020391e8 *v2 = mUnk_238;
@@ -292,9 +290,7 @@ UnkStruct_020391e8 *UnkStruct_02160bd4::func_ov054_02161664(s32 a) {
     UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_08 = v2->mUnk_08;
     do {
-        v3->mUnk_04 = v2->mUnk_04;
-        (v3++)->mUnk_08 = v2->mUnk_08;
-        v2++;
+        *v3++ = *v2++;
     } while (v3 < v4);
     UnkStruct_020391e8 v5 = func_02045fb8(
         (UnkStruct_020391e8 *) v2, &v2[-1].mUnk_04);
@@ -332,8 +328,6 @@ void UnkStruct_02161f04::func_ov054_021617c8() {
     func_ov054_02161f04();
 }
 
-// non-matching: size, frame: no mov r1, r4 inside the loop and str r0, [r4, #8] before add r4, r4, #12 vs str r0, [r1,
-// #8] after it; mla r2, r1, r2, r4 with sub r1, r2, #12 vs mla r0, r1, r2, r4 with sub r2, r0, #12; size 0xb4 vs 0xb8
 UnkStruct_020391e8 *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
     UnkStruct_020391e8 *v1 = mUnk_2f8;
     UnkStruct_020391e8 *v2 = mUnk_2c8;
@@ -342,9 +336,7 @@ UnkStruct_020391e8 *UnkStruct_02161f04::func_ov054_021617fc(s32 a) {
     UnkStruct_020391e8 *v4 = v3 + a - 1;
     v1->mUnk_08 = v2->mUnk_08;
     do {
-        v3->mUnk_04 = v2->mUnk_04;
-        (v3++)->mUnk_08 = v2->mUnk_08;
-        v2++;
+        *v3++ = *v2++;
     } while (v3 < v4);
     UnkStruct_020391e8 v5 = func_02045fb8(
         (UnkStruct_020391e8 *) v2, &v2[-1].mUnk_04);

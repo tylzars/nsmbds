@@ -91,18 +91,20 @@ void UnkStruct_020c3294::func_ov129_020c1bc8() {
     }
 }
 
-// non-matching: frame, regs, order: copy uses add r1, r6, #4 and loads into r0, not add r2 and r1; adds r0, r6, #64
-// follows the str to [sp, #32], not before it; third func_02022890 call has ldr r0, [r6, #128] after the stores to
-// [sp], not before; str r5 at +0x290 lacks mov ip, r5; 25 words differ (first +0x20)
+static inline u32 func_ov129_020c1ed0_inline1(u32 a, s32 x, s32 y, s32 z) {
+    UnkStruct_02039208 v(x, y, z);
+    return func_02022890(a, 8, v, 0, 0, 0, 0);
+}
+
 void UnkStruct_020c3294::func_ov129_020c1ed0() {
     func_ov129_020c3928(96);
     s32 v1 = mUnk_14;
     s32 v2 = mUnk_18;
-    UnkStruct_02039208 *p1 = &mUnk_04;
-    UnkStruct_02039208 v3(*p1);
     if (v1 < 0) {
         v1 = -v1;
     }
+    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 v3(*p1);
     s32 v4 = func_ov129_020c1ed0_dot(&mUnk_40, v3);
     {
         UnkStruct_02039208 v5 = func_02045b24(
@@ -148,12 +150,7 @@ void UnkStruct_020c3294::func_ov129_020c1ed0() {
             UnkStruct_02039208 v12(mUnk_20.x, mUnk_20.y, mUnk_20.z);
             func_02022890(0, 7, v12, v10, 0, 0, 0);
         }
-        u32 v14;
-        {
-            UnkStruct_02039208 v13(mUnk_20.x, mUnk_20.y, mUnk_20.z);
-            v14 = func_02022890(mUnk_80, 8, v13, v10, 0, 0, 0);
-        }
-        mUnk_80 = v14;
+        mUnk_80 = func_ov129_020c1ed0_inline1(mUnk_80, mUnk_20.x, mUnk_20.y, mUnk_20.z);
     }
     func_v4();
     mUnk_88 = 0;
@@ -224,18 +221,15 @@ void UnkStruct_020c3294::func_ov129_020c2254() {
     }
 }
 
-// non-matching: regs, sched: the mUnk_04 copy uses add r1, r6, #4 with loads into r0, not add r2 with loads into r1;
-// adds r0, r6, #64 and addne follow add r1, sp, #12 and the str to [sp, #20], not before them; 10 words differ (first
-// +0x20)
 void UnkStruct_020c3294::func_ov129_020c252c() {
     func_ov129_020c3928(96);
     s32 v1 = mUnk_14;
     s32 v2 = mUnk_18;
-    UnkStruct_02039208 *p1 = &mUnk_04;
-    UnkStruct_02039208 v3(*p1);
     if (v1 < 0) {
         v1 = -v1;
     }
+    UnkStruct_02039208 *p1 = &mUnk_04;
+    UnkStruct_02039208 v3(*p1);
     s32 v4 = func_ov129_020c1ed0_dot(&mUnk_40, v3);
     {
         UnkStruct_02039208 v5 = func_02045b24(

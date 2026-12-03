@@ -172,9 +172,6 @@ BOOL UnkStruct_020a04a4::func_ov127_020a04a4() {
     return a;
 }
 
-// non-matching: str r1, [r0, #8] copies use r0 loaded before strh fp, [r0, #20], not a pointer reloaded into r1 after
-// it, in both blocks; blx r1 follows with no reload of r0; add r0, sp, #72 is the VEC_Mag argument, not add r0, sp, #68
-// then add r0, r0, #4; size 0x274 vs 0x28c
 void UnkStruct_020a04a4::func_ov127_020a0560() {
     UnkStruct_0209fd28 *p;
     s32 a;
@@ -204,26 +201,25 @@ void UnkStruct_020a04a4::func_ov127_020a0560() {
         UnkStruct_02039208 d2 = func_02045b90(
             data_ov127_020b8714[i]->func_v1(), (Vec3 *) &mUnk_f4.x);
         m = VEC_Mag(
-            (Vec3 *) &func_02045bdc(&d1, (Vec3 *) &d2.x)
-                .x);
+            &func_02045bdc(&d1, (Vec3 *) &d2.x));
         if (m <= a) {
             if (!func_020458b0((UnkStruct_02039208 *) &d1)) {
                 data_ov127_020b8714[i]->mUnk_14 = 1;
-                p = data_ov127_020b8714[i];
+                p = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[i]);
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
-                mUnk_150 = data_ov127_020b8714[i]->func_v3();
+                mUnk_150 = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[i])->func_v3();
                 func_ov127_020a0ec4();
             }
             UnkStruct_02039208 d4(0, 0x1000, 0);
-            if (VEC_DotProduct((Vec3 *) &d4.x, (Vec3 *) &d1.x) > 0 && d2.y < 0) {
+            if (VEC_DotProduct((Vec3 *) ((u8 *) &d4 + 4), (Vec3 *) &d1.x) > 0 && d2.y < 0) {
                 data_ov127_020b8714[i]->mUnk_14 = 1;
-                p = data_ov127_020b8714[i];
+                p = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[i]);
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
-                mUnk_150 = data_ov127_020b8714[i]->func_v3();
+                mUnk_150 = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[i])->func_v3();
                 func_ov127_020a0ec4();
                 return;
             }
@@ -231,18 +227,13 @@ void UnkStruct_020a04a4::func_ov127_020a0560() {
     }
 }
 
-// non-matching: ldr r0, [pc, #652] follows adds r4, r4, r1, not before mov r1, #2048; str r1, [r0, #8] copies
-// use r0 from before strh r1, [r0, #20], not one reloaded into r1 after it, and blx r1 has no reload of r0, in all
-// three groups; add r0, sp, #76 is the VEC_Mag argument, not add r0, sp, #72, add r0, r0, #4; size 0x2d4 vs 0x2f0
 void UnkStruct_020a04a4::func_ov127_020a07ec() {
     UnkStruct_0209fd28 *p;
     s32 j;
     s32 a;
     s32 i;
-    s32 b;
     s32 m;
     a = (s32) (((s64) mUnk_134 * 0x12000 + 0x800) >> 12);
-    b = a >> 1;
     for (i = 0; i < data_ov127_020b8630; i++) {
         if (func_0200eb10(data_020887f0) & 1) {
             j = i;
@@ -254,7 +245,7 @@ void UnkStruct_020a04a4::func_ov127_020a07ec() {
         }
         UnkStruct_02039208 d1 = func_02045b90(
             data_ov127_020b8714[j]->func_v0(), (Vec3 *) &mUnk_e4.x);
-        d1.y = d1.y - b;
+        d1.y = d1.y - (a >> 1);
         if (d1.y < 0) {
             if (d1.y > -0x18000) {
                 d1.y = 0;
@@ -271,32 +262,31 @@ void UnkStruct_020a04a4::func_ov127_020a07ec() {
         UnkStruct_02039208 d2 = func_02045b90(
             data_ov127_020b8714[j]->func_v1(), (Vec3 *) &mUnk_f4.x);
         m = VEC_Mag(
-            (Vec3 *) &func_02045bdc(&d1, (Vec3 *) &d2.x)
-                .x);
+            (Vec3 *) &func_02045bdc(&d1, (Vec3 *) &d2.x));
         if (m <= a) {
             if (!func_020458b0((UnkStruct_02039208 *) &d1)) {
                 data_ov127_020b8714[j]->mUnk_14 = 1;
-                p = data_ov127_020b8714[j];
+                p = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[j]);
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
-                mUnk_150 = data_ov127_020b8714[j]->func_v3();
+                mUnk_150 = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[j])->func_v3();
                 func_ov127_020a0ec4();
                 return;
             }
             UnkStruct_02039208 d4(0, 0x1000, 0);
-            if (VEC_DotProduct((Vec3 *) &d4.x, (Vec3 *) &d1.x) > 0) {
+            if (VEC_DotProduct((Vec3 *) ((u8 *) &d4 + 4), (Vec3 *) &d1.x) > 0) {
                 data_ov127_020b8714[j]->mUnk_14 = 1;
-                p = data_ov127_020b8714[j];
+                p = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[j]);
                 p->mUnk_04.x = mUnk_e4.x;
                 p->mUnk_04.y = mUnk_e4.y;
                 p->mUnk_04.z = mUnk_e4.z;
-                mUnk_150 = data_ov127_020b8714[j]->func_v3();
+                mUnk_150 = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[j])->func_v3();
                 func_ov127_020a0ec4();
                 return;
             }
-            p = data_ov127_020b8714[j];
-            p->mUnk_14 = 2;
+            data_ov127_020b8714[j]->mUnk_14 = 2;
+            p = ((UnkStruct_0209fd28 *) ((u32 *) data_ov127_020b8714)[j]);
             p->mUnk_04.x = mUnk_e4.x;
             p->mUnk_04.y = mUnk_e4.y;
             p->mUnk_04.z = mUnk_e4.z;

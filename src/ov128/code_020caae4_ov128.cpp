@@ -1,9 +1,6 @@
 #include "ov128/code_020caae4_ov128.h"
 #include "ov128/code_020c832c_ov128.h"
 
-// non-matching: a is set by mov fp, #0 then mov r9, fp at +0x44, not mov r9, #0; the frame is sub sp, sp, #60, not
-// #52; the constants stored to sp slots before the loop are stored and reloaded in a different order; size 0x4d8 vs
-// 0x4b4
 void UnkStruct_020cbb38::func_ov128_020caae4() {
     if (mUnk_41a2 != 0) {
         mUnk_41a2--;
@@ -12,7 +9,6 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
         }
         return;
     }
-    s32 h = 0;
     s32 a = 0;
     s32 b = mUnk_4198;
     if (b >= 300) {
@@ -40,6 +36,7 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
     } else if (b >= 3) {
         a = 1;
     }
+    s32 e = 0;
     s32 c = 1;
     if (a >= 5) {
         c = 2;
@@ -48,19 +45,16 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
         c = 1;
     }
     s32 d = 0;
-    s32 e = 0;
     if (a == 7) {
-        u8 f = mUnk_41b5;
         c = 2;
-        mUnk_41b5 = f ^ 1;
-        d = (f & 1) + 1;
+        d = (mUnk_41b5 & 1) + 1;
+        mUnk_41b5 ^= 1;
         e = 0x3000;
     }
     if (a == 8) {
-        u8 f = mUnk_41b5;
-        c = (f & 1) + 2;
-        mUnk_41b5 = f ^ 1;
-        d = (f & 1) + 1;
+        c = (mUnk_41b5 & 1) + 2;
+        d = (mUnk_41b5 & 1) + 1;
+        mUnk_41b5 ^= 1;
         if (c == 2) {
             e = 0x3000;
         } else {
@@ -72,10 +66,9 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
         e = 0x3000;
     }
     if (a == 11) {
-        u8 f = mUnk_41b5;
         c = 3;
-        mUnk_41b5 = f ^ 1;
-        d = (f & 1) + 1;
+        d = (mUnk_41b5 & 1) + 1;
+        mUnk_41b5 ^= 1;
         e = 0x1800;
     }
     if (a >= 12) {
@@ -95,7 +88,8 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
             mUnk_2520[j].mUnk_00 = 0x80000;
             mUnk_2520[j].mUnk_30 = 4;
             mUnk_2520[j].mUnk_32 = 512;
-            mUnk_2520[j].mUnk_36 = (func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 2 >> 15;
+            u32 t = func_020442b0((u32 *) data_0208b5e8);
+            mUnk_2520[j].mUnk_36 = (t >> 16 & 0x7fff) * 2 >> 15;
             mUnk_2520[j].mUnk_10 = 0x999;
             mUnk_2520[j].mUnk_28 = 0;
             if (a == 0) {
@@ -105,7 +99,17 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
             if (a <= 1) {
                 mUnk_2520[j].mUnk_2c = ((func_020442b0((u32 *) data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
                 mUnk_2520[j].mUnk_04 = 0;
-            } else if (d == 0) {
+            } else if (d != 0) {
+                if (d == 1) {
+                    mUnk_2520[j].mUnk_2c = i * e + 0x2000;
+                    mUnk_2520[j].mUnk_04 = 0;
+                    func_ov128_020c8ed4(0);
+                } else {
+                    mUnk_2520[j].mUnk_2c = i * e + 0xa000;
+                    mUnk_2520[j].mUnk_04 = 0xb8000;
+                    func_ov128_020c8ed4(1);
+                }
+            } else {
                 if ((mUnk_4198 & 1) != 0) {
                     if (e != 0) {
                         mUnk_2520[j].mUnk_2c = e * (i >> 1) + 0x2800;
@@ -125,19 +129,10 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
                     mUnk_2520[j].mUnk_04 = 0xb8000;
                     func_ov128_020c8ed4(1);
                 }
-            } else if (d == 1) {
-                mUnk_2520[j].mUnk_2c = h + 0x2000;
-                mUnk_2520[j].mUnk_04 = 0;
-                func_ov128_020c8ed4(0);
-            } else {
-                mUnk_2520[j].mUnk_2c = h + 0xa000;
-                mUnk_2520[j].mUnk_04 = 0xb8000;
-                func_ov128_020c8ed4(1);
             }
             mUnk_4198++;
             break;
         }
-        h += e;
     }
     mUnk_41a2 = data_ov128_020fb5e0[a];
 }

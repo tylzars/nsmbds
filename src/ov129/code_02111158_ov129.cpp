@@ -319,24 +319,36 @@ void UnkStruct_02110428::func_ov129_02111920() {
     func_02023b80(0, 0x100);
 }
 
-// non-matching: size: ldr lr, [r5, #2736] vs str r0, [sp, #24] at entry and ldr r0, [sp, #24] before ldr r0, [r0,
-// #2736]; ldr fp, [pc] at entry vs ldr r1, [pc] inside the loop; mov r8, #1 and mvn r9, #0 vs mov r6, #1 and mvn r7,
-// #0; size 0xe4 vs 0xe8
 void UnkStruct_02110428::func_ov129_02111a90() {
     for (s32 v1 = 0; v1 < 24; v1++) {
         if (mUnk_2a0[v1].mUnk_1a != 0) {
-            s32 v2 = mUnk_2a0[v1].mUnk_1e * 7 + mUnk_2a0[v1].mUnk_1d;
-            s32 v3 = -1;
+            u32 z;
+            s32 y;
+            void *v4;
+            s32 v3;
+            u32 b;
+            s32 c;
+            s32 v2;
+            u32 o;
+            s32 x;
+            v2 = mUnk_2a0[v1].mUnk_1e * 7 + mUnk_2a0[v1].mUnk_1d;
+            v4 = data_ov127_020b491c[v2];
+            o = v2 * 4;
+            x = mUnk_2a0[v1].mUnk_00 >> 12;
+            y = mUnk_2a0[v1].mUnk_04 >> 12;
+            v3 = -1;
             if (mUnk_2a0[v1].mUnk_16 != 0) {
                 v3 = 1;
             }
-            void *v4 = data_ov127_020b491c[v2];
-            if (mUnk_2a0[v1].mUnk_22 != data_020887f0) {
-                if (mUnk_ab0 == 2 && mUnk_2a0[v1].mUnk_18 == 5) {
-                    v4 = data_ov129_02120b94[v2];
+            c = mUnk_2a0[v1].mUnk_22;
+            b = data_020887f0;
+            z = mUnk_2a0[v1].mUnk_1b;
+            if (c != b && mUnk_ab0 == 2) {
+                if (mUnk_2a0[v1].mUnk_18 == 5) {
+                    v4 = *(void **) ((u32) data_ov129_02120b94 + o);
                 }
             }
-            func_ov130_02125c28(1, v4, mUnk_2a0[v1].mUnk_00 >> 12, mUnk_2a0[v1].mUnk_04 >> 12, -1, mUnk_2a0[v1].mUnk_1b, 0x1000, 0x1000, 0, v3);
+            func_ov130_02125c28(1, v4, x, y, -1, z, 0x1000, 0x1000, 0, v3);
         }
     }
 }
@@ -363,9 +375,6 @@ void UnkStruct_02110428::func_ov129_02111b78() {
     mUnk_2a0[mUnk_ad6].mUnk_21 = 0;
 }
 
-// non-matching: size: a in r8, a * 36 in r6, v2 in r7 vs a in r7, a * 36 in r8, v2 in r6; ands r0, r1, r0 vs ands r0,
-// r0, r1; mov r2, r0 then ldr r1, [sp, #4] and orr r1, r1, r2 vs ldr r1, [sp, #4] and orr r1, r0, r1; size 0x1d4 vs
-// 0x1d0
 void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
     s32 i;
     if (mUnk_2a0[a].mUnk_1c != 0) {
@@ -414,7 +423,8 @@ void UnkStruct_02110428::func_ov129_02111c24(s32 a) {
     if (v5 == 0) {
         return;
     }
-    u32 k = func_02010f00(data_020887f0, (u32) mUnk_298.mUnk_04) | v1;
+    u32 k = func_02010f00(data_020887f0, (u32) mUnk_298.mUnk_04);
+    k = v1 | k;
     func_02010fa0((u32) mUnk_298.mUnk_04, k);
 }
 

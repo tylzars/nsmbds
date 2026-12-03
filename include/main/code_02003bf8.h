@@ -7,6 +7,7 @@
 #include "autoload_2/code_02043380.h"
 #include "main/code_020119e8.h"
 struct Unk02055978;
+class UnkStruct_020391e8;
 
 class UnkStruct_02003bf8;
 
@@ -75,7 +76,7 @@ void func_02004564(void *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
 void func_0200421c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_0200419c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
-void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, s32 d, u16 e, s32 dx, s32 dy, u8 f, s32 g);
+void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *d, u16 e, s32 dx, s32 dy, u8 f, s32 g);
 
 class UnkStruct_02003bf8 {
 public:

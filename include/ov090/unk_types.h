@@ -164,8 +164,8 @@ public:
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ Unk020daf10A mUnk_08;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
 };

@@ -18,7 +18,7 @@ extern u32 data_0208b720;
 extern s32 data_0208b72c;
 extern Unk02044444 data_02080224;
 extern MtxFx43 data_0208022c;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];
 
 void func_020045ec(void);
 void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);

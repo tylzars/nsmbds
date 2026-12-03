@@ -89,4 +89,4 @@ extern UnkStruct_0201a524 *data_0208ae64;
 extern Unk0201a544Fn data_0203c53c;
 extern Unk0201a544Fn data_0203c534;
 extern u32 data_02085aa4;
-extern s16 data_02080304[];
+extern const s16 data_02080304[];

@@ -128,8 +128,6 @@ static inline s32 func_ov129_020c5a38_inline(s16 *p) {
     return a;
 }
 
-// non-matching: size: add r1, r0, #768 serves strh r3, [r1, #64] and the next two strh, not ldr r0, [r2, r7, lsl #2]
-// before each store; no ldr r0, [r0, r7, lsl #2] after add sp, sp, #108; size 0x4b4 vs 0x4d0
 UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if ((c != 0 && data_ov129_02121bd8 > 2) || (c == 0 && data_ov129_02121bcc > 2)) {
         return NULL;
@@ -191,11 +189,11 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
             t[1] = a->mUnk_02;
             u[0] = b->mUnk_00;
             u[1] = b->mUnk_02;
-            data_ov129_02121bf0[l]->func_ov129_020c4ea8(t, u, c);
-            data_ov129_02121bf0[l]->mUnk_340 = 1;
-            data_ov129_02121bf0[l]->mUnk_342 = 0;
-            data_ov129_02121bf0[l]->mUnk_33a = l;
-            data_ov129_02121bf0[l]->mUnk_334 = c;
+            ((UnkStruct_020c3ab0 *volatile *) data_ov129_02121bf0)[l]->func_ov129_020c4ea8(t, u, c);
+            ((UnkStruct_020c3ab0 *volatile *) data_ov129_02121bf0)[l]->mUnk_340 = 1;
+            ((UnkStruct_020c3ab0 *volatile *) data_ov129_02121bf0)[l]->mUnk_342 = 0;
+            ((UnkStruct_020c3ab0 *volatile *) data_ov129_02121bf0)[l]->mUnk_33a = l;
+            ((UnkStruct_020c3ab0 *volatile *) data_ov129_02121bf0)[l]->mUnk_334 = c;
             if (c != 0) {
                 data_ov129_02121bd8++;
             } else {

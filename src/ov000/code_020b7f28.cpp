@@ -32,17 +32,20 @@ void UnkStruct_020b2408::func_ov000_020b8d28(s32 b) {
     }
 }
 
-// non-matching: e in lr, the e->mUnk_04 load in r0 and data_02085a7c in ip, not e in r4, that load in ip and data_02085a7c in lr; the e->mUnk_06 load is once into lr after the first str,
-// not into r0 before the first smull and again after the second adds; size 0x7c vs 0x80
+static inline s32 func_ov000_020b8ca8_inline1(s64 a, s64 b) {
+    return (s32) ((a * b + 0x800) >> 12);
+}
+
 void func_ov000_020b8ca8(void *a, s32 b, s32 c, Unk020bbbdcD *d, Unk020bbbdcG *e) {
-    s32 t;
-    s32 x;
-
-
-    x = e->mUnk_04;
-    t = data_02085a7c;
-    d->mUnk_04 = (s32) (((s64) data_ov000_020cadb4[t] * (b - (x << 12)) + 0x800) >> 12) + (x << 12);
-    d->mUnk_08 = (s32) (((s64) data_ov000_020cadb4[t] * (c - (e->mUnk_06 << 12)) + 0x800) >> 12) + (e->mUnk_06 << 12);
+    s32 t = data_02085a7c;
+    b = b - (e->mUnk_04 << 12);
+    c = c - (e->mUnk_06 << 12);
+    b = func_ov000_020b8ca8_inline1(data_ov000_020cadb4[t], b);
+    s32 r = b + (e->mUnk_04 << 12);
+    d->mUnk_04 = r;
+    c = func_ov000_020b8ca8_inline1(data_ov000_020cadb4[t], c);
+    c += e->mUnk_06 << 12;
+    d->mUnk_08 = c;
 }
 
 s32 func_ov000_020b8c74(void *a, s32 b) {
