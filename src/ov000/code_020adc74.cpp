@@ -520,37 +520,45 @@ void func_ov000_020aeef4(void) {
     MIi_CpuClear16(v, (void *) G2_GetBG2ScrPtr(), 0x2000);
 }
 
-// non-matching: `ldr r2, [pc, #332]` before `ldr r3, [pc, #332]`, not r3 before r2; `ldr r6, [r2, r1, lsl #2]` in r6 and `mul r2, r6, r2`, not `ldr ip, [r3, r1, lsl #2]` in ip and `mul r4, ip, r3`; `mov r4, r0` and `mla r7, r1, r0, r5` with r7 as the pointer, not `mov r5, r0` and `mla r4, r1, r0, r4`; 73 words differ
 void Unk020bbbdcA::func_ov000_020aef4c(s32 b) {
     UnkStruct_02039208 v;
     UnkStruct_02039208 w;
-    u8 *h0 = (u8 *) mUnk_a864;
-    Unk020bbbdcG *g = (Unk020bbbdcG *) (h0 + b * 0x30);
-    s32 c = data_ov000_020cad94[b];
-    s32 d = data_ov000_020cad8c[b];
-    s32 e = data_ov000_020cae1c[b];
-    s32 f = data_ov000_020cadb4[b];
+    Unk020bbbdcG *g;
+    s32 d;
+    s32 c;
+    s32 q;
+    s32 e;
+    s32 lo;
     s32 h;
+    s32 t;
     s32 x;
     s32 y;
     u32 k;
     u8 m;
-
+    c = data_ov000_020cad94[b];
+    e = data_ov000_020cae1c[b];
     v.y = c;
     v.y *= -1;
+    d = data_ov000_020cad8c[b];
     v.y -= d;
     v.x = e;
     v.y -= 0x10000;
-    x = -v.y;
+    g = (Unk020bbbdcG *) ((u8 *) mUnk_a864 + b * 0x30);
+    lo = e & 0xffff;
+    q = v.y;
+    x = -q;
+    t = c;
+    t += d;
+    q = b ? q & -0x10000 : q & -0x10000;
+    y = x - t;
     v.x &= -0x10000;
-    v.y &= -0x10000;
-    if (f != 0x1000) {
+    v.y = q;
+    if (data_ov000_020cadb4[b] != 0x1000) {
         v.x += 0x1000;
         v.y -= 0x1000;
     }
-    y = x - (c + d);
-    m = data_ov000_020caca8[b];
     v.z = 0;
+    m = data_ov000_020caca8[b];
     k = 0x1f;
     if (m != 0) {
         v.z = 0x140000;
@@ -559,7 +567,7 @@ void Unk020bbbdcA::func_ov000_020aef4c(s32 b) {
         }
     }
     w.x = ((s16) g->mUnk_04 << 12) - e;
-    w.x += e & 0xffff;
+    w.x += lo;
     h = ((s16) g->mUnk_06 << 12) - c;
     w.y = h;
     w.y = d - w.y;

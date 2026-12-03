@@ -687,6 +687,9 @@ function does not belong here.
 - A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`).
   One statement in each arm changes which locals take the low registers
   (UnkStruct_02179398::func_ov071_02176a20).
+- Two members masked in place, the first stored after the second -> the first in a local that is reassigned by a
+  conditional with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;`. A table value tested
+  after it is read in the `if` itself, not into a local before (Unk020bbbdcA::func_ov000_020aef4c).
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.
