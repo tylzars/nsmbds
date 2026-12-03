@@ -1,4 +1,5 @@
 #include "code_01ff8be0.h"
+#include "code_01ff8720.h"
 #include "code_02059220.h"
 #include "code_02066e98.h"
 
@@ -29,6 +30,16 @@ void func_01ff8e44(Unk01ff8e44 *a) {
     func_01ff8c50(&b, a);
     data_0208feac = 0;
 }
+
+#pragma define_section ITCM_DATA ".text" ".bss" abs32 RWX
+#pragma section ITCM_DATA begin
+
+void (*data_01ff8e24[8])(Unk01ff8720 *a, Unk01ff8768 *b) = {
+    func_01ff8acc, func_01ff87e4, func_01ff8768, func_01ff8720,
+    func_01ff89e4, func_01ff8924, func_01ff88e0, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
+};
+
+#pragma section ITCM_DATA end
 
 void func_01ff8dd8(Unk01ff8c50 *a) {
     u8 b;

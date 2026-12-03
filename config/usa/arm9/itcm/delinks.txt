@@ -207,7 +207,11 @@ libs/itcm/src/code_01ffcedc.c:
 
 // provisional: file name and boundaries
 src/itcm/code_01ffd0b0.cpp:
-    .text       start:0x01ffd0b0 end:0x01ffd5e4
+    .text       start:0x01ffd0b0 end:0x01ffd198
+
+// provisional: file name and boundaries
+src/itcm/code_01ffd198.cpp:
+    .text       start:0x01ffd198 end:0x01ffd5e4
 
 // provisional: file name and boundaries
 libs/itcm/src/asm_01ffd5e4.s:

@@ -56,6 +56,14 @@ from:0x01ff8dcc kind:load to:0x0208545c module:autoload(2)
 from:0x01ff8dd0 kind:load to:0x02085450 module:autoload(2)
 from:0x01ff8dd4 kind:load to:0x02085468 module:autoload(2)
 from:0x01ff8e20 kind:load to:0x02085578 module:autoload(2)
+from:0x01ff8e24 kind:load to:0x01ff8acc module:itcm
+from:0x01ff8e28 kind:load to:0x01ff87e4 module:itcm
+from:0x01ff8e2c kind:load to:0x01ff8768 module:itcm
+from:0x01ff8e30 kind:load to:0x01ff8720 module:itcm
+from:0x01ff8e34 kind:load to:0x01ff89e4 module:itcm
+from:0x01ff8e38 kind:load to:0x01ff8924 module:itcm
+from:0x01ff8e3c kind:load to:0x01ff88e0 module:itcm
+from:0x01ff8e40 kind:load to:0x01ff88bc module:itcm
 from:0x01ff8e6c kind:arm_call to:0x02066e98 module:autoload(2)
 from:0x01ff8e7c kind:arm_call to:0x02066e98 module:autoload(2)
 from:0x01ff8e8c kind:arm_call to:0x02066e98 module:autoload(2)
@@ -113,6 +121,7 @@ from:0x01ffa0b4 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ffa0d0 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ffa0f0 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ffa22c kind:arm_call to:0x01ff8f20 module:itcm
+from:0x01ffa240 kind:load to:0x01ff8e24 module:itcm
 from:0x01ffa2d0 kind:arm_call to:0x01ffa3c8 module:itcm
 from:0x01ffa2d8 kind:arm_call to:0x01ffa358 module:itcm
 from:0x01ffa2dc kind:arm_call to:0x01ffa5c4 module:itcm
@@ -243,7 +252,13 @@ from:0x01ffd18c kind:load to:0x020859a8 module:autoload(3)
 from:0x01ffd190 kind:load to:0x020859b0 module:autoload(3)
 from:0x01ffd194 kind:load to:0x027e0000 module:dtcm
 from:0x01ffd214 kind:arm_call to:0x01ffd524 module:itcm
+from:0x01ffd220 kind:load to:0x01ffd1c0 module:itcm
+from:0x01ffd224 kind:load to:0x01ffd1a8 module:itcm
+from:0x01ffd228 kind:load to:0x01ffd1a0 module:itcm
 from:0x01ffd278 kind:arm_call to:0x01ffd524 module:itcm
+from:0x01ffd284 kind:load to:0x01ffd198 module:itcm
+from:0x01ffd288 kind:load to:0x01ffd1b8 module:itcm
+from:0x01ffd28c kind:load to:0x01ffd1b0 module:itcm
 from:0x01ffd2c8 kind:arm_call to:0x02043920 module:autoload(2)
 from:0x01ffd2d4 kind:arm_call to:0x02043920 module:autoload(2)
 from:0x01ffd2e4 kind:arm_call to:0x02043920 module:autoload(2)

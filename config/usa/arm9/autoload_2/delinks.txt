@@ -1228,7 +1228,19 @@ libs/autoload_2/src/code_0207d1b8.c:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207d50c.s:
-    .text       start:0x0207d50c end:0x0207dea0
+    .text       start:0x0207d50c end:0x0207daac
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_0207daac.s:
+    .text       start:0x0207daac end:0x0207dc54
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_0207dc54.s:
+    .text       start:0x0207dc54 end:0x0207ddfc
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_0207ddfc.s:
+    .text       start:0x0207ddfc end:0x0207dea0
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207dea0.s:
@@ -1236,7 +1248,11 @@ libs/autoload_2/src/asm_0207dea0.s:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/asm_0207df30.s:
-    .text       start:0x0207df30 end:0x0207e528
+    .text       start:0x0207df30 end:0x0207e138
+
+// provisional: file name and boundaries
+libs/autoload_2/src/asm_0207e138.s:
+    .text       start:0x0207e138 end:0x0207e528
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207e528.c:
