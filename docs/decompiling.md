@@ -677,6 +677,16 @@ function does not belong here.
   `v = -0x1000;` then `v -= x >> 4;` in two statements instead of `-0x1000 - (x >> 4)`.
 - A value with a stack slot after those of the compiler's own temporaries is a local used for two separate purposes
   (here also the value before the loop, copied on into another local).
+- Locals compared through casts (`<= (u32) h`), in other registers than their declaration order gives -> give the
+  locals the type of the compare and drop the cast, also when the cast names the local's own type (func_0200b104).
+- A first difference taken as its own value before a later limit is loaded (`sub` before the table load, its `add`
+  after it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (func_0200b104).
+- A small unsigned index used for several tables, coloured before the loads beside it -> a `long` local set from the
+  cast value, `long i = (u8) (a + b * 2);`.
+  A `u8`, `s32` or `u32` index changes the registers (UnkStruct_02179398::func_ov071_02176a20).
+- A sum started in both arms of an `if` and finished differently -> two statements in each arm (`v = a + b; v += c;`).
+  One statement in each arm changes which locals take the low registers
+  (UnkStruct_02179398::func_ov071_02176a20).
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.

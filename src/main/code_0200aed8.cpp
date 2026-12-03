@@ -23,30 +23,35 @@ void func_0200b26c(s32 *a, s32 *b) {
     }
 }
 
-// non-matching: push {r4, r5, r6, r7, lr} and sub sp, sp, #4 at entry, add sp, sp, #4 before each return,
-// and the compares loaded with `ldr r1, [r6, #8]` in other registers,
-// not push {r4, r5, r6, r7, r8, r9, lr} and sub sp, sp, #36 with add sp, sp, #36 before each return; size 0x174 vs 0x168
 BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     u8 k = 0;
     if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
-        UnkStruct_02039208 o(b->mUnk_08 + 0x50000, 0, 0);
-        u32 m = data_02085aa4;
-        s32 l = data_ov000_020cae1c[c];
-        UnkStruct_02039208 u((a->mUnk_04 + b->mUnk_00 - o.x) & m, 0, 0);
-        u32 e = m + 1;
-        u.x -= e;
-        s32 h = data_ov000_020cada4[c] + o.x * 2;
-        if ((u32) (((u32) o.x << 1) + (u.x - l)) <= (u32) h) {
+        u32 l;
+        u32 h;
+        u32 m;
+        s32 p;
+        u32 x;
+        u32 t;
+        p = b->mUnk_08 + 0x50000;
+        UnkStruct_02039208 o(p, 0, 0);
+        x = a->mUnk_04 + b->mUnk_00 - p;
+        l = data_ov000_020cae1c[c];
+        x &= data_02085aa4;
+        m = data_02085aa4 + 1;
+        x -= m;
+        t = (a ? x - l : x - l);
+        h = data_ov000_020cada4[c] + p * 2;
+        if ((u32) (t + p * 2) <= h) {
             k++;
         }
-        u.x &= m;
-        if ((u32) (((u32) o.x << 1) + (u.x - l)) <= (u32) h) {
+        x = x & data_02085aa4;
+        if ((u32) (x - l + (u32) p * 2) <= h) {
             k++;
         }
-        if ((u32) (u.x - (l + e) + ((u32) o.x << 1)) <= (u32) h) {
+        if ((u32) (x - (l + m) + p * 2u) <= h) {
             k++;
         }
-        if ((u32) (u.x - (l - e) + ((u32) o.x << 1)) <= (u32) h) {
+        if ((u32) (x - (l - m) + (s32) ((u64) p << 1)) <= h) {
             k++;
         }
         if (k == 0) {
@@ -61,7 +66,9 @@ BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
     }
     s32 q = a->mUnk_08 + b->mUnk_04;
     UnkStruct_02039208 o2(0, r, 0);
-    UnkStruct_02039208 v(0, -(q + o2.y + data_ov000_020cad94[c]), 0);
+    s32 w = q + o2.y + data_ov000_020cad94[c];
+    w = -w;
+    UnkStruct_02039208 v(0, w, 0);
     return (u32) (v.y + o2.y * 2) > (u32) (data_ov000_020cad8c[c] + o2.y * 2);
 }
 
