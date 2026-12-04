@@ -46,8 +46,8 @@ data_ov099_021864b8 kind:data(any) addr:0x021864b8
 data_ov099_021864c0 kind:data(any) addr:0x021864c0
 data_ov099_021864c8 kind:data(any) addr:0x021864c8
 data_ov099_021864d0 kind:data(any) addr:0x021864d0 ambiguous
-data_ov099_021864e4 kind:data(any) addr:0x021864e4
+data_ov099_021864e4 kind:data(word[67]) addr:0x021864e4
 data_ov099_02186600 kind:bss addr:0x02186600
 data_ov099_02186604 kind:bss(size=0x10) addr:0x02186604
 data_ov099_02186614 kind:bss addr:0x02186614
-data_ov099_02186634 kind:bss addr:0x02186634
+data_ov099_02186634 kind:bss(size=0x20) addr:0x02186634

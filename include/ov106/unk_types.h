@@ -72,20 +72,4 @@ public:
     /* 4d9 */ u8 pad_4d9[3];
 };
 
-extern Unk0218ad74Fn data_ov106_0218ace0;
-extern Unk0218ad74Fn data_ov106_0218ace8;
-extern Unk0218ad74Fn data_ov106_0218acf0;
-extern Unk0218ad74Fn data_ov106_0218acf8;
-extern Unk0218ad74Fn data_ov106_0218ad00;
-extern Unk0218ad74Fn data_ov106_0218ad08;
-extern Unk0218ad74Fn data_ov106_0218ad10;
-extern Unk0218ad74Fn data_ov106_0218ad18;
-extern Unk0218ad74Fn data_ov106_0218ad20;
-extern Unk0218ad74Fn data_ov106_0218ad28;
-extern Unk0218ad74Fn data_ov106_0218ad30;
-extern Unk0218ad74Fn data_ov106_0218ad38;
-extern Unk0218ad74FnA data_ov106_0218ad40;
-extern Unk0218ad74Fn data_ov106_0218ad48;
-extern Unk0218ad74FnA data_ov106_0218ad50;
-extern Unk0218ad74Fn data_ov106_0218ad58;
 

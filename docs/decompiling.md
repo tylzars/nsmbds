@@ -957,6 +957,17 @@ function does not belong here.
 - A file defines its functions in descending address order.
 - A frame whose push leaves the stack 4 bytes off 8 is padded with `sub sp, sp, #4`.
 
+## Data order
+- The 8 byte member-pointer constants of a file are `&Class::func` written at their uses, with the functions in
+  descending address order; the order of the constants then follows from the source.
+- Constants in an order that needs one more 8 byte object before the first definition of the file, although the
+  output has no room for it: the file had an object that nothing reads, which the link drops. Write a `static const`
+  of that size before the first definition (ov096, ov106); tools/data_ranges.py leaves it out of the ranges.
+- A constant that must be made before those of every other function, while its function is the last one in the
+  output: that function is an inline defined above the others (ov070 `func_v46`).
+- A file-scope definition (the entry, a table) takes its place among the constants by where it stands in the file:
+  move it between functions (ov099: the entry first).
+
 ## Placeholders
 - func_<addr>, func_ov<NNN>_<addr>: functions; data_<addr>: data; UnkStruct_<addr>: classes and structs;
   mUnk_<offset>: members; param_N: parameters.

@@ -185,7 +185,16 @@ def analyse(src: str):
     for sym in symbols:
         if sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int) and not sym.name.startswith("$"):
             func_names.setdefault(sym["st_shndx"], []).append(sym.name)
+    # A file-local object nothing references (an unused static, the constant of an inline function never generated)
+    # still takes its place in the compiler's data order, and -dead strips it from the link.
+    local_only = {}
+    for s in symbols:
+        if s["st_info"]["type"] == "STT_OBJECT" and isinstance(s["st_shndx"], int):
+            local_only[s["st_shndx"]] = local_only.get(s["st_shndx"], True) and s["st_info"]["bind"] == "STB_LOCAL"
     for idx in list(data_secs):
+        if idx not in base and local_only.get(idx) and not any(sections[u]["sh_flags"] & 2 for u in users.get(idx, ())):
+            del data_secs[idx]
+            continue
         if idx in base or not users.get(idx):
             continue
         if all(sections[u].name == ".text" and not any(n in syms for n in func_names.get(u, []))

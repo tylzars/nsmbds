@@ -5,6 +5,7 @@
                        (if it changed), redraw progress/<ver>/progress.svg and
                        progress/<ver>/treemap.svg, rewrite the version's
                        README section between its progress markers
+  progress.py update --date T   the same, dated T (a point recorded after the fact)
   progress.py check    exit 1 if the report differs from the version's last recorded
                        point (used by .githooks/pre-push)
 
@@ -370,6 +371,7 @@ def readme_section(rows: list[dict]) -> str:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("cmd", choices=["update", "check"])
+    p.add_argument("--date", help="time of the new point (ISO 8601) instead of now, for a point recorded later")
     a = p.parse_args()
 
     built = configured_version()
@@ -385,7 +387,8 @@ def main() -> None:
         return
 
     if not rows or not same(rows[-1], cur):
-        rows.append({"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), **cur})
+        when = datetime.fromisoformat(a.date).astimezone(timezone.utc) if a.date else datetime.now(timezone.utc)
+        rows.append({"date": when.isoformat(timespec="seconds"), **cur})
         HISTORY.parent.mkdir(parents=True, exist_ok=True)
         with HISTORY.open("w", newline="") as f:
             wr = csv.DictWriter(f, FIELDS)

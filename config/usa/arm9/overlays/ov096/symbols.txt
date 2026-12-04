@@ -93,7 +93,7 @@ data_ov096_021881f0 kind:data(any) addr:0x021881f0
 data_ov096_021881f8 kind:data(any) addr:0x021881f8
 data_ov096_02188200 kind:data(any) addr:0x02188200
 data_ov096_02188208 kind:data(any) addr:0x02188208 ambiguous
-data_ov096_0218821c kind:data(any) addr:0x0218821c
+data_ov096_0218821c kind:data(word[67]) addr:0x0218821c
 data_ov096_02188340 kind:bss addr:0x02188340
 data_ov096_02188344 kind:bss addr:0x02188344
 data_ov096_02188348 kind:bss addr:0x02188348
