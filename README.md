@@ -16,7 +16,7 @@ See CONTRIBUTING.md.
 | Measure | Progress |
 |---|---|
 | Matched code | 99.73% (2,887,002 / 2,894,712 bytes) |
-| Linked code (complete units) | 1.58% (45,664 bytes) |
+| Linked code (complete units) | 1.57% (45,548 bytes) |
 | Overall accuracy (fuzzy) | 99.73% |
 | Matched functions | 15,682 / 15,682 |
 
