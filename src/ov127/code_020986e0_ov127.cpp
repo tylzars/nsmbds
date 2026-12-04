@@ -732,6 +732,6 @@ UnkStruct_02099be0::UnkStruct_02099be0() {
     data_ov127_020b6f50 = this;
     mUnk_7c = 0;
     Unk0201f3a4B *p = data_0208fb98[mUnk_0c];
-    mUnk_74 = *(s32 *) ((u8 *) p + 0xc);
+    mUnk_74 = p->mUnk_0c;
     mUnk_78 = (s32) p->mUnk_08;
 }

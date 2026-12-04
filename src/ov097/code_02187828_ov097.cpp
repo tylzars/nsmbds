@@ -148,7 +148,7 @@ BOOL UnkStruct_02188aac::func_ov097_02187ef4(s32 a) {
         s32 v5 = func_ov097_021881fc(&v2, &v3, &v4);
         if (v5 != 0 && mUnk_5a1 == 0) {
             s32 v6 = mUnk_9c.mUnk_08;
-            s32 v7 = *(s32 *) ((u8 *) &mUnk_4a8 + 0x18) * data_02080304[((u16) v6 >> 4) * 2 + 1];
+            s32 v7 = mUnk_4a8.mUnk_18 * data_02080304[((u16) v6 >> 4) * 2 + 1];
             if (v6 < 0) {
                 s32 v8 = v7 >> 14;
                 if (v8 < 0) {

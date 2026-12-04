@@ -281,7 +281,7 @@ s32 func_0205fde4(u32 a, u32 b, void *c, s32 d, void **e) {
     if (k == 0) {
         return 2;
     }
-    rc = func_0205fc38(*(u16 *) ((u8 *) k + 4), b, c, d, 0);
+    rc = func_0205fc38(k->mUnk_04, b, c, d, 0);
     if (rc != 0) {
         return rc;
     }

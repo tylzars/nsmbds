@@ -19,6 +19,7 @@ typedef struct Unk0205f7fcJ {
 
 typedef struct Unk0205f7fcK {
     /* 00 */ u32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
 } Unk0205f7fcK;
 
 typedef struct Unk0205f7fcL {

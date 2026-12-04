@@ -3581,7 +3581,7 @@ void UnkStruct_0212fae0::func_ov013_0212fb14(UnkStruct_02019948 *a) {
     }
     UnkStruct_02039208 *q = &mUnk_14;
     UnkStruct_02039208 v(*q);
-    UnkStruct_020391f8 r(*(UnkStruct_020391f8 *) ((u8 *) this + 4));
+    UnkStruct_020391f8 r(mUnk_04);
     UnkStruct_02039208 s;
     s.x = 0x1000;
     s.y = 0x1000;

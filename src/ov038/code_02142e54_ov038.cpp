@@ -83,7 +83,7 @@ s32 UnkStruct_021434a4::func_ov038_021430a4(UnkStruct_020986e0 *a) {
     p->mUnk_384.mUnk_08 = 0;
     p->mUnk_378.mUnk_04 = 0x30;
     p->mUnk_378.mUnk_08 = 0x30;
-    return *(s32 *) ((u8 *) p + 4);
+    return p->mUnk_04;
 }
 
 void UnkStruct_021434a4::func_ov038_02143190() {
