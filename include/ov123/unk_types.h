@@ -31,12 +31,12 @@ extern Unk0218f564Fn data_ov123_0218f810;
 extern Unk0218f564Fn data_ov123_0218f818;
 extern Unk0218f564Fn data_ov123_0218f820;
 
-extern u32 data_ov123_0218f110[];
-extern u8 data_ov123_0218f128[];
-extern u8 data_ov123_0218f12c[];
-extern u8 data_ov123_0218f130[];
-extern u8 data_ov123_0218f134[];
-extern u8 data_ov123_0218f13c[];
+extern const u32 data_ov123_0218f110[6];
+extern const u8 data_ov123_0218f128[4];
+extern const u8 data_ov123_0218f12c[4];
+extern const u8 data_ov123_0218f130[4];
+extern const u8 data_ov123_0218f134[8];
+extern const u8 data_ov123_0218f13c[8];
 extern Unk0200bed4A *data_ov054_0216fad8[];
 
 class UnkStruct_ov123_0218c7c0 : public UnkStruct_020cee34 {

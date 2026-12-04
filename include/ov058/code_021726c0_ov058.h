@@ -12,4 +12,4 @@
 #include "autoload_2/code_0204d23c.h"
 
 BOOL func_ov058_02172b18(void);
-UnkStruct_02173694 *func_ov058_02173184(void);
+UnkStruct_0201325c *func_ov058_02173184(void);

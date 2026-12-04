@@ -82,19 +82,22 @@ public:
     /* 3f4 */ u8 pad_3f4[0x4];
 };
 
-extern s32 data_ov121_0218defc[];
-extern s16 data_ov121_0218deec[][2];
-extern s16 data_ov121_0218def8[];
-extern s32 data_ov121_0218df6c[];
-extern s16 data_ov121_0218df5c[][2];
-extern s16 data_ov121_0218df68[];
-extern Unk020abcfcB data_ov121_0218debc;
-extern Unk020abcfcB data_ov121_0218decc;
-extern Unk020abcfcB data_ov121_0218dedc;
-extern Unk020abcfcB data_ov121_0218df2c;
-extern Unk020abcfcB data_ov121_0218df3c;
-extern Unk020abcfcB data_ov121_0218df4c;
-extern Unk020a47a0 data_ov121_0218df10;
-extern Unk020a47a0 data_ov121_0218df80;
+extern const s32 data_ov121_0218defc[5];
+extern const s16 data_ov121_0218deec[4][2];
+extern const s16 data_ov121_0218def8[2];
+extern const s32 data_ov121_0218df6c[5];
+extern const s16 data_ov121_0218df5c[4][2];
+extern const s16 data_ov121_0218df68[2];
+extern const Unk020abcfcB data_ov121_0218debc;
+extern const Unk020abcfcB data_ov121_0218decc;
+extern const Unk020abcfcB data_ov121_0218dedc;
+extern const Unk020abcfcB data_ov121_0218df2c;
+extern const Unk020abcfcB data_ov121_0218df3c;
+extern const Unk020abcfcB data_ov121_0218df4c;
+extern const Unk020a47a0 data_ov121_0218df10;
+extern const Unk020a47a0 data_ov121_0218df80;
 extern Unk0218dfbcFn data_ov121_0218dfa0;
 extern Unk0218e0e4Fn data_ov121_0218e0c8;
+
+BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

@@ -1,6 +1,7 @@
 #include "ov107/code_021899e0_ov107.h"
 #include "main/code_020a0edc.h"
 #include "ov107/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -314,9 +315,11 @@ void UnkStruct_0218a710::func_v70(UnkStruct_02039208 *a, s32 b) {
     mUnk_3f4.func_ov054_0216159c(a, b);
 }
 
-UnkStruct_0218a710 *func_ov107_0218a710() {
+UnkStruct_0201325c *func_ov107_0218a710() {
     return new UnkStruct_0218a710();
 }
+
+Unk0204c9a4W data_ov107_0218a870 = {{func_ov107_0218a710, 0xc4, 0xf2}, func_ov107_02189c08};
 
 Unk021899e0Fn data_ov107_0218a9a0[2] = {&UnkStruct_0218a710::func_ov107_02189fe4,
                                         &UnkStruct_0218a710::func_ov107_02189d84};

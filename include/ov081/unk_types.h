@@ -93,15 +93,15 @@ public:
     /* 596 */ u8 pad_596[2];
 };
 
-extern Unk020a47a0 data_ov081_0217b650;
-extern Unk020a47a0 data_ov081_0217b698;
-extern Unk020abcfcB data_ov081_0217b638;
-extern Unk020abcfcB data_ov081_0217b68c;
-extern Vec3 data_ov081_0217b644;
-extern Vec3 data_ov081_0217b674;
-extern Vec3 data_ov081_0217b680;
-extern s16 data_ov081_0217b66c[];
-extern s16 data_ov081_0217b670[];
+extern const Unk020a47a0 data_ov081_0217b650;
+extern const Unk020a47a0 data_ov081_0217b698;
+extern const s32 data_ov081_0217b638[3];
+extern const s32 data_ov081_0217b68c[3];
+extern const Vec3 data_ov081_0217b644;
+extern const Vec3 data_ov081_0217b674;
+extern const Vec3 data_ov081_0217b680;
+extern const s16 data_ov081_0217b66c[2];
+extern const s16 data_ov081_0217b670[2];
 extern Unk0217b728Fn data_ov081_0217b6c0;
 extern Unk0217b728Fn data_ov081_0217b6c8;
 extern Unk0217b728Fn data_ov081_0217b6d0;

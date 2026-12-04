@@ -5,4 +5,4 @@
 #include "main/code_02009560.h"
 
 BOOL func_ov050_0214822c(void);
-UnkStruct_021483c4 *func_ov050_02148260(void);
+UnkStruct_0201325c *func_ov050_02148260(void);

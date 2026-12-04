@@ -6,11 +6,25 @@
     .bss        start:0x02132500 end:0x02132560 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov012/code_0212f900.cpp:
-    .text       start:0x0212f900 end:0x02130e10
+src/ov012/code_0212f900_ov012.cpp:
+    .text       start:0x0212f900 end:0x0213093c
     .init       start:0x02131fa8 end:0x02132038
 
 // provisional: file name and boundaries
-src/ov012/code_02130e10.cpp:
-    .text       start:0x02130e10 end:0x02131ea0
+src/ov012/code_0213093c_ov012.cpp:
+    .text       start:0x0213093c end:0x02130f24
     .init       start:0x02132038 end:0x0213205c
+    .rodata     start:0x02131f2c end:0x02131f98
+    .ctor       start:0x02132060 end:0x02132064
+    .data       start:0x021321e4 end:0x02132314
+    .bss        start:0x02132520 end:0x02132528
+
+// provisional: file name and boundaries
+src/ov012/code_02130f24_ov012.cpp:
+    .text       start:0x02130f24 end:0x02131944
+
+// provisional: file name and boundaries
+src/ov012/code_02131944_ov012.cpp:
+    .text       start:0x02131944 end:0x02131ea0
+    .data       start:0x02132484 end:0x021324f8
+    .bss        start:0x02132548 end:0x0213254c

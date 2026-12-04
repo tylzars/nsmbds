@@ -12,6 +12,6 @@ BOOL func_ov050_0214822c() {
     return 1;
 }
 
-UnkStruct_021483c4 *func_ov050_02148260() {
+UnkStruct_0201325c *func_ov050_02148260() {
     return new UnkStruct_021483c4();
 }

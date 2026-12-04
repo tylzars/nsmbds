@@ -87,18 +87,18 @@ extern Unk021320d0Fn data_ov012_02132510;
 extern Unk021320d0Fn data_ov012_02132518;
 extern Unk02132200Fn data_ov012_02132520;
 
-extern Unk020a47a0 data_ov012_02131eb8;
-extern Unk020a47a0 data_ov012_02131ed4;
-extern Unk020a47a0 data_ov012_02131ef0;
+extern const Unk020a47a0 data_ov012_02131eb8;
+extern const Unk020a47a0 data_ov012_02131ed4;
+extern const Unk020a47a0 data_ov012_02131ef0;
 extern Unk020ab18cA data_ov012_021320ac;
-extern s32 data_ov012_02131ea0[];
-extern u16 data_ov012_02131ea8[];
-extern s32 data_ov012_02131f0c[];
-extern s32 data_ov012_02131f2c[];
-extern s16 data_ov012_02131f38[];
-extern s32 data_ov012_02131f48[];
-extern s32 data_ov012_02131f58[];
-extern s32 data_ov012_02131f74[];
+extern const s32 data_ov012_02131ea0[2];
+extern const u16 data_ov012_02131ea8[8];
+extern const s32 data_ov012_02131f0c[8];
+extern const s32 data_ov012_02131f2c[3];
+extern const s16 data_ov012_02131f38[8];
+extern const s32 data_ov012_02131f48[4];
+extern const s32 data_ov012_02131f58[7];
+extern const s32 data_ov012_02131f74[9];
 extern Unk0200bed4A *data_ov054_0216fd50[];
 
 void func_ov000_020a04c0(void *a, void *b, s32 c);
@@ -113,7 +113,7 @@ void func_020068f0(u32 a);
 void func_ov012_0213085c(void);
 void func_ov012_02130860(void);
 BOOL func_ov012_02130864(void);
-UnkStruct_021320d0 *func_ov012_021308cc(void);
+UnkStruct_0201325c *func_ov012_021308cc(void);
 
 #include "ov012/code_02130e10.h"
 #include "main/code_020119e8.h"

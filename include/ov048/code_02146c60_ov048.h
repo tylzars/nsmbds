@@ -8,4 +8,4 @@
 #include "main/code_02003bf8.h"
 
 BOOL func_ov048_02147550(void);
-UnkStruct_021487fc *func_ov048_02147584(void);
+UnkStruct_0201325c *func_ov048_02147584(void);

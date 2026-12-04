@@ -2,10 +2,11 @@
 #include "ov000/code_020986e0.h"
 #include "autoload_2/code_0204d23c.h"
 #include "ov121/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0218e204 *func_ov121_0218de90(void) {
+UnkStruct_0201325c *func_ov121_0218de90(void) {
     return new UnkStruct_0218e204;
 }
 
@@ -38,3 +39,5 @@ s32 UnkStruct_0218e204::func_v3() {
 }
 
 UnkStruct_0218e204::~UnkStruct_0218e204() {}
+
+Unk0204c9a4W data_ov121_0218e1f0 = {{func_ov121_0218de90, 0x68, 0xe1}, 0};

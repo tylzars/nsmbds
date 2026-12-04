@@ -115,16 +115,16 @@ public:
 };
 
 BOOL func_ov035_0214397c(void);
-UnkStruct_02143c2c *func_ov035_021439bc(void);
+UnkStruct_0201325c *func_ov035_021439bc(void);
 BOOL func_ov035_021424c4(void);
-UnkStruct_02143b04 *func_ov035_02143094(void);
+UnkStruct_0201325c *func_ov035_02143094(void);
 
-extern s32 data_ov035_02143a00[];
-extern s32 data_ov035_02143a08[];
-extern s32 data_ov035_02143a10[];
-extern Unk020a47a0 data_ov035_02143a1c;
-extern s32 data_ov035_02143a38[];
-extern Unk020a47a0 data_ov035_02143a48;
+extern const s32 data_ov035_02143a00[];
+extern const s32 data_ov035_02143a08[];
+extern const s32 data_ov035_02143a10[];
+extern const Unk020a47a0 data_ov035_02143a1c;
+extern const Unk020abcfcB data_ov035_02143a38;
+extern const Unk020a47a0 data_ov035_02143a48;
 extern Unk02143c2cFn data_ov035_02143c10;
 extern Unk02143b04Fn data_ov035_02143a80;
 extern Unk02143b04Fn data_ov035_02143a88;

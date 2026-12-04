@@ -7,3 +7,5 @@
 // provisional: file name and boundaries
 src/ov049/code_02146c60_ov049.cpp:
     .text       start:0x02146c60 end:0x02147f5c
+    .rodata     start:0x02147f5c end:0x02147f78
+    .data       start:0x02147ff0 end:0x02148110

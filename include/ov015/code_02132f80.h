@@ -10,11 +10,3 @@ struct Unk02132f80A {
     /* 0c */ Unk02132f80A *mUnk_0c;
 };
 
-extern Unk0213473cFn data_ov015_02134660;
-extern Unk0213473cFn data_ov015_02134668;
-extern Unk0213473cFn data_ov015_02134670;
-extern Unk0213473cFn data_ov015_02134678;
-extern Unk0213473cFn data_ov015_02134680;
-extern Unk0213473cFn data_ov015_02134688;
-extern Unk0213473cFn data_ov015_02134690;
-extern Unk0213473cFn data_ov015_02134698;

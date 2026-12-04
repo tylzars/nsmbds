@@ -9,12 +9,12 @@
 #include "main/code_02018b1c.h"
 #include "main/code_020030d8.h"
 
-extern s32 data_ov060_0217348c[2];
-extern s32 data_ov060_02173494[2];
-extern s32 data_ov060_0217349c[2];
-extern s32 data_ov060_021734a4[4];
-extern s32 data_ov060_021734b4[5];
-extern s32 data_ov060_021734c8[5];
+extern const s32 data_ov060_0217348c[2];
+extern const s32 data_ov060_02173494[2];
+extern const s32 data_ov060_0217349c[2];
+extern const s32 data_ov060_021734a4[4];
+extern const s32 data_ov060_021734b4[5];
+extern const s32 data_ov060_021734c8[5];
 
 struct Unk021734f4A {
     /* 000 */ u8 pad_000[0x11c];

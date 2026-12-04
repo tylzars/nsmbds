@@ -262,6 +262,13 @@ BOOL UnkStruct_0217b93c::func_ov082_0217a458(Unk0217b93cFn a, s32 b) {
     return TRUE;
 }
 
-UnkStruct_0217b93c *func_ov082_0217a53c(void) {
+UnkStruct_0201325c *func_ov082_0217a53c(void) {
     return new UnkStruct_0217b93c;
 }
+
+Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, func_ov082_02179f58};
+const Unk020abcfcB data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
+const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
+const Unk020abcfcB data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
+const Unk020a47a0 data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
+                                         10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};

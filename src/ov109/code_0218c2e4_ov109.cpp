@@ -90,6 +90,6 @@ UnkStruct_0218c4d0::UnkStruct_0218c4d0() {
     }
 }
 
-UnkStruct_0218ba40 *func_ov109_0218c558(void) {
+UnkStruct_0201325c *func_ov109_0218c558(void) {
     return new UnkStruct_0218ba40;
 }

@@ -85,14 +85,14 @@ public:
     /* 403 */ s8 mUnk_403;
 };
 
-extern s16 data_ov038_021432cc[];
-extern s32 data_ov038_021432d0[];
-extern s32 data_ov038_021432d8[];
-extern s32 data_ov038_021432e0[];
-extern s16 data_ov038_021432e8[];
-extern s16 data_ov038_021432f8[];
-extern s16 data_ov038_02143308[];
-extern Unk020a47a0 data_ov038_02143318;
+extern const s16 data_ov038_021432cc[];
+extern const s32 data_ov038_021432d0[];
+extern const s32 data_ov038_021432d8[];
+extern const s32 data_ov038_021432e0[];
+extern const s16 data_ov038_021432e8[];
+extern const s16 data_ov038_021432f8[];
+extern const s16 data_ov038_02143308[];
+extern const Unk020a47a0 data_ov038_02143318;
 
 extern Unk0214337cFn data_ov038_02143340;
 extern Unk0214337cFn data_ov038_02143348;

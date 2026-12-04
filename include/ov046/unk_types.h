@@ -20,6 +20,7 @@ public:
     UnkStruct_ov046_02146c60() {
     }
     virtual ~UnkStruct_ov046_02146c60();
+    virtual BOOL func_v0();
     virtual s32 func_v3();
     virtual s32 func_v15();
     virtual BOOL func_v20();
@@ -32,7 +33,6 @@ public:
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     virtual void func_v67();
     virtual void func_v68();
-    BOOL func_ov046_02146e94();
     BOOL func_ov046_021470c8();
     BOOL func_ov046_021471dc();
     BOOL func_ov046_02147278();
@@ -95,11 +95,11 @@ extern Unk02146c60Fn data_ov046_02148690;
 extern Unk02146c60Fn data_ov046_02148698;
 extern Unk02146c60Fn data_ov046_021486a0;
 
-extern s16 data_ov046_021483f4[2];
-extern s16 data_ov046_021483f8[2];
-extern s32 data_ov046_021483fc[2];
-extern s32 data_ov046_02148404[2];
-extern s32 data_ov046_0214840c[2];
-extern s32 data_ov046_02148414[2];
-extern Unk020a47a0 data_ov046_0214841c;
-extern Unk020a47a0 data_ov046_02148438;
+extern const s16 data_ov046_021483f4[2];
+extern const s16 data_ov046_021483f8[2];
+extern const s32 data_ov046_021483fc[2];
+extern const s32 data_ov046_02148404[2];
+extern const s32 data_ov046_0214840c[2];
+extern const s32 data_ov046_02148414[2];
+extern const Unk020a47a0 data_ov046_0214841c;
+extern const Unk020a47a0 data_ov046_02148438;

@@ -14,16 +14,11 @@ typedef BOOL (UnkStruct_021487fc::*Unk021487fcFn)(s32);
 typedef BOOL (UnkStruct_02148934::*Unk02148934Fn)(s32);
 typedef BOOL (UnkStruct_02148a5c::*Unk02148a5cFn)();
 
-extern u16 data_ov048_021486f8[];
-extern u16 data_ov048_02148700[];
-extern u16 data_ov048_02148720[];
-extern s32 data_ov048_02148740[];
-extern Unk02148a5cFn data_ov048_02148a40;
-extern Unk020a47a0 data_ov048_02148704;
-extern Unk021487fcFn data_ov048_021487e0;
-extern Unk02148934Fn data_ov048_02148908;
-extern Unk02148934Fn data_ov048_02148910;
-extern Unk02148934Fn data_ov048_02148918;
+extern const u16 data_ov048_021486f8[4];
+extern const u16 data_ov048_02148700[2];
+extern const u16 data_ov048_02148720[16];
+extern const s32 data_ov048_02148740[25];
+extern const Unk020a47a0 data_ov048_02148704;
 extern Unk02148a5cFn data_ov048_02148b80;
 extern Unk0200bed4A *data_ov054_0216fd78[];
 

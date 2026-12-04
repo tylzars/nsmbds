@@ -115,19 +115,19 @@ public:
     /* 17c5 */ u8 pad_17c5[3];
 };
 
-extern const s16 data_ov033_021444f8[];
-extern const s16 data_ov033_021444fc[];
+extern const s16 data_ov033_021444f8[2];
+extern const s16 data_ov033_021444fc[2];
 extern const s16 data_ov033_02144500[2][2];
-extern const s32 data_ov033_02144508[];
-extern u32 data_ov033_02144510[];
-extern Unk020abcfcB data_ov033_0214451c;
+extern const s32 data_ov033_02144508[2];
+extern const u32 data_ov033_02144510[3];
+extern const Unk020abcfcB data_ov033_0214451c;
 extern const u32 data_ov033_0214452c[5];
 extern const u32 data_ov033_02144540[5];
 extern const u32 data_ov033_02144554[5];
 extern const s32 data_ov033_02144568[2][3];
-extern Unk020a47a0 data_ov033_02144580;
+extern const Unk020a47a0 data_ov033_02144580;
 extern const s32 data_ov033_0214459c[2][5];
-extern Unk021445c4 data_ov033_021445c4[];
+extern const Unk021445c4 data_ov033_021445c4[5];
 extern Unk021446e4Fn data_ov033_02144620;
 extern Unk021446e4Fn data_ov033_02144628;
 extern Unk021446e4Fn data_ov033_02144630;

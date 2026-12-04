@@ -206,8 +206,8 @@ extern Unk0217fbb4FnB data_ov089_0217fb88;
 extern Unk0217fbb4FnA data_ov089_0217fb90;
 extern Unk0217fbb4FnB data_ov089_0217fb98;
 extern Unk020ab18cA data_ov089_0217fcfc;
-extern s16 data_ov089_0217f938[];
-extern Unk020a47a0 data_ov089_0217f93c;
+extern const s16 data_ov089_0217f938[2];
+extern const Unk020a47a0 data_ov089_0217f93c;
 extern Unk0217fd20Fn data_ov089_0217fcc0;
 extern Unk0217fd20Fn data_ov089_0217fcc8;
 extern Unk0217fd20Fn data_ov089_0217fcd0;
@@ -222,3 +222,5 @@ extern Unk0217fd20Fn data_ov089_0217fe60;
 extern Unk0217fd20Fn data_ov089_0217fe68;
 
 void func_ov089_0217f030(NNSG3dRS *a);
+
+void func_ov089_0217f738(UnkStruct_0217fd20 *a, UnkStruct_021284e8 *b);

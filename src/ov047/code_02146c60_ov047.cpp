@@ -1,8 +1,18 @@
 #include "ov047/code_02146c60_ov047.h"
 #include "ov047/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "ov047/code_02148114_ov047.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+const s16 data_ov047_02148260[2] = {0x4000, -0x4000};
+const s32 data_ov047_0214829c[4] = {0x1b, 0x1a, 0x1a, 0x1a};
+const s32 data_ov047_021482ac[4] = {0xa00, 0x1000, 0x1200, 0x1800};
+const Unk0201bc50A data_ov047_021482bc[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
+                                             {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
+
+Unk0204c9a4W data_ov047_02148284 = {{func_ov047_02148114, 0x4f, 0x5e}, func_ov047_02147454};
 
 UnkStruct_021482f4::~UnkStruct_021482f4() {}
 
@@ -364,8 +374,7 @@ s32 UnkStruct_021482f4::func_v0() {
     mUnk_5c.y = mUnk_6e8.y;
     mUnk_5c.z = mUnk_6e8.z;
     mUnk_718 = mUnk_5c.y - 0x8000;
-    mUnk_4b8[0].func_0201bc50(this, &data_ov047_021482bc[mUnk_2bd],
-                              (UnkStruct_020030d8 *) &mUnk_ec);
+    mUnk_4b8[0].func_0201bc50(this, (Unk0201bc50A *) &data_ov047_021482bc[mUnk_2bd], (UnkStruct_020030d8 *) &mUnk_ec);
     mUnk_4b8[1].func_0201bd60(this, 0, 0, 0, 0, 0, 0, 0, 0);
     for (i = 0; i < 2; i++) {
         mUnk_598[i].func_0201b918(this, 0, 0, 0, 0);
@@ -405,3 +414,7 @@ Unk021482f4Fn data_ov047_02148400[4] = {
     &UnkStruct_021482f4::func_ov047_02147488,
     &UnkStruct_021482f4::func_ov047_02147840,
 };
+
+UnkStruct_0201325c *func_ov047_02148114(void) {
+    return new UnkStruct_021482f4();
+}

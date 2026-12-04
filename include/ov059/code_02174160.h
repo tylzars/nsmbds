@@ -9,4 +9,4 @@
 #include "code_0204430c.h"
 
 BOOL func_ov059_02174670(void);
-UnkStruct_021749a4 *func_ov059_02174694(void);
+UnkStruct_0201325c *func_ov059_02174694(void);

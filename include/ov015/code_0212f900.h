@@ -68,7 +68,7 @@ public:
     void func_ov015_0213388c(s32 a);
     void func_ov015_02133a98(s32 a);
     void func_ov015_02134200(s32 a);
-    BOOL func_ov015_02134380();
+    static BOOL func_ov015_02134380();
 
     /* 3f4 */ UnkStruct_02018fb8 mUnk_3f4;
     /* 4b8 */ UnkStruct_020030e8 mUnk_4b8;
@@ -139,12 +139,8 @@ public:
 
 void func_ov015_0212ff90(NNSG3dRS *a);
 
-extern Unk0213473cFn data_ov015_02134560;
-extern Unk0213473cFn data_ov015_02134580;
-extern Unk0213473cFn data_ov015_02134640;
-extern Unk0213473cFn data_ov015_02134648;
-extern Unk020a47a0 data_ov015_02134534;
-extern Vec3 data_ov015_02134500;
+extern const Unk020a47a0 data_ov015_02134534;
+extern const Vec3 data_ov015_02134500;
 extern u32 data_ov000_020ca8c0;
 extern s8 data_ov000_020ca298;
 void func_0202004c(Unk0202004c *a);

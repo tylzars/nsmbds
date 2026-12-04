@@ -23,13 +23,14 @@
 extern const u32 data_ov119_0218e110[5];
 extern const s32 data_ov119_0218e124[5];
 extern const s32 data_ov119_0218e138[5];
-extern const u8 data_ov119_0218e0e0[];
-extern const s8 data_ov119_0218e0e4[];
-extern const s16 data_ov119_0218e0e8[];
-extern const s16 data_ov119_0218e0f0[];
-extern const s16 data_ov119_0218e0f8[];
-extern const s32 data_ov119_0218e100[];
-extern Unk020a47a0 data_ov119_0218e14c;
+extern const u8 data_ov119_0218e0e0[4];
+extern const s8 data_ov119_0218e0e4[4];
+extern const s16 data_ov119_0218e0e8[4];
+extern const s16 data_ov119_0218e0f0[4];
+extern const s16 data_ov119_0218e0f8[4];
+extern const s32 data_ov119_0218e100[4];
+extern const Unk020a47a0 data_ov119_0218e14c;
+BOOL func_ov119_0218ca48(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 
 class UnkStruct_0218e194 : public UnkStruct_020986e0 {
 public:

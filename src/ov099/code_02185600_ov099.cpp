@@ -10,6 +10,7 @@
 #include "registers.h"
 #include "ov099/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 UnkStruct_02186384::~UnkStruct_02186384() {}
 
@@ -187,6 +188,8 @@ s32 UnkStruct_02186384::func_v0() {
     return 1;
 }
 
-UnkStruct_02186384 *func_ov099_02185db4() {
+UnkStruct_0201325c *func_ov099_02185db4() {
     return new UnkStruct_02186384();
 }
+
+Unk0204c9a4W data_ov099_02186370 = {{func_ov099_02185db4, 0xe9, 0xc4}, func_ov099_021856e8};

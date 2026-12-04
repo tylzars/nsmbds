@@ -82,11 +82,11 @@ static inline BOOL func_ov026_0213c1d4_inline(Unk0213d88cFn *a, Unk0213d88cFn b)
 void func_ov026_0213c030(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL func_ov026_0213ca30(void);
 
-extern s16 data_ov026_0213d780[];
-extern s16 data_ov026_0213d784[];
-extern s32 data_ov026_0213d788[];
-extern s32 data_ov026_0213d794[];
-extern Unk020a47a0 data_ov026_0213d7a0;
+extern const s16 data_ov026_0213d780[2];
+extern const s16 data_ov026_0213d784[2];
+extern const s32 data_ov026_0213d788[3];
+extern const s32 data_ov026_0213d794[3];
+extern const Unk020a47a0 data_ov026_0213d7a0;
 extern Unk0213d88cFn data_ov026_0213d7c0;
 extern Unk0213d88cFn data_ov026_0213d7c8;
 extern Unk0213d88cFn data_ov026_0213d7d0;

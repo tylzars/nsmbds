@@ -10,6 +10,7 @@
 #include "autoload_2/code_02043380.h"
 #include "ov078/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 UnkStruct_021799c0::~UnkStruct_021799c0() {}
 
@@ -320,7 +321,7 @@ BOOL UnkStruct_021799c0::func_ov078_0217a430() {
         }
         func_ov000_020a0a70();
         if (mUnk_5bc != 0) {
-            if (func_ov000_020993ec(data_ov078_0217b1fc, data_ov078_0217b1f8) != 0) {
+            if (func_ov000_020993ec((s16 *) data_ov078_0217b1fc, (s16 *) data_ov078_0217b1f8) != 0) {
                 mUnk_5bc = 0;
             }
             s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, mUnk_594);
@@ -490,9 +491,29 @@ BOOL func_ov078_0217a9d8() {
     return TRUE;
 }
 
-UnkStruct_021799c0 *func_ov078_0217aa0c() {
+UnkStruct_0201325c *func_ov078_0217aa0c() {
     return new UnkStruct_021799c0;
 }
 
 Unk021799c0Fn data_ov078_0217b5e0 = &UnkStruct_021799c0::func_ov078_0217a430;
 Unk021799c0Fn data_ov078_0217b5e8 = &UnkStruct_021799c0::func_ov078_02179f74;
+
+Unk0204c9a4W data_ov078_0217b390 = {{func_ov078_0217aa0c, 0x4a, 0x56}, func_ov078_0217a9d8};
+const s16 data_ov078_0217b1fc[2] = {0x4000, -0x4000};
+const s16 data_ov078_0217b1f8[2] = {0x200, -0x200};
+const s32 data_ov078_0217b218[2] = {0x3000, -0x3000};
+const s32 data_ov078_0217b250[2] = {0x2800, -0x1000};
+const s32 data_ov078_0217b248[2] = {0xc00, -0xc00};
+const s32 data_ov078_0217b240[2] = {0x2000, -0x2000};
+const s32 data_ov078_0217b238[2] = {0x800, -0x800};
+const s32 data_ov078_0217b230[2] = {0x1c00, -0x1c00};
+const s32 data_ov078_0217b228[2] = {0x1800, -0x2000};
+const s32 data_ov078_0217b260[2] = {0x80, 0x80};
+const s32 data_ov078_0217b210[2] = {0x80, 0x80};
+const s32 data_ov078_0217b258[2] = {0x800, -0x800};
+const s16 data_ov078_0217b208[4] = {0x600, 0x400, 0x400, 0};
+const s16 data_ov078_0217b200[4] = {0x80, 0x100, 0x100, 0};
+const s32 data_ov078_0217b220[2] = {0x3000, -0x3000};
+const s32 data_ov078_0217b268[4] = {0x1000, -0x1000, 0x20, 0x20000};
+const Unk020a47a0 data_ov078_0217b278 = {0, 0x8000, 0x1c000, 0xa000, 4, 0, 0x83, 6, 0, func_ov000_02098c78};
+const Unk020a47a0 data_ov078_0217b294 = {0, 0x4000, 0x12000, 0x5000, 4, 0, 0x83, 6, 0, func_ov000_02098c78};

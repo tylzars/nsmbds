@@ -25,16 +25,16 @@ public:
 
 typedef BOOL (UnkStruct_0218f17c::*Unk0218f17cFn)(s32);
 
-extern s32 data_ov116_0218ef14[];
-extern s32 data_ov116_0218ef1c[];
-extern s32 data_ov116_0218ef24[];
-extern s32 data_ov116_0218ef2c[];
-extern s32 data_ov116_0218ef34[];
-extern s32 data_ov116_0218ef40[];
-extern s32 data_ov116_0218ef54[];
-extern s32 data_ov116_0218ef70[];
-extern Unk020abcfcB data_ov116_0218ef8c;
-extern Unk020a47a0 data_ov116_0218ef98;
+extern const s32 data_ov116_0218ef14[2];
+extern const s32 data_ov116_0218ef1c[2];
+extern const s32 data_ov116_0218ef24[2];
+extern const s32 data_ov116_0218ef2c[2];
+extern const s32 data_ov116_0218ef34[3];
+extern const s32 data_ov116_0218ef40[5];
+extern const s32 data_ov116_0218ef54[7];
+extern const s32 data_ov116_0218ef70[7];
+extern const s32 data_ov116_0218ef8c[3];
+extern const Unk020a47a0 data_ov116_0218ef98;
 extern Unk0218f17cFn data_ov116_0218f0e0;
 extern Unk0218f17cFn data_ov116_0218f0e8;
 extern Unk0218f17cFn data_ov116_0218f0f0;

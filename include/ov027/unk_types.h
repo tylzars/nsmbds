@@ -48,9 +48,9 @@ public:
     /* 551 */ u8 pad_551[3];
 };
 
-extern s32 data_ov027_0213cc84[];
-extern Unk020a47a0 data_ov027_0213cc8c;
-extern Unk020a47a0 data_ov027_0213cca8;
+extern const s32 data_ov027_0213cc84[2];
+extern const Unk020a47a0 data_ov027_0213cc8c;
+extern const Unk020a47a0 data_ov027_0213cca8;
 extern Unk0213cd2cFn data_ov027_0213cce0;
 extern Unk0213cd2cFn data_ov027_0213cce8;
 extern Unk0213cd2cFn data_ov027_0213ccf0;

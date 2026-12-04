@@ -58,10 +58,5 @@ public:
     /* 403 */ s8 mUnk_403;
 };
 
-extern s32 data_ov058_02173630[];
-extern Unk020a47a0 data_ov058_02173638;
-extern Unk02173694Fn data_ov058_02173660;
-extern Unk02173694Fn data_ov058_02173668;
-extern Unk02173694Fn data_ov058_02173670;
-extern Unk02173694Fn data_ov058_02173678;
-extern Unk021737bcFn data_ov058_021737a0;
+extern const s32 data_ov058_02173630[2];
+extern const Unk020a47a0 data_ov058_02173638;

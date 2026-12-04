@@ -26,31 +26,21 @@ struct Unk0218738c {
     /* 08 */ s32 mUnk_08;
 };
 
-extern s16 data_ov101_0218727c[];
-extern s16 data_ov101_02187284[];
-extern Unk020ab18cA data_ov101_0218728c;
-extern Unk021872a8 data_ov101_021872a8[];
-extern Unk020a47a0 data_ov101_021872d8[];
-extern s16 data_ov101_02187348[];
-extern s16 data_ov101_02187350[];
-extern s16 data_ov101_02187358[][3];
-extern Unk020ab18cA data_ov101_02187370;
-extern Unk0218738c data_ov101_0218738c[];
-extern Unk020a47a0 data_ov101_021873bc[];
-extern Unk020a47a0 data_ov101_021873d8;
-extern Unk020a47a0 data_ov101_021873f4;
-extern Unk020a47a0 data_ov101_02187410;
-extern s16 data_ov101_0218742c[];
-extern s32 data_ov101_02187430[];
-extern s16 data_ov101_02187438[];
-extern Unk020a47a0 data_ov101_02187440;
-extern Unk02185cd8Fn data_ov101_02187460;
-extern Unk02186a00Fn data_ov101_02187588;
-extern Unk02186a00Fn data_ov101_02187590;
-extern Unk02186a00Fn data_ov101_02187598;
-extern Unk02186a00Fn data_ov101_021875a0;
-extern Unk02186a00Fn data_ov101_021875a8;
-extern Unk02187180Fn data_ov101_021876d0;
+extern const s16 data_ov101_0218727c[];
+extern const s16 data_ov101_02187284[];
+extern const Unk020ab18cA data_ov101_0218728c;
+extern const Unk021872a8 data_ov101_021872a8[];
+extern const Unk020a47a0 data_ov101_021872d8[];
+extern const s16 data_ov101_02187348[];
+extern const s16 data_ov101_02187350[];
+extern const s16 data_ov101_02187358[][3];
+extern const Unk020ab18cA data_ov101_02187370;
+extern const Unk0218738c data_ov101_0218738c[];
+extern const Unk020a47a0 data_ov101_021873bc[];
+extern const s16 data_ov101_0218742c[];
+extern const s32 data_ov101_02187430[];
+extern const s16 data_ov101_02187438[];
+extern const Unk020a47a0 data_ov101_02187440;
 
 class UnkStruct_02185cd8 : public UnkStruct_020986e0 {
 public:

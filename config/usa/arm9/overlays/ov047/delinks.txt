@@ -6,9 +6,6 @@
 
 // provisional: file name and boundaries
 src/ov047/code_02146c60_ov047.cpp:
-    .text       start:0x02146c60 end:0x02148114
     .init       start:0x021481e4 end:0x02148254
+    .text       start:0x02146c60 end:0x021481e4
 
-// provisional: file name and boundaries
-src/ov047/code_02148114_ov047.cpp:
-    .text       start:0x02148114 end:0x021481e4

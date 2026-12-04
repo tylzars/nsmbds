@@ -191,16 +191,14 @@ extern Unk0212f900Fn data_ov017_02133e40;
 extern Unk0212f900Fn data_ov017_02133e60;
 extern Unk0212f900Fn data_ov017_02133e70;
 extern Unk0212f900Fn data_ov017_02133e78;
-extern Unk020abcfcB data_ov017_02133928;
-extern Unk020abcfcB data_ov017_02133938;
-extern Unk020a47a0 data_ov017_02133948;
-extern Unk020a47a0 data_ov017_02133964;
-extern u8 data_ov017_02133894[];
-extern s16 data_ov017_02133898[];
-extern s32 data_ov017_021338ac[];
-extern s32 data_ov017_021338b4[];
-extern s32 data_ov017_021338dc[];
+extern const Unk020abcfcB data_ov017_02133928;
+extern const Unk020abcfcB data_ov017_02133938;
+extern const Unk020a47a0 data_ov017_02133948;
+extern const Unk020a47a0 data_ov017_02133964;
+extern const u8 data_ov017_02133894[4];
+extern const s16 data_ov017_02133898[2];
+extern const s32 data_ov017_021338ac[2];
+extern const s32 data_ov017_021338b4[2];
+extern const s32 data_ov017_021338dc[2];
 
-extern Unk02133d1cFn data_ov017_02133d00;
-extern s32 data_ov017_02133cf8[];
-
+extern s32 data_ov017_02133cf8[2];

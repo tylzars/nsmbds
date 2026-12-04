@@ -1,8 +1,13 @@
 #include "ov049/code_02146c60_ov049.h"
 #include "ov049/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+const Unk020a47a0 data_ov049_02147f5c = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov049_02147d38};
+
+Unk0204c9a4W data_ov049_02147ff0 = {{func_ov049_02147edc, 0xc0, 0xee}, func_ov049_02147ec4};
 
 static inline void func_ov049_02146c60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
@@ -522,6 +527,6 @@ BOOL func_ov049_02147ec4(void) {
     return func_ov010_020daecc();
 }
 
-UnkStruct_02148004 *func_ov049_02147edc(void) {
+UnkStruct_0201325c *func_ov049_02147edc(void) {
     return new UnkStruct_02148004();
 }

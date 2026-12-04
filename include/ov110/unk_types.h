@@ -53,7 +53,7 @@ public:
     /* 4d6 */ u8 pad_4d6[2];
 };
 
-extern Unk020a47a0 data_ov110_0218a724;
+extern const Unk020a47a0 data_ov110_0218a724;
 extern Unk0218a814Fn data_ov110_0218a940;
 extern Unk0218a814Fn data_ov110_0218a948;
 extern Unk0218a814Fn data_ov110_0218a950;

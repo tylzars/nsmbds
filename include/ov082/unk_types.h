@@ -90,19 +90,19 @@ public:
     /* 59d */ u8 pad_59d[3];
 };
 
-extern Unk020abcfcB data_ov082_0217b858;
-extern Unk020abcfcB data_ov082_0217b868;
-extern Unk020abcfcB data_ov082_0217b878;
-extern Unk020a47a0 data_ov082_0217b888;
-extern s16 data_ov082_0217b8a4[];
-extern s32 data_ov082_0217b8a8[];
-extern s32 data_ov082_0217b8b0[];
-extern s32 data_ov082_0217b8b8[];
-extern Vec3 data_ov082_0217b8c0;
-extern Unk020abcfcB data_ov082_0217b8cc;
-extern Unk020abcfcB data_ov082_0217b8d8;
-extern Unk020abcfcB data_ov082_0217b8e4;
-extern Unk020a47a0 data_ov082_0217b8f0;
+extern const Unk020abcfcB data_ov082_0217b858;
+extern const Unk020abcfcB data_ov082_0217b868;
+extern const Unk020abcfcB data_ov082_0217b878;
+extern const Unk020a47a0 data_ov082_0217b888;
+extern const s16 data_ov082_0217b8a4[2];
+extern const s32 data_ov082_0217b8a8[2];
+extern const s32 data_ov082_0217b8b0[2];
+extern const s32 data_ov082_0217b8b8[2];
+extern const Vec3 data_ov082_0217b8c0;
+extern const Vec3 data_ov082_0217b8cc;
+extern const Vec3 data_ov082_0217b8d8;
+extern const Vec3 data_ov082_0217b8e4;
+extern const Unk020a47a0 data_ov082_0217b8f0;
 extern Unk0217b93cFn data_ov082_0217b920;
 extern Unk0217babcFn data_ov082_0217ba48;
 extern Unk0217babcFn data_ov082_0217ba50;
@@ -116,3 +116,5 @@ extern Unk0217babcFn data_ov082_0217ba88;
 extern Unk0217babcFn data_ov082_0217ba90;
 extern Unk0217babcFn data_ov082_0217ba98;
 extern Unk0217babcFn data_ov082_0217baa0;
+
+void func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

@@ -1,5 +1,6 @@
 #include "ov060/code_021726c0_ov060.h"
 #include "ov060/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -262,11 +263,11 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                         }
                         s32 v12 = v2;
                         s32 v14;
-                        s32 *v16;
+                        const s32 *v16;
                         s32 v13 = v2;
                         s8 v23 = v8->mUnk_7ac;
                         s32 v15;
-                        s32 *v17;
+                        const s32 *v17;
                         s32 v18 = (v23 == 3) ? (1) : (v5);
                         if (v18 != 0) {
                             v12--;
@@ -361,3 +362,13 @@ BOOL func_ov060_02173394(void) {
 UnkStruct_021734f4 *func_ov060_021733ac(void) {
     return new UnkStruct_021734f4;
 }
+
+const s32 data_ov060_0217348c[2] = {0xb000, 0xb000};
+const s32 data_ov060_02173494[2] = {0xd800, 0xd800};
+const s32 data_ov060_0217349c[2] = {0xb000, 0xb000};
+const s32 data_ov060_021734a4[4] = {0x6000, 0x6000, 0x6000, 0x6000};
+const s32 data_ov060_021734c8[5] = {0xa000, 0xa000, 0xa000, 0xa000, 0xa000};
+const s32 data_ov060_021734b4[5] = {0x4000, 0x4000, 0x4000, 0x4000, 0x4000};
+
+Unk0204c9a4W data_ov060_021734e0 = {{(UnkStruct_0201325c * (*) (void) ) func_ov060_021733ac, 0xc9, 0xf8},
+                                    func_ov060_02173394};

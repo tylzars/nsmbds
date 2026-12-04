@@ -49,7 +49,7 @@ _ZN18UnkStruct_0209a8c0C1Ev kind:function(arm,size=0x80) addr:0x0209a618
 _ZN18UnkStruct_0209a698C1Ev kind:function(arm,size=0x14) addr:0x0209a698
 _ZN18UnkStruct_0209a8c07func_v3Ev kind:function(arm,size=0x80) addr:0x0209a6ac
 _Z19func_ov126_0209a72cv kind:function(arm,size=0x2c) addr:0x0209a72c
-data_ov126_0209a758 kind:data(any) addr:0x0209a758
+data_ov126_0209a758 kind:data(word[4]) addr:0x0209a758
 data_ov126_0209a768 kind:data(any) addr:0x0209a768
 __sinit_ov126_0209a7f8 kind:function(arm,size=0x34) addr:0x0209a7f8
 .p__sinit_ov126_0209a7f8 kind:data(word) addr:0x0209a82c
@@ -57,7 +57,7 @@ data_ov126_0209a840 kind:data(any) addr:0x0209a840
 data_ov126_0209a850 kind:data(any) addr:0x0209a850
 data_ov126_0209a868 kind:data(any) addr:0x0209a868
 data_ov126_0209a894 kind:data(any) addr:0x0209a894
-data_ov126_0209a8c0 kind:data(any) addr:0x0209a8c0
+data_ov126_0209a8c0 kind:data(word[18]) addr:0x0209a8c0
 data_ov126_0209a920 kind:bss addr:0x0209a920
 data_ov126_0209a92c kind:bss addr:0x0209a92c
 data_ov126_0209ad1c kind:bss addr:0x0209ad1c ambiguous

@@ -1,6 +1,7 @@
 #include "ov111/code_021899e0_ov111.h"
 #include "main/code_020119e8.h"
 #include "ov111/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -241,6 +242,9 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a2c8(Unk0218a52cFn *a) {
     return 1;
 }
 
-UnkStruct_0218a52c *func_ov111_0218a354(void) {
+UnkStruct_0201325c *func_ov111_0218a354(void) {
     return new UnkStruct_0218a52c;
 }
+
+Unk0204c9a4W data_ov111_0218a518 = {{func_ov111_0218a354, 0x52, 0x68}, 0};
+const s32 data_ov111_0218a480[4] = {0, 0x10000, 0x20000, 0x30000};

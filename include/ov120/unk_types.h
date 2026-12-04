@@ -78,17 +78,17 @@ struct Unk0218ded4 {
 extern UnkStruct_0218e058 data_ov120_0218e058[3];
 extern u8 data_ov120_0218e040;
 extern s32 data_ov120_0218de40;
-extern Unk020a47a0 data_ov120_0218db50;
-extern Unk020a47a0 data_ov120_0218db6c;
-extern Unk020a47a0 data_ov120_0218db88;
-extern Unk020a47a0 data_ov120_0218dba4;
-extern Unk020a47a0 data_ov120_0218dbc0;
-extern Unk020a47a0 data_ov120_0218dbdc;
-extern Unk020a47a0 data_ov120_0218dbf8;
-extern Unk020a47a0 data_ov120_0218dc14;
-extern s16 data_ov120_0218dc30[];
-extern s16 data_ov120_0218dca8[];
-extern s16 data_ov120_0218dd08[];
+extern const Unk020a47a0 data_ov120_0218db50;
+extern const Unk020a47a0 data_ov120_0218db6c;
+extern const Unk020a47a0 data_ov120_0218db88;
+extern const Unk020a47a0 data_ov120_0218dba4;
+extern const Unk020a47a0 data_ov120_0218dbc0;
+extern const Unk020a47a0 data_ov120_0218dbdc;
+extern const Unk020a47a0 data_ov120_0218dbf8;
+extern const Unk020a47a0 data_ov120_0218dc14;
+extern const s16 data_ov120_0218dc30[28];
+extern const s16 data_ov120_0218dca8[48];
+extern const s16 data_ov120_0218dd08[112];
 
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov054_021646e0(s32 a, s32 b);

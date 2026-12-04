@@ -11,6 +11,7 @@
 #include "ov086/unk_types.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 static inline BOOL func_ov086_0217e8fc_inline(s32 a, s32 b) {
     return a == b;
@@ -164,6 +165,9 @@ BOOL func_ov086_0217eaa4(void) {
     return TRUE;
 }
 
-UnkStruct_0217ec9c *func_ov086_0217eae8(void) {
+UnkStruct_0201325c *func_ov086_0217eae8(void) {
     return new UnkStruct_0217ec9c;
 }
+
+Unk0204c9a4W data_ov086_0217ec88 = {{func_ov086_0217eae8, 0xe1, 0xbc}, func_ov086_0217eaa4};
+const Unk020a47a0 data_ov086_0217eb40 = {0, 0x38000, 0x40000, 0x38000, 4, 0, 1, 0, 0, func_ov086_0217e8fc};

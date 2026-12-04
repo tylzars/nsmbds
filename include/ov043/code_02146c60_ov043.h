@@ -24,12 +24,12 @@ struct Unk02146c60A {
     /* 568 */ u8 mUnk_568;
 };
 
-extern u8 data_ov043_021489c8[];
-extern Unk020abcfcB data_ov043_021489d0;
-extern s32 data_ov043_021489f0[];
-extern s32 data_ov043_02148a0c[];
-extern s16 data_ov043_02148a2c[][3];
-extern s32 data_ov043_02148a58[][3];
+extern const u8 data_ov043_021489c8[8];
+extern const s32 data_ov043_021489d0[3];
+extern const s32 data_ov043_021489f0[7];
+extern const s32 data_ov043_02148a0c[8];
+extern const s16 data_ov043_02148a2c[7][3];
+extern const s32 data_ov043_02148a58[7][3];
 extern Unk02148b1cFn data_ov043_02148ac0;
 extern Unk02148b1cFn data_ov043_02148ac8;
 extern Unk02148b1cFn data_ov043_02148ad0;

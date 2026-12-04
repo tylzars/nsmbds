@@ -1,4 +1,6 @@
 #include "ov119/code_0218c7c0_ov119.h"
+#include "ov119/code_0218dafc_ov119.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -145,3 +147,5 @@ s32 UnkStruct_0218e194::func_v9() {
     }
     return TRUE;
 }
+
+Unk0204c9a4W data_ov119_0218e180 = {{func_ov119_0218df84, 0xe0, 0xb2}, func_ov119_0218df34};

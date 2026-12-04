@@ -7,17 +7,5 @@
 
 // provisional: file name and boundaries
 src/ov028/code_0213bf00_ov028.cpp:
-    .text       start:0x0213bf00 end:0x0213d3dc
-
-// provisional: file name and boundaries
-src/ov028/code_0213d3dc_ov028.cpp:
-    .text       start:0x0213d3dc end:0x0213e8fc
-
-// provisional: file name and boundaries
-src/ov028/code_0213e8fc_ov028.cpp:
-    .text       start:0x0213e8fc end:0x0213fde8
-
-// provisional: file name and boundaries
-src/ov028/code_0213fde8_ov028.cpp:
-    .text       start:0x0213fde8 end:0x02140dd4
+    .text       start:0x0213bf00 end:0x02140dd4
     .init       start:0x02140f84 end:0x021412dc

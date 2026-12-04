@@ -3,6 +3,7 @@
 #include "ov108/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 inline BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mUnk_4cc == a;
@@ -563,7 +564,7 @@ BOOL func_ov108_0218ad40(void) {
     return TRUE;
 }
 
-UnkStruct_ov108_021899e0 *func_ov108_0218ad74(void) {
+UnkStruct_0201325c *func_ov108_0218ad74(void) {
     return new UnkStruct_ov108_021899e0;
 }
 
@@ -573,3 +574,8 @@ Unk021899e0Fn data_ov108_0218b040 = &UnkStruct_ov108_021899e0::func_ov108_0218a2
 Unk021899e0Fn data_ov108_0218b038 = &UnkStruct_ov108_021899e0::func_ov108_0218a150;
 Unk021899e0Fn data_ov108_0218b030 = &UnkStruct_ov108_021899e0::func_ov108_02189ec0;
 Unk021899e0Fn data_ov108_0218b028 = &UnkStruct_ov108_021899e0::func_ov108_02189de0;
+
+const s32 data_ov108_0218adac[2] = {0x800, -0x800};
+const s32 data_ov108_0218ada4[2] = {0x1800, -0x1800};
+const Unk020a47a0 data_ov108_0218adb4 = {0, 0x16000, 0xe000, 0x16000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
+Unk0204c9a4W data_ov108_0218aef0 = {{func_ov108_0218ad74, 0x78, 0x8b}, func_ov108_0218ad40};

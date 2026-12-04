@@ -93,7 +93,7 @@ extern const s32 data_ov036_02143568[2];
 extern const s32 data_ov036_02143570[2];
 extern const s32 data_ov036_02143578[3];
 extern const s32 data_ov036_02143584[3];
-extern Unk020a47a0 data_ov036_02143590;
+extern const Unk020a47a0 data_ov036_02143590;
 extern Unk02143784Fn data_ov036_021438a0;
 extern Unk02143784Fn data_ov036_021438a8;
 extern Unk02143784Fn data_ov036_021438b0;

@@ -1,4 +1,5 @@
 #include "ov106/code_021899e0_ov106.h"
+#include "autoload_2/code_0204c568.h"
 #include "registers.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
@@ -460,6 +461,8 @@ BOOL func_ov106_0218ac38(void) {
     return func_ov010_020daecc();
 }
 
-UnkStruct_0218ad74 *func_ov106_0218ac64(void) {
+UnkStruct_0201325c *func_ov106_0218ac64(void) {
     return new UnkStruct_0218ad74();
 }
+
+Unk0204c9a4W data_ov106_0218ad60 = {{func_ov106_0218ac64, 0xac, 0xd3}, func_ov106_0218ac38};

@@ -13,7 +13,7 @@ class UnkStruct_02148004;
 typedef BOOL (UnkStruct_02148004::*Unk02148004Fn)(s32);
 typedef void (UnkStruct_02148004::*Unk02148004FnB)();
 
-extern Unk020a47a0 data_ov049_02147f5c;
+extern const Unk020a47a0 data_ov049_02147f5c;
 extern Unk02148004FnB data_ov049_02147f80;
 extern Unk02148004Fn data_ov049_02147f88;
 extern Unk02148004FnB data_ov049_02147f90;

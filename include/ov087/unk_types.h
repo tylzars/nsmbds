@@ -100,20 +100,17 @@ public:
     /* 4e6 */ u8 pad_4e6[2];
 };
 
-extern s8 data_ov087_0217f4ec[];
-extern s32 data_ov087_0217f4f0[];
-extern s16 data_ov087_0217f500[];
-extern s32 data_ov087_0217f510[];
-extern s32 data_ov087_0217f520[];
-extern s32 data_ov087_0217f530[];
-extern s32 data_ov087_0217f540[][2];
-extern s32 data_ov087_0217f544[][2];
-extern Unk020a47a0 data_ov087_0217f560[];
-extern Unk0200ace4 data_ov087_0217f5d0;
-extern Unk020a47a0 data_ov087_0217f5e0;
+extern const s8 data_ov087_0217f4ec[4];
+extern const s32 data_ov087_0217f4f0[4];
+extern const s16 data_ov087_0217f500[8];
+extern const s32 data_ov087_0217f510[4];
+extern const s32 data_ov087_0217f520[4];
+extern const s32 data_ov087_0217f530[4];
+extern const s32 data_ov087_0217f540[4][2];
+extern const Unk020a47a0 data_ov087_0217f560[4];
+extern const Unk0200ace4 data_ov087_0217f5d0;
+extern const Unk020a47a0 data_ov087_0217f5e0;
 extern Unk0201bc50A data_ov087_0217f60c;
-extern Unk0217f8b0Fn data_ov087_0217f87c;
-extern Unk0217f8b0Fn data_ov087_0217f884;
-extern Unk0217f8b0Fn data_ov087_0217f88c;
-extern Unk0217f8b0Fn data_ov087_0217f894;
 extern Unk0200bed4A *data_ov054_0216f714;
+
+void func_ov087_0217f388(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

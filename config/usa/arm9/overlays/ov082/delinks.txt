@@ -7,7 +7,11 @@
 // provisional: file name and boundaries
 src/ov082/code_021799c0_ov082.cpp:
     .text       start:0x021799c0 end:0x0217a574
+    .rodata     start:0x0217b858 end:0x0217b8a4
+    .data       start:0x0217b928 end:0x0217ba48
 
 // provisional: file name and boundaries
 src/ov082/code_0217a574_ov082.cpp:
     .text       start:0x0217a574 end:0x0217b858
+    .rodata     start:0x0217b8a4 end:0x0217b90c
+    .data       start:0x0217baa8 end:0x0217bbc8

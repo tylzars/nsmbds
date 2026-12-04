@@ -68,7 +68,7 @@ public:
     BOOL func_ov018_02131690(s32 a);
     BOOL func_ov018_021317f0(Unk0213250cFn a, s32 b);
     void func_ov018_02132164(s32 a);
-    BOOL func_ov018_021322fc();
+    static BOOL func_ov018_021322fc();
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02018c3c mUnk_49c;
@@ -142,16 +142,16 @@ extern Unk0213250cFn data_ov018_021324d8;
 extern Unk0213250cFn data_ov018_021324e0;
 extern Unk0213250cFn data_ov018_021324e8;
 extern Unk0213250cFn data_ov018_021324f0;
-extern s32 data_ov018_021323a0[];
-extern u16 data_ov018_021323a8[];
-extern s32 data_ov018_021323b0[];
-extern Unk020abcfcB data_ov018_021323bc;
-extern Vec3 data_ov018_021323c8;
-extern s32 data_ov018_021323d4[];
-extern s32 data_ov018_02132438[];
-extern s32 data_ov018_021323e4[][2];
-extern Unk020a47a0 data_ov018_021323fc;
-extern u8 data_ov018_02132418[][4];
+extern const s32 data_ov018_021323a0[2];
+extern const u16 data_ov018_021323a8[4];
+extern const s32 data_ov018_021323b0[3];
+extern const s32 data_ov018_021323bc[3];
+extern const Vec3 data_ov018_021323c8;
+extern const s32 data_ov018_021323d4[4];
+extern const s32 data_ov018_02132438[11];
+extern const s32 data_ov018_021323e4[3][2];
+extern const Unk020a47a0 data_ov018_021323fc;
+extern const u8 data_ov018_02132418[8][4];
 
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_0211f2ec(UnkStruct_021284e8 *a);

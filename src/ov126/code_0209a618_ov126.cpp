@@ -24,6 +24,6 @@ s32 UnkStruct_0209a8c0::func_v3() {
     return 1;
 }
 
-UnkStruct_0209a8c0 *func_ov126_0209a72c(void) {
+UnkStruct_0201325c *func_ov126_0209a72c(void) {
     return new UnkStruct_0209a8c0();
 }

@@ -3,8 +3,47 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+const Unk020abcfcB data_ov035_02143a38 = {0x86002001, -0x8000, 0x7000, 0};
+const Unk020a47a0 data_ov035_02143a48 = {0, 0, 0x8000, 0x8000, 4, 0xa, 0x83, -2, 0, func_ov000_02098c78};
+
+Unk0204c9a4W data_ov035_02143c18 = {{func_ov035_021439bc, 0x7a, 0x8d}, func_ov035_0214397c};
+
+UnkStruct_02143c2c::~UnkStruct_02143c2c() {}
+
+s32 UnkStruct_02143c2c::func_v3() {
+    return TRUE;
+}
+
+void UnkStruct_02143c2c::func_v12() {
+    mUnk_120.func_ov000_020a4658();
+}
+
+s32 UnkStruct_02143c2c::func_v9() {
+    UnkStruct_02039208 a = mUnk_5c;
+    UnkStruct_020391f8 b = mUnk_9c;
+    func_ov000_020a04c0(&a, &b, 1);
+    func_02044814(&data_0208b6e8, a.x, a.y, a.z);
+    func_020448e0(&data_0208b6e8, b.mUnk_04, b.mUnk_06, b.mUnk_08);
+    mUnk_3f4.mUnk_60 = data_0208b6e8;
+    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
+    return TRUE;
+}
+
+s32 UnkStruct_02143c2c::func_v10() {
+    mUnk_4ce = UnkStruct_020986e0::func_v10();
+    return mUnk_4ce;
+}
+
+BOOL UnkStruct_02143c2c::func_v20() {
+    func_ov035_02143678(0);
+    func_ov000_0209adb0(0);
+    mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
+    return TRUE;
+}
 
 s32 UnkStruct_02143c2c::func_v0() {
     if (func_v13(0x80, data_0208b720) == 0) {
@@ -15,7 +54,7 @@ s32 UnkStruct_02143c2c::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     func_02012398(0x96, &mUnk_5c);
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov035_02143a38, 0, 0, 0);
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010((s32) this, &data_ov035_02143a38, 0, 0, 0);
     mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
     mUnk_120.func_ov000_020a47a0(this, &data_ov035_02143a48, 0);
     mUnk_120.func_ov000_020a46bc();
@@ -183,6 +222,6 @@ BOOL func_ov035_0214397c(void) {
     return TRUE;
 }
 
-UnkStruct_02143c2c *func_ov035_021439bc(void) {
+UnkStruct_0201325c *func_ov035_021439bc(void) {
     return new UnkStruct_02143c2c;
 }

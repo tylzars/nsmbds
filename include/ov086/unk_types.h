@@ -64,11 +64,13 @@ public:
     /* 4e9 */ u8 pad_4e9[3];
 };
 
-extern u8 data_ov086_0217eb14[];
-extern s16 data_ov086_0217eb18[2][2];
-extern u32 data_ov086_0217eb20[];
-extern s32 data_ov086_0217eb28[];
-extern s32 data_ov086_0217eb30[];
-extern s32 data_ov086_0217eb38[];
-extern Unk020a47a0 data_ov086_0217eb40;
+extern const u8 data_ov086_0217eb14[4];
+extern const s16 data_ov086_0217eb18[2][2];
+extern const u32 data_ov086_0217eb20[2];
+extern const s32 data_ov086_0217eb28[2];
+extern const s32 data_ov086_0217eb30[2];
+extern const s32 data_ov086_0217eb38[2];
+extern const Unk020a47a0 data_ov086_0217eb40;
 extern Unk0217ec9cFn data_ov086_0217ec80;
+
+void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

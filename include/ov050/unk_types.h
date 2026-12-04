@@ -33,16 +33,16 @@ extern Unk021483c4Fn data_ov050_02148390;
 extern Unk021483c4Fn data_ov050_02148398;
 extern Unk021483c4Fn data_ov050_021483a0;
 extern Unk021483c4Fn data_ov050_021483a8;
-extern s16 data_ov050_02148298[];
-extern s32 data_ov050_0214829c[];
-extern s32 data_ov050_021482a4[];
-extern s32 data_ov050_021482b0[];
-extern Unk020abcfcB data_ov050_021482bc;
-extern s32 data_ov050_021482c8[];
-extern u16 data_ov050_021482d4[][2];
-extern s32 data_ov050_021482f4[][2];
-extern u16 data_ov050_021482e4[];
-extern Unk020a47a0 data_ov050_0214830c;
+extern const s16 data_ov050_02148298[2];
+extern const s32 data_ov050_0214829c[2];
+extern const s32 data_ov050_021482a4[3];
+extern const s32 data_ov050_021482b0[3];
+extern const s32 data_ov050_021482bc[3];
+extern const s32 data_ov050_021482c8[3];
+extern const u16 data_ov050_021482d4[4][2];
+extern const s32 data_ov050_021482f4[3][2];
+extern const u16 data_ov050_021482e4[8];
+extern const Unk020a47a0 data_ov050_0214830c;
 
 class UnkStruct_020a4820;
 

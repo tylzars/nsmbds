@@ -28,7 +28,7 @@ _Z19func_ov117_0218ddf0v kind:function(arm,size=0x34) addr:0x0218ddf0
 _Z19func_ov117_0218de24v kind:function(arm,size=0x6c) addr:0x0218de24
 data_ov117_0218de90 kind:data(any) addr:0x0218de90
 data_ov117_0218de94 kind:data(any) addr:0x0218de94
-data_ov117_0218de98 kind:data(any) addr:0x0218de98 ambiguous
+data_ov117_0218de98 kind:data(word) addr:0x0218de98 ambiguous
 data_ov117_0218de9c kind:data(any) addr:0x0218de9c
 data_ov117_0218dea4 kind:data(any) addr:0x0218dea4 ambiguous
 data_ov117_0218deb0 kind:data(any) addr:0x0218deb0 ambiguous
@@ -37,7 +37,7 @@ data_ov117_0218debc kind:data(any) addr:0x0218debc ambiguous
 data_ov117_0218dec8 kind:data(any) addr:0x0218dec8 ambiguous
 data_ov117_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous
 data_ov117_0218def4 kind:data(any) addr:0x0218def4
-data_ov117_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
+data_ov117_0218dfa8 kind:data(word[22]) addr:0x0218dfa8 ambiguous
 data_ov117_0218e000 kind:data(any) addr:0x0218e000
 data_ov117_0218e008 kind:data(any) addr:0x0218e008
 data_ov117_0218e010 kind:data(any) addr:0x0218e010
@@ -61,6 +61,7 @@ data_ov117_0218e098 kind:data(any) addr:0x0218e098
 data_ov117_0218e0a0 kind:data(any) addr:0x0218e0a0
 data_ov117_0218e0a8 kind:data(any) addr:0x0218e0a8
 data_ov117_0218e0b0 kind:data(any) addr:0x0218e0b0 ambiguous
+data_ov117_0218e0bc kind:data(any) addr:0x0218e0bc
 data_ov117_0218e0c4 kind:data(any) addr:0x0218e0c4
 data_ov117_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
-data_ov117_0218e180 kind:data(any) addr:0x0218e180 ambiguous
+data_ov117_0218e180 kind:data(word[20]) addr:0x0218e180 ambiguous

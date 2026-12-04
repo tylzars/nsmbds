@@ -12,15 +12,15 @@
 #include "ov042/code_0214e308.h"
 #include "ov042/unk_types.h"
 
-extern s32 data_ov017_0213389c[];
-extern s32 data_ov017_021338bc[];
-extern s32 data_ov017_021338c4[];
-extern s32 data_ov017_021338cc[];
-extern s32 data_ov017_021338d4[];
-extern s32 data_ov017_021338ec[];
-extern s32 data_ov017_021338fc[];
-extern s32 data_ov017_02133910[];
-extern u8 data_ov017_0213391c[];
+extern const s32 data_ov017_0213389c[2];
+extern const s32 data_ov017_021338bc[2];
+extern const s32 data_ov017_021338c4[2];
+extern const s32 data_ov017_021338cc[2];
+extern const s32 data_ov017_021338d4[2];
+extern const s32 data_ov017_021338ec[2];
+extern const s32 data_ov017_021338fc[2];
+extern const s32 data_ov017_02133910[3];
+extern const u8 data_ov017_0213391c[12];
 extern Unk0212f900Fn data_ov017_02133e48;
 extern Unk0212f900Fn data_ov017_02133e50;
 extern Unk0212f900Fn data_ov017_02133e68;

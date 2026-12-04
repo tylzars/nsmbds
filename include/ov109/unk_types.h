@@ -34,8 +34,8 @@ struct Unk02189c28A {
 };
 
 extern s8 data_ov109_0218c7a0;
-extern s32 data_ov109_0218c58c[];
-extern s32 data_ov109_0218c5a0[];
+extern const s32 data_ov109_0218c58c[5];
+extern const s32 data_ov109_0218c5a0[5];
 extern Unk020ab18cA data_ov109_0218c644;
 extern Unk020ab18cA data_ov109_0218c660;
 
@@ -153,3 +153,6 @@ public:
     /* 4a0 */ UnkStruct_0218c4d0 mUnk_4a0[2];
     /* 5f0 */ UnkStruct_0218ac40 *mUnk_5f0;
 };
+
+void func_ov109_0218b764(UnkStruct_0218ba40 *a, Unk0218b6ecA *b);
+void func_ov109_0218b6ec(UnkStruct_0218ba40 *a, Unk0218b6ecA *b);

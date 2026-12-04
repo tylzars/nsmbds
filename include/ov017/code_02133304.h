@@ -6,7 +6,7 @@
 #include "ov015/code_021316b4.h"
 #include "main/code_02021d78.h"
 
-UnkStruct_02133d1c *func_ov017_0213383c(void);
+UnkStruct_0201325c *func_ov017_0213383c(void);
 
 extern Unk0212f900Fn data_ov017_02133e48;
 extern Unk0212f900Fn data_ov017_02133e50;

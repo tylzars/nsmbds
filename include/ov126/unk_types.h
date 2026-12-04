@@ -226,8 +226,8 @@ public:
 };
 
 extern UnkStruct_0209a850 data_ov126_0209a92c;
-extern s32 data_ov126_0209a758[];
-extern s32 data_ov126_0209a768[4][9];
+extern const s32 data_ov126_0209a758[4];
+extern const s32 data_ov126_0209a768[4][9];
 
 extern UnkStruct_02136170D data_ov130_0213ad08;
 extern u8 data_ov130_021395e8;

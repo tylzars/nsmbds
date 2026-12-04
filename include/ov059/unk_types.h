@@ -194,20 +194,6 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-extern Unk0217472cFn data_ov059_021746e8;
-extern Unk0217472cFn data_ov059_021746f0;
-extern Unk0217472cFn data_ov059_021746f8;
-extern Unk0217472cFn data_ov059_02174700;
-extern Unk0217472cFn data_ov059_02174708;
-extern Unk0217472cFn data_ov059_02174710;
-extern Unk021749a4Fn data_ov059_021746e0;
-extern Unk021749a4Fn data_ov059_02174988;
-extern Unk0217487cFn data_ov059_02174838;
-extern Unk0217487cFn data_ov059_02174840;
-extern Unk0217487cFn data_ov059_02174848;
-extern Unk0217487cFn data_ov059_02174850;
-extern Unk0217487cFn data_ov059_02174858;
-extern Unk0217487cFn data_ov059_02174860;
 extern s16 data_02081304[2];
 
 BOOL func_ov010_020f63e0(Unk0212a86c *a);

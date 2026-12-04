@@ -16,15 +16,15 @@ typedef BOOL (UnkStruct_0213ed58::*Unk0213ed58Fn)(s32);
 
 extern Unk0213ec04Fn data_ov023_0213ebe8;
 extern Unk0213ec04Fn data_ov023_0213ebe0;
-extern const s16 data_ov023_0213eadc[];
-extern const Unk020abcfcB data_ov023_0213eae0;
-extern const Unk020abcfcB data_ov023_0213eaec;
+extern const s16 data_ov023_0213eadc[2];
+extern const s32 data_ov023_0213eae0[3];
+extern const s32 data_ov023_0213eaec[3];
 extern const Unk020a47a0 data_ov023_0213eaf8;
-extern const s16 data_ov023_0213eb80[];
-extern const s32 data_ov023_0213eb84[];
-extern const Unk020abcfcB data_ov023_0213eb8c;
-extern Unk020a47a0 data_ov023_0213eb98;
-extern Unk020a47a0 data_ov023_0213ebb4;
+extern const s16 data_ov023_0213eb80[2];
+extern const s32 data_ov023_0213eb84[2];
+extern const s32 data_ov023_0213eb8c[3];
+extern const Unk020a47a0 data_ov023_0213eb98;
+extern const Unk020a47a0 data_ov023_0213ebb4;
 extern Unk0213ed58Fn data_ov023_0213ed10;
 extern Unk0213ed58Fn data_ov023_0213ed18;
 extern Unk0213ed58Fn data_ov023_0213ed20;
@@ -77,4 +77,5 @@ public:
 };
 
 BOOL func_ov023_0213dba8(void);
-UnkStruct_0213ec04 *func_ov023_0213dbdc(void);
+UnkStruct_0201325c *func_ov023_0213dbdc(void);
+void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

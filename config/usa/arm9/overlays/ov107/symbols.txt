@@ -24,4 +24,4 @@ data_ov107_0218a860 kind:data(any) addr:0x0218a860
 data_ov107_0218a868 kind:data(any) addr:0x0218a868
 data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous
 data_ov107_0218a884 kind:data(any) addr:0x0218a884
-data_ov107_0218a9a0 kind:bss addr:0x0218a9a0
+data_ov107_0218a9a0 kind:bss(size=0x10) addr:0x0218a9a0

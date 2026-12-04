@@ -6,14 +6,13 @@
 // provisional: file name and boundaries
 src/ov096/code_02185600_ov096.cpp:
     .text       start:0x02185600 end:0x02185b88
+    .data       start:0x02187ee0 end:0x02188010
 
 // provisional: file name and boundaries
 src/ov096/code_02185b88_ov096.cpp:
-    .text       start:0x02185b88 end:0x02186b78
-
-// provisional: file name and boundaries
-src/ov096/code_02186b78_ov096.cpp:
-    .text       start:0x02186b78 end:0x02186d08
+    .text       start:0x02185b88 end:0x02186d08
+    .data       start:0x02188010 end:0x02188160
+    .bss        start:0x02188340 end:0x02188380
 
 // provisional: file name and boundaries
 src/ov096/code_02186d08_ov096.cpp:

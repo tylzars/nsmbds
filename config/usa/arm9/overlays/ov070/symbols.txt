@@ -52,7 +52,7 @@ data_ov070_02177444 kind:data(any) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
 data_ov070_02177480 kind:data(any) addr:0x02177480
 data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
-data_ov070_0217749c kind:data(any) addr:0x0217749c
+data_ov070_0217749c kind:data(word[67]) addr:0x0217749c
 data_ov070_021775a8 kind:data(any) addr:0x021775a8
 data_ov070_021775b0 kind:data(any) addr:0x021775b0
 data_ov070_021775b8 kind:data(any) addr:0x021775b8

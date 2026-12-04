@@ -4,12 +4,19 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 static inline BOOL func_ov027_0213bff8_inline(Unk0213cd2cFn *a, Unk0213cd2cFn b) {
     return *a == b;
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+const s32 data_ov027_0213cc84[2] = {0x1000, -0x1000};
+const Unk020a47a0 data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
+const Unk020a47a0 data_ov027_0213cc8c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, -2, 0, func_ov000_02098c78};
+
+Unk0204c9a4W data_ov027_0213cd18 = {{func_ov027_0213cc28, 0x5a, 0x7e}, func_ov027_0213cbd4};
 
 UnkStruct_0213cd2c::~UnkStruct_0213cd2c() {}
 
@@ -270,6 +277,6 @@ BOOL func_ov027_0213cbd4(void) {
     return TRUE;
 }
 
-UnkStruct_0213cd2c *func_ov027_0213cc28(void) {
+UnkStruct_0201325c *func_ov027_0213cc28(void) {
     return new UnkStruct_0213cd2c;
 }

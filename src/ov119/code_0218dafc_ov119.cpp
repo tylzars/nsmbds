@@ -107,6 +107,6 @@ BOOL func_ov119_0218df34(void) {
     return TRUE;
 }
 
-UnkStruct_0218e194 *func_ov119_0218df84(void) {
+UnkStruct_0201325c *func_ov119_0218df84(void) {
     return new UnkStruct_0218e194;
 }

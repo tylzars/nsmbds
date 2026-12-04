@@ -1,4 +1,5 @@
 #include "ov089/code_0217db60_ov089.h"
+#include "ov010/code_020db4c0.h"
 #include "ov000/code_020986e0.h"
 #include "ov012/code_02130e10.h"
 #include "main/code_02003bf8.h"
@@ -7,6 +8,7 @@
 #include "code_02061d7c.h"
 #include "ov089/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -111,6 +113,8 @@ BOOL UnkStruct_0217fa64::func_ov089_0217dfa8(Unk0217fa64Fn a, s32 b) {
     return TRUE;
 }
 
-UnkStruct_0217fa64 *func_ov089_0217e07c(void) {
+UnkStruct_0201325c *func_ov089_0217e07c(void) {
     return new UnkStruct_0217fa64;
 }
+
+Unk0204c9a4W data_ov089_0217fa50 = {{func_ov089_0217e07c, 0xad, 0xd4}, func_ov010_020db4c0};

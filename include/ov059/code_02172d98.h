@@ -17,5 +17,5 @@
 #include "code_02061d7c.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_0217472c *func_ov059_021737a0(void);
+UnkStruct_0201325c *func_ov059_021737a0(void);
 BOOL func_ov059_02173780(void);

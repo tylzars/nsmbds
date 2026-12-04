@@ -1,4 +1,6 @@
 #include "ov126/code_020986e0_ov126.h"
+#include "ov126/code_0209a618_ov126.h"
+#include "autoload_2/code_0204c568.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02009560.h"
 #include "main/code_02022a50.h"
@@ -545,3 +547,6 @@ void UnkStruct_0209a698::func_ov126_02098854(BOOL a) {
 UnkStruct_0209a698::~UnkStruct_0209a698() {}
 
 UnkStruct_0209a8c0::~UnkStruct_0209a8c0() {}
+
+Unk0204c9a4V data_ov126_0209a840 = {func_ov126_0209a72c, 0x153, 0x153};
+const s32 data_ov126_0209a758[4] = {5, 5, 3, 5};

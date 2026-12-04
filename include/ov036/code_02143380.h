@@ -15,4 +15,4 @@ extern Unk02143784Fn data_ov036_02143760;
 extern Unk02143784Fn data_ov036_02143768;
 
 BOOL func_ov036_02143500();
-UnkStruct_02143784 *func_ov036_02143530();
+UnkStruct_0201325c *func_ov036_02143530();

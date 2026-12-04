@@ -87,9 +87,9 @@ public:
     /* 529 */ s8 mUnk_529;
 };
 
-extern s32 data_ov108_0218ada4[];
-extern s32 data_ov108_0218adac[];
-extern Unk020a47a0 data_ov108_0218adb4;
+extern const s32 data_ov108_0218ada4[2];
+extern const s32 data_ov108_0218adac[2];
+extern const Unk020a47a0 data_ov108_0218adb4;
 extern Unk021899e0Fn data_ov108_0218b020;
 extern Unk021899e0Fn data_ov108_0218b028;
 extern Unk021899e0Fn data_ov108_0218b030;

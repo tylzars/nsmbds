@@ -72,6 +72,11 @@ class UnkStruct_0218a884 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218a884() {
     }
+    virtual s32 func_v0();
+    virtual s32 func_v3();
+    virtual s32 func_v9();
+    virtual void func_v12();
+    virtual BOOL func_v20();
 
     /* 3f4 */ UnkStruct_02160bd4E mUnk_3f4;
     /* 6b4 */ UnkStruct_02019c88 mUnk_6b4;
@@ -147,7 +152,7 @@ class UnkStruct_021256bcD : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021256bcD() {
     }
-    virtual BOOL func_v66();
+    BOOL func_v66();
 };
 
 class UnkStruct_02185d68 {
@@ -204,12 +209,6 @@ public:
     /* 785 */ u8 mUnk_785;
 };
 
-extern Unk02188054FnA data_ov096_02188010;
-extern Unk02188054Fn data_ov096_02188018;
-extern Unk02188054FnA data_ov096_02188020;
-extern Unk02188054Fn data_ov096_02188028;
-extern Unk02188054FnA data_ov096_02188030;
-extern Unk02188054FnA data_ov096_02188038;
 
 class UnkStruct_0218821c;
 
@@ -256,27 +255,6 @@ public:
     /* 4ac */ UnkStruct_020030e8 mUnk_4ac;
 };
 
-extern Unk0218821cFn data_ov096_02188160;
-extern Unk0218821cFn data_ov096_02188168;
-extern Unk0218821cFn data_ov096_02188170;
-extern Unk0218821cFn data_ov096_02188178;
-extern Unk0218821cFn data_ov096_02188180;
-extern Unk0218821cFn data_ov096_02188188;
-extern Unk0218821cFn data_ov096_02188190;
-extern Unk0218821cFn data_ov096_02188198;
-extern Unk0218821cFn data_ov096_021881a0;
-extern Unk0218821cFn data_ov096_021881a8;
-extern Unk0218821cFn data_ov096_021881b0;
-extern Unk0218821cFn data_ov096_021881b8;
-extern Unk0218821cFn data_ov096_021881c0;
-extern Unk0218821cFn data_ov096_021881c8;
-extern Unk0218821cFn data_ov096_021881d0;
-extern Unk0218821cFn data_ov096_021881d8;
-extern Unk0218821cFn data_ov096_021881e0;
-extern Unk0218821cFn data_ov096_021881e8;
-extern Unk0218821cFn data_ov096_021881f0;
-extern Unk0218821cFn data_ov096_021881f8;
-extern Unk0218821cFn data_ov096_02188200;
 
 BOOL func_ov010_020daecc(void);
 Unk02022cb4 *func_ov010_020db1e0(u32 a);

@@ -224,3 +224,15 @@ BOOL UnkStruct_0218e194::func_v20() {
     }
     return TRUE;
 }
+
+const s8 data_ov119_0218e0e4[4] = {0, 0, 0x10, 0};
+const u8 data_ov119_0218e0e0[4] = {0x30, 0x30, 0x30, 0x30};
+const s16 data_ov119_0218e0f0[4] = {0, 0, 0x5000, 0};
+const s16 data_ov119_0218e0f8[4] = {0, 0, 0x2000, 0};
+const s16 data_ov119_0218e0e8[4] = {0x400, 0x480, 0x300, 0};
+const s32 data_ov119_0218e100[4] = {0xe000, 0x26000, 0x3e000, 0};
+const s32 data_ov119_0218e124[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
+const u32 data_ov119_0218e110[5] = {0x5e3, 0x5da, 0x5db, 0x5dc, 0x5dd};
+const s32 data_ov119_0218e138[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
+const Unk020a47a0 data_ov119_0218e14c = {0, 0x8000, 0x8000, 0x8000, 4,
+                                         0, 0x93,   0,      0,      (Unk020a4820Fn) func_ov119_0218ca48};

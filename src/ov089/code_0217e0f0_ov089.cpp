@@ -6,6 +6,7 @@
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 #include "ov089/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -173,6 +174,8 @@ BOOL func_ov089_0217e828(void) {
     return TRUE;
 }
 
-UnkStruct_0217fbb4 *func_ov089_0217e84c(void) {
+UnkStruct_0201325c *func_ov089_0217e84c(void) {
     return new UnkStruct_0217fbb4;
 }
+
+Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, func_ov089_0217e828};

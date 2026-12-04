@@ -18,4 +18,5 @@ void func_ov049_02146ea4(void);
 void func_ov049_0214707c(void);
 void func_ov049_021471c4(void);
 BOOL func_ov049_02147ec4(void);
-UnkStruct_02148004 *func_ov049_02147edc(void);
+UnkStruct_0201325c *func_ov049_02147edc(void);
+void func_ov049_02147d38(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
