@@ -690,6 +690,28 @@ function does not belong here.
 - Two members masked in place, the first stored after the second -> the first in a local that is reassigned by a
   conditional with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;`. A table value tested
   after it is read in the `if` itself, not into a local before (Unk020bbbdcA::func_ov000_020aef4c).
+- Stores of constants to several globals before a call, where `mov r0, rN` for the call's `this` comes before the `mov` of
+  the last store's constant -> that last global is `volatile` too, like the globals stored before it
+  (func_ov130_02135b24).
+- Several fields taken from one parameter with shifts, the shifts all before the first masks, and the last shift written to
+  the parameter's own register (`lsrs r5, r5, #24`) -> that field goes back into the parameter (`a >>= 24;`), not into a
+  new local (func_ov000_020b5d7c).
+- A value's add (`add r1, r1, #0x1000`) done after a product has been started, with the product's high half left in a high
+  register -> the add on its own, before the product's statement, with a cast to the value's own type
+  (`u = (s32) (u + 0x1000);`), not `u += 0x1000;` (func_ov013_021346c8).
+- A limit that is raised step by step (`x += n;`) and takes the register below the factor compared with it -> the limit is
+  declared near the top, and the sum in each branch is built in two steps (`l = m * j; l += acc;`)
+  (func_ov020_02130428).
+- A run of stores of constants to different globals, the addresses loaded in the order of the pool but the constants in
+  other registers -> the stores mix the constants in the source (a few of one value, then of another); the pool order is
+  not the order of the statements. Find the order of the constants first, then give each store its global from the pool
+  (func_0204ef5c).
+- A long head that reads many members into spilled locals, right instructions but other homes or order -> plain
+  declarations and statements in another order, not volatile reads or casts: drop those first, then order the
+  declarations and the statements together (UnkStruct_020986e0::func_ov000_0209a23c).
+- A value replaced on a condition (`ldrbne rX`) and used once more, in a register chosen after those of the named
+  locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`: same instructions, another register
+  (UnkStruct_020148b4::func_02014fe8).
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.

@@ -1,20 +1,16 @@
 #include "ov000/code_020b54f4.h"
 #include "ov010/code_020f9900.h"
 
-// non-matching: `add r2, r6, #1280` and `add r3, r6, #1536` with the chain `lsr r9, r5, #16`, `and lr, r9, #15` before `ldr r1, [pc, #196]`,
-// not `add r3, r6, #1280` and `add ip, r6, #1536` with
-// `lsr r7, r5, #4` after `ldr r1, [pc, #212]`; 48 words differ
 void UnkStruct_020b5ad8::func_ov000_020b5d7c(u32 a, u16 b) {
     Unk020fa730A *p;
     u8 *v;
-    u32 q1;
-    u32 s;
+    u32 q8;
+    u32 w;
 
     p = func_ov010_020fa77c(a);
     mUnk_5c0[0].mUnk_34 = p->mUnk_04;
     mUnk_5c0[1].mUnk_34 = p->mUnk_04;
     v = (u8 *) data_0208b168[11] + (p->mUnk_02 << 4);
-    q1 = a >> 8;
     mUnk_5c0[0].mUnk_00 = v;
     mUnk_5c0[0].mUnk_04 = v;
     mUnk_5c0[1].mUnk_04 = v;
@@ -24,22 +20,23 @@ void UnkStruct_020b5ad8::func_ov000_020b5d7c(u32 a, u16 b) {
     mUnk_5a8 = 0;
     mUnk_5c0[0].mUnk_36 = b;
     mUnk_5c0[1].mUnk_36 = b;
-    mUnk_5c0[0].mUnk_38 = (u8) (a >> 4) & 0xf;
-    mUnk_5c0[1].mUnk_38 = (u8) (a >> 4) & 0xf;
-    mUnk_5c0[0].mUnk_39 = q1;
-    mUnk_5c0[1].mUnk_39 = q1;
-    mUnk_5c0[0].mUnk_3a = a >> 16 & 0xf;
-    mUnk_5c0[1].mUnk_3a = a >> 16 & 0xf;
-    mUnk_5c0[0].mUnk_3b = a >> 20 & 0xf;
-    mUnk_5c0[1].mUnk_3b = a >> 20 & 0xf;
-    s = a >> 24;
-    if (s != 0) {
-        u16 t = p->mUnk_04 - s;
+    w = (u8) (a >> 4) & 0xf;
+    q8 = a >> 8;
+    mUnk_5c0[0].mUnk_38 = w;
+    mUnk_5c0[1].mUnk_38 = w;
+    mUnk_5c0[0].mUnk_39 = q8;
+    mUnk_5c0[1].mUnk_39 = q8;
+    mUnk_5c0[0].mUnk_3a = (u8) (a >> 16) & 0xf;
+    mUnk_5c0[1].mUnk_3a = (u8) (a >> 16) & 0xf;
+    mUnk_5c0[0].mUnk_3b = (u8) (a >> 20) & 0xf;
+    mUnk_5c0[1].mUnk_3b = (u8) (a >> 20) & 0xf;
+    a >>= 24;
+    if (a != 0) {
+        u16 t = p->mUnk_04 - a;
         mUnk_5c0[0].mUnk_34 = t;
         mUnk_5c0[1].mUnk_34 = t;
-        while (s != 0) {
+        for (; a != 0; a--) {
             v += 0x10;
-            s--;
         }
         mUnk_5c0[0].mUnk_04 = v;
         mUnk_5c0[1].mUnk_04 = v;

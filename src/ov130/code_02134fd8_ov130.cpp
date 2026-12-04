@@ -395,7 +395,6 @@ void UnkStruct_02136170::func_v2() {
     func_ov130_021357dc();
 }
 
-// non-matching: mov r3, #0 at +0x100 before mov r0, r4 at +0x104, not after it; 2 words differ (first +0x100)
 void UnkStruct_02136170::func_ov130_02135b24() {
     u32 v1;
     mUnk_0e = 1;

@@ -223,37 +223,33 @@ void func_0204ef04(void) {
     data_0208fb9c = -1;
 }
 
-// non-matching: ldr r2, [r0] (+0x44) after the first stores, not before them (+0x24); mvn sl, #0, mov r9, #127 and mov r8, #0 hold the constants,
-// not mvn r0, #0, mov r7, #127 and mov ip, #0; the pool word at +0x228 is loaded by ldr r1 and ldr r0, not once into r4 then mov r1, r4 and mov r0, r4;
-// the pool loads are ordered differently throughout; size 0x234 vs 0x238
 void func_0204ef5c(void) {
-    void *h;
-    Unk0204e924A *p;
     s32 i;
+    u32 *q;
+    Unk0204e924A *p;
 
     if (data_0208fbbc != 0) {
         return;
     }
-    h = data_0208fbb8;
     data_0208fb9c = -1;
-    data_0208fbd8 = -1;
-    data_0208fbb4 = -1;
-    data_0208fbcc = -1;
-    data_0208fbdc = 0x7f;
-    data_0208fbf4 = 0x7f;
-    data_0208fbf0 = 0;
     data_0208fbfc = 0;
     data_0208fbf8 = 0;
-    data_0208fbe4 = 0;
-    data_0208fbac = -0x100;
+    data_0208fbd8 = -1;
+    data_0208fbf4 = 0x7f;
+    data_0208fbb4 = -1;
+    data_0208fbf0 = 0;
     data_0208530c = 0x100;
     data_02085308 = 0x100;
     data_0208fbec = 0;
     data_0208fbe8 = 0;
+    data_0208fbe4 = 0;
     data_0208fbe0 = 0;
+    data_0208fbac = -0x100;
+    data_0208fbdc = 0x7f;
+    data_0208fbcc = -1;
     data_0208fbc4 = 0;
     data_0208fbc0 = 0;
-    func_0205f0c0((Unk0205ed80 *)&data_0208fc28, (char *)data_02085304, h, 1);
+    func_0205f0c0((Unk0205ed80 *)&data_0208fc28, (char *) data_02085304, data_0208fbb8, 1);
     func_02060290(data_0208fbb8);
     if (data_0208fba8 != 0) {
         data_0208fbb0 = (s32) (void *)func_0205ed68((Unk0205ed80 *)&data_0208fcb8);
@@ -262,8 +258,9 @@ void func_0204ef5c(void) {
         func_0205ffdc(4, data_0208fbb8);
     }
     data_0208fbd4 = func_0205f2d4((Unk0205f15c *)data_0208fbb8);
-    MIi_CpuClear32(0, (u32 *)&data_0208fc08[0], 16);
-    func_0205dd50((Unk0205d4b0H *)&data_0208fc08[0]);
+    q = (u32 *)(void *)data_0208fc08;
+    MIi_CpuClear32(0, q, 16);
+    func_0205dd50((Unk0205d4b0H *)q);
     MIi_CpuClear32(0, (u32 *)&data_0208fc18, 16);
     func_0205dd50((Unk0205d4b0H *)&data_0208fc18);
     if (data_0208fba8 == 0) {

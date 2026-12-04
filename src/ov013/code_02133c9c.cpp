@@ -241,9 +241,6 @@ BOOL UnkStruct_021388a8::func_ov013_02134938() {
     return 1;
 }
 
-// non-matching: from +0xb8 the zero is in r3 (mov r3, #0) and umull r8, r7, r0, r2 uses r0 and r2, not mov lr, #0 and umull r8, r7, r2, ip;
-// k is loaded by ldrsb r5, [r1, #105] into r5 and add r0, sp, #8 is repeated at +0x170,
-// not ldrsb r3, [r3, #105] with add r5, sp, #8 kept before the call; size 0x26c vs 0x270
 BOOL UnkStruct_021388a8::func_ov013_021346c8() {
     s8 s = mUnk_a60;
     if (s == 0) {
@@ -263,14 +260,20 @@ BOOL UnkStruct_021388a8::func_ov013_021346c8() {
     } else if (s == 1) {
         func_v31();
         Unk0213b40c t = data_ov013_0213b40c;
-        s8 k = mUnk_a69;
-        s32 x = MUL_FIXED12_ROUNDED(mUnk_ac8, 0xa00);
-        s32 u = ((mUnk_ac8 - 0x1000) << 12) / 0x2400 + 0x1000;
+        s32 w;
+        s32 z;
+        s32 u;
+        s32 x;
+        s8 k;
+        k = mUnk_a69;
+        u = ((mUnk_ac8 - 0x1000) << 12) / 0x2400;
+        w = data_ov013_0213b424[k];
+        z = t.mUnk_00[k];
+        u = (s32) (u + 0x1000);
+        x = MUL_FIXED12_ROUNDED(mUnk_ac8, 0xa00);
         if (x < 0x1000) {
             x = 0x1000;
         }
-        s32 w = data_ov013_0213b424[k];
-        s32 z = t.mUnk_00[k];
         mUnk_ec.z = MUL_FIXED12_ROUNDED(u, w);
         mUnk_ec.y = (w << 12) / x;
         UnkStruct_02039208 v = mUnk_acc->mUnk_5c;

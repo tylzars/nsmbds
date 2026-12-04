@@ -3,11 +3,22 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-// non-matching: umull ip, r1, r3, r1 then adds r1, ip, r2 with no adc and ldr r0, [r0] after the str, not umull r3, r1, r3, r1, adds r2, r2, r3, adc r1, r1, r2 and mov r0, r1; size 0x28 vs 0x2c
 u32 func_020442b0(u32 *a) {
-    u64 x = (u64) *a * 0x19660d + 0x3c6ef35f;
-    *a = (u32) x;
-    return *a;
+    u32 v;
+    u32 c;
+    u32 m;
+
+    v = *a;
+    m = 0x19660d;
+    c = 0x3c6ef35f;
+    // 64 bit product of v and m into m:v, then the low half plus c added to the high half with its carry
+    asm {
+        umull v, m, v, m
+        adds c, c, v
+        adc m, m, c
+    }
+    *a = m;
+    return m;
 }
 
 Unk02044280 func_02044280(Unk02044280 *b, Unk02044280 *c) {

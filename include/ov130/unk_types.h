@@ -1233,7 +1233,7 @@ extern u16 data_ov130_0213acc8;
 
 extern u8 data_ov130_0213accc[];
 
-extern u8 data_ov130_0213ace8;
+extern volatile u8 data_ov130_0213ace8;
 
 extern s32 data_ov130_0213b334;
 
@@ -1391,7 +1391,7 @@ extern u32 data_ov130_02137c80[];
 
 extern u16 data_ov130_02139100[];
 extern u8 data_ov130_021395e4;
-extern u8 data_ov130_0213ace8;
+extern volatile u8 data_ov130_0213ace8;
 extern u16 data_ov130_0213acec;
 extern u16 data_ov130_0213acf0;
 typedef struct Unk0213ad34 {

@@ -108,46 +108,70 @@ void UnkStruct_020148b4::func_0201518c(u32 *a) {
     mUnk_15dc += v1.mUnk_00->mUnk_02 + mUnk_15d8->mUnk_150;
 }
 
-// non-matching: size, frame: s in r4 (`add r3, r0, #4096`, `ldr r4, [r3, #1496]`) and `lsl r6, r7, #3`, not s in r3 (`add r4, r0,
-// #4096`) and `lsl r4, r7, #3`; the spills are `str r5, [sp, #12]`, `str r2, [sp, #16]` and `str r1, [sp, #32]`, not
-// `str r5, [sp, #4]`, `str r2, [sp, #8]` and `str r1, [sp, #36]`; size 0x1b0 vs 0x1a4
 void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
-    Unk02015258 *s = mUnk_15d8;
+    Unk02015258 *s;
+    u32 c;
+    u32 v15;
+    u32 v5;
     u32 v1 = mUnk_15e8;
-    Unk02015258A *h = s->mUnk_144->mUnk_00->mUnk_08;
-    s32 v2 = a->mUnk_00->mUnk_00;
-    s32 v3 = a->mUnk_00->mUnk_02;
-    u8 *v4 = a->mUnk_04;
-    u32 w = h->mUnk_00;
-    u32 v5 = h->mUnk_01;
-    u32 v6 = s->mUnk_1c << 3;
-    u32 v7 = s->mUnk_18 << 3;
-    u8 v8 = s->mUnk_14c[v1];
-    u8 v9 = s->mUnk_153;
-    u32 y;
+    u32 w;
+    u32 v;
+    u8 *v4;
+    u32 v3;
+    u32 v10;
+    u32 v14;
+    u32 v16;
+    u32 v11;
     u32 x;
-    u32 v10 = 6;
+    u32 v2;
+    u32 v6;
+    u32 v7;
+    u32 v17;
+    u8 *r;
+    u32 v8;
+    u32 v9;
+    u32 y;
+    u32 t;
+    u8 *q;
+    u32 v12;
+    Unk02015258A *h;
+    s = mUnk_15d8;
+    h = s->mUnk_144->mUnk_00->mUnk_08;
+    v10 = 6;
+    w = h->mUnk_00;
+    v7 = s->mUnk_18 << 3;
+    v3 = (s8) a->mUnk_00->mUnk_02;
+    v5 = h->mUnk_01;
+    v2 = (s8) a->mUnk_00->mUnk_00;
+    v4 = a->mUnk_04;
+    v6 = s->mUnk_1c << 3;
+    v8 = s->mUnk_14c[v1];
+    v9 = s->mUnk_153;
     for (y = 0; y < v5; y++) {
-        u32 v11 = mUnk_15e0 + y;
-        u32 v12 = v11 < v6;
-        u32 v13 = v11 * v7;
+        v11 = mUnk_15e0 + y;
+        v12 = v11 < v6;
         for (x = 0; x < w; x++) {
-            u32 c = ((u32) *v4 >> v10) & 3;
-            u32 v14 = v2 + (mUnk_15dc + x);
-            u32 v15 = v14 < v7;
-            u32 v16 = x < (u32) v3;
-            if (c != 0 && v16 && v15 && v12) {
-                u32 v17 = v14 + v13;
-                if (v9 != 0) {
-                    c = mUnk_15e6;
-                }
-                u8 *q = mUnk_15d8->mUnk_08 + (v17 >> 1);
-                u32 v = v8 + c - 1;
+            c = *v4;
+            c >>= v10;
+            v14 = (mUnk_15dc + x) + v2;
+            v15 = v14 < v7;
+            c &= 3;
+            v16 = x < v3;
+            if (c && v16 && v15 && v12) {
+                q = mUnk_15d8->mUnk_08;
+                v17 = v14 + v11 * v7;
+                r = &q[v17 >> 1];
+                t = *r;
+                c = v9 != 0 ? mUnk_15e6 : c;
+                v = v8 + c - 1;
                 if (v17 & 1) {
-                    *q = (*q & 0xf) | (v << 4);
+                    t &= 0xf;
+                    t |= v << 4;
                 } else {
-                    *q = (*q & 0xf0) | v;
+                    t &= 0xf0;
+                    t |= v;
                 }
+                *r = t;
             }
             v10 = (v10 - 2) & 7;
             if (v10 == 6) {
