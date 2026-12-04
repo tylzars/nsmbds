@@ -8,8 +8,8 @@
 #include "code_0205a094.h"
 #include "code_02059220.h"
 
-extern u16 data_ov011_0212e52c[];
-extern u16 data_ov011_0212e534[];
-extern u32 data_ov011_0212e544[][2];
-extern u32 data_ov011_0212e554[][2];
-extern u32 data_ov011_0212e564[][2];
+extern const u16 data_ov011_0212e52c[];
+extern const u16 data_ov011_0212e534[];
+extern const u32 data_ov011_0212e544[][2];
+extern const u32 data_ov011_0212e554[][2];
+extern const u32 data_ov011_0212e564[][2];

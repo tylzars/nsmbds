@@ -8,6 +8,7 @@
 #include "main/code_0201da28.h"
 #include "code_0204430c.h"
 #include "code_01ffef50.h"
+#include "autoload_2/code_0204c568.h"
 #include "ov118/unk_types.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -45,8 +46,7 @@ void UnkStruct_0218fd9c::func_ov118_0218d16c(s32 a) {
 }
 
 void UnkStruct_0218fd9c::func_ov118_0218d178() {
-    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0,
-                           (UnkStruct_020030d8 *) &mUnk_ec);
+    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, (UnkStruct_020030d8 *) &mUnk_ec);
     mUnk_484.mUnk_51 = 1;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 4;
@@ -88,7 +88,7 @@ BOOL func_ov118_0218d2ec(void) {
 
 void UnkStruct_0218fd9c::func_ov118_0218d310() {
     if (mUnk_4f4 != 0) {
-        s32 v1 = data_ov118_0218fa90[mUnk_4fe][0];
+        s32 v1 = data_ov118_0218fa8c[mUnk_4fe].mUnk_04;
         (this->*mUnk_4f4)(v1);
     }
 }
@@ -320,9 +320,14 @@ void UnkStruct_0218fd9c::func_ov118_0218dbc8() {
     static Unk0218fd9cFn v1[7] = {data_ov118_0218fd60, data_ov118_0218fd80, data_ov118_0218fd78, data_ov118_0218fd70,
                                   data_ov118_0218fd68, data_ov118_0218fd50, data_ov118_0218fd58};
     mUnk_4fe = mUnk_4fe + 1;
-    func_ov118_0218dab0(v1[data_ov118_0218fa8c[mUnk_4fe][0]], data_ov118_0218fa90[mUnk_4fe][0]);
+    func_ov118_0218dab0(v1[data_ov118_0218fa8c[mUnk_4fe].mUnk_00], data_ov118_0218fa8c[mUnk_4fe].mUnk_04);
 }
 
-UnkStruct_0218fd9c *func_ov118_0218dce0(void) {
+UnkStruct_0201325c *func_ov118_0218dce0(void) {
     return new UnkStruct_0218fd9c;
 }
+
+const Unk0218fa8c data_ov118_0218fa8c[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
+                                             {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
+                                             {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
+Unk0204c9a4W data_ov118_0218fd88 = {{func_ov118_0218dce0, 0xd7, 0x107}, func_ov118_0218d2ec};

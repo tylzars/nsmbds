@@ -13,6 +13,7 @@ typedef struct Unk02056c7cA {
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
     /* 14 */ u32 mUnk_14;
 } Unk02056c7cA;
 

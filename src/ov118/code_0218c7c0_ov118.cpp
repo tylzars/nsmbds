@@ -8,6 +8,7 @@
 #include "main/code_0201da28.h"
 #include "main/code_02021d78.h"
 #include "main/code_02003bf8.h"
+#include "autoload_2/code_0204c568.h"
 #include "ov118/unk_types.h"
 #include "ov010/code_02108bec.h"
 
@@ -190,6 +191,9 @@ void UnkStruct_020a4820::func_ov118_0218cdb4(UnkStruct_020a4820 *b) {
     v1->func_ov118_0218cae4();
 }
 
-UnkStruct_0218fc44 *func_ov118_0218cf00(void) {
+UnkStruct_0201325c *func_ov118_0218cf00(void) {
     return new UnkStruct_0218fc44;
 }
+
+const Unk020a47a0 data_ov118_0218fa70 = {0, 0x14000, 0xa000, 0x14000, 4, 0, 3, 0xfffe, 0, func_ov118_0218cdb4};
+Unk0204c9a4W data_ov118_0218fc30 = {{func_ov118_0218cf00, 0x107, 0x106}, UnkStruct_0218fc44::func_ov118_0218c88c};

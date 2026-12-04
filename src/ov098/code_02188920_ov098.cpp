@@ -7,6 +7,7 @@
 #include "main/code_02013c00.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
+#include "autoload_2/code_0204c568.h"
 #include "ov098/unk_types.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
@@ -292,6 +293,9 @@ BOOL func_ov098_021892d8(void) {
     return TRUE;
 }
 
-UnkStruct_02189884 *func_ov098_021892fc(void) {
+UnkStruct_0201325c *func_ov098_021892fc(void) {
     return new UnkStruct_02189884();
 }
+
+const Unk020a47a0 data_ov098_02189358 = {0, -0x3000, 0x10000, 0x6000, 4, 0, 3, 0, 0, func_ov098_02188a40};
+Unk0204c9a4W data_ov098_02189870 = {{func_ov098_021892fc, 0xbb, 0xe9}, func_ov098_021892d8};

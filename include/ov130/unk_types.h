@@ -1307,7 +1307,7 @@ extern s16 data_ov130_02137c40[];
 
 extern s16 data_ov130_02137c60[];
 
-extern s16 data_ov130_02137c0c[];
+extern const s16 data_ov130_02137c0c[];
 
 extern u8 data_ov130_02137c18[];
 

@@ -559,7 +559,7 @@ _ZN11Unk021395d019func_ov130_02137b44Ev kind:function(arm,size=0xac) addr:0x0213
 data_ov130_02137bf0 kind:data(any) addr:0x02137bf0
 data_ov130_02137bf4 kind:data(any) addr:0x02137bf4
 data_ov130_02137c00 kind:data(any) addr:0x02137c00
-data_ov130_02137c0c kind:data(any) addr:0x02137c0c
+data_ov130_02137c0c kind:data(word[3]) addr:0x02137c0c
 data_ov130_02137c18 kind:data(any) addr:0x02137c18
 data_ov130_02137c19 kind:data(any) addr:0x02137c19
 data_ov130_02137c1c kind:data(any) addr:0x02137c1c

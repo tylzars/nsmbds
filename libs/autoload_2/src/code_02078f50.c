@@ -12,10 +12,6 @@ extern Unk02078f50 *data_02098048;
 extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 extern u16 data_02098040;
-extern u16 data_02085754;
-extern u16 data_02085758;
-extern u16 data_0208575c;
-extern u16 data_02085760;
 
 extern void func_02078384(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
@@ -23,6 +19,13 @@ extern u32 func_0207a1b0(void);
 extern u32 func_020787d4(void);
 extern void func_020045ec(void);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
+
+extern u16 data_0208576c[];
+u16 data_02085760 __attribute__((aligned(4))) = 0xffff;
+u16 data_0208575c __attribute__((aligned(4))) = 0x28;
+u16 data_02085758 __attribute__((aligned(4))) = 0x28;
+u16 data_02085754 __attribute__((aligned(4))) = 0xffff;
+u16 *data_02085764 = data_0208576c;
 
 void func_02078f50(WirelessMessage *a) {
     Unk02078f50 *b;

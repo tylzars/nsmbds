@@ -10,7 +10,7 @@ static inline void func_02013c00_inline(UnkStruct_02039208 *a, UnkStruct_020a0ed
 }
 
 void func_0201486c(s32 a, s32 b, s32 *c) {
-    func_0200d87c(&data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
+    func_0200d87c(data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
 }
 
 void func_02014824(s32 a, s32 b) {

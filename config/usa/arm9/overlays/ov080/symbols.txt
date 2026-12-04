@@ -88,7 +88,7 @@ data_ov080_0217d2a8 kind:data(any) addr:0x0217d2a8
 data_ov080_0217d2b4 kind:data(any) addr:0x0217d2b4
 data_ov080_0217d2d0 kind:data(any) addr:0x0217d2d0
 data_ov080_0217d2e0 kind:data(any) addr:0x0217d2e0
-data_ov080_0217d2f0 kind:data(any) addr:0x0217d2f0
+data_ov080_0217d2f0 kind:data(word[4]) addr:0x0217d2f0
 data_ov080_0217d300 kind:data(any) addr:0x0217d300
 data_ov080_0217d308 kind:data(any) addr:0x0217d308
 data_ov080_0217d310 kind:data(any) addr:0x0217d310
@@ -122,7 +122,7 @@ data_ov080_0217d6e0 kind:data(any) addr:0x0217d6e0 ambiguous
 data_ov080_0217d6f4 kind:data(any) addr:0x0217d6f4
 data_ov080_0217d808 kind:data(any) addr:0x0217d808
 data_ov080_0217d810 kind:data(any) addr:0x0217d810 ambiguous
-data_ov080_0217d824 kind:data(any) addr:0x0217d824
+data_ov080_0217d824 kind:data(word[67]) addr:0x0217d824
 data_ov080_0217d930 kind:data(any) addr:0x0217d930
 data_ov080_0217d938 kind:data(any) addr:0x0217d938
 data_ov080_0217d940 kind:data(any) addr:0x0217d940
@@ -131,7 +131,7 @@ data_ov080_0217d950 kind:data(any) addr:0x0217d950
 data_ov080_0217d958 kind:data(any) addr:0x0217d958
 data_ov080_0217d960 kind:data(any) addr:0x0217d960
 data_ov080_0217d968 kind:data(any) addr:0x0217d968 ambiguous
-data_ov080_0217d97c kind:data(any) addr:0x0217d97c
+data_ov080_0217d97c kind:data(word[69]) addr:0x0217d97c
 data_ov080_0217daa0 kind:bss addr:0x0217daa0
 data_ov080_0217daa8 kind:bss addr:0x0217daa8
 data_ov080_0217dab0 kind:bss addr:0x0217dab0
@@ -146,11 +146,11 @@ data_ov080_0217daf0 kind:bss addr:0x0217daf0
 data_ov080_0217daf8 kind:bss addr:0x0217daf8
 data_ov080_0217db00 kind:bss addr:0x0217db00
 data_ov080_0217db08 kind:bss addr:0x0217db08
-data_ov080_0217db10 kind:bss addr:0x0217db10
+data_ov080_0217db10 kind:bss(size=0x8) addr:0x0217db10
 data_ov080_0217db18 kind:bss addr:0x0217db18
 data_ov080_0217db20 kind:bss addr:0x0217db20
 data_ov080_0217db28 kind:bss addr:0x0217db28
 data_ov080_0217db30 kind:bss addr:0x0217db30
 data_ov080_0217db38 kind:bss addr:0x0217db38
 data_ov080_0217db40 kind:bss addr:0x0217db40
-data_ov080_0217db48 kind:bss addr:0x0217db48
+data_ov080_0217db48 kind:bss(size=0x8) addr:0x0217db48

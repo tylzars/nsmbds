@@ -19,14 +19,13 @@
 #include "code_02063894.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_020ceb64 *func_ov001_020ccffc(void);
-UnkStruct_020cd0f0 *func_ov001_020cce88(void);
+UnkStruct_0201325c *func_ov001_020ccffc(void);
+UnkStruct_0201325c *func_ov001_020cce88(void);
 void func_ov001_020cceb4(void);
 
-extern u8 data_ov001_020cd138[];
 extern u8 data_ov001_020cd144[];
-extern u8 data_ov001_020cd734[];
+extern u16 data_ov001_020cd734[];
 extern u8 data_ov001_020cd934[];
 extern u8 data_ov001_020cdb24[];
-extern u8 data_ov001_020ce84c[];
+extern u16 data_ov001_020ce84c[];
 extern u8 data_ov001_020ce86c[];

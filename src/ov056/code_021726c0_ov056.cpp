@@ -1,5 +1,6 @@
 #include "ov056/code_021726c0_ov056.h"
 #include "main/code_020119e8.h"
+#include "autoload_2/code_0204c568.h"
 #include "ov056/unk_types.h"
 #include "ov000/code_020986e0.h"
 
@@ -92,7 +93,8 @@ s32 UnkStruct_ov056_021726c0::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     ((UnkStruct_020a6c28 *) &mUnk_1d0)
-        ->func_ov000_020ab010((s32) this, &data_ov056_021752c0, 0, &data_ov056_021752cc, 0);
+        ->func_ov000_020ab010((s32) this, (const Unk020abcfcB *) &data_ov056_021752c0, 0,
+                              (Unk020abcfcB *) &data_ov056_021752cc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov056_021752d8, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_4a0.mUnk_04 = 0;
@@ -549,10 +551,32 @@ BOOL func_ov056_02173ad8(void) {
     return TRUE;
 }
 
-UnkStruct_02173d5c *func_ov056_02173b70(void) {
+UnkStruct_0201325c *func_ov056_02173b70(void) {
     return new UnkStruct_02173d5c;
+}
+
+UnkStruct_0201325c *func_ov056_02173bd8(void) {
+    return new UnkStruct_02173c9c;
+}
+
+UnkStruct_0201325c *func_ov056_02173c40(void) {
+    return new UnkStruct_ov056_021726c0;
 }
 
 Unk021726c0Fn data_ov056_02175944 = &UnkStruct_ov056_021726c0::func_ov056_0217336c;
 Unk021726c0Fn data_ov056_02175954 = &UnkStruct_ov056_021726c0::func_ov056_021730c0;
 Unk021726c0Fn data_ov056_0217594c = &UnkStruct_ov056_021726c0::func_ov056_02172e18;
+
+const s16 data_ov056_02175294[2] = {0x2000, -0x2000};
+const u16 data_ov056_02175298[2] = {0x28, 0x20};
+const s16 data_ov056_0217529c[2] = {0, -0x8000};
+const s32 data_ov056_021752b0[2] = {0x10000, 0};
+const s32 data_ov056_021752a8[2] = {-0x4000, -0x4000};
+const u16 data_ov056_021752a0[4] = {0, 2, 4, 0};
+const s32 data_ov056_021752b8[2] = {0x3000, 0x6000};
+const Vec3 data_ov056_021752c0 = {0, 0, 0};
+const Vec3 data_ov056_021752cc = {0, 0x8000, 0x8000};
+const Unk020a47a0 data_ov056_021752d8 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+Unk0204c9a4W data_ov056_02175490 = {{func_ov056_02173b70, 0x59, 0x70}, func_ov056_02173ad8};
+Unk0204c9a4W data_ov056_02175478 = {{func_ov056_02173c40, 0x44, 0x50}, func_ov056_02173ad8};
+Unk0204c9a4W data_ov056_02175484 = {{func_ov056_02173bd8, 0x58, 0x6f}, func_ov056_02173ad8};

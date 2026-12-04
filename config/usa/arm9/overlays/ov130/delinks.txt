@@ -37,6 +37,7 @@ src/ov130/code_02126a38_ov130.cpp:
 // provisional: file name and boundaries
 src/ov130/code_02126c7c_ov130.cpp:
     .text       start:0x02126c7c end:0x02127324
+    .rodata     start:0x02137c0c end:0x02137c18
 
 // provisional: file name and boundaries
 src/ov130/code_02127324_ov130.cpp:

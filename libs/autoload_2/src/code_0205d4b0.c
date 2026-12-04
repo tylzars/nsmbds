@@ -13,6 +13,7 @@
 #include "code_02065cb0.h"
 #include "code_020659f8.h"
 typedef void (*SNDAlarmHandler)(void *);
+extern s16 data_02084478[];
 extern void SND_SetupAlarm(s32 a, u32 b, u32 c, SNDAlarmHandler d, void *e);
 extern s32 func_020684a8(s32 a, s32 b);
 
@@ -33,7 +34,6 @@ extern struct {
     s32 mUnk_00;
     s32 mUnk_04;
 } data_020934d0[];
-extern s16 data_02084478[];
 extern s32 data_027e038c;
 extern s32 data_027e0390;
 extern u8 data_027e0834[];

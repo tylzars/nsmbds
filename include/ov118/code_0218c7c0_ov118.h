@@ -5,4 +5,4 @@
 
 class UnkStruct_020a4820;
 
-UnkStruct_0218fc44 *func_ov118_0218cf00(void);
+UnkStruct_0201325c *func_ov118_0218cf00(void);

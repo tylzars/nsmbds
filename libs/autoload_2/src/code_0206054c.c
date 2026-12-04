@@ -5,10 +5,9 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern Unk0205f7fcP data_02093c80[4];
 extern s16 data_02084478[];
-extern Unk02085638 data_02085638;
-extern Unk0206054cE data_02085650[24];
+extern Unk0205f7fcP data_02093c80[4];
+Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
 struct Unk0205df74;
@@ -40,7 +39,7 @@ void func_02060ad8(s32 a) {
         SNDi_SetSurroundDecay(0);
     }
     s = OS_DisableInterrupts();
-    MIi_CpuClear16(0, data_02085650, 192);
+    MIi_CpuClear16(0, data_02085638.mUnk_18, 192);
     data_02085638.mUnk_00 = a;
     switch (a) {
         case 1:

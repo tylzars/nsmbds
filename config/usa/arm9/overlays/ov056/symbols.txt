@@ -86,6 +86,7 @@ data_ov056_02175484 kind:data(any) addr:0x02175484 ambiguous
 data_ov056_02175490 kind:data(any) addr:0x02175490 ambiguous
 data_ov056_021754a4 kind:data(any) addr:0x021754a4
 data_ov056_02175560 kind:data(any) addr:0x02175560 ambiguous
+data_ov056_021755b8 kind:data(any) addr:0x021755b8
 data_ov056_021755c0 kind:data(any) addr:0x021755c0
 data_ov056_021756dc kind:data(any) addr:0x021756dc
 data_ov056_02175750 kind:data(any) addr:0x02175750 ambiguous

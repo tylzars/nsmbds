@@ -16,8 +16,7 @@ class UnkStruct_020a4820;
 
 class UnkStruct_ov056_021726c0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_ov056_021726c0() {
-    }
+    UnkStruct_ov056_021726c0() {}
     virtual ~UnkStruct_ov056_021726c0();
     virtual s32 func_v0();
     virtual s32 func_v15();
@@ -27,7 +26,6 @@ public:
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v67();
     virtual void func_v68();
-    virtual void func_v69(UnkStruct_021284e8 *a, s32 b);
     void func_ov056_02172d7c(NNSG3dSbcCallBackFunc a);
     void func_ov056_02172e10(void *a);
     BOOL func_ov056_02172e18();
@@ -73,15 +71,13 @@ public:
 
 class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
 public:
-    UnkStruct_02173d5c() {
-    }
+    UnkStruct_02173d5c() {}
     virtual ~UnkStruct_02173d5c();
 };
 
 class UnkStruct_02173c9c : public UnkStruct_ov056_021726c0 {
 public:
-    UnkStruct_02173c9c() {
-    }
+    UnkStruct_02173c9c() {}
     virtual ~UnkStruct_02173c9c();
 };
 
@@ -155,16 +151,16 @@ public:
 };
 
 extern u16 data_ov056_02175940;
-extern s16 data_ov056_02175294[];
-extern u16 data_ov056_02175298[];
-extern s16 data_ov056_0217529c[];
-extern u16 data_ov056_021752a0[];
-extern s32 data_ov056_021752a8[];
-extern s32 data_ov056_021752b0[];
-extern s32 data_ov056_021752b8[];
-extern Unk020abcfcB data_ov056_021752c0;
-extern Unk020abcfcB data_ov056_021752cc;
-extern Unk020a47a0 data_ov056_021752d8;
+extern const s16 data_ov056_02175294[2];
+extern const u16 data_ov056_02175298[2];
+extern const s16 data_ov056_0217529c[2];
+extern const u16 data_ov056_021752a0[4];
+extern const s32 data_ov056_021752a8[2];
+extern const s32 data_ov056_021752b0[2];
+extern const s32 data_ov056_021752b8[2];
+extern const Vec3 data_ov056_021752c0;
+extern const Vec3 data_ov056_021752cc;
+extern const Unk020a47a0 data_ov056_021752d8;
 extern Unk021726c0Fn data_ov056_02175944;
 extern Unk021726c0Fn data_ov056_0217594c;
 extern Unk021726c0Fn data_ov056_02175954;
@@ -173,5 +169,5 @@ extern Unk02173e1cFn data_ov056_02175964;
 extern Unk02173e1cFn data_ov056_0217596c;
 extern Unk02173e1cFn data_ov056_02175974;
 extern Unk02173e1cFn data_ov056_0217597c;
-extern Unk020a47a0 data_ov056_021752f4;
-extern Unk020a47a0 data_ov056_02175310;
+extern const Unk020a47a0 data_ov056_021752f4;
+extern const Unk020a47a0 data_ov056_02175310;

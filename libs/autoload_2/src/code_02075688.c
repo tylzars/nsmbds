@@ -13,8 +13,6 @@
 
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *data_02097edc;
-extern u8 data_02085750[];
-extern Unk02076718L *data_0208574c;
 extern void AutoloadCallback(void);
 extern void func_0207a3ac(void *a);
 struct Unk0207a294;
@@ -44,6 +42,10 @@ extern s32 func_0207a5d0(void);
 extern void func_0207a5bc(void *a);
 struct Unk02098080;
 extern void func_0207a5ec(struct Unk02098080 *a, u32 b);
+
+extern u8 data_020848bc[];
+Unk02076718L *data_0208574c = (Unk02076718L *) data_020848bc;
+u8 data_02085750[4] = {'r', 'o', 'm', 0};
 
 void func_020772c4(s32 a) {
     if (data_02097ed8->mUnk_05 == data_02097edc->mUnk_10[a].mUnk_4b3) {

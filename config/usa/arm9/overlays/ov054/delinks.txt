@@ -43,6 +43,7 @@ src/ov054/code_02159664_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_02159ed0_ov054.cpp:
     .text       start:0x02159ed0 end:0x0215a2e0
+    .data       start:0x0216ded0 end:0x0216dfe4
 
 // provisional: file name and boundaries
 src/ov054/code_0215a2e0_ov054.cpp:
@@ -51,6 +52,8 @@ src/ov054/code_0215a2e0_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_0215b778_ov054.cpp:
     .text       start:0x0215b778 end:0x0215ccfc
+    .data       start:0x0216e050 end:0x0216e164
+    .bss        start:0x021717d0 end:0x02171898
 
 // provisional: file name and boundaries
 src/ov054/code_0215ccfc_ov054.cpp:
@@ -85,6 +88,7 @@ src/ov054/code_0215fed0_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_0216016c_ov054.cpp:
     .text       start:0x0216016c end:0x02160678
+    .bss        start:0x02171908 end:0x02171954
 
 // provisional: file name and boundaries
 src/ov054/code_02160678_ov054.cpp:
@@ -101,6 +105,7 @@ src/ov054/code_021618f0_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_02161f04_ov054.cpp:
     .text       start:0x02161f04 end:0x021621a8
+    .data       start:0x0216ff70 end:0x02170084
 
 // provisional: file name and boundaries
 src/ov054/code_021621a8_ov054.cpp:
@@ -134,10 +139,12 @@ src/ov054/code_021665f0_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_021668ec_ov054.cpp:
     .text       start:0x021668ec end:0x02166b2c
+    .data       start:0x0217040c end:0x02170520
 
 // provisional: file name and boundaries
 src/ov054/code_02166b2c_ov054.cpp:
     .text       start:0x02166b2c end:0x0216705c
+    .data       start:0x02170520 end:0x02170530
 
 // provisional: file name and boundaries
 src/ov054/code_0216705c_ov054.cpp:
@@ -152,6 +159,7 @@ src/ov054/code_0216763c_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_02167afc_ov054.cpp:
     .text       start:0x02167afc end:0x02167c7c
+    .data       start:0x02170844 end:0x02170958
 
 // provisional: file name and boundaries
 src/ov054/code_02167c7c_ov054.cpp:
@@ -173,6 +181,7 @@ src/ov054/code_02168bac_ov054.cpp:
 // provisional: file name and boundaries
 src/ov054/code_02169a28_ov054.cpp:
     .text       start:0x02169a28 end:0x02169d88
+    .data       start:0x02171068 end:0x02171184
 
 // provisional: file name and boundaries
 src/ov054/code_02169d88_ov054.cpp:

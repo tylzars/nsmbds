@@ -6,6 +6,8 @@
 #include "autoload_2/code_02043380.h"
 #include "code_0207d1b8.h"
 
+const s16 data_ov130_02137c0c[6] = {0x14, 0xc, 8, 6, 4, 0};
+
 void UnkStruct_02126a38::func_ov130_02126c7c() {
     u16 *a = (u16 *) G2_GetBG1ScrPtr();
     u16 *b = (u16 *) G2S_GetBG1ScrPtr();

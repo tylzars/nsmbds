@@ -8,20 +8,19 @@
 // provisional: file name and boundaries
 src/ov118/code_0218c7c0_ov118.cpp:
     .text       start:0x0218c7c0 end:0x0218cf2c
+    .rodata     start:0x0218fa70 end:0x0218fa8c
+    .data       start:0x0218fc30 end:0x0218fd50
 
 // provisional: file name and boundaries
 src/ov118/code_0218cf2c_ov118.cpp:
     .text       start:0x0218cf2c end:0x0218dd28
+    .rodata     start:0x0218fa8c end:0x0218fafc
+    .data       start:0x0218fd88 end:0x0218fea8
+    .bss        start:0x02190160 end:0x0219019c
 
 // provisional: file name and boundaries
 src/ov118/code_0218dd28_ov118.cpp:
-    .text       start:0x0218dd28 end:0x0218eef8
-
-// provisional: file name and boundaries
-src/ov118/code_0218eef8_ov118.cpp:
-    .text       start:0x0218eef8 end:0x0218f258
-
-// provisional: file name and boundaries
-src/ov118/code_0218f258_ov118.cpp:
-    .text       start:0x0218f258 end:0x0218fa70
+    .text       start:0x0218dd28 end:0x0218fa70
     .init       start:0x0218fb0c end:0x0218fbec
+    .rodata     start:0x0218fafc end:0x0218fb0c
+    .ctor       start:0x0218fbec end:0x0218fbf0

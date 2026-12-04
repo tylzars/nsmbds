@@ -1,5 +1,6 @@
 #include "code_0207cecc.h"
 #include "code_02065a28.h"
+#include "code_0207e74c.h"
 
 extern s32 func_0207d1bc(FILE *a);
 extern void func_0207d1b8(u8 *a, u32 *b);
@@ -16,7 +17,88 @@ extern s32 data_02098184;
 extern s32 data_02098188;
 extern s32 data_0209818c;
 extern void (*data_02098190[])(void);
-extern FILE data_02085780[3];
+
+extern u8 data_020985b0[];
+extern u8 data_020984b0[];
+extern u8 data_020983b0[];
+FILE data_02085780[3] = {{0,
+                          0,
+                          1,
+                          1,
+                          2,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          {0},
+                          0,
+                          data_020985b0,
+                          0x100,
+                          data_020985b0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          (FileReadFunc) func_0207e788,
+                          (FileWriteFunc) func_0207e754,
+                          (FileCloseFunc) func_0207e74c,
+                          0},
+                         {1,
+                          0,
+                          2,
+                          1,
+                          2,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          {0},
+                          0,
+                          data_020984b0,
+                          0x100,
+                          data_020984b0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          (FileReadFunc) func_0207e788,
+                          (FileWriteFunc) func_0207e754,
+                          (FileCloseFunc) func_0207e74c,
+                          0},
+                         {2,
+                          0,
+                          2,
+                          0,
+                          2,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          {0},
+                          0,
+                          data_020983b0,
+                          0x100,
+                          data_020983b0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          0,
+                          (FileReadFunc) func_0207e788,
+                          (FileWriteFunc) func_0207e754,
+                          (FileCloseFunc) func_0207e74c,
+                          0}};
 
 s32 func_0207d0f0(FILE *a, u32 *b) {
     s32 r;

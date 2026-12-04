@@ -21,10 +21,6 @@ extern "C" {
 extern void func_020045ec(void);
 
 
-extern Unk0208514c data_0208514c;
-extern Unk0208514c data_020850f4;
-extern Unk0208514c data_020851a4;
-extern u16 data_020850e8;
 extern const s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
 extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
@@ -37,6 +33,74 @@ extern u8 data_0208b718;
 extern void *data_020942b4[];
 
 }
+
+u16 data_020850e8 __attribute__((aligned(4))) = 3;
+void *data_020850ec[22] = {0,
+                           0,
+                           (void *) func_020454e8,
+                           (void *) func_020454c0,
+                           (void *) func_020451bc,
+                           (void *) func_020451ac,
+                           (void *) func_0204519c,
+                           (void *) func_0204510c,
+                           (void *) func_02044fe0,
+                           (void *) func_02044d70,
+                           (void *) func_02044d1c,
+                           (void *) func_02044fa4,
+                           (void *) func_02044f70,
+                           (void *) func_02044e10,
+                           (void *) func_02044cb8,
+                           (void *) func_02044f20,
+                           (void *) func_02044ef8,
+                           (void *) func_02044e94,
+                           (void *) func_02044e74,
+                           (void *) func_02044c60,
+                           (void *) func_02044c48,
+                           (void *) func_02044bec};
+void *data_02085144[22] = {0,
+                           0,
+                           (void *) func_020454a0,
+                           (void *) func_02045478,
+                           (void *) func_020451d8,
+                           (void *) func_020451d4,
+                           (void *) func_020451cc,
+                           (void *) func_020450f0,
+                           (void *) func_02044fac,
+                           (void *) func_02044d50,
+                           (void *) func_02044d08,
+                           (void *) func_02044f9c,
+                           (void *) func_02044f6c,
+                           (void *) func_02044e00,
+                           (void *) func_02044cb0,
+                           (void *) func_02044f0c,
+                           (void *) func_02044ee4,
+                           (void *) func_02044e84,
+                           (void *) func_02044e60,
+                           (void *) func_02044c58,
+                           (void *) func_02044c40,
+                           (void *) func_02044ba0};
+void *data_0208519c[22] = {0,
+                           0,
+                           (void *) func_02045538,
+                           (void *) func_02045518,
+                           (void *) func_020451d8,
+                           (void *) func_020451d4,
+                           (void *) func_020451cc,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0,
+                           0};
 
 u32 func_02044cc8(Unk02044cc8 *self, s32 a) {
     u32 r;
@@ -375,62 +439,62 @@ void *func_0204540c(void *a, s32 b) {
 }
 
 Unk02044cc8 *func_02045478(Unk02044cc8 *self) {
-    *(void **) self = &data_0208514c;
+    *(void **) self = &data_02085144[2];
     func_02045508(self);
     func_0204c0b8(self);
     return self;
 }
 
 Unk02044cc8 *func_020454a0(Unk02044cc8 *self) {
-    *(void **) self = &data_0208514c;
+    *(void **) self = &data_02085144[2];
     func_02045508(self);
     return self;
 }
 
 Unk02044cc8 *func_020454c0(Unk02044cc8 *self) {
-    *(void **) self = &data_020850f4;
+    *(void **) self = &data_020850ec[2];
     func_02045508(self);
     func_0204c0b8(self);
     return self;
 }
 
 Unk02044cc8 *func_020454e8(Unk02044cc8 *self) {
-    *(void **) self = &data_020850f4;
+    *(void **) self = &data_020850ec[2];
     func_02045508(self);
     return self;
 }
 
 void func_02045508(Unk02044cc8 *self) {
-    *(void **) self = &data_020851a4;
+    *(void **) self = &data_0208519c[2];
 }
 
 Unk02044cc8 *func_02045518(Unk02044cc8 *self) {
-    *(void **) self = &data_020851a4;
+    *(void **) self = &data_0208519c[2];
     func_0204c0b8(self);
     return self;
 }
 
 void func_02045538(Unk02044cc8 *self) {
-    *(void **) self = &data_020851a4;
+    *(void **) self = &data_0208519c[2];
 }
 
 Unk02044cc8 *func_02045548(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d) {
     func_020455a0(self, a, (void *) b, c);
-    *(void **) self = &data_0208514c;
+    *(void **) self = &data_02085144[2];
     self->mUnk_14 = d;
     return self;
 }
 
 Unk02044cc8 *func_02045570(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NNSFndHeapHandle d) {
     func_020455a0(self, a, (void *) b, c);
-    *(void **) self = &data_020850f4;
+    *(void **) self = &data_020850ec[2];
     self->mUnk_14 = d;
     OS_InitMutex(&self->mUnk_18);
     return self;
 }
 
 void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c) {
-    *(void **) self = &data_020851a4;
+    *(void **) self = &data_0208519c[2];
     self->mUnk_04 = a;
     self->mUnk_08 = b;
     self->mUnk_0c = c;

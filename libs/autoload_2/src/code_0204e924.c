@@ -61,7 +61,7 @@ extern Unk0204e924B data_0208fc18;
 extern u8 data_0208fc28;
 extern u8 data_0208fcb8;
 extern Unk0204e924A data_0208fd48[16];
-extern s32 data_02085304;
+extern char *data_02085304;
 extern s32 data_02085308;
 extern s32 data_0208530c;
 
@@ -249,7 +249,7 @@ void func_0204ef5c(void) {
     data_0208fbcc = -1;
     data_0208fbc4 = 0;
     data_0208fbc0 = 0;
-    func_0205f0c0((Unk0205ed80 *)&data_0208fc28, (char *) data_02085304, data_0208fbb8, 1);
+    func_0205f0c0((Unk0205ed80 *) &data_0208fc28, data_02085304, data_0208fbb8, 1);
     func_02060290(data_0208fbb8);
     if (data_0208fba8 != 0) {
         data_0208fbb0 = (s32) (void *)func_0205ed68((Unk0205ed80 *)&data_0208fcb8);

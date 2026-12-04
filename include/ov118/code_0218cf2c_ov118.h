@@ -4,4 +4,4 @@
 #include "ov118/unk_types.h"
 
 BOOL func_ov118_0218d2ec(void);
-UnkStruct_0218fd9c *func_ov118_0218dce0(void);
+UnkStruct_0201325c *func_ov118_0218dce0(void);

@@ -7,11 +7,11 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 
-extern Unk020a47a0 data_ov066_021788b0;
+extern const Unk020a47a0 data_ov066_021788b0;
 
-extern Unk020a47a0 data_ov066_021788cc;
+extern const Unk020a47a0 data_ov066_021788cc;
 
-extern Unk0200ace4 data_ov066_021788e8[2];
+extern const Unk0200ace4 data_ov066_021788e8[2];
 
 struct Unk0209bf10B;
 class UnkStruct_021284e8;
@@ -49,9 +49,9 @@ public:
     /* 411 */ u8 pad_411[3];
 };
 
-extern s16 data_ov066_02178898[2];
-extern s32 data_ov066_0217889c[2];
-extern Unk020abcfcB data_ov066_021788a4;
+extern const s16 data_ov066_02178898[2];
+extern const s32 data_ov066_0217889c[2];
+extern const Vec3 data_ov066_021788a4;
 
 s32 func_ov042_021516f0(void);
 
@@ -62,8 +62,7 @@ class UnkStruct_020a4820;
 
 class UnkStruct_02178b04 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02178b04() {
-    }
+    UnkStruct_02178b04() {}
     virtual ~UnkStruct_02178b04();
     virtual s32 func_v0();
     virtual s32 func_v3();

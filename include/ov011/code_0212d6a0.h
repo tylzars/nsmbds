@@ -18,14 +18,14 @@ struct Unk0212e5b4 {
     /* 1a */ u8 pad_1a[2];
 };
 
-extern u32 data_ov011_0212e228[];
-extern u32 data_ov011_0212e524[];
-extern u32 data_ov011_0212e53c[];
-extern u32 data_ov011_0212e574[][2];
-extern u32 data_ov011_0212e584[][4];
-extern u32 data_ov011_0212e5a4[];
-extern u16 data_ov011_0212e5ac[];
-extern Unk0212e5b4 data_ov011_0212e5b4[];
+extern const u32 data_ov011_0212e228[];
+extern const u32 data_ov011_0212e524[];
+extern const u32 data_ov011_0212e53c[];
+extern const u32 data_ov011_0212e574[][2];
+extern const u32 data_ov011_0212e584[][4];
+extern const u32 data_ov011_0212e5a4[];
+extern const u16 data_ov011_0212e5ac[];
+extern const Unk0212e5b4 data_ov011_0212e5b4[];
 extern u16 data_ov011_0212f8e0[];
 extern u32 data_ov011_0212f8e4[];
 extern u32 data_ov011_0212f8f0;

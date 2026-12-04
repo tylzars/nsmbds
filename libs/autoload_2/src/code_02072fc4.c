@@ -18,13 +18,14 @@ extern u32 data_02097660;
 extern u8 data_02097664;
 extern s16 data_02097668;
 extern s16 data_0209766c;
-extern u32 data_02085744;
-extern s32 data_02085740;
-extern s32 data_02085734;
-extern u32 data_02085738;
-extern s32 data_0208573c;
 extern u32 data_02097ec8;
 extern Unk0207495c *data_0209804c;
+
+s32 data_02085740 = 1;
+s32 data_0208573c = -1;
+u32 data_02085738 = -1;
+s32 data_02085734 = -1;
+u32 data_02085744 = -1;
 
 s32 func_020749e0(void) {
     u16 f[5];

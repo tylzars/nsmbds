@@ -24,7 +24,7 @@ public:
     virtual s32 func_v9();
     virtual void func_v12();
     virtual BOOL func_v20();
-    BOOL func_ov118_0218c88c();
+    static BOOL func_ov118_0218c88c();
     BOOL func_ov118_0218c930();
     void func_ov118_0218cae4();
     BOOL func_ov118_0218cb3c(s32 a);
@@ -42,8 +42,7 @@ public:
 
 class UnkStruct_0218fd9c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218fd9c() {
-    }
+    UnkStruct_0218fd9c() {}
     virtual ~UnkStruct_0218fd9c();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -100,8 +99,7 @@ struct Unk0218ff00A {
 
 class UnkStruct_0218ff00 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218ff00() {
-    }
+    UnkStruct_0218ff00() {}
     virtual ~UnkStruct_0218ff00();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -189,8 +187,7 @@ struct Unk0218f0ac {
 
 class UnkStruct_02190048 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02190048() {
-    }
+    UnkStruct_02190048() {}
     virtual ~UnkStruct_02190048();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -226,14 +223,18 @@ extern Unk0218f0acFn data_ov118_02190014;
 extern Unk0218f0acFn data_ov118_0219001c;
 extern Unk0218f0acFn data_ov118_02190024;
 extern Unk0218f0acFn data_ov118_0219002c;
-extern Vec3 data_ov118_0218fb00;
-extern s16 data_ov118_0218fafc[];
-extern s16 data_ov118_0218fea8[];
+extern const Vec3 data_ov118_0218fb00;
+extern const s16 data_ov118_0218fafc[2];
+extern s16 data_ov118_0218fea8[2];
 extern Unk0218ff00Fn data_ov118_0219019c[];
 extern Unk0218ff00Fn data_ov118_021901bc[];
-extern Unk020a47a0 data_ov118_0218fa70;
-extern u8 data_ov118_0218fa8c[][8];
-extern s32 data_ov118_0218fa90[][2];
+extern const Unk020a47a0 data_ov118_0218fa70;
+void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+struct Unk0218fa8c {
+    /* 00 */ u8 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+extern const Unk0218fa8c data_ov118_0218fa8c[14];
 extern Unk0218fc44Fn data_ov118_0218fc00;
 extern Unk0218fc44Fn data_ov118_0218fc08;
 extern Unk0218fc44Fn data_ov118_0218fc10;

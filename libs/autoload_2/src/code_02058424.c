@@ -2,19 +2,43 @@
 #include "registers.h"
 #include "code_01ff8f20.h"
 #include "code_01ff9010.h"
+#include "code_01ff9cd8.h"
 #include "code_02057f10.h"
+#include "code_02058bb4.h"
+#include "code_02066e98.h"
+#include "code_02059220.h"
+#include "code_01ffc3d8.h"
+#include "code_02057a78.h"
+#include "code_02057b60.h"
+#include "code_01ffc9dc.h"
+#include "code_01ffbbe0.h"
+#include "code_01ffc378.h"
+#include "code_0205768c.h"
+#include "code_02057a8c.h"
+#include "code_0205a340.h"
+#include "code_0205a050.h"
 
 extern void func_01ff9010(void);
 extern s32 G3X_GetClipMtx(void *a);
 extern void func_02059df0(void *a, void *b);
-extern s32 data_02085480[];
 
-extern s32 data_02085478[];
-extern s32 data_020854a8[];
 extern u32 data_027e00c8[];
 extern s32 data_027e0114[];
 extern s32 data_027e0184[];
 extern s32 data_027e01a8[];
+
+s32 data_02085478[2] = {0x2a, 0};
+s32 data_02085480[2] = {0x2a, 0};
+void *data_02085488[4] = {(void *) func_01ff91dc, NULL, NULL, NULL};
+s32 data_020854a8[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
+void *data_02085498[4] = {(void *) func_01ff9e04, NULL, NULL, NULL};
+s32 data_020854e8[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
+s32 data_02085530[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
+void *data_02085578[32] = {(void *) func_01ff9cd8, (void *) func_01ff9d68, (void *) func_01ff9710,
+                           (void *) func_01ff963c, (void *) func_01ff915c, (void *) func_01ff9d90,
+                           (void *) func_01ff9898, (void *) func_020595b0, (void *) func_02059220,
+                           (void *) func_02058bb4, (void *) func_02058ad4, (void *) func_01ff9d00,
+                           (void *) func_020587b4, (void *) func_02058424};
 
 void func_02058424(Unk02058424 *a) {
     u32 l0;
@@ -248,4 +272,592 @@ void func_02058ad4(Unk02058424 *a) {
         a->mUnk_34(a);
     }
     a->mUnk_00 += 9;
+}
+
+extern Unk02058bb4N data_020912b0[];
+
+extern void func_01ff9010(void);
+extern s32 G3X_GetVectorMtx(void *dest);
+extern s32 G3X_GetClipMtx(void *dest);
+extern void G3_MultMtx33(const void *mtx);
+extern void G3_MultMtx43(const void *mtx);
+extern void G3_LoadMtx43(const void *mtx);
+
+void func_02058bb4(Unk02058bb4A *a) {
+    Unk02058bb4C *b;
+    Unk02058bb4M *e;
+    s64 f;
+    u32 d;
+    Unk02058bb4M g;
+    u8 *h;
+    u32 i;
+    u32 m;
+    Unk02058bb4N *n;
+    s32 *o;
+    s32 p;
+    b = a->mUnk_04->mUnk_04;
+    d = a->mUnk_00[2];
+    e = (Unk02058bb4M *) ((u8 *) b + b->mUnk_10);
+    f = 0;
+    h = a->mUnk_00 + 3;
+    MIi_CpuClearFast(0, (u32 *) (&g), 84);
+    func_01ff9010();
+    *((vu32 *) 0x04000440) = 0;
+    *((vu32 *) 0x0400044c) = 1;
+    *((vu32 *) 0x04000454) = 0;
+    *((vu32 *) 0x04000440) = 2;
+    i = 0;
+    for (; i < d; i++) {
+        u32 j;
+        j = h[1];
+        m = (u32) (1 << (j & 31)) & *((volatile u32 *) (&a->mUnk_cc[j >> 5]));
+        n = (Unk02058bb4N *) ((u8 *) data_020912b0 + (s32) (j * 100));
+        if (m == 0) {
+            a->mUnk_cc[j >> 5] |= (u32) (1 << (j & 31));
+            *((vu32 *) 0x04000450) = h[0];
+            *((vu32 *) 0x04000440) = 1;
+            G3_MultMtx43(&e[j]);
+        }
+        if (i != 0) {
+            g.mUnk_30[0] = (s32) (g.mUnk_30[0] + (f * o[0] >> 12));
+            g.mUnk_30[1] = (s32) (g.mUnk_30[1] + (f * o[1] >> 12));
+            g.mUnk_30[2] = (s32) (g.mUnk_30[2] + (f * o[2] >> 12));
+            g.mUnk_30[3] = (s32) (g.mUnk_30[3] + (f * o[3] >> 12));
+            g.mUnk_30[4] = (s32) (g.mUnk_30[4] + (f * o[4] >> 12));
+            g.mUnk_30[5] = (s32) (g.mUnk_30[5] + (f * o[5] >> 12));
+            g.mUnk_30[6] = (s32) (g.mUnk_30[6] + (f * o[6] >> 12));
+            g.mUnk_30[7] = (s32) (g.mUnk_30[7] + (f * o[7] >> 12));
+            g.mUnk_30[8] = (s32) (g.mUnk_30[8] + (f * o[8] >> 12));
+        }
+        if (m == 0) {
+            while (G3X_GetClipMtx(n) != 0) {
+            }
+
+            *((vu32 *) 0x04000440) = 2;
+            G3_MultMtx33(&e[j].mUnk_30);
+        }
+        o = (s32 *) ((u8 *) (&data_020912b0[0].mUnk_40) + (s32) (j * 100));
+        p = h[2] << 4;
+        g.mUnk_00[0] = (s32) (g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12));
+        g.mUnk_00[1] = (s32) (g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12));
+        g.mUnk_00[2] = (s32) (g.mUnk_00[2] + ((s64) p * n->mUnk_00[2] >> 12));
+        g.mUnk_00[3] = (s32) (g.mUnk_00[3] + ((s64) p * n->mUnk_00[4] >> 12));
+        g.mUnk_00[4] = (s32) (g.mUnk_00[4] + ((s64) p * n->mUnk_00[5] >> 12));
+        g.mUnk_00[5] = (s32) (g.mUnk_00[5] + ((s64) p * n->mUnk_00[6] >> 12));
+        g.mUnk_00[6] = (s32) (g.mUnk_00[6] + ((s64) p * n->mUnk_00[8] >> 12));
+        g.mUnk_00[7] = (s32) (g.mUnk_00[7] + ((s64) p * n->mUnk_00[9] >> 12));
+        g.mUnk_00[8] = (s32) (g.mUnk_00[8] + ((s64) p * n->mUnk_00[10] >> 12));
+        g.mUnk_00[9] = (s32) (g.mUnk_00[9] + ((s64) p * n->mUnk_00[12] >> 12));
+        g.mUnk_00[10] = (s32) (g.mUnk_00[10] + ((s64) p * n->mUnk_00[13] >> 12));
+        g.mUnk_00[11] = (s32) (g.mUnk_00[11] + ((s64) p * n->mUnk_00[14] >> 12));
+        f = p;
+        h += 3;
+        if (m == 0) {
+            while (G3X_GetVectorMtx(o) != 0) {
+            }
+        }
+    }
+
+    g.mUnk_30[0] = (s32) (g.mUnk_30[0] + (f * o[0] >> 12));
+    g.mUnk_30[1] = (s32) (g.mUnk_30[1] + (f * o[1] >> 12));
+    g.mUnk_30[2] = (s32) (g.mUnk_30[2] + (f * o[2] >> 12));
+    g.mUnk_30[3] = (s32) (g.mUnk_30[3] + (f * o[3] >> 12));
+    g.mUnk_30[4] = (s32) (g.mUnk_30[4] + (f * o[4] >> 12));
+    g.mUnk_30[5] = (s32) (g.mUnk_30[5] + (f * o[5] >> 12));
+    g.mUnk_30[6] = (s32) (g.mUnk_30[6] + (f * o[6] >> 12));
+    g.mUnk_30[7] = (s32) (g.mUnk_30[7] + (f * o[7] >> 12));
+    g.mUnk_30[8] = (s32) (g.mUnk_30[8] + (f * o[8] >> 12));
+    G3_LoadMtx43(&g.mUnk_30);
+    *((vu32 *) 0x04000440) = 1;
+    G3_LoadMtx43(&g);
+    *((vu32 *) 0x04000440) = 0;
+    *((vu32 *) 0x04000450) = 1;
+    *((vu32 *) 0x04000440) = 2;
+    *((vu32 *) 0x0400044c) = a->mUnk_00[1];
+    a->mUnk_00 = a->mUnk_00 + (a->mUnk_00[2] + 1) * 3;
+}
+
+extern void func_01ff9010(void);
+extern s32 G3X_GetClipMtx(void *a);
+extern s32 G3X_GetVectorMtx(void *a);
+extern void G3X_Init(void);
+extern void func_02058184(void);
+
+extern u32 data_027e00c8[];
+extern s32 data_027e0114[];
+extern void (*data_02085468[])(Unk02059950T *a);
+extern void *(*data_02085338)(u32 a, u32 b, u32 c);
+extern void *(*data_02085340)(u32 a, u32 b, u32 c);
+extern void (*data_02085344)(void *a);
+extern void (*data_0208533c)(void *a);
+extern s32 data_02092bb8;
+
+void func_02059220(Unk02058424 *a, u32 b) {
+    u32 l0;
+    u32 l4;
+    s32 c[16];
+    s32 t1[16];
+    s32 t2[16];
+    u32 n = 2;
+    s32 *g0 = (data_02085530 + 12);
+    s32 *g1 = (data_02085530 + 15);
+    s32 *g2 = (data_02085530 + 3);
+    u32 st;
+    u32 f;
+
+    if (a->mUnk_08 & 0x200) {
+        if (b == 0x40 || b == 0x60) {
+            n++;
+        }
+        if (b == 0x20 || b == 0x60) {
+            n++;
+        }
+        a->mUnk_00 += n;
+        return;
+    }
+    if (b == 0x40 || b == 0x60) {
+        n++;
+        if (!(a->mUnk_08 & 0x100)) {
+            if (b == 0x40) {
+                l0 = a->mUnk_00[2];
+            } else {
+                l0 = a->mUnk_00[3];
+            }
+            func_01ff8f20(20, &l0, 1);
+        }
+    }
+    st = a->mUnk_2c ? a->mUnk_94 : 0;
+    if (st == 1) {
+        a->mUnk_08 &= ~0x40;
+        a->mUnk_2c(a);
+        st = a->mUnk_2c ? a->mUnk_94 : 0;
+        f = a->mUnk_08 & 0x40;
+    } else {
+        f = 0;
+    }
+    if (!(a->mUnk_08 & 0x100) && f == 0) {
+        func_01ff9010();
+        reg_G3X_GXFIFO = 0x151110;
+        reg_G3X_GXFIFO = 0;
+        reg_G3X_GXFIFO = 0;
+        while (G3X_GetClipMtx(c) != 0) {
+        }
+        if (data_027e00c8[63] & 1) {
+            MTX_Copy43To44_((const MtxFx43 *) (func_02057f50()), (MtxFx44 *) t1);
+            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
+        } else if (data_027e00c8[63] & 2) {
+            MTX_Copy43To44_((const MtxFx43 *) data_027e0114, (MtxFx44 *) t2);
+            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
+        }
+        g0[0] = c[12];
+        g0[1] = c[13];
+        g0[2] = c[14];
+        g1[0] = VEC_Mag((const Vec3 *) c);
+        g1[1] = VEC_Mag((const Vec3 *) (c + 4));
+        g1[2] = VEC_Mag((const Vec3 *) (c + 8));
+        if (c[5] != 0 || c[6] != 0) {
+            VEC_Normalize((const Vec3 *) (c + 4), (Vec3 *) (g2 + 3));
+            g2[7] = -g2[5];
+            g2[8] = g2[4];
+        } else {
+            VEC_Normalize((const Vec3 *) (c + 8), (Vec3 *) (g2 + 6));
+            g2[5] = -g2[7];
+            g2[4] = g2[8];
+        }
+        if (data_027e00c8[63] & 1) {
+            reg_G3X_GXFIFO = 0x171012;
+            MIi_CpuSend32((const u32 *) (data_02085530 + 1), &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
+            reg_G3X_GXFIFO = 0x1b19;
+            MIi_CpuSend32((const u32 *) (data_02085530 + 3), &reg_G3X_GXFIFO, 60);
+        } else if (data_027e00c8[63] & 2) {
+            reg_G3X_GXFIFO = 0x171012;
+            MIi_CpuSend32((const u32 *) (data_02085530 + 1), &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *) (func_02057ff0()), &reg_G3X_GXFIFO, 48);
+            reg_G3X_GXFIFO = 0x1b19;
+            MIi_CpuSend32((const u32 *) (data_02085530 + 3), &reg_G3X_GXFIFO, 60);
+        } else {
+            MIi_CpuSend32((const u32 *) data_02085530, &reg_G3X_GXFIFO, 72);
+        }
+    }
+    if (st != 3) {
+        f = 0;
+    } else {
+        a->mUnk_08 &= ~0x40;
+        a->mUnk_2c(a);
+        f = a->mUnk_08 & 0x40;
+    }
+    if (b == 0x20 || b == 0x60) {
+        n++;
+        if (f == 0 && !(a->mUnk_08 & 0x100)) {
+            l4 = a->mUnk_00[2];
+            func_01ff8f20(19, &l4, 1);
+        }
+    }
+    a->mUnk_00 += n;
+}
+
+void func_020595b0(Unk02058424 *a, u32 b) {
+    u32 l0;
+    u32 l4;
+    s32 c[16];
+    s32 t1[16];
+    s32 t2[16];
+    u32 n = 2;
+    s32 *g0 = (data_020854e8 + 12);
+    s32 *g1 = (data_020854e8 + 15);
+    u32 st;
+    u32 f;
+
+    if (a->mUnk_08 & 0x200) {
+        if (b == 0x40 || b == 0x60) {
+            n++;
+        }
+        if (b == 0x20 || b == 0x60) {
+            n++;
+        }
+        a->mUnk_00 += n;
+        return;
+    }
+    if (b == 0x40 || b == 0x60) {
+        n++;
+        if (!(a->mUnk_08 & 0x100)) {
+            if (b == 0x40) {
+                l0 = a->mUnk_00[2];
+            } else {
+                l0 = a->mUnk_00[3];
+            }
+            func_01ff8f20(20, &l0, 1);
+        }
+    }
+    st = a->mUnk_28 ? a->mUnk_93 : 0;
+    if (st == 1) {
+        a->mUnk_08 &= ~0x40;
+        a->mUnk_28(a);
+        st = a->mUnk_28 ? a->mUnk_93 : 0;
+        f = a->mUnk_08 & 0x40;
+    } else {
+        f = 0;
+    }
+    if (!(a->mUnk_08 & 0x100) && f == 0) {
+        func_01ff9010();
+        reg_G3X_GXFIFO = 0x151110;
+        reg_G3X_GXFIFO = 0;
+        reg_G3X_GXFIFO = 0;
+        while (G3X_GetClipMtx(c) != 0) {
+        }
+        if (data_027e00c8[63] & 1) {
+            MTX_Copy43To44_((const MtxFx43 *) (func_02057f50()), (MtxFx44 *) t1);
+            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
+        } else if (data_027e00c8[63] & 2) {
+            MTX_Copy43To44_((const MtxFx43 *) data_027e0114, (MtxFx44 *) t2);
+            MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
+        }
+        g0[0] = c[12];
+        g0[1] = c[13];
+        g0[2] = c[14];
+        g1[0] = VEC_Mag((const Vec3 *) c);
+        g1[1] = VEC_Mag((const Vec3 *) (c + 4));
+        g1[2] = VEC_Mag((const Vec3 *) (c + 8));
+        if (data_027e00c8[63] & 1) {
+            reg_G3X_GXFIFO = 0x171012;
+            MIi_CpuSend32((const u32 *) (data_020854e8 + 1), &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
+            reg_G3X_GXFIFO = 0x1b19;
+            MIi_CpuSend32((const u32 *) (data_020854e8 + 3), &reg_G3X_GXFIFO, 60);
+        } else if (data_027e00c8[63] & 2) {
+            reg_G3X_GXFIFO = 0x171012;
+            MIi_CpuSend32((const u32 *) (data_020854e8 + 1), &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32((const u32 *) (func_02057ff0()), &reg_G3X_GXFIFO, 48);
+            reg_G3X_GXFIFO = 0x1b19;
+            MIi_CpuSend32((const u32 *) (data_020854e8 + 3), &reg_G3X_GXFIFO, 60);
+        } else {
+            MIi_CpuSend32((const u32 *) data_020854e8, &reg_G3X_GXFIFO, 72);
+        }
+    }
+    if (st != 3) {
+        f = 0;
+    } else {
+        a->mUnk_08 &= ~0x40;
+        a->mUnk_28(a);
+        f = a->mUnk_08 & 0x40;
+    }
+    if (b == 0x20 || b == 0x60) {
+        n++;
+        if (f == 0 && !(a->mUnk_08 & 0x100)) {
+            l4 = a->mUnk_00[2];
+            func_01ff8f20(19, &l4, 1);
+        }
+    }
+    a->mUnk_00 += n;
+}
+
+void func_020598e0(u32 *a, Unk020598e0 *b) {
+    s32 i;
+    s32 j;
+
+    if (b == 0) {
+        return;
+    }
+    do {
+        j = 0;
+        for (i = 0; i < b->mUnk_19; i++) {
+            if (b->mUnk_1a[i] & 0x100) {
+                a[i >> 5] |= 1 << (i & 31);
+            }
+        }
+        b = b->mUnk_10;
+    } while (b != 0);
+}
+
+void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d) {
+    u32 w[7];
+    Unk02059950T t;
+    u32 s0[3];
+    u32 s1[3];
+    Unk0205a094B *p;
+    Unk0205a094D *dd;
+    Unk0205a094E *e;
+    Unk0205a094M *k;
+    u32 *q;
+    u8 *r;
+    Unk0205a094D *dd2;
+    Unk0205a094E *e2;
+    s32 *rr;
+
+    u32 v;
+    void (*fn)(Unk02059950T *a);
+    s32 x = a->mUnk_1c;
+    s32 y;
+
+    if (x != 0x1000) {
+        s0[0] = x;
+        s0[1] = x;
+        s0[2] = x;
+        func_01ff8f20(27, s0, 3);
+    }
+    if (d != 0) {
+        p = (Unk0205a094B *) ((u8 *) a + a->mUnk_08);
+        dd = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
+        e = (Unk0205a094E *) ((u8 *) dd + dd->mUnk_00 * b);
+        k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
+        if ((k->mUnk_0c & 0x1f0000) == 0) {
+            return;
+        }
+        w[0] = 0x293130;
+        w[1] = k->mUnk_04;
+        w[2] = k->mUnk_08;
+        v = k->mUnk_0c;
+        w[3] = v;
+        if (k->mUnk_1e & 0x20) {
+            w[3] = v & ~0x1f0000;
+        }
+        w[4] = 0x2b2a;
+        w[5] = k->mUnk_14;
+        w[6] = k->mUnk_1c;
+        func_01ff8f20(w[0], &w[1], 6);
+        if (k->mUnk_1e & 1) {
+            fn = data_02085468[a->mUnk_16];
+            t.mUnk_00 = 8;
+            t.mUnk_2c = k->mUnk_20;
+            t.mUnk_2e = k->mUnk_22;
+            t.mUnk_30 = k->mUnk_24;
+            t.mUnk_34 = k->mUnk_28;
+            q = &k->mUnk_2c;
+            if (!(k->mUnk_1e & 2)) {
+                t.mUnk_18 = q[0];
+                t.mUnk_1c = q[1];
+                q += 2;
+            } else {
+                t.mUnk_00 |= 1;
+            }
+            if (!(k->mUnk_1e & 4)) {
+                t.mUnk_20 = ((s16 *) q)[0];
+                t.mUnk_22 = ((s16 *) q)[1];
+                q = (u32 *) ((s16 *) q + 2);
+            } else {
+                t.mUnk_00 |= 2;
+            }
+            if (!(k->mUnk_1e & 8)) {
+                t.mUnk_24 = q[0];
+                t.mUnk_28 = q[1];
+            } else {
+                t.mUnk_00 |= 4;
+            }
+            fn(&t);
+        }
+    }
+    r = (u8 *) a + a->mUnk_0c;
+    dd2 = (Unk0205a094D *) (r + *(u16 *) (r + 6));
+    e2 = (Unk0205a094E *) ((u8 *) dd2 + dd2->mUnk_00 * c);
+    rr = (s32 *) (r + e2->mUnk_04);
+    func_01ff9084((u32 *) ((u8 *) rr + rr[2]), rr[3]);
+    y = a->mUnk_20;
+    if (y != 0x1000) {
+        s1[0] = y;
+        s1[1] = y;
+        s1[2] = y;
+        func_01ff8f20(27, s1, 3);
+    }
+}
+
+void func_02059b58(s32 a) {
+    data_02092bb8 = a;
+}
+
+BOOL func_02059b68(u32 *a) {
+    void *tex;
+    u32 v7;
+    u32 v6;
+    u32 vl;
+    BOOL fb;
+    BOOL f9;
+    BOOL f8;
+
+    switch (a[0]) {
+        case 0x30444d42:
+        case 0x30585442:
+            fb = 1;
+            f9 = 1;
+            f8 = 1;
+            tex = (void *) NNS_G3dGetTex((NNSG3dResFileHeader *) a);
+            if (tex != 0) {
+                v7 = NNS_G3dTexGetRequiredSize(tex);
+                v6 = NNS_G3dTex4x4GetRequiredSize(tex);
+                vl = NNS_G3dPlttGetRequiredSize(tex);
+
+                if (v7 != 0) {
+                    v7 = (u32) data_02085338(v7, 0, 0);
+                    if (v7 == 0) {
+                        fb = 0;
+                    }
+                } else {
+                    v7 = 0;
+                }
+                if (v6 != 0) {
+                    v6 = (u32) data_02085338(v6, 1, 0);
+                    if (v6 == 0) {
+                        f9 = 0;
+                    }
+                } else {
+                    v6 = 0;
+                }
+                if (vl != 0) {
+                    vl = (u32) data_02085340(vl, ((u16 *) tex)[16] & 0x8000, 0);
+                    if (vl == 0) {
+                        f8 = 0;
+                    }
+                } else {
+                    vl = 0;
+                }
+                if (!fb || !f9 || !f8) {
+                    data_02085344((void *) vl);
+                    data_0208533c((void *) v6);
+                    data_0208533c((void *) v7);
+                    return 0;
+                }
+                NNS_G3dTexSetTexKey(tex, v7, v6);
+                NNS_G3dPlttSetPlttKey(tex, vl);
+                func_02057a8c(tex, 1);
+                func_02057a14(tex, 1);
+            }
+            if (a[0] == 0x30444d42) {
+                void *m = (void *) NNS_G3dGetMdlSet((const NNSG3dResFileHeader *) a);
+
+                if (tex != 0) {
+                    func_0205768c(m, tex);
+                }
+            }
+            return 1;
+        case 0x30415642:
+        case 0x30414d42:
+        case 0x30414342:
+        case 0x30415442:
+        case 0x30505442:
+            return 1;
+        default:
+            return 0;
+    }
+}
+
+void func_02059dc0(void) {
+    G3X_Init();
+    func_02058184();
+    reg_G3X_GXSTAT = (reg_G3X_GXSTAT & ~0xc0000000) | 0x80000000;
+}
+
+void func_02059df0(void *a, void *b) {
+    s32 m[16];
+
+    func_01ff9010();
+    reg_G3_MTX_MODE = 0;
+    reg_G3_MTX_PUSH = 0;
+    reg_G3_MTX_IDENTITY = 0;
+    if (a != 0) {
+        while (G3X_GetClipMtx(m) != 0) {
+        }
+        MTX_Copy44To43_((const MtxFx44 *) m, (MtxFx43 *) a);
+    }
+    if (b != 0) {
+        while (G3X_GetVectorMtx(b) != 0) {
+        }
+    }
+    reg_G3_MTX_POP = 1;
+    reg_G3_MTX_MODE = 2;
+}
+
+void func_02059e90(Unk0205a094 *a, s32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        NNS_G3dMdlSetMdlFogEnableFlag((NNSG3dResMdl *) a, i, b);
+    }
+}
+
+void func_02059ed0(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a094(a, i, b);
+    }
+}
+
+void func_02059f10(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a0d8(a, i, b);
+    }
+}
+
+void func_02059f50(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a11c(a, i, b);
+    }
+}
+
+void func_02059f90(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a160(a, i, b);
+    }
+}
+
+void func_02059fd0(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a1e8(a, i, b);
+    }
+}
+
+void func_0205a010(Unk0205a094 *a, u32 b) {
+    u32 i;
+
+    for (i = 0; i < a->mUnk_18; i++) {
+        func_0205a22c(a, i, b);
+    }
 }

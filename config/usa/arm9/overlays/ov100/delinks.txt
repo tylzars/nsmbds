@@ -7,13 +7,50 @@
 
 // provisional: file name and boundaries
 src/ov100/code_02185600_ov100.cpp:
-    .text       start:0x02185600 end:0x02186b1c
+    .text       start:0x02185600 end:0x02185a80
+    .rodata     start:0x02188e4c end:0x02188e54
+    .data       start:0x02188fe0 end:0x021890f4
+
+// provisional: file name and boundaries
+src/ov100/code_02185a80_ov100.cpp:
+    .text       start:0x02185a80 end:0x02186b1c
+    .rodata     start:0x02188e54 end:0x02188e68
+    .data       start:0x021891c4 end:0x021892d8
 
 // provisional: file name and boundaries
 src/ov100/code_02186b1c_ov100.cpp:
-    .text       start:0x02186b1c end:0x02188050
+    .text       start:0x02186b1c end:0x02186e38
+    .rodata     start:0x02188e68 end:0x02188eb0
+    .data       start:0x021892d8 end:0x021893f8
 
 // provisional: file name and boundaries
-src/ov100/code_02188050_ov100.cpp:
-    .text       start:0x02188050 end:0x02188e4c
+src/ov100/code_02186e38_ov100.cpp:
+    .text       start:0x02186e38 end:0x02187160
+    .rodata     start:0x02188eb0 end:0x02188ee8
+    .data       start:0x021893f8 end:0x02189518
+
+// provisional: file name and boundaries
+src/ov100/code_02187160_ov100.cpp:
+    .text       start:0x02187160 end:0x0218747c
+    .rodata     start:0x02188ee8 end:0x02188f30
+    .data       start:0x02189518 end:0x02189638
+
+// provisional: file name and boundaries
+src/ov100/code_0218747c_ov100.cpp:
+    .text       start:0x0218747c end:0x02187b30
+    .rodata     start:0x02188f30 end:0x02188f38
+    .data       start:0x02189650 end:0x02189770
+
+// provisional: file name and boundaries
+src/ov100/code_02187b30_ov100.cpp:
+    .text       start:0x02187b30 end:0x02188d04
     .init       start:0x02188f80 end:0x02188fd0
+    .rodata     start:0x02188f38 end:0x02188f80
+    .ctor       start:0x02188fd0 end:0x02188fd4
+    .data       start:0x02189770 end:0x021898ac
+    .bss        start:0x021899c0 end:0x021899d0
+
+// provisional: file name and boundaries
+src/ov100/code_02188d04_ov100.cpp:
+    .text       start:0x02188d04 end:0x02188e4c
+    .data       start:0x021898ac end:0x021899c0

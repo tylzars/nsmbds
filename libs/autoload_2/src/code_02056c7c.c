@@ -3,9 +3,6 @@
 
 extern void func_020045ec(void);
 
-extern Unk02056c7cA data_02085364[5];
-extern Unk02056c7cA *data_02085348[2];
-extern Unk02056c7cA *data_02085350[5];
 extern Unk02057030A data_0208fea0;
 extern u16 data_0208fe9c;
 extern u32 (*data_02085338)(u32, u32);
@@ -15,6 +12,20 @@ extern s32 (*data_02085344)(void);
 
 // non-matching: each test branches directly (beq, bne, bcs after the cmp), not through moveq r0, #1, movne r0, #1, moveq r0, #0 and cmp r0, #0
 // before the branch; size 0xd8 vs 0x158
+
+extern Unk02056c7cA data_02085364[5];
+u32 (*data_02085338)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
+s32 (*data_0208533c)(void) = func_02056c7c;
+s32 (*data_02085344)(void) = func_02056c8c;
+u32 (*data_02085340)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
+Unk02056c7cA *data_02085348[2] = {&data_02085364[0], &data_02085364[3]};
+Unk02056c7cA *data_02085350[5] = {&data_02085364[4], &data_02085364[3], &data_02085364[0], &data_02085364[2],
+                                  &data_02085364[1]};
+Unk02056c7cA data_02085364[5] = {{-1, -1, 0, 0, 0, -1, 0},
+                                 {-1, -1, 0, 1, 1, -1, 0x20000},
+                                 {-1, -1, 0, 1, 2, -1, 0x30000},
+                                 {-1, -1, 0, 0, 3, -1, 0x40000},
+                                 {-1, -1, 0, 0, 4, -1, 0x60000}};
 static inline BOOL func_02057520_inline1(NNSiFndArchiveHeader *a, u32 s) {
     if (a != 0 && a->mSignature == s) {
         return 1;

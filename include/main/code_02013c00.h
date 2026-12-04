@@ -118,7 +118,7 @@ extern MtxFx43 data_0208b6e8;
 extern Unk0200bed4A data_ov011_0212ea00;
 extern Unk0200bed4A data_ov011_0212e700;
 extern Unk0200bed4A data_ov011_0212e9e8;
-extern Unk0200bed4A data_ov011_0212f54c;
+extern Unk0200bed4A data_ov011_0212f54c[];
 extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cad8c[];
 

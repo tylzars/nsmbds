@@ -11,7 +11,6 @@
 typedef struct Unk0207a294 Unk0207a294;
 extern u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d);
 extern Unk0209804c *data_0209804c;
-extern u8 data_02085748;
 extern u32 data_02097ec8;
 
 extern void func_020045ec(void);
@@ -21,6 +20,8 @@ struct Unk0207a414;
 extern u32 func_0207a5a4(struct Unk0207a414 *a);
 extern void func_0207a414(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 extern s32 func_02076c50(s32 a, u16 b, void *c);
+
+u8 data_02085748 = 0xff;
 
 void func_020750c0(void *a) {
     u16 i;

@@ -90,9 +90,9 @@ _ZN11Unk0218f0ac19func_ov118_0218f8f4EP18UnkStruct_020391e8ji kind:function(arm,
 _ZN11Unk0218f0ac19func_ov118_0218f9d4Ei kind:function(arm,size=0x38) addr:0x0218f9d4
 _ZN11Unk0218f0ac19func_ov118_0218fa0cEv kind:function(arm,size=0x60) addr:0x0218fa0c
 _ZN11Unk0218f0ac19func_ov118_0218fa6cEv kind:function(arm,size=0x4) addr:0x0218fa6c
-data_ov118_0218fa70 kind:data(any) addr:0x0218fa70
+data_ov118_0218fa70 kind:data(word[7]) addr:0x0218fa70
 data_ov118_0218fa8c kind:data(any) addr:0x0218fa8c
-data_ov118_0218fa90 kind:data(any) addr:0x0218fa90
+data_ov118_0218fa90 kind:data(word[27]) addr:0x0218fa90
 data_ov118_0218fafc kind:data(any) addr:0x0218fafc
 data_ov118_0218fb00 kind:data(any) addr:0x0218fb00
 __sinit_ov118_0218fb0c kind:function(arm,size=0xe0) addr:0x0218fb0c
@@ -104,7 +104,7 @@ data_ov118_0218fc18 kind:data(any) addr:0x0218fc18
 data_ov118_0218fc20 kind:data(any) addr:0x0218fc20
 data_ov118_0218fc28 kind:data(any) addr:0x0218fc28
 data_ov118_0218fc30 kind:data(any) addr:0x0218fc30
-data_ov118_0218fc44 kind:data(any) addr:0x0218fc44
+data_ov118_0218fc44 kind:data(word[67]) addr:0x0218fc44
 data_ov118_0218fd50 kind:data(any) addr:0x0218fd50
 data_ov118_0218fd58 kind:data(any) addr:0x0218fd58
 data_ov118_0218fd60 kind:data(any) addr:0x0218fd60
@@ -113,7 +113,7 @@ data_ov118_0218fd70 kind:data(any) addr:0x0218fd70
 data_ov118_0218fd78 kind:data(any) addr:0x0218fd78
 data_ov118_0218fd80 kind:data(any) addr:0x0218fd80
 data_ov118_0218fd88 kind:data(any) addr:0x0218fd88
-data_ov118_0218fd9c kind:data(any) addr:0x0218fd9c
+data_ov118_0218fd9c kind:data(word[67]) addr:0x0218fd9c
 data_ov118_0218fea8 kind:data(any) addr:0x0218fea8
 data_ov118_0218feac kind:data(any) addr:0x0218feac
 data_ov118_0218feb4 kind:data(any) addr:0x0218feb4
@@ -133,6 +133,6 @@ data_ov118_0219002c kind:data(any) addr:0x0219002c
 data_ov118_02190034 kind:data(any) addr:0x02190034
 data_ov118_02190048 kind:data(any) addr:0x02190048
 data_ov118_02190160 kind:bss addr:0x02190160
-data_ov118_02190164 kind:bss addr:0x02190164
+data_ov118_02190164 kind:bss(size=0x38) addr:0x02190164
 data_ov118_0219019c kind:bss addr:0x0219019c
 data_ov118_021901bc kind:bss addr:0x021901bc

@@ -3,8 +3,7 @@
 #include "code_02066a60.h"
 #include "code_02066e98.h"
 
-extern u32 data_02085714;
-
+u32 data_02085714 = 3;
 
 void func_02062530(void) {
     s32 i;

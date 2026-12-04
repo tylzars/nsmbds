@@ -14,7 +14,6 @@ extern Unk0206f9e4 *data_02096b4c;
 extern OSMessageQueue data_02096b50;
 extern OSMessage data_02096b70[];
 extern Unk0206fae4 data_02096be0[];
-extern u32 data_02085730;
 
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
@@ -22,6 +21,8 @@ extern s32 WMi_CheckStateEx(s32 a, ...);
 extern void WmClearFifoRecvFlag(void);
 extern void func_020689f0(void);
 extern void func_0206ddc8(void);
+
+u32 data_02085730 = 0x10000;
 
 u16 func_0206fec4(void) {
     u32 b[3];

@@ -1,8 +1,9 @@
 #include "code_02060d78.h"
 #include "registers.h"
 
-extern u16 data_02085710;
 extern u16 data_02094244;
+
+u16 data_02085710 = 1;
 
 void func_02060dec(void) {
     u16 a;

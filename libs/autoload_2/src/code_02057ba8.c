@@ -1,13 +1,28 @@
 #include "code_02057ba8.h"
 #include "code_02066e98.h"
 #include "code_01ff8be0.h"
+#include "code_0205bbd4.h"
+#include "code_0205b64c.h"
+#include "code_0205b34c.h"
+#include "code_020580c4.h"
+#include "code_020583cc.h"
+#include "code_01ffaa50.h"
 
-
-extern NNSG3dFuncAnmBlendMat data_020853fc;
-extern NNSG3dFuncAnmBlendJnt data_020853f8;
-extern NNSG3dFuncAnmBlendVis data_020853f4;
-extern u32 data_020853dc;
-extern Unk02057e20A data_02085400[];
+typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
+NNSG3dFuncAnmBlendMat data_020853fc = (NNSG3dFuncAnmBlendMat) func_020583cc;
+NNSG3dFuncAnmBlendJnt data_020853f8 = (NNSG3dFuncAnmBlendJnt) func_01ffaa50;
+NNSG3dFuncAnmBlendVis data_020853f4 = (NNSG3dFuncAnmBlendVis) func_020582ec;
+u32 data_020853f0 = (u32) func_0205b3e0;
+u32 data_020853ec = (u32) func_0205bbd4;
+u32 data_020853e8 = (u32) func_0205b7d8;
+u32 data_020853e4 = (u32) func_01ffad38;
+u32 data_020853e0 = (u32) func_0205be40;
+Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) func_0205b4ac},
+                                  {0x4d, 0x5450, (Unk02057e20Fn) func_0205bd90},
+                                  {0x4d, 0x5441, (Unk02057e20Fn) func_0205b824},
+                                  {0x56, 0x5641, (Unk02057e20Fn) func_0205be80},
+                                  {0x4a, 0x4341, (Unk02057e20Fn) func_0205b34c}};
+u32 data_020853dc = 5;
 
 void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d) {
     u32 e;

@@ -22,8 +22,9 @@ extern u32 data_02096100;
 extern Unk0206a7a8 data_02096104;
 extern Unk0206a7a8 data_0209610c;
 extern FSArchive data_02096114;
-extern u8 data_02085720[];
 extern u8 data_02042928[];
+
+u8 data_02085720[4] = {'r', 'o', 'm', 0};
 
 void func_0206aac4(u32 a, u32 b, u32 c) {
     OSIntrMode d;

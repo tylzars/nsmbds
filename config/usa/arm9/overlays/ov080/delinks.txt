@@ -7,15 +7,25 @@
 
 // provisional: file name and boundaries
 src/ov080/code_021799c0_ov080.cpp:
-    .text       start:0x021799c0 end:0x0217ae68
     .init       start:0x0217d360 end:0x0217d538
+    .text       start:0x021799c0 end:0x0217b918
+    .rodata     start:0x0217d26c end:0x0217d2d0
+    .ctor       start:0x0217d64c end:0x0217d650
 
 // provisional: file name and boundaries
-src/ov080/code_0217ae68_ov080.cpp:
-    .text       start:0x0217ae68 end:0x0217c32c
+src/ov080/code_0217b918_ov080.cpp:
+    .text       start:0x0217b918 end:0x0217bff0
     .init       start:0x0217d538 end:0x0217d55c
+    .rodata     start:0x0217d2d0 end:0x0217d300
+    .ctor       start:0x0217d650 end:0x0217d654
+    .data       start:0x0217d808 end:0x0217d930
+    .bss        start:0x0217db10 end:0x0217db18
 
 // provisional: file name and boundaries
-src/ov080/code_0217c32c_ov080.cpp:
-    .text       start:0x0217c32c end:0x0217d26c
+src/ov080/code_0217bff0_ov080.cpp:
+    .text       start:0x0217bff0 end:0x0217d26c
     .init       start:0x0217d55c end:0x0217d64c
+    .rodata     start:0x0217d300 end:0x0217d360
+    .ctor       start:0x0217d654 end:0x0217d658
+    .data       start:0x0217d930 end:0x0217da90
+    .bss        start:0x0217db18 end:0x0217db50

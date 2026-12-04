@@ -3,12 +3,18 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 #include "code_02054a64.h"
+#include "code_020533dc.h"
+#include "code_0205339c.h"
 
 extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 extern const s16 data_02080304[];
+
+void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {func_020535f8, func_02053540};
+void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, func_020533dc,
+                                                      (void (*)(s32, s32, MtxFx43 *)) func_02053484};
 
 static inline void func_020507b4_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);

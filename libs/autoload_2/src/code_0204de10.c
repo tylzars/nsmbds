@@ -38,8 +38,12 @@ extern s16 data_0208fc00[];
 extern u32 data_0208fc08[][4];
 extern u32 data_0208fc18[];
 extern Unk0204de10 data_0208fd48[];
-extern s32 data_02085308;
-extern s32 data_0208530c;
+
+extern char data_02085310[];
+s32 data_0208530c = 0x100;
+s32 data_02085308 = 0x100;
+char *data_02085304 = data_02085310;
+char data_02085310[] = "/sound_data.sdat";
 
 s32 func_0204e87c(s32 a, s32 b) {
     s32 i;

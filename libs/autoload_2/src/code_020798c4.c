@@ -5,7 +5,6 @@
 
 extern Unk02078f50 *data_02098048;
 extern Unk0209804c *data_0209804c;
-extern u32 data_02085768;
 
 extern void func_02078384(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
@@ -13,6 +12,9 @@ extern void func_0207a13c(void);
 extern u32 func_0207a1b0(void);
 extern void func_020045ec(void);
 extern void OS_SpinWait(u32 a);
+
+u32 data_02085768 = 1;
+u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
 void func_020798c4(WirelessMessage *a) {
     u32 c;

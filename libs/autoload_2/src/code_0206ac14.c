@@ -13,8 +13,10 @@ extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 OverlaySignatures[];
 extern Unk0206ae18 data_02043378;
-extern u8 *data_02085724;
-extern u32 data_02085728;
+
+extern u8 data_02084870[];
+u8 *data_02085724 = data_02084870;
+u32 data_02085728 = 0x40;
 
 u32 func_0206ae18(const Unk0206ae18 *a, const u8 *b, u32 c) {
     u8 d[0x14];
