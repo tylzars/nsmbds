@@ -26,11 +26,18 @@ Output -> source rules: docs/matching.md. Compiler versions and flags: docs/comp
 - tools/link_check.py says per unit READY, ORDER (functions out of order) or DATA (sections without a range).
   tools/try_link.py links matching units in batches and keeps those that leave the ROM matching;
   tools/mark_complete.py adds or removes a unit's `complete` line. A unit is complete once every function matches.
+- A class whose complete destructor (D1) sits right before its deleting destructor (D0) in the module has its destructor
+  defined in the class body (`virtual ~X() {}`): both are then emitted, D1 first, where the vtable is. A destructor
+  defined out of line (`X::~X() {}`) gives D0 first, at its definition (src/ov006/code_020cc2e0_ov006.cpp, D1 first;
+  src/ov005/code_020cc2e0_ov005.cpp, D0 first). The vtable then also moves: two vtables of one size that come out
+  in the reverse of their address order can be this (src/ov025/code_0213cf84_ov025.cpp).
 
 ## Data
 - Data goes into C as typed definitions (structs, arrays, `&Class::func` constants), no raw byte blobs.
 - Data ranges in delinks.txt are written by `tools/data_ranges.py <unit> --write`, never by hand. It leaves an object
   that nothing reads out of the ranges.
+- objdiff pairs data symbols by name, so symbols.txt splits each owned range the way the compiled object does: no
+  row inside an object, a row at each object start, with the compiled name and size.
 - The order of a file's constants and definitions: docs/matching.md, Data Order.
 
 ## Asm
