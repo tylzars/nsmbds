@@ -418,7 +418,7 @@ s32 UnkStruct_0218ff00::func_v0() {
     mUnk_2bd = (u8) v1.mUnk_14 & 1;
     mUnk_9c.mUnk_06 = data_ov118_0218fea8[mUnk_2bd];
     mUnk_9c.mUnk_08 = 0;
-    mUnk_484.func_0201bd60(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, (UnkStruct_020030d8 *) &mUnk_ec);
+    mUnk_484.func_0201bd60(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mUnk_ec);
     mUnk_484.func_0201c080();
     mUnk_3b4 = 1;
     mUnk_36c.mUnk_04 = 0x200;

@@ -1,4 +1,5 @@
 #include "ov034/code_02141e80_ov034.h"
+#include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov034/unk_types.h"
@@ -36,7 +37,7 @@ void UnkStruct_020a4820::func_ov034_02141f58(UnkStruct_020a4820 *b) {
     if (b->mUnk_14.mUnk_11 != 9) {
         u8 v1 = mUnk_a4;
         if (v1 == 0) {
-            BOOL v2 = *(s32 *) ((u8 *) q + 0x9b0) == 0x8000;
+            BOOL v2 = (s32) ((UnkStruct_021284e8 *) q)->mUnk_9b0 == 0x8000;
             if (v2 != 0) {
                 goto L1;
             }
@@ -44,7 +45,7 @@ void UnkStruct_020a4820::func_ov034_02141f58(UnkStruct_020a4820 *b) {
         if (v1 != 1) {
             return;
         }
-        BOOL v3 = *(s32 *) ((u8 *) q + 0x9b0) == 0;
+        BOOL v3 = (s32) ((UnkStruct_021284e8 *) q)->mUnk_9b0 == 0;
         if (v3 == 0) {
             return;
         }

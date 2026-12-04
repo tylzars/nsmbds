@@ -279,7 +279,7 @@ BOOL UnkStruct_0214929c::func_ov042_02149f0c() {
             }
             ((UnkStruct_020986e0 *) this)->func_ov000_0209a5bc(r5, 0x480, 0);
         }
-        if (*(u16 *) ((u8 *) r4 + 0xc) == 0x1f) {
+        if (r4->mUnk_0c == 0x1f) {
             return 0;
         }
         UnkStruct_0214929c::func_v49();

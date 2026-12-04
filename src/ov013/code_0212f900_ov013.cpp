@@ -3167,7 +3167,7 @@ void UnkStruct_021388a8::func_ov013_02131048() {
 void UnkStruct_021388a8::func_ov013_02130f68() {
     UnkStruct_021284e8 *r5 = (UnkStruct_021284e8 *) func_02020608(0);
     UnkStruct_02039208 v = func_ov011_0212bbdc(r5);
-    Vec3 *q = (Vec3 *) ((u8 *) r5 + 0x574);
+    Vec3 *q = &r5->mUnk_2c4.mUnk_1cc[4].mRows[3];
     UnkStruct_02039208 w(*q);
     s16 t = func_02043b6c(v.x - mUnk_a6c.x, -(v.y - mUnk_a6c.y));
     s16 h;
@@ -3199,7 +3199,7 @@ BOOL UnkStruct_021388a8::func_ov013_02130f08() {
 void UnkStruct_021388a8::func_ov013_02130e58() {
     UnkStruct_021284e8 *r5 = (UnkStruct_021284e8 *) func_02020608(0);
     UnkStruct_02039208 v = func_ov011_0212bbdc(r5);
-    Vec3 *q = (Vec3 *) ((u8 *) r5 + 0x574);
+    Vec3 *q = &r5->mUnk_2c4.mUnk_1cc[4].mRows[3];
     UnkStruct_02039208 w(*q);
     if (v.y - 0x10000 >= mUnk_a6c.y) {
         func_020433f8((s16 *) &mUnk_ad2, -0x2000, 0x400);

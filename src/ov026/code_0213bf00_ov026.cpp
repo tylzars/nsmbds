@@ -136,7 +136,7 @@ void UnkStruct_0213d88c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         func_ov026_0213d1a0();
         return;
     }
-    s32 v1 = *(s32 *) ((u8 *) a + 0x4c);
+    s32 v1 = a->mUnk_3c[4];
     if (!func_ov026_0213c1d4_inline(&mUnk_4bc, data_ov026_0213d868)) {
         return;
     }

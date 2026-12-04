@@ -62,7 +62,7 @@ BOOL UnkStruct_0217749c::func_ov070_02175ad8(s32 a) {
         } else if (mUnk_3fc != 0) {
             UnkStruct_0201325c *v3 = func_0204d6a8(mUnk_3fc);
             if (v3 != 0) {
-                *(u16 *) ((u8 *) v3 + 0x2ca) = 1;
+                ((UnkStruct_020986e0 *) v3)->mUnk_2ca = 1;
             } else {
                 mUnk_3fc = 0;
                 mUnk_400 = 0;

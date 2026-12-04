@@ -44,7 +44,7 @@ void UnkStruct_0218fd9c::func_ov118_0218d16c(s32 a) {
 }
 
 void UnkStruct_0218fd9c::func_ov118_0218d178() {
-    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, (UnkStruct_020030d8 *) &mUnk_ec);
+    mUnk_484.func_0201bd60(this, 0, 0x8000, 0, 0x40000, -0x40000, 0, 0, &mUnk_ec);
     mUnk_484.mUnk_51 = 1;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e & ~0x40;
     mUnk_484.mUnk_4e = mUnk_484.mUnk_4e | 4;

@@ -499,7 +499,7 @@ void UnkStruct_02143784::func_v47() {}
 void UnkStruct_02143784::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u32 v1 = 0;
     s32 v2 = 0x480;
-    if ((*(u32 *) ((u8 *) b + 0x778) & 0x800000) != 0) {
+    if ((((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) != 0) {
         v2 = v1;
         v1 = 1;
     }
@@ -535,8 +535,8 @@ void UnkStruct_02143784::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         }
         if (v1 != 0) {
             UnkStruct_02039208 v7;
-            s32 v8 = (*(s32 *) ((u8 *) b + 0x158) + a->mUnk_30.mUnk_08) >> 1;
-            s32 v9 = (*(s32 *) ((u8 *) b + 0x154) + a->mUnk_30.mUnk_04) >> 1;
+            s32 v8 = (b->mUnk_120.mUnk_30.mUnk_08 + a->mUnk_30.mUnk_08) >> 1;
+            s32 v9 = (b->mUnk_120.mUnk_30.mUnk_04 + a->mUnk_30.mUnk_04) >> 1;
             v7.x = v9;
             v7.y = v8;
             v7.z = 0x200000;

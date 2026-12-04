@@ -188,7 +188,7 @@ void UnkStruct_021446e4::func_v31() {
 }
 
 void UnkStruct_021446e4::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    s32 v1 = *(s32 *) ((u8 *) a + 0x4c);
+    s32 v1 = a->mUnk_3c[4];
     if (!func_ov033_02142714_inline(&mUnk_408, data_ov033_02144630) &&
         !func_ov033_02142714_inline(&mUnk_408, data_ov033_02144628)) {
         return;

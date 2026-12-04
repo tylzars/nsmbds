@@ -610,7 +610,7 @@ s32 UnkStruct_0212c2e4::func_ov011_0212bc50(s32 b) {
 
 UnkStruct_02039208 func_ov011_0212bbdc(UnkStruct_021284e8 *a) {
     UnkStruct_02039208 r;
-    Vec3 *p = (Vec3 *) ((u8 *) a + 0x574);
+    Vec3 *p = &a->mUnk_2c4.mUnk_1cc[4].mRows[3];
     r.x = p->x;
     r.y = p->y;
     r.z = p->z;

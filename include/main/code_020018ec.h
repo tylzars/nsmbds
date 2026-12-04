@@ -173,8 +173,9 @@ public:
     void func_0201bc00(s32 a);
     void func_0201bc18(s32 a);
     void func_0201bc30(s32 a, s32 b);
-    void func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, UnkStruct_020030d8 *c);
-    void func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h, UnkStruct_020030d8 *i);
+    void func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c);
+    void func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
+                       const UnkStruct_02039208 *i);
 
     /* 0x58 */ UnkStruct_020030d8 mUnk_58;
     /* 0x64 */ s32 mUnk_64;

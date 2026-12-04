@@ -106,7 +106,7 @@ UnkStruct_020030e8::UnkStruct_020030e8() {
 }
 
 void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, u8 h,
-                                       UnkStruct_020030d8 *i) {
+                                       const UnkStruct_02039208 *i) {
     mUnk_04 = a;
     if (i == 0) {
         mUnk_58.mUnk_04 = b;
@@ -115,11 +115,11 @@ void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
         mUnk_68 = e;
         mUnk_6c = f;
     } else {
-        mUnk_58.mUnk_04 = (s32) (((s64) b * i->mUnk_04 + 0x800) >> 12);
-        mUnk_58.mUnk_08 = (s32) (((s64) c * i->mUnk_08 + 0x800) >> 12);
-        mUnk_64 = (s32) (((s64) d * i->mUnk_08 + 0x800) >> 12);
-        mUnk_68 = (s32) (((s64) e * i->mUnk_04 + 0x800) >> 12);
-        mUnk_6c = (s32) (((s64) f * i->mUnk_04 + 0x800) >> 12);
+        mUnk_58.mUnk_04 = (s32) (((s64) b * i->x + 0x800) >> 12);
+        mUnk_58.mUnk_08 = (s32) (((s64) c * i->y + 0x800) >> 12);
+        mUnk_64 = (s32) (((s64) d * i->y + 0x800) >> 12);
+        mUnk_68 = (s32) (((s64) e * i->x + 0x800) >> 12);
+        mUnk_6c = (s32) (((s64) f * i->x + 0x800) >> 12);
     }
     mUnk_4c = g;
     mUnk_53 = h;
@@ -127,7 +127,7 @@ void UnkStruct_020030e8::func_0201bd60(UnkStruct_020a0edc *a, s32 b, s32 c, s32 
     func_v2();
 }
 
-void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, UnkStruct_020030d8 *c) {
+void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, const UnkStruct_02039208 *c) {
     mUnk_04 = a;
     if (c == 0) {
         mUnk_58.mUnk_04 = b->mUnk_00;
@@ -136,11 +136,11 @@ void UnkStruct_020030e8::func_0201bc50(UnkStruct_020a0edc *a, Unk0201bc50A *b, U
         mUnk_68 = b->mUnk_0c;
         mUnk_6c = b->mUnk_10;
     } else {
-        mUnk_58.mUnk_04 = (s32) (((s64) b->mUnk_00 * c->mUnk_04 + 0x800) >> 12);
-        mUnk_58.mUnk_08 = (s32) (((s64) b->mUnk_04 * c->mUnk_08 + 0x800) >> 12);
-        mUnk_64 = (s32) (((s64) b->mUnk_08 * c->mUnk_08 + 0x800) >> 12);
-        mUnk_68 = (s32) (((s64) b->mUnk_0c * c->mUnk_04 + 0x800) >> 12);
-        mUnk_6c = (s32) (((s64) b->mUnk_10 * c->mUnk_04 + 0x800) >> 12);
+        mUnk_58.mUnk_04 = (s32) (((s64) b->mUnk_00 * c->x + 0x800) >> 12);
+        mUnk_58.mUnk_08 = (s32) (((s64) b->mUnk_04 * c->y + 0x800) >> 12);
+        mUnk_64 = (s32) (((s64) b->mUnk_08 * c->y + 0x800) >> 12);
+        mUnk_68 = (s32) (((s64) b->mUnk_0c * c->x + 0x800) >> 12);
+        mUnk_6c = (s32) (((s64) b->mUnk_10 * c->x + 0x800) >> 12);
     }
     mUnk_4c = b->mUnk_14;
     mUnk_53 = b->mUnk_16;
