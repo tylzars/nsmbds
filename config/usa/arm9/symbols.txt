@@ -1435,16 +1435,7 @@ data_02026c80 kind:data(word[18]) addr:0x02026c80
 data_02026cc8 kind:data(any) addr:0x02026cc8
 data_02026cd4 kind:data(word[3]) addr:0x02026cd4
 data_02026ce0 kind:data(any) addr:0x02026ce0
-data_0202f020 kind:data(any) addr:0x0202f020
-data_02030204 kind:data(any) addr:0x02030204
-data_02030302 kind:data(any) addr:0x02030302
-data_02030606 kind:data(any) addr:0x02030606
-data_02031017 kind:data(any) addr:0x02031017
-data_02031066 kind:data(any) addr:0x02031066
-data_02032012 kind:data(any) addr:0x02032012
 data_0203267c kind:data(any) addr:0x0203267c
-data_0203501f kind:data(any) addr:0x0203501f
-data_020360c2 kind:data(any) addr:0x020360c2
 data_02037450 kind:data(any) addr:0x02037450
 .p__sinit_02025a44 kind:data(word) addr:0x02039170
 .p__sinit_02025a7c kind:data(word) addr:0x02039174
@@ -2055,7 +2046,6 @@ data_02042190 kind:data(any) addr:0x02042190
 data_020422e0 kind:data(any) addr:0x020422e0
 data_02042438 kind:data(any) addr:0x02042438
 data_02042590 kind:data(any) addr:0x02042590
-data_0204289f kind:data(any) addr:0x0204289f
 data_02042928 kind:data(any) addr:0x02042928
 OverlaySignatures kind:data(any) addr:0x0204293c
 data_02043378 kind:data(any) addr:0x02043378

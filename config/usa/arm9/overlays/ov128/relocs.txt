@@ -5973,10 +5973,6 @@ from:0x020fb204 kind:load to:0x0208b594 module:autoload(3)
 from:0x020fb244 kind:load to:0x0208b590 module:autoload(3)
 from:0x020fb288 kind:arm_call to:0x0204cc98 module:autoload(2)
 from:0x020fb298 kind:arm_call to:0x020fab0c module:overlay(128)
-from:0x020fb914 kind:load to:0x02030204 module:main
-from:0x020fb918 kind:load to:0x02030204 module:main
-from:0x020fba10 kind:load to:0x02030204 module:main
-from:0x020fba14 kind:load to:0x02030204 module:main
 from:0x020fbdc4 kind:arm_call to:0x02080050 module:autoload(2)
 from:0x020fbdd4 kind:arm_call to:0x0207fec0 module:autoload(2)
 from:0x020fbde0 kind:load to:0x020bfed0 module:overlay(128)

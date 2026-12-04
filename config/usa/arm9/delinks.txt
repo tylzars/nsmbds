@@ -341,6 +341,10 @@ src/main/code_020247a8.cpp:
     .rodata     start:0x02026cc8 end:0x02026ce0
 
 // provisional: file name and boundaries
+src/main/data_02026ce0.s:
+    .rodata     start:0x02026ce0 end:0x02039170
+
+// provisional: file name and boundaries
 src/main/code_020249dc.cpp:
     .text       start:0x020249dc end:0x02024a3c
 

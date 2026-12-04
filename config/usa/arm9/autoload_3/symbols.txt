@@ -289,7 +289,6 @@ data_02089524 kind:bss addr:0x02089524
 data_02089530 kind:bss addr:0x02089530
 data_0208953c kind:bss addr:0x0208953c
 data_02089594 kind:bss addr:0x02089594
-data_02089bbc kind:bss addr:0x02089bbc
 data_0208adbc kind:bss addr:0x0208adbc
 data_0208adc0 kind:bss addr:0x0208adc0
 data_0208adcc kind:bss addr:0x0208adcc
