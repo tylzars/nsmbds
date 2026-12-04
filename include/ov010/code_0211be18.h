@@ -22,15 +22,15 @@ typedef struct Unk02122710 {
     /* 08 */ s32 mUnk_08;
 } Unk02122710;
 
-extern Unk02122710 data_ov010_02122710;
-extern Unk02122710 data_ov010_0212285c[];
-extern Unk02122710 data_ov010_02122924[];
-extern Unk02122710 data_ov010_021229cc[];
-extern Unk02122710 data_ov010_02122a34[];
-extern Unk02122710 data_ov010_02122b2c[];
-extern Unk02122710 data_ov010_02122b74[];
-extern Unk02122710 data_ov010_02122bc8[];
-extern Unk02122710 data_ov010_02122c28[];
+extern const Unk02122710 data_ov010_02122710;
+extern const Unk02122710 data_ov010_0212285c[2];
+extern const Unk02122710 data_ov010_02122924[3];
+extern const Unk02122710 data_ov010_021229cc[4];
+extern const Unk02122710 data_ov010_02122a34[5];
+extern const Unk02122710 data_ov010_02122b2c[6];
+extern const Unk02122710 data_ov010_02122b74[7];
+extern const Unk02122710 data_ov010_02122bc8[8];
+extern const Unk02122710 data_ov010_02122c28[9];
 
 BOOL func_ov054_02166b2c(Unk02166f24 *a);
 BOOL func_ov054_02166bf0(Unk02166f24 *a);

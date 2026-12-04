@@ -6,6 +6,9 @@
 #include "ov023/code_0213d2c0_ov023.h"
 #include "ov023/code_0213e7a0_ov023.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov023_0213c1bc_inline(s32 a, s32 b) {
     if (a == b) {

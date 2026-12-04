@@ -4,6 +4,8 @@
 #include "ov129/code_020d4a68_ov129.h"
 #include "ov129/code_020d3638_ov129.h"
 #include "ov129/unk_types.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 const u16 data_ov129_02115418[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 data_ov129_021154a4[4] = {0x60, -0x10, 0x60, 0xd0};

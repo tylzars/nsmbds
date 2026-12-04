@@ -37,7 +37,6 @@ extern u16 data_0208883c;
 extern u16 data_02088840;
 extern u16 data_02088844;
 extern u8 *data_02088854;
-extern u32 data_02088858;
 extern void (*data_02088860)(void);
 extern s32 data_02088874;
 

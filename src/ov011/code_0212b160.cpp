@@ -1,6 +1,10 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "ov011/code_0212c6b0.h"
+#include "autoload_3/data_02087660.h"
+#include "autoload_3/data_0208b320.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 extern const Unk0212f714 data_ov011_0212e404[];
 extern const Unk0212f714 data_ov011_0212e494[];

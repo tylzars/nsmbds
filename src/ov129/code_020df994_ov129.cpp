@@ -9,6 +9,8 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
 Unk02118e0c data_ov129_02119c9c = {(void *) func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};

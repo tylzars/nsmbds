@@ -6,7 +6,7 @@
 #include "main/code_02013c00.h"
 #include "autoload_2/code_0204d23c.h"
 
-extern s16 data_ov010_02122970[];
+extern const s16 data_ov010_02122970[22];
 extern Unk02020608Fn0 data_ov010_02128180;
 extern Unk02020608Fn0 data_ov010_02128188;
 extern Unk02020608Fn0 data_ov010_02128190;

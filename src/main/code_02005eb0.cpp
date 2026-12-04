@@ -1,4 +1,11 @@
 #include "main/code_02005eb0.h"
+#include "autoload_3/data_02087660.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02094264.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_02006968_inline(void) {
     return data_02085a84 != 0;
@@ -91,7 +98,7 @@ void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5,
 u32 func_0200693c(void) {
     u32 r;
 
-    r = func_020442b0((u32 *) data_02085a70);
+    r = func_020442b0((u32 *) &data_02085a70);
     data_02085a54 += 1;
     return r;
 }

@@ -23,6 +23,7 @@
 #include "main/code_0201fb30.h"
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
+#include "main/code_02025a44.h"
 
 const u32 data_ov090_02184bb4[] = {0x538, 0x539, 0x534};
 

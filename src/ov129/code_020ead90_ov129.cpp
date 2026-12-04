@@ -2,6 +2,8 @@
 #include "ov129/data_ov129.h"
 
 #include "ov129/code_020ec1c4_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 const s32 data_ov129_02115864[3] = {0xc, 0x12, 0xf};
 const s32 data_ov129_02115870[3] = {0x10, 0x12, 0x14};
 const s32 data_ov129_0211587c[3] = {4, 6, 5};

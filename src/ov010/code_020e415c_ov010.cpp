@@ -7,6 +7,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e24a8.h"
+#include "main/code_02025a44.h"
 
 static inline s32 func_ov010_020e51c8_inline(s32 v2) {
     return data_ov000_020cae1c[v2];

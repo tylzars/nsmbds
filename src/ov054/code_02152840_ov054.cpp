@@ -3,6 +3,13 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0216ee54_ov054.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
 
 Unk020ab18cA data_ov054_0216ced4 = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
 

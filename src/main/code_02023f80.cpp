@@ -1,5 +1,9 @@
 #include "main/code_02023f80.h"
 #include "registers.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208b578.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 char data_0203d098[] = "/ipl/d_2d_new_mario_ncg.bin";
 char data_0203d0b4[] = "/ipl/d_2d_new_mario_ncl.bin";

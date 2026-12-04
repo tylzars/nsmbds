@@ -9,6 +9,10 @@
 #include "ov010/code_020d141c.h"
 #include "ov010/code_020d1378_ov010.h"
 #include "ov010/code_020d0da4.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov010_020d475c_inline1(UnkStruct_021284e8 *v1, BOOL (UnkStruct_021284e8::*a)(s32)) {
     return *(BOOL(UnkStruct_021284e8::**)(s32))((u8 *) v1 + 0x980) == a;

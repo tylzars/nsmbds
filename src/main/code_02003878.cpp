@@ -6,6 +6,7 @@
 #include "code_020689fc.h"
 #include "code_02061d7c.h"
 #include "autoload_3/data_02085880.h"
+#include "main/code_02010094.h"
 
 Unk0200bed4A data_0203970c = {{0x41f800f0}, {0xffff002a}};
 Unk0200bed4A data_02039714 = {{0x41f800f0}, {0xffff002e}};

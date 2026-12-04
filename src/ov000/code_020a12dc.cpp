@@ -1,3 +1,10 @@
+#include "autoload_3/data_02085a6c.h"
+#include "main/code_02025a44.h"
+#include "autoload_3/data_02088c3c.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087630.h"
 #include "ov000/code_020a2c24.h"
 #include "registers.h"
 #include "ov000/code_020a1d3c.h"
@@ -195,7 +202,7 @@ void func_ov000_020a3168(void) {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     func_0201df50();
     func_02012768();
-    func_02044308(data_02085a70, data_02085ac0);
+    func_02044308(&data_02085a70, data_02085ac0);
     BOOL e = data_02085a84 != 0;
     if (!e) {
         func_02061274();
@@ -1022,7 +1029,7 @@ void func_ov000_020a1470(u32 a, u32 b) {
     data_ov000_020ca8a4 = n;
     u32 v = data_ov000_020c6d94[a][1];
     UnkStruct_020148b4 *q = func_02014a9c();
-    ((UnkStruct_02016258 *) &q->mUnk_1628)->func_02016268(v);
+    q->mUnk_1628.func_02016268(v);
     s32 k = 13;
     if (b != 0) {
         data_ov000_020ca890 = 1;
@@ -1055,6 +1062,19 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 #include "ov000/code_020bec0c.h"
 #include "ov000/code_020a2c24.h"
 #include "main/code_020018ec.h"
+#include "autoload_3/data_02087660.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_02088c3c.h"
+#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/data_0208596c.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_02010094.h"
 
 struct Unk020a3a0c {
     UnkStruct_020a1d3c *(*mUnk_00)(void);

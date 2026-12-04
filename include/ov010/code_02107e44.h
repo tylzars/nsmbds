@@ -10,22 +10,10 @@
 #include "main/code_02013c00.h"
 #include "autoload_2/code_02043380.h"
 
-struct Unk02107e44B {
-    /* 00 */ Unk0200ace4 mUnk_00[16];
-};
-
-struct Unk02107e44A {
-    /* 00 */ Unk02107e44B *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-};
-
-struct Unk02107e44C {
-    /* 00 */ Unk0200ace4 *mUnk_00;
-    /* 04 */ u8 pad_04[0xc];
-};
-
-extern Unk02107e44A data_ov010_02122c98[];
-extern Unk02107e44C data_ov010_02122c9c[];
 extern s32 data_ov010_0212282c[];
-extern s32 data_ov010_0212299c[];
+extern const s32 data_ov010_0212299c[12];
+extern const Unk02107e44B data_ov010_02123014;
+extern const Unk02107e44B data_ov010_02123114;
+extern const Unk02107e44B data_ov010_02123214;
+extern const Unk02107e44B data_ov010_02123314;
 extern Unk02020608Fn1 data_ov010_02127d18;

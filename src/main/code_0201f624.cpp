@@ -1,4 +1,7 @@
 #include "main/code_0201f624.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }

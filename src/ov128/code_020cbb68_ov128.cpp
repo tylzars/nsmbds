@@ -5,6 +5,8 @@
 #include "ov128/code_020cdb5c_ov128.h"
 #include "ov128/code_020cdf2c_ov128.h"
 #include "ov128/unk_types.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 extern void *data_ov127_020b3a8c[];
 extern void *data_ov127_020b3a50[];

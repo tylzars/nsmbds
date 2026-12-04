@@ -5,6 +5,13 @@
 #include "registers.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208af6c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 extern "C" const s16 data_ov000_020c1f3c[2] = {0x4000, -16384};
 extern "C" const u16 data_ov000_020c1f4c[2] = {0x10, 0x20};

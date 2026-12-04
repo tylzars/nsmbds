@@ -1,6 +1,9 @@
 #include "main/code_0200ce10.h"
 #include "main/code_0200aed8.h"
 #include "main/code_020030d8.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
+#include "main/code_0200da60.h"
 
 BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];

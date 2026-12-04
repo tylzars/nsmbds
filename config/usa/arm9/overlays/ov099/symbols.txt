@@ -33,19 +33,19 @@ _ZN18UnkStruct_021864e47func_v0Ev kind:function(arm,size=0x124) addr:0x02186128
 _Z19func_ov099_0218624cv kind:function(arm,size=0x2c) addr:0x0218624c
 __sinit_ov099_02186278 kind:function(arm,size=0xe0) addr:0x02186278
 .p__sinit_ov099_02186278 kind:data(word) addr:0x02186358
-@6203 kind:data(any) addr:0x02186360 local
-@6205 kind:data(any) addr:0x02186368 local
+@6175 kind:data(any) addr:0x02186360 local
+@6177 kind:data(any) addr:0x02186368 local
 data_ov099_02186370 kind:data(any) addr:0x02186370 ambiguous
-@4938 kind:data(any) addr:0x02186490 local
-@4932 kind:data(any) addr:0x02186498 local
-@4942 kind:data(any) addr:0x021864a0 local
-@4940 kind:data(any) addr:0x021864a8 local
-@4930 kind:data(any) addr:0x021864b0 local
-@4944 kind:data(any) addr:0x021864b8 local
-@4936 kind:data(any) addr:0x021864c0 local
-@4934 kind:data(any) addr:0x021864c8 local
+@4908 kind:data(any) addr:0x02186490 local
+@4902 kind:data(any) addr:0x02186498 local
+@4912 kind:data(any) addr:0x021864a0 local
+@4910 kind:data(any) addr:0x021864a8 local
+@4900 kind:data(any) addr:0x021864b0 local
+@4914 kind:data(any) addr:0x021864b8 local
+@4906 kind:data(any) addr:0x021864c0 local
+@4904 kind:data(any) addr:0x021864c8 local
 data_ov099_021864d0 kind:data(any) addr:0x021864d0 ambiguous
-_ZGVv$6201 kind:bss addr:0x02186600 local
-v$6201 kind:bss(size=0x10) addr:0x02186604 local
+_ZGVv$6173 kind:bss addr:0x02186600 local
+v$6173 kind:bss(size=0x10) addr:0x02186604 local
 data_ov099_02186614 kind:bss addr:0x02186614
 data_ov099_02186634 kind:bss(size=0x20) addr:0x02186634

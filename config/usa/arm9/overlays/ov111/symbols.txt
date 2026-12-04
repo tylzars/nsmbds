@@ -17,9 +17,9 @@ _ZN18UnkStruct_0218a640D0Ev kind:function(arm,size=0x68) addr:0x0218a418
 data_ov111_0218a480 kind:data(any) addr:0x0218a480
 __sinit_ov111_0218a490 kind:function(arm,size=0x68) addr:0x0218a490
 .p__sinit_ov111_0218a490 kind:data(word) addr:0x0218a4f8
-@5223 kind:data(any) addr:0x0218a500 local
-@5227 kind:data(any) addr:0x0218a508 local
-@5225 kind:data(any) addr:0x0218a510 local
+@5195 kind:data(any) addr:0x0218a500 local
+@5199 kind:data(any) addr:0x0218a508 local
+@5197 kind:data(any) addr:0x0218a510 local
 data_ov111_0218a518 kind:data(any) addr:0x0218a518 ambiguous
 data_ov111_0218a52c kind:data(any) addr:0x0218a52c
 data_ov111_0218a638 kind:data(any) addr:0x0218a638

@@ -1,5 +1,11 @@
 #include "ov008/code_020e1b90.h"
 #include "registers.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
 
 u8 data_ov008_020f15b0 __attribute__((aligned(4)));
 void *data_ov008_020f15c0;

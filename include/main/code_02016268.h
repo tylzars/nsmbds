@@ -139,7 +139,7 @@ public:
     /* 54 */ u8 *mUnk_54;
 };
 
-extern u16 data_02026670[];
+extern const u16 data_02026670[10];
 
 extern "C" {
 }

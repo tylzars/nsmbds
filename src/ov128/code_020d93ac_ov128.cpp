@@ -1,5 +1,7 @@
 #include "ov128/code_020da4c0_ov128.h"
 #include "ov128/code_020d93ac_ov128.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 typedef struct Unk020ff76c {
     /* 00 */ UnkStruct_020db350 *(*mUnk_00)(void);

@@ -114,9 +114,9 @@ data_ov020_02133428 kind:data(word[67]) addr:0x02133428
 data_ov020_02133540 kind:bss addr:0x02133540
 data_ov020_02133548 kind:bss addr:0x02133548
 data_ov020_02133550 kind:bss addr:0x02133550
-_ZGVv1$6306 kind:bss addr:0x02133558 local
-@6309 kind:bss addr:0x0213355c local
-v1$6306 kind:bss(size=0x10) addr:0x02133568 local
+_ZGVv1$6278 kind:bss addr:0x02133558 local
+@6281 kind:bss addr:0x0213355c local
+v1$6278 kind:bss(size=0x10) addr:0x02133568 local
 _ZTV18UnkStruct_021330a4 kind:data(any) addr:0x0213309c
 _ZTV18UnkStruct_02133308 kind:data(any) addr:0x02133300
 _ZTV18UnkStruct_02133428 kind:data(word[69]) addr:0x02133420

@@ -1,4 +1,5 @@
 #include "ov129/code_020fe03c_ov129.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_020fc7e8::func_ov129_020fe03c(s32 a, s32 b, s32 c) {
     s32 v1 = func_ov129_020fe618(a, b, c);

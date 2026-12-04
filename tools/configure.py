@@ -185,7 +185,7 @@ build([str(extract_cfg), str(extract_dir / "arm9" / "arm9.bin")], "extract", [st
       variables={"outdir": str(extract_dir)})
 
 delink_files = [f["delink_file"] for f in delinks["files"]]
-build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py"],
+build(delink_files, "delink", dsd_config_files + [str(extract_cfg)], implicit=[DSD, "tools/delink_multidef.py", "tools/mark_data.py"],
       variables={"config": str(dsd_config)})
 build("delink", "phony", delink_files)
 

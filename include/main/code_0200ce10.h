@@ -5,17 +5,13 @@
 
 extern u8 data_02085a28;
 extern s32 data_02085a7c;
-extern s32 data_02085ab4;
 extern s32 data_ov000_020cad94[];
 extern u32 data_02085aa4;
 extern s32 data_02085a98;
 extern s32 data_0208770c;
 extern s32 data_020876fc;
 extern s32 data_02087704;
-extern Unk02087fe0 data_020877e0[];
-extern UnkStruct_020030d8 data_02087720[];
-extern Unk020877a0 data_02087760[];
-extern Unk020883e0 data_02087be0[];
+extern UnkStruct_020030d8 data_02087720[4];
 extern u16 data_020876e4;
 extern u16 data_020876e8;
 extern u16 data_020876f4;

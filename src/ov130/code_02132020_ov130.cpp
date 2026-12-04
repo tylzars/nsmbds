@@ -32,6 +32,9 @@
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline BOOL func_ov130_02133578_inline(s32 a) {
     return a != 0;

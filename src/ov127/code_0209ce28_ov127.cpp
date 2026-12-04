@@ -1,6 +1,8 @@
 #include "ov127/code_0209e264_ov127.h"
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov127/code_0209ce28_ov127.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b584.h"
 
 const Unk020b1a3cB data_ov127_020a6d0c = {0, 0x8000, 0x100000};
 const s16 data_ov127_020a6d18[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb4, 0x78};

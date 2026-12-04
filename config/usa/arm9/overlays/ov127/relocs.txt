@@ -120,8 +120,8 @@ from:0x02099538 kind:arm_call to:0x02063af0 module:autoload(2)
 from:0x02099548 kind:arm_call to:0x02063a88 module:autoload(2)
 from:0x02099554 kind:load to:0x020a6ce0 module:overlay(127)
 from:0x02099588 kind:load to:0x020b6f50 module:overlay(127)
-from:0x0209965c kind:load to:0x0203d088 module:main
-from:0x02099660 kind:load to:0x020b16d4 module:overlay(127)
+from:0x0209965c kind:load to:0x0203d080 add:0x8 module:main
+from:0x02099660 kind:load to:0x020b16cc add:0x8 module:overlay(127)
 from:0x0209967c kind:load to:0x020b6f50 module:overlay(127)
 from:0x020996a8 kind:load to:0x020b7260 module:overlay(127)
 from:0x020996d4 kind:arm_call to:0x0209a66c module:overlay(127)

@@ -1,6 +1,12 @@
 #include "ov052/code_021570b0.h"
 #include "ov052/code_02157ae8.h"
 #include "ov052/code_02158fe8.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 Unk0204c9a4V data_ov052_0215bdec = {func_ov052_02159388, 6, 0xe};
 

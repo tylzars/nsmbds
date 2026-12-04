@@ -25,6 +25,8 @@
 #include "code_0206320c.h"
 #include "code_02063894.h"
 #include "registers.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 UnkStruct_020f7968 *func_ov128_020fb27c() {
     return new UnkStruct_020f7968;

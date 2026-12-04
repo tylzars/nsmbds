@@ -1,6 +1,8 @@
 #include "ov129/code_020db350_ov129.h"
 #include "ov129/code_020d8980_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 const Unk0211554c data_ov129_021155e0 = {-0x1000, -0x48000, -0x70000};
 const Unk0211554c data_ov129_021155ec = {0, 0x38000, 0x38000};

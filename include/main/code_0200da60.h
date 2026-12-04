@@ -24,7 +24,7 @@ public:
     virtual void func_0200e510();
 };
 
-extern UnkStruct_020030d8 data_02087720[];
+extern UnkStruct_020030d8 data_02087720[4];
 extern s32 data_ov000_020cadb4[];
 extern u8 data_0203ab68[];
 extern u32 data_0202630c[];
@@ -41,12 +41,9 @@ extern s32 data_020263b4[][10];
 extern Unk0200dee0 data_0202633c[];
 extern s32 (*data_0208fafc)(s32 a);
 extern void (*data_0208fb00)(s32 a);
-extern u8 data_020887f8;
 extern u16 data_0208883c;
 extern s32 data_02085a84;
 extern u8 data_02087630;
-extern u32 data_0208885c;
-extern u8 data_02088a48;
 
 extern "C" {
 void func_02007684(const void *a, u32 b);
@@ -80,3 +77,10 @@ u32 func_0200e6f4(void);
 
 extern u8 data_0203ab70;
 extern u8 data_0203ab6c;
+
+extern Unk020877a0 data_02087760[8];
+extern Unk020883e0 data_02087be0[128];
+extern Unk020877a0 data_020877a0[8];
+extern Unk02087fe0 data_020877e0[128];
+extern Unk02087fe0 data_02087fe0[128];
+extern Unk020883e0 data_020883e0[128];

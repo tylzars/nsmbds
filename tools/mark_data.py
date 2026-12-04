@@ -7,8 +7,12 @@ compiled object, which does carry `$d` there. A `$d` is added at each data objec
 section; objects that follow another data object stay inside the same run. (dsd's `-M` adds `$d` for every literal
 pool too, which makes the compiled functions score lower.)
 
+A section dsd names .autobss_<n> / .autodata_<n> (a unit's .bss / .data placed in an autoload) is renamed to
+.bss / .data, the name the compiled object gives it.
+
 Run on the delinked objects after `dsd delink` and on each compiled object. Arguments may also come from a shell-quoted response file (`@path`).
 """
+import re
 import shlex
 import shutil
 import subprocess
@@ -23,6 +27,17 @@ OBJCOPY = shutil.which("arm-none-eabi-objcopy") or shutil.which("llvm-objcopy") 
 paths = []
 for arg in sys.argv[1:]:
     paths.extend(shlex.split(Path(arg[1:]).read_text()) if arg.startswith("@") else [arg])
+
+# `dsd json delinks` and `dsd objdiff` count gaps without the migrated sections (.autobss_N), so they can list gap
+# objects that `dsd delink` does not write. Write those as empty objects (no sections, no symbols): the link script
+# does not name them and objdiff counts 0 bytes for them.
+have = next((Path(p) for p in paths if Path(p).exists()), None)
+for path in map(Path, paths):
+    if path.name.startswith("_dsd_gap@") and not path.exists() and have is not None:
+        with open(have, "rb") as fh:
+            secs = [s.name for s in ELFFile(fh).iter_sections() if s.name and s.name != ".shstrtab"]
+        subprocess.run([OBJCOPY, "--strip-all"] + [a for n in secs for a in ("-R", n)] + [str(have), str(path)],
+                       check=True)
 
 for path in map(Path, paths):
     with open(path, "rb") as fh:
@@ -58,6 +73,14 @@ for path in map(Path, paths):
                     prev_data = True
                 elif typ == "STT_FUNC":
                     prev_data = False
-    if adds:
-        cmd = [OBJCOPY] + [a for x in adds for a in ("--add-symbol", x)] + [str(path)]
+        names = [s.name for s in elf.iter_sections()]
+    # a unit's .bss / .data placed in an autoload: dsd delinks it as .autobss_<n> / .autodata_<n>; the compiled
+    # object holds it in .bss / .data, and lcf_force_active.py links that line as .bss / .data
+    ren = [(n, ".bss" if n.startswith(".autobss_") else ".data") for n in names
+           if re.fullmatch(r"\.auto(bss|data)_\d+", n)]
+    if ren:
+        subprocess.run([OBJCOPY] + [a for n, to in ren for a in ("--rename-section", f"{n}={to}")] + [str(path)],
+                       check=True)
+    if adds and all(names.count(names[sec]) == 1 for sec, _ in adds):
+        cmd = [OBJCOPY] + [a for sec, off in adds for a in ("--add-symbol", f"$d={names[sec]}:{off},local")] + [str(path)]
         subprocess.run(cmd, check=True)

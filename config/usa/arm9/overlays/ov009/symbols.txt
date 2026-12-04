@@ -586,12 +586,12 @@ data_ov009_020daa6c kind:data(any) addr:0x020daa6c
 data_ov009_020daa94 kind:data(any) addr:0x020daa94
 data_ov009_020daadc kind:data(any) addr:0x020daadc
 data_ov009_020daaec kind:data(any) addr:0x020daaec
-data_ov009_020dab3c kind:data(any) addr:0x020dab3c
+data_ov009_020dab3c kind:data(word[18]) addr:0x020dab3c
 _ZTV18UnkStruct_020d4968 kind:data(any) addr:0x020dab84
-@5293 kind:data(any) addr:0x020dab94 local
-@5287 kind:data(any) addr:0x020dab9c local
-@5291 kind:data(any) addr:0x020daba4 local
-@5289 kind:data(any) addr:0x020dabac local
+@5263 kind:data(any) addr:0x020dab94 local
+@5257 kind:data(any) addr:0x020dab9c local
+@5261 kind:data(any) addr:0x020daba4 local
+@5259 kind:data(any) addr:0x020dabac local
 data_ov009_020dabb4 kind:data(any) addr:0x020dabb4
 _ZTV18UnkStruct_020d5238 kind:data(any) addr:0x020dabc0
 data_ov009_020dac18 kind:data(any) addr:0x020dac18
@@ -604,10 +604,10 @@ data_ov009_020dac48 kind:data(any) addr:0x020dac48
 data_ov009_020dac50 kind:data(any) addr:0x020dac50
 data_ov009_020dac58 kind:data(any) addr:0x020dac58
 _ZTV18UnkStruct_020d52d0 kind:data(any) addr:0x020dac64
-@5293 kind:data(any) addr:0x020dacbc local
-@5287 kind:data(any) addr:0x020dacc4 local
-@5291 kind:data(any) addr:0x020daccc local
-@5289 kind:data(any) addr:0x020dacd4 local
+@5263 kind:data(any) addr:0x020dacbc local
+@5257 kind:data(any) addr:0x020dacc4 local
+@5261 kind:data(any) addr:0x020daccc local
+@5259 kind:data(any) addr:0x020dacd4 local
 data_ov009_020dacdc kind:data(any) addr:0x020dacdc
 _ZTV18UnkStruct_020d598c kind:data(any) addr:0x020dace8
 data_ov009_020dad40 kind:data(any) addr:0x020dad40
@@ -656,34 +656,34 @@ data_ov009_020dae90 kind:data(any) addr:0x020dae90
 data_ov009_020dae98 kind:data(any) addr:0x020dae98
 data_ov009_020daea0 kind:data(any) addr:0x020daea0
 _ZTV18UnkStruct_020d5d8c kind:data(any) addr:0x020daeac
-@5307 kind:data(any) addr:0x020daf04 local
-@5297 kind:data(any) addr:0x020daf0c local
-@5311 kind:data(any) addr:0x020daf14 local
-@5309 kind:data(any) addr:0x020daf1c local
-@5313 kind:data(any) addr:0x020daf24 local
-@5305 kind:data(any) addr:0x020daf2c local
-@5303 kind:data(any) addr:0x020daf34 local
-@5301 kind:data(any) addr:0x020daf3c local
-@5299 kind:data(any) addr:0x020daf44 local
+@5277 kind:data(any) addr:0x020daf04 local
+@5267 kind:data(any) addr:0x020daf0c local
+@5281 kind:data(any) addr:0x020daf14 local
+@5279 kind:data(any) addr:0x020daf1c local
+@5283 kind:data(any) addr:0x020daf24 local
+@5275 kind:data(any) addr:0x020daf2c local
+@5273 kind:data(any) addr:0x020daf34 local
+@5271 kind:data(any) addr:0x020daf3c local
+@5269 kind:data(any) addr:0x020daf44 local
 data_ov009_020daf4c kind:data(any) addr:0x020daf4c
 _ZTV18UnkStruct_020d76e0 kind:data(any) addr:0x020daf58
-@5354 kind:data(any) addr:0x020dafb0 local
-@5352 kind:data(any) addr:0x020dafb8 local
-@5350 kind:data(any) addr:0x020dafc0 local
-@5348 kind:data(any) addr:0x020dafc8 local
+@5323 kind:data(any) addr:0x020dafb0 local
+@5321 kind:data(any) addr:0x020dafb8 local
+@5319 kind:data(any) addr:0x020dafc0 local
+@5317 kind:data(any) addr:0x020dafc8 local
 data_ov009_020dafd0 kind:data(any) addr:0x020dafd0
 _ZTV18UnkStruct_020d875c kind:data(any) addr:0x020dafdc
-@5352 kind:data(any) addr:0x020db034 local
-@5348 kind:data(any) addr:0x020db03c local
-@5350 kind:data(any) addr:0x020db044 local
+@5321 kind:data(any) addr:0x020db034 local
+@5317 kind:data(any) addr:0x020db03c local
+@5319 kind:data(any) addr:0x020db044 local
 data_ov009_020db04c kind:data(any) addr:0x020db04c
 _ZTV18UnkStruct_020d8918 kind:data(any) addr:0x020db058
 data_ov009_020db0b0 kind:data(any) addr:0x020db0b0
 _ZTV18UnkStruct_020d8c50 kind:data(any) addr:0x020db0bc
-@5348 kind:data(any) addr:0x020db114 local
-@5350 kind:data(any) addr:0x020db11c local
-@5352 kind:data(any) addr:0x020db124 local
-@5354 kind:data(any) addr:0x020db12c local
+@5317 kind:data(any) addr:0x020db114 local
+@5319 kind:data(any) addr:0x020db11c local
+@5321 kind:data(any) addr:0x020db124 local
+@5323 kind:data(any) addr:0x020db12c local
 data_ov009_020db134 kind:data(any) addr:0x020db134
 _ZTV18UnkStruct_020d950c kind:data(any) addr:0x020db140
 data_ov009_020db198 kind:data(any) addr:0x020db198

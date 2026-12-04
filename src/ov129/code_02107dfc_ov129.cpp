@@ -1,5 +1,6 @@
 #include "ov129/code_02107dfc_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
 
 const u8 data_ov129_02115fb0[4] = {1, 2, 0, 0};
 const u8 data_ov129_02115fb4[4] = {1, 2, 0, 0};

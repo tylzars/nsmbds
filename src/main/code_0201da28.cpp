@@ -1,5 +1,10 @@
 #include "main/code_0201da28.h"
 #include "main/code_020119e8.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208af6c.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "main/code_02025a44.h"
 
 extern "C" s32 data_0203c6c0 = 0x1e;
 extern "C" u8 data_0203c6c4[24] = {0,   0,   5,   1,   2,    3,    4,    6,    7,   8,    9, 0xa,
@@ -22,13 +27,13 @@ UnkStruct_02039208 func_0201e4d0(s32 a) {
         func_0201e35c(r, a);
         return func_0201e64c(r, (s8) a);
     }
-    if (data_0208b0b8[a].mUnk_00 == 0 && data_0208b0bc[a].mUnk_00 == 0) {
+    if (data_0208b0b4[a].mUnk_04 == 0 && data_0208b0b4[a].mUnk_08 == 0) {
         r = func_0201f518(a);
         func_0201e35c(r, a);
         return func_0201e64c(r, (s8) a);
     }
-    v.x = data_0208b0b8[a].mUnk_00;
-    v.y = data_0208b0bc[a].mUnk_00;
+    v.x = data_0208b0b4[a].mUnk_04;
+    v.y = data_0208b0b4[a].mUnk_08;
     v.z = 0;
     func_0201e1d4(v.x, v.y, a, 1, data_0208b08c[a] != 0, 255);
     return v;

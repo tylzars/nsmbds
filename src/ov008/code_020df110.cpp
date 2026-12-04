@@ -1,5 +1,6 @@
 #include "ov008/code_020df110.h"
 #include "main/code_020119e8.h"
+#include "main/code_02025a44.h"
 
 u8 data_ov008_020e9c4c[4] = {0x12, 0x11, 3, 0x69};
 u16 data_ov008_020e9c48[2] = {0xffff, 0};

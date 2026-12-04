@@ -9,6 +9,9 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020c05a0_ov129.h"
 #include "ov129/code_020c0c04_ov129.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02010094.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov129_020be684_inline(s32 a) {
     if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {

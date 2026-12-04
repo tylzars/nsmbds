@@ -8,6 +8,7 @@
 #include "registers.h"
 #include "ov127/unk_types.h"
 #include "ov127/code_020a9140_ov127.h"
+#include "main/code_02025f50.h"
 
 extern u8 data_ov130_021391cc[];
 

@@ -12,7 +12,7 @@ class UnkStruct_020b2408;
 #include "code_02066e64.h"
 #include "main/code_02007f70.h"
 #include "main/code_02009560.h"
-#include "main/code_02010d6c.h"
+#include "main/code_02010c18.h"
 #include "main/code_0201e64c.h"
 #include "main/code_0201f2e0.h"
 #include "main/unk_types.h"

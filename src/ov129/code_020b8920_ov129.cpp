@@ -4,6 +4,8 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020b9e04_ov129.h"
 #include "main/code_02025f50.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov129_020b9018_inline(s32 k) {
     s32 r = 3;

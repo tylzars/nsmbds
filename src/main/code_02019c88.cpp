@@ -1,6 +1,7 @@
 #include "main/code_02019c88.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
+#include "main/code_02025a44.h"
 
 u32 UnkStruct_0201a544::func_0201a784(s32 a) {
     if (mUnk_08 == NULL) {

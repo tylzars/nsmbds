@@ -11,6 +11,8 @@
 #include "ov120/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 u8 data_ov120_0218e040;
 

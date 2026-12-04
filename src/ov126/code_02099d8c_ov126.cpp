@@ -12,6 +12,8 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 #include "registers.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 
 

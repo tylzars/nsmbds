@@ -2,6 +2,7 @@
 #include "ov052/code_0215a4d8.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "main/code_02025a44.h"
 
 Unk0215c7b4 data_ov052_0215c7b4[2] = {{0x21,
                                        data_ov052_0215c1f8,

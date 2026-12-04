@@ -1,7 +1,9 @@
 #include "ov010/code_020f671c.h"
 #include "ov010/code_020f73d8.h"
+#include "main/code_02025a44.h"
+#include "ov010/unk_types.h"
 
-
+UnkStruct_02039208 data_ov010_0212acf0(0x40000, 0x40000, 0x40000);
 
 void func_ov010_020f671c(void) {
     BOOL v1 = data_02085a84 != 0;

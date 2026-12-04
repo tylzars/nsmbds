@@ -17,6 +17,8 @@
 #include "main/code_02013c00.h"
 #include "main/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *a, Unk021799c0Fn *b) {
     if (a == b) {

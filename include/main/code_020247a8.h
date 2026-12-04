@@ -10,13 +10,7 @@ struct Unk020247c8 {
 
 extern const u8 data_02026cc8[12];
 extern const u8 data_02026cd4[12];
-extern s32 data_0208b5fc;
 extern u8 data_0208b5f8;
-extern s32 data_0208b600;
-extern Unk020247c8 *data_0208b604;
-extern Unk020247c8 *data_0208b608;
-extern s32 data_0208b60c;
-extern s32 data_0208b610;
 
 void func_0202499c(void);
 void func_02024904(void);

@@ -1,6 +1,8 @@
 #include "ov129/code_020c8630_ov129.h"
 #include "ov129/code_020c5748_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 const Unk02115078 data_ov129_02115078 = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
 s32 data_ov129_02118dfc[2] = {0x22, 0x2f};

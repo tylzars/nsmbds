@@ -2,6 +2,9 @@
 #include "main/code_020119e8.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
 
 s8 data_ov013_0213bbc8 = -1;
 Unk0204c9a4W data_ov013_0213bbec = {{func_ov013_0213a090, 0x4e, 0x5a}, 0};

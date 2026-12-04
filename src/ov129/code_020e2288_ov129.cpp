@@ -3,6 +3,7 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/code_0202509c.h"
+#include "main/code_02010094.h"
 u16 data_ov129_02121edc;
 
 static inline void func_ov129_020e2288_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {

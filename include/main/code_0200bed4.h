@@ -109,12 +109,9 @@ inline s32 func_0200b8c8_inline(s32 a, s32 b) {
 }
 
 extern s32 data_020876f8;
-extern Unk02087fe0 data_02087fe0[];
 extern u16 data_020876ec;
 extern u16 data_020876e0;
 extern u16 data_020876f0;
-extern Unk020877a0 data_020877a0[];
-extern Unk020883e0 data_020883e0[];
 extern Unk02026314 data_02026314[];
 
 extern "C" {

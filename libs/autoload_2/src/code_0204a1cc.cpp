@@ -217,11 +217,11 @@ void func_0204a960(s32 a) {
 }
 
 s32 func_0204a940(s32 a) {
-    return (s32)WM_GetSharedDataAddress((WMDataSharingInfo *)data_0208c8a0, (WMDataSet *)data_0208bc40, a);
+    return (s32)WM_GetSharedDataAddress(&data_0208c8a0, (WMDataSet *)data_0208bc40, a);
 }
 
 BOOL func_0204a8d8(s32 a) {
-    s32 r = func_02071880((WMDataSharingInfo *) data_0208c8a0, (void *) a, data_0208bc40);
+    s32 r = func_02071880(&data_0208c8a0, (void *) a, data_0208bc40);
 
     if (r == 7) {
         return 1;

@@ -129,3 +129,6 @@ void func_ov010_021213a0(UnkStruct_021291d0 *a, UnkStruct_020986e0 *b) {
 UnkStruct_021291d0 *func_ov010_021213e0(void) {
     return new UnkStruct_021291d0();
 }
+
+Unk0204c9a4W data_ov010_021291bc = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_021213e0, 0x10b, 0x110},
+                                    func_ov010_02121388};

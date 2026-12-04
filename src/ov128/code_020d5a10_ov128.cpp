@@ -5,6 +5,9 @@
 #include "ov128/code_020d7220_ov128.h"
 #include "ov128/code_020d5da8_ov128.h"
 #include "ov128/code_020d8fd4_ov128.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 typedef struct Unk020ff560 {
     /* 00 */ UnkStruct_020d5a10 *(*mUnk_00)(void);

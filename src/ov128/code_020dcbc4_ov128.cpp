@@ -12,6 +12,8 @@
 #include "ov128/code_020de458_ov128.h"
 #include "ov128/code_020dcee0_ov128.h"
 #include "ov128/code_020db3bc_ov128.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov128_020e4e88_inline1(s32 k) {
     return data_0208b4c8[k].mUnk_02;

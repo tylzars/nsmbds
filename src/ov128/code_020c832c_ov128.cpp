@@ -13,6 +13,8 @@
 #include "ov128/code_020c4958_ov128.h"
 #include "ov128/code_020c7870_ov128.h"
 #include "ov128/code_020c762c_ov128.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);

@@ -4,6 +4,8 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
 
 const u16 data_02026c70[2] = {0x15, 0x15};
 

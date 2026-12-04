@@ -1,5 +1,9 @@
 #include "ov008/code_020d113c.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02088c3c.h"
+#include "main/code_02025a44.h"
 
 Unk0204c9a4V data_ov008_020e8bec = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020d1f98, 0x142, 2};
 s32 data_ov008_020e8c8c[450] = {

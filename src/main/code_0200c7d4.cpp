@@ -1,4 +1,5 @@
 #include "main/code_0200c7d4.h"
+#include "main/code_0200da60.h"
 
 BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, Unk0200c600 *i, u8 j) {
     s32 x;

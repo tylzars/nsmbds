@@ -1,5 +1,6 @@
 #include "ov054/code_02165f6c_ov054.h"
 #include "ov054/code_021665f0_ov054.h"
+#include "main/code_02025a44.h"
 
 extern "C" const u16 data_ov054_0216c39c[4] = {0x1000, 0x800, 0xaaa, 0};
 extern "C" const u32 data_ov054_0216c3a4[4] = {0x8000, 0x10000, 0x20000, 0x40000};

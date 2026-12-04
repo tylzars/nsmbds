@@ -1,6 +1,8 @@
 #include "ov130/unk_types.h"
 #include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 extern char SDK_OVERLAY_OV127_ID[];
 extern char SDK_OVERLAY_OV129_ID[];

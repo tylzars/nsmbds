@@ -37,8 +37,7 @@ extern Unk02020608Fn1 data_ov010_02127d20;
 extern Unk02020608Fn1 data_ov010_02127d28;
 extern Unk02020608Fn1 data_ov010_02127ac8;
 extern Unk02020608Fn1 data_ov010_02127ac0;
-extern u8 data_ov010_02122e04[][0x44];
-extern u8 data_ov010_02122948[][0x14];
-
+extern const s32 data_ov010_02122e04[2][17];
+extern const s32 data_ov010_02122948[2][5];
 
 void func_ov010_02102a84(UnkStruct_021284e8 *a, s32 b, Unk02102a84A *c, UnkStruct_02039208 *d);

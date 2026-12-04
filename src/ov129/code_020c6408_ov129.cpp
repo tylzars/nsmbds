@@ -1,4 +1,5 @@
 #include "ov129/code_020c5748_ov129.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_020c5f08::func_v18(s32 a, s32 b, s32 c, s32 d) {
     if (mUnk_212 == 1) {

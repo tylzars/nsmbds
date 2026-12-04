@@ -19,6 +19,7 @@
 #include "main/code_0201b518.h"
 #include "main/code_02021108.h"
 #include "autoload_2/code_02045760.h"
+#include "main/code_02010094.h"
 
 static inline s32 func_ov129_020f8484_inline1(s32 k) {
     return data_0208b4c8[k].mUnk_02;

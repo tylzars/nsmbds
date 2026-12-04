@@ -13,6 +13,8 @@
 #include "ov010/code_02108bec.h"
 #include "ov046/code_02148178_ov046.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

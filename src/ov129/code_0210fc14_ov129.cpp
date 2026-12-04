@@ -10,6 +10,9 @@
 #include "code_02066e64.h"
 #include "code_02066e98.h"
 #include "code_02067258.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline const s16 *func_ov129_02112668_inline(s32 i) {
     return &data_02080304[i];
@@ -417,9 +420,7 @@ void UnkStruct_02110428::func_ov129_02112c50() {
     mUnk_ab8 = data_0208b4c8[data_0208b4c4].mUnk_03;
 }
 
-inline UnkStruct_02110428::UnkStruct_02110428() {
-    func_02010d38(&mUnk_298);
-}
+inline UnkStruct_02110428::UnkStruct_02110428() {}
 
 void UnkStruct_02110428::func_ov129_02112b6c() {
     if (mUnk_ad4 == 0) {
@@ -1582,9 +1583,7 @@ void UnkStruct_02110428::func_ov129_021104a8() {
     func_ov127_02099ea8(data_ov129_02120bf0[mUnk_aaa], mUnk_aa0 >> 12, mUnk_aa4 >> 12, -1, -1);
 }
 
-UnkStruct_02110428::~UnkStruct_02110428() {
-    func_02010d10(&mUnk_298);
-}
+UnkStruct_02110428::~UnkStruct_02110428() {}
 
 UnkStruct_0210d70c::UnkStruct_0210d70c() {}
 

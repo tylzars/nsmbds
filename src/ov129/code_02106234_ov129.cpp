@@ -1,6 +1,7 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02021108.h"
 #include "main/code_02021d78.h"
+#include "main/code_02010094.h"
 
 BOOL Unk02105e3cB::func_ov129_02106234(UnkStruct_020391e8 *a) {
     for (s32 i = 0; i < 128; i++) {

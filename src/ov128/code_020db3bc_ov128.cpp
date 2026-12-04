@@ -14,6 +14,8 @@
 #include "ov128/code_020dcee0_ov128.h"
 #include "ov128/unk_types.h"
 #include "main/unk_types.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 s32 data_ov128_020ff980 = 0x50;
 

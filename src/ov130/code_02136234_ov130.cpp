@@ -29,6 +29,9 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffc918.h"
 #include "code_0206cf30.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02010094.h"
 
 static inline s32 func_ov130_021377e8_inline(s32 a, s32 b) {
     return (a * (s64) b + 0x800) >> 12;

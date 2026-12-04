@@ -19,6 +19,9 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "ov130/code_02129e98_ov130.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
     return data_020887fc == 2;

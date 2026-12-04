@@ -33,4 +33,4 @@ s32 func_02023670(void);
 s32 func_0202367c(s32 a, s32 b);
 s32 func_020236a4(void);
 
-extern u8 data_0203cfe4[16];
+extern u8 data_0203cfe4[8];

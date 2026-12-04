@@ -45,7 +45,6 @@ extern u8 data_02085a58;
 extern u8 data_02085a24;
 extern u8 data_02085a28;
 extern u8 data_02085a0c;
-extern u32 data_02085aac;
 extern u32 data_02085a74;
 extern u32 data_02085a78;
 extern u32 data_02085aa4;

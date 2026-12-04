@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_020018ec.h"
-#include "main/code_02010d6c.h"
+#include "main/code_02010c18.h"
 
 class UnkStruct_020b2408;
 typedef void (UnkStruct_020b2408::*Unk020c356cFn)();

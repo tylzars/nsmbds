@@ -2,6 +2,7 @@
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020ab18c.h"
 #include "ov000/code_020c341c.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

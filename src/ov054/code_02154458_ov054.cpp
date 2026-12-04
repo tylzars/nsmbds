@@ -2,6 +2,8 @@
 #include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 extern "C" const u8 data_ov054_0216bfc4[4] = {1, 2, 4, 0};
 extern "C" const Unk020a47a0 data_ov054_0216bfe4 = {0, -4096, 0xc000, 0xd000, 6, 0, 0x93, 0x400, 0x8000, NULL};

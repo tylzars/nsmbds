@@ -1,4 +1,5 @@
 #include "main/code_02001000.h"
+#include "main/code_02010094.h"
 
 static inline BOOL func_02001000_inline(void) {
     return data_02088818 == 6;

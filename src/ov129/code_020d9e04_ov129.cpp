@@ -1,5 +1,7 @@
 #include "ov129/code_020d9e04_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 u64 data_ov129_02121dfc;
 u64 data_ov129_02121e04;
 

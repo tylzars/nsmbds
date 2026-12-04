@@ -10,18 +10,18 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 
-class UnkStruct_02125484 : public UnkStruct_02125368 {
-public:
-    UnkStruct_02125484() {
-    }
-    virtual ~UnkStruct_02125484() {}
-};
-
 class UnkStruct_021255a0 : public UnkStruct_02125368 {
 public:
     UnkStruct_021255a0() {
     }
     virtual ~UnkStruct_021255a0() {}
+};
+
+class UnkStruct_02125484 : public UnkStruct_02125368 {
+public:
+    UnkStruct_02125484() {
+    }
+    virtual ~UnkStruct_02125484() {}
 };
 
 void func_ov010_020da360(NNSG3dRS *a);

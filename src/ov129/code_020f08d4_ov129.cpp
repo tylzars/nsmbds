@@ -23,6 +23,8 @@
 #include "main/code_0200c7d4.h"
 #include "main/code_02013c00.h"
 #include "ov129/code_020ee0fc_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov129_020f8484_inline1(s32 k) {
     return data_0208b4c8[k].mUnk_02;

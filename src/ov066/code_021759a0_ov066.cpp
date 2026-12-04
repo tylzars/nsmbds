@@ -9,6 +9,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov042/unk_types.h"
 #include "ov042/code_0214e308.h"
+#include "main/code_02010094.h"
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_0217895c::func_v6() {

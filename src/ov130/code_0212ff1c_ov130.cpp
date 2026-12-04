@@ -30,6 +30,8 @@
 #include "code_02066e64.h"
 #include "ov130/code_02131f44_ov130.h"
 #include "code_02046644.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 a) {
     BOOL v1;

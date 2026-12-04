@@ -13,6 +13,8 @@
 #include "autoload_2/code_02043380.h"
 #include "code_0205a094.h"
 #include "ov082/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

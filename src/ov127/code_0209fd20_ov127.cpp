@@ -3,6 +3,9 @@
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/code_0209fd20_ov127.h"
 #include "ov127/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02010094.h"
+#include "main/code_02025f50.h"
 
 const Unk020a710c data_ov127_020a6e0c[4][4] = {
     {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},

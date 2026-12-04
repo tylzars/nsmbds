@@ -1,3 +1,4 @@
+#include "autoload_3/data_02085a6c.h"
 #include "ov008/code_020d113c.h"
 #include "ov008/code_020d0a58.h"
 #include "ov008/code_020d0668.h"
@@ -9,6 +10,18 @@
 #include "ov008/code_020ce674.h"
 #include "ov008/code_020cd6e8.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_02088c3c.h"
+#include "autoload_3/data_0208596c.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
 
 u8 data_ov008_020ee38c __attribute__((aligned(4)));
 u8 data_ov008_020ee3a0 __attribute__((aligned(4)));

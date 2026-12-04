@@ -39,6 +39,17 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_02125368::~UnkStruct_02125368() {}
 
+Unk02125368Fn data_ov010_0212942c = &UnkStruct_02125368::func_ov010_020da3c8;
+
+UnkStruct_02125368 *func_ov010_020daaec(void);
+UnkStruct_021255a0 *func_ov010_020daa78(void);
+UnkStruct_02125484 *func_ov010_020daa04(void);
+BOOL func_ov010_020da9a8(void);
+
+Unk02125348 data_ov010_02125348 = {&func_ov010_020daaec, 0x5b00fe, &func_ov010_020da9a8};
+Unk0212533c data_ov010_0212533c = {&func_ov010_020daa78, 0x5c00ff, 0};
+Unk02125354 data_ov010_02125354 = {&func_ov010_020daa04, 0x5d0100, 0};
+
 UnkStruct_02125368 *func_ov010_020daaec(void) {
     return new UnkStruct_02125368();
 }

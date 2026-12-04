@@ -1,6 +1,7 @@
 #include "ov129/code_0210cde8_ov129.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "main/unk_types.h"
+#include "main/code_02010094.h"
 
 static inline UnkStruct_020391e8 *func_ov129_0210dfb8_inline(UnkStruct_0210d70c *a) {
     return &a->mUnk_04;

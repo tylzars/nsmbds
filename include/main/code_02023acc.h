@@ -11,18 +11,9 @@ public:
     virtual s32 func_v3();
 };
 
-extern UnkStruct_02023e00 *data_0208b5e4;
-extern UnkStruct_02023a8c *data_0208b5e0;
-extern UnkStruct_02023a8c *data_0208b5dc;
-extern UnkStruct_02023a8c *data_0208b5d8;
-extern u16 data_0208b580;
 extern u8 data_0208b584;
 extern u8 data_0203d07c;
-extern s16 data_0208b598;
-extern s16 data_0208b59c;
-extern s16 data_0208b5a0;
 extern s16 data_0208b5a4;
-extern s16 data_0208b5a8;
 extern s16 data_0208b5ac;
 extern s16 data_0208b5b0;
 extern s16 data_0208b5b4;
@@ -31,9 +22,6 @@ extern s16 data_0208b5bc;
 extern s16 data_0208b5c0;
 extern s16 data_0208b5c4;
 extern s16 data_0208b5c8;
-extern s16 data_0208b5cc;
-extern s16 data_0208b5d0;
-extern s16 data_0208b5d4;
 
 void func_02023e6c(void);
 void func_02023e50(void);
@@ -54,7 +42,3 @@ void func_02023b30(u32 a, u32 b);
 void func_02023b14(void);
 void func_02023af8(void);
 void func_02023adc(void);
-BOOL func_02023ad8(void);
-BOOL func_02023ad4(void);
-BOOL func_02023ad0(void);
-BOOL func_02023acc(void);

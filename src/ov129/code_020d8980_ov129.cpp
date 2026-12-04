@@ -4,6 +4,8 @@
 #include "ov129/data_ov129.h"
 
 #include "ov129/code_020db350_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 s32 data_ov129_02121d98;
 

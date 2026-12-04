@@ -1,5 +1,12 @@
 #include "main/code_02021108.h"
 #include "registers.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_020887e0.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_0208b4f8.h"
+#include "main/code_02010094.h"
 
 s32 func_02021d20(void *a, Unk02021d20A *b, s32 c) {
     if (c == 0) {
@@ -395,4 +402,9 @@ void func_02021108(Unk02021108A *a) {
     func_0200b26c(data_0208b6e8.mAxes.mElements, r4->mUnk_28.mAxes.mElements);
 }
 
+u16 *data_0208b494;
+u32 data_0208b4a4;
+s32 data_0208b4a0;
+u32 data_0208b49c;
+u32 *data_0208b498;
 UnkStruct_02039208 data_0208b4b4(0, 0, 0);

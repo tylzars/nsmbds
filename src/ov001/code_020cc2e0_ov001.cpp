@@ -1,6 +1,11 @@
 #include "ov001/code_020cc2e0_ov001.h"
 #include "ov001/code_020cc580_ov001.h"
 #include "ov001/code_020ccb1c.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
 
 u8 data_ov001_020cebc0;
 

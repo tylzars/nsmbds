@@ -2,6 +2,8 @@
 #include "main/code_02025f50.h"
 #include "ov129/unk_types.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 Unk021214d8 data_ov129_021214d8[128];
 s32 data_ov129_02118568 = 0x80;

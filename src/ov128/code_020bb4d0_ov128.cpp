@@ -5,6 +5,8 @@
 #include "ov128/code_020bce54_ov128.h"
 #include "ov128/code_020b8920_ov128.h"
 #include "autoload_2/data_02080304.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 void *data_ov128_02104398;
 const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};

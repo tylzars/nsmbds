@@ -2,6 +2,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02022a50.h"
 #include "main/code_02008a6c.h"
+#include "autoload_3/data_0208b584.h"
 
 
 

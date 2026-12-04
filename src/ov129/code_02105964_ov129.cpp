@@ -1,4 +1,6 @@
 #include "ov129/code_0210378c_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 s32 UnkStruct_02105e3c::func_v24() {
     if (func_v28() == 0) {

@@ -4,6 +4,7 @@
 #include "code_02063894.h"
 #include "code_0204430c.h"
 #include "registers.h"
+#include "main/code_02025f50.h"
 
 #pragma thumb on
 const u8 data_02026cc8[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};

@@ -13,6 +13,7 @@
 #include "code_02067258.h"
 #include "ov129/code_020e41d4_ov129.h"
 #include "ov129/data_ov129.h"
+#include "autoload_3/data_0208b584.h"
 
 s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
 Unk02118e0c data_ov129_02119f30 = {(void *) func_ov129_020e5550, 0x1670167, 1, 0xc, data_ov129_02119f20};

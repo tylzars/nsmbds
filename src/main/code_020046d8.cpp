@@ -1,6 +1,11 @@
 #include "main/code_020046d8.h"
 #include "main/code_020119e8.h"
 #include "registers.h"
+#include "autoload_3/data_0208589c.h"
+#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 extern char SDK_OVERLAY_OV000_ID[];
 extern char SDK_OVERLAY_OV001_ID[];

@@ -1,6 +1,6 @@
 #include "main/code_02023370.h"
 #include "main/code_020017a4.h"
-#include "main/code_02023898.h"
+#include "main/code_02023acc.h"
 #include "main/code_02023f04.h"
 #include "main/code_02022a50.h"
 #include "main/code_02024a3c.h"
@@ -8,11 +8,18 @@
 #include "main/code_02003bf8.h"
 #include "code_020689f0.h"
 #include "registers.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/data_0208b578.h"
+#include "autoload_3/data_0208b528.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 extern char SDK_OVERLAY_OV130_ID[];
 
 #pragma thumb on
-extern "C" u8 data_0203cfe4[16] = "Mario2d";
+extern "C" u8 data_0203cfe4[8] = "Mario2d";
 
 s32 func_020236a4(void) {
     data_ov130_02139638 = 1;

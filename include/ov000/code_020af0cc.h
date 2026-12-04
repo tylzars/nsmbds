@@ -34,7 +34,6 @@ extern s32 data_02085aa8;
 extern s32 data_02085a7c;
 extern s32 data_02085a84;
 extern u32 data_02085aa4;
-extern s32 data_02085a94;
 extern u8 data_ov000_020cac8c;
 extern u8 data_ov000_020cac84;
 extern u8 data_ov000_020cac88;

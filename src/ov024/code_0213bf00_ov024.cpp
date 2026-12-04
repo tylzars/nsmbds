@@ -4,6 +4,8 @@
 #include "ov024/code_0213d9e0_ov024.h"
 #include "ov024/code_0213e58c_ov024.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov024_0213c1c4_inline(Unk0213f470Fn *a, Unk0213f470Fn *b) {
     if (a == b) {

@@ -6,6 +6,8 @@
 #include "main/code_02023f80.h"
 #include "main/unk_types.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 s32 data_ov129_02122374[4];
 s32 data_ov129_021223b4[7];
 

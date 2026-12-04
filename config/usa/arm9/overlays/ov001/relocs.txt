@@ -114,9 +114,9 @@ from:0x020ccff8 kind:load to:0x020ceb34 module:overlay(1)
 from:0x020cd004 kind:arm_call to:0x0204cc98 module:autoload(2)
 from:0x020cd010 kind:arm_call_thumb to:0x02024ef0 module:main
 from:0x020cd020 kind:arm_call to:0x020cd098 module:overlay(1)
-from:0x020cd02c kind:load to:0x020ceb64 module:overlay(1)
-from:0x020cd0cc kind:load to:0x0203d054 module:main
-from:0x020cd0d0 kind:load to:0x020ceb34 module:overlay(1)
+from:0x020cd02c kind:load to:0x020ceb5c add:0x8 module:overlay(1)
+from:0x020cd0cc kind:load to:0x0203d04c add:0x8 module:main
+from:0x020cd0d0 kind:load to:0x020ceb2c add:0x8 module:overlay(1)
 from:0x020cd0e0 kind:load to:0x020cce88 module:overlay(1)
 from:0x020cd0f0 kind:load to:0x020ccb30 module:overlay(1)
 from:0x020cd0f4 kind:load to:0x02013764 module:main

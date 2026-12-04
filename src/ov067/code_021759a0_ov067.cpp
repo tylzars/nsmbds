@@ -13,6 +13,7 @@
 #include "itcm/code_01ffd0b0.h"
 #include "ov067/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

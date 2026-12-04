@@ -1,5 +1,13 @@
 #include "main/code_02012638.h"
 #include "main/code_020018ec.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_02088c20.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_02088e04.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_02088c3c.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
 
 void func_0201325c(void) {
     func_02060fac();

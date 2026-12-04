@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02023898.h"
+#include "main/code_02023acc.h"
 #include "main/code_020249dc.h"
 #include "main/code_02025f50.h"
 #include "main/code_02005230.h"
@@ -12,13 +12,11 @@
 
 struct Unk02139700;
 
-
 extern UnkStruct_02023920 data_0208b658;
 extern UnkStruct_02023a8c data_0208b640;
 extern UnkStruct_02024a90 data_0208b620;
 extern u8 data_ov130_021395e0;
 extern Unk02139700 data_ov130_02139700;
-extern u32 data_0208b618;
 extern u8 data_0203d2ac;
 
 void func_ov130_021229d4(void);

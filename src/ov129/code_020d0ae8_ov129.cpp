@@ -3,6 +3,8 @@
 #include "ov129/code_020d22e8_ov129.h"
 #include "ov129/code_020d0d8c_ov129.h"
 #include "ov129/unk_types.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 extern u8 data_ov127_020b3118[];
 extern u8 data_ov127_020b3110[];

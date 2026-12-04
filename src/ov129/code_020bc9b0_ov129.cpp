@@ -1,4 +1,5 @@
 #include "ov129/code_020bc9b0_ov129.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_020bc9b0::func_ov129_020bc9b0() {
     if (mUnk_00 < 0) {

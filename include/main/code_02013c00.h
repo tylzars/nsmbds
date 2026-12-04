@@ -103,9 +103,6 @@ public:
     /* 76 */ u8 mUnk_76;
 };
 
-extern u8 data_0203bd94[];
-extern Unk020148b4C data_0203c044[];
-extern Unk020148b4C data_0203c1e4[];
 #include "main/code_02015590.h"
 #include "code_0204baf0.h"
 #include "code_02059220.h"
@@ -145,6 +142,5 @@ Unk02015258 *func_0201427c(void *a, void *b, s32 *c, u32 d, void *e);
 s32 func_0201424c(void);
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
 UnkStruct_020076ac *func_0201413c(UnkStruct_020076ac *a);
-UnkStruct_020076ac *func_02014100(UnkStruct_020076ac *a);
 void func_02014824(s32 a, s32 b);
 void func_0201486c(s32 a, s32 b, s32 *c);

@@ -3,6 +3,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020986e0.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;
@@ -17,6 +18,26 @@ static inline BOOL func_ov010_020cf290_inline(UnkStruct_020986e0 *a) {
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+extern "C" const s32 data_ov010_02121418[2] = {0x10000, -0x10000};
+extern "C" const s32 data_ov010_02121420[2] = {0, -0xc000};
+extern "C" const s32 data_ov010_02121428[2] = {0x6000, -0x6000};
+extern "C" const s32 data_ov010_02121408[2] = {0x18000, -0xc000};
+Unk0204c9a4W data_ov010_02124014 = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_020d0aac, 0xf0, 0x2b}, 0};
+extern "C" const s32 data_ov010_02121410[2] = {0x18000, -0x8000};
+extern "C" const Unk0216c014 data_ov010_02121440 = {0x80000000, 0, 0};
+extern "C" const Unk0216c014 data_ov010_0212144c = {0x90080000, 0, 0x10000};
+extern "C" const s32 data_ov010_02121438[2] = {0x20000, -0x20000};
+extern "C" const s32 data_ov010_02121430[2] = {0x1a000, -0xa000};
+extern "C" const u16 data_ov010_02121458[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
+u8 data_ov010_02124020[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
+                              0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
+extern "C" const Unk020a47a0 data_ov010_0212146c = {0, 0x8000, 0x9000, 0x9000, 4, 0, 0x2d0, 0, 0, func_ov010_020d0984};
+Unk020cf544Fn data_ov010_02129350 = &UnkStruct_020cf544::func_ov010_020cff44;
+Unk020cf544Fn data_ov010_02129348 = &UnkStruct_020cf544::func_ov010_020cfe0c;
+Unk020cf544Fn data_ov010_02129358 = &UnkStruct_020cf544::func_ov010_020cfdf0;
+Unk020cf544Fn data_ov010_02129360 = &UnkStruct_020cf544::func_ov010_020cfb84;
+extern "C" const s32 data_ov010_02121488[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
 UnkStruct_020cf544 *func_ov010_020d0aac(void) {
     return new UnkStruct_020cf544();

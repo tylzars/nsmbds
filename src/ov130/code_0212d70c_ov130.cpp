@@ -23,6 +23,9 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02063894.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov130_0212dff4_inline(UnkStruct_021246cc *a) {
     return a->mUnk_3c != 0;

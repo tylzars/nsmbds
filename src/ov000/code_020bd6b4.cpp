@@ -8,6 +8,12 @@
 #include "ov000/code_020c090c.h"
 #include "ov000/code_020c0e18.h"
 #include "ov000/code_020c4d64.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 extern u8 data_ov052_0215c29c[];
 extern u8 data_ov052_0215c2a4[];

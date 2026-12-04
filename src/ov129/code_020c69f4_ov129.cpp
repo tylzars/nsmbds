@@ -1,4 +1,5 @@
 #include "ov129/code_020c69f4_ov129.h"
+#include "main/code_02010094.h"
 
 static inline s32 func_ov129_020c69f4_inline(s32 a) {
     if (data_0208b4c8[a].mUnk_00 != 0) {

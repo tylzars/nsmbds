@@ -1,5 +1,10 @@
 #include "ov005/code_020cc2e0_ov005.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
 
 const s32 data_ov005_020ccd28[4] = {1, 2, 3, 4};
 const u32 data_ov005_020ccd18[4] = {0x100, 0x200, 0x400, 0x800};

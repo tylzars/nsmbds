@@ -115,7 +115,7 @@ data_ov071_02179384 kind:data(any) addr:0x02179384 ambiguous
 data_ov071_02179398 kind:data(any) addr:0x02179398
 data_ov071_02179420 kind:data(any) addr:0x02179420 ambiguous
 data_ov071_021794b4 kind:data(any) addr:0x021794b4
-@6300 kind:data(any) addr:0x021795c8 local
+@6272 kind:data(any) addr:0x021795c8 local
 data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 data_ov071_021795e4 kind:data(word[67]) addr:0x021795e4
 data_ov071_021796f0 kind:data(any) addr:0x021796f0

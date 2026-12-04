@@ -1,6 +1,8 @@
 #include "ov010/code_020f51f0.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_02085b10.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -211,6 +213,8 @@ s32 UnkStruct_021271f0::func_v0() {
     return 1;
 }
 
+Unk021271f0Fn data_ov010_0212acdc = &UnkStruct_021271f0::func_ov010_020f5a10;
+
 BOOL UnkStruct_021271f0::func_ov010_020f5a10() {
     s8 v1 = mUnk_411;
     if (v1 == 0) {
@@ -311,6 +315,8 @@ void UnkStruct_020a4820::func_ov010_020f5c88(UnkStruct_020a4820 *b) {
 UnkStruct_021271f0 *func_ov010_020f5d1c(void) {
     return new UnkStruct_021271f0;
 }
+
+Unk0204c9a4W data_ov010_021271dc = {{(UnkStruct_0201325c * (*) (void) ) func_ov010_020f5d1c, 0x10c, 0x9d}, 0};
 
 void func_ov010_020f5d4c(Unk020daf10A *a) {
     reg_G3_TEXIMAGE_PARAM = a->mUnk_00;
@@ -637,7 +643,7 @@ static inline BOOL func_ov010_020f6640_inline() {
 BOOL func_ov010_020f6640(Unk0212a86c *a) {
     u8 *v3 = data_ov010_021225f8;
     NNSG3dResTex *v1;
-    Unk02121ec0 *v2;
+    const Unk02121ec0 *v2;
     u32 v4 = func_ov010_020f6640_inline() ? 0x44 : 0x8e;
     do {
         if (*v3 < v4) {

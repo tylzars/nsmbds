@@ -31,9 +31,9 @@ __sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 loc
 .p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local
 data_ov004_020cccc0 kind:data(any) addr:0x020cccc0
 _ZTV18UnkStruct_020cc59c kind:data(word[20]) addr:0x020cccc8
-@4308 kind:data(any) addr:0x020ccd18 local
-@4310 kind:data(any) addr:0x020ccd20 local
-@4306 kind:data(any) addr:0x020ccd28 local
+@4278 kind:data(any) addr:0x020ccd18 local
+@4280 kind:data(any) addr:0x020ccd20 local
+@4276 kind:data(any) addr:0x020ccd28 local
 data_ov004_020ccd30 kind:data(any) addr:0x020ccd30 ambiguous
 data_ov004_020ccd3c kind:data(any) addr:0x020ccd3c
 _ZTV18UnkStruct_020ccb0c kind:data(word[22]) addr:0x020ccd5c

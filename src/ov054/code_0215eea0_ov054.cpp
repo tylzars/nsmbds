@@ -1,4 +1,8 @@
 #include "ov054/code_0215eea0_ov054.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
 
 void func_ov054_0215eea0(u32 a) {
     data_02085e0c = 1;

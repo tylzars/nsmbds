@@ -1,5 +1,6 @@
 #include "ov129/code_020c5748_ov129.h"
 #include "main/code_02023f80.h"
+#include "main/code_02010094.h"
 
 static inline s32 func_ov129_020c6b74_inline(s32 a) {
     return a < 0 ? -a : a;

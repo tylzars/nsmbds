@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200da60.h"
+#include "main/code_020247a8.h"
 
 class UnkStruct_0203d054 {
 public:
@@ -42,3 +43,14 @@ public:
     virtual ~UnkStruct_02024a90();
     virtual void func_v2();
 };
+
+extern u8 data_0208b5f8;
+extern UnkStruct_02023a8c *data_0208b614;
+extern s32 data_0208b600;
+extern s32 data_0208b60c;
+extern Unk020247c8 *data_0208b608;
+extern Unk020247c8 *data_0208b604;
+extern s32 data_0208b610;
+extern s32 data_0208b5fc;
+extern u32 data_0208b618;
+extern UnkStruct_0201325c *data_0208b61c;

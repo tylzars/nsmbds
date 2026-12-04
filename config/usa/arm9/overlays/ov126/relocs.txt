@@ -154,9 +154,9 @@ from:0x02099764 kind:arm_call to:0x02007684 module:main
 from:0x02099784 kind:arm_call to:0x020087c0 module:main
 from:0x020997b4 kind:arm_call to:0x02063a88 module:autoload(2)
 from:0x020997d0 kind:arm_call to:0x02099770 module:overlay(126)
-from:0x020997dc kind:load to:0x0209a850 module:overlay(126)
-from:0x02099808 kind:load to:0x0203d088 module:main
-from:0x0209980c kind:load to:0x0209a850 module:overlay(126)
+from:0x020997dc kind:load to:0x0209a848 add:0x8 module:overlay(126)
+from:0x02099808 kind:load to:0x0203d080 add:0x8 module:main
+from:0x0209980c kind:load to:0x0209a848 add:0x8 module:overlay(126)
 from:0x02099824 kind:arm_call to:0x02099500 module:overlay(126)
 from:0x0209982c kind:arm_call to:0x02099510 module:overlay(126)
 from:0x02099880 kind:arm_call to:0x02098da8 module:overlay(126)

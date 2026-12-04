@@ -1,5 +1,11 @@
 #include "ov000/code_020c14e0.h"
 #include "ov000/code_020c0fa0.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
 
 static inline u32 func_020c14e0_inline1(void) {
     return (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;

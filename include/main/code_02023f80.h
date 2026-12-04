@@ -11,7 +11,7 @@
 #include "main/code_02010094.h"
 #include "main/code_020018ec.h"
 #include "main/code_020236bc.h"
-#include "main/code_02023898.h"
+#include "main/code_02023acc.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

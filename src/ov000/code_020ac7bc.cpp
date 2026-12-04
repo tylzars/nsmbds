@@ -6339,6 +6339,12 @@ next:
 }
 
 #include "ov000/code_020c356c.h"
+#include "autoload_3/data_02085bc0.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
 
 UnkStruct_02039208 data_ov000_020caeb8[2];
 UnkStruct_02039208 data_ov000_020caed8[2];

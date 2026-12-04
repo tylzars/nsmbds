@@ -3,6 +3,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_02025f50.h"
 #include "registers.h"
+#include "autoload_3/data_0208b584.h"
 
 BOOL func_020018ec(UnkStruct_020018ec *a) {
     u16 s;

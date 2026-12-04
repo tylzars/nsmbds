@@ -12,8 +12,10 @@
 #include "main/code_02013c00.h"
 
 extern Unk0200ace4 data_ov011_0212e268;
-extern s32 data_ov011_0212e378;
-extern s32 data_ov011_0212e338;
+extern const s32 data_ov011_0212e2b8[];
+extern const s32 data_ov011_0212e2f8[];
+extern const s32 data_ov011_0212e338[];
+extern const s32 data_ov011_0212e378[];
 
 class UnkStruct_021284e8 : public UnkStruct_0212c2e4 {
 public:

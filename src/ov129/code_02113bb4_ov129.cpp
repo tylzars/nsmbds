@@ -1,6 +1,9 @@
 #include "ov129/code_02113bb4_ov129.h"
 #include "ov129/code_02112668_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 u32 data_ov129_021226d0;
 

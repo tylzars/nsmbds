@@ -47,4 +47,3 @@ extern u8 data_ov052_0215c3f8;
 extern u8 data_ov052_0215c418;
 extern u8 data_ov052_0215c3e0;
 extern u16 data_ov052_0215c880[2];
-extern s32 data_02085a8c;

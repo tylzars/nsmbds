@@ -1,4 +1,5 @@
 #include "ov129/code_0210378c_ov129.h"
+#include "main/code_02010094.h"
 
 s32 UnkStruct_02105e3c::func_v9() {
     s32 e;

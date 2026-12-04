@@ -7,6 +7,8 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 const s16 data_ov129_02115794[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 data_ov129_021157a4[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};

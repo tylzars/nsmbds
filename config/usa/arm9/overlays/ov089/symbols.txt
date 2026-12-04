@@ -54,8 +54,8 @@ data_ov089_0217f938 kind:data(any) addr:0x0217f938
 data_ov089_0217f93c kind:data(any) addr:0x0217f93c
 __sinit_ov089_0217f958 kind:function(arm,size=0xd0) addr:0x0217f958
 .p__sinit_ov089_0217f958 kind:data(word) addr:0x0217fa28
-@6252 kind:data(any) addr:0x0217fa40 local
-@6277 kind:data(any) addr:0x0217fa48 local
+@6224 kind:data(any) addr:0x0217fa40 local
+@6249 kind:data(any) addr:0x0217fa48 local
 data_ov089_0217fa50 kind:data(any) addr:0x0217fa50 ambiguous
 data_ov089_0217fa64 kind:data(word[67]) addr:0x0217fa64
 data_ov089_0217fb70 kind:data(any) addr:0x0217fb70

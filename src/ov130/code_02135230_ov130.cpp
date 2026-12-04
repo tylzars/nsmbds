@@ -14,6 +14,7 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02066e98.h"
+#include "main/code_02010094.h"
 
 inline UnkStruct_02023a8c::UnkStruct_02023a8c() {
     mUnk_04 = 0;

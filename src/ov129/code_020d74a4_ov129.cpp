@@ -1,5 +1,7 @@
 #include "ov129/code_020d74a4_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 const Unk021155a4 data_ov129_021155b4 = {1, 1, 1, 1};
 const Unk021155a4 data_ov129_021155a4 = {1, 1, 1, 1};

@@ -14,8 +14,6 @@ struct Unk020b3f8cB {
     /* 0x08 */ s32 mUnk_08;
 };
 
-extern s32 data_02085a84;
-extern u8 data_02085a3c;
 extern u16 data_ov000_020cacbc;
 extern u32 data_ov000_020c7fc4[];
 extern u32 data_ov000_020c80f4[];

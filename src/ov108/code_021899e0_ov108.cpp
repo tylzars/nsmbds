@@ -4,6 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02025a44.h"
 
 inline BOOL UnkStruct_ov108_021899e0::func_ov108_0218a5ec_inline(Unk021899e0Fn *a) {
     return mUnk_4cc == a;

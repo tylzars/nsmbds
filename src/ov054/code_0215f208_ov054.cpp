@@ -1,5 +1,6 @@
 #include "ov054/code_0215f208_ov054.h"
 #include "ov010/code_02108bec.h"
+#include "main/code_02025a44.h"
 
 Unk0204c9a4V data_ov054_0216e2b0 = {(UnkStruct_0201325c * (*) (void) ) func_ov054_0215fea8, 0xa0, 0x6};
 

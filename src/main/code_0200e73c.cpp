@@ -1,5 +1,7 @@
 #include "main/code_0200e73c.h"
 #include "registers.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_02088a48.h"
 
 extern u8 data_0203bd9c[];
 extern u8 data_0203bddc[];
@@ -96,7 +98,7 @@ void func_0200f170(void) {
 }
 
 void func_0200f144(void) {
-    MI_CpuFill8(data_020888e8, 0, 0x36);
+    MI_CpuFill8(data_020888e0.mUnk_08, 0, 0x36);
     func_0200f7cc(6);
 }
 
@@ -327,7 +329,7 @@ u32 func_0200eb10(u32 a) {
 }
 
 void func_0200eb00(u32 a, u32 b) {
-    data_020888e8[a] = b;
+    data_020888e0.mUnk_08[a] = b;
 }
 
 u32 func_0200eacc(u32 a, u32 b) {

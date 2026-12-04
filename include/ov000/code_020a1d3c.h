@@ -79,7 +79,6 @@ extern s32 data_ov000_020ca8c8;
 extern u8 data_ov000_020ca8a4;
 extern u8 data_ov000_020ca8a0;
 extern u8 data_ov000_020ca89c;
-extern u8 data_020887fc;
 extern u8 data_ov000_020ca8a8;
 extern u8 data_ov000_020ca884;
 extern u8 data_ov000_020ca890;

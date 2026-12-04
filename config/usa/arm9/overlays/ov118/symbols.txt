@@ -131,7 +131,7 @@ data_ov118_0219001c kind:data(any) addr:0x0219001c
 data_ov118_02190024 kind:data(any) addr:0x02190024
 data_ov118_0219002c kind:data(any) addr:0x0219002c
 data_ov118_02190034 kind:data(any) addr:0x02190034
-_ZGVv1$4651 kind:bss addr:0x02190160 local
-v1$4651 kind:bss(size=0x38) addr:0x02190164 local
+_ZGVv1$4621 kind:bss addr:0x02190160 local
+v1$4621 kind:bss(size=0x38) addr:0x02190164 local
 data_ov118_0219019c kind:bss addr:0x0219019c
 data_ov118_021901bc kind:bss addr:0x021901bc

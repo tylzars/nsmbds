@@ -5,6 +5,11 @@
 #include "ov128/code_020bce54_ov128.h"
 #include "ov128/code_020b8920_ov128.h"
 #include "autoload_2/data_02080304.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208fb98.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 UnkStruct_020bb3b4 *data_ov128_02104384;
 s32 data_ov128_02104388;

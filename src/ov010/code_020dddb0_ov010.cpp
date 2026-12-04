@@ -7,6 +7,8 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_020de7d0.h"
 #include "ov010/code_020ddeec.h"
+#include "autoload_3/data_02088b4c.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov010_020ddeec_inline(s32 a, s32 b) {
     return a == b;

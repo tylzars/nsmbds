@@ -8,6 +8,7 @@
 #include "ov129/data_ov129.h"
 
 #include "ov129/code_020fb814_ov129.h"
+#include "main/code_02010094.h"
 s32 data_ov129_0211abf4[2] = {0x1e, 0x2f};
 s32 data_ov129_0211ac84[2] = {0x1fc00fc, -0xdf67};
 s32 data_ov129_0211ad48[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};

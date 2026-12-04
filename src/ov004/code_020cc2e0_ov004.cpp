@@ -1,5 +1,7 @@
 #include "ov004/code_020cc2e0_ov004.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
 
 UnkStruct_0201325c *func_ov004_020cc5bc(void) {
     return new UnkStruct_020cc59c();

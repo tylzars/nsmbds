@@ -13,6 +13,11 @@
 #include "main/code_02021108.h"
 #include "registers.h"
 #include "code_02044cc8.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_02087630.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov130_02127794_inline(s32 a) {
     return a != 0;

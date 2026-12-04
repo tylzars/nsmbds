@@ -15,6 +15,9 @@
 #include "ov042/unk_types.h"
 #include "ov042/code_0215042c.h"
 #include "main/code_02009560.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 const Unk02151a7c data_ov042_02151a7c = {{-0x6000, 0x6000}};
 const Unk02151a74 data_ov042_02151a74 = {{-0x6000, 0x6000}};

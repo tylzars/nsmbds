@@ -25,10 +25,6 @@ extern u8 data_020887f8;
 extern u16 data_0208883c;
 extern const s32 data_020262d0[3];
 extern const s32 data_020262dc[4];
-extern void *(*data_0208b690)(u32);
-extern s32 data_02085e0c;
-extern u8 *data_02085e10;
-extern u32 data_02085e14;
 
 extern "C" {
 void IC_InvalidateRange(void *a, u32 b);
@@ -76,3 +72,7 @@ void func_0200a0b4(void);
 void func_0200a10c(UnkStruct_0203ab60 *a);
 void *func_0200a138(UnkStruct_0203ab60 *a, u32 b);
 void *func_0200a194(UnkStruct_0203ab60 *a, u32 b, u8 c);
+
+extern u8 *data_02085e10;
+extern s32 data_02085e0c;
+extern u32 data_02085e14;

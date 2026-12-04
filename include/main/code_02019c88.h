@@ -33,6 +33,27 @@ public:
     /* 26 */ u8 pad_26[2];
 };
 
+class UnkStruct_02019c18 : public UnkStruct_0201a524 {
+public:
+    UnkStruct_02019c18();
+    virtual s32 func_v2();
+    virtual ~UnkStruct_02019c18();
+    void func_0201a020(s16 a);
+    void func_0201a034(UnkStruct_0201a544 *a);
+    void func_0201a0e4();
+    void func_0201a1fc();
+    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_020030d8 *h, u8 i,
+                       u8 j);
+
+    /* 28 */ UnkStruct_020391e8 mUnk_28;
+    /* 34 */ UnkStruct_020391e8 mUnk_34;
+    /* 40 */ UnkStruct_020391e8 mUnk_40;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ s16 mUnk_58;
+};
+
 class UnkStruct_02019c88 : public UnkStruct_0201a524 {
 public:
     virtual ~UnkStruct_02019c88() {}

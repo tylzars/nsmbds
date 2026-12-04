@@ -1,4 +1,5 @@
 #include "ov129/code_0210cde8_ov129.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_0210d5cc::func_ov129_0210e684() {
     mUnk_152c = data_ov129_0211b810;

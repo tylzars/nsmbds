@@ -57,15 +57,15 @@ __sinit_ov123_0218f144 kind:function(arm,size=0x130) addr:0x0218f144
 __sinit_ov123_0218f274 kind:function(arm,size=0x110) addr:0x0218f274
 .p__sinit_ov123_0218f144 kind:data(word) addr:0x0218f384
 .p__sinit_ov123_0218f274 kind:data(word) addr:0x0218f388
-@6606 kind:data(any) addr:0x0218f3a0 local
-@6622 kind:data(any) addr:0x0218f3a8 local
-@6620 kind:data(any) addr:0x0218f3b0 local
-@6618 kind:data(any) addr:0x0218f3b8 local
-@6616 kind:data(any) addr:0x0218f3c0 local
-@6614 kind:data(any) addr:0x0218f3c8 local
-@6612 kind:data(any) addr:0x0218f3d0 local
-@6610 kind:data(any) addr:0x0218f3d8 local
-@6608 kind:data(any) addr:0x0218f3e0 local
+@6578 kind:data(any) addr:0x0218f3a0 local
+@6594 kind:data(any) addr:0x0218f3a8 local
+@6592 kind:data(any) addr:0x0218f3b0 local
+@6590 kind:data(any) addr:0x0218f3b8 local
+@6588 kind:data(any) addr:0x0218f3c0 local
+@6586 kind:data(any) addr:0x0218f3c8 local
+@6584 kind:data(any) addr:0x0218f3d0 local
+@6582 kind:data(any) addr:0x0218f3d8 local
+@6580 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
 data_ov123_0218f3fc kind:data(word[69]) addr:0x0218f3fc
 data_ov123_0218f510 kind:data(any) addr:0x0218f510

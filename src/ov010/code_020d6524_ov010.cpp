@@ -10,6 +10,7 @@
 #include "ov010/code_020d1378_ov010.h"
 #include "ov010/code_020d0da4.h"
 #include "ov010/code_020d5358.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

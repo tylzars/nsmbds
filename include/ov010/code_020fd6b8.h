@@ -14,9 +14,7 @@
 #include "ov011/code_0212c6b0.h"
 #include "autoload_2/code_02043380.h"
 
-extern s32 data_ov010_02122904[];
-extern u32 data_ov010_02122a70[][5];
-extern u32 data_ov010_02122aac[];
-extern u32 data_ov010_02122aec[];
-
-
+extern const s32 data_ov010_02122904[8];
+extern const u32 data_ov010_02122a70[3][5];
+extern const u32 data_ov010_02122aac[16];
+extern const u32 data_ov010_02122aec[16];

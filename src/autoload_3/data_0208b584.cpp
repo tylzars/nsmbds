@@ -1,0 +1,27 @@
+#include "autoload_3/data_0208b584.h"
+
+u8 data_0208b584;
+u8 data_0208b58c;
+u8 data_0208b590;
+u8 data_0208b588;
+u8 data_0208b594;
+s16 data_0208b5cc;
+s16 data_0208b5c8;
+s16 data_0208b5bc;
+s16 data_0208b5c4;
+s16 data_0208b5d0;
+s16 data_0208b5b8;
+s16 data_0208b5b4;
+s16 data_0208b5b0;
+s16 data_0208b59c;
+s16 data_0208b5a4;
+s16 data_0208b5a8;
+s16 data_0208b5c0;
+s16 data_0208b5d4;
+s16 data_0208b598;
+s16 data_0208b5a0;
+s16 data_0208b5ac;
+UnkStruct_02023a8c *data_0208b5dc;
+UnkStruct_02023a8c *data_0208b5d8;
+UnkStruct_02023a8c *data_0208b5e0;
+UnkStruct_02023e00 *data_0208b5e4;

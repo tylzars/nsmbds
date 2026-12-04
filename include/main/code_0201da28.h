@@ -62,10 +62,6 @@ struct Unk0201dc04 {
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk0201df90 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[8];
-};
 
 class UnkStruct_02039208;
 
@@ -101,8 +97,6 @@ extern u8 data_0208b098[];
 extern s32 data_0208b09c;
 extern Unk0201e1d4C *data_0208b0a0[];
 extern UnkStruct_020391e8 data_0208b0b4[];
-extern Unk0201df90 data_0208b0b8[];
-extern Unk0201df90 data_0208b0bc[];
 extern Unk0201e1d4C data_0208b0cc[];
 extern u32 data_0208b130[14];
 

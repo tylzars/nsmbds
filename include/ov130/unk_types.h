@@ -9,7 +9,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_020249dc.h"
 #include "main/code_02022a50.h"
-#include "main/code_02023898.h"
+#include "main/code_02023acc.h"
 #include "main/code_020247a8.h"
 #include "main/code_0202509c.h"
 #include "main/code_02025f50.h"
@@ -1150,8 +1150,6 @@ extern u8 data_0208ae0c;
 extern u16 data_0208ae28;
 
 void func_020189a8(u16 *a, u32 b, u8 c, u8 d);
-
-extern s16 data_0208b5b4;
 
 extern const s32 data_ov130_02137bf0;
 

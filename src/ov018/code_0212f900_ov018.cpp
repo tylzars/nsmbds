@@ -7,6 +7,9 @@
 #include "ov018/code_02130b64_ov018.h"
 #include "ov018/code_021313b8_ov018.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov018_0212fbd4_inline(Unk0213250cFn *a, Unk0213250cFn *b) {
     return *a == *b;

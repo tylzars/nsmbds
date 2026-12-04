@@ -3,6 +3,9 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 const s16 data_ov016_021336f8[2] = {0x400, -1024};
 const u8 data_ov016_021336e8[4] = {0x7f, 0x46, 0x28, 0};

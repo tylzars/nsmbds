@@ -1,5 +1,6 @@
 #include "main/code_0201c1e4.h"
 #include "main/code_020a0edc.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

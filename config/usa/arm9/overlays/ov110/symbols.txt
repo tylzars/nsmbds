@@ -24,10 +24,10 @@ _Z19func_ov110_0218a69cv kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
 __sinit_ov110_0218a740 kind:function(arm,size=0x90) addr:0x0218a740
 .p__sinit_ov110_0218a740 kind:data(word) addr:0x0218a7d0
-@6225 kind:data(any) addr:0x0218a7e0 local
-@6231 kind:data(any) addr:0x0218a7e8 local
-@6229 kind:data(any) addr:0x0218a7f0 local
-@6227 kind:data(any) addr:0x0218a7f8 local
+@6197 kind:data(any) addr:0x0218a7e0 local
+@6203 kind:data(any) addr:0x0218a7e8 local
+@6201 kind:data(any) addr:0x0218a7f0 local
+@6199 kind:data(any) addr:0x0218a7f8 local
 data_ov110_0218a800 kind:data(any) addr:0x0218a800 ambiguous
 data_ov110_0218a940 kind:bss addr:0x0218a940
 data_ov110_0218a948 kind:bss addr:0x0218a948

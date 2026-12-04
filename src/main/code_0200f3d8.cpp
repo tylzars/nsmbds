@@ -1,4 +1,5 @@
 #include "main/code_0200f3d8.h"
+#include "main/code_02010094.h"
 
 void func_0200fee4(void) {
     u32 r;

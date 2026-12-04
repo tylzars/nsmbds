@@ -12,6 +12,8 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 void UnkStruct_020f53e4::func_ov129_020f8e04(s32 a) {
     mUnk_1bc[a].mUnk_38 = 0;

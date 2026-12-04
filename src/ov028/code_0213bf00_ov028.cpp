@@ -6,6 +6,9 @@
 #include "ov028/code_0213e8fc_ov028.h"
 #include "ov028/code_0213fde8_ov028.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov028_0213c0f0_inline(Unk021413e4Fn *a, Unk021413e4Fn *b) {
     if (a == b) {

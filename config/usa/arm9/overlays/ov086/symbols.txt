@@ -35,10 +35,10 @@ data_ov086_0217eb30 kind:data(any) addr:0x0217eb30
 data_ov086_0217eb38 kind:data(word[2]) addr:0x0217eb38
 data_ov086_0217eb40 kind:data(any) addr:0x0217eb40
 data_ov086_0217eb60 kind:data(any) addr:0x0217eb60 ambiguous
-@6198 kind:data(any) addr:0x0217ec80 local
+@6170 kind:data(any) addr:0x0217ec80 local
 data_ov086_0217ec88 kind:data(any) addr:0x0217ec88 ambiguous
-_ZGVv2$6186 kind:bss addr:0x0217edc0 local
-@6189 kind:bss addr:0x0217edc4 local
-v2$6186 kind:bss addr:0x0217edd0 local
+_ZGVv2$6158 kind:bss addr:0x0217edc0 local
+@6161 kind:bss addr:0x0217edc4 local
+v2$6158 kind:bss addr:0x0217edd0 local
 _ZTV18UnkStruct_0217eb74 kind:data(any) addr:0x0217eb6c
 _ZTV18UnkStruct_0217ec9c kind:data(word[69]) addr:0x0217ec94

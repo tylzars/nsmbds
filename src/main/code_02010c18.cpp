@@ -1,4 +1,14 @@
-#include "main/code_02010d6c.h"
+#include "main/code_02010c18.h"
+#include "main/code_020018ec.h"
+#include "main/code_02011938.h"
+#include "main/unk_types.h"
+#include "autoload_3/data_02088adc.h"
+#include "autoload_3/data_02088b4c.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_02088a48.h"
+
+extern "C" u16 data_0203ae6c = 1;
 
 static inline BOOL func_02011058_inline2() {
     return data_020887fc != 0 && data_020887fc != 9;
@@ -431,9 +441,35 @@ UnkStruct_02010dc4::~UnkStruct_02010dc4() {
     func_02010fe4(mUnk_04, 1);
 }
 
+UnkStruct_02010ce0::UnkStruct_02010ce0() {
+    mUnk_04 = (void *) func_02011010(15);
+    func_02010fa0((u32) mUnk_04, 0);
+}
+
+UnkStruct_02010ce0::~UnkStruct_02010ce0() {
+    func_02010fe4((u32) mUnk_04, 15);
+}
+
+UnkStruct_02010b34::UnkStruct_02010b34() {
+    mUnk_16 = 0;
+}
+
+UnkStruct_02010b34::~UnkStruct_02010b34() {
+    s32 i;
+
+    if (mUnk_16 != 0) {
+        for (i = 0; i < 4; i++) {
+            func_02010e40(mUnk_14);
+            func_0204c0ac(mUnk_04[i]);
+        }
+    }
+}
+
 inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
     func_02044308(this, 1);
 }
 
 UnkStruct_02006ee4 data_02088a68;
 UnkStruct_02011968 data_02088ab4;
+u8 data_02088a94[32];
+u32 data_02088a84[4];

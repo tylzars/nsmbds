@@ -12,6 +12,11 @@
 #include "code_020625d8.h"
 #include "registers.h"
 #include "main/code_020249dc.h"
+#include "autoload_3/data_020887e0.h"
+#include "autoload_3/data_0208b578.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
+#include "main/code_02025f50.h"
 
 #pragma thumb on
 UnkStruct_0203d2d0::UnkStruct_0203d2d0() {

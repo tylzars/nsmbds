@@ -1,6 +1,9 @@
 #include "ov127/code_020a34c4_ov127.h"
 #include "ov127/code_020a2064_ov127.h"
 #include "ov127/code_020a4948_ov127.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025f50.h"
 
 static inline BOOL func_ov127_020a4948_inline(u16 a, s32 b) {
     return a == b;

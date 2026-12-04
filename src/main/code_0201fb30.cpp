@@ -1,5 +1,8 @@
 #include "main/code_0201fb30.h"
 #include "main/code_020a0edc.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_0208b320.h"
+#include "main/code_02025a44.h"
 
 u32 func_020204c0(s32 a) {
     return data_0208b394[a];

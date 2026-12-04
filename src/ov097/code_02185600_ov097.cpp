@@ -7,6 +7,8 @@
 #include "main/code_02021108.h"
 #include "ov097/unk_types.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "main/code_02025a44.h"
 
 Unk02188844Fn data_ov097_02188bc0[4] = {
     &UnkStruct_02188844::func_ov097_02185b74, &UnkStruct_02188844::func_ov097_02185b24,

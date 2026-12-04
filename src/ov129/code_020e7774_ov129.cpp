@@ -7,6 +7,8 @@
 #include "main/unk_types.h"
 #include "ov129/code_020e9bf0_ov129.h"
 #include "ov129/code_020ea0f4_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline BOOL func_ov129_020e933c_inline(s32 a) {
     if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {

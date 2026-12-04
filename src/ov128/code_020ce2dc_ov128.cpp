@@ -3,6 +3,8 @@
 #include "autoload_2/data_02080304.h"
 #include "ov128/code_020d0940_ov128.h"
 #include "ov128/unk_types.h"
+#include "autoload_3/data_0208b4c4.h"
+#include "autoload_3/data_0208b584.h"
 
 const s32 data_ov128_020fb6ac[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 data_ov128_020fb6c4[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};

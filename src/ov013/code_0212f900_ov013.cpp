@@ -3,6 +3,9 @@
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 s8 data_ov013_0213be60;
 s8 data_ov013_0213be64;

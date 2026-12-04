@@ -1,5 +1,8 @@
 #include "main/code_02009560.h"
 #include "main/code_0200a234.h"
+#include "autoload_3/data_0208b690.h"
+#include "autoload_3/data_02085cfc.h"
+#include "main/code_02010094.h"
 
 const s32 data_020262d0[3] = {0x8, 0xa, 0x2f};
 const s32 data_020262dc[4] = {0x1b, 0x18, 0xb, 0x2f};

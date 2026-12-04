@@ -16,6 +16,7 @@
 #include "ov000/code_020a3e04.h"
 #include "main/code_020a0edc.h"
 #include "ov000/code_020c3194.h"
+#include "main/code_02025a44.h"
 
 extern "C" const s32 data_ov000_020c25e8[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 data_ov000_020c25c0[20] = {0x1, 0x0, 0x1, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0,

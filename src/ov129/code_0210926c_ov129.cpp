@@ -11,6 +11,10 @@
 #include "code_01ff8f20.h"
 #include "main/unk_types.h"
 #include "ov129/code_02107dfc_ov129.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline void func_ov129_0210a924_inline(UnkStruct_02039208 *a, const Vec3 &b) {
     VEC_Subtract(a, &b, a);

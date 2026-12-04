@@ -4,10 +4,8 @@
 #include "main/code_02016268.h"
 
 class UnkStruct_02023a8c;
-extern UnkStruct_02023a8c *data_0208b614;
 
 class UnkStruct_0201325c;
-extern UnkStruct_0201325c *data_0208b61c;
 
 typedef struct Unk0208b674 {
     /* 00 */ s16 mUnk_00;
@@ -133,14 +131,6 @@ typedef struct Unk020cabec {
 } Unk020cabec;
 extern Unk020cabec data_ov000_020cabec;
 
-typedef struct Unk0212945c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-} Unk0212945c;
-extern Unk0212945c data_ov010_0212945c;
-
 typedef struct Unk0212ad68 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -181,17 +171,6 @@ typedef struct Unk02139604 {
     /* 2a */ u16 mUnk_2a;
 } Unk02139604;
 extern Unk02139604 data_ov130_02139604;
-
-class UnkStruct_02010c18 {
-public:
-    UnkStruct_02010c18();
-    virtual ~UnkStruct_02010c18();
-
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 pad_15[0x1];
-    /* 16 */ u8 mUnk_16;
-};
 
 class UnkStruct_02010ce0 {
 public:
@@ -370,20 +349,6 @@ extern s16 data_02080704;
 extern s32 data_02085338;
 
 extern s32 data_02085340;
-
-extern u8 data_02085a50;
-
-extern u8 data_0208b584;
-
-extern u8 data_0208b588;
-
-extern u8 data_0208b58c;
-
-extern s16 data_0208b5a4;
-
-extern s16 data_0208b5ac;
-
-extern u8 data_0208b5f8;
 
 extern u8 data_ov000_020ca878;
 

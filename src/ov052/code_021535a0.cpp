@@ -3,6 +3,13 @@
 #include "ov052/code_02154698.h"
 #include "ov052/code_02155540.h"
 #include "ov052/code_02155a40.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 s32 data_ov052_0215b7ec[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
 void *data_ov052_0215b7d8[5] = {data_ov052_0215ba34, data_ov052_0215ba14, data_ov052_0215b9f4, data_ov052_0215b994,

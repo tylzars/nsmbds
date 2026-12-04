@@ -6,6 +6,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "main/code_02025a44.h"
 
 extern "C" UnkStruct_021284e8 *(*data_ov000_020c6c14[3])(s32 a, s32 b, void *c, void *d) = {
     (UnkStruct_021284e8 * (*) (s32, s32, void *, void *) ) func_ov000_020a05f8,

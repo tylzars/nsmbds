@@ -321,7 +321,7 @@ void func_0204bb80(Unk0204baf0 *a) {
                 return;
             }
         } else if (data_0208b7cc == 4) {
-            b = func_02071c74((WMDataSharingInfo *)data_0208c8a0, 13, 15, 62, 1);
+            b = func_02071c74(&data_0208c8a0, 13, 15, 62, 1);
             if (b != 0) {
                 func_0204c078(b);
                 func_0204c09c(9);

@@ -1,5 +1,6 @@
 #include "ov129/code_020c1ab4_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
 
 s32 data_ov129_0211891c[2] = {3, 3};
 Unk0205a70c **data_ov129_0211897c[3] = {(Unk0205a70c **) &data_ov129_02121af8, (Unk0205a70c **) &data_ov129_02121ae8,

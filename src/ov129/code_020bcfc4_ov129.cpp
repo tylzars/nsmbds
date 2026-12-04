@@ -1,5 +1,7 @@
 #include "ov129/code_020bcfc4_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "main/code_02025f50.h"
 
 const s32 data_ov129_02114f30[4] = {0xa, 0xb, 8, 0xc};
 

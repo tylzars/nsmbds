@@ -51,9 +51,9 @@ data_ov121_0218df4c kind:data(any) addr:0x0218df4c
 data_ov121_0218df5c kind:data(any) addr:0x0218df5c
 data_ov121_0218df6c kind:data(any) addr:0x0218df6c
 data_ov121_0218df80 kind:data(any) addr:0x0218df80
-@4445 kind:data(any) addr:0x0218dfa0 local
+@4415 kind:data(any) addr:0x0218dfa0 local
 data_ov121_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
-@4445 kind:data(any) addr:0x0218e0c8 local
+@4415 kind:data(any) addr:0x0218e0c8 local
 data_ov121_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
 data_ov121_0218e0e4 kind:data(any) addr:0x0218e0e4
 data_ov121_0218e180 kind:data(word[28]) addr:0x0218e180 ambiguous

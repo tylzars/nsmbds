@@ -2,6 +2,7 @@
 #include "main/code_0201c1e4.h"
 #include "main/code_020a0edc.h"
 #include "main/unk_types.h"
+#include "main/code_02025a44.h"
 
 typedef BOOL (UnkStruct_0201c1e4::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32);
 

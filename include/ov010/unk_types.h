@@ -21,6 +21,7 @@ typedef struct Unk02125ef8 {
 } Unk02125ef8;
 extern Unk02125ef8 data_ov010_02125ef8;
 
+extern UnkStruct_020391f8 data_ov010_0212945c;
 extern UnkStruct_020391f8 data_ov010_02129474;
 
 extern s8 data_ov010_02129480[3];

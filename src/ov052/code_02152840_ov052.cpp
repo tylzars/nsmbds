@@ -1,4 +1,10 @@
 #include "ov052/code_02152840_ov052.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "main/code_02025a44.h"
+#include "main/code_02009560.h"
+#include "main/code_02010094.h"
 
 Unk0204c9a4V data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
 u16 data_ov052_0215c880[2];

@@ -8,6 +8,8 @@
 #include "main/code_0202509c.h"
 #include "main/code_02021108.h"
 #include "autoload_2/code_02045760.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline BOOL func_ov129_020dd614_inline1(s32 k) {
     BOOL r = FALSE;

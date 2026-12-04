@@ -82,7 +82,7 @@ public:
 };
 
 extern UnkStruct_02017768 *data_0208adbc;
-extern u32 data_0202665c[];
+extern const u32 data_0202665c[5];
 extern const Unk02026684 data_02026684;
 extern const Unk020148b4C data_02026734[12];
 
@@ -114,4 +114,3 @@ void func_02006fac(void);
 void func_0200a594(void);
 void func_0201325c(void);
 void func_02011e3c(s32 a);
-UnkStruct_020148b4 *func_02015624(UnkStruct_020148b4 *a);

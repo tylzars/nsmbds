@@ -2,6 +2,7 @@
 #include "ov129/code_020e7774_ov129.h"
 #include "main/code_02021108.h"
 #include "code_02061d7c.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_020fc7e8::func_ov129_020fcc9c() {
     for (s32 i = 0; i < 11; i++) {

@@ -4,6 +4,10 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0215e238_ov054.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 Unk0204c9a4W data_ov054_0216e16c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_0215e34c, 0x45, 0x51},
                                     func_ov054_0215e2c4};

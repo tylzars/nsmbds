@@ -9,6 +9,9 @@ It keeps the data symbols listed in <config-dir>/force_active.txt (one per line,
 original link kept although nothing references them, which -dead would otherwise strip from a unit linked from
 source.
 
+A unit's `.autobss_<n>` / `.autodata_<n>` line (its .bss / .data placed in an autoload) takes the object's own
+.bss / .data.
+
 It also applies <config-dir>/lcf_edits.txt (one edit per line, `#` comments), for what dsd's per-unit ranges can't say:
   place <stub>.o <function> <unit>.o   the stub unit's line becomes OBJECT(<function>, <unit>.o): one function of a
                                        unit placed apart from the rest of it
@@ -106,6 +109,11 @@ if extra.exists():
             entries.append(name)
 
 lcf = args.lcf_in.read_text()
+# A unit whose .bss (or .data) lies in an autoload: dsd links it as <unit>.o(.autobss_<n>) / (.autodata_<n>) inside
+# that autoload (a `.autobss_<n>` range under the unit's own entry in its module's delinks.txt); the compiled object
+# holds those objects in its own .bss / .data, so the line takes that section.
+lcf = re.sub(r"(\.o)\(\.autobss_\d+\)", r"\1(.bss)", lcf)
+lcf = re.sub(r"(\.o)\(\.autodata_\d+\)", r"\1(.data)", lcf)
 # Linker-defined constants the linker script has to provide (values read from the original's literal pools):
 # overlay ids under their SDK names, and the IRQ/system stack sizes.
 sdk = [f"    SDK_OVERLAY_OV{n:03d}_ID = {n};" for n in range(lcf.count("_ID = "))]
@@ -121,7 +129,9 @@ for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
 # An alias of an overlay symbol goes in that overlay's block (filed under the overlay like its base); outside every
 # block mwldarm would file it under the last overlay. {name: (block, {data name: address})}
 ov_syms = {}
-for d in sorted(ov_root.iterdir()) if ov_root.is_dir() else ():
+# Autoload modules (config dir autoload_N, link block AUTOLOAD_N) are looked up the same way.
+autoloads = sorted(d for d in args.config_dir.iterdir() if d.is_dir() and re.fullmatch(r"autoload_\d+", d.name))
+for d in (sorted(ov_root.iterdir()) if ov_root.is_dir() else []) + autoloads:
     sy = d / "symbols.txt"
     if not sy.exists():
         continue

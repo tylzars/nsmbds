@@ -1,5 +1,11 @@
 #include "main/code_020132a0.h"
 #include "main/code_020018ec.h"
+#include "autoload_3/data_02088f18.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_0208596c.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 u32 func_020132a0(void) {
     u16 a;
@@ -228,4 +234,9 @@ s32 func_02013bdc(void) {
     func_02009c64(0xc5300614, 1);
     return 1;
 }
+
+u8 data_02088f34;
+u8 data_02088f30;
+u8 data_02088f2c;
+u32 data_02088f38;
 UnkStruct_020076ac data_02088f48;

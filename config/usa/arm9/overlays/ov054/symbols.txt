@@ -684,8 +684,8 @@ data_ov054_0216cec0 kind:data(any) addr:0x0216cec0
 data_ov054_0216cec8 kind:data(any) addr:0x0216cec8 ambiguous
 data_ov054_0216ced4 kind:data(any) addr:0x0216ced4
 data_ov054_0216cef8 kind:data(any) addr:0x0216cef8
-@6573 kind:data(any) addr:0x0216d00c local
-@6571 kind:data(any) addr:0x0216d014 local
+@6545 kind:data(any) addr:0x0216d00c local
+@6543 kind:data(any) addr:0x0216d014 local
 data_ov054_0216d01c kind:data(word[3]) addr:0x0216d01c ambiguous
 data_ov054_0216d144 kind:data(any) addr:0x0216d144
 data_ov054_0216d14c kind:data(any) addr:0x0216d14c
@@ -1151,9 +1151,9 @@ data_ov054_021702a8 kind:data(any) addr:0x021702a8 ambiguous
 data_ov054_021702b4 kind:data(any) addr:0x021702b4 ambiguous
 data_ov054_021702c8 kind:data(any) addr:0x021702c8
 data_ov054_021703d4 kind:data(any) addr:0x021703d4
-@6507 kind:data(any) addr:0x021703dc local
-@6388 kind:data(any) addr:0x021703e4 local
-@6515 kind:data(word[2]) addr:0x021703ec local
+@6479 kind:data(any) addr:0x021703dc local
+@6360 kind:data(any) addr:0x021703e4 local
+@6487 kind:data(word[2]) addr:0x021703ec local
 data_ov054_021703f4 kind:data(any) addr:0x021703f4 ambiguous
 data_ov054_02170400 kind:data(any) addr:0x02170400 ambiguous
 _ZTV18UnkStruct_02170414 kind:data(any) addr:0x0217040c
@@ -1236,17 +1236,17 @@ data_ov054_021717b0 kind:bss addr:0x021717b0
 data_ov054_021717b8 kind:bss addr:0x021717b8
 data_ov054_021717c0 kind:bss addr:0x021717c0
 data_ov054_021717c8 kind:bss addr:0x021717c8
-_ZGVv1$6941 kind:bss addr:0x021717d0 local
-@6944 kind:bss addr:0x021717d4 local
-v1$6941 kind:bss(size=0xb8) addr:0x021717e0 local
+_ZGVv1$6913 kind:bss addr:0x021717d0 local
+@6916 kind:bss addr:0x021717d4 local
+v1$6913 kind:bss(size=0xb8) addr:0x021717e0 local
 data_ov054_02171898 kind:bss addr:0x02171898
 data_ov054_0217189c kind:bss addr:0x0217189c
 data_ov054_021718a4 kind:bss addr:0x021718a4
 data_ov054_021718a8 kind:bss addr:0x021718a8
 data_ov054_021718b8 kind:bss addr:0x021718b8
-_ZGVv1$6391 kind:bss addr:0x02171908 local
-@6393 kind:bss addr:0x0217190c local
-v1$6391 kind:bss addr:0x02171918 local
+_ZGVv1$6363 kind:bss addr:0x02171908 local
+@6365 kind:bss addr:0x0217190c local
+v1$6363 kind:bss addr:0x02171918 local
 data_ov054_02171954 kind:bss addr:0x02171954
 data_ov054_0217199c kind:bss addr:0x0217199c
 data_ov054_0217261c kind:bss addr:0x0217261c

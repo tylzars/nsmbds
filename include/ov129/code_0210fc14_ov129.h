@@ -8,6 +8,7 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_0210cde8_ov129.h"
 #include "main/code_02010094.h"
+#include "main/unk_types.h"
 #include "main/code_0200da60.h"
 #include "main/code_0202509c.h"
 
@@ -192,7 +193,7 @@ public:
     /* 1bc */ UnkStruct_020bcfc4 mUnk_1bc;
     /* 1fc */ UnkStruct_020c0c04 mUnk_1fc;
     /* 290 */ UnkStruct_02010dc4 mUnk_290;
-    /* 298 */ Unk02010ce0 mUnk_298;
+    /* 298 */ UnkStruct_02010ce0 mUnk_298;
     /* 2a0 */ Unk02110428C mUnk_2a0[24];
     /* 600 */ Unk02110428D mUnk_600[24];
     /* 720 */ Unk02110428E mUnk_720[16];

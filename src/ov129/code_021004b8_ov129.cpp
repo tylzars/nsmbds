@@ -3,6 +3,8 @@
 #include "ov129/code_0210158c_ov129.h"
 #include "ov129/code_02101a74_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline u8 func_ov129_02100d04_inline(const Unk02021514 *a) {
     return a->mUnk_00;

@@ -5,6 +5,11 @@
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
 #include "code_02062ac8.h"
+#include "autoload_3/data_02085bc0.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 extern u8 data_ov001_020cd0e0[];
 extern u8 data_ov002_020cd298[];
@@ -673,7 +678,7 @@ void func_02006ee8(void) {
 
 UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
 void func_02006cf4(void) {
-    func_02044308(data_02085a70, 1);
+    func_02044308(&data_02085a70, 1);
     data_0203996c = 1;
     data_02085ad4[0] = 1;
     data_02085ad4[1] = 1;
@@ -754,7 +759,7 @@ void func_02006b64(void) {
         data_0208b08c[i] = g;
     }
     data_02085a94 = -1;
-    func_02044308(data_02085a70, 1);
+    func_02044308(&data_02085a70, 1);
     data_02085a54 = 0;
     data_02085a08 = 0;
 }

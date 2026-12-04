@@ -2,6 +2,7 @@
 #include "main/code_02021108.h"
 #include "main/code_02021d78.h"
 #include "ov129/code_020b9e04_ov129.h"
+#include "main/code_02010094.h"
 
 s32 UnkStruct_02105e3c::func_v6() {
     for (s32 i = 0; i < 128; i++) {

@@ -74,7 +74,6 @@ extern Unk02020608Fn1 data_ov010_02128440;
 extern Unk02020608Fn1 data_ov010_02128448;
 extern Unk02020608Fn1 data_ov010_02128450;
 extern Unk02020608Fn1 data_ov010_02129194;
-extern s8 data_ov010_02122ca0[][0x10];
 
 void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 

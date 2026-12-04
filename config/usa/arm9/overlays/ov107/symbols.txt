@@ -20,7 +20,7 @@ _ZN18UnkStruct_0218a7108func_v67Ev kind:function(arm,size=0x18) addr:0x0218a6f8
 _Z19func_ov107_0218a710v kind:function(arm,size=0x100) addr:0x0218a710
 __sinit_ov107_0218a810 kind:function(arm,size=0x3c) addr:0x0218a810
 .p__sinit_ov107_0218a810 kind:data(word) addr:0x0218a84c
-@4539 kind:data(any) addr:0x0218a860 local
-@4541 kind:data(any) addr:0x0218a868 local
+@4509 kind:data(any) addr:0x0218a860 local
+@4511 kind:data(any) addr:0x0218a868 local
 data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous
 data_ov107_0218a9a0 kind:bss(size=0x10) addr:0x0218a9a0

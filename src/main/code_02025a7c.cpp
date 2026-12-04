@@ -1,9 +1,7 @@
-class UnkStruct_02025a7c {
-public:
-    UnkStruct_02025a7c();
-};
+#include "autoload_3/data_02085cfc.h"
 
-inline UnkStruct_02025a7c::UnkStruct_02025a7c() {
-}
-
-static UnkStruct_02025a7c __sinit_02025a7c;
+u16 data_02085d00;
+s16 data_02085d04;
+u8 data_02085cfc;
+FSArchive *data_02085d08;
+Unk02085d0c data_02085d0c[16];

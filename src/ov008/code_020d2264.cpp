@@ -11,6 +11,15 @@
 #include "ov008/code_020d3774.h"
 #include "ov008/code_020d2264.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02088b4c.h"
+#include "autoload_3/data_02088c4c.h"
+#include "autoload_3/data_02088e04.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_02088c3c.h"
+#include "autoload_3/data_02085a04.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -2039,7 +2048,7 @@ void UnkStruct_020d2264::func_ov008_020d3b44() {
             }
             a = mUnk_2268;
             a = (s32) a;
-            ((UnkStruct_02016258 *) (&func_02014a9c()->mUnk_1628))->func_02016268(a);
+            func_02014a9c()->mUnk_1628.func_02016268(a);
             if (mUnk_22ee != 0) {
                 data_ov008_020ee398 = 2;
                 data_ov008_020ee3b8 = -1;

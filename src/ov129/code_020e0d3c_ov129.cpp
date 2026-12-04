@@ -1,6 +1,7 @@
 #include "ov129/code_020e0d3c_ov129.h"
 #include "main/unk_types.h"
 #include "autoload_2/data_02080304.h"
+#include "main/code_02010094.h"
 s16 data_ov129_02121ee4;
 u16 data_ov129_02121ee0;
 u16 data_ov129_02121eec[4];

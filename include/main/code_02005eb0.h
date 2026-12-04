@@ -56,7 +56,6 @@ typedef struct UnkStruct_020131fc {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_020131fc;
 
-extern UnkStruct_02085af0 data_02085af0;
 extern UnkStruct_020076ac data_02088f48;
 extern u16 *data_020859ec;
 extern u16 *data_020859e8;
@@ -71,20 +70,9 @@ extern u8 data_0208fae8;
 extern u8 data_02088bb4[];
 extern u32 data_02094510;
 extern u8 data_027e0000[];
-extern u8 data_02085a04;
-extern u8 data_02085a30;
-extern u8 data_02085a1c;
-extern u32 data_02085ab8;
 extern u8 data_02085a2c;
-extern u8 data_02085a34;
-extern u8 data_02085a38;
-extern u8 data_02085ac8[4];
-extern u8 data_02085adc[];
-extern u8 data_02085a54;
-extern u8 data_02085a70[];
 extern u32 data_02085acc;
 extern u32 data_02085aa4;
-extern s32 data_02085ab0;
 extern s32 data_0203996c;
 extern u8 data_02039810;
 extern void (*data_02039968)(void *a, s32 b);
@@ -94,12 +82,9 @@ extern u8 data_02085a14;
 extern u8 data_02085a4c;
 extern s32 data_02087670;
 extern u32 data_02085abc;
-extern u32 data_02085ad4[];
 extern s32 data_02085a84;
 extern s32 data_02085a7c;
 extern u8 data_02085a20;
-extern u32 data_02085ac0;
-extern u16 data_02085a68[];
 extern const char data_02026258[];
 
 #ifdef __cplusplus

@@ -20,6 +20,7 @@
 #include "ov079/code_0217b8ac_ov079.h"
 #include "main/code_0202509c.h"
 #include "autoload_2/code_0204c568.h"
+#include "main/code_02025a44.h"
 
 s32 UnkStruct_0217bac8::func_v0() {
     u32 v1 = mUnk_08;

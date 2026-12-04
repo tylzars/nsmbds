@@ -5,6 +5,8 @@
 #include "ov012/code_02130e10.h"
 #include "ov010/unk_types.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 static inline BOOL func_ov012_0212fcac_inline(s32 a, s32 b) {
     return a == b;

@@ -3,6 +3,10 @@
 #include "ov000/code_020986e0.h"
 #include "ov047/code_02148114_ov047.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

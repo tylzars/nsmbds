@@ -103,6 +103,7 @@ public:
     /* 511 */ u8 pad_511[3];
 };
 
+void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov010_020cf194(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
 void func_ov010_020cf210(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
 void func_ov010_020cf290(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
@@ -114,7 +115,7 @@ extern const Unk0216c014 data_ov010_0212144c;
 extern const u16 data_ov010_02121458[10];
 extern const Unk020a47a0 data_ov010_0212146c;
 extern const s32 data_ov010_02121488[9];
-extern u8 data_ov010_02124020[40];
+extern u8 data_ov010_02124020[32];
 extern Unk020cf544Fn data_ov010_02129348;
 extern Unk020cf544Fn data_ov010_02129350;
 extern Unk020cf544Fn data_ov010_02129358;

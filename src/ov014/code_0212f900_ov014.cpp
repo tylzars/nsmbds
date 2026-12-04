@@ -5,6 +5,8 @@
 #include "registers.h"
 #include "ov014/code_02132264.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208af3c.h"
+#include "main/code_02025a44.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

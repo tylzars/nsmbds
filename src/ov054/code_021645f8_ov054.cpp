@@ -2,6 +2,10 @@
 #include "ov054/code_0216511c_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 Unk0204c9a4W data_ov054_02170290 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ee8, 0x118, 0x134},
                                     func_ov054_02165b54};

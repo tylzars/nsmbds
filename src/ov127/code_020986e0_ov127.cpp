@@ -1,5 +1,7 @@
 #define data_ov127_020b6f48 data_ov127_020b6f48_u16
 #include "ov127/code_020986e0_ov127.h"
+#include "autoload_3/data_0208fb98.h"
+#include "autoload_3/data_0208b584.h"
 #undef data_ov127_020b6f48
 
 const u8 data_ov127_020a6ce0[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,

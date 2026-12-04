@@ -1,4 +1,10 @@
 #include "main/code_0200da60.h"
+#include "main/unk_types.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_020887e0.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_02088a48.h"
 
 extern "C" {
 extern char SDK_OVERLAY_OV001_ID[];
@@ -446,4 +452,23 @@ void func_0200da60(void) {
     GXS_LoadOAM(data_02087fe0, 0, 0x400);
 }
 
+u16 data_020876e8;
+u16 data_020876e4;
+u16 data_020876e0;
+u16 data_020876f4;
+u16 data_020876ec;
+u16 data_020876f0;
+Unk02087710 *data_02087710;
+s32 data_0208770c;
+s32 data_020876f8;
+s32 data_020876fc;
+u32 data_02087700;
+s32 data_02087704;
+u32 data_02087708;
 UnkStruct_020030d8 data_02087720[4];
+Unk020877a0 data_02087760[8];
+Unk020877a0 data_020877a0[8];
+Unk020883e0 data_02087be0[128];
+Unk02087fe0 data_02087fe0[128];
+Unk02087fe0 data_020877e0[128];
+Unk020883e0 data_020883e0[128];

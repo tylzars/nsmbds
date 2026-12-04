@@ -8,7 +8,7 @@
 #include "code_02057ec0.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
-#include "main/code_02018b1c.h"
+#include "main/code_0201fe74.h"
 #include "main/code_02019c88.h"
 #include "code_01ff8be0.h"
 #include "code_02066e98.h"
@@ -37,26 +37,6 @@ extern u8 data_020391e8[];
 
 extern "C" {
 }
-
-class UnkStruct_02019c18 : public UnkStruct_0201a524 {
-public:
-    UnkStruct_02019c18();
-    virtual s32 func_v2();
-    virtual ~UnkStruct_02019c18();
-    void func_0201a020(s16 a);
-    void func_0201a034(UnkStruct_0201a544 *a);
-    void func_0201a0e4();
-    void func_0201a1fc();
-    void func_0201a2f8(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e, s16 f, u8 g, UnkStruct_020030d8 *h, u8 i, u8 j);
-
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ UnkStruct_020391e8 mUnk_34;
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s16 mUnk_58;
-};
 
 class UnkStruct_02019bc8 {
 public:
@@ -91,6 +71,18 @@ public:
     /* 58 */ NNSG3dResMdl *mUnk_58;
     /* 5c */ NNSG3dResTex *mUnk_5c;
     /* 60 */ MtxFx43 mUnk_60;
+};
+
+class UnkStruct_02018f28 {
+public:
+    UnkStruct_02018f28();
+    virtual ~UnkStruct_02018f28();
+
+    /* 04 */ void *mUnk_04;
+    /* 08 */ NNSG3dResMdl *mUnk_08;
+    /* 0c */ NNSG3dResTex *mUnk_0c;
+    /* 10 */ void *mUnk_10;
+    /* 14 */ u32 *mUnk_14;
 };
 
 class UnkStruct_020194e0 : public UnkStruct_02019948 {

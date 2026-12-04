@@ -5,6 +5,7 @@
 #include "ov000/code_020b2408.h"
 #include "main/unk_types.h"
 #include "registers.h"
+#include "main/code_02025a44.h"
 
 extern u8 data_ov000_020cac94;
 extern u16 data_ov000_020cad50[];

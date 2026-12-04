@@ -12,12 +12,15 @@ void func_ov000_020ab110(UnkStruct_020a6c28 *a);
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-u8 data_ov010_02129438;
-u8 data_ov010_0212943c;
-u8 data_ov010_0212944c;
-u8 data_ov010_02129448;
 u8 data_ov010_02129444;
 u8 data_ov010_02129440;
+u8 data_ov010_0212944c;
+u8 data_ov010_02129448;
+u8 data_ov010_02129438;
+u8 data_ov010_0212943c;
+
+UnkStruct_020391f8 data_ov010_0212945c;
+UnkStruct_020391f8 data_ov010_02129474;
 
 extern "C" const u8 data_ov010_02121870[4] = {0x32, 6, 6, 6};
 extern "C" const u8 data_ov010_02121874[4] = {0xc, 8, 8, 8};

@@ -5,6 +5,19 @@
 #include "ov128/code_020d330c_ov128.h"
 #include "ov128/code_020d3a94_ov128.h"
 #include "ov128/code_020d4838_ov128.h"
+#include "main/unk_types.h"
+
+void *data_ov128_02105d68[11] = {data_ov127_020b3e0c,
+                                 data_ov127_020b3e18,
+                                 data_ov127_020b3e00,
+                                 data_ov127_020b3e3c[0],
+                                 data_ov127_020b3e48,
+                                 data_ov127_020b3f20.mUnk_00,
+                                 data_ov127_020b3f20.mUnk_04,
+                                 data_ov127_020b3eb4[0],
+                                 data_ov127_020b3eb4[3],
+                                 data_ov127_020b3eb4[6],
+                                 data_ov127_020b3eb4[9]};
 
 typedef struct Unk020ff2bc {
     /* 00 */ UnkStruct_020d0eac *(*mUnk_00)(void);

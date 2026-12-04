@@ -25,7 +25,7 @@ struct Unk0212a86c {
     /* 04 */ u32 mUnk_04;
 };
 
-extern Unk02121ec0 data_ov010_02121ec0[];
+extern const Unk02121ec0 data_ov010_02121ec0[];
 extern Unk0212a86c data_ov010_0212a86c[];
 
 class UnkStruct_020f6528;

@@ -1,4 +1,5 @@
 #include "ov129/code_0210378c_ov129.h"
+#include "main/code_02010094.h"
 
 void UnkStruct_02105e3c::func_ov129_02104dc0() {
     s32 a = 0;

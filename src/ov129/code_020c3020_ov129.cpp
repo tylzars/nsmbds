@@ -1,4 +1,5 @@
 #include "ov129/code_020c3020_ov129.h"
+#include "main/code_02010094.h"
 Unk0205a70c *data_ov129_02121adc;
 Unk0205a70c *data_ov129_02121ae8;
 Unk0205a70c *data_ov129_02121aec;

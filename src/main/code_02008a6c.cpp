@@ -1,5 +1,7 @@
 #include "main/code_02008a6c.h"
 #include "main/code_02007f70.h"
+#include "autoload_3/data_02085cfc.h"
+#include "main/code_02025a44.h"
 
 s8 data_0203a2cc = -1;
 char data_0203a384[] = "m20";

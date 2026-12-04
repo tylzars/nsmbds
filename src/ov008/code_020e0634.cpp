@@ -3,6 +3,9 @@
 #include "ov008/unk_types.h"
 #include "ov008/code_020e1b90.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02088c20.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 const u32 data_ov008_020e417c[2] = {0, 0x10000};
 const u32 data_ov008_020e4184[2] = {0, 0x200};

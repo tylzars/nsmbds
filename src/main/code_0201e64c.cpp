@@ -2,6 +2,9 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_02088c4c.h"
 #include "main/code_0201da28.h"
+#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 extern "C" const u8 data_02026bb4[188] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -484,4 +487,12 @@ UnkStruct_02039208 func_0201e64c(u32 a, s32 b) {
     return r;
 }
 
-UnkStruct_020030d8 data_0208b0b4[2];
+u8 data_0208b084;
+u8 data_0208b088[4];
+u8 data_0208b08c[4];
+u8 data_0208b098[4];
+u8 data_0208b094[4];
+u8 data_0208b090[4];
+s32 data_0208b09c;
+Unk0201e1d4C *data_0208b0a0[2];
+UnkStruct_020391e8 data_0208b0b4[2];

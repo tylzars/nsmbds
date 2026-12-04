@@ -40,19 +40,6 @@ struct Unk02010aa8 {
     /* 1e */ u8 mUnk_1e[0x1e];
 };
 
-struct Unk02010bb0 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04[4];
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mUnk_15;
-    /* 16 */ u8 mUnk_16;
-};
-
-struct Unk02010ce0 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ void *mUnk_04;
-};
-
 extern u8 data_020887fc;
 extern u8 data_02088800;
 extern u8 data_02088804;
@@ -60,32 +47,20 @@ extern u8 data_0208880c;
 extern u8 data_02088810;
 extern u8 data_02088814;
 extern u8 data_02088818;
-extern u8 data_0208881c;
-extern u8 data_02088820;
-extern u8 data_02088824;
-extern u8 data_02088828;
 extern u8 data_0208882c;
 extern u8 data_02088830;
 extern u8 data_02088834;
-extern u8 data_02088838;
 extern u16 data_0208883c;
 extern u16 data_02088840;
 extern u16 data_02088844;
-extern u16 data_02088848;
 extern u8 data_0208884c[];
 extern u8 *data_02088854;
-extern void (*data_02088860)(void);
-extern void (*data_02088864)(void);
 extern void (*data_02088868)(u32, u32);
 extern u8 data_020887e8;
 extern u8 data_020887f0;
 extern u8 data_020887f4;
 extern u8 data_020887f8;
-extern u8 data_020888e8[];
-extern u8 data_020888fe[];
 extern s8 data_0203bcd4;
-extern u8 data_0203ae88[];
-extern u8 data_0203ae98[];
 
 extern "C" {
 u16 func_02044644(void);
@@ -133,14 +108,6 @@ BOOL func_02010a60(void);
 void func_02010a84(void);
 Unk02010aa8 *func_02010aa8(void);
 u32 func_02010af0(void);
-s32 func_02010b34(Unk02010bb0 *a, s32 b);
-void func_02010bb0(Unk02010bb0 *a, u8 b, void (*c)(u32, u32), u32 d);
-Unk02010bb0 *func_02010c18(Unk02010bb0 *a);
-Unk02010bb0 *func_02010c74(Unk02010bb0 *a);
-Unk02010bb0 *func_02010cc8(Unk02010bb0 *a);
-Unk02010ce0 *func_02010ce0(Unk02010ce0 *a);
-Unk02010ce0 *func_02010d10(Unk02010ce0 *a);
-Unk02010ce0 *func_02010d38(Unk02010ce0 *a);
 void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32));
 
 void func_02005924(void);
@@ -161,3 +128,39 @@ extern Unk02010aa8 data_0203ace0;
 extern u16 data_0203ad1c[40];
 extern u16 data_0203ad6c[62];
 extern u16 data_0203ade8[66];
+
+extern u8 data_02088800;
+extern u8 data_02088804;
+extern u8 data_020887f0;
+extern u8 data_02088808;
+extern u8 data_0208880c;
+extern u8 data_020887f4;
+extern u8 data_02088810;
+extern u8 data_02088818;
+extern u8 data_02088814;
+extern u8 data_020887e8;
+extern u8 data_020887f8;
+extern u8 data_020887fc;
+extern u8 data_020887ec;
+extern u8 data_02088838;
+extern u8 data_02088834;
+extern u8 data_02088830;
+extern u8 data_0208882c;
+extern u8 data_02088828;
+extern u8 data_02088824;
+extern u8 data_02088820;
+extern u8 data_0208881c;
+extern u16 data_0208883c;
+extern u16 data_02088840;
+extern u16 data_02088844;
+extern u16 data_02088848;
+extern u32 data_02088858;
+extern void (*data_02088860)(void);
+extern void (*data_02088864)(void);
+extern u8 data_0208884c[4];
+extern Unk02088850 *data_02088850;
+extern u32 data_0208885c;
+extern void (*data_02088868)(u32 a, u32 b);
+extern u8 *data_02088854;
+extern Unk02044cc8 *data_0208886c;
+extern u8 *data_02088870;

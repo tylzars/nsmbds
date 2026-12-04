@@ -6,6 +6,8 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020f08d4_ov129.h"
 #include "ov129/code_020ef39c_ov129.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 void UnkStruct_020f07e4::func_v19(s32 a) {
     mUnk_34f4[0].mUnk_00 = &mUnk_34f4[1];

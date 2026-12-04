@@ -8,6 +8,9 @@
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e24a8.h"
 #include "ov010/code_020e6c10.h"
+#include "ov010/code_020e8168.h"
+#include "ov000/code_020a9c8c.h"
+#include "ov000/code_020a3e04.h"
 
 static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
     return p;
@@ -19,19 +22,26 @@ static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+extern "C" const s32 data_ov010_02121d24[2] = {0x2000, -0x2000};
+extern "C" const s32 data_ov010_02121d1c[2] = {-0x1200, 0x1200};
 extern "C" const s32 data_ov010_02121d2c[2] = {0x100, -0x100};
 extern "C" const s32 data_ov010_02121d34[2] = {1, 0};
+UnkStruct_020a6c28 data_ov010_0212a7b4;
 extern "C" const s32 data_ov010_02121d14[2] = {-0x100, 0x100};
-extern "C" const s32 data_ov010_02121d1c[2] = {-0x1200, 0x1200};
-extern "C" const s32 data_ov010_02121d24[2] = {0x2000, -0x2000};
 extern "C" const Unk0200ace4 data_ov010_02121d3c = {0, 0x8000, 0x40000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                     0,      0x11,   0,      0,      func_ov010_020e7ac4};
+UnkStruct_0201d9b8 data_ov010_0212a6d0;
 extern "C" const Unk020a47a0 data_ov010_02121d4c = {0, 0xd000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
+UnkStruct_020e6da4 *data_ov010_0212a680;
 extern "C" const Unk020a47a0 data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
 extern "C" const Unk020a47a0 data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
                                                     0,       0x11,   0,      0,      func_ov010_020e7ac4};
-UnkStruct_020e6da4 *data_ov010_0212a680;
+UnkStruct_020a4820 data_ov010_0212a704;
+Unk020e73e0Fn data_ov010_0212a6a8[5] = {
+    &UnkStruct_020e73e0::func_ov010_020e787c, &UnkStruct_020e73e0::func_ov010_020e7ce4,
+    &UnkStruct_020e73e0::func_ov010_020e812c, &UnkStruct_020e73e0::func_ov010_020e8930,
+    &UnkStruct_020e73e0::func_ov010_020e8df4};
 
 BOOL UnkStruct_020e73e0::func_ov010_020e7864() {
     ((UnkStruct_020e6334 *) this)->func_ov010_020e69f4();

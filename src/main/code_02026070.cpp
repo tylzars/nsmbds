@@ -1,9 +1,6 @@
-class UnkStruct_02026070 {
-public:
-    UnkStruct_02026070();
-};
+#include "autoload_3/data_0208b690.h"
 
-inline UnkStruct_02026070::UnkStruct_02026070() {
-}
-
-static UnkStruct_02026070 __sinit_02026070;
+void *(*data_0208b690)(u32);
+u32 data_0208b694;
+Unk02044444 data_0208b698;
+Unk02044444 data_0208b6a0[9];

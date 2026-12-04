@@ -9,6 +9,8 @@
 #include "ov128/code_020ef914_ov128.h"
 #include "ov128/code_020f48e4_ov128.h"
 #include "ov128/code_020f4f64_ov128.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
     MIi_CpuClear16(v, p, n);

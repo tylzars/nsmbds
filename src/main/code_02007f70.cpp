@@ -1,6 +1,11 @@
 #include "main/code_02007f70.h"
 #include "main/code_0200a234.h"
 #include "registers.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_02085cf8.h"
+#include "autoload_3/data_02085cfc.h"
+#include "autoload_3/data_02085a04.h"
+#include "main/code_02025a44.h"
 
 char data_0203a280[] = "dFS_OpenFile";
 char data_0203a290[] = "dFS_ReadFile";

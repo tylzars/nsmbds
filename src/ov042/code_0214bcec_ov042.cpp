@@ -13,6 +13,8 @@
 #include "main/code_02013c00.h"
 #include "ov042/code_0214db38.h"
 #include "main/code_02009560.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
 
 const s16 data_ov042_021519e0[2] = {0x800, -0x800};
 const s16 data_ov042_021519e8[2] = {0x400, -0x400};

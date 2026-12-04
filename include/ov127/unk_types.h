@@ -10,7 +10,7 @@
 #include "code_0204430c.h"
 #include "code_0205a70c.h"
 #include "code_02057b94.h"
-#include "main/code_02023898.h"
+#include "main/code_02023acc.h"
 #include "code_0206c648.h"
 
 class UnkStruct_02099be0;

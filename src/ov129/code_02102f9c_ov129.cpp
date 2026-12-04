@@ -1,5 +1,6 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "ov129/data_ov129.h"
+#include "main/code_02010094.h"
 
 const u16 data_ov129_02115fc0[33][4] = {
     0xf200, 0xf200, 0xf200, 0xf200, 0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1, 0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4, 0xf363, 0xf364,

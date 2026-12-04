@@ -3,6 +3,13 @@
 #include "ov052/code_02155fac.h"
 #include "ov052/code_0215693c.h"
 #include "ov052/code_02156fa4.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02085bc0.h"
+#include "autoload_3/data_02085c24.h"
+#include "autoload_3/data_0208b4e8.h"
+#include "autoload_3/data_02087650.h"
+#include "main/code_02025a44.h"
+#include "main/code_02010094.h"
 
 s32 data_ov052_0215ca08;
 extern Unk0200bed4A data_ov052_0215bbac[1];

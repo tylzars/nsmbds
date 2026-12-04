@@ -4,6 +4,7 @@
 #include "ov128/code_020d7e28_ov128.h"
 #include "ov128/code_020d7220_ov128.h"
 #include "ov128/code_020d5da8_ov128.h"
+#include "autoload_3/data_0208b584.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
     return data_020887fc != 8 || data_02088814 == 0;

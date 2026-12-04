@@ -3,6 +3,7 @@
 #include "ov129/code_020cdca4_ov129.h"
 #include "ov129/code_020d0ae8_ov129.h"
 #include "ov129/code_020cf1ec_ov129.h"
+#include "main/code_02010094.h"
 
 const s32 data_ov129_021150d0[2] = {-0x1c, -0x1c};
 const s32 data_ov129_0211511c[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};

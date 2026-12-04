@@ -2,6 +2,10 @@
 #include "registers.h"
 #include "main/code_020046d8.h"
 #include "main/code_02023370.h"
+#include "autoload_3/data_0208596c.h"
+#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_02085998.h"
+#include "main/code_02010094.h"
 
 u8 data_02039810 = 1;
 void (*data_02039818)(void) = (void (*)(void)) func_02005624;

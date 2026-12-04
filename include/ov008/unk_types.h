@@ -7,6 +7,7 @@
 #include "main/code_0200a234.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02018fb8.h"
+#include "main/code_02018b1c.h"
 #include "code_01ffc378.h"
 #include "code_01ffbbe0.h"
 

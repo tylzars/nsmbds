@@ -128,14 +128,12 @@ extern s32 data_ov000_020cacfc;
 extern u8 data_ov000_020cace8[];
 extern s32 data_ov000_020cae70[2][2];
 extern s32 data_ov000_020cae60[2][2];
-extern u8 data_020887f0;
 extern s32 data_ov000_020cad0c;
 extern s32 data_02085c34;
 extern s32 data_02085c2c;
 extern s32 data_ov000_020cae0c[];
 extern s32 data_ov000_020cadac[];
 extern s32 data_ov000_020c7b48[];
-extern s32 data_02085a7c;
 extern s32 data_ov000_020ca8b4;
 
 void func_02011d94(s32 a);
