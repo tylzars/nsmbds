@@ -148,7 +148,7 @@ void func_0201f624(s32 a, s32 b) {
             q2 = r;
             p2 = (Unk0209b040A *) data_0208b168[6];
             for (j2 = 0; j2 < l2; j2++, p2++, q2++) {
-                if (*(const u8 *) q2 > *(const u8 *) (q2 + 1)) {
+                if (*(const u8 *) q2 > *(q2 + 1)) {
                     t0 = p2[0].mUnk_00;
                     t1 = p2[0].mUnk_02;
                     t2 = p2[0].mUnk_04;

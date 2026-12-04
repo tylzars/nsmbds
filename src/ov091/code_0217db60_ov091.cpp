@@ -46,7 +46,7 @@ void UnkStruct_0217e228::func_ov091_0217de34() {
 
 s32 UnkStruct_0217e228::func_v0() {
     mUnk_3b4 = 1;
-    MIi_CpuClear32(0, (u32 *) mUnk_3f4, 0x84);
+    MIi_CpuClear32(0, mUnk_3f4, 0x84);
     func_ov091_0217dec8();
     return TRUE;
 }

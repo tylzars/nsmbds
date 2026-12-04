@@ -201,7 +201,7 @@ BOOL UnkStruct_0217487c::func_v20() {
 s32 UnkStruct_0217487c::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_3f4.func_v3(&mUnk_ec);
     return TRUE;
 }
 
@@ -243,5 +243,3 @@ void func_ov059_02173900(NNSG3dRS *a) {
 void UnkStruct_0217487c::func_ov059_021738d8(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
-
-UnkStruct_0217487c::~UnkStruct_0217487c() {}

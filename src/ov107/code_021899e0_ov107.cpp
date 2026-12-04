@@ -5,8 +5,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0218a710::~UnkStruct_0218a710() {}
-
 BOOL func_ov107_02189c08() {
     func_ov054_02160ca8(0x5c2);
     return TRUE;
@@ -110,7 +108,7 @@ void UnkStruct_0218a710::func_ov107_02189ea0() {
     if (v3 < 0) {
         return;
     }
-    s32 v4 = (s32) ((s64) v2 * v3 + 0x800 >> 12);
+    s32 v4 = ((s64) v2 * v3 + 0x800 >> 12);
     if (v1 < 0) {
         v4 >>= 1;
         if (v4 < 0) {

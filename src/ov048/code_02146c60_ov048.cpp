@@ -6,8 +6,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-UnkStruct_021487fc::~UnkStruct_021487fc() {}
-
 void UnkStruct_021487fc::func_ov048_02146da0(s32 *a, s32 *b) {
     s32 v1 = MUL_FIXED12_ROUNDED(data_02080304[(((u16) mUnk_59c >> 4) << 1) + 1], 0x60000);
     *b = mUnk_5c.x + v1;
@@ -26,13 +24,13 @@ s32 UnkStruct_021487fc::func_v9() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
         func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
         mUnk_3fc[1].mUnk_60 = data_0208b6e8;
-        mUnk_3fc[1].func_v3((Vec3 *) &mUnk_ec.x);
+        mUnk_3fc[1].func_v3(&mUnk_ec);
     }
     UnkStruct_02039208 v2(mUnk_5c);
     v2.y = v2.y - 0x4000;
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     mUnk_3fc[0].mUnk_60 = data_0208b6e8;
-    mUnk_3fc[0].func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_3fc[0].func_v3(&mUnk_ec);
     return 1;
 }
 

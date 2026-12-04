@@ -22,7 +22,7 @@ typedef void (UnkStruct_021864e4::*Unk021864e4Fn)();
 class UnkStruct_02186384 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02186384() {}
-    virtual ~UnkStruct_02186384();
+    virtual ~UnkStruct_02186384() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -49,7 +49,7 @@ public:
 class UnkStruct_021864e4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021864e4() {}
-    virtual ~UnkStruct_021864e4();
+    virtual ~UnkStruct_021864e4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

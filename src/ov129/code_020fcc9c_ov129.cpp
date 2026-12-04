@@ -230,7 +230,7 @@ void UnkStruct_020fc7e8::func_ov129_020fd3f4() {
             mUnk_55c.mUnk_31 = 1;
             mUnk_185 = 1;
             mUnk_6e4.func_ov130_02125a7c(&data_ov129_0211f728[mUnk_d0[mUnk_c8]], 1, 0, 1, 1);
-            a = *((volatile s32 *) (&v4.mUnk_08));
+            a = v4.mUnk_08;
             mUnk_174.mUnk_04 = v4.mUnk_04;
             mUnk_174.mUnk_08 = a;
             mUnk_180 = 96;
@@ -263,7 +263,7 @@ void UnkStruct_020fc7e8::func_ov129_020fd3f4() {
                         mUnk_37b8 = 1;
                     }
                 }
-                for (s32 j = 0; (u32) (j < 5); j++) {
+                for (s32 j = 0; j < 5; j++) {
                     if (i == mUnk_834[j]) {
                         mUnk_848[j] = 1;
                     }
@@ -276,7 +276,6 @@ void UnkStruct_020fc7e8::func_ov129_020fd3f4() {
                 mUnk_c0 = data_ov129_0211b1f4;
             }
         }
-        return;
     }
 }
 

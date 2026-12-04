@@ -10,12 +10,12 @@ const Unk020a47a0 data_ov049_02147f5c = {0, 0, 0, 0x8000, 4, 0, 1, 0, 0, func_ov
 Unk0204c9a4W data_ov049_02147ff0 = {{func_ov049_02147edc, 0xc0, 0xee}, func_ov049_02147ec4};
 
 static inline void func_ov049_02146c60_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+    reg_G3_TEXCOORD = s | (t << 16);
 }
 
 static inline void func_ov049_02146c60_inline2(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
+    reg_G3_VTX_16 = z;
 }
 
 static inline void func_ov049_02146c60_inline3(s16 x, s16 y) {
@@ -172,8 +172,6 @@ void func_ov049_021471c4(void) {
     func_ov049_02146ea4();
     func_ov049_0214707c();
 }
-
-UnkStruct_02148004::~UnkStruct_02148004() {}
 
 s32 UnkStruct_02148004::func_v3() {
     func_ov049_02147ce4();

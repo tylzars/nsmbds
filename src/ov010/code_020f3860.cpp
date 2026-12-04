@@ -533,7 +533,7 @@ UnkStruct_021270c8::~UnkStruct_021270c8() {}
 void UnkStruct_021270c8::func_v54(UnkStruct_020986e0 *a) {
     mUnk_5e0.func_ov000_020ab350();
     mUnk_120.func_ov000_020a4658();
-    ((UnkStruct_0201325c *) this)->func_0204d08c();
+    this->func_0204d08c();
 }
 
 s32 UnkStruct_021270c8::func_v3() {

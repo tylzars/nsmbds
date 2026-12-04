@@ -138,6 +138,3 @@ void UnkStruct_021864e4::func_ov099_02185ebc() {
 BOOL func_ov099_02185eb4() {
     return 1;
 }
-
-UnkStruct_021864e4::~UnkStruct_021864e4() {}
-

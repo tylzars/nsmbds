@@ -34,9 +34,9 @@ void func_020131d8(u32 a) {
 
 void UnkStruct_0203bce0::func_v2(s32 b) {
     if (b == 1) {
-        ((UnkStruct_0201325c *) this)->func_0204d08c();
+        this->func_0204d08c();
     }
-    ((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v2(b);
+    this->UnkStruct_0201325c::func_v2(b);
 }
 
 UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {

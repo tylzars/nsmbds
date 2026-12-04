@@ -43,7 +43,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 16:
             mUnk_5c.x += 0x10000;
             mUnk_5c.y -= v2;
-            mUnk_5e0.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, (void *) func_ov010_020f5838,
+            mUnk_5e0.func_ov000_020ab81c(this, -0x10000, v2, 0x10000, -v2, func_ov010_020f5838,
                                          (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                          0);
             v2 = (v2 >> 12) << 1;
@@ -71,7 +71,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 41:
             mUnk_5c.x += 0x8000;
             mUnk_5c.y -= v2;
-            mUnk_5e0.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, (void *) func_ov010_020f5838,
+            mUnk_5e0.func_ov000_020ab81c(this, -0x8000, v2, 0x8000, -v2, func_ov010_020f5838,
                                          (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                          0);
             mUnk_698 = 0x100;
@@ -91,7 +91,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 24:
             mUnk_5c.x += v2;
             mUnk_5c.y -= 0x10000;
-            mUnk_5e0.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, (void *) func_ov010_020f5838,
+            mUnk_5e0.func_ov000_020ab81c(this, -v2, 0x10000, v2, -0x10000, func_ov010_020f5838,
                                          (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                          0);
             v2 = (v2 >> 12) << 1;
@@ -110,7 +110,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 49:
             mUnk_5c.x += v2;
             mUnk_5c.y -= 0x8000;
-            mUnk_5e0.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, (void *) func_ov010_020f5838,
+            mUnk_5e0.func_ov000_020ab81c(this, -v2, 0x8000, v2, -0x8000, func_ov010_020f5838,
                                          (Unk020abcfcFn) func_ov010_020f5834, (Unk020abcfcFn) func_ov010_020f5830, 0, 0,
                                          0);
             mUnk_698 = 0x100;

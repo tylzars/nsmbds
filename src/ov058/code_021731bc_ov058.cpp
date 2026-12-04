@@ -5,8 +5,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_021737bc::~UnkStruct_021737bc() {}
-
 s32 UnkStruct_021737bc::func_v6() {
     func_ov058_021734f4();
     return TRUE;
@@ -64,7 +62,7 @@ s32 UnkStruct_021737bc::func_ov058_02173424(UnkStruct_020986e0 *a) {
     UnkStruct_02039208 v1;
     s8 v2 = a->mUnk_11e;
     UnkStruct_02039208 *v7 = &data_ov000_020caed8[v2];
-    u8 v3 = ((u32) v7->x & 0x80000000) >> 31;
+    u8 v3 = (v7->x & 0x80000000) >> 31;
     s32 v4 = data_ov000_020cada4[v2];
     s32 v5 = data_ov000_020cae1c[v2] + (v4 >> 1);
     v1.x = v5;

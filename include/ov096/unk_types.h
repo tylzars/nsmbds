@@ -89,7 +89,7 @@ class UnkStruct_02039208;
 
 class UnkStruct_02187ef4 : public UnkStruct_0218a884 {
 public:
-    virtual ~UnkStruct_02187ef4();
+    virtual ~UnkStruct_02187ef4() {}
     virtual s32 func_v15();
     virtual void func_v67();
     virtual void func_v68(UnkStruct_020391e8 *a, s32 b);
@@ -168,7 +168,7 @@ public:
 
 class UnkStruct_02188054 : public UnkStruct_021256bcD {
 public:
-    virtual ~UnkStruct_02188054();
+    virtual ~UnkStruct_02188054() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -216,7 +216,7 @@ typedef BOOL (UnkStruct_0218821c::*Unk0218821cFn)(s32);
 
 class UnkStruct_0218821c : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218821c();
+    virtual ~UnkStruct_0218821c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

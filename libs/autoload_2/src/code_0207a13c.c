@@ -16,10 +16,6 @@ extern s32 func_02070504(s32 a);
 extern void func_020798c4(WirelessMessage *a);
 struct Unk0207a674;
 extern void func_0207a674(struct Unk0207a674 *a);
-struct Unk02064dd8;
-extern u32 func_02064e94(struct Unk02064dd8 *a);
-extern void func_02064fcc(struct Unk02064dd8 *a);
-extern void func_020651e4(struct Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 extern void func_020045ec(void);
 
 void func_0207a5ec(Unk02098080 *a, u32 b) {
@@ -32,8 +28,8 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
         func_0207a5bc(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
-        func_020651e4((struct Unk02064dd8 *) a, (void (*)(u32)) func_0207a674, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
-        func_02064fcc((struct Unk02064dd8 *) a);
+        func_020651e4(&a->mUnk_00, (void (*)(u32)) func_0207a674, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
+        func_02064fcc(&a->mUnk_00);
     }
     OS_RestoreInterrupts(c);
 }
@@ -65,7 +61,7 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
         func_020045ec();
     }
     if (d > 31) {
-        i = func_02064e94((struct Unk02064dd8 *) e);
+        i = func_02064e94(&e->mUnk_00);
         if (d == 32) {
             if (i != 0) {
                 d = i - 1;
@@ -94,7 +90,7 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
             data_02098080 = 0;
         }
         e->mUnk_c0 = a;
-        func_02064fcc((struct Unk02064dd8 *) e);
+        func_02064fcc(&e->mUnk_00);
     } else {
         k = *((Unk0207a414 *volatile *) (&e->mUnk_c0));
         j = k;

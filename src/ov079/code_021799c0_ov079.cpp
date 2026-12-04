@@ -13,7 +13,7 @@ BOOL UnkStruct_0217bac8::func_v21() {
         v1.mUnk_04 = mUnk_384.mUnk_08 << 12;
         v1.mUnk_08 = mUnk_36c.mUnk_04 << 11;
         v1.mUnk_0c = mUnk_36c.mUnk_08 << 11;
-        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, (s8) data_02085a7c) != 0) {
+        if (func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &v1, data_02085a7c) != 0) {
             mUnk_e10 = 1;
         }
         return FALSE;

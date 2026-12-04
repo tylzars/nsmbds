@@ -12,8 +12,6 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_02186384::~UnkStruct_02186384() {}
-
 BOOL func_ov099_021856e8() {
     func_02009c64(0x5bd, 0);
     return 1;
@@ -107,7 +105,7 @@ static inline void func_ov099_tex_inline(s32 a, s32 b) {
 
 static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
     reg_G3_VTX_16 = (u16) a | (u16) b << 16;
-    reg_G3_VTX_16 = (u16) c;
+    reg_G3_VTX_16 = c;
 }
 
 s32 UnkStruct_02186384::func_v9() {
@@ -139,7 +137,7 @@ s32 UnkStruct_02186384::func_v9() {
         do {
             func_ov099_tex_inline(0, b << 8 >> 16);
             s32 e = data_02080304[(u16) a >> 4 << 1];
-            s32 g = (s32) ((s64) c * e + 0x800 >> 12);
+            s32 g = ((s64) c * e + 0x800 >> 12);
             func_ov099_vtx_inline(-g << 8 >> 16, mUnk_4a2 * i, d);
             func_ov099_tex_inline(0x600, b << 8 >> 16);
             func_ov099_vtx_inline(g + 0x60000 << 8 >> 16, mUnk_4a2 * i, d);

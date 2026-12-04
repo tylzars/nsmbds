@@ -344,7 +344,7 @@ void UnkStruct_02019c88::func_02019d20() {
     u32 a;
     UnkStruct_02039208 *v;
     u8 i;
-    UnkStruct_0201a544 *p = (UnkStruct_0201a544 *) mUnk_10;
+    UnkStruct_0201a544 *p = mUnk_10;
     if (p == 0) {
         return;
     }

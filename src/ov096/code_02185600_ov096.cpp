@@ -36,5 +36,3 @@ void UnkStruct_02187ef4::func_v70(UnkStruct_02039208 *a, s32 b) {
 }
 
 UnkStruct_02185938::~UnkStruct_02185938() {}
-
-UnkStruct_02187ef4::~UnkStruct_02187ef4() {}

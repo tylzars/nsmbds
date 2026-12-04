@@ -11,10 +11,10 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
-extern s32 *data_ov128_020ffdbc[];
-extern s32 *data_ov128_020ffdec[];
-extern u8 data_ov128_020fb990[];
-extern void *data_ov128_02103184;
-extern void *data_ov128_02103250[];
+extern const s32 *data_ov128_020ffdbc[];
+extern const s32 *data_ov128_020ffdec[];
+extern const u8 data_ov128_020fb990[];
+extern Unk0200bed4A *data_ov128_02103184;
+extern Unk0200bed4A *data_ov128_02103250[];
 extern Unk020e1544Fn data_ov128_0210627c[];
 extern Unk020e1544Fn data_ov128_0210623c[];

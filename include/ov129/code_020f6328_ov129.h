@@ -6,19 +6,19 @@
 
 extern void *data_ov127_020b3c44[];
 
-extern s32 data_ov129_02115a00[];
-extern s32 data_ov129_02115a14[];
-extern s32 data_ov129_02115a28[];
-extern s32 data_ov129_02115a3c[];
-extern s32 data_ov129_02115a50[];
-extern s32 data_ov129_02115aec[];
-extern s32 data_ov129_02115b10[];
-extern s32 data_ov129_02115b34[];
-extern s32 data_ov129_02115b58[];
-extern s32 data_ov129_02115ba0[];
-extern s32 data_ov129_02115bc4[];
-extern s32 data_ov129_02115be8[];
-extern s32 data_ov129_02115c0c[];
+extern const s32 data_ov129_02115a00[];
+extern const s32 data_ov129_02115a14[];
+extern const s32 data_ov129_02115a28[];
+extern const s32 data_ov129_02115a3c[];
+extern const s32 data_ov129_02115a50[];
+extern const s32 data_ov129_02115aec[];
+extern const s32 data_ov129_02115b10[];
+extern const s32 data_ov129_02115b34[];
+extern const s32 data_ov129_02115b58[];
+extern const s32 data_ov129_02115ba0[];
+extern const s32 data_ov129_02115bc4[];
+extern const s32 data_ov129_02115be8[];
+extern const s32 data_ov129_02115c0c[];
 
 extern s32 *data_ov129_0211aae0[];
 extern s32 *data_ov129_0211aaf4[];

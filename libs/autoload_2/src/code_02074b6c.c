@@ -96,7 +96,7 @@ s32 func_02074ecc(void) {
 }
 
 void func_02074e30(Unk02074b6cT *a) {
-    u8 file[72];
+    FSFile file;
     Unk02074b6cS *slot;
     Unk02074b6cP *q;
     u32 start;
@@ -104,14 +104,15 @@ void func_02074e30(Unk02074b6cT *a) {
 
     q = a->mUnk_14;
     slot = a->mUnk_10;
-    FS_InitFile((FSFile *)file);
+    FS_InitFile(&file);
     start = slot->mUnk_00;
-    if (FS_OpenFileDirect((FSFile *)file, (FSArchive *)((void *)func_02069c50((const u8 *)&q->mUnk_10, q->mUnk_14)), start, start + slot->mUnk_04, -1) != 0) {
-        n = func_0206a2f0((FSFile *)file, (void *) slot->mUnk_08, slot->mUnk_04);
+    if (FS_OpenFileDirect(&file, (FSArchive *) ((void *) func_02069c50((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
+                          start + slot->mUnk_04, -1) != 0) {
+        n = func_0206a2f0(&file, (void *) slot->mUnk_08, slot->mUnk_04);
         if (slot->mUnk_04 == n) {
             slot->mUnk_0c = 2;
         }
-        FS_CloseFile((FSFile *)file);
+        FS_CloseFile(&file);
     }
     if (slot->mUnk_0c != 2) {
         func_020045ec();

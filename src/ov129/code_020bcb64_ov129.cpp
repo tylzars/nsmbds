@@ -9,13 +9,13 @@ UnkStruct_020391e8 UnkStruct_020bcb64::func_v0() {
     return v1;
 }
 
-void UnkStruct_020bcb64::func_v1() {}
-
-void UnkStruct_020bcb64::func_v2() {}
+void UnkStruct_020bcb64::func_v4() {}
 
 void UnkStruct_020bcb64::func_v3() {}
 
-void UnkStruct_020bcb64::func_v4() {}
+void UnkStruct_020bcb64::func_v2() {}
+
+void UnkStruct_020bcb64::func_v1() {}
 
 void UnkStruct_020bcb64::func_ov129_020bcb94() {
     for (s32 i = 0; i < 4; i++) {

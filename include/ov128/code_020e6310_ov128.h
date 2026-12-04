@@ -13,10 +13,10 @@
 typedef void (UnkStruct_020e6094::*Unk020e6094FnA)(s32);
 typedef void (UnkStruct_020e6094::*Unk020e6094FnB)();
 
-extern u32 data_ov128_020fbad8[];
-extern u32 data_ov128_020fbac4[];
-extern void *data_ov128_02102e9c;
-extern void *data_ov128_02102e2c[];
+extern const s32 data_ov128_020fbad8[];
+extern const s32 data_ov128_020fbac4[];
+extern Unk0200bed4A *data_ov128_02102e9c;
+extern Unk0200bed4A *data_ov128_02102e2c[];
 extern u8 *data_ov128_0210039c[];
 extern u8 data_ov128_020fff8c[];
 extern void *data_ov127_020b396c[];

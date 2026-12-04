@@ -266,7 +266,7 @@ void UnkStruct_020cd0f0::func_ov001_020cc4b4() {
     s32 i;
     for (i = 0; i < 2; i++) {
         u16 a = (i == mUnk_7b && mUnk_7c == 0) ? (0x2000) : (0x1000);
-        u16 *p = (u16 *) (G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
+        u16 *p = (u16 *) ((u8 *) G2S_GetBG1ScrPtr() + 0x4c0) + i * 16;
         s32 j;
         for (j = 0; j < 16; j++) {
             p[j] = a + (p[j] & 0x3ff);
@@ -328,5 +328,3 @@ void UnkStruct_020cd0f0::func_ov001_020cc328() {
         mUnk_64[1] |= 0x1000;
     }
 }
-
-UnkStruct_020cd0f0::~UnkStruct_020cd0f0() {}
