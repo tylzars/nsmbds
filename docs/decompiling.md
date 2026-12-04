@@ -712,6 +712,8 @@ function does not belong here.
 - A value replaced on a condition (`ldrbne rX`) and used once more, in a register chosen after those of the named
   locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`: same instructions, another register
   (UnkStruct_020148b4::func_02014fe8).
+- `add d, rX, rY, asr #n` where rX is never written, so that a local looks unset, is a value shifted twice and added to
+  itself in two statements: `b = y >> n1; b += b >> n2;` with n1 + n2 = n. The output gives only the sum of the shifts.
 - A constant kept in a register and then `add rX, rC, #n` into the running value, the sum of the two being a smaller
   constant -> one running local, set to the first constant, used in the first call, then `x += n`
   (UnkStruct_02138f3c::func_ov130_02132dfc). Each case of that switch declares its locals at the top of the case.

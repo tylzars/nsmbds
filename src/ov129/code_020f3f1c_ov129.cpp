@@ -189,17 +189,14 @@ void UnkStruct_020f0ae8::func_ov129_020f4128(s32 a) {
     func_ov129_020f3924(a);
 }
 
-// non-matching: regs, sched: the mUnk_188[a] address in r3 with +0x100 in r2, not r2 with +0x100 in r3; data_02080304
-// address in r1, not r0; `ldr r8, [r3, #424]` into r8, not `ldr r6, [r2, #424]` into r6; 50 words differ (first +0xc)
 void UnkStruct_020f0ae8::func_ov129_020f44f8(s32 a) {
     mUnk_188[a].mUnk_00 +=
-        (s32) (((s64) data_02080304[(mUnk_188[a].mUnk_34 >> 4) * 2 + 1] * mUnk_188[a].mUnk_20 + 0x800) >> 12);
-    mUnk_188[a].mUnk_04 +=
-        (s32) (((s64) data_02080304[(mUnk_188[a].mUnk_34 >> 4) * 2] * mUnk_188[a].mUnk_20 + 0x800) >> 12);
+        data_02080304_inline1(data_02080304[(mUnk_188[a].mUnk_34 >> 4) * 2 + 1], mUnk_188[a].mUnk_20);
+    mUnk_188[a].mUnk_04 += data_02080304_inline1(data_02080304[(mUnk_188[a].mUnk_34 >> 4) * 2], mUnk_188[a].mUnk_20);
     if (mUnk_188[a].mUnk_20 >= 0x3000) {
         mUnk_188[a].mUnk_24 += 16;
-        s32 v1;
-        s32 b = v1 + (mUnk_188[a].mUnk_20 >> 7);
+        s32 b = mUnk_188[a].mUnk_20 >> 4;
+        b += b >> 3;
         if (mUnk_188[a].mUnk_24 > b) {
             mUnk_188[a].mUnk_24 = b;
         }
@@ -207,8 +204,8 @@ void UnkStruct_020f0ae8::func_ov129_020f44f8(s32 a) {
     } else if (mUnk_188[a].mUnk_28 < 0x2000) {
         mUnk_188[a].mUnk_28 += 0x40;
     }
-    s32 c = mUnk_188[a].mUnk_04 >> 12;
     s32 d = mUnk_188[a].mUnk_00 >> 12;
+    s32 c = mUnk_188[a].mUnk_04 >> 12;
     if (c <= -288) {
         mUnk_188[a].mUnk_39 = 3;
     }
