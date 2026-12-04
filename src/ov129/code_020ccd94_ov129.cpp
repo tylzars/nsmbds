@@ -552,7 +552,6 @@ void UnkStruct_020ccd94::func_ov129_020cf19c(s32 a) {
     mUnk_c0[a].mUnk_bc = 0;
 }
 
-// non-matching: size: v4 loaded by ldr r2, [r5], not by add r0, r7, r4 then ldr r2, [r0, #200]; size 0x154 vs 0x158
 void UnkStruct_020ccd94::func_ov129_020cf044(s32 a) {
     mUnk_c0[a].mUnk_04 += mUnk_c0[a].mUnk_08;
     s32 v1 = mUnk_c0[a].mUnk_04 >> 12;

@@ -329,9 +329,6 @@ void UnkStruct_0212db78::func_ov011_0212d104(UnkStruct_02019948 *a) {
 }
 
 
-// non-matching: sub sp, sp, #12 with `mov sl, #0`, `str sl, [sp, #4]` and `add fp, r0, #64` before the first load,
-// not sub sp, sp, #20 with `ldrb r1, [r0, #960]` first and the extra stores
-// `str r0, [sp, #8]` and `str r0, [sp, #16]`; size 0x108 vs 0x120
 static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
     Unk020207f4B *x = OFFSET_PTR(Unk020207f4B, m, *(u32 *) (e->mData + e->mSizeUnit * k));

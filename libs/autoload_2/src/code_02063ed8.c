@@ -37,7 +37,6 @@ void func_02063f88(s32 a, u32 b, s32 c) {
     d->mUnk_00 = 1;
 }
 
-// non-matching: str r2, [r0, #3964] and str r1, [r0, #2432] from one base in r0, not add r0, ip, #12288 and add r0, ip, #16256 with str r2, [r0, -r1]; size 0x24 vs 0x34
 extern u8 data_00000600[];
 
 void func_02063f54(void) {

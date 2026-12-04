@@ -221,8 +221,6 @@ s32 UnkStruct_020f53e4::func_v6() {
     return 1;
 }
 
-// non-matching: regs, sched: add r8, r8, #1 comes before add sl, sl, #1 and add r6, r6, #2 at +0x190, not after them;
-// at the end the pointer is in r0, 1 in r3 and 16 in r2, not r1, r0 and r3; 17 words differ (first +0x190)
 static inline void func_020f53e4_v0_inline(void *d, u16 v, u32 n) {
     MIi_CpuClear16(v, d, n);
 }

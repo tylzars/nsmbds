@@ -42,8 +42,6 @@ void func_0206ef18(void) {
     *((vu32 *) 0x040001a4) = data_02096920.mUnk_04;
 }
 
-// non-matching: ldr r7, [pc, #200] at entry with mov r0, r7 and beq 0x50, not ldr r0, [pc, #204], bne 0xcc and ldr r7, [pc, #132] after the first bl;
-// bic r0, r1, #76 before str r0, [r7, #276], not str r0, [r7, #276] straight after mov r4, r0; size 0xdc vs 0xe0
 static inline void func_0206ee38_inline(void) {
     Unk0206dfdc *const d = &data_020962e0;
     void (*e)(void *a);

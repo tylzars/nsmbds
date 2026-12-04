@@ -52,9 +52,6 @@ UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
     return new UnkStruct_020cbb68();
 }
 
-// non-matching: no mov r0, sl before the bl at +0x14; no mov r9, #44 or add r9, r9, #40 in the loop, c in r9, not r8;
-// the constant in fp is stored by str fp, [sp, #4] in each iteration, not loaded by ldr r2 before the first call and
-// ldr r0 after the second; size 0x278 vs 0x288
 s32 UnkStruct_020cbb68::func_v0() {
     func_ov127_02099af0(32);
     func_ov128_020bbdc0();

@@ -11,7 +11,6 @@ u32 func_020442b0(u32 *a) {
     v = *a;
     m = 0x19660d;
     c = 0x3c6ef35f;
-    // 64 bit product of v and m into m:v, then the low half plus c added to the high half with its carry
     asm {
         umull v, m, v, m
         adds c, c, v

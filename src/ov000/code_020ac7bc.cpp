@@ -1499,9 +1499,6 @@ void UnkStruct_020b2408::func_ov000_020b6e34() {
     }
 }
 
-// non-matching: this is `mov r7, r0` in r7 and `ldr r6, [r1]` in r6, not in r6 and r5; after `cmp r0, #15` the C has
-// `rsbeq r0, r2, #172032` stored to [sp, #4] and `rsbeq r1, r1, #1376256` stored to [sp, #8], not `rsbeq r0, r2,
-// #1376256` stored to [sp, #8] and `rsbeq r1, r1, #172032` stored to [sp, #4]; 69 words differ
 void UnkStruct_020b2408::func_ov000_020b6b5c() {
     s32 r5;
     u16 *p;
@@ -3132,8 +3129,6 @@ void UnkStruct_020b2408::func_ov000_020b3924(u32 b) {
     func_02044b20(data_0208b730, p9);
 }
 
-// non-matching: `add r7, r1, r0` and `add r6, r1, r0` in r7 and r6 with `lsl fp, r1, #1` and `add r8, r1, fp`, not `add
-// r8, r1, r0` and `add fp, r1, r0` with `lsl r7, r1, #1`, `lsl r4, r1, #1` and `add r5, r1, r7`; size 0x140 vs 0x144
 void UnkStruct_020b2408::func_ov000_020b37e0(u16 b, u16 c, u16 d, u16 e) {
     u16 i;
     u16 j;
@@ -6343,8 +6338,6 @@ next:
     return r;
 }
 
-// non-matching: pool: the words at +0xef0 and +0xef8 are _ZN18UnkStruct_02039208D1Ev and _ZN18UnkStruct_02039208C1Ev,
-// not the _ZN18UnkStruct_02003080D1Ev and _ZN18UnkStruct_02003080C1Ev copies with the same code
 #include "ov000/code_020c356c.h"
 
 UnkStruct_02039208 data_ov000_020caeb8[2];

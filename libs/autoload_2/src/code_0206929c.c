@@ -42,8 +42,6 @@ s32 func_020694b8(FSFile *a) {
     return 0;
 }
 
-// non-matching: movne r0, r5 after cmp r8, #47 then movne r2, r5 / moveq r2, r6 / ands r0, r2, r0 after cmp r8, #92, not a second beq after cmp r8, #47, then movne r0, r5 and cmp r0, #0
-// after cmp r8, #92; size 0x220 vs 0x21c
 static inline BOOL func_0206929c_inline(u32 c) {
     BOOL b = FALSE;
     if (c != 0 && c != '/' && c != '\\') {

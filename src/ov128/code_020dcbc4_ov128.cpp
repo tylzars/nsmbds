@@ -1890,8 +1890,6 @@ void UnkStruct_020e1544::func_ov128_020dcd48() {
     }
 }
 
-// non-matching: movne r0, #1 / mov r0, #0 then cmp r0, #0 after the two ldrb tests, not mov r2, #0 before the first
-// ldrb and movne r2, #1 then cmp r2, #0; size 0xc8 vs 0xc4
 void UnkStruct_020e1544::func_ov128_020dcc94() {
     s32 v1;
     for (v1 = 0; v1 < 3; v1++) {

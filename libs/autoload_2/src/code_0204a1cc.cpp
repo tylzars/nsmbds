@@ -299,9 +299,6 @@ u16 func_0204a76c(void) {
     return data_0208b788;
 }
 
-// non-matching: seven zero stores strh r0, [sp, #26] to strh r0, [sp, #38] each followed by its ldrh and the strh to [r2],
-// not zero stores through add r1, sp, #26 (strh r0, [r1] to strh r0, [r1, #12]) before the ldrh loads;
-// orr ip, r2, r1 with strb ip, [sp, #4] after add r1, sp, #6, not orr r2, r2, r1 and strb r2, [sp, #4] before add r0, sp, #44; size 0x128 vs 0x12c
 typedef struct {
     u16 mUnk_00[7];
 } Unk0204a640;

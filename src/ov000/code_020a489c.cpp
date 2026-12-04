@@ -629,8 +629,6 @@ u32 UnkStruct_020a6c28::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
     return r;
 }
 
-// non-matching: the four `ands` tests before the `cmp r0, #0` branch to `mov r0, #1` / `mov r0, #0`, not `moveq r0, #0`
-// after each `ands`; size 0x2a4 vs 0x2a8
 
 u32 UnkStruct_020a6c28::func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
     u32 r;

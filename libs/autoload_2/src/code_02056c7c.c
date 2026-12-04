@@ -10,8 +10,6 @@ extern s32 (*data_0208533c)(void);
 extern u32 (*data_02085340)(u32, u32, u32);
 extern s32 (*data_02085344)(void);
 
-// non-matching: each test branches directly (beq, bne, bcs after the cmp), not through moveq r0, #1, movne r0, #1, moveq r0, #0 and cmp r0, #0
-// before the branch; size 0xd8 vs 0x158
 
 extern Unk02056c7cA data_02085364[5];
 u32 (*data_02085338)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
@@ -353,9 +351,6 @@ void func_02056ec4(void) {
     }
 }
 
-// non-matching: lsr r8, r7, #1, not lsr lr, r7, #1; ldr r4, [r5, #4] before ldr lr, [r5], not ldr r9, [r5, #4] before ldr r4, [r5]; and r4, r4, #255 @ 0xff after them
-// (also and r0, lr, #255 and and r0, r0, #255), not present; add r3, r2, r0 with and r0, r0, r3, lsr #3, not add r8, r3, r2 with and r0, r0, r8, lsr #3;
-// no cmp r0, #0 with moveq r0, #0 and popeq before the final ldr r0, [pc, #36]; size 0x184 vs 0x188
 static inline BOOL func_02056d3c_inline(u32 *i, u32 c, u32 d) {
     s32 e;
     u32 a;

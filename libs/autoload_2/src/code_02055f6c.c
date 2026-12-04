@@ -24,8 +24,6 @@ NNSFndHeapHandle func_02056560(void *a, void *b, u16 c) {
     return (NNSFndHeapHandle) a;
 }
 
-// non-matching: ldr r1, [sp, #4] and ldr r2, [sp, #8] after the beq 0xe0, not before the ands r0, r0, #1 (with no sub r2, r2, r1 there); extra and r0, r0, #255 @ 0xff before ands;
-// lsr r2, r2, #8 and and r2, r2, #32512 before orr r2, r3, r2, not lsr r2, r2, #16, and r2, r2, #127 and orr r2, r3, r2, lsl #8; 11 words differ
 static inline void func_020563d8_inline(NNSiFndHeapHead *a, void *j, u32 l) {
     if ((u16) (a->mAttribute & 0xff) & 1) {
         MIi_CpuClear32(0, j, l);

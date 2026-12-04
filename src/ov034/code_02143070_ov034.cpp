@@ -644,8 +644,6 @@ s32 UnkStruct_0214539c::func_v15() {
     return FALSE;
 }
 
-// non-matching: the first pool words at +0x150 and +0x154 name data_ov034_02145378 and data_ov034_0214551c, not
-// data_ov034_02145320 and data_ov034_0214550c; 24 pool words differ (first +0x150)
 Unk0214539cFn data_ov034_0214550c = data_ov034_02145320;
 Unk0214539cFn data_ov034_021454c4 = data_ov034_02145328;
 Unk0214539cFn data_ov034_02145524 = data_ov034_02145380;

@@ -9,7 +9,6 @@
 #include "ov091/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 
-// The base destructor is inlined into UnkStruct_0217e348's destructors here.
 inline UnkStruct_0217e228::~UnkStruct_0217e228() {
 }
 

@@ -1260,8 +1260,6 @@ void UnkStruct_020e67ec::func_ov008_020d113c() {
     (this->*v1[data_ov000_020cc2c0])();
 }
 
-// non-matching: static initializer registers ~UnkStruct_02039208 for data_ov008_020ee48c, not
-// ~UnkStruct_02003080; 1 word differs (+0xf0)
 UnkStruct_020141b8 data_ov008_020ee58c;
 UnkStruct_02039208 data_ov008_020ee48c;
 Unk020ee49c data_ov008_020ee49c;

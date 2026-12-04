@@ -1,7 +1,5 @@
 #include "types.h"
 
-// The block of addresses the start-up code reads: the list of blocks to copy and the range of words to clear, then the
-// version string.
 typedef struct BuildInfoLayout {
     /* 00 */ u32 mBlockList;
     /* 04 */ u32 mBlockListEnd;

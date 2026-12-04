@@ -30,9 +30,6 @@ u32 UnkStruct_020a6c28::func_ov000_020ac750(u32 a) {
     return func_ov000_020ac288(a, -(data_02085aa4 + 1));
 }
 
-// non-matching: `ldr r2, [r0, #4]` and `cmp r0, r2` with `ldr r4, [sl, #4]` and the result in r6 (`mov r6, #1`),
-// not `add r1, r2, #2432`, `add r0, sp, #68`, `ldr r0, [r0, #4]` and `cmp r1, r0` with
-// `ldr r2, [sl, #4]` and the result in r3 (`mov r3, #1`); size 0x4cc vs 0x4c8
 u32 UnkStruct_020a6c28::func_ov000_020ac288(u32 a, s32 b) {
     UnkStruct_02039208 o1;
     UnkStruct_02039208 o2;

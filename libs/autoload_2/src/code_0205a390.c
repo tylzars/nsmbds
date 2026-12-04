@@ -1,7 +1,5 @@
 #include "code_0205a390.h"
 
-// non-matching: push {r4, r5, lr}, pointer advanced by add r3, r3, #16 with ldr r1, [r3] and the index in r0, not push {r4, r5, r6, r7, lr}, offset advanced by
-// add r1, r1, #16 with ldr r5, [r6, r1], add r7, r6, r1 and the index in r4 copied by moveq r0, r4; size 0x148 vs 0x154
 static inline Unk0205a390E *func_0205a390_inline1(Unk0205a390 *a) {
     return (Unk0205a390E *)((u8 *)a + a->mUnk_06);
 }
@@ -49,9 +47,6 @@ s32 func_0205a390(Unk0205a390 *a, const Unk0205a390K *b) {
     return -1;
 }
 
-// non-matching: push {r4, r5, r6, lr}, pointer advanced by add ip, ip, #16 with ldr r0, [ip] and the index in r6,
-// not push {r4, r5, r6, r7, lr} with sub sp, sp, #4, offset advanced by add r1, r1, #16 with ldr r5, [r6, r1] and the index in r4;
-// ldrheq r1, [r3] and mlaeq r0, r1, r6, r0, not ldrh r1, [r0, r2] and mla r0, r1, r4, r0 after bne; size 0x14c vs 0x170
 static inline void *func_0205a390_inline4(const Unk0205a390 *a, u32 i) {
     Unk0205a390E *e = (Unk0205a390E *)((u8 *)a + a->mUnk_06);
     return (u8 *)e + 4 + e->mUnk_00 * i;

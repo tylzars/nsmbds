@@ -137,8 +137,6 @@ single:
     func_01ffb2f4_inline(a);
 }
 
-// non-matching: ip and lr swapped throughout the second half (ldrsh ip, [r1, #8] with lsl lr, r3, #1 and and r2, ip, #7), not ldrsh lr, [r1, #8] with lsl ip, r3, #1 and and r2, lr, #7;
-// ldrsh ip, [r1, #2] and and r3, lr, #7, not ldrsh r3, [r1, #2] and and ip, ip, #7; 16 words differ
 static inline const s16 *func_01ffb15c_inline(const s16 *b, u32 d) {
     return b + d;
 }

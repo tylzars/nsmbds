@@ -8,13 +8,12 @@
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-// Pointers to virtual member functions of UnkStruct_0201325c, written as their two words.
-u32 data_01ffd1b8[2] = { 0x1c, 1 }; // func_v7
-u32 data_01ffd1b0[2] = { 0x18, 1 }; // func_v6
-u32 data_01ffd1a8[2] = { 0x28, 1 }; // func_v10
-u32 data_01ffd1a0[2] = { 0x24, 1 }; // func_v9
-u32 data_01ffd198[2] = { 0x20, 1 }; // func_v8
-u32 data_01ffd1c0[2] = { 0x2c, 1 }; // func_v11
+u32 data_01ffd1b8[2] = { 0x1c, 1 };
+u32 data_01ffd1b0[2] = { 0x18, 1 };
+u32 data_01ffd1a8[2] = { 0x28, 1 };
+u32 data_01ffd1a0[2] = { 0x24, 1 };
+u32 data_01ffd198[2] = { 0x20, 1 };
+u32 data_01ffd1c0[2] = { 0x2c, 1 };
 
 s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d) {
     s32 e;

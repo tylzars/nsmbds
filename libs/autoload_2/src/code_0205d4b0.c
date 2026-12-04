@@ -240,7 +240,6 @@ Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c) {
     return p;
 }
 
-// non-matching: mask in sl, p in r9, n in r8 and ldr fp, [pc, #304] at entry before cmp r7, fp, not mask at [sp], p in sl, n in fp and ldr r0, [pc, #132] before cmp r7, r0; ldrb r1, [r9, #64] before ldrb r0, [r9, #65], not after it; size 0x168 vs 0x16c
 static inline s32 func_0205d8d4_inline(s32 v) {
     return data_02084478[v];
 }

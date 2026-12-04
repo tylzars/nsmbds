@@ -170,9 +170,6 @@ static inline BOOL func_020137b8_inline3(s32 a) {
     return a != 0;
 }
 
-// non-matching: cmp r0, #0, cmp r0, #9 and cmp r0, #8 each followed by beq, not mov r2, #0 and mov r1, r2 first with movne r1, #1,
-// cmp r1, #0, movne r2, #1 and cmp r2, #0; mov r3, #4096 with ldrb r2, [r0, #1468] and ldrb r1, [r0, #1469], not mov r1, #4096 with ldrb r3 and ldrb r2;
-// bl _ZN18UnkStruct_0201325cD2Ev, not bl func_0204d23c; size 0x10c vs 0x124 (D1) and 0x114 vs 0x12c (D0)
 static inline BOOL func_020137b8_inline4() {
     return data_020887fc != 0 && data_020887fc != 9;
 }

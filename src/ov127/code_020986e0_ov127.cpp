@@ -467,8 +467,6 @@ void UnkStruct_02099be0::func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, 
     }
 }
 
-// non-matching: lsl r5, r8, #12 at entry and add r1, r6, r1 after each Get call, not add r7, r6, r8, lsl #12 at entry
-// and add r1, r0, r5; size 0x2bc vs 0x29c
 static inline void func_ov127_020992bc_inline(void *d, u16 v, u32 n) {
     MIi_CpuClear16(v, d, n);
 }

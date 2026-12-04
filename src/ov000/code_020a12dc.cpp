@@ -155,9 +155,6 @@ UnkStruct_020a1d3c::UnkStruct_020a1d3c() {
     data_ov000_020ca874 = 0;
 }
 
-// non-matching: size: mov r1, #0 at +0xa8, movne r0, #1 at +0xb8 and mov r0, #0 at +0xc0, each after a bne, vs mov r2,
-// #0 at +0x90, mov r1, r2 at +0x98 and movne r2, #1 at +0xb8; the same rows again in the second test; size 0x1a4 vs
-// 0x194
 s32 UnkStruct_020a1d3c::func_v0() {
     data_ov000_020ca86c = 0;
     if (mUnk_640c == 0) {
@@ -1053,8 +1050,6 @@ void func_ov000_020a140c(void) {
 
 UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 
-// non-matching: pool: the words at +0x120 and +0x128 are _ZN18UnkStruct_02039208D1Ev and _ZN18UnkStruct_02039208C1Ev,
-// not the _ZN18UnkStruct_02003080D1Ev and _ZN18UnkStruct_02003080C1Ev copies with the same code
 #include "main/code_02013c00.h"
 #include "main/code_0200a234.h"
 #include "ov000/code_020bec0c.h"

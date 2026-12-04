@@ -695,9 +695,6 @@ BOOL UnkStruct_020986e0::func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e) {
     return r;
 }
 
-// non-matching: c is spilled by str r2, [sp, #12] and reloaded, with d in r8, e in r7, g in r6 and h in r5,
-// not c kept in r8 by mov r8, r2 with d in r7, e in r6, g in r5 and h in r4;
-// the later spill slots are one word higher (str r0, [sp, #20] vs [sp, #16]); size 0x44c vs 0x458
 static inline s32 func_ov000_0209e7d0_inline(UnkStruct_020986e0 *p) {
     if (data_0208b350[p->mUnk_11e] != 0) {
         return 1;

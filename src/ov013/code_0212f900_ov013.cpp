@@ -192,8 +192,6 @@ static inline BOOL func_ov013_02130c78_inline(Unk0212f900A *a, Unk0212f900A *b) 
     return r == 0;
 }
 
-// non-matching: size, frame: `mov ip, #1` before `ldr r1, [r4, #2528]` with the flag tested by `cmp ip, #0`, not `mov r3, #1` after
-// `cmp r2, r3` with the flag tested by `cmp r3, #0`; size 0x1b0 vs 0x1bc
 static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212f900A *b) {
     const Unk0212f900A *p = a;
     const Unk0212f900A *q = b;
