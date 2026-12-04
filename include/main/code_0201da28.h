@@ -95,8 +95,6 @@ extern s32 data_0208af84[];
 extern u16 data_02088b50;
 extern s32 data_02085a84;
 extern s32 data_02085a94;
-extern s32 data_0203c6c0;
-extern u8 data_0203c6c4[];
 extern u8 data_0208b08c[];
 extern u8 data_0208b094[];
 extern u8 data_0208b098[];
@@ -140,3 +138,7 @@ Unk0201e1d4C *func_0201e450(void);
 s32 func_0201e460(s32 a);
 u8 func_0201e4a8(s32 a);
 UnkStruct_02039208 func_0201e4d0(s32 a);
+
+extern s32 data_0203c6c0;
+extern u8 data_0203c6c4[24];
+extern u8 data_0203c6bc[4];

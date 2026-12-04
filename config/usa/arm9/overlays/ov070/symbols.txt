@@ -50,29 +50,29 @@ _Z19func_ov070_021773ccv kind:function(arm,size=0x34) addr:0x021773cc
 _Z19func_ov070_02177400v kind:function(arm,size=0x44) addr:0x02177400
 data_ov070_02177444 kind:data(word[7]) addr:0x02177444
 data_ov070_02177460 kind:data(any) addr:0x02177460
-data_ov070_02177480 kind:data(any) addr:0x02177480
+@6212 kind:data(any) addr:0x02177480 local
 data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
-data_ov070_0217749c kind:data(word[67]) addr:0x0217749c
-data_ov070_021775a8 kind:data(any) addr:0x021775a8
-data_ov070_021775b0 kind:data(any) addr:0x021775b0
-data_ov070_021775b8 kind:data(any) addr:0x021775b8
-data_ov070_021775c0 kind:data(any) addr:0x021775c0
-data_ov070_021775c8 kind:data(any) addr:0x021775c8
-data_ov070_021775d0 kind:data(any) addr:0x021775d0
-data_ov070_021775d8 kind:data(any) addr:0x021775d8
-data_ov070_021775e0 kind:data(any) addr:0x021775e0
-data_ov070_021775e8 kind:data(any) addr:0x021775e8
-data_ov070_021775f0 kind:data(any) addr:0x021775f0
-data_ov070_021775f8 kind:data(any) addr:0x021775f8
-data_ov070_02177600 kind:data(any) addr:0x02177600
-data_ov070_02177608 kind:data(any) addr:0x02177608
-data_ov070_02177610 kind:data(any) addr:0x02177610
-data_ov070_02177618 kind:data(any) addr:0x02177618
+@6346 kind:data(any) addr:0x021775a8 local
+@6542 kind:data(any) addr:0x021775b0 local
+@6549 kind:data(any) addr:0x021775b8 local
+@6521 kind:data(any) addr:0x021775c0 local
+@6208 kind:data(any) addr:0x021775c8 local
+@6487 kind:data(any) addr:0x021775d0 local
+@6455 kind:data(any) addr:0x021775d8 local
+@6535 kind:data(any) addr:0x021775e0 local
+@6528 kind:data(any) addr:0x021775e8 local
+@6342 kind:data(any) addr:0x021775f0 local
+@6430 kind:data(any) addr:0x021775f8 local
+@6423 kind:data(any) addr:0x02177600 local
+@6406 kind:data(any) addr:0x02177608 local
+@6514 kind:data(any) addr:0x02177610 local
+@6370 kind:data(any) addr:0x02177618 local
 data_ov070_02177620 kind:data(any) addr:0x02177620 ambiguous
 data_ov070_02177634 kind:data(word[67]) addr:0x02177634
 data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
-data_ov070_02177754 kind:data(any) addr:0x02177754
-data_ov070_02177860 kind:bss addr:0x02177860
-data_ov070_02177864 kind:bss addr:0x02177864
-data_ov070_02177870 kind:bss addr:0x02177870
-data_ov070_02177874 kind:bss addr:0x02177874
+_ZGVv6$6450 kind:bss addr:0x02177860 local
+@6453 kind:bss addr:0x02177864 local
+v6$6450 kind:bss addr:0x02177870 local
+_ZTV18UnkStruct_0217749c kind:data(any) addr:0x02177494
+_ZTV18UnkStruct_02177634 kind:data(any) addr:0x0217762c
+_ZTV18UnkStruct_02177754 kind:data(any) addr:0x0217774c

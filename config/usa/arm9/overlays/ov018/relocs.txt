@@ -321,7 +321,7 @@ from:0x02132550 kind:load to:0x0212f988 module:overlay(18)
 from:0x02132554 kind:load to:0x0201ff68 module:main
 from:0x02132558 kind:load to:0x0201ff70 module:main
 from:0x0213255c kind:load to:0x0212fe5c module:overlay(18)
-from:0x02132560 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02132560 kind:load to:0x0209ad1c module:overlay(0)
 from:0x02132564 kind:load to:0x020a039c module:overlay(0)
 from:0x02132568 kind:load to:0x020a0304 module:overlay(0)
 from:0x0213256c kind:load to:0x020a0274 module:overlay(0)

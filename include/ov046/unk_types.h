@@ -84,11 +84,6 @@ public:
     /* 5e2 */ u8 pad_5e2[2];
 };
 
-extern Unk02146c60Fn data_ov046_02148520;
-extern Unk02146c60Fn data_ov046_02148528;
-extern Unk02146c60Fn data_ov046_02148530;
-extern Unk02146c60Fn data_ov046_02148538;
-extern Unk02146c60Fn data_ov046_02148540;
 extern Unk02146c60Fn data_ov046_02148680;
 extern Unk02146c60Fn data_ov046_02148688;
 extern Unk02146c60Fn data_ov046_02148690;

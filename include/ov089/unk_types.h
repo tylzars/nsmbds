@@ -197,8 +197,6 @@ public:
     /* 6f6 */ u8 pad_6f6[2];
 };
 
-extern Unk0217fa64Fn data_ov089_0217fa40;
-extern Unk0217fa64Fn data_ov089_0217fa48;
 extern Unk0217fbb4FnA data_ov089_0217fb70;
 extern Unk0217fbb4FnA data_ov089_0217fb78;
 extern Unk0217fbb4FnA data_ov089_0217fb80;

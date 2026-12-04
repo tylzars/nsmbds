@@ -194,13 +194,11 @@ data_ov090_02184bf8 kind:data(word[2]) addr:0x02184bf8
 data_ov090_02184c00 kind:data(any) addr:0x02184c00
 __sinit_ov090_02184c08 kind:function(arm,size=0x50) addr:0x02184c08
 .p__sinit_ov090_02184c08 kind:data(word) addr:0x02184c58
-data_ov090_02184c60 kind:data(any) addr:0x02184c60
-data_ov090_02184c68 kind:data(word[2]) addr:0x02184c68
+_ZTV18UnkStruct_0217e0a8 kind:data(any) addr:0x02184c60
 data_ov090_02184c70 kind:data(any) addr:0x02184c70
 data_ov090_02184c78 kind:data(any) addr:0x02184c78
 data_ov090_02184c80 kind:data(any) addr:0x02184c80
 data_ov090_02184c88 kind:data(any) addr:0x02184c88 ambiguous
-data_ov090_02184c9c kind:data(word[67]) addr:0x02184c9c
 data_ov090_02184da8 kind:data(any) addr:0x02184da8
 data_ov090_02184db0 kind:data(any) addr:0x02184db0
 data_ov090_02184db8 kind:data(any) addr:0x02184db8 ambiguous
@@ -247,8 +245,7 @@ data_ov090_02185228 kind:data(any) addr:0x02185228
 data_ov090_02185230 kind:data(any) addr:0x02185230 ambiguous
 data_ov090_02185244 kind:data(word[67]) addr:0x02185244
 data_ov090_02185350 kind:data(any) addr:0x02185350 ambiguous
-data_ov090_02185364 kind:data(word[67]) addr:0x02185364
-data_ov090_02185470 kind:data(any) addr:0x02185470
+@6680 kind:data(any) addr:0x02185470 local
 data_ov090_02185478 kind:data(any) addr:0x02185478 ambiguous
 data_ov090_02185484 kind:data(any) addr:0x02185484
 data_ov090_021854d4 kind:data(any) addr:0x021854d4

@@ -227,7 +227,7 @@ from:0x0217b980 kind:load to:0x02179a28 module:overlay(82)
 from:0x0217b984 kind:load to:0x0201ff68 module:main
 from:0x0217b988 kind:load to:0x0201ff70 module:main
 from:0x0217b98c kind:load to:0x02179d04 module:overlay(82)
-from:0x0217b990 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x0217b990 kind:load to:0x0209ad1c module:overlay(0)
 from:0x0217b994 kind:load to:0x020a039c module:overlay(0)
 from:0x0217b998 kind:load to:0x02179af8 module:overlay(82)
 from:0x0217b99c kind:load to:0x02179ac0 module:overlay(82)

@@ -103,7 +103,6 @@ extern const Unk0216c014 data_ov082_0217b8cc;
 extern const Unk0216c014 data_ov082_0217b8d8;
 extern const Unk0216c014 data_ov082_0217b8e4;
 extern const Unk020a47a0 data_ov082_0217b8f0;
-extern Unk0217b93cFn data_ov082_0217b920;
 extern Unk0217babcFn data_ov082_0217ba48;
 extern Unk0217babcFn data_ov082_0217ba50;
 extern Unk0217babcFn data_ov082_0217ba58;

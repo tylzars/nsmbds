@@ -260,7 +260,7 @@ from:0x02148b60 kind:load to:0x02146d8c module:overlay(43)
 from:0x02148b64 kind:load to:0x0201ff68 module:main
 from:0x02148b68 kind:load to:0x0201ff70 module:main
 from:0x02148b6c kind:load to:0x02147534 module:overlay(43)
-from:0x02148b70 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02148b70 kind:load to:0x0209ad1c module:overlay(0)
 from:0x02148b74 kind:load to:0x020a039c module:overlay(0)
 from:0x02148b78 kind:load to:0x020a0304 module:overlay(0)
 from:0x02148b7c kind:load to:0x020a0274 module:overlay(0)

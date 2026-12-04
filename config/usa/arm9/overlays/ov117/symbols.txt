@@ -61,7 +61,5 @@ data_ov117_0218e098 kind:data(any) addr:0x0218e098
 data_ov117_0218e0a0 kind:data(any) addr:0x0218e0a0
 data_ov117_0218e0a8 kind:data(any) addr:0x0218e0a8
 data_ov117_0218e0b0 kind:data(any) addr:0x0218e0b0 ambiguous
-data_ov117_0218e0bc kind:data(any) addr:0x0218e0bc
-data_ov117_0218e0c4 kind:data(any) addr:0x0218e0c4
-data_ov117_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
-data_ov117_0218e180 kind:data(word[20]) addr:0x0218e180 ambiguous
+_ZTV18UnkStruct_0218e0c4 kind:data(word[69]) addr:0x0218e0bc
+_ZTV18UnkStruct_0218def4 kind:data(any) addr:0x0218deec

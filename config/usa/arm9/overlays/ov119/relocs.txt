@@ -124,7 +124,7 @@ from:0x0218df70 kind:arm_call to:0x02009c64 module:main
 from:0x0218df7c kind:load to:0x0218e110 module:overlay(119)
 from:0x0218df90 kind:arm_call to:0x0204cc98 module:autoload(2)
 from:0x0218df9c kind:arm_call to:0x0209dee0 module:overlay(0)
-from:0x0218dfac kind:arm_call to:0x020fa800 module:overlays(10,128)
+from:0x0218dfac kind:arm_call to:0x020fa800 module:overlay(10)
 from:0x0218dfbc kind:arm_call to:0x02019644 module:main
 from:0x0218dfdc kind:arm_call to:0x02080050 module:autoload(2)
 from:0x0218dfe8 kind:arm_call to:0x02018d88 module:main

@@ -371,34 +371,31 @@ data_ov052_0215bc8c kind:data(any) addr:0x0215bc8c
 data_ov052_0215bcac kind:data(any) addr:0x0215bcac
 data_ov052_0215bcf4 kind:data(any) addr:0x0215bcf4
 data_ov052_0215bd54 kind:data(any) addr:0x0215bd54
-data_ov052_0215bdb4 kind:data(any) addr:0x0215bdb4
-data_ov052_0215bdbc kind:data(any) addr:0x0215bdbc
-data_ov052_0215bdc4 kind:data(any) addr:0x0215bdc4
-data_ov052_0215bdcc kind:data(any) addr:0x0215bdcc
-data_ov052_0215bdd4 kind:data(any) addr:0x0215bdd4
-data_ov052_0215bddc kind:data(any) addr:0x0215bddc
-data_ov052_0215bde4 kind:data(any) addr:0x0215bde4
+@5732 kind:data(any) addr:0x0215bdb4 local
+@5730 kind:data(any) addr:0x0215bdbc local
+@5761 kind:data(any) addr:0x0215bdc4 local
+@5716 kind:data(any) addr:0x0215bdcc local
+@5725 kind:data(any) addr:0x0215bdd4 local
+@5723 kind:data(any) addr:0x0215bddc local
+@5757 kind:data(any) addr:0x0215bde4 local
 data_ov052_0215bdec kind:data(any) addr:0x0215bdec
-data_ov052_0215bdf4 kind:data(any) addr:0x0215bdf4
-data_ov052_0215bdfc kind:data(any) addr:0x0215bdfc
-data_ov052_0215be04 kind:data(any) addr:0x0215be04
-data_ov052_0215be0c kind:data(any) addr:0x0215be0c
-data_ov052_0215be14 kind:data(any) addr:0x0215be14
-data_ov052_0215be1c kind:data(any) addr:0x0215be1c
-data_ov052_0215be24 kind:data(any) addr:0x0215be24
-data_ov052_0215be2c kind:data(any) addr:0x0215be2c
-data_ov052_0215be34 kind:data(any) addr:0x0215be34
-data_ov052_0215be3c kind:data(any) addr:0x0215be3c
-data_ov052_0215be44 kind:data(any) addr:0x0215be44
-data_ov052_0215be4c kind:data(any) addr:0x0215be4c
-data_ov052_0215be54 kind:data(any) addr:0x0215be54
-data_ov052_0215be5c kind:data(any) addr:0x0215be5c
-data_ov052_0215be64 kind:data(any) addr:0x0215be64
-data_ov052_0215be6c kind:data(any) addr:0x0215be6c
-data_ov052_0215be74 kind:data(any) addr:0x0215be74
-data_ov052_0215be84 kind:data(any) addr:0x0215be84
-data_ov052_0215be94 kind:data(any) addr:0x0215be94
-data_ov052_0215bea4 kind:data(word[18]) addr:0x0215bea4
+@5714 kind:data(any) addr:0x0215bdf4 local
+@5768 kind:data(any) addr:0x0215bdfc local
+@5779 kind:data(any) addr:0x0215be04 local
+@5721 kind:data(any) addr:0x0215be0c local
+@5777 kind:data(any) addr:0x0215be14 local
+@5759 kind:data(any) addr:0x0215be1c local
+@5775 kind:data(any) addr:0x0215be24 local
+@5712 kind:data(any) addr:0x0215be2c local
+@5752 kind:data(any) addr:0x0215be34 local
+@5750 kind:data(any) addr:0x0215be3c local
+@5748 kind:data(any) addr:0x0215be44 local
+@5770 kind:data(any) addr:0x0215be4c local
+@5743 kind:data(any) addr:0x0215be54 local
+@5741 kind:data(any) addr:0x0215be5c local
+@5739 kind:data(any) addr:0x0215be64 local
+@5766 kind:data(any) addr:0x0215be6c local
+@5734 kind:data(any) addr:0x0215be74 local
 data_ov052_0215beec kind:data(any) addr:0x0215beec
 data_ov052_0215bef4 kind:data(any) addr:0x0215bef4
 data_ov052_0215befc kind:data(any) addr:0x0215befc

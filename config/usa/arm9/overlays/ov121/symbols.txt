@@ -43,21 +43,17 @@ data_ov121_0218decc kind:data(any) addr:0x0218decc
 data_ov121_0218dedc kind:data(any) addr:0x0218dedc
 data_ov121_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous
 data_ov121_0218deec kind:data(any) addr:0x0218deec
-data_ov121_0218def8 kind:data(any) addr:0x0218def8
 data_ov121_0218defc kind:data(any) addr:0x0218defc
 data_ov121_0218df10 kind:data(word[7]) addr:0x0218df10
 data_ov121_0218df2c kind:data(any) addr:0x0218df2c
 data_ov121_0218df3c kind:data(any) addr:0x0218df3c
 data_ov121_0218df4c kind:data(any) addr:0x0218df4c
 data_ov121_0218df5c kind:data(any) addr:0x0218df5c
-data_ov121_0218df68 kind:data(any) addr:0x0218df68
 data_ov121_0218df6c kind:data(any) addr:0x0218df6c
 data_ov121_0218df80 kind:data(any) addr:0x0218df80
-data_ov121_0218dfa0 kind:data(any) addr:0x0218dfa0
+@4445 kind:data(any) addr:0x0218dfa0 local
 data_ov121_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
-data_ov121_0218dfbc kind:data(any) addr:0x0218dfbc
-data_ov121_0218e0b0 kind:data(word[6]) addr:0x0218e0b0 ambiguous
-data_ov121_0218e0c8 kind:data(any) addr:0x0218e0c8
+@4445 kind:data(any) addr:0x0218e0c8 local
 data_ov121_0218e0d0 kind:data(any) addr:0x0218e0d0 ambiguous
 data_ov121_0218e0e4 kind:data(any) addr:0x0218e0e4
 data_ov121_0218e180 kind:data(word[28]) addr:0x0218e180 ambiguous

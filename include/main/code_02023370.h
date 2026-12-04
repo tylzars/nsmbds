@@ -12,7 +12,6 @@ extern u32 data_0208b530;
 extern s32 data_0208b534;
 extern u16 data_0208b538[];
 extern u8 data_ov130_02139638;
-extern u8 data_0203cfe4[];
 extern u32 data_02088edc[];
 
 void func_ov130_02122e5c(void);
@@ -33,3 +32,5 @@ s32 func_02023664(void);
 s32 func_02023670(void);
 s32 func_0202367c(s32 a, s32 b);
 s32 func_020236a4(void);
+
+extern u8 data_0203cfe4[16];

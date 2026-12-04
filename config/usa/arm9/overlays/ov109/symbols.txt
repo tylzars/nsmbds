@@ -60,7 +60,7 @@ _ZN18UnkStruct_0218c4d019func_ov109_0218c464EP18UnkStruct_0218ba40P18UnkStruct_0
 _ZN18UnkStruct_0218c4d0D1Ev kind:function(arm,size=0x44) addr:0x0218c4d0
 _ZN18UnkStruct_0218c4d0C1Ev kind:function(arm,size=0x44) addr:0x0218c514
 _Z19func_ov109_0218c558v kind:function(arm,size=0x2c) addr:0x0218c558
-data_ov109_0218c584 kind:data(any) addr:0x0218c584
+@6438 kind:data(any) addr:0x0218c584 local
 data_ov109_0218c58c kind:data(any) addr:0x0218c58c
 data_ov109_0218c5a0 kind:data(any) addr:0x0218c5a0
 data_ov109_0218c5c0 kind:data(any) addr:0x0218c5c0

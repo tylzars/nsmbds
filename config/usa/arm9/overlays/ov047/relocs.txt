@@ -140,7 +140,7 @@ from:0x02148338 kind:load to:0x02146d3c module:overlay(47)
 from:0x0214833c kind:load to:0x0201ff68 module:main
 from:0x02148340 kind:load to:0x0201ff70 module:main
 from:0x02148344 kind:load to:0x02147974 module:overlay(47)
-from:0x02148348 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02148348 kind:load to:0x0209ad1c module:overlay(0)
 from:0x0214834c kind:load to:0x020a039c module:overlay(0)
 from:0x02148350 kind:load to:0x020a0304 module:overlay(0)
 from:0x02148354 kind:load to:0x020a0274 module:overlay(0)

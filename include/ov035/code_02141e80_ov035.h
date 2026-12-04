@@ -125,7 +125,6 @@ extern const Unk0216c014 data_ov035_02143a10;
 extern const Unk020a47a0 data_ov035_02143a1c;
 extern const Unk0216c014 data_ov035_02143a38;
 extern const Unk020a47a0 data_ov035_02143a48;
-extern Unk02143c2cFn data_ov035_02143c10;
 extern Unk02143b04Fn data_ov035_02143a80;
 extern Unk02143b04Fn data_ov035_02143a88;
 extern Unk02143b04Fn data_ov035_02143a90;

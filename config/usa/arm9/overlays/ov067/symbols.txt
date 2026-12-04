@@ -30,10 +30,10 @@ data_ov067_021766d0 kind:data(any) addr:0x021766d0
 data_ov067_021766d8 kind:data(any) addr:0x021766d8
 __sinit_code_021759a0_ov067.cpp kind:function(arm,size=0x50) addr:0x021766f4 local
 .p__sinit_code_021759a0_ov067.cpp kind:data(word) addr:0x02176744 local
-@5771 kind:data(any) addr:0x02176760 local
-@5773 kind:data(any) addr:0x02176768 local
+@6178 kind:data(any) addr:0x02176760 local
+@6180 kind:data(any) addr:0x02176768 local
 data_ov067_02176770 kind:data(any) addr:0x02176770 ambiguous
 _ZTV18UnkStruct_021759a0 kind:data(word[71]) addr:0x0217677c
-data_ov067_021768a0 kind:bss addr:0x021768a0
+data_ov067_021768a0 kind:bss(size=0x2) addr:0x021768a0
 data_ov067_021768a4 kind:bss addr:0x021768a4
 data_ov067_021768ac kind:bss(size=0x8) addr:0x021768ac

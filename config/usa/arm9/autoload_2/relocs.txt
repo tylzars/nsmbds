@@ -2620,7 +2620,7 @@ from:0x0205e8f8 kind:load to:0x02093550 module:autoload(3)
 from:0x0205e8fc kind:load to:0x02093570 module:autoload(3)
 from:0x0205e900 kind:load to:0x02093684 module:autoload(3)
 from:0x0205e904 kind:load to:0x0205e130 module:autoload(2)
-from:0x0205e908 kind:load to:0x027e0834 module:dtcm
+from:0x0205e908 kind:load to:0x027e0434 add:0x400 module:dtcm
 from:0x0205e938 kind:arm_call to:0x0205e370 module:autoload(2)
 from:0x0205e944 kind:load to:0x02093590 module:autoload(3)
 from:0x0205e960 kind:arm_call to:0x0205e90c module:autoload(2)

@@ -50,7 +50,7 @@ data_ov120_0218dbdc kind:data(any) addr:0x0218dbdc
 data_ov120_0218dbf8 kind:data(any) addr:0x0218dbf8
 data_ov120_0218dc14 kind:data(any) addr:0x0218dc14
 data_ov120_0218dc30 kind:data(any) addr:0x0218dc30
-data_ov120_0218dc68 kind:data(any) addr:0x0218dc68
+@6527 kind:data(any) addr:0x0218dc68 local
 data_ov120_0218dca8 kind:data(any) addr:0x0218dca8
 data_ov120_0218dd08 kind:data(any) addr:0x0218dd08
 __sinit_ov120_0218dde8 kind:function(arm,size=0x50) addr:0x0218dde8

@@ -84,10 +84,8 @@ public:
 
 extern const s32 data_ov121_0218defc[5];
 extern const s16 data_ov121_0218deec[4][2];
-extern const s16 data_ov121_0218def8[2];
 extern const s32 data_ov121_0218df6c[5];
 extern const s16 data_ov121_0218df5c[4][2];
-extern const s16 data_ov121_0218df68[2];
 extern const Unk0216c014 data_ov121_0218debc;
 extern const Unk0216c014 data_ov121_0218decc;
 extern const Unk0216c014 data_ov121_0218dedc;

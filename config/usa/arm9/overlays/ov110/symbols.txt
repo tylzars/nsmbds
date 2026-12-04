@@ -24,15 +24,13 @@ _Z19func_ov110_0218a69cv kind:function(arm,size=0x88) addr:0x0218a69c
 data_ov110_0218a724 kind:data(any) addr:0x0218a724
 __sinit_ov110_0218a740 kind:function(arm,size=0x90) addr:0x0218a740
 .p__sinit_ov110_0218a740 kind:data(word) addr:0x0218a7d0
-data_ov110_0218a7e0 kind:data(any) addr:0x0218a7e0
-data_ov110_0218a7e8 kind:data(any) addr:0x0218a7e8
-data_ov110_0218a7f0 kind:data(any) addr:0x0218a7f0
-data_ov110_0218a7f8 kind:data(any) addr:0x0218a7f8
+@6225 kind:data(any) addr:0x0218a7e0 local
+@6231 kind:data(any) addr:0x0218a7e8 local
+@6229 kind:data(any) addr:0x0218a7f0 local
+@6227 kind:data(any) addr:0x0218a7f8 local
 data_ov110_0218a800 kind:data(any) addr:0x0218a800 ambiguous
-data_ov110_0218a814 kind:data(any) addr:0x0218a814
-data_ov110_0218a870 kind:data(any) addr:0x0218a870 ambiguous
-data_ov110_0218a884 kind:data(word[41]) addr:0x0218a884 ambiguous
 data_ov110_0218a940 kind:bss addr:0x0218a940
 data_ov110_0218a948 kind:bss addr:0x0218a948
 data_ov110_0218a950 kind:bss addr:0x0218a950
 data_ov110_0218a958 kind:bss addr:0x0218a958
+_ZTV18UnkStruct_0218a814 kind:data(word[71]) addr:0x0218a80c

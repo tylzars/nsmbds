@@ -12,6 +12,8 @@
 extern char SDK_OVERLAY_OV130_ID[];
 
 #pragma thumb on
+extern "C" u8 data_0203cfe4[16] = "Mario2d";
+
 s32 func_020236a4(void) {
     data_ov130_02139638 = 1;
     func_ov130_02122ef4();

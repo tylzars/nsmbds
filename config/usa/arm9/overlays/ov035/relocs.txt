@@ -333,7 +333,7 @@ from:0x02143c70 kind:load to:0x02143150 module:overlay(35)
 from:0x02143c74 kind:load to:0x0201ff68 module:main
 from:0x02143c78 kind:load to:0x0201ff70 module:main
 from:0x02143c7c kind:load to:0x021432ec module:overlay(35)
-from:0x02143c80 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02143c80 kind:load to:0x0209ad1c module:overlay(0)
 from:0x02143c84 kind:load to:0x020a039c module:overlay(0)
 from:0x02143c88 kind:load to:0x021437a0 module:overlay(35)
 from:0x02143c8c kind:load to:0x020a0274 module:overlay(0)

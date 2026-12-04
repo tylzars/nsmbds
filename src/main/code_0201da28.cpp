@@ -1,6 +1,11 @@
 #include "main/code_0201da28.h"
 #include "main/code_020119e8.h"
 
+extern "C" s32 data_0203c6c0 = 0x1e;
+extern "C" u8 data_0203c6c4[24] = {0,   0,   5,   1,   2,    3,    4,    6,    7,   8,    9, 0xa,
+                                   0xb, 0xc, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0xd, 0x10, 0, 0};
+extern "C" u8 data_0203c6bc[4] = {4, 2, 0, 0};
+
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
 

@@ -55,7 +55,7 @@ data_ov082_0217b8cc kind:data(any) addr:0x0217b8cc
 data_ov082_0217b8d8 kind:data(any) addr:0x0217b8d8
 data_ov082_0217b8e4 kind:data(any) addr:0x0217b8e4
 data_ov082_0217b8f0 kind:data(any) addr:0x0217b8f0
-data_ov082_0217b920 kind:data(any) addr:0x0217b920
+@6276 kind:data(any) addr:0x0217b920 local
 data_ov082_0217b928 kind:data(any) addr:0x0217b928 ambiguous
 data_ov082_0217b93c kind:data(word[67]) addr:0x0217b93c
 data_ov082_0217ba48 kind:data(any) addr:0x0217ba48

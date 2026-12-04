@@ -202,7 +202,7 @@ from:0x02148408 kind:load to:0x02146cc8 module:overlay(50)
 from:0x0214840c kind:load to:0x0201ff68 module:main
 from:0x02148410 kind:load to:0x0201ff70 module:main
 from:0x02148414 kind:load to:0x02146fc0 module:overlay(50)
-from:0x02148418 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02148418 kind:load to:0x0209ad1c module:overlay(0)
 from:0x0214841c kind:load to:0x020a039c module:overlay(0)
 from:0x02148420 kind:load to:0x020a0304 module:overlay(0)
 from:0x02148424 kind:load to:0x020a0274 module:overlay(0)

@@ -23,8 +23,6 @@ extern const s32 data_ov023_0213eb84[2];
 extern const Unk0216c014 data_ov023_0213eb8c;
 extern const Unk020a47a0 data_ov023_0213eb98;
 extern const Unk020a47a0 data_ov023_0213ebb4;
-extern UnkStruct_02039208 data_ov023_0213ee90;
-extern u32 data_ov023_0213ee80;
 
 class UnkStruct_0213ed58 : public UnkStruct_020986e0 {
 public:

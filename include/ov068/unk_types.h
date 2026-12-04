@@ -145,15 +145,11 @@ public:
     /* 7be */ u8 pad_7be[2];
 };
 
-extern Unk021792e4Fn data_ov068_021792a0;
-extern Unk021792e4Fn data_ov068_021792a8;
-extern Unk021792e4Fn data_ov068_021792b0;
 extern const s16 data_ov068_02178fd8[2];
 extern const s16 data_ov068_02178fe0[2];
 extern const s16 data_ov068_02178fe4[2];
 extern const s32 data_ov068_02178fe8[2];
 
-extern Unk021792e4Fn data_ov068_021792b8;
 extern const s32 data_ov068_0217902c[4];
 extern const s32 data_ov068_0217903c[4];
 extern const s32 data_ov068_0217904c[4];

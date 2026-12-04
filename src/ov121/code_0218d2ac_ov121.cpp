@@ -230,7 +230,7 @@ void UnkStruct_0218e0e4::func_ov121_0218daf4() {
         return;
     }
     if (v1 != 0) {
-        mUnk_dc.x = data_ov121_0218df68[v2];
+        mUnk_dc.x = data_ov121_0218df5c[3][v2];
     }
 }
 

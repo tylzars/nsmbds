@@ -36,7 +36,7 @@ extern struct {
 } data_020934d0[];
 extern s32 data_027e038c;
 extern s32 data_027e0390;
-extern u8 data_027e0834[];
+extern u8 data_027e0434[1024];
 
 extern void SND_SetPlayerVolume(s32 a, s32 b);
 extern void SND_StopSeq(s32 a);
@@ -800,7 +800,7 @@ void func_0205e878(s32 a) {
     }
     data_027e0390 = 0;
     OS_InitMessageQueue(&data_02093550, data_02093570, 8);
-    func_020651e4(&data_02093684, (void (*)(u32)) func_0205e130, 0, (u8 *) data_027e0834, 1024, a);
+    func_020651e4(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
     data_027e038c = 1;
     func_02064fcc(&data_02093684);
 }

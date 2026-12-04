@@ -224,7 +224,6 @@ extern UnkStruct_02136170D data_ov130_0213ad08;
 extern u8 data_ov130_021395e8;
 extern s32 data_ov130_021395f8;
 extern Unk02137f60D data_ov130_02137f60[];
-extern Unk02139614D data_ov130_02139614;
 extern s32 data_ov130_02137df4;
 extern s16 data_0208b5c4;
 extern s16 data_0208b5c0;

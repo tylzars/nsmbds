@@ -535,7 +535,7 @@ from:0x02134780 kind:load to:0x0212f9fc module:overlay(15)
 from:0x02134784 kind:load to:0x0201ff68 module:main
 from:0x02134788 kind:load to:0x0201ff70 module:main
 from:0x0213478c kind:load to:0x02130100 module:overlay(15)
-from:0x02134790 kind:load to:0x0209ad1c module:overlays(0,126)
+from:0x02134790 kind:load to:0x0209ad1c module:overlay(0)
 from:0x02134794 kind:load to:0x020a039c module:overlay(0)
 from:0x02134798 kind:load to:0x020a0304 module:overlay(0)
 from:0x0213479c kind:load to:0x020a0274 module:overlay(0)

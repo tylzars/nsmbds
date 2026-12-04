@@ -7,9 +7,6 @@
 #include "main/code_0201f2e0.h"
 #include "main/code_02007f70.h"
 
-
-
-
 struct Unk0201e744A {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -25,11 +22,6 @@ struct Unk0201eef8A {
     /* 09 */ u8 pad_09[3];
 };
 
-
-
-
-
-
 extern u32 data_02085aa4;
 extern s32 data_02085a7c;
 extern s32 data_02085a94;
@@ -38,13 +30,6 @@ extern u8 data_02085a14;
 extern u8 data_02085a18;
 extern u8 data_02085a60;
 extern s32 data_02088b70;
-extern u8 data_02026af8[];
-extern u8 data_02026bb4[];
-extern s32 data_0203c6dc[][4];
-extern s32 data_0203c6e0[][4];
-extern s32 data_0203c6e4[][4];
-extern s32 data_0203c6e8[][4];
-extern u8 data_0203c6bc[];
 extern u32 data_0203c960[];
 extern u8 data_0208b084;
 extern u8 data_0208b088[];
@@ -94,3 +79,7 @@ u32 func_0201f13c(u32 a);
 u32 func_0201f160(u32 a);
 Unk0201e1d4C *func_0201f220(u32 a);
 Unk0201e1d4C *func_0201f280(u32 a);
+
+extern const u8 data_02026bb4[188];
+extern const u8 data_02026af8[188];
+extern s32 data_0203c6dc[22][4];
