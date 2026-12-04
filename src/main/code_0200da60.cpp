@@ -19,6 +19,9 @@ extern char SDK_OVERLAY_OV128_ID[];
 extern char SDK_OVERLAY_OV129_ID[];
 }
 
+extern "C" u8 data_0203ab6c = 1;
+extern "C" u8 data_0203ab70 = 1;
+
 static inline BOOL func_0200e0f8_inline(void) {
     return (data_020887f8 != 0 && func_02046bb4() != 0) || (data_0208883c & 0x2000) != 0;
 }

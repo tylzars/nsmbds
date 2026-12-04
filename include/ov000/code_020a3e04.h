@@ -11,7 +11,6 @@
 #include "ov000/code_020a6568.h"
 #include "ov000/unk_types.h"
 
-extern u8 data_ov000_020c6f10[];
 extern UnkStruct_020a4820 *data_ov000_020caac4;
 extern UnkStruct_020a4820 *data_ov000_020caac8;
 extern BOOL (*data_ov000_020caacc[])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);

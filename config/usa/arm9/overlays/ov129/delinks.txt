@@ -310,6 +310,7 @@ src/ov129/code_020fe03c_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_020fe950_ov129.cpp:
     .text       start:0x020fe950 end:0x020ff104
+    .data       start:0x0211b20c end:0x0211b214
 
 // provisional: file name and boundaries
 src/ov129/code_020ff104_ov129.cpp:

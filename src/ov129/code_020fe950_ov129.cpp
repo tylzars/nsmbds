@@ -3,7 +3,7 @@
 
 
 void UnkStruct_020fc7e8::func_v19(s32 a) {
-    mUnk_c0 = data_ov129_0211b20c;
+    mUnk_c0 = &UnkStruct_020fc7e8::func_ov129_020fdbb4;
     mUnk_380.func_ov129_020c0b14();
     switch (data_02088804) {
         case 2:

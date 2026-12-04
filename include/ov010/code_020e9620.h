@@ -27,9 +27,6 @@ public:
     /* 00 */ UnkStruct_02126e40 *mUnk_00;
 };
 
-extern Unk02126d18FnA data_ov010_02126d00;
-extern Unk02126d18Fn data_ov010_02126d08;
-extern Unk02126d18FnA data_ov010_02126e24;
 extern Unk02126d18FnA data_ov010_02126f4c;
 
 BOOL func_ov010_020e9a54(void);

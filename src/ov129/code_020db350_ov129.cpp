@@ -28,7 +28,7 @@ s32 UnkStruct_020d917c::func_v20(s32 a) {
     if (func_02043750(a, 13, 16) != 0 || a == 12) {
         return 1;
     }
-    if (mUnk_97c == data_ov129_02119974) {
+    if (mUnk_97c == &UnkStruct_020d917c::func_ov129_020da80c) {
         if (func_ov129_020db4ec() != 0) {
             return 1;
         }

@@ -1230,7 +1230,6 @@ typedef void (UnkStruct_020ce2dc::*Unk020ce2dcGFn)();
 
 class UnkStruct_020d0f3c;
 typedef void (UnkStruct_020d0f3c::*Unk020d0f3cFn)();
-extern Unk020d0f3cFn data_ov128_020ff2b4;
 extern Unk020d0f3cFn data_ov128_020ff19c;
 extern Unk020d0f3cFn data_ov128_020ff1ac;
 extern Unk020d0f3cFn data_ov128_020ff1b4;

@@ -44,7 +44,7 @@ void UnkStruct_020e7a3c::func_v3(s32 a) {
 
 BOOL UnkStruct_020e73e0::func_ov010_020e787c() {
     mUnk_aa = 0;
-    func_ov010_020e7084(data_ov010_02126a9c);
-    func_ov010_020e6f78(data_ov010_02126a94);
+    func_ov010_020e7084(&UnkStruct_020e73e0::func_ov010_020e7864);
+    func_ov010_020e6f78(&UnkStruct_020e73e0::func_ov010_020e7630);
     return 1;
 }

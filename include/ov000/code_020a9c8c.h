@@ -42,7 +42,6 @@ extern const u8 data_ov000_020c25ac[20];
 extern const u8 data_ov000_020c25c0[20];
 extern const Unk020c28f4 data_ov000_020c28f4[19];
 extern const Unk020c2abc data_ov000_020c2abc[19];
-extern u8 data_ov000_020c7008[];
 extern u8 data_02039208[];
 extern u8 data_020391e8[];
 extern s32 data_02085a84;

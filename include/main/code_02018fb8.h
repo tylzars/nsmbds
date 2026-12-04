@@ -41,8 +41,8 @@ extern "C" {
 class UnkStruct_02019c18 : public UnkStruct_0201a524 {
 public:
     UnkStruct_02019c18();
-    virtual ~UnkStruct_02019c18();
     virtual s32 func_v2();
+    virtual ~UnkStruct_02019c18();
     void func_0201a020(s16 a);
     void func_0201a034(UnkStruct_0201a544 *a);
     void func_0201a0e4();

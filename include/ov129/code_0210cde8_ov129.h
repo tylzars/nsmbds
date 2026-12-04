@@ -147,8 +147,6 @@ extern Unk0210d5ccFn data_ov129_0211b808;
 extern Unk0210d5ccFn data_ov129_0211b810;
 extern Unk0210d5ccFn data_ov129_0211b818;
 extern Unk0210d5ccFn data_ov129_0211b820;
-extern Unk0210d5ccFn data_ov129_0211b828;
-extern Unk0210d5ccFn data_ov129_0211b830;
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 extern void *data_ov129_0212149c[];

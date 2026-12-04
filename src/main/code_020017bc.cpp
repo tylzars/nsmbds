@@ -2,6 +2,7 @@
 #include "main/code_02012638.h"
 #include "registers.h"
 #include "ov001/unk_types.h"
+#include "main/code_0200da60.h"
 
 BOOL func_02001834(Unk020017bc *a) {
     if (data_ov001_020cebc4 == 0) {

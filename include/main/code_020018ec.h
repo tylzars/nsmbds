@@ -47,8 +47,6 @@ extern u32 data_02085a88;
 extern u8 data_0208884c[];
 extern u8 data_0208ae54[];
 extern s32 data_0208ae58;
-extern void *data_0203978c[];
-extern u8 data_0203974c[];
 extern u8 data_020391e8[];
 
 extern "C" {
@@ -253,6 +251,9 @@ public:
     void func_02003b14();
     void func_02003b54();
     void func_02003ba0();
+    void func_02003bf8();
+    void func_02003cc8();
+    void func_02003d3c();
     void func_02003d74();
     void func_02003e20();
     void func_02003ed8();
@@ -270,7 +271,10 @@ public:
     /* 0x4a */ s16 mUnk_4a;
     /* 0x4c */ s16 mUnk_4c;
     /* 0x4e */ s16 mUnk_4e;
-    /* 0x50 */ u8 pad_50[8];
+    /* 0x50 */ s16 mUnk_50;
+    /* 0x52 */ s16 mUnk_52;
+    /* 0x54 */ s16 mUnk_54;
+    /* 0x56 */ s16 mUnk_56;
     /* 0x58 */ s32 mUnk_58;
     /* 0x5c */ s32 mUnk_5c;
     /* 0x60 */ s32 mUnk_60;

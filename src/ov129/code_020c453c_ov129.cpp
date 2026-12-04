@@ -1,7 +1,7 @@
 #include "ov129/code_020c453c_ov129.h"
 
 void UnkStruct_020c3ab0::func_ov129_020c4764() {
-    mUnk_00 = data_ov129_021189c4;
+    mUnk_00 = &UnkStruct_020c3ab0::func_ov129_020c453c;
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c453c() {

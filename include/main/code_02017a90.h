@@ -16,9 +16,6 @@ public:
     /* 24 */ u16 mUnk_24[2];
 };
 
-extern Unk02017768Fn data_0203c2cc;
-extern Unk02017768Fn data_0203c2b4;
-extern Unk02017768Fn data_0203c2bc;
 extern const Unk020148b4C data_0202668c[1];
 extern const Unk020148b4C data_020266c8[4];
 extern const Unk020148b4C data_020266f8[5];

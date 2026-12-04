@@ -3,9 +3,6 @@
 
 extern "C" const u16 data_ov054_0216c39c[4] = {0x1000, 0x800, 0xaaa, 0};
 extern "C" const u32 data_ov054_0216c3a4[4] = {0x8000, 0x10000, 0x20000, 0x40000};
-const Unk0217199cC data_ov054_0216c3b4[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0x1084, 0x6ee, 0xf632, 0x1000, 4, 0},
-                                             {1236, 2520, 0x1f00, 0x9a9, 0x1a00, 0x13b1, 0x26a, 0xfd8a, 0xc00, 6, 1},
-                                             {1024, 1927, 0x1900, 0x800, 0x1900, 0xf0f, 0x280, 0xfcb5, 0x1000, 4, 2}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -118,7 +115,7 @@ void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 
     Unk0217199cA *v1 = &mUnk_000[0];
     Unk0217199cB *v9 = &mUnk_8c0;
     do {
-        BOOL v10 = v1->mUnk_100 == data_ov054_021703e4;
+        BOOL v10 = v1->mUnk_100 == &Unk0217199cA::func_ov054_02166868;
         if (v10 == 0) {
             UnkStruct_02039208 v2(v1->mUnk_108, b->y, b->z);
             func_ov000_020a04c0(&v2, 0, 1);
@@ -239,13 +236,17 @@ void Unk0217199cA::func_ov054_02166794() {
 
 void Unk0217199cA::func_ov054_021667c8(u8 b) {
     mUnk_110 = data_ov054_0216c39c[b];
-    mUnk_100 = data_ov054_021703dc;
+    mUnk_100 = &Unk0217199cA::func_ov054_02166868;
 }
+
+const Unk0217199cC data_ov054_0216c3b4[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0x1084, 0x6ee, 0xf632, 0x1000, 4, 0},
+                                             {1236, 2520, 0x1f00, 0x9a9, 0x1a00, 0x13b1, 0x26a, 0xfd8a, 0xc00, 6, 1},
+                                             {1024, 1927, 0x1900, 0x800, 0x1900, 0xf0f, 0x280, 0xfcb5, 0x1000, 4, 2}};
 
 void Unk0217199cA::func_ov054_021667fc() {
     mUnk_114 -= 1;
     if (mUnk_114 == 0) {
-        mUnk_100 = data_ov054_021703ec;
+        mUnk_100 = &Unk0217199cA::func_ov054_02166868;
         return;
     }
     mUnk_10c -= mUnk_10c >> 3;

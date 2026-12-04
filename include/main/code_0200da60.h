@@ -44,10 +44,6 @@ extern void (*data_0208fb00)(s32 a);
 extern u8 data_020887f8;
 extern u16 data_0208883c;
 extern s32 data_02085a84;
-extern u8 data_020887e0;
-extern UnkStruct_0200e514 *data_020887e4;
-extern u8 data_0203ab70;
-extern u8 data_0203ab6c;
 extern u8 data_02087630;
 extern u32 data_0208885c;
 extern u8 data_02088a48;
@@ -81,3 +77,6 @@ void func_0200e61c(void);
 BOOL func_0200e660(s32 a);
 s32 func_0200e6a4(void);
 u32 func_0200e6f4(void);
+
+extern u8 data_0203ab70;
+extern u8 data_0203ab6c;

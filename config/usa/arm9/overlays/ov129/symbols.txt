@@ -2266,9 +2266,9 @@ data_ov129_021189b4 kind:data(any) addr:0x021189b4
 data_ov129_021189b8 kind:data(any) addr:0x021189b8
 data_ov129_021189bc kind:data(any) addr:0x021189bc
 data_ov129_021189c0 kind:data(word) addr:0x021189c0
-data_ov129_021189c4 kind:data(any) addr:0x021189c4
+data_ov129_021189c4 kind:data(word[2]) addr:0x021189c4
 data_ov129_021189cc kind:data(any) addr:0x021189cc
-data_ov129_021189d4 kind:data(any) addr:0x021189d4
+data_ov129_021189d4 kind:data(word[2]) addr:0x021189d4
 data_ov129_021189dc kind:data(any) addr:0x021189dc
 data_ov129_021189fc kind:data(any) addr:0x021189fc
 data_ov129_02118dfc kind:data(any) addr:0x02118dfc
@@ -2462,7 +2462,7 @@ data_ov129_0211995c kind:data(any) addr:0x0211995c
 data_ov129_02119964 kind:data(any) addr:0x02119964
 data_ov129_02119968 kind:data(any) addr:0x02119968
 data_ov129_0211996c kind:data(any) addr:0x0211996c
-data_ov129_02119974 kind:data(any) addr:0x02119974
+data_ov129_02119974 kind:data(word[2]) addr:0x02119974
 data_ov129_0211997c kind:data(any) addr:0x0211997c
 data_ov129_02119984 kind:data(any) addr:0x02119984
 data_ov129_0211998c kind:data(any) addr:0x0211998c
@@ -2817,7 +2817,7 @@ data_ov129_0211b1ec kind:data(any) addr:0x0211b1ec
 data_ov129_0211b1f4 kind:data(any) addr:0x0211b1f4
 data_ov129_0211b1fc kind:data(any) addr:0x0211b1fc
 data_ov129_0211b204 kind:data(any) addr:0x0211b204
-data_ov129_0211b20c kind:data(any) addr:0x0211b20c
+@4557 kind:data(word[2]) addr:0x0211b20c local
 data_ov129_0211b214 kind:data(any) addr:0x0211b214
 data_ov129_0211b21c kind:data(any) addr:0x0211b21c
 data_ov129_0211b224 kind:data(any) addr:0x0211b224
@@ -2924,8 +2924,8 @@ data_ov129_0211b808 kind:data(any) addr:0x0211b808
 data_ov129_0211b810 kind:data(any) addr:0x0211b810
 data_ov129_0211b818 kind:data(any) addr:0x0211b818
 data_ov129_0211b820 kind:data(any) addr:0x0211b820
-data_ov129_0211b828 kind:data(any) addr:0x0211b828
-data_ov129_0211b830 kind:data(any) addr:0x0211b830
+data_ov129_0211b828 kind:data(word[2]) addr:0x0211b828
+data_ov129_0211b830 kind:data(word[2]) addr:0x0211b830
 data_ov129_0211b838 kind:data(any) addr:0x0211b838
 data_ov129_0211b854 kind:data(any) addr:0x0211b854
 data_ov129_0211b8d4 kind:data(any) addr:0x0211b8d4

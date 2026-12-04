@@ -40,24 +40,15 @@ UnkStruct_020a6c28 data_ov010_0212989c[16];
 UnkStruct_0201d9b8 data_ov010_0212955c[16];
 UnkStruct_020a4820 data_ov010_021294ac;
 extern "C" const s16 data_ov010_02121878[2] = {0x4000, -16384};
-extern "C" const s32 data_ov010_0212188c[2] = {0xb00, 0xe00};
-extern "C" const s32 data_ov010_0212187c[2] = {0xb00, 0x500};
 extern "C" const s32 data_ov010_02121894[2] = {0x3a00, -14848};
 extern "C" const s32 data_ov010_02121884[2] = {0x1d00, -7424};
-extern "C" const Unk0216c014 data_ov010_021218a8 = {0, 0, 0x8000};
+extern "C" const s32 data_ov010_0212187c[2] = {0xb00, 0x500};
+extern "C" const s32 data_ov010_0212188c[2] = {0xb00, 0xe00};
 extern "C" const Unk0216c014 data_ov010_021218b4 = {0, 0x4000, 0x4000};
 extern "C" const Unk0216c014 data_ov010_0212189c = {0, 0, 0};
+extern "C" const Unk0216c014 data_ov010_021218a8 = {0, 0, 0x8000};
 extern "C" const Unk0200ace4 data_ov010_021218c0 = {0, 0, 0x8000, 0x8000};
 extern "C" const Unk020a47a0 data_ov010_021218ec = {0, 0, 0x3000, 0x3000, 7, 1, 0x373, 0, 0, func_ov010_020e3198};
-extern "C" const Unk020a47a0 data_ov010_021218d0 = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
-extern "C" const s32 data_ov010_02121908[5][2] = {
-    {0x3a00, 0x3a00}, {0x3800, 0x3a00}, {0x3800, 0x3a00}, {0x3300, 0x3a00}, {0x3100, 0x3a00}};
-extern "C" const s32 data_ov010_02121958[5][2] = {
-    {0x2a00, 0x2a00}, {0x2800, 0x2a00}, {0x2800, 0x2a00}, {0x2300, 0x2a00}, {0x2100, 0x2a00}};
-extern "C" const s32 data_ov010_02121980[5][2] = {
-    {0x3000, 0x3000}, {0x4c00, 0x2000}, {0x4c00, 0x2000}, {0x6800, 0x1000}, {0x9400, 0x800}};
-extern "C" const s32 data_ov010_02121930[5][2] = {
-    {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
 void func_ov010_020e4138(void) {
     func_0207ff4c(data_ov010_0212989c, 16, 0xb8, (void (*)(void *)) func_ov000_020ab110);
@@ -367,7 +358,7 @@ void UnkStruct_020e3c0c::func_ov010_020e34b4() {
     mUnk_2c.z = 0;
     mUnk_70 = -0x700;
     mUnk_74 = -0x4000;
-    func_ov010_020e3908(data_ov010_0212676c, 0);
+    func_ov010_020e3908((Unk020e3c0cFn) &UnkStruct_020e3c0c::func_ov010_020e3568, 0);
 }
 
 void UnkStruct_020e3c0c::func_ov010_020e3488() {
@@ -489,7 +480,7 @@ void UnkStruct_020e3c0c::func_ov010_020e2fd8() {
     mUnk_2c.z = 0;
     mUnk_70 = 0;
     mUnk_74 = 0;
-    func_ov010_020e3908(data_ov010_02126774, 0);
+    func_ov010_020e3908((Unk020e3c0cFn) &UnkStruct_020e3c0c::func_ov010_020e2e1c, 0);
 }
 
 BOOL UnkStruct_020e3c0c::func_ov010_020e2e1c() {
@@ -542,8 +533,18 @@ void UnkStruct_020e3c0c::func_ov010_020e2d4c() {
     mUnk_2c.z = 0;
     mUnk_70 = -0x700;
     mUnk_74 = -0x4000;
-    func_ov010_020e3908(data_ov010_0212677c, 0);
+    func_ov010_020e3908((Unk020e3c0cFn) &UnkStruct_020e3c0c::func_ov010_020e2a3c, 0);
 }
+
+extern "C" const Unk020a47a0 data_ov010_021218d0 = {0, 0, 0x3000, 0x3000, 4, 0, 3, 0, 0, NULL};
+extern "C" const s32 data_ov010_02121908[5][2] = {
+    {0x3a00, 0x3a00}, {0x3800, 0x3a00}, {0x3800, 0x3a00}, {0x3300, 0x3a00}, {0x3100, 0x3a00}};
+extern "C" const s32 data_ov010_02121958[5][2] = {
+    {0x2a00, 0x2a00}, {0x2800, 0x2a00}, {0x2800, 0x2a00}, {0x2300, 0x2a00}, {0x2100, 0x2a00}};
+extern "C" const s32 data_ov010_02121980[5][2] = {
+    {0x3000, 0x3000}, {0x4c00, 0x2000}, {0x4c00, 0x2000}, {0x6800, 0x1000}, {0x9400, 0x800}};
+extern "C" const s32 data_ov010_02121930[5][2] = {
+    {0x4000, 0x4000}, {0x5c00, 0x3000}, {0x5c00, 0x3000}, {0x7800, 0x2000}, {0xa400, 0x1000}};
 
 BOOL UnkStruct_020e3c0c::func_ov010_020e2a3c() {
     if (mUnk_83 == 0) {

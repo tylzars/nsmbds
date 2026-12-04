@@ -60,8 +60,5 @@ public:
     /* 345 */ u8 mUnk_345;
 };
 
-extern Unk020c3ab0Fn data_ov129_021189cc;
-extern Unk020c3ab0Fn data_ov129_021189d4;
-extern Unk020c3ab0Fn data_ov129_021189c4;
 extern UnkStruct_020c3ab0 *data_ov129_02121bf0[];
 

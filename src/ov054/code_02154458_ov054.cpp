@@ -3,17 +3,15 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 
+extern "C" const u8 data_ov054_0216bfc4[4] = {1, 2, 4, 0};
+extern "C" const Unk020a47a0 data_ov054_0216bfe4 = {0, -4096, 0xc000, 0xd000, 6, 0, 0x93, 0x400, 0x8000, NULL};
+extern "C" const Unk020a47a0 data_ov054_0216bfc8 = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
 Unk0204c9a4W data_ov054_0216d01c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02154e94, 0x43, 0x9f},
                                     func_ov054_02154e60};
-
-extern "C" const u8 data_ov054_0216bfc4[4] = {1, 2, 4, 0};
-extern "C" const Unk020a47a0 data_ov054_0216bfc8 = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
-extern "C" const Unk020a47a0 data_ov054_0216bfe4 = {0, -4096, 0xc000, 0xd000, 6, 0, 0x93, 0x400, 0x8000, NULL};
-
-inline UnkStruct_02039208::UnkStruct_02039208() {}
-
 Unk0216d030Fn data_ov054_02171740 = &UnkStruct_0216d030::func_ov054_02154b44;
 Unk0216d030Fn data_ov054_02171748 = &UnkStruct_0216d030::func_ov054_02154918;
+
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0216d030::~UnkStruct_0216d030() {}
 

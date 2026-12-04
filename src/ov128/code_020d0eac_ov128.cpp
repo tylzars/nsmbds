@@ -113,7 +113,7 @@ void UnkStruct_020d0f3c::func_ov128_020d1844() {
                 g.mUnk_08 += b.mUnk_08;
                 s32 h = e != 0 ? 4096 : func_01ffc968((data_02080304[((u16) d >> 4) * 2] >> 2) + 3072);
                 func_ov130_0212632c(1, data_ov127_020b3f14[e], g.mUnk_04 >> 12, g.mUnk_08 >> 12, -1, -1, h, (u16) c);
-            } else if (mUnk_00 == data_ov128_020ff2b4) {
+            } else if (mUnk_00 == &UnkStruct_020d0f3c::func_ov128_020d1f54) {
                 if (mUnk_a4 > 26 && mUnk_a4 < 48) {
                     UnkStruct_020391e8 g(0, -81920);
                     s32 m = 0;

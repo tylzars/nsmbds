@@ -21,7 +21,7 @@ void UnkStruct_0210d5cc::func_v19(s32 a) {
     }
     mUnk_147c = 0;
     mUnk_1490 = 0;
-    mUnk_152c = data_ov129_0211b828;
+    mUnk_152c = &UnkStruct_0210d5cc::func_ov129_0210e790;
     mUnk_1484 = 0;
     mUnk_1488 = 10;
     mUnk_148c = 0;

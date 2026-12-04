@@ -261,7 +261,7 @@ public:
     /* 17f */ u8 mUnk_17f;
     /* 180 */ u8 mUnk_180;
     /* 181 */ u8 pad_181[0x3];
-    /* 184 */ UnkStruct_02003bf8 mUnk_184;
+    /* 184 */ UnkStruct_02003878 mUnk_184;
     /* 204 */ UnkStruct_02010b34 mUnk_204;
     /* 21c */ u8 mUnk_21c;
     /* 21d */ u8 mUnk_21d;

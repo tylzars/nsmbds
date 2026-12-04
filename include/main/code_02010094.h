@@ -13,7 +13,6 @@
 #include "code_02046080.h"
 #include "code_01ffa9a0.h"
 
-
 struct Unk020106d4 {
     /* 00 */ u64 mUnk_00;
     /* 08 */ void (*mUnk_08)(s32);
@@ -84,11 +83,7 @@ extern u8 data_020887f4;
 extern u8 data_020887f8;
 extern u8 data_020888e8[];
 extern u8 data_020888fe[];
-extern Unk0200bed4A data_0203abb0;
 extern s8 data_0203bcd4;
-extern Unk02010aa8 data_0203ac68;
-extern Unk02010aa8 data_0203aca4;
-extern Unk02010aa8 data_0203ace0;
 extern u8 data_0203ae88[];
 extern u8 data_0203ae98[];
 
@@ -153,3 +148,16 @@ void func_020123d8(void);
 void func_02010094(void);
 void func_0201031c(void);
 void func_02010444(u32 a);
+
+extern char data_0203abb8[28];
+extern char data_0203abd4[28];
+extern u16 data_0203abf0[16];
+extern u16 data_0203ac10[22];
+extern u16 data_0203ac3c[22];
+extern Unk02010aa8 data_0203ac68;
+extern Unk02010aa8 data_0203aca4;
+extern Unk0200bed4A data_0203abb0;
+extern Unk02010aa8 data_0203ace0;
+extern u16 data_0203ad1c[40];
+extern u16 data_0203ad6c[62];
+extern u16 data_0203ade8[66];

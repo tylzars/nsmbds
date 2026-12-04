@@ -13,10 +13,10 @@ static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-extern "C" const s32 data_ov010_02121df4[2] = {0x1400, -0x1400};
-extern "C" const Unk0200ace4 data_ov010_02121dfc = {0, 0x10000, 0x10000, 0x10000};
 extern "C" const Unk020a47a0 data_ov010_02121e0c = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
 extern "C" const Unk020a47a0 data_ov010_02121e28 = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
+extern "C" const Unk0200ace4 data_ov010_02121dfc = {0, 0x10000, 0x10000, 0x10000};
+extern "C" const s32 data_ov010_02121df4[2] = {0x1400, -0x1400};
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
@@ -55,8 +55,8 @@ void UnkStruct_020e82cc::func_v3(s32 a) {
 
 BOOL UnkStruct_020e73e0::func_ov010_020e812c() {
     mUnk_aa = 2;
-    func_ov010_020e7084(data_ov010_02126aec);
-    func_ov010_020e6f78(data_ov010_02126ae4);
+    func_ov010_020e7084(&UnkStruct_020e73e0::func_ov010_020e8100);
+    func_ov010_020e6f78(&UnkStruct_020e73e0::func_ov010_020e800c);
     return 1;
 }
 

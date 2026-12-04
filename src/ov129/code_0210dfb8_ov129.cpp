@@ -108,7 +108,7 @@ void UnkStruct_0210d5cc::func_ov129_0210dfb8() {
             m++;
         }
         if (m >= data_02088804 - 1) {
-            mUnk_152c = data_ov129_0211b830;
+            mUnk_152c = &UnkStruct_0210d5cc::func_ov129_0210df6c;
         }
     }
     s32 n = 0;

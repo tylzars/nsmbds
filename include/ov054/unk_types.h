@@ -93,7 +93,6 @@ typedef struct Unk0217199c {
 } Unk0217199c;
 extern Unk0217199c data_ov054_0217199c;
 extern const Unk0217199cC data_ov054_0216c3b4[3];
-extern Unk0217199cFn data_ov054_021703e4;
 extern s32 data_ov000_020cacf0;
 
 class UnkStruct_0215d25c;
@@ -1099,8 +1098,6 @@ extern Unk021706acFn data_ov054_02172624;
 extern Unk020ab18cA data_ov054_02170544;
 extern Unk020ab18cA data_ov054_02170688;
 extern Unk0217199cFn data_ov054_021703d4;
-extern Unk0217199cFn data_ov054_021703dc;
-extern Unk0217199cFn data_ov054_021703ec;
 
 typedef struct Unk0216e294 {
     /* 00 */ u32 mUnk_00;

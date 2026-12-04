@@ -159,7 +159,6 @@ public:
     /* 37c8 */ u8 mUnk_37c8[4];
 };
 
-extern Unk020fc7e8Fn data_ov129_0211b20c;
 extern Unk020fc7e8Fn data_ov129_0211b1b4;
 extern Unk020fc7e8Fn data_ov129_0211b1c4;
 extern Unk020fc7e8Fn data_ov129_0211b1cc;

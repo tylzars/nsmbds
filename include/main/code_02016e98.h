@@ -85,7 +85,6 @@ extern UnkStruct_02017768 *data_0208adbc;
 extern u32 data_0202665c[];
 extern const Unk02026684 data_02026684;
 extern const Unk020148b4C data_02026734[12];
-extern Unk02017768Fn data_0203c2c4;
 
 extern s32 data_0208b668;
 extern s32 (*data_02039824)(void);

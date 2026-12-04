@@ -1,5 +1,392 @@
+#include "main/code_02018fb8.h"
+#include "main/code_0200a234.h"
 #include "main/code_02018b1c.h"
 #include "ov052/code_021535a0.h"
+
+UnkStruct_02019c18::~UnkStruct_02019c18() {}
+
+UnkStruct_02019bc8::UnkStruct_02019bc8() {
+}
+
+UnkStruct_02019bc8::~UnkStruct_02019bc8() {
+}
+
+void func_02019b78(void) {
+}
+
+void func_02019b6c(void) {
+    func_02059dc0();
+}
+
+NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
+    NNSG3dResMdlSet *s;
+    NNSG3dResDictEntryHeader *e;
+    NNSG3dResMdl *m;
+    if (a == 0) {
+        return 0;
+    }
+    s = NNS_G3dGetMdlSet(a);
+    e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
+    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) (e->mData + e->mSizeUnit * b));
+    *c = NNS_G3dGetTex(a);
+    return m;
+}
+
+BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c) {
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
+    u32 *p = (u32 *) (e->mData + e->mSizeUnit * b);
+    u32 v;
+    if (p != 0) {
+        v = *p;
+        *c = v +
+             (((v & 0x1c000000) != 0x14000000) ? (a->mTexInfo.mVramKey & 0xffff) : (a->mTex4x4Info.mVramKey & 0xffff));
+        return 1;
+    }
+    return 0;
+}
+
+BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c) {
+    NNSG3dResDict *d = OFFSET_PTR(NNSG3dResDict, a, a->mPlttInfo.mOfsDict);
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
+    u16 *p = (u16 *) (e->mData + e->mSizeUnit * b);
+    u32 x;
+    u32 k;
+    if (p != 0) {
+        x = p[0];
+        k = a->mPlttInfo.mVramKey & 0xffff;
+        if ((p[1] & 1) == 0) {
+            k >>= 1;
+            x = (x << 15) >> 16;
+        }
+        *c = x + k;
+        return 1;
+    }
+    return 0;
+}
+
+UnkStruct_02019948::UnkStruct_02019948() {
+    mUnk_58 = 0;
+    mUnk_5c = 0;
+}
+
+UnkStruct_02019948::~UnkStruct_02019948() {
+}
+
+BOOL UnkStruct_02019948::func_02019948(NNSG3dResFileHeader *a, u32 b, s32 c) {
+    mUnk_58 = func_02019b7c(a, b, &mUnk_5c);
+    if (mUnk_58 == 0) {
+        return 0;
+    }
+    func_02057dc4(&mUnk_04, mUnk_58);
+    mUnk_04.mPtrUser = 0;
+    func_02059f10(mUnk_58, c);
+    func_0205a2d8(mUnk_58, 0, 0x80);
+    func_0205a2d8(mUnk_58, 0, 0x400);
+    return 1;
+}
+
+void UnkStruct_02019948::func_v2() {
+}
+
+void UnkStruct_02019948::func_02019934() {
+    func_01ff8e44((struct Unk01ff8e44 *) &mUnk_04);
+}
+
+void UnkStruct_02019948::func_02019928() {
+    ((void (*)(UnkStruct_02019948 *)) func_02058148)(this);
+}
+
+void UnkStruct_02019948::func_v3(Vec3 *a) {
+    MI_Copy36B(&mUnk_60, &data_027e0184);
+    data_027e00c8.mFlag &= ~0xa4;
+    func_02058120(&mUnk_60.mRows[3]);
+    if (a != 0) {
+        func_020580f8(a);
+    }
+    func_02019928();
+    func_02019934();
+}
+
+void UnkStruct_02019948::func_v4(MtxFx43 *a, Vec3 *b) {
+    MI_Copy36B(a, &data_027e0184);
+    data_027e00c8.mFlag &= ~0xa4;
+    func_02058120(&a->mRows[3]);
+    if (b != 0) {
+        func_020580f8(b);
+    }
+    func_02019928();
+    func_02019934();
+}
+
+void UnkStruct_02019948::func_v5() {
+    func_02019934();
+}
+
+void UnkStruct_02019948::func_02019838(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d) {
+    NNS_G3dRenderObjSetCallBack(&mUnk_04, a, b, c, d);
+}
+
+NNSG3dResMatData *UnkStruct_02019948::func_0201980c(u32 a) {
+    NNSG3dResMat *m = OFFSET_PTR(NNSG3dResMat, mUnk_58, mUnk_58->mOfsMat);
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);
+    return OFFSET_PTR(NNSG3dResMatData, m, *(u32 *) (e->mData + e->mSizeUnit * a));
+}
+
+NNSG3dResMat *UnkStruct_02019948::func_020197fc() {
+    return OFFSET_PTR(NNSG3dResMat, mUnk_58, mUnk_58->mOfsMat);
+}
+
+s32 UnkStruct_02019948::func_020197e0(u8 *a) {
+    return func_0205a390((struct Unk0205a390 *) &func_020197fc()->mDict, (struct Unk0205a390K *) a);
+}
+
+NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
+    return &mUnk_58->mNodeInfo;
+}
+
+s32 UnkStruct_02019948::func_020197bc(u8 *a) {
+    return func_0205a390((struct Unk0205a390 *) func_020197d4(), (struct Unk0205a390K *) a);
+}
+
+BOOL func_02019740(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, a, a->mOfsEntry);
+    s32 v = (*(u16 *) OFFSET_PTR(u8, a, *(u32 *) (e->mData + e->mSizeUnit * b)) & 0xf800) >> 11;
+    s32 w;
+    if (v == 31) {
+        return 0;
+    }
+    w = v;
+    func_01ff8f20(0x14, &w, 1);
+    func_02059df0(c, 0);
+    MTX_Concat43(c, func_02057ff0(), c);
+    return 1;
+}
+
+BOOL UnkStruct_02019948::func_0201972c(s32 a, MtxFx43 *b) {
+    return func_02019740(&mUnk_58->mNodeInfo, a, b);
+}
+
+BOOL UnkStruct_02019948::func_020196dc(s32 a, UnkStruct_02039208 *b) {
+    MtxFx43 m;
+    if (func_02019740(&mUnk_58->mNodeInfo, a, &m) == 0) {
+        return 0;
+    }
+    s32 z = m.mRows[3].z;
+    s32 y = m.mRows[3].y;
+    s32 x = m.mRows[3].x;
+    b->x = x;
+    b->y = y;
+    b->z = z;
+    return 1;
+}
+
+BOOL UnkStruct_02019948::func_0201967c(s32 a) {
+    NNSG3dResDict *d = &mUnk_58->mNodeInfo;
+    NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, d, d->mOfsEntry);
+    s32 v = (*(u16 *) OFFSET_PTR(u8, d, *(u32 *) (e->mData + e->mSizeUnit * a)) & 0xf800) >> 11;
+    s32 w;
+    if (v == 31) {
+        return 0;
+    }
+    w = v;
+    func_01ff8f20(0x14, &w, 1);
+    return 1;
+}
+
+UnkStruct_020194e0::UnkStruct_020194e0() {
+    mUnk_a0 = 0;
+    mUnk_a4 = 0;
+    mUnk_90.mUnk_04 = 0;
+    mUnk_90.mUnk_08 = 0x1000;
+}
+
+UnkStruct_020194e0::~UnkStruct_020194e0() {
+}
+
+BOOL UnkStruct_020194e0::func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e) {
+    Unk02018e74A *r;
+    if (func_02019948(a, c, e) == 0) {
+        return 0;
+    }
+    mUnk_9c = b;
+    if (mUnk_9c == 0) {
+        return 0;
+    }
+    r = (Unk02018e74A *) func_0205a70c((struct Unk0205a70c *) mUnk_9c, d);
+    if (r == 0) {
+        return 0;
+    }
+    mUnk_a0 = func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(r, mUnk_58));
+    if (mUnk_a0 == 0) {
+        return 0;
+    }
+    mUnk_a4 = d;
+    func_02057e20((NNSG3dAnmObj *) mUnk_a0, r, mUnk_58, 0);
+    mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
+    func_02057c7c(&mUnk_04, (NNSG3dAnmObj *) mUnk_a0);
+    return 1;
+}
+
+void UnkStruct_020194e0::func_v3(Vec3 *a) {
+    *(u32 *) mUnk_a0 = mUnk_90.mUnk_04;
+    UnkStruct_02019948::func_v3(a);
+}
+
+void UnkStruct_020194e0::func_v4(MtxFx43 *a, Vec3 *b) {
+    *(u32 *) mUnk_a0 = mUnk_90.mUnk_04;
+    UnkStruct_02019948::func_v4(a, b);
+}
+
+void UnkStruct_020194e0::func_v5() {
+    *(u32 *) mUnk_a0 = mUnk_90.mUnk_04;
+    UnkStruct_02019948::func_v5();
+}
+
+void UnkStruct_020194e0::func_02019440(s32 a, s32 b, s32 c, u16 d) {
+    Unk02018e74A *r;
+    if (mUnk_a4 == a) {
+        mUnk_90.func_0201fe74(b);
+        mUnk_90.mUnk_08 = c;
+        return;
+    }
+    func_02057ba8(&mUnk_04, (NNSG3dAnmObj *) mUnk_a0);
+    mUnk_a4 = a;
+    r = (Unk02018e74A *) func_0205a70c((struct Unk0205a70c *) mUnk_9c, a);
+    func_02057e20((NNSG3dAnmObj *) mUnk_a0, r, mUnk_58, 0);
+    mUnk_90.func_0201fe9c(r->mUnk_04, b, c, d);
+    func_02057c7c(&mUnk_04, (NNSG3dAnmObj *) mUnk_a0);
+}
+
+UnkStruct_02018fb8::UnkStruct_02018fb8() {
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        mUnk_a0[i].mUnk_00 = 0;
+        mUnk_a0[i].mUnk_04 = 0;
+    }
+    mUnk_b0 = 0;
+    mUnk_b4 = 0;
+    mUnk_c0 = 0;
+    mUnk_c1 = 0;
+    mUnk_90.mUnk_04 = 0;
+    mUnk_90.mUnk_08 = 0x1000;
+    mUnk_b8 = 0x1000;
+}
+
+UnkStruct_02018fb8::~UnkStruct_02018fb8() {
+}
+
+BOOL UnkStruct_02018fb8::func_020192a8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e) {
+    s32 i;
+    Unk02018e74A *r;
+    u32 n;
+    if (func_02019948(a, c, e) == 0) {
+        return 0;
+    }
+    mUnk_9c = b;
+    if (mUnk_9c == 0) {
+        return 0;
+    }
+    r = (Unk02018e74A *) func_0205a70c((struct Unk0205a70c *) mUnk_9c, d);
+    if (r == 0) {
+        return 0;
+    }
+    n = NNS_G3dAnmObjCalcSizeRequired(r, mUnk_58);
+    for (i = 0; i < 2; i++) {
+        mUnk_a0[i].mUnk_00 = (Unk02018fb8A *) func_0204c0c4(n);
+        if (mUnk_a0[i].mUnk_00 == 0) {
+            return 0;
+        }
+        func_02057e20((NNSG3dAnmObj *) mUnk_a0[i].mUnk_00, r, mUnk_58, 0);
+    }
+    mUnk_b0 = d;
+    mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
+    func_02019288(&mUnk_a0[mUnk_c0]);
+    return 1;
+}
+
+void UnkStruct_02018fb8::func_02019288(Unk02018fb8B *a) {
+    func_02057c7c(&mUnk_04, (NNSG3dAnmObj *) a->mUnk_00);
+    a->mUnk_04 = 1;
+}
+
+void UnkStruct_02018fb8::func_0201925c(Unk02018fb8B *a) {
+    if (a->mUnk_04 == 0) {
+        return;
+    }
+    func_02057ba8(&mUnk_04, (NNSG3dAnmObj *) a->mUnk_00);
+    a->mUnk_04 = 0;
+}
+
+void UnkStruct_02018fb8::func_v3(Vec3 *a) {
+    Unk02018fb8A *p = mUnk_a0[mUnk_c0].mUnk_00;
+    Unk02018fb8A *q = mUnk_a0[mUnk_c1].mUnk_00;
+    p->mUnk_00 = mUnk_90.mUnk_04;
+    p->mUnk_04 = mUnk_b8;
+    q->mUnk_04 = 0x1000 - mUnk_b8;
+    UnkStruct_02019948::func_v3(a);
+}
+
+void UnkStruct_02018fb8::func_v4(MtxFx43 *a, Vec3 *b) {
+    Unk02018fb8A *p = mUnk_a0[mUnk_c0].mUnk_00;
+    Unk02018fb8A *q = mUnk_a0[mUnk_c1].mUnk_00;
+    p->mUnk_00 = mUnk_90.mUnk_04;
+    p->mUnk_04 = mUnk_b8;
+    q->mUnk_04 = 0x1000 - mUnk_b8;
+    UnkStruct_02019948::func_v4(a, b);
+}
+
+void UnkStruct_02018fb8::func_v5() {
+    Unk02018fb8A *p = mUnk_a0[mUnk_c0].mUnk_00;
+    Unk02018fb8A *q = mUnk_a0[mUnk_c1].mUnk_00;
+    p->mUnk_00 = mUnk_90.mUnk_04;
+    p->mUnk_04 = mUnk_b8;
+    q->mUnk_04 = 0x1000 - mUnk_b8;
+    UnkStruct_02019948::func_v5();
+}
+
+void UnkStruct_02018fb8::func_02019138() {
+    mUnk_90.func_0201feb8();
+    if (mUnk_b8 >= 0x1000) {
+        return;
+    }
+    mUnk_b8 += mUnk_bc;
+    if (mUnk_b8 < 0x1000) {
+        return;
+    }
+    mUnk_b8 = 0x1000;
+    func_0201925c(&mUnk_a0[mUnk_c1]);
+}
+
+void UnkStruct_02018fb8::func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e) {
+    Unk02018e74A *r;
+    if (mUnk_b0 == a) {
+        mUnk_90.func_0201fe74(c);
+        mUnk_90.mUnk_08 = d;
+        return;
+    }
+    if (mUnk_b4 == a && mUnk_b8 != 0x1000) {
+        mUnk_b8 = mUnk_a0[mUnk_c1].mUnk_00->mUnk_04;
+    } else {
+        mUnk_b8 = 0;
+    }
+    mUnk_b4 = mUnk_b0;
+    mUnk_b0 = a;
+    mUnk_c1 = mUnk_c0;
+    mUnk_c0 = (mUnk_c0 + 1) & 1;
+    func_0201925c(&mUnk_a0[mUnk_c0]);
+    r = (Unk02018e74A *) func_0205a70c((struct Unk0205a70c *) mUnk_9c, a);
+    func_02057e20((NNSG3dAnmObj *) mUnk_a0[mUnk_c0].mUnk_00, r, mUnk_58, 0);
+    mUnk_90.func_0201fe9c(r->mUnk_04, c, d, e);
+    func_02019288(&mUnk_a0[mUnk_c0]);
+    if (b <= 0) {
+        mUnk_b8 = 0x1000;
+        func_0201925c(&mUnk_a0[mUnk_c1]);
+        return;
+    }
+    mUnk_bc = func_01ffc9c0(0x1000, (b + 1) << 12);
+    mUnk_a0[mUnk_c0].mUnk_00->mUnk_04 = mUnk_b8;
+    mUnk_a0[mUnk_c1].mUnk_00->mUnk_04 = 0x1000 - mUnk_b8;
+}
 
 UnkStruct_02018f28::UnkStruct_02018f28() {
     mUnk_04 = 0;

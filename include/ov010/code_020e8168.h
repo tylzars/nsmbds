@@ -15,10 +15,6 @@ extern const Unk0200ace4 data_ov010_02121e68;
 extern const Unk020a47a0 data_ov010_02121e78;
 extern const Unk0200ace4 data_ov010_02121e94;
 extern const Unk020a47a0 data_ov010_02121ea4;
-extern Unk020e73e0Fn data_ov010_02126b0c;
-extern Unk020e73e0Fn data_ov010_02126b14;
-extern Unk020e73e0Fn data_ov010_02126b34;
-extern Unk020e73e0Fn data_ov010_02126b3c;
 extern UnkStruct_0201d9b8 data_ov010_0212a6d0;
 extern UnkStruct_020a6c28 data_ov010_0212a7b4;
 

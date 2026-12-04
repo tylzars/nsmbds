@@ -38,10 +38,10 @@ void func_ov054_0215eea0(u32 a) {
             data_ov000_020ca8f4.mUnk_04 = 0x1000;
         } else {
             data_ov000_020ca8f4.mUnk_00 = 0x800;
-            data_ov000_020ca8f4.mUnk_04 = func_0201e460(data_ov000_020ca8fc[data_02085a7c]);
+            data_ov000_020ca8f4.mUnk_04 = func_0201e460(data_ov000_020ca8f4.mUnk_08[data_02085a7c]);
         }
     } else {
-        s32 v3 = func_0201e460(data_ov000_020ca8fc[data_02085a7c]);
+        s32 v3 = func_0201e460(data_ov000_020ca8f4.mUnk_08[data_02085a7c]);
         data_ov000_020ca8f4.mUnk_00 = v3;
         data_ov000_020ca8f4.mUnk_04 = v3;
     }

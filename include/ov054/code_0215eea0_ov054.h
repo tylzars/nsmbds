@@ -12,4 +12,3 @@
 void func_ov000_020a3114(void);
 void func_ov000_020a3168(void);
 
-extern u8 data_ov000_020ca8fc[];

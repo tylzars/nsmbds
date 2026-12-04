@@ -43,9 +43,6 @@ struct Unk02126414 {
 
 void func_ov010_020e3198(UnkStruct_020a4820 *self, UnkStruct_020a4820 *b);
 
-extern Unk020e3c0cFn data_ov010_0212676c;
-extern Unk020e3c0cFn data_ov010_02126774;
-extern Unk020e3c0cFn data_ov010_0212677c;
 extern const u8 data_ov010_02121870[4];
 extern const u8 data_ov010_02121874[4];
 extern const s16 data_ov010_02121878[2];

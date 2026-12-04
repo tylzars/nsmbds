@@ -80,10 +80,6 @@ public:
 class UnkStruct_020d4a54;
 typedef void (UnkStruct_020d4a54::*Unk020d4a54Fn)();
 extern Unk020d4a54Fn data_ov128_020ff370;
-extern Unk020d4a54Fn data_ov128_020ff378;
-extern Unk020d4a54Fn data_ov128_020ff380;
-extern Unk020d4a54Fn data_ov128_020ff388;
-extern Unk020d4a54Fn data_ov128_020ff390;
 
 class UnkStruct_020d4a54 : public UnkStruct_020bb4d0 {
 public:
