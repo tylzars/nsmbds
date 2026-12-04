@@ -64,10 +64,10 @@ void UnkStruct_02139140::func_v20(s32 a) {
         u32 v4 = (u32) data_ov130_02137bf0 / 10;
         for (v5 = 0; v5 < v4; v5++) {
             if (v3 == data_ov130_02137df8[v5].mUnk_00) {
-                data_ov130_02137dec = data_ov130_02137dfa[v5][0];
-                data_ov130_02137de0 = data_ov130_02137dfc[v5][0];
-                data_ov130_02137de8 = data_ov130_02137dfe[v5][0];
-                data_ov130_021395e4 = data_ov130_02137e00[v5][0];
+                data_ov130_02137dec = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_02)[v5];
+                data_ov130_02137de0 = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_04)[v5];
+                data_ov130_02137de8 = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_06)[v5];
+                data_ov130_021395e4 = *(u8 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_08)[v5];
                 break;
             }
         }

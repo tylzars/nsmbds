@@ -94,10 +94,10 @@ from:0x02186ba0 kind:arm_call to:0x020f5f90 module:overlay(10)
 from:0x02186bd0 kind:arm_call to:0x02009cb4 module:main
 from:0x02186bdc kind:arm_call to:0x02018bc8 module:main
 from:0x02186c04 kind:load to:0x021886d0 module:overlay(97)
-from:0x02186c08 kind:load to:0x021886d6 module:overlay(97)
+from:0x02186c08 kind:load to:0x021886d0 add:0x6 module:overlay(97)
 from:0x02186c24 kind:arm_call to:0x02009c64 module:main
 from:0x02186c38 kind:load to:0x021886d0 module:overlay(97)
-from:0x02186c3c kind:load to:0x021886d6 module:overlay(97)
+from:0x02186c3c kind:load to:0x021886d0 add:0x6 module:overlay(97)
 from:0x02186c54 kind:arm_call to:0x020ab8b8 module:overlay(0)
 from:0x02186c68 kind:arm_call to:0x0207ff4c module:autoload(2)
 from:0x02186ca0 kind:arm_call to:0x020a11a8 module:overlay(0)

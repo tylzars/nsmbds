@@ -1032,7 +1032,7 @@ from:0x020a2f6c kind:arm_call to:0x020acce4 module:overlay(0)
 from:0x020a2f8c kind:arm_call to:0x0204dd00 module:autoload(2)
 from:0x020a2fa8 kind:arm_call to:0x02011e3c module:main
 from:0x020a2fac kind:arm_call to:0x02019b78 module:main
-from:0x020a2fb0 kind:arm_call to:0x020e694c module:overlays(10,129)
+from:0x020a2fb0 kind:arm_call to:0x020e694c module:overlay(10)
 from:0x020a2ff0 kind:arm_call to:0x02012da4 module:main
 from:0x020a3010 kind:arm_call to:0x02152c7c module:overlay(52)
 from:0x020a3024 kind:arm_call to:0x02009b64 module:main

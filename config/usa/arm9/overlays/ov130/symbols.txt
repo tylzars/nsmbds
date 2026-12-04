@@ -590,11 +590,7 @@ data_ov130_02137de8 kind:data(byte[2]) addr:0x02137de8
 data_ov130_02137dec kind:data(byte[2]) addr:0x02137dec
 data_ov130_02137df0 kind:data(any) addr:0x02137df0
 data_ov130_02137df4 kind:data(any) addr:0x02137df4
-data_ov130_02137df8 kind:data(any) addr:0x02137df8
-data_ov130_02137dfa kind:data(any) addr:0x02137dfa
-data_ov130_02137dfc kind:data(any) addr:0x02137dfc
-data_ov130_02137dfe kind:data(any) addr:0x02137dfe
-data_ov130_02137e00 kind:data(any) addr:0x02137e00
+data_ov130_02137df8 kind:data(word[90]) addr:0x02137df8
 data_ov130_02137f60 kind:data(any) addr:0x02137f60
 data_ov130_02138590 kind:data(byte[1]) addr:0x02138590
 data_ov130_02138594 kind:data(byte[1]) addr:0x02138594
@@ -633,13 +629,9 @@ data_ov130_02138954 kind:data(any) addr:0x02138954
 data_ov130_02138980 kind:data(any) addr:0x02138980
 @4190 kind:data(byte[23]) addr:0x02138994 local
 @4191 kind:data(byte[26]) addr:0x021389ac local
-data_ov130_02138a24 kind:data(any) addr:0x02138a24
-data_ov130_02138a25 kind:data(any) addr:0x02138a25
+data_ov130_02138a24 kind:data(word[1]) addr:0x02138a24
 data_ov130_02138a28 kind:data(any) addr:0x02138a28
-data_ov130_02138a30 kind:data(any) addr:0x02138a30
-data_ov130_02138a32 kind:data(any) addr:0x02138a32
-data_ov130_02138a40 kind:data(any) addr:0x02138a40
-data_ov130_02138a58 kind:data(word[18]) addr:0x02138a58
+data_ov130_02138a30 kind:data(word[2]) addr:0x02138a30
 data_ov130_02138aa0 kind:data(any) addr:0x02138aa0
 data_ov130_02138aa4 kind:data(any) addr:0x02138aa4
 data_ov130_02138aac kind:data(any) addr:0x02138aac
@@ -720,8 +712,7 @@ data_ov130_02139528 kind:data(any) addr:0x02139528
 data_ov130_0213952c kind:data(any) addr:0x0213952c
 data_ov130_02139530 kind:data(any) addr:0x02139530
 data_ov130_02139538 kind:data(any) addr:0x02139538
-data_ov130_02139540 kind:data(any) addr:0x02139540
-data_ov130_02139541 kind:data(any) addr:0x02139541
+data_ov130_02139540 kind:data(word[3]) addr:0x02139540
 data_ov130_0213954c kind:data(any) addr:0x0213954c
 data_ov130_02139560 kind:data(any) addr:0x02139560
 data_ov130_02139578 kind:data(any) addr:0x02139578

@@ -453,7 +453,7 @@ UnkStruct_021364f8::~UnkStruct_021364f8() {}
 
 void UnkStruct_021364f8::func_ov130_021364a0(s32 a, s32 b, s32 c) {
     func_ov130_0213640c(a);
-    func_ov130_02124934(1, b, c, data_ov130_02139540[a * 2], data_ov130_02139541[a * 2]);
+    func_ov130_02124934(1, b, c, data_ov130_02139540[a * 2], (&data_ov130_02139540[1])[a * 2]);
 }
 
 void UnkStruct_021364f8::func_v3() {

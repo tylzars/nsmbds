@@ -280,7 +280,7 @@ void UnkStruct_020eeaa4::func_ov008_020deb2c() {
 
 void UnkStruct_020eeaa4::func_ov008_020deb8c(s32 a) {
     s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = data_ov008_020ee8dd[a * 12];
+    s32 v2 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
     s32 v4 = v1 & 31;
     s32 v3 = v1 >> 5 & 3;
     if (v1 > v2) {
@@ -345,7 +345,7 @@ void func_ov008_020decbc(s32 a) {
 
 void func_ov008_020ded60(s32 a) {
     s32 v1 = data_ov008_020ee8dc[(u32) a].mUnk_00;
-    if (v1 > data_ov008_020ee8dd[a * 12]) {
+    if (v1 > (&data_ov008_020ee8dc[0].mUnk_01)[a * 12]) {
         return;
     }
     u8 *q = data_ov008_020ee924 + v1;

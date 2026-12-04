@@ -24,13 +24,6 @@
 #include "code_0205a390.h"
 #include "code_0207d1b8.h"
 
-typedef struct Unk020e41b0 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x19];
-} Unk020e41b0;
-
 typedef struct Unk020f164c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 *mUnk_04;
@@ -39,7 +32,6 @@ typedef struct Unk020f164c {
     /* 0d */ u8 pad_0d[3];
 } Unk020f164c;
 
-extern Unk020e41b0 data_ov008_020e41b0[];
 extern u32 data_ov008_020ee32c[5];
 extern s32 data_ov008_020f15bc;
 extern Unk020f164c data_ov008_020f164c[10];

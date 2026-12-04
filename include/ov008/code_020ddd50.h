@@ -72,7 +72,6 @@ public:
 
 extern UnkStruct_020eeaa4 data_ov008_020eeaa4[4];
 extern Unk020ee8dc data_ov008_020ee8dc[6];
-extern u8 data_ov008_020ee8dd[];
 extern u8 data_ov008_020ee924[];
 extern u8 data_ov008_020eea24[];
 extern s32 data_ov008_020ef264[];

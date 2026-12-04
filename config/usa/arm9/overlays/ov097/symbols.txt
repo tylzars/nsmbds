@@ -66,8 +66,7 @@ _Z19func_ov097_021884b0v kind:function(arm,size=0x28) addr:0x021884b0
 _Z19func_ov097_021884d8v kind:function(arm,size=0xd8) addr:0x021884d8
 data_ov097_021885b0 kind:data(any) addr:0x021885b0
 data_ov097_02188640 kind:data(any) addr:0x02188640
-data_ov097_021886d0 kind:data(any) addr:0x021886d0
-data_ov097_021886d6 kind:data(any) addr:0x021886d6
+data_ov097_021886d0 kind:data(byte[6]) addr:0x021886d0
 data_ov097_021886d8 kind:data(word[3]) addr:0x021886d8
 data_ov097_021886e4 kind:data(any) addr:0x021886e4
 data_ov097_021886e8 kind:data(any) addr:0x021886e8

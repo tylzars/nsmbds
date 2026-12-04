@@ -3757,7 +3757,7 @@ alias func_ov008_020e023c _Z19func_ov008_020e023cv 0
 alias func_ov008_020e035c _Z19func_ov008_020e035cPhi 0
 alias func_ov008_020e03b0 _Z19func_ov008_020e03b0j 0
 alias func_ov008_020e03d4 _Z19func_ov008_020e03d4j 0
-alias func_ov008_020e03ec __arraydtor$4260 0
+alias func_ov008_020e03ec __arraydtor$4390 0
 alias func_ov008_020e0410 _ZN18UnkStruct_020ee2dcD1Ev 0
 alias func_ov008_020e0498 _ZN18UnkStruct_020ee2dcD0Ev 0
 alias func_ov008_020e0534 _ZN18UnkStruct_0203920819func_ov008_020e0534Ev 0
