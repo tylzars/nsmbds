@@ -16,92 +16,92 @@ extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 extern u32 func_0206118c(void);
-extern u32 G2S_GetBG0CharPtr(void);
-extern u32 G2S_GetBG0ScrPtr(void);
-extern u32 G2S_GetBG2ScrPtr(void);
-extern u32 G2S_GetBG3ScrPtr(void);
-extern u32 G2_GetBG1CharPtr(void);
-extern u32 G2_GetBG1ScrPtr(void);
-extern u32 G2_GetBG2ScrPtr(void);
-extern u32 G2_GetBG3ScrPtr(void);
+extern void *G2S_GetBG0CharPtr(void);
+extern void *G2S_GetBG0ScrPtr(void);
+extern void *G2S_GetBG2ScrPtr(void);
+extern void *G2S_GetBG3ScrPtr(void);
+extern void *G2_GetBG1CharPtr(void);
+extern void *G2_GetBG1ScrPtr(void);
+extern void *G2_GetBG2ScrPtr(void);
+extern void *G2_GetBG3ScrPtr(void);
 
 void func_0206382c(const void *a, u32 b, u32 c) {
-    u32 p = G2S_GetBG0ScrPtr();
+    u8 *p = G2S_GetBG0ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_020637c4(const void *a, u32 b, u32 c) {
-    u32 p = G2_GetBG1ScrPtr();
+    u8 *p = G2_GetBG1ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_0206375c(const void *a, u32 b, u32 c) {
-    u32 p = G2_GetBG2ScrPtr();
+    u8 *p = G2_GetBG2ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_020636f4(const void *a, u32 b, u32 c) {
-    u32 p = G2S_GetBG2ScrPtr();
+    u8 *p = G2S_GetBG2ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_0206368c(const void *a, u32 b, u32 c) {
-    u32 p = G2_GetBG3ScrPtr();
+    u8 *p = G2_GetBG3ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_02063624(const void *a, u32 b, u32 c) {
-    u32 p = G2S_GetBG3ScrPtr();
+    u8 *p = G2S_GetBG3ScrPtr();
 
     if (data_02085714 != -1 && c > 0x1c) {
-        MI_DmaCopy16(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy16(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy16(a, (void *) (p + b), c);
+        MIi_CpuCopy16(a, p + b, c);
     }
 }
 
 void func_020635bc(const void *a, u32 b, u32 c) {
-    u32 p = G2S_GetBG0CharPtr();
+    u8 *p = G2S_GetBG0CharPtr();
 
     if (data_02085714 != -1 && c > 0x30) {
-        MI_DmaCopy32(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy32(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy32(a, (void *) (p + b), c);
+        MIi_CpuCopy32(a, p + b, c);
     }
 }
 
 void func_02063554(const void *a, u32 b, u32 c) {
-    u32 p = G2_GetBG1CharPtr();
+    u8 *p = G2_GetBG1CharPtr();
 
     if (data_02085714 != -1 && c > 0x30) {
-        MI_DmaCopy32(data_02085714, a, (void *) (p + b), c);
+        MI_DmaCopy32(data_02085714, a, p + b, c);
     } else {
-        MIi_CpuCopy32(a, (void *) (p + b), c);
+        MIi_CpuCopy32(a, p + b, c);
     }
 }
 

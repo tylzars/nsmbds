@@ -88,6 +88,7 @@ public:
     BOOL func_ov119_0218ca48(UnkStruct_020a4820 *b);
     BOOL func_ov121_0218cc34(UnkStruct_020a4820 *b);
     BOOL func_ov121_0218d700(UnkStruct_020a4820 *b);
+    BOOL func_01ffdbb8(UnkStruct_020a4820 *b, s32 c, s32 d);
 
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ u8 pad_08[4];
@@ -152,28 +153,23 @@ extern u8 data_ov000_020cac98;
 
 extern u8 data_ov000_020cc2b4;
 
-typedef struct Unk020cad04 Unk020cad04;
-extern Unk020cad04 *data_ov000_020cad04;
+extern u8 *data_ov000_020cad04;
 
-typedef struct Unk020cad10 Unk020cad10;
-extern Unk020cad10 *data_ov000_020cad10;
+extern u8 *data_ov000_020cad10;
 
 typedef struct Unk020cad28 Unk020cad28;
 extern Unk020cad28 *data_ov000_020cad28;
 
-typedef struct Unk020cad30 Unk020cad30;
-extern Unk020cad30 *data_ov000_020cad30;
+extern u8 *data_ov000_020cad30;
 
-typedef struct Unk020cad3c Unk020cad3c;
-extern Unk020cad3c *data_ov000_020cad3c;
+extern u16 *data_ov000_020cad3c;
 
 extern u8 *data_ov000_020cad44;
 
 typedef struct Unk020cad48 Unk020cad48;
 extern Unk020cad48 *data_ov000_020cad48;
 
-typedef struct Unk020cad4c Unk020cad4c;
-extern Unk020cad4c *data_ov000_020cad4c;
+extern u8 *data_ov000_020cad4c;
 
 typedef struct Unk020cbfc8 Unk020cbfc8;
 extern Unk020cbfc8 *data_ov000_020cbfc8;
@@ -184,11 +180,9 @@ extern Unk020cbfcc *data_ov000_020cbfcc;
 typedef struct Unk020cbfd0 Unk020cbfd0;
 extern Unk020cbfd0 *data_ov000_020cbfd0;
 
-typedef struct Unk020cbfd4 Unk020cbfd4;
-extern Unk020cbfd4 *data_ov000_020cbfd4;
+extern u32 *data_ov000_020cbfd4;
 
-typedef struct Unk020cbfd8 Unk020cbfd8;
-extern Unk020cbfd8 *data_ov000_020cbfd8;
+extern u32 *data_ov000_020cbfd8;
 
 typedef struct Unk020cbfdc Unk020cbfdc;
 extern Unk020cbfdc *data_ov000_020cbfdc;
@@ -199,8 +193,7 @@ extern Unk020cbfe0 *data_ov000_020cbfe0;
 typedef struct Unk020cbfe8 Unk020cbfe8;
 extern Unk020cbfe8 *data_ov000_020cbfe8;
 
-typedef struct Unk020cbff0 Unk020cbff0;
-extern Unk020cbff0 *data_ov000_020cbff0;
+extern u32 *data_ov000_020cbff0;
 
 extern u8 data_ov000_020caca0[2];
 extern u8 data_ov000_020cacac[2];
@@ -250,6 +243,7 @@ public:
         MTX_Identity43_(&mUnk_9c);
     }
     virtual ~UnkStruct_020a3a5c();
+    virtual s32 func_v9();
 
     /* 5c */ MtxFx44 mUnk_5c;
     /* 9c */ MtxFx43 mUnk_9c;

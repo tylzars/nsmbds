@@ -12,9 +12,9 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {}
+u8 data_ov120_0218e040;
 
-UnkStruct_0218df24::~UnkStruct_0218df24() {}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_0218df24::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     return FALSE;
@@ -50,7 +50,7 @@ s32 UnkStruct_0218df24::func_v9() {
     func_0204485c(&data_0208b6e8, v2.mUnk_08);
     mUnk_3f8.mUnk_60 = data_0208b6e8;
     UnkStruct_02019948 *p = &mUnk_3f8;
-    p->func_v3((Vec3 *) &mUnk_ec.x);
+    p->func_v3(&mUnk_ec);
     return TRUE;
 }
 
@@ -308,11 +308,11 @@ void UnkStruct_0218df24::func_ov120_0218d2d4() {
     u32 v1;
     if (((mUnk_08 >> 24) & 3) == 0) {
         UnkStruct_0218e058 *v2 = &data_ov120_0218e058[mUnk_5f3];
-        v1 = (mUnk_608 + data_02088bd8 - v2->mUnk_04) % (u32) (mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c);
+        v1 = (mUnk_608 + data_02088bd8 - v2->mUnk_04) % (mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c);
     } else {
         s32 n = mUnk_610 + mUnk_614 + mUnk_618 + mUnk_61c;
         mUnk_60c++;
-        mUnk_60c %= (u32) n;
+        mUnk_60c %= n;
         v1 = mUnk_60c;
     }
     s32 v3 = 0;
@@ -525,14 +525,14 @@ UnkStruct_0201325c *func_ov120_0218dad8(void) {
 
 UnkStruct_0218e058 data_ov120_0218e058[3];
 
-const Unk020a47a0 data_ov120_0218db50 = {0x0, 0x8000, 0x18000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
-const Unk020a47a0 data_ov120_0218db6c = {0x0, -0xe0000, 0x1d000, 0xd0000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218db88 = {0x0, -0x8000, 0x18000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218dba4 = {0xe0000, 0x0, 0xd0000, 0x1d000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218dbc0 = {0x8000, 0x0, 0x8000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218dbdc = {0x0, 0xe0000, 0x1d000, 0xd0000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218dbf8 = {-0xe0000, 0x0, 0xd0000, 0x1d000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const Unk020a47a0 data_ov120_0218dc14 = {-0x8000, 0x0, 0x8000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
+const Unk020a47a0 data_ov120_0218db50 = {0x0, 0x8000, 0x18000, 0x8000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
+const Unk020a47a0 data_ov120_0218db6c = {0x0, -0xe0000, 0x1d000, 0xd0000, 4, 0, 0xd1, 0x0, 0x0, func_ov000_02098c78};
 const s16 data_ov120_0218dc30[28] = {0x8,  0xf,  0x17, 0x20, 0x28,  0x31,  0x3a,  0x43, 0x4d, 0x56,
                                      0x60, 0x6b, 0x75, 0x80, 0x8b,  0x96,  0xa2,  0xad, 0xb9, 0xc6,
                                      0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
@@ -549,11 +549,11 @@ const s16 data_ov120_0218dd08[112] = {
     0xd2, 0xd5, 0xd8, 0xdb, 0xde, 0xe1, 0xe4, 0xe7, 0xea, 0xed, 0xf0, 0xf3, 0xf6, 0xf9, 0xfc, 0xff, 0x100};
 
 s32 data_ov120_0218de40 = -1;
-Unk0204c9a4W data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218de80 = {{func_ov120_0218d88c, 0xdf, 0x10f}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, func_ov120_0218d0a8};
 Unk0204c9a4W data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, func_ov120_0218d0a8};
-Unk0204c9a4W data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, func_ov120_0218d0a8};
 Unk0204c9a4W data_ov120_0218dec8 = {{func_ov120_0218dad8, 0xd8, 0x108}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de80 = {{func_ov120_0218d88c, 0xdf, 0x10f}, func_ov120_0218d0a8};
+Unk0204c9a4W data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, func_ov120_0218d0a8};

@@ -6,7 +6,7 @@ void UnkStruct_02105e3c::func_ov129_0210378c() {
         mUnk_70c4[i] = 0;
         mUnk_9344[i] = 0;
         mUnk_9544[i] = 0;
-        mUnk_7744[i].func_ov130_02125a7c(&data_ov129_0211e678, 2, 1, 1, 1);
+        mUnk_7744[i].func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
         mUnk_7744[i].mUnk_31 = 0;
         mUnk_7744[i].mUnk_28 = func_ov127_02099ae0();
         mUnk_7744[i].func_ov130_02125760(0);

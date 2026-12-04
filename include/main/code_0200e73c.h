@@ -51,6 +51,8 @@ struct Unk0200fae0A {
 };
 
 struct Unk02088850 {
+    void func_02018220(s32 b, s32 c, s32 d, u8 e);
+    void func_020183c0(u8 *b, s32 c, u32 d, u32 e);
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
     /* 02 */ Unk0200fae0A mUnk_02;
@@ -81,7 +83,7 @@ extern u16 data_02088844;
 extern u8 data_02088a48;
 extern UnkStruct_02006ee4 data_02088a68;
 extern void (*data_02088868)(u32 a, u32 b);
-extern s32 data_0208886c;
+extern Unk02044cc8 *data_0208886c;
 extern u8 *data_02088870;
 extern OSMessage data_02088884[];
 extern UnkStruct_02088898 data_02088898;
@@ -89,12 +91,11 @@ extern OSMessageQueue data_020888b0;
 extern u8 data_020888e8[];
 extern Unk020888e0 data_020888e0;
 extern UnkStruct_02088920 data_02088920;
-extern u8 data_02088988[];
+extern Unk02064dd8 data_02088988;
 extern Unk02088850 *data_02088850;
 extern u8 *data_02088854;
-extern u8 data_0203ab88[];
-extern u32 data_0203ab90[][2];
-extern u32 data_0203ab94[][2];
+extern u8 data_0203ab88[6];
+extern u32 data_0203ab90[4][2];
 extern u16 data_0203bfae[];
 
 extern "C" {
@@ -112,7 +113,7 @@ void func_02010834(Unk02010740 *a);
 void func_0200f7cc(u8 a);
 
 void func_0200f310(void);
-void *func_0200f2c8(u32 a);
+void *func_0200f2c8(u8 a);
 u32 func_0200f1b4(u32 a);
 void func_0200f170(void);
 void func_0200f144(void);

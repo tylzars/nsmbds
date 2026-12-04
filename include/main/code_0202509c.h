@@ -11,8 +11,8 @@
 #include "code_02061ac4.h"
 #include "code_02060d78.h"
 #include "code_02060f04.h"
+#include "main/code_02023898.h"
 
-extern u16 data_0208b5cc;
 extern u8 data_02088804;
 extern u8 data_020887f0;
 extern u8 data_02088800;

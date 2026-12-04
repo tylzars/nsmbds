@@ -51,13 +51,13 @@ void UnkStruct_020c5f08::func_ov129_020c8490() {
 }
 
 void UnkStruct_020c5f08::func_ov129_020c8470() {
-    u32 a = G2S_GetBG0CharPtr() + 0x6000;
-    MIi_CpuCopy16((void *) G2S_GetBG0CharPtr(), (void *) a, 0x6000);
+    u8 *a = (u8 *) G2S_GetBG0CharPtr() + 0x6000;
+    MIi_CpuCopy16(G2S_GetBG0CharPtr(), (void *) a, 0x6000);
 }
 
 void UnkStruct_020c5f08::func_ov129_020c8450() {
-    u32 a = G2_GetBG0CharPtr() + 0xc000;
-    MIi_CpuCopy16((void *) G2_GetBG0CharPtr(), (void *) a, 0x6000);
+    u8 *a = (u8 *) G2_GetBG0CharPtr() + 0xc000;
+    MIi_CpuCopy16(G2_GetBG0CharPtr(), (void *) a, 0x6000);
 }
 
 void UnkStruct_020c5f08::func_ov129_020c83d0() {
@@ -77,11 +77,11 @@ void UnkStruct_020c5f08::func_ov129_020c83d0() {
 }
 
 void UnkStruct_020c5f08::func_ov129_020c83ac() {
-    u32 a = G2S_GetBG0CharPtr();
-    MIi_CpuCopy16((void *) (G2S_GetBG0CharPtr() + 0x6000), (void *) a, 0x6000);
+    u8 *a = (u8 *) G2S_GetBG0CharPtr();
+    MIi_CpuCopy16((u8 *) G2S_GetBG0CharPtr() + 0x6000, (void *) a, 0x6000);
 }
 
 void UnkStruct_020c5f08::func_ov129_020c8388() {
-    u32 a = G2_GetBG0CharPtr();
-    MIi_CpuCopy16((void *) (G2_GetBG0CharPtr() + 0xc000), (void *) a, 0x6000);
+    u8 *a = (u8 *) G2_GetBG0CharPtr();
+    MIi_CpuCopy16((u8 *) G2_GetBG0CharPtr() + 0xc000, (void *) a, 0x6000);
 }

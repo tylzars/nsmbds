@@ -11,16 +11,14 @@ static inline BOOL func_ov036_02142724_inline(Unk02143784Fn *a, Unk02143784Fn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-const s32 data_ov036_02143560[2] = {0x2000, -0x2000};
 const s32 data_ov036_02143568[2] = {0xa00, -0xa00};
+const s32 data_ov036_02143560[2] = {0x2000, -0x2000};
 const s32 data_ov036_02143570[2] = {0x200, 0x100};
-const s32 data_ov036_02143578[3] = {0, 0, 0};
-const s32 data_ov036_02143584[3] = {0, 0x8000, 0x8000};
+const Unk0216c014 data_ov036_02143578 = {0, 0, 0};
+const Unk0216c014 data_ov036_02143584 = {0, 0x8000, 0x8000};
 const Unk020a47a0 data_ov036_02143590 = {0, 0xc000, 0xd000, 0xc000, 4, 0, 0x93, 0x5f8, 0, func_ov000_02098c78};
 
 Unk0204c9a4W data_ov036_02143770 = {{func_ov036_02143530, 0x5b, 0x7f}, func_ov036_02143500};
-
-UnkStruct_02143784::~UnkStruct_02143784() {}
 
 BOOL UnkStruct_02143784::func_v20() {
     if (mUnk_4f4 != 0) {
@@ -63,8 +61,7 @@ s32 UnkStruct_02143784::func_v0() {
     mUnk_120.mUnk_14.mUnk_04 = mUnk_4c0;
     mUnk_120.mUnk_14.mUnk_08 = mUnk_4c4;
     mUnk_120.mUnk_14.mUnk_0c = mUnk_4c8;
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)
-        ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov036_02143578, 0, (Unk020abcfcB *) data_ov036_02143584, 0);
+    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov036_02143578, 0, &data_ov036_02143584, 0);
     mUnk_4a0.mUnk_04 = 0;
     mUnk_4a0.mUnk_08 = 0x10000;
     mUnk_4ac.mUnk_04 = 0;
@@ -231,7 +228,7 @@ BOOL UnkStruct_02143784::func_ov036_021425bc() {
             }
             func_ov036_02143474(&data_ov036_021438a8);
         }
-        mUnk_4bc = (s32) ((0x800 - (s64) (mUnk_9c.mUnk_06 << 12)) >> 12);
+        mUnk_4bc = ((0x800 - (s64) (mUnk_9c.mUnk_06 << 12)) >> 12);
         mUnk_120.mUnk_14.mUnk_00 = mUnk_4bc;
         mUnk_120.mUnk_14.mUnk_04 = mUnk_4c0;
         mUnk_120.mUnk_14.mUnk_08 = mUnk_4c4;
@@ -506,7 +503,7 @@ void UnkStruct_02143784::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         v2 = v1;
         v1 = 1;
     }
-    s32 v3 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, v2, 1, 1);
+    s32 v3 = func_ov000_0209a80c(a, v2, 1, 1);
     if (v3 != 0) {
         if (v3 == 2) {
             return;
@@ -581,7 +578,7 @@ void UnkStruct_02143784::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         b->mUnk_cc.z = v9;
         b->mUnk_b4 = 0;
     } else {
-        u8 v4 = (u32) (a->mUnk_3c[0] & 0x80000000) >> 31;
+        u8 v4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
         if (func_ov000_02098998(a, b) != 0) {
             if (mUnk_2bd == v4) {
                 return;

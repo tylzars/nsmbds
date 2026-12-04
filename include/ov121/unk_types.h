@@ -11,7 +11,7 @@ typedef BOOL (UnkStruct_0218dfbc::*Unk0218dfbcFn)();
 
 class UnkStruct_0218dfbc : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218dfbc();
+    virtual ~UnkStruct_0218dfbc() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -45,7 +45,7 @@ typedef BOOL (UnkStruct_0218e0e4::*Unk0218e0e4Fn)();
 
 class UnkStruct_0218e0e4 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218e0e4();
+    virtual ~UnkStruct_0218e0e4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -73,7 +73,7 @@ public:
 
 class UnkStruct_0218e204 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218e204();
+    virtual ~UnkStruct_0218e204() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v12();
@@ -88,16 +88,14 @@ extern const s16 data_ov121_0218def8[2];
 extern const s32 data_ov121_0218df6c[5];
 extern const s16 data_ov121_0218df5c[4][2];
 extern const s16 data_ov121_0218df68[2];
-extern const Unk020abcfcB data_ov121_0218debc;
-extern const Unk020abcfcB data_ov121_0218decc;
-extern const Unk020abcfcB data_ov121_0218dedc;
-extern const Unk020abcfcB data_ov121_0218df2c;
-extern const Unk020abcfcB data_ov121_0218df3c;
-extern const Unk020abcfcB data_ov121_0218df4c;
+extern const Unk0216c014 data_ov121_0218debc;
+extern const Unk0216c014 data_ov121_0218decc;
+extern const Unk0216c014 data_ov121_0218dedc;
+extern const Unk0216c014 data_ov121_0218df2c;
+extern const Unk0216c014 data_ov121_0218df3c;
+extern const Unk0216c014 data_ov121_0218df4c;
 extern const Unk020a47a0 data_ov121_0218df10;
 extern const Unk020a47a0 data_ov121_0218df80;
-extern Unk0218dfbcFn data_ov121_0218dfa0;
-extern Unk0218e0e4Fn data_ov121_0218e0c8;
 
 BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 BOOL func_ov121_0218d700(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

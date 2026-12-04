@@ -20,15 +20,17 @@ struct Unk02003bf8D {
     /* 2 */ s16 y;
 };
 
-struct Unk02003bf8A {
+struct Unk02003bf8B {
     /* 0 */ s16 mX : 12;
+    /* 0 */ u16 mXMode : 2;
     /* 2 */ s16 mY : 12;
+    /* 2 */ u16 mYMode : 2;
     /* 4 */ u32 mUnk_04;
 };
 
 struct Unk02003bf8E {
     /* 0 */ u8 pad_0[8];
-    /* 8 */ Unk02003bf8A mEntries[1];
+    /* 8 */ Unk02003bf8B mEntries[1];
 };
 
 struct Unk02003bf8F {
@@ -40,14 +42,6 @@ struct Unk02003bf8C {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 mUnk_08;
-};
-
-struct Unk02003bf8B {
-    /* 0 */ s16 mX : 12;
-    /* 0 */ u16 mXMode : 2;
-    /* 2 */ s16 mY : 12;
-    /* 2 */ u16 mYMode : 2;
-    /* 4 */ u32 mUnk_04;
 };
 
 extern UnkFunc_02003bf8 data_020396e4;

@@ -27,12 +27,12 @@ typedef void (UnkStruct_020e90c0::*Unk020e90c0FnB)();
 
 extern Unk020e90c0FnB data_ov128_02106410[];
 extern Unk020e90c0Fn data_ov128_02106460[];
-extern s32 data_ov128_020fbb3c[];
-extern s32 data_ov128_020fbb78[];
-extern s32 data_ov128_020fbbb4[];
-extern s32 data_ov128_020fbbf0[];
+extern const s32 data_ov128_020fbb3c[];
+extern const s32 data_ov128_020fbb78[];
+extern const s32 data_ov128_020fbbb4[];
+extern const s32 data_ov128_020fbbf0[];
 extern u32 data_ov128_02100604[];
-extern void *data_ov128_02101558;
+extern Unk0200bed4A *data_ov128_02101558;
 
 class UnkStruct_020eca9c {
 public:

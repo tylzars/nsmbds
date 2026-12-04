@@ -17,16 +17,6 @@ extern UnkStruct_020a4820 *data_ov000_020caac8;
 extern BOOL (*data_ov000_020caacc[])(UnkStruct_020a4820 *, UnkStruct_020a4820 *);
 extern s32 data_ov000_020cab14;
 extern s32 data_02088bd8;
-extern u16 data_ov000_020c7030[];
-extern u16 data_ov000_020c7032[];
-extern u16 data_ov000_020c7040[];
-extern u16 data_ov000_020c7042[];
-extern u16 data_ov000_020c7080[];
-extern u16 data_ov000_020c7082[];
-extern u16 data_ov000_020c70e0[];
-extern u16 data_ov000_020c70e2[];
-extern u16 data_ov000_020c7134[];
-extern u16 data_ov000_020c7136[];
 
 void func_ov000_020a3d78(s32 a);
 

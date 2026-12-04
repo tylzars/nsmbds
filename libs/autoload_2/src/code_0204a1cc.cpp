@@ -30,21 +30,14 @@ extern s32 func_020788a4(u16 a);
 extern u32 func_02078bdc(s32 a, s32 b);
 extern s32 func_02078cf0(u32 a, struct Unk02078cf0 *b, u32 c, u32 d, u32 e);
 
-extern u16 data_0208b838[7];
-extern Unk02044cc8 *data_0208b7fc;
 extern void *data_0208b82c;
 extern void *data_0208b7b0;
 extern u16 data_0208b788;
-extern u32 data_0208b808;
-extern u32 data_0208b7cc;
 extern u8 data_0208c8a0[];
 extern u8 data_0208bc40[];
 extern s32 data_0208b7e0;
-extern s32 data_0208b828;
-extern s32 data_0208b7bc;
 extern u8 data_0208b980[];
 extern s32 data_0208b7f0;
-extern Unk0204a1ccD data_0208b8e0;
 extern u8 data_020851f4;
 extern u8 data_0208d8e0[];
 extern s32 data_0208b814;
@@ -134,8 +127,8 @@ BOOL func_0204abc0(void) {
     data_0208b788 = 0;
     data_0208b7ac = 1;
     data_0208b818 = 0;
-    data_0208b8e0.mUnk_00 = 0;
-    data_0208b8e0.mUnk_04 = 0;
+    data_0208b8e0.mUserGameInfo = 0;
+    data_0208b8e0.mUserGameInfoLength = 0;
     data_0208b7e0 = 0;
     if (func_0204ab44() != 0) {
         return 1;
@@ -186,16 +179,16 @@ BOOL func_0204aa18(s32 a, u16 b, u16 c) {
     data_0208b7bc = 0x100;
     data_0208b7cc = a;
     func_0204c09c(3);
-    data_0208b8e0.mUnk_0c = b;
-    data_0208b8e0.mUnk_32 = c;
-    data_0208b8e0.mUnk_18 = WM_GetDispersionBeaconPeriod();
-    data_0208b8e0.mUnk_0e = 1;
-    data_0208b8e0.mUnk_34 = 0xfc;
-    data_0208b8e0.mUnk_36 = 0x3e;
-    data_0208b8e0.mUnk_10 = data_020851f4;
-    data_0208b8e0.mUnk_16 = 0;
-    data_0208b8e0.mUnk_12 = 0;
-    data_0208b8e0.mUnk_14 = (a == 2);
+    data_0208b8e0.mTgid = b;
+    data_0208b8e0.mChannel = c;
+    data_0208b8e0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    data_0208b8e0.mEntryFlag = 1;
+    data_0208b8e0.mParentMaxSize = 0xfc;
+    data_0208b8e0.mChildMaxSize = 0x3e;
+    data_0208b8e0.mMaxEntry = data_020851f4;
+    data_0208b8e0.mCsFlag = 0;
+    data_0208b8e0.mMultiBootFlag = 0;
+    data_0208b8e0.mKsFlag = (a == 2);
     if (a == 0 || a == 2 || a == 4) {
         return func_0204c02c();
     }
@@ -330,13 +323,13 @@ void func_0204a640(s32 a, s32 b) {
     q1[4] = 0;
     q1[5] = 0;
     q1[6] = 0;
-    data_0208b838[0] = x.mUnk_16[0];
-    data_0208b838[1] = x.mUnk_16[1];
-    data_0208b838[2] = x.mUnk_16[2];
-    data_0208b838[3] = x.mUnk_16[3];
-    data_0208b838[4] = x.mUnk_16[4];
-    data_0208b838[5] = x.mUnk_16[5];
-    data_0208b838[6] = x.mUnk_16[6];
+    data_0208b838.mUnk_00 = x.mUnk_16[0];
+    data_0208b838.mUnk_02 = x.mUnk_16[1];
+    data_0208b838.mUnk_04 = x.mUnk_16[2];
+    data_0208b838.mUnk_06 = x.mUnk_16[3];
+    data_0208b838.mUnk_08 = x.mUnk_16[4];
+    data_0208b838.mUnk_0a = x.mUnk_16[5];
+    data_0208b838.mUnk_0c = x.mUnk_16[6];
     data_0208b7b0 = func_02045040(data_0208b7fc, 0xc000, 32);
     if (func_02078cf0((u32) data_0208b7b0, (Unk02078cf0 *) &x, a, b, 1) != 0) {
         func_020045ec();
@@ -373,11 +366,11 @@ BOOL func_0204a500(const u8 **a) {
         }
         h = &f;
     }
-    n = func_02076b84((Unk02076718F *)h);
+    n = func_02076b84(h);
     if (n != 0) {
         data_0208b82c = func_02045040(data_0208b7fc, n, 32);
         if (data_0208b82c != 0) {
-            if (func_02076718((Unk02076718F *)h, (Unk02076170B *)data_0208b82c, n) != 0) {
+            if (func_02076718(h, (Unk02076170B *) data_0208b82c, n) != 0) {
                 if (func_020763ac((u8 *)a, (Unk02076170B *)data_0208b82c) != 0) {
                     r = 1;
                 }
@@ -400,12 +393,12 @@ void func_0204a46c(s32 a) {
     if (func_02075bdc(a, 1) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
-        data_0208b838[1] &= m;
-        data_0208b838[2] &= m;
-        data_0208b838[3] &= m;
-        data_0208b838[4] &= m;
-        data_0208b838[5] &= m;
-        data_0208b838[6] &= m;
+        data_0208b838.mUnk_02 &= m;
+        data_0208b838.mUnk_04 &= m;
+        data_0208b838.mUnk_06 &= m;
+        data_0208b838.mUnk_08 &= m;
+        data_0208b838.mUnk_0a &= m;
+        data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
         func_020785e8(a);
         return;
@@ -419,19 +412,19 @@ void func_0204a3a8(s32 a) {
     if (func_02075bdc(a, 0) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
-        data_0208b838[1] &= m;
-        data_0208b838[2] &= m;
-        data_0208b838[3] &= m;
-        data_0208b838[4] &= m;
-        data_0208b838[5] &= m;
-        data_0208b838[6] &= m;
+        data_0208b838.mUnk_02 &= m;
+        data_0208b838.mUnk_04 &= m;
+        data_0208b838.mUnk_06 &= m;
+        data_0208b838.mUnk_08 &= m;
+        data_0208b838.mUnk_0a &= m;
+        data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
         func_020785e8(a);
         return;
     }
     i = OS_DisableInterrupts();
-    data_0208b838[2] &= ~(1 << a);
-    data_0208b838[1] &= ~(1 << a);
+    data_0208b838.mUnk_04 &= ~(1 << a);
+    data_0208b838.mUnk_02 &= ~(1 << a);
     OS_RestoreInterrupts(i);
 }
 
@@ -442,19 +435,19 @@ void func_0204a2e4(s32 a) {
     if (func_02075bdc(a, 2) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
-        data_0208b838[1] &= m;
-        data_0208b838[2] &= m;
-        data_0208b838[3] &= m;
-        data_0208b838[4] &= m;
-        data_0208b838[5] &= m;
-        data_0208b838[6] &= m;
+        data_0208b838.mUnk_02 &= m;
+        data_0208b838.mUnk_04 &= m;
+        data_0208b838.mUnk_06 &= m;
+        data_0208b838.mUnk_08 &= m;
+        data_0208b838.mUnk_0a &= m;
+        data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
         func_020785e8(a);
         return;
     }
     i = OS_DisableInterrupts();
-    data_0208b838[3] &= ~(1 << a);
-    data_0208b838[4] |= 1 << a;
+    data_0208b838.mUnk_06 &= ~(1 << a);
+    data_0208b838.mUnk_08 |= 1 << a;
     OS_RestoreInterrupts(i);
 }
 
@@ -465,15 +458,15 @@ void func_0204a230(void) {
 
     func_02049da4(3);
     for (i = 1; i < 16; i++) {
-        if ((data_0208b838[1] & (1 << i)) && func_02049cb8(i) == 1) {
+        if ((data_0208b838.mUnk_02 & (1 << i)) && func_02049cb8(i) == 1) {
             m = ~(1 << i);
             e = OS_DisableInterrupts();
-            data_0208b838[1] &= m;
-            data_0208b838[2] &= m;
-            data_0208b838[3] &= m;
-            data_0208b838[4] &= m;
-            data_0208b838[5] &= m;
-            data_0208b838[6] &= m;
+            data_0208b838.mUnk_02 &= m;
+            data_0208b838.mUnk_04 &= m;
+            data_0208b838.mUnk_06 &= m;
+            data_0208b838.mUnk_08 &= m;
+            data_0208b838.mUnk_0a &= m;
+            data_0208b838.mUnk_0c &= m;
             OS_RestoreInterrupts(e);
             func_020785e8(i);
         }
@@ -483,11 +476,11 @@ void func_0204a230(void) {
 BOOL func_0204a1cc(void) {
     u16 i;
 
-    if (data_0208b838[1] == 0) {
+    if (data_0208b838.mUnk_02 == 0) {
         return 0;
     }
     for (i = 1; i < 16; i++) {
-        if (data_0208b838[1] & (1 << i)) {
+        if (data_0208b838.mUnk_02 & (1 << i)) {
             if (func_02075cd8(i) == 0) {
                 return 0;
             }

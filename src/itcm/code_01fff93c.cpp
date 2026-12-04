@@ -19,7 +19,7 @@ static inline u32 func_01fff93c_inline(u8 *a, const Unk020cac04 *p, u32 x) {
 
     t = a + (p->mUnk_04 >> 1);
     if (p->mUnk_04 & 1) {
-        f = *(u32 (**)(void *, u32, u32)) (*(u8 **) t + p->mUnk_00);
+        f = *(u32(**)(void *, u32, u32))(*t + p->mUnk_00);
     } else {
         f = (u32 (*)(void *, u32, u32)) p->mUnk_00;
     }
@@ -145,7 +145,7 @@ u32 UnkStruct_020a6c28::func_01fff93c(u32 b) {
     return c;
 }
 
-void func_01fffc20() {
+void UnkStruct_020b2408::func_01fffc20() {
     u16 a;
 
     a = data_02085a7c;
@@ -203,7 +203,7 @@ u32 UnkStruct_020b2408::func_01fffe10(Unk01fffe10B *b) {
     if (d < b->mUnk_10 || d >= b->mUnk_12 || b->mUnk_16 < b->mUnk_0c || b->mUnk_16 >= b->mUnk_0e) {
         return 1;
     }
-    e = func_ov000_020b30e8((u16) d, (u16) b->mUnk_16);
+    e = func_ov000_020b30e8(d, b->mUnk_16);
     b->mUnk_1c = e;
     if (e == 1) {
         return 1;

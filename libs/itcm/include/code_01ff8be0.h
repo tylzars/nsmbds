@@ -1,20 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "code_02059220.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 struct Unk01ff8c50;
-
-typedef struct Unk01ff8be0 {
-    /* 00 */ u8 pad_0[0x10];
-    /* 10 */ struct Unk01ff8be0 *mUnk_10;
-    /* 14 */ u8 pad_14[5];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
-} Unk01ff8be0;
 
 typedef struct Unk01ff8ca0 {
     /* 00 */ u8 pad_0[4];
@@ -32,11 +25,11 @@ typedef struct Unk01ff8ca0 {
 typedef struct Unk01ff8e44 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ Unk01ff8ca0 *mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ Unk01ff8be0 *mUnk_08;
     /* 0c */ u8 pad_c[4];
-    /* 10 */ u32 mUnk_10;
+    /* 10 */ Unk01ff8be0 *mUnk_10;
     /* 14 */ u8 pad_14[4];
-    /* 18 */ u32 mUnk_18;
+    /* 18 */ Unk01ff8be0 *mUnk_18;
     /* 1c */ u8 pad_1c[4];
     /* 20 */ u32 mUnk_20;
     /* 24 */ u8 mUnk_24;
@@ -46,9 +39,9 @@ typedef struct Unk01ff8e44 {
     /* 2c */ u8 pad_2c[4];
     /* 30 */ u8 *mUnk_30;
     /* 34 */ u8 pad_34[8];
-    /* 3c */ u8 mUnk_3c[8];
-    /* 44 */ u8 mUnk_44[8];
-    /* 4c */ u8 mUnk_4c[8];
+    /* 3c */ u32 mUnk_3c[2];
+    /* 44 */ u32 mUnk_44[2];
+    /* 4c */ u32 mUnk_4c[2];
 } Unk01ff8e44;
 
 typedef struct Unk01ff8c50 {

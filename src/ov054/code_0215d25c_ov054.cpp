@@ -3,6 +3,21 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
+#include "ov054/code_0215e238_ov054.h"
+
+Unk0204c9a4W data_ov054_0216e16c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_0215e34c, 0x45, 0x51},
+                                    func_ov054_0215e2c4};
+
+extern "C" const Unk0216c014 data_ov054_0216c1f0 = {0, 0, 0};
+extern "C" const s32 data_ov054_0216c1dc[2] = {0x10000, 0};
+extern "C" const Unk0216c014 data_ov054_0216c208 = {0, 0x8000, 0x8000};
+extern "C" const s32 data_ov054_0216c1d4[2] = {-16384, -16384};
+extern "C" const u16 data_ov054_0216c1c4[2] = {0, 0};
+extern "C" const u16 data_ov054_0216c1cc[4] = {0x28, 0x20, 0, 0};
+extern "C" const s32 data_ov054_0216c1e4[3] = {0x3000, 0x6000, 0x6000};
+extern "C" const Unk0216c014 data_ov054_0216c1fc = {0, 0, 0x1c000};
+const Unk020a47a0 data_ov054_0216c214 = {0, 0xe000, 0x8000, 0xe000, 4, 0, 0xd3, 0xfffe, 0, func_ov000_02098c78};
+extern "C" const s16 data_ov054_0216c1c8[2] = {0, -32768};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -27,7 +42,7 @@ void UnkStruct_0215d25c::func_v68() {
     func_020448b4(&data_0208b6e8, v1.mUnk_04);
     func_0204485c(&data_0208b6e8, v1.mUnk_08);
     mUnk_4bc.mUnk_60 = data_0208b6e8;
-    mUnk_4bc.func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_4bc.func_v3(&mUnk_ec);
 }
 
 void UnkStruct_0215d25c::func_v67() {
@@ -78,7 +93,7 @@ s32 UnkStruct_0215d25c::func_v0() {
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
     ((UnkStruct_020a6c28 *) &mUnk_1d0)
-        ->func_ov000_020ab010((s32) this, &data_ov054_0216c1f0, &data_ov054_0216c1fc, &data_ov054_0216c208, 0);
+        ->func_ov000_020ab010(this, &data_ov054_0216c1f0, &data_ov054_0216c1fc, &data_ov054_0216c208, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov054_0216c214, 0);
     mUnk_120.func_ov000_020a46bc();
     mUnk_36c.mUnk_04 = 0x10;
@@ -188,7 +203,7 @@ BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
         if (mUnk_5b6 == 0) {
             if (mUnk_598 == 0) {
                 mUnk_5b8 = 1;
-                if ((u32) ((func_0200e6f4() & 0x7fff) * 3) >> 15 != 0) {
+                if (((func_0200e6f4() & 0x7fff) * 3) >> 15 != 0) {
                     mUnk_5b8 = 3;
                 }
                 mUnk_5b6 = 1;
@@ -411,7 +426,7 @@ void UnkStruct_0215d25c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
     if (mUnk_340 == 2) {
         return;
     }
-    s32 v1 = ((UnkStruct_020986e0 *) this)->func_ov000_0209a80c(a, 0x480, 1, 0);
+    s32 v1 = this->func_ov000_0209a80c(a, 0x480, 1, 0);
     if (v1 != 0) {
         if (v1 == 2) {
             return;
@@ -438,4 +453,59 @@ void UnkStruct_0215d25c::func_ov054_0215e1f0() {
         func_ov054_0215e238(&data_ov054_0217189c);
     }
     (this->*(*mUnk_54c))();
+}
+
+BOOL UnkStruct_0215d25c::func_ov054_0215e238(Unk0215d25cFn *a) {
+    if (mUnk_54c != a) {
+        if (mUnk_54c != 0) {
+            mUnk_5bd = -1;
+            (this->*(*mUnk_54c))();
+        }
+        mUnk_54c = a;
+        mUnk_5bd = 0;
+        (this->*(*mUnk_54c))();
+    }
+    return TRUE;
+}
+
+BOOL func_ov054_0215e2c4(void) {
+    NNSG3dResMdlSet *v1;
+    NNSG3dResMdl *v2;
+    Unk020207f4A *v3;
+    Unk020207f4B *v4;
+
+    Unk02022cb4 *v5 = func_02009c64(0x514, 0);
+    if (v5 != 0) {
+        v1 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v5);
+        v2 = OFFSET_PTR(NNSG3dResMdl, v1, *(u32 *) ((u8 *) v1 + v1->mDict.mOfsEntry + 12));
+        v3 = OFFSET_PTR(Unk020207f4A, v2, v2->mOfsMat);
+        v4 = OFFSET_PTR(Unk020207f4B, v3, *(u32 *) ((u8 *) v3 + v3->mUnk_04.mOfsEntry + 8));
+        data_ov054_02171898 = v4->mUnk_1c;
+    }
+    func_02009c64(0x513, 0);
+    func_02009c64(0x527, 0);
+    return TRUE;
+}
+
+UnkStruct_0215d25c *func_ov054_0215e34c(void) {
+    return new UnkStruct_0215d25c;
+}
+
+void func_ov054_0215e3a4(void) {
+    func_ov000_020a2eec();
+    func_0200dee0((u8 *) data_0208b168[13], 0);
+    func_02009d30(data_02085e30, 0x80);
+    if ((u8) (data_02085a20 & 2) != 0) {
+        func_02009d30(data_02086a30, 0x80);
+    }
+    func_02005a88();
+    if ((data_02085acc & 4) == 0) {
+        return;
+    }
+    func_02012a98(data_02088bdc.mUnk_20, (u8) data_02088bdc.mUnk_28, data_02085a2c);
+}
+
+void func_ov054_0215e444(void) {
+    func_0200dee0((u8 *) data_0208b168[13], 0);
+    func_02009b64();
 }

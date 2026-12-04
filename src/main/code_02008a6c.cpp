@@ -1,4 +1,154 @@
 #include "main/code_02008a6c.h"
+#include "main/code_02007f70.h"
+
+s8 data_0203a2cc = -1;
+char data_0203a384[] = "m20";
+char data_0203a314[] = "a08";
+char data_0203a34c[] = "m22";
+char data_0203a2fc[] = "m18";
+char data_0203a32c[] = "m1A";
+char data_0203a374[] = "m0A";
+char data_0203a36c[] = "m08";
+char data_0203a348[] = "a05";
+char data_0203a38c[] = "m19";
+char data_0203a33c[] = "m14";
+char data_0203a35c[] = "a09";
+char data_0203a358[] = "m1B";
+char data_0203a338[] = "m16";
+char data_0203a388[] = "m0C";
+char data_0203a2d4[] = "m05";
+char data_0203a368[] = "m12";
+char data_0203a37c[] = "m0E";
+char data_0203a378[] = "a03";
+char data_0203a2ec[] = "m00";
+char data_0203a350[] = "m1D";
+char data_0203a330[] = "m17";
+char data_0203a2f8[] = "mff";
+char data_0203a324[] = "m23";
+char data_0203a2e0[] = "a02";
+char data_0203a340[] = "m04";
+char data_0203a300[] = "m0F";
+char data_0203a354[] = "m10";
+char data_0203a328[] = "a00";
+char data_0203a308[] = "m11";
+char data_0203a2e4[] = "m06";
+char data_0203a30c[] = "m02";
+char data_0203a360[] = "a06";
+char data_0203a310[] = "m03";
+char data_0203a2e8[] = "m1C";
+char data_0203a304[] = "m1F";
+char data_0203a370[] = "m21";
+char data_0203a318[] = "m01";
+char data_0203a2d8[] = "m0B";
+char data_0203a31c[] = "m13";
+char data_0203a380[] = "m0D";
+char data_0203a320[] = "a0A";
+char data_0203a2f0[] = "a07";
+char data_0203a334[] = "m07";
+char data_0203a344[] = "a01";
+char data_0203a2f4[] = "m1E";
+char data_0203a2dc[] = "m15";
+char data_0203a2d0[] = "m09";
+char data_0203a364[] = "a04";
+char data_0203a398[] = "ARC0.narc";
+char data_0203a3a4[] = "card.narc";
+char data_0203a3b0[] = "jump.narc";
+char data_0203a3bc[] = "Dat_2D.narc";
+char data_0203a3c8[] = "casino.narc";
+char data_0203a3d4[] = "archive_end";
+char data_0203a3e0[] = "tranpu.narc";
+char data_0203a3ec[] = "Dat_Ice.narc";
+char data_0203a3fc[] = "p_heyho.narc";
+char data_0203a40c[] = "snowwar.narc";
+char data_0203a41c[] = "vs_amida.narc";
+char data_0203a42c[] = "mg_entry.narc";
+char data_0203a43c[] = "mg_luigi.narc";
+char data_0203a44c[] = "Dat_Fort.narc";
+char data_0203a45c[] = "Dat_Init.narc";
+char data_0203a46c[] = "Dat_Pipe.narc";
+char data_0203a47c[] = "pachinko.narc";
+char data_0203a48c[] = "bomthrow.narc";
+char data_0203a49c[] = "snowball.narc";
+char data_0203a4ac[] = "mg_common.narc";
+char data_0203a4bc[] = "mg_flower.narc";
+char data_0203a4cc[] = "vs_escape.narc";
+char data_0203a4dc[] = "mg_teresa.narc";
+char data_0203a4ec[] = "vs_flower.narc";
+char data_0203a4fc[] = "Dat_Field.narc";
+char data_0203a50c[] = "vs_mogura.narc";
+char data_0203a51c[] = "Dat_enemy.narc";
+char data_0203a52c[] = "vs_teresa.narc";
+char data_0203a53c[] = "vs_step_on.narc";
+char data_0203a54c[] = "vs_tamaire.narc";
+char data_0203a55c[] = "menu_title.narc";
+char data_0203a56c[] = "vs_riversi.narc";
+char data_0203a57c[] = "hanasagase.narc";
+char data_0203a5b4[] = "vs_pachinko.narc";
+char data_0203a5c8[] = "vs_snowball.narc";
+char data_0203a58c[] = "mgvs_common.narc";
+char data_0203a5a0[] = "menu_common.narc";
+char data_0203a5dc[] = "Dat_Basement.narc";
+char data_0203a5f0[] = "pazzle_panel.narc";
+char data_0203a604[] = "flower_yoshi.narc";
+char data_0203a618[] = "wrecking_crew.narc";
+char data_0203a62c[] = "mg_trampoline.narc";
+char data_0203a67c[] = "message_common.narc";
+char data_0203a640[] = "luigi_model_mg.narc";
+char data_0203a654[] = "mario_model_mg.narc";
+char data_0203a668[] = "mg_menu_common.narc";
+char data_0203a6a8[] = "vs_wrecking_crew.narc";
+char data_0203a690[] = "vs_balloon_fight.narc";
+void *(*data_0203a390[2])(FSFile *, s32) = {func_02008a6c, func_020089a0};
+Unk0203a6c0 data_0203a6c0[48] = {
+    {NULL, 0, 0xc000, 0xc01c, data_0203a328, data_0203a3bc, NULL},
+    {NULL, 0, 0xc100, 0xc10b, data_0203a344, data_0203a5dc, NULL},
+    {NULL, 0, 0xc200, 0xc20e, data_0203a2e0, data_0203a4fc, NULL},
+    {NULL, 0, 0xc300, 0xc30f, data_0203a378, data_0203a44c, NULL},
+    {NULL, 0, 0xc400, 0xc40e, data_0203a364, data_0203a3ec, NULL},
+    {NULL, 0, 0xc500, 0xc531, data_0203a348, data_0203a45c, NULL},
+    {NULL, 0, 0xc600, 0xc60e, data_0203a360, data_0203a46c, NULL},
+    {NULL, 0, 0xc700, 0xc714, data_0203a2f0, data_0203a51c, NULL},
+    {NULL, 0, 0xc800, 0xc80f, data_0203a314, data_0203a5a0, data_02026ce0},
+    {NULL, 0, 0xc900, 0xc92c, data_0203a35c, data_0203a55c, NULL},
+    {NULL, 0, 0xca00, 0xca06, data_0203a320, data_0203a67c, data_0203267c},
+    {NULL, 0, 0xcb00, 0xcb01, data_0203a2ec, data_0203a398, NULL},
+    {NULL, 0, 0xcc00, 0xcc0f, data_0203a318, data_0203a48c, NULL},
+    {NULL, 0, 0xcd00, 0xcd15, data_0203a30c, data_0203a3a4, NULL},
+    {NULL, 0, 0xce00, 0xce01, data_0203a310, data_0203a3c8, NULL},
+    {NULL, 0, 0xcf00, 0xcf06, data_0203a340, data_0203a604, NULL},
+    {NULL, 0, 0xd000, 0xd008, data_0203a2d4, data_0203a57c, NULL},
+    {NULL, 0, 0xd100, 0xd106, data_0203a2e4, data_0203a3b0, NULL},
+    {NULL, 0, 0xd200, 0xd210, data_0203a334, data_0203a640, NULL},
+    {NULL, 0, 0xd300, 0xd310, data_0203a36c, data_0203a654, NULL},
+    {NULL, 0, 0xd400, 0xd406, data_0203a2d0, data_0203a4ac, NULL},
+    {NULL, 0, 0xd500, 0xd504, data_0203a374, data_0203a42c, NULL},
+    {NULL, 0, 0xd600, 0xd608, data_0203a2d8, data_0203a4bc, NULL},
+    {NULL, 0, 0xd700, 0xd709, data_0203a388, data_0203a43c, NULL},
+    {NULL, 0, 0xd800, 0xd81c, data_0203a380, data_0203a668, NULL},
+    {NULL, 0, 0xd900, 0xd90a, data_0203a37c, data_0203a4dc, NULL},
+    {NULL, 0, 0xda00, 0xda06, data_0203a300, data_0203a62c, NULL},
+    {NULL, 0, 0xdb00, 0xdb02, data_0203a354, data_0203a58c, NULL},
+    {NULL, 0, 0xdc00, 0xdc02, data_0203a308, data_0203a3fc, NULL},
+    {NULL, 0, 0xdd00, 0xdd02, data_0203a368, data_0203a47c, NULL},
+    {NULL, 0, 0xde00, 0xde08, data_0203a31c, data_0203a5f0, NULL},
+    {NULL, 0, 0xdf00, 0xdf06, data_0203a33c, data_0203a49c, NULL},
+    {NULL, 0, 0xe000, 0xe00c, data_0203a2dc, data_0203a40c, NULL},
+    {NULL, 0, 0xe100, 0xe102, data_0203a338, data_0203a3e0, NULL},
+    {NULL, 0, 0xe200, 0xe206, data_0203a330, data_0203a41c, NULL},
+    {NULL, 0, 0xe300, 0xe30f, data_0203a2fc, data_0203a690, NULL},
+    {NULL, 0, 0xe400, 0xe40a, data_0203a38c, data_0203a4cc, NULL},
+    {NULL, 0, 0xe500, 0xe502, data_0203a32c, data_0203a4ec, NULL},
+    {NULL, 0, 0xe600, 0xe609, data_0203a358, data_0203a50c, NULL},
+    {NULL, 0, 0xe700, 0xe708, data_0203a2e8, data_0203a5b4, NULL},
+    {NULL, 0, 0xe800, 0xe80c, data_0203a350, data_0203a56c, NULL},
+    {NULL, 0, 0xe900, 0xe906, data_0203a2f4, data_0203a5c8, NULL},
+    {NULL, 0, 0xea00, 0xea07, data_0203a304, data_0203a53c, NULL},
+    {NULL, 0, 0xeb00, 0xeb09, data_0203a384, data_0203a54c, NULL},
+    {NULL, 0, 0xec00, 0xec02, data_0203a370, data_0203a52c, NULL},
+    {NULL, 0, 0xed00, 0xed07, data_0203a34c, data_0203a6a8, NULL},
+    {NULL, 0, 0xee00, 0xee06, data_0203a324, data_0203a618, NULL},
+    {NULL, 0, 0xee07, 0xee07, data_0203a2f8, data_0203a3d4, NULL},
+};
 
 void func_02009510(u32 p) {
     BOOL t;
@@ -54,7 +204,7 @@ void func_02009424(void) {
     } else {
         func_0206a7a8(2);
     }
-    data_02085d08 = func_02069c50(data_0203ab54, 3);
+    data_02085d08 = func_02069c50((const u8 *) "rom", 3);
     func_02009484();
     func_0200984c();
 }
@@ -90,7 +240,7 @@ u16 func_0200936c(u32 a) {
     return id.mFileId;
 }
 
-void *func_020092b0(u32 a, u32 b, s32 c, s32 d) {
+void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     FSFile f;
     void *r;
     void *m;
@@ -115,12 +265,12 @@ void *func_020092b0(u32 a, u32 b, s32 c, s32 d) {
     return r;
 }
 
-void func_02009288(void *a, s32 b) {
+void func_02009288(void *a, Unk02044cc8 *b) {
     func_02056ac4((struct Unk02056940 *) a);
     func_02044b20(b, a);
 }
 
-BOOL func_020091a4(u32 a, s32 b, s32 c) {
+BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c) {
     Unk0203a6c0 *p;
     void *m;
     s32 k;
@@ -148,21 +298,21 @@ BOOL func_020091a4(u32 a, s32 b, s32 c) {
             k = 16;
         }
         p->mUnk_04 = c;
-        func_0206a230(data_0203ab48);
+        func_0206a230((const u8 *) "/ARCHIVE");
         p->mUnk_00 = func_020092b0(p->mUnk_0c, p->mUnk_10, p->mUnk_04, k);
     }
     return p->mUnk_00 != 0;
 }
 
-BOOL func_02009190(u32 a, s32 b) {
+BOOL func_02009190(u32 a, Unk02044cc8 *b) {
     return func_020091a4(a, 0, b);
 }
 
-BOOL func_0200917c(u32 a, s32 b) {
+BOOL func_0200917c(u32 a, Unk02044cc8 *b) {
     return func_020091a4(a, 1, b);
 }
 
-BOOL func_02009134(s32 *a, s32 b, s32 c) {
+BOOL func_02009134(const s32 *a, s32 b, Unk02044cc8 *c) {
     while (*a != '/') {
         if (!func_020091a4(*a, b, c)) {
             return 0;
@@ -184,7 +334,7 @@ void func_020090f8(u32 a) {
     p->mUnk_04 = 0;
 }
 
-void func_020090d0(s32 *a) {
+void func_020090d0(const s32 *a) {
     while (*a != '/') {
         func_020090f8(*a);
         a++;
@@ -206,7 +356,7 @@ void func_02009084(void) {
     }
 }
 
-BOOL func_0200902c(s32 *a, s32 *b, s32 c, s32 d) {
+BOOL func_0200902c(s32 *a, s32 *b, s32 c, Unk02044cc8 *d) {
     while (*a != '/' && *b != '/' && *a == *b) {
         a++;
         b++;
@@ -293,7 +443,7 @@ FSFileID func_02008e2c(u32 a) {
 }
 
 BOOL func_02008e00(void *a) {
-    return func_0207d2a4((const u8 *) a, data_0203ab40, 4) == 0;
+    return func_0207d2a4((const u8 *) a, (const u8 *) "LZ77", 4) == 0;
 }
 
 s32 func_02008d80(FSFile *a, void *b, u32 c) {
@@ -336,9 +486,9 @@ s32 func_02008cd8(u32 a, void *b, u32 c) {
 
 void *func_02008a6c(FSFile *a, s32 b) {
     void *r;
-    s32 h;
+    Unk02044cc8 *h;
     void *m;
-    s32 g;
+    Unk02044cc8 *g;
     u32 n;
     u32 v1[2];
     s32 s;
@@ -364,8 +514,8 @@ void *func_02008a6c(FSFile *a, s32 b) {
             s = v1[1] >> 8;
             r = func_02044b3c(h, s, 4);
             if (r != 0) {
-                t = func_02044b78((struct Unk02044ba0 *) g, 0);
-                func_02044b78((struct Unk02044ba0 *) g, t & ~0x4000);
+                t = func_02044b78(g, 0);
+                func_02044b78(g, t & ~0x4000);
                 m = func_02044b3c(g, n - 4, -4);
                 if (m != 0) {
                     MI_CpuCopy8(&v1[1], m, 4);
@@ -375,7 +525,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                         func_020671c4(m, r);
                     }
                 } else {
-                    z = func_02044ea4((struct Unk02044cc8 *) g, -4);
+                    z = func_02044ea4(g, -4);
                     m = func_02044b3c(g, z, -4);
                     if (m != 0) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
@@ -388,7 +538,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                 if (m != 0) {
                     func_02044b20(g, m);
                 }
-                func_02044b78((struct Unk02044ba0 *) g, t);
+                func_02044b78(g, t);
                 n = s;
             }
         } else {

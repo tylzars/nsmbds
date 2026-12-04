@@ -12,7 +12,6 @@
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 #include "code_0204430c.h"
-struct Unk02044cc8;
 struct Unk0204f334;
 struct Unk0204f4e0B;
 struct Unk0204f4e0M;
@@ -79,8 +78,8 @@ extern u8 data_0203cfcc[];
 extern u8 data_0203cfdc[];
 extern u8 data_0203cfac[];
 extern u8 data_0203cf9c[];
-extern u32 data_02026c74[];
-extern Unk02022d98 data_02026c80[];
+extern const u32 data_02026c74[3];
+extern const Unk02022d98 data_02026c80[9];
 extern u16 data_0208b4f8;
 extern u16 data_0208b4fc;
 extern u16 data_0208b500;
@@ -92,7 +91,6 @@ extern Unk02022cb4 *data_0208b518;
 extern Unk02022cb4 *data_0208b524;
 
 extern "C" {
-struct Unk02044cc8;
 void func_02021eb8(Unk02021eb8 *a);
 void func_02021edc(Unk02021edc *a);
 }
@@ -109,7 +107,7 @@ Unk02021bf0 *func_02022aac(u32 a, UnkStruct_02039208 *b, void *c, Unk02022aacFn 
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
 void func_02022be4(void);
 u32 func_02022d68(void);
-Unk02022d98 *func_02022d98(s32 a);
+const Unk02022d98 *func_02022d98(s32 a);
 u32 func_0202308c(s32 a);
 void func_020232bc(void);
 s32 func_020232c8(s32 a);

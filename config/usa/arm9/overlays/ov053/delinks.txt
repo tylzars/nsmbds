@@ -5,3 +5,4 @@
 // provisional: file name and boundaries
 src/ov053/code_0215cc60_ov053.cpp:
     .text       start:0x0215cc60 end:0x0215ccc8
+    .bss        start:0x0215cce0 end:0x021874e0

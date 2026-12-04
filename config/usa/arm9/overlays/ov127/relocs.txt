@@ -1707,7 +1707,6 @@ from:0x020ada54 kind:load to:0x02031066 module:main
 from:0x020ae2c4 kind:load to:0x020360c2 module:main
 from:0x020ae408 kind:load to:0x021187f7 module:overlay(129)
 from:0x020aece8 kind:load to:0x02160310 module:overlay(53)
-from:0x020aeeac kind:load to:0x021188a7 module:overlay(129)
 from:0x020af1c4 kind:load to:0x02032012 module:main
 from:0x020af2f0 kind:load to:0x02166a04 module:overlay(53)
 from:0x020af3d0 kind:load to:0x02031017 module:main

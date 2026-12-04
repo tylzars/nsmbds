@@ -82,4 +82,4 @@ data_ov109_0218c638 kind:data(any) addr:0x0218c638
 data_ov109_0218c644 kind:data(any) addr:0x0218c644
 data_ov109_0218c660 kind:data(any) addr:0x0218c660
 data_ov109_0218c684 kind:data(any) addr:0x0218c684
-data_ov109_0218c7a0 kind:bss addr:0x0218c7a0
+data_ov109_0218c7a0 kind:bss(size=0x4) addr:0x0218c7a0

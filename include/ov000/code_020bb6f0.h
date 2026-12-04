@@ -26,9 +26,7 @@ extern u8 data_ov010_0212943c;
 extern s32 data_ov000_020cad54;
 extern s32 data_ov000_020cad2c;
 
-struct Unk020af0cc;
+class UnkStruct_020b2408;
 
-void func_ov000_020aeef4(void);
-void func_ov000_020af96c(void);
 void func_ov000_020b02ac(u16 a);
 

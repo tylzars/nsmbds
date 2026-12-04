@@ -98,7 +98,7 @@ BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 func_ov000_0209a0e8(void);
 void func_ov000_0209a990(UnkStruct_02039208 *a, u32 b, s32 c);
 void func_ov000_0209aa5c(UnkStruct_02039208 *a, u32 b, s32 c);
-void func_ov000_0209aad0(u32 a, u32 b, s32 c);
+void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c);
 void func_ov000_0209ab04(s32 a, s32 b);
 void func_ov000_0209ac0c(UnkStruct_02039208 *a, u32 b, s32 c);
 u8 func_ov000_0209ac8c(void *a, UnkStruct_02039208 *b);
@@ -116,6 +116,7 @@ struct Unk0201eef8A;
 struct Unk0209dab8A;
 
 struct Unk020abcfcB;
+struct Unk0216c014;
 
 class UnkStruct_020986e0;
 class UnkStruct_021284e8;
@@ -213,7 +214,7 @@ public:
     u32 func_ov000_020991f8();
     BOOL func_ov000_02099250(s32 a, s32 b);
     BOOL func_ov000_02099354(s32 a);
-    BOOL func_ov000_020993ec(s16 *a, s16 *b);
+    BOOL func_ov000_020993ec(const s16 *a, const s16 *b);
     void func_ov000_02099440();
     void func_ov000_02099884(u8 a);
     void func_ov000_020998e4(s32 a, s32 b, s32 c);
@@ -418,7 +419,7 @@ struct Unk0209dab8C {
 class UnkStruct_020391f8;
 class UnkStruct_0201325c;
 UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
-void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
+class UnkStruct_020b2408;
 void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 u32 func_0202046c(s32 a);
@@ -437,7 +438,7 @@ void func_ov000_0209e038(void);
 extern s32 data_02085a84;
 extern s32 data_02085a98;
 extern s16 data_0208b350[];
-extern s32 data_ov000_020cad40;
+extern UnkStruct_020b2408 *data_ov000_020cad40;
 extern Unk0209dab8B data_ov000_020ca32c[];
 
 
@@ -598,7 +599,7 @@ extern const s8 data_ov000_020c1f78[12];
 extern const s32 data_ov000_020c1f9c[3];
 extern const s8 data_ov000_020c1f84[12];
 extern const s8 data_ov000_020c1f90[12];
-extern const Unk020abcfcB data_ov000_020c1fa8;
+extern const Unk0216c014 data_ov000_020c1fa8;
 extern const u8 data_ov000_020c1fb8[16];
 extern const u16 data_ov000_020c1fc8[8];
 extern const s32 data_ov000_020c1fd8[6];

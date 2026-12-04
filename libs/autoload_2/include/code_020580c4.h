@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-void func_020580c4(u32 a, s32 b, s32 c, s32 d);
-void func_020580f8(Vec3 *a);
+void func_020580c4(u32 a, s16 b, s16 c, s16 d);
+void func_020580f8(const Vec3 *a);
 void func_02058120(Vec3 *a);
 void func_02058148(void);
 void func_02058184(void);

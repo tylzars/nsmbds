@@ -9,8 +9,6 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0204c9a4W data_ov038_02143490 = {{func_ov038_0214329c, 0x9a, 0xb3}, func_ov038_02143284};
 
-UnkStruct_021434a4::~UnkStruct_021434a4() {}
-
 s32 UnkStruct_021434a4::func_v6() {
     func_ov038_02143190();
     return TRUE;
@@ -20,7 +18,7 @@ s32 UnkStruct_021434a4::func_v0() {
     mUnk_402 = mUnk_08 >> 8;
     mUnk_11d = 0;
     mUnk_3b4 = 1;
-    func_ov038_021431c4(data_ov038_02143488);
+    func_ov038_021431c4(&UnkStruct_021434a4::func_ov038_02142f6c);
     return TRUE;
 }
 
@@ -67,7 +65,7 @@ s32 UnkStruct_021434a4::func_ov038_021430a4(UnkStruct_020986e0 *a) {
     s8 v1 = a->mUnk_11e;
     UnkStruct_02039208 *r = &data_ov000_020caed8[v1];
     s32 v2 = r->x;
-    u8 v3 = (u32) (v2 & 0x80000000) >> 31;
+    u8 v3 = (v2 & 0x80000000) >> 31;
     s32 v4 = data_ov000_020cada4[v1];
     s32 v5 = data_ov000_020cae1c[v1];
     s32 v6 = v4 >> 1;

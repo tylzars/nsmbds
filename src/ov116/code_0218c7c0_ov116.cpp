@@ -75,27 +75,27 @@ void UnkStruct_ov116_0218c7c0::func_ov116_0218c960(s32 a, s32 b) {
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218ca24(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b) {
     func_ov010_020f5d4c(&mUnk_08);
-    *((vu32 *) 0x04000500) = 3;
+    reg_G3_BEGIN_VTXS = 3;
     s32 v3 = (s16) (a->mUnk_08 >> 6);
     s32 v1 = (s16) (a->mUnk_04 >> 8);
     s32 v2 = (s16) (a->mUnk_04 >> 6);
-    *((vu32 *) 0x04000488) = (u16) v1;
-    *((vu32 *) 0x0400048c) = (u16) v2 | (u16) v3 << 16;
-    *((vu32 *) 0x0400048c) = 0;
-    *((vu32 *) 0x04000488) = (u16) v1 | 0x2300000;
-    *((vu32 *) 0x04000494) = -0x4c00000 | (u16) v2;
+    reg_G3_TEXCOORD = (u16) v1;
+    reg_G3_VTX_16 = (u16) v2 | (u16) v3 << 16;
+    reg_G3_VTX_16 = 0;
+    reg_G3_TEXCOORD = (u16) v1 | 0x2300000;
+    reg_G3_VTX_XY = -0x4c00000 | (u16) v2;
     a++;
     do {
         s32 v6 = (s16) (a->mUnk_04 >> 6);
         s32 v7 = (s16) (a->mUnk_08 >> 6);
         s32 v5 = (s16) (a->mUnk_04 >> 8);
         a++;
-        *((vu32 *) 0x04000488) = (u16) v5;
-        *((vu32 *) 0x04000494) = (u16) v6 | (u16) v7 << 16;
-        *((vu32 *) 0x04000488) = (u16) v5 | 0x2300000;
-        *((vu32 *) 0x04000494) = -0x4c00000 | (u16) v6;
+        reg_G3_TEXCOORD = (u16) v5;
+        reg_G3_VTX_XY = (u16) v6 | (u16) v7 << 16;
+        reg_G3_TEXCOORD = (u16) v5 | 0x2300000;
+        reg_G3_VTX_XY = -0x4c00000 | (u16) v6;
     } while (a < b);
-    *((vu32 *) 0x04000504) = 0;
+    reg_G3_END_VTXS = 0;
 }
 
 BOOL UnkStruct_ov116_0218c7c0::func_ov116_0218cb44() {
@@ -105,8 +105,6 @@ BOOL UnkStruct_ov116_0218c7c0::func_ov116_0218cb44() {
 void func_ov116_0218cb74(void) {
     func_02009c64(0x55b, 0);
 }
-
-UnkStruct_0218efd4::~UnkStruct_0218efd4() {}
 
 s32 UnkStruct_0218efd4::func_v9() {
     func_01ff9010();
@@ -123,8 +121,8 @@ BOOL UnkStruct_0218efd4::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
-    MIi_CpuClear32(0x10000, (u32 *) mUnk_1bc0, mUnk_1cd4);
-    MIi_CpuClear32(0x10000, (u32 *) mUnk_1c48, mUnk_1cd4);
+    MIi_CpuClear32(0x10000, mUnk_1bc0, mUnk_1cd4);
+    MIi_CpuClear32(0x10000, mUnk_1c48, mUnk_1cd4);
     func_ov116_0218d528();
     func_ov116_0218d298();
     func_ov116_0218d200();
@@ -141,7 +139,7 @@ s32 UnkStruct_0218efd4::func_v0() {
     }
     mUnk_3b4 = 1;
     mUnk_5c.z = 0x180000;
-    u8 *p = (u8 *) mUnk_1cd0;
+    u8 *p = mUnk_1cd0;
     p[0] = 0;
     p[1] = 0;
     s32 v1 = mUnk_08 & 0xf;
@@ -385,7 +383,7 @@ void UnkStruct_0218efd4::func_ov116_0218d558() {
 }
 
 void UnkStruct_0218efd4::func_ov116_0218d5dc() {
-    MIi_CpuClear32(0, (u32 *) mUnk_1284, 0x198);
+    MIi_CpuClear32(0, mUnk_1284, 0x198);
     s32 v1 = -0x84000;
     UnkStruct_020030d8 *v2 = mUnk_1284;
     UnkStruct_020030d8 *v3 = mUnk_1cd8;
@@ -395,7 +393,7 @@ void UnkStruct_0218efd4::func_ov116_0218d5dc() {
         v2++;
         v1 += 0x8000;
     } while (v2 < v3);
-    MIi_CpuCopy32((u32 *) mUnk_1284, (u32 *) mUnk_141c, 0x198);
+    MIi_CpuCopy32(mUnk_1284, mUnk_141c, 0x198);
 }
 
 s32 UnkStruct_0218efd4::func_v15() {

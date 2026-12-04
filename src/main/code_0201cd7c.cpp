@@ -299,7 +299,7 @@ s32 UnkStruct_0201d9b8::func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e
         }
         if (p != 0) {
             mUnk_2c = a->mUnk_4c;
-            mUnk_28 = func_02045e10((UnkStruct_020391e8 *) &l);
+            mUnk_28 = l.func_02045e10();
             if (e != 0) {
                 mUnk_28 -= 0x8000;
             }

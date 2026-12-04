@@ -26,12 +26,12 @@ public:
     UnkStruct_ov129_02125378D();
     virtual ~UnkStruct_ov129_02125378D();
     virtual void func_v2();
-    virtual void func_v3(Vec3 *a);
+    virtual void func_v3(const Vec3 *a);
     void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
     BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
 
     /* 04 */ u8 pad_04[0x54];
-    /* 58 */ Unk0205a094 *mUnk_58;
+    /* 58 */ NNSG3dResMdl *mUnk_58;
     /* 5c */ u8 pad_5c[0x4];
     /* 60 */ MtxFx43 mUnk_60;
     /* 90 */ UnkStruct_0201fe74 mUnk_90;
@@ -123,12 +123,12 @@ extern Unk0205a70c **data_ov129_02118828[];
 
 extern s32 data_ov129_02118834[];
 extern s32 data_ov129_02118864[][4];
-extern s32 data_ov129_02114f5c[];
-extern s32 data_ov129_02114f4c[];
-extern Vec3 data_ov129_02114f40;
+extern const s32 data_ov129_02114f5c[];
+extern const s32 data_ov129_02114f4c[];
+extern const Vec3 data_ov129_02114f40;
 extern u16 data_ov129_02118740;
 extern u16 data_ov129_0211873c;
-extern s32 *data_ov129_021219f8;
+extern const s32 *data_ov129_021219f8;
 extern s32 data_ov129_02121a20;
 extern s32 data_ov127_020b8630;
 

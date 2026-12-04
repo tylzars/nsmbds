@@ -1,5 +1,7 @@
 #include "ov127/code_0209f7d4_ov127.h"
 
+const MtxFx43 data_ov127_020a6ddc = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_0209ce28::func_ov127_0209f7d4() {
@@ -24,9 +26,9 @@ void UnkStruct_0209f540::func_ov127_0209f828() {
 void UnkStruct_0209f540::func_ov127_0209f854() {
     s32 i;
     UnkStruct_02039208 v(0, 0, -0xff8);
-    func_02045808((UnkStruct_02039208 *) &v, 0);
-    func_02045760((UnkStruct_02039208 *) &v, 0x600);
-    func_020580c4(0, (s16) v.x, (s16) v.y, (s16) v.z);
+    v.func_02045808(0);
+    v.func_02045760(0x600);
+    func_020580c4(0, v.x, v.y, v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_0205a010(mUnk_13f8.mUnk_58, 0x2bff);
     func_02059fd0(mUnk_13f8.mUnk_58, 0x1211);
@@ -52,11 +54,11 @@ void UnkStruct_0209f540::func_ov127_0209f984() {
 
 BOOL UnkStruct_0209f540::func_ov127_0209f9f0() {
     NNSG3dResFileHeader *a = func_ov130_02124a00(&mUnk_14a4);
-    void *b = func_ov130_021249cc(&mUnk_14b4);
+    Unk0205a70c *b = func_ov130_021249cc(&mUnk_14b4);
     func_ov130_021249cc(&mUnk_14bc);
     func_ov130_021249cc(&mUnk_14c4);
     func_ov130_021249cc(&mUnk_14cc);
-    mUnk_13f8.func_ov130_021252a4(a, (Unk0205a70c *) b, 0, 0, 0);
+    mUnk_13f8.func_ov130_021252a4(a, b, 0, 0, 0);
     func_ov127_0209f77c();
     NNSG3dResFileHeader *c = func_ov130_02124a00(&mUnk_14ac);
     s32 i;

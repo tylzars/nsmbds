@@ -7,21 +7,25 @@
 
 // provisional: file name and boundaries
 src/ov020/code_0212f900_ov020.cpp:
-    .text       start:0x0212f900 end:0x0212fec8
+    .text       start:0x0212f900 end:0x021315b8
+    .rodata     start:0x02132ea8 end:0x02132f00
+    .data       start:0x02133090 end:0x021331b0
 
 // provisional: file name and boundaries
-src/ov020/code_0212fec8_ov020.cpp:
-    .text       start:0x0212fec8 end:0x02130428
-
-// provisional: file name and boundaries
-src/ov020/code_02130428_ov020.cpp:
-    .text       start:0x02130428 end:0x02131394
-
-// provisional: file name and boundaries
-src/ov020/code_02131394_ov020.cpp:
-    .text       start:0x02131394 end:0x0213288c
-
-// provisional: file name and boundaries
-src/ov020/code_0213288c_ov020.cpp:
-    .text       start:0x0213288c end:0x02132ea8
+src/ov020/code_021315b8_ov020.cpp:
+    .text       start:0x021315b8 end:0x02132744
+    .rodata     start:0x02132f00 end:0x02132f34
+    .ctor       start:0x02132ffc end:0x02133000
     .init       start:0x02132f94 end:0x02132ffc
+
+// provisional: file name and boundaries
+src/ov020/code_02132744_ov020.cpp:
+    .text       start:0x02132744 end:0x021329b0
+    .rodata     start:0x02132f34 end:0x02132f94
+    .data       start:0x021332f4 end:0x02133414
+
+// provisional: file name and boundaries
+src/ov020/code_021329b0_ov020.cpp:
+    .text       start:0x021329b0 end:0x02132ea8
+    .data       start:0x02133414 end:0x02133534
+    .bss        start:0x02133558 end:0x02133578

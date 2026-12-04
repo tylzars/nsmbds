@@ -8,7 +8,7 @@
 
 class UnkStruct_02126e40 : public UnkStruct_02126d18 {
 public:
-    virtual ~UnkStruct_02126e40();
+    virtual ~UnkStruct_02126e40() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();
 };
@@ -35,3 +35,8 @@ extern Unk02126d18FnA data_ov010_02126f4c;
 BOOL func_ov010_020e9a54(void);
 UnkStruct_02126e40 *func_ov010_020e9eb0(void);
 
+struct Unk02126e2c {
+    /* 00 */ UnkStruct_02126e40 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ BOOL (*mUnk_08)(void);
+};

@@ -13,7 +13,7 @@ typedef struct Unk0212f714 {
     /* 0e */ u8 pad_0e[2];
 } Unk0212f714;
 
-extern Unk0212f714 *data_ov011_0212f714[];
+extern const Unk0212f714 *data_ov011_0212f714[];
 
 struct Unk020876b2 {
     /* 00 */ u16 mUnk_00;

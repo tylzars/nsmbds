@@ -7,15 +7,15 @@
 
 extern Unk020d76e0Fn data_ov009_020dc11c[];
 extern Unk020d7d24Fn data_ov009_020dc168[];
-extern Unk020d98f4 data_ov009_020d98f4[];
+extern const Unk020d98f4 data_ov009_020d98f4[];
 
-UnkStruct_020d5d8c *func_ov009_020d76a8(void);
+UnkStruct_0201325c *func_ov009_020d76a8(void);
 BOOL func_ov009_020d7740(void);
-UnkStruct_020d76e0 *func_ov009_020d7cf0(void);
+UnkStruct_0201325c *func_ov009_020d7cf0(void);
 void func_ov009_020d75ac(void *a);
 void func_ov009_020d7c3c(void *a);
 BOOL func_ov009_020d84e4(void);
 void func_ov009_020d8514(void *a);
-UnkStruct_020d875c *func_ov009_020d8848(void);
+UnkStruct_0201325c *func_ov009_020d8848(void);
 void func_ov009_020d8870(s32 *a, s32 b, s16 c);
 void func_ov009_020d88c8(s32 *a, s32 b, s16 c);

@@ -2,6 +2,7 @@
 #include "code_02066e98.h"
 #include "code_01ff8548.h"
 #include "code_01ffa244.h"
+#include "code_0205803c.h"
 
 typedef struct Unk01ff9144 {
     u32 mUnk_00;
@@ -20,7 +21,6 @@ extern Unk01ff9144 *data_02092bb0;
 extern u32 data_02092bb8;
 extern u32 data_02085714;
 extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c, u32 d);
-extern Unk027e00c8 data_027e00c8;
 extern Unk01ff91dc data_0208feb0[];
 extern u32 data_0208029c[];
 extern u8 data_020802bc[][4];
@@ -326,11 +326,11 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
             if (*((u16 *) (g + 0x1e)) & 0x20) {
                 r->mUnk_00 |= 0x20;
             }
-            r->mUnk_04 = data_027e00c8.mUnk_94 & ~data_0208029c[c->mUnk_1e >> 6 & 7] |
-                        c->mUnk_04 & data_0208029c[c->mUnk_1e >> 6 & 7];
-            r->mUnk_08 = data_027e00c8.mUnk_98 & ~data_0208029c[c->mUnk_1e >> 9 & 7] |
-                        c->mUnk_08 & data_0208029c[c->mUnk_1e >> 9 & 7];
-            r->mUnk_0c = data_027e00c8.mUnk_9c & ~c->mUnk_10 | c->mUnk_0c & c->mUnk_10;
+            r->mUnk_04 = data_027e00c8.mPrmMatColor0 & ~data_0208029c[c->mUnk_1e >> 6 & 7] |
+                         c->mUnk_04 & data_0208029c[c->mUnk_1e >> 6 & 7];
+            r->mUnk_08 = data_027e00c8.mPrmMatColor1 & ~data_0208029c[c->mUnk_1e >> 9 & 7] |
+                         c->mUnk_08 & data_0208029c[c->mUnk_1e >> 9 & 7];
+            r->mUnk_0c = data_027e00c8.mPrmPolygonAttr & ~c->mUnk_10 | c->mUnk_0c & c->mUnk_10;
             r->mUnk_10 = c->mUnk_14;
             r->mUnk_14 = c->mUnk_1c;
             if (c->mUnk_1e & 1) {

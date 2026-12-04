@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+class UnkStruct_020b2408;
 #include "itcm/code_01fff93c.h"
 #include "code_01ffef50.h"
 #include "code_0204baf0.h"
@@ -30,17 +32,16 @@ u32 func_ov000_020a9cf4(u32 a, u16 b);
 s32 func_ov000_020aab74(void *a, s32 b);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
-void func_ov000_020ae638(s32 a, u32 b, u16 c, u16 d);
-s32 func_ov000_020af8f0(s32 a, u16 b, u16 c, s32 d);
+class UnkStruct_020b2408;
 u32 func_0202040c(s32 a);
 BOOL func_02020354(s32 a);
-void func_ov000_0209aad0(u32 a, u32 b, s32 c);
+void func_ov000_0209aad0(UnkStruct_02039208 *a, u32 b, s32 c);
 
-extern u8 data_ov000_020c2598[];
-extern u8 data_ov000_020c25ac[];
-extern u8 data_ov000_020c25c0[];
-extern Unk020c28f4 data_ov000_020c28f4[];
-extern Unk020c2abc data_ov000_020c2abc[];
+extern const u8 data_ov000_020c2598[20];
+extern const u8 data_ov000_020c25ac[20];
+extern const u8 data_ov000_020c25c0[20];
+extern const Unk020c28f4 data_ov000_020c28f4[19];
+extern const Unk020c2abc data_ov000_020c2abc[19];
 extern u8 data_ov000_020c7008[];
 extern u8 data_02039208[];
 extern u8 data_020391e8[];

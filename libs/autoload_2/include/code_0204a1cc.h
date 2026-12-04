@@ -22,23 +22,6 @@ typedef struct Unk0204a1ccC {
     /* 1a */ u8 mUnk_1a[0x3a];
 } Unk0204a1ccC;
 
-typedef struct Unk0204a1ccD {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06[6];
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 mUnk_1a[0x18];
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-} Unk0204a1ccD;
-
 typedef struct Unk0204a1ccE {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

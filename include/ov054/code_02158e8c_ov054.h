@@ -2,8 +2,6 @@
 
 #include "ov054/code_02157a40_ov054.h"
 
-extern u16 data_ov054_0216c108[];
-extern s32 data_ov054_0216c120[];
 extern Unk0216d9f4Fn data_ov054_021717a0;
 extern Unk0216d9f4Fn data_ov054_021717b0;
 

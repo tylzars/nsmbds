@@ -55,14 +55,14 @@ s32 UnkStruct_02105e3c::func_v0() {
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
-    func_02008784(0xdf01, (void *) (G2_GetBG2CharPtr() + 0x4000));
-    func_02008784(0xdf00, (void *) G2_GetBG3ScrPtr());
+    func_02008784(0xdf01, (u8 *) G2_GetBG2CharPtr() + 0x4000);
+    func_02008784(0xdf00, G2_GetBG3ScrPtr());
     void *a = func_020087f0(0xdf02);
     func_02007684(a, 256);
     GX_LoadBGPltt(a, 256, 256);
     func_020087c0(a);
     a = func_020087f0(0xe904);
-    func_02067258((const u8 *) a, (u16 *) 0x6400000);
+    func_02067258(a, (u16 *) 0x6400000);
     func_020087c0(a);
     a = func_020087f0(0xe905);
     func_02007684(a, 256);

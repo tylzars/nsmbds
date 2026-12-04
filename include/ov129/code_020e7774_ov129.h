@@ -32,15 +32,15 @@ struct Unk02099f14B {
 };
 
 s32 func_ov130_02123178(s32 a, s32 b, s32 c, s16 d);
-Unk0208b604 *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
+Unk020247c8 *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
 extern void *data_ov127_020b4974[];
 
-extern s32 data_ov129_021157cc[];
-extern s32 data_ov129_02115814[];
-extern s32 data_ov129_02115824[];
-extern s32 data_ov129_02115834[];
-extern s32 data_ov129_02115844[];
-extern s32 data_ov129_02115854[];
+extern const s32 data_ov129_021157cc[];
+extern const s32 data_ov129_02115814[];
+extern const s32 data_ov129_02115824[];
+extern const s32 data_ov129_02115834[];
+extern const s32 data_ov129_02115844[];
+extern const s32 data_ov129_02115854[];
 
 typedef void (UnkStruct_020e7260::*Unk020e7260Fn)(s32);
 extern Unk020e7260Fn data_ov129_02121f4c[];

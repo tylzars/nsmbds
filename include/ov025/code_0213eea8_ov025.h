@@ -14,4 +14,4 @@ public:
 };
 
 BOOL func_ov025_0213f010(void);
-UnkStruct_0213eea8B *func_ov025_0213f044(void);
+UnkStruct_0201325c *func_ov025_0213f044(void);

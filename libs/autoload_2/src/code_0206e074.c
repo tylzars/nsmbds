@@ -16,7 +16,7 @@ extern u8 data_02096280[];
 extern Unk0206ebdc data_02096920;
 extern u32 data_02096900;
 extern u32 data_02096260;
-extern void *data_020942b4[];
+extern Unk020942b4 data_020942b4;
 
 extern void func_02000b44(u32 a);
 extern void func_020045ec(void);
@@ -57,7 +57,7 @@ static inline void func_0206ee38_inline(void) {
     d->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
-        func_02064fcc((Unk02064dd8 *)d->mUnk_44);
+        func_02064fcc(&d->mUnk_44);
     }
     OS_RestoreInterrupts(g);
     if (e != 0) {
@@ -238,7 +238,7 @@ void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 
         func_0206e2c4(func_0206eacc);
         return;
     }
-    p->mUnk_104 = data_020942b4[1];
+    p->mUnk_104 = data_020942b4.mUnk_04;
     func_0206eacc(p);
 }
 
@@ -327,7 +327,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     a->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &a->mUnk_10c);
     if (a->mUnk_114 & 0x10) {
-        func_02064fcc((Unk02064dd8 *)a->mUnk_44);
+        func_02064fcc(&a->mUnk_44);
     }
     OS_RestoreInterrupts(l);
     if (j != 0) {
@@ -359,7 +359,7 @@ s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 
         func_0206e2c4((void (*)(void *a)) func_0206e74c);
         return 1;
     }
-    data_020962e0.mUnk_104 = data_020942b4[1];
+    data_020962e0.mUnk_104 = data_020942b4.mUnk_04;
     func_0206e74c(p);
     return p->mUnk_00->mUnk_00 == 0;
 }
@@ -388,7 +388,7 @@ s32 func_0206e4fc(s32 a) {
     p->mUnk_3c = 0;
     OS_RestoreInterrupts(b);
     func_0206e30c(a);
-    data_020962e0.mUnk_104 = data_020942b4[1];
+    data_020962e0.mUnk_104 = data_020942b4.mUnk_04;
     func_0206f0a8(p, 2, 1);
     p->mUnk_00->mUnk_0c = 0;
     p->mUnk_00->mUnk_10 = p->mUnk_120;
@@ -400,7 +400,7 @@ s32 func_0206e4fc(s32 a) {
     p->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &p->mUnk_10c);
     if (p->mUnk_114 & 0x10) {
-        func_02064fcc((Unk02064dd8 *)p->mUnk_44);
+        func_02064fcc(&p->mUnk_44);
     }
     OS_RestoreInterrupts(b);
     if (d != 0) {
@@ -491,11 +491,11 @@ void func_0206e30c(s32 a) {
 void func_0206e2c4(void (*a)(void *a)) {
     Unk0206dfdc *const p = &data_020962e0;
     void (*b)(void *a) = a;
-    func_02064e9c((Unk02064dd8 *)p->mUnk_44, p->mUnk_108);
-    p->mUnk_104 = p->mUnk_44;
+    func_02064e9c(&p->mUnk_44, p->mUnk_108);
+    p->mUnk_104 = &p->mUnk_44;
     p->mUnk_40 = b;
     p->mUnk_114 |= 8;
-    func_02064fcc((Unk02064dd8 *)p->mUnk_44);
+    func_02064fcc(&p->mUnk_44);
 }
 
 static inline s32 CARDi_LockResource_inline(Unk0206dfdc *p) {
@@ -559,8 +559,8 @@ void func_0206e084(void) {
     p->mUnk_10 = (p->mUnk_14 = 0);
     p->mUnk_10c = (p->mUnk_110 = 0);
     p->mUnk_108 = 4;
-    func_020651e4((Unk02064dd8 *)p->mUnk_44, (void (*)(u32))func_0206f1fc, 0, (u8 *)&data_02096900, 0x400, p->mUnk_108);
-    func_02064fcc((Unk02064dd8 *)p->mUnk_44);
+    func_020651e4(&p->mUnk_44, (void (*)(u32)) func_0206f1fc, 0, (u8 *) &data_02096900, 0x400, p->mUnk_108);
+    func_02064fcc(&p->mUnk_44);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))func_0206f258);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         return;

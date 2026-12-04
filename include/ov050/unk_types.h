@@ -37,7 +37,7 @@ extern const s16 data_ov050_02148298[2];
 extern const s32 data_ov050_0214829c[2];
 extern const s32 data_ov050_021482a4[3];
 extern const s32 data_ov050_021482b0[3];
-extern const s32 data_ov050_021482bc[3];
+extern const Unk0216c014 data_ov050_021482bc;
 extern const s32 data_ov050_021482c8[3];
 extern const u16 data_ov050_021482d4[4][2];
 extern const s32 data_ov050_021482f4[3][2];
@@ -49,7 +49,7 @@ class UnkStruct_020a4820;
 class UnkStruct_021483c4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021483c4() {}
-    virtual ~UnkStruct_021483c4();
+    virtual ~UnkStruct_021483c4() {}
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual s32 func_v15();

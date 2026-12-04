@@ -27,8 +27,6 @@ static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *a, Unk021799c0Fn *b
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_ov080_021799c0::~UnkStruct_ov080_021799c0() {}
-
 void UnkStruct_ov080_021799c0::func_v67() {
     if (mUnk_4bc.mUnk_e2 == 0) {
         ((UnkStruct_020ccb50 *) &mUnk_4bc)->func_ov010_020ccb90();
@@ -176,7 +174,7 @@ void func_ov080_0217a008(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_02044734(&data_0208b6e8, v1->mUnk_5e0);
-    func_0200b26c((s32 *) &data_0208b6e8, (s32 *) &a->mJntAnmResult->mRot);
+    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_ov080_021799c0::func_ov080_0217a068(void *a) {
@@ -485,9 +483,7 @@ BOOL UnkStruct_ov080_021799c0::func_ov080_0217aa9c() {
         mUnk_cc.x = 0;
         mUnk_cc.y = 0;
         mUnk_cc.z = 0;
-        ((UnkStruct_020a6c28 *) &mUnk_1d0)
-            ->func_ov000_020ab010((s32) this, (Unk020abcfcB *) data_ov080_0217d29c, 0,
-                                  (Unk020abcfcB *) data_ov080_0217d2a8, 0);
+        ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov080_0217d29c, 0, &data_ov080_0217d2a8, 0);
         mUnk_5f4 = 0;
         mUnk_606 = 0;
         mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
@@ -860,7 +856,7 @@ void UnkStruct_ov080_021799c0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e
     mUnk_5f8 = 0x40;
     mUnk_5fa = 0x1000;
     if (mUnk_600 != 0) {
-        u8 v2 = ((u32) a->mUnk_3c[0] & 0x80000000) >> 31;
+        u8 v2 = (a->mUnk_3c[0] & 0x80000000) >> 31;
         if (func_ov011_0212bba4(b) == 1) {
             if (mUnk_2bd == v2) {
                 return;
@@ -928,7 +924,7 @@ const s32 data_ov080_0217d284[2] = {0x800, -0x800};
 const s32 data_ov080_0217d27c[2] = {0x1000, -0x1000};
 const s32 data_ov080_0217d274[2] = {0x2000, 0x1000};
 const s32 data_ov080_0217d26c[2] = {0x100, 0x100};
-const s32 data_ov080_0217d29c[3] = {0, 0, 0};
-const s32 data_ov080_0217d2a8[3] = {0, 0x10000, 0x7000};
+const Unk0216c014 data_ov080_0217d29c = {0, 0, 0};
+const Unk0216c014 data_ov080_0217d2a8 = {0, 0x10000, 0x7000};
 const Unk020a47a0 data_ov080_0217d2b4 = {0, 0x1000, 0x6000, 0x7000, 4, 0, 0x93, 0xfffe, 0, func_ov000_02098c78};
 Unk0204c9a4W data_ov080_0217d6e0 = {{func_ov080_0217b880, 0x75, 0x87}, func_ov080_0217b84c};

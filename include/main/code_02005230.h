@@ -22,7 +22,6 @@
 #include "code_02046080.h"
 #include "code_02060f04.h"
 #include "code_02044cc8.h"
-struct Unk02044cc8;
 
 typedef struct UnkStruct_020859b8 {
     /* 0x00 */ u32 mUnk_00[4];
@@ -39,8 +38,8 @@ extern void (*data_02039814)(void);
 extern s32 (*data_0203981c)(void);
 extern s32 (*data_02039820)(void);
 extern void (*data_02039818)(void);
-extern void (*data_02039830[])(void);
-extern void (*data_02039828[])(void);
+extern void (*data_02039830[2])(void);
+extern void (*data_02039828[2])(void);
 extern u8 data_02085978;
 extern u16 data_02085980;
 extern u8 data_02085970;
@@ -60,13 +59,10 @@ extern u8 data_02085998;
 extern u8 data_027e0000[];
 extern u8 data_020859dc;
 extern u32 data_020859e0;
-extern u32 data_0208b730;
-extern s32 data_0208b72c;
-extern s32 data_0208b720;
 extern u16 *data_020859ec;
 extern u16 *data_020859e8;
 extern u16 data_02039218[];
-extern u16 data_02039838[];
+extern u16 data_02039838[48];
 
 #ifdef __cplusplus
 extern "C" {
@@ -75,7 +71,6 @@ extern "C" {
 u32 func_01ffa5d8(void);
 u32 func_01ffa600(void);
 u32 func_01ffa6a0(void);
-struct Unk02044cc8;
 #ifdef __cplusplus
 }
 #endif

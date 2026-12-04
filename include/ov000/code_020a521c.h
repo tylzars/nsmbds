@@ -26,12 +26,6 @@ public:
     /* 0x0c */ s32 mUnk_0c;
 };
 
-void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
+class UnkStruct_020b2408;
 
-extern s32 data_ov000_020cad40;
-extern u16 data_ov000_020c7010[];
-extern u16 data_ov000_020c7012[];
-extern u16 data_ov000_020c7020[];
-extern u16 data_ov000_020c7022[];
-extern u16 data_ov000_020c7100[];
-extern u16 data_ov000_020c7102[];
+extern UnkStruct_020b2408 *data_ov000_020cad40;

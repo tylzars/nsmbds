@@ -47,14 +47,23 @@ public:
     virtual u32 func_v13();
     virtual void func_v14();
     virtual u32 func_v15(s32 a);
+    virtual void func_v16();
+    virtual s32 func_v17(s32 a);
+    virtual void func_v18();
+    virtual s32 func_v19();
 
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
     /* 0c */ Unk02044cc8 *mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ NNSFndHeapHandle mUnk_14;
     /* 18 */ OSMutex mUnk_18;
 };
+
+extern Unk02044cc8 *data_0208b720;
+extern Unk02044cc8 *data_0208b72c;
+extern Unk02044cc8 *data_0208b730;
+extern Unk02044cc8 *data_0208b7fc;
 
 u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_02044d08(Unk02044cc8 *self);
@@ -97,9 +106,9 @@ void func_020451d4(void);
 void func_020451d8(void);
 void func_020451dc(Unk02044cc8 *self);
 void func_020451f8(Unk02044cc8 *self);
-void *func_02045230(s32 a, Unk02044cc8 *b);
-void *func_02045240(s32 a, Unk02044cc8 *b, s32 c);
-void *func_02045338(s32 a, Unk02044cc8 *b);
+Unk02044cc8 *func_02045230(s32 a, Unk02044cc8 *b);
+Unk02044cc8 *func_02045240(s32 a, Unk02044cc8 *b, s32 c);
+Unk02044cc8 *func_02045338(s32 a, Unk02044cc8 *b);
 void *func_0204540c(void *a, s32 b);
 Unk02044cc8 *func_02045478(Unk02044cc8 *self);
 Unk02044cc8 *func_020454a0(Unk02044cc8 *self);

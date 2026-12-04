@@ -6,8 +6,6 @@ extern char SDK_OVERLAY_OV010_ID[];
 extern char SDK_OVERLAY_OV011_ID[];
 extern char SDK_OVERLAY_OV052_ID[];
 
-UnkStruct_020031f0::~UnkStruct_020031f0() {}
-
 void UnkStruct_020031f0::func_02003250(s32 a) {
     u8 *p;
 
@@ -87,7 +85,7 @@ s32 UnkStruct_020031f0::func_v6() {
                 if (p[0x1d] == 0) {
                     p = NULL;
                 }
-                func_02016438(data_0208adcc, p + 2, p[1]);
+                func_02016438(&data_0208adcc, p + 2, p[1]);
                 data_02088f48.mUnk_5c4 = 0;
                 data_02088f48.mUnk_5a4 = -16;
                 func_020131fc(5, 0);

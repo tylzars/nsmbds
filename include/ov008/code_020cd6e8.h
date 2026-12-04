@@ -18,23 +18,9 @@
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-typedef struct Unk020e79c4A {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[3];
-    /* 07 */ u8 mUnk_07;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[2];
-} Unk020e79c4A;
-
-typedef struct Unk020e79c4B {
-    /* 00 */ u8 pad_00[2];
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03;
-} Unk020e79c4B;
-
 typedef struct Unk020e79c4 {
-    /* 00 */ Unk020e79c4A *mUnk_00;
-    /* 04 */ Unk020e79c4B *mUnk_04;
+    /* 00 */ Unk020ee424 *mUnk_00;
+    /* 04 */ Unk020ee3b4 *mUnk_04;
     /* 08 */ u8 (*mUnk_08)[2];
     /* 0c */ Unk020ee408 *mUnk_0c;
     /* 10 */ Unk020ee404 *mUnk_10;
@@ -53,7 +39,7 @@ typedef struct Unk020e2d58 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk020e2d58;
-extern Unk020e2d58 data_ov008_020e2d58[];
+extern const Unk020e2d58 data_ov008_020e2d58[];
 
 typedef struct Unk020e6bf0 {
     /* 00 */ s32 mUnk_00;
@@ -76,7 +62,7 @@ typedef struct Unk020e77a4 {
 } Unk020e77a4;
 extern Unk020e77a4 data_ov008_020e77a4[][2];
 
-extern s32 data_ov008_020e2d3c[];
+extern const s32 data_ov008_020e2d3c[];
 extern s32 data_ov008_020e650c[];
 extern u8 data_ov008_020e5cc8[][2];
 extern s32 data_ov008_020e64ec[][2];
@@ -129,7 +115,7 @@ public:
     /* 880 */ u8 mUnk_880;
     /* 881 */ u8 pad_881[0x1];
     /* 882 */ u16 mUnk_882;
-    /* 884 */ Unk02003bf8A *mUnk_884;
+    /* 884 */ Unk02003bf8B *mUnk_884;
 };
 
 extern void (UnkStruct_020e67ec::*data_ov008_020ee4b4[])();
@@ -138,7 +124,7 @@ UnkStruct_020e59dc *func_ov008_020cd950(void);
 u8 func_ov008_020cda24(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda4c(s32 a, s32 b, u32 c);
 u16 func_ov008_020cda7c(s32 a);
-s32 func_ov008_020cda94(s32 a, s32 b);
+Unk020ee424A *func_ov008_020cda94(s32 a, s32 b);
 BOOL func_ov008_020cdab8(s32 a);
 void func_ov008_020cdb44(u32 a, u32 b);
 void func_ov008_020cdb70(s32 a, s32 b);

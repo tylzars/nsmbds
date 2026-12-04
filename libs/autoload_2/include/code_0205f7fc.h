@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02060510.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -47,21 +48,8 @@ typedef struct Unk0205f7fcF {
 } Unk0205f7fcF;
 
 typedef struct Unk0205f7fcP {
-    /* 000 */ u8 mUnk_000[0xe8];
-    /* 0e8 */ u8 mUnk_e8[0x28];
-    /* 110 */ s32 mUnk_110_0 : 1;
-    /* 110 */ s32 mUnk_110_1 : 1;
-    /* 110 */ s32 mUnk_110_2 : 1;
-    /* 110 */ s32 mUnk_110_3 : 1;
-    /* 110 */ s32 mUnk_110_4 : 28;
-    /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ u8 mUnk_11c[4];
-    /* 120 */ s32 mUnk_120;
-    /* 124 */ u8 mUnk_124[0x30];
-    /* 154 */ s32 mUnk_154;
-    /* 158 */ s32 mUnk_158;
-    /* 15c */ u8 mUnk_15c[8];
+    /* 000 */ NNSSndStrmPlayer mUnk_000;
+    /* 160 */ u8 mUnk_160[4];
     /* 164 */ void (*mUnk_164)(void *a);
     /* 168 */ u8 mUnk_168[4];
     /* 16c */ void (*mUnk_16c)(void *a);

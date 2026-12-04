@@ -345,9 +345,7 @@ typedef struct Unk020ee3b4 {
 } Unk020ee3b4;
 extern Unk020ee3b4 *data_ov008_020ee3b4;
 
-typedef struct Unk020ee3c4 Unk020ee3c4;
-extern Unk020ee3c4 *data_ov008_020ee3c4;
-
+extern s32 data_ov008_020ee3c4;
 
 extern s32 data_ov008_020ee3e0;
 

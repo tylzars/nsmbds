@@ -44,7 +44,6 @@ extern u32 data_0203c064[];
 extern u32 data_0203c084[];
 extern u32 data_0203c03c[];
 extern Unk0203c184 data_0203c184[6];
-extern Unk0203c184 data_0203c1e4[];
 extern Unk02015ec0Fn data_0203bfec;
 extern Unk02015ec0Fn data_0203c014;
 extern Unk02015ec0Fn data_0203bfcc;
@@ -70,7 +69,7 @@ u32 func_02016714(void *a, UnkStruct_02016614 *b);
 u32 func_02016fd4(Unk02089524 *a, UnkVt *b, void *c, s32 *d);
 
 u32 func_020161e4(Unk02089524 *a, UnkVt *b, void *c, s32 *d);
-void func_020161d8(Unk02015258 *a, void *b, s32 c);
+void func_020161d8(Unk02015258 *a, const void *b, s32 c);
 s32 func_02016170(Unk02015258 *a, s32 b);
 u32 func_020161b0(Unk02015258 *a);
 Unk02015258 *func_02016104(Unk02015258 *a);

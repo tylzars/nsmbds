@@ -7,3 +7,6 @@
 #include "autoload_2/code_0204c568.h"
 
 UnkStruct_02170568 *func_ov054_021675f8(void);
+
+extern Unk0204c9a4W data_ov054_02170538;
+void func_ov054_021674ec(UnkStruct_020986e0 *a);

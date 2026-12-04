@@ -105,8 +105,8 @@ extern Unk021089d0Fn data_ov129_0211b5c8;
 extern Unk021089d0Fn data_ov129_0211b608;
 extern Unk021089d0Fn data_ov129_0211b640;
 extern Unk021089d0Fn data_ov129_0211b688;
-extern s32 data_ov129_0211611c[][4];
-extern s32 data_ov129_0211614c[][4];
+extern const s32 data_ov129_0211611c[][4];
+extern const s32 data_ov129_0211614c[][4];
 extern void *data_ov129_0211d344[];
 
 void func_ov129_0210ac14();

@@ -31,9 +31,6 @@ s32 UnkStruct_0203d330::func_v3() {
     return 1;
 }
 
-UnkStruct_0203d330::~UnkStruct_0203d330() {
-}
-
 void func_02024f1c(void) {
     data_0203d318 = 0x181;
     data_0203d31c = 0x181;

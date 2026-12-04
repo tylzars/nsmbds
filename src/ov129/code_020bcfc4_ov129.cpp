@@ -1,4 +1,7 @@
 #include "ov129/code_020bcfc4_ov129.h"
+#include "ov129/data_ov129.h"
+
+const s32 data_ov129_02114f30[4] = {0xa, 0xb, 8, 0xc};
 
 void UnkStruct_020bcfc4::func_ov129_020bcfc4() {
     for (s32 i = 0; i < 4; i++) {

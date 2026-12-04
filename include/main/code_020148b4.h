@@ -108,7 +108,7 @@ struct Unk02015258 {
     /* 151 */ u8 mUnk_151;
     /* 152 */ u8 mUnk_152;
     /* 153 */ u8 mUnk_153;
-    /* 154 */ Unk02014ec8A *mUnk_154;
+    /* 154 */ const Unk02014ec8A *mUnk_154;
     /* 158 */ u32 mUnk_158;
 };
 
@@ -155,7 +155,7 @@ public:
     void func_02014bd8();
     void func_02014c08(Unk02015258 *a);
     void func_02014d24();
-    void func_02014ec8(Unk02014ec8A *a);
+    void func_02014ec8(const Unk02014ec8A *a);
     void func_02014fe8(Unk02014dbcB *a);
     void func_0201518c(u32 *a);
     Unk02015258 *func_02015258();
@@ -191,7 +191,7 @@ extern Unk020148b4A data_0203bfbc;
 extern Unk020148b4A data_0203bfd4;
 extern Unk020148b4A data_0203c004;
 
-void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
+void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
 void func_02014a30(void);
 void func_02014a44(void);
 void func_02014a58(void);

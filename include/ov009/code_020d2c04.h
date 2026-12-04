@@ -23,14 +23,13 @@
 #include "code_02066e98.h"
 #include "code_0206f53c.h"
 
-extern u32 data_ov009_020d9628[];
-extern u32 data_ov009_020d9630[];
+extern const u32 data_ov009_020d9628[];
+extern const u32 data_ov009_020d9630[];
 
 extern u16 data_ov000_020caa40[];
 extern MtxFx44 data_027e00d0;
-extern MtxFx43 data_027e0114;
 
-UnkStruct_020ce6c4 *func_ov009_020d38a8(void);
-UnkStruct_020daaec *func_ov009_020d3d74(void);
+UnkStruct_0201325c *func_ov009_020d38a8(void);
+UnkStruct_0201325c *func_ov009_020d3d74(void);
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);

@@ -59,9 +59,10 @@ public:
     void func_ov127_020a2738();
     void func_ov127_020a2930();
     void func_ov127_020a2d48();
-    void func_ov127_020a2b74(Unk020a710c *a);
-    void func_ov127_020a2f54(Unk020a710c *a);
+    void func_ov127_020a2b74(const Unk020a710c *a);
+    void func_ov127_020a2f54(const Unk020a710c *a);
     BOOL func_ov127_020a3128();
+    BOOL func_ov127_020a0414(s32 b);
 
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -109,4 +110,3 @@ void func_ov127_0209ff10();
 void func_ov127_0209fff8();
 void func_ov127_020a0050();
 void func_ov127_020a027c(void *a, s32 b);
-BOOL func_ov127_020a0414(UnkStruct_020a04a4 *a, s32 b);

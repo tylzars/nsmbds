@@ -44,9 +44,9 @@ s32 UnkStruct_020e41d4::func_v24() {
         reg_G2_BG2OFS = (d << 16) & 0x1ff0000;
         func_02023b80(0, e);
         reg_G2_BG3OFS = (e << 16) & 0x1ff0000;
-        u32 f = G2_GetBG1ScrPtr();
+        u8 *f = (u8 *) G2_GetBG1ScrPtr();
         u16 *f2 = (u16 *) (f + 0xe44);
-        u32 g = G2_GetBG1ScrPtr();
+        u8 *g = (u8 *) G2_GetBG1ScrPtr();
         u32 h = (u32) (mUnk_1744 << 4) >> 16;
         u16 *g2 = (u16 *) (g + 0xe7a);
         u16 t = 0x31d0 + h;
@@ -186,10 +186,10 @@ void UnkStruct_020e41d4::func_ov129_020e4840() {
 
 void func_ov129_020e4944(void) {
     UnkStruct_02039208 v1(0, 0, -4088);
-    func_02045808((UnkStruct_02039208 *) &v1, 0);
-    func_02045760((UnkStruct_02039208 *) &v1, 12288);
+    v1.func_02045808(0);
+    v1.func_02045760(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    func_020580c4(0, (s16) v1.x, (s16) v1.y, (s16) v1.z);
+    func_020580c4(0, v1.x, v1.y, v1.z);
 }
 
 s32 UnkStruct_020e41d4::func_v6() {

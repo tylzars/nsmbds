@@ -1,4 +1,5 @@
 #include "ov008/code_020cc2e0_ov008.h"
+#include "autoload_2/code_0204c568.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -7,6 +8,8 @@ inline UnkStruct_020e5940::~UnkStruct_020e5940() {}
 UnkStruct_020e58f0 *func_ov008_020cd2c0(void) {
     return new UnkStruct_020e58f0();
 }
+
+Unk0204c9a4V data_ov008_020e58d0 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020cd2c0, 0x13e, 1};
 
 s32 UnkStruct_020e58f0::func_v0() {
     data_ov000_020caa3c = 0x1000;
@@ -31,10 +34,10 @@ s32 UnkStruct_020e58f0::func_v0() {
         }
         data_ov000_020caa40[i] = 0x7fff;
     }
-    func_020580c4(0, (s16) v.x, (s16) v.y, (s16) v.z);
-    func_020580c4(1, (s16) v.x, (s16) v.y, (s16) v.z);
-    func_020580c4(2, (s16) v.x, (s16) v.y, (s16) v.z);
-    func_020580c4(3, (s16) v.x, (s16) v.y, (s16) v.z);
+    func_020580c4(0, v.x, v.y, v.z);
+    func_020580c4(1, v.x, v.y, v.z);
+    func_020580c4(2, v.x, v.y, v.z);
+    func_020580c4(3, v.x, v.y, v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightColor(2, 0x7fff);
@@ -62,12 +65,12 @@ s32 UnkStruct_020e58f0::func_v9() {
     Vec3 *c = func_ov008_020ccf6c_inline(&mUnk_cc);
     Vec3 *b = func_ov008_020ccf6c_inline(&mUnk_ec);
     Vec3 *a = func_ov008_020ccf6c_inline(&mUnk_dc);
-    ((NNSG3dGlb *) &data_027e00c8)->mCamPos = *a;
-    ((NNSG3dGlb *) &data_027e00c8)->mCamUp = *b;
-    ((NNSG3dGlb *) &data_027e00c8)->mCamTarget = *c;
+    data_027e00c8.mCamPos = *a;
+    data_027e00c8.mCamUp = *b;
+    data_027e00c8.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
-    data_027e00c8.mUnk_fc = data_027e00c8.mUnk_fc & ~0xe8;
-    return ((UnkStruct_020a0edc *) this)->func_ov000_020a3abc();
+    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0xe8;
+    return UnkStruct_020a3a5c::func_v9();
 }
 
 static inline void func_ov008_020ccd7c_inline(UnkStruct_02039208 *v, s32 a, s32 b, s32 c) {
@@ -110,12 +113,12 @@ s32 UnkStruct_020e58f0::func_v6() {
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
     func_02044774(&data_0208b6e8, mUnk_fc.mUnk_04, mUnk_fc.mUnk_06, mUnk_fc.mUnk_08);
-    MTX_MultVec43((Vec3 *) &b.x, &data_0208b6e8, (Vec3 *) &b.x);
-    VEC_Add((Vec3 *) ((u8 *) &b + 4), (Vec3 *) &a.x, (Vec3 *) ((u8 *) &b + 4));
+    MTX_MultVec43(&b, &data_0208b6e8, &b);
+    VEC_Add((Vec3 *) ((u8 *) &b + 4), &a, (Vec3 *) ((u8 *) &b + 4));
     func_ov008_020ccd7c_inline(&mUnk_dc, b.x, b.y, b.z);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, 0);
     func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
-    data_027e00c8.mUnk_fc = data_027e00c8.mUnk_fc & ~0x50;
+    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0x50;
     return 1;
 }
 

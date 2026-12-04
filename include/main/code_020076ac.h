@@ -10,7 +10,7 @@
 
 extern vu8 data_02085c38[];
 extern u8 data_027e0000[];
-extern u32 data_02039f80[];
+extern u32 data_02039f80[192];
 extern s32 data_02085c28;
 extern s32 data_02085a7c;
 extern u32 data_02085a88;

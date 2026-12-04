@@ -25,7 +25,7 @@ struct Unk020207f4B {
     /* 1c */ u16 mUnk_1c;
 };
 
-extern u16 data_02026c70[];
+extern const u16 data_02026c70[2];
 extern UnkStruct_021284e8 *data_0208b35c[];
 extern s32 data_0208b364[];
 extern s32 data_0208b3d4[2][4];
@@ -41,7 +41,6 @@ s32 func_02020570(s32 a);
 void func_02020580(s32 a, s32 b);
 void func_02020590(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e);
 UnkStruct_021284e8 *func_020205ec(void);
-void func_02020618(UnkStruct_021284e8 *a, s32 b);
 void func_02020628(void);
 s32 func_02020700(void);
 s32 func_020207f4(void);

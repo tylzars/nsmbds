@@ -44,7 +44,7 @@ public:
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
-    virtual ~UnkStruct_02132378();
+    virtual ~UnkStruct_02132378() {}
     virtual BOOL func_v20();
 
     BOOL func_ov012_021313fc(s32 a);

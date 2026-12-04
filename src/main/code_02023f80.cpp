@@ -1,6 +1,23 @@
 #include "main/code_02023f80.h"
 #include "registers.h"
 
+char data_0203d098[] = "/ipl/d_2d_new_mario_ncg.bin";
+char data_0203d0b4[] = "/ipl/d_2d_new_mario_ncl.bin";
+u16 data_0203d0d0[17] = {0x4e,   0x65, 0x77,   0x30b9, 0x30fc, 0x30d1, 0x30fc, 0x30de, 0x30ea,
+                         0x30aa, 0x20, 0x30df, 0x30cb, 0x30b2, 0x30fc, 0x30e0, 0x0};
+u16 data_0203d1a8[32] = {0x4e, 0x65, 0x77, 0x20, 0x53, 0x75, 0x70, 0x65, 0x72, 0x20, 0x4d, 0x61, 0x72, 0x69, 0x6f, 0x20,
+                         0x42, 0x72, 0x6f, 0x73, 0x2e, 0x20, 0x4d, 0x69, 0x6e, 0x69, 0x67, 0x61, 0x6d, 0x65, 0x73, 0x0};
+u16 data_0203d1e8[36] = {0x30bf, 0x30c3, 0x30c1, 0x30da, 0x30f3, 0x3092, 0x3064, 0x304b, 0x3046, 0x30df, 0x30cb, 0x30b2,
+                         0x30fc, 0x30e0, 0x304c, 0x3044, 0x3063, 0x3071, 0x3044, 0xff01, 0xa,    0x34,   0x306b, 0x3093,
+                         0x307e, 0x3067, 0x305f, 0x3044, 0x305b, 0x3093, 0x3067, 0x304d, 0x307e, 0x3059, 0x3002, 0x0};
+u16 data_0203d230[61] = {0x50, 0x6c, 0x61, 0x79, 0x20, 0x74, 0x6f, 0x6e, 0x73, 0x20, 0x6f, 0x66, 0x20, 0x54, 0x6f, 0x75,
+                         0x63, 0x68, 0x20, 0x53, 0x63, 0x72, 0x65, 0x65, 0x6e, 0x20, 0x6d, 0x69, 0x6e, 0x69, 0x67, 0x61,
+                         0x6d, 0x65, 0x73, 0xa,  0x77, 0x69, 0x74, 0x68, 0x20, 0x75, 0x70, 0x20, 0x74, 0x6f, 0x20, 0x66,
+                         0x6f, 0x75, 0x72, 0x20, 0x70, 0x6c, 0x61, 0x79, 0x65, 0x72, 0x73, 0x21, 0x0};
+Unk02010aa8 data_0203d0f4 = {0, data_0203d1a8, data_0203d230, data_0203d098, data_0203d0b4, 0x00800056, 4};
+Unk02010aa8 data_0203d16c = {0, data_0203d1a8, data_0203d230, data_0203d098, data_0203d0b4, 0x00400151, 4};
+Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, data_0203d098, data_0203d0b4, 0x103, 4};
+
 u32 func_02024760(void) {
     switch (data_0203bcd4) {
     case 'J':
@@ -57,17 +74,17 @@ void func_02024620(void) {
 
 void func_02024564(void) {
     u32 p;
-    func_02008784(0xc80d, (void *) G2_GetBG3CharPtr());
-    func_02008784(0xc80d, (void *) G2S_GetBG3CharPtr());
+    func_02008784(0xc80d, G2_GetBG3CharPtr());
+    func_02008784(0xc80d, G2S_GetBG3CharPtr());
     p = (u32) func_020087f0(0xc809);
     GX_LoadBGPltt((void *) p, 0, 512);
     MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
     GXS_LoadBGPltt((void *) p, 0, 512);
     MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     func_020087c0((void *) p);
-    func_02008784(0xc808, (void *) G2_GetBG3ScrPtr());
-    func_02008784(0xc808, (void *) G2S_GetBG3ScrPtr());
-    func_02008784(0xc805, (void *) G2S_GetBG2ScrPtr());
+    func_02008784(0xc808, G2_GetBG3ScrPtr());
+    func_02008784(0xc808, G2S_GetBG3ScrPtr());
+    func_02008784(0xc805, G2S_GetBG2ScrPtr());
 }
 
 void func_02024244(u32 a, u32 b) {
@@ -121,9 +138,9 @@ void func_02024244(u32 a, u32 b) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x800;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xe00;
     {
-        u32 p = G2S_GetBG1CharPtr();
-        u32 q = G2S_GetBG1ScrPtr();
-        func_02018a3c((u8 *)p, 0, 15, (u16 *)q, 228, 24, 12);
+        u8 *p = (u8 *) G2S_GetBG1CharPtr();
+        u16 *q = (u16 *) G2S_GetBG1ScrPtr();
+        func_02018a3c(p, 0, 15, q, 228, 24, 12);
     }
     func_0201846c(a, 0, 0, 1, 0);
 }
@@ -190,9 +207,9 @@ void func_02023f80(u32 a, u32 b, BOOL c) {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x800;
         func_02024564();
         {
-            u32 p = G2S_GetBG1CharPtr();
-            u32 q = G2S_GetBG1ScrPtr();
-            func_02018a3c((u8 *)p, 0, 15, (u16 *)q, 228, 24, 12);
+            u8 *p = (u8 *) G2S_GetBG1CharPtr();
+            u16 *q = (u16 *) G2S_GetBG1ScrPtr();
+            func_02018a3c(p, 0, 15, q, 228, 24, 12);
         }
         func_0201846c(a, 0, 0, 1, 0);
         func_02023b58(0, b);

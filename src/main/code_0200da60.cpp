@@ -36,7 +36,7 @@ u32 func_0200e6f4(void) {
     func_020442b0((u32 *) &data_02088a68);
 }
 
-u32 func_0200e6a4(void) {
+s32 func_0200e6a4(void) {
     register u32 a;
 
     asm { mov a, lr }

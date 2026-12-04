@@ -8,7 +8,7 @@ static inline void func_ov097_021863d8_inline1(s16 s, s16 t) {
 
 static inline void func_ov097_021863d8_inline2(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
+    reg_G3_VTX_16 = z;
 }
 
 static inline void func_ov097_021863d8_inline3(s16 x, s16 y) {

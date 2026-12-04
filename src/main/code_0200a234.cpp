@@ -1,16 +1,16 @@
 #include "main/code_0200a234.h"
 
-BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s8 c) {
+BOOL func_0200ae9c(const Unk0200ace4 *a, const Unk0200ace4 *b, s8 c) {
     u8 v;
 
-    v = ((Unk0208b168 *) data_0208b168[0])->mUnk_02 & 0x20;
+    v = data_0208b168[0]->mUnk_02 & 0x20;
     if (v) {
         return func_0200ace4(a, b, c);
     }
     return func_0200adf8(a, b, c);
 }
 
-BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
+BOOL func_0200adf8(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
     s32 px = a->mUnk_04 + b->mUnk_00;
     s32 py = a->mUnk_08 + b->mUnk_04;
     UnkStruct_02039208 o(b->mUnk_08, b->mUnk_0c, 0);
@@ -21,7 +21,7 @@ BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
     return (u32) (u.y + o.y * 2) > (u32) (data_ov000_020cad8c[c] + o.y * 2);
 }
 
-BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c) {
+BOOL func_0200ace4(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
     u8 v1;
     u32 x;
     UnkStruct_02039208 z(0, 0, 0);
@@ -99,7 +99,7 @@ BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     s32 r;
     if (mUnk_28 < mUnk_24) {
         mUnk_28++;
-        r = (s32) ((s64) ((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
+        r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
         func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
         a->mUnk_08 -= mUnk_18;
         func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);
@@ -274,13 +274,12 @@ void func_0200a594(void) {
 }
 
 static inline u16 func_0200a508_inline(u32 a) {
-    return *((volatile u16 *) (&data_02087650[a].mUnk_00));
+    return *(volatile u16 *) &data_02087650[a].mUnk_00;
 }
 
 void func_0200a508(u32 a, u32 b) {
     u16 o;
     u32 t;
-    Unk02087650 *c;
     Unk02087650 *d;
     if ((b & 0x30) == 0x30) {
         b &= ~0x30;
@@ -288,13 +287,8 @@ void func_0200a508(u32 a, u32 b) {
     if ((b & 0xc0) == 0xc0) {
         b &= ~0xc0;
     }
-    if ((b & 0x30c) != 0x30c) {
-        c = &data_02087650[a];
-    } else {
-        if (a == data_02087634) {
-            data_02087630 = 1;
-        }
-        c = &data_02087650[a];
+    if ((b & 0x30c) == 0x30c && a == data_02087634) {
+        data_02087630 = 1;
     }
     o = func_0200a508_inline(a);
     t = b ^ o;
@@ -396,7 +390,7 @@ void *UnkStruct_0203ab60::func_0200a234(u32 a, u32 b) {
         mUnk_08 = a;
         mUnk_0a = b;
         mUnk_10 = data_0208b72c;
-        mUnk_0c = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) mUnk_14);
+        mUnk_0c = func_02044cc8(data_0208b72c, (s32) mUnk_14);
         DC_StoreRange(mUnk_14, mUnk_0c);
     }
     return mUnk_14;

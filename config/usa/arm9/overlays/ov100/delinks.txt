@@ -39,7 +39,7 @@ src/ov100/code_02187160_ov100.cpp:
 src/ov100/code_0218747c_ov100.cpp:
     .text       start:0x0218747c end:0x02187b30
     .rodata     start:0x02188f30 end:0x02188f38
-    .data       start:0x02189650 end:0x02189770
+    .data       start:0x02189638 end:0x02189770
 
 // provisional: file name and boundaries
 src/ov100/code_02187b30_ov100.cpp:

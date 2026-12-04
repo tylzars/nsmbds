@@ -21,7 +21,7 @@ extern s32 data_ov000_020ca230[];
 extern s32 data_ov000_020ca238[];
 extern s32 data_ov000_020ca240[];
 extern void *data_ov000_020ca24c[];
-extern s32 data_ov000_020ca258[][2];
+extern s32 data_ov000_020ca258[5][2];
 extern u8 data_ov000_020cc2b8;
 extern u8 data_ov000_020cc2c0;
 extern s32 data_ov000_020cc2c8;

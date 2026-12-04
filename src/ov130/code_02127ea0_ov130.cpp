@@ -5,7 +5,17 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
-UnkStruct_021389d0::~UnkStruct_021389d0() {}
+UnkStruct_021389d0 *func_ov130_0212804c(void) {
+    return new UnkStruct_021389d0();
+}
+
+void UnkStruct_021389d0::func_v18() {
+    mUnk_68 = 5;
+}
+
+s8 *UnkStruct_021389d0::func_v19(s32 a) {
+    return data_ov130_02138980[a];
+}
 
 void UnkStruct_021389d0::func_v20(s32 a) {
     switch (a) {
@@ -37,14 +47,8 @@ void UnkStruct_021389d0::func_v20(s32 a) {
     mUnk_64 = 0;
 }
 
-s8 * UnkStruct_021389d0::func_v19(s32 a) {
-    return data_ov130_02138980[a];
-}
 
-void UnkStruct_021389d0::func_v18() {
-    mUnk_68 = 5;
-}
+Unk0204c9a4V data_ov130_02138954 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_0212804c, 0x149, 0x149};
 
-UnkStruct_021389d0 *func_ov130_0212804c(void) {
-    return new UnkStruct_021389d0();
-}
+s8 *data_ov130_02138980[5] = {(s8 *) "1P MODE", (s8 *) "MULTIBOOT VS MENU MODE", (s8 *) "ROM VS MENU MODE - PARENT",
+                              (s8 *) "ROM VS CHILD", (s8 *) "ROM VS FAKE CHILD"};

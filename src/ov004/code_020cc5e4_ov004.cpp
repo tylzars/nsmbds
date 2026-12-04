@@ -148,7 +148,7 @@ void UnkStruct_020ccaf4::func_ov004_020cc720() {
 
 void UnkStruct_020ccaf4::func_ov004_020cc6a8() {
     u8 b = mUnk_1c;
-    Unk02003bf8A *a = data_0208588c[0]->mEntries;
+    Unk02003bf8B *a = data_0208588c[0]->mEntries;
     mUnk_14 = a[b].mX;
     mUnk_18 = a[b].mY;
     mUnk_08 = data_ov004_020ccc38[mUnk_1c];

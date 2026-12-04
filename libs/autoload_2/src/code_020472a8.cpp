@@ -34,31 +34,23 @@ extern void func_02048f3c(Unk02048890 *a, Unk02048890N *b);
 
 extern u32 data_0208b7b8;
 extern u16 data_0208b798;
-extern Unk0208c0c0 data_0208c0c0[];
 extern u32 data_0208b7dc;
-extern u32 data_0208b7d4;
 extern u8 data_020851f4;
 extern u16 data_020851f8;
 extern u32 data_0208b7d0;
-extern u32 data_0208b7c0;
 extern u32 data_0208b800;
 extern u16 data_0208b794;
 extern u64 data_0208b830;
 extern u32 data_0208b820;
 extern u32 data_0208b7f4;
-extern Unk02044ba0 *data_0208b72c;
-extern Unk02044ba0 *data_0208b7fc;
 extern u32 data_0208b81c;
-extern u32 data_0208b7c8;
-extern u8 data_0208b848[];
 extern u32 data_0208b7e8;
 extern u32 data_0208b7e4;
 extern u16 data_0208b7a0;
 extern u16 data_02085200;
-extern u32 data_0208b7ec;
 extern Unk0208b7c4 *data_0208b7c4;
 extern Unk0208c3c0 data_0208c3c0;
-extern u8 data_0208c7c0[];
+extern Unk02064dd8 data_0208c7c0;
 
 static inline BOOL func_020473bc_inline(u64 t) {
     BOOL r;
@@ -209,7 +201,7 @@ void func_02047750(u16 *a) {
 }
 
 void func_0204776c(u64 a) {
-    Unk02044ba0 *p = data_0208b72c;
+    Unk02044cc8 *p = data_0208b72c;
 
     data_0208b7fc = p;
     data_0208b820 = 0;
@@ -334,9 +326,9 @@ void *func_02047c0c(void *a, s32 b, void *c) {
     s = func_02044b78(data_0208b7fc, 0x8000);
     func_02044b78(data_0208b7fc, s | 0x2000);
     if (c == 0) {
-        c = func_02045040((Unk02044cc8 *) data_0208b7fc, b, 0x20);
+        c = func_02045040(data_0208b7fc, b, 0x20);
     } else {
-        func_02044d94((Unk02044cc8 *) data_0208b7fc, c);
+        func_02044d94(data_0208b7fc, c);
         c = 0;
     }
     func_02044b78(data_0208b7fc, s);
@@ -366,15 +358,15 @@ void func_02047cf0(void)
   Unk0208c3c0 * const p = &data_0208c3c0;
   p->mUnk_4c4 = 0;
   p->mUnk_4c0 = p->mUnk_4c4;
-  func_020651e4((struct Unk02064dd8 *) p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, (u8 *) p->mUnk_400, 0x400, 15);
-  func_02064fcc((struct Unk02064dd8 *) p->mUnk_400);
+  func_020651e4(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + 0x400, 0x400, 15);
+  func_02064fcc(&p->mUnk_400);
 }
 
 void func_02047d48(void *a) {
-    Unk02047d48q *q = (Unk02047d48q *) data_0208b7c4->mUnk_440;
+    Unk02048890 *q = &data_0208b7c4->mUnk_440;
     s32 i;
     u32 s;
-    Unk02047d48 *r;
+    Unk02048890N *r;
 
     for (;;) {
         s = OS_DisableInterrupts();
@@ -389,34 +381,34 @@ void func_02047d48(void *a) {
         }
         OS_RestoreInterrupts(s);
         if (r->mUnk_80 == 1) {
-            func_0206a7e4((FSFile *)r->mUnk_38, r->mUnk_90, r->mUnk_94);
+            func_0206a7e4(&r->mUnk_38, r->mUnk_90, r->mUnk_94);
             for (i = 0; i < 2; i++) {
                 r->mUnk_a4[i] = i * 0x400;
-                func_0206a2f0((FSFile *)r->mUnk_38, ((u8 (*)[0x400]) r->mUnk_c0)[i], 0x400);
+                func_0206a2f0(&r->mUnk_38, r->mUnk_c0[i], 0x400);
             }
             r->mUnk_98 = 0;
             r->mUnk_a0 = 1;
             r->mUnk_9c = 2;
             s = OS_DisableInterrupts();
-            func_020491b4((Unk02048890 *) q, (Unk02048890N *) r, 1);
+            func_020491b4(q, r, 1);
             OS_RestoreInterrupts(s);
         } else {
-            FS_CloseFile((FSFile *)r->mUnk_38);
+            FS_CloseFile(&r->mUnk_38);
             s = OS_DisableInterrupts();
-            func_02048f3c((Unk02048890 *)q, (Unk02048890N *)r);
+            func_02048f3c(q, r);
             OS_RestoreInterrupts(s);
         }
     }
 }
 
 void func_02047e94(void) {
-    func_02064fcc((struct Unk02064dd8 *) data_0208c7c0);
+    func_02064fcc(&data_0208c7c0);
 }
 
 void func_02047ea8(u32 a) {
     u32 s = OS_DisableInterrupts();
 
-    ((Unk02047d48q *) data_0208b7c4->mUnk_440)->mUnk_3550 = a & ~1;
+    data_0208b7c4->mUnk_440.mUnk_3550 = a & ~1;
     OS_RestoreInterrupts(s);
 }
 
@@ -424,7 +416,7 @@ u32 func_02047ed4(void) {
     if (data_0208b7ec == 0 || data_0208b7c4->mUnk_00 == 0) {
         return 0;
     }
-    return ((Unk02047d48q *) data_0208b7c4->mUnk_440)->mUnk_3558;
+    return data_0208b7c4->mUnk_440.mUnk_3558;
 }
 
 u32 func_02047f14(void) {

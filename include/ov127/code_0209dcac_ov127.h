@@ -81,4 +81,4 @@ extern Unk0209dcacFn data_ov127_020b1a14;
 extern Unk0209dcacFn data_ov127_020b1a24;
 extern Unk0209dcacFn data_ov127_020b1a2c;
 extern Unk0209dcacFn data_ov127_020b1a34;
-extern MtxFx43 data_ov127_020a6da0;
+extern const MtxFx43 data_ov127_020a6da0;

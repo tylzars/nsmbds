@@ -47,7 +47,7 @@ u32 UnkStruct_020a6c28::func_01ffe0e4(s32 b, s32 c, u32 d, u32 e, u32 f) {
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
-            func_ov000_020ae638(data_ov000_020cad40, j, k, l);
+            data_ov000_020cad40->func_ov000_020ae638(j, k, l);
         }
         goto end;
     }

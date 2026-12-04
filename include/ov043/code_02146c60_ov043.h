@@ -25,21 +25,12 @@ struct Unk02146c60A {
 };
 
 extern const u8 data_ov043_021489c8[8];
-extern const s32 data_ov043_021489d0[3];
+extern const Unk0216c014 data_ov043_021489d0;
 extern const s32 data_ov043_021489f0[7];
 extern const s32 data_ov043_02148a0c[8];
 extern const s16 data_ov043_02148a2c[7][3];
 extern const s32 data_ov043_02148a58[7][3];
-extern Unk02148b1cFn data_ov043_02148ac0;
-extern Unk02148b1cFn data_ov043_02148ac8;
-extern Unk02148b1cFn data_ov043_02148ad0;
-extern Unk02148b1cFn data_ov043_02148ad8;
-extern Unk02148b1cFn data_ov043_02148ae0;
-extern Unk02148b1cFn data_ov043_02148ae8;
-extern Unk02148b1cFn data_ov043_02148af8;
-extern Unk02148b1cFn data_ov043_02148b00;
 
 void func_ov010_020fab64(void);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020f98f4(void);
-UnkStruct_0201325c *func_ov028_0213bf90(UnkStruct_02039208 *a);

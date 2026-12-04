@@ -142,7 +142,7 @@ u32 func_02020240(s32 a);
 void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
-void func_020201c8(s32 a, s32 b);
+void func_020201c8(s32 a, s8 b);
 void func_02020250(s32 a, u32 b);
 }
 

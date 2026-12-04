@@ -5,17 +5,17 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020f08d4_ov129.h"
 
-extern s32 data_ov129_021159f0[];
-extern s32 data_ov129_02115964[];
-extern u8 data_ov129_02115924[];
-extern u8 data_ov129_02115934[];
-extern s32 data_ov129_02115a94[];
-extern u8 data_ov129_02115920[];
-extern u8 data_ov129_0211592c[];
-extern s32 data_ov129_02115a64[];
-extern u8 data_ov129_0211595c[];
-extern u8 data_ov129_02115944[];
-extern u16 data_ov129_021159b0[];
+extern const s32 data_ov129_021159f0[];
+extern const s32 data_ov129_02115964[];
+extern const u8 data_ov129_02115924[];
+extern const u8 data_ov129_02115934[];
+extern const s32 data_ov129_02115a94[];
+extern const u8 data_ov129_02115920[];
+extern const u8 data_ov129_0211592c[];
+extern const s32 data_ov129_02115a64[];
+extern const u8 data_ov129_0211595c[];
+extern const u8 data_ov129_02115944[];
+extern const u16 data_ov129_021159b0[];
 extern u16 *data_ov129_0211a9f4[];
 extern void *data_ov127_020b3bf0[];
 
@@ -131,7 +131,7 @@ typedef void (UnkStruct_020f53e4::*Unk020f53e4Fn)(s32);
 extern Unk020f53e4Fn data_ov129_021222d4[];
 extern Unk020f53e4Fn data_ov129_021222fc[];
 extern Unk020f53e4Fn data_ov129_02122334[];
-extern u8 data_ov129_02115928[];
+extern const u8 data_ov129_02115928[];
 extern void *data_ov129_02120680[];
 extern void *data_ov129_02120370[];
 

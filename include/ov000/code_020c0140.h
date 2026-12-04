@@ -12,8 +12,8 @@
 #include "ov000/unk_types.h"
 
 extern u8 data_02089506[];
-extern u16 data_ov000_020c2d70[];
-extern u32 data_ov000_020c2da8[];
+extern const u16 data_ov000_020c2d70[6];
+extern const u32 data_ov000_020c2da8[5];
 extern Unk020bf958Fn data_ov000_020c9fd4;
 extern Unk020bf958Fn data_ov000_020c9fdc;
 extern Unk020bf958Fn data_ov000_020c9fec;

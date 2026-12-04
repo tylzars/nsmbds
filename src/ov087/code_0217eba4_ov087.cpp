@@ -84,8 +84,8 @@ BOOL UnkStruct_0217f8b0::func_ov087_0217ed44(s32 a) {
             mUnk_120.func_ov000_020a46bc();
         } else {
             if (v1 == 1) {
-                s32 v2 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, (Unk0200ace4 *) &data_ov087_0217f5d0, 0);
-                s32 v3 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, (Unk0200ace4 *) &data_ov087_0217f5d0, 1);
+                s32 v2 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &data_ov087_0217f5d0, 0);
+                s32 v3 = func_0200ae9c((Unk0200ace4 *) &mUnk_5c, &data_ov087_0217f5d0, 1);
                 if (v2 == 0 || v3 == 0) {
                     mUnk_4e4 = mUnk_4e4 + 1;
                 }
@@ -142,10 +142,10 @@ BOOL UnkStruct_0217f8b0::func_v20() {
 s32 UnkStruct_0217f8b0::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
-    func_020448b4(&data_0208b6e8, (s16) (mUnk_9c.mUnk_04 + 0x800));
+    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04 + 0x800);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_3f4.func_v3(&mUnk_ec);
     return TRUE;
 }
 
@@ -157,8 +157,8 @@ s32 UnkStruct_0217f8b0::func_v0() {
     mUnk_ec.y = 0x1200;
     mUnk_ec.z = 0x1200;
     mUnk_5c.z = 0x100000;
-    func_0205a0d8((Unk0205a094 *) mUnk_3f4.mUnk_58, 0, 5);
-    func_0205a0d8((Unk0205a094 *) mUnk_3f4.mUnk_58, 1, 6);
+    func_0205a0d8(mUnk_3f4.mUnk_58, 0, 5);
+    func_0205a0d8(mUnk_3f4.mUnk_58, 1, 6);
     mUnk_3f4.func_02019440(0, 0, 0x800, 0);
     mUnk_49c.func_02018c74(0, 0, 0x800, 0);
     mUnk_4e5 = mUnk_08 & 1;
@@ -173,8 +173,7 @@ s32 UnkStruct_0217f8b0::func_v15() {
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_49c.func_02018cf4((Unk02018e74B *) &mUnk_3f4.mUnk_04, func_02009cb4(0x612), 0,
-                                  (u32) mUnk_3f4.mUnk_5c) != 0;
+    return mUnk_49c.func_02018cf4(&mUnk_3f4.mUnk_04, func_02009cb4(0x612), 0, mUnk_3f4.mUnk_5c) != 0;
 }
 
 UnkStruct_0217f8b0::~UnkStruct_0217f8b0() {}

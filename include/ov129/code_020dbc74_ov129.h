@@ -265,17 +265,17 @@ public:
     /* 109c */ u8 mUnk_109c;
 };
 
-extern u16 data_ov129_02115638[];
-extern u8 data_ov129_02115628[];
-extern u8 data_ov129_0211562c[];
-extern s32 data_ov129_02115630[];
-extern s32 data_ov129_02115640[];
-extern u8 data_ov129_0211564c[];
-extern u8 data_ov129_02115664[];
-extern u8 data_ov129_02115670[];
-extern s32 data_ov129_02115690[];
-extern s32 data_ov129_021156a8[];
-extern u16 data_ov129_02115750[];
+extern const u16 data_ov129_02115638[];
+extern const u8 data_ov129_02115628[];
+extern const u8 data_ov129_0211562c[];
+extern const s32 data_ov129_02115630[];
+extern const s32 data_ov129_02115640[];
+extern const u8 data_ov129_0211564c[];
+extern const u8 data_ov129_02115664[];
+extern const u8 data_ov129_02115670[];
+extern const s32 data_ov129_02115690[];
+extern const s32 data_ov129_021156a8[];
+extern const u16 data_ov129_02115750[];
 extern Unk020dbc74Fn data_ov129_02121e0c[];
 extern Unk020dbc74Fn data_ov129_02121e2c[];
 extern Unk020dbc74Fn data_ov129_02121e54[];

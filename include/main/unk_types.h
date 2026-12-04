@@ -3,16 +3,11 @@
 #include "types.h"
 #include "main/code_02016268.h"
 
-typedef struct Unk0208b614 {
-    /* 00 */ void *mUnk_00;
-} Unk0208b614;
-extern Unk0208b614 *data_0208b614;
+class UnkStruct_02023a8c;
+extern UnkStruct_02023a8c *data_0208b614;
 
-typedef struct Unk0208b61c {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u16 mUnk_0c;
-} Unk0208b61c;
-extern Unk0208b61c *data_0208b61c;
+class UnkStruct_0201325c;
+extern UnkStruct_0201325c *data_0208b61c;
 
 typedef struct Unk0208b674 {
     /* 00 */ s16 mUnk_00;
@@ -37,94 +32,94 @@ typedef struct Unk0208b77c {
 extern Unk0208b77c data_0208b77c;
 
 typedef struct Unk020b2d40 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ void *mUnk_10;
+    /* 14 */ void *mUnk_14;
+    /* 18 */ void *mUnk_18;
+    /* 1c */ void *mUnk_1c;
+    /* 20 */ void *mUnk_20;
+    /* 24 */ void *mUnk_24;
+    /* 28 */ void *mUnk_28;
+    /* 2c */ void *mUnk_2c;
+    /* 30 */ void *mUnk_30;
+    /* 34 */ void *mUnk_34;
+    /* 38 */ void *mUnk_38;
+    /* 3c */ void *mUnk_3c;
+    /* 40 */ void *mUnk_40;
+    /* 44 */ void *mUnk_44;
+    /* 48 */ void *mUnk_48;
+    /* 4c */ void *mUnk_4c;
+    /* 50 */ void *mUnk_50;
+    /* 54 */ void *mUnk_54;
+    /* 58 */ void *mUnk_58;
+    /* 5c */ void *mUnk_5c;
+    /* 60 */ void *mUnk_60;
+    /* 64 */ void *mUnk_64;
+    /* 68 */ void *mUnk_68;
+    /* 6c */ void *mUnk_6c;
+    /* 70 */ void *mUnk_70;
+    /* 74 */ void *mUnk_74;
+    /* 78 */ void *mUnk_78;
+    /* 7c */ void *mUnk_7c;
+    /* 80 */ void *mUnk_80;
+    /* 84 */ void *mUnk_84;
+    /* 88 */ void *mUnk_88;
+    /* 8c */ void *mUnk_8c;
+    /* 90 */ void *mUnk_90;
+    /* 94 */ void *mUnk_94;
+    /* 98 */ void *mUnk_98;
+    /* 9c */ void *mUnk_9c;
+    /* a0 */ void *mUnk_a0;
+    /* a4 */ void *mUnk_a4;
 } Unk020b2d40;
 extern Unk020b2d40 data_ov127_020b2d40;
 
 typedef struct Unk020b3320 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
 } Unk020b3320;
 extern Unk020b3320 data_ov127_020b3320;
 
 typedef struct Unk020b3d54 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
 } Unk020b3d54;
 extern Unk020b3d54 data_ov127_020b3d54;
 
 typedef struct Unk020b3d80 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
 } Unk020b3d80;
 extern Unk020b3d80 data_ov127_020b3d80;
 
 typedef struct Unk020b3f20 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
 } Unk020b3f20;
 extern Unk020b3f20 data_ov127_020b3f20;
 
 typedef struct Unk020b49c4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
 } Unk020b49c4;
 extern Unk020b49c4 data_ov127_020b49c4;
 
 typedef struct Unk020b4a14 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ void *mUnk_00;
+    /* 04 */ void *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ void *mUnk_10;
+    /* 14 */ void *mUnk_14;
+    /* 18 */ void *mUnk_18;
+    /* 1c */ void *mUnk_1c;
 } Unk020b4a14;
 extern Unk020b4a14 data_ov127_020b4a14;
 
@@ -182,6 +177,8 @@ typedef struct Unk02139604 {
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 pad_18[0xc];
     /* 24 */ s32 mUnk_24;
+    /* 28 */ u16 mUnk_28;
+    /* 2a */ u16 mUnk_2a;
 } Unk02139604;
 extern Unk02139604 data_ov130_02139604;
 
@@ -435,35 +432,35 @@ extern s16 data_ov127_020b1760;
 
 extern s32 data_ov127_020b1764;
 
-extern s32 data_ov127_020b2e34;
+extern void *data_ov127_020b2e34;
 
-extern s32 data_ov127_020b32dc;
+extern void *data_ov127_020b32dc;
 
 extern s32 data_ov127_020b39f0;
 
-extern s32 data_ov127_020b3e00;
+extern void *data_ov127_020b3e00;
 
-extern s32 data_ov127_020b3e0c;
+extern void *data_ov127_020b3e0c;
 
-extern s32 data_ov127_020b3e18;
+extern void *data_ov127_020b3e18;
 
-extern s32 data_ov127_020b3e3c;
+extern void *data_ov127_020b3e3c[];
 
-extern s32 data_ov127_020b3e48;
+extern void *data_ov127_020b3e48;
 
 extern void *data_ov127_020b3f14[];
 
-extern s32 data_ov127_020b3f80;
+extern void *data_ov127_020b3f80;
 
-extern s32 data_ov127_020b45ac;
+extern void *data_ov127_020b45ac;
 
-extern s32 data_ov127_020b4a70;
+extern void *data_ov127_020b4a70;
 
-extern s32 data_ov127_020b53bc;
+extern void *data_ov127_020b53bc;
 
-extern s32 data_ov127_020b53c8;
+extern void *data_ov127_020b53c8;
 
-extern s32 data_ov127_020b6e9c;
+extern void *data_ov127_020b6e9c;
 
 extern u16 data_ov127_020b6f48;
 

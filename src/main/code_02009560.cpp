@@ -1,7 +1,10 @@
 #include "main/code_02009560.h"
 #include "main/code_0200a234.h"
 
-void *func_0200a194(Unk02085e30 *a, u32 b, u8 c) {
+const s32 data_020262d0[3] = {0x8, 0xa, 0x2f};
+const s32 data_020262dc[4] = {0x1b, 0x18, 0xb, 0x2f};
+
+void *func_0200a194(UnkStruct_0203ab60 *a, u32 b, u8 c) {
     u32 t;
 
     a->mUnk_14 = data_02085e10;
@@ -20,18 +23,18 @@ void *func_0200a194(Unk02085e30 *a, u32 b, u8 c) {
     return a->mUnk_14;
 }
 
-void *func_0200a138(Unk02085e30 *a, u32 b) {
+void *func_0200a138(UnkStruct_0203ab60 *a, u32 b) {
     a->mUnk_14 = func_02044a6c(b);
     if (a->mUnk_14 != 0) {
         a->mUnk_08 = 0x7a5;
         a->mUnk_0a = 0;
         a->mUnk_10 = data_0208b72c;
-        a->mUnk_0c = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) a->mUnk_14);
+        a->mUnk_0c = func_02044cc8(data_0208b72c, (s32) a->mUnk_14);
     }
     return a->mUnk_14;
 }
 
-void func_0200a10c(Unk02085e30 *a) {
+void func_0200a10c(UnkStruct_0203ab60 *a) {
     if (a->mUnk_10 == 0) {
         return;
     }
@@ -40,7 +43,7 @@ void func_0200a10c(Unk02085e30 *a) {
 
 void func_0200a0b4(void) {
     s16 i;
-    Unk02085e30 *p;
+    UnkStruct_0203ab60 *p;
 
     p = data_02086a30;
     for (i = 0; i < 128; i++, p++) {
@@ -52,8 +55,8 @@ void func_0200a0b4(void) {
     }
 }
 
-Unk02085e30 *func_0200a020(u32 a, Unk02085e30 *b, s32 c, s32 d, u8 e) {
-    Unk02085e30 *t;
+UnkStruct_0203ab60 *func_0200a020(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8 e) {
+    UnkStruct_0203ab60 *t;
     s32 i;
 
     t = 0;
@@ -67,15 +70,15 @@ Unk02085e30 *func_0200a020(u32 a, Unk02085e30 *b, s32 c, s32 d, u8 e) {
         }
     }
     if (t != 0) {
-        if (((UnkStruct_0203ab60 *) t)->func_0200a234(a, e) == 0) {
+        if (t->func_0200a234(a, e) == 0) {
             return 0;
         }
     }
     return t;
 }
 
-Unk02085e30 *func_02009f8c(u32 a, Unk02085e30 *b, s32 c, s32 d, u8 e) {
-    Unk02085e30 *t;
+UnkStruct_0203ab60 *func_02009f8c(u32 a, UnkStruct_0203ab60 *b, s32 c, s32 d, u8 e) {
+    UnkStruct_0203ab60 *t;
     s32 i;
 
     t = 0;
@@ -96,8 +99,8 @@ Unk02085e30 *func_02009f8c(u32 a, Unk02085e30 *b, s32 c, s32 d, u8 e) {
     return t;
 }
 
-Unk02085e30 *func_02009f2c(u32 a, Unk02085e30 *b, s32 c) {
-    Unk02085e30 *t;
+UnkStruct_0203ab60 *func_02009f2c(u32 a, UnkStruct_0203ab60 *b, s32 c) {
+    UnkStruct_0203ab60 *t;
     s32 i;
 
     t = 0;
@@ -115,8 +118,8 @@ Unk02085e30 *func_02009f2c(u32 a, Unk02085e30 *b, s32 c) {
     return t;
 }
 
-void *func_02009ed4(u32 a, Unk02085e30 *b, s32 c, u8 d) {
-    Unk02085e30 *t;
+void *func_02009ed4(u32 a, UnkStruct_0203ab60 *b, s32 c, u8 d) {
+    UnkStruct_0203ab60 *t;
     void *r;
 
     t = func_0200a020(a, b, c, 1, d);
@@ -131,8 +134,8 @@ void *func_02009ed4(u32 a, Unk02085e30 *b, s32 c, u8 d) {
     return r;
 }
 
-void *func_02009e7c(u32 a, Unk02085e30 *b, s32 c, u8 d) {
-    Unk02085e30 *t;
+void *func_02009e7c(u32 a, UnkStruct_0203ab60 *b, s32 c, u8 d) {
+    UnkStruct_0203ab60 *t;
     void *r;
 
     t = func_02009f8c(a, b, c, 1, d);
@@ -165,8 +168,8 @@ BOOL func_02009dec(NNSG3dResFileHeader *a, s32 b) {
     return 1;
 }
 
-void *func_02009dc0(u32 a, Unk02085e30 *b, s32 c) {
-    Unk02085e30 *t;
+void *func_02009dc0(u32 a, UnkStruct_0203ab60 *b, s32 c) {
+    UnkStruct_0203ab60 *t;
 
     t = func_02009f2c(a, b, c);
     if (t == 0) {
@@ -176,8 +179,8 @@ void *func_02009dc0(u32 a, Unk02085e30 *b, s32 c) {
     return t->mUnk_14;
 }
 
-BOOL func_02009d6c(u32 a, Unk02085e30 *b, s32 c) {
-    Unk02085e30 *t;
+BOOL func_02009d6c(u32 a, UnkStruct_0203ab60 *b, s32 c) {
+    UnkStruct_0203ab60 *t;
 
     t = func_0200a020(a, b, c, 0, 0);
     if (t == 0) {
@@ -185,21 +188,21 @@ BOOL func_02009d6c(u32 a, Unk02085e30 *b, s32 c) {
     }
     t->mUnk_06--;
     if (t->mUnk_06 == 0) {
-        t->func_vm();
+        t->~UnkStruct_0203ab60();
     }
     return 1;
 }
 
-void func_02009d30(Unk02085e30 *a, s32 b) {
+void func_02009d30(UnkStruct_0203ab60 *a, s32 b) {
     s32 i;
 
     for (i = 0; i < b; i++, a++) {
-        a->func_vm();
+        a->~UnkStruct_0203ab60();
     }
 }
 
-Unk02085e30 *func_02009cd4(u32 a) {
-    Unk02085e30 *t;
+UnkStruct_0203ab60 *func_02009cd4(u32 a) {
+    UnkStruct_0203ab60 *t;
 
     t = func_0200a020(a, data_02086a30, 128, 0, 0);
     if (t != 0) {
@@ -213,7 +216,7 @@ Unk02085e30 *func_02009cd4(u32 a) {
 }
 
 void *func_02009cb4(u32 a) {
-    Unk02085e30 *t;
+    UnkStruct_0203ab60 *t;
 
     t = func_02009cd4(a);
     if (t != 0) {
@@ -296,7 +299,7 @@ void func_02009a30(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadOBJPltt(p, b, func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p));
+    GX_LoadOBJPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
     func_020087c0(p);
 }
 
@@ -312,7 +315,7 @@ void func_020099c8(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
+    s = func_02044cc8(data_0208b72c, (s32) p);
     func_020632fc();
     func_02063288(p, b, s);
     func_02063230();
@@ -327,7 +330,7 @@ void func_02009980(u32 a, u32 b) {
     if (p == 0) {
         return;
     }
-    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
+    s = func_02044cc8(data_0208b72c, (s32) p);
     func_020632fc();
     func_02063288(p, b, s);
     func_02063230();
@@ -344,7 +347,7 @@ void func_02009918(u32 a, u32 b, s32 c) {
     if (p == 0) {
         return;
     }
-    GX_LoadBGPltt(p, b, func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p));
+    GX_LoadBGPltt(p, b, func_02044cc8(data_0208b72c, (s32) p));
     func_020087c0(p);
 }
 
@@ -353,7 +356,7 @@ void func_020098cc(u32 a, u32 b) {
     u32 s;
 
     p = func_02009cb4(a);
-    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
+    s = func_02044cc8(data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }
@@ -367,7 +370,7 @@ void func_02009878(u32 a, u32 b) {
     u32 s;
 
     p = func_020087f0(a);
-    s = func_02044cc8((struct Unk02044cc8 *) data_0208b72c, (s32) p);
+    s = func_02044cc8(data_0208b72c, (s32) p);
     if (p == 0) {
         return;
     }

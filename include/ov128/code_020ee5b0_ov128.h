@@ -19,8 +19,8 @@ typedef struct Unk020fbc28 {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
 } Unk020fbc28;
-extern Unk020fbc28 data_ov128_020fbc28[];
-extern void *data_ov128_02104178[];
+extern const Unk020fbc28 data_ov128_020fbc28[];
+extern Unk0200bed4A *data_ov128_02104178[];
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
 
@@ -30,9 +30,9 @@ extern Unk020ee5b0Fn data_ov128_0210651c[];
 extern Unk020ee5b0Fn data_ov128_0210654c[];
 extern Unk020ee5b0Fn data_ov128_02106534[];
 extern Unk020ee5b0Fn data_ov128_0210656c[];
-extern u8 data_ov128_020fbc18[];
-extern s32 data_ov128_020fbc20[];
-extern u8 data_ov128_020fbc1c[];
+extern const u8 data_ov128_020fbc18[];
+extern const s32 data_ov128_020fbc20[];
+extern const u8 data_ov128_020fbc1c[];
 
 typedef struct Unk020f239c {
     /* 00 */ s32 mUnk_00;

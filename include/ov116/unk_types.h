@@ -33,7 +33,7 @@ extern const s32 data_ov116_0218ef34[3];
 extern const s32 data_ov116_0218ef40[5];
 extern const s32 data_ov116_0218ef54[7];
 extern const s32 data_ov116_0218ef70[7];
-extern const s32 data_ov116_0218ef8c[3];
+extern const Unk0216c014 data_ov116_0218ef8c;
 extern const Unk020a47a0 data_ov116_0218ef98;
 extern Unk0218f17cFn data_ov116_0218f0e0;
 extern Unk0218f17cFn data_ov116_0218f0e8;
@@ -71,7 +71,7 @@ class UnkStruct_0218efd4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218efd4() {
     }
-    virtual ~UnkStruct_0218efd4();
+    virtual ~UnkStruct_0218efd4() {}
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual s32 func_v15();
@@ -110,7 +110,7 @@ class UnkStruct_0218f17c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218f17c() {
     }
-    virtual ~UnkStruct_0218f17c();
+    virtual ~UnkStruct_0218f17c() {}
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual s32 func_v15();

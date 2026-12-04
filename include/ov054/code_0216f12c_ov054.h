@@ -1,0 +1,53 @@
+#pragma once
+
+#include "main/code_0200bed4.h"
+
+extern Unk0200bed4A data_ov054_0216f144;
+extern Unk0200bed4A data_ov054_0216f15c;
+extern Unk0200bed4A data_ov054_0216f16c;
+extern Unk0200bed4A data_ov054_0216f154;
+extern Unk0200bed4A data_ov054_0216f164;
+extern Unk0200bed4A data_ov054_0216f12c;
+extern Unk0200bed4A data_ov054_0216f134;
+extern Unk0200bed4A data_ov054_0216f14c;
+extern Unk0200bed4A data_ov054_0216f13c;
+extern Unk0200bed4A data_ov054_0216f204[2];
+extern Unk0200bed4A data_ov054_0216f334[2];
+extern Unk0200bed4A data_ov054_0216f324[2];
+extern Unk0200bed4A data_ov054_0216f314[2];
+extern Unk0200bed4A data_ov054_0216f254[2];
+extern Unk0200bed4A data_ov054_0216f2c4[2];
+extern Unk0200bed4A data_ov054_0216f2d4[2];
+extern Unk0200bed4A data_ov054_0216f2f4[2];
+extern Unk0200bed4A data_ov054_0216f304[2];
+extern Unk0200bed4A data_ov054_0216f2b4[2];
+extern Unk0200bed4A data_ov054_0216f2a4[2];
+extern Unk0200bed4A data_ov054_0216f294[2];
+extern Unk0200bed4A data_ov054_0216f1a4[2];
+extern Unk0200bed4A data_ov054_0216f274[2];
+extern Unk0200bed4A data_ov054_0216f264[2];
+extern Unk0200bed4A data_ov054_0216f194[2];
+extern Unk0200bed4A data_ov054_0216f1c4[2];
+extern Unk0200bed4A data_ov054_0216f234[2];
+extern Unk0200bed4A data_ov054_0216f224[2];
+extern Unk0200bed4A data_ov054_0216f1f4[2];
+extern Unk0200bed4A data_ov054_0216f214[2];
+extern Unk0200bed4A data_ov054_0216f244[2];
+extern Unk0200bed4A data_ov054_0216f284[2];
+extern Unk0200bed4A data_ov054_0216f2e4[2];
+extern Unk0200bed4A data_ov054_0216f344[2];
+extern Unk0200bed4A data_ov054_0216f1b4[2];
+extern Unk0200bed4A data_ov054_0216f174[2];
+extern Unk0200bed4A data_ov054_0216f184[2];
+extern Unk0200bed4A data_ov054_0216f1d4[2];
+extern Unk0200bed4A data_ov054_0216f1e4[2];
+extern Unk0200bed4A data_ov054_0216f374[4];
+extern Unk0200bed4A data_ov054_0216f394[4];
+extern Unk0200bed4A data_ov054_0216f3b4[4];
+extern Unk0200bed4A data_ov054_0216f354[4];
+extern Unk0200bed4A data_ov054_0216f3d4[5];
+extern Unk0200bed4A data_ov054_0216f3fc[5];
+extern Unk0200bed4A data_ov054_0216f474[10];
+extern Unk0200bed4A data_ov054_0216f424[10];
+extern Unk0200bed4A data_ov054_0216f4c4[18];
+extern Unk0200bed4A *data_ov054_0216f554[48];

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "registers.h"
 #include "ov052/unk_types.h"
+#include "autoload_2/code_0204c568.h"
 #include "main/code_020018ec.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02009560.h"
@@ -34,7 +35,7 @@ public:
     /* 64 */ s32 mUnk_64;
 };
 
-UnkStruct_0215b5d0 *func_ov052_02152bc8(void);
+UnkStruct_0201325c *func_ov052_02152bc8(void);
 void func_ov052_02152bf0(void);
 void func_ov052_02152c7c(void);
 
@@ -45,5 +46,5 @@ void func_02018b40(void);
 extern u8 data_ov052_0215c3f8;
 extern u8 data_ov052_0215c418;
 extern u8 data_ov052_0215c3e0;
-extern u16 data_ov052_0215c880[];
+extern u16 data_ov052_0215c880[2];
 extern s32 data_02085a8c;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov009/data_ov009.h"
 #include "types.h"
 #include "registers.h"
 #include "ov009/unk_types.h"
@@ -29,26 +30,21 @@ struct Unk020d9684 {
     /* 0a */ s8 mUnk_0a;
 };
 
-class UnkStruct_020cd224 {
-public:
-    void func_ov009_020cd224(Unk020cd224 *a);
-
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ void *mUnk_30;
-    /* 34 */ void *mUnk_34;
-};
-
-extern s32 data_ov009_020d966c[][2];
-extern s32 data_ov009_020d9670[][2];
-extern Unk020d9684 data_ov009_020d9684[][2];
-extern u8 data_ov009_020db9f4[];
-extern u8 data_ov009_020dba70[];
-extern u8 data_ov009_020dba98[];
+extern const s32 data_ov009_020d966c[][2];
+extern const s32 data_ov009_020d9670[][2];
+extern const Unk020d9684 data_ov009_020d9684[][2];
 extern Unk020cc85cFn data_ov009_020dbd24[];
 extern Unk020dbbb0Fn data_ov009_020dbe4c[];
 extern s32 data_ov009_020da620;
+extern u8 data_ov054_0216e3ac[];
+extern u8 data_ov054_0216e3bc[];
+extern u8 data_ov054_0216e42c[];
+extern u8 data_ov054_0216e3ec[];
+extern u8 data_ov054_0216e474[];
+extern u8 data_ov054_0216e44c[];
+extern u8 data_ov054_0216e584[];
+extern u8 data_ov054_0216e504[];
+extern u8 data_ov054_0216e544[];
 
-void func_ov009_020cc8a8(void);
-void func_ov009_020cd460(void);
 void func_ov009_020d4bd8(void *a);
 void func_ov009_020d8cf4(void *a, Unk020cd224 *b, s32 c);

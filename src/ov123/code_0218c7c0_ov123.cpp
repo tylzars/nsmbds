@@ -14,8 +14,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_ov123_0218c7c0::~UnkStruct_ov123_0218c7c0() {}
-
 void UnkStruct_ov123_0218c7c0::func_v68() {
     mUnk_3f4.func_020196dc(8, &mUnk_4c0);
 }
@@ -118,7 +116,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
         mUnk_2cc = 180;
     } else if (v1 != -1) {
         if (mUnk_2cc == 0) {
-            ((UnkStruct_0201325c *) this)->func_0204d08c();
+            func_0204d08c();
             func_02011e3c(30);
             func_ov000_020a189c(2);
         }
@@ -131,11 +129,11 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cbbc() {
     if (v1 == 0) {
         mUnk_523 = v1 + 1;
     } else if (v1 != -1) {
-        s32 v2 = func_ov000_020a0bf8((s32) this, 0x44);
-        s32 v3 = func_ov000_020a0bf8((s32) this, 0x58);
-        s32 v4 = func_ov000_020a0bf8((s32) this, 0x59);
-        s32 v5 = func_ov000_020a0bf8((s32) this, 0x46);
-        s32 v6 = func_ov000_020a0bf8((s32) this, 0x5b);
+        s32 v2 = func_ov000_020a0bf8(this, 0x44);
+        s32 v3 = func_ov000_020a0bf8(this, 0x58);
+        s32 v4 = func_ov000_020a0bf8(this, 0x59);
+        s32 v5 = func_ov000_020a0bf8(this, 0x46);
+        s32 v6 = func_ov000_020a0bf8(this, 0x5b);
         if (v2 + v3 + v4 + v5 + v6 == 0) {
             func_ov123_0218d6dc(&data_ov123_0218f7a8);
         }
@@ -221,7 +219,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cec8() {
         }
     } else if (v1 != -1) {
         if (mUnk_513 == 0) {
-            if (func_ov000_020a0bf8((s32) this, 32) != 0) {
+            if (func_ov000_020a0bf8(this, 32) != 0) {
                 func_ov123_0218d6dc(&data_ov123_0218f7e0);
             } else if (mUnk_2cc == 0) {
                 func_02011e3c(30);
@@ -267,7 +265,7 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218d028() {
             }
             if (v3 == (mUnk_514 & v2)) {
                 func_ov123_0218d6dc(&data_ov123_0218f7d8);
-            } else if (func_ov000_020a0bf8((s32) this, 32) == 0) {
+            } else if (func_ov000_020a0bf8(this, 32) == 0) {
                 func_ov123_0218d6dc(&data_ov123_0218f7d0);
             }
         }

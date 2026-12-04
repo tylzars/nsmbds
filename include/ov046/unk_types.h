@@ -19,7 +19,7 @@ class UnkStruct_ov046_02146c60 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov046_02146c60() {
     }
-    virtual ~UnkStruct_ov046_02146c60();
+    virtual ~UnkStruct_ov046_02146c60() {}
     virtual BOOL func_v0();
     virtual s32 func_v3();
     virtual s32 func_v15();

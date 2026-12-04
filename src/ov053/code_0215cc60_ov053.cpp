@@ -1,5 +1,7 @@
 #include "ov053/code_0215cc60_ov053.h"
 
+u8 data_ov053_0215cce0[0x2a800];
+
 Unk02044cc8 *func_ov053_0215cc60(void) {
     return data_ov000_020caa28;
 }

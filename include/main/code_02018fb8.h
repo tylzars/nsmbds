@@ -20,7 +20,6 @@
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
 struct Unk01ff8e44;
-struct Unk0205a094;
 struct Unk0205a390;
 struct Unk0205a390K;
 
@@ -34,14 +33,7 @@ struct Unk02018fb8B {
     /* 04 */ u8 mUnk_04;
 };
 
-struct Unk027e00c8 {
-    /* 00 */ u8 pad_00[0xfc];
-    /* fc */ u32 mUnk_fc;
-};
-
 extern u8 data_020391e8[];
-extern u8 data_027e0184[];
-extern Unk027e00c8 data_027e00c8;
 
 extern "C" {
 }

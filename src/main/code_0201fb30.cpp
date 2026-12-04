@@ -153,7 +153,7 @@ s32 func_020201d8(s32 a) {
     return data_0208b414[a];
 }
 
-void func_020201c8(s32 a, s32 b) {
+void func_020201c8(s32 a, s8 b) {
     data_0208b324[a] = b;
 }
 
@@ -169,7 +169,7 @@ void func_0202018c(s8 a, u32 b) {
     data_0208b350[a] = b;
 }
 
-s32 func_02020178(s32 a) {
+s32 func_02020178(s8 a) {
     return data_0208b350[a];
 }
 
@@ -181,7 +181,7 @@ void func_02020150(s32 a, s32 b) {
     data_0208b334[a] = b;
 }
 
-s32 func_0202013c(s32 a) {
+s32 func_0202013c(s8 a) {
     return data_0208b334[a];
 }
 

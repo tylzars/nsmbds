@@ -70,16 +70,16 @@ s32 UnkStruct_0209a8c0::func_v0() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
     func_02023b80(0, 0);
-    func_02008784(0xc80d, (void *) G2_GetBG2CharPtr());
+    func_02008784(0xc80d, G2_GetBG2CharPtr());
     v1 = func_020087f0(0xc809);
     func_02007684(v1, 0x200);
     GX_LoadBGPltt(v1, 0, 0x200);
     func_020087c0(v1);
-    func_02008784(0xc806, (void *) G2_GetBG1ScrPtr());
-    func_02008784(0xc804, (void *) G2_GetBG2ScrPtr());
-    func_02008784(0xd801, (void *) (G2_GetBG2ScrPtr() + 0x800));
-    func_02008784(0xc807, (void *) G2_GetBG3ScrPtr());
-    func_02008784(0xc808, (void *) (G2_GetBG3ScrPtr() + 0x800));
+    func_02008784(0xc806, G2_GetBG1ScrPtr());
+    func_02008784(0xc804, G2_GetBG2ScrPtr());
+    func_02008784(0xd801, (u8 *) G2_GetBG2ScrPtr() + 0x800);
+    func_02008784(0xc807, G2_GetBG3ScrPtr());
+    func_02008784(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
     func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
     v1 = func_020087f0(0xc80a);
     func_02007684(v1, 0x200);
@@ -104,16 +104,16 @@ s32 UnkStruct_0209a8c0::func_v0() {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
     func_02023b30(0, 0);
-    func_02008784(0xd817, (void *) G2S_GetBG0CharPtr());
-    func_02008784(0xc80d, (void *) G2S_GetBG3CharPtr());
+    func_02008784(0xd817, G2S_GetBG0CharPtr());
+    func_02008784(0xc80d, G2S_GetBG3CharPtr());
     v1 = func_020087f0(0xc809);
     GXS_LoadBGPltt(v1, 0, 0x200);
     func_020087c0(v1);
-    func_02008784(0xd80d, (void *) G2S_GetBG0ScrPtr());
-    func_02008784(0xd810, (void *) G2S_GetBG2ScrPtr());
-    func_02008784(0xc807, (void *) G2S_GetBG3ScrPtr());
-    func_02008784(0xc808, (void *) (G2S_GetBG3ScrPtr() + 0x800));
-    func_02008784(0xd809, (void *) (G2S_GetBG2ScrPtr() + 0x1000));
+    func_02008784(0xd80d, G2S_GetBG0ScrPtr());
+    func_02008784(0xd810, G2S_GetBG2ScrPtr());
+    func_02008784(0xc807, G2S_GetBG3ScrPtr());
+    func_02008784(0xc808, (u8 *) G2S_GetBG3ScrPtr() + 0x800);
+    func_02008784(0xd809, (u8 *) G2S_GetBG2ScrPtr() + 0x1000);
     func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
     v1 = func_020087f0(0xc80a);
     func_02007684(v1, 0x200);
@@ -141,8 +141,8 @@ s32 UnkStruct_0209a8c0::func_v0() {
         v5 = (u8 *) G2S_GetBG2ScrPtr() + 0x800;
         MIi_CpuCopy16(v4 + 0x800, v5, 0x800);
     }
-    MIi_CpuClear16(0x3ff, (void *) G2S_GetBG0ScrPtr(), 0x800);
-    MIi_CpuClear16(0x3ff, (void *) G2S_GetBG2ScrPtr(), 0x800);
+    MIi_CpuClear16(0x3ff, G2S_GetBG0ScrPtr(), 0x800);
+    MIi_CpuClear16(0x3ff, G2S_GetBG2ScrPtr(), 0x800);
     func_ov126_02099cbc();
     mUnk_128.func_ov130_021370c4(data_020887f0);
     mUnk_64 = 0;
@@ -168,6 +168,6 @@ s32 UnkStruct_0209a8c0::func_v0() {
     mUnk_3d0.func_ov130_02124154(0xc8, 8, 1, 0);
     mUnk_364 = 0;
     mUnk_36c = 0;
-    data_0208b5e4 = (u32) &data_ov126_0209a92c;
+    data_0208b5e4 = &data_ov126_0209a92c;
     return 1;
 }

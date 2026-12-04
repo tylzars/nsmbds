@@ -1,6 +1,21 @@
 #include "main/code_0200e73c.h"
 #include "registers.h"
 
+extern u8 data_0203bd9c[];
+extern u8 data_0203bddc[];
+extern u8 data_0203be1c[];
+extern u8 data_0203be5c[];
+extern u8 data_0203be9c[];
+extern u8 data_0203bedc[];
+extern u8 data_0203bf1c[];
+extern u8 data_0203bf5c[];
+
+u8 data_0203ab88[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+u32 data_0203ab90[4][2] = {{(u32) data_0203bf1c, (u32) data_0203be1c},
+                           {(u32) data_0203bedc, (u32) data_0203bd9c},
+                           {(u32) data_0203be5c, (u32) data_0203bddc},
+                           {(u32) data_0203be9c, (u32) data_0203bf5c}};
+
 void func_0200f310(void) {
     OwnerInfo o;
 
@@ -18,7 +33,7 @@ void func_0200f310(void) {
     data_020887e8 = o.mLanguage;
 }
 
-void *func_0200f2c8(u32 a) {
+void *func_0200f2c8(u8 a) {
     u8 *p;
 
     if (a >= 4) {
@@ -111,10 +126,10 @@ void func_0200efdc(void) {
     OS_InitMessageQueue(&data_020888b0, data_02088884, 5);
     data_0208886c = data_0208b72c;
     data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
-    func_020651e4((Unk02064dd8 *) data_02088988, (void (*)(u32)) func_0200f098, 0, (u8 *) (data_02088870 + 0x1000), 0x1000, 15);
-    func_02064f50((struct Unk02064dd8 *) data_02088988, 1024);
-    func_020456c0(data_02088988, (void *) data_0208b72c);
-    func_02064fcc((struct Unk02064dd8 *) data_02088988);
+    func_020651e4(&data_02088988, (void (*)(u32)) func_0200f098, 0, data_02088870 + 0x1000, 0x1000, 15);
+    func_02064f50(&data_02088988, 1024);
+    func_020456c0(&data_02088988, data_0208b72c);
+    func_02064fcc(&data_02088988);
     data_020887ec = 1;
 }
 
@@ -123,7 +138,7 @@ void func_0200ef4c(void) {
         return;
     }
     OS_JamMessage(&data_020888b0, (OSMessage) 2, 1);
-    while (func_02065054((struct Unk02064dd8 *) data_02088988) == 0) {
+    while (func_02065054(&data_02088988) == 0) {
     }
     if (data_02088870 != NULL) {
         func_02044b20(data_0208886c, data_02088870);
@@ -336,8 +351,8 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
     }
     if (m == 0) {
         p = (u8 *) a + d * 32;
-        MIi_CpuCopyFast((const u32 *) b, (u32 *) p, 0x40);
-        MIi_CpuCopyFast((const u32 *) c, (u32 *) (p + 0x400), 0x40);
+        MIi_CpuCopyFast(b, p, 0x40);
+        MIi_CpuCopyFast(c, p + 0x400, 0x40);
         return;
     }
     switch (m) {
@@ -355,8 +370,8 @@ void func_0200e9e4(void *a, const void *b, const void *c, u32 d, u8 e) {
         break;
     }
     p = (u8 *) a + s * d;
-    MIi_CpuCopyFast((const u32 *) b, (u32 *) p, 0x40);
-    MIi_CpuCopyFast((const u32 *) c, (u32 *) (p + 0x40), 0x40);
+    MIi_CpuCopyFast(b, p, 0x40);
+    MIi_CpuCopyFast(c, p + 0x40, 0x40);
 }
 
 void func_0200e944(u32 a, u32 b, u32 c) {
@@ -398,7 +413,8 @@ void func_0200e874(u32 a, u32 b, u8 c) {
         return;
     }
     i = func_02046bf8();
-    func_0200e9e4(c ? (void *) HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, (void *) data_0203ab90[i][0], (void *) data_0203ab94[i][0], a, c);
+    func_0200e9e4(c ? HW_DB_OBJ_VRAM : (void *) HW_OBJ_VRAM, (void *) data_0203ab90[i][0], (void *) data_0203ab90[i][1],
+                  a, c);
     data_02088868(a, b);
 }
 

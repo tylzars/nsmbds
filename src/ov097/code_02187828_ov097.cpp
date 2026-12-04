@@ -18,8 +18,6 @@ inline UnkStruct_02019c18::UnkStruct_02019c18() {}
 
 inline UnkStruct_02019c18::~UnkStruct_02019c18() {}
 
-UnkStruct_02188aac::~UnkStruct_02188aac() {}
-
 s32 UnkStruct_02188aac::func_v3() {
     mUnk_4a8.func_0201a3e4();
     return TRUE;
@@ -34,7 +32,7 @@ s32 UnkStruct_02188aac::func_v9() {
         func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     }
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_3f4.func_v3(&mUnk_ec);
     UnkStruct_02039208 v2(mUnk_5c);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
@@ -254,7 +252,7 @@ s32 UnkStruct_02188aac::func_ov097_021881fc(s32 *a, s32 *b, s32 *c) {
     UnkStruct_0201a544 *v5 = mUnk_4a8.mUnk_10;
     if (v5 != 0) {
         do {
-            s32 v6 = ((UnkStruct_020986e0 *) v5->mUnk_00)->mUnk_11e;
+            s32 v6 = (v5->mUnk_00)->mUnk_11e;
             if ((u32) v6 < 2) {
                 u16 v7 = data_02087660[v6];
                 v1++;
@@ -307,7 +305,7 @@ void func_ov097_021883dc(NNSG3dRS *a) {
     func_020446b4(&data_0208b6e8, v1->mUnk_578.mUnk_08);
     func_02044888(&data_0208b6e8, v1->mUnk_578.mUnk_06);
     func_020448b4(&data_0208b6e8, v1->mUnk_578.mUnk_04);
-    func_0200b26c((s32 *) &data_0208b6e8, (s32 *) &a->mJntAnmResult->mRot);
+    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_02188aac::func_ov097_02188460(void *a) {

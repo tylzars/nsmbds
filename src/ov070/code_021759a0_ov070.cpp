@@ -19,8 +19,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0217749c::~UnkStruct_0217749c() {}
-
 s32 UnkStruct_0217749c::func_v6() {
     func_ov070_02175cac(0);
     return TRUE;

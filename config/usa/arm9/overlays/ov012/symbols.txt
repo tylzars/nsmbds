@@ -110,5 +110,5 @@ data_ov012_02132518 kind:bss addr:0x02132518
 data_ov012_02132520 kind:bss(size=0x8) addr:0x02132520
 data_ov012_02132528 kind:bss addr:0x02132528
 data_ov012_0213252c kind:bss addr:0x0213252c
-data_ov012_02132538 kind:bss addr:0x02132538
+data_ov012_02132538 kind:bss(size=0x10) addr:0x02132538
 data_ov012_02132548 kind:bss(size=0x4) addr:0x02132548

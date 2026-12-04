@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02046080.h"
+#include "code_02064dd8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -9,34 +10,11 @@ extern "C" {
 
 typedef struct Unk0208c3c0 {
     /* 000 */ u8 mUnk_000[0x400];
-    /* 400 */ u8 mUnk_400[0xc0];
+    /* 400 */ Unk02064dd8 mUnk_400;
+    /* 4bc */ u8 mUnk_4bc[4];
     /* 4c0 */ u32 mUnk_4c0;
     /* 4c4 */ vu32 mUnk_4c4;
 } Unk0208c3c0;
-
-typedef struct Unk02047d48 {
-    /* 00 */ u8 mUnk_00[0x38];
-    /* 38 */ u8 mUnk_38[0x48];
-    /* 80 */ u32 mUnk_80;
-    /* 84 */ u8 mUnk_84[0xc];
-    /* 90 */ u32 mUnk_90;
-    /* 94 */ u32 mUnk_94;
-    /* 98 */ u32 mUnk_98;
-    /* 9c */ u32 mUnk_9c;
-    /* a0 */ u32 mUnk_a0;
-    /* a4 */ u32 mUnk_a4[2];
-    /* ac */ u8 mUnk_ac[0x14];
-    /* c0 */ u8 mUnk_c0[0x800];
-} Unk02047d48;
-
-typedef struct Unk02047d48q {
-    /* 0000 */ u8 mUnk_0000[0x3548];
-    /* 3548 */ Unk02047d48 *mUnk_3548;
-    /* 354c */ u32 mUnk_354c;
-    /* 3550 */ u32 mUnk_3550;
-    /* 3554 */ u32 mUnk_3554;
-    /* 3558 */ u32 mUnk_3558;
-} Unk02047d48q;
 
 void func_020472a8(Unk0208c0c0 *a);
 u32 func_020473bc(u32 a, u8 b, u32 c, u16 d);

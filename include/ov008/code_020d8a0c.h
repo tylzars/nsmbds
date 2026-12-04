@@ -12,7 +12,6 @@
 #include "code_02064cb4.h"
 #include "code_0207d1b8.h"
 
-extern s32 data_ov008_020e9638[][2];
+extern s32 data_ov008_020e9638[8][2];
 extern s32 data_ov008_020e9588[];
 extern const u8 *data_ov008_020e953c[][2];
-extern char data_ov008_020e9880[];

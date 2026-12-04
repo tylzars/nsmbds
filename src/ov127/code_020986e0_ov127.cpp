@@ -1,4 +1,24 @@
+#define data_ov127_020b6f48 data_ov127_020b6f48_u16
 #include "ov127/code_020986e0_ov127.h"
+#undef data_ov127_020b6f48
+
+const u8 data_ov127_020a6ce0[32] = {0, 0, 0, 0, 0xff, 0x7f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                    0, 0, 0, 0, 0,    0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u32 data_ov127_020b6f20;
+u32 data_ov127_020b6f24;
+s32 data_ov127_020b6f54;
+UnkStruct_02099be0 *data_ov127_020b6f50;
+u32 data_ov127_020b6f4c;
+u32 data_ov127_020b6f48;
+u32 data_ov127_020b6f44;
+u32 data_ov127_020b6f40;
+u32 data_ov127_020b6f28;
+u32 data_ov127_020b6f38;
+u32 data_ov127_020b6f34;
+u32 data_ov127_020b6f30;
+u32 data_ov127_020b6f2c;
+u32 data_ov127_020b6f3c;
+UnkStruct_02099640 data_ov127_020b6f58;
 
 void func_ov127_020986e0(void) {}
 
@@ -180,7 +200,7 @@ void UnkStruct_02099be0::func_v5(s32 a) {
 void UnkStruct_02099be0::func_v2(s32 a) {
     if (a == 2) {
         data_ov127_020b6f58.mUnk_04 = this;
-        data_0208b5e4 = (u32) &data_ov127_020b6f58;
+        data_0208b5e4 = &data_ov127_020b6f58;
     }
     UnkStruct_0203d2d0::func_v2(a);
 }
@@ -266,7 +286,7 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
     s32 x;
     s32 y;
-    u32 p;
+    u8 *p;
     s32 h = d / 2;
     s32 k;
     s32 m = 15;
@@ -289,19 +309,19 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
                 }
                 switch (mUnk_70) {
                     case 0:
-                        p = G2_GetBG0CharPtr();
+                        p = (u8 *) G2_GetBG0CharPtr();
                         break;
 
                     case 1:
-                        p = G2_GetBG1CharPtr();
+                        p = (u8 *) G2_GetBG1CharPtr();
                         break;
 
                     case 2:
-                        p = G2_GetBG2CharPtr();
+                        p = (u8 *) G2_GetBG2CharPtr();
                         break;
 
                     case 3:
-                        p = G2_GetBG3CharPtr();
+                        p = (u8 *) G2_GetBG3CharPtr();
                         break;
 
                     default:
@@ -315,19 +335,19 @@ void UnkStruct_02099be0::func_v18(s32 a, s32 b, s32 c, s32 d) {
                 }
                 switch (mUnk_70) {
                     case 0:
-                        p = G2S_GetBG0CharPtr();
+                        p = (u8 *) G2S_GetBG0CharPtr();
                         break;
 
                     case 1:
-                        p = G2S_GetBG1CharPtr();
+                        p = (u8 *) G2S_GetBG1CharPtr();
                         break;
 
                     case 2:
-                        p = G2S_GetBG2CharPtr();
+                        p = (u8 *) G2S_GetBG2CharPtr();
                         break;
 
                     case 3:
-                        p = G2S_GetBG3CharPtr();
+                        p = (u8 *) G2S_GetBG3CharPtr();
                         break;
 
                     default:
@@ -490,27 +510,27 @@ void UnkStruct_02099be0::func_ov127_020992bc(u8 a, s32 b, s32 c) {
     switch (mUnk_70) {
         case 0:
             if (mUnk_6c != 0) {
-                MIi_CpuClear16(0, (void *) G2_GetBG0CharPtr(), 0x6000);
+                MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
             }
-            MIi_CpuClear16(0, (void *) G2S_GetBG0CharPtr(), 0x6000);
+            MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
             break;
         case 1:
             if (mUnk_6c != 0) {
-                MIi_CpuClear16(0, (void *) G2_GetBG1CharPtr(), 0x6000);
+                MIi_CpuClear16(0, G2_GetBG1CharPtr(), 0x6000);
             }
-            MIi_CpuClear16(0, (void *) G2S_GetBG1CharPtr(), 0x6000);
+            MIi_CpuClear16(0, G2S_GetBG1CharPtr(), 0x6000);
             break;
         case 2:
             if (mUnk_6c != 0) {
-                MIi_CpuClear16(0, (void *) G2_GetBG2CharPtr(), 0x6000);
+                MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x6000);
             }
-            MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
+            MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
             break;
         case 3:
             if (mUnk_6c != 0) {
-                MIi_CpuClear16(0, (void *) G2_GetBG3CharPtr(), 0x6000);
+                MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x6000);
             }
-            MIi_CpuClear16(0, (void *) G2S_GetBG3CharPtr(), 0x6000);
+            MIi_CpuClear16(0, G2S_GetBG3CharPtr(), 0x6000);
             break;
         default:
             return;

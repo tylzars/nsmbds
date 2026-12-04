@@ -3,6 +3,7 @@
 #include "code_02057ec0.h"
 #include "code_0205a340.h"
 #include "types.h"
+#include "code_02044cc8.h"
 #include "code_0204baf0.h"
 #include "code_02057ba8.h"
 #include "code_0205a70c.h"
@@ -10,11 +11,6 @@ struct Unk0205a70c;
 
 struct Unk02018e74A : NNSG3dResAnmHeader {
     /* 04 */ u16 mUnk_04;
-};
-
-struct Unk02018e74B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ NNSG3dResMdl *mUnk_04;
 };
 
 class UnkStruct_0201fe74 {
@@ -59,7 +55,7 @@ public:
 
     /* 04 */ void *mUnk_04;
     /* 08 */ NNSG3dResMdl *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ NNSG3dResTex *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ u32 *mUnk_14;
 };
@@ -71,12 +67,12 @@ public:
     void func_02018c3c(s32 a);
     void func_02018c54();
     void func_02018c74(s32 a, u32 b, s32 c, u16 d);
-    BOOL func_02018cf4(Unk02018e74B *a, void *b, s32 c, u32 d);
+    BOOL func_02018cf4(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
     void func_02018da8();
     void func_02018dc0();
     BOOL func_02018dd8(s32 a);
     void func_02018e28(s32 a, s32 b);
-    BOOL func_02018e74(Unk02018e74B *a, void *b, s32 c, u32 d);
+    BOOL func_02018e74(NNSG3dRenderObj *a, void *b, s32 c, NNSG3dResTex *d);
 
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;
@@ -87,7 +83,7 @@ extern u32 data_02026ae4[];
 
 void func_02018f58(void *a);
 void func_020090f8(u32 a);
-BOOL func_02009190(u32 a, s32 b);
+BOOL func_02009190(u32 a, Unk02044cc8 *b);
 BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
 

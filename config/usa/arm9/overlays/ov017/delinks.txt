@@ -8,6 +8,8 @@
 // provisional: file name and boundaries
 src/ov017/code_0212f900_ov017.cpp:
     .text       start:0x0212f900 end:0x02133040
+    .rodata     start:0x02133894 end:0x02133964
+    .ctor       start:0x02133b58 end:0x02133b5c
     .init       start:0x02133980 end:0x02133b58
 
 // provisional: file name and boundaries

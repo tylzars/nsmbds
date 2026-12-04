@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ov009/data_ov009.h"
 #include "types.h"
 #include "registers.h"
 #include "ov009/code_020cc2e0_ov009.h"
@@ -190,24 +191,20 @@ public:
     /* ab4 */ UnkStruct_02017768 mUnk_ab4;
 };
 
-extern Unk020d963c data_ov009_020d963c;
-extern s32 data_ov009_020d964c[];
-extern s32 data_ov009_020d965c[];
+extern const Unk020d963c data_ov009_020d963c;
+extern const s32 data_ov009_020d964c[];
+extern const s32 data_ov009_020d965c[];
 extern void *data_ov009_020da9e4[];
 extern void *data_ov009_020da9f0[];
 extern void *data_ov009_020daa6c[];
 extern Unk0200bed4A data_ov009_020daa54[];
-extern u8 data_ov009_020db704[];
-extern Unk0200bed4A data_ov009_020db724[];
-extern u8 data_ov009_020db744[];
-extern u8 data_ov009_020db974[];
 extern u16 data_ov009_020dbb88[];
 
 void func_ov009_020d8bb8(void *a);
 void func_ov009_020d8f1c(void *a);
 void func_ov009_020d92d0(void *a);
 BOOL func_ov009_020d8978(void);
-void func_ov009_020d7340(void);
+BOOL func_ov009_020d7340(void);
 BOOL func_ov009_020d8cb0(void);
 BOOL func_ov009_020d929c(void);
 void func_ov000_020a3b24(u32 a);

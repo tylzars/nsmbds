@@ -12,8 +12,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0218def4::~UnkStruct_0218def4() {}
-
 s32 UnkStruct_0218def4::func_v3() {
     return TRUE;
 }

@@ -30,12 +30,20 @@ struct Unk02129220 {
 
 struct Unk02123c88 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[8];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
 };
 
-struct Unk02123c90 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u8 pad_02[10];
+struct Unk02123c80 {
+    /* 00 */ UnkStruct_02123cc0 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+};
+
+struct Unk02123d58 {
+    /* 00 */ UnkStruct_020ce794 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
 };
 
 class UnkStruct_020ce83c : public UnkStruct_020986e0 {
@@ -78,7 +86,7 @@ UnkStruct_02123cc0 *func_ov010_020ce658(void);
 UnkStruct_020ce794 *func_ov010_020ce810(void);
 void func_ov010_020ce60c(u32 a);
 void func_ov010_020ce624(u32 a);
-void func_ov010_020cdb80(u32 a, u32 b, u32 c);
+void func_ov010_020cdb80(u32 a, u32 b, u16 c);
 u16 func_ov010_020cdc4c(u32 a, u32 b);
 void func_ov010_020cdcd0(void);
 
@@ -90,8 +98,7 @@ extern s32 data_ov010_02129320;
 extern s32 data_ov010_02129324;
 extern void (UnkStruct_02123cc0::*data_ov010_02129328[])();
 extern void (UnkStruct_02123cc0::*data_ov010_02129338[])();
-extern Unk02123c88 data_ov010_02123c88[];
-extern Unk02123c88 data_ov010_02123c8c[];
-extern Unk02123c90 data_ov010_02123c90[];
+extern Unk02123c80 data_ov010_02123c80;
+extern Unk02123c88 data_ov010_02123c88[4];
+extern Unk02123d58 data_ov010_02123d58;
 extern MtxFx44 data_027e00d0;
-extern MtxFx43 data_027e0114;

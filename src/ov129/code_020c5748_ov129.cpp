@@ -1,6 +1,13 @@
 #include "ov129/code_020c5748_ov129.h"
-
-
+#include "ov129/data_ov129.h"
+#include "ov129/code_020c3ab0_ov129.h"
+s32 data_ov129_02121bc8;
+s32 data_ov129_02121bcc;
+s32 data_ov129_02121bd8;
+u32 data_ov129_02121bd4;
+u32 data_ov129_02121bd0;
+UnkStruct_020c3294 *data_ov129_02121bdc[5];
+UnkStruct_020c3ab0 *data_ov129_02121bf0[6];
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -132,14 +139,14 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if ((c != 0 && data_ov129_02121bd8 > 2) || (c == 0 && data_ov129_02121bcc > 2)) {
         return NULL;
     }
-    Unk02044280 d = func_02044280(a, b);
+    Unk02044280 d = a->func_02044280(b);
     if (func_ov129_020c5a38_inline((s16 *) &d) < 8) {
         return NULL;
     }
     UnkStruct_020391e8 e(d.mUnk_00 << 12, d.mUnk_02 << 12);
     UnkStruct_020391e8 f((d.mUnk_00 >> 1) << 12, (d.mUnk_02 >> 1) << 12);
     UnkStruct_020391e8 g(((a->mUnk_00 + b->mUnk_00) >> 1) << 12, ((a->mUnk_02 + b->mUnk_02) >> 1) << 12);
-    if (func_02045cd0((UnkStruct_020391e8 *) &f) == 0) {
+    if (f.func_02045cd0() == 0) {
         return NULL;
     }
     s32 h = f.mUnk_04;
@@ -149,11 +156,11 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if (h < 1401) {
         return NULL;
     }
-    if (func_02045e10((UnkStruct_020391e8 *) &e) < 196608) {
+    if (e.func_02045e10() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
         i.mUnk_08 = (s32) (((s64) i.mUnk_08 * 3072 + 0x800) >> 12);
-        func_02045f14((UnkStruct_020391e8 *) &f, func_01ffc9c0(98304, func_02045e10((UnkStruct_020391e8 *) &i)));
-        UnkStruct_020391e8 j = func_02045ff4(&g, &f.mUnk_04);
+        f.func_02045f14(func_01ffc9c0(98304, i.func_02045e10()));
+        UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
         UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
         a->mUnk_00 = j.mUnk_04 >> 12;
         a->mUnk_02 = j.mUnk_08 >> 12;
@@ -165,16 +172,16 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
             for (s32 m = 0; m < data_ov129_02121bc8; m++) {
                 if (l != m && data_ov129_02121bf0[m]->mUnk_344 != 0 && c == data_ov129_02121bf0[m]->mUnk_334 &&
                     data_ov129_02121bf0[m]->mUnk_344 == 1) {
-                    Unk02044280 n = func_02044280(b, a);
-                    Unk02044280 o = func_02044280(&data_ov129_02121bf0[m]->mUnk_68, a);
-                    Unk02044280 p = func_02044280(&data_ov129_02121bf0[m]->mUnk_6c, a);
+                    Unk02044280 n = b->func_02044280(a);
+                    Unk02044280 o = data_ov129_02121bf0[m]->mUnk_68.func_02044280(a);
+                    Unk02044280 p = data_ov129_02121bf0[m]->mUnk_6c.func_02044280(a);
                     if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) * (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
                         0) {
-                        Unk02044280 q = func_02044280(&data_ov129_02121bf0[m]->mUnk_6c, &data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 q = data_ov129_02121bf0[m]->mUnk_6c.func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
                         n = q;
-                        Unk02044280 r = func_02044280(a, &data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 r = a->func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
                         o = r;
-                        Unk02044280 s = func_02044280(b, &data_ov129_02121bf0[m]->mUnk_68);
+                        Unk02044280 s = b->func_02044280(&data_ov129_02121bf0[m]->mUnk_68);
                         p = s;
                         if ((n.mUnk_00 * o.mUnk_02 - n.mUnk_02 * o.mUnk_00) * (n.mUnk_00 * p.mUnk_02 - n.mUnk_02 * p.mUnk_00) <=
                             0) {
@@ -242,7 +249,7 @@ void func_ov129_020c5748(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
-    func_02045808((UnkStruct_02039208 *) &a, -8192);
+    a.func_02045808(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) a.x >> 3) & 0x3ff) | ((((s16) a.y >> 3) & 0x3ff) << 10) |
                           ((((s16) a.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

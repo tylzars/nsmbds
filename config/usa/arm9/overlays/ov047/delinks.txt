@@ -6,6 +6,8 @@
 
 // provisional: file name and boundaries
 src/ov047/code_02146c60_ov047.cpp:
-    .init       start:0x021481e4 end:0x02148254
     .text       start:0x02146c60 end:0x021481e4
+    .bss        start:0x02148400 end:0x02148420
+    .ctor       start:0x02148254 end:0x02148258
+    .init       start:0x021481e4 end:0x02148254
 

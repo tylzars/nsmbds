@@ -29,7 +29,7 @@ class UnkStruct_020a4820;
 class UnkStruct_0218df24 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218df24() {}
-    virtual ~UnkStruct_0218df24();
+    virtual ~UnkStruct_0218df24() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

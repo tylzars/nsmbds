@@ -16,7 +16,7 @@ class UnkStruct_021284e8;
 
 class UnkStruct_02126428 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_02126428();
+    virtual ~UnkStruct_02126428() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -48,7 +48,7 @@ public:
     /* 400 */ s32 mUnk_400;
     /* 404 */ s32 mUnk_404;
     /* 408 */ s32 mUnk_408;
-    /* 40c */ Unk021261d4B mUnk_40c;
+    /* 40c */ Unk0216c014 mUnk_40c;
     /* 418 */ u8 pad_418[4];
     /* 41c */ s32 mUnk_41c;
     /* 420 */ s32 mUnk_420;
@@ -104,11 +104,11 @@ extern s32 data_ov010_02121804[];
 extern s32 data_ov010_02121814[];
 extern s32 data_ov010_02121824[];
 extern s32 data_ov010_02121844[];
-extern Unk021261d4B data_ov010_021217c8;
-extern Unk021261d4B data_ov010_021217d4;
-extern Unk021261d4B data_ov010_021217e0;
-extern Unk021261d4B data_ov010_021217ec;
-extern Unk021261d4B data_ov010_021217f8;
+extern Unk0216c014 data_ov010_021217c8;
+extern Unk0216c014 data_ov010_021217d4;
+extern Unk0216c014 data_ov010_021217e0;
+extern Unk0216c014 data_ov010_021217ec;
+extern Unk0216c014 data_ov010_021217f8;
 extern Unk020a47a0 data_ov010_02121854;
 extern Unk0200bed4A *data_ov011_0212f2bc[];
 

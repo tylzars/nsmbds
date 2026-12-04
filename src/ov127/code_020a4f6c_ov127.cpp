@@ -2,6 +2,8 @@
 #include "ov127/code_020a6bd0_ov127.h"
 #include "ov127/code_020a5390_ov127.h"
 
+Unk020b88a4 data_ov127_020b88a4;
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void UnkStruct_020a4f78::func_v4() {
@@ -113,7 +115,7 @@ u16 func_ov127_020a4ff0() {
                 }
             }
             v3++;
-            if ((u8 *) data_ov127_020b88a4.mUnk_34 >=
+            if (data_ov127_020b88a4.mUnk_34 >=
                 (u8 *) data_ov127_020b88a4.mUnk_00.mUnk_04 + data_ov127_020b88a4.mUnk_00.mUnk_08) {
                 data_ov127_020b88a4.mUnk_34 = data_ov127_020b88a4.mUnk_00.mUnk_04;
             }
@@ -124,7 +126,7 @@ u16 func_ov127_020a4ff0() {
 
         if (v4 != 0 && (u32) data_ov127_020b88a4.mUnk_34 != v4) {
             a->mUnk_34 = (void *) v4;
-            a = (Unk020b88a4 *) (&data_ov127_020b88a4);
+            a = &data_ov127_020b88a4;
         }
         data_ov127_020b88a4.mUnk_1e = v1;
         data_ov127_020b88a4.mUnk_1c = v2;
@@ -158,19 +160,19 @@ u32 func_ov127_020a5254() {
     return a;
 }
 
-Unk020b88a4 *func_ov127_020a5298(Unk020a5298A *a) {
+Unk020b88a4 *Unk020a5298A::func_ov127_020a5298() {
     data_ov127_020b88a4.mUnk_2c = 1;
     data_ov127_020b88a4.mUnk_1e = 0;
     data_ov127_020b88a4.mUnk_1c = 0;
     data_ov127_020b88a4.mUnk_26 = 0;
     data_ov127_020b88a4.mUnk_28 = 0;
-    data_ov127_020b88a4.mUnk_20 = a->mUnk_08;
-    data_ov127_020b88a4.mUnk_30 = a->mUnk_18;
-    data_ov127_020b88a4.mUnk_24 = a->mUnk_0c;
-    data_ov127_020b88a4.mUnk_00.mUnk_00 = a->mUnk_10;
-    data_ov127_020b88a4.mUnk_00.mUnk_04 = a->mUnk_00;
-    data_ov127_020b88a4.mUnk_00.mUnk_08 = a->mUnk_04;
-    data_ov127_020b88a4.mUnk_00.mUnk_0c = func_0207e344(0x01ff61fe, a->mUnk_14);
+    data_ov127_020b88a4.mUnk_20 = mUnk_08;
+    data_ov127_020b88a4.mUnk_30 = mUnk_18;
+    data_ov127_020b88a4.mUnk_24 = mUnk_0c;
+    data_ov127_020b88a4.mUnk_00.mUnk_00 = mUnk_10;
+    data_ov127_020b88a4.mUnk_00.mUnk_04 = mUnk_00;
+    data_ov127_020b88a4.mUnk_00.mUnk_08 = mUnk_04;
+    data_ov127_020b88a4.mUnk_00.mUnk_0c = func_0207e344(0x01ff61fe, mUnk_14);
     data_ov127_020b88a4.mUnk_00.mUnk_10 = 1;
     data_ov127_020b88a4.mUnk_00.mUnk_14 = 0;
     return &data_ov127_020b88a4;

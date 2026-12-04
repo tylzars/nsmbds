@@ -24,9 +24,9 @@ extern Unk02108954Fn data_ov129_0211b620;
 extern Unk02108954Fn data_ov129_0211b630;
 extern Unk02108954Fn data_ov129_0211b650;
 extern Unk02108954Fn data_ov129_0211b690;
-extern Unk02125a7cD data_ov129_0211e678;
+extern Unk02125a7cD data_ov129_0211e678[];
 extern Unk02125a7cD data_ov129_0211e878;
-extern Vec3 data_ov129_021160c8;
+extern const Vec3 data_ov129_021160c8;
 
 s32 func_ov129_0210d2e4(s32 a);
 void func_ov129_0210c4cc(s32 a, Unk0210926cA *b);

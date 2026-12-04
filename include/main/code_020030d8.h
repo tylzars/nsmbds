@@ -14,6 +14,20 @@ public:
     void func_ov129_020e5a58(s16 b);
     void func_ov129_020e5ab4(s16 b, s16 c);
     void func_ov129_02113994(s16 b);
+    s32 func_02043fe0(UnkStruct_020391e8 *b, s32 c, s32 d, s32 e);
+    void func_02045c28(s16 b);
+    BOOL func_02045cd0();
+    UnkStruct_020391e8 func_02045d1c();
+    s32 func_02045d74(s32 *b);
+    s64 func_02045dbc();
+    s32 func_02045ddc(s32 *b);
+    s32 func_02045e10();
+    BOOL func_02045e2c(s32 *b);
+    BOOL func_02045e5c(s32 *b);
+    UnkStruct_020391e8 func_02045e88(s32 b);
+    void func_02045f14(s32 b);
+    UnkStruct_020391e8 func_02045f60(s32 b);
+    UnkStruct_020391e8 func_02045ff4(s32 *b);
     UnkStruct_020391e8() {}
     UnkStruct_020391e8(s32 a, s32 b) {
         mUnk_04 = a;

@@ -29,7 +29,14 @@ struct Unk02010740 {
 };
 
 struct Unk02010aa8 {
-    /* 00 */ u8 mUnk_00[0x1d];
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ const u16 *mUnk_04;
+    /* 08 */ const u16 *mUnk_08;
+    /* 0c */ const char *mUnk_0c;
+    /* 10 */ const char *mUnk_10;
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 mUnk_1e[0x1e];
 };

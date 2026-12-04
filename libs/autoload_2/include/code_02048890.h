@@ -12,15 +12,6 @@ typedef struct Unk02048890B2 {
     /* 00 */ u8 mUnk_00[2];
 } Unk02048890B2;
 
-typedef union Unk02048890B {
-    /* 00 */ u32 w;
-    struct {
-        /* 00 */ u32 mUnk_0a : 4;
-        /* 00 */ u32 mUnk_0b : 4;
-        /* 00 */ u32 mUnk_0c : 24;
-    } f;
-} Unk02048890B;
-
 typedef struct Unk02048890D {
     /* 00 */ Unk02048890B mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -41,56 +32,9 @@ typedef struct Unk02048890M {
     /* 14 */ Unk02048890D mUnk_14;
 } Unk02048890M;
 
-typedef struct Unk02048890N {
-    /* 00 */ struct Unk02048890N *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 mUnk_08[0x30];
-    /* 38 */ FSFile mUnk_38;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ u32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4[2];
-    /* ac */ u8 mUnk_ac[0x14];
-    /* c0 */ u8 mUnk_c0[2][0x400];
-} Unk02048890N;
-
 typedef struct Unk02048890Q {
     u8 mUnk_00[2];
 } Unk02048890Q;
-
-typedef struct Unk02048890E {
-    /* 00 */ Unk02048890B mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 mUnk_08;
-    /* 09 */ u8 mUnk_09;
-    /* 0a */ u8 mUnk_0a;
-    /* 0b */ u8 mUnk_0b;
-} Unk02048890E;
-
-typedef struct Unk02048890 {
-    /* 0000 */ Unk02048890E mUnk_0000[32];
-    /* 0180 */ u8 mUnk_0180[0xb04 - 0x180];
-    /* 0b04 */ u32 mUnk_0b04;
-    /* 0b08 */ u8 mUnk_0b08[0x3540 - 0xb08];
-    /* 3540 */ Unk02048890N *mUnk_3540;
-    /* 3544 */ Unk02048890N *mUnk_3544;
-    /* 3548 */ Unk02048890N *mUnk_3548;
-    /* 354c */ s32 mUnk_354c;
-    /* 3550 */ s32 mUnk_3550;
-    /* 3554 */ s32 mUnk_3554;
-    /* 3558 */ s32 mUnk_3558;
-    /* 355c */ s32 mUnk_355c;
-    /* 3560 */ s32 mUnk_3560;
-    /* 3564 */ s32 mUnk_3564;
-    /* 3568 */ s32 mUnk_3568;
-    /* 356c */ u32 mUnk_356c;
-} Unk02048890;
 
 typedef struct Unk02048c50 {
     /* 00 */ u8 mUnk_00[4];
@@ -116,6 +60,8 @@ Unk02048890N *func_020490f4(Unk02048890 *h, s32 a, s32 b);
 Unk02048890N *func_0204916c(Unk02048890 *h, s32 a, s32 b);
 void func_020491b4(Unk02048890 *h, Unk02048890N *n, u32 k);
 void func_020492a0(void);
+
+extern u8 data_0208025c[0x20];
 
 #ifdef __cplusplus
 }

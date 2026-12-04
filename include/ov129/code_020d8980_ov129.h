@@ -10,10 +10,10 @@ typedef struct Unk0211554c {
     /* 00 */ s32 mUnk_00[3];
 } Unk0211554c;
 
-extern Unk0211554c data_ov129_0211554c;
-extern Unk0211554c data_ov129_02115558;
+extern const Unk0211554c data_ov129_0211554c;
+extern const Unk0211554c data_ov129_02115558;
 extern Unk020d9000Fn data_ov129_021197c8;
-extern u8 data_ov129_021155d8[];
+extern const u8 data_ov129_021155d8[];
 extern void **data_ov129_02119964;
 extern s32 data_ov129_02121d98;
 

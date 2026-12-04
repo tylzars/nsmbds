@@ -1,13 +1,9 @@
 #pragma once
 
+#include "ov054/unk_types.h"
 #include "ov054/code_02159ed0_ov054.h"
 
 extern u16 data_ov000_020ca8b0;
-extern u16 data_ov054_0216c134[];
-extern Unk020abcfcB data_ov054_0216c13c;
-extern Unk020abcfcB data_ov054_0216c148;
-extern s32 data_ov054_0216c154[];
-extern Unk020abcfcB data_ov054_0216c160;
 extern Unk0216ded8Fn data_ov054_0216de7c;
 extern Unk0216ded8Fn data_ov054_0216de84;
 extern Unk0216ded8Fn data_ov054_0216de8c;

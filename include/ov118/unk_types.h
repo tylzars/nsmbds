@@ -18,7 +18,7 @@ typedef BOOL (UnkStruct_0218fd9c::*Unk0218fd9cFn)(s32);
 
 class UnkStruct_0218fc44 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218fc44();
+    virtual ~UnkStruct_0218fc44() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -43,7 +43,7 @@ public:
 class UnkStruct_0218fd9c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218fd9c() {}
-    virtual ~UnkStruct_0218fd9c();
+    virtual ~UnkStruct_0218fd9c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -100,7 +100,7 @@ struct Unk0218ff00A {
 class UnkStruct_0218ff00 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218ff00() {}
-    virtual ~UnkStruct_0218ff00();
+    virtual ~UnkStruct_0218ff00() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -188,7 +188,7 @@ struct Unk0218f0ac {
 class UnkStruct_02190048 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02190048() {}
-    virtual ~UnkStruct_02190048();
+    virtual ~UnkStruct_02190048() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

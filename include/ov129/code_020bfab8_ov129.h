@@ -100,9 +100,9 @@ public:
 };
 
 extern UnkStruct_020bfab8 *data_ov129_02121ad8;
-extern s32 data_ov129_02114f6c[];
-extern s32 data_ov129_02114f7c[];
-extern s32 data_ov129_02114f8c[];
+extern const s32 data_ov129_02114f6c[];
+extern const s32 data_ov129_02114f7c[];
+extern const s32 data_ov129_02114f8c[];
 
 void func_ov129_020c029c(s32 a, u8 b);
 u8 func_ov129_020c033c(s32 a);

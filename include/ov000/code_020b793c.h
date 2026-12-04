@@ -4,21 +4,6 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
-class UnkStruct_020b793c {
-public:
-    void func_ov000_020b793c();
-
-    /* 000 */ u8 pad_000[0x514];
-    /* 514 */ s32 mUnk_514;
-    /* 518 */ u16 mUnk_518;
-    /* 51a */ u8 pad_51a[2];
-    /* 51c */ s32 mUnk_51c;
-    /* 520 */ u16 mUnk_520;
-    /* 522 */ u8 pad_522[2];
-    /* 524 */ s32 mUnk_524;
-    /* 528 */ u16 mUnk_528;
-};
-
 extern u8 *data_ov000_020cad38;
 extern u8 data_ov000_020cac88;
 extern u8 data_ov000_020cac78;

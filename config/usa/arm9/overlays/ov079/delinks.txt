@@ -11,3 +11,4 @@ src/ov079/code_021799c0_ov079.cpp:
 // provisional: file name and boundaries
 src/ov079/code_02179ddc_ov079.cpp:
     .text       start:0x02179ddc end:0x0217c0d0
+    .rodata     start:0x0217c0d0 end:0x0217c174

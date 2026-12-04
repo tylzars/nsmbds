@@ -56,7 +56,7 @@ u32 UnkStruct_020a6c28::func_01ffe778(u32 *b, u32 c) {
     return e & ~0x80000000;
 }
 
-u32 UnkStruct_020a6c28::func_01ffe730(Unk020abcfcB *b, u32 c, u32 d) {
+u32 UnkStruct_020a6c28::func_01ffe730(const Unk0216c014 *b, u32 c, u32 d) {
     u32 e;
     s32 f;
 
@@ -71,7 +71,7 @@ u32 UnkStruct_020a6c28::func_01ffe730(Unk020abcfcB *b, u32 c, u32 d) {
     return e;
 }
 
-u32 UnkStruct_020a6c28::func_01ffe660(Unk020abcfcB *b, u32 c, u32 d) {
+u32 UnkStruct_020a6c28::func_01ffe660(const Unk0216c014 *b, u32 c, u32 d) {
     s32 e;
     u32 h;
     s32 g;
@@ -88,7 +88,7 @@ u32 UnkStruct_020a6c28::func_01ffe660(Unk020abcfcB *b, u32 c, u32 d) {
         f = e;
     }
     h = 0;
-    e = b->mUnk_0c;
+    e = b->mUnk_0c[0];
     i = (j = h);
     if (c == 1) {
         e = -0x1000 - e;

@@ -21,7 +21,7 @@ struct Unk020c2544 {
     /* 0c */ u16 mUnk_0c;
 };
 
-extern Unk020c2544 data_ov000_020c2544[];
+extern const Unk020c2544 data_ov000_020c2544[6];
 extern UnkStruct_02003080 data_ov000_020caa84[4];
 extern u16 data_ov000_020caa40[];
 extern u16 data_ov000_020caa2c;

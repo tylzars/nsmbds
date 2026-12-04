@@ -114,7 +114,7 @@ u32 func_0200fae0(u8 a) {
             return 0;
         }
     }
-    while (func_02046ecc((u8 *) &data_020888e0) == 0) {
+    while (func_02046ecc(&data_020888e0) == 0) {
         if (func_02046bb4()) {
             for (i = 0; i < data_0208882c; i++) {
                 data_02088854[i] &= ~1;
@@ -297,9 +297,9 @@ BOOL func_0200f6b0(void) {
     if (func_02046c88() != 0) {
         BootInfo *c = &SYSTEM_WORK->mWmBootBuf;
         t = c->mBootType == 2;
-        MI_CpuCopy8((u8 *) (t ? c->mParentBssDesc : NULL) + 4, data_0203ab88, 6);
+        MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, data_0203ab88, 6);
     }
-    if (func_020471a0((void *) data_02088858, data_0203ab88) != 0) {
+    if (func_020471a0(data_02088858, data_0203ab88) != 0) {
         func_0200f4e0(0);
         func_0200f7cc(4);
         if (data_02088810 != 0) {

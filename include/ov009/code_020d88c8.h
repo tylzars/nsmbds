@@ -8,6 +8,6 @@
 #include "code_02059220.h"
 #include "code_02061d7c.h"
 
-UnkStruct_020d8918 *func_ov009_020d8c1c(void);
-UnkStruct_020d8c50 *func_ov009_020d8fb4(void);
-UnkStruct_020d950c *func_ov009_020d95f8(void);
+UnkStruct_0201325c *func_ov009_020d8c1c(void);
+UnkStruct_0201325c *func_ov009_020d8fb4(void);
+UnkStruct_0201325c *func_ov009_020d95f8(void);

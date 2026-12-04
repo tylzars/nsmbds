@@ -1,18 +1,18 @@
 #include "code_02060cb0.h"
 
-void func_02060ce4(Unk02060cb0 *a, s32 b, s32 c) {
-    a->mUnk_00 = func_02060cb0(a);
-    a->mUnk_04 = b;
-    a->mUnk_0c = c;
-    a->mUnk_08 = 0;
+void func_02060ce4(NNSSndFader *a, s32 b, s32 c) {
+    a->mOrigin = func_02060cb0(a);
+    a->mTarget = b;
+    a->mFrame = c;
+    a->mCounter = 0;
 }
 
-s32 func_02060cb0(Unk02060cb0 *a) {
+s32 func_02060cb0(NNSSndFader *a) {
     s32 s;
 
-    if (a->mUnk_08 >= a->mUnk_0c) {
-        return a->mUnk_04;
+    if (a->mCounter >= a->mFrame) {
+        return a->mTarget;
     }
-    s = a->mUnk_00;
-    return s + a->mUnk_08 * (a->mUnk_04 - s) / a->mUnk_0c;
+    s = a->mOrigin;
+    return s + a->mCounter * (a->mTarget - s) / a->mFrame;
 }

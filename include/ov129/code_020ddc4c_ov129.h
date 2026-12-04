@@ -96,15 +96,15 @@ public:
     /* 2448 */ Unk020def04Fn mUnk_2448;
 };
 
-extern s32 data_ov129_02115658[];
-extern u16 data_ov129_02115680[];
-extern s32 data_ov129_021156c0[];
-extern s32 data_ov129_021156d8[];
-extern s32 data_ov129_021156f0[];
-extern s32 data_ov129_02115708[];
-extern s32 data_ov129_02115720[];
-extern s32 data_ov129_02115738[];
-extern s32 data_ov129_0211576c[];
+extern const s32 data_ov129_02115658[];
+extern const u16 data_ov129_02115680[];
+extern const s32 data_ov129_021156c0[];
+extern const s32 data_ov129_021156d8[];
+extern const s32 data_ov129_021156f0[];
+extern const s32 data_ov129_02115708[];
+extern const s32 data_ov129_02115720[];
+extern const s32 data_ov129_02115738[];
+extern const s32 data_ov129_0211576c[];
 extern Unk02125a7cD data_ov129_02120d08;
 extern Unk02125a7cD data_ov129_02120d10;
 extern void *data_ov129_02120df0[];

@@ -47,7 +47,7 @@ class UnkStruct_02017768 {
 public:
     UnkStruct_02017768();
     virtual ~UnkStruct_02017768();
-    void func_020175c0(Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
+    void func_020175c0(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u16 d, u16 e, u16 f);
     void func_02017768();
     void func_020177c0();
     void func_0201780c();
@@ -83,8 +83,8 @@ public:
 
 extern UnkStruct_02017768 *data_0208adbc;
 extern u32 data_0202665c[];
-extern Unk02026684 data_02026684;
-extern Unk020148b4C data_02026734[];
+extern const Unk02026684 data_02026684;
+extern const Unk020148b4C data_02026734[12];
 extern Unk02017768Fn data_0203c2c4;
 
 extern s32 data_0208b668;

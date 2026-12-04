@@ -13,12 +13,6 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-class UnkStruct_02039208D : public Vec3 {
-public:
-    UnkStruct_02039208D() {}
-    virtual ~UnkStruct_02039208D() {}
-};
-
 class UnkStruct_0209f188 {
 public:
     UnkStruct_0209f188();
@@ -76,4 +70,4 @@ extern Unk0209f540Fn data_ov127_020b1b14;
 extern Unk0209f540Fn data_ov127_020b1b1c;
 extern Unk0209f540Fn data_ov127_020b1b24;
 extern Unk0209f540Fn data_ov127_020b1b2c;
-extern Vec3 data_ov127_020a6dd0;
+extern const Vec3 data_ov127_020a6dd0;

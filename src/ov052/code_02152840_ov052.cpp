@@ -1,5 +1,8 @@
 #include "ov052/code_02152840_ov052.h"
 
+Unk0204c9a4V data_ov052_0215b5c0 = {func_ov052_02152bc8, 0xf, 0x16};
+u16 data_ov052_0215c880[2];
+
 void func_ov052_02152c7c(void) {
     func_ov000_020a2eec();
     func_0200dee0((u8 *) data_0208b168[13], 0);
@@ -25,7 +28,7 @@ void func_ov052_02152bf0(void) {
     func_02008970();
 }
 
-UnkStruct_0215b5d0 *func_ov052_02152bc8(void) {
+UnkStruct_0201325c *func_ov052_02152bc8(void) {
     return new UnkStruct_0215b5d0();
 }
 

@@ -12,10 +12,10 @@ struct Unk020188d0 {
 };
 
 extern u8 data_0203c310[];
-extern u8 data_020267c4[];
-extern u32 data_020267cc[];
-extern u16 data_020267d4[];
-extern u16 data_020267dc[];
+extern const u8 data_020267c4[8];
+extern const u32 data_020267cc[2];
+extern const u16 data_020267d4[4];
+extern const u16 data_020267dc[388];
 extern u8 data_0208ae08;
 extern u8 data_0208ae0c;
 extern u8 data_0208ae10;
@@ -53,6 +53,4 @@ u32 func_0201877c(u8 a);
 void func_020186f0(u16 *a);
 void func_020185c0(u32 a, u32 b);
 void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e);
-void func_020183c0(Unk02088850 *a, u8 *b, s32 c, u32 d, u32 e);
 void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e);
-void func_02018220(Unk02088850 *a, s32 b, s32 c, s32 d, u8 e);

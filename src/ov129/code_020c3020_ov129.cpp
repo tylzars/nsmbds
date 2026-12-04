@@ -1,4 +1,12 @@
 #include "ov129/code_020c3020_ov129.h"
+Unk0205a70c *data_ov129_02121adc;
+Unk0205a70c *data_ov129_02121ae8;
+Unk0205a70c *data_ov129_02121aec;
+UnkStruct_020c3294 *data_ov129_02121af4;
+Unk0205a70c *data_ov129_02121af8;
+Unk0205a70c *data_ov129_02121afc;
+s32 data_ov129_02121b00;
+s32 data_ov129_02121b0c;
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -57,12 +65,12 @@ void func_ov129_020c3820() {
 
 void func_ov129_020c36b4() {
     UnkStruct_02039208 v1(0, 0, -4088);
-    func_02045808((UnkStruct_02039208 *) &v1, -8192);
-    func_02045760((UnkStruct_02039208 *) &v1, -12288);
+    v1.func_02045808(-8192);
+    v1.func_02045760(-12288);
     reg_G3_LIGHT_VECTOR =
         ((s16) v1.x >> 3 & 0x3ff) | ((s16) v1.y >> 3 & 0x3ff) << 10 | ((s16) v1.z >> 3 & 0x3ff) << 20;
     UnkStruct_02039208 v2(0, 0, -4088);
-    func_02045808((UnkStruct_02039208 *) &v2, -8192);
+    v2.func_02045808(-8192);
     reg_G3_LIGHT_VECTOR = ((s16) v2.x >> 3 & 0x3ff) | ((s16) v2.y >> 3 & 0x3ff) << 10 |
                           ((s16) v2.z >> 3 & 0x3ff) << 20 | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -143,18 +151,18 @@ UnkStruct_020c3294::~UnkStruct_020c3294() {
 
 BOOL UnkStruct_020c3294::func_ov129_020c3130() {
     NNSG3dResFileHeader *v1 = func_ov130_02124a00(&data_ov129_02121b54);
-    data_ov129_02121af8 = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b3c);
-    data_ov129_02121ae8 = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b34);
-    data_ov129_02121ae0 = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b14);
-    data_ov129_02121afc = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b24);
-    data_ov129_02121aec = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b1c);
-    data_ov129_02121af0 = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b4c);
-    data_ov129_02121ae4 = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b44);
-    data_ov129_02121adc = (Unk0205a70c *) func_ov130_021249cc(&data_ov129_02121b2c);
+    data_ov129_02121af8 = func_ov130_021249cc(&data_ov129_02121b3c);
+    data_ov129_02121ae8 = func_ov130_021249cc(&data_ov129_02121b34);
+    data_ov129_02121ae0 = func_ov130_021249cc(&data_ov129_02121b14);
+    data_ov129_02121afc = func_ov130_021249cc(&data_ov129_02121b24);
+    data_ov129_02121aec = func_ov130_021249cc(&data_ov129_02121b1c);
+    data_ov129_02121af0 = func_ov130_021249cc(&data_ov129_02121b4c);
+    data_ov129_02121ae4 = func_ov130_021249cc(&data_ov129_02121b44);
+    data_ov129_02121adc = func_ov130_021249cc(&data_ov129_02121b2c);
     BOOL v2 = mUnk_9c.func_ov130_021252a4(v1, data_ov129_02121af8, 0, 0, 0);
     mUnk_84 = 0;
     if (data_ov129_021214c4 != 0) {
-        data_ov129_021214c4->func_ov127_0209ce28((Vec3 *) &mUnk_20.x, &mUnk_7c);
+        data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     }
     mUnk_68 = 0;
     func_0205a010(mUnk_9c.mUnk_58, 32767);

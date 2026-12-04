@@ -25,7 +25,7 @@ extern Unk0211baacFn data_ov129_0211ba4c;
 extern Unk0211baacFn data_ov129_0211ba54;
 extern Unk0211baacFn data_ov129_0211ba5c;
 extern Unk0211baacFn data_ov129_0211ba64;
-extern u16 data_ov129_02116278[];
+extern const u16 data_ov129_02116278[];
 extern u32 data_ov129_021226d0;
 extern void *data_ov127_020b38d0;
 

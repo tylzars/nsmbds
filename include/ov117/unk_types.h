@@ -23,7 +23,7 @@ class UnkStruct_0218def4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218def4() {
     }
-    virtual ~UnkStruct_0218def4();
+    virtual ~UnkStruct_0218def4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -43,7 +43,7 @@ class UnkStruct_0218e0c4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218e0c4() {
     }
-    virtual ~UnkStruct_0218e0c4();
+    virtual ~UnkStruct_0218e0c4() {}
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual s32 func_v15();

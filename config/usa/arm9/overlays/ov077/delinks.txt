@@ -8,4 +8,6 @@
 // provisional: file name and boundaries
 src/ov077/code_021799c0_ov077.cpp:
     .text       start:0x021799c0 end:0x0217c450
+    .rodata     start:0x0217c450 end:0x0217c524
+    .ctor       start:0x0217c634 end:0x0217c638
     .init       start:0x0217c524 end:0x0217c634

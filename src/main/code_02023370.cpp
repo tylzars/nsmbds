@@ -135,9 +135,9 @@ void func_02023460(void) {
 
 void func_02023434(void) {
     func_02004e78();
-    func_02044c70((Unk02044ba0 *) data_0208b730, 2);
+    func_02044c70(data_0208b730, 2);
     func_02023544();
-    func_02044c70((Unk02044ba0 *) data_0208b730, 3);
+    func_02044c70(data_0208b730, 3);
     func_02023460();
 }
 

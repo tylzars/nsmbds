@@ -139,7 +139,7 @@ public:
 class UnkStruct_0217c088 : public UnkStruct_0217bac8 {
 public:
     UnkStruct_0217c088() {}
-    virtual ~UnkStruct_0217c088();
+    virtual ~UnkStruct_0217c088() {}
 };
 
 extern const s16 data_ov079_0217c0d0[2];

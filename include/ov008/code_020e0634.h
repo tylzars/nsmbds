@@ -37,7 +37,11 @@ public:
 
 typedef struct Unk020e4198 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
+    /* 04 */ char mUnk_04[20];
+    /* 18 */ u8 mUnk_18;
+    /* 19 */ u8 mUnk_19;
+    /* 1a */ u8 mUnk_1a;
+    /* 1b */ u8 pad_1b;
 } Unk020e4198;
 
 class UnkStruct_020e1120 : public UnkStruct_020194e0 {
@@ -83,16 +87,17 @@ public:
 };
 
 extern u8 data_ov008_020f1464;
-extern u32 data_ov008_020e417c[];
-extern u32 data_ov008_020e4184[];
-extern char data_ov008_020e418c[];
-extern Unk020e4198 data_ov008_020e4198[];
+extern const u32 data_ov008_020e417c[2];
+extern const u32 data_ov008_020e4184[2];
+extern const char data_ov008_020e418c[11];
+extern const Unk020e4198 data_ov008_020e4198[105];
+extern Unk0204c9a4W data_ov008_020ee2c8;
 
 s32 func_ov008_020e20f4(void);
 s32 func_ov008_020e206c(s16 a);
 u8 func_ov008_020e20a4(s16 a);
-BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, char *b, u8 *c, u32 d, u8 *e, s32 f, u32 g, u32 h);
-void func_ov008_020e1e50(NNSG3dResMdl *a, char *b, u8 *c, u32 d, u8 *e, s32 f);
+BOOL func_ov008_020e2ba0(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f, u32 g, u32 h);
+void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f);
 void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d);
 void func_ov008_020e2d0c(void);
 void func_ov008_020e2550(void);

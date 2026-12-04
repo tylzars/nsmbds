@@ -7,13 +7,25 @@
 
 // provisional: file name and boundaries
 src/ov071/code_021759a0_ov071.cpp:
-    .text       start:0x021759a0 end:0x02176ee4
+    .text       start:0x021759a0 end:0x02177644
+    .init       start:0x021792f0 end:0x02179358
+    .rodata     start:0x0217912c end:0x02179280
+    .ctor       start:0x02179358 end:0x0217935c
 
 // provisional: file name and boundaries
-src/ov071/code_02176ee4_ov071.cpp:
-    .text       start:0x02176ee4 end:0x02178378
+src/ov071/code_02177644_ov071.cpp:
+    .text       start:0x02177644 end:0x02177cb0
+    .data       start:0x021795c8 end:0x021796f0
+
+// provisional: file name and boundaries
+src/ov071/code_02177cb0_ov071.cpp:
+    .text       start:0x02177cb0 end:0x02178378
+    .rodata     start:0x02179280 end:0x021792a4
+    .data       start:0x02179710 end:0x02179830
 
 // provisional: file name and boundaries
 src/ov071/code_02178378_ov071.cpp:
     .text       start:0x02178378 end:0x0217912c
-    .init       start:0x021792f0 end:0x02179358
+    .rodata     start:0x021792a4 end:0x021792f0
+    .data       start:0x02179880 end:0x021799a0
+    .bss        start:0x021799b8 end:0x021799bc

@@ -20,6 +20,6 @@ typedef struct Unk020d9718 {
 
 extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
-extern s8 data_ov009_020d96cc[][2];
-extern u32 data_ov009_020d96d0[];
-extern Unk020d9718 data_ov009_020d9718[];
+extern const s8 data_ov009_020d96cc[][2];
+extern const u32 data_ov009_020d96d0[];
+extern const Unk020d9718 data_ov009_020d9718[];

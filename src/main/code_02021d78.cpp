@@ -15,7 +15,7 @@ Unk02021bf0 *func_02022a04(u32 a) {
     return func_02021a48(&data_0208b520->mUnk_14, a)->mUnk_0c;
 }
 
-u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s32 *g) {
+u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
     UnkStruct_02039208 v = c;
     Unk02021bac *l;
     Unk020218e0 *n;
@@ -53,7 +53,7 @@ u32 func_02022890(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s
     return func_0202194c(l, b, &v.x, d, e, f, (UnkStruct_02021ae8 *) g);
 }
 
-u32 func_02022824(u32 a, u32 b, UnkStruct_02039208 &c, s16 *d, s32 *e, s16 *f, s32 *g) {
+u32 func_02022824(u32 a, u32 b, UnkStruct_02039208 &c, const s16 *d, const s32 *e, const s16 *f, s32 *g) {
     Unk02021c10B *m = data_0208b520->mUnk_10;
     u32 r;
 

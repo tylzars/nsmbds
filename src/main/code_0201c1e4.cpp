@@ -85,7 +85,7 @@ BOOL UnkStruct_0201c1e4::func_0201c73c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mUnk_04 -= k->mUnk_00;
             w.mUnk_08 -= k->mUnk_04;
-            d = func_02045e10((UnkStruct_020391e8 *) &w);
+            d = w.func_02045e10();
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d <= r && w.mUnk_08 >= 0) {
@@ -164,7 +164,7 @@ BOOL UnkStruct_0201c1e4::func_0201c39c(Unk0201c1e4B *a) {
             Unk0201c1e4A *k = &a->mUnk_68;
             w.mUnk_04 -= k->mUnk_00;
             w.mUnk_08 -= k->mUnk_04;
-            d = func_02045e10((UnkStruct_020391e8 *) &w);
+            d = w.func_02045e10();
             r = a->mUnk_7c;
             if (f & 1) {
                 if (d >= r) {

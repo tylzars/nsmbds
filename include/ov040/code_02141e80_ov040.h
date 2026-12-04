@@ -1,38 +1,26 @@
 #pragma once
 
 #include "types.h"
+#include "ov040/unk_types.h"
 #include "ov010/code_020cd7e0.h"
+#include "ov010/code_0211ebe4.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
-#include "ov000/code_020a1d3c.h"
-#include "ov000/code_020a25ac.h"
-#include "ov000/code_020a0500.h"
-#include "ov000/unk_types.h"
-#include "main/code_0200da60.h"
+#include "ov000/code_020ac7bc.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
-#include "main/code_0200a234.h"
+#include "main/code_020119e8.h"
+#include "main/code_02012638.h"
 #include "main/code_02013c00.h"
 #include "main/code_0201e64c.h"
-#include "main/code_02012638.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020119e8.h"
-#include "main/code_020204d0.h"
-#include "main/code_02021d78.h"
-#include "main/code_02022a50.h"
 #include "main/code_020a0edc.h"
-#include "main/code_0201fb30.h"
-#include "main/code_0200aed8.h"
-#include "main/code_020018ec.h"
-#include "code_01ffe660.h"
+#include "main/code_02022a50.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
-#include "autoload_2/code_02045760.h"
-#include "ov040/unk_types.h"
 
 class UnkStruct_02146734;
 
@@ -41,7 +29,7 @@ typedef BOOL (UnkStruct_02146734::*Unk02146734Fn)();
 class UnkStruct_02146734 : public UnkStruct_020cee34 {
 public:
     UnkStruct_02146734() {}
-    virtual ~UnkStruct_02146734();
+    virtual ~UnkStruct_02146734() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v12();
@@ -94,7 +82,7 @@ public:
 };
 
 extern const s32 data_ov040_0214646c[2];
-extern const s32 data_ov040_02146474[3];
+extern const Unk0216c014 data_ov040_02146474;
 extern Unk02146734Fn data_ov040_02146c00;
 extern Unk02146734Fn data_ov040_02146c08;
 extern Unk02146734Fn data_ov040_02146c10;
@@ -103,3 +91,6 @@ extern Unk02146734Fn data_ov040_02146c20;
 extern Unk02146734Fn data_ov040_02146c28;
 extern Unk02146734Fn data_ov040_02146c30;
 extern Unk02146734Fn data_ov040_02146c38;
+
+UnkStruct_0201325c *func_ov040_02143b4c(void);
+BOOL func_ov040_02143b04(void);

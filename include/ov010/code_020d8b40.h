@@ -48,19 +48,15 @@ public:
     /* 55a */ u8 pad_55a[2];
 };
 
-
 UnkStruct_ov010_02125228 *func_ov010_020d9e58(void);
 
-extern s16 data_ov010_02121634[];
-extern s32 data_ov010_02121644[];
-extern s32 data_ov010_0212166c[];
-extern s32 data_ov010_02121678[];
-extern s32 data_ov010_02121684[3];
-extern s32 data_ov010_02121690[3];
-extern s32 data_ov010_0212169c[3];
-extern s32 data_ov010_021216b4[];
-extern s32 data_ov010_021216d8[];
-extern s32 data_ov010_02121700[];
+struct Unk021251f8 {
+    /* 00 */ UnkStruct_ov010_02125228 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
+void func_ov010_020d9cf0(UnkStruct_ov010_02125228 *self, UnkStruct_020986e0 *a);
+
 extern Unk02125228Fn data_ov010_021293dc;
 extern Unk02125228Fn data_ov010_021293e4;
 extern Unk02125228Fn data_ov010_021293ec;

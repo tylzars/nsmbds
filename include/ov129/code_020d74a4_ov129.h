@@ -8,12 +8,12 @@ typedef struct Unk021155a4 {
     /* 00 */ s32 mUnk_00[4];
 } Unk021155a4;
 
-extern Unk021155a4 data_ov129_021155a4;
-extern Unk021155a4 data_ov129_02115594;
-extern Unk021155a4 data_ov129_021155b4;
-extern s16 data_ov129_02115564[];
-extern u32 data_ov129_02115574[];
-extern u32 data_ov129_02115584[];
+extern const Unk021155a4 data_ov129_021155a4;
+extern const Unk021155a4 data_ov129_02115594;
+extern const Unk021155a4 data_ov129_021155b4;
+extern const s16 data_ov129_02115564[];
+extern const u32 data_ov129_02115574[];
+extern const u32 data_ov129_02115584[];
 extern Unk020d9000Fn data_ov129_02119770;
 extern Unk020d9000Fn data_ov129_02119778;
 extern Unk020d9000Fn data_ov129_02119780;

@@ -75,8 +75,6 @@ public:
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);
     virtual void func_v21();
-    virtual void func_v32();
-    virtual s32 func_v33();
     void func_ov129_020c9888(s32 a);
     void func_ov129_020c98e0(s32 a);
     BOOL func_ov129_020c9c50(s32 a);

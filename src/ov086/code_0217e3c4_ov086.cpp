@@ -28,7 +28,7 @@ BOOL UnkStruct_0217ec9c::func_ov086_0217e3c4(s32 a) {
 
 void UnkStruct_0217ec9c::func_ov086_0217e3e0(s32 a) {
     if (mUnk_4c8 == 0) {
-        func_ov086_0217e448(data_ov086_0217ec80, 0);
+        func_ov086_0217e448(&UnkStruct_0217ec9c::func_ov086_0217e3c4, 0);
     }
     (this->*mUnk_4c8)(a);
 }
@@ -66,10 +66,10 @@ BOOL UnkStruct_0217ec9c::func_v20() {
 s32 UnkStruct_0217ec9c::func_v9() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_02044888(&data_0208b6e8, mUnk_9c.mUnk_06);
-    func_020448b4(&data_0208b6e8, (s16) (mUnk_9c.mUnk_04 + 0x800));
+    func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04 + 0x800);
     func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    mUnk_3f4.func_v3((Vec3 *) &mUnk_ec.x);
+    mUnk_3f4.func_v3(&mUnk_ec);
     return TRUE;
 }
 
@@ -83,8 +83,8 @@ s32 UnkStruct_0217ec9c::func_v0() {
     mUnk_5c.z = 0x100000;
     mUnk_4d8 = 0;
     mUnk_4dc = 0;
-    func_0205a0d8((Unk0205a094 *) mUnk_3f4.mUnk_58, 0, 5);
-    func_0205a0d8((Unk0205a094 *) mUnk_3f4.mUnk_58, 1, 6);
+    func_0205a0d8(mUnk_3f4.mUnk_58, 0, 5);
+    func_0205a0d8(mUnk_3f4.mUnk_58, 1, 6);
     mUnk_3f4.func_02019440(0, 0, 0x800, 0);
     mUnk_49c.func_02018c74(0, 0, 0x800, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);
@@ -99,7 +99,7 @@ s32 UnkStruct_0217ec9c::func_v15() {
         return FALSE;
     }
     void *v3 = func_02009cb4(0x5cf);
-    return mUnk_49c.func_02018cf4((Unk02018e74B *) &mUnk_3f4.mUnk_04, v3, 0, (u32) mUnk_3f4.mUnk_5c) != 0;
+    return mUnk_49c.func_02018cf4(&mUnk_3f4.mUnk_04, v3, 0, mUnk_3f4.mUnk_5c) != 0;
 }
 
 UnkStruct_0217ec9c::~UnkStruct_0217ec9c() {}
@@ -141,7 +141,7 @@ void UnkStruct_020a4820::func_ov086_0217e8fc(UnkStruct_020a4820 *b) {
         v1->func_v24();
     } else {
         v3->mUnk_1c = v3->mUnk_1c + 0x800;
-        func_020437f4((s32 *) &v3->mUnk_18, 0, 0x800, 0x100, 0x2000);
+        func_020437f4(&v3->mUnk_18, 0, 0x800, 0x100, 0x2000);
     }
     s32 v7 = v3->mUnk_18;
     s32 v8 = data_02080304[((u16) v3->mUnk_1c >> 4) * 2 + 1];

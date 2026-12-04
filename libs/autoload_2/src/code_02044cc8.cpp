@@ -27,8 +27,6 @@ extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
 extern s32 data_0208b71c;
 extern OSArenaId data_0208b724;
 extern void (*data_0208b728)(void *a, void *b);
-extern Unk02044cc8 *data_0208b72c;
-extern Unk02044cc8 *data_0208b730;
 extern u8 data_0208b718;
 extern void *data_020942b4[];
 
@@ -338,15 +336,15 @@ void func_020451f8(Unk02044cc8 *self) {
     self->func_v2();
 }
 
-void *func_02045230(s32 a, Unk02044cc8 *b) {
+Unk02044cc8 *func_02045230(s32 a, Unk02044cc8 *b) {
     return func_02045240(a, b, 4);
 }
 
-void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
+Unk02044cc8 *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
     Unk02044cc8 *h;
     s32 d;
     u32 t;
-    void *p;
+    Unk02044cc8 *p;
     u32 n;
     void *q;
     NNSFndHeapHandle e;
@@ -371,7 +369,7 @@ void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
         t = n + a;
         d = a + 0x30;
     }
-    p = func_02045040(h, t, c);
+    p = (Unk02044cc8 *) func_02045040(h, t, c);
     if (p != 0) {
         q = (u8 *) p + n - 0x30;
         e = func_020568b4(q, d, data_020850e8);
@@ -379,17 +377,17 @@ void *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
             func_02044d94(h, p);
             p = 0;
         } else if (p != 0) {
-            func_02045548((Unk02044cc8 *) p, q, d, h, e);
+            func_02045548(p, q, d, h, e);
         }
     }
     return p;
 }
 
-void *func_02045338(s32 a, Unk02044cc8 *b) {
+Unk02044cc8 *func_02045338(s32 a, Unk02044cc8 *b) {
     Unk02044cc8 *h;
     u32 t;
     s32 n;
-    void *p;
+    Unk02044cc8 *p;
     void *q;
     NNSFndHeapHandle e;
 
@@ -407,7 +405,7 @@ void *func_02045338(s32 a, Unk02044cc8 *b) {
         n = ((a + 3) & ~3) + 0x4c;
         t = n + 0x30;
     }
-    p = func_02045040(h, t, 4);
+    p = (Unk02044cc8 *) func_02045040(h, t, 4);
     if (p != NULL) {
         q = (u8 *) p + 0x30;
         e = func_02056128(q, n, data_020850e8);
@@ -415,7 +413,7 @@ void *func_02045338(s32 a, Unk02044cc8 *b) {
             func_02044d94(h, p);
             p = NULL;
         } else if (p != NULL) {
-            func_02045570((Unk02044cc8 *) p, q, n, h, e);
+            func_02045570(p, q, n, h, e);
         }
     }
     return p;
@@ -495,8 +493,8 @@ Unk02044cc8 *func_02045570(Unk02044cc8 *self, void *a, s32 b, Unk02044cc8 *c, NN
 
 void func_020455a0(Unk02044cc8 *self, void *a, void *b, Unk02044cc8 *c) {
     *(void **) self = &data_0208519c[2];
-    self->mUnk_04 = a;
-    self->mUnk_08 = b;
+    self->mUnk_04 = (u32) a;
+    self->mUnk_08 = (u32) b;
     self->mUnk_0c = c;
     self->mUnk_10 = 0;
     self->mUnk_10 = 0x4000;
@@ -538,7 +536,7 @@ void func_02045690(void) {
 
 void func_020456c0(void *a, void *b) {
     if (a == data_020942b4[1]) {
-        func_02044b48((s32)b);
+        func_02044b48((Unk02044cc8 *) b);
     } else {
         func_02064de0((Unk02064dd8 *) a, (u32) b);
     }

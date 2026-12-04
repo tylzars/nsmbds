@@ -10,9 +10,7 @@
 #include "code_01ffa438.h"
 
 extern Unk0208b7c4 *data_0208b7c4;
-extern s32 data_0208b7ec;
 extern s32 data_0208b80c;
-extern u8 data_0208025c[];
 
 extern s32 func_0207e344(s32 a, s32 b);
 extern void func_020045ec(void);
@@ -76,7 +74,7 @@ void func_020484b0(Unk020484b0 *a) {
 
     b = func_0207472c(a->mUnk_0a);
     c = data_0208b7c4;
-    d = (Unk02048120 *) c->mUnk_440;
+    d = &c->mUnk_440_a;
     switch (a->mUnk_00) {
     case 2:
         if (a->mUnk_08 != 0) {
@@ -179,7 +177,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     }
 }
 
-void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, s32 f, s32 g) {
+void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, FSFile *f, s32 g) {
     u32 h;
     Unk0208b7c4 *i;
     Unk02048204 *j;
@@ -192,7 +190,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         func_02048404(a, b, c, d);
         OS_RestoreInterrupts(h);
         i = *(Unk0208b7c4 *volatile *) &data_0208b7c4;
-        j = (Unk02048204 *) i->mUnk_440;
+        j = &i->mUnk_440_b;
         i->mUnk_00 = 1;
         MI_CpuFill8(j, 0, 0x3570);
         DC_FlushRange(j, 0x3570);
@@ -201,7 +199,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_3540 = l;
         for (;;) {
             l->mUnk_000 = l + 1;
-            FS_InitFile((FSFile *)l->mUnk_038);
+            FS_InitFile(&l->mUnk_038);
             l->mUnk_084 = 0;
             l->mUnk_080 = 0;
             l->mUnk_08c = (l + 0x10001) - j->mUnk_00c0;
@@ -227,7 +225,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         DC_FlushRange(j, 0x3570);
         func_02065d0c();
         func_02073ea4(i->mUnk_28, i->mUnk_2c, (u32) (func_02048890));
-        func_020496c0((FSFile *)f, g);
+        func_020496c0(f, g);
         l = j->mUnk_3540;
         j->mUnk_3540 = l->mUnk_000;
         l->mUnk_000 = j->mUnk_3544;
@@ -255,7 +253,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         func_02048404(a, b, c, d);
         OS_RestoreInterrupts(e);
         f = data_0208b7c4;
-        g = (Unk02048120 *) f->mUnk_440;
+        g = &f->mUnk_440_a;
         f->mUnk_00 = 0;
         DC_FlushRange(g, 0xb10);
         func_02065d0c();
@@ -287,7 +285,7 @@ void func_020480a4(void) {
     data_0208b7c4->mUnk_04 = 1;
     a = data_0208b7c4;
     if (a->mUnk_00 == 0) {
-        b = (Unk02048120 *) a->mUnk_440;
+        b = &a->mUnk_440_a;
         func_020703bc(b->mUnk_340);
         func_02074764(b->mUnk_4c8);
         func_02074498(1, (u32) (func_020484b0));
@@ -320,7 +318,7 @@ void func_02047f30(void) {
         }
         a->mUnk_0c = 0;
         if (data_0208b7c4->mUnk_00 == 0) {
-            e = (Unk02048120 *) a->mUnk_440;
+            e = &a->mUnk_440_a;
             f = a->mUnk_1c;
             if (f != 0) {
                 g = f->mUnk_08;

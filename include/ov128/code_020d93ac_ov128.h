@@ -45,17 +45,13 @@ extern Unk020db350Fn data_ov128_02105ffc[];
 extern Unk020db350Fn data_ov128_02105f9c[];
 extern u16 data_ov128_020ff860[];
 extern void *data_ov128_02106084[];
-extern s32 data_ov128_020fb884[];
 extern u16 data_ov128_020ff750[];
 extern u16 *data_ov128_020ff75c[];
-extern s32 data_ov128_020fb8c4[];
-extern s32 data_ov128_020fb854[];
-extern s32 data_ov128_020fb864[];
-extern s32 data_ov128_020fb874[];
-extern s32 data_ov128_020fb894[];
-extern s32 data_ov128_020fb8a4[];
-extern s32 data_ov128_020fb8b4[];
-extern s32 data_ov128_020fb8d4[];
+extern u16 data_ov128_020ff780[];
+extern u16 data_ov128_020ff7a0[];
+extern u16 data_ov128_020ff7d0[];
+extern u16 data_ov128_020ff810[];
+extern s32 data_ov128_020ff744[];
 
 typedef void (UnkStruct_020db350::*Unk020db350Fn0)();
 extern Unk020db350Fn0 data_ov128_02105fb4[];
@@ -65,7 +61,7 @@ extern Unk020db350Fn0 data_ov128_02106034[];
 class UnkStruct_020db350 : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020db350() {}
-    virtual ~UnkStruct_020db350();
+    virtual ~UnkStruct_020db350() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     virtual s32 func_v9();

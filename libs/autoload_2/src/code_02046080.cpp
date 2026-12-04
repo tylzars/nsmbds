@@ -3,15 +3,12 @@
 #include "code_0206f9e4.h"
 #include "code_02046644.h"
 #include "code_02070944.h"
+#include "code_0208b7c4.h"
 
-extern s32 data_0208b7c8;
-extern s32 data_0208b7c0;
 extern u64 data_0208b830;
 extern void *data_0208b7d8;
 extern u8 data_0208d8e0[];
 extern u16 data_020851fc;
-extern Unk0208c0c0 data_0208c0c0[4];
-extern Unk0208e7e0 data_0208e7e0[4];
 
 extern u64 func_01ffa9a0(void);
 extern void func_0207b058(void);

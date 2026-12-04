@@ -53,7 +53,7 @@ typedef struct Unk020cbb38B {
 
 class UnkStruct_020cbb38 : public UnkStruct_020bb3b4 {
 public:
-    virtual ~UnkStruct_020cbb38();
+    virtual ~UnkStruct_020cbb38() {}
     virtual s32 func_v0();
     void func_ov128_020caf98();
     void func_ov128_020c8374();
@@ -164,7 +164,7 @@ public:
 
 extern Unk020cbb38FnB data_ov128_02105b4c[];
 extern Unk020cbb38FnB data_ov128_02105bb4[];
-extern u16 data_ov128_020fb5e0[];
+extern const u16 data_ov128_020fb5e0[];
 extern Unk020cbb38Fn data_ov128_02105b2c[];
 extern Unk020cbb38Fn data_ov128_02105b6c[];
 extern Unk020cbb38Fn data_ov128_02105b0c[];

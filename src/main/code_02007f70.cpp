@@ -2,6 +2,11 @@
 #include "main/code_0200a234.h"
 #include "registers.h"
 
+char data_0203a280[] = "dFS_OpenFile";
+char data_0203a290[] = "dFS_ReadFile";
+char data_0203a2a0[] = "dFS_OpenFileFast";
+char data_0203a2b4[] = "dFS_ConvertPathToFileID";
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 void *func_020089a0(FSFile *a, s32 b) {
@@ -124,7 +129,7 @@ u32 func_02008784(u32 a, void *b) {
         return 0;
     }
     d = func_02009478((u32 *) c);
-    func_02067258((const u8 *) c, (u16 *) (u32) b);
+    func_02067258(c, (u16 *) (u32) b);
     func_020087c0(c);
     return d;
 }
@@ -142,7 +147,7 @@ void *func_0200869c(u32 a) {
     if (c != 0) {
         e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258((const u8 *) c, (u16 *) (u32) d);
+        func_02067258(c, (u16 *) (u32) d);
         func_02008ff4();
         func_0200765c(d, e);
     } else {
@@ -156,7 +161,7 @@ void *func_0200869c(u32 a) {
         }
         e = func_02009478((u32 *) c);
         d = func_02044a6c(e);
-        func_02067258((const u8 *) c, (u16 *) (u32) d);
+        func_02067258(c, (u16 *) (u32) d);
         func_02044a50(c);
         FS_CloseFile(&file);
         func_02008ff4();

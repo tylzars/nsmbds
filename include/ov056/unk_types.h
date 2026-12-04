@@ -17,7 +17,7 @@ class UnkStruct_020a4820;
 class UnkStruct_ov056_021726c0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov056_021726c0() {}
-    virtual ~UnkStruct_ov056_021726c0();
+    virtual ~UnkStruct_ov056_021726c0() {}
     virtual s32 func_v0();
     virtual s32 func_v15();
     virtual BOOL func_v20();
@@ -90,7 +90,7 @@ class UnkStruct_020a4820;
 class UnkStruct_02173e1c : public UnkStruct_020cee34 {
 public:
     UnkStruct_02173e1c() {}
-    virtual ~UnkStruct_02173e1c();
+    virtual ~UnkStruct_02173e1c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v15();
@@ -158,8 +158,8 @@ extern const u16 data_ov056_021752a0[4];
 extern const s32 data_ov056_021752a8[2];
 extern const s32 data_ov056_021752b0[2];
 extern const s32 data_ov056_021752b8[2];
-extern const Vec3 data_ov056_021752c0;
-extern const Vec3 data_ov056_021752cc;
+extern const Unk0216c014 data_ov056_021752c0;
+extern const Unk0216c014 data_ov056_021752cc;
 extern const Unk020a47a0 data_ov056_021752d8;
 extern Unk021726c0Fn data_ov056_02175944;
 extern Unk021726c0Fn data_ov056_0217594c;

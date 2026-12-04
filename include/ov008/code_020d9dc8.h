@@ -7,7 +7,7 @@
 #include "main/code_02012638.h"
 #include "main/code_0202509c.h"
 
-extern u8 data_ov008_020e2e3c[];
+extern const u8 data_ov008_020e2e3c[8];
 
 u8 func_ov008_020da730(void);
 BOOL func_ov008_020da7f4(s32 a, s32 b, s32 c);

@@ -1,12 +1,20 @@
 #include "ov008/code_020dd9f8.h"
 
+const s32 data_ov008_020e3fec[2] = {0, 6};
+const s32 data_ov008_020e3ff4[2] = {2, 8};
+const s32 data_ov008_020e3ffc[2] = {1, 7};
+const s8 data_ov008_020e4004[6][2] = {{1, 0}, {0, 0}, {0, 1}, {1, 0}, {0, 0}, {0, 0}};
+const Unk020e4010B data_ov008_020e4010[6] = {
+    {0x6e3, 9, 0x1000, 0, 10, 0}, {0x6e3, 2, 0x1000, 0, 5, 0},          {0x6e3, 0, 0x1000, 0, 5, 0},
+    {0x6e3, 3, 0x1000, 0, 0, 0},  {0x6e3, 4, 0x1000, 0x40000000, 0, 0}, {0x6e3, 5, 0x1000, 0x40000000, 0, 0}};
+
 void UnkStruct_020dda80::func_ov008_020dd9f8(s32 a) {
     if (mUnk_3d0 == a) {
         return;
     }
     mUnk_3d0 = a;
     u8 v1 = mUnk_3d4;
-    Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_3d0;
+    const Unk0212f714 *v2 = data_ov011_0212f714[v1] + mUnk_3d0;
     void *v3 = func_02009cb4(data_ov011_0212e228[v1]);
     if (v3 == NULL) {
         return;
@@ -20,14 +28,14 @@ void UnkStruct_020dda80::func_ov008_020dd9f8(s32 a) {
 
 void UnkStruct_020dda80::func_ov008_020dda80(s32 a, s32 b) {
     mUnk_3cc = a;
-    Unk020e4010B *v1 = &data_ov008_020e4010[mUnk_3cc];
+    const Unk020e4010B *v1 = &data_ov008_020e4010[mUnk_3cc];
     s32 v2 = v1->mUnk_04;
     u16 v3;
     if (b == 0) {
         if (v1->mUnk_08 >= 0) {
             v3 = 0;
         } else {
-            v3 = (u16) (mUnk_004.func_ov011_0212ccac() - 1);
+            v3 = (mUnk_004.func_ov011_0212ccac() - 1);
         }
     } else {
         v3 = mUnk_004.func_ov011_0212ccc4();

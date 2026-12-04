@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov042/code_02149f0c.h"
 
-UnkStruct_0214ab14 *func_ov042_0214bc30();
+UnkStruct_0201325c *func_ov042_0214bc30();
 
 class UnkStruct_0214bcec;
 typedef BOOL (UnkStruct_0214bcec::*Unk0214bcecFn)(s32);

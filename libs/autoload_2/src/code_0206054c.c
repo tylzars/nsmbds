@@ -10,9 +10,8 @@ extern Unk0205f7fcP data_02093c80[4];
 Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
-struct Unk0205df74;
-extern void func_0205e0b4(struct Unk0205df74 *a);
-extern void func_0205e020(struct Unk0205df74 *a, s32 b);
+extern void func_0205e0b4(NNSSndStrm *a);
+extern void func_0205e020(NNSSndStrm *a, s32 b);
 extern void SNDi_SetSurroundDecay(s32 a);
 extern void func_0205e90c(void);
 extern s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
@@ -244,30 +243,30 @@ void func_0206054c(void) {
     Unk0205f7fcP *p;
     u32 a;
     for (p = data_02093c80, i = 0, t = data_02084478; i < 4; i++, p++) {
-        if (!p->mUnk_110_0) {
+        if (!p->mUnk_000.mActiveFlag) {
             continue;
         }
-        if (p->mUnk_114 == 0) {
+        if (p->mUnk_000.mFinishCounter == 0) {
             func_02060474(p);
             continue;
         }
-        if (p->mUnk_110_2 && p->mUnk_118 != 0) {
-            func_0205e0b4((struct Unk0205df74 *) p);
-            p->mUnk_110_1 = 1;
-            p->mUnk_110_2 = 0;
+        if (p->mUnk_000.mStartFlag && p->mUnk_000.mPrepareFlag != 0) {
+            func_0205e0b4(&p->mUnk_000.mStream);
+            p->mUnk_000.mPlayFlag = 1;
+            p->mUnk_000.mStartFlag = 0;
         }
-        if (!p->mUnk_110_1) {
+        if (!p->mUnk_000.mPlayFlag) {
             continue;
         }
-        NNSi_SndFaderUpdate((NNSSndFader *)p->mUnk_e8);
-        r = data_02084478[p->mUnk_154];
-        a = data_02084478[func_02060cb0((Unk02060cb0 *)p->mUnk_e8) >> 8];
+        NNSi_SndFaderUpdate(&p->mUnk_000.mFader);
+        r = data_02084478[p->mUnk_000.mInitVolume];
+        a = data_02084478[func_02060cb0(&p->mUnk_000.mFader) >> 8];
         r = a + r;
-        if (r != p->mUnk_158) {
-            func_0205e020((struct Unk0205df74 *) p, r);
-            p->mUnk_158 = r;
+        if (r != p->mUnk_000.mVolume) {
+            func_0205e020(&p->mUnk_000.mStream, r);
+            p->mUnk_000.mVolume = r;
         }
-        if (p->mUnk_110_3 && NNSi_SndFaderIsFinished((NNSSndFader *)p->mUnk_e8) != 0) {
+        if (p->mUnk_000.mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mUnk_000.mFader) != 0) {
             func_02060474(p);
         }
     }

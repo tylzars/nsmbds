@@ -14,14 +14,13 @@
 #include "main/code_02013c00.h"
 #include "ov000/code_020ac7bc.h"
 
-class Unk020c356cA;
-typedef void (Unk020c356cA::*Unk020c356cFn)();
+class UnkStruct_020b2408;
+typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
 
 extern u8 data_ov000_020cacc0[2];
 extern u8 data_ov000_020ca870;
 extern u8 *data_ov000_020cad38;
 
-s32 func_ov000_020ae50c(s32 a, s32 b, s32 c);
 
 struct Unk020b5e8cA {
     /* 0x00 */ s16 mUnk_00;

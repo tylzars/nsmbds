@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "registers.h"
+#include "ov052/code_0215b85c.h"
 #include "ov052/unk_types.h"
 #include "ov052/code_02152840_ov052.h"
 #include "main/code_020018ec.h"
@@ -42,22 +43,16 @@ void func_ov000_020a3168(void);
 extern u32 data_ov000_020c6d54[2][4];
 extern Unk02022cb4 *data_ov000_020ca8d4;
 extern Unk02022cb4 *data_ov000_020ca8cc;
-extern void *data_ov052_0215b7c4[];
-extern void *data_ov052_0215b7d8[];
-extern void *data_ov052_0215b7a0[];
-extern s32 data_ov052_0215b7ac[];
-extern void *data_ov052_0215b7b8[];
-extern s32 data_ov052_0215b618[];
-extern void *data_ov052_0215b628[];
-extern s32 data_ov052_0215b788[];
-extern void *data_ov052_0215b794[];
-extern s32 data_ov052_0215b6a0[];
-extern void *data_ov052_0215b6b0[];
-extern s32 data_ov052_0215b7ec[];
-extern void *data_ov052_0215b728[];
-extern u8 data_ov052_0215b864;
-extern u8 data_ov052_0215ba84;
-extern u8 data_ov052_0215b87c;
-extern u8 data_ov052_0215b904;
-extern u8 data_ov052_0215b914;
-extern u8 data_ov052_0215b9d4;
+extern void *data_ov052_0215b7c4[5];
+extern void *data_ov052_0215b7d8[5];
+extern void *data_ov052_0215b7a0[3];
+extern s32 data_ov052_0215b7ac[3];
+extern void *data_ov052_0215b7b8[3];
+extern s32 data_ov052_0215b618[2];
+extern void *data_ov052_0215b628[2];
+extern s32 data_ov052_0215b788[3];
+extern void *data_ov052_0215b794[3];
+extern s32 data_ov052_0215b6a0[2];
+extern void *data_ov052_0215b6b0[2];
+extern s32 data_ov052_0215b7ec[8];
+extern void *data_ov052_0215b728[2];

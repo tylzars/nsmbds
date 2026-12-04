@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov128/unk_types.h"
+#include "ov127/code_020a4f6c_ov127.h"
 #include "ov128/code_020f4f64_ov128.h"
 
 struct Unk020f7afc {
@@ -86,23 +87,13 @@ struct Unk020f9fd8 {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk020a5298A {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 class UnkStruct_020f7968;
 typedef void (UnkStruct_020f7968::*Unk020f7968Fn)(s32);
 typedef void (UnkStruct_020f7968::*Unk020f7968FnB)();
 extern Unk020f7968Fn data_ov128_021065ac[];
 extern Unk020f7968Fn data_ov128_021065ec[];
 extern Unk020f7968FnB data_ov128_021065cc[];
-extern s32 data_ov128_020fbd68[];
+extern const s32 data_ov128_020fbd68[];
 
 class UnkStruct_020f7968 : public UnkStruct_020bb3b4 {
 public:

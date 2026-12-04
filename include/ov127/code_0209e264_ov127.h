@@ -13,10 +13,10 @@
 
 void func_ov127_0209eed8(NNSG3dRS *a);
 
-extern s16 data_ov127_020a6d18[];
-extern u8 data_ov127_020a6d28[];
-extern u8 data_ov127_020a6d3c[];
-extern u8 data_ov127_020a6d50[];
-extern u8 data_ov127_020a6d64[];
-extern u8 data_ov127_020a6d78[];
-extern u8 data_ov127_020a6d8c[];
+extern const s16 data_ov127_020a6d18[];
+extern const char data_ov127_020a6d28[];
+extern const char data_ov127_020a6d3c[];
+extern const char data_ov127_020a6d50[];
+extern const char data_ov127_020a6d64[];
+extern const char data_ov127_020a6d78[];
+extern const char data_ov127_020a6d8c[];

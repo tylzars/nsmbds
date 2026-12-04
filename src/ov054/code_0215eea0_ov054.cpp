@@ -77,8 +77,8 @@ void UnkStruct_0216ccd8::func_ov054_0215f0c4() {
     }
     func_ov000_020a1758();
     *(u32 *) &data_02087710 = data_02087700;
-    func_ov000_020adff0(data_ov000_020cad40);
-    func_ov000_020ae384(data_ov000_020cad40);
+    data_ov000_020cad40->func_ov000_020adff0();
+    data_ov000_020cad40->func_ov000_020ae384();
     data_ov000_020ca8d4 = func_02009c64(0x788, 0);
     data_ov000_020ca8cc = func_02009c64(func_02017190(3), 0);
     func_ov000_020bd5ac();

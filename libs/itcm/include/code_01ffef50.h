@@ -13,14 +13,10 @@ typedef struct Unk020c26ac {
     /* 06 */ u8 pad_6[2];
 } Unk020c26ac;
 
-
-
-
-
-
-extern Unk020c26ac data_ov000_020c26ac[][2];
+extern const Unk020c26ac data_ov000_020c26ac[8][2];
 extern u8 data_02039208[];
-extern s32 data_ov000_020cad40;
+class UnkStruct_020b2408;
+extern struct UnkStruct_020b2408 *data_ov000_020cad40;
 extern u16 data_ov000_020cab10;
 extern u16 data_ov000_020cab0c;
 

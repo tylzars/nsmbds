@@ -25,8 +25,6 @@ static inline BOOL func_ov087_0217e578_inline(s8 a, s32 b) {
     return a == b;
 }
 
-UnkStruct_0217f770::~UnkStruct_0217f770() {}
-
 UnkStruct_0217e420::~UnkStruct_0217e420() {}
 
 void UnkStruct_0217e420::func_ov087_0217e14c() {
@@ -161,7 +159,7 @@ BOOL UnkStruct_0217f770::func_ov087_0217e578() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) == 0) {
         return FALSE;
     }
-    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120);
+    UnkStruct_021284e8 *v1 = func_ov000_020a3d68(&mUnk_120);
     UnkStruct_02039208 v2 = mUnk_5c;
     if ((mUnk_486 & 2) != 0) {
         s32 v3 = v1->mUnk_b4;

@@ -103,7 +103,7 @@ typedef struct Unk0204f4e0A {
 } Unk0204f4e0A;
 
 typedef struct Unk0204f4e0F {
-    /* 00 */ Unk0204f4e0H *mUnk_00;
+    /* 00 */ Unk0204f4e0R *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ void *mUnk_0c;

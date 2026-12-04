@@ -6,6 +6,9 @@
 #include "registers.h"
 
 #pragma thumb on
+const u8 data_02026cc8[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};
+const u8 data_02026cd4[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x10, 0x20, 0x20, 0x40};
+
 void func_0202499c(void) {
     if (data_0208b608 == 0) {
         data_0208b608 = (Unk020247c8 *) func_02044a8c(0x400, 32);
@@ -43,9 +46,9 @@ void func_0202486c(void) {
     Unk020247c8 *p = data_0208b608;
     p->mUnk_00 = 0xc0;
     p->mUnk_04 = 0;
-    MIi_CpuCopy32((u32 *) data_0208b608, (u32 *) (data_0208b608 + 1), 24);
-    MIi_CpuCopyFast((u32 *) data_0208b608, (u32 *) (data_0208b608 + 4), 0x3e0);
-    MIi_CpuCopyFast((u32 *) data_0208b608, (u32 *) data_0208b604, 0x400);
+    MIi_CpuCopy32(data_0208b608, data_0208b608 + 1, 24);
+    MIi_CpuCopyFast(data_0208b608, data_0208b608 + 4, 0x3e0);
+    MIi_CpuCopyFast(data_0208b608, data_0208b604, 0x400);
     data_0208b600 = 0;
     data_0208b610 = 0;
     data_0208b60c = 0;

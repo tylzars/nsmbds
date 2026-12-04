@@ -16,7 +16,6 @@ struct Unk0213b40c {
     /* 00 */ s32 mUnk_00[2];
 };
 
-
 extern Unk021388a8Fn data_ov013_0213b770;
 extern Unk021388a8Fn data_ov013_0213b758;
 extern Unk021388a8Fn data_ov013_0213b780;
@@ -28,8 +27,3 @@ extern Unk021388a8Fn data_ov013_0213b8f8;
 extern Unk021388a8Fn data_ov013_0213b900;
 extern Unk021388a8Fn data_ov013_0213b940;
 extern Unk021388a8Fn data_ov013_0213b948;
-extern s8 data_ov013_0213b43c[8];
-extern Unk0213b40c data_ov013_0213b40c;
-extern s16 data_ov013_0213b354[2];
-extern s16 data_ov013_0213b48c[];
-extern Unk0213b4c8 data_ov013_0213b4c8;

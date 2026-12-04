@@ -14,22 +14,15 @@ class UnkStruct_0213ed58;
 
 typedef BOOL (UnkStruct_0213ed58::*Unk0213ed58Fn)(s32);
 
-extern Unk0213ec04Fn data_ov023_0213ebe8;
-extern Unk0213ec04Fn data_ov023_0213ebe0;
 extern const s16 data_ov023_0213eadc[2];
-extern const s32 data_ov023_0213eae0[3];
-extern const s32 data_ov023_0213eaec[3];
+extern const Unk0216c014 data_ov023_0213eae0;
+extern const Unk0216c014 data_ov023_0213eaec;
 extern const Unk020a47a0 data_ov023_0213eaf8;
 extern const s16 data_ov023_0213eb80[2];
 extern const s32 data_ov023_0213eb84[2];
-extern const s32 data_ov023_0213eb8c[3];
+extern const Unk0216c014 data_ov023_0213eb8c;
 extern const Unk020a47a0 data_ov023_0213eb98;
 extern const Unk020a47a0 data_ov023_0213ebb4;
-extern Unk0213ed58Fn data_ov023_0213ed10;
-extern Unk0213ed58Fn data_ov023_0213ed18;
-extern Unk0213ed58Fn data_ov023_0213ed20;
-extern Unk0213ed58Fn data_ov023_0213ed28;
-extern Unk0213ed58Fn data_ov023_0213ed30;
 extern UnkStruct_02039208 data_ov023_0213ee90;
 extern u32 data_ov023_0213ee80;
 
@@ -37,7 +30,7 @@ class UnkStruct_0213ed58 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213ed58() {
     }
-    virtual ~UnkStruct_0213ed58();
+    virtual ~UnkStruct_0213ed58() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

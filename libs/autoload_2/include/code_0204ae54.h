@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02070944.h"
+#include "code_020711a0.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,12 +23,6 @@ typedef struct Unk0204ae54 {
     /* 40 */ u8 mUnk_40[3];
     /* 43 */ u8 mUnk_43;
 } Unk0204ae54;
-
-typedef struct Unk0204ae54B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-} Unk0204ae54B;
 
 typedef struct Unk0204ae54C {
     /* 00 */ void *mUnk_00;
@@ -69,6 +65,9 @@ void func_0204ba10(Unk0204ae54 *m);
 BOOL func_0204ba40(void);
 void func_0204ba74(Unk0204ae54 *m);
 BOOL func_0204bab4(void);
+
+extern ParentParameter data_0208b8e0;
+extern WMDataSharingInfo data_0208d0c0;
 
 #ifdef __cplusplus
 }

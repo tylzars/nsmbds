@@ -17,7 +17,6 @@
 
 extern Unk0208b7c4 *data_0208b7c4;
 extern u8 data_02085220[];
-extern Unk0208b838 data_0208b838;
 extern u8 data_0208b920[];
 extern u8 data_0208b936[];
 extern u8 data_0208b937[];
@@ -26,7 +25,6 @@ extern u8 data_0208b939[];
 extern u8 data_0208b93a[];
 extern u8 data_0208b93b[];
 extern u8 data_0208b93c[];
-extern s32 data_0208b824;
 extern u16 *data_02085208[];
 
 extern void func_02065d0c(void);
@@ -62,7 +60,7 @@ void func_02049578(Unk02049578 *a) {
     if (a->mUnk_08 != 0) {
         return;
     }
-    g->mUnk_3994 = 0;
+    g->mUnk_440.mUnk_3554 = 0;
     func_020492a0();
 }
 

@@ -12,8 +12,10 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov129/code_020e41d4_ov129.h"
+#include "ov129/data_ov129.h"
 
-
+s32 data_ov129_02119f20[4] = {0x13, 0x1c, 0x2a, 0x2f};
+Unk02118e0c data_ov129_02119f30 = {(void *) func_ov129_020e5550, 0x1670167, 1, 0xc, data_ov129_02119f20};
 
 void UnkStruct_020e41d4::func_ov129_020e4d6c() {
     mUnk_1714 = 240;
@@ -86,7 +88,7 @@ void UnkStruct_020e41d4::func_ov129_020e4ee4() {
 s32 UnkStruct_020e41d4::func_v0() {
     void *v1 = func_020087f0(0xea06);
     void *v2 = func_020087f0(0xea05);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v2, 0, 128);
     func_020087c0(v1);
     func_020087c0(v2);
@@ -133,17 +135,17 @@ void UnkStruct_020e41d4::func_ov129_020e5244() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
-    MIi_CpuClear16(0, (void *) G2_GetBG3CharPtr(), 0x3800);
-    func_02067258((u8 *) v1, (u16 *) (G2_GetBG3CharPtr() + 0x3800));
+    MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x3800);
+    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x3800));
     func_02067258((u8 *) v2, (u16 *) G2_GetBG3ScrPtr());
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
-    func_02067258((u8 *) v3, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(v3, (u16 *) G2_GetBG2ScrPtr());
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8808;
-    MIi_CpuClear16(0, (void *) G2_GetBG1ScrPtr(), 0x800);
-    func_02067258((u8 *) v4, (u16 *) (G2_GetBG1ScrPtr() + 0x800));
+    MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
+    func_02067258((u8 *) v4, (u16 *) ((u8 *) G2_GetBG1ScrPtr() + 0x800));
     GX_LoadBGPltt(v5, 96, 416);
     func_020087c0(v1);
     func_020087c0(v2);
@@ -356,7 +358,7 @@ void UnkStruct_020e589c::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
-    func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
+    func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
 }
 
 void UnkStruct_020e589c::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
@@ -405,7 +407,7 @@ void UnkStruct_020e5864::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
-    func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
+    func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
 }
 
 void UnkStruct_020e5864::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
@@ -459,7 +461,7 @@ void UnkStruct_020e582c::func_v1() {
         mUnk_14 = 0;
     }
     if (mUnk_10 < 64) {
-        func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
+        func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
     }
 }
 

@@ -2,18 +2,19 @@
 
 #include "types.h"
 #include "code_02058424.h"
+#include "code_02057b94.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef struct Unk020598e0 {
-    /* 00 */ u8 mUnk_00[16];
-    /* 10 */ struct Unk020598e0 *mUnk_10;
-    /* 14 */ u8 mUnk_14[5];
+typedef struct Unk01ff8be0 {
+    /* 00 */ u8 pad_0[0x10];
+    /* 10 */ struct Unk01ff8be0 *mUnk_10;
+    /* 14 */ u8 pad_14[5];
     /* 19 */ u8 mUnk_19;
     /* 1a */ u16 mUnk_1a[1];
-} Unk020598e0;
+} Unk01ff8be0;
 
 typedef struct Unk02059950T {
     /* 00 */ u32 mUnk_00;
@@ -32,19 +33,19 @@ typedef struct Unk02059950T {
 
 void func_02059220(Unk02058424 *a, u32 b);
 void func_020595b0(Unk02058424 *a, u32 b);
-void func_020598e0(u32 *a, Unk020598e0 *b);
-void func_02059950(Unk0205a094 *a, s32 b, s32 c, s32 d);
+void func_020598e0(u32 *a, Unk01ff8be0 *b);
+void func_02059950(NNSG3dResMdl *a, s32 b, s32 c, s32 d);
 void func_02059b58(s32 a);
 BOOL func_02059b68(u32 *a);
 void func_02059dc0(void);
 void func_02059df0(void *a, void *b);
-void func_02059e90(Unk0205a094 *a, s32 b);
-void func_02059ed0(Unk0205a094 *a, u32 b);
-void func_02059f10(Unk0205a094 *a, u32 b);
-void func_02059f50(Unk0205a094 *a, u32 b);
-void func_02059f90(Unk0205a094 *a, u32 b);
-void func_02059fd0(Unk0205a094 *a, u32 b);
-void func_0205a010(Unk0205a094 *a, u32 b);
+void func_02059e90(NNSG3dResMdl *a, s32 b);
+void func_02059ed0(NNSG3dResMdl *a, u32 b);
+void func_02059f10(NNSG3dResMdl *a, u32 b);
+void func_02059f50(NNSG3dResMdl *a, u32 b);
+void func_02059f90(NNSG3dResMdl *a, u32 b);
+void func_02059fd0(NNSG3dResMdl *a, u32 b);
+void func_0205a010(NNSG3dResMdl *a, u32 b);
 
 #ifdef __cplusplus
 }

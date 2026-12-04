@@ -1,6 +1,5 @@
 #include "code_0205803c.h"
 
-extern NNSG3dGlb data_027e00c8;
 
 // Sets the color of a light.
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb) {

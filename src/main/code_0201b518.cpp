@@ -208,14 +208,14 @@ void UnkStruct_020030a4::func_0201b964(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_04 = a;
     func_0201b8c0(*b, *c);
     func_v2();
-    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
+    mUnk_44 = mUnk_2c.func_02045e10();
 }
 
 void UnkStruct_020030a4::func_0201b918(UnkStruct_020a0edc *a, s32 b, s32 c, s32 d, s32 e) {
     mUnk_04 = a;
     func_0201b88c(b, c, d, e);
     func_v2();
-    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
+    mUnk_44 = mUnk_2c.func_02045e10();
 }
 
 void UnkStruct_020030a4::func_0201b8c0(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {
@@ -276,7 +276,7 @@ void UnkStruct_0201afec::func_0201b6d4(UnkStruct_020a0edc *a, UnkStruct_020030d8
     mUnk_94.mUnk_04 = e->mUnk_04;
     mUnk_94.mUnk_08 = e->mUnk_08;
     func_v2();
-    mUnk_44 = func_02045e10((UnkStruct_020391e8 *) &mUnk_2c);
+    mUnk_44 = mUnk_2c.func_02045e10();
 }
 
 void UnkStruct_0201afec::func_0201b67c(UnkStruct_020391e8 a, UnkStruct_020391e8 b) {

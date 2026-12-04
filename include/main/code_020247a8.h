@@ -5,11 +5,11 @@
 struct Unk020247c8 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[2];
+    /* 06 */ u16 mUnk_06;
 };
 
-extern u8 data_02026cc8[];
-extern u8 data_02026cd4[];
+extern const u8 data_02026cc8[12];
+extern const u8 data_02026cd4[12];
 extern s32 data_0208b5fc;
 extern u8 data_0208b5f8;
 extern s32 data_0208b600;

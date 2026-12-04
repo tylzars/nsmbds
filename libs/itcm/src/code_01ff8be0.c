@@ -8,17 +8,17 @@ void func_01ff8e44(Unk01ff8e44 *a) {
     Unk01ff8c50 b;
 
     if ((a->mUnk_00 & 0x10) == 0x10) {
-        MIi_CpuClear32(0, (u32 *)a->mUnk_3c, 8);
-        MIi_CpuClear32(0, (u32 *)a->mUnk_44, 8);
-        MIi_CpuClear32(0, (u32 *)a->mUnk_4c, 8);
+        MIi_CpuClear32(0, a->mUnk_3c, 8);
+        MIi_CpuClear32(0, a->mUnk_44, 8);
+        MIi_CpuClear32(0, a->mUnk_4c, 8);
         if (a->mUnk_08 != 0) {
-            func_020598e0((u32 *)a->mUnk_3c, (Unk020598e0 *)a->mUnk_08);
+            func_020598e0(a->mUnk_3c, a->mUnk_08);
         }
         if (a->mUnk_10 != 0) {
-            func_020598e0((u32 *)a->mUnk_44, (Unk020598e0 *)a->mUnk_10);
+            func_020598e0(a->mUnk_44, a->mUnk_10);
         }
         if (a->mUnk_18 != 0) {
-            func_020598e0((u32 *)a->mUnk_4c, (Unk020598e0 *)a->mUnk_18);
+            func_020598e0(a->mUnk_4c, a->mUnk_18);
         }
         a->mUnk_00 &= ~0x10;
     }

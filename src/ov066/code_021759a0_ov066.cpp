@@ -11,8 +11,6 @@
 #include "ov042/code_0214e308.h"
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0217895c::~UnkStruct_0217895c() {}
-
 s32 UnkStruct_0217895c::func_v6() {
     func_ov066_02175f34();
     func_ov066_02175a7c();

@@ -15,7 +15,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     u32 v1 = mUnk_08;
     s32 v2 = ((u16 *) &v1)[1];
     func_ov000_0209da00();
-    func_ov000_020ae384(data_ov000_020cad40);
+    data_ov000_020cad40->func_ov000_020ae384();
     if (data_02085a5c != 0) {
         v2 = func_0201fbfc(v2);
     }
@@ -116,12 +116,12 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
         func_020201c8(0, 4);
         func_020201c8(1, 4);
     }
-    *(Vec3 *) &data_ov000_020ca928[0].x = func_0201e64c(v4[0], 0);
+    *&data_ov000_020ca928[0] = func_0201e64c(v4[0], 0);
     if (v4[0] == v4[1]) {
-        *(Vec3 *) &data_ov000_020ca928[1].x = *(Vec3 *) &data_ov000_020ca928[0].x;
+        *&data_ov000_020ca928[1] = *&data_ov000_020ca928[0];
         data_ov000_020ca928[1].x -= 0x10000;
     } else {
-        *(Vec3 *) &data_ov000_020ca928[1].x = func_0201e64c(v4[1], 1);
+        *&data_ov000_020ca928[1] = func_0201e64c(v4[1], 1);
     }
     s32 v13;
     for (v13 = 0; v13 < 2; v13++) {
@@ -139,7 +139,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
         data_ov000_020caeb8[v13].z = v34;
         data_ov000_020caed8[v13].z = v14;
     }
-    data_ov000_020cad40 = (s32) func_02013188(0x12f, this, 0, 0);
+    data_ov000_020cad40 = (UnkStruct_020b2408 *) func_02013188(0x12f, this, 0, 0);
     data_ov000_020ca8d0 &= ~0x1000;
     s32 v15 = 0;
     if ((u8) (data_0208b168[0]->mUnk_02 & 0x20) != 0) {
@@ -167,7 +167,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
     UnkStruct_020391f8 *v20 = NULL;
     UnkStruct_021284e8 *v21 = NULL;
     for (v22 = 0; v22 < 2; v22++) {
-        func_02020618(v21, v22);
+        v21->func_02020618(v22);
         if ((v17 & (1 << v22)) != 0) {
             s32 v25 = func_0201e4a8(v4[v22]);
             func_02020590(v22, func_02020260(v22), ((v18 & 0xf) << 16) | ((u8) v25 << 24), &data_ov000_020ca928[v22],
@@ -188,7 +188,7 @@ void UnkStruct_020a1d3c::func_ov052_02152cbc() {
             v26++;
         } while (v26 < 2);
     }
-    ((Unk020bbbdcA *) data_ov000_020cad40)->func_ov000_020ad06c();
+    data_ov000_020cad40->func_ov000_020ad06c();
     func_ov010_020f9a38();
     func_020071d0();
     s32 v27;

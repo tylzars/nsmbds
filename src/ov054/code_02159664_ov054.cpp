@@ -2,6 +2,13 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 
+Unk020ab18cA data_ov054_0216dd4c = {
+    -0x9000, 0x10000, 0x8000, 0, (void *) func_ov010_020cf384, (Unk020abcfcFn) func_ov010_020cf210, 0};
+
+Unk0204c9a4W data_ov054_0216dd40 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02159e6c, 0x56, 0x6d}, 0};
+
+extern "C" const u8 data_ov054_0216c130[4] = {7, 6, 0, 0};
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 Unk0216dd70Fn data_ov054_021717c8 = &UnkStruct_0216dd70::func_ov054_02159c94;
@@ -40,7 +47,7 @@ s32 UnkStruct_0216dd70::func_v0() {
     mUnk_494.x = mUnk_ec.x;
     mUnk_494.y = mUnk_ec.y;
     mUnk_494.z = mUnk_ec.z;
-    mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216dd4c, 0, 0, (UnkStruct_020391e8 *) &mUnk_494);
+    mUnk_41c.func_ov000_020ab7b8(this, &data_ov054_0216dd4c, 0, 0, &mUnk_494);
     mUnk_41c.func_ov000_020ab3b4();
     mUnk_3dd = 1;
     mUnk_400 = mUnk_5c.y;
@@ -150,11 +157,11 @@ void UnkStruct_0216dd70::func_ov054_02159bc4() {
     mUnk_4a6 = mUnk_4a6 ^ 1;
     if (mUnk_4a6 == 0) {
         if (mUnk_33c != 0) {
-            func_ov000_020995a4((u8) mUnk_4a4, 0, 0, 0, 0);
+            func_ov000_020995a4(mUnk_4a4, 0, 0, 0, 0);
         }
     } else {
         if (mUnk_33c != 0) {
-            func_ov000_020995a4((u8) mUnk_4a4, 0, 1, 0, 0);
+            func_ov000_020995a4(mUnk_4a4, 0, 1, 0, 0);
         }
     }
 }

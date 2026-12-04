@@ -59,9 +59,9 @@ struct Unk021160e0 {
 
 extern Unk02125a7cD data_ov129_0211e8d8;
 extern Unk02125a7cD data_ov129_0211e8a8;
-extern s32 data_ov129_021160ec[];
-extern Unk0211610c data_ov129_0211610c;
-extern Unk021160e0 data_ov129_021160e0;
+extern const s32 data_ov129_021160ec[];
+extern const Unk0211610c data_ov129_0211610c;
+extern const Unk021160e0 data_ov129_021160e0;
 extern Unk021087acFn data_ov129_0211b5b0;
 extern Unk021087acFn data_ov129_0211b5e8;
 extern Unk021087acFn data_ov129_0211b5f8;

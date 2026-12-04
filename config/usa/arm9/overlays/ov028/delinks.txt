@@ -9,3 +9,5 @@
 src/ov028/code_0213bf00_ov028.cpp:
     .text       start:0x0213bf00 end:0x02140dd4
     .init       start:0x02140f84 end:0x021412dc
+    .rodata     start:0x02140dd4 end:0x02140f84
+    .ctor       start:0x021412dc end:0x021412e0

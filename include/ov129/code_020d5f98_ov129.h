@@ -12,9 +12,9 @@ typedef struct Unk02115534 {
     /* 00 */ s32 mUnk_00[3];
 } Unk02115534;
 
-extern Unk02115534 data_ov129_02115534;
-extern Unk02115534 data_ov129_02115540;
-extern Unk021155c4 data_ov129_021155c4;
+extern const Unk02115534 data_ov129_02115534;
+extern const Unk02115534 data_ov129_02115540;
+extern const Unk021155c4 data_ov129_021155c4;
 extern s32 data_ov129_02119830[];
 extern void **data_ov129_02119848[];
 extern u16 data_ov129_02119880[];

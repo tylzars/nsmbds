@@ -37,7 +37,7 @@ class UnkStruct_020a4820;
 class UnkStruct_021413e4 : public UnkStruct_020cee34 {
 public:
     UnkStruct_021413e4() {}
-    virtual ~UnkStruct_021413e4();
+    virtual ~UnkStruct_021413e4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v12();
@@ -88,7 +88,7 @@ public:
     BOOL func_ov028_0213f608();
     u32 func_ov028_0213f830();
     void func_ov028_0213fbe0();
-    BOOL func_ov028_0213fc3c(s32 *a);
+    BOOL func_ov028_0213fc3c(const Unk0216c014 *a);
     BOOL func_ov028_0213fcb4(s32 a);
     BOOL func_ov028_0213fce0(s32 a, s32 b);
     u32 func_ov028_02140c40();
@@ -182,7 +182,6 @@ public:
     /* 5c2 */ u8 pad_5c2[2];
 };
 
-UnkStruct_0201325c *func_ov028_0213bf90(UnkStruct_02039208 *a);
 void func_ov028_0213c868(NNSG3dRS *a);
 
 class UnkStruct_021261d4D : public UnkStruct_020986e0 {
@@ -255,8 +254,8 @@ void func_ov010_020f982c(s32 a, u8 b);
 void func_ov013_02138898(s32 a);
 
 extern const u16 data_ov028_02140e84[];
-extern const s32 data_ov028_02140ef0[];
-extern const s32 data_ov028_02140efc[];
+extern const Unk0216c014 data_ov028_02140ef0;
+extern const Unk0216c014 data_ov028_02140efc;
 extern const s32 data_ov028_02140f38[];
 extern const Unk020a47a0 data_ov028_02140f68;
 extern Unk021413e4Fn data_ov028_02141300;

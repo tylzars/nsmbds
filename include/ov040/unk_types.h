@@ -6,7 +6,7 @@
 class UnkStruct_02146aec : public UnkStruct_020986e0 {
 public:
     UnkStruct_02146aec() {}
-    virtual ~UnkStruct_02146aec();
+    virtual ~UnkStruct_02146aec() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();
 };

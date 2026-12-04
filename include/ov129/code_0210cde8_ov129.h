@@ -140,7 +140,7 @@ public:
 
 extern Unk02125a7cD data_ov127_020b5494[];
 extern Unk02125a7cD data_ov127_020b4ca0[];
-extern s32 data_ov129_021160fc[];
+extern const s32 data_ov129_021160fc[];
 extern Unk0210d5ccFn data_ov129_0211b7f8;
 extern Unk0210d5ccFn data_ov129_0211b800;
 extern Unk0210d5ccFn data_ov129_0211b808;

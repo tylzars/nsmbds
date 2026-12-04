@@ -20,7 +20,7 @@
 #include "code_0206320c.h"
 #include "code_02063894.h"
 
-extern u8 data_ov128_020fb98c[];
+extern const u8 data_ov128_020fb98c[];
 extern void *data_ov128_021000fc[];
 
 struct Unk020e6094A {

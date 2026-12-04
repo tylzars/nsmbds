@@ -12,7 +12,7 @@ static inline Unk0205a390K *func_0205a390_inline2(Unk0205a390 *a, u32 i) {
 static inline u32 func_0205a390_inline3(const Unk0205a390 *a) {
     return a->mUnk_01;
 }
-s32 func_0205a390(Unk0205a390 *a, Unk0205a390K *b) {
+s32 func_0205a390(Unk0205a390 *a, const Unk0205a390K *b) {
     if (func_0205a390_inline3(a) < 16) {
         u32 i;
         u32 w0 = b->mUnk_00;
@@ -34,7 +34,7 @@ s32 func_0205a390(Unk0205a390 *a, Unk0205a390K *b) {
             p = t;
             q = &t[t[0].mUnk_01];
             while (p->mUnk_00 > q->mUnk_00) {
-                u32 bit = ((u32 *)b)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
+                u32 bit = ((const u32 *) b)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
                 p = q;
                 q = &t[(&p->mUnk_01)[bit]];
             }

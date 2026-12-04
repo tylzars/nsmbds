@@ -11,19 +11,15 @@
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 #include "main/code_02022a50.h"
+#include "main/code_020a0edc.h"
+#include "main/code_020018ec.h"
 
 class UnkStruct_02151d88;
 typedef BOOL (UnkStruct_02151d88::*Unk02151d88Fn)();
 
-struct Unk02151d88A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ u8 pad_06[6];
-};
-
 class UnkStruct_02151d88 : public UnkStruct_020986e0 {
 public:
+    UnkStruct_02151d88();
     virtual ~UnkStruct_02151d88();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -44,30 +40,18 @@ public:
     /* 5a4 */ UnkStruct_020194e0 mUnk_5a4;
     /* 64c */ Unk020ab18cA mUnk_64c;
     /* 668 */ Unk020abcfc mUnk_668;
-    /* 6d4 */ UnkStruct_020391e8 mUnk_6d4;
-    /* 6e0 */ s32 mUnk_6e0;
+    /* 6d4 */ UnkStruct_02039208 mUnk_6d4;
     /* 6e4 */ UnkStruct_02039208 mUnk_6e4;
     /* 6f4 */ UnkStruct_02039208 mUnk_6f4;
     /* 704 */ UnkStruct_02039208 mUnk_704[16];
     /* 804 */ UnkStruct_02039208 mUnk_804;
     /* 814 */ UnkStruct_02039208 mUnk_814;
     /* 824 */ UnkStruct_02039208 mUnk_824[16];
-    /* 924 */ u8 pad_924[4];
-    /* 928 */ s16 mUnk_928;
-    /* 92a */ s16 mUnk_92a;
-    /* 92c */ s16 mUnk_92c;
-    /* 92e */ u8 pad_92e[6];
-    /* 934 */ s16 mUnk_934;
-    /* 936 */ s16 mUnk_936;
-    /* 938 */ s16 mUnk_938;
-    /* 93a */ u8 pad_93a[6];
-    /* 940 */ Unk02151d88A mUnk_940[15];
-    /* 9f4 */ u8 pad_9f4[8];
+    /* 924 */ UnkStruct_020391f8 mUnk_924;
+    /* 930 */ UnkStruct_020391f8 mUnk_930;
+    /* 93c */ UnkStruct_02003070 mUnk_93c[16];
     /* 9fc */ Unk02151d88Fn *mUnk_9fc;
-    /* a00 */ s32 mUnk_a00;
-    /* a04 */ s32 mUnk_a04;
-    /* a08 */ s32 mUnk_a08;
-    /* a0c */ s32 mUnk_a0c;
+    /* a00 */ UnkStruct_02039208 mUnk_a00;
     /* a10 */ s32 mUnk_a10;
     /* a14 */ s32 mUnk_a14;
     /* a18 */ s32 mUnk_a18;
@@ -91,9 +75,9 @@ public:
     /* a42 */ u8 pad_a42[2];
 };
 
-extern s32 data_ov042_0215182c[];
-extern s32 data_ov042_0215183c[];
-extern s32 data_ov042_02151844[];
-extern s32 data_ov042_02151854[];
+extern const s32 data_ov042_0215182c[2];
+extern const s32 data_ov042_0215183c[2];
+extern const s32 data_ov042_02151844[4];
+extern const s32 data_ov042_02151854[8];
 
 BOOL func_ov042_0214a8d4();

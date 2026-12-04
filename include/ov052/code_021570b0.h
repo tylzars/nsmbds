@@ -3,6 +3,7 @@
 #include "types.h"
 #include "registers.h"
 #include "ov052/unk_types.h"
+#include "ov052/code_0215beec.h"
 #include "main/code_020018ec.h"
 #include "main/code_02001000.h"
 #include "main/code_02003bf8.h"
@@ -26,4 +27,3 @@
 
 void func_ov052_0215934c(u32 a);
 
-extern void *data_ov052_0215befc[];

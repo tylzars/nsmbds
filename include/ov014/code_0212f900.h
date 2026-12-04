@@ -19,7 +19,7 @@ class UnkStruct_021330fc : public UnkStruct_020cee34 {
 public:
     UnkStruct_021330fc() {
     }
-    virtual ~UnkStruct_021330fc();
+    virtual ~UnkStruct_021330fc() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v15();
@@ -181,8 +181,8 @@ extern const s32 data_ov014_02132f60[];
 extern const s32 data_ov014_02132f68[];
 extern const Unk020a47a0 data_ov014_02132f9c;
 extern const Unk020a47a0 data_ov014_02132fb8;
-extern const s32 data_ov014_02132f84[6];
-extern const Unk020abcfcB data_ov014_02132f74;
+extern const Unk0216c014 data_ov014_02132f84;
+extern const Unk0216c014 data_ov014_02132f74;
 
 s32 func_ov040_021462c8(void);
 UnkStruct_0201325c *func_ov014_02132e94(void);

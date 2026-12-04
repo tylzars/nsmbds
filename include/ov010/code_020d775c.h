@@ -18,14 +18,14 @@ class UnkStruct_ov010_02125228 : public UnkStruct_020986e0 {
 public:
     UnkStruct_ov010_02125228() {
     }
-    virtual ~UnkStruct_ov010_02125228();
-    virtual BOOL func_v66();
-    virtual BOOL func_v67();
-    virtual void func_v68();
-    virtual BOOL func_v69();
-    virtual BOOL func_v70();
-    virtual void func_v71();
-    virtual void func_v72(UnkStruct_020986e0 *a);
+    virtual ~UnkStruct_ov010_02125228() {}
+    virtual s32 func_v0();
+    virtual s32 func_v9();
+    virtual void func_v31();
+    virtual s32 func_v3();
+    virtual BOOL func_v20();
+    virtual s32 func_v41();
+    virtual void func_v54(UnkStruct_020986e0 *a);
     void func_ov010_020d81dc(s32 a);
     void func_ov010_020d8488();
     BOOL func_ov010_020d9dcc(Unk02125228Fn *a);
@@ -45,7 +45,6 @@ public:
     void func_ov010_020d9b40();
     void func_ov010_020d9b84();
     BOOL func_ov010_020d9c78();
-    void func_ov010_020d9cf0(UnkStruct_020986e0 *a);
     void func_ov010_020d9d84();
 
     /* 3f4 */ void *mUnk_3f4;
@@ -113,9 +112,38 @@ UnkStruct_02124f7c *func_ov010_020d7d50(void);
 UnkStruct_02124f7c *func_ov010_020d7d7c(void);
 UnkStruct_02124f7c *func_ov010_020d7da8(void);
 UnkStruct_02124f7c *func_ov010_020d7dd4(void);
+struct Unk02124e34 {
+    /* 00 */ UnkStruct_02124f7c *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ BOOL (*mUnk_08)(void);
+};
+
 UnkStruct_0212509c *func_ov010_020d809c(void);
+
+struct Unk02125088 {
+    /* 00 */ UnkStruct_0212509c *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
 
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
 
 extern Unk02125228Fn data_ov010_021293f4;
-extern s32 data_ov010_0212163c[2];
+
+extern const s32 data_ov010_0212163c[2];
+extern const s32 data_ov010_0212164c[2];
+extern const s32 data_ov010_02121644[2];
+extern const s16 data_ov010_02121634[4];
+extern const s32 data_ov010_021216a8[3];
+extern const s32 data_ov010_02121654[3];
+extern const Unk0216c014 data_ov010_02121690;
+extern const s32 data_ov010_02121678[3];
+extern const Unk0216c014 data_ov010_02121684;
+extern const Unk0216c014 data_ov010_0212169c;
+extern const s32 data_ov010_02121660[3];
+extern const s32 data_ov010_0212166c[3];
+extern const s32 data_ov010_021216b4[4];
+extern const s32 data_ov010_021216d8[5];
+extern const s32 data_ov010_021216c4[5];
+extern const s32 data_ov010_021216ec[5];
+extern const s32 data_ov010_02121700[8];

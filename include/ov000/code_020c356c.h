@@ -4,10 +4,10 @@
 #include "main/code_020018ec.h"
 #include "main/code_02010d6c.h"
 
-class Unk020c356cA;
-typedef void (Unk020c356cA::*Unk020c356cFn)();
+class UnkStruct_020b2408;
+typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
 struct Unk020b4d94A;
-typedef void (Unk020c356cA::*Unk020c356cFnB)(Unk020b4d94A *);
+typedef void (UnkStruct_020b2408::*Unk020c356cFnB)(Unk020b4d94A *);
 
 extern Unk020c356cFnB data_ov000_020c7274;
 extern Unk020c356cFn data_ov000_020c727c;

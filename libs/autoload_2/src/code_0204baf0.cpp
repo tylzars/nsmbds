@@ -1,4 +1,6 @@
 #include "code_0204baf0.h"
+#include "code_02044cc8.h"
+#include "code_0204430c.h"
 #include "code_02070944.h"
 #include "code_02071efc.h"
 #include "code_020721ac.h"
@@ -14,17 +16,10 @@ extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
-extern void func_02044b20(s32 a, void *b);
-extern void *func_02044b2c(s32 a, u32 b);
 extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 extern void func_0204a8b0(void);
 
-extern WMDataSharingInfo data_0208d0c0;
-extern s32 data_0208b808;
-extern s32 data_0208b7cc;
 extern u8 data_0208c8a0[];
-extern u32 data_0208b7bc;
-extern u32 data_0208b828;
 extern u8 data_0208be40[];
 extern u8 data_0208bb40[];
 extern s32 (*data_0208b7e0)(Unk0204baf0 *a);
@@ -33,9 +28,7 @@ extern u16 data_0208b7a0;
 extern u16 data_0208b788;
 extern u32 (*data_0208b804)(void *a, void *b);
 extern u8 data_0208b860[];
-extern u8 data_0208b8e0[];
 extern s32 data_0208b818;
-extern void *data_0208b72c;
 extern u8 data_0208fae0[8];
 
 u32 func_0204c114(u8 *a, u32 b, u32 c) {
@@ -133,11 +126,11 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         s = (u16)(s ^ (a[n] & 0xff));
     }
     if (s == j) {
-        func_0206df8c((u16) g);
+        func_0206df8c(g);
         func_0206e658((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
         func_0206e658((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
         func_0206df7c(g);
-        OS_ReleaseLockID(((u16) g));
+        OS_ReleaseLockID(g);
         return 0;
     }
     OS_ReleaseLockID(g);
@@ -145,11 +138,11 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
 }
 
 void *func_0204c0f8(u32 a) {
-    return func_02044b2c((s32)data_0208b72c, a);
+    return func_02044b2c(data_0208b72c, a);
 }
 
 void func_0204c0dc(void *a) {
-    func_02044b20((s32)data_0208b72c, a);
+    func_02044b20(data_0208b72c, a);
 }
 
 void *func_0204c0d0(u32 a) {
@@ -182,7 +175,7 @@ u32 func_0204c02c(void) {
     s32 a;
 
     func_0204c09c(3);
-    a = WM_SetParentParameter((WirelessMessageCallback)func_0204bfb0, (ParentParameter *)data_0208b8e0);
+    a = WM_SetParentParameter((WirelessMessageCallback) func_0204bfb0, &data_0208b8e0);
     if (a == 2) {
         return 1;
     }
@@ -214,7 +207,8 @@ u32 func_0204bf44(void) {
     s32 a;
 
     func_0204c09c(3);
-    a = WM_SetWEPKey((WirelessMessageCallback)func_0204befc, data_0208b804(data_0208b860, data_0208b8e0), data_0208b860);
+    a = WM_SetWEPKey((WirelessMessageCallback) func_0204befc, data_0208b804(data_0208b860, &data_0208b8e0),
+                     data_0208b860);
     if (a == 2) {
         return 1;
     }
@@ -360,7 +354,7 @@ u32 func_0204bb40(void) {
 u32 func_0204baf0(void) {
     s32 a;
 
-    a = func_02071ef0((WMDataSharingInfo *)&data_0208d0c0);
+    a = func_02071ef0(&data_0208d0c0);
     if (a != 0) {
         func_0204c078(a);
         return 0;

@@ -25,7 +25,7 @@ typedef void (UnkStruct_02132200::*Unk02132200Fn)();
 class UnkStruct_021320d0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_021320d0() {}
-    virtual ~UnkStruct_021320d0();
+    virtual ~UnkStruct_021320d0() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v6();
@@ -64,7 +64,7 @@ public:
 
 class UnkStruct_02132200 : public UnkStruct_020ce83c {
 public:
-    virtual ~UnkStruct_02132200();
+    virtual ~UnkStruct_02132200() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -94,6 +94,8 @@ extern Unk020ab18cA data_ov012_021320ac;
 extern const s32 data_ov012_02131ea0[2];
 extern const u16 data_ov012_02131ea8[8];
 extern const s32 data_ov012_02131f0c[8];
+void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern const s32 data_ov012_02131f2c[3];
 extern const s16 data_ov012_02131f38[8];
 extern const s32 data_ov012_02131f48[4];
@@ -107,7 +109,8 @@ u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
 void func_02020544(u32 a);
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8c0;
-extern s32 data_ov000_020cad40;
+class UnkStruct_020b2408;
+extern UnkStruct_020b2408 *data_ov000_020cad40;
 void func_020068f0(u32 a);
 
 void func_ov012_0213085c(void);

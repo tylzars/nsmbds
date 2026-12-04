@@ -9,4 +9,3 @@
 #include "autoload_2/code_02045760.h"
 #include "code_01ffcedc.h"
 
-extern s32 data_ov054_0216c230[];

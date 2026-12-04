@@ -1,5 +1,6 @@
 #include "autoload_2/code_02043380.h"
 #include "autoload_2/code_02045760.h"
+#include "autoload_2/code_0204d23c.h"
 
 u16 data_020848e4[1026] = {
     0x0,    0xa,    0x14,   0x1f,   0x29,   0x33,   0x3d,   0x47,   0x51,   0x5c,   0x66,   0x70,   0x7a,   0x84,
@@ -80,11 +81,11 @@ u16 data_020848e4[1026] = {
 void func_02043f10(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c, s32 d) {
     UnkStruct_020391e8 e;
 
-    if (func_02045e2c(a, &b->mUnk_04)) {
-        e = func_02045f60(&func_02045fb8(a, &b->mUnk_04), c);
-        if (func_02045e10(&e) > d) {
-            func_02045d1c(&e);
-            func_02045f14(&e, d);
+    if (a->func_02045e2c(&b->mUnk_04)) {
+        e = (func_02045fb8(a, &b->mUnk_04)).func_02045f60(c);
+        if (e.func_02045e10() > d) {
+            e.func_02045d1c();
+            e.func_02045f14(d);
         }
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
@@ -101,10 +102,10 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
             a->z = b->z;
             return 1;
         }
-        UnkStruct_02039208 e = func_02045b24(&d, func_01ffc9c0(c, f));
+        UnkStruct_02039208 e = d.func_02045b24(func_01ffc9c0(c, f));
         VEC_Subtract(a, &e, a);
     } else {
-        if (func_02045a80(a, (Vec3 *) &b->x)) {
+        if (a->func_02045a80((Vec3 *) &b->x)) {
             return 1;
         }
     }
@@ -114,17 +115,17 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
 BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
     if (c != 0) {
         UnkStruct_020391e8 d = func_02045fb8(a, &b->mUnk_04);
-        s32 f = func_02045e10(&d);
+        s32 f = d.func_02045e10();
         if (f == 0 || f <= c) {
             a->mUnk_04 = b->mUnk_04;
             a->mUnk_08 = b->mUnk_08;
             return TRUE;
         }
-        UnkStruct_020391e8 e = func_02045f60(&d, func_01ffc9c0(c, f));
+        UnkStruct_020391e8 e = d.func_02045f60(func_01ffc9c0(c, f));
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
     } else {
-        if (func_02045e5c(a, &b->mUnk_04)) {
+        if (a->func_02045e5c(&b->mUnk_04)) {
             return TRUE;
         }
     }
@@ -185,7 +186,7 @@ void func_02043b40(Unk02043750 *a) {
     a->mUnk_0c = NULL;
 }
 
-BOOL func_02043acc(Unk02043750 *a, Unk02043750 *b, Unk02043750 *c) {
+BOOL func_02043acc(Unk0204d7b4 *a, Unk0204d2acA *b, Unk02043750 *c) {
     Unk02043750 *d;
 
     if (b != NULL) {
@@ -213,7 +214,7 @@ BOOL func_02043acc(Unk02043750 *a, Unk02043750 *b, Unk02043750 *c) {
     return TRUE;
 }
 
-BOOL func_02043a54(Unk02043750 *a, Unk02043750 *b) {
+BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b) {
     Unk02043750 *c;
 
     if (b != NULL) {
@@ -271,8 +272,8 @@ Unk02043750 *func_020439f0(Unk02043750 *a) {
     return NULL;
 }
 
-BOOL func_02043990(Unk02043750 *a, Unk02043750 *b, Unk02043750 *c) {
-    Unk02043750 *d;
+BOOL func_02043990(Unk0204d428 *a, Unk0204d2acD *b, Unk0204d2acD *c) {
+    Unk0204d2acD *d;
 
     if (c == NULL) {
         return func_020438b0(a, b);
@@ -293,8 +294,8 @@ BOOL func_02043990(Unk02043750 *a, Unk02043750 *b, Unk02043750 *c) {
     return TRUE;
 }
 
-BOOL func_02043920(Unk02043750 *a, Unk02043750 *b) {
-    Unk02043750 *c;
+BOOL func_02043920(Unk0204d428 *a, Unk0204d2acD *b) {
+    Unk0204d2acD *c;
 
     if (b != NULL) {
         c = b->mUnk_00;
@@ -317,8 +318,8 @@ BOOL func_02043920(Unk02043750 *a, Unk02043750 *b) {
     return TRUE;
 }
 
-BOOL func_020438e8(Unk02043750 *a, Unk02043750 *b) {
-    Unk02043750 *c;
+BOOL func_020438e8(Unk0204d428 *a, Unk0204d2acD *b) {
+    Unk0204d2acD *c;
 
     if (b != NULL) {
         c = a->mUnk_04;
@@ -335,8 +336,8 @@ BOOL func_020438e8(Unk02043750 *a, Unk02043750 *b) {
     return TRUE;
 }
 
-BOOL func_020438b0(Unk02043750 *a, Unk02043750 *b) {
-    Unk02043750 *c;
+BOOL func_020438b0(Unk0204d428 *a, Unk0204d2acD *b) {
+    Unk0204d2acD *c;
 
     if (b != NULL) {
         c = a->mUnk_00;

@@ -44,15 +44,15 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
         mUnk_04.mUnk_04.mFlag &= ~4;
     }
     m = mUnk_04.func_0201980c(0);
-    func_0205a2d8((Unk0205a094 *) mUnk_04.mUnk_58, 1, 0x40);
-    func_0205a2d8((Unk0205a094 *) mUnk_04.mUnk_58, 1, 0x80);
-    func_0205a010((Unk0205a094 *) mUnk_04.mUnk_58, c);
-    func_02059fd0((Unk0205a094 *) mUnk_04.mUnk_58, *(u16 *) &d);
+    func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
+    func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
+    func_0205a010(mUnk_04.mUnk_58, c);
+    func_02059fd0(mUnk_04.mUnk_58, *(u16 *) &d);
     if (e != 0) {
-        func_02059f50((Unk0205a094 *) mUnk_04.mUnk_58, 2);
+        func_02059f50(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
-        func_02059f50((Unk0205a094 *) mUnk_04.mUnk_58, 0);
+        func_02059f50(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = data_ov011_0212f8f0;
     } else {
         mUnk_04.func_v5();
@@ -91,8 +91,7 @@ BOOL UnkStruct_0212dec0::func_ov011_0212de44(u8 a) {
     if (mUnk_04.func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov011_0212e5a4[a]), 0, 1) == 0) {
         return 0;
     }
-    return ((UnkStruct_02018c3c *) &mUnk_94)
-               ->func_02018e74((Unk02018e74B *) &mUnk_04.mUnk_04, func_02009cb4(0xc51b06ce), 0, 0) != 0;
+    return ((UnkStruct_02018c3c *) &mUnk_94)->func_02018e74(&mUnk_04.mUnk_04, func_02009cb4(0xc51b06ce), 0, 0) != 0;
 }
 
 BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f) {
@@ -118,15 +117,15 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
     }
     m = mUnk_04.func_0201980c(0);
     m->mTexPlttBase = data_ov011_0212e5ac[c] + data_ov011_0212f8e0[mUnk_c0];
-    func_0205a2d8((Unk0205a094 *) mUnk_04.mUnk_58, 1, 0x40);
-    func_0205a2d8((Unk0205a094 *) mUnk_04.mUnk_58, 1, 0x80);
-    func_0205a010((Unk0205a094 *) mUnk_04.mUnk_58, *(u16 *) &d);
-    func_02059fd0((Unk0205a094 *) mUnk_04.mUnk_58, *(u16 *) &e);
+    func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
+    func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
+    func_0205a010(mUnk_04.mUnk_58, *(u16 *) &d);
+    func_02059fd0(mUnk_04.mUnk_58, *(u16 *) &e);
     if (f != 0) {
-        func_02059f50((Unk0205a094 *) mUnk_04.mUnk_58, 2);
+        func_02059f50(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
-        func_02059f50((Unk0205a094 *) mUnk_04.mUnk_58, 0);
+        func_02059f50(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = data_ov011_0212f8e4[mUnk_c0];
     } else {
         mUnk_04.func_v5();

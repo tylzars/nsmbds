@@ -1,5 +1,13 @@
 #include "ov129/code_02113bb4_ov129.h"
 #include "ov129/code_02112668_ov129.h"
+#include "ov129/data_ov129.h"
+
+u32 data_ov129_021226d0;
+
+const u16 data_ov129_02116278[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+s32 data_ov129_0211ba48 = 1;
+s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
+Unk02118e0c data_ov129_0211ba78 = {(void *) func_ov129_02114db0, 0x1780178, 1, 0xd, data_ov129_0211ba6c};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -15,14 +23,14 @@ s32 func_ov129_02113be8(s32 a) {
 }
 
 void UnkStruct_0211baac::func_v18(s32 a, s32 b, s32 c, s32 d) {
-    u32 v1;
+    u8 *v1;
     s32 v2 = d / 2;
-    u32 e;
+    u8 *e;
     if (b < 0) {
-        v1 = G2_GetBG1CharPtr();
+        v1 = (u8 *) G2_GetBG1CharPtr();
         b += 192;
     } else {
-        v1 = G2_GetBG3CharPtr();
+        v1 = (u8 *) G2_GetBG3CharPtr();
     }
     s32 v3;
     s32 v4;
@@ -61,13 +69,13 @@ void UnkStruct_0211baac::func_ov129_02113d4c() {
     mUnk_6c = 1;
     mUnk_70 = 1;
     u16 v1 = 0x1000;
-    u32 v4;
-    u32 v5;
+    u8 *v4;
+    u8 *v5;
     s32 i;
     u16 *v2 = (u16 *) G2_GetBG3ScrPtr();
     u16 *v3 = (u16 *) G2_GetBG1ScrPtr();
-    v4 = G2_GetBG3CharPtr();
-    v5 = G2_GetBG1CharPtr();
+    v4 = (u8 *) G2_GetBG3CharPtr();
+    v5 = (u8 *) G2_GetBG1CharPtr();
     for (i = 0; i < 768; i++) {
         MIi_CpuClear16(v1, v2, 2);
         MIi_CpuClear16(v1, v3, 2);
@@ -75,8 +83,8 @@ void UnkStruct_0211baac::func_ov129_02113d4c() {
         v2++;
         v3++;
     }
-    MIi_CpuClear16(0, (void *) v4, 0x6000);
-    MIi_CpuClear16(0, (void *) v5, 0x6000);
+    MIi_CpuClear16(0, v4, 0x6000);
+    MIi_CpuClear16(0, v5, 0x6000);
     GX_LoadBGPltt(data_ov129_02116278, 32, 32);
 }
 
@@ -88,9 +96,9 @@ s32 UnkStruct_0211baac::func_v23() {
     if (UnkStruct_020b9698::func_v23() == 0) {
         return 0;
     }
-    if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[5])(data_0208b614) != 0) {
+    if (data_0208b614->func_v5() != 0) {
         data_ov129_0211ba48 = 0;
-    } else if (((BOOL(*)(Unk0208b614 *))((void **) data_0208b614->mUnk_00)[7])(data_0208b614) != 0) {
+    } else if (data_0208b614->func_v7() != 0) {
         data_ov129_0211ba48 = 1;
     }
     if (data_ov129_0211ba48 != 0) {
@@ -121,9 +129,9 @@ s32 UnkStruct_0211baac::func_v23() {
                 }
             }
             if (func_ov129_02113bb4(i) != 0) {
-                MIi_CpuClear16(v1, (void *) G2_GetBG1CharPtr(), 0x6000);
+                MIi_CpuClear16(v1, G2_GetBG1CharPtr(), 0x6000);
             } else {
-                MIi_CpuClear16(v2, (void *) G2_GetBG3CharPtr(), 0x6000);
+                MIi_CpuClear16(v2, G2_GetBG3CharPtr(), 0x6000);
             }
             mUnk_2c1c[i] = v3;
             mUnk_2c20[i] = v3;
@@ -184,7 +192,7 @@ s32 UnkStruct_0211baac::func_v9() {
     v1.x = 0;
     v1.y = 0;
     v1.z = -4088;
-    func_02045808((UnkStruct_02039208 *) &v1, -0x4000);
+    v1.func_02045808(-0x4000);
     reg_G3_LIGHT_VECTOR = ((s16) v1.x >> 3 & 0x3ff) | (((s16) v1.y >> 3 & 0x3ff) << 10) |
                           (((s16) v1.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -390,7 +398,7 @@ void UnkStruct_0211baac::func_v19(s32 a) {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf950();
     mUnk_2c18 = 0;
     mUnk_2c1a = 0;
-    MIi_CpuClear16(0, (void *) G2_GetBG3CharPtr(), 0xc000);
+    MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
     func_ov129_02114870();
 }
 
@@ -485,8 +493,8 @@ void UnkStruct_0211baac::func_ov129_02114c1c() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
-    MIi_CpuClear16(0, (void *) G2_GetBG2CharPtr(), 0x4c00);
-    func_02067258((u8 *) v3, (u16 *) (G2_GetBG2CharPtr() + 0x4c00));
+    MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
+    func_02067258((u8 *) v3, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
     func_02067258((u8 *) v4, (u16 *) G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v5, 288, 224);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
@@ -494,7 +502,7 @@ void UnkStruct_0211baac::func_ov129_02114c1c() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x618;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258((u8 *) v1, (u16 *) 0x06400000);
+    func_02067258(v1, (u16 *) 0x06400000);
     GX_LoadOBJPltt(v2, 0, 96);
     func_020087c0(v3);
     func_020087c0(v4);

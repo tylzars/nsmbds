@@ -102,6 +102,10 @@ extern Unk0209dba8Fn data_ov127_020b19fc;
 extern Unk0209dba8Fn data_ov127_020b1a0c;
 extern Unk0209dba8Fn data_ov127_020b1a1c;
 extern Unk020b1a3cA data_ov127_020b1a3c[4];
-extern Unk020b1a3cB data_ov127_020a6d0c;
+extern Unk020b1a3cB data_ov127_020b1a5c[];
+extern Unk020b1a3cB data_ov127_020b1a80[];
+extern Unk020b1a3cB data_ov127_020b1aa4[];
+extern Unk020b1a3cB data_ov127_020b1ad4[];
+extern const Unk020b1a3cB data_ov127_020a6d0c;
 
 void func_ov127_0209db08(NNSG3dRS *a);

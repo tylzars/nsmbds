@@ -188,8 +188,6 @@ UnkStruct_021270c8 *func_ov010_020f584c(void) {
     return new UnkStruct_021270c8;
 }
 
-UnkStruct_021271f0::~UnkStruct_021271f0() {}
-
 BOOL UnkStruct_021271f0::func_v20() {
     func_ov010_020f5bb4();
     func_ov000_0209adb0(0);

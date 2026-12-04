@@ -44,7 +44,7 @@ void func_0206f2a8(u32 a, u32 b) {
 
 void func_0206f258(u32 a, u32 b, s32 c) {
     Unk0206dfdc *d;
-    void *e;
+    Unk02064dd8 *e;
     Unk0206dfdc *f;
     if (a != 11) {
         return;
@@ -55,8 +55,8 @@ void func_0206f258(u32 a, u32 b, s32 c) {
     f = (Unk0206dfdc *) (&data_020962e0);
     d = &data_020962e0;
     f->mUnk_114 &= ~0x20;
-    e = *((void *volatile *) (&f->mUnk_104));
-    func_02064fcc((struct Unk02064dd8 *) e);
+    e = f->mUnk_104;
+    func_02064fcc(e);
 }
 
 void func_0206f1fc(void *a) {
@@ -67,7 +67,7 @@ void func_0206f1fc(void *a) {
         g = OS_DisableInterrupts();
         if ((d->mUnk_114 & 8) == 0) {
             do {
-                u8 *e = d->mUnk_44;
+                Unk02064dd8 *e = &d->mUnk_44;
                 d->mUnk_104 = e;
                 OS_SleepThread((void *) f);
             } while ((d->mUnk_114 & 8) == 0);

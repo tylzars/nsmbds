@@ -1,4 +1,13 @@
 #include "ov129/code_020c3ab0_ov129.h"
+#include "ov129/data_ov129.h"
+
+const u16 data_ov129_02114fe8[4] = {0x7fff, 0x13ff, 0x11f, 0};
+const u16 data_ov129_02114ff0[4] = {0x3def, 0x18c, 0x318c, 0};
+const u32 data_ov129_02114ff8[16] = {0,         0x155,     0x2aa,     0x3ff,     0x1550000, 0x1550155,
+                                     0x15502aa, 0x15503ff, 0x2aa0000, 0x2aa0155, 0x2aa02aa, 0x2aa03ff,
+                                     0x3ff0000, 0x3ff0155, 0x3ff02aa, 0x3ff03ff};
+const s32 data_ov129_02115038[16] = {0,      0x6000, 0x6000, 0,      0x6000, 0x9000, 0x9000, 0x6000,
+                                     0x6000, 0x9000, 0x9000, 0x6000, 0,      0x6000, 0x6000, 0};
 
 void UnkStruct_020c3ab0::func_ov129_020c4520() {
     mUnk_00 = data_ov129_021189cc;
@@ -168,7 +177,7 @@ void UnkStruct_020c3ab0::func_ov129_020c3ab0(UnkStruct_02039208 *a, UnkStruct_02
     s64 v1 = -VEC_DotProduct(b, &mUnk_18);
     s32 *v8 = mUnk_2b4;
     Vec3 *v7 = mUnk_134;
-    s32 *v6 = data_ov129_02115038;
+    const s32 *v6 = data_ov129_02115038;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
             Vec3 v2;

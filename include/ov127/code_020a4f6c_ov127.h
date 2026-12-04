@@ -24,6 +24,7 @@ public:
 };
 
 typedef struct Unk020a5298A {
+    Unk020b88a4 *func_ov127_020a5298();
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
@@ -38,7 +39,6 @@ void func_ov127_020a4fb4(u32 a);
 u16 func_ov127_020a4ff0();
 void func_ov127_020a521c();
 u32 func_ov127_020a5254();
-Unk020b88a4 *func_ov127_020a5298(Unk020a5298A *a);
 void func_ov127_020a532c();
 u8 func_ov127_020a536c();
 void func_ov127_020a5378();

@@ -1,7 +1,6 @@
 #include "code_02057f10.h"
 #include "code_01ffbcac.h"
 
-extern NNSG3dGlb data_027e00c8;
 
 MtxFx43 *func_02057ff0(void) {
     if ((data_027e00c8.mFlag & 8) == 0) {

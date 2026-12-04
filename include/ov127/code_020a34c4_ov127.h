@@ -56,6 +56,7 @@ public:
     BOOL func_ov127_020a4948();
     void func_ov127_020a39cc();
     void func_ov127_020a3b14();
+    BOOL func_ov127_020a37fc(s32 b);
 
     /* 18 */ UnkStruct_02039208 mUnk_18;
     /* 28 */ UnkStruct_02039208 mUnk_28;
@@ -79,14 +80,14 @@ typedef struct Unk020a8558 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk020a8558;
-extern Unk020a8558 data_ov127_020a8558[][3];
+extern const Unk020a8558 data_ov127_020a8558[][3];
 
-extern Vec3 data_ov127_020a854c;
+extern const Vec3 data_ov127_020a854c;
 extern u32 data_ov127_020b8768;
 extern s32 data_ov127_020b876c;
 extern s32 data_ov127_020b8784;
 extern u16 data_ov127_020b6f48;
-extern s32 *data_ov127_020b1c94[];
+extern Unk0205a70c **data_ov127_020b1c94[];
 
 extern Unk020a4bb0Fn data_ov127_020b1c24;
 extern Unk020a4bb0Fn data_ov127_020b1c2c;
@@ -109,4 +110,3 @@ void func_ov127_020a35fc();
 BOOL func_ov127_020a3610();
 void func_ov127_020a3698();
 void func_ov127_020a3720();
-BOOL func_ov127_020a37fc(UnkStruct_020a4bb0 *a, s32 b);

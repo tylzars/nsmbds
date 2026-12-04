@@ -6,9 +6,9 @@
 #include "main/code_0200da60.h"
 
 extern s8 data_ov008_020e5a2c;
-extern s32 data_ov008_020e8bfc[][2];
-extern s32 data_ov008_020e8c00[][2];
-extern s32 data_ov008_020e8c8c[];
+extern s32 data_ov008_020e8bfc[8][2];
+
+extern s32 data_ov008_020e8c8c[450];
 extern u32 data_ov008_020e952c[];
 
 UnkStruct_020e67ec *func_ov008_020d14f8(void);

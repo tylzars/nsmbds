@@ -11,8 +11,6 @@
 #include "main/code_0200da60.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_0217b4d4::~UnkStruct_0217b4d4() {}
-
 s32 UnkStruct_0217b4d4::func_v6() {
     func_ov078_0217b0d0();
     func_ov078_0217afac();
@@ -23,13 +21,13 @@ s32 UnkStruct_0217b4d4::func_v6() {
 void UnkStruct_0217b4d4::func_ov078_0217ab34() {
     if (func_020202a0() == 1) {
         UnkStruct_021284e8 *v1 = func_02020608(data_020887f0);
-        if (((UnkStruct_020986e0 *) v1)->mUnk_2be == mUnk_2be) {
+        if ((v1)->mUnk_2be == mUnk_2be) {
             return;
         }
         func_ov000_02099884(1);
     } else {
-        u8 v2 = ((UnkStruct_020986e0 *) func_02020608(0))->mUnk_2be;
-        u8 v3 = ((UnkStruct_020986e0 *) func_02020608(1))->mUnk_2be;
+        u8 v2 = (func_02020608(0))->mUnk_2be;
+        u8 v3 = (func_02020608(1))->mUnk_2be;
         if (v2 == mUnk_2be) {
             return;
         }
@@ -161,7 +159,7 @@ void UnkStruct_0217b4d4::func_ov078_0217afac() {
     UnkStruct_02039208 v1 = mUnk_3f4;
     v1.x += data_ov078_0217b2c8[mUnk_41f - 1];
     v1.y += data_ov078_0217b2bc[mUnk_420];
-    func_ov000_020a0b64(0x42, ((u32) mUnk_421 << 28) | 6, &v1, 0, 0, 0);
+    func_ov000_020a0b64(0x42, (mUnk_421 << 28) | 6, &v1, 0, 0, 0);
     mUnk_41f--;
 }
 

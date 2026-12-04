@@ -8,8 +8,6 @@
 #include "ov097/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_02188844::~UnkStruct_02188844() {}
-
 Unk02188844Fn data_ov097_02188bc0[4] = {
     &UnkStruct_02188844::func_ov097_02185b74, &UnkStruct_02188844::func_ov097_02185b24,
     &UnkStruct_02188844::func_ov097_02185a08, &UnkStruct_02188844::func_ov097_021859b8};
@@ -54,7 +52,7 @@ void UnkStruct_02188844::func_ov097_0218585c() {
     }
     for (i = 0; i < 12; i++) {
         s32 v2 = mUnk_954[i].mUnk_08 - mUnk_954[i].mUnk_04;
-        mUnk_8c4[i].mUnk_08 = (s32) (((s64) v2 * v1 + 0x800) >> 12);
+        mUnk_8c4[i].mUnk_08 = (((s64) v2 * v1 + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
         mUnk_3f4[i].func_0201b88c(mUnk_8c4[i].mUnk_04, mUnk_8c4[i].mUnk_08, mUnk_8c4[i + 1].mUnk_04,
@@ -85,7 +83,7 @@ void UnkStruct_02188844::func_ov097_02185a0c() {
     }
     for (i = 0; i < 12; i++) {
         s32 v2 = mUnk_954[i].mUnk_08 - mUnk_954[i].mUnk_04;
-        mUnk_8c4[i].mUnk_08 = (s32) (((s64) v2 * v1 + 0x800) >> 12);
+        mUnk_8c4[i].mUnk_08 = (((s64) v2 * v1 + 0x800) >> 12);
     }
     for (i = 0; i < 11; i++) {
         mUnk_3f4[i].func_0201b88c(mUnk_8c4[i].mUnk_04, mUnk_8c4[i].mUnk_08, mUnk_8c4[i + 1].mUnk_04,

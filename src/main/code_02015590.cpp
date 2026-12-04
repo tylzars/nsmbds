@@ -18,8 +18,8 @@ u32 func_020161e4(Unk02089524 *a, UnkVt *b, void *c, s32 *d) {
     return r;
 }
 
-void func_020161d8(Unk02015258 *a, void *b, s32 c) {
-    a->mUnk_154 = (Unk02014ec8A *)b;
+void func_020161d8(Unk02015258 *a, const void *b, s32 c) {
+    a->mUnk_154 = (const Unk02014ec8A *) b;
     a->mUnk_158 = c;
 }
 

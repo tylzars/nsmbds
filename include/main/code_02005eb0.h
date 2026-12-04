@@ -19,16 +19,6 @@ typedef struct UnkStruct_02005eb0 {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_02005eb0;
 
-typedef struct UnkStruct_0208fb08_B {
-    /* 0x00 */ u8 pad_00[12];
-    /* 0x0c */ u16 mUnk_0c;
-} UnkStruct_0208fb08_B;
-
-typedef struct UnkStruct_0208fb08 {
-    /* 0x00 */ u8 pad_00[8];
-    /* 0x08 */ UnkStruct_0208fb08_B *mUnk_08;
-} UnkStruct_0208fb08;
-
 typedef struct UnkStruct_020942b4_B {
     /* 0x00 */ u8 pad_00[0x68];
     /* 0x68 */ struct UnkStruct_020942b4_B *mUnk_68;
@@ -67,7 +57,6 @@ typedef struct UnkStruct_020131fc {
 } UnkStruct_020131fc;
 
 extern UnkStruct_02085af0 data_02085af0;
-extern UnkStruct_0208fb08 *data_0208fb08;
 extern UnkStruct_020076ac data_02088f48;
 extern u16 *data_020859ec;
 extern u16 *data_020859e8;
@@ -99,7 +88,7 @@ extern s32 data_02085ab0;
 extern s32 data_0203996c;
 extern u8 data_02039810;
 extern void (*data_02039968)(void *a, s32 b);
-extern u32 data_02039970[];
+extern void (*data_02039970[3])(void *a, s32 b);
 extern u8 data_02085a18;
 extern u8 data_02085a14;
 extern u8 data_02085a4c;
@@ -111,22 +100,7 @@ extern s32 data_02085a7c;
 extern u8 data_02085a20;
 extern u32 data_02085ac0;
 extern u16 data_02085a68[];
-extern char data_02026258[];
-extern char data_02039898[];
-extern char data_020398b0[];
-extern char data_020398c0[];
-extern char data_020398d8[];
-extern char data_020398e4[];
-extern char data_020398f0[];
-extern char data_020398fc[];
-extern char data_02039908[];
-extern char data_02039914[];
-extern char data_0203991c[];
-extern char data_0203992c[];
-extern char data_02039938[];
-extern char data_02039944[];
-extern char data_02039954[];
-extern char data_02039960[];
+extern const char data_02026258[];
 
 #ifdef __cplusplus
 extern "C" {
@@ -140,7 +114,7 @@ u32 func_0206621c(void);
 void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
-void func_020201c8(s32 a, s32 b);
+void func_020201c8(s32 a, s8 b);
 void func_02020250(s32 a, u32 b);
 s32 func_02020570(s32 a);
 u32 func_0202040c(s32 a);

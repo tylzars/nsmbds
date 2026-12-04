@@ -49,20 +49,20 @@ void func_0207a674(Unk0207a674 *a) {
         e = OS_DisableInterrupts();
         if (a->mUnk_c0 == 0) {
             do {
-                func_02064e9c((Unk02064dd8 *)a, 0);
+                func_02064e9c(&a->mUnk_00, 0);
                 OS_SleepThread((Unk02065528 *)0);
             } while (a->mUnk_c0 == 0);
         }
         q = a->mUnk_c0;
         a->mUnk_c0 = a->mUnk_c0->mUnk_00;
-        func_02064e9c((Unk02064dd8 *)a, q->mUnk_04 >> 1);
+        func_02064e9c(&a->mUnk_00, q->mUnk_04 >> 1);
         OS_RestoreInterrupts(e);
         if (q->mUnk_08 != 0) {
             q->mUnk_08(q);
         }
         f = OS_DisableInterrupts();
         cb = q->mUnk_0c;
-        g = func_02064e94((Unk02064dd8 *)a);
+        g = func_02064e94(&a->mUnk_00);
         if (a->mUnk_c0 == 0) {
             h = 0;
         } else if (g < (a->mUnk_c0->mUnk_04 >> 1)) {
@@ -71,7 +71,7 @@ void func_0207a674(Unk0207a674 *a) {
             h = g;
         }
         if (h != g) {
-            func_02064e9c((Unk02064dd8 *)a, h);
+            func_02064e9c(&a->mUnk_00, h);
         }
         q->mUnk_00 = 0;
         q->mUnk_04 = q->mUnk_04 & ~1;

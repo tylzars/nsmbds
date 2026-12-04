@@ -336,7 +336,7 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *v1 = func_020087f0(0xde01);
-    func_02067258((u8 *) v1, (u16 *) (G2_GetBG3CharPtr() + 0x4000));
+    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
     func_020087c0(v1);
     v1 = func_020087f0(0xde02);
     GX_LoadBGPltt(v1, 416, 96);
@@ -349,13 +349,13 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9410;
-    MIi_CpuClear16(0xf361, (void *) G2_GetBG2ScrPtr(), 0x1000);
+    MIi_CpuClear16(0xf361, G2_GetBG2ScrPtr(), 0x1000);
     v1 = func_020087f0(0xde06);
     func_0206375c(v1, 0x800, 0x800);
     func_020087c0(v1);
     void *v2 = func_020087f0(0xde07);
     void *v3 = func_020087f0(0xde04);
-    func_02067258((u8 *) v2, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v2, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v3, 0, 256);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -364,7 +364,7 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     v1 = func_020087f0(0xde01);
-    func_02067258((u8 *) v1, (u16 *) (G2S_GetBG3CharPtr() + 0x4000));
+    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
     func_020087c0(v1);
     v1 = func_020087f0(0xde02);
     GXS_LoadBGPltt(v1, 416, 96);
@@ -377,7 +377,7 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x8410;
-    MIi_CpuClear16(0xf361, (void *) G2S_GetBG2ScrPtr(), 0x1000);
+    MIi_CpuClear16(0xf361, G2S_GetBG2ScrPtr(), 0x1000);
     v1 = func_020087f0(0xde06);
     func_020636f4(v1, 0, 0x800);
     func_020087c0(v1);
@@ -386,7 +386,7 @@ s32 UnkStruct_020f9824::func_v0() {
     v1 = func_020087f0(0xde05);
     func_0206382c(v1, 0, 0x800);
     func_020087c0(v1);
-    func_02067258((u8 *) v2, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v2, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v3, 0, 256);
     func_020087c0(v2);
     func_020087c0(v3);

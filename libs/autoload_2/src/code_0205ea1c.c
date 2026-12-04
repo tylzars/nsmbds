@@ -16,59 +16,58 @@
 #include "code_0205e9f8.h"
 #include "code_0206a300.h"
 
-extern Unk0205ed80 *data_02093744;
-
+extern NNSSndArc *data_02093744;
 
 void func_0205ea1c(u32 a, void *b) {
-    data_02093744->mUnk_84->mUnk_0c[a].mUnk_08 = b;
+    data_02093744->mFat->mFiles[a].mMem = b;
 }
 
 void *func_0205ea38(u32 a) {
-    Unk0205ea60F *f = data_02093744->mUnk_84;
+    NNSSndArcFat *f = data_02093744->mFat;
 
-    if (a >= f->mUnk_08) {
+    if (a >= f->mCount) {
         return 0;
     }
-    return f->mUnk_0c[a].mUnk_08;
+    return f->mFiles[a].mMem;
 }
 
 s32 func_0205ea60(u32 a, void *b, u32 c, s32 d) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205ea60F *f = s->mUnk_84;
-    Unk0205ea60E *e;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcFat *f = s->mFat;
+    NNSSndArcFileInfo *e;
     u32 r;
 
-    if (a >= f->mUnk_08) {
+    if (a >= f->mCount) {
         return -1;
     }
-    e = &f->mUnk_0c[a];
-    r = e->mUnk_04 - d;
+    e = &f->mFiles[a];
+    r = e->mSize - d;
     if (c > r) {
         c = r;
     }
-    if (FS_SeekFile((FSFile *)s->mUnk_34, e->mUnk_00 + d, 0) == 0) {
+    if (FS_SeekFile(&s->mFile, e->mOffset + d, 0) == 0) {
         return -1;
     }
-    return func_0206a2f0((FSFile *)s->mUnk_34, b, c);
+    return func_0206a2f0(&s->mFile, b, c);
 }
 
 s32 func_0205ead8(u32 a) {
-    Unk0205ea60F *f = data_02093744->mUnk_84;
+    NNSSndArcFat *f = data_02093744->mFat;
 
-    if (a >= f->mUnk_08) {
+    if (a >= f->mCount) {
         return 0;
     }
-    return f->mUnk_0c[a].mUnk_04;
+    return f->mFiles[a].mSize;
 }
 
 void *func_0205eb00(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_1c;
+    o = i->mGroupInfoOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -80,18 +79,18 @@ void *func_0205eb00(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
 void *func_0205eb64(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_18;
+    o = i->mPlayerInfoOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -103,18 +102,18 @@ void *func_0205eb64(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
 void *func_0205ebc8(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_14;
+    o = i->mWaveArcOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -126,18 +125,18 @@ void *func_0205ebc8(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
 void *func_0205ec2c(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_10;
+    o = i->mBankOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -149,18 +148,18 @@ void *func_0205ec2c(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
 void *func_0205ec90(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_0c;
+    o = i->mSeqArcOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -172,18 +171,18 @@ void *func_0205ec90(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
 void *func_0205ecf4(s32 a) {
-    Unk0205ed80 *s = data_02093744;
-    Unk0205eb00I *i = s->mUnk_8c;
+    NNSSndArc *s = data_02093744;
+    NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
     u32 o;
 
-    o = i->mUnk_08;
+    o = i->mSeqOffset;
     t = o == 0 ? 0 : (Unk0205eb00T *) ((u8 *) i + o);
     if (t == 0) {
         return 0;
@@ -195,7 +194,7 @@ void *func_0205ecf4(s32 a) {
         return 0;
     }
     o = t->mUnk_04[a];
-    r = (u8 *) s->mUnk_8c;
+    r = (u8 *) s->mInfo;
     return o == 0 ? 0 : r + o;
 }
 
@@ -203,71 +202,71 @@ void *func_0205ed58(void) {
     return data_02093744;
 }
 
-Unk0205ed80 *func_0205ed68(Unk0205ed80 *a) {
-    Unk0205ed80 *p = data_02093744;
+NNSSndArc *func_0205ed68(NNSSndArc *a) {
+    NNSSndArc *p = data_02093744;
 
     data_02093744 = a;
     return p;
 }
 
-void func_0205ed80(Unk0205ed80 *a, u8 *b) {
+void func_0205ed80(NNSSndArc *a, u8 *b) {
     u32 i;
-    Unk0205ea60E *e;
+    NNSSndArcFileInfo *e;
 
     MIi_CpuCopy32((const u32 *)b, (u32 *)a, 48);
-    a->mUnk_8c = a->mUnk_18 == 0 ? 0 : (Unk0205eb00I *) (b + a->mUnk_18);
-    a->mUnk_84 = a->mUnk_20 == 0 ? 0 : (Unk0205ea60F *) (b + a->mUnk_20);
-    a->mUnk_88 = a->mUnk_10 == 0 ? 0 : b + a->mUnk_10;
-    for (i = 0; i < a->mUnk_84->mUnk_08; i++) {
-        e = &a->mUnk_84->mUnk_0c[i];
-        e->mUnk_08 = e->mUnk_00 == 0 ? 0 : b + e->mUnk_00;
+    a->mInfo = a->mHeader.mInfoOffset == 0 ? 0 : (NNSSndArcInfo *) (b + a->mHeader.mInfoOffset);
+    a->mFat = a->mHeader.mFatOffset == 0 ? 0 : (NNSSndArcFat *) (b + a->mHeader.mFatOffset);
+    a->mSymbol = a->mHeader.mSymbolDataOffset == 0 ? 0 : (NNSSndArcSymbol *) (b + a->mHeader.mSymbolDataOffset);
+    for (i = 0; i < a->mFat->mCount; i++) {
+        e = &a->mFat->mFiles[i];
+        e->mMem = e->mOffset == 0 ? 0 : b + e->mOffset;
     }
-    a->mUnk_30 = 0;
+    a->mFileOpen = 0;
     data_02093744 = a;
 }
 
-s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
+s32 func_0205ee48(NNSSndArc *a, void *b, s32 c) {
     s32 n;
 
-    if (FS_SeekFile((FSFile *)a->mUnk_34, 0, 0) == 0) {
+    if (FS_SeekFile(&a->mFile, 0, 0) == 0) {
         return 0;
     }
-    if (func_0206a2f0((FSFile *)a->mUnk_34, a, 48) != 48) {
+    if (func_0206a2f0(&a->mFile, a, 48) != 48) {
         return 0;
     }
     if (b != 0) {
-        a->mUnk_8c = func_0205f320(b, a->mUnk_1c, (Unk0205f320Cb)InfoDisposeCallback, a, 0);
-        if (a->mUnk_8c == 0) {
+        a->mInfo = func_0205f320(b, a->mHeader.mInfoSize, (Unk0205f320Cb) InfoDisposeCallback, a, 0);
+        if (a->mInfo == 0) {
             return 0;
         }
-        if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_18, 0) == 0) {
+        if (FS_SeekFile(&a->mFile, a->mHeader.mInfoOffset, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_8c, a->mUnk_1c);
-        if (n != a->mUnk_1c) {
+        n = func_0206a2f0(&a->mFile, a->mInfo, a->mHeader.mInfoSize);
+        if (n != a->mHeader.mInfoSize) {
             return 0;
         }
-        a->mUnk_84 = func_0205f320(b, a->mUnk_24, (Unk0205f320Cb)FatDisposeCallback, a, 0);
-        if (a->mUnk_84 == 0) {
+        a->mFat = func_0205f320(b, a->mHeader.mFatSize, (Unk0205f320Cb) FatDisposeCallback, a, 0);
+        if (a->mFat == 0) {
             return 0;
         }
-        if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_20, 0) == 0) {
+        if (FS_SeekFile(&a->mFile, a->mHeader.mFatOffset, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_84, a->mUnk_24);
-        if (n != a->mUnk_24) {
+        n = func_0206a2f0(&a->mFile, a->mFat, a->mHeader.mFatSize);
+        if (n != a->mHeader.mFatSize) {
             return 0;
         }
-        if (c != 0 && a->mUnk_14 != 0) {
-            a->mUnk_88 = func_0205f320(b, a->mUnk_14, (Unk0205f320Cb)SymbolDisposeCallback, a, 0);
-            if (a->mUnk_88 == 0) {
+        if (c != 0 && a->mHeader.mSymbolDataSize != 0) {
+            a->mSymbol = func_0205f320(b, a->mHeader.mSymbolDataSize, (Unk0205f320Cb) SymbolDisposeCallback, a, 0);
+            if (a->mSymbol == 0) {
                 return 0;
             }
-            if (FS_SeekFile((FSFile *)a->mUnk_34, a->mUnk_10, 0) == 0) {
+            if (FS_SeekFile(&a->mFile, a->mHeader.mSymbolDataOffset, 0) == 0) {
                 return 0;
             }
-            n = func_0206a2f0((FSFile *)a->mUnk_34, a->mUnk_88, a->mUnk_14);
-            if (n != a->mUnk_14) {
+            n = func_0206a2f0(&a->mFile, a->mSymbol, a->mHeader.mSymbolDataSize);
+            if (n != a->mHeader.mSymbolDataSize) {
                 return 0;
             }
         }
@@ -275,18 +274,18 @@ s32 func_0205ee48(Unk0205ed80 *a, void *b, s32 c) {
     return 1;
 }
 
-s32 func_0205f034(Unk0205ed80 *a, char *b, void *c, s32 d) {
-    a->mUnk_8c = 0;
-    a->mUnk_84 = 0;
-    a->mUnk_88 = 0;
-    if (FS_ConvertPathToFileID((FSFileID *)&a->mUnk_7c, (const u8 *)b) == 0) {
+s32 func_0205f034(NNSSndArc *a, const char *b, void *c, s32 d) {
+    a->mInfo = 0;
+    a->mFat = 0;
+    a->mSymbol = 0;
+    if (FS_ConvertPathToFileID(&a->mFileId, (const u8 *) b) == 0) {
         return 0;
     }
-    FS_InitFile((FSFile *)a->mUnk_34);
-    if (FS_OpenFileFast((FSFile *)a->mUnk_34, *(FSFileID *)&a->mUnk_7c) == 0) {
+    FS_InitFile(&a->mFile);
+    if (FS_OpenFileFast(&a->mFile, *&a->mFileId) == 0) {
         return 0;
     }
-    a->mUnk_30 = 1;
+    a->mFileOpen = 1;
     if (func_0205ee48(a, c, d) == 0) {
         return 0;
     }
@@ -294,18 +293,18 @@ s32 func_0205f034(Unk0205ed80 *a, char *b, void *c, s32 d) {
     return 1;
 }
 
-void func_0205f0c0(Unk0205ed80 *a, char *b, void *c, s32 d) {
-    a->mUnk_8c = 0;
-    a->mUnk_84 = 0;
-    a->mUnk_88 = 0;
-    if (FS_ConvertPathToFileID((FSFileID *)&a->mUnk_7c, (const u8 *)b) == 0) {
+void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
+    a->mInfo = 0;
+    a->mFat = 0;
+    a->mSymbol = 0;
+    if (FS_ConvertPathToFileID(&a->mFileId, (const u8 *) b) == 0) {
         return;
     }
-    FS_InitFile((FSFile *)a->mUnk_34);
-    if (FS_OpenFileFast((FSFile *)a->mUnk_34, *(FSFileID *)&a->mUnk_7c) == 0) {
+    FS_InitFile(&a->mFile);
+    if (FS_OpenFileFast(&a->mFile, *&a->mFileId) == 0) {
         return;
     }
-    a->mUnk_30 = 1;
+    a->mFileOpen = 1;
     if (func_0205ee48(a, c, d) != 0) {
         data_02093744 = a;
     }
@@ -530,8 +529,8 @@ void func_0205f768(void *a, s32 b, void *c, u32 d) {
     SND_InvalidateSeqData(a, a + b);
 }
 
-void func_0205f798(void *a, Unk0205ed80 *b, u32 c) {
-    Unk0205ed80 *old;
+void func_0205f798(void *a, NNSSndArc *b, u32 c) {
+    NNSSndArc *old;
     u32 ie;
 
     if (b == 0) {

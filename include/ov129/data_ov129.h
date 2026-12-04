@@ -1,0 +1,898 @@
+#pragma once
+
+#include "types.h"
+#include "ov129/unk_types.h"
+
+struct Unk0211e7e8 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+};
+
+struct Unk0211ead8 {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ void *mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ void *mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ void *mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ s32 mUnk_3c;
+    /* 40 */ s32 mUnk_40;
+    /* 44 */ s32 mUnk_44;
+};
+
+// code_0211bcc0_ov129
+extern s32 data_ov129_0211bcc4[];
+extern s32 data_ov129_0211bcd4[];
+extern s32 data_ov129_0211bcf4[];
+
+// code_0211bd14_ov129
+extern s32 data_ov129_0211bd14[];
+extern s32 data_ov129_0211bd34[];
+extern s32 data_ov129_0211bd4c[];
+extern s32 data_ov129_0211bd64[];
+
+// code_0211bd7c_ov129
+extern s32 data_ov129_0211bd7c[];
+extern s32 data_ov129_0211bd8c[];
+extern s32 data_ov129_0211bd9c[];
+extern s32 data_ov129_0211bdac[];
+extern s32 data_ov129_0211bddc[];
+extern s32 data_ov129_0211be0c[];
+extern s32 data_ov129_0211be3c[];
+extern s32 data_ov129_0211be6c[];
+extern s32 data_ov129_0211be9c[];
+extern s32 data_ov129_0211becc[];
+extern s32 data_ov129_0211befc[];
+extern s32 data_ov129_0211bf2c[];
+extern s32 data_ov129_0211bf5c[];
+extern s32 data_ov129_0211bf8c[];
+extern s32 data_ov129_0211bfbc[];
+extern s32 data_ov129_0211bfec[];
+extern s32 data_ov129_0211c01c[];
+extern s32 data_ov129_0211c04c[];
+extern s32 data_ov129_0211c07c[];
+extern s32 data_ov129_0211c0ac[];
+extern s32 data_ov129_0211c0dc[];
+extern s32 data_ov129_0211c10c[];
+extern s32 data_ov129_0211c13c[];
+extern s32 data_ov129_0211c16c[];
+extern s32 data_ov129_0211c19c[];
+extern s32 data_ov129_0211c1cc[];
+extern s32 data_ov129_0211c1fc[];
+extern s32 data_ov129_0211c22c[];
+extern s32 data_ov129_0211c25c[];
+extern s32 data_ov129_0211c28c[];
+extern s32 data_ov129_0211c2bc[];
+extern s32 data_ov129_0211c2ec[];
+extern s32 data_ov129_0211c31c[];
+extern s32 data_ov129_0211c34c[];
+extern s32 data_ov129_0211c37c[];
+extern s32 data_ov129_0211c3ac[];
+extern s32 data_ov129_0211c3dc[];
+extern s32 data_ov129_0211c40c[];
+extern s32 data_ov129_0211c43c[];
+extern s32 data_ov129_0211c46c[];
+extern s32 data_ov129_0211c49c[];
+extern s32 data_ov129_0211c4cc[];
+extern s32 data_ov129_0211c4fc[];
+extern s32 data_ov129_0211c52c[];
+extern s32 data_ov129_0211c55c[];
+extern s32 data_ov129_0211c58c[];
+extern s32 data_ov129_0211c5bc[];
+extern s32 data_ov129_0211c5ec[];
+extern s32 data_ov129_0211c61c[];
+extern s32 data_ov129_0211c64c[];
+extern s32 data_ov129_0211c67c[];
+extern s32 data_ov129_0211c6ac[];
+extern s32 data_ov129_0211c6dc[];
+extern s32 data_ov129_0211c70c[];
+extern s32 data_ov129_0211c73c[];
+extern s32 data_ov129_0211c76c[];
+extern s32 data_ov129_0211c79c[];
+extern s32 data_ov129_0211c7cc[];
+extern s32 data_ov129_0211c7fc[];
+extern s32 data_ov129_0211c82c[];
+extern s32 data_ov129_0211c85c[];
+extern s32 data_ov129_0211c88c[];
+extern s32 data_ov129_0211c8bc[];
+extern s32 data_ov129_0211c8ec[];
+extern s32 data_ov129_0211c91c[];
+extern s32 data_ov129_0211c94c[];
+extern s32 data_ov129_0211c97c[];
+extern s32 data_ov129_0211c9ac[];
+extern s32 data_ov129_0211c9dc[];
+extern s32 data_ov129_0211ca0c[];
+extern s32 data_ov129_0211ca3c[];
+extern s32 data_ov129_0211ca6c[];
+extern s32 data_ov129_0211ca9c[];
+extern s32 data_ov129_0211cacc[];
+extern s32 data_ov129_0211cafc[];
+extern s32 data_ov129_0211cb2c[];
+extern s32 data_ov129_0211cb5c[];
+extern s32 data_ov129_0211cb8c[];
+extern s32 data_ov129_0211cbbc[];
+extern s32 data_ov129_0211cbec[];
+extern s32 data_ov129_0211cc1c[];
+extern s32 data_ov129_0211cc4c[];
+extern s32 data_ov129_0211cc7c[];
+extern s32 data_ov129_0211ccac[];
+extern s32 data_ov129_0211ccdc[];
+extern s32 data_ov129_0211cd0c[];
+extern s32 data_ov129_0211cd3c[];
+extern s32 data_ov129_0211cd6c[];
+extern s32 data_ov129_0211cd9c[];
+extern s32 data_ov129_0211cdcc[];
+extern s32 data_ov129_0211cdfc[];
+extern s32 data_ov129_0211ce2c[];
+extern s32 data_ov129_0211ce5c[];
+extern s32 data_ov129_0211ce8c[];
+extern s32 data_ov129_0211cebc[];
+extern s32 data_ov129_0211ceec[];
+extern s32 data_ov129_0211cf1c[];
+extern s32 data_ov129_0211cf4c[];
+extern s32 data_ov129_0211cf7c[];
+extern s32 data_ov129_0211cfac[];
+extern s32 data_ov129_0211cfdc[];
+extern s32 data_ov129_0211d00c[];
+extern s32 data_ov129_0211d03c[];
+extern s32 data_ov129_0211d06c[];
+extern s32 data_ov129_0211d09c[];
+extern s32 data_ov129_0211d0cc[];
+extern s32 data_ov129_0211d0fc[];
+
+// code_0211d2d8_ov129
+extern s32 data_ov129_0211d2e4[];
+extern s32 data_ov129_0211d304[];
+extern s32 data_ov129_0211d324[];
+
+// code_0211d344_ov129
+extern s32 data_ov129_0211d348[];
+
+// code_0211d408_ov129
+extern s32 data_ov129_0211d418[];
+extern s32 data_ov129_0211d430[];
+extern s32 data_ov129_0211d448[];
+extern s32 data_ov129_0211d460[];
+
+// code_0211d478_ov129
+extern s32 data_ov129_0211d478[];
+extern s32 data_ov129_0211d480[];
+extern s32 data_ov129_0211d488[];
+extern s32 data_ov129_0211d490[];
+extern s32 data_ov129_0211d4a8[];
+extern s32 data_ov129_0211d4b8[];
+extern s32 data_ov129_0211d4c8[];
+extern s32 data_ov129_0211d4d8[];
+extern s32 data_ov129_0211d4e8[];
+
+// code_0211d50c_ov129
+extern s32 data_ov129_0211d510[];
+
+// code_0211d540_ov129
+extern s32 data_ov129_0211d544[];
+
+// code_0211d564_ov129
+extern s32 data_ov129_0211d56c[];
+extern s32 data_ov129_0211d5f4[];
+
+// code_0211d67c_ov129
+extern s32 data_ov129_0211d67c[];
+extern s32 data_ov129_0211d684[];
+extern s32 data_ov129_0211d68c[];
+extern s32 data_ov129_0211d694[];
+extern s32 data_ov129_0211d6ec[];
+extern s32 data_ov129_0211d7cc[];
+extern s32 data_ov129_0211d8ac[];
+extern s32 data_ov129_0211d98c[];
+extern s32 data_ov129_0211da6c[];
+extern s32 data_ov129_0211db4c[];
+extern s32 data_ov129_0211dc2c[];
+extern s32 data_ov129_0211dd0c[];
+extern s32 data_ov129_0211ddec[];
+extern s32 data_ov129_0211dedc[];
+extern s32 data_ov129_0211dfcc[];
+extern s32 data_ov129_0211e0bc[];
+extern s32 data_ov129_0211e1ac[];
+extern s32 data_ov129_0211e29c[];
+extern s32 data_ov129_0211e38c[];
+extern s32 data_ov129_0211e47c[];
+
+// code_0211e56c_ov129
+extern s32 data_ov129_0211e570[];
+extern s32 data_ov129_0211e578[];
+extern s32 data_ov129_0211e580[];
+extern s32 data_ov129_0211e588[];
+extern s32 data_ov129_0211e590[];
+extern s32 data_ov129_0211e598[];
+
+// code_0211e5b4_ov129
+extern s32 data_ov129_0211e5bc[];
+extern s32 data_ov129_0211e5fc[];
+
+// code_0211e64c_ov129
+extern s32 data_ov129_0211e650[];
+extern s32 data_ov129_0211e658[];
+extern s32 data_ov129_0211e668[];
+extern Unk02125a7cD data_ov129_0211e678[];
+extern s32 data_ov129_0211e688[];
+extern s32 data_ov129_0211e6a0[];
+extern s32 data_ov129_0211e6b8[];
+extern s32 data_ov129_0211e6d0[];
+extern s32 data_ov129_0211e6e8[];
+extern s32 data_ov129_0211e710[];
+
+// code_0211e738_ov129
+extern s32 data_ov129_0211e738[];
+extern s32 data_ov129_0211e744[];
+extern s32 data_ov129_0211e760[];
+extern s32 data_ov129_0211e788[];
+extern s32 data_ov129_0211e7b8[];
+extern Unk0211e7e8 data_ov129_0211e7e8[];
+extern Unk0211e7e8 data_ov129_0211e830[];
+
+// code_0211e878_ov129
+extern s32 data_ov129_0211e880[];
+extern s32 data_ov129_0211e888[];
+extern Unk0211e7e8 data_ov129_0211e890[];
+
+// code_0211e8a8_ov129
+extern s32 data_ov129_0211e8b0[];
+extern s32 data_ov129_0211e8b8[];
+extern Unk0211e7e8 data_ov129_0211e8c0[];
+
+// code_0211e8d8_ov129
+extern s32 data_ov129_0211e8e0[];
+extern s32 data_ov129_0211e908[];
+extern s32 data_ov129_0211e930[];
+extern Unk0211e7e8 data_ov129_0211e958[];
+
+// code_0211e988_ov129
+extern s32 data_ov129_0211e990[];
+extern s32 data_ov129_0211e998[];
+
+// code_0211ea18_ov129
+extern s32 data_ov129_0211ea18[];
+extern s32 data_ov129_0211ea20[];
+extern s32 data_ov129_0211ea28[];
+extern s32 data_ov129_0211ea30[];
+
+// code_0211ea48_ov129
+extern s32 data_ov129_0211ea48[];
+extern s32 data_ov129_0211ea50[];
+extern s32 data_ov129_0211ea58[];
+extern s32 data_ov129_0211ea60[];
+
+// code_0211ea78_ov129
+extern s32 data_ov129_0211ea78[];
+extern s32 data_ov129_0211ea80[];
+extern s32 data_ov129_0211ea88[];
+extern s32 data_ov129_0211ea90[];
+
+// code_0211eaa8_ov129
+extern s32 data_ov129_0211eaa8[];
+extern s32 data_ov129_0211eab8[];
+extern Unk0211ead8 data_ov129_0211ead8;
+extern s32 data_ov129_0211eb20[];
+extern s32 data_ov129_0211eb68[];
+extern s32 data_ov129_0211ebe0[];
+
+// code_0211ec68_ov129
+extern s32 data_ov129_0211ec68[];
+extern s32 data_ov129_0211ec70[];
+extern s32 data_ov129_0211ec80[];
+extern Unk0211ead8 data_ov129_0211eca0;
+extern s32 data_ov129_0211ece8[];
+extern s32 data_ov129_0211ed60[];
+
+// code_0211ede8_ov129
+extern s32 data_ov129_0211edf0[];
+extern s32 data_ov129_0211ee00[];
+extern s32 data_ov129_0211ee18[];
+extern s32 data_ov129_0211ee38[];
+extern s32 data_ov129_0211ee58[];
+extern Unk0211ead8 data_ov129_0211ee80;
+
+// code_0211eec8_ov129
+extern s32 data_ov129_0211eecc[];
+
+// code_0211eed4_ov129
+extern s32 data_ov129_0211eed8[];
+extern s32 data_ov129_0211eee0[];
+extern s32 data_ov129_0211ef00[];
+extern s32 data_ov129_0211ef20[];
+extern s32 data_ov129_0211ef40[];
+extern s32 data_ov129_0211ef60[];
+extern s32 data_ov129_0211ef80[];
+extern s32 data_ov129_0211efa8[];
+extern s32 data_ov129_0211efd0[];
+extern s32 data_ov129_0211eff8[];
+extern s32 data_ov129_0211f020[];
+extern s32 data_ov129_0211f048[];
+extern s32 data_ov129_0211f070[];
+extern s32 data_ov129_0211f098[];
+extern s32 data_ov129_0211f0c0[];
+extern s32 data_ov129_0211f0e8[];
+extern s32 data_ov129_0211f110[];
+extern s32 data_ov129_0211f138[];
+extern s32 data_ov129_0211f160[];
+extern s32 data_ov129_0211f188[];
+extern s32 data_ov129_0211f1b0[];
+extern s32 data_ov129_0211f1d8[];
+extern s32 data_ov129_0211f200[];
+extern s32 data_ov129_0211f228[];
+extern s32 data_ov129_0211f250[];
+extern s32 data_ov129_0211f278[];
+extern s32 data_ov129_0211f2a0[];
+extern s32 data_ov129_0211f2c8[];
+extern s32 data_ov129_0211f2f0[];
+extern s32 data_ov129_0211f318[];
+extern s32 data_ov129_0211f340[];
+extern s32 data_ov129_0211f368[];
+
+// code_0211f3b0_ov129
+extern s32 data_ov129_0211f3b8[];
+extern s32 data_ov129_0211f3e0[];
+extern s32 data_ov129_0211f408[];
+extern s32 data_ov129_0211f430[];
+extern Unk0211e7e8 data_ov129_0211f458[];
+extern Unk0211e7e8 data_ov129_0211f4b8[];
+extern Unk0211e7e8 data_ov129_0211f518[];
+extern Unk0211e7e8 data_ov129_0211f578[];
+extern Unk0211e7e8 data_ov129_0211f5d8[];
+
+// code_0211f638_ov129
+extern s32 data_ov129_0211f638[];
+extern s32 data_ov129_0211f640[];
+extern s32 data_ov129_0211f648[];
+extern s32 data_ov129_0211f650[];
+extern s32 data_ov129_0211f658[];
+extern s32 data_ov129_0211f660[];
+extern s32 data_ov129_0211f668[];
+extern s32 data_ov129_0211f670[];
+extern s32 data_ov129_0211f678[];
+extern s32 data_ov129_0211f680[];
+extern s32 data_ov129_0211f688[];
+extern s32 data_ov129_0211f690[];
+extern Unk0211e7e8 data_ov129_0211f698[];
+extern Unk0211e7e8 data_ov129_0211f6b0[];
+extern Unk0211e7e8 data_ov129_0211f6c8[];
+extern Unk0211e7e8 data_ov129_0211f6e0[];
+extern Unk0211e7e8 data_ov129_0211f6f8[];
+extern Unk0211e7e8 data_ov129_0211f710[];
+
+// code_0211f758_ov129
+extern s32 data_ov129_0211f75c[];
+
+// code_0211f774_ov129
+extern s32 data_ov129_0211f778[];
+
+// code_0211f790_ov129
+extern s32 data_ov129_0211f790[];
+extern s32 data_ov129_0211f7a0[];
+extern s32 data_ov129_0211f7a8[];
+extern s32 data_ov129_0211f7b0[];
+extern s32 data_ov129_0211f7c0[];
+extern Unk0211e7e8 data_ov129_0211f7d0[];
+
+// code_0211f8cc_ov129
+extern s32 data_ov129_0211f8cc[];
+extern s32 data_ov129_0211f8d4[];
+extern Unk0211e7e8 data_ov129_0211f8e4[];
+
+// code_0211f8fc_ov129
+extern Unk0211e7e8 data_ov129_0211f914[];
+extern Unk0211e7e8 data_ov129_0211f944[];
+extern s32 data_ov129_0211f980[];
+extern s32 data_ov129_0211f9f8[];
+extern s32 data_ov129_0211fa78[];
+extern s32 data_ov129_0211fb10[];
+extern s32 data_ov129_0211fc18[];
+extern s32 data_ov129_0211fd30[];
+
+// code_0211fe58_ov129
+extern s32 data_ov129_0211fe60[];
+extern s32 data_ov129_0211fe68[];
+extern Unk0211e7e8 data_ov129_0211fe70[];
+
+// code_0211fe88_ov129
+extern s32 data_ov129_0211fe88[];
+extern s32 data_ov129_0211fe90[];
+extern s32 data_ov129_0211fe98[];
+extern s32 data_ov129_0211fea0[];
+extern s32 data_ov129_0211fea8[];
+extern s32 data_ov129_0211feb0[];
+extern s32 data_ov129_0211feb8[];
+extern s32 data_ov129_0211fec0[];
+extern s32 data_ov129_0211fec8[];
+extern s32 data_ov129_0211fed0[];
+extern s32 data_ov129_0211fed8[];
+extern s32 data_ov129_0211fee0[];
+extern s32 data_ov129_0211fee8[];
+extern s32 data_ov129_0211fef0[];
+extern s32 data_ov129_0211fef8[];
+extern s32 data_ov129_0211ff00[];
+extern s32 data_ov129_0211ff08[];
+extern s32 data_ov129_0211ff10[];
+extern s32 data_ov129_0211ff18[];
+extern s32 data_ov129_0211ff20[];
+extern s32 data_ov129_0211ff28[];
+extern s32 data_ov129_0211ff30[];
+extern s32 data_ov129_0211ff38[];
+extern s32 data_ov129_0211ff40[];
+extern s32 data_ov129_0211ff48[];
+extern s32 data_ov129_0211ff50[];
+extern s32 data_ov129_0211ff58[];
+extern s32 data_ov129_0211ff60[];
+extern s32 data_ov129_0211ff68[];
+extern s32 data_ov129_0211ff70[];
+extern s32 data_ov129_0211ff78[];
+extern s32 data_ov129_0211ff80[];
+extern s32 data_ov129_0211ff88[];
+extern s32 data_ov129_0211ff90[];
+extern s32 data_ov129_0211ff98[];
+extern s32 data_ov129_0211ffa0[];
+extern s32 data_ov129_0211ffa8[];
+extern s32 data_ov129_0211ffb0[];
+extern s32 data_ov129_0211ffb8[];
+extern s32 data_ov129_0211ffc0[];
+extern s32 data_ov129_0211ffc8[];
+extern s32 data_ov129_0211ffd0[];
+extern s32 data_ov129_0211ffd8[];
+extern s32 data_ov129_0211ffe0[];
+extern s32 data_ov129_0211ffe8[];
+extern s32 data_ov129_0211fff0[];
+extern s32 data_ov129_0211fff8[];
+extern s32 data_ov129_02120000[];
+extern s32 data_ov129_02120008[];
+extern s32 data_ov129_02120010[];
+extern s32 data_ov129_02120018[];
+extern s32 data_ov129_02120020[];
+extern s32 data_ov129_02120028[];
+extern s32 data_ov129_02120030[];
+extern s32 data_ov129_02120038[];
+extern s32 data_ov129_02120040[];
+extern s32 data_ov129_02120048[];
+extern s32 data_ov129_02120050[];
+extern s32 data_ov129_02120058[];
+extern s32 data_ov129_02120060[];
+extern s32 data_ov129_02120068[];
+extern s32 data_ov129_02120070[];
+extern s32 data_ov129_02120078[];
+extern s32 data_ov129_02120080[];
+extern s32 data_ov129_02120088[];
+extern s32 data_ov129_02120090[];
+extern s32 data_ov129_02120098[];
+extern s32 data_ov129_021200a0[];
+extern s32 data_ov129_021200a8[];
+extern s32 data_ov129_021200b0[];
+extern s32 data_ov129_021200b8[];
+extern s32 data_ov129_021200c0[];
+extern s32 data_ov129_021200c8[];
+extern s32 data_ov129_021200d0[];
+extern s32 data_ov129_021200d8[];
+extern s32 data_ov129_021200e0[];
+extern s32 data_ov129_021200e8[];
+extern s32 data_ov129_021200f0[];
+extern s32 data_ov129_021200f8[];
+extern s32 data_ov129_02120100[];
+extern s32 data_ov129_02120108[];
+extern s32 data_ov129_02120110[];
+extern s32 data_ov129_02120118[];
+extern s32 data_ov129_02120120[];
+extern s32 data_ov129_02120128[];
+extern s32 data_ov129_02120130[];
+extern s32 data_ov129_02120138[];
+extern s32 data_ov129_02120140[];
+extern s32 data_ov129_02120148[];
+extern s32 data_ov129_02120150[];
+extern s32 data_ov129_02120158[];
+extern s32 data_ov129_02120160[];
+extern s32 data_ov129_02120168[];
+extern s32 data_ov129_02120170[];
+extern s32 data_ov129_02120178[];
+extern s32 data_ov129_02120180[];
+extern s32 data_ov129_02120188[];
+extern s32 data_ov129_02120190[];
+extern s32 data_ov129_02120198[];
+extern s32 data_ov129_021201a0[];
+
+// code_02120338_ov129
+extern s32 data_ov129_02120340[];
+extern s32 data_ov129_02120348[];
+extern s32 data_ov129_02120350[];
+extern s32 data_ov129_02120358[];
+extern s32 data_ov129_02120360[];
+extern s32 data_ov129_02120368[];
+extern s32 data_ov129_02120380[];
+extern s32 data_ov129_02120398[];
+extern s32 data_ov129_021203b0[];
+extern s32 data_ov129_021203c8[];
+extern s32 data_ov129_021203e0[];
+extern s32 data_ov129_021203f8[];
+extern s32 data_ov129_02120410[];
+extern s32 data_ov129_02120428[];
+extern s32 data_ov129_02120440[];
+extern s32 data_ov129_02120458[];
+extern s32 data_ov129_02120470[];
+extern s32 data_ov129_02120488[];
+extern s32 data_ov129_021204a0[];
+extern s32 data_ov129_021204b8[];
+extern s32 data_ov129_021204d0[];
+extern s32 data_ov129_021204e8[];
+extern s32 data_ov129_02120500[];
+extern s32 data_ov129_02120518[];
+extern s32 data_ov129_02120530[];
+extern s32 data_ov129_02120548[];
+extern s32 data_ov129_02120560[];
+extern s32 data_ov129_02120578[];
+extern s32 data_ov129_02120590[];
+extern s32 data_ov129_021205a8[];
+extern s32 data_ov129_021205c0[];
+extern s32 data_ov129_021205d8[];
+extern s32 data_ov129_021205f0[];
+extern s32 data_ov129_02120608[];
+extern s32 data_ov129_02120620[];
+extern s32 data_ov129_02120638[];
+extern s32 data_ov129_02120650[];
+extern s32 data_ov129_02120668[];
+
+// code_02120700_ov129
+extern s32 data_ov129_02120704[];
+extern s32 data_ov129_02120724[];
+extern s32 data_ov129_0212073c[];
+extern s32 data_ov129_02120754[];
+extern s32 data_ov129_0212076c[];
+
+// code_02120784_ov129
+extern s32 data_ov129_02120784[];
+extern s32 data_ov129_021207a4[];
+extern s32 data_ov129_021207bc[];
+extern s32 data_ov129_021207d4[];
+
+// code_021207ec_ov129
+extern s32 data_ov129_021207ec[];
+extern s32 data_ov129_0212080c[];
+extern s32 data_ov129_02120824[];
+extern s32 data_ov129_0212083c[];
+
+// code_02120854_ov129
+extern s32 data_ov129_02120864[];
+extern s32 data_ov129_0212088c[];
+extern s32 data_ov129_021208b4[];
+extern s32 data_ov129_021208dc[];
+
+// code_02120904_ov129
+extern s32 data_ov129_02120908[];
+extern s32 data_ov129_02120910[];
+extern s32 data_ov129_02120918[];
+extern s32 data_ov129_02120920[];
+extern s32 data_ov129_02120928[];
+extern s32 data_ov129_02120930[];
+extern s32 data_ov129_02120938[];
+extern s32 data_ov129_02120940[];
+extern s32 data_ov129_02120948[];
+
+// code_02120970_ov129
+extern s32 data_ov129_02120970[];
+extern s32 data_ov129_02120978[];
+extern s32 data_ov129_02120980[];
+extern s32 data_ov129_02120988[];
+extern s32 data_ov129_02120990[];
+extern s32 data_ov129_02120998[];
+extern s32 data_ov129_021209a0[];
+extern s32 data_ov129_021209a8[];
+extern s32 data_ov129_021209b0[];
+extern s32 data_ov129_021209b8[];
+extern s32 data_ov129_021209c0[];
+extern s32 data_ov129_021209c8[];
+
+// code_02120a00_ov129
+extern s32 data_ov129_02120a00[];
+extern s32 data_ov129_02120a08[];
+extern s32 data_ov129_02120a10[];
+extern s32 data_ov129_02120a24[];
+extern s32 data_ov129_02120a34[];
+extern s32 data_ov129_02120a44[];
+extern s32 data_ov129_02120a5c[];
+extern s32 data_ov129_02120a74[];
+extern s32 data_ov129_02120a8c[];
+extern s32 data_ov129_02120aa4[];
+extern s32 data_ov129_02120abc[];
+extern s32 data_ov129_02120ad4[];
+extern s32 data_ov129_02120af4[];
+extern s32 data_ov129_02120b14[];
+extern s32 data_ov129_02120b34[];
+extern s32 data_ov129_02120b54[];
+extern s32 data_ov129_02120b74[];
+
+// code_02120bcc_ov129
+extern s32 data_ov129_02120bd0[];
+
+// code_02120bf0_ov129
+extern s32 data_ov129_02120c04[];
+extern s32 data_ov129_02120c24[];
+extern s32 data_ov129_02120c44[];
+extern s32 data_ov129_02120c64[];
+extern s32 data_ov129_02120c84[];
+
+// code_02120ca4_ov129
+extern s32 data_ov129_02120ca4[];
+extern s32 data_ov129_02120cac[];
+extern s32 data_ov129_02120cb4[];
+extern s32 data_ov129_02120cbc[];
+extern s32 data_ov129_02120cc4[];
+
+// code_02120ce0_ov129
+extern s32 data_ov129_02120ce0[];
+extern s32 data_ov129_02120ce8[];
+extern s32 data_ov129_02120cf0[];
+extern s32 data_ov129_02120cf8[];
+extern s32 data_ov129_02120d00[];
+extern Unk0211e7e8 data_ov129_02120d18[];
+extern Unk0211e7e8 data_ov129_02120d3c[];
+
+// code_02120d60_ov129
+extern s32 data_ov129_02120d70[];
+extern s32 data_ov129_02120d90[];
+extern s32 data_ov129_02120db0[];
+extern s32 data_ov129_02120dd0[];
+
+// code_02120df0_ov129
+extern s32 data_ov129_02120df8[];
+extern s32 data_ov129_02120e30[];
+
+// code_02120e68_ov129
+extern s32 data_ov129_02120e68[];
+extern s32 data_ov129_02120e70[];
+extern s32 data_ov129_02120e78[];
+extern s32 data_ov129_02120e80[];
+
+// code_02120e88_ov129
+extern s32 data_ov129_02120e8c[];
+extern s32 data_ov129_02120e94[];
+extern s32 data_ov129_02120e9c[];
+extern s32 data_ov129_02120ea4[];
+extern s32 data_ov129_02120eac[];
+extern s32 data_ov129_02120eb4[];
+extern s32 data_ov129_02120ebc[];
+extern s32 data_ov129_02120ec4[];
+extern s32 data_ov129_02120ecc[];
+extern s32 data_ov129_02120ed4[];
+extern s32 data_ov129_02120edc[];
+extern s32 data_ov129_02120ee4[];
+extern s32 data_ov129_02120ef4[];
+extern s32 data_ov129_02120f04[];
+extern s32 data_ov129_02120f14[];
+extern s32 data_ov129_02120f24[];
+extern s32 data_ov129_02120f44[];
+extern s32 data_ov129_02120f64[];
+extern s32 data_ov129_02120f94[];
+extern s32 data_ov129_02120fc4[];
+extern s32 data_ov129_0212100c[];
+
+// code_02121054_ov129
+extern s32 data_ov129_02121054[];
+extern s32 data_ov129_021210b4[];
+extern s32 data_ov129_02121124[];
+extern s32 data_ov129_021211a4[];
+
+// code_0212123c_ov129
+extern s32 data_ov129_0212123c[];
+extern s32 data_ov129_02121244[];
+extern s32 data_ov129_0212124c[];
+extern s32 data_ov129_0212126c[];
+extern s32 data_ov129_021212f4[];
+extern s32 data_ov129_0212137c[];
+
+// code_02121404_ov129
+extern s32 data_ov129_02121408[];
+extern s32 data_ov129_0212141c[];
+extern s32 data_ov129_0212143c[];
+extern s32 data_ov129_0212145c[];
+
+// code_0212147c_ov129
+extern s32 data_ov129_0212147c[];
+extern s32 data_ov129_02121484[];
+extern s32 data_ov129_0212148c[];
+extern s32 data_ov129_02121494[];
+
+struct Unk02118e0c {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ void *mUnk_10;
+};
+
+extern const s32 data_ov129_02114f30[];
+extern s32 data_ov129_02118dfc[];
+extern s32 data_ov129_02118e04[];
+extern Unk02118e0c data_ov129_02118e0c;
+extern Unk02118e0c data_ov129_02118e20;
+extern s32 data_ov129_02118fbc[];
+extern Unk02118e0c data_ov129_02118fd0;
+extern const s32 data_ov129_021150ac;
+extern const s32 data_ov129_021150b0;
+extern const s32 data_ov129_021150c8[];
+extern const s32 data_ov129_021150d0[];
+extern const s32 data_ov129_021150d8[];
+extern const s32 data_ov129_021150e4[];
+extern s32 data_ov129_0211908c;
+extern s32 data_ov129_02119090;
+extern s32 data_ov129_0211909c;
+extern s32 data_ov129_021190a8;
+extern s32 data_ov129_021190ac;
+extern s32 data_ov129_021190b8[];
+extern s32 data_ov129_021190d0[];
+extern s32 data_ov129_02119128[];
+extern s32 data_ov129_02119174[];
+extern Unk02118e0c data_ov129_021191a0;
+extern s32 data_ov129_02119088;
+extern s32 data_ov129_02119094;
+extern s32 data_ov129_02119098;
+extern s32 data_ov129_021190a0;
+extern s32 data_ov129_021190a4;
+extern s32 data_ov129_021190b0[];
+extern s32 data_ov129_021190f8[];
+extern s32 data_ov129_02119168[];
+extern const s32 data_ov129_021151d0[];
+extern const s32 data_ov129_02115260[];
+extern const s32 data_ov129_021152f0[];
+extern const s32 data_ov129_02115380[];
+extern s32 data_ov129_021192fc[];
+extern Unk02118e0c data_ov129_021193ac;
+extern u8 data_ov129_02119284[];
+extern u8 data_ov129_0211928c[];
+extern u8 data_ov129_02119298[];
+extern u8 data_ov129_021192a4[];
+extern u8 data_ov129_0211927c[];
+extern u8 data_ov129_02119280[];
+extern u8 data_ov129_02119288[];
+extern u8 data_ov129_02119290[];
+extern u8 data_ov129_02119294[];
+extern u8 data_ov129_021192a0[];
+extern u8 data_ov129_021192ac[];
+extern u8 data_ov129_021192b4[];
+extern const s32 data_ov129_02115428[];
+extern const s32 data_ov129_02115434[];
+extern const s32 data_ov129_02115440[];
+extern const s32 data_ov129_0211544c[];
+extern const s32 data_ov129_02115458[];
+extern const s32 data_ov129_02115464[];
+extern const s32 data_ov129_02115470[];
+extern const s32 data_ov129_0211547c[];
+extern const s32 data_ov129_021154b4[];
+extern const s32 data_ov129_021154d4[];
+extern const s32 data_ov129_021154f4[];
+extern const s32 data_ov129_02115514[];
+extern s32 data_ov129_02119544[];
+extern Unk02118e0c data_ov129_02119598;
+extern s32 data_ov129_021194a8;
+extern s32 data_ov129_021194ac;
+extern s32 data_ov129_021194b0;
+extern s32 data_ov129_021194b4;
+extern s32 data_ov129_021194b8;
+extern s32 data_ov129_021194bc;
+extern s32 data_ov129_021194c0;
+extern s32 data_ov129_021194c4;
+extern s32 data_ov129_021194c8;
+extern s32 data_ov129_021194d4[];
+extern s32 data_ov129_021194dc[];
+extern s32 data_ov129_021194e4[];
+extern s32 data_ov129_02119584[];
+extern s32 data_ov129_021195e8[];
+extern s32 data_ov129_02119608[];
+extern s32 data_ov129_021197f8[];
+extern Unk02118e0c data_ov129_0211981c;
+extern s32 data_ov129_021199e4[];
+extern Unk02118e0c data_ov129_021199f8;
+extern s32 data_ov129_02119b38[];
+extern Unk02118e0c data_ov129_02119ba0;
+extern s32 data_ov129_02119c8c[];
+extern Unk02118e0c data_ov129_02119c9c;
+extern s32 data_ov129_02119d9c[];
+extern Unk02118e0c data_ov129_02119e1c;
+extern s32 data_ov129_02119f20[];
+extern Unk02118e0c data_ov129_02119f30;
+extern s32 data_ov129_0211a00c[];
+extern Unk02118e0c data_ov129_0211a01c;
+extern s32 data_ov129_0211a138[];
+extern s32 data_ov129_0211a140[];
+extern s32 data_ov129_0211a1d0[];
+extern s32 data_ov129_0211a220[];
+extern s32 data_ov129_0211a22c[];
+extern s32 data_ov129_0211a238[];
+extern Unk02118e0c data_ov129_0211a2ac;
+extern s32 data_ov129_0211a130[];
+extern s32 data_ov129_0211a208[];
+extern s32 data_ov129_0211a214[];
+extern s32 data_ov129_0211a274[];
+extern s32 data_ov129_0211a284[];
+extern s32 data_ov129_0211a298[];
+extern s32 data_ov129_0211a450[];
+extern Unk02118e0c data_ov129_0211a460;
+extern s32 data_ov129_0211a474[];
+extern s32 data_ov129_0211a4b4[];
+extern s32 data_ov129_0211a4fc[];
+extern s32 data_ov129_0211a694[];
+extern Unk02118e0c data_ov129_0211a6a0;
+extern s32 data_ov129_0211a77c[];
+extern Unk02118e0c data_ov129_0211a78c;
+extern const s32 data_ov129_02115990[];
+extern const s32 data_ov129_021159a0[];
+extern s32 data_ov129_0211a93c[];
+extern Unk02118e0c data_ov129_0211a948;
+extern s32 data_ov129_0211aad4[];
+extern Unk02118e0c data_ov129_0211ab44;
+extern const s32 data_ov129_0211593c[];
+extern const s32 data_ov129_0211594c[];
+extern const s32 data_ov129_02115954[];
+extern const s32 data_ov129_0211596c[];
+extern const s32 data_ov129_02115978[];
+extern const s32 data_ov129_02115984[];
+extern const s32 data_ov129_021159c0[];
+extern const s32 data_ov129_021159d0[];
+extern const s32 data_ov129_021159e0[];
+extern const s32 data_ov129_02115a7c[];
+extern const s32 data_ov129_02115aac[];
+extern const s32 data_ov129_02115acc[];
+extern const s32 data_ov129_02115b7c[];
+extern const s32 data_ov129_02115c30[];
+extern const s32 data_ov129_02115c60[];
+extern const s32 data_ov129_02115c90[];
+extern const s32 data_ov129_02115cc0[];
+extern const s32 data_ov129_02115d00[];
+extern s32 data_ov129_0211abf4[];
+extern s32 data_ov129_0211ac84[];
+extern s32 data_ov129_0211ad48[];
+extern s32 data_ov129_0211ad58[];
+extern Unk02118e0c data_ov129_0211ad68;
+extern s32 data_ov129_0211adac[];
+extern s32 data_ov129_0211af3c[];
+extern s32 data_ov129_0211af64[];
+extern s32 data_ov129_0211af8c[];
+extern s32 data_ov129_0211b01c[];
+extern s32 data_ov129_0211acd8[];
+extern s32 data_ov129_0211ace8[];
+extern s32 data_ov129_0211acf8[];
+extern s32 data_ov129_0211ad08[];
+extern s32 data_ov129_0211ad18[];
+extern s32 data_ov129_0211ad28[];
+extern s32 data_ov129_0211ad38[];
+extern s32 data_ov129_0211adc4[];
+extern s32 data_ov129_0211ade0[];
+extern s32 data_ov129_0211adfc[];
+extern s32 data_ov129_0211ae18[];
+extern s32 data_ov129_0211ae34[];
+extern s32 data_ov129_0211ae50[];
+extern s32 data_ov129_0211ae6c[];
+extern s32 data_ov129_0211aedc[];
+extern s32 data_ov129_0211aefc[];
+extern s32 data_ov129_0211afb4[];
+extern s32 data_ov129_0211afe8[];
+extern s32 data_ov129_0211b09c[];
+extern s32 data_ov129_0211b0e4[];
+extern s32 data_ov129_0211b1dc[];
+extern Unk02118e0c data_ov129_0211b294;
+extern s32 data_ov129_0211b3b8[];
+extern Unk02118e0c data_ov129_0211b3cc;
+extern s32 data_ov129_0211b4f4[];
+extern Unk02118e0c data_ov129_0211b510;
+extern s32 data_ov129_0211b6b4[];
+extern Unk02118e0c data_ov129_0211b6e8;
+extern s32 data_ov129_0211b7f0[];
+extern Unk02118e0c data_ov129_0211b838;
+extern s32 data_ov129_0211b97c[];
+extern Unk02118e0c data_ov129_0211b988;
+extern s32 data_ov129_0211ba6c[];
+extern Unk02118e0c data_ov129_0211ba78;

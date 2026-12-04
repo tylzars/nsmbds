@@ -30,7 +30,7 @@ void func_0204f4e0(Unk0204f4e0M *a) {
     n = a->mUnk_04.mUnk_00;
     if (n != 0) {
         do {
-            r = (Unk0204f4e0R *) *(void **) n->mUnk_20;
+            r = n->mUnk_20->mUnk_00;
             m = n->mUnk_00;
             if (n->mUnk_24_e == 0) {
                 if (n->mUnk_4c >= r->mUnk_36) {
@@ -124,8 +124,8 @@ void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
     MI_CpuFill8(a->mUnk_28, 0, a->mUnk_30 << 5);
     for (i = 0; i < a->mUnk_30; i++) {
         e = &a->mUnk_28[i];
-        e->mUnk_00 = (Unk0204f4e0H *) ((u8 *) b + o);
-        h = *e->mUnk_00;
+        e->mUnk_00 = (Unk0204f4e0R *) ((u8 *) b + o);
+        h = e->mUnk_00->mUnk_00;
         o += 96;
         if (h.mUnk_b8 != 0) {
             e->mUnk_04 = (u8 *) b + o;
@@ -273,7 +273,7 @@ void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
 void func_0204fd34(Unk0204f4e0M *a) {
     Unk0204f4e0R *r;
 
-    r = (Unk0204f4e0R *) *(void **) a->mUnk_40->mUnk_20;
+    r = a->mUnk_40->mUnk_20->mUnk_00;
     if (r->mUnk_00.mUnk_b21 != 0) {
         func_0204fda4(a);
         if (r->mUnk_00.mUnk_b22 == 0) {
@@ -296,7 +296,7 @@ void func_0204fda4(Unk0204f4e0M *a) {
     n = a->mUnk_40;
     f = 0;
     e = n->mUnk_20;
-    if (e->mUnk_00->mUnk_b16 == 0) {
+    if (e->mUnk_00->mUnk_00.mUnk_b16 == 0) {
         return;
     }
     func_02050aa4(&a->mUnk_2c[e->mUnk_14->mUnk_0f]);
@@ -335,7 +335,7 @@ void func_0204fe80(Unk0204f4e0M *a) {
     void (*g)(Unk0204f4e0E *);
 
     n = a->mUnk_40;
-    r = (Unk0204f4e0R *) *(void **) n->mUnk_20;
+    r = n->mUnk_20->mUnk_00;
     f = 0;
     func_02050aa4(&a->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {

@@ -1,0 +1,8 @@
+#include "ov129/data_ov129.h"
+#include "ov129/code_020ddc4c_ov129.h"
+
+void *data_ov129_02120d60[4] = {data_ov129_02120dd0, data_ov129_02120d90, data_ov129_02120d70, data_ov129_02120db0};
+s32 data_ov129_02120d90[8] = {0x1080f8, 0x3154, 0x400000f0, 0x3118, 0x400500f7, 0x3156, 0x41ef00f0, -0xdee2};
+s32 data_ov129_02120d70[8] = {0x1080f8, 0x3154, 0x41fd00f0, 0x311a, 0x400500f7, 0x3156, 0x41ef00f0, -0xdee2};
+s32 data_ov129_02120db0[8] = {0x1080f8, 0x3154, 0x400500f7, 0x3156, 0x41ff00f0, 0x311c, 0x41ef00f0, -0xdee2};
+s32 data_ov129_02120dd0[8] = {0x1080f8, 0x3154, 0x41ff00f0, 0x3158, 0x400500f7, 0x3156, 0x41ef00f0, -0xdee2};

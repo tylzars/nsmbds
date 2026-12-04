@@ -92,7 +92,7 @@ class UnkStruct_0217fa64 : public UnkStruct_021257d0 {
 public:
     UnkStruct_0217fa64() {
     }
-    virtual ~UnkStruct_0217fa64();
+    virtual ~UnkStruct_0217fa64() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -115,7 +115,7 @@ class UnkStruct_0217fbb4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0217fbb4() {
     }
-    virtual ~UnkStruct_0217fbb4();
+    virtual ~UnkStruct_0217fbb4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -144,7 +144,7 @@ class UnkStruct_0217fd20 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0217fd20() {
     }
-    virtual ~UnkStruct_0217fd20();
+    virtual ~UnkStruct_0217fd20() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

@@ -26,7 +26,7 @@ class UnkStruct_020a4820;
 class UnkStruct_0213f93c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213f93c() {}
-    virtual ~UnkStruct_0213f93c();
+    virtual ~UnkStruct_0213f93c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v6();

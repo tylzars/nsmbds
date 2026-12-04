@@ -8,7 +8,7 @@
 #include "main/code_02009560.h"
 #include "ov000/code_020b7f28.h"
 
-typedef void (Unk020c356cA::*Unk020bc67cFn)(s32);
+typedef void (UnkStruct_020b2408::*Unk020bc67cFn)(s32);
 
 struct Unk020bc67cA {
     /* 00 */ u16 mUnk_00;

@@ -20,19 +20,13 @@ extern void func_0204a8b0(void);
 extern s32 func_0207077c(void (*a)(void *), struct Unk0207077c *b);
 extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 
-extern s32 data_0208b808;
 extern u16 data_0208b7ac;
-extern Unk0204ae54B data_0208b8e0;
 extern u32 data_0208b810;
 extern u16 data_0208b7a8;
 extern u16 data_0208b78c;
-extern s32 data_0208b7cc;
-extern u32 data_0208b7bc;
-extern u32 data_0208b828;
 extern u8 data_0208be40[];
 extern u8 data_0208bb40[];
 extern u8 data_0208c8a0[];
-extern u8 data_0208d0c0[];
 extern u16 data_0208b788;
 extern u16 data_0208b7a0;
 extern void *(*data_0208b7f0)(void *a, void *b);
@@ -162,7 +156,7 @@ void func_0204b748(Unk0204ae54 *m) {
             if (data_0208b7f8 != 0) {
                 data_0208b7f8(data_0208b980);
             }
-        } else if (m->mUnk_36 >= 8 && m->mUnk_3c == data_0208b8e0.mUnk_08 && (m->mUnk_43 & 3) == 1) {
+        } else if (m->mUnk_36 >= 8 && m->mUnk_3c == data_0208b8e0.mGgid && (m->mUnk_43 & 3) == 1) {
             if (data_0208b7f8 != 0) {
                 data_0208b7f8(data_0208b980);
             }
@@ -381,7 +375,7 @@ BOOL func_0204b210(void) {
         return 0;
     }
     func_0204c09c(6);
-    r = WM_StartKeySharing((WMDataSharingInfo *)data_0208d0c0, 13);
+    r = WM_StartKeySharing(&data_0208d0c0, 13);
     if (r == 0) {
         return 1;
     }
@@ -396,7 +390,7 @@ BOOL func_0204b1a8(void) {
         return 0;
     }
     func_0204c09c(3);
-    r = func_02071ef0((WMDataSharingInfo *)data_0208d0c0);
+    r = func_02071ef0(&data_0208d0c0);
     if (r != 0) {
         func_0204c078(r);
         return 0;
@@ -479,12 +473,12 @@ void func_0204b010(Unk0204ae54 *m) {
 }
 
 void func_0204b000(u32 a) {
-    data_0208b8e0.mUnk_08 = a;
+    data_0208b8e0.mGgid = a;
 }
 
 void func_0204afec(u32 a, u16 b) {
-    data_0208b8e0.mUnk_00 = a;
-    data_0208b8e0.mUnk_04 = b;
+    data_0208b8e0.mUserGameInfo = (struct UserGameInfo *) a;
+    data_0208b8e0.mUserGameInfoLength = b;
 }
 
 u16 func_0204afdc(void) {

@@ -1,0 +1,4 @@
+#include "ov127/data_ov127.h"
+
+void *data_ov127_020b38d0 = data_ov127_020b38d4;
+s32 data_ov127_020b38d4[8] = {0x41f100f4, 0x2049, 0x180f4, 0x204b, 0x1f14004, 0x2046, 0x10004, -0xdfb8};

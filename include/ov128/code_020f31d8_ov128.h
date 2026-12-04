@@ -102,7 +102,7 @@ extern Unk020f31d8Fn data_ov128_02100924;
 
 class UnkStruct_020f31d8 : public UnkStruct_020bb3b4 {
 public:
-    virtual ~UnkStruct_020f31d8();
+    virtual ~UnkStruct_020f31d8() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     virtual s32 func_v9();

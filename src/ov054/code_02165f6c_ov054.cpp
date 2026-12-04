@@ -1,6 +1,17 @@
 #include "ov054/code_02165f6c_ov054.h"
+#include "ov054/code_021665f0_ov054.h"
+
+extern "C" const u16 data_ov054_0216c39c[4] = {0x1000, 0x800, 0xaaa, 0};
+extern "C" const u32 data_ov054_0216c3a4[4] = {0x8000, 0x10000, 0x20000, 0x40000};
+const Unk0217199cC data_ov054_0216c3b4[3] = {{1092, 2114, 0xd00, 0x888, 0xd00, 0x1084, 0x6ee, 0xf632, 0x1000, 4, 0},
+                                             {1236, 2520, 0x1f00, 0x9a9, 0x1a00, 0x13b1, 0x26a, 0xfd8a, 0xc00, 6, 1},
+                                             {1024, 1927, 0x1900, 0x800, 0x1900, 0xf0f, 0x280, 0xfcb5, 0x1000, 4, 2}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
+
+static inline u16 func_ov054_021665f0_inline(Unk0217199c *a) {
+    return a->mUnk_c78;
+}
 
 void Unk0217199cB::func_ov054_02165f6c(UnkStruct_02039208 *b, u32 c, s32 d) {
     s32 v1 = b->z;
@@ -102,7 +113,7 @@ void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {
 }
 
 void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
-    MIi_CpuClear32(0, (u32 *) &mUnk_8c0, 0x380);
+    MIi_CpuClear32(0, &mUnk_8c0, 0x380);
     func_ov054_021665f0(c->x + mUnk_c74);
     Unk0217199cA *v1 = &mUnk_000[0];
     Unk0217199cB *v9 = &mUnk_8c0;
@@ -157,7 +168,7 @@ void Unk0217199c::func_ov054_02166504(UnkStruct_02018b68 *b, u32 c) {
     if (c >= 3) {
         func_020045ec();
     }
-    Unk0217199cC *v3 = &data_ov054_0216c3b4[c];
+    Unk0217199cC *v3 = (Unk0217199cC *) &data_ov054_0216c3b4[c];
     mUnk_c70 = v3;
     mUnk_c74 = 0;
     mUnk_8c0.func_ov054_02166198(b, v3->mUnk_16);
@@ -187,4 +198,76 @@ void Unk0217199c::func_ov054_02166594() {
         }
         v1++;
     } while (v1 < v4);
+}
+
+void Unk0217199c::func_ov054_021665f0(s32 b) {
+    Unk0217199cC *v1 = mUnk_c70;
+    u16 v3 = func_ov054_021665f0_inline(this) + (u16) (((s64) b * v1->mUnk_00 + 0x800 >> 12));
+    s32 *v4 = &mUnk_8c0.mUnk_000[0];
+    s32 *v8 = v4 + 0xe0;
+    do {
+        s32 v10 = data_02080304[(v3 >> 4) * 2];
+        *v4 += (s32) ((s64) v10 * v1->mUnk_08 + 0x800 >> 12);
+        v3 += v1->mUnk_0a;
+        v4++;
+    } while (v4 < v8);
+    u16 v5 = mUnk_c7a + (u16) (((s64) b * v1->mUnk_04 + 0x800 >> 12));
+    s32 *v6 = &mUnk_8c0.mUnk_000[0];
+    s32 *v9 = v6 + 0xe0;
+    do {
+        s32 v11 = data_02080304[(v5 >> 4) * 2];
+        *v6 += (s32) ((s64) v11 * v1->mUnk_0c + 0x800 >> 12);
+        v5 += v1->mUnk_0e;
+        v6++;
+    } while (v6 < v9);
+}
+
+void Unk0217199cA::func_ov054_0216672c(s32 b, u32 c) {
+    MIi_CpuClear32(0, this, 0x100);
+    mUnk_100 = data_ov054_021703d4;
+    mUnk_108 = b;
+    mUnk_10c = c;
+    mUnk_112 = mUnk_110;
+    mUnk_114 = 0x60;
+    mUnk_115 = 0;
+    func_ov054_0216686c();
+}
+
+void Unk0217199cA::func_ov054_02166794() {
+    (this->*mUnk_100)();
+}
+
+void Unk0217199cA::func_ov054_021667c8(u8 b) {
+    mUnk_110 = data_ov054_0216c39c[b];
+    mUnk_100 = data_ov054_021703dc;
+}
+
+void Unk0217199cA::func_ov054_021667fc() {
+    mUnk_114 -= 1;
+    if (mUnk_114 == 0) {
+        mUnk_100 = data_ov054_021703ec;
+        return;
+    }
+    mUnk_10c -= mUnk_10c >> 3;
+    mUnk_112 += mUnk_110;
+    func_ov054_0216686c();
+}
+
+void Unk0217199cA::func_ov054_02166868() {}
+
+void Unk0217199cA::func_ov054_0216686c() {
+    s32 v2 = data_02080304[(mUnk_112 >> 4) * 2];
+    s32 v1 = mUnk_115 & 0x3f;
+    mUnk_000[v1] = MUL_FIXED12_ROUNDED(v2, mUnk_10c);
+    mUnk_115 = (v1 + 1) & 0x3f;
+    func_ov054_021668d0();
+}
+
+void Unk0217199cA::func_ov054_021668d0() {
+    s32 *v1 = &mUnk_000[0];
+    s32 *v2 = (s32 *) &mUnk_100;
+    do {
+        *v1 -= *v1 >> 4;
+        v1++;
+    } while (v1 < v2);
 }

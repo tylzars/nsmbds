@@ -3,6 +3,16 @@
 #include "main/code_02009560.h"
 #include "main/code_0201fb30.h"
 
+u8 data_ov127_020b88e4;
+Unk020b88a4 *data_ov127_020b88ec;
+s32 data_ov127_020b88f8;
+s32 data_ov127_020b88f4;
+s32 data_ov127_020b88f0;
+u8 data_ov127_020b88fc[4];
+s32 data_ov127_020b88e8;
+s32 data_ov127_020b8900;
+s32 data_ov127_020b8904[7];
+
 u8 func_ov127_020a5390() {
     s32 v22;
     u8 *v5;
@@ -219,7 +229,7 @@ u8 func_ov127_020a5390() {
     data_ov127_020b88f8 = v27;
     data_ov127_020b8900 = v26;
     v28 = v15 * v20 / 10;
-    data_ov127_020b8904 = v28;
+    data_ov127_020b8904[0] = v28;
     data_ov127_020b88e4 = 0;
     v8 = 0;
     if (v27 > 99) {
@@ -230,7 +240,7 @@ u8 func_ov127_020a5390() {
         if (v27 > 1883) {
             v12 = 1883;
         }
-        switch (data_ov127_020b6f04) {
+        switch (data_ov127_020b6f04[0]) {
             case 2:
                 if (v27 >= 100 && v27 < 200) {
                     if (v2 >= 70 && data_ov127_020b88fc[0] <= 9 && data_ov127_020b88fc[0] >= 5 &&

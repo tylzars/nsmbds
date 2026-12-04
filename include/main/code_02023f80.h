@@ -11,6 +11,7 @@
 #include "main/code_02010094.h"
 #include "main/code_020018ec.h"
 #include "main/code_020236bc.h"
+#include "main/code_02023898.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"
@@ -25,7 +26,6 @@ struct Unk02087652 {
 };
 
 extern Unk02087652 data_02087652[];
-extern u32 data_0208b5e4;
 
 extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02057b94.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,20 +22,6 @@ typedef struct Unk0205a094B {
     /* 0a */ u16 mUnk_0a;
 } Unk0205a094B;
 
-typedef struct Unk0205a094 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 mUnk_14[2];
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19[3];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-} Unk0205a094;
-
 typedef struct Unk0205a094M {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u32 mUnk_04;
@@ -52,15 +39,15 @@ typedef struct Unk0205a094M {
     /* 2c */ u32 mUnk_2c;
 } Unk0205a094M;
 
-void func_0205a094(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a0d8(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a11c(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a160(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a1a4(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a1e8(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a22c(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a270(Unk0205a094 *a, s32 b, u32 c);
-void func_0205a2d8(Unk0205a094 *a, s32 b, u16 c);
+void func_0205a094(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a0d8(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a11c(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a160(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a1a4(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a1e8(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a22c(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c);
+void func_0205a2d8(NNSG3dResMdl *a, s32 b, u16 c);
 
 #ifdef __cplusplus
 }

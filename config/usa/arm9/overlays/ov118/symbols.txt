@@ -131,7 +131,7 @@ data_ov118_0219001c kind:data(any) addr:0x0219001c
 data_ov118_02190024 kind:data(any) addr:0x02190024
 data_ov118_0219002c kind:data(any) addr:0x0219002c
 data_ov118_02190034 kind:data(any) addr:0x02190034
-data_ov118_02190048 kind:data(any) addr:0x02190048
+data_ov118_02190048 kind:data(word[67]) addr:0x02190048
 data_ov118_02190160 kind:bss addr:0x02190160
 data_ov118_02190164 kind:bss(size=0x38) addr:0x02190164
 data_ov118_0219019c kind:bss addr:0x0219019c

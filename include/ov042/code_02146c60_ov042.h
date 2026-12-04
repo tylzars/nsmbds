@@ -10,7 +10,7 @@ typedef BOOL (UnkStruct_02151c4c::*Unk02151c4cFn)();
 class UnkStruct_02151c4c : public UnkStruct_020986e0 {
 public:
     UnkStruct_02151c4c() {}
-    virtual ~UnkStruct_02151c4c();
+    virtual ~UnkStruct_02151c4c() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     void func_ov042_02146d3c();
@@ -41,9 +41,8 @@ public:
 extern Unk02151c4cFn data_ov042_02152800;
 extern Unk02151c4cFn data_ov042_02152808;
 extern Unk02151c4cFn data_ov042_02152810;
-extern s32 data_ov042_021517ec[];
-extern s32 data_ov042_0215180c[];
+extern const s32 data_ov042_021517ec[8];
+extern const s32 data_ov042_0215180c[8];
 
-s32 func_ov042_021474d0(void);
-UnkStruct_02151c4c *func_ov042_021474e8(void);
-
+BOOL func_ov042_021474d0(void);
+UnkStruct_0201325c *func_ov042_021474e8(void);

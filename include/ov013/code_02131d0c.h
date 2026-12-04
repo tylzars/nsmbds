@@ -23,13 +23,7 @@ struct Unk0213b5b4 {
 BOOL func_ov013_0213886c(UnkStruct_021388a8 *a);
 void func_ov013_02138898(s32 a);
 
-extern Unk0213b540 data_ov013_0213b540;
-extern s32 data_ov013_0213b424[];
-extern s8 data_ov013_0213b434[8];
-extern u32 data_ov013_0213b51c[3];
-extern u32 data_ov013_0213b528[3];
-extern u32 data_ov013_0213b534[3];
-extern Unk0213b5b4 data_ov013_0213b5b4[3];
+extern const Unk0213b5b4 data_ov013_0213b5b4[3];
 extern Unk021388a8Fn data_ov013_0213b858;
 extern BOOL (UnkStruct_021388a8::*data_ov013_0213b8c0)();
 extern Unk021388a8Fn data_ov013_0213b910;

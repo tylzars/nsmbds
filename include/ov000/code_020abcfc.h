@@ -36,10 +36,10 @@ struct Unk020abcfc {
     void func_ov000_020ab2cc();
     void func_ov000_020ab350();
     void func_ov000_020ab3b4();
-    void func_ov000_020ab40c(Unk020ab18cA *a, UnkStruct_020391e8 *b);
+    void func_ov000_020ab40c(const Unk020ab18cA *a, UnkStruct_02039208 *b);
     void func_ov000_020ab560(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c);
     void func_ov000_020ab6bc(s32 a, s32 b, s32 c, s32 d, UnkStruct_020391e8 *e);
-    void func_ov000_020ab7b8(UnkStruct_020986e0 *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_020391e8 *e);
+    void func_ov000_020ab7b8(UnkStruct_020986e0 *a, Unk020ab18cA *b, u32 c, u8 d, UnkStruct_02039208 *e);
     void func_ov000_020ab81c(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d, s32 e, void *f, Unk020abcfcFn g, Unk020abcfcFn h, u32 i, u8 j, UnkStruct_020391e8 *k);
     void func_ov000_020ab898();
 

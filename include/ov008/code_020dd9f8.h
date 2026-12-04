@@ -16,11 +16,10 @@ typedef struct Unk020e4010B {
     /* 14 */ s32 mUnk_14;
 } Unk020e4010B;
 
-
-extern Unk020e4010B data_ov008_020e4010[];
-extern s32 data_ov008_020e3fec[];
-extern s32 data_ov008_020e3ff4[];
-extern s32 data_ov008_020e3ffc[];
-extern s8 data_ov008_020e4004[][2];
+extern const Unk020e4010B data_ov008_020e4010[6];
+extern const s32 data_ov008_020e3fec[2];
+extern const s32 data_ov008_020e3ff4[2];
+extern const s32 data_ov008_020e3ffc[2];
+extern const s8 data_ov008_020e4004[6][2];
 extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;

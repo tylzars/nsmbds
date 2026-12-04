@@ -1,4 +1,7 @@
 #include "ov129/code_020c17dc_ov129.h"
+#include "ov129/data_ov129.h"
+
+const Vec3 data_ov129_02114fdc = {0x2000, 0x2000, 0x2000};
 
 UnkStruct_02039208 *UnkStruct_020c3294::func_v2() {
     return &mUnk_40;

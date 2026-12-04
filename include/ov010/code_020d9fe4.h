@@ -14,14 +14,14 @@ class UnkStruct_02125484 : public UnkStruct_02125368 {
 public:
     UnkStruct_02125484() {
     }
-    virtual ~UnkStruct_02125484();
+    virtual ~UnkStruct_02125484() {}
 };
 
 class UnkStruct_021255a0 : public UnkStruct_02125368 {
 public:
     UnkStruct_021255a0() {
     }
-    virtual ~UnkStruct_021255a0();
+    virtual ~UnkStruct_021255a0() {}
 };
 
 void func_ov010_020da360(NNSG3dRS *a);
@@ -31,6 +31,24 @@ void func_ov010_020da9d0(UnkStruct_02125368 *a, UnkStruct_020986e0 *b);
 UnkStruct_02125484 *func_ov010_020daa04(void);
 UnkStruct_021255a0 *func_ov010_020daa78(void);
 UnkStruct_02125368 *func_ov010_020daaec(void);
+
+struct Unk0212533c {
+    /* 00 */ UnkStruct_021255a0 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
+
+struct Unk02125348 {
+    /* 00 */ UnkStruct_02125368 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ BOOL (*mUnk_08)(void);
+};
+
+struct Unk02125354 {
+    /* 00 */ UnkStruct_02125484 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
 BOOL func_ov010_020daecc(void);
 Unk02022cb4 *func_ov010_020db1e0(u32 a);
 

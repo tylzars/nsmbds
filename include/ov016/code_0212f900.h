@@ -22,7 +22,7 @@
 #include "main/code_02005230.h"
 
 class UnkStruct_021284e8;
-struct Unk020bbbdcA;
+class UnkStruct_020b2408;
 
 struct Unk0202004c;
 
@@ -40,7 +40,7 @@ struct Unk02133a9cA {
 class UnkStruct_02133a9c : public UnkStruct_020cee34 {
 public:
     UnkStruct_02133a9c() {}
-    virtual ~UnkStruct_02133a9c();
+    virtual ~UnkStruct_02133a9c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v12();
@@ -178,18 +178,7 @@ extern u8 data_ov000_020ca898;
 void func_0202004c(Unk0202004c *a);
 void func_0202002c(s32 a);
 
-extern Unk020a47a0 data_ov016_0213378c;
-extern Vec3 data_ov016_02133744;
-extern Vec3 data_ov016_02133750;
-extern Vec3 data_ov016_0213375c;
-extern Vec3 data_ov016_02133768;
-extern Vec3 data_ov016_02133780;
-extern u8 data_ov016_021336e8[];
-extern u16 data_ov016_021336fc[];
-extern u16 data_ov016_02133704[];
-extern u16 data_ov016_0213370c[];
-extern u8 data_ov016_02133714[];
-extern u8 data_ov016_0213372c[];
+extern const Unk020a47a0 data_ov016_0213378c;
 extern Unk02133a9cFn data_ov016_02133be0;
 extern Unk02133a9cFn data_ov016_02133be8;
 extern Unk02133a9cFn data_ov016_02133bf0;

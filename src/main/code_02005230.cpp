@@ -1,5 +1,19 @@
 #include "main/code_02005230.h"
 #include "registers.h"
+#include "main/code_020046d8.h"
+#include "main/code_02023370.h"
+
+u8 data_02039810 = 1;
+void (*data_02039818)(void) = (void (*)(void)) func_02005624;
+s32 (*data_02039824)(void) = func_02005624;
+void (*data_02039814)(void) = (void (*)(void)) func_02005624;
+s32 (*data_0203981c)(void) = func_02005624;
+s32 (*data_02039820)(void) = func_02005624;
+void (*data_02039828[2])(void) = {func_02004e20, func_02004e20};
+void (*data_02039830[2])(void) = {func_02004e5c, func_02023434};
+u16 data_02039838[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+                         0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+                         0x0, 0x0, 0x1f,   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 
 void func_02005e68(void) {
     u32 a;
@@ -12,7 +26,7 @@ void func_02005e68(void) {
 }
 
 void func_02005d04(void) {
-    u32 a;
+    u8 *a;
 
     func_020046d8();
     reg_GX_POWCNT |= 1;
@@ -24,10 +38,10 @@ void func_02005d04(void) {
     reg_GXS_DB_DISPCNT = ((reg_GXS_DB_DISPCNT) & ~0x1f00) | 0x200;
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
     reg_G2S_DB_BG1CNT = ((reg_G2S_DB_BG1CNT) & 0x43) | 0x400;
-    a = G2_GetBG1CharPtr();
-    func_02067258((const u8 *) data_02039218, (u16 *) (a + 0x400));
-    a = G2S_GetBG1CharPtr();
-    func_02067258((const u8 *) data_02039218, (u16 *) (a + 0x400));
+    a = (u8 *) G2_GetBG1CharPtr();
+    func_02067258(data_02039218, (u16 *) (a + 0x400));
+    a = (u8 *) G2S_GetBG1CharPtr();
+    func_02067258(data_02039218, (u16 *) (a + 0x400));
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     (*(vu16 *) 0x05000000) = 0x7c00;
@@ -105,15 +119,15 @@ void func_02005b34(void) {
         c = e & 4;
         if (c && (b & 1) && c) {
             if (func_01ffa6a0() == 31) {
-                u32 g = data_0208b730;
-                u32 h = data_0208b72c;
-                u32 i = data_0208b720;
+                Unk02044cc8 *g = data_0208b730;
+                Unk02044cc8 *h = data_0208b72c;
+                Unk02044cc8 *i = data_0208b720;
                 if (e & 0x20) {
-                    func_02044f74((struct Unk02044cc8 *) g);
+                    func_02044f74(g);
                 } else if (e & 0x10) {
-                    func_02044f74((struct Unk02044cc8 *) i);
+                    func_02044f74(i);
                 } else if (e & 0x40) {
-                    func_02044f74((struct Unk02044cc8 *) h);
+                    func_02044f74(h);
                 }
             }
         }
@@ -166,11 +180,11 @@ void func_020059a8(void) {
 
     data_020859a0++;
     if (data_020859a0 >= data_0203996c && data_0208599c != 0) {
-        OS_WakeupThread((struct Unk01ff85c8 *) &data_020859a8);
+        OS_WakeupThread(&data_020859a8);
         data_020859a0 = 0;
         func_02023c78();
     }
-    OS_WakeupThread((struct Unk01ff85c8 *) &data_020859b0);
+    OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000;
     p[0xffe] |= 1;
     func_02023c54();

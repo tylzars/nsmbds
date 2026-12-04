@@ -29,7 +29,7 @@ class UnkStruct_0217c6b8 : public UnkStruct_020ce83c {
 public:
     UnkStruct_0217c6b8() {
     }
-    virtual ~UnkStruct_0217c6b8();
+    virtual ~UnkStruct_0217c6b8() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -105,10 +105,10 @@ public:
 
 extern const s16 data_ov077_0217c450[];
 extern const s16 data_ov077_0217c458[];
-extern const s32 data_ov077_0217c460[];
+extern const Unk0216c014 data_ov077_0217c460;
 extern const s32 data_ov077_0217c46c[];
 extern const s32 data_ov077_0217c47c[];
-extern const s32 data_ov077_0217c48c[];
+extern const Unk0216c014 data_ov077_0217c48c;
 extern const s32 data_ov077_0217c49c[];
 extern const s32 data_ov077_0217c4ac[];
 extern const s32 data_ov077_0217c4bc[];

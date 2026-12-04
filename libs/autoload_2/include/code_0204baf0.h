@@ -37,6 +37,11 @@ void func_0204c0dc(void *a);
 void *func_0204c0f8(u32 a);
 u32 func_0204c114(u8 *a, u32 b, u32 c);
 
+extern u32 data_0208b7bc;
+extern s32 data_0208b7cc;
+extern s32 data_0208b808;
+extern u32 data_0208b828;
+
 #ifdef __cplusplus
 }
 #endif

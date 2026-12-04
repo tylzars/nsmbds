@@ -6,11 +6,11 @@
 
 extern Unk02151d88Fn data_ov042_02152818;
 extern Unk02151d88Fn data_ov042_02152820;
-extern s32 data_ov042_02151834[];
+extern const s32 data_ov042_02151834[2];
 
 BOOL func_ov042_0214a8b0(void);
 
-s32 func_ov042_02148a20(void);
-s32 func_ov042_02148a68(void);
+BOOL func_ov042_02148a20(void);
+BOOL func_ov042_02148a68(void);
 void func_ov042_02148ab0(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b);
 void func_ov042_02148b58(UnkStruct_02151d88 *a, UnkStruct_021284e8 *b);

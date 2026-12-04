@@ -192,37 +192,36 @@ public:
 
 class UnkStruct_021794b4 : public UnkStruct_02179398 {
 public:
-    virtual ~UnkStruct_021794b4();
+    virtual ~UnkStruct_021794b4() {}
 };
 
-extern Unk020a47a0 data_ov071_02179154;
-extern s32 data_ov071_02179170[];
-extern s32 data_ov071_02179190[];
-extern s32 data_ov071_021791b8[];
-extern s32 data_ov071_021791e0[];
-extern s32 data_ov071_02179208[];
-extern s32 data_ov071_02179230[];
-extern s32 data_ov071_02179258[];
-extern s16 data_ov071_0217912c[];
-extern s16 data_ov071_02179130[];
-extern s16 data_ov071_02179134[];
-extern s16 data_ov071_02179138[];
-extern u16 data_ov071_0217913c[];
-extern u16 data_ov071_02179144[];
-extern s32 data_ov071_02179280[];
-extern Unk020a47a0 data_ov071_02179288;
-extern Unk02177be4Fn data_ov071_021795c8;
+extern const Unk020a47a0 data_ov071_02179154;
+extern const s32 data_ov071_02179170[];
+extern const s32 data_ov071_02179190[];
+extern const s32 data_ov071_021791b8[];
+extern const s32 data_ov071_021791e0[];
+extern const s32 data_ov071_02179208[];
+extern const s32 data_ov071_02179230[];
+extern const s32 data_ov071_02179258[];
+extern const s16 data_ov071_0217912c[];
+extern const s16 data_ov071_02179130[];
+extern const s16 data_ov071_02179134[];
+extern const s16 data_ov071_02179138[];
+extern const u16 data_ov071_0217913c[];
+extern const u16 data_ov071_02179144[];
+extern const s32 data_ov071_02179280[];
+extern const Unk020a47a0 data_ov071_02179288;
 extern Unk02178264Fn data_ov071_021796f0;
 extern Unk02178264Fn data_ov071_021796f8;
 extern Unk02178264Fn data_ov071_02179700;
 extern Unk02178264Fn data_ov071_02179708;
-extern u16 data_ov071_021792a4[];
-extern s16 data_ov071_021792a8[];
-extern s16 data_ov071_021792ac[];
-extern s32 data_ov071_021792b0[];
-extern s32 data_ov071_021792bc[];
-extern s32 data_ov071_021792c8[];
-extern Unk020a47a0 data_ov071_021792d4;
+extern const u16 data_ov071_021792a4[];
+extern const s16 data_ov071_021792a8[];
+extern const s16 data_ov071_021792ac[];
+extern const Unk0216c014 data_ov071_021792b0;
+extern const Unk0216c014 data_ov071_021792bc;
+extern const Unk0216c014 data_ov071_021792c8;
+extern const Unk020a47a0 data_ov071_021792d4;
 extern Unk02179894Fn data_ov071_02179830;
 extern Unk02179894Fn data_ov071_02179838;
 extern Unk02179894Fn data_ov071_02179840;

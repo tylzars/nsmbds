@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02060510.h"
+#include "code_02055adc.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -16,9 +18,9 @@ typedef struct Unk0205d4b0 {
     /* 00 */ Unk0205d4b0H *mUnk_00;
     /* 04 */ struct Unk0205d6e4G *mUnk_04;
     /* 08 */ struct Unk0205d6e4B *mUnk_08;
-    /* 0c */ u8 mUnk_0c[8];
-    /* 14 */ u8 mUnk_14[8];
-    /* 1c */ u8 mUnk_1c[16];
+    /* 0c */ NNSFndLink mUnk_0c;
+    /* 14 */ NNSFndLink mUnk_14;
+    /* 1c */ NNSSndFader mUnk_1c;
     /* 2c */ u8 mUnk_2c;
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
@@ -36,11 +38,19 @@ typedef struct Unk0205d4b0 {
     /* 42 */ u8 mUnk_42[2];
 } Unk0205d4b0;
 
+typedef struct Unk0208fc08 {
+    /* 00 */ Unk0205d4b0H mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+} Unk0208fc08;
+
+extern Unk0208fc08 data_0208fc08[];
+extern Unk0208fc08 data_0208fc18;
+
 typedef struct Unk0205d6e4G {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c[12];
+    /* 00 */ NNSFndList mUnk_00;
+    /* 0c */ NNSFndList mUnk_0c;
     /* 18 */ u32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 mUnk_20;
@@ -48,7 +58,7 @@ typedef struct Unk0205d6e4G {
 } Unk0205d6e4G;
 
 typedef struct Unk0205d6e4B {
-    /* 00 */ u8 mUnk_00[8];
+    /* 00 */ NNSFndLink mUnk_00;
     /* 08 */ void *mUnk_08;
     /* 0c */ Unk0205d4b0 *mUnk_0c;
     /* 10 */ s32 mUnk_10;
@@ -64,21 +74,6 @@ typedef struct Unk0205df3c {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u8 mUnk_04[32];
 } Unk0205df3c;
-
-typedef struct Unk0205df74 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u8 mUnk_08[12];
-    /* 14 */ u8 mUnk_14[16];
-    /* 24 */ s32 mUnk_24_0 : 1;
-    /* 24 */ s32 mUnk_24_1 : 1;
-    /* 24 */ s32 mUnk_24_2 : 30;
-    /* 28 */ u8 mUnk_28[0x14];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ u32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 mUnk_4c[1];
-} Unk0205df74;
 
 typedef enum { UNK_0205E464_A_0, UNK_0205E464_A_1 } Unk0205e464A;
 typedef enum { UNK_0205E464_B_0, UNK_0205E464_B_1 } Unk0205e464B;
@@ -99,7 +94,7 @@ typedef struct Unk0205e464 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ void (*mUnk_34)(void *a, void *b, s32 c, s32 d, void *e);
     /* 38 */ void *mUnk_38;
-    /* 3c */ u8 mUnk_3c[16];
+    /* 3c */ NNSSndFader mUnk_3c;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
 } Unk0205e464;
@@ -151,12 +146,12 @@ void func_0205de98(Unk0205d4b0H *a, s32 b);
 s32 func_0205dea8(s32 a, void *b, s32 c);
 void func_0205df3c(s32 a, s32 b);
 void func_0205df54(s32 a, s32 b);
-void func_0205df74(Unk0205df74 *a);
-void func_0205dfa4(Unk0205df74 *a);
-void func_0205e020(Unk0205df74 *a, s32 b);
-void func_0205e08c(Unk0205df74 *a);
-void func_0205e0b4(Unk0205df74 *a);
-void func_0205e108(Unk0205df74 *a);
+void func_0205df74(NNSSndStrm *a);
+void func_0205dfa4(NNSSndStrm *a);
+void func_0205e020(NNSSndStrm *a, s32 b);
+void func_0205e08c(NNSSndStrm *a);
+void func_0205e0b4(NNSSndStrm *a);
+void func_0205e108(NNSSndStrm *a);
 void func_0205e130(void);
 void func_0205e19c(Unk0205e464 *a);
 void func_0205e29c(void);

@@ -41,7 +41,7 @@ class UnkStruct_020a4820;
 class UnkStruct_0213250c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213250c() {}
-    virtual ~UnkStruct_0213250c();
+    virtual ~UnkStruct_0213250c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -145,7 +145,7 @@ extern Unk0213250cFn data_ov018_021324f0;
 extern const s32 data_ov018_021323a0[2];
 extern const u16 data_ov018_021323a8[4];
 extern const s32 data_ov018_021323b0[3];
-extern const s32 data_ov018_021323bc[3];
+extern const Unk0216c014 data_ov018_021323bc;
 extern const Vec3 data_ov018_021323c8;
 extern const s32 data_ov018_021323d4[4];
 extern const s32 data_ov018_02132438[11];

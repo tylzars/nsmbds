@@ -7,41 +7,9 @@
 
 // provisional: file name and boundaries
 src/ov019/code_0212f900_ov019.cpp:
-    .text       start:0x0212f900 end:0x02130e20
-
-// provisional: file name and boundaries
-src/ov019/code_02130e20_ov019.cpp:
-    .text       start:0x02130e20 end:0x02131214
-
-// provisional: file name and boundaries
-src/ov019/code_02131214_ov019.cpp:
-    .text       start:0x02131214 end:0x02131aec
-
-// provisional: file name and boundaries
-src/ov019/code_02131aec_ov019.cpp:
-    .text       start:0x02131aec end:0x02132c34
-
-// provisional: file name and boundaries
-src/ov019/code_02132c34_ov019.cpp:
-    .text       start:0x02132c34 end:0x021340c4
-
-// provisional: file name and boundaries
-src/ov019/code_021340c4_ov019.cpp:
-    .text       start:0x021340c4 end:0x02134ad0
-
-// provisional: file name and boundaries
-src/ov019/code_02134ad0_ov019.cpp:
-    .text       start:0x02134ad0 end:0x02134fe0
-
-// provisional: file name and boundaries
-src/ov019/code_02134fe0_ov019.cpp:
-    .text       start:0x02134fe0 end:0x02135aa0
-
-// provisional: file name and boundaries
-src/ov019/code_02135aa0_ov019.cpp:
-    .text       start:0x02135aa0 end:0x02137010
-
-// provisional: file name and boundaries
-src/ov019/code_02137010_ov019.cpp:
-    .text       start:0x02137010 end:0x0213703c
+    .text       start:0x0212f900 end:0x0213703c
     .init       start:0x021371e4 end:0x021372bc
+    .rodata     start:0x0213703c end:0x021371e4
+    .ctor       start:0x021372bc end:0x021372c0
+    .data       start:0x02137440 end:0x02137578
+    .bss        start:0x02137580 end:0x021375c0

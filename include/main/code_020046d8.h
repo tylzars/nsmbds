@@ -32,9 +32,9 @@
 struct Unk02064dd8;
 
 extern u8 data_0208589c;
-extern u8 data_020858ac[];
+extern Unk02064dd8 data_020858ac;
 extern void *data_020858a8;
-extern s32 data_020858a4;
+extern Unk02044cc8 *data_020858a4;
 extern u16 data_020850e8;
 extern s32 data_0208b668;
 extern u32 data_02085a78;
@@ -45,9 +45,9 @@ extern u8 data_02085978;
 extern u8 data_0208596c;
 extern u8 data_02039810;
 extern u8 data_02094384[];
-extern u32 data_02026248[];
-extern u8 data_02039808[];
-extern u8 data_0203997c[];
+extern const u32 data_02026248[4];
+extern u8 data_02039808[8];
+extern void *data_0203997c[385];
 extern s32 (*data_0203981c)(void);
 extern s32 (*data_02039820)(void);
 extern s32 (*data_02039824)(void);

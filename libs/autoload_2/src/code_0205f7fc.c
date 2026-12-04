@@ -36,9 +36,8 @@ extern void func_0205f768(void *a, s32 b, void *c, u32 d);
 extern void func_0205df54(s32 a, s32 b);
 extern void func_0205df3c(s32 a, s32 b);
 extern s32 func_0205dea8(s32 a, void *b, s32 c);
-struct Unk0205df74;
-extern void func_0205e108(struct Unk0205df74 *a);
-extern void func_0205e08c(struct Unk0205df74 *a);
+extern void func_0205e108(NNSSndStrm *a);
+extern void func_0205e08c(NNSSndStrm *a);
 typedef struct Unk0205d4b0 Unk0205d4b0;
 typedef struct Unk0205d4b0H Unk0205d4b0H;
 extern Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
@@ -55,10 +54,10 @@ void func_02060474(Unk0205f7fcP *a) {
     if (data_02093784 != 0) {
         func_02065b9c((Unk02065a28 *)(data_02093784 + 0x4c8));
     }
-    if (a->mUnk_110_1) {
-        func_0205e08c((struct Unk0205df74 *) a);
+    if (a->mUnk_000.mPlayFlag) {
+        func_0205e08c(&a->mUnk_000.mStream);
     }
-    if (a->mUnk_110_0) {
+    if (a->mUnk_000.mActiveFlag) {
         a->mUnk_16c(a);
     }
     func_02060410(a);
@@ -69,7 +68,7 @@ void func_02060474(Unk0205f7fcP *a) {
 }
 
 void func_02060410(Unk0205f7fcP *a) {
-    if (!a->mUnk_110_0) {
+    if (!a->mUnk_000.mActiveFlag) {
         return;
     }
     func_020603d4(a);
@@ -78,16 +77,16 @@ void func_02060410(Unk0205f7fcP *a) {
     if (data_02093784 != 0) {
         func_02060364(data_02093784 + 0x4e0, (s32) a);
     }
-    FreePlayer((NNSSndStrmPlayer *)a);
+    FreePlayer(&a->mUnk_000);
 }
 
 void func_020603d4(Unk0205f7fcP *a) {
-    if (a->mUnk_120 == 0) {
+    if (a->mUnk_000.mAllocChannelCount == 0) {
         return;
     }
-    a->mUnk_120--;
-    if (a->mUnk_120 == 0) {
-        func_0205e108((struct Unk0205df74 *) a);
+    a->mUnk_000.mAllocChannelCount--;
+    if (a->mUnk_000.mAllocChannelCount == 0) {
+        func_0205e108(&a->mUnk_000.mStream);
     }
 }
 

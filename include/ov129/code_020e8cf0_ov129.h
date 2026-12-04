@@ -14,10 +14,10 @@
 #include "main/code_02023f80.h"
 #include "main/unk_types.h"
 
-extern s32 data_ov129_02115804[];
-extern s32 data_ov129_021157f4[];
-extern s32 data_ov129_021157e4[];
-extern s32 data_ov129_021157d4[];
-extern u16 data_ov129_021157c4[];
+extern const s32 data_ov129_02115804[];
+extern const s32 data_ov129_021157f4[];
+extern const s32 data_ov129_021157e4[];
+extern const s32 data_ov129_021157d4[];
+extern const u16 data_ov129_021157c4[];
 extern u8 *data_ov129_0211a250[];
 extern Unk020e7260Fn data_ov129_02121fac[];

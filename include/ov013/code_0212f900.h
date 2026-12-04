@@ -16,7 +16,6 @@
 #include "code_02059220.h"
 
 struct Unk0202004c;
-struct Unk0205a094;
 struct Unk02021bf0;
 class UnkStruct_020a4820;
 class UnkStruct_021388a8;
@@ -301,6 +300,7 @@ public:
     void func_ov013_02137ed0(UnkStruct_020205ec *b);
     void func_ov013_0213804c(UnkStruct_020205ec *b);
     void func_ov013_02138154(UnkStruct_020205ec *b);
+    BOOL func_ov013_02138388(UnkStruct_020a4820 *b, s32 c);
     /* a60 */ s8 mUnk_a60;
     /* a61 */ u8 pad_a61[1];
     /* a62 */ s16 mUnk_a62;
@@ -364,26 +364,4 @@ void func_0202002c(s32 a);
 Unk02021bf0 *func_02022a04(u32 a);
 u32 func_0200e6f4(void);
 
-
-extern u16 data_ov013_0213b35c[3];
-extern u16 data_ov013_0213b364[3];
-extern u16 data_ov013_0213b36c[3];
-extern u16 data_ov013_0213b374[3];
-extern u16 data_ov013_0213b37c[3];
-extern u16 data_ov013_0213b384[3];
-extern u16 data_ov013_0213b38c[3];
-extern u16 data_ov013_0213b394[3];
-extern u16 data_ov013_0213b39c[3];
-extern u16 data_ov013_0213b3a4[3];
-extern u16 data_ov013_0213b3ac[3];
-extern u16 data_ov013_0213b3b4[3];
-extern u16 data_ov013_0213b3bc[3];
-extern u16 data_ov013_0213b3c4[3];
-extern u16 data_ov013_0213b3cc[3];
-extern u16 data_ov013_0213b3d4[3];
-extern u16 data_ov013_0213b3dc[3];
-extern u16 data_ov013_0213b3e4[3];
-extern u16 data_ov013_0213b3ec[3];
-extern Unk0213b54c data_ov013_0213b54c;
-extern Unk0213b54c data_ov013_0213b55c;
 extern Unk0212f900A data_ov013_0213b760;

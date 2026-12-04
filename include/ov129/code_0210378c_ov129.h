@@ -177,17 +177,17 @@ extern Unk02105e3cFn data_ov129_02122480[];
 extern Unk02105e3cFn data_ov129_02122498[];
 extern Unk02105e3cFn data_ov129_021224b0[];
 extern Unk02105e3cFn data_ov129_021224d0[];
-extern u8 data_ov129_02115fb0[];
-extern u8 data_ov129_02115fb4[];
-extern s32 data_ov129_02115fb8[];
+extern const u8 data_ov129_02115fb0[];
+extern const u8 data_ov129_02115fb4[];
+extern const s32 data_ov129_02115fb8[];
 
 UnkStruct_02105e3c *func_ov129_02108780();
 void func_ov130_02123230(s32 a, s32 b, s32 c);
 
 extern UnkStruct_02124a5cD data_ov129_0212246c;
 extern void *data_ov129_0211e5a0[];
-extern u16 data_ov129_02115fc0[][4];
-extern Unk02125a7cD data_ov129_0211e678;
+extern const u16 data_ov129_02115fc0[][4];
+extern Unk02125a7cD data_ov129_0211e678[];
 extern void *data_ov129_02120714[];
 extern void *data_ov129_0211ea38[];
 extern void *data_ov129_0211d6ac[];

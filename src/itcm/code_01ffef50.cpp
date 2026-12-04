@@ -7,7 +7,7 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020adc74.h"
 
-u32 UnkStruct_020a6c28::func_01fff86c(const Unk020abcfcB *b, u32 c) {
+u32 UnkStruct_020a6c28::func_01fff86c(const Unk0216c014 *b, u32 c) {
     u32 d;
     Unk01ffeff4D e;
 
@@ -22,7 +22,7 @@ u32 UnkStruct_020a6c28::func_01fff86c(const Unk020abcfcB *b, u32 c) {
     return d;
 }
 
-u32 UnkStruct_020a6c28::func_01fff700(const Unk020abcfcB *b, u32 c) {
+u32 UnkStruct_020a6c28::func_01fff700(const Unk0216c014 *b, u32 c) {
     u32 h;
     s32 d;
     s32 e;
@@ -39,7 +39,7 @@ u32 UnkStruct_020a6c28::func_01fff700(const Unk020abcfcB *b, u32 c) {
         e = f;
     }
     g = d;
-    f = b->mUnk_0c;
+    f = b->mUnk_0c[0];
     if (d < e) {
         do {
             h |= func_01fff290(g, f, c);
@@ -49,7 +49,7 @@ u32 UnkStruct_020a6c28::func_01fff700(const Unk020abcfcB *b, u32 c) {
     h |= func_01fff290(e, f, c);
     data_ov000_020cab10 = 0xffff;
     data_ov000_020cab0c = 0xffff;
-    f = b->mUnk_0c;
+    f = b->mUnk_0c[0];
     if (h & 0x80000000) {
         d -= 0x1000;
         e += 0x1000;
@@ -115,7 +115,7 @@ u32 UnkStruct_020a6c28::func_01fff290(s32 b, s32 c, u32 d) {
     UnkStruct_02039208 u(m + 0x8000, n - 0x8000, 0);
     if (j >= 0x28 && j < 0x2b) {
         if (d & 0x200000) {
-            func_ov000_020ae638(data_ov000_020cad40, j, h, i);
+            data_ov000_020cad40->func_ov000_020ae638(j, h, i);
         }
     } else if (j & 0x20000) {
         if (d & 0x100000) {

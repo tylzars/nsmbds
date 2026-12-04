@@ -5,8 +5,25 @@
 #include "main/code_0202509c.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02055adc.h"
+#include "ov129/data_ov129.h"
 
-
+#include "ov129/code_020fb814_ov129.h"
+s32 data_ov129_0211abf4[2] = {0x1e, 0x2f};
+s32 data_ov129_0211ac84[2] = {0x1fc00fc, -0xdf67};
+s32 data_ov129_0211ad48[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
+s32 data_ov129_0211ad58[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
+Unk02118e0c data_ov129_0211ad68 = {(void *) func_ov129_020fc6d8, 0x1770177, 2, 5, data_ov129_0211abf4};
+s32 data_ov129_0211adac[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
+void *data_ov129_0211af1c[8] = {data_ov129_0211b01c, data_ov129_0211af3c, data_ov129_0211af64, data_ov129_0211ad48,
+                                data_ov129_0211af8c, data_ov129_0211adac, data_ov129_0211ad58, data_ov129_0211ac84};
+s32 data_ov129_0211af3c[10] = {0x41ed00ee, 0x20ba,     0x1f00003, 0x2079,     0x90001,
+                               0x2099,     0x41f800f8, 0x207a,    0x700500ee, -0xdf46};
+s32 data_ov129_0211af64[10] = {0x900ef, 0x20b9,  0x1ed00fc, 0x20b9,     0x1f400f1,
+                               0x2079,  0x800ff, 0x20b9,    0x41f800f8, -0xdf46};
+s32 data_ov129_0211af8c[10] = {0x41f100f2, 0x20ba,    0x41f500f3, 0x2019,  0x580f3,
+                               0x201b,     0x1f54003, 0x2059,     0x50003, -0xdfa5};
+s32 data_ov129_0211b01c[16] = {0x500f5, 0x2079, 0x41f400f4, 0x2019, 0x480f4,    0x201b, 0x1f44004,  0x2059,
+                               0x40004, 0x205b, 0x41ed00ef, 0x207a, 0x41ee0003, 0x20ba, 0x40020001, -0xdf46};
 
 static inline void func_ov129_020f9c68_inline(UnkStruct_020bba38 *a, UnkStruct_020391e8 *b, s16 c) {
     UnkStruct_020391e8 v1 = *b;
@@ -63,7 +80,7 @@ void UnkStruct_020f994c::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     } else {
-        func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
+        func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
     }
 }
 
@@ -123,7 +140,7 @@ void UnkStruct_020f9914::func_v1() {
         ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
         mUnk_14 = 0;
     } else {
-        func_02043f10((UnkStruct_020391e8 *) &mUnk_04, (UnkStruct_020391e8 *) &mUnk_24, 2048, 4096);
+        func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);
     }
 }
 

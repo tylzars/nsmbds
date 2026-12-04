@@ -23,12 +23,12 @@ struct Unk02056940;
 
 struct Unk0203a6c0 {
     /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ Unk02044cc8 *mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 0c */ const char *mUnk_0c;
+    /* 10 */ const char *mUnk_10;
+    /* 14 */ void *mUnk_14;
 };
 
 struct Unk02085d0c {
@@ -39,11 +39,10 @@ struct Unk02085d0c {
 };
 
 extern Unk0203a6c0 data_0203a6c0[];
+extern u8 data_02026ce0[];
+extern u8 data_0203267c[];
 extern s8 data_0203a2cc;
-extern u8 data_0203ab40[];
-extern u8 data_0203ab48[];
-extern u8 data_0203ab54[];
-extern u32 data_0208b730;
+
 extern FSArchive *data_02085d08;
 extern s16 data_02085d04;
 extern u16 data_02085d00;
@@ -51,8 +50,6 @@ extern s32 data_02085a84;
 extern Unk02085d0c data_02085d0c[];
 
 extern "C" {
-struct Unk02044ba0;
-struct Unk02044cc8;
 void func_02065c50(void);
 void func_02065c7c(void);
 void func_020671c4(void *a, void *b);
@@ -78,16 +75,16 @@ FSFileID func_02008e2c(u32 a);
 BOOL func_02008e54(FSFile *a, u32 b);
 void *func_02008f50(u32 a);
 void func_02008ff4(void);
-BOOL func_0200902c(s32 *a, s32 *b, s32 c, s32 d);
+BOOL func_0200902c(s32 *a, s32 *b, s32 c, Unk02044cc8 *d);
 void func_02009084(void);
-void func_020090d0(s32 *a);
+void func_020090d0(const s32 *a);
 void func_020090f8(u32 a);
-BOOL func_02009134(s32 *a, s32 b, s32 c);
-BOOL func_0200917c(u32 a, s32 b);
-BOOL func_02009190(u32 a, s32 b);
-BOOL func_020091a4(u32 a, s32 b, s32 c);
-void func_02009288(void *a, s32 b);
-void *func_020092b0(u32 a, u32 b, s32 c, s32 d);
+BOOL func_02009134(const s32 *a, s32 b, Unk02044cc8 *c);
+BOOL func_0200917c(u32 a, Unk02044cc8 *b);
+BOOL func_02009190(u32 a, Unk02044cc8 *b);
+BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c);
+void func_02009288(void *a, Unk02044cc8 *b);
+void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d);
 u16 func_0200936c(u32 a);
 u32 func_02009394(u32 a);
 void func_020093f8(s32 a, s32 b);

@@ -51,6 +51,10 @@ void NNS_G3dGlbMaterialColorSpecEmi(u32 specular, u32 emission, u32 shininess);
 void NNS_G3dGlbMaterialColorDiffAmb(u32 diffuse, u32 ambient, u32 vtxColor);
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb);
 
+extern NNSG3dGlb data_027e00c8;
+extern MtxFx43 data_027e0114;
+extern MtxFx33 data_027e0184;
+
 #ifdef __cplusplus
 }
 #endif

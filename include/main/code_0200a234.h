@@ -7,7 +7,6 @@
 #include "autoload_2/code_02045760.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
-struct Unk02044cc8;
 
 struct Unk02087650 {
     /* 00 */ u16 mUnk_00;
@@ -92,7 +91,6 @@ extern s32 data_ov000_020cae1c[];
 extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {
-struct Unk02044cc8;
 u32 func_0200e854(u32 a);
 void *func_0200a308(void *a);
 void DC_StoreRange(const void *address, u32 size);
@@ -106,14 +104,16 @@ public:
     void *func_0200a234(u32 a, u32 b);
 
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ s16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 mUnk_0a;
     /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
+    /* 10 */ Unk02044cc8 *mUnk_10;
     /* 14 */ void *mUnk_14;
 };
 
+extern UnkStruct_0203ab60 data_02085e30[128];
+extern UnkStruct_0203ab60 data_02086a30[128];
 
 class Unk02039208A : public Vec3 {
 public:
@@ -147,6 +147,19 @@ public:
     void func_ov109_02189a38();
     void func_ov129_0210a138(UnkStruct_02039208 *b, s32 c);
     void func_ov129_0210c200();
+    s32 func_02044120(UnkStruct_02039208 *b, s32 c, s32 d, s32 e);
+    void func_02045760(s32 b);
+    void func_02045808(s32 b);
+    BOOL func_020458b0();
+    UnkStruct_02039208 func_02045908();
+    UnkStruct_02039208 func_02045958(Vec3 *b, Vec3 *c);
+    UnkStruct_02039208 func_020459ac(Vec3 *b);
+    s32 func_020459fc(Vec3 *b);
+    BOOL func_02045a40(Vec3 *b);
+    BOOL func_02045a80(Vec3 *b);
+    void func_02045abc(s32 b);
+    UnkStruct_02039208 func_02045b24(s32 b);
+    UnkStruct_0201325c *func_ov028_0213bf90();
     UnkStruct_02039208(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
@@ -214,6 +227,6 @@ BOOL func_0200a814(void);
 void func_0200a9d0(void);
 s32 func_0200aca0(s32 a);
 s32 func_0200acc4(s32 a);
-BOOL func_0200ace4(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
-BOOL func_0200adf8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
-BOOL func_0200ae9c(Unk0200ace4 *a, Unk0200ace4 *b, s8 c);
+BOOL func_0200ace4(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c);
+BOOL func_0200adf8(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c);
+BOOL func_0200ae9c(const Unk0200ace4 *a, const Unk0200ace4 *b, s8 c);

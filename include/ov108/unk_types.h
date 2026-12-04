@@ -17,7 +17,7 @@ class UnkStruct_ov108_021899e0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov108_021899e0() {
     }
-    virtual ~UnkStruct_ov108_021899e0();
+    virtual ~UnkStruct_ov108_021899e0() {}
     virtual s32 func_v0();
     virtual s32 func_v15();
     virtual BOOL func_v20();
@@ -53,16 +53,10 @@ public:
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ s32 mUnk_4c8;
     /* 4cc */ Unk021899e0Fn *mUnk_4cc;
-    /* 4d0 */ s32 mUnk_4d0;
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ s32 mUnk_4d8;
+    /* 4d0 */ Unk0216c014 mUnk_4d0;
     /* 4dc */ s32 mUnk_4dc;
-    /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ s32 mUnk_4e4;
-    /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ s32 mUnk_4ec;
-    /* 4f0 */ s32 mUnk_4f0;
-    /* 4f4 */ s32 mUnk_4f4;
+    /* 4e0 */ Unk0216c014 mUnk_4e0;
+    /* 4ec */ Unk0216c014 mUnk_4ec;
     /* 4f8 */ s32 mUnk_4f8;
     /* 4fc */ s32 mUnk_4fc;
     /* 500 */ s32 mUnk_500;

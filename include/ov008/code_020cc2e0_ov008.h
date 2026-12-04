@@ -36,10 +36,9 @@ extern void (UnkStruct_020e58f0::*data_ov008_020ee344[])();
 extern void (UnkStruct_020e58f0::*data_ov008_020ee34c[])();
 extern void (UnkStruct_020e59dc::*data_ov008_020ee354[])();
 extern void (UnkStruct_020e59dc::*data_ov008_020ee364[])();
-extern u32 data_ov008_020e59b4[];
+extern u32 data_ov008_020e59b4[8];
 extern u32 data_ov008_020ee340;
 extern MtxFx44 data_027e00d0;
-extern MtxFx43 data_027e0114;
 extern u16 data_ov000_020caa40[];
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);

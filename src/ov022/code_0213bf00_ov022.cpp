@@ -39,7 +39,7 @@ void UnkStruct_0213c55c::func_ov022_0213c388() {
 }
 
 void UnkStruct_0213c55c::func_ov022_0213c2ec() {
-    if (func_ov000_020a0bf8((s32) this, 0x53) >= 8) {
+    if (func_ov000_020a0bf8(this, 0x53) >= 8) {
         return;
     }
     u32 a = mUnk_2bd << 4;
@@ -50,7 +50,7 @@ void UnkStruct_0213c55c::func_ov022_0213c2ec() {
 }
 
 void UnkStruct_0213c55c::func_ov022_0213c248() {
-    if (func_ov000_020a0bf8((s32) this, 0x23) >= 8) {
+    if (func_ov000_020a0bf8(this, 0x23) >= 8) {
         return;
     }
     u32 a = mUnk_2bd | 0x40000000;

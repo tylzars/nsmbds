@@ -37,7 +37,7 @@ typedef struct Unk020d23b4 {
 
 typedef struct Unk020d23b4B {
     /* 00 */ u8 pad_00[0x58];
-    /* 58 */ Unk0205a094 *mUnk_58;
+    /* 58 */ NNSG3dResMdl *mUnk_58;
 } Unk020d23b4B;
 
 typedef struct Unk020d2264C {
@@ -58,7 +58,7 @@ public:
     BOOL func_ov008_020ddc28(u8 a, s32 b, s32 c);
 
     /* 004 */ UnkStruct_0212db78 mUnk_004;
-    /* 3c8 */ s8 *mUnk_3c8;
+    /* 3c8 */ const s8 *mUnk_3c8;
     /* 3cc */ s32 mUnk_3cc;
     /* 3d0 */ s32 mUnk_3d0;
     /* 3d4 */ u8 mUnk_3d4;

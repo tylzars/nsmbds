@@ -242,14 +242,14 @@ public:
 extern void *data_ov127_020b45e0[];
 extern void *data_ov129_02120bcc;
 extern void *data_ov129_02120bf0[];
-extern u8 data_ov129_021161ac[];
-extern u16 data_ov129_021161bc[];
-extern s32 data_ov129_021161f4[];
+extern const u8 data_ov129_021161ac[];
+extern const u16 data_ov129_021161bc[];
+extern const s32 data_ov129_021161f4[];
 extern Unk02110428Fn data_ov129_02122628[];
 extern Unk02110428FnB data_ov129_02122640[];
 extern Unk02110428Fn data_ov129_02122690[];
-extern s32 data_ov129_021161cc[];
-extern s32 data_ov129_021161e0[];
-extern s32 data_ov129_0211623c[];
+extern const s32 data_ov129_021161cc[];
+extern const s32 data_ov129_021161e0[];
+extern const s32 data_ov129_0211623c[];
 
 UnkStruct_0210d5cc *func_ov129_02110304();

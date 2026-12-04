@@ -1,5 +1,9 @@
 #include "ov129/code_020cc774_ov129.h"
 #include "ov129/code_020c970c_ov129.h"
+#include "ov129/data_ov129.h"
+
+Unk02118e0c data_ov129_02118fd0 = {(void *) func_ov129_020ccc6c, 0x1760176, 2, 6, data_ov129_02118fbc};
+s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 
 s32 UnkStruct_020c970c::func_v0() {
     func_ov129_020b98cc();
@@ -8,7 +12,7 @@ s32 UnkStruct_020c970c::func_v0() {
     void *v2 = func_020087f0(0xcd05);
     void *v3 = func_020087f0(0xcd04);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
-    func_02067258((const u8 *) v1, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(v1, (u16 *) G2S_GetBG2CharPtr());
     GXS_LoadBGPltt(v2, 0x1c0, 0x40);
     func_020636f4(v3, 0, 0x800);
     func_020087c0(v1);
@@ -26,9 +30,9 @@ s32 UnkStruct_020c970c::func_v0() {
     void *v5 = func_020087f0(0xe100);
     void *v6 = func_020087f0(0xe101);
     void *v7 = func_020087f0(0xe100);
-    func_02067258((const u8 *) v4, (u16 *) 0x6400000);
+    func_02067258(v4, (u16 *) 0x6400000);
     GX_LoadOBJPltt(v5, 0, 0x100);
-    func_02067258((const u8 *) v6, (u16 *) 0x6600000);
+    func_02067258(v6, (u16 *) 0x6600000);
     GXS_LoadOBJPltt(v7, 0, 0x100);
     func_020087c0(v4);
     func_020087c0(v5);

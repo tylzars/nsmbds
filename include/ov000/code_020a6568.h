@@ -18,9 +18,8 @@ public:
     /* 0x0d */ s8 mUnk_0d;
 };
 
-void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
+class UnkStruct_020b2408;
 BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 s32 func_020200d4(s32 a, s32 b);
 
-extern s32 data_ov000_020cad40;
-extern u16 data_ov000_020c7068[];
+extern UnkStruct_020b2408 *data_ov000_020cad40;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02060510.h"
 #include "code_02097ed8.h"
 #include "code_02074b6c.h"
 
@@ -68,16 +69,6 @@ typedef struct Unk02076170B {
     /* 258 */ u32 mUnk_258[1];
 } Unk02076170B;
 
-typedef struct Unk02076718F {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ s8 *mUnk_08;
-    /* 0c */ u8 mUnk_0c[24];
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ u8 mUnk_28[4];
-    /* 2c */ u32 mUnk_2c;
-    /* 30 */ u8 mUnk_30[24];
-} Unk02076718F;
-
 typedef struct Unk02076b84H {
     /* 00 */ u8 mUnk_00[44];
     /* 2c */ u32 mUnk_2c;
@@ -129,8 +120,8 @@ void func_02076170(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d);
 void func_02076328(Unk02074b6cE *a, Unk02076170B *b);
 s32 func_020763ac(u8 *a, Unk02076170B *b);
 void func_02076684(Unk02076684R *a, u32 b, u32 c, s32 d);
-s32 func_02076718(Unk02076718F *a, Unk02076170B *b, u32 c);
-u32 func_02076b84(Unk02076718F *a);
+s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c);
+u32 func_02076b84(FSFile *a);
 u16 func_02076c08(const u16 *a, s32 b);
 s32 func_02076c50(s32 a, u16 b, void *c);
 Unk02097edcE *func_02076c8c(s32 a);

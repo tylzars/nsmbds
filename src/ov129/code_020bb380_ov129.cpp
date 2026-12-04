@@ -1,4 +1,5 @@
 #include "ov129/code_020bb380_ov129.h"
+#include "ov129/data_ov129.h"
 
 void UnkStruct_020ba4b8::func_ov129_020bb380() {
     func_ov129_020bb4ec(64);
@@ -8,7 +9,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb380() {
 void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     UnkStruct_020b9698 *a = data_ov129_021214c0;
     if (func_ov129_020bb58c() != 0) {
-        ((Unk0208b614V *) data_0208b614)->func_v3(30, 0);
+        data_0208b614->func_v3(30, 0);
         func_ov127_020996ac(47);
         a->func_ov127_02098c8c(mUnk_20);
         mUnk_24 = 0;
@@ -26,7 +27,7 @@ void UnkStruct_020ba4b8::func_ov129_020bb3ac() {
     if (func_ov129_020bb568() == 0) {
         return;
     }
-    ((Unk0208b614V *) data_0208b614)->func_v3(30, 0);
+    data_0208b614->func_v3(30, 0);
     func_ov127_020996ac(47);
     a->func_ov127_02098c8c(mUnk_20);
     mUnk_24 = 0;

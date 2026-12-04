@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+class UnkStruct_020b2408;
 #include "registers.h"
 #include "code_01ff8378.h"
 #include "code_01ff83fc.h"
@@ -18,22 +20,8 @@
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020af0cc.h"
 
-class Unk020c356cA;
-typedef void (Unk020c356cA::*Unk020c356cFn)();
-
-struct Unk020adc74A {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unk020adc74B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[2];
-};
+class UnkStruct_020b2408;
+typedef void (UnkStruct_020b2408::*Unk020c356cFn)();
 
 struct Unk020adc74C {
     /* 00 */ u16 mUnk_00;
@@ -54,7 +42,7 @@ struct Unk020adc74D {
 extern u8 *data_ov000_020c7258;
 extern u32 data_ov000_020c76f4[];
 extern u8 data_ov000_020cacc0[2];
-extern s32 data_ov000_020cad5c[2];
+extern u8 *data_ov000_020cad5c[2];
 extern u16 *data_ov000_020cafe0[];
 extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020cad24[2];
@@ -69,19 +57,7 @@ extern s32 *data_ov000_020cad1c;
 extern s32 *data_ov000_020cad20;
 extern Unk020c356cFn data_ov000_020cae80[3];
 
-void func_ov000_020adff0(s32 a);
-void func_ov000_020ae384(s32 a);
-s32 func_ov000_020ae4e0(s32 a, s32 b, s32 c, s32 d);
-s32 func_ov000_020ae50c(s32 a, s32 b, s32 c);
-void func_ov000_020ae638(s32 a, u32 b, u16 c, u16 d);
-void func_ov000_020ae7c0(s32 a);
-void func_ov000_020aeef4(void);
 
 void func_0200738c(void);
-void func_ov000_020b0ea4(Unk020bbbdcA *a, s32 b);
-void func_ov000_020b1510(Unk020bbbdcA *a, s32 b);
-void func_ov000_020b1d6c(Unk020bbbdcA *a, s32 b, u16 c);
-void func_ov000_020b1e4c(Unk020bbbdcA *a, s32 b, u16 c);
-void func_ov000_020af30c(s32 a, u16 b, u16 c, u16 d, s32 e);
 void func_ov000_020a04c0(void *a, void *b, s32 c);
 void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e);

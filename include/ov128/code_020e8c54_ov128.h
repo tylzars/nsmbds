@@ -17,13 +17,13 @@
 class UnkStruct_020e90c0;
 typedef void (UnkStruct_020e90c0::*Unk020e90c0Fn)(s32);
 
-extern u8 data_ov128_020fbaec[];
-extern u16 data_ov128_020fbaf0[];
-extern u8 data_ov128_020fbaf4[];
-extern u8 data_ov128_020fbafc[];
-extern u16 data_ov128_020fbb04[];
-extern void *data_ov128_02101590[];
-extern void *data_ov128_0210245c[];
+extern const u8 data_ov128_020fbaec[];
+extern const u16 data_ov128_020fbaf0[];
+extern const u8 data_ov128_020fbaf4[];
+extern const u8 data_ov128_020fbafc[];
+extern const u16 data_ov128_020fbb04[];
+extern Unk0200bed4A *data_ov128_02101590[];
+extern Unk0200bed4A *data_ov128_0210245c[];
 extern Unk020e90c0Fn data_ov128_02106438[];
 extern Unk020e90c0Fn data_ov128_021064a0[];
 extern void *data_ov127_020b45e0[];
@@ -120,7 +120,7 @@ struct Unk020e90c0F {
 
 class UnkStruct_020e90c0 : public UnkStruct_020bb3b4 {
 public:
-    virtual ~UnkStruct_020e90c0();
+    virtual ~UnkStruct_020e90c0() {}
     virtual s32 func_v0();
     void func_ov128_020e9108();
     void func_ov128_020e916c();

@@ -32,7 +32,7 @@ public:
     }
     UnkStruct_0213473c() {
     }
-    virtual ~UnkStruct_0213473c();
+    virtual ~UnkStruct_0213473c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();

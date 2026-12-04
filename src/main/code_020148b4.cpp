@@ -24,7 +24,7 @@ void UnkStruct_020148b4::func_02015474() {
     for (; p < v1; p++) {
         if (p->mUnk_14 != 0) {
             DC_FlushRange(p->mUnk_0c, p->mUnk_10);
-            MIi_CpuCopyFast((const u32 *) p->mUnk_0c, (u32 *) (void *) p->mUnk_14, p->mUnk_10);
+            MIi_CpuCopyFast(p->mUnk_0c, (void *) p->mUnk_14, p->mUnk_10);
             p->func_02015fe8();
         }
     }
@@ -38,11 +38,11 @@ void UnkStruct_020148b4::func_02015438() {
 }
 
 void UnkStruct_020148b4::func_020153ec() {
-    Unk02014ec8A *p = mUnk_15d8->mUnk_154;
+    const Unk02014ec8A *p = mUnk_15d8->mUnk_154;
     if (p == 0) {
         return;
     }
-    Unk02014ec8A *v1 = p + mUnk_15d8->mUnk_158;
+    const Unk02014ec8A *v1 = p + mUnk_15d8->mUnk_158;
     for (; p < v1; p++) {
         func_02014ec8(p);
     }
@@ -181,7 +181,7 @@ void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
     }
 }
 
-void UnkStruct_020148b4::func_02014ec8(Unk02014ec8A *a) {
+void UnkStruct_020148b4::func_02014ec8(const Unk02014ec8A *a) {
     u32 w;
     u32 h;
     u32 v1 = mUnk_15d8->mUnk_18;
@@ -358,7 +358,7 @@ void func_02014a30(void) {
     data_02089524.mUnk_70.func_02015474();
 }
 
-void func_020148b4(Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
+void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f) {
     s32 i;
     Unk020148b4B *p = c;
     for (i = 0; i < b; i++) {

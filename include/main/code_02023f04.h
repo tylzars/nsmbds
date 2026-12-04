@@ -4,7 +4,7 @@
 #include "main/code_02005eb0.h"
 #include "main/code_02010094.h"
 
-extern u8 data_0208b5e8[];
+extern u32 data_0208b5e8[];
 
 extern "C" {
 void func_02044308(void *a, u32 b);

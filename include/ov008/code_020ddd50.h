@@ -84,11 +84,13 @@ extern s32 data_ov008_020efe64[];
 extern u16 data_ov008_020f0064[4][0x80];
 extern s32 data_ov008_020f0464[4][0x80];
 extern s32 data_ov008_020f0c64[4][0x80];
-extern s32 data_ov008_020e4114[];
-extern s32 data_ov008_020e40bc[];
-extern s32 data_ov008_020e40a0[];
-extern u32 data_ov008_020e9b78[];
-extern u32 data_ov008_020e9b80[];
+extern const s32 data_ov008_020e4114[26];
+extern const s32 data_ov008_020e40bc[22];
+extern const s32 data_ov008_020e40a0[7];
+extern u32 data_ov008_020e9b78[2];
+extern u32 data_ov008_020e9b80[2];
+extern Unk0204c9a4V data_ov008_020e9b88;
+extern Unk0204c9a4V data_ov008_020e9bf0;
 
 UnkStruct_020e9b98 *func_ov008_020de0d8(void);
 UnkStruct_020e9c00 *func_ov008_020de6a8(void);

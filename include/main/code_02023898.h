@@ -6,9 +6,9 @@
 class UnkStruct_02023e00 {
 public:
     virtual s32 func_v0();
-    virtual void func_v1();
+    virtual s32 func_v1();
     virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 func_v3();
 };
 
 extern UnkStruct_02023e00 *data_0208b5e4;

@@ -4,6 +4,14 @@
     .bss        start:0x02085880 end:0x02085880 kind:bss align:32
 
 // provisional: file name and boundaries
+src/autoload_2/data_02080304.cpp:
+    .data       start:0x02080304 end:0x02084304
+
+// provisional: file name and boundaries
+src/autoload_2/data_02084304.cpp:
+    .data       start:0x02084304 end:0x02084408
+
+// provisional: file name and boundaries
 src/autoload_2/code_02043380.cpp:
     .text       start:0x02043380 end:0x02043fe0
     .data       start:0x020848e4 end:0x020850e8

@@ -12,8 +12,6 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
 
-UnkStruct_021799c0::~UnkStruct_021799c0() {}
-
 s32 UnkStruct_021799c0::func_v3() {
     func_ov078_0217a8d4();
     return TRUE;
@@ -321,7 +319,7 @@ BOOL UnkStruct_021799c0::func_ov078_0217a430() {
         }
         func_ov000_020a0a70();
         if (mUnk_5bc != 0) {
-            if (func_ov000_020993ec((s16 *) data_ov078_0217b1fc, (s16 *) data_ov078_0217b1f8) != 0) {
+            if (func_ov000_020993ec(data_ov078_0217b1fc, data_ov078_0217b1f8) != 0) {
                 mUnk_5bc = 0;
             }
             s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, mUnk_594);

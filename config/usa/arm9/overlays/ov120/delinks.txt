@@ -9,3 +9,5 @@
 src/ov120/code_0218c7c0_ov120.cpp:
     .text       start:0x0218c7c0 end:0x0218db50
     .init       start:0x0218dde8 end:0x0218de38
+    .rodata     start:0x0218db50 end:0x0218dde8
+    .ctor       start:0x0218de38 end:0x0218de3c

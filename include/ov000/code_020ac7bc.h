@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+class UnkStruct_020b2408;
 #include "main/code_020018ec.h"
 #include "main/code_0200da60.h"
 #include "main/unk_types.h"
@@ -16,8 +18,8 @@
 class UnkStruct_020391e8;
 
 void func_ov010_020f4714(void *a);
-s32 func_ov000_020ad01c(s32 a, s32 b);
-BOOL func_ov000_020ace0c(s32 a);
+class UnkStruct_020b2408;
+s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 void func_ov000_020acce4(s32 a);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 

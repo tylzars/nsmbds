@@ -107,20 +107,20 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
 }
 
 void func_0200429c(Unk02003bf8D *v1, s32 v2) {
-    Unk02003bf8A *e = data_0208588c[0]->mEntries;
+    Unk02003bf8B *e = data_0208588c[0]->mEntries;
     v1->x = e[v2].mX;
     v1->y = e[v2].mY;
 }
 
 void func_0200421c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8A *p = data_0208588c[0]->mEntries;
+    Unk02003bf8B *p = data_0208588c[0]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
     func_0200d87c((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
 }
 
 void func_0200419c(s32 v1, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 v2, s32 v3) {
-    Unk02003bf8A *p = data_0208588c[1]->mEntries;
+    Unk02003bf8B *p = data_0208588c[1]->mEntries;
     s32 x = p[v1].mX;
     s32 y = p[v1].mY;
     func_0200c600((Unk0200bed4A *) a, x + v2, y + v3, b, c, d, (s32 *) e, f, (Unk0200c600 *) g, h);
@@ -173,8 +173,8 @@ void UnkStruct_02003bf8::func_02003f3c() {
     mUnk_70 = 0;
     func_02003d74();
     func_02008784(0xc80c, (void *) 0x6600000);
-    func_02008784(0xc800, (void *) G2S_GetBG3CharPtr());
-    func_02008784(0xc802, (void *) G2S_GetBG3ScrPtr());
+    func_02008784(0xc800, G2S_GetBG3CharPtr());
+    func_02008784(0xc802, G2S_GetBG3ScrPtr());
     s = func_0200869c(0xc801);
     t = func_0200869c(0xc803);
     GXS_LoadBGPltt(s, 0, 0x200);

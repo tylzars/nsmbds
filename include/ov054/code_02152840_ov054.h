@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/code_0204c568.h"
 #include "types.h"
 #include "registers.h"
 #include "ov054/unk_types.h"
@@ -144,16 +145,11 @@ extern void *data_ov054_0216cd24[];
 extern Unk0216cda4Fn data_ov054_0216cd80;
 extern Unk0216cda4Fn data_ov054_0216cd88;
 extern Unk020ab18cA data_ov054_0216ced4;
-extern Unk0216efe4 data_ov054_0216efe4;
-extern Unk0216efe4 data_ov054_0216f01c;
-extern Unk0216efe4 data_ov054_0216f054;
 extern u16 data_ov054_02171720[];
 extern u16 data_ov054_02171724[];
 extern Unk0216cef8Fn data_ov054_02171728;
 extern Unk0216cef8Fn data_ov054_02171730;
 extern Unk0216cef8Fn data_ov054_02171738;
-extern u16 data_ov054_0216bfb0[];
-extern u32 data_ov054_0216bfb8[];
 
 BOOL func_ov054_02153498(void);
 UnkStruct_0216cda4 *func_ov054_02153954(void);
@@ -161,4 +157,12 @@ void func_ov054_02152ec4(UnkStruct_0216ccd8 *a);
 UnkStruct_0216ccd8 *func_ov054_02152e9c(void);
 
 void func_ov054_0215e444(void);
+UnkStruct_0216cef8 *func_ov054_021543ec(void);
 void func_ov054_0215eea0(u32 a);
+
+extern const u16 data_ov054_0216bfb0[4];
+extern const u32 data_ov054_0216bfb8[3];
+
+extern Unk0204c9a4V data_ov054_0216cca0;
+extern Unk0204c9a4W data_ov054_0216cd90;
+extern Unk0204c9a4W data_ov054_0216cec8;

@@ -14,7 +14,7 @@ typedef BOOL (UnkStruct_0217babc::*Unk0217babcFn)();
 
 class UnkStruct_0217b93c : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0217b93c();
+    virtual ~UnkStruct_0217b93c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -52,7 +52,7 @@ class UnkStruct_020a4820;
 class UnkStruct_0217babc : public UnkStruct_020986e0 {
 public:
     UnkStruct_0217babc() {}
-    virtual ~UnkStruct_0217babc();
+    virtual ~UnkStruct_0217babc() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -99,9 +99,9 @@ extern const s32 data_ov082_0217b8a8[2];
 extern const s32 data_ov082_0217b8b0[2];
 extern const s32 data_ov082_0217b8b8[2];
 extern const Vec3 data_ov082_0217b8c0;
-extern const Vec3 data_ov082_0217b8cc;
-extern const Vec3 data_ov082_0217b8d8;
-extern const Vec3 data_ov082_0217b8e4;
+extern const Unk0216c014 data_ov082_0217b8cc;
+extern const Unk0216c014 data_ov082_0217b8d8;
+extern const Unk0216c014 data_ov082_0217b8e4;
 extern const Unk020a47a0 data_ov082_0217b8f0;
 extern Unk0217b93cFn data_ov082_0217b920;
 extern Unk0217babcFn data_ov082_0217ba48;

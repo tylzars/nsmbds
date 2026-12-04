@@ -5,14 +5,14 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020ee0fc_ov129.h"
 
-extern s32 data_ov129_021158c4[];
-extern s32 data_ov129_021158d8[];
-extern u8 data_ov129_021158ec[];
+extern const s32 data_ov129_021158c4[];
+extern const s32 data_ov129_021158d8[];
+extern const u8 data_ov129_021158ec[];
 extern void *data_ov129_021209d0[];
 extern void *data_ov129_02120a18[];
-extern u16 data_ov129_021158a4[];
-extern u8 data_ov129_021158a0[];
-extern u8 data_ov129_021158ac[];
+extern const u16 data_ov129_021158a4[];
+extern const u8 data_ov129_021158a0[];
+extern const u8 data_ov129_021158ac[];
 extern void *data_ov129_02120950[];
 extern void *data_ov127_020b3f60[];
 
@@ -150,8 +150,8 @@ extern Unk020f0ae8Fn data_ov129_0212224c[];
 extern Unk020f0ae8Fn data_ov129_0212226c[];
 extern void *data_ov129_02120338[];
 extern void *data_ov129_02120904;
-extern s32 data_ov129_02115900[];
-extern s32 data_ov129_021158b4[];
+extern const s32 data_ov129_02115900[];
+extern const s32 data_ov129_021158b4[];
 extern void *data_ov127_020b3160[];
 
 class UnkStruct_020f0ae8 : public UnkStruct_020b9698 {

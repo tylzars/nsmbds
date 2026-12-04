@@ -7,7 +7,7 @@
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-#define RES ((Unk0204f4e0R *) a->mUnk_40->mUnk_20->mUnk_00)
+#define RES (a->mUnk_40->mUnk_20->mUnk_00)
 
 extern void MI_Copy36B(const void *pSrc, void *pDest);
 extern void func_020535f8(s32 a, s32 b, s32 c, s32 d);

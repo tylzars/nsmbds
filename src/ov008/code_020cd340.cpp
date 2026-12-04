@@ -1,4 +1,8 @@
 #include "ov008/code_020cc2e0_ov008.h"
+#include "ov008/code_020cd6e8.h"
+#include "autoload_2/code_0204c568.h"
+
+u32 data_ov008_020e59b4[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -83,6 +87,9 @@ BOOL func_ov008_020cd478(void) {
     }
     return 1;
 }
+
+Unk0204c9a4W data_ov008_020e59a8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020cd950, 0x13d, 0x124},
+                                    func_ov008_020cd478};
 
 UnkStruct_020e59dc::~UnkStruct_020e59dc() {}
 UnkStruct_020e5940::~UnkStruct_020e5940() {}

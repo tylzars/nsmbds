@@ -8,6 +8,10 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "ov129/data_ov129.h"
+
+s32 data_ov129_02119c8c[4] = {0x16, 0x25, 0xf, 0x2f};
+Unk02118e0c data_ov129_02119c9c = {(void *) func_ov129_020e093c, 0x16c016c, 2, 0xf, data_ov129_02119c8c};
 
 void UnkStruct_020def04::func_ov129_020df994() {
     if (mUnk_2424 > 0) {
@@ -166,7 +170,7 @@ void UnkStruct_020def04::func_v19(s32 a) {
         mUnk_097c[i].mUnk_2c = v2 + (i * 65536) / mUnk_2414;
         mUnk_097c[i].mUnk_08.mUnk_04 = 0;
         mUnk_097c[i].mUnk_08.mUnk_08 = 196608;
-        func_02045c28((UnkStruct_020391e8 *) &mUnk_097c[i].mUnk_08, (s16) mUnk_097c[i].mUnk_2c);
+        mUnk_097c[i].mUnk_08.func_02045c28((s16) mUnk_097c[i].mUnk_2c);
         mUnk_097c[i].mUnk_08.mUnk_04 += 524288;
         mUnk_097c[i].mUnk_08.mUnk_08 += 393216;
         mUnk_097c[i].mUnk_00 = 1;
@@ -342,17 +346,17 @@ s32 UnkStruct_020def04::func_v0() {
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     void *a = func_020087f0(0xd603);
-    func_02067258((u8 *) a, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(a, (u16 *) G2_GetBG2CharPtr());
     func_020087c0(a);
     void *b = func_020087f0(0xd600);
-    func_02067258((u8 *) b, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(b, (u16 *) G2S_GetBG2CharPtr());
     func_020087c0(b);
     void *c = func_020087f0(0xd605);
-    func_02067258((u8 *) c, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(c, (u16 *) G2_GetBG2ScrPtr());
     func_020087c0(c);
     void *d = func_020087f0(0xd602);
-    func_02067258((u8 *) d, (u16 *) G2S_GetBG2ScrPtr());
-    func_02067258((u8 *) d, (u16 *) G2S_GetBG3ScrPtr());
+    func_02067258(d, (u16 *) G2S_GetBG2ScrPtr());
+    func_02067258(d, (u16 *) G2S_GetBG3ScrPtr());
     func_020087c0(d);
     void *e = func_020087f0(0xd604);
     func_02007684(e, 416);
@@ -367,8 +371,8 @@ s32 UnkStruct_020def04::func_v0() {
     data_0208b594 |= 4;
     data_0208b590 |= 12;
     void *g = func_020087f0(0xe501);
-    func_02067258((u8 *) g, (u16 *) 0x6400000);
-    func_02067258((u8 *) g, (u16 *) 0x6600000);
+    func_02067258(g, (u16 *) 0x6400000);
+    func_02067258(g, (u16 *) 0x6600000);
     func_020087c0(g);
     void *h = func_020087f0(0xe500);
     func_02007684(h, 256);

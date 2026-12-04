@@ -8,7 +8,7 @@
 // provisional: file name and boundaries
 src/ov089/code_0217db60_ov089.cpp:
     .text       start:0x0217db60 end:0x0217e0f0
-    .data       start:0x0217fa50 end:0x0217fb70
+    .data       start:0x0217fa40 end:0x0217fb70
 
 // provisional: file name and boundaries
 src/ov089/code_0217e0f0_ov089.cpp:
@@ -18,4 +18,7 @@ src/ov089/code_0217e0f0_ov089.cpp:
 // provisional: file name and boundaries
 src/ov089/code_0217e894_ov089.cpp:
     .text       start:0x0217e894 end:0x0217f938
+    .rodata     start:0x0217f938 end:0x0217f958
+    .data       start:0x0217fcf0 end:0x0217fe2c
+    .ctor       start:0x0217fa28 end:0x0217fa2c
     .init       start:0x0217f958 end:0x0217fa28

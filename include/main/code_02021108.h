@@ -236,12 +236,13 @@ void func_02021808(void);
 void func_0202187c(void);
 void func_020218e0(Unk02021bac *a, Unk020218e0 *b);
 void func_02021920(Unk02021bac *a, Unk020218e0 *b);
-s32 func_0202194c(Unk02021bac *a, u32 b, s32 *c, s16 *d, s32 *e, s16 *f, UnkStruct_02021ae8 *g);
+s32 func_0202194c(Unk02021bac *a, u32 b, s32 *c, const s16 *d, const s32 *e, const s16 *f, UnkStruct_02021ae8 *g);
 Unk020218e0 *func_02021a48(Unk02021bac *a, u32 b);
 void func_02021a88(Unk02021bac *a);
 void func_02021ae8(Unk02021bac *a);
 void func_02021bac(Unk02021bac *a);
 void func_02021bf0(Unk020218e0 *a);
-s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, s16 *e, s32 *f, s16 *g, UnkStruct_02021ae8 *h);
+s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 *f, const s16 *g,
+                  UnkStruct_02021ae8 *h);
 u8 *func_02021cfc(void);
 s32 func_02021d20(void *a, Unk02021d20A *b, s32 c);

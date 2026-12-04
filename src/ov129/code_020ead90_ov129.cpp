@@ -1,14 +1,35 @@
 #include "ov129/code_020ead90_ov129.h"
+#include "ov129/data_ov129.h"
+
+#include "ov129/code_020ec1c4_ov129.h"
+const s32 data_ov129_02115864[3] = {0xc, 0x12, 0xf};
+const s32 data_ov129_02115870[3] = {0x10, 0x12, 0x14};
+const s32 data_ov129_0211587c[3] = {4, 6, 5};
+const s32 data_ov129_02115888[3] = {4, 6, 5};
+const s32 data_ov129_02115894[3] = {8, 0xc, 0xa};
+u16 data_ov129_0211a438[6] = {8, 6, 4, 6, 0x18, 0x18};
+u16 *data_ov129_0211a444[3] = {(u16 *) data_ov129_0211a474, (u16 *) data_ov129_0211a4b4, (u16 *) data_ov129_0211a4fc};
+s32 data_ov129_0211a450[4] = {0x12, 0xe, 0xd, 0x2f};
+Unk02118e0c data_ov129_0211a460 = {(void *) func_ov129_020ec1c4, 0x16e016e, 2, 6, data_ov129_0211a450};
+s32 data_ov129_0211a474[16] = {0xa80050, 0xa80070, 0xa80090, 0xa800b0, 0x780050, 0x780070, 0x780090, 0x7800b0,
+                               0x480050, 0x480070, 0x480090, 0x4800b0, 0x180050, 0x180070, 0x180090, 0x1800b0};
+s32 data_ov129_0211a4b4[18] = {0x900030, 0x900050, 0x900070, 0x900090, 0x9000b0, 0x9000d0,
+                               0x600030, 0x600050, 0x600070, 0x600090, 0x6000b0, 0x6000d0,
+                               0x300030, 0x300050, 0x300070, 0x300090, 0x3000b0, 0x3000d0};
+s32 data_ov129_0211a4fc[20] = {0xa80040, 0xa80060, 0xa80080, 0xa800a0, 0xa800c0, 0x780040, 0x780060,
+                               0x780080, 0x7800a0, 0x7800c0, 0x480040, 0x480060, 0x480080, 0x4800a0,
+                               0x4800c0, 0x180040, 0x180060, 0x180080, 0x1800a0, 0x1800c0};
+u16 data_ov129_0211a54c[56] = {0,    0,   0, 0, 0,   0,    1,    2, 4, 3,   0,    1,    2, 6, 5,   0,    1,    2, 8,
+                               7,    0,   1, 2, 0xa, 9,    0,    1, 2, 0xc, 0xb,  0,    1, 2, 0xe, 0xd,  0,    1, 2,
+                               0x10, 0xf, 0, 1, 2,   0x12, 0x11, 0, 1, 2,   0x14, 0x13, 0, 1, 2,   0x16, 0x15, 0};
 
 void *data_ov129_0212209c[23] = {
-    (void *) data_ov127_020b2d40.mUnk_00, (void *) data_ov127_020b2d40.mUnk_04, (void *) data_ov127_020b2d40.mUnk_08,
-    (void *) data_ov127_020b2d40.mUnk_2c, (void *) data_ov127_020b2d40.mUnk_30, (void *) data_ov127_020b2d40.mUnk_34,
-    (void *) data_ov127_020b2d40.mUnk_38, (void *) data_ov127_020b2d40.mUnk_0c, (void *) data_ov127_020b2d40.mUnk_10,
-    (void *) data_ov127_020b2d40.mUnk_14, (void *) data_ov127_020b2d40.mUnk_18, (void *) data_ov127_020b2d40.mUnk_24,
-    (void *) data_ov127_020b2d40.mUnk_28, (void *) data_ov127_020b2d40.mUnk_1c, (void *) data_ov127_020b2d40.mUnk_20,
-    (void *) data_ov127_020b2d40.mUnk_3c, (void *) data_ov127_020b2d40.mUnk_40, (void *) data_ov127_020b2d40.mUnk_44,
-    (void *) data_ov127_020b2d40.mUnk_48, (void *) data_ov127_020b2d40.mUnk_4c, (void *) data_ov127_020b2d40.mUnk_50,
-    (void *) data_ov127_020b2d40.mUnk_54, (void *) data_ov127_020b2d40.mUnk_58};
+    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
+    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
+    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
+    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
+    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_4c,
+    data_ov127_020b2d40.mUnk_50, data_ov127_020b2d40.mUnk_54, data_ov127_020b2d40.mUnk_58};
 
 Unk020ead90FnB data_ov129_0212200c[5] = {
     &UnkStruct_020ead90::func_ov129_020ebf34, &UnkStruct_020ead90::func_ov129_020ebeec,
@@ -551,9 +572,9 @@ s32 UnkStruct_020ead90::func_v0() {
     func_ov129_020b97fc();
     void *v1 = func_020087f0(52500);
     void *v2 = func_020087f0(52487);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v2, 0, 256);
-    func_02067258((u8 *) v1, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v2, 0, 256);
     func_020087c0(v1);
     func_020087c0(v2);

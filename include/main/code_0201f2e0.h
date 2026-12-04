@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_0200a234.h"
+#include "autoload_2/code_0204c568.h"
 
 struct Unk0201f2e0 {
     /* 00 */ u16 mUnk_00;
@@ -32,7 +33,7 @@ struct Unk0201f518 {
 };
 
 struct Unk0201f3a4B {
-    /* 00 */ u8 pad_00[8];
+    /* 00 */ Unk0204c9a4V mUnk_00;
     /* 08 */ void (*mUnk_08)(void);
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 *mUnk_10;

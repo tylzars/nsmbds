@@ -2,14 +2,12 @@
 #include "main/unk_types.h"
 
 void *data_ov128_02106084[23] = {
-    (void *) data_ov127_020b2d40.mUnk_00, (void *) data_ov127_020b2d40.mUnk_04, (void *) data_ov127_020b2d40.mUnk_08,
-    (void *) data_ov127_020b2d40.mUnk_2c, (void *) data_ov127_020b2d40.mUnk_30, (void *) data_ov127_020b2d40.mUnk_34,
-    (void *) data_ov127_020b2d40.mUnk_38, (void *) data_ov127_020b2d40.mUnk_0c, (void *) data_ov127_020b2d40.mUnk_10,
-    (void *) data_ov127_020b2d40.mUnk_14, (void *) data_ov127_020b2d40.mUnk_18, (void *) data_ov127_020b2d40.mUnk_24,
-    (void *) data_ov127_020b2d40.mUnk_28, (void *) data_ov127_020b2d40.mUnk_1c, (void *) data_ov127_020b2d40.mUnk_20,
-    (void *) data_ov127_020b2d40.mUnk_3c, (void *) data_ov127_020b2d40.mUnk_40, (void *) data_ov127_020b2d40.mUnk_44,
-    (void *) data_ov127_020b2d40.mUnk_48, (void *) data_ov127_020b2d40.mUnk_4c, (void *) data_ov127_020b2d40.mUnk_50,
-    (void *) data_ov127_020b2d40.mUnk_54, (void *) data_ov127_020b2d40.mUnk_58};
+    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
+    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
+    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
+    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
+    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_4c,
+    data_ov127_020b2d40.mUnk_50, data_ov127_020b2d40.mUnk_54, data_ov127_020b2d40.mUnk_58};
 
 Unk020db350Fn0 data_ov128_02105fd4[5] = {
     &UnkStruct_020db350::func_ov128_020dafe8, &UnkStruct_020db350::func_ov128_020dafa0,

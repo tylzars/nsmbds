@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02064dd8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,8 +46,9 @@ typedef struct Unk0206dfdc {
     /* 038 */ void (*mUnk_38)(void *a);
     /* 03c */ void *mUnk_3c;
     /* 040 */ void (*mUnk_40)(void *a);
-    /* 044 */ u8 mUnk_44[0xc0];
-    /* 104 */ void *mUnk_104;
+    /* 044 */ Unk02064dd8 mUnk_44;
+    /* 100 */ u8 mUnk_100[4];
+    /* 104 */ Unk02064dd8 *mUnk_104;
     /* 108 */ s32 mUnk_108;
     /* 10c */ s32 mUnk_10c;
     /* 110 */ s32 mUnk_110;

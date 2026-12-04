@@ -10,3 +10,5 @@ void func_ov088_021817fc(UnkStruct_0218258c *a, UnkStruct_020986e0 *b);
 void func_ov088_02181834(UnkStruct_0218258c *a, UnkStruct_020986e0 *b);
 void func_ov088_02181938(UnkStruct_0218258c *a, UnkStruct_020986e0 *b);
 void func_ov088_0218199c(UnkStruct_0218258c *a, UnkStruct_020986e0 *b);
+BOOL func_ov088_02181bbc(void);
+UnkStruct_0201325c *func_ov088_02181be4(void);

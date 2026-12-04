@@ -1,4 +1,13 @@
 #include "ov129/code_020d9e04_ov129.h"
+#include "ov129/data_ov129.h"
+u64 data_ov129_02121dfc;
+u64 data_ov129_02121e04;
+
+const Unk02115608 data_ov129_02115608 = {1, 1, 1, 1};
+const Unk02115608 data_ov129_02115618 = {1, 1, 1, 1};
+const Unk02115608 data_ov129_021155f8 = {1, 1, 1, 1};
+s32 data_ov129_02119968 = 0x2f;
+s32 data_ov129_021199d4[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
 
 u8 func_ov129_020d9e04(void) {
     u8 v1 = 0;

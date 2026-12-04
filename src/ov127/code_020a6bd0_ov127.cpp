@@ -1,7 +1,7 @@
 #include "ov127/code_020a6bd0_ov127.h"
 
 void func_ov127_020a6bd0(u8 a) {
-    data_ov127_020b6f04 = a;
+    data_ov127_020b6f04[0] = a;
 }
 
 void func_ov127_020a6be0() {

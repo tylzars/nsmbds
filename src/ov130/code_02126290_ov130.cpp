@@ -1,20 +1,140 @@
-#include "ov130/code_021251b0_ov130.h"
+#include "ov130/code_021226e0_ov130.h"
+#include "main/code_02008a6c.h"
+#include "main/code_0200da60.h"
+#include "main/code_020017bc.h"
+#include "main/code_020018ec.h"
+#include "main/code_02010094.h"
+#include "main/code_02012638.h"
+#include "main/code_020132a0.h"
+#include "main/code_0201f2e0.h"
+#include "main/code_020236bc.h"
+#include "main/code_02023f80.h"
+#include "main/code_02024f1c.h"
+#include "code_0204430c.h"
+#include "autoload_2/code_02043380.h"
+#include "code_0205d1b0.h"
+#include "code_0205f7fc.h"
+#include "code_0206054c.h"
+#include "code_02067e84.h"
+#include "ov130/code_02123944_ov130.h"
 #include "ov130/code_02123c78_ov130.h"
+#include "main/code_0202509c.h"
+#include "main/code_02021108.h"
+#include "main/code_02005eb0.h"
+#include "main/code_020204d0.h"
+#include "main/code_02009560.h"
+#include "main/unk_types.h"
+#include "autoload_2/code_02043fe0.h"
+#include "code_01ff8f20.h"
+#include "code_01ffc968.h"
+#include "code_02059220.h"
+#include "code_0205a050.h"
+#include "code_0205a70c.h"
+#include "code_02057ba8.h"
+#include "code_02057ec0.h"
+#include "code_0204baf0.h"
+#include "ov130/code_021251b0_ov130.h"
+#include "main/code_02018fb8.h"
+#include "code_01ff8be0.h"
+#include "code_02066e98.h"
+#include "code_02057b8c.h"
+#include "code_020580c4.h"
+#include "main/code_0200bed4.h"
+#include "ov000/code_020b16a0.h"
 #include "ov000/code_020986e0.h"
+#include "main/code_0200a234.h"
+#include "code_0207d1b8.h"
 
-void func_ov130_02126290(void *a, s32 b, s32 c) {
-    func_ov130_02125c28(1, a, b, c, -1, -1, 0x1000, 0x1000, 0, -1);
+inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
+
+void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
+    Unk0200bed4A *v1 = (Unk0200bed4A *) b;
+    Unk0200bed4B *o = (Unk0200bed4B *) b;
+    Unk020247c8 *v4;
+    s32 *v3;
+    s32 *v2;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+    s32 v10;
+    s32 i;
+    if (a == 0) {
+        v2 = &data_0208b610;
+        i = *v2;
+        if (i >= 128) {
+            return;
+        }
+        v3 = &data_0208b5fc;
+        v4 = data_0208b608 + i;
+    } else {
+        v2 = &data_0208b600;
+        i = *v2;
+        if (i >= 128) {
+            return;
+        }
+        v3 = &data_0208b60c;
+        v4 = data_0208b604 + i;
+    }
+    v5 = o->x;
+    if (v5 >= 256) {
+        v5 -= 512;
+    }
+    v6 = v1->mUnk_00s;
+    v5 += c;
+    v6 += d;
+    v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    if (g != 0) {
+        if (((v1->mUnk_00 << 22) >> 30) != 1) {
+            v5 -= v7 >> 1;
+            v6 -= v8 >> 1;
+            v7 <<= 1;
+            v8 <<= 1;
+        }
+    }
+    if (v5 + v7 < 0) {
+        return;
+    }
+    if (v5 > 256) {
+        return;
+    }
+    if (v6 + v8 < 0) {
+        return;
+    }
+    if (v6 > 192) {
+        return;
+    }
+    if (e == -1) {
+        e = (v1->mUnk_04 << 16) >> 28;
+    }
+    if (f == -1) {
+        f = (v1->mUnk_04 << 20) >> 30;
+    }
+    if (g != 0) {
+        v9 = func_ov130_02125b4c(v4 - *v2, v3, (s32 *) g);
+        if (v9 == -1) {
+            return;
+        }
+        if (((v1->mUnk_00 << 22) >> 30) == 1) {
+            v10 = 0x100;
+        } else {
+            v10 = 0x300;
+        }
+    } else {
+        v9 = 0;
+        v10 = v1->mUnk_00 & 0x30000000;
+    }
+    func_ov130_02126780_inline(v4, v5, v6, f, o->m, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->t, e, v9);
+    *v2 += 1;
 }
 
-void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e) {
-    func_ov130_02125c28(1, a, b, c, d, e, 0x1000, 0x1000, 0, -1);
-}
-
-Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
+Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
     Unk0200bed4A *v1 = (Unk0200bed4A *) b;
     Unk0200bed4B *o = (Unk0200bed4B *) b;
     s32 v7;
-    Unk0208b604 *v4;
+    Unk020247c8 *v4;
     s32 v5;
     s32 v6;
     s32 *v3;
@@ -126,85 +246,10 @@ Unk0208b604 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32
     return v4;
 }
 
-void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
-    Unk0200bed4A *v1 = (Unk0200bed4A *) b;
-    Unk0200bed4B *o = (Unk0200bed4B *) b;
-    Unk0208b604 *v4;
-    s32 *v3;
-    s32 *v2;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 i;
-    if (a == 0) {
-        v2 = &data_0208b610;
-        i = *v2;
-        if (i >= 128) {
-            return;
-        }
-        v3 = &data_0208b5fc;
-        v4 = data_0208b608 + i;
-    } else {
-        v2 = &data_0208b600;
-        i = *v2;
-        if (i >= 128) {
-            return;
-        }
-        v3 = &data_0208b60c;
-        v4 = data_0208b604 + i;
-    }
-    v5 = o->x;
-    if (v5 >= 256) {
-        v5 -= 512;
-    }
-    v6 = v1->mUnk_00s;
-    v5 += c;
-    v6 += d;
-    v7 = func_020247b8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    v8 = func_020247a8((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
-    if (g != 0) {
-        if (((v1->mUnk_00 << 22) >> 30) != 1) {
-            v5 -= v7 >> 1;
-            v6 -= v8 >> 1;
-            v7 <<= 1;
-            v8 <<= 1;
-        }
-    }
-    if (v5 + v7 < 0) {
-        return;
-    }
-    if (v5 > 256) {
-        return;
-    }
-    if (v6 + v8 < 0) {
-        return;
-    }
-    if (v6 > 192) {
-        return;
-    }
-    if (e == -1) {
-        e = (v1->mUnk_04 << 16) >> 28;
-    }
-    if (f == -1) {
-        f = (v1->mUnk_04 << 20) >> 30;
-    }
-    if (g != 0) {
-        v9 = func_ov130_02125b4c(v4 - *v2, v3, (s32 *) g);
-        if (v9 == -1) {
-            return;
-        }
-        if (((v1->mUnk_00 << 22) >> 30) == 1) {
-            v10 = 0x100;
-        } else {
-            v10 = 0x300;
-        }
-    } else {
-        v9 = 0;
-        v10 = v1->mUnk_00 & 0x30000000;
-    }
-    func_ov130_02126780_inline(v4, v5, v6, f, o->m, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->t, e, v9);
-    *v2 += 1;
+void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e) {
+    func_ov130_02125c28(1, a, b, c, d, e, 0x1000, 0x1000, 0, -1);
+}
+
+void func_ov130_02126290(void *a, s32 b, s32 c) {
+    func_ov130_02125c28(1, a, b, c, -1, -1, 0x1000, 0x1000, 0, -1);
 }

@@ -13,8 +13,6 @@ Unk0218a52cFn data_ov111_0218a760 = &UnkStruct_0218a52c::func_ov111_0218a124;
 Unk0218a52cFn data_ov111_0218a770 = &UnkStruct_0218a52c::func_ov111_02189e98;
 Unk0218a52cFn data_ov111_0218a768 = &UnkStruct_0218a52c::func_ov111_02189df8;
 
-UnkStruct_0218a52c::~UnkStruct_0218a52c() {}
-
 s32 UnkStruct_0218a52c::func_v3() {
     mUnk_41c.func_ov000_020ab350();
     return 1;
@@ -72,7 +70,7 @@ s32 UnkStruct_0218a52c::func_v0() {
     mUnk_488.mUnk_04 = 0x10000;
     mUnk_488.mUnk_08 = 0x8000;
     mUnk_488.mUnk_0c = 0;
-    mUnk_41c.func_ov000_020ab7b8(this, &mUnk_488, 0, 0, (UnkStruct_020391e8 *) &mUnk_4a4);
+    mUnk_41c.func_ov000_020ab7b8(this, &mUnk_488, 0, 0, &mUnk_4a4);
     mUnk_41c.func_ov000_020ab3b4();
     ((UnkStruct_020cee6c *) this)->func_ov010_020cee6c();
     mUnk_36c.mUnk_04 = 0x20;
@@ -165,13 +163,12 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 func_ov111_0218a2c8(&data_ov111_0218a768);
             } else if (mUnk_4d0 == 3) {
                 mUnk_5c.y = mUnk_4bc;
-                ((UnkStruct_0201325c *) this)->func_0204d08c();
+                func_0204d08c();
                 UnkStruct_020391e8 v3;
                 v3.mUnk_04 = mUnk_5c.x - 0x8000;
                 v3.mUnk_08 = mUnk_5c.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    func_ov000_020af30c(data_ov000_020cad40, (u16) (v3.mUnk_04 >> 12), (u16) (-(v3.mUnk_08 >> 12)), 1,
-                                        0);
+                    data_ov000_020cad40->func_ov000_020af30c((v3.mUnk_04 >> 12), (-(v3.mUnk_08 >> 12)), 1, 0);
                     v3.mUnk_08 = v3.mUnk_08 + 0x10000;
                 }
             } else {
@@ -196,7 +193,7 @@ BOOL UnkStruct_0218a52c::func_ov111_0218a124() {
 
 void UnkStruct_0218a52c::func_ov111_0218a160() {
     mUnk_488.mUnk_04 = mUnk_4b8 + 0x10000;
-    mUnk_41c.func_ov000_020ab7b8(this, &mUnk_488, 0, 0, (UnkStruct_020391e8 *) &mUnk_4a4);
+    mUnk_41c.func_ov000_020ab7b8(this, &mUnk_488, 0, 0, &mUnk_4a4);
 }
 
 BOOL UnkStruct_0218a52c::func_ov111_0218a1b4() {

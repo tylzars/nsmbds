@@ -5,6 +5,8 @@
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"
 
+const u16 data_02026c70[2] = {0x15, 0x15};
+
 void func_020204d0(s32 a, s32 b) {
     data_0208b394[a] = b;
 }
@@ -52,8 +54,8 @@ UnkStruct_021284e8 *func_02020608(u32 a) {
     return data_0208b35c[a];
 }
 
-void func_02020618(UnkStruct_021284e8 *a, s32 b) {
-    data_0208b35c[b] = a;
+void UnkStruct_021284e8::func_02020618(s32 b) {
+    data_0208b35c[b] = this;
 }
 
 void func_02020628(void) {

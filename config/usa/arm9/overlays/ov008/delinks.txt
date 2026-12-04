@@ -7,122 +7,65 @@
 
 // provisional: file name and boundaries
 src/ov008/code_020cc2e0_ov008.cpp:
-    .text       start:0x020cc2e0 end:0x020ccc04
+    .text       start:0x020cc2e0 end:0x020cc630
+    .data       start:0x020e5820 end:0x020e5878
+    .bss        start:0x020ee340 end:0x020ee344
+
+// provisional: file name and boundaries
+src/ov008/code_020cc630.cpp:
+    .text       start:0x020cc630 end:0x020ccc04
+    .data       start:0x020e5878 end:0x020e58d0
 
 // provisional: file name and boundaries
 src/ov008/code_020ccc04.cpp:
     .text       start:0x020ccc04 end:0x020cd340
     .init       start:0x020e4d14 end:0x020e4d64
+    .bss        start:0x020ee344 end:0x020ee354
 
 // provisional: file name and boundaries
 src/ov008/code_020cd340.cpp:
     .text       start:0x020cd340 end:0x020cd6e8
     .init       start:0x020e4d64 end:0x020e4de4
+    .bss        start:0x020ee354 end:0x020ee374
 
 // provisional: file name and boundaries
 src/ov008/code_020cd6e8.cpp:
-    .text       start:0x020cd6e8 end:0x020ce674
-    .data       start:0x020e67e4 end:0x020e6834
-
-// provisional: file name and boundaries
-src/ov008/code_020ce674.cpp:
-    .text       start:0x020ce674 end:0x020ced20
-
-// provisional: file name and boundaries
-src/ov008/code_020ced20.cpp:
-    .text       start:0x020ced20 end:0x020cf15c
-
-// provisional: file name and boundaries
-src/ov008/code_020cf15c.cpp:
-    .text       start:0x020cf15c end:0x020cf790
-
-// provisional: file name and boundaries
-src/ov008/code_020cf790.cpp:
-    .text       start:0x020cf790 end:0x020cf7c8
-
-// provisional: file name and boundaries
-src/ov008/code_020cf7c8.cpp:
-    .text       start:0x020cf7c8 end:0x020d04fc
-
-// provisional: file name and boundaries
-src/ov008/code_020d04fc.cpp:
-    .text       start:0x020d04fc end:0x020d0668
-
-// provisional: file name and boundaries
-src/ov008/code_020d0668.cpp:
-    .text       start:0x020d0668 end:0x020d0a58
-
-// provisional: file name and boundaries
-src/ov008/code_020d0a58.cpp:
-    .text       start:0x020d0a58 end:0x020d113c
-
-// provisional: file name and boundaries
-src/ov008/code_020d113c.cpp:
-    .text       start:0x020d113c end:0x020d1544
+    .text       start:0x020cd6e8 end:0x020d1544
     .init       start:0x020e4de4 end:0x020e4f0c
+    .rodata     start:0x020e2d34 end:0x020e2e3c
+    .ctor       start:0x020e57ec end:0x020e57f0
 
 // provisional: file name and boundaries
 src/ov008/code_020d1544.cpp:
     .text       start:0x020d1544 end:0x020d2264
     .init       start:0x020e4f0c end:0x020e4f8c
+    .ctor       start:0x020e57f0 end:0x020e57f4
+    .data       start:0x020e8bd4 end:0x020e9394
+    .bss        start:0x020ee604 end:0x020ee624
 
 // provisional: file name and boundaries
 src/ov008/code_020d2264.cpp:
-    .text       start:0x020d2264 end:0x020d3774
-
-// provisional: file name and boundaries
-src/ov008/code_020d3774.cpp:
-    .text       start:0x020d3774 end:0x020d4cdc
-
-// provisional: file name and boundaries
-src/ov008/code_020d4cdc.cpp:
-    .text       start:0x020d4cdc end:0x020d52f0
-
-// provisional: file name and boundaries
-src/ov008/code_020d52f0.cpp:
-    .text       start:0x020d52f0 end:0x020d582c
-
-// provisional: file name and boundaries
-src/ov008/code_020d582c.cpp:
-    .text       start:0x020d582c end:0x020d65dc
-
-// provisional: file name and boundaries
-src/ov008/code_020d65dc.cpp:
-    .text       start:0x020d65dc end:0x020d6e30
-
-// provisional: file name and boundaries
-src/ov008/code_020d6e30.cpp:
-    .text       start:0x020d6e30 end:0x020d7734
-
-// provisional: file name and boundaries
-src/ov008/code_020d7734.cpp:
-    .text       start:0x020d7734 end:0x020d81cc
-
-// provisional: file name and boundaries
-src/ov008/code_020d81cc.cpp:
-    .text       start:0x020d81cc end:0x020d81d8
-
-// provisional: file name and boundaries
-src/ov008/code_020d81d8.cpp:
-    .text       start:0x020d81d8 end:0x020d8a0c
-
-// provisional: file name and boundaries
-src/ov008/code_020d8a0c.cpp:
-    .text       start:0x020d8a0c end:0x020d9dc8
-
-// provisional: file name and boundaries
-src/ov008/code_020d9dc8.cpp:
-    .text       start:0x020d9dc8 end:0x020daaac
-    .data       start:0x020e9678 end:0x020e96d0
+    .text       start:0x020d2264 end:0x020daaac
+    .init       start:0x020e4f8c end:0x020e53ec
+    .rodata     start:0x020e2e3c end:0x020e2e54
+    .ctor       start:0x020e57f4 end:0x020e57f8
+    .bss        start:0x020ee624 end:0x020ee79c
 
 // provisional: file name and boundaries
 src/ov008/code_020daaac.cpp:
     .text       start:0x020daaac end:0x020dbfe0
-    .data       start:0x020e98e8 end:0x020e9940
+    .init       start:0x020e53ec end:0x020e54cc
+    .rodata     start:0x020e2e54 end:0x020e2e58
+    .ctor       start:0x020e57f8 end:0x020e57fc
+    .bss        start:0x020ee79c end:0x020ee7dc
 
 // provisional: file name and boundaries
 src/ov008/code_020dbfe0.cpp:
     .text       start:0x020dbfe0 end:0x020dd21c
+    .init       start:0x020e54cc end:0x020e569c
+    .rodata     start:0x020e2e58 end:0x020e3fec
+    .ctor       start:0x020e57fc end:0x020e5800
+    .bss        start:0x020ee7dc end:0x020ee888
 
 // provisional: file name and boundaries
 src/ov008/code_020dd21c_ov008.cpp:
@@ -131,51 +74,49 @@ src/ov008/code_020dd21c_ov008.cpp:
 // provisional: file name and boundaries
 src/ov008/code_020dd9f8.cpp:
     .text       start:0x020dd9f8 end:0x020ddd50
+    .rodata     start:0x020e3fec end:0x020e40a0
     .data       start:0x020e9b68 end:0x020e9b78
 
 // provisional: file name and boundaries
 src/ov008/code_020ddd50.cpp:
-    .text       start:0x020ddd50 end:0x020df110
+    .text       start:0x020ddd50 end:0x020de104
+    .data       start:0x020e9b78 end:0x020e9be0
+
+// provisional: file name and boundaries
+src/ov008/code_020de104_ov008.cpp:
+    .text       start:0x020de104 end:0x020df110
+    .init       start:0x020e569c end:0x020e56ec
+    .rodata     start:0x020e40a0 end:0x020e417c
+    .ctor       start:0x020e5800 end:0x020e5804
+    .data       start:0x020e9be0 end:0x020e9c48
+    .bss        start:0x020ee888 end:0x020ee898
 
 // provisional: file name and boundaries
 src/ov008/code_020df110.cpp:
-    .text       start:0x020df110 end:0x020e0634
+    .text       start:0x020df110 end:0x020e0410
     .init       start:0x020e56ec end:0x020e573c
+    .ctor       start:0x020e5804 end:0x020e5808
+    .data       start:0x020e9c48 end:0x020ee210
+    .bss        start:0x020ee898 end:0x020f1464
 
 // provisional: file name and boundaries
 src/ov008/code_020e0634.cpp:
-    .text       start:0x020e0634 end:0x020e1b90
+    .text       start:0x020e0410 end:0x020e1b90
+    .init       start:0x020e573c end:0x020e57ac
+    .rodata     start:0x020e417c end:0x020e4d14
+    .ctor       start:0x020e5808 end:0x020e580c
 
 // provisional: file name and boundaries
 src/ov008/code_020e1b90.cpp:
-    .text       start:0x020e1b90 end:0x020e2d34
-
-// provisional: file name and boundaries
-src/ov008/code_020e4f8c.cpp:
-    .init       start:0x020e4f8c end:0x020e53ec
-
-// provisional: file name and boundaries
-src/ov008/code_020e53ec.cpp:
-    .init       start:0x020e53ec end:0x020e54cc
-
-// provisional: file name and boundaries
-src/ov008/code_020e54cc.cpp:
-    .init       start:0x020e54cc end:0x020e569c
-
-// provisional: file name and boundaries
-src/ov008/code_020e569c.cpp:
-    .init       start:0x020e569c end:0x020e56ec
-
-// provisional: file name and boundaries
-src/ov008/code_020e573c.cpp:
-    .init       start:0x020e573c end:0x020e57ac
-
-// provisional: file name and boundaries
-src/ov008/code_020e57ac.cpp:
+    .text       start:0x020e1b90 end:0x020e2b48
     .init       start:0x020e57ac end:0x020e57e0
     .ctor       start:0x020e580c end:0x020e5810
-    .bss        start:0x020f15c4 end:0x020f1648
+    .bss        start:0x020f15b0 end:0x020f1648
 
 // provisional: file name and boundaries
-src/ov008/code_020e57e0.cpp:
+src/ov008/code_020e2b48.cpp:
+    .text       start:0x020e2b48 end:0x020e2d34
     .init       start:0x020e57e0 end:0x020e57e4
+    .ctor       start:0x020e5810 end:0x020e5814
+    .data       start:0x020ee32c end:0x020ee340
+    .bss        start:0x020f1648 end:0x020f16ec

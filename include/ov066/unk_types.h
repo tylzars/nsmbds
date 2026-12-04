@@ -22,7 +22,7 @@ extern Unk0217895cFn data_ov066_02178c20;
 
 class UnkStruct_0217895c : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0217895c();
+    virtual ~UnkStruct_0217895c() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     void func_ov066_02175a7c();
@@ -51,7 +51,7 @@ public:
 
 extern const s16 data_ov066_02178898[2];
 extern const s32 data_ov066_0217889c[2];
-extern const Vec3 data_ov066_021788a4;
+extern const Unk0216c014 data_ov066_021788a4;
 
 s32 func_ov042_021516f0(void);
 
@@ -63,7 +63,7 @@ class UnkStruct_020a4820;
 class UnkStruct_02178b04 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02178b04() {}
-    virtual ~UnkStruct_02178b04();
+    virtual ~UnkStruct_02178b04() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
