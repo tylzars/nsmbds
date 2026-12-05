@@ -58,6 +58,4 @@ extern const Unk020a47a0 data_ov013_0213b6c0;
 extern const u32 data_ov013_0213b688[];
 extern const u32 data_ov013_0213b698[];
 extern const u16 data_ov013_0213b6dc[];
-extern void (UnkStruct_0213b30c::*data_ov013_0213bd0c)(s32);
-extern void (UnkStruct_0213b30c::*data_ov013_0213bd14)(s32);
 extern Unk0200bed4A *data_ov054_0216fda4[];

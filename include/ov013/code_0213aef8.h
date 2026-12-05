@@ -6,5 +6,3 @@
 #include "autoload_2/code_0204d23c.h"
 
 
-extern void (UnkStruct_0213b30c::*data_ov013_0213bd1c)(s32);
-extern void (UnkStruct_0213b30c::*data_ov013_0213bd24)(s32);

@@ -7,13 +7,12 @@
 #include "main/code_02025a44.h"
 
 s8 data_ov013_0213bbc8 = -1;
-Unk0204c9a4W data_ov013_0213bbec = {{func_ov013_0213a090, 0x4e, 0x5a}, 0};
-
-const u32 data_ov013_0213b688[4] = {0x578, 0x57a, 0x57a, 0x578};
-const u32 data_ov013_0213b698[4] = {0x579, 0x57b, 0x57b, 0x579};
 const s32 data_ov013_0213b678[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400};
+const u32 data_ov013_0213b688[4] = {0x578, 0x57a, 0x57a, 0x578};
 const s32 data_ov013_0213b6a8[3][2] = {{5, 6}, {8, 9}, {0x17, 0x18}};
+const u32 data_ov013_0213b698[4] = {0x579, 0x57b, 0x57b, 0x579};
 const Unk020a47a0 data_ov013_0213b6c0 = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
+Unk0204c9a4W data_ov013_0213bbec = {{func_ov013_0213a090, 0x4e, 0x5a}, 0};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -364,7 +363,8 @@ BOOL UnkStruct_02138b6c::func_ov013_02139138() {
 }
 
 void UnkStruct_02138b6c::func_ov013_02139088() {
-    static Unk02138b6cFn t[4] = {data_ov013_0213bbe4, data_ov013_0213bbd4, data_ov013_0213bbdc, data_ov013_0213bbcc};
+    static Unk02138b6cFn t[4] = {&UnkStruct_02138b6c::func_ov013_02139b6c, &UnkStruct_02138b6c::func_ov013_02139658,
+                                 &UnkStruct_02138b6c::func_ov013_02139290, &UnkStruct_02138b6c::func_ov013_02139974};
     SetCurrentFunc(t[mUnk_08 & 15], 1);
 }
 
