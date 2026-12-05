@@ -154,6 +154,7 @@ void func_ov128_020bbb2c(void) {
     s32 b;
     s32 g;
     u32 c;
+    s32 e;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
     g = 0;
     for (a = 0; a < 128; a++) {
@@ -162,11 +163,10 @@ void func_ov128_020bbb2c(void) {
     }
 
     for (b = 0, c = 0; b < 192; b += 64, c = (s32) (c + 8)) {
-        s32 e;
         d = 0, e = 0;
         if (d < 256) {
             do {
-                data_ov128_021043a0[g].mUnk_00 = (b & 0xff) | 0xc0000c00 | ((d & 0x1ff) << 16);
+                data_ov128_021043a0[g].mUnk_00 = b & 0xff | 0xc0000c00 | (d & 0x1ff) << 16;
                 *(u16 *) &data_ov128_021043a0[g].mUnk_04 = e + (c << 5) | 0xf000;
                 d += 64;
                 e += 8;

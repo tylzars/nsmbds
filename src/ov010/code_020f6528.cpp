@@ -162,7 +162,6 @@ void UnkStruct_020f6528::func_ov010_020f6fb4(UnkStruct_020391e8 *a, Unk0212a86c 
                                              UnkStruct_020391e8 *e) {
     s32 f;
     s32 h;
-    s32 i;
     func_ov010_020f5d4c((Unk020daf10A *) b);
     s32 v1 = a->mUnk_04;
     s32 v2 = a->mUnk_08;
@@ -174,8 +173,7 @@ void UnkStruct_020f6528::func_ov010_020f6fb4(UnkStruct_020391e8 *a, Unk0212a86c 
     s32 v7 = v2 - d << 10 >> 16;
     s32 v8 = v1 + c << 10 >> 16;
     reg_G3_TEXCOORD = (u16) v5 | (u16) v6 << 16;
-    i = (s32) (u16) v4;
-    reg_G3_VTX_16 = i | (u16) v3 << 16;
+    reg_G3_VTX_16 = (u16) v4 | (u16) v3 << 16;
     reg_G3_VTX_16 = 0;
     h = (s16) (e->mUnk_04 >> 8);
     reg_G3_TEXCOORD = (u16) h | (u16) (e->mUnk_08 + d << 8 >> 16) << 16;

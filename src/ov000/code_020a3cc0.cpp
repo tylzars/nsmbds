@@ -124,9 +124,8 @@ u16 UnkStruct_020a4820::func_ov000_020a44b0(s32 b) {
                             if ((g & i) != 0) {
                                 if ((n & f) != 0) {
                                     a = &c->mUnk_14;
-                                    u8 l = mUnk_a4;
-                                    if (l == 0xff || c->mUnk_a4 == 0xff || l == c->mUnk_a4) {
-                                        if (data_ov000_020caacc[(u8) (mUnk_aa + (c->mUnk_aa << 2))](this, c) != 0) {
+                                    if (mUnk_a4 == 0xff || c->mUnk_a4 == 0xff || mUnk_a4 == c->mUnk_a4) {
+                                        if (data_ov000_020caacc[(u8) (mUnk_aa + c->mUnk_aa * 4)](this, c) != 0) {
                                             mUnk_a0 |= i;
                                             c->mUnk_a0 |= f;
                                             if (e != 0) {

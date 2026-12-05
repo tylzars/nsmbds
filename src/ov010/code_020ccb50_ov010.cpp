@@ -113,14 +113,9 @@ void UnkStruct_020ccb50::func_ov010_020cd09c() {
     reg_G3_VTX_16 = 0x40000080;
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = 0x4000ff80;
-    s32 x = mUnk_ac.x;
-    s32 y = mUnk_ac.y;
-    s32 z = x - 0x1000;
-    u16 h = (s16) (y >> 5);
-    s32 a = z << 11;
-    reg_G3_VTX_XY = (u16) (a >> 16) | h << 16;
-    y = mUnk_ac.x + 0x1000 << 11 >> 16;
-    reg_G3_VTX_XY = (u16) y | h << 16;
+    u16 h = (s16) (mUnk_ac.y >> 5);
+    reg_G3_VTX_XY = (u16) (mUnk_ac.x - 0x1000 << 11 >> 16) | h << 16;
+    reg_G3_VTX_XY = (u16) (mUnk_ac.x + 0x1000 << 11 >> 16) | h << 16;
     reg_G3_END_VTXS = 0;
 }
 

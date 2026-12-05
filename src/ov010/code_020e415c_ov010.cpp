@@ -794,9 +794,7 @@ void UnkStruct_020e6334::func_ov010_020e4710() {
     UnkStruct_020391f8 b(mUnk_6c);
     UnkStruct_020e6320 *v2 = mUnk_144;
     for (i = 0; i < mUnk_90; i++) {
-        a.x = v2->mUnk_04.x;
-        a.y = v2->mUnk_04.y;
-        a.z = v2->mUnk_04.z;
+        a = v2->mUnk_04;
         func_ov000_020a04c0(&a, &b, 1);
         func_0200d578(data_ov011_0212f23c[(u8) (v1 << 2) + v2->mUnk_01], a.x, a.y, 0, 0, 1, 0, 0, 0, 0);
         v2++;

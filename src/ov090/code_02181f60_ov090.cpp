@@ -68,11 +68,10 @@ void UnkStruct_02185244::func_ov090_0218316c(s32 a) {
 
 s32 UnkStruct_02185244::func_ov090_021830f4(u16 a) {
     s16 v1 = data_02080304[(a >> 4) * 2 + 1];
-    s32 v3 = mUnk_700;
     s32 v2 = mUnk_6f0;
-    s32 b = (s64) v2 * -v1 + 0x800 >> 12;
-    s32 v4 = (vu32) b + v2;
-    mUnk_544.func_ov090_0217e734((s32) ((s64) v3 * v1 + 0x800 >> 12) + 0x18000);
+    s32 v4 = MUL_FIXED12_ROUNDED(v2, -v1);
+    v4 += v2;
+    mUnk_544.func_ov090_0217e734(MUL_FIXED12_ROUNDED(mUnk_700, v1) + 0x18000);
     return v4;
 }
 

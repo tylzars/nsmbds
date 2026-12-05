@@ -285,10 +285,6 @@ void func_0200a594(void) {
     }
 }
 
-static inline u16 func_0200a508_inline(u32 a) {
-    return *(volatile u16 *) &data_02087650[a].mUnk_00;
-}
-
 void func_0200a508(u32 a, u32 b) {
     u16 o;
     u32 t;
@@ -302,7 +298,7 @@ void func_0200a508(u32 a, u32 b) {
     if ((b & 0x30c) == 0x30c && a == data_02087634) {
         data_02087630 = 1;
     }
-    o = func_0200a508_inline(a);
+    o = *(volatile u16 *) &data_02087650[a].mUnk_00;
     t = b ^ o;
     d = &data_02087650[a];
     d->mUnk_00 = b;

@@ -27,7 +27,6 @@ UnkStruct_021246e8 *func_ov010_020d5a98(void) {
 s32 UnkStruct_021246e8::func_v0() {
     u32 v1 = mUnk_08;
     Unk0201f184 *v2 = func_0201f184(mUnk_2be, 0);
-    s16 v3;
     Unk020b2074A a;
     a.mUnk_0c = v2->mUnk_02;
     a.mUnk_0e = v2->mUnk_02 + v2->mUnk_06;
@@ -36,7 +35,7 @@ s32 UnkStruct_021246e8::func_v0() {
     a.mUnk_00 = mUnk_5c.x >> 12;
     a.mUnk_02 = a.mUnk_00;
     a.mUnk_02 += (s16) ((v1 & 0xf00) << 3 >> 7);
-    v3 = v1 & 0xff;
+    s16 v3 = v1 & 0xff;
     a.mUnk_0a = -mUnk_5c.y >> 12;
     if (v1 & 0xf0000000) {
         v3 *= -1;
