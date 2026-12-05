@@ -420,7 +420,7 @@ s32 UnkStruct_021469c4::func_v0() {
     mUnk_ec.z = 0x4800;
     mUnk_120.func_ov000_020a47a0(this, &data_ov040_021464c8, 0);
     mUnk_120.func_ov000_020a4658();
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
+    mUnk_1d0.func_ov000_020ab010(this, &data_ov040_021464bc, 0, &data_ov040_021464b0, 0);
     mUnk_2bd = func_ov000_0209acd4(this, &mUnk_5c);
     mUnk_49d = 0xff;
     if (mUnk_08 & 1) {

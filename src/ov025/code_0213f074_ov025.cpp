@@ -239,8 +239,7 @@ void UnkStruct_0213f074::func_ov025_021401b4() {
 }
 
 void UnkStruct_0213f074::func_ov025_02140004() {
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)
-        ->func_ov000_020ab010(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
+    mUnk_1d0.func_ov000_020ab010(this, &data_ov025_021414c8, &data_ov025_021414bc, &data_ov025_021414d4, 0);
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;

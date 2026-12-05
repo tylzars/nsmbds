@@ -126,7 +126,7 @@ s32 UnkStruct_02148b1c::func_v0() {
     mUnk_9d0.z = 0x1000;
     mUnk_9e0 = 0;
     *mUnk_8bc.mUnk_14 = mUnk_9e0;
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov043_021489d0, 0, 0, 0);
+    mUnk_1d0.func_ov000_020ab010(this, &data_ov043_021489d0, 0, 0, 0);
     for (s32 i = 0; i < 7; i++) {
         mUnk_9e4[i].x = mUnk_9b4.x;
         mUnk_9e4[i].y = mUnk_9b4.y;

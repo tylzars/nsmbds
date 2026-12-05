@@ -196,7 +196,7 @@ s32 UnkStruct_021413e4::func_v0() {
     mUnk_58c = data_ov028_02140e84[mUnk_570];
     mUnk_548 = data_ov028_02140f38[mUnk_570];
     *mUnk_4e4.mUnk_14 = mUnk_548;
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
+    mUnk_1d0.func_ov000_020ab010(this, &data_ov028_02140ef0, 0, &data_ov028_02140efc, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov028_02140f68, 0);
     s32 v2 = MUL_FIXED12_ROUNDED(mUnk_9c.mUnk_06, 0x800);
     mUnk_4d4 = MUL_FIXED12_ROUNDED(v2, mUnk_ec.x);

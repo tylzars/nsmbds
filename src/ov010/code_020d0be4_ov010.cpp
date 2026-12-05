@@ -358,7 +358,7 @@ void UnkStruct_020d0be4::func_ov010_020d4664() {
         VEC_Add((Vec3 *) ((u8 *) &v2 + 4), (Vec3 *) &v3.x, (Vec3 *) ((u8 *) &v2 + 4));
         func_02022220(v2);
         func_02012398(0x7c, &mUnk_5c);
-        ((UnkStruct_020986e0 *) this)->func_ov000_02099884(1);
+        func_ov000_02099884(1);
     }
 }
 
@@ -651,8 +651,8 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3cbc() {
             if (v1 & 2) {
                 mUnk_cc.y = -0x1000;
             }
-            ((UnkStruct_020986e0 *) this)->func_ov000_0209c820(-0x300);
-            if (((UnkStruct_020986e0 *) this)->func_ov000_02098fbc() != 0) {
+            func_ov000_0209c820(-0x300);
+            if (func_ov000_02098fbc() != 0) {
                 func_ov010_020d3e00();
                 return 1;
             }
@@ -713,8 +713,8 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3a30() {
             if (v1 & 2) {
                 mUnk_cc.y = -0x1000;
             }
-            ((UnkStruct_020986e0 *) this)->func_ov000_0209c820(-0x300);
-            if (((UnkStruct_020986e0 *) this)->func_ov000_02098fbc() != 0) {
+            func_ov000_0209c820(-0x300);
+            if (func_ov000_02098fbc() != 0) {
                 func_ov010_020d3e00();
                 return 1;
             }
@@ -890,9 +890,9 @@ BOOL UnkStruct_020d0be4::func_ov010_020d3574() {
         mUnk_5cd++;
         mUnk_5ae = 8;
     } else {
-        ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
-        ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
-        ((UnkStruct_020986e0 *) this)->func_ov000_0209c820(-0x300);
+        func_ov000_020a08a4();
+        func_ov000_0209c85c();
+        func_ov000_0209c820(-0x300);
         func_ov010_020d4b3c();
         if (mUnk_5ae != 0) {
             mUnk_5ae--;
@@ -913,9 +913,9 @@ BOOL UnkStruct_020d0be4::func_ov010_020d34cc() {
         mUnk_5cd++;
         mUnk_5ae = 8;
     } else {
-        ((UnkStruct_020986e0 *) this)->func_ov000_020a08a4();
-        ((UnkStruct_020986e0 *) this)->func_ov000_0209c85c();
-        ((UnkStruct_020986e0 *) this)->func_ov000_0209c820(-0x300);
+        func_ov000_020a08a4();
+        func_ov000_0209c85c();
+        func_ov000_0209c820(-0x300);
         func_ov010_020d4b3c();
         if (mUnk_5ae != 0) {
             mUnk_5ae--;

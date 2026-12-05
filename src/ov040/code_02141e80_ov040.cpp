@@ -713,7 +713,7 @@ s32 UnkStruct_02146734::func_v0() {
     }
     mUnk_518 = 0;
     *mUnk_4bc.mUnk_14 = mUnk_518;
-    ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov040_02146474, 0, 0, 0);
+    mUnk_1d0.func_ov000_020ab010(this, &data_ov040_02146474, 0, 0, 0);
     mUnk_36c.mUnk_04 = 0x20;
     mUnk_36c.mUnk_08 = 0x20;
     mUnk_384.mUnk_04 = 0;

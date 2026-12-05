@@ -736,11 +736,11 @@ s32 UnkStruct_0214539c::func_v0() {
     mUnk_508 = 0;
     mUnk_516 = 0;
     if (mUnk_500 == 0) {
-        ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov034_02144fc8, 0, &data_ov034_02144fd4, 0);
+        mUnk_1d0.func_ov000_020ab010(this, &data_ov034_02144fc8, 0, &data_ov034_02144fd4, 0);
         mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
         func_ov034_02144e5c(&data_ov034_0214550c);
     } else {
-        ((UnkStruct_020a6c28 *) &mUnk_1d0)->func_ov000_020ab010(this, &data_ov034_02144fc8, 0, 0, 0);
+        mUnk_1d0.func_ov000_020ab010(this, &data_ov034_02144fc8, 0, 0, 0);
         mUnk_9c.mUnk_06 = 0;
         mUnk_cc.x = 0;
         func_ov034_02144e5c(&data_ov034_021454f4);
