@@ -217,7 +217,7 @@ from:0x02132150 kind:arm_call to:0x0200e6f4 module:main
 from:0x0213224c kind:arm_call to:0x020a0b64 module:overlay(0)
 from:0x02132280 kind:arm_call to:0x02012398 module:main
 from:0x02132298 kind:load to:0x020ca4cc module:overlay(0)
-from:0x0213229c kind:load to:0x020ca4d0 module:overlay(0)
+from:0x0213229c kind:load to:0x020ca4cc add:0x4 module:overlay(0)
 from:0x021322a0 kind:load to:0x02039208 module:main
 from:0x02132388 kind:load to:0x020ca4cc module:overlay(0)
 from:0x02132468 kind:load to:0x0213249c module:overlay(20)

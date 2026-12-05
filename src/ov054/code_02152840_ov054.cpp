@@ -24,6 +24,8 @@ void *data_ov054_0216cd20[24] = {data_ov054_0216eea4, data_ov054_0216eee4, data_
                                  data_ov054_0216eeb4, data_ov054_0216ef04, data_ov054_0216ef34, data_ov054_0216eea4,
                                  data_ov054_0216ef54, data_ov054_0216eea4, data_ov054_0216eea4, data_ov054_0216eea4,
                                  data_ov054_0216eea4, data_ov054_0216efc4, data_ov054_0216efa4, data_ov054_0216eea4};
+u16 data_ov054_02171720[2];
+u16 data_ov054_02171724[2];
 
 s32 UnkStruct_0216ccd8::func_v6() {
     if (func_01ffa9a0() - mUnk_64 > 0xee8f6) {

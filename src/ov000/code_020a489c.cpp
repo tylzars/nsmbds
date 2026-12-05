@@ -3561,6 +3561,10 @@ void func_ov000_020a489c(void) {
     data_ov000_020cab14 = data_02088bd8;
 }
 
+u16 data_ov000_020cab10;
+u16 data_ov000_020cab0c;
+s32 data_ov000_020cab18;
+s32 data_ov000_020cab14;
 Unk020cac04 data_ov000_020cab5c[17] = {
     data_ov000_020c6fd0, data_ov000_020c6fc8, data_ov000_020c6f40, data_ov000_020c6fb8, data_ov000_020c6f18,
     data_ov000_020c6fd8, data_ov000_020c6f58, data_ov000_020c6f60, data_ov000_020c6f20, data_ov000_020c6f88,

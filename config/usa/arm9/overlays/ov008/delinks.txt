@@ -20,6 +20,7 @@ src/ov008/code_020cc630.cpp:
 src/ov008/code_020ccc04.cpp:
     .text       start:0x020ccc04 end:0x020cd340
     .init       start:0x020e4d14 end:0x020e4d64
+    .ctor       start:0x020e57e4 end:0x020e57e8
     .data       start:0x020e58e8 end:0x020e5938
     .bss        start:0x020ee344 end:0x020ee354
 
@@ -27,6 +28,7 @@ src/ov008/code_020ccc04.cpp:
 src/ov008/code_020cd340.cpp:
     .text       start:0x020cd340 end:0x020cd6e8
     .init       start:0x020e4d64 end:0x020e4de4
+    .ctor       start:0x020e57e8 end:0x020e57ec
     .bss        start:0x020ee354 end:0x020ee374
 
 // provisional: file name and boundaries

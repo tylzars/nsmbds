@@ -1214,7 +1214,7 @@ data_ov054_021713c4 kind:data(any) addr:0x021713c4
 data_ov054_021714e0 kind:data(any) addr:0x021714e0
 data_ov054_021715fc kind:data(any) addr:0x021715fc
 data_ov054_02171720 kind:bss addr:0x02171720
-data_ov054_02171724 kind:bss addr:0x02171724
+data_ov054_02171724 kind:bss(size=0x4) addr:0x02171724
 data_ov054_02171728 kind:bss addr:0x02171728
 data_ov054_02171730 kind:bss addr:0x02171730
 data_ov054_02171738 kind:bss addr:0x02171738
@@ -1239,16 +1239,16 @@ data_ov054_021717c8 kind:bss addr:0x021717c8
 _ZGVv1$6913 kind:bss addr:0x021717d0 local
 @6916 kind:bss addr:0x021717d4 local
 v1$6913 kind:bss(size=0xb8) addr:0x021717e0 local
-data_ov054_02171898 kind:bss addr:0x02171898
-data_ov054_0217189c kind:bss addr:0x0217189c
+data_ov054_02171898 kind:bss(size=0x2) addr:0x02171898
+data_ov054_0217189c kind:bss(size=0x8) addr:0x0217189c
 data_ov054_021718a4 kind:bss addr:0x021718a4
 data_ov054_021718a8 kind:bss addr:0x021718a8
-data_ov054_021718b8 kind:bss addr:0x021718b8
+data_ov054_021718b8 kind:bss(size=0x50) addr:0x021718b8
 _ZGVv1$6363 kind:bss addr:0x02171908 local
 @6365 kind:bss addr:0x0217190c local
 v1$6363 kind:bss addr:0x02171918 local
 data_ov054_02171954 kind:bss addr:0x02171954
-data_ov054_0217199c kind:bss addr:0x0217199c
+data_ov054_0217199c kind:bss(size=0xc80) addr:0x0217199c
 data_ov054_0217261c kind:bss(size=0x8) addr:0x0217261c
 data_ov054_02172624 kind:bss(size=0x8) addr:0x02172624
 data_ov054_0217262c kind:bss addr:0x0217262c

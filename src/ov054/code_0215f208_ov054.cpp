@@ -12,6 +12,7 @@ Unk021718b8 data_ov054_021718b8[5] = {
     {0, (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f7e4},
     {0, (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f794},
     {&UnkStruct_0215fe4c::func_ov054_0215f748, (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f710}};
+UnkStruct_0215fe4c *data_ov054_021718a4;
 Unk0215fe4cFn data_ov054_021718a8[2] = {(Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f6d8,
                                         (Unk0215fe4cFn) &UnkStruct_0215fe4c::func_ov054_0215f400};
 

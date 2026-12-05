@@ -24,6 +24,7 @@ Unk02171954 data_ov054_02171954[3] = {
     {0, &UnkStruct_021702c8::func_ov054_02164e68, 0},
     {0, &UnkStruct_021702c8::func_ov054_0216511c, 0},
     {&UnkStruct_021702c8::func_ov054_02164e24, &UnkStruct_021702c8::func_ov054_02164a84, 0}};
+Unk0217199c data_ov054_0217199c;
 
 static inline void func_ov054_02165cb8_inline2(s16 a, s16 c) {
     reg_G3_TEXCOORD = (u16) a | c << 16;
