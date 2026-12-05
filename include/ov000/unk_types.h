@@ -137,8 +137,7 @@ extern u8 *data_ov000_020cad04;
 
 extern u8 *data_ov000_020cad10;
 
-typedef struct Unk020cad28 Unk020cad28;
-extern Unk020cad28 *data_ov000_020cad28;
+extern u32 *data_ov000_020cad28;
 
 extern u8 *data_ov000_020cad30;
 

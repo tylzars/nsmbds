@@ -17,8 +17,8 @@ class UnkStruct_020b2408;
 #include "ov000/unk_types.h"
 
 struct Unk020af0ccA {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ u16 *mUnk_00;
+    /* 04 */ u16 *mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[2];
 };

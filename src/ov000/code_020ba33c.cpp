@@ -517,7 +517,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     mUnk_a8f4[c].mUnk_04 = 0;
     mUnk_a8f4[c].mUnk_08 = 0;
     mUnk_a8f4[c].mUnk_0c = 0;
-    mUnk_a940 = 0;
+    mUnk_a93c.mUnk_04 = 0;
     mUnk_52a = 0;
     mUnk_52b = 7;
     for (g = 0; g < 3; g++) {
@@ -1147,7 +1147,7 @@ s32 UnkStruct_020ba98c::func_v6() {
 s32 func_ov000_020baa2c(u32 a) {
     u16 v;
 
-    v = *(u16 *) ((u8 *) func_0201f2e0(func_0201f13c(a)) + 2);
+    v = func_0201f2e0(func_0201f13c(a))->mUnk_02;
     if (v >= 0x4c) {
         v = 0;
     }

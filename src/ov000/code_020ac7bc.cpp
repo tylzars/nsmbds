@@ -1446,11 +1446,10 @@ void UnkStruct_020b2408::func_ov000_020b6ecc() {
                 }
                 mUnk_502[i].mUnk_00 = v;
                 s32 m = v * 3;
-                MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) m << 6), (void *) (p + data_ov000_020c7264[i]), 0xc0);
+                MIi_CpuCopy16(data_ov000_020cad38 + ((u16) m << 6), p + data_ov000_020c7264[i], 0xc0);
                 m = (u16) m;
                 m += 12;
-                MIi_CpuCopy16((u8 *) data_ov000_020cad38 + ((u16) m << 6),
-                              (void *) (p + data_ov000_020c7264[i] + 0x800), 0xc0);
+                MIi_CpuCopy16(data_ov000_020cad38 + ((u16) m << 6), p + data_ov000_020c7264[i] + 0x800, 0xc0);
             }
         } else if (e & b) {
             if (r7 & b) {
@@ -1555,7 +1554,7 @@ void UnkStruct_020b2408::func_ov000_020b6b5c() {
         v.func_ov054_02162f00(mUnk_478[r5]);
         v.x = v.x + 0x100000;
         v.func_ov054_02162f00(mUnk_478[r5]);
-        if (data_ov000_020cadb4[r5] == 0x1000 && mUnk_a940 == 0) {
+        if (data_ov000_020cadb4[r5] == 0x1000 && mUnk_a93c.mUnk_04 == 0) {
             func_ov000_020ad65c();
         }
     }
@@ -4905,7 +4904,7 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
             return;
         }
         i = b - 0x100;
-        v = ((u32 *) data_ov000_020cad28)[i];
+        v = data_ov000_020cad28[i];
         if (data_ov000_020cacbc == 0x17) {
             v = func_ov000_020afb68(v, i);
         }
@@ -4921,7 +4920,7 @@ void UnkStruct_020b2408::func_ov000_020af96c() {
     u16 i;
 
     if (data_ov000_020cad28 == 0) {
-        data_ov000_020cad28 = (Unk020cad28 *) func_0204c0c4(0x1400);
+        data_ov000_020cad28 = (u32 *) func_0204c0c4(0x1400);
     }
     MIi_CpuClear16(0, data_ov000_020cad28, 0x1400);
     i = data_ov000_020cacbc;
@@ -4934,7 +4933,7 @@ void UnkStruct_020b2408::func_ov000_020af96c() {
     if (e) {
         return;
     }
-    func_02008934(0x4e, (u8 *) data_ov000_020cad28 + 0xc00);
+    func_02008934(0x4e, data_ov000_020cad28 + 0x300);
 }
 
 s32 UnkStruct_020b2408::func_ov000_020af8f0(u16 b, u16 c, s32 d) {
@@ -5112,8 +5111,8 @@ void UnkStruct_020b2408::func_ov000_020af30c(u16 b, u16 c, u16 d, s32 e) {
         Unk020af0ccA *v6 = p->mUnk_8bc;
         Unk020af0ccA *e2 = &v6[r];
 
-        v6[r].mUnk_00 = (s32) p->func_ov000_020b02bc(b, (c & 0xfff0));
-        e2->mUnk_04 = (s32) p->func_ov000_020b02bc(b, (u16) (c & 0xfff0) + 8);
+        v6[r].mUnk_00 = p->func_ov000_020b02bc(b, (c & 0xfff0));
+        e2->mUnk_04 = p->func_ov000_020b02bc(b, (u16) (c & 0xfff0) + 8);
         e2->mUnk_08 = f << 2;
         r++;
     }
@@ -5214,7 +5213,7 @@ void UnkStruct_020b2408::func_ov000_020aef4c(s32 b) {
     v.y -= d;
     v.x = e;
     v.y -= 0x10000;
-    g = (Unk020bbbdcG *) ((u8 *) mUnk_a864 + b * 0x30);
+    g = mUnk_a864[b].mUnk_00;
     lo = e & 0xffff;
     q = v.y;
     x = -q;
@@ -5316,7 +5315,7 @@ void UnkStruct_020b2408::func_ov000_020aeb70(s32 b) {
     u16 i;
     u16 j;
     s32 z = 0;
-    d = ((Unk020adc74C *) func_0201f280(func_0201f118(data_0208b0a0[b]->mUnk_12)))->mUnk_02;
+    d = func_0201f280(func_0201f118(data_0208b0a0[b]->mUnk_12))->mUnk_02;
     mUnk_494[b].mUnk_00 = d;
     f = (data_ov000_020caf18[b].mUnk_08 >> 12) - 0x80;
     if (d == 0xff00) {
@@ -5364,7 +5363,7 @@ void UnkStruct_020b2408::func_ov000_020aea4c(s32 b) {
     u16 e;
     u32 d;
     d = func_0201f0f4(data_0208b0a0[b]->mUnk_12);
-    e = ((Unk020adc74C *) func_0201f220(d))->mUnk_02;
+    e = func_0201f220(d)->mUnk_02;
     f = ((Unk020adc74C *) func_0201f220(d))->mUnk_0e;
     if (f & 0x8000) {
         f |= -0x10000;
@@ -5430,7 +5429,7 @@ void UnkStruct_020b2408::func_ov000_020ae7c0() {
         p->mUnk_a8e0 = 0;
         p->mUnk_a8e4 = 0;
         data_ov000_020cac74 = 0;
-        p->func_ov000_020adc74((UnkStruct_02039208 *) ((u8 *) data_ov000_020caeb8 + (c << 4)), c);
+        p->func_ov000_020adc74(&data_ov000_020caeb8[c], c);
         p->func_ov000_020adb50(c);
         p->func_ov000_020ad270(c);
         p->func_ov000_020ad690(c);
@@ -5448,8 +5447,8 @@ void UnkStruct_020b2408::func_ov000_020ae7c0() {
         q = data_ov000_020cad30;
         for (i = 0; i < data_ov000_020cac6c; i++) {
             t = &p->mUnk_8bc[i];
-            MIi_CpuCopy16((u16 *) q + t->mUnk_08, (void *) t->mUnk_00, 4);
-            MIi_CpuCopy16((u16 *) q + (t->mUnk_08 + 2), (void *) t->mUnk_04, 4);
+            MIi_CpuCopy16((u16 *) q + t->mUnk_08, t->mUnk_00, 4);
+            MIi_CpuCopy16((u16 *) q + (t->mUnk_08 + 2), t->mUnk_04, 4);
         }
         data_ov000_020cac6c = 0;
     }
@@ -5663,8 +5662,7 @@ void UnkStruct_020b2408::func_ov000_020adff0() {
 }
 
 void UnkStruct_020b2408::func_ov000_020adc74(UnkStruct_02039208 *b, u16 c) {
-    u8 *h0 = (u8 *) mUnk_a864;
-    Unk020bbbdcG *g = (Unk020bbbdcG *) (h0 + c * 0x30);
+    Unk020bbbdcG *g = mUnk_a864[c].mUnk_00;
     s32 d;
     s32 e;
     s32 f;
@@ -5917,9 +5915,9 @@ void UnkStruct_020b2408::func_ov000_020ad690(s32 b) {
 }
 
 void UnkStruct_020b2408::func_ov000_020ad65c() {
-    Unk020ac7bcB *p = (Unk020ac7bcB *) &mUnk_a93c;
+    Unk020ac7bcB *p = &mUnk_a93c;
 
-    mUnk_a93c = 0;
+    mUnk_a93c.mUnk_00 = 0;
     p->mUnk_04 = 0x1800;
     p->mUnk_08 = 0x60;
     p->mUnk_0c = 0x1800;
@@ -5932,12 +5930,12 @@ void UnkStruct_020b2408::func_ov000_020ad594(UnkStruct_020391e8 *b) {
 
     b->mUnk_04 = 0;
     b->mUnk_08 = 0;
-    if (mUnk_a940 == 0) {
+    if (mUnk_a93c.mUnk_04 == 0) {
         return;
     }
-    p = (Unk020ac7bcB *) &mUnk_a93c;
+    p = &mUnk_a93c;
     d = ((func_0200e6f4() & 0x7fff) << 3) >> 15;
-    if (func_020437f4(&p->mUnk_04, mUnk_a93c, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
+    if (func_020437f4(&p->mUnk_04, mUnk_a93c.mUnk_00, p->mUnk_08, p->mUnk_0c, p->mUnk_10) == 0) {
         return;
     }
     if (p->mUnk_00 != 0) {
@@ -6996,7 +6994,7 @@ u8 data_ov000_020c75b8[13] = {
 s32 *data_ov000_020cad1c;
 u8 data_ov000_020cacd8[2];
 s32 data_ov000_020cacfc;
-Unk020cad28 *data_ov000_020cad28;
+u32 *data_ov000_020cad28;
 u8 data_ov000_020c7c80[108] = {
     0xc,  0xe,  0x1,  0x2,  0x11, 0x10, 0x13, 0x12, 0x15, 0x16, 0xb,  0xd,  0x14, 0xf,  0x17, 0x18, 0xb,  0xd,
     0x1,  0x2,  0xc,  0xe,  0x11, 0x10, 0x14, 0xf,  0x13, 0x12, 0x8,  0xa,  0x7,  0x9,  0x4,  0x6,  0x3,  0x5,
