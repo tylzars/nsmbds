@@ -10,8 +10,7 @@
 
 class UnkStruct_0213b30c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213b30c() {
-    }
+    UnkStruct_0213b30c() {}
     virtual ~UnkStruct_0213b30c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -19,7 +18,7 @@ public:
     virtual BOOL func_v20();
     BOOL func_ov013_0213aef8();
     BOOL func_ov013_0213b110();
-    void func_ov013_0213a414(s32 a);
+    void AdvanceCurrentFunc(s32 a);
     BOOL func_ov013_0213a450(s32 a);
     void func_ov013_0213ad28();
     BOOL func_ov013_0213ae08(u32 a);
@@ -33,9 +32,9 @@ public:
     /* 48c */ s32 mUnk_48c;
     /* 490 */ s32 mUnk_490;
     /* 494 */ s32 mUnk_494;
-    /* 498 */ void (UnkStruct_0213b30c::*mUnk_498)(s32);
-    BOOL func_ov013_0213b1dc(void (UnkStruct_0213b30c::*b)(s32), s32 c);
-    /* 4a0 */ s16 mUnk_4a0;
+    /* 498 */ void (UnkStruct_0213b30c::*mCurrentFunc)(s32);
+    BOOL SetCurrentFunc(void (UnkStruct_0213b30c::*b)(s32), s32 c);
+    /* 4a0 */ s16 mCurrentFuncStep;
     /* 4a2 */ s16 mUnk_4a2;
     /* 4a4 */ u16 mUnk_4a4;
     /* 4a6 */ u16 mUnk_4a6;

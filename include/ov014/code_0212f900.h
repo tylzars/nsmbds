@@ -18,8 +18,7 @@ typedef void (UnkStruct_021330fc::*Unk021330fcFn)(s32);
 
 class UnkStruct_021330fc : public UnkStruct_020cee34 {
 public:
-    UnkStruct_021330fc() {
-    }
+    UnkStruct_021330fc() {}
     virtual ~UnkStruct_021330fc() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -38,8 +37,8 @@ public:
     void func_ov014_0213209c();
     void func_ov014_021320f0();
     void func_ov014_02132264();
-    void func_ov014_02132d00(s32 a);
-    BOOL func_ov014_02132d68(Unk021330fcFn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk021330fcFn a, s32 b);
     void func_ov014_02131a18();
     BOOL func_ov014_02131650();
     virtual void func_v51();
@@ -78,7 +77,7 @@ public:
     /* 59c */ s32 mUnk_59c;
     /* 5a0 */ s32 mUnk_5a0;
     /* 5a4 */ s32 mUnk_5a4;
-    /* 5a8 */ Unk021330fcFn mUnk_5a8;
+    /* 5a8 */ Unk021330fcFn mCurrentFunc;
     /* 5b0 */ Unk021330fcFn mUnk_5b0;
     /* 5b8 */ UnkStruct_020030a4 mUnk_5b8;
     /* 628 */ UnkStruct_020030a4 mUnk_628;
@@ -132,7 +131,7 @@ public:
     /* 7b1 */ u8 mUnk_7b1;
     /* 7b2 */ u8 mUnk_7b2;
     /* 7b3 */ u8 mUnk_7b3;
-    /* 7b4 */ s8 mUnk_7b4;
+    /* 7b4 */ s8 mCurrentFuncStep;
     /* 7b5 */ u8 pad_7b5[3];
     /* 7b8 */ u32 mUnk_7b8[8];
     /* 7d8 */ u8 mUnk_7d8;

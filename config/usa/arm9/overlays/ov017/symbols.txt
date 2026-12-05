@@ -50,9 +50,9 @@ _ZN24UnkStruct_ov017_0212f9008func_v61EP18UnkStruct_020a4820P18UnkStruct_020986e
 _ZN24UnkStruct_ov017_0212f9008func_v60EP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x4) addr:0x02132e00
 _ZN24UnkStruct_ov017_0212f90019func_ov017_02132e04Ev kind:function(arm,size=0x90) addr:0x02132e04
 _ZN24UnkStruct_ov017_0212f90019func_ov017_02132e94Ev kind:function(arm,size=0x54) addr:0x02132e94
-_ZN24UnkStruct_ov017_0212f90019func_ov017_02132ee8Ev kind:function(arm,size=0x48) addr:0x02132ee8
-_ZN24UnkStruct_ov017_0212f90019func_ov017_02132f30EPMS_FivE kind:function(arm,size=0x8) addr:0x02132f30
-_ZN24UnkStruct_ov017_0212f90019func_ov017_02132f38EPMS_FivE kind:function(arm,size=0x8c) addr:0x02132f38
+_ZN24UnkStruct_ov017_0212f90027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02132ee8
+_ZN24UnkStruct_ov017_0212f90018SetCurrentFuncOnlyEPMS_FivE kind:function(arm,size=0x8) addr:0x02132f30
+_ZN24UnkStruct_ov017_0212f90014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02132f38
 _Z19func_ov017_02132fc4v kind:function(arm,size=0x3c) addr:0x02132fc4
 _Z19func_ov017_02133000v kind:function(arm,size=0x40) addr:0x02133000
 _ZN18UnkStruct_02133d1cD1Ev kind:function(arm,size=0x78) addr:0x02133040
@@ -66,8 +66,8 @@ _ZN18UnkStruct_02133d1c7func_v9Ev kind:function(arm,size=0x8) addr:0x02133240
 _ZN18UnkStruct_02133d1c8func_v20Ev kind:function(arm,size=0x40) addr:0x02133248
 _ZN18UnkStruct_02133d1c7func_v0Ev kind:function(arm,size=0x7c) addr:0x02133288
 _ZN18UnkStruct_02133d1c19func_ov017_02133304Ei kind:function(arm,size=0x430) addr:0x02133304
-_ZN18UnkStruct_02133d1c19func_ov017_02133734Ei kind:function(arm,size=0x34) addr:0x02133734
-_ZN18UnkStruct_02133d1c19func_ov017_02133768EMS_FiiEi kind:function(arm,size=0xd4) addr:0x02133768
+_ZN18UnkStruct_02133d1c18AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02133734
+_ZN18UnkStruct_02133d1c14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02133768
 _Z19func_ov017_0213383cv kind:function(arm,size=0x58) addr:0x0213383c
 data_ov017_02133894 kind:data(any) addr:0x02133894
 data_ov017_02133898 kind:data(any) addr:0x02133898

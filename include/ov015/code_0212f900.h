@@ -29,8 +29,7 @@ public:
     static void *operator new(unsigned long size) {
         return UnkStruct_0201325c::operator new(size);
     }
-    UnkStruct_0213473c() {
-    }
+    UnkStruct_0213473c() {}
     virtual ~UnkStruct_0213473c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -47,9 +46,9 @@ public:
     void func_ov015_021305f4(s32 a, s32 b, s16 c);
     void func_ov015_0213067c(s32 a, s32 b, s16 c);
     void func_ov015_02130704();
-    void func_ov015_02130768(s32 a);
+    void AdvanceCurrentFunc(s32 a);
     BOOL func_ov015_021307bc();
-    BOOL func_ov015_02132e98(Unk0213473cFn a, s32 b);
+    BOOL SetCurrentFunc(Unk0213473cFn a, s32 b);
     BOOL func_ov015_02130c90();
     BOOL func_ov015_02130e8c();
     BOOL func_ov015_02131064(s32 a);
@@ -103,8 +102,8 @@ public:
     /* 6ac */ UnkStruct_020391f8 mUnk_6ac;
     /* 6b8 */ UnkStruct_020391f8 mUnk_6b8;
     /* 6c4 */ UnkStruct_020391f8 mUnk_6c4;
-    /* 6d0 */ Unk0213473cFn mUnk_6d0;
-    /* 6d8 */ s16 mUnk_6d8;
+    /* 6d0 */ Unk0213473cFn mCurrentFunc;
+    /* 6d8 */ s16 mCurrentFuncStep;
     /* 6da */ s16 mUnk_6da;
     /* 6dc */ s16 mUnk_6dc;
     /* 6de */ u16 mUnk_6de;
