@@ -104,7 +104,7 @@ public:
     virtual s32 func_v1();
     virtual s32 func_v7();
     virtual void func_v18() = 0;
-    virtual s8 * func_v19(s32 a) = 0;
+    virtual char *func_v19(s32 a) = 0;
     virtual void func_v20(s32 a) = 0;
     void func_ov130_02126c7c();
     void func_ov130_02126fc8();
@@ -321,7 +321,7 @@ public:
     }
     virtual ~UnkStruct_021389d0() {}
     virtual void func_v18();
-    virtual s8 * func_v19(s32 a);
+    virtual char *func_v19(s32 a);
     virtual void func_v20(s32 a);
 };
 
@@ -1003,7 +1003,7 @@ public:
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual void func_v18();
-    virtual s8 * func_v19(s32 a);
+    virtual char *func_v19(s32 a);
     virtual void func_v20(s32 a);
 };
 
@@ -1138,7 +1138,7 @@ extern const s16 data_ov130_02137c20[2][2];
 
 extern u16 data_ov130_02137de4;
 
-extern s8 *data_ov130_02138980[];
+extern char *data_ov130_02138980[];
 
 extern u8 data_ov130_0213ac64;
 

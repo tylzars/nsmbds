@@ -59,10 +59,10 @@ s32 UnkStruct_02138904::func_v0() {
     GX_LoadBGExtPltt(v1, 0x6000, 0x200);
     GX_EndLoadBGExtPltt();
     func_020087c0(v1);
-    MIi_CpuClear16(0, (void *) 0x05000000, 2);
-    MIi_CpuClear16(0, (void *) 0x05000400, 2);
+    MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
+    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     func_02008784(0xd503, G2_GetBG3ScrPtr());
-    func_02008784(0xc80e, (void *) 0x06400000);
+    func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
     v1 = func_020087f0(0xc80a);
     GX_LoadOBJPltt(v1, 0, 0x200);
     func_020087c0(v1);
@@ -76,10 +76,10 @@ s32 UnkStruct_02138904::func_v0() {
     v1 = func_020087f0(0xc809);
     GXS_LoadBGPltt(v1, 0, 0x200);
     func_020087c0(v1);
-    MIi_CpuClear16(0, (void *) 0x05000400, 2);
+    MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     func_02008784(0xc805, G2S_GetBG1ScrPtr());
     func_02008784(0xc807, G2S_GetBG3ScrPtr());
-    func_02008784(0xc80e, (void *) 0x06600000);
+    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
     v1 = func_020087f0(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     func_020087c0(v1);

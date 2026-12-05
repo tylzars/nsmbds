@@ -45,6 +45,7 @@
 #include "main/code_0200a234.h"
 #include "code_0207d1b8.h"
 #include "autoload_3/data_0208b584.h"
+#include "registers.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
@@ -57,20 +58,20 @@ s32 UnkStruct_02126a38::func_v1() {
     func_02024ee0();
     mUnk_64 = 1;
     func_v18();
-    *((vu32 *) 0x04001000) |= 0x10000;
+    reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
-    *((vu32 *) 0x04001000) = *((vu32 *) 0x04001000) & 0xffcfffef;
-    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x7000000;
-    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x38000000;
-    *((vu16 *) 0x04000304) = *((vu16 *) 0x04000304) | 0x8000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
+    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     GX_SetBankForBG(3);
     GX_SetBankForOBJ(0x10);
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
-    *((vu16 *) 0x04000304) = *((vu16 *) 0x04000304) | 0x8000;
-    *((vu16 *) 0x0400000a) = *((vu16 *) 0x0400000a) & 0x43 | (u8) 0x10;
-    *((vu16 *) 0x0400100a) = *((vu16 *) 0x0400100a) & 0x43 | 0x10;
+    reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
+    reg_G2_BG1CNT = reg_G2_BG1CNT & 0x43 | 0x10;
+    reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & 0x43 | 0x10;
     b = (u8 *) G2_GetBG1CharPtr() + 0x400;
     func_02067258(data_02039218, (u16 *) b);
     a = (u8 *) G2S_GetBG1CharPtr() + 0x400;

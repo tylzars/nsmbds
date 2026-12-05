@@ -414,7 +414,7 @@ void func_ov130_02122db8(void) {
 
 void func_ov130_02122d88(void) {
     func_02060bbc();
-    func_02060bec((void *) (data_ov130_02139c60), (void *) ((void *) 0x1000), data_0208b57c);
+    func_02060bec((void *) (data_ov130_02139c60), ((void *) 0x1000), data_0208b57c);
 }
 
 s32 func_ov130_02122d78(void) {

@@ -104,7 +104,7 @@ s32 UnkStruct_02138af8::func_v0() {
     MIi_CpuCopyFast((const u32 *) G2_GetBG3ScrPtr(), v11, v6);
     func_020087c0(v5);
     func_02008784(0xd500, G2S_GetBG2ScrPtr());
-    func_02008784(0xc80e, (void *) 0x06600000);
+    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
     void *v7 = func_020087f0(0xc80a);
     GXS_LoadOBJPltt(v7, 0, 0x200);
     func_020087c0(v7);

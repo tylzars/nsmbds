@@ -66,9 +66,9 @@ void UnkStruct_02139140::func_v20(s32 a) {
         u32 v4 = (u32) data_ov130_02137bf0 / 10;
         for (v5 = 0; v5 < v4; v5++) {
             if (v3 == data_ov130_02137df8[v5].mUnk_00) {
-                data_ov130_02137dec = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_02)[v5];
-                data_ov130_02137de0 = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_04)[v5];
-                data_ov130_02137de8 = *(s16 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_06)[v5];
+                data_ov130_02137dec = data_ov130_02137df8[v5].mUnk_02;
+                data_ov130_02137de0 = data_ov130_02137df8[v5].mUnk_04;
+                data_ov130_02137de8 = data_ov130_02137df8[v5].mUnk_06;
                 data_ov130_021395e4 = *(u8 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_08)[v5];
                 break;
             }
@@ -77,14 +77,11 @@ void UnkStruct_02139140::func_v20(s32 a) {
     mUnk_64 = 0;
 }
 
-s8 *UnkStruct_02139140::func_v19(s32 a) {
-    s8 *v1[27] = {
-        (s8 *) "HANACHAN", (s8 *) "SNOWBALL",   (s8 *) "LUIGI",    (s8 *) "COIN",        (s8 *) "MEMORY",
-        (s8 *) "BOMROOM",  (s8 *) "PACHINKO",   (s8 *) "TAMAIRE",  (s8 *) "JUMP",        (s8 *) "JUMP2",
-        (s8 *) "AMIDA",    (s8 *) "FLOWER",     (s8 *) "BOMTHROW", (s8 *) "SPEED",       (s8 *) "CARD",
-        (s8 *) "TERESA",   (s8 *) "BLACKJACK",  (s8 *) "PANEL",    (s8 *) "TRAMPOLINE2", (s8 *) "MOGURA",
-        (s8 *) "TAMAYOKE", (s8 *) "INDIPORKER", (s8 *) "RIVERSI",  (s8 *) "BALLOON",     (s8 *) "SNOWWAR",
-        (s8 *) "MCARLO",   (s8 *) "TITLE",
+char *UnkStruct_02139140::func_v19(s32 a) {
+    char *v1[27] = {
+        "HANACHAN",    "SNOWBALL", "LUIGI",    "COIN",       "MEMORY",  "BOMROOM", "PACHINKO", "TAMAIRE",   "JUMP",
+        "JUMP2",       "AMIDA",    "FLOWER",   "BOMTHROW",   "SPEED",   "CARD",    "TERESA",   "BLACKJACK", "PANEL",
+        "TRAMPOLINE2", "MOGURA",   "TAMAYOKE", "INDIPORKER", "RIVERSI", "BALLOON", "SNOWWAR",  "MCARLO",    "TITLE",
     };
     return v1[a];
 }
@@ -118,4 +115,3 @@ s32 UnkStruct_02139140::func_v0() {
     func_02006674(1);
     return 1;
 }
-

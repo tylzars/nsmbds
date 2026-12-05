@@ -97,7 +97,7 @@ s32 UnkStruct_02138f3c::func_v0() {
         func_02008784(0xd802, G2_GetBG2ScrPtr());
         func_02008784(0xc807, G2_GetBG3ScrPtr());
         func_02008784(0xc808, (u8 *) G2_GetBG3ScrPtr() + 0x800);
-        func_02008784(0xc80e, (void *) 0x6400000);
+        func_02008784(0xc80e, (void *) HW_OBJ_VRAM);
         v3 = func_020087f0(0xc80a);
         GX_LoadOBJPltt(v3, 0, 0x200);
         func_020087c0(v3);
@@ -121,7 +121,7 @@ s32 UnkStruct_02138f3c::func_v0() {
         v3 = func_020087f0(0xc809);
         GXS_LoadBGPltt(v3, 0, 0x200);
         func_020087c0(v3);
-        func_02008784(0xc80e, (void *) 0x6600000);
+        func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
         v3 = func_020087f0(0xc80a);
         GXS_LoadOBJPltt(v3, 0, 0x200);
         func_020087c0(v3);

@@ -67,7 +67,7 @@ s32 UnkStruct_02138a58::func_v0() {
     GXS_LoadBGPltt(v1, 0, 0x200);
     func_020087c0(v1);
     func_02008784(0xc807, G2S_GetBG3ScrPtr());
-    func_02008784(0xc80e, (void *) 0x06600000);
+    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
     v1 = func_020087f0(0xc80a);
     GXS_LoadOBJPltt(v1, 0, 0x200);
     func_020087c0(v1);

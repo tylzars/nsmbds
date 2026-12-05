@@ -18,13 +18,8 @@ public:
     /* 08 */ NNSG3dResTex *mUnk_08;
 };
 
-typedef struct Unk0212509cA {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0212509cA;
-
 typedef struct Unk0212509cB {
-    /* 00 */ Unk0212509cA *mUnk_00;
+    /* 00 */ NNSG3dAnmObj *mUnk_00;
     /* 04 */ u8 mUnk_04;
 } Unk0212509cB;
 

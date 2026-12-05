@@ -192,7 +192,7 @@ void UnkStruct_02126a38::func_ov130_02126c7c() {
         } else {
             s32 v7 = v1 + (v4 - 4);
             s32 v9;
-            s8 *v8;
+            char *v8;
             if (v7 >= 0 && v7 < mUnk_68) {
                 v8 = func_v19(v7);
             } else {
