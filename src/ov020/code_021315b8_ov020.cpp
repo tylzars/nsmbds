@@ -555,12 +555,12 @@ s32 UnkStruct_021331e8::func_v3() {
     return TRUE;
 }
 
-const s32 data_ov020_02132f10[] = {0x1000, -0x1000};
-const s32 data_ov020_02132f00[] = {0x1400, -0x1400};
-const s32 data_ov020_02132f08[] = {0x1c00, -0x1c00};
-Unk021331e8Fn data_ov020_02133550 = data_ov020_021331b0;
-Unk021331e8Fn data_ov020_02133548 = data_ov020_021331c0;
-Unk021331e8Fn data_ov020_02133540 = data_ov020_021331b8;
-const Unk020a47a0 data_ov020_02132f18 = {0, 0xd000, 0xc000, 0xf000, 6, 0, 0x13, 0x1f8, 0x8000, func_ov000_02098c78};
-Unk0204c9a4W data_ov020_021331c8 = {{func_ov020_02132718, 0x21, 0x2e}, 0};
 Unk0204c9a4W data_ov020_021331d4 = {{func_ov020_021326ec, 0x22, 0x2f}, 0};
+const Unk020a47a0 data_ov020_02132f18 = {0, 0xd000, 0xc000, 0xf000, 6, 0, 0x13, 0x1f8, 0x8000, func_ov000_02098c78};
+Unk021331e8Fn data_ov020_02133550 = &UnkStruct_021331e8::func_ov020_0213203c;
+const s32 data_ov020_02132f10[] = {0x1000, -0x1000};
+Unk021331e8Fn data_ov020_02133548 = &UnkStruct_021331e8::func_ov020_02131f7c;
+Unk0204c9a4W data_ov020_021331c8 = {{func_ov020_02132718, 0x21, 0x2e}, 0};
+Unk021331e8Fn data_ov020_02133540 = &UnkStruct_021331e8::func_ov020_02131c54;
+const s32 data_ov020_02132f08[] = {0x1c00, -0x1c00};
+const s32 data_ov020_02132f00[] = {0x1400, -0x1400};

@@ -29,21 +29,7 @@ struct Unk02132eb0 {
 
 extern const u8 data_ov020_02132ea8[];
 extern const Unk02132eb0 data_ov020_02132eb0[];
-extern Unk021330a4Fn data_ov020_02133050;
 
-extern Unk021330a4Fn data_ov020_02133020;
-extern Unk021330a4Fn data_ov020_02133028;
-extern Unk021330a4Fn data_ov020_02133030;
-extern Unk021330a4Fn data_ov020_02133038;
-extern Unk021330a4Fn data_ov020_02133040;
-extern Unk021330a4Fn data_ov020_02133048;
-extern Unk021330a4Fn data_ov020_02133058;
-extern Unk021330a4Fn data_ov020_02133060;
-extern Unk021330a4Fn data_ov020_02133068;
-extern Unk021330a4Fn data_ov020_02133070;
-extern Unk021330a4Fn data_ov020_02133078;
-extern Unk021330a4Fn data_ov020_02133080;
-extern Unk021330a4Fn data_ov020_02133088;
 extern const Unk020a47a0 data_ov020_02132ec8;
 extern const Unk020a47a0 data_ov020_02132ee4;
 

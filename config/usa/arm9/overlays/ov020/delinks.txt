@@ -9,7 +9,7 @@
 src/ov020/code_0212f900_ov020.cpp:
     .text       start:0x0212f900 end:0x021315b8
     .rodata     start:0x02132ea8 end:0x02132f00
-    .data       start:0x02133090 end:0x021331b0
+    .data       start:0x02133020 end:0x021331b0
 
 // provisional: file name and boundaries
 src/ov020/code_021315b8_ov020.cpp:
@@ -17,7 +17,7 @@ src/ov020/code_021315b8_ov020.cpp:
     .init       start:0x02132f94 end:0x02132ffc
     .rodata     start:0x02132f00 end:0x02132f34
     .ctor       start:0x02132ffc end:0x02133000
-    .data       start:0x021331c8 end:0x021332f4
+    .data       start:0x021331b0 end:0x021332f4
     .bss        start:0x02133540 end:0x02133558
 
 // provisional: file name and boundaries

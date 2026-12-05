@@ -84,24 +84,24 @@ data_ov020_02132f34 kind:data(any) addr:0x02132f34
 data_ov020_02132f54 kind:data(any) addr:0x02132f54
 __sinit_ov020_02132f94 kind:function(arm,size=0x68) addr:0x02132f94
 .p__sinit_ov020_02132f94 kind:data(word) addr:0x02132ffc
-data_ov020_02133020 kind:data(any) addr:0x02133020
-data_ov020_02133028 kind:data(any) addr:0x02133028
-data_ov020_02133030 kind:data(any) addr:0x02133030
-data_ov020_02133038 kind:data(any) addr:0x02133038
-data_ov020_02133040 kind:data(any) addr:0x02133040
-data_ov020_02133048 kind:data(any) addr:0x02133048
-data_ov020_02133050 kind:data(any) addr:0x02133050
-data_ov020_02133058 kind:data(any) addr:0x02133058
-data_ov020_02133060 kind:data(any) addr:0x02133060
-data_ov020_02133068 kind:data(any) addr:0x02133068
-data_ov020_02133070 kind:data(any) addr:0x02133070
-data_ov020_02133078 kind:data(any) addr:0x02133078
-data_ov020_02133080 kind:data(any) addr:0x02133080
-data_ov020_02133088 kind:data(any) addr:0x02133088
+@6436 kind:data(any) addr:0x02133020 local
+@6539 kind:data(any) addr:0x02133028 local
+@6534 kind:data(any) addr:0x02133030 local
+@6556 kind:data(any) addr:0x02133038 local
+@6551 kind:data(any) addr:0x02133040 local
+@6544 kind:data(any) addr:0x02133048 local
+@6627 kind:data(any) addr:0x02133050 local
+@6561 kind:data(any) addr:0x02133058 local
+@6529 kind:data(any) addr:0x02133060 local
+@6522 kind:data(any) addr:0x02133068 local
+@6487 kind:data(any) addr:0x02133070 local
+@6470 kind:data(any) addr:0x02133078 local
+@6455 kind:data(any) addr:0x02133080 local
+@6440 kind:data(any) addr:0x02133088 local
 data_ov020_02133090 kind:data(any) addr:0x02133090 ambiguous
-data_ov020_021331b0 kind:data(any) addr:0x021331b0
-data_ov020_021331b8 kind:data(any) addr:0x021331b8
-data_ov020_021331c0 kind:data(any) addr:0x021331c0
+@6508 kind:data(any) addr:0x021331b0 local
+@6512 kind:data(any) addr:0x021331b8 local
+@6510 kind:data(any) addr:0x021331c0 local
 data_ov020_021331c8 kind:data(any) addr:0x021331c8 ambiguous
 data_ov020_021331d4 kind:data(any) addr:0x021331d4 ambiguous
 _ZTV18UnkStruct_021331e8 kind:data(word[69]) addr:0x021331e0
@@ -113,6 +113,6 @@ data_ov020_02133550 kind:bss(size=0x8) addr:0x02133550
 _ZGVv1$6278 kind:bss addr:0x02133558 local
 @6281 kind:bss addr:0x0213355c local
 v1$6278 kind:bss(size=0x10) addr:0x02133568 local
-_ZTV18UnkStruct_021330a4 kind:data(any) addr:0x0213309c
+_ZTV18UnkStruct_021330a4 kind:data(word[69]) addr:0x0213309c
 _ZTV18UnkStruct_02133308 kind:data(any) addr:0x02133300
 _ZTV18UnkStruct_02133428 kind:data(word[69]) addr:0x02133420
