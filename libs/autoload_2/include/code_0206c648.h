@@ -19,14 +19,14 @@ typedef struct MICAutoParam {
 } MICAutoParam;
 
 void MicCommonCallback(u32 tag, u32 data, u32 err);
-u32 func_0206c788(void);
+u32 MIC_GetLastSamplingAddress(void);
 u32 MIC_StopAutoSampling(void);
 u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg);
 u32 MIC_StartAutoSampling(MICAutoParam *param);
 u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), u32 arg);
 void MIC_Init(void);
-void func_0206ca8c(PMSleepCallbackInfo *a);
-void func_0206caa4(PMSleepCallbackInfo *a);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a);
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 

@@ -18,11 +18,11 @@ void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
     PMi_AppendList(&data_020961e4, info);
 }
 
-void func_0206caa4(PMSleepCallbackInfo *a) {
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a) {
     PMi_DeleteList(&data_020961dc, a);
 }
 
-void func_0206ca8c(PMSleepCallbackInfo *a) {
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a) {
     PMi_DeleteList(&data_020961e4, a);
 }
 
@@ -139,7 +139,7 @@ u32 MIC_StopAutoSampling(void) {
     return data_020961b4.mUnk_0c;
 }
 
-u32 func_0206c788(void) {
+u32 MIC_GetLastSamplingAddress(void) {
     return ((OSSystemWork *) 0x027ffc00)->mMicLastAddress;
 }
 

@@ -465,7 +465,7 @@ u32 func_020471a0(u32 a, u8 *b) {
 
 typedef struct OSThreadQueue OSThreadQueue;
 extern void OS_SleepThread(OSThreadQueue *queue);
-extern s32 func_0207ce20(struct Unk0207ce20 *a);
+extern s32 IsScanGameInfoMatch(struct Unk0207ce20 *a);
 extern u64 OS_GetTick(void);
 extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
@@ -523,7 +523,7 @@ static inline BOOL func_020472a8_inline(Unk0208c0c0 *a, Unk0208c0c0 *b) {
 void func_020472a8(Unk0208c0c0 *a) {
     u32 i;
 
-    if (func_0207ce20((struct Unk0207ce20 *) a) != 0) {
+    if (IsScanGameInfoMatch((struct Unk0207ce20 *) a) != 0) {
         data_0208b7b8 = 1;
         return;
     }
@@ -2751,7 +2751,7 @@ void func_0204b748(Unk0204ae54 *m) {
     }
     if (m->mUnk_08 != 4 && m->mUnk_08 == 5) {
         DC_InvalidateRange(data_0208b980, 0xc0);
-        if (data_0208b7b4 != 0 && func_0207ce20((Unk0207ce20 *)data_0208b980) != 0) {
+        if (data_0208b7b4 != 0 && IsScanGameInfoMatch((Unk0207ce20 *) data_0208b980) != 0) {
             if (data_0208b7f8 != 0) {
                 data_0208b7f8(data_0208b980);
             }

@@ -262,8 +262,8 @@ typedef struct Unk0204f4e0M {
 } Unk0204f4e0M;
 
 void SPLManager_Update(Unk0204f4e0M *mgr);
-s32 func_0204f614(Unk0204f4e0M *a);
-s32 func_0204f628(Unk0204f4e0M *a);
+s32 SPLManager_UploadPalettes(Unk0204f4e0M *a);
+s32 SPLManager_UploadTextures(Unk0204f4e0M *a);
 s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
 s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
 void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data);

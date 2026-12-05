@@ -99,9 +99,9 @@ void UnkStruct_02019948::func_02019928() {
 void UnkStruct_02019948::func_v3(Vec3 *a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
     data_027e00c8.mFlag &= ~0xa4;
-    func_02058120(&mUnk_60.mRows[3]);
+    NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
     if (a != 0) {
-        func_020580f8(a);
+        NNS_G3dGlbSetBaseScale(a);
     }
     func_02019928();
     func_02019934();
@@ -110,9 +110,9 @@ void UnkStruct_02019948::func_v3(Vec3 *a) {
 void UnkStruct_02019948::func_v4(MtxFx43 *a, Vec3 *b) {
     MI_Copy36B(a, &data_027e0184);
     data_027e00c8.mFlag &= ~0xa4;
-    func_02058120(&a->mRows[3]);
+    NNS_G3dGlbSetBaseTrans(&a->mRows[3]);
     if (b != 0) {
-        func_020580f8(b);
+        NNS_G3dGlbSetBaseScale(b);
     }
     func_02019928();
     func_02019934();

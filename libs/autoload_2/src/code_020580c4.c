@@ -75,12 +75,12 @@ void NNS_G3dGlbFlushP(void) {
     data_027e00c8.mFlag &= ~2;
 }
 
-void func_02058120(Vec3 *a) {
+void NNS_G3dGlbSetBaseTrans(Vec3 *a) {
     data_027e00c8.mPrmBaseTrans = *a;
     data_027e00c8.mFlag &= ~0xa4;
 }
 
-void func_020580f8(const Vec3 *a) {
+void NNS_G3dGlbSetBaseScale(const Vec3 *a) {
     data_027e00c8.mPrmBaseScale = *a;
     data_027e00c8.mFlag &= ~0xa4;
 }

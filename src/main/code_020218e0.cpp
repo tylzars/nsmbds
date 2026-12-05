@@ -152,8 +152,8 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
     }
     SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_0c, (struct ParticleFileHeader *) mUnk_04);
     if (func_0200565c() == 0) {
-        func_0204f628((struct Unk0204f4e0M *) mUnk_0c);
-        func_0204f614((struct Unk0204f4e0M *) mUnk_0c);
+        SPLManager_UploadTextures((struct Unk0204f4e0M *) mUnk_0c);
+        SPLManager_UploadPalettes((struct Unk0204f4e0M *) mUnk_0c);
     } else {
         SPLManager_UploadTexturesEx((Unk0204f4e0M *) mUnk_0c, (s32(*)(s32, s32)) func_020232c8);
         SPLManager_UploadPalettesEx((Unk0204f4e0M *) mUnk_0c, (s32(*)(s32, s32)) func_020232bc);
@@ -202,8 +202,8 @@ void UnkStruct_02023180::func_02022cb4() {
     mUnk_10->mUnk_3c = 0;
     mUnk_08 = func_02009c64(func_02022d68(), 0);
     SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_10, (struct ParticleFileHeader *) mUnk_08);
-    func_0204f628((struct Unk0204f4e0M *) mUnk_10);
-    func_0204f614((struct Unk0204f4e0M *) mUnk_10);
+    SPLManager_UploadTextures((struct Unk0204f4e0M *) mUnk_10);
+    SPLManager_UploadPalettes((struct Unk0204f4e0M *) mUnk_10);
     b = mUnk_08->mUnk_18;
     c = (u32) data_0208b72c;
     func_02044b14((Unk02044cc8 *) c);

@@ -4,7 +4,7 @@
 #include "code_02066e98.h"
 #include "code_02065cb0.h"
 
-s32 func_0207ce20(Unk0207ce20 *a) {
+s32 IsScanGameInfoMatch(Unk0207ce20 *a) {
     u16 t[4];
     if (a == 0) {
         return 0;

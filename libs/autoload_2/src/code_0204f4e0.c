@@ -59,11 +59,11 @@ void SPLManager_Update(Unk0204f4e0M *mgr) {
     }
 }
 
-s32 func_0204f614(Unk0204f4e0M *a) {
+s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
     return SPLManager_UploadPalettesEx(a, func_0204fcb0);
 }
 
-s32 func_0204f628(Unk0204f4e0M *a) {
+s32 SPLManager_UploadTextures(Unk0204f4e0M *a) {
     return SPLManager_UploadTexturesEx(a, func_0204fce4);
 }
 

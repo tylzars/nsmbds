@@ -35,8 +35,8 @@ void ForceStopStrm(NNSSndStrm *stream) {
 
     if (stream->mStartFlag != 0) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-        func_0206caa4(&stream->mPreSleepInfo);
-        func_0206ca8c(&stream->mPostSleepInfo);
+        PM_DeletePreSleepCallback(&stream->mPreSleepInfo);
+        PM_DeletePostSleepCallback(&stream->mPostSleepInfo);
         stream->mStartFlag = 0;
         r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);

@@ -63,7 +63,7 @@ u8 func_ov127_020a5390() {
         v19 = 1024;
     }
     v14 = v19;
-    v5 = (u8 *) func_0206c788();
+    v5 = (u8 *) MIC_GetLastSamplingAddress();
     v6 = (s8 *) data_ov127_020b88ec->mUnk_00.mBuffer;
     v7 = (u32) v5 - (u32) v6;
     if (v7 >= v19 / 8) {

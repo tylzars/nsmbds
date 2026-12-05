@@ -56,7 +56,7 @@ u16 func_ov127_020a4ff0() {
         }
     } else if (data_ov127_020b88a4.mUnk_2c != 0 && data_ov127_020b88a4.mUnk_28 != 0 &&
                data_ov127_020b88a4.mUnk_34 != 0) {
-        v4 = func_0206c788();
+        v4 = MIC_GetLastSamplingAddress();
         v3 = (v2 = (v1 = 0));
         DC_InvalidateRange((void *) ((u32) data_ov127_020b88a4.mUnk_34 & ~31), 32);
         switch (data_ov127_020b88a4.mUnk_00.mType) {

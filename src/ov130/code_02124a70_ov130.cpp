@@ -180,11 +180,11 @@ void UnkStruct_021255fc::func_ov130_02125584() {
 void UnkStruct_021255fc::func_v3(const Vec3 *a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
     data_027e00c8.mFlag &= ~0xa4;
-    func_02058120(&mUnk_60.mRows[3]);
+    NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
     if (a != 0) {
-        func_020580f8(a);
+        NNS_G3dGlbSetBaseScale(a);
     } else {
-        func_020580f8(&data_ov130_02137c00);
+        NNS_G3dGlbSetBaseScale(&data_ov130_02137c00);
     }
     func_ov130_02125584();
     func_ov130_02125590();
@@ -197,11 +197,11 @@ void UnkStruct_021255fc::func_v4() {
 void UnkStruct_021255fc::func_v5(s32 a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
     data_027e00c8.mFlag &= ~0xa4;
-    func_02058120(&mUnk_60.mRows[3]);
+    NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
     if (a != 0) {
-        func_020580f8((Vec3 *) a);
+        NNS_G3dGlbSetBaseScale((Vec3 *) a);
     } else {
-        func_020580f8(&data_ov130_02137bf4);
+        NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);
     }
     func_ov130_02125584();
     func_ov130_02125590();

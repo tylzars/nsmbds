@@ -16,7 +16,7 @@ typedef struct Unk0207ce20 {
 } Unk0207ce20;
 
 void func_0207cddc(void *a, const void *b, u32 c);
-s32 func_0207ce20(Unk0207ce20 *a);
+s32 IsScanGameInfoMatch(Unk0207ce20 *a);
 
 #ifdef __cplusplus
 }

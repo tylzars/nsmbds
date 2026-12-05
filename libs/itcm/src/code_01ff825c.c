@@ -1,6 +1,6 @@
 #include "code_01ff825c.h"
 
-void func_01ff8308(void) {
+void OSi_IrqDma1(void) {
     OSi_IrqCallback(1);
 }
 
