@@ -87,15 +87,15 @@ void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
 }
 
 void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s32 f) {
-    Unk020207f4A *v1 = (Unk020207f4A *) ((u8 *) a + a->mOfsMat);
+    Unk020207f4A *v1 = OFFSET_PTR(Unk020207f4A, a, a->mOfsMat);
     NNSG3dResDictEntryHeader *v2;
     Unk020207f4B *v3;
     u32 v4;
     s32 v5;
     s32 v6;
     v6 = func_ov008_020e2a50(a, b);
-    v2 = (NNSG3dResDictEntryHeader *) ((u8 *) (&v1->mUnk_04) + v1->mUnk_04.mOfsEntry);
-    v3 = (Unk020207f4B *) ((u8 *) v1 + *((u32 *) (v2->mData + v2->mSizeUnit * v6)));
+    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v1->mUnk_04, v1->mUnk_04.mOfsEntry);
+    v3 = OFFSET_PTR(Unk020207f4B, v1, *((u32 *) (v2->mData + v2->mSizeUnit * v6)));
     v4 = v3->func_ov008_020e2a8c();
     v5 = v3->func_ov008_020e2a68();
     func_02007684(c, d);

@@ -1370,7 +1370,7 @@ BOOL func_ov008_020df92c(s32 a) {
             }
             q++;
             v1++;
-        } while (v1 <= data_ov008_020ee8dc[a].mUnk_01);
+        } while (v1 <= OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_01);
     }
     if (v3 == 0) {
         func_ov008_020dfb10(a, 0);
@@ -1407,14 +1407,16 @@ void func_ov008_020dfb10(s32 a, s32 b) {
                 if (v4 > 8) {
                     v4 = 8;
                 }
-                s32 v6 = (((((Unk020ee8dc *) ((u8 *) data_ov008_020ee8dc + a * 12))->mUnk_08 % data_ov008_020ef064[v1]) << 16) / data_ov008_020ef064[v1]) & 0xffff;
+                s32 v6 =
+                    (((OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_08 % data_ov008_020ef064[v1]) << 16) /
+                     data_ov008_020ef064[v1]) & 0xffff;
                 s32 v7 = (data_02080304[((v6 >> 4) << 1) + 1] + 0x1000) * v4 >> 9;
                 v7 -= v4 << 3;
                 data_ov008_020ef864[v1] += v7;
             }
         }
         v1++;
-    } while (v1 <= ((Unk020ee8dc *) ((u8 *) data_ov008_020ee8dc + a * 12))->mUnk_01);
+    } while (v1 <= OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_01);
 }
 
 BOOL func_ov008_020dfc08(void) {
