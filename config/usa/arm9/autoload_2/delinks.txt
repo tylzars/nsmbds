@@ -15,6 +15,8 @@ src/autoload_2/data_02084304.cpp:
 src/autoload_2/code_02043380.cpp:
     .text       start:0x02043380 end:0x02043fe0
     .data       start:0x020848e4 end:0x020850e8
+    .maininit   start:0x02026014 end:0x02026070
+    .autobss_3  start:0x0208b668 end:0x0208b690
 
 // provisional: file name and boundaries
 src/autoload_2/code_02043fe0.cpp:
@@ -51,6 +53,8 @@ libs/autoload_2/src/code_02046644.cpp:
 // provisional: file name and boundaries
 src/autoload_2/code_0204c568.cpp:
     .text       start:0x0204c568 end:0x0204de10
+    .maininit   start:0x0202614c end:0x02026244
+    .autobss_3  start:0x0208fb08 end:0x0208fb98
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0204de10.c:

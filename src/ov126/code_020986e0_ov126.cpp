@@ -105,7 +105,7 @@ s32 UnkStruct_0209a8c0::func_v6() {
             if (data_02087652[data_02087634].mUnk_00 != 0) {
                 func_ov130_021232bc(9);
             }
-            func_020442b0((u32 *) data_0208b5e8);
+            func_020442b0(&data_0208b5e8.mUnk_00);
             func_0200e6f4();
             func_ov126_02099484();
             func_ov126_02099184();

@@ -364,7 +364,7 @@ s32 UnkStruct_02138de4::func_v6() {
                 }
             }
         }
-        func_020442b0(data_0208b5e8);
+        func_020442b0(&data_0208b5e8.mUnk_00);
         func_0200e6f4();
         func_ov130_02130ef4();
         func_ov130_02130990();

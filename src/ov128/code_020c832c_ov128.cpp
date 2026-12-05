@@ -588,7 +588,7 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
             mUnk_2520[j].mUnk_00 = 0x80000;
             mUnk_2520[j].mUnk_30 = 4;
             mUnk_2520[j].mUnk_32 = 512;
-            u32 t = func_020442b0(data_0208b5e8);
+            u32 t = func_020442b0(&data_0208b5e8.mUnk_00);
             mUnk_2520[j].mUnk_36 = (t >> 16 & 0x7fff) * 2 >> 15;
             mUnk_2520[j].mUnk_10 = 0x999;
             mUnk_2520[j].mUnk_28 = 0;
@@ -597,7 +597,8 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
                 func_ov128_020c8ed4(0);
             }
             if (a <= 1) {
-                mUnk_2520[j].mUnk_2c = ((func_020442b0(data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
+                mUnk_2520[j].mUnk_2c =
+                    ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
                 mUnk_2520[j].mUnk_04 = 0;
             } else if (d != 0) {
                 if (d == 1) {
@@ -614,7 +615,8 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
                     if (e != 0) {
                         mUnk_2520[j].mUnk_2c = e * (i >> 1) + 0x2800;
                     } else {
-                        mUnk_2520[j].mUnk_2c = ((func_020442b0(data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
+                        mUnk_2520[j].mUnk_2c =
+                            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0x2000;
                     }
                     mUnk_2520[j].mUnk_04 = 0;
                     func_ov128_020c8ed4(0);
@@ -622,7 +624,8 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
                     if (e != 0) {
                         mUnk_2520[j].mUnk_2c = e * (i >> 1) + 0xa800;
                     } else {
-                        mUnk_2520[j].mUnk_2c = ((func_020442b0(data_0208b5e8) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0xa000;
+                        mUnk_2520[j].mUnk_2c =
+                            ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 4 >> 15 << 12) + 0xa000;
                     }
                     mUnk_2520[j].mUnk_04 = 0xb8000;
                     func_ov128_020c8ed4(1);
