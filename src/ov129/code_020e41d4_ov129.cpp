@@ -120,7 +120,7 @@ s32 UnkStruct_020e41d4::func_v0() {
     v4->mUnk_ac.z = v3;
     v4->mUnk_c4 = 2048;
     v4->func_ov127_0209d094();
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bfa50((u8 *) &mUnk_136c, 72, 8);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bfa50(&mUnk_136c, 72, 8);
     if (!mUnk_0f0c[0].func_ov129_020bdd0c(data_02088804)) {
         return FALSE;
     }

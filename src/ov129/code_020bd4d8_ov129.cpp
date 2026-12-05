@@ -1001,10 +1001,11 @@ void UnkStruct_020bbea0::func_ov129_020bfa8c() {
     mUnk_18->func_ov129_020bf98c(this);
 }
 
-void UnkStruct_020bba38::func_ov129_020bfa50(u8 *a, s32 b, s32 c) {
+void UnkStruct_020bba38::func_ov129_020bfa50(void *a, s32 b, s32 c) {
+    u8 *v1 = (u8 *) a;
     for (s32 i = 0; i < c; i++) {
-        mUnk_04[i] = (UnkStruct_020bbea0 *) a;
-        a += b;
+        mUnk_04[i] = (UnkStruct_020bbea0 *) v1;
+        v1 += b;
     }
     mUnk_00 = c;
     func_ov129_020bf950();

@@ -62,7 +62,7 @@ public:
     void func_ov129_020bf98c(UnkStruct_020bbea0 *a);
     void func_ov129_020bf9d0(UnkStruct_020bbea0 *a);
     void func_ov129_020bf9e4(Unk020bbb7cA *a);
-    void func_ov129_020bfa50(u8 *a, s32 b, s32 c);
+    void func_ov129_020bfa50(void *a, s32 b, s32 c);
     void func_ov129_020e5910(UnkStruct_020391e8 *b, s16 c, s16 d);
 
     /* 00 */ s32 mUnk_00;

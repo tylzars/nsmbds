@@ -246,10 +246,10 @@ s32 UnkStruct_020e561c::func_v0() {
     if (!mUnk_136c->func_ov127_020a0414(6)) {
         return FALSE;
     }
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bfa50((u8 *) &mUnk_1b64, 52, 16);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bfa50((u8 *) &mUnk_1ea4, 52, 8);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bfa50((u8 *) &mUnk_2044, 52, 8);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bfa50((u8 *) &mUnk_21e4, 72, 8);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bfa50(&mUnk_1b64, 52, 16);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bfa50(&mUnk_1ea4, 52, 8);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x263c)->func_ov129_020bfa50(&mUnk_2044, 52, 8);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x2748)->func_ov129_020bfa50(&mUnk_21e4, 72, 8);
     mUnk_2854.func_ov129_020c0b54();
     data_ov127_020b8634 = 1;
     if (!mUnk_0f0c[0].func_ov129_020bdd0c(data_02088804)) {

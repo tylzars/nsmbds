@@ -403,8 +403,8 @@ s32 UnkStruct_020f9824::func_v0() {
     func_ov127_020996ac(47);
     mUnk_1d4.func_ov129_020bd4a4();
     mUnk_1d4.func_ov129_020bd288(2);
-    ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bfa50((u8 *) mUnk_214, 48, 4);
-    ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bfa50((u8 *) mUnk_2d4, 48, 4);
+    ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bfa50(mUnk_214, 48, 4);
+    ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bfa50(mUnk_2d4, 48, 4);
     func_ov129_020fb6d8();
     mUnk_d8.func_ov129_020c0b54();
     mUnk_d8.func_ov129_020c0108();

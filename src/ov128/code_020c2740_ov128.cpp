@@ -64,10 +64,10 @@ void UnkStruct_020c2740::func_ov128_020c39d8(s16 *b, s16 *c) {
     mUnk_58.x = -mUnk_18.x;
     mUnk_58.y = -mUnk_18.y;
     mUnk_58.z = -mUnk_18.z;
-    ((UnkStruct_02039208 *) &mUnk_58)->func_02045abc(2048);
+    mUnk_58.func_02045abc(2048);
     func_ov128_020c39d8_inline(&d, mUnk_08);
     func_ov128_020c39d8_inline(&e, mUnk_08);
-    s32 k = ((UnkStruct_02039208 *) &d)->func_020459fc(&e);
+    s32 k = d.func_020459fc(&e);
     mUnk_70 = k >> 1;
     s32 l = k / 3;
     Vec3 *o = mUnk_74;
@@ -96,7 +96,7 @@ void UnkStruct_020c2740::func_ov128_020c39d8(s16 *b, s16 *c) {
     mUnk_338 = 0;
     mUnk_33a = 5120;
     mUnk_341 = 31;
-    func_ov128_020c2740((UnkStruct_020c2740D *) &mUnk_48, (UnkStruct_020c2740D *) &mUnk_58);
+    func_ov128_020c2740(&mUnk_48, &mUnk_58);
     func_ov128_020c2840();
     UnkStruct_020c2008 *y = NULL;
     mUnk_38 = UnkStruct_02039208(4096, 4096, 4096);
@@ -153,7 +153,7 @@ void UnkStruct_020c2740::func_ov128_020c39d8(s16 *b, s16 *c) {
         y->mUnk_14 = z;
         y->mUnk_18 = mUnk_70;
         mUnk_340 = 3;
-        func_ov128_020c2740((UnkStruct_020c2740D *) &mUnk_48, (UnkStruct_020c2740D *) &mUnk_58);
+        func_ov128_020c2740(&mUnk_48, &mUnk_58);
         func_ov128_020c3118();
         return;
     } else {
@@ -261,7 +261,7 @@ BOOL UnkStruct_020c2740::func_ov128_020c3350() {
             data_ov128_02104de8[j]->mUnk_14 = u;
             data_ov128_02104de8[j]->mUnk_18 = mUnk_70;
             mUnk_338 = 0;
-            func_ov128_020c2740((UnkStruct_020c2740D *) &mUnk_48, (UnkStruct_020c2740D *) &mUnk_58);
+            func_ov128_020c2740(&mUnk_48, &mUnk_58);
             if (--mUnk_33c == 0) {
                 mUnk_340 = 3;
                 func_ov128_020c3118();
@@ -479,7 +479,7 @@ void UnkStruct_020c2740::func_ov128_020c2840() {
     }
 }
 
-void UnkStruct_020c2740::func_ov128_020c2740(UnkStruct_020c2740D *a, UnkStruct_020c2740D *b) {
+void UnkStruct_020c2740::func_ov128_020c2740(UnkStruct_02039208 *a, UnkStruct_02039208 *b) {
     s32 l;
     s64 c = -VEC_DotProduct(b, &mUnk_18);
     s32 *e = mUnk_2b4;

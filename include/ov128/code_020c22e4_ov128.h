@@ -24,16 +24,11 @@
 class UnkStruct_020c2740;
 typedef void (UnkStruct_020c2740::*Unk020c2740Fn)();
 
-class UnkStruct_020c2740D : public Vec3 {
-public:
-    virtual void func_v0();
-};
-
 class UnkStruct_020c2740 {
 public:
     UnkStruct_020c2740();
     ~UnkStruct_020c2740();
-    void func_ov128_020c2740(UnkStruct_020c2740D *a, UnkStruct_020c2740D *b);
+    void func_ov128_020c2740(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
     void func_ov128_020c2840();
     void func_ov128_020c2a14();
     void func_ov128_020c2e6c();

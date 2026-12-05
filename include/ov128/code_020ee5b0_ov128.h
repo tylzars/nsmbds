@@ -108,9 +108,9 @@ public:
     void func_ov128_020ee7e4();
     void func_ov128_020ee86c();
     void func_ov128_020ee95c();
-    BOOL func_ov128_020ee9a0(UnkStruct_02039208 *a);
-    BOOL func_ov128_020eeb84(UnkStruct_02039208 *a);
-    BOOL func_ov128_020eecac(UnkStruct_02039208 *a);
+    BOOL func_ov128_020ee9a0(UnkStruct_020391e8 *a);
+    BOOL func_ov128_020eeb84(UnkStruct_020391e8 *a);
+    BOOL func_ov128_020eecac(UnkStruct_020391e8 *a);
     void func_ov128_020eeeec();
     void func_ov128_020ef914();
     void func_ov128_020efa74();

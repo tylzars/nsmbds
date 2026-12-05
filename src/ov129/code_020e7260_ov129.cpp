@@ -129,8 +129,8 @@ s32 UnkStruct_020e7260::func_v0() {
     func_ov127_02099af0(48);
     mUnk_10a0 = 30;
     mUnk_112b = 0;
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bfa50((u8 *) mUnk_384, 48, 4);
-    OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bfa50((u8 *) mUnk_444, 48, 4);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bfa50(mUnk_384, 48, 4);
+    OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bfa50(mUnk_444, 48, 4);
     data_ov127_020b1760 = 8;
     return 1;
 }

@@ -67,7 +67,7 @@ s32 UnkStruct_020d917c::func_v0() {
     if (mUnk_12b0.func_ov127_0209ec2c() == 0) {
         return FALSE;
     }
-    mUnk_118c.func_ov129_020bfa50((u8 *) mUnk_98c, 64, 32);
+    mUnk_118c.func_ov129_020bfa50(mUnk_98c, 64, 32);
     for (s32 i = 0; i < 4; i++) {
         mUnk_17c4[i].func_v0(30, (u8) i);
     }
