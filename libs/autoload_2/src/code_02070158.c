@@ -9,10 +9,10 @@ extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 WMi_SendCommandDirect(void *data, u32 length);
 extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-extern u16 func_0206f4d4(void);
-extern u16 func_0206f508(void);
+extern u16 WM_GetConnectedAIDs(void);
+extern u16 WM_GetAID(void);
 
-s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
+s32 WM_StartConnectEx(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     Unk0206f9e4 *w;
     Unk02070658 m;
     s32 r;
@@ -88,7 +88,7 @@ s32 WM_SetIndCallback(s32 callback) {
     return 0;
 }
 
-s32 func_02070424(u16 a, void (*b)(void *), void *c) {
+s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c) {
     Unk02070424 m;
     u32 i;
     s32 r;
@@ -118,8 +118,8 @@ s32 func_02070424(u16 a, void (*b)(void *), void *c) {
     w->mUnk_cc[a] = b;
     w->mUnk_10c[a] = c;
     if (b != NULL) {
-        m.mUnk_22 = func_0206f4d4();
-        m.mUnk_20 = func_0206f508();
+        m.mUnk_22 = WM_GetConnectedAIDs();
+        m.mUnk_20 = WM_GetAID();
         b(&m);
     }
     OS_RestoreInterrupts(i);

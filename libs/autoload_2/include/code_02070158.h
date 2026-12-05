@@ -51,10 +51,10 @@ Unk02070158E *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 s32 WM_GetMPReceiveBufferSize(void);
 s32 WM_GetMPSendBufferSize(void);
 s32 WM_ReadStatus(void *statusBuf);
-s32 func_02070424(u16 a, void (*b)(void *), void *c);
+s32 WM_SetPortCallback(u16 a, void (*b)(void *), void *c);
 s32 WM_SetIndCallback(s32 callback);
 s32 WM_Disconnect(void (*callback)(void *), u32 aid);
-s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e);
+s32 WM_StartConnectEx(void (*a)(void *), u16 *b, void *c, u32 d, u16 e);
 
 #ifdef __cplusplus
 }

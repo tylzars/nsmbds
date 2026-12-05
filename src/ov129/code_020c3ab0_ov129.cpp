@@ -153,7 +153,7 @@ void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b) {
     GX_LoadTex(data_ov129_021189fc, data_ov129_02121bd0, 1024);
     GX_EndLoadTex();
     GX_BeginLoadTexPltt();
-    func_02063ba4(data_ov129_021189dc, data_ov129_02121bd4, 32);
+    GX_LoadTexPltt(data_ov129_021189dc, data_ov129_02121bd4, 32);
     GX_EndLoadTexPltt();
 }
 

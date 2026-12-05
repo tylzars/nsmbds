@@ -104,7 +104,7 @@ void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s3
     GX_EndLoadTex();
     func_02007684(e, (s64) f);
     GX_BeginLoadTexPltt();
-    func_02063ba4(e, v5, f);
+    GX_LoadTexPltt(e, v5, f);
     GX_EndLoadTexPltt();
 }
 
@@ -463,7 +463,7 @@ s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b) {
 void func_ov008_020e2ae0(const void *a, u32 b, u32 c) {
     func_02007684(a, c);
     GX_BeginLoadTexPltt();
-    func_02063ba4(a, b, c);
+    GX_LoadTexPltt(a, b, c);
     GX_EndLoadTexPltt();
 }
 

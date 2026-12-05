@@ -11,7 +11,7 @@ extern u32 data_02085714;
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-extern u32 func_0206118c(void);
+extern u32 GX_ResetBankForSubBGExtPltt(void);
 extern void *G2S_GetBG0CharPtr(void);
 extern void *G2S_GetBG0ScrPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);
@@ -161,7 +161,7 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
-void func_02063288(const void *a, u32 b, u32 c) {
+void GX_LoadOBJExtPltt(const void *a, u32 b, u32 c) {
     u32 d = data_02094268 + b;
 
     if (data_02085714 != -1) {
@@ -180,6 +180,6 @@ void GX_EndLoadOBJExtPltt(void) {
     data_02094268 = 0;
 }
 
-void func_0206320c(void) {
-    data_02094264 = func_0206118c();
+void GXS_BeginLoadBGExtPltt(void) {
+    data_02094264 = GX_ResetBankForSubBGExtPltt();
 }

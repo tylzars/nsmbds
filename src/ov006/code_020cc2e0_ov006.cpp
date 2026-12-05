@@ -11,17 +11,17 @@ UnkStruct_0201325c *func_ov006_020cc59c(void) {
 Unk0204c9a4V data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
 
 s32 UnkStruct_020cc300::func_v0() {
-    func_02061274();
-    func_02061260();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForOBJExtPltt();
     GX_ResetBankForTex();
     GX_ResetBankForTexPltt();
-    func_020611dc();
-    func_020611c8();
-    func_020611b4();
-    func_0206118c();
-    func_02061164();
+    GX_ResetBankForClearImage();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_ResetBankForSubBGExtPltt();
+    GX_ResetBankForSubOBJExtPltt();
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x10);
     GX_SetBankForBG(4);

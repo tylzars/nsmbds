@@ -18,7 +18,7 @@ BOOL NNS_SndLockCapture(u32 captures);
 void NNS_SndUnlockChannel(u32 channels);
 BOOL NNS_SndLockChannel(u32 channels);
 void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority);
-void func_0205d460(Unk0205d6e4B *a);
+void PlayerHeapDisposeCallback(Unk0205d6e4B *a);
 
 #ifdef __cplusplus
 }

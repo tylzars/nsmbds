@@ -15,7 +15,7 @@ typedef struct Unk02071f88 {
     /* 0a */ u8 mUnk_0a[2];
 } Unk02071f88;
 
-s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
+s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 
 #ifdef __cplusplus
 }

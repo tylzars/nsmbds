@@ -140,7 +140,7 @@ void func_020798c4(WirelessMessage *a) {
                 func_02078384(2, WM_End(func_020798c4));
                 return;
             }
-            func_02070424(1, 0, 0);
+            WM_SetPortCallback(1, 0, 0);
             WM_SetIndCallback((s32) (0));
         case 2:
             if (a->mResultCode != 0) {

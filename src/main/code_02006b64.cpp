@@ -605,7 +605,7 @@ void func_0200700c(void) {
     reg_GX_DISPSTAT = 8;
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (u32 *) 0x6800000, 0xa4000);
-    func_02060fac();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (u32 *) 0x7000000, 0x400);
     if (func_0200563c() == 0) {
         a = -1;

@@ -139,7 +139,7 @@ void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
     return p->mUnk_08;
 }
 
-void func_0205d738(NNSSndSeqPlayer *a, s32 b) {
+void NNSi_SndPlayerPause(NNSSndSeqPlayer *a, s32 b) {
     if (a == 0) {
         return;
     }
@@ -150,7 +150,7 @@ void func_0205d738(NNSSndSeqPlayer *a, s32 b) {
     a->mPauseFlag = b;
 }
 
-void func_0205d774(NNSSndSeqPlayer *a, s32 b) {
+void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *a, s32 b) {
     if (a == 0) {
         return;
     }
@@ -365,7 +365,7 @@ void NNS_SndPlayerSetChannelPriority(Unk0205d4b0H *handle, s32 priority) {
     }
 }
 
-void func_0205dcc4(Unk0205d4b0H *a, s32 b, s32 c) {
+void NNS_SndPlayerMoveVolume(Unk0205d4b0H *a, s32 b, s32 c) {
     NNSSndSeqPlayer *p = a->mUnk_00;
 
     if (p == 0) {
@@ -406,7 +406,7 @@ void func_0205dd50(Unk0205d4b0H *a) {
     a->mUnk_00 = 0;
 }
 
-void func_0205dd5c(s32 a) {
+void NNS_SndPlayerPauseByPlayerNo(s32 a) {
     NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&data_02092bf8, 0);
     NNSSndSeqPlayer *n;
 
@@ -415,13 +415,13 @@ void func_0205dd5c(s32 a) {
     }
     do {
         n = NNS_FndGetNextListObject(&data_02092bf8, p);
-        func_0205d738(p, a);
+        NNSi_SndPlayerPause(p, a);
         p = n;
     } while (n != 0);
 }
 
 void func_0205ddb8(Unk0205d4b0H *a, s32 b) {
-    func_0205d738(a->mUnk_00, b);
+    NNSi_SndPlayerPause(a->mUnk_00, b);
 }
 
 void func_0205ddc8(s32 a, s32 b, s32 c) {
@@ -430,7 +430,7 @@ void func_0205ddc8(s32 a, s32 b, s32 c) {
 
     for (i = 0; i < 16; i++, p++) {
         if (p->mStatus != 0 && p->mSeqType == 2 && p->mSeqNo == a && p->mSeqArcIndex == b) {
-            func_0205d774(p, c);
+            NNSi_SndPlayerStopSeq(p, c);
         }
     }
 }
@@ -444,18 +444,18 @@ void func_0205de34(s32 a, s32 b) {
     p = data_02092c04;
     for (i = 0; i < 16; i++, p++) {
         if (p->mStatus != 0 && p->mPlayer == g) {
-            func_0205d774(p, b);
+            NNSi_SndPlayerStopSeq(p, b);
         }
     }
 }
 
 void func_0205de98(Unk0205d4b0H *a, s32 b) {
-    func_0205d774(a->mUnk_00, b);
+    NNSi_SndPlayerStopSeq(a->mUnk_00, b);
 }
 
 s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size) {
     Unk0205d6e4B *p = NNS_SndHeapAlloc((struct NNSSndHeap *) heap, size + 20,
-                                       (void (*)(void *, s32, void *, s32)) func_0205d460, 0, 0);
+                                       (void (*)(void *, s32, void *, s32)) PlayerHeapDisposeCallback, 0, 0);
     void *h;
 
     if (p == 0) {

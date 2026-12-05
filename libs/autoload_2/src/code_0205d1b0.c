@@ -23,13 +23,13 @@ extern void SND_Init(void);
 extern void NNSi_SndCaptureInit(void);
 extern void NNSi_SndPlayerInit(void);
 
-void func_0205d460(Unk0205d6e4B *a) {
+void PlayerHeapDisposeCallback(Unk0205d6e4B *a) {
     NNSSndSeqPlayer *n;
 
     if (a->mUnk_08 == 0) {
         return;
     }
-    func_0205f444(a->mUnk_08);
+    NNS_SndHeapDestroy(a->mUnk_08);
     n = a->mUnk_0c;
     if (n != NULL) {
         n->mHeap = 0;

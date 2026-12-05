@@ -133,7 +133,7 @@ void func_02078f50(WirelessMessage *a) {
                 b->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(12, func_02070658((void (*)(void *))func_02078f50, b->mUnk_520, 0, 1, 0));
+            func_02078384(12, WM_StartConnectEx((void (*)(void *)) func_02078f50, b->mUnk_520, 0, 1, 0));
             return;
         case 12:
             if (a->mResultCode != 0) {
@@ -150,7 +150,7 @@ void func_02078f50(WirelessMessage *a) {
                     b->mUnk_5e2 = a->mBusyRatio;
                     b->mUnk_51c(6, a);
                     b->mUnk_52a = 1;
-                    if (func_02070424(1, (void (*)(void *))func_020797ec, 0) != 0) {
+                    if (WM_SetPortCallback(1, (void (*)(void *)) func_020797ec, 0) != 0) {
                         return;
                     }
                     func_02078384(14, func_02070f78((void (*)(void *)) func_02078f50, b->mUnk_504, b->mUnk_51a, (u32) b->mUnk_40, b->mUnk_518,

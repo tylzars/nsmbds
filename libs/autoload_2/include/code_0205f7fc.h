@@ -80,15 +80,15 @@ s32 NNSi_SndArcLoadBank(u32 bankNo, u32 loadFlag, void *heap, s32 bSetAddr, void
 s32 NNSi_SndArcLoadSeqArc(u32 seqArcNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData);
 s32 NNSi_SndArcLoadSeq(u32 seqNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData);
 s32 NNSi_SndArcLoadGroup(u32 groupNo, void *heap);
-s32 func_0205ffa8(u32 a, void *b);
+s32 NNS_SndArcLoadSeq(u32 a, void *b);
 s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
 s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *sound, void *seqArc, s32 seqArcNo,
                 s32 index);
 s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *info, s32 seqNo);
-s32 func_020601bc(void *a, u32 b, s32 c);
+s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c);
 s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 s32 NNS_SndArcPlayerSetup(void *heap);
-void func_02060330(void *a);
+void FreeCommandBuffer(void *a);
 void RemoveCommandByPlayer(void *commandList, s32 player);
 void func_020603d4(Unk0205f7fcP *a);
 void func_02060410(Unk0205f7fcP *a);

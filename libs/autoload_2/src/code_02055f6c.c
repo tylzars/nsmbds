@@ -197,7 +197,7 @@ void NNS_FndDestroyExpHeap(NNSFndHeapHandle a) {
     NNSi_FndFinalizeHeap(a);
 }
 
-void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c) {
+void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle a, u32 b, s32 c) {
     if (b == 0) {
         b = 1;
     }

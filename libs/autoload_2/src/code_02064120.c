@@ -37,7 +37,7 @@ void OS_InitLock(void) {
     OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
 }
 
-s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+s32 OSi_DoLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     s32 r = OSi_DoTryLockByWord(a, b, c, d);
 
     if (r > 0) {
@@ -50,7 +50,7 @@ s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
 }
 
 s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
-    return func_02064290(lockID, lockp, ctrlFuncp, 0);
+    return OSi_DoLockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {

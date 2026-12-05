@@ -318,6 +318,6 @@ s32 SwiWriteBytes(void *a, u8 *b, u32 *c) {
     return 0;
 }
 
-u32 func_0207e74c(void) {
+u32 SwiCloseFile(void) {
     return 0;
 }

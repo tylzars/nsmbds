@@ -353,11 +353,11 @@ u32 func_02078484(u32 a, s32 b, s32 c) {
     return 1;
 }
 
-s32 func_02078470(void) {
+s32 MBi_GetGgid(void) {
     return data_02098048->mUnk_008;
 }
 
-u16 func_0207845c(void) {
+u16 MBi_GetTgid(void) {
     return data_02098048->mUnk_00c;
 }
 
@@ -369,7 +369,7 @@ u8 func_020783fc(void) {
            (a->mUnk_016 != 0 ? 8 : 0);
 }
 
-s32 func_020783dc(void) {
+s32 MBi_IsStarted(void) {
     return data_02098048->mUnk_50d == 1;
 }
 
@@ -505,23 +505,23 @@ void func_02078060(void) {
     data_02097ee8.mUnk_11 = 0;
 }
 
-void func_02077fb8(s32 a, u16 b, s32 c) {
+void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c) {
     while (1) {
         switch (data_02097ee8.mUnk_0c) {
             case 0:
             case 1:
-                if (func_02077f0c() == 0) {
+                if (MBi_ReadyBeaconSendStatus() == 0) {
                     return;
                 }
                 break;
             case 2:
-                func_02077ec0();
+                MBi_InitSendFixedBeacon();
                 break;
             case 3:
                 MBi_SendFixedBeacon(a, b, c);
                 return;
             case 4:
-                func_02077d18();
+                MBi_InitSendVolatBeacon();
                 break;
             case 5:
                 MBi_SendVolatBeacon(a, b, c);
@@ -534,15 +534,15 @@ void func_02077fb8(s32 a, u16 b, s32 c) {
     }
 }
 
-u32 func_02077f0c(void) {
+u32 MBi_ReadyBeaconSendStatus(void) {
     Unk02077340 *a;
     Unk02077340 *b;
     u32 c;
 
     a = data_02097ee8.mUnk_00;
     if (a == 0) {
-        c = func_02078470();
-        WM_SetGameInfo(0, &data_02097f00, 0x70, c, func_0207845c(), 8);
+        c = MBi_GetGgid();
+        WM_SetGameInfo(0, &data_02097f00, 0x70, c, MBi_GetTgid(), 8);
         return 0;
     }
     b = data_02097ee8.mUnk_04;
@@ -558,7 +558,7 @@ u32 func_02077f0c(void) {
     return 1;
 }
 
-void func_02077ec0(void) {
+void MBi_InitSendFixedBeacon(void) {
     Unk02077340 *a;
 
     if (data_02097ee8.mUnk_0c != 2) {
@@ -607,7 +607,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     WM_SetGameInfo(0, &data_02097f00, 0x70, ggid, tgid, attr | 3);
 }
 
-void func_02077d18(void) {
+void MBi_InitSendVolatBeacon(void) {
     data_02097ee8.mUnk_04->mUnk_4b0 = 1;
     data_02097ee8.mUnk_0e = data_02097ee8.mUnk_04->mUnk_4b4;
     data_02097ee8.mUnk_0c = 5;
@@ -622,7 +622,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     s32 i;
 
     if (data_02097ee8.mUnk_0e != data_02097ee8.mUnk_04->mUnk_4b4) {
-        func_02077d18();
+        MBi_InitSendVolatBeacon();
     }
     data_02097f00.mUnk_04a = 2;
     data_02097f00.mUnk_05 = data_02097ee8.mUnk_04->mUnk_4b3;

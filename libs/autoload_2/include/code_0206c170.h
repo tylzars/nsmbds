@@ -34,7 +34,7 @@ typedef union Unk0206c200 {
 void TP_Init(void);
 void TPi_TpCallback(u32 tag, u32 data, u32 err);
 void MicWaitBusy(void);
-void func_0206c4d8(u32 a, u32 b);
+void MicGetResultCallback(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

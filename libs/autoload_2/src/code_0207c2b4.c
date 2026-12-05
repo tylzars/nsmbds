@@ -70,7 +70,7 @@ s32 func_0207c414(s32 a) {
     return 1;
 }
 
-void *func_0207c474(Unk0207c474 *a, s32 b) {
+void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b) {
     Unk0207c414 *t = data_02098094;
     u8 c;
 
@@ -103,7 +103,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
                 return 0;
             }
             MI_CpuCopy8(bytes + 2, message->mUnk_03, data_02098098.mUnk_00);
-            r = func_0207c474(message, child);
+            r = MBi_ReceiveRequestDataPiece(message, child);
             break;
         case 8:
             r = bytes + 3;

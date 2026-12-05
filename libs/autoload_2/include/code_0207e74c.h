@@ -33,7 +33,7 @@ u8 *func_0207e880(u8 *a, u32 *b);
 u8 *func_0207e7e8(u8 *a, u32 *b);
 s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr);
 s32 SwiWriteBytes(void *a, u8 *b, u32 *c);
-u32 func_0207e74c(void);
+u32 SwiCloseFile(void);
 
 #ifdef __cplusplus
 }

@@ -320,7 +320,7 @@ void func_020099c8(u32 a, u32 b, s32 c) {
     }
     s = func_02044cc8(data_0208b72c, (s32) p);
     GX_BeginLoadOBJExtPltt();
-    func_02063288(p, b, s);
+    GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
     func_020087c0(p);
 }
@@ -335,7 +335,7 @@ void func_02009980(u32 a, u32 b) {
     }
     s = func_02044cc8(data_0208b72c, (s32) p);
     GX_BeginLoadOBJExtPltt();
-    func_02063288(p, b, s);
+    GX_LoadOBJExtPltt(p, b, s);
     GX_EndLoadOBJExtPltt();
 }
 

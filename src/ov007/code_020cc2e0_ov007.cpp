@@ -14,17 +14,17 @@ u16 data_ov007_020cc628[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
 s32 data_ov007_020cc634[6] = {0, 1, 10, 11, 9, 8};
 
 s32 UnkStruct_020cc5d8::func_v0() {
-    func_02061274();
-    func_02061260();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForOBJExtPltt();
     GX_ResetBankForTex();
     GX_ResetBankForTexPltt();
-    func_020611dc();
-    func_020611c8();
-    func_020611b4();
-    func_0206118c();
-    func_02061164();
+    GX_ResetBankForClearImage();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_ResetBankForSubBGExtPltt();
+    GX_ResetBankForSubOBJExtPltt();
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(0x10);
     GX_SetBankForBG(4);

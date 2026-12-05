@@ -15,17 +15,17 @@ UnkStruct_020cc59c::~UnkStruct_020cc59c() {}
 
 s32 UnkStruct_020cc59c::func_v0() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
-    func_02061274();
-    func_02061260();
+    GX_ResetBankForBG();
+    GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForOBJExtPltt();
     GX_ResetBankForTex();
     GX_ResetBankForTexPltt();
-    func_020611dc();
-    func_020611c8();
-    func_020611b4();
-    func_0206118c();
-    func_02061164();
+    GX_ResetBankForClearImage();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
+    GX_ResetBankForSubBGExtPltt();
+    GX_ResetBankForSubOBJExtPltt();
     GX_SetBankForTex(6);
     GX_SetBankForBG(8);
     GX_SetBankForTexPltt(0x10);

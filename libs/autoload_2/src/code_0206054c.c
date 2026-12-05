@@ -25,7 +25,7 @@ s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type) {
                                      (void (*)(void *, void *, s32, s32, void *)) EffectCallback, &data_02085638);
 }
 
-void func_02060bbc(void) {
+void NNS_SndCaptureStopOutputEffect(void) {
     if (data_02085638.mUnk_00 == 1) {
         SNDi_SetSurroundDecay(0);
     }
@@ -52,13 +52,13 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
             data_02085638.mUnk_04 = HeadphoneProc;
             break;
         case 3:
-            data_02085638.mUnk_04 = func_02060660;
+            data_02085638.mUnk_04 = MonoProc;
             break;
         case 0:
-            data_02085638.mUnk_04 = func_02060a40;
+            data_02085638.mUnk_04 = NothingProc;
             break;
         default:
-            data_02085638.mUnk_04 = func_02060a40;
+            data_02085638.mUnk_04 = NothingProc;
             break;
     }
     OS_RestoreInterrupts(s);
@@ -80,8 +80,7 @@ void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk020856
     DC_FlushRange(bufferR, len);
 }
 
-void func_02060a40(void) {
-}
+void NothingProc(void) {}
 
 void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
     s16 t[2];
@@ -229,7 +228,7 @@ void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
     }
 }
 
-void func_02060660(s16 *a, s16 *b, u32 c) {
+void MonoProc(s16 *a, s16 *b, u32 c) {
     u32 n;
     s32 i;
     n = c >> 1;

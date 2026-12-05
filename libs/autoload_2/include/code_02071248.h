@@ -22,13 +22,13 @@ typedef struct Unk0207176c {
     /* 20 */ WMDataSharingInfo *mUnk_20;
 } Unk0207176c;
 
-s32 func_02071ef0(WMDataSharingInfo *a);
+s32 WM_EndKeySharing(WMDataSharingInfo *a);
 s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 dataLength, s32 doubleMode);
-s32 func_02071c00(WMDataSharingInfo *a);
+s32 WM_EndDataSharing(WMDataSharingInfo *a);
 s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
-void func_0207176c(Unk0207176c *a);
+void WmDataSharingSetDataCallback(Unk0207176c *a);
 void WmDataSharingReceiveCallback_Parent(Unk0207176c *portMessage);
-void func_020714c0(Unk0207176c *a);
+void WmDataSharingReceiveCallback_Child(Unk0207176c *a);
 void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data);
 void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed);
 

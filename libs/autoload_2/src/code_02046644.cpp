@@ -1021,7 +1021,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     e->mUnk_28 = 0;
     e->mUnk_2c = 14;
     data_0208b80c = 0;
-    if (func_02070424(f, (void (*)(void *))func_02048c50, (void *)0) != 0) {
+    if (WM_SetPortCallback(f, (void (*)(void *)) func_02048c50, (void *) 0) != 0) {
         func_020045ec();
     }
 }
@@ -1179,7 +1179,7 @@ void func_02047f30(void) {
             func_02047cac();
         }
         func_02073d18();
-        func_02070424(data_0208b7c4->mUnk_30, (void (*)(void *))0, (void *)0);
+        WM_SetPortCallback(data_0208b7c4->mUnk_30, (void (*)(void *)) 0, (void *) 0);
         d = data_0208b7c4;
         func_02047f30_inline(d);
         data_0208b7c4 = 0;
@@ -2169,7 +2169,7 @@ extern BOOL func_0204b1a8(void);
 extern void DC_WaitWriteBufferEmpty(void);
 extern s32 WM_SetIndCallback(s32 callback);
 extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
-extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
+extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
@@ -2214,7 +2214,7 @@ void func_0204ad88(Unk0204a1ccE *a) {
 }
 
 s32 func_0204ad60(s32 a, s32 b) {
-    return func_02071f88((void (*)(void*)) (a), 3, 17, b, 30);
+    return WM_MeasureChannel((void (*)(void *))(a), 3, 17, b, 30);
 }
 
 u16 func_0204ad28(void) {
@@ -2503,7 +2503,7 @@ BOOL func_0204a500(const u8 **a) {
         data_0208b82c = func_02045040(data_0208b7fc, n, 32);
         if (data_0208b82c != 0) {
             if (MB_ReadSegment(h, (Unk02076170B *) data_0208b82c, n) != 0) {
-                if (func_020763ac((u8 *)a, (Unk02076170B *)data_0208b82c) != 0) {
+                if (MB_RegisterFile((u8 *) a, (Unk02076170B *) data_0208b82c) != 0) {
                     r = 1;
                 }
             }
@@ -2850,7 +2850,7 @@ BOOL func_0204b504(void) {
     }
     func_0204c09c(3);
     f = data_0208b7f0 != 0 ? 1 : 0;
-    r = func_02070658((void (*)(void *))func_0204b414, (u16 *)data_0208b980, (void *)0, 1, f);
+    r = WM_StartConnectEx((void (*)(void *)) func_0204b414, (u16 *) data_0208b980, (void *) 0, 1, f);
     if (r == 2) {
         return 1;
     }
@@ -2991,7 +2991,7 @@ BOOL func_0204b1a8(void) {
         return 0;
     }
     func_0204c09c(3);
-    r = func_02071ef0(&data_0208d0c0);
+    r = WM_EndKeySharing(&data_0208d0c0);
     if (r != 0) {
         func_0204c078(r);
         return 0;
@@ -3477,7 +3477,7 @@ u32 func_0204bb40(void) {
 u32 func_0204baf0(void) {
     s32 a;
 
-    a = func_02071ef0(&data_0208d0c0);
+    a = WM_EndKeySharing(&data_0208d0c0);
     if (a != 0) {
         func_0204c078(a);
         return 0;

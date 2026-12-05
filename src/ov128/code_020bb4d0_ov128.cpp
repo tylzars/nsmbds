@@ -124,7 +124,7 @@ void UnkStruct_020bbd50::func_ov128_020bbdc0() {
 
 void func_ov128_020bbc90(void) {
     reg_GX_POWCNT |= 0x8000;
-    func_020611b4();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubBG(4);
     GX_SetBankForLCDC(8);
     reg_GX_DISPCAPCNT = 0x80330010;
@@ -138,7 +138,7 @@ void func_ov128_020bbc90(void) {
 
 void func_ov128_020bbc00(void) {
     reg_GX_POWCNT &= ~0x8000;
-    func_020611c8();
+    GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(8);
     GX_SetBankForLCDC(4);
     reg_GX_DISPCAPCNT = 0x80360010;
@@ -184,8 +184,8 @@ void func_ov128_020bbb10(void) {
 }
 
 void func_ov128_020bbacc(void) {
-    func_020611c8();
-    func_020611b4();
+    GX_ResetBankForSubBG();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForSubOBJ(8);
     GX_SetBankForSubBG(4);
     reg_GXS_DB_DISPCNT &= 0xffcfffef;

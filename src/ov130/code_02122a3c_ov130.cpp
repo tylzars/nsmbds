@@ -89,7 +89,7 @@ void func_ov130_02123920(Unk0205d4b0H *a, s32 b, s32 c) {
         b = 0;
         c = b;
     }
-    func_0205dcc4(a, b, c);
+    NNS_SndPlayerMoveVolume(a, b, c);
 }
 
 s32 func_ov130_02123914(u32 a, void *b) {
@@ -334,7 +334,7 @@ void func_ov130_02122f84(s32 a, u8 b) {
     }
     if (a == 0) {
         func_ov130_02123914(a, data_ov130_02139650);
-        data_ov130_02139660 = func_0205f2d4(data_ov130_02139650);
+        data_ov130_02139660 = NNS_SndHeapSaveState(data_ov130_02139650);
         func_ov130_02123914(1, data_ov130_02139650);
     } else if (a == 1) {
         NNS_SndHeapLoadState(data_ov130_02139650, data_ov130_02139660);
@@ -345,7 +345,7 @@ void func_ov130_02122f84(s32 a, u8 b) {
     } else if (data_ov130_0213963c != a) {
         NNS_SndHeapLoadState(data_ov130_02139650, data_ov130_02139660);
         func_ov130_02123914(a, data_ov130_02139650);
-        data_ov130_0213966c = func_0205f2d4(data_ov130_02139650);
+        data_ov130_0213966c = NNS_SndHeapSaveState(data_ov130_02139650);
     }
     data_ov130_02138598 = b;
     data_ov130_0213963c = a;
@@ -364,7 +364,7 @@ s32 func_ov130_02122f30(void *a, u32 b, s32 c) {
     if (data_0208b578 == 0) {
         return 1;
     }
-    return func_020601bc(a, b, c);
+    return NNS_SndArcPlayerStartSeqArc(a, b, c);
 }
 
 s32 func_ov130_02122f24(void *a, u32 b) {
@@ -414,7 +414,7 @@ void func_ov130_02122db8(void) {
 }
 
 void func_ov130_02122d88(void) {
-    func_02060bbc();
+    NNS_SndCaptureStopOutputEffect();
     NNS_SndCaptureStartOutputEffect((void *) (data_ov130_02139c60), ((void *) 0x1000), data_0208b57c);
 }
 

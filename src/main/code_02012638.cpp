@@ -5,19 +5,19 @@
 #include "main/code_02025a44.h"
 
 void func_0201325c(void) {
-    func_02060fac();
-    func_0206106c();
-    func_02061058();
-    func_02060fc0();
-    func_02060ffc();
-    func_02060fe8();
-    func_02060fd4();
+    GX_DisableBankForLCDC();
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForARM7();
+    GX_DisableBankForTex();
+    GX_DisableBankForTexPltt();
+    GX_DisableBankForClearImage();
     GX_DisableBankForBGExtPltt();
     GX_DisableBankForOBJExtPltt();
-    func_02060f98();
-    func_02060f84();
-    func_02060f5c();
-    func_02060f34();
+    GX_DisableBankForSubBG();
+    GX_DisableBankForSubOBJ();
+    GX_DisableBankForSubBGExtPltt();
+    GX_DisableBankForSubOBJExtPltt();
 }
 
 void func_020131fc(u32 a, u32 b) {

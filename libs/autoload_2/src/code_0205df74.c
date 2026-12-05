@@ -58,7 +58,7 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
     }
 }
 
-void func_0205e08c(NNSSndStrm *a) {
+void NNS_SndStrmStop(NNSSndStrm *a) {
     if (a->mActiveFlag != 0) {
         ForceStopStrm(a);
     }

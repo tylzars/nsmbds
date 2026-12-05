@@ -38,7 +38,7 @@ extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 extern s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
 extern void func_0205e108(NNSSndStrm *a);
-extern void func_0205e08c(NNSSndStrm *a);
+extern void NNS_SndStrmStop(NNSSndStrm *a);
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 typedef struct Unk0205d4b0H Unk0205d4b0H;
 extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *handle, s32 index, s32 priority);
@@ -56,7 +56,7 @@ void ForceStopStrm_(Unk0205f7fcP *player) {
         OS_LockMutex((OSMutex *)(data_02093784 + 0x4c8));
     }
     if (player->mUnk_000.mPlayFlag) {
-        func_0205e08c(&player->mUnk_000.mStream);
+        NNS_SndStrmStop(&player->mUnk_000.mStream);
     }
     if (player->mUnk_000.mActiveFlag) {
         player->mUnk_16c(player);
@@ -101,13 +101,13 @@ void RemoveCommandByPlayer(void *commandList, s32 player) {
         n = NNS_FndGetNextListObject(commandList, p);
         if (p[2] == player) {
             NNS_FndRemoveListObject((NNSFndList *) commandList, p);
-            func_02060330(p);
+            FreeCommandBuffer(p);
         }
     }
     OS_RestoreInterrupts(s);
 }
 
-void func_02060330(void *a) {
+void FreeCommandBuffer(void *a) {
     u32 s;
 
     s = OS_DisableInterrupts();
@@ -150,7 +150,7 @@ s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
     return StartSeq(handle, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, seqNo);
 }
 
-s32 func_020601bc(void *a, u32 b, s32 c) {
+s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
     Unk0205f7fcK *k;
     void *r;
     Unk0205f7fcL *l;
@@ -220,7 +220,7 @@ s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap) {
     return NNSi_SndArcLoadGroup(groupNo, heap) == 0;
 }
 
-s32 func_0205ffa8(u32 a, void *b) {
+s32 NNS_SndArcLoadSeq(u32 a, void *b) {
     return NNSi_SndArcLoadSeq(a, 255, b, 1, 0) == 0;
 }
 

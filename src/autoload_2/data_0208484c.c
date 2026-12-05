@@ -10,15 +10,9 @@ extern s32 FSi_OpenFileFastCommand(FSFile *a);
 extern s32 FSi_OpenFileDirectCommand(FSFile *a);
 
 s32 (*data_0208484c[9])(FSFile *a) = {
-    FSi_ReadFileCommand,
-    FSi_WriteFileCommand,
-    FSi_SeekDirCommand,
-    FSi_ReadDirCommand,
-    FSi_FindPathCommand,
-    FSi_GetPathCommand,
-    FSi_OpenFileFastCommand,
-    FSi_OpenFileDirectCommand,
-    (s32(*)(FSFile * a)) func_02068e30,
+    FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,
+    FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
+    FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (s32(*)(FSFile * a)) FSi_CloseFileCommand,
 };
 
 u8 data_02084870[64] = {

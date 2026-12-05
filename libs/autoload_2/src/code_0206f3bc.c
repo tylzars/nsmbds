@@ -10,7 +10,7 @@ extern void func_020045ec(void);
 extern void PXI_Init(void);
 extern void CARD_TerminateForPulledOut(void);
 
-u16 func_0206f508(void) {
+u16 WM_GetAID(void) {
     u16 a;
     u32 b = OS_DisableInterrupts();
 
@@ -23,7 +23,7 @@ u16 func_0206f508(void) {
     return a;
 }
 
-u16 func_0206f4d4(void) {
+u16 WM_GetConnectedAIDs(void) {
     u32 a;
     u32 b = OS_DisableInterrupts();
 

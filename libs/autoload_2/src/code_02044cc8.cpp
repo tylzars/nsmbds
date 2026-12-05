@@ -236,7 +236,7 @@ void func_02044fac(Unk02044cc8 *self, void *a, s32 b) {
 }
 
 void func_02044fe0(Unk02044cc8 *self, void *a, s32 b) {
-    func_020560e0(self->mUnk_14, (u32) a, func_02045014(b, 4));
+    NNS_FndAllocFromExpHeapEx(self->mUnk_14, (u32) a, func_02045014(b, 4));
 }
 
 s32 func_02045014(s32 a, u32 b) {

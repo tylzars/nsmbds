@@ -45,12 +45,12 @@ void FS_AttachOverlayTable(u32 selector, u32 data, u32 size) {
     OS_RestoreInterrupts(d);
 }
 
-void func_0206aab4(FSArchive *a) {
+void FSi_OnRomReadDone(FSArchive *a) {
     FS_NotifyArchiveAsyncEnd(a, 0);
 }
 
 s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
-    CARDi_ReadRom(data_02096100, src, (u32) dst, len, (void (*)(void *)) func_0206aab4, archive, 1);
+    CARDi_ReadRom(data_02096100, src, (u32) dst, len, (void (*)(void *)) FSi_OnRomReadDone, archive, 1);
     return 6;
 }
 

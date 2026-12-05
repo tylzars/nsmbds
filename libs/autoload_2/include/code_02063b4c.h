@@ -19,7 +19,7 @@ typedef struct Unk02084418 {
 } Unk02084418;
 
 void GX_EndLoadTexPltt(void);
-void func_02063ba4(const void *a, u32 b, u32 c);
+void GX_LoadTexPltt(const void *a, u32 b, u32 c);
 void GX_BeginLoadTexPltt(void);
 void GX_EndLoadTex(void);
 void GX_LoadTex(const void *src, u32 offset, u32 size);

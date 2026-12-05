@@ -13,11 +13,11 @@ extern u16 data_020851fc;
 
 extern u64 OS_GetTick(void);
 extern void func_0207b058(void);
-extern s32 func_0207af04(u32 a);
+extern s32 MB_FakeEntryToParent(u32 a);
 extern void func_0207b5c4(void);
 extern void func_02044a50(void *a);
 extern s32 MB_FakeGetParentBssDesc(u32 index, void *destination);
-extern s32 func_0207a7f8(u32 a, void *b);
+extern s32 MB_FakeGetParentGameInfo(u32 a, void *b);
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;
@@ -43,7 +43,7 @@ Unk0208c0c0 *func_020463f8(void) {
                 } else {
                     MI_CpuFill8(&data_0208c0c0[i], 0, sizeof(Unk0208c0c0));
                 }
-                if (func_0207a7f8(i, &b)) {
+                if (MB_FakeGetParentGameInfo(i, &b)) {
                     data_0208e7e0[i] = b;
                 } else {
                     MI_CpuFill8(&data_0208e7e0[i], 0, sizeof(Unk0208e7e0));
@@ -95,7 +95,7 @@ BOOL func_02046240(void *a) {
             return 0;
         }
     }
-    if (func_0207af04((u32) (a))) {
+    if (MB_FakeEntryToParent((u32) (a))) {
         return 1;
     }
     func_020462e8();

@@ -117,7 +117,7 @@ s32 UnkStruct_020ccd94::func_v0() {
     GX_LoadBGExtPltt(v1, 0x6000, 512);
     GX_EndLoadBGExtPltt();
     GX_SetBankForSubBGExtPltt(128);
-    func_0206320c();
+    GXS_BeginLoadBGExtPltt();
     GXS_LoadBGExtPltt(v1, 0x6000, 512);
     GXS_EndLoadBGExtPltt();
     func_020087c0(v1);

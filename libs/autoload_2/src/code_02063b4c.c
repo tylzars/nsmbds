@@ -81,7 +81,7 @@ void GX_BeginLoadTexPltt(void) {
     data_02094280 = data_02084408[r >> 4] << 12;
 }
 
-void func_02063ba4(const void *a, u32 b, u32 c) {
+void GX_LoadTexPltt(const void *a, u32 b, u32 c) {
     u32 d = data_02094280 + b;
 
     if (data_02085714 != -1) {

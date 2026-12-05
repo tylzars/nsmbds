@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size);
-void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c);
+void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle a, u32 b, s32 c);
 void NNS_FndDestroyExpHeap(NNSFndHeapHandle a);
 NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region);

@@ -204,17 +204,17 @@ void func_ov000_020a3168(void) {
     func_02044308(&data_02085a70, data_02085ac0);
     BOOL e = data_02085a84 != 0;
     if (!e) {
-        func_02061274();
-        func_02061260();
+        GX_ResetBankForBG();
+        GX_ResetBankForOBJ();
         GX_ResetBankForBGExtPltt();
         GX_ResetBankForOBJExtPltt();
         GX_ResetBankForTex();
         GX_ResetBankForTexPltt();
-        func_020611dc();
-        func_020611c8();
-        func_020611b4();
-        func_0206118c();
-        func_02061164();
+        GX_ResetBankForClearImage();
+        GX_ResetBankForSubBG();
+        GX_ResetBankForSubOBJ();
+        GX_ResetBankForSubBGExtPltt();
+        GX_ResetBankForSubOBJExtPltt();
     }
     GX_SetBankForTex(6);
     GX_SetBankForBG(8);

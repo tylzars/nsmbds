@@ -368,7 +368,7 @@ s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level) {
     return NewSection(heap);
 }
 
-s32 func_0205f2d4(NNSSndHeap *a) {
+s32 NNS_SndHeapSaveState(NNSSndHeap *a) {
     if (func_020567a4(a->mHandle, a->mSectionList.mCount) == 0) {
         return -1;
     }
@@ -418,7 +418,7 @@ s32 NNS_SndHeapClear(NNSSndHeap *heap) {
     return NewSection(heap);
 }
 
-void func_0205f444(NNSSndHeap *a) {
+void NNS_SndHeapDestroy(NNSSndHeap *a) {
     NNS_SndHeapClear(a);
     NNS_FndDestroyFrmHeap(a->mHandle);
 }

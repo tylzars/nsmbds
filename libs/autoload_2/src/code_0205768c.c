@@ -10,7 +10,8 @@ void func_02057a14(NNSG3dResTex *a, BOOL b) {
     if (b) {
         GX_BeginLoadTexPltt();
     }
-    func_02063ba4((u8 *) a + a->mPlttInfo.mOfsPlttData, (a->mPlttInfo.mVramKey & 0xffff) << 3, a->mPlttInfo.mSizePltt << 3);
+    GX_LoadTexPltt((u8 *) a + a->mPlttInfo.mOfsPlttData, (a->mPlttInfo.mVramKey & 0xffff) << 3,
+                   a->mPlttInfo.mSizePltt << 3);
     a->mPlttInfo.mFlag |= 1;
     if (b) {
         GX_EndLoadTexPltt();

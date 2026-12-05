@@ -102,7 +102,7 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
 u32 MIC_StartAutoSampling(MICAutoParam *param) {
     u32 b;
 
-    b = MIC_StartAutoSamplingAsync(param, func_0206c4d8, 0);
+    b = MIC_StartAutoSamplingAsync(param, MicGetResultCallback, 0);
     data_020961b4.mUnk_0c = b;
     if (b == 0) {
         MicWaitBusy();
@@ -131,7 +131,7 @@ u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg) {
 u32 MIC_StopAutoSampling(void) {
     u32 a;
 
-    a = MIC_StopAutoSamplingAsync(func_0206c4d8, 0);
+    a = MIC_StopAutoSamplingAsync(MicGetResultCallback, 0);
     data_020961b4.mUnk_0c = a;
     if (a == 0) {
         MicWaitBusy();

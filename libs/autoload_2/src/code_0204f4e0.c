@@ -80,7 +80,7 @@ s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
         r = 0;
         if (p->mPaletteSize != 0) {
             r = vramAlloc(p->mPaletteSize, p->mImageParam.mFormat == 2);
-            func_02063ba4((u8 *) e->mHeader + p->mPaletteOffset, r, p->mPaletteSize);
+            GX_LoadTexPltt((u8 *) e->mHeader + p->mPaletteOffset, r, p->mPaletteSize);
         }
         e->mPaletteVramAddr = r;
     }

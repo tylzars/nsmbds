@@ -30,11 +30,11 @@ extern void func_020045ec(void);
 extern s32 _u32_div_f(s32 a, s32 b);
 struct Unk02077340;
 extern void MB_UpdateGameInfoMember(struct Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
-extern s32 func_02078470(void);
-extern u16 func_0207845c(void);
+extern s32 MBi_GetGgid(void);
+extern u16 MBi_GetTgid(void);
 extern u8 func_020783fc(void);
-extern void func_02077fb8(s32 a, u16 b, s32 c);
-extern s32 func_020783dc(void);
+extern void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c);
+extern s32 MBi_IsStarted(void);
 struct Unk0207825c;
 extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct Unk0207825c *params, void *record);
 extern void func_020780b8(struct Unk02077340 *a);
@@ -187,7 +187,7 @@ void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex) {
     MIi_CpuClear16(0, &data_02097edc->mUnk_10[entryIndex], 1216);
 }
 
-Unk02097edcE *func_02076c8c(s32 a) {
+Unk02097edcE *MB_GetGameInfoRecvList(s32 a) {
     s32 b;
     b = !(data_02097edc->mUnk_02 & 1 << a);
     if (b) {
@@ -403,7 +403,7 @@ void MBi_ReadSegmentHeader(Unk02076684R *segmentHeader, u32 offsetStart, u32 off
     }
 }
 
-s32 func_020763ac(u8 *a, Unk02076170B *b) {
+s32 MB_RegisterFile(u8 *a, Unk02076170B *b) {
     Unk02074b6cE *e;
     u8 idx;
     u32 intr;
@@ -411,7 +411,7 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
 
     idx = 255;
     intr = OS_DisableInterrupts();
-    if (func_020783dc() == 0) {
+    if (MBi_IsStarted() == 0) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
@@ -837,7 +837,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
                 data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
             }
         }
-        func_02077fb8(func_02078470(), func_0207845c(), func_020783fc());
+        MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), func_020783fc());
         break;
     case 17:
         break;

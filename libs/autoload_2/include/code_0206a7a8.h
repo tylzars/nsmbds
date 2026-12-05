@@ -20,7 +20,7 @@ s32 FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len);
 s32 FSi_RomArchiveProc(FSFile *file, u32 command);
 s32 FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len);
 s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-void func_0206aab4(FSArchive *a);
+void FSi_OnRomReadDone(FSArchive *a);
 void FS_AttachOverlayTable(u32 selector, u32 data, u32 size);
 
 #ifdef __cplusplus

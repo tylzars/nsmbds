@@ -87,7 +87,7 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     data_02096b4c->mUnk_14c = 0;
     data_02096b4c->mUnk_150 = 0;
     for (d = 0; d < 16; d++) {
-        func_02070424(d, 0, 0);
+        WM_SetPortCallback(d, 0, 0);
     }
 
     OS_InitMessageQueue(&data_02096b50, data_02096b70, 10);

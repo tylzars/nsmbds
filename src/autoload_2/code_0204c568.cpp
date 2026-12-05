@@ -496,7 +496,7 @@ extern s32 data_0208027c[];
 #include "autoload_3/data_0208fb98.h"
 
 extern s32 func_0204e3f8(void);
-extern s32 func_0205f2d4(struct NNSSndHeap *a);
+extern s32 NNS_SndHeapSaveState(struct NNSSndHeap *a);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
@@ -778,7 +778,7 @@ s32 func_0204da18(void) {
     }
     r = NNS_SndPlayerCreateHeap(0, data_0208fbb8, 0x1d8a8);
     if (r != 0) {
-        data_0208fbd0 = func_0205f2d4(data_0208fbb8);
+        data_0208fbd0 = NNS_SndHeapSaveState(data_0208fbb8);
     }
     return r;
 }
@@ -883,7 +883,7 @@ void func_0204dcb4(s32 a, s32 b) {
     if (func_0204e3f8() == 0) {
         return;
     }
-    func_0205dcc4(&data_0208fc08[data_0208fbf8].mUnk_00, data_0208fbf4, b);
+    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, data_0208fbf4, b);
 }
 
 void func_0204dd00(s32 a) {
