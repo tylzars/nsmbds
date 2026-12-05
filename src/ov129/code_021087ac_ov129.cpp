@@ -1909,7 +1909,7 @@ void UnkStruct_0210d594::func_v2() {
 
 void UnkStruct_0210d594::func_v1() {
     if (func_0204354c(&mUnk_10, 0, 1)) {
-        ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
+        func_ov129_020bfa8c();
         mUnk_14 = 0;
     }
     func_02043f10(&mUnk_04, &mUnk_24, 2048, 4096);

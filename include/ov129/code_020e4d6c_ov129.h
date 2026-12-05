@@ -26,10 +26,6 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
@@ -45,10 +41,6 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
@@ -64,10 +56,6 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b, s16 c);
 
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
@@ -83,10 +71,6 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
 
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ UnkStruct_020391e8 mUnk_24;

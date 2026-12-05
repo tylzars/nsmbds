@@ -209,12 +209,12 @@ _ZN18UnkStruct_020bf8a47func_v0EP12Unk020bbb7cA kind:function(arm,size=0x4c) add
 _ZN18UnkStruct_020bba3819func_ov129_020bf8f0Ev kind:function(arm,size=0x30) addr:0x020bf8f0
 _ZN18UnkStruct_020bba3819func_ov129_020bf920Ev kind:function(arm,size=0x30) addr:0x020bf920
 _ZN18UnkStruct_020bba3819func_ov129_020bf950Ev kind:function(arm,size=0x3c) addr:0x020bf950
-_ZN18UnkStruct_020bba3819func_ov129_020bf98cEP18UnkStruct_020bbea0 kind:function(arm,size=0x44) addr:0x020bf98c
-_ZN18UnkStruct_020bba3819func_ov129_020bf9d0EP18UnkStruct_020bbea0 kind:function(arm,size=0x14) addr:0x020bf9d0
+_ZN18UnkStruct_020bba3819func_ov129_020bf98cEP18UnkStruct_02119958 kind:function(arm,size=0x44) addr:0x020bf98c
+_ZN18UnkStruct_020bba3819func_ov129_020bf9d0EP18UnkStruct_02119958 kind:function(arm,size=0x14) addr:0x020bf9d0
 _ZN18UnkStruct_020bba3819func_ov129_020bf9e4EP12Unk020bbb7cA kind:function(arm,size=0x6c) addr:0x020bf9e4
 _ZN18UnkStruct_020bba3819func_ov129_020bfa50EPvii kind:function(arm,size=0x3c) addr:0x020bfa50
-_ZN18UnkStruct_020bbea019func_ov129_020bfa8cEv kind:function(arm,size=0x14) addr:0x020bfa8c
-_ZN18UnkStruct_020bbea019func_ov129_020bfaa0EP18UnkStruct_020bba38 kind:function(arm,size=0x18) addr:0x020bfaa0
+_ZN18UnkStruct_0211995819func_ov129_020bfa8cEv kind:function(arm,size=0x14) addr:0x020bfa8c
+_ZN18UnkStruct_0211995819func_ov129_020bfaa0EP18UnkStruct_020bba38 kind:function(arm,size=0x18) addr:0x020bfaa0
 _ZN18UnkStruct_020bfab819func_ov129_020bfab8Ev kind:function(arm,size=0x54) addr:0x020bfab8
 _ZN18UnkStruct_020bfab819func_ov129_020bfb0cEi kind:function(arm,size=0x6c) addr:0x020bfb0c
 _ZN18UnkStruct_020bfab819func_ov129_020bfb78Ei kind:function(arm,size=0x140) addr:0x020bfb78
@@ -1858,7 +1858,7 @@ _ZN18UnkStruct_021104287func_v0Ev kind:function(arm,size=0x398) addr:0x021133d0
 _Z19func_ov129_02113768v kind:function(arm,size=0x44) addr:0x02113768
 _ZN18UnkStruct_0211baacD1Ev kind:function(arm,size=0xc0) addr:0x021137ac
 _ZN18UnkStruct_0211baacD0Ev kind:function(arm,size=0xc8) addr:0x0211386c
-_ZN18UnkStruct_02113934D1Ev kind:function(arm,size=0x24) addr:0x02113934
+_ZN18UnkStruct_020c3ab0D1Ev kind:function(arm,size=0x24) addr:0x02113934
 _ZN18UnkStruct_0211ba94D1Ev kind:function(arm,size=0x3c) addr:0x02113958
 _ZN18UnkStruct_020391e819func_ov129_02113994Es kind:function(arm,size=0x58) addr:0x02113994
 _ZN18UnkStruct_0211ba947func_v2Ev kind:function(arm,size=0x78) addr:0x021139ec
@@ -1890,7 +1890,7 @@ _ZN18UnkStruct_0211baac19func_ov129_02114c1cEv kind:function(arm,size=0x194) add
 _Z19func_ov129_02114db0v kind:function(arm,size=0x10c) addr:0x02114db0
 _ZN12Unk0211baacAC1Ev kind:function(arm,size=0x4) addr:0x02114ebc
 _ZN18UnkStruct_0211ba94C1Ev kind:function(arm,size=0x3c) addr:0x02114ec0
-_ZN18UnkStruct_02113934C1Ev kind:function(arm,size=0x2c) addr:0x02114efc
+_ZN18UnkStruct_020c3ab0C1Ev kind:function(arm,size=0x2c) addr:0x02114efc
 data_ov129_02114f28 kind:data(word[2]) addr:0x02114f28
 data_ov129_02114f30 kind:data(word[4]) addr:0x02114f30
 data_ov129_02114f40 kind:data(any) addr:0x02114f40

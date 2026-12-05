@@ -21,6 +21,8 @@ typedef void (UnkStruct_020c3ab0::*Unk020c3ab0Fn)();
 
 class UnkStruct_020c3ab0 {
 public:
+    UnkStruct_020c3ab0();
+    ~UnkStruct_020c3ab0();
     void func_ov129_020c3ab0(UnkStruct_02039208 *a, UnkStruct_02039208 *b);
     void func_ov129_020c3bb0();
     void func_ov129_020c3d84();

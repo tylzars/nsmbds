@@ -406,7 +406,7 @@ void UnkStruct_020e42a4::func_v1() {
     mUnk_30.mUnk_08 -= 48;
     func_02043464(&mUnk_3c, 2048, 16);
     if (func_0204354c(&mUnk_10, 0, 1)) {
-        ((UnkStruct_020bbea0 *) this)->func_ov129_020bfa8c();
+        func_ov129_020bfa8c();
         mUnk_14 = 0;
         return;
     }

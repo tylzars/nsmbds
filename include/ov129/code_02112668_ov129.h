@@ -7,6 +7,7 @@
 #include "ov129/code_020bf864_ov129.h"
 #include "ov129/code_020c17dc_ov129.h"
 #include "ov129/code_020c1ab4_ov129.h"
+#include "ov129/code_020c3ab0_ov129.h"
 #include "main/code_02010094.h"
 #include "main/code_02010c18.h"
 #include "main/code_0200da60.h"
@@ -17,23 +18,6 @@
 #include "registers.h"
 #include "autoload_2/code_02043fe0.h"
 
-class UnkStruct_02113934 {
-public:
-    UnkStruct_02113934();
-    ~UnkStruct_02113934();
-
-    /* 000 */ u8 pad_000[0x8];
-    /* 008 */ UnkStruct_02039208 mUnk_008;
-    /* 018 */ UnkStruct_02039208 mUnk_018;
-    /* 028 */ UnkStruct_02039208 mUnk_028;
-    /* 038 */ UnkStruct_02039208 mUnk_038;
-    /* 048 */ UnkStruct_02039208 mUnk_048;
-    /* 058 */ UnkStruct_02039208 mUnk_058;
-    /* 068 */ u8 pad_068[0x2dc];
-    /* 344 */ u8 mUnk_344;
-    /* 345 */ u8 pad_345[0x3];
-};
-
 class UnkStruct_0211ba94 : public UnkStruct_020bf8a4 {
 public:
     UnkStruct_0211ba94();
@@ -42,10 +26,7 @@ public:
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
 
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0xc];
+    /* 20 */ u8 pad_20[0x4];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
     /* 30 */ UnkStruct_020391e8 mUnk_30;
     /* 3c */ s32 mUnk_3c;
@@ -95,7 +76,7 @@ public:
 
     /* f04 */ Unk0211baacFn mUnk_f04;
     /* f0c */ UnkStruct_020c3294 mUnk_f0c[3];
-    /* 12e4 */ UnkStruct_02113934 mUnk_12e4[6];
+    /* 12e4 */ UnkStruct_020c3ab0 mUnk_12e4[6];
     /* 2694 */ UnkStruct_0211ba94 mUnk_2694[8];
     /* 28d4 */ u8 mUnk_28d4[0x10c];
     /* 29e0 */ s32 mUnk_29e0;
