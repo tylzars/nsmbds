@@ -68,12 +68,12 @@ typedef struct Unk01ff9ee4 {
 } Unk01ff9ee4;
 
 void func_01ffa0fc(Unk01ffa0fc *a);
-void func_01ffa028(Unk01ff9ed8 *a);
-void func_01ff9ed8(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d);
+void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *a);
+void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d);
 void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c);
-void func_01ff9d90(UnkStruct_01ff9cd8 *a, u32 b);
+void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *a, u32 b);
 void func_01ff9d68(UnkStruct_01ff9cd8 *a);
-void func_01ff9d00(UnkStruct_01ff9cd8 *a, u32 b);
+void NNSi_G3dFuncSbc_POSSCALE(UnkStruct_01ff9cd8 *a, u32 b);
 void func_01ff9cd8(UnkStruct_01ff9cd8 *a);
 
 #ifdef __cplusplus

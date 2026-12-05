@@ -7,7 +7,7 @@
     .extern do_autoload
     .extern init_cp15
     .extern func_0207e528
-    .extern func_0207fca4
+    .extern __call_static_initializers
     .extern main
     .arm
 
@@ -95,7 +95,7 @@ Entry_flush_zeroed_section_lines:
     // three init calls
     bl func_0207e528
     bl _Z13func_02004c24v
-    bl func_0207fca4
+    bl __call_static_initializers
     // jump to main; a return from main goes to 0xffff0000
     ldr r1, Entry_main
     ldr lr, Entry_return_address

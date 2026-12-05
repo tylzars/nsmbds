@@ -307,7 +307,7 @@ s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr) {
     return 0;
 }
 
-s32 func_0207e754(void *a, u8 *b, u32 *c) {
+s32 SwiWriteBytes(void *a, u8 *b, u32 *c) {
     u32 i;
     u32 n;
 

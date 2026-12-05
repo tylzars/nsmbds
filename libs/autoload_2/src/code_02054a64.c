@@ -11,7 +11,7 @@ void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c) {
     c->z += a->z;
 }
 
-void func_0205561c(Unk0205561c *a, ParticleInstance *b, Vec3 *c) {
+void SPLBehavior_ApplyRandom(Unk0205561c *a, ParticleInstance *b, Vec3 *c) {
     if (b->mAge % a->mUnk_06 != 0) {
         return;
     }
@@ -23,13 +23,13 @@ void func_0205561c(Unk0205561c *a, ParticleInstance *b, Vec3 *c) {
     c->z += (a->mUnk_00.z * ((s32) ((u32) data_0208fe88 >> 23)) - (a->mUnk_00.z << 8)) >> 8;
 }
 
-void func_0205559c(Unk0205531c *a, ParticleInstance *b, Vec3 *c) {
+void SPLBehavior_ApplyMagnet(Unk0205531c *a, ParticleInstance *b, Vec3 *c) {
     c->x += (a->mUnk_0c * (a->mUnk_00.x - b->mOffset.x - b->mVelocity.x)) >> 12;
     c->y += (a->mUnk_0c * (a->mUnk_00.y - b->mOffset.y - b->mVelocity.y)) >> 12;
     c->z += (a->mUnk_0c * (a->mUnk_00.z - b->mOffset.z - b->mVelocity.z)) >> 12;
 }
 
-void func_020554c8(Unk020554c8 *a, ParticleInstance *b) {
+void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
     MtxFx33 c;
     s32 d;
 
@@ -50,7 +50,7 @@ void func_020554c8(Unk020554c8 *a, ParticleInstance *b) {
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);
 }
 
-void func_020553ac(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d) {
+void SPLBehavior_ApplyCollisionPlane(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d) {
     s32 e;
     s32 f;
 
@@ -82,7 +82,7 @@ void func_020553ac(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d)
     }
 }
 
-void func_0205531c(Unk0205531c *a, ParticleInstance *b) {
+void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b) {
     b->mOffset.x = b->mOffset.x + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.x - b->mOffset.x);
     b->mOffset.y = b->mOffset.y + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.y - b->mOffset.y);
     b->mOffset.z = b->mOffset.z + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.z - b->mOffset.z);
@@ -171,7 +171,7 @@ void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void func_0205500c(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Alpha(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     Unk0205500c *d;
     s32 e;
     s32 f;
@@ -206,14 +206,14 @@ void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void func_02054f6c(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_ChildScale(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     s32 d;
 
     d = b->mUnk_14->mUnk_04;
     a->mScale = d + (d - 0x1000) * (c - 255) / 255;
 }
 
-void func_02054f18(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_ChildAlpha(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     a->mAnimAlpha = (255 - c) * 31 / 255;
 }
 

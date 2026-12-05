@@ -2,7 +2,7 @@
 #include "code_0205a390.h"
 #include "code_02063b4c.h"
 
-extern s32 func_01ffc9c0(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern void GX_BeginLoadTexPltt(void);
 extern void GX_EndLoadTexPltt(void);
 
@@ -17,7 +17,7 @@ void func_02057a14(NNSG3dResTex *a, BOOL b) {
     }
 }
 
-void func_020578fc(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d) {
+void bindMdlTex_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d) {
     u32 f;
     u32 k;
     u32 g;
@@ -41,55 +41,49 @@ void func_020578fc(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768
             j->mUnk_14 |= d->mUnk_00 + f;
             k = d->mUnk_04 & 0x7ff;
             l = (d->mUnk_04 >> 11) & 0x7ff;
-            j->mUnk_24 = (k == j->mUnk_20) ? 0x1000 : func_01ffc9c0(k << 12, j->mUnk_20 << 12);
+            j->mUnk_24 = (k == j->mUnk_20) ? 0x1000 : FX_Div(k << 12, j->mUnk_20 << 12);
             i = j->mUnk_22;
-            j->mUnk_28 = (l == i) ? 0x1000 : func_01ffc9c0(l << 12, i << 12);
+            j->mUnk_28 = (l == i) ? 0x1000 : FX_Div(l << 12, i << 12);
         }
     b->mUnk_03 |= 1;
 }
 
-BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b)
-{
-  NNSG3dResMat *c;
-  NNSG3dResDict *d;
-  Unk0205768cC *e;
-  u32 g;
-  BOOL f;
-  u32 h;
-  void *i;
-  u16 *j;
-  c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
-  d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictTexToMatList);
-  f = 1;
-  g = 0;
-  if (g < d->mNumEntry)
-  {
-    h = 0;
-    do
-    {
-      i = func_0205a4e4((Unk0205a390 *)&b->mDict, (Unk0205a390K *)((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
-      if (i != 0)
-      {
-        j = (u16 *) ((u8 *) d + d->mOfsEntry);
-        e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *j * g);
-        if ((e->mUnk_03 & 1) == 0)
-        {
-          func_020578fc(c, e, b, i);
-        }
-      }
-      else
-      {
-        f = 0;
-      }
-      g++;
-      h += 16;
+BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *a, NNSG3dResTex *b) {
+    NNSG3dResMat *c;
+    NNSG3dResDict *d;
+    Unk0205768cC *e;
+    u32 g;
+    BOOL f;
+    u32 h;
+    void *i;
+    u16 *j;
+    c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
+    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictTexToMatList);
+    f = 1;
+    g = 0;
+    if (g < d->mNumEntry) {
+        h = 0;
+        do {
+            i = NNS_G3dGetResDataByName(
+                (Unk0205a390 *) &b->mDict,
+                (Unk0205a390K *) ((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
+            if (i != 0) {
+                j = (u16 *) ((u8 *) d + d->mOfsEntry);
+                e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *j * g);
+                if ((e->mUnk_03 & 1) == 0) {
+                    bindMdlTex_Internal_(c, e, b, i);
+                }
+            } else {
+                f = 0;
+            }
+            g++;
+            h += 16;
+        } while (g < d->mNumEntry);
     }
-    while (g < d->mNumEntry);
-  }
-  return f;
+    return f;
 }
 
-void func_020577b4(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d) {
+void bindMdlPltt_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d) {
     u8 *e;
     u16 f;
     u16 g;
@@ -118,48 +112,42 @@ void func_020577b4(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768
     b->mUnk_03 |= 1;
 }
 
-BOOL func_02057708(NNSG3dResMdl *a, NNSG3dResTex *b)
-{
-  NNSG3dResMat *c;
-  NNSG3dResDict *d;
-  Unk0205768cC *e;
-  u32 g;
-  BOOL f;
-  u32 h;
-  void *i;
-  u8 *j;
-  c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
-  d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictPlttToMatList);
-  f = 1;
-  g = 0;
-  if (g < d->mNumEntry)
-  {
-    h = 0;
-    do
-    {
-      i = func_0205a4e4((Unk0205a390 *)((u8 *) b + b->mPlttInfo.mOfsDict), (Unk0205a390K *)((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
-      if (i != 0)
-      {
-        j = (u8 *) d + d->mOfsEntry;
-        e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *((u16 *) j) * g);
-        if ((e->mUnk_03 & 1) == 0)
-        {
-          func_020577b4(c, e, b, i);
-        }
-      }
-      else
-      {
-        f = 0;
-      }
-      g++;
-      h += 16;
+BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *a, NNSG3dResTex *b) {
+    NNSG3dResMat *c;
+    NNSG3dResDict *d;
+    Unk0205768cC *e;
+    u32 g;
+    BOOL f;
+    u32 h;
+    void *i;
+    u8 *j;
+    c = (NNSG3dResMat *) ((u8 *) a + a->mOfsMat);
+    d = (NNSG3dResDict *) ((u8 *) c + c->mOfsDictPlttToMatList);
+    f = 1;
+    g = 0;
+    if (g < d->mNumEntry) {
+        h = 0;
+        do {
+            i = NNS_G3dGetResDataByName(
+                (Unk0205a390 *) ((u8 *) b + b->mPlttInfo.mOfsDict),
+                (Unk0205a390K *) ((u8 *) d + d->mOfsEntry + ((Unk0205768cB *) ((u8 *) d + d->mOfsEntry))->mUnk_02 + h));
+            if (i != 0) {
+                j = (u8 *) d + d->mOfsEntry;
+                e = (Unk0205768cC *) ((u8 *) d + d->mOfsEntry + 4 + *((u16 *) j) * g);
+                if ((e->mUnk_03 & 1) == 0) {
+                    bindMdlPltt_Internal_(c, e, b, i);
+                }
+            } else {
+                f = 0;
+            }
+            g++;
+            h += 16;
+        } while (g < d->mNumEntry);
     }
-    while (g < d->mNumEntry);
-  }
-  return f;
+    return f;
 }
 
-BOOL func_0205768c(Unk0205768cA *a, NNSG3dResTex *b) {
+BOOL NNS_G3dBindMdlSet(Unk0205768cA *a, NNSG3dResTex *b) {
     u8 *d;
     u32 f;
     BOOL e;
@@ -171,8 +159,8 @@ BOOL func_0205768c(Unk0205768cA *a, NNSG3dResTex *b) {
         do {
             d = (u8 *) &a->mUnk_08 + a->mUnk_08.mOfsEntry;
             g = (NNSG3dResMdl *) ((u8 *) a + *(u32 *) (d + *(u16 *) d * f + 4));
-            e &= func_02057848(g, b);
-            e &= func_02057708(g, b);
+            e &= NNS_G3dBindMdlTex(g, b);
+            e &= NNS_G3dBindMdlPltt(g, b);
             f++;
         } while (f < a->mUnk_08.mNumEntry);
     }

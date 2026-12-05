@@ -2,8 +2,7 @@
 #include "code_020565e0.h"
 #include "code_02055f6c.h"
 
-
-void func_02055f30(NNSFndHeapHandle a, void *b) {
+void NNS_FndFreeToExpHeap(NNSFndHeapHandle a, void *b) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *c;
     NNSiMemRegion e;

@@ -256,7 +256,7 @@ BOOL UnkStruct_02125378::func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c
     mUnk_a8 = d;
     func_02057e20(mUnk_9c, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, 0, 0x1000, 0);
-    func_02057c7c(&mUnk_04, mUnk_9c);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
     return 1;
 }
 
@@ -285,10 +285,10 @@ void UnkStruct_02125378::func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d
     mUnk_a0 = v1;
     mUnk_a4 = a;
     mUnk_a8 = b;
-    func_02057ba8(&mUnk_04, mUnk_9c);
+    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, mUnk_9c);
     func_02057e20(mUnk_9c, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
     mUnk_90.func_0201fe9c(v1->mUnk_04, c, d, e);
-    func_02057c7c(&mUnk_04, mUnk_9c);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
 }
 
 UnkStruct_0212509cB::UnkStruct_0212509cB() {
@@ -345,7 +345,7 @@ BOOL UnkStruct_0212509cB::func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u
 }
 
 void UnkStruct_0212509cB::func_ov130_02124f98(Unk0212509cB *a) {
-    func_02057c7c(&mUnk_04, a->mUnk_00);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, a->mUnk_00);
     a->mUnk_04 = 1;
 }
 
@@ -353,7 +353,7 @@ void UnkStruct_0212509cB::func_ov130_02124f6c(Unk0212509cB *a) {
     if (a->mUnk_04 == 0) {
         return;
     }
-    func_02057ba8(&mUnk_04, a->mUnk_00);
+    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, a->mUnk_00);
     a->mUnk_04 = 0;
 }
 
@@ -418,7 +418,7 @@ void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 
         func_ov130_02124f6c(&mUnk_a8[mUnk_c9]);
         return;
     }
-    mUnk_c4 = func_01ffc9c0(0x1000, (c + 1) << 12);
+    mUnk_c4 = FX_Div(0x1000, (c + 1) << 12);
     mUnk_a8[mUnk_c8].mUnk_00->mRatio = mUnk_c0;
     mUnk_a8[mUnk_c9].mUnk_00->mRatio = 0x1000 - mUnk_c0;
 }
@@ -442,7 +442,7 @@ void UnkStruct_02124c48::func_ov130_02124b88(void *a, s32 b, void *c, s32 d, s32
     if (c != 0) {
         NNS_G3dGeBufferOP_N(0x1b, c, 3);
     }
-    func_02059950(mUnk_04, d, e, b);
+    NNS_G3dDraw1Mat1Shp(mUnk_04, d, e, b);
 }
 
 void UnkStruct_02124c48::func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e) {

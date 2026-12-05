@@ -10,7 +10,7 @@
 #define RES (a->mUnk_40->mUnk_20->mUnk_00)
 
 extern void MI_Copy36B(const void *pSrc, void *pDest);
-extern void func_020535f8(s32 a, s32 b, s32 c, s32 d);
+extern void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d);
 
 static inline void func_02051bf8_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
@@ -153,5 +153,5 @@ void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     y = b->mUnk_36;
     z = a->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) ((((y & 31) * (z & 31)) >> 5) | ((((y & 0x3e0) * (z & 0x3e0)) >> 15) << 5) | ((((y & 0x7c00) * (z & 0x7c00)) >> 25) << 10));
-    func_020535f8(a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
+    SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
 }

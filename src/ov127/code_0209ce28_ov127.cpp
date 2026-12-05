@@ -187,8 +187,8 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
                           ((((s16) v2.z >> 3) & 0x3ff) << 20) | 0x40000000;
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
-    func_020580c4(0, v1.x, v1.y, v1.z);
-    func_020580c4(1, v2.x, v2.y, v2.z);
+    NNS_G3dGlbLightVector(0, v1.x, v1.y, v1.z);
+    NNS_G3dGlbLightVector(1, v2.x, v2.y, v2.z);
     func_0205a010(mUnk_28.mUnk_58, 0x7fff);
     func_02059fd0(mUnk_28.mUnk_58, 0x4210);
     for (i = 0; i < 3; i++) {
@@ -199,12 +199,12 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
         }
     }
     func_0205a2d8(mUnk_f4.mUnk_58, 1, 0x400);
-    c = func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                      (const Unk0205a390K *) data_ov127_020a6d64);
-    func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                  (const Unk0205a390K *) data_ov127_020a6d78);
-    d = func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                      (const Unk0205a390K *) data_ov127_020a6d8c);
+    c = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                                   (const Unk0205a390K *) data_ov127_020a6d64);
+    NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                               (const Unk0205a390K *) data_ov127_020a6d78);
+    d = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                                   (const Unk0205a390K *) data_ov127_020a6d8c);
     func_0205a1a4(mUnk_f4.mUnk_58, c, (u16) (a[0] | (a[1] << 5) | (a[2] << 10)));
     func_0205a1a4(mUnk_f4.mUnk_58, d, (u16) (a[1] | (a[2] << 5) | (a[0] << 10)));
     mUnk_28.func_v3(0);
@@ -261,12 +261,12 @@ BOOL UnkStruct_0209dcac::func_ov127_0209ec2c() {
     mUnk_360 = func_ov130_02124a00(&mUnk_2f4);
     mUnk_f4.func_ov130_021255a4(mUnk_360, 0, 0);
     func_0205a270(mUnk_f4.mUnk_58, 1, 15);
-    s32 a = func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                          (const Unk0205a390K *) data_ov127_020a6d28);
-    s32 b = func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                          (const Unk0205a390K *) data_ov127_020a6d3c);
-    s32 c = func_0205a390((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
-                          (const Unk0205a390K *) data_ov127_020a6d50);
+    s32 a = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                                       (const Unk0205a390K *) data_ov127_020a6d28);
+    s32 b = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                                       (const Unk0205a390K *) data_ov127_020a6d3c);
+    s32 c = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
+                                       (const Unk0205a390K *) data_ov127_020a6d50);
     func_0205a160(mUnk_f4.mUnk_58, a, 1);
     func_0205a160(mUnk_f4.mUnk_58, c, 1);
     func_0205a160(mUnk_f4.mUnk_58, b, 2);
@@ -444,11 +444,11 @@ void UnkStruct_0209ce28::func_ov127_0209ce28(Vec3 *a, s16 *b) {
     s32 e;
     s32 f;
     MTX_MultVec43(a, &mUnk_00, &v);
-    c = func_01ffc9c0(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1]);
+    c = FX_Div(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1]);
     d = MUL_FIXED12_ROUNDED(c, -v.z);
-    e = func_01ffc9c0(v.y, d);
+    e = FX_Div(v.y, d);
     b[1] = -((MUL_FIXED12_ROUNDED(e, 0x5f800) - 0x5f800) >> 12);
-    f = func_01ffc9c0(v.x, MUL_FIXED12_ROUNDED(d, 0x1555));
+    f = FX_Div(v.x, MUL_FIXED12_ROUNDED(d, 0x1555));
     b[0] = (MUL_FIXED12_ROUNDED(f, 0x7f800) + 0x7f800) >> 12;
 }
 
@@ -459,11 +459,11 @@ void UnkStruct_0209ce28::func_ov127_0209cf5c(Vec3 *a, s32 *b, s32 *c) {
     s32 f;
     s32 g;
     MTX_MultVec43(a, &mUnk_00, &v);
-    d = func_01ffc9c0(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1]);
+    d = FX_Div(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1]);
     e = MUL_FIXED12_ROUNDED(d, -v.z);
-    f = func_01ffc9c0(v.y, e);
+    f = FX_Div(v.y, e);
     *c = -((MUL_FIXED12_ROUNDED(f, 0x5f800) - 0x5f800) >> 12);
-    g = func_01ffc9c0(v.x, MUL_FIXED12_ROUNDED(e, 0x1555));
+    g = FX_Div(v.x, MUL_FIXED12_ROUNDED(e, 0x1555));
     *b = (MUL_FIXED12_ROUNDED(g, 0x7f800) + 0x7f800) >> 12;
 }
 
@@ -482,7 +482,7 @@ void UnkStruct_0209ce28::func_ov127_0209d094() {
             v1.z = 0x1000;
         }
     }
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     func_02062f5c(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1], 0x1555, 0x1000, 0x1388000,
                   0x1000, 1, &mUnk_60);
     G3i_LookAt_(&mUnk_ac, &v1, &mUnk_a0, 1, &mUnk_00);

@@ -23,7 +23,7 @@ void UnkStruct_02125c9c::func_ov010_020dcaa8() {
     a.x = a.x + mUnk_530;
     a.x = a.x & -0x1000;
     a.y = a.y & -0x1000;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     func_ov010_020f8e78(mUnk_3f4, &a);
 }

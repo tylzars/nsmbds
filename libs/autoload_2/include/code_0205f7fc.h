@@ -68,29 +68,29 @@ typedef struct Unk0205f7fcD {
     /* 38 */ s32 mUnk_38;
 } Unk0205f7fcD;
 
-void *func_0205f7fc(u32 a, void *b, s32 c);
-void *func_0205f91c(u32 a, void *b, s32 c);
-void *func_0205f994(u32 a, void *b, s32 c);
-void *func_0205fa0c(u32 a, void *b, s32 c);
-void *func_0205fa84(u32 a, void *b, s32 c);
-void *func_0205fafc(u32 a, void (*b)(void *a, s32 b, void *c, u32 d), void *c, void *d, void *e);
-s32 func_0205fb9c(u32 a, u32 b, void *c, s32 d, void **e);
+void *LoadWaveArcTable(u32 a, void *b, s32 c);
+void *LoadWaveArc(u32 a, void *b, s32 c);
+void *LoadBank(u32 a, void *b, s32 c);
+void *LoadSeqArc(u32 a, void *b, s32 c);
+void *LoadSeq(u32 a, void *b, s32 c);
+void *NNSi_SndArcLoadFile(u32 a, void (*b)(void *a, s32 b, void *c, u32 d), void *c, void *d, void *e);
+s32 NNSi_SndArcLoadWaveArc(u32 a, u32 b, void *c, s32 d, void **e);
 s32 NNSi_SndArcLoadBank(u32 bankNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData);
-s32 func_0205fd80(u32 a, u32 b, void *c, s32 d, void **e);
-s32 func_0205fde4(u32 a, u32 b, void *c, s32 d, void **e);
-s32 func_0205fe80(u32 a, void *b);
+s32 NNSi_SndArcLoadSeqArc(u32 a, u32 b, void *c, s32 d, void **e);
+s32 NNSi_SndArcLoadSeq(u32 a, u32 b, void *c, s32 d, void **e);
+s32 NNSi_SndArcLoadGroup(u32 a, void *b);
 s32 func_0205ffa8(u32 a, void *b);
-s32 func_0205ffdc(s32 a, void *b);
-s32 func_0205fffc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g, s32 h);
-s32 func_020600c0(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, s32 f);
+s32 NNS_SndArcLoadGroup(s32 a, void *b);
+s32 StartSeqArc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g, s32 h);
+s32 StartSeq(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, s32 f);
 s32 func_020601bc(void *a, u32 b, s32 c);
-s32 func_02060244(void *a, s32 b);
+s32 NNS_SndArcPlayerStartSeq(void *a, s32 b);
 s32 NNS_SndArcPlayerSetup(void *heap);
 void func_02060330(void *a);
-void func_02060364(void *a, s32 b);
+void RemoveCommandByPlayer(void *a, s32 b);
 void func_020603d4(Unk0205f7fcP *a);
 void func_02060410(Unk0205f7fcP *a);
-void func_02060474(Unk0205f7fcP *a);
+void ForceStopStrm_(Unk0205f7fcP *a);
 
 #ifdef __cplusplus
 }

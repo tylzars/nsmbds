@@ -97,20 +97,20 @@ typedef struct Unk0205e19c {
     /* 10 */ void *mUnk_10;
 } Unk0205e19c;
 
-NNSSndSeqPlayer *func_0205d53c(s32 a);
-void func_0205d4b0(NNSSndSeqPlayer *a);
+NNSSndSeqPlayer *AllocSeqPlayer(s32 a);
+void ShutdownPlayer(NNSSndSeqPlayer *a);
 void ForceStopSeq(NNSSndSeqPlayer *seq);
-void func_0205d5e8(NNSSndSeqPlayer *a);
-void func_0205d644(Unk0205d6e4G *a, NNSSndSeqPlayer *b);
-void func_0205d69c(NNSSndSeqPlayer *a);
-void *func_0205d6e4(s32 a, NNSSndSeqPlayer *b);
+void InsertPrioList(NNSSndSeqPlayer *a);
+void InsertPlayerList(Unk0205d6e4G *a, NNSSndSeqPlayer *b);
+void InitPlayer(NNSSndSeqPlayer *a);
+void *NNSi_SndPlayerAllocHeap(s32 a, NNSSndSeqPlayer *b);
 void func_0205d738(NNSSndSeqPlayer *a, s32 b);
 void func_0205d774(NNSSndSeqPlayer *a, s32 b);
 void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
-void func_0205d81c(NNSSndSeqPlayer *a);
-NNSSndSeqPlayer *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *a);
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *a, s32 b, s32 c);
 void NNSi_SndPlayerMain(void);
-void func_0205da40(void);
+void NNSi_SndPlayerInit(void);
 s32 func_0205daf4(s32 a, s16 b);
 s32 NNS_SndPlayerWriteVariable(Unk0205d4b0H *handle, s32 variable, s32 value);
 s32 NNS_SndPlayerReadVariable(Unk0205d4b0H *handle, s32 variable, s16 *value);
@@ -133,27 +133,28 @@ void func_0205ddb8(Unk0205d4b0H *a, s32 b);
 void func_0205ddc8(s32 a, s32 b, s32 c);
 void func_0205de34(s32 a, s32 b);
 void func_0205de98(Unk0205d4b0H *a, s32 b);
-s32 func_0205dea8(s32 a, void *b, s32 c);
+s32 NNS_SndPlayerCreateHeap(s32 a, void *b, s32 c);
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 void func_0205df74(NNSSndStrm *a);
-void func_0205dfa4(NNSSndStrm *a);
+void ForceStopStrm(NNSSndStrm *a);
 void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 void func_0205e08c(NNSSndStrm *a);
-void func_0205e0b4(NNSSndStrm *a);
+void NNS_SndStrmStart(NNSSndStrm *a);
 void func_0205e108(NNSSndStrm *a);
 void func_0205e130(void);
-void func_0205e19c(Unk0205e464 *a);
+void AlarmCallback(Unk0205e464 *a);
 void NNSi_SndCaptureEndSleep(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureStop(void);
-s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
-                  void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o);
-void func_0205e7bc(void);
-void func_0205e858(void);
+s32 NNSi_SndCaptureStart(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
+                         void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o);
+void NNSi_SndCaptureMain(void);
+void NNSi_SndCaptureInit(void);
 void func_0205e878(s32 a);
-void func_0205e90c(void);
-s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
+void NNS_SndCaptureStopEffect(void);
+s32 NNS_SndCaptureStartEffect(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e),
+                              void *g);
 
 #ifdef __cplusplus
 }

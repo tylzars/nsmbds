@@ -84,12 +84,12 @@ void OS_InitThread(void) {
     data_020942b4.mUnk_02 = 0;
     *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
     OS_SetSwitchThreadCallback(0);
-    func_020651e4(&data_020942c4, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + 200, 200, 31);
+    OS_CreateThread(&data_020942c4, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + 200, 200, 31);
     data_020942c4.mPriority = 32;
     data_020942c4.mState = 1;
 }
 
-void func_020651e4(OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {
+void OS_CreateThread(OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {
     u32 g;
     u8 *h;
     u32 r;
@@ -151,10 +151,10 @@ void OSi_ExitThread(u32 arg) {
         c(arg);
         OS_DisableInterrupts();
     }
-    func_020650a4();
+    OSi_ExitThread_Destroy();
 }
 
-void func_020650a4(void) {
+void OSi_ExitThread_Destroy(void) {
     OSThread *a = *data_020942ac;
 
     OS_DisableScheduler();

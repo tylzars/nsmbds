@@ -7,7 +7,7 @@ extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 WMi_SendCommandDirect(void *data, u32 length);
 extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
-extern s32 func_0207025c(void);
+extern s32 WM_GetMPReceiveBufferSize(void);
 extern s32 WM_GetMPSendBufferSize(void);
 
 s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *f) {
@@ -41,7 +41,7 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
     }
     DC_InvalidateRange(&s->mUnk_9c, 2);
     if (s->mUnk_9c == 0) {
-        if (c < func_0207025c()) {
+        if (c < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
         if (e < WM_GetMPSendBufferSize()) {

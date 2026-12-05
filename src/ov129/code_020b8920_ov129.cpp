@@ -268,7 +268,7 @@ s32 UnkStruct_020b979c::func_v10() {
 
 void UnkStruct_020b979c::func_v5(s32 a) {
     if (a == 2) {
-        func_020580c4(0, 0, -0xb50, -0xb50);
+        NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
     UnkStruct_020b9698::func_v5(a);

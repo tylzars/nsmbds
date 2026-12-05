@@ -59,7 +59,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - Counters and flags that keep one register across several loops -> one function-level variable for all of them
   (UnkStruct_020d2264::func_v0, UnkStruct_020d2264::func_v9, func_ov023_0213d53c).
 - A second loop's pointer in a lower register than the first loop's counters, other saved registers rotated -> one
-  pointer variable for both loops, declared outside them (func_0204ff64, UnkStruct_0218e194::func_v20).
+  pointer variable for both loops, declared outside them (SPLEmitter_Update, UnkStruct_0218e194::func_v20).
 - Two later loops whose counter sits after the halfword stepped beside it, the first loop's counter shared with them ->
   a counter of its own for each loop, declared before the halfword (func_ov129_02106a18).
 - Pointers of a run of loops in other registers in each loop -> own locals per loop, declared in the opposite order of
@@ -91,8 +91,8 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A clamped local in a later register than an abs value written with `?:` -> at least one clamp is a `?:` assignment (`v
   = v > k ? k : v`), not an `if` (func_ov010_021160a4).
 - Values read by a shared inline block in the wrong registers -> order the reads by the registers, the value with the
-  last choice first (func_01ffb2f4).
-- An index one past another in a saved register that it takes too early -> `f = i++` (func_01ffb2f4).
+  last choice first (getRotData_).
+- An index one past another in a saved register that it takes too early -> `f = i++` (getRotData_).
 - One shared local in several `switch` cases takes the wrong register in one of them -> that case gets its own local
   (func_0207eeb4).
 - A limit raised step by step (`x += n;`) that takes the register below the factor compared with it -> the limit is
@@ -218,9 +218,9 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   folds the 24 into the store offsets.
 - A halfword element of a struct array inside a large struct, changed in place: `add r, base, index * size`, then `add
   #hi; ldrh [#lo]` -> the index added to the base pointer (`((T *) ((u8 *) p + i * sizeof(E)))->arr[0].m |= x`), not
-  `p->arr[i].m |= x` (func_02075178).
+  `p->arr[i].m |= x` (MBi_CommParentRecvDataPerChild).
 - An index recomputed as `b - 1` at some uses and copied with `mov` at others -> a local for it and `b - 1` written out
-  in those statements (func_02075178).
+  in those statements (MBi_CommParentRecvDataPerChild).
 - `ldr [r, #100]!` and then `[r, #4]` -> `u32 *p = &g[25];` with `p[0]`, `p[1]` (func_02005eb0).
 - The address of a member object passed to a method in a loop, kept in `fp` and made before the loop (`add fp, sl,
   #464`, then the constants) -> a pointer in two steps beside the call, `T *v = (T *) this; v = (T *) ((u8 *) v +
@@ -236,7 +236,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   ((u32) h + v);`; a plain index shares it in an early register (func_02048890).
 - A byte address made from products and a small masked offset, the mask made before the products instead of after -> the
   masked part indexes a typed pointer, `(u32 *) (p + big) + (y & 7)` (UnkStruct_020ee494::func_v18).
-- `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (func_01ffb2f4).
+- `add r1, base, index, lsl #1` then `ldrh [r1, #2]` -> `(&m[h])[1]`, not `m[h + 1]` (getRotData_).
 - Two halfword values worked out before the word store that precedes them -> in that block the two arrays are addressed
   by name (not through the walking pointers, which start after it), the values in s16 locals set before both stores
   (UnkStruct_02188844::func_v9).
@@ -266,7 +266,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   (`t[c].a = 0; t[c].b = 0;`); each field offset comes out as its own literal. Stores to one array stay in source order;
   stores to separate arrays get reordered (func_0201e1d4).
 - Constants for stores to a global's members, each stored before the next constant is made, the stores kept in source
-  order -> two of the members are written through a `volatile` type (func_0206e084).
+  order -> two of the members are written through a `volatile` type (CARDi_InitCommon).
 - Stores of constants to several globals before a call, where `mov r0, rN` for the call's `this` comes before the `mov`
   of the last store's constant -> that last global is `volatile` too (func_ov130_02135b24).
 - `lsl rX, rC, #1` of a constant in a register (not the folded product) -> the local is set to the constant at the start
@@ -305,7 +305,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A zero that stays in one register across calls -> a second local for another value read before it (`s32 k = g->x; s32
   z = 0;`) (func_020492a0).
 - A zero kept in a register and OR-ed with the first call result, where it folds to `orr #0` -> set the zero before the
-  `if` that precedes the call; for `orr #0`, set it right before the call (func_01ffb2f4).
+  `if` that precedes the call; for `orr #0`, set it right before the call (getRotData_).
 
 ## Arithmetic And Products
 - `add rD, a, b` with the operands the other way -> the order in the source: `b + m.x` and `m.x + b` differ
@@ -367,7 +367,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - `smull`/`umull` with the call result as the 64-bit operand first -> the result in an `s64` local, `s64 r = f(x, y);
   s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;` (func_ov054_021612c8, func_ov054_02160d10).
 - `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and
-  the last term added in the next statement, or the last term read through `cond ? x : x` (func_0205ac2c).
+  the last term added in the next statement, or the last term read through `cond ? x : x` (getScaleData_).
 - A rounded product that replaces its factor -> assign it back to the factor, `b = MUL_FIXED12_ROUNDED(b, k);`, and
   update the table element through a local, `s32 z = t[i]; z -= b; t[i] = z;` (func_ov000_020a1a1c).
 - Rounded products made in declaration order, before the sums that use them, not inside the sums -> assign each product
@@ -385,7 +385,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   (UnkStruct_02184eec::func_ov090_02180bf4).
 - The product's operand loaded before the global of the next statement -> the rounded product in a local first, then the
   global updated, then the sum (`v = MUL_FIXED12_ROUNDED(a->x, f); seed = ...; e->x = v + ...;`); one local reused for a
-  following product too (func_020536b0).
+  following product too (SPLEmitter_EmitChildren).
 - A constant of a 64-bit rounding made before some loops only, or two constants folded where they are added one by one
   -> step statements after the product: `s32 v = (s32) (... >> 32); v += a / 2; v += 0xe000;`; a limit also used in the
   sums is a local (UnkStruct_02185244::func_ov090_02182cac).
@@ -431,7 +431,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   (UnkStruct_02105e3c::func_v9).
 - A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (UnkStruct_020b2408::func_ov000_020b6ecc).
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
-  (func_01ff8768).
+  (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
   * k + c;` on the local itself, then the call (UnkStruct_020bfab8::func_ov129_020c06dc).
 - `orr r1, r0, r1` where the call's result is the first operand -> `k = f(); k = v | k;` before the next call
@@ -455,7 +455,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   parameter's own register (`lsrs r5, r5, #24`) -> that field goes back into the parameter (`a >>= 24;`), not into a new
   local (func_ov000_020b5d7c).
 - A shift of a local that is also the product (`mov rN, #32; lsreq rN, rN, #1; mul r0, rN, r0; mov rN, r0`) -> the same
-  u32 local set, shifted in an `if` and multiplied (func_0205e464).
+  u32 local set, shifted in an `if` and multiplied (NNSi_SndCaptureStart).
 - A value's add (`add r1, r1, #0x1000`) done after a product has been started, the product's high half left in a high
   register -> the add on its own, before the product's statement, with a cast to the value's own type (`u = (s32) (u +
   0x1000);`), not `u += 0x1000;` (func_ov013_021346c8).
@@ -476,7 +476,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   (UnkStruct_02148a5c::func_ov048_02148450).
 - `lsl #4; lsr #16` of a difference, the address sum of its store before the `sub` -> `(u16) ((a - b) >> 12)` in the
   store, not `<< 4` in an unsigned local (UnkStruct_020b2408::func_ov000_020bbbdc).
-- `and #255; and #15; ... orr lsl #4` -> a 4-bit field (func_02075178).
+- `and #255; and #15; ... orr lsl #4` -> a 4-bit field (MBi_CommParentRecvDataPerChild).
 
 ## Loops
 - A loop with its test only at the top and conditional adds (`cmp; addne; addne; bne` back to the load) -> `for (;;) {
@@ -489,7 +489,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (UnkStruct_020b2408::func_ov000_020b3d00).
 - A loop with no jump to its test, the first and the bottom test in different compares (`bls` / `bcc`) and a value made
   before it -> `if (0 < n) { do { … i++; } while ((u32) i < n); }` with the value's whole expression and the base
-  address inside the loop (func_020577b4).
+  address inside the loop (bindMdlPltt_Internal_).
 - Lifted loops with a stepped pointer, a kept table address and `if (i < n) { do { ... } while (i < n); }` -> a plain
   `for` with the table indexed each time, `t[191 - i] = a; t[i] = t[191 - i];` (func_020076ac).
 - Nested copy loops lifted as do-while with hand-stepped offsets -> plain nested `for` loops, the row and column offsets
@@ -625,7 +625,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   `case 0:` next to `default:`, not an if chain (func_ov010_02106c04).
 - `b - cmp 0, beq; cmp 2, beq; b` chains -> `switch` with those cases (func_020492a0).
 - A chain of `cmp rX, #0/#1/#2/#3` with `bne` to the next test, and one `and rX, rX, #255` before it -> `if`/`else if`
-  on a u8 local holding the bitfield, not a `switch` (func_02052f04).
+  on a u8 local holding the bitfield, not a `switch` (SPLDraw_Billboard).
 - A compare with a case that only branches to the default -> list the case next to `default:` (func_ov010_020fcacc).
 - A short last arm behind its own branch where it would be predicated, both arms returning -> the arms are in a `switch`
   case; the long arm returns, the short arm breaks, and `return` follows the switch
@@ -649,7 +649,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   test -> nest the tests (`if (a < 0) { ... return 1; }`) and put the single `return 0` last (func_01ffdbb8,
   func_01ffdd88).
 - An early return where a later part of the function runs without it -> a large `if` that ends before the last part, not
-  around it; the larger `if` gives `popeq` where this gives `beq` to that part (func_02059950).
+  around it; the larger `if` gives `popeq` where this gives `beq` to that part (NNS_G3dDraw1Mat1Shp).
 - The end of the function written out in both arms -> a `return` at the end of the first arm
   (UnkStruct_020c2740::func_ov128_020c39d8, UnkStruct_020c3ab0::func_ov129_020c4ea8).
 - The last block of a function, inside an `if`: an address sum stands before a store that comes out in front of it ->
@@ -672,7 +672,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   func_ov010_0211fc24).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
-  first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264, func_0205e464).
+  first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264, NNSi_SndCaptureStart).
 - `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (func_020496c0).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (func_020496c0).
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
@@ -702,7 +702,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - `mov r3, r2` of a parameter at the entry, the caller holding the argument as a `u16` -> the parameter is a `u16` and
   the function assigns it again later (Unk020ba33cA::func_ov000_020baefc, Unk020ba33cA::func_ov000_020bb010).
 - The packed write from bitfields, where a compare (`cmp rX, #2`) has to stay after the store -> the inline's parameters
-  are an enum type (or u32), not s32 (func_02050aa4).
+  are an enum type (or u32), not s32 (SPLUtil_SetTexture).
 - `lsl #10; asr #16` of a member, its registers in each other's places -> `(s16) (x >> 6)`, and `(s16) (x >> 7)` for
   `lsl #9`; kept in a local, the local is the `s16` and the stores cast it to `(u16)`
   (UnkStruct_0215fed0::func_ov054_0215fed0, UnkStruct_021702c8::func_ov054_02165cb8).
@@ -759,7 +759,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A pointer loaded, tested, and called without reloading its register -> the callback takes the first argument still in
   `r0`; give the function pointer its real parameter instead of `(void)`.
 - A value left in r3 (or the next argument register) up to a call through a pointer, with the pointer itself in ip ->
-  the value is one more argument of the call (func_01ff9d90, func_01ff915c).
+  the value is one more argument of the call (NNSi_G3dFuncSbc_SHP, NNSi_G3dFuncSbc_MAT).
 - A block that leaves r0 alone up to a call with no arguments, `this` in r0 since the entry -> the callee is a member
   (UnkStruct_020b9ce0::func_v5). A call whose r1 is never set -> the callee has no parameter
   (UnkStruct_021330a4::func_v0).
@@ -824,7 +824,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   #31`) -> an inline that changes its own parameter step by step (`a -= 31; a *= b; a >>= 16;`), called with constants.
 - Two paths of one function that each set a result and share their last `mov r, #0`, the other early failures keeping
   their own `movhi`/`b` -> each path is an inline returning the result, with an early `return 0` for the middle test and
-  one `return 0` at its end (func_0205708c).
+  one `return 0` at its end (NNS_GfdAllocFrmPlttVram).
 - Model file code (model set, model, material set, entry of a dictionary) -> small inlines for each step, the dictionary
   entry by index among them (a constant index folds to the fixed offset), one set of locals for all blocks
   (func_020207f4).
@@ -840,11 +840,11 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   a->y, n >> 5, 0)`) (func_020514e8, func_02051870, func_02050b8c, func_0205103c).
 - Fields loaded far ahead of their first use, between the steps of a packed register write (`ldrsh` of a factor, `ldr`
   of a pointer member) -> each is a local set before the write (`t = r->x; w = a->y;`), and the rounded product uses the
-  local (func_02052a8c, func_02052f04, func_02051bf8).
+  local (SPLDraw_Child_Billboard, SPLDraw_Billboard, func_02051bf8).
 - Two table entries at `i` and `i + 1` passed to a call -> the index is a local set before the other stores (`i = (x >>
   4) * 2;`), one shift shared by both (func_020514e8).
 - Four pairs of writes built from corner values -> one inline for each register pair taking plain `(x, y)` s16
-  parameters, called with `c - 0x1000` and `c + 0x1000` written out each time (func_020535f8).
+  parameters, called with `c - 0x1000` and `c + 0x1000` written out each time (SPLUtil_DrawXYPlane).
 - A word that four fields are taken from in a late saved register, its fields in r1, r2, r3 after it, the mask of the
   word between the second and third field -> bit-field reads (`o->m`) passed as the arguments of one inline, no local
   for the word (func_ov130_02126780, func_ov130_0212632c, func_ov130_02125c28).
@@ -999,7 +999,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   two addends one conditional expression (func_0200b000).
 - A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last
   -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (func_02051bf8, func_02052340).
-- `v.x = v.y = v.z = 0` stores the last member first (func_0204ff64).
+- `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).
 - Two squared fields loaded after both addresses -> local pointers to the fields
   (UnkStruct_020e1544::func_ov128_020deda4).
 
@@ -1022,7 +1022,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   and shifted value set in one statement between the other reads, before the conditional, its local declared first
   (UnkStruct_02184c9c::func_v0).
 - A shift result spilled only after the next value is ready, the shift in r2 instead of r1 -> the conditional value
-  worked out in a local before the statements that round and shift (func_0205e464).
+  worked out in a local before the statements that round and shift (NNSi_SndCaptureStart).
 - Both coordinates loaded before the first difference and its absolute value, the second `sub` after the compare -> the
   two loads in locals, then the abs inline on the first difference (UnkStruct_02178464::func_ov069_0217743c).
 - A difference's two loads before another value's compare and its `sub` after it -> the difference in a local first,
@@ -1035,7 +1035,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A sum made before a call where it comes out after it, next to its use -> one function-level variable updated in place
   (`v += v >> 2`), shared by the blocks that do the same (UnkStruct_02185244::func_ov090_02182450).
 - Packed low bits gathered from several words -> the packing statement right after each load, each mask taking its own
-  load; check that a register difference is not a wrong operand (func_01ffb15c).
+  load; check that a register difference is not a wrong operand (getRotDataByIdx_).
 - Sums and masked halfwords made before a call for stores after it, while the variable they use is already stepped in
   place -> step the variable in place between the stores; the old value's parts are reused
   (UnkStruct_021863d8::func_ov097_021863d8).

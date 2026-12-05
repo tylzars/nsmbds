@@ -74,7 +74,7 @@ BOOL func_ov130_02124a40(Unk0204430c *a) {
 NNSG3dResFileHeader *func_ov130_02124a00(Unk0204430c *a) {
     NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02044358(a);
     if (a->mUnk_02 == 1 && v1 != 0) {
-        func_02059b68((u32 *) v1);
+        NNS_G3dResDefaultSetup((u32 *) v1);
         func_ov130_02124a40(a);
     }
     return v1;

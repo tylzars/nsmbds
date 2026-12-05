@@ -265,7 +265,7 @@ u32 func_02046bf8(void) {
     if (data_0208b820 == 0) {
         return 0;
     }
-    return func_02070084();
+    return WM_GetLinkLevel();
 }
 
 u16 func_02046c28(void) {
@@ -471,11 +471,11 @@ extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern s32 func_02070504(s32 a);
+extern s32 WM_SetIndCallback(s32 a);
 extern s32 OS_IsThreadTerminated(struct OSThread *thread);
 extern void OS_WakeupThreadDirect(struct OSThread *thread);
 extern void OS_JoinThread(struct OSThread *thread);
-extern void func_020651e4(struct OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
+extern void OS_CreateThread(struct OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
 extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
@@ -729,10 +729,9 @@ u32 func_02047a94(s32 a)
   {
     func_0204a960((s32) func_02047bdc);
   }
-  if (func_02070504((s32) (func_02047c90)) != 0)
-  {
-    func_02046ca4();
-    return 0;
+  if (WM_SetIndCallback((s32) (func_02047c90)) != 0) {
+      func_02046ca4();
+      return 0;
   }
   t = OS_GetTick();
   while (func_0204afcc() != 1)
@@ -793,7 +792,7 @@ void func_02047cf0(void)
   Unk0208c3c0 * const p = &data_0208c3c0;
   p->mUnk_4c4 = 0;
   p->mUnk_4c0 = p->mUnk_4c4;
-  func_020651e4(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + 0x400, 0x400, 15);
+  OS_CreateThread(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + 0x400, 0x400, 15);
   OS_WakeupThreadDirect(&p->mUnk_400);
 }
 
@@ -819,7 +818,7 @@ void func_02047d48(void *a) {
             FS_CreateFileFromRom(&r->mUnk_38, r->mUnk_90, r->mUnk_94);
             for (i = 0; i < 2; i++) {
                 r->mUnk_a4[i] = i * 0x400;
-                func_0206a2f0(&r->mUnk_38, r->mUnk_c0[i], 0x400);
+                FS_ReadFile(&r->mUnk_38, r->mUnk_c0[i], 0x400);
             }
             r->mUnk_98 = 0;
             r->mUnk_a0 = 1;
@@ -1136,7 +1135,7 @@ void func_020480a4(void) {
     a = data_0208b7c4;
     if (a->mUnk_00 == 0) {
         b = &a->mUnk_440_a;
-        func_020703bc(b->mUnk_340);
+        WM_ReadStatus(b->mUnk_340);
         func_02074764(b->mUnk_4c8);
         func_02074498(1, (u32) (func_020484b0));
     } else {
@@ -1786,7 +1785,7 @@ void func_020496c0(FSFile *a, s32 b) {
         s32 n = a->mPosition - a->mProp.w.mUnk_04;
         s = n + a->mProp.w.mUnk_04;
         o = s;
-        func_0206a2f0(a, h, 0x60);
+        FS_ReadFile(a, h, 0x60);
         FS_SeekFile(a, n, 0);
     }
     if (!d) {
@@ -1830,7 +1829,7 @@ void func_020496c0(FSFile *a, s32 b) {
         p = q[i];
         *p = v[i].mUnk_04;
         FS_SeekFile(&f, o + v[i].mUnk_00, 0);
-        func_0206a2f0(&f, p + 1, *p);
+        FS_ReadFile(&f, p + 1, *p);
         t = (u32 *) ((u8 *) t + (z[i] + 4));
     }
 
@@ -1852,7 +1851,7 @@ void func_020496c0(FSFile *a, s32 b) {
             y = *p >> 5;
             for (n = 0; n < y; n++) {
                 FS_SeekFile(&f, m + (w[n].mUnk_18 << 3), 0);
-                func_0206a2f0(&f, e, 8);
+                FS_ReadFile(&f, e, 8);
                 vv[l].mUnk_00 += s;
                 vv[l].mUnk_04 += s;
                 w[n].mUnk_18 = l;
@@ -2168,14 +2167,14 @@ extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 func_02070504(s32 a);
-extern s32 func_02071880(WMDataSharingInfo *a, void *b, void *c);
+extern s32 WM_SetIndCallback(s32 a);
+extern s32 WM_StepDataSharing(WMDataSharingInfo *a, void *b, void *c);
 extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
 extern s32 func_020788a4(u16 a);
-extern u32 func_02078bdc(s32 a, s32 b);
+extern u32 MB_SetParentCommParam(s32 a, s32 b);
 extern s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 
 #include "autoload_3/data_0208b788.h"
@@ -2301,7 +2300,7 @@ void func_0204aae4(Unk0204a1ccE *a) {
         func_0204c09c(10);
         return;
     }
-    r = func_02070504((s32) (func_0204ab94));
+    r = WM_SetIndCallback((s32) (func_0204ab94));
     if (r != 0) {
         func_0204c078(r);
         func_0204c09c(10);
@@ -2357,7 +2356,7 @@ s32 func_0204a940(s32 a) {
 }
 
 BOOL func_0204a8d8(s32 a) {
-    s32 r = func_02071880(&data_0208c8a0, (void *) a, data_0208bc40);
+    s32 r = WM_StepDataSharing(&data_0208c8a0, (void *) a, data_0208bc40);
 
     if (r == 7) {
         return 1;
@@ -2467,7 +2466,7 @@ void func_0204a640(s32 a, s32 b) {
     if (MB_Init((u32) data_0208b7b0, (MBUserInfo *) &x, a, b, 1) != 0) {
         func_020045ec();
     }
-    func_02078bdc(0x100, 3);
+    MB_SetParentCommParam(0x100, 3);
     func_02075dd0((void (*)(s32,s32,s32)) ((void (*)(s32 a, s32 b, s32 c))func_02049db4));
     func_02049da4(1);
 }
@@ -2499,11 +2498,11 @@ BOOL func_0204a500(const u8 **a) {
         }
         h = &f;
     }
-    n = func_02076b84(h);
+    n = MB_GetSegmentLength(h);
     if (n != 0) {
         data_0208b82c = func_02045040(data_0208b7fc, n, 32);
         if (data_0208b82c != 0) {
-            if (func_02076718(h, (Unk02076170B *) data_0208b82c, n) != 0) {
+            if (MB_ReadSegment(h, (Unk02076170B *) data_0208b82c, n) != 0) {
                 if (func_020763ac((u8 *)a, (Unk02076170B *)data_0208b82c) != 0) {
                     r = 1;
                 }
@@ -2948,7 +2947,7 @@ void func_0204b27c(Unk0204ae54 *m) {
                 return;
             }
         } else if (data_0208b7cc == 5) {
-            r = func_02071c74(&data_0208c8a0, 13, 15, 62, 1);
+            r = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
             if (r != 0) {
                 func_0204c078(r);
                 func_0204a7bc();
@@ -3028,7 +3027,7 @@ BOOL func_0204b0e4(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = func_02070550((void (*)(void*)) ((void (*)(void *))func_0204b0b4), 0);
+    r = WM_Disconnect((void (*)(void *))((void (*)(void *)) func_0204b0b4), 0);
     if (r == 2) {
         return 1;
     }
@@ -3383,7 +3382,7 @@ void func_0204bd2c(Unk0204baf0 *a) {
     switch (a->mUnk_08) {
     case 7:
         if (data_0208b7e0 != 0 && data_0208b7e0(a) == 0) {
-            c = func_02070550((void (*)(void*)) (0), a->mUnk_10);
+            c = WM_Disconnect((void (*)(void *))(0), a->mUnk_10);
             if (c != 2) {
                 func_0204c078(c);
                 func_0204c09c(9);
@@ -3445,7 +3444,7 @@ void func_0204bb80(Unk0204baf0 *a) {
                 return;
             }
         } else if (data_0208b7cc == 4) {
-            b = func_02071c74(&data_0208c8a0, 13, 15, 62, 1);
+            b = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
             if (b != 0) {
                 func_0204c078(b);
                 func_0204c09c(9);

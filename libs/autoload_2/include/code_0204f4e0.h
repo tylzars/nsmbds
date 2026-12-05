@@ -261,19 +261,19 @@ typedef struct Unk0204f4e0M {
     /* 48 */ u16 mUnk_48;
 } Unk0204f4e0M;
 
-void func_0204f4e0(Unk0204f4e0M *a);
+void SPLManager_Update(Unk0204f4e0M *a);
 s32 func_0204f614(Unk0204f4e0M *a);
 s32 func_0204f628(Unk0204f4e0M *a);
-s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32));
-s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32));
-void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b);
-Unk0204f4e0M *func_0204fb24(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f);
+s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32));
+s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32));
+void SPLManager_LoadResources(Unk0204f4e0M *a, Unk0204f4e0B *b);
+Unk0204f4e0M *SPLManager_Create(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f);
 s32 func_0204fcb0(s32 a, s32 b);
 s32 func_0204fce4(s32 a, s32 b);
 void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c);
 void func_0204fd34(Unk0204f4e0M *a);
-void func_0204fda4(Unk0204f4e0M *a);
-void func_0204fe80(Unk0204f4e0M *a);
+void SPLManager_DrawChildParticles(Unk0204f4e0M *a);
+void SPLManager_DrawParticles(Unk0204f4e0M *a);
 
 #ifdef __cplusplus
 }

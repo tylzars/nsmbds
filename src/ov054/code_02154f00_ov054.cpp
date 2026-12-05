@@ -284,14 +284,14 @@ BOOL UnkStruct_0216d168::func_ov054_021556c4() {
                 mUnk_4e4 = 0x1000;
             }
         }
-        mUnk_4e8 = func_01ffc9c0(0x1000, mUnk_4e4);
+        mUnk_4e8 = FX_Div(0x1000, mUnk_4e4);
         u8 v3 = mUnk_506;
         if (v3 != 0) {
             if (v3 == 1) {
                 mUnk_4a8 = mUnk_4d4;
                 mUnk_4b0 = mUnk_4d8;
             } else {
-                s32 v4 = func_01ffc9c0(mUnk_4d4, 0x2000 - mUnk_4e4);
+                s32 v4 = FX_Div(mUnk_4d4, 0x2000 - mUnk_4e4);
                 mUnk_4a8 = v4;
                 mUnk_4b0 = v4;
             }

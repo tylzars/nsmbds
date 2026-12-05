@@ -40,11 +40,11 @@ typedef struct Unk0205768cE {
     /* 28 */ s32 mUnk_28;
 } Unk0205768cE;
 
-BOOL func_0205768c(Unk0205768cA *a, NNSG3dResTex *b);
-BOOL func_02057708(NNSG3dResMdl *a, NNSG3dResTex *b);
-void func_020577b4(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d);
-BOOL func_02057848(NNSG3dResMdl *a, NNSG3dResTex *b);
-void func_020578fc(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d);
+BOOL NNS_G3dBindMdlSet(Unk0205768cA *a, NNSG3dResTex *b);
+BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *a, NNSG3dResTex *b);
+void bindMdlPltt_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d);
+BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *a, NNSG3dResTex *b);
+void bindMdlTex_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d);
 void func_02057a14(NNSG3dResTex *a, BOOL b);
 
 #ifdef __cplusplus

@@ -11,13 +11,13 @@
 extern s32 func_0204e52c(s32 a);
 extern s32 func_0204e3f8(void);
 extern void func_0204dcb4(s32 a, s32 b);
-extern s32 func_02060244(void *a, s32 b);
-extern void func_0205d1e8(void);
-extern s32 func_0205ffdc(s32 a, void *b);
+extern s32 NNS_SndArcPlayerStartSeq(void *a, s32 b);
+extern void NNS_SndMain(void);
+extern s32 NNS_SndArcLoadGroup(s32 a, void *b);
 extern s32 func_0205ffa8(u32 a, void *b);
 extern void func_0205e878(s32 a);
-extern s32 func_02060bec(void *a, void *b, s32 c);
-extern void func_0205d218(void);
+extern s32 NNS_SndCaptureStartOutputEffect(void *a, void *b, s32 c);
+extern void NNS_SndInit(void);
 extern s32 NNS_SndArcPlayerSetup(void *heap);
 
 extern s32 data_0208fba4;
@@ -57,7 +57,7 @@ void func_0204e924(void) {
     if (data_0208fbcc > 0) {
         data_0208fbcc--;
     } else if (data_0208fbcc == 0) {
-        func_02060244(&data_0208fc08[data_0208fbf8], data_0208fbd8);
+        NNS_SndArcPlayerStartSeq(&data_0208fc08[data_0208fbf8], data_0208fbd8);
         if (data_0208fbf0 != 0) {
             func_0204e52c(0x166);
         }
@@ -129,24 +129,24 @@ void func_0204e924(void) {
             }
         }
     }
-    func_0205d1e8();
+    NNS_SndMain();
 }
 
 s32 func_0204ecbc(s32 a) {
     if (a != 0 && a != 6 && a != 36 && a != 46 && a != 5 && a != 47 && a != 48 && a != 51 && a != 52) {
         if (data_0208fbc4 != 0) {
-            func_0205ffdc(52, data_0208fbb8);
+            NNS_SndArcLoadGroup(52, data_0208fbb8);
             if (a != 53 && a != 33 && a != 18) {
-                func_0205ffdc(48, data_0208fbb8);
+                NNS_SndArcLoadGroup(48, data_0208fbb8);
             }
         } else {
-            func_0205ffdc(51, data_0208fbb8);
+            NNS_SndArcLoadGroup(51, data_0208fbb8);
             if (a != 53 && a != 33 && a != 18) {
-                func_0205ffdc(47, data_0208fbb8);
+                NNS_SndArcLoadGroup(47, data_0208fbb8);
             }
         }
     }
-    return func_0205ffdc(a, data_0208fbb8);
+    return NNS_SndArcLoadGroup(a, data_0208fbb8);
 }
 
 s32 func_0204eda8(s32 a) {
@@ -171,10 +171,10 @@ s32 func_0204eda8(s32 a) {
 void func_0204ee14(void) {
     if (data_0208fbb8 != 0) {
         if (data_0208fbd0 < 1) {
-            func_0205f1f0(data_0208fbb8, data_0208fbd4);
+            NNS_SndHeapLoadState(data_0208fbb8, data_0208fbd4);
             data_0208fbd0 = data_0208fbd4;
         } else {
-            func_0205f1f0(data_0208fbb8, data_0208fbd0);
+            NNS_SndHeapLoadState(data_0208fbb8, data_0208fbd0);
         }
     }
     data_0208fb9c = -1;
@@ -186,10 +186,10 @@ void func_0204ee84(s32 a) {
     if (h != 0) {
         data_0208fbd0 -= a;
         if (data_0208fbd0 < 1) {
-            func_0205f1f0((Unk0205f15c *)h, data_0208fbd4);
+            NNS_SndHeapLoadState((Unk0205f15c *) h, data_0208fbd4);
             data_0208fbd0 = data_0208fbd4;
         } else {
-            func_0205f1f0((Unk0205f15c *)h, data_0208fbd0);
+            NNS_SndHeapLoadState((Unk0205f15c *) h, data_0208fbd0);
         }
     }
     data_0208fb9c = -1;
@@ -197,7 +197,7 @@ void func_0204ee84(s32 a) {
 
 void func_0204ef04(void) {
     if (data_0208fbb8 != 0) {
-        func_0205f1f0(data_0208fbb8, data_0208fbd4);
+        NNS_SndHeapLoadState(data_0208fbb8, data_0208fbd4);
     }
     data_0208fbd0 = data_0208fbd4;
     data_0208fb9c = -1;
@@ -235,7 +235,7 @@ void func_0204ef5c(void) {
         data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
     }
     if (data_0208fbb8 != 0) {
-        func_0205ffdc(4, data_0208fbb8);
+        NNS_SndArcLoadGroup(4, data_0208fbb8);
     }
     data_0208fbd4 = func_0205f2d4(data_0208fbb8);
     q = (u32 *) data_0208fc08;
@@ -268,7 +268,7 @@ s32 func_0204f194(s32 a) {
 
 void func_0204f1dc(s32 a, s32 b) {
     func_0205e878(3);
-    func_02060bec((void*) (a), (void*) (b), 1);
+    NNS_SndCaptureStartOutputEffect((void *) (a), (void *) (b), 1);
 }
 
 void func_0204f20c(s32 a) {
@@ -281,7 +281,7 @@ void func_0204f20c(s32 a) {
     data_0208fb9c = -1;
     data_0208fbfc = 0;
     data_0208fbdc = 0x7f;
-    func_0205d218();
+    NNS_SndInit();
     NNS_SndArcInitOnMemory(&data_0208fcb8, (u8 *) a);
     NNS_SndArcPlayerSetup(0);
     p = data_0208fd48;
@@ -298,8 +298,8 @@ void func_0204f2d4(void) {
 }
 
 void func_0204f2e0(s32 a, s32 b) {
-    func_0205d218();
-    data_0208fbb8 = func_0205f45c((void *) a, b);
+    NNS_SndInit();
+    data_0208fbb8 = NNS_SndHeapCreate((void *) a, b);
     data_0208fba4 = 1;
 }
 
@@ -307,7 +307,8 @@ void func_0204f324(Unk0204f334 *a, s32 b) {
     func_0204fd18((Unk0204f4e0M *)a, b, a->mUnk_1c);
 }
 
-Unk0204f334N *func_0204f334(Unk0204f334 *a, s32 b, s32 c, void *d, void (*e)(Unk0204f334N *, void *)) {
+Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *a, s32 b, s32 c, void *d,
+                                                   void (*e)(Unk0204f334N *, void *)) {
     Unk0204f334N *n = 0;
 
     if (a->mUnk_10.mUnk_00 != 0) {
@@ -324,7 +325,7 @@ Unk0204f334N *func_0204f334(Unk0204f334 *a, s32 b, s32 c, void *d, void (*e)(Unk
     return n;
 }
 
-Unk0204f334N *func_0204f3b8(Unk0204f334 *a, s32 b, s32 c) {
+Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *a, s32 b, s32 c) {
     Unk0204f334N *n = 0;
 
     if (a->mUnk_10.mUnk_00 != 0) {

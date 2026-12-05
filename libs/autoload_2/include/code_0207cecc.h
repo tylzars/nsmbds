@@ -8,12 +8,12 @@
 extern "C" {
 #endif
 
-void func_0207cecc(s32 a);
-void func_0207cffc(s32 a);
+void ExitTail(s32 a);
+void exit(s32 a);
 void func_0207d04c(void);
-s32 func_0207d078(void);
+s32 FflushAll(void);
 s32 func_0207d0e4(s32 a);
-s32 func_0207d0f0(FILE *a, u32 *b);
+s32 FileFlushBuffer(FILE *a, u32 *b);
 
 #ifdef __cplusplus
 }

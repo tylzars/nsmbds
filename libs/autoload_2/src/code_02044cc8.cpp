@@ -118,7 +118,7 @@ void func_02044d1c(Unk02044cc8 *self) {
 }
 
 void func_02044d38(void *a, NNSFndHeapHandle b) {
-    func_02055f30(b, a);
+    NNS_FndFreeToExpHeap(b, a);
 }
 
 void func_02044d50(Unk02044cc8 *self, void *a) {
@@ -129,7 +129,7 @@ void func_02044d50(Unk02044cc8 *self, void *a) {
 
 void func_02044d70(Unk02044cc8 *self, void *a) {
     if (a != NULL) {
-        func_02055f30(self->mUnk_14, a);
+        NNS_FndFreeToExpHeap(self->mUnk_14, a);
     }
 }
 
@@ -150,7 +150,7 @@ u32 func_02044e00(Unk02044cc8 *self, void *a, u32 b) {
 }
 
 u32 func_02044e10(Unk02044cc8 *self, void *a, u32 b) {
-    return func_02055f6c(self->mUnk_14, a, b);
+    return NNS_FndResizeForMBlockExpHeap(self->mUnk_14, a, b);
 }
 
 u32 func_02044e20(Unk02044cc8 *self, s32 a, s32 b) {
@@ -175,7 +175,7 @@ u32 func_02044e84(Unk02044cc8 *self, s32 a) {
 }
 
 u32 func_02044e94(Unk02044cc8 *self, s32 a) {
-    return func_02055e84(self->mUnk_14, a);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, a);
 }
 
 u32 func_02044ea4(Unk02044cc8 *self, s32 a) {
@@ -192,7 +192,7 @@ u32 func_02044ee4(Unk02044cc8 *self) {
 }
 
 u32 func_02044ef8(Unk02044cc8 *self) {
-    return func_02055e84(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, 4);
 }
 
 u32 func_02044f0c(Unk02044cc8 *self) {
@@ -200,7 +200,7 @@ u32 func_02044f0c(Unk02044cc8 *self) {
 }
 
 u32 func_02044f20(Unk02044cc8 *self) {
-    return func_02055e84(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(self->mUnk_14, 4);
 }
 
 u32 func_02044f34(Unk02044cc8 *self) {
@@ -233,7 +233,7 @@ s32 func_02044fa4(void) {
 }
 
 void func_02044fac(Unk02044cc8 *self, void *a, s32 b) {
-    func_02056868(self->mUnk_14, (u32) a, func_02045014(b, 4));
+    NNS_FndAllocFromFrmHeapEx(self->mUnk_14, (u32) a, func_02045014(b, 4));
 }
 
 void func_02044fe0(Unk02044cc8 *self, void *a, s32 b) {
@@ -275,7 +275,7 @@ void *func_02045040(Unk02044cc8 *self, u32 a, s32 b) {
 }
 
 void func_020450f0(Unk02044cc8 *self) {
-    func_020568a8(self->mUnk_14);
+    NNS_FndDestroyFrmHeap(self->mUnk_14);
     self->mUnk_14 = NULL;
 }
 
@@ -372,7 +372,7 @@ Unk02044cc8 *func_02045240(s32 a, Unk02044cc8 *b, s32 c) {
     p = (Unk02044cc8 *) func_02045040(h, t, c);
     if (p != 0) {
         q = (u8 *) p + n - 0x30;
-        e = func_020568b4(q, d, data_020850e8);
+        e = NNS_FndCreateFrmHeapEx(q, d, data_020850e8);
         if (e == 0) {
             func_02044d94(h, p);
             p = 0;
@@ -408,7 +408,7 @@ Unk02044cc8 *func_02045338(s32 a, Unk02044cc8 *b) {
     p = (Unk02044cc8 *) func_02045040(h, t, 4);
     if (p != NULL) {
         q = (u8 *) p + 0x30;
-        e = func_02056128(q, n, data_020850e8);
+        e = NNS_FndCreateExpHeapEx(q, n, data_020850e8);
         if (e == NULL) {
             func_02044d94(h, p);
             p = NULL;
@@ -426,7 +426,7 @@ void *func_0204540c(void *a, s32 b) {
 
     n = b - 0x30;
     q = (u8 *) a + 0x30;
-    e = func_02056128(q, n, data_020850e8);
+    e = NNS_FndCreateExpHeapEx(q, n, data_020850e8);
     if (e != NULL) {
         if (a != NULL) {
             func_02045570((Unk02044cc8 *) a, q, n, NULL, e);

@@ -95,7 +95,7 @@ s32 UnkStruct_02181f44::func_v9() {
     func_ov000_020a04c0(&v1, &v2, 1);
     UnkStruct_02039208 v3;
     UnkStruct_02039208 v4(0, 0, 0);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     for (s32 i = 0; i < 2; i++) {
         v3 = v1;

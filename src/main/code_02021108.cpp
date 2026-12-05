@@ -37,7 +37,7 @@ s32 func_02021c10(Unk020218e0 *a, u32 b, u32 c, s32 *d, const s16 *e, const s32 
     Unk02021c10B *x = data_0208b51c;
     Unk02021c10A *p = x->mUnk_28[c].mUnk_00;
     p->mUnk_00 &= ~0x4000;
-    a->mUnk_0c = (Unk02021bf0 *) func_0204f3b8((struct Unk0204f334 *) x, c, (s32) d);
+    a->mUnk_0c = (Unk02021bf0 *) SPLManager_CreateEmitter((struct Unk0204f334 *) x, c, (s32) d);
     if (a->mUnk_0c == NULL) {
         return 0;
     }
@@ -293,7 +293,7 @@ void func_02021338(Unk02021338 *a) {
     if (p == NULL || q == NULL || n < 4 || (n & 1) != 0) {
         return;
     }
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(m);
     s32 z = a->mUnk_0c;
     s32 y = a->mUnk_08;

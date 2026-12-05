@@ -43,11 +43,11 @@ typedef union Unk02053484 {
     /* 00 */ MtxFx43 mUnk_00_m;
 } Unk02053484;
 
-void func_020533dc(s32 a, s32 b, MtxFx43 *c);
+void SPLUtil_RotateXYZ(s32 a, s32 b, MtxFx43 *c);
 void func_02053484(s32 a, s32 b, Unk02053484 *c);
-void func_02053540(s32 a, s32 b, s32 c, s32 d);
-void func_020535f8(s32 a, s32 b, s32 c, s32 d);
-void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c);
+void SPLUtil_DrawXZPlane(s32 a, s32 b, s32 c, s32 d);
+void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d);
+void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c);
 
 #ifdef __cplusplus
 }

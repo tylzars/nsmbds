@@ -68,7 +68,7 @@ s32 FSi_RomArchiveProc(FSFile *file, u32 command) {
             CARD_LockRom((u16) data_020960fc);
             return 0;
         case 10:
-            func_0206df9c((u16) data_020960fc);
+            CARD_UnlockRom((u16) data_020960fc);
             return 0;
         case 1:
             return 4;

@@ -195,7 +195,7 @@ s32 UnkStruct_02125a6c::func_v9() {
     a.x = a.x + mUnk_4c8;
     a.x = a.x & -0x1000;
     a.y = a.y & -0x1000;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_3f4.func_ov010_020daf10(&a, &mUnk_4b8, mUnk_4d4, 0);
     return 1;

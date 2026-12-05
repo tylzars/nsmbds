@@ -63,7 +63,7 @@ s32 UnkStruct_020ee494::func_v0() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 v1 = func_01ffc9c0(0xc0000, data_02080504);
+    s32 v1 = FX_Div(0xc0000, data_02080304[0x100]);
     mUnk_2524[0].mUnk_a0.x = 0;
     mUnk_2524[0].mUnk_a0.y = -0x64000;
     mUnk_2524[0].mUnk_a0.z = 0;
@@ -159,7 +159,7 @@ void UnkStruct_020ee494::func_ov128_020ede00() {
         func_ov128_020edd94();
         return;
     }
-    s32 a = func_01ffc9c0(mUnk_3e3c << 12, 368640);
+    s32 a = FX_Div(mUnk_3e3c << 12, 368640);
     Unk02044280 v1 = mUnk_3e5c;
     s32 b = data_ov128_020fb348[0] * a + data_ov128_020fb344[0] * (4096 - a);
     mUnk_3e5c.mUnk_00 = b >> 12;

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_02055e84(NNSFndHeapHandle a, s32 b);
+u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle a, s32 b);
 
 #ifdef __cplusplus
 }

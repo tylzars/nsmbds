@@ -9,7 +9,7 @@ extern s32 data_020982b4[8];
 extern u8 data_02098380[];
 extern void (*data_020986b0[7])(s32);
 
-s32 func_0207d4f0(const u8 *a) {
+s32 strlen(const u8 *a) {
     s32 n;
 
     n = -1;
@@ -91,7 +91,7 @@ s32 func_0207d2e4(s32 a) {
         return 0;
     }
     if (f == 0) {
-        func_0207cffc(0);
+        exit(0);
     }
     f(a);
     return 0;
@@ -106,9 +106,9 @@ s32 func_0207d2a4(const u8 *a, const u8 *b, u32 c) {
     return 0;
 }
 
-s32 func_0207d1bc(FILE *a) {
+s32 fflush(FILE *a) {
     if (a == 0) {
-        return func_0207d078();
+        return FflushAll();
     }
     if (a->mFailed != 0 || a->mKind == 0) {
         return -1;
@@ -126,7 +126,7 @@ s32 func_0207d1bc(FILE *a) {
         a->mWriteState = 0;
         return 0;
     }
-    if (func_0207d0f0(a, 0) != 0) {
+    if (FileFlushBuffer(a, 0) != 0) {
         a->mFailed = 1;
         a->mBufferRemaining = 0;
         return -1;

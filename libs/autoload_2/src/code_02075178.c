@@ -6,7 +6,7 @@
 extern Unk0209804c *data_0209804c;
 extern u32 data_02097ec8;
 
-void func_02075178(u8 *a, u32 b) {
+void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
     Unk02075178 c;
     s32 f;
     s32 e;

@@ -23,11 +23,11 @@ void func_01ff8e44(Unk01ff8e44 *a) {
         a->mUnk_00 &= ~0x10;
     }
     if (data_0208feac != 0) {
-        func_01ff8c50(data_0208feac, a);
+        G3dDrawInternal_(data_0208feac, a);
         return;
     }
     data_0208feac = &b;
-    func_01ff8c50(&b, a);
+    G3dDrawInternal_(&b, a);
     data_0208feac = 0;
 }
 
@@ -35,13 +35,13 @@ void func_01ff8e44(Unk01ff8e44 *a) {
 #pragma section ITCM_DATA begin
 
 void (*data_01ff8e24[8])(Unk01ff8720 *a, Unk01ff8768 *b) = {
-    func_01ff8acc, func_01ff87e4, func_01ff8768, texmtxCalc_flagRS_,
-    func_01ff89e4, func_01ff8924, texmtxCalc_flagTR_, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
+    texmtxCalc_flag_,  texmtxCalc_flagS_,  texmtxCalc_flagR_,  texmtxCalc_flagRS_,
+    texmtxCalc_flagT_, texmtxCalc_flagTS_, texmtxCalc_flagTR_, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
 };
 
 #pragma section ITCM_DATA end
 
-void func_01ff8dd8(Unk01ff8c50 *a) {
+void G3dDrawInternal_Loop_(Unk01ff8c50 *a) {
     u8 b;
 
     do {
@@ -51,7 +51,7 @@ void func_01ff8dd8(Unk01ff8c50 *a) {
     } while ((a->mUnk_08 & 0x20) == 0);
 }
 
-void func_01ff8c50(Unk01ff8c50 *a, Unk01ff8e44 *b) {
+void G3dDrawInternal_(Unk01ff8c50 *a, Unk01ff8e44 *b) {
     MIi_CpuClearFast(0, (u32 *)a, 0x188);
     a->mUnk_c4 = 1;
     a->mUnk_08 = 1;
@@ -88,11 +88,11 @@ void func_01ff8c50(Unk01ff8c50 *a, Unk01ff8e44 *b) {
     if (b->mUnk_28 != 0) {
         b->mUnk_28(a);
     }
-    func_01ff8dd8(a);
+    G3dDrawInternal_Loop_(a);
     b->mUnk_00 &= ~1;
 }
 
-void func_01ff8be0(u32 *a, Unk01ff8be0 *b) {
+void updateHintVec_(u32 *a, Unk01ff8be0 *b) {
     s32 c;
     s32 d;
 

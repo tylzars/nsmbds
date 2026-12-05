@@ -28,18 +28,18 @@ void CTRDG_Init(void) {
         return;
     }
     data_020980ac = 1;
-    func_0207ca34();
+    CTRDGi_InitCommon();
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207caf4);
-    func_0207cb30();
+    CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))0);
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207ca94);
     data_020980b0 = 0;
 }
 
-void func_0207cb30(void) {
+void CTRDGi_InitModuleInfo(void) {
     Unk0207c918 a;
     Unk0207c918 b;
     s32 i;
@@ -118,7 +118,7 @@ void func_0207ca74(void) {
     func_020045ec();
 }
 
-void func_0207ca34(void) {
+void CTRDGi_InitCommon(void) {
     u32 z;
 
     z = 0;

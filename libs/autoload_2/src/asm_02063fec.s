@@ -1,8 +1,8 @@
     .text
-    .extern func_02064140
+    .extern OS_UnlockCartridge
     .arm
 
-// Jumps to func_02064140 with r0 unchanged; that routine returns to this one's caller.
+// Jumps to OS_UnlockCartridge with r0 unchanged; that routine returns to this one's caller.
     .global OS_UnLockCartridge
     .type OS_UnLockCartridge, @function
 OS_UnLockCartridge:
@@ -11,5 +11,5 @@ OS_UnLockCartridge:
     bx r1
 func_02063fec_target:
     // the routine jumped to
-    .word func_02064140
+    .word OS_UnlockCartridge
     .size OS_UnLockCartridge, . - OS_UnLockCartridge

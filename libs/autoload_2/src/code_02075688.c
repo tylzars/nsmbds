@@ -36,10 +36,10 @@ extern u8 func_020783fc(void);
 extern void func_02077fb8(s32 a, u16 b, s32 c);
 extern s32 func_020783dc(void);
 struct Unk0207825c;
-extern void func_0207825c(struct Unk02077340 *a, struct Unk0207825c *b, void *c);
+extern void MBi_MakeGameInfo(struct Unk02077340 *a, struct Unk0207825c *b, void *c);
 extern void func_020780b8(struct Unk02077340 *a);
 extern s32 func_0207a5d0(void);
-extern void func_0207a5bc(void *a);
+extern void MBi_ClearParentPieceBuffer(void *a);
 struct Unk02098080;
 extern void func_0207a5ec(struct Unk02098080 *a, u32 b);
 
@@ -217,7 +217,7 @@ u16 MBi_calc_cksum(const u16 *data, s32 byteCount) {
     return sum ^ 0xffff;
 }
 
-u32 func_02076b84(FSFile *a) {
+u32 MB_GetSegmentLength(FSFile *a) {
     Unk02076b84H buf;
     Unk02076b84H *hdr;
     u32 r;
@@ -227,7 +227,7 @@ u32 func_02076b84(FSFile *a) {
     r = 0;
     if (a != 0) {
         off = a->mPosition - a->mProp.w.mUnk_04;
-        if ((u32) func_0206a2f0(a, &buf, 96) >= 96) {
+        if ((u32) FS_ReadFile(a, &buf, 96) >= 96) {
             hdr = &buf;
         }
         FS_SeekFile(a, off, 0);
@@ -243,7 +243,7 @@ u32 func_02076b84(FSFile *a) {
     return r;
 }
 
-s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c) {
+s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
     s32 ok;
     s32 opened;
     u32 rem;
@@ -270,7 +270,7 @@ s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c) {
         rem -= 352;
         if (a != 0) {
             off = a->mPosition - a->mProp.w.mUnk_04;
-            if (func_0206a2f0(a, b, 352) < 352) {
+            if (FS_ReadFile(a, b, 352) < 352) {
                 rem = 0;
             }
             base = b->mUnk_080;
@@ -296,7 +296,7 @@ s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c) {
             rem = 0;
         } else {
             FS_SeekFile(a, off + base, 0);
-            func_0206a2f0(a, p, 136);
+            FS_ReadFile(a, p, 136);
             p += 136;
             rem -= 136;
         }
@@ -329,24 +329,24 @@ s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c) {
         if (rem >= b->mUnk_028[1] + b->mUnk_038[1]) {
             base = a->mProp.w.mUnk_04;
             FS_SeekFile(a, x->mUnk_04 - base, 0);
-            func_0206a2f0(a, p, b->mUnk_028[1]);
+            FS_ReadFile(a, p, b->mUnk_028[1]);
             func_0207a338((struct MBiCacheList *) q, x->mUnk_04, b->mUnk_028[1], (u8 *) p, 3);
             p += b->mUnk_028[1];
             FS_SeekFile(a, x->mUnk_08 - base, 0);
-            func_0206a2f0(a, p, b->mUnk_038[1]);
+            FS_ReadFile(a, p, b->mUnk_038[1]);
             func_0207a338((struct MBiCacheList *) q, x->mUnk_08, b->mUnk_038[1], (u8 *) p, 3);
             ok = 1;
         } else if (rem >= 52224) {
             base = a->mProp.w.mUnk_04;
             i = x->mUnk_04;
             FS_SeekFile(a, i - base, 0);
-            func_0206a2f0(a, p, 17408);
+            FS_ReadFile(a, p, 17408);
             func_0207a338((struct MBiCacheList *) q, i, 17408, (u8 *) p, 3);
             FS_SeekFile(a, i + 17408 - base, 0);
-            func_0206a2f0(a, p + 17408, 17408);
+            FS_ReadFile(a, p + 17408, 17408);
             func_0207a338((struct MBiCacheList *) q, i + 17408, 17408, (u8 *) (p + 17408), 2);
             FS_SeekFile(a, i + 34816 - base, 0);
-            func_0206a2f0(a, p + 34816, 17408);
+            FS_ReadFile(a, p + 34816, 17408);
             func_0207a338((struct MBiCacheList *) q, i + 34816, 17408, (u8 *) (p + 34816), 2);
             ok = 1;
         }
@@ -437,13 +437,14 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     }
     data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_14 = a;
     e = &data_0209804c->mUnk_1788[idx];
-    func_02076328(e, b);
+    MBi_MakeDownloadFileInfo(e, b);
     MI_CpuCopy8(a + 28, e->mUnk_0c4, 32);
     if (func_02076094(&data_0209804c->mUnk_1788[idx].mUnk_5a4, e) == 0) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    func_0207825c((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct Unk0207825c *) a, data_0209804c->mUnk_1300);
+    MBi_MakeGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct Unk0207825c *) a,
+                     data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
     func_020780b8((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
     data_0209804c->mUnk_1788[idx].mUnk_597 = data_02097ecc++;
@@ -453,7 +454,7 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     data_0209804c->mUnk_1788[idx].mUnk_5d0 = b->mUnk_258;
     if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mUnk_0c != 0) {
         if (func_0207a5d0() == 0) {
-            func_0207a5bc(&data_0209804c->mUnk_7ce0);
+            MBi_ClearParentPieceBuffer(&data_0209804c->mUnk_7ce0);
             func_0207a5ec((struct Unk02098080 *) data_0209804c->mUnk_74e0, 2048);
         }
     }
@@ -463,7 +464,7 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     return 1;
 }
 
-void func_02076328(Unk02074b6cE *a, Unk02076170B *b) {
+void MBi_MakeDownloadFileInfo(Unk02074b6cE *a, Unk02076170B *b) {
     u32 *t;
     u32 limit;
     Unk02076170S *s;
@@ -578,7 +579,7 @@ s32 func_02076094(Unk02074b6cA *a, Unk02074b6cE *b) {
         s = &b->mUnk_00c[i];
         v = h[i] +
             (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(data_0209804c) - 1, data_0209804c->mUnk_1318);
-        if (func_02075dfc(i, s->mUnk_04, sum) == 0) {
+        if (IsAbleToLoad(i, s->mUnk_04, sum) == 0) {
             return 0;
         }
         if (i < 2) {
@@ -650,7 +651,7 @@ s32 func_02075f10(s32 a, u32 b, u32 c) {
     return 0;
 }
 
-s32 func_02075dfc(s32 a, u32 b, u32 c) {
+s32 IsAbleToLoad(s32 a, u32 b, u32 c) {
     u32 e;
 
     switch (data_020848b0[a]) {
@@ -825,7 +826,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
         func_020750c0(b);
         break;
     case 25:
-        func_020749e0();
+        MBi_CommParentSendData();
         break;
     case 28:
         for (k = 0; k < 16; k++) {

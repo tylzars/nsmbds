@@ -29,7 +29,7 @@ u32 FSi_LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArch
     if (FS_OpenFileDirect(&file, archive, (u32) (base + offset), (u32) (base + size), -1) == 0) {
         return 0;
     }
-    if (func_0206a2f0(&file, info, 0x20) != 0x20) {
+    if (FS_ReadFile(&file, info, 0x20) != 0x20) {
         FS_CloseFile(&file);
         return 0;
     }

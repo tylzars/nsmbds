@@ -37,8 +37,8 @@ typedef struct Unk02055978 {
     /* 18 */ u32 mUnk_18_3 : 29;
 } Unk02055978;
 
-void func_0205582c(Vec3 *a);
-void func_02055884(Vec3 *a);
+void SPLRandom_VecFx32_XY(Vec3 *a);
+void SPLRandom_VecFx32(Vec3 *a);
 s32 func_020558e8(Unk02055930 a, s32 b);
 s32 func_02055930(Unk02055930 a, s32 b);
 u32 func_02055978(Unk02055978 *a);

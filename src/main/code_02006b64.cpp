@@ -540,7 +540,7 @@ void func_0200738c(void) {
 
 void func_020072b4(void) {
     func_02019b6c();
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3X_InitTable();
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
@@ -640,7 +640,7 @@ BOOL func_02006fb8(void) {
     func_02006f40();
     func_02006f14();
     func_02006ee8();
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;

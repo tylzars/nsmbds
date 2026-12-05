@@ -28,7 +28,7 @@ void UnkStruct_0209f540::func_ov127_0209f854() {
     UnkStruct_02039208 v(0, 0, -0xff8);
     v.func_02045808(0);
     v.func_02045760(0x600);
-    func_020580c4(0, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     func_0205a010(mUnk_13f8.mUnk_58, 0x2bff);
     func_02059fd0(mUnk_13f8.mUnk_58, 0x1211);

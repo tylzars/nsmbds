@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-BOOL func_020583cc(void *a, NNSG3dAnmObj *b, u32 c);
+BOOL NNSi_G3dAnmBlendMat(void *a, NNSG3dAnmObj *b, u32 c);
 
 #ifdef __cplusplus
 }

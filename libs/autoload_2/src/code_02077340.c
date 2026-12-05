@@ -45,13 +45,13 @@ extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
 extern u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 extern s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
-extern s32 func_02070504(s32 a);
+extern s32 WM_SetIndCallback(s32 a);
 extern void func_02075dd0(void (*a)(s32,s32,s32));
 struct Unk02075688M;
 extern void func_02075688(s32 a, struct Unk02075688M *b);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_020045ec(void);
-extern s32 func_02070550(void (*a)(void *), u32 b);
+extern s32 WM_Disconnect(void (*a)(void *), u32 b);
 extern void func_0207a3c0(void (*a)(void));
 extern void func_0207a13c(void);
 extern void func_02078f50(WirelessMessage *a);
@@ -131,7 +131,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     return 0;
 }
 
-u32 func_02078c80(u32 a, u32 b, u32 c) {
+u32 MBi_IsCommSizeValid(u32 a, u32 b, u32 c) {
     if (a > 0x1fe || a < 0xe4) {
         return 0;
     }
@@ -141,7 +141,7 @@ u32 func_02078c80(u32 a, u32 b, u32 c) {
     return (s32) (0x14a + (a + 38) * 4 + c * (((b + 32) << 2) + 0x70)) < 0x15e0;
 }
 
-u32 func_02078bdc(s32 a, s32 b) {
+u32 MB_SetParentCommParam(s32 a, s32 b) {
     u32 c;
 
     c = OS_DisableInterrupts();
@@ -149,7 +149,7 @@ u32 func_02078bdc(s32 a, s32 b) {
         OS_RestoreInterrupts(c);
         return 0;
     }
-    if (func_02078c80(a, 8, b) == 0) {
+    if (MBi_IsCommSizeValid(a, 8, b) == 0) {
         OS_RestoreInterrupts(c);
         return 0;
     }
@@ -175,11 +175,11 @@ s32 func_02078adc(void) {
         if (a != 2) {
             return 8;
         }
-        func_02070504((s32) (data_02098048->mUnk_508));
+        WM_SetIndCallback((s32) (data_02098048->mUnk_508));
         data_02098048->mUnk_50d = 1;
         return 0;
     }
-    func_02070504((s32) (data_02098048->mUnk_508));
+    WM_SetIndCallback((s32) (data_02098048->mUnk_508));
     data_02098048->mUnk_50d = 1;
     func_0207a13c();
     return 0;
@@ -282,7 +282,7 @@ void func_020785e8(u32 a) {
     s32 c;
     u16 e;
     u32 f;
-    func_02070550((void (*)(void*)) (func_020798c4), a);
+    WM_Disconnect((void (*)(void *))(func_020798c4), a);
     if (a == 0) {
         return;
     }
@@ -398,7 +398,7 @@ void func_02078358(u32 a, u32 b) {
     data_02097ed0 = b;
 }
 
-void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c) {
+void MBi_MakeGameInfo(Unk02077340 *a, Unk0207825c *b, void *c) {
     u32 d;
     u32 e;
 
@@ -441,7 +441,7 @@ u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
         FS_CloseFile(&d);
         return 0;
     }
-    func_0206a2f0(&d, buffer, e);
+    FS_ReadFile(&d, buffer, e);
     FS_CloseFile(&d);
     return 1;
 }
@@ -523,7 +523,7 @@ void func_02077fb8(s32 a, u16 b, s32 c) {
                 func_02077d18();
                 break;
             case 5:
-                func_02077a74(a, b, c);
+                MBi_SendVolatBeacon(a, b, c);
                 return;
             case 6:
                 continue;
@@ -612,7 +612,7 @@ void func_02077d18(void) {
     data_02097ee8.mUnk_0c = 5;
 }
 
-void func_02077a74(u32 a, u16 b, u32 c) {
+void MBi_SendVolatBeacon(u32 a, u16 b, u32 c) {
     u32 d;
     Unk02097f10 *h;
     s32 g;

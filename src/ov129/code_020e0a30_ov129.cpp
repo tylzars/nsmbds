@@ -359,10 +359,10 @@ void UnkStruct_020e0b50::func_ov129_020e28b0(s32 a) {
     mUnk_54 = 2560;
     mUnk_58 = 2560;
     s32 k = data_ov129_02119d38 / 3 - 1;
-    s32 v6 = func_01ffc9c0(m << 12, k << 12);
-    s32 v5 = func_01ffc9c0((k - m) << 12, k << 12);
-    s32 v4 = func_01ffc9c0(r << 12, 8192);
-    s32 v0 = func_01ffc9c0((2 - r) << 12, 8192);
+    s32 v6 = FX_Div(m << 12, k << 12);
+    s32 v5 = FX_Div((k - m) << 12, k << 12);
+    s32 v4 = FX_Div(r << 12, 8192);
+    s32 v0 = FX_Div((2 - r) << 12, 8192);
     s32 c;
     s32 d;
     if (m & 1) {
@@ -465,8 +465,8 @@ void UnkStruct_020e0b50::func_ov129_020e2d44(s32 a) {
     mUnk_54 = 2560;
     mUnk_58 = 2560;
     s32 k = data_ov129_02119d38 - 1;
-    s32 v1 = func_01ffc9c0(a << 12, k << 12);
-    s32 v2 = func_01ffc9c0((k - a) << 12, k << 12);
+    s32 v1 = FX_Div(a << 12, k << 12);
+    s32 v2 = FX_Div((k - a) << 12, k << 12);
     s32 m = (k - 2) * 8;
     UnkStruct_020391e8 t(0, 0);
     t.mUnk_08 =
@@ -509,8 +509,8 @@ void UnkStruct_020e0b50::func_ov129_020e2f20(s32 a) {
     mUnk_54 = 0;
     mUnk_58 = 0;
     s32 k = data_ov129_02119d38 - 1;
-    s32 v1 = func_01ffc9c0(a << 12, k << 12);
-    s32 v2 = func_01ffc9c0((k - a) << 12, k << 12);
+    s32 v1 = FX_Div(a << 12, k << 12);
+    s32 v2 = FX_Div((k - a) << 12, k << 12);
     s32 m = (k - 2) * 8;
     UnkStruct_020391e8 t(0, 0);
     t.mUnk_08 =

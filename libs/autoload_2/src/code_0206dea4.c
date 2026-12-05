@@ -2,10 +2,10 @@
 
 extern void CARDi_UnlockResource(u32 owner, u32 target);
 extern void CARDi_LockResource(u32 a, u32 b);
-extern s32 func_020640b8(u16 a);
+extern s32 OS_UnlockCard(u16 a);
 
-void func_0206df9c(u16 a) {
-    func_020640b8(a);
+void CARD_UnlockRom(u16 a) {
+    OS_UnlockCard(a);
     CARDi_UnlockResource(a, 1);
 }
 

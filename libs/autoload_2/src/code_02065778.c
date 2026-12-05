@@ -4,7 +4,7 @@
 
 extern u32 OSi_GetDeviceType(void);
 extern u32 OSi_IsRunOnDebugger(void);
-extern u32 func_01ffa6b8(void);
+extern u32 OS_IsRunOnEmulator(void);
 
 u32 data_02085718 = -1;
 
@@ -14,7 +14,7 @@ u32 OS_GetConsoleType(void) {
 
     if (data_02085718 == -1) {
         a = OSi_GetDeviceType();
-        if (func_01ffa6b8() != 0) {
+        if (OS_IsRunOnEmulator() != 0) {
             b = a | 0x10000000;
         } else if (OSi_IsRunOnDebugger() != 0) {
             b = a | 0x40000000;

@@ -4,7 +4,7 @@
 
 extern s32 WMi_CheckInitialized(void);
 
-u16 func_02070084(void) {
+u16 WM_GetLinkLevel(void) {
     Unk0206f9e4 *w;
 
     w = WMi_GetSystemWork();

@@ -650,7 +650,7 @@ s32 UnkStruct_02127324::func_v3() {
 }
 
 s32 UnkStruct_02127324::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
     if (data_ov000_020cadb4[data_02085a7c] != 0x1000) {

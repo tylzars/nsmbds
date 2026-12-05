@@ -103,7 +103,7 @@ BOOL func_02043e30(UnkStruct_02039208 *a, UnkStruct_02039208 *b, s32 c) {
             a->z = b->z;
             return 1;
         }
-        UnkStruct_02039208 e = d.func_02045b24(func_01ffc9c0(c, f));
+        UnkStruct_02039208 e = d.func_02045b24(FX_Div(c, f));
         VEC_Subtract(a, &e, a);
     } else {
         if (a->func_02045a80((Vec3 *) &b->x)) {
@@ -122,7 +122,7 @@ BOOL func_02043d5c(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, s32 c) {
             a->mUnk_08 = b->mUnk_08;
             return TRUE;
         }
-        UnkStruct_020391e8 e = d.func_02045f60(func_01ffc9c0(c, f));
+        UnkStruct_020391e8 e = d.func_02045f60(FX_Div(c, f));
         a->mUnk_04 = a->mUnk_04 - e.mUnk_04;
         a->mUnk_08 = a->mUnk_08 - e.mUnk_08;
     } else {
@@ -152,25 +152,25 @@ s16 func_02043b6c(s32 a, s32 b) {
     } else if (a >= 0) {
         if (b >= 0) {
             if (b >= a) {
-                r = data_020848e4[func_01ffc9c0(a, b) >> 2];
+                r = data_020848e4[FX_Div(a, b) >> 2];
             } else {
-                r = 0x4000 - data_020848e4[func_01ffc9c0(b, a) >> 2];
+                r = 0x4000 - data_020848e4[FX_Div(b, a) >> 2];
             }
         } else if (-b < a) {
-            r = 0x4000 + data_020848e4[func_01ffc9c0(-b, a) >> 2];
+            r = 0x4000 + data_020848e4[FX_Div(-b, a) >> 2];
         } else {
-            r = 0x8000 - data_020848e4[func_01ffc9c0(a, -b) >> 2];
+            r = 0x8000 - data_020848e4[FX_Div(a, -b) >> 2];
         }
     } else if (b < 0.0f) {
         if (b <= a) {
-            r = 0x8000 + data_020848e4[func_01ffc9c0(-a, -b) >> 2];
+            r = 0x8000 + data_020848e4[FX_Div(-a, -b) >> 2];
         } else {
-            r = 0xc000 - data_020848e4[func_01ffc9c0(-b, -a) >> 2];
+            r = 0xc000 - data_020848e4[FX_Div(-b, -a) >> 2];
         }
     } else if (b < -a) {
-        r = 0xc000 + data_020848e4[func_01ffc9c0(b, -a) >> 2];
+        r = 0xc000 + data_020848e4[FX_Div(b, -a) >> 2];
     } else {
-        r = -data_020848e4[func_01ffc9c0(-a, b) >> 2];
+        r = -data_020848e4[FX_Div(-a, b) >> 2];
     }
     return (s16) r;
 }

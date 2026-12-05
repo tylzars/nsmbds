@@ -55,7 +55,7 @@ void func_ov008_020e1cac(s32 a, NNSG3dResMdl *b, u32 c, u32 d) {
     Unk020207f4A *v1;
     Unk020207f4B *v2;
     MtxFx43 v3;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     v1 = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
     v2 = OFFSET_PTR(Unk020207f4B, v1, *(u32 *) ((u8 *) v1 + v1->mUnk_04.mOfsEntry + 8));
     reg_G3_TEXIMAGE_PARAM = v2->mUnk_14 + (c >> 3);
@@ -458,7 +458,7 @@ s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b) {
     v1.mUnk_08 = 0;
     v1.mUnk_0c = 0;
     func_0207d428((u8 *) &v1, b);
-    return func_0205a390(a, &v1);
+    return NNS_G3dGetResDictIdxByName(a, &v1);
 }
 
 void func_ov008_020e2ae0(const void *a, u32 b, u32 c) {

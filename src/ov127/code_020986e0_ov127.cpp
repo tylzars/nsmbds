@@ -75,8 +75,8 @@ void func_ov127_020986e4(void) {
             func_020045ec();
             break;
     }
-    func_02056f40(b, 1);
-    func_020571c4(data_ov127_020b6f44, 1);
+    NNS_GfdInitFrmTexVramManager(b, 1);
+    NNS_GfdInitFrmPlttVramManager(data_ov127_020b6f44, 1);
     data_02085338 = (s32) func_ov127_02098898;
     data_02085340 = (s32) func_ov127_02098874;
     func_ov127_020986e0();

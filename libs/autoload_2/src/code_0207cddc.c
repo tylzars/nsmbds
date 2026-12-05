@@ -27,5 +27,5 @@ void func_0207cddc(void *a, const void *b, u32 c) {
 
     DGT_Hash2Reset(&d);
     DGT_Hash2SetSource(&d, b, c);
-    func_0206b410(&d, a);
+    DGT_Hash2GetDigest(&d, a);
 }

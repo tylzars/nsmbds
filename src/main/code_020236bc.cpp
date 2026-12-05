@@ -12,7 +12,7 @@ void func_02023868(u32 a) {
 
 void func_0202375c(u32 a) {
     func_02059b58(1);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3X_Init();
     G3X_InitTable();
     G3X_InitMtxStack();
@@ -25,7 +25,7 @@ void func_0202375c(u32 a) {
     func_02062f5c(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, 0);
     reg_G3_MTX_STORE = 0;
     reg_G3_SWAP_BUFFERS = 3;
-    func_02059dc0();
+    NNS_G3dInit();
 }
 
 void func_02023700(void) {

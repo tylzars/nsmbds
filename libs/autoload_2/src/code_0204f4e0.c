@@ -12,7 +12,7 @@ extern void GX_BeginLoadTexPltt(void);
 extern void GX_EndLoadTexPltt(void);
 extern void GX_BeginLoadTex(void);
 extern void GX_EndLoadTex(void);
-extern void func_02050aa4(Unk0204f4e0E *a);
+extern void SPLUtil_SetTexture(Unk0204f4e0E *a);
 extern void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
@@ -22,7 +22,7 @@ extern void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 
-void func_0204f4e0(Unk0204f4e0M *a) {
+void SPLManager_Update(Unk0204f4e0M *a) {
     Unk0204f4e0N *n;
     Unk0204f4e0N *m;
     Unk0204f4e0R *r;
@@ -40,7 +40,7 @@ void func_0204f4e0(Unk0204f4e0M *a) {
             }
             if (n->mUnk_24_c == 0) {
                 if (n->mUnk_84_b == 0 || a->mUnk_48 == n->mUnk_84_b - 1) {
-                    func_0204ff64((Unk0204ff64M *)a, (Unk0204ff64N *)n);
+                    SPLEmitter_Update((Unk0204ff64M *) a, (Unk0204ff64N *) n);
                 }
             }
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40) || n->mUnk_24_a != 0) {
@@ -58,14 +58,14 @@ void func_0204f4e0(Unk0204f4e0M *a) {
 }
 
 s32 func_0204f614(Unk0204f4e0M *a) {
-    return func_0204f63c(a, func_0204fcb0);
+    return SPLManager_UploadPalettesEx(a, func_0204fcb0);
 }
 
 s32 func_0204f628(Unk0204f4e0M *a) {
-    return func_0204f6ec(a, func_0204fce4);
+    return SPLManager_UploadTexturesEx(a, func_0204fce4);
 }
 
-s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
+s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     s32 i;
     Unk0204f4e0E *e;
     Unk0204f4e0X *p;
@@ -86,7 +86,7 @@ s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     return 1;
 }
 
-s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
+s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     s32 i;
     Unk0204f4e0E *e;
     Unk0204f4e0X *p;
@@ -108,7 +108,7 @@ s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     return 1;
 }
 
-void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
+void SPLManager_LoadResources(Unk0204f4e0M *a, Unk0204f4e0B *b) {
     s32 i;
     u32 o;
     Unk0204f4e0F *e;
@@ -169,31 +169,31 @@ void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
             }
             if (h.mUnk_b25 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_0205561c;
+                q[0] = (u32) SPLBehavior_ApplyRandom;
                 o += 8;
                 q += 2;
             }
             if (h.mUnk_b26 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_0205559c;
+                q[0] = (u32) SPLBehavior_ApplyMagnet;
                 o += 16;
                 q += 2;
             }
             if (h.mUnk_b27 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_020554c8;
+                q[0] = (u32) SPLBehavior_ApplySpin;
                 o += 4;
                 q += 2;
             }
             if (h.mUnk_b28 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_020553ac;
+                q[0] = (u32) SPLBehavior_ApplyCollisionPlane;
                 o += 8;
                 q += 2;
             }
             if (h.mUnk_b29 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_0205531c;
+                q[0] = (u32) SPLBehavior_ApplyConvergence;
                 o += 16;
             }
         } else {
@@ -213,7 +213,7 @@ void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
     }
 }
 
-Unk0204f4e0M *func_0204fb24(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f) {
+Unk0204f4e0M *SPLManager_Create(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f) {
     Unk0204f4e0M *m;
     s32 i;
     void *p;
@@ -267,7 +267,7 @@ s32 func_0204fce4(s32 a, s32 b) {
 }
 
 void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
-    func_020539c4((Unk020539c4 *)b, (ParticleList *)c, a->mUnk_44);
+    SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
 }
 
 void func_0204fd34(Unk0204f4e0M *a) {
@@ -275,19 +275,19 @@ void func_0204fd34(Unk0204f4e0M *a) {
 
     r = a->mUnk_40->mUnk_20->mUnk_00;
     if (r->mUnk_00.mUnk_b21 != 0) {
-        func_0204fda4(a);
+        SPLManager_DrawChildParticles(a);
         if (r->mUnk_00.mUnk_b22 == 0) {
-            func_0204fe80(a);
+            SPLManager_DrawParticles(a);
         }
     } else {
         if (r->mUnk_00.mUnk_b22 == 0) {
-            func_0204fe80(a);
+            SPLManager_DrawParticles(a);
         }
-        func_0204fda4(a);
+        SPLManager_DrawChildParticles(a);
     }
 }
 
-void func_0204fda4(Unk0204f4e0M *a) {
+void SPLManager_DrawChildParticles(Unk0204f4e0M *a) {
     Unk0204f4e0N *n;
     Unk0204f4e0F *e;
     Unk0204f4e0P *p;
@@ -299,10 +299,10 @@ void func_0204fda4(Unk0204f4e0M *a) {
     if (e->mUnk_00->mUnk_00.mUnk_b16 == 0) {
         return;
     }
-    func_02050aa4(&a->mUnk_2c[e->mUnk_14->mUnk_0f]);
+    SPLUtil_SetTexture(&a->mUnk_2c[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
     case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) func_02052a8c;
+        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
         break;
     case 1:
         f = func_02051bf8;
@@ -327,7 +327,7 @@ void func_0204fda4(Unk0204f4e0M *a) {
     } while (p != 0);
 }
 
-void func_0204fe80(Unk0204f4e0M *a) {
+void SPLManager_DrawParticles(Unk0204f4e0M *a) {
     Unk0204f4e0N *n;
     Unk0204f4e0R *r;
     Unk0204f4e0P *p;
@@ -337,10 +337,10 @@ void func_0204fe80(Unk0204f4e0M *a) {
     n = a->mUnk_40;
     r = n->mUnk_20->mUnk_00;
     f = 0;
-    func_02050aa4(&a->mUnk_2c[r->mUnk_4b]);
+    SPLUtil_SetTexture(&a->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
     case 0:
-        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) func_02052f04;
+        f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
         break;
     case 1:
         f = func_02052340;
@@ -356,7 +356,7 @@ void func_0204fe80(Unk0204f4e0M *a) {
         break;
     }
     if (r->mUnk_00.mUnk_b11 != 0) {
-        g = func_02050aa4;
+        g = SPLUtil_SetTexture;
     } else {
         g = (void (*)(Unk0204f4e0E *)) func_02050aa0;
     }

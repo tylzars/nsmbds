@@ -37,7 +37,7 @@ u32 SND_IsFinishedCommandTag(u32 a) {
     return r;
 }
 
-s32 func_02067d20(void) {
+s32 SND_CountFreeCommand(void) {
     s32 n;
     SNDCommand *p;
     u32 s = OS_DisableInterrupts();
@@ -52,7 +52,7 @@ s32 func_02067d20(void) {
     return n;
 }
 
-s32 func_02067ce0(void) {
+s32 SND_CountReservedCommand(void) {
     s32 n;
     SNDCommand *p;
     u32 s = OS_DisableInterrupts();

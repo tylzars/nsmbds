@@ -8,7 +8,7 @@ static inline u32 func_020539c4_inline(void) {
     return data_0208fe88;
 }
 
-void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
+void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
     Unk020539c4R *r;
     Unk020539c4H *h;
     ParticleInstance *p;
@@ -31,9 +31,9 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
     m = h->mUnk_00.mUnk_00_0;
     if (m == 2 || m == 3 || (u32) (m - 5) <= 4) {
         if (h->mUnk_50_5) {
-            a->mUnk_50.x = -func_01ffc9c0(c->mRows[0].z, c->mRows[3].z);
-            a->mUnk_50.y = -func_01ffc9c0(c->mRows[1].z, c->mRows[3].z);
-            a->mUnk_50.z = -func_01ffc9c0(c->mRows[2].z, c->mRows[3].z);
+            a->mUnk_50.x = -FX_Div(c->mRows[0].z, c->mRows[3].z);
+            a->mUnk_50.y = -FX_Div(c->mRows[1].z, c->mRows[3].z);
+            a->mUnk_50.z = -FX_Div(c->mRows[2].z, c->mRows[3].z);
         }
         SPLEmitter_ComputeOrthogonalAxes((Unk02054c94 *) a);
     }
@@ -53,7 +53,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 p->mOffset.x = p->mOffset.y = p->mOffset.z = 0;
                 break;
             case 1:
-                func_02055884(&p->mOffset);
+                SPLRandom_VecFx32(&p->mOffset);
                 p->mOffset.x = MUL_FIXED12_ROUNDED(p->mOffset.x, a->mUnk_5c);
                 p->mOffset.y = MUL_FIXED12_ROUNDED(p->mOffset.y, a->mUnk_5c);
                 p->mOffset.z = MUL_FIXED12_ROUNDED(p->mOffset.z, a->mUnk_5c);
@@ -61,7 +61,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             case 2: {
                 Vec3 v;
 
-                func_0205582c(&v);
+                SPLRandom_VecFx32_XY(&v);
                 v.x = MUL_FIXED12_ROUNDED(v.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c);
                 v.z = 0;
@@ -86,7 +86,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 break;
             }
             case 4:
-                func_02055884(&p->mOffset);
+                SPLRandom_VecFx32(&p->mOffset);
                 p->mOffset.x = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mOffset.x, a->mUnk_5c),
                                                    ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 p->mOffset.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mOffset.y, a->mUnk_5c),
@@ -97,7 +97,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             case 5: {
                 Vec3 v;
 
-                func_0205582c(&v);
+                SPLRandom_VecFx32_XY(&v);
                 v.x = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(v.x, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c),
@@ -109,7 +109,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 Vec3s16 e;
                 Vec3 v;
 
-                func_02055884(&p->mOffset);
+                SPLRandom_VecFx32(&p->mOffset);
                 VEC_Fx16CrossProduct(&a->mUnk_88, &a->mUnk_8e, &e);
                 v.x = e.x;
                 v.y = e.y;
@@ -128,7 +128,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 Vec3s16 e;
                 Vec3 v;
 
-                func_02055884(&p->mOffset);
+                SPLRandom_VecFx32(&p->mOffset);
                 VEC_Fx16CrossProduct(&a->mUnk_88, &a->mUnk_8e, &e);
                 v.x = e.x;
                 v.y = e.y;
@@ -152,7 +152,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             case 6: {
                 Vec3 v;
 
-                func_0205582c(&p->mVelocity);
+                SPLRandom_VecFx32_XY(&p->mVelocity);
                 v.x = MUL_FIXED12_ROUNDED(p->mVelocity.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c);
                 v.z = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
@@ -162,7 +162,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             case 7: {
                 Vec3 v;
 
-                func_0205582c(&p->mVelocity);
+                SPLRandom_VecFx32_XY(&p->mVelocity);
                 v.x = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mVelocity.x, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c),
@@ -255,7 +255,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                       MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_8e.z);
                 VEC_Normalize(&w, &u);
             } else if (p->mOffset.x == 0 && p->mOffset.y == 0 && p->mOffset.z == 0) {
-                func_02055884(&u);
+                SPLRandom_VecFx32(&u);
             } else {
                 VEC_Normalize(&p->mOffset, &u);
             }

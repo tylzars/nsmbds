@@ -3,10 +3,10 @@
 #include "code_02063ff8.h"
 
 s32 OS_TryLockCartridge(u16 lockID);
-s32 func_02064140(u16 lockID);
+s32 OS_UnlockCartridge(u16 lockID);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 
-// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until func_02064140 has been called
+// Repeats, each pass between OS_DisableInterrupts and OS_RestoreInterrupts, until OS_UnlockCartridge has been called
 // (it is when OS_TryLockCartridge returns 0). The result has bit 24 set when two words at fixed addresses are
 // 0x544e494e and 0x4f444e45, else bit 25.
 u32 OSi_GetDeviceType(void) {
@@ -30,7 +30,7 @@ u32 OSi_GetDeviceType(void) {
                 deviceType = 0x2000000;
             }
             if (lockResult == 0) {
-                func_02064140(cartLockId);
+                OS_UnlockCartridge(cartLockId);
                 isDone = 1;
             }
         }

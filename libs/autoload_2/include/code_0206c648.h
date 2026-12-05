@@ -27,8 +27,8 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *a, void (*b)(u32, u32), u32 c);
 void MIC_Init(void);
 void func_0206ca8c(PMSleepCallbackInfo *a);
 void func_0206caa4(PMSleepCallbackInfo *a);
-void func_0206cabc(PMSleepCallbackInfo *a);
-void func_0206cad4(PMSleepCallbackInfo *a);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a);
 
 #ifdef __cplusplus
 }

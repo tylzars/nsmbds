@@ -157,7 +157,7 @@ BOOL func_02009dec(NNSG3dResFileHeader *a, s32 b) {
     NNSG3dResTex *t;
 
     if (a->mSigVal == 0x30444d42 || a->mSigVal == 0x30585442) {
-        if (func_02059b68((u32 *) a) == 0) {
+        if (NNS_G3dResDefaultSetup((u32 *) a) == 0) {
             return 0;
         }
         t = NNS_G3dGetTex(a);

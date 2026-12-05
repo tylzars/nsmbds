@@ -8,8 +8,8 @@ BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
     u16 r;
     MTX_Identity22_(&m);
     if (g != 0) {
-        m.mElements[0] = func_01ffc9c0(m.mElements[0], g[1]);
-        m.mElements[3] = func_01ffc9c0(m.mElements[3], g[2]);
+        m.mElements[0] = FX_Div(m.mElements[0], g[1]);
+        m.mElements[3] = FX_Div(m.mElements[3], g[2]);
     }
     if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
         return func_0200c32c(a, b, c, d, e, f, j);
@@ -135,11 +135,11 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
     }
     k = (s32) (d & 0x30) >> 4;
     func_0200b8a4((Unk0200ace4 *) g, (Unk0200ace4 *) v1);
-    v2 = func_01ffc9c0(0x1000, g[3]);
+    v2 = FX_Div(0x1000, g[3]);
     if (v2 < 0) {
         v2 = -v2;
     }
-    v3 = func_01ffc9c0(0x1000, g[0]);
+    v3 = FX_Div(0x1000, g[0]);
     if (v3 < 0) {
         v3 = -v3;
     }

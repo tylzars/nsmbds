@@ -110,11 +110,11 @@ void func_ov128_020c22e4(void) {
     a.func_02045808(8192);
     a.func_02045760(0);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    func_020580c4(0, a.x, a.y, a.z);
+    NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
     UnkStruct_02039208 b(0, 0, -4088);
     b.func_02045808(-8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    func_020580c4(0, b.x, b.y, b.z);
+    NNS_G3dGlbLightVector(0, b.x, b.y, b.z);
     for (s32 c = 0; c < data_ov128_02104c94; c++) {
         data_ov128_02104ca8[c].func_ov128_020bffb8();
     }
@@ -484,7 +484,7 @@ void UnkStruct_020c2008::func_ov128_020c0ff0() {
             d.func_02045b24((s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 4608 + 0x800) >> 12));
         mUnk_40.func_ov128_020c0abc_inline(e);
     }
-    s32 c = func_01ffc9c0(b, b + a);
+    s32 c = FX_Div(b, b + a);
     mUnk_50 = data_ov128_02104c5c;
     {
         UnkStruct_02039208 f = d.func_02045b24((s32) (((s64) data_ov128_02104c74 * c + 0x800) >> 12));
@@ -594,7 +594,7 @@ void UnkStruct_020c2008::func_ov128_020c0abc() {
             d.func_02045b24((s32) (((s64) mUnk_40.func_ov128_020c0abc_inline2(d) * 5120 + 0x800) >> 12));
         mUnk_40.func_ov128_020c0abc_inline(e);
     }
-    b = func_01ffc9c0(b, b + a);
+    b = FX_Div(b, b + a);
     mUnk_50 = data_ov128_02104c5c;
     c[0] = d.x;
     c[1] = d.y;

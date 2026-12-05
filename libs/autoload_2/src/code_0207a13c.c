@@ -12,7 +12,7 @@ extern u16 data_02085758;
 extern u16 data_0208575c;
 extern u16 data_02085760;
 
-extern s32 func_02070504(s32 a);
+extern s32 WM_SetIndCallback(s32 a);
 extern void func_020798c4(WirelessMessage *a);
 struct Unk0207a674;
 extern void MBi_TaskThread(struct Unk0207a674 *argument);
@@ -25,10 +25,10 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
     c = OS_DisableInterrupts();
     if (data_02098080 == 0) {
         data_02098080 = a;
-        func_0207a5bc(&a->mUnk_c4);
+        MBi_ClearParentPieceBuffer(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
-        func_020651e4(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
+        OS_CreateThread(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
         OS_WakeupThreadDirect(&a->mUnk_00);
     }
     OS_RestoreInterrupts(c);
@@ -38,7 +38,7 @@ s32 func_0207a5d0(void) {
     return data_02098080 != 0;
 }
 
-void func_0207a5bc(void *a) {
+void MBi_ClearParentPieceBuffer(void *a) {
     MI_CpuFill8(a, 0, 0x20);
 }
 
@@ -239,7 +239,7 @@ u32 func_0207a1b0(void) {
 void func_0207a13c(void) {
     s32 a;
 
-    a = func_02070504((s32) (func_020798c4));
+    a = WM_SetIndCallback((s32) (func_020798c4));
     func_02078384(0x80, a);
     a = WM_SetLifeTime(func_020798c4, data_02085760, data_02085758, data_02085754, data_0208575c);
     func_02078384(0x1d, a);

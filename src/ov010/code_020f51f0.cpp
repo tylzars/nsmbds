@@ -433,8 +433,8 @@ void UnkStruct_020f601c::func_ov010_020f601c(UnkStruct_02039208 *a, UnkStruct_02
     v7 -= MUL_FIXED12_ROUNDED(a->z, v1);
     s32 v10 = v7 + 0x100000;
     b->z = -v7;
-    b->x = func_01ffc9c0(v5 << 8, v10);
-    b->y = func_01ffc9c0(a->y << 8, v10);
+    b->x = FX_Div(v5 << 8, v10);
+    b->y = FX_Div(a->y << 8, v10);
 }
 
 static inline void func_ov010_020f5d4c_inline(Unk020daf10A *a) {
@@ -463,7 +463,7 @@ static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
 }
 
 void UnkStruct_020f601c::func_ov010_020f60f0(UnkStruct_02039208 *a) {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v6(*a);
     s32 v1 = v6.x;
@@ -544,10 +544,10 @@ void UnkStruct_020f601c::func_ov010_020f631c() {
         v8[2] = (s16) ((-v1) >> 5);
         v8[5] = (s16) ((-v1) >> 5);
         v9 = v1 + 0x100000;
-        v11 = func_01ffc9c0((s32) ((u32) v4 << 8), v9);
+        v11 = FX_Div((s32) ((u32) v4 << 8), v9);
         v8[0] = (s16) ((v11) >> 5);
         v8[3] = (s16) ((v11) >> 5);
-        v12 = func_01ffc9c0(0x2000000, v9);
+        v12 = FX_Div(0x2000000, v9);
         v8[1] = v12 >> 5;
         v8[4] = -v12 >> 5;
         v8 += 6;

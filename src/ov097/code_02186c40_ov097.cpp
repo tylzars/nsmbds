@@ -40,7 +40,7 @@ s32 UnkStruct_02188984::func_v9() {
         }
         v1++;
     } while (v1 < v2);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     UnkStruct_02039208 v4(mUnk_5c);
     func_ov000_020a04c0(&v4, NULL, 1);
     G3_LoadMtx43(&data_02085b20);

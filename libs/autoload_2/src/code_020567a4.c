@@ -4,7 +4,7 @@
 extern void func_02055ce4(NNSFndHeapHandle a);
 extern s32 func_0207d0e4(s32 a);
 
-NNSFndHeapHandle func_020568b4(void *a, u32 b, u16 c) {
+NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *a, u32 b, u16 c) {
     u32 d;
     u32 e;
 
@@ -15,14 +15,14 @@ NNSFndHeapHandle func_020568b4(void *a, u32 b, u16 c) {
     if (e > d || d - e < 0x30) {
         return 0;
     }
-    return func_02056a10((void *) e, (void *) d, c);
+    return InitFrameHeap((void *) e, (void *) d, c);
 }
 
-void func_020568a8(NNSFndHeapHandle a) {
+void NNS_FndDestroyFrmHeap(NNSFndHeapHandle a) {
     func_02055ce4(a);
 }
 
-void *func_02056868(NNSFndHeapHandle a, u32 b, s32 c) {
+void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle a, u32 b, s32 c) {
     NNSiFndFrmHeapHead *d;
     d = (NNSiFndFrmHeapHead *) (a + 1);
     if (b == 0) {
@@ -32,7 +32,7 @@ void *func_02056868(NNSFndHeapHandle a, u32 b, s32 c) {
     if (c >= 0) {
         return func_020569ac(d, b, c);
     }
-    return func_02056940(d, b, -c);
+    return AllocFromTail_(d, b, -c);
 }
 
 void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode) {

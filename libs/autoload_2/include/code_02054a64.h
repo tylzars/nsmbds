@@ -113,17 +113,17 @@ typedef struct Unk0205561c {
 void func_02054a64(s32 a, Vec3 *b, Vec3 *c);
 void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, Unk02054c94 *emtr);
 void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr);
-void func_02054f18(ParticleInstance *a, Unk02054f6c *b, s32 c);
-void func_02054f6c(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_ChildAlpha(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_ChildScale(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c);
-void func_0205500c(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_Alpha(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void func_02055298(ParticleInstance *a, Unk02054f6c *b, s32 c);
-void func_0205531c(Unk0205531c *a, ParticleInstance *b);
-void func_020553ac(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d);
-void func_020554c8(Unk020554c8 *a, ParticleInstance *b);
-void func_0205559c(Unk0205531c *a, ParticleInstance *b, Vec3 *c);
-void func_0205561c(Unk0205561c *a, ParticleInstance *b, Vec3 *c);
+void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b);
+void SPLBehavior_ApplyCollisionPlane(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d);
+void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b);
+void SPLBehavior_ApplyMagnet(Unk0205531c *a, ParticleInstance *b, Vec3 *c);
+void SPLBehavior_ApplyRandom(Unk0205561c *a, ParticleInstance *b, Vec3 *c);
 void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c);
 
 #ifdef __cplusplus

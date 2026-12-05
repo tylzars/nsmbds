@@ -68,7 +68,7 @@ void UnkStruct_02126a38::func_ov130_021271d0() {
         v3 = 10;
     }
     for (v4 = 0; v4 < v3; v4++) {
-        v6 = func_0207d4f0((const u8 *) func_v19(v4));
+        v6 = strlen((const u8 *) func_v19(v4));
         v6 = v6 * 8 + 32;
         v7 = (v4 * 2 + 4) * 8 - 4;
         s32 v8 = v7 + 16;

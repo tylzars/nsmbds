@@ -69,9 +69,9 @@ extern u32 data_02085468[];
 extern void (*data_02085578[])(Unk01ff8c50 *, u32);
 extern Unk01ff8c50 *data_0208feac;
 
-void func_01ff8be0(u32 *a, Unk01ff8be0 *b);
-void func_01ff8c50(Unk01ff8c50 *a, Unk01ff8e44 *b);
-void func_01ff8dd8(Unk01ff8c50 *a);
+void updateHintVec_(u32 *a, Unk01ff8be0 *b);
+void G3dDrawInternal_(Unk01ff8c50 *a, Unk01ff8e44 *b);
+void G3dDrawInternal_Loop_(Unk01ff8c50 *a);
 void func_01ff8e44(Unk01ff8e44 *a);
 
 #ifdef __cplusplus

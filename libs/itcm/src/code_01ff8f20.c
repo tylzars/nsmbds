@@ -1,7 +1,7 @@
 #include "code_01ff8f20.h"
 #include "code_02066e98.h"
 
-void func_01ff9010(void);
+void NNS_G3dGeFlushBuffer(void);
 void NNS_G3dGeWaitSendDL(void);
 
 void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount) {
@@ -22,7 +22,7 @@ void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount
             return;
         }
         if (d->mUnk_00 != 0) {
-            func_01ff9010();
+            NNS_G3dGeFlushBuffer();
         } else if (data_02092bb4 != 0) {
             NNS_G3dGeWaitSendDL();
         }

@@ -4893,8 +4893,8 @@ void UnkStruct_021284e8::func_ov010_0211743c() {
     v3.mUnk_08 = (-v5->mUnk_02 << 12) - mUnk_5c.y;
     s32 v6 = v3.func_02045e10() & -0x1000;
     mUnk_b62 = v6 >> 13;
-    s32 v7 = func_01ffc9c0(v3.mUnk_08, v6) << 1;
-    mUnk_974.mUnk_04 = func_01ffc9c0(v3.mUnk_04, v6) << 1;
+    s32 v7 = FX_Div(v3.mUnk_08, v6) << 1;
+    mUnk_974.mUnk_04 = FX_Div(v3.mUnk_04, v6) << 1;
     mUnk_974.mUnk_08 = v7;
 }
 
@@ -4926,8 +4926,8 @@ BOOL UnkStruct_021284e8::func_ov010_0211727c(u16 *b) {
         v4.mUnk_08 = (-v7->mUnk_02 << 12) - mUnk_5c.y;
         s32 v8 = v4.func_02045e10() & -0x1000;
         mUnk_b62 = v8 >> 13;
-        s32 v9 = func_01ffc9c0(v4.mUnk_08, v8) << 1;
-        mUnk_974.mUnk_04 = func_01ffc9c0(v4.mUnk_04, v8) << 1;
+        s32 v9 = FX_Div(v4.mUnk_08, v8) << 1;
+        mUnk_974.mUnk_04 = FX_Div(v4.mUnk_04, v8) << 1;
         mUnk_974.mUnk_08 = v9;
     } else {
         mUnk_5c.x += mUnk_974.mUnk_04;

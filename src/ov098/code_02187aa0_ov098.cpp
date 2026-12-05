@@ -74,8 +74,8 @@ BOOL UnkStruct_0218972c::func_v20() {
             if ((mUnk_7b0 & v11) == 0) {
                 (&mUnk_5cc)[v10].mUnk_00 =
                     v1[v8]->mUnk_5c.y -
-                    (mUnk_5c.y + func_01ffc9c0(func_v20_inline(mUnk_77c[v19].mUnk_04, mUnk_3f4.mUnk_2c.mUnk_08),
-                                               mUnk_3f4.mUnk_2c.mUnk_04));
+                    (mUnk_5c.y + FX_Div(func_v20_inline(mUnk_77c[v19].mUnk_04, mUnk_3f4.mUnk_2c.mUnk_08),
+                                        mUnk_3f4.mUnk_2c.mUnk_04));
             }
             s32 v12 = mUnk_77c[v19].mUnk_04;
             s32 v13 = -0x18000;
@@ -89,11 +89,11 @@ BOOL UnkStruct_0218972c::func_v20() {
                 }
             }
             mUnk_77c[v19].mUnk_08 = (&mUnk_5cc)[v10].func_0201da28(v13, 0x400, 0x1000, 16);
-            s32 v14 = func_01ffc9c0((&mUnk_5cc)[v10].mUnk_00, -0x18000);
+            s32 v14 = FX_Div((&mUnk_5cc)[v10].mUnk_00, -0x18000);
             if (v12 > mUnk_7ac) {
                 v12 = (mUnk_7ac << 1) - v12;
             }
-            s32 v15 = ((s64) func_01ffc9c0(v12, mUnk_7ac) * 0x1200 + 0x800 >> 12);
+            s32 v15 = ((s64) FX_Div(v12, mUnk_7ac) * 0x1200 + 0x800 >> 12);
             if (v15 > 0x1000) {
                 v15 = 0x1000;
             }
@@ -159,7 +159,7 @@ s32 UnkStruct_0218972c::func_v9() {
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_60c.mUnk_60 = data_0208b6e8;
     mUnk_60c.func_v3(&mUnk_ec);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     v1.x = mUnk_5c.x;
     v1.y = mUnk_5c.y;

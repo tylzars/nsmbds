@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-s32 func_02060cb0(NNSSndFader *a);
-void func_02060ce4(NNSSndFader *a, s32 b, s32 c);
+s32 NNSi_SndFaderGet(NNSSndFader *a);
+void NNSi_SndFaderSet(NNSSndFader *a, s32 b, s32 c);
 
 #ifdef __cplusplus
 }

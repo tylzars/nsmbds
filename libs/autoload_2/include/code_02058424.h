@@ -41,8 +41,8 @@ typedef struct Unk02058424 {
     /* d8 */ Unk0205a094B *mUnk_d8;
 } Unk02058424;
 
-void func_02058424(Unk02058424 *a);
-void func_020587b4(Unk02058424 *a);
+void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *a);
+void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *a);
 void func_02058ad4(Unk02058424 *a);
 
 #ifdef __cplusplus

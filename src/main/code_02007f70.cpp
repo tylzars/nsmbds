@@ -219,7 +219,7 @@ u32 func_020085e4(FSFile *a, const u8 *b) {
 s32 func_020085ac(FSFile *a, void *b, s32 c) {
     s32 d;
 
-    d = func_0206a2f0(a, b, c);
+    d = FS_ReadFile(a, b, c);
     if (d != c) {
         func_02008670(data_0203a290);
         func_020045ec();

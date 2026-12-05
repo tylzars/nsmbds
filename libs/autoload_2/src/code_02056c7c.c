@@ -59,7 +59,7 @@ u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     } else {
         func_020045ec();
     }
-    func_02057430(a);
+    NNSi_G2dUnpackNFT(a);
     d = func_02057210(a, 0x46494e46);
     if (d == 0) {
         b->mUnk_00 = 0;
@@ -73,7 +73,7 @@ u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     return c + 1;
 }
 
-void func_02057430(NNSiFndArchiveHeader *a) {
+void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *a) {
     Unk02057210A *b;
     Unk02057430A *c;
     s32 d;
@@ -117,7 +117,7 @@ void func_02057430(NNSiFndArchiveHeader *a) {
     } while (d < a->mDataBlocks);
 }
 
-u16 func_0205735c(Unk02057268D *a, u32 b) {
+u16 GetGlyphIndex(Unk02057268D *a, u32 b) {
     u16 c;
 
     c = 0xffff;
@@ -165,7 +165,7 @@ u16 func_020572c4(Unk02057268 *a, u32 b) {
     c = a->mUnk_00->mUnk_10;
     while (c != 0) {
         if (c->mUnk_00 <= b && b <= c->mUnk_02) {
-            return func_0205735c(c, b);
+            return GetGlyphIndex(c, b);
         }
         c = c->mUnk_08;
     }
@@ -205,11 +205,11 @@ void *func_02057210(NNSiFndArchiveHeader *a, u32 b) {
     return 0;
 }
 
-void func_020571c4(u32 a, u32 b) {
+void NNS_GfdInitFrmPlttVramManager(u32 a, u32 b) {
     data_0208fea0.mUnk_08 = a;
     NNS_GfdResetFrmPlttVramState();
     if (b != 0) {
-        data_02085340 = func_0205708c;
+        data_02085340 = NNS_GfdAllocFrmPlttVram;
         data_02085344 = func_02057084;
     }
 }
@@ -264,7 +264,7 @@ static inline BOOL func_0205708c_inline2(u32 a, u32 b, u32 *d) {
     return 0;
 }
 
-u32 func_0205708c(u32 a, u32 b, u32 c) {
+u32 NNS_GfdAllocFrmPlttVram(u32 a, u32 b, u32 c) {
     BOOL h;
     u32 d = 0;
     if (a == 0) {
@@ -305,7 +305,7 @@ void NNS_GfdResetFrmPlttVramState(void) {
     data_0208fea0.mUnk_04 = data_0208fea0.mUnk_08;
 }
 
-void func_02056fe0(u32 a, u32 b, u32 c, u32 d, u32 e) {
+void NNSi_GfdSetTexNrmSearchArray(u32 a, u32 b, u32 c, u32 d, u32 e) {
     data_02085350[0] = &data_02085364[a];
     data_02085350[1] = &data_02085364[b];
     data_02085350[2] = &data_02085364[c];
@@ -313,21 +313,21 @@ void func_02056fe0(u32 a, u32 b, u32 c, u32 d, u32 e) {
     data_02085350[4] = &data_02085364[e];
 }
 
-void func_02056f40(u32 a, u32 b) {
+void NNS_GfdInitFrmTexVramManager(u32 a, u32 b) {
     if (a <= 2) {
-        func_02056fe0(4, 3, 2, 0, 1);
+        NNSi_GfdSetTexNrmSearchArray(4, 3, 2, 0, 1);
     } else {
-        func_02056fe0(4, 3, 0, 2, 1);
+        NNSi_GfdSetTexNrmSearchArray(4, 3, 0, 2, 1);
     }
     data_0208fe9c = a;
-    func_02056ec4();
+    NNS_GfdResetFrmTexVramState();
     if (b != 0) {
-        data_02085338 = func_02056d3c;
+        data_02085338 = NNS_GfdAllocFrmTexVram;
         data_0208533c = func_02056d34;
     }
 }
 
-void func_02056ec4(void) {
+void NNS_GfdResetFrmTexVramState(void) {
     u32 a;
     s32 b;
 
@@ -413,7 +413,7 @@ static inline BOOL func_02056d3c_inline2(u32 *i, u32 c) {
     return FALSE;
 }
 
-u32 func_02056d3c(u32 a, u32 b) {
+u32 NNS_GfdAllocFrmTexVram(u32 a, u32 b) {
     u32 i;
     u32 c;
 

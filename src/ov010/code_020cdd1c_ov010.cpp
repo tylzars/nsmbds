@@ -62,7 +62,7 @@ s32 UnkStruct_02123cc0::func_v0() {
 }
 
 s32 UnkStruct_02123cc0::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mUnk_dc), func_ov010_020ce46c_inline(&mUnk_ec),
                 func_ov010_020ce46c_inline(&mUnk_cc), 1, &mUnk_9c);
     Vec3 *c = func_ov010_020ce46c_inline(&mUnk_cc);
@@ -77,7 +77,7 @@ s32 UnkStruct_02123cc0::func_v9() {
 }
 
 s32 UnkStruct_02123cc0::func_v6() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     data_02085ab4 = data_ov000_020cae1c[data_02085a7c];
     func_ov010_020cdf78();
     return 1;
@@ -157,7 +157,7 @@ void UnkStruct_02123cc0::func_ov010_020ce018() {
     s32 h;
     s32 q = mUnk_128;
     h = (q * 3) / 4;
-    func_ov010_020cddf4(h, -h, -q, q, func_01ffc9c0(q, 0x80000));
+    func_ov010_020cddf4(h, -h, -q, q, FX_Div(q, 0x80000));
 }
 
 void UnkStruct_02123cc0::func_ov010_020cdfec(s32 a) {

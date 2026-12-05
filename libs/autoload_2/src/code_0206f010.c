@@ -33,7 +33,7 @@ void CARDi_CheckPulledOutCore(u32 id) {
     OS_RestoreInterrupts(c);
 }
 
-void func_0206f2a8(u32 a, u32 b) {
+void CARDi_SendtoPxi(u32 a, u32 b) {
     if (PXI_SendWordByFifo(14, a, 0) == 0) {
         return;
     }

@@ -4,7 +4,7 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 
-extern void func_020535f8(s32 a, s32 b, s32 c, s32 d);
+extern void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d);
 extern const s16 data_02080304[];
 
 static inline void func_02052a8c_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -17,7 +17,7 @@ static inline void func_02052a8c_inline2(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-void func_02052f04(Unk02052a8c *a, ParticleInstance *b) {
+void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
     Vec3 f;
     MtxFx43 e;
     s32 k;
@@ -104,10 +104,11 @@ void func_02052f04(Unk02052a8c *a, ParticleInstance *b) {
         G3_MultMtx43(&e);
     }
     reg_G3_COLOR = (u16) ((((m & 31) * (n & 31)) >> 5) | ((((m & 0x3e0) * (n & 0x3e0)) >> 15) << 5) | ((((m & 0x7c00) * (n & 0x7c00)) >> 25) << 10));
-    func_020535f8(a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e, a->mUnk_40->mUnk_20[0]->mUnk_54, a->mUnk_40->mUnk_20[0]->mUnk_56);
+    SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e, a->mUnk_40->mUnk_20[0]->mUnk_54,
+                        a->mUnk_40->mUnk_20[0]->mUnk_56);
 }
 
-void func_02052a8c(Unk02052a8c *a, ParticleInstance *b) {
+void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b) {
     Vec3 f;
     MtxFx43 e;
     s32 t;
@@ -196,5 +197,5 @@ void func_02052a8c(Unk02052a8c *a, ParticleInstance *b) {
     m = b->mColor;
     n = a->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) ((((m & 31) * (n & 31)) >> 5) | ((((m & 0x3e0) * (n & 0x3e0)) >> 15) << 5) | ((((m & 0x7c00) * (n & 0x7c00)) >> 25) << 10));
-    func_020535f8(a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
+    SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
 }

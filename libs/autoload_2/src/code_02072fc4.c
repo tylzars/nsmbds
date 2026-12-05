@@ -8,7 +8,7 @@ extern s32 func_02072230(Unk02072230 *a, void *b, s32 c);
 extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
 extern s32 func_02075b50(s32 a, s32 b, s32 c);
 extern s32 func_0207507c(u32 a, u16 b);
-extern s32 func_02074ecc(void);
+extern s32 MBi_CommParentSendDLFileInfo(void);
 extern s32 func_02074b6c(void);
 
 extern Unk02072498E data_02097710;
@@ -27,7 +27,7 @@ u32 data_02085738 = -1;
 s32 data_02085734 = -1;
 u32 data_02085744 = -1;
 
-s32 func_020749e0(void) {
+s32 MBi_CommParentSendData(void) {
     u16 f[5];
     u16 i;
     Unk0207495c *p;
@@ -63,7 +63,7 @@ s32 func_020749e0(void) {
     } else if (f[2] != 0) {
         r = func_0207507c(2, f[2]);
     } else if (f[1] != 0) {
-        r = func_02074ecc();
+        r = MBi_CommParentSendDLFileInfo();
     } else {
         r = func_02074b6c();
     }

@@ -410,7 +410,7 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     }
 }
 
-void func_01ff915c(UnkStruct_01ff9010 *a, void *b) {
+void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *a, void *b) {
     u32 h;
     u8 *d;
     u8 *e;
@@ -435,12 +435,12 @@ void NNS_G3dGeWaitSendDL(void) {
     }
 }
 
-void func_01ff9084(u32 *a, u32 b) {
+void NNS_G3dGeSendDL(u32 *a, u32 b) {
     if (b < 0x100 || data_02085714 == -1) {
         NNS_G3dGeBufferOP_N(a[0], a + 1, (b >> 2) - 1);
         return;
     }
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     data_02092bb4 = 1;
     if (data_02092bb8 != 0) {
         MI_SendGXCommandAsyncFast(data_02085714, a, b, (void (*)(u32)) func_01ff8714, (u32) &data_02092bb4);
@@ -449,7 +449,7 @@ void func_01ff9084(u32 *a, u32 b) {
     }
 }
 
-void func_01ff9010(void) {
+void NNS_G3dGeFlushBuffer(void) {
     if (data_02092bb4 != 0) {
         NNS_G3dGeWaitSendDL();
     }

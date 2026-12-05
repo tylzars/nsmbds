@@ -33,7 +33,7 @@ u16 WM_GetNextTgid(void) {
 
     if (data_02085730 == 0x10000) {
         RTC_Init();
-        if (func_0206dd08(b) == 0) {
+        if (RTC_GetTime(b) == 0) {
             data_02085730 = (u16) (b[2] + (b[1] << 8));
         }
     }
@@ -99,7 +99,7 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
         OS_SendMessage(&data_02096b50, p, 1);
     }
 
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 wmSysBuf, u32 dmaNo))func_0206f558);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 wmSysBuf, u32 dmaNo)) WmReceiveFifo);
     return 0;
 }
 

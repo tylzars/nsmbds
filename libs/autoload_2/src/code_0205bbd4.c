@@ -41,7 +41,7 @@ void func_0205bd90(Unk0205bd90 *a, Unk0205bd90B *b, Unk0205bd90C *c) {
     i = 0;
     while (i < b->mUnk_0d) {
         u8 *q = (u8 *) b + 12 + b->mUnk_12;
-        r = func_0205a390((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
+        r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             a->mUnk_1a[r] = i | 0x100;
         }
@@ -49,13 +49,13 @@ void func_0205bd90(Unk0205bd90 *a, Unk0205bd90B *b, Unk0205bd90C *c) {
     }
 }
 
-void func_0205bca8(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
+void SetTexParamaters_(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
     Unk0205bca8R *p;
     u32 w;
     u32 h;
     u32 r;
 
-    p = (Unk0205bca8R *) func_0205a4e4((Unk0205a390 *) &a->mDict, (Unk0205a390K *) b);
+    p = (Unk0205bca8R *) NNS_G3dGetResDataByName((Unk0205a390 *) &a->mDict, (Unk0205a390K *) b);
     if ((p->mUnk_00 & 0x1c000000) != 0x14000000) {
         r = a->mTexInfo.mVramKey & 0xffff;
     } else {
@@ -67,16 +67,17 @@ void func_0205bca8(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
     c->mOrigHeight = (p->mUnk_04 & 0x3ff800) >> 11;
     w = p->mUnk_04 & 0x7ff;
     h = (p->mUnk_04 >> 11) & 0x7ff;
-    c->mMagW = (w == c->mOrigWidth) ? 0x1000 : func_01ffc9c0(w << 12, c->mOrigWidth << 12);
-    c->mMagH = (h == c->mOrigHeight) ? 0x1000 : func_01ffc9c0(h << 12, c->mOrigHeight << 12);
+    c->mMagW = (w == c->mOrigWidth) ? 0x1000 : FX_Div(w << 12, c->mOrigWidth << 12);
+    c->mMagH = (h == c->mOrigHeight) ? 0x1000 : FX_Div(h << 12, c->mOrigHeight << 12);
 }
 
-void func_0205bc54(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
+void SetPlttParamaters_(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
     Unk0205bc54R *p;
     u16 x;
     u16 y;
 
-    p = (Unk0205bc54R *) func_0205a4e4((Unk0205a390 *) ((u8 *) a + a->mPlttInfo.mOfsDict), (Unk0205a390K *) b);
+    p = (Unk0205bc54R *) NNS_G3dGetResDataByName((Unk0205a390 *) ((u8 *) a + a->mPlttInfo.mOfsDict),
+                                                 (Unk0205a390K *) b);
     x = a->mPlttInfo.mVramKey;
     y = p->mUnk_00;
     if (!(p->mUnk_02 & 1)) {
@@ -86,7 +87,7 @@ void func_0205bc54(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c) {
     c->mPrmTexPltt = y + x;
 }
 
-void func_0205bbd4(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     NNSG3dResTexPatAnm *p;
     Unk0205bbd4R *r;
     const u32 *n;
@@ -94,10 +95,10 @@ void func_0205bbd4(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     p = b->mResAnm;
     r = (Unk0205bbd4R *) NNSi_G3dGetTexPatAnmFV(p, (u16) c, (u16) (b->mFrame >> 12));
     n = NNSi_G3dGetTexPatAnmTexNameByIdx(p, r->mUnk_02);
-    func_0205bca8(b->mResTex, n, a);
+    SetTexParamaters_(b->mResTex, n, a);
     if (r->mUnk_03 == 0xff) {
         return;
     }
     n = NNSi_G3dGetTexPatAnmPlttNameByIdx(p, r->mUnk_03);
-    func_0205bc54(b->mResTex, n, a);
+    SetPlttParamaters_(b->mResTex, n, a);
 }

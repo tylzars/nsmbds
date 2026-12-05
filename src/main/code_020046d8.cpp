@@ -135,7 +135,7 @@ void func_02004f3c(void) {
     data_0208fb98 = (Unk0201f3a4B **) data_0203997c;
     func_0202187c();
     func_020133a4();
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     GX_SetBankForTex(3);
     reg_G3_LIGHT_VECTOR = 0x296a5800;
     reg_G3_LIGHT_COLOR = 0x7fff;
@@ -162,7 +162,7 @@ void func_02004ea8(void) {
             func_02014a44();
         }
         data_0208b668++;
-        func_01ff9010();
+        NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = (data_02085a78 << 1) | data_02085a74;
         func_0201031c();
         func_020058c0();
@@ -228,7 +228,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         d = func_02044b3c(data_0208b720, f, -4);
         data_020858a8 = d;
     }
-    func_020651e4(&data_020858ac, (void (*)(u32)) a, b, (u8 *) d + f, f, c);
+    OS_CreateThread(&data_020858ac, (void (*)(u32)) a, b, (u8 *) d + f, f, c);
     func_02064f50(&data_020858ac, 0x400);
     func_020456c0(&data_020858ac, data_0208b72c);
     OS_WakeupThreadDirect(&data_020858ac);
@@ -262,8 +262,8 @@ void func_02004be0(void) {
     func_02060ffc();
     func_02060fe8();
     func_02060fd4();
-    func_02061034();
-    func_02061010();
+    GX_DisableBankForBGExtPltt();
+    GX_DisableBankForOBJExtPltt();
     func_02060f98();
     func_02060f84();
     func_02060f5c();

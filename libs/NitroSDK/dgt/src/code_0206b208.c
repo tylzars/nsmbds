@@ -44,7 +44,7 @@ void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPt
     if (keyLen > 0x40) {
         DGT_Hash2Reset(&ctx);
         DGT_Hash2SetSource(&ctx, keyPtr, keyLen);
-        func_0206b410(&ctx, tempDigestPtr);
+        DGT_Hash2GetDigest(&ctx, tempDigestPtr);
         keyPtr = tempDigestPtr;
         keyLen = 0x14;
     }
@@ -59,9 +59,9 @@ void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPt
     DGT_Hash2Reset(&ctx);
     DGT_Hash2SetSource(&ctx, innerKeyBlock, 0x40);
     DGT_Hash2SetSource(&ctx, binPtr, binLen);
-    func_0206b410(&ctx, tempDigestPtr);
+    DGT_Hash2GetDigest(&ctx, tempDigestPtr);
     DGT_Hash2Reset(&ctx);
     DGT_Hash2SetSource(&ctx, outerKeyBlock, 0x40);
     DGT_Hash2SetSource(&ctx, tempDigestPtr, 0x14);
-    func_0206b410(&ctx, digest);
+    DGT_Hash2GetDigest(&ctx, digest);
 }

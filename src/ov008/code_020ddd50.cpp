@@ -44,10 +44,10 @@ s32 UnkStruct_020e9b98::func_v0() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     func_02061274();
     func_02061260();
-    func_0206123c();
-    func_02061218();
-    func_02061204();
-    func_020611f0();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
+    GX_ResetBankForTex();
+    GX_ResetBankForTexPltt();
     func_020611dc();
     func_020611c8();
     func_020611b4();
@@ -70,8 +70,8 @@ s32 UnkStruct_020e9b98::func_v0() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60;
-    func_02056f40(3, 1);
-    func_020571c4(0x10000, 1);
+    NNS_GfdInitFrmTexVramManager(3, 1);
+    NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     GX_SetGraphicsMode(1, 0, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;

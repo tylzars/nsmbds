@@ -55,7 +55,7 @@ typedef struct CARDiCommon {
 } CARDiCommon;
 
 s32 CARDi_WaitAsync(void);
-void func_0206e038(u32 a);
+void CARD_Enable(u32 a);
 
 #ifdef __cplusplus
 }

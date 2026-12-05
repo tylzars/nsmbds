@@ -2,7 +2,7 @@
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
 
-void func_01ff8acc(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flag_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 d;
     s32 g;
     s32 k;
@@ -32,7 +32,7 @@ void func_01ff8acc(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = (d * FX_GetDivResult()) >> 12;
 }
 
-void func_01ff89e4(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagT_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
     s32 d;
     s32 e;
@@ -63,7 +63,7 @@ void func_01ff89e4(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = d * FX_GetDivResult() >> 12;
 }
 
-void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagTS_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
     s32 d;
     s32 e;
@@ -101,7 +101,7 @@ void func_01ff88bc(Unk01ff8720 *a) {
     a->mUnk_34 = 0;
 }
 
-void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagS_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
     s32 d;
     c = b->mUnk_2c << 12;
@@ -116,7 +116,7 @@ void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
 }
 
-void func_01ff8768(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagR_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
     s32 d;
 

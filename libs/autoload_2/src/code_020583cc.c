@@ -3,12 +3,13 @@
 #include "code_0205becc.h"
 #include "code_01ff9cd8.h"
 
-void *data_0208545c[3] = {(void *) NNSi_G3dGetJointScaleBasic, (void *) func_01ff9ed8, (void *) func_0205c148};
-void *data_02085450[3] = {(void *) func_0205bf08, (void *) func_01ffa028, (void *) func_0205c370};
-void *data_02085468[4] = {(void *) func_01ffa0fc, (void *) func_0205bf84, (void *) func_0205c4a0,
+void *data_0208545c[3] = {(void *) NNSi_G3dGetJointScaleBasic, (void *) NNSi_G3dGetJointScaleMaya,
+                          (void *) func_0205c148};
+void *data_02085450[3] = {(void *) func_0205bf08, (void *) NNSi_G3dSendJointSRTMaya, (void *) func_0205c370};
+void *data_02085468[4] = {(void *) func_01ffa0fc, (void *) func_0205bf84, (void *) NNSi_G3dSendTexSRTMaya,
                           (void *) func_0205cb10};
 
-BOOL func_020583cc(void *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmBlendMat(void *a, NNSG3dAnmObj *b, u32 c) {
     BOOL d;
     u16 e;
 

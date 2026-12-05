@@ -3,9 +3,9 @@
     .arm
 
 // Waits while the word at data_0209623c is 1.
-    .global func_0206d6dc
-    .type func_0206d6dc, @function
-func_0206d6dc:
+    .global RtcWaitBusy
+    .type RtcWaitBusy, @function
+RtcWaitBusy:
     // ip = its address
     ldr ip, func_0206d6dc_word
 func_0206d6dc_loop:
@@ -18,4 +18,4 @@ func_0206d6dc_loop:
 func_0206d6dc_word:
     // the word watched
     .word data_0209623c
-    .size func_0206d6dc, . - func_0206d6dc
+    .size RtcWaitBusy, . - RtcWaitBusy

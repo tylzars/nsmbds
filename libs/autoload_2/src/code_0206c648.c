@@ -10,11 +10,11 @@ extern void PXI_Init(void);
 #include "autoload_3/data_020961b0.h"
 #include "autoload_3/data_020961d0.h"
 
-void func_0206cad4(PMSleepCallbackInfo *a) {
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a) {
     PMi_PrependList(&data_020961dc, a);
 }
 
-void func_0206cabc(PMSleepCallbackInfo *a) {
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a) {
     PMi_AppendList(&data_020961e4, a);
 }
 
@@ -105,7 +105,7 @@ u32 MIC_StartAutoSampling(MICAutoParam *param) {
     b = MIC_StartAutoSamplingAsync(param, func_0206c4d8, 0);
     data_020961b4.mUnk_0c = b;
     if (b == 0) {
-        func_0206c4c0();
+        MicWaitBusy();
     }
     return data_020961b4.mUnk_0c;
 }
@@ -134,7 +134,7 @@ u32 MIC_StopAutoSampling(void) {
     a = MIC_StopAutoSamplingAsync(func_0206c4d8, 0);
     data_020961b4.mUnk_0c = a;
     if (a == 0) {
-        func_0206c4c0();
+        MicWaitBusy();
     }
     return data_020961b4.mUnk_0c;
 }

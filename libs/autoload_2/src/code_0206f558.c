@@ -40,7 +40,7 @@ done:
     return c;
 }
 
-void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
+void WmReceiveFifo(u32 a, Unk0206f558M *b, s32 c) {
     u32 l;
     Unk0206f480 *p = data_02096b4c;
     u32 i;

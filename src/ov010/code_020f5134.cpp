@@ -3,7 +3,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_021270c8::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x += mUnk_66c;

@@ -40,7 +40,7 @@ s32 UnkStruct_020d5238::func_v9() {
     }
     if (mUnk_121 == 2 && (mUnk_120 & 1) != 0) {
         MtxFx43 v1;
-        func_01ff9010();
+        NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
         reg_G3_TEXPLTT_BASE = 0;
         func_02044814(&data_0208b6e8, 0x80000, -0x60000, mUnk_5c.z - 0x2000);

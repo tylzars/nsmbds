@@ -509,7 +509,7 @@ BOOL UnkStruct_02148004::func_ov049_02147da4(Unk02148004Fn a, s32 b) {
 }
 
 void UnkStruct_02148004::func_ov049_02147e78() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov049_021470bc(&mUnk_5c);
 }

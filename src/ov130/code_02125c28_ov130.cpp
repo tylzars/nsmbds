@@ -91,10 +91,10 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
             s32 v21 = v7 >> 1;
             s32 v22 = v8 >> 1;
             if (g != 0x1000) {
-                v38 = func_01ffc9c0(v38, g);
+                v38 = FX_Div(v38, g);
             }
             if (h != 0x1000) {
-                v39 = func_01ffc9c0(v39, h);
+                v39 = FX_Div(v39, h);
             }
             if (i != 0) {
                 s32 v23 = data_02080304[v15];

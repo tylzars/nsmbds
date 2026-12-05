@@ -108,10 +108,10 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b);
 void func_01ff9710(UnkStruct_01ff9010 *a);
 void func_01ff963c(UnkStruct_01ff9010 *a);
 void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d);
-void func_01ff915c(UnkStruct_01ff9010 *a, void *b);
+void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *a, void *b);
 void NNS_G3dGeWaitSendDL(void);
-void func_01ff9084(u32 *a, u32 b);
-void func_01ff9010(void);
+void NNS_G3dGeSendDL(u32 *a, u32 b);
+void NNS_G3dGeFlushBuffer(void);
 
 #ifdef __cplusplus
 }

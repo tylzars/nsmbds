@@ -74,7 +74,7 @@ s32 func_020558e8(Unk02055930 a, s32 b) {
     return a.mUnk_00;
 }
 
-void func_02055884(Vec3 *a) {
+void SPLRandom_VecFx32(Vec3 *a) {
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
     a->x = data_0208fe88 >> 8;
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
@@ -84,7 +84,7 @@ void func_02055884(Vec3 *a) {
     VEC_Normalize(a, a);
 }
 
-void func_0205582c(Vec3 *a) {
+void SPLRandom_VecFx32_XY(Vec3 *a) {
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
     a->x = data_0208fe88 >> 8;
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;

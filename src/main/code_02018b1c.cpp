@@ -15,7 +15,7 @@ void func_02019b78(void) {
 }
 
 void func_02019b6c(void) {
-    func_02059dc0();
+    NNS_G3dInit();
 }
 
 NNSG3dResMdl *func_02019b7c(NNSG3dResFileHeader *a, u32 b, NNSG3dResTex **c) {
@@ -137,7 +137,7 @@ NNSG3dResMat *UnkStruct_02019948::func_020197fc() {
 }
 
 s32 UnkStruct_02019948::func_020197e0(u8 *a) {
-    return func_0205a390((struct Unk0205a390 *) &func_020197fc()->mDict, (struct Unk0205a390K *) a);
+    return NNS_G3dGetResDictIdxByName((struct Unk0205a390 *) &func_020197fc()->mDict, (struct Unk0205a390K *) a);
 }
 
 NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
@@ -145,7 +145,7 @@ NNSG3dResDict *UnkStruct_02019948::func_020197d4() {
 }
 
 s32 UnkStruct_02019948::func_020197bc(u8 *a) {
-    return func_0205a390((struct Unk0205a390 *) func_020197d4(), (struct Unk0205a390K *) a);
+    return NNS_G3dGetResDictIdxByName((struct Unk0205a390 *) func_020197d4(), (struct Unk0205a390K *) a);
 }
 
 BOOL func_02019740(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
@@ -157,7 +157,7 @@ BOOL func_02019740(NNSG3dResDict *a, s32 b, MtxFx43 *c) {
     }
     w = v;
     NNS_G3dGeBufferOP_N(0x14, &w, 1);
-    func_02059df0(c, 0);
+    NNS_G3dGetCurrentMtx(c, 0);
     MTX_Concat43(c, NNS_G3dGlbGetInvV(), c);
     return 1;
 }
@@ -223,7 +223,7 @@ BOOL UnkStruct_020194e0::func_02019530(NNSG3dResFileHeader *a, void *b, u32 c, s
     mUnk_a4 = d;
     func_02057e20(mUnk_a0, r, mUnk_58, 0);
     mUnk_90.func_0201fe9c(r->mUnk_04, 0, 0x1000, 0);
-    func_02057c7c(&mUnk_04, mUnk_a0);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_a0);
     return 1;
 }
 
@@ -249,12 +249,12 @@ void UnkStruct_020194e0::func_02019440(s32 a, s32 b, s32 c, u16 d) {
         mUnk_90.mUnk_08 = c;
         return;
     }
-    func_02057ba8(&mUnk_04, mUnk_a0);
+    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, mUnk_a0);
     mUnk_a4 = a;
     r = (Unk02018e74A *) func_0205a70c(mUnk_9c, a);
     func_02057e20(mUnk_a0, r, mUnk_58, 0);
     mUnk_90.func_0201fe9c(r->mUnk_04, b, c, d);
-    func_02057c7c(&mUnk_04, mUnk_a0);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_a0);
 }
 
 UnkStruct_02018fb8::UnkStruct_02018fb8() {
@@ -305,7 +305,7 @@ BOOL UnkStruct_02018fb8::func_020192a8(NNSG3dResFileHeader *a, void *b, u32 c, s
 }
 
 void UnkStruct_02018fb8::func_02019288(Unk02018fb8B *a) {
-    func_02057c7c(&mUnk_04, a->mUnk_00);
+    NNS_G3dRenderObjAddAnmObj(&mUnk_04, a->mUnk_00);
     a->mUnk_04 = 1;
 }
 
@@ -313,7 +313,7 @@ void UnkStruct_02018fb8::func_0201925c(Unk02018fb8B *a) {
     if (a->mUnk_04 == 0) {
         return;
     }
-    func_02057ba8(&mUnk_04, a->mUnk_00);
+    NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, a->mUnk_00);
     a->mUnk_04 = 0;
 }
 
@@ -383,7 +383,7 @@ void UnkStruct_02018fb8::func_02018fb8(s32 a, s32 b, s32 c, s32 d, u16 e) {
         func_0201925c(&mUnk_a0[mUnk_c1]);
         return;
     }
-    mUnk_bc = func_01ffc9c0(0x1000, (b + 1) << 12);
+    mUnk_bc = FX_Div(0x1000, (b + 1) << 12);
     mUnk_a0[mUnk_c0].mUnk_00->mRatio = mUnk_b8;
     mUnk_a0[mUnk_c1].mUnk_00->mRatio = 0x1000 - mUnk_b8;
 }
@@ -420,7 +420,7 @@ BOOL UnkStruct_02018c3c::func_02018e74(NNSG3dRenderObj *a, void *b, s32 c, NNSG3
     mUnk_18 = c;
     func_02057e20((NNSG3dAnmObj *) mUnk_14, p, mUnk_08, mUnk_0c);
     mUnk_1c = p->mUnk_04;
-    func_02057c7c(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
+    NNS_G3dRenderObjAddAnmObj(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
     return 1;
 }
 
@@ -448,11 +448,11 @@ BOOL UnkStruct_02018c3c::func_02018dd8(s32 a) {
 }
 
 void UnkStruct_02018c3c::func_02018dc0() {
-    func_02057c7c(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
+    NNS_G3dRenderObjAddAnmObj(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
 }
 
 void UnkStruct_02018c3c::func_02018da8() {
-    func_02057ba8(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
+    NNS_G3dRenderObjRemoveAnmObj(mUnk_04, (NNSG3dAnmObj *) mUnk_14);
 }
 
 UnkStruct_02018c3c::UnkStruct_02018c3c() {

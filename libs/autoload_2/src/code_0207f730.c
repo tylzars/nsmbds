@@ -17,7 +17,7 @@ typedef struct Unk0207fc54 {
 extern Unk0207fc54 *data_020986cc;
 extern void (*data_02039170[])(void);
 
-void func_0207fca4(void) {
+void __call_static_initializers(void) {
     void (**p)(void);
 
     for (p = data_02039170; p != 0 && *p != 0; p++) {
@@ -25,7 +25,7 @@ void func_0207fca4(void) {
     }
 }
 
-void func_0207fc54(void) {
+void RunListNodeCallbacks(void) {
     Unk0207fc54 *p;
 
     while ((p = data_020986cc) != 0) {

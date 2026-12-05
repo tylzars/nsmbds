@@ -160,9 +160,9 @@ typedef struct Unk0207c89c {
 } Unk0207c89c;
 
 void MBi_TaskThread(Unk0207a674 *argument);
-s32 func_0207a78c(u32 a, void *b);
+s32 MB_FakeGetParentBssDesc(u32 a, void *b);
 s32 func_0207a7f8(u32 a, void *b);
-void func_0207a860(void);
+void MBFi_CommChildSendData(void);
 void func_0207aa2c(Unk0207aa2c *a);
 void func_0207abfc(s32 a, Unk0207abfc *b);
 s32 func_0207af04(u32 a);

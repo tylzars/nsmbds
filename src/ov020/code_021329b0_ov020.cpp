@@ -88,7 +88,7 @@ BOOL UnkStruct_02133428::func_v20() {
 
 s32 UnkStruct_02133428::func_v9() {
     static UnkStruct_02039208 v1(0, 0, 0);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     UnkStruct_02039208 v2(mUnk_5c);
     func_ov000_020a04c0(&v2, 0, 1);
     v2.x = v2.x & -0x1000;

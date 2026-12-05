@@ -1,13 +1,13 @@
 #include "code_02060cb0.h"
 
-void func_02060ce4(NNSSndFader *a, s32 b, s32 c) {
-    a->mOrigin = func_02060cb0(a);
+void NNSi_SndFaderSet(NNSSndFader *a, s32 b, s32 c) {
+    a->mOrigin = NNSi_SndFaderGet(a);
     a->mTarget = b;
     a->mFrame = c;
     a->mCounter = 0;
 }
 
-s32 func_02060cb0(NNSSndFader *a) {
+s32 NNSi_SndFaderGet(NNSSndFader *a) {
     s32 s;
 
     if (a->mCounter >= a->mFrame) {

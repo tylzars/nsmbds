@@ -60,7 +60,7 @@ void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     i = 0;
     while (i < b->mUnk_09) {
         u8 *q = (u8 *) b + 8 + b->mUnk_0e;
-        r = func_0205a390((Unk0205a390 *)(p + 4), (Unk0205a390K *)(q + *(u16 *) (q + 2) + i * 16));
+        r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             a->mUnk_1a[r] = i | 0x100;
         }
@@ -68,14 +68,14 @@ void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     }
 }
 
-void func_0205b7d8(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+void NNSi_G3dAnmCalcNsBta(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     GetTexSRTAnm_(b->mResAnm, (u16) c, b->mFrame >> 12, a);
     a->mPrmTexImage &= ~0xc0000000;
     a->mPrmTexImage |= 0x40000000;
     a->mFlag |= 8;
 }
 
-u16 func_0205b64c(const void *a, u32 b, u32 c) {
+u16 GetMatColAnmValue_(const void *a, u32 b, u32 c) {
     const u8 *p;
     u32 n;
     u32 s;

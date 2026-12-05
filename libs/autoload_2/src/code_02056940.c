@@ -7,10 +7,10 @@
 #include "code_02069af8.h"
 #include "code_0207d1b8.h"
 
-extern void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
+extern void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
 extern void FS_ReleaseArchiveName(FSArchive *archive);
 
-u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
+u32 ArchiveLoadFromMemory(Unk02056940 *a, const u8 *b, void *c) {
     Unk02056aecA *d;
     Unk02056aecA *e;
     u8 *f;
@@ -48,7 +48,7 @@ u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     i = f + 8;
     f = i;
     a->mUnk_64 = f;
-    if (!FS_RegisterArchiveName(&a->mUnk_00, b, func_0207d4f0(b))) {
+    if (!FS_RegisterArchiveName(&a->mUnk_00, b, strlen(b))) {
         return 0;
     }
     if (FS_LoadArchive(&a->mUnk_00, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0, 0)) {
@@ -91,11 +91,11 @@ u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c) {
     return e;
 }
 
-NNSFndHeapHandle func_02056a10(NNSFndHeapHandle a, void *b, u16 c) {
+NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle a, void *b, u16 c) {
     NNSiFndFrmHeapHead *d;
 
     d = FRAME_HEAP_HEAD(a);
-    func_02055cfc(a, 0x46524d48, d + 1, b, c);
+    NNSi_FndInitHeapHead(a, 0x46524d48, d + 1, b, c);
     d->mHeadAllocator = a->mHeapStart;
     d->mTailAllocator = a->mHeapEnd;
     d->mState = 0;
@@ -125,22 +125,19 @@ static inline void func_02056940_inline(s32 a, void *b, u32 c) {
     MIi_CpuClear32(a, (u32 *)b, c);
 }
 
-void *func_02056940(NNSiFndFrmHeapHead *a, u32 b, u32 c)
-{
-  u8 *d;
-  u8 *e;
-  u32 f;
-  e = a->mTailAllocator;
-  d = (u8 *) ((u32) e - b & ~(c - 1));
-  if (d < a->mHeadAllocator)
-  {
-    return 0;
-  }
-  f = e - d;
-  if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1)
-  {
-    func_02056940_inline(0, d, (s32) f);
-  }
-  a->mTailAllocator = d;
-  return d;
+void *AllocFromTail_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
+    u8 *d;
+    u8 *e;
+    u32 f;
+    e = a->mTailAllocator;
+    d = (u8 *) ((u32) e - b & ~(c - 1));
+    if (d < a->mHeadAllocator) {
+        return 0;
+    }
+    f = e - d;
+    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
+        func_02056940_inline(0, d, (s32) f);
+    }
+    a->mTailAllocator = d;
+    return d;
 }

@@ -103,7 +103,7 @@ BOOL UnkStruct_021734f4::func_v21() {
 }
 
 s32 UnkStruct_021734f4::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x & -0x1000;

@@ -29,7 +29,7 @@ void func_ov000_020a3b24(u32 a) {
     const Unk020c2544 *b = &data_ov000_020c2544[a];
     UnkStruct_02039208 v1(b->mUnk_00, b->mUnk_02, b->mUnk_04);
     v1.func_02045908();
-    func_020580c4(0, v1.x, v1.y, v1.z);
+    NNS_G3dGlbLightVector(0, v1.x, v1.y, v1.z);
     NNS_G3dGlbLightColor(0, b->mUnk_06);
     func_ov000_020a3c40(0, &UnkStruct_02039208(v1.x, v1.y, v1.z));
     data_ov000_020caa40[0] = b->mUnk_06;

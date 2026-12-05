@@ -334,7 +334,7 @@ s32 UnkStruct_0218258c::func_v9() {
     }
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     mUnk_3f4.func_v3(&mUnk_ec);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     {
         UnkStruct_02039208 v2 = mUnk_5c;

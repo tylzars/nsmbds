@@ -375,7 +375,7 @@ s32 UnkStruct_021822f4::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     {
         UnkStruct_02039208 v3(v1.x & -0x1000, v1.y & -0x1000, v1.z);

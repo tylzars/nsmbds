@@ -10,8 +10,7 @@ typedef struct Unk0204ff64E {
     s32 mUnk_04;
 } Unk0204ff64E;
 
-
-void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
+void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
     Unk0204ff64E d[4];
     Unk0204ff64E e[4];
     Vec3 v;
@@ -40,7 +39,7 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
     }
     if (r->mUnk_40 == 0 || b->mUnk_4c < r->mUnk_40) {
         if (b->mUnk_4c % b->mUnk_84 == 0 && b->mUnk_24_0 == 0 && b->mUnk_24_1 == 0 && b->mUnk_24_4 != 0) {
-            func_020539c4((Unk020539c4 *)b, &a->mUnk_1c, a->mUnk_44);
+            SPLEmitter_EmitParticles((Unk020539c4 *) b, &a->mUnk_1c, a->mUnk_44);
         }
     }
     if (h.mUnk_b8 != 0) {
@@ -53,7 +52,7 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
         d[n++].mUnk_04 = f->mUnk_08->mUnk_08_1;
     }
     if (h.mUnk_b10 != 0) {
-        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_0205500c;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_Alpha;
         d[n++].mUnk_04 = f->mUnk_0c->mUnk_02_8;
     }
     if (h.mUnk_b11 != 0 && f->mUnk_10->mUnk_08_16 == 0) {
@@ -88,7 +87,7 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
         if (h.mUnk_b16 != 0) {
             w = (p->mAge << 12) - (MUL_FIXED12_ROUNDED(p->mLife << 12, g->mUnk_0d << 12) >> 8);
             if (w >= 0 && (w >> 12) % g->mUnk_0e == 0) {
-                func_020536b0(p, (Unk020536b0Owner *)b, &a->mUnk_1c);
+                SPLEmitter_EmitChildren(p, (Unk020536b0Owner *) b, &a->mUnk_1c);
             }
         }
         if (b->mUnk_20->mUnk_00->mUnk_00.mUnk_b30 != 0) {
@@ -108,12 +107,12 @@ void func_0204ff64(Unk0204ff64M *a, Unk0204ff64N *b) {
     if (h.mUnk_b16 != 0) {
         n = 0;
         if (g->mUnk_00_1 != 0) {
-            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054f6c;
+            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_ChildScale;
             e[n].mUnk_04 = n;
             n++;
         }
         if (g->mUnk_00_2 != 0) {
-            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054f18;
+            e[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_ChildAlpha;
             e[n].mUnk_04 = 0;
             n++;
         }

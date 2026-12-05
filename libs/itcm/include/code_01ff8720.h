@@ -30,13 +30,13 @@ typedef struct Unk01ff8768 {
 } Unk01ff8768;
 
 void texmtxCalc_flagRS_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult);
-void func_01ff8768(Unk01ff8720 *a, Unk01ff8768 *b);
-void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagR_(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagS_(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff88bc(Unk01ff8720 *a);
 void texmtxCalc_flagTR_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult);
-void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b);
-void func_01ff89e4(Unk01ff8720 *a, Unk01ff8768 *b);
-void func_01ff8acc(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagTS_(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagT_(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flag_(Unk01ff8720 *a, Unk01ff8768 *b);
 
 #ifdef __cplusplus
 }

@@ -425,7 +425,7 @@ s32 UnkStruct_0211baac::func_v0() {
     G3X_SetFog(0, 0, 2, 0x1000);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 v4 = func_01ffc9c0(0xc0000, data_02080304[0x100]);
+    s32 v4 = FX_Div(0xc0000, data_02080304[0x100]);
     s32 v5 = 0;
     s32 v6 = 0;
     s32 v7 = 0;

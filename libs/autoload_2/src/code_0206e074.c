@@ -62,7 +62,7 @@ static inline void func_0206ee38_inline(void) {
         e(f);
     }
 }
-void func_0206ee38(void) {
+void CARDi_OnReadCard(void) {
 
     MI_StopDma(data_020962e0.mDma);
     data_020962e0.mSrc += 0x200;
@@ -127,7 +127,7 @@ u32 CARDi_TryReadCardDma(CARDRomStat *romStat) {
         }
         DC_InvalidateRange((void *) f, g);
         DC_WaitWriteBufferEmpty();
-        OS_SetIrqFunction(0x80000, (void (*)(u32))func_0206ee38);
+        OS_SetIrqFunction(0x80000, (void (*)(u32)) CARDi_OnReadCard);
         OS_ResetRequestIrqMask(0x80000);
         OS_EnableIrqMask(0x80000);
         OS_RestoreInterrupts(l);
@@ -195,7 +195,7 @@ u32 func_0206eb78(void) {
     return reg_MI_MCD1;
 }
 
-void func_0206eacc(void *a) {
+void CARDi_ReadRomSyncCore(void *a) {
     CARDRomStat *p = &data_02096920;
 
     if (CARDi_ReadFromCache(p) != 0) {
@@ -229,15 +229,15 @@ void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 
         if (g != 0) {
             return;
         }
-        func_0206e914();
+        CARD_WaitRomAsync();
         return;
     }
     if (g != 0) {
-        CARDi_SetTask(func_0206eacc);
+        CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
     p->mCurTh = data_020942b4.mUnk_04;
-    func_0206eacc(p);
+    CARDi_ReadRomSyncCore(p);
 }
 
 void CARD_Init(void) {
@@ -252,16 +252,16 @@ void CARD_Init(void) {
     d->mCallback = 0;
     d->mCallbackArg = 0;
     data_02096900 = 0;
-    func_0206e084();
-    data_02096920.mReadFunc = func_0206e908();
+    CARDi_InitCommon();
+    data_02096920.mReadFunc = CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }
 
-s32 func_0206e914(void) {
+s32 CARD_WaitRomAsync(void) {
     return CARDi_WaitAsync();
 }
 
-void (*func_0206e908(void))(CARDRomStat *a) {
+void (*CARDi_GetRomAccessor(void))(CARDRomStat *a) {
     return CARDi_ReadCard;
 }
 
@@ -544,7 +544,7 @@ void CARDi_UnlockResource(u32 owner, u32 target) {
     OS_RestoreInterrupts(c);
 }
 
-void func_0206e084(void) {
+void CARDi_InitCommon(void) {
     CARDiCommon *p = &data_020962e0;
     *(volatile s32 *) &p->mLockOwner = -3;
     *(volatile s32 *) &p->mLockRef = 0;
@@ -558,15 +558,15 @@ void func_0206e084(void) {
     p->mLockQueue.mHead = (p->mLockQueue.mTail = 0);
     p->mBusyQ.mHead = (p->mBusyQ.mTail = 0);
     p->mPriority = 4;
-    func_020651e4(&p->mThread, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + 0x400, 0x400, p->mPriority);
+    OS_CreateThread(&p->mThread, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + 0x400, 0x400, p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))CARDi_OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         return;
     }
-    func_0206e038(1);
+    CARD_Enable(1);
 }
 
-u32 func_0206e074(void) {
+u32 CARD_IsEnabled(void) {
     return data_02096260;
 }

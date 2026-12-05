@@ -188,7 +188,7 @@ void UnkStruct_02188054::func_ov096_02186618() {
 void UnkStruct_02188054::func_ov096_02186614() {}
 
 void UnkStruct_02188054::func_ov096_0218650c() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     func_ov096_02186930();
     {
         UnkStruct_02039208 v1 = mUnk_5c;

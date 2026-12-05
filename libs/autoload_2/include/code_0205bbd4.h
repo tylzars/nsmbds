@@ -75,9 +75,9 @@ typedef struct Unk0205be80C {
     /* 17 */ u8 mUnk_17;
 } Unk0205be80C;
 
-void func_0205bbd4(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c);
-void func_0205bc54(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
-void func_0205bca8(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
+void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c);
+void SetPlttParamaters_(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
+void SetTexParamaters_(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
 void func_0205bd90(Unk0205bd90 *a, Unk0205bd90B *b, Unk0205bd90C *c);
 void func_0205be40(u32 *a, Unk0205be40B *b, u32 c);
 void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl);

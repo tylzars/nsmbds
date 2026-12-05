@@ -243,21 +243,21 @@ u32 func_02061260(void) {
     return resetBankForX_(&data_02094248.mUnk_04);
 }
 
-u32 func_0206123c(void) {
+u32 GX_ResetBankForBGExtPltt(void) {
     reg_GX_DISPCNT &= ~0x40000000;
     return resetBankForX_(&data_02094248.mUnk_0e);
 }
 
-u32 func_02061218(void) {
+u32 GX_ResetBankForOBJExtPltt(void) {
     reg_GX_DISPCNT &= ~0x80000000;
     return resetBankForX_(&data_02094248.mUnk_10);
 }
 
-u32 func_02061204(void) {
+u32 GX_ResetBankForTex(void) {
     return resetBankForX_(&data_02094248.mUnk_08);
 }
 
-u32 func_020611f0(void) {
+u32 GX_ResetBankForTexPltt(void) {
     return resetBankForX_(&data_02094248.mUnk_0a);
 }
 
@@ -327,12 +327,12 @@ u32 func_02061058(void) {
     return disableBankForX_(&data_02094248.mUnk_04);
 }
 
-u32 func_02061034(void) {
+u32 GX_DisableBankForBGExtPltt(void) {
     reg_GX_DISPCNT &= ~0x40000000;
     return disableBankForX_(&data_02094248.mUnk_0e);
 }
 
-u32 func_02061010(void) {
+u32 GX_DisableBankForOBJExtPltt(void) {
     reg_GX_DISPCNT &= ~0x80000000;
     return disableBankForX_(&data_02094248.mUnk_10);
 }

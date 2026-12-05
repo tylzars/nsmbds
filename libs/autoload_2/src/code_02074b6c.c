@@ -33,9 +33,9 @@ void func_020750c0(void *a) {
     }
     data_02097ec8 = 0;
     for (i = 1; i <= 15; i++) {
-        p = (u16 *)func_02070158((Unk02070158 *)a, i);
+        p = (u16 *) WM_ReadMPData((Unk02070158 *) a, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
-            func_02075178((u8 *)p, i);
+            MBi_CommParentRecvDataPerChild((u8 *) p, i);
         }
     }
 }
@@ -47,7 +47,7 @@ s32 func_0207507c(u32 a, u16 b) {
     return func_02076c50(6, b, data_0209804c);
 }
 
-s32 func_02074ecc(void) {
+s32 MBi_CommParentSendDLFileInfo(void) {
     u8 cnt[16];
     Unk02074b6cM m;
     u16 i;
@@ -108,7 +108,7 @@ void func_02074e30(Unk02074b6cT *a) {
     start = slot->mUnk_00;
     if (FS_OpenFileDirect(&file, (FSArchive *) ((void *) FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
                           start + slot->mUnk_04, -1) != 0) {
-        n = func_0206a2f0(&file, (void *) slot->mUnk_08, slot->mUnk_04);
+        n = FS_ReadFile(&file, (void *) slot->mUnk_08, slot->mUnk_04);
         if (slot->mUnk_04 == n) {
             slot->mUnk_0c = 2;
         }

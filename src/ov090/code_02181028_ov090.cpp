@@ -49,7 +49,7 @@ s32 UnkStruct_0218509c::func_v15() {
 void UnkStruct_0218509c::func_ov090_02181ea8() {}
 
 void UnkStruct_0218509c::func_ov090_02181e78() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov090_0217ee6c(&mUnk_5c);
 }

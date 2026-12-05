@@ -20,11 +20,11 @@ typedef struct Unk01ffad7c {
 
 void MTX_Identity33_(MtxFx33 *dst);
 void MTX_Identity22_(MtxFx22 *dst);
-void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d);
-BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d);
-BOOL func_01ffad38(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
-BOOL func_01ffaa50(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
+void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
+BOOL getRotDataByIdx_(MtxFx33 *a, const s16 *b, const s16 *c, u32 d);
+BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d);
+BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
+BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
 
 #ifdef __cplusplus
 }

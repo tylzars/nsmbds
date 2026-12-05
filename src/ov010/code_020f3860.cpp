@@ -357,7 +357,7 @@ BOOL UnkStruct_020ea010::func_ov010_020f3fc0(s32 b, UnkStruct_020391e8 *c, UnkSt
     }
     UnkStruct_020391e8 v2 = func_02045fb8(d, &c->mUnk_04);
     if (v2.mUnk_04 != 0) {
-        s32 v3 = func_01ffc9c0(v2.mUnk_08, v2.mUnk_04);
+        s32 v3 = FX_Div(v2.mUnk_08, v2.mUnk_04);
         s32 v4 = d->mUnk_08 - MUL_FIXED12_ROUNDED(v3, d->mUnk_04);
         if ((u32) v4 < (u32) b) {
             s32 v5;
@@ -393,11 +393,11 @@ BOOL UnkStruct_020ea010::func_ov010_020f40d0(s32 b, s32 c, UnkStruct_020391e8 *d
     UnkStruct_020391e8 v2 = func_02045fb8(e, &d->mUnk_04);
     s32 a;
     if (v2.mUnk_04 != 0) {
-        s32 v3 = func_01ffc9c0(v2.mUnk_08, v2.mUnk_04);
+        s32 v3 = FX_Div(v2.mUnk_08, v2.mUnk_04);
         s32 v4 = e->mUnk_08 - (s32) ((s64) v3 * e->mUnk_04 + 0x800 >> 12);
         s32 v5 = b - v3;
         if (v5 != 0) {
-            s32 v6 = func_01ffc9c0(v4, v5);
+            s32 v6 = FX_Div(v4, v5);
             v1.mUnk_04 = v6;
             v1.mUnk_08 = (s32) ((s64) b * v6 + 0x800 >> 12);
         } else {
@@ -530,7 +530,7 @@ s32 func_ov010_020f451c(void *a, s32 b) {
 }
 
 void func_ov010_020f453c(void *a, void *b, void *c, u32 d, u16 e) {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     func_ov010_020f438c((Unk020daf10A **) ((u8 *) a + 4), (UnkStruct_02039208 *) b, (s32) c, d, e);
 }

@@ -41,8 +41,8 @@ void func_0200dc48(void) {
     s32 i;
     Unk0200ace4 *q;
 
-    data_0208770c = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
-    data_020876fc = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
+    data_0208770c = FX_Div(0x1000, data_ov000_020cadb4[data_02085a7c]);
+    data_020876fc = FX_Div(0x1000, data_ov000_020cadb4[data_02085a7c]);
     q = &data_ov000_020caef8[data_02085a7c];
     u8 *f = data_0203ab68;
     for (i = j = 0; i < 4; i++) {
@@ -59,12 +59,12 @@ void func_0200dc48(void) {
         n[2].mUnk_06 = m.mUnk_08 >> 4;
         n[3].mUnk_06 = m.mUnk_0c >> 4;
         j += 4;
-        s32 t = func_01ffc9c0(0x1000, m.mUnk_00);
+        s32 t = FX_Div(0x1000, m.mUnk_00);
         if (t < 0) {
             t = -t;
         }
         data_02087720[i].mUnk_04 = t;
-        t = func_01ffc9c0(0x1000, m.mUnk_0c);
+        t = FX_Div(0x1000, m.mUnk_0c);
         if (t < 0) {
             t = -t;
         }
@@ -160,8 +160,8 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
     u16 r;
     MTX_Identity22_(&m);
     if (g != 0) {
-        m.mElements[0] = func_01ffc9c0(m.mElements[0], g[1]);
-        m.mElements[3] = func_01ffc9c0(m.mElements[3], g[2]);
+        m.mElements[0] = FX_Div(m.mElements[0], g[1]);
+        m.mElements[3] = FX_Div(m.mElements[3], g[2]);
     }
     if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
         return func_0200d2a4(a, b, c, d, e, f, j);
@@ -219,8 +219,8 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, s32 *g, u16 
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
     func_0200b8a4(&data_ov000_020caef8[n], (Unk0200ace4 *) m);
     if (g != NULL) {
-        m[0] = func_01ffc9c0(m[0], g[1]);
-        m[3] = func_01ffc9c0(m[3], g[2]);
+        m[0] = FX_Div(m[0], g[1]);
+        m[3] = FX_Div(m[3], g[2]);
     }
     if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
         func_0200d2a4(a, b, c, d, e, f, j);
@@ -361,9 +361,9 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
         p[2].mUnk_06 = m[2] >> 4;
         p[3].mUnk_06 = m[3] >> 4;
         data_02087704 += 4;
-        s32 t = func_01ffc9c0(0x1000, g[0]);
+        s32 t = FX_Div(0x1000, g[0]);
         s.mUnk_04 = t < 0 ? -t : t;
-        t = func_01ffc9c0(0x1000, g[3]);
+        t = FX_Div(0x1000, g[3]);
         s.mUnk_08 = t < 0 ? -t : t;
     } else {
         s = data_02087720[h];

@@ -1,7 +1,7 @@
 #include "code_02055b08.h"
 #include "code_02055ca0.h"
 
-void func_02055c40(NNSFndList *a, void *b) {
+void NNS_FndAppendListObject(NNSFndList *a, void *b) {
     NNSFndLink *c;
 
     if (a->mHead == 0) {
@@ -16,7 +16,7 @@ void func_02055c40(NNSFndList *a, void *b) {
     a->mCount++;
 }
 
-void func_02055be4(NNSFndList *a, void *b) {
+void NNS_FndPrependListObject(NNSFndList *a, void *b) {
     NNSFndLink *c;
 
     if (a->mHead == 0) {
@@ -31,16 +31,16 @@ void func_02055be4(NNSFndList *a, void *b) {
     a->mCount++;
 }
 
-void func_02055b70(NNSFndList *a, void *b, void *c) {
+void NNS_FndInsertListObject(NNSFndList *a, void *b, void *c) {
     NNSFndLink *d;
     NNSFndLink *e;
     void *f;
     if (b == 0) {
-        func_02055c40(a, c);
+        NNS_FndAppendListObject(a, c);
         return;
     }
     if (b == a->mHead) {
-        func_02055be4(a, c);
+        NNS_FndPrependListObject(a, c);
         return;
     }
     e = OFFSET_PTR(NNSFndLink, c, a->mLinkOffset);
@@ -53,7 +53,7 @@ void func_02055b70(NNSFndList *a, void *b, void *c) {
     a->mCount++;
 }
 
-void func_02055b08(NNSFndList *a, void *b) {
+void NNS_FndRemoveListObject(NNSFndList *a, void *b) {
     NNSFndLink *c;
 
     c = OFFSET_PTR(NNSFndLink, b, a->mLinkOffset);

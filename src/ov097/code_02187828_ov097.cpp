@@ -36,7 +36,7 @@ s32 UnkStruct_02188aac::func_v9() {
     UnkStruct_02039208 v2(mUnk_5c);
     v2.x = v2.x & -0x1000;
     v2.y = v2.y & -0x1000;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_484.func_ov097_02187620(&v2, mUnk_9c.mUnk_08);
     return TRUE;
@@ -97,9 +97,9 @@ s32 UnkStruct_02188aac::func_v0() {
     v3 = (v1 & 7) + 4;
     v4 = v3 << 12;
     mUnk_592 = (v1 & 7) * 0xffe0 + 0x200;
-    mUnk_598 = func_01ffc9c0(0x200000, v4) >> 12;
-    mUnk_59a = func_01ffc9c0(-0x800000, v4) >> 12;
-    mUnk_59c = func_01ffc9c0(-0x200000, v4) >> 12;
+    mUnk_598 = FX_Div(0x200000, v4) >> 12;
+    mUnk_59a = FX_Div(-0x800000, v4) >> 12;
+    mUnk_59c = FX_Div(-0x200000, v4) >> 12;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;

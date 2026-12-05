@@ -103,7 +103,7 @@ s32 UnkStruct_021087ac::func_v0() {
     G3X_SetFog(0, 0, 2, 0x1000);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 v4 = func_01ffc9c0(0xc0000, data_02080304[0x100]);
+    s32 v4 = FX_Div(0xc0000, data_02080304[0x100]);
     s32 v5 = 0;
     s32 v6 = 0;
     s32 v7 = 0;
@@ -381,7 +381,7 @@ s32 UnkStruct_021087ac::func_v9() {
         v3.func_02045808(-0x2000);
         v3.func_02045760(-0x1000);
     }
-    func_020580c4(0, v3.x, v3.y, v3.z);
+    NNS_G3dGlbLightVector(0, v3.x, v3.y, v3.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf8f0();
     func_ov129_02109678();
@@ -970,7 +970,7 @@ void UnkStruct_0210beb4::func_ov129_0210ad74() {
         NNS_G3dGeBufferOP_N(20, &v3, 1);
         mUnk_dc.func_v4();
     }
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     func_02044814(&data_0208b6e8, mUnk_260.x, mUnk_260.y, mUnk_260.z);
     MtxFx43 v4;
     MtxFx43 v5;
@@ -1013,7 +1013,7 @@ void UnkStruct_0210beb4::func_ov129_0210ad74() {
         v16 += 3;
     }
     NNS_G3dGeBufferOP_N(65, NULL, 0);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
 }
 
 void UnkStruct_0210beb4::func_ov129_0210ad10() {
@@ -1230,7 +1230,7 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
     }
     func_02044814(&data_0208b6e8, v2.x, v2.y, v2.z);
     mUnk_04.func_ov130_02124b88(&data_0208b6e8, 1, &v1, 0, 0);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v3);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v4);
     a = 2;
@@ -1273,7 +1273,7 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
         NNS_G3dGeBufferOP_N(0x23, p, 2);
     }
     NNS_G3dGeBufferOP_N(0x41, NULL, 0);
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
 }
 
 void UnkStruct_02039208::func_ov129_0210a138(UnkStruct_02039208 *b, s32 c) {

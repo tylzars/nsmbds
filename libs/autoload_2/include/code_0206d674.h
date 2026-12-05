@@ -20,7 +20,7 @@ typedef struct Unk0206d6dc {
 
 void PMi_WaitBusy(void);
 s32 PMi_Lock(void);
-void func_0206d6dc(void);
+void RtcWaitBusy(void);
 void RtcGetResultCallback(s32 a);
 
 #ifdef __cplusplus

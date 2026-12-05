@@ -7,8 +7,7 @@
 extern u32 data_020853e4;
 extern u32 data_020853f0;
 
-
-void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
+void NNSi_G3dAnmObjInitNsBca(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     u8 *p;
     u32 i;
     s32 r;
@@ -20,7 +19,7 @@ void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
     i = 0;
     while (i < b->mUnk_09) {
         u8 *q = (u8 *) b + 8 + b->mUnk_0e;
-        r = func_0205a390((Unk0205a390 *)(p + 4), (Unk0205a390K *)(q + *(u16 *) (q + 2) + i * 16));
+        r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
             a->mUnk_1a[r] = i | 0x100;
         }
@@ -32,7 +31,7 @@ static inline s32 func_0205b3e0_inline(Unk0205b3e0B *b) {
     return *((volatile s32 *) (&b->mUnk_00));
 }
 
-void func_0205b3e0(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c) {
+void NNSi_G3dAnmCalcNsBma(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c) {
     Unk0205b3e0F *f;
     u8 *e;
     s32 t;
@@ -51,11 +50,11 @@ void func_0205b3e0(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c) {
     e += 4;
     t >>= 12;
     e += n;
-    x = func_0205b64c(f, *((u32 *) e), t);
-    y = func_0205b64c(f, *((u32 *) (e + 4)), t);
+    x = GetMatColAnmValue_(f, *((u32 *) e), t);
+    y = GetMatColAnmValue_(f, *((u32 *) (e + 4)), t);
     a->mUnk_04 = a->mUnk_04 & 0x8000 | x | y << 16;
-    x = func_0205b64c(f, *((u32 *) (e + 12)), t);
-    y = func_0205b64c(f, *((u32 *) (e + 8)), t);
+    x = GetMatColAnmValue_(f, *((u32 *) (e + 12)), t);
+    y = GetMatColAnmValue_(f, *((u32 *) (e + 8)), t);
     a->mUnk_08 = a->mUnk_08 & 0x8000 | y | x << 16;
     y = GetMatColAnmuAlphaValue_((const NNSG3dResMatCAnm *) f, *((u32 *) (e + 16)), t);
     a->mUnk_0c = a->mUnk_0c & ~0x1f0000 | y << 16;

@@ -160,7 +160,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cc664() {
 }
 
 void UnkStruct_020cc2e0B::func_ov010_020cc4cc() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 z = mUnk_0c;
     s32 y = mUnk_08;

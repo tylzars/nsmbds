@@ -14,7 +14,7 @@ void *func_0205a70c(Unk0205a70c *a, u32 b) {
     return 0;
 }
 
-void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
+void getRotDataEx_(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     u32 i;
     u32 n;
     u8 *p5;
@@ -47,7 +47,7 @@ void func_0205a744(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
             j = 0;
             goto L2;
         }
-        if (!func_01ffb15c((MtxFx33 *)a, (const s16 *)p5, (const s16 *)p4, p8[i])) {
+        if (!getRotDataByIdx_((MtxFx33 *) a, (const s16 *) p5, (const s16 *) p4, p8[i])) {
             return;
         }
         {
@@ -96,9 +96,9 @@ L2:
     w = 1;
 L3:
     t = 0;
-    t |= func_01ffb15c((MtxFx33 *)u, (const s16 *)p5, (const s16 *)p4, p8[i]);
+    t |= getRotDataByIdx_((MtxFx33 *) u, (const s16 *) p5, (const s16 *) p4, p8[i]);
 
-    t |= func_01ffb15c((MtxFx33 *)v, (const s16 *)p5, (const s16 *)p4, p8[j]);
+    t |= getRotDataByIdx_((MtxFx33 *) v, (const s16 *) p5, (const s16 *) p4, p8[j]);
     a[0] = u[0] * w + (f * (v[0] - u[0]) >> 12);
     a[1] = u[1] * w + (f * (v[1] - u[1]) >> 12);
     a[2] = u[2] * w + (f * (v[2] - u[2]) >> 12);
@@ -129,7 +129,7 @@ L3:
     }
 }
 
-void func_0205aa80(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
+void getScaleDataEx_(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d) {
     u32 n = d->mUnk_04 - 1;
     u8 *p = (u8 *) d + c->mUnk_04;
     Unk0205aa80W *q = (Unk0205aa80W *) p;
@@ -216,7 +216,7 @@ L3:
     a[1] = x1 * w + (f * (y1 - x1) >> 12) >> sh;
 }
 
-void func_0205ac2c(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
+void getScaleData_(s32 *a, s32 b, Unk0205a744P *c, u8 *d) {
     u32 i = b >> 12;
     u8 *p = d + c->mUnk_04;
     u32 fl = c->mUnk_00;

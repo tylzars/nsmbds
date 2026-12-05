@@ -28,14 +28,14 @@ u32 func_02055e18(NNSFndList *a) {
     return OFFSET_PTR(NNSiFndHeapHead, a, -12)->mSignature;
 }
 
-NNSFndHeapHandle func_02055db0(NNSFndList *a, NNSFndHeapHandle b) {
+NNSFndHeapHandle FindContainHeap(NNSFndList *a, NNSFndHeapHandle b) {
     NNSFndHeapHandle c;
     NNSFndHeapHandle d;
 
     c = NNS_FndGetNextListObject(a, 0);
     while (c != 0) {
         if (c->mHeapStart <= (u8 *) b && (u8 *) b < c->mHeapEnd) {
-            d = func_02055db0(&c->mChildList, b);
+            d = FindContainHeap(&c->mChildList, b);
             if (d == 0) {
                 d = c;
             }
@@ -46,19 +46,19 @@ NNSFndHeapHandle func_02055db0(NNSFndList *a, NNSFndHeapHandle b) {
     return 0;
 }
 
-NNSFndList *func_02055d88(NNSFndHeapHandle a) {
+NNSFndList *FindListContainHeap(NNSFndHeapHandle a) {
     NNSFndList *b;
     NNSFndHeapHandle c;
 
     b = &data_0208fe90;
-    c = func_02055db0(b, a);
+    c = FindContainHeap(b, a);
     if (c != 0) {
         b = &c->mChildList;
     }
     return b;
 }
 
-void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e) {
+void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e) {
     a->mSignature = b;
     a->mHeapStart = c;
     a->mHeapEnd = d;
@@ -70,9 +70,9 @@ void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e) {
         NNS_FndInitList(&data_0208fe90, 4);
         data_0208fe8c = 1;
     }
-    func_02055c40(func_02055d88(a), a);
+    NNS_FndAppendListObject(FindListContainHeap(a), a);
 }
 
 void func_02055ce4(NNSFndHeapHandle a) {
-    func_02055b08(func_02055d88(a), a);
+    NNS_FndRemoveListObject(FindListContainHeap(a), a);
 }

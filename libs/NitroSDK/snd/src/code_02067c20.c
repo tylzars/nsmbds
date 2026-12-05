@@ -1,8 +1,8 @@
 #include "code_02067c20.h"
 #include "code_02068ad8.h"
 
-s32 func_02067ce0(void);
-s32 func_02067d20(void);
+s32 SND_CountReservedCommand(void);
+s32 SND_CountFreeCommand(void);
 void OS_SpinWait(u32 cycle);
 s32 PXI_IsCallbackReady(s32 fifotag, s32 proc);
 u32 IsCommandAvailable(void);
@@ -13,8 +13,8 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 s32 SND_CountWaitingCommand(void) {
     s32 free;
 
-    free = func_02067d20();
-    return 0x100 - free - func_02067ce0();
+    free = SND_CountFreeCommand();
+    return 0x100 - free - SND_CountReservedCommand();
 }
 
 // Sets the sound FIFO callback and, when the command channel is available, waits until the other side is ready.

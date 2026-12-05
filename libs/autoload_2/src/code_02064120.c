@@ -20,7 +20,7 @@ void OS_InitLock(void) {
     }
     data_02094298 = 1;
     ((OSSystemWork *) 0x027ffc00)->mLockInit.mLockFlag = 0;
-    func_02064280(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
     p = &((OSSystemWork *) 0x027ffc00)->mLockInit;
     if (p->mExtension != 0) {
         do {
@@ -32,8 +32,8 @@ void OS_InitLock(void) {
     MIi_CpuClear32(0, (u32 *)(&((OSSystemWork *) 0x027ffc00)->mLockVramC), 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
-    func_020641e0(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
-    func_02064280(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_UnlockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
+    OS_LockByWord(0x7f, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
 }
 
 s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
@@ -48,7 +48,7 @@ s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return r;
 }
 
-s32 func_02064280(u16 a, OSLockWord *b, void (*c)(void)) {
+s32 OS_LockByWord(u16 a, OSLockWord *b, void (*c)(void)) {
     return func_02064290(a, b, c, 0);
 }
 
@@ -76,7 +76,7 @@ s32 OSi_DoUnlockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return 0;
 }
 
-s32 func_020641e0(u16 a, OSLockWord *b, void (*c)(void)) {
+s32 OS_UnlockByWord(u16 a, OSLockWord *b, void (*c)(void)) {
     return OSi_DoUnlockByWord(a, b, c, 0);
 }
 
@@ -104,7 +104,7 @@ s32 OSi_DoTryLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return r;
 }
 
-s32 func_02064140(u16 a) {
+s32 OS_UnlockCartridge(u16 a) {
     return OSi_DoUnlockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
 }
 

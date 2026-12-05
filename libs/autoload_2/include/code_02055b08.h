@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void func_02055b08(NNSFndList *a, void *b);
-void func_02055b70(NNSFndList *a, void *b, void *c);
-void func_02055be4(NNSFndList *a, void *b);
-void func_02055c40(NNSFndList *a, void *b);
+void NNS_FndRemoveListObject(NNSFndList *a, void *b);
+void NNS_FndInsertListObject(NNSFndList *a, void *b, void *c);
+void NNS_FndPrependListObject(NNSFndList *a, void *b);
+void NNS_FndAppendListObject(NNSFndList *a, void *b);
 
 #ifdef __cplusplus
 }

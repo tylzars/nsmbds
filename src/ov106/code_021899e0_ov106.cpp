@@ -59,7 +59,7 @@ void UnkStruct_0218ad74::func_ov106_0218aad4() {}
 
 void UnkStruct_0218ad74::func_ov106_0218a92c() {
     func_ov106_0218aad8();
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 v8;
     s32 v6;

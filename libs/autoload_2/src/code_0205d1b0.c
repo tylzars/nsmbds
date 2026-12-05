@@ -23,11 +23,11 @@ extern Unk0205d6e4G data_02093044[];
 
 extern void NNSi_SndCaptureBeginSleep(void);
 extern void NNSi_SndPlayerMain(void);
-extern void func_0205e7bc(void);
-extern void func_0206054c(void);
+extern void NNSi_SndCaptureMain(void);
+extern void NNSi_SndArcStrmMain(void);
 extern void SND_Init(void);
-extern void func_0205e858(void);
-extern void func_0205da40(void);
+extern void NNSi_SndCaptureInit(void);
+extern void NNSi_SndPlayerInit(void);
 
 void func_0205d460(Unk0205d6e4B *a) {
     NNSSndSeqPlayer *n;
@@ -41,23 +41,23 @@ void func_0205d460(Unk0205d6e4B *a) {
         n->mHeap = 0;
         return;
     }
-    func_02055b08(&data_02093044[a->mUnk_10].mUnk_0c, a);
+    NNS_FndRemoveListObject(&data_02093044[a->mUnk_10].mUnk_0c, a);
 }
 
-void func_0205d400(NNSSndSeqPlayer *a, u32 b) {
+void SetPlayerPriority(NNSSndSeqPlayer *a, u32 b) {
     Unk0205d6e4G *p;
 
     p = a->mPlayer;
     if (p != NULL) {
-        func_02055b08(&p->mUnk_00, a);
+        NNS_FndRemoveListObject(&p->mUnk_00, a);
         a->mPlayer = NULL;
     }
-    func_02055b08(&data_02092bf8, a);
+    NNS_FndRemoveListObject(&data_02092bf8, a);
     a->mPrio = b;
     if (p != NULL) {
-        func_0205d644(p, a);
+        InsertPlayerList(p, a);
     }
-    func_0205d5e8(a);
+    InsertPrioList(a);
 }
 
 BOOL NNS_SndLockChannel(u32 channels) {
@@ -111,41 +111,41 @@ void NNS_SndFreeAlarm(s32 alarm) {
     data_02092be4 &= ~(1 << alarm);
 }
 
-void func_0205d2b8(void) {
+void NNSi_SndInitResourceMgr(void) {
     data_02092be8 = 0;
     data_02092be0 = 0;
     data_02092be4 = 0;
 }
 
-void func_0205d218(void) {
+void NNS_SndInit(void) {
     if (data_02092bc4 != 0) {
         return;
     }
     data_02092bc4 = 1;
     SND_Init();
-    data_02092bc8.mCallback = func_0205d1b0;
+    data_02092bc8.mCallback = BeginSleep;
     data_02092bc8.mArg = 0;
     data_02092bd4.mCallback = func_0205d1a4;
     data_02092bd4.mArg = 0;
-    func_0206cad4(&data_02092bc8);
-    func_0206cabc(&data_02092bd4);
-    func_0205d2b8();
-    func_0205e858();
-    func_0205da40();
+    PM_PrependPreSleepCallback(&data_02092bc8);
+    PM_AppendPostSleepCallback(&data_02092bd4);
+    NNSi_SndInitResourceMgr();
+    NNSi_SndCaptureInit();
+    NNSi_SndPlayerInit();
     data_02092bbc = -1;
     data_02092bc0 = 1;
 }
 
-void func_0205d1e8(void) {
+void NNS_SndMain(void) {
     while (SND_RecvCommandReply(0) != NULL) {
     }
     NNSi_SndPlayerMain();
-    func_0205e7bc();
-    func_0206054c();
+    NNSi_SndCaptureMain();
+    NNSi_SndArcStrmMain();
     SND_FlushCommand(0);
 }
 
-void func_0205d1b0(void *a) {
+void BeginSleep(void *a) {
     u32 t;
 
     NNSi_SndCaptureBeginSleep();

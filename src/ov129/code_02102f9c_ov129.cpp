@@ -37,7 +37,7 @@ static inline void func_ov129_0210302c_inline2(UnkStruct_0209ce28 *p, s32 a, s32
 }
 
 void UnkStruct_02105e3c::func_ov129_0210302c() {
-    s32 a = func_01ffc9c0(0xc0000, data_02080404);
+    s32 a = FX_Div(0xc0000, data_02080304[0x80]);
     func_ov129_0210302c_inline(data_ov129_021214c4, 0, -0x60000, 0);
     func_ov129_0210302c_inline2(data_ov129_021214c4, 0, 0, a);
     data_ov129_021214c4->mUnk_c4 = 0x200;
@@ -100,14 +100,14 @@ void UnkStruct_02105e3c::func_ov129_021030ec() {
                                     v2.mUnk_04 = b;
                                     v2.mUnk_08 = b;
                                 } else {
-                                    v2.func_02045f14(func_01ffc9c0(k, r));
+                                    v2.func_02045f14(FX_Div(k, r));
                                     v2.func_02045f14(s);
                                 }
                                 if (v3.func_02045cd0() == 0) {
                                     v3.mUnk_04 = c;
                                     v3.mUnk_08 = c;
                                 } else {
-                                    v3.func_02045f14(func_01ffc9c0(r, k));
+                                    v3.func_02045f14(FX_Div(r, k));
                                     v3.func_02045f14(t);
                                 }
                                 s16 u = func_02043b6c(v1.mUnk_08, v1.mUnk_04);

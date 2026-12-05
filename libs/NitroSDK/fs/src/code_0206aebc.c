@@ -20,7 +20,7 @@ u32 FS_LoadOverlayImage(FSOverlayInfo *info) {
     }
     size = FSi_GetOverlayBinarySize(info);
     FS_ClearOverlayImage(info);
-    if (size != func_0206a2f0(&file, info->mRamAddress, size)) {
+    if (size != FS_ReadFile(&file, info->mRamAddress, size)) {
         FS_CloseFile(&file);
         return 0;
     }

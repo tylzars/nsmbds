@@ -86,7 +86,7 @@ void MBi_TaskThread(Unk0207a674 *argument) {
     OS_ExitThread();
 }
 
-s32 func_0207a78c(u32 a, void *b) {
+s32 MB_FakeGetParentBssDesc(u32 a, void *b) {
     u32 e;
     Unk0207af04 *p;
 
@@ -122,7 +122,7 @@ s32 func_0207a7f8(u32 a, void *b) {
     return 1;
 }
 
-void func_0207a860(void) {
+void MBFi_CommChildSendData(void) {
     Unk0207c474 m;
     u32 t;
     struct {
@@ -239,7 +239,7 @@ void func_0207abfc(s32 a, Unk0207abfc *b) {
             break;
 
         case 25:
-            func_0207a860();
+            MBFi_CommChildSendData();
             break;
 
         case 9:
@@ -757,7 +757,7 @@ void func_0207bb24(Unk0207b298 *a) {
 
 void func_0207bbb8(void) {
     Unk0207b1ec m;
-    s32 r = func_02070550((void (*)(void*)) ((void (*)(void *))func_0207bb24), 0);
+    s32 r = WM_Disconnect((void (*)(void *))((void (*)(void *)) func_0207bb24), 0);
     Unk0207c1e4 *p;
 
     if (r == 2) {

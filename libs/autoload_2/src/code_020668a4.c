@@ -1,9 +1,8 @@
 #include "code_020668a4.h"
 #include "code_01ffa438.h"
 
-extern u32 data_020945dc;
-extern u16 data_020945e0[9];
-extern s32 func_0206689c(u32 a);
+#include "autoload_3/data_020945d4.h"
+extern s32 OsCountZeroBits(u32 a);
 
 void OSi_InitVramExclusive(void) {
     s32 i;
@@ -24,7 +23,7 @@ void OSi_UnlockVram(u16 bank, u16 lockId) {
     s32 i;
     for (;;) {
         u32 t;
-        i = 31 - func_0206689c(m);
+        i = 31 - OsCountZeroBits(m);
         if (i < 0) {
             break;
         }

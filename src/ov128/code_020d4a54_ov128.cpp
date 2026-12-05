@@ -72,7 +72,7 @@ s32 UnkStruct_020d4a54::func_v0() {
     data_0208b594 = 21;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 a = func_01ffc9c0(786432, data_02080704);
+    s32 a = FX_Div(786432, data_02080304[0x200]);
     mUnk_2524[0].mUnk_a0.x = 0;
     mUnk_2524[0].mUnk_a0.y = -409600;
     mUnk_2524[0].mUnk_a0.z = 0;
@@ -237,11 +237,11 @@ void func_ov128_020d509c(void) {
     UnkStruct_02039208 a(0, 0, -4088);
     a.func_02045808(8192);
     a.func_02045760(0);
-    func_020580c4(0, a.x, a.y, a.z);
+    NNS_G3dGlbLightVector(0, a.x, a.y, a.z);
     UnkStruct_02039208 b(0, 0, -4088);
     b.func_02045808(8192);
     b.func_02045760(0);
-    func_020580c4(1, b.x, b.y, b.z);
+    NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
 }
 
 s32 UnkStruct_020d4a54::func_v9() {

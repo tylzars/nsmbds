@@ -16,10 +16,10 @@ s32 data_ov007_020cc634[6] = {0, 1, 10, 11, 9, 8};
 s32 UnkStruct_020cc5d8::func_v0() {
     func_02061274();
     func_02061260();
-    func_0206123c();
-    func_02061218();
-    func_02061204();
-    func_020611f0();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
+    GX_ResetBankForTex();
+    GX_ResetBankForTexPltt();
     func_020611dc();
     func_020611c8();
     func_020611b4();

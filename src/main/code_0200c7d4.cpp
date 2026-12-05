@@ -35,9 +35,9 @@ BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
         p[2].mUnk_06 = r[2] >> 4;
         p[3].mUnk_06 = r[3] >> 4;
         data_02087704 += 4;
-        s32 t = func_01ffc9c0(0x1000, g[0]);
+        s32 t = FX_Div(0x1000, g[0]);
         s.mUnk_04 = t < 0 ? -t : t;
-        t = func_01ffc9c0(0x1000, g[3]);
+        t = FX_Div(0x1000, g[3]);
         s.mUnk_08 = t < 0 ? -t : t;
     } else {
         v11 = q;

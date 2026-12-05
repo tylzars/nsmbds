@@ -417,10 +417,10 @@ void UnkStruct_0210d748::func_ov129_0210f264() {
     if (data_ov130_02139600 == 0) {
         s32 v1 = func_ov127_02099ae0();
         func_ov127_02099f14(data_ov127_020b53bc, mUnk_00.mUnk_04 / 4096, mUnk_00.mUnk_08 / 4096 + 192 + v1, -1, 1,
-                            (void *) func_01ffc9c0(0x1000, mUnk_1c), mUnk_22);
+                            (void *) FX_Div(0x1000, mUnk_1c), mUnk_22);
     } else {
         func_ov127_0209a0c0(data_ov127_020b53bc, mUnk_00.mUnk_04 / 4096, mUnk_00.mUnk_08 / 4096, -1, 1,
-                            (void *) func_01ffc9c0(0x1000, mUnk_1c), mUnk_22);
+                            (void *) FX_Div(0x1000, mUnk_1c), mUnk_22);
     }
 }
 

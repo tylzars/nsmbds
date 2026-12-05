@@ -22,7 +22,7 @@ typedef struct Unk02075178U {
     /* 00 */ u8 mUnk_0_4 : 4;
 } Unk02075178U;
 
-void func_02075178(u8 *a, u32 b);
+void MBi_CommParentRecvDataPerChild(u8 *a, u32 b);
 
 #ifdef __cplusplus
 }

@@ -15,7 +15,7 @@ s32 func_02071ef0(WMDataSharingInfo *a) {
     return func_02071c00(a);
 }
 
-s32 func_02071c74(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
+s32 WM_StartDataSharing(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
     s32 r;
     s32 i;
     u16 x;
@@ -65,7 +65,7 @@ s32 func_02071c74(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
         for (i = 0; i < 4; i++) {
             a->mDs[i].mAidBitmap = a->mMemberMask & (x | 1);
         }
-        func_02070424(b, (void (*)(void *)) func_02071600, a);
+        func_02070424(b, (void (*)(void *)) WmDataSharingReceiveCallback_Parent, a);
         for (i = 0, p = (u8 *) a; i < (a->mDoubleMode == 1 ? 2 : 1); p += 0x200, i++) {
             a->mWriteIndex = (a->mWriteIndex + 1) & 3;
             r = func_02070ccc((void (*)(void *)) func_0207176c, a, p, a->mDataSetLength, (u16) (a->mMemberMask & x), a->mPort, 1);
@@ -105,7 +105,7 @@ s32 func_02071c00(WMDataSharingInfo *a) {
     return 0;
 }
 
-s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
+s32 WM_StepDataSharing(WMDataSharingInfo *a, void *b, void *c) {
     u16 m;
     u16 aid;
     s32 got;
@@ -169,11 +169,11 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
                 fb = 0;
             }
         }
-        func_02071248(a, 0);
+        WmDataSharingSendDataSet(a, 0);
         if (got != 0) {
             WmDataSharingReceiveData(a, 0, b);
             if (a->mDoubleMode == 0) {
-                func_02071248(a, fb);
+                WmDataSharingSendDataSet(a, fb);
             }
         }
         goto done;
@@ -218,7 +218,7 @@ void func_0207176c(Unk0207176c *a) {
     w = WMi_GetSystemWork();
     cb = w->mUnk_cc[a->mUnk_0a];
     d = w->mUnk_10c[a->mUnk_0a];
-    if (cb != (void (*)(void *)) func_02071600 && cb != (void (*)(void *)) func_020714c0) {
+    if (cb != (void (*)(void *)) WmDataSharingReceiveCallback_Parent && cb != (void (*)(void *)) func_020714c0) {
         return;
     }
     if (d == NULL) {
@@ -244,7 +244,7 @@ void func_0207176c(Unk0207176c *a) {
     }
 }
 
-void func_02071600(Unk0207176c *a) {
+void WmDataSharingReceiveCallback_Parent(Unk0207176c *a) {
     WMDataSharingInfo *d;
     u16 n;
     u32 i;
@@ -259,11 +259,11 @@ void func_02071600(Unk0207176c *a) {
             switch (a->mUnk_04) {
                 case 21:
                     WmDataSharingReceiveData(d, a->mUnk_12, a->mUnk_0c);
-                    func_02071248(d, 0);
+                    WmDataSharingSendDataSet(d, 0);
                     break;
 
                 case 7:
-                    func_02071248(d, 0);
+                    WmDataSharingSendDataSet(d, 0);
                     break;
 
                 case 9:
@@ -279,9 +279,9 @@ void func_02071600(Unk0207176c *a) {
                         d->mDs[(u16) (c + 1 & 3)].mAidBitmap &= ~(m << n);
                     }
                     OS_RestoreInterrupts(i);
-                    func_02071248(d, 0);
+                    WmDataSharingSendDataSet(d, 0);
                     if (d->mDoubleMode == 1) {
-                        func_02071248(d, 0);
+                        WmDataSharingSendDataSet(d, 0);
                     }
                     break;
                 }
@@ -374,7 +374,7 @@ void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data) {
     OS_RestoreInterrupts(o);
 }
 
-void func_02071248(WMDataSharingInfo *a, s32 b) {
+void WmDataSharingSendDataSet(WMDataSharingInfo *a, s32 b) {
     u32 o;
     u16 w;
     u16 mask;

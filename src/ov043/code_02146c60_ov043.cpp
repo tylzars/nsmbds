@@ -36,14 +36,14 @@ void UnkStruct_02147050::func_ov043_02146f88(UnkStruct_02039208 *a, UnkStruct_02
     mUnk_00.z = a->z;
     mUnk_2c[c] = 0;
     mUnk_80[c] = e;
-    mUnk_10[c] = func_01ffc9c0(d << 3, (mUnk_80[c] * mUnk_80[c]) << 12) >> 1;
+    mUnk_10[c] = FX_Div(d << 3, (mUnk_80[c] * mUnk_80[c]) << 12) >> 1;
     s32 v2 = mUnk_80[c] << 12;
-    s32 v3 = func_01ffc9c0(v1.y, v2);
+    s32 v3 = FX_Div(v1.y, v2);
     if (v3 < 0) {
         v3 = -v3;
     }
     mUnk_64[c] = v3;
-    s32 v4 = func_01ffc9c0(v1.x, v2);
+    s32 v4 = FX_Div(v1.x, v2);
     if (v4 < 0) {
         v4 = -v4;
     }

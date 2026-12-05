@@ -16,8 +16,8 @@ typedef struct Unk0207f730 {
     /* 18 */ Unk0207e614 mUnk_18;
 } Unk0207f730;
 
-void func_0207fca4(void);
-void func_0207fc54(void);
+void __call_static_initializers(void);
+void RunListNodeCallbacks(void);
 Unk0207e614E *func_0207fbf0(Unk0207e614E *a, s32 b, u32 c);
 void func_0207fae0(u32 a, Unk0207e614F *b);
 u8 func_0207fac4(Unk0207f730 *a);

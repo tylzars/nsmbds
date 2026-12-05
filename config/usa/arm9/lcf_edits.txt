@@ -276,7 +276,7 @@ alias _Z13func_02047708v func_02047708 0
 alias _Z13func_02064f50Pvj func_02064f50 0
 alias _Z21OS_WakeupThreadDirectPv OS_WakeupThreadDirect 0
 alias _Z21OS_IsThreadTerminatedPv OS_IsThreadTerminated 0
-alias _Z13func_020651e4PvPFvjEjS_jj func_020651e4 0
+alias _Z15OS_CreateThreadPvPFvjEjS_jj OS_CreateThread 0
 alias _Z14OS_UnlockMutexPv OS_UnlockMutex 0
 alias _Z12OS_LockMutexPv OS_LockMutex 0
 alias func_0200e73c _Z13func_0200e73cv 0
@@ -14214,11 +14214,11 @@ alias _Z13func_02047e94v func_02047e94 0
 alias _Z13func_02048f3cP11Unk02048890P12Unk02048890N func_02048f3c 0
 alias _Z13func_020491b4P11Unk02048890P12Unk02048890Nj func_020491b4 0
 alias _Z13OS_JoinThreadP8OSThread OS_JoinThread 0
-alias _Z13func_020651e4P8OSThreadPFvjEjPhjj func_020651e4 0
+alias _Z15OS_CreateThreadP8OSThreadPFvjEjPhjj OS_CreateThread 0
 alias _Z23DC_WaitWriteBufferEmptyv DC_WaitWriteBufferEmpty 0
-alias _Z13func_02070504i func_02070504 0
+alias _Z17WM_SetIndCallbacki WM_SetIndCallback 0
 alias _Z13func_0207077cPFvPvEP11Unk0207077c func_0207077c 0
-alias _Z13func_02071880P17WMDataSharingInfoPvS1_ func_02071880 0
+alias _Z18WM_StepDataSharingP17WMDataSharingInfoPvS1_ WM_StepDataSharing 0
 alias _Z13func_02071f88PFvPvEiiit func_02071f88 0
 alias _Z13func_02073bf8Phi func_02073bf8 0
 alias _Z13func_02073c48Phi func_02073c48 0
@@ -14239,9 +14239,9 @@ alias _Z13func_0207472ci func_0207472c 0
 alias _Z13func_02074764j func_02074764 0
 alias _Z13func_020785e8j func_020785e8 0
 alias _Z13func_020788a4t func_020788a4 0
-alias _Z13func_02078bdcii func_02078bdc 0
+alias _Z21MB_SetParentCommParamii MB_SetParentCommParam 0
 alias _Z7MB_InitjP10MBUserInfojjj MB_Init 0
-alias _Z13func_0207a78cjPv func_0207a78c 0
+alias _Z23MB_FakeGetParentBssDescjPv MB_FakeGetParentBssDesc 0
 alias _Z13func_0207a7f8jPv func_0207a7f8 0
 alias _Z13func_0207af04j func_0207af04 0
 alias _Z13func_0207b058v func_0207b058 0

@@ -2,7 +2,7 @@
 
 extern s32 func_0207d0e4(s32 a);
 
-u32 func_02055e84(NNSFndHeapHandle a, s32 b) {
+u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle a, s32 b) {
     u32 d;
     u32 e;
     NNSiFndExpHeapMBlockHead *c;

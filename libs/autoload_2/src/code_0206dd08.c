@@ -52,12 +52,12 @@ s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c) {
     return 3;
 }
 
-s32 func_0206dd08(void *a) {
+s32 RTC_GetTime(void *a) {
     s32 r = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
 
     data_0209623c.mUnk_20 = r;
     if (r == 0) {
-        func_0206d6dc();
+        RtcWaitBusy();
     }
     return data_0209623c.mUnk_20;
 }

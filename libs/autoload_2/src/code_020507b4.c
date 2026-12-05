@@ -12,8 +12,8 @@ extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*data_02085324[])(s32 a, s32 b, s32 c, s32 d);
 extern const s16 data_02080304[];
 
-void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {func_020535f8, func_02053540};
-void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, func_020533dc,
+void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
+void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
                                                       (void (*)(s32, s32, MtxFx43 *)) func_02053484};
 
 static inline void func_020507b4_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -117,7 +117,7 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
 
 void func_02050aa0(void) {}
 
-void func_02050aa4(Unk0204f4e0E *a) {
+void SPLUtil_SetTexture(Unk0204f4e0E *a) {
     Unk0204f4e0W w;
     w = a->mUnk_0c;
     func_02050aa4_inline(w.mUnk_0a, 1, w.mUnk_0b, w.mUnk_0c, w.mUnk_0d, w.mUnk_0e, w.mUnk_0f, (u32) a->mUnk_04);

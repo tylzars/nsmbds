@@ -45,7 +45,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     return r;
 }
 
-s32 func_02070550(void (*a)(void*), u32 b) {
+s32 WM_Disconnect(void (*a)(void *), u32 b) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -73,7 +73,7 @@ s32 func_02070550(void (*a)(void*), u32 b) {
     return r;
 }
 
-s32 func_02070504(s32 a) {
+s32 WM_SetIndCallback(s32 a) {
     u32 i;
     s32 r;
 
@@ -126,7 +126,7 @@ s32 func_02070424(u16 a, void (*b)(void *), void *c) {
     return 0;
 }
 
-s32 func_020703bc(void *a) {
+s32 WM_ReadStatus(void *a) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -158,7 +158,7 @@ s32 WM_GetMPSendBufferSize(void) {
     return (w->mUnk_04->mUnk_3c + 31) & ~31;
 }
 
-s32 func_0207025c(void) {
+s32 WM_GetMPReceiveBufferSize(void) {
     Unk0206f9e4 *w;
     s32 f;
     u32 n;
@@ -186,7 +186,7 @@ s32 func_0207025c(void) {
     return ((n + 12) * w->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
 }
 
-Unk02070158E *func_02070158(Unk02070158 *a, u32 b) {
+Unk02070158E *WM_ReadMPData(Unk02070158 *a, u32 b) {
     Unk0206f9e4 *w;
     Unk02070158E *arr[16];
     s32 i;

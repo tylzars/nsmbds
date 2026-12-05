@@ -237,8 +237,8 @@ void UnkStruct_020b7a10::func_ov127_0209cb3c() {
     if (func_0204354c(&mUnk_2a, 0, 1) && mUnk_00 != 0) {
         mUnk_00();
     }
-    a = func_01ffc9c0(mUnk_2a << 12, mUnk_2c << 12);
-    b = func_01ffc9c0((mUnk_2c - mUnk_2a) << 12, mUnk_2c << 12);
+    a = FX_Div(mUnk_2a << 12, mUnk_2c << 12);
+    b = FX_Div((mUnk_2c - mUnk_2a) << 12, mUnk_2c << 12);
     s32 c = MUL_FIXED12_ROUNDED(a, a);
     s32 d = mUnk_10.mUnk_08 - mUnk_1c.mUnk_08;
     mUnk_04.mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_10.mUnk_04, a) + MUL_FIXED12_ROUNDED(mUnk_1c.mUnk_04, b);
@@ -307,7 +307,7 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
     }
     a = ((s64) mUnk_24 * 0xcc + 0x800 >> 12);
     p = mUnk_48;
-    f = ((s64) func_01ffc9c0(a, 0x1000) * 0x1000 + 0x800 >> 12);
+    f = ((s64) FX_Div(a, 0x1000) * 0x1000 + 0x800 >> 12);
     b = f;
     d = FX_Inv(a);
     s32 m[4] = {0};
@@ -352,7 +352,7 @@ void UnkStruct_020b7260::func_ov127_0209ba00() {
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
-            v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
+            v -= MUL_FIXED12_ROUNDED(mUnk_24, FX_Div(0x1000, 0x18000));
             d = FX_Inv(v);
         }
         s32 m[4] = {0};
@@ -390,7 +390,7 @@ void UnkStruct_020b7260::func_ov127_0209bbd8() {
         if (mUnk_24 >= 0x14000) {
             d = 0x1000;
         } else {
-            v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
+            v -= MUL_FIXED12_ROUNDED(mUnk_24, FX_Div(0x1000, 0x18000));
             d = FX_Inv(v);
         }
         s32 m[4] = {0};
@@ -485,10 +485,10 @@ void UnkStruct_020b7260::func_ov127_0209bfc4() {
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x100);
-            b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1400), 0x1400);
+            b = MUL_FIXED12_ROUNDED(FX_Div(a, 0x1400), 0x1400);
         } else {
             a = 0x1400 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0x66);
-            s32 q = func_01ffc9c0(a - 0x1000, 0x400);
+            s32 q = FX_Div(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         s32 d = FX_Inv(a);
@@ -537,10 +537,10 @@ void UnkStruct_020b7260::func_ov127_0209c210() {
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x133);
-            b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1800), 0x1400);
+            b = MUL_FIXED12_ROUNDED(FX_Div(a, 0x1800), 0x1400);
         } else {
             a = 0x1800 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0xcc);
-            s32 q = func_01ffc9c0(a - 0x1000, 0x800);
+            s32 q = FX_Div(a - 0x1000, 0x800);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         s32 d = FX_Inv(a);
@@ -590,10 +590,10 @@ void UnkStruct_020b7260::func_ov127_0209c464() {
     if (mUnk_24 < 0x1e000) {
         if (mUnk_24 < 0x14000) {
             a = MUL_FIXED12_ROUNDED(mUnk_24, 0x100);
-            b = MUL_FIXED12_ROUNDED(func_01ffc9c0(a, 0x1400), 0x1400);
+            b = MUL_FIXED12_ROUNDED(FX_Div(a, 0x1400), 0x1400);
         } else {
             a = 0x1400 - MUL_FIXED12_ROUNDED(mUnk_24 - 0x14000, 0x66);
-            s32 q = func_01ffc9c0(a - 0x1000, 0x400);
+            s32 q = FX_Div(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
         s32 d = FX_Inv(a);

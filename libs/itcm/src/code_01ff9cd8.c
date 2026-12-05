@@ -61,7 +61,7 @@ void func_01ffa0fc(Unk01ffa0fc *a) {
     NNS_G3dGeBufferOP_N(x.mUnk_00, (u32 *) (&x) + 1, 18);
 }
 
-void func_01ffa028(Unk01ff9ed8 *a) {
+void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *a) {
     u32 b;
     u32 c;
 
@@ -92,7 +92,7 @@ void func_01ffa028(Unk01ff9ed8 *a) {
     NNS_G3dGeBufferOP_N(0x1b, &a->mUnk_04, 3);
 }
 
-void func_01ff9ed8(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d) {
+void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d) {
     u32 e;
     u32 f;
     u32 g;
@@ -154,7 +154,7 @@ void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
         e = 0;
     }
     if (e == 0 && (a->mUnk_08 & 0x100) == 0) {
-        func_01ff9084((u32 *) ((u8 *) c + c->mUnk_08), c->mUnk_0c);
+        NNS_G3dGeSendDL((u32 *) ((u8 *) c + c->mUnk_08), c->mUnk_0c);
     }
     if (d == 2) {
         a->mUnk_08 &= ~0x40;
@@ -171,7 +171,7 @@ void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
     }
 }
 
-void func_01ff9d90(UnkStruct_01ff9cd8 *a, u32 b) {
+void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *a, u32 b) {
     u32 c;
     u8 *d;
     u8 *e;
@@ -195,7 +195,7 @@ void func_01ff9d68(UnkStruct_01ff9cd8 *a) {
     a->mUnk_08 |= 0x20;
 }
 
-void func_01ff9d00(UnkStruct_01ff9cd8 *a, u32 b) {
+void NNSi_G3dFuncSbc_POSSCALE(UnkStruct_01ff9cd8 *a, u32 b) {
     u32 c[3];
     u32 d;
 

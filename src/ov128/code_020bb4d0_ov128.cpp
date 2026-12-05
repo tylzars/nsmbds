@@ -95,7 +95,7 @@ s32 UnkStruct_020bbd50::func_v10() {
 
 void UnkStruct_020bbd50::func_v5(s32 a) {
     if (a == 2) {
-        func_020580c4(0, 0, -2896, -2896);
+        NNS_G3dGlbLightVector(0, 0, -2896, -2896);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
     UnkStruct_020bb3b4::func_v5(a);
@@ -279,9 +279,9 @@ void UnkStruct_020bb4d0::func_v11(s32 a) {
 
 void UnkStruct_020bb4d0::func_v5(s32 a) {
     if (a == 2) {
-        func_020580c4(0, 0, -2896, -2896);
+        NNS_G3dGlbLightVector(0, 0, -2896, -2896);
         NNS_G3dGlbLightColor(0, 0x7fff);
-        func_020580c4(1, 0, -2896, -2896);
+        NNS_G3dGlbLightVector(1, 0, -2896, -2896);
         NNS_G3dGlbLightColor(1, 0x7fff);
         func_ov128_020bb91c();
         func_020087c0(data_ov128_02104398);

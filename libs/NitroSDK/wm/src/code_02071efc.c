@@ -23,5 +23,5 @@ int WM_SetEntry(WirelessMessageCallback callback, BOOL enabled) {
 
 // Starts key sharing on port: data sharing of 2 bytes per station for all stations in double mode.
 int WM_StartKeySharing(WMDataSharingInfo *buf, u16 port) {
-    return func_02071c74(buf, port, 0xffff, 2, 1);
+    return WM_StartDataSharing(buf, port, 0xffff, 2, 1);
 }

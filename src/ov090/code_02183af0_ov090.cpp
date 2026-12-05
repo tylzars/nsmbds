@@ -207,7 +207,7 @@ s32 UnkStruct_02184390::func_ov090_02184430(s32 a) {
 }
 
 void UnkStruct_02184390::func_ov090_02184390(UnkStruct_02039208 *a, u16 b) {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     reg_G3_MTX_PUSH = 0;
     UnkStruct_02039208 v1;

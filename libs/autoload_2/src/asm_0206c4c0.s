@@ -3,9 +3,9 @@
     .arm
 
 // Waits while the word at data_020961b4 is 1.
-    .global func_0206c4c0
-    .type func_0206c4c0, @function
-func_0206c4c0:
+    .global MicWaitBusy
+    .type MicWaitBusy, @function
+MicWaitBusy:
     // ip = its address
     ldr ip, func_0206c4c0_word
 func_0206c4c0_loop:
@@ -18,4 +18,4 @@ func_0206c4c0_loop:
 func_0206c4c0_word:
     // the word watched
     .word data_020961b4
-    .size func_0206c4c0, . - func_0206c4c0
+    .size MicWaitBusy, . - MicWaitBusy

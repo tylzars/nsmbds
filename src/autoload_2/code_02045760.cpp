@@ -49,8 +49,8 @@ UnkStruct_020391e8 UnkStruct_020391e8::func_02045e88(s32 b) {
             e = 0;
         }
     } else {
-        d = func_01ffc9c0(mUnk_04, b);
-        e = func_01ffc9c0(mUnk_08, b);
+        d = FX_Div(mUnk_04, b);
+        e = FX_Div(mUnk_08, b);
     }
     return UnkStruct_020391e8(d, e);
 }
@@ -97,8 +97,8 @@ s32 UnkStruct_020391e8::func_02045d74(s32 *b) {
 UnkStruct_020391e8 UnkStruct_020391e8::func_02045d1c() {
     s32 c = func_02045e10();
 
-    mUnk_04 = func_01ffc9c0(mUnk_04, c);
-    mUnk_08 = func_01ffc9c0(mUnk_08, c);
+    mUnk_04 = FX_Div(mUnk_04, c);
+    mUnk_08 = FX_Div(mUnk_08, c);
     return *this;
 }
 

@@ -10,7 +10,7 @@ static inline Unk0205a390K *func_0205a390_inline2(Unk0205a390 *a, u32 i) {
 static inline u32 func_0205a390_inline3(const Unk0205a390 *a) {
     return a->mUnk_01;
 }
-s32 func_0205a390(Unk0205a390 *a, const Unk0205a390K *b) {
+s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *a, const Unk0205a390K *b) {
     if (func_0205a390_inline3(a) < 16) {
         u32 i;
         u32 w0 = b->mUnk_00;
@@ -55,7 +55,7 @@ static inline void *func_0205a390_inline5(Unk0205a390 *a, u32 i) {
     Unk0205a390E *e = (Unk0205a390E *)((u8 *)a + a->mUnk_06);
     return (u8 *)e + 4 + e->mUnk_00 * i;
 }
-void *func_0205a4e4(Unk0205a390 *a, Unk0205a390K *b) {
+void *NNS_G3dGetResDataByName(Unk0205a390 *a, Unk0205a390K *b) {
     if (func_0205a390_inline3(a) < 16) {
         u32 i;
         u32 w0 = b->mUnk_00;

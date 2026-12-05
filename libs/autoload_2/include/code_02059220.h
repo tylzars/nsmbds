@@ -31,14 +31,14 @@ typedef struct Unk02059950T {
     /* 34 */ u32 mUnk_34;
 } Unk02059950T;
 
-void func_02059220(Unk02058424 *a, u32 b);
-void func_020595b0(Unk02058424 *a, u32 b);
+void NNSi_G3dFuncSbc_BBY(Unk02058424 *a, u32 b);
+void NNSi_G3dFuncSbc_BB(Unk02058424 *a, u32 b);
 void func_020598e0(u32 *a, Unk01ff8be0 *b);
-void func_02059950(NNSG3dResMdl *a, s32 b, s32 c, s32 d);
+void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *a, s32 b, s32 c, s32 d);
 void func_02059b58(s32 a);
-BOOL func_02059b68(u32 *a);
-void func_02059dc0(void);
-void func_02059df0(void *a, void *b);
+BOOL NNS_G3dResDefaultSetup(u32 *a);
+void NNS_G3dInit(void);
+void NNS_G3dGetCurrentMtx(void *a, void *b);
 void NNS_G3dMdlSetMdlFogEnableFlagAll(NNSG3dResMdl *mdl, s32 flag);
 void func_02059ed0(NNSG3dResMdl *a, u32 b);
 void func_02059f10(NNSG3dResMdl *a, u32 b);

@@ -55,7 +55,7 @@ s32 UnkStruct_020daaec::func_v0() {
         func_ov009_020daaec_inline2(i, v);
         data_ov000_020caa40[i] = 0x7fff;
     }
-    func_020580c4(0, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
@@ -70,7 +70,7 @@ s32 UnkStruct_020daaec::func_v0() {
 }
 
 s32 UnkStruct_020daaec::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov009_020d3a94_inline(&mUnk_dc), func_ov009_020d3a94_inline(&mUnk_ec),
                 func_ov009_020d3a94_inline(&mUnk_cc), 1, &mUnk_9c);
     Vec3 *c = func_ov009_020d3a94_inline(&mUnk_cc);
@@ -85,7 +85,7 @@ s32 UnkStruct_020daaec::func_v9() {
 }
 
 s32 UnkStruct_020daaec::func_v6() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     UnkStruct_02039208 w;
     w.x = 0;
     w.y = 0;

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u16 func_02070084(void);
+u16 WM_GetLinkLevel(void);
 
 #ifdef __cplusplus
 }

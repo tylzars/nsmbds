@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_0206f558(u32 a, Unk0206f558M *b, s32 c);
+void WmReceiveFifo(u32 a, Unk0206f558M *b, s32 c);
 s32 WMi_CheckStateEx(s32 a, ...);
 
 #ifdef __cplusplus

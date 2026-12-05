@@ -4,7 +4,7 @@
 extern u32 data_02085714;
 extern u32 data_02094264;
 
-extern s32 func_01ffc9c0(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern s32 FX_GetDivResult(void);
 extern s64 FX_GetDivResultFx64c(void);
 extern void MI_WaitDma(u32 a);
@@ -25,7 +25,7 @@ void func_02062f5c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) 
     s32 k;
     s32 j;
     s32 i;
-    i = func_01ffc9c0(b, a);
+    i = FX_Div(b, a);
     if (f != 0x1000) {
         i = i * f / 0x1000;
     }

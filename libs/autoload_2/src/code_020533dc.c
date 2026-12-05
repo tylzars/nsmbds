@@ -7,7 +7,7 @@ extern s32 data_0208fe88;
 
 extern void MTX_RotAxis43(MtxFx43 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
 
-void func_020536b0(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
+void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
     ParticleInstance *e;
     Unk020536b0Info *d;
     s32 f;
@@ -83,7 +83,7 @@ static inline void func_020535f8_inline(s32 s, s32 t) {
     *((vu32 *) 0x04000488) = (u32) (u16) (s >> 8) | (u32) (u16) (t >> 8) << 16;
 }
 
-void func_020535f8(s32 a, s32 b, s32 c, s32 d) {
+void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d) {
     *((vu32 *) 0x04000500) = 1;
     func_020535f8_inline(0, 0);
     func_020535f8_inline2(c - 0x1000, d + 0x1000);
@@ -100,7 +100,7 @@ static inline s32 func_02053540_inline(s32 c) {
     return c - 0x1000;
 }
 
-void func_02053540(s32 a, s32 b, s32 c, s32 d) {
+void SPLUtil_DrawXZPlane(s32 a, s32 b, s32 c, s32 d) {
     u32 f;
     *((vu32 *) 0x04000500) = 1;
     *((vu32 *) 0x04000488) = 0;
@@ -146,7 +146,7 @@ void func_02053484(s32 a, s32 b, Unk02053484 *c) {
     MTX_RotAxis43(&c->mUnk_00_m, &d, a, b);
 }
 
-void func_020533dc(s32 a, s32 b, MtxFx43 *c) {
+void SPLUtil_RotateXYZ(s32 a, s32 b, MtxFx43 *c) {
     s32 d;
     s32 e;
     s32 g;

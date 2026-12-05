@@ -2,15 +2,15 @@
 #include "code_02066e98.h"
 
 extern void func_02055ce4(NNSFndHeapHandle a);
-extern void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
+extern void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
 
-NNSFndHeapHandle func_02056560(void *a, void *b, u16 c) {
+NNSFndHeapHandle InitExpHeap(void *a, void *b, u16 c) {
     NNSiFndExpHeapHead *d;
     NNSiMemRegion e;
     NNSiFndExpHeapMBlockHead *f;
 
     d = EXP_HEAP_HEAD((NNSFndHeapHandle) a);
-    func_02055cfc((NNSFndHeapHandle) a, 0x45585048, d + 1, b, c);
+    NNSi_FndInitHeapHead((NNSFndHeapHandle) a, 0x45585048, d + 1, b, c);
     d->mGroupID = 0;
     d->mFeature = 0;
     d->mFeature &= ~1;
@@ -72,7 +72,7 @@ u32 AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBloc
     return (u32) mblock;
 }
 
-void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
+void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
     NNSiFndExpHeapMBlockHead *f;
@@ -108,7 +108,7 @@ void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
     return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, b, 0);
 }
 
-void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
+void *AllocFromTail(NNSFndHeapHandle a, u32 b, u32 c) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
     NNSiFndExpHeapMBlockHead *f;
@@ -179,7 +179,7 @@ BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
     return 1;
 }
 
-NNSFndHeapHandle func_02056128(void *a, u32 b, u16 c) {
+NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *a, u32 b, u16 c) {
     u32 d;
     u32 e;
 
@@ -190,7 +190,7 @@ NNSFndHeapHandle func_02056128(void *a, u32 b, u16 c) {
     if (e > d || d - e < 0x4c) {
         return 0;
     }
-    return func_02056560((void *) e, (void *) d, c);
+    return InitExpHeap((void *) e, (void *) d, c);
 }
 
 void func_0205611c(NNSFndHeapHandle a) {
@@ -203,12 +203,12 @@ void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c) {
     }
     b = (b + 3) & ~3;
     if (c >= 0) {
-        return func_02056318(a, b, c);
+        return AllocFromHead(a, b, c);
     }
-    return func_0205625c(a, b, -c);
+    return AllocFromTail(a, b, -c);
 }
 
-u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
+u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle a, void *b, u32 c) {
     NNSiFndExpHeapMBlockHead *f;
     u32 k;
     void *j;

@@ -35,7 +35,7 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     rs->mFuncJntScale(out, p, c, node->mFlag);
 }
 
-void func_0205b12c(NNSG3dJntAnmResult *a) {
+void getMdlRot_(NNSG3dJntAnmResult *a) {
     NNSG3dRS *rs;
     u32 k;
     NNSG3dResDict *nodeInfo;
@@ -84,7 +84,7 @@ static inline s16 func_0205afb4_inline(const u8 *p, u32 k) {
     return *((volatile s16 *) (&((s16 *) p)[k]));
 }
 
-void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     const u8 *p;
     u32 f;
     u32 n;
@@ -152,7 +152,7 @@ plain:
     }
 }
 
-void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     const u8 *p;
     s32 w;
     u32 f;

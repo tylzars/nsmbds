@@ -6,7 +6,7 @@ extern Unk0206dfdc data_020962e0;
 extern u32 data_02096260;
 
 
-void func_0206e038(u32 a) {
+void CARD_Enable(u32 a) {
     data_02096260 = a;
 }
 

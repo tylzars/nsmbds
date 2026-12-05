@@ -93,7 +93,7 @@ void func_02023c54(void) {
 
 void func_02023c28(void) {
     if (data_0203d07c != 0) {
-        func_01ff9010();
+        NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = 3;
         data_0208b584 = 1;
     }

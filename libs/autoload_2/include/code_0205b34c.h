@@ -61,8 +61,8 @@ typedef struct Unk0205b4acC {
 } Unk0205b4acC;
 
 void func_0205b34c(Unk0205b34cA *a, Unk0205b34cB *b, Unk0205b34cC *c);
-void func_0205b3e0(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c);
-void func_0205b4ac(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c);
+void NNSi_G3dAnmCalcNsBma(Unk0205b3e0A *a, Unk0205b3e0B *b, u32 c);
+void NNSi_G3dAnmObjInitNsBca(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c);
 
 #ifdef __cplusplus
 }

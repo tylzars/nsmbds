@@ -253,9 +253,9 @@ s32 UnkStruct_0218a710::func_v0() {
     mUnk_728 = mUnk_72c;
     s32 v4 = v3 << 12;
     mUnk_734 = v2 * 0xffe0 + 0x200;
-    mUnk_738 = func_01ffc9c0(0x400000, v4) >> 12;
-    mUnk_73a = func_01ffc9c0(-0x400000, v4) >> 12;
-    mUnk_73c = func_01ffc9c0(-0x200000, v4) >> 12;
+    mUnk_738 = FX_Div(0x400000, v4) >> 12;
+    mUnk_73a = FX_Div(-0x400000, v4) >> 12;
+    mUnk_73c = FX_Div(-0x200000, v4) >> 12;
     s32 v5;
     for (v5 = 0; v5 < 32; v5++) {
         mUnk_740[v5] = 0;

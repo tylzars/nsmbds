@@ -10,22 +10,24 @@ extern Unk0205f7fcP data_02093c80[4];
 Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
-extern void func_0205e0b4(NNSSndStrm *a);
+extern void NNS_SndStrmStart(NNSSndStrm *a);
 extern void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 extern void SNDi_SetSurroundDecay(s32 a);
-extern void func_0205e90c(void);
-extern s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
+extern void NNS_SndCaptureStopEffect(void);
+extern s32 NNS_SndCaptureStartEffect(void *a, s32 b, s32 c, s32 d, s32 e,
+                                     void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
 
-s32 func_02060bec(void *a, void *b, s32 c) {
+s32 NNS_SndCaptureStartOutputEffect(void *a, void *b, s32 c) {
     NNS_SndCaptureChangeOutputEffect(c);
-    return func_0205e948(a, (s32) b, 0, 32000, 2, (void (*)(void *, void *, s32, s32, void *)) func_02060a44, &data_02085638);
+    return NNS_SndCaptureStartEffect(a, (s32) b, 0, 32000, 2,
+                                     (void (*)(void *, void *, s32, s32, void *)) EffectCallback, &data_02085638);
 }
 
 void func_02060bbc(void) {
     if (data_02085638.mUnk_00 == 1) {
         SNDi_SetSurroundDecay(0);
     }
-    func_0205e90c();
+    NNS_SndCaptureStopEffect();
 }
 
 void NNS_SndCaptureChangeOutputEffect(s32 type) {
@@ -42,10 +44,10 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
     data_02085638.mUnk_00 = type;
     switch (type) {
         case 1:
-            data_02085638.mUnk_04 = func_020608a0;
+            data_02085638.mUnk_04 = SurroundProc;
             break;
         case 2:
-            data_02085638.mUnk_04 = func_020606a8;
+            data_02085638.mUnk_04 = HeadphoneProc;
             break;
         case 3:
             data_02085638.mUnk_04 = func_02060660;
@@ -64,7 +66,7 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
     SNDi_SetSurroundDecay(0x3000);
 }
 
-void func_02060a44(void *a, void *b, s32 c, s32 d, Unk02085638 *e) {
+void EffectCallback(void *a, void *b, s32 c, s32 d, Unk02085638 *e) {
     if (e->mUnk_08 != 0) {
         e->mUnk_08(a, b, c, d, e->mUnk_0c);
     }
@@ -79,7 +81,7 @@ void func_02060a44(void *a, void *b, s32 c, s32 d, Unk02085638 *e) {
 void func_02060a40(void) {
 }
 
-void func_020608a0(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
+void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     s16 t[2];
     s32 n;
     s32 i;
@@ -150,7 +152,7 @@ void func_020608a0(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     }
 }
 
-void func_020606a8(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
+void HeadphoneProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     u32 n;
     u32 m;
     s32 j;
@@ -236,7 +238,7 @@ void func_02060660(s16 *a, s16 *b, u32 c) {
     MIi_CpuCopyFast((const u32 *) a, (u32 *) b, c);
 }
 
-void func_0206054c(void) {
+void NNSi_SndArcStrmMain(void) {
     s16 *t;
     s32 i;
     s32 r;
@@ -247,11 +249,11 @@ void func_0206054c(void) {
             continue;
         }
         if (p->mUnk_000.mFinishCounter == 0) {
-            func_02060474(p);
+            ForceStopStrm_(p);
             continue;
         }
         if (p->mUnk_000.mStartFlag && p->mUnk_000.mPrepareFlag != 0) {
-            func_0205e0b4(&p->mUnk_000.mStream);
+            NNS_SndStrmStart(&p->mUnk_000.mStream);
             p->mUnk_000.mPlayFlag = 1;
             p->mUnk_000.mStartFlag = 0;
         }
@@ -260,14 +262,14 @@ void func_0206054c(void) {
         }
         NNSi_SndFaderUpdate(&p->mUnk_000.mFader);
         r = data_02084478[p->mUnk_000.mInitVolume];
-        a = data_02084478[func_02060cb0(&p->mUnk_000.mFader) >> 8];
+        a = data_02084478[NNSi_SndFaderGet(&p->mUnk_000.mFader) >> 8];
         r = a + r;
         if (r != p->mUnk_000.mVolume) {
             NNS_SndStrmSetVolume(&p->mUnk_000.mStream, r);
             p->mUnk_000.mVolume = r;
         }
         if (p->mUnk_000.mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mUnk_000.mFader) != 0) {
-            func_02060474(p);
+            ForceStopStrm_(p);
         }
     }
 }

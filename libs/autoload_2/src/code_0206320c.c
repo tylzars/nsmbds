@@ -106,7 +106,7 @@ void GX_LoadBG1Char(const void *src, u32 offset, u32 size) {
 }
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 r = func_0206123c();
+    s32 r = GX_ResetBankForBGExtPltt();
 
     data_02094278 = r;
     switch (r) {
@@ -149,7 +149,7 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 r = func_02061218();
+    s32 r = GX_ResetBankForOBJExtPltt();
 
     data_0209426c = r;
     if (r == 0) {

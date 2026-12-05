@@ -484,7 +484,7 @@ BOOL UnkStruct_02185244::func_v20() {
 }
 
 s32 UnkStruct_02185244::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_544.func_ov090_0217e75c(mUnk_6f8);
     return TRUE;

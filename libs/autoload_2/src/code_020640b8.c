@@ -5,10 +5,10 @@
 extern void OSi_FreeCardBus(void);
 extern void OSi_AllocateCardBus(void);
 
-s32 func_020640d4(u16 a) {
-    return func_02064280(a, &((OSSystemWork *) 0x027ffc00)->mLockCard, OSi_AllocateCardBus);
+s32 OS_LockCard(u16 a) {
+    return OS_LockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCard, OSi_AllocateCardBus);
 }
 
-s32 func_020640b8(u16 a) {
-    return func_020641e0(a, &((OSSystemWork *) 0x027ffc00)->mLockCard, OSi_FreeCardBus);
+s32 OS_UnlockCard(u16 a) {
+    return OS_UnlockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCard, OSi_FreeCardBus);
 }

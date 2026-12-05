@@ -17,7 +17,7 @@ extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 
 void GX_BeginLoadTex(void) {
-    s32 r = func_02061204();
+    s32 r = GX_ResetBankForTex();
 
     data_02094288 = r;
     data_0209427c = data_02084418[r].mUnk_00 << 12;
@@ -74,7 +74,7 @@ void GX_EndLoadTex(void) {
 }
 
 void GX_BeginLoadTexPltt(void) {
-    s32 r = func_020611f0();
+    s32 r = GX_ResetBankForTexPltt();
 
     data_02094284 = r;
     data_02094280 = data_02084408[r >> 4] << 12;

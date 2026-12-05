@@ -32,7 +32,7 @@ void func_0207e918(Unk0207e74cR *a);
 u8 *func_0207e880(u8 *a, u32 *b);
 u8 *func_0207e7e8(u8 *a, u32 *b);
 s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr);
-s32 func_0207e754(void *a, u8 *b, u32 *c);
+s32 SwiWriteBytes(void *a, u8 *b, u32 *c);
 u32 func_0207e74c(void);
 
 #ifdef __cplusplus

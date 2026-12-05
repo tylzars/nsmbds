@@ -20,7 +20,7 @@ s32 UnkStruct_0217eb74::func_v3() {
 }
 
 s32 UnkStruct_0217eb74::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     func_ov086_0217e0dc();
     {
         UnkStruct_02003080 v1 = *&mUnk_5c;

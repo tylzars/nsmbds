@@ -12,10 +12,10 @@ extern u8 data_020802e1[][4];
 extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
-s32 func_01ffc9c0(s32 a, s32 b);
-void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void func_0205b12c(NNSG3dJntAnmResult *a);
+s32 FX_Div(s32 a, s32 b);
+void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
+void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
+void getMdlRot_(NNSG3dJntAnmResult *a);
 void getMdlScale_(NNSG3dJntAnmResult *out);
 
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {
@@ -37,7 +37,7 @@ static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     a->mElements[8] = (g * d - c * f) >> 12;
 }
 
-void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     MtxFx33 x;
     MtxFx33 y;
     const s16 *k;
@@ -83,8 +83,8 @@ void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                     i = f >> 2;
                     f = i++;
                 }
-                j |= func_01ffb15c(a, k, l, m[f]);
-                j |= func_01ffb15c(&x, k, l, m[i]);
+                j |= getRotDataByIdx_(a, k, l, m[f]);
+                j |= getRotDataByIdx_(&x, k, l, m[i]);
                 a->mElements[0] = a->mElements[0] * 3 + x.mElements[0];
                 a->mElements[1] = a->mElements[1] * 3 + x.mElements[1];
                 a->mElements[2] = a->mElements[2] * 3 + x.mElements[2];
@@ -111,8 +111,8 @@ void func_01ffb2f4(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     goto single;
 pair:
     j = 0;
-    j |= func_01ffb15c(a, k, l, m[h]);
-    j |= func_01ffb15c(&y, k, l, (&m[h])[1]);
+    j |= getRotDataByIdx_(a, k, l, m[h]);
+    j |= getRotDataByIdx_(&y, k, l, (&m[h])[1]);
     a->mElements[0] += y.mElements[0];
     a->mElements[1] += y.mElements[1];
     a->mElements[2] += y.mElements[2];
@@ -131,7 +131,7 @@ pair:
     func_01ffb2f4_inline(a);
     return;
 single:
-    if (!func_01ffb15c(a, k, l, m[f])) {
+    if (!getRotDataByIdx_(a, k, l, m[f])) {
         return;
     }
     func_01ffb2f4_inline(a);
@@ -141,7 +141,7 @@ static inline const s16 *func_01ffb15c_inline(const s16 *b, u32 d) {
     return b + d;
 }
 
-BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
+BOOL getRotDataByIdx_(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     const s16 *p;
     s32 e;
     s32 f;
@@ -198,7 +198,7 @@ BOOL func_01ffb15c(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     return 1;
 }
 
-BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
+BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
     u32 g[6];
     u32 e[6];
     u32 t;
@@ -221,9 +221,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         if (!(f & 6)) {
             if (!(f & 8)) {
                 if (t) {
-                    func_0205ae44(&d->mTrans.x, c, p, a);
+                    getTransDataEx_(&d->mTrans.x, c, p, a);
                 } else {
-                    func_0205afb4(&d->mTrans.x, c, p, a);
+                    getTransData_(&d->mTrans.x, c, p, a);
                 }
                 p += 2;
             } else {
@@ -231,9 +231,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x10)) {
                 if (t) {
-                    func_0205ae44(&d->mTrans.y, c, p, a);
+                    getTransDataEx_(&d->mTrans.y, c, p, a);
                 } else {
-                    func_0205afb4(&d->mTrans.y, c, p, a);
+                    getTransData_(&d->mTrans.y, c, p, a);
                 }
                 p += 2;
             } else {
@@ -241,9 +241,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x20)) {
                 if (t) {
-                    func_0205ae44(&d->mTrans.z, c, p, a);
+                    getTransDataEx_(&d->mTrans.z, c, p, a);
                 } else {
-                    func_0205afb4(&d->mTrans.z, c, p, a);
+                    getTransData_(&d->mTrans.z, c, p, a);
                 }
                 p += 2;
             } else {
@@ -257,14 +257,14 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         if (!(f & 0xc0)) {
             if (!(f & 0x100)) {
                 if (t) {
-                    func_0205a744((s32 *)&d->mRot, c, (Unk0205a744P *)p, (Unk0205a744H *)a);
+                    getRotDataEx_((s32 *) &d->mRot, c, (Unk0205a744P *) p, (Unk0205a744H *) a);
                 } else {
-                    func_01ffb2f4(&d->mRot, c, p, a);
+                    getRotData_(&d->mRot, c, p, a);
                 }
                 p += 2;
             } else {
-                if (func_01ffb15c(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_0c), (const s16 *) ((u8 *) a + a->mUnk_10),
-                                  *p)) {
+                if (getRotDataByIdx_(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_0c),
+                                     (const s16 *) ((u8 *) a + a->mUnk_10), *p)) {
                     s32 w5 = d->mRot.mElements[5];
                     s32 w0 = d->mRot.mElements[0];
                     s32 w3 = d->mRot.mElements[3];
@@ -280,14 +280,14 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         } else if (f & 0x40) {
             d->mFlag |= 2;
         } else {
-            func_0205b12c(d);
+            getMdlRot_(d);
         }
         if (!(f & 0x600)) {
             if (!(f & 0x800)) {
                 if (t) {
-                    func_0205aa80((s32 *)&g[0], c, (Unk0205a744P *)p, (Unk0205a744H *)a);
+                    getScaleDataEx_((s32 *) &g[0], c, (Unk0205a744P *) p, (Unk0205a744H *) a);
                 } else {
-                    func_0205ac2c((s32 *)&g[0], c, (Unk0205a744P *)p, (u8 *)a);
+                    getScaleData_((s32 *) &g[0], c, (Unk0205a744P *) p, (u8 *) a);
                 }
                 e[0] = g[0];
                 e[3] = g[1];
@@ -297,9 +297,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x1000)) {
                 if (t) {
-                    func_0205aa80((s32 *)&g[2], c, (Unk0205a744P *)(p + 2), (Unk0205a744H *)a);
+                    getScaleDataEx_((s32 *) &g[2], c, (Unk0205a744P *) (p + 2), (Unk0205a744H *) a);
                 } else {
-                    func_0205ac2c((s32 *)&g[2], c, (Unk0205a744P *)(p + 2), (u8 *)a);
+                    getScaleData_((s32 *) &g[2], c, (Unk0205a744P *) (p + 2), (u8 *) a);
                 }
                 e[1] = g[2];
                 e[4] = g[3];
@@ -309,9 +309,9 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
             }
             if (!(f & 0x2000)) {
                 if (t) {
-                    func_0205aa80((s32 *)&g[4], c, (Unk0205a744P *)(p + 4), (Unk0205a744H *)a);
+                    getScaleDataEx_((s32 *) &g[4], c, (Unk0205a744P *) (p + 4), (Unk0205a744H *) a);
                 } else {
-                    func_0205ac2c((s32 *)&g[4], c, (Unk0205a744P *)(p + 4), (u8 *)a);
+                    getScaleData_((s32 *) &g[4], c, (Unk0205a744P *) (p + 4), (u8 *) a);
                 }
                 e[2] = g[4];
                 e[5] = g[5];
@@ -329,7 +329,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
     (r = data_0208feac)->mFuncJntScale(d, e, r->mC, (d->mFlag & 1) ? (4) : (0));
 }
 
-BOOL func_01ffad38(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     const Unk01ffad7c *d;
     s32 e;
     s32 f;
@@ -342,10 +342,10 @@ BOOL func_01ffad38(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     } else if (e < 0) {
         e = 0;
     }
-    return func_01ffad7c(d, c, e, a);
+    return getJntSRTAnmResult_(d, c, e, a);
 }
 
-BOOL func_01ffaa50(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     NNSG3dJntAnmResult l;
     NNSG3dAnmObj *n;
     NNSG3dAnmObj *x;
@@ -389,7 +389,7 @@ BOOL func_01ffaa50(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
             if (s == 0x1000) {
                 w = b->mRatio;
             } else {
-                w = func_01ffc9c0(b->mRatio, s);
+                w = FX_Div(b->mRatio, s);
             }
             blendScaleVec_(&a->mScale, &l.mScale, w, l.mFlag & 1);
             blendScaleVec_(&a->mScaleEx0, &l.mScaleEx0, w, l.mFlag & 8);

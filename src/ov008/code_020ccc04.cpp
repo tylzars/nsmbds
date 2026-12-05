@@ -38,10 +38,10 @@ s32 UnkStruct_020e58f0::func_v0() {
         }
         data_ov000_020caa40[i] = 0x7fff;
     }
-    func_020580c4(0, v.x, v.y, v.z);
-    func_020580c4(1, v.x, v.y, v.z);
-    func_020580c4(2, v.x, v.y, v.z);
-    func_020580c4(3, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(0, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(1, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(2, v.x, v.y, v.z);
+    NNS_G3dGlbLightVector(3, v.x, v.y, v.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightColor(2, 0x7fff);
@@ -63,7 +63,7 @@ static inline Vec3 *func_ov008_020ccf6c_inline(UnkStruct_02039208 *p) {
 }
 
 s32 UnkStruct_020e58f0::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov008_020ccf6c_inline(&mUnk_dc), func_ov008_020ccf6c_inline(&mUnk_ec),
                 func_ov008_020ccf6c_inline(&mUnk_cc), 1, &mUnk_9c);
     Vec3 *c = func_ov008_020ccf6c_inline(&mUnk_cc);
@@ -86,7 +86,7 @@ static inline void func_ov008_020ccd7c_inline(UnkStruct_02039208 *v, s32 a, s32 
 s32 UnkStruct_020e58f0::func_v6() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     func_ov008_020cccd4();
     if ((data_02087650[data_02087634].mUnk_00 & 0x100) != 0 || (data_02087650[data_02087634].mUnk_00 & 0x200) != 0) {
         u16 j = data_02087650[data_02087634].mUnk_00;

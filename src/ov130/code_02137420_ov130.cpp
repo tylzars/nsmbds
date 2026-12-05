@@ -127,7 +127,7 @@ void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_020392
         v1 = v1.func_02045958(&v2, &v3);
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {
-            s32 v5 = func_01ffc9c0(0x1000, s);
+            s32 v5 = FX_Div(0x1000, s);
             a->mUnk_00 = MUL_FIXED12_ROUNDED(v1.x, v5);
             a->mUnk_04 = MUL_FIXED12_ROUNDED(v1.y, v5);
             a->mUnk_08 = MUL_FIXED12_ROUNDED(v1.z, v5);

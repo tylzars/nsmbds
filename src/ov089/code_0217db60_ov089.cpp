@@ -23,7 +23,7 @@ s32 UnkStruct_0217fa64::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
     v1.x = v1.x & -0x1000;
     v1.y = v1.y & -0x1000;
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     mUnk_3f4.func_ov010_020daf10(&v1, &mUnk_4a0, mUnk_4b8, 0);
     return TRUE;

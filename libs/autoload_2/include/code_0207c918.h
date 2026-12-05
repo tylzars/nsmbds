@@ -22,11 +22,11 @@ typedef struct Unk020980c0 {
 } Unk020980c0;
 
 s32 func_0207c918(void);
-void func_0207ca34(void);
+void CTRDGi_InitCommon(void);
 void func_0207ca74(void);
 void func_0207ca94(s32 a, u32 b, s32 c);
 void func_0207caf4(s32 a, u32 b, s32 c);
-void func_0207cb30(void);
+void CTRDGi_InitModuleInfo(void);
 void CTRDG_Init(void);
 
 #ifdef __cplusplus

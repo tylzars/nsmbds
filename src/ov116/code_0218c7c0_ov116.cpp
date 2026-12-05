@@ -107,7 +107,7 @@ void func_ov116_0218cb74(void) {
 }
 
 s32 UnkStruct_0218efd4::func_v9() {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x &= -0x1000;

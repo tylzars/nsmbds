@@ -378,7 +378,7 @@ void UnkStruct_020f5720::func_ov128_020f6bb0() {
     if (mUnk_24 == 0) {
         return;
     }
-    s32 v1 = func_01ffc9c0(4096, mUnk_1c);
+    s32 v1 = FX_Div(4096, mUnk_1c);
     func_ov127_0209a0c0(data_ov127_020b53bc, mUnk_00.mUnk_04 / 4096, mUnk_00.mUnk_08 / 4096, -1, 1, (void *) v1,
                         mUnk_22);
 }

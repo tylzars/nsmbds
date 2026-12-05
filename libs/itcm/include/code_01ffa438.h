@@ -28,7 +28,7 @@ void OSi_EnterDmaCallback(u32 a, void (*b)(u32), u32 c);
 void OS_SetIrqFunction(u32 a, void (*b)(u32));
 u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
 u32 OS_RestoreInterrupts(u32 a);
-u32 func_01ffa6b8(void);
+u32 OS_IsRunOnEmulator(void);
 void OS_Halt(void);
 u32 OS_GetProcMode(void);
 void (*OS_GetIrqFunction(u32 a))(u32);

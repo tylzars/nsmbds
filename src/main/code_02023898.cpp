@@ -39,7 +39,7 @@ s32 UnkStruct_02023a8c::func_v3(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = -0x1000;
     } else {
-        mUnk_08 = func_01ffc9c0(-0x1000, a << 12);
+        mUnk_08 = FX_Div(-0x1000, a << 12);
     }
     return func_v5();
 }
@@ -48,7 +48,7 @@ s32 UnkStruct_02023a8c::func_v4(s32 a, s32 b) {
     if (a == 0) {
         mUnk_08 = 0x1000;
     } else {
-        mUnk_08 = func_01ffc9c0(0x1000, a << 12);
+        mUnk_08 = FX_Div(0x1000, a << 12);
     }
     return func_v6();
 }

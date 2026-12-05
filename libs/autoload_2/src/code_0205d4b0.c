@@ -43,9 +43,9 @@ extern void SND_SetTrackVolume(s32 a, u32 b, s32 c);
 extern void SND_SetTrackMuteEx(s32 a, u32 b, s32 c);
 extern void SND_SetPlayerChannelPriority(s32 a, s32 b);
 struct Unk0205f15c;
-extern s32 func_0205f388(struct Unk0205f15c *a);
-extern void *func_0205f320(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
-extern struct Unk0205f15c *func_0205f45c(void *a, u32 b);
+extern s32 NNS_SndHeapClear(struct Unk0205f15c *a);
+extern void *NNS_SndHeapAlloc(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
+extern struct Unk0205f15c *NNS_SndHeapCreate(void *a, u32 b);
 extern void NNS_SndFreeAlarm(s32 alarm);
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern void SND_StartTimer(u32 a, u32 b, u32 c, u32 d);
@@ -60,7 +60,7 @@ extern s32 _u32_div_f(s32 a, s32 b);
 extern void SND_SetupChannelPcm(s32 a, s32 b, const void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 
-void func_0205d4b0(NNSSndSeqPlayer *a) {
+void ShutdownPlayer(NNSSndSeqPlayer *a) {
     Unk0205d4b0H *h = a->mHandle;
     Unk0205d6e4G *g;
 
@@ -69,19 +69,19 @@ void func_0205d4b0(NNSSndSeqPlayer *a) {
         a->mHandle = 0;
     }
     g = a->mPlayer;
-    func_02055b08(&g->mUnk_00, a);
+    NNS_FndRemoveListObject(&g->mUnk_00, a);
     a->mPlayer = 0;
     if (a->mHeap != 0) {
-        func_02055c40(&g->mUnk_0c, a->mHeap);
+        NNS_FndAppendListObject(&g->mUnk_0c, a->mHeap);
         a->mHeap->mUnk_0c = 0;
         a->mHeap = 0;
     }
-    func_02055b08(&data_02092bf8, a);
-    func_02055c40(&data_02092bec, a);
+    NNS_FndRemoveListObject(&data_02092bf8, a);
+    NNS_FndAppendListObject(&data_02092bec, a);
     a->mStatus = 0;
 }
 
-NNSSndSeqPlayer *func_0205d53c(s32 a) {
+NNSSndSeqPlayer *AllocSeqPlayer(s32 a) {
     NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&data_02092bec, 0);
 
     if (p == 0) {
@@ -91,9 +91,9 @@ NNSSndSeqPlayer *func_0205d53c(s32 a) {
         }
         ForceStopSeq(p);
     }
-    func_02055b08(&data_02092bec, p);
+    NNS_FndRemoveListObject(&data_02092bec, p);
     p->mPrio = a;
-    func_0205d5e8(p);
+    InsertPrioList(p);
     return p;
 }
 
@@ -102,10 +102,10 @@ void ForceStopSeq(NNSSndSeqPlayer *seq) {
         SND_SetPlayerVolume(seq->mPlayerNo, -723);
     }
     SND_StopSeq(seq->mPlayerNo);
-    func_0205d4b0(seq);
+    ShutdownPlayer(seq);
 }
 
-void func_0205d5e8(NNSSndSeqPlayer *a) {
+void InsertPrioList(NNSSndSeqPlayer *a) {
     NNSSndSeqPlayer *p;
 
     for (p = NNS_FndGetNextListObject(&data_02092bf8, 0); p != 0; p = NNS_FndGetNextListObject(&data_02092bf8, p)) {
@@ -113,10 +113,10 @@ void func_0205d5e8(NNSSndSeqPlayer *a) {
             break;
         }
     }
-    func_02055b70(&data_02092bf8, p, a);
+    NNS_FndInsertListObject(&data_02092bf8, p, a);
 }
 
-void func_0205d644(Unk0205d6e4G *a, NNSSndSeqPlayer *b) {
+void InsertPlayerList(Unk0205d6e4G *a, NNSSndSeqPlayer *b) {
     NNSSndSeqPlayer *p;
 
     for (p = NNS_FndGetNextListObject(&a->mUnk_00, 0); p != 0; p = NNS_FndGetNextListObject(&a->mUnk_00, p)) {
@@ -124,11 +124,11 @@ void func_0205d644(Unk0205d6e4G *a, NNSSndSeqPlayer *b) {
             break;
         }
     }
-    func_02055b70(&a->mUnk_00, p, b);
+    NNS_FndInsertListObject(&a->mUnk_00, p, b);
     b->mPlayer = a;
 }
 
-void func_0205d69c(NNSSndSeqPlayer *a) {
+void InitPlayer(NNSSndSeqPlayer *a) {
     a->mPauseFlag = 0;
     a->mStartFlag = 0;
     a->mPrepareFlag = 0;
@@ -137,20 +137,20 @@ void func_0205d69c(NNSSndSeqPlayer *a) {
     a->mInitVolume = 127;
     a->mExtVolume = 127;
     NNSi_SndFaderInit(&a->mFader);
-    func_02060ce4(&a->mFader, 32512, 1);
+    NNSi_SndFaderSet(&a->mFader, 32512, 1);
 }
 
-void *func_0205d6e4(s32 a, NNSSndSeqPlayer *b) {
+void *NNSi_SndPlayerAllocHeap(s32 a, NNSSndSeqPlayer *b) {
     Unk0205d6e4G *g = &data_02093044[a];
     Unk0205d6e4B *p = NNS_FndGetNextListObject(&g->mUnk_0c, 0);
 
     if (p == 0) {
         return 0;
     }
-    func_02055b08(&g->mUnk_0c, p);
+    NNS_FndRemoveListObject(&g->mUnk_0c, p);
     p->mUnk_0c = b;
     b->mHeap = p;
-    func_0205f388(p->mUnk_08);
+    NNS_SndHeapClear(p->mUnk_08);
     return p->mUnk_08;
 }
 
@@ -176,8 +176,8 @@ void func_0205d774(NNSSndSeqPlayer *a, s32 b) {
         ForceStopSeq(a);
         return;
     }
-    func_02060ce4(&a->mFader, 0, b);
-    func_0205d400(a, 0);
+    NNSi_SndFaderSet(&a->mFader, 0, b);
+    SetPlayerPriority(a, 0);
     a->mStatus = 2;
 }
 
@@ -190,17 +190,17 @@ void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, 
     if (n != 0) {
         SND_SetTrackAllocatableChannel(seq->mPlayerNo, 65535, n);
     }
-    func_0205d69c(seq);
+    InitPlayer(seq);
     seq->mCommandTag = SND_GetCurrentCommandTag();
     seq->mPrepareFlag = 1;
     seq->mStatus = 1;
 }
 
-void func_0205d81c(NNSSndSeqPlayer *a) {
-    func_0205d4b0(a);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *a) {
+    ShutdownPlayer(a);
 }
 
-NNSSndSeqPlayer *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c) {
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *a, s32 b, s32 c) {
     Unk0205d6e4G *g = &data_02093044[b];
     NNSSndSeqPlayer *p;
 
@@ -217,11 +217,11 @@ NNSSndSeqPlayer *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c) {
         }
         ForceStopSeq(p);
     }
-    p = func_0205d53c(c);
+    p = AllocSeqPlayer(c);
     if (p == 0) {
         return 0;
     }
-    func_0205d644(g, p);
+    InsertPlayerList(g, p);
     p->mHandle = a;
     a->mUnk_00 = p;
     return p;
@@ -247,14 +247,14 @@ void NNSi_SndPlayerMain(void) {
             }
         }
         if (p->mStartFlag != 0 && (mask & (1 << p->mPlayerNo)) == 0) {
-            func_0205d4b0(p);
+            ShutdownPlayer(p);
         } else {
             NNSi_SndFaderUpdate(&p->mFader);
             {
                 s32 v1 = func_0205d8d4_inline(p->mExtVolume);
                 s32 v2 = func_0205d8d4_inline(p->mInitVolume);
                 s32 v3 = func_0205d8d4_inline(p->mPlayer->mUnk_20);
-                s32 v4 = func_0205d8d4_inline(func_02060cb0(&p->mFader) >> 8);
+                s32 v4 = func_0205d8d4_inline(NNSi_SndFaderGet(&p->mFader) >> 8);
                 v = v4 + (v3 + (v2 + v1));
             }
             if (v < -723) {
@@ -278,7 +278,7 @@ void NNSi_SndPlayerMain(void) {
     } while (n != 0);
 }
 
-void func_0205da40(void) {
+void NNSi_SndPlayerInit(void) {
     s32 i;
     NNSSndSeqPlayer *p;
     Unk0205d6e4G *g;
@@ -289,7 +289,7 @@ void func_0205da40(void) {
     for (i = 0; i < 16; i++, p++) {
         p->mStatus = 0;
         p->mPlayerNo = i;
-        func_02055c40(&data_02092bec, p);
+        NNS_FndAppendListObject(&data_02092bec, p);
     }
     g = data_02093044;
     for (i = 0; i < 32; i++, g++) {
@@ -389,7 +389,7 @@ void func_0205dcc4(Unk0205d4b0H *a, s32 b, s32 c) {
     if (p->mStatus == 2) {
         return;
     }
-    func_02060ce4(&p->mFader, b << 8, c);
+    NNSi_SndFaderSet(&p->mFader, b << 8, c);
 }
 
 void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *handle, s32 volume) {
@@ -468,8 +468,9 @@ void func_0205de98(Unk0205d4b0H *a, s32 b) {
     func_0205d774(a->mUnk_00, b);
 }
 
-s32 func_0205dea8(s32 a, void *b, s32 c) {
-    Unk0205d6e4B *p = func_0205f320((struct Unk0205f15c *) b, c + 20, (void (*)(void *, s32, void *, s32)) func_0205d460, 0, 0);
+s32 NNS_SndPlayerCreateHeap(s32 a, void *b, s32 c) {
+    Unk0205d6e4B *p =
+        NNS_SndHeapAlloc((struct Unk0205f15c *) b, c + 20, (void (*)(void *, s32, void *, s32)) func_0205d460, 0, 0);
     void *h;
 
     if (p == 0) {
@@ -478,12 +479,12 @@ s32 func_0205dea8(s32 a, void *b, s32 c) {
     p->mUnk_0c = 0;
     p->mUnk_10 = a;
     p->mUnk_08 = 0;
-    h = func_0205f45c(p->mUnk_14, c);
+    h = NNS_SndHeapCreate(p->mUnk_14, c);
     if (h == 0) {
         return 0;
     }
     p->mUnk_08 = h;
-    func_02055c40(&data_02093044[a].mUnk_0c, p);
+    NNS_FndAppendListObject(&data_02093044[a].mUnk_0c, p);
     return 1;
 }
 
@@ -497,11 +498,11 @@ void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
 
 void func_0205df74(NNSSndStrm *a) {
     NNS_SndFreeAlarm(a->mAlarmNo);
-    func_02055b08(&data_020934c4, a);
+    NNS_FndRemoveListObject(&data_020934c4, a);
     a->mActiveFlag = 0;
 }
 
-void func_0205dfa4(NNSSndStrm *a) {
+void ForceStopStrm(NNSSndStrm *a) {
     s32 r;
 
     if (a->mStartFlag != 0) {
@@ -531,15 +532,15 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
 
 void func_0205e08c(NNSSndStrm *a) {
     if (a->mActiveFlag != 0) {
-        func_0205dfa4(a);
+        ForceStopStrm(a);
     }
 }
 
-void func_0205e0b4(NNSSndStrm *a) {
+void NNS_SndStrmStart(NNSSndStrm *a) {
     SND_StartTimer(a->mChBitMask, 0, 1 << a->mAlarmNo, 0);
     if (a->mStartFlag == 0) {
-        func_0206cad4(&a->mPreSleepInfo);
-        func_0206cabc(&a->mPostSleepInfo);
+        PM_PrependPreSleepCallback(&a->mPreSleepInfo);
+        PM_AppendPostSleepCallback(&a->mPostSleepInfo);
         a->mStartFlag = 1;
     }
 }
@@ -567,7 +568,7 @@ void func_0205e130(void) {
     }
 }
 
-void func_0205e19c(Unk0205e464 *a) {
+void AlarmCallback(Unk0205e464 *a) {
     u8 *p;
     u8 *q;
     s32 n;
@@ -661,8 +662,8 @@ void NNSi_SndCaptureStop(void) {
     g->mUnk_00 = 0;
 }
 
-s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
-                  void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o) {
+s32 NNSi_SndCaptureStart(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
+                         void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o) {
     s32 fp;
     Unk0205e464B l36;
     Unk0205e464A l40;
@@ -722,7 +723,7 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
     SND_SetupChannelPcm(3, l40, c, h != 0 ? 1 : 2, 0, (u32) d >> 2, j, 0, fp, l);
     SND_SetupCapture(1, l36, c, (u32) d >> 2, h, f, g);
     if (r6 >= 0) {
-        SND_SetupAlarm(r6, l48 + r5, l48, (SNDAlarmHandler) func_0205e19c, t);
+        SND_SetupAlarm(r6, l48 + r5, l48, (SNDAlarmHandler) AlarmCallback, t);
     }
     if (a == 1) {
         SND_SetOutputSelector(1, 2, 1, 1);
@@ -745,12 +746,12 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
     t->mUnk_38 = o;
     t->mUnk_50 = j;
     NNSi_SndFaderInit(&t->mUnk_3c);
-    func_02060ce4(&t->mUnk_3c, j << 8, 1);
+    NNSi_SndFaderSet(&t->mUnk_3c, j << 8, 1);
     t->mUnk_4c = 0;
     return 1;
 }
 
-void func_0205e7bc(void) {
+void NNSi_SndCaptureMain(void) {
     Unk0205e464 *g = &data_02093590;
     NNSSndFader *f;
     s32 t;
@@ -767,7 +768,7 @@ void func_0205e7bc(void) {
         NNSi_SndCaptureStop();
         return;
     }
-    t = func_02060cb0(f) >> 8;
+    t = NNSi_SndFaderGet(f) >> 8;
     if (t == g->mUnk_50) {
         return;
     }
@@ -775,7 +776,7 @@ void func_0205e7bc(void) {
     g->mUnk_50 = t;
 }
 
-void func_0205e858(void) {
+void NNSi_SndCaptureInit(void) {
     data_027e038c = 0;
     data_02093590.mUnk_00 = 0;
 }
@@ -786,12 +787,12 @@ void func_0205e878(s32 a) {
     }
     data_027e0390 = 0;
     OS_InitMessageQueue(&data_02093550, data_02093570, 8);
-    func_020651e4(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
+    OS_CreateThread(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
     data_027e038c = 1;
     OS_WakeupThreadDirect(&data_02093684);
 }
 
-void func_0205e90c(void) {
+void NNS_SndCaptureStopEffect(void) {
     if (data_02093590.mUnk_00 == 0) {
         return;
     }
@@ -801,12 +802,13 @@ void func_0205e90c(void) {
     NNSi_SndCaptureStop();
 }
 
-s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g) {
-    func_0205e90c();
+s32 NNS_SndCaptureStartEffect(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e),
+                              void *g) {
+    NNS_SndCaptureStopEffect();
     if (data_02093590.mUnk_00 != 0) {
         return 0;
     }
     MIi_CpuClear32(0, a, b);
     DC_FlushRange(a, b);
-    return func_0205e464(1, a, (u8 *) a + ((u32) b >> 1), (u32) b >> 1, c, 0, 0, 1, d, 127, 0, 127, e, f, g);
+    return NNSi_SndCaptureStart(1, a, (u8 *) a + ((u32) b >> 1), (u32) b >> 1, c, 0, 0, 1, d, 127, 0, 127, e, f, g);
 }

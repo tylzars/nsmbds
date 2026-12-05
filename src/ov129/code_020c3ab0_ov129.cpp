@@ -86,7 +86,7 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     if (e.func_02045e10() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
         i.mUnk_08 = (s32) (((s64) i.mUnk_08 * 3072 + 0x800) >> 12);
-        f.func_02045f14(func_01ffc9c0(98304, i.func_02045e10()));
+        f.func_02045f14(FX_Div(98304, i.func_02045e10()));
         UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
         UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
         a->mUnk_00 = j.mUnk_04 >> 12;
@@ -174,7 +174,7 @@ void func_ov129_020c58e4(void) {
 }
 
 void func_ov129_020c5748(void) {
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 a(0, 0, -4088);
@@ -286,7 +286,7 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     s32 v7 = v3.func_020459fc(&v4);
     s32 v6 = 0x1000;
     if (v7 > 0x80000) {
-        v6 = func_01ffc9c0(v7, 0x80000);
+        v6 = FX_Div(v7, 0x80000);
         s32 v8 = FX_Inv(v6);
         v7 = 0x80000;
         v3.x = (s32) (((s64) v3.x * v8 + 0x800) >> 12);
@@ -363,7 +363,7 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
         mUnk_58.x = v25.x;
         mUnk_58.y = v25.y;
         mUnk_58.z = v25.z;
-        s32 v31 = func_01ffc9c0(func_ov129_020c4ea8_inline2(v23), mUnk_70);
+        s32 v31 = FX_Div(func_ov129_020c4ea8_inline2(v23), mUnk_70);
         if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(v23), mUnk_70) < 0x400000) {
             v21->mUnk_1c = 2;
             func_ov129_020b9c28(0x140, mUnk_08.x,
@@ -453,7 +453,7 @@ BOOL UnkStruct_020c3ab0::func_ov129_020c4780() {
                 mUnk_58.x = v3.x;
                 mUnk_58.y = v3.y;
                 mUnk_58.z = v3.z;
-                s32 v18 = func_01ffc9c0(func_ov129_020c4780_inline2(v4), mUnk_70);
+                s32 v18 = FX_Div(func_ov129_020c4780_inline2(v4), mUnk_70);
                 if (func_ov129_020c4780_inline3(func_ov129_020c4780_inline2(v4), mUnk_70) < 0x400000) {
                     data_ov129_02121bdc[i]->mUnk_1c = 2;
                     func_ov129_020b9c28(0x140, mUnk_08.x,
@@ -723,7 +723,7 @@ void UnkStruct_020c3ab0::func_ov129_020c3ab0(UnkStruct_02039208 *a, UnkStruct_02
             Vec3 v2;
             VEC_Subtract(v7, a, &v2);
             s32 v3 = mUnk_70;
-            s32 v4 = func_01ffc9c0(v3, v3 + VEC_Mag(&v2));
+            s32 v4 = FX_Div(v3, v3 + VEC_Mag(&v2));
             s32 v5 = (s32) (((s64) v1 * *v6 + 0x800) >> 12);
             *v8 = (s32) (((s64) v5 * v4 + 0x800) >> 12);
             v7++;

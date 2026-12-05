@@ -115,7 +115,7 @@ void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *a, s16 b, s16 c) {
         UnkStruct_020391e8 v6 = v1.func_02045e88(0x20000);
         mUnk_2c = v6;
     }
-    mUnk_38 = func_01ffc9c0(v1.func_02045e10(), 0x20000);
+    mUnk_38 = FX_Div(v1.func_02045e10(), 0x20000);
 }
 
 void UnkStruct_020bbea0::func_v0(Unk020bbb7cA *a) {

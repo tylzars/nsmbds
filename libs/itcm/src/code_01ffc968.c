@@ -2,7 +2,7 @@
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
 
-s32 func_01ffc9c0(s32 a, s32 b) {
+s32 FX_Div(s32 a, s32 b) {
     FX_DivAsync(a, b);
     return FX_GetDivResult();
 }

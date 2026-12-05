@@ -31,7 +31,7 @@ void *NNS_SndArcGetFileAddress(u32 fileId) {
     return f->mFiles[fileId].mMem;
 }
 
-s32 func_0205ea60(u32 a, void *b, u32 c, s32 d) {
+s32 NNS_SndArcReadFile(u32 a, void *b, u32 c, s32 d) {
     NNSSndArc *s = data_02093744;
     NNSSndArcFat *f = s->mFat;
     NNSSndArcFileInfo *e;
@@ -48,7 +48,7 @@ s32 func_0205ea60(u32 a, void *b, u32 c, s32 d) {
     if (FS_SeekFile(&s->mFile, e->mOffset + d, 0) == 0) {
         return -1;
     }
-    return func_0206a2f0(&s->mFile, b, c);
+    return FS_ReadFile(&s->mFile, b, c);
 }
 
 s32 NNS_SndArcGetFileSize(u32 fileId) {
@@ -198,7 +198,7 @@ void *NNS_SndArcGetSeqInfo(s32 seqNo) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205ed58(void) {
+void *NNS_SndArcGetCurrent(void) {
     return data_02093744;
 }
 
@@ -226,47 +226,47 @@ void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data) {
     data_02093744 = arc;
 }
 
-s32 func_0205ee48(NNSSndArc *a, void *b, s32 c) {
+s32 NNS_SndArcSetup(NNSSndArc *a, void *b, s32 c) {
     s32 n;
 
     if (FS_SeekFile(&a->mFile, 0, 0) == 0) {
         return 0;
     }
-    if (func_0206a2f0(&a->mFile, a, 48) != 48) {
+    if (FS_ReadFile(&a->mFile, a, 48) != 48) {
         return 0;
     }
     if (b != 0) {
-        a->mInfo = func_0205f320(b, a->mHeader.mInfoSize, (Unk0205f320Cb) InfoDisposeCallback, a, 0);
+        a->mInfo = NNS_SndHeapAlloc(b, a->mHeader.mInfoSize, (Unk0205f320Cb) InfoDisposeCallback, a, 0);
         if (a->mInfo == 0) {
             return 0;
         }
         if (FS_SeekFile(&a->mFile, a->mHeader.mInfoOffset, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0(&a->mFile, a->mInfo, a->mHeader.mInfoSize);
+        n = FS_ReadFile(&a->mFile, a->mInfo, a->mHeader.mInfoSize);
         if (n != a->mHeader.mInfoSize) {
             return 0;
         }
-        a->mFat = func_0205f320(b, a->mHeader.mFatSize, (Unk0205f320Cb) FatDisposeCallback, a, 0);
+        a->mFat = NNS_SndHeapAlloc(b, a->mHeader.mFatSize, (Unk0205f320Cb) FatDisposeCallback, a, 0);
         if (a->mFat == 0) {
             return 0;
         }
         if (FS_SeekFile(&a->mFile, a->mHeader.mFatOffset, 0) == 0) {
             return 0;
         }
-        n = func_0206a2f0(&a->mFile, a->mFat, a->mHeader.mFatSize);
+        n = FS_ReadFile(&a->mFile, a->mFat, a->mHeader.mFatSize);
         if (n != a->mHeader.mFatSize) {
             return 0;
         }
         if (c != 0 && a->mHeader.mSymbolDataSize != 0) {
-            a->mSymbol = func_0205f320(b, a->mHeader.mSymbolDataSize, (Unk0205f320Cb) SymbolDisposeCallback, a, 0);
+            a->mSymbol = NNS_SndHeapAlloc(b, a->mHeader.mSymbolDataSize, (Unk0205f320Cb) SymbolDisposeCallback, a, 0);
             if (a->mSymbol == 0) {
                 return 0;
             }
             if (FS_SeekFile(&a->mFile, a->mHeader.mSymbolDataOffset, 0) == 0) {
                 return 0;
             }
-            n = func_0206a2f0(&a->mFile, a->mSymbol, a->mHeader.mSymbolDataSize);
+            n = FS_ReadFile(&a->mFile, a->mSymbol, a->mHeader.mSymbolDataSize);
             if (n != a->mHeader.mSymbolDataSize) {
                 return 0;
             }
@@ -275,7 +275,7 @@ s32 func_0205ee48(NNSSndArc *a, void *b, s32 c) {
     return 1;
 }
 
-s32 func_0205f034(NNSSndArc *a, const char *b, void *c, s32 d) {
+s32 NNS_SndArcInit(NNSSndArc *a, const char *b, void *c, s32 d) {
     a->mInfo = 0;
     a->mFat = 0;
     a->mSymbol = 0;
@@ -287,7 +287,7 @@ s32 func_0205f034(NNSSndArc *a, const char *b, void *c, s32 d) {
         return 0;
     }
     a->mFileOpen = 1;
-    if (func_0205ee48(a, c, d) == 0) {
+    if (NNS_SndArcSetup(a, c, d) == 0) {
         return 0;
     }
     data_02093744 = a;
@@ -306,7 +306,7 @@ void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
         return;
     }
     a->mFileOpen = 1;
-    if (func_0205ee48(a, c, d) != 0) {
+    if (NNS_SndArcSetup(a, c, d) != 0) {
         data_02093744 = a;
     }
 }
@@ -318,34 +318,34 @@ void EraseSync(void) {
     SND_WaitForCommandProc(r);
 }
 
-s32 func_0205f15c(Unk0205f15c *a) {
-    void *p = func_02056868(a->mUnk_00, 20, 4);
+s32 NewSection(Unk0205f15c *a) {
+    void *p = NNS_FndAllocFromFrmHeapEx(a->mUnk_00, 20, 4);
 
     if (p == 0) {
         return 0;
     }
     InitHeapSection(p);
-    func_02055c40(&a->mUnk_04, p);
+    NNS_FndAppendListObject(&a->mUnk_04, p);
     return 1;
 }
 
-s32 func_0205f1a4(Unk0205f15c *a, void *b) {
+s32 InitHeap(Unk0205f15c *a, void *b) {
     NNS_FndInitList(&a->mUnk_04, 12);
     a->mUnk_00 = b;
-    return func_0205f15c(a) != 0;
+    return NewSection(a) != 0;
 }
 
 void InitHeapSection(void *section) {
     NNS_FndInitList(section, 0);
 }
 
-s32 func_0205f1f0(Unk0205f15c *a, s32 b) {
+s32 NNS_SndHeapLoadState(Unk0205f15c *a, s32 b) {
     NNSFndList *l;
     Unk0205f320B *p = 0;
     s32 f = 0;
 
     if (b == 0) {
-        return func_0205f388(a);
+        return NNS_SndHeapClear(a);
     }
     if (b < a->mUnk_04.mCount) {
         do {
@@ -356,7 +356,7 @@ s32 func_0205f1f0(Unk0205f15c *a, s32 b) {
                     f = 1;
                 }
             }
-            func_02055b08(&a->mUnk_04, l);
+            NNS_FndRemoveListObject(&a->mUnk_04, l);
         } while (b < a->mUnk_04.mCount);
     }
     NNS_FndFreeByStateToFrmHeap(a->mUnk_00, b);
@@ -364,22 +364,22 @@ s32 func_0205f1f0(Unk0205f15c *a, s32 b) {
         EraseSync();
     }
     func_020567a4(a->mUnk_00, a->mUnk_04.mCount);
-    return func_0205f15c(a);
+    return NewSection(a);
 }
 
 s32 func_0205f2d4(Unk0205f15c *a) {
     if (func_020567a4(a->mUnk_00, a->mUnk_04.mCount) == 0) {
         return -1;
     }
-    if (func_0205f15c(a) != 0) {
+    if (NewSection(a) != 0) {
         return a->mUnk_04.mCount - 1;
     }
     NNS_FndFreeByStateToFrmHeap(a->mUnk_00, 0);
     return -1;
 }
 
-void *func_0205f320(Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e) {
-    Unk0205f320B *p = func_02056868(a->mUnk_00, ((b + 31) & ~31) + 32, 32);
+void *NNS_SndHeapAlloc(Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e) {
+    Unk0205f320B *p = NNS_FndAllocFromFrmHeapEx(a->mUnk_00, ((b + 31) & ~31) + 32, 32);
     NNSFndList *l;
 
     if (p == 0) {
@@ -390,11 +390,11 @@ void *func_0205f320(Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s3
     p->mUnk_0c = c;
     p->mUnk_10 = (s32) d;
     p->mUnk_14 = e;
-    func_02055c40(l, p);
+    NNS_FndAppendListObject(l, p);
     return p->mUnk_20;
 }
 
-s32 func_0205f388(Unk0205f15c *a) {
+s32 NNS_SndHeapClear(Unk0205f15c *a) {
     NNSFndList *l;
     Unk0205f320B *p;
     s32 f = 0;
@@ -406,21 +406,21 @@ s32 func_0205f388(Unk0205f15c *a) {
                 f = 1;
             }
         }
-        func_02055b08(&a->mUnk_04, l);
+        NNS_FndRemoveListObject(&a->mUnk_04, l);
     }
     NNS_FndFreeToFrmHeap(a->mUnk_00, 3);
     if (f != 0) {
         EraseSync();
     }
-    return func_0205f15c(a);
+    return NewSection(a);
 }
 
 void func_0205f444(Unk0205f15c *a) {
-    func_0205f388(a);
-    func_020568a8(a->mUnk_00);
+    NNS_SndHeapClear(a);
+    NNS_FndDestroyFrmHeap(a->mUnk_00);
 }
 
-Unk0205f15c *func_0205f45c(void *a, u32 b) {
+Unk0205f15c *NNS_SndHeapCreate(void *a, u32 b) {
     u32 e = (u32) a + b;
     u32 s = ((u32) a + 3) & ~3;
     void *h;
@@ -431,18 +431,18 @@ Unk0205f15c *func_0205f45c(void *a, u32 b) {
     if (e - s < 16) {
         return 0;
     }
-    h = func_020568b4((void *) (s + 16), e - s - 16, 0);
+    h = NNS_FndCreateFrmHeapEx((void *) (s + 16), e - s - 16, 0);
     if (h == 0) {
         return 0;
     }
-    if (func_0205f1a4((Unk0205f15c *) s, h) != 0) {
+    if (InitHeap((Unk0205f15c *) s, h) != 0) {
         return (Unk0205f15c *) s;
     }
-    func_020568a8(h);
+    NNS_FndDestroyFrmHeap(h);
     return 0;
 }
 
-s32 func_0205f4e4(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e) {
+s32 LoadSingleWaves(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e) {
     SNDInstPos pos;
     SNDInstPos tmp;
     SNDInstData inst;
@@ -454,7 +454,7 @@ s32 func_0205f4e4(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e) {
     }
     while (SND_GetNextInstData(b, &inst, &pos) != 0) {
         if (inst.mType == 1 && c == inst.mWave.mSecond) {
-            if (func_0205f5a8(a, inst.mWave.mFirst, (u32) d, e) == 0) {
+            if (LoadSingleWave(a, inst.mWave.mFirst, (u32) d, e) == 0) {
                 return 0;
             }
         }
@@ -466,39 +466,34 @@ static inline u32 func_0205f5a8_inline(u32 * q) {
     return *((volatile u32 *) (&q[16]));
 }
 
-s32 func_0205f5a8(SNDWaveArc *a, u32 b, u32 c, void *d)
-{
-  u32 z;
-  u32 s;
-  u32 *q;
-  void *p;
-  u32 e;
-  if (SND_GetWaveDataAddress(a, b) != 0)
-  {
+s32 LoadSingleWave(SNDWaveArc *a, u32 b, u32 c, void *d) {
+    u32 z;
+    u32 s;
+    u32 *q;
+    void *p;
+    u32 e;
+    if (SND_GetWaveDataAddress(a, b) != 0) {
+        return 1;
+    }
+    q = (u32 *) a;
+    e = SND_GetWaveDataCount(a);
+    q += a->mWaveCount + b;
+    z = (b < e - 1) ? (func_0205f5a8_inline(q)) : (a->mFileSize);
+    s = q[15];
+    z = z - s;
+    if (d == 0) {
+        return 0;
+    }
+    p = NNS_SndHeapAlloc(d, z + 32, SingleWaveDisposeCallback, a, b);
+    if (p == 0) {
+        return 0;
+    }
+    if (z != NNS_SndArcReadFile(c, p, z, s)) {
+        return 0;
+    }
+    DC_StoreRange(p, z);
+    SND_SetWaveDataAddress(a, b, p);
     return 1;
-  }
-  q = (u32 *) a;
-  e = SND_GetWaveDataCount(a);
-  q += a->mWaveCount + b;
-  z = (b < e - 1) ? (func_0205f5a8_inline(q)) : (a->mFileSize);
-  s = q[15];
-  z = z - s;
-  if (d == 0)
-  {
-    return 0;
-  }
-  p = func_0205f320(d, z + 32, SingleWaveDisposeCallback, a, b);
-  if (p == 0)
-  {
-    return 0;
-  }
-  if (z != func_0205ea60(c, p, z, s))
-  {
-    return 0;
-  }
-  DC_StoreRange(p, z);
-  SND_SetWaveDataAddress(a, b, p);
-  return 1;
 }
 
 void SingleWaveDisposeCallback(void *mem, s32 size, void *data1, s32 data2) {
@@ -508,24 +503,24 @@ void SingleWaveDisposeCallback(void *mem, s32 size, void *data1, s32 data2) {
     SND_InvalidateWaveData(mem, mem + size);
 }
 
-void func_0205f6d8(void *a, s32 b, void *c, u32 d) {
+void WaveArcTableDisposeCallback(void *a, s32 b, void *c, u32 d) {
     DisposeCallback(a, c, d);
     SND_DestroyWaveArc(a);
 }
 
-void func_0205f6f8(void *a, s32 b, void *c, u32 d) {
+void WaveArcDisposeCallback(void *a, s32 b, void *c, u32 d) {
     DisposeCallback(a, c, d);
     SND_InvalidateWaveData(a, a + b);
     SND_DestroyWaveArc(a);
 }
 
-void func_0205f730(void *a, s32 b, void *c, u32 d) {
+void BankDisposeCallback(void *a, s32 b, void *c, u32 d) {
     DisposeCallback(a, c, d);
     SND_InvalidateBankData(a, a + b);
     SND_DestroyBank(a);
 }
 
-void func_0205f768(void *a, s32 b, void *c, u32 d) {
+void SeqDisposeCallback(void *a, s32 b, void *c, u32 d) {
     DisposeCallback(a, c, d);
     SND_InvalidateSeqData(a, a + b);
 }

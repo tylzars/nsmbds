@@ -241,7 +241,7 @@ void UnkStruct_020cd5c8::func_ov010_020cd690() {
     if (mUnk_ea != 0) {
         return;
     }
-    func_01ff9010();
+    NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     func_ov010_020cd264(&mUnk_a8);
 }

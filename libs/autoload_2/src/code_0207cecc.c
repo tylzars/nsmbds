@@ -2,10 +2,10 @@
 #include "code_02065a28.h"
 #include "code_0207e74c.h"
 
-extern s32 func_0207d1bc(FILE *a);
+extern s32 fflush(FILE *a);
 extern void func_0207d1b8(u8 *a, u32 *b);
 extern void ExitViaSwi(void);
-extern void func_0207fc54(void);
+extern void RunListNodeCallbacks(void);
 extern s32 func_0207d2e4(s32 a);
 
 extern Unk020942b4 data_020942b4;
@@ -44,7 +44,7 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           (FileReadFunc) SwiReadBytes,
-                          (FileWriteFunc) func_0207e754,
+                          (FileWriteFunc) SwiWriteBytes,
                           (FileCloseFunc) func_0207e74c,
                           0},
                          {1,
@@ -70,7 +70,7 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           (FileReadFunc) SwiReadBytes,
-                          (FileWriteFunc) func_0207e754,
+                          (FileWriteFunc) SwiWriteBytes,
                           (FileCloseFunc) func_0207e74c,
                           0},
                          {2,
@@ -96,11 +96,11 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           (FileReadFunc) SwiReadBytes,
-                          (FileWriteFunc) func_0207e754,
+                          (FileWriteFunc) SwiWriteBytes,
                           (FileCloseFunc) func_0207e74c,
                           0}};
 
-s32 func_0207d0f0(FILE *a, u32 *b) {
+s32 FileFlushBuffer(FILE *a, u32 *b) {
     s32 r;
     u32 n;
 
@@ -130,7 +130,7 @@ s32 func_0207d0e4(s32 a) {
     return a;
 }
 
-s32 func_0207d078(void) {
+s32 FflushAll(void) {
     s32 r;
     s32 i;
     FILE *p;
@@ -140,7 +140,7 @@ s32 func_0207d078(void) {
     p = data_02085780;
     do {
         if (p->mKind != 0) {
-            if (func_0207d1bc(p) != 0) {
+            if (fflush(p) != 0) {
                 r = -1;
             }
         }
@@ -152,21 +152,21 @@ s32 func_0207d078(void) {
 void func_0207d04c(void) {
     func_0207d2e4(1);
     data_0209818c = 1;
-    func_0207cffc(1);
+    exit(1);
 }
 
-void func_0207cffc(s32 a) {
+void exit(s32 a) {
     if (data_0209818c == 0) {
-        func_0207fc54();
+        RunListNodeCallbacks();
         if (data_02098184 != 0) {
             ((void (*)(void)) data_02098184)();
             data_02098184 = 0;
         }
     }
-    func_0207cecc(a);
+    ExitTail(a);
 }
 
-void func_0207cecc(s32 a) {
+void ExitTail(s32 a) {
     if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
         data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;
@@ -187,6 +187,6 @@ void func_0207cecc(s32 a) {
         ((void (*)(void)) data_02098180)();
         data_02098180 = 0;
     }
-    func_0207d1bc(0);
+    fflush(0);
     ExitViaSwi();
 }

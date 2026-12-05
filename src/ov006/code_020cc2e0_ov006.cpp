@@ -13,10 +13,10 @@ Unk0204c9a4V data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
 s32 UnkStruct_020cc300::func_v0() {
     func_02061274();
     func_02061260();
-    func_0206123c();
-    func_02061218();
-    func_02061204();
-    func_020611f0();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
+    GX_ResetBankForTex();
+    GX_ResetBankForTexPltt();
     func_020611dc();
     func_020611c8();
     func_020611b4();

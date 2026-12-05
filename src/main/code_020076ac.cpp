@@ -41,7 +41,7 @@ BOOL UnkStruct_020076ac::func_02007e34(s32 param_1, s32 v1) {
         if (param_1 == 0) {
             mUnk_5b4[v1] = -0x1000;
         } else {
-            mUnk_5b4[v1] = func_01ffc9c0(-0x1000, param_1 << 12);
+            mUnk_5b4[v1] = FX_Div(-0x1000, param_1 << 12);
         }
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (data_02085a88 << 8);
@@ -89,7 +89,7 @@ BOOL UnkStruct_020076ac::func_02007cf8(s32 param_1, s32 v1) {
         if (param_1 == 0) {
             mUnk_5b4[v1] = 0x1000;
         } else {
-            mUnk_5b4[v1] = func_01ffc9c0(0x1000, param_1 << 12);
+            mUnk_5b4[v1] = FX_Div(0x1000, param_1 << 12);
         }
         if (v1 == c && (u8) (mUnk_5bc[v1] & 1) != 0) {
             switch (mUnk_5c2) {
@@ -291,7 +291,7 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
 
         case 2:
             a = 4096 - mUnk_5ac[v1];
-            d = func_01ffc9c0(0x1000, a);
+            d = FX_Div(0x1000, a);
             for (e = 0; e < 96; e++) {
                 b = (s32) ((s64) (96 - e) * d + 0x800 >> 12);
                 if (b >= 192 || a == 0) {

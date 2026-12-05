@@ -207,10 +207,10 @@ void func_ov000_020a3168(void) {
     if (!e) {
         func_02061274();
         func_02061260();
-        func_0206123c();
-        func_02061218();
-        func_02061204();
-        func_020611f0();
+        GX_ResetBankForBGExtPltt();
+        GX_ResetBankForOBJExtPltt();
+        GX_ResetBankForTex();
+        GX_ResetBankForTexPltt();
         func_020611dc();
         func_020611c8();
         func_020611b4();
@@ -229,8 +229,8 @@ void func_ov000_020a3168(void) {
     reg_G2_BG3CNT &= ~0x40;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | 0x20;
-    func_02056f40(2, 1);
-    func_020571c4(0x10000, 1);
+    NNS_GfdInitFrmTexVramManager(2, 1);
+    NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     data_ov000_020ca88c = 0;
     func_ov010_020cdcd0();
     data_ov000_020ca894 = 0;

@@ -775,7 +775,7 @@ s32 func_0204da18(void) {
     if (data_0208fbb8 == 0) {
         return 0;
     }
-    r = func_0205dea8(0, data_0208fbb8, 0x1d8a8);
+    r = NNS_SndPlayerCreateHeap(0, data_0208fbb8, 0x1d8a8);
     if (r != 0) {
         data_0208fbd0 = func_0205f2d4(data_0208fbb8);
     }

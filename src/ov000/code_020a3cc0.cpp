@@ -213,7 +213,7 @@ s32 func_ov000_020a427c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     g.mUnk_08 = d - b;
     UnkStruct_020391e8 h;
     h.mUnk_04 = e - a;
-    h.mUnk_08 = func_01ffc9c0((s32) (((s64) h.mUnk_04 * g.mUnk_08 + 0x800) >> 12), g.mUnk_04);
+    h.mUnk_08 = FX_Div((s32) (((s64) h.mUnk_04 * g.mUnk_08 + 0x800) >> 12), g.mUnk_04);
     if (h.mUnk_08 + b < f) {
         return 1;
     }
@@ -297,7 +297,7 @@ s32 func_ov000_020a3fdc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     g.mUnk_08 = b - d;
     UnkStruct_020391e8 h;
     h.mUnk_08 = f - d;
-    h.mUnk_04 = func_01ffc9c0((s32) (((s64) h.mUnk_08 * g.mUnk_04 + 0x800) >> 12), g.mUnk_08);
+    h.mUnk_04 = FX_Div((s32) (((s64) h.mUnk_08 * g.mUnk_04 + 0x800) >> 12), g.mUnk_08);
     if (h.mUnk_04 + c < e) {
         return 1;
     }

@@ -208,7 +208,7 @@ void UnkStruct_0215fed0::func_ov054_02160548() {
 }
 
 s32 UnkStruct_0215fed0::func_ov054_021605d4(s32 a, s32 b) {
-    s32 v1 = func_01ffc9c0(b, a);
+    s32 v1 = FX_Div(b, a);
     s32 v2 = MUL_FIXED12_ROUNDED(v1, v1);
     s32 v3 = func_01ffc8a8(v2 + 0x1000);
     return MUL_FIXED12_ROUNDED(v3, v2 + 0x1000) << 2;

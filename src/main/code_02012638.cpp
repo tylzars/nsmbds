@@ -17,8 +17,8 @@ void func_0201325c(void) {
     func_02060ffc();
     func_02060fe8();
     func_02060fd4();
-    func_02061034();
-    func_02061010();
+    GX_DisableBankForBGExtPltt();
+    GX_DisableBankForOBJExtPltt();
     func_02060f98();
     func_02060f84();
     func_02060f5c();

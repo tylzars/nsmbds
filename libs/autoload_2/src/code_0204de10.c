@@ -66,7 +66,7 @@ s32 func_0204e5ac(s32 a) {
         p = &data_0208fc08[i];
         func_0205de98(&p->mUnk_00, 30);
         if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33 || a == 34 || a == 108 || a == 8) {
-            func_02060244(p, a);
+            NNS_SndArcPlayerStartSeq(p, a);
             data_0208fbf0 = 0;
             data_0208fbcc = -1;
         } else {
@@ -77,7 +77,7 @@ s32 func_0204e5ac(s32 a) {
         i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
         func_0205de98(&p->mUnk_00, 1);
-        func_02060244(p, a);
+        NNS_SndArcPlayerStartSeq(p, a);
         data_0208fbf0 = 0;
         data_0208fc08[i].mUnk_08 = 1;
         data_0208fbcc = -1;
