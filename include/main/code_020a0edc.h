@@ -33,6 +33,20 @@ public:
     virtual void func_v18(s32 a);
     virtual void func_v19(s32 a);
     void func_ov000_020a0b5c(s32 a);
+    void func_ov000_020a08a4();
+    void func_ov000_020a08c4();
+    void func_ov000_020a0a70();
+    BOOL func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b);
+    UnkStruct_02039208 func_ov000_020a0728();
+    void func_ov000_020a0774();
+    void func_ov000_020a07dc(s32 a);
+    void func_ov000_020a07f4();
+    void func_ov000_020a0814();
+    void func_ov000_020a085c();
+    void func_ov000_020a0908();
+    void func_ov000_020a09ac(u32 a);
+    void func_ov000_020a0aac(UnkStruct_02039208 *a);
+    UnkStruct_02039208 func_ov000_020a0acc(UnkStruct_02039208 *a);
 
     /* 5c */ UnkStruct_02039208 mUnk_5c;
     /* 6c */ UnkStruct_02039208 mUnk_6c;

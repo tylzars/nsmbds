@@ -239,9 +239,6 @@ public:
     void func_ov000_0209d694();
     u32 func_ov000_0209a0f4(s32 a, s32 b, s32 c);
     BOOL func_ov000_0209adb0(u32 a);
-    void func_ov000_020a08a4();
-    void func_ov000_020a08c4();
-    void func_ov000_020a0a70();
     BOOL func_ov000_0209ff98();
     BOOL func_ov000_020a0048(UnkStruct_020a0048 *a);
     void func_ov000_020a01b4();
@@ -253,17 +250,6 @@ public:
     Unk0209dab8A *func_ov000_0209e49c(UnkStruct_02039208 *a, u32 b, u32 c, u32 d, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
     UnkStruct_021284e8 *func_ov000_020a069c(void *a, void *b);
-    BOOL func_ov000_020a06dc(UnkStruct_02039208 *a, u32 b);
-    UnkStruct_02039208 func_ov000_020a0728();
-    void func_ov000_020a0774();
-    void func_ov000_020a07dc(s32 a);
-    void func_ov000_020a07f4();
-    void func_ov000_020a0814();
-    void func_ov000_020a085c();
-    void func_ov000_020a0908();
-    void func_ov000_020a09ac(u32 a);
-    void func_ov000_020a0aac(UnkStruct_02039208 *a);
-    UnkStruct_02039208 func_ov000_020a0acc(UnkStruct_02039208 *a);
     BOOL func_ov000_020a10a0();
     BOOL func_ov011_0212c598();
     BOOL func_ov011_0212c5a4();

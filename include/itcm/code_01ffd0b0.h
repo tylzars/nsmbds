@@ -16,10 +16,8 @@ class UnkStruct_0201325c;
 typedef s32 (UnkStruct_0201325c::*Unk01ffd524FnA)();
 typedef void (UnkStruct_0201325c::*Unk01ffd524FnB)(s32);
 
-extern Unk01ff85c8 data_020859a8;
-extern Unk01ff85c8 data_020859b0;
-typedef struct Unk020dbbac Unk020dbbac;
-extern Unk020dbbac *data_ov009_020dbbac;
+typedef struct Unk020dbbb0 Unk020dbbb0;
+extern Unk020dbbb0 *data_ov009_020dbbac;
 class UnkStruct_020b2408;
 extern UnkStruct_020b2408 *data_ov000_020cad40;
 

@@ -78,8 +78,8 @@ s32 UnkStruct_020d950c::func_v6() {
     return TRUE;
 }
 
-void func_ov009_020d92d0(void *a) {
-    UnkStruct_020d950c *v1 = (UnkStruct_020d950c *) a;
+void func_ov009_020d92d0(UnkStruct_020d950c *a) {
+    UnkStruct_020d950c *v1 = a;
     v1->mUnk_120.func_02019440(0, 0, 0x400, 0);
     for (s32 v2 = 0; v2 < 2; v2++) {
         v1->mUnk_1cc[v2].func_ov009_020d8fe8(v2);

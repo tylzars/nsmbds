@@ -15,13 +15,6 @@
 #include "main/code_02021108.h"
 #include "code_01ffef50.h"
 
-struct Unk020cd224 {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ u8 pad_64[0x6c];
-    /* d0 */ s32 mUnk_d0;
-};
-
 struct Unk020d9684 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ void *mUnk_04;
@@ -45,5 +38,5 @@ extern u8 data_ov054_0216e584[];
 extern u8 data_ov054_0216e504[];
 extern u8 data_ov054_0216e544[];
 
-void func_ov009_020d4bd8(void *a);
-void func_ov009_020d8cf4(void *a, Unk020cd224 *b, s32 c);
+void func_ov009_020d4bd8(UnkStruct_020d5238 *a);
+void func_ov009_020d8cf4(UnkStruct_020d8c50 *a, UnkStruct_020a0edc *b, s32 c);

@@ -172,8 +172,8 @@ void UnkStruct_020d5238::func_ov009_020d4c60(s32 a, s32 b) {
     mUnk_122 = 0;
 }
 
-void func_ov009_020d4bd8(void *a) {
-    UnkStruct_020d5238 *v1 = (UnkStruct_020d5238 *) a;
+void func_ov009_020d4bd8(UnkStruct_020d5238 *a) {
+    UnkStruct_020d5238 *v1 = a;
     v1->mUnk_121 = 0;
     v1->mUnk_5c.x = data_ov009_020d98c8[0];
     v1->mUnk_5c.y = -0x1e000;

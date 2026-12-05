@@ -110,8 +110,8 @@ void *data_ov009_020daa6c[8] = {data_ov009_020db6cc, data_ov009_020db65c, data_o
 u8 data_ov009_020dbb80;
 u8 data_ov009_020dbb84;
 u16 data_ov009_020dbb88[2];
-Unk020dbba8 *data_ov009_020dbba8;
-Unk020dbbac *data_ov009_020dbbac;
+UnkStruct_020ce6c4 *data_ov009_020dbba8;
+Unk020dbbb0 *data_ov009_020dbbac;
 Unk020dbbb0 *data_ov009_020dbbb0;
 
 UnkStruct_0201325c *func_ov009_020d38a8(void) {
@@ -128,7 +128,7 @@ s32 UnkStruct_020ce6c4::func_v0() {
     func_02010a84();
     func_0200f3d8();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
-    mUnk_1ac.func_ov009_020ce35c((Unk020dbba8 *) this);
+    mUnk_1ac.func_ov009_020ce35c(this);
     if (mUnk_08 == 1) {
         data_02088f48.func_02007bd8();
         func_02011c84(data_ov009_020d9630, data_ov009_020d9628);
@@ -173,7 +173,7 @@ s32 UnkStruct_020ce6c4::func_v0() {
         }
         if (data_0203bd2c == 6 || data_0203bd2c == 10) {
             data_ov009_020dbb84 = 1;
-        } else if (((((OSSystemWork *) 0x027ffc00)->mUnk_020 & 0xf0000) >> 16) == 2 && data_0203bd2c == 0x181) {
+        } else if (((SYSTEM_WORK->mUnk_020 & 0xf0000) >> 16) == 2 && data_0203bd2c == 0x181) {
             data_ov009_020dbb84 = 2;
         } else {
             data_ov009_020dbb84 = 0;
@@ -2294,15 +2294,15 @@ Unk020dbbb0::~Unk020dbbb0() {
     data_02085bd4[3] = 0;
 }
 
-void Unk020dbbb0::func_ov009_020ce35c(Unk020dbba8 *a) {
+void Unk020dbbb0::func_ov009_020ce35c(UnkStruct_020ce6c4 *a) {
     mUnk_0e8.func_ov009_020cc6b4();
     data_ov009_020dbba8 = a;
     data_ov009_020dbbb0 = this;
-    data_ov009_020dbbac = (Unk020dbbac *) this;
+    data_ov009_020dbbac = this;
     data_ov000_020cadb4[0] = 0x1000;
     data_ov000_020cae1c[0] = 0;
     data_ov000_020cad94[0] = 0;
-    *((vu16 *) 0x04000304) = *((vu16 *) 0x04000304) & ~0x20e | 0x20e;
+    reg_GX_POWCNT = reg_GX_POWCNT & ~0x20e | 0x20e;
     func_02061274();
     func_02061260();
     func_0206123c();
@@ -2320,16 +2320,16 @@ void Unk020dbbb0::func_ov009_020ce35c(Unk020dbba8 *a) {
     func_02061958(1);
     func_02061844(64);
     func_0206178c(32);
-    *((vu16 *) 0x04000008) &= ~0x40;
-    *((vu16 *) 0x0400000a) &= ~0x40;
-    *((vu16 *) 0x0400000c) &= ~0x40;
-    *((vu16 *) 0x0400000e) &= ~0x40;
-    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x300010 | 0x200010;
-    *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0x400060 | 0x20;
+    reg_G2_BG0CNT &= ~0x40;
+    reg_G2_BG1CNT &= ~0x40;
+    reg_G2_BG2CNT &= ~0x40;
+    reg_G2_BG3CNT &= ~0x40;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x300010 | 0x200010;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x400060 | 0x20;
     func_02056f40(2, 1);
     func_020571c4(0x10000, 1);
     func_02060d78(1, 5, 1);
-    *((vu16 *) 0x04000304) |= 0x8000;
+    reg_GX_POWCNT |= 0x8000;
     GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
     data_02085a88 = 31;
     mUnk_904 = 0;
@@ -2468,11 +2468,11 @@ void Unk020dbbb0::func_ov009_020cddb0() {
     func_02008784(0x121, a + 0x1400);
     func_02008784(0x167, a + 0x400);
     func_02008784(0x144, a + 0x1000);
-    func_02007684((void *) a, 0x2000);
+    func_02007684(a, 0x2000);
     func_02063450();
     func_020633d0(a + 0x400, 0x4400, 0x1c00);
     func_0206336c();
-    func_02007684((void *) a, 0x2000);
+    func_02007684(a, 0x2000);
     func_02063450();
     func_020633d0(a + 0x400, 0x6400, 0x1c00);
     func_0206336c();
@@ -2565,7 +2565,7 @@ void Unk020dbbb0::func_ov009_020cdb24() {
     UnkStruct_020d8c50 *v10 = (UnkStruct_020d8c50 *) func_ov000_020a0b64(0x138, 1, 0, 0, 0, 0);
     v10->mUnk_1c8 = this;
     mUnk_034 = v10;
-    UnkStruct_020d8c50 *v11 = (UnkStruct_020d8c50 *) func_ov000_020a0b64(0x139, 0, 0, 0, 0, 0);
+    UnkStruct_020d950c *v11 = (UnkStruct_020d950c *) func_ov000_020a0b64(0x139, 0, 0, 0, 0, 0);
     v11->mUnk_1c8 = this;
     mUnk_038 = v11;
 }
@@ -2853,12 +2853,12 @@ void Unk020dbbb0::func_ov009_020cd2d0() {
     mUnk_906 = 1;
 }
 
-void Unk020dbbb0::func_ov009_020cd224(Unk020cd224 *a) {
-    s32 d = a->mUnk_d0;
+void Unk020dbbb0::func_ov009_020cd224(UnkStruct_020a0edc *a) {
+    s32 d = a->mUnk_cc.x;
     if ((d < 0 ? -d : d) <= 0x800) {
         return;
     }
-    s32 x = a->mUnk_60;
+    s32 x = a->mUnk_5c.x;
     if ((x - 0x59000 < 0 ? -(x - 0x59000) : x - 0x59000) < 0x4000) {
         if (d > 0) {
             func_ov009_020d8cf4(mUnk_030, a, 1);

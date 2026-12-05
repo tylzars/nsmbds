@@ -19,8 +19,8 @@ s32 UnkStruct_020d8918::func_v0() {
     return func_v13(0x40, data_0208b720);
 }
 
-void func_ov009_020d8bb8(void *a) {
-    UnkStruct_020d8918 *v1 = (UnkStruct_020d8918 *) a;
+void func_ov009_020d8bb8(UnkStruct_020d8918 *a) {
+    UnkStruct_020d8918 *v1 = a;
     v1->mUnk_5c.x = 0x81000;
     v1->mUnk_5c.y = -0x80000;
     v1->mUnk_5c.z = 0;

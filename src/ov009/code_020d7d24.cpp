@@ -94,8 +94,8 @@ s32 UnkStruct_020d875c::func_v6() {
     return TRUE;
 }
 
-void func_ov009_020d8514(void *a) {
-    UnkStruct_020d875c *v1 = (UnkStruct_020d875c *) a;
+void func_ov009_020d8514(UnkStruct_020d875c *a) {
+    UnkStruct_020d875c *v1 = a;
     v1->mUnk_120.func_02019440(0, 0, 0x800, 0);
     for (s32 v2 = 0; v2 < 5; v2++) {
         v1->mUnk_1cc[v2].func_ov009_020d7d24(v2);
