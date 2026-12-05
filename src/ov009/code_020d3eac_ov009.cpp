@@ -3,171 +3,175 @@
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"
 
-BOOL func_ov009_020d3eac(void) {
-    Unk020207f4A *c;
-    Unk020207f4A *c2;
-    NNSG3dResMdlSet *a;
-    NNSG3dResMdlSet *a2;
-    NNSG3dResMdlSet *a4;
-    NNSG3dResMdl *b;
-    Unk020207f4B *d;
-    u8 *p;
+BOOL LoadMatTexParams(void) {
+    Unk020207f4A *materialBlock;
+    Unk020207f4A *materialBlock2;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdlSet *modelSet2;
+    NNSG3dResMdlSet *modelSet4;
+    NNSG3dResMdl *model;
+    Unk020207f4B *materialEntry;
+    u8 *dict;
     u32 i;
-    NNSG3dResMdlSet *a3;
-    a2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) ((u8 *) a2 + a2->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) ((u8 *) c + c->mUnk_04.mOfsEntry + 8)));
-    func_0202020c(0, d->mUnk_1c);
-    func_020201e8(0, d->mUnk_14);
-    p = (u8 *) (&a2->mDict) + a2->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) ((u8 *) c + c->mUnk_04.mOfsEntry + 8)));
-    func_0202020c(1, d->mUnk_1c);
-    func_020201e8(1, d->mUnk_14);
-    a3 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a3, *((u32 *) ((u8 *) a3 + a3->mDict.mOfsEntry + 12)));
-    c2 = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c2->mUnk_04) + c2->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c2, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(2, d->mUnk_1c);
-    for (i = 0; i < c2->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c2->mUnk_04) + c2->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c2, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 2, d->mUnk_14);
+    NNSG3dResMdlSet *modelSet3;
+    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) ((u8 *) modelSet2 + modelSet2->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock,
+                               *((u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8)));
+    func_0202020c(0, materialEntry->mUnk_1c);
+    func_020201e8(0, materialEntry->mUnk_14);
+    dict = (u8 *) (&modelSet2->mDict) + modelSet2->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock,
+                               *((u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8)));
+    func_0202020c(1, materialEntry->mUnk_1c);
+    func_020201e8(1, materialEntry->mUnk_14);
+    modelSet3 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet3, *((u32 *) ((u8 *) modelSet3 + modelSet3->mDict.mOfsEntry + 12)));
+    materialBlock2 = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock2->mUnk_04) + materialBlock2->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock2, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(2, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock2->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock2->mUnk_04) + materialBlock2->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock2, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 2, materialEntry->mUnk_14);
     }
 
-    p = (u8 *) (&a3->mDict) + a3->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a3, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(3, d->mUnk_1c);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 4, d->mUnk_14);
+    dict = (u8 *) (&modelSet3->mDict) + modelSet3->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet3, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(3, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 4, materialEntry->mUnk_14);
     }
 
-    a4 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a4, *((u32 *) ((u8 *) a4 + a4->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 6, d->mUnk_14);
+    modelSet4 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52b06da, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet4, *((u32 *) ((u8 *) modelSet4 + modelSet4->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 6, materialEntry->mUnk_14);
     }
 
-    p = (u8 *) (&a4->mDict) + a4->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a4, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 8, d->mUnk_14);
+    dict = (u8 *) (&modelSet4->mDict) + modelSet4->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet4, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 8, materialEntry->mUnk_14);
     }
 
-    a = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a, *((u32 *) ((u8 *) a + a->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(4, d->mUnk_1c);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 10, d->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52806d7, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(4, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 10, materialEntry->mUnk_14);
     }
 
-    a = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a, *((u32 *) ((u8 *) a + a->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 14, d->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52906d8, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 14, materialEntry->mUnk_14);
     }
 
-    a2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) ((u8 *) a2 + a2->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) ((u8 *) c + c->mUnk_04.mOfsEntry + 8)));
-    func_0202020c(6, d->mUnk_1c);
-    func_020201e8(16, d->mUnk_14);
-    p = (u8 *) (&a2->mDict) + a2->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) ((u8 *) c + c->mUnk_04.mOfsEntry + 8)));
-    func_0202020c(7, d->mUnk_1c);
-    func_020201e8(17, d->mUnk_14);
-    a2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) ((u8 *) a2 + a2->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(8, d->mUnk_1c);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 18, d->mUnk_14);
+    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52606d6, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) ((u8 *) modelSet2 + modelSet2->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock,
+                               *((u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8)));
+    func_0202020c(6, materialEntry->mUnk_1c);
+    func_020201e8(16, materialEntry->mUnk_14);
+    dict = (u8 *) (&modelSet2->mDict) + modelSet2->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock,
+                               *((u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8)));
+    func_0202020c(7, materialEntry->mUnk_1c);
+    func_020201e8(17, materialEntry->mUnk_14);
+    modelSet2 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52406d3, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) ((u8 *) modelSet2 + modelSet2->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(8, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 18, materialEntry->mUnk_14);
     }
 
-    p = (u8 *) (&a2->mDict) + a2->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(9, d->mUnk_1c);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 20, d->mUnk_14);
+    dict = (u8 *) (&modelSet2->mDict) + modelSet2->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(9, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 20, materialEntry->mUnk_14);
     }
 
     func_02009c64(0xc52506d4, 1);
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) ((u8 *) a2 + a2->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 22, d->mUnk_14);
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) ((u8 *) modelSet2 + modelSet2->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 22, materialEntry->mUnk_14);
     }
 
-    p = (u8 *) (&a2->mDict) + a2->mDict.mOfsEntry;
-    b = OFFSET_PTR(NNSG3dResMdl, a2, *((u32 *) (p + *((u16 *) p) + 4)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 24, d->mUnk_14);
+    dict = (u8 *) (&modelSet2->mDict) + modelSet2->mDict.mOfsEntry;
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet2, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 24, materialEntry->mUnk_14);
     }
 
-    a = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a, *((u32 *) ((u8 *) a + a->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-    d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) + 4)));
-    func_0202020c(10, d->mUnk_1c);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 26, d->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52206d1, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+    materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) + 4)));
+    func_0202020c(10, materialEntry->mUnk_1c);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 26, materialEntry->mUnk_14);
     }
 
-    a = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
-    b = OFFSET_PTR(NNSG3dResMdl, a, *((u32 *) ((u8 *) a + a->mDict.mOfsEntry + 12)));
-    c = OFFSET_PTR(Unk020207f4A, b, b->mOfsMat);
-    for (i = 0; i < c->mUnk_04.mNumEntry; i++) {
-        p = (u8 *) (&c->mUnk_04) + c->mUnk_04.mOfsEntry;
-        d = OFFSET_PTR(Unk020207f4B, c, *((u32 *) (p + *((u16 *) p) * i + 4)));
-        func_020201e8(i + 30, d->mUnk_14);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52306d2, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    for (i = 0; i < materialBlock->mUnk_04.mNumEntry; i++) {
+        dict = (u8 *) (&materialBlock->mUnk_04) + materialBlock->mUnk_04.mOfsEntry;
+        materialEntry = OFFSET_PTR(Unk020207f4B, materialBlock, *((u32 *) (dict + *((u16 *) dict) * i + 4)));
+        func_020201e8(i + 30, materialEntry->mUnk_14);
     }
 
     func_02009c64(0x6e5, 1);
     func_02009c64(0xc52706db, 1);
     func_02009c64(0xc52006d5, 1);
-    func_ov011_0212df4c();
-    func_ov011_0212e1a4();
+    LoadTwoMatTexParams();
+    LoadOneMatTexParams();
     return 1;
 }

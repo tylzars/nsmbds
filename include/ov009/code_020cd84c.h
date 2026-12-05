@@ -50,7 +50,7 @@ public:
     virtual void func_v12();
     void func_ov009_020d2c04();
     void func_ov009_020d2d74();
-    void func_ov009_020d2e0c();
+    void AdvanceState1();
     void func_ov009_020d2f2c();
     void func_ov009_020d2fec();
     void func_ov009_020d3008();
@@ -58,13 +58,13 @@ public:
     void func_ov009_020d305c();
     void func_ov009_020d31fc();
     void func_ov009_020d3264();
-    void func_ov009_020d3294();
+    void AdvanceState0();
     void func_ov009_020d34a0();
-    void func_ov009_020cecec();
-    void func_ov009_020cf1b4();
-    void func_ov009_020cf314();
-    void func_ov009_020cf564();
-    void func_ov009_020cf668();
+    void DrawState4();
+    void DrawState3();
+    void DrawState2();
+    void DrawState1();
+    void DrawState0();
     void func_ov009_020cf8a4();
     void func_ov009_020cf950();
     void func_ov009_020cf984();
@@ -72,7 +72,7 @@ public:
     void func_ov009_020cf9e0();
     void func_ov009_020cfcf0();
     void func_ov009_020cfd88();
-    void func_ov009_020cfe44();
+    void AdvanceState4();
     void func_ov009_020cff4c();
     void func_ov009_020cffb4();
     void func_ov009_020d0064();
@@ -93,7 +93,7 @@ public:
     void func_ov009_020d0924();
     void func_ov009_020d0b20();
     void func_ov009_020d0b80();
-    void func_ov009_020d0c20();
+    void AdvanceState3();
     void func_ov009_020d0dd8();
     void func_ov009_020d0e94();
     void func_ov009_020d0f38();
@@ -122,7 +122,7 @@ public:
     void func_ov009_020d1f64();
     void func_ov009_020d2160();
     void func_ov009_020d21c0();
-    void func_ov009_020d2288();
+    void AdvanceState2();
     void func_ov009_020d24ec();
     void func_ov009_020d25bc();
     void func_ov009_020d2690();
@@ -132,8 +132,8 @@ public:
     void func_ov009_020d28ac();
     void func_ov009_020d2cd8();
     BOOL func_ov009_020ce6c4();
-    BOOL func_ov009_020ce6f0();
-    void func_ov009_020ce744();
+    BOOL IsTouchInRect();
+    void ClearRecordArrays();
     void func_ov009_020ce7a4();
     void func_ov009_020ce7b4(s32 a, s32 b, s32 c, u8 d, s8 e);
     u8 func_ov009_020ce824(s32 a);
@@ -144,18 +144,18 @@ public:
     void func_ov009_020cea8c();
     void func_ov009_020ceaec(s32 a, u8 b);
 
-    /* 64 */ u8 mUnk_64;
-    /* 65 */ u8 mUnk_65;
+    /* 64 */ u8 mState;
+    /* 65 */ u8 mStep;
     /* 66 */ u8 mUnk_66;
-    /* 67 */ s8 mUnk_67;
-    /* 68 */ u8 mUnk_68;
-    /* 69 */ u8 mUnk_69;
-    /* 6a */ u8 mUnk_6a;
-    /* 6b */ u8 mUnk_6b;
-    /* 6c */ u8 mUnk_6c;
+    /* 67 */ s8 mStepTimer;
+    /* 68 */ u8 mState1Selected;
+    /* 69 */ u8 mState2First;
+    /* 6a */ u8 mState2Second;
+    /* 6b */ u8 mState2Other;
+    /* 6c */ u8 mState3Selected;
     /* 6d */ u8 mUnk_6d;
-    /* 6e */ u8 mUnk_6e;
-    /* 6f */ u8 mUnk_6f;
+    /* 6e */ u8 mState4Selected;
+    /* 6f */ u8 mChoiceIndex;
     /* 70 */ u8 mUnk_70;
     /* 71 */ u8 mUnk_71;
     /* 72 */ u8 mUnk_72;
@@ -169,7 +169,7 @@ public:
     /* 7a */ u8 mUnk_7a;
     /* 7b */ u8 mUnk_7b;
     /* 7c */ u8 mUnk_7c;
-    /* 7d */ u8 mUnk_7d;
+    /* 7d */ u8 mStateUpdateStopped;
     /* 7e */ u8 pad_7e[0x2];
     /* 80 */ s32 mUnk_80;
     /* 84 */ s32 mUnk_84;
@@ -191,7 +191,7 @@ public:
     /* ab4 */ UnkStruct_02017768 mUnk_ab4;
 };
 
-extern const Unk020d963c data_ov009_020d963c;
+extern const Unk020d963c gTouchRects;
 extern const s32 data_ov009_020d964c[];
 extern const s32 data_ov009_020d965c[];
 extern void *data_ov009_020da9e4[];

@@ -34,7 +34,7 @@ void func_ov009_020d5cd8(UnkStruct_020d598c *a) {
     v1->mUnk_ec.y = 0x1932;
     v1->mUnk_ec.z = 0x1932;
     v1->mUnk_b4 = 0;
-    v1->func_ov009_020d5a10(0);
+    v1->SetState(0);
 }
 
 s32 UnkStruct_020d598c::func_v15() {
@@ -48,7 +48,7 @@ s32 UnkStruct_020d598c::func_v3() {
 void UnkStruct_020d598c::func_v12() {}
 
 s32 UnkStruct_020d598c::func_v9() {
-    if (mUnk_1bc->mUnk_907 != 0) {
+    if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
@@ -59,65 +59,65 @@ s32 UnkStruct_020d598c::func_v9() {
 }
 
 s32 UnkStruct_020d598c::func_v6() {
-    if (mUnk_1bc->mUnk_906 != 0) {
+    if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }
-    mUnk_1c0 = mUnk_1c0 + 1;
+    mStateFrames = mStateFrames + 1;
     func_ov000_020a0814();
     func_ov000_020a07dc(0);
-    (this->*mUnk_1b0)();
+    (this->*mStateHandler)();
     mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x1000;
-    mUnk_1bc->func_ov009_020cd224(this);
+    mCreator->func_ov009_020cd224(this);
     return TRUE;
 }
 
 void UnkStruct_020d598c::func_ov009_020d5b48() {
-    if (mUnk_1bc->mUnk_004 != 0xe) {
+    if (mCreator->mState != 0xe) {
         return;
     }
     mUnk_b4 = 0x3100;
     mUnk_a8.mUnk_04 = 0;
     mUnk_a8.mUnk_06 = -0x4000;
     mUnk_a8.mUnk_08 = 0;
-    func_ov009_020d5a10(1);
+    SetState(1);
 }
 
 void UnkStruct_020d598c::func_ov009_020d5ae0() {
-    mUnk_1c4 = func_02022890(mUnk_1c4, 6, mUnk_5c, NULL, NULL, NULL, NULL);
+    mKind6Id = func_02022890(mKind6Id, 6, mUnk_5c, NULL, NULL, NULL, NULL);
     if (mUnk_5c.x >= -0x20000) {
         return;
     }
     mUnk_5c.x = -0x20000;
     mUnk_b4 = 0;
-    func_ov009_020d5a10(2);
+    SetState(2);
 }
 
 void UnkStruct_020d598c::func_ov009_020d5a94() {
-    if (mUnk_1c0 < 0x1e) {
+    if (mStateFrames < 0x1e) {
         return;
     }
-    mUnk_1bc->mUnk_0c4.func_ov009_020cc304();
-    mUnk_1bc->func_ov009_020cd41c(0xf);
+    mCreator->mUnk_0c4.func_ov009_020cc304();
+    mCreator->SetState(0xf);
     func_02012398(0x103, NULL);
-    func_ov009_020d5a10(3);
+    SetState(3);
 }
 
 void UnkStruct_020d598c::func_ov009_020d5a40() {
-    if (mUnk_1c0 == 4) {
-        func_ov009_020d8cf4(mUnk_1bc->mUnk_030, this, 1);
+    if (mStateFrames == 4) {
+        func_ov009_020d8cf4(mCreator->mUnk_030, this, 1);
         return;
     }
-    if (mUnk_1c0 != 8) {
+    if (mStateFrames != 8) {
         return;
     }
-    func_ov009_020d8cf4(mUnk_1bc->mUnk_034, this, 1);
+    func_ov009_020d8cf4(mCreator->mUnk_034, this, 1);
 }
 
-void UnkStruct_020d598c::func_ov009_020d5a10(s32 a) {
-    mUnk_1b8 = a;
-    mUnk_1c4 = 0;
-    mUnk_1c0 = 0;
-    mUnk_1b0 = data_ov009_020dbf9c[a];
+void UnkStruct_020d598c::SetState(s32 a) {
+    mStateNumber = a;
+    mKind6Id = 0;
+    mStateFrames = 0;
+    mStateHandler = data_ov009_020dbf9c[a];
 }
 
 BOOL func_ov009_020d59ec(void) {

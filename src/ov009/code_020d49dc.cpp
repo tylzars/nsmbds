@@ -22,7 +22,7 @@ UnkStruct_0201325c *func_ov009_020d52a8(void) {
 }
 
 UnkStruct_020d5238::UnkStruct_020d5238() {
-    mUnk_121 = 0;
+    mState = 0;
 }
 
 UnkStruct_020d5238::~UnkStruct_020d5238() {}
@@ -37,10 +37,10 @@ s32 UnkStruct_020d5238::func_v3() {
 }
 
 s32 UnkStruct_020d5238::func_v9() {
-    if (mUnk_130->mUnk_907 != 0) {
+    if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mUnk_121 == 2 && (mUnk_120 & 1) != 0) {
+    if (mState == 2 && (mUnk_120 & 1) != 0) {
         MtxFx43 v1;
         NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
@@ -72,21 +72,21 @@ s32 UnkStruct_020d5238::func_v9() {
 }
 
 s32 UnkStruct_020d5238::func_v6() {
-    if (mUnk_130->mUnk_906 != 0) {
+    if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }
-    if (data_ov009_020dbf3c[mUnk_121] != NULL) {
-        (this->*data_ov009_020dbf3c[mUnk_121])();
+    if (data_ov009_020dbf3c[mState] != NULL) {
+        (this->*data_ov009_020dbf3c[mState])();
     }
     return TRUE;
 }
 
 void UnkStruct_020d5238::func_ov009_020d4fbc() {
-    if (mUnk_130->mUnk_004 != 3) {
+    if (mCreator->mState != 3) {
         return;
     }
-    mUnk_121 = 1;
-    mUnk_128 = 0;
+    mState = 1;
+    mStateFrames = 0;
     mUnk_12c = 0x7000;
     mUnk_122 = 0;
     func_02012398(0x105, &mUnk_5c);
@@ -97,15 +97,15 @@ void UnkStruct_020d5238::func_ov009_020d4f20() {
     func_020434d8(&mUnk_5c.y, -0x28000, 0xf6);
     func_ov009_020d4c60(0x222, 2);
     func_0204354c(&mUnk_124, 0x2000, 0x31);
-    if (mUnk_130->mUnk_004 == 5) {
-        mUnk_121 = 2;
+    if (mCreator->mState == 5) {
+        mState = 2;
         mUnk_120 = 1;
-        mUnk_128 = 0;
+        mStateFrames = 0;
         mUnk_122 = 0;
         mUnk_12c = 0x16000;
         func_02012398(0x102, &mUnk_5c);
     } else {
-        mUnk_128++;
+        mStateFrames++;
     }
 }
 
@@ -116,32 +116,32 @@ void UnkStruct_020d5238::func_ov009_020d4dd8() {
     func_ov009_020d4b54();
     func_ov009_020d4c60(0x1e1, 1);
     if (mUnk_120 == 0xf0) {
-        func_ov009_020d4bb8(0x1f);
+        SetLightLevel(0x1f);
     } else if ((mUnk_120 & 1) != 0) {
-        func_ov009_020d4bb8(10);
+        SetLightLevel(10);
         func_ov009_020d4a54(mUnk_120 >> 4);
-        mUnk_130->mUnk_0c4.func_ov009_020cc2f8();
-        if (mUnk_128 >= 8) {
-            mUnk_128 = 0;
+        mCreator->mUnk_0c4.func_ov009_020cc2f8();
+        if (mStateFrames >= 8) {
+            mStateFrames = 0;
             mUnk_120 = mUnk_120 + 16;
             mUnk_120 = mUnk_120 & 0xf0;
         }
     } else {
-        func_ov009_020d4bb8(0x1f);
+        SetLightLevel(0x1f);
         if ((mUnk_120 >> 4) == 3) {
             mUnk_120 = 0xf0;
-        } else if (mUnk_128 >= 0x28) {
-            mUnk_128 = 0;
+        } else if (mStateFrames >= 0x28) {
+            mStateFrames = 0;
             mUnk_120 = mUnk_120 | 1;
             func_02012398(0x102, &mUnk_5c);
         }
     }
-    if (mUnk_130->mUnk_004 != 6) {
-        mUnk_128++;
+    if (mCreator->mState != 6) {
+        mStateFrames++;
         return;
     }
-    mUnk_121 = 3;
-    mUnk_128 = 0;
+    mState = 3;
+    mStateFrames = 0;
     mUnk_122 = 0x4500;
     mUnk_120 = 0xf0;
 }
@@ -154,10 +154,10 @@ void UnkStruct_020d5238::func_ov009_020d4d08() {
     if (func_02043790(mUnk_122, 0x5000) >= 0x100) {
         mUnk_122 = mUnk_122 - 0x350;
     }
-    mUnk_5c.x += mUnk_128 * MUL_FIXED12_ROUNDED(data_02080304[((u16) mUnk_122 >> 4) * 2], 0x7b);
+    mUnk_5c.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mUnk_122 >> 4) * 2], 0x7b);
     mUnk_5c.y += 0x400;
-    if (mUnk_130->mUnk_004 != 9) {
-        mUnk_128++;
+    if (mCreator->mState != 9) {
+        mStateFrames++;
         return;
     }
     func_ov009_020d4bd8(this);
@@ -176,11 +176,11 @@ void UnkStruct_020d5238::func_ov009_020d4c60(s32 a, s32 b) {
 
 void func_ov009_020d4bd8(UnkStruct_020d5238 *a) {
     UnkStruct_020d5238 *v1 = a;
-    v1->mUnk_121 = 0;
+    v1->mState = 0;
     v1->mUnk_5c.x = data_ov009_020d98c8[0];
     v1->mUnk_5c.y = -0x1e000;
     v1->mUnk_5c.z = 0;
-    v1->mUnk_128 = 0;
+    v1->mStateFrames = 0;
     v1->mUnk_122 = 0;
     v1->mUnk_120 = 0xf0;
     v1->mUnk_124 = 0x99a;
@@ -194,10 +194,10 @@ void func_ov009_020d4bd8(UnkStruct_020d5238 *a) {
     v1->mUnk_150 = 0;
     v1->mUnk_154 = 0;
     v1->mUnk_158 = 0;
-    v1->func_ov009_020d4bb8(0x1f);
+    v1->SetLightLevel(0x1f);
 }
 
-void UnkStruct_020d5238::func_ov009_020d4bb8(s32 a) {
+void UnkStruct_020d5238::SetLightLevel(s32 a) {
     NNS_G3dGlbLightColor(0, (u16) (a | a << 5 | a << 10));
 }
 

@@ -43,8 +43,8 @@ public:
     /* ac */ s32 mUnk_ac;
     /* b0 */ u16 mUnk_b0;
     /* b4 */ UnkStruct_0201fe74 mUnk_b4;
-    /* c0 */ u8 mUnk_c0;
-    /* c1 */ s8 mUnk_c1;
+    /* c0 */ u8 mTableIndex;
+    /* c1 */ s8 mKind;
 };
 
 class UnkStruct_0212e130 {

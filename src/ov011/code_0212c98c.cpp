@@ -15,8 +15,8 @@ const u32 data_ov011_0212e584[2][4] = {{0xc52a06d9, 0xc52b06da, 0xc52806d7, 0xc5
                                        {0xc52406d3, 0xc52506d4, 0xc52206d1, 0xc52306d2}};
 u32 data_ov011_0212f870[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}},
                                     {{0x12, 0x16, 0x1a, 0x1e}, {0x14, 0x18, 0x1a, 0x1e}}};
-u16 data_ov011_0212f8e0[2];
-u32 data_ov011_0212f8e4[2];
+u16 gMatTexPlttBases[2];
+u32 gMatTexImageParams[2];
 
 UnkStruct_0212db78::UnkStruct_0212db78() {
     MtxFx43 *m;
@@ -72,8 +72,8 @@ BOOL UnkStruct_0212db78::func_ov011_0212d8b0(u32 a) {
         if (mUnk_40[i].mUnk_00 == 0) {
             return 0;
         }
-        if (mUnk_40[i].mUnk_00->func_02019948(func_02009cb4(data_ov011_0212e53c[mUnk_3c0]),
-                                              data_ov011_0212e524[i], 1) == 0) {
+        if (mUnk_40[i].mUnk_00->func_02019948(func_02009cb4(data_ov011_0212e53c[mUnk_3c0]), data_ov011_0212e524[i],
+                                              1) == 0) {
             return 0;
         }
         if (mUnk_40[i].mUnk_00->mUnk_58->mInfo.mFirstUnusedMtxStackID > 30) {
@@ -142,8 +142,7 @@ BOOL UnkStruct_0212db78::func_ov011_0212d710() {
             } else {
                 r = 0;
             }
-            if (mUnk_40[i].mUnk_04[j]->func_02019948(
-                    func_02009cb4(data_ov011_0212e584[mUnk_3c0][j]), r, 1) == 0) {
+            if (mUnk_40[i].mUnk_04[j]->func_02019948(func_02009cb4(data_ov011_0212e584[mUnk_3c0][j]), r, 1) == 0) {
                 return 0;
             }
             func_02059f10(mUnk_40[i].mUnk_04[j]->mUnk_58, 1);
@@ -327,7 +326,6 @@ void UnkStruct_0212db78::func_ov011_0212d118(UnkStruct_02019948 *a) {
 void UnkStruct_0212db78::func_ov011_0212d104(UnkStruct_02019948 *a) {
     func_02059f50(a->mUnk_58, 0);
 }
-
 
 static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *m, u32 k, u32 v) {
     NNSG3dResDictEntryHeader *e = OFFSET_PTR(NNSG3dResDictEntryHeader, &m->mDict, m->mDict.mOfsEntry);

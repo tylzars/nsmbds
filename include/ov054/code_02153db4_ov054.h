@@ -16,8 +16,7 @@ struct Unk0216d030A {
 
 class UnkStruct_0216d030 : public UnkStruct_020ce83c {
 public:
-    UnkStruct_0216d030() {
-    }
+    UnkStruct_0216d030() {}
     virtual ~UnkStruct_0216d030();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -30,11 +29,11 @@ public:
     BOOL func_ov054_02154b8c(UnkStruct_02039208 *a, Unk0216d030A *b, s32 c);
     BOOL func_ov054_02154c14();
     void func_ov054_02154c4c();
-    void func_ov054_02154d8c();
-    BOOL func_ov054_02154dd4(Unk0216d030Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0216d030Fn *a);
 
     /* 4a0 */ UnkStruct_0200abc4 mUnk_4a0;
-    /* 4cc */ Unk0216d030Fn *mUnk_4cc;
+    /* 4cc */ Unk0216d030Fn *mCurrentFuncEntry;
     /* 4d0 */ UnkStruct_02039208 mUnk_4d0;
     /* 4e0 */ UnkStruct_02039208 mUnk_4e0;
     /* 4f0 */ UnkStruct_02039208 mUnk_4f0;
@@ -49,7 +48,7 @@ public:
     /* 51a */ u16 mUnk_51a;
     /* 51c */ u8 mUnk_51c;
     /* 51d */ u8 mUnk_51d;
-    /* 51e */ s8 mUnk_51e;
+    /* 51e */ s8 mCurrentFuncStep;
     /* 51f */ u8 pad_51f[1];
 };
 
@@ -58,8 +57,7 @@ typedef BOOL (UnkStruct_0216d168::*Unk0216d168Fn)();
 
 class UnkStruct_0216d168 : public UnkStruct_020ce83c {
 public:
-    UnkStruct_0216d168() {
-    }
+    UnkStruct_0216d168() {}
     virtual ~UnkStruct_0216d168();
     virtual s32 func_v0();
     virtual s32 func_v15();
@@ -82,12 +80,12 @@ public:
     void func_ov054_02155938(s32 a);
     BOOL func_ov054_02155b6c(UnkStruct_021284e8 *a, s32 b);
     BOOL func_ov054_02155be0();
-    void func_ov054_02155ca4();
-    BOOL func_ov054_02155cec(Unk0216d168Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0216d168Fn *a);
     BOOL func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b);
     static BOOL func_ov054_02155e80();
 
-    /* 4a0 */ Unk0216d168Fn *mUnk_4a0;
+    /* 4a0 */ Unk0216d168Fn *mCurrentFuncEntry;
     /* 4a4 */ s32 mUnk_4a4;
     /* 4a8 */ s32 mUnk_4a8;
     /* 4ac */ s32 mUnk_4ac;
@@ -109,7 +107,7 @@ public:
     /* 4fc */ u16 mUnk_4fc[2];
     /* 500 */ u16 mUnk_500;
     /* 502 */ u16 mUnk_502;
-    /* 504 */ s8 mUnk_504;
+    /* 504 */ s8 mCurrentFuncStep;
     /* 505 */ u8 mUnk_505;
     /* 506 */ u8 mUnk_506;
 };

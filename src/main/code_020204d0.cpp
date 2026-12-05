@@ -45,7 +45,8 @@ void func_02020580(s32 a, s32 b) {
 }
 
 void func_02020590(u32 a, u32 b, u32 c, UnkStruct_02039208 *d, UnkStruct_020391f8 *e) {
-    data_0208b35c[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
+    data_0208b35c[a] = (UnkStruct_021284e8 *) func_ov000_020a0b64(
+        data_02026c70[b], (a & 15) + ((c & ~0xff) + ((b & 15) << 4)), d, e, 0, 0);
 }
 
 UnkStruct_021284e8 *func_020205ec(void) {
@@ -107,8 +108,8 @@ s32 func_02020700(void) {
         func_02020c64();
         func_020207f4();
     }
-    func_ov011_0212df4c();
-    func_ov011_0212e1a4();
+    LoadTwoMatTexParams();
+    LoadOneMatTexParams();
     return 1;
 }
 

@@ -21,7 +21,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 UnkStruct_0216d620::~UnkStruct_0216d620() {}
 
 s32 UnkStruct_0216d620::func_v6() {
-    func_ov054_02157934();
+    AdvanceCurrentFuncOrDefault();
     if (mUnk_425 == 0) {
         func_ov054_021572c8();
     }
@@ -61,19 +61,19 @@ s32 UnkStruct_0216d620::func_v0() {
         mUnk_3f4[i] = 0;
     }
     if (mUnk_425 == 0) {
-        func_ov054_0215797c(&data_ov054_02171780);
+        SetCurrentFunc(&data_ov054_02171780);
     } else {
         mUnk_424 = (v1 >> 24) & 0xf;
-        func_ov054_0215797c(&data_ov054_02171778);
+        SetCurrentFunc(&data_ov054_02171778);
     }
     return 1;
 }
 
 BOOL UnkStruct_0216d620::func_ov054_021573f0() {
-    s8 v1 = mUnk_42a;
+    s8 v1 = mCurrentFuncStep;
     u32 a;
     if (v1 == 0) {
-        mUnk_42a = v1 + 1;
+        mCurrentFuncStep = v1 + 1;
         UnkStruct_021284e8 *v6 = func_020205ec();
         mUnk_426[0] = 5;
         mUnk_41c[0] = v6;
@@ -106,9 +106,9 @@ BOOL UnkStruct_0216d620::func_ov054_021573f0() {
 
 BOOL UnkStruct_0216d620::func_ov054_02157580() {
     s32 j;
-    s8 v1 = mUnk_42a;
+    s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_42a = v1 + 1;
+        mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         if (func_020202a0() == 1) {
             if ((data_ov000_020ca2c0 & 0x1e) != 0) {
@@ -210,22 +210,22 @@ BOOL UnkStruct_0216d620::func_ov054_021578c4(UnkStruct_021284e8 *a) {
     }
     return 0;
 }
-void UnkStruct_0216d620::func_ov054_02157934() {
-    if (mUnk_418 == 0) {
-        func_ov054_0215797c(&data_ov054_02171780);
+void UnkStruct_0216d620::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&data_ov054_02171780);
     }
-    (this->*(*mUnk_418))();
+    (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0216d620::func_ov054_0215797c(Unk0216d620Fn *a) {
-    if (mUnk_418 != a) {
-        if (mUnk_418 != 0) {
-            mUnk_42a = -1;
-            (this->*(*mUnk_418))();
+BOOL UnkStruct_0216d620::SetCurrentFunc(Unk0216d620Fn *a) {
+    if (mCurrentFuncEntry != a) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
         }
-        mUnk_418 = a;
-        mUnk_42a = 0;
-        (this->*(*mUnk_418))();
+        mCurrentFuncEntry = a;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
     }
     return 1;
 }

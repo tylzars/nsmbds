@@ -67,7 +67,7 @@ BOOL UnkStruct_0215d25c::func_v20() {
         mUnk_598--;
     }
     func_ov054_0215dd74();
-    func_ov054_0215e1f0();
+    AdvanceCurrentFuncOrDefault();
     func_ov054_0215dc18();
     func_ov000_0209adb0(0);
     return TRUE;
@@ -119,7 +119,7 @@ s32 UnkStruct_0215d25c::func_v0() {
     mUnk_cc.z = 0;
     mUnk_3de = 1;
     mUnk_594 = 0x78;
-    func_ov054_0215e238(&data_ov054_0217189c);
+    SetCurrentFunc(&data_ov054_0217189c);
     return TRUE;
 }
 
@@ -157,10 +157,10 @@ void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {
 }
 
 BOOL UnkStruct_0215d25c::func_ov054_0215d7f0() {
-    s8 v6 = mUnk_5bd;
+    s8 v6 = mCurrentFuncStep;
     if (v6 == 0) {
         mUnk_3f4.func_02019440(0, 0, 0x1000, 0);
-        mUnk_5bd = mUnk_5bd + 1;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
         mUnk_5b6 = 0;
         mUnk_598 = 0;
@@ -452,22 +452,22 @@ void UnkStruct_0215d25c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
 
 void UnkStruct_0215d25c::func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
-void UnkStruct_0215d25c::func_ov054_0215e1f0() {
-    if (mUnk_54c == 0) {
-        func_ov054_0215e238(&data_ov054_0217189c);
+void UnkStruct_0215d25c::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&data_ov054_0217189c);
     }
-    (this->*(*mUnk_54c))();
+    (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0215d25c::func_ov054_0215e238(Unk0215d25cFn *a) {
-    if (mUnk_54c != a) {
-        if (mUnk_54c != 0) {
-            mUnk_5bd = -1;
-            (this->*(*mUnk_54c))();
+BOOL UnkStruct_0215d25c::SetCurrentFunc(Unk0215d25cFn *a) {
+    if (mCurrentFuncEntry != a) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
         }
-        mUnk_54c = a;
-        mUnk_5bd = 0;
-        (this->*(*mUnk_54c))();
+        mCurrentFuncEntry = a;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
 }

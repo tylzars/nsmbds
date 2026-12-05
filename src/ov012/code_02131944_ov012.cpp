@@ -33,8 +33,8 @@ BOOL func_ov012_02131dc4(void) {
 }
 
 UnkStruct_02131d04::UnkStruct_02131d04() {
-    mUnk_1c8 = 0;
-    mUnk_1d0 = 0;
+    mCurrentFunc = 0;
+    mPrevFunc = 0;
 }
 
 UnkStruct_02131d04::~UnkStruct_02131d04() {}
@@ -51,7 +51,7 @@ s32 UnkStruct_02131d04::func_v0() {
     }
     data_ov012_02132548 = 0;
     mUnk_1d8 = -0x30000;
-    func_ov012_02131a40((Unk02131d04Fn) &UnkStruct_02131d04::func_ov012_02131944, 0);
+    SetCurrentFunc((Unk02131d04Fn) &UnkStruct_02131d04::func_ov012_02131944, 0);
     return 1;
 }
 
@@ -71,45 +71,45 @@ s32 UnkStruct_02131d04::func_v6() {
     mUnk_5c.x = a;
     mUnk_5c.y = b;
     mUnk_5c.z = -0x80000;
-    func_ov012_021319e0(0);
+    AdvanceCurrentFuncOrDefault(0);
     mUnk_120.mUnk_90.func_0201feb8();
     return 1;
 }
 
-BOOL UnkStruct_02131d04::func_ov012_02131a40(Unk02131d04Fn a, s32 b) {
-    if (mUnk_1c8 != a) {
-        if (mUnk_1c8 != 0) {
-            mUnk_1dc = -1;
-            (this->*mUnk_1c8)(b);
+BOOL UnkStruct_02131d04::SetCurrentFunc(Unk02131d04Fn a, s32 b) {
+    if (mCurrentFunc != a) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_1d0 = mUnk_1c8;
-        mUnk_1c8 = a;
-        mUnk_1dc = 0;
-        (this->*mUnk_1c8)(b);
+        mPrevFunc = mCurrentFunc;
+        mCurrentFunc = a;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
     return 1;
 }
 
-void UnkStruct_02131d04::func_ov012_021319e0(s32 a) {
-    if (mUnk_1c8 == 0) {
-        func_ov012_02131a40((Unk02131d04Fn) &UnkStruct_02131d04::func_ov012_02131944, 0);
+void UnkStruct_02131d04::AdvanceCurrentFuncOrDefault(s32 a) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc((Unk02131d04Fn) &UnkStruct_02131d04::func_ov012_02131944, 0);
     }
-    (this->*mUnk_1c8)(a);
+    (this->*mCurrentFunc)(a);
 }
 
 BOOL UnkStruct_02131d04::func_ov012_02131944(s32 a) {
     s32 s;
-    s = mUnk_1dc;
+    s = mCurrentFuncStep;
     if (s != -1) {
         switch (s) {
             case 0:
-                mUnk_1dc = s + 1;
+                mCurrentFuncStep = s + 1;
                 break;
             default:
-                s = mUnk_1dc;
+                s = mCurrentFuncStep;
                 if (s == 1) {
                     if (data_ov012_02132548 != 0) {
-                        mUnk_1dc = s + 1;
+                        mCurrentFuncStep = s + 1;
                         func_02012398(0x12b, &mUnk_5c);
                         mUnk_1d8 = mUnk_1d8 + 0x2000;
                     }

@@ -9,23 +9,24 @@ const Unk0212e5b4 data_ov011_0212e5b4[9] = {
     {{{0xd, 0xd}, {0xd, 0xd}}, 0x40000000, 0x1000, 0x0}, {{{0xe, 0xe}, {0xe, 0xe}}, 0x40000000, 0x1000, 0x0},
     {{{0xf, 0xf}, {0xf, 0xf}}, 0x40000000, 0x1000, 0x0}};
 const u16 data_ov011_0212e5ac[4] = {0x0, 0x2, 0x0, 0x2};
-u16 data_ov011_0212f8ec;
-u32 data_ov011_0212f8f0;
+u16 gMatTexPlttBase;
+u32 gMatTexImageParam;
 
 UnkStruct_0212e130::UnkStruct_0212e130() {}
 
-BOOL func_ov011_0212e1a4() {
-    NNSG3dResMdlSet *s;
-    NNSG3dResMdl *m;
-    Unk020207f4A *t;
-    Unk020207f4B *x;
+BOOL LoadOneMatTexParams() {
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    Unk020207f4A *materialBlock;
+    Unk020207f4B *materialEntry;
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52d06dd, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
-    data_ov011_0212f8ec = x->mUnk_1c;
-    data_ov011_0212f8f0 = x->mUnk_14;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52d06dd, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry =
+        OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8));
+    gMatTexPlttBase = materialEntry->mUnk_1c;
+    gMatTexImageParam = materialEntry->mUnk_14;
     return 1;
 }
 
@@ -53,31 +54,33 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
         func_02059f50(mUnk_04.mUnk_58, 0);
-        m->mTexImageParam = data_ov011_0212f8f0;
+        m->mTexImageParam = gMatTexImageParam;
     } else {
         mUnk_04.func_v5();
     }
     return 1;
 }
 
-BOOL func_ov011_0212df4c() {
-    NNSG3dResMdlSet *s;
-    NNSG3dResMdl *m;
-    Unk020207f4A *t;
-    Unk020207f4B *x;
+BOOL LoadTwoMatTexParams() {
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    Unk020207f4A *materialBlock;
+    Unk020207f4B *materialEntry;
 
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc51c06cf, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
-    data_ov011_0212f8e0[0] = x->mUnk_1c;
-    data_ov011_0212f8e4[0] = x->mUnk_14;
-    s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52106d0, 1));
-    m = OFFSET_PTR(NNSG3dResMdl, s, *(u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12));
-    t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8));
-    data_ov011_0212f8e0[1] = x->mUnk_1c;
-    data_ov011_0212f8e4[1] = x->mUnk_14;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc51c06cf, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry =
+        OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8));
+    gMatTexPlttBases[0] = materialEntry->mUnk_1c;
+    gMatTexImageParams[0] = materialEntry->mUnk_14;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52106d0, 1));
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, *(u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12));
+    materialBlock = OFFSET_PTR(Unk020207f4A, model, model->mOfsMat);
+    materialEntry =
+        OFFSET_PTR(Unk020207f4B, materialBlock, *(u32 *) ((u8 *) materialBlock + materialBlock->mUnk_04.mOfsEntry + 8));
+    gMatTexPlttBases[1] = materialEntry->mUnk_1c;
+    gMatTexImageParams[1] = materialEntry->mUnk_14;
     func_02009c64(0xc51b06ce, 1);
     return 1;
 }
@@ -87,7 +90,7 @@ UnkStruct_0212dec0::UnkStruct_0212dec0() {}
 UnkStruct_0212dec0::~UnkStruct_0212dec0() {}
 
 BOOL UnkStruct_0212dec0::func_ov011_0212de44(u8 a) {
-    mUnk_c0 = a;
+    mTableIndex = a;
     if (mUnk_04.func_02019948(func_02009cb4(data_ov011_0212e5a4[a]), 0, 1) == 0) {
         return 0;
     }
@@ -97,7 +100,7 @@ BOOL UnkStruct_0212dec0::func_ov011_0212de44(u8 a) {
 BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e, BOOL f) {
     NNSG3dResMatData *m;
 
-    switch (mUnk_c1) {
+    switch (mKind) {
         case 0:
         case 5:
         case 6:
@@ -116,7 +119,7 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
         mUnk_04.mUnk_04.mFlag &= ~4;
     }
     m = mUnk_04.func_0201980c(0);
-    m->mTexPlttBase = data_ov011_0212e5ac[c] + data_ov011_0212f8e0[mUnk_c0];
+    m->mTexPlttBase = data_ov011_0212e5ac[c] + gMatTexPlttBases[mTableIndex];
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
     func_0205a010(mUnk_04.mUnk_58, *(u16 *) &d);
@@ -126,7 +129,7 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
         func_02059f50(mUnk_04.mUnk_58, 0);
-        m->mTexImageParam = data_ov011_0212f8e4[mUnk_c0];
+        m->mTexImageParam = gMatTexImageParams[mTableIndex];
     } else {
         mUnk_04.func_v5();
     }
@@ -136,8 +139,8 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
 void UnkStruct_0212dec0::func_ov011_0212dc68(s32 a, BOOL b, s32 c) {
     const Unk0212e5b4 *r;
 
-    mUnk_c1 = a;
-    ((UnkStruct_02018c3c *) &mUnk_94)->func_02018e28(data_ov011_0212e5b4[mUnk_c1].mUnk_00[mUnk_c0][b == 1], 0);
-    r = &data_ov011_0212e5b4[mUnk_c1];
+    mKind = a;
+    ((UnkStruct_02018c3c *) &mUnk_94)->func_02018e28(data_ov011_0212e5b4[mKind].mUnk_00[mTableIndex][b == 1], 0);
+    r = &data_ov011_0212e5b4[mKind];
     mUnk_b4.func_0201fe9c(mUnk_b0, r->mUnk_10, r->mUnk_14, r->mUnk_18);
 }

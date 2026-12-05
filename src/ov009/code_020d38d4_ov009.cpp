@@ -42,9 +42,9 @@ UnkStruct_0201325c *func_ov009_020d3d74(void) {
 s32 UnkStruct_020daaec::func_v0() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
-    mUnk_ec.x = 0;
-    mUnk_ec.y = 0x1000;
-    mUnk_ec.z = 0;
+    mCamUp.x = 0;
+    mCamUp.y = 0x1000;
+    mCamUp.z = 0;
     mUnk_fc.mUnk_04 = 0;
     mUnk_fc.mUnk_06 = 0;
     mUnk_fc.mUnk_08 = 0;
@@ -62,19 +62,19 @@ s32 UnkStruct_020daaec::func_v0() {
     data_02085a74 = 1;
     data_02085a78 = 0;
     s32 a = data_ov000_020cad94[0] & ~0xfff;
-    mUnk_cc = UnkStruct_02039208(data_ov000_020cae1c[0] & ~0xfff, -(a + data_ov000_020cad8c[0]), 0);
-    func_ov009_020d39a4(data_ov000_020cad8c[0], 0, 0, data_ov000_020cada4[0]);
+    mCamTarget = UnkStruct_02039208(data_ov000_020cae1c[0] & ~0xfff, -(a + data_ov000_020cad8c[0]), 0);
+    SetOrthoProjection(data_ov000_020cad8c[0], 0, 0, data_ov000_020cada4[0]);
     func_v6();
     return 1;
 }
 
 s32 UnkStruct_020daaec::func_v9() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov009_020d3a94_inline(&mUnk_dc), func_ov009_020d3a94_inline(&mUnk_ec),
-                func_ov009_020d3a94_inline(&mUnk_cc), 1, &mUnk_9c);
-    Vec3 *c = func_ov009_020d3a94_inline(&mUnk_cc);
-    Vec3 *b = func_ov009_020d3a94_inline(&mUnk_ec);
-    Vec3 *a = func_ov009_020d3a94_inline(&mUnk_dc);
+    G3i_LookAt_(func_ov009_020d3a94_inline(&mCamPos), func_ov009_020d3a94_inline(&mCamUp),
+                func_ov009_020d3a94_inline(&mCamTarget), 1, &mUnk_9c);
+    Vec3 *c = func_ov009_020d3a94_inline(&mCamTarget);
+    Vec3 *b = func_ov009_020d3a94_inline(&mCamUp);
+    Vec3 *a = func_ov009_020d3a94_inline(&mCamPos);
     data_027e00c8.mCamPos = *a;
     data_027e00c8.mCamUp = *b;
     data_027e00c8.mCamTarget = *c;
@@ -89,15 +89,15 @@ s32 UnkStruct_020daaec::func_v6() {
     w.x = 0;
     w.y = 0;
     w.z = 0x400000;
-    UnkStruct_02039208 &v = mUnk_cc;
+    UnkStruct_02039208 &v = mCamTarget;
     w.x = w.x + v.x;
     w.y = w.y + v.y;
     w.z = w.z + v.z;
-    mUnk_dc.func_ov010_02105640_inline(w.x, w.y, w.z);
+    mCamPos.func_ov010_02105640_inline(w.x, w.y, w.z);
     return 1;
 }
 
-void UnkStruct_020daaec::func_ov009_020d39a4(s32 a, s32 b, s32 c, s32 d) {
+void UnkStruct_020daaec::SetOrthoProjection(s32 a, s32 b, s32 c, s32 d) {
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
     data_027e00c8.mFlag = data_027e00c8.mFlag & ~0x50;

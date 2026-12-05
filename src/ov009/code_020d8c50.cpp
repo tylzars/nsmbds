@@ -53,7 +53,7 @@ void UnkStruct_020d8c50::func_v12() {}
 
 s32 UnkStruct_020d8c50::func_v9() {
     UnkStruct_02039208 v1(mUnk_5c);
-    v1.x = v1.x - mUnk_1c8->mUnk_044;
+    v1.x = v1.x - mCreator->mUnk_044;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
     mUnk_120.mUnk_60 = data_0208b6e8;
     mUnk_120.func_v3(&mUnk_ec);
@@ -61,7 +61,7 @@ s32 UnkStruct_020d8c50::func_v9() {
 }
 
 s32 UnkStruct_020d8c50::func_v6() {
-    UnkStruct_020cc4ec v1 = mUnk_1c8->mUnk_0ec;
+    UnkStruct_020cc4ec v1 = mCreator->mUnk_0ec;
     if (v1.mUnk_00 == 0) {
         mUnk_5c.z = -0xc8000;
     } else {
