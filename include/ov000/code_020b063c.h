@@ -10,7 +10,6 @@
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020c356c.h"
 #include "ov000/unk_types.h"
-#include "ov010/unk_types.h"
 #include "main/code_020119e8.h"
 
 struct Unk020b063cB {

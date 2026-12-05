@@ -47,4 +47,3 @@ extern Unk02020608Fn1 data_ov010_02128148;
 extern s32 data_ov010_021226b0[];
 
 void func_ov010_0211f184(UnkStruct_021284e8 *a, Unk02105558A *b);
-

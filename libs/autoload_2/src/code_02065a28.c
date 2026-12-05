@@ -4,8 +4,6 @@
 #include "code_01ffa438.h"
 #include "autoload_3/data_02094264.h"
 
-
-
 void OS_LockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
     OSThread *c = data_020942b4.mUnk_04;

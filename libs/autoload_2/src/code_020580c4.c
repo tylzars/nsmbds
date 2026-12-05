@@ -87,5 +87,5 @@ void NNS_G3dGlbSetBaseScale(const Vec3 *a) {
 
 void NNS_G3dGlbLightVector(u32 lightId, s16 vectorX, s16 vectorY, s16 vectorZ) {
     NNS_G3dGlb.mLightVec[lightId] = ((vectorX >> 3) & 0x3ff) | (((vectorY >> 3) & 0x3ff) << 10) |
-                                       (((vectorZ >> 3) & 0x3ff) << 20) | (lightId << 30);
+                                    (((vectorZ >> 3) & 0x3ff) << 20) | (lightId << 30);
 }

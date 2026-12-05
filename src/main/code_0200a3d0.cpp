@@ -108,7 +108,7 @@ BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
     s32 r;
     if (mUnk_28 < mUnk_24) {
         mUnk_28++;
-        r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 12) * mUnk_10 + 0x800) >> 12);
+        r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
         func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
         a->mUnk_08 -= mUnk_18;
         func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);

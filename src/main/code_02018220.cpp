@@ -281,7 +281,7 @@ void func_020186f0(u16 *a) {
 
 void func_020185c0(u32 a, u32 b) {
     u32 c = data_020267cc[b & 1];
-    u32 *d = (u32 *) ((u8 *) data_0208ae4c + (((a & 0x1f) + (a & 0x1e0) * 2) << 5));
+    u32 *d = OFFSET_PTR(u32, data_0208ae4c, ((a & 0x1f) + (a & 0x1e0) * 2) << 5);
     u32 *e = OFFSET_PTR(u32, d, 0x400);
     s32 i = 0;
     u32 g;
@@ -407,7 +407,6 @@ void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e) {
         f++;
         g++;
     }
-
     data_0208ae28 += c * 2;
 }
 

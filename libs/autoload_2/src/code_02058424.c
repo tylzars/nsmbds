@@ -17,6 +17,8 @@
 #include "code_02057a8c.h"
 #include "code_0205a340.h"
 #include "code_0205a050.h"
+#include "autoload_3/data_020912b0.h"
+#include "autoload_3/data_02092bb0.h"
 
 extern void NNS_G3dGeFlushBuffer(void);
 extern s32 G3X_GetClipMtx(void *a);
@@ -184,7 +186,7 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             v[2] = 0x10000;
             NNS_G3dGeBufferOP_N(27, v, 3);
             x = (u16) ((s16) (w << 3));
-            y = (u16)((s32)(h << 19) >> 16);
+            y = (u16) ((s32) (h << 19) >> 16);
             l4 = x | (y << 16);
             NNS_G3dGeBufferOP_N(34, &l4, 1);
         }
@@ -198,13 +200,13 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             Unk0205a094B *p = state->mUnk_d8;
-            Unk0205a094D *d = (Unk0205a094D *)((u8 *)p + 4 + p->mUnk_0a);
+            Unk0205a094D *d = (Unk0205a094D *) ((u8 *) p + 4 + p->mUnk_0a);
             Unk0205a094E *e = (Unk0205a094E *) ((u8 *) d + d->mUnk_00 * state->mUnk_00[1]);
-            Unk0205a094M *k = (Unk0205a094M *)((u8 *)p + e->mUnk_04);
+            Unk0205a094M *k = (Unk0205a094M *) ((u8 *) p + e->mUnk_04);
             u32 g = k->mUnk_1e;
 
             if (g & 0x2000) {
-                u8 *q = (u8 *)k + 0x2c;
+                u8 *q = (u8 *) k + 0x2c;
 
                 if (!(g & 2)) {
                     q += 8;
@@ -273,12 +275,7 @@ void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *a) {
     a->mUnk_00 += 9;
 }
 
-#include "autoload_3/data_020912b0.h"
-#include "autoload_3/data_02092bb0.h"
-
-extern void NNS_G3dGeFlushBuffer(void);
 extern s32 G3X_GetVectorMtx(void *dest);
-extern s32 G3X_GetClipMtx(void *dest);
 extern void G3_MultMtx33(const void *mtx);
 extern void G3_MultMtx43(const void *mtx);
 extern void G3_LoadMtx43(const void *mtx);
@@ -300,7 +297,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     e = (Unk02058bb4M *) ((u8 *) b + b->mUnk_10);
     f = 0;
     h = state->mUnk_00 + 3;
-    MIi_CpuClearFast(0, (u32 *) (&g), 84);
+    MIi_CpuClearFast(0, &g, 84);
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_STORE = 1;
@@ -377,9 +374,6 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     state->mUnk_00 = state->mUnk_00 + (state->mUnk_00[2] + 1) * 3;
 }
 
-extern void NNS_G3dGeFlushBuffer(void);
-extern s32 G3X_GetClipMtx(void *a);
-extern s32 G3X_GetVectorMtx(void *a);
 extern void G3X_Init(void);
 extern void NNS_G3dGlbInit(void);
 

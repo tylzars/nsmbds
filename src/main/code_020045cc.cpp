@@ -1,7 +1,7 @@
 #include "main/code_020045cc.h"
 #include "code_020689fc.h"
 #include "autoload_3/data_0208589c.h"
-#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_020859dc.h"
 
 void func_020046c0(u32 a, void *b) {
     data_020859f8 = (u32 *) a;

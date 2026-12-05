@@ -113,7 +113,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
             w.mUnk_04 = w.mUnk_04 & ~0x3ff | r->mUnk_08 & 0x3ff;
         }
         if (c == 0) {
-            func_0200d87c((Unk0200bed4A *) (&w), x, y, g, f, z1, (UnkStruct_020391e8 *) d, e, (Unk0200c600 *) (&q), 1);
+            func_0200d87c((Unk0200bed4A *) (&w), x, y, g, f, z1, d, e, (Unk0200c600 *) (&q), 1);
         } else {
             func_0200c600((Unk0200bed4A *) (&w), x, y, g, f, z2, (s32 *) d, e, (Unk0200c600 *) (&q), 1);
         }

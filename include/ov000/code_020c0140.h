@@ -23,4 +23,3 @@ extern Unk020bf958Fn data_ov000_020ca09c;
 extern Unk020bf958Fn data_ov000_020ca0a4;
 
 u8 func_ov052_02153a64(void);
-

@@ -2,9 +2,8 @@
 #include "code_02066e98.h"
 #include "code_02066e64.h"
 #include "code_01ffa438.h"
+#include "code_02072230.h"
 
-typedef struct Unk02072230 Unk02072230;
-extern s32 func_02072230(Unk02072230 *a, void *b, s32 c);
 extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
 extern s32 func_02075b50(s32 a, s32 b, s32 c);
 extern s32 MBi_CommParentSendMsg(u32 a, u16 b);

@@ -76,10 +76,10 @@ void func_ov000_020c0f7c(void) {
 
 void *func_ov000_020c0ef0(void *a) {
     *(void **) a = data_ov000_020ca12c;
-    func_02080050((u8 *) a + 0x78, 2, 12, (void (*)(u8 *)) func_02003160, (void (*)(u8 *)) func_020030d8);
-    func_02080050((u8 *) a + 0x90, 2, 12, (void (*)(u8 *)) func_02003160, (void (*)(u8 *)) func_020030d8);
+    func_02080050((u8 *) a + 0x78, 2, 12, func_02003160, func_020030d8);
+    func_02080050((u8 *) a + 0x90, 2, 12, func_02003160, func_020030d8);
     *(void **) ((u8 *) a + 0xb4) = data_020391e8;
-    func_02080050((u8 *) a + 0xc4, 3, 12, (void (*)(u8 *)) func_02003160, (void (*)(u8 *)) func_020030d8);
+    func_02080050((u8 *) a + 0xc4, 3, 12, func_02003160, func_020030d8);
     return a;
 }
 

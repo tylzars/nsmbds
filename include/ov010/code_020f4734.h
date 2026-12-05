@@ -2,7 +2,7 @@
 
 #include "ov010/code_020f3860.h"
 
-struct Unk020f4b3cA {
+struct Unk020f4734A {
     u32 mUnk_00 : 8;
     u32 mUnk_08 : 8;
     u32 mUnk_10 : 6;

@@ -26,7 +26,7 @@ public:
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mAmplitude;
     /* 0c */ s32 mAmplitudePerFrame;
-// not wrapped: only the low 16 bits index the table
+    // not wrapped: only the low 16 bits index the table
     /* 10 */ s32 mAngle;
     /* 14 */ s32 mAnglePerFrame;
 };
@@ -195,7 +195,7 @@ typedef struct Unk020dbbb0 {
     /* 030 */ UnkStruct_020d8c50 *mUnk_030;
     /* 034 */ UnkStruct_020d8c50 *mUnk_034;
     /* 038 */ UnkStruct_020d950c *mUnk_038;
-// the handler that waits for input also zeroes it on a key press or touch
+    // the handler that waits for input also zeroes it on a key press or touch
     /* 03c */ s32 mStateFrames;
     /* 040 */ s32 mUnk_040;
     /* 044 */ s32 mUnk_044;
@@ -271,7 +271,7 @@ public:
     /* 122 */ s16 mUnk_122;
     /* 124 */ s16 mUnk_124;
     /* 126 */ u8 pad_126[2];
-// restarts inside state 2 for its sub-steps and is multiplied into the x step in state 3
+    // restarts inside state 2 for its sub-steps and is multiplied into the x step in state 3
     /* 128 */ s32 mStateFrames;
     /* 12c */ s32 mUnk_12c;
     /* 130 */ Unk020dbbb0 *mCreator;

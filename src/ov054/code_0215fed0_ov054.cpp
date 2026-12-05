@@ -69,30 +69,30 @@ void UnkStruct_0215fed0::func_ov054_02160118() {
 
 void UnkStruct_0215fed0::func_ov054_0216016c() {
     static UnkStruct_020030d8 v1[5];
-    s32 a;
-    u32 b;
-    s32 c;
-    s32 d;
-    s32 e;
+    s32 v2;
+    u32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
     switch (mUnk_134) {
         case 1:
-            b = mUnk_14;
-            b -= mUnk_20;
-            b <<= 1;
-            v1[0].mUnk_04 = b + mUnk_20;
-            a = mUnk_18;
-            a -= mUnk_24;
-            a <<= 1;
-            v1[0].mUnk_08 = a + mUnk_24;
+            v3 = mUnk_14;
+            v3 -= mUnk_20;
+            v3 <<= 1;
+            v1[0].mUnk_04 = v3 + mUnk_20;
+            v2 = mUnk_18;
+            v2 -= mUnk_24;
+            v2 <<= 1;
+            v1[0].mUnk_08 = v2 + mUnk_24;
             v1[1].mUnk_04 = mUnk_20;
             v1[1].mUnk_08 = mUnk_24;
-            d = mUnk_38;
-            d -= mUnk_20;
-            v1[2].mUnk_04 = (d << 1) + mUnk_20;
-            c = mUnk_3c;
-            c -= mUnk_24;
-            c <<= 1;
-            v1[2].mUnk_08 = c + mUnk_24;
+            v5 = mUnk_38;
+            v5 -= mUnk_20;
+            v1[2].mUnk_04 = (v5 << 1) + mUnk_20;
+            v4 = mUnk_3c;
+            v4 -= mUnk_24;
+            v4 <<= 1;
+            v1[2].mUnk_08 = v4 + mUnk_24;
             mUnk_130 =
                 (Unk0215fed0A *) func_ov010_020f4800(&v1[0], &v1[3], (UnkStruct_020391e8 *) &mUnk_40[0], 4, 0x400);
             break;
@@ -123,9 +123,9 @@ void UnkStruct_0215fed0::func_ov054_0216016c() {
             v1[3].mUnk_04 = mUnk_2c;
             v1[3].mUnk_08 = mUnk_30;
             v1[4].mUnk_04 = (mUnk_38 + mUnk_2c) >> 1;
-            e = mUnk_3c;
-            e += mUnk_30;
-            v1[4].mUnk_08 = e >> 1;
+            v6 = mUnk_3c;
+            v6 += mUnk_30;
+            v1[4].mUnk_08 = v6 >> 1;
             mUnk_40[0].mUnk_04 = mUnk_14;
             mUnk_40[0].mUnk_08 = mUnk_18;
             mUnk_130 =

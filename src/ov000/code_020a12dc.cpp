@@ -15,6 +15,7 @@
 #include "main/code_020a0edc.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "ov052/code_0215c0b8.h"
 
 extern Unk0200bed4A *data_ov054_0216ed80[53];
 
@@ -24,10 +25,6 @@ extern u8 data_ov054_0216ecb8[];
 extern Unk0200bed4A data_ov054_0216ecd8[4];
 extern Unk0200bed4A data_ov054_0216ecf8[4];
 extern Unk0200bed4A data_ov054_0216ed38[4];
-
-extern Unk0200bed4A *data_ov052_0215c238[25];
-
-extern Unk0200bed4A data_ov052_0215c178[4];
 
 static inline BOOL func_ov000_020a3310_inline(u8 a) {
     return a != 0 && a != 9 && a != 8;
@@ -845,14 +842,14 @@ void UnkStruct_020a1d3c::func_ov000_020a1a1c() {
     }
     if (data_ov000_020ca8c0 & 0x400) {
         data_ov000_020ca8c0 &= ~0x400;
-        UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[((func_020205ec())->func_ov011_0212b1d4())].mUnk_08, 0);
+        UnkStruct_02039208 v2(0x80, data_ov000_020c6ddc[func_020205ec()->func_ov011_0212b1d4()].mUnk_08, 0);
         if (data_ov000_020ca8c0 & (1 << data_02085a7c)) {
             func_ov000_020a0b64(0x12, func_ov010_020fb5dc(1, func_02020260(data_02085a7c), 0), &v2, 0, 0, 0);
         }
     }
     if (data_ov000_020ca8c0 & 0x10000) {
         data_ov000_020ca8c0 &= ~0x10000;
-        UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[((func_020205ec())->func_ov011_0212b1d4())].mUnk_09, 0);
+        UnkStruct_02039208 v3(0x80, data_ov000_020c6ddc[func_020205ec()->func_ov011_0212b1d4()].mUnk_09, 0);
         if (!(data_ov000_020ca8c0 & (1 << data_02085a7c))) {
             func_ov000_020a0b64(0x12, func_ov010_020fb5dc(2, func_02020260(data_02085a7c), 0), &v3, 0, 0, 0);
         }
@@ -1059,18 +1056,12 @@ UnkStruct_020a1d3c::~UnkStruct_020a1d3c() {}
 #include "main/code_02013c00.h"
 #include "main/code_0200a234.h"
 #include "ov000/code_020bec0c.h"
-#include "ov000/code_020a2c24.h"
 #include "main/code_020018ec.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_3/data_02085c24.h"
-#include "autoload_3/data_02087630.h"
-#include "autoload_3/data_0208fb98.h"
 #include "autoload_3/data_0208596c.h"
-#include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02087650.h"
-#include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02010094.h"
 

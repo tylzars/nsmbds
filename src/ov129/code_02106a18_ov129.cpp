@@ -52,7 +52,7 @@ void Unk02105e3cB::func_ov129_02106a18() {
             g += 0x800;
         }
         s32 j;
-        s32 l;
+        s32 idx;
         s16 k = 0;
         UnkStruct_020391e8 h(0, 0);
         if (f != 0) {
@@ -75,8 +75,8 @@ void Unk02105e3cB::func_ov129_02106a18() {
             mUnk_10.mUnk_08 -= h.mUnk_08;
         } else if (c == 1) {
             s32 n = 1;
-            for (l = 0; l < 32; l++) {
-                if (mUnk_158[l] == 1) {
+            for (idx = 0; idx < 32; idx++) {
+                if (mUnk_158[idx] == 1) {
                     UnkStruct_020391e8 m(0, 0x1000);
                     m.func_02045c28(k);
                     h.mUnk_04 += m.mUnk_04;

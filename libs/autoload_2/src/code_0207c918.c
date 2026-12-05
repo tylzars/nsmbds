@@ -68,7 +68,7 @@ void CTRDGi_InitModuleInfo(void) {
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    d = (&data_020980c0);
+    d = &data_020980c0;
     c->mIdHalfword = d->mUnk_be;
     for (i = 0; i < 3; i++) {
         *((u8 *) (0x027ffc32 + i)) = d->mUnk_b5[i];
@@ -76,7 +76,7 @@ void CTRDGi_InitModuleInfo(void) {
 
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *) &data_020980c0.mUnk_00[4], 0x9c);
+    MIi_CpuCopy32((void *) 0xffff0020, &data_020980c0.mUnk_00[4], 0x9c);
     DC_FlushAll();
     func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {

@@ -17,4 +17,3 @@ struct Unk020b2074A {
     /* 0x12 */ s16 mUnk_12;
     /* 0x14 */ u16 mUnk_14;
 };
-

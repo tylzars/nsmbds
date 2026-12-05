@@ -249,13 +249,13 @@ void UnkStruct_02179398::func_ov071_02176d6c() {
 }
 
 BOOL UnkStruct_02179398::func_ov071_02176a20() {
-    s32 px;
-    s32 py;
-    s32 qy;
+    s32 v3x;
+    s32 v3y;
+    s32 v4y;
     s32 v13;
     u8 v9a;
     BOOL v5;
-    s32 m;
+    s32 v17;
     s32 v6;
     UnkStruct_02039208 *t0;
     UnkStruct_021284e8 *v1;
@@ -281,20 +281,20 @@ BOOL UnkStruct_02179398::func_ov071_02176a20() {
     v4.x = t4->x;
     v4.y = t4->y;
     v4.z = t4->z;
-    m = mUnk_564;
-    px = v3.x;
-    py = v3.y;
-    qy = v4.y;
-    if (m == 0) {
-        v6 = py + qy;
+    v17 = mUnk_564;
+    v3x = v3.x;
+    v3y = v3.y;
+    v4y = v4.y;
+    if (v17 == 0) {
+        v6 = v3y + v4y;
         v6 += data_ov071_02179170[mUnk_5aa];
     } else {
-        v6 = py + qy;
+        v6 = v3y + v4y;
         v6 -= 0x8000;
     }
-    v7 = (px - mUnk_5c.x) >> 12;
+    v7 = (v3x - mUnk_5c.x) >> 12;
     if ((v9a ^ v2) == 0) {
-        if (m == 0 && mUnk_5a8 != 0) {
+        if (v17 == 0 && mUnk_5a8 != 0) {
             return FALSE;
         }
         v8 = 0;

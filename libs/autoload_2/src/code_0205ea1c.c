@@ -284,7 +284,7 @@ s32 NNS_SndArcInit(NNSSndArc *arc, const char *filePath, void *heap, s32 symbolL
         return 0;
     }
     FS_InitFile(&arc->mFile);
-    if (FS_OpenFileFast(&arc->mFile, *&arc->mFileId) == 0) {
+    if (FS_OpenFileFast(&arc->mFile, arc->mFileId) == 0) {
         return 0;
     }
     arc->mFileOpen = 1;
@@ -303,7 +303,7 @@ void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
         return;
     }
     FS_InitFile(&a->mFile);
-    if (FS_OpenFileFast(&a->mFile, *&a->mFileId) == 0) {
+    if (FS_OpenFileFast(&a->mFile, a->mFileId) == 0) {
         return;
     }
     a->mFileOpen = 1;

@@ -1231,8 +1231,8 @@ BOOL func_ov008_020df5f4(void) {
 
 BOOL func_ov008_020df638(s32 a) {
     BOOL v1 = 1;
-    s32 v2 = ((u8 *) data_ov008_020ee8dc)[a * 12];
-    s32 v3 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
+    s32 v2 = data_ov008_020ee8dc[a].mUnk_00;
+    s32 v3 = data_ov008_020ee8dc[a].mUnk_01;
     if (v2 <= v3) {
         u8 *q = data_ov008_020ee9a4 + v2;
         do {
@@ -1287,7 +1287,7 @@ void func_ov008_020df738(void) {
 
 void func_ov008_020df7d0(s32 a, s32 b) {
     s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
+    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
     if (v1 > v2) {
         return;
     }
@@ -1299,13 +1299,13 @@ void func_ov008_020df7d0(s32 a, s32 b) {
 
 s32 func_ov008_020df81c(s32 a) {
     s32 v2;
-    s32 v1 = (&data_ov008_020ee8dc[0].mUnk_02)[a * 12] - 88;
+    s32 v1 = data_ov008_020ee8dc[a].mUnk_02 - 88;
     s32 v3 = 0;
     if (v1 < 0) {
         v1 = -v1;
     }
-    v2 = ((u8 *) data_ov008_020ee8dc)[a * 12];
-    u16 v4 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
+    v2 = data_ov008_020ee8dc[a].mUnk_00;
+    u16 v4 = data_ov008_020ee8dc[a].mUnk_01;
     if (v2 <= v4) {
         u8 *q = data_ov008_020ee9a4 + v2;
         do {
@@ -1341,8 +1341,8 @@ BOOL func_ov008_020df8e8(void) {
 
 BOOL func_ov008_020df92c(s32 a) {
     data_ov008_020ee8dc[a].mUnk_08 = (data_ov008_020ee8dc[a].mUnk_08 + 1) & 0x3f;
-    s32 v1 = ((u8 *) data_ov008_020ee8dc)[a * 12];
-    s32 v2 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
+    s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
+    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
     BOOL v3 = 1;
     if (v1 <= v2) {
         u8 *q = data_ov008_020ee9a4 + v1;
@@ -1370,7 +1370,7 @@ BOOL func_ov008_020df92c(s32 a) {
             }
             q++;
             v1++;
-        } while (v1 <= OFFSET_PTR(Unk020ee8dc, data_ov008_020ee8dc, a * 12)->mUnk_01);
+        } while (v1 <= data_ov008_020ee8dc[a].mUnk_01);
     }
     if (v3 == 0) {
         func_ov008_020dfb10(a, 0);
@@ -1395,7 +1395,7 @@ void func_ov008_020dfa74(s32 a) {
 
 void func_ov008_020dfb10(s32 a, s32 b) {
     s32 v1 = data_ov008_020ee8dc[a].mUnk_00;
-    s32 v2 = (&data_ov008_020ee8dc[0].mUnk_01)[a * 12];
+    s32 v2 = data_ov008_020ee8dc[a].mUnk_01;
     if (v1 > v2) {
         return;
     }

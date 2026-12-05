@@ -1,18 +1,18 @@
 #include "code_02072230.h"
+#include "code_02072fc4.h"
 #include "code_02066e98.h"
+#include "code_02072fc4.h"
 
 extern void func_020748d4(void);
 extern u32 func_020748fc(void);
 extern s16 func_020748a0(void);
 extern s16 func_020748b0(void);
 extern s32 func_02073afc(u8 *a, s32 b, u8 c, u32 d, u32 e);
-struct Unk02072498B;
-extern void func_02073368(struct Unk02072498B *a, s32 b, u32 *c, u8 *d);
 extern s32 func_020739c0(u8 *a, s32 b, u8 c, u32 d, u32 e);
 extern s32 func_02073864(u8 *a, s32 b, u8 c, u32 d, u32 e);
 extern s32 func_02073604(u8 *a, s32 b, u8 c, const void *d, u8 e);
 
-s32 func_02072230(Unk02072230 *a, void *b, s32 n) {
+s32 func_02072230(Unk02072230 *a, void *b, s32 unused) {
     s32 r;
     s32 i;
     u32 t;
@@ -42,7 +42,7 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 n) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                func_02073368((struct Unk02072498B *) p, a->mUnk_18, (u32 *) p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
+                func_02073368((Unk02072498B *) p, a->mUnk_18, (u32 *) p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {
@@ -57,7 +57,7 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 n) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                func_02073368((struct Unk02072498B *) p, a->mUnk_18, a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
+                func_02073368((Unk02072498B *) p, a->mUnk_18, a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {

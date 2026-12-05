@@ -4,20 +4,20 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 u32 func_020442b0(u32 *a) {
-    u32 v;
-    u32 c;
-    u32 m;
+    u32 seed;
+    u32 increment;
+    u32 multiplier;
 
-    v = *a;
-    m = 0x19660d;
-    c = 0x3c6ef35f;
+    seed = *a;
+    multiplier = 0x19660d;
+    increment = 0x3c6ef35f;
     asm {
-        umull v, m, v, m
-        adds c, c, v
-        adc m, m, c
+        umull seed, multiplier, seed, multiplier
+        adds increment, increment, seed
+        adc multiplier, multiplier, increment
     }
-    *a = m;
-    return m;
+    *a = multiplier;
+    return multiplier;
 }
 
 Unk02044280 Unk02044280::func_02044280(Unk02044280 *c) {

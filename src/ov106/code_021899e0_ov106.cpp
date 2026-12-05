@@ -419,7 +419,7 @@ BOOL UnkStruct_0218ad74::func_v20() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    s32 v1 = (((s64) mUnk_4cc * 0x0a2f98c7 + 0x80000000) >> 32);
+    s32 v1 = ((s64) mUnk_4cc * 0x0a2f98c7 + 0x80000000) >> 32;
     mUnk_4d4 += (v1 << 20) >> 16;
     return TRUE;
 }

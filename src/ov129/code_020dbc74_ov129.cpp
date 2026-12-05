@@ -12,11 +12,11 @@
 #include "autoload_3/data_0208b584.h"
 
 static inline BOOL func_ov129_020dd614_inline1(s32 k) {
-    BOOL r = FALSE;
+    BOOL result = FALSE;
     if (data_0208b4c8[k].mDown != 0 && data_0208b4c8[k].mUnk_01 != 0) {
-        r = TRUE;
+        result = TRUE;
     }
-    return r;
+    return result;
 }
 
 static inline BOOL func_ov129_020dd614_inline2(u8 k) {
@@ -1401,9 +1401,9 @@ void UnkStruct_020dbc74::func_ov129_020dc76c() {
     s32 x = mUnk_0ea4 >> 12;
     s32 y = mUnk_0ea8 >> 12;
     s32 k = mUnk_0eba;
-    s32 m[4];
-    data_02080304_inline4(m, mUnk_0eb4, 0x1000);
-    func_ov127_0209a240(data_ov127_020b41fc[k], x, y, -1, m);
+    s32 elems[4];
+    data_02080304_inline4(elems, mUnk_0eb4, 0x1000);
+    func_ov127_0209a240(data_ov127_020b41fc[k], x, y, -1, elems);
 }
 
 void UnkStruct_020dbc74::func_ov129_020dc748() {
@@ -1671,24 +1671,24 @@ void UnkStruct_020dbc74::func_ov129_020dbdfc(s32 a) {
 
 void UnkStruct_020dbc74::func_ov129_020dbd48(s32 a) {
     s32 x;
-    u16 *p;
+    u16 *scr;
     s32 v1;
-    u16 o;
-    u16 v;
+    u16 off;
+    u16 val;
     s32 y;
     s32 i;
     s32 j;
     v1 = data_ov129_02115638[mUnk_0710[a].mUnk_1b];
     x = mUnk_0710[a].mUnk_00 >> 15;
     y = mUnk_0710[a].mUnk_04 >> 15;
-    o = (u16) (x - 2 + ((y - 2) << 5));
+    off = (u16) (x - 2 + ((y - 2) << 5));
     for (i = 0; i < 4; i++) {
-        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
-        v = i * 32 + v1;
+        scr = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + off;
+        val = i * 32 + v1;
         for (j = 0; j < 4; j++) {
-            MIi_CpuClear16(v, p, 2);
-            p++;
-            v++;
+            MIi_CpuClear16(val, scr, 2);
+            scr++;
+            val++;
         }
     }
 }

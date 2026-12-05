@@ -6,16 +6,18 @@
     .extern OS_DisableProtectionUnit
     .arm
 
-// Saves the interrupted program's registers into the exception context at data_02094520, from the block OSi_ExceptionHandler pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 = bit 0 of that sp. Context layout: +0 the interrupted cpsr, +4..+0x34 r0-r12, +0x38 sp, +0x3c lr, +0x40 pc, +0x64 the first of those four words, +0x6c r0 on entry, +0x70 the block address, +0x74 the cpsr now, +0x7c the interrupted mode's spsr.
+// Saves the interrupted program's registers into the exception context at data_02094520, from the block
+// OSi_ExceptionHandler pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 =
+// bit 0 of that sp.
     .global OSi_SetExContext
     .type OSi_SetExContext, @function
 OSi_SetExContext:
-    // r1 = the context; +0x74 = the cpsr now, +0x6c = r0 (bit 0 of sp on entry to the handler)
+    // r1 = the context; store the cpsr now and r0 (bit 0 of sp on entry to the handler)
     ldr r1, func_020662e8_context
     mrs r2, cpsr
     str r2, [r1, #116]
     str r0, [r1, #108]
-    // r0-r3 from the pushed block into +4..+0x10
+    // r0-r3 from the pushed block into the context
     ldr r0, [ip]
     str r0, [r1, #4]
     ldr r0, [ip, #4]
@@ -27,12 +29,12 @@ OSi_SetExContext:
     // r2 = sp on entry to the handler, from the block, bit 0 cleared
     ldr r2, [ip, #16]
     bic r2, r2, #1
-    // r4-r11 (still untouched) into +0x14..+0x30
+    // r4-r11 (still untouched) into the context
     add r0, r1, #20
     stmia r0, {r4, r5, r6, r7, r8, r9, sl, fp}
-    // +0x70 = the block address
+    // store the block address
     str ip, [r1, #112]
-    // the four words at that sp: +0x64 = the first, +0 = the interrupted cpsr (kept in r3), +0x34 = r12, +0x40 = pc
+    // the four words at that sp: the first stored as it is, then the interrupted cpsr (kept in r3), r12 and pc
     ldr r0, [r2]
     str r0, [r1, #100]
     ldr r3, [r2, #4]
@@ -46,7 +48,7 @@ OSi_SetExContext:
     orr r3, r3, #128
     bic r3, r3, #32
     msr cpsr_fsxc, r3
-    // that mode's sp, lr and spsr into +0x38, +0x3c and +0x7c
+    // that mode's sp, lr and spsr into the context
     str sp, [r1, #56]
     str lr, [r1, #60]
     mrs r2, spsr
@@ -59,7 +61,9 @@ func_020662e8_context:
     .word data_02094520
     .size OSi_SetExContext, . - OSi_SetExContext
 
-// Calls the user exception callback (OSi_UserExceptionHandler) with the context data_02094520 and the argument data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the call; returns at once when no callback is set.
+// Calls the user exception callback (OSi_UserExceptionHandler) with the context data_02094520 and the argument
+//   data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the
+//   call; returns at once when no callback is set.
     .global OSi_DisplayExContext
     .type OSi_DisplayExContext, @function
 OSi_DisplayExContext:

@@ -3,7 +3,7 @@
 #include "main/code_020046d8.h"
 #include "main/code_02023370.h"
 #include "autoload_3/data_0208596c.h"
-#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_020859dc.h"
 #include "autoload_3/data_02085998.h"
 #include "main/code_02010094.h"
 
@@ -404,7 +404,7 @@ void func_02005230(void) {
   e = data_02085974;
   f = (e & ~0x1f) != 0;
   g = (e & 0x1f) != 0;
-  h = SYSTEM_WORK->mButtonXY;
+  h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
   i = data_02039810;
   d = (h & 0x8000) >> 15;
   if (b == 0 && d != 0 && !f)

@@ -102,27 +102,27 @@ public:
     /* 17c7 */ u8 pad_17c7;
 };
 
-extern const s16 data_ov077_0217c450[];
-extern const s16 data_ov077_0217c458[];
+extern const s16 data_ov077_0217c450[4];
+extern const s16 data_ov077_0217c458[4];
 extern const Unk0216c014 data_ov077_0217c460;
-extern const s32 data_ov077_0217c46c[];
-extern const s32 data_ov077_0217c47c[];
+extern const s32 data_ov077_0217c46c[4];
+extern const s32 data_ov077_0217c47c[4];
 extern const Unk0216c014 data_ov077_0217c48c;
-extern const s32 data_ov077_0217c49c[];
-extern const s32 data_ov077_0217c4ac[];
-extern const s32 data_ov077_0217c4bc[];
-extern const s32 data_ov077_0217c4cc[];
-extern const s32 data_ov077_0217c4dc[];
+extern const s32 data_ov077_0217c49c[4];
+extern const s32 data_ov077_0217c4ac[4];
+extern const s32 data_ov077_0217c4bc[4];
+extern const s32 data_ov077_0217c4cc[4];
+extern const s32 data_ov077_0217c4dc[4];
 extern const Unk020a47a0 data_ov077_0217c4ec;
 extern const Unk020a47a0 data_ov077_0217c508;
-extern s16 data_ov077_0217c640[];
+extern s16 data_ov077_0217c640[2];
 
 struct Unk0217c690 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
 
-extern Unk0217c690 data_ov077_0217c690[];
+extern Unk0217c690 data_ov077_0217c690[4];
 extern Unk0204c9a4W data_ov077_0217c684;
 extern Unk0217c6b8Fn data_ov077_0217c7e0;
 extern Unk0217c6b8Fn data_ov077_0217c7e8;

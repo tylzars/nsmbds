@@ -20,5 +20,3 @@ extern Unk02020608Fn1 data_ov010_02127f98;
 extern Unk02020608Fn1 data_ov010_02127960;
 extern Unk02020608Fn1 data_ov010_02128100;
 extern Unk02020608Fn1 data_ov010_02128088;
-
-

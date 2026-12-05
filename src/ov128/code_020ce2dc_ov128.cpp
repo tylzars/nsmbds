@@ -57,10 +57,6 @@ static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkSt
     a->mUnk_08 += b.mUnk_08;
 }
 
-static inline s32 func_ov128_020cfdf0_inline(s32 b) {
-    return data_ov128_020fb70c[b] - data_ov128_020fb67c[b];
-}
-
 void UnkStruct_020ce2dc::func_ov128_020d0940() {
     for (s32 i = 0; i < 40; i++) {
         if (mUnk_2520[i].mUnk_17 != 0) {
@@ -494,8 +490,8 @@ void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
     mUnk_2520[a].mUnk_0c += 1024;
     func_ov128_020d0210(a);
     s32 b = mUnk_2520[a].mUnk_14;
-    if (mUnk_2520[a].mUnk_04 >> 12 > func_ov128_020cfdf0_inline(b)) {
-        mUnk_2520[a].mUnk_04 = func_ov128_020cfdf0_inline(b) << 12;
+    if (mUnk_2520[a].mUnk_04 >> 12 > (data_ov128_020fb70c[b] - data_ov128_020fb67c[b])) {
+        mUnk_2520[a].mUnk_04 = (data_ov128_020fb70c[b] - data_ov128_020fb67c[b]) << 12;
         mUnk_2520[a].mUnk_0c = 0;
         if (mUnk_2520[a].mUnk_08 == 0) {
             s32 d = ((func_020442b0(&data_0208b5e8.mUnk_00) >> 16 & 0x7fff) * 2 >> 15) & 1;
@@ -507,7 +503,7 @@ void UnkStruct_020ce2dc::func_ov128_020cfdf0(s32 a) {
         }
     }
     s32 k = mUnk_2520[a].mUnk_04;
-    if (k != func_ov128_020cfdf0_inline(b) << 12) {
+    if (k != (data_ov128_020fb70c[b] - data_ov128_020fb67c[b]) << 12) {
         return;
     }
     s32 e = (b - 3) << 3;
@@ -1141,9 +1137,9 @@ void UnkStruct_020ce2dc::func_ov128_020ce524() {
 void UnkStruct_020ce2dc::func_ov128_020ce444(s32 a) {
     u16 v1;
     s32 y;
-    u16 *p;
-    u16 v;
-    u16 o;
+    u16 *scr;
+    u16 val;
+    u16 off;
     s32 i;
     s32 j;
     s32 x;
@@ -1153,41 +1149,41 @@ void UnkStruct_020ce2dc::func_ov128_020ce444(s32 a) {
     if (mUnk_2980[a].mUnk_1b == 9) {
         v1 = 512;
     }
-    o = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));
+    off = (u16) ((x >> 3) - 2 + (((y >> 3) - 2) << 5));
     for (i = 0; i < 4; i++) {
-        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
-        v = i * 32 + v1;
+        scr = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + off;
+        val = i * 32 + v1;
         for (j = 0; j < 4; j++) {
             if (v1 == 512) {
-                v = v1;
+                val = v1;
             }
-            MIi_CpuClear16(v, p, 2);
-            p++;
-            v++;
+            MIi_CpuClear16(val, scr, 2);
+            scr++;
+            val++;
         }
     }
 }
 
 void UnkStruct_020ce2dc::func_ov128_020ce398(s32 a) {
     s32 x;
-    u16 *p;
+    u16 *scr;
     s32 y;
     s32 v1;
-    u16 v;
-    u32 o;
+    u16 val;
+    u32 off;
     s32 i;
     s32 j;
     x = mUnk_2980[a].mUnk_00 >> 15;
     y = mUnk_2980[a].mUnk_04 >> 15;
     v1 = 0xe310;
-    o = (u16) (x - 2 + ((y - 2) << 5));
+    off = (u16) (x - 2 + ((y - 2) << 5));
     for (i = 0; i < 4; i++) {
-        p = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + o;
-        v = i * 32 + v1;
+        scr = (u16 *) G2S_GetBG2ScrPtr() + i * 32 + off;
+        val = i * 32 + v1;
         for (j = 0; j < 4; j++) {
-            MIi_CpuClear16(v, p, 2);
-            p++;
-            v++;
+            MIi_CpuClear16(val, scr, 2);
+            scr++;
+            val++;
         }
     }
 }

@@ -17,8 +17,6 @@ class UnkStruct_0201325c;
 typedef s32 (UnkStruct_0201325c::*Unk01ffd524FnA)();
 typedef void (UnkStruct_0201325c::*Unk01ffd524FnB)(s32);
 
-typedef struct Unk020dbbb0 Unk020dbbb0;
-extern Unk020dbbb0 *data_ov009_020dbbac;
 class UnkStruct_020b2408;
 extern UnkStruct_020b2408 *data_ov000_020cad40;
 
@@ -29,4 +27,3 @@ void func_01ffd158(void);
 void func_01ffd108(void);
 void func_01ffd0b4(void);
 void func_01ffd0b0(void);
-

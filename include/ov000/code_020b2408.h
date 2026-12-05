@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "ov000/unk_types.h"
+#include "ov010/unk_types.h"
 #include "itcm/code_01fff93c.h"
 #include "ov000/code_020b2074.h"
 #include "ov000/code_020b16a0.h"

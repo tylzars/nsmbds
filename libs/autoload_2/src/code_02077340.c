@@ -1,4 +1,5 @@
 #include "code_02077340.h"
+#include "code_02078f50.h"
 #include "code_02066e64.h"
 #include "code_02066804.h"
 #include "code_01ffa438.h"
@@ -14,11 +15,7 @@
 #include "code_02070ccc.h"
 #include "code_0207a13c.h"
 #include "code_0207a674.h"
-
-typedef struct Unk02098060 {
-    /* 00 */ u8 mUnk_00[6];
-    /* 06 */ u16 mUnk_06;
-} Unk02098060;
+#include "code_02075688.h"
 
 extern Unk02077340G *mbrsp;
 #include "autoload_3/data_02097ec8.h"
@@ -31,6 +28,7 @@ extern u32 sUnlockFunc;
 extern Unk02098048 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02098040.h"
+#include "code_02075688.h"
 extern Unk02098060 data_02098060;
 extern u16 *data_02085764;
 
@@ -48,8 +46,6 @@ extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 user
                           u8 attr);
 extern s32 WM_SetIndCallback(s32 callback);
 extern void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32));
-struct Unk02075688M;
-extern void func_02075688(s32 a, struct Unk02075688M *b);
 extern void func_020798c4(WirelessMessage *a);
 extern void func_020045ec(void);
 extern s32 WM_Disconnect(void (*callback)(void *), u32 aid);
@@ -299,11 +295,11 @@ void func_020785e8(u32 a) {
     if (d != -1) {
         c = (u8) d;
         e = data_0209804c->mUnk_1788[c].mUnk_5c6;
-        data_0209804c->mUnk_1788[((u8) d)].mUnk_5c6 = e & ~(1 << a);
-        data_0209804c->mUnk_1788[((u8) d)].mUnk_5c8 =
+        data_0209804c->mUnk_1788[(u8) d].mUnk_5c6 = e & ~(1 << a);
+        data_0209804c->mUnk_1788[(u8) d].mUnk_5c8 =
             data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << a;
         data_0209804c->mUnk_1526[a - 1] = -1;
-        f = data_0209804c->mUnk_1788[((u8) d)].mUnk_5c4;
+        f = data_0209804c->mUnk_1788[(u8) d].mUnk_5c4;
         data_0209804c->mUnk_1788[c].mUnk_5c4 = f & ~(1 << a);
     }
     b = 1 << a;
@@ -409,7 +405,7 @@ void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record) 
     e = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
     if (d | e) {
         entry->mUnk_4b2 = 1;
-        MIi_CpuClearFast(0, (u32 *) entry, 0x220);
+        MIi_CpuClearFast(0, entry, 0x220);
     }
     entry->mUnk_4b8 = params->mGgid;
     if (record != 0) {
@@ -673,7 +669,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
 }
 
 void MB_InitRecvGameInfoStatus(void) {
-    MIi_CpuClearFast(0, (u32 *)mbrsp, 0x5910);
+    MIi_CpuClearFast(0, mbrsp, 0x5910);
     mbrsp->mUnk_0c = 1;
 }
 

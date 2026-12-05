@@ -1,7 +1,6 @@
 #include "code_02057f10.h"
 #include "code_01ffbcac.h"
 
-
 MtxFx43 *NNS_G3dGlbGetInvV(void) {
     if ((NNS_G3dGlb.mFlag & 8) == 0) {
         MTX_Inverse43(&NNS_G3dGlb.mCameraMtx, &NNS_G3dGlb.mInvCameraMtx);

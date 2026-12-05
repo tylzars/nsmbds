@@ -28,32 +28,32 @@ void func_0200b26c(s32 *a, s32 *b) {
 BOOL func_0200b104(Unk0200ace4 *a, const Unk0200ace4 *b, s8 c, s32 d) {
     u8 k = 0;
     if (!(data_ov000_020ca8d0 & 0x1000) && func_0200b0f0(d) != 0x27) {
-        u32 l;
-        u32 h;
-        u32 m;
+        u32 tab1c;
+        u32 bound;
+        u32 maskPlusOne;
         s32 p;
         u32 x;
-        u32 t;
+        u32 diff;
         p = b->mUnk_08 + 0x50000;
         UnkStruct_02039208 o(p, 0, 0);
         x = a->mUnk_04 + b->mUnk_00 - p;
-        l = data_ov000_020cae1c[c];
+        tab1c = data_ov000_020cae1c[c];
         x &= data_02085aa4;
-        m = data_02085aa4 + 1;
-        x -= m;
-        t = (a ? x - l : x - l);
-        h = data_ov000_020cada4[c] + p * 2;
-        if ((t + p * 2) <= h) {
+        maskPlusOne = data_02085aa4 + 1;
+        x -= maskPlusOne;
+        diff = (a ? x - tab1c : x - tab1c);
+        bound = data_ov000_020cada4[c] + p * 2;
+        if ((diff + p * 2) <= bound) {
             k++;
         }
         x = x & data_02085aa4;
-        if ((x - l + (u32) p * 2) <= h) {
+        if ((x - tab1c + (u32) p * 2) <= bound) {
             k++;
         }
-        if ((x - (l + m) + p * 2u) <= h) {
+        if ((x - (tab1c + maskPlusOne) + p * 2u) <= bound) {
             k++;
         }
-        if ((x - (l - m) + (s32) ((u64) p << 1)) <= h) {
+        if ((x - (tab1c - maskPlusOne) + (s32) ((u64) p << 1)) <= bound) {
             k++;
         }
         if (k == 0) {

@@ -45,11 +45,12 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         }
         g = d[28];
         h = 0;
-        if (g >= 16 || UNK_0209804C_E(g).mUnk_5ca == 0
-            || data_0209804c->mUnk_14a8[e] != (l = (Unk02074b6cP *) data_0209804c->mUnk_1788[g].mUnk_5a4.mUnk_14)->mUnk_14) {
+        if (g >= 16 || UNK_ENTRY(g).mUnk_5ca == 0 ||
+            data_0209804c->mUnk_14a8[e] !=
+                (l = (Unk02074b6cP *) data_0209804c->mUnk_1788[g].mUnk_5a4.mUnk_14)->mUnk_14) {
             data_0209804c->mUnk_1754[e] = 4;
         } else {
-            j = UNK_0209804C_E(g).mUnk_5c6;
+            j = UNK_ENTRY(g).mUnk_5c6;
             i = h;
             do {
                 if ((1 << i) & j) {
@@ -72,8 +73,8 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             data_0209804c->mUnk_1535++;
             data_0209804c->mUnk_1536 |= m;
             data_0209804c->mUnk_1526[child - 1] = g;
-            UNK_0209804C_E(g).mUnk_5c6 |= m;
-            UNK_0209804C_E(g).mUnk_5c8 |= m;
+            UNK_ENTRY(g).mUnk_5c6 |= m;
+            UNK_ENTRY(g).mUnk_5c8 |= m;
             data_0209804c->mUnk_1754[child - 1] = 0;
             func_02075b8c(child, 5, 0);
             break;
@@ -96,8 +97,8 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             return;
         }
         g = data_0209804c->mUnk_1526[e];
-        UNK_0209804C_E(g).mUnk_5c4 |= 1 << child;
-        UNK_0209804C_E(g).mUnk_5c0 = 0;
+        UNK_ENTRY(g).mUnk_5c4 |= 1 << child;
+        UNK_ENTRY(g).mUnk_5c0 = 0;
         data_0209804c->mUnk_1754[e] = 0;
         func_02075b8c(child, 6, 0);
         break;
@@ -109,7 +110,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         if (g == 0xff) {
             return;
         }
-        UNK_0209804C_E(g).mUnk_5c2 = func_0207494c(UNK_0209804C_E(g).mUnk_5c2, c.mUnk_02);
+        UNK_ENTRY(g).mUnk_5c2 = func_0207494c(UNK_ENTRY(g).mUnk_5c2, c.mUnk_02);
         data_02097ec8 |= 1 << g;
         break;
     case 10:
@@ -118,7 +119,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             if (g == 0xff) {
                 return;
             }
-            UNK_0209804C_E(g).mUnk_5c4 &= ~(1 << child);
+            UNK_ENTRY(g).mUnk_5c4 &= ~(1 << child);
             func_02075b8c(child, 7, 0);
             return;
         }

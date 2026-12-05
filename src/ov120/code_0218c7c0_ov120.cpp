@@ -10,7 +10,6 @@
 #include "main/code_02021d78.h"
 #include "ov120/unk_types.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 
@@ -321,14 +320,6 @@ s32 UnkStruct_0218df24::LookupShortEase(s32 frame) {
 
 s32 UnkStruct_0218df24::LookupMediumEase(s32 frame) {
     return gMediumEaseTable[frame] << 12;
-}
-
-static inline s32 func_ov120_0218d2d4_inline(UnkStruct_0218df24 *a, Unk0218df24Fn *f, s32 b) {
-    return (a->**f)(b);
-}
-
-static inline s32 func_ov120_0218d2d4_inline2(UnkStruct_0218df24 *a, Unk0218df24Fn f, s32 b) {
-    return (a->*f)(b);
 }
 
 void UnkStruct_0218df24::AdvanceMotion() {

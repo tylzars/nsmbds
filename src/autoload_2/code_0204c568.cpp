@@ -403,7 +403,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
         return 1;
     }
     CARD_LockBackup(r5);
-    if (CARD_IdentifyBackup((s32) (a)) == 0) {
+    if (CARD_IdentifyBackup((s32) a) == 0) {
         func_0206df7c(r5);
         OS_ReleaseLockID(r5);
         return 1;
@@ -493,10 +493,8 @@ extern s32 data_02085224;
 extern s32 data_020852a8;
 extern s32 data_0208027c[];
 
-#include "autoload_3/data_0208fb98.h"
 
 extern s32 func_0204e3f8(void);
-extern s32 NNS_SndHeapSaveState(struct NNSSndHeap *a);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 

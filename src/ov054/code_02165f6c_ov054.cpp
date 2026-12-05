@@ -53,7 +53,7 @@ void Unk0217199cA::func_ov054_02166794() {
 
 void Unk0217199cA::func_ov054_0216672c(s32 b, u32 c) {
     MIi_CpuClear32(0, this, 0x100);
-    mUnk_100 = (Unk0217199cFn) &Unk0217199cA::func_ov054_021667fc;
+    mUnk_100 = &Unk0217199cA::func_ov054_021667fc;
     mUnk_108 = b;
     mUnk_10c = c;
     mUnk_112 = mUnk_110;
@@ -128,18 +128,18 @@ void Unk0217199c::func_ov054_021664a8() {
     mUnk_c78 -= b;
     mUnk_c7a -= v1->mUnk_12;
     mUnk_8c0.func_ov054_02166154();
-    Unk0217199cB *v3 = &mUnk_8c0;
+    Unk0217199cA *v3 = &mUnk_000[8];
     do {
         v2->func_ov054_02166794();
         v2++;
-    } while (v2 < (Unk0217199cA *) v3);
+    } while (v2 < v3);
 }
 
 void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
     MIi_CpuClear32(0, &mUnk_8c0, 0x380);
     func_ov054_021665f0(c->x + mUnk_c74);
     Unk0217199cA *v1 = &mUnk_000[0];
-    Unk0217199cB *v9 = &mUnk_8c0;
+    Unk0217199cA *v9 = &mUnk_000[8];
     do {
         BOOL v10 = v1->mUnk_100 == &Unk0217199cA::func_ov054_02166868;
         if (v10 == 0) {
@@ -169,7 +169,7 @@ void Unk0217199c::func_ov054_02166328(UnkStruct_02039208 *b, UnkStruct_02039208 
             } while (v5 > -0x40);
         }
         v1++;
-    } while (v1 < (Unk0217199cA *) v9);
+    } while (v1 < v9);
 }
 
 void Unk0217199c::func_ov054_02166264(UnkStruct_02039208 *b, s32 c) {

@@ -124,10 +124,6 @@ static inline BOOL func_ov000_020a94c8_inline2(s8 a) {
     return a == 4;
 }
 
-static inline BOOL func_ov000_020a70a0_inline1() {
-    return data_02085a84 != 0 ? 1 : 0;
-}
-
 static inline BOOL func_ov000_020a70a0_inline2(u32 a, u32 b, u32 c) {
     if (!(a & 0x100000)) {
         return 0;
@@ -627,7 +623,6 @@ u32 UnkStruct_020a6c28::func_ov000_020aa3c4(s32 a, s32 b, u32 c) {
     }
     return r;
 }
-
 
 u32 UnkStruct_020a6c28::func_ov000_020aa11c(s32 a, s32 b, u32 c, Unk020abcfcF *d) {
     u32 r;
@@ -2333,7 +2328,7 @@ void Unk020a70a0::func_ov000_020a70a0(u32 a, u8 b, s8 c, u8 d) {
             } else if (v & 0x20000) {
                 if (m5 != 0) {
                     e = q->mUnk_11e;
-                    if (func_ov000_020a70a0_inline1()) {
+                    if (data_02085a84 != 0 ? 1 : 0) {
                         func_ov000_0209aad0(&o, func_0202040c(e), e);
                     }
                     func_02020354(e);

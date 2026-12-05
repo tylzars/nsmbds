@@ -41,21 +41,6 @@ typedef struct Unk020ff2bc {
 extern s32 data_ov128_020ff1a4[];
 Unk020ff2bc data_ov128_020ff2bc = {func_ov128_020d49b4, 353, 353, 2, 14, data_ov128_020ff1a4};
 
-static inline void func_ov128_020d3758_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
-    p->mUnk_04 = t.mUnk_04;
-    p->mUnk_08 = t.mUnk_08;
-}
-
-static inline void func_ov128_020d2ac0_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
-    p->mUnk_04 = t.mUnk_04;
-    p->mUnk_08 = t.mUnk_08;
-}
-
-static inline void func_ov128_020d2ea4_inline(UnkStruct_020030d8 *p, const UnkStruct_020391e8 &t) {
-    p->mUnk_04 = t.mUnk_04;
-    p->mUnk_08 = t.mUnk_08;
-}
-
 static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkStruct_020391e8 &b) {
     a->mUnk_04 += b.mUnk_04;
     a->mUnk_08 += b.mUnk_08;

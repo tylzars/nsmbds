@@ -406,8 +406,8 @@ void UnkStruct_020e7260::func_ov129_020e9bf0() {
         f = data_ov129_0211a25c[a][b];
         mUnk_1295[g] = (func_0200e6f4() >> 16 & 0x7fff) * 4 >> 15;
         if (mUnk_1389 == mUnk_1295[g]) {
-            s32 w = ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15) + 1;
-            mUnk_1295[g] += w;
+            s32 add = ((func_0200e6f4() >> 16 & 0x7fff) * 3 >> 15) + 1;
+            mUnk_1295[g] += add;
             mUnk_1295[g] &= 3;
         }
         s32 h;

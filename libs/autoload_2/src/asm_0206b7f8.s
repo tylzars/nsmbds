@@ -34,7 +34,7 @@ DGTi_hash2_arm4_small_load_round:
     ldr r4, [r1], #4
     add r2, r8, ip
     add r2, r2, r3, ror #27
-    // r4 = the next input word with its bytes reversed; store it at r6 + 0x40 and at r6, step r6
+    // r4 = the next input word with its bytes reversed; store it at r6 and again 64 bytes further, step r6
     and lr, r4, r7
     and r4, r7, r4, ror #24
     orr r4, r4, lr, ror #8

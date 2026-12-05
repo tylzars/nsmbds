@@ -17,4 +17,3 @@
 #include "autoload_2/code_02043380.h"
 
 extern Unk02020608Fn1 data_ov010_021282d8;
-

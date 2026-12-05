@@ -95,7 +95,7 @@ BOOL func_02046240(void *a) {
             return 0;
         }
     }
-    if (MB_FakeEntryToParent((u32) (a))) {
+    if (MB_FakeEntryToParent((u32) a)) {
         return 1;
     }
     func_020462e8();

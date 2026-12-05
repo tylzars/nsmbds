@@ -34,7 +34,7 @@ typedef struct Unk02072230 {
     /* 1f8 */ Unk02072230E mUnk_1f8[16];
 } Unk02072230;
 
-s32 func_02072230(Unk02072230 *a, void *b, s32 n);
+s32 func_02072230(Unk02072230 *a, void *b, s32 unused);
 
 #ifdef __cplusplus
 }

@@ -85,28 +85,28 @@ void func_0201f624(s32 a, s32 b) {
     s32 v1;
     u8 g;
     s32 j;
-    s32 l2;
+    s32 left;
     u32 m;
-    s32 j2;
-    Unk0209b040A *p2;
-    u8 *q2;
-    u32 u2;
-    u16 t0;
-    u16 t1;
-    u16 t2;
-    u16 t3;
-    u8 v2;
-    u32 t4;
-    s32 i2;
+    s32 pos;
+    Unk0209b040A *sortP;
+    u8 *sortQ;
+    u32 pass;
+    u16 save00;
+    u16 save02;
+    u16 save04;
+    u16 save06;
+    u8 saveQ;
+    u32 save08;
+    s32 bucket;
     Unk0209b040A *o;
     u32 s;
-    u32 t5;
-    u32 t6;
-    s32 i3;
+    u32 size;
+    u32 total;
+    s32 slot;
     Unk0201f624B *h;
-    s32 l7;
-    u32 t7;
-    s32 i4;
+    s32 cnt;
+    u32 add;
+    s32 entry;
 
     for (i = 0; i < 2; i++) {
         w[i] = 0;
@@ -207,54 +207,54 @@ void func_0201f624(s32 a, s32 b) {
             }
         }
         m = n - 1;
-        for (u2 = 0; u2 < m; u2++) {
-            l2 = m - u2;
-            q2 = r;
-            p2 = (Unk0209b040A *) data_0208b168[6];
-            for (j2 = 0; j2 < l2; j2++, p2++, q2++) {
-                if (*(const u8 *) q2 > *(q2 + 1)) {
-                    t0 = p2[0].mUnk_00;
-                    t1 = p2[0].mUnk_02;
-                    t2 = p2[0].mUnk_04;
-                    t3 = p2[0].mUnk_06;
-                    t4 = p2[0].mUnk_08;
-                    v2 = q2[0];
-                    p2[0].mUnk_00 = p2[1].mUnk_00;
-                    p2[0].mUnk_02 = p2[1].mUnk_02;
-                    p2[0].mUnk_04 = p2[1].mUnk_04;
-                    p2[0].mUnk_06 = p2[1].mUnk_06;
-                    p2[0].mUnk_08 = p2[1].mUnk_08;
-                    q2[0] = q2[1];
-                    p2[1].mUnk_00 = t0;
-                    p2[1].mUnk_02 = t1;
-                    p2[1].mUnk_04 = t2;
-                    p2[1].mUnk_06 = t3;
-                    p2[1].mUnk_08 = t4;
-                    q2[1] = v2;
+        for (pass = 0; pass < m; pass++) {
+            left = m - pass;
+            sortQ = r;
+            sortP = (Unk0209b040A *) data_0208b168[6];
+            for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
+                if (*(const u8 *) sortQ > *(sortQ + 1)) {
+                    save00 = sortP[0].mUnk_00;
+                    save02 = sortP[0].mUnk_02;
+                    save04 = sortP[0].mUnk_04;
+                    save06 = sortP[0].mUnk_06;
+                    save08 = sortP[0].mUnk_08;
+                    saveQ = sortQ[0];
+                    sortP[0].mUnk_00 = sortP[1].mUnk_00;
+                    sortP[0].mUnk_02 = sortP[1].mUnk_02;
+                    sortP[0].mUnk_04 = sortP[1].mUnk_04;
+                    sortP[0].mUnk_06 = sortP[1].mUnk_06;
+                    sortP[0].mUnk_08 = sortP[1].mUnk_08;
+                    sortQ[0] = sortQ[1];
+                    sortP[1].mUnk_00 = save00;
+                    sortP[1].mUnk_02 = save02;
+                    sortP[1].mUnk_04 = save04;
+                    sortP[1].mUnk_06 = save06;
+                    sortP[1].mUnk_08 = save08;
+                    sortQ[1] = saveQ;
                 }
             }
         }
         o = (Unk0209b040A *) data_0208b168[6];
         s = 0;
-        for (i2 = 0; i2 < 32; i2++) {
-            data_0208b1a0[i2] = o;
-            t5 = data_0208b220[i2];
-            o += t5;
-            data_0208b2a0[i2] = s;
-            s += t5;
+        for (bucket = 0; bucket < 32; bucket++) {
+            data_0208b1a0[bucket] = o;
+            size = data_0208b220[bucket];
+            o += size;
+            data_0208b2a0[bucket] = s;
+            s += size;
         }
         data_0208b130[6] = 0;
-        for (i3 = 0, t6 = 0; i3 < 32; i3++) {
-            t6 += data_0208b220[i3];
+        for (slot = 0, total = 0; slot < 32; slot++) {
+            total += data_0208b220[slot];
         }
-        data_0208b130[6] = t6;
+        data_0208b130[6] = total;
         func_0204c0b8(r);
     }
     h = (Unk0201f624B *) data_0208b168[10];
-    l7 = data_0208b130[10];
-    t7 = data_0208b130[11];
-    for (i4 = 0; i4 < l7; i4++) {
-        h->mUnk_02 += t7;
+    cnt = data_0208b130[10];
+    add = data_0208b130[11];
+    for (entry = 0; entry < cnt; entry++) {
+        h->mUnk_02 += add;
         h++;
     }
 }

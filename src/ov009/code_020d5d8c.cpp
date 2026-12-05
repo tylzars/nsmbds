@@ -30,34 +30,33 @@ s32 UnkStruct_020d5d8c::func_v0() {
 }
 
 void func_ov009_020d75ac(UnkStruct_020d5d8c *a) {
-    UnkStruct_020d5d8c *v1 = a;
-    v1->mUnk_5c.x = -0x40000;
-    v1->mUnk_5c.y = -0xa0000;
-    v1->mUnk_5c.z = 0;
-    v1->mUnk_9c.mUnk_04 = 0;
-    v1->mUnk_9c.mUnk_06 = 0x4000;
-    v1->mUnk_9c.mUnk_08 = 0;
-    v1->mUnk_a8.mUnk_04 = 0;
-    v1->mUnk_a8.mUnk_06 = 0x4000;
-    v1->mUnk_a8.mUnk_08 = 0;
-    v1->mUnk_ec.x = 0x2000;
-    v1->mUnk_ec.y = 0x2000;
-    v1->mUnk_ec.z = 0x2000;
-    v1->mUnk_120.func_ov009_020d46d0(1);
-    v1->mUnk_bc = 0;
-    v1->mUnk_c0 = 0;
-    v1->mUnk_cc.y = 0;
-    if ((v1->mUnk_08 & 2) == 0) {
-        v1->mUnk_120.func_ov009_020d47a0(0, 0);
-        v1->mUnk_b4 = 0x800;
-        v1->mUnk_b8 = 0x800;
-        v1->mUnk_c4 = 0;
-        v1->SetState(0);
+    a->mUnk_5c.x = -0x40000;
+    a->mUnk_5c.y = -0xa0000;
+    a->mUnk_5c.z = 0;
+    a->mUnk_9c.mUnk_04 = 0;
+    a->mUnk_9c.mUnk_06 = 0x4000;
+    a->mUnk_9c.mUnk_08 = 0;
+    a->mUnk_a8.mUnk_04 = 0;
+    a->mUnk_a8.mUnk_06 = 0x4000;
+    a->mUnk_a8.mUnk_08 = 0;
+    a->mUnk_ec.x = 0x2000;
+    a->mUnk_ec.y = 0x2000;
+    a->mUnk_ec.z = 0x2000;
+    a->mUnk_120.func_ov009_020d46d0(1);
+    a->mUnk_bc = 0;
+    a->mUnk_c0 = 0;
+    a->mUnk_cc.y = 0;
+    if ((a->mUnk_08 & 2) == 0) {
+        a->mUnk_120.func_ov009_020d47a0(0, 0);
+        a->mUnk_b4 = 0x800;
+        a->mUnk_b8 = 0x800;
+        a->mUnk_c4 = 0;
+        a->SetState(0);
     } else {
-        v1->mUnk_120.func_ov009_020d47a0(0x11, 0);
-        v1->mUnk_b4 = 0;
-        v1->mUnk_c4 = 0;
-        v1->SetState(0x22);
+        a->mUnk_120.func_ov009_020d47a0(0x11, 0);
+        a->mUnk_b4 = 0;
+        a->mUnk_c4 = 0;
+        a->SetState(0x22);
     }
 }
 

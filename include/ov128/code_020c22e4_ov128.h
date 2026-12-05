@@ -74,7 +74,7 @@ extern const u16 data_ov128_020fb34c[4];
 extern const u16 data_ov128_020fb354[4];
 extern const s32 data_ov128_020fb35c[16];
 extern u8 data_ov128_020fe748[];
-extern u8 data_ov128_020fe728[];
+extern u16 data_ov128_020fe728[];
 
 void func_ov127_020a4bf4(void);
 void func_ov127_020a4c24(void);

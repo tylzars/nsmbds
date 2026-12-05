@@ -10,15 +10,17 @@
 #include "code_0207a674.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
+#include "code_02077340.h"
+#include "code_0207a13c.h"
 
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *mbrsp;
 extern void AutoloadCallback(void);
 extern void MBi_InitCache(void *a);
-struct MBiCacheList;
-extern void MBi_AttachCacheBuffer(struct MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 #include "autoload_3/data_02097ec8.h"
 #include "autoload_3/data_02097ecc.h"
+#include "code_02077340.h"
+#include "code_0207a13c.h"
 extern void (*sLockFunc)(void *a);
 extern void (*sUnlockFunc)(void);
 extern u32 MBi_defaultLoadSegList[];
@@ -28,20 +30,13 @@ extern void DC_WaitWriteBufferEmpty(void);
 extern u32 MBi_SendMP(u32 a, s32 b, s32 c);
 extern void func_020045ec(void);
 extern s32 _u32_div_f(s32 a, s32 b);
-struct Unk02077340;
-extern void MB_UpdateGameInfoMember(struct Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
 extern s32 MBi_GetGgid(void);
 extern u16 MBi_GetTgid(void);
 extern u8 MBi_GetAttribute(void);
 extern void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c);
 extern s32 MBi_IsStarted(void);
-struct MBGameRegistry;
-extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct MBGameRegistry *params, void *record);
-extern void MB_AddGameInfo(struct Unk02077340 *a);
 extern s32 MBi_IsTaskAvailable(void);
 extern void MBi_InitTaskInfo(void *a);
-struct Unk02098080;
-extern void MBi_InitTaskThread(struct Unk02098080 *a, u32 b);
 
 extern u8 data_020848bc[];
 Unk02076718L *data_0208574c = (Unk02076718L *) data_020848bc;
@@ -285,8 +280,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             }
             opened = 1;
             FS_InitFile(&file);
-            FS_OpenFileDirect(&file, ((void *) FS_FindArchive((const u8 *) &data_02085750, 3)), 0,
-                              base + 136, -1);
+            FS_OpenFileDirect(&file, FS_FindArchive((const u8 *) &data_02085750, 3), 0, base + 136, -1);
             a = &file;
             off = a->mPosition - a->mProp.w.mUnk_04;
             MI_CpuCopy8(rom, b, 352);
@@ -344,7 +338,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             MBi_AttachCacheBuffer((struct MBiCacheList *) q, i, 17408, p, 3);
             FS_SeekFile(a, i + 17408 - base, 0);
             FS_ReadFile(a, p + 17408, 17408);
-            MBi_AttachCacheBuffer((struct MBiCacheList *) q, i + 17408, 17408, (p + 17408), 2);
+            MBi_AttachCacheBuffer((struct MBiCacheList *) q, i + 17408, 17408, p + 17408, 2);
             FS_SeekFile(a, i + 34816 - base, 0);
             FS_ReadFile(a, p + 34816, 17408);
             MBi_AttachCacheBuffer((struct MBiCacheList *) q, i + 34816, 17408, (p + 34816), 2);
@@ -357,7 +351,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
                 r.mRomSrc = b->mUnk_020;
                 r.mMemSrc = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
                 l = data_0208574c;
-                r.mMemDst = (q->mUnk_48 - b->mUnk_020);
+                r.mMemDst = q->mUnk_48 - b->mUnk_020;
                 r.mLen = c;
                 MBi_ReadSegmentHeader(&r, 16384, 32768, 1);
                 for (; ((s32 *) l)[1] != 0; l++) {
@@ -806,10 +800,10 @@ void func_02075688(s32 a, Unk02075688M *b) {
             slot = data_0209804c->mUnk_1526[id1];
             if (slot != -1) {
                 k = slot;
-                UNK_0209804C_E(k).mUnk_5c6 &= ~(1 << id);
-                UNK_0209804C_E(k).mUnk_5c8 |= 1 << id;
+                UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
+                UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
                 data_0209804c->mUnk_1526[id1] = -1;
-                UNK_0209804C_E(k).mUnk_5c4 &= ~(1 << id);
+                UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
             }
             if (data_0209804c->mUnk_1536 & (1 << b->mUnk_10)) {
                 data_0209804c->mUnk_1535--;

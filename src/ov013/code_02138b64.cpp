@@ -202,7 +202,7 @@ BOOL UnkStruct_02138b6c::func_ov013_02139658(s32 a) {
         mUnk_4e4 = 0x3000;
         func_ov013_02139044();
         func_ov013_02139004();
-        *&mUnk_4ee = -0x8000;
+        mUnk_4ee = -0x8000;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (s != -1) {
         if (s == 1) {
@@ -235,7 +235,7 @@ BOOL UnkStruct_02138b6c::func_ov013_02139658(s32 a) {
             }
             if (mUnk_4ec > 0) {
                 func_020433f8(&mUnk_4ee, mUnk_4ea, 0x100);
-                mUnk_9c.mUnk_08 = *&mUnk_4ee + 0x8000;
+                mUnk_9c.mUnk_08 = mUnk_4ee + 0x8000;
                 s32 i = (u16) mUnk_4ee >> 4;
                 mUnk_cc.x = (s32) (((s64) data_02080304[i * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mUnk_cc.y = (s32) (((s64) data_02080304[i * 2] * 0xa00 + 0x800) >> 12);
@@ -282,7 +282,7 @@ BOOL UnkStruct_02138b6c::func_ov013_02139290(s32 a) {
             }
             if (mUnk_4ec > 0) {
                 func_020433f8(&mUnk_4ee, mUnk_4ea, 0x100);
-                mUnk_9c.mUnk_08 = *&mUnk_4ee + 0x8000;
+                mUnk_9c.mUnk_08 = mUnk_4ee + 0x8000;
                 s32 i = (u16) mUnk_4ee >> 4;
                 s32 k = mUnk_4e4;
                 mUnk_cc.x = (s32) (((s64) k * data_02080304[i * 2 + 1] + 0x800) >> 12);
@@ -309,7 +309,7 @@ BOOL UnkStruct_02138b6c::func_ov013_02139290(s32 a) {
             }
             if (mUnk_4ec > 0) {
                 func_020433f8(&mUnk_4ee, mUnk_4ea, 0x100);
-                mUnk_9c.mUnk_08 = *&mUnk_4ee + 0x8000;
+                mUnk_9c.mUnk_08 = mUnk_4ee + 0x8000;
                 s32 i = (u16) mUnk_4ee >> 4;
                 mUnk_cc.x = (s32) (((s64) data_02080304[i * 2 + 1] * 0xa00 + 0x800) >> 12);
                 mUnk_cc.y = (s32) (((s64) data_02080304[i * 2] * 0xa00 + 0x800) >> 12);
@@ -415,13 +415,13 @@ void UnkStruct_02138b6c::func_ov013_02138f48() {
     mUnk_4cc.mUnk_04 = v.mUnk_04;
     mUnk_4cc.mUnk_08 = v.mUnk_08;
     s16 r = func_ov013_02139248(&v);
-    *&mUnk_4ee = r;
+    mUnk_4ee = r;
     mUnk_9c.mUnk_08 = r + 0x8000;
 }
 
 void UnkStruct_02138b6c::func_ov013_02138f28() {
-    *&mUnk_4ee = mUnk_08 >> 4;
-    mUnk_9c.mUnk_08 = *&mUnk_4ee + 0x8000;
+    mUnk_4ee = mUnk_08 >> 4;
+    mUnk_9c.mUnk_08 = mUnk_4ee + 0x8000;
 }
 
 BOOL UnkStruct_02138b6c::func_ov013_02138dec() {

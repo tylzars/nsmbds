@@ -166,7 +166,7 @@ BOOL UnkStruct_0218a52c::func_ov111_02189e98() {
                 v3.mUnk_04 = mUnk_5c.x - 0x8000;
                 v3.mUnk_08 = mUnk_5c.y + 0x10000;
                 for (s32 v4 = 0; v4 < 4; v4++) {
-                    data_ov000_020cad40->func_ov000_020af30c((v3.mUnk_04 >> 12), (-(v3.mUnk_08 >> 12)), 1, 0);
+                    data_ov000_020cad40->func_ov000_020af30c(v3.mUnk_04 >> 12, -(v3.mUnk_08 >> 12), 1, 0);
                     v3.mUnk_08 = v3.mUnk_08 + 0x10000;
                 }
             } else {

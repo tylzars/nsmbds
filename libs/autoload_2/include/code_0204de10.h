@@ -29,8 +29,6 @@ s32 func_0204e52c(s32 a);
 s32 func_0204e5ac(s32 a);
 s32 func_0204e87c(s32 a, s32 b);
 
-extern Unk0204de10 data_0208fd48[16];
-
 #ifdef __cplusplus
 }
 #endif

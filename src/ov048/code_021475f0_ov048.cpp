@@ -42,7 +42,7 @@ s32 UnkStruct_02148934::func_v0() {
     mUnk_500 = 0;
     mUnk_502 = mUnk_500;
     mCurrentFunc = 0;
-    SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_02147948, 0);
+    SetCurrentFunc(&UnkStruct_02148934::func_ov048_02147948, 0);
     mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.func_0201c080();
     return 1;
@@ -71,10 +71,10 @@ BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
         mUnk_500 = mUnk_500 + mUnk_505;
         if (mUnk_500 <= -0x2a00) {
             mUnk_500 = -0x2a00;
-            SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc(&UnkStruct_02148934::func_ov048_021478e0, 0);
         } else if (mUnk_500 >= 0x2a00) {
             mUnk_500 = 0x2a00;
-            SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc(&UnkStruct_02148934::func_ov048_021478e0, 0);
         }
         mUnk_9c.mUnk_08 = mUnk_500;
         func_ov048_02147a34();

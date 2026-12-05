@@ -8,11 +8,11 @@
 extern u8 data_027e0000[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
+#include "code_01ff8548.h"
 extern OSThread data_02094384;
 extern u8 data_02094444[200];
 
 struct OSThreadQueue;
-extern void OS_WakeupThread(struct OSThreadQueue *a);
 extern void OSi_RescheduleThread(void);
 extern void func_020045ec(void);
 extern void OSi_UnlockAllMutex(OSThread *thread);
@@ -71,7 +71,8 @@ void OS_InitThread(void) {
     data_02094384.mProfiler = 0;
     data_020942b4.mUnk_08 = &data_02094384;
     data_020942b4.mUnk_04 = &data_02094384;
-    e = (s32) data_00000000 <= 0 ? (u8 *) 0x027e0840 - (s32) data_00000000 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - (s32) data_00000000;
+    e = (s32) data_00000000 <= 0 ? (u8 *) 0x027e0840 - (s32) data_00000000
+                                 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) - (s32) data_00000000;
     t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600);
     data_02094384.mStackBottom = t;
     data_02094384.mStackTop = e;
@@ -84,7 +85,8 @@ void OS_InitThread(void) {
     data_020942b4.mUnk_02 = 0;
     *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + 200, 200, 31);
+    OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + sizeof(data_02094444),
+                    sizeof(data_02094444), 31);
     OSi_IdleThread.mPriority = 32;
     OSi_IdleThread.mState = 1;
 }

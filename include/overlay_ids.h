@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern char SDK_OVERLAY_OV000_ID[];
 extern char SDK_OVERLAY_OV001_ID[];
 extern char SDK_OVERLAY_OV002_ID[];
@@ -23,3 +27,7 @@ extern char SDK_OVERLAY_OV127_ID[];
 extern char SDK_OVERLAY_OV128_ID[];
 extern char SDK_OVERLAY_OV129_ID[];
 extern char SDK_OVERLAY_OV130_ID[];
+
+#ifdef __cplusplus
+}
+#endif

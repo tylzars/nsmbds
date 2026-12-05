@@ -7,7 +7,7 @@
 #include "main/code_020018ec.h"
 
 union Unk020ba33c {
-    u16 raw;
+    u16 mRaw;
     struct {
         u16 mUnk_00 : 2;
         u16 mUnk_02 : 4;
@@ -53,4 +53,3 @@ class UnkStruct_02039208;
 extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020cacec;
 extern u16 data_ov000_020cace4;
-

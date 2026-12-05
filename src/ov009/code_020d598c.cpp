@@ -23,18 +23,17 @@ s32 UnkStruct_020d598c::func_v0() {
 }
 
 void func_ov009_020d5cd8(UnkStruct_020d598c *a) {
-    UnkStruct_020d598c *v1 = a;
-    v1->mUnk_5c.x = 0x150000;
-    v1->mUnk_5c.y = -0xa0000;
-    v1->mUnk_5c.z = 0;
-    v1->mUnk_9c.mUnk_04 = 0;
-    v1->mUnk_9c.mUnk_06 = -0x4000;
-    v1->mUnk_9c.mUnk_08 = 0;
-    v1->mUnk_ec.x = 0x1932;
-    v1->mUnk_ec.y = 0x1932;
-    v1->mUnk_ec.z = 0x1932;
-    v1->mUnk_b4 = 0;
-    v1->SetState(0);
+    a->mUnk_5c.x = 0x150000;
+    a->mUnk_5c.y = -0xa0000;
+    a->mUnk_5c.z = 0;
+    a->mUnk_9c.mUnk_04 = 0;
+    a->mUnk_9c.mUnk_06 = -0x4000;
+    a->mUnk_9c.mUnk_08 = 0;
+    a->mUnk_ec.x = 0x1932;
+    a->mUnk_ec.y = 0x1932;
+    a->mUnk_ec.z = 0x1932;
+    a->mUnk_b4 = 0;
+    a->SetState(0);
 }
 
 s32 UnkStruct_020d598c::func_v15() {

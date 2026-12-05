@@ -3,7 +3,8 @@
     .extern OSi_GetAndDisplayContext
     .arm
 
-// Returns the data TCM base address: the CP15 data TCM region register (c9, c1, 0) with its low 12 bits (size and flags) cleared.
+// Returns the data TCM base address: the CP15 data TCM region register (c9, c1, 0) with its low 12 bits (size and
+//   flags) cleared.
     .global OS_GetDTCMAddress
     .type OS_GetDTCMAddress, @function
 OS_GetDTCMAddress:
@@ -58,7 +59,10 @@ OS_SetProtectionRegion2:
     bx lr
     .size OS_SetProtectionRegion2, . - OS_SetProtectionRegion2
 
-// Exception handler (OS_InitException stores its address in the exception vector word of the shared work area): calls the handler in OSi_DebuggerHandler first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode, then stops in an endless loop.
+// Exception handler (OS_InitException stores its address in a word of main RAM): calls the handler in
+// OSi_DebuggerHandler first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
+// stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode,
+// then stops in an endless loop.
     .global OSi_ExceptionHandler
     .type OSi_ExceptionHandler, @function
 OSi_ExceptionHandler:

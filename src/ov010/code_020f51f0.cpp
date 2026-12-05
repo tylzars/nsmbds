@@ -450,7 +450,7 @@ static inline void func_ov010_020f5ee0_inline() {
 }
 
 static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+    reg_G3_TEXCOORD = (u16) s | (t << 16);
 }
 
 static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
@@ -537,12 +537,12 @@ void UnkStruct_020f601c::func_ov010_020f631c() {
     v7 = v2 * 96;
     e = v8 + 18;
     do {
-        v8[2] = (s16) ((-v1) >> 5);
-        v8[5] = (s16) ((-v1) >> 5);
+        v8[2] = (s16) (-v1 >> 5);
+        v8[5] = (s16) (-v1 >> 5);
         v9 = v1 + 0x100000;
         v11 = FX_Div((s32) ((u32) v4 << 8), v9);
-        v8[0] = (s16) ((v11) >> 5);
-        v8[3] = (s16) ((v11) >> 5);
+        v8[0] = (s16) (v11 >> 5);
+        v8[3] = (s16) (v11 >> 5);
         v12 = FX_Div(0x2000000, v9);
         v8[1] = v12 >> 5;
         v8[4] = -v12 >> 5;

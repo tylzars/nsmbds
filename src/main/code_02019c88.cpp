@@ -36,7 +36,7 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
     s32 z;
     s32 x;
     s32 e;
-    s32 tp;
+    s32 ePlus2h;
 
     f = 1;
     if (mUnk_19 == a->mUnk_22) {
@@ -46,18 +46,18 @@ BOOL UnkStruct_0201a544::func_0201ab20(UnkStruct_02019c88 *a) {
         e = mUnk_00->mUnk_5c.y;
         h = mUnk_00->mUnk_8c.y;
         d = mUnk_00->mUnk_8c.x;
-        tp = e + h * 2;
+        ePlus2h = e + h * 2;
         g = mUnk_00->mUnk_5c.x;
         v2 = a->mUnk_14 - 0x4000;
         for (u = 0x4000; u <= v2; u += 0x8000) {
-            s32 p2 = (s32) (((s64) u * c + 0x800) >> 12);
-            y = p2 + a->mUnk_28[1].mUnk_08;
-            s32 p1 = (s32) (((s64) u * s + 0x800) >> 12);
-            x = g - (a->mUnk_28[1].mUnk_04 - p1);
+            s32 uTimesC = (s32) (((s64) u * c + 0x800) >> 12);
+            y = uTimesC + a->mUnk_28[1].mUnk_08;
+            s32 uTimesS = (s32) (((s64) u * s + 0x800) >> 12);
+            x = g - (a->mUnk_28[1].mUnk_04 - uTimesS);
             if (x > 0x4000 || x < -0x4000) {
                 continue;
             }
-            z = tp - y;
+            z = ePlus2h - y;
             if (z > 0x4000 || z < -0x4000) {
                 z = e - y;
                 if (z > 0x4000 || z < -0x4000) {
@@ -102,7 +102,7 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
     s32 f;
     s32 s;
     s32 v3;
-    s32 sl;
+    s32 elem58;
     s32 x;
     s32 z;
     UnkStruct_0201a544 *q;
@@ -118,7 +118,7 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
     s32 v1;
     s32 y;
     s32 i;
-    s32 tp;
+    s32 ePlus2h;
     s32 u;
 
     f = 1;
@@ -128,31 +128,31 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
         v1 = 0;
         v2 = a->mUnk_14 - 0x4000;
         h = mUnk_00->mUnk_8c.y;
-        tp = e + h * 2;
+        ePlus2h = e + h * 2;
         d = mUnk_00->mUnk_8c.x;
         g = mUnk_00->mUnk_5c.x;
         for (u = 0x4000, i = 0; u <= v2; u += 0x8000, t += 0x8000) {
             w = a->mUnk_64[i];
             s = data_02080304[(w >> 4) * 2];
             c = data_02080304[(w >> 4) * 2 + 1];
-            sl = a->mUnk_58[i];
-            if (t >= sl) {
+            elem58 = a->mUnk_58[i];
+            if (t >= elem58) {
                 i++;
-                t -= sl;
-                v1 += sl;
+                t -= elem58;
+                v1 += elem58;
                 w += a->mUnk_64[i];
                 s = data_02080304[(w >> 4) * 2];
                 c = data_02080304[(w >> 4) * 2 + 1];
             }
-            s32 p1 = (s32) (((s64) t * c + 0x800) >> 12);
-            s32 p2 = (s32) (((s64) t * s + 0x800) >> 12);
-            y = a->mUnk_28[i].mUnk_08 - p1;
-            x = p2 + a->mUnk_28[i].mUnk_04;
+            s32 tTimesC = (s32) (((s64) t * c + 0x800) >> 12);
+            s32 tTimesS = (s32) (((s64) t * s + 0x800) >> 12);
+            y = a->mUnk_28[i].mUnk_08 - tTimesC;
+            x = tTimesS + a->mUnk_28[i].mUnk_04;
             z = g - x;
             if (z > 0x4000 || z < -0x4000) {
                 continue;
             }
-            v3 = tp - y;
+            v3 = ePlus2h - y;
             if (v3 > 0x4000 || v3 < -0x4000) {
                 v3 = e - y;
                 if (v3 > 0x4000 || v3 < -0x4000) {

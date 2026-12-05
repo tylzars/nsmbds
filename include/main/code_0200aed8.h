@@ -16,12 +16,6 @@ struct Unk0200b2ac {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0200b758A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04 : 10;
-    /* 04 */ u32 mUnk_04_b : 22;
-};
-
 struct Unk0200b758 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ Unk0200bed4A **mUnk_04;

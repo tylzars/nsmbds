@@ -21,7 +21,6 @@ extern "C" {
 
 extern void func_020045ec(void);
 
-
 extern const s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
 extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);

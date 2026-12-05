@@ -12,7 +12,7 @@ s32 func_ov010_020f4734(s32 a, s32 b, s32 c, s64 d, s64 e, s64 f) {
     u32 h;
     g = d * (s64) a + 0x80000000LL >> 32;
     h = e * (s64) b + 0x80000000LL >> 32;
-    return (s32) (g + h + (s32) (f * (s64) c + 0x80000000LL >> 32));
+    return g + h + (s32) (f * (s64) c + 0x80000000LL >> 32);
 }
 
 s64 func_ov010_020f47a4(s32 a) {
@@ -115,7 +115,7 @@ s32 UnkStruct_021270c8::func_v0() {
         return 0;
     }
     mUnk_2c6 = 0x10;
-    Unk020f4b3cA v1 = *(Unk020f4b3cA *) &mUnk_08;
+    Unk020f4734A v1 = *(Unk020f4734A *) &mUnk_08;
     mUnk_698 = 0;
     mUnk_680 = v1.mUnk_00;
     mUnk_684 = v1.mUnk_08;

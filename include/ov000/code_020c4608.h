@@ -82,4 +82,3 @@ extern Unk020c4608Fn data_ov000_020c9128;
 extern Unk020c4608Fn data_ov000_020c9270;
 extern Unk020c4608Fn data_ov000_020c9380;
 extern Unk020c4608Fn data_ov000_020c9370;
-

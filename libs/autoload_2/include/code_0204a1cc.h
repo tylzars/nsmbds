@@ -54,7 +54,7 @@ void func_0204ab94(Unk0204a1ccE *a);
 BOOL func_0204abc0(void);
 s16 func_0204ac4c(u16 a);
 u16 func_0204ad28(void);
-s32 func_0204ad60(s32 a, s32 b);
+s32 func_0204ad60(void (*a)(void *), s32 b);
 void func_0204ad88(Unk0204a1ccE *a);
 
 #ifdef __cplusplus

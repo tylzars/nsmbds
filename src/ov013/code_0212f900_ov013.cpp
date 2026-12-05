@@ -185,16 +185,6 @@ static inline BOOL func_ov013_02132570_inline(u16 a) {
     return a == 0;
 }
 
-static inline BOOL func_ov013_02130c78_inline(Unk0212f900A *a, Unk0212f900A *b) {
-    BOOL r = 1;
-    if (a->mUnk_00 == b->mUnk_00) {
-        if (a->mUnk_04 == b->mUnk_04 || a->mUnk_00 == 0) {
-            r = 0;
-        }
-    }
-    return r == 0;
-}
-
 static inline BOOL func_021388a8_v20_inline(const Unk0212f900A *a, const Unk0212f900A *b) {
     const Unk0212f900A *p = a;
     const Unk0212f900A *q = b;
@@ -324,8 +314,8 @@ void UnkStruct_021388a8::func_v61(UnkStruct_020a4820 *b, UnkStruct_020986e0 *c) 
     if (mUnk_ab5 != 0) {
         return;
     }
-    UnkStruct_021284e8 *d = (UnkStruct_021284e8 *) c;
-    switch (d->mUnk_7ac) {
+    UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) c;
+    switch (v1->mUnk_7ac) {
         case 3:
             if (func_ov013_02138388(b, 1) == 1) {
                 mUnk_ab5 = 1;
@@ -335,16 +325,16 @@ void UnkStruct_021388a8::func_v61(UnkStruct_020a4820 *b, UnkStruct_020986e0 *c) 
                 func_ov013_02137830();
                 func_020200d4(c->mUnk_11e, 10);
                 func_ov013_0213885c(1);
-                func_ov013_02138154(d);
+                func_ov013_02138154(v1);
             } else {
-                func_ov013_0213804c(d);
+                func_ov013_0213804c(v1);
             }
             break;
         case 5:
-            func_ov013_02137ed0(d);
+            func_ov013_02137ed0(v1);
             break;
         default:
-            (this->*mUnk_a18)(d);
+            (this->*mUnk_a18)(v1);
             break;
     }
 }
@@ -1795,8 +1785,8 @@ BOOL UnkStruct_021388a8::func_ov013_02134938() {
 }
 
 BOOL UnkStruct_021388a8::func_ov013_021346c8() {
-    s8 s = mUnk_a60;
-    if (s == 0) {
+    s8 state = mUnk_a60;
+    if (state == 0) {
         func_ov013_0212fe20();
         mUnk_ad1 = 0;
         mUnk_aec.func_ov000_020a4658();
@@ -1809,30 +1799,30 @@ BOOL UnkStruct_021388a8::func_ov013_021346c8() {
         mUnk_ab0 = mUnk_acc->mUnk_cc.x;
         mUnk_acc->func_v45(1);
         mUnk_a60 = mUnk_a60 + 1;
-    } else if (s == -1) {
-    } else if (s == 1) {
+    } else if (state == -1) {
+    } else if (state == 1) {
         func_v31();
-        Unk0213b40c t = data_ov013_0213b40c;
-        s32 w;
+        Unk0213b40c table = data_ov013_0213b40c;
+        s32 entry;
         s32 z;
-        s32 u;
+        s32 ratio;
         s32 x;
         s8 k;
         k = mUnk_a69;
-        u = ((mUnk_ac8 - 0x1000) << 12) / 0x2400;
-        w = data_ov013_0213b424[k];
-        z = t.mUnk_00[k];
-        u = (s32) (u + 0x1000);
+        ratio = ((mUnk_ac8 - 0x1000) << 12) / 0x2400;
+        entry = data_ov013_0213b424[k];
+        z = table.mUnk_00[k];
+        ratio = (s32) (ratio + 0x1000);
         x = MUL_FIXED12_ROUNDED(mUnk_ac8, 0xa00);
         if (x < 0x1000) {
             x = 0x1000;
         }
-        mUnk_ec.z = MUL_FIXED12_ROUNDED(u, w);
-        mUnk_ec.y = (w << 12) / x;
-        UnkStruct_02039208 v = mUnk_acc->mUnk_5c;
+        mUnk_ec.z = MUL_FIXED12_ROUNDED(ratio, entry);
+        mUnk_ec.y = (entry << 12) / x;
+        UnkStruct_02039208 position = mUnk_acc->mUnk_5c;
         s32 y = mUnk_a6c.y + z / x;
-        v.y = y;
-        func_ov013_021343c8_inline(mUnk_acc, v.x, y, v.z);
+        position.y = y;
+        func_ov013_021343c8_inline(mUnk_acc, position.x, y, position.z);
         mUnk_ac8 += 0x5aa;
         if (mUnk_ac8 > 0x3200) {
             mUnk_ac8 = 0x3200;
@@ -3404,13 +3394,13 @@ void UnkStruct_021388a8::func_ov013_02130540() {
 }
 
 void UnkStruct_021388a8::func_ov013_021304bc() {
-    struct T3 {
-        u16 a[3];
+    struct Unk021304bc {
+        u16 mUnk_00[3];
     };
-    T3 t = *(T3 *) data_ov013_0213b3dc;
-    T3 u = *(T3 *) data_ov013_0213b39c;
+    Unk021304bc t = *(Unk021304bc *) data_ov013_0213b3dc;
+    Unk021304bc u = *(Unk021304bc *) data_ov013_0213b39c;
     s32 i = mUnk_a68;
-    mUnk_3f4.func_02018fb8(t.a[i], 10, 0, u.a[i], 0);
+    mUnk_3f4.func_02018fb8(t.mUnk_00[i], 10, 0, u.mUnk_00[i], 0);
 }
 
 void UnkStruct_021388a8::func_ov013_02130414() {

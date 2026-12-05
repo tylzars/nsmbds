@@ -15,4 +15,4 @@
 
 void func_ov060_021729d4(void);
 BOOL func_ov060_02173394(void);
-UnkStruct_021734f4 *func_ov060_021733ac(void);
+UnkStruct_0201325c *func_ov060_021733ac(void);

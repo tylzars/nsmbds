@@ -7,18 +7,15 @@
 #include "code_02070158.h"
 #include "code_02075178.h"
 #include "code_0207a674.h"
+#include "code_0207a13c.h"
 
-typedef struct MBiCacheList MBiCacheList;
-extern u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"
+#include "code_0207a13c.h"
 
 extern void func_020045ec(void);
 extern void MBi_calc_sendblock(u32 a);
 extern s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
-struct Unk0207a414;
-extern u32 MBi_IsTaskBusy(struct Unk0207a414 *a);
-extern void MBi_SetTask(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 
 u8 data_02085748 = 0xff;
@@ -106,8 +103,8 @@ void MBi_ReloadCache(Unk02074b6cT *a) {
     slot = a->mUnk_10;
     FS_InitFile(&file);
     start = slot->mSrc;
-    if (FS_OpenFileDirect(&file, ((void *) FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
-                          start + slot->mLen, -1) != 0) {
+    if (FS_OpenFileDirect(&file, FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14), start, start + slot->mLen, -1) !=
+        0) {
         n = FS_ReadFile(&file, (void *) slot->mPtr, slot->mLen);
         if (slot->mLen == n) {
             slot->mState = 2;
@@ -156,9 +153,9 @@ s32 MBi_CommParentSendBlock(void) {
     m.mUnk_02 = data_0209804c->mUnk_1525;
     m.mUnk_04 = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0;
     p = MBi_MakeParentSendBuffer((MBCommParentBlockHeader *) &m, (u8 *) data_0209804c);
-    addr = (o.mUnk_08 - UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
-           UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5d0[o.mUnk_0c];
-    q = UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5cc;
+    addr = (o.mUnk_08 - UNK_ENTRY(data_0209804c->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
+           UNK_ENTRY(data_0209804c->mUnk_1525).mUnk_5d0[o.mUnk_0c];
+    q = UNK_ENTRY(data_0209804c->mUnk_1525).mUnk_5cc;
     if (MBi_ReadFromCache((MBiCacheList *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
         if (MBi_IsTaskBusy((struct Unk0207a414 *) t) == 0) {

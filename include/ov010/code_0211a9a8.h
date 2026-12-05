@@ -12,4 +12,3 @@
 #include "itcm/code_01fff93c.h"
 
 extern Unk02020608Fn1 data_ov010_021282d0;
-

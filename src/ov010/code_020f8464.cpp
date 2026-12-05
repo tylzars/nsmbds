@@ -67,13 +67,13 @@ void Unk020f8e78::func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s16 
 }
 
 static inline void func_ov010_020f92ac_inline1(s16 a, s16 b, s16 x, s16 y, s16 z) {
-    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_TEXCOORD = a | (b << 16);
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
 
 static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
-    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_TEXCOORD = a | (b << 16);
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
@@ -109,15 +109,11 @@ void Unk020f8e78::func_ov010_020f9170() {
     func_ov010_020f9434(&mUnk_28[5], 0, v3, 0x10000, v1, v2, mUnk_ae, mUnk_b0);
 }
 
-static inline void func_ov010_020f8e78_inline1(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
-
-static inline void func_ov010_020f8e78_inline2(s32 x, s32 y, s32 z) {
+static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
     UnkStruct_02039208 v = UnkStruct_02039208(x, y, z);
-    func_ov010_020f8e78_inline1(v.x, v.y, v.z);
+    reg_G3_MTX_TRANS = v.x;
+    reg_G3_MTX_TRANS = v.y;
+    reg_G3_MTX_TRANS = v.z;
 }
 
 void Unk020f8e78::func_ov010_020f9114() {
@@ -158,7 +154,7 @@ void UnkStruct_02018b68::func_ov010_020f8f70(s32 b, s32 c, s32 d) {
 
 void func_ov010_020f8e78(UnkStruct_02018b68 *a, UnkStruct_02039208 *b) {
     Unk020f8e78 *v1 = (Unk020f8e78 *) a;
-    func_ov010_020f8e78_inline2(b->x, b->y, b->z);
+    func_ov010_020f8e78_inline(b->x, b->y, b->z);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;

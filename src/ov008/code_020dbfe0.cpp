@@ -353,7 +353,7 @@ BOOL UnkStruct_020dc238::func_ov008_020dc284(u32 a) {
             const Unk020dc284 *v5 = *v2;
             u32 v7 = v5->mUnk_00;
             if ((v7 & a) == v7 && (v7 & v4) != v7) {
-                func_ov008_020dc328((u16 *) v5->mUnk_04, v5->mUnk_08);
+                func_ov008_020dc328(v5->mUnk_04, v5->mUnk_08);
                 v4 = v4 | (*v2)->mUnk_00;
                 v6 = 1;
             }
@@ -363,15 +363,15 @@ BOOL UnkStruct_020dc238::func_ov008_020dc284(u32 a) {
     return v6;
 }
 
-void UnkStruct_020dc238::func_ov008_020dc328(u16 *a, s32 b) {
+void UnkStruct_020dc238::func_ov008_020dc328(const u16 (*a)[2], s32 b) {
     if (a == NULL) {
         return;
     }
-    u16 *v1 = a + b * 2;
+    const u16 (*v1)[2] = a + b;
     u16 *v2 = (u16 *) G2S_GetBG0ScrPtr();
-    for (; a != v1; a += 2) {
-        u16 v3 = a[0];
-        u16 v4 = a[1];
+    for (; a != v1; a++) {
+        u16 v3 = (*a)[0];
+        u16 v4 = (*a)[1];
         u16 v6 = v2[v3];
         u16 v5 = (v6 & 0xfc00) | (v4 & 0x3ff);
         MI_CpuCopy8(&v5, &v2[v3], 2);

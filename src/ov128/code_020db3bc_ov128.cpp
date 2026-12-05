@@ -19,16 +19,8 @@
 
 s32 data_ov128_020ff980 = 0x50;
 
-static inline s32 func_ov128_020e4e88_inline1(s32 k) {
-    return data_0208b4c8[k].mX;
-}
-
 static inline s32 func_ov128_020e4e88_inline2(s32 k) {
     return data_0208b4c8[k].mY;
-}
-
-static inline s32 func_ov128_020e0554_inline1(s32 k) {
-    return data_0208b4c8[k].mX;
 }
 
 static inline s32 func_ov128_020e0554_inline2(s32 k) {

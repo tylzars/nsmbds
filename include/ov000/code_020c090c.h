@@ -145,4 +145,3 @@ extern Unk020c090cB data_ov000_020cc154[];
 u8 func_02012a3c(u32 a);
 BOOL func_02006790(void);
 void func_ov000_020bd364(void);
-

@@ -31,4 +31,3 @@ extern const Unk02122710 data_ov010_02122b2c[6];
 extern const Unk02122710 data_ov010_02122b74[7];
 extern const Unk02122710 data_ov010_02122bc8[8];
 extern const Unk02122710 data_ov010_02122c28[9];
-

@@ -57,5 +57,3 @@ extern Unk02020608Fn1 data_ov010_02127c18;
 extern u32 data_ov010_021226a8[];
 extern u8 data_ov011_0212e224[];
 extern u32 data_ov011_0212e238[];
-
-

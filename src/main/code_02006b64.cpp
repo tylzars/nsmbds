@@ -679,6 +679,7 @@ void func_02006ee8(void) {
 }
 
 UnkStruct_02006ee4::~UnkStruct_02006ee4() {}
+
 void func_02006cf4(void) {
     func_02044308(&data_02085a70, 1);
     data_0203996c = 1;

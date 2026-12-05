@@ -1,10 +1,5 @@
 #include "ov012/code_0212f900.h"
-#include "main/code_020119e8.h"
-#include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
-#include "ov012/code_02130e10.h"
-#include "ov010/unk_types.h"
-#include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 
@@ -313,8 +308,8 @@ s32 UnkStruct_021320d0::func_v6() {
         s32 y = w->y;
         s32 z = w->z;
         if (w->x >= mUnk_5c.x + 0x18000) {
-            UnkStruct_02039208 zz(0, 0, 0);
-            p->mUnk_b4 = zz.x;
+            UnkStruct_02039208 zero(0, 0, 0);
+            p->mUnk_b4 = zero.x;
             p->mUnk_5c.x = mUnk_5c.x + 0x18000;
             p->mUnk_5c.y = y;
             p->mUnk_5c.z = z;

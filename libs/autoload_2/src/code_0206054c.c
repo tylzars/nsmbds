@@ -236,7 +236,7 @@ void MonoProc(s16 *a, s16 *b, u32 c) {
         a[i] = a[i] + b[i] + 1 >> 1;
     }
 
-    MIi_CpuCopyFast((const u32 *) a, (u32 *) b, c);
+    MIi_CpuCopyFast(a, b, c);
 }
 
 void NNSi_SndArcStrmMain(void) {

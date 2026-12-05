@@ -98,10 +98,7 @@ s32 UnkStruct_0218a710::func_ov107_02189d84() {
 
 void UnkStruct_0218a710::func_ov107_02189ea0() {
     s32 v1 = mUnk_9c.mUnk_08;
-    s32 v2 =
-        (s32) ((s64) ((s32) ((s64) mUnk_6b4.mUnk_18 * data_02080304[((u16) v1 >> 4) * 2 + 1] + 0x800 >> 12)) * 0x500 +
-                   0x800 >>
-               12);
+    s32 v2 = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mUnk_6b4.mUnk_18, data_02080304[((u16) v1 >> 4) * 2 + 1]), 0x500);
     s32 v3;
     u32 a;
     v3 = 0x2000;
@@ -109,7 +106,7 @@ void UnkStruct_0218a710::func_ov107_02189ea0() {
     if (v3 < 0) {
         return;
     }
-    s32 v4 = ((s64) v2 * v3 + 0x800 >> 12);
+    s32 v4 = MUL_FIXED12_ROUNDED(v2, v3);
     if (v1 < 0) {
         v4 >>= 1;
         if (v4 < 0) {

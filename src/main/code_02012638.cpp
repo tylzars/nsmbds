@@ -220,7 +220,7 @@ void func_02012abc(Unk02012abc *a) {
             a->mUnk_10 = 0;
         }
     }
-    *(Unk02088bdcB *) &data_02088bdc = s;
+    data_02088bdc.Unk02088bdcB::operator=(s);
     data_02088bdc.mUnk_44 = s.mUnk_44;
     data_02088bdc.mUnk_54 = s.mUnk_54;
     data_02088bdc.mUnk_58 = s.mUnk_58;

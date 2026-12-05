@@ -17,15 +17,14 @@ s32 UnkStruct_020d8c50::func_v0() {
 }
 
 void func_ov009_020d8f1c(UnkStruct_020d8c50 *a) {
-    UnkStruct_020d8c50 *v1 = a;
-    v1->mUnk_5c.x = data_ov009_020d9928[v1->mUnk_08];
-    v1->mUnk_5c.y = -0xa0000;
-    v1->mUnk_5c.z = -0xc8000;
-    v1->mUnk_ec.x = 0x1000;
-    v1->mUnk_ec.y = 0x1000;
-    v1->mUnk_ec.z = 0x1000;
-    v1->mUnk_120.func_02019440(0, 0, 0x1000, 0);
-    v1->mUnk_1cc = NULL;
+    a->mUnk_5c.x = data_ov009_020d9928[a->mUnk_08];
+    a->mUnk_5c.y = -0xa0000;
+    a->mUnk_5c.z = -0xc8000;
+    a->mUnk_ec.x = 0x1000;
+    a->mUnk_ec.y = 0x1000;
+    a->mUnk_ec.z = 0x1000;
+    a->mUnk_120.func_02019440(0, 0, 0x1000, 0);
+    a->mUnk_1cc = NULL;
 }
 
 s32 UnkStruct_020d8c50::func_v15() {
@@ -81,12 +80,11 @@ s32 UnkStruct_020d8c50::func_v6() {
 }
 
 void func_ov009_020d8cf4(UnkStruct_020d8c50 *a, UnkStruct_020a0edc *b, s32 c) {
-    UnkStruct_020d8c50 *v1 = a;
-    if (b == v1->mUnk_1cc && c == v1->mUnk_120.mUnk_a4) {
+    if (b == a->mUnk_1cc && c == a->mUnk_120.mUnk_a4) {
         return;
     }
-    v1->mUnk_1cc = b;
-    v1->mUnk_120.func_02019440(c, 0x40000000, 0x1000, 0);
+    a->mUnk_1cc = b;
+    a->mUnk_120.func_02019440(c, 0x40000000, 0x1000, 0);
 }
 
 BOOL func_ov009_020d8cb0(void) {

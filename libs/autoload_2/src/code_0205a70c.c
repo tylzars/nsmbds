@@ -3,8 +3,8 @@
 #include "code_01ffaa50.h"
 
 
-void *func_0205a70c(void *a, u32 b) {
-    Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + ((Unk0205a70c *)a)->mUnk_0c));
+void *func_0205a70c(Unk0205a70c *a, u32 b) {
+    Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + a->mUnk_0c));
     u8 *d = (u8 *)p + 8 + p->mUnk_0e;
     s32 *e = (s32 *)(d + 4 + *(u16 *)d * b);
 

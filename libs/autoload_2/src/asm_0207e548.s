@@ -2,7 +2,7 @@
     .extern func_0207e954
     .arm
 
-// Restores r4-r11 and sp from the block at r0, lowers sp by the word at 0x64 of it and continues at r2.
+// Restores r4-r11 and sp from the block at r0, lowers sp by one of its words and continues at r2.
     .global func_0207e548
     .type func_0207e548, @function
 func_0207e548:
@@ -16,7 +16,7 @@ func_0207e548:
     ldr sl, [r0, #68]
     ldr fp, [r0, #72]
     ldr sp, [r0, #92]
-    // below it by the word at 0x64, then go to r2
+    // below it by that word, then go to r2
     ldr ip, [r0, #100]
     sub sp, sp, ip
     mov pc, r2
@@ -26,7 +26,7 @@ func_0207e548:
     .global func_0207e578
     .type func_0207e578, @function
 func_0207e578:
-    // ip = the sp of the caller; 0x70 bytes on the stack
+    // ip = the sp of the caller, then make room on the stack
     mov ip, sp
     sub sp, sp, #112
     // save r4-r11

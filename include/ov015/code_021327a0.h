@@ -7,4 +7,3 @@ void func_0202000c(s32 a);
 u32 func_020129b0(void);
 
 extern u8 data_ov000_020ca880;
-

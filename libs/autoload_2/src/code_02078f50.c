@@ -41,7 +41,8 @@ void func_02078f50(WirelessMessage *a) {
                 return;
             }
             b->mUnk_51c(21, a);
-            func_02078384(29, WM_SetLifeTime(func_02078f50, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+            func_02078384(29,
+                          WM_SetLifeTime(func_02078f50, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 29:
             if (a->mResultCode != 0) {
@@ -153,8 +154,8 @@ void func_02078f50(WirelessMessage *a) {
                     if (WM_SetPortCallback(1, (void (*)(void *)) func_020797ec, 0) != 0) {
                         return;
                     }
-                    func_02078384(14, func_02070f78((void (*)(void *)) func_02078f50, b->mUnk_504, b->mUnk_51a, (u32) b->mUnk_40, b->mUnk_518,
-                                                    b->mUnk_52c == 0, 0, 0, 0, 1, 1));
+                    func_02078384(14, func_02070f78((void (*)(void *)) func_02078f50, b->mUnk_504, b->mUnk_51a,
+                                                    (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:
                     b->mUnk_51c(10, a);

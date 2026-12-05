@@ -22,4 +22,3 @@ struct Unk01fffe10B {
 };
 
 extern s32 data_02085a7c;
-

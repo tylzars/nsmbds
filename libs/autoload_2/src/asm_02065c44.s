@@ -35,7 +35,8 @@ func_02065c50_each_set:
     bx lr
     .size DC_StoreAll, . - DC_StoreAll
 
-// Writes back and invalidates the whole data cache line by line, by set and way (CP15 c7, c14, 2), draining the write buffer before each line.
+// Writes back and invalidates the whole data cache line by line, by set and way (CP15 c7, c14, 2), draining the write
+//   buffer before each line.
     .global DC_FlushAll
     .type DC_FlushAll, @function
 DC_FlushAll:
@@ -96,7 +97,8 @@ DC_StoreRange_each_line:
     bx lr
     .size DC_StoreRange, . - DC_StoreRange
 
-// Writes back and invalidates the data cache lines covering r1 bytes from address r0 (CP15 c7, c14, 1), draining the write buffer before each line.
+// Writes back and invalidates the data cache lines covering r1 bytes from address r0 (CP15 c7, c14, 1), draining the
+//   write buffer before each line.
     .global DC_FlushRange
     .type DC_FlushRange, @function
 DC_FlushRange:

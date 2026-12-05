@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02070734.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,7 +24,7 @@ void func_0204bb80(Unk0204baf0 *a);
 u32 func_0204bc8c(void);
 void func_0204bd2c(Unk0204baf0 *a);
 u32 func_0204be88(void);
-void func_0204befc(Unk0204baf0 *a);
+void func_0204befc(WirelessMessage *a);
 u32 func_0204bf44(void);
 void func_0204bfb0(Unk0204baf0 *a);
 u32 func_0204c02c(void);

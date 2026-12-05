@@ -28,8 +28,7 @@ struct Unk021734f4A {
 };
 
 struct Unk021734f4B {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mUnk_00[2];
 };
 
 class UnkStruct_ov060_021726c0 {

@@ -64,8 +64,10 @@ void func_020798c4(WirelessMessage *a) {
                     p_mbi_param->mUnk_51c(0, a);
                     if (p_mbi_param->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
                         data_0209804c->mUnk_131c = 1;
-                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, p_mbi_param->mUnk_504, p_mbi_param->mUnk_51a, (u32) p_mbi_param->mUnk_40,
-                                                        p_mbi_param->mUnk_518, p_mbi_param->mUnk_52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
+                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, p_mbi_param->mUnk_504,
+                                                        p_mbi_param->mUnk_51a, (u32) p_mbi_param->mUnk_40,
+                                                        p_mbi_param->mUnk_518, p_mbi_param->mUnk_52c == 0 ? 1 : 0, 0, 0,
+                                                        0, 1, 1));
                         return;
                     }
                     if (MBi_IsSendEnabled() == 0) {

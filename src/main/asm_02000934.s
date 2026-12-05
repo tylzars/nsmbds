@@ -2,7 +2,11 @@
     .extern AutoloadCallback
     .arm
 
-// Decompresses the static module in place, backwards from the end of its compressed data r0 (0: not compressed, return). The 8 bytes before r0: bits 0..23 the compressed length, bits 24..31 the footer length, then the size added by decompressing. Flag bytes, bit 7 first: 0 = one literal byte, 1 = a 2-byte match (length (high nibble) + 3, offset (12 bits) + 2, counted up from the output). Then cleans the data cache and invalidates the instruction cache over the output.
+// Decompresses the static module in place, backwards from the end of its compressed data r0 (0: not compressed,
+// return). The 8 bytes before r0: bits 0..23 the compressed length, bits 24..31 the footer length, then the size added
+// by decompressing. Flag bytes, bit 7 first: 0 = one literal byte, 1 = a 2-byte match (length (high nibble) + 3, offset
+// (12 bits) + 2, counted up from the output). Then cleans the data cache and invalidates the instruction cache over the
+// output.
     .global MIi_UncompressBackward
     .type MIi_UncompressBackward, @function
 MIi_UncompressBackward:
@@ -77,7 +81,9 @@ func_02000934_return:
     bx lr
     .size MIi_UncompressBackward, . - MIi_UncompressBackward
 
-// Copies the autoload blocks listed in the module parameters (+0 list start, +4 list end, +8 the data to copy): each entry is 3 words (destination, size to copy, size cleared after it). Copies the words, zeroes the cleared part, cleans and invalidates the caches over the block, then tail-calls AutoloadCallback.
+// Copies the autoload blocks listed in the module parameters (list start, list end, the data to copy): each entry is 3
+// words (destination, size to copy, size cleared after it). Copies the words, zeroes the cleared part, cleans and
+// invalidates the caches over the block, then tail-calls AutoloadCallback.
     .global do_autoload
     .type do_autoload, @function
 do_autoload:

@@ -31,7 +31,7 @@ void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     MtxFx43 e;
     MtxFx43 *m;
     s32 i;
-    s32 t;
+    s32 factor;
     s32 j;
     s32 l;
     s32 w;
@@ -40,14 +40,14 @@ void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
 
     m = a->mUnk_44;
     j = b->mUnk_2e_a * (b->mUnk_2e_b + 1);
-    t = RES->mUnk_34;
+    factor = RES->mUnk_34;
     func_02051bf8_inline(a->mUnk_3c, 0, 3, b->mUnk_2e_c, j >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((j >> 5) == 0) {
         return;
     }
     l = b->mUnk_30;
-    i = MUL_FIXED12_ROUNDED(l, t);
+    i = MUL_FIXED12_ROUNDED(l, factor);
     switch (RES->mUnk_4c.mUnk_0f) {
     case 0:
         i = MUL_FIXED12_ROUNDED(i, b->mUnk_34);

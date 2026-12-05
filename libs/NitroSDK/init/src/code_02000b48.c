@@ -17,7 +17,8 @@ typedef struct BuildInfoLayout {
 #pragma section INIT_TEXT begin
 
 BuildInfoLayout BuildInfo = {
-    0x0208e060, 0x0208e090, 0x02043380, 0x02043380, 0x02043380, 0, 0x03007532, 0xdec00621, 0x2106c0de, "[SDK+NINTENDO:BACKUP]",
+    0x0208e060, 0x0208e090, 0x02043380, 0x02043380, 0x02043380, 0, 0x03007532, 0xdec00621, 0x2106c0de,
+    "[SDK+NINTENDO:BACKUP]",
 };
 
 #pragma section INIT_TEXT end

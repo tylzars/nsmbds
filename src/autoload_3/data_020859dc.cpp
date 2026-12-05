@@ -1,4 +1,4 @@
-#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_020859dc.h"
 
 u8 data_020859dc;
 u32 *data_020859f8;

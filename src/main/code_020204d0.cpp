@@ -1,7 +1,6 @@
 #include "main/code_020204d0.h"
 #include "main/code_0201fb30.h"
 #include "ov010/code_02108bec.h"
-#include "ov000/code_020986e0.h"
 #include "ov011/code_0212d6a0.h"
 #include "ov011/code_0212e180.h"
 #include "autoload_3/data_0208b320.h"
@@ -194,13 +193,13 @@ s32 func_02020c64(void) {
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52c06dc, 1));
     m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) ((u8 *) s + s->mDict.mOfsEntry + 12)));
     t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
+    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) func_020207f4_inline1(&t->mUnk_04, 0));
     func_0202020c(0, x->mUnk_1c);
     func_020201e8(0, x->mUnk_14);
     e = OFFSET_PTR(NNSG3dResDictEntryHeader, &s->mDict, s->mDict.mOfsEntry);
     m = OFFSET_PTR(NNSG3dResMdl, s, *((u32 *) (e->mData + e->mSizeUnit * 1)));
     t = OFFSET_PTR(Unk020207f4A, m, m->mOfsMat);
-    x = OFFSET_PTR(Unk020207f4B, t, *((u32 *) ((u8 *) t + t->mUnk_04.mOfsEntry + 8)));
+    x = OFFSET_PTR(Unk020207f4B, t, *(u32 *) func_020207f4_inline1(&t->mUnk_04, 0));
     func_0202020c(1, x->mUnk_1c);
     func_020201e8(1, x->mUnk_14);
     s = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) func_02009c64(0xc52a06d9, 1));

@@ -120,110 +120,110 @@ u8 func_0207f730(Unk0207f730 *a) {
     for (;;) {
         p = a->mUnk_00.mUnk_08;
         if (p == 0 || (*p & 0x80) != 0) {
-        func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
-        if (a->mUnk_00.mUnk_04 == 0) {
-            CTRDG_EraseAgbFlashChip();
-        }
-        func_0207e614(c, &a->mUnk_00);
-        if (a->mUnk_00.mUnk_08 == 0) {
-            continue;
-        }
-        break;
+            func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
+            if (a->mUnk_00.mUnk_04 == 0) {
+                CTRDG_EraseAgbFlashChip();
+            }
+            func_0207e614(c, &a->mUnk_00);
+            if (a->mUnk_00.mUnk_08 == 0) {
+                continue;
+            }
+            break;
         }
         switch (((Unk0207f730C *) p)->mUnk_00 & 0x1f) {
-        case 2:
-            q = func_0207e880(p + 1, &s[0]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 3:
-            q = func_0207e880(p + 1, &s[1]);
-            q = func_0207e880(q, &s[2]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 4:
-            q = func_0207e880(p + 1, &s[3]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 5:
-            q = func_0207e880(p + 1, &s[4]);
-            q = func_0207e7e8(q, &s[5]);
-            q = func_0207e7e8(q, &s[6]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 6:
-            q = func_0207e880(p + 1, &s[7]);
-            q = func_0207e880(q, &s[8]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 7:
-            q = func_0207e880(p + 1, &s[9]);
-            q = func_0207e880(q, &s[10]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 8:
-            q = func_0207e880(p + 1, &s[11]);
-            q = func_0207e880(q, &s[12]);
-            q = func_0207e880(q, &s[13]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 9:
-            q = func_0207e880(p + 1, &s[14]);
-            q = func_0207e880(q, &s[15]);
-            q = func_0207e7e8(q, &s[16]);
-            q = func_0207e7e8(q, &s[17]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 10:
-            q = func_0207e880(p + 1, &s[18]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 11:
-            q = func_0207e880(p + 1, &s[19]);
-            q = func_0207e880(q, &s[20]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 12:
-            q = func_0207e7e8(p + 5, &s[21]);
-            q = func_0207e880(q, &s[22]);
-            a->mUnk_00.mUnk_08 = q;
-            break;
-        case 13:
-            q = func_0207e880(p + 1, &s[23]);
-            a->mUnk_00.mUnk_08 = q;
-            break;
-        case 15:
-            q = func_0207e7e8(p + 1, &s[24]);
-            q = func_0207e7e8(q, &s[25]);
-            q = func_0207e880(q, &s[26]);
-            a->mUnk_00.mUnk_08 = q + s[24] * 4;
-            break;
-        case 16:
-            q = func_0207e880(p + 1, &s[27]);
-            q = func_0207e880(q, &s[28]);
-            s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
-            q = func_0207e880(q + 4, &s[29]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 17:
-            q = func_0207e880(p + 1, &s[31]);
-            q = func_0207e880(q, &s[33]);
-            q = func_0207e880(q + 1, &s[32]);
-            q = func_0207e880(q, &s[34]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 18:
-            q = func_0207e880(p + 1, &s[35]);
-            q = func_0207e880(q + 1, &s[36]);
-            q = func_0207e7e8(q, &s[37]);
-            a->mUnk_00.mUnk_08 = q + 4;
-            break;
-        case 19:
-            q = func_0207e880(p + 1, &s[38]);
-            a->mUnk_00.mUnk_08 = q;
-            break;
-        default:
-            CTRDG_EraseAgbFlashChip();
-            break;
+            case 2:
+                q = func_0207e880(p + 1, &s[0]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 3:
+                q = func_0207e880(p + 1, &s[1]);
+                q = func_0207e880(q, &s[2]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 4:
+                q = func_0207e880(p + 1, &s[3]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 5:
+                q = func_0207e880(p + 1, &s[4]);
+                q = func_0207e7e8(q, &s[5]);
+                q = func_0207e7e8(q, &s[6]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 6:
+                q = func_0207e880(p + 1, &s[7]);
+                q = func_0207e880(q, &s[8]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 7:
+                q = func_0207e880(p + 1, &s[9]);
+                q = func_0207e880(q, &s[10]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 8:
+                q = func_0207e880(p + 1, &s[11]);
+                q = func_0207e880(q, &s[12]);
+                q = func_0207e880(q, &s[13]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 9:
+                q = func_0207e880(p + 1, &s[14]);
+                q = func_0207e880(q, &s[15]);
+                q = func_0207e7e8(q, &s[16]);
+                q = func_0207e7e8(q, &s[17]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 10:
+                q = func_0207e880(p + 1, &s[18]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 11:
+                q = func_0207e880(p + 1, &s[19]);
+                q = func_0207e880(q, &s[20]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 12:
+                q = func_0207e7e8(p + 5, &s[21]);
+                q = func_0207e880(q, &s[22]);
+                a->mUnk_00.mUnk_08 = q;
+                break;
+            case 13:
+                q = func_0207e880(p + 1, &s[23]);
+                a->mUnk_00.mUnk_08 = q;
+                break;
+            case 15:
+                q = func_0207e7e8(p + 1, &s[24]);
+                q = func_0207e7e8(q, &s[25]);
+                q = func_0207e880(q, &s[26]);
+                a->mUnk_00.mUnk_08 = q + s[24] * 4;
+                break;
+            case 16:
+                q = func_0207e880(p + 1, &s[27]);
+                q = func_0207e880(q, &s[28]);
+                s[30] = q[0] | q[1] << 8 | q[2] << 16 | q[3] << 24;
+                q = func_0207e880(q + 4, &s[29]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 17:
+                q = func_0207e880(p + 1, &s[31]);
+                q = func_0207e880(q, &s[33]);
+                q = func_0207e880(q + 1, &s[32]);
+                q = func_0207e880(q, &s[34]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 18:
+                q = func_0207e880(p + 1, &s[35]);
+                q = func_0207e880(q + 1, &s[36]);
+                q = func_0207e7e8(q, &s[37]);
+                a->mUnk_00.mUnk_08 = q + 4;
+                break;
+            case 19:
+                q = func_0207e880(p + 1, &s[38]);
+                a->mUnk_00.mUnk_08 = q;
+                break;
+            default:
+                CTRDG_EraseAgbFlashChip();
+                break;
         }
         break;
     }

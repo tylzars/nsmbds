@@ -1,35 +1,40 @@
 #include "code_02046644.h"
+#include "code_020472a8.h"
+#include "code_020494f8.h"
+#include "code_0204ae54.h"
+#include "code_0206dea4.h"
+#include "code_02064dd8.h"
+#include "code_02072fc4.h"
+#include "code_0207a674.h"
+#include "code_0207077c.h"
 #include "code_0206f53c.h"
 #include "code_02066804.h"
 #include "code_02071efc.h"
-#include "code_02044cc8.h"
 #include "code_02066e98.h"
 #include "code_02047f30.h"
 #include "code_02070084.h"
 #include "code_0204430c.h"
-#include "code_020472a8.h"
-#include "code_020494f8.h"
 #include "code_0204a1cc.h"
-#include "code_0204ae54.h"
-#include "code_0208b7c4.h"
 #include "code_0206a300.h"
 #include "code_0206a2f0.h"
 #include "code_0206a7a8.h"
 #include "code_02070ccc.h"
 #include "code_01ffa438.h"
 #include "code_0206a778.h"
-#include "code_020696d0.h"
 #include "code_02048890.h"
 #include "code_02070158.h"
+#include "code_02064dd8.h"
+#include "code_020664ac.h"
+#include "code_01ffa9a0.h"
+#include "code_02072fc4.h"
+#include "code_0207077c.h"
+#include "code_0207a674.h"
 #include "code_02065cb0.h"
 #include "autoload_3/data_0208b788.h"
 #include "code_0206a284.h"
 #include "code_02069af8.h"
 #include "code_02075688.h"
 #include "code_02077340.h"
-#include "code_0204baf0.h"
-#include "code_02070944.h"
-#include "code_020711a0.h"
 #include "code_02071248.h"
 #include "code_0207cddc.h"
 #include "code_0207087c.h"
@@ -37,28 +42,14 @@
 #include "code_0206e074.h"
 #include "code_020708c4.h"
 #include "code_02063ff8.h"
+#include "code_02064050.h"
 
-extern u32 OS_GetTickLo(void);
-extern u64 OS_GetTick(void);
-
-extern s32 MB_FakeGetWorkSize(void);
-extern void func_0207b6e4(struct Unk0207b6e4 *a, void *b);
-extern void MB_FakeSetCStateCallback(void *a);
-extern void func_0207b474(void *a, u32 b);
-extern void func_0204a0d0(void);
-extern void func_0204a0ec(void);
 extern void func_0204a230(void);
-extern u32 func_0204785c(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern void func_02047f30(void);
-extern u32 func_02047f14(void);
 extern void func_020480a4(void);
-extern void func_02047c00(void);
-extern u8 *func_02049b20(u32 a);
-extern void func_0204b9fc(void);
 
-#include "autoload_3/data_0208b788.h"
 #include "autoload_3/data_0208b838.h"
 #include "autoload_3/data_0208b920.h"
 #include "autoload_3/data_0208e7e0.h"
@@ -463,28 +454,8 @@ u32 func_020471a0(u32 a, u8 *b) {
     return 0;
 }
 
-typedef struct OSThreadQueue OSThreadQueue;
-extern void OS_SleepThread(OSThreadQueue *queue);
-extern s32 IsScanGameInfoMatch(struct Unk0207ce20 *a);
-extern u64 OS_GetTick(void);
-extern u32 OS_GetTickLo(void);
-extern void func_020480a4(void);
-extern void func_0204a7bc(void);
-extern void func_0204a8b0(void);
-extern s32 WM_SetIndCallback(s32 callback);
-extern s32 OS_IsThreadTerminated(struct OSThread *thread);
-extern void OS_WakeupThreadDirect(struct OSThread *thread);
-extern void OS_JoinThread(struct OSThread *thread);
-extern void OS_CreateThread(struct OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u32 stackSize, u32 prio);
-typedef struct Unk02048890 Unk02048890;
-typedef struct Unk02048890N Unk02048890N;
-extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
-extern void func_02048f3c(Unk02048890 *a, Unk02048890N *b);
 
-#include "autoload_3/data_0208b788.h"
-#include "autoload_3/data_0208b920.h"
 #include "autoload_3/data_0208c7c0.h"
-#include "autoload_3/data_0208b838.h"
 
 static inline BOOL func_020473bc_inline(u64 t) {
     BOOL r;
@@ -709,41 +680,36 @@ L_done:
     return r;
 }
 
-u32 func_02047a94(s32 a)
-{
-  u64 t;
-  data_0208b7dc = 1;
-  MI_CpuFill8(data_0208b848, 0, 16);
-  MI_CpuFill8(data_0208c0c0, 0, 0x300);
-  data_0208b7b8 = 0;
-  data_0208b798 = 0;
-  data_0208b7e8 = 0;
-  data_02085200 = 1;
-  data_0208b7e4 = 0;
-  data_0208b7a0 = 0;
-  if (func_0204abc0() == 0)
-  {
-    return 0;
-  }
-  if (a != 0)
-  {
-    func_0204a960((s32) func_02047bdc);
-  }
-  if (WM_SetIndCallback((s32) (func_02047c90)) != 0) {
-      func_02046ca4();
-      return 0;
-  }
-  t = OS_GetTick();
-  while (func_0204afcc() != 1)
-  {
-    if (func_020473bc_inline(t))
-    {
-      func_02046ca4();
-      return 0;
+u32 func_02047a94(s32 a) {
+    u64 t;
+    data_0208b7dc = 1;
+    MI_CpuFill8(data_0208b848, 0, 16);
+    MI_CpuFill8(data_0208c0c0, 0, 0x300);
+    data_0208b7b8 = 0;
+    data_0208b798 = 0;
+    data_0208b7e8 = 0;
+    data_02085200 = 1;
+    data_0208b7e4 = 0;
+    data_0208b7a0 = 0;
+    if (func_0204abc0() == 0) {
+        return 0;
     }
-  }
+    if (a != 0) {
+        func_0204a960((s32) func_02047bdc);
+    }
+    if (WM_SetIndCallback((s32) func_02047c90) != 0) {
+        func_02046ca4();
+        return 0;
+    }
+    t = OS_GetTick();
+    while (func_0204afcc() != 1) {
+        if (func_020473bc_inline(t)) {
+            func_02046ca4();
+            return 0;
+        }
+    }
 
-  return 1;
+    return 1;
 }
 
 u32 func_02047bdc(u8 *a) {
@@ -787,13 +753,13 @@ void func_02047cac(void) {
     }
 }
 
-void func_02047cf0(void)
-{
-  Unk0208c3c0 * const p = &data_0208c3c0;
-  p->mUnk_4c4 = 0;
-  p->mUnk_4c0 = p->mUnk_4c4;
-  OS_CreateThread(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + 0x400, 0x400, 15);
-  OS_WakeupThreadDirect(&p->mUnk_400);
+void func_02047cf0(void) {
+    Unk0208c3c0 *const p = &data_0208c3c0;
+    p->mUnk_4c4 = 0;
+    p->mUnk_4c0 = p->mUnk_4c4;
+    OS_CreateThread(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + sizeof(p->mUnk_000),
+                    sizeof(p->mUnk_000), 15);
+    OS_WakeupThreadDirect(&p->mUnk_400);
 }
 
 void func_02047d48(void *a) {
@@ -872,7 +838,6 @@ extern void func_02073ea4(s32 a, s32 b, u32 c);
 extern s32 func_02074450(s32 a, s32 b, void *c, u32 d);
 extern s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f);
 extern s32 func_02074498(s32 a, u32 b);
-extern s32 func_02074588(struct Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f);
 extern void func_02074764(u32 a);
 extern s32 func_0207472c(s32 a);
 
@@ -931,7 +896,7 @@ void func_020484b0(Unk020484b0 *a) {
         c->mUnk_28 = a->mUnk_14.mUnk_0b.mUnk_16 + 14;
         data_0208b7c4->mUnk_2c = a->mUnk_14.mUnk_0b.mUnk_18 + 14;
         if (data_0208b7c4->mUnk_20 == 0) {
-            func_02074450(1, 0, d, (u32) (func_020484b0));
+            func_02074450(1, 0, d, (u32) func_020484b0);
             return;
         }
         if (data_0208b7c4->mUnk_1c == 0) {
@@ -949,7 +914,7 @@ void func_020484b0(Unk020484b0 *a) {
         data_0208b7c4->mUnk_20 = f;
         func_020487c0(d, data_0208b7c4->mUnk_24);
         d->mUnk_040[b] = data_0208b7c4->mUnk_20;
-        func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, (u32) (func_020484b0));
+        func_020743f8(1, 0x20000, d->mUnk_040, data_0208b7c4->mUnk_24, d->mUnk_080, (u32) func_020484b0);
         return;
     case 4:
         if (a->mUnk_08 != 0) {
@@ -977,13 +942,13 @@ void func_020484b0(Unk020484b0 *a) {
         switch (i->mUnk_00) {
         case 1:
             if (i->mUnk_0c == 0) {
-                func_02074498(1, (u32) (func_020484b0));
+                func_02074498(1, (u32) func_020484b0);
                 return;
             }
             d->mUnk_b0c = i->mUnk_04;
             d->mUnk_040[b] = data_0208b7c4->mUnk_1c->mUnk_30;
             func_020743f8(1, d->mUnk_b0c, d->mUnk_040, data_0208b7c4->mUnk_1c->mUnk_38, d->mUnk_080,
-                          (u32) (func_020484b0));
+                          (u32) func_020484b0);
             return;
         case 3:
             g = c->mUnk_1c;
@@ -1073,7 +1038,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_356c = i->mUnk_28;
         DC_FlushRange(j, 0x3570);
         DC_WaitWriteBufferEmpty();
-        func_02073ea4(i->mUnk_28, i->mUnk_2c, (u32) (func_02048890));
+        func_02073ea4(i->mUnk_28, i->mUnk_2c, (u32) func_02048890);
         func_020496c0(f, g);
         l = j->mUnk_3540;
         j->mUnk_3540 = l->mUnk_000;
@@ -1120,7 +1085,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         g->mUnk_b0c = 0;
         DC_FlushRange(g, 0xb10);
         DC_WaitWriteBufferEmpty();
-        func_02073ddc((u32) (func_020484b0));
+        func_02073ddc((u32) func_020484b0);
         f->mUnk_0c = 1;
         return;
     }
@@ -1137,7 +1102,7 @@ void func_020480a4(void) {
         b = &a->mUnk_440_a;
         WM_ReadStatus(b->mUnk_340);
         func_02074764(b->mUnk_4c8);
-        func_02074498(1, (u32) (func_020484b0));
+        func_02074498(1, (u32) func_020484b0);
     } else {
         a->mUnk_0c = 2;
         if (data_0208b7c4->mUnk_10 != 0) {
@@ -1188,20 +1153,15 @@ void func_02047f30(void) {
     OS_RestoreInterrupts(b);
 }
 
-extern void func_020045ec(void);
 
-extern s32 func_0207472c(s32 a);
-extern struct Unk02072fc4N *func_020744c4(u32 a);
 extern void func_02047e94(void);
 extern u32 func_02073ce0(u8 *a, s32 b);
 extern u32 func_02073c48(u8 *a, s32 b);
 extern s32 func_020742d4(u16 a);
 extern void func_02073c80(u8 *a, s32 b, s32 c);
 extern void func_02073bf8(u8 *a, s32 b);
-extern s32 func_02074588(struct Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f);
 extern s32 func_02074680(s32 a, s32 b);
 
-#include "autoload_3/data_0208b788.h"
 
 void func_020492a0(void) {
     s32 c;
@@ -1523,7 +1483,7 @@ void func_02048c50(Unk02048c50 *a) {
             h->mUnk_3558 = h->mUnk_3558 | (1 << k);
             func_02073c80((u8 *) x, y, k);
         } else {
-            func_02073bf8((u8*) (x), y);
+            func_02073bf8((u8*) x, y);
         }
         break;
     case 25:
@@ -1532,35 +1492,32 @@ void func_02048c50(Unk02048c50 *a) {
     }
 }
 
-static inline BOOL func_02048890_inline1(FSFile *f) {
-    return (f->mStat & 1) ? TRUE : FALSE;
-}
 void func_02048890(Unk02048890M *p) {
-    s32 v1;
-    Unk02048890D *v2;
-    Unk02048890 *v3;
-    Unk02048890 *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    Unk02048890N *v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    Unk02048890N *v20;
-    Unk02048890N *v21;
-    Unk02048890D *v22;
-    Unk02048890E *v23;
+    s32 index;
+    Unk02048890D *argsA;
+    Unk02048890 *state;
+    Unk02048890 *stateB;
+    s32 entryOffset;
+    s32 bitsC;
+    s32 word;
+    s32 joined;
+    s32 mask;
+    u32 irqState;
+    Unk02048890N *entryFound;
+    s32 length;
+    s32 position;
+    s32 offset;
+    s32 oldBlock;
+    s32 newBlock;
+    s32 i;
+    s32 j;
+    s32 newPosition;
+    Unk02048890N *node;
+    Unk02048890N *target;
+    Unk02048890D *argsB;
+    Unk02048890E *slot;
 
-    v1 = func_0207472c(p->mUnk_0a);
+    index = func_0207472c(p->mUnk_0a);
     if (p->mUnk_00 != 12) {
         return;
     }
@@ -1569,146 +1526,141 @@ void func_02048890(Unk02048890M *p) {
     case 8:
         break;
     case 10:
-        v2 = &p->mUnk_14;
-        v3 = &data_0208b7c4->mUnk_440;
-        v5 = v1 * sizeof(Unk02048890E);
-        v23 = (Unk02048890E *) ((u32) v3 + v5);
-        v23->mUnk_00 = v2->mUnk_00;
-        v23->mUnk_04 = v2->mUnk_04;
-        v23->mUnk_08 = v2->mUnk_08.b[0];
-        *(Unk02048890Q *) &v23->mUnk_09 = *(Unk02048890Q *) &v2->mUnk_08.b[1];
-        v23->mUnk_0b = v2->mUnk_08.b[3];
-        switch (v2->mUnk_00.f.mUnk_0a) {
+        argsA = &p->mUnk_14;
+        state = &data_0208b7c4->mUnk_440;
+        entryOffset = index * sizeof(Unk02048890E);
+        slot = (Unk02048890E *) ((u32) state + entryOffset);
+        slot->mUnk_00 = argsA->mUnk_00;
+        slot->mUnk_04 = argsA->mUnk_04;
+        slot->mUnk_08 = argsA->mUnk_08.b[0];
+        *(Unk02048890B2 *) &slot->mUnk_09 = *(Unk02048890B2 *) &argsA->mUnk_08.b[1];
+        slot->mUnk_0b = argsA->mUnk_08.b[3];
+        switch (argsA->mUnk_00.f.mUnk_0a) {
         case 0:
-            v6 = v2->mUnk_00.f.mUnk_0c;
-            v7 = v2->mUnk_04;
-            v8 = (v2->mUnk_00.f.mUnk_0b << 8) | v2->mUnk_08.b[0];
-            v3 = &data_0208b7c4->mUnk_440;
-            if (v3->mUnk_3560 != 0 || v8 != data_0208b7c4->mUnk_28) {
-                v3->mUnk_3560 = 1;
-                v3->mUnk_3568 = v3->mUnk_3568 | (1 << v1);
-                v3->mUnk_355c = v3->mUnk_355c | (1 << v1);
+            bitsC = argsA->mUnk_00.f.mUnk_0c;
+            word = argsA->mUnk_04;
+            joined = (argsA->mUnk_00.f.mUnk_0b << 8) | argsA->mUnk_08.b[0];
+            state = &data_0208b7c4->mUnk_440;
+            if (state->mUnk_3560 != 0 || joined != data_0208b7c4->mUnk_28) {
+                state->mUnk_3560 = 1;
+                state->mUnk_3568 = state->mUnk_3568 | (1 << index);
+                state->mUnk_355c = state->mUnk_355c | (1 << index);
                 return;
             }
-            v20 = func_0204916c(v3, v7, v6);
-            if (v20 != 0) {
-                v3->mUnk_354c = v3->mUnk_354c | (1 << v1);
-                ((Unk02048890E *) ((u8 *) v3->mUnk_0000 + v5))->mUnk_04 = v20->mUnk_8c;
-                v20->mUnk_84 = v20->mUnk_84 + 1;
-                v9 = 1 << v1;
+            node = func_0204916c(state, word, bitsC);
+            if (node != 0) {
+                state->mUnk_354c = state->mUnk_354c | (1 << index);
+                ((Unk02048890E *) ((u8 *) state->mUnk_0000 + entryOffset))->mUnk_04 = node->mUnk_8c;
+                node->mUnk_84 = node->mUnk_84 + 1;
+                mask = 1 << index;
             } else {
-                v20 = func_020490f4(v3, v7, v6);
-                v20->mUnk_88 = v20->mUnk_88 | (1 << v1);
-                v9 = 1 << v1;
+                node = func_020490f4(state, word, bitsC);
+                node->mUnk_88 = node->mUnk_88 | (1 << index);
+                mask = 1 << index;
             }
-            v3->mUnk_355c = v3->mUnk_355c | v9;
+            state->mUnk_355c = state->mUnk_355c | mask;
             break;
         case 2:
-            v4 = &data_0208b7c4->mUnk_440;
-            v10 = OS_DisableInterrupts();
-            v4->mUnk_354c = v4->mUnk_354c | (1 << v1);
-            v11 = func_020490bc(v4, v2->mUnk_04);
-            if (v11 != 0) {
-                v11->mUnk_84 = v11->mUnk_84 - 1;
-                if (v11->mUnk_84 <= 0) {
-                    v11->mUnk_88 = 0;
-                    func_020744c4(v2->mUnk_04);
-                    func_02048f84(v4, v11);
+            stateB = &data_0208b7c4->mUnk_440;
+            irqState = OS_DisableInterrupts();
+            stateB->mUnk_354c = stateB->mUnk_354c | (1 << index);
+            entryFound = func_020490bc(stateB, argsA->mUnk_04);
+            if (entryFound != 0) {
+                entryFound->mUnk_84 = entryFound->mUnk_84 - 1;
+                if (entryFound->mUnk_84 <= 0) {
+                    entryFound->mUnk_88 = 0;
+                    func_020744c4(argsA->mUnk_04);
+                    func_02048f84(stateB, entryFound);
                     func_02047e94();
                 }
             }
-            OS_RestoreInterrupts(v10);
+            OS_RestoreInterrupts(irqState);
             break;
         }
         break;
     case 13:
-        v22 = &p->mUnk_14;
+        argsB = &p->mUnk_14;
         {
-        u32 w = v22->mUnk_00.w;
-        v3 = &data_0208b7c4->mUnk_440;
-        v22->mUnk_08.w = 0;
-        v21 = func_020490bc(v3, w);
+            u32 w = argsB->mUnk_00.w;
+            state = &data_0208b7c4->mUnk_440;
+            argsB->mUnk_08.w = 0;
+            target = func_020490bc(state, w);
         }
-        if (v21 == 0) {
+        if (target == 0) {
             return;
         }
-        v12 = v22->mUnk_0c;
-        v15 = v21->mUnk_98;
-        v16 = v22->mUnk_04;
-        if (v21->mUnk_9c != 2) {
-            if (!func_02048890_inline1(&v21->mUnk_38)) {
-                v21->mUnk_9c = 2;
+        length = argsB->mUnk_0c;
+        oldBlock = target->mUnk_98;
+        newBlock = argsB->mUnk_04;
+        if (target->mUnk_9c != 2) {
+            if (!((target->mUnk_38.mStat & 1) ? TRUE : FALSE)) {
+                target->mUnk_9c = 2;
             }
         }
-        v13 = v12 * v15;
-        v21->mUnk_98 = v16;
-        for (v17 = 0; v17 < 2; v17++) {
-            if (v17 == v21->mUnk_9c) {
+        position = length * oldBlock;
+        target->mUnk_98 = newBlock;
+        for (i = 0; i < 2; i++) {
+            if (i == target->mUnk_9c) {
                 continue;
             }
-            v14 = v13 - v21->mUnk_a4[v17];
-            if (v14 < 0) {
+            offset = position - target->mUnk_a4[i];
+            if (offset < 0) {
                 continue;
             }
-            if (v14 + v12 > 0x400) {
+            if (offset + length > 0x400) {
                 continue;
             }
-            v22->mUnk_04 = v15;
-            v22->mUnk_08.p = &v21->mUnk_c0[v17][v14];
+            argsB->mUnk_04 = oldBlock;
+            argsB->mUnk_08.p = &target->mUnk_c0[i][offset];
             break;
         }
-        if (v21->mUnk_9c != 2) {
+        if (target->mUnk_9c != 2) {
             return;
         }
-        v19 = v12 * v16;
-        v18 = 0;
+        newPosition = length * newBlock;
+        j = 0;
         do {
-            v14 = v19 - v21->mUnk_a4[v18];
-            if (v14 >= 0 && v14 + v12 <= 0x400) {
+            offset = newPosition - target->mUnk_a4[j];
+            if (offset >= 0 && offset + length <= 0x400) {
                 break;
             }
-            v18++;
-        } while (v18 < 2);
-        if (v18 < 2) {
+            j++;
+        } while (j < 2);
+        if (j < 2) {
             return;
         }
-        v18 = v21->mUnk_a0;
+        j = target->mUnk_a0;
         do {
-            v18++;
-            if (v18 >= 2) {
-                v18 = 0;
+            j++;
+            if (j >= 2) {
+                j = 0;
             }
-        } while (v18 == v17);
-        v21->mUnk_a0 = v18;
-        v21->mUnk_9c = v18;
-        v19 &= -512;
-        v21->mUnk_a4[v18] = v19;
-        FS_SeekFile(&v21->mUnk_38, v19, 0);
-        FS_ReadFileAsync(&v21->mUnk_38, v21->mUnk_c0[v18], 0x400);
+        } while (j == i);
+        target->mUnk_a0 = j;
+        target->mUnk_9c = j;
+        newPosition &= -512;
+        target->mUnk_a4[j] = newPosition;
+        FS_SeekFile(&target->mUnk_38, newPosition, 0);
+        FS_ReadFileAsync(&target->mUnk_38, target->mUnk_c0[j], 0x400);
         break;
     }
 }
 
 extern u8 data_02085220[];
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208b838.h"
 
-extern void DC_WaitWriteBufferEmpty(void);
-extern void func_020045ec(void);
 extern void func_020492a0(void);
 extern s32 func_0207439c(u16 a, void *b, s32 c, u32 d);
 extern void func_02078794(void);
 
-BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d)
-{
-  Unk020494f8 s;
-  Unk0208b7c4 *g = data_0208b7c4;
-  s.mUnk_00.f.mUnk_0a = a;
-  s.mUnk_04 = c;
-  s.mUnk_00.f.mUnk_0c = d;
-  s.mUnk_00.f.mUnk_0b = (u8) (g->mUnk_28 >> 8);
-  s.mUnk_08 = g->mUnk_28;
-  return func_0207439c(b, &s, 9, (u32) (func_02049578));
+BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
+    Unk020494f8 s;
+    Unk0208b7c4 *g = data_0208b7c4;
+    s.mUnk_00.f.mUnk_0a = a;
+    s.mUnk_04 = c;
+    s.mUnk_00.f.mUnk_0c = d;
+    s.mUnk_00.f.mUnk_0b = (u8) (g->mUnk_28 >> 8);
+    s.mUnk_08 = g->mUnk_28;
+    return func_0207439c(b, &s, 9, (u32) func_02049578);
 }
 
 void func_02049578(Unk02049578 *a) {
@@ -1896,76 +1848,60 @@ s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d) {
     return 0;
 }
 
-u8 *func_02049b20(u32 a)
-{
-  if (!(data_0208b838.mUnk_02 & 1 << a))
-  {
-    return 0;
-  }
-  return data_0208b920[a - 1].mUnk_16;
+u8 *func_02049b20(u32 a) {
+    if (!(data_0208b838.mUnk_02 & 1 << a)) {
+        return 0;
+    }
+    return data_0208b920[a - 1].mUnk_16;
 }
 
-u16 func_02049b5c(u8 *a)
-{
-  u16 i;
-  u16 m = data_0208b838.mUnk_02;
-  s32 f4;
-  s32 f3;
-  s32 f2;
-  s32 f1;
-  s32 f0;
-  for (i = 1; i < 4; i++)
-  {
-    if (m & 1 << i)
-    {
-      f4 = 0;
-      f3 = 0;
-      f2 = 0;
-      f1 = 0;
-      f0 = 0;
-      if (a[0] == data_0208b920[i - 1].mUnk_16[0])
-      {
-        if (a[1] == data_0208b920[i - 1].mUnk_16[1])
-        {
-          f0 = 1;
+u16 func_02049b5c(u8 *a) {
+    u16 i;
+    u16 mask = data_0208b838.mUnk_02;
+    s32 sameAll;
+    s32 sameFirstFive;
+    s32 sameFirstFour;
+    s32 sameFirstThree;
+    s32 sameFirstTwo;
+    for (i = 1; i < 4; i++) {
+        if (mask & 1 << i) {
+            sameAll = 0;
+            sameFirstFive = 0;
+            sameFirstFour = 0;
+            sameFirstThree = 0;
+            sameFirstTwo = 0;
+            if (a[0] == data_0208b920[i - 1].mUnk_16[0]) {
+                if (a[1] == data_0208b920[i - 1].mUnk_16[1]) {
+                    sameFirstTwo = 1;
+                }
+            }
+            if (sameFirstTwo) {
+                if (a[2] == data_0208b920[i - 1].mUnk_16[2]) {
+                    sameFirstThree = 1;
+                }
+            }
+            if (sameFirstThree) {
+                if (a[3] == data_0208b920[i - 1].mUnk_16[3]) {
+                    sameFirstFour = 1;
+                }
+            }
+            if (sameFirstFour) {
+                if (a[4] == data_0208b920[i - 1].mUnk_16[4]) {
+                    sameFirstFive = 1;
+                }
+            }
+            if (sameFirstFive) {
+                if (a[5] == data_0208b920[i - 1].mUnk_16[5]) {
+                    sameAll = 1;
+                }
+            }
+            if (sameAll) {
+                return data_0208b920[i - 1].mUnk_1c;
+            }
         }
-      }
-      if (f0)
-      {
-        if (a[2] == data_0208b920[i - 1].mUnk_16[2])
-        {
-          f1 = 1;
-        }
-      }
-      if (f1)
-      {
-        if (a[3] == data_0208b920[i - 1].mUnk_16[3])
-        {
-          f2 = 1;
-        }
-      }
-      if (f2)
-      {
-        if (a[4] == data_0208b920[i - 1].mUnk_16[4])
-        {
-          f3 = 1;
-        }
-      }
-      if (f3)
-      {
-        if (a[5] == data_0208b920[i - 1].mUnk_16[5])
-        {
-          f4 = 1;
-        }
-      }
-      if (f4)
-      {
-        return data_0208b920[i - 1].mUnk_1c;
-      }
     }
-  }
 
-  return 0;
+    return 0;
 }
 
 u8 *func_02049c84(u32 a) {
@@ -2160,14 +2096,11 @@ void func_0204a0ec(void) {
     }
 }
 
-extern void func_020045ec(void);
 extern BOOL func_0204b504(void);
 extern BOOL func_0204b5dc(void);
 extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
-extern void DC_WaitWriteBufferEmpty(void);
-extern s32 WM_SetIndCallback(s32 callback);
 extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
 extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
@@ -2175,12 +2108,7 @@ extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
 extern s32 MB_StartParent(u16 a);
 extern u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
-extern s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 
-#include "autoload_3/data_0208b788.h"
-#include "autoload_3/data_0208c7c0.h"
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208b838.h"
 #include "autoload_3/data_0208b8e0.h"
 
 void func_0204ad88(Unk0204a1ccE *a) {
@@ -2213,8 +2141,8 @@ void func_0204ad88(Unk0204a1ccE *a) {
     func_0204c09c(9);
 }
 
-s32 func_0204ad60(s32 a, s32 b) {
-    return WM_MeasureChannel((void (*)(void *))(a), 3, 17, b, 30);
+s32 func_0204ad60(void (*a)(void *), s32 b) {
+    return WM_MeasureChannel(a, 3, 17, b, 30);
 }
 
 u16 func_0204ad28(void) {
@@ -2300,7 +2228,7 @@ void func_0204aae4(Unk0204a1ccE *a) {
         func_0204c09c(10);
         return;
     }
-    r = WM_SetIndCallback((s32) (func_0204ab94));
+    r = WM_SetIndCallback((s32) func_0204ab94);
     if (r != 0) {
         func_0204c078(r);
         func_0204c09c(10);
@@ -2356,7 +2284,7 @@ s32 func_0204a940(s32 a) {
 }
 
 BOOL func_0204a8d8(u8 *a) {
-    s32 r = WM_StepDataSharing(&data_0208c8a0, (void *) a, data_0208bc40);
+    s32 r = WM_StepDataSharing(&data_0208c8a0, a, data_0208bc40);
 
     if (r == 7) {
         return 1;
@@ -2434,10 +2362,6 @@ u16 func_0204a76c(void) {
     return data_0208b788;
 }
 
-typedef struct {
-    u16 mUnk_00[7];
-} Unk0204a640;
-
 void func_0204a640(s32 a, s32 b) {
     Unk0204a1ccB x;
     Unk0204a1ccC o;
@@ -2467,7 +2391,7 @@ void func_0204a640(s32 a, s32 b) {
         func_020045ec();
     }
     MB_SetParentCommParam(0x100, 3);
-    MB_CommSetParentStateCallback((void (*)(s32, s32, s32))((void (*)(s32 a, s32 b, s32 c)) func_02049db4));
+    MB_CommSetParentStateCallback((void (*)(s32, s32, s32)) func_02049db4);
     func_02049da4(1);
 }
 
@@ -2625,17 +2549,7 @@ extern u16 WM_GetAllowedChannel(void);
 extern u16 WM_GetDispersionScanPeriod(void);
 extern void OS_GetMacAddress(void *a);
 
-extern void func_0204a7bc(void);
-extern void func_0204a8b0(void);
-extern s32 func_0207077c(void (*a)(void *), struct Unk0207077c *b);
-extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
 
-#include "autoload_3/data_0208b788.h"
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208c7c0.h"
-#include "autoload_3/data_0208b838.h"
-#include "autoload_3/data_0208b880.h"
-#include "autoload_3/data_0208b8e0.h"
 
 BOOL func_0204bab4(void) {
     s32 r;
@@ -2819,8 +2733,7 @@ BOOL func_0204b5dc(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_SetWEPKey((WirelessMessageCallback) func_0204b594, (u32) data_0208b7f0(data_0208b860, data_0208b980),
-                     data_0208b860);
+    r = WM_SetWEPKey(func_0204b594, (u32) data_0208b7f0(data_0208b860, data_0208b980), data_0208b860);
     if (r == 2) {
         return 1;
     }
@@ -2829,9 +2742,9 @@ BOOL func_0204b5dc(void) {
     return 0;
 }
 
-void func_0204b594(Unk0204ae54 *m) {
-    if (m->mUnk_02 != 0) {
-        func_0204c078(m->mUnk_02);
+void func_0204b594(WirelessMessage *m) {
+    if (m->mResultCode != 0) {
+        func_0204c078(m->mResultCode);
         func_0204c09c(9);
         return;
     }
@@ -3027,7 +2940,7 @@ BOOL func_0204b0e4(void) {
     s32 r;
 
     func_0204c09c(3);
-    r = WM_Disconnect((void (*)(void *))((void (*)(void *)) func_0204b0b4), 0);
+    r = WM_Disconnect((void (*)(void *)) func_0204b0b4, 0);
     if (r == 2) {
         return 1;
     }
@@ -3136,22 +3049,13 @@ u16 func_0204ae54(u16 a) {
             }
         } while (((1 << (a - 1)) & c) == 0);
     }
-    return func_0204ad60((s32) func_0204ad88, a);
+    return func_0204ad60((void (*)(void *)) func_0204ad88, a);
 }
 
 extern u32 CARD_GetBackupTotalSize(void);
 extern void CARD_LockBackup(u16 lockId);
-extern void func_0206df7c(u16 a);
-extern "C" void OS_ReleaseLockID(u16 lockID);
-extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
-extern void func_0204a8b0(void);
 
-#include "autoload_3/data_0208c7c0.h"
-#include "autoload_3/data_0208b920.h"
-#include "autoload_3/data_0208b788.h"
-#include "autoload_3/data_0208b838.h"
 #include "autoload_3/data_0208fae0.h"
-#include "autoload_3/data_0208b8e0.h"
 
 u32 func_0204c114(u8 *a, u32 b, u32 c) {
     u8 d[10];
@@ -3329,8 +3233,7 @@ u32 func_0204bf44(void) {
     s32 a;
 
     func_0204c09c(3);
-    a = WM_SetWEPKey((WirelessMessageCallback) func_0204befc, data_0208b804(data_0208b860, &data_0208b8e0),
-                     data_0208b860);
+    a = WM_SetWEPKey(func_0204befc, data_0208b804(data_0208b860, &data_0208b8e0), data_0208b860);
     if (a == 2) {
         return 1;
     }
@@ -3339,9 +3242,9 @@ u32 func_0204bf44(void) {
     return 0;
 }
 
-void func_0204befc(Unk0204baf0 *a) {
-    if (a->mUnk_02 != 0) {
-        func_0204c078(a->mUnk_02);
+void func_0204befc(WirelessMessage *a) {
+    if (a->mResultCode != 0) {
+        func_0204c078(a->mResultCode);
         func_0204c09c(9);
         return;
     }
@@ -3382,7 +3285,7 @@ void func_0204bd2c(Unk0204baf0 *a) {
     switch (a->mUnk_08) {
     case 7:
         if (data_0208b7e0 != 0 && data_0208b7e0(a) == 0) {
-            c = WM_Disconnect((void (*)(void *))(0), a->mUnk_10);
+            c = WM_Disconnect(NULL, a->mUnk_10);
             if (c != 2) {
                 func_0204c078(c);
                 func_0204c09c(9);

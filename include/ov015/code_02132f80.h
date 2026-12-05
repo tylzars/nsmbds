@@ -9,4 +9,3 @@ struct Unk02132f80A {
     /* 08 */ u8 pad_08[4];
     /* 0c */ Unk02132f80A *mUnk_0c;
 };
-

@@ -2,7 +2,8 @@
     .incbin "extract/usa/arm9/arm9.bin", 0x0, 0x74
     .thumb
 
-// BIOS Huffman decompression with the input read through callbacks (r0 source, r1 destination, r2 passed through, r3 the callback table).
+// BIOS Huffman decompression with the input read through callbacks (r0 source, r1 destination, r2 passed through, r3
+//   the callback table).
     .global HuffUnCompReadByCallback
     .type HuffUnCompReadByCallback, @function
 HuffUnCompReadByCallback:
@@ -56,7 +57,8 @@ Mod:
     .size Mod, . - Mod
     .incbin "extract/usa/arm9/arm9.bin", 0x23c, 0x6e
 
-// BIOS copy or fill in 32-byte blocks: r0 source, r1 destination, r2 word count and mode (bit 24: fill with the word at r0).
+// BIOS copy or fill in 32-byte blocks: r0 source, r1 destination, r2 word count and mode (bit 24: fill with the word
+//   at r0).
     .global CpuFastSet
     .type CpuFastSet, @function
 CpuFastSet:
@@ -106,7 +108,8 @@ CpuSet:
     .size CpuSet, . - CpuSet
     .incbin "extract/usa/arm9/arm9.bin", 0x43a, 0x72
 
-// BIOS run-length decompression with the input read through callbacks (r0 source, r1 destination, r2 callback argument, r3 the callback table), written 16 bits at a time.
+// BIOS run-length decompression with the input read through callbacks (r0 source, r1 destination, r2 callback
+//   argument, r3 the callback table), written 16 bits at a time.
     .global RLUnCompReadByCallbackWrite16bit
     .type RLUnCompReadByCallbackWrite16bit, @function
 RLUnCompReadByCallbackWrite16bit:
@@ -146,7 +149,8 @@ Sqrt:
     .size Sqrt, . - Sqrt
     .incbin "extract/usa/arm9/arm9.bin", 0x5ea, 0x62
 
-// BIOS bit unpacking: r0 source, r1 destination, r2 the unpack parameters (source length, source and destination bit widths, offset).
+// BIOS bit unpacking: r0 source, r1 destination, r2 the unpack parameters (source length, source and destination bit
+//   widths, offset).
     .global BitUnPack
     .type BitUnPack, @function
 BitUnPack:
@@ -156,7 +160,8 @@ BitUnPack:
     .size BitUnPack, . - BitUnPack
     .incbin "extract/usa/arm9/arm9.bin", 0x650, 0x7e
 
-// BIOS LZ77 decompression with the input read through callbacks (r0 source, r1 destination, r2 callback argument, r3 the callback table), written 16 bits at a time.
+// BIOS LZ77 decompression with the input read through callbacks (r0 source, r1 destination, r2 callback argument, r3
+//   the callback table), written 16 bits at a time.
     .global LZ77UnCompReadByCallbackWrite16bit
     .type LZ77UnCompReadByCallbackWrite16bit, @function
 LZ77UnCompReadByCallbackWrite16bit:

@@ -1038,73 +1038,73 @@ void UnkStruct_020148b4::func_0201518c(Unk02016c7c *a) {
 }
 
 void UnkStruct_020148b4::func_02014fe8(Unk02014dbcB *a) {
-    Unk02015258 *s;
-    u32 c;
-    u32 v15;
-    u32 v5;
-    u32 v1 = mUnk_15e8;
-    u32 w;
-    u32 v;
-    u8 *v4;
-    u32 v3;
-    u32 v10;
-    u32 v14;
-    u32 v16;
-    u32 v11;
+    Unk02015258 *info;
+    u32 bits;
+    u32 colInside;
+    u32 yCount;
+    u32 index = mUnk_15e8;
+    u32 xCount;
+    u32 value;
+    u8 *bytes;
+    u32 xLimit;
+    u32 shift;
+    u32 colPos;
+    u32 belowLimit;
+    u32 rowPos;
     u32 x;
-    u32 v2;
-    u32 v6;
-    u32 v7;
-    u32 v17;
-    u8 *r;
-    u32 v8;
-    u32 v9;
+    u32 xOffset;
+    u32 height;
+    u32 width;
+    u32 pixelIndex;
+    u8 *bytePtr;
+    u32 base;
+    u32 flag;
     u32 y;
-    u32 t;
-    u8 *q;
-    u32 v12;
-    Unk02015258A *h;
-    s = mUnk_15d8;
-    h = s->mUnk_144->mUnk_00->mUnk_08;
-    v10 = 6;
-    w = h->mUnk_00;
-    v7 = s->mUnk_18 << 3;
-    v3 = (s8) a->mUnk_00->mUnk_02;
-    v5 = h->mUnk_01;
-    v2 = (s8) a->mUnk_00->mUnk_00;
-    v4 = a->mUnk_04;
-    v6 = s->mUnk_1c << 3;
-    v8 = s->mUnk_14c[v1];
-    v9 = s->mUnk_153;
-    for (y = 0; y < v5; y++) {
-        v11 = mUnk_15e0 + y;
-        v12 = v11 < v6;
-        for (x = 0; x < w; x++) {
-            c = *v4;
-            c >>= v10;
-            v14 = (mUnk_15dc + x) + v2;
-            v15 = v14 < v7;
-            c &= 3;
-            v16 = x < v3;
-            if (c && v16 && v15 && v12) {
-                q = mUnk_15d8->mUnk_08;
-                v17 = v14 + v11 * v7;
-                r = &q[v17 >> 1];
-                t = *r;
-                c = v9 != 0 ? mUnk_15e6 : c;
-                v = v8 + c - 1;
-                if (v17 & 1) {
-                    t &= 0xf;
-                    t |= v << 4;
+    u32 byteVal;
+    u8 *pixels;
+    u32 rowInside;
+    Unk02015258A *entry;
+    info = mUnk_15d8;
+    entry = info->mUnk_144->mUnk_00->mUnk_08;
+    shift = 6;
+    xCount = entry->mUnk_00;
+    width = info->mUnk_18 << 3;
+    xLimit = (s8) a->mUnk_00->mUnk_02;
+    yCount = entry->mUnk_01;
+    xOffset = (s8) a->mUnk_00->mUnk_00;
+    bytes = a->mUnk_04;
+    height = info->mUnk_1c << 3;
+    base = info->mUnk_14c[index];
+    flag = info->mUnk_153;
+    for (y = 0; y < yCount; y++) {
+        rowPos = mUnk_15e0 + y;
+        rowInside = rowPos < height;
+        for (x = 0; x < xCount; x++) {
+            bits = *bytes;
+            bits >>= shift;
+            colPos = (mUnk_15dc + x) + xOffset;
+            colInside = colPos < width;
+            bits &= 3;
+            belowLimit = x < xLimit;
+            if (bits && belowLimit && colInside && rowInside) {
+                pixels = mUnk_15d8->mUnk_08;
+                pixelIndex = colPos + rowPos * width;
+                bytePtr = &pixels[pixelIndex >> 1];
+                byteVal = *bytePtr;
+                bits = flag != 0 ? mUnk_15e6 : bits;
+                value = base + bits - 1;
+                if (pixelIndex & 1) {
+                    byteVal &= 0xf;
+                    byteVal |= value << 4;
                 } else {
-                    t &= 0xf0;
-                    t |= v;
+                    byteVal &= 0xf0;
+                    byteVal |= value;
                 }
-                *r = t;
+                *bytePtr = byteVal;
             }
-            v10 = (v10 - 2) & 7;
-            if (v10 == 6) {
-                v4++;
+            shift = (shift - 2) & 7;
+            if (shift == 6) {
+                bytes++;
             }
         }
     }

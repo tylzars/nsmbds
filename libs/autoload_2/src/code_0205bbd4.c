@@ -7,7 +7,6 @@
 extern NNSG3dFuncAnm data_020853e0;
 extern NNSG3dFuncAnm data_020853ec;
 
-
 void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
     u32 i;
 
@@ -76,8 +75,7 @@ void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMa
     u16 x;
     u16 y;
 
-    p = NNS_G3dGetResDataByName((Unk0205a390 *) ((u8 *) pTex + pTex->mPlttInfo.mOfsDict),
-                                                 (Unk0205a390K *) pPlttName);
+    p = NNS_G3dGetResDataByName((Unk0205a390 *) ((u8 *) pTex + pTex->mPlttInfo.mOfsDict), (Unk0205a390K *) pPlttName);
     x = pTex->mPlttInfo.mVramKey;
     y = p->mUnk_00;
     if (!(p->mUnk_02 & 1)) {

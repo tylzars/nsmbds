@@ -4,20 +4,21 @@
 
     .arm
 
-// Disables interrupts, waits for a handshake on the register at OSi_DoBoot_reg, clears two blocks, then loads r0 to sl from memory and jumps to the address held 36 bytes past OSi_DoBoot_target_base.
+// Disables interrupts, waits on the register at OSi_DoBoot_reg, clears two blocks, then loads r0 to sl from
+// memory and jumps to an address read through OSi_DoBoot_target_base.
     .global OSi_DoBoot
     .type OSi_DoBoot, @function
 OSi_DoBoot:
-    // write the register base address to offset 0x208 (bit 0 is 0: interrupts off)
+    // write the register base address to IME: bit 0 is 0, interrupts off
     mov ip, #67108864
     str ip, [ip, #520]
-    // r1 = data_027e0000 + 0x3ffc: clear it
+    // r1 = the last word of the data_027e0000 block: clear it
     ldr r1, OSi_DoBoot_base
     add r1, r1, #16320
     add r1, r1, #60
     mov r0, #0
     str r0, [r1]
-    // r1 = the handshake register
+    // r1 = the register waited on
     ldr r1, OSi_DoBoot_reg
 OSi_DoBoot_wait_for_1:
     // wait until the low 4 bits read are 1

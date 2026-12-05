@@ -9,7 +9,6 @@ extern s32 (*data_0208533c)(void);
 extern u32 (*data_02085340)(u32, u32, u32);
 extern s32 (*data_02085344)(void);
 
-
 extern Unk02056c7cA data_02085364[5];
 u32 (*data_02085338)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
 s32 (*data_0208533c)(void) = func_02056c7c;

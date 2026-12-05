@@ -16,7 +16,7 @@
 class UnkStruct_0209a8c0;
 
 union Unk020995dcA {
-    u16 raw;
+    u16 mRaw;
     struct {
         u16 mUnk_00 : 2;
         u16 mUnk_02 : 4;

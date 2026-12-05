@@ -32,9 +32,10 @@ static inline void func_02050aa4_inline3(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = z;
 }
 
-static inline void func_02050aa4_inline(Unk02050aa4A a, Unk02050aa4A b, Unk02050aa4A c, Unk02050aa4A d, Unk02050aa4A e, Unk02050aa4A f,
-                                        Unk02050aa4A g, u32 h) {
-    reg_G3_TEXIMAGE_PARAM = (h >> 3) | (a << 26) | (b << 30) | (c << 20) | (d << 23) | (e << 16) | (f << 18) | (g << 29);
+static inline void func_02050aa4_inline(Unk02050aa4A a, Unk02050aa4A b, Unk02050aa4A c, Unk02050aa4A d, Unk02050aa4A e,
+                                        Unk02050aa4A f, Unk02050aa4A g, u32 h) {
+    reg_G3_TEXIMAGE_PARAM =
+        (h >> 3) | (a << 26) | (b << 30) | (c << 20) | (d << 23) | (e << 16) | (f << 18) | (g << 29);
 }
 
 static inline void func_02050aa4_inline2(u32 a, Unk02050aa4A b) {

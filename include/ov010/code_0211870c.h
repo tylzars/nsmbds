@@ -11,7 +11,6 @@
 #include "ov010/code_020ffe90.h"
 #include "ov010/code_021007b4.h"
 #include "ov000/code_020986e0.h"
-#include "ov000/code_020a0500.h"
 #include "ov000/code_020ac7bc.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020c0140.h"
@@ -25,4 +24,3 @@
 #include "registers.h"
 
 extern Unk02020608Fn1 data_ov010_02128160;
-

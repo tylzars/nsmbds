@@ -8,11 +8,6 @@
 extern "C" {
 #endif
 
-
-typedef struct Unk020942ac {
-    /* 00 */ OSThread *mUnk_00;
-} Unk020942ac;
-
 void OS_WakeupThread(OSThreadQueue *queue);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
 void OSi_RescheduleThread(void);

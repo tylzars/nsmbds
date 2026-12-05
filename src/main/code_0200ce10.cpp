@@ -59,16 +59,16 @@ void func_0200dc48(void) {
         n[2].mUnk_06 = m.mUnk_08 >> 4;
         n[3].mUnk_06 = m.mUnk_0c >> 4;
         j += 4;
-        s32 t = FX_Div(0x1000, m.mUnk_00);
-        if (t < 0) {
-            t = -t;
+        s32 recip = FX_Div(0x1000, m.mUnk_00);
+        if (recip < 0) {
+            recip = -recip;
         }
-        data_02087720[i].mUnk_04 = t;
-        t = FX_Div(0x1000, m.mUnk_0c);
-        if (t < 0) {
-            t = -t;
+        data_02087720[i].mUnk_04 = recip;
+        recip = FX_Div(0x1000, m.mUnk_0c);
+        if (recip < 0) {
+            recip = -recip;
         }
-        data_02087720[i].mUnk_08 = t;
+        data_02087720[i].mUnk_08 = recip;
         f++;
     }
 }
@@ -283,7 +283,7 @@ BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
         }
         if ((u8) a->mUnk_06 != 1) {
             v1 = a->mUnk_1e + (a->mUnk_0e << 2);
-            v3 = a->x;
+            v3 = a->mX;
             if (v3 & 0x100) {
                 v3 = v3 | 0xfe00;
             }
@@ -301,12 +301,12 @@ BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j) {
                 if (y >= -data_02026314[v1].mUnk_01 && y < 192) {
                     o.mUnk_00 = a->mUnk_00 & 0xc000fc00;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.x = x;
-                    o.y = y;
+                    o.mX = x;
+                    o.mY = y;
                     o.mUnk_00 |= (a->mUnk_00 & 0x30000000) ^ g;
-                    o.l = e + a->l;
-                    o.p = l;
-                    o.m = n;
+                    o.mL = e + a->mL;
+                    o.mP = l;
+                    o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
                         *(Unk0200bed4A *) &data_02087be0[data_020876e8] = o;
@@ -363,10 +363,10 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
         p[2].mUnk_06 = m[2] >> 4;
         p[3].mUnk_06 = m[3] >> 4;
         data_02087704 += 4;
-        s32 t = FX_Div(0x1000, g[0]);
-        s.mUnk_04 = t < 0 ? -t : t;
-        t = FX_Div(0x1000, g[3]);
-        s.mUnk_08 = t < 0 ? -t : t;
+        s32 recip = FX_Div(0x1000, g[0]);
+        s.mUnk_04 = recip < 0 ? -recip : recip;
+        recip = FX_Div(0x1000, g[3]);
+        s.mUnk_08 = recip < 0 ? -recip : recip;
     } else {
         s = data_02087720[h];
         v11 = h;
@@ -380,7 +380,7 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
             v9 = a->mUnk_1e + (a->mUnk_0e << 2);
             w = data_02026314[v9].mUnk_00;
             v4 = data_02026314[v9].mUnk_01;
-            v7 = a->x;
+            v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = v7 | 0xfe00;
             }
@@ -402,12 +402,12 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
                 if (y >= -v4 && y < 192) {
                     o.mUnk_00 = (a->mUnk_00 & 0xc000fc00) | 0x100;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.x = x;
-                    o.y = y;
-                    o.a = v11;
-                    o.l = e + a->l;
-                    o.p = k;
-                    o.m = n;
+                    o.mX = x;
+                    o.mY = y;
+                    o.mA = v11;
+                    o.mL = e + a->mL;
+                    o.mP = k;
+                    o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_02087760[f].mUnk_02;
                         *(Unk0200bed4A *) &data_02087be0[data_020876e8] = o;

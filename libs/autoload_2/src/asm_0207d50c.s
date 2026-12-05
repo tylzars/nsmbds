@@ -78,7 +78,7 @@ func_0207d594:
     bxeq lr
     // compare the converted values
     cmp r0, r1
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // different gives 1, equal gives 0
     movne r0, #1
     moveq r0, #0
     bx lr
@@ -106,7 +106,7 @@ func_0207d5d0:
     // compare the converted values
     cmp r0, r1
     moveq r0, #1
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // equal gives 1, different gives 0
     movne r0, #0
     bx lr
     .size func_0207d5d0, . - func_0207d5d0
@@ -476,7 +476,7 @@ func_0207d91c_compare:
     // compare the high words, then the low words
     cmp r1, r3
     cmpeq r0, r2
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // different gives 1, equal gives 0
     movne r0, #1
     moveq r0, #0
     bx lr
@@ -489,7 +489,7 @@ func_0207d91c_sign_set:
     // reversed: compare the high words, then the low words
     cmp r3, r1
     cmpeq r2, r0
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // different gives 1, equal gives 0
     movne r0, #1
     moveq r0, #0
     bx lr
@@ -535,7 +535,7 @@ func_0207d9a4_compare:
     cmp r1, r3
     cmpeq r0, r2
     moveq r0, #1
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // equal gives 1, different gives 0
     movne r0, #0
     bx lr
 func_0207d9a4_sign_set:
@@ -548,7 +548,7 @@ func_0207d9a4_sign_set:
     cmp r3, r1
     cmpeq r2, r0
     moveq r0, #1
-    // exponent all ones: mantissa bits in the high word make it a NaN (the unordered result)
+    // equal gives 1, different gives 0
     movne r0, #0
     bx lr
 func_0207d9a4_check_a_nan:

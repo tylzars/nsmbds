@@ -4,12 +4,9 @@
 
 extern "C" char data_0203abb8[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" char data_0203abd4[28] = "/ipl/d_2d_new_mario_ncg.bin";
-extern "C" u16 data_0203abf0[16] = {0x4e,   0x65,   0x77,   0x30b9, 0x30fc, 0x30d1, 0x30fc, 0x30de,
-                                    0x30ea, 0x30aa, 0x30d6, 0x30e9, 0x30b6, 0x30fc, 0x30ba, 0};
-extern "C" u16 data_0203ac10[22] = {0x4e, 0x65, 0x77, 0x20, 0x53, 0x75, 0x70, 0x65, 0x72, 0x20, 0x4d,
-                                    0x61, 0x72, 0x69, 0x6f, 0x20, 0x42, 0x72, 0x6f, 0x73, 0x2e, 0};
-extern "C" u16 data_0203ac3c[22] = {0x4e, 0x65, 0x77, 0x20, 0x53, 0x55, 0x50, 0x45, 0x52, 0x20, 0x4d,
-                                    0x41, 0x52, 0x49, 0x4f, 0x20, 0x42, 0x52, 0x4f, 0x53, 0x2e, 0};
+extern "C" u16 data_0203abf0[16] = L"New\x30b9\x30fc\x30d1\x30fc\x30de\x30ea\x30aa\x30d6\x30e9\x30b6\x30fc\x30ba";
+extern "C" u16 data_0203ac10[22] = L"New Super Mario Bros.";
+extern "C" u16 data_0203ac3c[22] = L"New SUPER MARIO BROS.";
 extern "C" Unk02010aa8 data_0203ac68 = {
     0, data_0203ac3c, data_0203ad6c, data_0203abd4, data_0203abb8, 0x800055, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -22,20 +19,14 @@ extern "C" Unk02010aa8 data_0203ace0 = {
     0, data_0203ac10, data_0203ade8, data_0203abd4, data_0203abb8, 0x400150, 2, 0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                                                        0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
-extern "C" u16 data_0203ad1c[40] = {0x3064, 0x304e, 0x3064, 0x304e, 0x3068, 0x3000, 0x3042, 0x3089, 0x308f, 0x308c,
-                                    0x308b, 0x3000, 0x30b9, 0x30bf, 0x30fc, 0x30b3, 0x30a4, 0x30f3, 0xa,    0x3042,
-                                    0x3064, 0x3081, 0x3066, 0x3000, 0x3046, 0x3070, 0x3063, 0x3066, 0x3000, 0x3057,
-                                    0x3087, 0x3046, 0x308a, 0x3092, 0x3081, 0x3056, 0x305b, 0xff01, 0xff01, 0};
-extern "C" u16 data_0203ad6c[62] = {0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7,
-                                    0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7,
-                                    0xd7, 0xd7, 0xd7, 0xd7, 0xa,  0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7,
-                                    0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7,
-                                    0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0xd7, 0};
-extern "C" u16 data_0203ade8[66] = {0x47, 0x72, 0x61, 0x62, 0x20, 0x61, 0x6e, 0x64, 0x20, 0x73, 0x74, 0x65, 0x61, 0x6c,
-                                    0x20, 0x61, 0x73, 0x20, 0x6d, 0x61, 0x6e, 0x79, 0x20, 0x42, 0x69, 0x67, 0x20, 0x53,
-                                    0x74, 0x61, 0x72, 0x73, 0x20, 0x61, 0x73, 0x20, 0x79, 0x6f, 0x75, 0xa,  0x63, 0x61,
-                                    0x6e, 0x20, 0x66, 0x72, 0x6f, 0x6d, 0x20, 0x79, 0x6f, 0x75, 0x72, 0x20, 0x62, 0x72,
-                                    0x6f, 0x20, 0x74, 0x6f, 0x20, 0x77, 0x69, 0x6e, 0x21, 0};
+extern "C" u16 data_0203ad1c[40] = L"\x3064\x304e\x3064\x304e\x3068\x3000\x3042\x3089\x308f\x308c\x308b\x3000\x30b9"
+                                   L"\x30bf\x30fc\x30b3\x30a4\x30f3\n\x3042\x3064\x3081\x3066\x3000\x3046\x3070\x3063"
+                                   L"\x3066\x3000\x3057\x3087\x3046\x308a\x3092\x3081\x3056\x305b\xff01\xff01";
+extern "C" u16 data_0203ad6c[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                   L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\n\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                   L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7"
+                                   L"\xd7";
+extern "C" u16 data_0203ade8[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
 extern "C" Unk0200bed4A data_0203abb0 = {0x40000000, 0xffff0000};
 
 u8 data_02088838;
@@ -304,52 +295,52 @@ BOOL func_020106d4(Unk020106d4 *a) {
 }
 
 void func_02010444(u32 a) {
-  Unk02044444 u;
-  OwnerInfo o;
-  func_0204776c(0x1ff621);
-  func_020116fc();
-  data_0208883c = 0;
-  data_02088840 = 0;
-  data_0208882c = 4;
-  data_02088844 = 0;
-  data_02088848 = 0;
-  data_020887fc = 0;
-  data_02088814 = 0;
-  data_02088800 = 0;
-  data_0208881c = a - 1;
-  data_02088804 = 1;
-  data_0208880c = 0;
-  data_020887f0 = 0;
-  if (ConnectionMB_IsMultiBootChild() != 0) {
-      data_02088810 = 1;
-      MI_CpuCopy8(func_02046860(), data_0208884c, 2);
-      data_020887e8 = data_0208884c[0];
-  } else {
-      data_02088810 = 0;
-      MI_CpuFill8(data_0208884c, 0, 2);
-      OS_GetOwnerInfo(&o);
-      data_020887e8 = o.mLanguage;
-  }
-  data_020887f4 = 0;
-  data_020887f8 = 0;
-  data_02088830 = 0;
-  data_02088838 = 0;
-  data_02088828 = 0;
-  data_02088820 = 1;
-  data_02088834 = 0;
-  data_02088824 = 0;
-  data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
-  MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
-  data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
-  MI_CpuFill8(data_02088854, 0, data_0208882c);
-  MI_CpuFill8(&data_020888e0, 0, 0x3e);
-  data_020888e0.mUnk_04 = 0;
-  data_020888e0.mUnk_02 = func_02044644();
-  u = func_02010094_inline();
-  data_020888e0.mUnk_05 = u.mUnk_04;
-  data_02088818 |= 2;
-  data_020888e0.mUnk_06 = u.mUnk_00;
-  data_020888e0.mUnk_07 = u.mUnk_02;
+    Unk02044444 u;
+    OwnerInfo o;
+    func_0204776c(0x1ff621);
+    func_020116fc();
+    data_0208883c = 0;
+    data_02088840 = 0;
+    data_0208882c = 4;
+    data_02088844 = 0;
+    data_02088848 = 0;
+    data_020887fc = 0;
+    data_02088814 = 0;
+    data_02088800 = 0;
+    data_0208881c = a - 1;
+    data_02088804 = 1;
+    data_0208880c = 0;
+    data_020887f0 = 0;
+    if (ConnectionMB_IsMultiBootChild() != 0) {
+        data_02088810 = 1;
+        MI_CpuCopy8(func_02046860(), data_0208884c, 2);
+        data_020887e8 = data_0208884c[0];
+    } else {
+        data_02088810 = 0;
+        MI_CpuFill8(data_0208884c, 0, 2);
+        OS_GetOwnerInfo(&o);
+        data_020887e8 = o.mLanguage;
+    }
+    data_020887f4 = 0;
+    data_020887f8 = 0;
+    data_02088830 = 0;
+    data_02088838 = 0;
+    data_02088828 = 0;
+    data_02088820 = 1;
+    data_02088834 = 0;
+    data_02088824 = 0;
+    data_02088850 = (Unk02088850 *) func_02044a8c(data_0208882c * 30, 32);
+    MI_CpuFill8(data_02088850, 0, data_0208882c * 30);
+    data_02088854 = (u8 *) func_02044a8c(data_0208882c, 4);
+    MI_CpuFill8(data_02088854, 0, data_0208882c);
+    MI_CpuFill8(&data_020888e0, 0, 0x3e);
+    data_020888e0.mUnk_04 = 0;
+    data_020888e0.mUnk_02 = func_02044644();
+    u = func_02010094_inline();
+    data_020888e0.mUnk_05 = u.mUnk_04;
+    data_02088818 |= 2;
+    data_020888e0.mUnk_06 = u.mUnk_00;
+    data_020888e0.mUnk_07 = u.mUnk_02;
 }
 
 void func_020103bc(void (*a)(void), void (*b)(void), void (*c)(u32, u32)) {

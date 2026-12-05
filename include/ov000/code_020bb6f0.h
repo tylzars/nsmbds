@@ -29,4 +29,3 @@ extern s32 data_ov000_020cad2c;
 class UnkStruct_020b2408;
 
 void func_ov000_020b02ac(u16 a);
-

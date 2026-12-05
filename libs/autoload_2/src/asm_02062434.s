@@ -1,7 +1,7 @@
     .text
     .arm
 
-// Writes 128 zero words to the port at r0, four at a time.
+// Writes 128 zero words to the address r0, four at a time.
     .global GXi_NopClearFifo128_
     .type GXi_NopClearFifo128_, @function
 GXi_NopClearFifo128_:

@@ -52,7 +52,7 @@ void func_0204b27c(Unk0204ae54 *m);
 BOOL func_0204b39c(void);
 void func_0204b414(Unk0204ae54 *m);
 BOOL func_0204b504(void);
-void func_0204b594(Unk0204ae54 *m);
+void func_0204b594(WirelessMessage *m);
 BOOL func_0204b5dc(void);
 void func_0204b648(Unk0204ae54 *m);
 BOOL func_0204b6dc(void);

@@ -636,79 +636,79 @@ void UnkStruct_020c3ab0::func_ov129_020c3d84() {
     reg_G3_POLYGON_ATTR = (mUnk_345 >> 1 & 255) << 16 | ((mUnk_33a + 1) << 24 | 130);
     reg_G3_DIF_AMB = data_ov129_02114fe8[mUnk_342] | data_ov129_02114ff0[mUnk_342] << 16;
     reg_G3_SPE_EMI = 0x8000;
-    for (s32 c = 0; c < 3; c++) {
-        Vec3 *f = &mUnk_74[c * 4];
-        Vec3 *g = &mUnk_74[(c + 1) * 4];
-        u32 *h = &mUnk_2f4[c * 4];
-        u32 *k = &mUnk_2f4[(c + 1) * 4];
+    for (s32 i = 0; i < 3; i++) {
+        Vec3 *vCur = &mUnk_74[i * 4];
+        Vec3 *vNext = &mUnk_74[(i + 1) * 4];
+        u32 *nCur = &mUnk_2f4[i * 4];
+        u32 *nNext = &mUnk_2f4[(i + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
-        for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = data_ov129_02114ff8[c * 4 + l];
-            reg_G3_NORMAL = -*h & 0x3fffffff;
-            h++;
-            func_ov129_020c3d84_inline(f->x >> 8, f->y >> 8, f->z >> 8);
-            f++;
-            reg_G3_TEXCOORD = data_ov129_02114ff8[(c + 1) * 4 + l];
-            reg_G3_NORMAL = -*k & 0x3fffffff;
-            k++;
-            func_ov129_020c3d84_inline(g->x >> 8, g->y >> 8, g->z >> 8);
-            g++;
+        for (s32 j = 0; j < 4; j++) {
+            reg_G3_TEXCOORD = data_ov129_02114ff8[i * 4 + j];
+            reg_G3_NORMAL = -*nCur & 0x3fffffff;
+            nCur++;
+            func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
+            vCur++;
+            reg_G3_TEXCOORD = data_ov129_02114ff8[(i + 1) * 4 + j];
+            reg_G3_NORMAL = -*nNext & 0x3fffffff;
+            nNext++;
+            func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
+            vNext++;
         }
         reg_G3_END_VTXS = 0;
     }
-    for (s32 c = 0; c < 3; c++) {
-        Vec3 *f = &mUnk_74[c * 4];
-        Vec3 *g = &mUnk_74[(c + 1) * 4];
-        u32 *h = &mUnk_2f4[c * 4];
-        u32 *k = &mUnk_2f4[(c + 1) * 4];
+    for (s32 i = 0; i < 3; i++) {
+        Vec3 *vCur = &mUnk_74[i * 4];
+        Vec3 *vNext = &mUnk_74[(i + 1) * 4];
+        u32 *nCur = &mUnk_2f4[i * 4];
+        u32 *nNext = &mUnk_2f4[(i + 1) * 4];
         reg_G3_BEGIN_VTXS = 2;
-        for (s32 l = 0; l < 4; l++) {
-            reg_G3_TEXCOORD = data_ov129_02114ff8[(c + 1) * 4 + l];
-            reg_G3_NORMAL = *k;
-            k++;
-            func_ov129_020c3d84_inline(g->x >> 8, g->y >> 8, g->z >> 8);
-            g++;
-            reg_G3_TEXCOORD = data_ov129_02114ff8[c * 4 + l];
-            reg_G3_NORMAL = *h;
-            h++;
-            func_ov129_020c3d84_inline(f->x >> 8, f->y >> 8, f->z >> 8);
-            f++;
+        for (s32 j = 0; j < 4; j++) {
+            reg_G3_TEXCOORD = data_ov129_02114ff8[(i + 1) * 4 + j];
+            reg_G3_NORMAL = *nNext;
+            nNext++;
+            func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
+            vNext++;
+            reg_G3_TEXCOORD = data_ov129_02114ff8[i * 4 + j];
+            reg_G3_NORMAL = *nCur;
+            nCur++;
+            func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
+            vCur++;
         }
         reg_G3_END_VTXS = 0;
     }
 }
 
 void UnkStruct_020c3ab0::func_ov129_020c3bb0() {
-    Vec3 *a = mUnk_74;
-    Vec3 *b = mUnk_1f4;
-    u32 *c = mUnk_2f4;
-    for (s32 d = 0; d < 4; d++) {
-        for (s32 e = 0; e < 4; e++) {
-            Vec3 f = {0, 0, 0};
-            Vec3 g = {0, 0, 0};
-            if (e == 0) {
-                VEC_Subtract(a, a + 1, &f);
-            } else if (e == 3) {
-                VEC_Subtract(a - 1, a, &f);
+    Vec3 *vPos = mUnk_74;
+    Vec3 *vNrm = mUnk_1f4;
+    u32 *packed = mUnk_2f4;
+    for (s32 row = 0; row < 4; row++) {
+        for (s32 col = 0; col < 4; col++) {
+            Vec3 dCol = {0, 0, 0};
+            Vec3 dRow = {0, 0, 0};
+            if (col == 0) {
+                VEC_Subtract(vPos, vPos + 1, &dCol);
+            } else if (col == 3) {
+                VEC_Subtract(vPos - 1, vPos, &dCol);
             } else {
-                VEC_Subtract(a - 1, a + 1, &f);
+                VEC_Subtract(vPos - 1, vPos + 1, &dCol);
             }
-            if (d == 0) {
-                VEC_Subtract(a, a + 4, &g);
-            } else if (d == 3) {
-                VEC_Subtract(a - 4, a, &g);
+            if (row == 0) {
+                VEC_Subtract(vPos, vPos + 4, &dRow);
+            } else if (row == 3) {
+                VEC_Subtract(vPos - 4, vPos, &dRow);
             } else {
-                VEC_Subtract(a - 4, a + 4, &g);
+                VEC_Subtract(vPos - 4, vPos + 4, &dRow);
             }
-            VEC_CrossProduct(&f, &g, b);
-            VEC_Normalize(b, b);
-            b->x = (s32) (((s64) b->x * 4088 + 0x800) >> 12);
-            b->y = (s32) (((s64) b->y * 4088 + 0x800) >> 12);
-            b->z = (s32) (((s64) b->z * 4088 + 0x800) >> 12);
-            *c = ((b->x >> 3) & 0x3ff) | (((b->y >> 3) & 0x3ff) << 10) | (((b->z >> 3) & 0x3ff) << 20);
-            a++;
-            b++;
-            c++;
+            VEC_CrossProduct(&dCol, &dRow, vNrm);
+            VEC_Normalize(vNrm, vNrm);
+            vNrm->x = (s32) (((s64) vNrm->x * 4088 + 0x800) >> 12);
+            vNrm->y = (s32) (((s64) vNrm->y * 4088 + 0x800) >> 12);
+            vNrm->z = (s32) (((s64) vNrm->z * 4088 + 0x800) >> 12);
+            *packed = ((vNrm->x >> 3) & 0x3ff) | (((vNrm->y >> 3) & 0x3ff) << 10) | (((vNrm->z >> 3) & 0x3ff) << 20);
+            vPos++;
+            vNrm++;
+            packed++;
         }
     }
 }

@@ -3,7 +3,6 @@
 #include "code_02061d7c.h"
 #include "autoload_3/data_02094248.h"
 
-
 void GX_SetBankForBG(s32 bg) {
     u16 b = data_02094248.mUnk_02;
     u16 c = data_02094248.mUnk_00;

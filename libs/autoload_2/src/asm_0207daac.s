@@ -6,7 +6,7 @@
     .global func_0207daac
     .type func_0207daac, @function
 func_0207daac:
-    // func_0207da2c_compare
+    // continue in func_0207da2c, past its NaN tests
     b func_0207da2c+0x14
     .size func_0207daac, . - func_0207daac
 

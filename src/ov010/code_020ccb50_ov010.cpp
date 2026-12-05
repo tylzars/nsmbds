@@ -3,10 +3,6 @@
 #include "ov010/code_020cc2e0_ov010.h"
 #include "autoload_3/data_02085b10.h"
 
-static inline s32 func_ov010_020cccf8_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -168,8 +164,8 @@ void UnkStruct_020ccb50::func_ov010_020cccf8() {
     }
     s32 i = (u16) (n - 0x4000) >> 4;
     mUnk_e0 = n;
-    UnkStruct_020391e8 r(func_ov010_020cccf8_inline(mUnk_d8, data_02080304[i * 2 + 1]),
-                         func_ov010_020cccf8_inline(mUnk_d8, data_02080304[i * 2]));
+    UnkStruct_020391e8 r(MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2 + 1]),
+                         MUL_FIXED12_ROUNDED(mUnk_d8, data_02080304[i * 2]));
     mUnk_00[0].mUnk_04 = -r.mUnk_04 >> 1;
     mUnk_00[0].mUnk_08 = -r.mUnk_08 >> 1;
     UnkStruct_020391e8 *p = mUnk_00;

@@ -76,7 +76,6 @@ s32 UnkStruct_0201d9b8::func_0201d834(s32 a, s32 b, s32 c) {
             }
         }
     }
-
     return mUnk_14 != NULL;
 }
 

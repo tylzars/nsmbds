@@ -36,4 +36,3 @@ extern u16 data_ov000_020c75e8[];
 extern Unk020c356cFn data_ov000_020cb8a0[76];
 extern Unk020c356cFn data_ov000_020cbb00[76];
 extern Unk020c356cFn data_ov000_020cb3e0[76];
-

@@ -96,10 +96,9 @@ s32 UnkStruct_020d875c::func_v6() {
 }
 
 void func_ov009_020d8514(UnkStruct_020d875c *a) {
-    UnkStruct_020d875c *v1 = a;
-    v1->mUnk_120.func_02019440(0, 0, 0x800, 0);
+    a->mUnk_120.func_02019440(0, 0, 0x800, 0);
     for (s32 v2 = 0; v2 < 5; v2++) {
-        v1->mEntries[v2].InitFromTable(v2);
+        a->mEntries[v2].InitFromTable(v2);
     }
 }
 

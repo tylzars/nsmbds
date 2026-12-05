@@ -14,7 +14,6 @@
 #include "code_020659f8.h"
 #include "autoload_3/data_02093550.h"
 #include "autoload_3/data_020934c4.h"
-typedef void (*SNDAlarmHandler)(void *);
 extern s32 SND_GetCurrentCommandTag(void);
 extern void NNS_SndFreeAlarm(s32 alarm);
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);

@@ -30,7 +30,7 @@ void *func_020089a0(FSFile *a, s32 b) {
     if (func_02008e00(d) != 0) {
         c = func_02009478(OFFSET_PTR(u32, d, 4));
         e = func_02044a6c(c);
-        func_02067258((u8 *) d + 4, (u16 *) (u32) e);
+        func_02067258(OFFSET_PTR(u8, d, 4), (u16 *) (u32) e);
     } else {
         e = func_02044a6c(c);
         MI_CpuCopy8(d, e, c);

@@ -2,7 +2,6 @@
 #include "code_01ffc9dc.h"
 #include "code_02054a64.h"
 
-extern s32 data_0208fe88;
 #include "registers.h"
 #include "autoload_3/data_0208fe88.h"
 
@@ -15,7 +14,7 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, Par
     s32 g;
     s32 h;
     s32 i;
-    s32 v;
+    s32 scaled;
 
     d = emtr->mUnk_20->mUnk_14;
     g = d->mUnk_08 << 12;
@@ -32,18 +31,18 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, Par
         }
         SPLList_PushFront(&emtr->mUnk_14, e);
         e->mOffset = ptcl->mOffset;
-        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.x, f);
+        scaled = MUL_FIXED12_ROUNDED(ptcl->mVelocity.x, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.x = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, f);
+        e->mVelocity.x = scaled + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        scaled = MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.y = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.z, f);
+        e->mVelocity.y = scaled + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        scaled = MUL_FIXED12_ROUNDED(ptcl->mVelocity.z, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-        e->mVelocity.z = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
+        e->mVelocity.z = scaled + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
         e->mEmitterPosition = ptcl->mEmitterPosition;
-        v = (ptcl->mSize * ptcl->mScale) >> 12;
-        e->mSize = (v * (d->mUnk_09 + 1)) >> 6;
+        scaled = (ptcl->mSize * ptcl->mScale) >> 12;
+        e->mSize = (scaled * (d->mUnk_09 + 1)) >> 6;
         e->mScale = 0x1000;
         if (d->mUnk_00_6 != 0) {
             e->mColor = d->mUnk_0a;

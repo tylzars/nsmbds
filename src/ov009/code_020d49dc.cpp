@@ -175,26 +175,25 @@ void UnkStruct_020d5238::func_ov009_020d4c60(s32 a, s32 b) {
 }
 
 void func_ov009_020d4bd8(UnkStruct_020d5238 *a) {
-    UnkStruct_020d5238 *v1 = a;
-    v1->mState = 0;
-    v1->mUnk_5c.x = data_ov009_020d98c8[0];
-    v1->mUnk_5c.y = -0x1e000;
-    v1->mUnk_5c.z = 0;
-    v1->mStateFrames = 0;
-    v1->mUnk_122 = 0;
-    v1->mUnk_120 = 0xf0;
-    v1->mUnk_124 = 0x99a;
-    v1->mUnk_134 = 0;
-    v1->mUnk_138 = 0;
-    v1->mUnk_13c = 0;
-    v1->mUnk_140 = 0;
-    v1->mUnk_144 = 0;
-    v1->mUnk_148 = 0;
-    v1->mUnk_14c = 0;
-    v1->mUnk_150 = 0;
-    v1->mUnk_154 = 0;
-    v1->mUnk_158 = 0;
-    v1->SetLightLevel(0x1f);
+    a->mState = 0;
+    a->mUnk_5c.x = data_ov009_020d98c8[0];
+    a->mUnk_5c.y = -0x1e000;
+    a->mUnk_5c.z = 0;
+    a->mStateFrames = 0;
+    a->mUnk_122 = 0;
+    a->mUnk_120 = 0xf0;
+    a->mUnk_124 = 0x99a;
+    a->mUnk_134 = 0;
+    a->mUnk_138 = 0;
+    a->mUnk_13c = 0;
+    a->mUnk_140 = 0;
+    a->mUnk_144 = 0;
+    a->mUnk_148 = 0;
+    a->mUnk_14c = 0;
+    a->mUnk_150 = 0;
+    a->mUnk_154 = 0;
+    a->mUnk_158 = 0;
+    a->SetLightLevel(0x1f);
 }
 
 void UnkStruct_020d5238::SetLightLevel(s32 a) {

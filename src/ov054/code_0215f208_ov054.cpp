@@ -361,7 +361,7 @@ UnkStruct_0215fe4c::~UnkStruct_0215fe4c() {
 }
 
 UnkStruct_0215fe4c::UnkStruct_0215fe4c() {
-    func_02080050((u8 *) mUnk_64, 5, 4, (void (*)(u8 *)) func_ov054_0215fea4, (void (*)(u8 *)) func_02003878);
+    func_02080050((u8 *) mUnk_64, 5, 4, func_ov054_0215fea4, func_02003878);
 }
 
 void func_ov054_0215fea4(void *a) {}

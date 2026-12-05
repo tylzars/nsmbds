@@ -16,7 +16,7 @@ extern u16 data_020876e4;
 extern u16 data_020876e8;
 extern u16 data_020876f4;
 
-BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 k, s32 h, Unk0200c600 *i, u8 j);
+BOOL func_0200c7d4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 q, s32 h, Unk0200c600 *i, u8 j);
 BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32 h, u8 j);
 BOOL func_0200d2a4(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, u8 j);
 void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f,

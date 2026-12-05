@@ -1,8 +1,6 @@
 #include "ov070/code_02176f60_ov070.h"
 #include "ov070/code_021759a0_ov070.h"
 #include "main/code_020119e8.h"
-#include "ov070/code_02176f60_ov070.h"
-#include "ov070/code_021759a0_ov070.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "autoload_2/code_0204c568.h"

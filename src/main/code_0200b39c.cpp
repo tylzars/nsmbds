@@ -41,19 +41,19 @@ void func_0200b7d0(Unk0200b758 *a) {
 }
 
 void func_0200b758(Unk0200b758 *a, s32 b) {
-    Unk0200b758A **p;
+    Unk0200bed4A **p;
     u32 n;
-    Unk0200b758A *e;
+    Unk0200bed4A *e;
     u32 i;
     s32 d;
     n = a->mUnk_08;
-    p = (Unk0200b758A **) a->mUnk_04;
+    p = (Unk0200bed4A **) a->mUnk_04;
     d = a->mUnk_0c;
     for (i = 0; i < n; i++, p++) {
         e = *p;
         while (1) {
-            e->mUnk_04 = e->mUnk_04 + (b - d);
-            if (((Unk0200bed4A *) e)->mUnk_06 & 0x8000) {
+            e->mT = e->mT + (b - d);
+            if (e->mUnk_06 & 0x8000) {
                 break;
             }
             e++;

@@ -93,10 +93,6 @@ static inline s32 func_ov019_02135bf4_inline(s32 a) {
     return a;
 }
 
-static inline s32 func_ov019_02135ff4_inline2(s32 a) {
-    return a < 0 ? -a : a;
-}
-
 UnkStruct_0201325c *func_ov019_02137010() {
     return new UnkStruct_0213746c();
 }
@@ -346,7 +342,7 @@ void UnkStruct_0213746c::func_ov019_02135ff4() {
         } else {
             s32 d = p->mUnk_5c.x - mUnk_5c.x;
             s32 t = func_ov019_02135ff4_inline(p->mUnk_7ac, 3) ? 0x58000 : 0x48000;
-            if (func_ov019_02135ff4_inline2(d) >= t) {
+            if ((d < 0 ? -d : d) >= t) {
                 return;
             }
             func_020433f8(&mUnk_9c.mUnk_04, 0x1000, 0x100);

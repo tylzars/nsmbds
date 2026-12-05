@@ -24,20 +24,19 @@ s32 UnkStruct_020d52d0::func_v0() {
 }
 
 void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
-    UnkStruct_020d52d0 *v1 = a;
-    v1->mUnk_120.func_02019440(2, 0, 0x800, 0);
-    v1->mUnk_5c.x = -0x40000;
-    v1->mUnk_5c.y = -0xa0000;
-    v1->mUnk_5c.z = 0;
-    v1->mUnk_9c.mUnk_04 = 0;
-    v1->mUnk_9c.mUnk_06 = -0x8000;
-    v1->mUnk_9c.mUnk_08 = 0;
-    v1->mUnk_ec.x = 0x1200;
-    v1->mUnk_ec.y = 0x1200;
-    v1->mUnk_ec.z = 0x1200;
-    v1->mUnk_b4 = 0;
-    v1->mUnk_c4 = 0;
-    v1->SetState(0);
+    a->mUnk_120.func_02019440(2, 0, 0x800, 0);
+    a->mUnk_5c.x = -0x40000;
+    a->mUnk_5c.y = -0xa0000;
+    a->mUnk_5c.z = 0;
+    a->mUnk_9c.mUnk_04 = 0;
+    a->mUnk_9c.mUnk_06 = -0x8000;
+    a->mUnk_9c.mUnk_08 = 0;
+    a->mUnk_ec.x = 0x1200;
+    a->mUnk_ec.y = 0x1200;
+    a->mUnk_ec.z = 0x1200;
+    a->mUnk_b4 = 0;
+    a->mUnk_c4 = 0;
+    a->SetState(0);
 }
 
 s32 UnkStruct_020d52d0::func_v15() {

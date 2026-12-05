@@ -42,7 +42,7 @@ MTX_RotY33_:
     neg r2, r1
     mov r3, #1
     lsl r3, r3, #12
-    // r1 at 0x18, its negative at 8, 0x1000 in the middle
+    // store r1, its negative and 0x1000 in three of the words
     str r1, [r0, #24]
     str r2, [r0, #8]
     str r3, [r0, #16]

@@ -32,4 +32,3 @@ extern Unk02020608Fn1 data_ov010_02127ac8;
 extern Unk02020608Fn1 data_ov010_02127ac0;
 extern const s32 data_ov010_02122e04[2][17];
 extern const s32 data_ov010_02122948[2][5];
-

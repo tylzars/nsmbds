@@ -607,23 +607,23 @@ void UnkStruct_020f9824::func_ov129_020fb330() {
     s32 v1;
     s32 v4;
     s32 v3;
-    s32 ii;
+    s32 k;
     s32 v6;
     do {
         mUnk_f42 = 0;
         v6 = mUnk_bf4;
         for (s32 i = 0; i < v6; i++) {
             s32 v2 = mUnk_bf8 - 4;
-            s32 w = mUnk_bf0;
+            s32 row = mUnk_bf0;
             mUnk_c00[i] = data_ov129_0211acc0[v2][i] << 12;
             mUnk_c90[i] = data_ov129_0211accc[v2][i] << 12;
-            mUnk_e5e[i] = data_ov129_0211b05c[w][i];
-            mUnk_e82[i] = data_ov129_0211b05c[(u32) w][i];
+            mUnk_e5e[i] = data_ov129_0211b05c[row][i];
+            mUnk_e82[i] = data_ov129_0211b05c[(u32) row][i];
             mUnk_eee[i] = 0;
             v6 = mUnk_bf4;
         }
         v3 = mUnk_bfc;
-        for (ii = 0; ii < v3; ii++) {
+        for (k = 0; k < v3; k++) {
             v4 = (func_0200e6f4() >> 16 & 0x7fff) * v6 >> 15;
             func_ov129_020fb258(v4);
             mUnk_f12[mUnk_f42] = v4;

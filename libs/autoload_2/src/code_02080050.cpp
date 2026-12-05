@@ -1,7 +1,7 @@
 #include "code_02080050.h"
 #include "code_020801c4.h"
 
-extern "C" void func_02080050(u8 *a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *)) {
+extern "C" void func_02080050(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)(void *)) {
     u8 *p;
 
     if (d == NULL) {

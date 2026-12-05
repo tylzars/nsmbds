@@ -108,11 +108,6 @@ libs/itcm/src/asm_01ffa6c0.s:
     .text       start:0x01ffa6c0 end:0x01ffa6f0
 
 // provisional: file name and boundaries
-libs/NitroSDK/snd/src/code_01ffa910.c:
-    complete
-    .text       start:0x01ffa910 end:0x01ffa9a0
-
-// provisional: file name and boundaries
 libs/itcm/src/code_01ffa6f0.c:
     .text       start:0x01ffa6f0 end:0x01ffa780
 
@@ -123,6 +118,11 @@ libs/itcm/src/asm_01ffa780.s:
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa78c.c:
     .text       start:0x01ffa78c end:0x01ffa910
+
+// provisional: file name and boundaries
+libs/NitroSDK/snd/src/code_01ffa910.c:
+    complete
+    .text       start:0x01ffa910 end:0x01ffa9a0
 
 // provisional: file name and boundaries
 libs/itcm/src/code_01ffa9a0.c:

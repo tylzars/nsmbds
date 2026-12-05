@@ -11,6 +11,7 @@
 #include "code_02070944.h"
 #include "autoload_3/data_02098080.h"
 #include "autoload_3/data_02098084.h"
+
 extern void _Z13func_020045ecv(void);
 extern void OS_ExitThread(void);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -464,7 +465,7 @@ void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
     case 5:
         if (a->mUnk_3c == mbf_work->mUnk_05e4) {
             DC_InvalidateRange(&mbf_work->mUnk_04c0, 0xc0);
-            MB_RecvGameInfoBeacon((u32) (MBFi_CommBeaconRecvCallback), a->mUnk_12, &mbf_work->mUnk_04c0);
+            MB_RecvGameInfoBeacon((u32) MBFi_CommBeaconRecvCallback, a->mUnk_12, &mbf_work->mUnk_04c0);
             func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
         }
     case 4:
@@ -604,7 +605,7 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
     MI_CpuCopy8(b, mbf_work->mUnk_05c4, 22);
     func_02078374(mbf_work->mUnk_05e8);
     MB_InitRecvGameInfoStatus();
-    func_02078358((u32) (MBFi_ScanLock), (u32) (MBFi_ScanUnlock));
+    func_02078358((u32) MBFi_ScanLock, (u32) MBFi_ScanUnlock);
 }
 
 void MBi_WMClearCallback(void) {

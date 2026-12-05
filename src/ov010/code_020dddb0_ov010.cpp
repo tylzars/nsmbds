@@ -18,10 +18,6 @@ static inline BOOL func_ov010_020dcb2c_inline(s32 a, s32 b) {
     return a == b;
 }
 
-static inline s32 func_ov010_020dda58_inline(UnkStruct_02125f48 *a) {
-    return a->mUnk_5c.x;
-}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 extern "C" const Unk0216c014 data_ov010_02121750 = {0, 0, 0xc000};

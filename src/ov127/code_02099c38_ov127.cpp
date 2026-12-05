@@ -9,9 +9,9 @@ void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d) {
 }
 
 void Unk0200bed4A::func_ov127_02099c7c(s32 b, s32 c, void *d) {
-    Unk0200bed4A o = *((Unk0200bed4A *) this);
+    Unk0200bed4A o = *this;
     if (data_ov127_020b6f50 != 0 && data_ov127_020b6f50->func_v27() == 2) {
-        o.t = ((Unk0200bed4A *) this)->t - 0x200 & 0x3ff;
+        o.mT = mT - 0x200 & 0x3ff;
     }
     func_ov127_02099984(&o, b, c, 0, -1, d);
 }
@@ -23,7 +23,7 @@ s32 func_ov127_02099d2c(Unk0200bed4A *a, Unk0200bed4A *b, s32 c) {
     for (i = 0; i < 16; i++) {
         b[i].mUnk_00 = a->mUnk_00;
         b[i].mUnk_04 = a->mUnk_04;
-        p->t = (((Unk0200bed4A *) a)->t + c) & 0x3ff;
+        p->mT = (a->mT + c) & 0x3ff;
         if (a->mUnk_06 == 0xffff) {
             break;
         }

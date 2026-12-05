@@ -32,10 +32,6 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02010094.h"
 
-static inline s32 func_ov130_021377e8_inline(s32 a, s32 b) {
-    return (a * (s64) b + 0x800) >> 12;
-}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 u8 data_ov130_0213951c[2] = {0x78, 0xa4};

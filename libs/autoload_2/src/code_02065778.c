@@ -1,7 +1,6 @@
 #include "code_02065778.h"
 #include "code_0206f53c.h"
 
-
 extern u32 OSi_GetDeviceType(void);
 extern u32 OSi_IsRunOnDebugger(void);
 extern u32 OS_IsRunOnEmulator(void);

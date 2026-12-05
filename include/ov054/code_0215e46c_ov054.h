@@ -42,5 +42,3 @@
 #include "main/code_02022a50.h"
 #include "code_02063894.h"
 #include "ov000/unk_types.h"
-
-

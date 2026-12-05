@@ -9,7 +9,7 @@ func_02067258:
     // r3 = the halfword being built, r2 = the bit position of its next byte (0 or 8)
     stmfd sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
     mov r3, #0
-    // r10 = the size of the output, the upper three bytes of the first word
+    // sl = the size of the output, the upper three bytes of the first word
     ldr r8, [r0], #4
     mov sl, r8, lsr #8
     mov r2, #0
@@ -45,7 +45,7 @@ func_02067258_back_copy:
     ldrb r9, [r0], #1
     orr r8, r9, r4
     add r4, r8, #1
-    // lr = the bit position in the source halfword, turned over at the start of each byte
+    // lr = (8 - r2) xor ((r4 & 1) << 3)
     rsb r8, r2, #8
     and r9, r4, #1
     eor lr, r8, r9, lsl #3

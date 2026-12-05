@@ -24,7 +24,7 @@ static inline BOOL func_ov010_020da9d0_inline(s32 a, s32 b) {
 }
 
 static inline void func_ov010_020daf10_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
+    reg_G3_TEXCOORD = (u16) s | (t << 16);
 }
 
 static inline void func_ov010_020daf10_inline2(s16 x, s16 y, s16 z) {

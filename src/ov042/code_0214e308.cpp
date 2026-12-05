@@ -970,7 +970,7 @@ void UnkStruct_021526e0::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         mUnk_3c6[b->mUnk_11e] = 0x20;
         return;
     }
-    u32 u = ((u32) a->mUnk_3c[0] & 0x80000000) >> 31;
+    u32 u = (a->mUnk_3c[0] & 0x80000000) >> 31;
     u8 r5 = u;
     s32 r4 = a->mUnk_64[0];
     if (func_ov011_0212bba4(b) == 1) {

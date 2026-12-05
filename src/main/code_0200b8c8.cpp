@@ -52,38 +52,38 @@ BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             return 0;
         }
         if ((u8) a->mUnk_06 != 1) {
-            v9 = ((Unk0200bed4A *) a)->mUnk_1e + (((Unk0200bed4A *) a)->mUnk_0e << 2);
+            v9 = a->mUnk_1e + (a->mUnk_0e << 2);
             w = data_02026314[v9].mUnk_00;
             v4 = data_02026314[v9].mUnk_01;
-            v7 = ((Unk0200bed4A *) a)->x;
+            v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = v7 | 0xfe00;
             }
             if (d & 1) {
-                s32 u0 = w / 2;
-                x = -(s32) ((((s64) v3 * (v7 + u0)) + 0x800) >> 12);
+                s32 halfW = w / 2;
+                x = -(s32) ((((s64) v3 * (v7 + halfW)) + 0x800) >> 12);
             } else {
-                s32 u0 = w / 2;
-                x = (((s64) v3 * (v7 + u0)) + 0x800) >> 12;
+                s32 halfW = w / 2;
+                x = (((s64) v3 * (v7 + halfW)) + 0x800) >> 12;
             }
             if (d & 2) {
-                s32 u0 = v4 / 2;
-                y = -(s32) ((((s64) v2 * (a->mUnk_00s + u0)) + 0x800) >> 12);
+                s32 halfV4 = v4 / 2;
+                y = -(s32) ((((s64) v2 * (a->mUnk_00s + halfV4)) + 0x800) >> 12);
             } else {
-                s32 u0 = v4 / 2;
-                y = (((s64) v2 * (a->mUnk_00s + u0)) + 0x800) >> 12;
+                s32 halfV4 = v4 / 2;
+                y = (((s64) v2 * (a->mUnk_00s + halfV4)) + 0x800) >> 12;
             }
             if (h != 0) {
                 s32 x0 = i->mUnk_00;
                 s32 y0 = i->mUnk_02;
                 x -= x0;
                 y -= y0;
-                s32 p3 = func_0200b8c8_inline(y, v5);
-                s32 p0 = func_0200b8c8_inline(x, v5);
-                s32 p1 = func_0200b8c8_inline(y, v1);
-                s32 p2 = func_0200b8c8_inline(x, v1);
-                x = p0 - p1;
-                y = p2 + p3;
+                s32 yTimesV5 = func_0200b8c8_inline(y, v5);
+                s32 xTimesV5 = func_0200b8c8_inline(x, v5);
+                s32 yTimesV1 = func_0200b8c8_inline(y, v1);
+                s32 xTimesV1 = func_0200b8c8_inline(x, v1);
+                x = xTimesV5 - yTimesV1;
+                y = xTimesV1 + yTimesV5;
                 x += x0;
                 y += y0;
             }
@@ -94,11 +94,11 @@ BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             if (x >= -w * 2 && x < 256 && y >= -v4 * 2 && y < 192) {
                 o.mUnk_00 = (a->mUnk_00 & 0xc000fc00) | 0x300;
                 o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                o.x = x;
-                o.y = y;
-                o.a = v11;
-                o.l = e + ((Unk0200bed4A *) a)->l;
-                o.p = k;
+                o.mX = x;
+                o.mY = y;
+                o.mA = v11;
+                o.mL = e + a->mL;
+                o.mP = k;
                 if (d & 8) {
                     o.mUnk_06 = data_020877a0[f].mUnk_02;
                     *(Unk0200bed4A *) &data_020883e0[data_020876e0] = o;

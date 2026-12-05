@@ -185,7 +185,7 @@ void func_0204ef04(void) {
 
 void func_0204ef5c(void) {
     s32 i;
-    u32 *q;
+    u32 *handles;
     Unk0204de10 *p;
 
     if (data_0208fbbc != 0) {
@@ -218,9 +218,9 @@ void func_0204ef5c(void) {
         NNS_SndArcLoadGroup(4, data_0208fbb8);
     }
     data_0208fbd4 = NNS_SndHeapSaveState(data_0208fbb8);
-    q = (u32 *) data_0208fc08;
-    MIi_CpuClear32(0, q, 16);
-    NNS_SndHandleInit((NNSSndHandle *) q);
+    handles = (u32 *) data_0208fc08;
+    MIi_CpuClear32(0, handles, 16);
+    NNS_SndHandleInit((NNSSndHandle *) handles);
     MIi_CpuClear32(0, (u32 *) &data_0208fc18, 16);
     NNS_SndHandleInit(&data_0208fc18.mUnk_00);
     if (data_0208fba8 == 0) {
@@ -248,7 +248,7 @@ s32 func_0204f194(s32 a) {
 
 void func_0204f1dc(void *a, s32 b) {
     NNS_SndCaptureCreateThread(3);
-    NNS_SndCaptureStartOutputEffect((a), (void *) (b), 1);
+    NNS_SndCaptureStartOutputEffect(a, (void *) b, 1);
 }
 
 void func_0204f20c(u8 *a) {

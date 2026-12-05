@@ -1,7 +1,7 @@
 #include "main/code_02005eb0.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_020859d8.h"
+#include "autoload_3/data_020859dc.h"
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02094264.h"
 #include "main/code_02025a44.h"
@@ -29,7 +29,9 @@ const char data_02026258[] = "CPS"
                              "PC4"
                              "SPs";
 
-void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15, u32 param_16, u32 param_17) {
+void func_0200696c(u32 param_1, s32 param_2, u8 param_3, u8 param_4, u8 param_5, u8 param_6, u8 param_7, u8 param_8,
+                   u8 param_9, u8 param_10, u8 param_11, u8 param_12, u32 param_13, u32 param_14, u32 param_15,
+                   u32 param_16, u32 param_17) {
   UnkStruct_020131fc a;
   u16 b;
   u8 n;

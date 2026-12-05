@@ -6,7 +6,6 @@ extern void func_0207e548(Unk0207e614 *a, Unk0207e614F *b, u32 c);
 extern void SwiWriteByte(u8 *a);
 extern u32 SwiReadByte(void);
 extern void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c);
-extern void CTRDG_EraseAgbFlashChip(void);
 
 u32 func_0207ed64(Unk0207e614 *a, Unk0207e614F *b) {
     Unk0207f730 t;

@@ -112,7 +112,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jn
 pair:
     j = 0;
     j |= getRotDataByIdx_(out, k, l, m[h]);
-    j |= getRotDataByIdx_(&y, k, l, (&m[h])[1]);
+    j |= getRotDataByIdx_(&y, k, l, *(m + h + 1));
     out->mElements[0] += y.mElements[0];
     out->mElements[1] += y.mElements[1];
     out->mElements[2] += y.mElements[2];

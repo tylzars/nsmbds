@@ -18,7 +18,8 @@ void OS_GetLowEntropyData(LowEntropyData *buffer) {
     vcount = reg_GX_VCOUNT;
     buffer->mTickAndVcount = OS_GetTickLo() | (vcount << 16);
     buffer->mMacAddressAndTickOverflow = (*OFFSET_PTR(u16, macBytes, 4) << 16) ^ (u32) OSi_TickCounter;
-    buffer->mTickOverflowMacAddressVblankAndGxStat = *OFFSET_PTR(u32, work, 0x3c) ^ ((OSi_TickCounter >> 32) ^ *(u32 *) macBytes);
+    buffer->mTickOverflowMacAddressVblankAndGxStat =
+        *OFFSET_PTR(u32, work, 0x3c) ^ ((OSi_TickCounter >> 32) ^ *(u32 *) macBytes);
     buffer->mTickOverflowMacAddressVblankAndGxStat = buffer->mTickOverflowMacAddressVblankAndGxStat ^ reg_G3X_GXSTAT;
     buffer->mRealTimeClockFirstWord = *OFFSET_PTR(u32, work, 0x1e8);
     buffer->mClockSecond = *OFFSET_PTR(u32, work, 0x1ec);

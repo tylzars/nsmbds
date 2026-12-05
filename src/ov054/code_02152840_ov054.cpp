@@ -44,9 +44,9 @@ s32 UnkStruct_0216ccd8::func_v9() {
     s32 v2 = func_02020570(0);
     s32 v3 = v2 / 10;
     MI_CpuCopy8(v1, &a, 0x38);
-    a.mUnk_04 = data_ov054_0216cca8[v2 % 10]->t;
+    a.mUnk_04 = data_ov054_0216cca8[v2 % 10]->mT;
     if (v3 > 0) {
-        a.mUnk_0c = data_ov054_0216cca8[v3]->t;
+        a.mUnk_0c = data_ov054_0216cca8[v3]->mT;
     } else {
         a.mUnk_0a = 0x100;
     }

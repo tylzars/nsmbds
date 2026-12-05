@@ -141,7 +141,7 @@ src/autoload_3/data_02094248.cpp:
     .bss        start:0x02094248 end:0x02094264
 
 // provisional: file name and boundaries
-src/autoload_3/data_020859d8.cpp:
+src/autoload_3/data_020859dc.cpp:
     .bss        start:0x020859dc end:0x02085a04
 
 // provisional: file name and boundaries

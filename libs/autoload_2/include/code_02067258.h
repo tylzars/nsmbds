@@ -7,7 +7,6 @@ extern "C" {
 #endif
 
 void func_02067258(const void *a, u16 *b);
-void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
 #ifdef __cplusplus
 }

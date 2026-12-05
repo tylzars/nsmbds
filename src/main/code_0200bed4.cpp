@@ -34,7 +34,7 @@ BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             v.mUnk_02 = i->mUnk_02;
         }
         Unk0200c600A w = v;
-        return func_0200b8c8(a, b, c, d, e, f, m.mElements, h, (Unk0200c600 *) &w, j);
+        return func_0200b8c8(a, b, c, d, e, f, m.mElements, h, &w, j);
     } else {
         return func_0200bed4(a, b, c, d, e, f, m.mElements, j);
     }
@@ -63,7 +63,7 @@ BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
         }
         if ((u8) a->mUnk_06 != 1) {
             v1 = a->mUnk_1e + (a->mUnk_0e << 2);
-            v3 = a->x;
+            v3 = a->mX;
             if (v3 & 0x100) {
                 v3 = v3 | 0xfe00;
             }
@@ -81,12 +81,12 @@ BOOL func_0200c32c(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, u8 j) {
                 if (y >= -data_02026314[v1].mUnk_01 && y < 192) {
                     o.mUnk_00 = a->mUnk_00 & 0xc000fc00;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.x = x;
-                    o.y = y;
+                    o.mX = x;
+                    o.mY = y;
                     o.mUnk_00 |= (a->mUnk_00 & 0x30000000) ^ g;
-                    o.l = e + a->l;
-                    o.p = l;
-                    o.m = n;
+                    o.mL = e + a->mL;
+                    o.mP = l;
+                    o.mM = n;
                     if (d & 8) {
                         o.mUnk_06 = data_020877a0[f].mUnk_02;
                         *(Unk0200bed4A *) &data_020883e0[data_020876e0] = o;
@@ -159,7 +159,7 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
             v9 = a->mUnk_1e + (a->mUnk_0e << 2);
             w = data_02026314[v9].mUnk_00;
             v4 = data_02026314[v9].mUnk_01;
-            v7 = a->x;
+            v7 = a->mX;
             if (v7 & 0x100) {
                 v7 = (s16) (v7 | 0xfe00);
             }
@@ -177,11 +177,11 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
                 if (y >= -v4 && y < 192) {
                     o.mUnk_00 = (a->mUnk_00 & 0xc000fc00) | 0x100;
                     o.mUnk_04h = a->mUnk_04h & ~0xf000;
-                    o.x = x;
-                    o.y = y;
-                    o.a = v11;
-                    o.l = e + a->l;
-                    o.p = k;
+                    o.mX = x;
+                    o.mY = y;
+                    o.mA = v11;
+                    o.mL = e + a->mL;
+                    o.mP = k;
                     if (d & 8) {
                         o.mUnk_06 = data_020877a0[f].mUnk_02;
                         *(Unk0200bed4A *) &data_020883e0[data_020876e0] = o;

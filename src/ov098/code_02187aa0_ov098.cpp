@@ -57,9 +57,9 @@ BOOL UnkStruct_0218972c::func_v20() {
     }
     if (v2 == 2) {
         if (v1[0]->mUnk_5c.x > v1[1]->mUnk_5c.x) {
-            UnkStruct_020986e0 *vT = v1[0];
+            UnkStruct_020986e0 *first = v1[0];
             v1[0] = v1[1];
-            v1[1] = vT;
+            v1[1] = first;
         }
     }
     u32 v7 = 0;

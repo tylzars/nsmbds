@@ -40,4 +40,3 @@ extern u64 data_0208af3c;
 extern s32 data_02085a7c;
 extern u32 data_02085aa4;
 extern u8 data_ov000_020ca898;
-

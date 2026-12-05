@@ -40,4 +40,3 @@ void func_ov010_020fb464(s32 a);
 void func_ov010_020facfc(s32 a, s32 b, u8 c, u8 d);
 void func_ov010_020f9a38(void);
 u32 func_ov010_020fb5dc(u32 a, u32 b, u32 c);
-

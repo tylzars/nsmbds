@@ -6,6 +6,7 @@
 #include "main/code_0200bed4.h"
 #include "main/code_0200ce10.h"
 #include "main/code_02007f70.h"
+#include "code_02080050.h"
 #include "main/code_02009560.h"
 #include "main/code_020076ac.h"
 #include "code_01ffbcac.h"
@@ -120,7 +121,6 @@ extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cad8c[];
 
 extern "C" {
-void func_02080050(u8 *a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *));
 UnkStruct_02039208 *func_ov008_020e0528(void);
 }
 

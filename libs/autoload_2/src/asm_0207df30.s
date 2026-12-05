@@ -3,7 +3,10 @@
     .extern _u32_div_f
     .arm
 
-// Unsigned 64-bit divide r1:r0 / r3:r2 (low word first), result in r1:r0. Three entry points: the first instruction gives the quotient, the second stmfd (r4 = 1) the unsigned remainder, the third stmfd (r4 = dividend high | 1) the signed remainder (sign of the dividend). A zero divisor returns the dividend. Both high words zero: a 32-bit divide by _u32_div_f; otherwise the 64-bit loop of _ll_sdiv.
+// Unsigned 64-bit divide r1:r0 / r3:r2 (low word first), result in r1:r0. Three entry points: the first instruction
+//   gives the quotient, the second stmfd (r4 = 1) the unsigned remainder, the third stmfd (r4 = dividend high | 1) the
+//   signed remainder (sign of the dividend). A zero divisor returns the dividend. Both high words zero: a 32-bit divide
+//   by _u32_div_f; otherwise the 64-bit loop of _ll_sdiv.
     .global _ll_udiv
     .type _ll_udiv, @function
 _ll_udiv:
@@ -41,7 +44,11 @@ _ll_udiv_divisor_nonzero:
     b _ll_sdiv_test_divisor
     .size _ll_udiv, . - _ll_udiv
 
-// Signed 64-bit divide r1:r0 / r3:r2 (low word first), quotient in r1:r0; also the shared body of the _ll_udiv entries. r4 holds the mode: bit 0 set returns the remainder, bit 31 set negates the result. A zero divisor returns the dividend; when both fit in signed 32 bits _s32_div_f does it; otherwise both are made positive and a 64-bit shift-and-subtract loop runs (non-restoring: after a negative partial remainder the next step adds the divisor instead).
+// Signed 64-bit divide r1:r0 / r3:r2 (low word first), quotient in r1:r0; also the shared body of the _ll_udiv
+//   entries. r4 holds the mode: bit 0 set returns the remainder, bit 31 set negates the result. A zero divisor returns
+//   the dividend; when both fit in signed 32 bits _s32_div_f does it; otherwise both are made positive and a 64-bit
+//   shift-and-subtract loop runs (non-restoring: after a negative partial remainder the next step adds the divisor
+//   instead).
     .global _ll_sdiv
     .type _ll_sdiv, @function
 _ll_sdiv:
@@ -108,7 +115,8 @@ _ll_sdiv_shift_dividend:
     cmp r1, #0
     blt _ll_sdiv_start_loop
 _ll_sdiv_shift_dividend_up:
-    // shift r1:r0 left while bit 63 is clear, one step fewer for each shift (those quotient bits are 0); keep at least one step
+    // shift r1:r0 left while bit 63 is clear, one step fewer for each shift (those quotient bits are 0); keep at
+    //   least one step
     cmp r6, #1
     beq _ll_sdiv_start_loop
     sub r6, r6, #1

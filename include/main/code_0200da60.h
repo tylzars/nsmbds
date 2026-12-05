@@ -47,9 +47,6 @@ extern u8 data_02087630;
 
 void func_ov055_021726c0(void);
 
-extern "C" {
-}
-
 BOOL func_0200565c(void);
 
 void func_0200da60(void);

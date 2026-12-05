@@ -835,20 +835,20 @@ void UnkStruct_020e90c0::func_ov128_020eaa20() {
             s32 v6;
             s32 v4;
             u8 v3;
-            s32 q;
+            s32 tblIdx;
             u8 v1;
-            s32 w = -1;
+            s32 sign = -1;
             v2 = mUnk_2520[i].mUnk_00 >> 12;
             v4 = mUnk_2520[i].mUnk_1e;
             v6 = mUnk_2520[i].mUnk_1b;
             v1 = mUnk_2520[i].mUnk_16;
             v3 = mUnk_2520[i].mUnk_1d;
             v5 = mUnk_2520[i].mUnk_04 >> 12;
-            q = v4 * 7 + v3;
+            tblIdx = v4 * 7 + v3;
             if (v1 != 0) {
-                w = 1;
+                sign = 1;
             }
-            func_ov130_02125c28(1, data_ov127_020b491c[q], v2, v5, -1, v6, 4096, 4096, 0, w);
+            func_ov130_02125c28(1, data_ov127_020b491c[tblIdx], v2, v5, -1, v6, 4096, 4096, 0, sign);
         }
     }
 }

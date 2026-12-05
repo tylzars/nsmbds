@@ -586,8 +586,8 @@ void UnkStruct_020cbb38::func_ov128_020caae4() {
             mUnk_2520[j].mUnk_00 = 0x80000;
             mUnk_2520[j].mUnk_30 = 4;
             mUnk_2520[j].mUnk_32 = 512;
-            u32 t = func_020442b0(&data_0208b5e8.mUnk_00);
-            mUnk_2520[j].mUnk_36 = (t >> 16 & 0x7fff) * 2 >> 15;
+            u32 word = func_020442b0(&data_0208b5e8.mUnk_00);
+            mUnk_2520[j].mUnk_36 = (word >> 16 & 0x7fff) * 2 >> 15;
             mUnk_2520[j].mUnk_10 = 0x999;
             mUnk_2520[j].mUnk_28 = 0;
             if (a == 0) {

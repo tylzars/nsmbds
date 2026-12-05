@@ -3,10 +3,6 @@
 #include "ov010/code_020cc2e0_ov010.h"
 #include "autoload_3/data_02085b10.h"
 
-static inline s32 func_ov010_020cccf8_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
-}
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
@@ -55,23 +51,23 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
         p++;
         q++;
     } while (q < e);
-    s32 *q2;
-    s32 *e2;
-    s32 *p2;
-    s32 *r2;
+    s32 *qSecond;
+    s32 *eSecond;
+    s32 *pSecond;
+    s32 *rSecond;
     *c = 0;
-    q2 = b + 1;
-    e2 = b + 30;
-    p2 = mUnk_2f8;
-    r2 = c + 1;
+    qSecond = b + 1;
+    eSecond = b + 30;
+    pSecond = mUnk_2f8;
+    rSecond = c + 1;
     do {
-        *q2 += MUL_FIXED12_ROUNDED(p2[2] - p2[1], 0xcc);
-        *r2 = p2[0] / 2 + p2[2] / 2 - p2[1];
-        p2++;
-        q2++;
-        r2++;
-    } while (q2 < e2);
-    *r2 = p2[0] - p2[1];
+        *qSecond += MUL_FIXED12_ROUNDED(pSecond[2] - pSecond[1], 0xcc);
+        *rSecond = pSecond[0] / 2 + pSecond[2] / 2 - pSecond[1];
+        pSecond++;
+        qSecond++;
+        rSecond++;
+    } while (qSecond < eSecond);
+    *rSecond = pSecond[0] - pSecond[1];
     if (mUnk_46c != 0) {
         s32 g;
         s32 *s;
@@ -228,17 +224,17 @@ void UnkStruct_020cc2e0B::func_ov010_020cc400() {
 
 void UnkStruct_020cc2e0B::func_ov010_020cc32c(s32 *a, s32 *b, u16 *c, s32 d) {
     Unk020cc4cc *p = mUnk_10;
-    u16 r = FX_Atan2Idx(p[30].mUnk_10 - p[25].mUnk_10, p[25].mUnk_14 - p[30].mUnk_14);
+    u16 angle = FX_Atan2Idx(p[30].mUnk_10 - p[25].mUnk_10, p[25].mUnk_14 - p[30].mUnk_14);
     s32 e;
     s32 f;
-    *c = r;
-    s32 i = r >> 4;
+    *c = angle;
+    s32 i = angle >> 4;
     s32 s = data_02080304[i * 2];
     s32 k = data_02080304[i * (u32) 2 + 1];
     e = (p[30].mUnk_10 + p[30].mUnk_04 >> 1) + ((s32) ((s64) d * s + 0x800 >> 12) << 3);
     *a = e + mUnk_04;
-    s32 w = -p[30].mUnk_14;
-    f = -(w + ((u32) (d * (s64) k + 0x800 >> 12) << 3));
+    s32 neg14 = -p[30].mUnk_14;
+    f = -(neg14 + ((u32) (d * (s64) k + 0x800 >> 12) << 3));
     *b = f + mUnk_08;
 }
 

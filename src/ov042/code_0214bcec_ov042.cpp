@@ -506,7 +506,7 @@ void UnkStruct_0214bcec::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) 
         return;
     }
     s32 v;
-    u8 r4 = ((u32) a->mUnk_3c[0] & 0x80000000) >> 31;
+    u8 r4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
     Unk0214bcecFn f1 = data_ov042_02152378;
     BOOL e1 = mCurrentFunc == f1;
     if (e1) {

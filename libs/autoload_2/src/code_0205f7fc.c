@@ -8,6 +8,7 @@
 #include "code_02065a28.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
+#include "code_0205ea1c.h"
 
 #include "autoload_3/data_02093744.h"
 #include "autoload_3/data_02093784.h"
@@ -26,9 +27,6 @@ extern void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
 extern void *NNS_SndArcGetSeqInfo(s32 seqNo);
 extern void *NNS_SndArcGetCurrent(void);
 struct NNSSndHeap;
-extern void *NNS_SndHeapAlloc(struct NNSSndHeap *heap, s32 size,
-                              void (*callback)(void *heap, s32 size, void *callback, s32 data1), void *data1,
-                              s32 data2);
 extern s32 LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, u32 waveArcNo, u32 fileId, void *heap);
 extern void WaveArcTableDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
 extern void WaveArcDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
@@ -151,7 +149,7 @@ s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
 }
 
 s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
-    Unk0205f7fcK *k;
+    u32 *k;
     void *r;
     Unk0205f7fcL *l;
 
@@ -159,7 +157,7 @@ s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
     if (k == 0) {
         return 0;
     }
-    r = NNS_SndArcGetFileAddress(k->mUnk_00);
+    r = NNS_SndArcGetFileAddress(*k);
     if (r == 0) {
         return 0;
     }
@@ -302,7 +300,7 @@ s32 NNSi_SndArcLoadSeq(u32 seqNo, u32 loadFlag, void *heap, s32 bSetAddr, void *
 }
 
 s32 NNSi_SndArcLoadSeqArc(u32 seqArcNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData) {
-    Unk0205f7fcK *k;
+    u32 *k;
     void *r;
 
     k = NNS_SndArcGetSeqArcInfo(seqArcNo);
@@ -310,12 +308,12 @@ s32 NNSi_SndArcLoadSeqArc(u32 seqArcNo, u32 loadFlag, void *heap, s32 bSetAddr, 
         return 3;
     }
     if (loadFlag & 8) {
-        r = LoadSeqArc(k->mUnk_00, heap, bSetAddr);
+        r = LoadSeqArc(*k, heap, bSetAddr);
         if (r == 0) {
             return 7;
         }
     } else {
-        r = NNS_SndArcGetFileAddress(k->mUnk_00);
+        r = NNS_SndArcGetFileAddress(*k);
     }
     if (pData != 0) {
         *pData = r;

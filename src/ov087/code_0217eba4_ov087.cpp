@@ -14,7 +14,6 @@
 #include "code_0204430c.h"
 #include "ov087/unk_types.h"
 #include "ov010/code_02108bec.h"
-#include "ov087/code_0217eba4_ov087.h"
 #include "code_0205a094.h"
 #include "ov011/code_0212b160.h"
 #include "autoload_2/code_0204c568.h"
@@ -247,4 +246,4 @@ UnkStruct_0201325c *func_ov087_0217f4c0(void) {
 Unk0204c9a4W data_ov087_0217f89c = {{func_ov087_0217f4c0, 0xe2, 0xbd}, func_ov087_0217f480};
 const Unk0200ace4 data_ov087_0217f5d0 = {0, 0x30000, 0x10000, 0x30000};
 const Unk020a47a0 data_ov087_0217f5e0 = {0, 0x50000, 0x50000, 0x90000, 4,
-                                         0, 0x21,    0,       0,       (Unk020a4820Fn) func_ov087_0217f388};
+                                         0, 0x21,    0,       0,       func_ov087_0217f388};

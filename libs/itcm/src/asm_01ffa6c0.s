@@ -15,7 +15,8 @@ OS_RestoreInterrupts:
     bx lr
     .size OS_RestoreInterrupts, . - OS_RestoreInterrupts
 
-// Sets the IRQ- and FIQ-disable bits of the cpsr to r0 (bits 0xc0, as OS_DisableInterrupts_IrqAndFiq returned them) and returns the old bits.
+// Sets the IRQ- and FIQ-disable bits of the cpsr to r0 (bits 0xc0, as OS_DisableInterrupts_IrqAndFiq returned them)
+//   and returns the old bits.
     .global OS_RestoreInterrupts_IrqAndFiq
     .type OS_RestoreInterrupts_IrqAndFiq, @function
 OS_RestoreInterrupts_IrqAndFiq:

@@ -147,8 +147,8 @@ void AlarmCallback(Unk0205e464 *arg);
 void NNSi_SndCaptureEndSleep(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureStop(void);
-s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 format, s32 input, s32 output, s32 loop,
-                         s32 rate, s32 volume, s32 panLeft, s32 panRight, s32 parts,
+s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 format, u32 input, u32 output, u32 loop,
+                         s32 rate, u32 volume, s32 panLeft, s32 panRight, s32 parts,
                          void (*callback)(void *type, void *left, s32 right, s32 length, void *format),
                          void *callbackArg);
 void NNSi_SndCaptureMain(void);

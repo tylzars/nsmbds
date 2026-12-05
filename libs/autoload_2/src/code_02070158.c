@@ -139,7 +139,7 @@ s32 WM_ReadStatus(void *statusBuf) {
         return 6;
     }
     DC_InvalidateRange(w->mUnk_04, 0x7c0);
-    MIi_CpuCopyFast((const u32 *) w->mUnk_04, (u32 *) statusBuf, 0x7c0);
+    MIi_CpuCopyFast(w->mUnk_04, statusBuf, 0x7c0);
     return 0;
 }
 

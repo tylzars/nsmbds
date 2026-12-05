@@ -14,19 +14,6 @@ extern u16 *data_ov000_020cb1e0[];
 extern u16 data_ov000_020c8884[];
 extern u16 data_ov000_020c77f8[];
 
-static inline u32 func_01fff93c_inline(u8 *a, const Unk020cac04 *p, u32 x) {
-    u8 *t;
-    u32 (*f)(void *, u32, u32);
-
-    t = a + (p->mUnk_04 >> 1);
-    if (p->mUnk_04 & 1) {
-        f = *(u32(**)(void *, u32, u32))(*t + p->mUnk_00);
-    } else {
-        f = (u32 (*)(void *, u32, u32)) p->mUnk_00;
-    }
-    return f(t, x, 0);
-}
-
 static inline void func_01fff93c_inlineB(u8 *a, const Unk020cac04 *p) {
     u8 *t;
     void (*f)(void *);

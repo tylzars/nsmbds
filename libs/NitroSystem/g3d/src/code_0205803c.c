@@ -1,6 +1,5 @@
 #include "code_0205803c.h"
 
-
 // Sets the color of a light.
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb) {
     NNS_G3dGlb.mLightColor[lightId] = rgb | (lightId << 30);

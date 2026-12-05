@@ -297,35 +297,35 @@ void UnkStruct_020ccd94::func_ov129_020cf914(s32 a) {
     s32 v2 = v1 + (mUnk_3c0[a].mUnk_04 >> 15);
     s32 v3 = (v2 & 32) << 5;
     v3 += (v2 & 31) << 5;
-    u16 *v4;
+    u16 *bgScr;
     if (a == 0) {
-        v4 = (u16 *) G2_GetBG0ScrPtr() + v3;
+        bgScr = (u16 *) G2_GetBG0ScrPtr() + v3;
     } else if (a == 1) {
-        v4 = (u16 *) G2_GetBG2ScrPtr() + v3;
+        bgScr = (u16 *) G2_GetBG2ScrPtr() + v3;
     } else {
-        v4 = (u16 *) G2_GetBG3ScrPtr() + v3;
+        bgScr = (u16 *) G2_GetBG3ScrPtr() + v3;
     }
     s32 v5 = data_ov129_021150b8[a];
     for (s32 v6 = 0; v6 < 32; v6++) {
-        u8 *v11 = (u8 *) G2_GetBG3CharPtr() + (v2 << 6) + v6 * 2;
-        MIi_CpuClear16(*(u16 *) (v11 + (v5 << 1)), v4, 2);
-        v4++;
+        u8 *bg3Char = (u8 *) G2_GetBG3CharPtr() + (v2 << 6) + v6 * 2;
+        MIi_CpuClear16(*(u16 *) (bg3Char + (v5 << 1)), bgScr, 2);
+        bgScr++;
     }
     s32 v7 = v1 + ((mUnk_3c0[a].mUnk_04 + 0xe0000) >> 15);
     s32 v8 = (v7 & 32) << 5;
     v8 += (v7 & 31) << 5;
-    u16 *v9;
+    u16 *subBgScr;
     if (a == 0) {
-        v9 = (u16 *) G2S_GetBG0ScrPtr() + v8;
+        subBgScr = (u16 *) G2S_GetBG0ScrPtr() + v8;
     } else if (a == 1) {
-        v9 = (u16 *) G2S_GetBG2ScrPtr() + v8;
+        subBgScr = (u16 *) G2S_GetBG2ScrPtr() + v8;
     } else {
-        v9 = (u16 *) G2S_GetBG3ScrPtr() + v8;
+        subBgScr = (u16 *) G2S_GetBG3ScrPtr() + v8;
     }
     for (s32 v10 = 0; v10 < 32; v10++) {
-        u8 *v11 = (u8 *) G2_GetBG3CharPtr() + (v7 << 6) + v10 * 2;
-        MIi_CpuClear16(*(u16 *) (v11 + (v5 << 1)), v9, 2);
-        v9++;
+        u8 *bg3Char = (u8 *) G2_GetBG3CharPtr() + (v7 << 6) + v10 * 2;
+        MIi_CpuClear16(*(u16 *) (bg3Char + (v5 << 1)), subBgScr, 2);
+        subBgScr++;
     }
 }
 

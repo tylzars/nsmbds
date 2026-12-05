@@ -319,7 +319,7 @@ void UnkStruct_020c970c::func_ov129_020cb658() {
                 func_ov129_020b8ef4(112, y, func_ov129_020cc260(i), 0, 0, 1, 60);
                 func_ov127_02099e54(data_ov129_0211bc44[29], 128, y, 0);
                 x += 96;
-                a = *((&data_020887f0));
+                a = data_020887f0;
                 c = func_ov129_020cc260(a) - func_ov129_020cc260(i);
                 if (c < 0) {
                     c = -c;

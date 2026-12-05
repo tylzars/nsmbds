@@ -344,7 +344,6 @@ UnkStruct_021284e8 *func_020205ec(void);
 UnkStruct_021284e8 *func_02020608(u32 a);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
-u8 func_0201f000(UnkStruct_02039208 *a);
 Unk0201eef8A *func_0201eef8(u32 a, s32 *b);
 
 extern u8 data_ov000_020cace0[];
@@ -358,7 +357,7 @@ extern const s16 data_02080304[];
 extern u8 data_ov000_020ca850;
 
 void func_ov054_021646e0(s32 a, s32 b);
-s32 func_020200d4(s8 a, s32 b);
+s32 func_020200d4(s32 a, s32 b);
 
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);

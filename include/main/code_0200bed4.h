@@ -14,14 +14,14 @@ struct Unk0200bed4A {
             u16 mUnk_02;
         };
         struct {
-            u32 y : 8;
+            u32 mY : 8;
             u32 mUnk_08 : 2;
-            u32 m : 2;
+            u32 mM : 2;
             u32 mUnk_0c : 1;
             u32 mUnk_0d : 1;
             u32 mUnk_0e : 2;
-            u32 x : 9;
-            u32 a : 5;
+            u32 mX : 9;
+            u32 mA : 5;
             u32 mUnk_1e : 2;
         };
     };
@@ -32,9 +32,9 @@ struct Unk0200bed4A {
             u16 mUnk_06;
         };
         struct {
-            u32 t : 10;
-            u32 p : 2;
-            u32 l : 4;
+            u32 mT : 10;
+            u32 mP : 2;
+            u32 mL : 4;
             u32 mUnk_10 : 16;
         };
     };

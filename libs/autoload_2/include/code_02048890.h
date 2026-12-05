@@ -32,10 +32,6 @@ typedef struct Unk02048890M {
     /* 14 */ Unk02048890D mUnk_14;
 } Unk02048890M;
 
-typedef struct Unk02048890Q {
-    u8 mUnk_00[2];
-} Unk02048890Q;
-
 typedef struct Unk02048c50 {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u16 mUnk_04;

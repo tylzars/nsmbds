@@ -12,9 +12,8 @@
 #include "code_0206c648.h"
 #include "code_02065cb0.h"
 #include "code_020659f8.h"
+#include "code_02067510.h"
 #include "autoload_3/data_02093550.h"
-typedef void (*SNDAlarmHandler)(void *);
-extern void SND_SetupAlarm(s32 a, u32 b, u32 c, SNDAlarmHandler d, void *e);
 extern s32 SND_GetCurrentCommandTag(void);
 extern void NNS_SndFreeAlarm(s32 alarm);
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
@@ -26,8 +25,6 @@ extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
 extern s32 NNS_SndAllocAlarm(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 _u32_div_f(s32 a, s32 b);
-extern void SND_SetupChannelPcm(s32 a, s32 b, const void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
-extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 
 extern s32 sIsThreadCreated;
 extern s32 data_027e0390;
@@ -142,8 +139,8 @@ void NNSi_SndCaptureStop(void) {
     g->mUnk_00 = 0;
 }
 
-s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 format, s32 input, s32 output, s32 loop,
-                         s32 rate, s32 volume, s32 panLeft, s32 panRight, s32 parts,
+s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 format, u32 input, u32 output, u32 loop,
+                         s32 rate, u32 volume, s32 panLeft, s32 panRight, s32 parts,
                          void (*callback)(void *type, void *left, s32 right, s32 length, void *format),
                          void *callbackArg) {
     s32 fp;
@@ -269,7 +266,8 @@ void NNS_SndCaptureCreateThread(s32 a) {
     }
     data_027e0390 = 0;
     OS_InitMessageQueue(&sMesgQ, data_02093570, 8);
-    OS_CreateThread(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
+    OS_CreateThread(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + sizeof(data_027e0434),
+                    sizeof(data_027e0434), a);
     sIsThreadCreated = 1;
     OS_WakeupThreadDirect(&data_02093684);
 }

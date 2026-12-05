@@ -1,6 +1,5 @@
 #include "code_020801c4.h"
-
-extern "C" void CTRDG_EraseAgbFlashChip(void);
+#include "code_0207fcd4.h"
 
 extern "C" void func_020801c4(u32 a, u32 b, u32 c, void (*d)(u32)) {
     try {

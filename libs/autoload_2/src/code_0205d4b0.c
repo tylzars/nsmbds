@@ -12,37 +12,19 @@
 #include "code_0206c648.h"
 #include "code_02065cb0.h"
 #include "code_020659f8.h"
+#include "code_02067510.h"
+#include "code_02067a80.h"
+#include "code_020679d8.h"
+#include "code_02067ce0.h"
+#include "code_0205ea1c.h"
 #include "autoload_3/data_02093550.h"
 #include "autoload_3/data_02092be0.h"
 #include "autoload_3/data_02093044.h"
-typedef void (*SNDAlarmHandler)(void *);
 extern s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
-extern void SND_SetPlayerVolume(s32 a, s32 b);
-extern void SND_StopSeq(s32 a);
 extern void SND_PauseSeq(u32 a, u32 b);
-extern void SND_PrepareSeq(s32 a, const void *b, u32 c, const void *d);
-extern void SND_SetTrackAllocatableChannel(s32 a, u32 b, u32 c);
-extern s32 SND_GetCurrentCommandTag(void);
 extern u32 SND_GetPlayerStatus(void);
-extern u32 SND_IsFinishedCommandTag(u32 tag);
-extern void SND_StartPreparedSeq(s32 a);
 extern void SND_SetPlayerGlobalVariable(u32 a, u32 b);
-extern void SND_SetPlayerLocalVariable(s32 a, s32 b, s32 c);
-extern void SND_SetPlayerTempoRatio(s32 a, s32 b);
-extern void SND_SetTrackPan(s32 a, u32 b, s32 c);
-extern void SND_SetTrackPitch(s32 a, u32 b, s32 c);
-extern void SND_SetTrackVolume(s32 a, u32 b, s32 c);
-extern void SND_SetTrackMuteEx(s32 a, u32 b, s32 c);
-extern void SND_SetPlayerChannelPriority(s32 a, s32 b);
-struct NNSSndHeap;
-extern s32 NNS_SndHeapClear(struct NNSSndHeap *heap);
-
 extern s16 sStrmPlayer[];
-
-extern void *NNS_SndHeapAlloc(struct NNSSndHeap *heap, s32 size,
-                              void (*callback)(void *heap, s32 size, void *callback, s32 data1), void *data1,
-                              s32 data2);
-extern struct NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 
 void ShutdownPlayer(NNSSndSeqPlayer *seq) {
     NNSSndHandle *h = seq->mHandle;
@@ -212,9 +194,6 @@ NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s
     return p;
 }
 
-static inline s32 func_0205d8d4_inline(s32 v) {
-    return sStrmPlayer[v];
-}
 void NNSi_SndPlayerMain(void) {
     u32 mask = SND_GetPlayerStatus();
     NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&data_02092bf8, 0);
@@ -236,10 +215,10 @@ void NNSi_SndPlayerMain(void) {
         } else {
             NNSi_SndFaderUpdate(&p->mFader);
             {
-                s32 v1 = func_0205d8d4_inline(p->mExtVolume);
-                s32 v2 = func_0205d8d4_inline(p->mInitVolume);
-                s32 v3 = func_0205d8d4_inline(p->mPlayer->mVolume);
-                s32 v4 = func_0205d8d4_inline(NNSi_SndFaderGet(&p->mFader) >> 8);
+                s32 v1 = sStrmPlayer[p->mExtVolume];
+                s32 v2 = sStrmPlayer[p->mInitVolume];
+                s32 v3 = sStrmPlayer[p->mPlayer->mVolume];
+                s32 v4 = sStrmPlayer[NNSi_SndFaderGet(&p->mFader) >> 8];
                 v = v4 + (v3 + (v2 + v1));
             }
             if (v < -723) {

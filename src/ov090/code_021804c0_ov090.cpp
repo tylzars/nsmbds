@@ -132,13 +132,13 @@ void UnkStruct_02184eec::func_ov090_02180bf4(u16 a) {
 }
 
 s32 UnkStruct_02184eec::func_ov090_02180bd4() {
-    u32 a;
-    s32 b;
-    b = mUnk_6e6;
-    a = mUnk_6e4;
-    a = (s16) a;
-    b = -b;
-    return (b << 16 >> 18) - a;
+    u32 first;
+    s32 second;
+    second = mUnk_6e6;
+    first = mUnk_6e4;
+    first = (s16) first;
+    second = -second;
+    return (second << 16 >> 18) - first;
 }
 
 s32 UnkStruct_02184eec::func_ov090_02180b0c() {

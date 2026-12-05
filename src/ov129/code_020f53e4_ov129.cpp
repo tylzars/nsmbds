@@ -574,19 +574,19 @@ void UnkStruct_020f53e4::func_ov129_020f8484(s32 a) {
         if (y <= 8) {
             mUnk_1bc[a].mUnk_04 = 0x8000;
         }
-        s32 p;
-        s32 q;
-        p = (mUnk_1bc[a].mUnk_00 >> 12) - func_ov129_020f8484_inline1(v2);
-        q = (mUnk_1bc[a].mUnk_04 >> 12) - func_ov129_020f8484_inline2(v2);
-        mUnk_1bc[a].mUnk_10 = p << 12;
-        mUnk_1bc[a].mUnk_14 = q << 12;
-        p = 128 - (mUnk_1bc[a].mUnk_00 >> 12);
-        q = 32 - (mUnk_1bc[a].mUnk_04 >> 12);
-        s32 r = func_02046030(p * p + q * q);
+        s32 dx;
+        s32 dy;
+        dx = (mUnk_1bc[a].mUnk_00 >> 12) - func_ov129_020f8484_inline1(v2);
+        dy = (mUnk_1bc[a].mUnk_04 >> 12) - func_ov129_020f8484_inline2(v2);
+        mUnk_1bc[a].mUnk_10 = dx << 12;
+        mUnk_1bc[a].mUnk_14 = dy << 12;
+        dx = 128 - (mUnk_1bc[a].mUnk_00 >> 12);
+        dy = 32 - (mUnk_1bc[a].mUnk_04 >> 12);
+        s32 rootSum = func_02046030(dx * dx + dy * dy);
         s32 v7 = mUnk_1bc[a].mUnk_2c;
-        mUnk_1bc[a].mUnk_2c = r;
-        if (v2 == data_020887f0 && r > v7) {
-            if (r > v7 + 10) {
+        mUnk_1bc[a].mUnk_2c = rootSum;
+        if (v2 == data_020887f0 && rootSum > v7) {
+            if (rootSum > v7 + 10) {
                 mUnk_1bc[a].mUnk_28 = func_ov130_02123178(mUnk_1bc[a].mUnk_28, 1, 0x122, 0);
             } else {
                 mUnk_1bc[a].mUnk_28 = func_ov130_02123178(mUnk_1bc[a].mUnk_28, 1, 0x123, 0);

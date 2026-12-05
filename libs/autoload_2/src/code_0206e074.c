@@ -6,7 +6,7 @@
 #include "code_01ff81a8.h"
 #include "code_02064dd8.h"
 #include "code_02068ad8.h"
-#include "code_02067258.h"
+#include "code_02067330.h"
 #include "code_0206f010.h"
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
@@ -14,13 +14,13 @@
 #include "autoload_3/data_02096260.h"
 #include "autoload_3/data_02096900.h"
 #include "autoload_3/data_02094264.h"
+#include "code_01ff8548.h"
 
 extern void CARD_GetBackupSectorSize(u32 a);
 extern void func_020045ec(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
 struct OSThreadQueue;
-extern void OS_WakeupThread(struct OSThreadQueue *a);
 extern void MI_StopDma(u32 a);
 extern u32 OS_GetDTCMAddress(void);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -547,7 +547,7 @@ void CARDi_InitCommon(void) {
     *(volatile s32 *) &p->mLockRef = 0;
     p->mLockTarget = 0;
     p->mCmd = (Unk0206e084B *) data_02096280;
-    MIi_CpuClearFast(0, (u32 *)data_02096280, 0x60);
+    MIi_CpuClearFast(0, data_02096280, 0x60);
     DC_FlushRange(data_02096280, 0x60);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         MI_CpuCopy8(&((OSSystemWork *) 0x027ffc00)->mRomHeader, (void *) 0x027ffa80, 0x160);
@@ -555,7 +555,8 @@ void CARDi_InitCommon(void) {
     p->mLockQueue.mHead = (p->mLockQueue.mTail = 0);
     p->mBusyQ.mHead = (p->mBusyQ.mTail = 0);
     p->mPriority = 4;
-    OS_CreateThread(&p->mThread, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + 0x400, 0x400, p->mPriority);
+    OS_CreateThread(&p->mThread, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + sizeof(data_02096500),
+                    sizeof(data_02096500), p->mPriority);
     OS_WakeupThreadDirect(&p->mThread);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))CARDi_OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {

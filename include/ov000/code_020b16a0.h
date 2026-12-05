@@ -56,4 +56,3 @@ extern s32 *data_ov000_020cad20;
 extern Unk020b16a0C *data_ov000_020c7bd8[];
 extern Unk020b16a0C *data_ov000_020c7c2c[];
 extern const s16 data_02080304[];
-

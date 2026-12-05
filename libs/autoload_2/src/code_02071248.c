@@ -42,7 +42,7 @@ s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 
     if (k == 0) {
         x = func_0206f480();
     }
-    MIi_CpuClearFast(0, (u32 *) dsInfo, 0x820);
+    MIi_CpuClearFast(0, dsInfo, 0x820);
     dsInfo->mWriteIndex = 0;
     dsInfo->mSendIndex = 0;
     dsInfo->mReadIndex = 0;

@@ -383,133 +383,133 @@ BOOL UnkStruct_021330a4::func_ov020_0213078c(s32 a) {
 }
 
 BOOL UnkStruct_021330a4::func_ov020_02130428() {
-    s32 b;
+    s32 segmentB;
     s32 x;
-    s32 c;
-    Unk021330a4A *p;
-    Unk021330a4A *q;
-    s32 s1;
-    s32 h;
-    s32 w;
-    s32 acc;
-    s32 a0;
-    s32 s0;
-    s32 am;
-    s32 o2;
-    u32 e;
-    s32 g;
-    s32 j;
-    s32 l;
-    s32 m;
-    s32 vv;
-    u32 n;
-    s32 t;
-    s32 u;
-    s32 y;
-    b = mUnk_8b0;
-    c = mUnk_8b5;
-    n = b * 2 + c * 4;
-    n += mUnk_834[0].mUnk_08;
-    n += mUnk_834[1].mUnk_08;
-    am = data_02088bd8;
-    if (n == 0) {
-        e = 0;
+    s32 segmentC;
+    Unk021330a4A *entryA;
+    Unk021330a4A *entryB;
+    s32 slopeB;
+    s32 start;
+    s32 startB;
+    s32 sum;
+    s32 sumB;
+    s32 slopeA;
+    s32 seed;
+    s32 endB;
+    u32 offset;
+    s32 deltaA;
+    s32 posA;
+    s32 area;
+    s32 rate;
+    s32 total;
+    u32 span;
+    s32 posB;
+    s32 deltaB;
+    s32 posC;
+    segmentB = mUnk_8b0;
+    segmentC = mUnk_8b5;
+    span = segmentB * 2 + segmentC * 4;
+    span += mUnk_834[0].mUnk_08;
+    span += mUnk_834[1].mUnk_08;
+    seed = data_02088bd8;
+    if (span == 0) {
+        offset = 0;
     } else {
-        e = FX_ModS32(am & 0x7fffffff, n);
+        offset = FX_ModS32(seed & 0x7fffffff, span);
     }
-    p = mUnk_890;
-    x = c;
-    acc = 0;
-    s0 = p->mUnk_06;
-    if (e < c) {
-        mUnk_8b2 = c - e;
-        g = s0 * e;
-        mUnk_89c = g;
-        mUnk_8a0 += (s32) (e * g) >> 1;
+    entryA = mUnk_890;
+    x = segmentC;
+    sum = 0;
+    slopeA = entryA->mUnk_06;
+    if (offset < segmentC) {
+        mUnk_8b2 = segmentC - offset;
+        deltaA = slopeA * offset;
+        mUnk_89c = deltaA;
+        mUnk_8a0 += (s32) (offset * deltaA) >> 1;
         return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130974, 0);
     }
-    acc += (c * (s0 * c)) >> 1;
-    h = c;
-    if (b != 0) {
-        x = c + b;
-        if (e < x) {
-            j = e - c;
-            mUnk_8b2 = b - j;
-            l = mUnk_890->mUnk_04 * j;
-            l += acc;
-            mUnk_8a0 += l;
+    sum += (segmentC * (slopeA * segmentC)) >> 1;
+    start = segmentC;
+    if (segmentB != 0) {
+        x = segmentC + segmentB;
+        if (offset < x) {
+            posA = offset - segmentC;
+            mUnk_8b2 = segmentB - posA;
+            area = mUnk_890->mUnk_04 * posA;
+            area += sum;
+            mUnk_8a0 += area;
             return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_021308e0, 0);
         }
-        h = x;
-        acc += p->mUnk_04 * b;
+        start = x;
+        sum += entryA->mUnk_04 * segmentB;
     }
-    x += c;
-    if (e < x) {
-        j = e - h;
-        mUnk_8b2 = c - j;
-        m = mUnk_890->mUnk_04;
-        l = s0 * j;
-        mUnk_89c = m - l;
-        vv = m * j - ((j * l) >> 1);
-        vv += acc;
-        mUnk_8a0 += vv;
+    x += segmentC;
+    if (offset < x) {
+        posA = offset - start;
+        mUnk_8b2 = segmentC - posA;
+        rate = mUnk_890->mUnk_04;
+        area = slopeA * posA;
+        mUnk_89c = rate - area;
+        total = rate * posA - ((posA * area) >> 1);
+        total += sum;
+        mUnk_8a0 += total;
         return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
     }
-    n = p->mUnk_08;
-    h = x;
-    x += n;
-    if (e < x) {
-        mUnk_8b2 = n - (e - h);
+    span = entryA->mUnk_08;
+    start = x;
+    x += span;
+    if (offset < x) {
+        mUnk_8b2 = span - (offset - start);
         return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213078c, 0);
     }
-    h = x;
-    x += c;
-    mUnk_8a0 = p->mUnk_00;
+    start = x;
+    x += segmentC;
+    mUnk_8a0 = entryA->mUnk_00;
     mUnk_8b7 = 1;
     mUnk_890 = &mUnk_834[mUnk_8b7];
-    q = mUnk_890;
-    s1 = q->mUnk_06;
-    a0 = 0;
-    if (e < x) {
-        t = e - h;
-        mUnk_8b2 = c - t;
-        u = s1 * t;
-        mUnk_89c = u;
-        mUnk_8a0 += (t * u) >> 1;
+    entryB = mUnk_890;
+    slopeB = entryB->mUnk_06;
+    sumB = 0;
+    if (offset < x) {
+        posB = offset - start;
+        mUnk_8b2 = segmentC - posB;
+        deltaB = slopeB * posB;
+        mUnk_89c = deltaB;
+        mUnk_8a0 += (posB * deltaB) >> 1;
         return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_02130974, 0);
     }
-    a0 += (c * (s1 * c)) >> 1;
-    w = x;
-    if (b != 0) {
-        x += b;
-        if (e < x) {
-            y = e - w;
-            mUnk_8b2 = b - y;
-            l = mUnk_890->mUnk_04 * y;
-            l += a0;
-            mUnk_8a0 += l;
+    sumB += (segmentC * (slopeB * segmentC)) >> 1;
+    startB = x;
+    if (segmentB != 0) {
+        x += segmentB;
+        if (offset < x) {
+            posC = offset - startB;
+            mUnk_8b2 = segmentB - posC;
+            area = mUnk_890->mUnk_04 * posC;
+            area += sumB;
+            mUnk_8a0 += area;
             return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_021308e0, 0);
         }
-        w = x;
-        a0 = q->mUnk_04 * b + a0;
+        startB = x;
+        sumB = entryB->mUnk_04 * segmentB + sumB;
     }
-    o2 = x + c;
-    if (e < o2) {
-        y = e - w;
-        mUnk_8b2 = c - y;
-        m = mUnk_890->mUnk_04;
-        l = s1 * y;
-        mUnk_89c = m - l;
-        vv = m * y - ((y * l) >> 1);
-        vv += a0;
-        mUnk_8a0 += vv;
+    endB = x + segmentC;
+    if (offset < endB) {
+        posC = offset - startB;
+        mUnk_8b2 = segmentC - posC;
+        rate = mUnk_890->mUnk_04;
+        area = slopeB * posC;
+        mUnk_89c = rate - area;
+        total = rate * posC - ((posC * area) >> 1);
+        total += sumB;
+        mUnk_8a0 += total;
         return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213083c, 0);
     }
-    y = q->mUnk_08 - (e - o2);
-    if (y == 0) {
-        y = 1;
+    posC = entryB->mUnk_08 - (offset - endB);
+    if (posC == 0) {
+        posC = 1;
     }
-    mUnk_8b2 = y;
+    mUnk_8b2 = posC;
     return SetCurrentFunc(&UnkStruct_021330a4::func_ov020_0213078c, 0);
 }
 
