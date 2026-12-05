@@ -38,20 +38,20 @@ public:
     void func_ov005_020cc4a4();
     void func_ov005_020cc5bc();
     void func_ov005_020cc664();
-    void func_ov005_020cc75c();
-    void func_ov005_020cc77c();
+    void AdvanceStateTimer();
+    void AdvanceState1();
 
     /* 64 */ UnkStruct_020141b8 mUnk_64;
     /* dc */ void *mUnk_dc;
     /* e0 */ s32 mUnk_e0;
-    /* e4 */ s32 mUnk_e4;
-    /* e8 */ s32 mUnk_e8;
-    /* ec */ u32 mUnk_ec;
-    /* f0 */ s32 mUnk_f0;
-    /* f4 */ s32 mUnk_f4;
+    /* e4 */ s32 mState;
+    /* e8 */ s32 mTimer;
+    /* ec */ u32 mCheckMask;
+    /* f0 */ s32 mTableBitCount;
+    /* f4 */ s32 mSelectedIndex;
 };
 
 UnkStruct_0201325c *func_ov005_020cccf0(void);
 
-extern const u32 data_ov005_020ccd18[4];
-extern const s32 data_ov005_020ccd28[4];
+extern const u32 gCheckMaskBits[4];
+extern const s32 gCheckBitValues[4];

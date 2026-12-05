@@ -113,7 +113,7 @@ void func_02023460(void) {
         func_02021654();
         data_0208b534 = 23;
         func_0200a594();
-        a = data_02087650[data_02087634].mUnk_00;
+        a = data_02087650[data_02087634].mDownBits;
         data_0208b530 = a;
         b = data_0208b52c;
         data_0208b538[b] = a;

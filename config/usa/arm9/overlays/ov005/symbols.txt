@@ -5,8 +5,8 @@ _ZN18UnkStruct_020cccc819func_ov005_020cc404Ev kind:function(arm,size=0xa0) addr
 _ZN18UnkStruct_020cccc819func_ov005_020cc4a4Ev kind:function(arm,size=0x118) addr:0x020cc4a4
 _ZN18UnkStruct_020cccc819func_ov005_020cc5bcEv kind:function(arm,size=0xa8) addr:0x020cc5bc
 _ZN18UnkStruct_020cccc819func_ov005_020cc664Ev kind:function(arm,size=0xf8) addr:0x020cc664
-_ZN18UnkStruct_020cccc819func_ov005_020cc75cEv kind:function(arm,size=0x20) addr:0x020cc75c
-_ZN18UnkStruct_020cccc819func_ov005_020cc77cEv kind:function(arm,size=0x18) addr:0x020cc77c
+_ZN18UnkStruct_020cccc817AdvanceStateTimerEv kind:function(arm,size=0x20) addr:0x020cc75c
+_ZN18UnkStruct_020cccc813AdvanceState1Ev kind:function(arm,size=0x18) addr:0x020cc77c
 _ZN18UnkStruct_020cccc87func_v6Ev kind:function(arm,size=0xac) addr:0x020cc794
 _ZN18UnkStruct_020cccc87func_v9Ev kind:function(arm,size=0x94) addr:0x020cc840
 _ZN18UnkStruct_020cccc88func_v12Ev kind:function(arm,size=0x4) addr:0x020cc8d4
@@ -16,7 +16,7 @@ _ZN18UnkStruct_020cccc8D0Ev kind:function(arm,size=0x34) addr:0x020ccc68
 _ZN18UnkStruct_020cccc8D1Ev kind:function(arm,size=0x2c) addr:0x020ccc9c
 _ZN18UnkStruct_020cccc8C1Ev kind:function(arm,size=0x28) addr:0x020cccc8
 _Z19func_ov005_020cccf0v kind:function(arm,size=0x28) addr:0x020cccf0
-data_ov005_020ccd18 kind:data(any) addr:0x020ccd18
-data_ov005_020ccd28 kind:data(any) addr:0x020ccd28
+gCheckMaskBits kind:data(any) addr:0x020ccd18
+gCheckBitValues kind:data(any) addr:0x020ccd28
 data_ov005_020ccd40 kind:data(any) addr:0x020ccd40 ambiguous
 _ZTV18UnkStruct_020cccc8 kind:data(word[20]) addr:0x020ccd48

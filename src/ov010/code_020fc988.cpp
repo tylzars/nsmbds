@@ -4346,7 +4346,7 @@ BOOL UnkStruct_021284e8::func_ov010_02118554() {
                     mUnk_bad++;
                     break;
                 case 3:
-                    if (data_ov000_020cbfc0[v3] == 0 || (data_02087650[data_02087634].mUnk_02 & 0x2000) != 0) {
+                    if (data_ov000_020cbfc0[v3] == 0 || (data_02087650[data_02087634].mPressedBits & 0x2000) != 0) {
                         mUnk_bad++;
                         data_02088f48.mUnk_5be[v3] |= 5;
                     }

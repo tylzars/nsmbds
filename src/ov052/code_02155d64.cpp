@@ -264,7 +264,7 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
                 break;
         }
     } else {
-        u16 e = data_02087650[0].mUnk_02;
+        u16 e = data_02087650[0].mPressedBits;
         if (e & 1) {
             mUnk_70 = 3;
             mUnk_9a = 2;

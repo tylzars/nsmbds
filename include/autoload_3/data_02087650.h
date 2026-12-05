@@ -3,8 +3,8 @@
 #include "types.h"
 
 struct Unk02087650 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u16 mDownBits;
+    /* 02 */ u16 mPressedBits;
 };
 
 extern Unk02087650 data_02087650[4];

@@ -68,9 +68,9 @@ s32 UnkStruct_020e5830::func_v6() {
     if (data_02088f48.func_02007cb0() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mUnk_00 & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         func_020131fc(2, 0);
-    } else if ((data_02087650[data_02087634].mUnk_02 & 1) != 0) {
+    } else if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
         if (mUnk_68 < 3) {
             func_02012e08(mUnk_68, 0, &data_02088bdc);
             func_020131fc(func_02012934(mUnk_68), data_02088bdc.mUnk_20);
@@ -81,7 +81,7 @@ s32 UnkStruct_020e5830::func_v6() {
             }
         }
     } else {
-        u16 k = data_02087648[0];
+        u16 k = gRepeatBits[0];
         if ((k & 0x80) != 0) {
             mUnk_68 = mUnk_68 + 1;
             if (mUnk_68 > 3) {

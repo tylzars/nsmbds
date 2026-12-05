@@ -127,7 +127,7 @@ s32 UnkStruct_020e5888::func_v9() {
 }
 
 s32 UnkStruct_020e5888::func_v6() {
-    if ((u16) (data_02087650[data_02087634].mUnk_00 & 0xc) != 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) != 0xc) {
         return 1;
     }
     func_02011e3c(0x1e);

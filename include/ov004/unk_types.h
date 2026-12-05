@@ -12,19 +12,19 @@ public:
     void func_ov004_020cc5e8();
     void func_ov004_020cc5e4();
     void func_ov004_020cc6a8();
-    void func_ov004_020cc720();
+    void AdvanceState();
     void func_ov004_020cc90c();
 
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mState;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mYFixed;
+    /* 10 */ s32 mPrevYFixed;
+    /* 14 */ s32 mX;
+    /* 18 */ s32 mTargetY;
+    /* 1c */ u8 mSlotIndex;
     /* 1d */ u8 pad_1d[3];
 };
 
@@ -37,7 +37,6 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v12();
-
 };
 
 class UnkStruct_020ccb0c : public UnkStruct_020a0edc {
@@ -48,13 +47,13 @@ public:
     virtual s32 func_v3();
     virtual s32 func_v6();
     virtual s32 func_v9();
-    void func_ov004_020cc7ac();
-    void func_ov004_020cc89c();
+    void AdvanceState1();
+    void AdvanceState0();
 
-    /* 120 */ UnkStruct_020ccaf4 mUnk_120[8];
+    /* 120 */ UnkStruct_020ccaf4 mSlots[8];
     /* 220 */ UnkStruct_020141b8 mUnk_220;
-    /* 298 */ s32 mUnk_298;
-    /* 29c */ s32 mUnk_29c;
-    /* 2a0 */ s32 mUnk_2a0;
+    /* 298 */ s32 mState;
+    /* 29c */ s32 mStateTimer;
+    /* 2a0 */ s32 mSelectedIndex;
     /* 2a4 */ s32 mUnk_2a4;
 };

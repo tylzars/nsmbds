@@ -346,7 +346,7 @@ void func_ov008_020e2640(void) {
         }
         case 5:
         case 6: {
-            u16 v1 = data_02087650[data_02087634].mUnk_02;
+            u16 v1 = data_02087650[data_02087634].mPressedBits;
             if ((v1 & 0x20) != 0) {
                 if (data_ov008_020f15b0 == 0) {
                     return;
@@ -408,7 +408,7 @@ void func_ov008_020e2640(void) {
                 data_ov008_020f15b8 = data_ov008_020f15b8 - 1;
                 return;
             }
-            if ((data_02087650[data_02087634].mUnk_02 & 1) == 0) {
+            if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
                 return;
             }
             func_02012398(0xe9, 0);

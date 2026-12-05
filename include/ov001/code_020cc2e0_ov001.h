@@ -15,15 +15,15 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v12();
-    void func_ov001_020cc328();
-    void func_ov001_020cc4b4();
+    void RefreshResultMasks();
+    void RefreshSelectionTiles();
 
-    /* 64 */ u32 mUnk_64[5];
-    /* 78 */ u16 mUnk_78;
-    /* 7a */ u8 mUnk_7a;
-    /* 7b */ u8 mUnk_7b;
+    /* 64 */ u32 mResultMasks[5];
+    /* 78 */ u16 mTimer;
+    /* 7a */ u8 mState;
+    /* 7b */ u8 mSelectedIndex;
     /* 7c */ u8 mUnk_7c;
-    /* 7d */ u8 mUnk_7d;
-    /* 7e */ u8 mUnk_7e;
+    /* 7d */ u8 mStateHoldTimer;
+    /* 7e */ u8 mState5Timer;
     /* 7f */ u8 pad_7f;
 };

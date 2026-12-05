@@ -10,8 +10,8 @@ UnkStruct_0201325c *func_ov007_020cc5d8(void) {
 }
 
 Unk0204c9a4V data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
-u16 data_ov007_020cc628[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
-s32 data_ov007_020cc634[6] = {0, 1, 10, 11, 9, 8};
+u16 gChoiceValues[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
+s32 gChoiceTargetIndices[6] = {0, 1, 10, 11, 9, 8};
 
 s32 UnkStruct_020cc5d8::func_v0() {
     GX_ResetBankForBG();
@@ -39,19 +39,19 @@ s32 UnkStruct_020cc5d8::func_v0() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG1OFS = 0;
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
-    mUnk_64 = 0;
+    mSelectedIndex = 0;
     for (s32 i = 0; i < 6; i++) {
         s32 j;
-        u16 a = ((u16 *) data_020876b0)[data_ov007_020cc634[i]];
+        u16 a = ((u16 *) data_020876b0)[gChoiceTargetIndices[i]];
         for (j = 0; j < 6; j++) {
-            if (a == data_ov007_020cc628[j]) {
+            if (a == gChoiceValues[j]) {
                 break;
             }
         }
         if (j == 6) {
             j = 0;
         }
-        mUnk_68[i] = j;
+        mChoiceIndices[i] = j;
     }
     return 1;
 }
@@ -70,26 +70,25 @@ s32 UnkStruct_020cc5d8::func_v6() {
     if (data_02088f48.func_02007cb0() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mUnk_00 & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         for (s32 i = 0; i < 6; i++) {
-            ((u16 *) data_020876b0)[data_ov007_020cc634[i]] = data_ov007_020cc628[mUnk_68[i]];
+            ((u16 *) data_020876b0)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
         }
         func_020131fc(2, 0);
     }
-    func_0200a42c(&mUnk_64, 6);
-    func_0200a3d0(&mUnk_68[mUnk_64], 6);
+    func_0200a42c(&mSelectedIndex, 6);
+    func_0200a3d0(&mChoiceIndices[mSelectedIndex], 6);
     s32 k;
-    u16 b = data_02087650[data_02087634].mUnk_02;
+    u16 b = data_02087650[data_02087634].mPressedBits;
     if ((b & 0xf03) != 0) {
         for (k = 0; k < 6; k++) {
-            if (b == data_ov007_020cc628[k]) {
+            if (b == gChoiceValues[k]) {
                 break;
             }
         }
         if (k < 6) {
-            mUnk_68[mUnk_64] = k;
+            mChoiceIndices[mSelectedIndex] = k;
         }
     }
     return 1;
 }
-

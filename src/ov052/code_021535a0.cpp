@@ -63,7 +63,6 @@ void *data_ov052_0215b794[3] = {data_ov052_0215b8b4, data_ov052_0215b8c4, data_o
 s32 data_ov052_0215b7ac[3] = {0x7, 0x8, 0x9};
 void *data_ov052_0215b7a0[3] = {data_ov052_0215b924, data_ov052_0215b8d4, data_ov052_0215b8f4};
 
-
 UnkStruct_0201325c *func_ov052_02155d3c(void) {
     return new UnkStruct_0215ae64();
 }
@@ -385,7 +384,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
 
     } else {
         i = (&data_02087650[0]);
-        g = *((volatile u16 *) (&i->mUnk_02));
+        g = *((volatile u16 *) (&i->mPressedBits));
         if ((g & 1) != 0) {
             if (f == 4) {
                 mUnk_64 = 17;
@@ -599,7 +598,7 @@ void UnkStruct_0215ae64::func_ov052_0215476c() {
                 break;
         }
     } else {
-        c = data_02087650[0].mUnk_02;
+        c = data_02087650[0].mPressedBits;
         if ((c & 2) != 0) {
             if (data_ov052_0215c884 == 0) {
                 mUnk_68 = 1;
@@ -811,8 +810,8 @@ void UnkStruct_0215ae64::func_ov052_02153d5c() {
         for (i = 0; i < 8; i++) {
             u8 e;
             if (i == c - 2 ||
-                ((i >> 1) == mUnk_65 && (((i & 1) == 0 && (data_02087650[data_02087634].mUnk_00 & 0x20) != 0) ||
-                                         ((i & 1) == 1 && (data_02087650[data_02087634].mUnk_00 & 0x10) != 0)))) {
+                ((i >> 1) == mUnk_65 && (((i & 1) == 0 && (data_02087650[data_02087634].mDownBits & 0x20) != 0) ||
+                                         ((i & 1) == 1 && (data_02087650[data_02087634].mDownBits & 0x10) != 0)))) {
                 e = 1;
             } else {
                 e = 2;
@@ -968,8 +967,8 @@ void UnkStruct_0215ae64::func_ov052_02153a1c() {
 }
 
 void UnkStruct_0215ae64::func_ov052_021539c8() {
-    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04 + (s32) ((u32) -(data_ov052_0215aef4[data_ov052_0215c890] << 12));
-    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 + (s32) (u32) -(data_ov052_0215af00[data_ov052_0215c890] << 12);
+    mUnk_138.mUnk_04 = mUnk_12c.mUnk_04 + (s32) ((u32) - (data_ov052_0215aef4[data_ov052_0215c890] << 12));
+    mUnk_138.mUnk_08 = mUnk_12c.mUnk_08 + (s32) (u32) - (data_ov052_0215af00[data_ov052_0215c890] << 12);
 }
 
 void UnkStruct_0215ae64::func_ov052_02153780() {

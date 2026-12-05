@@ -230,7 +230,7 @@ void func_ov130_02122770(s32 a) {
 }
 
 s32 func_ov130_02122758(s32 a) {
-    return data_02087650[a].mUnk_02 & 8;
+    return data_02087650[a].mPressedBits & 8;
 }
 
 u8 func_ov130_02122740(s32 a) {

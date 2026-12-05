@@ -88,10 +88,11 @@ s32 UnkStruct_020e58f0::func_v6() {
     UnkStruct_02039208 b;
     NNS_G3dGeFlushBuffer();
     func_ov008_020cccd4();
-    if ((data_02087650[data_02087634].mUnk_00 & 0x100) != 0 || (data_02087650[data_02087634].mUnk_00 & 0x200) != 0) {
-        u16 j = data_02087650[data_02087634].mUnk_00;
-        if ((data_02087650[data_02087634].mUnk_00 & 0x200) != 0) {
-            j = data_02087650[data_02087634].mUnk_02;
+    if ((data_02087650[data_02087634].mDownBits & 0x100) != 0 ||
+        (data_02087650[data_02087634].mDownBits & 0x200) != 0) {
+        u16 j = data_02087650[data_02087634].mDownBits;
+        if ((data_02087650[data_02087634].mDownBits & 0x200) != 0) {
+            j = data_02087650[data_02087634].mPressedBits;
         }
         if ((j & 0x80) != 0) {
             mUnk_11c = mUnk_11c - 0x100;

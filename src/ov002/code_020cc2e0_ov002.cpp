@@ -31,8 +31,8 @@ extern char data_ov002_020cd288[];
 extern char data_ov002_020cd290[];
 UnkStruct_0201325c *func_ov002_020cd0e8(void);
 
-const u8 data_ov002_020cd114[4] = {0, 1, 3, 0};
-const Unk020cd118 data_ov002_020cd118[14] = {
+const u8 gChoiceBits[4] = {0, 1, 3, 0};
+const Unk020cd118 gEntryTable[14] = {
     {data_ov002_020cd258, 0x9, 0x9, 0xa000}, {data_ov002_020cd288, 0x9, 0x9, 0xc000},
     {data_ov002_020cd238, 0x9, 0x9, 0xa001}, {data_ov002_020cd280, 0x8, 0x8, 0x0},
     {data_ov002_020cd228, 0x7, 0x7, 0x0},    {data_ov002_020cd248, 0x4, 0x4, 0x0},
@@ -61,7 +61,7 @@ s32 data_ov002_020cd304;
 s32 data_ov002_020cd300;
 
 static inline u32 func_ov002_020cc514_inline(void) {
-    return ((vu16 *) data_02087648)[0];
+    return ((vu16 *) gRepeatBits)[0];
 }
 
 UnkStruct_0201325c *func_ov002_020cd0e8(void) {
@@ -100,134 +100,134 @@ void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::fun
 
 void UnkStruct_020cd2b8::func_ov002_020cc514() {
     u32 a = data_02087634;
-    if ((data_02087650[a].mUnk_02 & 4) != 0) {
+    if ((data_02087650[a].mPressedBits & 4) != 0) {
         mUnk_1d8 = 1;
         return;
     }
-    u32 b = func_ov002_020cc514_inline();
-    if ((b & 0x80) != 0) {
-        mUnk_1f4++;
-        if (mUnk_1f4 >= 16) {
-            mUnk_1f4 = 0;
+    u32 repeatBits = func_ov002_020cc514_inline();
+    if ((repeatBits & 0x80) != 0) {
+        mSelectedRow++;
+        if (mSelectedRow >= 16) {
+            mSelectedRow = 0;
         }
-    } else if ((b & 0x40) != 0) {
-        mUnk_1f4--;
-        if (mUnk_1f4 < 0) {
-            mUnk_1f4 = 15;
+    } else if ((repeatBits & 0x40) != 0) {
+        mSelectedRow--;
+        if (mSelectedRow < 0) {
+            mSelectedRow = 15;
         }
     }
-    s32 c = mUnk_1f8;
-    s32 d = mUnk_1f4;
-    if (d >= c + 10) {
-        mUnk_1f8 = d - 9;
-    } else if (d < c) {
-        mUnk_1f8 = d;
+    s32 scroll = mScroll;
+    s32 selectedRow = mSelectedRow;
+    if (selectedRow >= scroll + 10) {
+        mScroll = selectedRow - 9;
+    } else if (selectedRow < scroll) {
+        mScroll = selectedRow;
     }
-    switch (mUnk_1f4) {
+    switch (mSelectedRow) {
         case 0: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                mUnk_1dc++;
-                if (mUnk_1dc >= 10) {
-                    mUnk_1dc = 0;
+                mGroupIndex++;
+                if (mGroupIndex >= 10) {
+                    mGroupIndex = 0;
                 }
-                while (func_0201f5fc(mUnk_1dc) == 0) {
-                    mUnk_1dc++;
+                while (func_0201f5fc(mGroupIndex) == 0) {
+                    mGroupIndex++;
                 }
             } else if ((e & 0x20) != 0) {
-                mUnk_1dc--;
-                if (mUnk_1dc < 0) {
-                    mUnk_1dc = 9;
+                mGroupIndex--;
+                if (mGroupIndex < 0) {
+                    mGroupIndex = 9;
                 }
-                while (func_0201f5fc(mUnk_1dc) == 0) {
-                    mUnk_1dc--;
-                    if (mUnk_1dc < 0) {
-                        mUnk_1dc = 9;
+                while (func_0201f5fc(mGroupIndex) == 0) {
+                    mGroupIndex--;
+                    if (mGroupIndex < 0) {
+                        mGroupIndex = 9;
                     }
                 }
             }
-            if (mUnk_1e0 >= func_0201f5fc(mUnk_1dc)) {
-                mUnk_1e0 = 0;
+            if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+                mSubgroupIndex = 0;
             }
-            if (mUnk_1e4 >= func_0201f590(mUnk_1dc, mUnk_1e0)) {
-                mUnk_1e4 = 0;
+            if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+                mItemIndex = 0;
             }
-            if (mUnk_1e8 >= mUnk_64[func_0201f53c(mUnk_1dc, mUnk_1e0, mUnk_1e4)]) {
-                mUnk_1e8 = -1;
+            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+                mSubitemIndex = -1;
             }
             break;
         }
         case 1: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                mUnk_1e0++;
-                if (mUnk_1e0 >= func_0201f5fc(mUnk_1dc)) {
-                    mUnk_1e0 = 0;
+                mSubgroupIndex++;
+                if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+                    mSubgroupIndex = 0;
                 }
             } else if ((e & 0x20) != 0) {
-                mUnk_1e0--;
-                if (mUnk_1e0 < 0) {
-                    mUnk_1e0 = func_0201f5fc(mUnk_1dc) - 1;
+                mSubgroupIndex--;
+                if (mSubgroupIndex < 0) {
+                    mSubgroupIndex = func_0201f5fc(mGroupIndex) - 1;
                 }
             } else if ((e & 0x100) != 0) {
-                mUnk_1e0 += 10;
-                if (mUnk_1e0 >= func_0201f5fc(mUnk_1dc)) {
-                    mUnk_1e0 = 0;
+                mSubgroupIndex += 10;
+                if (mSubgroupIndex >= func_0201f5fc(mGroupIndex)) {
+                    mSubgroupIndex = 0;
                 }
             } else if ((e & 0x200) != 0) {
-                mUnk_1e0 -= 10;
-                if (mUnk_1e0 < 0) {
-                    mUnk_1e0 = func_0201f5fc(mUnk_1dc) - 1;
+                mSubgroupIndex -= 10;
+                if (mSubgroupIndex < 0) {
+                    mSubgroupIndex = func_0201f5fc(mGroupIndex) - 1;
                 }
             }
-            if (mUnk_1e4 >= func_0201f590(mUnk_1dc, mUnk_1e0)) {
-                mUnk_1e4 = 0;
+            if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+                mItemIndex = 0;
             }
-            if (mUnk_1e8 >= mUnk_64[func_0201f53c(mUnk_1dc, mUnk_1e0, mUnk_1e4)]) {
-                mUnk_1e8 = -1;
+            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+                mSubitemIndex = -1;
             }
             break;
         }
         case 2: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                u32 g = data_02087650[a].mUnk_00;
+                u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
-                    mUnk_1e4 += 10;
+                    mItemIndex += 10;
                 } else {
-                    mUnk_1e4++;
+                    mItemIndex++;
                 }
-                if (mUnk_1e4 >= func_0201f590(mUnk_1dc, mUnk_1e0)) {
-                    mUnk_1e4 = 0;
+                if (mItemIndex >= func_0201f590(mGroupIndex, mSubgroupIndex)) {
+                    mItemIndex = 0;
                 }
             } else if ((e & 0x20) != 0) {
-                u32 g = data_02087650[a].mUnk_00;
+                u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
-                    mUnk_1e4 -= 10;
+                    mItemIndex -= 10;
                 } else {
-                    mUnk_1e4--;
+                    mItemIndex--;
                 }
-                if (mUnk_1e4 < 0) {
-                    mUnk_1e4 = func_0201f590(mUnk_1dc, mUnk_1e0) - 1;
+                if (mItemIndex < 0) {
+                    mItemIndex = func_0201f590(mGroupIndex, mSubgroupIndex) - 1;
                 }
             }
-            if (mUnk_1e8 >= mUnk_64[func_0201f53c(mUnk_1dc, mUnk_1e0, mUnk_1e4)]) {
-                mUnk_1e8 = -1;
+            if (mSubitemIndex >= mSubitemLimits[func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex)]) {
+                mSubitemIndex = -1;
             }
             break;
         }
         case 3: {
-            u32 g = func_0201f53c(mUnk_1dc, mUnk_1e0, mUnk_1e4);
+            u32 g = func_0201f53c(mGroupIndex, mSubgroupIndex, mItemIndex);
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                mUnk_1e8++;
-                if (mUnk_1e8 >= mUnk_64[g]) {
-                    mUnk_1e8 = -2;
+                mSubitemIndex++;
+                if (mSubitemIndex >= mSubitemLimits[g]) {
+                    mSubitemIndex = -2;
                 }
             } else if ((e & 0x20) != 0) {
-                mUnk_1e8--;
-                if (mUnk_1e8 < -2) {
-                    mUnk_1e8 = mUnk_64[g] - 1;
+                mSubitemIndex--;
+                if (mSubitemIndex < -2) {
+                    mSubitemIndex = mSubitemLimits[g] - 1;
                 }
             }
             break;
@@ -235,14 +235,14 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         case 4: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                mUnk_1ec++;
-                if (mUnk_1ec > 2) {
-                    mUnk_1ec = 0;
+                mChoiceIndex++;
+                if (mChoiceIndex > 2) {
+                    mChoiceIndex = 0;
                 }
             } else if ((e & 0x20) != 0) {
-                mUnk_1ec--;
-                if (mUnk_1ec < 0) {
-                    mUnk_1ec = 2;
+                mChoiceIndex--;
+                if (mChoiceIndex < 0) {
+                    mChoiceIndex = 2;
                 }
             }
             break;
@@ -333,7 +333,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         case 11: {
             u32 e = func_ov002_020cc514_inline();
             if ((e & 0x10) != 0) {
-                u32 g = data_02087650[a].mUnk_00;
+                u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
                     mUnk_218 += 10;
                 } else {
@@ -343,7 +343,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
                     mUnk_218 = 0;
                 }
             } else if ((e & 0x20) != 0) {
-                u32 g = data_02087650[a].mUnk_00;
+                u32 g = data_02087650[a].mDownBits;
                 if ((g & 0x200) != 0 || (g & 0x100) != 0) {
                     mUnk_218 -= 10;
                 } else {
@@ -415,8 +415,8 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
             break;
         }
     }
-    u32 f = data_02087650[data_02087634].mUnk_02;
-    if ((f & 1) == 0 && (f & 8) == 0) {
+    u32 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 1) == 0 && (pressedBits & 8) == 0) {
         if (mUnk_1f0 == 0) {
             return;
         }
@@ -436,8 +436,8 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         j = h;
         i = 0;
     }
-    if (mUnk_1e8 == -2) {
-        mUnk_1e8 = -1;
+    if (mSubitemIndex == -2) {
+        mSubitemIndex = -1;
         func_02006740();
         data_02085a1c = 1;
     } else {
@@ -445,8 +445,8 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
         data_02085a1c = 0;
     }
     data_02085a10 = mUnk_220;
-    func_0200696c(13, 0, mUnk_1dc, mUnk_1e0, mUnk_1e4, 0, h, i, j, (u8) data_ov002_020cd300, mUnk_1e8,
-                  data_ov002_020cd114[mUnk_1ec], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
+    func_0200696c(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, h, i, j, (u8) data_ov002_020cd300, mSubitemIndex,
+                  gChoiceBits[mChoiceIndex], (u8) mUnk_1f0, (u8) mUnk_20c, (u8) mUnk_210, (u8) mUnk_220, -1);
     switch (mUnk_22c) {
         case 0:
             data_02088bdc.mUnk_228.mUnk_00[0][0][0] = 0xff;
@@ -472,66 +472,66 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
 
 void UnkStruct_020cd2b8::func_ov002_020cc328() {
     u32 a = data_02087634;
-    if ((data_02087650[a].mUnk_02 & 4) != 0) {
+    if ((data_02087650[a].mPressedBits & 4) != 0) {
         mUnk_1d8 = 0;
         return;
     }
-    s32 b = mUnk_1fc;
-    s32 d = b % 5;
-    s32 c = b / 5;
-    s32 f = 5;
-    u32 e = data_02087648[0];
-    if (c == 2) {
-        f = 4;
+    s32 selectedIndex = mSelectedIndex;
+    s32 column = selectedIndex % 5;
+    s32 row = selectedIndex / 5;
+    s32 columnCount = 5;
+    u32 repeatBits = gRepeatBits[0];
+    if (row == 2) {
+        columnCount = 4;
     }
-    s32 g = 3;
-    if (d >= 4) {
-        g--;
+    s32 rowCount = 3;
+    if (column >= 4) {
+        rowCount--;
     }
-    if ((e & 0x10) != 0) {
-        d++;
-        if (d >= f) {
-            d = 0;
+    if ((repeatBits & 0x10) != 0) {
+        column++;
+        if (column >= columnCount) {
+            column = 0;
         }
-    } else if ((e & 0x20) != 0) {
-        d--;
-        if (d < 0) {
-            d = f - 1;
+    } else if ((repeatBits & 0x20) != 0) {
+        column--;
+        if (column < 0) {
+            column = columnCount - 1;
         }
-    } else if ((e & 0x80) != 0) {
-        c++;
-        if (c >= g) {
-            c = 0;
-            mUnk_204 = 0;
-        } else if (c >= mUnk_204 + 10) {
-            mUnk_204++;
+    } else if ((repeatBits & 0x80) != 0) {
+        row++;
+        if (row >= rowCount) {
+            row = 0;
+            mGridScroll = 0;
+        } else if (row >= mGridScroll + 10) {
+            mGridScroll++;
         }
-    } else if ((e & 0x40) != 0) {
-        c--;
-        if (c < 0) {
-            mUnk_204 = g - 10;
-            c = g - 1;
-            if (mUnk_204 < 0) {
-                mUnk_204 = 0;
+    } else if ((repeatBits & 0x40) != 0) {
+        row--;
+        if (row < 0) {
+            mGridScroll = rowCount - 10;
+            row = rowCount - 1;
+            if (mGridScroll < 0) {
+                mGridScroll = 0;
             }
-        } else if (c < mUnk_204) {
-            mUnk_204--;
+        } else if (row < mGridScroll) {
+            mGridScroll--;
         }
     }
-    mUnk_1fc = c * 5 + d;
-    u32 h = data_02087650[data_02087634].mUnk_02;
-    if ((h & 1) == 0 && (h & 8) == 0) {
+    mSelectedIndex = row * 5 + column;
+    u32 pressedBits = data_02087650[data_02087634].mPressedBits;
+    if ((pressedBits & 1) == 0 && (pressedBits & 8) == 0) {
         return;
     }
-    data_02085a18 = mUnk_1dc;
-    data_02085a14 = mUnk_1e0;
-    data_02085a4c = mUnk_1e4;
+    data_02085a18 = mGroupIndex;
+    data_02085a14 = mSubgroupIndex;
+    data_02085a4c = mItemIndex;
     u32 i;
-    if ((h & 1) != 0) {
-        i = data_ov002_020cd118[mUnk_1fc].mUnk_06;
+    if ((pressedBits & 1) != 0) {
+        i = gEntryTable[mSelectedIndex].mUnk_06;
     } else {
-        i = data_ov002_020cd118[mUnk_1fc].mUnk_04;
+        i = gEntryTable[mSelectedIndex].mUnk_04;
     }
-    func_020131fc(i, data_ov002_020cd118[mUnk_1fc].mUnk_08);
+    func_020131fc(i, gEntryTable[mSelectedIndex].mUnk_08);
     data_02088f48.func_02007bfc();
 }

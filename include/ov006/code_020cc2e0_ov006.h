@@ -24,9 +24,9 @@ public:
     virtual s32 func_v9();
     virtual void func_v12();
 
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
+    /* 64 */ s32 mSelectedIndex;
+    /* 68 */ s32 mFirstIndex;
+    /* 6c */ s32 mSecondIndex;
 };
 
 UnkStruct_0201325c *func_ov006_020cc59c(void);

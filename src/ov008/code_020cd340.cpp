@@ -11,10 +11,11 @@ inline UnkStruct_020a3a5c::~UnkStruct_020a3a5c() {}
 
 s32 UnkStruct_020e59dc::func_v6() {
     func_ov008_020cd4ac();
-    if ((data_02087650[data_02087634].mUnk_00 & 0x100) != 0 || (data_02087650[data_02087634].mUnk_00 & 0x200) != 0) {
-        u16 j = data_02087650[data_02087634].mUnk_00;
-        if ((data_02087650[data_02087634].mUnk_00 & 0x200) != 0) {
-            j = data_02087650[data_02087634].mUnk_02;
+    if ((data_02087650[data_02087634].mDownBits & 0x100) != 0 ||
+        (data_02087650[data_02087634].mDownBits & 0x200) != 0) {
+        u16 j = data_02087650[data_02087634].mDownBits;
+        if ((data_02087650[data_02087634].mDownBits & 0x200) != 0) {
+            j = data_02087650[data_02087634].mPressedBits;
         }
         if ((j & 0x10) != 0) {
             mUnk_5b4 = mUnk_5b4 + 0x800;
@@ -28,7 +29,7 @@ s32 UnkStruct_020e59dc::func_v6() {
 void UnkStruct_020e59dc::func_ov008_020cd664() {}
 
 void UnkStruct_020e59dc::func_ov008_020cd5e8() {
-    u16 k = data_02087650[data_02087634].mUnk_02;
+    u16 k = data_02087650[data_02087634].mPressedBits;
     if ((k & 1) != 0) {
         func_02012398(0x2c, 0);
         func_020131fc(9, mUnk_5bb);

@@ -22,8 +22,6 @@
 #include "autoload_3/data_0208b584.h"
 #include "main/code_02025f50.h"
 
-
-
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 UnkStruct_0209a850 data_ov126_0209a92c;
@@ -102,7 +100,7 @@ s32 UnkStruct_0209a8c0::func_v6() {
                     func_ov126_02099488(data_ov130_021395f8);
                 }
             }
-            if (data_02087650[data_02087634].mUnk_02 != 0) {
+            if (data_02087650[data_02087634].mPressedBits != 0) {
                 func_ov130_021232bc(9);
             }
             func_020442b0(&data_0208b5e8.mUnk_00);
@@ -191,7 +189,7 @@ s32 UnkStruct_0209a850::func_v2() {
             func_ov126_02099700();
         case 3:
             reg_G2S_DB_BG2CNT = mUnk_404.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 | mUnk_404.mUnk_07 << 7 |
-                                     mUnk_404.mUnk_08 << 8 | mUnk_404.mUnk_02 << 2;
+                                mUnk_404.mUnk_08 << 8 | mUnk_404.mUnk_02 << 2;
             break;
     }
     mUnk_40c = -1;
@@ -471,7 +469,7 @@ s32 UnkStruct_0209a868::func_v3(s32 a) {
 }
 
 void UnkStruct_0209a868::func_v4(s32 a) {
-    func_02018a14((u8 *)G2_GetBG0CharPtr(), 0, 0, (u16 *)G2_GetBG0ScrPtr(), 612, 24, 4);
+    func_02018a14((u8 *) G2_GetBG0CharPtr(), 0, 0, (u16 *) G2_GetBG0ScrPtr(), 612, 24, 4);
     func_0201846c(a, 0, 0, 1, 0);
     data_0208b594 |= 5;
 }
@@ -483,7 +481,7 @@ void UnkStruct_0209a868::func_v5(s32 a) {
     } else {
         v1 = 128;
     }
-    func_02018a14((u8 *)G2S_GetBG1CharPtr(), 0, 0, (u16 *)G2S_GetBG1ScrPtr(), 0, 32, 32);
+    func_02018a14((u8 *) G2S_GetBG1CharPtr(), 0, 0, (u16 *) G2S_GetBG1ScrPtr(), 0, 32, 32);
     func_0201846c(a, 0, v1, 1, 0);
     data_0208b590 |= 6;
 }

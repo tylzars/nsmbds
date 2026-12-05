@@ -36,9 +36,9 @@ s32 UnkStruct_020cc300::func_v0() {
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG1OFS = 0;
     MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
-    mUnk_64 = 0;
-    mUnk_68 = 0;
-    mUnk_6c = 0;
+    mSelectedIndex = 0;
+    mFirstIndex = 0;
+    mSecondIndex = 0;
     func_02011b64();
     return 1;
 }
@@ -58,35 +58,34 @@ s32 UnkStruct_020cc300::func_v6() {
     if (data_02088f48.func_02007cb0() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mUnk_00 & 0xc) == 0xc) {
+    if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) == 0xc) {
         func_02011e3c(30);
         func_020131fc(2, 0);
     }
-    func_0200a42c(&mUnk_64, 2);
-    switch (mUnk_64) {
+    func_0200a42c(&mSelectedIndex, 2);
+    switch (mSelectedIndex) {
         case 0: {
-            func_0200a3d0(&mUnk_68, 0x70);
-            u16 a = data_02087650[data_02087634].mUnk_02;
+            func_0200a3d0(&mFirstIndex, 0x70);
+            u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
                 func_02011d40();
             } else if ((a & 1) != 0) {
-                func_02011e7c(mUnk_68, 0);
+                func_02011e7c(mFirstIndex, 0);
             }
             break;
         }
         case 1: {
-            func_0200a3d0(&mUnk_6c, 0x1c3);
-            u16 a = data_02087650[data_02087634].mUnk_02;
+            func_0200a3d0(&mSecondIndex, 0x1c3);
+            u16 a = data_02087650[data_02087634].mPressedBits;
             if ((a & 2) != 0) {
                 func_02011d40();
             } else if ((a & 1) != 0) {
-                func_02012398(mUnk_6c, 0);
+                func_02012398(mSecondIndex, 0);
             } else if ((a & 0x400) != 0) {
-                func_02012290(mUnk_6c, 0);
+                func_02012290(mSecondIndex, 0);
             }
             break;
         }
     }
     return 1;
 }
-

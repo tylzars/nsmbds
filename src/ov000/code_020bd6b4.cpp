@@ -226,10 +226,8 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     BOOL v6;
 
     if (!func_020c03c8_inline1()) {
-        func_0200b580(data_ov054_0216f4c4, data_ov054_0216f554, func_02020334(b), 8,
-                      1);
-        func_0200b580((Unk0200bed4A *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554,
-                      func_02020570(b), 2, 3);
+        func_0200b580(data_ov054_0216f4c4, data_ov054_0216f554, func_02020334(b), 8, 1);
+        func_0200b580((Unk0200bed4A *) data_ov000_020ca00c[data_02085a50], data_ov054_0216f554, func_02020570(b), 2, 3);
     } else {
         v1 = data_ov052_0215c8a0[b];
         v2 = data_ov052_0215c8a0[b ^ 1];
@@ -347,7 +345,7 @@ void Unk020c090cA::func_ov000_020c01f4(s32 b) {
         if (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 1) {
             v1 = 1;
         }
-    } else if ((data_02087650[0].mUnk_02 & 1) != 0) {
+    } else if ((data_02087650[0].mPressedBits & 1) != 0) {
         v1 = 1;
     }
     if (v1 == 0) {
@@ -809,14 +807,12 @@ void Unk020c090cA::func_ov000_020beef0() {
     if (data_02085a9c == 21) {
         func_0200419c(4, (data_ov000_020ca1b0 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0,
                       -(s32) data_ov000_020cc2c4, 0);
-        func_0200419c(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4,
-                      0);
+        func_0200419c(5, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
         func_0200419c(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
     } else {
         func_0200419c(1, (data_ov000_020ca1b0 + 1)[data_02088bdc.mUnk_20], 0, 0, 0, 0, 0, 0, 0,
                       -(s32) data_ov000_020cc2c4, 0);
-        func_0200419c(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4,
-                      0);
+        func_0200419c(2, data_ov000_020ca1b0[data_02085a9c], 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
         func_0200419c(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -(s32) data_ov000_020cc2c4, 0);
     }
 }

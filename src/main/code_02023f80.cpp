@@ -24,25 +24,25 @@ Unk02010aa8 data_0203d130 = {0, data_0203d0d0, data_0203d1e8, data_0203d098, dat
 
 u32 func_02024760(void) {
     switch (data_0203bcd4) {
-    case 'J':
-        return 0x00000103;
-    case 'E':
-        return 0x00800056;
-    case 'U':
-    default:
-        return 0x00400151;
+        case 'J':
+            return 0x00000103;
+        case 'E':
+            return 0x00800056;
+        case 'U':
+        default:
+            return 0x00400151;
     }
 }
 
 Unk02010aa8 *func_02024718(void) {
     switch (data_0203bcd4) {
-    case 'J':
-        return &data_0203d130;
-    case 'E':
-        return &data_0203d0f4;
-    case 'U':
-    default:
-        return &data_0203d16c;
+        case 'J':
+            return &data_0203d130;
+        case 'E':
+            return &data_0203d0f4;
+        case 'U':
+        default:
+            return &data_0203d16c;
     }
 }
 
@@ -158,7 +158,7 @@ s32 func_02024190(void) {
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         func_02010094();
         func_0200a594();
-        if (data_02087650[data_02087634].mUnk_02 & 1) {
+        if (data_02087650[data_02087634].mPressedBits & 1) {
             reg_GX_DISPCNT &= ~0x1f00;
             reg_GXS_DB_DISPCNT &= ~0x1f00;
             func_0200514c(0x00020100);

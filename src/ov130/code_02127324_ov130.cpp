@@ -164,7 +164,7 @@ s32 UnkStruct_02138904::func_v6() {
                 func_ov130_02137518(1);
                 func_ov130_02123688(30);
                 data_ov130_0213ac60 = 0;
-            } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mUnk_02 & 2) != 0) {
+            } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mPressedBits & 2) != 0) {
                 func_02024bec(0, 0, 0);
             }
         }
@@ -245,7 +245,6 @@ void UnkStruct_02127570::func_v3() {
     func_ov130_02125c28(0, data_02042590[0xe5], 12, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
     func_ov130_02125c28(0, data_02042590[0xe5], 0xf4, mUnk_4c + 0xb0, -1, -1, 0x1000, 0x1000, 0, -1);
 }
-
 
 Unk0204c9a4V data_ov130_021388c4 = {(UnkStruct_0201325c * (*) (void) ) func_ov130_02127e54, 0x148, 0x148};
 

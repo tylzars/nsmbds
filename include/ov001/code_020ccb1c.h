@@ -23,9 +23,9 @@ UnkStruct_0201325c *func_ov001_020ccffc(void);
 UnkStruct_0201325c *func_ov001_020cce88(void);
 void func_ov001_020cceb4(void);
 
-extern u8 data_ov001_020cd144[];
-extern u16 data_ov001_020cd734[];
-extern u8 data_ov001_020cd934[];
-extern u8 data_ov001_020cdb24[];
-extern u16 data_ov001_020ce84c[];
-extern u8 data_ov001_020ce86c[];
+extern u8 gMainBg0CharData[];
+extern u16 gMainBgPalette[];
+extern u8 gMainBg0ScrData[];
+extern u8 gSubBg2CharData[];
+extern u16 gSubBgPalette[];
+extern u8 gSubBg2ScrData[];

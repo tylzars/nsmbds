@@ -470,7 +470,7 @@ void UnkStruct_020a1d3c::func_ov000_020a25ac() {
             } else if (mUnk_6429 == 0) {
                 u32 k = 0;
                 while (k < func_020202a0()) {
-                    if (data_02087650[k].mUnk_02 & 8) {
+                    if (data_02087650[k].mPressedBits & 8) {
                         mUnk_6428 = k;
                         mUnk_6429 = 1;
                         break;
@@ -592,7 +592,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
         if (e) {
             switch (t) {
                 case 0: {
-                    u16 k = data_02087648[mUnk_6428];
+                    u16 k = gRepeatBits[mUnk_6428];
                     if (k & 0x80) {
                         if (data_ov000_020ca8a0 < 1) {
                             func_02012398(0xe5, 0);
@@ -604,7 +604,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                             data_ov000_020ca8a0--;
                         }
                     }
-                    u16 m = data_02087650[mUnk_6428].mUnk_02;
+                    u16 m = data_02087650[mUnk_6428].mPressedBits;
                     if (m & 1) {
                         func_02012398(0xe9, 0);
                         if (data_ov000_020ca8a0 == 0) {
@@ -619,12 +619,12 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                     break;
                 }
                 case 1: {
-                    u16 k = data_02087648[mUnk_6428];
+                    u16 k = gRepeatBits[mUnk_6428];
                     if (((k & 0x10) && data_ov000_020ca89c == 0) || ((k & 0x20) && data_ov000_020ca89c == 1)) {
                         func_02012398(0xe5, 0);
                         data_ov000_020ca89c ^= 1;
                     }
-                    u16 m = data_02087650[mUnk_6428].mUnk_02;
+                    u16 m = data_02087650[mUnk_6428].mPressedBits;
                     if (m & 1) {
                         func_02012398(0xe9, 0);
                         if (data_ov000_020ca89c == 0) {
@@ -658,7 +658,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
         } else {
             switch (t) {
                 case 0: {
-                    u16 k = data_02087648[0];
+                    u16 k = gRepeatBits[0];
                     if (k & 0x80) {
                         if (data_ov000_020ca8a0 < 3) {
                             func_02012398(0xe5, 0);
@@ -680,7 +680,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                             }
                         }
                     }
-                    u16 m = data_02087650[data_02087634].mUnk_02;
+                    u16 m = data_02087650[data_02087634].mPressedBits;
                     if (m & 1) {
                         if (data_ov000_020ca8a0 == 0) {
                             mUnk_642d = 1;
@@ -706,12 +706,12 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                 }
                 case 1:
                 case 3: {
-                    u16 k = data_02087648[0];
+                    u16 k = gRepeatBits[0];
                     if (((k & 0x10) && data_ov000_020ca89c == 0) || ((k & 0x20) && data_ov000_020ca89c == 1)) {
                         func_02012398(0xe5, 0);
                         data_ov000_020ca89c ^= 1;
                     }
-                    u16 m = data_02087650[data_02087634].mUnk_02;
+                    u16 m = data_02087650[data_02087634].mPressedBits;
                     if (m & 1) {
                         func_02012398(0xe9, 0);
                         if (data_ov000_020ca89c == 0) {
@@ -744,12 +744,12 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                 case 5:
                 case 6:
                 case 7: {
-                    u16 k = data_02087648[0];
+                    u16 k = gRepeatBits[0];
                     if (((k & 0x10) && data_ov000_020ca89c == 0) || ((k & 0x20) && data_ov000_020ca89c == 1)) {
                         func_02012398(0xe5, 0);
                         data_ov000_020ca89c ^= 1;
                     }
-                    u16 m = data_02087650[data_02087634].mUnk_02;
+                    u16 m = data_02087650[data_02087634].mPressedBits;
                     if (m & 1) {
                         func_02012398(0xe9, 0);
                         if (data_ov000_020ca89c == 0) {
@@ -767,7 +767,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                 }
                 case 8:
                 case 9:
-                    if (data_02087650[data_02087634].mUnk_02 & 1) {
+                    if (data_02087650[data_02087634].mPressedBits & 1) {
                         func_02012398(0xe9, 0);
                         data_ov000_020ca8a8 = 0;
                         mUnk_642d = 1;

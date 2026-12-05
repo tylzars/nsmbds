@@ -72,14 +72,11 @@ s32 func_0200aca0(s32 a) {
     return -(data_ov000_020cad94[a] + (data_ov000_020cad8c[a] >> 1));
 }
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-UnkStruct_0200abc4::~UnkStruct_0200abc4() {
-}
+UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
 
-UnkStruct_0200abc4::UnkStruct_0200abc4() {
-}
+UnkStruct_0200abc4::UnkStruct_0200abc4() {}
 
 void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     UnkStruct_02039208 t = func_02045b90((UnkStruct_02039208 *) a, (Vec3 *) (b + 4));
@@ -170,7 +167,7 @@ BOOL func_0200a814(void) {
 
     for (i = 0; i < 2; i++) {
         if (data_02087670 != 1) {
-            v = data_02087650[i].mUnk_00;
+            v = data_02087650[i].mDownBits;
         } else {
             v = func_0200a6e4(i);
         }
@@ -265,20 +262,20 @@ void func_0200a594(void) {
         func_0200a508(i, func_0200e854(i));
     }
     for (k = 0; k < 4; k++) {
-        v = data_02087650[k].mUnk_02;
+        v = data_02087650[k].mPressedBits;
         j = 0;
-        data_02087648[k] = j;
+        gRepeatBits[k] = j;
         for (; j < 16; j++) {
             b = 1 << j;
             if (b & v) {
-                data_02087648[k] |= b;
-                data_02087638[k] = 16;
-            } else if (b & data_02087650[k].mUnk_00) {
-                if (data_02087638[k] != 0) {
-                    data_02087638[k]--;
+                gRepeatBits[k] |= b;
+                gRepeatTimers[k] = 16;
+            } else if (b & data_02087650[k].mDownBits) {
+                if (gRepeatTimers[k] != 0) {
+                    gRepeatTimers[k]--;
                 } else {
-                    data_02087648[k] |= b;
-                    data_02087638[k] = 8;
+                    gRepeatBits[k] |= b;
+                    gRepeatTimers[k] = 8;
                 }
             }
         }
@@ -298,20 +295,20 @@ void func_0200a508(u32 a, u32 b) {
     if ((b & 0x30c) == 0x30c && a == data_02087634) {
         data_02087630 = 1;
     }
-    o = *(volatile u16 *) &data_02087650[a].mUnk_00;
+    o = *(volatile u16 *) &data_02087650[a].mDownBits;
     t = b ^ o;
     d = &data_02087650[a];
-    d->mUnk_00 = b;
+    d->mDownBits = b;
     b &= t;
-    d->mUnk_02 = b;
-    data_02087640[a] = o & t;
+    d->mPressedBits = b;
+    gReleasedBits[a] = o & t;
 }
 
 BOOL func_0200a4c8(u32 *a, u32 b) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (b & data_02087650[i].mUnk_02) {
+        if (b & data_02087650[i].mPressedBits) {
             if (a != 0) {
                 *a = i;
             }
@@ -325,7 +322,7 @@ BOOL func_0200a488(u32 *a, u32 b) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (b & data_02087650[i].mUnk_00) {
+        if (b & data_02087650[i].mDownBits) {
             if (a != 0) {
                 *a = i;
             }
@@ -338,7 +335,7 @@ BOOL func_0200a488(u32 *a, u32 b) {
 void func_0200a42c(s32 *a, s32 b) {
     u16 k;
 
-    k = data_02087648[0];
+    k = gRepeatBits[0];
     if (k & 0x80) {
         (*a)++;
         if (*a >= b) {
@@ -355,7 +352,7 @@ void func_0200a42c(s32 *a, s32 b) {
 void func_0200a3d0(s32 *a, s32 b) {
     u16 k;
 
-    k = data_02087648[0];
+    k = gRepeatBits[0];
     if (k & 0x10) {
         (*a)++;
         if (*a >= b) {
@@ -371,9 +368,9 @@ void func_0200a3d0(s32 *a, s32 b) {
 
 u8 data_02087630;
 u8 data_02087634;
-u16 data_02087638[4];
-u16 data_02087640[4];
-u16 data_02087648[4];
+u16 gRepeatTimers[4];
+u16 gReleasedBits[4];
+u16 gRepeatBits[4];
 Unk02087650 data_02087650[4];
 u16 data_02087660[2];
 u16 data_0208768c[2];

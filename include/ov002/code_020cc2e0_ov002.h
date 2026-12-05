@@ -25,19 +25,19 @@ public:
     void func_ov002_020cc328();
     void func_ov002_020cc514();
 
-    /* 64 */ u8 mUnk_64[0x174];
+    /* 64 */ u8 mSubitemLimits[0x174];
     /* 1d8 */ s32 mUnk_1d8;
-    /* 1dc */ s32 mUnk_1dc;
-    /* 1e0 */ s32 mUnk_1e0;
-    /* 1e4 */ s32 mUnk_1e4;
-    /* 1e8 */ s32 mUnk_1e8;
-    /* 1ec */ s32 mUnk_1ec;
+    /* 1dc */ s32 mGroupIndex;
+    /* 1e0 */ s32 mSubgroupIndex;
+    /* 1e4 */ s32 mItemIndex;
+    /* 1e8 */ s32 mSubitemIndex;
+    /* 1ec */ s32 mChoiceIndex;
     /* 1f0 */ s32 mUnk_1f0;
-    /* 1f4 */ s32 mUnk_1f4;
-    /* 1f8 */ s32 mUnk_1f8;
-    /* 1fc */ s32 mUnk_1fc;
+    /* 1f4 */ s32 mSelectedRow;
+    /* 1f8 */ s32 mScroll;
+    /* 1fc */ s32 mSelectedIndex;
     /* 200 */ u8 pad_200[4];
-    /* 204 */ s32 mUnk_204;
+    /* 204 */ s32 mGridScroll;
     /* 208 */ u8 pad_208[4];
     /* 20c */ s32 mUnk_20c;
     /* 210 */ s32 mUnk_210;
@@ -50,10 +50,10 @@ public:
     /* 22c */ s32 mUnk_22c;
 };
 
-extern const Unk020cd118 data_ov002_020cd118[];
+extern const Unk020cd118 gEntryTable[];
 extern u8 data_ov002_020cd240[][2];
 extern s32 data_ov002_020cd300;
 extern s32 data_ov002_020cd304;
-extern const u8 data_ov002_020cd114[];
+extern const u8 gChoiceBits[];
 extern u8 data_ov002_020cd220[];
 extern void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])();

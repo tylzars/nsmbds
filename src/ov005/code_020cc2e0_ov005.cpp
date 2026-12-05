@@ -5,8 +5,8 @@
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 
-const s32 data_ov005_020ccd28[4] = {1, 2, 3, 4};
-const u32 data_ov005_020ccd18[4] = {0x100, 0x200, 0x400, 0x800};
+const s32 gCheckBitValues[4] = {1, 2, 3, 4};
+const u32 gCheckMaskBits[4] = {0x100, 0x200, 0x400, 0x800};
 
 UnkStruct_0201325c *func_ov005_020cccf0(void) {
     return new UnkStruct_020cccc8();
@@ -62,39 +62,39 @@ s32 UnkStruct_020cccc8::func_v0() {
     mUnk_64.func_020144a8();
     mUnk_64.func_0201443c();
     u32 a = mUnk_08 & 0xff;
-    mUnk_ec = mUnk_08 & 0xf00;
+    mCheckMask = mUnk_08 & 0xf00;
     switch (a) {
         case 6:
         case 8:
         case 15:
         case 16:
         case 17:
-            mUnk_e4 = 0;
+            mState = 0;
             break;
         case 5:
-            mUnk_e4 = 2;
-            mUnk_e8 = 120;
-            if (mUnk_ec != 0xf00) {
+            mState = 2;
+            mTimer = 120;
+            if (mCheckMask != 0xf00) {
                 a = 0;
                 func_ov005_020cc314();
             }
             break;
         case 0:
-            mUnk_e4 = 2;
-            mUnk_e8 = 120;
+            mState = 2;
+            mTimer = 120;
             func_ov005_020cc314();
             break;
         case 7:
-            mUnk_e4 = 2;
-            mUnk_e8 = 120;
-            mUnk_ec = 0x1000;
+            mState = 2;
+            mTimer = 120;
+            mCheckMask = 0x1000;
             break;
         case 11:
-            mUnk_e4 = 6;
-            mUnk_ec = 0x1f00;
+            mState = 6;
+            mCheckMask = 0x1f00;
             break;
         default:
-            mUnk_e4 = 0;
+            mState = 0;
             break;
     }
     func_ov005_020cc3a4(a);
@@ -118,10 +118,10 @@ s32 UnkStruct_020cccc8::func_v3() {
 void UnkStruct_020cccc8::func_v12() {}
 
 s32 UnkStruct_020cccc8::func_v9() {
-    switch (mUnk_e4) {
+    switch (mState) {
         case 6:
         case 7:
-            mUnk_64.func_020144bc(mUnk_f4, 0, 0);
+            mUnk_64.func_020144bc(mSelectedIndex, 0, 0);
             break;
         case 3:
         case 9:
@@ -138,18 +138,18 @@ s32 UnkStruct_020cccc8::func_v6() {
     if (data_02088f48.func_02007cb0() == 0) {
         return 1;
     }
-    switch (mUnk_e4) {
+    switch (mState) {
         case 0:
-            mUnk_e4 = 1;
+            mState = 1;
             break;
         case 1:
-            func_ov005_020cc77c();
+            AdvanceState1();
             break;
         case 2:
         case 4:
         case 8:
         case 10:
-            func_ov005_020cc75c();
+            AdvanceStateTimer();
             break;
         case 3:
         case 9:
@@ -167,48 +167,48 @@ s32 UnkStruct_020cccc8::func_v6() {
     return 1;
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc77c() {
+void UnkStruct_020cccc8::AdvanceState1() {
     func_020051ec();
     func_020045cc();
 }
 
-void UnkStruct_020cccc8::func_ov005_020cc75c() {
-    if (mUnk_e8 > 0) {
-        mUnk_e8 = mUnk_e8 - 1;
+void UnkStruct_020cccc8::AdvanceStateTimer() {
+    if (mTimer > 0) {
+        mTimer = mTimer - 1;
     } else {
-        mUnk_e4 = mUnk_e4 + 1;
+        mState = mState + 1;
     }
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc664() {
-    if ((data_02087650[data_02087634].mUnk_02 & 1) == 0) {
+    if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
         return;
     }
     func_02012398(0xe9, 0);
-    switch (mUnk_e4) {
+    switch (mState) {
         case 3:
             func_ov005_020cc3a4(9);
-            mUnk_e4 = 4;
-            mUnk_e8 = 120;
+            mState = 4;
+            mTimer = 120;
             data_02085974 = data_02085974 | 0x10;
             break;
         case 9:
-            mUnk_e4 = 0;
+            mState = 0;
             func_020131fc(4, 0);
             break;
         case 11:
-            if (mUnk_ec == 0xf00) {
+            if (mCheckMask == 0xf00) {
                 func_ov005_020cc3a4(5);
             } else {
                 func_ov005_020cc314();
                 func_ov005_020cc3a4(0);
                 func_ov005_020cc2e0();
             }
-            mUnk_e4 = 2;
-            mUnk_e8 = 120;
+            mState = 2;
+            mTimer = 120;
             break;
         default:
-            mUnk_e4 = mUnk_e4 + 1;
+            mState = mState + 1;
             break;
     }
 }
@@ -216,50 +216,50 @@ void UnkStruct_020cccc8::func_ov005_020cc664() {
 void UnkStruct_020cccc8::func_ov005_020cc5bc() {
     if (func_ov005_020cc404() != 0) {
         u32 a = mUnk_08 & 0xf00;
-        if (mUnk_ec == 0x1000 && a != 0) {
-            mUnk_e4 = 10;
-            mUnk_ec = a;
+        if (mCheckMask == 0x1000 && a != 0) {
+            mState = 10;
+            mCheckMask = a;
         } else {
-            mUnk_e4 = 8;
+            mState = 8;
         }
         func_ov005_020cc3a4(10);
-        mUnk_e8 = 120;
+        mTimer = 120;
         data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
         func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
     } else {
         func_ov005_020cc3a4(8);
-        mUnk_e4 = 0;
+        mState = 0;
     }
     data_02085974 = data_02085974 & ~0x10;
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc4a4() {
-    u16 a = data_02087650[data_02087634].mUnk_02;
+    u16 a = data_02087650[data_02087634].mPressedBits;
     if ((a & 0x20) != 0) {
-        if (mUnk_f4 > 0) {
-            mUnk_f4 = mUnk_f4 - 1;
+        if (mSelectedIndex > 0) {
+            mSelectedIndex = mSelectedIndex - 1;
             func_02012398(0xe5, 0);
         }
     } else if ((a & 0x10) != 0) {
-        if (mUnk_f4 < 1) {
-            mUnk_f4 = mUnk_f4 + 1;
+        if (mSelectedIndex < 1) {
+            mSelectedIndex = mSelectedIndex + 1;
             func_02012398(0xe5, 0);
         }
     } else if ((a & 1) != 0) {
         func_02012398(0xe9, 0);
-        if (mUnk_f4 != 0) {
+        if (mSelectedIndex != 0) {
             func_020131fc(4, 0);
-            mUnk_e4 = 0;
+            mState = 0;
         } else {
-            switch (mUnk_e4) {
+            switch (mState) {
                 case 6:
-                    mUnk_e4 = 7;
+                    mState = 7;
                     func_ov005_020cc3a4(14);
                     break;
                 case 7:
                     func_ov005_020cc3a4(9);
-                    mUnk_e4 = 4;
-                    mUnk_e8 = 120;
+                    mState = 4;
+                    mTimer = 120;
                     data_02085974 = data_02085974 | 0x10;
                     break;
             }
@@ -269,29 +269,29 @@ void UnkStruct_020cccc8::func_ov005_020cc4a4() {
 
 u32 UnkStruct_020cccc8::func_ov005_020cc404() {
     s32 i;
-    u32 a = 1;
-    if ((mUnk_ec & 0x1000) != 0) {
-        a = a & func_02012ff0(&data_02088bdc.mUnk_33c);
-        if (mUnk_ec == 0x1000) {
-            return a;
+    u32 result = 1;
+    if ((mCheckMask & 0x1000) != 0) {
+        result = result & func_02012ff0(&data_02088bdc.mUnk_33c);
+        if (mCheckMask == 0x1000) {
+            return result;
         }
     }
     for (i = 0; i < 3; i++) {
-        if ((mUnk_ec & (0x100 << i)) != 0) {
-            a = a & func_02012ee0(i, &data_02088bdc);
+        if ((mCheckMask & (0x100 << i)) != 0) {
+            result = result & func_02012ee0(i, &data_02088bdc);
         }
     }
-    if ((mUnk_ec & 0x800) != 0) {
+    if ((mCheckMask & 0x800) != 0) {
         func_020128d8(&data_02088bdc.mUnk_248);
-        a = a & func_0201289c(&data_02088bdc.mUnk_248);
+        result = result & func_0201289c(&data_02088bdc.mUnk_248);
     }
-    return a;
+    return result;
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc3a4(s32 a) {
     mUnk_e0 = a;
     if (mUnk_e0 == 11 || mUnk_e0 == 14) {
-        mUnk_f4 = 1;
+        mSelectedIndex = 1;
         mUnk_64.func_02014254();
     } else {
         mUnk_64.func_02014268();
@@ -301,25 +301,25 @@ void UnkStruct_020cccc8::func_ov005_020cc3a4(s32 a) {
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc314() {
-    s32 a = 0;
+    s32 count = 0;
     func_02014a9c()->func_020157b0(4);
     s32 b = -1;
-    s32 c = 0;
+    s32 position = 0;
     for (s32 i = 0; i < 4; i++) {
-        if ((mUnk_ec & data_ov005_020ccd18[i]) != 0) {
-            b = data_ov005_020ccd28[i];
-            func_020158a0(func_02014a9c(), c, mUnk_dc, &b);
-            c = c + 1;
-            a = a + 1;
+        if ((mCheckMask & gCheckMaskBits[i]) != 0) {
+            b = gCheckBitValues[i];
+            func_020158a0(func_02014a9c(), position, mUnk_dc, &b);
+            position = position + 1;
+            count = count + 1;
         }
     }
-    mUnk_f0 = a;
+    mTableBitCount = count;
 }
 
 void UnkStruct_020cccc8::func_ov005_020cc2e0() {
-    if (mUnk_f0 != 3) {
+    if (mTableBitCount != 3) {
         u32 a = mUnk_64.func_020141b8();
-        a = (u32) (mUnk_f0 + a);
+        a = (u32) (mTableBitCount + a);
         a = (u32) (a - 3);
         mUnk_64.func_020141c0(a);
     }

@@ -23,8 +23,7 @@
 #include "ov000/code_020b29ac.h"
 #include "ov000/code_020ac7bc.h"
 
-inline UnkStruct_02039208::UnkStruct_02039208() {
-}
+inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline s32 func_ov000_020b8ca8_inline1(s64 a, s64 b) {
     return (s32) ((a * b + 0x800) >> 12);
@@ -151,7 +150,7 @@ void UnkStruct_020b2408::func_ov000_020b9f58(s32 b) {
         return;
     }
     x = mUnk_56c[b];
-    k = data_02087650[b].mUnk_00;
+    k = data_02087650[b].mDownBits;
     if ((k & 0x200) != 0 && data_ov000_020cacac[b] != 2) {
         x -= 0x199;
         if (x <= -0x1000) {
@@ -6079,34 +6078,34 @@ void UnkStruct_020b2408::func_ov000_020acf50(s32 b, u32 c) {
     d = b << 12;
     e = data_02085a7c;
     switch (c) {
-    case 0:
-        f = data_ov000_020cae60[e][1];
-        if (d > f) {
-            d = f;
-        }
-        mUnk_a8f4[e].mUnk_0c = d;
-        break;
-    case 1:
-        f = data_ov000_020cae60[e][0];
-        if (d < f) {
-            d = f;
-        }
-        mUnk_a8f4[e].mUnk_08 = d;
-        break;
-    case 2:
-        f = data_ov000_020cae70[e][1];
-        if (d > f) {
-            d = f;
-        }
-        mUnk_a8f4[e].mUnk_04 = d;
-        break;
-    case 3:
-        f = data_ov000_020cae70[e][0];
-        if (d < f) {
-            d = f;
-        }
-        mUnk_a8f4[e].mUnk_00 = d;
-        break;
+        case 0:
+            f = data_ov000_020cae60[e][1];
+            if (d > f) {
+                d = f;
+            }
+            mUnk_a8f4[e].mUnk_0c = d;
+            break;
+        case 1:
+            f = data_ov000_020cae60[e][0];
+            if (d < f) {
+                d = f;
+            }
+            mUnk_a8f4[e].mUnk_08 = d;
+            break;
+        case 2:
+            f = data_ov000_020cae70[e][1];
+            if (d > f) {
+                d = f;
+            }
+            mUnk_a8f4[e].mUnk_04 = d;
+            break;
+        case 3:
+            f = data_ov000_020cae70[e][0];
+            if (d < f) {
+                d = f;
+            }
+            mUnk_a8f4[e].mUnk_00 = d;
+            break;
     }
 }
 
@@ -6308,7 +6307,7 @@ u32 UnkStruct_020a6c28::func_ov000_020ac7bc(u32 a, s32 b) {
         if (n->mUnk_18 != 0 && mUnk_04 != 0) {
             ((void (*)(void *, void *)) n->mUnk_18)(n->mUnk_00, mUnk_04);
         }
-next:
+    next:
         n = n->mUnk_04;
     }
     if (e != 0) {

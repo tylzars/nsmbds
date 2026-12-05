@@ -27,7 +27,7 @@ UnkStruct_0201325c *func_ov004_020ccbf0(void);
 
 extern const s32 data_ov004_020ccc18[4];
 extern const s32 data_ov004_020ccc28[4];
-extern const s32 data_ov004_020ccc38[8];
+extern const s32 gSlotStartY[8];
 extern Unk0200bed4A *data_ov004_020ccd3c[8];
 extern Unk0200bed4A data_ov054_0216f614;
 extern Unk0200bed4A data_ov054_0216f62c;

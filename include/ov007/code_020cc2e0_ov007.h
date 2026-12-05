@@ -23,11 +23,11 @@ public:
     virtual s32 func_v9();
     virtual void func_v12();
 
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68[6];
+    /* 64 */ s32 mSelectedIndex;
+    /* 68 */ s32 mChoiceIndices[6];
 };
 
 UnkStruct_0201325c *func_ov007_020cc5d8(void);
 
-extern u16 data_ov007_020cc628[6];
-extern s32 data_ov007_020cc634[6];
+extern u16 gChoiceValues[6];
+extern s32 gChoiceTargetIndices[6];
