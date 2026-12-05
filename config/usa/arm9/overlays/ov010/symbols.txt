@@ -1709,7 +1709,7 @@ data_ov010_02121908 kind:data(any) addr:0x02121908
 data_ov010_02121930 kind:data(any) addr:0x02121930
 data_ov010_02121958 kind:data(any) addr:0x02121958
 data_ov010_02121980 kind:data(word[10]) addr:0x02121980
-data_ov010_021219a8 kind:data(any) addr:0x021219a8
+@6775 kind:data(byte[3]) addr:0x021219a8 local
 data_ov010_021219ac kind:data(any) addr:0x021219ac
 data_ov010_021219b4 kind:data(any) addr:0x021219b4
 data_ov010_021219bc kind:data(any) addr:0x021219bc
@@ -1723,7 +1723,7 @@ data_ov010_02121a54 kind:data(any) addr:0x02121a54
 data_ov010_02121a94 kind:data(any) addr:0x02121a94
 data_ov010_02121b34 kind:data(any) addr:0x02121b34
 data_ov010_02121bd4 kind:data(any) addr:0x02121bd4
-data_ov010_02121c74 kind:data(any) addr:0x02121c74
+data_ov010_02121c74 kind:data(word[40]) addr:0x02121c74
 data_ov010_02121d14 kind:data(any) addr:0x02121d14
 data_ov010_02121d1c kind:data(any) addr:0x02121d1c
 data_ov010_02121d24 kind:data(any) addr:0x02121d24
@@ -2308,7 +2308,7 @@ data_ov010_021272fc kind:data(any) addr:0x021272fc
 data_ov010_02127304 kind:data(any) addr:0x02127304
 data_ov010_0212730c kind:data(any) addr:0x0212730c
 data_ov010_02127314 kind:data(any) addr:0x02127314
-data_ov010_02127324 kind:data(any) addr:0x02127324
+_ZTV18UnkStruct_02127324 kind:data(word[69]) addr:0x0212731c
 data_ov010_02127430 kind:data(any) addr:0x02127430
 data_ov010_02127438 kind:data(any) addr:0x02127438
 data_ov010_02127440 kind:data(any) addr:0x02127440
@@ -2319,14 +2319,10 @@ data_ov010_02127460 kind:data(any) addr:0x02127460
 data_ov010_02127468 kind:data(any) addr:0x02127468
 data_ov010_02127470 kind:data(any) addr:0x02127470
 data_ov010_02127478 kind:data(any) addr:0x02127478
-data_ov010_0212748c kind:data(any) addr:0x0212748c
+_ZTV18UnkStruct_0212748c kind:data(word[69]) addr:0x02127484
 data_ov010_02127598 kind:data(any) addr:0x02127598
-data_ov010_021275d8 kind:data(any) addr:0x021275d8
-data_ov010_021275dc kind:data(any) addr:0x021275dc
-data_ov010_021275e0 kind:data(any) addr:0x021275e0
-data_ov010_021275e4 kind:data(any) addr:0x021275e4
-data_ov010_021275e8 kind:data(any) addr:0x021275e8
-data_ov010_021275ec kind:data(any) addr:0x021275ec
+data_ov010_021275d8 kind:data(word[60]) addr:0x021275d8
+data_ov010_021276c8 kind:data(any) addr:0x021276c8
 data_ov010_021276d0 kind:data(any) addr:0x021276d0
 data_ov010_021276d4 kind:data(any) addr:0x021276d4
 data_ov010_021276dc kind:data(any) addr:0x021276dc

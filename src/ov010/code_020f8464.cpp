@@ -399,3 +399,10 @@ BOOL UnkStruct_0212748c::func_v20() {
     func_ov010_020f8cf4(0);
     return UnkStruct_02127324::func_v20();
 }
+
+UnkStruct_0212748c::~UnkStruct_0212748c() {}
+
+BOOL func_ov010_020f833c(void) {
+    func_ov010_020f6488();
+    return 1;
+}

@@ -70,12 +70,7 @@ extern Unk02122638 data_ov010_02122638[];
 extern Unk02122638 data_ov010_02122658;
 extern u32 data_ov010_02122668[5];
 extern u32 data_ov010_0212267c[];
-extern u32 data_ov010_021275d8[][6];
-extern u32 data_ov010_021275dc[][6];
-extern u32 data_ov010_021275e0[][6];
-extern u32 data_ov010_021275e4[][6];
-extern u32 data_ov010_021275e8[][6];
-extern u32 data_ov010_021275ec[][6];
+extern u32 data_ov010_021275d8[10][6];
 extern Unk020f96a0 data_ov010_0212ad28[2];
 extern u8 data_ov010_0212ae77[][4];
 
