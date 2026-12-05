@@ -479,10 +479,10 @@ s32 func_02008d14(FSFileID a, void *b, u32 c) {
     return func_02008d80(&f, b, c);
 }
 
-s32 func_02008cd8(u32 a, void *b, u32 c) {
+s32 func_02008cd8(const u8 *a, void *b, u32 c) {
     FSFileID id;
 
-    func_02008648(&id, (const u8 *) a);
+    func_02008648(&id, a);
     return func_02008d14(id, b, c);
 }
 

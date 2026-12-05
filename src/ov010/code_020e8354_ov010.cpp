@@ -100,8 +100,8 @@ BOOL UnkStruct_020e73e0::func_ov010_020e85f0() {
         } else if (func_ov010_020e8410() != 0) {
             mUnk_7c = 0;
             func_ov010_020e7188();
-        } else if (func_0200aed8((Unk0200ace4 *) &mUnk_2c, (Unk0200ace4 *) &data_ov010_02121e68, mUnk_b3) != 0 ||
-                   func_ov000_0209ae88(&mUnk_2c, (Unk0200ace4 *) &data_ov010_02121e68, mUnk_b3) != 0) {
+        } else if (func_0200aed8((Unk0200ace4 *) &mUnk_2c, &data_ov010_02121e68, mUnk_b3) != 0 ||
+                   func_ov000_0209ae88(&mUnk_2c, &data_ov010_02121e68, mUnk_b3) != 0) {
             mUnk_7c = 0;
             func_ov010_020e7188();
         }

@@ -89,8 +89,8 @@ BOOL UnkStruct_020e73e0::func_ov010_020e800c() {
         func_ov010_020e6f30();
         func_ov010_020e6f0c();
         if (func_ov010_020e7f00() == 0) {
-            if (func_0200aed8((Unk0200ace4 *) &mUnk_2c, (Unk0200ace4 *) &data_ov010_02121dfc, mUnk_b3) != 0 ||
-                func_ov000_0209ae88(&mUnk_2c, (Unk0200ace4 *) &data_ov010_02121dfc, mUnk_b3) != 0) {
+            if (func_0200aed8((Unk0200ace4 *) &mUnk_2c, &data_ov010_02121dfc, mUnk_b3) != 0 ||
+                func_ov000_0209ae88(&mUnk_2c, &data_ov010_02121dfc, mUnk_b3) != 0) {
                 func_ov010_020e7188();
             }
         }

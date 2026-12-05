@@ -347,7 +347,7 @@ void func_02012768(void) {
 void func_02012764(void) {}
 
 void func_02012744(void) {
-    func_02008cd8((u32) &data_0203bcc8, &data_02088bb4, 32);
+    func_02008cd8(&data_0203bcc8, &data_02088bb4, 32);
 }
 
 void func_02012714(void) {

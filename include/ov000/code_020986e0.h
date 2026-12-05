@@ -98,7 +98,7 @@ void func_ov000_0209ab04(s32 a, s32 b);
 void func_ov000_0209ac0c(UnkStruct_02039208 *a, u32 b, s32 c);
 u8 func_ov000_0209ac8c(void *a, UnkStruct_02039208 *b);
 u8 func_ov000_0209acd4(void *a, UnkStruct_02039208 *b);
-BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, Unk0200ace4 *b, u32 c);
+BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c);
 
 class UnkStruct_0201325c;
 class UnkStruct_021284e8;

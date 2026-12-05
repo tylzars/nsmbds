@@ -135,7 +135,7 @@ void func_02020250(s32 a, u32 b);
 }
 
 void func_02012624(void);
-s32 func_02008cd8(u32 a, void *b, u32 c);
+s32 func_02008cd8(const u8 *a, void *b, u32 c);
 void func_02006ca4(void);
 
 void func_02012638(void);

@@ -2431,7 +2431,7 @@ void func_ov000_0209aff8(s32 a, BOOL b) {
     func_ov000_0209b040(a);
 }
 
-BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, Unk0200ace4 *b, u32 c) {
+BOOL func_ov000_0209ae88(UnkStruct_02039208 *a, const Unk0200ace4 *b, u32 c) {
     s32 m[4];
     UnkStruct_0209ae88 l0;
     UnkStruct_0209ae88 l1;
