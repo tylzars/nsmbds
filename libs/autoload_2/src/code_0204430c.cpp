@@ -138,7 +138,7 @@ void *func_02044af8(Unk02044cc8 *a, void *b, u32 c) {
 }
 
 void func_02044ad8(u32 a, Unk02044cc8 *b) {
-    data_0208b720 = (Unk02044cc8 *) func_02045338(a, b);
+    data_0208b720 = func_02045338(a, b);
 }
 
 void func_02044ab0(void *a, Unk02044cc8 *b) {

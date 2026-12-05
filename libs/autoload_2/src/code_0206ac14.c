@@ -48,7 +48,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         c = 0;
         if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
-            if (info->mId < (u32) (&data_02043378 - OverlaySignatures)) {
+            if (info->mId < (&data_02043378 - OverlaySignatures)) {
                 c = FSi_CompareDigest(&OverlaySignatures[info->mId], info->mRamAddress, b);
             }
         }

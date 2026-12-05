@@ -49,14 +49,14 @@ void NNSi_G3dSendTexSRTMaya(Unk01ffa0fc *matAnmResult) {
     x.mUnk_10[0] = z;
     data_01ff8e24[matAnmResult->mUnk_00 & 7](x.mUnk_08, matAnmResult);
     if (matAnmResult->mUnk_30 != 0x1000) {
-        x.mUnk_08[0] = (s32) ((s64) matAnmResult->mUnk_30 * x.mUnk_08[0] >> 12);
-        x.mUnk_08[1] = (s32) ((s64) matAnmResult->mUnk_30 * x.mUnk_08[1] >> 12);
-        x.mUnk_38 = (s32) ((s64) matAnmResult->mUnk_30 * x.mUnk_38 >> 12);
+        x.mUnk_08[0] = (s64) matAnmResult->mUnk_30 * x.mUnk_08[0] >> 12;
+        x.mUnk_08[1] = (s64) matAnmResult->mUnk_30 * x.mUnk_08[1] >> 12;
+        x.mUnk_38 = (s64) matAnmResult->mUnk_30 * x.mUnk_38 >> 12;
     }
     if (matAnmResult->mUnk_34 != 0x1000) {
-        x.mUnk_18[0] = (s32) ((s64) matAnmResult->mUnk_34 * x.mUnk_18[0] >> 12);
-        x.mUnk_18[1] = (s32) ((s64) matAnmResult->mUnk_34 * x.mUnk_18[1] >> 12);
-        x.mUnk_3c = (s32) ((s64) matAnmResult->mUnk_34 * x.mUnk_3c >> 12);
+        x.mUnk_18[0] = (s64) matAnmResult->mUnk_34 * x.mUnk_18[0] >> 12;
+        x.mUnk_18[1] = (s64) matAnmResult->mUnk_34 * x.mUnk_18[1] >> 12;
+        x.mUnk_3c = (s64) matAnmResult->mUnk_34 * x.mUnk_3c >> 12;
     }
     NNS_G3dGeBufferOP_N(x.mUnk_00, (u32 *) (&x) + 1, 18);
 }

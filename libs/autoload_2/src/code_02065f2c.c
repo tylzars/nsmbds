@@ -13,7 +13,7 @@ void *OS_GetInitArenaHi(s32 id) {
 
         case 2:
             if (data_02094510 == 0 || (OS_GetConsoleType() & 3) == 1) {
-                return (void *) 0;
+                return NULL;
             }
             return (void *) 0x2700000;
 
@@ -25,13 +25,13 @@ void *OS_GetInitArenaHi(s32 id) {
             u32 hi = lo + 0x3f80 - (u32) data_00000600;
             s32 k = (s32) data_00000000;
             if (k == 0) {
-                if (lo < (u32) 0x027e0840) {
-                    lo = (u32) 0x027e0840;
+                if (lo < 0x027e0840) {
+                    lo = 0x027e0840;
                 }
                 return (void *) lo;
             }
             if (k < 0) {
-                return (void *) ((u32) 0x027e0840 - k);
+                return (void *) (0x027e0840 - k);
             }
             return (void *) (hi - k);
         }
@@ -43,6 +43,6 @@ void *OS_GetInitArenaHi(s32 id) {
             return (void *) 0x037f8000;
 
         default:
-            return (void *) 0;
+            return NULL;
     }
 }

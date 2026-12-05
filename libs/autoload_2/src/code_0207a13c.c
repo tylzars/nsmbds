@@ -28,7 +28,7 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
         func_0207a5bc(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
-        OS_CreateThread(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
+        OS_CreateThread(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (a->mUnk_e4 + d), d, 0);
         OS_WakeupThreadDirect(&a->mUnk_00);
     }
     OS_RestoreInterrupts(c);

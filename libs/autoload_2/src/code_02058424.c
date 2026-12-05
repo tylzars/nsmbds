@@ -310,24 +310,24 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     for (; i < d; i++) {
         u32 j;
         j = h[1];
-        m = (u32) (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
-        n = (Unk02058bb4N *) ((u8 *) data_020912b0 + (s32) (j * 100));
+        m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
+        n = (Unk02058bb4N *) ((u8 *) data_020912b0 + (j * 100));
         if (m == 0) {
-            state->mUnk_cc[j >> 5] |= (u32) (1 << (j & 31));
+            state->mUnk_cc[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
             reg_G3_MTX_MODE = 1;
             G3_MultMtx43(&e[j]);
         }
         if (i != 0) {
-            g.mUnk_30[0] = (s32) (g.mUnk_30[0] + (f * o[0] >> 12));
-            g.mUnk_30[1] = (s32) (g.mUnk_30[1] + (f * o[1] >> 12));
-            g.mUnk_30[2] = (s32) (g.mUnk_30[2] + (f * o[2] >> 12));
-            g.mUnk_30[3] = (s32) (g.mUnk_30[3] + (f * o[3] >> 12));
-            g.mUnk_30[4] = (s32) (g.mUnk_30[4] + (f * o[4] >> 12));
-            g.mUnk_30[5] = (s32) (g.mUnk_30[5] + (f * o[5] >> 12));
-            g.mUnk_30[6] = (s32) (g.mUnk_30[6] + (f * o[6] >> 12));
-            g.mUnk_30[7] = (s32) (g.mUnk_30[7] + (f * o[7] >> 12));
-            g.mUnk_30[8] = (s32) (g.mUnk_30[8] + (f * o[8] >> 12));
+            g.mUnk_30[0] = g.mUnk_30[0] + (f * o[0] >> 12);
+            g.mUnk_30[1] = g.mUnk_30[1] + (f * o[1] >> 12);
+            g.mUnk_30[2] = g.mUnk_30[2] + (f * o[2] >> 12);
+            g.mUnk_30[3] = g.mUnk_30[3] + (f * o[3] >> 12);
+            g.mUnk_30[4] = g.mUnk_30[4] + (f * o[4] >> 12);
+            g.mUnk_30[5] = g.mUnk_30[5] + (f * o[5] >> 12);
+            g.mUnk_30[6] = g.mUnk_30[6] + (f * o[6] >> 12);
+            g.mUnk_30[7] = g.mUnk_30[7] + (f * o[7] >> 12);
+            g.mUnk_30[8] = g.mUnk_30[8] + (f * o[8] >> 12);
         }
         if (m == 0) {
             while (G3X_GetClipMtx(n) != 0) {
@@ -336,20 +336,20 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        o = (s32 *) ((u8 *) (&data_020912b0[0].mUnk_40) + (s32) (j * 100));
+        o = (s32 *) ((u8 *) (&data_020912b0[0].mUnk_40) + (j * 100));
         p = h[2] << 4;
-        g.mUnk_00[0] = (s32) (g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12));
-        g.mUnk_00[1] = (s32) (g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12));
-        g.mUnk_00[2] = (s32) (g.mUnk_00[2] + ((s64) p * n->mUnk_00[2] >> 12));
-        g.mUnk_00[3] = (s32) (g.mUnk_00[3] + ((s64) p * n->mUnk_00[4] >> 12));
-        g.mUnk_00[4] = (s32) (g.mUnk_00[4] + ((s64) p * n->mUnk_00[5] >> 12));
-        g.mUnk_00[5] = (s32) (g.mUnk_00[5] + ((s64) p * n->mUnk_00[6] >> 12));
-        g.mUnk_00[6] = (s32) (g.mUnk_00[6] + ((s64) p * n->mUnk_00[8] >> 12));
-        g.mUnk_00[7] = (s32) (g.mUnk_00[7] + ((s64) p * n->mUnk_00[9] >> 12));
-        g.mUnk_00[8] = (s32) (g.mUnk_00[8] + ((s64) p * n->mUnk_00[10] >> 12));
-        g.mUnk_00[9] = (s32) (g.mUnk_00[9] + ((s64) p * n->mUnk_00[12] >> 12));
-        g.mUnk_00[10] = (s32) (g.mUnk_00[10] + ((s64) p * n->mUnk_00[13] >> 12));
-        g.mUnk_00[11] = (s32) (g.mUnk_00[11] + ((s64) p * n->mUnk_00[14] >> 12));
+        g.mUnk_00[0] = g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12);
+        g.mUnk_00[1] = g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12);
+        g.mUnk_00[2] = g.mUnk_00[2] + ((s64) p * n->mUnk_00[2] >> 12);
+        g.mUnk_00[3] = g.mUnk_00[3] + ((s64) p * n->mUnk_00[4] >> 12);
+        g.mUnk_00[4] = g.mUnk_00[4] + ((s64) p * n->mUnk_00[5] >> 12);
+        g.mUnk_00[5] = g.mUnk_00[5] + ((s64) p * n->mUnk_00[6] >> 12);
+        g.mUnk_00[6] = g.mUnk_00[6] + ((s64) p * n->mUnk_00[8] >> 12);
+        g.mUnk_00[7] = g.mUnk_00[7] + ((s64) p * n->mUnk_00[9] >> 12);
+        g.mUnk_00[8] = g.mUnk_00[8] + ((s64) p * n->mUnk_00[10] >> 12);
+        g.mUnk_00[9] = g.mUnk_00[9] + ((s64) p * n->mUnk_00[12] >> 12);
+        g.mUnk_00[10] = g.mUnk_00[10] + ((s64) p * n->mUnk_00[13] >> 12);
+        g.mUnk_00[11] = g.mUnk_00[11] + ((s64) p * n->mUnk_00[14] >> 12);
         f = p;
         h += 3;
         if (m == 0) {
@@ -358,15 +358,15 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
         }
     }
 
-    g.mUnk_30[0] = (s32) (g.mUnk_30[0] + (f * o[0] >> 12));
-    g.mUnk_30[1] = (s32) (g.mUnk_30[1] + (f * o[1] >> 12));
-    g.mUnk_30[2] = (s32) (g.mUnk_30[2] + (f * o[2] >> 12));
-    g.mUnk_30[3] = (s32) (g.mUnk_30[3] + (f * o[3] >> 12));
-    g.mUnk_30[4] = (s32) (g.mUnk_30[4] + (f * o[4] >> 12));
-    g.mUnk_30[5] = (s32) (g.mUnk_30[5] + (f * o[5] >> 12));
-    g.mUnk_30[6] = (s32) (g.mUnk_30[6] + (f * o[6] >> 12));
-    g.mUnk_30[7] = (s32) (g.mUnk_30[7] + (f * o[7] >> 12));
-    g.mUnk_30[8] = (s32) (g.mUnk_30[8] + (f * o[8] >> 12));
+    g.mUnk_30[0] = g.mUnk_30[0] + (f * o[0] >> 12);
+    g.mUnk_30[1] = g.mUnk_30[1] + (f * o[1] >> 12);
+    g.mUnk_30[2] = g.mUnk_30[2] + (f * o[2] >> 12);
+    g.mUnk_30[3] = g.mUnk_30[3] + (f * o[3] >> 12);
+    g.mUnk_30[4] = g.mUnk_30[4] + (f * o[4] >> 12);
+    g.mUnk_30[5] = g.mUnk_30[5] + (f * o[5] >> 12);
+    g.mUnk_30[6] = g.mUnk_30[6] + (f * o[6] >> 12);
+    g.mUnk_30[7] = g.mUnk_30[7] + (f * o[7] >> 12);
+    g.mUnk_30[8] = g.mUnk_30[8] + (f * o[8] >> 12);
     G3_LoadMtx43(&g.mUnk_30);
     reg_G3_MTX_MODE = 1;
     G3_LoadMtx43(&g);
@@ -717,7 +717,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
             fb = 1;
             f9 = 1;
             f8 = 1;
-            tex = (void *) NNS_G3dGetTex((NNSG3dResFileHeader *) file);
+            tex = NNS_G3dGetTex((NNSG3dResFileHeader *) file);
             if (tex != 0) {
                 v7 = NNS_G3dTexGetRequiredSize(tex);
                 v6 = NNS_G3dTex4x4GetRequiredSize(tex);
@@ -759,7 +759,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                 func_02057a14(tex, 1);
             }
             if (file[0] == 0x30444d42) {
-                void *m = (void *) NNS_G3dGetMdlSet((const NNSG3dResFileHeader *) file);
+                void *m = NNS_G3dGetMdlSet((const NNSG3dResFileHeader *) file);
 
                 if (tex != 0) {
                     NNS_G3dBindMdlSet(m, tex);
@@ -793,7 +793,7 @@ void NNS_G3dGetCurrentMtx(void *pos, void *vec) {
     if (pos != 0) {
         while (G3X_GetClipMtx(m) != 0) {
         }
-        MTX_Copy44To43_((const MtxFx44 *) m, (MtxFx43 *) pos);
+        MTX_Copy44To43_((const MtxFx44 *) m, pos);
     }
     if (vec != 0) {
         while (G3X_GetVectorMtx(vec) != 0) {

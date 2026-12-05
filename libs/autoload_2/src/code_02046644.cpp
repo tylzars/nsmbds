@@ -107,7 +107,7 @@ u32 func_02046644(u32 a) {
     b.mUnk_01 = b.mUnk_16.mNickNameLength;
     MI_CpuCopy8(b.mUnk_16.mNickName, b.mUnk_02, b.mUnk_01 * 2);
     b.mUnk_00 = (b.mUnk_00 & ~0xf0) | 0x70;
-    data_0208b7d8 = func_02044a8c((s32)func_0207b570(), 32);
+    data_0208b7d8 = func_02044a8c(func_0207b570(), 32);
     func_0207b6e4((Unk0207b6e4 *) data_0208b7d8, &b);
     func_0207b548((void (*)(u32)) func_020467f8);
     func_0207b474((void (*)(u16)) func_02046818, data_0208b7d4);
@@ -359,7 +359,7 @@ u32 func_02046ecc(void *a) {
 
     MI_CpuCopy8(a, data_0208b8a0, 0x3e);
     MI_CpuFill8(data_0208b848, 0, 16);
-    if (func_0204afcc() == 5 && func_0204a8d8((s32) data_0208b8a0) != 0) {
+    if (func_0204afcc() == 5 && func_0204a8d8(data_0208b8a0) != 0) {
         data_02085200 = 0;
         for (i = 0; i < 4; i++) {
             r = (void *) func_0204a940(i);
@@ -418,7 +418,7 @@ u32 func_02046fdc(u32 a) {
             }
             data_0208b820 = 1;
             if (data_0208b800 != 0) {
-                func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, (void *)0);
+                func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, NULL);
                 func_020480a4();
             }
             return 1;
@@ -575,7 +575,7 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
                 return 0;
             }
         }
-        func_02048204(1, (void (*)(s32 a))func_02047c00, func_02047c0c, (void *)0, 0xfc, 0, 1);
+        func_02048204(1, (void (*)(s32 a))func_02047c00, func_02047c0c, NULL, 0xfc, 0, 1);
         func_02047ea8(0);
         t = OS_GetTick();
         while (func_02047694() == 0) {
@@ -1021,7 +1021,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     e->mUnk_28 = 0;
     e->mUnk_2c = 14;
     data_0208b80c = 0;
-    if (WM_SetPortCallback(f, (void (*)(void *)) func_02048c50, (void *) 0) != 0) {
+    if (WM_SetPortCallback(f, (void (*)(void *)) func_02048c50, NULL) != 0) {
         func_020045ec();
     }
 }
@@ -1179,7 +1179,7 @@ void func_02047f30(void) {
             func_02047cac();
         }
         func_02073d18();
-        WM_SetPortCallback(data_0208b7c4->mUnk_30, (void (*)(void *)) 0, (void *) 0);
+        WM_SetPortCallback(data_0208b7c4->mUnk_30, (void (*)(void *)) 0, NULL);
         d = data_0208b7c4;
         func_02047f30_inline(d);
         data_0208b7c4 = 0;
@@ -1466,7 +1466,7 @@ void func_02048dfc(void) {
     } else {
         y = func_02073c48(b, x);
     }
-    g->mUnk_08 = func_02070ccc((void (*)(void *))func_02048db4, (void *)0, b, y, 0xffff, g->mUnk_30, 3) == 2;
+    g->mUnk_08 = func_02070ccc((void (*)(void *))func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
     g->mUnk_04 = data_0208b7c4->mUnk_08 == 0;
 }
 
@@ -2355,7 +2355,7 @@ s32 func_0204a940(s32 a) {
     return (s32)WM_GetSharedDataAddress(&data_0208c8a0, (WMDataSet *)data_0208bc40, a);
 }
 
-BOOL func_0204a8d8(s32 a) {
+BOOL func_0204a8d8(u8 *a) {
     s32 r = WM_StepDataSharing(&data_0208c8a0, (void *) a, data_0208bc40);
 
     if (r == 7) {
@@ -2850,7 +2850,7 @@ BOOL func_0204b504(void) {
     }
     func_0204c09c(3);
     f = data_0208b7f0 != 0 ? 1 : 0;
-    r = WM_StartConnectEx((void (*)(void *)) func_0204b414, (u16 *) data_0208b980, (void *) 0, 1, f);
+    r = WM_StartConnectEx((void (*)(void *)) func_0204b414, (u16 *) data_0208b980, NULL, 1, f);
     if (r == 2) {
         return 1;
     }
@@ -2906,8 +2906,8 @@ void func_0204b414(Unk0204ae54 *m) {
 BOOL func_0204b39c(void) {
     s32 r;
 
-    r = func_02070f0c((void (*)(void *)) func_0204b27c, data_0208be40, (u16) data_0208b828, (u32) data_0208bb40,
-                      (u16) data_0208b7bc, 1);
+    r = func_02070f0c((void (*)(void *)) func_0204b27c, data_0208be40, data_0208b828, (u32) data_0208bb40,
+                      data_0208b7bc, 1);
     if (r == 2) {
         return 1;
     }
@@ -3184,8 +3184,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
     h = 0;
     CARD_LockBackup(g);
-    if (CARDi_RequestStreamCommand((u32) (c), (u32) d, 10, h, (void*) (0), 0, 6, 1, 0) != 1 ||
-        CARDi_RequestStreamCommand((u32) (c + 10), (u32) a, b, h, (void*) (0), 0, 6, 1, 0) != 1) {
+    if (CARDi_RequestStreamCommand(c, (u32) d, 10, h, NULL, 0, 6, 1, 0) != 1 ||
+        CARDi_RequestStreamCommand(c + 10, (u32) a, b, h, NULL, 0, 6, 1, 0) != 1) {
         h = 1;
     }
     func_0206df7c(g);
@@ -3210,8 +3210,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
                 s += *q;
             }
             for (n = 0; n < b; n++) {
-                s = (u16)(((s << 1) & 0xfffe) | ((s >> 15) & 1));
-                s = (u16)(s ^ (a[n] & 0xff));
+                s = ((s << 1) & 0xfffe) | ((s >> 15) & 1);
+                s = s ^ (a[n] & 0xff);
             }
             if (s == j) {
                 OS_ReleaseLockID(g);
@@ -3221,8 +3221,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
     CARD_LockBackup(g);
     h = e + c;
-    if (CARDi_RequestStreamCommand((u32) (h), (u32) d, 10, 0, (void*) (0), 0, 6, 1, 0) != 1 ||
-        CARDi_RequestStreamCommand((u32) (h + 10), (u32) a, b, 0, (void*) (0), 0, 6, 1, 0) != 1) {
+    if (CARDi_RequestStreamCommand(h, (u32) d, 10, 0, NULL, 0, 6, 1, 0) != 1 ||
+        CARDi_RequestStreamCommand(h + 10, (u32) a, b, 0, NULL, 0, 6, 1, 0) != 1) {
         func_0206df7c(g);
         OS_ReleaseLockID(g);
         return 1;
@@ -3244,13 +3244,13 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         s += *q;
     }
     for (n = 0; n < b; n++) {
-        s = (u16)(((s << 1) & 0xfffe) | ((s >> 15) & 1));
-        s = (u16)(s ^ (a[n] & 0xff));
+        s = ((s << 1) & 0xfffe) | ((s >> 15) & 1);
+        s = s ^ (a[n] & 0xff);
     }
     if (s == j) {
         CARD_LockBackup(g);
-        CARDi_RequestStreamCommand((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
-        CARDi_RequestStreamCommand((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
+        CARDi_RequestStreamCommand((s32) d, c, 10, 0, NULL, 0, 8, 10, 2);
+        CARDi_RequestStreamCommand((u32) a, c + 10, b, 0, NULL, 0, 8, 10, 2);
         func_0206df7c(g);
         OS_ReleaseLockID(g);
         return 0;

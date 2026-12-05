@@ -285,7 +285,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             }
             opened = 1;
             FS_InitFile(&file);
-            FS_OpenFileDirect(&file, (FSArchive *) ((void *) FS_FindArchive((const u8 *) &data_02085750, 3)), 0,
+            FS_OpenFileDirect(&file, ((void *) FS_FindArchive((const u8 *) &data_02085750, 3)), 0,
                               base + 136, -1);
             a = &file;
             off = a->mPosition - a->mProp.w.mUnk_04;
@@ -330,24 +330,24 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             base = a->mProp.w.mUnk_04;
             FS_SeekFile(a, x->mUnk_04 - base, 0);
             FS_ReadFile(a, p, b->mUnk_028[1]);
-            func_0207a338((struct MBiCacheList *) q, x->mUnk_04, b->mUnk_028[1], (u8 *) p, 3);
+            func_0207a338((struct MBiCacheList *) q, x->mUnk_04, b->mUnk_028[1], p, 3);
             p += b->mUnk_028[1];
             FS_SeekFile(a, x->mUnk_08 - base, 0);
             FS_ReadFile(a, p, b->mUnk_038[1]);
-            func_0207a338((struct MBiCacheList *) q, x->mUnk_08, b->mUnk_038[1], (u8 *) p, 3);
+            func_0207a338((struct MBiCacheList *) q, x->mUnk_08, b->mUnk_038[1], p, 3);
             ok = 1;
         } else if (rem >= 52224) {
             base = a->mProp.w.mUnk_04;
             i = x->mUnk_04;
             FS_SeekFile(a, i - base, 0);
             FS_ReadFile(a, p, 17408);
-            func_0207a338((struct MBiCacheList *) q, i, 17408, (u8 *) p, 3);
+            func_0207a338((struct MBiCacheList *) q, i, 17408, p, 3);
             FS_SeekFile(a, i + 17408 - base, 0);
             FS_ReadFile(a, p + 17408, 17408);
-            func_0207a338((struct MBiCacheList *) q, i + 17408, 17408, (u8 *) (p + 17408), 2);
+            func_0207a338((struct MBiCacheList *) q, i + 17408, 17408, (p + 17408), 2);
             FS_SeekFile(a, i + 34816 - base, 0);
             FS_ReadFile(a, p + 34816, 17408);
-            func_0207a338((struct MBiCacheList *) q, i + 34816, 17408, (u8 *) (p + 34816), 2);
+            func_0207a338((struct MBiCacheList *) q, i + 34816, 17408, (p + 34816), 2);
             ok = 1;
         }
         FS_SeekFile(a, off, 0);
@@ -357,7 +357,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
                 r.mUnk_00 = b->mUnk_020;
                 r.mUnk_04 = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
                 l = data_0208574c;
-                r.mUnk_08 = (u8 *) (q->mUnk_48 - b->mUnk_020);
+                r.mUnk_08 = (q->mUnk_48 - b->mUnk_020);
                 r.mUnk_0c = c;
                 MBi_ReadSegmentHeader(&r, 16384, 32768, 1);
                 for (; ((s32 *) l)[1] != 0; l++) {

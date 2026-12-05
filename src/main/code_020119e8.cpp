@@ -67,14 +67,14 @@ void func_02012624(void) {
 }
 
 void func_020125e8(void) {
-    func_0204f2e0((s32) func_02044a6c(0xc0000), 0xc0000);
-    func_0204f1dc((s32) func_02044a8c(0x1000, 32), 0x1000);
+    func_0204f2e0(func_02044a6c(0xc0000), 0xc0000);
+    func_0204f1dc(func_02044a8c(0x1000, 32), 0x1000);
     func_0204f2d4();
     func_02012714();
 }
 
 void func_020125d4(void) {
-    func_0204f20c((s32) data_02037450);
+    func_0204f20c(data_02037450);
 }
 
 void func_020125c4(void) {

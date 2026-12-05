@@ -32,7 +32,7 @@ s32 WM_StartConnectEx(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     m.mUnk_00 = 12;
     m.mUnk_04 = b;
     if (c != NULL) {
-        MI_CpuCopy8((const void *)c, m.mUnk_08, 24);
+        MI_CpuCopy8(c, m.mUnk_08, 24);
     } else {
         MI_CpuFill8(m.mUnk_08, 0, 24);
     }

@@ -57,7 +57,7 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 n) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                func_02073368((struct Unk02072498B *) p, a->mUnk_18, (u32 *) a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
+                func_02073368((struct Unk02072498B *) p, a->mUnk_18, a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {

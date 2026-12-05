@@ -28,7 +28,7 @@ void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dRes
     u32 e;
 
     a->mFrame = 0;
-    a->mResAnm = (void *) b;
+    a->mResAnm = b;
     a->mNext = 0;
     a->mPriority = 0x7f;
     a->mRatio = 0x1000;

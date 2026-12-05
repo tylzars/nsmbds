@@ -122,7 +122,7 @@ u16 GetGlyphIndex(Unk02057268D *pMap, u32 code) {
     c = 0xffff;
     switch (pMap->mUnk_04) {
         case 0:
-            c = (u16) (pMap->mUnk_0c + (code - pMap->mUnk_00));
+            c = pMap->mUnk_0c + (code - pMap->mUnk_00);
             break;
         case 1:
             c = *(u16 *) ((u8 *) pMap + (code - pMap->mUnk_00) * 2 + 12);

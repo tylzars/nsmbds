@@ -19,7 +19,7 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, void (
     data_027e0414.mUnk_10 = callback;
     data_027e0414.mUnk_00 = 1;
     data_027e0414.mUnk_04 = dmaNo;
-    data_027e0414.mUnk_08 = (u8 *) src;
+    data_027e0414.mUnk_08 = src;
     data_027e0414.mUnk_0c = commandLength;
     data_027e0414.mUnk_14 = arg;
     MIi_CheckDma0SourceAddress(dmaNo, src, commandLength, 0);

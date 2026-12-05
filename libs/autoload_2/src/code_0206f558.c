@@ -161,7 +161,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                 }
                 ((Unk0206f558P *) &data_02096b98)->mUnk_40 = m == 0 ? h : l;
                 ((Unk0206f558P *) &data_02096b98)->mUnk_42 = m == 0 ? l : h;
-                n = (Unk0206f558P *) (&data_02096b98);
+                n = (&data_02096b98);
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
                     if (p->mUnk_0cc[d] != 0) {

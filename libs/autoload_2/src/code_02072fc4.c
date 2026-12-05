@@ -567,7 +567,7 @@ void func_02073ddc(u32 a) {
     p->mUnk_138.mUnk_0a = 0;
     p->mUnk_138.mUnk_10.mUnk_w = a;
     i = 0;
-    b = (s32) i;
+    b = i;
     i = b;
     if (i < 16) {
         do {

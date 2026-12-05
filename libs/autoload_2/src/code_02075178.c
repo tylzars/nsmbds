@@ -23,7 +23,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     if (child > 15) {
         return;
     }
-    d = (u8 *) MBi_SetRecvBufferFromChild(childData + 10, (Unk0207c474 *) &c, child);
+    d = MBi_SetRecvBufferFromChild(childData + 10, (Unk0207c474 *) &c, child);
     e = child - 1;
     f = data_0209804c->mUnk_14e8[e];
     g = c.mUnk_00;

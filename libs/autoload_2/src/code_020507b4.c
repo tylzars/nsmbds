@@ -121,8 +121,8 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
     ParticleTextureParam w;
     w = tex->mParam;
     func_02050aa4_inline(w.mFormat, 1, w.mSizeS, w.mSizeT, w.mWrapS, w.mWrapT, w.mColor0Transparent,
-                         (u32) tex->mTextureVramAddr);
-    func_02050aa4_inline2((u32) tex->mPaletteVramAddr, w.mFormat);
+                         tex->mTextureVramAddr);
+    func_02050aa4_inline2(tex->mPaletteVramAddr, w.mFormat);
     *((vu32 *) 0x04000440) = 3;
     *((vu32 *) 0x04000454) = 0;
     func_02050aa4_inline3(tex->mWidth << 12, tex->mHeight << 12, 0);

@@ -15,5 +15,5 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    StartDmaTransfer(dmaNo, (u8 *)src, (u32)dest, 0xaf000001);
+    StartDmaTransfer(dmaNo, src, (u32)dest, 0xaf000001);
 }

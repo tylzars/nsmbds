@@ -68,7 +68,7 @@ void CTRDGi_InitModuleInfo(void) {
     func_0207c89c((Unk0207c89c *)&b);
     CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    d = (Unk020980c0 *) (&data_020980c0);
+    d = (&data_020980c0);
     c->mIdHalfword = d->mUnk_be;
     for (i = 0; i < 3; i++) {
         *((u8 *) (0x027ffc32 + i)) = d->mUnk_b5[i];

@@ -65,7 +65,7 @@ void func_020798c4(WirelessMessage *a) {
                     if (data_02098048->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
                         data_0209804c->mUnk_131c = 1;
                         func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, data_02098048->mUnk_504, data_02098048->mUnk_51a, (u32) data_02098048->mUnk_40,
-                                                        data_02098048->mUnk_518, (u16) (data_02098048->mUnk_52c == 0 ? 1 : 0), 0, 0, 0, 1, 1));
+                                                        data_02098048->mUnk_518, data_02098048->mUnk_52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
                         return;
                     }
                     if (func_0207a1b0() == 0) {
@@ -141,7 +141,7 @@ void func_020798c4(WirelessMessage *a) {
                 return;
             }
             WM_SetPortCallback(1, 0, 0);
-            WM_SetIndCallback((s32) (0));
+            WM_SetIndCallback(0);
         case 2:
             if (a->mResultCode != 0) {
                 data_02098048->mUnk_526 = 0;

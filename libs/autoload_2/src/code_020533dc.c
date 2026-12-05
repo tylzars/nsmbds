@@ -21,7 +21,7 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, Par
     g = d->mUnk_08 << 12;
     h = d->mUnk_0c;
     i = 0;
-    f = (s32) ((((s64) g << 4) + 0x800) >> 12);
+    f = (((s64) g << 4) + 0x800) >> 12;
     if (h <= 0) {
         return;
     }
@@ -81,7 +81,7 @@ static inline void func_020535f8_inline2(s16 x, s16 y) {
 }
 
 static inline void func_020535f8_inline(s32 s, s32 t) {
-    *((vu32 *) 0x04000488) = (u32) (u16) (s >> 8) | (u32) (u16) (t >> 8) << 16;
+    *((vu32 *) 0x04000488) = (u16) (s >> 8) | (u16) (t >> 8) << 16;
 }
 
 void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY) {
@@ -105,7 +105,7 @@ void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ)
     u32 f;
     *((vu32 *) 0x04000500) = 1;
     *((vu32 *) 0x04000488) = 0;
-    f = (u32) (texCoordV << 8);
+    f = texCoordV << 8;
     f >>= 16;
     *((vu32 *) 0x04000490) = (s16) func_02053540_inline(centerX) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff)
                                                                                     << 20;
@@ -152,8 +152,8 @@ void SPLUtil_RotateXYZ(s32 sinValue, s32 cosValue, MtxFx43 *mtx) {
     s32 d;
     s32 e;
     s32 g;
-    d = (s32) ((s64) (0x1000 - cosValue) * 0x555 + 0x800 >> 12);
-    e = (s32) ((s64) sinValue * 0x93d + 0x800 >> 12);
+    d = (s64) (0x1000 - cosValue) * 0x555 + 0x800 >> 12;
+    e = (s64) sinValue * 0x93d + 0x800 >> 12;
     g = d + e;
     mtx->mRows[0].x = d + cosValue;
     mtx->mRows[1].x = g;

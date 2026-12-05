@@ -61,10 +61,10 @@ s32 FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len
 s32 FSi_RomArchiveProc(FSFile *file, u32 command) {
     switch (command) {
         case 9:
-            CARD_LockRom((u16) data_020960fc);
+            CARD_LockRom(data_020960fc);
             return 0;
         case 10:
-            CARD_UnlockRom((u16) data_020960fc);
+            CARD_UnlockRom(data_020960fc);
             return 0;
         case 1:
             return 4;

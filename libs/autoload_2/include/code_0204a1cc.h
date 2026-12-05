@@ -43,7 +43,7 @@ u16 func_0204a76c(void);
 BOOL func_0204a77c(void);
 void func_0204a7bc(void);
 void func_0204a8b0(void);
-BOOL func_0204a8d8(s32 a);
+BOOL func_0204a8d8(u8 *a);
 s32 func_0204a940(s32 a);
 void func_0204a960(s32 a);
 BOOL func_0204a970(s32 a, void *b);

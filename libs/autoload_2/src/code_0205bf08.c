@@ -15,7 +15,7 @@ void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0
 void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205d048, func_0205cf60, func_0205cedc, func_0205ce80,
                                                            func_0205cdac, func_0205cd00, func_0205ccc0, func_0205cc9c};
 static inline s32 func_0205d048_inline(s32 a, s32 b) {
-    return (s32) ((s64) a * b >> 12);
+    return (s64) a * b >> 12;
 }
 void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w = b->mOrigWidth << 12;
@@ -67,7 +67,7 @@ void func_0205cf60(s32 *a, NNSG3dMatAnmResult *b) {
     s = b->mSinCosR[0];
     c = b->mSinCosR[1];
     x = s - (s32) (((s64) b->mTransST[0] * c + (s64) b->mTransST[1] * s) >> 12);
-    y = (s32) (((s64) b->mTransST[0] * s - (s64) b->mTransST[1] * c) >> 12);
+    y = ((s64) b->mTransST[0] * s - (s64) b->mTransST[1] * c) >> 12;
     a[12] = (b->mOrigWidth * x) << 4;
     a[13] = (-b->mOrigHeight * (b->mSinCosR[1] + y - 0x1000)) << 4;
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
@@ -80,8 +80,8 @@ void func_0205cedc(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = b->mScaleST[0];
     a[5] = b->mScaleST[1];
     a[1] = 0;
-    x = (s32) (((s64) b->mTransST[0] * b->mScaleST[0]) >> 12);
-    y = (s32) (((s64) -b->mTransST[1] * b->mScaleST[1]) >> 12);
+    x = ((s64) b->mTransST[0] * b->mScaleST[0]) >> 12;
+    y = ((s64) -b->mTransST[1] * b->mScaleST[1]) >> 12;
     a[12] = (b->mOrigWidth * -x) << 4;
     a[13] = (-b->mOrigHeight * (b->mScaleST[1] + y - 0x1000)) << 4;
     a[4] = 0;
@@ -116,9 +116,9 @@ void func_0205cdac(s32 *a, NNSG3dMatAnmResult *b) {
     d = b->mScaleST[1];
     c = b->mSinCosR[1];
     e = b->mScaleST[0];
-    r = (s32) ((s64) e * (s = f) >> 12);
-    q = (s32) (d * (s64) c >> 12);
-    a[0] = (s32) ((s64) e * c >> 12);
+    r = (s64) e * (s = f) >> 12;
+    q = d * (s64) c >> 12;
+    a[0] = (s64) e * c >> 12;
     a[5] = q;
     a[1] = (s32) (d * (s64) s >> 12) * FX_GetDivResult() >> 12;
     FX_DivAsync(w, h);
@@ -194,14 +194,14 @@ void func_0205cb10(NNSG3dMatAnmResult *a) {
     }
     data_02085618[a->mFlag & 7](&v[2], a);
     if (a->mMagW != 0x1000) {
-        v[2] = (s32) ((s64) a->mMagW * v[2] >> 12);
-        v[3] = (s32) ((s64) a->mMagW * v[3] >> 12);
-        v[14] = (s32) ((s64) a->mMagW * v[14] >> 12);
+        v[2] = (s64) a->mMagW * v[2] >> 12;
+        v[3] = (s64) a->mMagW * v[3] >> 12;
+        v[14] = (s64) a->mMagW * v[14] >> 12;
     }
     if (a->mMagH != 0x1000) {
-        v[6] = (s32) ((s64) a->mMagH * v[6] >> 12);
-        v[7] = (s32) ((s64) a->mMagH * v[7] >> 12);
-        v[15] = (s32) ((s64) a->mMagH * v[15] >> 12);
+        v[6] = (s64) a->mMagH * v[6] >> 12;
+        v[7] = (s64) a->mMagH * v[7] >> 12;
+        v[15] = (s64) a->mMagH * v[15] >> 12;
     }
     NNS_G3dGeBufferOP_N(v[0], (u32 *) v + 1, 18);
 }
@@ -223,10 +223,10 @@ void func_0205c9fc(s32 *a, NNSG3dMatAnmResult *b) {
     FX_DivAsync(h, w);
     c = b->mSinCosR[1];
     s = b->mSinCosR[0];
-    p = (s32) (((s64) b->mScaleST[0] * c) >> 12);
-    q = (s32) (((s64) b->mScaleST[0] * s) >> 12);
-    r = (s32) (((s64) b->mScaleST[1] * c) >> 12);
-    t = (s32) (((s64) b->mScaleST[1] * s) >> 12);
+    p = ((s64) b->mScaleST[0] * c) >> 12;
+    q = ((s64) b->mScaleST[0] * s) >> 12;
+    r = ((s64) b->mScaleST[1] * c) >> 12;
+    t = ((s64) b->mScaleST[1] * s) >> 12;
     a[0] = p;
     a[5] = r;
     a[1] = (t * FX_GetDivResult()) >> 12;
@@ -300,10 +300,10 @@ void func_0205c73c(s32 *a, NNSG3dMatAnmResult *b) {
     FX_DivAsync(h, w);
     c = b->mSinCosR[1];
     s = b->mSinCosR[0];
-    p = (s32) (((s64) b->mScaleST[0] * c) >> 12);
-    q = (s32) (((s64) b->mScaleST[0] * s) >> 12);
-    r = (s32) (((s64) b->mScaleST[1] * c) >> 12);
-    t = (s32) (((s64) b->mScaleST[1] * s) >> 12);
+    p = ((s64) b->mScaleST[0] * c) >> 12;
+    q = ((s64) b->mScaleST[0] * s) >> 12;
+    r = ((s64) b->mScaleST[1] * c) >> 12;
+    t = ((s64) b->mScaleST[1] * s) >> 12;
     a[0] = p;
     a[5] = r;
     a[1] = (t * FX_GetDivResult()) >> 12;
@@ -377,14 +377,14 @@ void func_0205c4a0(NNSG3dMatAnmResult *a) {
     v[17] = 0x1000;
     data_020855f8[a->mFlag & 7](&v[2], a);
     if (a->mMagW != 0x1000) {
-        v[2] = (s32) (((s64) a->mMagW * v[2]) >> 12);
-        v[3] = (s32) (((s64) a->mMagW * v[3]) >> 12);
-        v[14] = (s32) (((s64) a->mMagW * v[14]) >> 12);
+        v[2] = ((s64) a->mMagW * v[2]) >> 12;
+        v[3] = ((s64) a->mMagW * v[3]) >> 12;
+        v[14] = ((s64) a->mMagW * v[14]) >> 12;
     }
     if (a->mMagH != 0x1000) {
-        v[6] = (s32) (((s64) a->mMagH * v[6]) >> 12);
-        v[7] = (s32) (((s64) a->mMagH * v[7]) >> 12);
-        v[15] = (s32) (((s64) a->mMagH * v[15]) >> 12);
+        v[6] = ((s64) a->mMagH * v[6]) >> 12;
+        v[7] = ((s64) a->mMagH * v[7]) >> 12;
+        v[15] = ((s64) a->mMagH * v[15]) >> 12;
     }
     NNS_G3dGeBufferOP_N(v[0], (u32 *) v + 1, 18);
 }
@@ -403,9 +403,9 @@ void func_0205c370(NNSG3dJntAnmResult *a) {
         if (f != 0) {
             k = 1;
         } else {
-            t[0] = (s32) (((s64) a->mTrans.x * a->mScaleEx0.x) >> 12);
-            t[1] = (s32) (((s64) a->mTrans.y * a->mScaleEx0.y) >> 12);
-            t[2] = (s32) (((s64) a->mTrans.z * a->mScaleEx0.z) >> 12);
+            t[0] = ((s64) a->mTrans.x * a->mScaleEx0.x) >> 12;
+            t[1] = ((s64) a->mTrans.y * a->mScaleEx0.y) >> 12;
+            t[2] = ((s64) a->mTrans.z * a->mScaleEx0.z) >> 12;
             NNS_G3dGeBufferOP_N(28, t, 3);
         }
     }
@@ -458,12 +458,12 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
         return;
     }
     rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
-    data_02090cb0[n][0] = (s32) ((s64) p[0] * data_02090cb0[m][0] >> 12);
-    data_02090cb0[n][1] = (s32) ((s64) p[1] * data_02090cb0[m][1] >> 12);
-    data_02090cb0[n][2] = (s32) ((s64) p[2] * data_02090cb0[m][2] >> 12);
-    data_02090cb0[n][3] = (s32) ((s64) p[3] * data_02090cb0[m][3] >> 12);
-    data_02090cb0[n][4] = (s32) ((s64) p[4] * data_02090cb0[m][4] >> 12);
-    data_02090cb0[n][5] = (s32) ((s64) p[5] * data_02090cb0[m][5] >> 12);
+    data_02090cb0[n][0] = (s64) p[0] * data_02090cb0[m][0] >> 12;
+    data_02090cb0[n][1] = (s64) p[1] * data_02090cb0[m][1] >> 12;
+    data_02090cb0[n][2] = (s64) p[2] * data_02090cb0[m][2] >> 12;
+    data_02090cb0[n][3] = (s64) p[3] * data_02090cb0[m][3] >> 12;
+    data_02090cb0[n][4] = (s64) p[4] * data_02090cb0[m][4] >> 12;
+    data_02090cb0[n][5] = (s64) p[5] * data_02090cb0[m][5] >> 12;
     MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
 }
 
@@ -514,12 +514,12 @@ void func_0205bf84(NNSG3dMatAnmResult *a) {
         v[6] = c;
     }
     if (a->mMagW != 0x1000) {
-        v[2] = (s32) ((s64) a->mMagW * v[2] >> 12);
-        v[11] = (s32) ((s64) a->mMagW * v[11] >> 12);
+        v[2] = (s64) a->mMagW * v[2] >> 12;
+        v[11] = (s64) a->mMagW * v[11] >> 12;
     }
     if (a->mMagH != 0x1000) {
-        v[6] = (s32) ((s64) a->mMagH * v[6] >> 12);
-        v[12] = (s32) ((s64) a->mMagH * v[12] >> 12);
+        v[6] = (s64) a->mMagH * v[6] >> 12;
+        v[12] = (s64) a->mMagH * v[12] >> 12;
     }
     b = v[0];
     NNS_G3dGeBufferOP_N(b, (u32 *) v + 1, 14);

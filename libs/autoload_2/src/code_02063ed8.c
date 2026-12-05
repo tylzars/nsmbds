@@ -20,10 +20,10 @@ extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg) {
     u32 m;
     Unk02063b4c *d;
-    d = (Unk02063b4c *) (&data_027e0088[timerNo]);
+    d = (&data_027e0088[timerNo]);
     d->mUnk_00 = callback;
     m = 1 << timerNo + 3;
-    d = (Unk02063b4c *) (&data_027e0090[timerNo]);
+    d = (&data_027e0090[timerNo]);
     d->mUnk_00 = arg;
     OS_EnableIrqMask(m);
     d = &data_027e008c[timerNo];

@@ -129,7 +129,7 @@ static inline void func_02056940_inline(s32 a, void *b, u32 c) {
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
     u8 *d;
     u8 *e;
-    u32 f;
+    s32 f;
     e = frmHeap->mTailAllocator;
     d = (u8 *) ((u32) e - size & ~(alignment - 1));
     if (d < frmHeap->mHeadAllocator) {
@@ -137,7 +137,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
     }
     f = e - d;
     if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
-        func_02056940_inline(0, d, (s32) f);
+        func_02056940_inline(0, d, f);
     }
     frmHeap->mTailAllocator = d;
     return d;

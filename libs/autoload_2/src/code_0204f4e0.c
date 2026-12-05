@@ -245,13 +245,13 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
     p = alloc(maxEmitters * 164);
     MI_CpuFill8(p, 0, maxEmitters * 164);
     for (i = 0; i < maxEmitters; i++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_10, (ParticleInstance *)p);
+        SPLList_PushFront((ParticleList *)&m->mUnk_10, p);
         p = (u8 *) p + 164;
     }
     q = alloc(maxParticles * 68);
     MI_CpuFill8(q, 0, maxParticles * 68);
     for (j = 0; j < maxParticles; j++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_1c, (ParticleInstance *)q);
+        SPLList_PushFront((ParticleList *)&m->mUnk_1c, q);
         q = (u8 *) q + 68;
     }
     m->mUnk_28 = 0;

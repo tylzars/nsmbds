@@ -81,7 +81,7 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
             return 2;
     }
     g = (param->mLoopEnable != 0) ? (u8) (e | 0x10) : (u8) e;
-    f = (u8) g;
+    f = g;
     d = OS_DisableInterrupts();
     if (data_020961b4.mUnk_00 != 0) {
         OS_RestoreInterrupts(d);

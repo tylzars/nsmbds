@@ -53,7 +53,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
             f = OS_DisableInterrupts();
             if (c->mFlag & 0x200) {
                 do {
-                    OS_SleepThread((OSThreadQueue *)&c->mSyncQ);
+                    OS_SleepThread(&c->mSyncQ);
                 } while (c->mFlag & 0x200);
             }
             e = file->mError;

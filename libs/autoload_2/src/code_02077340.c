@@ -297,13 +297,13 @@ void func_020785e8(u32 a) {
     data_0209804c->mUnk_1754[(s32) (a - 1)] = 0;
     d = data_0209804c->mUnk_1526[(s32) (a - 1)];
     if (d != -1) {
-        c = (s32) ((u8) d);
+        c = (u8) d;
         e = data_0209804c->mUnk_1788[c].mUnk_5c6;
-        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c6 = e & ~(1 << a);
-        data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c8 =
+        data_0209804c->mUnk_1788[((u8) d)].mUnk_5c6 = e & ~(1 << a);
+        data_0209804c->mUnk_1788[((u8) d)].mUnk_5c8 =
             data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << a;
         data_0209804c->mUnk_1526[a - 1] = -1;
-        f = data_0209804c->mUnk_1788[(s32) ((u8) d)].mUnk_5c4;
+        f = data_0209804c->mUnk_1788[((u8) d)].mUnk_5c4;
         data_0209804c->mUnk_1788[c].mUnk_5c4 = f & ~(1 << a);
     }
     b = 1 << a;
@@ -321,7 +321,7 @@ void func_020785d8(u16 a) {
 s32 func_02078588(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e) {
     s32 f;
 
-    f = func_02070ccc((void (*)(void *))a, (void *)0, (void *)b, c, e, 1, 3);
+    f = func_02070ccc((void (*)(void *))a, NULL, (void *)b, c, e, 1, 3);
     func_02078384(15, f);
     return f;
 }

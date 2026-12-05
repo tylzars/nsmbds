@@ -47,7 +47,7 @@ void OSi_UnlockAllMutex(OSThread *thread) {
     OSMutex *b;
 
     while (thread->mMutexQueue.mHead != 0) {
-        b = (OSMutex *)OSi_RemoveMutexLinkFromQueue(&thread->mMutexQueue);
+        b = OSi_RemoveMutexLinkFromQueue(&thread->mMutexQueue);
         b->mLockCount = 0;
         b->mHolder = 0;
         OS_WakeupThread((OSThreadQueue *)b);

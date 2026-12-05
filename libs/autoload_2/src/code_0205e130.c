@@ -124,7 +124,7 @@ void NNSi_SndCaptureStop(void) {
         r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
-        while (OS_ReceiveMessage(&data_02093550, (OSMessage *) 0, 0) != 0) {
+        while (OS_ReceiveMessage(&data_02093550, NULL, 0) != 0) {
         }
     }
     if (g->mUnk_28 != 0) {

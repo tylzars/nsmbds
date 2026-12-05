@@ -17,11 +17,11 @@ void SND_Init(void) {
 }
 
 void SNDi_LockMutex(void) {
-    OS_LockMutex((OSMutex *)&data_020945f8);
+    OS_LockMutex(&data_020945f8);
 }
 
 void SNDi_UnlockMutex(void) {
-    OS_UnlockMutex((OSMutex *)&data_020945f8);
+    OS_UnlockMutex(&data_020945f8);
 }
 
 u32 data_020945f4;

@@ -23,7 +23,7 @@ void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*c
     MIi_CheckDma0SourceAddress(dmaNo, src, commandLength, 0);
     MI_WaitDma(dmaNo);
     OSi_EnterDmaCallback(dmaNo, MIi_DMAFastCallback, 0);
-    StartDmaTransfer(dmaNo, (u8 *) src, 0x04000400, 0xfc400000 | (commandLength >> 2));
+    StartDmaTransfer(dmaNo, src, 0x04000400, 0xfc400000 | (commandLength >> 2));
 }
 
 void MIi_DMAFastCallback(u32 arg) {
@@ -120,8 +120,8 @@ void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*
     MI_WaitDma(dmaNo);
     if (callback != 0) {
         OSi_EnterDmaCallback(dmaNo, callback, arg);
-        StartDmaTransfer(dmaNo, (u8 *) src, (u32) dest, (size >> 2) | 0xc4000000);
+        StartDmaTransfer(dmaNo, src, (u32) dest, (size >> 2) | 0xc4000000);
     } else {
-        StartDmaTransfer(dmaNo, (u8 *) src, (u32) dest, (size >> 2) | 0x84000000);
+        StartDmaTransfer(dmaNo, src, (u32) dest, (size >> 2) | 0x84000000);
     }
 }

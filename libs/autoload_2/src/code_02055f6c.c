@@ -10,7 +10,7 @@ NNSFndHeapHandle InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) 
     NNSiFndExpHeapMBlockHead *f;
 
     d = EXP_HEAP_HEAD((NNSFndHeapHandle) startAddress);
-    NNSi_FndInitHeapHead((NNSFndHeapHandle) startAddress, 0x45585048, d + 1, endAddress, optFlag);
+    NNSi_FndInitHeapHead(startAddress, 0x45585048, d + 1, endAddress, optFlag);
     d->mGroupID = 0;
     d->mFeature = 0;
     d->mFeature &= ~1;
@@ -21,7 +21,7 @@ NNSFndHeapHandle InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) 
     d->mMbFreeList.mTail = f;
     d->mMbUsedList.mHead = 0;
     d->mMbUsedList.mTail = 0;
-    return (NNSFndHeapHandle) startAddress;
+    return startAddress;
 }
 
 static inline void func_020563d8_inline(NNSiFndHeapHead *a, void *j, u32 l) {
@@ -250,7 +250,7 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
         if ((u32) h.mEnd - (u32) h.mStart >= 16) {
             InsertMBlock(&d->mMbFreeList, InitMBlock(&h, 0x4652), g);
         }
-        func_020563d8_inline((NNSiFndHeapHead *) heap, j, (u32) h.mStart - (u32) j);
+        func_020563d8_inline(heap, j, (u32) h.mStart - (u32) j);
     } else {
         i.mStart = (u8 *) (size + (u32) memBlock);
         i.mEnd = (void *) (e->mBlockSize + (u32) (e + 1));

@@ -17,7 +17,7 @@ void G3X_InitTable(void) {
     }
     i = 0;
     i = (s16) i;
-    a = (u16) i;
+    a = i;
     i = a;
     if (i < 32) {
         do {

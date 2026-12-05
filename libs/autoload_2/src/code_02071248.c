@@ -69,7 +69,7 @@ s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 
         for (i = 0, p = (u8 *) dsInfo; i < (dsInfo->mDoubleMode == 1 ? 2 : 1); p += 0x200, i++) {
             dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & 3;
             r = func_02070ccc((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, p, dsInfo->mDataSetLength,
-                              (u16) (dsInfo->mMemberMask & x), dsInfo->mPort, 1);
+                              dsInfo->mMemberMask & x, dsInfo->mPort, 1);
             if (r == 7) {
                 dsInfo->mSeqNum[i] = 0xffff;
                 dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
@@ -146,7 +146,7 @@ s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveD
             dsInfo->mStatus = 1;
             i = dsInfo->mWriteIndex + 3 & 3;
             r = func_02070ccc((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[(u32) i],
-                              dsInfo->mDataSetLength, (u16) (dsInfo->mMemberMask & m), dsInfo->mPort, 1);
+                              dsInfo->mDataSetLength, dsInfo->mMemberMask & m, dsInfo->mPort, 1);
             if (r == 7) {
                 dsInfo->mSeqNum[i] = 0xffff;
                 dsInfo->mSendIndex = dsInfo->mSendIndex + 1 & 3;
@@ -404,7 +404,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed) {
         }
         OS_RestoreInterrupts(o);
         r = func_02070ccc((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[w],
-                          dsInfo->mDataSetLength, (u16) (dsInfo->mMemberMask & mask), dsInfo->mPort, 1);
+                          dsInfo->mDataSetLength, dsInfo->mMemberMask & mask, dsInfo->mPort, 1);
         if (r == 7) {
             dsInfo->mSeqNum[w] = 0xffff;
             dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;

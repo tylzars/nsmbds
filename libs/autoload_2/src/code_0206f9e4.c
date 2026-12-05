@@ -81,7 +81,7 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     data_02096b4c->mUnk_00 = (u8 *) wmSysBuf + 0x200;
     data_02096b4c->mUnk_04 = (Unk0206f9e4S *) ((u8 *) data_02096b4c->mUnk_00 + 0x300);
     data_02096b4c->mUnk_0c = (u8 *) data_02096b4c->mUnk_04 + 0x800;
-    data_02096b4c->mUnk_10 = (void *) ((u8 *) data_02096b4c->mUnk_0c + 0x100);
+    data_02096b4c->mUnk_10 = ((u8 *) data_02096b4c->mUnk_0c + 0x100);
     WmClearFifoRecvFlag();
     data_02096b4c->mUnk_14 = dmaNo;
     data_02096b4c->mUnk_14c = 0;

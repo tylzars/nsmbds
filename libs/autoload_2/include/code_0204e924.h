@@ -51,10 +51,10 @@ void func_0204ee84(s32 a);
 void func_0204ef04(void);
 void func_0204ef5c(void);
 s32 func_0204f194(s32 a);
-void func_0204f1dc(s32 a, s32 b);
-void func_0204f20c(s32 a);
+void func_0204f1dc(void *a, s32 b);
+void func_0204f20c(u8 *a);
 void func_0204f2d4(void);
-void func_0204f2e0(s32 a, s32 b);
+void func_0204f2e0(void *a, s32 b);
 void func_0204f324(Unk0204f334 *a, s32 b);
 Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
                                                    void (*initCallback)(Unk0204f334N *, void *));

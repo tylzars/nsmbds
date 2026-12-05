@@ -100,7 +100,7 @@ void RemoveCommandByPlayer(void *commandList, s32 player) {
     for (p = NNS_FndGetNextListObject(commandList, 0); p != 0; p = n) {
         n = NNS_FndGetNextListObject(commandList, p);
         if (p[2] == player) {
-            NNS_FndRemoveListObject((NNSFndList *) commandList, p);
+            NNS_FndRemoveListObject(commandList, p);
             FreeCommandBuffer(p);
         }
     }
@@ -163,7 +163,7 @@ s32 NNS_SndArcPlayerStartSeqArc(void *a, u32 b, s32 c) {
     if (r == 0) {
         return 0;
     }
-    l = (void *)NNSi_SndSeqArcGetSeqInfo((NNSSndSeqArc *)r, c);
+    l = (void *)NNSi_SndSeqArcGetSeqInfo(r, c);
     if (l == 0) {
         return 0;
     }
@@ -358,7 +358,7 @@ s32 NNSi_SndArcLoadBank(u32 bankNo, u32 loadFlag, void *heap, s32 bSetAddr, void
             return rc;
         }
         if ((m->mUnk_03 & 1) && f != 0) {
-            if (LoadSingleWaves(w, r, i, (u32) (m->mUnk_00), heap) == 0) {
+            if (LoadSingleWaves(w, r, i, m->mUnk_00, heap) == 0) {
                 return 9;
             }
         }
@@ -410,7 +410,7 @@ void *NNSi_SndArcLoadFile(u32 fileId, void (*callback)(void *fileId, s32 callbac
     if (heap == 0) {
         return 0;
     }
-    r = NNS_SndHeapAlloc((struct NNSSndHeap *) heap, s + 32, (void (*)(void *, s32, void *, s32)) callback, data1,
+    r = NNS_SndHeapAlloc(heap, s + 32, (void (*)(void *, s32, void *, s32)) callback, data1,
                          (s32) data2);
     if (r == 0) {
         return 0;
@@ -502,8 +502,8 @@ void *LoadWaveArcTable(u32 fileId, void *heap, s32 bSetAddr) {
             return 0;
         }
         d = (bSetAddr) ? (NNS_SndArcGetCurrent()) : (0);
-        r = NNS_SndHeapAlloc((struct NNSSndHeap *) heap, q + 32,
-                             (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, (s32) fileId);
+        r = NNS_SndHeapAlloc(heap, q + 32,
+                             (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, fileId);
         if (r == 0) {
             return 0;
         }

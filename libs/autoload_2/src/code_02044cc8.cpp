@@ -303,15 +303,15 @@ void func_02045134(Unk02044cc8 *self) {
 }
 
 void func_0204519c(Unk02044cc8 *self) {
-    OS_TryLockMutex((OSMutex *) &self->mUnk_18);
+    OS_TryLockMutex(&self->mUnk_18);
 }
 
 void func_020451ac(Unk02044cc8 *self) {
-    OS_UnlockMutex((OSMutex *) &self->mUnk_18);
+    OS_UnlockMutex(&self->mUnk_18);
 }
 
 void func_020451bc(Unk02044cc8 *self) {
-    OS_LockMutex((OSMutex *) &self->mUnk_18);
+    OS_LockMutex(&self->mUnk_18);
 }
 
 s32 func_020451cc(void) {

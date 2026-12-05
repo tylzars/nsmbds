@@ -38,7 +38,7 @@ void MBi_TaskThread(Unk0207a674 *argument) {
         if (argument->mUnk_c0 == 0) {
             do {
                 OS_SetThreadPriority(&argument->mUnk_00, 0);
-                OS_SleepThread((OSThreadQueue *)0);
+                OS_SleepThread(NULL);
             } while (argument->mUnk_c0 == 0);
         }
         q = argument->mUnk_c0;
@@ -608,7 +608,7 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
 }
 
 void func_0207b798(void) {
-    WM_SetPortCallback(1, (void (*)(void *)) 0, (void *) 0);
+    WM_SetPortCallback(1, (void (*)(void *)) 0, NULL);
 }
 
 void func_0207b7b0(Unk0207b298 *a) {
@@ -864,7 +864,7 @@ void func_0207beb0(Unk0207b6e4 *a, void *b) {
 
     data_0209808c->mUnk_04 = a;
     data_0209808c->mUnk_08 = b;
-    r = WM_SetPortCallback(1, (void (*)(void *)) func_0207b8fc, (void *) 0);
+    r = WM_SetPortCallback(1, (void (*)(void *)) func_0207b8fc, NULL);
     if (r != 0) {
         p = data_0209808c;
         if (p->mUnk_00 == 0) {
@@ -931,7 +931,7 @@ void func_0207c0d4(Unk0207c0d4 *a) {
     data_0209808c->mUnk_16 = a->mUnk_4e;
     data_0209808c->mUnk_18 = data_0209808c->mUnk_14 - 6;
     func_0207c754(data_0209808c->mUnk_16);
-    r = WM_StartConnectEx((void (*)(void *)) func_0207bfd4, (u16 *) a, (void *) 0, 1, 0);
+    r = WM_StartConnectEx((void (*)(void *)) func_0207bfd4, (u16 *) a, NULL, 1, 0);
     if (r == 2) {
         return;
     }
