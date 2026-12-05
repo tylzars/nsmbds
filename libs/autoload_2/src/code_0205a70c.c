@@ -3,8 +3,8 @@
 #include "code_01ffaa50.h"
 
 
-void *func_0205a70c(Unk0205a70c *a, u32 b) {
-    Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + a->mUnk_0c));
+void *func_0205a70c(void *a, u32 b) {
+    Unk0205a70cB *p = (Unk0205a70cB *)((u8 *)a + *(s32 *)((u8 *)a + ((Unk0205a70c *)a)->mUnk_0c));
     u8 *d = (u8 *)p + 8 + p->mUnk_0e;
     s32 *e = (s32 *)(d + 4 + *(u16 *)d * b);
 
@@ -264,12 +264,12 @@ void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm) {
         } else {
             {
                 s32 v1 = q[j].mUnk_00;
-                out[0] = (s32) ((((s64) v1 << 1) + v1 + (fl ? q[k].mUnk_00 : q[k].mUnk_00)) >> 2);
+                out[0] = (((s64) v1 << 1) + v1 + (fl ? q[k].mUnk_00 : q[k].mUnk_00)) >> 2;
             }
             {
                 s32 v1 = q[j].mUnk_04;
                 s64 v2 = ((s64)v1 << 1) + v1;
-                out[1] = (s32) ((v2 + q[k].mUnk_04) >> 2);
+                out[1] = (v2 + q[k].mUnk_04) >> 2;
             }
         }
         return;

@@ -40,7 +40,7 @@ typedef struct Unk0205aa80H {
     /* 02 */ s16 mUnk_02;
 } Unk0205aa80H;
 
-void *func_0205a70c(Unk0205a70c *a, u32 b);
+void *func_0205a70c(void *a, u32 b);
 void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
 void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
 void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm);
