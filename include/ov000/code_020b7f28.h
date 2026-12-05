@@ -15,7 +15,7 @@ extern u8 *data_ov000_020cad5c[2];
 extern s32 data_ov000_020caddc[];
 
 
-void func_ov000_020b8ca8(void *a, s32 b, s32 c, Unk020bbbdcD *d, Unk020bbbdcG *e);
+void func_ov000_020b8ca8(void *a, s32 b, s32 c, UnkStruct_02039208 *d, Unk020bbbdcG *e);
 s32 func_ov000_020b8c74(void *a, s32 b);
 s32 func_ov000_020b8c54(void *a, s32 b);
 s32 func_ov000_020b8bdc(void *a, s32 b);

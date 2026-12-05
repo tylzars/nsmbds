@@ -12,9 +12,17 @@
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
 
+struct Unk020b5e8cA {
+    /* 0x00 */ s16 mUnk_00;
+    /* 0x02 */ s16 mUnk_02;
+    /* 0x04 */ s32 mUnk_04;
+    /* 0x08 */ s32 mUnk_08;
+    /* 0x0c */ s32 mUnk_0c;
+};
+
 struct Unk020b5ad8A {
-    /* 0x00 */ u8 *mUnk_00;
-    /* 0x04 */ u8 *mUnk_04;
+    /* 0x00 */ Unk020b5e8cA *mUnk_00;
+    /* 0x04 */ Unk020b5e8cA *mUnk_04;
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;
     /* 0x10 */ s32 mUnk_10;

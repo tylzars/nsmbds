@@ -6,10 +6,12 @@
 
 struct Unk0201f2e0 {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[8];
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 pad_04[6];
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[6];
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u8 pad_10[4];
 };
 
 struct Unk0201f340 {

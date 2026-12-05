@@ -382,7 +382,7 @@ void func_ov000_020a3d78(s32 a) {
 }
 
 UnkStruct_021284e8 *func_ov000_020a3d68(UnkStruct_020a4820 *a) {
-    return (UnkStruct_021284e8 *) func_02020608(a->mUnk_a7);
+    return func_02020608(a->mUnk_a7);
 }
 
 BOOL UnkStruct_020a4820::func_ov000_020a3cc0(UnkStruct_020a4820 *a) {

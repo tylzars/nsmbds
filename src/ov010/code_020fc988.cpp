@@ -4226,7 +4226,7 @@ BOOL UnkStruct_021284e8::func_ov010_0211870c(s32 b) {
                     data_ov000_020caeb8[v2].x = v1.x;
                     data_ov000_020caeb8[v2].y = v1.y;
                     data_ov000_020caeb8[v2].z = v1.z;
-                    data_ov000_020cad40->func_ov000_020bbbdc((Unk020bbbdcD *) &data_ov000_020caeb8[v2], (u16) v2, 0);
+                    data_ov000_020cad40->func_ov000_020bbbdc(&data_ov000_020caeb8[v2], (u16) v2, 0);
                     mUnk_bad++;
                     if (!func_ov010_0211870c_inline2(data_02085a84)) {
                         func_02011b84();

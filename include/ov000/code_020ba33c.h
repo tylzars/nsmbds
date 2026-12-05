@@ -47,7 +47,7 @@ s32 func_ov000_020baa2c(u32 a);
 
 struct Unk020b063cB;
 class UnkStruct_020b2408;
-struct Unk020bbbdcD;
+class UnkStruct_02039208;
 
 
 extern u16 *data_ov000_020cb1e0[];

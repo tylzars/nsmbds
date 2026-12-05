@@ -1907,9 +1907,9 @@ s32 UnkStruct_020e67ec::func_v6() {
             }
         }
         if (mUnk_86c < 100) {
-            func_0200b580(&data_ov054_0216e994, data_ov054_0216ea74, mUnk_86c, 2, 3);
+            func_0200b580(data_ov054_0216e994, data_ov054_0216ea74, mUnk_86c, 2, 3);
         } else {
-            func_0200b580(&data_ov054_0216ea34, data_ov054_0216ea74, mUnk_86c, 3, 3);
+            func_0200b580(data_ov054_0216ea34, data_ov054_0216ea74, mUnk_86c, 3, 3);
         }
     }
     return 1;

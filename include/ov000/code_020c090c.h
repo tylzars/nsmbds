@@ -11,7 +11,10 @@
 struct Unk020c090cB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    union {
+        /* 8 */ s32 mUnk_08;
+        s16 mUnk_08H[2];
+    };
 };
 
 struct Unk020c090cC {

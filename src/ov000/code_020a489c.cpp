@@ -2493,7 +2493,7 @@ s32 func_ov000_020a6cbc(s32 a, s32 b) {
 
 u8 UnkStruct_020a6c28::func_ov000_020a6ca8() {
     if (mUnk_04 != 0) {
-        return ((Unk020abcfcC *) mUnk_04)->mUnk_11c;
+        return mUnk_04->mUnk_11c;
     }
     return 0;
 }

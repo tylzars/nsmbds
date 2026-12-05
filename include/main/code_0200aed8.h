@@ -16,17 +16,6 @@ struct Unk0200b2ac {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0200b580 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
-struct Unk0200b580A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-};
-
 struct Unk0200b758A {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04 : 10;
@@ -71,7 +60,7 @@ void func_0200b26c(s32 *a, s32 *b);
 UnkStruct_020391e8 func_0200b288(Unk0200ace4 *b, s16 c);
 UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d);
 extern "C" void FillWordPairs(u32 a, u32 b, u32 *c, u32 d);
-void func_0200b580(Unk0200b580 *a, Unk0200b580A **b, s32 c, s32 d, u32 e);
+void func_0200b580(Unk0200bed4A *a, Unk0200bed4A **b, s32 c, s32 d, u32 e);
 void func_0200b708(Unk0200b758 *a);
 void func_0200b740(s32 a);
 void func_0200b758(Unk0200b758 *a, s32 b);

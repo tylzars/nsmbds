@@ -22,14 +22,6 @@ extern u8 data_ov000_020ca870;
 extern u8 *data_ov000_020cad38;
 
 
-struct Unk020b5e8cA {
-    /* 0x00 */ s16 mUnk_00;
-    /* 0x02 */ s16 mUnk_02;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-};
-
 extern u16 data_ov000_020c7570[];
 extern u16 data_ov000_020c7374[];
 extern u16 *data_ov000_020c7608[];

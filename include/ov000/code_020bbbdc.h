@@ -39,12 +39,6 @@ struct Unk020bbbdcC {
     /* 1c */ u8 pad_1c[0x3c - 0x1c];
 };
 
-struct Unk020bbbdcD {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
 struct Unk020bbbdcG {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

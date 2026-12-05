@@ -347,7 +347,7 @@ _ZN18UnkStruct_0200b39c13func_0200b39cEiiihhP18UnkStruct_020391e8tPvh kind:funct
 _ZN18UnkStruct_0200b39c13func_0200b3f4EiihhhP18UnkStruct_020391e8tPvh kind:function(arm,size=0x58) addr:0x0200b3f4
 _ZN18UnkStruct_0200b39c13func_0200b44cEv kind:function(arm,size=0xc4) addr:0x0200b44c
 _ZN18UnkStruct_0200b39c13func_0200b510EPvihit kind:function(arm,size=0x70) addr:0x0200b510
-_Z13func_0200b580P11Unk0200b580PP12Unk0200b580Aiij kind:function(arm,size=0x188) addr:0x0200b580
+_Z13func_0200b580P12Unk0200bed4APS0_iij kind:function(arm,size=0x188) addr:0x0200b580
 _Z13func_0200b708P11Unk0200b758 kind:function(arm,size=0x38) addr:0x0200b708
 _Z13func_0200b740i kind:function(arm,size=0x18) addr:0x0200b740
 _Z13func_0200b758P11Unk0200b758i kind:function(arm,size=0x78) addr:0x0200b758
