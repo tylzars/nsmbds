@@ -14,7 +14,6 @@
 #include "main/code_02013c00.h"
 #include "main/code_02003bf8.h"
 
-extern u8 data_ov010_0212ae76[][4];
 extern Unk02020608Fn0 data_ov010_02128038;
 extern Unk02020608Fn0 data_ov010_02128030;
 extern Unk02020608Fn1 data_ov010_02128028;

@@ -78,7 +78,6 @@ extern u32 data_ov010_02122668[5];
 extern u32 data_ov010_0212267c[];
 extern u32 data_ov010_021275d8[10][6];
 extern Unk020f96a0 data_ov010_0212ad28[2];
-extern u8 data_ov010_0212ae77[][4];
 
 UnkStruct_0212748c *func_ov010_020f8e14(void);
 void func_ov010_020f96a0(s32 a, u32 b, u32 c, BOOL d);

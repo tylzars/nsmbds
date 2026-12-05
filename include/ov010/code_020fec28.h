@@ -19,7 +19,6 @@
 
 extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
-extern u8 data_ov010_0212ae75[][4];
 extern s32 data_ov011_0212e230[];
 extern u8 data_ov011_0212e224[];
 extern Unk02020608Fn1 data_ov010_02127970;

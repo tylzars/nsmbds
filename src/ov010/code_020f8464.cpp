@@ -285,7 +285,7 @@ BOOL UnkStruct_02127324::func_ov010_020f8854(s32 a) {
         mCurrentFuncStep++;
         mUnk_4f1 = 0x80;
         data_ov000_020caccc[mUnk_4e2] = 1;
-        data_ov010_0212ae77[mUnk_4e2][0]++;
+        data_ov010_0212ae74[mUnk_4e2][3]++;
     } else if (mCurrentFuncStep != -1) {
         func_ov010_020f7f28();
         UnkStruct_02039208 v1(mUnk_3f4);

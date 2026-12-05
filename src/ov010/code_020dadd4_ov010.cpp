@@ -6,6 +6,8 @@
 #include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 
+u8 data_ov010_02129434;
+
 static inline void func_ov010_020da410_inline(UnkStruct_021284e8 *a, s32 b) {
     UnkStruct_02039208 *v2 = &a->mUnk_5c;
     UnkStruct_02039208 v1 = *v2;

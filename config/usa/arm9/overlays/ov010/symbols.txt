@@ -2012,7 +2012,7 @@ data_ov010_02125354 kind:data(any) addr:0x02125354
 _ZTV18UnkStruct_02125368 kind:data(any) addr:0x02125360
 _ZTV18UnkStruct_02125484 kind:data(any) addr:0x0212547c
 _ZTV18UnkStruct_021255a0 kind:data(any) addr:0x02125598
-_ZTV18UnkStruct_021256bc kind:data(any) addr:0x021256b4
+_ZTV18UnkStruct_021256bc kind:data(word[69]) addr:0x021256b4
 _ZTV18UnkStruct_021257d0 kind:data(any) addr:0x021257c8
 @5643 kind:data(any) addr:0x021258dc local
 @5647 kind:data(any) addr:0x021258e4 local
@@ -2307,7 +2307,7 @@ _ZTV18UnkStruct_0212748c kind:data(word[69]) addr:0x02127484
 data_ov010_02127598 kind:data(any) addr:0x02127598
 data_ov010_021275d8 kind:data(word[60]) addr:0x021275d8
 _ZTV18UnkStruct_020fa7c8 kind:data(word[3]) addr:0x021276c8
-data_ov010_021276d4 kind:data(any) addr:0x021276d4
+data_ov010_021276d4 kind:data(word[2]) addr:0x021276d4
 data_ov010_021276dc kind:data(any) addr:0x021276dc
 data_ov010_021276e4 kind:data(any) addr:0x021276e4
 data_ov010_021276ec kind:data(any) addr:0x021276ec
@@ -2757,7 +2757,7 @@ data_ov010_02129414 kind:bss addr:0x02129414
 data_ov010_0212941c kind:bss addr:0x0212941c
 data_ov010_02129424 kind:bss(size=0x8) addr:0x02129424
 data_ov010_0212942c kind:bss(size=0x8) addr:0x0212942c
-data_ov010_02129434 kind:bss addr:0x02129434
+data_ov010_02129434 kind:bss(size=0x4) addr:0x02129434
 data_ov010_02129438 kind:bss(size=0x1) addr:0x02129438
 data_ov010_0212943c kind:bss(size=0x1) addr:0x0212943c
 data_ov010_02129440 kind:bss(size=0x1) addr:0x02129440
@@ -2806,32 +2806,29 @@ data_ov010_0212ad64 kind:bss(size=0x4) addr:0x0212ad64
 data_ov010_0212ad68 kind:bss(size=0x8) addr:0x0212ad68
 data_ov010_0212ad70 kind:bss(size=0x4c) addr:0x0212ad70
 data_ov010_0212adbc kind:bss(size=0x80) addr:0x0212adbc
-data_ov010_0212ae3c kind:bss addr:0x0212ae3c
-data_ov010_0212ae40 kind:bss addr:0x0212ae40
-data_ov010_0212ae44 kind:bss addr:0x0212ae44
-data_ov010_0212ae48 kind:bss addr:0x0212ae48
-data_ov010_0212ae4c kind:bss addr:0x0212ae4c
-data_ov010_0212ae50 kind:bss addr:0x0212ae50
-data_ov010_0212ae54 kind:bss addr:0x0212ae54
-data_ov010_0212ae58 kind:bss addr:0x0212ae58
-data_ov010_0212ae5c kind:bss addr:0x0212ae5c
-data_ov010_0212ae64 kind:bss addr:0x0212ae64
-data_ov010_0212ae6c kind:bss addr:0x0212ae6c
-data_ov010_0212ae74 kind:bss addr:0x0212ae74
-data_ov010_0212ae75 kind:bss addr:0x0212ae75
-data_ov010_0212ae76 kind:bss addr:0x0212ae76
-data_ov010_0212ae77 kind:bss addr:0x0212ae77
-data_ov010_0212ae7c kind:bss addr:0x0212ae7c
-data_ov010_0212ae84 kind:bss addr:0x0212ae84
-data_ov010_0212ae8c kind:bss addr:0x0212ae8c
-data_ov010_0212ae94 kind:bss addr:0x0212ae94
-data_ov010_0212ae9c kind:bss addr:0x0212ae9c
-data_ov010_0212aea4 kind:bss addr:0x0212aea4
-data_ov010_0212aea8 kind:bss addr:0x0212aea8
-data_ov010_0212aeac kind:bss addr:0x0212aeac
-data_ov010_0212aeb0 kind:bss addr:0x0212aeb0
-data_ov010_0212aee8 kind:bss addr:0x0212aee8
-data_ov010_0212af20 kind:bss addr:0x0212af20
+data_ov010_0212ae3c kind:bss(size=0x2) addr:0x0212ae3c
+data_ov010_0212ae40 kind:bss(size=0x2) addr:0x0212ae40
+data_ov010_0212ae44 kind:bss(size=0x2) addr:0x0212ae44
+data_ov010_0212ae48 kind:bss(size=0x2) addr:0x0212ae48
+data_ov010_0212ae4c kind:bss(size=0x4) addr:0x0212ae4c
+data_ov010_0212ae50 kind:bss(size=0x4) addr:0x0212ae50
+data_ov010_0212ae54 kind:bss(size=0x4) addr:0x0212ae54
+data_ov010_0212ae58 kind:bss(size=0x4) addr:0x0212ae58
+data_ov010_0212ae5c kind:bss(size=0x8) addr:0x0212ae5c
+data_ov010_0212ae64 kind:bss(size=0x8) addr:0x0212ae64
+data_ov010_0212ae6c kind:bss(size=0x8) addr:0x0212ae6c
+data_ov010_0212ae74 kind:bss(size=0x8) addr:0x0212ae74
+data_ov010_0212ae7c kind:bss(size=0x8) addr:0x0212ae7c
+data_ov010_0212ae84 kind:bss(size=0x8) addr:0x0212ae84
+data_ov010_0212ae8c kind:bss(size=0x8) addr:0x0212ae8c
+data_ov010_0212ae94 kind:bss(size=0x8) addr:0x0212ae94
+data_ov010_0212ae9c kind:bss(size=0x8) addr:0x0212ae9c
+_ZGVv1$6065 kind:bss(size=0x4) addr:0x0212aea4 local
+_ZGVv1$6078 kind:bss(size=0x4) addr:0x0212aea8 local
+_ZGVv1$6042 kind:bss(size=0x4) addr:0x0212aeac local
+v1$6042 kind:bss(size=0x38) addr:0x0212aeb0 local
+v1$6078 kind:bss(size=0x38) addr:0x0212aee8 local
+v1$6065 kind:bss(size=0x38) addr:0x0212af20 local
 data_ov010_0212af58 kind:bss addr:0x0212af58
 data_ov010_0212af5c kind:bss addr:0x0212af5c
 data_ov010_0212af60 kind:bss addr:0x0212af60
