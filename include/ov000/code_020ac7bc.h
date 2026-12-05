@@ -23,7 +23,6 @@ s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 void func_ov000_020acce4(s32 a);
 BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
-extern u8 data_ov000_020c7b90[];
 extern u16 data_ov000_020c779c[];
 extern Unk020a94c8Fn data_ov000_020cac0c[];
 extern Unk020a94c8Fn data_ov000_020cac3c[];
@@ -43,5 +42,4 @@ extern s32 *data_ov000_020cad20;
 extern u8 data_ov000_020ca880;
 extern const s16 data_02080304[];
 extern s32 data_ov000_020c7b08[][2];
-extern s32 data_ov000_020c7b0c[][2];
 extern u8 data_0203bce0[];

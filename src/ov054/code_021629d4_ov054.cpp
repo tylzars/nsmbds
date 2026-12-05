@@ -69,10 +69,10 @@ void UnkStruct_02170144::func_ov054_02162c44(s32 a) {
     s32 v5 = data_02085a7c;
     v1.z = 0x200000;
     if (func_ov054_02162c44_inline(&mUnk_484, data_ov054_021700e8)) {
-        v2.mUnk_04 = data_ov000_020caf20[v5].mUnk_00;
-        v2.mUnk_08 = data_ov000_020caf40[v5].mUnk_00;
-        v3.mUnk_04 = data_ov000_020caf24[v5].mUnk_00;
-        v3.mUnk_08 = data_ov000_020caf44[v5].mUnk_00;
+        v2.mUnk_04 = data_ov000_020caf18[v5].mUnk_08;
+        v2.mUnk_08 = data_ov000_020caf38[v5].mUnk_08;
+        v3.mUnk_04 = data_ov000_020caf18[v5].mUnk_0c;
+        v3.mUnk_08 = data_ov000_020caf38[v5].mUnk_0c;
     }
     if (func_ov054_02162c44_inline(&mUnk_484, data_ov054_02170118)) {
         v1.x = v2.mUnk_04 + (mUnk_b6c[a].mUnk_04 - v3.mUnk_04);
@@ -132,10 +132,10 @@ s32 UnkStruct_02170144::func_v9() {
         return 1;
     }
     if (func_ov054_02162c44_inline(&mUnk_484, data_ov054_02170100)) {
-        v5.mUnk_04 = data_ov000_020caf20[v7].mUnk_00;
-        v5.mUnk_08 = data_ov000_020caf40[v7].mUnk_00;
-        v6.mUnk_04 = data_ov000_020caf24[v7].mUnk_00;
-        v6.mUnk_08 = data_ov000_020caf44[v7].mUnk_00;
+        v5.mUnk_04 = data_ov000_020caf18[v7].mUnk_08;
+        v5.mUnk_08 = data_ov000_020caf38[v7].mUnk_08;
+        v6.mUnk_04 = data_ov000_020caf18[v7].mUnk_0c;
+        v6.mUnk_08 = data_ov000_020caf38[v7].mUnk_0c;
     }
     s32 i;
     for (i = 0; i < 10; i++) {
@@ -179,10 +179,10 @@ s32 UnkStruct_02170144::func_v0() {
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x80);
     func_0205a2d8(mUnk_3f4.mUnk_58, 1, 0x400);
     mUnk_d5b = func_ov000_020a069c(0, 0)->mUnk_11e;
-    v1.mUnk_04 = data_ov000_020caf20[v3].mUnk_00;
-    v1.mUnk_08 = data_ov000_020caf40[v3].mUnk_00;
-    v2.mUnk_04 = data_ov000_020caf24[v3].mUnk_00;
-    v2.mUnk_08 = data_ov000_020caf44[v3].mUnk_00;
+    v1.mUnk_04 = data_ov000_020caf18[v3].mUnk_08;
+    v1.mUnk_08 = data_ov000_020caf38[v3].mUnk_08;
+    v2.mUnk_04 = data_ov000_020caf18[v3].mUnk_0c;
+    v2.mUnk_08 = data_ov000_020caf38[v3].mUnk_0c;
     mUnk_5c.x = v2.mUnk_04 + (mUnk_5c.x - v1.mUnk_04);
     mUnk_5c.y = -(v2.mUnk_08 - (mUnk_5c.y + v1.mUnk_08));
     func_ov054_0216441c(data_ov054_02170120);

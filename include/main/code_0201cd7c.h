@@ -1,13 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020018ec.h"
-#include "main/code_0201b518.h"
-#include "main/code_0200aed8.h"
-#include "main/code_0200a234.h"
 #include "main/code_020030d8.h"
-#include "autoload_2/code_02045760.h"
-#include "code_0204baf0.h"
+
+class UnkStruct_02039208;
 
 class UnkStruct_0201d9b8;
 
@@ -78,6 +74,13 @@ public:
     /* 32 */ u8 mUnk_32;
     /* 33 */ u8 mUnk_33;
 };
+
+#include "main/code_020018ec.h"
+#include "main/code_0201b518.h"
+#include "main/code_0200aed8.h"
+#include "main/code_0200a234.h"
+#include "autoload_2/code_02045760.h"
+#include "code_0204baf0.h"
 
 void func_0201d708(s32 a);
 void func_0201d9e4(void *a);

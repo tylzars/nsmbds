@@ -76,7 +76,7 @@ extern UnkStruct_02088920 data_02088920;
 extern Unk02064dd8 data_02088988;
 extern u8 data_0203ab88[6];
 extern u32 data_0203ab90[4][2];
-extern u16 data_0203bfae[];
+extern u16 data_0203bf9c[16];
 
 extern "C" {
 }

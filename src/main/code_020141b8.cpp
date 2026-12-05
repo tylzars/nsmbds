@@ -637,12 +637,12 @@ void UnkStruct_02016258::func_02016268(u32 a) {
     }
 }
 
-u32 UnkStruct_02016258::func_02016260() {
+u32 UnkStruct_02016258::func_v6() {
     return 22;
 }
 
-void *UnkStruct_02016258::func_02016258() {
-    return mUnk_24;
+u8 *UnkStruct_02016258::func_v7() {
+    return (u8 *) mUnk_24;
 }
 
 u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d) {
@@ -815,14 +815,21 @@ void UnkStruct_02015ec0::func_v4(Unk02016c7c *a) {
     }
 }
 
+extern Unk02015ec0Fn data_0203bfcc;
+extern Unk02015ec0Fn data_0203bfe4;
+extern Unk02015ec0Fn data_0203bfec;
+extern Unk02015ec0Fn data_0203bff4;
+extern Unk02015ec0Fn data_0203c00c;
+extern Unk02015ec0Fn data_0203c014;
+
 void UnkStruct_02015ec0::func_v5(Unk02016b34 *a) {
     static Unk0203c184 v2[6] = {
-        {1, 0, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015b04},
-        {1, 1, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015ad0},
-        {1, 2, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a9c},
-        {1, 3, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a68},
-        {1, 4, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a34},
-        {1, 5, (Unk02015ec0Fn) &UnkStruct_02015ec0::func_02015a00},
+        {1, 0, data_0203bfec},
+        {1, 1, data_0203c014},
+        {1, 2, data_0203bfcc},
+        {1, 3, data_0203c00c},
+        {1, 4, data_0203bff4},
+        {1, 5, data_0203bfe4},
     };
     u32 k0 = a->mUnk_00;
     u32 k1 = a->mUnk_04;
@@ -937,8 +944,6 @@ UnkStruct_020148b4::UnkStruct_020148b4()
 UnkStruct_020148b4::~UnkStruct_020148b4() {
 }
 
-UnkStruct_02017254 data_02089524;
-
 void UnkStruct_020148b4::func_02015524() {
     func_020164b4(&mUnk_15ec);
     u32 n = mUnk_1628.func_v6();
@@ -990,15 +995,20 @@ void UnkStruct_020148b4::func_v4(Unk02016c7c *a) {
     func_0201518c(a);
 }
 
+extern Unk020148b4A data_0203bfbc;
+extern Unk020148b4A data_0203bfc4;
+extern Unk020148b4A data_0203bfd4;
+extern Unk020148b4A data_0203bfdc;
+extern Unk020148b4A data_0203bffc;
+extern Unk020148b4A data_0203c004;
+extern Unk020148b4A data_0203c01c;
+
 void UnkStruct_020148b4::func_v5(Unk02016b34 *a) {
     static Unk0203c244 v2[7] = {
-        {1, 0, (Unk020148b4A) &UnkStruct_020148b4::func_02014bd8},
-        {1, 1, (Unk020148b4A) &UnkStruct_020148b4::func_02014ba8},
-        {1, 2, (Unk020148b4A) &UnkStruct_020148b4::func_02014b78},
-        {1, 3, (Unk020148b4A) &UnkStruct_020148b4::func_02014b48},
-        {1, 4, (Unk020148b4A) &UnkStruct_020148b4::func_02014b18},
-        {1, 5, (Unk020148b4A) &UnkStruct_020148b4::func_02014ae8},
-        {0xff, 0, &UnkStruct_020148b4::func_02014acc},
+        {1, 0, data_0203bfdc}, {1, 1, data_0203bffc},
+        {1, 2, data_0203bfc4}, {1, 3, data_0203c01c},
+        {1, 4, data_0203bfbc}, {1, 5, data_0203bfd4},
+        {0xff, 0, data_0203c004},
     };
     u32 k0 = a->mUnk_00;
     u32 k1 = a->mUnk_04;
@@ -1324,21 +1334,6 @@ void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, 
     c[b - 1].mUnk_06 = 0xffff;
 }
 
-const u32 data_0202665c[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
-
-const u16 data_02026670[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
-
-Unk020148b4C data_0203c044[2] = {
-    {0, 0, 0, 0, 0x80004000},
-    {4, 0, 8, 0, 0x80004000},
-};
-
-Unk020148b4C data_0203c1e4[8] = {
-    {0, 0, 0, 0, 0xc0000000},    {8, 0, 0x40, 0, 0xc0000000},   {0x10, 0, 0x80, 0, 0xc0000000},
-    {0x18, 0, 0xc0, 0, 0xc0008000}, {0, 8, 0xe0, 0, 0xc0004000}, {8, 8, 0x100, 0, 0xc0004000},
-    {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
-};
-
 void func_0201486c(s32 a, s32 b, s32 *c) {
     func_0200d87c(data_ov011_0212f54c, a + 0x80, b + 0x60, 0, 0, 0, c, 0, NULL, 0);
 }
@@ -1544,3 +1539,19 @@ u32 UnkStruct_020141b8::func_020141b8() {
     return mUnk_60;
 }
 
+Unk020148b4C data_0203c1e4[8] = {
+    {0, 0, 0, 0, 0xc0000000},    {8, 0, 0x40, 0, 0xc0000000},   {0x10, 0, 0x80, 0, 0xc0000000},
+    {0x18, 0, 0xc0, 0, 0xc0008000}, {0, 8, 0xe0, 0, 0xc0004000}, {8, 8, 0x100, 0, 0xc0004000},
+    {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
+};
+
+Unk020148b4C data_0203c044[2] = {
+    {0, 0, 0, 0, 0x80004000},
+    {4, 0, 8, 0, 0x80004000},
+};
+
+const u32 data_0202665c[5] = {0x737, 0x738, 0xca02, 0x739, 0xc92b};
+
+UnkStruct_02017254 data_02089524;
+
+const u16 data_02026670[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};

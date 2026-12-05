@@ -1050,7 +1050,7 @@ public:
     virtual void func_v31();
     BOOL func_ov054_0216732c();
     void func_ov054_02167414();
-    void func_ov054_021674ec(UnkStruct_020986e0 *a);
+    static void func_ov054_021674ec(UnkStruct_02170568 *self, UnkStruct_020986e0 *a);
     void func_ov054_02167524();
     BOOL func_ov054_0216756c(Unk02170568Fn *a);
 

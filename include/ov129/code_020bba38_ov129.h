@@ -19,6 +19,8 @@ public:
     UnkStruct_02119958() {
     }
     virtual void func_v0(Unk020bbb7cA *a) = 0;
+    virtual void func_v1() = 0;
+    virtual void func_v2() = 0;
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
 };

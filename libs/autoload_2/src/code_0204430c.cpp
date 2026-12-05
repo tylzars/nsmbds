@@ -411,3 +411,8 @@ void func_0204430c(Unk0204430c *a) {
     }
     func_020443a8(a);
 }
+
+void *(*data_0208b690)(u32);
+u32 data_0208b694;
+Unk02044444 data_0208b698;
+Unk02044444 data_0208b6a0[9];

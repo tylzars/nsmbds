@@ -36,15 +36,15 @@ src/ov127/code_0209ce00_ov127.cpp:
 
 // provisional: file name and boundaries
 src/ov127/code_0209ce28_ov127.cpp:
-    .text       start:0x0209ce28 end:0x0209f160
     .rodata     start:0x020a6d0c end:0x020a6dd0
-    .data       start:0x020b1a3c end:0x020b1b04
+    .data       start:0x020b1a3c end:0x020b1b14
+    .text       start:0x0209ce28 end:0x0209f188
 
 // provisional: file name and boundaries
 src/ov127/code_0209f188_ov127.cpp:
-    .text       start:0x0209f160 end:0x0209f7d4
     .rodata     start:0x020a6dd0 end:0x020a6ddc
     .bss        start:0x020b8610 end:0x020b8630
+    .text       start:0x0209f188 end:0x0209f7d4
 
 // provisional: file name and boundaries
 src/ov127/code_0209f7d4_ov127.cpp:

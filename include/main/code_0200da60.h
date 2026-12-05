@@ -14,7 +14,7 @@
 struct Unk0200dee0 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ void (*mUnk_08)(void);
 };
 
 class UnkStruct_0200e514 {
@@ -27,7 +27,7 @@ public:
 extern UnkStruct_020030d8 data_02087720[4];
 extern s32 data_ov000_020cadb4[];
 extern u8 data_0203ab68[];
-extern u32 data_0202630c[];
+extern const u32 data_0202630c[2];
 extern u16 data_020876e0;
 extern u16 data_020876e4;
 extern u16 data_020876e8;
@@ -36,18 +36,19 @@ extern u16 data_020876f0;
 extern u16 data_020876f4;
 extern u32 data_02087708;
 extern u32 data_02085abc;
-extern u8 data_0202632c[];
-extern s32 data_020263b4[][10];
-extern Unk0200dee0 data_0202633c[];
+extern const u8 data_0202632c[16];
+extern const s32 data_020263b4[16][10];
+extern const Unk0200dee0 data_0202633c[10];
 extern s32 (*data_0208fafc)(s32 a);
 extern void (*data_0208fb00)(s32 a);
 extern u16 data_0208883c;
 extern s32 data_02085a84;
 extern u8 data_02087630;
 
+void func_ov055_021726c0(void);
+
 extern "C" {
 void func_02007684(const void *a, u32 b);
-void func_ov055_021726c0(void);
 BOOL func_02009560(u32 a);
 }
 

@@ -76,12 +76,7 @@ extern u32 data_ov010_021275e0[][6];
 extern u32 data_ov010_021275e4[][6];
 extern u32 data_ov010_021275e8[][6];
 extern u32 data_ov010_021275ec[][6];
-extern u32 data_ov010_0212ad28[][6];
-extern u32 data_ov010_0212ad2c[][6];
-extern u32 data_ov010_0212ad30[][6];
-extern u32 data_ov010_0212ad34[][6];
-extern u32 data_ov010_0212ad38[][6];
-extern u32 data_ov010_0212ad3c[][6];
+extern Unk020f96a0 data_ov010_0212ad28[2];
 extern u8 data_ov010_0212ae77[][4];
 
 UnkStruct_0212748c *func_ov010_020f8e14(void);

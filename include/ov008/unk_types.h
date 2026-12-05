@@ -100,7 +100,6 @@ public:
 class UnkStruct_020e5940 : public UnkStruct_020a3a5c {
 public:
     virtual ~UnkStruct_020e5940();
-    virtual s32 func_v1();
 
     /* cc */ UnkStruct_02039208 mUnk_cc;
     /* dc */ UnkStruct_02039208 mUnk_dc;

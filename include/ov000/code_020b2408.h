@@ -25,9 +25,9 @@ struct Unk020b2408D {
 class UnkStruct_020b2408 : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020b2408();
-    virtual ~UnkStruct_020b2408();
-    UnkStruct_020b2408 *func_ov000_020acd84();
-    UnkStruct_020b2408 *func_ov000_020acdc4();
+    virtual ~UnkStruct_020b2408() {}
+    virtual s32 func_v7();
+    virtual s32 func_v10();
     void func_ov000_020b0678(s32 a);
     void func_ov000_020b0714(s32 a);
     void func_ov000_020b099c();
@@ -72,10 +72,7 @@ public:
     s32 func_ov000_020b9cc4(s32 b, s32 c, s32 d);
     void func_ov000_020b9e10(s32 b, UnkStruct_02039208 *c, s32 d);
     void func_ov000_020b9f58(s32 b);
-    s32 func_ov000_020baa5c();
     void func_ov000_020bb390();
-    s32 func_ov000_020bb430();
-    u32 func_ov000_020bb6f0();
     void func_ov000_020bbbdc(Unk020bbbdcD *b, s32 c, BOOL d);
     void func_ov000_020bc67c(s32 b);
     void func_ov000_020bc884();

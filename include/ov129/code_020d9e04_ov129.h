@@ -14,6 +14,7 @@ extern const Unk02115608 data_ov129_02115608;
 extern const Unk02115608 data_ov129_021155f8;
 extern const Unk02115608 data_ov129_02115618;
 extern Unk020d917cFn data_ov129_0211996c;
+extern Unk020d917cFn data_ov129_02119974;
 extern Unk020d917cFn data_ov129_0211997c;
 extern Unk020d917cFn data_ov129_02119984;
 extern Unk020d917cFn data_ov129_0211998c;

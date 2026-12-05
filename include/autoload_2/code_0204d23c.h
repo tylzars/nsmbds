@@ -88,8 +88,6 @@ public:
     void func_ov057_0217501c();
     void func_ov057_021750b4();
     s32 func_01ffd290();
-    BOOL func_ov000_020b05c4();
-    BOOL func_ov000_020b0600();
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u32 mUnk_08;

@@ -55,8 +55,7 @@ struct Unk02127598 {
 };
 
 extern Unk02127598 data_ov010_02127598[];
-extern s32 data_ov010_0212adbc[][2];
-extern s32 data_ov010_0212adc0[][2];
+extern Unk0212ad68 data_ov010_0212adbc[];
 extern u8 data_ov010_0212ae3c[];
 extern u8 data_ov010_0212ae40[];
 extern u8 data_ov010_0212ae44[];

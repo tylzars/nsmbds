@@ -139,9 +139,7 @@ public:
     /* b4 */ s32 mUnk_b4;
 };
 
-extern u16 data_ov000_020c7818;
-
-
+extern u16 data_ov000_020c7818[];
 
 extern u8 data_ov000_020cac6c;
 
@@ -225,14 +223,8 @@ struct Unk020b16a0B {
     /* 0c */ s32 mUnk_0c;
 };
 
-extern Unk020b16a0B data_ov000_020caf18[];
-extern Unk020b16a0B data_ov000_020caf1c[];
-extern Unk020b16a0B data_ov000_020caf20[];
-extern Unk020b16a0B data_ov000_020caf24[];
-extern Unk020b16a0B data_ov000_020caf38[];
-extern Unk020b16a0B data_ov000_020caf3c[];
-extern Unk020b16a0B data_ov000_020caf40[];
-extern Unk020b16a0B data_ov000_020caf44[];
+extern Unk020b16a0B data_ov000_020caf18[2];
+extern Unk020b16a0B data_ov000_020caf38[2];
 extern UnkStruct_02039208 data_ov000_020caeb8[2];
 extern UnkStruct_02039208 data_ov000_020caed8[2];
 

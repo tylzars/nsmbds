@@ -5,10 +5,10 @@
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
 const s32 data_ov129_02115864[3] = {0xc, 0x12, 0xf};
-const s32 data_ov129_02115870[3] = {0x10, 0x12, 0x14};
 const s32 data_ov129_0211587c[3] = {4, 6, 5};
 const s32 data_ov129_02115888[3] = {4, 6, 5};
 const s32 data_ov129_02115894[3] = {8, 0xc, 0xa};
+const s32 data_ov129_02115870[3] = {0x10, 0x12, 0x14};
 u16 data_ov129_0211a438[6] = {8, 6, 4, 6, 0x18, 0x18};
 u16 *data_ov129_0211a444[3] = {(u16 *) data_ov129_0211a474, (u16 *) data_ov129_0211a4b4, (u16 *) data_ov129_0211a4fc};
 s32 data_ov129_0211a450[4] = {0x12, 0xe, 0xd, 0x2f};

@@ -44,7 +44,6 @@ class UnkStruct_0209dc3c : public UnkStruct_ov127_02124c48D {
 public:
     UnkStruct_0209dc3c() {}
     virtual ~UnkStruct_0209dc3c() {}
-    virtual void func_ov127_0209f778();
 };
 
 typedef struct Unk020b1a3cB {

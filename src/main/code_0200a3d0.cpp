@@ -8,6 +8,9 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 
+const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
+                               0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
+
 BOOL func_0200ae9c(const Unk0200ace4 *a, const Unk0200ace4 *b, s8 c) {
     u8 v;
 

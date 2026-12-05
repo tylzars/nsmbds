@@ -23,6 +23,26 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 u32 data_ov010_02124e4c[3] = {10, 11, 12};
+extern Unk02124f7cFn data_ov010_02124dc4;
+extern Unk02124f7cFn data_ov010_02124dcc;
+extern Unk02124f7cFn data_ov010_02124dd4;
+extern Unk02124f7cFn data_ov010_02124ddc;
+extern Unk02124f7cFn data_ov010_02124de4;
+extern Unk02124f7cFn data_ov010_02124dec;
+extern Unk02124f7cFn data_ov010_02124df4;
+extern Unk02124f7cFn data_ov010_02124dfc;
+extern Unk02124f7cFn data_ov010_02124e04;
+extern Unk02124f7cFn data_ov010_02124e0c;
+extern Unk02124f7cFn data_ov010_02124e14;
+extern Unk02124f7cFn data_ov010_02124e1c;
+extern Unk02124f7cFn data_ov010_02124e24;
+extern Unk02124f7cFn data_ov010_02124e2c;
+
+Unk02124f7cFn data_ov010_0212936c[14] = {
+    data_ov010_02124e14, data_ov010_02124e1c, data_ov010_02124de4, data_ov010_02124e24, data_ov010_02124dcc,
+    data_ov010_02124e0c, data_ov010_02124dd4, data_ov010_02124dec, data_ov010_02124df4, data_ov010_02124dfc,
+    data_ov010_02124ddc, data_ov010_02124dc4, data_ov010_02124e04, data_ov010_02124e2c};
+
 Unk02124e34 data_ov010_02124e58 = {func_ov010_020d7c1c, 0x1420129, func_ov010_020d7a10};
 Unk02124e34 data_ov010_02124e34 = {func_ov010_020d7ccc, 0x13e0125, func_ov010_020d7a9c};
 Unk02124e34 data_ov010_02124e64 = {func_ov010_020d7bf0, 0x143012a, func_ov010_020d79ec};
@@ -41,9 +61,9 @@ s16 data_ov010_02124ee8[14] = {0x400, 0x400,  0x800,  0x800,  0x800,  0x800,  0x
                                0x800, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
 s16 data_ov010_02124f20[14] = {0x400,  0x400, 0x400, 0x800,  0x800,  0x800,  0x1000,
                                0x1000, 0x800, 0x800, 0x1000, 0x1000, 0x1000, 0x1000};
-s16 data_ov010_02124f3c[14] = {7, 7, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4};
-s16 data_ov010_02124f04[14] = {7, 7, 7, 5, 5, 5, 4, 4, 1, 1, 4, 4, 4, 4};
 u16 data_ov010_02124f58[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
+s16 data_ov010_02124f04[14] = {7, 7, 7, 5, 5, 5, 4, 4, 1, 1, 4, 4, 4, 4};
+s16 data_ov010_02124f3c[14] = {7, 7, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4};
 
 UnkStruct_02124f7c *func_ov010_020d7dd4(void) {
     return new UnkStruct_02124f7c();

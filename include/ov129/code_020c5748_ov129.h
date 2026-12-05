@@ -18,8 +18,8 @@
 #include "autoload_2/code_02045760.h"
 #include "code_02066e64.h"
 
-extern u8 data_ov129_021189fc[];
-extern u8 data_ov129_021189dc[];
+extern u16 data_ov129_021189fc[512];
+extern u16 data_ov129_021189dc[16];
 
 class UnkStruct_020c5f08 : public UnkStruct_020b9698 {
 public:

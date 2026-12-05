@@ -11,7 +11,6 @@
 #include "ov000/code_020ba33c.h"
 #include "ov000/unk_types.h"
 
-extern u8 data_ov000_020c940c[];
 
 extern u32 data_ov000_020cbfec;
 extern u8 data_ov000_020cc2c0;

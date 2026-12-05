@@ -8,6 +8,8 @@
 // provisional: file name and boundaries
 src/ov009/code_020cc2e0_ov009.cpp:
     .text       start:0x020cc2e0 end:0x020d38d4
+    .rodata     start:0x020d9620 end:0x020d96cc
+    .data       start:0x020da9e4 end:0x020daadc
 
 // provisional: file name and boundaries
 src/ov009/code_020d38d4_ov009.cpp:

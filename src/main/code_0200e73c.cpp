@@ -391,9 +391,9 @@ void func_0200e944(u32 a, u32 b, u32 c) {
         return;
     }
     if (c != 0) {
-        GXS_LoadOBJPltt(data_0203bfae, b * 32 + 0x12, 14);
+        GXS_LoadOBJPltt(&data_0203bf9c[9], b * 32 + 0x12, 14);
     } else {
-        GX_LoadOBJPltt(data_0203bfae, b * 32 + 0x12, 14);
+        GX_LoadOBJPltt(&data_0203bf9c[9], b * 32 + 0x12, 14);
     }
 }
 

@@ -81,7 +81,7 @@ extern u16 data_020876a0[2][4];
 extern Unk020876b0 data_020876b0[];
 extern u8 data_020887e0;
 extern u8 data_020887f0;
-extern s16 data_020262ec[];
+extern const s16 data_020262ec[16];
 extern u32 data_02085aa4;
 extern u32 data_02085ad4[];
 extern s32 data_ov000_020cad8c[];

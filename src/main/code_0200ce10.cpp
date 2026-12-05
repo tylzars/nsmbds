@@ -4,6 +4,153 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "main/code_0200da60.h"
+#include "main/code_0200bed4.h"
+#include "main/unk_types.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_020887e0.h"
+#include "main/code_02010094.h"
+#include "autoload_3/data_02088a48.h"
+
+void func_0200dd94(void) {
+    u32 a;
+    u32 b;
+    a = data_0202630c[0];
+    b = data_0202630c[1];
+    FillWordPairs(a, b, (u32 *) data_020877e0, 0x400);
+    FillWordPairs(a, b, (u32 *) data_02087be0, 0x400);
+    FillWordPairs(a, b, (u32 *) data_02087fe0, 0x400);
+    FillWordPairs(a, b, (u32 *) data_020883e0, 0x400);
+    MIi_CpuClearFast(0, (u32 *) (u32) data_02087760, 0x40);
+    MIi_CpuClearFast(0, (u32 *) (u32) data_020877a0, 0x40);
+    data_020876e4 = 0x80;
+    data_020876f4 = 0;
+    data_020876e8 = 0x7f;
+    data_02087708 = data_02087704;
+    data_02087704 = 16;
+    data_020876ec = 0x80;
+    data_020876f0 = 0;
+    data_020876e0 = 0x7f;
+    data_020876f8 = 0;
+}
+
+void func_0200dc48(void) {
+    Unk0200ace4 m;
+    s32 j;
+    s32 i;
+    Unk0200ace4 *q;
+
+    data_0208770c = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
+    data_020876fc = func_01ffc9c0(0x1000, data_ov000_020cadb4[data_02085a7c]);
+    q = &data_ov000_020caef8[data_02085a7c];
+    u8 *f = data_0203ab68;
+    for (i = j = 0; i < 4; i++) {
+        func_0200b8a4(q, &m);
+        if (*f & 1) {
+            m.mUnk_00 = -m.mUnk_00;
+        }
+        if (*f & 2) {
+            m.mUnk_0c = -m.mUnk_0c;
+        }
+        Unk02087fe0 *n = &data_020877e0[j];
+        n[0].mUnk_06 = m.mUnk_00 >> 4;
+        n[1].mUnk_06 = m.mUnk_04 >> 4;
+        n[2].mUnk_06 = m.mUnk_08 >> 4;
+        n[3].mUnk_06 = m.mUnk_0c >> 4;
+        j += 4;
+        s32 t = func_01ffc9c0(0x1000, m.mUnk_00);
+        if (t < 0) {
+            t = -t;
+        }
+        data_02087720[i].mUnk_04 = t;
+        t = func_01ffc9c0(0x1000, m.mUnk_0c);
+        if (t < 0) {
+            t = -t;
+        }
+        data_02087720[i].mUnk_08 = t;
+        f++;
+    }
+}
+
+void func_0200da60(void) {
+    unsigned long i;
+    u32 j;
+    s32 k;
+    s32 n2;
+    u32 s;
+    s32 d;
+    s32 n;
+    k = 0;
+    for (i = 0; i < 8; i++) {
+        n = data_02087760[i].mUnk_04;
+        d = k + n - 1;
+        s = data_02087760[i].mUnk_00;
+        for (j = 0; j < (u32) n; j++) {
+            data_020877e0[d].mUnk_00 = data_02087be0[s].mUnk_00;
+            data_020877e0[d].mUnk_04h = data_02087be0[s].mUnk_04h;
+            s = data_02087be0[s].mUnk_06;
+            d--;
+        }
+        k += n;
+        d = k;
+        s = data_02087760[i].mUnk_02;
+        n = data_02087760[i].mUnk_06;
+        for (j = 0; j < (u32) n; j++) {
+            data_020877e0[d].mUnk_00 = data_02087be0[s].mUnk_00;
+            data_020877e0[d].mUnk_04h = data_02087be0[s].mUnk_04h;
+            s = data_02087be0[s].mUnk_06;
+            d++;
+        }
+        k += n;
+    }
+    k = 0;
+    for (i = 0; i < 8; i++) {
+        n2 = data_020877a0[i].mUnk_04;
+        d = k + n2 - 1;
+        s = data_020877a0[i].mUnk_00;
+        for (j = 0; j < (u32) n2; j++) {
+            data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
+            data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
+            s = data_020883e0[s].mUnk_06;
+            d--;
+        }
+        k += n2;
+        d = k;
+        s = data_020877a0[i].mUnk_02;
+        n2 = data_020877a0[i].mUnk_06;
+        for (j = 0; j < (u32) n2; j++) {
+            data_02087fe0[d].mUnk_00 = data_020883e0[s].mUnk_00;
+            data_02087fe0[d].mUnk_04h = data_020883e0[s].mUnk_04h;
+            s = data_020883e0[s].mUnk_06;
+            d++;
+        }
+        k += n2;
+    }
+    func_02007684(data_020877e0, 0x400);
+    GX_LoadOAM(data_020877e0, 0, 0x400);
+    func_02007684(data_02087fe0, 0x400);
+    GXS_LoadOAM(data_02087fe0, 0, 0x400);
+}
+
+u16 data_020876e8;
+u16 data_020876e4;
+u16 data_020876e0;
+u16 data_020876f4;
+u16 data_020876ec;
+u16 data_020876f0;
+Unk02087710 *data_02087710;
+s32 data_0208770c;
+s32 data_020876f8;
+s32 data_020876fc;
+u32 data_02087700;
+s32 data_02087704;
+u32 data_02087708;
+UnkStruct_020030d8 data_02087720[4];
+Unk020877a0 data_02087760[8];
+Unk020877a0 data_020877a0[8];
+Unk020883e0 data_02087be0[128];
+Unk02087fe0 data_02087fe0[128];
+Unk02087fe0 data_020877e0[128];
+Unk020883e0 data_020883e0[128];
 
 BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
@@ -284,3 +431,7 @@ BOOL func_0200ce10(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, s32
     } while (1);
     return 1;
 }
+
+const u32 data_0202630c[2] = {704, 0};
+const Unk02026314 data_02026314[12] = {{8, 8},   {16, 16}, {32, 32}, {64, 64}, {16, 8},  {32, 8},
+                                       {32, 16}, {64, 32}, {8, 16},  {8, 32},  {16, 32}, {32, 64}};

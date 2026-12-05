@@ -568,11 +568,11 @@ void UnkStruct_020e7260::func_ov129_020e9694() {
 }
 
 extern s32 data_ov129_02121f40[];
-const u16 data_ov129_021157c4[4] = {0x4b, 0x4c, 0x4d, 0};
-const s32 data_ov129_021157d4[4] = {0xe00, 0xa00, 0x600, 0xc00};
-const s32 data_ov129_021157e4[4] = {0xe00, 0xa00, 0x600, 0xc00};
-const s32 data_ov129_021157f4[4] = {0xe00, 0xe00, 0xe00, 0xe00};
+const s32 data_ov129_021157cc[2] = {-0x40, 0x140};
 const s32 data_ov129_02115804[4] = {0xe00, 0xe00, 0xe00, 0xe00};
+const s32 data_ov129_02115814[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 data_ov129_02115834[4] = {-0xe00, 0xa00, 0x800, 0xc00};
+const s32 data_ov129_02115844[4] = {0xc0, 0x80, 0x40, 0xa0};
 s32 data_ov129_0211a138[2] = {0x3040201, 0x30003};
 s32 data_ov129_0211a140[2] = {0, 0x40003};
 s32 data_ov129_0211a1d0[2] = {0x17, 0x2f};
@@ -776,11 +776,11 @@ void UnkStruct_020e7260::func_ov129_020e8cf0(s32 a) {
     func_ov129_020e9160(a);
 }
 
-const s32 data_ov129_021157cc[2] = {-0x40, 0x140};
-const s32 data_ov129_02115814[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const u16 data_ov129_021157c4[4] = {0x4b, 0x4c, 0x4d, 0};
+const s32 data_ov129_021157e4[4] = {0xe00, 0xa00, 0x600, 0xc00};
 const s32 data_ov129_02115824[4] = {0x1000, 0xc00, 0x800, 0xe00};
-const s32 data_ov129_02115834[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-const s32 data_ov129_02115844[4] = {0xc0, 0x80, 0x40, 0xa0};
+const s32 data_ov129_021157d4[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 data_ov129_021157f4[4] = {0xe00, 0xe00, 0xe00, 0xe00};
 const s32 data_ov129_02115854[4] = {0xe00, 0xa00, 0x600, 0xc00};
 
 void UnkStruct_020e7260::func_ov129_020e8bd0(s32 a) {

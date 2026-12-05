@@ -112,7 +112,7 @@ extern s32 data_020876f8;
 extern u16 data_020876ec;
 extern u16 data_020876e0;
 extern u16 data_020876f0;
-extern Unk02026314 data_02026314[];
+extern const Unk02026314 data_02026314[12];
 
 extern "C" {
 s32 func_01ffc9c0(s32 a, s32 b);

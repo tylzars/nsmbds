@@ -1568,9 +1568,9 @@ Unk020f0ae8Fn data_ov129_021221d4[2] = {&UnkStruct_020f0ae8::func_ov129_020f1770
 const u8 data_ov129_021158a0[4] = {2, 0, 1, 2};
 const u16 data_ov129_021158a4[4] = {8, 3, 2, 2};
 const u8 data_ov129_021158ac[8] = {2, 0, 1, 3, 6, 4, 5, 7};
+const u8 data_ov129_021158ec[20] = {0, 1, 2, 3, 0, 1, 6, 7, 4, 5, 6, 7, 4, 5, 8, 9, 0xa, 0xb, 9, 0xb};
 const s32 data_ov129_021158c4[5] = {-0x2000, -0x1000, 0, 0x1000, 0x2000};
 const s32 data_ov129_021158d8[5] = {0x3000, 0x3800, 0x4000, 0x3800, 0x3000};
-const u8 data_ov129_021158ec[20] = {0, 1, 2, 3, 0, 1, 6, 7, 4, 5, 6, 7, 4, 5, 8, 9, 0xa, 0xb, 9, 0xb};
 
 void UnkStruct_020f0ae8::func_ov129_020f1dec(s32 a, s32 b) {
     if (b == 255) {

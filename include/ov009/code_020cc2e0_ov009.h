@@ -31,7 +31,6 @@ struct Unk020d9684 {
 };
 
 extern const s32 data_ov009_020d966c[][2];
-extern const s32 data_ov009_020d9670[][2];
 extern const Unk020d9684 data_ov009_020d9684[][2];
 extern Unk020cc85cFn data_ov009_020dbd24[];
 extern Unk020dbbb0Fn data_ov009_020dbe4c[];
