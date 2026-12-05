@@ -14,7 +14,7 @@ static inline s32 func_02068edc_inline(FSFile *a) {
     return 0;
 }
 
-s32 func_02068edc(FSFile *a) {
+s32 FSi_GetPathCommand(FSFile *a) {
     FSArchive *arc;
     Unk02068edc e;
     FSFile f;

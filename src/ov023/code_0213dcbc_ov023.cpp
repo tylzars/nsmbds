@@ -150,7 +150,7 @@ void UnkStruct_0213ed58::func_ov023_0213e2e0() {
         v.mUnk_04 = a << 12;
         v.mUnk_08 = b << 12;
     }
-    s32 c = func_01ffcedc(v.mUnk_08, v.mUnk_04) >> 4;
+    s32 c = FX_Atan2Idx(v.mUnk_08, v.mUnk_04) >> 4;
     mUnk_9c.mUnk_04 = -data_02080304[c * 2];
     mUnk_9c.mUnk_06 = data_02080304[c * 2 + 1];
 }

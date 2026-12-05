@@ -462,7 +462,7 @@ s32 UnkStruct_02136170::func_v4(s32 a, s32 b) {
         func_ov130_02135b24();
         v1 = reg_OS_IME;
         reg_OS_IME = 0;
-        func_01ffa6f0(2, (void (*)(u32)) func_ov130_02135808);
+        OS_SetIrqFunction(2, (void (*)(u32)) func_ov130_02135808);
         OS_EnableIrqMask(2);
         func_02060e68(1);
         if (v1 != 0) {
@@ -522,7 +522,7 @@ s32 UnkStruct_02136170::func_v3(s32 a, s32 b) {
         func_ov130_02135b24();
         u16 v1 = reg_OS_IME;
         reg_OS_IME = 0;
-        func_01ffa6f0(2, (void (*)(u32)) func_ov130_02135808);
+        OS_SetIrqFunction(2, (void (*)(u32)) func_ov130_02135808);
         OS_EnableIrqMask(2);
         func_02060e68(1);
         if (v1 != 0) {
@@ -546,7 +546,7 @@ void UnkStruct_02136170::func_ov130_021360dc() {
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
     func_02060e68(0);
-    func_01ffa6f0(2, 0);
+    OS_SetIrqFunction(2, 0);
     if (v1 != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;

@@ -41,7 +41,7 @@ void func_02024ee0(void) {
 void func_02024e94(void) {
     func_02024ee8();
     G3X_Init();
-    func_02060d78(1, 0, 1);
+    GX_SetGraphicsMode(1, 0, 1);
     reg_G3_LIGHT_VECTOR = 0x296a5800;
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_DIF_AMB = 0x7fff;
@@ -194,7 +194,7 @@ void func_02024b7c(void) {
         func_0202337c(0);
         func_02018ac0();
         reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
-        func_02060dec();
+        GX_DispOn();
         reg_GXS_DB_DISPCNT |= 0x10000;
         data_0203d2b0 = 0x148;
     }

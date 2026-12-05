@@ -180,7 +180,7 @@ void func_02008670(const char *a) {
         return;
     }
     data_02085cf8 = (u32) a;
-    func_020651b8();
+    OS_ExitThread();
 }
 
 u32 func_02008648(FSFileID *a, const u8 *b) {

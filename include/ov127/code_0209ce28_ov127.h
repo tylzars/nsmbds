@@ -20,7 +20,7 @@
 #include "code_0205803c.h"
 #include "code_0204430c.h"
 
-extern "C" void func_01ffb74c(MtxFx33 *a, s32 b, s32 c);
+extern "C" void MTX_RotX33_(MtxFx33 *a, s32 b, s32 c);
 
 class UnkStruct_0209ce28 {
 public:

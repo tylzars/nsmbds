@@ -10,7 +10,7 @@ extern void *data_0208b7d8;
 extern u8 data_0208d8e0[];
 extern u16 data_020851fc;
 
-extern u64 func_01ffa9a0(void);
+extern u64 OS_GetTick(void);
 extern void func_0207b058(void);
 extern s32 func_0207af04(u32 a);
 extern void func_0207b5c4(void);
@@ -21,7 +21,7 @@ extern s32 func_0207a7f8(u32 a, void *b);
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;
 
-    if (func_01ffa9a0() - a > data_0208b830) {
+    if (OS_GetTick() - a > data_0208b830) {
         b = 1;
     } else {
         b = 0;
@@ -62,14 +62,14 @@ BOOL func_020462e8(void) {
     u64 a;
 
     func_0207b058();
-    a = func_01ffa9a0();
+    a = OS_GetTick();
     while (func_02046808() != 3) {
         if (func_02046090_inline(a)) {
             return 0;
         }
     }
     func_0207b5c4();
-    a = func_01ffa9a0();
+    a = OS_GetTick();
     while (func_020467e8() != 20) {
         if (func_02046090_inline(a)) {
             return 0;
@@ -87,7 +87,7 @@ BOOL func_02046240(void *a) {
     u64 b;
 
     func_0207b058();
-    b = func_01ffa9a0();
+    b = OS_GetTick();
     while (func_02046808() != 3) {
         if (func_02046090_inline(b)) {
             func_020462e8();
@@ -141,14 +141,14 @@ BOOL func_02046090(void) {
         if (WM_Disable((WirelessMessageCallback)func_0204614c) != 2) {
             return 0;
         }
-        a = func_01ffa9a0();
+        a = OS_GetTick();
         while (data_0208b7c8 != 0) {
             if (func_02046090_inline(a)) {
                 return 0;
             }
         }
     }
-    return func_0206fc28() == 0;
+    return WM_Finish() == 0;
 }
 
 s32 func_02046080(void) {

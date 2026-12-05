@@ -9,10 +9,10 @@ extern "C" {
 void func_0206320c(void);
 void func_02063230(void);
 void func_02063288(const void *a, u32 b, u32 c);
-void func_020632fc(void);
-void func_0206336c(void);
-void func_020633d0(const void *a, u32 b, u32 c);
-void func_02063450(void);
+void GX_BeginLoadOBJExtPltt(void);
+void GX_EndLoadBGExtPltt(void);
+void GX_LoadBGExtPltt(const void *a, u32 b, u32 c);
+void GX_BeginLoadBGExtPltt(void);
 void func_02063554(const void *a, u32 b, u32 c);
 void func_020635bc(const void *a, u32 b, u32 c);
 void func_02063624(const void *a, u32 b, u32 c);

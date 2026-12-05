@@ -13,12 +13,12 @@ extern u8 data_020961f8[];
 extern s32 data_020961e0;
 
 extern void PMi_WaitBusy(void);
-extern s32 func_0206d68c(void);
+extern s32 PMi_Lock(void);
 extern void PMi_DummyCallback(u32 result, void *arg);
 extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 
-void func_0206d618(u32 a) {
+void PMi_CallCallbackAndUnlock(u32 a) {
     PMCallback cb;
     void *arg;
     s32 f;
@@ -66,7 +66,7 @@ void func_0206d468(u32 a, u32 b, s32 c) {
     u16 *g;
     s32 h;
     if (c != 0) {
-        func_0206d618(2);
+        PMi_CallCallbackAndUnlock(2);
         return;
     }
     d = (b & 0x7f00) >> 8;
@@ -91,11 +91,11 @@ void func_0206d468(u32 a, u32 b, s32 c) {
         }
         e = 0;
     }
-    func_0206d618(e);
+    PMi_CallCallbackAndUnlock(e);
 }
 
-s32 func_0206d3b0(u32 a, u16 b) {
-    if (func_0206d68c() == 0) {
+s32 PMi_SendSleepStart(u32 a, u16 b) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     data_020961d4 = 0;
@@ -111,7 +111,7 @@ s32 func_0206d3b0(u32 a, u16 b) {
 }
 
 u32 PM_SendUtilityCommandAsync(u32 a, PMCallback b, void *c) {
-    if (func_0206d68c() == 0) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     data_020961e8.mUnk_04 = b;
@@ -121,8 +121,8 @@ u32 PM_SendUtilityCommandAsync(u32 a, PMCallback b, void *c) {
     return 0;
 }
 
-u32 func_0206d2c4(u32 a, u16 *b, PMCallback c, void *d) {
-    if (func_0206d68c() == 0) {
+u32 PMi_ReadRegisterAsync(u32 a, u16 *b, PMCallback c, void *d) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     data_02096210[a].mUnk_00 = 0;
@@ -137,7 +137,7 @@ u32 func_0206d288(u16 a, u16 *b) {
     u32 r;
     u32 c;
 
-    c = func_0206d2c4(a, b, PMi_DummyCallback, &r);
+    c = PMi_ReadRegisterAsync(a, b, PMi_DummyCallback, &r);
     if (c != 0) {
         return c;
     }
@@ -145,8 +145,8 @@ u32 func_0206d288(u16 a, u16 *b) {
     return r;
 }
 
-u32 func_0206d208(u32 a, u32 b, PMCallback c, void *d) {
-    if (func_0206d68c() == 0) {
+u32 PMi_WriteRegisterAsync(u32 a, u32 b, PMCallback c, void *d) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     data_020961e8.mUnk_04 = c;
@@ -160,7 +160,7 @@ u32 func_0206d1cc(u16 a, u16 b) {
     u32 r;
     u32 c;
 
-    c = func_0206d208(a, b, PMi_DummyCallback, &r);
+    c = PMi_WriteRegisterAsync(a, b, PMi_DummyCallback, &r);
     if (c != 0) {
         return c;
     }

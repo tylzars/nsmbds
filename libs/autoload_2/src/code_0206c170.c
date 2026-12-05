@@ -7,7 +7,7 @@ extern void func_020045ec(void);
 extern u16 data_02096174;
 extern Unk02096178 data_02096178;
 
-void func_0206c200(u32 a, u32 b, u32 c) {
+void TPi_TpCallback(u32 a, u32 b, u32 c) {
     u32 f;
     u32 g;
     u16 h;
@@ -89,7 +89,7 @@ void func_0206c200(u32 a, u32 b, u32 c) {
     }
 }
 
-void func_0206c170(void) {
+void TP_Init(void) {
     if (data_02096174 != 0) {
         return;
     }
@@ -104,5 +104,5 @@ void func_0206c170(void) {
     data_02096178.mUnk_34 = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }
-    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))func_0206c200);
+    PXI_SetFifoRecvCallback(6, (void (*)(u32 a, u32 b))TPi_TpCallback);
 }

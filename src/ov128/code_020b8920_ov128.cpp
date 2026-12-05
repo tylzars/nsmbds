@@ -79,16 +79,16 @@ void UnkStruct_020bb3b4::func_v35(s32 param_1) {
     func_0201846c(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
     mUnk_98 = func_02060f04();
-    func_0206134c(256);
+    GX_SetBankForSubOBJ(256);
     func_02008784(0xd405, (void *) HW_DB_OBJ_VRAM);
     func_0200e944(222, mUnk_60, 0);
-    func_0206134c(mUnk_98);
+    GX_SetBankForSubOBJ(mUnk_98);
 }
 
 void UnkStruct_020bb3b4::func_v36() {
     data_ov127_020b6f54 = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
-    func_02060d78(1, 0, 0);
+    GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -96,11 +96,11 @@ void UnkStruct_020bb3b4::func_v36() {
     func_ov127_0209a368();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
-    func_02061ac4(3);
-    func_02061958(16);
+    GX_SetBankForBG(3);
+    GX_SetBankForOBJ(16);
     data_0208b594 = 16;
-    func_020613c8(4);
-    func_0206134c(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
     void *a = func_020087f0(0xd404);
     u16 *b = (u16 *) HW_OBJ_VRAM;
     u16 *c = (u16 *) HW_DB_OBJ_VRAM;
@@ -566,7 +566,7 @@ void UnkStruct_020bb3b4::func_v32() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     mUnk_98 = func_02060f04();
-    func_0206134c(256);
+    GX_SetBankForSubOBJ(256);
     MIi_CpuCopy32((u32 *) (HW_OBJ_PLTT + 0x20), mUnk_20e8, 480);
     MIi_CpuCopy32((u32 *) HW_DB_OBJ_PLTT, (u32 *) ((u8 *) func_v33_inline(this) + 0x300), 64);
     GX_LoadOBJPltt(&data_ov130_021387c8, 32, 160);
@@ -600,7 +600,7 @@ void UnkStruct_020bb3b4::func_v33() {
     reg_GX_POWCNT = (mUnk_e4 << 15) | (reg_GX_POWCNT & ~0x8000);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (data_0208b588 << 13);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (data_0208b58c << 13);
-    func_0206134c(mUnk_98);
+    GX_SetBankForSubOBJ(mUnk_98);
     GX_LoadOBJPltt(mUnk_20e8, 32, 480);
     GXS_LoadOBJPltt((u8 *) func_v33_inline(this) + 0x300, 0, 64);
     MIi_CpuCopy32((u32 *) mUnk_e8, (u32 *) HW_OBJ_VRAM, 4096);

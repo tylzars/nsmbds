@@ -41,11 +41,11 @@ typedef struct Unk02096178 {
     /* 36 */ vu16 mUnk_36;
 } Unk02096178;
 
-u32 func_0206b7b8(u32 a);
+u32 DGT_SetOverlayTableMode(u32 a);
 void DGTi_hash2_arm4_small(DGTHash2Context *a, u8 *b, int c);
-u32 func_0206ba8c(u32 a);
-void func_0206baa0(u32 a);
-void func_0206bab8(Unk0206bab8 *a, Unk0206bab8 *b);
+u32 TP_CheckError(u32 a);
+void TP_WaitBusy(u32 a);
+void TP_GetCalibratedPoint(Unk0206bab8 *a, Unk0206bab8 *b);
 
 #ifdef __cplusplus
 }

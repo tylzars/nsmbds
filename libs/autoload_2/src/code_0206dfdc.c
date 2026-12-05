@@ -10,7 +10,7 @@ void func_0206e038(u32 a) {
     data_02096260 = a;
 }
 
-s32 func_0206dfdc(void) {
+s32 CARDi_WaitAsync(void) {
     Unk0206dfdc *const p = &data_020962e0;
     u32 a;
 

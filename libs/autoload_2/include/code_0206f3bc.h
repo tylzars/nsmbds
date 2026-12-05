@@ -70,8 +70,8 @@ typedef struct Unk0206f480 {
 
 s32 func_0206f3bc(void);
 void func_0206f3cc(s32 (*a)(s32 a));
-void func_0206f3dc(u32 a, u32 b, s32 c);
-void func_0206f448(void);
+void CARDi_PulledOutCallback(u32 a, u32 b, s32 c);
+void CARD_InitPulledOutCallback(void);
 u16 func_0206f480(void);
 u16 func_0206f4d4(void);
 u16 func_0206f508(void);

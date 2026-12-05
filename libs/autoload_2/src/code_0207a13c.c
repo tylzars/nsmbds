@@ -29,7 +29,7 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
         func_020651e4(&a->mUnk_00, (void (*)(u32)) func_0207a674, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
-        func_02064fcc(&a->mUnk_00);
+        OS_WakeupThreadDirect(&a->mUnk_00);
     }
     OS_RestoreInterrupts(c);
 }
@@ -61,7 +61,7 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
         func_020045ec();
     }
     if (d > 31) {
-        i = func_02064e94(&e->mUnk_00);
+        i = OS_GetThreadPriority(&e->mUnk_00);
         if (d == 32) {
             if (i != 0) {
                 d = i - 1;
@@ -90,7 +90,7 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
             data_02098080 = 0;
         }
         e->mUnk_c0 = a;
-        func_02064fcc(&e->mUnk_00);
+        OS_WakeupThreadDirect(&e->mUnk_00);
     } else {
         k = *((Unk0207a414 *volatile *) (&e->mUnk_c0));
         j = k;

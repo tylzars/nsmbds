@@ -6,7 +6,7 @@ extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
 extern void MI_WaitDma(u32 a);
 
-void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
+void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
     if (c == 0) {
         if (d != 0) {
             d(e);
@@ -22,11 +22,11 @@ void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
     MIi_CheckAnotherAutoDMA(a, 0x38000000);
     MIi_CheckDma0SourceAddress(a, b, c, 0);
     MI_WaitDma(a);
-    func_01ffa78c(a, func_02066d64, 0);
-    func_01ffa4ac(a, (u8 *) b, 0x04000400, 0xfc400000 | (c >> 2));
+    OSi_EnterDmaCallback(a, MIi_DMAFastCallback, 0);
+    StartDmaTransfer(a, (u8 *) b, 0x04000400, 0xfc400000 | (c >> 2));
 }
 
-void func_02066d64(u32 a) {
+void MIi_DMAFastCallback(u32 a) {
     u32 b;
     data_027e0414.mUnk_00 = 0;
     b = data_027e0414.mUnk_14;
@@ -36,7 +36,7 @@ void func_02066d64(u32 a) {
     data_027e0414.mUnk_10(b);
 }
 
-void func_02066cd4(u32 a, void *b, u32 c, u32 d) {
+void MI_DmaFill32(u32 a, void *b, u32 c, u32 d) {
     vu32 *p;
     u32 s;
 
@@ -48,7 +48,7 @@ void func_02066cd4(u32 a, void *b, u32 c, u32 d) {
     }
     s = OS_DisableInterrupts();
     *(vu32 *) (0x040000e0 + a * 4) = c;
-    func_01ffdaac(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
+    StartDmaTransferAndChannel0DummyWithoutIrqDisable(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
     OS_RestoreInterrupts(s);
     while (*p & 0x80000000) {
     }
@@ -64,7 +64,7 @@ void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d) {
     p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    func_01ffdb44(a, (u32)b, (u32)c, (d >> 2) | 0x84000000);
+    StartDmaTransferAndChannel0Dummy(a, (u32)b, (u32)c, (d >> 2) | 0x84000000);
     while (*p & 0x80000000) {
     }
 }
@@ -79,12 +79,12 @@ void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d) {
     p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    func_01ffdb44(a, (u32)b, (u32)c, (d >> 1) | 0x80000000);
+    StartDmaTransferAndChannel0Dummy(a, (u32)b, (u32)c, (d >> 1) | 0x80000000);
     while (*p & 0x80000000) {
     }
 }
 
-void func_02066b08(u32 a, void *b, u32 c, u32 d, void (*e)(u32), u32 f) {
+void MI_DmaFill32Async(u32 a, void *b, u32 c, u32 d, void (*e)(u32), u32 f) {
     u32 s;
 
     if (d == 0) {
@@ -95,15 +95,15 @@ void func_02066b08(u32 a, void *b, u32 c, u32 d, void (*e)(u32), u32 f) {
     }
     MI_WaitDma(a);
     if (e != 0) {
-        func_01ffa78c(a, e, f);
+        OSi_EnterDmaCallback(a, e, f);
         s = OS_DisableInterrupts();
         *(vu32 *) (0x040000e0 + a * 4) = c;
-        func_01ffdb0c(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0xc5000000);
+        StartDmaTransferWithoutIrqDisable(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0xc5000000);
         OS_RestoreInterrupts(s);
     } else {
         s = OS_DisableInterrupts();
         *(vu32 *) (0x040000e0 + a * 4) = c;
-        func_01ffdb0c(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
+        StartDmaTransferWithoutIrqDisable(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
         OS_RestoreInterrupts(s);
     }
 }
@@ -118,9 +118,9 @@ void MI_DmaCopy32Async(u32 a, const void *b, void *c, u32 d, void (*e)(u32), u32
     }
     MI_WaitDma(a);
     if (e != 0) {
-        func_01ffa78c(a, e, f);
-        func_01ffa4ac(a, (u8 *) b, (u32) c, (d >> 2) | 0xc4000000);
+        OSi_EnterDmaCallback(a, e, f);
+        StartDmaTransfer(a, (u8 *) b, (u32) c, (d >> 2) | 0xc4000000);
     } else {
-        func_01ffa4ac(a, (u8 *) b, (u32) c, (d >> 2) | 0x84000000);
+        StartDmaTransfer(a, (u8 *) b, (u32) c, (d >> 2) | 0x84000000);
     }
 }

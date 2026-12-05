@@ -9,7 +9,7 @@ extern "C" {
 #endif
 
 void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b));
-void func_02068b44(void);
+void PXI_InitFifo(void);
 s32 FSi_TranslateCommand(FSFile *a, u32 b);
 
 #ifdef __cplusplus

@@ -115,10 +115,10 @@ void func_ov128_020c446c(void) {
 void func_ov128_020c43f4(void) {
     func_ov127_02098994((s32 *) &data_ov128_02104dd4, 1024);
     data_ov128_02104dd8 = (Unk02104dd8 *) func_ov127_020988f0(32, 0);
-    func_02063e34();
-    func_02063cd0(data_ov128_020fe748, (u32) data_ov128_02104dd4, 1024);
-    func_02063c60();
-    func_02063c18();
+    GX_BeginLoadTex();
+    GX_LoadTex(data_ov128_020fe748, (u32) data_ov128_02104dd4, 1024);
+    GX_EndLoadTex();
+    GX_BeginLoadTexPltt();
     func_02063ba4(data_ov128_020fe728, (u32) data_ov128_02104dd8, 32);
     func_02063b4c();
 }

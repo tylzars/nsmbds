@@ -2,14 +2,14 @@
     .extern data_02094514
     .extern data_02094518
     .extern data_02094520
-    .extern func_02066230
-    .extern func_02066240
+    .extern OS_EnableProtectionUnit
+    .extern OS_DisableProtectionUnit
     .arm
 
-// Saves the interrupted program's registers into the exception context at data_02094520, from the block func_02066260 pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 = bit 0 of that sp. Context layout: +0 the interrupted cpsr, +4..+0x34 r0-r12, +0x38 sp, +0x3c lr, +0x40 pc, +0x64 the first of those four words, +0x6c r0 on entry, +0x70 the block address, +0x74 the cpsr now, +0x7c the interrupted mode's spsr.
-    .global func_020662e8
-    .type func_020662e8, @function
-func_020662e8:
+// Saves the interrupted program's registers into the exception context at data_02094520, from the block OSi_ExceptionHandler pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 = bit 0 of that sp. Context layout: +0 the interrupted cpsr, +4..+0x34 r0-r12, +0x38 sp, +0x3c lr, +0x40 pc, +0x64 the first of those four words, +0x6c r0 on entry, +0x70 the block address, +0x74 the cpsr now, +0x7c the interrupted mode's spsr.
+    .global OSi_SetExContext
+    .type OSi_SetExContext, @function
+OSi_SetExContext:
     // r1 = the context; +0x74 = the cpsr now, +0x6c = r0 (bit 0 of sp on entry to the handler)
     ldr r1, func_020662e8_context
     mrs r2, cpsr
@@ -57,12 +57,12 @@ func_020662e8:
 func_020662e8_context:
     // the exception context
     .word data_02094520
-    .size func_020662e8, . - func_020662e8
+    .size OSi_SetExContext, . - OSi_SetExContext
 
 // Calls the user exception callback (data_02094514) with the context data_02094520 and the argument data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the call; returns at once when no callback is set.
-    .global func_02066378
-    .type func_02066378, @function
-func_02066378:
+    .global OSi_DisplayExContext
+    .type OSi_DisplayExContext, @function
+OSi_DisplayExContext:
     stmfd sp!, {lr}
     sub sp, sp, #4
     // no callback (0): return
@@ -78,7 +78,7 @@ func_02066378:
     msr cpsr_fsxc, r1
     mov sp, r0
     // protection unit on
-    bl func_02066230
+    bl OS_EnableProtectionUnit
     // callback(context, argument)
     ldr r1, func_02066378_argument
     ldr r0, func_02066378_callback
@@ -87,7 +87,7 @@ func_02066378:
     ldr r0, func_02066378_context
     blx r2
     // protection unit off
-    bl func_02066240
+    bl OS_DisableProtectionUnit
     add sp, sp, #4
     ldmfd sp!, {lr}
     bx lr
@@ -103,4 +103,4 @@ func_02066378_argument:
 func_02066378_context:
     // the exception context, the callback's first argument
     .word data_02094520
-    .size func_02066378, . - func_02066378
+    .size OSi_DisplayExContext, . - OSi_DisplayExContext

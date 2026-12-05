@@ -18,8 +18,8 @@ typedef struct Unk01ffb74c {
     s32 mUnk_20;
 } Unk01ffb74c;
 
-void func_01ffb74c(Unk01ffb74c *a, s32 b, s32 c);
-void func_01ffb768(Unk01ffb74c *a, s32 b, s32 c);
+void MTX_RotX33_(Unk01ffb74c *a, s32 b, s32 c);
+void MTX_RotY33_(Unk01ffb74c *a, s32 b, s32 c);
 void MTX_RotZ33_(struct MtxFx33 *dst, s32 sinVal, s32 cosVal);
 
 #ifdef __cplusplus

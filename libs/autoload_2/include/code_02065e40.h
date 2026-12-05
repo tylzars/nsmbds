@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void *func_02065e40(u32 a);
+void *OS_GetInitArenaLo(u32 a);
 
 #ifdef __cplusplus
 }

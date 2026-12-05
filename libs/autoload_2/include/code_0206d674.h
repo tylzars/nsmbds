@@ -19,9 +19,9 @@ typedef struct Unk0206d6dc {
 } Unk0206d6dc;
 
 void PMi_WaitBusy(void);
-s32 func_0206d68c(void);
+s32 PMi_Lock(void);
 void func_0206d6dc(void);
-void func_0206d6f4(s32 a);
+void RtcGetResultCallback(s32 a);
 
 #ifdef __cplusplus
 }

@@ -189,9 +189,9 @@ _s32_div_f_apply_signs:
     .size _s32_div_f, . - _s32_div_f
 
 // Unsigned 32-bit divide r0 / r1: quotient in r0, remainder in r1. A zero divisor returns at once (r0 unchanged, r1 = 0). _ll_udiv calls func_0207e344_divisor_nonzero, past the zero test.
-    .global func_0207e344
-    .type func_0207e344, @function
-func_0207e344:
+    .global _u32_div_f
+    .type _u32_div_f, @function
+_u32_div_f:
     // divisor 0: return
     cmp r1, #0
     bxeq lr
@@ -359,4 +359,4 @@ func_0207e344_divisor_nonzero:
     // r1 = the remainder
     mov r1, r3
     bx lr
-    .size func_0207e344, . - func_0207e344
+    .size _u32_div_f, . - _u32_div_f

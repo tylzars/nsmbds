@@ -13,7 +13,7 @@ void func_0206314c(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    func_020612c0(data_02094264);
+    GX_SetBankForSubBGExtPltt(data_02094264);
     data_02094264 = 0;
 }
 

@@ -39,12 +39,12 @@ UnkStruct_02138904 *func_ov130_02127e54(void) {
 
 s32 UnkStruct_02138904::func_v0() {
     func_020246f4();
-    func_02061ac4(1);
-    func_02061958(2);
-    func_020613c8(4);
-    func_0206134c(8);
-    func_02061844(0x40);
-    func_02060d78(1, 0, 0);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x200010;
@@ -55,9 +55,9 @@ s32 UnkStruct_02138904::func_v0() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x88;
     func_02008784(0xd501, G2_GetBG3CharPtr());
     void *v1 = func_020087f0(0xd502);
-    func_02063450();
-    func_020633d0(v1, 0x6000, 0x200);
-    func_0206336c();
+    GX_BeginLoadBGExtPltt();
+    GX_LoadBGExtPltt(v1, 0x6000, 0x200);
+    GX_EndLoadBGExtPltt();
     func_020087c0(v1);
     MIi_CpuClear16(0, (void *) 0x05000000, 2);
     MIi_CpuClear16(0, (void *) 0x05000400, 2);

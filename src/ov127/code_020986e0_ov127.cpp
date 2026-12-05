@@ -25,7 +25,7 @@ UnkStruct_02099640 data_ov127_020b6f58;
 void func_ov127_020986e0(void) {}
 
 void func_ov127_020986e4(void) {
-    u32 a = func_02060f24();
+    u32 a = GX_GetBankForTex();
     s32 b;
     data_ov127_020b6f20 = 0;
     data_ov127_020b6f44 = func_02060e98();

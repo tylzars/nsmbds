@@ -31,8 +31,8 @@ typedef union Unk0206c200 {
     };
 } Unk0206c200;
 
-void func_0206c170(void);
-void func_0206c200(u32 a, u32 b, u32 c);
+void TP_Init(void);
+void TPi_TpCallback(u32 a, u32 b, u32 c);
 void func_0206c4c0(void);
 void func_0206c4d8(u32 a, u32 b);
 

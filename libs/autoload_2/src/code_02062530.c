@@ -9,8 +9,8 @@ void func_02062530(void) {
     s32 i;
     u16 a;
     if (data_02085714 != -1) {
-        func_02066b08(data_02085714, (void *) 0x04000330, 0, 16, 0, 0);
-        func_02066cd4(data_02085714, (void *) 0x04000360, 0, 96);
+        MI_DmaFill32Async(data_02085714, (void *) 0x04000330, 0, 16, 0, 0);
+        MI_DmaFill32(data_02085714, (void *) 0x04000360, 0, 96);
     } else {
         MIi_CpuClear32(0, (void *) 0x04000330, 16);
         MIi_CpuClear32(0, (void *) 0x04000360, 96);

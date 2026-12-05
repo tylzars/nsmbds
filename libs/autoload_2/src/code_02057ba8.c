@@ -20,7 +20,7 @@ u32 data_020853e0 = (u32) func_0205be40;
 Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) func_0205b4ac},
                                   {0x4d, 0x5450, (Unk02057e20Fn) func_0205bd90},
                                   {0x4d, 0x5441, (Unk02057e20Fn) func_0205b824},
-                                  {0x56, 0x5641, (Unk02057e20Fn) func_0205be80},
+                                  {0x56, 0x5641, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBva},
                                   {0x4a, 0x4341, (Unk02057e20Fn) func_0205b34c}};
 u32 data_020853dc = 5;
 
@@ -49,7 +49,7 @@ void func_02057dc4(NNSG3dRenderObj *a, NNSG3dResMdl *b) {
     a->mResMdl = b;
 }
 
-void func_02057d08(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
+void addLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
     NNSG3dAnmObj *c;
     NNSG3dAnmObj *d;
     NNSG3dAnmObj *e;
@@ -96,20 +96,20 @@ void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
     switch (*(u8 *) c) {
     case 'M':
         func_01ff8be0(a->mHintMatAnmExist, (Unk01ff8be0 *) b);
-        func_02057d08(&a->mAnmMat, b);
+        addLink_(&a->mAnmMat, b);
         break;
     case 'J':
         func_01ff8be0(a->mHintJntAnmExist, (Unk01ff8be0 *) b);
-        func_02057d08(&a->mAnmJnt, b);
+        addLink_(&a->mAnmJnt, b);
         break;
     case 'V':
         func_01ff8be0(a->mHintVisAnmExist, (Unk01ff8be0 *) b);
-        func_02057d08(&a->mAnmVis, b);
+        addLink_(&a->mAnmVis, b);
         break;
     }
 }
 
-BOOL func_02057c08(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
+BOOL removeLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
     NNSG3dAnmObj *d;
     NNSG3dAnmObj *c;
 
@@ -136,7 +136,7 @@ BOOL func_02057c08(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
 }
 
 void func_02057ba8(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
-    if (func_02057c08(&a->mAnmMat, b) || func_02057c08(&a->mAnmJnt, b) || func_02057c08(&a->mAnmVis, b)) {
+    if (removeLink_(&a->mAnmMat, b) || removeLink_(&a->mAnmJnt, b) || removeLink_(&a->mAnmVis, b)) {
         a->mFlag |= 0x10;
     }
 }

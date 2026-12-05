@@ -29,7 +29,7 @@ void func_020045f8(void *a) {
     }
     while (data_020858a0 != 0) {
         OS_DisableInterrupts();
-        func_01ffa6ac();
+        OS_Halt();
     }
 }
 

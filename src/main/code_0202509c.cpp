@@ -38,11 +38,11 @@ s32 UnkStruct_0203d330::func_v0() {
     u32 *q;
 
     ((void (*)(void *)) func_02024ee0)(this);
-    func_02061ac4(1);
-    func_02061958(2);
-    func_020613c8(4);
-    func_0206134c(8);
-    func_02060d78(1, 0, 0);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT &= 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x200010;
@@ -90,7 +90,7 @@ s32 UnkStruct_0203d330::func_v0() {
     func_02023b30(0, 0);
     data_0208b590 = 24;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
-    func_02060dec();
+    GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
     func_020246f4();
     func_020246d0();

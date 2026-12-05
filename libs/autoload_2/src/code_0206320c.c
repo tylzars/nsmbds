@@ -105,7 +105,7 @@ void func_02063554(const void *a, u32 b, u32 c) {
     }
 }
 
-void func_02063450(void) {
+void GX_BeginLoadBGExtPltt(void) {
     s32 r = func_0206123c();
 
     data_02094278 = r;
@@ -128,7 +128,7 @@ void func_02063450(void) {
     }
 }
 
-void func_020633d0(const void *a, u32 b, u32 c) {
+void GX_LoadBGExtPltt(const void *a, u32 b, u32 c) {
     u32 d = data_02094274 + b - data_02094270;
 
     if (data_02085714 != -1) {
@@ -138,17 +138,17 @@ void func_020633d0(const void *a, u32 b, u32 c) {
     }
 }
 
-void func_0206336c(void) {
+void GX_EndLoadBGExtPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    func_02061844(data_02094278);
+    GX_SetBankForBGExtPltt(data_02094278);
     data_02094278 = 0;
     data_02094274 = 0;
     data_02094270 = 0;
 }
 
-void func_020632fc(void) {
+void GX_BeginLoadOBJExtPltt(void) {
     s32 r = func_02061218();
 
     data_0209426c = r;
@@ -179,7 +179,7 @@ void func_02063230(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    func_0206178c(data_0209426c);
+    GX_SetBankForOBJExtPltt(data_0209426c);
     data_0209426c = 0;
     data_02094268 = 0;
 }

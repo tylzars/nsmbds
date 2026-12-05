@@ -12,9 +12,9 @@ func_02065c44:
     .size func_02065c44, . - func_02065c44
 
 // Writes back (cleans) the whole data cache line by line, by set and way (CP15 c7, c10, 2).
-    .global func_02065c50
-    .type func_02065c50, @function
-func_02065c50:
+    .global DC_StoreAll
+    .type DC_StoreAll, @function
+DC_StoreAll:
     // r1 = the way in bits 30..31, from way 0
     mov r1, #0
 func_02065c50_each_way:
@@ -33,12 +33,12 @@ func_02065c50_each_set:
     cmp r1, #0
     bne func_02065c50_each_way
     bx lr
-    .size func_02065c50, . - func_02065c50
+    .size DC_StoreAll, . - DC_StoreAll
 
 // Writes back and invalidates the whole data cache line by line, by set and way (CP15 c7, c14, 2), draining the write buffer before each line.
-    .global func_02065c7c
-    .type func_02065c7c, @function
-func_02065c7c:
+    .global DC_FlushAll
+    .type DC_FlushAll, @function
+DC_FlushAll:
     // ip = 0: the value for the drain write buffer operation
     mov ip, #0
     // r1 = the way in bits 30..31, from way 0
@@ -60,7 +60,7 @@ func_02065c7c_each_set:
     cmp r1, #0
     bne func_02065c7c_each_way
     bx lr
-    .size func_02065c7c, . - func_02065c7c
+    .size DC_FlushAll, . - DC_FlushAll
 
 // Invalidates the data cache lines covering r1 bytes from address r0 (CP15 c7, c6, 1), without writing them back.
     .global DC_InvalidateRange
@@ -117,14 +117,14 @@ DC_FlushRange_each_line:
     .size DC_FlushRange, . - DC_FlushRange
 
 // Drains the write buffer (CP15 c7, c10, 4): waits until every buffered write has reached memory.
-    .global func_02065d0c
-    .type func_02065d0c, @function
-func_02065d0c:
+    .global DC_WaitWriteBufferEmpty
+    .type DC_WaitWriteBufferEmpty, @function
+DC_WaitWriteBufferEmpty:
     // CP15 c7, c10, 4: drain the write buffer (the value written is ignored)
     mov r0, #0
     mcr p15, 0, r0, c7, c10, 4
     bx lr
-    .size func_02065d0c, . - func_02065d0c
+    .size DC_WaitWriteBufferEmpty, . - DC_WaitWriteBufferEmpty
 
 // Invalidates the whole instruction cache (CP15 c7, c5, 0).
     .global func_02065d18

@@ -15,7 +15,7 @@
 typedef void (*SNDAlarmHandler)(void *);
 extern s16 data_02084478[];
 extern void SND_SetupAlarm(s32 a, u32 b, u32 c, SNDAlarmHandler d, void *e);
-extern s32 func_020684a8(s32 a, s32 b);
+extern s32 SND_GetPlayerLocalVariable(s32 a, s32 b);
 
 #include "autoload_3/data_02092be0.h"
 #include "autoload_3/data_02093044.h"
@@ -30,8 +30,8 @@ extern void SND_StopSeq(s32 a);
 extern void func_02067a54(u32 a, u32 b);
 extern void SND_PrepareSeq(s32 a, const void *b, u32 c, const void *d);
 extern void SND_SetTrackAllocatableChannel(s32 a, u32 b, u32 c);
-extern s32 func_02067db4(void);
-extern u32 func_020684fc(void);
+extern s32 SND_GetCurrentCommandTag(void);
+extern u32 SND_GetPlayerStatus(void);
 extern u32 SND_IsFinishedCommandTag(u32 a);
 extern void SND_StartPreparedSeq(s32 a);
 extern void func_020679ac(u32 a, u32 b);
@@ -46,17 +46,17 @@ struct Unk0205f15c;
 extern s32 func_0205f388(struct Unk0205f15c *a);
 extern void *func_0205f320(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
 extern struct Unk0205f15c *func_0205f45c(void *a, u32 b);
-extern void func_0205d2e4(s32 a);
+extern void NNS_SndFreeAlarm(s32 a);
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern void SND_StartTimer(u32 a, u32 b, u32 c, u32 d);
 extern u32 SND_FlushCommand(u32 a);
 extern void SND_WaitForCommandProc(u32 a);
-extern u16 func_02068534(s32 a);
+extern u16 SND_CalcChannelVolume(s32 a);
 extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 extern void SND_SetOutputSelector(s32 a, s32 b, s32 c, s32 d);
-extern s32 func_0205d304(void);
+extern s32 NNS_SndAllocAlarm(void);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern s32 func_0207e344(s32 a, s32 b);
+extern s32 _u32_div_f(s32 a, s32 b);
 extern void SND_SetupChannelPcm(s32 a, s32 b, const void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 
@@ -191,7 +191,7 @@ void func_0205d7c4(Unk0205d4b0 *a, const void *b, u32 c, const void *d) {
         SND_SetTrackAllocatableChannel(a->mUnk_3c, 65535, n);
     }
     func_0205d69c(a);
-    a->mUnk_30 = func_02067db4();
+    a->mUnk_30 = SND_GetCurrentCommandTag();
     a->mUnk_2f = 1;
     a->mUnk_2c = 1;
 }
@@ -205,7 +205,7 @@ Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c) {
     Unk0205d4b0 *p;
 
     if (a->mUnk_00 != 0) {
-        func_0205dd38(a);
+        NNS_SndHandleReleaseSeq(a);
     }
     if (g->mUnk_00.mCount >= g->mUnk_18) {
         p = NNS_FndGetNextListObject(&g->mUnk_00, 0);
@@ -231,7 +231,7 @@ static inline s32 func_0205d8d4_inline(s32 v) {
     return data_02084478[v];
 }
 void func_0205d8d4(void) {
-    u32 mask = func_020684fc();
+    u32 mask = SND_GetPlayerStatus();
     Unk0205d4b0 *p = NNS_FndGetNextListObject(&data_02092bf8, 0);
     Unk0205d4b0 *n;
     s32 v;
@@ -324,11 +324,11 @@ s32 func_0205db3c(Unk0205d4b0H *a, s32 b, s16 *c) {
         *c = -1;
         return 1;
     }
-    *c = func_020684a8(p->mUnk_3c, b);
+    *c = SND_GetPlayerLocalVariable(p->mUnk_3c, b);
     return 1;
 }
 
-void func_0205db80(Unk0205d4b0H *a, s32 b, s32 c) {
+void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *a, s32 b, s32 c) {
     if (a->mUnk_00 == 0) {
         return;
     }
@@ -337,7 +337,7 @@ void func_0205db80(Unk0205d4b0H *a, s32 b, s32 c) {
     a->mUnk_00->mUnk_3a = c;
 }
 
-void func_0205dba8(Unk0205d4b0H *a, s32 b) {
+void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *a, s32 b) {
     if (a->mUnk_00 != 0) {
         a->mUnk_00->mUnk_34 = 1;
         a->mUnk_00->mUnk_38 = b;
@@ -392,13 +392,13 @@ void func_0205dcc4(Unk0205d4b0H *a, s32 b, s32 c) {
     func_02060ce4(&p->mUnk_1c, b << 8, c);
 }
 
-void func_0205dd00(Unk0205d4b0H *a, s32 b) {
+void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *a, s32 b) {
     if (a->mUnk_00 != 0) {
         a->mUnk_00->mUnk_40 = b;
     }
 }
 
-void func_0205dd10(Unk0205d4b0H *a, s32 b) {
+void NNS_SndPlayerSetVolume(Unk0205d4b0H *a, s32 b) {
     if (a->mUnk_00 != 0) {
         a->mUnk_00->mUnk_41 = b;
     }
@@ -408,7 +408,7 @@ u16 func_0205dd20(s32 a) {
     return data_02093044[a].mUnk_00.mCount;
 }
 
-void func_0205dd38(Unk0205d4b0H *a) {
+void NNS_SndHandleReleaseSeq(Unk0205d4b0H *a) {
     Unk0205d4b0 *p = a->mUnk_00;
 
     if (p != 0) {
@@ -487,16 +487,16 @@ s32 func_0205dea8(s32 a, void *b, s32 c) {
     return 1;
 }
 
-void func_0205df3c(s32 a, s32 b) {
+void NNS_SndPlayerSetAllocatableChannel(s32 a, s32 b) {
     data_02093044[a].mUnk_1c = b;
 }
 
-void func_0205df54(s32 a, s32 b) {
+void NNS_SndPlayerSetPlayableSeqCount(s32 a, s32 b) {
     data_02093044[a].mUnk_18 = (u16) b;
 }
 
 void func_0205df74(NNSSndStrm *a) {
-    func_0205d2e4(a->mAlarmNo);
+    NNS_SndFreeAlarm(a->mAlarmNo);
     func_02055b08(&data_020934c4, a);
     a->mActiveFlag = 0;
 }
@@ -509,7 +509,7 @@ void func_0205dfa4(NNSSndStrm *a) {
         func_0206caa4(&a->mPreSleepInfo);
         func_0206ca8c(&a->mPostSleepInfo);
         a->mStartFlag = 0;
-        r = func_02067db4();
+        r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
     }
@@ -524,7 +524,7 @@ void func_0205e020(NNSSndStrm *a, s32 b) {
     a->mVolume = b;
     for (i = 0; i < a->mNumChannels; i++) {
         c = a->mChannelNo[i];
-        v = func_02068534(a->mVolume + data_020934d0[c].mUnk_04);
+        v = SND_CalcChannelVolume(a->mVolume + data_020934d0[c].mUnk_04);
         SND_SetChannelVolume(1 << c, v & 255, v >> 8);
     }
 }
@@ -624,7 +624,7 @@ void func_0205e318(void) {
         return;
     }
     SND_StopTimer(g->mUnk_24, g->mUnk_28, g->mUnk_2c >= 0 ? 1 << g->mUnk_2c : 0, 0);
-    r = func_02067db4();
+    r = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(r);
 }
@@ -640,20 +640,20 @@ void func_0205e370(void) {
     f = g->mUnk_2c >= 0;
     SND_StopTimer(g->mUnk_24, g->mUnk_28, f != 0 ? 1 << g->mUnk_2c : 0, 0);
     if (f != 0) {
-        r = func_02067db4();
+        r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
         while (OS_ReceiveMessage(&data_02093550, (OSMessage *) 0, 0) != 0) {
         }
     }
     if (g->mUnk_28 != 0) {
-        func_0205d348(g->mUnk_28);
+        NNS_SndUnlockCapture(g->mUnk_28);
     }
     if (g->mUnk_20 != 0) {
         func_0205d388(g->mUnk_20);
     }
     if (f != 0) {
-        func_0205d2e4(g->mUnk_2c);
+        NNS_SndFreeAlarm(g->mUnk_2c);
     }
     if (g->mUnk_04 == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);
@@ -686,7 +686,7 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
         }
         fp = (fp + 16) & ~31;
         s = fp >> 5;
-        l48 = s * func_0207e344(v, m);
+        l48 = s * _u32_div_f(v, m);
         r5 = 32;
         if (r7 == 0) {
             r5 >>= 1;
@@ -699,22 +699,22 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
         l44 = 10;
     }
     if (n != 0) {
-        r6 = func_0205d304();
+        r6 = NNS_SndAllocAlarm();
         if (r6 < 0) {
             return 0;
         }
     }
-    if (func_0205d364(3) == 0) {
+    if (NNS_SndLockCapture(3) == 0) {
         if (r6 >= 0) {
-            func_0205d2e4(r6);
+            NNS_SndFreeAlarm(r6);
         }
         return 0;
     }
     if (func_0205d3b8(10) == 0) {
         if (r6 >= 0) {
-            func_0205d2e4(r6);
+            NNS_SndFreeAlarm(r6);
         }
-        func_0205d348(3);
+        NNS_SndUnlockCapture(3);
         return 0;
     }
     SND_SetupChannelPcm(1, l40, b, h != 0 ? 1 : 2, 0, (u32) d >> 2, j, 0, fp, k);
@@ -738,7 +738,7 @@ s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s3
     t->mUnk_0c = b;
     t->mUnk_10 = c;
     t->mUnk_14 = d;
-    t->mUnk_18 = func_0207e344(d, m);
+    t->mUnk_18 = _u32_div_f(d, m);
     t->mUnk_1c = 0;
     t->mUnk_30 = m;
     t->mUnk_34 = n;
@@ -788,7 +788,7 @@ void func_0205e878(s32 a) {
     OS_InitMessageQueue(&data_02093550, data_02093570, 8);
     func_020651e4(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
     data_027e038c = 1;
-    func_02064fcc(&data_02093684);
+    OS_WakeupThreadDirect(&data_02093684);
 }
 
 void func_0205e90c(void) {

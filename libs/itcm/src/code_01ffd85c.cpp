@@ -1,7 +1,7 @@
 #include "code_01ffd798.h"
 #include "registers.h"
 
-void func_01ffdb44(u32 a, u32 b, u32 c, u32 d) {
+void StartDmaTransferAndChannel0Dummy(u32 a, u32 b, u32 c, u32 d) {
     u32 e;
     vu32 *f;
 
@@ -20,13 +20,13 @@ void func_01ffdb44(u32 a, u32 b, u32 c, u32 d) {
     OS_RestoreInterrupts(e);
 }
 
-void func_01ffdb0c(u32 a, u32 b, u32 c, u32 d) {
+void StartDmaTransferWithoutIrqDisable(u32 a, u32 b, u32 c, u32 d) {
     ((vu32 *) (0x040000b0 + a * 12))[0] = b;
     ((vu32 *) (0x040000b0 + a * 12))[1] = c;
     ((vu32 *) (0x040000b0 + a * 12))[2] = d;
 }
 
-void func_01ffdaac(u32 a, u32 b, u32 c, u32 d) {
+void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 a, u32 b, u32 c, u32 d) {
     vu32 *f;
 
     f = (vu32 *) (0x040000b0 + a * 12);
@@ -73,11 +73,11 @@ void func_01ffd98c(void) {
     f = *((u32 *) 0x027ffe38);
     g = *((u32 *) 0x027ffe3c);
     h = OS_DisableInterrupts();
-    func_02065c50();
+    DC_StoreAll();
     func_02065c44();
     OS_RestoreInterrupts(h);
     func_02065d18();
-    func_02065d0c();
+    DC_WaitWriteBufferEmpty();
     b += a;
     e += a;
     if (b < 0x8000) {

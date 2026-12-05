@@ -15,12 +15,12 @@ struct Unk02065a28 {
     /* 14 */ Unk02065a28 *mUnk_14;
 };
 
-void func_02065a28(Unk02064dd8 *a, Unk02065a28 *b);
-void func_02065a4c(Unk02064dd8 *a, Unk02065a28 *b);
-s32 func_02065a70(Unk02065a28 *a);
-void func_02065ae4(Unk02064dd8 *a);
-void func_02065b2c(Unk02065a28 *a);
-void func_02065b9c(Unk02065a28 *a);
+void OSi_DequeueItem(Unk02064dd8 *a, Unk02065a28 *b);
+void OSi_EnqueueTail(Unk02064dd8 *a, Unk02065a28 *b);
+s32 OS_TryLockMutex(Unk02065a28 *a);
+void OSi_UnlockAllMutex(Unk02064dd8 *a);
+void OS_UnlockMutex(Unk02065a28 *a);
+void OS_LockMutex(Unk02065a28 *a);
 
 #ifdef __cplusplus
 }

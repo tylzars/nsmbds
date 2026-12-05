@@ -53,13 +53,13 @@ u16 func_0206f480(void) {
     return b;
 }
 
-void func_0206f448(void) {
+void CARD_InitPulledOutCallback(void) {
     func_020689f0();
-    PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))func_0206f3dc);
+    PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))CARDi_PulledOutCallback);
     data_02096b44 = 0;
 }
 
-void func_0206f3dc(u32 a, u32 b, s32 c) {
+void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
     s32 d;
 
     if ((b & 0x3f) == 17) {

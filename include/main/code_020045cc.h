@@ -10,7 +10,7 @@ extern u8 data_02094384[];
 extern "C" {
 void WaitByLoop(s32 a);
 extern "C" OSIntrMode OS_DisableInterrupts(void);
-void func_01ffa6ac(void);
+void OS_Halt(void);
 }
 
 void func_02005b10(u32 a);

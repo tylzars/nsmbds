@@ -81,7 +81,7 @@ void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
 }
 
-void func_01ff88e0(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagTR_(Unk01ff8720 *a, Unk01ff8768 *b) {
     u32 c;
     a->mUnk_00 = b->mUnk_18;
     a->mUnk_14 = b->mUnk_1c;
@@ -130,7 +130,7 @@ void func_01ff8768(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_10 = 0;
 }
 
-void func_01ff8720(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagRS_(Unk01ff8720 *a, Unk01ff8768 *b) {
     a->mUnk_00 = 0x1000;
     a->mUnk_14 = 0x1000;
     a->mUnk_04 = 0;

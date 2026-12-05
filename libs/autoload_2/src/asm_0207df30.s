@@ -1,9 +1,9 @@
     .text
     .extern _s32_div_f
-    .extern func_0207e344
+    .extern _u32_div_f
     .arm
 
-// Unsigned 64-bit divide r1:r0 / r3:r2 (low word first), result in r1:r0. Three entry points: the first instruction gives the quotient, the second stmfd (r4 = 1) the unsigned remainder, the third stmfd (r4 = dividend high | 1) the signed remainder (sign of the dividend). A zero divisor returns the dividend. Both high words zero: a 32-bit divide by func_0207e344; otherwise the 64-bit loop of _ll_sdiv.
+// Unsigned 64-bit divide r1:r0 / r3:r2 (low word first), result in r1:r0. Three entry points: the first instruction gives the quotient, the second stmfd (r4 = 1) the unsigned remainder, the third stmfd (r4 = dividend high | 1) the signed remainder (sign of the dividend). A zero divisor returns the dividend. Both high words zero: a 32-bit divide by _u32_div_f; otherwise the 64-bit loop of _ll_sdiv.
     .global _ll_udiv
     .type _ll_udiv, @function
 _ll_udiv:
@@ -24,9 +24,9 @@ _ll_udiv_divisor_nonzero:
     // a high word set: the 64-bit loop of _ll_sdiv (both values taken as positive)
     orrs r5, r1, r3
     bne _ll_sdiv_unsigned_divide
-    // both fit in 32 bits: r0 / r2 by func_0207e344 (r0 quotient, r1 remainder), past its zero test
+    // both fit in 32 bits: r0 / r2 by _u32_div_f (r0 quotient, r1 remainder), past its zero test
     mov r1, r2
-    bl func_0207e344+0x8
+    bl _u32_div_f+0x8
     // remainder wanted: return r1
     cmp r4, #0
     movne r0, r1

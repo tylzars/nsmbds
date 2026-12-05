@@ -12,9 +12,7 @@ typedef struct Unk01ffa9a0 {
     /* 04 */ u64 mUnk_04;
 } Unk01ffa9a0;
 
-extern volatile u64 data_020945ac;
-
-u64 func_01ffa9a0(void);
+u64 OS_GetTick(void);
 
 #ifdef __cplusplus
 }

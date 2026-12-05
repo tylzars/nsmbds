@@ -27,12 +27,12 @@
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 s32 UnkStruct_02138d48::func_v0() {
-    func_02061ac4(1);
-    func_02061958(2);
-    func_020613c8(4);
-    func_0206134c(8);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_02060d78(1, 0, 0);
+    GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x200010;
     mUnk_1cd = func_ov130_02137480();

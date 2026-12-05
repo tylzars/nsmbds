@@ -35,7 +35,7 @@ static inline s32 func_01ffa7ec_inline2(u32 v) {
     OS_RestoreInterrupts(c);
     return 0;
 }
-void func_01ffa7ec(void) {
+void PXIi_HandlerRecvFifoNotEmpty(void) {
     PxiWord a;
     s32 b;
     u32 d;
@@ -64,13 +64,13 @@ void func_01ffa7ec(void) {
 }
 
 void func_01ffa7d8(void) {
-    func_01ffa5ec();
+    OS_EnableInterrupts();
     while (1) {
-        func_01ffa6ac();
+        OS_Halt();
     }
 }
 
-void func_01ffa78c(u32 a, void (*b)(u32), u32 c) {
+void OSi_EnterDmaCallback(u32 a, void (*b)(u32), u32 c) {
     u32 d;
     u32 e;
     s32 f;

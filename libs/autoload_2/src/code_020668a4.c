@@ -5,7 +5,7 @@ extern u32 data_020945dc;
 extern u16 data_020945e0[9];
 extern s32 func_0206689c(u32 a);
 
-void func_0206692c(void) {
+void OSi_InitVramExclusive(void) {
     s32 i;
 
     data_020945dc = 0;
@@ -18,7 +18,7 @@ static inline u32 func_020668a4_inline(void) {
     return OS_DisableInterrupts();
 }
 
-void func_020668a4(u16 a, u16 b) {
+void OSi_UnlockVram(u16 a, u16 b) {
     u32 s = func_020668a4_inline();
     u32 m = a & data_020945dc & 0x1ff;
     s32 i;

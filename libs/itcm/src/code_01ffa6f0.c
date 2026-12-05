@@ -5,7 +5,7 @@
 #include "code_020689fc.h"
 #include "registers.h"
 
-void func_01ffa6f0(u32 a, void (*b)(u32)) {
+void OS_SetIrqFunction(u32 a, void (*b)(u32)) {
     s32 i;
     Unk027e0058 *p;
 

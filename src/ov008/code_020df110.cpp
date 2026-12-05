@@ -1518,7 +1518,7 @@ void func_ov008_020dfe5c(s32 a, u8 *b, s32 c) {
                 data_ov008_020f0464[j][data_ov008_020ee8c4] = 0;
             }
             v3 = data_ov008_020ee8c4;
-            u16 v6 = func_01ffcedc(data_ov008_020ef464[v3] - 96, data_ov008_020ef264[v3] - 124);
+            u16 v6 = FX_Atan2Idx(data_ov008_020ef464[v3] - 96, data_ov008_020ef264[v3] - 124);
             data_ov008_020ee9a4[v3] = 7;
             data_ov008_020eeb64[v3] = v6;
             data_ov008_020ee8c4 = data_ov008_020ee8c4 + 1;

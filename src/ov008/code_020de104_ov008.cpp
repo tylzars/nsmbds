@@ -207,7 +207,7 @@ s32 UnkStruct_020eeaa4::func_ov008_020de938(s32 a, s32 b, s32 c, s32 d) {
     if (v5 == 0) {
         return 0;
     }
-    data_ov008_020f0064[d][c] = func_01ffcedc(v3, v4);
+    data_ov008_020f0064[d][c] = FX_Atan2Idx(v3, v4);
     return mUnk_08;
 }
 

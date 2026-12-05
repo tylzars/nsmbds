@@ -18,11 +18,11 @@ extern u32 func_0206e644(void);
 extern void func_0206df8c(u16 a);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
-extern s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
-extern void func_0206e920(void);
-extern s32 func_0206e4fc(s32 a);
-extern u64 func_01ffa9a0(void);
-extern void func_02066544(void);
+extern s32 CARDi_RequestStreamCommand(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
+extern void CARD_Init(void);
+extern s32 CARD_IdentifyBackup(s32 a);
+extern u64 OS_GetTick(void);
+extern void OS_InitTick(void);
 extern u64 _ll_udiv(u64 a, u64 b);
 
 extern u8 data_0208fae0[8];
@@ -379,11 +379,11 @@ UnkStruct_0201325c *func_0204c908(u16 a, u32 b, u32 c) {
 }
 
 void func_0204c8fc(void) {
-    func_02066544();
+    OS_InitTick();
 }
 
 u64 func_0204c8c0(void) {
-    return func_01ffa9a0() * 64000 / 0x82ea;
+    return OS_GetTick() * 64000 / 0x82ea;
 }
 
 s32 func_0204c7f4(void *a, u8 *b) {
@@ -395,13 +395,13 @@ s32 func_0204c7f4(void *a, u8 *b) {
     if (func_02046c88() != 0) {
         return 1;
     }
-    func_0206e920();
+    CARD_Init();
     r5 = OS_GetLockID();
     if (r5 == -3) {
         return 1;
     }
     func_0206df8c(r5);
-    if (func_0206e4fc((s32) (a)) == 0) {
+    if (CARD_IdentifyBackup((s32) (a)) == 0) {
         func_0206df7c(r5);
         OS_ReleaseLockID(r5);
         return 1;
@@ -467,16 +467,16 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     func_0206df8c(v2);
     r7 = r7 + r8;
     p = v1;
-    if (func_0206e658((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        func_0206e658((u32) a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
         OS_ReleaseLockID(v2);
         return 1;
     }
     func_0206df7c(v2);
     func_0206df8c(v2);
-    if (func_0206e658((u32) p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 ||
-        func_0206e658((u32) a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
+    if (CARDi_RequestStreamCommand((u32) p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
         OS_ReleaseLockID(v2);
         return 1;
@@ -495,7 +495,7 @@ extern s32 data_0208027c[];
 
 extern s32 func_0204e3f8(void);
 extern s32 func_0205f2d4(struct Unk0205f15c *a);
-extern void func_0205df54(s32 a, s32 b);
+extern void NNS_SndPlayerSetPlayableSeqCount(s32 a, s32 b);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
 UnkStruct_0201325c::~UnkStruct_0201325c() {
@@ -784,11 +784,11 @@ s32 func_0204da18(void) {
 void func_0204da6c(s32 a) {
     switch (a) {
     case 0:
-        data_0208fbb0 = func_0205ed68(&data_0208fc28);
+        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fc28);
         data_0208fba8 = 1;
         break;
     case 1:
-        data_0208fbb0 = func_0205ed68(&data_0208fcb8);
+        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
         break;
     }
 }
@@ -799,13 +799,13 @@ void func_0204dad8(s32 a) {
 
 void func_0204dae8(s32 a) {
     if (a == 2) {
-        func_0205df54(6, a);
-        func_0205df54(7, a);
-        func_0205df54(0x18, a);
+        NNS_SndPlayerSetPlayableSeqCount(6, a);
+        NNS_SndPlayerSetPlayableSeqCount(7, a);
+        NNS_SndPlayerSetPlayableSeqCount(0x18, a);
     } else {
-        func_0205df54(6, 1);
-        func_0205df54(7, 1);
-        func_0205df54(0x18, 1);
+        NNS_SndPlayerSetPlayableSeqCount(6, 1);
+        NNS_SndPlayerSetPlayableSeqCount(7, 1);
+        NNS_SndPlayerSetPlayableSeqCount(0x18, 1);
     }
 }
 

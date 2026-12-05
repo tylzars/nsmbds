@@ -40,14 +40,14 @@ void UnkStruct_020bbd50::func_v36() {
     data_0208b590 = 16;
     reg_GX_DISPCNT &= ~0x7000000;
     reg_GX_DISPCNT &= ~0x38000000;
-    func_02061ac4(2);
-    func_02061958(16);
-    func_02061588(1);
-    func_02061494(32);
-    func_02060d78(1, 0, 1);
+    GX_SetBankForBG(2);
+    GX_SetBankForOBJ(16);
+    GX_SetBankForTex(1);
+    GX_SetBankForTexPltt(32);
+    GX_SetGraphicsMode(1, 0, 1);
     reg_GX_DISPCNT &= 0xffcfffef;
-    func_020613c8(4);
-    func_0206134c(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
     void *v1 = func_020087f0(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
     u16 *b = (u16 *) HW_DB_OBJ_VRAM;
@@ -125,8 +125,8 @@ void UnkStruct_020bbd50::func_ov128_020bbdc0() {
 void func_ov128_020bbc90(void) {
     reg_GX_POWCNT |= 0x8000;
     func_020611b4();
-    func_020613c8(4);
-    func_02061474(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForLCDC(8);
     reg_GX_DISPCAPCNT = 0x80330010;
     data_0208b590 &= ~16;
     data_0208b590 |= 4;
@@ -139,8 +139,8 @@ void func_ov128_020bbc90(void) {
 void func_ov128_020bbc00(void) {
     reg_GX_POWCNT &= ~0x8000;
     func_020611c8();
-    func_0206134c(8);
-    func_02061474(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForLCDC(4);
     reg_GX_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(5);
     data_0208b590 |= 16;
@@ -186,15 +186,15 @@ void func_ov128_020bbb10(void) {
 void func_ov128_020bbacc(void) {
     func_020611c8();
     func_020611b4();
-    func_0206134c(8);
-    func_020613c8(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForSubBG(4);
     reg_GXS_DB_DISPCNT &= 0xffcfffef;
 }
 
 void UnkStruct_020bb4d0::func_v34() {
     mUnk_94 = func_02060f14();
-    func_020613c8(128);
-    func_020613c8(mUnk_94);
+    GX_SetBankForSubBG(128);
+    GX_SetBankForSubBG(mUnk_94);
 }
 
 void UnkStruct_020bb4d0::func_v36() {
@@ -205,13 +205,13 @@ void UnkStruct_020bb4d0::func_v36() {
     func_ov127_0209a3d8();
     data_0208b5f8 = 1;
     func_02024ee0();
-    func_02061588(1);
-    func_02061494(64);
+    GX_SetBankForTex(1);
+    GX_SetBankForTexPltt(64);
     reg_GX_DISPCNT &= ~0x7000000;
     reg_GX_DISPCNT &= ~0x38000000;
-    func_02061844(0);
-    func_02061958(16);
-    func_02061ac4(2);
+    GX_SetBankForBGExtPltt(0);
+    GX_SetBankForOBJ(16);
+    GX_SetBankForBG(2);
     data_ov128_02104398 = func_020087f0(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
     func_02067258((u8 *) data_ov128_02104398, a + 0x2000);
@@ -222,7 +222,7 @@ void UnkStruct_020bb4d0::func_v36() {
     func_ov127_020998f8();
     func_ov128_020bbb2c();
     func_02006674(1);
-    func_02060d78(1, 0, 1);
+    GX_SetGraphicsMode(1, 0, 1);
     GXS_SetGraphicsMode(5);
     reg_GX_DISPCNT &= 0xffcfffef;
     data_ov128_02104390 = mUnk_2524;
@@ -348,12 +348,12 @@ void UnkStruct_020bb4d0::func_v32() {
     func_ov128_020bbacc();
     data_0208b5f8 = 0;
     mUnk_94 = func_02060f14();
-    func_020613c8(128);
+    GX_SetBankForSubBG(128);
     UnkStruct_020bb3b4::func_v32();
 }
 
 void UnkStruct_020bb4d0::func_v33() {
-    func_020613c8(mUnk_94);
+    GX_SetBankForSubBG(mUnk_94);
     data_0208b5f8 = 1;
     UnkStruct_020bb3b4::func_v33();
     func_ov128_020bbb10();

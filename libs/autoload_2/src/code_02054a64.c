@@ -5,7 +5,7 @@ extern s32 data_0208fe88;
 extern const s16 data_02080304[];
 extern Vec3s16 data_02080294;
 
-void func_020556dc(Vec3s16 *a, void *b, Vec3 *c) {
+void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c) {
     c->x += a->x;
     c->y += a->y;
     c->z += a->z;
@@ -36,11 +36,11 @@ void func_020554c8(Unk020554c8 *a, ParticleInstance *b) {
     switch (a->mUnk_02) {
     case 0:
         d = a->mUnk_00 >> 4;
-        func_01ffb74c((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotX33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     case 1:
         d = a->mUnk_00 >> 4;
-        func_01ffb768((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotY33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
         break;
     case 2:
         d = a->mUnk_00 >> 4;

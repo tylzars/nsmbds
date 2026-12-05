@@ -1,7 +1,7 @@
 #include "code_01ffa9a0.h"
 #include "code_01ffa438.h"
 
-u64 func_01ffa9a0(void) {
+u64 OS_GetTick(void) {
     volatile Unk01ffa9a0 a;
     u32 c;
 

@@ -8,7 +8,7 @@
 
 extern u16 data_020960e4;
 extern s32 (*data_0208484c[])(FSFile *a);
-extern void func_01ffa7ec(void);
+extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 static inline s32 FSi_TranslateCommand_inline(FSFile *a) {
     if (a->mStat & FILE_STAT_SYNC) {
@@ -68,7 +68,7 @@ s32 FSi_TranslateCommand(FSFile *a, u32 b) {
     return e;
 }
 
-void func_02068b44(void) {
+void PXI_InitFifo(void) {
     u32 s;
     s32 i;
     s32 n;
@@ -85,7 +85,7 @@ void func_02068b44(void) {
         }
         reg_PXI_SUBP_FIFO_CNT = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
-        func_01ffa6f0(0x40000, (void (*)(u32))func_01ffa7ec);
+        OS_SetIrqFunction(0x40000, (void (*)(u32))PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(0x40000);
         j = 0;
         for (;;) {

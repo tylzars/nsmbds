@@ -39,7 +39,7 @@
 #include "code_02063ff8.h"
 
 extern u32 OS_GetTickLo(void);
-extern u64 func_01ffa9a0(void);
+extern u64 OS_GetTick(void);
 
 extern s32 func_0207b570(void);
 extern void func_0207b6e4(struct Unk0207b6e4 *a, void *b);
@@ -72,7 +72,7 @@ u16 *data_02085208[6] = {&data_0208b838.mUnk_02, &data_0208b838.mUnk_04, &data_0
                          &data_0208b838.mUnk_08, &data_0208b838.mUnk_0a, &data_0208b838.mUnk_0c};
 
 static inline u32 func_02046644_inline(u64 t) {
-    if (func_01ffa9a0() - t > data_0208b830) {
+    if (OS_GetTick() - t > data_0208b830) {
         return 1;
     }
     return 0;
@@ -111,7 +111,7 @@ u32 func_02046644(u32 a) {
     func_0207b6e4((Unk0207b6e4 *) data_0208b7d8, &b);
     func_0207b548((void (*)(u32)) func_020467f8);
     func_0207b474((void (*)(u16)) func_02046818, data_0208b7d4);
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_02046808() != 2) {
         if (func_02046644_inline(t)) {
             return 0;
@@ -302,14 +302,14 @@ u32 func_02046ca4(void) {
     if (data_0208b7dc != 0) {
         func_0204a7bc();
         n = 1;
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         if (func_0204afcc() != 1) {
             do {
                 if (func_02046644_inline(t)) {
                     if (n != 0) {
                         func_0204a8b0();
                         n--;
-                        t = func_01ffa9a0();
+                        t = OS_GetTick();
                     } else {
                         return 0;
                     }
@@ -319,7 +319,7 @@ u32 func_02046ca4(void) {
         if (data_0208b800 != 0) {
             func_02047f30();
         }
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         if (func_0204a77c() == 0) {
             do {
                 if (func_02046644_inline(t)) {
@@ -327,7 +327,7 @@ u32 func_02046ca4(void) {
                 }
             } while (func_0204a77c() == 0);
         }
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         if (func_0204afcc() != 0) {
             do {
                 if (func_02046644_inline(t)) {
@@ -386,7 +386,7 @@ u32 func_02046fdc(u32 a) {
     u64 t;
     u32 r;
 
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     if (func_0204b710() == 0) {
         do {
             if (func_02046644_inline(t)) {
@@ -407,7 +407,7 @@ u32 func_02046fdc(u32 a) {
     }
     if (a < data_0208b798) {
         if (func_0204a970(5, &data_0208c0c0[a]) != 0) {
-            t = func_01ffa9a0();
+            t = OS_GetTick();
             if (func_0204afcc() != 5) {
                 do {
                     if (func_02046644_inline(t) || func_0204afcc() == 8) {
@@ -447,7 +447,7 @@ u32 func_020471a0(u32 a, u8 *b) {
         return 0;
     }
     func_0204b9fc();
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     if (func_0204afcc() != 1) {
         do {
             if (func_02046644_inline(t)) {
@@ -466,15 +466,15 @@ u32 func_020471a0(u32 a, u8 *b) {
 typedef struct Unk02065528 Unk02065528;
 extern void OS_SleepThread(Unk02065528 *a);
 extern s32 func_0207ce20(struct Unk0207ce20 *a);
-extern u64 func_01ffa9a0(void);
+extern u64 OS_GetTick(void);
 extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern s32 func_02070504(s32 a);
-extern s32 func_02065054(struct Unk02064dd8 *a);
-extern void func_02064fcc(struct Unk02064dd8 *a);
-extern void func_02065068(struct Unk02064dd8 *a);
+extern s32 OS_IsThreadTerminated(struct Unk02064dd8 *a);
+extern void OS_WakeupThreadDirect(struct Unk02064dd8 *a);
+extern void OS_JoinThread(struct Unk02064dd8 *a);
 extern void func_020651e4(struct Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
@@ -489,7 +489,7 @@ extern void func_02048f3c(Unk02048890 *a, Unk02048890N *b);
 static inline BOOL func_020473bc_inline(u64 t) {
     BOOL r;
 
-    if (func_01ffa9a0() - t > data_0208b830) {
+    if (OS_GetTick() - t > data_0208b830) {
         r = 1;
     } else {
         r = 0;
@@ -500,7 +500,7 @@ static inline BOOL func_020473bc_inline(u64 t) {
 static inline BOOL func_0204785c_inline(u64 t) {
     BOOL r;
 
-    if (func_01ffa9a0() - t > 0x4fe752) {
+    if (OS_GetTick() - t > 0x4fe752) {
         r = 1;
     } else {
         r = 0;
@@ -568,7 +568,7 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
         return 0;
     }
     if (data_0208b800 != 0) {
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         while (func_02070e48((void (*)(void *))func_020476ec, 0) != 2) {
             if (func_020473bc_inline(t)) {
                 func_02046ca4();
@@ -577,7 +577,7 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
         }
         func_02048204(1, (void (*)(s32 a))func_02047c00, func_02047c0c, (void *)0, 0xfc, 0, 1);
         func_02047ea8(0);
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         while (func_02047694() == 0) {
             if (func_020473bc_inline(t)) {
                 func_02046ca4();
@@ -585,7 +585,7 @@ u32 func_020473bc(u32 a, u8 b, u32 c, u16 d) {
             }
         }
         func_020480a4();
-        t = func_01ffa9a0();
+        t = OS_GetTick();
         while (func_02047f14() != 2) {
             if (func_020473bc_inline(t)) {
                 func_02046ca4();
@@ -665,13 +665,13 @@ u32 func_0204785c(void) {
     if (func_0204abc0() == 0) {
         return 0;
     }
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_0204aef8() == 0) {
         if (func_020473bc_inline(t)) {
             goto L_done;
         }
     }
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_0204afcc() != 7) {
         if (func_0204785c_inline(t)) {
             goto L_done;
@@ -682,25 +682,25 @@ u32 func_0204785c(void) {
 L_done:
     func_0204a7bc();
     n = 1;
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_0204afcc() != 1) {
         if (func_020473bc_inline(t)) {
             if (n != 0) {
                 func_0204a8b0();
                 n--;
-                t = func_01ffa9a0();
+                t = OS_GetTick();
             } else {
                 return 0;
             }
         }
     }
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_0204a77c() == 0) {
         if (func_020473bc_inline(t)) {
             return 0;
         }
     }
-    t = func_01ffa9a0();
+    t = OS_GetTick();
     while (func_0204afcc() != 0) {
         if (func_020473bc_inline(t)) {
             return 0;
@@ -734,7 +734,7 @@ u32 func_02047a94(s32 a)
     func_02046ca4();
     return 0;
   }
-  t = func_01ffa9a0();
+  t = OS_GetTick();
   while (func_0204afcc() != 1)
   {
     if (func_020473bc_inline(t))
@@ -779,12 +779,12 @@ void func_02047c90(u16 *a) {
 void func_02047cac(void) {
     u8 *p = (u8 *)&data_0208c3c0;
 
-    if (func_02065054((Unk02064dd8 *) (p + 0x400)) == 0) {
+    if (OS_IsThreadTerminated((Unk02064dd8 *) (p + 0x400)) == 0) {
         p += 0x400;
         do {
-            func_02064fcc((struct Unk02064dd8 *) p);
-            func_02065068((Unk02064dd8 *) p);
-        } while (func_02065054((Unk02064dd8 *) p) == 0);
+            OS_WakeupThreadDirect((struct Unk02064dd8 *) p);
+            OS_JoinThread((Unk02064dd8 *) p);
+        } while (OS_IsThreadTerminated((Unk02064dd8 *) p) == 0);
     }
 }
 
@@ -794,7 +794,7 @@ void func_02047cf0(void)
   p->mUnk_4c4 = 0;
   p->mUnk_4c0 = p->mUnk_4c4;
   func_020651e4(&p->mUnk_400, (void (*)(u32)) func_02047d48, (u32) p, p->mUnk_000 + 0x400, 0x400, 15);
-  func_02064fcc(&p->mUnk_400);
+  OS_WakeupThreadDirect(&p->mUnk_400);
 }
 
 void func_02047d48(void *a) {
@@ -837,7 +837,7 @@ void func_02047d48(void *a) {
 }
 
 void func_02047e94(void) {
-    func_02064fcc(&data_0208c3c0.mUnk_400);
+    OS_WakeupThreadDirect(&data_0208c3c0.mUnk_400);
 }
 
 void func_02047ea8(u32 a) {
@@ -861,12 +861,12 @@ u32 func_02047f14(void) {
     return 0;
 }
 
-extern s32 func_0207e344(s32 a, s32 b);
+extern s32 _u32_div_f(s32 a, s32 b);
 extern void func_020045ec(void);
 extern void func_02047cac(void);
 extern void func_02047cf0(void);
 extern void func_02048dfc(void);
-extern void func_02065d0c(void);
+extern void DC_WaitWriteBufferEmpty(void);
 extern void func_02073d18(void);
 extern void func_02073ddc(u32 a);
 extern void func_02073ea4(s32 a, s32 b, u32 c);
@@ -901,7 +901,7 @@ void func_020487c0(Unk02048120 *a, s32 b) {
     a->mUnk_b08 = b;
     func_02047f30_inline(a->mUnk_b00);
     d = data_0208b7c4->mUnk_28 - 14;
-    c = func_0207e344(a->mUnk_b08 + d - 1, d);
+    c = _u32_div_f(a->mUnk_b08 + d - 1, d);
     c = ((c + 31) >> 2) << 4;
     e = OS_DisableInterrupts();
     f = data_0208b7c4->mUnk_14(data_0208b7c4->mUnk_18, c, 0);
@@ -1007,7 +1007,7 @@ void func_02048404(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         func_020045ec();
     }
     data_0208b7c4 = e;
-    func_0206a7a8(-1);
+    FS_Init(-1);
     f = a;
     e->mUnk_30 = f;
     e->mUnk_04 = 0;
@@ -1044,7 +1044,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         i->mUnk_00 = 1;
         MI_CpuFill8(j, 0, 0x3570);
         DC_FlushRange(j, 0x3570);
-        func_02065d0c();
+        DC_WaitWriteBufferEmpty();
         l = j->mUnk_00c0;
         j->mUnk_3540 = l;
         for (;;) {
@@ -1073,7 +1073,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_3564 = 0;
         j->mUnk_356c = i->mUnk_28;
         DC_FlushRange(j, 0x3570);
-        func_02065d0c();
+        DC_WaitWriteBufferEmpty();
         func_02073ea4(i->mUnk_28, i->mUnk_2c, (u32) (func_02048890));
         func_020496c0(f, g);
         l = j->mUnk_3540;
@@ -1106,7 +1106,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         g = &f->mUnk_440_a;
         f->mUnk_00 = 0;
         DC_FlushRange(g, 0xb10);
-        func_02065d0c();
+        DC_WaitWriteBufferEmpty();
         j = g->mUnk_0c0;
         h = 0;
         do {
@@ -1120,7 +1120,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         g->mUnk_b08 = 0;
         g->mUnk_b0c = 0;
         DC_FlushRange(g, 0xb10);
-        func_02065d0c();
+        DC_WaitWriteBufferEmpty();
         func_02073ddc((u32) (func_020484b0));
         f->mUnk_0c = 1;
         return;
@@ -1694,7 +1694,7 @@ extern u8 data_02085220[];
 #include "autoload_3/data_0208b920.h"
 #include "autoload_3/data_0208b838.h"
 
-extern void func_02065d0c(void);
+extern void DC_WaitWriteBufferEmpty(void);
 extern void func_020045ec(void);
 extern void func_020492a0(void);
 extern s32 func_0207439c(u16 a, void *b, s32 c, u32 d);
@@ -1737,7 +1737,7 @@ u32 func_020495e0(u32 *a) {
     Unk020495e0 v[4];
     s32 i;
 
-    h = func_02069c50(data_02085220, 3);
+    h = FS_FindArchive(data_02085220, 3);
     FS_UnloadArchive(h);
     FS_SetArchiveProc(h, func_02049a74, -1);
     r = *a++;
@@ -1747,8 +1747,8 @@ u32 func_020495e0(u32 *a) {
         a = (u32 *)(v[i].mUnk_00 + ((v[i].mUnk_04 + 31) & ~31));
     }
     FS_LoadArchive(h, 0, v[0].mUnk_00, v[0].mUnk_04, v[1].mUnk_00, v[1].mUnk_04, func_02049b00, func_02049af8);
-    func_0206aac4(0, v[2].mUnk_00, v[2].mUnk_04);
-    func_0206aac4(1, v[3].mUnk_00, v[3].mUnk_04);
+    FS_AttachOverlayTable(0, v[2].mUnk_00, v[2].mUnk_04);
+    FS_AttachOverlayTable(1, v[3].mUnk_00, v[3].mUnk_04);
     return r;
 }
 
@@ -1864,7 +1864,7 @@ void func_020496c0(FSFile *a, s32 b) {
         *q[0] = l << 3;
     }
     DC_FlushRange(buf, total);
-    func_02065d0c();
+    DC_WaitWriteBufferEmpty();
     FS_CloseFile(&f);
     data_0208b7c4->mUnk_20 = buf;
     data_0208b7c4->mUnk_24 = total;
@@ -2167,7 +2167,7 @@ extern BOOL func_0204b5dc(void);
 extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
-extern void func_02065d0c(void);
+extern void DC_WaitWriteBufferEmpty(void);
 extern s32 func_02070504(s32 a);
 extern s32 func_02071880(WMDataSharingInfo *a, void *b, void *c);
 extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
@@ -2339,7 +2339,7 @@ BOOL func_0204a970(s32 a, void *b) {
     if (a == 1 || a == 3 || a == 5) {
         MI_CpuCopy8(b, data_0208b980, 0xc0);
         DC_FlushRange(data_0208b980, 0xc0);
-        func_02065d0c();
+        DC_WaitWriteBufferEmpty();
         if (data_0208b7f0 != 0) {
             return func_0204b5dc();
         }
@@ -3185,8 +3185,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
     h = 0;
     func_0206df8c(g);
-    if (func_0206e658((u32) (c), (u32) d, 10, h, (void*) (0), 0, 6, 1, 0) != 1 ||
-        func_0206e658((u32) (c + 10), (u32) a, b, h, (void*) (0), 0, 6, 1, 0) != 1) {
+    if (CARDi_RequestStreamCommand((u32) (c), (u32) d, 10, h, (void*) (0), 0, 6, 1, 0) != 1 ||
+        CARDi_RequestStreamCommand((u32) (c + 10), (u32) a, b, h, (void*) (0), 0, 6, 1, 0) != 1) {
         h = 1;
     }
     func_0206df7c(g);
@@ -3222,8 +3222,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
     func_0206df8c(g);
     h = e + c;
-    if (func_0206e658((u32) (h), (u32) d, 10, 0, (void*) (0), 0, 6, 1, 0) != 1 ||
-        func_0206e658((u32) (h + 10), (u32) a, b, 0, (void*) (0), 0, 6, 1, 0) != 1) {
+    if (CARDi_RequestStreamCommand((u32) (h), (u32) d, 10, 0, (void*) (0), 0, 6, 1, 0) != 1 ||
+        CARDi_RequestStreamCommand((u32) (h + 10), (u32) a, b, 0, (void*) (0), 0, 6, 1, 0) != 1) {
         func_0206df7c(g);
         OS_ReleaseLockID(g);
         return 1;
@@ -3250,8 +3250,8 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     }
     if (s == j) {
         func_0206df8c(g);
-        func_0206e658((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
-        func_0206e658((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
+        CARDi_RequestStreamCommand((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
+        CARDi_RequestStreamCommand((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
         func_0206df7c(g);
         OS_ReleaseLockID(g);
         return 0;

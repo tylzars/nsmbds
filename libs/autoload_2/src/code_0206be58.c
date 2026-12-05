@@ -5,7 +5,7 @@
 
 extern Unk02096178 data_02096178;
 
-void func_0206bf7c(Unk0206bf7c *a) {
+void TP_SetCalibrateParam(Unk0206bf7c *a) {
     OSIntrMode b;
     s32 c;
     s32 d;
@@ -49,7 +49,7 @@ void func_0206bf7c(Unk0206bf7c *a) {
     data_02096178.mUnk_30 = 1;
 }
 
-void func_0206be68(u32 a, u32 b, Unk0206bab8 *c, u32 d) {
+void TP_RequestAutoSamplingStartAsync(u32 a, u32 b, Unk0206bab8 *c, u32 d) {
     OSIntrMode e;
     u32 f;
     u32 g;
@@ -84,6 +84,6 @@ void func_0206be68(u32 a, u32 b, Unk0206bab8 *c, u32 d) {
     }
 }
 
-u32 func_0206be58(void) {
+u32 TP_GetLatestIndexInAuto(void) {
     return data_02096178.mUnk_0c;
 }

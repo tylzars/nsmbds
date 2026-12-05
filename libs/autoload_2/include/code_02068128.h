@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 SNDCommand *SND_RecvCommandReply(u32 a);
-void func_0206825c(void);
+void SND_CommandInit(void);
 
 #ifdef __cplusplus
 }

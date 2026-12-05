@@ -5,9 +5,9 @@
 extern Unk02094248 data_02094248;
 extern u16 data_02094240;
 
-extern void func_020668a4(u16 a, u16 b);
+extern void OSi_UnlockVram(u16 a, u16 b);
 
-void func_02061958(s32 a) {
+void GX_SetBankForOBJ(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_04);
     data_02094248.mUnk_04 = a;
     switch (a) {
@@ -44,7 +44,7 @@ void func_02061958(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_02061844(s32 a) {
+void GX_SetBankForBGExtPltt(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0e);
     data_02094248.mUnk_0e = a;
     switch (a) {
@@ -69,7 +69,7 @@ void func_02061844(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_0206178c(s32 a) {
+void GX_SetBankForOBJExtPltt(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_10);
     data_02094248.mUnk_10 = a;
     switch (a) {
@@ -88,7 +88,7 @@ void func_0206178c(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_02061588(s32 a) {
+void GX_SetBankForTex(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_08);
     data_02094248.mUnk_08 = a;
     if (a == 0) {
@@ -147,7 +147,7 @@ void func_02061588(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_02061494(s32 a) {
+void GX_SetBankForTexPltt(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0a);
     data_02094248.mUnk_0a = a;
     switch (a) {
@@ -172,12 +172,12 @@ void func_02061494(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_02061474(u32 a) {
+void GX_SetBankForLCDC(u32 a) {
     data_02094248.mUnk_00 |= a;
     GX_VRAMCNT_SetLCDC_(a);
 }
 
-void func_020613c8(s32 a) {
+void GX_SetBankForSubBG(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_12);
     data_02094248.mUnk_12 = a;
     switch (a) {
@@ -195,7 +195,7 @@ void func_020613c8(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_0206134c(s32 a) {
+void GX_SetBankForSubOBJ(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_14);
     data_02094248.mUnk_14 = a;
     switch (a) {
@@ -211,7 +211,7 @@ void func_0206134c(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void func_020612c0(s32 a) {
+void GX_SetBankForSubBGExtPltt(s32 a) {
     data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_16);
     data_02094248.mUnk_16 = a;
     switch (a) {
@@ -226,7 +226,7 @@ void func_020612c0(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-u32 func_02061288(u16 *a) {
+u32 resetBankForX_(u16 *a) {
     u16 r;
 
     r = *a;
@@ -236,54 +236,54 @@ u32 func_02061288(u16 *a) {
     return r;
 }
 u32 func_02061274(void) {
-    return func_02061288(&data_02094248.mUnk_02);
+    return resetBankForX_(&data_02094248.mUnk_02);
 }
 
 u32 func_02061260(void) {
-    return func_02061288(&data_02094248.mUnk_04);
+    return resetBankForX_(&data_02094248.mUnk_04);
 }
 
 u32 func_0206123c(void) {
     reg_GX_DISPCNT &= ~0x40000000;
-    return func_02061288(&data_02094248.mUnk_0e);
+    return resetBankForX_(&data_02094248.mUnk_0e);
 }
 
 u32 func_02061218(void) {
     reg_GX_DISPCNT &= ~0x80000000;
-    return func_02061288(&data_02094248.mUnk_10);
+    return resetBankForX_(&data_02094248.mUnk_10);
 }
 
 u32 func_02061204(void) {
-    return func_02061288(&data_02094248.mUnk_08);
+    return resetBankForX_(&data_02094248.mUnk_08);
 }
 
 u32 func_020611f0(void) {
-    return func_02061288(&data_02094248.mUnk_0a);
+    return resetBankForX_(&data_02094248.mUnk_0a);
 }
 
 u32 func_020611dc(void) {
-    return func_02061288(&data_02094248.mUnk_0c);
+    return resetBankForX_(&data_02094248.mUnk_0c);
 }
 
 u32 func_020611c8(void) {
-    return func_02061288(&data_02094248.mUnk_12);
+    return resetBankForX_(&data_02094248.mUnk_12);
 }
 
 u32 func_020611b4(void) {
-    return func_02061288(&data_02094248.mUnk_14);
+    return resetBankForX_(&data_02094248.mUnk_14);
 }
 
 u32 func_0206118c(void) {
     reg_GXS_DB_DISPCNT &= ~0x40000000;
-    return func_02061288(&data_02094248.mUnk_16);
+    return resetBankForX_(&data_02094248.mUnk_16);
 }
 
 u32 func_02061164(void) {
     reg_GXS_DB_DISPCNT &= ~0x80000000;
-    return func_02061288(&data_02094248.mUnk_18);
+    return resetBankForX_(&data_02094248.mUnk_18);
 }
 
-u32 func_02061080(u16 *a) {
+u32 disableBankForX_(u16 *a) {
     u32 r;
 
     r = *a;
@@ -315,67 +315,67 @@ u32 func_02061080(u16 *a) {
     if (r & 0x100) {
         reg_GX_VRAMCNT_I = 0;
     }
-    func_020668a4(r, data_02094240);
+    OSi_UnlockVram(r, data_02094240);
     return r;
 }
 
 u32 func_0206106c(void) {
-    return func_02061080(&data_02094248.mUnk_02);
+    return disableBankForX_(&data_02094248.mUnk_02);
 }
 
 u32 func_02061058(void) {
-    return func_02061080(&data_02094248.mUnk_04);
+    return disableBankForX_(&data_02094248.mUnk_04);
 }
 
 u32 func_02061034(void) {
     reg_GX_DISPCNT &= ~0x40000000;
-    return func_02061080(&data_02094248.mUnk_0e);
+    return disableBankForX_(&data_02094248.mUnk_0e);
 }
 
 u32 func_02061010(void) {
     reg_GX_DISPCNT &= ~0x80000000;
-    return func_02061080(&data_02094248.mUnk_10);
+    return disableBankForX_(&data_02094248.mUnk_10);
 }
 
 u32 func_02060ffc(void) {
-    return func_02061080(&data_02094248.mUnk_08);
+    return disableBankForX_(&data_02094248.mUnk_08);
 }
 
 u32 func_02060fe8(void) {
-    return func_02061080(&data_02094248.mUnk_0a);
+    return disableBankForX_(&data_02094248.mUnk_0a);
 }
 
 u32 func_02060fd4(void) {
-    return func_02061080(&data_02094248.mUnk_0c);
+    return disableBankForX_(&data_02094248.mUnk_0c);
 }
 
 u32 func_02060fc0(void) {
-    return func_02061080(&data_02094248.mUnk_06);
+    return disableBankForX_(&data_02094248.mUnk_06);
 }
 
 u32 func_02060fac(void) {
-    return func_02061080(&data_02094248.mUnk_00);
+    return disableBankForX_(&data_02094248.mUnk_00);
 }
 
 u32 func_02060f98(void) {
-    return func_02061080(&data_02094248.mUnk_12);
+    return disableBankForX_(&data_02094248.mUnk_12);
 }
 
 u32 func_02060f84(void) {
-    return func_02061080(&data_02094248.mUnk_14);
+    return disableBankForX_(&data_02094248.mUnk_14);
 }
 
 u32 func_02060f5c(void) {
     reg_GXS_DB_DISPCNT &= ~0x40000000;
-    return func_02061080(&data_02094248.mUnk_16);
+    return disableBankForX_(&data_02094248.mUnk_16);
 }
 
 u32 func_02060f34(void) {
     reg_GXS_DB_DISPCNT &= ~0x80000000;
-    return func_02061080(&data_02094248.mUnk_18);
+    return disableBankForX_(&data_02094248.mUnk_18);
 }
 
-u32 func_02060f24(void) {
+u32 GX_GetBankForTex(void) {
     return data_02094248.mUnk_08;
 }
 

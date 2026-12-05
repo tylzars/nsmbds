@@ -88,7 +88,7 @@ u32 func_02056d3c(u32 a, u32 b);
 void func_02056ec4(void);
 void func_02056f40(u32 a, u32 b);
 void func_02056fe0(u32 a, u32 b, u32 c, u32 d, u32 e);
-void func_02057030(void);
+void NNS_GfdResetFrmPlttVramState(void);
 void func_0205704c(u32 *a);
 void func_02057068(u32 *a);
 s32 func_02057084(void);

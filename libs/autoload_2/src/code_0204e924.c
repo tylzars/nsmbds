@@ -232,7 +232,7 @@ void func_0204ef5c(void) {
     func_0205f0c0(&data_0208fc28, data_02085304, data_0208fbb8, 1);
     func_02060290(data_0208fbb8);
     if (data_0208fba8 != 0) {
-        data_0208fbb0 = func_0205ed68(&data_0208fcb8);
+        data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
     }
     if (data_0208fbb8 != 0) {
         func_0205ffdc(4, data_0208fbb8);

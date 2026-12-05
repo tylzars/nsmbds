@@ -18,10 +18,10 @@ WaitByLoop kind:function(thumb,size=0x4) addr:0x02000738
 IntrWait kind:function(thumb,size=0x4) addr:0x020007a2
 Entry kind:function(arm,size=0x120) addr:0x02000800
 INITi_CpuClear32 kind:function(arm,size=0x14) addr:0x02000920
-func_02000934 kind:function(arm,size=0xac) addr:0x02000934
-func_020009e0 kind:function(arm,size=0x78) addr:0x020009e0
+MIi_UncompressBackward kind:function(arm,size=0xac) addr:0x02000934
+do_autoload kind:function(arm,size=0x78) addr:0x020009e0
 AutoloadCallback kind:function(arm,size=0x4) addr:0x02000a58
-func_02000a5c kind:function(arm,size=0xe8) addr:0x02000a5c
+init_cp15 kind:function(arm,size=0xe8) addr:0x02000a5c
 _Z13func_02000b44j kind:function(arm,size=0x4) addr:0x02000b44
 BuildInfo kind:data(any) addr:0x02000b48
 _Z13func_02001000v kind:function(arm,size=0x2c) addr:0x02001000

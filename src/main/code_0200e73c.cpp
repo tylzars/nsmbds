@@ -108,10 +108,10 @@ void func_0200f098(u32 a) {
     while (1) {
         if (!OS_ReceiveMessage(&data_020888b0, &m, 0)) {
             if (data_02088808 != 0) {
-                func_02065b9c((struct Unk02065a28 *) &data_02088898);
+                OS_LockMutex((struct Unk02065a28 *) &data_02088898);
                 data_02088808 = 0;
                 func_0200ed98();
-                func_02065b2c((struct Unk02065a28 *) &data_02088898);
+                OS_UnlockMutex((struct Unk02065a28 *) &data_02088898);
             }
             OS_ReceiveMessage(&data_020888b0, &m, 1);
         }
@@ -131,7 +131,7 @@ void func_0200efdc(void) {
     func_020651e4(&data_02088988, (void (*)(u32)) func_0200f098, 0, data_02088870 + 0x1000, 0x1000, 15);
     func_02064f50(&data_02088988, 1024);
     func_020456c0(&data_02088988, data_0208b72c);
-    func_02064fcc(&data_02088988);
+    OS_WakeupThreadDirect(&data_02088988);
     data_020887ec = 1;
 }
 
@@ -140,7 +140,7 @@ void func_0200ef4c(void) {
         return;
     }
     OS_JamMessage(&data_020888b0, (OSMessage) 2, 1);
-    while (func_02065054(&data_02088988) == 0) {
+    while (OS_IsThreadTerminated(&data_02088988) == 0) {
     }
     if (data_02088870 != NULL) {
         func_02044b20(data_0208886c, data_02088870);
@@ -215,11 +215,11 @@ void func_0200ed98(void) {
 }
 
 void func_0200ed58(void) {
-    func_02065b9c((struct Unk02065a28 *) &data_02088898);
+    OS_LockMutex((struct Unk02065a28 *) &data_02088898);
     if (data_020887f8 == 1) {
         func_0200ed1c(2);
     }
-    func_02065b2c((struct Unk02065a28 *) &data_02088898);
+    OS_UnlockMutex((struct Unk02065a28 *) &data_02088898);
 }
 
 void func_0200ed1c(u32 a) {

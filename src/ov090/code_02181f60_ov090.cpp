@@ -110,7 +110,7 @@ void UnkStruct_02185244::func_ov090_02182cac() {
         if (v5 > -0x1000 && v5 < 0x1000) {
             v1 = v6 << 20;
         } else {
-            v1 = func_01ffc984(v6, v5);
+            v1 = FX_InvFx64c(v6, v5);
         }
         for (v2 = mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
             if (func_ov090_0218306c(v2) != 0) {
@@ -150,7 +150,7 @@ void UnkStruct_02185244::func_ov090_02182cac() {
             }
         }
     } else {
-        v1 = func_01ffc984(mUnk_6f4 + 0x32a12, mUnk_6fc + 0x32a12);
+        v1 = FX_InvFx64c(mUnk_6f4 + 0x32a12, mUnk_6fc + 0x32a12);
         for (v2 = mUnk_3f4[2].mUnk_10; v2 != 0; v2 = v2->mUnk_0c) {
             if (func_ov090_0218306c(v2) != 0) {
                 v2->mUnk_32 = v2->mUnk_32 | 8;

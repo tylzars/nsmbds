@@ -105,7 +105,7 @@ void func_ov130_02123824(s32 a) {
     if (func_0205f034(&data_ov130_02139670, (char *) (a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat"),
                       data_ov130_02139650, 0) == 0) {
         if (func_02046c88() != 0) {
-            func_020651b8();
+            OS_ExitThread();
         }
     }
     func_02060290(data_ov130_02139650);
@@ -373,7 +373,7 @@ s32 func_ov130_02122f24(void *a, u32 b) {
 void func_ov130_02122ef4(void) {
     u32 v1;
     for (v1 = 0; v1 < 22; v1++) {
-        func_0205df54(data_ov130_021385b0[v1].mUnk_00, 0);
+        NNS_SndPlayerSetPlayableSeqCount(data_ov130_021385b0[v1].mUnk_00, 0);
     }
 }
 
@@ -383,7 +383,7 @@ void func_ov130_02122e94(void) {
         s32 v2 = data_ov130_021385b0[v1].mUnk_00;
         if (v2 != 13) {
             func_0205de34(v2, 0);
-            func_0205df54(v2, 0);
+            NNS_SndPlayerSetPlayableSeqCount(v2, 0);
         }
         SND_FlushCommand(1);
     }
@@ -392,7 +392,7 @@ void func_ov130_02122e94(void) {
 void func_ov130_02122e5c(void) {
     u32 v1;
     for (v1 = 0; v1 < 22; v1++) {
-        func_0205df54(data_ov130_021385b0[v1].mUnk_00, data_ov130_021385b0[v1].mUnk_04);
+        NNS_SndPlayerSetPlayableSeqCount(data_ov130_021385b0[v1].mUnk_00, data_ov130_021385b0[v1].mUnk_04);
     }
 }
 

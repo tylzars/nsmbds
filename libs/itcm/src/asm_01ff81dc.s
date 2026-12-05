@@ -2,10 +2,10 @@
     .extern CP_SaveContext
     .arm
 
-// Saves the current context into r0 and returns 0; when func_01ff8164 later loads it, execution comes back out of this function with r0 = 1. Layout: +0 cpsr, +4..+0x3c r0-r14 (r0 stored as 1), +0x40 the resume pc + 4, +0x44 the supervisor sp, +0x48 the divide/square-root unit state (CP_SaveContext).
-    .global func_01ff81dc
-    .type func_01ff81dc, @function
-func_01ff81dc:
+// Saves the current context into r0 and returns 0; when OS_LoadContext later loads it, execution comes back out of this function with r0 = 1. Layout: +0 cpsr, +4..+0x3c r0-r14 (r0 stored as 1), +0x40 the resume pc + 4, +0x44 the supervisor sp, +0x48 the divide/square-root unit state (CP_SaveContext).
+    .global OS_SaveContext
+    .type OS_SaveContext, @function
+OS_SaveContext:
     // save the divide/square-root unit state at context +0x48 (r0 kept)
     stmfd sp!, {r0, lr}
     add r0, r0, #72
@@ -33,4 +33,4 @@ func_01ff81dc:
 func_01ff81dc_save_cp_context:
     // saves the divide/square-root unit state
     .word CP_SaveContext
-    .size func_01ff81dc, . - func_01ff81dc
+    .size OS_SaveContext, . - OS_SaveContext

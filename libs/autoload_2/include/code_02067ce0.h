@@ -10,7 +10,7 @@ extern "C" {
 s32 func_02067ce0(void);
 s32 func_02067d20(void);
 u32 SND_IsFinishedCommandTag(u32 a);
-s32 func_02067db4(void);
+s32 SND_GetCurrentCommandTag(void);
 
 #ifdef __cplusplus
 }

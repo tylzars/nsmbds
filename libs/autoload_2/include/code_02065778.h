@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_02065778(void);
+u32 OS_GetConsoleType(void);
 
 #ifdef __cplusplus
 }

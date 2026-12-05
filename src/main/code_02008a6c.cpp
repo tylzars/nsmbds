@@ -160,7 +160,7 @@ void func_02009510(u32 p) {
     }
     t = SYSTEM_WORK->mWmBootBuf.mBootType == 2;
     if (t) {
-        func_020651b8();
+        OS_ExitThread();
     } else {
         func_020045ec();
     }
@@ -202,11 +202,11 @@ u32 func_02009478(u32 *a) {
 
 void func_02009424(void) {
     if (func_02046c88() != 0) {
-        func_0206a7a8(-1);
+        FS_Init(-1);
     } else {
-        func_0206a7a8(2);
+        FS_Init(2);
     }
-    data_02085d08 = func_02069c50((const u8 *) "rom", 3);
+    data_02085d08 = FS_FindArchive((const u8 *) "rom", 3);
     func_02009484();
     func_0200984c();
 }
@@ -300,7 +300,7 @@ BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c) {
             k = 16;
         }
         p->mUnk_04 = c;
-        func_0206a230((const u8 *) "/ARCHIVE");
+        FS_ChangeDir((const u8 *) "/ARCHIVE");
         p->mUnk_00 = func_020092b0(p->mUnk_0c, p->mUnk_10, p->mUnk_04, k);
     }
     return p->mUnk_00 != 0;
@@ -521,10 +521,10 @@ void *func_02008a6c(FSFile *a, s32 b) {
                 m = func_02044b3c(g, n - 4, -4);
                 if (m != 0) {
                     MI_CpuCopy8(&v1[1], m, 4);
-                    func_02065c50();
-                    func_02065c7c();
+                    DC_StoreAll();
+                    DC_FlushAll();
                     if (func_020085ac(a, (u8 *) m + 4, n - 8) != -1) {
-                        func_020671c4(m, r);
+                        MI_UncompressLZ8(m, r);
                     }
                 } else {
                     z = func_02044ea4(g, -4);
@@ -533,7 +533,7 @@ void *func_02008a6c(FSFile *a, s32 b) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) r, (MICompressionHeader *) &v1[1]);
                         c = &ctx;
                         s32 w;
-                        while ((w = func_020085ac(a, m, z)) != -1 && func_020673bc(c, m, w) != 0) {
+                        while ((w = func_020085ac(a, m, z)) != -1 && MI_ReadUncompLZ8(c, m, w) != 0) {
                         }
                     }
                 }

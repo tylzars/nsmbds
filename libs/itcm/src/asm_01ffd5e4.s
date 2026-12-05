@@ -6,10 +6,10 @@
     .extern data_020942b4
     .arm
 
-// IRQ dispatch: when IME (0x04000208) is on and IE & IF (0x04000210, 0x04000214) has a bit set, takes the lowest set bit, acknowledges it in IF, and jumps to its handler in the table at data_027e0000 (one word per bit) with lr = func_01ffd63c, which runs when the handler returns.
-    .global func_01ffd5e4
-    .type func_01ffd5e4, @function
-func_01ffd5e4:
+// IRQ dispatch: when IME (0x04000208) is on and IE & IF (0x04000210, 0x04000214) has a bit set, takes the lowest set bit, acknowledges it in IF, and jumps to its handler in the table at data_027e0000 (one word per bit) with lr = OS_IrqHandler_ThreadSwitch, which runs when the handler returns.
+    .global OS_IrqHandler
+    .type OS_IrqHandler, @function
+OS_IrqHandler:
     stmfd sp!, {lr}
     // ip = 0x04000210: IE
     mov ip, #67108864
@@ -37,7 +37,7 @@ func_01ffd5e4_find_lowest_bit:
     // r0 = the handler for that bit from the table
     ldr r1, func_01ffd5e4_handler_table
     ldr r0, [r1, r0, lsl #2]
-    // the handler returns into func_01ffd63c
+    // the handler returns into OS_IrqHandler_ThreadSwitch
     ldr lr, func_01ffd5e4_after_handler
     bx r0
 func_01ffd5e4_handler_table:
@@ -45,13 +45,13 @@ func_01ffd5e4_handler_table:
     .word data_027e0000
 func_01ffd5e4_after_handler:
     // runs when the handler returns
-    .word func_01ffd63c
-    .size func_01ffd5e4, . - func_01ffd5e4
+    .word OS_IrqHandler_ThreadSwitch
+    .size OS_IrqHandler, . - OS_IrqHandler
 
-// Runs when an IRQ handler returns: wakes the threads queued at data_027e0834; when the reschedule flag (the u16 at data_020942b4) is set, switches to the first ready thread (state 1) of the thread list if it is not the current one, saving the old thread's context and loading the new one's so the IRQ return resumes the new thread. Returns by popping func_01ffd5e4's saved lr.
-    .global func_01ffd63c
-    .type func_01ffd63c, @function
-func_01ffd63c:
+// Runs when an IRQ handler returns: wakes the threads queued at data_027e0834; when the reschedule flag (the u16 at data_020942b4) is set, switches to the first ready thread (state 1) of the thread list if it is not the current one, saving the old thread's context and loading the new one's so the IRQ return resumes the new thread. Returns by popping OS_IrqHandler's saved lr.
+    .global OS_IrqHandler_ThreadSwitch
+    .type OS_IrqHandler_ThreadSwitch, @function
+OS_IrqHandler_ThreadSwitch:
     // r2 = 1 (ready state), r3 = 0
     mov r2, #1
     mov r3, #0
@@ -79,7 +79,7 @@ func_01ffd63c_wake_thread:
     mov r1, #1
     strh r1, [ip]
 func_01ffd63c_check_reschedule:
-    // reschedule flag clear: return to the caller of func_01ffd5e4
+    // reschedule flag clear: return to the caller of OS_IrqHandler
     ldr ip, func_01ffd63c_thread_info
     ldrh r1, [ip]
     cmp r1, #0
@@ -104,7 +104,7 @@ func_01ffd63c_find_ready_thread:
     cmp r1, #0
     bne func_01ffd63c_found_ready_thread
 func_01ffd63c_no_switch:
-    // no switch: IRQ mode with IRQ off (0x92), return to the caller of func_01ffd5e4
+    // no switch: IRQ mode with IRQ off (0x92), return to the caller of OS_IrqHandler
     mov r3, #146
     msr cpsr_c, r3
     ldr pc, [sp], #4
@@ -134,7 +134,7 @@ func_01ffd63c_switch_thread:
     ldr r1, func_01ffd63c_save_cp_context
     blx r1
     ldmfd sp!, {r0, r1}
-    // +4, +8 = the interrupted r0, r1 from the IRQ stack (above func_01ffd5e4's saved lr)
+    // +4, +8 = the interrupted r0, r1 from the IRQ stack (above OS_IrqHandler's saved lr)
     ldmib sp!, {r2, r3}
     stmib r0!, {r2, r3}
     // r2, r3, r12 and the return address from the IRQ stack; +0xc..+0x3c = r2-r14 (sp, lr of the user/system bank)
@@ -166,7 +166,7 @@ func_01ffd63c_switch_thread:
     ldmib r1!, {r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, sl, fp, ip, sp, lr}^
     // no-op after the banked ldm
     mov r0, r0
-    // rewrite the IRQ stack frame with the new r0-r3, r12 and return address, then pop func_01ffd5e4's saved lr
+    // rewrite the IRQ stack frame with the new r0-r3, r12 and return address, then pop OS_IrqHandler's saved lr
     stmda sp!, {r0, r1, r2, r3, ip, lr}
     ldmfd sp!, {pc}
 func_01ffd63c_wait_queue:
@@ -181,4 +181,4 @@ func_01ffd63c_save_cp_context:
 func_01ffd63c_restore_cp_context:
     // restores the divide/square-root unit state
     .word CPi_RestoreContext
-    .size func_01ffd63c, . - func_01ffd63c
+    .size OS_IrqHandler_ThreadSwitch, . - OS_IrqHandler_ThreadSwitch

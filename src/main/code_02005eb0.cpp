@@ -301,7 +301,7 @@ BOOL func_02006300(u32 a, u32 b) {
     u32 e;
     u32 f;
     c = a + b;
-    d = func_0206621c();
+    d = OS_GetDTCMAddress();
     e = d + 0x4000;
     f = (data_02094510 != 0) ? ((s32) data_027e0000) : (0x023ff000);
     if (a >= 0x2000000 && c <= f || d <= a && c <= e) {
@@ -402,7 +402,7 @@ void func_02005eb0(void) {
         func_02006370(&a, b + 0x240, "%s:%u", data_020859f4, data_02085a00);
         func_020063ac(&a, b + 0x260, data_020859fc);
     }
-    g = func_01ffa6a0();
+    g = OS_GetProcMode();
     f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_04;
     func_02006370(&a, b + 0x40, "ID:%u mode:%02x", f->mUnk_6c, g);
     func_02006370(&a, b + 0x60, "S:%08x-%08x", f->mUnk_90, f->mUnk_94);

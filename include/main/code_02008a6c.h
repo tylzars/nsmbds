@@ -48,10 +48,10 @@ extern s32 data_02085a84;
 extern Unk02085d0c data_02085d0c[];
 
 extern "C" {
-void func_02065c50(void);
-void func_02065c7c(void);
-void func_020671c4(void *a, void *b);
-s32 func_020673bc(MIUncompContextLZ *a, void *b, u32 c);
+void DC_StoreAll(void);
+void DC_FlushAll(void);
+void MI_UncompressLZ8(void *a, void *b);
+s32 MI_ReadUncompLZ8(MIUncompContextLZ *a, void *b, u32 c);
 }
 
 void func_020045ec(void);

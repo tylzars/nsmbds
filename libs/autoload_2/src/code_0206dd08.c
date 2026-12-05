@@ -11,7 +11,7 @@ extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void func_0206d788(s32 a, u32 b, s32 c);
 
-void func_0206ddc8(void) {
+void RTC_Init(void) {
     s32 a;
     s32 b;
 
@@ -32,7 +32,7 @@ void func_0206ddc8(void) {
     PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b))func_0206d788);
 }
 
-s32 func_0206dd4c(void *a, void (*b)(s32 a), s32 c) {
+s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c) {
     u32 d = OS_DisableInterrupts();
 
     if (data_0209623c.mUnk_00 != 0) {
@@ -53,7 +53,7 @@ s32 func_0206dd4c(void *a, void (*b)(s32 a), s32 c) {
 }
 
 s32 func_0206dd08(void *a) {
-    s32 r = func_0206dd4c(a, func_0206d6f4, 0);
+    s32 r = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
 
     data_0209623c.mUnk_20 = r;
     if (r == 0) {

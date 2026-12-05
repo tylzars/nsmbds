@@ -32,11 +32,11 @@ UnkStruct_02138a58 *func_ov130_021287f8(void) {
 
 s32 UnkStruct_02138a58::func_v0() {
     func_02024ee0();
-    func_02061ac4(1);
-    func_02061958(2);
-    func_020613c8(4);
-    func_0206134c(8);
-    func_02060d78(1, 0, 0);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(2);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x200010;

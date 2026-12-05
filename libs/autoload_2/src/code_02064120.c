@@ -8,9 +8,9 @@ extern u32 data_02094298;
 extern void OSi_AllocateCartridgeBus(void);
 extern void OSi_FreeCartridgeBus(void);
 extern void WaitByLoop(s32 a);
-extern u32 func_01ffa5d8(void);
-extern u32 func_01ffa6d8(u32 a);
-extern s32 func_020671bc(u16 a, OSLockWord *b);
+extern u32 OS_DisableInterrupts_IrqAndFiq(void);
+extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
+extern s32 MI_SwapWord(u16 a, OSLockWord *b);
 
 void func_020642e4(void) {
     OSLockWord *p;
@@ -37,12 +37,12 @@ void func_020642e4(void) {
 }
 
 s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
-    s32 r = func_02064160(a, b, c, d);
+    s32 r = OSi_DoTryLockByWord(a, b, c, d);
 
     if (r > 0) {
         do {
             WaitByLoop(0x400);
-            r = func_02064160(a, b, c, d);
+            r = OSi_DoTryLockByWord(a, b, c, d);
         } while (r > 0);
     }
     return r;
@@ -52,14 +52,14 @@ s32 func_02064280(u16 a, OSLockWord *b, void (*c)(void)) {
     return func_02064290(a, b, c, 0);
 }
 
-s32 func_020641f0(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+s32 OSi_DoUnlockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     u32 e;
 
     if (a != b->mOwnerID) {
         return -2;
     }
     if (d != 0) {
-        e = func_01ffa5d8();
+        e = OS_DisableInterrupts_IrqAndFiq();
     } else {
         e = OS_DisableInterrupts();
     }
@@ -69,7 +69,7 @@ s32 func_020641f0(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     }
     b->mLockFlag = 0;
     if (d != 0) {
-        func_01ffa6d8(e);
+        OS_RestoreInterrupts_IrqAndFiq(e);
     } else {
         OS_RestoreInterrupts(e);
     }
@@ -77,19 +77,19 @@ s32 func_020641f0(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
 }
 
 s32 func_020641e0(u16 a, OSLockWord *b, void (*c)(void)) {
-    return func_020641f0(a, b, c, 0);
+    return OSi_DoUnlockByWord(a, b, c, 0);
 }
 
-s32 func_02064160(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+s32 OSi_DoTryLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     u32 e;
     s32 r;
 
     if (d != 0) {
-        e = func_01ffa5d8();
+        e = OS_DisableInterrupts_IrqAndFiq();
     } else {
         e = OS_DisableInterrupts();
     }
-    r = func_020671bc(a, b);
+    r = MI_SwapWord(a, b);
     if (r == 0) {
         if (c != 0) {
             c();
@@ -97,7 +97,7 @@ s32 func_02064160(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
         b->mOwnerID = a;
     }
     if (d != 0) {
-        func_01ffa6d8(e);
+        OS_RestoreInterrupts_IrqAndFiq(e);
     } else {
         OS_RestoreInterrupts(e);
     }
@@ -105,9 +105,9 @@ s32 func_02064160(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
 }
 
 s32 func_02064140(u16 a) {
-    return func_020641f0(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
+    return OSi_DoUnlockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
 }
 
 s32 func_02064120(u16 a) {
-    return func_02064160(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_AllocateCartridgeBus, 1);
+    return OSi_DoTryLockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_AllocateCartridgeBus, 1);
 }

@@ -4,9 +4,9 @@
 
 extern u16 data_02094248[2];
 
-void func_02061ac4(s32 a) {
-    u16 b = data_02094248[1];
-    u16 c = data_02094248[0];
+void GX_SetBankForBG(s32 a) {
+    u16 b = data_02094248.mUnk_02;
+    u16 c = data_02094248.mUnk_00;
 
     data_02094248[0] = ~a & (c | b);
     data_02094248[1] = a;

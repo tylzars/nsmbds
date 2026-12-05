@@ -14,9 +14,9 @@ extern PMSleepCallbackInfo *data_020961e4;
 
 extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);
-extern void func_01ffa6ac(void);
+extern void OS_Halt(void);
 extern u32 func_0206d05c(u32 a, u32 b);
-extern s32 func_0206d3b0(u32 a, u16 b);
+extern s32 PMi_SendSleepStart(u32 a, u16 b);
 
 static inline u32 func_0206ccf0_inline(void) {
     return SYSTEM_WORK->mVblankCount;
@@ -72,9 +72,9 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
     }
     g = (u16) (a | (top << 5) | (bottom << 6));
     b = b | c;
-    while (func_0206d3b0(g, b) != 0) {
+    while (PMi_SendSleepStart(g, b) != 0) {
     }
-    func_01ffa6ac();
+    OS_Halt();
     OS_SpinWait(0x332340);
     if (a & 8) {
         if (reg_OS_IF & 0x100000) {

@@ -1,8 +1,8 @@
 #include "main/code_02023f04.h"
 
 void func_02023f5c(void) {
-    u32 a = func_01ffa9a0() << 16;
-    a |= func_01ffa9a0();
+    u32 a = OS_GetTick() << 16;
+    a |= OS_GetTick();
     func_02044308(data_0208b5e8, a);
 }
 

@@ -28,7 +28,7 @@ void func_0206ca8c(PMSleepCallbackInfo *a) {
     PMi_DeleteList(&data_020961e4, a);
 }
 
-void func_0206ca00(void) {
+void MIC_Init(void) {
     if (data_020961b0 != 0) {
         return;
     }
@@ -39,10 +39,10 @@ void func_0206ca00(void) {
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
-    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))func_0206c648);
+    PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))MicCommonCallback);
 }
 
-u32 func_0206c890(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
+u32 MIC_StartAutoSamplingAsync(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
     OSIntrMode d;
     u32 e;
     u8 f;
@@ -101,10 +101,10 @@ u32 func_0206c890(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
     return 3;
 }
 
-u32 func_0206c84c(Unk0206c890 *a) {
+u32 MIC_StartAutoSampling(Unk0206c890 *a) {
     u32 b;
 
-    b = func_0206c890(a, func_0206c4d8, 0);
+    b = MIC_StartAutoSamplingAsync(a, func_0206c4d8, 0);
     data_020961b4.mUnk_0c = b;
     if (b == 0) {
         func_0206c4c0();
@@ -112,7 +112,7 @@ u32 func_0206c84c(Unk0206c890 *a) {
     return data_020961b4.mUnk_0c;
 }
 
-u32 func_0206c7dc(void (*a)(u32, u32), u32 b) {
+u32 MIC_StopAutoSamplingAsync(void (*a)(u32, u32), u32 b) {
     OSIntrMode c;
 
     c = OS_DisableInterrupts();
@@ -130,10 +130,10 @@ u32 func_0206c7dc(void (*a)(u32, u32), u32 b) {
     return 3;
 }
 
-u32 func_0206c798(void) {
+u32 MIC_StopAutoSampling(void) {
     u32 a;
 
-    a = func_0206c7dc(func_0206c4d8, 0);
+    a = MIC_StopAutoSamplingAsync(func_0206c4d8, 0);
     data_020961b4.mUnk_0c = a;
     if (a == 0) {
         func_0206c4c0();
@@ -145,7 +145,7 @@ u32 func_0206c788(void) {
     return ((OSSystemWork *) 0x027ffc00)->mMicLastAddress;
 }
 
-void func_0206c648(u32 a, u32 b, u32 c) {
+void MicCommonCallback(u32 a, u32 b, u32 c) {
     u32 e;
     u32 d;
     u32 g;

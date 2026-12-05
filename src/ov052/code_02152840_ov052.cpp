@@ -43,7 +43,7 @@ UnkStruct_0215b5d0::UnkStruct_0215b5d0() {}
 UnkStruct_0215b5d0::~UnkStruct_0215b5d0() {}
 
 s32 UnkStruct_0215b5d0::func_v0() {
-    func_02060d78(1, 5, 1);
+    GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a88 = 0x10;
@@ -57,7 +57,7 @@ s32 UnkStruct_0215b5d0::func_v0() {
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0xc00a078e, 0);
     func_02008784(0xc009078d, (void *) 0x6400000);
     func_02009a30(0xc015075e, 0, 1);
-    func_0206134c(0x100);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;

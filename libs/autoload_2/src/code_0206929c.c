@@ -6,7 +6,7 @@ extern s32 FSi_SeekDirDirect(FSFile *dir, u32 id);
 extern s32 FSi_StrNICmp(const u8 *str1, const u8 *str2, u32 len);
 extern void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len);
 
-s32 func_020694b8(FSFile *a) {
+s32 FSi_ReadDirCommand(FSFile *a) {
     struct FSDirEntry *e;
     FSiSyncReadParam p;
     u8 b;
@@ -49,7 +49,7 @@ static inline BOOL func_0206929c_inline(u32 c) {
     }
     return b;
 }
-s32 func_0206929c(FSFile *a) {
+s32 FSi_FindPathCommand(FSFile *a) {
     struct FSDirEntry e;
     const u8 *p;
     u32 d;

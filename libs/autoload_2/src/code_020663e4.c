@@ -1,17 +1,15 @@
 #include "code_020663e4.h"
 
-extern u32 data_02094514;
-extern u32 data_02094518;
-extern u32 data_0209451c;
-extern u16 data_020945a0;
-extern u32 func_02065778(void);
-extern void func_02066260(void);
+#include "autoload_3/data_0209450c.h"
+#include "autoload_3/data_020945a0.h"
+extern u32 OS_GetConsoleType(void);
+extern void OSi_ExceptionHandler(void);
 
-void func_02066490(u32 a) {
+void OSi_SetTimerReserved(u32 a) {
     data_020945a0 |= 1 << a;
 }
 
-void func_02066400(void) {
+void OS_InitException(void) {
     u32 v = *(u32 *) 0x027ffd9c;
     u8 *b = (u8 *) 0x027e3000;
 
@@ -20,9 +18,9 @@ void func_02066400(void) {
     } else {
         data_0209451c = 0;
     }
-    if (data_0209451c == 0 || (func_02065778() & 0x40000000) == 0) {
-        *(u32 *) 0x027ffd9c = (u32) func_02066260;
-        *(u32 *) (b + 0xfdc) = (u32) func_02066260;
+    if (data_0209451c == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
+        *(u32 *) 0x027ffd9c = (u32) OSi_ExceptionHandler;
+        *(u32 *) (b + 0xfdc) = (u32) OSi_ExceptionHandler;
     }
     data_02094514 = 0;
 }

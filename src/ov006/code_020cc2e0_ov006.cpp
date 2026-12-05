@@ -22,12 +22,12 @@ s32 UnkStruct_020cc300::func_v0() {
     func_020611b4();
     func_0206118c();
     func_02061164();
-    func_02061588(3);
-    func_02061494(0x10);
-    func_02061ac4(4);
-    func_02061958(0x60);
-    func_02061474(8);
-    func_02060d78(1, 0, 1);
+    GX_SetBankForTex(3);
+    GX_SetBankForTexPltt(0x10);
+    GX_SetBankForBG(4);
+    GX_SetBankForOBJ(0x60);
+    GX_SetBankForLCDC(8);
+    GX_SetGraphicsMode(1, 0, 1);
     data_02085a88 = 18;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;

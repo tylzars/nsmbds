@@ -1,7 +1,7 @@
 #include "code_01ffa438.h"
 #include "code_01ff825c.h"
 
-void (*func_01ffa614(u32 a))(u32) {
+void (*OS_GetIrqFunction(u32 a))(u32) {
     s32 i;
     u32 *p;
 

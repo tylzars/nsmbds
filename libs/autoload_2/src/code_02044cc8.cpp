@@ -304,15 +304,15 @@ void func_02045134(Unk02044cc8 *self) {
 }
 
 void func_0204519c(Unk02044cc8 *self) {
-    func_02065a70((Unk02065a28 *) &self->mUnk_18);
+    OS_TryLockMutex((Unk02065a28 *) &self->mUnk_18);
 }
 
 void func_020451ac(Unk02044cc8 *self) {
-    func_02065b2c((Unk02065a28 *) &self->mUnk_18);
+    OS_UnlockMutex((Unk02065a28 *) &self->mUnk_18);
 }
 
 void func_020451bc(Unk02044cc8 *self) {
-    func_02065b9c((Unk02065a28 *) &self->mUnk_18);
+    OS_LockMutex((Unk02065a28 *) &self->mUnk_18);
 }
 
 s32 func_020451cc(void) {
@@ -330,7 +330,7 @@ void func_020451dc(Unk02044cc8 *self) {
 }
 
 void func_020451f8(Unk02044cc8 *self) {
-    if (func_01ffa6a0() != 31 && !(self->mUnk_10 & 0x2000)) {
+    if (OS_GetProcMode() != 31 && !(self->mUnk_10 & 0x2000)) {
         func_020045ec();
     }
     self->func_v2();
@@ -530,7 +530,7 @@ void func_02045690(void) {
     u32 i;
 
     i = OS_DisableInterrupts();
-    data_0208b728 = (void (*)(void *, void *)) func_02064e60((void *) func_020456f8);
+    data_0208b728 = (void (*)(void *, void *)) OS_SetSwitchThreadCallback((void *) func_020456f8);
     OS_RestoreInterrupts(i);
 }
 

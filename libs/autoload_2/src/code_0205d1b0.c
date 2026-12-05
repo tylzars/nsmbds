@@ -25,7 +25,7 @@ extern void func_0205e318(void);
 extern void func_0205d8d4(void);
 extern void func_0205e7bc(void);
 extern void func_0206054c(void);
-extern void func_02067b34(void);
+extern void SND_Init(void);
 extern void func_0205e858(void);
 extern void func_0205da40(void);
 
@@ -80,7 +80,7 @@ void func_0205d388(u32 a) {
     data_02092be8 &= ~a;
 }
 
-BOOL func_0205d364(u32 a) {
+BOOL NNS_SndLockCapture(u32 a) {
     if (a & data_02092be0) {
         return FALSE;
     }
@@ -88,11 +88,11 @@ BOOL func_0205d364(u32 a) {
     return TRUE;
 }
 
-void func_0205d348(u32 a) {
+void NNS_SndUnlockCapture(u32 a) {
     data_02092be0 &= ~a;
 }
 
-s32 func_0205d304(void) {
+s32 NNS_SndAllocAlarm(void) {
     s32 i;
     u32 m;
 
@@ -107,7 +107,7 @@ s32 func_0205d304(void) {
     return -1;
 }
 
-void func_0205d2e4(s32 a) {
+void NNS_SndFreeAlarm(s32 a) {
     data_02092be4 &= ~(1 << a);
 }
 
@@ -122,7 +122,7 @@ void func_0205d218(void) {
         return;
     }
     data_02092bc4 = 1;
-    func_02067b34();
+    SND_Init();
     data_02092bc8.mCallback = func_0205d1b0;
     data_02092bc8.mArg = 0;
     data_02092bd4.mCallback = func_0205d1a4;
@@ -150,7 +150,7 @@ void func_0205d1b0(void *a) {
 
     func_0205e318();
     SND_StopTimer(0, 0, 0, 0);
-    t = func_02067db4();
+    t = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(t);
 }

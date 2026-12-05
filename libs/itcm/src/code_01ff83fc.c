@@ -11,7 +11,7 @@ void func_01ff8420(u32 a, const void *b, void *c, u32 d) {
         return;
     }
     MI_WaitDma(a);
-    func_01ffa4ac(a, (u8 *)b, (u32)c, 0x92600000 | (d >> 1));
+    StartDmaTransfer(a, (u8 *)b, (u32)c, 0x92600000 | (d >> 1));
 }
 
 u32 func_01ff83fc(u32 a) {

@@ -104,7 +104,7 @@ void func_02004f3c(void) {
     OS_EnableIrqMask(1);
     b = reg_OS_IME;
     reg_OS_IME = 1;
-    ((void (*)(u32)) func_01ffa5ec)(1);
+    ((void (*)(u32)) OS_EnableInterrupts)(1);
     GX_VBlankIntr(1);
     a = func_02046c88();
     func_01ffd0b0();
@@ -138,7 +138,7 @@ void func_02004f3c(void) {
     func_0202187c();
     func_020133a4();
     func_01ff9010();
-    func_02061588(3);
+    GX_SetBankForTex(3);
     reg_G3_LIGHT_VECTOR = 0x296a5800;
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_DIF_AMB = 0x7fff;
@@ -152,7 +152,7 @@ void func_02004f3c(void) {
 
 void func_02004ea8(void) {
     func_02005924();
-    func_02060dec();
+    GX_DispOn();
     while (1) {
         func_02005230();
         func_02021654();
@@ -176,8 +176,8 @@ void func_02004ea8(void) {
 }
 
 void func_02004e78(void) {
-    func_02066544();
-    func_020665e0();
+    OS_InitTick();
+    OS_InitAlarm();
     func_020652ec();
     func_020663e4((u32) func_020046c0, (u32) data_02094384);
 }
@@ -233,7 +233,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
     func_020651e4(&data_020858ac, (void (*)(u32)) a, (u32) b, (u8 *) d + f, f, c);
     func_02064f50(&data_020858ac, 0x400);
     func_020456c0(&data_020858ac, data_0208b72c);
-    func_02064fcc(&data_020858ac);
+    OS_WakeupThreadDirect(&data_020858ac);
     return 0;
 }
 
@@ -241,7 +241,7 @@ BOOL func_02004c30(void) {
     if (data_0208589c == 0) {
         return 1;
     }
-    if (func_02065054(&data_020858ac) == 0) {
+    if (OS_IsThreadTerminated(&data_020858ac) == 0) {
         return 0;
     }
     if (data_020858a8 != 0) {
@@ -285,7 +285,7 @@ void func_020046d8(void) {
     func_02004be0();
     func_02060e68(0);
     GX_VBlankIntr(1);
-    func_02060d78(1, 0, 0);
+    GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GX_DISPCNT &= ~0xe000;
     reg_GX_DISPCNT &= ~0x38000000;

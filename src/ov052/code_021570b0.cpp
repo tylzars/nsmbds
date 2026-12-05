@@ -54,9 +54,9 @@ s32 UnkStruct_021570b0::func_v0() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x38000000) | 0x8000000;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_02061ac4(8);
-    func_02061958(1);
-    func_02060d78(1, 0, 0);
+    GX_SetBankForBG(8);
+    GX_SetBankForOBJ(1);
+    GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x108;
     func_02008784(0x75f, G2_GetBG3CharPtr());
@@ -70,8 +70,8 @@ s32 UnkStruct_021570b0::func_v0() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-    func_020613c8(0x80);
-    func_0206134c(0x100);
+    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xd00;
     func_02008784(0x75f, G2S_GetBG3CharPtr());

@@ -68,26 +68,26 @@ typedef struct Unk020942b4 {
 
 u32 func_02064dd8(Unk02064dd8 *a);
 void func_02064de0(Unk02064dd8 *a, u32 b);
-void func_02064de8(Unk02064dd8 *a, void (*b)(u32));
-u32 func_02064df0(void);
-u32 func_02064e28(void);
-void *func_02064e60(void *a);
-u32 func_02064e94(Unk02064dd8 *a);
-s32 func_02064e9c(Unk02064dd8 *a, u32 b);
+void OS_SetThreadDestructor(Unk02064dd8 *a, void (*b)(u32));
+u32 OS_EnableScheduler(void);
+u32 OS_DisableScheduler(void);
+void *OS_SetSwitchThreadCallback(void *a);
+u32 OS_GetThreadPriority(Unk02064dd8 *a);
+s32 OS_SetThreadPriority(Unk02064dd8 *a, u32 b);
 void func_02064f50(Unk02064dd8 *a, u32 b);
 s32 func_02064f6c(Unk02064dd8 *a);
-void func_02064fcc(Unk02064dd8 *a);
+void OS_WakeupThreadDirect(Unk02064dd8 *a);
 void OS_SleepThread(Unk02065528 *a);
-s32 func_02065054(Unk02064dd8 *a);
-void func_02065068(Unk02064dd8 *a);
+s32 OS_IsThreadTerminated(Unk02064dd8 *a);
+void OS_JoinThread(Unk02064dd8 *a);
 void func_020650a4(void);
-void func_02065104(u32 a);
-void func_02065148(Unk02064dd8 *a, u32 b);
-void func_020651b8(void);
+void OSi_ExitThread(u32 a);
+void OSi_ExitThread_ArgSpecified(Unk02064dd8 *a, u32 b);
+void OS_ExitThread(void);
 void func_020651e4(Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 void func_020652ec(void);
-void func_02065448(Unk02064dd8 *a);
-void func_02065490(Unk02064dd8 *a);
+void OSi_RemoveThreadFromList(Unk02064dd8 *a);
+void OSi_InsertThreadToList(Unk02064dd8 *a);
 
 #ifdef __cplusplus
 }

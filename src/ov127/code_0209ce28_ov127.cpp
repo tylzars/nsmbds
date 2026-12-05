@@ -686,7 +686,7 @@ void UnkStruct_0209dba8::func_ov127_0209da94(NNSG3dRS *a) {
         return;
     }
     r = a->mJntAnmResult;
-    func_01ffb74c(&m, data_02080304[(mUnk_14a >> 4) * 2], data_02080304[(mUnk_14a >> 4) * 2 + 1]);
+    MTX_RotX33_(&m, data_02080304[(mUnk_14a >> 4) * 2], data_02080304[(mUnk_14a >> 4) * 2 + 1]);
     MTX_Concat33(&m, &r->mRot, &r->mRot);
 }
 

@@ -4,7 +4,7 @@
 #include "code_01ff825c.h"
 #include "registers.h"
 
-void func_01ffa4fc(u32 p) {
+void MIi_FIFOCallback(u32 p) {
     u8 *b;
     u32 a;
 
@@ -19,16 +19,16 @@ void func_01ffa4fc(u32 p) {
     data_027e0414.mUnk_0c -= a;
     data_027e0414.mUnk_08 = b + a;
     if (data_027e0414.mUnk_0c == 0) {
-        func_01ffa78c(data_027e0414.mUnk_04, func_01ffa438, 0);
-        func_01ffa4ac(data_027e0414.mUnk_04, b, 0x04000400, 0xc4400000 | (a >> 2));
+        OSi_EnterDmaCallback(data_027e0414.mUnk_04, MIi_DMACallback, 0);
+        StartDmaTransfer(data_027e0414.mUnk_04, b, 0x04000400, 0xc4400000 | (a >> 2));
         OS_ResetRequestIrqMask(0x200000);
         return;
     }
-    func_01ffa4ac(data_027e0414.mUnk_04, b, 0x04000400, 0x84400000 | (a >> 2));
+    StartDmaTransfer(data_027e0414.mUnk_04, b, 0x04000400, 0x84400000 | (a >> 2));
     OS_ResetRequestIrqMask(0x200000);
 }
 
-void func_01ffa4ac(u32 a, u8 *b, u32 c, u32 d) {
+void StartDmaTransfer(u32 a, u8 *b, u32 c, u32 d) {
     u32 e;
 
     e = OS_DisableInterrupts();
@@ -38,11 +38,11 @@ void func_01ffa4ac(u32 a, u8 *b, u32 c, u32 d) {
     OS_RestoreInterrupts(e);
 }
 
-void func_01ffa438(u32 a) {
+void MIi_DMACallback(u32 a) {
     u32 b;
     OS_DisableIrqMask(0x200000);
     *((vu32 *) 0x04000600) = data_027e0414.mUnk_18 << 30 | *((vu32 *) 0x04000600) & ~0xc0000000;
-    func_01ffa6f0(0x200000, data_027e0414.mUnk_1c);
+    OS_SetIrqFunction(0x200000, data_027e0414.mUnk_1c);
     b = data_027e0414.mUnk_14;
     data_027e0414.mUnk_00 = 0;
     if (data_027e0414.mUnk_10 != 0) {

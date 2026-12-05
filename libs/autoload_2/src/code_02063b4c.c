@@ -16,7 +16,7 @@ extern Unk02084418 data_02084418[16];
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 
-void func_02063e34(void) {
+void GX_BeginLoadTex(void) {
     s32 r = func_02061204();
 
     data_02094288 = r;
@@ -25,7 +25,7 @@ void func_02063e34(void) {
     data_02094290 = data_02084418[r].mUnk_04 << 12;
 }
 
-void func_02063cd0(const void *a, u32 b, u32 c) {
+void GX_LoadTex(const void *a, u32 b, u32 c) {
     u32 e;
     u32 f;
     u8 *d = (u8 *) data_0209428c;
@@ -62,18 +62,18 @@ void func_02063cd0(const void *a, u32 b, u32 c) {
     }
 }
 
-void func_02063c60(void) {
+void GX_EndLoadTex(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    func_02061588(data_02094288);
+    GX_SetBankForTex(data_02094288);
     data_02094290 = 0;
     data_0209428c = 0;
     data_0209427c = 0;
     data_02094288 = 0;
 }
 
-void func_02063c18(void) {
+void GX_BeginLoadTexPltt(void) {
     s32 r = func_020611f0();
 
     data_02094284 = r;
@@ -94,7 +94,7 @@ void func_02063b4c(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    func_02061494(data_02094284);
+    GX_SetBankForTexPltt(data_02094284);
     data_02094284 = 0;
     data_02094280 = 0;
 }

@@ -4,7 +4,7 @@ extern s32 data_02094510;
 extern u8 data_027e0000[];
 extern u8 data_00000000[];
 extern u8 data_00000600[];
-extern u32 func_02065778(void);
+extern u32 OS_GetConsoleType(void);
 
 void *func_02065f2c(s32 a) {
     switch (a) {
@@ -12,7 +12,7 @@ void *func_02065f2c(s32 a) {
             return (void *) 0x023e0000;
 
         case 2:
-            if (data_02094510 == 0 || (func_02065778() & 3) == 1) {
+            if (data_02094510 == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return (void *) 0;
             }
             return (void *) 0x2700000;

@@ -35,8 +35,8 @@ void func_01ff8e44(Unk01ff8e44 *a) {
 #pragma section ITCM_DATA begin
 
 void (*data_01ff8e24[8])(Unk01ff8720 *a, Unk01ff8768 *b) = {
-    func_01ff8acc, func_01ff87e4, func_01ff8768, func_01ff8720,
-    func_01ff89e4, func_01ff8924, func_01ff88e0, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
+    func_01ff8acc, func_01ff87e4, func_01ff8768, texmtxCalc_flagRS_,
+    func_01ff89e4, func_01ff8924, texmtxCalc_flagTR_, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
 };
 
 #pragma section ITCM_DATA end

@@ -25,18 +25,18 @@ extern void CARDi_SetRomOp(u32 a, u32 b);
 struct Unk01ff85c8;
 extern void OS_WakeupThread(struct Unk01ff85c8 *a);
 extern void MI_StopDma(u32 a);
-extern u32 func_0206621c(void);
-extern void func_02065d0c(void);
-extern void func_0206f1fc(void *a);
-extern void func_0206f258(u32 a, u32 b, s32 c);
-extern s32 func_0206f010(Unk0206ebdc *a);
+extern u32 OS_GetDTCMAddress(void);
+extern void DC_WaitWriteBufferEmpty(void);
+extern void CARDi_TaskThread(void *a);
+extern void CARDi_OnFifoRecv(u32 a, u32 b, s32 c);
+extern s32 CARDi_ReadFromCache(Unk0206ebdc *a);
 extern void func_0206f30c(u32 a);
-extern void func_0206f448(void);
+extern void CARD_InitPulledOutCallback(void);
 
-void func_0206ef18(void) {
+void CARDi_SetCardDma(void) {
     Unk0206dfdc *const d = &data_020962e0;
     u32 a;
-    func_02067330(d->mUnk_28, &(*((vu32 *) 0x04100010)), d->mUnk_20, 0x200);
+    MIi_CardDmaCopy32(d->mUnk_28, &(*((vu32 *) 0x04100010)), d->mUnk_20, 0x200);
     a = (u32) d->mUnk_1c;
     CARDi_SetRomOp(a >> 8 | 0xb7000000, a << 24);
     *((vu32 *) 0x040001a4) = data_02096920.mUnk_04;
@@ -55,7 +55,7 @@ static inline void func_0206ee38_inline(void) {
     d->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &d->mUnk_10c);
     if (d->mUnk_114 & 0x10) {
-        func_02064fcc(&d->mUnk_44);
+        OS_WakeupThreadDirect(&d->mUnk_44);
     }
     OS_RestoreInterrupts(g);
     if (e != 0) {
@@ -73,11 +73,11 @@ void func_0206ee38(void) {
     OS_ResetRequestIrqMask(0x80000);
     func_0206ee38_inline();
     } else {
-        func_0206ef18();
+        CARDi_SetCardDma();
     }
 }
 
-u32 func_0206ecdc(Unk0206ebdc *a) {
+u32 CARDi_TryReadCardDma(Unk0206ebdc *a) {
     Unk0206dfdc *d = &data_020962e0;
     u32 f = (u32) d->mUnk_20;
     u32 g = d->mUnk_24;
@@ -88,7 +88,7 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
     u32 j;
     u32 k;
     if ((f & 3) == 0 && d->mUnk_28 <= 3) {
-        h = func_0206621c();
+        h = OS_GetDTCMAddress();
         j = 1;
         k = 0;
         if (f + g > 0x01ff8000) {
@@ -126,17 +126,17 @@ u32 func_0206ecdc(Unk0206ebdc *a) {
             g += 0x20;
         }
         DC_InvalidateRange((void *) f, g);
-        func_02065d0c();
-        func_01ffa6f0(0x80000, (void (*)(u32))func_0206ee38);
+        DC_WaitWriteBufferEmpty();
+        OS_SetIrqFunction(0x80000, (void (*)(u32))func_0206ee38);
         OS_ResetRequestIrqMask(0x80000);
         OS_EnableIrqMask(0x80000);
         OS_RestoreInterrupts(l);
-        func_0206ef18();
+        CARDi_SetCardDma();
     }
     return b;
 }
 
-void func_0206ebdc(Unk0206ebdc *a) {
+void CARDi_ReadCard(Unk0206ebdc *a) {
     u32 p3;
     u32 f;
     u32 g;
@@ -181,7 +181,7 @@ void func_0206ebdc(Unk0206ebdc *a) {
             if (p3 == 0) {
                 return;
             }
-        } else if (func_0206f010(a) == 0) {
+        } else if (CARDi_ReadFromCache(a) == 0) {
             return;
         }
     }
@@ -198,13 +198,13 @@ u32 func_0206eb78(void) {
 void func_0206eacc(void *a) {
     Unk0206ebdc *p = &data_02096920;
 
-    if (func_0206f010(p) != 0) {
+    if (CARDi_ReadFromCache(p) != 0) {
         p->mUnk_00(p);
     }
     func_0206ee38_inline();
 }
 
-void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g) {
+void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g) {
     Unk0206ebdc *q = &data_02096920;
     Unk0206dfdc *const p = &data_020962e0;
     u32 h;
@@ -225,7 +225,7 @@ void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 
     if (a <= 3) {
         MI_StopDma(a);
     }
-    if (func_0206ecdc(q) != 0) {
+    if (CARDi_TryReadCardDma(q) != 0) {
         if (g != 0) {
             return;
         }
@@ -233,14 +233,14 @@ void func_0206e9a4(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 
         return;
     }
     if (g != 0) {
-        func_0206e2c4(func_0206eacc);
+        CARDi_SetTask(func_0206eacc);
         return;
     }
     p->mUnk_104 = data_020942b4.mUnk_04;
     func_0206eacc(p);
 }
 
-void func_0206e920(void) {
+void CARD_Init(void) {
     Unk0206dfdc *d = &data_020962e0;
 
     if (d->mUnk_114 != 0) {
@@ -254,18 +254,18 @@ void func_0206e920(void) {
     data_02096900 = 0;
     func_0206e084();
     data_02096920.mUnk_00 = func_0206e908();
-    func_0206f448();
+    CARD_InitPulledOutCallback();
 }
 
 s32 func_0206e914(void) {
-    return func_0206dfdc();
+    return CARDi_WaitAsync();
 }
 
 void (*func_0206e908(void))(Unk0206ebdc *a) {
-    return func_0206ebdc;
+    return CARDi_ReadCard;
 }
 
-void func_0206e74c(Unk0206dfdc *a) {
+void CARDi_RequestStreamCommandCore(Unk0206dfdc *a) {
     u32 b = a->mUnk_2c;
     u32 c = a->mUnk_34;
     u32 d = a->mUnk_30;
@@ -301,7 +301,7 @@ void func_0206e74c(Unk0206dfdc *a) {
             e = a->mUnk_120;
             MI_CpuCopy8(a->mUnk_1c, e, i);
             DC_FlushRange(a->mUnk_120, i);
-            func_02065d0c();
+            DC_WaitWriteBufferEmpty();
             a->mUnk_00->mUnk_0c = e;
             a->mUnk_00->mUnk_10 = a->mUnk_20;
         }
@@ -325,7 +325,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     a->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &a->mUnk_10c);
     if (a->mUnk_114 & 0x10) {
-        func_02064fcc(&a->mUnk_44);
+        OS_WakeupThreadDirect(&a->mUnk_44);
     }
     OS_RestoreInterrupts(l);
     if (j != 0) {
@@ -333,7 +333,7 @@ void func_0206e74c(Unk0206dfdc *a) {
     }
 }
 
-s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i) {
+s32 CARDi_RequestStreamCommand(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i) {
     Unk0206dfdc *const p = &data_020962e0;
     u32 j;
     u32 k = 0x02000b6c;
@@ -354,11 +354,11 @@ s32 func_0206e658(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 
     p->mUnk_30 = h;
     p->mUnk_34 = i;
     if (f != 0) {
-        func_0206e2c4((void (*)(void *a)) func_0206e74c);
+        CARDi_SetTask((void (*)(void *a)) CARDi_RequestStreamCommandCore);
         return 1;
     }
     data_020962e0.mUnk_104 = data_020942b4.mUnk_04;
-    func_0206e74c(p);
+    CARDi_RequestStreamCommandCore(p);
     return p->mUnk_00->mUnk_00 == 0;
 }
 
@@ -366,7 +366,7 @@ u32 func_0206e644(void) {
     return data_020962e0.mUnk_00->mUnk_18;
 }
 
-s32 func_0206e4fc(s32 a) {
+s32 CARD_IdentifyBackup(s32 a) {
     Unk0206dfdc *p = &data_020962e0;
     u32 b;
     void (*d)(void *a);
@@ -398,7 +398,7 @@ s32 func_0206e4fc(s32 a) {
     p->mUnk_114 &= ~0x4c;
     OS_WakeupThread((struct Unk01ff85c8 *) &p->mUnk_10c);
     if (p->mUnk_114 & 0x10) {
-        func_02064fcc(&p->mUnk_44);
+        OS_WakeupThreadDirect(&p->mUnk_44);
     }
     OS_RestoreInterrupts(b);
     if (d != 0) {
@@ -486,14 +486,14 @@ void func_0206e30c(s32 a) {
     }
 }
 
-void func_0206e2c4(void (*a)(void *a)) {
+void CARDi_SetTask(void (*a)(void *a)) {
     Unk0206dfdc *const p = &data_020962e0;
     void (*b)(void *a) = a;
-    func_02064e9c(&p->mUnk_44, p->mUnk_108);
+    OS_SetThreadPriority(&p->mUnk_44, p->mUnk_108);
     p->mUnk_104 = &p->mUnk_44;
     p->mUnk_40 = b;
     p->mUnk_114 |= 8;
-    func_02064fcc(&p->mUnk_44);
+    OS_WakeupThreadDirect(&p->mUnk_44);
 }
 
 static inline s32 CARDi_LockResource_inline(Unk0206dfdc *p) {
@@ -522,7 +522,7 @@ void CARDi_LockResource(u32 a, u32 b) {
     OS_RestoreInterrupts(c);
 }
 
-void func_0206e184(u32 a, u32 b) {
+void CARDi_UnlockResource(u32 a, u32 b) {
     Unk0206dfdc *p = &data_020962e0;
     u32 c = OS_DisableInterrupts();
 
@@ -557,9 +557,9 @@ void func_0206e084(void) {
     p->mUnk_10 = (p->mUnk_14 = 0);
     p->mUnk_10c = (p->mUnk_110 = 0);
     p->mUnk_108 = 4;
-    func_020651e4(&p->mUnk_44, (void (*)(u32)) func_0206f1fc, 0, data_02096500 + 0x400, 0x400, p->mUnk_108);
-    func_02064fcc(&p->mUnk_44);
-    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))func_0206f258);
+    func_020651e4(&p->mUnk_44, (void (*)(u32)) CARDi_TaskThread, 0, data_02096500 + 0x400, 0x400, p->mUnk_108);
+    OS_WakeupThreadDirect(&p->mUnk_44);
+    PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))CARDi_OnFifoRecv);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         return;
     }

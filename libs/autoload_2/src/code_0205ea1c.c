@@ -18,11 +18,11 @@
 
 extern NNSSndArc *data_02093744;
 
-void func_0205ea1c(u32 a, void *b) {
+void NNS_SndArcSetFileAddress(u32 a, void *b) {
     data_02093744->mFat->mFiles[a].mMem = b;
 }
 
-void *func_0205ea38(u32 a) {
+void *NNS_SndArcGetFileAddress(u32 a) {
     NNSSndArcFat *f = data_02093744->mFat;
 
     if (a >= f->mCount) {
@@ -51,7 +51,7 @@ s32 func_0205ea60(u32 a, void *b, u32 c, s32 d) {
     return func_0206a2f0(&s->mFile, b, c);
 }
 
-s32 func_0205ead8(u32 a) {
+s32 NNS_SndArcGetFileSize(u32 a) {
     NNSSndArcFat *f = data_02093744->mFat;
 
     if (a >= f->mCount) {
@@ -60,7 +60,7 @@ s32 func_0205ead8(u32 a) {
     return f->mFiles[a].mSize;
 }
 
-void *func_0205eb00(s32 a) {
+void *NNS_SndArcGetGroupInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -83,7 +83,7 @@ void *func_0205eb00(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205eb64(s32 a) {
+void *NNS_SndArcGetPlayerInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -106,7 +106,7 @@ void *func_0205eb64(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205ebc8(s32 a) {
+void *NNS_SndArcGetWaveArcInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -129,7 +129,7 @@ void *func_0205ebc8(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205ec2c(s32 a) {
+void *NNS_SndArcGetBankInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -152,7 +152,7 @@ void *func_0205ec2c(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205ec90(s32 a) {
+void *NNS_SndArcGetSeqArcInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -175,7 +175,7 @@ void *func_0205ec90(s32 a) {
     return o == 0 ? 0 : r + o;
 }
 
-void *func_0205ecf4(s32 a) {
+void *NNS_SndArcGetSeqInfo(s32 a) {
     NNSSndArc *s = data_02093744;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
@@ -202,7 +202,7 @@ void *func_0205ed58(void) {
     return data_02093744;
 }
 
-NNSSndArc *func_0205ed68(NNSSndArc *a) {
+NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *a) {
     NNSSndArc *p = data_02093744;
 
     data_02093744 = a;
@@ -311,7 +311,7 @@ void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
 }
 
 void func_0205f13c(void) {
-    s32 r = func_02067db4();
+    s32 r = SND_GetCurrentCommandTag();
 
     SND_FlushCommand(1);
     SND_WaitForCommandProc(r);
@@ -537,10 +537,10 @@ void func_0205f798(void *a, NNSSndArc *b, u32 c) {
         return;
     }
     ie = OS_DisableInterrupts();
-    old = func_0205ed68(b);
-    if (a == func_0205ea38(c)) {
-        func_0205ea1c(c, 0);
+    old = NNS_SndArcSetCurrent(b);
+    if (a == NNS_SndArcGetFileAddress(c)) {
+        NNS_SndArcSetFileAddress(c, 0);
     }
-    func_0205ed68(old);
+    NNS_SndArcSetCurrent(old);
     OS_RestoreInterrupts(ie);
 }

@@ -100,11 +100,11 @@ void func_ov008_020e1e50(NNSG3dResMdl *a, const char *b, u8 *c, u32 d, u8 *e, s3
     v4 = v3->func_ov008_020e2a8c();
     v5 = v3->func_ov008_020e2a68();
     func_02007684(c, d);
-    func_02063e34();
-    func_02063cd0(c, v4, d);
-    func_02063c60();
+    GX_BeginLoadTex();
+    GX_LoadTex(c, v4, d);
+    GX_EndLoadTex();
     func_02007684(e, (s64) f);
-    func_02063c18();
+    GX_BeginLoadTexPltt();
     func_02063ba4(e, v5, f);
     func_02063b4c();
 }
@@ -203,7 +203,7 @@ void func_ov008_020e2124(void) {
 
 void func_ov008_020e2184(s32 a) {
     data_ov008_020ee210 = a;
-    data_ov008_020ee214 = (Unk020ee214 *) (func_0207e344(0x3f48, a) - 0x41);
+    data_ov008_020ee214 = (Unk020ee214 *) (_u32_div_f(0x3f48, a) - 0x41);
 }
 
 void func_ov008_020e21c0(s32 a) {
@@ -463,16 +463,16 @@ s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b) {
 
 void func_ov008_020e2ae0(const void *a, u32 b, u32 c) {
     func_02007684(a, c);
-    func_02063c18();
+    GX_BeginLoadTexPltt();
     func_02063ba4(a, b, c);
     func_02063b4c();
 }
 
 void func_ov008_020e2b14(const void *a, u32 b, u32 c) {
     func_02007684(a, c);
-    func_02063e34();
-    func_02063cd0(a, b, c);
-    func_02063c60();
+    GX_BeginLoadTex();
+    GX_LoadTex(a, b, c);
+    GX_EndLoadTex();
 }
 
 UnkStruct_020141b8 data_ov008_020f15d0;

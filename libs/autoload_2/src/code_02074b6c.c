@@ -106,7 +106,7 @@ void func_02074e30(Unk02074b6cT *a) {
     slot = a->mUnk_10;
     FS_InitFile(&file);
     start = slot->mUnk_00;
-    if (FS_OpenFileDirect(&file, (FSArchive *) ((void *) func_02069c50((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
+    if (FS_OpenFileDirect(&file, (FSArchive *) ((void *) FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
                           start + slot->mUnk_04, -1) != 0) {
         n = func_0206a2f0(&file, (void *) slot->mUnk_08, slot->mUnk_04);
         if (slot->mUnk_04 == n) {

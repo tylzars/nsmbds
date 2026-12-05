@@ -2,12 +2,12 @@
 
 extern u32 data_020942a4;
 
-u32 func_020655f4(void) {
+u32 OSi_GetUnusedThreadId(void) {
     data_020942a4 = data_020942a4 + 1;
     return data_020942a4;
 }
 
-void func_0206557c(Unk02065528 *a, Unk02064dd8 *b) {
+void OSi_InsertLinkToQueue(Unk02065528 *a, Unk02064dd8 *b) {
     Unk02064dd8 *c = a->mUnk_00;
     Unk02064dd8 *d;
 

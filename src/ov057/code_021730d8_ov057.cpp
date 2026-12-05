@@ -231,7 +231,7 @@ void UnkStruct_02173200::func_ov057_02173790(UnkStruct_02039208 *a) {
     dx -= a->x;
     s32 dy = mUnk_08.y;
     dy -= a->y;
-    s32 v2 = func_01ffcedc(dy, dx) >> 4;
+    s32 v2 = FX_Atan2Idx(dy, dx) >> 4;
     s32 v3 = data_02080304[v2 * 2 + 1];
     s32 v4 = data_02080304[v2 * 2];
     v1.z = 0;
@@ -884,7 +884,7 @@ u16 UnkStruct_02175764::func_ov057_02174f5c() {
     if (func_ov000_020a069c(&v1, &v2) == 0) {
         v3 = 0;
     } else {
-        v3 = func_01ffcedc(v2 << 12, v1 << 12);
+        v3 = FX_Atan2Idx(v2 << 12, v1 << 12);
         if (v3 > 0xc000) {
             v3 = 0;
         } else if (v3 > 0x8000) {

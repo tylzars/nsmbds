@@ -190,11 +190,11 @@ BOOL UnkStruct_021792e4::func_ov068_02177cb0(s32 a) {
         mUnk_3f4.mUnk_90.func_0201feb8();
         if (mUnk_7bc != 0) {
             mUnk_9c.mUnk_04 =
-                func_01ffcedc(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mUnk_04 - mUnk_4a4.x);
+                FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y, mUnk_4b4[mUnk_7bb].mUnk_04 - mUnk_4a4.x);
             mUnk_120.func_ov000_020a4758(mUnk_9c.mUnk_04, 0, 0x8000);
         } else {
             mUnk_9c.mUnk_04 =
-                func_01ffcedc(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mUnk_04);
+                FX_Atan2Idx(mUnk_4b4[mUnk_7bb].mUnk_08 - mUnk_4a4.y, mUnk_4a4.x - mUnk_4b4[mUnk_7bb].mUnk_04);
             mUnk_120.func_ov000_020a4758(-mUnk_9c.mUnk_04, 0, 0x8000);
         }
         mUnk_384.mUnk_04 = mUnk_120.mUnk_14.mUnk_00 >> 12;

@@ -3,7 +3,7 @@
 extern u32 data_02096170;
 extern void (*data_0208572c)(DGTHash2Context *, u8 *, int);
 
-u32 func_0206b7b8(u32 a) {
+u32 DGT_SetOverlayTableMode(u32 a) {
     u32 b;
 
     b = data_02096170;

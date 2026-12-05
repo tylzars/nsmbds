@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_02060d78(u32 a, u32 b, u32 c);
-void func_02060dec(void);
+void GX_SetGraphicsMode(u32 a, u32 b, u32 c);
+void GX_DispOn(void);
 
 #ifdef __cplusplus
 }

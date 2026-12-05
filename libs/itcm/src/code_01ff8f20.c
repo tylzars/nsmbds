@@ -2,7 +2,7 @@
 #include "code_02066e98.h"
 
 void func_01ff9010(void);
-void func_01ff9144(void);
+void NNS_G3dGeWaitSendDL(void);
 
 void func_01ff8f20(u32 a, const void *b, u32 c) {
     Unk02092bb0 *d;
@@ -24,10 +24,10 @@ void func_01ff8f20(u32 a, const void *b, u32 c) {
         if (d->mUnk_00 != 0) {
             func_01ff9010();
         } else if (data_02092bb4 != 0) {
-            func_01ff9144();
+            NNS_G3dGeWaitSendDL();
         }
     } else if (data_02092bb4 != 0) {
-        func_01ff9144();
+        NNS_G3dGeWaitSendDL();
     }
     reg_G3X_GXFIFO = a;
     MIi_CpuSend32(b, (void *) &reg_G3X_GXFIFO, c * 4);

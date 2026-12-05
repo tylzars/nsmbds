@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_020668a4(u16 a, u16 b);
-void func_0206692c(void);
+void OSi_UnlockVram(u16 a, u16 b);
+void OSi_InitVramExclusive(void);
 
 #ifdef __cplusplus
 }

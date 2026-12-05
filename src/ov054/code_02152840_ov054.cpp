@@ -28,7 +28,7 @@ u16 data_ov054_02171720[2];
 u16 data_ov054_02171724[2];
 
 s32 UnkStruct_0216ccd8::func_v6() {
-    if (func_01ffa9a0() - mUnk_64 > 0xee8f6) {
+    if (OS_GetTick() - mUnk_64 > 0xee8f6) {
         func_020131fc(3, mUnk_08);
     }
     return 1;
@@ -87,12 +87,12 @@ s32 UnkStruct_0216ccd8::func_v0() {
     func_020611b4();
     func_0206118c();
     func_02061164();
-    func_02061588(6);
-    func_02061ac4(8);
-    func_02061494(0x10);
-    func_02061958(1);
-    func_02061844(0x40);
-    func_0206178c(0x20);
+    GX_SetBankForTex(6);
+    GX_SetBankForBG(8);
+    GX_SetBankForTexPltt(0x10);
+    GX_SetBankForOBJ(1);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJExtPltt(0x20);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -101,7 +101,7 @@ s32 UnkStruct_0216ccd8::func_v0() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | 0x20;
     func_02056f40(2, 1);
     func_020571c4(0x10000, 1);
-    func_02060d78(1, 5, 1);
+    GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a88 = 0x10;
@@ -125,7 +125,7 @@ s32 UnkStruct_0216ccd8::func_v0() {
     GX_LoadOBJPltt(v3, 0, 0x200);
     func_0204c0ac(v3);
     GXS_LoadBGPltt(data_ov054_02171720, 0, 2);
-    mUnk_64 = func_01ffa9a0();
+    mUnk_64 = OS_GetTick();
     data_02088f48.func_02007bd8();
     data_02085c28 = 0x10;
     func_02004cb8((void (*)(u32)) func_ov054_02152ec4, (u32) this, 0x11, 0, 0x2000);

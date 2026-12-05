@@ -23,16 +23,16 @@ extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern void WmClearFifoRecvFlag(void);
 extern void func_020689f0(void);
-extern void func_0206ddc8(void);
+extern void RTC_Init(void);
 
 u32 data_02085730 = 0x10000;
 
-u16 func_0206fec4(void) {
+u16 WM_GetNextTgid(void) {
     u32 b[3];
     u32 c;
 
     if (data_02085730 == 0x10000) {
-        func_0206ddc8();
+        RTC_Init();
         if (func_0206dd08(b) == 0) {
             data_02085730 = (u16) (b[2] + (b[1] << 8));
         }
@@ -78,7 +78,7 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
         return 4;
     }
     DC_InvalidateRange(a, c);
-    func_02066cd4(b, a, 0, c);
+    MI_DmaFill32(b, a, 0, c);
     data_02096b4c = a;
     data_02096b4c->mUnk_00 = (u8 *) a + 0x200;
     data_02096b4c->mUnk_04 = (Unk0206f9e4S *) ((u8 *) data_02096b4c->mUnk_00 + 0x300);
@@ -103,7 +103,7 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
     return 0;
 }
 
-s32 func_0206fc28(void) {
+s32 WM_Finish(void) {
     s32 r;
 
     if (WMi_CheckInitialized() != 0) {

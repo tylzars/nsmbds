@@ -2,9 +2,9 @@
     .thumb
 
 // Writes nine words at r0, three rows of three: 0x1000, 0, 0 / 0, r2, r1 / 0, -r1, r2.
-    .global func_01ffb74c
-    .type func_01ffb74c, @function
-func_01ffb74c:
+    .global MTX_RotX33_
+    .type MTX_RotX33_, @function
+MTX_RotX33_:
     // r3 = 0x1000: the first word
     mov r3, #1
     lsl r3, r3, #12
@@ -23,12 +23,12 @@ func_01ffb74c:
     str r1, [r0, #28]
     str r2, [r0, #32]
     bx lr
-    .size func_01ffb74c, . - func_01ffb74c
+    .size MTX_RotX33_, . - MTX_RotX33_
 
 // Writes nine words at r0, three rows of three: r2, 0, -r1 / 0, 0x1000, 0 / r1, 0, r2.
-    .global func_01ffb768
-    .type func_01ffb768, @function
-func_01ffb768:
+    .global MTX_RotY33_
+    .type MTX_RotY33_, @function
+MTX_RotY33_:
     // r2 in the first and last words
     str r2, [r0, #0]
     str r2, [r0, #32]
@@ -47,4 +47,4 @@ func_01ffb768:
     str r2, [r0, #8]
     str r3, [r0, #16]
     bx lr
-    .size func_01ffb768, . - func_01ffb768
+    .size MTX_RotY33_, . - MTX_RotY33_

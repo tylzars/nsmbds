@@ -1,12 +1,12 @@
     .text
     .extern data_0209451c
-    .extern func_020662d4
+    .extern OSi_GetAndDisplayContext
     .arm
 
 // Returns the data TCM base address: the CP15 data TCM region register (c9, c1, 0) with its low 12 bits (size and flags) cleared.
-    .global func_0206621c
-    .type func_0206621c, @function
-func_0206621c:
+    .global OS_GetDTCMAddress
+    .type OS_GetDTCMAddress, @function
+OS_GetDTCMAddress:
     // r0 = CP15 c9, c1, 0: data TCM base and size
     mrc p15, 0, r0, c9, c1, 0
     // keep the base (bits 12..31)
@@ -16,52 +16,52 @@ func_0206621c:
 func_0206621c_base_mask:
     // the base address bits of the region register
     .word 0xfffff000
-    .size func_0206621c, . - func_0206621c
+    .size OS_GetDTCMAddress, . - OS_GetDTCMAddress
 
 // Turns the protection unit on: sets bit 0 of the CP15 control register (c1, c0, 0).
-    .global func_02066230
-    .type func_02066230, @function
-func_02066230:
+    .global OS_EnableProtectionUnit
+    .type OS_EnableProtectionUnit, @function
+OS_EnableProtectionUnit:
     // read the control register, set bit 0 (protection unit on), write it back
     mrc p15, 0, r0, c1, c0, 0
     orr r0, r0, #1
     mcr p15, 0, r0, c1, c0, 0
     bx lr
-    .size func_02066230, . - func_02066230
+    .size OS_EnableProtectionUnit, . - OS_EnableProtectionUnit
 
 // Turns the protection unit off: clears bit 0 of the CP15 control register (c1, c0, 0).
-    .global func_02066240
-    .type func_02066240, @function
-func_02066240:
+    .global OS_DisableProtectionUnit
+    .type OS_DisableProtectionUnit, @function
+OS_DisableProtectionUnit:
     // read the control register, clear bit 0 (protection unit off), write it back
     mrc p15, 0, r0, c1, c0, 0
     bic r0, r0, #1
     mcr p15, 0, r0, c1, c0, 0
     bx lr
-    .size func_02066240, . - func_02066240
+    .size OS_DisableProtectionUnit, . - OS_DisableProtectionUnit
 
 // Sets protection region 1 (base, size and enable bit in r0) through CP15 c6, c1, 0.
-    .global func_02066250
-    .type func_02066250, @function
-func_02066250:
+    .global OS_SetProtectionRegion1
+    .type OS_SetProtectionRegion1, @function
+OS_SetProtectionRegion1:
     // CP15 c6, c1, 0: the protection region 1 register
     mcr p15, 0, r0, c6, c1, 0
     bx lr
-    .size func_02066250, . - func_02066250
+    .size OS_SetProtectionRegion1, . - OS_SetProtectionRegion1
 
 // Sets protection region 2 (base, size and enable bit in r0) through CP15 c6, c2, 0.
-    .global func_02066258
-    .type func_02066258, @function
-func_02066258:
+    .global OS_SetProtectionRegion2
+    .type OS_SetProtectionRegion2, @function
+OS_SetProtectionRegion2:
     // CP15 c6, c2, 0: the protection region 2 register
     mcr p15, 0, r0, c6, c2, 0
     bx lr
-    .size func_02066258, . - func_02066258
+    .size OS_SetProtectionRegion2, . - OS_SetProtectionRegion2
 
-// Exception handler (func_02066400 stores its address in the exception vector word of the shared work area): calls the handler in data_0209451c first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that stack, calls func_020662d4 (save the context, call the user callback) when in abort or undefined mode, then stops in an endless loop.
-    .global func_02066260
-    .type func_02066260, @function
-func_02066260:
+// Exception handler (OS_InitException stores its address in the exception vector word of the shared work area): calls the handler in data_0209451c first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode, then stops in an endless loop.
+    .global OSi_ExceptionHandler
+    .type OSi_ExceptionHandler, @function
+OSi_ExceptionHandler:
     // a handler in data_0209451c: call it first (lr = the next instruction)
     ldr ip, func_02066260_first_handler
     ldr ip, [ip]
@@ -81,13 +81,13 @@ func_02066260:
     // 0x17: abort mode: save the context and call the user callback
     teq r1, #23
     bne func_02066260_check_undefined
-    bl func_020662d4
+    bl OSi_GetAndDisplayContext
     b func_02066260_stop
 func_02066260_check_undefined:
     // 0x1b: undefined instruction mode: the same
     teq r1, #27
     bne func_02066260_stop
-    bl func_020662d4
+    bl OSi_GetAndDisplayContext
 func_02066260_stop:
     // no handler in data_0209451c: loop here forever
     ldr ip, func_02066260_first_handler
@@ -109,4 +109,4 @@ func_02066260_first_handler:
 func_02066260_save_area_top:
     // the saved registers go just below this address
     .word 0x02000000
-    .size func_02066260, . - func_02066260
+    .size OSi_ExceptionHandler, . - OSi_ExceptionHandler

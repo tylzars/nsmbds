@@ -23,8 +23,8 @@ void MTX_Scale43_(MtxFx43 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotZ43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotY43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
 void MTX_RotX43_(MtxFx43 *dst, s32 sinVal, s32 cosVal);
-u32 func_0206be58(void);
-void func_0206c170(void);
+u32 TP_GetLatestIndexInAuto(void);
+void TP_Init(void);
 
 }
 
@@ -305,13 +305,13 @@ u16 func_02044644(void) {
 void func_020445e0(void) {
     TPCalibrateParam a;
 
-    func_0206c170();
+    TP_Init();
     if (TP_GetUserInfo(&a)) {
-        func_0206bf7c((Unk0206bf7c *)&a);
+        TP_SetCalibrateParam((Unk0206bf7c *)&a);
     }
-    func_0206be68(0, 4, (Unk0206bab8 *)data_0208b6a0, 9);
-    func_0206baa0(2);
-    if (func_0206ba8c(2)) {
+    TP_RequestAutoSamplingStartAsync(0, 4, (Unk0206bab8 *)data_0208b6a0, 9);
+    TP_WaitBusy(2);
+    if (TP_CheckError(2)) {
         func_020045ec();
     }
 }
@@ -327,7 +327,7 @@ void func_02044444(Unk02044444 *a) {
         *(Unk02044444A *) a = *(Unk02044444A *) &data_02080224;
         return;
     }
-    g = func_0206be58();
+    g = TP_GetLatestIndexInAuto();
     e = 0;
     for (d = 0; d < 4; d++) {
         f = g - 4 + d;
@@ -347,9 +347,9 @@ void func_02044444(Unk02044444 *a) {
         }
     }
     if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {
-        func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[2]);
+        TP_GetCalibratedPoint((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[2]);
     } else if (b[0].mUnk_04 != 0 && b[1].mUnk_04 != 0 && b[2].mUnk_04 != 0) {
-        func_0206bab8((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[1]);
+        TP_GetCalibratedPoint((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[1]);
     } else if (e == 0) {
         data_0208b698.mUnk_04 = 0;
         data_0208b698.mUnk_00 = 255;

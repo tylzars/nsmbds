@@ -9,7 +9,7 @@ extern "C" {
 
 extern s16 data_02084304[];
 
-u16 func_01ffcedc(s32 a, s32 b);
+u16 FX_Atan2Idx(s32 a, s32 b);
 
 #ifdef __cplusplus
 }

@@ -2,9 +2,9 @@
     .arm
 
 // LZ77 decompression of one chunk of input, resumable: r0 = state (+0 output pointer, +4 bytes still to write, +11 current flag byte, +12 flag bits left in it, +13 first byte of a match, +14 1 when that first byte was read but not the second), r1 = input, r2 = input size. Stops when the input runs out or the output is complete, stores the state back and returns the bytes still to write. Output bytes are written with swpb.
-    .global func_020673bc
-    .type func_020673bc, @function
-func_020673bc:
+    .global MI_ReadUncompLZ8
+    .type MI_ReadUncompLZ8, @function
+MI_ReadUncompLZ8:
     stmfd sp!, {r4, r5, r6, r7, r8, r9, sl}
     // load the state: r3 output pointer, r4 bytes still to write, r5 flag byte, r6 flag bits left, r7 pending match byte, r8 its pending flag
     ldr r3, [r0]
@@ -94,4 +94,4 @@ func_020673bc_save_state:
     mov r0, r4
     ldmfd sp!, {r4, r5, r6, r7, r8, r9, sl}
     bx lr
-    .size func_020673bc, . - func_020673bc
+    .size MI_ReadUncompLZ8, . - MI_ReadUncompLZ8

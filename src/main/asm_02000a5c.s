@@ -4,9 +4,9 @@
     .arm
 
 // CP15 setup at start: turns the protection unit, caches and TCMs off, invalidates both caches, sets the 8 protection regions, the instruction and data TCM regions, the cache, write buffer and access permission bits per region, then turns the protection unit, caches, TCMs and high vectors on.
-    .global func_02000a5c
-    .type func_02000a5c, @function
-func_02000a5c:
+    .global init_cp15
+    .type init_cp15, @function
+init_cp15:
     // control register: clear 0x000f9005 (bit 0 protection unit, bit 2 data cache, bit 12 instruction cache, bit 15, bits 16-19 data/instruction TCM enable and load mode)
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, func_02000a5c_control_off
@@ -108,4 +108,4 @@ func_02000a5c_data_permissions:
 func_02000a5c_control_on:
     // control bits set last
     .word 0x0005707d
-    .size func_02000a5c, . - func_02000a5c
+    .size init_cp15, . - init_cp15

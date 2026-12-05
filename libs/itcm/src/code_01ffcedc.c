@@ -1,6 +1,6 @@
 #include "code_01ffcedc.h"
 
-u16 func_01ffcedc(s32 a, s32 b) {
+u16 FX_Atan2Idx(s32 a, s32 b) {
     s32 c;
     s32 d;
     s32 e;

@@ -3,8 +3,8 @@
 #include "code_0207fcd4.h"
 
 extern void func_0207e548(Unk0207e614 *a, Unk0207e614F *b, u32 c);
-extern void func_0207e714(u8 *a);
-extern u32 func_0207e728(void);
+extern void SwiWriteByte(u8 *a);
+extern u32 SwiReadByte(void);
 extern void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c);
 extern void func_0207fee0(void);
 
@@ -298,7 +298,7 @@ s32 func_0207e788(void *a, u8 *b, u32 *c) {
 
     n = *c;
     for (i = 0; i < n; i++) {
-        b[i] = func_0207e728();
+        b[i] = SwiReadByte();
         if (b[i] == 13 || b[i] == 10) {
             *c = i + 1;
             break;
@@ -313,7 +313,7 @@ s32 func_0207e754(void *a, u8 *b, u32 *c) {
 
     n = *c;
     for (i = 0; i < n; i++) {
-        func_0207e714(b + i);
+        SwiWriteByte(b + i);
     }
     return 0;
 }

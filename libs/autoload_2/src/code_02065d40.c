@@ -2,17 +2,17 @@
 #include "code_02065e18.h"
 #include "code_0206e074.h"
 
-extern void func_02066104(void);
+extern void OS_InitArena(void);
 extern void func_020689f0(void);
-extern void func_02066084(void);
+extern void OS_InitArenaEx(void);
 extern void OS_InitIrqTable(void);
 extern void func_02063f54(void);
-extern void func_02066400(void);
+extern void OS_InitException(void);
 extern void MI_Init(void);
-extern void func_02066638(void);
-extern void func_0206692c(void);
+extern void OS_InitVAlarm(void);
+extern void OSi_InitVramExclusive(void);
 extern void func_020652ec(void);
-extern void func_0206679c(void);
+extern void OS_InitReset(void);
 extern void func_0207ccfc(void);
 extern void func_0206d554(void);
 extern void func_020642e4(void);
@@ -36,19 +36,19 @@ void *func_02065d90(OSArenaId a, u32 b, u32 c) {
 }
 
 void func_02065d40(void) {
-    func_02066104();
+    OS_InitArena();
     func_020689f0();
     func_020642e4();
-    func_02066084();
+    OS_InitArenaEx();
     OS_InitIrqTable();
     func_02063f54();
-    func_02066400();
+    OS_InitException();
     MI_Init();
-    func_02066638();
-    func_0206692c();
+    OS_InitVAlarm();
+    OSi_InitVramExclusive();
     func_020652ec();
-    func_0206679c();
+    OS_InitReset();
     func_0207ccfc();
-    func_0206e920();
+    CARD_Init();
     func_0206d554();
 }

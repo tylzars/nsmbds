@@ -111,12 +111,12 @@ s32 UnkStruct_020ccd94::func_v0() {
     v1 = func_020087f0(0xe30e);
     func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x10000));
     func_020087c0(v1);
-    func_02061844(64);
-    func_02063450();
+    GX_SetBankForBGExtPltt(64);
+    GX_BeginLoadBGExtPltt();
     v1 = func_020087f0(0xe30b);
-    func_020633d0(v1, 0x6000, 512);
-    func_0206336c();
-    func_020612c0(128);
+    GX_LoadBGExtPltt(v1, 0x6000, 512);
+    GX_EndLoadBGExtPltt();
+    GX_SetBankForSubBGExtPltt(128);
     func_0206320c();
     GXS_LoadBGExtPltt(v1, 0x6000, 512);
     func_0206314c();

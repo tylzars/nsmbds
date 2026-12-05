@@ -44,7 +44,7 @@ extern void func_020770cc(s32 a);
 extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
 extern u16 func_02076c08(const u16 *a, s32 b);
-extern s32 func_020720e4(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
+extern s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
 extern s32 func_02070504(s32 a);
 extern void func_02075dd0(void (*a)(s32,s32,s32));
 struct Unk02075688M;
@@ -84,7 +84,7 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     f = (Unk02098048 *) (a + 31 & ~31);
     g = (Unk0209804c *) ((u32) f + 0x1e1f & ~31);
     if (d == 0x10000) {
-        d = func_0206fec4();
+        d = WM_GetNextTgid();
     }
     h = OS_DisableInterrupts();
     data_02098040 = e;
@@ -541,7 +541,7 @@ u32 func_02077f0c(void) {
     a = data_02097ee8.mUnk_00;
     if (a == 0) {
         c = func_02078470();
-        func_020720e4(0, &data_02097f00, 0x70, c, func_0207845c(), 8);
+        WM_SetGameInfo(0, &data_02097f00, 0x70, c, func_0207845c(), 8);
         return 0;
     }
     b = data_02097ee8.mUnk_04;
@@ -603,7 +603,7 @@ void func_02077d48(u32 a, u16 b, u32 c) {
     } else {
         data_02097ee8.mUnk_0c = 4;
     }
-    func_020720e4(0, &data_02097f00, 0x70, a, b, c | 3);
+    WM_SetGameInfo(0, &data_02097f00, 0x70, a, b, c | 3);
 }
 
 void func_02077d18(void) {
@@ -665,7 +665,7 @@ void func_02077a74(u32 a, u16 b, u32 c) {
     if (data_02097ee8.mUnk_04->mUnk_4b0 == data_02097ee8.mUnk_04->mUnk_35a) {
         data_02097ee8.mUnk_0c = 1;
     }
-    func_020720e4(0, &data_02097f00, 0x70, a, b, c | 3);
+    WM_SetGameInfo(0, &data_02097f00, 0x70, a, b, c | 3);
     if (data_02097ee0 == 1 && data_02097ee4 != 0) {
         data_02097ee4(data_02097ee8.mUnk_04->mUnk_4b8);
     }

@@ -488,7 +488,7 @@ void func_02007684(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_FlushRange(a, b);
     } else {
-        func_02065c7c();
+        DC_FlushAll();
     }
 }
 
@@ -496,7 +496,7 @@ void func_0200765c(const void *a, u32 b) {
     if (b < 0x2000) {
         DC_StoreRange(a, b);
     } else {
-        func_02065c50();
+        DC_StoreAll();
     }
 }
 
@@ -601,7 +601,7 @@ void func_0200700c(void) {
     func_020446b0();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     reg_GX_DISPSTAT = 8;
-    func_02061474(0x1ff);
+    GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (u32 *) 0x6800000, 0xa4000);
     func_02060fac();
     MIi_CpuClearFast(0xc0, (u32 *) 0x7000000, 0x400);
@@ -614,12 +614,12 @@ void func_0200700c(void) {
     }
     MIi_CpuClearFast(a, (u32 *) 0x5000000, 0x400);
     MIi_CpuClearFast(a, (u32 *) 0x5000400, 0x400);
-    func_02061588(3);
-    func_02061494(16);
-    func_02061ac4(4);
-    func_02061958(0x60);
-    func_02061474(8);
-    func_02060d78(1, 0, 1);
+    GX_SetBankForTex(3);
+    GX_SetBankForTexPltt(16);
+    GX_SetBankForBG(4);
+    GX_SetBankForOBJ(0x60);
+    GX_SetBankForLCDC(8);
+    GX_SetGraphicsMode(1, 0, 1);
     v = reg_GX_DISPCNT;
     v &= ~0x1f00;
     v |= 0x1f00;

@@ -28,7 +28,7 @@
 
 | File | base | sp3 | Build |
 |---|---|---|---|
-| libs/autoload_2/src/code_02060d78.c | 1/2 | 0/2 | 1.2/base (func_02060d78 only on base) |
+| libs/autoload_2/src/code_02060d78.c | 1/2 | 0/2 | 1.2/base (GX_SetGraphicsMode only on base) |
 | libs/autoload_2/src/code_02060f04.c | 38/38 | 28/38 | 1.2/base |
 | libs/autoload_2/src/code_0206f9e4.c to code_02072230.c (10 wireless files) | 36/41 | 6/41 | 1.2/base |
 | libs/autoload_2/src/code_0206929c.c | 1 | 0 | 1.2/base |
@@ -111,11 +111,11 @@
 | libs/itcm/src/code_01ff9010.c | 1/8 | 5/8 | 1.2/sp3 |
 | libs/itcm/src/code_01ffaa50.c | 0 | 2 | 1.2/sp3 |
 | libs/itcm/src/code_01ff9cd8.c | 0/8 | 6/8 | 1.2/sp3 |
-| libs/itcm/src/code_01ffa244.c | 1/1 | 0/1 | 1.2/base (func_01ffa244 only on base) |
-| libs/itcm/src/code_01ffa438.c | 2/3 | 0/3 | 1.2/base (func_01ffa4ac, func_01ffa4fc only on base) |
-| libs/itcm/src/code_01ffa6f0.c | 2/5 | 1/5 | 1.2/base (func_01ffa6f0 only on base) |
+| libs/itcm/src/code_01ffa244.c | 1/1 | 0/1 | 1.2/base (MI_SendGXCommandAsync only on base) |
+| libs/itcm/src/code_01ffa438.c | 2/3 | 0/3 | 1.2/base (StartDmaTransfer, MIi_FIFOCallback only on base) |
+| libs/itcm/src/code_01ffa6f0.c | 2/5 | 1/5 | 1.2/base (OS_SetIrqFunction only on base) |
 | libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (func_01ff8420 matches only on base) |
-| libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (func_01ff85fc, OS_WakeupThread only on base) |
+| libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (OSi_RescheduleThread, OS_WakeupThread only on base) |
 
 ## C++ in autoload_2
 

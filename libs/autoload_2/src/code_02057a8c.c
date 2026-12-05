@@ -1,8 +1,8 @@
 #include "code_02057a8c.h"
 #include "code_02063b4c.h"
 
-extern void func_02063e34(void);
-extern void func_02063c60(void);
+extern void GX_BeginLoadTex(void);
+extern void GX_EndLoadTex(void);
 
 void func_02057a8c(NNSG3dResTex *a, BOOL b) {
     u32 c;
@@ -12,11 +12,11 @@ void func_02057a8c(NNSG3dResTex *a, BOOL b) {
     void *g;
 
     if (b) {
-        func_02063e34();
+        GX_BeginLoadTex();
     }
     c = a->mTexInfo.mSizeTex << 3;
     if (c != 0) {
-        func_02063cd0((u8 *) a + a->mTexInfo.mOfsTex, (a->mTexInfo.mVramKey & 0xffff) << 3, c);
+        GX_LoadTex((u8 *) a + a->mTexInfo.mOfsTex, (a->mTexInfo.mVramKey & 0xffff) << 3, c);
         a->mTexInfo.mFlag |= 1;
     }
     d = a->mTex4x4Info.mSizeTex << 3;
@@ -24,11 +24,11 @@ void func_02057a8c(NNSG3dResTex *a, BOOL b) {
         e = a->mTex4x4Info.mVramKey & 0xffff;
         f = e << 3;
         g = (u8 *) a + a->mTex4x4Info.mOfsTexPlttIdx;
-        func_02063cd0((u8 *) a + a->mTex4x4Info.mOfsTex, f, d);
-        func_02063cd0(g, ((0x1ffff & (e << 3)) >> 1) + 0x20000 + ((f & 0x40000) >> 2), d >> 1);
+        GX_LoadTex((u8 *) a + a->mTex4x4Info.mOfsTex, f, d);
+        GX_LoadTex(g, ((0x1ffff & (e << 3)) >> 1) + 0x20000 + ((f & 0x40000) >> 2), d >> 1);
         a->mTex4x4Info.mFlag |= 1;
     }
     if (b) {
-        func_02063c60();
+        GX_EndLoadTex();
     }
 }

@@ -1316,7 +1316,7 @@ void UnkStruct_020d5a10::func_ov128_020d5e14(s32 a) {
     data_ov130_0213acf4 = 0;
     u16 v1 = reg_OS_IME;
     reg_OS_IME = 0;
-    func_01ffa6f0(2, (void (*)(u32)) func_ov128_020d5af4);
+    OS_SetIrqFunction(2, (void (*)(u32)) func_ov128_020d5af4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
     data_0208b588 = 1;
     u32 v2 = (reg_G2_WININ & ~0x3f) | 0x18;
@@ -1350,7 +1350,7 @@ void UnkStruct_020d5a10::func_ov128_020d5d04(s32 a) {
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
     func_02060e68(0);
-    func_01ffa6f0(2, 0);
+    OS_SetIrqFunction(2, 0);
     if (v1 != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;
@@ -1433,7 +1433,7 @@ void func_ov128_020d5af4(void) {
 }
 
 void UnkStruct_020d5a10::func_v5(s32 a) {
-    if (a == 2 && (void *) func_01ffa614(2) == (void *) func_ov128_020d5af4) {
+    if (a == 2 && (void *) OS_GetIrqFunction(2) == (void *) func_ov128_020d5af4) {
         u16 v1;
         do {
             v1 = reg_OS_IME;
@@ -1441,7 +1441,7 @@ void UnkStruct_020d5a10::func_v5(s32 a) {
         } while (v1 != 0);
         OS_DisableIrqMask(2);
         func_02060e68(0);
-        func_01ffa6f0(2, 0);
+        OS_SetIrqFunction(2, 0);
         reg_OS_IME;
         reg_OS_IME = 1;
     }

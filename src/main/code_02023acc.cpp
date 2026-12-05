@@ -22,7 +22,7 @@ void func_02023e6c(void) {
     func_020446b0();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_VBlankIntr(1);
-    func_02061474(0x1ff);
+    GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (u32 *) 0x06800000, 0xa4000);
     func_02060fac();
     MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);

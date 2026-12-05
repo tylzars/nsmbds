@@ -207,7 +207,7 @@ void *func_02057210(NNSiFndArchiveHeader *a, u32 b) {
 
 void func_020571c4(u32 a, u32 b) {
     data_0208fea0.mUnk_08 = a;
-    func_02057030();
+    NNS_GfdResetFrmPlttVramState();
     if (b != 0) {
         data_02085340 = func_0205708c;
         data_02085344 = func_02057084;
@@ -300,7 +300,7 @@ void func_0205704c(u32 *a) {
     data_0208fea0.mUnk_04 = a[1];
 }
 
-void func_02057030(void) {
+void NNS_GfdResetFrmPlttVramState(void) {
     data_0208fea0.mUnk_00 = 0;
     data_0208fea0.mUnk_04 = data_0208fea0.mUnk_08;
 }

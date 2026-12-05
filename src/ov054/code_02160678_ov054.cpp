@@ -34,7 +34,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
     s32 v4 = (s8) mUnk_18;
     s32 v5 = mUnk_14;
     reg_G3_BEGIN_VTXS = mUnk_08;
-    u16 v6 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
+    u16 v6 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
     u32 v7;
     {
         s32 v8 = (u16) (s16) ((s16) v6 + 0x4000) >> 4;
@@ -64,7 +64,7 @@ void UnkStruct_02160bd4::func_ov054_02160678(UnkStruct_02039208 *a, UnkStruct_02
     b = v2;
     for (v2++; v2 < c; v2++) {
         if (func_ov054_02160c0c(&b->mUnk_00, &v2->mUnk_00, &v1) != 0) {
-            u16 v14 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
+            u16 v14 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
             s32 v15 = (u16) (s16) (v6 + (s16) ((((s16) ((s16) v14 - v6)) >> 1) + 0x4000)) >> 4;
             UnkStruct_020391e8 v16(data_02080304[v15 * 2 + 1], data_02080304[v15 * 2]);
             v16.mUnk_04 *= v4;
@@ -186,7 +186,7 @@ UnkStruct_0200314c *UnkStruct_02160bd4::func_ov054_02160d10(UnkStruct_020391e8 *
             do {
                 d->mUnk_00.mUnk_04 = v3->mUnk_04;
                 d->mUnk_00.mUnk_08 = v3->mUnk_08;
-                s64 r = func_01ffc984(*v5, v6);
+                s64 r = FX_InvFx64c(*v5, v6);
                 s32 q = ((r * v4 + 0x80000000LL) >> 32);
                 q += e;
                 d->mUnk_0c = q;
@@ -350,7 +350,7 @@ Unk02161f04A *UnkStruct_02161f04::func_ov054_021612c8(UnkStruct_020391e8 *a, Unk
             d = func_ov054_021614c8(d, v5, &v1, v2);
             v5++;
             do {
-                s64 r = func_01ffc984(*v7, v8);
+                s64 r = FX_InvFx64c(*v7, v8);
                 s32 w = ((r * v6 + 0x80000000LL) >> 32);
                 w += v2;
                 d = func_ov054_021614c8(d, v5, &v1, w);
@@ -517,7 +517,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     v6 = data_ov054_0216c230[v4];
     reg_G3_BEGIN_VTXS = 2;
     v7 = b->mUnk_0c - v5;
-    v8 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
+    v8 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
     unsigned long v9;
     unsigned long v10;
     {
@@ -554,7 +554,7 @@ void UnkStruct_02161f04::func_ov054_021618f0(UnkStruct_02039208 *a, Unk02161f04A
     for (; v2 < c; v2++) {
         v1 = func_02045fb8((UnkStruct_020391e8 *) v2, &b->mUnk_04);
         s32 v19 = b->mUnk_0c - v5;
-        u16 v20 = func_01ffcedc(v1.mUnk_08, v1.mUnk_04);
+        u16 v20 = FX_Atan2Idx(v1.mUnk_08, v1.mUnk_04);
         s32 v21 = (u16) (s16) (v8 + (s16) ((((s16) ((s16) v20 - v8)) >> 1) + 0x4000)) >> 4;
         UnkStruct_020391e8 v22;
         v22.mUnk_04 = data_02080304[v21 * 2 + 1];

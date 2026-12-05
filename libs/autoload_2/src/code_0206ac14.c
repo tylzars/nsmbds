@@ -7,7 +7,7 @@
 
 extern s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern void func_020045ec(void);
-extern void func_02000934(u8 *a);
+extern void MIi_UncompressBackward(u8 *a);
 extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
 
 extern Unk0206ac14 *data_020986cc;
@@ -18,7 +18,7 @@ extern u8 data_02084870[];
 u8 *data_02085724 = data_02084870;
 u32 data_02085728 = 0x40;
 
-u32 func_0206ae18(const Unk0206ae18 *a, const u8 *b, u32 c) {
+u32 FSi_CompareDigest(const Unk0206ae18 *a, const u8 *b, u32 c) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
@@ -49,7 +49,7 @@ void FS_StartOverlay(FSOverlayInfo *a) {
         c = 0;
         if (a->mCompressedSizeAndFlags.bytes[3] & 2) {
             if (a->mId < (u32) (&data_02043378 - OverlaySignatures)) {
-                c = func_0206ae18(&OverlaySignatures[a->mId], a->mRamAddress, b);
+                c = FSi_CompareDigest(&OverlaySignatures[a->mId], a->mRamAddress, b);
             }
         }
         if (c == 0) {
@@ -59,7 +59,7 @@ void FS_StartOverlay(FSOverlayInfo *a) {
         }
     }
     if (a->mCompressedSizeAndFlags.bytes[3] & 1) {
-        func_02000934(a->mRamAddress + b);
+        MIi_UncompressBackward(a->mRamAddress + b);
     }
     DC_FlushRange(a->mRamAddress, a->mRamSize);
     d = a->mSinitInit;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 func_020720e4(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
+s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
 
 #ifdef __cplusplus
 }

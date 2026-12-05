@@ -2,18 +2,18 @@
     .arm
 
 // Atomic exchange: stores r0 at the word [r1] and returns the word that was there, in one bus operation.
-    .global func_020671bc
-    .type func_020671bc, @function
-func_020671bc:
+    .global MI_SwapWord
+    .type MI_SwapWord, @function
+MI_SwapWord:
     // r0 = old [r1], [r1] = r0
     swp r0, r0, [r1]
     bx lr
-    .size func_020671bc, . - func_020671bc
+    .size MI_SwapWord, . - MI_SwapWord
 
 // LZ77 decompression from r0 to r1 (header word: size << 8; then flag bytes, bit 7 first, 0 = one literal byte, 1 = a 2-byte match: length (high nibble) + 3, offset (12 bits) + 1). Every output byte is written with swpb.
-    .global func_020671c4
-    .type func_020671c4, @function
-func_020671c4:
+    .global MI_UncompressLZ8
+    .type MI_UncompressLZ8, @function
+MI_UncompressLZ8:
     stmfd sp!, {r4, r5, r6, lr}
     // r2 = the decompressed size: the header word >> 8
     ldr r5, [r0], #4
@@ -67,4 +67,4 @@ func_020671c4_block_done:
 func_020671c4_done:
     ldmfd sp!, {r4, r5, r6, lr}
     bx lr
-    .size func_020671c4, . - func_020671c4
+    .size MI_UncompressLZ8, . - MI_UncompressLZ8

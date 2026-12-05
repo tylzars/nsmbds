@@ -8,7 +8,7 @@ extern "C" {
 
 void func_02067b0c(void);
 void func_02067b20(void);
-void func_02067b34(void);
+void SND_Init(void);
 
 #ifdef __cplusplus
 }

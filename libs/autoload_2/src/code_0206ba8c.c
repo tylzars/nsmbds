@@ -2,7 +2,7 @@
 
 extern Unk02096178 data_02096178;
 
-void func_0206bab8(Unk0206bab8 *a, Unk0206bab8 *b) {
+void TP_GetCalibratedPoint(Unk0206bab8 *a, Unk0206bab8 *b) {
     Unk02096178Calib *c;
 
     if (data_02096178.mUnk_30 == 0) {
@@ -31,11 +31,11 @@ void func_0206bab8(Unk0206bab8 *a, Unk0206bab8 *b) {
     }
 }
 
-void func_0206baa0(u32 a) {
+void TP_WaitBusy(u32 a) {
     do {
     } while (data_02096178.mUnk_36 & a);
 }
 
-u32 func_0206ba8c(u32 a) {
+u32 TP_CheckError(u32 a) {
     return data_02096178.mUnk_34 & a;
 }

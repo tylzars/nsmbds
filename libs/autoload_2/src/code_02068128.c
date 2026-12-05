@@ -17,12 +17,12 @@ extern SNDCommand *data_02094634[];
 extern u8 data_02094660[];
 extern void *data_020960e0;
 extern void OS_SpinWait(u32 a);
-extern u32 func_02068474(void);
+extern u32 SNDi_GetFinishedCommandTag(void);
 extern void InitPXI(void);
 extern SNDCommand *SND_AllocCommand(u32 a);
 extern void SND_PushCommand(SNDCommand *a);
 
-void func_0206825c(void) {
+void SND_CommandInit(void) {
     SNDCommand *c;
     s32 i;
 
@@ -58,15 +58,15 @@ SNDCommand *SND_RecvCommandReply(u32 a) {
     SNDCommand *l;
     s32 i;
     if (a & 1) {
-        if (data_02094614 == func_02068474()) {
+        if (data_02094614 == SNDi_GetFinishedCommandTag()) {
             do {
                 OS_RestoreInterrupts(s);
                 OS_SpinWait(100);
                 s = OS_DisableInterrupts();
-            } while (data_02094614 == func_02068474());
+            } while (data_02094614 == SNDi_GetFinishedCommandTag());
         }
     } else {
-        if (data_02094614 == func_02068474()) {
+        if (data_02094614 == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(s);
             return 0;
         }

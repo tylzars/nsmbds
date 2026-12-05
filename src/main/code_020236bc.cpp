@@ -30,8 +30,8 @@ void func_0202375c(u32 a) {
 
 void func_02023700(void) {
     func_0202375c(0);
-    func_02061588(3);
-    func_02061494(0x30);
+    GX_SetBankForTex(3);
+    GX_SetBankForTexPltt(0x30);
     data_02085b20 = data_0208022c;
     MTX_Inverse43(&data_02085b20, &data_02085b50);
 }

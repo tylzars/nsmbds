@@ -403,8 +403,8 @@ void func_ov129_020ba4a8(s32 a) {
 void func_ov129_020ba3e8(void) {
     reg_GX_POWCNT |= 0x8000;
     func_020611b4();
-    func_020613c8(4);
-    func_02061474(8);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForLCDC(8);
     reg_GX_DISPCAPCNT = 0x80330010;
     data_0208b590 &= ~16;
     data_0208b590 |= 4;
@@ -417,8 +417,8 @@ void func_ov129_020ba3e8(void) {
 void func_ov129_020ba358(void) {
     reg_GX_POWCNT &= ~0x8000;
     func_020611c8();
-    func_0206134c(8);
-    func_02061474(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetBankForLCDC(4);
     reg_GX_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(5);
     data_0208b590 |= 16;

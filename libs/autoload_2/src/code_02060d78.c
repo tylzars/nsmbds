@@ -5,7 +5,7 @@ extern u16 data_02094244;
 
 u16 data_02085710 = 1;
 
-void func_02060dec(void) {
+void GX_DispOn(void) {
     u16 a;
     data_02085710 = 1;
     a = data_02094244;
@@ -20,7 +20,7 @@ void func_02060dec(void) {
     }
 }
 
-void func_02060d78(u32 a, u32 b, u32 c) {
+void GX_SetGraphicsMode(u32 a, u32 b, u32 c) {
     u16 f;
     u32 r;
 

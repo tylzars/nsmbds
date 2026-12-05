@@ -8,7 +8,7 @@ extern u32 func_01ffa6b8(void);
 
 u32 data_02085718 = -1;
 
-u32 func_02065778(void) {
+u32 OS_GetConsoleType(void) {
     u32 a;
     u32 b;
 

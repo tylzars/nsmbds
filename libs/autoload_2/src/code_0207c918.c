@@ -13,7 +13,7 @@ extern void func_020689f0(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 extern void WaitByLoop(s32 a);
-extern void func_02065c7c(void);
+extern void DC_FlushAll(void);
 extern void func_020045ec(void);
 extern void func_0207c790(u32 a);
 
@@ -77,7 +77,7 @@ void func_0207cb30(void) {
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
     MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *) &data_020980c0.mUnk_00[4], 0x9c);
-    func_02065c7c();
+    DC_FlushAll();
     func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (data_020980a4[0] != 1) {
         WaitByLoop(1);

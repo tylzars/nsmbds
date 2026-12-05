@@ -29,7 +29,7 @@ extern u8 data_020802be[][4];
 extern u8 data_020802bf[][4];
 
 void func_01ff8f20(u32 a, const void *b, u32 c);
-void func_02066da4(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
+void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
 struct MtxFx33;
 void MI_Zero36B(void *pDest);
 
@@ -430,7 +430,7 @@ void func_01ff915c(UnkStruct_01ff9010 *a, void *b) {
     a->mUnk_00 += 2;
 }
 
-void func_01ff9144(void) {
+void NNS_G3dGeWaitSendDL(void) {
     while (data_02092bb4 != 0) {
     }
 }
@@ -443,15 +443,15 @@ void func_01ff9084(u32 *a, u32 b) {
     func_01ff9010();
     data_02092bb4 = 1;
     if (data_02092bb8 != 0) {
-        func_02066da4(data_02085714, a, b, (void (*)(u32)) func_01ff8714, (u32) &data_02092bb4);
+        MI_SendGXCommandAsyncFast(data_02085714, a, b, (void (*)(u32)) func_01ff8714, (u32) &data_02092bb4);
     } else {
-        func_01ffa244(data_02085714, a, b, (void (*)(u32))func_01ff8714, (u32)&data_02092bb4);
+        MI_SendGXCommandAsync(data_02085714, a, b, (void (*)(u32))func_01ff8714, (u32)&data_02092bb4);
     }
 }
 
 void func_01ff9010(void) {
     if (data_02092bb4 != 0) {
-        func_01ff9144();
+        NNS_G3dGeWaitSendDL();
     }
     if (data_02092bb0 != 0 && data_02092bb0->mUnk_00 != 0) {
         MIi_CpuSend32(data_02092bb0->mUnk_04, (void *) 0x04000400, data_02092bb0->mUnk_00 << 2);

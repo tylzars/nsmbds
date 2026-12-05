@@ -319,7 +319,7 @@ void func_020099c8(u32 a, u32 b, s32 c) {
         return;
     }
     s = func_02044cc8(data_0208b72c, (s32) p);
-    func_020632fc();
+    GX_BeginLoadOBJExtPltt();
     func_02063288(p, b, s);
     func_02063230();
     func_020087c0(p);
@@ -334,7 +334,7 @@ void func_02009980(u32 a, u32 b) {
         return;
     }
     s = func_02044cc8(data_0208b72c, (s32) p);
-    func_020632fc();
+    GX_BeginLoadOBJExtPltt();
     func_02063288(p, b, s);
     func_02063230();
 }
@@ -363,9 +363,9 @@ void func_020098cc(u32 a, u32 b) {
     if (p == 0) {
         return;
     }
-    func_02063450();
-    func_020633d0(p, b, s);
-    func_0206336c();
+    GX_BeginLoadBGExtPltt();
+    GX_LoadBGExtPltt(p, b, s);
+    GX_EndLoadBGExtPltt();
 }
 
 void func_02009878(u32 a, u32 b) {

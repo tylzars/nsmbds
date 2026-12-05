@@ -8,10 +8,10 @@
 #include "code_020507b4.h"
 #include "code_02052a8c.h"
 
-extern void func_02063c18(void);
+extern void GX_BeginLoadTexPltt(void);
 extern void func_02063b4c(void);
-extern void func_02063e34(void);
-extern void func_02063c60(void);
+extern void GX_BeginLoadTex(void);
+extern void GX_EndLoadTex(void);
 extern void func_02050aa4(Unk0204f4e0E *a);
 extern void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
@@ -71,7 +71,7 @@ s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     Unk0204f4e0X *p;
     s32 r;
 
-    func_02063c18();
+    GX_BeginLoadTexPltt();
     for (i = 0; i < a->mUnk_32; i++) {
         e = &a->mUnk_2c[i];
         p = e->mUnk_00;
@@ -92,7 +92,7 @@ s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
     Unk0204f4e0X *p;
     s32 r;
 
-    func_02063e34();
+    GX_BeginLoadTex();
     for (i = 0; i < a->mUnk_32; i++) {
         e = &a->mUnk_2c[i];
         p = e->mUnk_00;
@@ -100,11 +100,11 @@ s32 func_0204f6ec(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
             e->mUnk_04 = a->mUnk_2c[p->mUnk_04.mUnk_h].mUnk_04;
         } else {
             r = b(p->mUnk_08, p->mUnk_04.mUnk_0a == 5);
-            func_02063cd0((u8 *) e->mUnk_00 + 32, r, p->mUnk_08);
+            GX_LoadTex((u8 *) e->mUnk_00 + 32, r, p->mUnk_08);
             e->mUnk_04 = r;
         }
     }
-    func_02063c60();
+    GX_EndLoadTex();
     return 1;
 }
 
@@ -163,7 +163,7 @@ void func_0204f7b4(Unk0204f4e0M *a, Unk0204f4e0B *b) {
             q = e->mUnk_18;
             if (h.mUnk_b24 != 0) {
                 q[1] = (u32) ((u8 *) b + o);
-                q[0] = (u32) func_020556dc;
+                q[0] = (u32) SPLBehavior_ApplyGravity;
                 o += 8;
                 q += 2;
             }

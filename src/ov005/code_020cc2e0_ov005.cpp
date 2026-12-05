@@ -32,12 +32,12 @@ s32 UnkStruct_020cccc8::func_v0() {
     func_020611b4();
     func_0206118c();
     func_02061164();
-    func_02061588(6);
-    func_02061ac4(8);
-    func_02061494(0x10);
-    func_02061958(1);
-    func_02061844(0x40);
-    func_0206178c(0x20);
+    GX_SetBankForTex(6);
+    GX_SetBankForBG(8);
+    GX_SetBankForTexPltt(0x10);
+    GX_SetBankForOBJ(1);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJExtPltt(0x20);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~0x40;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -46,7 +46,7 @@ s32 UnkStruct_020cccc8::func_v0() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffbfff9f) | 0x20;
     func_02056f40(2, 1);
     func_020571c4(0x10000, 1);
-    func_02060d78(1, 5, 1);
+    GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1000;
     data_02085a88 = 16;

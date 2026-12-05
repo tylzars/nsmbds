@@ -124,7 +124,7 @@ void func_020553ac(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d)
 void func_020554c8(Unk020554c8 *a, ParticleInstance *b);
 void func_0205559c(Unk0205531c *a, ParticleInstance *b, Vec3 *c);
 void func_0205561c(Unk0205561c *a, ParticleInstance *b, Vec3 *c);
-void func_020556dc(Vec3s16 *a, void *b, Vec3 *c);
+void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c);
 
 #ifdef __cplusplus
 }

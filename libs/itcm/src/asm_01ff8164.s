@@ -2,10 +2,10 @@
     .extern CPi_RestoreContext
     .arm
 
-// Loads a context saved by func_01ff81dc and resumes it (does not return): restores the divide/square-root unit state at +0x48 through CPi_RestoreContext, then the cpsr (+0), r0-r14 (+4..+0x3c, user/system bank), the supervisor sp (+0x44), and jumps to the saved pc (+0x40) minus 4.
-    .global func_01ff8164
-    .type func_01ff8164, @function
-func_01ff8164:
+// Loads a context saved by OS_SaveContext and resumes it (does not return): restores the divide/square-root unit state at +0x48 through CPi_RestoreContext, then the cpsr (+0), r0-r14 (+4..+0x3c, user/system bank), the supervisor sp (+0x44), and jumps to the saved pc (+0x40) minus 4.
+    .global OS_LoadContext
+    .type OS_LoadContext, @function
+OS_LoadContext:
     // restore the divide/square-root unit state at context +0x48 (r0 kept)
     stmfd sp!, {r0, lr}
     add r0, r0, #72
@@ -32,4 +32,4 @@ func_01ff8164:
 func_01ff8164_restore_cp_context:
     // restores the divide/square-root unit state
     .word CPi_RestoreContext
-    .size func_01ff8164, . - func_01ff8164
+    .size OS_LoadContext, . - OS_LoadContext

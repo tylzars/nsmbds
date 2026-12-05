@@ -56,7 +56,7 @@ typedef struct Unk0206dfdc {
     /* 120 */ u8 mUnk_120[0x100];
 } Unk0206dfdc;
 
-s32 func_0206dfdc(void);
+s32 CARDi_WaitAsync(void);
 void func_0206e038(u32 a);
 
 #ifdef __cplusplus

@@ -2,13 +2,13 @@
 #include "code_01ff8160.h"
 #include "code_01ffa438.h"
 
-u32 func_01ffa6a0(void);
+u32 OS_GetProcMode(void);
 
 void func_01ff8714(Unk01ff85c8 *a) {
     a->mUnk_00 = 0;
 }
 
-Unk01ff8548 *func_01ff86e8(void) {
+Unk01ff8548 *OS_SelectThread(void) {
     Unk01ff8548 *a;
 
     a = data_020942b4.mUnk_08;
@@ -18,7 +18,7 @@ Unk01ff8548 *func_01ff86e8(void) {
     return a;
 }
 
-void func_01ff85fc(void) {
+void OSi_RescheduleThread(void) {
     Unk01ff8548 *a;
     Unk01ff8548 *b;
     Unk020942b4 *c;
@@ -27,12 +27,12 @@ void func_01ff85fc(void) {
     if (data_020942a0 != 0) {
         return;
     }
-    if (c->mUnk_02 != 0 || func_01ffa6a0() == 18) {
+    if (c->mUnk_02 != 0 || OS_GetProcMode() == 18) {
         c->mUnk_00 = 1;
         return;
     }
-    a = data_020942ac->mUnk_00;
-    b = func_01ff86e8();
+    a = *data_020942ac;
+    b = OS_SelectThread();
     if (a == b) {
         return;
     }
@@ -40,7 +40,7 @@ void func_01ff85fc(void) {
         return;
     }
     if (a->mUnk_64 != 2) {
-        if (func_01ff81dc((u8 *) a) != 0) {
+        if (OS_SaveContext((u8 *) a) != 0) {
             return;
         }
     }
@@ -51,10 +51,10 @@ void func_01ff85fc(void) {
         c->mUnk_0c(a, b);
     }
     data_020942b4.mUnk_04 = b;
-    func_01ff8164((u8 *) b);
+    OS_LoadContext((u8 *) b);
 }
 
-Unk01ff8548 *func_01ff85c8(Unk01ff85c8 *a) {
+Unk01ff8548 *OSi_RemoveLinkFromQueue(Unk01ff85c8 *a) {
     Unk01ff8548 *b;
     Unk01ff8548 *c;
 
@@ -79,14 +79,14 @@ void OS_WakeupThread(Unk01ff85c8 *a) {
     b = OS_DisableInterrupts();
     if (a->mUnk_00 != 0) {
         while (a->mUnk_00 != 0) {
-            c = func_01ff85c8(a);
+            c = OSi_RemoveLinkFromQueue(a);
             c->mUnk_64 = 1;
             c->mUnk_78 = 0;
             c->mUnk_7c = c->mUnk_80 = 0;
         }
         a->mUnk_04 = 0;
         a->mUnk_00 = a->mUnk_04;
-        func_01ff85fc();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(b);
 }

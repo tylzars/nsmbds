@@ -68,9 +68,9 @@ extern u16 data_02039838[48];
 extern "C" {
 #endif
 
-u32 func_01ffa5d8(void);
+u32 OS_DisableInterrupts_IrqAndFiq(void);
 u32 func_01ffa600(void);
-u32 func_01ffa6a0(void);
+u32 OS_GetProcMode(void);
 #ifdef __cplusplus
 }
 #endif

@@ -1,17 +1,17 @@
     .text
     .extern _Z13func_02004c24v
     .extern data_027e0000
-    .extern func_01ffd5e4
+    .extern OS_IrqHandler
     .extern INITi_CpuClear32
-    .extern func_02000934
-    .extern func_020009e0
-    .extern func_02000a5c
+    .extern MIi_UncompressBackward
+    .extern do_autoload
+    .extern init_cp15
     .extern func_0207e528
     .extern func_0207fca4
     .extern main
     .arm
 
-// Program entry: turns IME off, sets up CP15 (func_02000a5c), the supervisor, IRQ and system stacks in data TCM, clears data TCM, palette and OAM, decompresses the static module (func_02000934), copies the autoload blocks (func_020009e0), clears the zero-initialised section named in the module parameters, installs func_01ffd5e4 as the IRQ handler, runs three init calls and jumps to main with lr = 0xffff0000.
+// Program entry: turns IME off, sets up CP15 (init_cp15), the supervisor, IRQ and system stacks in data TCM, clears data TCM, palette and OAM, decompresses the static module (MIi_UncompressBackward), copies the autoload blocks (do_autoload), clears the zero-initialised section named in the module parameters, installs OS_IrqHandler as the IRQ handler, runs three init calls and jumps to main with lr = 0xffff0000.
     .global Entry
     .type Entry, @function
 Entry:
@@ -19,7 +19,7 @@ Entry:
     mov ip, #67108864
     str ip, [ip, #520]
     // CP15: caches, protection regions and TCMs
-    bl func_02000a5c
+    bl init_cp15
     // supervisor mode (0x13): sp = data TCM + 0x3fc0
     mov r0, #19
     msr cpsr_c, r0
@@ -58,9 +58,9 @@ Entry:
     // decompress the static module: its compressed end is module parameters +0x14 (0: not compressed)
     ldr r1, Entry_module_params
     ldr r0, [r1, #20]
-    bl func_02000934
+    bl MIi_UncompressBackward
     // copy the autoload blocks to their addresses
-    bl func_020009e0
+    bl do_autoload
     // r1 = zeroed section start (+0xc), r2 = zeroed section end (+0x10), r3 = the start again
     ldr r0, Entry_module_params
     ldr r1, [r0, #12]
@@ -86,7 +86,7 @@ Entry_flush_zeroed_section_lines:
     // the word in the shared work area (address from the pool) = 0
     ldr r1, Entry_cleared_word
     str r0, [r1]
-    // data TCM + 0x3ffc = func_01ffd5e4: the IRQ handler address
+    // data TCM + 0x3ffc = OS_IrqHandler: the IRQ handler address
     ldr r1, Entry_dtcm
     add r1, r1, #16320
     add r1, r1, #60
@@ -120,7 +120,7 @@ Entry_cleared_word:
     .word 0x027fff9c
 Entry_irq_handler:
     // the IRQ dispatch function
-    .word func_01ffd5e4
+    .word OS_IrqHandler
 Entry_main:
     .word main
 Entry_return_address:

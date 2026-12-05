@@ -93,8 +93,8 @@ void func_02007f70(void);
 void func_0200da60(void);
 void func_0200dd94(void);
 void func_02019b6c(void);
-void func_02065c50(void);
-void func_02065c7c(void);
+void DC_StoreAll(void);
+void DC_FlushAll(void);
 
 void func_02006b64(void);
 void func_02006c7c(void);

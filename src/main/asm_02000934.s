@@ -3,9 +3,9 @@
     .arm
 
 // Decompresses the static module in place, backwards from the end of its compressed data r0 (0: not compressed, return). The 8 bytes before r0: bits 0..23 the compressed length, bits 24..31 the footer length, then the size added by decompressing. Flag bytes, bit 7 first: 0 = one literal byte, 1 = a 2-byte match (length (high nibble) + 3, offset (12 bits) + 2, counted up from the output). Then cleans the data cache and invalidates the instruction cache over the output.
-    .global func_02000934
-    .type func_02000934, @function
-func_02000934:
+    .global MIi_UncompressBackward
+    .type MIi_UncompressBackward, @function
+MIi_UncompressBackward:
     // r0 = 0: nothing compressed
     cmp r0, #0
     beq func_02000934_return
@@ -75,12 +75,12 @@ func_02000934_flush_line:
     ldmfd sp!, {r4, r5, r6, r7}
 func_02000934_return:
     bx lr
-    .size func_02000934, . - func_02000934
+    .size MIi_UncompressBackward, . - MIi_UncompressBackward
 
 // Copies the autoload blocks listed in the module parameters (+0 list start, +4 list end, +8 the data to copy): each entry is 3 words (destination, size to copy, size cleared after it). Copies the words, zeroes the cleared part, cleans and invalidates the caches over the block, then tail-calls AutoloadCallback.
-    .global func_020009e0
-    .type func_020009e0, @function
-func_020009e0:
+    .global do_autoload
+    .type do_autoload, @function
+do_autoload:
     // r1 = list start, r2 = list end, r3 = the data to copy
     ldr r0, func_020009e0_module_params
     ldr r1, [r0]
@@ -126,4 +126,4 @@ func_020009e0_done:
 func_020009e0_module_params:
     // module parameters: autoload list start, end, data
     .word 0x02000b48
-    .size func_020009e0, . - func_020009e0
+    .size do_autoload, . - do_autoload

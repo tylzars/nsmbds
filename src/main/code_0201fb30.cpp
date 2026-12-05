@@ -416,7 +416,7 @@ BOOL func_0201fb30(s32 a) {
         for (i = 0; i < 14; i++) {
             data_0208b168[i] = (Unk0208b168 *) ((u8 *) p + p[i].mUnk_00);
             data_0208b0f8[i] = p[i].mUnk_04;
-            data_0208b130[i] = func_0207e344(data_0208b0f8[i], data_0203c8c8[i]);
+            data_0208b130[i] = _u32_div_f(data_0208b0f8[i], data_0203c8c8[i]);
         }
         return 1;
     }

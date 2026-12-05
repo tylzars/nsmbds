@@ -1,12 +1,12 @@
 #include "code_0206dea4.h"
 
-extern void func_0206e184(u32 a, u32 b);
+extern void CARDi_UnlockResource(u32 a, u32 b);
 extern void CARDi_LockResource(u32 a, u32 b);
 extern s32 func_020640b8(u16 a);
 
 void func_0206df9c(u16 a) {
     func_020640b8(a);
-    func_0206e184(a, 1);
+    CARDi_UnlockResource(a, 1);
 }
 
 void func_0206df8c(u16 a) {
@@ -14,7 +14,7 @@ void func_0206df8c(u16 a) {
 }
 
 void func_0206df7c(u16 a) {
-    func_0206e184(a, 2);
+    CARDi_UnlockResource(a, 2);
 }
 
 s32 func_0206dea4(Unk0206dea4 *a) {

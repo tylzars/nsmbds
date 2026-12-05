@@ -24,7 +24,7 @@ u32 FSi_FindPath(FSFile *a, const u8 *b, FileCommandData *c, FileCommandData *d)
                 break;
             }
             if (h == ':') {
-                f = func_02069c50(b, g);
+                f = FS_FindArchive(b, g);
                 if (f == 0) {
                     return 0;
                 }

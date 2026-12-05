@@ -1303,8 +1303,8 @@ UnkStruct_020bdc78::UnkStruct_020bdc78() {
 void UnkStruct_020bdc78::func_ov000_020bdafc() {
     s32 i;
 
-    func_020613c8(0x80);
-    func_0206134c(0x100);
+    GX_SetBankForSubBG(0x80);
+    GX_SetBankForSubOBJ(0x100);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1f00;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;

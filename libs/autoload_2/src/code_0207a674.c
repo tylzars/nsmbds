@@ -23,11 +23,11 @@ extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void _Z13func_020045ecv(void);
 
-extern void func_020651b8(void);
+extern void OS_ExitThread(void);
 extern u16 func_02064080(OSLockWord *a);
 extern s32 func_02064120(u16 a);
-extern s32 func_02063fec(u16 a);
-extern void func_02065d0c(void);
+extern s32 OS_UnLockCartridge(u16 a);
+extern void DC_WaitWriteBufferEmpty(void);
 extern u16 WM_GetAllowedChannel(void);
 extern s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
@@ -49,20 +49,20 @@ void func_0207a674(Unk0207a674 *a) {
         e = OS_DisableInterrupts();
         if (a->mUnk_c0 == 0) {
             do {
-                func_02064e9c(&a->mUnk_00, 0);
+                OS_SetThreadPriority(&a->mUnk_00, 0);
                 OS_SleepThread((Unk02065528 *)0);
             } while (a->mUnk_c0 == 0);
         }
         q = a->mUnk_c0;
         a->mUnk_c0 = a->mUnk_c0->mUnk_00;
-        func_02064e9c(&a->mUnk_00, q->mUnk_04 >> 1);
+        OS_SetThreadPriority(&a->mUnk_00, q->mUnk_04 >> 1);
         OS_RestoreInterrupts(e);
         if (q->mUnk_08 != 0) {
             q->mUnk_08(q);
         }
         f = OS_DisableInterrupts();
         cb = q->mUnk_0c;
-        g = func_02064e94(&a->mUnk_00);
+        g = OS_GetThreadPriority(&a->mUnk_00);
         if (a->mUnk_c0 == 0) {
             h = 0;
         } else if (g < (a->mUnk_c0->mUnk_04 >> 1)) {
@@ -71,7 +71,7 @@ void func_0207a674(Unk0207a674 *a) {
             h = g;
         }
         if (h != g) {
-            func_02064e9c(&a->mUnk_00, h);
+            OS_SetThreadPriority(&a->mUnk_00, h);
         }
         q->mUnk_00 = 0;
         q->mUnk_04 = q->mUnk_04 & ~1;
@@ -83,7 +83,7 @@ void func_0207a674(Unk0207a674 *a) {
         }
         OS_RestoreInterrupts(f);
     }
-    func_020651b8();
+    OS_ExitThread();
 }
 
 s32 func_0207a78c(u32 a, void *b) {
@@ -647,7 +647,7 @@ s32 func_0207b868(s32 a, u16 b, void *c) {
     s32 r;
 
     DC_FlushRange(c, 4);
-    func_02065d0c();
+    DC_WaitWriteBufferEmpty();
     if (func_0207b9e4() == 0) {
         return 1;
     }
@@ -1149,7 +1149,7 @@ void func_0207c790(u32 a) {
 
 void func_0207c7f4(u16 a, Unk0207c81c *b) {
     if (b->mUnk_00 == 0) {
-        func_02063fec(a);
+        OS_UnLockCartridge(a);
     }
     OS_RestoreInterrupts(b->mUnk_04);
 }

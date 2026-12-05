@@ -36,8 +36,8 @@ void func_02005d04(void) {
     reg_GX_POWCNT |= 1;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    func_02061ac4(0x40);
-    func_020613c8(0x80);
+    GX_SetBankForBG(0x40);
+    GX_SetBankForSubBG(0x80);
     reg_GX_DISPCNT = ((reg_GX_DISPCNT) & ~0x1f00) | 0x200;
     reg_GXS_DB_DISPCNT = ((reg_GXS_DB_DISPCNT) & ~0x1f00) | 0x200;
     reg_G2_BG1CNT = ((reg_G2_BG1CNT) & 0x43) | 0x400;
@@ -55,7 +55,7 @@ void func_02005d04(void) {
     data_020859ec = (u16 *) G2_GetBG1ScrPtr();
     data_020859e8 = (u16 *) G2S_GetBG1ScrPtr();
     func_02005e68();
-    func_02060dec();
+    GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
@@ -122,7 +122,7 @@ void func_02005b34(void) {
         func_020061e4();
         c = e & 4;
         if (c && (b & 1) && c) {
-            if (func_01ffa6a0() == 31) {
+            if (OS_GetProcMode() == 31) {
                 Unk02044cc8 *g = data_0208b730;
                 Unk02044cc8 *h = data_0208b72c;
                 Unk02044cc8 *i = data_0208b720;
@@ -157,25 +157,25 @@ void func_02005ab0(void) {
     data_020859b0.mUnk_00 = NULL;
     data_020859a8.mUnk_04 = NULL;
     data_020859a8.mUnk_00 = NULL;
-    func_01ffa6f0(1, (void (*)(u32)) func_01ffd158);
+    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd158);
     data_02085998 = 1;
 }
 
 void func_02005a88(void) {
-    func_01ffa5d8();
-    func_01ffa6f0(1, (void (*)(u32)) func_01ffd158);
+    OS_DisableInterrupts_IrqAndFiq();
+    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd158);
     func_01ffa600();
 }
 
 void func_02005a60(void) {
-    func_01ffa5d8();
-    func_01ffa6f0(1, (void (*)(u32)) func_01ffd108);
+    OS_DisableInterrupts_IrqAndFiq();
+    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd108);
     func_01ffa600();
 }
 
 void func_02005a38(void) {
-    func_01ffa5d8();
-    func_01ffa6f0(1, (void (*)(u32)) func_01ffd0b4);
+    OS_DisableInterrupts_IrqAndFiq();
+    OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd0b4);
     func_01ffa600();
 }
 
@@ -200,7 +200,7 @@ void func_02005948(void) {
     data_020859b0.mUnk_00 = NULL;
     data_020859a8.mUnk_04 = NULL;
     data_020859a8.mUnk_00 = NULL;
-    func_01ffa6f0(1, (void (*)(u32)) func_020059a8);
+    OS_SetIrqFunction(1, (void (*)(u32)) func_020059a8);
     data_02085998 = 1;
 }
 

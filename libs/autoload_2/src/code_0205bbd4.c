@@ -8,7 +8,7 @@ extern u32 data_020853e0;
 extern u32 data_020853ec;
 
 
-void func_0205be80(Unk0205be80 *a, void *b, Unk0205be80C *c) {
+void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *a, void *b, Unk0205be80C *c) {
     u32 i;
 
     a->mUnk_0c = data_020853e0;

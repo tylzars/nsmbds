@@ -252,7 +252,7 @@ void func_02010834(Unk02010740 *a) {
     if (f == NULL) {
         return;
     }
-    e->mUnk_00 = func_01ffa9a0();
+    e->mUnk_00 = OS_GetTick();
     f(a->mUnk_00[a->mUnk_64].mUnk_0c);
     a->mUnk_00[a->mUnk_64].mUnk_14 = 2;
     a->mUnk_64 = a->mUnk_64 + 1;
@@ -300,7 +300,7 @@ BOOL func_020106d4(Unk020106d4 *a) {
     u64 d;
 
     if (a->mUnk_00 != 0) {
-        d = func_01ffa9a0() - a->mUnk_00;
+        d = OS_GetTick() - a->mUnk_00;
         if ((d << 6) / 0x1ff6210 > a->mUnk_10) {
             return 1;
         }

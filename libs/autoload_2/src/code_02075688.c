@@ -24,10 +24,10 @@ extern u8 data_02097ecc;
 extern u32 data_020848b0[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
-extern void func_02065d0c(void);
+extern void DC_WaitWriteBufferEmpty(void);
 extern u32 func_02078484(u32 a, s32 b, s32 c);
 extern void func_020045ec(void);
-extern s32 func_0207e344(s32 a, s32 b);
+extern s32 _u32_div_f(s32 a, s32 b);
 struct Unk02077340;
 extern void func_02078124(struct Unk02077340 *a, const void *b, u32 c, u16 d);
 extern s32 func_02078470(void);
@@ -198,7 +198,7 @@ Unk02097edcE *func_02076c8c(s32 a) {
 
 s32 func_02076c50(s32 a, u16 b, void *c) {
     DC_FlushRange(c, (a + 31) & ~31);
-    func_02065d0c();
+    DC_WaitWriteBufferEmpty();
     return func_02078484((u32) c, a, b);
 }
 
@@ -285,7 +285,7 @@ s32 func_02076718(FSFile *a, Unk02076170B *b, u32 c) {
             }
             opened = 1;
             FS_InitFile(&file);
-            FS_OpenFileDirect(&file, (FSArchive *) ((void *) func_02069c50((const u8 *) &data_02085750, 3)), 0,
+            FS_OpenFileDirect(&file, (FSArchive *) ((void *) FS_FindArchive((const u8 *) &data_02085750, 3)), 0,
                               base + 136, -1);
             a = &file;
             off = a->mPosition - a->mProp.w.mUnk_04;
@@ -576,7 +576,7 @@ s32 func_02076094(Unk02074b6cA *a, Unk02074b6cE *b) {
     do {
         s = &b->mUnk_00c[i];
         v = h[i] +
-            (u16) func_0207e344((sum = s->mUnk_08) + func_02076094_inline(data_0209804c) - 1, data_0209804c->mUnk_1318);
+            (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(data_0209804c) - 1, data_0209804c->mUnk_1318);
         if (func_02075dfc(i, s->mUnk_04, sum) == 0) {
             return 0;
         }

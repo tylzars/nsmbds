@@ -29,11 +29,11 @@ typedef struct Unk01ff8768 {
     /* 2e */ u16 mUnk_2e;
 } Unk01ff8768;
 
-void func_01ff8720(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagRS_(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff8768(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff87e4(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff88bc(Unk01ff8720 *a);
-void func_01ff88e0(Unk01ff8720 *a, Unk01ff8768 *b);
+void texmtxCalc_flagTR_(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff8924(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff89e4(Unk01ff8720 *a, Unk01ff8768 *b);
 void func_01ff8acc(Unk01ff8720 *a, Unk01ff8768 *b);

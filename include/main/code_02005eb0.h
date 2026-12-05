@@ -91,8 +91,8 @@ extern const char data_02026258[];
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 func_01ffa6a0(void);
-u32 func_0206621c(void);
+u32 OS_GetProcMode(void);
+u32 OS_GetDTCMAddress(void);
 #ifdef __cplusplus
 }
 #endif

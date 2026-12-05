@@ -18,13 +18,13 @@ typedef struct Unk0206c890 {
     /* 18 */ u32 mUnk_18;
 } Unk0206c890;
 
-void func_0206c648(u32 a, u32 b, u32 c);
+void MicCommonCallback(u32 a, u32 b, u32 c);
 u32 func_0206c788(void);
-u32 func_0206c798(void);
-u32 func_0206c7dc(void (*a)(u32, u32), u32 b);
-u32 func_0206c84c(Unk0206c890 *a);
-u32 func_0206c890(Unk0206c890 *a, void (*b)(u32, u32), u32 c);
-void func_0206ca00(void);
+u32 MIC_StopAutoSampling(void);
+u32 MIC_StopAutoSamplingAsync(void (*a)(u32, u32), u32 b);
+u32 MIC_StartAutoSampling(Unk0206c890 *a);
+u32 MIC_StartAutoSamplingAsync(Unk0206c890 *a, void (*b)(u32, u32), u32 c);
+void MIC_Init(void);
 void func_0206ca8c(PMSleepCallbackInfo *a);
 void func_0206caa4(PMSleepCallbackInfo *a);
 void func_0206cabc(PMSleepCallbackInfo *a);

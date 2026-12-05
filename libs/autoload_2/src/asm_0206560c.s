@@ -2,9 +2,9 @@
     .arm
 
 // Sets up the context at r0 for a start at r1 with the stack top r2.
-    .global func_0206560c
-    .type func_0206560c, @function
-func_0206560c:
+    .global ThreadInitContext
+    .type ThreadInitContext, @function
+ThreadInitContext:
     // the entry address plus 4 goes to 0x40
     add r1, r1, #4
     str r1, [r0, #64]
@@ -35,4 +35,4 @@ func_0206560c:
     str r1, [r0, #60]
     // done
     bx lr
-    .size func_0206560c, . - func_0206560c
+    .size ThreadInitContext, . - ThreadInitContext

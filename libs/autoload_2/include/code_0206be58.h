@@ -14,9 +14,9 @@ typedef struct Unk0206bf7c {
     /* 06 */ s16 mUnk_06;
 } Unk0206bf7c;
 
-u32 func_0206be58(void);
-void func_0206be68(u32 a, u32 b, Unk0206bab8 *c, u32 d);
-void func_0206bf7c(Unk0206bf7c *a);
+u32 TP_GetLatestIndexInAuto(void);
+void TP_RequestAutoSamplingStartAsync(u32 a, u32 b, Unk0206bab8 *c, u32 d);
+void TP_SetCalibrateParam(Unk0206bf7c *a);
 
 #ifdef __cplusplus
 }

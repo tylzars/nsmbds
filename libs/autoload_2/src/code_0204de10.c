@@ -297,7 +297,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             || (b == 29 && a == 6)) {
             w = w * p[2] / 127;
         }
-        func_0205dd10(&e->mUnk_00, w);
+        NNS_SndPlayerSetVolume(&e->mUnk_00, w);
     }
     return 1;
 }

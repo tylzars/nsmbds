@@ -13,10 +13,10 @@ typedef struct Unk02068474 {
     /* 20 */ s16 mUnk_20[16][18];
 } Unk02068474;
 
-u32 func_02068474(void);
-s32 func_020684a8(s32 a, s32 b);
-u32 func_020684fc(void);
-u16 func_02068534(s32 a);
+u32 SNDi_GetFinishedCommandTag(void);
+s32 SND_GetPlayerLocalVariable(s32 a, s32 b);
+u32 SND_GetPlayerStatus(void);
+u16 SND_CalcChannelVolume(s32 a);
 
 #ifdef __cplusplus
 }

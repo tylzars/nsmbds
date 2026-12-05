@@ -99,7 +99,7 @@ void func_0206f558(u32 a, Unk0206f558M *b, s32 c) {
         d = b->mUnk_00;
         if (d == 2 && b->mUnk_02 == 0) {
             e = p->mUnk_018[d];
-            func_0206fc28();
+            WM_Finish();
             if (e == 0) {
                 return;
             }

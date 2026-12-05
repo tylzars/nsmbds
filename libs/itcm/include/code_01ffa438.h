@@ -21,24 +21,24 @@ typedef struct Unk027e0414 {
 extern Unk027e0414 data_027e0414;
 extern void (*data_027e0394[])(u32 a, u32 b, u32 c);
 
-void func_01ffa7ec(void);
+void PXIi_HandlerRecvFifoNotEmpty(void);
 void func_01ffa7d8(void);
 void OS_SpinWait(u32 a);
-void func_01ffa78c(u32 a, void (*b)(u32), u32 c);
-void func_01ffa6f0(u32 a, void (*b)(u32));
-u32 func_01ffa6d8(u32 a);
+void OSi_EnterDmaCallback(u32 a, void (*b)(u32), u32 c);
+void OS_SetIrqFunction(u32 a, void (*b)(u32));
+u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
 u32 OS_RestoreInterrupts(u32 a);
 u32 func_01ffa6b8(void);
-void func_01ffa6ac(void);
-u32 func_01ffa6a0(void);
-void (*func_01ffa614(u32 a))(u32);
+void OS_Halt(void);
+u32 OS_GetProcMode(void);
+void (*OS_GetIrqFunction(u32 a))(u32);
 u32 func_01ffa600(void);
-u32 func_01ffa5ec(void);
-u32 func_01ffa5d8(void);
+u32 OS_EnableInterrupts(void);
+u32 OS_DisableInterrupts_IrqAndFiq(void);
 u32 OS_DisableInterrupts(void);
-void func_01ffa4fc(u32 a);
-void func_01ffa4ac(u32 a, u8 *b, u32 c, u32 d);
-void func_01ffa438(u32 a);
+void MIi_FIFOCallback(u32 a);
+void StartDmaTransfer(u32 a, u8 *b, u32 c, u32 d);
+void MIi_DMACallback(u32 a);
 
 #ifdef __cplusplus
 }

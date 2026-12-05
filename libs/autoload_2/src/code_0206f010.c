@@ -8,11 +8,11 @@
 extern Unk0206dfdc data_020962e0;
 
 extern void OS_SpinWait(u32 a);
-extern void func_02065d0c(void);
+extern void DC_WaitWriteBufferEmpty(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern void WaitByLoop(s32 a);
-extern void func_0206f3dc(u32 a, u32 b, s32 c);
+extern void CARDi_PulledOutCallback(u32 a, u32 b, s32 c);
 
 void func_0206f30c(u32 a) {
     volatile u32 b;
@@ -29,7 +29,7 @@ void func_0206f30c(u32 a) {
         return;
     }
     c = OS_DisableInterrupts();
-    func_0206f3dc(14, 17, 0);
+    CARDi_PulledOutCallback(14, 17, 0);
     OS_RestoreInterrupts(c);
 }
 
@@ -42,7 +42,7 @@ void func_0206f2a8(u32 a, u32 b) {
     } while (PXI_SendWordByFifo(14, a, 0) != 0);
 }
 
-void func_0206f258(u32 a, u32 b, s32 c) {
+void CARDi_OnFifoRecv(u32 a, u32 b, s32 c) {
     Unk0206dfdc *d;
     Unk02064dd8 *e;
     Unk0206dfdc *f;
@@ -56,10 +56,10 @@ void func_0206f258(u32 a, u32 b, s32 c) {
     d = &data_020962e0;
     f->mUnk_114 &= ~0x20;
     e = f->mUnk_104;
-    func_02064fcc(e);
+    OS_WakeupThreadDirect(e);
 }
 
-void func_0206f1fc(void *a) {
+void CARDi_TaskThread(void *a) {
     u32 f = 0;
     Unk0206dfdc *d = &data_020962e0;
     u32 g;
@@ -99,7 +99,7 @@ s32 func_0206f0a8(Unk0206dfdc *a, u32 b, s32 c) {
         func_0206f0a8(a, 0, 1);
     }
     DC_FlushRange(a->mUnk_00, 0x60);
-    func_02065d0c();
+    DC_WaitWriteBufferEmpty();
     g = 11;
     h = 1;
     i = 0;
@@ -128,7 +128,7 @@ s32 func_0206f0a8(Unk0206dfdc *a, u32 b, s32 c) {
     return a->mUnk_00->mUnk_00 == 0;
 }
 
-s32 func_0206f010(Unk0206ebdc *a) {
+s32 CARDi_ReadFromCache(Unk0206ebdc *a) {
     Unk0206dfdc *d = &data_020962e0;
     u32 b = (u32) d->mUnk_1c & -512;
     u32 c;

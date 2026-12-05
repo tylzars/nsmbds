@@ -19,7 +19,7 @@ typedef struct Unk0206ae18 {
 
 void FS_EndOverlay(FSOverlayInfo *a);
 void FS_StartOverlay(FSOverlayInfo *a);
-u32 func_0206ae18(const Unk0206ae18 *a, const u8 *b, u32 c);
+u32 FSi_CompareDigest(const Unk0206ae18 *a, const u8 *b, u32 c);
 
 #ifdef __cplusplus
 }

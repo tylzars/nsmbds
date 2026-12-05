@@ -4,7 +4,7 @@
 
 extern Unk0206d1cc data_020961e8;
 
-s32 func_0206d68c(void) {
+s32 PMi_Lock(void) {
     u32 a = OS_DisableInterrupts();
 
     if (data_020961e8.mUnk_00 != 0) {

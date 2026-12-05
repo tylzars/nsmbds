@@ -100,11 +100,11 @@ void func_02024244(u32 a, u32 b) {
     reg_GXS_DB_DISPCNT &= ~0x1f00;
     func_02023bd0();
     func_02024ee0();
-    func_02061ac4(1);
-    func_02061958(0x60);
-    func_020613c8(4);
-    func_0206134c(8);
-    func_02060d78(1, 0, 0);
+    GX_SetBankForBG(1);
+    GX_SetBankForOBJ(0x60);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubOBJ(8);
+    GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT &= 0xffcfffef;
     reg_GXS_DB_DISPCNT &= 0xffcfffef;

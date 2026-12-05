@@ -135,8 +135,8 @@ s32 UnkStruct_020ce6c4::func_v0() {
         func_02011e7c(109, 0);
     } else {
         GXS_SetGraphicsMode(0);
-        func_020613c8(128);
-        func_0206134c(256);
+        GX_SetBankForSubBG(128);
+        GX_SetBankForSubOBJ(256);
         func_ov009_020d34a0();
         func_ov000_020bd63c();
         func_ov000_020bd604();
@@ -2314,12 +2314,12 @@ void Unk020dbbb0::func_ov009_020ce35c(UnkStruct_020ce6c4 *a) {
     func_020611b4();
     func_0206118c();
     func_02061164();
-    func_02061588(6);
-    func_02061ac4(8);
-    func_02061494(16);
-    func_02061958(1);
-    func_02061844(64);
-    func_0206178c(32);
+    GX_SetBankForTex(6);
+    GX_SetBankForBG(8);
+    GX_SetBankForTexPltt(16);
+    GX_SetBankForOBJ(1);
+    GX_SetBankForBGExtPltt(64);
+    GX_SetBankForOBJExtPltt(32);
     reg_G2_BG0CNT &= ~0x40;
     reg_G2_BG1CNT &= ~0x40;
     reg_G2_BG2CNT &= ~0x40;
@@ -2328,7 +2328,7 @@ void Unk020dbbb0::func_ov009_020ce35c(UnkStruct_020ce6c4 *a) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x400060 | 0x20;
     func_02056f40(2, 1);
     func_020571c4(0x10000, 1);
-    func_02060d78(1, 5, 1);
+    GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT |= 0x8000;
     GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
     data_02085a88 = 31;
@@ -2469,13 +2469,13 @@ void Unk020dbbb0::func_ov009_020cddb0() {
     func_02008784(0x167, a + 0x400);
     func_02008784(0x144, a + 0x1000);
     func_02007684(a, 0x2000);
-    func_02063450();
-    func_020633d0(a + 0x400, 0x4400, 0x1c00);
-    func_0206336c();
+    GX_BeginLoadBGExtPltt();
+    GX_LoadBGExtPltt(a + 0x400, 0x4400, 0x1c00);
+    GX_EndLoadBGExtPltt();
     func_02007684(a, 0x2000);
-    func_02063450();
-    func_020633d0(a + 0x400, 0x6400, 0x1c00);
-    func_0206336c();
+    GX_BeginLoadBGExtPltt();
+    GX_LoadBGExtPltt(a + 0x400, 0x6400, 0x1c00);
+    GX_EndLoadBGExtPltt();
     u16 *b = (u16 *) func_02045040(data_0208b730, 0x2000, -4);
     func_02008784(0x1bf, b);
     u8 *c = (u8 *) G2_GetBG1ScrPtr();

@@ -20,9 +20,9 @@ extern Unk020942ac *data_020942ac;
 extern Unk020942b4 data_020942b4;
 
 void OS_WakeupThread(Unk01ff85c8 *a);
-Unk01ff8548 *func_01ff85c8(Unk01ff85c8 *a);
-void func_01ff85fc(void);
-Unk01ff8548 *func_01ff86e8(void);
+Unk01ff8548 *OSi_RemoveLinkFromQueue(Unk01ff85c8 *a);
+void OSi_RescheduleThread(void);
+Unk01ff8548 *OS_SelectThread(void);
 void func_01ff8714(Unk01ff85c8 *a);
 
 #ifdef __cplusplus

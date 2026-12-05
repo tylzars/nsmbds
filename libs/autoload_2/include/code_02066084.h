@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_02066084(void);
-void func_02066104(void);
+void OS_InitArenaEx(void);
+void OS_InitArena(void);
 
 #ifdef __cplusplus
 }

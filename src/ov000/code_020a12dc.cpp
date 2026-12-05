@@ -217,12 +217,12 @@ void func_ov000_020a3168(void) {
         func_0206118c();
         func_02061164();
     }
-    func_02061588(6);
-    func_02061ac4(8);
-    func_02061494(0x10);
-    func_02061958(1);
-    func_02061844(0x40);
-    func_0206178c(0x20);
+    GX_SetBankForTex(6);
+    GX_SetBankForBG(8);
+    GX_SetBankForTexPltt(0x10);
+    GX_SetBankForOBJ(1);
+    GX_SetBankForBGExtPltt(0x40);
+    GX_SetBankForOBJExtPltt(0x20);
     reg_G2_BG0CNT &= ~0x40;
     reg_G2_BG1CNT &= ~0x40;
     reg_G2_BG2CNT &= ~0x40;

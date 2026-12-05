@@ -138,7 +138,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cc6b0() {
         p3++;
         r3++;
     } while (q3 < e3);
-    u16 n = func_01ffcedc(v2, mUnk_478 * 30);
+    u16 n = FX_Atan2Idx(v2, mUnk_478 * 30);
     mUnk_486 = data_02080304[(n >> 4) * 2 + 1];
 }
 
@@ -227,7 +227,7 @@ void UnkStruct_020cc2e0B::func_ov010_020cc400() {
 
 void UnkStruct_020cc2e0B::func_ov010_020cc32c(s32 *a, s32 *b, u16 *c, s32 d) {
     Unk020cc4cc *p = mUnk_10;
-    u16 r = func_01ffcedc(p[30].mUnk_10 - p[25].mUnk_10, p[25].mUnk_14 - p[30].mUnk_14);
+    u16 r = FX_Atan2Idx(p[30].mUnk_10 - p[25].mUnk_10, p[25].mUnk_14 - p[30].mUnk_14);
     s32 e;
     s32 f;
     *c = r;

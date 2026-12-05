@@ -64,7 +64,7 @@ void func_02023544(void) {
     OS_EnableIrqMask(1);
     reg_OS_IME;
     reg_OS_IME = 1;
-    func_01ffa5ec();
+    OS_EnableInterrupts();
     GX_VBlankIntr(1);
     a = func_02046c88();
     func_0204c8fc();

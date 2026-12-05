@@ -3,9 +3,9 @@
 #include "code_020695c8.h"
 #include "code_02068e30.h"
 
-extern s32 func_020694b8(FSFile *a);
-extern s32 func_0206929c(FSFile *a);
-extern s32 func_02068edc(FSFile *a);
+extern s32 FSi_ReadDirCommand(FSFile *a);
+extern s32 FSi_FindPathCommand(FSFile *a);
+extern s32 FSi_GetPathCommand(FSFile *a);
 extern s32 FSi_OpenFileFastCommand(FSFile *a);
 extern s32 FSi_OpenFileDirectCommand(FSFile *a);
 
@@ -13,9 +13,9 @@ s32 (*data_0208484c[9])(FSFile *a) = {
     FSi_ReadFileCommand,
     FSi_WriteFileCommand,
     FSi_SeekDirCommand,
-    func_020694b8,
-    func_0206929c,
-    func_02068edc,
+    FSi_ReadDirCommand,
+    FSi_FindPathCommand,
+    FSi_GetPathCommand,
     FSi_OpenFileFastCommand,
     FSi_OpenFileDirectCommand,
     (s32(*)(FSFile * a)) func_02068e30,

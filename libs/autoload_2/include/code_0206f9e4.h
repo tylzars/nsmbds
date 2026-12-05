@@ -62,10 +62,10 @@ s32 func_0206fa6c(void *a, u32 b);
 s32 func_0206fae4(u32 a, u16 b, ...);
 Unk0206fae4 *func_0206fb9c(void);
 void WMi_SetCallbackTable(u32 a, void (*b)(void *));
-s32 func_0206fc28(void);
+s32 WM_Finish(void);
 s32 func_0206fc9c(void *a, u16 b, u32 c);
 s32 WM_Init(void *a, u16 b);
-u16 func_0206fec4(void);
+u16 WM_GetNextTgid(void);
 
 #ifdef __cplusplus
 }

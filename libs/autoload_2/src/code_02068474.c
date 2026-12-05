@@ -4,7 +4,7 @@
 extern Unk02068474 *data_020960e0;
 extern u8 data_02084578[];
 
-u16 func_02068534(s32 a) {
+u16 SND_CalcChannelVolume(s32 a) {
     u32 b;
     u32 h;
 
@@ -26,17 +26,17 @@ u16 func_02068534(s32 a) {
     return b | (h << 8);
 }
 
-u32 func_020684fc(void) {
+u32 SND_GetPlayerStatus(void) {
     DC_InvalidateRange(&data_020960e0->mUnk_04, 4);
     return data_020960e0->mUnk_04;
 }
 
-s32 func_020684a8(s32 a, s32 b) {
+s32 SND_GetPlayerLocalVariable(s32 a, s32 b) {
     DC_InvalidateRange(&data_020960e0->mUnk_20[a][b], 2);
     return data_020960e0->mUnk_20[a][b];
 }
 
-u32 func_02068474(void) {
+u32 SNDi_GetFinishedCommandTag(void) {
     DC_InvalidateRange(data_020960e0, 4);
     return data_020960e0->mUnk_00;
 }

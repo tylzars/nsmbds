@@ -4,7 +4,7 @@
 
 extern FileCommandData data_020960ec;
 
-u32 func_0206a230(const u8 *a) {
+u32 FS_ChangeDir(const u8 *a) {
     FSFile b;
     FileCommandData c;
 

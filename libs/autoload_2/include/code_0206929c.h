@@ -14,8 +14,8 @@ struct FSDirEntry {
     /* 14 */ u8 mUnk_14[0x80];
 };
 
-s32 func_0206929c(FSFile *a);
-s32 func_020694b8(FSFile *a);
+s32 FSi_FindPathCommand(FSFile *a);
+s32 FSi_ReadDirCommand(FSFile *a);
 
 #ifdef __cplusplus
 }

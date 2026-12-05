@@ -6,7 +6,7 @@
 extern Unk020942b4 data_020942b4;
 
 
-void func_02065b9c(Unk02065a28 *a) {
+void OS_LockMutex(Unk02065a28 *a) {
     u32 b = OS_DisableInterrupts();
     Unk02064dd8 *c = data_020942b4.mUnk_04;
 
@@ -14,7 +14,7 @@ void func_02065b9c(Unk02065a28 *a) {
         if (a->mUnk_08 == 0) {
             a->mUnk_08 = c;
             a->mUnk_0c = a->mUnk_0c + 1;
-            func_02065a4c(c, a);
+            OSi_EnqueueTail(c, a);
             break;
         }
         if (a->mUnk_08 == c) {
@@ -28,14 +28,14 @@ void func_02065b9c(Unk02065a28 *a) {
     OS_RestoreInterrupts(b);
 }
 
-void func_02065b2c(Unk02065a28 *a) {
+void OS_UnlockMutex(Unk02065a28 *a) {
     u32 b = OS_DisableInterrupts();
     Unk02064dd8 *c = data_020942b4.mUnk_04;
 
     if (a->mUnk_08 == c) {
         a->mUnk_0c = a->mUnk_0c - 1;
         if (a->mUnk_0c == 0) {
-            func_02065a28(c, a);
+            OSi_DequeueItem(c, a);
             a->mUnk_08 = 0;
             OS_WakeupThread((Unk01ff85c8 *)a);
         }
@@ -43,7 +43,7 @@ void func_02065b2c(Unk02065a28 *a) {
     OS_RestoreInterrupts(b);
 }
 
-void func_02065ae4(Unk02064dd8 *a) {
+void OSi_UnlockAllMutex(Unk02064dd8 *a) {
     Unk02065a28 *b;
 
     while (a->mUnk_88 != 0) {
@@ -54,7 +54,7 @@ void func_02065ae4(Unk02064dd8 *a) {
     }
 }
 
-s32 func_02065a70(Unk02065a28 *a) {
+s32 OS_TryLockMutex(Unk02065a28 *a) {
     u32 b = OS_DisableInterrupts();
     Unk02064dd8 *c = data_020942b4.mUnk_04;
     s32 d;
@@ -62,7 +62,7 @@ s32 func_02065a70(Unk02065a28 *a) {
     if (a->mUnk_08 == 0) {
         a->mUnk_08 = c;
         a->mUnk_0c = a->mUnk_0c + 1;
-        func_02065a4c(c, a);
+        OSi_EnqueueTail(c, a);
         d = 1;
     } else if (a->mUnk_08 == c) {
         a->mUnk_0c = a->mUnk_0c + 1;
@@ -74,7 +74,7 @@ s32 func_02065a70(Unk02065a28 *a) {
     return d;
 }
 
-void func_02065a4c(Unk02064dd8 *a, Unk02065a28 *b) {
+void OSi_EnqueueTail(Unk02064dd8 *a, Unk02065a28 *b) {
     Unk02065a28 *c = a->mUnk_8c;
 
     if (c == 0) {
@@ -87,7 +87,7 @@ void func_02065a4c(Unk02064dd8 *a, Unk02065a28 *b) {
     a->mUnk_8c = b;
 }
 
-void func_02065a28(Unk02064dd8 *a, Unk02065a28 *b) {
+void OSi_DequeueItem(Unk02064dd8 *a, Unk02065a28 *b) {
     Unk02065a28 *c = b->mUnk_10;
     Unk02065a28 *d = b->mUnk_14;
 
