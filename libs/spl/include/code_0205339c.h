@@ -6,6 +6,10 @@
 extern "C" {
 #endif
 
+typedef struct MtxFx22 {
+    /* 00 */ s32 mElements[4];
+} MtxFx22;
+
 // Three rows of three words.
 typedef struct MtxFx33 {
     union {

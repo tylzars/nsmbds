@@ -3,29 +3,29 @@
 #include "main/code_0200da60.h"
 
 BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
-    s32 m[4];
+    MtxFx22 m;
     s32 p;
     u16 r;
-    MTX_Identity22_((MtxFx22 *) m);
+    MTX_Identity22_(&m);
     if (g != 0) {
-        m[0] = func_01ffc9c0(m[0], g[1]);
-        m[3] = func_01ffc9c0(m[3], g[2]);
+        m.mElements[0] = func_01ffc9c0(m.mElements[0], g[1]);
+        m.mElements[3] = func_01ffc9c0(m.mElements[3], g[2]);
     }
-    if (d & 4 || m[0] == 0x1000 && m[3] == 0x1000 && h == 0) {
+    if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
         return func_0200c32c(a, b, c, d, e, f, j);
     }
     r = (d & 3) << 12;
     if ((a->mUnk_02 ^ r) & 0x1000) {
-        m[0] = -m[0];
+        m.mElements[0] = -m.mElements[0];
     }
     if ((a->mUnk_02 ^ r) & 0x2000) {
-        m[3] = -m[3];
+        m.mElements[3] = -m.mElements[3];
     }
-    p = m[0];
+    p = m.mElements[0];
     if (p < 0) {
         p = -p;
     }
-    if (p < 0x1000 || (m[3] < 0 ? -m[3] : m[3]) < 0x1000 || h != 0) {
+    if (p < 0x1000 || (m.mElements[3] < 0 ? -m.mElements[3] : m.mElements[3]) < 0x1000 || h != 0) {
         Unk0200c600A v;
         v.mUnk_00 = 0;
         v.mUnk_02 = 0;
@@ -34,9 +34,9 @@ BOOL func_0200c600(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16
             v.mUnk_02 = i->mUnk_02;
         }
         Unk0200c600A w = v;
-        return func_0200b8c8(a, b, c, d, e, f, m, h, (Unk0200c600 *) &w, j);
+        return func_0200b8c8(a, b, c, d, e, f, m.mElements, h, (Unk0200c600 *) &w, j);
     } else {
-        return func_0200bed4(a, b, c, d, e, f, m, j);
+        return func_0200bed4(a, b, c, d, e, f, m.mElements, j);
     }
 }
 

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-
-struct MtxFx22;
+#include "code_01ffaa50.h"
+#include "code_01ffc968.h"
 
 struct Unk0200bed4A {
     void func_ov127_02099c7c(s32 b, s32 c, void *d);
@@ -100,11 +100,6 @@ extern u16 data_020876ec;
 extern u16 data_020876e0;
 extern u16 data_020876f0;
 extern const Unk02026314 data_02026314[12];
-
-extern "C" {
-s32 func_01ffc9c0(s32 a, s32 b);
-void MTX_Identity22_(struct MtxFx22 *dst);
-}
 
 BOOL func_0200b8c8(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j);
 BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 j);
