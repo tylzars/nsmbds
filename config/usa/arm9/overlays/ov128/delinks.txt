@@ -35,10 +35,16 @@ src/ov128/code_020be344_ov128.cpp:
 
 // provisional: file name and boundaries
 src/ov128/code_020bff00_ov128.cpp:
-    .text       start:0x020bff00 end:0x020c4298
     .init       start:0x020fbdf4 end:0x020fc0d0
     .ctor       start:0x020fdda0 end:0x020fdda4
     .rodata     start:0x020fb2cc end:0x020fb340
+    .text       start:0x020bff00 end:0x020c2740
+    .data       start:0x020fe6d4 end:0x020fe6f0
+
+// provisional: file name and boundaries
+src/ov128/code_020c2740_ov128.cpp:
+    .text       start:0x020c2740 end:0x020c4298
+    .rodata     start:0x020fb340 end:0x020fb3dc
 
 // provisional: file name and boundaries
 src/ov128/code_020c4298_ov128.cpp:
@@ -104,8 +110,8 @@ src/ov128/code_020d4838_ov128.cpp:
 // provisional: file name and boundaries
 src/ov128/code_020d4a54_ov128.cpp:
     .text       start:0x020d4a54 end:0x020d5a10
-    .data       start:0x020ff378 end:0x020ff45c
     .bss        start:0x02105ed4 end:0x02105ee4
+    .data       start:0x020ff370 end:0x020ff45c
 
 // provisional: file name and boundaries
 src/ov128/code_020d5a10_ov128.cpp:
@@ -173,8 +179,8 @@ src/ov128/code_020e90c0_ov128.cpp:
 src/ov128/code_020ec94c_ov128.cpp:
     .text       start:0x020ec94c end:0x020ee5b0
     .rodata     start:0x020fbbf0 end:0x020fbc18
-    .data       start:0x021006f0 end:0x021007b0
     .bss        start:0x021064e8 end:0x021064fc
+    .data       start:0x021006c4 end:0x021007b0
 
 // provisional: file name and boundaries
 src/ov128/code_020ee5b0_ov128.cpp:
@@ -188,13 +194,13 @@ src/ov128/code_020ee5b0_ov128.cpp:
 // provisional: file name and boundaries
 src/ov128/code_020f31d8_ov128.cpp:
     .text       start:0x020f31d8 end:0x020f55ac
-    .data       start:0x0210092c end:0x021009ec
     .bss        start:0x0210658c end:0x02106594
+    .data       start:0x021008dc end:0x021009ec
 
 // provisional: file name and boundaries
 src/ov128/code_020f55ac_ov128.cpp:
     .text       start:0x020f55ac end:0x020f7968
-    .data       start:0x02100a34 end:0x02100ae8
+    .data       start:0x021009ec end:0x02100ae8
 
 // provisional: file name and boundaries
 src/ov128/code_020f7968_ov128.cpp:

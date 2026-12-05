@@ -77,10 +77,10 @@ extern UnkStruct_020c2008 *data_ov128_02104de8[5];
 extern Unk020c2740Fn data_ov128_020fe720;
 extern Unk020c2740Fn data_ov128_020fe718;
 extern Unk020c2740Fn data_ov128_020fe710;
-extern s32 data_ov128_020fb39c[16];
-extern u16 data_ov128_020fb34c[];
-extern u16 data_ov128_020fb354[];
-extern s32 data_ov128_020fb35c[];
+extern const s32 data_ov128_020fb39c[16];
+extern const u16 data_ov128_020fb34c[4];
+extern const u16 data_ov128_020fb354[4];
+extern const s32 data_ov128_020fb35c[16];
 extern u8 data_ov128_020fe748[];
 extern u8 data_ov128_020fe728[];
 

@@ -9,6 +9,7 @@
 #include "ov127/code_0209ce28_ov127.h"
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov130/unk_types.h"
+#include "ov127/code_020a4f6c_ov127.h"
 #include "main/code_020030d8.h"
 #include "main/code_020249dc.h"
 #include "main/code_0200bed4.h"
@@ -551,22 +552,7 @@ extern UnkStruct_020db4a4 *data_ov128_021060f0;
 extern UnkStruct_020db4a4 *data_ov128_021060ec;
 extern UnkStruct_020db4a4 *data_ov128_021060f8;
 
-class UnkStruct_ov128_020a4f78D {
-public:
-    UnkStruct_ov128_020a4f78D();
-    virtual UnkStruct_02039208 *func_v0() = 0;
-    virtual UnkStruct_02039208 *func_v1() = 0;
-    virtual UnkStruct_02039208 *func_v2() = 0;
-    virtual BOOL func_v3() = 0;
-    virtual void func_v4();
-
-    /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 mUnk_1c;
-};
-
-class UnkStruct_020c2008 : public UnkStruct_ov128_020a4f78D {
+class UnkStruct_020c2008 : public UnkStruct_020a4f78 {
 public:
     UnkStruct_020c2008();
     ~UnkStruct_020c2008();
@@ -724,11 +710,11 @@ public:
     /* 3a */ u8 mUnk_3a;
 };
 
-extern s16 data_ov128_020fb340;
+extern const s16 data_ov128_020fb340[2];
 
-extern s16 data_ov128_020fb344;
+extern const s16 data_ov128_020fb344[2];
 
-extern s16 data_ov128_020fb348;
+extern const s16 data_ov128_020fb348[2];
 
 extern s32 data_ov128_020fe3bc;
 
@@ -863,7 +849,6 @@ extern u32 data_ov128_021064f4;
 
 extern s32 data_ov128_021064f8;
 
-extern s32 data_ov128_021006c4;
 
 extern const u16 data_ov128_020fbbf8[];
 

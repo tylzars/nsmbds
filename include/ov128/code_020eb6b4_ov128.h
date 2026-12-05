@@ -50,11 +50,6 @@ public:
 
 class UnkStruct_020ee494;
 typedef void (UnkStruct_020ee494::*Unk020ee494Fn)();
-extern Unk020ee494Fn data_ov128_021006c8;
-extern Unk020ee494Fn data_ov128_021006d0;
-extern Unk020ee494Fn data_ov128_021006d8;
-extern Unk020ee494Fn data_ov128_021006e0;
-extern Unk020ee494Fn data_ov128_021006e8;
 
 class UnkStruct_020ee494 : public UnkStruct_020bb4d0 {
 public:

@@ -1,6 +1,9 @@
 #include "main/code_02017a90.h"
 #include "main/code_02016e98.h"
 #include "main/code_020119e8.h"
+#include "main/code_02016268.h"
+
+UnkStruct_02017768 *data_0208adbc;
 
 static inline void *func_02017a90_inline1() {
     return (void *) 0x6400000;
@@ -126,6 +129,8 @@ void UnkStruct_02017768::func_02017e2c(u32 b, u32 c) {
 void UnkStruct_02017768::func_02017e14(s32 *a) {
     func_020179a0(a, 0xeb8, 0);
 }
+
+UnkStruct_02016428 data_0208adcc;
 
 const Unk020148b4C data_020266c8[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000},
                                        {0x8, 0x0, 0x20, 0x0, 0xc0004000},

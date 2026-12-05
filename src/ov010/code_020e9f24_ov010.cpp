@@ -355,7 +355,7 @@ void UnkStruct_020e9f24::func_ov010_020e9fb0() {
 
 void UnkStruct_020e9f24::func_ov010_020e9f7c() {
     if (mUnk_00 != 0) {
-        mUnk_00->func_ov010_020e9dcc(data_ov010_02126f4c, 0);
+        mUnk_00->func_ov010_020e9dcc((Unk02126d18FnA) &UnkStruct_02126d18::func_ov010_020e9c8c, 0);
         mUnk_00 = 0;
     }
 }
