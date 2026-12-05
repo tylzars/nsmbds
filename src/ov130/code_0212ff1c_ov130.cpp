@@ -604,7 +604,7 @@ void UnkStruct_02138de4::func_ov130_02130680() {
     data_ov130_02137dec = data_ov130_02137df8[data_ov130_02137df0].mUnk_02;
     data_ov130_02137de0 = data_ov130_02137df8[data_ov130_02137df0].mUnk_04;
     data_ov130_02137de8 = data_ov130_02137df8[data_ov130_02137df0].mUnk_06;
-    data_ov130_021395e4 = *(u8 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_08)[data_ov130_02137df0];
+    data_ov130_021395e4 = data_ov130_02137df8[data_ov130_02137df0].mUnk_08;
     func_ov130_02131538(v1);
     func_ov130_021232bc(15);
     func_02024ad0(&data_ov130_0213ad08);

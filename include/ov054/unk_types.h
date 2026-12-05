@@ -1018,6 +1018,9 @@ public:
     BOOL func_ov054_02166bf0();
     BOOL func_ov054_02166cb8();
     BOOL func_ov054_02166d14(s32 a);
+    static void *operator new(unsigned long a) {
+        return func_0204c0d0(a);
+    }
     static void operator delete(void *a) {
         func_0204c0b8(a);
     }

@@ -14,7 +14,7 @@
 
 class UnkStruct_02039208;
 class UnkStruct_021284e8;
-struct Unk02166f24;
+class UnkStruct_02170528;
 
 class UnkStruct_0212c2e4 : public UnkStruct_020a11a8 {
 public:
@@ -201,8 +201,8 @@ public:
     /* 7c1 */ u8 mUnk_7c1;
     /* 7c2 */ u8 mUnk_7c2;
     /* 7c3 */ u8 pad_7c3;
-    /* 7c4 */ Unk02166f24 *mUnk_7c4;
-    /* 7c8 */ Unk02166f24 *mUnk_7c8;
+    /* 7c4 */ UnkStruct_02170528 *mUnk_7c4;
+    /* 7c8 */ UnkStruct_02170528 *mUnk_7c8;
     /* 7cc */ s32 *mUnk_7cc;
     /* 7d0 */ void *mUnk_7d0;
     /* 7d4 */ u32 mUnk_7d4;

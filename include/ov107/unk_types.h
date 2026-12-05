@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov054/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_020030d8.h"
 #include "main/code_02018b1c.h"
@@ -28,9 +29,6 @@ struct Unk0218a3b0A {
 
 class UnkStruct_ov107_02160bd4D {
 public:
-    BOOL func_ov054_02160c7c(u32 a);
-    void func_ov054_0216159c(UnkStruct_02039208 *a, s32 b);
-    void func_ov054_0216160c(u8 a, s32 b);
 
     /* 000 */ UnkStruct_02018b68 mUnk_000;
     /* 008 */ u8 pad_008[0x1c - 0x8];

@@ -102,7 +102,7 @@ void func_ov130_02123904(void) {
 void func_ov130_02123824(s32 a) {
     func_0205d218();
     data_ov130_02139650 = func_0205f45c(func_02044a6c(0x100000), 0x100000);
-    if (func_0205f034(&data_ov130_02139670, (char *) (a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat"),
+    if (func_0205f034(&data_ov130_02139670, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat",
                       data_ov130_02139650, 0) == 0) {
         if (func_02046c88() != 0) {
             OS_ExitThread();

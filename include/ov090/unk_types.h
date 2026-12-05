@@ -4,6 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov000/unk_types.h"
 #include "ov010/unk_types.h"
+#include "ov054/unk_types.h"
 #include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
@@ -30,13 +31,6 @@ extern Unk02184dccFn data_ov090_021855e0;
 extern Unk02184dccFn data_ov090_021855e8;
 extern const u32 data_ov090_02184bc8[];
 extern const Unk0216c014 data_ov090_02184bd0;
-
-class UnkStruct_ov090_02160bd4D {
-public:
-    void func_ov054_02160bd4(u8 a, s32 b, u32 c, s32 d);
-    BOOL func_ov054_02160c7c(u32 a);
-    void func_ov054_02160cc4(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, s32 *d, void *e, s32 f);
-};
 
 BOOL func_ov054_02160ca8(u32 a);
 

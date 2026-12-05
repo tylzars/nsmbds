@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov010/unk_types.h"
+#include "ov054/unk_types.h"
 #include "ov010/code_020fad9c.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a3e04.h"
@@ -16,13 +17,6 @@
 #include "main/code_02009560.h"
 #include "code_0204baf0.h"
 
-typedef struct Unk02166f24 {
-    /* 00 */ u8 pad_00[0xb4];
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 mUnk_bc;
-} Unk02166f24;
-
 extern u16 data_ov000_020caa2c;
 extern u16 data_ov000_020caa30;
 extern u8 data_ov010_0212ae75[][4];
@@ -35,7 +29,4 @@ extern Unk02020608Fn1 data_ov010_021278d8;
 extern Unk02020608Fn1 data_ov010_02127aa0;
 extern Unk020a47a0 data_ov010_0212288c;
 extern u32 data_ov010_02122690[];
-
-Unk02166f24 *func_ov054_02166f24(Unk02166f24 *a);
-BOOL func_ov054_02166d14(Unk02166f24 *a, s32 b);
 

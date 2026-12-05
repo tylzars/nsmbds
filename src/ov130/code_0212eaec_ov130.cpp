@@ -288,8 +288,7 @@ s32 UnkStruct_02138d48::func_v6() {
                                     data_ov130_02137dec = data_ov130_02137df8[v6].mUnk_02;
                                     data_ov130_02137de0 = data_ov130_02137df8[v6].mUnk_04;
                                     data_ov130_02137de8 = data_ov130_02137df8[v6].mUnk_06;
-                                    data_ov130_021395e4 =
-                                        *(u8 *) &((Unk02137df8 *) &data_ov130_02137df8[0].mUnk_08)[v6];
+                                    data_ov130_021395e4 = data_ov130_02137df8[v6].mUnk_08;
                                     break;
                                 }
                                 v6 = v6 + 1;

@@ -1142,7 +1142,7 @@ extern char *data_ov130_02138980[];
 
 extern u8 data_ov130_0213ac64;
 
-extern u8 data_ov130_02138a24[];
+extern u8 data_ov130_02138a24[][2];
 
 extern s16 data_ov130_02138a30[][2];
 
@@ -1220,7 +1220,7 @@ extern u8 data_ov130_0213951c[];
 extern u16 data_ov130_02139524[];
 extern u16 data_ov130_02139528[];
 extern u16 data_ov130_0213954c[];
-extern u8 data_ov130_02139540[];
+extern u8 data_ov130_02139540[][2];
 
 void func_ov130_021346fc(void);
 
@@ -1239,7 +1239,8 @@ typedef struct Unk02137df8 {
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 pad_09;
 } Unk02137df8;
 extern Unk02137df8 data_ov130_02137df8[];
 

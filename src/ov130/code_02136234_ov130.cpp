@@ -46,7 +46,7 @@ u16 data_ov130_02139524[2] = {0xcf, 0xd1};
 u8 data_ov130_02139520[4] = {0x80, 0x20, 0xe0, 0x80};
 u16 data_ov130_02139538[4] = {0x6c, 0x6e, 0x70, 0xd7};
 u16 data_ov130_02139530[4] = {0xb9, 0xbb, 0xbd, 0xd7};
-u8 data_ov130_02139540[12] = {0x50, 0x10, 0x50, 0x10, 0x50, 0x10, 0x08, 0x0c, 0x08, 0x0c, 0x20, 0x10};
+u8 data_ov130_02139540[6][2] = {{0x50, 0x10}, {0x50, 0x10}, {0x50, 0x10}, {0x08, 0x0c}, {0x08, 0x0c}, {0x20, 0x10}};
 u16 data_ov130_0213954c[6] = {0x76, 0x72, 0x74, 0x48, 0x4a, 0x78};
 
 UnkStruct_021371a0::UnkStruct_021371a0() {
@@ -456,7 +456,7 @@ UnkStruct_021364f8::~UnkStruct_021364f8() {}
 
 void UnkStruct_021364f8::func_ov130_021364a0(s32 a, s32 b, s32 c) {
     func_ov130_0213640c(a);
-    func_ov130_02124934(1, b, c, data_ov130_02139540[a * 2], (&data_ov130_02139540[1])[a * 2]);
+    func_ov130_02124934(1, b, c, data_ov130_02139540[a][0], data_ov130_02139540[a][1]);
 }
 
 void UnkStruct_021364f8::func_v3() {

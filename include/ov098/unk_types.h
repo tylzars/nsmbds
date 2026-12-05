@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov000/code_020986e0.h"
+#include "ov054/unk_types.h"
 #include "ov000/code_020abcfc.h"
 #include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_020018ec.h"
@@ -77,9 +78,6 @@ public:
 class UnkStruct_0215fed0D {
 public:
     UnkStruct_0215fed0D() {}
-    void func_ov054_0215fed0(UnkStruct_02039208 *a);
-    void func_ov054_02160118();
-    BOOL func_ov054_02160624();
 
     /* 00 */ UnkStruct_02018b68 mUnk_00;
     /* 08 */ u8 pad_08[8];

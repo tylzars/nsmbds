@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/unk_types.h"
+#include "ov054/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
@@ -30,13 +31,6 @@ public:
     /* 00 */ UnkStruct_020391e8 mUnk_00;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-};
-
-class UnkStruct_02161f04D : public UnkStruct_02018b68 {
-public:
-    void func_ov054_02161758(UnkStruct_02039208 *a, s32 b, s32 c);
-    void func_ov054_021617c8();
-    BOOL func_ov054_02161f5c();
 };
 
 void func_ov054_02161f8c(void);
