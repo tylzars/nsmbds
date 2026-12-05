@@ -196,7 +196,7 @@ s32 func_02020114(s32 a) {
     return data_0208b33c[a];
 }
 
-s32 func_020200d4(s32 a, s32 b) {
+s32 func_020200d4(s8 a, s32 b) {
     s16 *p;
 
     p = &data_0208b33c[a];

@@ -120,7 +120,7 @@ void func_02020150(s32 a, s32 b);
 s32 func_0202013c(s8 a);
 void func_02020128(s32 a, s32 b);
 s32 func_02020114(s32 a);
-s32 func_020200d4(s32 a, s32 b);
+s32 func_020200d4(s8 a, s32 b);
 void func_020200c4(s32 a, s32 b);
 s32 func_020200b4(s32 a);
 void func_0202009c(s32 a, s32 b, s32 c);

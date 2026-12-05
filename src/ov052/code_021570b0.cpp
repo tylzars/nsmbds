@@ -59,8 +59,8 @@ s32 UnkStruct_021570b0::func_v0() {
     func_02060d78(1, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x108;
-    func_02008784(0x75f, (void *) G2_GetBG3CharPtr());
-    func_02008784(0x761, (void *) G2_GetBG3ScrPtr());
+    func_02008784(0x75f, G2_GetBG3CharPtr());
+    func_02008784(0x761, G2_GetBG3ScrPtr());
     func_02008784(0x760, (void *) HW_BG_PLTT);
     func_0200b87c();
     data_02087700 = 0;
@@ -74,8 +74,8 @@ s32 UnkStruct_021570b0::func_v0() {
     func_0206134c(0x100);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0xd00;
-    func_02008784(0x75f, (void *) G2S_GetBG3CharPtr());
-    func_02008784(0x762, (void *) G2S_GetBG3ScrPtr());
+    func_02008784(0x75f, G2S_GetBG3CharPtr());
+    func_02008784(0x762, G2S_GetBG3ScrPtr());
     func_02008784(0x760, (void *) HW_DB_BG_PLTT);
     func_02008784(0x78f, (void *) HW_DB_OBJ_VRAM);
     func_ov000_020bd604();

@@ -244,7 +244,7 @@ BOOL UnkStruct_02151d88::func_ov042_02148544() {
         mUnk_a3d = 0;
     } else if (v1 != -1) {
         if (mUnk_a38 != 0 && mUnk_a24 != 0) {
-            s32 v2;
+            s8 v2;
             if (mUnk_a3f[0] != -1) {
                 v2 = mUnk_a3f[0];
             }

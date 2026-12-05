@@ -77,7 +77,7 @@ void *func_0205a4e4(Unk0205a390 *a, Unk0205a390K *b) {
             p = t;
             q = &t[t[0].mUnk_01];
             while (p->mUnk_00 > q->mUnk_00) {
-                u32 bit = ((u32 *)b)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
+                u32 bit = ((const u32 *)b)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
                 p = q;
                 q = &t[(&p->mUnk_01)[bit]];
             }

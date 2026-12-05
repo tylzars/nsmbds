@@ -5252,9 +5252,9 @@ void UnkStruct_020b2408::func_ov000_020aeef4() {
     u16 i = data_ov000_020c7eac[0] << 2;
     u16 v;
 
-    MIi_CpuClear16(0x1ff, (void *) G2_GetBG3ScrPtr(), 0x6000);
+    MIi_CpuClear16(0x1ff, G2_GetBG3ScrPtr(), 0x6000);
     v = ((u16 *) data_ov000_020cad30)[i];
-    MIi_CpuClear16(v, (void *) G2_GetBG2ScrPtr(), 0x2000);
+    MIi_CpuClear16(v, G2_GetBG2ScrPtr(), 0x2000);
 }
 
 void UnkStruct_020b2408::func_ov000_020aeda0(s32 b) {

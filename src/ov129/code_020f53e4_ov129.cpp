@@ -624,7 +624,7 @@ void UnkStruct_020f53e4::func_ov129_020f7ba8() {
         return;
     }
     mUnk_14e0 = 0;
-    MIi_CpuClear16(0, (void *) G2S_GetBG2CharPtr(), 0x6000);
+    MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
 }
 
 void UnkStruct_020f53e4::func_ov129_020f7acc() {

@@ -72,9 +72,9 @@ s32 UnkStruct_02126a38::func_v1() {
     *((vu16 *) 0x0400000a) = *((vu16 *) 0x0400000a) & 0x43 | (u8) 0x10;
     *((vu16 *) 0x0400100a) = *((vu16 *) 0x0400100a) & 0x43 | 0x10;
     b = (u8 *) G2_GetBG1CharPtr() + 0x400;
-    func_02067258((const u8 *) data_02039218, (u16 *) b);
+    func_02067258(data_02039218, (u16 *) b);
     a = (u8 *) G2S_GetBG1CharPtr() + 0x400;
-    func_02067258((const u8 *) data_02039218, (u16 *) a);
+    func_02067258(data_02039218, (u16 *) a);
     GX_LoadBGPltt(data_02039210, 0, 6);
     GXS_LoadBGPltt(data_02039210, 0, 6);
     mUnk_6c = 0;

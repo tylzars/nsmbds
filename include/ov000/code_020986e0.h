@@ -386,7 +386,7 @@ extern const s16 data_02080304[];
 extern u8 data_ov000_020ca850;
 
 void func_ov054_021646e0(s32 a, s32 b);
-s32 func_020200d4(s32 a, s32 b);
+s32 func_020200d4(s8 a, s32 b);
 class UnkStruct_020391f8;
 class UnkStruct_0201325c;
 UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);

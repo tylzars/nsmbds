@@ -17,8 +17,6 @@
 #include "code_02064dd8.h"
 #include "code_02056940.h"
 #include "code_02044cc8.h"
-struct Unk02044ba0;
-struct Unk02044cc8;
 struct Unk02056940;
 
 struct Unk0203a6c0 {

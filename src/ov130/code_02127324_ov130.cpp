@@ -198,7 +198,7 @@ void UnkStruct_021276b4::func_ov130_0212764c(s32 a) {
 }
 
 void UnkStruct_021276b4::func_v3() {
-    func_ov130_02126290(((void **) &data_02042590)[mUnk_40 + mUnk_10], mUnk_04, mUnk_06);
+    func_ov130_02126290(data_02042590[mUnk_40 + mUnk_10], mUnk_04, mUnk_06);
 }
 
 BOOL UnkStruct_021276b4::func_ov130_021275d8() {
