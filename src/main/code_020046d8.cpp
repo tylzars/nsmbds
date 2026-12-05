@@ -230,7 +230,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         d = func_02044b3c(data_0208b720, f, -4);
         data_020858a8 = d;
     }
-    func_020651e4(&data_020858ac, (void (*)(u32)) a, (u32) b, (u8 *) d + f, f, c);
+    func_020651e4(&data_020858ac, (void (*)(u32)) a, b, (u8 *) d + f, f, c);
     func_02064f50(&data_020858ac, 0x400);
     func_020456c0(&data_020858ac, data_0208b72c);
     OS_WakeupThreadDirect(&data_020858ac);
@@ -274,11 +274,11 @@ void func_02004be0(void) {
 
 void func_020046d8(void) {
     if (func_0200563c() == 0 || func_0200565c() == 1) {
-        MIi_CpuClear16(0xffff, (void *) 0x05000000, 2);
-        MIi_CpuClear16(0xffff, (void *) 0x05000400, 2);
+        MIi_CpuClear16(0xffff, (void *) HW_BG_PLTT, 2);
+        MIi_CpuClear16(0xffff, (void *) HW_DB_BG_PLTT, 2);
     } else {
-        MIi_CpuClear16(0, (void *) 0x05000000, 2);
-        MIi_CpuClear16(0, (void *) 0x05000400, 2);
+        MIi_CpuClear16(0, (void *) HW_BG_PLTT, 2);
+        MIi_CpuClear16(0, (void *) HW_DB_BG_PLTT, 2);
     }
     reg_GX_POWCNT |= 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;

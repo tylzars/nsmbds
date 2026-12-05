@@ -4,6 +4,7 @@
 #include "code_02066e64.h"
 #include "code_0204430c.h"
 #include "main/code_02010094.h"
+#include "registers.h"
 
 s16 data_0203c30c = -1;
 u8 data_0203c310[388] = {
@@ -430,7 +431,7 @@ void Unk02088850::func_02018220(s32 b, s32 c, s32 d, u8 e) {
             func_020185c0(f.mUnk_00[i], *(volatile u8 *) &e);
         }
         if (b != 1) {
-            p = (u8 *) 0x06400000 + (data_020267d4[c] << 7);
+            p = (u8 *) HW_OBJ_VRAM + (data_020267d4[c] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(data_0208ae50 + j * 32, p, 0x80);
                 MIi_CpuCopy32(data_0208ae34 + j * 32, p + 0x80, 0x80);
@@ -438,7 +439,7 @@ void Unk02088850::func_02018220(s32 b, s32 c, s32 d, u8 e) {
             }
         }
         if (b != 0) {
-            p = (u8 *) 0x06600000 + (data_020267d4[c] << 7);
+            p = (u8 *) HW_DB_OBJ_VRAM + (data_020267d4[c] << 7);
             for (j = 0; j < 3; j++) {
                 MIi_CpuCopy32(data_0208ae50 + j * 32, p, 0x80);
                 MIi_CpuCopy32(data_0208ae34 + j * 32, p + 0x80, 0x80);

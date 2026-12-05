@@ -1321,11 +1321,11 @@ void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, 
         p->mUnk_00_a = 0;
         p->mUnk_00_c = 0;
         p->mUnk_00_d = 0;
-        p->mUnk_00_e = (u16) (((s32) a->mUnk_08 >> 14) & 3);
-        p->mUnk_02_0 = (u16) (a->mUnk_00 << 3);
+        p->mUnk_00_e = ((s32) a->mUnk_08 >> 14) & 3;
+        p->mUnk_02_0 = a->mUnk_00 << 3;
         p->mUnk_02_9 = 0;
-        p->mUnk_02_e = (u16) (((s32) a->mUnk_08 >> 30) & 3);
-        p->mUnk_04_0 = (u16) ((d + a->mUnk_04) >> 2);
+        p->mUnk_02_e = ((s32) a->mUnk_08 >> 30) & 3;
+        p->mUnk_04_0 = (d + a->mUnk_04) >> 2;
         p->mUnk_04_a = f;
         p->mUnk_04_c = e;
         p->mUnk_06 = 0;

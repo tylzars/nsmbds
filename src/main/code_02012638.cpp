@@ -164,7 +164,7 @@ u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c) {
     func_02020580(0, data_02088bdc.mUnk_0c);
     func_0202041c(0, data_02088bdc.mUnk_10);
     func_02020344(0, data_02088bdc.mUnk_14);
-    func_020201c8(0, (s8) data_02088bdc.mUnk_30);
+    func_020201c8(0, data_02088bdc.mUnk_30);
     func_02020250(0, data_02088bdc.mUnk_5c);
     return 1;
 }

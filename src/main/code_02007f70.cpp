@@ -68,7 +68,7 @@ s32 func_020088fc(u32 a, void *b, s32 c) {
     FSFile file;
 
     func_02008e54(&file, func_02009394(a));
-    return func_02008d80(&file, b, (u32) c);
+    return func_02008d80(&file, b, c);
 }
 
 void *func_02008828(u32 a, s32 b) {

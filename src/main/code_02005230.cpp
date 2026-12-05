@@ -48,10 +48,10 @@ void func_02005d04(void) {
     func_02067258(data_02039218, (u16 *) (a + 0x400));
     GX_LoadBGPltt(data_02039838, 0x1a0, 0x60);
     GXS_LoadBGPltt(data_02039838, 0x1a0, 0x60);
-    (*(vu16 *) 0x05000000) = 0x7c00;
-    (*(vu16 *) 0x05000018) = 0x7c00;
-    (*(vu16 *) 0x05000400) = 0x7c00;
-    (*(vu16 *) 0x05000418) = 0x7c00;
+    (((vu16 *) HW_BG_PLTT)[0]) = 0x7c00;
+    (((vu16 *) HW_BG_PLTT)[12]) = 0x7c00;
+    (((vu16 *) HW_DB_BG_PLTT)[0]) = 0x7c00;
+    (((vu16 *) HW_DB_BG_PLTT)[12]) = 0x7c00;
     data_020859ec = (u16 *) G2_GetBG1ScrPtr();
     data_020859e8 = (u16 *) G2S_GetBG1ScrPtr();
     func_02005e68();

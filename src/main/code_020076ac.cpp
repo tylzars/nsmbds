@@ -180,15 +180,15 @@ void func_02007af8(void) {
   u32 w;
   u32 l;
   u32 a;
-  l = *((vu16 *) 0x04000006);
+  l = reg_GX_VCOUNT;
   if ((s32) l < 192)
   {
     v = data_02085c38[l];
-    *((vu16 *) 0x04000040) = v << 8 & 0xff00 | 0x80;
-    *((vu16 *) 0x04000044) = 192;
+    reg_G2_WIN0H = v << 8 & 0xff00 | 0x80;
+    reg_G2_WIN0V = 192;
     w = data_02085c38[l];
-    *((vu16 *) 0x04000042) = 256 - w & 0xff | 0x8000;
-    *((vu16 *) 0x04000046) = 192;
+    reg_G2_WIN1H = 256 - w & 0xff | 0x8000;
+    reg_G2_WIN1V = 192;
   }
   a = (u32) data_027e0000;
   a = (s32) a;
@@ -200,20 +200,20 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
   u32 v;
   s32 i;
   s32 a;
-  *((vu32 *) 0x04000000) = *((vu32 *) 0x04000000) & ~0xe000 | 0x6000;
-  v = *((vu16 *) 0x04000048) & ~0x3f | 0x1f;
+  reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000 | 0x6000;
+  v = reg_G2_WININ & ~0x3f | 0x1f;
   v |= 0x20;
-  *((vu16 *) 0x04000048) = v;
-  v = *((vu16 *) 0x04000048) & ~0x3f00 | 0x1f00;
+  reg_G2_WININ = v;
+  v = reg_G2_WININ & ~0x3f00 | 0x1f00;
   v |= 0x2000;
-  *((vu16 *) 0x04000048) = v;
-  *((vu16 *) 0x0400004a) &= ~0x3f;
+  reg_G2_WININ = v;
+  reg_G2_WINOUT &= ~0x3f;
   if (v1 & 1)
   {
-    *((vu16 *) 0x04000040) = 0x8080;
-    *((vu16 *) 0x04000044) = 0;
-    *((vu16 *) 0x04000042) = 0;
-    *((vu16 *) 0x04000046) = 0;
+    reg_G2_WIN0H = 0x8080;
+    reg_G2_WIN0V = 0;
+    reg_G2_WIN1H = 0;
+    reg_G2_WIN1V = 0;
     for (i = 0; i < 192; i++)
     {
       data_02085c38[i] = 0x80;
@@ -222,10 +222,10 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
   }
   else
   {
-    *((vu16 *) 0x04000040) = 0x80;
-    *((vu16 *) 0x04000044) = 0xc0;
-    *((vu16 *) 0x04000042) = 0x8000;
-    *((vu16 *) 0x04000046) = 0xc0;
+    reg_G2_WIN0H = 0x80;
+    reg_G2_WIN0V = 0xc0;
+    reg_G2_WIN1H = 0x8000;
+    reg_G2_WIN1V = 0xc0;
     for (a = 0; a < 192; a++)
     {
       data_02085c38[a] = 0;
@@ -237,13 +237,13 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
     case 1:
 
     case 2:
-      t = *((vu16 *) 0x04000208);
-      *((vu16 *) 0x04000208) = 0;
+      t = reg_OS_IME;
+      reg_OS_IME = 0;
       OS_SetIrqFunction(2, (void (*)(u32)) func_02007af8);
       OS_EnableIrqMask(2);
       func_02060e68(1);
-      t = *((vu16 *) 0x04000208);
-      *((vu16 *) 0x04000208) = 1;
+      t = reg_OS_IME;
+      reg_OS_IME = 1;
       func_020076ac(v2);
       break;
 
@@ -265,11 +265,11 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
             v = mUnk_5ac[v1];
             b = v << 7 >> 12;
             a = v * 96 >> 12;
-            *((vu16 *) 0x04000040) = b << 8 & 0xff00 | 0x80;
+            reg_G2_WIN0H = b << 8 & 0xff00 | 0x80;
             c = a << 8 & 0xff00 | 192 - a & 0xff;
-            *((vu16 *) 0x04000044) = c;
-            *((vu16 *) 0x04000042) = 256 - b & 0xff | 0x8000;
-            *((vu16 *) 0x04000046) = c;
+            reg_G2_WIN0V = c;
+            reg_G2_WIN1H = 256 - b & 0xff | 0x8000;
+            reg_G2_WIN1V = c;
             break;
 
         case 1:
@@ -283,10 +283,10 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
                 data_02085c38[191 - e] = a;
                 data_02085c38[e] = data_02085c38[191 - e];
             }
-            *((vu16 *) 0x04000040) = data_02085c38[0] << 8 & 0xff00 | 0x80;
-            *((vu16 *) 0x04000044) = 192;
-            *((vu16 *) 0x04000042) = 256 - data_02085c38[0] & 0xff | 0x8000;
-            *((vu16 *) 0x04000046) = 192;
+            reg_G2_WIN0H = data_02085c38[0] << 8 & 0xff00 | 0x80;
+            reg_G2_WIN0V = 192;
+            reg_G2_WIN1H = 256 - data_02085c38[0] & 0xff | 0x8000;
+            reg_G2_WIN1V = 192;
             break;
 
         case 2:
@@ -308,10 +308,10 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
                 data_02085c38[191 - e] = g;
                 data_02085c38[e] = data_02085c38[191 - e];
             }
-            *((vu16 *) 0x04000040) = data_02085c38[0] << 8 & 0xff00 | 0x80;
-            *((vu16 *) 0x04000044) = 192;
-            *((vu16 *) 0x04000042) = 256 - data_02085c38[0] & 0xff | 0x8000;
-            *((vu16 *) 0x04000046) = 192;
+            reg_G2_WIN0H = data_02085c38[0] << 8 & 0xff00 | 0x80;
+            reg_G2_WIN0V = 192;
+            reg_G2_WIN1H = 256 - data_02085c38[0] & 0xff | 0x8000;
+            reg_G2_WIN1V = 192;
             break;
     }
 }

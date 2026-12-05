@@ -189,7 +189,7 @@ void UnkStruct_02003878::func_02003f3c() {
     }
     mUnk_70 = 0;
     func_02003d74();
-    func_02008784(0xc80c, (void *) 0x6600000);
+    func_02008784(0xc80c, (void *) HW_DB_OBJ_VRAM);
     func_02008784(0xc800, G2S_GetBG3CharPtr());
     func_02008784(0xc802, G2S_GetBG3ScrPtr());
     s = func_0200869c(0xc801);
