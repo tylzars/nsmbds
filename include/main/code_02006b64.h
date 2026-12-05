@@ -67,7 +67,6 @@ void func_02020628(void);
 void func_020066f8(void);
 void func_0200e50c(void);
 void func_020067dc(u32 a);
-void func_ov009_020cc5f8(void);
 void func_0200da60(void);
 void func_0200dd94(void);
 void func_02019b6c(void);

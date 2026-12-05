@@ -23,30 +23,4 @@ struct Unk0201c1e4B : Unk0201cd7c {
     /* 84 */ s32 mUnk_84;
 };
 
-class UnkStruct_0201c1e4 {
-public:
-    void func_0201d6f4(s32 a, u32 b);
-    u16 func_0201c1e4(u16 a);
-    BOOL func_0201c204(s32 a, s32 b);
-    BOOL func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
-    BOOL func_0201c39c(Unk0201c1e4B *a);
-    BOOL func_0201c73c(Unk0201c1e4B *a);
-    BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
-
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ UnkStruct_020a0edc *mUnk_04;
-    /* 08 */ UnkStruct_02039208 *mUnk_08;
-    /* 0c */ u8 pad_0c[4];
-    /* 10 */ Unk0201c1e4B *mUnk_10;
-    /* 14 */ u8 pad_14[4];
-    /* 18 */ void *mUnk_18;
-    /* 1c */ u8 pad_1c[4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u8 pad_2e[2];
-    /* 30 */ u8 mUnk_30;
-};
-
 extern s32 data_0208ae98;

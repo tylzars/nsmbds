@@ -1,6 +1,7 @@
 #include "main/code_02006b64.h"
 #include "main/code_02025f18.h"
 #include "ov000/code_020adc74.h"
+#include "ov009/unk_types.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_020625d8.h"
@@ -673,7 +674,7 @@ void func_02006f14(void) {
 
 void func_02006ee8(void) {
     if (data_02085b10 != 0) {
-        func_ov009_020cc5f8();
+        data_02085b10->func_ov009_020cc5f8();
     }
 }
 

@@ -5,19 +5,10 @@
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018fb8.h"
+#include "ov018/code_0212f900_ov018.h"
 
 class UnkStruct_021483c4;
 typedef BOOL (UnkStruct_021483c4::*Unk021483c4Fn)(s32);
-
-class UnkStruct_0213250cD {
-public:
-    void func_ov018_021300dc(s32 a);
-    BOOL func_ov018_021301ac(s32 a);
-    void func_ov018_021302d8(s32 a);
-
-    /* 000 */ u8 pad_000[0x53e];
-    /* 53e */ u16 mUnk_53e;
-};
 
 extern Unk021483c4Fn data_ov050_02148340;
 extern Unk021483c4Fn data_ov050_02148348;

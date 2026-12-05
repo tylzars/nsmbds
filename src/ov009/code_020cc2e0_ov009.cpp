@@ -3228,7 +3228,7 @@ void UnkStruct_020cc70c::func_ov009_020cc6d4(s32 a, s32 b) {
 }
 
 void UnkStruct_020cc5e8::func_ov009_020cc6b4() {
-    data_02085b10 = (s32) this;
+    data_02085b10 = this;
     mUnk_00 = 0;
     mUnk_01 = 0;
     mUnk_02 = 0;

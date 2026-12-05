@@ -4,7 +4,9 @@
 #include "code_0205339c.h"
 #include "main/code_020076ac.h"
 
-extern s32 data_02085b10;
+class UnkStruct_020cc5e8;
+
+extern UnkStruct_020cc5e8 *data_02085b10;
 extern UnkStruct_020076ac *data_02085b14;
 extern s32 data_02085b1c;
 extern void (*data_02085b18)(void);

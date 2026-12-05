@@ -11,6 +11,8 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/unk_types.h"
+#include "ov020/unk_types.h"
+#include "ov048/unk_types.h"
 #include "main/code_0200da60.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
@@ -186,14 +188,7 @@ public:
 
 void func_ov028_0213c868(NNSG3dRS *a);
 
-class UnkStruct_021330a4D {
-public:
-    s32 func_ov020_0212fb10();
-    s32 func_ov020_0212fb34();
-};
-
 void func_ov010_020fab64(void);
-void func_ov048_02146da0(UnkStruct_0201325c *a, s32 *b, s32 *c);
 
 extern const u16 data_ov028_02140dd4[];
 extern const u16 data_ov028_02140dd8[];

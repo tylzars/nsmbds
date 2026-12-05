@@ -1671,15 +1671,15 @@ void UnkStruct_021413e4::func_ov028_0213fd2c() {
     if (mUnk_514 != 0) {
         UnkStruct_0201325c *v3 = func_0204d6a8(mUnk_514);
         if (v3 != 0) {
-            v1[0] = ((UnkStruct_021330a4D *) v3)->func_ov020_0212fb34() + 0x1000;
-            v1[1] = ((UnkStruct_021330a4D *) v3)->func_ov020_0212fb10() - 0x1000;
+            v1[0] = ((UnkStruct_021330a4 *) v3)->func_ov020_0212fb34() + 0x1000;
+            v1[1] = ((UnkStruct_021330a4 *) v3)->func_ov020_0212fb10() - 0x1000;
             v2++;
         }
     }
     if (mUnk_518 != 0) {
         UnkStruct_0201325c *v4 = func_0204d6a8(mUnk_518);
         if (v4 != 0) {
-            func_ov048_02146da0(v4, &v1[0], &v1[1]);
+            ((UnkStruct_021487fc *) v4)->func_ov048_02146da0(&v1[0], &v1[1]);
             v2++;
         }
     }

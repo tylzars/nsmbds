@@ -293,7 +293,7 @@ BOOL UnkStruct_021261d4::func_ov010_020dfc58() {
             return 1;
         }
         if ((mUnk_08 & 1) != 0 && (mUnk_1d0.mUnk_7c & 0x1f40) != 0 &&
-            ((UnkStruct_0201c1e4 *) &mUnk_288)->func_0201c204(0x1000, mUnk_2bd) != 0) {
+            mUnk_288.func_0201c204(0x1000, mUnk_2bd) != 0) {
             func_ov010_020e0558(data_ov010_02126184);
             return 1;
         }

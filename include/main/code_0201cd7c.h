@@ -9,6 +9,8 @@ class UnkStruct_0201d9b8;
 
 class UnkStruct_020a0edc;
 
+struct Unk0201c1e4B;
+
 struct Unk0201cd7c {
     /* 00 */ u8 pad_00[4];
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
@@ -54,6 +56,12 @@ public:
     void func_0201d794();
     s32 func_0201d730();
     void func_0201d6f4(s16 a, u32 b);
+    u16 func_0201c1e4(u16 a);
+    BOOL func_0201c204(s32 a, s32 b);
+    BOOL func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
+    BOOL func_0201c39c(Unk0201c1e4B *a);
+    BOOL func_0201c73c(Unk0201c1e4B *a);
+    BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
     s32 func_0201d624(Unk0201cd7c *a, s32 b, s32 c, s32 d);
     s32 func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d);
     s32 func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);

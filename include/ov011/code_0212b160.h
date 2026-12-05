@@ -246,7 +246,6 @@ void func_ov010_020e9224(void *a);
 void func_ov000_020a189c(u32 a);
 void func_ov000_020a183c(s32 a, u32 b);
 
-void func_ov011_0212cfe4(void *a);
 void func_ov011_0212dbac(void *a);
 void func_ov011_0212dbd8(void *a);
 

@@ -1,6 +1,6 @@
 #include "autoload_3/data_02085b10.h"
 
-s32 data_02085b10;
+UnkStruct_020cc5e8 *data_02085b10;
 UnkStruct_020076ac *data_02085b14;
 s32 data_02085b1c;
 void (*data_02085b18)(void);

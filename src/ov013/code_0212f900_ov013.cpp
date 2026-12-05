@@ -229,7 +229,7 @@ s32 func_ov013_02138888() {
     return data_ov013_0213be60;
 }
 
-BOOL func_ov013_0213886c(UnkStruct_021388a8 *a) {
+BOOL func_ov013_0213886c() {
     return data_ov013_0213be60 == 1;
 }
 
@@ -2869,7 +2869,7 @@ void UnkStruct_021388a8::func_ov013_02131d5c() {
 }
 
 BOOL UnkStruct_021388a8::func_ov013_02131d0c() {
-    if (func_ov013_0213886c(this) == 0) {
+    if (func_ov013_0213886c() == 0) {
         return 0;
     }
     func_ov013_0213775c(this, data_ov013_0213b858, 1);

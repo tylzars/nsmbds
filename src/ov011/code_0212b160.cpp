@@ -715,7 +715,7 @@ void UnkStruct_0212c2e4::func_ov011_0212b984() {
 void UnkStruct_0212c2e4::func_ov011_0212b954() {
     if (mUnk_780 & 0x40) {
         mUnk_780 &= ~0x40;
-        func_ov011_0212cfe4(&mUnk_2c4);
+        mUnk_2c4.func_ov011_0212cfe4();
     }
 }
 
