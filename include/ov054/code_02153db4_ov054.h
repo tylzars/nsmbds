@@ -85,7 +85,7 @@ public:
     void func_ov054_02155ca4();
     BOOL func_ov054_02155cec(Unk0216d168Fn *a);
     BOOL func_ov054_02155e10(UnkStruct_020a4820 *a, UnkStruct_021284e8 *b);
-    BOOL func_ov054_02155e80();
+    static BOOL func_ov054_02155e80();
 
     /* 4a0 */ Unk0216d168Fn *mUnk_4a0;
     /* 4a4 */ s32 mUnk_4a4;

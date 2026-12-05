@@ -142,8 +142,6 @@ struct Unk0216efe4 {
 extern Unk0216ee9c *data_ov054_0216cca8[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
-extern Unk0216cda4Fn data_ov054_0216cd80;
-extern Unk0216cda4Fn data_ov054_0216cd88;
 extern Unk020ab18cA data_ov054_0216ced4;
 extern u16 data_ov054_02171720[];
 extern u16 data_ov054_02171724[];

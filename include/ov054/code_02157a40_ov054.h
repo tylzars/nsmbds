@@ -21,4 +21,3 @@ extern const u16 data_ov054_0216c0d8[8];
 extern const s32 data_ov054_0216c0e8[8];
 
 extern Unk0204c9a4W data_ov054_0216d744;
-extern "C" void func_ov010_020cf0f0(void *a);

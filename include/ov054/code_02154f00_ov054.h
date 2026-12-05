@@ -17,4 +17,3 @@ extern const Unk0216c014 data_ov054_0216c04c;
 extern const Unk0216c014 data_ov054_0216c05c;
 
 extern Unk0204c9a4W data_ov054_0216d154;
-BOOL func_ov054_02155e80(void);

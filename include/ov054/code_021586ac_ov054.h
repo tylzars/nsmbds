@@ -13,4 +13,3 @@ extern Unk0204c9a4W data_ov054_0216d9ac;
 extern Unk0204c9a4W data_ov054_0216d9b8;
 extern Unk0204c9a4W data_ov054_0216d9c4;
 extern Unk020ab18cA data_ov054_0216d9d0;
-extern "C" void func_ov010_020cf0f0(void *a);

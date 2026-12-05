@@ -11,6 +11,10 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 
+Unk0216cef8Fn data_ov054_02171728 = &UnkStruct_0216cef8::func_ov054_02154090;
+Unk0216cef8Fn data_ov054_02171738 = &UnkStruct_0216cef8::func_ov054_02153ff8;
+Unk0216cef8Fn data_ov054_02171730 = &UnkStruct_0216cef8::func_ov054_02153db4;
+
 Unk020ab18cA data_ov054_0216ced4 = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
 Unk0204c9a4W data_ov054_0216cec8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021543ec, 0x50, 0x5f}, 0};
 
@@ -18,10 +22,6 @@ extern "C" const u16 data_ov054_0216bfb0[4] = {0, 1, 0xe, 1};
 extern "C" const u32 data_ov054_0216bfb8[3] = {0x1088, 0x1089, 0x1087};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
-
-Unk0216cef8Fn data_ov054_02171728 = &UnkStruct_0216cef8::func_ov054_02154090;
-Unk0216cef8Fn data_ov054_02171738 = &UnkStruct_0216cef8::func_ov054_02153ff8;
-Unk0216cef8Fn data_ov054_02171730 = &UnkStruct_0216cef8::func_ov054_02153db4;
 
 UnkStruct_0216cef8::~UnkStruct_0216cef8() {}
 

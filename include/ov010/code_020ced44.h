@@ -20,7 +20,6 @@ public:
     void func_ov010_020cef38(u32 a);
     void func_ov010_020cefd0();
     void func_ov010_020cf040(u32 a);
-    void func_ov010_020cf0f0(UnkStruct_020986e0 *a);
 
     /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
     /* 400 */ s32 mUnk_400;
@@ -105,6 +104,7 @@ public:
 
 void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 void func_ov010_020cf194(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
+void func_ov010_020cf0f0(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
 void func_ov010_020cf210(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
 void func_ov010_020cf290(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);
 void func_ov010_020cf384(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b);

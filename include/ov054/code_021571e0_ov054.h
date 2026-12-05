@@ -9,4 +9,3 @@ extern const s32 data_ov054_0216c0b8[3];
 extern const s32 data_ov054_0216c0c4[5];
 
 extern Unk0204c9a4W data_ov054_0216d60c;
-BOOL func_ov054_02157a08(void);

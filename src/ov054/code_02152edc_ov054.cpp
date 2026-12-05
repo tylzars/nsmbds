@@ -11,9 +11,6 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 
-Unk0204c9a4W data_ov054_0216cd90 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02153954, 0x97, 0xaf},
-                                    func_ov054_02153498};
-
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0216cda4::~UnkStruct_0216cda4() {}
@@ -73,7 +70,7 @@ s32 UnkStruct_0216cda4::func_v0() {
         mUnk_4cc[i].mUnk_08 = mUnk_4b4[i].mUnk_08;
     }
     *mUnk_484.mUnk_00.mUnk_14 = 0x1000;
-    func_ov054_02153860(data_ov054_0216cd80, 0);
+    func_ov054_02153860(&UnkStruct_0216cda4::func_ov054_02153604, 0);
     return TRUE;
 }
 
@@ -223,7 +220,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153604(s32 a) {
                     data_ov000_020cace4 = 0;
                 }
             }
-            func_ov054_02153860(data_ov054_0216cd88, 0);
+            func_ov054_02153860(&UnkStruct_0216cda4::func_ov054_021534cc, 0);
             return TRUE;
         }
     }
@@ -255,3 +252,6 @@ BOOL UnkStruct_0216cda4::func_ov054_02153860(Unk0216cda4Fn a, s32 b) {
 UnkStruct_0216cda4 *func_ov054_02153954(void) {
     return new UnkStruct_0216cda4;
 }
+
+Unk0204c9a4W data_ov054_0216cd90 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02153954, 0x97, 0xaf},
+                                    func_ov054_02153498};
