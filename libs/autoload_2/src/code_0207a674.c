@@ -14,7 +14,7 @@
 extern void _Z13func_020045ecv(void);
 extern void OS_ExitThread(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
+extern s32 WM_SetMPDataToPort(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_020774e4(void (*a)(s32, s32, s32), s32 b);
 extern u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c);
@@ -161,7 +161,7 @@ void MBFi_CommChildSendData(void) {
 void MBFi_CommChildRecvData(Unk0207aa2c *a) {
     Unk0207c234 m;
 
-    func_0207c234(&m, a->mUnk_0c);
+    MBi_SetRecvBufferFromParent(&m, a->mUnk_0c);
     switch (m.mUnk_00) {
     case 1:
         if (data_02098088->mUnk_5f0e != 2) {
@@ -453,7 +453,7 @@ void MBFi_ScanCallback(s32 a, Unk0207af04 *b, u16 c) {
     data_02098088->mUnk_05dc(a, &m);
 }
 
-void func_0207b298(Unk0207b298 *a) {
+void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
     if (a->mUnk_02 != 0) {
         MBFi_ScanErrorCallback(10, a->mUnk_02);
         return;
@@ -470,7 +470,7 @@ void func_0207b298(Unk0207b298 *a) {
     case 4:
         func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
         if (data_02098088->mUnk_5ef8 != 0) {
-            func_0207b37c();
+            MBFi_StateInStartScan();
         } else {
             MBFi_StateInEndScan();
         }
@@ -481,7 +481,7 @@ void func_0207b298(Unk0207b298 *a) {
     }
 }
 
-void func_0207b37c(void) {
+void MBFi_StateInStartScan(void) {
     Unk0207b6e4 *r4 = data_02098088;
     s32 r;
 
@@ -505,7 +505,7 @@ void func_0207b37c(void) {
     if (data_02098088->mUnk_0584 == 0) {
         data_02098088->mUnk_0584 = 1;
     }
-    r = func_0207077c((void (*)(void *))func_0207b298, (Unk0207077c *)&data_02098088->mUnk_0580);
+    r = func_0207077c((void (*)(void *)) MBFi_StateOutStartScanParent, (Unk0207077c *) &data_02098088->mUnk_0580);
     if (r != 2) {
         MBFi_ScanErrorCallback(10, r);
     }
@@ -519,7 +519,7 @@ void func_0207b474(void *a, u32 b) {
     data_02098088->mUnk_5ef8 = 1;
     data_02098088->mUnk_5f00 = 0;
     data_02098088->mUnk_05ee = 0;
-    func_0207b37c();
+    MBFi_StateInStartScan();
 }
 
 void MBFi_CommChangeChildState(s32 a, void *b) {
@@ -532,14 +532,14 @@ void MBFi_CommChangeChildState(s32 a, void *b) {
     }
 }
 
-void func_0207b548(void *a) {
+void MB_FakeSetCStateCallback(void *a) {
     u32 e = OS_DisableInterrupts();
 
     data_02098088->mUnk_05e0 = a;
     OS_RestoreInterrupts(e);
 }
 
-s32 func_0207b570(void) {
+s32 MB_FakeGetWorkSize(void) {
     return 0x5f20;
 }
 
@@ -639,7 +639,7 @@ s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     if (IsSendEnabled() == 0) {
         return 1;
     }
-    r = func_02070ccc((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
+    r = WM_SetMPDataToPort((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
     if (r == 2) {
         data_0209808c->mUnk_20 = 1;
         r = 2;
@@ -647,7 +647,7 @@ s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     return r;
 }
 
-void func_0207b8fc(Unk0207b298 *a) {
+void ChildPortCallback(Unk0207b298 *a) {
     if (a->mUnk_02 != 0) {
         return;
     }
@@ -864,7 +864,7 @@ void MBi_ChildStartMP(Unk0207b6e4 *a, void *b) {
 
     data_0209808c->mUnk_04 = a;
     data_0209808c->mUnk_08 = b;
-    r = WM_SetPortCallback(1, (void (*)(void *)) func_0207b8fc, NULL);
+    r = WM_SetPortCallback(1, (void (*)(void *)) ChildPortCallback, NULL);
     if (r != 0) {
         p = data_0209808c;
         if (p->mUnk_00 == 0) {
@@ -930,7 +930,7 @@ void MBi_WMStartConnect(Unk0207c0d4 *a) {
     data_0209808c->mUnk_14 = a->mUnk_4c;
     data_0209808c->mUnk_16 = a->mUnk_4e;
     data_0209808c->mUnk_18 = data_0209808c->mUnk_14 - 6;
-    func_0207c754(data_0209808c->mUnk_16);
+    MBi_SetChildMPMaxSize(data_0209808c->mUnk_16);
     r = WM_StartConnectEx((void (*)(void *)) MBi_WMStateOutStartConnect, (u16 *) a, NULL, 1, 0);
     if (r == 2) {
         return;
@@ -959,7 +959,7 @@ void MBi_WMSetBuffer(Unk0207c1e4 *a) {
     data_0209808c->mUnk_00 = 0;
 }
 
-u8 *func_0207c234(Unk0207c234 *a, u8 *b) {
+u8 *MBi_SetRecvBufferFromParent(Unk0207c234 *a, u8 *b) {
     a->mUnk_00 = *b++;
     switch (a->mUnk_00) {
     case 4:

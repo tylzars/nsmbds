@@ -14,11 +14,11 @@ extern Unk0209804c *data_0209804c;
 #include "autoload_3/data_02097ec8.h"
 
 extern void func_020045ec(void);
-extern void func_0207495c(u32 a);
-extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
+extern void MBi_calc_sendblock(u32 a);
+extern s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
 struct Unk0207a414;
 extern u32 MBi_IsTaskBusy(struct Unk0207a414 *a);
-extern void func_0207a414(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
+extern void MBi_SetTask(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 
 u8 data_02085748 = 0xff;
@@ -95,7 +95,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     return MBi_BlockHeaderEnd(234, mask, data_0209804c);
 }
 
-void func_02074e30(Unk02074b6cT *a) {
+void MBi_ReloadCache(Unk02074b6cT *a) {
     FSFile file;
     MBiCacheInfo *slot;
     Unk02074b6cP *q;
@@ -146,10 +146,10 @@ s32 MBi_CommParentSendBlock(void) {
     if (i == 16) {
         return 21;
     }
-    func_0207495c(data_0209804c->mUnk_1525);
-    if (func_02075fc0(&o, &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4,
-                      data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0,
-                      &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525]) == 0) {
+    MBi_calc_sendblock(data_0209804c->mUnk_1525);
+    if (MBi_get_blockinfo(&o, &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5a4,
+                          data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0,
+                          &data_0209804c->mUnk_1788[data_0209804c->mUnk_1525]) == 0) {
         return 21;
     }
     m.mUnk_00 = 4;
@@ -182,7 +182,7 @@ s32 MBi_CommParentSendBlock(void) {
                 best->mSrc = addr & ~31;
                 t->mUnk_10 = best;
                 t->mUnk_14 = q;
-                func_0207a414((struct Unk0207a414 *) t, (void *) func_02074e30, 0, 4);
+                MBi_SetTask((struct Unk0207a414 *) t, (void *) MBi_ReloadCache, 0, 4);
             }
         }
         return 21;

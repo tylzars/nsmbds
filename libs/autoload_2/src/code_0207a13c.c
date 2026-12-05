@@ -46,7 +46,7 @@ u32 MBi_IsTaskBusy(Unk0207a414 *a) {
     return a->mUnk_04a != 0;
 }
 
-void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
+void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     Unk02098080 *e;
     Unk0207a414 *g;
     u32 h;
@@ -122,17 +122,17 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     OS_RestoreInterrupts(h);
 }
 
-void func_0207a3c0(void (*a)(void)) {
+void MBi_EndTaskThread(void (*a)(void)) {
     u32 b;
 
     b = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        func_0207a414(&data_02098080->mUnk_c4, 0, a, 0);
+        MBi_SetTask(&data_02098080->mUnk_c4, 0, a, 0);
     }
     OS_RestoreInterrupts(b);
 }
 
-void func_0207a3ac(void *a) {
+void MBi_InitCache(void *a) {
     MI_CpuFill8(a, 0, 0x70);
 }
 
@@ -236,7 +236,7 @@ u32 MBi_IsSendEnabled(void) {
     return b;
 }
 
-void func_0207a13c(void) {
+void MBi_OnInitializeDone(void) {
     s32 a;
 
     a = WM_SetIndCallback((s32) (func_020798c4));

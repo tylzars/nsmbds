@@ -68,7 +68,7 @@ s32 MBi_CommParentSendData(void) {
     return MBi_CommParentSendMsg(0, 0xffff);
 }
 
-void func_0207495c(u32 a) {
+void MBi_calc_sendblock(u32 a) {
     u16 t;
     u16 s;
     Unk0207495cE *e;

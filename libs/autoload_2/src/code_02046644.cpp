@@ -41,9 +41,9 @@
 extern u32 OS_GetTickLo(void);
 extern u64 OS_GetTick(void);
 
-extern s32 func_0207b570(void);
+extern s32 MB_FakeGetWorkSize(void);
 extern void func_0207b6e4(struct Unk0207b6e4 *a, void *b);
-extern void func_0207b548(void *a);
+extern void MB_FakeSetCStateCallback(void *a);
 extern void func_0207b474(void *a, u32 b);
 extern void func_0204a0d0(void);
 extern void func_0204a0ec(void);
@@ -107,9 +107,9 @@ u32 func_02046644(u32 a) {
     b.mUnk_01 = b.mUnk_16.mNickNameLength;
     MI_CpuCopy8(b.mUnk_16.mNickName, b.mUnk_02, b.mUnk_01 * 2);
     b.mUnk_00 = (b.mUnk_00 & ~0xf0) | 0x70;
-    data_0208b7d8 = func_02044a8c(func_0207b570(), 32);
+    data_0208b7d8 = func_02044a8c(MB_FakeGetWorkSize(), 32);
     func_0207b6e4((Unk0207b6e4 *) data_0208b7d8, &b);
-    func_0207b548((void (*)(u32)) func_020467f8);
+    MB_FakeSetCStateCallback((void (*)(u32)) func_020467f8);
     func_0207b474((void (*)(u16)) func_02046818, data_0208b7d4);
     t = OS_GetTick();
     while (func_02046808() != 2) {
@@ -1466,7 +1466,7 @@ void func_02048dfc(void) {
     } else {
         y = func_02073c48(b, x);
     }
-    g->mUnk_08 = func_02070ccc((void (*)(void *))func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
+    g->mUnk_08 = WM_SetMPDataToPort((void (*)(void *)) func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
     g->mUnk_04 = data_0208b7c4->mUnk_08 == 0;
 }
 
@@ -2467,7 +2467,7 @@ void func_0204a640(s32 a, s32 b) {
         func_020045ec();
     }
     MB_SetParentCommParam(0x100, 3);
-    func_02075dd0((void (*)(s32,s32,s32)) ((void (*)(s32 a, s32 b, s32 c))func_02049db4));
+    MB_CommSetParentStateCallback((void (*)(s32, s32, s32))((void (*)(s32 a, s32 b, s32 c)) func_02049db4));
     func_02049da4(1);
 }
 

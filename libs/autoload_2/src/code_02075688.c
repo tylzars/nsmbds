@@ -14,7 +14,7 @@
 extern Unk0209804c *data_0209804c;
 extern Unk02097edc *data_02097edc;
 extern void AutoloadCallback(void);
-extern void func_0207a3ac(void *a);
+extern void MBi_InitCache(void *a);
 struct MBiCacheList;
 extern void MBi_AttachCacheBuffer(struct MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 #include "autoload_3/data_02097ec8.h"
@@ -25,7 +25,7 @@ extern u32 data_020848b0[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
-extern u32 func_02078484(u32 a, s32 b, s32 c);
+extern u32 MBi_SendMP(u32 a, s32 b, s32 c);
 extern void func_020045ec(void);
 extern s32 _u32_div_f(s32 a, s32 b);
 struct Unk02077340;
@@ -199,7 +199,7 @@ Unk02097edcE *MB_GetGameInfoRecvList(s32 a) {
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c) {
     DC_FlushRange(c, (a + 31) & ~31);
     DC_WaitWriteBufferEmpty();
-    return func_02078484((u32) c, a, b);
+    return MBi_SendMP((u32) c, a, b);
 }
 
 u16 MBi_calc_cksum(const u16 *data, s32 byteCount) {
@@ -302,7 +302,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
         }
         if (rem >= 112) {
             q = (Unk02076718Q *) p;
-            func_0207a3ac(p);
+            MBi_InitCache(p);
             p += 112;
             rem -= 112;
             MBi_AttachCacheBuffer((struct MBiCacheList *) q, 0, 352, (u8 *) b, 3);
@@ -478,14 +478,14 @@ void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source) {
     t = data_020848b0;
     s = record->mUnk_00c;
     for (i = 0; i < 3; i++) {
-        func_02076170(source, t, s, &limit);
+        MBi_SetSegmentInfo(source, t, s, &limit);
         s++;
         t++;
     }
     MI_CpuCopy8(src, record->mUnk_03c, 136);
 }
 
-void func_02076170(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
+void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
     u32 *q;
     s32 f1;
     s32 f2;
@@ -593,7 +593,7 @@ s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b) {
     return 1;
 }
 
-s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) {
+s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) {
     s8 i;
     u32 off;
     u32 t;
@@ -690,7 +690,7 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     return 0;
 }
 
-void func_02075dd0(void (*a)(s32,s32,s32)) {
+void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
     u32 intr;
 
     intr = OS_DisableInterrupts();

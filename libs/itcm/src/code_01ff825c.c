@@ -4,7 +4,7 @@ void OSi_IrqDma1(void) {
     OSi_IrqCallback(1);
 }
 
-void func_01ff82f8(void) {
+void OSi_IrqDma0(void) {
     OSi_IrqCallback(0);
 }
 

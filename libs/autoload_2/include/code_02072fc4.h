@@ -91,7 +91,7 @@ u32 func_020748fc(void);
 s32 func_0207490c(u32 a, u16 b);
 u32 func_02074930(u32 a);
 u32 func_0207494c(u32 a, u32 b);
-void func_0207495c(u32 a);
+void MBi_calc_sendblock(u32 a);
 s32 MBi_CommParentSendData(void);
 
 #ifdef __cplusplus

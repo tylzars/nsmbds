@@ -113,7 +113,7 @@ typedef struct Unk02074b6cO {
 } Unk02074b6cO;
 
 s32 MBi_CommParentSendBlock(void);
-void func_02074e30(Unk02074b6cT *a);
+void MBi_ReloadCache(Unk02074b6cT *a);
 s32 MBi_CommParentSendDLFileInfo(void);
 s32 MBi_CommParentSendMsg(u32 a, u16 b);
 void func_020750c0(void *a);

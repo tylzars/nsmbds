@@ -120,7 +120,7 @@ s32 func_02070e48(void (*a)(void *), u16 b) {
     return func_02070e90(a, &m);
 }
 
-s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g) {
+s32 WM_SetMPDataToPort(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g) {
     s32 y;
     s32 n;
     s32 x;

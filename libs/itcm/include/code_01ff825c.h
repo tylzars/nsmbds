@@ -26,7 +26,7 @@ extern Unk027e005c data_027e0060[];
 extern u16 data_027e00b8[];
 
 void OSi_IrqCallback(int index);
-void func_01ff82f8(void);
+void OSi_IrqDma0(void);
 void OSi_IrqDma1(void);
 
 #ifdef __cplusplus

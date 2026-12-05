@@ -4853,8 +4853,8 @@ alias _Z24MB_FakeGetParentGameInfojPv MB_FakeGetParentGameInfo 0
 alias _Z20MB_FakeEntryToParentj MB_FakeEntryToParent 0
 alias _Z14MB_FakeEndScanv MB_FakeEndScan 0
 alias _Z13func_0207b474Pvj func_0207b474 0
-alias _Z13func_0207b548Pv func_0207b548 0
-alias _Z13func_0207b570v func_0207b570 0
+alias _Z24MB_FakeSetCStateCallbackPv MB_FakeSetCStateCallback 0
+alias _Z18MB_FakeGetWorkSizev MB_FakeGetWorkSize 0
 alias _Z13func_0207b5c4v func_0207b5c4 0
 alias _Z13func_0207b6e4P11Unk0207b6e4Pv func_0207b6e4 0
 alias _Z10_u32_div_fii _u32_div_f 0

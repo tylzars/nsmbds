@@ -159,7 +159,7 @@ void MBi_SetParentPieceBuffer(Unk0207c414 *a) {
     MI_CpuFill8(a, 0, 540);
 }
 
-void func_0207c754(s32 a) {
+void MBi_SetChildMPMaxSize(s32 a) {
     data_02098098.mUnk_00 = a - 2;
     data_02098098.mUnk_04 = 30 / data_02098098.mUnk_00;
     data_02098098.mUnk_08 = 30;
