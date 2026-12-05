@@ -4,7 +4,7 @@
 #include "code_0204ae54.h"
 
 ParentParameter data_0208b8e0;
-u8 data_0208b920[90] __attribute__((aligned(32)));
+Unk0208b920 data_0208b920[3] __attribute__((aligned(32)));
 u8 data_0208b980[0xc0] __attribute__((aligned(32)));
 Unk0208ba40 data_0208ba40[4];
 u8 data_0208bb40[0x100] __attribute__((aligned(32)));

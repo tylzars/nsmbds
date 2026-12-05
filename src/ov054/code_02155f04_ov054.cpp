@@ -147,7 +147,7 @@ BOOL UnkStruct_0216d298::func_ov054_02156274() {
 void UnkStruct_0216d298::func_ov054_021564c0(UnkStruct_021284e8 *a) {
     func_0201e864(mUnk_410, mUnk_411);
     if (mUnk_418 != 0) {
-        data_02089508[a->mUnk_11e] = 8;
+        data_02088f48.mUnk_5c0[a->mUnk_11e] = 8;
         data_0208b098[a->mUnk_11e] = data_0208b098[a->mUnk_11e] | 2;
     }
     if (mUnk_411 != 0) {

@@ -111,9 +111,9 @@ from:0x01ff9d50 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ff9e00 kind:load to:0x02085498 module:autoload(2)
 from:0x01ff9e80 kind:arm_call to:0x01ff9084 module:itcm
 from:0x01ffa018 kind:load to:0x0208feac module:autoload(3)
-from:0x01ffa01c kind:load to:0x02090cbc module:autoload(3)
-from:0x01ffa020 kind:load to:0x02090cc0 module:autoload(3)
-from:0x01ffa024 kind:load to:0x02090cc4 module:autoload(3)
+from:0x01ffa01c kind:load to:0x02090cb0 add:0xc module:autoload(3)
+from:0x01ffa020 kind:load to:0x02090cb0 add:0x10 module:autoload(3)
+from:0x01ffa024 kind:load to:0x02090cb0 add:0x14 module:autoload(3)
 from:0x01ffa068 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ffa07c kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ffa0a0 kind:arm_call to:0x01ff8f20 module:itcm

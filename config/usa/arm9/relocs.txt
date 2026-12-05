@@ -3666,7 +3666,7 @@ from:0x0201ec1c kind:load to:0x0208b09c module:autoload(3)
 from:0x0201ec20 kind:load to:0x020cbfc0 module:overlay(0)
 from:0x0201ec24 kind:load to:0x020cbfc4 module:overlay(0)
 from:0x0201ec28 kind:load to:0x0208b098 module:autoload(3)
-from:0x0201ec2c kind:load to:0x02089508 module:autoload(3)
+from:0x0201ec2c kind:load to:0x02088f48 add:0x5c0 module:autoload(3)
 from:0x0201ec3c kind:arm_call to:0x0201e450 module:main
 from:0x0201ec48 kind:arm_call to:0x0201e39c module:main
 from:0x0201ec54 kind:arm_call to:0x0201e8c4 module:main

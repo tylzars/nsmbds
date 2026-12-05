@@ -450,7 +450,7 @@ from:0x021564b8 kind:load to:0x02039208 module:main
 from:0x021564d8 kind:arm_call to:0x0201e864 module:main
 from:0x02156520 kind:arm_call to:0x0201e744 module:main
 from:0x0215653c kind:arm_call to:0x0201e35c module:main
-from:0x02156558 kind:load to:0x02089508 module:autoload(3)
+from:0x02156558 kind:load to:0x02088f48 add:0x5c0 module:autoload(3)
 from:0x0215655c kind:load to:0x0208b098 module:autoload(3)
 from:0x02156560 kind:load to:0x0208b084 module:autoload(3)
 from:0x0215657c kind:arm_call to:0x021565ac module:overlay(54)

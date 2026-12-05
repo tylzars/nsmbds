@@ -357,7 +357,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
 void Unk020c090cA::func_ov000_020c031c(s32 b) {
     s16 *q;
 
-    if ((u8) (data_02089506[b] & 0x49) == 0 && (u8) (data_02089506[b ^ 1] & 0x49) == 0) {
+    if ((u8) (data_02088f48.mUnk_5be[b] & 0x49) == 0 && (u8) (data_02088f48.mUnk_5be[b ^ 1] & 0x49) == 0) {
         q = &((s16 *) &mUnk_94[1].mUnk_08)[b];
         if (*q > 0) {
             *q = *q - 1;

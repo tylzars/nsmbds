@@ -147,7 +147,7 @@ void UnkStruct_02127840::func_ov010_020fc2b4() {
 }
 
 static inline BOOL func_ov010_020fba20_inline(void) {
-    return (data_02089506[data_02085a7c] & 8) == 0;
+    return (data_02088f48.mUnk_5be[data_02085a7c] & 8) == 0;
 }
 
 static inline BOOL func_ov010_020fc214_inline(void) {

@@ -37,7 +37,6 @@ extern u8 data_0208b090[];
 extern s32 data_0208b09c;
 extern u8 data_0208b098[];
 extern u8 data_0208b0f4[];
-extern u8 data_02089508[];
 extern u8 data_ov000_020ca894;
 extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca8d0;

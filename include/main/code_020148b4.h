@@ -220,4 +220,3 @@ Unk02089524 *func_02014ac0(void);
 void func_02014dbc(u32 *a, u32 *b, u32 c);
 void func_02017184(void *a, u32 b);
 void func_020164b4(void *a);
-extern u32 data_0208950c;

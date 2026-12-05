@@ -837,7 +837,7 @@ void func_02047d48(void *a) {
 }
 
 void func_02047e94(void) {
-    func_02064fcc(&data_0208c7c0);
+    func_02064fcc(&data_0208c3c0.mUnk_400);
 }
 
 void func_02047ea8(u32 a) {
@@ -1903,14 +1903,13 @@ u8 *func_02049b20(u32 a)
   {
     return 0;
   }
-  return data_0208b920 + (a - 1) * 30 + 22;
+  return data_0208b920[a - 1].mUnk_16;
 }
 
 u16 func_02049b5c(u8 *a)
 {
   u16 i;
   u16 m = data_0208b838.mUnk_02;
-  s32 o;
   s32 f4;
   s32 f3;
   s32 f2;
@@ -1920,50 +1919,49 @@ u16 func_02049b5c(u8 *a)
   {
     if (m & 1 << i)
     {
-      o = (i - 1) * 30;
       f4 = 0;
       f3 = 0;
       f2 = 0;
       f1 = 0;
       f0 = 0;
-      if (a[0] == ((u8 *) (data_0208b920 + o))[22])
+      if (a[0] == data_0208b920[i - 1].mUnk_16[0])
       {
-        if (a[1] == ((u8 *) (data_0208b920 + o))[23])
+        if (a[1] == data_0208b920[i - 1].mUnk_16[1])
         {
           f0 = 1;
         }
       }
       if (f0)
       {
-        if (a[2] == ((u8 *) (data_0208b920 + o))[24])
+        if (a[2] == data_0208b920[i - 1].mUnk_16[2])
         {
           f1 = 1;
         }
       }
       if (f1)
       {
-        if (a[3] == ((u8 *) (data_0208b920 + o))[25])
+        if (a[3] == data_0208b920[i - 1].mUnk_16[3])
         {
           f2 = 1;
         }
       }
       if (f2)
       {
-        if (a[4] == ((u8 *) (data_0208b920 + o))[26])
+        if (a[4] == data_0208b920[i - 1].mUnk_16[4])
         {
           f3 = 1;
         }
       }
       if (f3)
       {
-        if (a[5] == ((u8 *) (data_0208b920 + o))[27])
+        if (a[5] == data_0208b920[i - 1].mUnk_16[5])
         {
           f4 = 1;
         }
       }
       if (f4)
       {
-        return *((u16 *) (data_0208b93c + o));
+        return data_0208b920[i - 1].mUnk_1c;
       }
     }
   }
@@ -1973,7 +1971,7 @@ u16 func_02049b5c(u8 *a)
 
 u8 *func_02049c84(u32 a) {
     if (data_0208b838.mUnk_02 & (1 << a)) {
-        return data_0208b920 + (a - 1) * 30;
+        return (u8 *) &data_0208b920[a - 1];
     }
     return 0;
 }
@@ -2024,7 +2022,6 @@ void func_02049da4(u16 a) {
 void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
     u32 intr;
     u16 m;
-    s32 o;
     u8 *p;
 
     switch (b) {
@@ -2035,14 +2032,13 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
         intr = OS_DisableInterrupts();
         data_0208b838.mUnk_02 |= 1 << a;
         OS_RestoreInterrupts(intr);
-        o = (a - 1) * 30;
-        data_0208b936[o] = c->mUnk_0a[0];
-        data_0208b937[o] = c->mUnk_0a[1];
-        data_0208b938[o] = c->mUnk_0a[2];
-        data_0208b939[o] = c->mUnk_0a[3];
-        data_0208b93a[o] = c->mUnk_0a[4];
-        data_0208b93b[o] = c->mUnk_0a[5];
-        *(u16 *)(data_0208b93c + o) = a;
+        data_0208b920[a - 1].mUnk_16[0] = c->mUnk_0a[0];
+        data_0208b920[a - 1].mUnk_16[1] = c->mUnk_0a[1];
+        data_0208b920[a - 1].mUnk_16[2] = c->mUnk_0a[2];
+        data_0208b920[a - 1].mUnk_16[3] = c->mUnk_0a[3];
+        data_0208b920[a - 1].mUnk_16[4] = c->mUnk_0a[4];
+        data_0208b920[a - 1].mUnk_16[5] = c->mUnk_0a[5];
+        data_0208b920[a - 1].mUnk_1c = a;
         break;
     case 3:
         if (func_02049cb8(a) == 6) {
@@ -2068,7 +2064,7 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
         func_0204a46c(a);
         p = func_02075d34(a);
         if (p != 0) {
-            MI_CpuCopy8(p, data_0208b920 + (a - 1) * 30, 22);
+            MI_CpuCopy8(p, &data_0208b920[a - 1], 22);
         }
         break;
     case 14:

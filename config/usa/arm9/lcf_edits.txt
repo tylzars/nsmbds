@@ -14821,10 +14821,5 @@ alias _Z28WM_GetDispersionBeaconPeriodv WM_GetDispersionBeaconPeriod 0
 
 alias _Z19func_ov000_020ab110P18UnkStruct_020a6c28 _ZN18UnkStruct_020a6c28D1Ev 0
 
-inner data_02088f48 0x5c8
-inner data_0208b920 0x5a
-inner data_0208c3c0 0x4c8
-inner data_02090cb0 0x600
-inner data_020912b0 0x1900
 inner data_ov054_0216cd20 0x60
 alias data_02097fd0 data_02097f80 0x50

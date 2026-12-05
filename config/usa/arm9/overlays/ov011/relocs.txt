@@ -12,7 +12,7 @@ from:0x0212b34c kind:arm_call to:0x020a189c module:overlay(0)
 from:0x0212b35c kind:arm_call to:0x02012d6c module:main
 from:0x0212b368 kind:arm_call to:0x020a183c module:overlay(0)
 from:0x0212b374 kind:load to:0x02088f34 module:autoload(3)
-from:0x0212b378 kind:load to:0x02089508 module:autoload(3)
+from:0x0212b378 kind:load to:0x02088f48 add:0x5c0 module:autoload(3)
 from:0x0212b37c kind:load to:0x02085a84 module:autoload(3)
 from:0x0212b380 kind:load to:0x02088bdc module:autoload(3)
 from:0x0212b464 kind:arm_call to:0x020437f4 module:autoload(2)

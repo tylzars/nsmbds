@@ -23,9 +23,7 @@ typedef struct Unk01ffa0fcLocal {
 } Unk01ffa0fcLocal;
 
 extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
-extern Unk02090cbc data_02090cbc[];
-extern u32 data_02090cc0[][6];
-extern u32 data_02090cc4[][6];
+#include "autoload_3/data_02090cb0.h"
 extern void (*data_01ff8e24[])(void *a, Unk01ffa0fc *b);
 
 void func_01ffa0fc(Unk01ffa0fc *a) {
@@ -116,9 +114,9 @@ void func_01ff9ed8(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d) {
             f = c->mUnk_01;
             h = &data_0208feac->mUnk_c4;
             h[f >> 5] &= ~(1 << (f & 31));
-            data_02090cbc[f].mUnk_00.mUnk_00 = b->mUnk_0c;
-            data_02090cc0[f][0] = b->mUnk_10;
-            data_02090cc4[f][0] = b->mUnk_14;
+            ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00.mUnk_00 = b->mUnk_0c;
+            ((u32(*)[6]) &data_02090cb0[0][4])[f][0] = b->mUnk_10;
+            ((u32(*)[6]) &data_02090cb0[0][5])[f][0] = b->mUnk_14;
         }
     }
     if ((e & 1) != 0) {
@@ -128,7 +126,7 @@ void func_01ff9ed8(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d) {
         if (((1 << (f & 31)) & g) != 0) {
             a->mUnk_00 |= 8;
         } else {
-            a->mUnk_10 = data_02090cbc[f].mUnk_00;
+            a->mUnk_10 = ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00;
         }
     }
     a->mUnk_00 |= 0x10;

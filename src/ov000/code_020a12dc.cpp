@@ -318,7 +318,7 @@ s32 UnkStruct_020a1d3c::func_v9() {
     func_020205ec();
     func_ov010_020e3e54();
     func_ov010_020e6a10();
-    if (!((u8) (data_02089506[data_02085a7c] & 0x49))) {
+    if (!((u8) (data_02088f48.mUnk_5be[data_02085a7c] & 0x49))) {
         func_ov000_020a3710();
     }
     return TRUE;

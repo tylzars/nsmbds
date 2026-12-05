@@ -229,7 +229,6 @@ extern const s16 data_ov011_0212e220[];
 extern u8 data_ov000_020cacd0[];
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;
-extern u8 data_02089508[];
 extern u8 data_02085a0c;
 extern u8 data_02085a20;
 

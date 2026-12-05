@@ -18,6 +18,5 @@
 #include "code_01ffe660.h"
 
 extern u32 data_ov010_021226f8[];
-extern u8 data_02089504[];
 
 
