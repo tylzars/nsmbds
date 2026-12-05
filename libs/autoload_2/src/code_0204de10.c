@@ -9,23 +9,7 @@ extern void func_0204dcb4(s32 a, s32 b);
 extern s32 func_0205daf4(s32 a, s16 b);
 extern void func_0205dd5c(s32 a);
 
-extern s32 data_0208fba0;
-extern s32 data_0208fba8;
-extern s32 data_0208fbac;
-extern s32 data_0208fbbc;
-extern s32 data_0208fbc0;
-extern s32 data_0208fbc4;
-extern s32 data_0208fbcc;
-extern s32 data_0208fbd8;
-extern s32 data_0208fbdc;
-extern s32 data_0208fbe0;
-extern s32 data_0208fbe4;
-extern s32 data_0208fbe8;
-extern s32 data_0208fbec;
-extern s32 data_0208fbf0;
-extern s32 data_0208fbf4;
-extern s32 data_0208fbf8;
-extern s32 data_0208fbfc;
+#include "autoload_3/data_0208fb98.h"
 
 extern char data_02085310[];
 s32 data_0208530c = 0x100;

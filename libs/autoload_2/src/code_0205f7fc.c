@@ -9,11 +9,10 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern Unk0205f7fcD data_02093748;
-extern u8 data_02093788[];
-extern u8 data_02093c74[];
-extern u8 data_02093c5c[];
-extern u8 *data_02093784;
+#include "autoload_3/data_02093744.h"
+#include "autoload_3/data_02093784.h"
+#include "autoload_3/data_02093c74.h"
+#include "autoload_3/data_02093c5c.h"
 
 extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 extern void *NNS_SndArcGetFileAddress(u32 fileId);

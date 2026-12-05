@@ -8,7 +8,6 @@
 #include "registers.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085bc0.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"

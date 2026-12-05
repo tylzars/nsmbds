@@ -3,7 +3,8 @@
 #include "code_020689fc.h"
 #include "code_01ffa438.h"
 
-extern Unk02096178 data_02096178;
+#include "autoload_3/data_02096170.h"
+#include "autoload_3/data_02096174.h"
 
 void TP_SetCalibrateParam(TPCalibrateParam *param) {
     OSIntrMode b;

@@ -88,8 +88,6 @@ void func_0204a090(void);
 void func_0204a0d0(void);
 void func_0204a0ec(void);
 
-extern Unk0208b838 data_0208b838;
-
 #ifdef __cplusplus
 }
 #endif

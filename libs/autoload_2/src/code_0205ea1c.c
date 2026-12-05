@@ -16,7 +16,7 @@
 #include "code_0205e9f8.h"
 #include "code_0206a300.h"
 
-extern NNSSndArc *data_02093744;
+#include "autoload_3/data_02093744.h"
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
     data_02093744->mFat->mFiles[fileId].mMem = address;

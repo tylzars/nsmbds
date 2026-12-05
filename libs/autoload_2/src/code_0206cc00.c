@@ -3,6 +3,7 @@
 #include "code_0206f53c.h"
 #include "code_0206d164.h"
 #include "code_0206d128.h"
+#include "autoload_3/data_020961d0.h"
 
 u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
     switch (sw) {

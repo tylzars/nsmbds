@@ -86,7 +86,6 @@ data_ov012_021320ac kind:data(any) addr:0x021320ac
 _ZTV18UnkStruct_021320d0 kind:data(word[71]) addr:0x021320c8
 @6249 kind:data(any) addr:0x021321e4 local
 data_ov012_021321ec kind:data(any) addr:0x021321ec
-data_ov012_02132200 kind:data(word[69]) addr:0x02132200
 data_ov012_02132314 kind:data(any) addr:0x02132314
 data_ov012_0213231c kind:data(any) addr:0x0213231c
 data_ov012_02132324 kind:data(any) addr:0x02132324
@@ -102,7 +101,6 @@ _ZTV18UnkStruct_02132378 kind:data(word[69]) addr:0x02132370
 @6183 kind:data(any) addr:0x02132484 local
 @6242 kind:data(any) addr:0x0213248c local
 data_ov012_02132494 kind:data(any) addr:0x02132494 ambiguous
-data_ov012_021324a8 kind:data(word[20]) addr:0x021324a8
 data_ov012_02132500 kind:bss addr:0x02132500
 data_ov012_02132508 kind:bss addr:0x02132508
 data_ov012_02132510 kind:bss addr:0x02132510
@@ -112,3 +110,5 @@ _ZGVb$6311 kind:bss addr:0x02132528 local
 @6314 kind:bss addr:0x0213252c local
 b$6311 kind:bss(size=0x10) addr:0x02132538 local
 data_ov012_02132548 kind:bss(size=0x4) addr:0x02132548
+_ZTV18UnkStruct_02132200 kind:data(any) addr:0x021321f8
+_ZTV18UnkStruct_02131d04 kind:data(word[22]) addr:0x021324a0

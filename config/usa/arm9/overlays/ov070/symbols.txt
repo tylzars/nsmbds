@@ -68,7 +68,6 @@ data_ov070_02177488 kind:data(any) addr:0x02177488 ambiguous
 @6486 kind:data(any) addr:0x02177610 local
 @6342 kind:data(any) addr:0x02177618 local
 data_ov070_02177620 kind:data(any) addr:0x02177620 ambiguous
-data_ov070_02177634 kind:data(word[67]) addr:0x02177634
 data_ov070_02177740 kind:data(any) addr:0x02177740 ambiguous
 _ZGVv6$6422 kind:bss addr:0x02177860 local
 @6425 kind:bss addr:0x02177864 local

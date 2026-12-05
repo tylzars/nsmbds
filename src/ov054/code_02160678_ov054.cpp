@@ -4,6 +4,7 @@
 #include "ov054/code_02161f04_ov054.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_02085b10.h"
 
 extern "C" const s32 data_ov054_0216c230[3] = {0, -65536, -65536};
 

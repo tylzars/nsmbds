@@ -194,6 +194,5 @@ public:
     /* 4fd */ u8 pad_4fd[3];
 };
 
-extern s16 data_02081304[2];
 
 BOOL func_ov010_020f63e0(Unk0212a86c *a);

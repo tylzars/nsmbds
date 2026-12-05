@@ -4,6 +4,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov042/code_0214b39c.h"
+#include "autoload_3/data_0208b6e8.h"
 
 extern const s16 data_ov042_02151958[2];
 

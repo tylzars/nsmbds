@@ -8,13 +8,10 @@
 #include "code_02060e68.h"
 #include "code_01ffc968.h"
 
-extern vu8 data_02085c38[];
 extern u8 data_027e0000[];
 extern u32 data_02039f80[192];
-extern s32 data_02085c28;
 extern s32 data_02085a7c;
 extern u32 data_02085a88;
-extern u8 data_02085a28;
 
 extern "C" {
 }

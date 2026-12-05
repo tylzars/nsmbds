@@ -6,7 +6,6 @@
 #include "main/code_02021108.h"
 #include "code_0205582c.h"
 
-extern u8 data_02087634;
 extern u8 data_0216e3cc[];
 extern u8 data_0216e5c4[];
 extern u8 data_0216e40c[];

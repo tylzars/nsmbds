@@ -2,7 +2,8 @@
 #include "code_02060f04.h"
 
 extern u32 data_02085714;
-extern u32 data_02094264;
+#include "autoload_3/data_02094248.h"
+#include "autoload_3/data_02094264.h"
 
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 FX_GetDivResult(void);

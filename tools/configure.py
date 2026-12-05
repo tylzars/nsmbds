@@ -102,7 +102,7 @@ if not dsd_config.is_file():
     if ver != REFERENCE_VERSION:  # this version's own placeholders get its name (tools/tag_placeholders.py)
         subprocess.run([sys.executable, "tools/tag_placeholders.py", ver, "--write"], check=True)
 # Linker-script inputs the build depends on (tools/lcf_force_active.py); empty until a unit needs them.
-for name, text in (("force_active.txt", "# Data symbols the original link kept although nothing references them.\n"),
+for name, text in (("force_active.txt", "# Data symbols the link keeps although nothing references them.\n"),
                    ("lcf_edits.txt", "# place / alias / inner edits for the linker script, see tools/lcf_force_active.py.\n")):
     if not (config_dir / name).is_file():
         (config_dir / name).write_text(text)

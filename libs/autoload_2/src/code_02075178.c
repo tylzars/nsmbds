@@ -4,7 +4,7 @@
 #include "code_0207a674.h"
 
 extern Unk0209804c *data_0209804c;
-extern u32 data_02097ec8;
+#include "autoload_3/data_02097ec8.h"
 
 void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     Unk02075178 c;

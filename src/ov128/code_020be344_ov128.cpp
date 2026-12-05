@@ -1,6 +1,7 @@
 #include "ov128/code_020bf87c_ov128.h"
 #include "ov128/code_020be344_ov128.h"
 #include "ov128/unk_types.h"
+#include "autoload_3/data_0208b4c4.h"
 
 s16 data_ov128_02104844;
 s32 data_ov128_020fe5bc = 5;

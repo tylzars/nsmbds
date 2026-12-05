@@ -8,6 +8,7 @@
 #include "code_01ff9010.h"
 #include "ov091/unk_types.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085b10.h"
 
 void UnkStruct_0217e228::func_ov091_0217dec8() {
     UnkStruct_020030a4 *v1 = mUnk_478;

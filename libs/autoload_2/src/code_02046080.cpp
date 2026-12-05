@@ -5,9 +5,10 @@
 #include "code_02070944.h"
 #include "code_0208b7c4.h"
 
-extern u64 data_0208b830;
-extern void *data_0208b7d8;
-extern u8 data_0208d8e0[];
+#include "autoload_3/data_0208b788.h"
+#include "autoload_3/data_0208c7c0.h"
+#include "autoload_3/data_0208e7e0.h"
+#include "main/code_02026100.h"
 extern u16 data_020851fc;
 
 extern u64 OS_GetTick(void);
@@ -154,3 +155,11 @@ BOOL func_02046090(void) {
 s32 func_02046080(void) {
     return data_0208b7c8;
 }
+
+inline UnkStruct_02026100::UnkStruct_02026100() {
+    mUnk_04 = 0;
+    mUnk_06 = 0;
+    mUnk_08 = 0;
+}
+
+UnkStruct_02026100 data_0208b77c;

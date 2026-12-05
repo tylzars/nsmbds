@@ -14,6 +14,7 @@
 #include "main/code_02003bf8.h"
 #include "ov071/unk_types.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

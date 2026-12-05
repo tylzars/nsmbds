@@ -1,0 +1,9 @@
+#include "autoload_3/data_0208b0f4.h"
+
+u8 data_0208b0f4[4];
+u32 data_0208b130[14];
+Unk0208b168 *data_0208b168[14];
+Unk0209b040A *data_0208b1a0[32];
+u32 data_0208b0f8[14];
+u32 data_0208b220[32];
+u32 data_0208b2a0[32];

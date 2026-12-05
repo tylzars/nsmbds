@@ -15,6 +15,7 @@
 #include "code_02055f6c.h"
 #include "code_02056694.h"
 #include "code_020567a4.h"
+#include "main/code_02026074.h"
 
 extern "C" {
 
@@ -24,11 +25,9 @@ extern void func_020045ec(void);
 extern const s16 data_02080304[];
 extern void (*data_0208b734)(Unk02044cc8 *a, void *b);
 extern void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
-extern s32 data_0208b71c;
-extern OSArenaId data_0208b724;
+#include "autoload_3/data_0208b718.h"
+#include "autoload_3/data_02094264.h"
 extern void (*data_0208b728)(void *a, void *b);
-extern u8 data_0208b718;
-extern void *data_020942b4[];
 
 }
 
@@ -535,7 +534,7 @@ void func_02045690(void) {
 }
 
 void func_020456c0(void *a, void *b) {
-    if (a == data_020942b4[1]) {
+    if (a == data_020942b4.mUnk_04) {
         func_02044b48((Unk02044cc8 *) b);
     } else {
         func_02064de0((OSThread *) a, (u32) b);
@@ -550,3 +549,21 @@ void func_020456f8(void *a, void *b) {
         data_0208b728(a, b);
     }
 }
+
+u8 data_0208b718;
+void (*data_0208b734)(Unk02044cc8 *a, void *b);
+Unk02044cc8 *data_0208b72c;
+Unk02044cc8 *data_0208b730;
+void (*data_0208b728)(void *a, void *b);
+OSArenaId data_0208b724;
+Unk02044cc8 *data_0208b720;
+void (*data_0208b738)(Unk02044cc8 *a, void *b, u32 c, s32 d);
+s32 data_0208b71c;
+
+inline UnkStruct_02026074::UnkStruct_02026074() {
+    mUnk_04 = 0;
+    mUnk_08 = 0;
+    mUnk_0c = 0;
+}
+
+UnkStruct_02026074 data_0208b748;

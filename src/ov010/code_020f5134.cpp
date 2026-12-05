@@ -1,4 +1,5 @@
 #include "ov010/code_020f5134.h"
+#include "autoload_3/data_02085b10.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

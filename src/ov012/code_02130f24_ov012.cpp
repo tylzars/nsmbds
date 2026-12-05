@@ -6,6 +6,8 @@
 #include "ov010/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov010/code_020db4c0.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_02085b10.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

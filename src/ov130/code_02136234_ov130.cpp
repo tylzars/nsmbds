@@ -29,7 +29,6 @@
 #include "code_01ffc9dc.h"
 #include "code_01ffc918.h"
 #include "code_0206cf30.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02010094.h"
 
@@ -57,7 +56,8 @@ UnkStruct_021371a0::UnkStruct_021371a0() {
     for (s32 i = 0; i < 4; i++) {
         mUnk_1f8[i] = 0;
     }
-    mUnk_0e0[0].func_ov130_021364a0(data_02088bdc.mUnk_344 & 0xff, data_ov130_02139520[0], data_ov130_0213952c[0]);
+    mUnk_0e0[0].func_ov130_021364a0(data_02088bdc.mUnk_33c.mUnk_08 & 0xff, data_ov130_02139520[0],
+                                    data_ov130_0213952c[0]);
     mUnk_0e0[1].func_ov130_021364a0(3, data_ov130_02139520[1], data_ov130_0213952c[1]);
     mUnk_0e0[2].func_ov130_021364a0(4, data_ov130_02139520[2], data_ov130_0213952c[2]);
     mUnk_0e0[3].func_ov130_021364a0(5, data_ov130_02139520[3], data_ov130_0213952c[3]);
@@ -96,7 +96,7 @@ u8 UnkStruct_021371a0::func_ov130_02136ec4() {
                 case 2:
                     func_ov130_02136d68();
                     if (mUnk_0e0[3].func_ov130_02136424() != 0) {
-                        if (ConnectionMB_IsMultiBootChild() == 0 && func_0201301c(&data_02088f18) == 0) {
+                        if (ConnectionMB_IsMultiBootChild() == 0 && func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
                             func_02023f80(164, 4, 1);
                         }
                         func_ov130_02136a00(0, 20);
@@ -188,7 +188,7 @@ void UnkStruct_021371a0::func_ov130_02136d68() {
     if (mUnk_0e0[2].mUnk_0c != 0) {
         return;
     }
-    u8 v1 = data_02088bdc.mUnk_344;
+    u8 v1 = data_02088bdc.mUnk_33c.mUnk_08;
     if (mUnk_0e0[0].func_ov130_02136424() != 0 || mUnk_0e0[2].func_ov130_02136424() != 0) {
         if (v1 == 2) {
             v1 = 0;
@@ -202,7 +202,7 @@ void UnkStruct_021371a0::func_ov130_02136d68() {
             v1 = v1 - 1;
         }
     }
-    if (v1 == data_02088bdc.mUnk_344) {
+    if (v1 == data_02088bdc.mUnk_33c.mUnk_08) {
         return;
     }
     func_02023f04(v1);

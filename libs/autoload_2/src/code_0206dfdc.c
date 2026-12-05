@@ -2,9 +2,7 @@
 #include "code_02064dd8.h"
 #include "code_01ffa438.h"
 
-extern Unk0206dfdc data_020962e0;
-extern u32 data_02096260;
-
+#include "autoload_3/data_02096260.h"
 
 void CARD_Enable(u32 enable) {
     data_02096260 = enable;

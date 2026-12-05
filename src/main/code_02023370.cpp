@@ -1,4 +1,5 @@
 #include "main/code_02023370.h"
+#include "main/code_02012638.h"
 #include "main/code_020017a4.h"
 #include "main/code_02023acc.h"
 #include "main/code_02023f04.h"
@@ -156,7 +157,7 @@ void func_0202337c(u32 b) {
     a = ConnectionMB_IsMultiBootChild();
     func_ov130_02123904();
     if (a != 0) {
-        func_02023f04((u8) data_02088edc[17]);
+        func_02023f04((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
     }
     func_02004dfc(a);
     if (a == 0) {
@@ -179,3 +180,9 @@ BOOL func_02023370(void) {
     return data_0208b528;
 }
 #pragma thumb off
+
+u8 data_0208b528;
+u8 data_0208b52c;
+u32 data_0208b530;
+s32 data_0208b534;
+u16 data_0208b538[32];

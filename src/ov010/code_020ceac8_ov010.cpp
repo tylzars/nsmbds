@@ -3,6 +3,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_3/data_0208b6e8.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return data_02085a84 != 0;

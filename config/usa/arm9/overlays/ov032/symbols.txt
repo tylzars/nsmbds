@@ -71,5 +71,4 @@ data_ov032_021439c8 kind:data(any) addr:0x021439c8
 data_ov032_021439d4 kind:data(any) addr:0x021439d4
 data_ov032_021439e0 kind:data(any) addr:0x021439e0
 data_ov032_021439ec kind:data(any) addr:0x021439ec ambiguous
-data_ov032_02143a00 kind:data(any) addr:0x02143a00
-data_ov032_02143af0 kind:data(word[7]) addr:0x02143af0 ambiguous
+_ZTV18UnkStruct_02143a00 kind:data(word[69]) addr:0x021439f8

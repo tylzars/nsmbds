@@ -106,9 +106,7 @@ data_ov020_021331c8 kind:data(any) addr:0x021331c8 ambiguous
 data_ov020_021331d4 kind:data(any) addr:0x021331d4 ambiguous
 _ZTV18UnkStruct_021331e8 kind:data(word[69]) addr:0x021331e0
 data_ov020_021332f4 kind:data(any) addr:0x021332f4
-data_ov020_02133308 kind:data(word[67]) addr:0x02133308
 data_ov020_02133414 kind:data(any) addr:0x02133414
-data_ov020_02133428 kind:data(word[67]) addr:0x02133428
 data_ov020_02133540 kind:bss addr:0x02133540
 data_ov020_02133548 kind:bss addr:0x02133548
 data_ov020_02133550 kind:bss(size=0x8) addr:0x02133550

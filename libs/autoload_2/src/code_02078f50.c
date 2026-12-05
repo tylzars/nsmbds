@@ -11,7 +11,7 @@
 extern Unk02078f50 *data_02098048;
 extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
-extern u16 data_02098040;
+#include "autoload_3/data_02098040.h"
 
 extern void func_02078384(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);

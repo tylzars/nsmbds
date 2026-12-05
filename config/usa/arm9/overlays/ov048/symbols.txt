@@ -63,6 +63,7 @@ data_ov048_021487e8 kind:data(any) addr:0x021487e8
 data_ov048_02148920 kind:data(any) addr:0x02148920
 @6187 kind:data(any) addr:0x02148a40 local
 data_ov048_02148a48 kind:data(any) addr:0x02148a48 ambiguous
-data_ov048_02148a5c kind:data(any) addr:0x02148a5c
-data_ov048_02148b08 kind:data(word[24]) addr:0x02148b08 ambiguous
 data_ov048_02148b80 kind:bss(size=0x8) addr:0x02148b80
+_ZTV18UnkStruct_021487fc kind:data(any) addr:0x021487f4
+_ZTV18UnkStruct_02148934 kind:data(any) addr:0x0214892c
+_ZTV18UnkStruct_02148a5c kind:data(word[69]) addr:0x02148a54

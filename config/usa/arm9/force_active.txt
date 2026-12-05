@@ -1,4 +1,4 @@
-# Data symbols the original link kept although nothing references them.
+# Data symbols the link keeps although nothing references them.
 data_ov054_0216e3bc
 data_ov054_0216e3ac
 data_ov054_0216e40c

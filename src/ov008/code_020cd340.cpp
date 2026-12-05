@@ -1,6 +1,8 @@
 #include "ov008/code_020cc2e0_ov008.h"
 #include "ov008/code_020cd6e8.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02087630.h"
+#include "autoload_3/data_02087650.h"
 
 u32 data_ov008_020e59b4[8] = {0x682, 0x683, 0x684, 0x685, 0x686, 0x687, 0x688, 0x689};
 

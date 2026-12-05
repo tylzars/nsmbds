@@ -11,14 +11,9 @@ extern s32 func_0207507c(u32 a, u16 b);
 extern s32 MBi_CommParentSendDLFileInfo(void);
 extern s32 func_02074b6c(void);
 
-extern Unk02072498E data_02097710;
-extern Unk02072498 data_02097674;
-extern Unk02072fc4N *data_02097670;
-extern u32 data_02097660;
-extern u8 data_02097664;
-extern s16 data_02097668;
-extern s16 data_0209766c;
-extern u32 data_02097ec8;
+#include "autoload_3/data_02097660.h"
+#include "autoload_3/data_02097664.h"
+#include "autoload_3/data_02097ec8.h"
 extern Unk0207495c *data_0209804c;
 
 s32 data_02085740 = 1;

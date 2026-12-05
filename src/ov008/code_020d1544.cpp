@@ -1,8 +1,6 @@
 #include "ov008/code_020d113c.h"
 #include "autoload_2/code_0204c568.h"
-#include "autoload_3/data_02088c4c.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_02088c3c.h"
 #include "main/code_02025a44.h"
 
 Unk0204c9a4V data_ov008_020e8bec = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020d1f98, 0x142, 2};
@@ -46,8 +44,8 @@ void func_ov008_020d21d0(s32 a, s32 b) {
     u8 v1 = data_ov008_020ee424[b].mUnk_07;
     u32 c = data_02088bdc.mUnk_20;
     if (b == 0) {
-        if ((u16) (data_02088c3c.mUnk_00[c] & 0x1000) != 0) {
-            u8 d = data_02088c4c.mUnk_00[c][0];
+        if ((u16) (data_02088bdc.mUnk_60.mUnk_00[c] & 0x1000) != 0) {
+            u8 d = data_02088bdc.mUnk_70.mUnk_00[c][0];
             v1 = 0x11;
             switch (d) {
                 case 0:

@@ -8,17 +8,11 @@
 #include "code_02063ff8.h"
 #include "code_01ffa438.h"
 
-extern u16 data_020945a4;
-extern u32 data_020945a8;
+#include "autoload_3/data_020945a0.h"
 extern volatile u64 data_020945ac;
-extern u16 data_020945b4;
-extern u32 data_020945b8[2];
-extern u16 data_020945c0;
-extern u32 data_020945c4;
-extern u32 data_020945c8;
-extern u32 data_020945cc[2];
-extern u16 data_020945d4;
-extern u16 data_020945d8;
+#include "autoload_3/data_020945b4.h"
+#include "autoload_3/data_020945c0.h"
+#include "autoload_3/data_020945d4.h"
 
 extern void func_020045ec(void);
 extern void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);

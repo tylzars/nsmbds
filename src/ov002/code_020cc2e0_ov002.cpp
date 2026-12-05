@@ -100,7 +100,7 @@ void (UnkStruct_020cd2b8::*data_ov002_020cd308[2])() = {&UnkStruct_020cd2b8::fun
 
 void UnkStruct_020cd2b8::func_ov002_020cc514() {
     u32 a = data_02087634;
-    if ((data_02087652[a].mUnk_00 & 4) != 0) {
+    if ((data_02087650[a].mUnk_02 & 4) != 0) {
         mUnk_1d8 = 1;
         return;
     }
@@ -415,7 +415,7 @@ void UnkStruct_020cd2b8::func_ov002_020cc514() {
             break;
         }
     }
-    u32 f = data_02087652[data_02087634].mUnk_00;
+    u32 f = data_02087650[data_02087634].mUnk_02;
     if ((f & 1) == 0 && (f & 8) == 0) {
         if (mUnk_1f0 == 0) {
             return;

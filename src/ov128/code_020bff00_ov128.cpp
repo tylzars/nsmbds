@@ -4,6 +4,8 @@
 #include "ov128/code_020c0db8_ov128.h"
 #include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/code_020bff00_ov128.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

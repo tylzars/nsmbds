@@ -3,8 +3,7 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern s32 data_02096b40;
-extern s32 (*data_02096b44)(s32 a);
+#include "autoload_3/data_02096b40.h"
 extern Unk0206f480 *data_02096b4c;
 
 extern void func_020045ec(void);
@@ -83,3 +82,6 @@ void func_0206f3cc(s32 (*a)(s32 a)) {
 s32 func_0206f3bc(void) {
     return data_02096b40;
 }
+
+s32 (*data_02096b44)(s32 a);
+s32 data_02096b40;

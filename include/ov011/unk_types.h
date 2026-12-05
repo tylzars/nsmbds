@@ -15,14 +15,7 @@ typedef struct Unk0212f714 {
 
 extern const Unk0212f714 *data_ov011_0212f714[];
 
-struct Unk020876b2 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x16];
-};
-
-extern Unk020876b2 data_020876b2[];
-extern Unk020876b2 data_020876c0[];
-extern Unk020876b2 data_020876c6[];
+#include "autoload_3/data_020876b0.h"
 
 class UnkStruct_0212b160 {
 public:

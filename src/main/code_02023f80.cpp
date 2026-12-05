@@ -158,7 +158,7 @@ s32 func_02024190(void) {
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         func_02010094();
         func_0200a594();
-        if (data_02087652[data_02087634].mUnk_00 & 1) {
+        if (data_02087650[data_02087634].mUnk_02 & 1) {
             reg_GX_DISPCNT &= ~0x1f00;
             reg_GXS_DB_DISPCNT &= ~0x1f00;
             func_0200514c(0x00020100);

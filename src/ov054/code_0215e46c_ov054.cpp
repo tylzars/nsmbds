@@ -3,7 +3,6 @@
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02085880.h"
-#include "autoload_3/data_02088c4c.h"
 #include "autoload_3/data_0208b0f4.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
@@ -221,7 +220,7 @@ void UnkStruct_020a1d3c::func_ov054_0215e46c() {
     if (((data_ov000_020ca8b4 + 0xfff) >> 12) <= 100) {
         func_02011d60(0x166);
     }
-    u8 v29 = data_02088c4c.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28];
+    u8 v29 = data_02088bdc.mUnk_70.mUnk_00[data_02088bdc.mUnk_20][(u8) data_02088bdc.mUnk_28];
     data_ov000_020ca8ac = 0;
     if ((u8) (v29 & 0x80) != 0) {
         if ((data_02085acc & 0x20) == 0) {

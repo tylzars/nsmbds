@@ -23,15 +23,10 @@
 #include "code_02060f04.h"
 #include "code_02044cc8.h"
 
-typedef struct UnkStruct_020859b8 {
-    /* 0x00 */ u32 mUnk_00[4];
-    /* 0x10 */ u32 mUnk_10[4];
-    /* 0x20 */ u8 mUnk_20[4];
-} UnkStruct_020859b8;
+#include "autoload_3/data_02085998.h"
 
 extern u8 data_020887fc;
 extern u8 data_0208596c;
-extern s16 data_0208597c;
 extern u8 data_02085974;
 extern u8 data_02039810;
 extern void (*data_02039814)(void);
@@ -41,24 +36,8 @@ extern void (*data_02039818)(void);
 extern void (*data_02039830[2])(void);
 extern void (*data_02039828[2])(void);
 extern u8 data_02085978;
-extern u16 data_02085980;
-extern u8 data_02085970;
-extern u32 data_02085984;
-extern u32 data_02085988;
-extern u32 data_0208598c;
-extern u32 data_02085994;
-extern u32 data_02085990;
-extern UnkStruct_020859b8 data_020859b8;
-extern void (*data_020859a4)(void);
-extern u8 data_0208599c;
-extern Unk01ff85c8 data_020859a8;
-extern Unk01ff85c8 data_020859b0;
-extern s32 data_020859a0;
 extern s32 data_0203996c;
-extern u8 data_02085998;
 extern u8 data_027e0000[];
-extern u8 data_020859dc;
-extern u32 data_020859e0;
 extern u16 *data_020859ec;
 extern u16 *data_020859e8;
 extern u16 data_02039218[];

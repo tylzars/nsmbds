@@ -1,7 +1,7 @@
 #include "code_02060e68.h"
 #include "registers.h"
+#include "autoload_3/data_02094248.h"
 
-extern Unk02094248 data_02094248;
 extern u32 GX_GetSizeOfX_(u32 a);
 
 u32 func_02060e98(void) {

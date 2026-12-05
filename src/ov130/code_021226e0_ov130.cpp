@@ -44,6 +44,7 @@
 #include "ov000/code_020986e0.h"
 #include "main/code_0200a234.h"
 #include "code_0207d1b8.h"
+#include "autoload_3/data_0208fb98.h"
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
@@ -229,7 +230,7 @@ void func_ov130_02122770(s32 a) {
 }
 
 s32 func_ov130_02122758(s32 a) {
-    return data_02087652[a].mUnk_00 & 8;
+    return data_02087650[a].mUnk_02 & 8;
 }
 
 u8 func_ov130_02122740(s32 a) {

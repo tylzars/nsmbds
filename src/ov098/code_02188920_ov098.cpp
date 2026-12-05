@@ -9,6 +9,7 @@
 #include "code_0204430c.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov098/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 

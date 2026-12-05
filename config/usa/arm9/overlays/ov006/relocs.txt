@@ -17,7 +17,7 @@ from:0x020cc444 kind:arm_call to:0x02012290 module:main
 from:0x020cc450 kind:load to:0x02088f48 module:autoload(3)
 from:0x020cc454 kind:load to:0x02087634 module:autoload(3)
 from:0x020cc458 kind:load to:0x02087650 module:autoload(3)
-from:0x020cc45c kind:load to:0x02087652 module:autoload(3)
+from:0x020cc45c kind:load to:0x02087650 add:0x2 module:autoload(3)
 from:0x020cc478 kind:arm_call to:0x02011d40 module:main
 from:0x020cc490 kind:arm_call to:0x02061274 module:autoload(2)
 from:0x020cc494 kind:arm_call to:0x02061260 module:autoload(2)

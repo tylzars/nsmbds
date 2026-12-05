@@ -315,3 +315,10 @@ void UnkStruct_020076ac::func_020076ac(s32 v1) {
             break;
     }
 }
+
+s32 data_02085c34;
+u32 data_02085c30;
+s32 data_02085c2c;
+s32 data_02085c28;
+u32 data_02085c24;
+vu8 data_02085c38[192];

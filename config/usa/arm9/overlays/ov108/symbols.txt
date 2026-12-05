@@ -42,10 +42,10 @@ __sinit_ov108_0218add0 kind:function(arm,size=0xd0) addr:0x0218add0
 @6509 kind:data(any) addr:0x0218aee0 local
 @6507 kind:data(any) addr:0x0218aee8 local
 data_ov108_0218aef0 kind:data(any) addr:0x0218aef0 ambiguous
-data_ov108_0218af04 kind:data(word[69]) addr:0x0218af04
 data_ov108_0218b020 kind:bss addr:0x0218b020
 data_ov108_0218b028 kind:bss addr:0x0218b028
 data_ov108_0218b030 kind:bss addr:0x0218b030
 data_ov108_0218b038 kind:bss addr:0x0218b038
 data_ov108_0218b040 kind:bss addr:0x0218b040
 data_ov108_0218b048 kind:bss(size=0x8) addr:0x0218b048
+_ZTV24UnkStruct_ov108_021899e0 kind:data(word[71]) addr:0x0218aefc

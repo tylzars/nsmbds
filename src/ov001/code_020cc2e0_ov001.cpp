@@ -1,7 +1,6 @@
 #include "ov001/code_020cc2e0_ov001.h"
 #include "ov001/code_020cc580_ov001.h"
 #include "ov001/code_020ccb1c.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
@@ -110,7 +109,7 @@ s32 UnkStruct_020cd0f0::func_v6() {
     u32 b;
     s32 a;
     a = data_0203996c;
-    b = data_02087652[data_02087634].mUnk_00;
+    b = data_02087650[data_02087634].mUnk_02;
     func_02043398(&mUnk_78);
     if (data_ov001_020cebc0 == 0) {
         data_ov001_020cebc0 = func_02004c30();
@@ -146,8 +145,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                             func_020131d8(mUnk_64[2] | 5);
                         }
                     } else {
-                        data_02085ad4[0] = data_02088bdc.mUnk_348;
-                        func_02006444(data_02088bdc.mUnk_344);
+                        data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
+                        func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
                         if (data_02087650[data_02087634].mUnk_00 == 0xf03) {
                             func_020131d8(11);
                         } else {
@@ -294,7 +293,7 @@ void UnkStruct_020cd0f0::func_ov001_020cc328() {
         if (a == 0) {
             mUnk_64[0] |= 0x100 << i;
         } else if (a == 3) {
-            if (func_02012ee0(data_02088bdc.mUnk_34c, &data_02088bdc) == 0) {
+            if (func_02012ee0(data_02088bdc.mUnk_33c.mUnk_10, &data_02088bdc) == 0) {
                 mUnk_64[3] |= 0x100 << i;
             } else {
                 mUnk_64[0] |= 0x100 << i;
@@ -305,7 +304,7 @@ void UnkStruct_020cd0f0::func_ov001_020cc328() {
             mUnk_64[1] |= 0x100 << i;
         }
     }
-    s32 b = func_020128c4(&data_02088e24);
+    s32 b = func_020128c4(&data_02088bdc.mUnk_248);
     if (b == 0) {
         mUnk_64[0] |= 0x800;
     } else if (b == 3) {
@@ -319,7 +318,7 @@ void UnkStruct_020cd0f0::func_ov001_020cc328() {
     } else {
         mUnk_64[1] |= 0x800;
     }
-    s32 c = func_02013050(&data_02088f18);
+    s32 c = func_02013050(&data_02088bdc.mUnk_33c);
     if (c == 0) {
         mUnk_64[0] |= 0x1000;
     } else if (c == 3) {

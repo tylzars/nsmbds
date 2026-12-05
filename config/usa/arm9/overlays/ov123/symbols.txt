@@ -67,7 +67,6 @@ __sinit_ov123_0218f274 kind:function(arm,size=0x110) addr:0x0218f274
 @6582 kind:data(any) addr:0x0218f3d8 local
 @6580 kind:data(any) addr:0x0218f3e0 local
 data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
-data_ov123_0218f3fc kind:data(word[69]) addr:0x0218f3fc
 data_ov123_0218f510 kind:data(any) addr:0x0218f510
 data_ov123_0218f518 kind:data(any) addr:0x0218f518
 data_ov123_0218f520 kind:data(any) addr:0x0218f520
@@ -96,3 +95,4 @@ data_ov123_0218f808 kind:bss addr:0x0218f808
 data_ov123_0218f810 kind:bss addr:0x0218f810
 data_ov123_0218f818 kind:bss addr:0x0218f818
 data_ov123_0218f820 kind:bss addr:0x0218f820
+_ZTV24UnkStruct_ov123_0218c7c0 kind:data(any) addr:0x0218f3f4

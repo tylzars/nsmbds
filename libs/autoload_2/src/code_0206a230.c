@@ -2,7 +2,8 @@
 #include "code_0206a778.h"
 #include "code_0206a618.h"
 
-extern FileCommandData data_020960ec;
+#include "autoload_3/data_020960e0.h"
+#include "autoload_3/data_020960e4.h"
 
 u32 FS_ChangeDir(const u8 *path) {
     FSFile b;

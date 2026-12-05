@@ -420,3 +420,5 @@ void UnkStruct_020076ac::func_02007f70() {
         }
     }
 }
+
+u32 data_02085cf8;

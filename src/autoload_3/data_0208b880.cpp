@@ -1,0 +1,4 @@
+#include "autoload_3/data_0208b880.h"
+
+Unk0204ae54C data_0208b880;
+u8 data_0208b8a0[0x3e] __attribute__((aligned(32)));

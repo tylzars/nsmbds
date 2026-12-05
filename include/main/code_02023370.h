@@ -6,13 +6,7 @@
 #include "main/code_020236bc.h"
 #include "main/unk_types.h"
 
-extern u8 data_0208b528;
-extern u8 data_0208b52c;
-extern u32 data_0208b530;
-extern s32 data_0208b534;
-extern u16 data_0208b538[];
 extern u8 data_ov130_02139638;
-extern u32 data_02088edc[];
 
 void func_ov130_02122e5c(void);
 void func_ov130_02122ef4(void);

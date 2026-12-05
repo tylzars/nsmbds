@@ -30,7 +30,6 @@ typedef struct UnkStruct_020942b4_B {
     /* 0x98 */ u32 mUnk_98;
 } UnkStruct_020942b4_B;
 
-
 typedef struct UnkStruct_02085aa4 {
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;
@@ -58,17 +57,9 @@ typedef struct UnkStruct_020131fc {
 } UnkStruct_020131fc;
 
 extern UnkStruct_020076ac data_02088f48;
-extern u16 *data_020859ec;
-extern u16 *data_020859e8;
-extern u32 data_020859f0;
-extern u32 data_020859e4;
-extern u32 data_020859f4;
-extern u32 data_02085a00;
-extern char *data_020859fc;
 extern s32 data_020852a8;
 extern u16 data_0208faf0;
 extern u8 data_0208fae8;
-extern u8 data_02088bb4[];
 extern u32 data_02094510;
 extern u8 data_027e0000[];
 extern u8 data_02085a2c;
@@ -80,8 +71,6 @@ extern void (*data_02039968)(void *a, s32 b);
 extern void (*data_02039970[3])(void *a, s32 b);
 extern u8 data_02085a18;
 extern u8 data_02085a14;
-extern u8 data_02085a4c;
-extern s32 data_02087670;
 extern u32 data_02085abc;
 extern s32 data_02085a84;
 extern s32 data_02085a7c;

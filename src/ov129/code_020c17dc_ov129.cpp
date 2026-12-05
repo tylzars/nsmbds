@@ -1,5 +1,6 @@
 #include "ov129/code_020c17dc_ov129.h"
 #include "ov129/data_ov129.h"
+#include "autoload_3/data_0208b6e8.h"
 
 const Vec3 data_ov129_02114fdc = {0x2000, 0x2000, 0x2000};
 

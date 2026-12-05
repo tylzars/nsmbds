@@ -1,5 +1,6 @@
 #include "ov009/code_020d8fe8.h"
 #include "ov009/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

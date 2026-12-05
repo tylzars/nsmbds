@@ -69,4 +69,6 @@ data_ov059_02174718 kind:data(any) addr:0x02174718 ambiguous
 data_ov059_02174868 kind:data(any) addr:0x02174868 ambiguous
 @4424 kind:data(any) addr:0x02174988 local
 data_ov059_02174990 kind:data(any) addr:0x02174990 ambiguous
-data_ov059_021749a4 kind:data(word[67]) addr:0x021749a4
+_ZTV18UnkStruct_0217472c kind:data(any) addr:0x02174724
+_ZTV18UnkStruct_0217487c kind:data(any) addr:0x02174874
+_ZTV18UnkStruct_021749a4 kind:data(word[69]) addr:0x0217499c

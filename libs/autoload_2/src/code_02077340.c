@@ -22,6 +22,7 @@ typedef struct Unk02098060 {
 
 extern Unk02077340G *data_02097edc;
 #include "autoload_3/data_02097ec8.h"
+#include "autoload_3/data_02097ecc.h"
 #include "autoload_3/data_02097f00.h"
 #include "autoload_3/data_02097f80.h"
 extern void (*data_02097ee4)(u32);
@@ -29,8 +30,7 @@ extern u32 data_02097ed4;
 extern u32 data_02097ed0;
 extern Unk02098048 *data_02098048;
 extern Unk0209804c *data_0209804c;
-extern void *data_02098044;
-extern u16 data_02098040;
+#include "autoload_3/data_02098040.h"
 extern Unk02098060 data_02098060;
 extern u16 *data_02085764;
 

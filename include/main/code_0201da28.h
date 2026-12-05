@@ -56,7 +56,6 @@ struct Unk0201f184 : Unk0201ed98A {
     /* 0f */ u8 mUnk_0f;
 };
 
-
 struct Unk0201dc04 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -85,8 +84,6 @@ public:
 
 extern u64 data_0208af3c;
 extern u8 data_0208af44[];
-extern u8 data_0208af4c[];
-extern u8 data_0208af6c[];
 extern s32 data_0208af84[];
 extern u16 data_02088b50;
 extern s32 data_02085a84;
@@ -98,7 +95,6 @@ extern s32 data_0208b09c;
 extern Unk0201e1d4C *data_0208b0a0[];
 extern UnkStruct_020391e8 data_0208b0b4[];
 extern Unk0201e1d4C data_0208b0cc[];
-extern u32 data_0208b130[14];
 
 extern "C" {
 s32 func_ov000_020b05ac(s32 a);

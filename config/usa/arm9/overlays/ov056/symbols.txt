@@ -102,3 +102,4 @@ data_ov056_02175964 kind:bss addr:0x02175964
 data_ov056_0217596c kind:bss addr:0x0217596c
 data_ov056_02175974 kind:bss addr:0x02175974
 data_ov056_0217597c kind:bss addr:0x0217597c
+_ZTV24UnkStruct_ov056_021726c0 kind:data(any) addr:0x0217549c

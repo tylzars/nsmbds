@@ -1,7 +1,6 @@
 #include "main/code_02005eb0.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_02088c4c.h"
 #include "autoload_3/data_020859d8.h"
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02094264.h"
@@ -195,7 +194,7 @@ void func_02006690(void) {
             f |= 0x10;
         }
     }
-    data_02088c4c.mUnk_00[v1][(u8) data_02088bdc.mUnk_28] |= f;
+    data_02088bdc.mUnk_70.mUnk_00[v1][(u8) data_02088bdc.mUnk_28] |= f;
     data_02085acc |= 4;
 }
 
@@ -246,7 +245,7 @@ void func_020064a0(void) {
 }
 
 void func_02006444(u32 a) {
-    data_02088bdc.mUnk_344 = a;
+    data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
     case 0:
         func_0204dc98(1);

@@ -1,7 +1,6 @@
 #include "ov000/code_020c14e0.h"
 #include "ov000/code_020c0fa0.h"
 #include "autoload_3/data_02085880.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208b4e8.h"
 #include "autoload_3/data_02087650.h"
@@ -106,7 +105,7 @@ void func_ov000_020c18f0(void) {
                 data_ov000_020cc2c0 = 5;
                 data_ov000_020cc2bc = 3;
                 func_02012398(233, 0);
-                if (func_0201301c(&data_02088f18) == 0) {
+                if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
                 break;
@@ -121,7 +120,7 @@ void func_ov000_020c18f0(void) {
                 func_02012398(234, 0);
             } else {
                 func_02012398(233, 0);
-                if (func_0201301c(&data_02088f18) == 0) {
+                if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
                     func_020131d8(15);
                 }
             }
@@ -173,7 +172,7 @@ void func_ov000_020c18f0(void) {
     }
     if (data_ov000_020cc2d4 != v2) {
         data_02085ad4[0] = data_ov000_020cc2d4;
-        data_02088bdc.mUnk_348 = data_ov000_020cc2d4;
+        data_02088bdc.mUnk_33c.mUnk_0c = data_ov000_020cc2d4;
         func_0200a784(data_ov000_020cc2d4, 0);
     }
 }
@@ -222,7 +221,7 @@ void func_ov000_020c1708(void) {
         data_ov000_020cc2d8 = (data_ov000_020cc2c8 + data_ov000_020cc2dc) >> 2;
     } else {
         data_ov000_020cc2c0++;
-        if (func_0201301c(&data_02088f18) == 0) {
+        if (func_0201301c(&data_02088bdc.mUnk_33c) == 0) {
             func_020131d8(15);
         }
     }
@@ -247,7 +246,7 @@ void func_ov000_020c15e8(void) {
     func_ov000_020bd2e0();
     data_ov000_020cc2b8 = 0;
     data_ov000_020cc2d4 = data_02085ad4[0];
-    data_ov000_020cc2d0 = data_02088bdc.mUnk_344;
+    data_ov000_020cc2d0 = data_02088bdc.mUnk_33c.mUnk_08;
     data_ov000_020cc2c0 = 3;
 }
 

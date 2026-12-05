@@ -15,12 +15,8 @@
 #include "code_0206af5c.h"
 #include "main/code_02008a6c.h"
 
-extern u32 data_02085c24;
 extern s32 data_02085c2c;
-extern u32 data_02085c30;
 extern s32 data_02085c34;
-extern u32 data_02085cf8;
-extern u8 data_02085cfc;
 extern u8 data_02039208[];
 extern char data_0203a280[];
 extern char data_0203a290[];

@@ -135,6 +135,7 @@ PATH_COMPILERS = {
     "libs/autoload_2/src/code_020797ec.c": "1.2/base",
     "libs/autoload_2/src/code_0207a13c.c": "1.2/base",
     "libs/autoload_2/src/code_0207a674.c": "1.2/base",
+    "libs/autoload_2/src/code_0207c2b4.c": "1.2/base",
     "libs/autoload_2/src/code_0206929c.c": "1.2/base",
     "libs/autoload_2/src/code_02069af8.c": "1.2/base",
     "libs/autoload_2/src/code_0206a230.c": "1.2/base",

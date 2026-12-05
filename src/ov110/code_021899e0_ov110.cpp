@@ -16,6 +16,8 @@
 #include "ov110/unk_types.h"
 #include "ov011/code_0212b160.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
 
 typedef UnkStruct_02039208 (*Unk02045bdcFn)(const UnkStruct_02039208 &, const Vec3 &);
 

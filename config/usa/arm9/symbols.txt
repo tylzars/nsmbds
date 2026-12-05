@@ -1388,15 +1388,15 @@ __sinit_02025c2c kind:function(arm,size=0x44) addr:0x02025c2c
 __sinit_02025c70 kind:function(arm,size=0x34) addr:0x02025c70
 __sinit_02025ca4 kind:function(arm,size=0x1d8) addr:0x02025ca4
 __sinit_02025e7c kind:function(arm,size=0x50) addr:0x02025e7c
-__sinit_02025ecc kind:function(arm,size=0x48) addr:0x02025ecc
-__sinit_02025f14 kind:function(arm,size=0x4) addr:0x02025f14
+__sinit_code_02021108.cpp kind:function(arm,size=0x48) addr:0x02025ecc
+__sinit_code_02021514.cpp kind:function(arm,size=0x4) addr:0x02025f14
 __sinit_code_02023f04.cpp kind:function(arm,size=0x38) addr:0x02025f18
 __sinit_code_020249dc.cpp kind:function(arm,size=0xc4) addr:0x02025f50
 __sinit_code_02043380.cpp kind:function(arm,size=0x5c) addr:0x02026014
 __sinit_code_0204430c.cpp kind:function(arm,size=0x4) addr:0x02026070
-__sinit_02026074 kind:function(arm,size=0x48) addr:0x02026074
-__sinit_code_020260bc.cpp kind:function(arm,size=0x44) addr:0x020260bc
-__sinit_code_02026100.cpp kind:function(arm,size=0x48) addr:0x02026100
+__sinit_code_02044cc8.cpp kind:function(arm,size=0x48) addr:0x02026074
+__sinit_code_02045760.cpp kind:function(arm,size=0x44) addr:0x020260bc
+__sinit_code_02046080.cpp kind:function(arm,size=0x48) addr:0x02026100
 __sinit_02026148 kind:function(arm,size=0x4) addr:0x02026148
 __sinit_code_0204c568.cpp kind:function(arm,size=0xf8) addr:0x0202614c
 __sinit_02026244 kind:function(arm,size=0x4) addr:0x02026244
@@ -1631,7 +1631,6 @@ data_0203ab70 kind:data(byte[1]) addr:0x0203ab70
 _ZTV18UnkStruct_0200e514 kind:data(word[5]) addr:0x0203ab74
 data_0203ab88 kind:data(byte[6]) addr:0x0203ab88
 data_0203ab90 kind:data(any) addr:0x0203ab90
-data_0203ab94 kind:data(word[7]) addr:0x0203ab94
 data_0203abb0 kind:data(any) addr:0x0203abb0
 data_0203abb8 kind:data(any) addr:0x0203abb8
 data_0203abd4 kind:data(any) addr:0x0203abd4
@@ -1650,7 +1649,6 @@ _ZTV18UnkStruct_02010b34 kind:data(any) addr:0x0203ae80
 _ZTV18UnkStruct_02010ce0 kind:data(any) addr:0x0203ae90
 _ZTV18UnkStruct_02010dc4 kind:data(word[4]) addr:0x0203aea0
 data_0203aeb0 kind:data(any) addr:0x0203aeb0
-data_0203aeb4 kind:data(word[901]) addr:0x0203aeb4
 data_0203bcc8 kind:data(any) addr:0x0203bcc8
 data_0203bcd4 kind:data(any) addr:0x0203bcd4
 data_0203bce0 kind:data(any) addr:0x0203bce0
@@ -2030,3 +2028,4 @@ data_02042590 kind:data(any) addr:0x02042590
 data_02042928 kind:data(any) addr:0x02042928
 OverlaySignatures kind:data(any) addr:0x0204293c
 data_02043378 kind:data(any) addr:0x02043378
+_ZTV18UnkStruct_02018160 kind:data(any) addr:0x0203c2e4

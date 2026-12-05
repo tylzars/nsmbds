@@ -31,7 +31,7 @@ for arg in sys.argv[1:]:
 # `dsd json delinks` and `dsd objdiff` count gaps without the migrated sections (.autobss_N), so they can list gap
 # objects that `dsd delink` does not write. Write those as empty objects (no sections, no symbols): the link script
 # does not name them and objdiff counts 0 bytes for them.
-have = next((Path(p) for p in paths if Path(p).exists()), None)
+have = next((Path(p) for p in paths if Path(p).exists() and not Path(p).name.startswith("_dsd_gap@")), None)
 for path in map(Path, paths):
     if path.name.startswith("_dsd_gap@") and not path.exists() and have is not None:
         with open(have, "rb") as fh:

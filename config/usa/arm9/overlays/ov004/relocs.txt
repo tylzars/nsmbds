@@ -55,7 +55,7 @@ from:0x020cc820 kind:arm_call to:0x020131fc module:main
 from:0x020cc84c kind:arm_call to:0x02012398 module:main
 from:0x020cc87c kind:arm_call to:0x02012398 module:main
 from:0x020cc890 kind:load to:0x02087634 module:autoload(3)
-from:0x020cc894 kind:load to:0x02087652 module:autoload(3)
+from:0x020cc894 kind:load to:0x02087650 add:0x2 module:autoload(3)
 from:0x020cc898 kind:load to:0x02088bdc module:autoload(3)
 from:0x020cc8cc kind:arm_call to:0x02011e7c module:main
 from:0x020cc8dc kind:arm_call to:0x020cc720 module:overlay(4)

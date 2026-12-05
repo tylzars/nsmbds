@@ -1,5 +1,6 @@
 #include "code_01ff8f20.h"
 #include "code_02066e98.h"
+#include "autoload_3/data_02092bb0.h"
 
 void NNS_G3dGeFlushBuffer(void);
 void NNS_G3dGeWaitSendDL(void);

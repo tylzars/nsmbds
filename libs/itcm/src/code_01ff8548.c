@@ -1,6 +1,7 @@
 #include "code_01ff8548.h"
 #include "code_01ff8160.h"
 #include "code_01ffa438.h"
+#include "autoload_3/data_02094264.h"
 
 u32 OS_GetProcMode(void);
 

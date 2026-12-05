@@ -29,7 +29,6 @@ void func_020131fc(u32 a, u32 b);
 void func_02007168(void);
 }
 
-extern u16 data_02087664[];
 extern s32 data_02088bd8;
 extern UnkStruct_020076ac data_02088f48;
 extern u32 data_ov000_020ca8c0;
@@ -37,7 +36,6 @@ extern s32 data_ov000_020ca8b4;
 extern u32 data_ov000_020ca2c0;
 extern u8 data_ov000_020ca898;
 extern u8 data_ov000_020ca880;
-extern u16 data_02088b4c;
 struct Unk02022cb4;
 extern Unk02022cb4 *data_ov000_020ca8cc;
 extern u8 data_ov000_020ca88c;

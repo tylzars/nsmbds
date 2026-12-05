@@ -230,9 +230,7 @@ extern u8 data_ov000_020cacd0[];
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;
 extern u8 data_02085a0c;
-extern u8 data_02085a20;
 
-extern s16 data_0208b344[];
 extern s16 data_0208b350[];
 extern s32 data_02085a84;
 

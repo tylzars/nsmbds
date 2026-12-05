@@ -88,7 +88,6 @@ data_ov071_0217913c kind:data(any) addr:0x0217913c
 data_ov071_02179144 kind:data(any) addr:0x02179144
 data_ov071_02179154 kind:data(any) addr:0x02179154
 data_ov071_02179170 kind:data(any) addr:0x02179170
-data_ov071_02179180 kind:data(any) addr:0x02179180 ambiguous
 data_ov071_02179190 kind:data(any) addr:0x02179190
 data_ov071_021791b8 kind:data(any) addr:0x021791b8
 data_ov071_021791e0 kind:data(any) addr:0x021791e0
@@ -102,7 +101,6 @@ data_ov071_021792a8 kind:data(any) addr:0x021792a8
 data_ov071_021792ac kind:data(any) addr:0x021792ac
 data_ov071_021792b0 kind:data(any) addr:0x021792b0
 data_ov071_021792bc kind:data(any) addr:0x021792bc
-data_ov071_021792c0 kind:data(any) addr:0x021792c0 ambiguous
 data_ov071_021792c8 kind:data(any) addr:0x021792c8
 data_ov071_021792d4 kind:data(any) addr:0x021792d4
 __sinit_ov071_021792f0 kind:function(arm,size=0x68) addr:0x021792f0
@@ -116,13 +114,11 @@ _ZTV18UnkStruct_02179398 kind:data(word[71]) addr:0x02179390
 _ZTV18UnkStruct_021794b4 kind:data(word[71]) addr:0x021794ac
 @6272 kind:data(any) addr:0x021795c8 local
 data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
-data_ov071_021795e4 kind:data(word[67]) addr:0x021795e4
 data_ov071_021796f0 kind:data(any) addr:0x021796f0
 data_ov071_021796f8 kind:data(any) addr:0x021796f8
 data_ov071_02179700 kind:data(any) addr:0x02179700
 data_ov071_02179708 kind:data(any) addr:0x02179708
 data_ov071_02179710 kind:data(any) addr:0x02179710 ambiguous
-data_ov071_02179724 kind:data(word[67]) addr:0x02179724
 data_ov071_02179830 kind:data(any) addr:0x02179830
 data_ov071_02179838 kind:data(any) addr:0x02179838
 data_ov071_02179840 kind:data(any) addr:0x02179840
@@ -134,8 +130,10 @@ data_ov071_02179868 kind:data(any) addr:0x02179868
 data_ov071_02179870 kind:data(any) addr:0x02179870
 data_ov071_02179878 kind:data(any) addr:0x02179878
 data_ov071_02179880 kind:data(any) addr:0x02179880 ambiguous
-data_ov071_02179894 kind:data(any) addr:0x02179894
 data_ov071_021799a0 kind:bss addr:0x021799a0
 data_ov071_021799a8 kind:bss addr:0x021799a8
 data_ov071_021799b0 kind:bss addr:0x021799b0
-data_ov071_021799b8 kind:bss(size=0x4) addr:0x021799b8
+data_ov071_021799b8 kind:bss(size=0x2) addr:0x021799b8
+_ZTV18UnkStruct_02177be4 kind:data(any) addr:0x021795dc
+_ZTV18UnkStruct_02178264 kind:data(any) addr:0x0217971c
+_ZTV18UnkStruct_02179894 kind:data(any) addr:0x0217988c

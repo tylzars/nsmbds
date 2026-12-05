@@ -614,7 +614,7 @@ void UnkStruct_020bb3b4::func_v33() {
 void UnkStruct_020bb3b4::func_ov128_020b9850() {
     u32 a;
     Unk02044280 b;
-    u16 f = data_02087652[data_02087634].mUnk_00;
+    u16 f = data_02087650[data_02087634].mUnk_02;
     if ((f & 0x40) || (f & 0x80) || (f & 0x20) || (f & 0x10)) {
         func_ov130_021232bc(9);
     }

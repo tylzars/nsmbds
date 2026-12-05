@@ -24,3 +24,4 @@ __sinit_ov107_0218a810 kind:function(arm,size=0x3c) addr:0x0218a810
 @4511 kind:data(any) addr:0x0218a868 local
 data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous
 data_ov107_0218a9a0 kind:bss(size=0x10) addr:0x0218a9a0
+_ZTV18UnkStruct_0218a710 kind:data(any) addr:0x0218a87c

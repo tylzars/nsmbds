@@ -2,8 +2,8 @@
 #include "code_01ff8548.h"
 #include "code_020654f8.h"
 #include "code_01ffa438.h"
+#include "autoload_3/data_02094264.h"
 
-extern Unk020942b4 data_020942b4;
 
 
 void OS_LockMutex(OSMutex *mutex) {

@@ -1,3 +1,4 @@
+#include "autoload_2/data_02080304.h"
 #include "ov128/code_020ecbfc_ov128.h"
 #include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/code_020e8c54_ov128.h"

@@ -7,6 +7,7 @@
 #include "ov054/code_021636f0_ov054.h"
 #include "ov054/code_02163c0c_ov054.h"
 #include "ov054/code_0216f70c_ov054.h"
+#include "autoload_3/data_0208b6e8.h"
 
 Unk0204c9a4W data_ov054_02170084 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_021629ac, 0x12e, 0x112},
                                     func_ov054_02162968};

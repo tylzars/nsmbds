@@ -23,6 +23,7 @@
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085b10.h"
 
 void UnkStruct_ov116_0218c7c0::func_ov116_0218c7c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d) {
     UnkStruct_020391e8 *v1 = func_ov010_020f4800(b, c, d, 4, 0x400);

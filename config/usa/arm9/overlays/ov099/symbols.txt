@@ -49,3 +49,5 @@ _ZGVv$6173 kind:bss addr:0x02186600 local
 v$6173 kind:bss(size=0x10) addr:0x02186604 local
 data_ov099_02186614 kind:bss addr:0x02186614
 data_ov099_02186634 kind:bss(size=0x20) addr:0x02186634
+_ZTV18UnkStruct_02186384 kind:data(any) addr:0x0218637c
+_ZTV18UnkStruct_021864e4 kind:data(word[69]) addr:0x021864dc

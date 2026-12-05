@@ -1,5 +1,7 @@
 #include "ov004/code_020cc2e0_ov004.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02087630.h"
 
 void (UnkStruct_020ccaf4::*data_ov004_020ccdc0[3])() = {&UnkStruct_020ccaf4::func_ov004_020cc6a8,
                                                         &UnkStruct_020ccaf4::func_ov004_020cc5e8,
@@ -108,7 +110,7 @@ void UnkStruct_020ccb0c::func_ov004_020cc7ac() {
     if ((a & 1) != 0) {
         func_02012398(0xe9, 0);
         if (mUnk_2a0 == 0) {
-            if (func_02012e08(data_02088bdc.mUnk_34c, 5, &data_02088bdc) != 0) {
+            if (func_02012e08(data_02088bdc.mUnk_33c.mUnk_10, 5, &data_02088bdc) != 0) {
                 func_020131fc(9, data_02088bdc.mUnk_20 | 0x200);
             }
         } else {

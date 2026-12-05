@@ -111,3 +111,5 @@ void UnkStruct_02023920::func_v2() {
     }
 }
 #pragma thumb off
+
+u16 data_0208b580;

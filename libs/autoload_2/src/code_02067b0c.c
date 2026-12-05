@@ -23,3 +23,6 @@ void SNDi_LockMutex(void) {
 void SNDi_UnlockMutex(void) {
     OS_UnlockMutex((OSMutex *)&data_020945f8);
 }
+
+u32 data_020945f4;
+OSMutex data_020945f8;

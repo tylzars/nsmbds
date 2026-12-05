@@ -48,9 +48,9 @@ __sinit_ov046_02148454 kind:function(arm,size=0xb0) addr:0x02148454
 @6206 kind:data(any) addr:0x02148538 local
 @6204 kind:data(any) addr:0x02148540 local
 data_ov046_02148548 kind:data(any) addr:0x02148548
-data_ov046_0214855c kind:data(word[69]) addr:0x0214855c
 data_ov046_02148680 kind:bss addr:0x02148680
 data_ov046_02148688 kind:bss addr:0x02148688
 data_ov046_02148690 kind:bss addr:0x02148690
 data_ov046_02148698 kind:bss addr:0x02148698
 data_ov046_021486a0 kind:bss(size=0x8) addr:0x021486a0
+_ZTV24UnkStruct_ov046_02146c60 kind:data(word[71]) addr:0x02148554

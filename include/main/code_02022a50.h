@@ -23,7 +23,6 @@ struct Unk02022d98 {
     /* 04 */ s32 mUnk_04;
 };
 
-
 struct Unk02021eb8 {
     /* 00 */ void *mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -80,15 +79,6 @@ extern u8 data_0203cfac[];
 extern u8 data_0203cf9c[];
 extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
-extern u16 data_0208b4f8;
-extern u16 data_0208b4fc;
-extern u16 data_0208b500;
-extern u16 data_0208b504;
-extern u32 *data_0208b50c;
-extern u32 data_0208b510;
-extern u32 data_0208b514;
-extern Unk02022cb4 *data_0208b518;
-extern Unk02022cb4 *data_0208b524;
 
 extern "C" {
 void func_02021eb8(Unk02021eb8 *a);

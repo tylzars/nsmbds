@@ -1,6 +1,7 @@
 #include "code_0206b7b8.h"
 
-extern Unk02096178 data_02096178;
+#include "autoload_3/data_02096170.h"
+#include "autoload_3/data_02096174.h"
 
 void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
     Unk02096178Calib *c;

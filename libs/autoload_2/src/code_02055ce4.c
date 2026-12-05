@@ -2,8 +2,7 @@
 #include "code_02055b08.h"
 #include "code_02055ca0.h"
 
-extern u32 data_0208fe8c;
-extern NNSFndList data_0208fe90;
+#include "autoload_3/data_0208fe88.h"
 
 u16 func_02055e6c(NNSFndHeapHandle a) {
     return EXP_HEAP_HEAD(a)->mGroupID;

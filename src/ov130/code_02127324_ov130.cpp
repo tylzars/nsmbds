@@ -13,7 +13,6 @@
 #include "main/code_02021108.h"
 #include "registers.h"
 #include "code_02044cc8.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_02087630.h"
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
@@ -95,8 +94,8 @@ s32 UnkStruct_02138904::func_v0() {
     func_02006674(1);
     mUnk_19c = 0;
     if (data_ov130_0213ac64 == 0) {
-        s32 v2 = func_020128c4(&data_02088e24);
-        s32 v3 = func_02013050(&data_02088f18);
+        s32 v2 = func_020128c4(&data_02088bdc.mUnk_248);
+        s32 v3 = func_02013050(&data_02088bdc.mUnk_33c);
         if (v2 != 0 || v3 != 0) {
             func_02023f80(0xa3, 0, 1);
         } else {
@@ -107,7 +106,7 @@ s32 UnkStruct_02138904::func_v0() {
             }
         }
     }
-    func_02023f04(data_02088bdc.mUnk_344 & 0xff);
+    func_02023f04(data_02088bdc.mUnk_33c.mUnk_08 & 0xff);
     if (data_ov130_0213ac60 == 0) {
         func_ov130_02122f74(1);
         func_ov130_021236b0(16);
@@ -165,7 +164,7 @@ s32 UnkStruct_02138904::func_v6() {
                 func_ov130_02137518(1);
                 func_ov130_02123688(30);
                 data_ov130_0213ac60 = 0;
-            } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087652[data_02087634].mUnk_00 & 2) != 0) {
+            } else if (mUnk_64.func_ov130_021242c4(-1) != 0 || (data_02087650[data_02087634].mUnk_02 & 2) != 0) {
                 func_02024bec(0, 0, 0);
             }
         }

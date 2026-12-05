@@ -5,6 +5,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov033/code_021433c4_ov033.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_0208b6e8.h"
 
 static inline BOOL func_ov033_02142714_inline(Unk021446e4Fn *a, Unk021446e4Fn b) {
     return *a == b;

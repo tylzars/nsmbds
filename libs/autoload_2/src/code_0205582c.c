@@ -1,4 +1,5 @@
 #include "code_0205582c.h"
+#include "autoload_3/data_0208fe88.h"
 
 extern s32 data_0208fe88;
 

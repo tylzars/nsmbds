@@ -1,5 +1,7 @@
+#include "autoload_2/data_02080304.h"
 #include "ov059/code_02172d98.h"
 #include "ov059/unk_types.h"
+#include "autoload_3/data_02085b10.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -130,8 +132,8 @@ BOOL UnkStruct_0217472c::func_ov059_021732fc(s32 a) {
         mUnk_4a0 = 0;
         UnkStruct_02039208 v2(mUnk_5c.x, mUnk_5c.y + mUnk_42c.mUnk_3c.mUnk_08, mUnk_5c.z + 0x1000);
         s16 v3[3];
-        v3[0] = data_02081304[1];
-        v3[1] = data_02081304[0];
+        v3[0] = data_02080304[0x801];
+        v3[1] = data_02080304[0x800];
         v3[2] = 0;
         func_02022a7c(0x98, &v2, v3);
         func_02022a7c(0x99, &v2, v3);

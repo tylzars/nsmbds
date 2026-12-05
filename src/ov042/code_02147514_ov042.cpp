@@ -9,6 +9,7 @@
 #include "ov042/code_02148544.h"
 #include "ov042/code_02147fec.h"
 #include "ov042/code_02148c00.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 inline UnkStruct_020030a4::~UnkStruct_020030a4() {}

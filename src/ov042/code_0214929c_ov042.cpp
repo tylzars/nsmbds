@@ -3,6 +3,7 @@
 #include "ov000/code_020986e0.h"
 #include "ov042/code_02149f0c.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
 
 Unk0214929cFn data_ov042_02152828 = &UnkStruct_0214929c::func_ov042_02149af0;
 

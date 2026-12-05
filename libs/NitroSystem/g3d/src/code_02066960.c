@@ -1,4 +1,5 @@
 #include "code_02066960.h"
+#include "autoload_3/data_020945a0.h"
 
 u32 OS_GetTickLo(void);
 extern volatile u64 data_020945ac;

@@ -1,6 +1,7 @@
 #include "ov054/code_02159664_ov054.h"
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
+#include "autoload_3/data_0208af3c.h"
 
 Unk0216dd70Fn data_ov054_021717c8 = &UnkStruct_0216dd70::func_ov054_02159c94;
 Unk0216dd70Fn data_ov054_021717c0 = &UnkStruct_0216dd70::func_ov054_02159ab8;

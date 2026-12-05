@@ -1,10 +1,7 @@
 #include "code_02067ce0.h"
 #include "code_01ffa438.h"
 
-extern SNDCommand *data_02094618;
-extern SNDCommand *data_02094610;
-extern u32 data_02094614;
-extern u32 data_02094630;
+#include "autoload_3/data_02094610.h"
 
 s32 SND_GetCurrentCommandTag(void) {
     u32 r;

@@ -5,7 +5,7 @@
 #include "code_02066e98.h"
 
 extern NNSG3dRS *data_0208feac;
-extern s32 data_02090cb0[][6];
+#include "autoload_3/data_02090cb0.h"
 extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
 extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 

@@ -112,7 +112,6 @@ _ZTV24UnkStruct_ov017_0212f900 kind:data(word[71]) addr:0x02133bdc
 data_ov017_02133cf8 kind:data(any) addr:0x02133cf8
 @5396 kind:data(any) addr:0x02133d00 local
 data_ov017_02133d08 kind:data(any) addr:0x02133d08
-data_ov017_02133d1c kind:data(word[67]) addr:0x02133d1c
 data_ov017_02133e40 kind:bss addr:0x02133e40
 data_ov017_02133e48 kind:bss addr:0x02133e48
 data_ov017_02133e50 kind:bss addr:0x02133e50

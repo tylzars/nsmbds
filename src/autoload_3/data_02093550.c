@@ -1,7 +1,0 @@
-#include "autoload_3/data_02093550.h"
-
-OSMessage data_02093570[8];
-OSMessageQueue data_02093550;
-Unk0205e464 data_02093590;
-Unk0205e19c data_020935e4[8];
-OSThread data_02093684;

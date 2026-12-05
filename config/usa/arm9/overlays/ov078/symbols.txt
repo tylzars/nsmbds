@@ -74,7 +74,8 @@ __sinit_ov078_0217b340 kind:function(arm,size=0x24) addr:0x0217b340
 data_ov078_0217b390 kind:data(any) addr:0x0217b390 ambiguous
 @6245 kind:data(any) addr:0x0217b4b8 local
 data_ov078_0217b4c0 kind:data(any) addr:0x0217b4c0 ambiguous
-data_ov078_0217b4d4 kind:data(any) addr:0x0217b4d4
 data_ov078_0217b5e0 kind:bss addr:0x0217b5e0
 data_ov078_0217b5e8 kind:bss(size=0x8) addr:0x0217b5e8
 data_ov078_0217b5f0 kind:bss(size=0x8) addr:0x0217b5f0
+_ZTV18UnkStruct_021799c0 kind:data(any) addr:0x0217b39c
+_ZTV18UnkStruct_0217b4d4 kind:data(any) addr:0x0217b4cc

@@ -10,16 +10,10 @@
 #include "code_02067ce0.h"
 #include "code_0206c648.h"
 
-extern s32 data_02092bc4;
-extern s8 data_02092bbc;
-extern s32 data_02092bc0;
-extern PMSleepCallbackInfo data_02092bc8;
-extern PMSleepCallbackInfo data_02092bd4;
-extern u32 data_02092be0;
-extern u32 data_02092be4;
-extern u32 data_02092be8;
-extern NNSFndList data_02092bf8;
-extern Unk0205d6e4G data_02093044[];
+#include "autoload_3/data_02092bb0.h"
+#include "autoload_3/data_02092bbc.h"
+#include "autoload_3/data_02092be0.h"
+#include "autoload_3/data_02093044.h"
 
 extern void NNSi_SndCaptureBeginSleep(void);
 extern void NNSi_SndPlayerMain(void);
@@ -154,3 +148,9 @@ void BeginSleep(void *arg) {
     SND_FlushCommand(1);
     SND_WaitForCommandProc(t);
 }
+
+s32 data_02092bc0;
+s32 data_02092bc4;
+s8 data_02092bbc;
+PMSleepCallbackInfo data_02092bd4;
+PMSleepCallbackInfo data_02092bc8;

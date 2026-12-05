@@ -7,9 +7,7 @@
 #include "code_02066e98.h"
 
 extern void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-extern FSArchive data_02096114;
-extern Unk0206a7a8 data_02096104;
-extern Unk0206a7a8 data_0209610c;
+#include "autoload_3/data_020960f8.h"
 
 u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     FSFile d;

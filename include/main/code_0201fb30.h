@@ -27,35 +27,10 @@ public:
 
 extern s32 data_02085a84;
 extern u32 data_0203cc44[];
-extern u8 data_0208b0f4[];
-extern u32 data_0208b0f8[];
 extern u32 data_0203c8c8[];
-extern u8 data_0208b320;
-extern s32 data_0208b338;
-extern s32 data_0208b34c;
-extern s32 data_0208b3b0[];
-extern s32 data_0208b3a4[];
-extern s32 data_0208b354[];
-extern s16 data_0208b33c[];
-extern s16 data_0208b334[];
 extern s16 data_0208b344[];
 extern s16 data_0208b350[];
-extern s8 data_0208b324[];
-extern s32 data_0208b414[];
-extern u16 data_0208b3bc[];
-extern u8 data_0208b328[];
-extern u8 data_0208b32c[];
-extern u8 data_0208b330[];
-extern s32 data_0208b340;
-extern s32 data_0208b348;
-extern s32 data_0208b39c[];
-extern s32 data_0208b38c[];
-extern u32 data_0208b384[];
-extern u32 data_0208b37c[];
-extern s32 data_0208b374[];
-extern s32 data_0208b36c[];
 extern s32 data_ov000_020ca8b4;
-extern s32 data_0208b394[];
 
 void func_ov000_0209ab04(s32 a, s32 b);
 extern "C" {

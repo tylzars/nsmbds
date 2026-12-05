@@ -26,7 +26,8 @@ extern u64 OS_GetTick(void);
 extern void OS_InitTick(void);
 extern u64 _ll_udiv(u64 a, u64 b);
 
-extern u8 data_0208fae0[8];
+#include "autoload_3/data_0208fae0.h"
+#include "autoload_3/data_0208fb98.h"
 extern u8 data_0208fae8;
 extern u8 data_0208faec;
 extern u16 data_0208faf0;
@@ -930,10 +931,18 @@ inline Unk0204d46c::Unk0204d46c(Unk0204d46cM &a) {
     mUnk_08 = a;
 }
 
-Unk0204d2acD *data_0208fb08;
 Unk0204d7b4 data_0208fb0c(data_020852d4);
 Unk0204d46c data_0208fb48(data_020852dc);
 Unk0204d46c data_0208fb18(data_020852fc);
+u8 data_0208faec;
+s32 (*data_0208fafc)(u16 a);
+u8 data_0208fae8;
+u16 data_0208faf0;
+u32 data_0208fb04;
+void (*data_0208fb00)(u16 a);
+u16 data_0208faf4;
+Unk0204d2acN *data_0208faf8;
 Unk0204d46c data_0208fb38(data_020852cc);
+Unk0204d2acD *data_0208fb08;
 Unk0204d46c data_0208fb28(data_020852e4);
 UnkStruct_02003128 data_0208fb58[8];

@@ -17,6 +17,8 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "ov011/code_0212b160.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

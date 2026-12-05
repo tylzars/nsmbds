@@ -1,0 +1,22 @@
+#include "autoload_3/data_02088b4c.h"
+
+u16 data_02088b4c;
+u16 data_02088b50;
+u32 data_02088b84;
+s32 data_02088b88;
+s32 data_02088b68;
+s32 data_02088b80;
+s32 data_02088b7c;
+s32 data_02088b78;
+s32 data_02088b5c;
+s32 data_02088b70;
+s32 data_02088b6c;
+s32 data_02088b64;
+s32 data_02088b74;
+s32 data_02088b60;
+s32 data_02088b54;
+s32 data_02088b58;
+u32 data_02088b8c[2];
+u32 data_02088b94[4];
+s32 data_02088ba4[4];
+u8 data_02088bb4[32];

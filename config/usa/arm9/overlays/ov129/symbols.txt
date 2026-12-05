@@ -1904,7 +1904,6 @@ data_ov129_02114fdc kind:data(word[3]) addr:0x02114fdc
 data_ov129_02114fe8 kind:data(any) addr:0x02114fe8
 data_ov129_02114ff0 kind:data(any) addr:0x02114ff0
 data_ov129_02114ff8 kind:data(any) addr:0x02114ff8
-data_ov129_02115015 kind:data(any) addr:0x02115015
 data_ov129_02115038 kind:data(word[16]) addr:0x02115038
 data_ov129_02115078 kind:data(word[13]) addr:0x02115078
 data_ov129_021150ac kind:data(any) addr:0x021150ac
@@ -2851,8 +2850,6 @@ data_ov129_0211b2b0 kind:data(any) addr:0x0211b2b0
 @4716 kind:data(any) addr:0x0211b3b0 local
 data_ov129_0211b3b8 kind:data(any) addr:0x0211b3b8
 data_ov129_0211b3cc kind:data(any) addr:0x0211b3cc
-data_ov129_0211b3e8 kind:data(any) addr:0x0211b3e8
-data_ov129_0211b404 kind:data(word[32]) addr:0x0211b404
 data_ov129_0211b484 kind:data(any) addr:0x0211b484
 data_ov129_0211b48c kind:data(any) addr:0x0211b48c
 data_ov129_0211b494 kind:data(any) addr:0x0211b494
@@ -3352,7 +3349,6 @@ data_ov129_0211fef0 kind:data(any) addr:0x0211fef0
 data_ov129_0211fef8 kind:data(any) addr:0x0211fef8
 data_ov129_0211ff00 kind:data(any) addr:0x0211ff00
 data_ov129_0211ff08 kind:data(any) addr:0x0211ff08
-data_ov129_0211ff0f kind:data(any) addr:0x0211ff0f
 data_ov129_0211ff10 kind:data(any) addr:0x0211ff10
 data_ov129_0211ff18 kind:data(any) addr:0x0211ff18
 data_ov129_0211ff20 kind:data(any) addr:0x0211ff20
@@ -3601,7 +3597,6 @@ data_ov129_02120f94 kind:data(any) addr:0x02120f94
 data_ov129_02120fc4 kind:data(any) addr:0x02120fc4
 data_ov129_0212100c kind:data(any) addr:0x0212100c
 data_ov129_02121054 kind:data(any) addr:0x02121054
-data_ov129_0212109b kind:data(any) addr:0x0212109b
 data_ov129_021210b4 kind:data(any) addr:0x021210b4
 data_ov129_02121124 kind:data(any) addr:0x02121124
 data_ov129_021211a4 kind:data(any) addr:0x021211a4
@@ -3841,3 +3836,5 @@ data_ov129_02122640 kind:bss addr:0x02122640
 data_ov129_02122668 kind:bss addr:0x02122668
 data_ov129_02122690 kind:bss addr:0x02122690
 data_ov129_021226d0 kind:bss(size=0x4) addr:0x021226d0
+_ZTV19UnkStruct_020c984cB kind:data(any) addr:0x0211b3e0
+_ZTV18UnkStruct_02100d04 kind:data(any) addr:0x0211b3fc

@@ -3,7 +3,7 @@
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
 
-extern u8 data_020975e0[];
+#include "autoload_3/data_020975e0.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
@@ -30,3 +30,5 @@ s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInf
     }
     return r;
 }
+
+u8 data_020975e0[128];

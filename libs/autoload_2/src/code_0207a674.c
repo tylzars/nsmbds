@@ -9,26 +9,11 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 #include "code_02070944.h"
-
-extern Unk0207b6e4 *data_02098088;
-extern Unk0207c1e4 *data_0209808c;
-extern u16 data_02098084;
-extern u8 data_02098090;
-extern Unk0207c414 *data_02098094;
-extern Unk0207c2b4 data_02098098;
-extern Unk0207b190 data_020848d4;
-
-extern void WaitByLoop(s32 a);
-extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
-extern s32 _s32_div_f(s32 a, s32 b);
+#include "autoload_3/data_02098080.h"
+#include "autoload_3/data_02098084.h"
 extern void _Z13func_020045ecv(void);
-
 extern void OS_ExitThread(void);
-extern u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-extern s32 OS_TryLockCartridge(u16 lockID);
-extern s32 OS_UnLockCartridge(u16 a);
 extern void DC_WaitWriteBufferEmpty(void);
-extern u16 WM_GetAllowedChannel(void);
 extern s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_020774e4(void (*a)(s32, s32, s32), s32 b);
@@ -36,6 +21,9 @@ extern u32 func_0207796c(u32 a, u16 b, void *c);
 extern void func_02077a34(void);
 extern void func_02078358(u32 a, u32 b);
 extern void func_02078374(void *a);
+
+extern Unk0207b190 data_020848d4;
+extern u16 WM_GetAllowedChannel(void);
 
 void MBi_TaskThread(Unk0207a674 *argument) {
     Unk0207a674Q *q;
@@ -992,191 +980,6 @@ u8 *func_0207c234(Unk0207c234 *a, u8 *b) {
     return b;
 }
 
-u8 func_0207c2b4(void *a, void *b) {
-    data_02098090 = (data_02098090 + 1) % data_02098098.mUnk_04;
-    MI_CpuCopy8((u8 *) b + data_02098090 * data_02098098.mUnk_00, a, data_02098098.mUnk_00);
-    return data_02098090;
-}
-
-u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
-    u8 *c = buffer;
-
-    *c++ = message->mUnk_00;
-    switch (message->mUnk_00) {
-    case 7:
-        *c++ = message->mUnk_02;
-        if (message->mUnk_02 > data_02098098.mUnk_04) {
-            return 0;
-        }
-        MI_CpuCopy8(message->mUnk_03, c, data_02098098.mUnk_00);
-        c += data_02098098.mUnk_00;
-        break;
-    case 9:
-        *c = *(u16 *) &message->mUnk_02;
-        c[1] = (*(u16 *) &message->mUnk_02 & 0xff00) >> 8;
-        c += 2;
-        MI_CpuCopy8(&message->mUnk_03[1], c, data_02098098.mUnk_00);
-        c += data_02098098.mUnk_00;
-        break;
-    case 8:
-    case 10:
-    case 11:
-        break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    default:
-        return 0;
-    }
-    return c;
-}
-
-s32 func_0207c414(s32 a) {
-    u16 i;
-
-    for (i = 0; i < data_02098098.mUnk_04; i++) {
-        if ((data_02098094->mUnk_1e0[a - 1] & (1 << i)) == 0) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
-void *func_0207c474(Unk0207c474 *a, s32 b) {
-    Unk0207c414 *t = data_02098094;
-    u8 c;
-
-    if (t == 0) {
-        return 0;
-    }
-    c = a->mUnk_02;
-    if (c > data_02098098.mUnk_04) {
-        return 0;
-    }
-    MI_CpuCopy8(a->mUnk_03, (u8 *) &t->mUnk_000[b - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
-    data_02098094->mUnk_1e0[b - 1] |= 1 << c;
-    if (func_0207c414(b) != 0) {
-        return &data_02098094->mUnk_000[b - 1];
-    }
-    return 0;
-}
-
-void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
-    u8 *r;
-
-    message->mUnk_00 = bytes[0];
-    switch (message->mUnk_00) {
-    case 7:
-        if (func_0207c414(child) != 0) {
-            return &data_02098094->mUnk_000[child - 1];
-        }
-        message->mUnk_02 = bytes[1];
-        if (message->mUnk_02 > data_02098098.mUnk_04) {
-            return 0;
-        }
-        MI_CpuCopy8(bytes + 2, message->mUnk_03, data_02098098.mUnk_00);
-        r = func_0207c474(message, child);
-        break;
-    case 8:
-        r = bytes + 3;
-        *(u16 *) &message->mUnk_02 = bytes[1] & 0xff;
-        *(u16 *) &message->mUnk_02 = *(u16 *) &message->mUnk_02 | ((bytes[2] << 8) & 0xff00);
-        break;
-    case 9:
-        r = bytes + 3;
-        *(u16 *) &message->mUnk_02 = bytes[1] & 0xff;
-        *(u16 *) &message->mUnk_02 = *(u16 *) &message->mUnk_02 | ((bytes[2] << 8) & 0xff00);
-        MI_CpuCopy8(r, &message->mUnk_03[1], data_02098098.mUnk_00);
-        r += data_02098098.mUnk_00;
-        break;
-    default:
-        return 0;
-    }
-    return r;
-}
-
-u8 *func_0207c660(Unk0207c234 *a, u8 *b) {
-    u8 *c = b;
-
-    *c++ = a->mUnk_00;
-    switch (a->mUnk_00) {
-    case 4:
-        *c++ = a->mUnk_02;
-        *c++ = (a->mUnk_02 & 0xff00) >> 8;
-        *c++ = a->mUnk_04;
-        *c++ = (a->mUnk_04 & 0xff00) >> 8;
-        break;
-    case 1:
-    case 2:
-    case 3:
-    case 5:
-    case 6:
-        break;
-    default:
-        return 0;
-    }
-    return c;
-}
-
-void func_0207c6e8(s32 a) {
-    if (data_02098094 == 0) {
-        return;
-    }
-    MI_CpuFill8(&data_02098094->mUnk_000[a - 1], 0, 30);
-    data_02098094->mUnk_1e0[a - 1] = 0;
-}
-
-void func_0207c734(Unk0207c414 *a) {
-    data_02098094 = a;
-    MI_CpuFill8(a, 0, 540);
-}
-
-void func_0207c754(s32 a) {
-    data_02098098.mUnk_00 = a - 2;
-    data_02098098.mUnk_04 = 30 / data_02098098.mUnk_00;
-    data_02098098.mUnk_08 = 30;
-}
-
-void func_0207c790(u32 a) {
-    while (PXI_SendWordByFifo(13, a, 0) != 0) {
-        WaitByLoop(1);
-    }
-}
-
-void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info) {
-    if (info->mUnk_00 == 0) {
-        OS_UnLockCartridge(lockID);
-    }
-    OS_RestoreInterrupts(info->mUnk_04);
-}
-
-void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
-    while (1) {
-        info->mUnk_04 = OS_DisableInterrupts();
-        info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK->mLockCartridge) & 0x40;
-        if (info->mUnk_00 != 0) {
-            return;
-        }
-        if (OS_TryLockCartridge(lockID) == 0) {
-            return;
-        }
-        OS_RestoreInterrupts(info->mUnk_04);
-        WaitByLoop(1);
-    }
-}
-
-void func_0207c89c(Unk0207c89c *a) {
-    reg_MI_EXMEMCNT = (a->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
-    reg_MI_EXMEMCNT = (a->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
-}
-
-void func_0207c8d0(Unk0207c89c *a) {
-    a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
-    a->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
-    reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
-    reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
-}
+Unk0207c1e4 *data_0209808c;
+u16 data_02098084;
+Unk0207b6e4 *data_02098088;

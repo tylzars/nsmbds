@@ -97,3 +97,11 @@ u8 func_020247a8(u32 a, u32 b) {
     return (data_02026cd4 + b)[a * 4];
 }
 #pragma thumb off
+
+u8 data_0208b5f8;
+Unk020247c8 *data_0208b608;
+Unk020247c8 *data_0208b604;
+s32 data_0208b610;
+s32 data_0208b5fc;
+s32 data_0208b60c;
+s32 data_0208b600;

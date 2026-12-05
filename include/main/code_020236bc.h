@@ -8,8 +8,6 @@
 struct MtxFx44;
 
 extern MtxFx43 data_0208022c;
-extern u8 data_0208b578;
-extern u32 data_0208b57c;
 
 extern "C" {
 }

@@ -11,16 +11,11 @@ class UnkStruct_0201325c;
 
 UnkStruct_0201325c *func_02013168(u32 a, u32 b, u32 c);
 
-
-
 extern u8 data_0203bd28;
 extern u16 data_0203bd2c;
 extern u16 data_0203bd30;
 extern u16 data_0203bd34;
-extern u8 data_02085974;
 extern u32 data_02088f38;
-extern UnkStruct_020076ac *data_02085b14;
-extern u8 data_02087630;
 extern u8 data_02088f2c;
 extern u8 data_02088f34;
 extern u8 data_ov000_020ca850;

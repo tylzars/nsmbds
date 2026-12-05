@@ -1,6 +1,8 @@
 #include "ov010/code_020cd7e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020cc2e0_ov010.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_02085a04.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 

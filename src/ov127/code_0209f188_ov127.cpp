@@ -1,4 +1,5 @@
 #include "ov127/code_0209f188_ov127.h"
+#include "autoload_3/data_0208b6e8.h"
 
 const Vec3 data_ov127_020a6dd0 = {0, 0x1000, 0};
 

@@ -41,11 +41,7 @@ extern u8 data_02026ce0[];
 extern u8 data_0203267c[];
 extern s8 data_0203a2cc;
 
-extern FSArchive *data_02085d08;
-extern s16 data_02085d04;
-extern u16 data_02085d00;
 extern s32 data_02085a84;
-extern Unk02085d0c data_02085d0c[];
 
 extern "C" {
 void DC_StoreAll(void);

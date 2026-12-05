@@ -63,7 +63,6 @@ public:
 extern Unk02044cc8 *data_0208b720;
 extern Unk02044cc8 *data_0208b72c;
 extern Unk02044cc8 *data_0208b730;
-extern Unk02044cc8 *data_0208b7fc;
 
 u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_02044d08(Unk02044cc8 *self);

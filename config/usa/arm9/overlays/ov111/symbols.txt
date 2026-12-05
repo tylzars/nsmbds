@@ -25,3 +25,4 @@ _ZTV18UnkStruct_0218a640 kind:data(word[69]) addr:0x0218a638
 data_ov111_0218a760 kind:bss addr:0x0218a760
 data_ov111_0218a768 kind:bss addr:0x0218a768
 data_ov111_0218a770 kind:bss(size=0x8) addr:0x0218a770
+_ZTV18UnkStruct_0218a52c kind:data(any) addr:0x0218a524

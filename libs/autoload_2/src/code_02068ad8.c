@@ -6,7 +6,8 @@
 #include "code_02064dd8.h"
 #include "code_01ffa438.h"
 
-extern u16 data_020960e4;
+#include "autoload_3/data_020960e0.h"
+#include "autoload_3/data_020960e4.h"
 extern s32 (*data_0208484c[])(FSFile *a);
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 

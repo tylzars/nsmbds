@@ -5,7 +5,7 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern Unk0206dfdc data_020962e0;
+#include "autoload_3/data_02096260.h"
 
 extern void OS_SpinWait(u32 a);
 extern void DC_WaitWriteBufferEmpty(void);

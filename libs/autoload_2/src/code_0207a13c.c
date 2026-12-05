@@ -6,7 +6,7 @@
 #include "code_02066e98.h"
 
 extern Unk02098048 *data_02098048;
-extern Unk02098080 *data_02098080;
+#include "autoload_3/data_02098080.h"
 extern u16 data_02085754;
 extern u16 data_02085758;
 extern u16 data_0208575c;
@@ -244,3 +244,5 @@ void func_0207a13c(void) {
     a = WM_SetLifeTime(func_020798c4, data_02085760, data_02085758, data_02085754, data_0208575c);
     func_02078384(0x1d, a);
 }
+
+Unk02098080 *data_02098080;

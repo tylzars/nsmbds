@@ -1,6 +1,7 @@
 #include "code_02065528.h"
 
-extern u32 data_020942a4;
+#include "autoload_3/data_02094248.h"
+#include "autoload_3/data_02094264.h"
 
 u32 OSi_GetUnusedThreadId(void) {
     data_020942a4 = data_020942a4 + 1;

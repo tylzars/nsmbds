@@ -26,4 +26,4 @@ data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
 @6251 kind:data(any) addr:0x0213cd08 local
 @6239 kind:data(any) addr:0x0213cd10 local
 data_ov027_0213cd18 kind:data(any) addr:0x0213cd18
-data_ov027_0213cd2c kind:data(word[67]) addr:0x0213cd2c
+_ZTV18UnkStruct_0213cd2c kind:data(word[69]) addr:0x0213cd24

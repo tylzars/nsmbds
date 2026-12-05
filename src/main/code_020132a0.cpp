@@ -1,6 +1,5 @@
 #include "main/code_020132a0.h"
 #include "main/code_020018ec.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"
@@ -54,11 +53,11 @@ void func_020133a4(void) {
         func_02018ac0();
         data_02088f48.mUnk_5ac[0] = 0x1000;
         data_02088f48.mUnk_5ac[1] = 0x1000;
-        r = func_02013050(&data_02088f18);
+        r = func_02013050(&data_02088bdc.mUnk_33c);
         if (r == 0) {
             data_0203bd30 = 4;
-            data_02085ad4[0] = data_02088bdc.mUnk_348;
-            func_02006444(data_02088bdc.mUnk_344);
+            data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
+            func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
         } else {
             if ((u32) (r - 2) <= 1) {
                 data_02088f38 = 7;
@@ -190,7 +189,7 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
-                    data_02085ad4[0] = data_02088bdc.mUnk_348;
+                    data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
                 }
             }
             func_0200f3d8();

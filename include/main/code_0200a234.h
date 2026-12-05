@@ -8,25 +8,9 @@
 #include "autoload_2/code_02043380.h"
 #include "code_02044cc8.h"
 
-struct Unk02087650 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-};
+#include "autoload_3/data_02087650.h"
 
-struct Unk020876b0 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-};
+#include "autoload_3/data_020876b0.h"
 
 struct Unk0200ace4 {
     /* 00 */ s32 mUnk_00;
@@ -64,25 +48,9 @@ struct Unk0208b168 {
 
 extern u8 data_02087630;
 extern u8 data_02087634;
-extern u16 data_02087638[];
-extern u16 data_02087640[];
-extern u16 data_02087648[];
-extern Unk02087650 data_02087650[];
 extern u16 data_02087660[];
 extern u16 data_02087664[];
-extern s32 data_02087668;
-extern u8 *data_0208766c;
 extern s32 data_02087670;
-extern s32 data_02087674;
-extern s32 data_02087678;
-extern u16 data_0208767c[];
-extern u16 data_02087680[];
-extern u16 data_02087684[];
-extern u16 data_02087688[];
-extern u16 data_0208768c[];
-extern u16 data_02087690[2][4];
-extern u16 data_020876a0[2][4];
-extern Unk020876b0 data_020876b0[];
 extern u8 data_020887e0;
 extern u8 data_020887f0;
 extern const s16 data_020262ec[16];
@@ -92,7 +60,6 @@ extern s32 data_ov000_020cad8c[];
 extern s32 data_ov000_020cad94[];
 extern s32 data_ov000_020cada4[];
 extern s32 data_ov000_020cae1c[];
-extern Unk0208b168 *data_0208b168[14];
 
 extern "C" {
 void *func_0200a308(void *a);
@@ -198,7 +165,6 @@ public:
         return VEC_DotProduct(this, (Vec3 *) &b);
     }
 };
-
 
 class UnkStruct_0200abc4 {
 public:

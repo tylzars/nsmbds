@@ -4,8 +4,8 @@
 
 extern void PXI_Init(void);
 extern void func_020045ec(void);
-extern u16 data_02096174;
-extern Unk02096178 data_02096178;
+#include "autoload_3/data_02096170.h"
+#include "autoload_3/data_02096174.h"
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;

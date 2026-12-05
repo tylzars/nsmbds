@@ -8,6 +8,8 @@
 #include "main/code_02006b64.h"
 #include "code_0204430c.h"
 #include "main/code_02005230.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/data_02085b10.h"
 
 inline UnkStruct_0201afec::~UnkStruct_0201afec() {}
 

@@ -51,7 +51,6 @@ Unk0208e7e0 *func_020463ec(void);
 Unk0208c0c0 *func_020463f8(void);
 
 extern Unk0208c0c0 data_0208c0c0[4];
-extern Unk0208e7e0 data_0208e7e0[4];
 
 #ifdef __cplusplus
 }

@@ -1,7 +1,7 @@
 #include "code_02060d78.h"
 #include "registers.h"
 
-extern u16 data_02094244;
+#include "autoload_3/data_02094240.h"
 
 u16 data_02085710 = 1;
 

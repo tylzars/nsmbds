@@ -45,4 +45,4 @@ _Z19func_ov106_0218ac64v kind:function(arm,size=0x60) addr:0x0218ac64
 @5992 kind:data(any) addr:0x0218ad50 local
 @6077 kind:data(any) addr:0x0218ad58 local
 data_ov106_0218ad60 kind:data(any) addr:0x0218ad60 ambiguous
-data_ov106_0218ad74 kind:data(any) addr:0x0218ad74
+_ZTV18UnkStruct_0218ad74 kind:data(any) addr:0x0218ad6c

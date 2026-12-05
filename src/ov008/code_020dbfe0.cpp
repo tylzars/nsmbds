@@ -1,5 +1,7 @@
 #include "ov008/code_020dbfe0.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085880.h"
+#include "autoload_3/data_02085a04.h"
 
 u32 data_ov008_020e9940[2][2] = {{0x514, 0x513}, {0x5b4, 0x628}};
 const Unk020dc408 data_ov008_020e2ea0 = {data_ov008_020e9a30, 7};
@@ -530,7 +532,7 @@ BOOL UnkStruct_020dc7d8::func_ov008_020dc874(UnkStruct_020dcea0 *a) {
 }
 
 void UnkStruct_020dc7d8::func_ov008_020dc8b8(UnkStruct_020dcea0 *a) {
-    u8 v1 = data_02088e04.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
+    u8 v1 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
     if (v1 != 0xff) {
         if (mUnk_28 != 0xff) {
             if ((data_ov008_020ee3d8 & 0x40) == 0) {
@@ -549,7 +551,7 @@ void UnkStruct_020dc7d8::func_ov008_020dc8b8(UnkStruct_020dcea0 *a) {
 }
 
 BOOL UnkStruct_020dc7d8::func_ov008_020dc950(UnkStruct_020dcea0 *a) {
-    mUnk_28 = data_02088e04.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
+    mUnk_28 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
     if (mUnk_28 != 0xff) {
         if (a->mUnk_06[0] == 0) {
             func_ov008_020dcd88(3, mUnk_28, 0);
@@ -599,7 +601,7 @@ void UnkStruct_020dc7d8::func_ov008_020dca98() {
 
 void UnkStruct_020dc7d8::func_ov008_020dcac4(s32 a, UnkStruct_020dcea0 *b) {
     mUnk_20 = a;
-    mUnk_28 = data_02088e04.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
+    mUnk_28 = data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][mUnk_20][0];
     mUnk_24 = 2;
     if (mUnk_28 != 0xff) {
         if (b->mUnk_06[0] == 0) {

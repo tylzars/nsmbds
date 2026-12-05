@@ -8,19 +8,13 @@ extern void ExitViaSwi(void);
 extern void RunListNodeCallbacks(void);
 extern s32 func_0207d2e4(s32 a);
 
-extern Unk020942b4 data_020942b4;
-extern s32 data_02098290[8];
-extern s32 data_020982b4[8];
-extern u8 data_020982d8[];
-extern s32 data_02098180;
-extern s32 data_02098184;
-extern s32 data_02098188;
-extern s32 data_0209818c;
-extern void (*data_02098190[])(void);
+#include "autoload_3/data_02098290.h"
+#include "autoload_3/data_02098180.h"
 
-extern u8 data_020985b0[];
-extern u8 data_020984b0[];
-extern u8 data_020983b0[];
+#include "autoload_3/data_02098380.h"
+#include "autoload_3/data_02094264.h"
+#include "autoload_3/data_020982b0.h"
+#include "autoload_3/data_020982d4.h"
 FILE data_02085780[3] = {{0,
                           0,
                           1,
@@ -191,3 +185,9 @@ void ExitTail(s32 status) {
     fflush(0);
     ExitViaSwi();
 }
+
+s32 data_02098180;
+s32 data_0209818c;
+s32 data_02098184;
+s32 data_02098188;
+void (*data_02098190[64])(void);

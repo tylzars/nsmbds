@@ -45,4 +45,5 @@ data_ov038_02143318 kind:data(any) addr:0x02143318
 data_ov038_02143368 kind:data(any) addr:0x02143368
 @6221 kind:data(any) addr:0x02143488 local
 data_ov038_02143490 kind:data(any) addr:0x02143490
-data_ov038_021434a4 kind:data(word[67]) addr:0x021434a4
+_ZTV18UnkStruct_0214337c kind:data(any) addr:0x02143374
+_ZTV18UnkStruct_021434a4 kind:data(word[69]) addr:0x0214349c

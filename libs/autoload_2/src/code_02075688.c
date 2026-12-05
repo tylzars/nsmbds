@@ -18,9 +18,9 @@ extern void func_0207a3ac(void *a);
 struct MBiCacheList;
 extern void func_0207a338(struct MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 #include "autoload_3/data_02097ec8.h"
+#include "autoload_3/data_02097ecc.h"
 extern void (*data_02097ed4)(void *a);
 extern void (*data_02097ed0)(void);
-extern u8 data_02097ecc;
 extern u32 data_020848b0[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);

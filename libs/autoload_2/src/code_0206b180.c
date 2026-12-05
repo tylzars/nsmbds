@@ -1,6 +1,6 @@
 #include "code_0206b180.h"
 
-extern FSArchive data_02096114;
+#include "autoload_3/data_020960f8.h"
 
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
     FSFileID c;

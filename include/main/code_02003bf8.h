@@ -59,7 +59,6 @@ extern Unk0203974c data_0203974c;
 extern Unk0200bed4A *data_0203978c[7];
 extern u8 data_020887f0;
 extern u8 data_0208ae54[];
-extern u8 data_02085880[];
 
 extern "C" {
 

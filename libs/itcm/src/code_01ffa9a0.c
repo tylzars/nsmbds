@@ -1,5 +1,6 @@
 #include "code_01ffa9a0.h"
 #include "code_01ffa438.h"
+#include "autoload_3/data_020945a0.h"
 
 u64 OS_GetTick(void) {
     volatile Unk01ffa9a0 a;

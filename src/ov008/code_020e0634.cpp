@@ -3,7 +3,6 @@
 #include "ov008/unk_types.h"
 #include "ov008/code_020e1b90.h"
 #include "autoload_2/code_0204c568.h"
-#include "autoload_3/data_02088c20.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 
@@ -240,7 +239,8 @@ void UnkStruct_020e1120::func_ov008_020e112c() {
             u32 v4 = (v3 + 1) & 1;
             u8 *v5 = func_ov008_020e17b4();
             u8 *v6 = func_ov008_020e17b4() + 0x10000;
-            if ((data_02088bdc.mUnk_08 & 0x20) != 0 && ((data_02088c20.mUnk_00[v2 >> 5] >> (v2 & 31)) & 1) == 0) {
+            if ((data_02088bdc.mUnk_08 & 0x20) != 0 &&
+                ((data_02088bdc.mUnk_44.mUnk_00[v2 >> 5] >> (v2 & 31)) & 1) == 0) {
                 func_ov008_020e16d4();
             }
             if (func_ov008_020e2ba0(mUnk_58, data_ov008_020e418c, v5, 0x10000, v6, 0x200, data_ov008_020e417c[v4],

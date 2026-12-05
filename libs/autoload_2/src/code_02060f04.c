@@ -2,8 +2,8 @@
 #include "registers.h"
 #include "code_02061d7c.h"
 
-extern Unk02094248 data_02094248;
-extern u16 data_02094240;
+#include "autoload_3/data_02094240.h"
+#include "autoload_3/data_02094248.h"
 
 extern void OSi_UnlockVram(u16 bank, u16 lockId);
 

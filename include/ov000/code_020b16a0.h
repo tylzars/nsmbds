@@ -46,8 +46,6 @@ struct Unk020b16a0C {
 
 extern volatile u16 data_ov000_020cad00[];
 extern u8 data_ov000_020cac94;
-extern u8 data_02085a18;
-extern u8 data_02085a14;
 extern u8 data_02085a3c;
 extern u8 data_ov000_020ca850;
 extern s32 data_ov000_020cae0c[];

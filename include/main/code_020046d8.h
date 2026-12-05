@@ -31,18 +31,13 @@
 #include "code_02046644.h"
 struct OSThread;
 
-extern u8 data_0208589c;
-extern Unk02064dd8 data_020858ac;
-extern void *data_020858a8;
-extern Unk02044cc8 *data_020858a4;
+#include "autoload_3/data_0208589c.h"
 extern u16 data_020850e8;
 extern s32 data_0208b668;
 extern u32 data_02085a78;
 extern u32 data_02085a74;
 #include "main/code_0201f2e0.h"
 extern u8 data_020887fc;
-extern u8 data_02085978;
-extern u8 data_0208596c;
 extern u8 data_02039810;
 extern u8 data_02094384[];
 extern const u32 data_02026248[4];

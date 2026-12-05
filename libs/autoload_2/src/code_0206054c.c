@@ -6,7 +6,7 @@
 #include "code_01ffa438.h"
 
 extern s16 data_02084478[];
-extern Unk0205f7fcP data_02093c80[4];
+#include "autoload_3/data_02093c74.h"
 Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);

@@ -11,12 +11,9 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern Unk0206dfdc data_020962e0;
-extern u8 data_02096280[];
-extern Unk0206ebdc data_02096920;
-extern u32 data_02096900;
-extern u32 data_02096260;
-extern Unk020942b4 data_020942b4;
+#include "autoload_3/data_02096260.h"
+#include "autoload_3/data_02096900.h"
+#include "autoload_3/data_02094264.h"
 
 extern void func_02000b44(u32 a);
 extern void func_020045ec(void);

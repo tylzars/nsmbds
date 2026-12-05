@@ -98,7 +98,6 @@ typedef struct Unk020539c4 {
     /* a0 */ u16 mUnk_a0;
 } Unk020539c4;
 
-extern s32 data_0208fe88;
 extern const s16 data_02080304[];
 
 void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c);

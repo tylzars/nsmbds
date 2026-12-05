@@ -32,8 +32,6 @@ typedef struct Unk0205f320B {
 
 extern NNSSndArc data_0208fc28;
 extern NNSSndArc data_0208fcb8;
-extern NNSSndArc *data_0208fbb0;
-extern Unk0205f15c *data_0208fbb8;
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 void *NNS_SndArcGetFileAddress(u32 fileId);

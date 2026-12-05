@@ -2,7 +2,7 @@
 #include "code_0206d1cc.h"
 #include "code_01ffa438.h"
 
-extern Unk0206d1cc data_020961e8;
+#include "autoload_3/data_020961d0.h"
 
 s32 PMi_Lock(void) {
     u32 a = OS_DisableInterrupts();

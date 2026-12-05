@@ -1,8 +1,7 @@
 #include "code_02067bc8.h"
 #include "code_01ffa438.h"
 
-extern SNDCommand *data_02094610;
-extern SNDCommand *data_02094620;
+#include "autoload_3/data_02094610.h"
 
 SNDCommand *AllocCommand(void) {
     u32 s = OS_DisableInterrupts();

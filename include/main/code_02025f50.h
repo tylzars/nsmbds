@@ -42,6 +42,8 @@ public:
     UnkStruct_02024a90();
     virtual ~UnkStruct_02024a90();
     virtual void func_0200e510();
+
+    u32 mUnk_04;
 };
 
 extern u8 data_0208b5f8;

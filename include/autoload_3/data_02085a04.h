@@ -1,0 +1,30 @@
+#pragma once
+
+#include "types.h"
+
+extern u8 data_02085a64;
+extern u8 data_02085a60;
+extern u8 data_02085a5c;
+extern u8 data_02085a58;
+extern u8 data_02085a54;
+extern u8 data_02085a50;
+extern u8 data_02085a4c;
+extern u8 data_02085a48;
+extern u8 data_02085a44;
+extern u8 data_02085a40;
+extern u8 data_02085a3c;
+extern u8 data_02085a38;
+extern u8 data_02085a34;
+extern u8 data_02085a30;
+extern u8 data_02085a2c;
+extern u8 data_02085a28;
+extern u8 data_02085a24;
+extern u8 data_02085a20;
+extern u8 data_02085a1c;
+extern u8 data_02085a18;
+extern u8 data_02085a14;
+extern u8 data_02085a10;
+extern u8 data_02085a0c;
+extern u8 data_02085a08;
+extern u16 data_02085a68[2];
+extern u8 data_02085a04;

@@ -11,6 +11,7 @@
 #include "ov099/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_0204c568.h"
+#include "autoload_3/data_02085b10.h"
 
 BOOL func_ov099_021856e8() {
     func_02009c64(0x5bd, 0);

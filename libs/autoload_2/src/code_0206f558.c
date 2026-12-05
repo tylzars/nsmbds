@@ -5,10 +5,10 @@
 #include "code_02065cb0.h"
 
 extern Unk0206f480 *data_02096b4c;
-extern u16 data_02096b48;
-extern Unk0206f558P data_02096b98;
-extern u8 data_02096bac[];
-extern u8 data_02096bbc[];
+
+#include "autoload_3/data_02096b40.h"
+#include "autoload_3/data_02096b48.h"
+#include "autoload_3/data_02096b98.h"
 
 extern void func_020045ec(void);
 extern void WmClearFifoRecvFlag(void);
@@ -153,11 +153,11 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                 data_02096b98.mUnk_22 = p->mUnk_14c;
                 data_02096b98.mUnk_1a = 0xffff;
                 data_02096b98.mUnk_3c = k;
-                MI_CpuCopy8(g, data_02096bac, 6);
+                MI_CpuCopy8(g, data_02096b98.mUnk_14, 6);
                 if (f != 0) {
-                    MIi_CpuCopy16(f, data_02096bbc, 24);
+                    MIi_CpuCopy16(f, data_02096b98.mUnk_24, 24);
                 } else {
-                    MIi_CpuClear16(0, data_02096bbc, 24);
+                    MIi_CpuClear16(0, data_02096b98.mUnk_24, 24);
                 }
                 ((Unk0206f558P *) &data_02096b98)->mUnk_40 = m == 0 ? h : l;
                 ((Unk0206f558P *) &data_02096b98)->mUnk_42 = m == 0 ? l : h;
@@ -180,3 +180,9 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     callback->mUnk_00 |= 0x8000;
     DC_StoreRange(callback, 0x100);
 }
+
+u16 data_02096b48;
+Unk0206f480 *data_02096b4c;
+OSMessageQueue data_02096b50;
+OSMessage data_02096b70[10];
+Unk0206f558P data_02096b98;

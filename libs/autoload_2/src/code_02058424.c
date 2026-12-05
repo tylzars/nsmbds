@@ -273,7 +273,8 @@ void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *a) {
     a->mUnk_00 += 9;
 }
 
-extern Unk02058bb4N data_020912b0[];
+#include "autoload_3/data_020912b0.h"
+#include "autoload_3/data_02092bb0.h"
 
 extern void NNS_G3dGeFlushBuffer(void);
 extern s32 G3X_GetVectorMtx(void *dest);
@@ -387,7 +388,6 @@ extern void *(*data_02085338)(u32 a, u32 b, u32 c);
 extern void *(*data_02085340)(u32 a, u32 b, u32 c);
 extern void (*data_02085344)(void *a);
 extern void (*data_0208533c)(void *a);
-extern s32 data_02092bb8;
 
 void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
     u32 l0;

@@ -13,6 +13,8 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020ac7bc.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
 
 const Vec3 data_ov019_02137144 = {0, 0, -0x3000};
 const s32 data_ov019_0213709c[3] = {0x28, 0x22, 0x1f};

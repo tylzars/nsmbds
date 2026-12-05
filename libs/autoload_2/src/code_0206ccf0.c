@@ -9,8 +9,7 @@
 #include "code_0206d128.h"
 #include "code_01ffa438.h"
 
-extern PMSleepCallbackInfo *data_020961dc;
-extern PMSleepCallbackInfo *data_020961e4;
+#include "autoload_3/data_020961d0.h"
 
 extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);

@@ -1,4 +1,5 @@
 #include "main/code_020249dc.h"
+#include "main/code_02012638.h"
 #include "main/code_02024a3c.h"
 #include "main/code_020046d8.h"
 #include "main/code_02023370.h"
@@ -246,7 +247,7 @@ void UnkStruct_02024a90::func_0200e510() {
     if (data_0208b578 != 0) {
         func_ov130_02122e5c();
     }
-    func_02023f04((u8) data_02088edc[17]);
+    func_02023f04((u8) ((u32 *) &data_02088bdc.mUnk_248.mUnk_08[13][7])[17]);
 }
 #pragma thumb off
 
@@ -259,9 +260,9 @@ inline UnkStruct_02023920::UnkStruct_02023920() {
     mUnk_0c = 0;
 }
 
-UnkStruct_0201325c *data_0208b61c;
-u32 data_0208b618;
-UnkStruct_02023a8c *data_0208b614;
 UnkStruct_02023920 data_0208b658;
 UnkStruct_02023a8c data_0208b640;
+UnkStruct_02023a8c *data_0208b614;
+UnkStruct_0201325c *data_0208b61c;
+u32 data_0208b618;
 UnkStruct_02024a90 data_0208b620;

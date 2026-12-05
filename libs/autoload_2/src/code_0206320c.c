@@ -5,12 +5,8 @@
 #include "code_02060f04.h"
 
 extern u32 data_02085714;
-extern u32 data_02094264;
-extern u32 data_02094268;
-extern u32 data_0209426c;
-extern u32 data_02094270;
-extern u32 data_02094274;
-extern u32 data_02094278;
+#include "autoload_3/data_02094248.h"
+#include "autoload_3/data_02094264.h"
 
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);

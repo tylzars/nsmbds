@@ -4,13 +4,8 @@
 #include "code_0206cc00.h"
 #include "code_02068ad8.h"
 
-extern Unk0206d1cc data_020961e8;
-extern Unk0206d2c4 data_02096210[];
-extern volatile s32 data_020961d4;
-extern volatile s32 data_020961d8;
-extern u16 data_020961d0;
-extern u8 data_020961f8[];
-extern s32 data_020961e0;
+#include "autoload_3/data_020961d0.h"
+#include "autoload_3/data_02096210.h"
 
 extern void PMi_WaitBusy(void);
 extern s32 PMi_Lock(void);

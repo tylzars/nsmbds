@@ -45,7 +45,6 @@ public:
     /* 08 */ s32 mUnk_08;
 };
 
-
 struct Unk0209a23c {
     /* 00 */ u32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -66,9 +65,7 @@ struct Unk0209a23cB {
     /* 0c */ u16 mUnk_0c;
 };
 
-
 extern u32 data_02085abc;
-extern MtxFx43 data_0208b6e8;
 class UnkStruct_021284e8;
 extern UnkStruct_021284e8 *(*data_ov000_020ca858)(s32 a, s32 b, void *c, void *d);
 extern u32 data_ov000_020ca8d0;
@@ -119,7 +116,6 @@ struct Unk0216c014;
 class UnkStruct_020986e0;
 class UnkStruct_021284e8;
 class UnkStruct_020a0048;
-
 
 class UnkStruct_020a11a8 : public UnkStruct_020a0edc {
 public:
@@ -335,7 +331,6 @@ public:
     /* 3f3 */ u8 mUnk_3f3;
 };
 
-
 class UnkStruct_021284e8;
 
 extern "C" {}
@@ -355,13 +350,9 @@ Unk0201eef8A *func_0201eef8(u32 a, s32 *b);
 
 extern u8 data_ov000_020cace0[];
 extern s32 data_ov000_020cae0c[];
-extern u64 data_0208af3c;
-extern s32 data_0208af84[];
-extern u8 data_0208af44[];
-extern s16 data_0208b350[];
+extern s16 data_0208b350[2];
 extern s32 data_02085a7c;
 extern u32 data_02085aa4;
-
 
 extern s32 data_ov000_020cadac[];
 extern const s16 data_02080304[];
@@ -415,7 +406,6 @@ extern s32 data_02085a98;
 extern s16 data_0208b350[];
 extern UnkStruct_020b2408 *data_ov000_020cad40;
 extern Unk0209dab8B data_ov000_020ca32c[];
-
 
 struct Unk0209b7e8A {
     /* 00 */ s32 mUnk_00;
@@ -490,8 +480,6 @@ s32 func_020202a0(void);
 extern s32 data_ov010_0212ae6c[2];
 extern u8 data_ov000_020ca3cc[];
 extern u16 data_ov000_020ca64c[];
-extern u32 data_0208b220[];
-extern u32 data_0208b2a0[];
 extern UnkStruct_020076ac data_02088f48;
 extern s32 data_02085a98;
 extern s32 data_02085a84;

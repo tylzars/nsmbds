@@ -210,16 +210,8 @@ extern u32 data_0208b49c;
 extern s32 data_0208b4a0;
 extern u32 data_0208b4a4;
 extern UnkStruct_02003080 data_0208b4b4;
-extern u8 data_0208b4c4;
 extern Unk02021514 data_0208b4c8[];
 extern Unk02021654 *data_0208b4d8[];
-extern u8 data_0208b4e8[];
-extern u8 data_0208b4ec[];
-extern u8 data_0208b4f0[];
-extern u8 data_0208b4f4[];
-extern u16 data_0208b508;
-extern Unk02021c10B *data_0208b51c;
-extern Unk02021d78C *data_0208b520;
 
 extern "C" {
 }

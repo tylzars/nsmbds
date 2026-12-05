@@ -7,6 +7,3 @@
 #include "ov000/code_020ab18c.h"
 #include "ov000/code_020a25ac.h"
 
-
-extern u8 data_02085a0c;
-extern u16 data_02087660[];

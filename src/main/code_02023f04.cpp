@@ -7,7 +7,7 @@ void func_02023f5c(void) {
 }
 
 void func_02023f04(u32 a) {
-    data_02088bdc.mUnk_344 = a;
+    data_02088bdc.mUnk_33c.mUnk_08 = a;
     switch (a) {
     case 0:
         func_02023868(1);

@@ -3,7 +3,8 @@
 #include "code_02066e98.h"
 #include "code_01ffa438.h"
 
-extern u32 data_02094298;
+#include "autoload_3/data_02094248.h"
+#include "autoload_3/data_02094264.h"
 
 extern void OSi_AllocateCartridgeBus(void);
 extern void OSi_FreeCartridgeBus(void);

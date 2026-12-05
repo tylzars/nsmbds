@@ -4,6 +4,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
+#include "autoload_3/data_0208af3c.h"
 
 BOOL UnkStruct_021891cc::func_v20() {
     func_ov100_021869fc(0);

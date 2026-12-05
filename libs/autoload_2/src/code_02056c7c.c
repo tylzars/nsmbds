@@ -3,8 +3,7 @@
 
 extern void func_020045ec(void);
 
-extern Unk02057030A data_0208fea0;
-extern u16 data_0208fe9c;
+#include "autoload_3/data_0208fe9c.h"
 extern u32 (*data_02085338)(u32, u32);
 extern s32 (*data_0208533c)(void);
 extern u32 (*data_02085340)(u32, u32, u32);

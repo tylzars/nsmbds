@@ -3,19 +3,8 @@
 #include "code_02068374.h"
 #include "code_01ffa438.h"
 
-extern SNDCommand data_020948e0[256];
-extern SNDCommand *data_02094610;
-extern u32 data_02094614;
-extern SNDCommand *data_02094618;
-extern SNDCommand *data_0209461c;
-extern SNDCommand *data_02094620;
-extern s32 data_02094624;
-extern s32 data_02094628;
-extern s32 data_0209462c;
-extern u32 data_02094630;
-extern SNDCommand *data_02094634[];
-extern u8 data_02094660[];
-extern void *data_020960e0;
+#include "autoload_3/data_02094610.h"
+#include "autoload_3/data_020960e0.h"
 extern void OS_SpinWait(u32 a);
 extern u32 SNDi_GetFinishedCommandTag(void);
 extern void InitPXI(void);
@@ -40,7 +29,7 @@ void SND_CommandInit(void) {
     data_02094628 = 0;
     data_02094630 = 1;
     data_02094614 = 0;
-    data_020960e0 = data_02094660;
+    data_020960e0 = (Unk02068474 *) data_02094660;
     SNDi_InitSharedWork((SNDSharedWork *)data_02094660);
     c = SND_AllocCommand(1);
     if (c == 0) {

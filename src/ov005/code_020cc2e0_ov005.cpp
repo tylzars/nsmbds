@@ -1,6 +1,5 @@
 #include "ov005/code_020cc2e0_ov005.h"
 #include "autoload_2/code_0204c568.h"
-#include "autoload_3/data_02088f18.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
@@ -225,8 +224,8 @@ void UnkStruct_020cccc8::func_ov005_020cc5bc() {
         }
         func_ov005_020cc3a4(10);
         mUnk_e8 = 120;
-        data_02085ad4[0] = data_02088bdc.mUnk_348;
-        func_02006444(data_02088bdc.mUnk_344);
+        data_02085ad4[0] = data_02088bdc.mUnk_33c.mUnk_0c;
+        func_02006444(data_02088bdc.mUnk_33c.mUnk_08);
     } else {
         func_ov005_020cc3a4(8);
         mUnk_e4 = 0;
@@ -272,7 +271,7 @@ u32 UnkStruct_020cccc8::func_ov005_020cc404() {
     s32 i;
     u32 a = 1;
     if ((mUnk_ec & 0x1000) != 0) {
-        a = a & func_02012ff0(&data_02088f18);
+        a = a & func_02012ff0(&data_02088bdc.mUnk_33c);
         if (mUnk_ec == 0x1000) {
             return a;
         }
@@ -283,8 +282,8 @@ u32 UnkStruct_020cccc8::func_ov005_020cc404() {
         }
     }
     if ((mUnk_ec & 0x800) != 0) {
-        func_020128d8(&data_02088e24);
-        a = a & func_0201289c(&data_02088e24);
+        func_020128d8(&data_02088bdc.mUnk_248);
+        a = a & func_0201289c(&data_02088bdc.mUnk_248);
     }
     return a;
 }

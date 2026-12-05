@@ -3,11 +3,11 @@
 #include "code_02065a28.h"
 
 
-extern Unk020942b4 data_020942b4;
-extern s32 data_02098290[8];
-extern s32 data_020982b4[8];
-extern u8 data_02098380[];
-extern void (*data_020986b0[7])(s32);
+#include "autoload_3/data_02098290.h"
+#include "autoload_3/data_02098380.h"
+#include "autoload_3/data_020986b0.h"
+#include "autoload_3/data_02094264.h"
+#include "autoload_3/data_020982b0.h"
 
 s32 strlen(const u8 *string) {
     s32 n;

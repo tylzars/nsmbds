@@ -1,3 +1,4 @@
+#include "autoload_2/data_02080304.h"
 #include "ov127/code_0209c96c_ov127.h"
 #include "ov127/code_0209b898_ov127.h"
 #include "ov127/code_0209af60_ov127.h"
@@ -717,7 +718,7 @@ void UnkStruct_020b7260::func_ov127_0209af60() {
         a[0].mUnk_02 -= data_02080304[((u16) mUnk_24 >> 4) * 2] >> 11;
         a[1].mUnk_02 -= data_02080304[((u16) (mUnk_24 - 0x4000) >> 4) * 2] >> 11;
     } else if (mUnk_24 == 0) {
-        a[1].mUnk_02 -= data_02083304[0] >> 11;
+        a[1].mUnk_02 -= data_02080304[0x1800] >> 11;
     }
     func_ov127_02099a00(mUnk_48, a[0].mUnk_00, a[0].mUnk_02, mUnk_1c, mUnk_18);
 }

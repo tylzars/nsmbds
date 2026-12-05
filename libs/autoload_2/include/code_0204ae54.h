@@ -66,7 +66,6 @@ BOOL func_0204ba40(void);
 void func_0204ba74(Unk0204ae54 *m);
 BOOL func_0204bab4(void);
 
-extern ParentParameter data_0208b8e0;
 extern WMDataSharingInfo data_0208d0c0;
 
 #ifdef __cplusplus

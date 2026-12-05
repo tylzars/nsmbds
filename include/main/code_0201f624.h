@@ -37,7 +37,6 @@ struct Unk0209b040B {
 
 extern u16 data_0203c83c[];
 extern u8 data_02085a1c;
-extern Unk0209b040A *data_0208b1a0[];
 extern u32 data_0208b220[];
 extern u32 data_0208b2a0[];
 extern Unk0209da0c data_ov000_020ca4cc[];

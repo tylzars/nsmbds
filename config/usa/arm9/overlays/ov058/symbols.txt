@@ -33,4 +33,5 @@ data_ov058_02173638 kind:data(any) addr:0x02173638
 data_ov058_02173680 kind:data(any) addr:0x02173680 ambiguous
 @4930 kind:data(any) addr:0x021737a0 local
 data_ov058_021737a8 kind:data(any) addr:0x021737a8 ambiguous
-data_ov058_021737bc kind:data(word[67]) addr:0x021737bc
+_ZTV18UnkStruct_02173694 kind:data(any) addr:0x0217368c
+_ZTV18UnkStruct_021737bc kind:data(word[69]) addr:0x021737b4

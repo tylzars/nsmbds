@@ -191,9 +191,7 @@ data_ov042_021518a0 kind:data(any) addr:0x021518a0
 data_ov042_021518ac kind:data(any) addr:0x021518ac
 data_ov042_021518c0 kind:data(any) addr:0x021518c0
 data_ov042_021518dc kind:data(any) addr:0x021518dc
-data_ov042_021518f0 kind:data(any) addr:0x021518f0
 data_ov042_02151918 kind:data(any) addr:0x02151918
-data_ov042_02151930 kind:data(word[10]) addr:0x02151930
 data_ov042_02151958 kind:data(any) addr:0x02151958
 data_ov042_0215195c kind:data(any) addr:0x0215195c
 data_ov042_0215197c kind:data(any) addr:0x0215197c
@@ -259,7 +257,6 @@ _ZTV18UnkStruct_0214a9b4 kind:data(any) addr:0x021520dc
 @6422 kind:data(any) addr:0x02152228 local
 @6402 kind:data(any) addr:0x02152230 local
 data_ov042_02152238 kind:data(any) addr:0x02152238
-data_ov042_0215224c kind:data(word[67]) addr:0x0215224c
 data_ov042_02152358 kind:data(any) addr:0x02152358
 data_ov042_02152360 kind:data(any) addr:0x02152360
 data_ov042_02152368 kind:data(any) addr:0x02152368
@@ -294,7 +291,6 @@ data_ov042_02152448 kind:data(any) addr:0x02152448
 data_ov042_02152450 kind:data(any) addr:0x02152450
 data_ov042_02152458 kind:data(any) addr:0x02152458
 data_ov042_02152460 kind:data(any) addr:0x02152460
-data_ov042_02152474 kind:data(word[67]) addr:0x02152474
 data_ov042_02152580 kind:data(any) addr:0x02152580
 data_ov042_02152588 kind:data(any) addr:0x02152588
 data_ov042_02152590 kind:data(any) addr:0x02152590
@@ -337,10 +333,14 @@ data_ov042_021526b0 kind:data(any) addr:0x021526b0
 data_ov042_021526b8 kind:data(any) addr:0x021526b8
 data_ov042_021526c0 kind:data(any) addr:0x021526c0
 data_ov042_021526cc kind:data(any) addr:0x021526cc
-data_ov042_021526e0 kind:data(word[67]) addr:0x021526e0
 data_ov042_02152800 kind:bss addr:0x02152800
 data_ov042_02152808 kind:bss addr:0x02152808
 data_ov042_02152810 kind:bss(size=0x8) addr:0x02152810
 data_ov042_02152818 kind:bss addr:0x02152818
 data_ov042_02152820 kind:bss(size=0x8) addr:0x02152820
 data_ov042_02152828 kind:bss(size=0x8) addr:0x02152828
+data_ov042_021518f8 kind:data(any) addr:0x021518f8
+data_ov042_02151938 kind:data(any) addr:0x02151938
+_ZTV18UnkStruct_0214ab14 kind:data(any) addr:0x02152244
+_ZTV18UnkStruct_0214bcec kind:data(any) addr:0x0215246c
+_ZTV18UnkStruct_021526e0 kind:data(word[69]) addr:0x021526d8

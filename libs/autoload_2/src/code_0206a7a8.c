@@ -17,12 +17,7 @@ extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(v
                           s32 isAsync);
 extern void func_020045ec(void);
 
-extern u32 data_020960f8;
-extern u32 data_020960fc;
-extern u32 data_02096100;
-extern Unk0206a7a8 data_02096104;
-extern Unk0206a7a8 data_0209610c;
-extern FSArchive data_02096114;
+#include "autoload_3/data_020960f8.h"
 extern u8 data_02042928[];
 
 u8 data_02085720[4] = {'r', 'o', 'm', 0};

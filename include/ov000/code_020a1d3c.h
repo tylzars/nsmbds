@@ -73,7 +73,6 @@ void func_0200f3d8(void);
 void func_02017510(void);
 
 extern u8 data_ov000_020ca850;
-extern s32 data_02088b54;
 extern u8 data_ov000_020ca870;
 extern s32 data_ov000_020ca8c8;
 extern u8 data_ov000_020ca8a4;

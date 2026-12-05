@@ -2,6 +2,7 @@
 #include "code_01ffc968.h"
 #include "code_02054a64.h"
 #include "code_0205582c.h"
+#include "autoload_3/data_0208fe88.h"
 
 static inline u32 func_020539c4_inline(void) {
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;

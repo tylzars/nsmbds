@@ -217,3 +217,5 @@ void UnkStruct_02039208::func_02045760(s32 b) {
     this->x = FX12_MUL(cs, x) + FX12_MUL(sn, z);
     this->z = FX12_MUL(cs, z) - FX12_MUL(sn, x);
 }
+
+UnkStruct_020030d8 data_0208b764(0, 0);

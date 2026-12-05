@@ -145,12 +145,6 @@ typedef struct Unk0208b7c4 {
     };
 } Unk0208b7c4;
 
-extern s32 data_0208b7c0;
-extern s32 data_0208b7c8;
-extern u32 data_0208b7d4;
-extern s32 data_0208b7ec;
-extern s32 data_0208b824;
-
 #ifdef __cplusplus
 }
 #endif

@@ -1,5 +1,6 @@
 #include "ov008/code_020daaac.h"
 #include "ov008/unk_types.h"
+#include "autoload_3/data_0208b6e8.h"
 
 extern void (UnkStruct_020db204::*data_ov008_020e9894)();
 extern void (UnkStruct_020db204::*data_ov008_020e988c)();
@@ -214,7 +215,7 @@ BOOL Unk020ee424A::func_ov008_020db0f8() {
     if ((mUnk_02 & 0x10) != 0) {
         return FALSE;
     }
-    if ((u8) (data_02088d14.mUnk_00[data_02088bdc.mUnk_20][mUnk_01] & 0x40) == 0) {
+    if ((u8) (data_02088bdc.mUnk_138.mUnk_00[data_02088bdc.mUnk_20][mUnk_01] & 0x40) == 0) {
         if ((u8) (data_ov008_020ee3b4[mUnk_01].mUnk_02 & 1) != 0) {
             return FALSE;
         }

@@ -1,5 +1,6 @@
 #include "ov010/code_02120eb8.h"
 #include "main/code_020119e8.h"
+#include "autoload_3/data_02085b10.h"
 
 static inline BOOL func_ov010_021213a0_inline(UnkStruct_020986e0 *a) {
     return a->mUnk_11c == 1;

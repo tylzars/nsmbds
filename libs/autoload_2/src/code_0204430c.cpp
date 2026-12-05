@@ -10,10 +10,7 @@
 
 extern "C" {
 
-extern void *(*data_0208b690)(u16);
-extern u32 data_0208b694;
-extern Unk02044444 data_0208b698;
-extern Unk02044444 data_0208b6a0[];
+#include "autoload_3/data_0208b690.h"
 extern Unk02044444 data_02080224;
 extern MtxFx43 data_0208022c;
 extern const s16 data_02080304[];

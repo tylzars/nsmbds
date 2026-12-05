@@ -1,8 +1,8 @@
 #include "code_02061ac4.h"
 #include "registers.h"
 #include "code_02061d7c.h"
+#include "autoload_3/data_02094248.h"
 
-extern u16 data_02094248[2];
 
 void GX_SetBankForBG(s32 bg) {
     u16 b = data_02094248.mUnk_02;
@@ -74,5 +74,5 @@ void GX_SetBankForBG(s32 bg) {
         reg_GX_VRAMCNT_G = 0x81;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_02094248[0]);
+    GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }

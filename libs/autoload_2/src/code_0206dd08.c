@@ -4,7 +4,7 @@
 #include "code_01ffa438.h"
 
 extern Unk0206d6dc data_0209623c;
-extern u16 data_02096238;
+#include "autoload_3/data_02096238.h"
 
 extern BOOL RTCi_ReadRawTimeAsync(void);
 extern void PXI_Init(void);

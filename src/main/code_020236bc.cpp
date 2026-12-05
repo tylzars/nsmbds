@@ -1,6 +1,8 @@
 #include "main/code_020236bc.h"
 #include "registers.h"
 #include "code_020625d8.h"
+#include "autoload_3/data_02085b10.h"
+#include "autoload_3/data_0208b578.h"
 
 void func_02023868(u32 a) {
     if (data_0208b578 == 0) {

@@ -11,7 +11,7 @@
 typedef struct MBiCacheList MBiCacheList;
 extern u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 extern Unk0209804c *data_0209804c;
-extern u32 data_02097ec8;
+#include "autoload_3/data_02097ec8.h"
 
 extern void func_020045ec(void);
 extern void func_0207495c(u32 a);

@@ -469,7 +469,16 @@ inline UnkStruct_02006ee4::UnkStruct_02006ee4() {
     func_02044308(this, 1);
 }
 
+u32 data_02088a84[4];
 UnkStruct_02006ee4 data_02088a68;
 UnkStruct_02011968 data_02088ab4;
+u8 data_02088a58[4];
+Unk02088adc data_02088adc[4];
+u8 data_02088a4c;
+u8 data_02088a50;
+u8 data_02088a64[4];
+u8 data_02088a54[4];
+u32 data_02088a60;
+u8 data_02088a48;
 u8 data_02088a94[32];
-u32 data_02088a84[4];
+u8 data_02088a5c[4];

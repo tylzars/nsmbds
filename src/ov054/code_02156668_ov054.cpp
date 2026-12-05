@@ -3,6 +3,7 @@
 #include "ov054/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208af3c.h"
 
 Unk0204c9a4W data_ov054_0216d3b4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02156d64, 0xce, 0x78}, 0};
 

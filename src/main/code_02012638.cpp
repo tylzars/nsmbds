@@ -1,11 +1,6 @@
 #include "main/code_02012638.h"
 #include "main/code_020018ec.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_02088c20.h"
-#include "autoload_3/data_02088c4c.h"
-#include "autoload_3/data_02088e04.h"
-#include "autoload_3/data_02088f18.h"
-#include "autoload_3/data_02088c3c.h"
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 
@@ -89,13 +84,13 @@ u32 func_020130b4(void) {
     for (i = 0; i < 3; i++) {
         r |= func_02012ee0(i, &data_02088bdc);
     }
-    func_020128d8(&data_02088e24);
-    return r | func_0201289c(&data_02088e24);
+    func_020128d8(&data_02088bdc.mUnk_248);
+    return r | func_0201289c(&data_02088bdc.mUnk_248);
 }
 
 u32 func_02013090(void) {
-    func_02013064(&data_02088f18);
-    return func_0201301c(&data_02088f18);
+    func_02013064(&data_02088bdc.mUnk_33c);
+    return func_0201301c(&data_02088bdc.mUnk_33c);
 }
 
 void func_02013064(Unk02088f18 *a) {
@@ -131,7 +126,7 @@ void func_02012f9c(Unk02088bdc *a) {
 }
 
 s32 func_02012f64(u32 a, Unk02088bdc *b) {
-    data_02088bdc.mUnk_34c = a;
+    data_02088bdc.mUnk_33c.mUnk_10 = a;
     return func_0204c114((u8 *) b, 584, a * 5 + 2);
 }
 
@@ -155,7 +150,7 @@ u32 func_02012e08(u32 a, u32 b, Unk02088bdc *c) {
         }
         return 0;
     }
-    data_02088bdc.mUnk_34c = a;
+    data_02088bdc.mUnk_33c.mUnk_10 = a;
     if (b != 0) {
         data_02088bdc.mUnk_0c = b;
         data_02088bdc.mUnk_30 = 0;
@@ -248,11 +243,11 @@ s32 func_02012a20(void) {
 }
 
 void func_02012a98(u32 a, u32 b, u32 c) {
-    data_02088c4c.mUnk_00[a][b] |= c & 7;
+    data_02088bdc.mUnk_70.mUnk_00[a][b] |= c & 7;
 }
 
 u8 func_02012a78(u32 a, u8 b) {
-    return data_02088c4c.mUnk_00[a][b] & 7;
+    return data_02088bdc.mUnk_70.mUnk_00[a][b] & 7;
 }
 
 u8 func_02012a58(void) {
@@ -275,7 +270,7 @@ u32 func_020129b0(void) {
     } else if (data_02085a9c == 22) {
         m = 32;
     }
-    return (u16) (m & data_02088c3c.mUnk_00[data_02088bdc.mUnk_20]) != 0;
+    return (u16) (m & data_02088bdc.mUnk_60.mUnk_00[data_02088bdc.mUnk_20]) != 0;
 }
 
 void func_0201293c(u8 a) {
@@ -285,7 +280,7 @@ void func_0201293c(u8 a) {
 
     for (i = 0; i < 2; i++) {
         if (x == data_02088bdc.mUnk_228.mUnk_00[v1][i][0] && a == data_02088bdc.mUnk_228.mUnk_00[v1][i][1]) {
-            data_02088e04.mUnk_00[v1][i][0] = 0xff;
+            data_02088bdc.mUnk_228.mUnk_00[v1][i][0] = 0xff;
             return;
         }
     }
@@ -296,9 +291,9 @@ s32 func_02012934(s32 a) {
 }
 
 u32 func_020128fc(void) {
-    func_020128d8(&data_02088e24);
+    func_020128d8(&data_02088bdc.mUnk_248);
     data_02088bdc.mUnk_248.mUnk_04 |= 0x80000000;
-    return func_0201289c(&data_02088e24);
+    return func_0201289c(&data_02088bdc.mUnk_248);
 }
 
 void func_020128d8(Unk02088e24 *a) {
@@ -315,7 +310,7 @@ u32 func_0201289c(Unk02088e24 *a) {
 }
 
 u32 func_02012824(u32 a, s32 b) {
-    u8 *p = &data_02088e2c[a][b * 20 / 8];
+    u8 *p = &data_02088bdc.mUnk_248.mUnk_08[a][b * 20 / 8];
     u32 r = 0;
 
     if (b * 20 % 8) {
@@ -331,7 +326,7 @@ u32 func_02012824(u32 a, s32 b) {
 }
 
 void func_02012788(u32 a, s32 b, u32 c) {
-    u8 *p = &data_02088e2c[a][b * 20 / 8];
+    u8 *p = &data_02088bdc.mUnk_248.mUnk_08[a][b * 20 / 8];
 
     if (b * 20 % 8) {
         p[0] = (p[0] & ~0xf0) | ((c & 0xf) << 4);
@@ -382,3 +377,7 @@ void func_02012638(void) {
     data_02088b50 = 0;
     data_02088b78 = 1;
 }
+
+s32 data_02088bd4;
+s32 data_02088bd8;
+Unk02088bdcA data_02088bdc;

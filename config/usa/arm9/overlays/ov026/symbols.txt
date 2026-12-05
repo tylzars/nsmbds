@@ -56,4 +56,4 @@ data_ov026_0213d860 kind:data(any) addr:0x0213d860
 data_ov026_0213d868 kind:data(any) addr:0x0213d868
 data_ov026_0213d870 kind:data(any) addr:0x0213d870
 data_ov026_0213d878 kind:data(any) addr:0x0213d878
-data_ov026_0213d88c kind:data(word[67]) addr:0x0213d88c
+_ZTV18UnkStruct_0213d88c kind:data(word[69]) addr:0x0213d884

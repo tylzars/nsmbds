@@ -42,8 +42,6 @@ u16 func_0204a76c(void);
 u32 func_02046ba8(void);
 u16 func_02046c28(void);
 
-extern u32 data_0208b848[4];
-
 #ifdef __cplusplus
 }
 #endif

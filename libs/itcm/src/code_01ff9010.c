@@ -4,11 +4,6 @@
 #include "code_01ffa244.h"
 #include "code_0205803c.h"
 
-typedef struct Unk01ff9144 {
-    u32 mUnk_00;
-    u32 mUnk_04[1];
-} Unk01ff9144;
-
 typedef struct Unk027e00c8 {
     u8 mUnk_00[0x94];
     u32 mUnk_94;
@@ -17,11 +12,10 @@ typedef struct Unk027e00c8 {
 } Unk027e00c8;
 
 extern volatile u32 data_02092bb4;
-extern Unk01ff9144 *data_02092bb0;
-extern u32 data_02092bb8;
 extern u32 data_02085714;
 extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c, u32 d);
-extern Unk01ff91dc data_0208feb0[];
+#include "autoload_3/data_0208feac.h"
+#include "autoload_3/data_02092bb0.h"
 extern u32 data_0208029c[];
 extern u8 data_020802bc[][4];
 extern u8 data_020802bd[][4];
