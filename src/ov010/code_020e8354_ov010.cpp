@@ -27,9 +27,9 @@ UnkStruct_020e8aec::UnkStruct_020e8aec() {}
 UnkStruct_020e8aec::~UnkStruct_020e8aec() {}
 
 s32 UnkStruct_020e8aec::func_v2() {
-    void *v1 = func_02009cb4(0x54f);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x54f);
     if (v1 != 0) {
-        if (mUnk_04.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0) {
+        if (mUnk_04.func_02019948(v1, 0, 0) != 0) {
             return 1;
         }
         func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);

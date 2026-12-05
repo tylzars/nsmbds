@@ -87,9 +87,9 @@ BOOL UnkStruct_02170528::func_ov054_02166d14(s32 a) {
             break;
     }
     mUnk_e4 = mUnk_ac->mUnk_04;
-    void *v2 = func_02009cb4(mUnk_d0);
+    NNSG3dResFileHeader *v2 = func_02009cb4(mUnk_d0);
     void *v3 = func_02009cb4(mUnk_d4);
-    if (mUnk_04.func_02019530((NNSG3dResFileHeader *) v2, v3, 0, 0, 0) == 0) {
+    if (mUnk_04.func_02019530(v2, v3, 0, 0, 0) == 0) {
         return 0;
     }
     mUnk_04.func_02019440(mUnk_e4, 0x40000000, 0x1000, 0);

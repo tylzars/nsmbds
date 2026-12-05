@@ -42,9 +42,9 @@ s32 UnkStruct_02170098::func_v0() {
 }
 
 s32 UnkStruct_02170098::func_v15() {
-    void *v1 = func_02009cb4(0x4f8);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x4f8);
     void *v2 = func_02009cb4(0x4f6);
-    if (mUnk_120.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
+    if (mUnk_120.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return 0;
     }
     return ((UnkStruct_02018c3c *) &mUnk_1c8)->func_02018e74(&mUnk_120.mUnk_04, func_02009cb4(0x4f7), 0, 0) != 0;

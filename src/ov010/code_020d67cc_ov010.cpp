@@ -182,7 +182,7 @@ BOOL func_ov010_020d79a4(void) {
 UnkStruct_02124f7c::UnkStruct_02124f7c() {}
 
 s32 UnkStruct_02124f7c::func_v15() {
-    void *v1;
+    NNSG3dResFileHeader *v1;
     switch (mUnk_0c) {
         case 0x11f:
             v1 = func_02009cb4(0x6e8);
@@ -230,7 +230,7 @@ s32 UnkStruct_02124f7c::func_v15() {
     if (v1 == 0) {
         return 0;
     }
-    NNSG3dResTex *v2 = NNS_G3dGetTex((NNSG3dResFileHeader *) v1);
+    NNSG3dResTex *v2 = NNS_G3dGetTex(v1);
     if (v2 == 0) {
         return 0;
     }

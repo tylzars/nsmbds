@@ -490,7 +490,7 @@ s32 UnkStruct_021702c8::func_v0() {
 }
 
 s32 UnkStruct_021702c8::func_v15() {
-    void *v1;
+    NNSG3dResFileHeader *v1;
     switch (mUnk_0c) {
         case 0x116:
             v1 = func_02009cb4(0x706);
@@ -511,7 +511,7 @@ s32 UnkStruct_021702c8::func_v15() {
     if (v1 == 0) {
         return 0;
     }
-    NNSG3dResTex *v2 = NNS_G3dGetTex((NNSG3dResFileHeader *) v1);
+    NNSG3dResTex *v2 = NNS_G3dGetTex(v1);
     if (v2 == 0) {
         return 0;
     }
