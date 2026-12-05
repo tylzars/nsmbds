@@ -1,7 +1,12 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "main/code_02010094.h"
 
-
+s32 data_ov129_021219a8;
+UnkStruct_020bba38 *data_ov129_021219ac;
+s32 data_ov129_021219b4;
+s32 data_ov129_021219b0;
+s32 data_ov129_021219b8[4];
+UnkStruct_020bc97c *data_ov129_021219c8[4];
 
 void UnkStruct_020bba38::func_ov129_020bba38() {
     func_ov129_020bf920();

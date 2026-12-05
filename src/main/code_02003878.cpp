@@ -376,4 +376,4 @@ void UnkStruct_02003878::func_0200387c() {
     mUnk_10.func_0200b39c(mUnk_40, mUnk_42, 0, mUnk_7c, 0, &l, 0, 0, 0);
 }
 
-void func_02003878(void *a) {}
+void UnkStruct_02003878::func_02003878() {}

@@ -4,16 +4,7 @@
 #include "code_02066804.h"
 #include "code_02066e98.h"
 
-class UnkStruct_020171a0 {
-public:
-    void func_020171a0();
-    void func_020171c0();
-    BOOL func_020171c4();
-    void func_020171d8(u8 **a);
-    u8 **func_020171f4();
-    void func_02017204();
-    void func_02017224();
-
+struct Unk020171a0 {
     /* 00 */ u8 *mUnk_00[3];
     /* 0c */ u32 mUnk_0c;
 };
@@ -87,7 +78,7 @@ public:
     void func_02016a78();
 
     /* 04 */ u8 *mUnk_04;
-    /* 08 */ UnkStruct_020171a0 mUnk_08;
+    /* 08 */ Unk020171a0 mUnk_08;
 };
 
 class UnkStruct_02016614 : public UnkStruct_020167f4 {
@@ -153,6 +144,13 @@ extern const u16 data_02026670[10];
 extern "C" {
 }
 
+void func_020171a0(Unk020171a0 *a);
+void func_020171c0(Unk020171a0 *a);
+BOOL func_020171c4(Unk020171a0 *a);
+void func_020171d8(Unk020171a0 *a, u8 **b);
+u8 **func_020171f4(Unk020171a0 *a);
+void func_02017204(Unk020171a0 *a);
+void func_02017224(Unk020171a0 *a);
 u8 func_0201711c(void *a);
 u16 func_02017124(void *a);
 u32 func_0201712c(void *a);

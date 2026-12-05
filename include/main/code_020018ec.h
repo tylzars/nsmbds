@@ -271,6 +271,7 @@ public:
 
 class UnkStruct_02003878 {
 public:
+    void func_02003878();
     void func_0200387c();
     void func_02003904();
     void func_02003940();
@@ -364,7 +365,6 @@ void *operator new(unsigned long a);
 void operator delete(void *a);
 
 int main(void);
-void func_02003878(void *a);
 void func_0200379c(s32 a, UnkStruct_020031f0 *b);
 void func_020037b4(s32 p);
 void func_020037e4(s32 a);

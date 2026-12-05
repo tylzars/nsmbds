@@ -28,6 +28,7 @@ src/ov129/code_020bb380_ov129.cpp:
 src/ov129/code_020bba38_ov129.cpp:
     .text       start:0x020bba38 end:0x020bc63c
     .data       start:0x021186e8 end:0x02118700
+    .bss        start:0x021219a8 end:0x021219d8
 
 // provisional: file name and boundaries
 src/ov129/code_020bc63c_ov129.cpp:
@@ -150,6 +151,7 @@ src/ov129/code_020dbc74_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_020df994_ov129.cpp:
     .text       start:0x020df994 end:0x020e0a30
+    .data       start:0x02119c6c end:0x02119d38
 
 // provisional: file name and boundaries
 src/ov129/code_020e0a30_ov129.cpp:
@@ -163,7 +165,7 @@ src/ov129/code_020e0a30_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_020e41d4_ov129.cpp:
     .text       start:0x020e41d4 end:0x020e561c
-    .data       start:0x02119f20 end:0x02119fe4
+    .data       start:0x02119ee8 end:0x02119fe4
 
 // provisional: file name and boundaries
 src/ov129/code_020e561c_ov129.cpp:
@@ -189,13 +191,16 @@ src/ov129/code_020ead90_ov129.cpp:
 // provisional: file name and boundaries
 src/ov129/code_020ec240_ov129.cpp:
     .text       start:0x020ec240 end:0x020ee7e8
-    .data       start:0x0211a694 end:0x0211a73c
+    .data       start:0x0211a644 end:0x0211a73c
+    .bss        start:0x021220f8 end:0x021220fc
 
 // provisional: file name and boundaries
 src/ov129/code_020ee7e8_ov129.cpp:
     .text       start:0x020ee7e8 end:0x020f0ae8
     .init       start:0x02117414 end:0x02117564
     .ctor       start:0x02118368 end:0x0211836c
+    .bss        start:0x021220fc end:0x021221d4
+    .data       start:0x0211a76c end:0x0211a884
 
 // provisional: file name and boundaries
 src/ov129/code_020f0ae8_ov129.cpp:
@@ -329,7 +334,7 @@ src/ov129/code_021137ac_ov129.cpp:
     .text       start:0x021137ac end:0x02114f28
     .rodata     start:0x02116278 end:0x02116298
     .bss        start:0x021226d0 end:0x021226d4
-    .data       start:0x0211ba6c end:0x0211bb2c
+    .data       start:0x0211ba48 end:0x0211bb2c
 
 // provisional: file name and boundaries
 src/ov129/code_0211bb2c_ov129.cpp:

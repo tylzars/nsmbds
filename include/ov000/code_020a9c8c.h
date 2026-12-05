@@ -30,6 +30,7 @@ struct Unk020c2abc {
 
 u32 func_ov000_020a9cf4(u32 a, u16 b);
 s32 func_ov000_020aab74(void *a, s32 b);
+BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
 class UnkStruct_020b2408;
 u32 func_0202040c(s32 a);

@@ -4,8 +4,16 @@
 #include "main/code_02025a44.h"
 #include "main/code_0201b518.h"
 
+static inline Unk0201a544Fn func_0201a630_inline() {
+    return &UnkStruct_0201a544::func_0201a630;
+}
+
+s32 data_0208ae58;
+u8 data_0208ae54[2];
+UnkStruct_0201a524 *data_0208ae60;
+
 BOOL UnkStruct_0201a544::func_0201ae24(UnkStruct_02019c88 *a) {
-    static Unk0201a834Fn data_0208ae7c[2] = {data_0203c544, data_0203c54c};
+    static Unk0201a834Fn data_0208ae7c[2] = {&UnkStruct_0201a544::func_0201ab20, &UnkStruct_0201a544::func_0201a834};
 
     return (this->*data_0208ae7c[a->mUnk_20])(a);
 }
@@ -189,11 +197,13 @@ BOOL UnkStruct_0201a544::func_0201a834(UnkStruct_02019c88 *a) {
     return 0;
 }
 
+UnkStruct_0201a524 *data_0208ae64;
+
 u32 UnkStruct_0201a544::func_0201a784(s32 a) {
     if (mUnk_08 == NULL) {
         return 2;
     }
-    static Unk0201a544Fn v1[2] = {data_0203c53c, data_0203c534};
+    static Unk0201a544Fn v1[2] = {&UnkStruct_0201a544::func_0201a6f0, func_0201a630_inline()};
     mUnk_1b = 30;
     return (this->*v1[mUnk_08->mUnk_20])(a);
 }

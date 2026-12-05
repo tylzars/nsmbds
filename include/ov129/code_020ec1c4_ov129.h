@@ -108,16 +108,6 @@ public:
 
 class UnkStruct_020ec240;
 typedef void (UnkStruct_020ec240::*Unk020ec240Fn)();
-extern Unk020ec240Fn data_ov129_0211a644;
-extern Unk020ec240Fn data_ov129_0211a64c;
-extern Unk020ec240Fn data_ov129_0211a654;
-extern Unk020ec240Fn data_ov129_0211a65c;
-extern Unk020ec240Fn data_ov129_0211a664;
-extern Unk020ec240Fn data_ov129_0211a66c;
-extern Unk020ec240Fn data_ov129_0211a674;
-extern Unk020ec240Fn data_ov129_0211a67c;
-extern Unk020ec240Fn data_ov129_0211a684;
-extern Unk020ec240Fn data_ov129_0211a68c;
 
 class UnkStruct_020ec240 : public UnkStruct_020b9698 {
 public:

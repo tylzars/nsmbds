@@ -15,7 +15,6 @@
 #include "main/code_02025f50.h"
 #include "main/unk_types.h"
 #include "ov130/code_02124a70_ov130.h"
-#include "main/code_02018220.h"
 
 typedef struct Unk02139708 {
     void func_ov130_02122cc8();
@@ -1017,6 +1016,7 @@ extern u8 data_0208ae0c;
 
 extern u16 data_0208ae28;
 
+void func_020189a8(u16 *a, u32 b, u8 c, u8 d);
 
 extern const s32 data_ov130_02137bf0;
 

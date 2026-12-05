@@ -8,8 +8,6 @@
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020e41d4_ov129.h"
 
-extern Unk020bf710Fn data_ov129_02119ee8;
-extern Unk020bf710Fn data_ov129_02119ef8;
 extern Unk020b3870 *data_ov129_0211bcc0;
 
 class UnkStruct_020e5954 : public UnkStruct_02119958 {

@@ -8,6 +8,15 @@
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
 
+u16 data_ov128_02105d20;
+u16 data_ov128_02105d24;
+s16 data_ov128_02105d1c;
+s16 data_ov128_02105d28;
+u16 data_ov128_02105d2c[4];
+Unk02105d34 data_ov128_02105d34[1];
+u16 data_ov128_02105d48[16];
+Unk02105d94 data_ov128_02105d94[16];
+
 void *data_ov128_02105d68[11] = {data_ov127_020b3e0c,
                                  data_ov127_020b3e18,
                                  data_ov127_020b3e00,
@@ -298,9 +307,9 @@ void func_ov128_020d0fd4(s32 *a) {
                 data_ov128_02105d34[i].mUnk_04 += data_ov128_02105d34[i].mUnk_08;
                 data_ov128_02105d34[i].mUnk_08 -= 0x100;
                 if (data_ov128_02105d34[i].mUnk_0c != 0) {
-                    (*(u8 *) &data_ov128_02105d40[i].mUnk_00)--;
-                    if ((s32) (u8) data_ov128_02105d40[i].mUnk_00 < 0) {
-                        data_ov128_02105d40[i].mUnk_00 = 0;
+                    data_ov128_02105d34[i].mUnk_0c--;
+                    if ((s32) (u8) data_ov128_02105d34[i].mUnk_0c < 0) {
+                        data_ov128_02105d34[i].mUnk_0c = 0;
                     }
                     return;
                 }
@@ -308,9 +317,9 @@ void func_ov128_020d0fd4(s32 *a) {
                 data_ov128_02105d34[i].mUnk_0e++;
             } else if (data_ov128_02105d34[i].mUnk_0e == 1) {
                 if (data_ov128_02105d34[i].mUnk_0c != 0) {
-                    (*(u8 *) &data_ov128_02105d40[i].mUnk_00)--;
-                    if ((s32) (u8) data_ov128_02105d40[i].mUnk_00 < 0) {
-                        data_ov128_02105d40[i].mUnk_00 = 0;
+                    data_ov128_02105d34[i].mUnk_0c--;
+                    if ((s32) (u8) data_ov128_02105d34[i].mUnk_0c < 0) {
+                        data_ov128_02105d34[i].mUnk_0c = 0;
                     }
                     return;
                 }

@@ -6,6 +6,12 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
 
+s32 data_ov128_020fe70c = 280;
+s32 data_ov128_020fe6f0 = 280;
+s32 data_ov128_020fe6f4 = -310;
+s32 data_ov128_020fe6f8 = -310;
+s32 data_ov128_020fe6fc = 280;
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 static inline void func_ov128_020c39d8_inline(UnkStruct_02039208 *a, const Vec3 &b) {
@@ -283,7 +289,7 @@ BOOL UnkStruct_020c2740::func_ov128_020c3350() {
 }
 
 void UnkStruct_020c2740::func_ov128_020c3334() {
-    mUnk_00 = data_ov128_020fe710;
+    mUnk_00 = &UnkStruct_020c2740::func_ov128_020c3134;
 }
 
 void UnkStruct_020c2740::func_ov128_020c3134() {
@@ -317,7 +323,7 @@ void UnkStruct_020c2740::func_ov128_020c3134() {
 }
 
 void UnkStruct_020c2740::func_ov128_020c3118() {
-    mUnk_00 = data_ov128_020fe718;
+    mUnk_00 = &UnkStruct_020c2740::func_ov128_020c2f1c;
 }
 
 void UnkStruct_020c2740::func_ov128_020c2f1c() {
@@ -347,8 +353,12 @@ void UnkStruct_020c2740::func_ov128_020c2f1c() {
     func_ov128_020c2840();
 }
 
+s32 data_ov128_020fe708 = -310;
+s32 data_ov128_020fe704 = -310;
+s32 data_ov128_020fe700 = 280;
+
 void UnkStruct_020c2740::func_ov128_020c2f00() {
-    mUnk_00 = data_ov128_020fe720;
+    mUnk_00 = &UnkStruct_020c2740::func_ov128_020c2ea0;
 }
 
 void UnkStruct_020c2740::func_ov128_020c2ea0() {

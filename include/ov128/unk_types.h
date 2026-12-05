@@ -393,57 +393,6 @@ public:
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 
-extern Unk020be0d4Fn data_ov128_020fe424;
-extern Unk020be0d4Fn data_ov128_020fe42c;
-extern Unk020be0d4Fn data_ov128_020fe434;
-extern Unk020be0d4Fn data_ov128_020fe43c;
-extern Unk020be0d4Fn data_ov128_020fe444;
-extern Unk020be0d4Fn data_ov128_020fe44c;
-extern Unk020be0d4Fn data_ov128_020fe454;
-extern Unk020be0d4Fn data_ov128_020fe45c;
-extern Unk020be0d4Fn data_ov128_020fe464;
-extern Unk020be0d4Fn data_ov128_020fe46c;
-extern Unk020be0d4Fn data_ov128_020fe474;
-extern Unk020be0d4Fn data_ov128_020fe47c;
-extern Unk020be0d4Fn data_ov128_020fe484;
-extern Unk020be0d4Fn data_ov128_020fe48c;
-extern Unk020be0d4Fn data_ov128_020fe494;
-extern Unk020be0d4Fn data_ov128_020fe49c;
-extern Unk020be0d4Fn data_ov128_020fe4a4;
-extern Unk020be0d4Fn data_ov128_020fe4ac;
-extern Unk020be0d4Fn data_ov128_020fe4b4;
-extern Unk020be0d4Fn data_ov128_020fe4bc;
-extern Unk020be0d4Fn data_ov128_020fe4c4;
-extern Unk020be0d4Fn data_ov128_020fe4cc;
-extern Unk020be0d4Fn data_ov128_020fe4d4;
-extern Unk020be0d4Fn data_ov128_020fe4dc;
-extern Unk020be0d4Fn data_ov128_020fe4e4;
-extern Unk020be0d4Fn data_ov128_020fe4ec;
-extern Unk020be0d4Fn data_ov128_020fe4f4;
-extern Unk020be0d4Fn data_ov128_020fe4fc;
-extern Unk020be0d4Fn data_ov128_020fe504;
-extern Unk020be0d4Fn data_ov128_020fe50c;
-extern Unk020be0d4Fn data_ov128_020fe514;
-extern Unk020be0d4Fn data_ov128_020fe51c;
-extern Unk020be0d4Fn data_ov128_020fe524;
-extern Unk020be0d4Fn data_ov128_020fe52c;
-extern Unk020be0d4Fn data_ov128_020fe534;
-extern Unk020be0d4Fn data_ov128_020fe53c;
-extern Unk020be0d4Fn data_ov128_020fe544;
-extern Unk020be0d4Fn data_ov128_020fe54c;
-extern Unk020be0d4Fn data_ov128_020fe554;
-extern Unk020be0d4Fn data_ov128_020fe55c;
-extern Unk020be0d4Fn data_ov128_020fe564;
-extern Unk020be0d4Fn data_ov128_020fe56c;
-extern Unk020be0d4Fn data_ov128_020fe574;
-extern Unk020be0d4Fn data_ov128_020fe57c;
-extern Unk020be0d4Fn data_ov128_020fe584;
-extern Unk020be0d4Fn data_ov128_020fe58c;
-extern Unk020be0d4Fn data_ov128_020fe594;
-extern Unk020be0d4Fn data_ov128_020fe59c;
-extern Unk020be0d4Fn data_ov128_020fe5a4;
-extern Unk020be0d4Fn data_ov128_020fe5ac;
-extern Unk020be0d4Fn data_ov128_020fe5b4;
 
 typedef struct Unk021043a0 {
     /* 00 */ u32 mUnk_00;
@@ -541,11 +490,6 @@ typedef struct Unk02105d34 {
 } Unk02105d34;
 extern Unk02105d34 data_ov128_02105d34[];
 
-typedef struct Unk02105d40 {
-    /* 00 */ s8 mUnk_00;
-    /* 01 */ u8 pad_01[0x13];
-} Unk02105d40;
-extern Unk02105d40 data_ov128_02105d40[];
 
 class UnkStruct_020db4a4;
 extern UnkStruct_020db4a4 *data_ov128_021060f0;
@@ -916,16 +860,6 @@ extern s16 data_ov128_02104844;
 
 extern UnkStruct_020bfee8 data_ov128_02104894[20];
 
-extern Unk020bfee8Fn data_ov128_020fe5d4;
-extern Unk020bfee8Fn data_ov128_020fe60c;
-extern Unk020bfee8Fn data_ov128_020fe5c4;
-extern Unk020bfee8Fn data_ov128_020fe604;
-extern Unk020bfee8Fn data_ov128_020fe5ec;
-extern Unk020bfee8Fn data_ov128_020fe5cc;
-extern Unk020bfee8Fn data_ov128_020fe5f4;
-extern Unk020bfee8Fn data_ov128_020fe5fc;
-extern Unk020bfee8Fn data_ov128_020fe5e4;
-extern Unk020bfee8Fn data_ov128_020fe5dc;
 
 extern s32 data_ov128_02104c5c;
 

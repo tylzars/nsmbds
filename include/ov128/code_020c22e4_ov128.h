@@ -74,9 +74,6 @@ public:
 
 extern UnkStruct_020c2740 data_ov128_02104dfc[4];
 extern UnkStruct_020c2008 *data_ov128_02104de8[5];
-extern Unk020c2740Fn data_ov128_020fe720;
-extern Unk020c2740Fn data_ov128_020fe718;
-extern Unk020c2740Fn data_ov128_020fe710;
 extern const s32 data_ov128_020fb39c[16];
 extern const u16 data_ov128_020fb34c[4];
 extern const u16 data_ov128_020fb354[4];

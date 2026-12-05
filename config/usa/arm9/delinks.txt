@@ -261,8 +261,9 @@ src/main/code_02018b1c.cpp:
 
 // provisional: file name and boundaries
 src/main/code_02019c88.cpp:
-    .data       start:0x0203c554 end:0x0203c590
     .text       start:0x02019c88 end:0x0201aeb4
+    .data       start:0x0203c534 end:0x0203c590
+    .autobss_3  start:0x0208ae54 end:0x0208ae8c
 
 // provisional: file name and boundaries
 src/main/code_0201aeb4.cpp:

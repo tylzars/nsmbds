@@ -212,7 +212,7 @@ data_02088898 kind:bss(size=0x18) addr:0x02088898
 data_020888b0 kind:bss(size=0x20) addr:0x020888b0
 data_020888e0 kind:bss(size=0x3e) addr:0x020888e0
 data_02088920 kind:bss(size=0x68) addr:0x02088920
-data_02088988 kind:bss(size=0xbc) addr:0x02088988
+data_02088988 kind:bss(size=0xc0) addr:0x02088988
 data_02088a48 kind:bss(size=0x1) addr:0x02088a48
 data_02088a4c kind:bss(size=0x1) addr:0x02088a4c
 data_02088a50 kind:bss(size=0x1) addr:0x02088a50
@@ -293,14 +293,14 @@ data_0208ae44 kind:bss addr:0x0208ae44
 data_0208ae48 kind:bss addr:0x0208ae48
 data_0208ae4c kind:bss addr:0x0208ae4c
 data_0208ae50 kind:bss addr:0x0208ae50
-data_0208ae54 kind:bss addr:0x0208ae54
+data_0208ae54 kind:bss(size=0x2) addr:0x0208ae54
 data_0208ae58 kind:bss addr:0x0208ae58
-data_0208ae5c kind:bss addr:0x0208ae5c
+_ZGVdata_0208ae7c$2667 kind:bss addr:0x0208ae5c local
 data_0208ae60 kind:bss addr:0x0208ae60
 data_0208ae64 kind:bss addr:0x0208ae64
-data_0208ae68 kind:bss addr:0x0208ae68
-data_0208ae6c kind:bss addr:0x0208ae6c
-data_0208ae7c kind:bss addr:0x0208ae7c
+_ZGVv1$2818 kind:bss addr:0x0208ae68 local
+v1$2818 kind:bss(size=0x10) addr:0x0208ae6c local
+data_0208ae7c$2667 kind:bss(size=0x10) addr:0x0208ae7c local
 data_0208ae8c kind:bss addr:0x0208ae8c
 data_0208ae90 kind:bss addr:0x0208ae90
 data_0208ae94 kind:bss addr:0x0208ae94

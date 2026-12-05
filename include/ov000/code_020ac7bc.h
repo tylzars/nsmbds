@@ -10,7 +10,6 @@ class UnkStruct_020b2408;
 #include "ov000/unk_types.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a94c8.h"
-#include "main/code_0201cd7c.h"
 #include "ov000/code_020b063c.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020b2408.h"
@@ -22,6 +21,7 @@ void func_ov010_020f4714(void *a);
 class UnkStruct_020b2408;
 s32 func_ov000_020ad01c(UnkStruct_020b2408 *a, s32 b);
 void func_ov000_020acce4(s32 a);
+BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 
 extern u16 data_ov000_020c779c[];
 extern Unk020a94c8Fn data_ov000_020cac0c[];
