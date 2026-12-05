@@ -2,6 +2,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_0208b4f8.h"
 #include "main/code_02025a44.h"
+#include "ov000/code_020986e0.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
@@ -50,8 +51,8 @@ s32 func_020232c8(s32 a) {
     return v;
 }
 
-void func_020232bc(void) {
-    func_ov000_020988f0();
+void func_020232bc(UnkStruct_020986e0 *a, UnkStruct_02039208 *b) {
+    a->func_ov000_020988f0(b);
 }
 
 UnkStruct_02023180::UnkStruct_02023180() {

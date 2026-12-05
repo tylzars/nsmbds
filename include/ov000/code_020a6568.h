@@ -19,7 +19,6 @@ public:
 };
 
 class UnkStruct_020b2408;
-BOOL func_ov000_0209a070(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
 s32 func_020200d4(s8 a, s32 b);
 
 extern UnkStruct_020b2408 *data_ov000_020cad40;

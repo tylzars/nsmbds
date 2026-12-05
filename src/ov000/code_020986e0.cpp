@@ -169,7 +169,7 @@ void UnkStruct_020986e0::func_v35() {
     mUnk_1d0.mUnk_b7 = data_ov000_020c4ec0[mUnk_3f0];
     mUnk_120.mUnk_14.mUnk_12 |= 0x100;
     mUnk_120.mUnk_14.mUnk_11 = 10;
-    mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_0209997c;
+    mUnk_120.mUnk_14.mUnk_18 = func_ov000_0209997c;
 }
 
 void UnkStruct_020986e0::func_v36() {
@@ -3046,19 +3046,19 @@ void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     s->func_v25((UnkStruct_021284e8 *) r, 0, 0x4000, 0);
 }
 
-void UnkStruct_020a4820::func_ov000_0209997c(UnkStruct_020a4820 *a) {
-    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) mUnk_04;
+void func_ov000_0209997c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+    UnkStruct_020986e0 *p = (UnkStruct_020986e0 *) a->mUnk_04;
     u8 r;
-    UnkStruct_020986e0 *q = (UnkStruct_020986e0 *) a->mUnk_04;
+    UnkStruct_020986e0 *q = (UnkStruct_020986e0 *) b->mUnk_04;
     u32 c;
     r = p->func_ov000_020a047c(q);
     r = r;
     r = r;
-    if (!(a->mUnk_14.mUnk_14 & 0x400)) {
+    if (!(b->mUnk_14.mUnk_14 & 0x400)) {
         return;
     }
-    UnkStruct_020391e8 *v = &mUnk_30;
-    UnkStruct_020391e8 *w = &a->mUnk_30;
+    UnkStruct_020391e8 *v = &a->mUnk_30;
+    UnkStruct_020391e8 *w = &b->mUnk_30;
     p->mUnk_390.mUnk_04 = v->mUnk_04;
     p->mUnk_390.mUnk_08 = v->mUnk_08;
     p->mUnk_39c.mUnk_04 = w->mUnk_04;
@@ -3085,26 +3085,26 @@ void UnkStruct_020a4820::func_ov000_0209997c(UnkStruct_020a4820 *a) {
         q->mUnk_3ee = r ^ 1;
         q->func_ov000_020a0b5c(p->mUnk_11e);
         q->mUnk_3b4 |= 0x40;
-        mUnk_a6 |= 2;
+        a->mUnk_a6 |= 2;
         return;
     }
     if (q->mUnk_11c != 1) {
         return;
     }
     c = q->mUnk_11e;
-    if (func_ov000_02098dd8(p->mUnk_5c.y, this, c)) {
+    if (func_ov000_02098dd8(p->mUnk_5c.y, a, c)) {
         return;
     }
     if (p->mUnk_3c6[q->mUnk_11e] != 0) {
         return;
     }
     p->mUnk_3c6[q->mUnk_11e] = 5;
-    if (p->func_v59(this, a)) {
-        p->mUnk_358 = mUnk_9c;
-        mUnk_a6 |= 2;
+    if (p->func_v59(a, b)) {
+        p->mUnk_358 = a->mUnk_9c;
+        a->mUnk_a6 |= 2;
         return;
     }
-    if ((u16) (a->mUnk_a0 & 2)) {
+    if ((u16) (b->mUnk_a0 & 2)) {
         return;
     }
 }

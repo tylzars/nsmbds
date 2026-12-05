@@ -220,7 +220,7 @@ void UnkStruct_0214bcec::func_v35() {
     mUnk_3f4.func_02019440(0, 0, 0x800, 0);
     mUnk_120.mUnk_14.mUnk_12 = mUnk_120.mUnk_14.mUnk_12 | 0x100;
     mUnk_120.mUnk_14.mUnk_11 = 10;
-    mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov000_0209997c;
+    mUnk_120.mUnk_14.mUnk_18 = func_ov000_0209997c;
 }
 
 void UnkStruct_0214bcec::func_v36() {

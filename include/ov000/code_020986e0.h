@@ -78,7 +78,6 @@ void func_02020544(u32 a);
 
 extern "C" {}
 struct Unk02021bf0;
-Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 BOOL func_ov011_0212bd68(UnkStruct_021284e8 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_021284e8 *a, s32 b);
@@ -222,7 +221,6 @@ public:
     void func_ov000_0209ab90(s32 a, s32 b, s32 c, s32 d);
     void func_ov000_0209aa04(s32 a, s32 b, s32 c, s32 d);
     u8 func_ov000_020a047c(UnkStruct_020986e0 *a);
-    void func_ov000_020a0b5c(s32 a);
     BOOL func_ov000_0209d3d0(UnkStruct_020986e0 *a);
     BOOL func_ov000_0209d7e0(UnkStruct_020986e0 *a);
     BOOL func_ov000_0209ccd0(UnkStruct_020986e0 *a);
@@ -353,7 +351,6 @@ UnkStruct_021284e8 *func_02020608(u32 a);
 s32 func_020202a0(void);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);
-u8 func_0201f000(UnkStruct_02039208 *a);
 Unk0201eef8A *func_0201eef8(u32 a, s32 *b);
 
 extern u8 data_ov000_020cace0[];
@@ -372,9 +369,6 @@ extern u8 data_ov000_020ca850;
 
 void func_ov054_021646e0(s32 a, s32 b);
 s32 func_020200d4(s8 a, s32 b);
-class UnkStruct_020391f8;
-class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 
 void func_ov000_0209da0c(void);
 void func_ov000_0209da00(void);
@@ -401,9 +395,6 @@ struct Unk0209dab8C {
     /* 128 */ u16 mUnk_128;
 };
 
-class UnkStruct_020391f8;
-class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 class UnkStruct_020b2408;
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 u32 func_0202046c(s32 a);
@@ -494,9 +485,6 @@ void func_ov000_0209b688(s32 a);
 void func_ov000_0209b320(s32 a);
 void func_ov000_0209b040(s32 a);
 void func_ov000_0209aff8(s32 a, BOOL b);
-class UnkStruct_020391f8;
-class UnkStruct_0201325c;
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 s32 func_020202a0(void);
 
 extern s32 data_ov010_0212ae6c[2];

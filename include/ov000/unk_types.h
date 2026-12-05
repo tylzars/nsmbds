@@ -59,7 +59,6 @@ public:
     void func_ov000_020a47a0(UnkStruct_020a0edc *b, const Unk020a47a0 *c, u8 d);
     void func_ov000_020a4808();
     void func_ov010_02109614(UnkStruct_020a4820 *b);
-    void func_ov000_0209997c(UnkStruct_020a4820 *a);
     BOOL func_ov000_020a3cc0(UnkStruct_020a4820 *a);
     void func_ov010_020d4f50(UnkStruct_020a4820 *b);
     void func_ov010_020e3198(UnkStruct_020a4820 *b);

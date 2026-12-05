@@ -2,6 +2,10 @@
 
 #include "types.h"
 #include "main/code_020030d8.h"
+#include "main/code_0200a234.h"
+#include "main/code_0200aed8.h"
+#include "autoload_2/code_02045760.h"
+#include "autoload_2/code_02043380.h"
 
 class UnkStruct_02039208;
 
@@ -38,6 +42,22 @@ struct Unk0201cd7c {
     /* 55 */ u8 mUnk_55;
 };
 
+struct Unk0201c1e4A {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+};
+
+struct Unk0201c1e4B : Unk0201cd7c {
+    /* 58 */ u8 pad_58[0x10];
+    /* 68 */ Unk0201c1e4A mUnk_68;
+    /* 70 */ u8 pad_70[4];
+    /* 74 */ s32 mUnk_74;
+    /* 78 */ s32 mUnk_78;
+    /* 7c */ s32 mUnk_7c;
+    /* 80 */ s32 mUnk_80;
+    /* 84 */ s32 mUnk_84;
+};
+
 typedef s32 (UnkStruct_0201d9b8::*Unk0201d174Fn)(Unk0201cd7c *, s32, s32, s32);
 typedef s32 (UnkStruct_0201d9b8::*Unk0201d49cFn)(Unk0201cd7c *, s32, u32, s32, s32);
 
@@ -58,6 +78,12 @@ public:
     s32 func_0201d49c(Unk0201cd7c *a, s32 b, s32 c, s32 d);
     s32 func_0201d174(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
     s32 func_0201cd7c(Unk0201cd7c *a, s32 b, u32 c, s32 d, s32 e);
+    u16 func_0201c1e4(u16 a);
+    BOOL func_0201c204(s32 a, s32 b);
+    BOOL func_0201c254(Unk0201c1e4B *a, s32 b, s32 c, s32 d);
+    BOOL func_0201c39c(Unk0201c1e4B *a);
+    BOOL func_0201c73c(Unk0201c1e4B *a);
+    BOOL func_0201cad8(Unk0201c1e4B *a, s32 b, u32 c);
 
     /* 04 */ UnkStruct_020a0edc *mUnk_04;
     /* 08 */ UnkStruct_02039208 *mUnk_08;
@@ -90,6 +116,8 @@ extern u32 data_02085aa4;
 extern const s16 data_02080304[];
 extern Unk0201cd7c *data_0208ae8c;
 extern s32 data_0208ae98;
+
+BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
 extern Unk0201d174Fn data_0208ae9c;
 extern Unk0201d174Fn data_0208aea4[];
 

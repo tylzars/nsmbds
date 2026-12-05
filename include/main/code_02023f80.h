@@ -20,12 +20,10 @@
 
 struct Unk02010aa8;
 
-struct Unk02087652 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[2];
-};
-
-extern Unk02087652 data_02087652[];
+#include "autoload_3/data_02087650.h"
+#include "main/code_02018220.h"
+#include "main/code_020247a8.h"
+#include "main/code_02024a3c.h"
 
 extern Unk02010aa8 data_0203d0f4;
 extern Unk02010aa8 data_0203d130;
@@ -37,9 +35,6 @@ void func_ov130_021232bc(s32 a);
 void func_ov130_02123688(s32 a);
 void func_ov130_02123768(void);
 
-void func_02018a14(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
-void func_02018a3c(u8 *a, u16 b, u32 c, u16 *d, u16 e, u8 f, u8 g);
-void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e);
 void func_0201846c(u32 a, u16 b, u16 c, u32 d, u8 e);
 void func_02023b30(u32 a, u32 b);
 void func_02023b44(u32 a, u32 b);
@@ -48,8 +43,6 @@ void func_02023b58(u32 a, u32 b);
 void func_02023b6c(u32 a, u32 b);
 void func_02023b80(u32 a, u32 b);
 void func_02023bd0(void);
-void func_02024ee0(void);
-void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g);
 
 void func_02023f80(u32 a, u32 b, BOOL c);
 void func_0202411c(void);

@@ -8,7 +8,6 @@
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020a6d3c.h"
 
-void func_ov000_020a489c(void);
 
 extern u32 data_ov000_020c6f68[];
 extern u32 data_ov000_020c6f78[];

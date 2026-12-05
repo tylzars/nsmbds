@@ -301,7 +301,7 @@ BOOL UnkStruct_020e3c0c::func_ov010_020e3568() {
             }
             if ((v3 & 0x1f40) != 0 &&
                 ((v3 & 0x400) == 0 ||
-                 ((UnkStruct_0201c1e4 *) &data_ov010_0212955c[mUnk_86])->func_0201c1e4(0x200) == 0)) {
+                 ((UnkStruct_0201d9b8 *) &data_ov010_0212955c[mUnk_86])->func_0201c1e4(0x200) == 0)) {
                 if (((UnkStruct_020a6c28 *) v1)->func_ov000_020a8140() != 0x3000) {
                     BOOL v4 = ((UnkStruct_020a6c28 *) v1)->func_ov000_020a805c();
                     u8 v5 = ((UnkStruct_020a6c28 *) v1)->func_ov000_020a7fd4();

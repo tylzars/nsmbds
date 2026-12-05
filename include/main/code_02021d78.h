@@ -27,7 +27,6 @@ public:
 extern u8 data_0203cfbc[];
 
 
-BOOL func_ov000_020a6e70(s32 a, s32 b, s32 *c, s32 d);
 
 
 BOOL func_02021f00(void);

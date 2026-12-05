@@ -43,6 +43,5 @@ extern u16 data_ov000_020caa40[];
 
 void func_ov000_020a3c40(s32 a, UnkStruct_02039208 *b);
 extern s32 data_02085ac4;
-UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 extern u32 data_02085abc;
 extern void (*data_02085b18)(void);

@@ -68,8 +68,6 @@ public:
     u32 func_ov000_020a92c0(Unk020a94c8D *a);
     u32 func_ov000_020a9a58(Unk020a94c8D *a);
     u32 func_ov000_020a94c8(Unk020a94c8D *a);
-    void func_ov000_020a8154(u16 a, u16 b);
-    void func_ov000_020a8170(s32 a, s32 b);
     u32 func_ov000_020a9dd0(u32 a);
     u32 func_ov000_020aa3c4(s32 a, s32 b, u32 c);
     void func_ov000_020aa09c(u32 a, s32 b, u32 c);

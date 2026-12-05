@@ -1,4 +1,6 @@
 #include "main/code_02021d78.h"
+#include "ov000/code_020a6d3c.h"
+#include "autoload_3/data_0208b4f8.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {
 }
