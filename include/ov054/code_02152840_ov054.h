@@ -125,11 +125,6 @@ public:
     /* 535 */ u8 pad_535[3];
 };
 
-struct Unk0216ee9c {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ u32 mUnk_04 : 10;
-};
-
 struct Unk0216efe4 {
     /* 00 */ u8 pad_00[4];
     /* 04 */ u16 mUnk_04 : 10;
@@ -139,7 +134,7 @@ struct Unk0216efe4 {
     /* 0e */ u8 pad_0e[0x2a];
 };
 
-extern Unk0216ee9c *data_ov054_0216cca8[];
+extern Unk0200bed4A *data_ov054_0216cca8[];
 extern void *data_ov054_0216cd20[];
 extern void *data_ov054_0216cd24[];
 extern Unk020ab18cA data_ov054_0216ced4;

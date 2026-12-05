@@ -12,11 +12,9 @@
 #include "main/code_02025a44.h"
 
 Unk0204c9a4V data_ov054_0216cca0 = {(UnkStruct_0201325c * (*) (void) ) func_ov054_02152e9c, 0xd, 0x14};
-Unk0216ee9c *data_ov054_0216cca8[10] = {(Unk0216ee9c *) &data_ov054_0216ee9c, (Unk0216ee9c *) &data_ov054_0216ee5c,
-                                        (Unk0216ee9c *) &data_ov054_0216ee7c, (Unk0216ee9c *) &data_ov054_0216ee6c,
-                                        (Unk0216ee9c *) &data_ov054_0216ee74, (Unk0216ee9c *) &data_ov054_0216ee84,
-                                        (Unk0216ee9c *) &data_ov054_0216ee64, (Unk0216ee9c *) &data_ov054_0216ee94,
-                                        (Unk0216ee9c *) &data_ov054_0216ee8c, (Unk0216ee9c *) &data_ov054_0216ee54};
+Unk0200bed4A *data_ov054_0216cca8[10] = {
+    &data_ov054_0216ee9c, &data_ov054_0216ee5c, &data_ov054_0216ee7c, &data_ov054_0216ee6c, &data_ov054_0216ee74,
+    &data_ov054_0216ee84, &data_ov054_0216ee64, &data_ov054_0216ee94, &data_ov054_0216ee8c, &data_ov054_0216ee54};
 
 void *data_ov054_0216cd20[24] = {data_ov054_0216eea4, data_ov054_0216eee4, data_ov054_0216eef4, data_ov054_0216ef14,
                                  data_ov054_0216ef24, data_ov054_0216ef44, data_ov054_0216ef64, data_ov054_0216ef84,
@@ -46,9 +44,9 @@ s32 UnkStruct_0216ccd8::func_v9() {
     s32 v2 = func_02020570(0);
     s32 v3 = v2 / 10;
     MI_CpuCopy8(v1, &a, 0x38);
-    a.mUnk_04 = data_ov054_0216cca8[v2 % 10]->mUnk_04;
+    a.mUnk_04 = data_ov054_0216cca8[v2 % 10]->t;
     if (v3 > 0) {
-        a.mUnk_0c = data_ov054_0216cca8[v3]->mUnk_04;
+        a.mUnk_0c = data_ov054_0216cca8[v3]->t;
     } else {
         a.mUnk_0a = 0x100;
     }

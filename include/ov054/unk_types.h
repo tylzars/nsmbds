@@ -84,7 +84,7 @@ typedef struct Unk0217199c {
     void func_ov054_021665f0(s32 b);
     /* 000 */ Unk0217199cA mUnk_000[8];
     /* 8c0 */ Unk0217199cB mUnk_8c0;
-    /* c70 */ Unk0217199cC *mUnk_c70;
+    /* c70 */ const Unk0217199cC *mUnk_c70;
     /* c74 */ s32 mUnk_c74;
     /* c78 */ u16 mUnk_c78;
     /* c7a */ u16 mUnk_c7a;

@@ -188,7 +188,7 @@ extern void *data_ov127_020b6ef0[];
 void func_ov128_020b8ecc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_ov130_02137508(void);
 extern Unk020b7260Fn data_ov127_020b1900;
-extern void *data_ov127_020b1d10[];
+extern Unk0200bed4A *data_ov127_020b1d10[];
 extern Unk020b7260Fn data_ov127_020b1808;
 extern Unk020b7260Fn data_ov127_020b1888;
 

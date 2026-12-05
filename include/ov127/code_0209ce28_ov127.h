@@ -46,15 +46,9 @@ public:
     virtual ~UnkStruct_0209dc3c() {}
 };
 
-typedef struct Unk020b1a3cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-} Unk020b1a3cB;
-
 typedef struct Unk020b1a3cA {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk020b1a3cB *mUnk_04;
+    /* 04 */ Vec3 *mUnk_04;
 } Unk020b1a3cA;
 
 class UnkStruct_0209dba8;
@@ -101,10 +95,10 @@ extern Unk0209dba8Fn data_ov127_020b19fc;
 extern Unk0209dba8Fn data_ov127_020b1a0c;
 extern Unk0209dba8Fn data_ov127_020b1a1c;
 extern Unk020b1a3cA data_ov127_020b1a3c[4];
-extern Unk020b1a3cB data_ov127_020b1a5c[];
-extern Unk020b1a3cB data_ov127_020b1a80[];
-extern Unk020b1a3cB data_ov127_020b1aa4[];
-extern Unk020b1a3cB data_ov127_020b1ad4[];
-extern const Unk020b1a3cB data_ov127_020a6d0c;
+extern Vec3 data_ov127_020b1a5c[];
+extern Vec3 data_ov127_020b1a80[];
+extern Vec3 data_ov127_020b1aa4[];
+extern Vec3 data_ov127_020b1ad4[];
+extern const Vec3 data_ov127_020a6d0c;
 
 void func_ov127_0209db08(NNSG3dRS *a);
