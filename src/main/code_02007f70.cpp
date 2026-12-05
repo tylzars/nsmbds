@@ -28,7 +28,7 @@ void *func_020089a0(FSFile *a, s32 b) {
         return 0;
     }
     if (func_02008e00(d) != 0) {
-        c = func_02009478((u32 *) ((u8 *) d + 4));
+        c = func_02009478(OFFSET_PTR(u32, d, 4));
         e = func_02044a6c(c);
         func_02067258((u8 *) d + 4, (u16 *) (u32) e);
     } else {

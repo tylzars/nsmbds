@@ -71,7 +71,7 @@ void func_02018ac0(void) {
     }
     b = func_02044a6c(a << 6);
     data_0208ae50 = (u32 *) b;
-    data_0208ae34 = (u32 *) ((u8 *) b + a * 32);
+    data_0208ae34 = OFFSET_PTR(u32, b, a * 32);
     data_0208ae30 = data_0203c310;
     func_02018a88(func_020087f0(0xca01));
     func_02018aa4(func_020087f0(0xca05));
@@ -208,7 +208,7 @@ u32 func_020187d0(u16 *a) {
             if (c == 1) {
                 Unk020188d0 d;
                 s32 k = data_0208ae0c * 30;
-                Unk02088850 *e = (Unk02088850 *) ((u8 *) data_02088850 + k);
+                Unk02088850 *e = OFFSET_PTR(Unk02088850, data_02088850, k);
                 k = *((volatile u8 *) (&e->mUnk_1d));
                 if (k == 0) {
                     e = 0;
@@ -259,7 +259,7 @@ void func_020186f0(u16 *a) {
                 Unk020188d0 d;
                 s32 i;
                 s32 k = data_0208ae0c * 30;
-                Unk02088850 *e = (Unk02088850 *) ((u8 *) data_02088850 + k);
+                Unk02088850 *e = OFFSET_PTR(Unk02088850, data_02088850, k);
                 if ((k = *((volatile u8 *) (&e->mUnk_1d))) == 0) {
                     e = 0;
                 }
@@ -282,7 +282,7 @@ void func_020186f0(u16 *a) {
 void func_020185c0(u32 a, u32 b) {
     u32 c = data_020267cc[b & 1];
     u32 *d = (u32 *) ((u8 *) data_0208ae4c + (((a & 0x1f) + (a & 0x1e0) * 2) << 5));
-    u32 *e = (u32 *) ((u8 *) d + 0x400);
+    u32 *e = OFFSET_PTR(u32, d, 0x400);
     s32 i = 0;
     u32 g;
     u32 h;
@@ -393,7 +393,7 @@ void func_0201832c(u32 a, u16 b, s32 c, u32 d, u8 e) {
     u16 *f;
     u32 g;
     s32 i;
-    Unk02088850 *j = (Unk02088850 *) ((u8 *) data_02088850 + a * 30);
+    Unk02088850 *j = OFFSET_PTR(Unk02088850, data_02088850, a * 30);
     if (j->mUnk_1d == 0) {
         j = (Unk02088850 *) ((vu32) (a * 30 + data_02088850));
         j = 0;
