@@ -5513,7 +5513,7 @@ from:0x0207ccc4 kind:arm_call to:0x01ff8228 module:itcm
 from:0x0207ccd4 kind:load to:0x020980a8 module:autoload(3)
 from:0x0207cce0 kind:load to:0x020980a4 module:autoload(3)
 from:0x0207cce8 kind:load to:0x020980c0 module:autoload(3)
-from:0x0207ccf8 kind:load to:0x020980c4 module:autoload(3)
+from:0x0207ccf8 kind:load to:0x020980c0 add:0x4 module:autoload(3)
 from:0x0207cd24 kind:arm_call to:0x0207ca34 module:autoload(2)
 from:0x0207cd28 kind:arm_call to:0x020689f0 module:autoload(2)
 from:0x0207cd3c kind:arm_call to:0x02068ab0 module:autoload(2)

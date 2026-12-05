@@ -22,7 +22,5 @@ extern s32 data_02096b44;
 
 extern s32 data_02097ee4;
 
-extern s32 data_020980b0;
-
 typedef struct Unk0208b804 Unk0208b804;
 extern Unk0208b804 *data_0208b804;

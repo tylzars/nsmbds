@@ -1091,6 +1091,7 @@ libs/autoload_2/src/code_0206f558.c:
 libs/autoload_2/src/code_0206f9e4.c:
     .text       start:0x0206f9e4 end:0x0206ff3c
     .data       start:0x02085730 end:0x02085734
+    .autobss_3  start:0x02096b48 end:0x02096b98
 
 // provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_0206ff3c.c:
@@ -1229,6 +1230,7 @@ libs/autoload_2/src/code_0207a674.c:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207c918.c:
     .text       start:0x0207c918 end:0x0207cd98
+    .autobss_3  start:0x020980a4 end:0x02098180
 
 // provisional: file name and boundaries
 libs/NitroSDK/math/src/code_0207cd98.c:
@@ -1325,6 +1327,7 @@ libs/autoload_2/src/code_0207f730.c:
 libs/autoload_2/src/code_0207fcd4.c:
     .text       start:0x0207fcd4 end:0x0207ff00
     .data       start:0x02085864 end:0x02085868
+    .autobss_3  start:0x020986cc end:0x020986d0
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0207ff00.c:

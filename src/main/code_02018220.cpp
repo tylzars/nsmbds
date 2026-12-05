@@ -448,3 +448,23 @@ void Unk02088850::func_02018220(s32 b, s32 c, s32 d, u8 e) {
     }
 }
 #pragma thumb off
+
+void *data_0208ae48;
+u8 data_0208ae14;
+u8 data_0208ae08;
+u16 data_0208ae28;
+u16 *data_0208ae38;
+u16 data_0208ae1c;
+u8 *data_0208ae30;
+u8 data_0208ae10;
+u16 *data_0208ae40;
+u8 *data_0208ae44;
+void *data_0208ae4c;
+u32 *data_0208ae50;
+u32 data_0208ae2c;
+u32 *data_0208ae34;
+u16 data_0208ae24;
+u8 data_0208ae0c;
+u16 *data_0208ae3c;
+u8 data_0208ae18;
+u16 data_0208ae20;

@@ -2,6 +2,7 @@
 #include "code_0207ff00.h"
 
 void (*data_02085864)(void) = func_0207ff00;
+Unk0207fec0 *data_020986cc;
 
 BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
     const u8 *p;

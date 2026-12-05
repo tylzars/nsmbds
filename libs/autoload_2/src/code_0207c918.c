@@ -17,12 +17,11 @@ extern void func_02065c7c(void);
 extern void func_020045ec(void);
 extern void func_0207c790(u32 a);
 
-extern u16 data_020980a4[2];
-extern s32 data_020980a8;
-extern s32 data_020980ac;
-extern s32 (*data_020980b0)(s32);
-extern Unk020980c0 data_020980c0;
-extern u8 data_020980c4[];
+Unk020980c0 data_020980c0 __attribute__((aligned(32)));
+u16 data_020980a4[2];
+s32 data_020980a8;
+s32 data_020980ac;
+s32 (*data_020980b0)(s32);
 
 void func_0207ccfc(void) {
     if (data_020980ac != 0) {
@@ -77,7 +76,7 @@ void func_0207cb30(void) {
 
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *)data_020980c4, 0x9c);
+    MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *) &data_020980c0.mUnk_00[4], 0x9c);
     func_02065c7c();
     func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (data_020980a4[0] != 1) {

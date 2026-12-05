@@ -9,11 +9,14 @@
 #include "code_02070158.h"
 #include "code_02065cb0.h"
 
-extern u16 data_02096b48;
-extern Unk0206f9e4 *data_02096b4c;
-extern OSMessageQueue data_02096b50;
-extern OSMessage data_02096b70[];
-extern Unk0206fae4 data_02096be0[];
+#include "autoload_3/data_02096b40.h"
+#include "autoload_3/data_02096b48.h"
+#include "autoload_3/data_02096bac.h"
+
+u16 data_02096b48;
+Unk0206f9e4 *data_02096b4c;
+OSMessageQueue data_02096b50;
+OSMessage data_02096b70[10];
 
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);

@@ -9,7 +9,7 @@ typedef BOOL (UnkStruct_0201c1e4::*Unk0201c1e4Fn)(Unk0201c1e4B *, s32, s32, s32)
 
 struct Unk0208aebc {
     Unk0201d49cFn mUnk_00[4][2];
-    Unk0201c1e4Fn mUnk_40[7];
+    Unk0201c1e4Fn mUnk_40[8];
 };
 
 extern Unk0208aebc data_0208aebc;
@@ -436,6 +436,12 @@ extern Unk0201c1e4Fn data_0203c5b8;
 extern Unk0201c1e4Fn data_0203c5b0;
 extern Unk0201c1e4Fn data_0203c5a8;
 extern Unk0201c1e4Fn data_0203c5e0;
+
+UnkStruct_0201c0f4 *data_0208ae94;
+s32 data_0208ae98;
+Unk0201cd7c *data_0208ae8c;
+UnkStruct_0201c0f4 *data_0208ae90;
+Unk0201d174Fn data_0208ae9c;
 
 Unk0201d174Fn data_0208aea4[3] = {data_0203c590, data_0203c598, data_0203c618};
 
