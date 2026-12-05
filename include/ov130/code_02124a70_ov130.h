@@ -1,0 +1,138 @@
+#pragma once
+
+#include "types.h"
+#include "main/code_02018b1c.h"
+#include "main/code_02023acc.h"
+#include "code_0205a340.h"
+#include "main/code_020030d8.h"
+
+class UnkStruct_02124c48 {
+public:
+    UnkStruct_02124c48();
+    virtual ~UnkStruct_02124c48();
+    void func_ov130_02124a70(MtxFx43 *a, s32 b, s32 c, s32 d, u8 e);
+    void func_ov130_02124b88(void *a, s32 b, void *c, s32 d, s32 e);
+    void func_ov130_02124bf8(NNSG3dResFileHeader *a, s32 b, NNSG3dResFileHeader *c);
+
+    /* 04 */ NNSG3dResMdl *mUnk_04;
+    /* 08 */ NNSG3dResTex *mUnk_08;
+};
+
+typedef struct Unk0212509cA {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+} Unk0212509cA;
+
+typedef struct Unk0212509cB {
+    /* 00 */ Unk0212509cA *mUnk_00;
+    /* 04 */ u8 mUnk_04;
+} Unk0212509cB;
+
+class UnkStruct_02125700 {
+public:
+    UnkStruct_02125700();
+    virtual ~UnkStruct_02125700();
+};
+
+typedef struct Unk02125750A {
+    /* 00 */ void *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+} Unk02125750A;
+
+typedef struct Unk02125a7c {
+    /* 00 */ Unk02125750A *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+} Unk02125a7c;
+
+class UnkStruct_02125ae8 {
+public:
+    UnkStruct_02125ae8();
+    virtual ~UnkStruct_02125ae8();
+    BOOL func_ov130_02125750();
+    BOOL func_ov130_02125760(s32 a);
+    void func_ov130_021257a8(s32 a, s32 b);
+    void func_ov130_021259e8();
+    void func_ov130_02125a7c(Unk02125a7c *a, s32 b, u8 c, u8 d, u8 e);
+
+    /* 04 */ Unk02125750A *mUnk_04;
+    /* 08 */ u32 *mUnk_08;
+    /* 0c */ UnkStruct_020391e8 mUnk_0c;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ u16 mUnk_2c;
+    /* 2e */ s8 mUnk_2e;
+    /* 2f */ s8 mUnk_2f;
+    /* 30 */ u8 mUnk_30;
+    /* 31 */ u8 mUnk_31;
+    /* 32 */ u8 mUnk_32;
+    /* 33 */ u8 mUnk_33;
+    /* 34 */ s32 mUnk_34;
+};
+
+class UnkStruct_021255fc : public UnkStruct_02125700 {
+public:
+    UnkStruct_021255fc();
+    virtual ~UnkStruct_021255fc();
+    virtual void func_v2();
+    virtual void func_v3(const Vec3 *a);
+    virtual void func_v4();
+    virtual void func_v5(s32 a);
+    NNSG3dResMatData *func_ov130_02125434(s32 a);
+    void func_ov130_02125460(NNSG3dSbcCallBackFunc a);
+    void func_ov130_02125470(NNSG3dSbcCallBackFunc a, u8 *b, u8 c, u32 d);
+    void func_ov130_02125584();
+    void func_ov130_02125590();
+    BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
+
+    /* 04 */ NNSG3dRenderObj mUnk_04;
+    /* 58 */ NNSG3dResMdl *mUnk_58;
+    /* 5c */ NNSG3dResTex *mUnk_5c;
+    /* 60 */ MtxFx43 mUnk_60;
+};
+
+class UnkStruct_02125378 : public UnkStruct_021255fc {
+public:
+    UnkStruct_02125378();
+    virtual ~UnkStruct_02125378();
+    virtual void func_v3(const Vec3 *a);
+    virtual void func_v4();
+    virtual void func_v5(s32 a);
+    void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
+    BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
+
+    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 9c */ NNSG3dAnmObj *mUnk_9c;
+    /* a0 */ Unk02018e74A *mUnk_a0;
+    /* a4 */ Unk0205a70c *mUnk_a4;
+    /* a8 */ s32 mUnk_a8;
+};
+
+class UnkStruct_0212509cB : public UnkStruct_021255fc {
+public:
+    UnkStruct_0212509cB();
+    virtual ~UnkStruct_0212509cB();
+    virtual void func_v3(const Vec3 *a);
+    virtual void func_v4();
+    virtual void func_v5(s32 a);
+    void func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 d, s32 e, u16 f);
+    void func_ov130_02124e34();
+    void func_ov130_02124f6c(Unk0212509cB *a);
+    void func_ov130_02124f98(Unk0212509cB *a);
+    BOOL func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u32 c, s32 d, s32 e);
+
+    /* 90 */ UnkStruct_0201fe74 mUnk_90;
+    /* 9c */ void *mUnk_9c;
+    /* a0 */ Unk02018e74A *mUnk_a0;
+    /* a4 */ Unk02018e74A *mUnk_a4;
+    /* a8 */ Unk0212509cB mUnk_a8[2];
+    /* b8 */ s32 mUnk_b8;
+    /* bc */ s32 mUnk_bc;
+    /* c0 */ s32 mUnk_c0;
+    /* c4 */ s32 mUnk_c4;
+    /* c8 */ s8 mUnk_c8;
+    /* c9 */ s8 mUnk_c9;
+};

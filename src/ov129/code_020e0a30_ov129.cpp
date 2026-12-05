@@ -1,4 +1,5 @@
 #include "ov129/code_020e0a30_ov129.h"
+#include "ov130/code_021251b0_ov130.h"
 #include "autoload_2/code_02043380.h"
 #include "main/code_02010094.h"
 #include "ov129/code_020e0d3c_ov129.h"

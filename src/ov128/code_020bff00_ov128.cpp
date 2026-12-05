@@ -1382,7 +1382,7 @@ void UnkStruct_020c2008::func_ov128_020bffdc() {
 }
 
 void UnkStruct_020c2008::func_ov128_020bffb8() {
-    UnkStruct_02125378E *a = &mUnk_84;
+    UnkStruct_02125378 *a = &mUnk_84;
     a->func_v3((Vec3 *) &data_ov128_020fb2ec);
 }
 

@@ -357,7 +357,7 @@ s32 UnkStruct_020b9698::func_v1() {
         return 0;
     }
     func_02024ad0(&data_ov130_0213ad08);
-    func_ov130_02135230(&data_ov130_0213ad08, 0);
+    data_ov130_0213ad08.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     if (!func_0200e73c()) {

@@ -1,4 +1,5 @@
 #include "ov128/code_020ba9ac_ov128.h"
+#include "ov130/code_021251b0_ov130.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020ba334_ov128.h"
 #include "ov128/code_020b9e2c_ov128.h"
@@ -430,7 +431,7 @@ s32 UnkStruct_020bb3b4::func_v1() {
     func_ov128_020be0f0();
     func_v36();
     func_02024ad0(&data_ov130_0213ad08);
-    func_ov130_02135230(&data_ov130_0213ad08, 0);
+    data_ov130_0213ad08.func_ov130_02135230(0);
     data_0208b588 = 0;
     data_0208b58c = 0;
     func_v34();
@@ -652,7 +653,7 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
             break;
         case 1:
             func_02024ad0(&data_ov130_0213ad08);
-            func_ov130_02135230(&data_ov130_0213ad08, 1);
+            data_ov130_0213ad08.func_ov130_02135230(1);
             func_ov127_02099558();
             if (mUnk_2508 == 0) {
                 func_ov130_02123588(60);

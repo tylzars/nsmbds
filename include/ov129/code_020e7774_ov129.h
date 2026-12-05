@@ -19,7 +19,6 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 
-extern Unk0213ad34B data_ov130_0213ad34[2][192];
 
 struct Unk02099f14A {
     /* 00 */ u32 mUnk_00;

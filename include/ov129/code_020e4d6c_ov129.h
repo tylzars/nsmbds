@@ -12,18 +12,6 @@ extern Unk020bf710Fn data_ov129_02119ee8;
 extern Unk020bf710Fn data_ov129_02119ef8;
 extern Unk020b3870 *data_ov129_0211bcc0;
 
-class UnkStruct_ov129_021255fcD {
-public:
-    UnkStruct_ov129_021255fcD();
-    virtual ~UnkStruct_ov129_021255fcD();
-    virtual void func_v2();
-    virtual void func_v3(Vec3 *a);
-    BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
-
-    /* 04 */ u8 pad_04[0x5c];
-    /* 60 */ MtxFx43 mUnk_60;
-};
-
 class UnkStruct_020e5954 : public UnkStruct_02119958 {
 public:
     virtual void func_v0(Unk020bbb7cA *a);
@@ -151,7 +139,7 @@ public:
     /* 2424 */ u8 pad_2424[0x430];
     /* 2854 */ UnkStruct_020bfab8 mUnk_2854;
     /* 2950 */ UnkStruct_020bcfc4 mUnk_2950;
-    /* 2990 */ UnkStruct_ov129_021255fcD mUnk_2990;
+    /* 2990 */ UnkStruct_021255fc mUnk_2990;
     /* 2a20 */ s32 mUnk_2a20;
     /* 2a24 */ s32 mUnk_2a24;
     /* 2a28 */ u32 mUnk_2a28;

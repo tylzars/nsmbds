@@ -757,9 +757,9 @@ s32 UnkStruct_020ee5b0::func_v9() {
     NNS_G3dGlbLightColor(0, 0x7fff);
     v5 = mUnk_5c70;
     v3 = v5 / 2 + v5 * 4;
-    s32 v4[3] = {v3, v3, v3};
+    Vec3 v4 = {v3, v3, v3};
     if (mUnk_5c70 > 0) {
-        mUnk_5c7c.func_v2(v4);
+        mUnk_5c7c.func_v3(&v4);
     }
     func_ov128_020efa74();
     for (s32 i = 0; i < 128; i++) {

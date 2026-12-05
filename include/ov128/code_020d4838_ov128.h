@@ -32,7 +32,6 @@
 #include "code_01ff80e0.h"
 #include "code_01ffa438.h"
 
-extern Unk0213ad34B data_ov130_0213ad34[2][192];
 
 class UnkStruct_020d4b9c {
 public:

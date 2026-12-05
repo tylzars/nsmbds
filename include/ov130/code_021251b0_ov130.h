@@ -6,15 +6,6 @@
 #include "main/code_0202509c.h"
 #include "main/code_0200bed4.h"
 
-class UnkStruct_02125ae8 {
-public:
-    UnkStruct_02125ae8();
-    virtual ~UnkStruct_02125ae8();
-
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-};
-
 extern u8 data_02039210[];
 
 u8 func_020247a8(u32 a, u32 b);

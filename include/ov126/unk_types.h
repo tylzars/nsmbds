@@ -11,25 +11,9 @@
 #include "main/unk_types.h"
 #include "autoload_2/code_02043fe0.h"
 #include "code_0204baf0.h"
+#include "ov130/unk_types.h"
 
 class UnkStruct_0209a8c0;
-
-struct Unk02139614D {
-    /* 00 */ s32 mUnk_00[5];
-};
-
-struct Unk02137f60D {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ Unk02139614D mUnk_10;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-};
 
 union Unk020995dcA {
     u16 raw;
@@ -42,66 +26,6 @@ union Unk020995dcA {
         u16 mUnk_0d : 1;
         u16 mUnk_0e : 2;
     };
-};
-
-class UnkStruct_021371a0 {
-public:
-    UnkStruct_021371a0();
-    virtual ~UnkStruct_021371a0();
-    virtual void func_v2();
-    virtual s32 func_v3(s32 a);
-    virtual void func_v4(s32 a);
-    virtual void func_v5(s32 a);
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8(s32 a);
-    static void operator delete(void *a) {
-        func_0204c0b8(a);
-    }
-    u8 func_ov130_02136ab8();
-    u8 func_ov130_02136ec4();
-    void func_ov130_02136a5c(s32 a);
-    void func_ov130_021370c4(s32 a);
-
-    /* 004 */ u8 pad_004[0x20c];
-};
-
-class UnkStruct_02124450D {
-public:
-    UnkStruct_02124450D();
-    virtual ~UnkStruct_02124450D();
-    virtual void func_v2();
-    virtual void func_v3();
-    BOOL func_ov130_021242c4(s32 a);
-    void func_ov130_021243c4(s16 a, s16 b, s32 c, u8 d);
-
-    /* 04 */ u8 pad_04[0x38];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0x18];
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[4];
-};
-
-class UnkStruct_021241bcD {
-public:
-    UnkStruct_021241bcD();
-    virtual ~UnkStruct_021241bcD();
-    virtual void func_v2();
-    virtual void func_v3();
-    void func_ov130_02124154(s16 a, s16 b, u8 c, u8 d);
-
-    /* 04 */ u8 pad_04[0x38];
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ u8 pad_40[0xc];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[4];
-};
-
-class UnkStruct_02136170D {
-public:
-    void func_ov130_02135230(s32 a);
-
-    /* 00 */ u8 pad_00[0x2c];
 };
 
 class UnkStruct_0209a698 {
@@ -212,18 +136,17 @@ public:
     /* 365 */ u8 pad_365[3];
     /* 368 */ s32 mUnk_368;
     /* 36c */ s32 mUnk_36c;
-    /* 370 */ UnkStruct_02124450D mUnk_370;
-    /* 3d0 */ UnkStruct_021241bcD mUnk_3d0;
+    /* 370 */ UnkStruct_02124450 mUnk_370;
+    /* 3d0 */ UnkStruct_021241bc mUnk_3d0;
 };
 
 extern UnkStruct_0209a850 data_ov126_0209a92c;
 extern const s32 data_ov126_0209a758[4];
 extern const s32 data_ov126_0209a768[4][9];
 
-extern UnkStruct_02136170D data_ov130_0213ad08;
+extern UnkStruct_02136170 data_ov130_0213ad08;
 extern u8 data_ov130_021395e8;
 extern s32 data_ov130_021395f8;
-extern Unk02137f60D data_ov130_02137f60[];
 extern s32 data_ov130_02137df4;
 extern void *data_02042590[];
 

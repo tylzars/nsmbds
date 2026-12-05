@@ -7,32 +7,10 @@
 #include "main/code_0202509c.h"
 #include "main/code_020018ec.h"
 
-struct Unk02125a7cE {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
-class UnkStruct_02125750E {
-public:
-    UnkStruct_02125750E();
-    virtual ~UnkStruct_02125750E();
-    void func_ov130_02125a7c(Unk02125a7cE *a, s32 b, u8 c, u8 d, u8 e);
-    void func_ov130_021257a8(s32 a, s32 b);
-    void func_ov130_021259e8();
-
-    /* 04 */ u8 pad_04[0x24];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x3];
-    /* 2f */ u8 mUnk_2f;
-    /* 30 */ u8 pad_30[0x1];
-    /* 31 */ u8 mUnk_31;
-    /* 32 */ u8 pad_32[0x6];
-};
-
 UnkStruct_020f31d8 *func_ov128_020f5434();
 
-extern Unk02125a7cE data_ov127_020b5494[];
-extern Unk02125a7cE data_ov127_020b4ca0[];
+extern Unk02125a7c data_ov127_020b5494[];
+extern Unk02125a7c data_ov127_020b4ca0[];
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 
@@ -149,7 +127,7 @@ public:
     /* 36b8 */ s32 mUnk_36b8;
     /* 36bc */ s32 mUnk_36bc;
     /* 36c0 */ s32 mUnk_36c0;
-    /* 36c4 */ UnkStruct_02125750E mUnk_36c4;
-    /* 36fc */ UnkStruct_02125750E mUnk_36fc;
+    /* 36c4 */ UnkStruct_02125ae8 mUnk_36c4;
+    /* 36fc */ UnkStruct_02125ae8 mUnk_36fc;
     /* 3734 */ Unk020f55acFn mUnk_3734;
 };

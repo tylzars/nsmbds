@@ -1292,7 +1292,7 @@ void UnkStruct_020e7260::func_ov129_020e78e4(s32 a) {
     s32 e;
     v1 = (data_ov130_0213acf4 == 0) ? (1) : (0);
     v2 = mUnk_348[a].mUnk_00 >> 12;
-    Unk0213ad34B *v10 = data_ov130_0213ad34[v1];
+    Unk0213ad34 *v10 = data_ov130_0213ad34[v1];
     v3 = 0;
     while (v3 < 96) {
         d = 96 - v2;

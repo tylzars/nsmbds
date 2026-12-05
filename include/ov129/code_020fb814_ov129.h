@@ -22,6 +22,6 @@
 extern Unk020fc7e8Fn data_ov129_0211b1bc;
 extern Unk020fc7e8Fn data_ov129_0211b214;
 extern Unk020fc7e8Fn data_ov129_0211b224;
-extern Unk02125a7cD data_ov129_0211ec78;
+extern Unk02125a7c data_ov129_0211ec78;
 
 UnkStruct_020f9824 *func_ov129_020fc6d8(void);

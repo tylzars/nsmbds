@@ -29,7 +29,7 @@ public:
     /* 30 */ UnkStruct_02039208 mUnk_30;
     /* 40 */ Unk021395d0 mUnk_40;
     /* 50 */ s32 mUnk_50;
-    /* 54 */ UnkStruct_ov127_021255fcD mUnk_54;
+    /* 54 */ UnkStruct_021255fc mUnk_54;
     /* e4 */ s16 mUnk_e4;
     /* e6 */ u8 pad_e6[0x2];
 };
@@ -56,7 +56,7 @@ public:
 
     /* 00 */ Unk0209f540Fn mUnk_00;
     /* 08 */ UnkStruct_0209f188 mUnk_08[22];
-    /* 13f8 */ UnkStruct_ov127_02125378D mUnk_13f8;
+    /* 13f8 */ UnkStruct_02125378 mUnk_13f8;
     /* 14a4 */ UnkStruct_02124a5c mUnk_14a4;
     /* 14ac */ UnkStruct_02124a5c mUnk_14ac;
     /* 14b4 */ UnkStruct_021249ec mUnk_14b4;

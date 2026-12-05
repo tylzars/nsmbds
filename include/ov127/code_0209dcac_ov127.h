@@ -38,8 +38,8 @@ public:
     /* 18 */ UnkStruct_020391f8 mUnk_18;
     /* 24 */ s16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ UnkStruct_ov127_0212509cD mUnk_28;
-    /* f4 */ UnkStruct_ov127_021255fcD mUnk_f4;
+    /* 28 */ UnkStruct_0212509cB mUnk_28;
+    /* f4 */ UnkStruct_021255fc mUnk_f4;
     /* 184 */ UnkStruct_0209dba8 mUnk_184;
     /* 2d8 */ s16 *mUnk_2d8;
     /* 2dc */ s16 mUnk_2dc;

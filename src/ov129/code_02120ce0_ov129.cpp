@@ -2,11 +2,11 @@
 #include "ov129/code_020ddc4c_ov129.h"
 
 s32 data_ov129_02120ce0[2] = {-0x3e1fff20, -0xaef8};
-Unk02125a7cD data_ov129_02120d10 = {data_ov129_02120d3c, 3};
-Unk02125a7cD data_ov129_02120d08 = {data_ov129_02120d18, 3};
+Unk02125a7c data_ov129_02120d10 = {data_ov129_02120d3c, 3};
+Unk02125a7c data_ov129_02120d08 = {data_ov129_02120d18, 3};
 s32 data_ov129_02120d00[2] = {-0x3e1fff20, -0xdef8};
 s32 data_ov129_02120cf8[2] = {-0x3e1fff20, -0x9ef8};
 s32 data_ov129_02120cf0[2] = {-0x3e1fff20, -0x8ef8};
 s32 data_ov129_02120ce8[2] = {-0x3e1fff20, -0xbef8};
-Unk0211e7e8 data_ov129_02120d18[3] = {data_ov129_02120d00, 2, 0, data_ov129_02120cf8, 2, 0, data_ov129_02120cf0, 2, 0};
-Unk0211e7e8 data_ov129_02120d3c[3] = {data_ov129_02120d00, 2, 0, data_ov129_02120ce0, 2, 0, data_ov129_02120ce8, 2, 0};
+Unk02125750A data_ov129_02120d18[3] = {data_ov129_02120d00, 2, 0, data_ov129_02120cf8, 2, 0, data_ov129_02120cf0, 2, 0};
+Unk02125750A data_ov129_02120d3c[3] = {data_ov129_02120d00, 2, 0, data_ov129_02120ce0, 2, 0, data_ov129_02120ce8, 2, 0};

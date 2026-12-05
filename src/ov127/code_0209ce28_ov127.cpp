@@ -245,8 +245,8 @@ BOOL UnkStruct_0209dcac::func_ov127_0209ec2c() {
     func_ov130_021249cc(&mUnk_34c);
     func_ov130_021249cc(&mUnk_354);
     mUnk_28.func_ov130_02124fb8(mUnk_35c, v, 0, 0, 0);
-    mUnk_28.mUnk_30 = this;
-    func_ov130_02125470(&mUnk_28, func_ov127_0209eed8, 0, 2, 2);
+    mUnk_28.mUnk_04.mPtrUser = this;
+    mUnk_28.func_ov130_02125470(func_ov127_0209eed8, 0, 2, 2);
     mUnk_28.func_ov130_02124ca8((Unk0205a70c *) mUnk_2fc.mUnk_04, 0, 0, 0, 0x800, 0);
     func_ov127_0209dcac();
     mUnk_08.x = data_0208b748.mUnk_04;
@@ -657,8 +657,8 @@ void UnkStruct_0209dba8::func_ov127_0209d978() {
     func_ov130_021249cc(&mUnk_18);
     mUnk_20.func_ov130_02124fb8(a, c, 0, 0, 0);
     mUnk_20.func_ov130_02124ca8((Unk0205a70c *) mUnk_10.mUnk_04, 0, 0, 0, 0x800, 0);
-    mUnk_20.mUnk_30 = this;
-    func_ov130_02125470(&mUnk_20, func_ov127_0209db08, 0, 6, 2);
+    mUnk_20.mUnk_04.mPtrUser = this;
+    mUnk_20.func_ov130_02125470(func_ov127_0209db08, 0, 6, 2);
     func_02059f10(mUnk_20.mUnk_58, 1);
     mUnk_ec.func_ov130_02124bf8(b, 0, 0);
     mUnk_104.x = 0x1000;

@@ -40,7 +40,7 @@ public:
     /* c4 */ s16 mUnk_c4;
 };
 
-class UnkStruct_0209dc3c : public UnkStruct_ov127_02124c48D {
+class UnkStruct_0209dc3c : public UnkStruct_02124c48 {
 public:
     UnkStruct_0209dc3c() {}
     virtual ~UnkStruct_0209dc3c() {}
@@ -79,7 +79,7 @@ public:
     /* 08 */ UnkStruct_02124a5c mUnk_08;
     /* 10 */ UnkStruct_021249ec mUnk_10;
     /* 18 */ UnkStruct_021249ec mUnk_18;
-    /* 20 */ UnkStruct_ov127_0212509cD mUnk_20;
+    /* 20 */ UnkStruct_0212509cB mUnk_20;
     /* ec */ UnkStruct_0209dc3c mUnk_ec;
     /* f8 */ Unk020b1a3cA *mUnk_f8;
     /* fc */ Unk0209dba8Fn mUnk_fc;

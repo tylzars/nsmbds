@@ -1,11 +1,11 @@
 #include "ov129/data_ov129.h"
 #include "ov129/code_020fb814_ov129.h"
 
-Unk02125a7cD data_ov129_0211ec78 = {&data_ov129_0211eca0, 6};
+Unk02125a7c data_ov129_0211ec78 = {data_ov129_0211eca0, 6};
 s32 data_ov129_0211ec70[2] = {0x41f800f8, -0xbfaa};
 s32 data_ov129_0211ec68[2] = {-0x7e0fff10, -0xbfe4};
 s32 data_ov129_0211ec80[8] = {0x41f000f0, 0x4058, 0x500000f0, 0x4058, 0x61f00000, 0x4058, 0x70000000, -0xbfa8};
-Unk0211ead8 data_ov129_0211eca0 = {data_ov129_0211ec70,
+Unk02125750A data_ov129_0211eca0[6] = {data_ov129_0211ec70,
                                    4,
                                    0,
                                    data_ov129_0211ec80,

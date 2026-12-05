@@ -432,7 +432,7 @@ void UnkStruct_020fc7e8::func_ov129_020fdd34() {
     if (mUnk_120 > 0) {
         mUnk_120--;
         mUnk_128.mUnk_08 += 0x200;
-        UnkStruct_02125ae8D *v1 = &mUnk_71c[mUnk_118];
+        UnkStruct_02125ae8 *v1 = &mUnk_71c[mUnk_118];
         v1->mUnk_2c -= 0x200;
         if (mUnk_128.mUnk_08 >= 0) {
             mUnk_71c[mUnk_118].mUnk_2f = 1;

@@ -77,9 +77,7 @@ public:
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ Unk020a04a4Fn mUnk_30;
-    /* 38 */ UnkStruct_ov127_021255fcD mUnk_38;
-    /* c8 */ UnkStruct_0201fe74 mUnk_c8;
-    /* d4 */ u8 pad_d4[0x10];
+    /* 38 */ UnkStruct_02125378 mUnk_38;
     /* e4 */ UnkStruct_02039208 mUnk_e4;
     /* f4 */ UnkStruct_02039208 mUnk_f4;
     /* 104 */ UnkStruct_02039208 mUnk_104;

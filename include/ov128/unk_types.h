@@ -8,6 +8,7 @@
 #include "ov127/unk_types.h"
 #include "ov127/code_0209ce28_ov127.h"
 #include "ov127/code_0209dcac_ov127.h"
+#include "ov130/unk_types.h"
 #include "main/code_020030d8.h"
 #include "main/code_020249dc.h"
 #include "main/code_0200bed4.h"
@@ -216,7 +217,6 @@ extern u16 data_ov128_020fdfc0[];
 
 extern u8 data_ov128_020fe000[];
 
-extern u8 data_ov130_0213ad08;
 
 extern u8 data_ov130_021387c8;
 
@@ -227,7 +227,6 @@ void func_ov127_02099fd0(void *a, s32 b, s32 c, void *d);
 void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d);
 void func_ov127_02099558(void);
 struct Unk020247c8;
-Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h);
 void func_ov130_021232bc(s32 a);
 void func_ov130_021232a8(s32 a);
 void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
@@ -259,7 +258,6 @@ extern u8 data_ov128_020ff574[];
 extern void *data_ov127_020b4974[];
 extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];
-void func_ov130_02135230(void *a, s32 b);
 void func_ov130_02123588(s32 a);
 void func_ov130_021235d0(void);
 
@@ -568,25 +566,6 @@ public:
     /* 1c */ u16 mUnk_1c;
 };
 
-class UnkStruct_02125378E {
-public:
-    UnkStruct_02125378E();
-    virtual ~UnkStruct_02125378E();
-    virtual void func_v2();
-    virtual void func_v3(Vec3 *a);
-    void func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d, u16 e);
-    BOOL func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c *b, u32 c, s32 d, s32 e);
-
-    /* 04 */ u8 pad_04[0x54];
-    /* 58 */ NNSG3dResMdl *mUnk_58;
-    /* 5c */ u8 pad_5c[0x4];
-    /* 60 */ MtxFx43 mUnk_60;
-    /* 90 */ UnkStruct_0201fe74 mUnk_90;
-    /* 9c */ u8 pad_9c[0x4];
-    /* a0 */ void *mUnk_a0;
-    /* a4 */ u8 pad_a4[0x8];
-};
-
 class UnkStruct_020c2008 : public UnkStruct_ov128_020a4f78D {
 public:
     UnkStruct_020c2008();
@@ -646,7 +625,7 @@ public:
     /* 78 */ s16 mUnk_78;
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ Unk020c2008Fn mUnk_7c;
-    /* 84 */ UnkStruct_02125378E mUnk_84;
+    /* 84 */ UnkStruct_02125378 mUnk_84;
 };
 
 class UnkStruct_020cbc90 {

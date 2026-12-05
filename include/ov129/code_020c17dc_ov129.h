@@ -71,7 +71,7 @@ public:
     /* 90 */ s16 mUnk_90;
     /* 92 */ s16 mUnk_92;
     /* 94 */ Unk020c3294Fn mUnk_94;
-    /* 9c */ UnkStruct_ov129_02125378D mUnk_9c;
+    /* 9c */ UnkStruct_02125378 mUnk_9c;
 };
 
 extern Unk020c3294Fn data_ov129_021188ec;

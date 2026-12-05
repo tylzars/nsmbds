@@ -2,12 +2,12 @@
 #include "ov129/code_020fe950_ov129.h"
 
 s32 data_ov129_0211eaa8[2] = {0x41f800f8, -0xbfaa};
-Unk02125a7cD data_ov129_0211eab0 = {&data_ov129_0211ead8, 6};
+Unk02125a7c data_ov129_0211eab0 = {data_ov129_0211ead8, 6};
 s32 data_ov129_0211eab8[8] = {0x70000000, 0x4019, 0x61f00000, 0x4019, 0x500000f0, 0x4019, 0x41f000f0, -0xbfe7};
 s32 data_ov129_0211eb20[18] = {0x31ec4005, 0x409c, 0x20054007,  0x409c, 0x1ee80f0, 0x409a,
                                0x440ef,    0x409c, -0x7e0fff10, 0x401c, 0x1f840eb, 0x401d,
                                0x21f9400c, 0x401d, 0x100e80f7,  0x405a, 0x1ea80f8, -0xbfa6};
-Unk0211ead8 data_ov129_0211ead8 = {data_ov129_0211eaa8,
+Unk02125750A data_ov129_0211ead8[6] = {data_ov129_0211eaa8,
                                    4,
                                    0,
                                    data_ov129_0211eab8,

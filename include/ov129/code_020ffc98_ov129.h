@@ -13,6 +13,6 @@
 #include "code_02066e64.h"
 #include "autoload_2/code_02043380.h"
 
-extern Unk02125a7cD data_ov129_0211ede8;
+extern Unk02125a7c data_ov129_0211ede8;
 
 UnkStruct_020fc7e8 *func_ov129_02100318(void);

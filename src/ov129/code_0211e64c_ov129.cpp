@@ -3,7 +3,7 @@
 
 void *data_ov129_0211e64c = data_ov129_0211e650;
 s32 data_ov129_0211e650[2] = {-0x3e0f7f20, -0xbffb};
-Unk02125a7cD data_ov129_0211e678[2] = {data_ov129_0211e7e8, 6, data_ov129_0211e830, 6};
+Unk02125a7c data_ov129_0211e678[2] = {data_ov129_0211e7e8, 6, data_ov129_0211e830, 6};
 s32 data_ov129_0211e668[4] = {0x401400fe, 0x584e, -0x3e1fbf0d, -0xa773};
 s32 data_ov129_0211e658[4] = {0x51dc00fe, 0x584e, -0x2e1fbf0d, -0xa773};
 s32 data_ov129_0211e688[6] = {0x400f00fa, 0x584e, -0x7e02ff0d, 0x5891, -0x7e1cff0d, -0xa773};

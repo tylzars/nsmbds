@@ -1,4 +1,5 @@
 #include "ov127/code_02099c38_ov127.h"
+#include "ov130/code_021251b0_ov130.h"
 #include "ov127/code_020986e0_ov127.h"
 
 void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d) {

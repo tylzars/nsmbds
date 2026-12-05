@@ -61,18 +61,6 @@ public:
     ~UnkStruct_02124a48D();
 };
 
-class UnkStruct_ov128_021255fcD {
-public:
-    UnkStruct_ov128_021255fcD();
-    virtual ~UnkStruct_ov128_021255fcD();
-    virtual void func_v1();
-    virtual void func_v2(s32 *a);
-    BOOL func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 c);
-
-    /* 04 */ u8 pad_04[0x5c];
-    /* 60 */ MtxFx43 mUnk_60;
-};
-
 class UnkStruct_020ee7d0 {
 public:
     UnkStruct_020ee7d0();
@@ -144,7 +132,7 @@ public:
     /* 5c60 */ Unk021395d0 mUnk_5c60;
     /* 5c70 */ s32 mUnk_5c70;
     /* 5c74 */ UnkStruct_02124a48D mUnk_5c74;
-    /* 5c7c */ UnkStruct_ov128_021255fcD mUnk_5c7c;
+    /* 5c7c */ UnkStruct_021255fc mUnk_5c7c;
     /* 5d0c */ NNSG3dResFileHeader *mUnk_5d0c;
     /* 5d10 */ u8 mUnk_5d10[32];
     /* 5d30 */ u8 mUnk_5d30[32];
