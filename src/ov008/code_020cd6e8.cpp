@@ -1681,7 +1681,7 @@ s32 UnkStruct_020e67ec::func_v0() {
     func_ov000_020bd240();
     data_ov000_020cc2c0 = 0;
     data_ov000_020cc2c4 = 0;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | func_02055978((Unk02055978 *) data_02085894[1]);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | func_02055978(data_02085894[1]);
     mUnk_884 = data_0208588c[1]->mEntries;
     if ((data_ov008_020ee428 & 2) != 0) {
         reg_G3X_FOG_COLOR = 0x1f7fff;

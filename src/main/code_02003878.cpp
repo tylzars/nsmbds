@@ -24,7 +24,7 @@ Unk0200bed4A *data_0203978c[7] = {data_0203975c,  &data_0203971c, data_0203972c,
                                   &data_0203970c, &data_02039714, &data_02039724};
 
 void func_02004564(void *a, Unk02003bf8E *b, void *c) {
-    data_02085894[1] = a;
+    data_02085894[1] = (Unk02055978 *) a;
     data_0208588c[1] = b;
     data_02085884[1] = (Unk02055a0c *) c;
 }
@@ -37,7 +37,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
     Unk02003bf8C *p;
     Unk02003bf8C *r;
     s32 n;
-    void *v3;
+    Unk02055978 *v3;
     s32 z1;
     s32 z2;
     s32 t;
@@ -52,7 +52,7 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
     v3 = data_02085894[1];
     x = a->mX;
     y = a->mY;
-    m = (u8 *) func_020559a4((struct Unk02055978 *) v3, a->mUnk_04);
+    m = (u8 *) func_020559a4(v3, a->mUnk_04);
     switch (a->mXMode) {
         case 0:
             x += v1;
@@ -93,10 +93,10 @@ void func_020042d8(Unk02003bf8B *a, Unk02003bf8B *b, s32 c, UnkStruct_020391e8 *
             break;
     }
 
-    n = func_020559f4((struct Unk02055978 *) v3, a->mUnk_04);
-    p = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, a->mUnk_04);
+    n = func_020559f4(v3, a->mUnk_04);
+    p = (Unk02003bf8C *) func_020559cc(v3, a->mUnk_04);
     if (b != 0) {
-        r = (Unk02003bf8C *) func_020559cc((struct Unk02055978 *) v3, b->mUnk_04);
+        r = (Unk02003bf8C *) func_020559cc(v3, b->mUnk_04);
     }
     i = 0;
     if (n <= 0) {

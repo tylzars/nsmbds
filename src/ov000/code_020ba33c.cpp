@@ -98,10 +98,10 @@ void func_ov000_020bd2e0(void) {
 }
 
 void func_ov000_020bd240(void) {
-    data_02085894[1] = func_02009cb4(0x77f);
+    data_02085894[1] = (Unk02055978 *) func_02009cb4(0x77f);
     data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x77e);
     data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x77d);
-    GXS_LoadOBJ(func_020559c0((Unk02055978 *) data_02085894[1]), 0, func_020559b8((Unk02055978 *) data_02085894[1]));
+    GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8((Unk02055978 *) data_02085894[1]));
     MIi_CpuCopyFast((u32 *) data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, (u32) data_ov000_020cbfe0);
 }
 
