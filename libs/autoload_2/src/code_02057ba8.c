@@ -12,11 +12,11 @@ typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const 
 NNSG3dFuncAnmBlendMat data_020853fc = (NNSG3dFuncAnmBlendMat) NNSi_G3dAnmBlendMat;
 NNSG3dFuncAnmBlendJnt data_020853f8 = (NNSG3dFuncAnmBlendJnt) NNSi_G3dAnmBlendJnt;
 NNSG3dFuncAnmBlendVis data_020853f4 = (NNSG3dFuncAnmBlendVis) NNSi_G3dAnmBlendVis;
-u32 data_020853f0 = (u32) NNSi_G3dAnmCalcNsBma;
-u32 data_020853ec = (u32) NNSi_G3dAnmCalcNsBtp;
-u32 data_020853e8 = (u32) NNSi_G3dAnmCalcNsBta;
-u32 data_020853e4 = (u32) NNSi_G3dAnmCalcNsBca;
-u32 data_020853e0 = (u32) NNSi_G3dAnmCalcNsBva;
+NNSG3dFuncAnm data_020853f0 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
+NNSG3dFuncAnm data_020853ec = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
+NNSG3dFuncAnm data_020853e8 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
+NNSG3dFuncAnm data_020853e4 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
+NNSG3dFuncAnm data_020853e0 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
 Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBma},
                                   {0x4d, 0x5450, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBtp},
                                   {0x4d, 0x5441, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBta},
@@ -95,15 +95,15 @@ void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmOb
     c = pAnmObj->mResAnm;
     switch (*(u8 *) c) {
     case 'M':
-        updateHintVec_(pRenderObj->mHintMatAnmExist, (Unk01ff8be0 *) pAnmObj);
+        updateHintVec_(pRenderObj->mHintMatAnmExist, pAnmObj);
         addLink_(&pRenderObj->mAnmMat, pAnmObj);
         break;
     case 'J':
-        updateHintVec_(pRenderObj->mHintJntAnmExist, (Unk01ff8be0 *) pAnmObj);
+        updateHintVec_(pRenderObj->mHintJntAnmExist, pAnmObj);
         addLink_(&pRenderObj->mAnmJnt, pAnmObj);
         break;
     case 'V':
-        updateHintVec_(pRenderObj->mHintVisAnmExist, (Unk01ff8be0 *) pAnmObj);
+        updateHintVec_(pRenderObj->mHintVisAnmExist, pAnmObj);
         addLink_(&pRenderObj->mAnmVis, pAnmObj);
         break;
     }

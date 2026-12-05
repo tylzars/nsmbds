@@ -24,23 +24,23 @@ s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *dict, const Unk0205a390K *name) {
             }
         }
     } else {
-        Unk0205a390N *t = dict->mUnk_08;
-        Unk0205a390N *p;
-        Unk0205a390N *q;
+        NNSG3dResDictTreeNode *t = dict->mUnk_08;
+        NNSG3dResDictTreeNode *p;
+        NNSG3dResDictTreeNode *q;
 
-        if (t[0].mUnk_01 != 0) {
+        if (t[0].mIdxLeft != 0) {
             p = t;
-            q = &t[t[0].mUnk_01];
-            while (p->mUnk_00 > q->mUnk_00) {
-                u32 bit = ((const u32 *) name)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
+            q = &t[t[0].mIdxLeft];
+            while (p->mRefBit > q->mRefBit) {
+                u32 bit = ((const u32 *) name)[q->mRefBit >> 5] >> (q->mRefBit & 31) & 1;
                 p = q;
-                q = &t[(&p->mUnk_01)[bit]];
+                q = &t[(&p->mIdxLeft)[bit]];
             }
             {
-                Unk0205a390K *k = func_0205a390_inline2(dict, q->mUnk_03);
+                Unk0205a390K *k = func_0205a390_inline2(dict, q->mIdxEntry);
                 if (k->mUnk_00 == name->mUnk_00 && k->mUnk_04 == name->mUnk_04 && k->mUnk_08 == name->mUnk_08 &&
                     k->mUnk_0c == name->mUnk_0c) {
-                    return q->mUnk_03;
+                    return q->mIdxEntry;
                 }
             }
         }
@@ -70,20 +70,20 @@ void *NNS_G3dGetResDataByName(Unk0205a390 *dict, Unk0205a390K *name) {
             }
         }
     } else {
-        Unk0205a390N *t = dict->mUnk_08;
-        Unk0205a390N *p;
-        Unk0205a390N *q;
+        NNSG3dResDictTreeNode *t = dict->mUnk_08;
+        NNSG3dResDictTreeNode *p;
+        NNSG3dResDictTreeNode *q;
 
-        if (t[0].mUnk_01 != 0) {
+        if (t[0].mIdxLeft != 0) {
             p = t;
-            q = &t[t[0].mUnk_01];
-            while (p->mUnk_00 > q->mUnk_00) {
-                u32 bit = ((const u32 *) name)[q->mUnk_00 >> 5] >> (q->mUnk_00 & 31) & 1;
+            q = &t[t[0].mIdxLeft];
+            while (p->mRefBit > q->mRefBit) {
+                u32 bit = ((const u32 *) name)[q->mRefBit >> 5] >> (q->mRefBit & 31) & 1;
                 p = q;
-                q = &t[(&p->mUnk_01)[bit]];
+                q = &t[(&p->mIdxLeft)[bit]];
             }
             {
-                u32 i = q->mUnk_03;
+                u32 i = q->mIdxEntry;
                 Unk0205a390K *k = func_0205a390_inline2(dict, i);
                 if (k->mUnk_00 == name->mUnk_00 && k->mUnk_04 == name->mUnk_04 && k->mUnk_08 == name->mUnk_08 &&
                     k->mUnk_0c == name->mUnk_0c) {

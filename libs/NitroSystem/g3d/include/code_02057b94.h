@@ -12,6 +12,8 @@ typedef struct NNSG3dAnmObj NNSG3dAnmObj;
 
 typedef struct NNSG3dRS NNSG3dRS;
 
+typedef void (*NNSG3dFuncAnm)(void *, NNSG3dAnmObj *, u32);
+
 typedef struct NNSG3dMatAnmResult NNSG3dMatAnmResult;
 
 // Result of a visibility animation.
@@ -63,7 +65,7 @@ struct NNSG3dAnmObj {
     /* 00 */ s32 mFrame;
     /* 04 */ s32 mRatio;
     /* 08 */ void *mResAnm;
-    /* 0c */ void (*mFuncAnm)(void *, NNSG3dAnmObj *, u32);
+    /* 0c */ NNSG3dFuncAnm mFuncAnm;
     /* 10 */ NNSG3dAnmObj *mNext;
     /* 14 */ const NNSG3dResTex *mResTex;
     /* 18 */ u8 mPriority;

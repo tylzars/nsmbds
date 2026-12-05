@@ -4,7 +4,7 @@
 #include "code_01ff9010.h"
 
 typedef struct Unk02090cbc {
-    Unk01ff9f00 mUnk_00;
+    Vec3 mUnk_00;
     u8 pad_c[0xc];
 } Unk02090cbc;
 
@@ -24,13 +24,13 @@ typedef struct Unk01ffa0fcLocal {
 
 extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
 #include "autoload_3/data_02090cb0.h"
-extern void (*data_01ff8e24[])(void *a, Unk01ffa0fc *b);
+extern void (*data_01ff8e24[])(void *a, NNSG3dMatAnmResult *b);
 
-void NNSi_G3dSendTexSRTMaya(Unk01ffa0fc *matAnmResult) {
+void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult) {
     Unk01ffa0fcLocal x;
     u32 z;
     z = 0;
-    if ((matAnmResult->mUnk_00 & 8) != 0) {
+    if ((matAnmResult->mFlag & 8) != 0) {
         x.mUnk_00 = 0x101610;
     } else {
         x.mUnk_00 = 0x101810;
@@ -47,52 +47,52 @@ void NNSi_G3dSendTexSRTMaya(Unk01ffa0fc *matAnmResult) {
     x.mUnk_20[0] = z;
     x.mUnk_10[1] = z;
     x.mUnk_10[0] = z;
-    data_01ff8e24[matAnmResult->mUnk_00 & 7](x.mUnk_08, matAnmResult);
-    if (matAnmResult->mUnk_30 != 0x1000) {
-        x.mUnk_08[0] = (s64) matAnmResult->mUnk_30 * x.mUnk_08[0] >> 12;
-        x.mUnk_08[1] = (s64) matAnmResult->mUnk_30 * x.mUnk_08[1] >> 12;
-        x.mUnk_38 = (s64) matAnmResult->mUnk_30 * x.mUnk_38 >> 12;
+    data_01ff8e24[matAnmResult->mFlag & 7](x.mUnk_08, matAnmResult);
+    if (matAnmResult->mMagW != 0x1000) {
+        x.mUnk_08[0] = (s64) matAnmResult->mMagW * x.mUnk_08[0] >> 12;
+        x.mUnk_08[1] = (s64) matAnmResult->mMagW * x.mUnk_08[1] >> 12;
+        x.mUnk_38 = (s64) matAnmResult->mMagW * x.mUnk_38 >> 12;
     }
-    if (matAnmResult->mUnk_34 != 0x1000) {
-        x.mUnk_18[0] = (s64) matAnmResult->mUnk_34 * x.mUnk_18[0] >> 12;
-        x.mUnk_18[1] = (s64) matAnmResult->mUnk_34 * x.mUnk_18[1] >> 12;
-        x.mUnk_3c = (s64) matAnmResult->mUnk_34 * x.mUnk_3c >> 12;
+    if (matAnmResult->mMagH != 0x1000) {
+        x.mUnk_18[0] = (s64) matAnmResult->mMagH * x.mUnk_18[0] >> 12;
+        x.mUnk_18[1] = (s64) matAnmResult->mMagH * x.mUnk_18[1] >> 12;
+        x.mUnk_3c = (s64) matAnmResult->mMagH * x.mUnk_3c >> 12;
     }
     NNS_G3dGeBufferOP_N(x.mUnk_00, (u32 *) (&x) + 1, 18);
 }
 
-void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *jntAnmResult) {
+void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult) {
     u32 b;
     u32 c;
 
-    c = jntAnmResult->mUnk_00;
+    c = jntAnmResult->mFlag;
     b = 0;
     if ((c & 4) == 0) {
         b = 1;
     }
     if ((c & 0x20) != 0 && (c & 8) == 0) {
         if (b != 0) {
-            NNS_G3dGeBufferOP_N(0x1c, jntAnmResult->mUnk_4c, 3);
+            NNS_G3dGeBufferOP_N(0x1c, &jntAnmResult->mTrans, 3);
             b = 0;
         }
-        NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mUnk_10, 3);
+        NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScaleEx0, 3);
     }
-    if ((jntAnmResult->mUnk_00 & 2) == 0) {
+    if ((jntAnmResult->mFlag & 2) == 0) {
         if (b != 0) {
-            NNS_G3dGeBufferOP_N(0x19, jntAnmResult->mUnk_28, 12);
+            NNS_G3dGeBufferOP_N(0x19, &jntAnmResult->mRot, 12);
         } else {
-            NNS_G3dGeBufferOP_N(0x1a, jntAnmResult->mUnk_28, 9);
+            NNS_G3dGeBufferOP_N(0x1a, &jntAnmResult->mRot, 9);
         }
     } else if (b != 0) {
-        NNS_G3dGeBufferOP_N(0x1c, jntAnmResult->mUnk_4c, 3);
+        NNS_G3dGeBufferOP_N(0x1c, &jntAnmResult->mTrans, 3);
     }
-    if ((jntAnmResult->mUnk_00 & 1) != 0) {
+    if ((jntAnmResult->mFlag & 1) != 0) {
         return;
     }
-    NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mUnk_04, 3);
+    NNS_G3dGeBufferOP_N(0x1b, &jntAnmResult->mScale, 3);
 }
 
-void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
+void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
                                u32 srtFlags) {
     u32 e;
     u32 f;
@@ -101,36 +101,36 @@ void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *jntAnmResult, Unk01ff9eec *scaleValu
 
     e = command->mScaleCacheFlags;
     if ((srtFlags & 4) != 0) {
-        jntAnmResult->mUnk_00 |= 1;
+        jntAnmResult->mFlag |= 1;
         if ((e & 2) != 0) {
             f = command->mNodeDescIndex;
-            h = &data_0208feac->mUnk_c4;
+            h = data_0208feac->mIsScaleCacheOne;
             h[f >> 5] |= 1 << (f & 31);
         }
     } else {
-        jntAnmResult->mUnk_04.mUnk_00 = scaleValues->mUnk_00.mUnk_00;
-        jntAnmResult->mUnk_04.mUnk_04 = scaleValues->mUnk_00.mUnk_04;
-        jntAnmResult->mUnk_04.mUnk_08 = scaleValues->mUnk_00.mUnk_08;
+        jntAnmResult->mScale.x = scaleValues->mUnk_00.x;
+        jntAnmResult->mScale.y = scaleValues->mUnk_00.y;
+        jntAnmResult->mScale.z = scaleValues->mUnk_00.z;
         if ((e & 2) != 0) {
             f = command->mNodeDescIndex;
-            h = &data_0208feac->mUnk_c4;
+            h = data_0208feac->mIsScaleCacheOne;
             h[f >> 5] &= ~(1 << (f & 31));
-            ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00.mUnk_00 = scaleValues->mUnk_0c;
+            ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00.x = scaleValues->mUnk_0c;
             ((u32(*)[6]) & data_02090cb0[0][4])[f][0] = scaleValues->mUnk_10;
             ((u32(*)[6]) & data_02090cb0[0][5])[f][0] = scaleValues->mUnk_14;
         }
     }
     if ((e & 1) != 0) {
         f = command->mParentId;
-        jntAnmResult->mUnk_00 |= 0x20;
-        g = (&data_0208feac->mUnk_c4)[f >> 5];
+        jntAnmResult->mFlag |= 0x20;
+        g = data_0208feac->mIsScaleCacheOne[f >> 5];
         if (((1 << (f & 31)) & g) != 0) {
-            jntAnmResult->mUnk_00 |= 8;
+            jntAnmResult->mFlag |= 8;
         } else {
-            jntAnmResult->mUnk_10 = ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00;
+            jntAnmResult->mScaleEx0 = ((Unk02090cbc *) &data_02090cb0[0][3])[f].mUnk_00;
         }
     }
-    jntAnmResult->mUnk_00 |= 0x10;
+    jntAnmResult->mFlag |= 0x10;
 }
 
 void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {

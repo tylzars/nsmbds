@@ -8,14 +8,6 @@
 extern "C" {
 #endif
 
-typedef struct Unk01ff8be0 {
-    /* 00 */ u8 pad_0[0x10];
-    /* 10 */ struct Unk01ff8be0 *mUnk_10;
-    /* 14 */ u8 pad_14[5];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
-} Unk01ff8be0;
-
 typedef struct Unk02059950T {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mUnk_04[20];
@@ -33,7 +25,7 @@ typedef struct Unk02059950T {
 
 void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode);
 void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode);
-void func_020598e0(u32 *a, Unk01ff8be0 *b);
+void func_020598e0(u32 *a, NNSG3dAnmObj *b);
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat);
 void func_02059b58(s32 a);
 BOOL NNS_G3dResDefaultSetup(u32 *file);

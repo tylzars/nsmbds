@@ -4,46 +4,46 @@
 #include "code_0205a390.h"
 #include "code_0205a670.h"
 
-extern u32 data_020853e0;
-extern u32 data_020853ec;
+extern NNSG3dFuncAnm data_020853e0;
+extern NNSG3dFuncAnm data_020853ec;
 
 
-void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
+void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
     u32 i;
 
-    pAnmObj->mUnk_0c = data_020853e0;
-    pAnmObj->mUnk_19 = pResMdl->mUnk_17;
-    pAnmObj->mUnk_08 = pResAnm;
-    for (i = 0; i < pAnmObj->mUnk_19; i++) {
-        pAnmObj->mUnk_1a[i] = i | 0x100;
+    pAnmObj->mFuncAnm = data_020853e0;
+    pAnmObj->mNumMapData = pResMdl->mUnk_17;
+    pAnmObj->mResAnm = pResAnm;
+    for (i = 0; i < pAnmObj->mNumMapData; i++) {
+        pAnmObj->mMapData[i] = i | 0x100;
     }
 }
 
-void NNSi_G3dAnmCalcNsBva(u32 *a, Unk0205be40B *b, u32 c) {
+void NNSi_G3dAnmCalcNsBva(u32 *a, NNSG3dAnmObj *b, u32 c) {
     Unk0205be40F *f;
     u32 i;
 
-    f = b->mUnk_08;
-    i = (b->mUnk_00 >> 12) * f->mUnk_06 + c;
+    f = b->mResAnm;
+    i = (b->mFrame >> 12) * f->mUnk_06 + c;
     *a = f->mUnk_0c[i >> 5] & (1 << (i & 31));
 }
 
-void NNSi_G3dAnmObjInitNsBtp(Unk0205bd90 *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl) {
+void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mUnk_0c = data_020853ec;
-    pAnmObj->mUnk_19 = pResMdl->mUnk_18;
-    pAnmObj->mUnk_08 = pResAnm;
-    MIi_CpuClear16(0, pAnmObj->mUnk_1a, pAnmObj->mUnk_19 * 2);
+    pAnmObj->mFuncAnm = data_020853ec;
+    pAnmObj->mNumMapData = pResMdl->mUnk_18;
+    pAnmObj->mResAnm = pResAnm;
+    MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_0d) {
         u8 *q = (u8 *) pResAnm + 12 + pResAnm->mUnk_12;
         r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
-            pAnmObj->mUnk_1a[r] = i | 0x100;
+            pAnmObj->mMapData[r] = i | 0x100;
         }
         i++;
     }

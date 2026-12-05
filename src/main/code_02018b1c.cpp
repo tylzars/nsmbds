@@ -89,7 +89,7 @@ void UnkStruct_02019948::func_v2() {
 }
 
 void UnkStruct_02019948::func_02019934() {
-    func_01ff8e44((struct Unk01ff8e44 *) &mUnk_04);
+    func_01ff8e44(&mUnk_04);
 }
 
 void UnkStruct_02019948::func_02019928() {

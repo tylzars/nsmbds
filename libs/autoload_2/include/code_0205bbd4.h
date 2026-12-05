@@ -32,15 +32,6 @@ typedef struct Unk0205bd90B {
     /* 12 */ u16 mUnk_12;
 } Unk0205bd90B;
 
-typedef struct Unk0205bd90 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[9];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
-} Unk0205bd90;
-
 typedef struct Unk0205bd90C {
     /* 00 */ u8 mUnk_00[8];
     /* 08 */ s32 mUnk_08;
@@ -55,21 +46,6 @@ typedef struct Unk0205be40F {
     /* 0c */ u32 mUnk_0c[1];
 } Unk0205be40F;
 
-typedef struct Unk0205be40B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ Unk0205be40F *mUnk_08;
-} Unk0205be40B;
-
-typedef struct Unk0205be80 {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ void *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u8 mUnk_10[9];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
-} Unk0205be80;
-
 typedef struct Unk0205be80C {
     /* 00 */ u8 mUnk_00[23];
     /* 17 */ u8 mUnk_17;
@@ -78,9 +54,9 @@ typedef struct Unk0205be80C {
 void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx);
 void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMatAnmResult *pResult);
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult);
-void NNSi_G3dAnmObjInitNsBtp(Unk0205bd90 *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl);
-void NNSi_G3dAnmCalcNsBva(u32 *a, Unk0205be40B *b, u32 c);
-void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl);
+void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl);
+void NNSi_G3dAnmCalcNsBva(u32 *a, NNSG3dAnmObj *b, u32 c);
+void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl);
 
 #ifdef __cplusplus
 }

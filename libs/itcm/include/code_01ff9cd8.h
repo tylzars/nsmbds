@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02057b94.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -31,30 +32,8 @@ typedef struct Unk01ff9e04 {
     /* 0c */ u32 mUnk_0c;
 } Unk01ff9e04;
 
-typedef struct Unk01ff9f00 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-} Unk01ff9f00;
-
-typedef struct Unk01ff9ed8 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk01ff9f00 mUnk_04;
-    /* 10 */ Unk01ff9f00 mUnk_10;
-    /* 1c */ u8 pad_1c[0xc];
-    /* 28 */ u8 mUnk_28[0x24];
-    /* 4c */ u8 mUnk_4c[0xc];
-} Unk01ff9ed8;
-
-typedef struct Unk01ffa0fc {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 pad_4[0x2c];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-} Unk01ffa0fc;
-
 typedef struct Unk01ff9eec {
-    /* 00 */ Unk01ff9f00 mUnk_00;
+    /* 00 */ Vec3 mUnk_00;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
@@ -67,9 +46,9 @@ typedef struct JointScaleCommand {
     /* 03 */ u8 mScaleCacheFlags;
 } JointScaleCommand;
 
-void NNSi_G3dSendTexSRTMaya(Unk01ffa0fc *matAnmResult);
-void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *jntAnmResult);
-void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
+void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult);
+void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult);
+void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
                                u32 srtFlags);
 void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c);
 void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *renderState, u32 option);

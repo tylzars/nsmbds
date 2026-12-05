@@ -20,7 +20,6 @@
 #include "code_02057f10.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
-struct Unk01ff8e44;
 struct Unk0205a390;
 struct Unk0205a390K;
 

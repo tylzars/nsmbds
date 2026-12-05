@@ -170,7 +170,7 @@ BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 
 void UnkStruct_021255fc::func_v2() {}
 
 void UnkStruct_021255fc::func_ov130_02125590() {
-    func_01ff8e44((Unk01ff8e44 *) &mUnk_04);
+    func_01ff8e44(&mUnk_04);
 }
 
 void UnkStruct_021255fc::func_ov130_02125584() {

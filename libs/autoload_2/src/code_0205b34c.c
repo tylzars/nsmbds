@@ -4,34 +4,34 @@
 #include "code_0205b558.h"
 #include "code_0205a390.h"
 
-extern u32 data_020853e4;
-extern u32 data_020853f0;
+extern NNSG3dFuncAnm data_020853e4;
+extern NNSG3dFuncAnm data_020853f0;
 
-void NNSi_G3dAnmObjInitNsBma(Unk0205b34cA *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mUnk_0c = data_020853f0;
-    pAnmObj->mUnk_19 = pResMdl->mUnk_18;
-    MIi_CpuClear16(0, pAnmObj->mUnk_1a, pAnmObj->mUnk_19 * 2);
+    pAnmObj->mFuncAnm = data_020853f0;
+    pAnmObj->mNumMapData = pResMdl->mUnk_18;
+    MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_09) {
         u8 *q = (u8 *) pResAnm + 8 + pResAnm->mUnk_0e;
         r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
-            pAnmObj->mUnk_1a[r] = i | 0x100;
+            pAnmObj->mMapData[r] = i | 0x100;
         }
         i++;
     }
 }
 
-static inline s32 func_0205b3e0_inline(Unk0205b3e0B *b) {
-    return *((volatile s32 *) (&b->mUnk_00));
+static inline s32 func_0205b3e0_inline(NNSG3dAnmObj *b) {
+    return *((volatile s32 *) (&b->mFrame));
 }
 
-void NNSi_G3dAnmCalcNsBma(Unk0205b3e0A *pResult, Unk0205b3e0B *pAnmObj, u32 dataIdx) {
+void NNSi_G3dAnmCalcNsBma(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
     Unk0205b3e0F *f;
     u8 *e;
     s32 t;
@@ -40,7 +40,7 @@ void NNSi_G3dAnmCalcNsBma(Unk0205b3e0A *pResult, Unk0205b3e0B *pAnmObj, u32 data
     u32 x;
     u32 y;
     u8 *d;
-    f = pAnmObj->mUnk_08;
+    f = pAnmObj->mResAnm;
     k = f->mUnk_0e;
     t = func_0205b3e0_inline(pAnmObj);
     e = (u8 *) f + 8;
@@ -52,27 +52,27 @@ void NNSi_G3dAnmCalcNsBma(Unk0205b3e0A *pResult, Unk0205b3e0B *pAnmObj, u32 data
     e += n;
     x = GetMatColAnmValue_(f, *((u32 *) e), t);
     y = GetMatColAnmValue_(f, *((u32 *) (e + 4)), t);
-    pResult->mUnk_04 = pResult->mUnk_04 & 0x8000 | x | y << 16;
+    pResult->mPrmMatColor0 = pResult->mPrmMatColor0 & 0x8000 | x | y << 16;
     x = GetMatColAnmValue_(f, *((u32 *) (e + 12)), t);
     y = GetMatColAnmValue_(f, *((u32 *) (e + 8)), t);
-    pResult->mUnk_08 = pResult->mUnk_08 & 0x8000 | y | x << 16;
+    pResult->mPrmMatColor1 = pResult->mPrmMatColor1 & 0x8000 | y | x << 16;
     y = GetMatColAnmuAlphaValue_((const NNSG3dResMatCAnm *) f, *((u32 *) (e + 16)), t);
-    pResult->mUnk_0c = pResult->mUnk_0c & ~0x1f0000 | y << 16;
+    pResult->mPrmPolygonAttr = pResult->mPrmPolygonAttr & ~0x1f0000 | y << 16;
 }
 
-void NNSi_G3dAnmObjInitNsBca(Unk0205b34cA *pAnmObj, Unk0205b34cB *pResAnm, Unk0205b34cC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk0205b34cC *pResMdl) {
     u32 i;
     u16 *q;
 
-    pAnmObj->mUnk_08 = pResAnm;
-    pAnmObj->mUnk_0c = data_020853e4;
-    pAnmObj->mUnk_19 = pResMdl->mUnk_17;
-    MIi_CpuClear16(0, pAnmObj->mUnk_1a, pAnmObj->mUnk_19 * 2);
+    pAnmObj->mResAnm = pResAnm;
+    pAnmObj->mFuncAnm = data_020853e4;
+    pAnmObj->mNumMapData = pResMdl->mUnk_17;
+    MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     if (pResAnm->mUnk_06 > pResMdl->mUnk_17) {
         pResAnm->mUnk_06 = pResMdl->mUnk_17;
     }
     q = pResAnm->mUnk_14;
     for (i = 0; i < pResAnm->mUnk_06; i++) {
-        pAnmObj->mUnk_1a[i] = (*(u32 *) ((u8 *) pResAnm + q[i]) >> 24) | 0x100;
+        pAnmObj->mMapData[i] = (*(u32 *) ((u8 *) pResAnm + q[i]) >> 24) | 0x100;
     }
 }

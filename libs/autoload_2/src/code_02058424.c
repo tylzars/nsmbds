@@ -589,7 +589,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     state->mUnk_00 += n;
 }
 
-void func_020598e0(u32 *a, Unk01ff8be0 *b) {
+void func_020598e0(u32 *a, NNSG3dAnmObj *b) {
     s32 i;
     s32 j;
 
@@ -598,12 +598,12 @@ void func_020598e0(u32 *a, Unk01ff8be0 *b) {
     }
     do {
         j = 0;
-        for (i = 0; i < b->mUnk_19; i++) {
-            if (b->mUnk_1a[i] & 0x100) {
+        for (i = 0; i < b->mNumMapData; i++) {
+            if (b->mMapData[i] & 0x100) {
                 a[i >> 5] |= 1 << (i & 31);
             }
         }
-        b = b->mUnk_10;
+        b = b->mNext;
     } while (b != 0);
 }
 

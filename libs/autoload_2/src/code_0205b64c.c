@@ -2,7 +2,7 @@
 #include "code_02066e64.h"
 #include "code_0205a390.h"
 
-extern u32 data_020853e8;
+extern NNSG3dFuncAnm data_020853e8;
 
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3dMatAnmResult *pResult) {
@@ -48,21 +48,21 @@ void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3d
     pResult->mFlag = f;
 }
 
-void NNSi_G3dAnmObjInitNsBta(Unk0205b34cA *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mUnk_0c = data_020853e8;
-    pAnmObj->mUnk_19 = pResMdl->mUnk_18;
-    MIi_CpuClear16(0, pAnmObj->mUnk_1a, pAnmObj->mUnk_19 * 2);
+    pAnmObj->mFuncAnm = data_020853e8;
+    pAnmObj->mNumMapData = pResMdl->mUnk_18;
+    MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_09) {
         u8 *q = (u8 *) pResAnm + 8 + pResAnm->mUnk_0e;
         r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
-            pAnmObj->mUnk_1a[r] = i | 0x100;
+            pAnmObj->mMapData[r] = i | 0x100;
         }
         i++;
     }
