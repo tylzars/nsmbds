@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-OSThread *func_02065528(OSThreadQueue *a, OSThread *b);
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *a, OSThread *b);
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 u32 OSi_GetUnusedThreadId(void);
 void ThreadInitContext(OSThread *a, void (*b)(u32), u8 *c);

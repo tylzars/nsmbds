@@ -129,7 +129,7 @@ u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a);
 void NNS_SndHandleReleaseSeq(Unk0205d4b0H *handle);
 void NNS_SndHandleInit(Unk0205d4b0H *a);
 void NNS_SndPlayerPauseByPlayerNo(s32 a);
-void func_0205ddb8(Unk0205d4b0H *a, s32 b);
+void NNS_SndPlayerPause(Unk0205d4b0H *a, s32 b);
 void func_0205ddc8(s32 a, s32 b, s32 c);
 void func_0205de34(s32 a, s32 b);
 void func_0205de98(Unk0205d4b0H *a, s32 b);

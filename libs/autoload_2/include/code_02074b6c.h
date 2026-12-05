@@ -112,10 +112,10 @@ typedef struct Unk02074b6cO {
     /* 0c */ u8 mUnk_0c;
 } Unk02074b6cO;
 
-s32 func_02074b6c(void);
+s32 MBi_CommParentSendBlock(void);
 void func_02074e30(Unk02074b6cT *a);
 s32 MBi_CommParentSendDLFileInfo(void);
-s32 func_0207507c(u32 a, u16 b);
+s32 MBi_CommParentSendMsg(u32 a, u16 b);
 void func_020750c0(void *a);
 
 #ifdef __cplusplus

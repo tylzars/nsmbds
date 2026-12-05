@@ -19,7 +19,7 @@ extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *
 struct Unk0207a414;
 extern u32 MBi_IsTaskBusy(struct Unk0207a414 *a);
 extern void func_0207a414(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
-extern s32 func_02076c50(s32 a, u16 b, void *c);
+extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 
 u8 data_02085748 = 0xff;
 
@@ -40,11 +40,11 @@ void func_020750c0(void *a) {
     }
 }
 
-s32 func_0207507c(u32 a, u16 b) {
+s32 MBi_CommParentSendMsg(u32 a, u16 b) {
     Unk02074b6cM m;
     m.mUnk_00 = a;
-    func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
-    return func_02076c50(6, b, data_0209804c);
+    MBi_MakeParentSendBuffer((Unk0207c234 *) &m, (u8 *) data_0209804c);
+    return MBi_BlockHeaderEnd(6, b, data_0209804c);
 }
 
 s32 MBi_CommParentSendDLFileInfo(void) {
@@ -88,11 +88,11 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     }
     m.mUnk_00 = 3;
     m.mUnk_02 = sel;
-    p = func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
+    p = MBi_MakeParentSendBuffer((Unk0207c234 *) &m, (u8 *) data_0209804c);
     if (p != 0) {
         MI_CpuCopy8(&data_0209804c->mUnk_1788[sel], p, 228);
     }
-    return func_02076c50(234, mask, data_0209804c);
+    return MBi_BlockHeaderEnd(234, mask, data_0209804c);
 }
 
 void func_02074e30(Unk02074b6cT *a) {
@@ -119,7 +119,7 @@ void func_02074e30(Unk02074b6cT *a) {
     }
 }
 
-s32 func_02074b6c(void) {
+s32 MBi_CommParentSendBlock(void) {
     Unk02074b6cM m;
     Unk02074b6cO o;
     void *p;
@@ -155,7 +155,7 @@ s32 func_02074b6c(void) {
     m.mUnk_00 = 4;
     m.mUnk_02 = data_0209804c->mUnk_1525;
     m.mUnk_04 = data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c0;
-    p = func_0207c660((Unk0207c234 *)&m, (u8 *)data_0209804c);
+    p = MBi_MakeParentSendBuffer((Unk0207c234 *) &m, (u8 *) data_0209804c);
     addr = (o.mUnk_08 - UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
            UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5d0[o.mUnk_0c];
     q = UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5cc;
@@ -187,5 +187,6 @@ s32 func_02074b6c(void) {
         }
         return 21;
     }
-    return func_02076c50(o.mUnk_04 + 6, data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c4, data_0209804c);
+    return MBi_BlockHeaderEnd(o.mUnk_04 + 6, data_0209804c->mUnk_1788[data_0209804c->mUnk_1525].mUnk_5c4,
+                              data_0209804c);
 }

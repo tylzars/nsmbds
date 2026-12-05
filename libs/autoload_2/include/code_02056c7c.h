@@ -91,7 +91,7 @@ void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th
 void NNS_GfdResetFrmPlttVramState(void);
 void NNS_GfdSetFrmPlttVramState(u32 *a);
 void NNS_GfdGetFrmPlttVramState(u32 *a);
-s32 func_02057084(void);
+s32 NNS_GfdFreeFrmPlttVram(void);
 u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
 void *func_02057210(NNSiFndArchiveHeader *a, u32 b);

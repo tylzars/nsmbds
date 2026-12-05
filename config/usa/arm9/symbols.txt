@@ -22,7 +22,7 @@ MIi_UncompressBackward kind:function(arm,size=0xac) addr:0x02000934
 do_autoload kind:function(arm,size=0x78) addr:0x020009e0
 AutoloadCallback kind:function(arm,size=0x4) addr:0x02000a58
 init_cp15 kind:function(arm,size=0xe8) addr:0x02000a5c
-_Z13func_02000b44j kind:function(arm,size=0x4) addr:0x02000b44
+_Z24CARD_GetBackupSectorSizej kind:function(arm,size=0x4) addr:0x02000b44
 BuildInfo kind:data(any) addr:0x02000b48
 _Z13func_02001000v kind:function(arm,size=0x2c) addr:0x02001000
 _Z13func_0200102cj kind:function(arm,size=0x24) addr:0x0200102c

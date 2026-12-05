@@ -18,14 +18,14 @@ struct Unk0207a674;
 extern void MBi_TaskThread(struct Unk0207a674 *argument);
 extern void func_020045ec(void);
 
-void func_0207a5ec(Unk02098080 *a, u32 b) {
+void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
     u32 c;
     u32 d;
 
     c = OS_DisableInterrupts();
     if (data_02098080 == 0) {
         data_02098080 = a;
-        func_0207a5bc(&a->mUnk_c4);
+        MBi_InitTaskInfo(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
         OS_CreateThread(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (a->mUnk_e4 + d), d, 0);
@@ -38,7 +38,7 @@ s32 MBi_IsTaskAvailable(void) {
     return data_02098080 != 0;
 }
 
-void func_0207a5bc(void *a) {
+void MBi_InitTaskInfo(void *a) {
     MI_CpuFill8(a, 0, 0x20);
 }
 
@@ -136,7 +136,7 @@ void func_0207a3ac(void *a) {
     MI_CpuFill8(a, 0, 0x70);
 }
 
-void func_0207a338(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e) {
+void MBi_AttachCacheBuffer(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e) {
     u32 f;
     Unk0207a294E *g;
     Unk0207a294E *h;

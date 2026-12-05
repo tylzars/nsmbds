@@ -7,7 +7,7 @@ extern "C" {
 #endif
 
 s32 WM_StartParent(void (*a)(void *));
-s32 func_020708d4(void (*a)(void *), u32 b);
+s32 WMi_StartParentEx(void (*a)(void *), u32 b);
 
 #ifdef __cplusplus
 }

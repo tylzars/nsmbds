@@ -16,7 +16,7 @@ extern u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 extern s32 OS_TryLockCartridge(u16 lockID);
 extern s32 OS_UnLockCartridge(u16 a);
 
-u8 func_0207c2b4(void *a, void *b) {
+u8 MBi_SendRequestDataPiece(void *a, void *b) {
     data_02098090 = (data_02098090 + 1) % data_02098098.mUnk_04;
     MI_CpuCopy8((u8 *) b + data_02098090 * data_02098098.mUnk_00, a, data_02098098.mUnk_00);
     return data_02098090;
@@ -123,7 +123,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     return r;
 }
 
-u8 *func_0207c660(Unk0207c234 *a, u8 *b) {
+u8 *MBi_MakeParentSendBuffer(Unk0207c234 *a, u8 *b) {
     u8 *c = b;
 
     *c++ = a->mUnk_00;
@@ -146,7 +146,7 @@ u8 *func_0207c660(Unk0207c234 *a, u8 *b) {
     return c;
 }
 
-void func_0207c6e8(s32 a) {
+void MBi_ClearParentPieceBuffer(s32 a) {
     if (data_02098094 == 0) {
         return;
     }

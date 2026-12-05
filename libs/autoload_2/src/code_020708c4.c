@@ -4,7 +4,7 @@
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 
-s32 func_020708d4(void (*a)(void *), u32 b) {
+s32 WMi_StartParentEx(void (*a)(void *), u32 b) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -24,5 +24,5 @@ s32 func_020708d4(void (*a)(void *), u32 b) {
 }
 
 s32 WM_StartParent(void (*a)(void *)) {
-    return func_020708d4(a, 1);
+    return WMi_StartParentEx(a, 1);
 }

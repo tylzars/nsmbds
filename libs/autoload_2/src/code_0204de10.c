@@ -24,7 +24,7 @@ s32 func_0204e87c(s32 a, s32 b) {
         return 0;
     }
     if (func_0204e3f8()) {
-        func_0205ddb8(&data_0208fc08[data_0208fbf8].mUnk_00, 0);
+        NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, 0);
         i = data_0208fbf8;
         data_0208fc08[i].mUnk_04 = 0;
         NNS_SndPlayerMoveVolume(&data_0208fc08[i].mUnk_00, data_0208fbf4, a);
@@ -67,7 +67,7 @@ s32 func_0204e5ac(s32 a) {
         data_0208fbcc = -1;
     } else if (func_0204e3f8()) {
         if (data_0208fc08[i].mUnk_04 != 0) {
-            func_0205ddb8(&data_0208fc08[i].mUnk_00, 0);
+            NNS_SndPlayerPause(&data_0208fc08[i].mUnk_00, 0);
         }
     }
     data_0208fc08[i].mUnk_04 = 0;
@@ -128,7 +128,7 @@ void func_0204e47c(s32 a) {
     if (!func_0204e3f8()) {
         return;
     }
-    func_0205ddb8(&data_0208fc08[data_0208fbf8].mUnk_00, a);
+    NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, a);
     data_0208fc08[data_0208fbf8].mUnk_04 = a;
     NNS_SndPlayerPauseByPlayerNo(a);
 }

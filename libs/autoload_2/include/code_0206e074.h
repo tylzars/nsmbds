@@ -31,7 +31,7 @@ s32 CARD_WaitRomAsync(void);
 void CARD_Init(void);
 void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg, s32 isAsync);
 void CARDi_ReadRomSyncCore(void *taskCommon);
-u32 func_0206eb78(void);
+u32 CARDi_ReadRomIDCore(void);
 void CARDi_ReadCard(CARDRomStat *romStat);
 u32 CARDi_TryReadCardDma(CARDRomStat *romStat);
 void CARDi_OnReadCard(void);

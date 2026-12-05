@@ -15,7 +15,7 @@
 #include "autoload_3/data_02096900.h"
 #include "autoload_3/data_02094264.h"
 
-extern void func_02000b44(u32 a);
+extern void CARD_GetBackupSectorSize(u32 a);
 extern void func_020045ec(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
@@ -44,7 +44,7 @@ static inline void func_0206ee38_inline(void) {
     void (*e)(void *a);
     void *f;
     u32 g;
-    CARDi_CheckPulledOutCore(func_0206eb78());
+    CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
     d->mCmd->mUnk_00 = 0;
     e = d->mCallback;
     f = d->mCallbackArg;
@@ -184,7 +184,7 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
     }
 }
 
-u32 func_0206eb78(void) {
+u32 CARDi_ReadRomIDCore(void) {
     CARDi_SetRomOp(0xb8000000, 0);
     reg_MI_MCCNT1 = (SYSTEM_WORK->mRomHeader.mRomCtrl & ~0x7000000 | 0xa7000000) & ~0x1fff;
     while ((reg_MI_MCCNT1 & 0x800000) == 0) {
@@ -274,7 +274,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     void (*j)(void *common);
     void *k;
     u32 l;
-    func_02000b44(0x02000b6c);
+    CARD_GetBackupSectorSize(0x02000b6c);
     e = common->mBackupCachePageBuf;
     f = 0x100;
     g = 9;
@@ -335,7 +335,7 @@ s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *ca
     CARDiCommon *const p = &data_020962e0;
     u32 j;
     u32 k = 0x02000b6c;
-    func_02000b44(k);
+    CARD_GetBackupSectorSize(k);
     j = OS_DisableInterrupts();
     while (p->mFlag & 4) {
         OS_SleepThread(&p->mBusyQ);
@@ -370,7 +370,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     void (*d)(void *type);
     void *e;
 
-    func_02000b44(0x02000b6c);
+    CARD_GetBackupSectorSize(0x02000b6c);
     if (type == 0) {
         func_020045ec();
     }

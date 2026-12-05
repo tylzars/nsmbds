@@ -440,7 +440,7 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8.mFlag & 1) {
-            MTX_Copy43To44_((const MtxFx43 *) (func_02057f50()), (MtxFx44 *) t1);
+            MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
         } else if (data_027e00c8.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
@@ -544,7 +544,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (data_027e00c8.mFlag & 1) {
-            MTX_Copy43To44_((const MtxFx43 *) (func_02057f50()), (MtxFx44 *) t1);
+            MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
         } else if (data_027e00c8.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);

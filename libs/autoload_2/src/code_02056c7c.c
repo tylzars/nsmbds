@@ -209,7 +209,7 @@ void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault) {
     NNS_GfdResetFrmPlttVramState();
     if (useAsDefault != 0) {
         data_02085340 = NNS_GfdAllocFrmPlttVram;
-        data_02085344 = func_02057084;
+        data_02085344 = NNS_GfdFreeFrmPlttVram;
     }
 }
 
@@ -285,7 +285,7 @@ u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom) {
     return 0;
 }
 
-s32 func_02057084(void) {
+s32 NNS_GfdFreeFrmPlttVram(void) {
     return 0;
 }
 

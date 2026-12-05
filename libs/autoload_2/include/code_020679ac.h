@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_020679ac(u32 a, u32 b);
+void SND_SetPlayerGlobalVariable(u32 a, u32 b);
 
 #ifdef __cplusplus
 }

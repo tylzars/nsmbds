@@ -44,7 +44,7 @@ void func_020798c4(WirelessMessage *a) {
                 data_02098048->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(8, func_020708d4((void (*)(void *))func_020798c4, data_02085768));
+            func_02078384(8, WMi_StartParentEx((void (*)(void *)) func_020798c4, data_02085768));
             return;
         case 8:
             if (a->mResultCode != 0) {

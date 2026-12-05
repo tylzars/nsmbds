@@ -553,7 +553,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A loop reading an element and the next one through full offsets from `this`, no base pointer made before it -> one
   counter declared first and shared by the loops, the next element as `(array + 1)[i]` (UnkStruct_02188844::func_v0).
 - A loop over an array member with both `add r, p, #off` outside it and `[base, index]` inside -> a local pointer to the
-  array set before the result variable and declared before the counter (func_02074b6c).
+  array set before the result variable and declared before the counter (MBi_CommParentSendBlock).
 - A field array in `this` stepped by its element size, its address made among the values loaded before the loop -> a
   declared pointer, `T *p = mUnk_NN;`, before those locals, `for (...; p++, i++)`; the increment order follows the two
   in the for (UnkStruct_021446e4::func_v0).

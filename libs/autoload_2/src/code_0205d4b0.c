@@ -19,14 +19,14 @@ typedef void (*SNDAlarmHandler)(void *);
 extern s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
 extern void SND_SetPlayerVolume(s32 a, s32 b);
 extern void SND_StopSeq(s32 a);
-extern void func_02067a54(u32 a, u32 b);
+extern void SND_PauseSeq(u32 a, u32 b);
 extern void SND_PrepareSeq(s32 a, const void *b, u32 c, const void *d);
 extern void SND_SetTrackAllocatableChannel(s32 a, u32 b, u32 c);
 extern s32 SND_GetCurrentCommandTag(void);
 extern u32 SND_GetPlayerStatus(void);
 extern u32 SND_IsFinishedCommandTag(u32 tag);
 extern void SND_StartPreparedSeq(s32 a);
-extern void func_020679ac(u32 a, u32 b);
+extern void SND_SetPlayerGlobalVariable(u32 a, u32 b);
 extern void SND_SetPlayerLocalVariable(s32 a, s32 b, s32 c);
 extern void SND_SetPlayerTempoRatio(s32 a, s32 b);
 extern void SND_SetTrackPan(s32 a, u32 b, s32 c);
@@ -146,7 +146,7 @@ void NNSi_SndPlayerPause(NNSSndSeqPlayer *a, s32 b) {
     if (b == a->mPauseFlag) {
         return;
     }
-    func_02067a54(a->mPlayerNo, b);
+    SND_PauseSeq(a->mPlayerNo, b);
     a->mPauseFlag = b;
 }
 
@@ -287,7 +287,7 @@ void NNSi_SndPlayerInit(void) {
 }
 
 s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b) {
-    func_020679ac(a, b);
+    SND_SetPlayerGlobalVariable(a, b);
     return 1;
 }
 
@@ -420,7 +420,7 @@ void NNS_SndPlayerPauseByPlayerNo(s32 a) {
     } while (n != 0);
 }
 
-void func_0205ddb8(Unk0205d4b0H *a, s32 b) {
+void NNS_SndPlayerPause(Unk0205d4b0H *a, s32 b) {
     NNSi_SndPlayerPause(a->mUnk_00, b);
 }
 

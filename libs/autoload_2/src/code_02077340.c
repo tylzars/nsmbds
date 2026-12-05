@@ -35,14 +35,14 @@ extern Unk02098060 data_02098060;
 extern u16 *data_02085764;
 
 extern void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex);
-extern void func_02076e18(s32 a);
+extern void MBi_LockScanTarget(s32 a);
 extern void func_020772c4(s32 a);
 extern void func_02077274(s32 a);
 extern void func_020771b4(u8 *a);
 extern void MBi_RecvVolatBeacon(s32 entryIndex);
 extern void func_020770cc(s32 a);
-extern void func_02076da8(void);
-extern void func_02076d50(s32 a);
+extern void MBi_UnlockScanTarget(void);
+extern void MB_DeleteRecvGameInfo(s32 a);
 extern u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 extern s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid,
                           u8 attr);
@@ -161,7 +161,7 @@ u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren) {
     return 1;
 }
 
-s32 func_02078adc(void) {
+s32 MBi_StartCommon(void) {
     s32 a;
 
     data_02098048->mUnk_528 = 0;
@@ -186,7 +186,7 @@ s32 func_02078adc(void) {
     return 0;
 }
 
-s32 func_020788c8(u16 a) {
+s32 MBi_StartParentCore(u16 a) {
     u32 b;
     u32 c;
     s32 d;
@@ -216,7 +216,7 @@ s32 func_020788c8(u16 a) {
     data_02098048->mUnk_036 = data_02098048->mUnk_502;
     data_02098048->mUnk_51a = (((data_02098048->mUnk_036 + 14) * 15 + 41) & ~31) << 1;
     MB_InitSendGameInfoStatus();
-    d = func_02078adc();
+    d = MBi_StartCommon();
     OS_RestoreInterrupts(b);
     data_0209804c->mUnk_74c8 = PXI_IsCallbackReady(15, 1);
     return d;
@@ -224,10 +224,10 @@ s32 func_020788c8(u16 a) {
 
 s32 MB_StartParent(u16 a) {
     data_0209804c->mUnk_1320 = 0;
-    return func_020788c8(a);
+    return MBi_StartParentCore(a);
 }
 
-s32 func_02078868(void) {
+s32 MBi_CallReset(void) {
     s32 a;
 
     a = WM_Reset(data_02098048->mUnk_508);
@@ -239,10 +239,10 @@ s32 func_02078868(void) {
 }
 
 void func_0207885c(void) {
-    func_02078868();
+    MBi_CallReset();
 }
 
-u32 func_020787d4(void) {
+u32 MBi_CommEnd(void) {
     u32 a;
     u32 b;
 
@@ -255,7 +255,7 @@ u32 func_020787d4(void) {
             func_0207a3c0(func_0207885c);
             a = 0;
         } else {
-            a = func_02078868();
+            a = MBi_CallReset();
         }
     }
     OS_RestoreInterrupts(b);
@@ -269,7 +269,7 @@ void func_02078794(void) {
     if (data_0209804c->mUnk_1320 != 0) {
         func_020045ec();
     }
-    func_020787d4();
+    MBi_CommEnd();
     OS_RestoreInterrupts(a);
 }
 
@@ -293,7 +293,7 @@ void func_020785e8(u32 a) {
     data_0209804c->mUnk_148a[(s32) (a - 1)] = 0;
     MI_CpuFill8(&data_0209804c->mUnk_14a8[(s32) (a - 1)], 0, 4);
     MI_CpuFill8(data_0209804c->mUnk_1340[(s32) (a - 1)], 0, 22);
-    func_0207c6e8(a);
+    MBi_ClearParentPieceBuffer(a);
     data_0209804c->mUnk_1754[(s32) (a - 1)] = 0;
     d = data_0209804c->mUnk_1526[(s32) (a - 1)];
     if (d != -1) {
@@ -474,7 +474,7 @@ s32 mystrlen(const u16 *a) {
     return b;
 }
 
-void func_020780b8(Unk02077340 *a) {
+void MB_AddGameInfo(Unk02077340 *a) {
     Unk02077340 *b;
 
     b = data_02097ee8.mUnk_00;
@@ -672,15 +672,15 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     }
 }
 
-void func_02077a34(void) {
+void MB_InitRecvGameInfoStatus(void) {
     MIi_CpuClearFast(0, (u32 *)data_02097edc, 0x5910);
     data_02097edc->mUnk_0c = 1;
 }
 
-u32 func_0207796c(u32 a, u16 b, void *c) {
+u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
     s32 d;
     Unk02097ed8 *e;
-    if (func_02077944(c) == 0) {
+    if (MBi_CheckMBParent(c) == 0) {
         return 0;
     }
     MIi_CpuCopy16(c, &data_02097f80, 0xc0);
@@ -699,7 +699,7 @@ u32 func_0207796c(u32 a, u16 b, void *c) {
     return 1;
 }
 
-u32 func_02077944(Unk02077768 *a) {
+u32 MBi_CheckMBParent(Unk02077768 *a) {
     if ((a->mUnk_4b & 2) == 0 || a->mUnk_40 != 1) {
         return 0;
     }
@@ -729,7 +729,7 @@ s32 func_02077768(Unk02077768 *a, void (*b)(s32, void *, s32)) {
             f->mUnk_4c0.mUnk_04[3] == a->mUnk_04[3] && f->mUnk_4c0.mUnk_04[4] == a->mUnk_04[4] &&
             f->mUnk_4c0.mUnk_04[5] == a->mUnk_04[5] && c->mUnk_10[i].mUnk_4b5 == d->mUnk_04b) {
             if ((c->mUnk_04 & 1 << i) == 0) {
-                func_02076e18(i);
+                MBi_LockScanTarget(i);
             }
             return i;
         }
@@ -741,7 +741,7 @@ s32 func_02077768(Unk02077768 *a, void (*b)(s32, void *, s32)) {
             MIi_CpuCopy16(a, &c->mUnk_10[i].mUnk_4c0, 0xc0);
             data_02097edc->mUnk_10[i].mUnk_4b3 = data_02097ed8->mUnk_05;
             data_02097edc->mUnk_00 |= (u16) (1 << i);
-            func_02076e18(i);
+            MBi_LockScanTarget(i);
             return i;
         }
     }
@@ -766,7 +766,7 @@ void func_02077670(s32 a, void (*b)(s32, void *, s32)) {
         }
         c->mUnk_04 |= e;
         data_02097edc->mUnk_02 |= e;
-        func_02076da8();
+        MBi_UnlockScanTarget();
         if (b != 0) {
             b(1, d, a);
         }
@@ -803,7 +803,7 @@ void func_020774e4(void (*a)(s32, s32, s32), s32 b) {
                     c = 1;
                 }
                 data_02097edc->mUnk_00 &= ~d;
-                func_02076d50(i);
+                MB_DeleteRecvGameInfo(i);
             }
         }
     }
@@ -823,7 +823,7 @@ void func_020774e4(void (*a)(s32, s32, s32), s32 b) {
     }
     if (c != 0) {
         data_02097edc->mUnk_08 = 0;
-        func_02076da8();
+        MBi_UnlockScanTarget();
     }
 }
 
@@ -863,5 +863,5 @@ void func_02077340(Unk02077768 *a, s32 b) {
     }
     MB_DeleteRecvGameInfoWithoutBssdesc(b);
     MIi_CpuCopy16(a, &data_02097edc->mUnk_10[b].mUnk_4c0, 0xc0);
-    func_02076e18(b);
+    MBi_LockScanTarget(b);
 }

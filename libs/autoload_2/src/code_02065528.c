@@ -41,7 +41,7 @@ void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
     }
 }
 
-OSThread *func_02065528(OSThreadQueue *a, OSThread *b) {
+OSThread *OSi_RemoveSpecifiedLinkFromQueue(OSThreadQueue *a, OSThread *b) {
     OSThread *c = a->mHead;
     OSThread *d = c;
     OSThread *e;

@@ -30,7 +30,7 @@ alias _Z13func_0201413cP18UnkStruct_020076ac _ZN18UnkStruct_020076acD1Ev 0
 
 
 
-alias func_02000b44 _Z13func_02000b44j 0
+alias CARD_GetBackupSectorSize _Z24CARD_GetBackupSectorSizej 0
 
 alias _ZN18UnkStruct_02016614C2Ev _ZN18UnkStruct_02016614C1Ev 0
 

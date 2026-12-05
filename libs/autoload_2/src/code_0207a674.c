@@ -17,8 +17,8 @@ extern void DC_WaitWriteBufferEmpty(void);
 extern s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void func_020774e4(void (*a)(s32, s32, s32), s32 b);
-extern u32 func_0207796c(u32 a, u16 b, void *c);
-extern void func_02077a34(void);
+extern u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c);
+extern void MB_InitRecvGameInfoStatus(void);
 extern void func_02078358(u32 a, u32 b);
 extern void func_02078374(void *a);
 
@@ -127,38 +127,38 @@ void MBFi_CommChildSendData(void) {
         l.mUnk_1c = data_02098088->mUnk_5f0c;
         MI_CpuCopy8(data_02098088->mUnk_05c4, l.mUnk_04, 22);
         m.mUnk_00 = 7;
-        m.mUnk_02 = func_0207c2b4(m.mUnk_03, &l);
+        m.mUnk_02 = MBi_SendRequestDataPiece(m.mUnk_03, &l);
         if (MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0) == 0) {
             return;
         }
-        func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 7:
         m.mUnk_00 = 8;
         MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
-        func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 9:
         m.mUnk_00 = 10;
         MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
-        func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 10:
         m.mUnk_00 = 11;
         MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
-        func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 8:
         break;
     default:
         m.mUnk_00 = 0;
         MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
-        func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
+        MBi_MPSendToParent(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     }
 }
 
-void func_0207aa2c(Unk0207aa2c *a) {
+void MBFi_CommChildRecvData(Unk0207aa2c *a) {
     Unk0207c234 m;
 
     func_0207c234(&m, a->mUnk_0c);
@@ -167,44 +167,44 @@ void func_0207aa2c(Unk0207aa2c *a) {
         if (data_02098088->mUnk_5f0e != 2) {
             return;
         }
-        func_0207b4e8(5, 0);
+        MBFi_CommChangeChildState(5, 0);
         break;
     case 2:
         if (data_02098088->mUnk_5f0e != 5) {
             return;
         }
-        func_0207b4e8(6, 0);
+        MBFi_CommChangeChildState(6, 0);
         break;
     case 6:
         if (data_02098088->mUnk_5f0e != 5) {
             return;
         }
-        func_0207b4e8(14, 0);
+        MBFi_CommChangeChildState(14, 0);
         break;
     case 3:
         if (data_02098088->mUnk_5f0e != 5) {
             return;
         }
-        func_0207b4e8(7, 0);
+        MBFi_CommChangeChildState(7, 0);
         break;
     case 4:
         if (data_02098088->mUnk_5f0e == 7) {
-            func_0207b4e8(8, 0);
+            MBFi_CommChangeChildState(8, 0);
         }
         if (data_02098088->mUnk_5f0e != 8) {
             return;
         }
-        func_0207b4e8(9, 0);
+        MBFi_CommChangeChildState(9, 0);
         break;
     case 5:
         if (data_02098088->mUnk_5f0e == 9) {
-            func_0207b4e8(10, 0);
+            MBFi_CommChangeChildState(10, 0);
             return;
         }
         if (data_02098088->mUnk_5f0e != 10) {
             return;
         }
-        func_0207bcc0();
+        MBi_WMDisconnect();
         break;
     case 0:
         break;
@@ -214,16 +214,16 @@ void func_0207aa2c(Unk0207aa2c *a) {
 void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
     switch (a) {
         case 11:
-            func_0207b4e8(3, 0);
+            MBFi_CommChangeChildState(3, 0);
             break;
 
         case 6:
-            func_0207b4e8(2, b);
-            func_0207beb0(data_02098088, &data_02098088->mUnk_0020);
+            MBFi_CommChangeChildState(2, b);
+            MBi_ChildStartMP(data_02098088, &data_02098088->mUnk_0020);
             break;
 
         case 10:
-            func_0207b4e8(4, b);
+            MBFi_CommChangeChildState(4, b);
             break;
 
         case 25:
@@ -231,19 +231,19 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             break;
 
         case 9:
-            func_0207aa2c((Unk0207aa2c *) b);
+            MBFi_CommChildRecvData((Unk0207aa2c *) b);
             break;
 
         case 15:
             if (data_02098088->mUnk_5f0e == 10) {
-                func_0207b4e8(11, 0);
+                MBFi_CommChangeChildState(11, 0);
             } else {
-                func_0207b4e8(12, 0);
+                MBFi_CommChangeChildState(12, 0);
             }
             if (data_02098088->mUnk_5f04 == 0) {
                 return;
             }
-            func_0207b57c();
+            MBFi_EndComplete();
             break;
 
         case 41:
@@ -342,10 +342,10 @@ s32 MB_FakeEntryToParent(u32 a) {
     data_02098088->mUnk_5f08 = p->mUnk_4b8;
     data_02098088->mUnk_5f0c = p->mUnk_4b5;
     MBi_WMSetBuffer(&data_02098088->mUnk_05a0);
-    func_0207c1bc(MBFi_WMCallback);
-    func_0207b4e8(1, 0);
+    MBi_WMSetCallback(MBFi_WMCallback);
+    MBFi_CommChangeChildState(1, 0);
     MI_CpuCopy8(&p->mUnk_4c0, &data_02098088->mUnk_04c0, 0xc0);
-    func_0207c0d4(&data_02098088->mUnk_04c0);
+    MBi_WMStartConnect(&data_02098088->mUnk_04c0);
     return 1;
 }
 
@@ -356,10 +356,10 @@ void MBFi_StateOutEndScan(Unk0207b298 *a) {
     }
     data_02098088->mUnk_5efc = 0;
     if (data_02098088->mUnk_5f04 != 0) {
-        func_0207b57c();
+        MBFi_EndComplete();
         return;
     }
-    func_0207b238(3, 0, 0);
+    MBFi_ScanCallback(3, 0, 0);
 }
 
 void MBFi_StateInEndScan(void) {
@@ -391,17 +391,17 @@ s32 RotateChannel(void) {
     return 1;
 }
 
-void func_0207b124(s32 a, Unk0207af04 *b, u16 c) {
+void MBFi_CommBeaconRecvCallback(s32 a, Unk0207af04 *b, u16 c) {
     switch (a) {
     case 0:
     case 2:
     case 4:
         break;
     case 1:
-        func_0207b238(0, b, c);
+        MBFi_ScanCallback(0, b, c);
         break;
     case 3:
-        func_0207b238(1, b, c);
+        MBFi_ScanCallback(1, b, c);
         break;
     }
 }
@@ -436,7 +436,7 @@ void MBFi_ScanErrorCallback(u16 a, u16 b) {
     data_02098088->mUnk_05dc(2, &m);
 }
 
-void func_0207b238(s32 a, Unk0207af04 *b, u16 c) {
+void MBFi_ScanCallback(s32 a, Unk0207af04 *b, u16 c) {
     Unk0207b238 m;
 
     if (data_02098088->mUnk_05dc == 0) {
@@ -464,11 +464,11 @@ void func_0207b298(Unk0207b298 *a) {
     case 5:
         if (a->mUnk_3c == data_02098088->mUnk_05e4) {
             DC_InvalidateRange(&data_02098088->mUnk_04c0, 0xc0);
-            func_0207796c((u32) (func_0207b124), a->mUnk_12, &data_02098088->mUnk_04c0);
-            func_020774e4((void (*)(s32, s32, s32)) func_0207b124, 1);
+            MB_RecvGameInfoBeacon((u32) (MBFi_CommBeaconRecvCallback), a->mUnk_12, &data_02098088->mUnk_04c0);
+            func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
         }
     case 4:
-        func_020774e4((void (*)(s32, s32, s32)) func_0207b124, 0);
+        func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
         if (data_02098088->mUnk_5ef8 != 0) {
             func_0207b37c();
         } else {
@@ -522,7 +522,7 @@ void func_0207b474(void *a, u32 b) {
     func_0207b37c();
 }
 
-void func_0207b4e8(s32 a, void *b) {
+void MBFi_CommChangeChildState(s32 a, void *b) {
     u32 e = OS_DisableInterrupts();
 
     data_02098088->mUnk_5f0e = a;
@@ -543,11 +543,11 @@ s32 func_0207b570(void) {
     return 0x5f20;
 }
 
-void func_0207b57c(void) {
+void MBFi_EndComplete(void) {
     data_02098084 = 0;
     data_02098088->mUnk_5f04 = 0;
     MBi_WMClearCallback();
-    func_0207b4e8(20, 0);
+    MBFi_CommChangeChildState(20, 0);
 }
 
 void func_0207b5c4(void) {
@@ -564,7 +564,7 @@ void func_0207b5c4(void) {
         if (data_02098088->mUnk_5efc != 0) {
             return;
         }
-        func_0207b57c();
+        MBFi_EndComplete();
         break;
     case 1:
     case 2:
@@ -573,17 +573,17 @@ void func_0207b5c4(void) {
     case 6:
     case 14:
     case 19:
-        func_0207bab8();
+        MBi_WMReset();
         break;
     case 5:
     case 7:
     case 8:
     case 9:
-        func_0207bcc0();
+        MBi_WMDisconnect();
         break;
     case 11:
     case 12:
-        func_0207b57c();
+        MBFi_EndComplete();
         break;
     case 10:
         break;
@@ -603,7 +603,7 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
     a->mUnk_5f0e = 0;
     MI_CpuCopy8(b, data_02098088->mUnk_05c4, 22);
     func_02078374(data_02098088->mUnk_05e8);
-    func_02077a34();
+    MB_InitRecvGameInfoStatus();
     func_02078358((u32) (MBFi_ScanLock), (u32) (MBFi_ScanUnlock));
 }
 
@@ -631,7 +631,7 @@ void func_0207b7b0(Unk0207b298 *a) {
     }
 }
 
-s32 func_0207b868(s32 a, u16 b, void *c) {
+s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     s32 r;
 
     DC_FlushRange(c, 4);
@@ -681,7 +681,7 @@ s32 IsSendEnabled(void) {
     return r;
 }
 
-void func_0207ba28(Unk0207b298 *a) {
+void MBi_WMStateOutReset(Unk0207b298 *a) {
     Unk0207b1ec m;
     Unk0207c1e4 *p;
     u16 v = a->mUnk_02;
@@ -702,9 +702,9 @@ void func_0207ba28(Unk0207b298 *a) {
     }
 }
 
-void func_0207bab8(void) {
+void MBi_WMReset(void) {
     Unk0207b1ec m;
-    s32 r = WM_Reset((WirelessMessageCallback)func_0207ba28);
+    s32 r = WM_Reset((WirelessMessageCallback) MBi_WMStateOutReset);
     Unk0207c1e4 *p;
 
     if (r == 2) {
@@ -719,7 +719,7 @@ void func_0207bab8(void) {
     p->mUnk_00(255, &m);
 }
 
-void func_0207bb24(Unk0207b298 *a) {
+void MBi_WMStateOutDisconnect(Unk0207b298 *a) {
     Unk0207b1ec m;
     Unk0207c1e4 *p;
     u16 v;
@@ -743,9 +743,9 @@ void func_0207bb24(Unk0207b298 *a) {
     }
 }
 
-void func_0207bbb8(void) {
+void MBi_WMStateInDisconnect(void) {
     Unk0207b1ec m;
-    s32 r = WM_Disconnect((void (*)(void *))((void (*)(void *)) func_0207bb24), 0);
+    s32 r = WM_Disconnect((void (*)(void *))((void (*)(void *)) MBi_WMStateOutDisconnect), 0);
     Unk0207c1e4 *p;
 
     if (r == 2) {
@@ -761,7 +761,7 @@ void func_0207bbb8(void) {
     p->mUnk_00(255, &m);
 }
 
-void func_0207bc34(Unk0207b298 *a) {
+void MBi_WMStateOutEndMP(Unk0207b298 *a) {
     Unk0207b1ec m;
 
     if (a->mUnk_02 != 0) {
@@ -779,17 +779,17 @@ void func_0207bc34(Unk0207b298 *a) {
         data_0209808c->mUnk_00(256, &m);
     } else {
         data_0209808c->mUnk_1a = 0;
-        func_0207bbb8();
+        MBi_WMStateInDisconnect();
     }
 }
 
-void func_0207bcc0(void) {
+void MBi_WMDisconnect(void) {
     Unk0207b1ec m;
     s32 r;
     Unk0207c1e4 *p;
 
     data_0209808c->mUnk_1c = 1;
-    r = WM_EndMP((WirelessMessageCallback)func_0207bc34);
+    r = WM_EndMP((WirelessMessageCallback) MBi_WMStateOutEndMP);
     if (r == 2) {
         return;
     }
@@ -803,7 +803,7 @@ void func_0207bcc0(void) {
     p->mUnk_00(255, &m);
 }
 
-void func_0207bd48(Unk0207b298 *a) {
+void ChildStateOutStartMP(Unk0207b298 *a) {
     Unk0207b1ec m;
     Unk0207b1ec n;
     u16 v = a->mUnk_02;
@@ -856,7 +856,7 @@ void func_0207bd48(Unk0207b298 *a) {
     }
 }
 
-void func_0207beb0(Unk0207b6e4 *a, void *b) {
+void MBi_ChildStartMP(Unk0207b6e4 *a, void *b) {
     Unk0207b1ec m;
     Unk0207b1ec n;
     s32 r;
@@ -876,7 +876,7 @@ void func_0207beb0(Unk0207b6e4 *a, void *b) {
         return;
     }
     p = data_0209808c;
-    r = func_02070f78((void (*)(void *)) func_0207bd48, b, p->mUnk_12, (u32) a, p->mUnk_10, 1, 0, 0, 0, 1, 1);
+    r = func_02070f78((void (*)(void *)) ChildStateOutStartMP, b, p->mUnk_12, (u32) a, p->mUnk_10, 1, 0, 0, 0, 1, 1);
     if (r == 2) {
         return;
     }
@@ -889,7 +889,7 @@ void func_0207beb0(Unk0207b6e4 *a, void *b) {
     p->mUnk_00(255, &n);
 }
 
-void func_0207bfd4(Unk0207b298 *a) {
+void MBi_WMStateOutStartConnect(Unk0207b298 *a) {
     s32 v;
 
     if (a->mUnk_02 != 0) {
@@ -920,7 +920,7 @@ void func_0207bfd4(Unk0207b298 *a) {
     }
 }
 
-void func_0207c0d4(Unk0207c0d4 *a) {
+void MBi_WMStartConnect(Unk0207c0d4 *a) {
     s32 r;
 
     data_0209808c->mUnk_1a = 0;
@@ -931,7 +931,7 @@ void func_0207c0d4(Unk0207c0d4 *a) {
     data_0209808c->mUnk_16 = a->mUnk_4e;
     data_0209808c->mUnk_18 = data_0209808c->mUnk_14 - 6;
     func_0207c754(data_0209808c->mUnk_16);
-    r = WM_StartConnectEx((void (*)(void *)) func_0207bfd4, (u16 *) a, NULL, 1, 0);
+    r = WM_StartConnectEx((void (*)(void *)) MBi_WMStateOutStartConnect, (u16 *) a, NULL, 1, 0);
     if (r == 2) {
         return;
     }
@@ -940,7 +940,7 @@ void func_0207c0d4(Unk0207c0d4 *a) {
     }
 }
 
-void func_0207c1bc(void *a) {
+void MBi_WMSetCallback(void *a) {
     u32 e = OS_DisableInterrupts();
 
     data_0209808c->mUnk_00 = a;

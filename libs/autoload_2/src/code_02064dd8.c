@@ -160,7 +160,7 @@ void OSi_ExitThread_Destroy(void) {
     OS_DisableScheduler();
     OSi_UnlockAllMutex(a);
     if (a->mQueue != 0) {
-        func_02065528(a->mQueue, a);
+        OSi_RemoveSpecifiedLinkFromQueue(a->mQueue, a);
     }
     OSi_RemoveThreadFromList(a);
     a->mState = 2;

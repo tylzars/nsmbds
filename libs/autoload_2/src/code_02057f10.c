@@ -17,7 +17,7 @@ void calcSrtCameraMtx_(void) {
     MTX_Inverse43(&data_027e00c8.mSrtCameraMtx, &data_027e00c8.mInvSrtCameraMtx);
 }
 
-MtxFx43 *func_02057f50(void) {
+MtxFx43 *MTX_Copy43To44(void) {
     if ((data_027e00c8.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
         data_027e00c8.mFlag |= 0x80;
