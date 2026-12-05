@@ -1664,7 +1664,7 @@ UnkStruct_020391e8 UnkStruct_020d53f8::func_v3() {
 }
 
 UnkStruct_020391e8 UnkStruct_020d53f8::func_v4() {
-    return ((UnkStruct_020391e8 *) &mUnk_10)->func_02045ff4(&mUnk_74->mUnk_04);
+    return mUnk_10.func_02045ff4(&mUnk_74->mUnk_04);
 }
 
 UnkStruct_020391e8 UnkStruct_020d53f8::func_v5() {

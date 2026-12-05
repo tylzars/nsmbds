@@ -19,7 +19,7 @@ void Unk0200bed4A::func_ov127_02099c7c(s32 b, s32 c, void *d) {
 s32 func_ov127_02099d2c(Unk0200bed4A *a, Unk0200bed4A *b, s32 c) {
     s32 n = 1;
     s32 i;
-    Unk0200bed4A *p = (Unk0200bed4A *) b;
+    Unk0200bed4A *p = b;
     for (i = 0; i < 16; i++) {
         b[i].mUnk_00 = a->mUnk_00;
         b[i].mUnk_04 = a->mUnk_04;
