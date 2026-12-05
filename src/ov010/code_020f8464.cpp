@@ -67,13 +67,13 @@ void Unk020f8e78::func_ov010_020f9434(Unk020daf10A *b, s32 c, s32 d, s32 e, s16 
 }
 
 static inline void func_ov010_020f92ac_inline1(s16 a, s16 b, s16 x, s16 y, s16 z) {
-    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_TEXCOORD = a | (b << 16);
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
 
 static inline void func_ov010_020f92ac_inline2(s16 a, s16 b, s16 x, s16 y) {
-    reg_G3_TEXCOORD = (u16) a | ((u16) b << 16);
+    reg_G3_TEXCOORD = a | (b << 16);
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 

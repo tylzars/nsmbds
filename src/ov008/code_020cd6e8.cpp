@@ -2635,7 +2635,7 @@ s32 UnkStruct_020e59dc::func_v0() {
 
 s32 UnkStruct_020e59dc::func_v15() {
     for (s32 i = 0; i < 8; i++) {
-        if (mUnk_120[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov008_020e59b4[i]), 0, 0) == 0) {
+        if (mUnk_120[i].func_02019948(func_02009cb4(data_ov008_020e59b4[i]), 0, 0) == 0) {
             return 0;
         }
     }

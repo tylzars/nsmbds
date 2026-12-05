@@ -56,7 +56,7 @@ BOOL func_02009b94(u32 a);
 void *func_02009bc8(u32 a);
 void *func_02009c14(u32 a, u8 b);
 Unk02022cb4 *func_02009c64(u32 a, u8 b);
-void *func_02009cb4(u32 a);
+NNSG3dResFileHeader *func_02009cb4(u32 a);
 UnkStruct_0203ab60 *func_02009cd4(u32 a);
 void func_02009d30(UnkStruct_0203ab60 *a, s32 b);
 BOOL func_02009d6c(u32 a, UnkStruct_0203ab60 *b, s32 c);

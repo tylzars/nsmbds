@@ -78,7 +78,6 @@ void func_02020544(u32 a);
 
 extern "C" {}
 struct Unk02021bf0;
-Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 BOOL func_ov011_0212bd68(UnkStruct_021284e8 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_021284e8 *a, s32 b);

@@ -218,12 +218,12 @@ UnkStruct_0203ab60 *func_02009cd4(u32 a) {
     return t;
 }
 
-void *func_02009cb4(u32 a) {
+NNSG3dResFileHeader *func_02009cb4(u32 a) {
     UnkStruct_0203ab60 *t;
 
     t = func_02009cd4(a);
     if (t != 0) {
-        return t->mUnk_14;
+        return (NNSG3dResFileHeader *) t->mUnk_14;
     }
     return 0;
 }

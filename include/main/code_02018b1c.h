@@ -8,6 +8,7 @@
 #include "code_0204baf0.h"
 #include "code_02057ba8.h"
 #include "code_0205a70c.h"
+#include "main/code_02008a6c.h"
 struct Unk0205a70c;
 
 struct Unk020daf10A;
@@ -54,7 +55,6 @@ extern const u32 data_02026ae4[];
 
 void func_02018f58(void *a);
 void func_020090f8(u32 a);
-BOOL func_02009190(u32 a, Unk02044cc8 *b);
 BOOL func_02019a88(NNSG3dResTex *a, u32 b, u32 *c);
 BOOL func_02019afc(NNSG3dResTex *a, u32 b, u32 *c);
 

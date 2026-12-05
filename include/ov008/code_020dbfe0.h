@@ -18,7 +18,7 @@ class UnkStruct_020dcea0;
 
 typedef struct Unk020dc284 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 *mUnk_04;
+    /* 04 */ const u16 (*mUnk_04)[2];
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 pad_09[3];
 } Unk020dc284;

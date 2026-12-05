@@ -542,7 +542,7 @@ void func_ov010_020f4588(void *a) {
 
 void func_ov010_020f45a4(void *a, s32 b) {
     if (b != 0) {
-        b = (s32) ((s32) ((u8 *) a + 0x9a4) + b * 8);
+        b = (s32) ((u8 *) a + 0x9a4) + b * 8;
         func_ov010_020f451c((u8 *) a + 4, b);
     } else {
         func_ov010_020f451c((u8 *) a + 4, 0);

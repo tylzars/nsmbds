@@ -43,17 +43,17 @@ BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d) {
         x -= m;
         t = (a ? x - l : x - l);
         h = data_ov000_020cada4[c] + p * 2;
-        if ((u32) (t + p * 2) <= h) {
+        if ((t + p * 2) <= h) {
             k++;
         }
         x = x & data_02085aa4;
-        if ((u32) (x - l + (u32) p * 2) <= h) {
+        if ((x - l + (u32) p * 2) <= h) {
             k++;
         }
-        if ((u32) (x - (l + m) + p * 2u) <= h) {
+        if ((x - (l + m) + p * 2u) <= h) {
             k++;
         }
-        if ((u32) (x - (l - m) + (s32) ((u64) p << 1)) <= h) {
+        if ((x - (l - m) + (s32) ((u64) p << 1)) <= h) {
             k++;
         }
         if (k == 0) {

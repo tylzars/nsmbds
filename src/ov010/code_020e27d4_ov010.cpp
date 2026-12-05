@@ -47,7 +47,7 @@ BOOL func_ov010_020e27d4(void) {
     if (data_ov010_02129438 >= 4) {
         data_ov010_02129438 = data_ov010_02129438 - 4;
     }
-    data_ov010_0212945c.mUnk_06 = (u32) data_ov010_02129444 << 10;
+    data_ov010_0212945c.mUnk_06 = data_ov010_02129444 << 10;
     data_ov010_02129444++;
     if (data_ov010_02129444 >= 0x40) {
         data_ov010_02129444 = 0;
