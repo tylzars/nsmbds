@@ -80,7 +80,7 @@ typedef struct Unk020942b4 {
 
 u32 func_02064dd8(OSThread *a);
 void func_02064de0(OSThread *a, u32 b);
-void OS_SetThreadDestructor(OSThread *a, void (*b)(u32));
+void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(u32));
 u32 OS_EnableScheduler(void);
 u32 OS_DisableScheduler(void);
 void *OS_SetSwitchThreadCallback(void *callback);
@@ -89,14 +89,14 @@ s32 OS_SetThreadPriority(OSThread *thread, u32 prio);
 void func_02064f50(OSThread *a, u32 b);
 s32 func_02064f6c(OSThread *a);
 void OS_WakeupThreadDirect(OSThread *thread);
-void OS_SleepThread(OSThreadQueue *a);
+void OS_SleepThread(OSThreadQueue *queue);
 s32 OS_IsThreadTerminated(OSThread *thread);
 void OS_JoinThread(OSThread *thread);
 void OSi_ExitThread_Destroy(void);
 void OSi_ExitThread(u32 arg);
 void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg);
 void OS_ExitThread(void);
-void OS_CreateThread(OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
+void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u32 stackSize, u32 prio);
 void OS_InitThread(void);
 void OSi_RemoveThreadFromList(OSThread *thread);
 void OSi_InsertThreadToList(OSThread *thread);

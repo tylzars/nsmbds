@@ -19,19 +19,19 @@ s32 SND_GetCurrentCommandTag(void) {
     return r;
 }
 
-u32 SND_IsFinishedCommandTag(u32 a) {
+u32 SND_IsFinishedCommandTag(u32 tag) {
     u32 r;
     u32 s = OS_DisableInterrupts();
     u32 t = data_02094614;
 
-    if (a > t) {
-        if ((a - t) < 0x80000000) {
+    if (tag > t) {
+        if ((tag - t) < 0x80000000) {
             r = 0;
         } else {
             r = 1;
         }
     } else {
-        r = (t - a) < 0x80000000;
+        r = (t - tag) < 0x80000000;
     }
     OS_RestoreInterrupts(s);
     return r;

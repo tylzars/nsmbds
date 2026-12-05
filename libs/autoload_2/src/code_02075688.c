@@ -36,10 +36,10 @@ extern u8 func_020783fc(void);
 extern void func_02077fb8(s32 a, u16 b, s32 c);
 extern s32 func_020783dc(void);
 struct Unk0207825c;
-extern void MBi_MakeGameInfo(struct Unk02077340 *a, struct Unk0207825c *b, void *c);
+extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct Unk0207825c *params, void *record);
 extern void func_020780b8(struct Unk02077340 *a);
 extern s32 func_0207a5d0(void);
-extern void MBi_ClearParentPieceBuffer(void *a);
+extern void func_0207a5bc(void *a);
 struct Unk02098080;
 extern void func_0207a5ec(struct Unk02098080 *a, u32 b);
 
@@ -217,7 +217,7 @@ u16 MBi_calc_cksum(const u16 *data, s32 byteCount) {
     return sum ^ 0xffff;
 }
 
-u32 MB_GetSegmentLength(FSFile *a) {
+u32 MB_GetSegmentLength(FSFile *file) {
     Unk02076b84H buf;
     Unk02076b84H *hdr;
     u32 r;
@@ -225,12 +225,12 @@ u32 MB_GetSegmentLength(FSFile *a) {
 
     hdr = 0;
     r = 0;
-    if (a != 0) {
-        off = a->mPosition - a->mProp.w.mUnk_04;
-        if ((u32) FS_ReadFile(a, &buf, 96) >= 96) {
+    if (file != 0) {
+        off = file->mPosition - file->mProp.w.mUnk_04;
+        if ((u32) FS_ReadFile(file, &buf, 96) >= 96) {
             hdr = &buf;
         }
-        FS_SeekFile(a, off, 0);
+        FS_SeekFile(file, off, 0);
     } else {
         hdr = (Unk02076b84H *) 0x027ffe00;
     }
@@ -452,9 +452,9 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_18 = b;
     data_0209804c->mUnk_1788[idx].mUnk_5cc = &b->mUnk_1e8;
     data_0209804c->mUnk_1788[idx].mUnk_5d0 = b->mUnk_258;
-    if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mUnk_0c != 0) {
+    if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
         if (func_0207a5d0() == 0) {
-            MBi_ClearParentPieceBuffer(&data_0209804c->mUnk_7ce0);
+            func_0207a5bc(&data_0209804c->mUnk_7ce0);
             func_0207a5ec((struct Unk02098080 *) data_0209804c->mUnk_74e0, 2048);
         }
     }
@@ -464,7 +464,7 @@ s32 func_020763ac(u8 *a, Unk02076170B *b) {
     return 1;
 }
 
-void MBi_MakeDownloadFileInfo(Unk02074b6cE *a, Unk02076170B *b) {
+void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source) {
     u32 *t;
     u32 limit;
     Unk02076170S *s;
@@ -472,17 +472,17 @@ void MBi_MakeDownloadFileInfo(Unk02074b6cE *a, Unk02076170B *b) {
     u8 *src;
 
     limit = 0x022c0000;
-    a->mUnk_000 = b->mUnk_024;
-    src = b->mUnk_160;
-    a->mUnk_004 = b->mUnk_034;
+    record->mUnk_000 = source->mUnk_024;
+    src = source->mUnk_160;
+    record->mUnk_004 = source->mUnk_034;
     t = data_020848b0;
-    s = a->mUnk_00c;
+    s = record->mUnk_00c;
     for (i = 0; i < 3; i++) {
-        func_02076170(b, t, s, &limit);
+        func_02076170(source, t, s, &limit);
         s++;
         t++;
     }
-    MI_CpuCopy8(src, a->mUnk_03c, 136);
+    MI_CpuCopy8(src, record->mUnk_03c, 136);
 }
 
 void func_02076170(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d) {
@@ -651,41 +651,41 @@ s32 func_02075f10(s32 a, u32 b, u32 c) {
     return 0;
 }
 
-s32 IsAbleToLoad(s32 a, u32 b, u32 c) {
+s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     u32 e;
 
-    switch (data_020848b0[a]) {
-    case 0:
-    case 2:
-        return func_02075f10(a, b, c);
-    case 1:
-        if (b >= 0x02000000 && b < 0x023fe800) {
-            e = b + c;
-            if (b < 0x02300000) {
-                if (e > 0x02300000) {
-                    return 0;
+    switch (data_020848b0[rangeIndex]) {
+        case 0:
+        case 2:
+            return func_02075f10(rangeIndex, address, size);
+        case 1:
+            if (address >= 0x02000000 && address < 0x023fe800) {
+                e = address + size;
+                if (address < 0x02300000) {
+                    if (e > 0x02300000) {
+                        return 0;
+                    }
                 }
-            }
-            if (e <= 0x02300000) {
-                return 1;
-            }
-            if (e < 0x023fe800) {
-                if (c <= 262144) {
+                if (e <= 0x02300000) {
                     return 1;
                 }
+                if (e < 0x023fe800) {
+                    if (size <= 262144) {
+                        return 1;
+                    }
+                }
+                return 0;
             }
-            return 0;
-        }
-        if (b >= 0x037f8000 && b < 0x0380f000) {
-            e = b + c;
-            if (e <= 0x0380f000) {
-                return 1;
+            if (address >= 0x037f8000 && address < 0x0380f000) {
+                e = address + size;
+                if (e <= 0x0380f000) {
+                    return 1;
+                }
+                return 0;
             }
+            break;
+        default:
             return 0;
-        }
-        break;
-    default:
-        return 0;
     }
     return 0;
 }

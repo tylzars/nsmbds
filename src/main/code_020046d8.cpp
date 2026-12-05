@@ -104,7 +104,7 @@ void func_02004f3c(void) {
     reg_OS_IME = 1;
     ((void (*)(u32)) OS_EnableInterrupts)(1);
     GX_VBlankIntr(1);
-    a = func_02046c88();
+    a = ConnectionMB_IsMultiBootChild();
     func_01ffd0b0();
     func_020046d8();
     PM_Init();
@@ -204,7 +204,7 @@ void func_02004dfc(u32 a) {
 void func_02004d90(s32 p) {
     u32 a;
 
-    a = func_02046c88();
+    a = ConnectionMB_IsMultiBootChild();
     if (a != 0) {
         func_020125e8();
     }

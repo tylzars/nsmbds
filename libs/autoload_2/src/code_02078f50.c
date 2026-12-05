@@ -18,7 +18,7 @@ extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f,
 extern u32 func_0207a1b0(void);
 extern u32 func_020787d4(void);
 extern void func_020045ec(void);
-extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
+extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 
 extern u16 data_0208576c[];
 u16 data_02085760 __attribute__((aligned(4))) = 0xffff;

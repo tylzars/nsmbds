@@ -28,7 +28,7 @@ u32 func_02046c34(void);
 u32 func_02046c44(u32 a);
 u32 func_02046c5c(void);
 u32 func_02046c78(void);
-u32 func_02046c88(void);
+u32 ConnectionMB_IsMultiBootChild(void);
 u32 func_02046ca4(void);
 Unk0208ba40 *func_02046e98(u32 a);
 u32 func_02046ecc(void *a);

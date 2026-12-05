@@ -195,7 +195,7 @@ u32 func_0206eb78(void) {
     return reg_MI_MCD1;
 }
 
-void CARDi_ReadRomSyncCore(void *a) {
+void CARDi_ReadRomSyncCore(void *taskCommon) {
     CARDRomStat *p = &data_02096920;
 
     if (CARDi_ReadFromCache(p) != 0) {
@@ -204,7 +204,7 @@ void CARDi_ReadRomSyncCore(void *a) {
     func_0206ee38_inline();
 }
 
-void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g) {
+void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg, s32 isAsync) {
     CARDRomStat *q = &data_02096920;
     CARDiCommon *const p = &data_020962e0;
     u32 h;
@@ -215,24 +215,24 @@ void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 
     }
 
     p->mFlag |= 4;
-    p->mCallback = e;
-    p->mCallbackArg = f;
+    p->mCallback = callback;
+    p->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(h);
-    p->mDma = a;
-    p->mSrc = (u8 *) (b + data_02096900);
-    p->mDst = (u8 *) c;
-    p->mLen = d;
-    if (a <= 3) {
-        MI_StopDma(a);
+    p->mDma = dma;
+    p->mSrc = (u8 *) (src + data_02096900);
+    p->mDst = (u8 *) dst;
+    p->mLen = len;
+    if (dma <= 3) {
+        MI_StopDma(dma);
     }
     if (CARDi_TryReadCardDma(q) != 0) {
-        if (g != 0) {
+        if (isAsync != 0) {
             return;
         }
         CARD_WaitRomAsync();
         return;
     }
-    if (g != 0) {
+    if (isAsync != 0) {
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
@@ -487,9 +487,9 @@ void func_0206e30c(s32 a) {
     }
 }
 
-void CARDi_SetTask(void (*a)(void *a)) {
+void CARDi_SetTask(void (*task)(void *task)) {
     CARDiCommon *const p = &data_020962e0;
-    void (*b)(void *a) = a;
+    void (*b)(void *task) = task;
     OS_SetThreadPriority(&p->mThread, p->mPriority);
     p->mCurTh = &p->mThread;
     p->mTaskFunc = b;
@@ -501,13 +501,13 @@ static inline s32 CARDi_LockResource_inline(CARDiCommon *p) {
     return *((volatile s32 *) (&p->mLockOwner));
 }
 
-void CARDi_LockResource(u32 a, u32 b) {
+void CARDi_LockResource(u32 owner, u32 target) {
     CARDiCommon *const p = &data_020962e0;
     u32 c = OS_DisableInterrupts();
     s32 d;
     d = CARDi_LockResource_inline(p);
-    if (d == a) {
-        if (p->mLockTarget != b) {
+    if (d == owner) {
+        if (p->mLockTarget != target) {
             func_020045ec();
         }
     } else {
@@ -515,8 +515,8 @@ void CARDi_LockResource(u32 a, u32 b) {
             OS_SleepThread(&p->mLockQueue);
         }
 
-        p->mLockOwner = a;
-        p->mLockTarget = b;
+        p->mLockOwner = owner;
+        p->mLockTarget = target;
     }
     p->mLockRef++;
     p->mCmd->mUnk_00 = 0;

@@ -113,36 +113,36 @@ typedef struct Unk0204f4e0F {
     /* 1c */ u16 mUnk_1c;
 } Unk0204f4e0F;
 
-typedef struct Unk0204f4e0W {
-    /* 00 */ u32 mUnk_0a : 4;
-    /* 00 */ u32 mUnk_0b : 4;
-    /* 00 */ u32 mUnk_0c : 4;
-    /* 00 */ u32 mUnk_0d : 2;
-    /* 00 */ u32 mUnk_0e : 2;
-    /* 00 */ u32 mUnk_0f : 1;
-    /* 00 */ u32 mUnk_g : 1;
-    /* 00 */ u32 mUnk_h : 8;
+typedef struct ParticleTextureParam {
+    /* 00 */ u32 mFormat : 4;
+    /* 00 */ u32 mSizeS : 4;
+    /* 00 */ u32 mSizeT : 4;
+    /* 00 */ u32 mWrapS : 2;
+    /* 00 */ u32 mWrapT : 2;
+    /* 00 */ u32 mColor0Transparent : 1;
+    /* 00 */ u32 mSharesTexture : 1;
+    /* 00 */ u32 mSharedTextureIndex : 8;
     /* 00 */ u32 mUnk_i : 6;
-} Unk0204f4e0W;
+} ParticleTextureParam;
 
-typedef struct Unk0204f4e0X {
+typedef struct ParticleTextureHeader {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ Unk0204f4e0W mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ ParticleTextureParam mImageParam;
+    /* 08 */ s32 mTextureSize;
+    /* 0c */ s32 mPaletteOffset;
+    /* 10 */ s32 mPaletteSize;
     /* 14 */ u8 mUnk_14[8];
-    /* 1c */ s32 mUnk_1c;
-} Unk0204f4e0X;
+    /* 1c */ s32 mBlockSize;
+} ParticleTextureHeader;
 
-typedef struct Unk0204f4e0E {
-    /* 00 */ Unk0204f4e0X *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ Unk0204f4e0W mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-} Unk0204f4e0E;
+typedef struct ParticleTexture {
+    /* 00 */ ParticleTextureHeader *mHeader;
+    /* 04 */ s32 mTextureVramAddr;
+    /* 08 */ s32 mPaletteVramAddr;
+    /* 0c */ ParticleTextureParam mParam;
+    /* 10 */ u16 mWidth;
+    /* 12 */ u16 mHeight;
+} ParticleTexture;
 
 typedef struct Unk0204f4e0P {
     /* 00 */ struct Unk0204f4e0P *mUnk_00;
@@ -163,11 +163,11 @@ typedef struct Unk0204f4e0P {
     /* 38 */ Vec3 mUnk_38;
 } Unk0204f4e0P;
 
-typedef struct Unk0204f4e0B {
+typedef struct ParticleFileHeader {
     /* 00 */ u8 mUnk_00[8];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-} Unk0204f4e0B;
+    /* 08 */ u16 mResCount;
+    /* 0a */ u16 mTexCount;
+} ParticleFileHeader;
 
 typedef struct Unk0204f4e0N {
     /* 00 */ struct Unk0204f4e0N *mUnk_00;
@@ -244,7 +244,7 @@ typedef struct Unk0204f4e0M {
     /* 10 */ Unk0204f4e0L mUnk_10;
     /* 1c */ Unk0204f4e0L mUnk_1c;
     /* 28 */ Unk0204f4e0F *mUnk_28;
-    /* 2c */ Unk0204f4e0E *mUnk_2c;
+    /* 2c */ ParticleTexture *mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
     /* 34 */ u16 mUnk_34;
@@ -261,19 +261,20 @@ typedef struct Unk0204f4e0M {
     /* 48 */ u16 mUnk_48;
 } Unk0204f4e0M;
 
-void SPLManager_Update(Unk0204f4e0M *a);
+void SPLManager_Update(Unk0204f4e0M *mgr);
 s32 func_0204f614(Unk0204f4e0M *a);
 s32 func_0204f628(Unk0204f4e0M *a);
-s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32));
-s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *a, s32 (*b)(s32, s32));
-void SPLManager_LoadResources(Unk0204f4e0M *a, Unk0204f4e0B *b);
-Unk0204f4e0M *SPLManager_Create(void *(*a)(u32), s32 b, s32 c, s32 d, u16 e, u16 f);
+s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
+s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
+void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data);
+Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
+                                u16 maxPolyId);
 s32 func_0204fcb0(s32 a, s32 b);
 s32 func_0204fce4(s32 a, s32 b);
 void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c);
 void func_0204fd34(Unk0204f4e0M *a);
-void SPLManager_DrawChildParticles(Unk0204f4e0M *a);
-void SPLManager_DrawParticles(Unk0204f4e0M *a);
+void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr);
+void SPLManager_DrawParticles(Unk0204f4e0M *mgr);
 
 #ifdef __cplusplus
 }

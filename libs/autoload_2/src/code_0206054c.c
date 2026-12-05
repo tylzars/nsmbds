@@ -10,16 +10,18 @@ extern Unk0205f7fcP data_02093c80[4];
 Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
-extern void NNS_SndStrmStart(NNSSndStrm *a);
+extern void NNS_SndStrmStart(NNSSndStrm *stream);
 extern void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 extern void SNDi_SetSurroundDecay(s32 a);
 extern void NNS_SndCaptureStopEffect(void);
-extern s32 NNS_SndCaptureStartEffect(void *a, s32 b, s32 c, s32 d, s32 e,
-                                     void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
+extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
+                                     void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate,
+                                                      void *interval),
+                                     void *arg);
 
-s32 NNS_SndCaptureStartOutputEffect(void *a, void *b, s32 c) {
-    NNS_SndCaptureChangeOutputEffect(c);
-    return NNS_SndCaptureStartEffect(a, (s32) b, 0, 32000, 2,
+s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type) {
+    NNS_SndCaptureChangeOutputEffect(type);
+    return NNS_SndCaptureStartEffect(buffer, (s32) bufSize, 0, 32000, 2,
                                      (void (*)(void *, void *, s32, s32, void *)) EffectCallback, &data_02085638);
 }
 
@@ -66,22 +68,22 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
     SNDi_SetSurroundDecay(0x3000);
 }
 
-void EffectCallback(void *a, void *b, s32 c, s32 d, Unk02085638 *e) {
-    if (e->mUnk_08 != 0) {
-        e->mUnk_08(a, b, c, d, e->mUnk_0c);
+void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk02085638 *arg) {
+    if (arg->mUnk_08 != 0) {
+        arg->mUnk_08(bufferL, bufferR, len, format, arg->mUnk_0c);
     }
-    e->mUnk_04(a, b, c, e);
-    if (e->mUnk_10 != 0) {
-        e->mUnk_10(a, b, c, d, e->mUnk_14);
+    arg->mUnk_04(bufferL, bufferR, len, arg);
+    if (arg->mUnk_10 != 0) {
+        arg->mUnk_10(bufferL, bufferR, len, format, arg->mUnk_14);
     }
-    DC_FlushRange(a, c);
-    DC_FlushRange(b, c);
+    DC_FlushRange(bufferL, len);
+    DC_FlushRange(bufferR, len);
 }
 
 void func_02060a40(void) {
 }
 
-void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
+void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
     s16 t[2];
     s32 n;
     s32 i;
@@ -91,9 +93,9 @@ void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     s16 *p;
     s16 *q;
 
-    n = c >> 1;
+    n = len >> 1;
     for (i = 0; i < 2; i++) {
-        x = (a + n - 2)[i] - (b + n - 2)[i];
+        x = (bufferL + n - 2)[i] - (bufferR + n - 2)[i];
         if (x < -32768) {
             x = -32768;
         } else if (x > 32767) {
@@ -101,9 +103,9 @@ void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
         }
         t[i] = x;
     }
-    p = &a[n - 1];
-    q = &b[n - 1];
-    for (; p >= a + 2; p--, q--) {
+    p = &bufferL[n - 1];
+    q = &bufferR[n - 1];
+    for (; p >= bufferL + 2; p--, q--) {
         e = p[-2] - q[-2];
         x = p[0] + e;
         y = q[0] - e;
@@ -132,27 +134,27 @@ void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
         }
     }
     for (i = 1; i >= 0; i--) {
-        x = a[i] + d->mUnk_18_w[i];
+        x = bufferL[i] + info->mUnk_18_w[i];
         if (x < -32768) {
             x = -32768;
         } else if (x > 32767) {
             x = 32767;
         }
-        a[i] = x;
-        y = b[i] - d->mUnk_18_w[i];
+        bufferL[i] = x;
+        y = bufferR[i] - info->mUnk_18_w[i];
         if (y < -32768) {
             y = -32768;
         } else if (y > 32767) {
             y = 32767;
         }
-        b[i] = y;
+        bufferR[i] = y;
     }
     for (i = 0; i < 2; i++) {
-        d->mUnk_18_w[i] = t[i];
+        info->mUnk_18_w[i] = t[i];
     }
 }
 
-void HeadphoneProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
+void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
     u32 n;
     u32 m;
     s32 j;
@@ -166,31 +168,31 @@ void HeadphoneProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     s16 f;
     s32 g;
     s32 h;
-    n = c >> 1;
+    n = len >> 1;
     base = 0;
     if (n > 24) {
         do {
             for (j = 0; j < 24; j++) {
                 idx = j + base;
-                f = a[idx];
-                x = f + d->mUnk_18[j].mUnk_00;
-                y = b[idx] + d->mUnk_18[j].mUnk_04;
+                f = bufferL[idx];
+                x = f + info->mUnk_18[j].mUnk_00;
+                y = bufferR[idx] + info->mUnk_18[j].mUnk_04;
                 v = x;
                 if (v < -32768) {
                     v = -32768;
                 } else if (v > 32767) {
                     v = 32767;
                 }
-                a[idx] = v;
+                bufferL[idx] = v;
                 w = y;
                 if (w < -32768) {
                     w = -32768;
                 } else if (w > 32767) {
                     w = 32767;
                 }
-                b[idx] = w;
-                d->mUnk_18[j].mUnk_00 = y + 1 >> 2;
-                d->mUnk_18[j].mUnk_04 = x + 1 >> 2;
+                bufferR[idx] = w;
+                info->mUnk_18[j].mUnk_00 = y + 1 >> 2;
+                info->mUnk_18[j].mUnk_04 = x + 1 >> 2;
             }
 
             base += 24;
@@ -199,31 +201,31 @@ void HeadphoneProc(s16 *a, s16 *b, u32 c, Unk02085638 *d) {
     m = n - base;
     for (j = 0; j < m; j++) {
         idx = j + base;
-        g = a[idx] + d->mUnk_18[j].mUnk_00;
-        y = b[idx] + d->mUnk_18[j].mUnk_04;
+        g = bufferL[idx] + info->mUnk_18[j].mUnk_00;
+        y = bufferR[idx] + info->mUnk_18[j].mUnk_04;
         if (g < -32768) {
             g = -32768;
         } else if (g > 32767) {
             g = 32767;
         }
-        a[idx] = g;
+        bufferL[idx] = g;
         if (y < -32768) {
             y = -32768;
         } else if (y > 32767) {
             y = 32767;
         }
-        b[idx] = y;
+        bufferR[idx] = y;
     }
 
     e = 24 - m;
     for (h = 0; h < e; h++) {
-        d->mUnk_18[h].mUnk_00 = (&d->mUnk_18[m])[h].mUnk_00;
-        d->mUnk_18[h].mUnk_04 = (&d->mUnk_18[m])[h].mUnk_04;
+        info->mUnk_18[h].mUnk_00 = (&info->mUnk_18[m])[h].mUnk_00;
+        info->mUnk_18[h].mUnk_04 = (&info->mUnk_18[m])[h].mUnk_04;
     }
 
     for (j = 0; j < m; j++) {
-        d->mUnk_18[j + 24 - m].mUnk_00 = b[j + base] + 1 >> 2;
-        d->mUnk_18[j + 24 - m].mUnk_04 = a[j + base] + 1 >> 2;
+        info->mUnk_18[j + 24 - m].mUnk_00 = bufferR[j + base] + 1 >> 2;
+        info->mUnk_18[j + 24 - m].mUnk_04 = bufferL[j + base] + 1 >> 2;
     }
 }
 

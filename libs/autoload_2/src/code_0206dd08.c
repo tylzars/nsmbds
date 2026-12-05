@@ -32,7 +32,7 @@ void RTC_Init(void) {
     PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b))RtcCommonCallback);
 }
 
-s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c) {
+s32 RTC_GetTimeAsync(void *time, void (*callback)(s32 time), s32 arg) {
     u32 d = OS_DisableInterrupts();
 
     if (data_0209623c.mUnk_00 != 0) {
@@ -43,17 +43,17 @@ s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c) {
     OS_RestoreInterrupts(d);
     data_0209623c.mUnk_14 = 1;
     data_0209623c.mUnk_18 = 0;
-    data_0209623c.mUnk_08 = a;
-    data_0209623c.mUnk_04 = b;
-    data_0209623c.mUnk_10 = c;
+    data_0209623c.mUnk_08 = time;
+    data_0209623c.mUnk_04 = callback;
+    data_0209623c.mUnk_10 = arg;
     if (RTCi_ReadRawTimeAsync() != 0) {
         return 0;
     }
     return 3;
 }
 
-s32 RTC_GetTime(void *a) {
-    s32 r = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
+s32 RTC_GetTime(void *time) {
+    s32 r = RTC_GetTimeAsync(time, RtcGetResultCallback, 0);
 
     data_0209623c.mUnk_20 = r;
     if (r == 0) {

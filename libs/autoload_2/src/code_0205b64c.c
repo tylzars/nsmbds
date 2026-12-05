@@ -48,34 +48,34 @@ void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3d
     pResult->mFlag = f;
 }
 
-void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
+void NNSi_G3dAnmObjInitNsBta(Unk0205b34cA *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
-    p = (u8 *) c + c->mUnk_08;
-    a->mUnk_0c = data_020853e8;
-    a->mUnk_19 = c->mUnk_18;
-    MIi_CpuClear16(0, a->mUnk_1a, a->mUnk_19 * 2);
+    p = (u8 *) pResMdl + pResMdl->mUnk_08;
+    pAnmObj->mUnk_0c = data_020853e8;
+    pAnmObj->mUnk_19 = pResMdl->mUnk_18;
+    MIi_CpuClear16(0, pAnmObj->mUnk_1a, pAnmObj->mUnk_19 * 2);
     i = 0;
-    while (i < b->mUnk_09) {
-        u8 *q = (u8 *) b + 8 + b->mUnk_0e;
+    while (i < pResAnm->mUnk_09) {
+        u8 *q = (u8 *) pResAnm + 8 + pResAnm->mUnk_0e;
         r = NNS_G3dGetResDictIdxByName((Unk0205a390 *) (p + 4), (Unk0205a390K *) (q + *(u16 *) (q + 2) + i * 16));
         if (r >= 0) {
-            a->mUnk_1a[r] = i | 0x100;
+            pAnmObj->mUnk_1a[r] = i | 0x100;
         }
         i++;
     }
 }
 
-void NNSi_G3dAnmCalcNsBta(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
-    GetTexSRTAnm_(b->mResAnm, (u16) c, b->mFrame >> 12, a);
-    a->mPrmTexImage &= ~0xc0000000;
-    a->mPrmTexImage |= 0x40000000;
-    a->mFlag |= 8;
+void NNSi_G3dAnmCalcNsBta(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
+    GetTexSRTAnm_(pAnmObj->mResAnm, (u16) dataIdx, pAnmObj->mFrame >> 12, pResult);
+    pResult->mPrmTexImage &= ~0xc0000000;
+    pResult->mPrmTexImage |= 0x40000000;
+    pResult->mFlag |= 8;
 }
 
-u16 GetMatColAnmValue_(const void *a, u32 b, u32 c) {
+u16 GetMatColAnmValue_(const void *pAnm, u32 info, u32 frame) {
     const u8 *p;
     u32 n;
     u32 s;
@@ -83,46 +83,46 @@ u16 GetMatColAnmValue_(const void *a, u32 b, u32 c) {
     u32 y;
     u32 g;
     u32 h;
-    if (b & 0x20000000) {
-        return b;
+    if (info & 0x20000000) {
+        return info;
     }
-    p = (const u8 *) a + (b & 0xffff);
-    if (!(b & 0xc0000000)) {
-        return ((const u16 *) p)[c];
+    p = (const u8 *) pAnm + (info & 0xffff);
+    if (!(info & 0xc0000000)) {
+        return ((const u16 *) p)[frame];
     }
-    n = (b & 0x1fff0000) >> 16;
-    if (b & 0x40000000) {
-        if (c & 1) {
-            if (c > n) {
+    n = (info & 0x1fff0000) >> 16;
+    if (info & 0x40000000) {
+        if (frame & 1) {
+            if (frame > n) {
                 return *((const u16 *) (p + (n & ~1) + 2));
             }
-            s = c >> 1;
+            s = frame >> 1;
             goto half;
         }
-        return *((const u16 *) (p + (c & ~1)));
+        return *((const u16 *) (p + (frame & ~1)));
     }
-    if (c & 3) {
-        if (c > n) {
-            return (&((const u16 *) p)[n >> 2])[c & 3];
+    if (frame & 3) {
+        if (frame > n) {
+            return (&((const u16 *) p)[n >> 2])[frame & 3];
         }
-        if (c & 1) {
-            if (c & 2) {
-                s = c >> 2;
-                c = s + 1;
+        if (frame & 1) {
+            if (frame & 2) {
+                s = frame >> 2;
+                frame = s + 1;
             } else {
-                c >>= 2;
-                s = c + 1;
+                frame >>= 2;
+                s = frame + 1;
             }
-            x = ((const u16 *) p)[c];
+            x = ((const u16 *) p)[frame];
             g = (x & 0x3e0) * 3 + ((y = ((const u16 *) p)[s]) & 0x3e0);
             h = (x & 0x7c1f) * 3;
             h += y & 0x7c1f;
             return 0x7c1f & h >> 2 | g >> 2 & 0x3e0;
         }
-        s = c >> 2;
+        s = frame >> 2;
         goto half;
     }
-    return ((const u16 *) p)[c >> 2];
+    return ((const u16 *) p)[frame >> 2];
 half:
     x = ((const u16 *) p)[s];
 

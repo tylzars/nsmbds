@@ -117,14 +117,15 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
 
 void func_02050aa0(void) {}
 
-void SPLUtil_SetTexture(Unk0204f4e0E *a) {
-    Unk0204f4e0W w;
-    w = a->mUnk_0c;
-    func_02050aa4_inline(w.mUnk_0a, 1, w.mUnk_0b, w.mUnk_0c, w.mUnk_0d, w.mUnk_0e, w.mUnk_0f, (u32) a->mUnk_04);
-    func_02050aa4_inline2((u32) a->mUnk_08, w.mUnk_0a);
+void SPLUtil_SetTexture(ParticleTexture *tex) {
+    ParticleTextureParam w;
+    w = tex->mParam;
+    func_02050aa4_inline(w.mFormat, 1, w.mSizeS, w.mSizeT, w.mWrapS, w.mWrapT, w.mColor0Transparent,
+                         (u32) tex->mTextureVramAddr);
+    func_02050aa4_inline2((u32) tex->mPaletteVramAddr, w.mFormat);
     *((vu32 *) 0x04000440) = 3;
     *((vu32 *) 0x04000454) = 0;
-    func_02050aa4_inline3(a->mUnk_10 << 12, a->mUnk_12 << 12, 0);
+    func_02050aa4_inline3(tex->mWidth << 12, tex->mHeight << 12, 0);
     *((vu32 *) 0x04000440) = 1;
 }
 

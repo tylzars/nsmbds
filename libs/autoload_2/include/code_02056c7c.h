@@ -86,20 +86,20 @@ void func_02056ce8(u32 *a);
 s32 func_02056d34(void);
 u32 NNS_GfdAllocFrmTexVram(u32 a, u32 b);
 void NNS_GfdResetFrmTexVramState(void);
-void NNS_GfdInitFrmTexVramManager(u32 a, u32 b);
-void NNSi_GfdSetTexNrmSearchArray(u32 a, u32 b, u32 c, u32 d, u32 e);
+void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault);
+void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th, u32 idx5th);
 void NNS_GfdResetFrmPlttVramState(void);
 void func_0205704c(u32 *a);
 void func_02057068(u32 *a);
 s32 func_02057084(void);
-u32 NNS_GfdAllocFrmPlttVram(u32 a, u32 b, u32 c);
-void NNS_GfdInitFrmPlttVramManager(u32 a, u32 b);
+u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
+void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
 void *func_02057210(NNSiFndArchiveHeader *a, u32 b);
 void *func_02057268(Unk02057268 *a, u32 b);
 u16 func_020572c4(Unk02057268 *a, u32 b);
 void func_0205731c(Unk02057268 *a, void *b);
-u16 GetGlyphIndex(Unk02057268D *a, u32 b);
-void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *a);
+u16 GetGlyphIndex(Unk02057268D *pMap, u32 code);
+void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file);
 u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b);
 
 #ifdef __cplusplus

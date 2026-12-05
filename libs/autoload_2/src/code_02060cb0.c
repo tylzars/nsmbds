@@ -1,18 +1,18 @@
 #include "code_02060cb0.h"
 
-void NNSi_SndFaderSet(NNSSndFader *a, s32 b, s32 c) {
-    a->mOrigin = NNSi_SndFaderGet(a);
-    a->mTarget = b;
-    a->mFrame = c;
-    a->mCounter = 0;
+void NNSi_SndFaderSet(NNSSndFader *fade, s32 target, s32 steps) {
+    fade->mOrigin = NNSi_SndFaderGet(fade);
+    fade->mTarget = target;
+    fade->mFrame = steps;
+    fade->mCounter = 0;
 }
 
-s32 NNSi_SndFaderGet(NNSSndFader *a) {
+s32 NNSi_SndFaderGet(NNSSndFader *fade) {
     s32 s;
 
-    if (a->mCounter >= a->mFrame) {
-        return a->mTarget;
+    if (fade->mCounter >= fade->mFrame) {
+        return fade->mTarget;
     }
-    s = a->mOrigin;
-    return s + a->mCounter * (a->mTarget - s) / a->mFrame;
+    s = fade->mOrigin;
+    return s + fade->mCounter * (fade->mTarget - s) / fade->mFrame;
 }

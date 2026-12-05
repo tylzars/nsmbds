@@ -119,7 +119,7 @@ typedef struct Unk0204ff64M {
     /* 44 */ MtxFx43 *mUnk_44;
 } Unk0204ff64M;
 
-void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b);
+void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr);
 
 #ifdef __cplusplus
 }

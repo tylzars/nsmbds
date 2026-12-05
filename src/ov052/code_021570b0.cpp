@@ -254,7 +254,7 @@ void UnkStruct_021570b0::func_ov052_021589e0() {
             d = 0;
         }
         if (d) {
-            b = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
         }
     }
     switch (b) {
@@ -345,7 +345,7 @@ void UnkStruct_021570b0::func_ov052_021586bc() {
             d = 0;
         }
         if (d) {
-            b = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+            b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
         }
     }
     switch (b) {
@@ -414,7 +414,7 @@ void UnkStruct_021570b0::func_ov052_021583d8() {
     }
     if ((data_02087652[data_02087634].mUnk_00 & 2) != 0 ||
         ((data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0) ? (1) : (0)) &&
-            func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 2) {
+            RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 2) {
         mUnk_17f = 1;
         mUnk_64[2].func_ov052_0215727c();
         func_ov052_02158de4(&data_ov052_0215ca6c, 30, 1);
@@ -522,7 +522,7 @@ void UnkStruct_021570b0::func_ov052_02157f24() {
                     d = 0;
                 }
                 if (d) {
-                    b = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+                    b = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
                 }
             }
             switch (b) {
@@ -609,8 +609,8 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
     mUnk_220.func_02017a90();
     if ((data_02087652[data_02087634].mUnk_00 & 2) != 0 ||
         ((data_0208b4c8[data_0208b4c4].mUnk_00 != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
-         func_02055a0c(data_02085884[1], data_0208b4c8[data_0208b4c4].mUnk_02, data_0208b4c8[data_0208b4c4].mUnk_03) ==
-             2)) {
+         RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mUnk_02,
+                                 data_0208b4c8[data_0208b4c4].mUnk_03) == 2)) {
         mUnk_17f = 1;
         mUnk_64[2].func_ov052_0215727c();
         func_ov052_02158de4(&data_ov052_0215caa4, 30, 1);

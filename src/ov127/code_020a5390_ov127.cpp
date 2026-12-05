@@ -71,7 +71,7 @@ u8 func_ov127_020a5390() {
         DC_InvalidateRange(v6 + v9, v7);
         for (; v9 < v7; v9++) {
             if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = func_ov127_020a6ca0(func_ov127_020a6cbc((u8) v6[v9]));
+                v11 = GetMicSampleAmplitude(func_ov127_020a6cbc((u8) v6[v9]));
             } else {
                 v11 = v6[v9];
                 if (v11 < 0) {
@@ -90,7 +90,7 @@ u8 func_ov127_020a5390() {
         DC_InvalidateRange(v6 + v9, v19);
         for (; v9 < v21; v9++) {
             if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = func_ov127_020a6ca0(func_ov127_020a6cd4((u8) v6[v9]));
+                v11 = GetMicSampleAmplitude(func_ov127_020a6cd4((u8) v6[v9]));
             } else {
                 v11 = v6[v9];
                 if (v11 < 0) {
@@ -107,7 +107,7 @@ u8 func_ov127_020a5390() {
         DC_InvalidateRange(v6, v7);
         for (v9 = 0; v9 < v7; v9++) {
             if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-                v11 = func_ov127_020a6ca0(func_ov127_020a6cd4((u8) v6[v9]));
+                v11 = GetMicSampleAmplitude(func_ov127_020a6cd4((u8) v6[v9]));
             } else {
                 v11 = v6[v9];
                 if (v11 < 0) {
@@ -234,7 +234,7 @@ u8 func_ov127_020a5390() {
     v8 = 0;
     if (v27 > 99) {
         if (data_ov127_020b88ec->mUnk_00.mType == 0) {
-            func_ov127_020a6ca0(func_ov127_020a6cd4(*v5));
+            GetMicSampleAmplitude(func_ov127_020a6cd4(*v5));
         }
         v12 = v27;
         if (v27 > 1883) {

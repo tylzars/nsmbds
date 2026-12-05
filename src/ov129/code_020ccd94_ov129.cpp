@@ -52,7 +52,7 @@ UnkStruct_020ccd94::UnkStruct_020ccd94() {}
 UnkStruct_020ccd94::~UnkStruct_020ccd94() {
     func_ov127_020a521c();
     if (func_ov127_020a6c18() != 0) {
-        func_ov127_020a6be0();
+        StopMicSampleAnalysis();
     }
     if (mUnk_98c != 0) {
         func_02044a50(mUnk_98c);

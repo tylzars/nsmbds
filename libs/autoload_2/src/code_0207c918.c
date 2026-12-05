@@ -11,7 +11,7 @@
 extern void CpuSet(void *a, void *b, u32 c);
 extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
+extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void WaitByLoop(s32 a);
 extern void DC_FlushAll(void);
 extern void func_020045ec(void);

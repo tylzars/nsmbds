@@ -104,13 +104,13 @@ struct UnkStruct_01ff9010 {
     u32 mUnk_184[1];
 };
 
-void func_01ff9898(UnkStruct_01ff9010 *a, u32 b);
-void func_01ff9710(UnkStruct_01ff9010 *a);
-void func_01ff963c(UnkStruct_01ff9010 *a);
+void NNSi_G3dFuncSbc_NODEDESC(UnkStruct_01ff9010 *a, u32 b);
+void NNSi_G3dFuncSbc_NODE(UnkStruct_01ff9010 *a);
+void NNSi_G3dFuncSbc_MTX(UnkStruct_01ff9010 *a);
 void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d);
-void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *a, void *b);
+void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *renderState, void *option);
 void NNS_G3dGeWaitSendDL(void);
-void NNS_G3dGeSendDL(u32 *a, u32 b);
+void NNS_G3dGeSendDL(u32 *commands, u32 commandLength);
 void NNS_G3dGeFlushBuffer(void);
 
 #ifdef __cplusplus

@@ -12,7 +12,7 @@ s32 func_ov010_020f4734(s32 a, s32 b, s32 c, s64 d, s64 e, s64 f) {
     u32 h;
     g = d * (s64) a + 0x80000000LL >> 32;
     h = e * (s64) b + 0x80000000LL >> 32;
-    return g + h + (s32) (f * (s64) c + 0x80000000LL >> 32);
+    return (s32) (g + h + (s32) (f * (s64) c + 0x80000000LL >> 32));
 }
 
 s64 func_ov010_020f47a4(s32 a) {

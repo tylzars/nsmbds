@@ -20,7 +20,7 @@ extern void OS_SpinWait(u32 a);
 extern u32 SNDi_GetFinishedCommandTag(void);
 extern void InitPXI(void);
 extern SNDCommand *SND_AllocCommand(u32 a);
-extern void SND_PushCommand(SNDCommand *a);
+extern void SND_PushCommand(SNDCommand *command);
 
 void SND_CommandInit(void) {
     SNDCommand *c;
@@ -52,12 +52,12 @@ void SND_CommandInit(void) {
     SND_FlushCommand(1);
 }
 
-SNDCommand *SND_RecvCommandReply(u32 a) {
+SNDCommand *SND_RecvCommandReply(u32 flags) {
     u32 s = OS_DisableInterrupts();
     SNDCommand *n;
     SNDCommand *l;
     s32 i;
-    if (a & 1) {
+    if (flags & 1) {
         if (data_02094614 == SNDi_GetFinishedCommandTag()) {
             do {
                 OS_RestoreInterrupts(s);

@@ -320,18 +320,15 @@ void func_02010444(u32 a) {
   data_02088804 = 1;
   data_0208880c = 0;
   data_020887f0 = 0;
-  if (func_02046c88() != 0)
-  {
-    data_02088810 = 1;
-    MI_CpuCopy8(func_02046860(), data_0208884c, 2);
-    data_020887e8 = data_0208884c[0];
-  }
-  else
-  {
-    data_02088810 = 0;
-    MI_CpuFill8(data_0208884c, 0, 2);
-    OS_GetOwnerInfo(&o);
-    data_020887e8 = o.mLanguage;
+  if (ConnectionMB_IsMultiBootChild() != 0) {
+      data_02088810 = 1;
+      MI_CpuCopy8(func_02046860(), data_0208884c, 2);
+      data_020887e8 = data_0208884c[0];
+  } else {
+      data_02088810 = 0;
+      MI_CpuFill8(data_0208884c, 0, 2);
+      OS_GetOwnerInfo(&o);
+      data_020887e8 = o.mLanguage;
   }
   data_020887f4 = 0;
   data_020887f8 = 0;
@@ -385,7 +382,7 @@ void func_0201031c(void) {
     case 4:
         func_0200f474((Unk02088850 *) data_020888e0.mUnk_08);
         OS_GetMacAddress(&data_020888e0.mUnk_08[0x16]);
-        data_020888e0.mUnk_24 = func_02046c88();
+        data_020888e0.mUnk_24 = ConnectionMB_IsMultiBootChild();
         break;
     }
     data_020888e0.mUnk_04 = 0;

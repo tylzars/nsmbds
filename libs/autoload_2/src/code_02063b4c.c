@@ -14,7 +14,7 @@ extern Unk02084418 data_02084418[16];
 #include "autoload_3/data_02094248.h"
 
 extern void MI_WaitDma(u32 a);
-extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
+extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 
 void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();

@@ -42,10 +42,10 @@ u16 WM_GetNextTgid(void) {
     return c;
 }
 
-s32 WM_Init(void *a, u16 b) {
+s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 r;
 
-    r = WmInitCore(a, b, 0xf00);
+    r = WmInitCore(wmSysBuf, dmaNo, 0xf00);
     if (r == 0) {
         data_02096b4c->mUnk_16 = 0;
     }
@@ -120,8 +120,8 @@ s32 WM_Finish(void) {
     return 0;
 }
 
-void WMi_SetCallbackTable(u32 a, void (*b)(void *)) {
-    data_02096b4c->mUnk_18[a] = b;
+void WMi_SetCallbackTable(u32 id, void (*callback)(void *)) {
+    data_02096b4c->mUnk_18[id] = callback;
 }
 
 Unk0206fae4 *WmGetCommandBuffer4Arm7(void) {

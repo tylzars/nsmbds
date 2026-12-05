@@ -17,24 +17,24 @@ static inline s32 FSi_TranslateCommand_inline(FSFile *a) {
     return 0;
 }
 
-s32 FSi_TranslateCommand(FSFile *a, u32 b) {
+s32 FSi_TranslateCommand(FSFile *file, u32 command) {
     s32 e;
-    FSArchive *c = a->mArc;
-    u32 d = 1 << b;
+    FSArchive *c = file->mArc;
+    u32 d = 1 << command;
     u32 f;
 
-    if (FSi_TranslateCommand_inline(a)) {
+    if (FSi_TranslateCommand_inline(file)) {
         c->mFlag |= 0x200;
     } else {
         c->mFlag |= 0x100;
     }
     if (c->mProcFlag & d) {
-        e = c->mProc(a, b);
+        e = c->mProc(file, command);
         switch (e) {
         case 0:
         case 1:
         case 4:
-            a->mError = e;
+            file->mError = e;
             break;
         case 8:
             c->mProcFlag &= ~d;
@@ -45,25 +45,25 @@ s32 FSi_TranslateCommand(FSFile *a, u32 b) {
         e = 7;
     }
     if (e == 7) {
-        e = data_0208484c[b](a);
+        e = data_0208484c[command](file);
     }
     if (e == 6) {
-        if (FSi_TranslateCommand_inline(a)) {
+        if (FSi_TranslateCommand_inline(file)) {
             f = OS_DisableInterrupts();
             if (c->mFlag & 0x200) {
                 do {
                     OS_SleepThread((OSThreadQueue *)&c->mSyncQ);
                 } while (c->mFlag & 0x200);
             }
-            e = a->mError;
+            e = file->mError;
             OS_RestoreInterrupts(f);
         }
-    } else if (FSi_TranslateCommand_inline(a)) {
+    } else if (FSi_TranslateCommand_inline(file)) {
         c->mFlag &= ~0x200;
-        a->mError = e;
+        file->mError = e;
     } else {
         c->mFlag &= ~0x100;
-        FSi_ReleaseCommand(a, e);
+        FSi_ReleaseCommand(file, e);
     }
     return e;
 }
@@ -108,15 +108,15 @@ void PXI_InitFifo(void) {
     OS_RestoreInterrupts(s);
 }
 
-void PXI_SetFifoRecvCallback(s32 a, void (*b)(u32 a, u32 b)) {
+void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 callback)) {
     u32 s = OS_DisableInterrupts();
     OSSystemWork *w = (OSSystemWork *) 0x027ffc00;
 
-    data_027e0394[a] = (void (*)(u32, u32, u32))b;
-    if (b != 0) {
-        w->mPxiHandleChecker[0] |= 1 << a;
+    data_027e0394[fifotag] = (void (*)(u32, u32, u32)) callback;
+    if (callback != 0) {
+        w->mPxiHandleChecker[0] |= 1 << fifotag;
     } else {
-        w->mPxiHandleChecker[0] &= ~(1 << a);
+        w->mPxiHandleChecker[0] &= ~(1 << fifotag);
     }
     OS_RestoreInterrupts(s);
 }

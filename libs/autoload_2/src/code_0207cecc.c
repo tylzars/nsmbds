@@ -2,7 +2,7 @@
 #include "code_02065a28.h"
 #include "code_0207e74c.h"
 
-extern s32 fflush(FILE *a);
+extern s32 fflush(FILE *stream);
 extern void func_0207d1b8(u8 *a, u32 *b);
 extern void ExitViaSwi(void);
 extern void RunListNodeCallbacks(void);
@@ -100,26 +100,27 @@ FILE data_02085780[3] = {{0,
                           (FileCloseFunc) func_0207e74c,
                           0}};
 
-s32 FileFlushBuffer(FILE *a, u32 *b) {
+s32 FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     s32 r;
     u32 n;
 
-    n = a->mBufferNext - a->mBuffer;
+    n = stream->mBufferNext - stream->mBuffer;
     if (n != 0) {
-        a->mBufferRemaining = n;
-        if (a->mNoNewlineConversion == 0) {
-            func_0207d1b8(a->mBuffer, &a->mBufferRemaining);
+        stream->mBufferRemaining = n;
+        if (stream->mNoNewlineConversion == 0) {
+            func_0207d1b8(stream->mBuffer, &stream->mBufferRemaining);
         }
-        r = a->mWriteFunc(a->mWriteFuncFirstArg, a->mBuffer, &a->mBufferRemaining, a->mWriteFuncLastArg);
-        if (b != 0) {
-            *b = a->mBufferRemaining;
+        r = stream->mWriteFunc(stream->mWriteFuncFirstArg, stream->mBuffer, &stream->mBufferRemaining,
+                               stream->mWriteFuncLastArg);
+        if (writtenOut != 0) {
+            *writtenOut = stream->mBufferRemaining;
         }
         if (r != 0) {
             return r;
         }
-        a->mPosition += a->mBufferRemaining;
+        stream->mPosition += stream->mBufferRemaining;
     }
-    FileResetBuffer(a);
+    FileResetBuffer(stream);
     return 0;
 }
 
@@ -155,7 +156,7 @@ void func_0207d04c(void) {
     exit(1);
 }
 
-void exit(s32 a) {
+void exit(s32 status) {
     if (data_0209818c == 0) {
         RunListNodeCallbacks();
         if (data_02098184 != 0) {
@@ -163,10 +164,10 @@ void exit(s32 a) {
             data_02098184 = 0;
         }
     }
-    ExitTail(a);
+    ExitTail(status);
 }
 
-void ExitTail(s32 a) {
+void ExitTail(s32 status) {
     if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
         data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;

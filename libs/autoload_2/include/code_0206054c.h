@@ -27,13 +27,13 @@ typedef struct Unk02085638 {
 
 void NNSi_SndArcStrmMain(void);
 void func_02060660(s16 *a, s16 *b, u32 c);
-void HeadphoneProc(s16 *a, s16 *b, u32 c, Unk02085638 *d);
-void SurroundProc(s16 *a, s16 *b, u32 c, Unk02085638 *d);
+void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info);
+void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info);
 void func_02060a40(void);
-void EffectCallback(void *a, void *b, s32 c, s32 d, Unk02085638 *e);
+void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk02085638 *arg);
 void NNS_SndCaptureChangeOutputEffect(s32 type);
 void func_02060bbc(void);
-s32 NNS_SndCaptureStartOutputEffect(void *a, void *b, s32 c);
+s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type);
 
 #ifdef __cplusplus
 }

@@ -4,21 +4,19 @@
 #include "code_0206d164.h"
 #include "code_0206d128.h"
 
-extern u32 data_020961e0;
-
-u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d) {
-    switch (a) {
+u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync) {
+    switch (sw) {
         case 1:
-            if (c == 0) {
+            if (skip == 0) {
                 if (((OSSystemWork *) 0x027ffc00)->mVblankCount - data_020961e0 <= 7) {
                     return 0;
                 }
             }
-            if (b != 0) {
-                if (d != 0) {
-                    PMi_SetLED(b);
+            if (led != 0) {
+                if (isSync != 0) {
+                    PMi_SetLED(led);
                 } else {
-                    PMi_SetLEDAsync(b, 0, 0);
+                    PMi_SetLEDAsync(led, 0, 0);
                 }
             }
             reg_GX_POWCNT |= 1;
@@ -26,11 +24,11 @@ u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d) {
         case 0:
             reg_GX_POWCNT &= ~1;
             data_020961e0 = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
-            if (b != 0) {
-                if (d != 0) {
-                    PMi_SetLED(b);
+            if (led != 0) {
+                if (isSync != 0) {
+                    PMi_SetLED(led);
                 } else {
-                    PMi_SetLEDAsync(b, 0, 0);
+                    PMi_SetLEDAsync(led, 0, 0);
                 }
             }
             break;

@@ -6,7 +6,7 @@
 extern Unk0209804c *data_0209804c;
 extern u32 data_02097ec8;
 
-void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
+void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
     Unk02075178 c;
     s32 f;
     s32 e;
@@ -17,14 +17,14 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
     u16 j;
     Unk02074b6cP *l;
 
-    if (b == 0) {
+    if (child == 0) {
         return;
     }
-    if (b > 15) {
+    if (child > 15) {
         return;
     }
-    d = (u8 *)MBi_SetRecvBufferFromChild(a + 10, (Unk0207c474 *)&c, b);
-    e = b - 1;
+    d = (u8 *) MBi_SetRecvBufferFromChild(childData + 10, (Unk0207c474 *) &c, child);
+    e = child - 1;
     f = data_0209804c->mUnk_14e8[e];
     g = c.mUnk_00;
     switch (g) {
@@ -34,11 +34,11 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
                 return;
             }
             MI_CpuCopy8(d, &c.mUnk_14, 29);
-            data_0209804c->mUnk_14a8[b - 1] = c.mUnk_14;
-            data_0209804c->mUnk_148a[b - 1] = c.mUnk_2e;
-            MI_CpuCopy8(c.mUnk_18, data_0209804c->mUnk_1340[b - 1], 22);
-            ((Unk02075178U *) data_0209804c->mUnk_1340[b - 1])->mUnk_0_4 = b;
-            func_02075b8c(b, 10, (s32) c.mUnk_18);
+            data_0209804c->mUnk_14a8[child - 1] = c.mUnk_14;
+            data_0209804c->mUnk_148a[child - 1] = c.mUnk_2e;
+            MI_CpuCopy8(c.mUnk_18, data_0209804c->mUnk_1340[child - 1], 22);
+            ((Unk02075178U *) data_0209804c->mUnk_1340[child - 1])->mUnk_0_4 = child;
+            func_02075b8c(child, 10, (s32) c.mUnk_18);
         }
         if (f != 10) {
             return;
@@ -59,34 +59,34 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
             } while (i < 16);
             if (h >= l->mUnk_18[0]) {
                 data_0209804c->mUnk_1754[e] = 0;
-                func_02075b8c(b, 11, 0);
+                func_02075b8c(child, 11, 0);
                 return;
             }
         }
         switch (data_0209804c->mUnk_1754[e]) {
         case 3: {
-            u32 m = 1 << b;
+            u32 m = 1 << child;
             if (data_0209804c->mUnk_1536 & m) {
                 return;
             }
             data_0209804c->mUnk_1535++;
             data_0209804c->mUnk_1536 |= m;
-            data_0209804c->mUnk_1526[b - 1] = g;
+            data_0209804c->mUnk_1526[child - 1] = g;
             UNK_0209804C_E(g).mUnk_5c6 |= m;
             UNK_0209804C_E(g).mUnk_5c8 |= m;
-            data_0209804c->mUnk_1754[b - 1] = 0;
-            func_02075b8c(b, 5, 0);
+            data_0209804c->mUnk_1754[child - 1] = 0;
+            func_02075b8c(child, 5, 0);
             break;
         }
         case 4:
             data_0209804c->mUnk_1754[e] = 0;
-            func_02075b8c(b, 4, 0);
+            func_02075b8c(child, 4, 0);
             break;
         }
         break;
     case 8:
         if (f == 5) {
-            func_02075b8c(b, 14, 0);
+            func_02075b8c(child, 14, 0);
             return;
         }
         if (f != 14) {
@@ -96,10 +96,10 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
             return;
         }
         g = data_0209804c->mUnk_1526[e];
-        UNK_0209804C_E(g).mUnk_5c4 |= 1 << b;
+        UNK_0209804C_E(g).mUnk_5c4 |= 1 << child;
         UNK_0209804C_E(g).mUnk_5c0 = 0;
         data_0209804c->mUnk_1754[e] = 0;
-        func_02075b8c(b, 6, 0);
+        func_02075b8c(child, 6, 0);
         break;
     case 9:
         if (f != 6) {
@@ -118,8 +118,8 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
             if (g == 0xff) {
                 return;
             }
-            UNK_0209804C_E(g).mUnk_5c4 &= ~(1 << b);
-            func_02075b8c(b, 7, 0);
+            UNK_0209804C_E(g).mUnk_5c4 &= ~(1 << child);
+            func_02075b8c(child, 7, 0);
             return;
         }
         if (f != 7) {
@@ -129,7 +129,7 @@ void MBi_CommParentRecvDataPerChild(u8 *a, u32 b) {
             return;
         }
         data_0209804c->mUnk_1754[e] = 0;
-        func_02075b8c(b, 8, 0);
+        func_02075b8c(child, 8, 0);
         break;
     case 11:
         break;

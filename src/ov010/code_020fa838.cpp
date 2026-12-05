@@ -733,7 +733,7 @@ void func_ov010_020fad9c(void) {
             }
             data_ov010_0212ae6c[i] = data_ov000_020cadb4[i];
             if (v1 != 0) {
-                v5 = ((s64) data_ov010_0212ae7c[i] * data_ov010_0212ae94[i] + 0x800) >> 12;
+                v5 = (s32) (((s64) data_ov010_0212ae7c[i] * data_ov010_0212ae94[i] + 0x800) >> 12);
                 if (data_ov010_0212ae3c[i] != 0) {
                     v5 = func_ov000_020b05ac(v5);
                 }

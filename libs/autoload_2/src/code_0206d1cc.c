@@ -110,14 +110,14 @@ s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
     return 0;
 }
 
-u32 PM_SendUtilityCommandAsync(u32 a, PMCallback b, void *c) {
+u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg) {
     if (PMi_Lock() == 0) {
         return 1;
     }
-    data_020961e8.mUnk_04 = b;
-    data_020961e8.mUnk_08 = c;
-    PMi_SendPxiData(((a >> 16) & 0xff) | 0x02006300);
-    PMi_SendPxiData((a & 0xffff) | 0x01010000);
+    data_020961e8.mUnk_04 = callback;
+    data_020961e8.mUnk_08 = arg;
+    PMi_SendPxiData(((number >> 16) & 0xff) | 0x02006300);
+    PMi_SendPxiData((number & 0xffff) | 0x01010000);
     return 0;
 }
 

@@ -65,7 +65,7 @@ void func_02023544(void) {
     reg_OS_IME = 1;
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
-    a = func_02046c88();
+    a = ConnectionMB_IsMultiBootChild();
     func_0204c8fc();
     func_0204c8c0();
     func_01ffd0b0();
@@ -153,7 +153,7 @@ void func_0202337c(u32 b) {
     u32 a;
     func_02009510((u32) SDK_OVERLAY_OV130_ID);
     data_0208b528 = 1;
-    a = func_02046c88();
+    a = ConnectionMB_IsMultiBootChild();
     func_ov130_02123904();
     if (a != 0) {
         func_02023f04((u8) data_02088edc[17]);
@@ -164,7 +164,7 @@ void func_0202337c(u32 b) {
     }
     func_02023318((Unk02022cb4 *) func_020087f0(0x6c0));
     data_02039814 = (void (*)(void)) func_020236a4;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0203981c = func_02023670;
         data_02039820 = func_02023664;
     } else {

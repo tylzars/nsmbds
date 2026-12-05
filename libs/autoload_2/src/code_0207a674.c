@@ -86,20 +86,20 @@ void MBi_TaskThread(Unk0207a674 *argument) {
     OS_ExitThread();
 }
 
-s32 MB_FakeGetParentBssDesc(u32 a, void *b) {
+s32 MB_FakeGetParentBssDesc(u32 index, void *destination) {
     u32 e;
     Unk0207af04 *p;
 
-    if (a >= 16) {
+    if (index >= 16) {
         return 0;
     }
     e = OS_DisableInterrupts();
-    p = (Unk0207af04 *)func_02076c8c(a);
+    p = (Unk0207af04 *) func_02076c8c(index);
     if (p == 0) {
         OS_RestoreInterrupts(e);
         return 0;
     }
-    MI_CpuCopy8(&p->mUnk_4c0, b, 0xc0);
+    MI_CpuCopy8(&p->mUnk_4c0, destination, 0xc0);
     OS_RestoreInterrupts(e);
     return 1;
 }

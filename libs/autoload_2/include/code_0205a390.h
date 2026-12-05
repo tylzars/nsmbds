@@ -33,8 +33,8 @@ typedef struct Unk0205a390 {
     /* 08 */ Unk0205a390N mUnk_08[1];
 } Unk0205a390;
 
-s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *a, const Unk0205a390K *b);
-void *NNS_G3dGetResDataByName(Unk0205a390 *a, Unk0205a390K *b);
+s32 NNS_G3dGetResDictIdxByName(Unk0205a390 *dict, const Unk0205a390K *name);
+void *NNS_G3dGetResDataByName(Unk0205a390 *dict, Unk0205a390K *name);
 
 #ifdef __cplusplus
 }

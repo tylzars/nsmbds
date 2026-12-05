@@ -14,21 +14,21 @@ typedef struct Unk0205768cA {
     /* 08 */ NNSG3dResDict mUnk_08;
 } Unk0205768cA;
 
-typedef struct Unk0205768cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-} Unk0205768cB;
+typedef struct NNSG3dResDictPlttData {
+    /* 00 */ u16 mOffset;
+    /* 02 */ u16 mFlag;
+} NNSG3dResDictPlttData;
 
-typedef struct Unk0205768cC {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-} Unk0205768cC;
+typedef struct NNSG3dResDictTexToMatIdxData {
+    /* 00 */ u16 mOffset;
+    /* 02 */ u8 mNumIdx;
+    /* 03 */ u8 mFlag;
+} NNSG3dResDictTexToMatIdxData;
 
-typedef struct Unk0205768cD {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-} Unk0205768cD;
+typedef struct NNSG3dResDictTexData {
+    /* 00 */ u32 mTexImageParam;
+    /* 04 */ u32 mExtraParam;
+} NNSG3dResDictTexData;
 
 typedef struct Unk0205768cE {
     /* 00 */ u8 mUnk_00[0x14];
@@ -40,11 +40,13 @@ typedef struct Unk0205768cE {
     /* 28 */ s32 mUnk_28;
 } Unk0205768cE;
 
-BOOL NNS_G3dBindMdlSet(Unk0205768cA *a, NNSG3dResTex *b);
-BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *a, NNSG3dResTex *b);
-void bindMdlPltt_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cB *d);
-BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *a, NNSG3dResTex *b);
-void bindMdlTex_Internal_(NNSG3dResMat *a, Unk0205768cC *b, NNSG3dResTex *c, Unk0205768cD *d);
+BOOL NNS_G3dBindMdlSet(Unk0205768cA *mdlSet, NNSG3dResTex *tex);
+BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
+void bindMdlPltt_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data, NNSG3dResTex *tex,
+                           NNSG3dResDictPlttData *plttData);
+BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
+void bindMdlTex_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data, NNSG3dResTex *tex,
+                          NNSG3dResDictTexData *texData);
 void func_02057a14(NNSG3dResTex *a, BOOL b);
 
 #ifdef __cplusplus

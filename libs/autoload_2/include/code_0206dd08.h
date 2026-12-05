@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-s32 RTC_GetTime(void *a);
-s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c);
+s32 RTC_GetTime(void *time);
+s32 RTC_GetTimeAsync(void *time, void (*callback)(s32 time), s32 arg);
 void RTC_Init(void);
 
 #ifdef __cplusplus

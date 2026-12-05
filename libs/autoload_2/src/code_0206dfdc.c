@@ -6,8 +6,8 @@ extern Unk0206dfdc data_020962e0;
 extern u32 data_02096260;
 
 
-void CARD_Enable(u32 a) {
-    data_02096260 = a;
+void CARD_Enable(u32 enable) {
+    data_02096260 = enable;
 }
 
 s32 CARDi_WaitAsync(void) {

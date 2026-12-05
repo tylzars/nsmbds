@@ -18,7 +18,7 @@ class UnkStruct_02099be0;
 class UnkStruct_020b7260;
 
 typedef struct Unk020b88a4 {
-    void func_ov127_020a6c3c();
+    void InitMicSampleAnalysis();
     /* 00 */ MICAutoParam mUnk_00;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;

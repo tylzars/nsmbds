@@ -33,13 +33,13 @@ void CARDi_CheckPulledOutCore(u32 id) {
     OS_RestoreInterrupts(c);
 }
 
-void CARDi_SendtoPxi(u32 a, u32 b) {
-    if (PXI_SendWordByFifo(14, a, 0) == 0) {
+void CARDi_SendtoPxi(u32 data, u32 wait) {
+    if (PXI_SendWordByFifo(14, data, 0) == 0) {
         return;
     }
     do {
-        WaitByLoop(b);
-    } while (PXI_SendWordByFifo(14, a, 0) != 0);
+        WaitByLoop(wait);
+    } while (PXI_SendWordByFifo(14, data, 0) != 0);
 }
 
 void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err) {

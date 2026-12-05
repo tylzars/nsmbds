@@ -17,11 +17,11 @@ u32 data_020853ec = (u32) NNSi_G3dAnmCalcNsBtp;
 u32 data_020853e8 = (u32) NNSi_G3dAnmCalcNsBta;
 u32 data_020853e4 = (u32) NNSi_G3dAnmCalcNsBca;
 u32 data_020853e0 = (u32) func_0205be40;
-Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBca},
-                                  {0x4d, 0x5450, (Unk02057e20Fn) func_0205bd90},
-                                  {0x4d, 0x5441, (Unk02057e20Fn) func_0205b824},
+Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBma},
+                                  {0x4d, 0x5450, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBtp},
+                                  {0x4d, 0x5441, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBta},
                                   {0x56, 0x5641, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBva},
-                                  {0x4a, 0x4341, (Unk02057e20Fn) func_0205b34c}};
+                                  {0x4a, 0x4341, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBca}};
 u32 data_020853dc = 5;
 
 void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d) {
@@ -89,22 +89,22 @@ void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
     c->mNext = item;
 }
 
-void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
+void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj) {
     void *c;
 
-    c = b->mResAnm;
+    c = pAnmObj->mResAnm;
     switch (*(u8 *) c) {
     case 'M':
-        updateHintVec_(a->mHintMatAnmExist, (Unk01ff8be0 *) b);
-        addLink_(&a->mAnmMat, b);
+        updateHintVec_(pRenderObj->mHintMatAnmExist, (Unk01ff8be0 *) pAnmObj);
+        addLink_(&pRenderObj->mAnmMat, pAnmObj);
         break;
     case 'J':
-        updateHintVec_(a->mHintJntAnmExist, (Unk01ff8be0 *) b);
-        addLink_(&a->mAnmJnt, b);
+        updateHintVec_(pRenderObj->mHintJntAnmExist, (Unk01ff8be0 *) pAnmObj);
+        addLink_(&pRenderObj->mAnmJnt, pAnmObj);
         break;
     case 'V':
-        updateHintVec_(a->mHintVisAnmExist, (Unk01ff8be0 *) b);
-        addLink_(&a->mAnmVis, b);
+        updateHintVec_(pRenderObj->mHintVisAnmExist, (Unk01ff8be0 *) pAnmObj);
+        addLink_(&pRenderObj->mAnmVis, pAnmObj);
         break;
     }
 }
@@ -135,8 +135,9 @@ BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
     return 0;
 }
 
-void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
-    if (removeLink_(&a->mAnmMat, b) || removeLink_(&a->mAnmJnt, b) || removeLink_(&a->mAnmVis, b)) {
-        a->mFlag |= 0x10;
+void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj) {
+    if (removeLink_(&pRenderObj->mAnmMat, pAnmObj) || removeLink_(&pRenderObj->mAnmJnt, pAnmObj) ||
+        removeLink_(&pRenderObj->mAnmVis, pAnmObj)) {
+        pRenderObj->mFlag |= 0x10;
     }
 }

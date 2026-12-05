@@ -6,53 +6,53 @@ extern void (*data_0208572c)(DGTHash2Context *, u8 *, int);
 
 void (*data_0208572c)(DGTHash2Context *, u8 *, int) = DGTi_hash2_arm4_small;
 
-void DGT_Hash2SetSource(DGTHash2Context *a, const u8 *b, u32 c) {
+void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *d;
     u32 e;
     u32 f;
 
-    d = a->mMessageBlock;
-    if (c == 0) {
+    d = ctx->mMessageBlock;
+    if (length == 0) {
         return;
     }
-    f = a->mBitCountLow + (c << 3);
-    if (f < a->mBitCountLow) {
-        a->mBitCountHigh++;
+    f = ctx->mBitCountLow + (length << 3);
+    if (f < ctx->mBitCountLow) {
+        ctx->mBitCountHigh++;
     }
-    a->mBitCountHigh += c >> 29;
-    a->mBitCountLow = f;
-    if (a->mBufferLen != 0) {
-        if (a->mBufferLen + c >= 0x40) {
-            e = 0x40 - a->mBufferLen;
-            MI_CpuCopy8(b, d + a->mBufferLen, e);
-            c -= e;
-            b += e;
-            data_0208572c(a, d, 0x40);
-            a->mBufferLen = 0;
+    ctx->mBitCountHigh += length >> 29;
+    ctx->mBitCountLow = f;
+    if (ctx->mBufferLen != 0) {
+        if (ctx->mBufferLen + length >= 0x40) {
+            e = 0x40 - ctx->mBufferLen;
+            MI_CpuCopy8(input, d + ctx->mBufferLen, e);
+            length -= e;
+            input += e;
+            data_0208572c(ctx, d, 0x40);
+            ctx->mBufferLen = 0;
         } else {
-            MI_CpuCopy8(b, d + a->mBufferLen, c);
-            a->mBufferLen += c;
+            MI_CpuCopy8(input, d + ctx->mBufferLen, length);
+            ctx->mBufferLen += length;
             return;
         }
     }
-    if (c >= 0x40) {
-        e = c & ~0x3f;
-        c -= e;
-        if (((u32) b & 3) == 0) {
-            data_0208572c(a, (u8 *) b, e);
-            b += e;
+    if (length >= 0x40) {
+        e = length & ~0x3f;
+        length -= e;
+        if (((u32) input & 3) == 0) {
+            data_0208572c(ctx, (u8 *) input, e);
+            input += e;
         } else {
             do {
-                MI_CpuCopy8(b, d, 0x40);
-                b += 0x40;
-                data_0208572c(a, d, 0x40);
+                MI_CpuCopy8(input, d, 0x40);
+                input += 0x40;
+                data_0208572c(ctx, d, 0x40);
                 e -= 0x40;
             } while ((s32) e > 0);
         }
     }
-    a->mBufferLen = c;
-    if (c != 0) {
-        MI_CpuCopy8(b, d, c);
+    ctx->mBufferLen = length;
+    if (length != 0) {
+        MI_CpuCopy8(input, d, length);
     }
 }
 

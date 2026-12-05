@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-void getMdlRot_(NNSG3dJntAnmResult *a);
+void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm);
+void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm);
+void getMdlRot_(NNSG3dJntAnmResult *out);
 void getMdlScale_(NNSG3dJntAnmResult *out);
 
 #ifdef __cplusplus

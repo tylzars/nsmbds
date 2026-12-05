@@ -11,12 +11,12 @@
 extern s32 func_0204e52c(s32 a);
 extern s32 func_0204e3f8(void);
 extern void func_0204dcb4(s32 a, s32 b);
-extern s32 NNS_SndArcPlayerStartSeq(void *a, s32 b);
+extern s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 extern void NNS_SndMain(void);
-extern s32 NNS_SndArcLoadGroup(s32 a, void *b);
+extern s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
 extern s32 func_0205ffa8(u32 a, void *b);
 extern void func_0205e878(s32 a);
-extern s32 NNS_SndCaptureStartOutputEffect(void *a, void *b, s32 c);
+extern s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type);
 extern void NNS_SndInit(void);
 extern s32 NNS_SndArcPlayerSetup(void *heap);
 
@@ -186,10 +186,10 @@ void func_0204ee84(s32 a) {
     if (h != 0) {
         data_0208fbd0 -= a;
         if (data_0208fbd0 < 1) {
-            NNS_SndHeapLoadState((Unk0205f15c *) h, data_0208fbd4);
+            NNS_SndHeapLoadState((NNSSndHeap *) h, data_0208fbd4);
             data_0208fbd0 = data_0208fbd4;
         } else {
-            NNS_SndHeapLoadState((Unk0205f15c *) h, data_0208fbd0);
+            NNS_SndHeapLoadState((NNSSndHeap *) h, data_0208fbd0);
         }
     }
     data_0208fb9c = -1;
@@ -307,17 +307,17 @@ void func_0204f324(Unk0204f334 *a, s32 b) {
     func_0204fd18((Unk0204f4e0M *)a, b, a->mUnk_1c);
 }
 
-Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *a, s32 b, s32 c, void *d,
-                                                   void (*e)(Unk0204f334N *, void *)) {
+Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
+                                                   void (*initCallback)(Unk0204f334N *, void *)) {
     Unk0204f334N *n = 0;
 
-    if (a->mUnk_10.mUnk_00 != 0) {
-        n = (Unk0204f334N *)SPLList_PopFront((ParticleList *)&a->mUnk_10);
-        func_020507b4((Unk0204f4e0N *)n, (Unk0204f4e0F *)(a->mUnk_28 + (b << 5)), (Vec3 *)c);
-        if (e != 0) {
-            e(n, d);
+    if (mgr->mUnk_10.mUnk_00 != 0) {
+        n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+        func_020507b4((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        if (initCallback != 0) {
+            initCallback(n, param);
         }
-        SPLList_PushFront((ParticleList *)&a->mUnk_04, (ParticleInstance *)n);
+        SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
         if ((**n->mUnk_20).mUnk_0b != 0) {
             n = 0;
         }
@@ -325,13 +325,13 @@ Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *a, s32 b, s32 c,
     return n;
 }
 
-Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *a, s32 b, s32 c) {
+Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos) {
     Unk0204f334N *n = 0;
 
-    if (a->mUnk_10.mUnk_00 != 0) {
-        n = (Unk0204f334N *)SPLList_PopFront((ParticleList *)&a->mUnk_10);
-        func_020507b4((Unk0204f4e0N *)n, (Unk0204f4e0F *)(a->mUnk_28 + (b << 5)), (Vec3 *)c);
-        SPLList_PushFront((ParticleList *)&a->mUnk_04, (ParticleInstance *)n);
+    if (mgr->mUnk_10.mUnk_00 != 0) {
+        n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
+        func_020507b4((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
         if ((**n->mUnk_20).mUnk_0b != 0) {
             n = 0;
         }

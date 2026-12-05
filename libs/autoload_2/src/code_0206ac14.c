@@ -38,32 +38,32 @@ u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {
     return f == 0x14;
 }
 
-void FS_StartOverlay(FSOverlayInfo *a) {
+void FS_StartOverlay(FSOverlayInfo *info) {
     s32 b;
     u32 c;
     void (**d)(void);
     void (**e)(void);
 
-    b = FSi_GetOverlayBinarySize(a);
+    b = FSi_GetOverlayBinarySize(info);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         c = 0;
-        if (a->mCompressedSizeAndFlags.bytes[3] & 2) {
-            if (a->mId < (u32) (&data_02043378 - OverlaySignatures)) {
-                c = FSi_CompareDigest(&OverlaySignatures[a->mId], a->mRamAddress, b);
+        if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
+            if (info->mId < (u32) (&data_02043378 - OverlaySignatures)) {
+                c = FSi_CompareDigest(&OverlaySignatures[info->mId], info->mRamAddress, b);
             }
         }
         if (c == 0) {
-            MI_CpuFill8(a->mRamAddress, 0, b);
+            MI_CpuFill8(info->mRamAddress, 0, b);
             func_020045ec();
             return;
         }
     }
-    if (a->mCompressedSizeAndFlags.bytes[3] & 1) {
-        MIi_UncompressBackward(a->mRamAddress + b);
+    if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
+        MIi_UncompressBackward(info->mRamAddress + b);
     }
-    DC_FlushRange(a->mRamAddress, a->mRamSize);
-    d = a->mSinitInit;
-    e = a->mSinitInitEnd;
+    DC_FlushRange(info->mRamAddress, info->mRamSize);
+    d = info->mSinitInit;
+    e = info->mSinitInitEnd;
     for (; d < e; d++) {
         if (*d != 0) {
             (*d)();
@@ -71,7 +71,7 @@ void FS_StartOverlay(FSOverlayInfo *a) {
     }
 }
 
-void FS_EndOverlay(FSOverlayInfo *a) {
+void FS_EndOverlay(FSOverlayInfo *info) {
     Unk0206ac14 *d;
     Unk0206ac14 *g;
     Unk0206ac14 *h;
@@ -83,8 +83,8 @@ void FS_EndOverlay(FSOverlayInfo *a) {
     OSIntrMode k;
     u32 b;
     while (1) {
-        i = (u32) a->mRamAddress;
-        j = i + (a->mRamSize + a->mBssSize);
+        i = (u32) info->mRamAddress;
+        j = i + (info->mRamSize + info->mBssSize);
         g = 0;
         h = 0;
         k = OS_DisableInterrupts();

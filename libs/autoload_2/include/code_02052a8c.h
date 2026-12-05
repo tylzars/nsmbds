@@ -47,8 +47,8 @@ typedef struct Unk02052a8c {
     /* 44 */ MtxFx43 *mUnk_44;
 } Unk02052a8c;
 
-void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b);
-void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b);
+void SPLDraw_Child_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl);
+void SPLDraw_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl);
 
 #ifdef __cplusplus
 }

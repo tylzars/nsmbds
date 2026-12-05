@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void FS_GetOverlayFileID(FSFileID *a, FSOverlayInfo *b);
+void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
 
 #ifdef __cplusplus
 }

@@ -96,7 +96,7 @@ u8 UnkStruct_021371a0::func_ov130_02136ec4() {
                 case 2:
                     func_ov130_02136d68();
                     if (mUnk_0e0[3].func_ov130_02136424() != 0) {
-                        if (func_02046c88() == 0 && func_0201301c(&data_02088f18) == 0) {
+                        if (ConnectionMB_IsMultiBootChild() == 0 && func_0201301c(&data_02088f18) == 0) {
                             func_02023f80(164, 4, 1);
                         }
                         func_ov130_02136a00(0, 20);

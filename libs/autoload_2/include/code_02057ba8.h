@@ -15,9 +15,9 @@ typedef struct Unk02057e20A {
     /* 04 */ void (*mUnk_04)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
 } Unk02057e20A;
 
-void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
+void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj);
 BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
-void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
+void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj);
 void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl);
 void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d);

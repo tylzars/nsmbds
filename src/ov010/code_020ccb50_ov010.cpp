@@ -3,7 +3,7 @@
 #include "ov010/code_020cc2e0_ov010.h"
 
 static inline s32 func_ov010_020cccf8_inline(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+    return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}

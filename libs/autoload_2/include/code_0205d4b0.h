@@ -16,7 +16,7 @@ typedef struct Unk0205d4b0H {
 
 typedef struct NNSSndSeqPlayer {
     /* 00 */ Unk0205d4b0H *mHandle;
-    /* 04 */ struct Unk0205d6e4G *mPlayer;
+    /* 04 */ struct NNSSndPlayer *mPlayer;
     /* 08 */ struct Unk0205d6e4B *mHeap;
     /* 0c */ NNSFndLink mPlayerLink;
     /* 14 */ NNSFndLink mPrioLink;
@@ -48,14 +48,14 @@ typedef struct Unk0208fc08 {
 extern Unk0208fc08 data_0208fc08[];
 extern Unk0208fc08 data_0208fc18;
 
-typedef struct Unk0205d6e4G {
-    /* 00 */ NNSFndList mUnk_00;
-    /* 0c */ NNSFndList mUnk_0c;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 mUnk_20;
+typedef struct NNSSndPlayer {
+    /* 00 */ NNSFndList mPlayerList;
+    /* 0c */ NNSFndList mHeapList;
+    /* 18 */ u32 mPlayableSeqCount;
+    /* 1c */ s32 mAllocChBitFlag;
+    /* 20 */ u8 mVolume;
     /* 21 */ u8 mUnk_21[3];
-} Unk0205d6e4G;
+} NNSSndPlayer;
 
 typedef struct Unk0205d6e4B {
     /* 00 */ NNSFndLink mUnk_00;
@@ -97,18 +97,18 @@ typedef struct Unk0205e19c {
     /* 10 */ void *mUnk_10;
 } Unk0205e19c;
 
-NNSSndSeqPlayer *AllocSeqPlayer(s32 a);
-void ShutdownPlayer(NNSSndSeqPlayer *a);
+NNSSndSeqPlayer *AllocSeqPlayer(s32 priority);
+void ShutdownPlayer(NNSSndSeqPlayer *seq);
 void ForceStopSeq(NNSSndSeqPlayer *seq);
-void InsertPrioList(NNSSndSeqPlayer *a);
-void InsertPlayerList(Unk0205d6e4G *a, NNSSndSeqPlayer *b);
-void InitPlayer(NNSSndSeqPlayer *a);
-void *NNSi_SndPlayerAllocHeap(s32 a, NNSSndSeqPlayer *b);
+void InsertPrioList(NNSSndSeqPlayer *seq);
+void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
+void InitPlayer(NNSSndSeqPlayer *seq);
+void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
 void func_0205d738(NNSSndSeqPlayer *a, s32 b);
 void func_0205d774(NNSSndSeqPlayer *a, s32 b);
 void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
-void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *a);
-NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *a, s32 b, s32 c);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *handle, s32 index, s32 priority);
 void NNSi_SndPlayerMain(void);
 void NNSi_SndPlayerInit(void);
 s32 func_0205daf4(s32 a, s16 b);
@@ -133,28 +133,31 @@ void func_0205ddb8(Unk0205d4b0H *a, s32 b);
 void func_0205ddc8(s32 a, s32 b, s32 c);
 void func_0205de34(s32 a, s32 b);
 void func_0205de98(Unk0205d4b0H *a, s32 b);
-s32 NNS_SndPlayerCreateHeap(s32 a, void *b, s32 c);
+s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 void func_0205df74(NNSSndStrm *a);
-void ForceStopStrm(NNSSndStrm *a);
+void ForceStopStrm(NNSSndStrm *stream);
 void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 void func_0205e08c(NNSSndStrm *a);
-void NNS_SndStrmStart(NNSSndStrm *a);
+void NNS_SndStrmStart(NNSSndStrm *stream);
 void func_0205e108(NNSSndStrm *a);
 void func_0205e130(void);
-void AlarmCallback(Unk0205e464 *a);
+void AlarmCallback(Unk0205e464 *arg);
 void NNSi_SndCaptureEndSleep(void);
 void NNSi_SndCaptureBeginSleep(void);
 void NNSi_SndCaptureStop(void);
-s32 NNSi_SndCaptureStart(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
-                         void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o);
+s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 format, s32 input, s32 output, s32 loop,
+                         s32 rate, s32 volume, s32 panLeft, s32 panRight, s32 parts,
+                         void (*callback)(void *type, void *left, s32 right, s32 length, void *format),
+                         void *callbackArg);
 void NNSi_SndCaptureMain(void);
 void NNSi_SndCaptureInit(void);
 void func_0205e878(s32 a);
 void NNS_SndCaptureStopEffect(void);
-s32 NNS_SndCaptureStartEffect(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e),
-                              void *g);
+s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
+                              void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate, void *interval),
+                              void *arg);
 
 #ifdef __cplusplus
 }

@@ -60,21 +60,22 @@ typedef struct Unk01ff9eec {
     /* 14 */ u32 mUnk_14;
 } Unk01ff9eec;
 
-typedef struct Unk01ff9ee4 {
+typedef struct JointScaleCommand {
     /* 00 */ u8 pad_0[1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
-} Unk01ff9ee4;
+    /* 01 */ u8 mNodeDescIndex;
+    /* 02 */ u8 mParentId;
+    /* 03 */ u8 mScaleCacheFlags;
+} JointScaleCommand;
 
-void func_01ffa0fc(Unk01ffa0fc *a);
-void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *a);
-void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d);
+void NNSi_G3dSendTexSRTMaya(Unk01ffa0fc *matAnmResult);
+void NNSi_G3dSendJointSRTMaya(Unk01ff9ed8 *jntAnmResult);
+void NNSi_G3dGetJointScaleMaya(Unk01ff9ed8 *jntAnmResult, Unk01ff9eec *scaleValues, JointScaleCommand *command,
+                               u32 srtFlags);
 void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c);
-void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *a, u32 b);
-void func_01ff9d68(UnkStruct_01ff9cd8 *a);
-void NNSi_G3dFuncSbc_POSSCALE(UnkStruct_01ff9cd8 *a, u32 b);
-void func_01ff9cd8(UnkStruct_01ff9cd8 *a);
+void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *renderState, u32 option);
+void NNSi_G3dFuncSbc_RET(UnkStruct_01ff9cd8 *a);
+void NNSi_G3dFuncSbc_POSSCALE(UnkStruct_01ff9cd8 *renderState, u32 option);
+void NNSi_G3dFuncSbc_NOP(UnkStruct_01ff9cd8 *a);
 
 #ifdef __cplusplus
 }

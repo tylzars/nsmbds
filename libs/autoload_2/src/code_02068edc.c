@@ -3,7 +3,7 @@
 #include "code_02066e98.h"
 
 extern s32 FSi_SeekDirDirect(FSFile *a, u32 b);
-extern s32 FSi_TranslateCommand(FSFile *a, u32 b);
+extern s32 FSi_TranslateCommand(FSFile *file, u32 command);
 
 u8 data_0208571c[2] = {0x3a, 0x2f};
 

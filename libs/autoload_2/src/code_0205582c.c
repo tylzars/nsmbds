@@ -6,7 +6,7 @@ u16 func_02055ad4(Unk02055a0c *a) {
     return a->mUnk_06;
 }
 
-s32 func_02055a0c(Unk02055a0c *a, s32 b, s32 c) {
+s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c) {
     s32 i;
     Unk02055a0cEntry *d;
     s32 e;
@@ -74,21 +74,21 @@ s32 func_020558e8(Unk02055930 a, s32 b) {
     return a.mUnk_00;
 }
 
-void SPLRandom_VecFx32(Vec3 *a) {
+void SPLRandom_VecFx32(Vec3 *vec) {
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->x = data_0208fe88 >> 8;
+    vec->x = data_0208fe88 >> 8;
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->y = data_0208fe88 >> 8;
+    vec->y = data_0208fe88 >> 8;
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->z = data_0208fe88 >> 8;
-    VEC_Normalize(a, a);
+    vec->z = data_0208fe88 >> 8;
+    VEC_Normalize(vec, vec);
 }
 
-void SPLRandom_VecFx32_XY(Vec3 *a) {
+void SPLRandom_VecFx32_XY(Vec3 *vec) {
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->x = data_0208fe88 >> 8;
+    vec->x = data_0208fe88 >> 8;
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->y = data_0208fe88 >> 8;
-    a->z = 0;
-    VEC_Normalize(a, a);
+    vec->y = data_0208fe88 >> 8;
+    vec->z = 0;
+    VEC_Normalize(vec, vec);
 }

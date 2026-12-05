@@ -201,7 +201,7 @@ u32 func_02009478(u32 *a) {
 }
 
 void func_02009424(void) {
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         FS_Init(-1);
     } else {
         FS_Init(2);

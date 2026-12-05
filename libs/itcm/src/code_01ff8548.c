@@ -72,20 +72,20 @@ OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
     return b;
 }
 
-void OS_WakeupThread(OSThreadQueue *a) {
+void OS_WakeupThread(OSThreadQueue *queue) {
     u32 b;
     OSThread *c;
 
     b = OS_DisableInterrupts();
-    if (a->mHead != 0) {
-        while (a->mHead != 0) {
-            c = OSi_RemoveLinkFromQueue(a);
+    if (queue->mHead != 0) {
+        while (queue->mHead != 0) {
+            c = OSi_RemoveLinkFromQueue(queue);
             c->mState = 1;
             c->mQueue = 0;
             c->mLinkPrev = c->mLinkNext = 0;
         }
-        a->mTail = 0;
-        a->mHead = a->mTail;
+        queue->mTail = 0;
+        queue->mHead = queue->mTail;
         OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(b);

@@ -2,7 +2,7 @@
 #include "code_01ffc3d8.h"
 #include "code_01ffc808.h"
 
-void texmtxCalc_flag_(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flag_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     s32 d;
     s32 g;
     s32 k;
@@ -12,27 +12,29 @@ void texmtxCalc_flag_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 c;
     u32 h;
 
-    g = b->mUnk_2c << 12;
-    h = b->mUnk_2e << 12;
+    g = matAnmResult->mUnk_2c << 12;
+    h = matAnmResult->mUnk_2e << 12;
     FX_DivAsync(h, g);
-    j = b->mUnk_18;
-    l = b->mUnk_1c;
-    k = b->mUnk_20;
+    j = matAnmResult->mUnk_18;
+    l = matAnmResult->mUnk_1c;
+    k = matAnmResult->mUnk_20;
     d = (s32) (((s64) j * k) >> 12);
-    i = b->mUnk_22;
+    i = matAnmResult->mUnk_22;
     c = (s32) (((s64) j * i) >> 12);
     k = (s32) (((s64) l * k) >> 12);
-    a->mUnk_00 = c;
+    matrix->mUnk_00 = c;
     i = (s32) (((s64) l * i) >> 12);
-    a->mUnk_14 = i;
-    a->mUnk_04 = (-k * FX_GetDivResult()) >> 12;
+    matrix->mUnk_14 = i;
+    matrix->mUnk_04 = (-k * FX_GetDivResult()) >> 12;
     FX_DivAsync(g, h);
-    a->mUnk_30 = (b->mUnk_2c * (b->mUnk_18 - (d + c)) << 3) - b->mUnk_2c * (s32) (((s64) b->mUnk_18 * b->mUnk_24) >> 8);
-    a->mUnk_34 = b->mUnk_2e * (k - i - b->mUnk_1c + 0x2000) * 8 + b->mUnk_2e * (s32) (((s64) b->mUnk_1c * b->mUnk_28) >> 8);
-    a->mUnk_10 = (d * FX_GetDivResult()) >> 12;
+    matrix->mUnk_30 = (matAnmResult->mUnk_2c * (matAnmResult->mUnk_18 - (d + c)) << 3) -
+                      matAnmResult->mUnk_2c * (s32) (((s64) matAnmResult->mUnk_18 * matAnmResult->mUnk_24) >> 8);
+    matrix->mUnk_34 = matAnmResult->mUnk_2e * (k - i - matAnmResult->mUnk_1c + 0x2000) * 8 +
+                      matAnmResult->mUnk_2e * (s32) (((s64) matAnmResult->mUnk_1c * matAnmResult->mUnk_28) >> 8);
+    matrix->mUnk_10 = (d * FX_GetDivResult()) >> 12;
 }
 
-void texmtxCalc_flagT_(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagT_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     s32 c;
     s32 d;
     s32 e;
@@ -43,42 +45,43 @@ void texmtxCalc_flagT_(Unk01ff8720 *a, Unk01ff8768 *b) {
     s32 j;
     s32 k;
     s32 l;
-    g = b->mUnk_2c << 12;
-    h = b->mUnk_2e << 12;
+    g = matAnmResult->mUnk_2c << 12;
+    h = matAnmResult->mUnk_2e << 12;
     FX_DivAsync(h, g);
-    i = b->mUnk_22;
-    j = b->mUnk_18;
-    k = b->mUnk_20;
-    l = b->mUnk_1c;
+    i = matAnmResult->mUnk_22;
+    j = matAnmResult->mUnk_18;
+    k = matAnmResult->mUnk_20;
+    l = matAnmResult->mUnk_1c;
     d = (s32) ((s64) j * k >> 12);
     c = (s32) ((s64) j * i >> 12);
     e = (s32) ((s64) l * k >> 12);
     f = (s32) ((s64) l * i >> 12);
-    a->mUnk_00 = c;
-    a->mUnk_14 = f;
-    a->mUnk_04 = -e * FX_GetDivResult() >> 12;
+    matrix->mUnk_00 = c;
+    matrix->mUnk_14 = f;
+    matrix->mUnk_04 = -e * FX_GetDivResult() >> 12;
     FX_DivAsync(g, h);
-    a->mUnk_30 = b->mUnk_2c * (b->mUnk_18 - (d + c)) << 3;
-    a->mUnk_34 = b->mUnk_2e * (e - f - b->mUnk_1c + 0x2000) << 3;
-    a->mUnk_10 = d * FX_GetDivResult() >> 12;
+    matrix->mUnk_30 = matAnmResult->mUnk_2c * (matAnmResult->mUnk_18 - (d + c)) << 3;
+    matrix->mUnk_34 = matAnmResult->mUnk_2e * (e - f - matAnmResult->mUnk_1c + 0x2000) << 3;
+    matrix->mUnk_10 = d * FX_GetDivResult() >> 12;
 }
 
-void texmtxCalc_flagTS_(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagTS_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     s32 c;
     s32 d;
     s32 e;
     s32 f;
     s32 g;
-    f = b->mUnk_2c << 12;
-    g = b->mUnk_2e << 12;
+    f = matAnmResult->mUnk_2c << 12;
+    g = matAnmResult->mUnk_2e << 12;
     FX_DivAsync(g, f);
-    a->mUnk_00 = b->mUnk_22;
-    a->mUnk_14 = b->mUnk_22;
-    a->mUnk_04 = -b->mUnk_20 * FX_GetDivResult() >> 12;
+    matrix->mUnk_00 = matAnmResult->mUnk_22;
+    matrix->mUnk_14 = matAnmResult->mUnk_22;
+    matrix->mUnk_04 = -matAnmResult->mUnk_20 * FX_GetDivResult() >> 12;
     FX_DivAsync(f, g);
-    a->mUnk_30 = b->mUnk_2c * ((s32) ((u32) -(b->mUnk_20 + b->mUnk_22)) + 0x1000) << 3;
-    a->mUnk_34 = b->mUnk_2e * (b->mUnk_20 - b->mUnk_22 + 0x1000) << 3;
-    a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
+    matrix->mUnk_30 = matAnmResult->mUnk_2c * ((s32) ((u32) - (matAnmResult->mUnk_20 + matAnmResult->mUnk_22)) + 0x1000)
+                      << 3;
+    matrix->mUnk_34 = matAnmResult->mUnk_2e * (matAnmResult->mUnk_20 - matAnmResult->mUnk_22 + 0x1000) << 3;
+    matrix->mUnk_10 = matAnmResult->mUnk_20 * FX_GetDivResult() >> 12;
 }
 
 void texmtxCalc_flagTR_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
@@ -92,42 +95,46 @@ void texmtxCalc_flagTR_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     matrix->mUnk_10 = 0;
 }
 
-void func_01ff88bc(Unk01ff8720 *a) {
-    a->mUnk_00 = 0x1000;
-    a->mUnk_04 = 0;
-    a->mUnk_10 = 0;
-    a->mUnk_14 = 0x1000;
-    a->mUnk_30 = 0;
-    a->mUnk_34 = 0;
+void texmtxCalc_flagTRS_(Unk01ff8720 *matrix) {
+    matrix->mUnk_00 = 0x1000;
+    matrix->mUnk_04 = 0;
+    matrix->mUnk_10 = 0;
+    matrix->mUnk_14 = 0x1000;
+    matrix->mUnk_30 = 0;
+    matrix->mUnk_34 = 0;
 }
 
-void texmtxCalc_flagS_(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagS_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     s32 c;
     s32 d;
-    c = b->mUnk_2c << 12;
-    d = b->mUnk_2e << 12;
+    c = matAnmResult->mUnk_2c << 12;
+    d = matAnmResult->mUnk_2e << 12;
     FX_DivAsync(d, c);
-    a->mUnk_00 = b->mUnk_22;
-    a->mUnk_14 = b->mUnk_22;
-    a->mUnk_04 = -b->mUnk_20 * FX_GetDivResult() >> 12;
+    matrix->mUnk_00 = matAnmResult->mUnk_22;
+    matrix->mUnk_14 = matAnmResult->mUnk_22;
+    matrix->mUnk_04 = -matAnmResult->mUnk_20 * FX_GetDivResult() >> 12;
     FX_DivAsync(c, d);
-    a->mUnk_30 = (b->mUnk_2c * ((s32) ((u32) -(b->mUnk_20 + b->mUnk_22)) + 0x1000) << 3) - (b->mUnk_24 * b->mUnk_2c << 4);
-    a->mUnk_34 = (b->mUnk_2e * (b->mUnk_20 - b->mUnk_22 + 0x1000) << 3) + (b->mUnk_28 * b->mUnk_2e << 4);
-    a->mUnk_10 = b->mUnk_20 * FX_GetDivResult() >> 12;
+    matrix->mUnk_30 =
+        (matAnmResult->mUnk_2c * ((s32) ((u32) - (matAnmResult->mUnk_20 + matAnmResult->mUnk_22)) + 0x1000) << 3) -
+        (matAnmResult->mUnk_24 * matAnmResult->mUnk_2c << 4);
+    matrix->mUnk_34 = (matAnmResult->mUnk_2e * (matAnmResult->mUnk_20 - matAnmResult->mUnk_22 + 0x1000) << 3) +
+                      (matAnmResult->mUnk_28 * matAnmResult->mUnk_2e << 4);
+    matrix->mUnk_10 = matAnmResult->mUnk_20 * FX_GetDivResult() >> 12;
 }
 
-void texmtxCalc_flagR_(Unk01ff8720 *a, Unk01ff8768 *b) {
+void texmtxCalc_flagR_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {
     s32 c;
     s32 d;
 
-    a->mUnk_00 = b->mUnk_18;
-    a->mUnk_14 = b->mUnk_1c;
-    a->mUnk_04 = 0;
-    c = (s32) (((s64) b->mUnk_18 * b->mUnk_24) >> 8);
-    a->mUnk_30 = b->mUnk_2c * -c;
-    d = -2 * b->mUnk_1c;
-    a->mUnk_34 = b->mUnk_2e * (s32) (((s64) b->mUnk_1c * b->mUnk_28) >> 8) + (b->mUnk_2e * (d + 0x2000) << 3);
-    a->mUnk_10 = 0;
+    matrix->mUnk_00 = matAnmResult->mUnk_18;
+    matrix->mUnk_14 = matAnmResult->mUnk_1c;
+    matrix->mUnk_04 = 0;
+    c = (s32) (((s64) matAnmResult->mUnk_18 * matAnmResult->mUnk_24) >> 8);
+    matrix->mUnk_30 = matAnmResult->mUnk_2c * -c;
+    d = -2 * matAnmResult->mUnk_1c;
+    matrix->mUnk_34 = matAnmResult->mUnk_2e * (s32) (((s64) matAnmResult->mUnk_1c * matAnmResult->mUnk_28) >> 8) +
+                      (matAnmResult->mUnk_2e * (d + 0x2000) << 3);
+    matrix->mUnk_10 = 0;
 }
 
 void texmtxCalc_flagRS_(Unk01ff8720 *matrix, Unk01ff8768 *matAnmResult) {

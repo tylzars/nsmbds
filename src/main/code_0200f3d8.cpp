@@ -84,7 +84,7 @@ void func_0200fdf0(void) {
         break;
     }
     if (r & 8) {
-        if (func_02046c88() == 0) {
+        if (ConnectionMB_IsMultiBootChild() == 0) {
             func_0200ec78();
         }
         func_0200f170();
@@ -111,7 +111,7 @@ u32 func_0200fae0(u8 a) {
     data_020888e0.mUnk_04 = a;
     r = 0;
     if (data_020887f8 == 2) {
-        if (func_02046c88() != 0) {
+        if (ConnectionMB_IsMultiBootChild() != 0) {
             return 0;
         }
     }
@@ -295,7 +295,7 @@ BOOL func_0200f6b0(void) {
         }
     }
     func_0200f608();
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         BootInfo *c = &SYSTEM_WORK->mWmBootBuf;
         t = c->mBootType == 2;
         MI_CpuCopy8((t ? c->mParentBssDesc : NULL) + 4, data_0203ab88, 6);

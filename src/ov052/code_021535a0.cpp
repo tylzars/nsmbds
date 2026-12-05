@@ -315,7 +315,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
     e = mUnk_64;
     f = mUnk_65;
     if ((j != 0 && data_0208b4ec[0] != 0) ? (1) : (0)) {
-        switch (func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
+        switch (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0])) {
             case 2:
                 mUnk_65 = 0;
                 if (data_ov052_0215c894 == 0) {
@@ -580,7 +580,7 @@ void UnkStruct_0215ae64::func_ov052_0215476c() {
     b = mUnk_64;
     s32 d;
     if (data_0208b4f0[0] != 0 && data_0208b4ec[0] != 0 ? 1 : 0) {
-        d = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        d = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
         switch (d) {
             case 0:
             case 1:
@@ -802,7 +802,7 @@ void UnkStruct_0215ae64::func_ov052_02153d5c() {
     func_0200419c(data_ov052_0215b6a0[data_ov052_0215c888], data_ov052_0215b6b0[data_ov052_0215c888], 0, a, 0, 0, 0, 0,
                   0, 0, z);
     if (func_02046c78() == 1) {
-        s32 c = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        s32 c = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
         u8 d0 = 0;
         u8 d1 = 0;
         u8 d2 = 0;

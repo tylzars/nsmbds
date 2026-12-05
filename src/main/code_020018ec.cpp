@@ -32,7 +32,7 @@ int main(void) {
     u32 b;
     u32 c;
 
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         if (func_020109c8() != 0) {
             a = 0;
         } else {

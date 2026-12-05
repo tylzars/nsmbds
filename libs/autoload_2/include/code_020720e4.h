@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
+s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInfoSize, u32 ggid, u16 tgid, u8 attr);
 
 #ifdef __cplusplus
 }

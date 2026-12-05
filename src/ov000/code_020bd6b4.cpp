@@ -262,7 +262,7 @@ void Unk020c090cA::func_ov000_020c03c8(s32 b) {
     if (func_020c01f4_inline1(b) == 0) {
         return;
     }
-    v5 = func_02055a0c(data_02085884[1], data_0208b4e8[b], data_0208b4f4[b]);
+    v5 = RectTableFindContaining(data_02085884[1], data_0208b4e8[b], data_0208b4f4[b]);
     v6 = func_020c03c8_inline1();
     if (v6 == 0 && v5 != 0) {
         return;
@@ -344,7 +344,7 @@ void Unk020c090cA::func_ov000_020c01f4(s32 b) {
         return;
     }
     if (func_020c01f4_inline1(0)) {
-        if (func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 1) {
+        if (RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]) == 1) {
             v1 = 1;
         }
     } else if ((data_02087650[0].mUnk_02 & 1) != 0) {

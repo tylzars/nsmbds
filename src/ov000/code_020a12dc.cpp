@@ -631,7 +631,7 @@ void UnkStruct_020a1d3c::func_ov000_020a1d3c() {
                         if (data_ov000_020ca89c == 0) {
                             if (func_ov000_020a1d3c_inline2()) {
                                 if (func_02046c5c()) {
-                                    if (func_02046c88() == 0) {
+                                    if (ConnectionMB_IsMultiBootChild() == 0) {
                                         data_02085ad4[0] = data_02088bdc.mUnk_348;
                                     }
                                 }

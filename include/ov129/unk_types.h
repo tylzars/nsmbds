@@ -833,7 +833,7 @@ extern void *data_ov127_020b6e28[];
 u16 func_ov127_020a4ff0(void);
 void func_ov127_020a521c(void);
 s32 func_ov127_020a6c18(void);
-void func_ov127_020a6be0(void);
+void StopMicSampleAnalysis(void);
 void func_ov127_020a4fb4(u32 a);
 u32 func_ov127_020a5254(void);
 void func_ov127_020a532c(void);

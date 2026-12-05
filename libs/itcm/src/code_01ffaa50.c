@@ -12,7 +12,7 @@ extern u8 data_020802e1[][4];
 extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
-s32 FX_Div(s32 a, s32 b);
+s32 FX_Div(s32 numer, s32 denom);
 void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void getMdlRot_(NNSG3dJntAnmResult *a);
@@ -37,7 +37,7 @@ static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     a->mElements[8] = (g * d - c * f) >> 12;
 }
 
-void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
     MtxFx33 x;
     MtxFx33 y;
     const s16 *k;
@@ -50,11 +50,11 @@ void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     u32 h;
     u32 j;
 
-    f = b >> 12;
-    k = (const s16 *) ((u8 *) d + d->mUnk_0c);
-    l = (const s16 *) ((u8 *) d + d->mUnk_10);
-    e = c[0];
-    m = (const u16 *) ((u8 *) d + c[1]);
+    f = frame >> 12;
+    k = (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_0c);
+    l = (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_10);
+    e = desc[0];
+    m = (const u16 *) ((u8 *) jntAnm + desc[1]);
     if (e & 0xc0000000) {
         g = (e & 0x1fff0000) >> 16;
         if (e & 0x40000000) {
@@ -83,24 +83,24 @@ void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                     i = f >> 2;
                     f = i++;
                 }
-                j |= getRotDataByIdx_(a, k, l, m[f]);
+                j |= getRotDataByIdx_(out, k, l, m[f]);
                 j |= getRotDataByIdx_(&x, k, l, m[i]);
-                a->mElements[0] = a->mElements[0] * 3 + x.mElements[0];
-                a->mElements[1] = a->mElements[1] * 3 + x.mElements[1];
-                a->mElements[2] = a->mElements[2] * 3 + x.mElements[2];
-                a->mElements[3] = a->mElements[3] * 3 + x.mElements[3];
-                a->mElements[4] = a->mElements[4] * 3 + x.mElements[4];
-                a->mElements[5] = a->mElements[5] * 3 + x.mElements[5];
-                VEC_Normalize(&a->mRows[0], &a->mRows[0]);
-                VEC_Normalize(&a->mRows[1], &a->mRows[1]);
+                out->mElements[0] = out->mElements[0] * 3 + x.mElements[0];
+                out->mElements[1] = out->mElements[1] * 3 + x.mElements[1];
+                out->mElements[2] = out->mElements[2] * 3 + x.mElements[2];
+                out->mElements[3] = out->mElements[3] * 3 + x.mElements[3];
+                out->mElements[4] = out->mElements[4] * 3 + x.mElements[4];
+                out->mElements[5] = out->mElements[5] * 3 + x.mElements[5];
+                VEC_Normalize(&out->mRows[0], &out->mRows[0]);
+                VEC_Normalize(&out->mRows[1], &out->mRows[1]);
                 if (j == 0) {
-                    a->mElements[6] = a->mElements[6] * 3 + x.mElements[6];
-                    a->mElements[7] = a->mElements[7] * 3 + x.mElements[7];
-                    a->mElements[8] = a->mElements[8] * 3 + x.mElements[8];
-                    VEC_Normalize(&a->mRows[2], &a->mRows[2]);
+                    out->mElements[6] = out->mElements[6] * 3 + x.mElements[6];
+                    out->mElements[7] = out->mElements[7] * 3 + x.mElements[7];
+                    out->mElements[8] = out->mElements[8] * 3 + x.mElements[8];
+                    VEC_Normalize(&out->mRows[2], &out->mRows[2]);
                     return;
                 }
-                func_01ffb2f4_inline(a);
+                func_01ffb2f4_inline(out);
                 return;
             }
             h = f >> 2;
@@ -111,37 +111,37 @@ void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     goto single;
 pair:
     j = 0;
-    j |= getRotDataByIdx_(a, k, l, m[h]);
+    j |= getRotDataByIdx_(out, k, l, m[h]);
     j |= getRotDataByIdx_(&y, k, l, (&m[h])[1]);
-    a->mElements[0] += y.mElements[0];
-    a->mElements[1] += y.mElements[1];
-    a->mElements[2] += y.mElements[2];
-    a->mElements[3] += y.mElements[3];
-    a->mElements[4] += y.mElements[4];
-    a->mElements[5] += y.mElements[5];
-    VEC_Normalize(&a->mRows[0], &a->mRows[0]);
-    VEC_Normalize(&a->mRows[1], &a->mRows[1]);
+    out->mElements[0] += y.mElements[0];
+    out->mElements[1] += y.mElements[1];
+    out->mElements[2] += y.mElements[2];
+    out->mElements[3] += y.mElements[3];
+    out->mElements[4] += y.mElements[4];
+    out->mElements[5] += y.mElements[5];
+    VEC_Normalize(&out->mRows[0], &out->mRows[0]);
+    VEC_Normalize(&out->mRows[1], &out->mRows[1]);
     if (j == 0) {
-        a->mElements[6] += y.mElements[6];
-        a->mElements[7] += y.mElements[7];
-        a->mElements[8] += y.mElements[8];
-        VEC_Normalize(&a->mRows[2], &a->mRows[2]);
+        out->mElements[6] += y.mElements[6];
+        out->mElements[7] += y.mElements[7];
+        out->mElements[8] += y.mElements[8];
+        VEC_Normalize(&out->mRows[2], &out->mRows[2]);
         return;
     }
-    func_01ffb2f4_inline(a);
+    func_01ffb2f4_inline(out);
     return;
 single:
-    if (!getRotDataByIdx_(a, k, l, m[f])) {
+    if (!getRotDataByIdx_(out, k, l, m[f])) {
         return;
     }
-    func_01ffb2f4_inline(a);
+    func_01ffb2f4_inline(out);
 }
 
 static inline const s16 *func_01ffb15c_inline(const s16 *b, u32 d) {
     return b + d;
 }
 
-BOOL getRotDataByIdx_(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
+BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3, const s16 *rot5, u32 info) {
     const s16 *p;
     s32 e;
     s32 f;
@@ -149,56 +149,57 @@ BOOL getRotDataByIdx_(MtxFx33 *a, const s16 *b, const s16 *c, u32 d) {
     s32 h;
     s16 t;
     s32 i;
-    if (d & 0x8000) {
-        a->mElements[0] =
-            (a->mElements[1] =
-                 (a->mElements[2] =
-                      (a->mElements[3] =
-                           (a->mElements[4] =
-                                (a->mElements[5] = (a->mElements[6] = (a->mElements[7] = (a->mElements[8] = 0))))))));
-        d &= 0x7fff;
-        d *= 3;
-        i = b[d];
-        p = func_01ffb15c_inline(b, d);
+    if (info & 0x8000) {
+        out->mElements[0] =
+            (out->mElements[1] =
+                 (out->mElements[2] =
+                      (out->mElements[3] =
+                           (out->mElements[4] =
+                                (out->mElements[5] =
+                                     (out->mElements[6] = (out->mElements[7] = (out->mElements[8] = 0))))))));
+        info &= 0x7fff;
+        info *= 3;
+        i = rot3[info];
+        p = func_01ffb15c_inline(rot3, info);
         f = p[1];
         g = p[2];
         h = i & 15;
-        a->mElements[h] = (i & 0x10) ? (-0x1000) : (0x1000);
-        a->mElements[data_020802e0[h][0]] = f;
-        a->mElements[data_020802e1[h][0]] = g;
+        out->mElements[h] = (i & 0x10) ? (-0x1000) : (0x1000);
+        out->mElements[data_020802e0[h][0]] = f;
+        out->mElements[data_020802e1[h][0]] = g;
         if (p[0] & 0x20) {
             g = -g;
         }
-        a->mElements[data_020802e2[h][0]] = g;
+        out->mElements[data_020802e2[h][0]] = g;
         if (p[0] & 0x40) {
             f = -f;
         }
-        a->mElements[data_020802e3[h][0]] = f;
+        out->mElements[data_020802e3[h][0]] = f;
         return 0;
     }
-    d &= 0x7fff;
-    d *= 5;
-    p = c + d;
+    info &= 0x7fff;
+    info *= 5;
+    p = rot5 + info;
     e = p[4];
-    a->mElements[4] = e >> 3;
+    out->mElements[4] = e >> 3;
     t = e & 7;
-    f = c[d];
-    a->mElements[0] = f >> 3;
+    f = rot5[info];
+    out->mElements[0] = f >> 3;
     t = f & 7 | t << 3;
     g = p[1];
-    a->mElements[1] = g >> 3;
+    out->mElements[1] = g >> 3;
     t = g & 7 | t << 3;
     h = p[2];
-    a->mElements[2] = h >> 3;
+    out->mElements[2] = h >> 3;
     t = h & 7 | t << 3;
     e = p[3];
-    a->mElements[3] = e >> 3;
+    out->mElements[3] = e >> 3;
     t = e & 7 | t << 3;
-    a->mElements[5] = t << 19 >> 19;
+    out->mElements[5] = t << 19 >> 19;
     return 1;
 }
 
-BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
+BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJntAnmResult *out) {
     u32 g[6];
     u32 e[6];
     u32 t;
@@ -206,88 +207,88 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult 
     const u32 *p;
     u8 *q;
     NNSG3dRS *r;
-    q = (u8 *) a + a->mUnk_14[b];
+    q = (u8 *) jntAnm + jntAnm->mUnk_14[node];
     f = *((u32 *) q);
     if (f & 1) {
-        d->mFlag = 7;
+        out->mFlag = 7;
     } else {
         p = (const u32 *) q + 1;
-        if (c & 0xfff && a->mUnk_08 & 1) {
+        if (frame & 0xfff && jntAnm->mUnk_08 & 1) {
             t = 1;
         } else {
             t = 0;
         }
-        d->mFlag = 0;
+        out->mFlag = 0;
         if (!(f & 6)) {
             if (!(f & 8)) {
                 if (t) {
-                    getTransDataEx_(&d->mTrans.x, c, p, a);
+                    getTransDataEx_(&out->mTrans.x, frame, p, jntAnm);
                 } else {
-                    getTransData_(&d->mTrans.x, c, p, a);
+                    getTransData_(&out->mTrans.x, frame, p, jntAnm);
                 }
                 p += 2;
             } else {
-                d->mTrans.x = *(p++);
+                out->mTrans.x = *(p++);
             }
             if (!(f & 0x10)) {
                 if (t) {
-                    getTransDataEx_(&d->mTrans.y, c, p, a);
+                    getTransDataEx_(&out->mTrans.y, frame, p, jntAnm);
                 } else {
-                    getTransData_(&d->mTrans.y, c, p, a);
+                    getTransData_(&out->mTrans.y, frame, p, jntAnm);
                 }
                 p += 2;
             } else {
-                d->mTrans.y = *(p++);
+                out->mTrans.y = *(p++);
             }
             if (!(f & 0x20)) {
                 if (t) {
-                    getTransDataEx_(&d->mTrans.z, c, p, a);
+                    getTransDataEx_(&out->mTrans.z, frame, p, jntAnm);
                 } else {
-                    getTransData_(&d->mTrans.z, c, p, a);
+                    getTransData_(&out->mTrans.z, frame, p, jntAnm);
                 }
                 p += 2;
             } else {
-                d->mTrans.z = *(p++);
+                out->mTrans.z = *(p++);
             }
         } else if (f & 2) {
-            d->mFlag |= 4;
+            out->mFlag |= 4;
         } else {
-            getMdlTrans_(d);
+            getMdlTrans_(out);
         }
         if (!(f & 0xc0)) {
             if (!(f & 0x100)) {
                 if (t) {
-                    getRotDataEx_((s32 *) &d->mRot, c, (Unk0205a744P *) p, (Unk0205a744H *) a);
+                    getRotDataEx_((s32 *) &out->mRot, frame, (Unk0205a744P *) p, (Unk0205a744H *) jntAnm);
                 } else {
-                    getRotData_(&d->mRot, c, p, a);
+                    getRotData_(&out->mRot, frame, p, jntAnm);
                 }
                 p += 2;
             } else {
-                if (getRotDataByIdx_(&d->mRot, (const s16 *) ((u8 *) a + a->mUnk_0c),
-                                     (const s16 *) ((u8 *) a + a->mUnk_10), *p)) {
-                    s32 w5 = d->mRot.mElements[5];
-                    s32 w0 = d->mRot.mElements[0];
-                    s32 w3 = d->mRot.mElements[3];
-                    s32 w2 = d->mRot.mElements[2];
-                    s32 w1 = d->mRot.mElements[1];
-                    s32 w4 = d->mRot.mElements[4];
-                    d->mRot.mElements[6] = w1 * w5 - w2 * w4 >> 12;
-                    d->mRot.mElements[7] = w2 * w3 - w0 * w5 >> 12;
-                    d->mRot.mElements[8] = w0 * w4 - w1 * w3 >> 12;
+                if (getRotDataByIdx_(&out->mRot, (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_0c),
+                                     (const s16 *) ((u8 *) jntAnm + jntAnm->mUnk_10), *p)) {
+                    s32 w5 = out->mRot.mElements[5];
+                    s32 w0 = out->mRot.mElements[0];
+                    s32 w3 = out->mRot.mElements[3];
+                    s32 w2 = out->mRot.mElements[2];
+                    s32 w1 = out->mRot.mElements[1];
+                    s32 w4 = out->mRot.mElements[4];
+                    out->mRot.mElements[6] = w1 * w5 - w2 * w4 >> 12;
+                    out->mRot.mElements[7] = w2 * w3 - w0 * w5 >> 12;
+                    out->mRot.mElements[8] = w0 * w4 - w1 * w3 >> 12;
                 }
                 p += 1;
             }
         } else if (f & 0x40) {
-            d->mFlag |= 2;
+            out->mFlag |= 2;
         } else {
-            getMdlRot_(d);
+            getMdlRot_(out);
         }
         if (!(f & 0x600)) {
             if (!(f & 0x800)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[0], c, (Unk0205a744P *) p, (Unk0205a744H *) a);
+                    getScaleDataEx_((s32 *) &g[0], frame, (Unk0205a744P *) p, (Unk0205a744H *) jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[0], c, (Unk0205a744P *) p, (u8 *) a);
+                    getScaleData_((s32 *) &g[0], frame, (Unk0205a744P *) p, (u8 *) jntAnm);
                 }
                 e[0] = g[0];
                 e[3] = g[1];
@@ -297,9 +298,9 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult 
             }
             if (!(f & 0x1000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[2], c, (Unk0205a744P *) (p + 2), (Unk0205a744H *) a);
+                    getScaleDataEx_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (Unk0205a744H *) jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[2], c, (Unk0205a744P *) (p + 2), (u8 *) a);
+                    getScaleData_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (u8 *) jntAnm);
                 }
                 e[1] = g[2];
                 e[4] = g[3];
@@ -309,9 +310,9 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult 
             }
             if (!(f & 0x2000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[4], c, (Unk0205a744P *) (p + 4), (Unk0205a744H *) a);
+                    getScaleDataEx_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (Unk0205a744H *) jntAnm);
                 } else {
-                    getScaleData_((s32 *) &g[4], c, (Unk0205a744P *) (p + 4), (u8 *) a);
+                    getScaleData_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (u8 *) jntAnm);
                 }
                 e[2] = g[4];
                 e[5] = g[5];
@@ -320,32 +321,32 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult 
                 e[5] = p[5];
             }
         } else if (f & 0x200) {
-            d->mFlag |= 1;
+            out->mFlag |= 1;
         } else {
-            getMdlScale_(d);
+            getMdlScale_(out);
             return;
         }
     }
-    (r = data_0208feac)->mFuncJntScale(d, e, r->mC, (d->mFlag & 1) ? (4) : (0));
+    (r = data_0208feac)->mFuncJntScale(out, e, r->mC, (out->mFlag & 1) ? (4) : (0));
 }
 
-BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
     const Unk01ffad7c *d;
     s32 e;
     s32 f;
 
-    d = b->mResAnm;
-    e = b->mFrame;
+    d = pAnmObj->mResAnm;
+    e = pAnmObj->mFrame;
     f = d->mUnk_04 << 12;
     if (e >= f) {
         e = f - 1;
     } else if (e < 0) {
         e = 0;
     }
-    return getJntSRTAnmResult_(d, c, e, a);
+    return getJntSRTAnmResult_(d, dataIdx, e, pResult);
 }
 
-BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     NNSG3dJntAnmResult l;
     NNSG3dAnmObj *n;
     NNSG3dAnmObj *x;
@@ -354,19 +355,19 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     u32 m;
     s32 w;
 
-    if (b->mNext == NULL) {
-        m = b->mMapData[c];
+    if (anmObj->mNext == NULL) {
+        m = anmObj->mMapData[nodeId];
         if ((m & 0x300) != 0x100) {
             return 0;
         }
-        b->mFuncAnm(a, b, m & 0xff);
+        anmObj->mFuncAnm(result, anmObj, m & 0xff);
         return 1;
     }
     s = 0;
     k = 0;
-    n = b;
+    n = anmObj;
     do {
-        if ((n->mMapData[c] & 0x300) == 0x100) {
+        if ((n->mMapData[nodeId] & 0x300) == 0x100) {
             x = n;
             s += n->mRatio;
             k++;
@@ -377,46 +378,46 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c) {
         return 0;
     }
     if (k == 1) {
-        x->mFuncAnm(a, x, x->mMapData[c] & 0xff);
+        x->mFuncAnm(result, x, x->mMapData[nodeId] & 0xff);
         return 1;
     }
-    MIi_CpuClearFast(0, (u32 *)a, 0x58);
-    a->mFlag = -1;
+    MIi_CpuClearFast(0, (u32 *) result, 0x58);
+    result->mFlag = -1;
     do {
-        m = b->mMapData[c];
-        if ((m & 0x300) == 0x100 && b->mRatio > 0) {
-            b->mFuncAnm(&l, b, m & 0xff);
+        m = anmObj->mMapData[nodeId];
+        if ((m & 0x300) == 0x100 && anmObj->mRatio > 0) {
+            anmObj->mFuncAnm(&l, anmObj, m & 0xff);
             if (s == 0x1000) {
-                w = b->mRatio;
+                w = anmObj->mRatio;
             } else {
-                w = FX_Div(b->mRatio, s);
+                w = FX_Div(anmObj->mRatio, s);
             }
-            blendScaleVec_(&a->mScale, &l.mScale, w, l.mFlag & 1);
-            blendScaleVec_(&a->mScaleEx0, &l.mScaleEx0, w, l.mFlag & 8);
-            blendScaleVec_(&a->mScaleEx1, &l.mScaleEx1, w, l.mFlag & 0x10);
+            blendScaleVec_(&result->mScale, &l.mScale, w, l.mFlag & 1);
+            blendScaleVec_(&result->mScaleEx0, &l.mScaleEx0, w, l.mFlag & 8);
+            blendScaleVec_(&result->mScaleEx1, &l.mScaleEx1, w, l.mFlag & 0x10);
             if (!(l.mFlag & 4)) {
-                a->mTrans.x += MUL_FIXED12_NO_ROUND(w, l.mTrans.x);
-                a->mTrans.y += MUL_FIXED12_NO_ROUND(w, l.mTrans.y);
-                a->mTrans.z += MUL_FIXED12_NO_ROUND(w, l.mTrans.z);
+                result->mTrans.x += MUL_FIXED12_NO_ROUND(w, l.mTrans.x);
+                result->mTrans.y += MUL_FIXED12_NO_ROUND(w, l.mTrans.y);
+                result->mTrans.z += MUL_FIXED12_NO_ROUND(w, l.mTrans.z);
             }
             if (!(l.mFlag & 2)) {
-                a->mRot.mElements[0] += (w * l.mRot.mElements[0]) >> 12;
-                a->mRot.mElements[1] += (w * l.mRot.mElements[1]) >> 12;
-                a->mRot.mElements[2] += (w * l.mRot.mElements[2]) >> 12;
-                a->mRot.mElements[3] += (w * l.mRot.mElements[3]) >> 12;
-                a->mRot.mElements[4] += (w * l.mRot.mElements[4]) >> 12;
-                a->mRot.mElements[5] += (w * l.mRot.mElements[5]) >> 12;
+                result->mRot.mElements[0] += (w * l.mRot.mElements[0]) >> 12;
+                result->mRot.mElements[1] += (w * l.mRot.mElements[1]) >> 12;
+                result->mRot.mElements[2] += (w * l.mRot.mElements[2]) >> 12;
+                result->mRot.mElements[3] += (w * l.mRot.mElements[3]) >> 12;
+                result->mRot.mElements[4] += (w * l.mRot.mElements[4]) >> 12;
+                result->mRot.mElements[5] += (w * l.mRot.mElements[5]) >> 12;
             } else {
-                a->mRot.mElements[0] += w;
-                a->mRot.mElements[4] += w;
+                result->mRot.mElements[0] += w;
+                result->mRot.mElements[4] += w;
             }
-            a->mFlag &= l.mFlag;
+            result->mFlag &= l.mFlag;
         }
-        b = b->mNext;
-    } while (b != NULL);
-    VEC_CrossProduct(&a->mRot.mRows[0], &a->mRot.mRows[1], &a->mRot.mRows[2]);
-    VEC_Normalize(&a->mRot.mRows[0], &a->mRot.mRows[0]);
-    VEC_Normalize(&a->mRot.mRows[2], &a->mRot.mRows[2]);
-    VEC_CrossProduct(&a->mRot.mRows[2], &a->mRot.mRows[0], &a->mRot.mRows[1]);
+        anmObj = anmObj->mNext;
+    } while (anmObj != NULL);
+    VEC_CrossProduct(&result->mRot.mRows[0], &result->mRot.mRows[1], &result->mRot.mRows[2]);
+    VEC_Normalize(&result->mRot.mRows[0], &result->mRot.mRows[0]);
+    VEC_Normalize(&result->mRot.mRows[2], &result->mRot.mRows[2]);
+    VEC_CrossProduct(&result->mRot.mRows[2], &result->mRot.mRows[0], &result->mRot.mRows[1]);
     return 1;
 }

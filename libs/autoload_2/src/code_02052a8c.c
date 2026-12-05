@@ -4,7 +4,7 @@
 #include "code_02061d7c.h"
 #include "registers.h"
 
-extern void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d);
+extern void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
 extern const s16 data_02080304[];
 
 static inline void func_02052a8c_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -17,7 +17,7 @@ static inline void func_02052a8c_inline2(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
+void SPLDraw_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
     Vec3 f;
     MtxFx43 e;
     s32 k;
@@ -32,19 +32,19 @@ void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
     s32 n;
     s32 l;
     MtxFx43 *w;
-    t = a->mUnk_40->mUnk_20[0]->mUnk_34;
-    n = a->mUnk_40->mUnk_76;
-    ty = a->mUnk_40->mUnk_20[0]->mUnk_4c_28;
-    sc = b->mScale;
-    g = (b->mBaseAlpha * (b->mAnimAlpha + 1)) >> 5;
-    m = b->mColor;
-    w = a->mUnk_44;
-    func_02052a8c_inline(a->mUnk_3c, 0, 3, b->mPolygonId, g, 0);
+    t = mgr->mUnk_40->mUnk_20[0]->mUnk_34;
+    n = mgr->mUnk_40->mUnk_76;
+    ty = mgr->mUnk_40->mUnk_20[0]->mUnk_4c_28;
+    sc = ptcl->mScale;
+    g = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
+    m = ptcl->mColor;
+    w = mgr->mUnk_44;
+    func_02052a8c_inline(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, g, 0);
     reg_G3_POLYGON_ATTR;
     if (g == 0) {
         return;
     }
-    h = b->mSize;
+    h = ptcl->mSize;
     i = MUL_FIXED12_ROUNDED(h, t);
     if (ty == 0) {
         i = MUL_FIXED12_ROUNDED(i, sc);
@@ -57,12 +57,12 @@ void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
         i = MUL_FIXED12_ROUNDED(i, sc);
         h = MUL_FIXED12_ROUNDED(h, 0x7fff - sc);
     }
-    if (a->mUnk_40->mUnk_20[0]->mUnk_00_23 == 0) {
-        f.x = b->mOffset.x + b->mEmitterPosition.x;
-        f.y = b->mOffset.y + b->mEmitterPosition.y;
-        f.z = b->mOffset.z + b->mEmitterPosition.z;
+    if (mgr->mUnk_40->mUnk_20[0]->mUnk_00_23 == 0) {
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         MTX_MultVec43(&f, w, &f);
-        l = (b->mAngle >> 4) * 2;
+        l = (ptcl->mAngle >> 4) * 2;
         j = data_02080304[l];
         k = data_02080304[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
@@ -80,11 +80,11 @@ void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
         reg_G3_MTX_IDENTITY = 0;
         G3_MultMtx43(&e);
     } else {
-        f.x = b->mOffset.x + b->mEmitterPosition.x - a->mUnk_40->mUnk_20[0]->mUnk_04;
-        f.y = b->mOffset.y + b->mEmitterPosition.y - a->mUnk_40->mUnk_20[0]->mUnk_08;
-        f.z = b->mOffset.z + b->mEmitterPosition.z - a->mUnk_40->mUnk_20[0]->mUnk_0c;
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20[0]->mUnk_04;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20[0]->mUnk_08;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20[0]->mUnk_0c;
         MTX_MultVec43(&f, w, &f);
-        l = (b->mAngle >> 4) * 2;
+        l = (ptcl->mAngle >> 4) * 2;
         j = data_02080304[l];
         k = data_02080304[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
@@ -100,15 +100,16 @@ void SPLDraw_Billboard(Unk02052a8c *a, ParticleInstance *b) {
         e.mRows[3].y = f.y;
         e.mRows[3].z = f.z;
         reg_G3_MTX_IDENTITY = 0;
-    func_02052a8c_inline2(a->mUnk_40->mUnk_20[0]->mUnk_04, a->mUnk_40->mUnk_20[0]->mUnk_08, a->mUnk_40->mUnk_20[0]->mUnk_0c);
+        func_02052a8c_inline2(mgr->mUnk_40->mUnk_20[0]->mUnk_04, mgr->mUnk_40->mUnk_20[0]->mUnk_08,
+                              mgr->mUnk_40->mUnk_20[0]->mUnk_0c);
         G3_MultMtx43(&e);
     }
     reg_G3_COLOR = (u16) ((((m & 31) * (n & 31)) >> 5) | ((((m & 0x3e0) * (n & 0x3e0)) >> 15) << 5) | ((((m & 0x7c00) * (n & 0x7c00)) >> 25) << 10));
-    SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_7c, a->mUnk_40->mUnk_7e, a->mUnk_40->mUnk_20[0]->mUnk_54,
-                        a->mUnk_40->mUnk_20[0]->mUnk_56);
+    SPLUtil_DrawXYPlane(mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e, mgr->mUnk_40->mUnk_20[0]->mUnk_54,
+                        mgr->mUnk_40->mUnk_20[0]->mUnk_56);
 }
 
-void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b) {
+void SPLDraw_Child_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
     Vec3 f;
     MtxFx43 e;
     s32 t;
@@ -122,38 +123,38 @@ void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b) {
     s32 l;
     s32 h;
 
-    g = (b->mBaseAlpha * (b->mAnimAlpha + 1));
-    t = a->mUnk_40->mUnk_20[0]->mUnk_34;
-    w = a->mUnk_44;
-    func_02052a8c_inline(a->mUnk_3c, 0, 3, b->mPolygonId, g >> 5, 0);
+    g = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1));
+    t = mgr->mUnk_40->mUnk_20[0]->mUnk_34;
+    w = mgr->mUnk_44;
+    func_02052a8c_inline(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, g >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((g >> 5) == 0) {
         return;
     }
-    i = MUL_FIXED12_ROUNDED(b->mSize, t);
-    h = b->mSize;
-    switch (a->mUnk_40->mUnk_20[0]->mUnk_4c_28) {
-    case 0:
-        i = MUL_FIXED12_ROUNDED(i, b->mScale);
-        h = MUL_FIXED12_ROUNDED(h, b->mScale);
-        break;
-    case 1:
-        i = MUL_FIXED12_ROUNDED(i, b->mScale);
-        break;
-    case 2:
-        h = MUL_FIXED12_ROUNDED(h, b->mScale);
-        break;
-    case 3:
-        i = MUL_FIXED12_ROUNDED(i, b->mScale);
-        h = 0x7fff - i;
-        break;
+    i = MUL_FIXED12_ROUNDED(ptcl->mSize, t);
+    h = ptcl->mSize;
+    switch (mgr->mUnk_40->mUnk_20[0]->mUnk_4c_28) {
+        case 0:
+            i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
+            h = MUL_FIXED12_ROUNDED(h, ptcl->mScale);
+            break;
+        case 1:
+            i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
+            break;
+        case 2:
+            h = MUL_FIXED12_ROUNDED(h, ptcl->mScale);
+            break;
+        case 3:
+            i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
+            h = 0x7fff - i;
+            break;
     }
-    if (a->mUnk_40->mUnk_20[0]->mUnk_00_23 == 0) {
-        f.x = b->mOffset.x + b->mEmitterPosition.x;
-        f.y = b->mOffset.y + b->mEmitterPosition.y;
-        f.z = b->mOffset.z + b->mEmitterPosition.z;
+    if (mgr->mUnk_40->mUnk_20[0]->mUnk_00_23 == 0) {
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         MTX_MultVec43(&f, w, &f);
-        l = (b->mAngle >> 4) * 2;
+        l = (ptcl->mAngle >> 4) * 2;
         j = data_02080304[l];
         k = data_02080304[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
@@ -171,11 +172,11 @@ void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b) {
         reg_G3_MTX_IDENTITY = 0;
         G3_MultMtx43(&e);
     } else {
-        f.x = b->mOffset.x + b->mEmitterPosition.x - a->mUnk_40->mUnk_20[0]->mUnk_04;
-        f.y = b->mOffset.y + b->mEmitterPosition.y - a->mUnk_40->mUnk_20[0]->mUnk_08;
-        f.z = b->mOffset.z + b->mEmitterPosition.z - a->mUnk_40->mUnk_20[0]->mUnk_0c;
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20[0]->mUnk_04;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20[0]->mUnk_08;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20[0]->mUnk_0c;
         MTX_MultVec43(&f, w, &f);
-        l = (b->mAngle >> 4) * 2;
+        l = (ptcl->mAngle >> 4) * 2;
         j = data_02080304[l];
         k = data_02080304[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
@@ -191,11 +192,12 @@ void SPLDraw_Child_Billboard(Unk02052a8c *a, ParticleInstance *b) {
         e.mRows[3].y = f.y;
         e.mRows[3].z = f.z;
         reg_G3_MTX_IDENTITY = 0;
-    func_02052a8c_inline2(a->mUnk_40->mUnk_20[0]->mUnk_04, a->mUnk_40->mUnk_20[0]->mUnk_08, a->mUnk_40->mUnk_20[0]->mUnk_0c);
+        func_02052a8c_inline2(mgr->mUnk_40->mUnk_20[0]->mUnk_04, mgr->mUnk_40->mUnk_20[0]->mUnk_08,
+                              mgr->mUnk_40->mUnk_20[0]->mUnk_0c);
         G3_MultMtx43(&e);
     }
-    m = b->mColor;
-    n = a->mUnk_40->mUnk_76;
+    m = ptcl->mColor;
+    n = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) ((((m & 31) * (n & 31)) >> 5) | ((((m & 0x3e0) * (n & 0x3e0)) >> 15) << 5) | ((((m & 0x7c00) * (n & 0x7c00)) >> 25) << 10));
-    SPLUtil_DrawXYPlane(a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
+    SPLUtil_DrawXYPlane(mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }

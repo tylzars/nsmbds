@@ -61,10 +61,10 @@ Unk0206f9e4 *WMi_GetSystemWork(void);
 s32 WMi_SendCommandDirect(void *data, u32 length);
 s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 Unk0206fae4 *WmGetCommandBuffer4Arm7(void);
-void WMi_SetCallbackTable(u32 a, void (*b)(void *));
+void WMi_SetCallbackTable(u32 id, void (*callback)(void *));
 s32 WM_Finish(void);
 s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize);
-s32 WM_Init(void *a, u16 b);
+s32 WM_Init(void *wmSysBuf, u16 dmaNo);
 u16 WM_GetNextTgid(void);
 
 #ifdef __cplusplus

@@ -2,7 +2,7 @@
 
 extern s32 func_0207d0e4(s32 a);
 
-u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle a, s32 b) {
+u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, s32 alignment) {
     u32 d;
     u32 e;
     NNSiFndExpHeapMBlockHead *c;
@@ -12,8 +12,8 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle a, s32 b) {
     u32 i;
     u32 j;
 
-    f = func_0207d0e4(b);
-    c = EXP_HEAP_HEAD(a)->mMbFreeList.mHead;
+    f = func_0207d0e4(alignment);
+    c = EXP_HEAP_HEAD(heap)->mMbFreeList.mHead;
     d = 0;
     e = -1;
     if (c != 0) {

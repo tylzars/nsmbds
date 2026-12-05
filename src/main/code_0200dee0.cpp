@@ -75,7 +75,7 @@ BOOL func_0200e660(s32 a) {
         return 1;
     }
     data_0208883c |= 0x2000;
-    return func_02046c88() != 0;
+    return ConnectionMB_IsMultiBootChild() != 0;
 }
 
 void func_0200e61c(void) {
@@ -103,7 +103,7 @@ void func_0200e564(void) {
     if (data_02087630 == 0) {
         return;
     }
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0208883c |= 0x8000;
     } else {
         data_020887e0 = 1;

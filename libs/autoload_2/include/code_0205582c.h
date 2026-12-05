@@ -37,8 +37,8 @@ typedef struct Unk02055978 {
     /* 18 */ u32 mUnk_18_3 : 29;
 } Unk02055978;
 
-void SPLRandom_VecFx32_XY(Vec3 *a);
-void SPLRandom_VecFx32(Vec3 *a);
+void SPLRandom_VecFx32_XY(Vec3 *vec);
+void SPLRandom_VecFx32(Vec3 *vec);
 s32 func_020558e8(Unk02055930 a, s32 b);
 s32 func_02055930(Unk02055930 a, s32 b);
 u32 func_02055978(Unk02055978 *a);
@@ -47,7 +47,7 @@ u32 func_020559b8(Unk02055978 *a);
 void *func_020559c0(Unk02055978 *a);
 void *func_020559cc(Unk02055978 *a, s32 b);
 u16 func_020559f4(Unk02055978 *a, s32 b);
-s32 func_02055a0c(Unk02055a0c *a, s32 b, s32 c);
+s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c);
 u16 func_02055ad4(Unk02055a0c *a);
 
 #ifdef __cplusplus

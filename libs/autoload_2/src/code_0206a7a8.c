@@ -13,7 +13,8 @@
 #include "code_02063ff8.h"
 
 extern void CARD_Init(void);
-extern void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, void (*e)(void *a), void *f, s32 g);
+extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg,
+                          s32 isAsync);
 extern void func_020045ec(void);
 
 extern u32 data_020960f8;

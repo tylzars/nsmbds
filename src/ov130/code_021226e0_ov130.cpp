@@ -142,7 +142,7 @@ BOOL func_ov130_02122958(void) {
     if (v3 != 0) {
         func_0200f3d8();
     }
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         return 0;
     }
     func_ov130_021229d4();
@@ -211,7 +211,7 @@ void func_ov130_021227a0(s32 a) {
         }
         data_0203d31c = v2;
     }
-    if (func_02046c88() == 0) {
+    if (ConnectionMB_IsMultiBootChild() == 0) {
         return;
     }
     if (v3 == 0) {

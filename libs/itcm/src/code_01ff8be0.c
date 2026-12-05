@@ -36,76 +36,77 @@ void func_01ff8e44(Unk01ff8e44 *a) {
 
 void (*data_01ff8e24[8])(Unk01ff8720 *a, Unk01ff8768 *b) = {
     texmtxCalc_flag_,  texmtxCalc_flagS_,  texmtxCalc_flagR_,  texmtxCalc_flagRS_,
-    texmtxCalc_flagT_, texmtxCalc_flagTS_, texmtxCalc_flagTR_, (void (*)(Unk01ff8720 *, Unk01ff8768 *)) func_01ff88bc,
+    texmtxCalc_flagT_, texmtxCalc_flagTS_, texmtxCalc_flagTR_,
+    (void (*)(Unk01ff8720 *, Unk01ff8768 *)) texmtxCalc_flagTRS_,
 };
 
 #pragma section ITCM_DATA end
 
-void G3dDrawInternal_Loop_(Unk01ff8c50 *a) {
+void G3dDrawInternal_Loop_(Unk01ff8c50 *renderState) {
     u8 b;
 
     do {
-        a->mUnk_08 &= ~0x40;
-        b = *a->mUnk_00;
-        data_02085578[b & 0x1f](a, b & 0xe0);
-    } while ((a->mUnk_08 & 0x20) == 0);
+        renderState->mUnk_08 &= ~0x40;
+        b = *renderState->mUnk_00;
+        data_02085578[b & 0x1f](renderState, b & 0xe0);
+    } while ((renderState->mUnk_08 & 0x20) == 0);
 }
 
-void G3dDrawInternal_(Unk01ff8c50 *a, Unk01ff8e44 *b) {
-    MIi_CpuClearFast(0, (u32 *)a, 0x188);
-    a->mUnk_c4 = 1;
-    a->mUnk_08 = 1;
-    if (b->mUnk_30 != 0) {
-        a->mUnk_00 = b->mUnk_30;
+void G3dDrawInternal_(Unk01ff8c50 *renderState, Unk01ff8e44 *renderObj) {
+    MIi_CpuClearFast(0, (u32 *) renderState, 0x188);
+    renderState->mUnk_c4 = 1;
+    renderState->mUnk_08 = 1;
+    if (renderObj->mUnk_30 != 0) {
+        renderState->mUnk_00 = renderObj->mUnk_30;
     } else {
-        a->mUnk_00 = (u8 *) b->mUnk_04 + b->mUnk_04->mUnk_04;
+        renderState->mUnk_00 = (u8 *) renderObj->mUnk_04 + renderObj->mUnk_04->mUnk_04;
     }
-    a->mUnk_04 = b;
-    a->mUnk_d4 = (u8 *) b->mUnk_04 + 0x40;
-    a->mUnk_d8 = (u8 *) b->mUnk_04 + b->mUnk_04->mUnk_08;
-    a->mUnk_dc = (u8 *) b->mUnk_04 + b->mUnk_04->mUnk_0c;
-    a->mUnk_e8 = data_0208545c[b->mUnk_04->mUnk_15];
-    a->mUnk_ec = data_02085450[b->mUnk_04->mUnk_15];
-    a->mUnk_f0 = data_02085468[b->mUnk_04->mUnk_16];
-    a->mUnk_e0 = b->mUnk_04->mUnk_1c;
-    a->mUnk_e4 = b->mUnk_04->mUnk_20;
-    if (b->mUnk_20 != 0 && b->mUnk_24 < 32) {
-        a->mUnk_0c[b->mUnk_24] = b->mUnk_20;
-        a->mUnk_8c[b->mUnk_24] = b->mUnk_25;
+    renderState->mUnk_04 = renderObj;
+    renderState->mUnk_d4 = (u8 *) renderObj->mUnk_04 + 0x40;
+    renderState->mUnk_d8 = (u8 *) renderObj->mUnk_04 + renderObj->mUnk_04->mUnk_08;
+    renderState->mUnk_dc = (u8 *) renderObj->mUnk_04 + renderObj->mUnk_04->mUnk_0c;
+    renderState->mUnk_e8 = data_0208545c[renderObj->mUnk_04->mUnk_15];
+    renderState->mUnk_ec = data_02085450[renderObj->mUnk_04->mUnk_15];
+    renderState->mUnk_f0 = data_02085468[renderObj->mUnk_04->mUnk_16];
+    renderState->mUnk_e0 = renderObj->mUnk_04->mUnk_1c;
+    renderState->mUnk_e4 = renderObj->mUnk_04->mUnk_20;
+    if (renderObj->mUnk_20 != 0 && renderObj->mUnk_24 < 32) {
+        renderState->mUnk_0c[renderObj->mUnk_24] = renderObj->mUnk_20;
+        renderState->mUnk_8c[renderObj->mUnk_24] = renderObj->mUnk_25;
     }
-    if (b->mUnk_00 & 1) {
-        a->mUnk_08 |= 0x80;
+    if (renderObj->mUnk_00 & 1) {
+        renderState->mUnk_08 |= 0x80;
     }
-    if (b->mUnk_00 & 2) {
-        a->mUnk_08 |= 0x100;
+    if (renderObj->mUnk_00 & 2) {
+        renderState->mUnk_08 |= 0x100;
     }
-    if (b->mUnk_00 & 4) {
-        a->mUnk_08 |= 0x200;
+    if (renderObj->mUnk_00 & 4) {
+        renderState->mUnk_08 |= 0x200;
     }
-    if (b->mUnk_00 & 8) {
-        a->mUnk_08 |= 0x400;
+    if (renderObj->mUnk_00 & 8) {
+        renderState->mUnk_08 |= 0x400;
     }
-    if (b->mUnk_28 != 0) {
-        b->mUnk_28(a);
+    if (renderObj->mUnk_28 != 0) {
+        renderObj->mUnk_28(renderState);
     }
-    G3dDrawInternal_Loop_(a);
-    b->mUnk_00 &= ~1;
+    G3dDrawInternal_Loop_(renderState);
+    renderObj->mUnk_00 &= ~1;
 }
 
-void updateHintVec_(u32 *a, Unk01ff8be0 *b) {
+void updateHintVec_(u32 *pVec, Unk01ff8be0 *pAnmObj) {
     s32 c;
     s32 d;
 
-    if (b == 0) {
+    if (pAnmObj == 0) {
         return;
     }
     do {
-        for (c = 0; c < b->mUnk_19; c++) {
-            if (b->mUnk_1a[c] & 0x100) {
+        for (c = 0; c < pAnmObj->mUnk_19; c++) {
+            if (pAnmObj->mUnk_1a[c] & 0x100) {
                 d = c >> 5;
-                a[d] |= 1 << (c & 31);
+                pVec[d] |= 1 << (c & 31);
             }
         }
-        b = b->mUnk_10;
-    } while (b != 0);
+        pAnmObj = pAnmObj->mUnk_10;
+    } while (pAnmObj != 0);
 }

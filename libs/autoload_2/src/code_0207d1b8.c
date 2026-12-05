@@ -9,13 +9,13 @@ extern s32 data_020982b4[8];
 extern u8 data_02098380[];
 extern void (*data_020986b0[7])(s32);
 
-s32 strlen(const u8 *a) {
+s32 strlen(const u8 *string) {
     s32 n;
 
     n = -1;
     do {
         n++;
-    } while (*a++ != 0);
+    } while (*string++ != 0);
     return n;
 }
 
@@ -106,34 +106,34 @@ s32 func_0207d2a4(const u8 *a, const u8 *b, u32 c) {
     return 0;
 }
 
-s32 fflush(FILE *a) {
-    if (a == 0) {
+s32 fflush(FILE *stream) {
+    if (stream == 0) {
         return FflushAll();
     }
-    if (a->mFailed != 0 || a->mKind == 0) {
+    if (stream->mFailed != 0 || stream->mKind == 0) {
         return -1;
     }
-    if (a->mWriteMode == 1) {
+    if (stream->mWriteMode == 1) {
         return 0;
     }
-    if (a->mWriteState >= 3) {
-        a->mWriteState = 2;
+    if (stream->mWriteState >= 3) {
+        stream->mWriteState = 2;
     }
-    if (a->mWriteState == 2) {
-        a->mBufferRemaining = 0;
+    if (stream->mWriteState == 2) {
+        stream->mBufferRemaining = 0;
     }
-    if (a->mWriteState != 1) {
-        a->mWriteState = 0;
+    if (stream->mWriteState != 1) {
+        stream->mWriteState = 0;
         return 0;
     }
-    if (FileFlushBuffer(a, 0) != 0) {
-        a->mFailed = 1;
-        a->mBufferRemaining = 0;
+    if (FileFlushBuffer(stream, 0) != 0) {
+        stream->mFailed = 1;
+        stream->mBufferRemaining = 0;
         return -1;
     }
-    a->mWriteState = 0;
-    a->mPosition = 0;
-    a->mBufferRemaining = 0;
+    stream->mWriteState = 0;
+    stream->mPosition = 0;
+    stream->mBufferRemaining = 0;
     return 0;
 }
 

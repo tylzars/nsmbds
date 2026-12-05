@@ -48,27 +48,27 @@ s32 func_02064290(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return r;
 }
 
-s32 OS_LockByWord(u16 a, OSLockWord *b, void (*c)(void)) {
-    return func_02064290(a, b, c, 0);
+s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
+    return func_02064290(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoUnlockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 e;
 
-    if (a != b->mOwnerID) {
+    if (lockID != lockp->mOwnerID) {
         return -2;
     }
-    if (d != 0) {
+    if (disableFiq != 0) {
         e = OS_DisableInterrupts_IrqAndFiq();
     } else {
         e = OS_DisableInterrupts();
     }
-    b->mOwnerID = 0;
-    if (c != 0) {
-        c();
+    lockp->mOwnerID = 0;
+    if (ctrlFuncp != 0) {
+        ctrlFuncp();
     }
-    b->mLockFlag = 0;
-    if (d != 0) {
+    lockp->mLockFlag = 0;
+    if (disableFiq != 0) {
         OS_RestoreInterrupts_IrqAndFiq(e);
     } else {
         OS_RestoreInterrupts(e);
@@ -76,27 +76,27 @@ s32 OSi_DoUnlockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return 0;
 }
 
-s32 OS_UnlockByWord(u16 a, OSLockWord *b, void (*c)(void)) {
-    return OSi_DoUnlockByWord(a, b, c, 0);
+s32 OS_UnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
+    return OSi_DoUnlockByWord(lockID, lockp, ctrlFuncp, 0);
 }
 
-s32 OSi_DoTryLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
+s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
     u32 e;
     s32 r;
 
-    if (d != 0) {
+    if (disableFiq != 0) {
         e = OS_DisableInterrupts_IrqAndFiq();
     } else {
         e = OS_DisableInterrupts();
     }
-    r = MI_SwapWord(a, b);
+    r = MI_SwapWord(lockID, lockp);
     if (r == 0) {
-        if (c != 0) {
-            c();
+        if (ctrlFuncp != 0) {
+            ctrlFuncp();
         }
-        b->mOwnerID = a;
+        lockp->mOwnerID = lockID;
     }
-    if (d != 0) {
+    if (disableFiq != 0) {
         OS_RestoreInterrupts_IrqAndFiq(e);
     } else {
         OS_RestoreInterrupts(e);
@@ -104,8 +104,8 @@ s32 OSi_DoTryLockByWord(u16 a, OSLockWord *b, void (*c)(void), s32 d) {
     return r;
 }
 
-s32 OS_UnlockCartridge(u16 a) {
-    return OSi_DoUnlockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
+s32 OS_UnlockCartridge(u16 lockID) {
+    return OSi_DoUnlockByWord(lockID, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
 }
 
 s32 OS_TryLockCartridge(u16 lockID) {

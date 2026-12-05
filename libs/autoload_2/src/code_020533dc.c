@@ -7,7 +7,7 @@ extern s32 data_0208fe88;
 
 extern void MTX_RotAxis43(MtxFx43 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
 
-void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleList *c) {
+void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, ParticleList *list) {
     ParticleInstance *e;
     Unk020536b0Info *d;
     s32 f;
@@ -16,7 +16,7 @@ void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleL
     s32 i;
     s32 v;
 
-    d = b->mUnk_20->mUnk_14;
+    d = emtr->mUnk_20->mUnk_14;
     g = d->mUnk_08 << 12;
     h = d->mUnk_0c;
     i = 0;
@@ -25,31 +25,31 @@ void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleL
         return;
     }
     do {
-        e = SPLList_PopFront(c);
+        e = SPLList_PopFront(list);
         if (e == 0) {
             return;
         }
-        SPLList_PushFront(&b->mUnk_14, e);
-        e->mOffset = a->mOffset;
-        v = MUL_FIXED12_ROUNDED(a->mVelocity.x, f);
+        SPLList_PushFront(&emtr->mUnk_14, e);
+        e->mOffset = ptcl->mOffset;
+        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.x, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
         e->mVelocity.x = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        v = MUL_FIXED12_ROUNDED(a->mVelocity.y, f);
+        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
         e->mVelocity.y = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        v = MUL_FIXED12_ROUNDED(a->mVelocity.z, f);
+        v = MUL_FIXED12_ROUNDED(ptcl->mVelocity.z, f);
         data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
         e->mVelocity.z = v + ((d->mUnk_02 * ((s32) ((u32) data_0208fe88 >> 23)) - (d->mUnk_02 << 8)) >> 8);
-        e->mEmitterPosition = a->mEmitterPosition;
-        v = (a->mSize * a->mScale) >> 12;
+        e->mEmitterPosition = ptcl->mEmitterPosition;
+        v = (ptcl->mSize * ptcl->mScale) >> 12;
         e->mSize = (v * (d->mUnk_09 + 1)) >> 6;
         e->mScale = 0x1000;
         if (d->mUnk_00_6 != 0) {
             e->mColor = d->mUnk_0a;
         } else {
-            e->mColor = a->mColor;
+            e->mColor = ptcl->mColor;
         }
-        e->mBaseAlpha = (a->mBaseAlpha * (a->mAnimAlpha + 1)) >> 5;
+        e->mBaseAlpha = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
         e->mAnimAlpha = 31;
         switch (d->mUnk_00_3) {
         case 0:
@@ -57,19 +57,19 @@ void SPLEmitter_EmitChildren(ParticleInstance *a, Unk020536b0Owner *b, ParticleL
             e->mAngleSpeed = 0;
             break;
         case 1:
-            e->mAngle = a->mAngle;
+            e->mAngle = ptcl->mAngle;
             e->mAngleSpeed = 0;
             break;
         case 2:
-            e->mAngle = a->mAngle;
-            e->mAngleSpeed = a->mAngleSpeed;
+            e->mAngle = ptcl->mAngle;
+            e->mAngleSpeed = ptcl->mAngleSpeed;
             break;
         }
         e->mLife = d->mUnk_06;
         e->mAge = 0;
         e->mTextureIndex = d->mUnk_0f;
-        e->mSecondTimeScale = 0xffff / (a->mLife / 2);
-        e->mFirstTimeScale = 0xffff / a->mLife;
+        e->mSecondTimeScale = 0xffff / (ptcl->mLife / 2);
+        e->mFirstTimeScale = 0xffff / ptcl->mLife;
         e->mSecondTimeOffset = 0;
         i++;
     } while (i < d->mUnk_0c);
@@ -83,16 +83,16 @@ static inline void func_020535f8_inline(s32 s, s32 t) {
     *((vu32 *) 0x04000488) = (u32) (u16) (s >> 8) | (u32) (u16) (t >> 8) << 16;
 }
 
-void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d) {
+void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY) {
     *((vu32 *) 0x04000500) = 1;
     func_020535f8_inline(0, 0);
-    func_020535f8_inline2(c - 0x1000, d + 0x1000);
-    func_020535f8_inline(a, 0);
-    func_020535f8_inline2(c + 0x1000, d + 0x1000);
-    func_020535f8_inline(a, b);
-    func_020535f8_inline2(c + 0x1000, d - 0x1000);
-    func_020535f8_inline(0, b);
-    func_020535f8_inline2(c - 0x1000, d - 0x1000);
+    func_020535f8_inline2(centerX - 0x1000, centerY + 0x1000);
+    func_020535f8_inline(texCoordU, 0);
+    func_020535f8_inline2(centerX + 0x1000, centerY + 0x1000);
+    func_020535f8_inline(texCoordU, texCoordV);
+    func_020535f8_inline2(centerX + 0x1000, centerY - 0x1000);
+    func_020535f8_inline(0, texCoordV);
+    func_020535f8_inline2(centerX - 0x1000, centerY - 0x1000);
     *((vu32 *) 0x04000504) = 0;
 }
 
@@ -100,20 +100,21 @@ static inline s32 func_02053540_inline(s32 c) {
     return c - 0x1000;
 }
 
-void SPLUtil_DrawXZPlane(s32 a, s32 b, s32 c, s32 d) {
+void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ) {
     u32 f;
     *((vu32 *) 0x04000500) = 1;
     *((vu32 *) 0x04000488) = 0;
-    f = (u32) (b << 8);
+    f = (u32) (texCoordV << 8);
     f >>= 16;
-    *((vu32 *) 0x04000490) = (s16) func_02053540_inline(c) >> 6 & 0x3ff | ((s16) (d + 0x1000) >> 6 & 0x3ff) << 20;
-    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16;
+    *((vu32 *) 0x04000490) = (s16) func_02053540_inline(centerX) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff)
+                                                                                    << 20;
+    *((vu32 *) 0x04000488) = (u32) (texCoordU << 8) >> 16;
     f = (s32) f;
-    *((vu32 *) 0x04000490) = (s16) (c + 0x1000) >> 6 & 0x3ff | ((s16) (d + 0x1000) >> 6 & 0x3ff) << 20;
-    *((vu32 *) 0x04000488) = (u32) (a << 8) >> 16 | f << 16;
-    *((vu32 *) 0x04000490) = (s16) (c + 0x1000) >> 6 & 0x3ff | ((s16) (d - 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000490) = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ + 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000488) = (u32) (texCoordU << 8) >> 16 | f << 16;
+    *((vu32 *) 0x04000490) = (s16) (centerX + 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
     *((vu32 *) 0x04000488) = f << 16;
-    *((vu32 *) 0x04000490) = (s16) (c - 0x1000) >> 6 & 0x3ff | ((s16) (d - 0x1000) >> 6 & 0x3ff) << 20;
+    *((vu32 *) 0x04000490) = (s16) (centerX - 0x1000) >> 6 & 0x3ff | ((s16) (centerZ - 0x1000) >> 6 & 0x3ff) << 20;
     *((vu32 *) 0x04000504) = 0;
 }
 
@@ -146,23 +147,23 @@ void func_02053484(s32 a, s32 b, Unk02053484 *c) {
     MTX_RotAxis43(&c->mUnk_00_m, &d, a, b);
 }
 
-void SPLUtil_RotateXYZ(s32 a, s32 b, MtxFx43 *c) {
+void SPLUtil_RotateXYZ(s32 sinValue, s32 cosValue, MtxFx43 *mtx) {
     s32 d;
     s32 e;
     s32 g;
-    d = (s32) ((s64) (0x1000 - b) * 0x555 + 0x800 >> 12);
-    e = (s32) ((s64) a * 0x93d + 0x800 >> 12);
+    d = (s32) ((s64) (0x1000 - cosValue) * 0x555 + 0x800 >> 12);
+    e = (s32) ((s64) sinValue * 0x93d + 0x800 >> 12);
     g = d + e;
-    c->mRows[0].x = d + b;
-    c->mRows[1].x = g;
-    c->mRows[2].x = d - e;
-    c->mRows[3].x = 0;
-    c->mRows[0].y = d - e;
-    c->mRows[1].y = d + b;
-    c->mRows[2].y = g;
-    c->mRows[3].y = 0;
-    c->mRows[0].z = g;
-    c->mRows[1].z = d - e;
-    c->mRows[2].z = d + b;
-    c->mRows[3].z = 0;
+    mtx->mRows[0].x = d + cosValue;
+    mtx->mRows[1].x = g;
+    mtx->mRows[2].x = d - e;
+    mtx->mRows[3].x = 0;
+    mtx->mRows[0].y = d - e;
+    mtx->mRows[1].y = d + cosValue;
+    mtx->mRows[2].y = g;
+    mtx->mRows[3].y = 0;
+    mtx->mRows[0].z = g;
+    mtx->mRows[1].z = d - e;
+    mtx->mRows[2].z = d + cosValue;
+    mtx->mRows[3].z = 0;
 }

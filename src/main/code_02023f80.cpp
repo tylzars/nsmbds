@@ -155,7 +155,7 @@ s32 func_02024190(void) {
         func_ov130_02123768();
     }
     x = data_020887fc == 9;
-    if (x && func_02046c88() == 0) {
+    if (x && ConnectionMB_IsMultiBootChild() == 0) {
         func_02010094();
         func_0200a594();
         if (data_02087652[data_02087634].mUnk_00 & 1) {
@@ -170,7 +170,7 @@ s32 func_02024190(void) {
 void func_0202411c(void) {
     u32 a;
     u32 b;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         a = 0xa5;
         b = 8;
     } else {

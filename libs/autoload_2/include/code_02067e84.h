@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-u32 SND_FlushCommand(u32 a);
-void SND_PushCommand(SNDCommand *a);
+u32 SND_FlushCommand(u32 flags);
+void SND_PushCommand(SNDCommand *command);
 
 #ifdef __cplusplus
 }

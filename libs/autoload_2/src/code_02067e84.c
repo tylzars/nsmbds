@@ -14,28 +14,28 @@ extern void OS_SpinWait(u32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern void RequestCommandProc(void);
 
-void SND_PushCommand(SNDCommand *a) {
+void SND_PushCommand(SNDCommand *command) {
     u32 s = OS_DisableInterrupts();
 
     if (data_0209461c == 0) {
-        data_0209461c = a;
-        data_02094618 = a;
+        data_0209461c = command;
+        data_02094618 = command;
     } else {
-        data_0209461c->mNext = a;
-        data_0209461c = a;
+        data_0209461c->mNext = command;
+        data_0209461c = command;
     }
-    a->mNext = 0;
+    command->mNext = 0;
     OS_RestoreInterrupts(s);
 }
 
-u32 SND_FlushCommand(u32 a) {
+u32 SND_FlushCommand(u32 flags) {
     u32 s = OS_DisableInterrupts();
     if (data_02094618 == 0) {
         OS_RestoreInterrupts(s);
         return 1;
     }
     if (data_0209462c >= 8) {
-        if (!(a & 1)) {
+        if (!(flags & 1)) {
             OS_RestoreInterrupts(s);
             return 0;
         }
@@ -45,7 +45,7 @@ u32 SND_FlushCommand(u32 a) {
     }
     DC_FlushRange(data_020948e0, 0x1800);
     if (PXI_SendWordByFifo(7, (u32) data_02094618, 0) < 0) {
-        if (!(a & 1)) {
+        if (!(flags & 1)) {
             OS_RestoreInterrupts(s);
             return 0;
         }
@@ -57,7 +57,7 @@ u32 SND_FlushCommand(u32 a) {
             } while (PXI_SendWordByFifo(7, (u32) data_02094618, 0) < 0);
         }
     }
-    if (a & 2) {
+    if (flags & 2) {
         RequestCommandProc();
     }
     data_02094634[data_02094628] = data_02094618;

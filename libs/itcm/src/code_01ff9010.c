@@ -37,7 +37,7 @@ static inline u8 *func_01ff9898_inline(u8 *e, u32 i) {
     return e + *((u16 *) e) * i;
 }
 
-void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
+void NNSi_G3dFuncSbc_NODEDESC(UnkStruct_01ff9010 *a, u32 b) {
     s32 y;
     s32 z;
     u32 x;
@@ -189,7 +189,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
     a->mUnk_00 += n;
 }
 
-void func_01ff9710(UnkStruct_01ff9010 *a) {
+void NNSi_G3dFuncSbc_NODE(UnkStruct_01ff9010 *a) {
     u32 c;
     u32 t;
     u32 i;
@@ -238,7 +238,7 @@ void func_01ff9710(UnkStruct_01ff9010 *a) {
     a->mUnk_00 += 3;
 }
 
-void func_01ff963c(UnkStruct_01ff9010 *a) {
+void NNSi_G3dFuncSbc_MTX(UnkStruct_01ff9010 *a) {
     u32 c;
     u32 t;
     u32 x;
@@ -410,24 +410,24 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     }
 }
 
-void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *a, void *b) {
+void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *renderState, void *option) {
     u32 h;
     u8 *d;
     u8 *e;
     u8 *f;
     u32 c;
 
-    h = a->mUnk_08;
+    h = renderState->mUnk_08;
     if ((h & 0x200) == 0) {
-        c = *((u8 *) (&a->mUnk_00[1]));
-        if ((h & 1) != 0 || (h & 8) == 0 || c != a->mUnk_ad) {
-            d = a->mUnk_d8;
+        c = *((u8 *) (&renderState->mUnk_00[1]));
+        if ((h & 1) != 0 || (h & 8) == 0 || c != renderState->mUnk_ad) {
+            d = renderState->mUnk_d8;
             e = d + 4 + *((u16 *) (d + 10));
             f = d + *((u32 *) (e + *((u16 *) e) * c + 4));
-            data_02085488[*((u16 *) f)](a, b, f, c);
+            data_02085488[*((u16 *) f)](renderState, option, f, c);
         }
     }
-    a->mUnk_00 += 2;
+    renderState->mUnk_00 += 2;
 }
 
 void NNS_G3dGeWaitSendDL(void) {
@@ -435,17 +435,19 @@ void NNS_G3dGeWaitSendDL(void) {
     }
 }
 
-void NNS_G3dGeSendDL(u32 *a, u32 b) {
-    if (b < 0x100 || data_02085714 == -1) {
-        NNS_G3dGeBufferOP_N(a[0], a + 1, (b >> 2) - 1);
+void NNS_G3dGeSendDL(u32 *commands, u32 commandLength) {
+    if (commandLength < 0x100 || data_02085714 == -1) {
+        NNS_G3dGeBufferOP_N(commands[0], commands + 1, (commandLength >> 2) - 1);
         return;
     }
     NNS_G3dGeFlushBuffer();
     data_02092bb4 = 1;
     if (data_02092bb8 != 0) {
-        MI_SendGXCommandAsyncFast(data_02085714, a, b, (void (*)(u32)) func_01ff8714, (u32) &data_02092bb4);
+        MI_SendGXCommandAsyncFast(data_02085714, commands, commandLength, (void (*)(u32)) func_01ff8714,
+                                  (u32) &data_02092bb4);
     } else {
-        MI_SendGXCommandAsync(data_02085714, a, b, (void (*)(u32))func_01ff8714, (u32)&data_02092bb4);
+        MI_SendGXCommandAsync(data_02085714, commands, commandLength, (void (*)(u32)) func_01ff8714,
+                              (u32) &data_02092bb4);
     }
 }
 

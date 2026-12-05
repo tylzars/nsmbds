@@ -208,7 +208,7 @@ void func_0200ed98(void) {
     if (data_02088808 != 0) {
         return;
     }
-    if (!func_02046c88()) {
+    if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
     func_0200ec78();
@@ -223,7 +223,7 @@ void func_0200ed58(void) {
 }
 
 void func_0200ed1c(u32 a) {
-    if (!func_02046c88()) {
+    if (!ConnectionMB_IsMultiBootChild()) {
         return;
     }
     if ((u8) (data_020887fc + 250) <= 1) {

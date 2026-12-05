@@ -280,7 +280,7 @@ void func_020450f0(Unk02044cc8 *self) {
 }
 
 void func_0204510c(Unk02044cc8 *self) {
-    func_0205611c(self->mUnk_14);
+    NNS_FndDestroyExpHeap(self->mUnk_14);
     self->mUnk_14 = NULL;
 }
 

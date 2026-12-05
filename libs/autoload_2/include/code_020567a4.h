@@ -9,9 +9,9 @@
 extern "C" {
 #endif
 
-NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *a, u32 b, u16 c);
-void NNS_FndDestroyFrmHeap(NNSFndHeapHandle a);
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle a, u32 b, s32 c);
+NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
+void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap);
+void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, s32 alignment);
 void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode);
 u32 func_020567f4(NNSFndHeapHandle a, s32 b);
 BOOL func_020567a4(NNSFndHeapHandle a, u32 b);

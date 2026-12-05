@@ -1,27 +1,27 @@
 #include "code_02055f6c.h"
 #include "code_02066e98.h"
 
-extern void func_02055ce4(NNSFndHeapHandle a);
-extern void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
+extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
+extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 
-NNSFndHeapHandle InitExpHeap(void *a, void *b, u16 c) {
+NNSFndHeapHandle InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndExpHeapHead *d;
     NNSiMemRegion e;
     NNSiFndExpHeapMBlockHead *f;
 
-    d = EXP_HEAP_HEAD((NNSFndHeapHandle) a);
-    NNSi_FndInitHeapHead((NNSFndHeapHandle) a, 0x45585048, d + 1, b, c);
+    d = EXP_HEAP_HEAD((NNSFndHeapHandle) startAddress);
+    NNSi_FndInitHeapHead((NNSFndHeapHandle) startAddress, 0x45585048, d + 1, endAddress, optFlag);
     d->mGroupID = 0;
     d->mFeature = 0;
     d->mFeature &= ~1;
-    e.mStart = ((NNSFndHeapHandle) a)->mHeapStart;
-    e.mEnd = ((NNSFndHeapHandle) a)->mHeapEnd;
+    e.mStart = ((NNSFndHeapHandle) startAddress)->mHeapStart;
+    e.mEnd = ((NNSFndHeapHandle) startAddress)->mHeapEnd;
     f = InitMBlock(&e, 0x4652);
     d->mMbFreeList.mHead = f;
     d->mMbFreeList.mTail = f;
     d->mMbUsedList.mHead = 0;
     d->mMbUsedList.mTail = 0;
-    return (NNSFndHeapHandle) a;
+    return (NNSFndHeapHandle) startAddress;
 }
 
 static inline void func_020563d8_inline(NNSiFndHeapHead *a, void *j, u32 l) {
@@ -72,7 +72,7 @@ u32 AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBloc
     return (u32) mblock;
 }
 
-void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c) {
+void *AllocFromHead(NNSFndHeapHandle heap, u32 size, u32 alignment) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
     NNSiFndExpHeapMBlockHead *f;
@@ -81,7 +81,7 @@ void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c) {
     u32 i;
     u32 j;
     BOOL k;
-    d = (NNSiFndExpHeapHead *) (a + 1);
+    d = (NNSiFndExpHeapHead *) (heap + 1);
     k = (u16) (d->mFeature & 1) == 0;
     e = d->mMbFreeList.mHead;
     f = 0;
@@ -89,13 +89,13 @@ void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c) {
     h = ~0;
     if (e != 0) {
         do {
-            g = ~(c - 1) & (u32) c - 1 + (u32) (e + 1);
+            g = ~(alignment - 1) & (u32) alignment - 1 + (u32) (e + 1);
             j = g - (u32) (e + 1);
-            if (e->mBlockSize >= b + j && h > e->mBlockSize) {
+            if (e->mBlockSize >= size + j && h > e->mBlockSize) {
                 f = e;
                 h = e->mBlockSize;
                 i = g;
-                if (k || e->mBlockSize == b) {
+                if (k || e->mBlockSize == size) {
                     break;
                 }
             }
@@ -105,10 +105,10 @@ void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c) {
     if (f == 0) {
         return 0;
     }
-    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, b, 0);
+    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, size, 0);
 }
 
-void *AllocFromTail(NNSFndHeapHandle a, u32 b, u32 c) {
+void *AllocFromTail(NNSFndHeapHandle heap, u32 size, u32 alignment) {
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
     NNSiFndExpHeapMBlockHead *f;
@@ -117,23 +117,23 @@ void *AllocFromTail(NNSFndHeapHandle a, u32 b, u32 c) {
     u32 i;
     s32 j;
     BOOL k;
-    d = (NNSiFndExpHeapHead *) (a + 1);
+    d = (NNSiFndExpHeapHead *) (heap + 1);
     h = ~0;
     k = (u16) (d->mFeature & 1) == 0;
     f = 0;
     e = d->mMbFreeList.mTail;
     i = 0;
     if (e != 0) {
-        c = ~(c - 1);
+        alignment = ~(alignment - 1);
         do {
             g = e->mBlockSize + (u32) (e + 1);
-            g = c & g - b;
+            g = alignment & g - size;
             j = g - (u32) (e + 1);
             if (j >= 0 && h > e->mBlockSize) {
                 f = e;
                 h = e->mBlockSize;
                 i = g;
-                if (k || e->mBlockSize == b) {
+                if (k || e->mBlockSize == size) {
                     break;
                 }
             }
@@ -143,7 +143,7 @@ void *AllocFromTail(NNSFndHeapHandle a, u32 b, u32 c) {
     if (f == 0) {
         return 0;
     }
-    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, b, 1);
+    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, size, 1);
 }
 
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
@@ -179,22 +179,22 @@ BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
     return 1;
 }
 
-NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *a, u32 b, u16 c) {
+NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag) {
     u32 d;
     u32 e;
 
-    d = b + (u32) a;
-    e = (u32) a + 3;
+    d = size + (u32) startAddress;
+    e = (u32) startAddress + 3;
     d &= ~3;
     e &= ~3;
     if (e > d || d - e < 0x4c) {
         return 0;
     }
-    return InitExpHeap((void *) e, (void *) d, c);
+    return InitExpHeap((void *) e, (void *) d, optFlag);
 }
 
-void func_0205611c(NNSFndHeapHandle a) {
-    func_02055ce4(a);
+void NNS_FndDestroyExpHeap(NNSFndHeapHandle a) {
+    NNSi_FndFinalizeHeap(a);
 }
 
 void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c) {
@@ -208,7 +208,7 @@ void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c) {
     return AllocFromTail(a, b, -c);
 }
 
-u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle a, void *b, u32 c) {
+u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size) {
     NNSiFndExpHeapMBlockHead *f;
     u32 k;
     void *j;
@@ -218,14 +218,14 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle a, void *b, u32 c) {
     NNSiFndExpHeapMBlockHead *g;
     NNSiFndExpHeapHead *d;
     NNSiFndExpHeapMBlockHead *e;
-    e = (NNSiFndExpHeapMBlockHead *) b - 1;
+    e = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
     k = e->mBlockSize;
-    c = c + 3 & ~3;
-    d = (NNSiFndExpHeapHead *) (a + 1);
-    if (c == k) {
-        return c;
+    size = size + 3 & ~3;
+    d = (NNSiFndExpHeapHead *) (heap + 1);
+    if (size == k) {
+        return size;
     }
-    if (c > k) {
+    if (size > k) {
         f = d->mMbFreeList.mHead;
         q = (void *) (k + (u32) (e + 1));
         if (f != 0) {
@@ -236,25 +236,25 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle a, void *b, u32 c) {
                 f = f->mMBHeadNext;
             } while (f != 0);
         }
-        if (f == 0 || c > k + (sizeof(NNSiFndExpHeapMBlockHead)) + f->mBlockSize) {
+        if (f == 0 || size > k + (sizeof(NNSiFndExpHeapMBlockHead)) + f->mBlockSize) {
             return 0;
         }
         GetRegionOfMBlock(&h, f);
         g = RemoveMBlock(&d->mMbFreeList, f);
         j = h.mStart;
-        h.mStart = (u8 *) (c + (u32) b);
+        h.mStart = (u8 *) (size + (u32) memBlock);
         if ((u32) h.mEnd - (u32) h.mStart < 16) {
             h.mStart = h.mEnd;
         }
-        e->mBlockSize = (u32) h.mStart - (u32) b;
+        e->mBlockSize = (u32) h.mStart - (u32) memBlock;
         if ((u32) h.mEnd - (u32) h.mStart >= 16) {
             InsertMBlock(&d->mMbFreeList, InitMBlock(&h, 0x4652), g);
         }
-        func_020563d8_inline((NNSiFndHeapHead *) a, j, (u32) h.mStart - (u32) j);
+        func_020563d8_inline((NNSiFndHeapHead *) heap, j, (u32) h.mStart - (u32) j);
     } else {
-        i.mStart = (u8 *) (c + (u32) b);
+        i.mStart = (u8 *) (size + (u32) memBlock);
         i.mEnd = (void *) (e->mBlockSize + (u32) (e + 1));
-        e->mBlockSize = c;
+        e->mBlockSize = size;
         if (RecycleRegion(&d->mMbFreeList, &i) == 0) {
             e->mBlockSize = k;
         }

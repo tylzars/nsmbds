@@ -291,7 +291,7 @@ u32 func_02046c78(void) {
     return data_0208b7d0;
 }
 
-u32 func_02046c88(void) {
+u32 ConnectionMB_IsMultiBootChild(void) {
     return SYSTEM_WORK->mWmBootBuf.mBootType == 2;
 }
 
@@ -464,18 +464,18 @@ u32 func_020471a0(u32 a, u8 *b) {
 }
 
 typedef struct OSThreadQueue OSThreadQueue;
-extern void OS_SleepThread(OSThreadQueue *a);
+extern void OS_SleepThread(OSThreadQueue *queue);
 extern s32 func_0207ce20(struct Unk0207ce20 *a);
 extern u64 OS_GetTick(void);
 extern u32 OS_GetTickLo(void);
 extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
-extern s32 WM_SetIndCallback(s32 a);
+extern s32 WM_SetIndCallback(s32 callback);
 extern s32 OS_IsThreadTerminated(struct OSThread *thread);
 extern void OS_WakeupThreadDirect(struct OSThread *thread);
 extern void OS_JoinThread(struct OSThread *thread);
-extern void OS_CreateThread(struct OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
+extern void OS_CreateThread(struct OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u32 stackSize, u32 prio);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
 extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
@@ -646,7 +646,7 @@ void func_0204776c(u64 a) {
     data_0208b7c0 = 0;
     data_0208b7f4 = 0;
     data_0208b81c = 0;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0208b800 = 1;
     } else {
         data_0208b800 = 0;
@@ -2167,14 +2167,14 @@ extern BOOL func_0204b078(void);
 extern BOOL func_0204b16c(void);
 extern BOOL func_0204b1a8(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 WM_SetIndCallback(s32 a);
-extern s32 WM_StepDataSharing(WMDataSharingInfo *a, void *b, void *c);
+extern s32 WM_SetIndCallback(s32 callback);
+extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
 extern s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
 extern s32 func_020788a4(u16 a);
-extern u32 MB_SetParentCommParam(s32 a, s32 b);
+extern u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
 extern s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 
 #include "autoload_3/data_0208b788.h"
@@ -3167,7 +3167,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     u8 *k;
     u8 *l = 0;
     s32 m;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
     e = func_0206e644() >> 1;

@@ -13,7 +13,7 @@
 #include "code_0204e924.h"
 #include "code_0204430c.h"
 struct Unk0204f334;
-struct Unk0204f4e0B;
+struct ParticleFileHeader;
 struct Unk0204f4e0M;
 
 class UnkStruct_02023180;

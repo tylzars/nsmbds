@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 FS_ReadFile(FSFile *a, void *b, s32 c);
+s32 FS_ReadFile(FSFile *file, void *dst, s32 len);
 
 #ifdef __cplusplus
 }

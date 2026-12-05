@@ -33,7 +33,7 @@ typedef struct Unk02058bb4A {
     /* cc */ u32 mUnk_cc[8];
 } Unk02058bb4A;
 
-void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *a);
+void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state);
 
 #ifdef __cplusplus
 }

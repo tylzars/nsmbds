@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 FS_LoadOverlayInfo(FSOverlayInfo *a, u32 b, u32 c);
+u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
 
 #ifdef __cplusplus
 }

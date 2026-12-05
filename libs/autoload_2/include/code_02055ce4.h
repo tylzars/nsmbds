@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void func_02055ce4(NNSFndHeapHandle a);
-void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
-NNSFndList *FindListContainHeap(NNSFndHeapHandle a);
-NNSFndHeapHandle FindContainHeap(NNSFndList *a, NNSFndHeapHandle b);
+void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
+void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
+NNSFndList *FindListContainHeap(NNSFndHeapHandle heap);
+NNSFndHeapHandle FindContainHeap(NNSFndList *list, NNSFndHeapHandle memBlock);
 u32 func_02055e18(NNSFndList *a);
 void func_02055e20(NNSFndHeapHandle a, void (*b)(void *, NNSFndHeapHandle, u32), u32 c);
 u16 func_02055e6c(NNSFndHeapHandle a);

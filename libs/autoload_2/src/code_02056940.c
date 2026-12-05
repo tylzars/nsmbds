@@ -7,10 +7,10 @@
 #include "code_02069af8.h"
 #include "code_0207d1b8.h"
 
-extern void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
+extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 extern void FS_ReleaseArchiveName(FSArchive *archive);
 
-u32 ArchiveLoadFromMemory(Unk02056940 *a, const u8 *b, void *c) {
+u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header) {
     Unk02056aecA *d;
     Unk02056aecA *e;
     u8 *f;
@@ -20,11 +20,11 @@ u32 ArchiveLoadFromMemory(Unk02056940 *a, const u8 *b, void *c) {
     d = 0;
     e = 0;
     f = 0;
-    if (!ArchiveHeaderMatches(c)) {
+    if (!ArchiveHeaderMatches(header)) {
         return 0;
     }
-    g = (Unk02056aecA *) ((u8 *) c + ((NNSiFndArchiveHeader *) c)->mHeaderSize);
-    for (h = 0; h < ((NNSiFndArchiveHeader *) c)->mDataBlocks; h++) {
+    g = (Unk02056aecA *) ((u8 *) header + ((NNSiFndArchiveHeader *) header)->mHeaderSize);
+    for (h = 0; h < ((NNSiFndArchiveHeader *) header)->mDataBlocks; h++) {
         switch (g->mUnk_00) {
             case 0x46415442:
                 d = g;
@@ -42,19 +42,20 @@ u32 ArchiveLoadFromMemory(Unk02056940 *a, const u8 *b, void *c) {
         g = (Unk02056aecA *) ((u8 *) g + g->mUnk_04);
     }
 
-    FS_InitArchive(&a->mUnk_00);
-    a->mUnk_5c = c;
-    a->mUnk_60 = d;
+    FS_InitArchive(&archive->mUnk_00);
+    archive->mUnk_5c = header;
+    archive->mUnk_60 = d;
     i = f + 8;
     f = i;
-    a->mUnk_64 = f;
-    if (!FS_RegisterArchiveName(&a->mUnk_00, b, strlen(b))) {
+    archive->mUnk_64 = f;
+    if (!FS_RegisterArchiveName(&archive->mUnk_00, name, strlen(name))) {
         return 0;
     }
-    if (FS_LoadArchive(&a->mUnk_00, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0, 0)) {
+    if (FS_LoadArchive(&archive->mUnk_00, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0,
+                       0)) {
         return 1;
     }
-    FS_ReleaseArchiveName(&a->mUnk_00);
+    FS_ReleaseArchiveName(&archive->mUnk_00);
     return 0;
 }
 
@@ -91,15 +92,15 @@ u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c) {
     return e;
 }
 
-NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle a, void *b, u16 c) {
+NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag) {
     NNSiFndFrmHeapHead *d;
 
-    d = FRAME_HEAP_HEAD(a);
-    NNSi_FndInitHeapHead(a, 0x46524d48, d + 1, b, c);
-    d->mHeadAllocator = a->mHeapStart;
-    d->mTailAllocator = a->mHeapEnd;
+    d = FRAME_HEAP_HEAD(startAddress);
+    NNSi_FndInitHeapHead(startAddress, 0x46524d48, d + 1, endAddress, optFlag);
+    d->mHeadAllocator = startAddress->mHeapStart;
+    d->mTailAllocator = startAddress->mHeapEnd;
     d->mState = 0;
-    return a;
+    return startAddress;
 }
 
 void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
@@ -125,19 +126,19 @@ static inline void func_02056940_inline(s32 a, void *b, u32 c) {
     MIi_CpuClear32(a, (u32 *)b, c);
 }
 
-void *AllocFromTail_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
+void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment) {
     u8 *d;
     u8 *e;
     u32 f;
-    e = a->mTailAllocator;
-    d = (u8 *) ((u32) e - b & ~(c - 1));
-    if (d < a->mHeadAllocator) {
+    e = frmHeap->mTailAllocator;
+    d = (u8 *) ((u32) e - size & ~(alignment - 1));
+    if (d < frmHeap->mHeadAllocator) {
         return 0;
     }
     f = e - d;
-    if ((u16) (((NNSiFndHeapHead *) a - 1)->mAttribute & 0xff) & 1) {
+    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & 0xff) & 1) {
         func_02056940_inline(0, d, (s32) f);
     }
-    a->mTailAllocator = d;
+    frmHeap->mTailAllocator = d;
     return d;
 }

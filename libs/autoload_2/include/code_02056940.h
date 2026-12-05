@@ -22,13 +22,13 @@ typedef struct Unk02056940 {
     /* 64 */ u8 *mUnk_64;
 } Unk02056940;
 
-void *AllocFromTail_(NNSiFndFrmHeapHead *a, u32 b, u32 c);
+void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);
 void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c);
-NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle a, void *b, u16 c);
+NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag);
 u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c);
 u8 *func_02056a9c(Unk02056940 *a, u32 b);
 u32 ArchiveUnload(Unk02056940 *archive);
-u32 ArchiveLoadFromMemory(Unk02056940 *a, const u8 *b, void *c);
+u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header);
 
 #ifdef __cplusplus
 }

@@ -1074,7 +1074,7 @@ extern s32 data_ov130_02139640;
 
 extern s32 data_ov130_0213964c;
 
-extern Unk0205f15c *data_ov130_02139650;
+extern NNSSndHeap *data_ov130_02139650;
 
 extern s32 data_ov130_021395fc;
 

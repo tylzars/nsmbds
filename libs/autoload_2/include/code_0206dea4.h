@@ -15,7 +15,7 @@ typedef struct Unk0206dea4 {
 s32 RTC_GetDayOfWeek(Unk0206dea4 *date);
 void func_0206df7c(u16 a);
 void CARD_LockBackup(u16 lockId);
-void CARD_UnlockRom(u16 a);
+void CARD_UnlockRom(u16 lockId);
 
 #ifdef __cplusplus
 }

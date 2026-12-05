@@ -15,7 +15,7 @@ s32 func_02071ef0(WMDataSharingInfo *a) {
     return func_02071c00(a);
 }
 
-s32 WM_StartDataSharing(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
+s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 dataLength, s32 doubleMode) {
     s32 r;
     s32 i;
     u16 x;
@@ -29,59 +29,60 @@ s32 WM_StartDataSharing(WMDataSharingInfo *a, u16 b, u32 c, u32 d, s32 e) {
     if (r != 0) {
         return r;
     }
-    if (a == NULL) {
+    if (dsInfo == NULL) {
         return 6;
     }
-    if (b >= 16) {
+    if (port >= 16) {
         return 6;
     }
-    if (c == 0) {
+    if (aidBitmap == 0) {
         return 6;
     }
     k = func_0206f508();
     if (k == 0) {
         x = func_0206f480();
     }
-    MIi_CpuClearFast(0, (u32 *)a, 0x820);
-    a->mWriteIndex = 0;
-    a->mSendIndex = 0;
-    a->mReadIndex = 0;
-    a->mMemberDataSize = d;
-    a->mPort = b;
-    a->mMemberMask = 0;
-    a->mDoubleMode = e != 0;
-    v = (u16) (c | 1 << k);
-    a->mMemberMask = v;
+    MIi_CpuClearFast(0, (u32 *) dsInfo, 0x820);
+    dsInfo->mWriteIndex = 0;
+    dsInfo->mSendIndex = 0;
+    dsInfo->mReadIndex = 0;
+    dsInfo->mMemberDataSize = dataLength;
+    dsInfo->mPort = port;
+    dsInfo->mMemberMask = 0;
+    dsInfo->mDoubleMode = doubleMode != 0;
+    v = (u16) (aidBitmap | 1 << k);
+    dsInfo->mMemberMask = v;
     n = CountSetBits(v);
-    a->mStationNumber = n;
-    a->mDataSetLength = d * n;
-    if (a->mDataSetLength > 0x1fc) {
-        a->mMemberMask = 0;
+    dsInfo->mStationNumber = n;
+    dsInfo->mDataSetLength = dataLength * n;
+    if (dsInfo->mDataSetLength > 0x1fc) {
+        dsInfo->mMemberMask = 0;
         return 6;
     }
-    a->mDataSetLength = a->mDataSetLength + 4;
-    a->mStatus = 1;
+    dsInfo->mDataSetLength = dsInfo->mDataSetLength + 4;
+    dsInfo->mStatus = 1;
     if (k == 0) {
         for (i = 0; i < 4; i++) {
-            a->mDs[i].mAidBitmap = a->mMemberMask & (x | 1);
+            dsInfo->mDs[i].mAidBitmap = dsInfo->mMemberMask & (x | 1);
         }
-        func_02070424(b, (void (*)(void *)) WmDataSharingReceiveCallback_Parent, a);
-        for (i = 0, p = (u8 *) a; i < (a->mDoubleMode == 1 ? 2 : 1); p += 0x200, i++) {
-            a->mWriteIndex = (a->mWriteIndex + 1) & 3;
-            r = func_02070ccc((void (*)(void *)) func_0207176c, a, p, a->mDataSetLength, (u16) (a->mMemberMask & x), a->mPort, 1);
+        func_02070424(port, (void (*)(void *)) WmDataSharingReceiveCallback_Parent, dsInfo);
+        for (i = 0, p = (u8 *) dsInfo; i < (dsInfo->mDoubleMode == 1 ? 2 : 1); p += 0x200, i++) {
+            dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & 3;
+            r = func_02070ccc((void (*)(void *)) func_0207176c, dsInfo, p, dsInfo->mDataSetLength,
+                              (u16) (dsInfo->mMemberMask & x), dsInfo->mPort, 1);
             if (r == 7) {
-                a->mSeqNum[i] = 0xffff;
-                a->mSendIndex = (a->mSendIndex + 1) & 3;
+                dsInfo->mSeqNum[i] = 0xffff;
+                dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
             } else if (r != 0) {
                 if (r != 2) {
-                    a->mStatus = 5;
+                    dsInfo->mStatus = 5;
                     return 1;
                 }
             }
         }
     } else {
-        a->mSendIndex = 3;
-        func_02070424(b, (void (*)(void *)) func_020714c0, a);
+        dsInfo->mSendIndex = 3;
+        func_02070424(port, (void (*)(void *)) func_020714c0, dsInfo);
     }
     return 0;
 }
@@ -105,7 +106,7 @@ s32 func_02071c00(WMDataSharingInfo *a) {
     return 0;
 }
 
-s32 WM_StepDataSharing(WMDataSharingInfo *a, void *b, void *c) {
+s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData) {
     u16 m;
     u16 aid;
     s32 got;
@@ -118,89 +119,90 @@ s32 WM_StepDataSharing(WMDataSharingInfo *a, void *b, void *c) {
     if (r != 0) {
         return r;
     }
-    if (a == 0) {
+    if (dsInfo == 0) {
         return 6;
     }
-    if (b == 0) {
+    if (sendData == 0) {
         return 6;
     }
-    if (c == 0) {
+    if (receiveData == 0) {
         return 6;
     }
     aid = func_0206f508();
     if (aid == 0) {
         m = func_0206f480();
     }
-    if (a->mStatus == 5) {
+    if (dsInfo->mStatus == 5) {
         return 1;
     }
-    if (a->mStatus != 1 && a->mStatus != 4) {
+    if (dsInfo->mStatus != 1 && dsInfo->mStatus != 4) {
         return 3;
     }
     ret = 5;
     if (aid == 0) {
         got = 0;
         fb = 0;
-        if (a->mStatus == 4) {
-            a->mStatus = 1;
-            i = a->mWriteIndex + 3 & 3;
-            r = func_02070ccc((void (*)(void *)) func_0207176c, a, &a->mDs[(u32) i], a->mDataSetLength,
-                              (u16) (a->mMemberMask & m), a->mPort, 1);
+        if (dsInfo->mStatus == 4) {
+            dsInfo->mStatus = 1;
+            i = dsInfo->mWriteIndex + 3 & 3;
+            r = func_02070ccc((void (*)(void *)) func_0207176c, dsInfo, &dsInfo->mDs[(u32) i], dsInfo->mDataSetLength,
+                              (u16) (dsInfo->mMemberMask & m), dsInfo->mPort, 1);
             if (r == 7) {
-                a->mSeqNum[i] = 0xffff;
-                a->mSendIndex = a->mSendIndex + 1 & 3;
+                dsInfo->mSeqNum[i] = 0xffff;
+                dsInfo->mSendIndex = dsInfo->mSendIndex + 1 & 3;
             } else if (r != 0) {
                 if (r != 2) {
-                    a->mStatus = ret;
+                    dsInfo->mStatus = ret;
                     return 1;
                 }
             }
         }
-        if (a->mReadIndex != a->mSendIndex) {
-            a->mDs[a->mReadIndex].mAidBitmap |= 1;
-            MIi_CpuCopy16(&a->mDs[a->mReadIndex], c, 0x200);
+        if (dsInfo->mReadIndex != dsInfo->mSendIndex) {
+            dsInfo->mDs[dsInfo->mReadIndex].mAidBitmap |= 1;
+            MIi_CpuCopy16(&dsInfo->mDs[dsInfo->mReadIndex], receiveData, 0x200);
             got = 1;
             ret = 0;
-            a->mCurrentSeqNum = a->mSeqNum[a->mReadIndex];
-            a->mReadIndex = a->mReadIndex + 1 & 3;
-            if (a->mDoubleMode == 0 && m != 0 && a->mDs[a->mWriteIndex].mAidBitmap == 1) {
+            dsInfo->mCurrentSeqNum = dsInfo->mSeqNum[dsInfo->mReadIndex];
+            dsInfo->mReadIndex = dsInfo->mReadIndex + 1 & 3;
+            if (dsInfo->mDoubleMode == 0 && m != 0 && dsInfo->mDs[dsInfo->mWriteIndex].mAidBitmap == 1) {
                 fb = got;
             } else {
                 fb = 0;
             }
         }
-        WmDataSharingSendDataSet(a, 0);
+        WmDataSharingSendDataSet(dsInfo, 0);
         if (got != 0) {
-            WmDataSharingReceiveData(a, 0, b);
-            if (a->mDoubleMode == 0) {
-                WmDataSharingSendDataSet(a, fb);
+            WmDataSharingReceiveData(dsInfo, 0, sendData);
+            if (dsInfo->mDoubleMode == 0) {
+                WmDataSharingSendDataSet(dsInfo, fb);
             }
         }
         goto done;
     }
     r = 0;
-    if (a->mStatus == 4) {
-        a->mStatus = 1;
+    if (dsInfo->mStatus == 4) {
+        dsInfo->mStatus = 1;
         r = 1;
-    } else if (a->mReadIndex != a->mWriteIndex) {
-        if ((a->mDs[a->mReadIndex].mAidBitmap & 1) == 0) {
-            a->mDs[a->mReadIndex].mAidBitmap |= 1;
+    } else if (dsInfo->mReadIndex != dsInfo->mWriteIndex) {
+        if ((dsInfo->mDs[dsInfo->mReadIndex].mAidBitmap & 1) == 0) {
+            dsInfo->mDs[dsInfo->mReadIndex].mAidBitmap |= 1;
         } else {
-            MIi_CpuCopy16(&a->mDs[a->mReadIndex], c, 0x200);
-            a->mCurrentSeqNum = a->mSeqNum[a->mReadIndex];
-            a->mReadIndex = a->mReadIndex + 1 & 3;
+            MIi_CpuCopy16(&dsInfo->mDs[dsInfo->mReadIndex], receiveData, 0x200);
+            dsInfo->mCurrentSeqNum = dsInfo->mSeqNum[dsInfo->mReadIndex];
+            dsInfo->mReadIndex = dsInfo->mReadIndex + 1 & 3;
             r = 1;
             ret = 0;
         }
     }
     if (r != 0) {
-        p = (u8 *) (&a->mDs[a->mSendIndex]) + 0x20;
-        MIi_CpuCopy16(b, p, a->mMemberDataSize);
-        r = func_02070ccc((void (*)(void *)) func_0207176c, a, p, a->mMemberDataSize, a->mMemberMask, a->mPort, 1);
-        a->mSendIndex = a->mSendIndex + 1 & 3;
+        p = (u8 *) (&dsInfo->mDs[dsInfo->mSendIndex]) + 0x20;
+        MIi_CpuCopy16(sendData, p, dsInfo->mMemberDataSize);
+        r = func_02070ccc((void (*)(void *)) func_0207176c, dsInfo, p, dsInfo->mMemberDataSize, dsInfo->mMemberMask,
+                          dsInfo->mPort, 1);
+        dsInfo->mSendIndex = dsInfo->mSendIndex + 1 & 3;
         if (r != 2) {
             if (r != 0) {
-                a->mStatus = 5;
+                dsInfo->mStatus = 5;
                 ret = 1;
             }
         }
@@ -244,21 +246,21 @@ void func_0207176c(Unk0207176c *a) {
     }
 }
 
-void WmDataSharingReceiveCallback_Parent(Unk0207176c *a) {
+void WmDataSharingReceiveCallback_Parent(Unk0207176c *portMessage) {
     WMDataSharingInfo *d;
     u16 n;
     u32 i;
     WMDataSet *b;
     u16 c;
-    d = a->mUnk_1c;
+    d = portMessage->mUnk_1c;
     if (d == 0) {
         return;
     }
-    switch (a->mUnk_02) {
+    switch (portMessage->mUnk_02) {
         case 0:
-            switch (a->mUnk_04) {
+            switch (portMessage->mUnk_04) {
                 case 21:
-                    WmDataSharingReceiveData(d, a->mUnk_12, a->mUnk_0c);
+                    WmDataSharingReceiveData(d, portMessage->mUnk_12, portMessage->mUnk_0c);
                     WmDataSharingSendDataSet(d, 0);
                     break;
 
@@ -270,7 +272,7 @@ void WmDataSharingReceiveCallback_Parent(Unk0207176c *a) {
 
                 case 26: {
                     enum { K1 = 1 } m = 1;
-                    n = *((volatile u16 *) (&a->mUnk_12));
+                    n = *((volatile u16 *) (&portMessage->mUnk_12));
                     n = n;
                     i = OS_DisableInterrupts();
                     c = d->mWriteIndex;
@@ -374,7 +376,7 @@ void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data) {
     OS_RestoreInterrupts(o);
 }
 
-void WmDataSharingSendDataSet(WMDataSharingInfo *a, s32 b) {
+void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed) {
     u32 o;
     u16 w;
     u16 mask;
@@ -383,30 +385,31 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *a, s32 b) {
     s32 r;
 
     o = OS_DisableInterrupts();
-    if (a->mDs[a->mWriteIndex].mAidBitmap == 0) {
+    if (dsInfo->mDs[dsInfo->mWriteIndex].mAidBitmap == 0) {
         mask = func_0206f480();
-        w = a->mWriteIndex;
+        w = dsInfo->mWriteIndex;
         n = (w + 1) & 3;
-        if (a->mDoubleMode == 1) {
+        if (dsInfo->mDoubleMode == 1) {
             x = (n + 1) & 3;
         } else {
             x = n;
         }
-        MIi_CpuClear16(0, &a->mDs[x], 0x200);
-        a->mDs[x].mAidBitmap = a->mMemberMask & (mask | 1);
-        a->mWriteIndex = n;
-        a->mDs[w].mAidBitmap = a->mMemberMask;
-        if (b == 1) {
-            a->mDs[w].mAidBitmap &= ~1;
+        MIi_CpuClear16(0, &dsInfo->mDs[x], 0x200);
+        dsInfo->mDs[x].mAidBitmap = dsInfo->mMemberMask & (mask | 1);
+        dsInfo->mWriteIndex = n;
+        dsInfo->mDs[w].mAidBitmap = dsInfo->mMemberMask;
+        if (delayed == 1) {
+            dsInfo->mDs[w].mAidBitmap &= ~1;
         }
         OS_RestoreInterrupts(o);
-        r = func_02070ccc((void (*)(void *)) func_0207176c, a, &a->mDs[w], a->mDataSetLength, (u16) (a->mMemberMask & mask), a->mPort, 1);
+        r = func_02070ccc((void (*)(void *)) func_0207176c, dsInfo, &dsInfo->mDs[w], dsInfo->mDataSetLength,
+                          (u16) (dsInfo->mMemberMask & mask), dsInfo->mPort, 1);
         if (r == 7) {
-            a->mSeqNum[w] = 0xffff;
-            a->mSendIndex = (a->mSendIndex + 1) & 3;
+            dsInfo->mSeqNum[w] = 0xffff;
+            dsInfo->mSendIndex = (dsInfo->mSendIndex + 1) & 3;
         } else if (r != 0) {
             if (r != 2) {
-                a->mStatus = 5;
+                dsInfo->mStatus = 5;
             }
         }
     } else {

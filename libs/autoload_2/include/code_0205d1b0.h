@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void BeginSleep(void *a);
+void BeginSleep(void *arg);
 void NNS_SndMain(void);
 void NNS_SndInit(void);
 void NNSi_SndInitResourceMgr(void);
@@ -17,7 +17,7 @@ void NNS_SndUnlockCapture(u32 captures);
 BOOL NNS_SndLockCapture(u32 captures);
 void NNS_SndUnlockChannel(u32 channels);
 BOOL NNS_SndLockChannel(u32 channels);
-void SetPlayerPriority(NNSSndSeqPlayer *a, u32 b);
+void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority);
 void func_0205d460(Unk0205d6e4B *a);
 
 #ifdef __cplusplus

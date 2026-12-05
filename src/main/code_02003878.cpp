@@ -177,7 +177,7 @@ void UnkStruct_02003878::func_02003f3c() {
     mUnk_64 = 0x1000;
     mUnk_68 = 0x1000;
     mUnk_6c = 0;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         i = 1;
     } else {
         i = data_020887f0;
@@ -209,7 +209,7 @@ void UnkStruct_02003878::func_02003f3c() {
 
 void UnkStruct_02003878::func_02003ed8() {
     (this->*mUnk_00)();
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         func_02012314(0x1c2, 0);
     } else {
         func_02012314(0xe4, 0);

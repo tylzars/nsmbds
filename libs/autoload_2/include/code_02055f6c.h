@@ -8,16 +8,16 @@
 extern "C" {
 #endif
 
-u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle a, void *b, u32 c);
+u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size);
 void *func_020560e0(NNSFndHeapHandle a, u32 b, s32 c);
-void func_0205611c(NNSFndHeapHandle a);
-NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *a, u32 b, u16 c);
+void NNS_FndDestroyExpHeap(NNSFndHeapHandle a);
+NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region);
-void *AllocFromTail(NNSFndHeapHandle a, u32 b, u32 c);
-void *AllocFromHead(NNSFndHeapHandle a, u32 b, u32 c);
+void *AllocFromTail(NNSFndHeapHandle heap, u32 size, u32 alignment);
+void *AllocFromHead(NNSFndHeapHandle heap, u32 size, u32 alignment);
 u32 AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
                                 u32 size, u16 direction);
-NNSFndHeapHandle InitExpHeap(void *a, void *b, u16 c);
+NNSFndHeapHandle InitExpHeap(void *startAddress, void *endAddress, u16 optFlag);
 
 #ifdef __cplusplus
 }

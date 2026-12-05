@@ -5,22 +5,22 @@ extern void MTX_Identity43_(MtxFx43 *dst);
 extern void MTX_Identity44_(MtxFx44 *dst);
 extern void MTX_Identity33_(MtxFx33 *dst);
 
-BOOL NNSi_G3dAnmBlendVis(u32 *a, NNSG3dAnmObj *b, u32 c) {
+BOOL NNSi_G3dAnmBlendVis(u32 *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     u32 d;
     BOOL e;
     u16 f;
 
     e = 0;
-    *a = 0;
+    *result = 0;
     do {
-        f = b->mMapData[c];
+        f = anmObj->mMapData[nodeId];
         if ((f & 0x100) != 0) {
-            b->mFuncAnm(&d, b, f & 0xff);
-            *a |= d;
+            anmObj->mFuncAnm(&d, anmObj, f & 0xff);
+            *result |= d;
             e = 1;
         }
-        b = b->mNext;
-    } while (b != 0);
+        anmObj = anmObj->mNext;
+    } while (anmObj != 0);
     return e;
 }
 
@@ -85,6 +85,7 @@ void func_020580f8(const Vec3 *a) {
     data_027e00c8.mFlag &= ~0xa4;
 }
 
-void NNS_G3dGlbLightVector(u32 a, s16 b, s16 c, s16 d) {
-    data_027e00c8.mLightVec[a] = ((b >> 3) & 0x3ff) | (((c >> 3) & 0x3ff) << 10) | (((d >> 3) & 0x3ff) << 20) | (a << 30);
+void NNS_G3dGlbLightVector(u32 lightId, s16 vectorX, s16 vectorY, s16 vectorZ) {
+    data_027e00c8.mLightVec[lightId] = ((vectorX >> 3) & 0x3ff) | (((vectorY >> 3) & 0x3ff) << 10) |
+                                       (((vectorZ >> 3) & 0x3ff) << 20) | (lightId << 30);
 }

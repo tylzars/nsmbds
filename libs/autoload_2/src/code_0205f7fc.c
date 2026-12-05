@@ -17,7 +17,7 @@ extern u8 *data_02093784;
 
 extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 extern void *NNS_SndArcGetFileAddress(u32 fileId);
-extern s32 NNS_SndArcReadFile(u32 a, void *b, u32 c, s32 d);
+extern s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset);
 extern s32 NNS_SndArcGetFileSize(u32 fileId);
 extern void *NNS_SndArcGetGroupInfo(s32 groupNo);
 extern void *NNS_SndArcGetPlayerInfo(s32 playerNo);
@@ -26,41 +26,43 @@ extern void *NNS_SndArcGetBankInfo(s32 bankNo);
 extern void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo);
 extern void *NNS_SndArcGetSeqInfo(s32 seqNo);
 extern void *NNS_SndArcGetCurrent(void);
-struct Unk0205f15c;
-extern void *NNS_SndHeapAlloc(struct Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
-extern s32 LoadSingleWaves(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e);
-extern void WaveArcTableDisposeCallback(void *a, s32 b, void *c, u32 d);
-extern void WaveArcDisposeCallback(void *a, s32 b, void *c, u32 d);
-extern void BankDisposeCallback(void *a, s32 b, void *c, u32 d);
-extern void SeqDisposeCallback(void *a, s32 b, void *c, u32 d);
+struct NNSSndHeap;
+extern void *NNS_SndHeapAlloc(struct NNSSndHeap *heap, s32 size,
+                              void (*callback)(void *heap, s32 size, void *callback, s32 data1), void *data1,
+                              s32 data2);
+extern s32 LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, u32 waveArcNo, u32 fileId, void *heap);
+extern void WaveArcTableDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+extern void WaveArcDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+extern void BankDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+extern void SeqDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
-extern s32 NNS_SndPlayerCreateHeap(s32 a, void *b, s32 c);
+extern s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
 extern void func_0205e108(NNSSndStrm *a);
 extern void func_0205e08c(NNSSndStrm *a);
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 typedef struct Unk0205d4b0H Unk0205d4b0H;
-extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *a, s32 b, s32 c);
-extern void *NNSi_SndPlayerAllocHeap(s32 a, NNSSndSeqPlayer *b);
-extern void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *a);
+extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *handle, s32 index, s32 priority);
+extern void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
+extern void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
 extern void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
 extern void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *handle, s32 volume);
 extern void NNS_SndPlayerSetChannelPriority(Unk0205d4b0H *handle, s32 priority);
 extern void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *handle, s32 archive, s32 index);
 extern void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *handle, s32 number);
 
-void ForceStopStrm_(Unk0205f7fcP *a) {
+void ForceStopStrm_(Unk0205f7fcP *player) {
     OS_LockMutex((OSMutex *)data_02093c5c);
     if (data_02093784 != 0) {
         OS_LockMutex((OSMutex *)(data_02093784 + 0x4c8));
     }
-    if (a->mUnk_000.mPlayFlag) {
-        func_0205e08c(&a->mUnk_000.mStream);
+    if (player->mUnk_000.mPlayFlag) {
+        func_0205e08c(&player->mUnk_000.mStream);
     }
-    if (a->mUnk_000.mActiveFlag) {
-        a->mUnk_16c(a);
+    if (player->mUnk_000.mActiveFlag) {
+        player->mUnk_16c(player);
     }
-    func_02060410(a);
+    func_02060410(player);
     OS_UnlockMutex((OSMutex *)data_02093c5c);
     if (data_02093784 != 0) {
         OS_UnlockMutex((OSMutex *)(data_02093784 + 0x4c8));
@@ -90,16 +92,16 @@ void func_020603d4(Unk0205f7fcP *a) {
     }
 }
 
-void RemoveCommandByPlayer(void *a, s32 b) {
+void RemoveCommandByPlayer(void *commandList, s32 player) {
     u32 s;
     s32 *p;
     s32 *n;
 
     s = OS_DisableInterrupts();
-    for (p = NNS_FndGetNextListObject(a, 0); p != 0; p = n) {
-        n = NNS_FndGetNextListObject(a, p);
-        if (p[2] == b) {
-            NNS_FndRemoveListObject((NNSFndList *) a, p);
+    for (p = NNS_FndGetNextListObject(commandList, 0); p != 0; p = n) {
+        n = NNS_FndGetNextListObject(commandList, p);
+        if (p[2] == player) {
+            NNS_FndRemoveListObject((NNSFndList *) commandList, p);
             func_02060330(p);
         }
     }
@@ -139,14 +141,14 @@ s32 NNS_SndArcPlayerSetup(void *heap) {
     return 1;
 }
 
-s32 NNS_SndArcPlayerStartSeq(void *a, s32 b) {
+s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
     Unk0205f7fcL *l;
 
-    l = NNS_SndArcGetSeqInfo(b);
+    l = NNS_SndArcGetSeqInfo(seqNo);
     if (l == 0) {
         return 0;
     }
-    return StartSeq(a, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, b);
+    return StartSeq(handle, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, seqNo);
 }
 
 s32 func_020601bc(void *a, u32 b, s32 c) {
@@ -169,65 +171,66 @@ s32 func_020601bc(void *a, u32 b, s32 c) {
     return StartSeqArc(a, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, r, b, c);
 }
 
-s32 StartSeq(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, s32 f) {
+s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *info, s32 seqNo) {
     void *p;
     void *q;
     void *s;
     void *r;
 
-    p = NNSi_SndPlayerAllocSeqPlayer(a, b, d);
+    p = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
     if (p == 0) {
         return 0;
     }
-    q = NNSi_SndPlayerAllocHeap(b, p);
-    if (NNSi_SndArcLoadBank(c, 6, q, 0, &r) != 0) {
+    q = NNSi_SndPlayerAllocHeap(playerNo, p);
+    if (NNSi_SndArcLoadBank(bankNo, 6, q, 0, &r) != 0) {
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
-    if (NNSi_SndArcLoadSeq(f, 1, q, 0, &s) != 0) {
+    if (NNSi_SndArcLoadSeq(seqNo, 1, q, 0, &s) != 0) {
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
     NNSi_SndPlayerStartSeq(p, (u8 *) s + ((Unk0205f7fcF *) s)->mUnk_18, 0, r);
-    NNS_SndPlayerSetInitialVolume(a, e->mUnk_06);
-    NNS_SndPlayerSetChannelPriority(a, e->mUnk_07);
-    NNS_SndPlayerSetSeqNo(a, f);
+    NNS_SndPlayerSetInitialVolume(handle, info->mUnk_06);
+    NNS_SndPlayerSetChannelPriority(handle, info->mUnk_07);
+    NNS_SndPlayerSetSeqNo(handle, seqNo);
     return 1;
 }
 
-s32 StartSeqArc(void *a, s32 b, u32 c, s32 d, Unk0205f7fcL *e, void *f, s32 g, s32 h) {
+s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *sound, void *seqArc, s32 seqArcNo,
+                s32 index) {
     void *p;
     void *r;
 
-    p = NNSi_SndPlayerAllocSeqPlayer(a, b, d);
+    p = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, playerPrio);
     if (p == 0) {
         return 0;
     }
-    if (NNSi_SndArcLoadBank(c, 6, NNSi_SndPlayerAllocHeap(b, p), 0, &r) != 0) {
+    if (NNSi_SndArcLoadBank(bankNo, 6, NNSi_SndPlayerAllocHeap(playerNo, p), 0, &r) != 0) {
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(p, (u8 *) f + ((Unk0205f7fcF *) f)->mUnk_18, e->mUnk_00, r);
-    NNS_SndPlayerSetInitialVolume(a, e->mUnk_06);
-    NNS_SndPlayerSetChannelPriority(a, e->mUnk_07);
-    NNS_SndPlayerSetSeqArcNo(a, g, h);
+    NNSi_SndPlayerStartSeq(p, (u8 *) seqArc + ((Unk0205f7fcF *) seqArc)->mUnk_18, sound->mUnk_00, r);
+    NNS_SndPlayerSetInitialVolume(handle, sound->mUnk_06);
+    NNS_SndPlayerSetChannelPriority(handle, sound->mUnk_07);
+    NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
     return 1;
 }
 
-s32 NNS_SndArcLoadGroup(s32 a, void *b) {
-    return NNSi_SndArcLoadGroup(a, b) == 0;
+s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap) {
+    return NNSi_SndArcLoadGroup(groupNo, heap) == 0;
 }
 
 s32 func_0205ffa8(u32 a, void *b) {
     return NNSi_SndArcLoadSeq(a, 255, b, 1, 0) == 0;
 }
 
-s32 NNSi_SndArcLoadGroup(u32 a, void *b) {
+s32 NNSi_SndArcLoadGroup(u32 groupNo, void *heap) {
     Unk0205f7fcT *t;
     u32 i;
     Unk0205f7fcE *e;
     s32 rc;
-    t = NNS_SndArcGetGroupInfo(a);
+    t = NNS_SndArcGetGroupInfo(groupNo);
     if (t == 0) {
         return 1;
     }
@@ -238,28 +241,28 @@ s32 NNSi_SndArcLoadGroup(u32 a, void *b) {
         do {
             switch (e->mUnk_00) {
                 case 0:
-                    rc = NNSi_SndArcLoadSeq(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    rc = NNSi_SndArcLoadSeq(e->mUnk_04, e->mUnk_01, heap, 1, 0);
                     if (rc != 0) {
                         return rc;
                     }
                     break;
 
                 case 3:
-                    rc = NNSi_SndArcLoadSeqArc(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    rc = NNSi_SndArcLoadSeqArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
                     if (rc != 0) {
                         return rc;
                     }
                     break;
 
                 case 1:
-                    rc = NNSi_SndArcLoadBank(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    rc = NNSi_SndArcLoadBank(e->mUnk_04, e->mUnk_01, heap, 1, 0);
                     if (rc != 0) {
                         return rc;
                     }
                     break;
 
                 case 2:
-                    rc = NNSi_SndArcLoadWaveArc(e->mUnk_04, e->mUnk_01, b, 1, 0);
+                    rc = NNSi_SndArcLoadWaveArc(e->mUnk_04, e->mUnk_01, heap, 1, 0);
                     if (rc != 0) {
                         return rc;
                     }
@@ -272,51 +275,51 @@ s32 NNSi_SndArcLoadGroup(u32 a, void *b) {
     return 0;
 }
 
-s32 NNSi_SndArcLoadSeq(u32 a, u32 b, void *c, s32 d, void **e) {
+s32 NNSi_SndArcLoadSeq(u32 seqNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData) {
     Unk0205f7fcK *k;
     void *r;
     s32 rc;
 
-    k = NNS_SndArcGetSeqInfo(a);
+    k = NNS_SndArcGetSeqInfo(seqNo);
     if (k == 0) {
         return 2;
     }
-    rc = NNSi_SndArcLoadBank(k->mUnk_04, b, c, d, 0);
+    rc = NNSi_SndArcLoadBank(k->mUnk_04, loadFlag, heap, bSetAddr, 0);
     if (rc != 0) {
         return rc;
     }
-    if (b & 1) {
-        r = LoadSeq(k->mUnk_00, c, d);
+    if (loadFlag & 1) {
+        r = LoadSeq(k->mUnk_00, heap, bSetAddr);
         if (r == 0) {
             return 6;
         }
     } else {
         r = NNS_SndArcGetFileAddress(k->mUnk_00);
     }
-    if (e != 0) {
-        *e = r;
+    if (pData != 0) {
+        *pData = r;
     }
     return 0;
 }
 
-s32 NNSi_SndArcLoadSeqArc(u32 a, u32 b, void *c, s32 d, void **e) {
+s32 NNSi_SndArcLoadSeqArc(u32 seqArcNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData) {
     Unk0205f7fcK *k;
     void *r;
 
-    k = NNS_SndArcGetSeqArcInfo(a);
+    k = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (k == 0) {
         return 3;
     }
-    if (b & 8) {
-        r = LoadSeqArc(k->mUnk_00, c, d);
+    if (loadFlag & 8) {
+        r = LoadSeqArc(k->mUnk_00, heap, bSetAddr);
         if (r == 0) {
             return 7;
         }
     } else {
         r = NNS_SndArcGetFileAddress(k->mUnk_00);
     }
-    if (e != 0) {
-        *e = r;
+    if (pData != 0) {
+        *pData = r;
     }
     return 0;
 }
@@ -370,19 +373,19 @@ s32 NNSi_SndArcLoadBank(u32 bankNo, u32 loadFlag, void *heap, s32 bSetAddr, void
     return 0;
 }
 
-s32 NNSi_SndArcLoadWaveArc(u32 a, u32 b, void *c, s32 d, void **e) {
+s32 NNSi_SndArcLoadWaveArc(u32 waveArcNo, u32 loadFlag, void *heap, s32 bSetAddr, void **pData) {
     Unk0205f7fcI *m;
     void *r;
 
-    m = NNS_SndArcGetWaveArcInfo(a);
+    m = NNS_SndArcGetWaveArcInfo(waveArcNo);
     if (m == 0) {
         return 5;
     }
-    if (b & 4) {
+    if (loadFlag & 4) {
         if ((m->mUnk_03 & 1)) {
-            r = LoadWaveArcTable(m->mUnk_00, c, d);
+            r = LoadWaveArcTable(m->mUnk_00, heap, bSetAddr);
         } else {
-            r = LoadWaveArc(m->mUnk_00, c, d);
+            r = LoadWaveArc(m->mUnk_00, heap, bSetAddr);
         }
         if (r == 0) {
             return 9;
@@ -390,89 +393,91 @@ s32 NNSi_SndArcLoadWaveArc(u32 a, u32 b, void *c, s32 d, void **e) {
     } else {
         r = NNS_SndArcGetFileAddress(m->mUnk_00);
     }
-    if (e != 0) {
-        *e = r;
+    if (pData != 0) {
+        *pData = r;
     }
     return 0;
 }
 
-void *NNSi_SndArcLoadFile(u32 a, void (*b)(void *a, s32 b, void *c, u32 d), void *c, void *d, void *e) {
+void *NNSi_SndArcLoadFile(u32 fileId, void (*callback)(void *fileId, s32 callback, void *data1, u32 data2), void *data1,
+                          void *data2, void *heap) {
     s32 s;
     void *r;
 
-    s = NNS_SndArcGetFileSize(a);
+    s = NNS_SndArcGetFileSize(fileId);
     if (s == 0) {
         return 0;
     }
-    if (e == 0) {
+    if (heap == 0) {
         return 0;
     }
-    r = NNS_SndHeapAlloc((struct Unk0205f15c *) e, s + 32, (void (*)(void *, s32, void *, s32)) b, c, (s32) d);
+    r = NNS_SndHeapAlloc((struct NNSSndHeap *) heap, s + 32, (void (*)(void *, s32, void *, s32)) callback, data1,
+                         (s32) data2);
     if (r == 0) {
         return 0;
     }
-    if (s != NNS_SndArcReadFile(a, r, s, 0)) {
+    if (s != NNS_SndArcReadFile(fileId, r, s, 0)) {
         return 0;
     }
     DC_StoreRange(r, s);
     return r;
 }
 
-void *LoadSeq(u32 a, void *b, s32 c) {
+void *LoadSeq(u32 fileId, void *heap, s32 bSetAddr) {
     void *r;
     void *d;
 
-    r = NNS_SndArcGetFileAddress(a);
+    r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        d = c ? NNS_SndArcGetCurrent() : 0;
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, d, (void *) a, b);
-        if (c != 0 && r != 0) {
-            NNS_SndArcSetFileAddress(a, r);
+        d = bSetAddr ? NNS_SndArcGetCurrent() : 0;
+        r = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, d, (void *) fileId, heap);
+        if (bSetAddr != 0 && r != 0) {
+            NNS_SndArcSetFileAddress(fileId, r);
         }
     }
     return r;
 }
 
-void *LoadSeqArc(u32 a, void *b, s32 c) {
+void *LoadSeqArc(u32 fileId, void *heap, s32 bSetAddr) {
     void *r;
     void *d;
 
-    r = NNS_SndArcGetFileAddress(a);
+    r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        d = c ? NNS_SndArcGetCurrent() : 0;
-        r = NNSi_SndArcLoadFile(a, SeqDisposeCallback, d, (void *) a, b);
-        if (c != 0 && r != 0) {
-            NNS_SndArcSetFileAddress(a, r);
+        d = bSetAddr ? NNS_SndArcGetCurrent() : 0;
+        r = NNSi_SndArcLoadFile(fileId, SeqDisposeCallback, d, (void *) fileId, heap);
+        if (bSetAddr != 0 && r != 0) {
+            NNS_SndArcSetFileAddress(fileId, r);
         }
     }
     return r;
 }
 
-void *LoadBank(u32 a, void *b, s32 c) {
+void *LoadBank(u32 fileId, void *heap, s32 bSetAddr) {
     void *r;
     void *d;
 
-    r = NNS_SndArcGetFileAddress(a);
+    r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        d = c ? NNS_SndArcGetCurrent() : 0;
-        r = NNSi_SndArcLoadFile(a, BankDisposeCallback, d, (void *) a, b);
-        if (c != 0 && r != 0) {
-            NNS_SndArcSetFileAddress(a, r);
+        d = bSetAddr ? NNS_SndArcGetCurrent() : 0;
+        r = NNSi_SndArcLoadFile(fileId, BankDisposeCallback, d, (void *) fileId, heap);
+        if (bSetAddr != 0 && r != 0) {
+            NNS_SndArcSetFileAddress(fileId, r);
         }
     }
     return r;
 }
 
-void *LoadWaveArc(u32 a, void *b, s32 c) {
+void *LoadWaveArc(u32 fileId, void *heap, s32 bSetAddr) {
     void *r;
     void *d;
 
-    r = NNS_SndArcGetFileAddress(a);
+    r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        d = c ? NNS_SndArcGetCurrent() : 0;
-        r = NNSi_SndArcLoadFile(a, WaveArcDisposeCallback, d, (void *) a, b);
-        if (c != 0 && r != 0) {
-            NNS_SndArcSetFileAddress(a, r);
+        d = bSetAddr ? NNS_SndArcGetCurrent() : 0;
+        r = NNSi_SndArcLoadFile(fileId, WaveArcDisposeCallback, d, (void *) fileId, heap);
+        if (bSetAddr != 0 && r != 0) {
+            NNS_SndArcSetFileAddress(fileId, r);
         }
     }
     return r;
@@ -482,35 +487,35 @@ static inline s32 func_0205f7fc_inline(s32 n) {
     return n + 60;
 }
 
-void *LoadWaveArcTable(u32 a, void *b, s32 c) {
+void *LoadWaveArcTable(u32 fileId, void *heap, s32 bSetAddr) {
     void *r;
     void *d;
     s32 q;
     s32 n;
-    r = NNS_SndArcGetFileAddress(a);
+    r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        if (NNS_SndArcReadFile(a, &data_02093748, 60, 0) != 60) {
+        if (NNS_SndArcReadFile(fileId, &data_02093748, 60, 0) != 60) {
             return 0;
         }
         n = data_02093748.mUnk_38 * 4;
         q = n * 2 + 60;
-        if (b == 0) {
+        if (heap == 0) {
             return 0;
         }
-        d = (c) ? (NNS_SndArcGetCurrent()) : (0);
-        r = NNS_SndHeapAlloc((struct Unk0205f15c *) b, q + 32,
-                             (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, (s32) a);
+        d = (bSetAddr) ? (NNS_SndArcGetCurrent()) : (0);
+        r = NNS_SndHeapAlloc((struct NNSSndHeap *) heap, q + 32,
+                             (void (*)(void *, s32, void *, s32)) WaveArcTableDisposeCallback, d, (s32) fileId);
         if (r == 0) {
             return 0;
         }
-        if (NNS_SndArcReadFile(a, r, n + 60, 0) != func_0205f7fc_inline(n)) {
+        if (NNS_SndArcReadFile(fileId, r, n + 60, 0) != func_0205f7fc_inline(n)) {
             return 0;
         }
         MI_CpuCopy8((u8 *) r + 60, (u8 *) r + 60 + ((s32 *) r)[14] * 4, n);
         MI_CpuFill8((u8 *) r + 60, 0, n);
         DC_StoreRange(r, q);
-        if (c != 0) {
-            NNS_SndArcSetFileAddress(a, r);
+        if (bSetAddr != 0) {
+            NNS_SndArcSetFileAddress(fileId, r);
         }
     }
     return r;

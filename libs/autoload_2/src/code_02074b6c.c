@@ -33,7 +33,7 @@ void func_020750c0(void *a) {
     }
     data_02097ec8 = 0;
     for (i = 1; i <= 15; i++) {
-        p = (u16 *) WM_ReadMPData((Unk02070158 *) a, i);
+        p = (u16 *) WM_ReadMPData((WMMpRecvHeader *) a, i);
         if (p != 0 && *p != 0xffff && *p != 0) {
             MBi_CommParentRecvDataPerChild((u8 *) p, i);
         }
@@ -97,7 +97,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
 
 void func_02074e30(Unk02074b6cT *a) {
     FSFile file;
-    Unk02074b6cS *slot;
+    MBiCacheInfo *slot;
     Unk02074b6cP *q;
     u32 start;
     s32 n;
@@ -105,16 +105,16 @@ void func_02074e30(Unk02074b6cT *a) {
     q = a->mUnk_14;
     slot = a->mUnk_10;
     FS_InitFile(&file);
-    start = slot->mUnk_00;
+    start = slot->mSrc;
     if (FS_OpenFileDirect(&file, (FSArchive *) ((void *) FS_FindArchive((const u8 *) &q->mUnk_10, q->mUnk_14)), start,
-                          start + slot->mUnk_04, -1) != 0) {
-        n = FS_ReadFile(&file, (void *) slot->mUnk_08, slot->mUnk_04);
-        if (slot->mUnk_04 == n) {
-            slot->mUnk_0c = 2;
+                          start + slot->mLen, -1) != 0) {
+        n = FS_ReadFile(&file, (void *) slot->mPtr, slot->mLen);
+        if (slot->mLen == n) {
+            slot->mState = 2;
         }
         FS_CloseFile(&file);
     }
-    if (slot->mUnk_0c != 2) {
+    if (slot->mState != 2) {
         func_020045ec();
     }
 }
@@ -126,8 +126,8 @@ s32 func_02074b6c(void) {
     u32 addr;
     Unk02074b6cP *q;
     Unk02074b6cT *t;
-    Unk02074b6cS *best;
-    Unk02074b6cS *v1;
+    MBiCacheInfo *best;
+    MBiCacheInfo *v1;
     s32 k;
     u8 i;
 
@@ -168,8 +168,8 @@ s32 func_02074b6c(void) {
                 v1 = q->mUnk_30;
                 best = 0;
                 for (k = 0; k < 4; k++) {
-                    if (v1[k].mUnk_0c == 2) {
-                        if (best == 0 || best->mUnk_00 > v1[k].mUnk_00) {
+                    if (v1[k].mState == 2) {
+                        if (best == 0 || best->mSrc > v1[k].mSrc) {
                             best = &v1[k];
                         }
                     }
@@ -178,8 +178,8 @@ s32 func_02074b6c(void) {
                     func_020045ec();
                 }
                 q->mUnk_00 = 2;
-                best->mUnk_0c = 1;
-                best->mUnk_00 = addr & ~31;
+                best->mState = 1;
+                best->mSrc = addr & ~31;
                 t->mUnk_10 = best;
                 t->mUnk_14 = q;
                 func_0207a414((struct Unk0207a414 *) t, (void *) func_02074e30, 0, 4);

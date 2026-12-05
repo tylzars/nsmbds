@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-void NNS_FndRemoveListObject(NNSFndList *a, void *b);
-void NNS_FndInsertListObject(NNSFndList *a, void *b, void *c);
-void NNS_FndPrependListObject(NNSFndList *a, void *b);
-void NNS_FndAppendListObject(NNSFndList *a, void *b);
+void NNS_FndRemoveListObject(NNSFndList *list, void *object);
+void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object);
+void NNS_FndPrependListObject(NNSFndList *list, void *object);
+void NNS_FndAppendListObject(NNSFndList *list, void *object);
 
 #ifdef __cplusplus
 }

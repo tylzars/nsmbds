@@ -393,7 +393,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
     u8 *p;
     u8 v;
 
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
     CARD_Init();
@@ -431,7 +431,7 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     u8 *p;
     u32 d;
     u32 f;
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
     r7 = func_0206e644() >> 1;
@@ -495,7 +495,7 @@ extern s32 data_0208027c[];
 #include "autoload_3/data_0208fb98.h"
 
 extern s32 func_0204e3f8(void);
-extern s32 func_0205f2d4(struct Unk0205f15c *a);
+extern s32 func_0205f2d4(struct NNSSndHeap *a);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 

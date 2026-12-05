@@ -6,12 +6,12 @@
 extern "C" {
 #endif
 
-typedef struct Unk02074b6cS {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-} Unk02074b6cS;
+typedef struct MBiCacheInfo {
+    /* 00 */ u32 mSrc;
+    /* 04 */ u32 mLen;
+    /* 08 */ u32 mPtr;
+    /* 0c */ u32 mState;
+} MBiCacheInfo;
 
 typedef struct Unk02076170S {
     /* 00 */ u32 mUnk_00;
@@ -26,12 +26,12 @@ typedef struct Unk02074b6cP {
     /* 10 */ u32 mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u8 mUnk_18[24];
-    /* 30 */ Unk02074b6cS mUnk_30[4];
+    /* 30 */ MBiCacheInfo mUnk_30[4];
 } Unk02074b6cP;
 
 typedef struct Unk02074b6cT {
     /* 00 */ u8 mUnk_00[16];
-    /* 10 */ Unk02074b6cS *mUnk_10;
+    /* 10 */ MBiCacheInfo *mUnk_10;
     /* 14 */ Unk02074b6cP *mUnk_14;
     /* 18 */ u8 mUnk_18[8];
 } Unk02074b6cT;

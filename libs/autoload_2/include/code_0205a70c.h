@@ -41,9 +41,9 @@ typedef struct Unk0205aa80H {
 } Unk0205aa80H;
 
 void *func_0205a70c(Unk0205a70c *a, u32 b);
-void getRotDataEx_(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d);
-void getScaleDataEx_(s32 *a, s32 b, Unk0205a744P *c, Unk0205a744H *d);
-void getScaleData_(s32 *a, s32 b, Unk0205a744P *c, u8 *d);
+void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
+void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
+void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm);
 
 #ifdef __cplusplus
 }

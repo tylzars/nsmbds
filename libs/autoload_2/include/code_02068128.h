@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-SNDCommand *SND_RecvCommandReply(u32 a);
+SNDCommand *SND_RecvCommandReply(u32 flags);
 void SND_CommandInit(void);
 
 #ifdef __cplusplus

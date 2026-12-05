@@ -13,8 +13,8 @@ extern u32 data_02094274;
 extern u32 data_02094278;
 
 extern void MI_WaitDma(u32 a);
-extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
-extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
+extern void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
+extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 extern u32 func_0206118c(void);
 extern void *G2S_GetBG0CharPtr(void);
 extern void *G2S_GetBG0ScrPtr(void);

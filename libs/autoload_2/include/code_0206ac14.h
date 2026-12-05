@@ -17,8 +17,8 @@ typedef struct Unk0206ae18 {
     /* 00 */ u8 mUnk_00[0x14];
 } Unk0206ae18;
 
-void FS_EndOverlay(FSOverlayInfo *a);
-void FS_StartOverlay(FSOverlayInfo *a);
+void FS_EndOverlay(FSOverlayInfo *info);
+void FS_StartOverlay(FSOverlayInfo *info);
 u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size);
 
 #ifdef __cplusplus

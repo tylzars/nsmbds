@@ -14,7 +14,7 @@ extern "C" {
 
 void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c);
 void func_02050aa0(void);
-void SPLUtil_SetTexture(Unk0204f4e0E *a);
+void SPLUtil_SetTexture(ParticleTexture *tex);
 void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
 void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b);
 void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);

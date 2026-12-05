@@ -35,7 +35,7 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     rs->mFuncJntScale(out, p, c, node->mFlag);
 }
 
-void getMdlRot_(NNSG3dJntAnmResult *a) {
+void getMdlRot_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     u32 k;
     NNSG3dResDict *nodeInfo;
@@ -58,25 +58,25 @@ void getMdlRot_(NNSG3dJntAnmResult *a) {
             k = (node->mFlag & 0xf0) >> 4;
             x = p[0];
             y = p[1];
-            MI_Zero36B(&a->mRot);
-            a->mRot.mElements[k] = (node->mFlag & 0x100) ? -0x1000 : 0x1000;
-            a->mRot.mElements[data_020802e0[k][0]] = x;
-            a->mRot.mElements[data_020802e1[k][0]] = y;
-            a->mRot.mElements[data_020802e2[k][0]] = (node->mFlag & 0x200) ? -y : y;
-            a->mRot.mElements[data_020802e3[k][0]] = (node->mFlag & 0x400) ? -x : x;
+            MI_Zero36B(&out->mRot);
+            out->mRot.mElements[k] = (node->mFlag & 0x100) ? -0x1000 : 0x1000;
+            out->mRot.mElements[data_020802e0[k][0]] = x;
+            out->mRot.mElements[data_020802e1[k][0]] = y;
+            out->mRot.mElements[data_020802e2[k][0]] = (node->mFlag & 0x200) ? -y : y;
+            out->mRot.mElements[data_020802e3[k][0]] = (node->mFlag & 0x400) ? -x : x;
         } else {
-            a->mRot.mElements[0] = node->mRotFirst;
-            a->mRot.mElements[1] = p[0];
-            a->mRot.mElements[2] = p[1];
-            a->mRot.mElements[3] = p[2];
-            a->mRot.mElements[4] = p[3];
-            a->mRot.mElements[5] = p[4];
-            a->mRot.mElements[6] = p[5];
-            a->mRot.mElements[7] = p[6];
-            a->mRot.mElements[8] = p[7];
+            out->mRot.mElements[0] = node->mRotFirst;
+            out->mRot.mElements[1] = p[0];
+            out->mRot.mElements[2] = p[1];
+            out->mRot.mElements[3] = p[2];
+            out->mRot.mElements[4] = p[3];
+            out->mRot.mElements[5] = p[4];
+            out->mRot.mElements[6] = p[5];
+            out->mRot.mElements[7] = p[6];
+            out->mRot.mElements[8] = p[7];
         }
     } else {
-        a->mFlag |= 2;
+        out->mFlag |= 2;
     }
 }
 
@@ -84,7 +84,7 @@ static inline s16 func_0205afb4_inline(const u8 *p, u32 k) {
     return *((volatile s16 *) (&((s16 *) p)[k]));
 }
 
-void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getTransData_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
     const u8 *p;
     u32 f;
     u32 n;
@@ -92,9 +92,9 @@ void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     u32 j;
     u32 k;
     s64 e;
-    i = b >> 12;
-    p = (const u8 *) d + c[1];
-    f = c[0];
+    i = frame >> 12;
+    p = (const u8 *) jntAnm + desc[1];
+    f = desc[0];
     if (f & 0xc0000000) {
         n = (f & 0x1fff0000) >> 16;
         if (f & 0x40000000) {
@@ -123,10 +123,10 @@ void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                     j = k + 1;
                 }
                 if (f & 0x20000000) {
-                    *a = func_0205afb4_inline(p, k) * 3 + ((s16 *) p)[j] >> 2;
+                    *out = func_0205afb4_inline(p, k) * 3 + ((s16 *) p)[j] >> 2;
                 } else {
                     e = ((s32 *) p)[k];
-                    *a = (e << 1) + ((s32 *) p)[k] + ((s32 *) p)[j] >> 2;
+                    *out = (e << 1) + ((s32 *) p)[k] + ((s32 *) p)[j] >> 2;
                 }
                 return;
             }
@@ -138,21 +138,21 @@ void getTransData_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     goto plain;
 avg:
     if (f & 0x20000000) {
-        *a = ((s16 *) p)[k] + (&((s16 *) p)[k])[1] >> 1;
+        *out = ((s16 *) p)[k] + (&((s16 *) p)[k])[1] >> 1;
     } else {
-        *a = (((s32 *) p)[k] >> 1) + ((&((s32 *) p)[k])[1] >> 1);
+        *out = (((s32 *) p)[k] >> 1) + ((&((s32 *) p)[k])[1] >> 1);
     }
 
     return;
 plain:
     if (f & 0x20000000) {
-        *a = ((s16 *) p)[i];
+        *out = ((s16 *) p)[i];
     } else {
-        *a = ((s32 *) p)[i];
+        *out = ((s32 *) p)[i];
     }
 }
 
-void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
+void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm) {
     const u8 *p;
     s32 w;
     u32 f;
@@ -164,10 +164,10 @@ void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
     s32 v;
     s32 e;
     s32 g;
-    p = (const u8 *) d + c[1];
-    f = c[0];
-    i = b >> 12;
-    if (i == d->mUnk_04 - 1) {
+    p = (const u8 *) jntAnm + desc[1];
+    f = desc[0];
+    i = frame >> 12;
+    if (i == jntAnm->mUnk_04 - 1) {
         if (f & 0xc0000000) {
             if (f & 0x40000000) {
                 i = (i & 1) + (i >> 1);
@@ -175,8 +175,8 @@ void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 i = (i & 3) + (i >> 2);
             }
         }
-        if (d->mUnk_08 & 2) {
-            x = b & 0xfff;
+        if (jntAnm->mUnk_08 & 2) {
+            x = frame & 0xfff;
             if (f & 0x20000000) {
                 g = ((s16 *) p)[i];
                 e = ((s16 *) p)[0];
@@ -184,11 +184,11 @@ void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 g = ((s32 *) p)[i];
                 e = ((s32 *) p)[0];
             }
-            *a = g + (x * (e - g) >> 12);
+            *out = g + (x * (e - g) >> 12);
         } else if (f & 0x20000000) {
-            *a = ((s16 *) p)[i];
+            *out = ((s16 *) p)[i];
         } else {
-            *a = ((s32 *) p)[i];
+            *out = ((s32 *) p)[i];
         }
         return;
     }
@@ -200,7 +200,7 @@ void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 goto plain;
             }
             i >>= 1;
-            x = b & 0x1fff;
+            x = frame & 0x1fff;
             m = 2;
             s = 1;
         } else {
@@ -209,14 +209,14 @@ void getTransDataEx_(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d) {
                 goto plain;
             }
             i >>= 2;
-            x = b & 0x3fff;
+            x = frame & 0x3fff;
             m = 4;
             s = 2;
         }
         goto calc;
     }
 plain:
-    x = b & 0xfff;
+    x = frame & 0xfff;
 
     m = 1;
     s = 0;
@@ -229,5 +229,5 @@ calc:
         w = (&((s32 *) p)[i])[1];
     }
 
-    *a = v * m + (x * (w - v) >> 12) >> s;
+    *out = v * m + (x * (w - v) >> 12) >> s;
 }

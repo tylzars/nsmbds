@@ -44,7 +44,7 @@ typedef struct Unk0207a218 {
 
 void func_0207a5ec(Unk02098080 *a, u32 b);
 s32 func_0207a5d0(void);
-void MBi_ClearParentPieceBuffer(void *a);
+void func_0207a5bc(void *a);
 u32 func_0207a5a4(Unk0207a414 *a);
 void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 void func_0207a3c0(void (*a)(void));

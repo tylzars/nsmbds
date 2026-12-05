@@ -454,7 +454,7 @@ static inline void func_ov010_020f5ee0_inline() {
 }
 
 static inline void func_ov010_020f60f0_inline1(s16 s, s16 t) {
-    reg_G3_TEXCOORD = (u16) s | (t << 16);
+    reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
 }
 
 static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {

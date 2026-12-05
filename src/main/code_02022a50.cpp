@@ -152,7 +152,7 @@ void UnkStruct_02023180::func_02022dd0(s32 a) {
         mUnk_0c->mUnk_3c = 0x8000;
         mUnk_04 = func_02023308();
     }
-    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_0c, (struct Unk0204f4e0B *) mUnk_04);
+    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_0c, (struct ParticleFileHeader *) mUnk_04);
     if (func_0200565c() == 0) {
         func_0204f628((struct Unk0204f4e0M *) mUnk_0c);
         func_0204f614((struct Unk0204f4e0M *) mUnk_0c);
@@ -203,7 +203,7 @@ void UnkStruct_02023180::func_02022cb4() {
         (Unk02021c10B *) SPLManager_Create((void *(*) (u32)) func_0202308c, data_0208b504, data_0208b4fc, 15, 16, 62);
     mUnk_10->mUnk_3c = 0;
     mUnk_08 = func_02009c64(func_02022d68(), 0);
-    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_10, (struct Unk0204f4e0B *) mUnk_08);
+    SPLManager_LoadResources((struct Unk0204f4e0M *) mUnk_10, (struct ParticleFileHeader *) mUnk_08);
     func_0204f628((struct Unk0204f4e0M *) mUnk_10);
     func_0204f614((struct Unk0204f4e0M *) mUnk_10);
     b = mUnk_08->mUnk_18;

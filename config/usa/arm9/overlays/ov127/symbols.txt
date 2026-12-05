@@ -303,11 +303,11 @@ _Z19func_ov127_020a536cv kind:function(arm,size=0xc) addr:0x020a536c
 _Z19func_ov127_020a5378v kind:function(arm,size=0x18) addr:0x020a5378
 _Z19func_ov127_020a5390v kind:function(arm,size=0x1840) addr:0x020a5390
 _Z19func_ov127_020a6bd0h kind:function(arm,size=0x10) addr:0x020a6bd0
-_Z19func_ov127_020a6be0v kind:function(arm,size=0x38) addr:0x020a6be0
+_Z21StopMicSampleAnalysisv kind:function(arm,size=0x38) addr:0x020a6be0
 _Z19func_ov127_020a6c18v kind:function(arm,size=0x10) addr:0x020a6c18
 _Z19func_ov127_020a6c28v kind:function(arm,size=0x14) addr:0x020a6c28
-_ZN11Unk020b88a419func_ov127_020a6c3cEv kind:function(arm,size=0x64) addr:0x020a6c3c
-_Z19func_ov127_020a6ca0i kind:function(arm,size=0x1c) addr:0x020a6ca0
+_ZN11Unk020b88a421InitMicSampleAnalysisEv kind:function(arm,size=0x64) addr:0x020a6c3c
+_Z21GetMicSampleAmplitudei kind:function(arm,size=0x1c) addr:0x020a6ca0
 _Z19func_ov127_020a6cbcj kind:function(arm,size=0x18) addr:0x020a6cbc
 _Z19func_ov127_020a6cd4j kind:function(arm,size=0xc) addr:0x020a6cd4
 data_ov127_020a6ce0 kind:data(any) addr:0x020a6ce0

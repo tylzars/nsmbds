@@ -175,7 +175,7 @@ void Unk0217199c::func_ov054_02166504(UnkStruct_02018b68 *b, u32 c) {
     do {
         v2->func_ov054_021667c8(v1);
         v2++;
-    } while (v2 < &mUnk_000[8]);
+    } while (v2 < (Unk0217199cA *) &mUnk_8c0);
     mUnk_c78 = 0;
     mUnk_c7a = 0;
     mUnk_c7c = 0;

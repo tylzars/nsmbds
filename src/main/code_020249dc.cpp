@@ -188,7 +188,7 @@ void func_02024bec(u32 a, u32 b, u32 c) {
 }
 
 void func_02024b7c(void) {
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         data_0203d2b0 = 0x147;
     } else {
         func_0202337c(0);

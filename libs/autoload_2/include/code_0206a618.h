@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 FSi_FindPath(FSFile *a, const u8 *b, FileCommandData *c, FileCommandData *d);
+u32 FSi_FindPath(FSFile *dir, const u8 *path, FileCommandData *fileID, FileCommandData *dirPos);
 
 #ifdef __cplusplus
 }

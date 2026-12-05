@@ -70,20 +70,20 @@ void func_01ffa7d8(void) {
     }
 }
 
-void OSi_EnterDmaCallback(u32 a, void (*b)(u32), u32 c) {
+void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     u32 d;
     u32 e;
     s32 f;
     Unk027e0058 *g;
     Unk027e0058 *h;
     h = data_027e0058;
-    h += a;
-    g = &data_027e0058[a];
-    e = a;
+    h += dmaNo;
+    g = &data_027e0058[dmaNo];
+    e = dmaNo;
     e += 8;
-    h->mUnk_00 = b;
-    data_027e0060[a].mUnk_00 = c;
+    h->mUnk_00 = callback;
+    data_027e0060[dmaNo].mUnk_00 = arg;
     f = OS_EnableIrqMask(1 << e);
     d = f;
-    data_027e005c[a].mUnk_00 = d & 1 << e;
+    data_027e005c[dmaNo].mUnk_00 = d & 1 << e;
 }

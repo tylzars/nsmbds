@@ -89,39 +89,39 @@ void OS_InitThread(void) {
     data_020942c4.mState = 1;
 }
 
-void OS_CreateThread(OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f) {
+void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u32 stackSize, u32 prio) {
     u32 g;
     u8 *h;
     u32 r;
 
     g = OS_DisableInterrupts();
     r = OSi_GetUnusedThreadId();
-    a->mPriority = f;
-    a->mId = r;
-    a->mState = 0;
-    a->mProfiler = 0;
-    OSi_InsertThreadToList(a);
-    a->mStackBottom = d;
-    h = d - e;
-    a->mStackTop = h;
-    a->mStackWarningOffset = 0;
-    *(u32 *) (a->mStackBottom - 4) = 0xfddb597d;
-    *(u32 *) a->mStackTop = 0x7bf9dd5b;
-    a->mJoinQueue.mTail = 0;
-    a->mJoinQueue.mHead = a->mJoinQueue.mTail;
-    ThreadInitContext(a, b, d - 4);
-    a->mR0 = c;
-    a->mLr = OS_ExitThread;
-    MIi_CpuClear32(0, (u32 *)(h + 4), e - 8);
-    a->mMutex = 0;
-    a->mMutexQueue.mHead = 0;
-    a->mMutexQueue.mTail = 0;
-    OS_SetThreadDestructor(a, 0);
-    a->mQueue = 0;
-    a->mLinkNext = 0;
-    a->mLinkPrev = a->mLinkNext;
-    MIi_CpuClear32(0, (u32 *)a->mSpecific, 12);
-    a->mAlarmForSleep = 0;
+    thread->mPriority = prio;
+    thread->mId = r;
+    thread->mState = 0;
+    thread->mProfiler = 0;
+    OSi_InsertThreadToList(thread);
+    thread->mStackBottom = stack;
+    h = stack - stackSize;
+    thread->mStackTop = h;
+    thread->mStackWarningOffset = 0;
+    *(u32 *) (thread->mStackBottom - 4) = 0xfddb597d;
+    *(u32 *) thread->mStackTop = 0x7bf9dd5b;
+    thread->mJoinQueue.mTail = 0;
+    thread->mJoinQueue.mHead = thread->mJoinQueue.mTail;
+    ThreadInitContext(thread, func, stack - 4);
+    thread->mR0 = arg;
+    thread->mLr = OS_ExitThread;
+    MIi_CpuClear32(0, (u32 *) (h + 4), stackSize - 8);
+    thread->mMutex = 0;
+    thread->mMutexQueue.mHead = 0;
+    thread->mMutexQueue.mTail = 0;
+    OS_SetThreadDestructor(thread, 0);
+    thread->mQueue = 0;
+    thread->mLinkNext = 0;
+    thread->mLinkPrev = thread->mLinkNext;
+    MIi_CpuClear32(0, (u32 *) thread->mSpecific, 12);
+    thread->mAlarmForSleep = 0;
     OS_RestoreInterrupts(g);
 }
 
@@ -183,13 +183,13 @@ s32 OS_IsThreadTerminated(OSThread *thread) {
     return thread->mState == 2;
 }
 
-void OS_SleepThread(OSThreadQueue *a) {
+void OS_SleepThread(OSThreadQueue *queue) {
     u32 b = OS_DisableInterrupts();
     OSThread *c = *data_020942ac;
 
-    if (a != 0) {
-        c->mQueue = a;
-        OSi_InsertLinkToQueue(a, c);
+    if (queue != 0) {
+        c->mQueue = queue;
+        OSi_InsertLinkToQueue(queue, c);
     }
     c->mState = 0;
     OSi_RescheduleThread();
@@ -295,8 +295,8 @@ u32 OS_EnableScheduler(void) {
     return b;
 }
 
-void OS_SetThreadDestructor(OSThread *a, void (*b)(u32)) {
-    a->mDestructor = b;
+void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(u32)) {
+    thread->mDestructor = dtor;
 }
 
 void func_02064de0(OSThread *a, u32 b) {

@@ -11,7 +11,7 @@ extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
 
 void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908,      func_0205c884,
                                                            func_0205c83c, func_0205c73c,      func_0205c65c,
-                                                           func_0205c60c, texmtxCalc_flagTRS_};
+                                                           func_0205c60c, func_0205c5e8};
 void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205d048, func_0205cf60, func_0205cedc, func_0205ce80,
                                                            func_0205cdac, func_0205cd00, func_0205ccc0, func_0205cc9c};
 static inline s32 func_0205d048_inline(s32 a, s32 b) {
@@ -344,7 +344,7 @@ void func_0205c60c(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void texmtxCalc_flagTRS_(s32 *a, NNSG3dMatAnmResult *b) {
+void func_0205c5e8(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = 0x1000;
     a[1] = 0;
     a[4] = 0;
@@ -353,7 +353,7 @@ void texmtxCalc_flagTRS_(s32 *a, NNSG3dMatAnmResult *b) {
     a[13] = 0;
 }
 
-void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *a) {
+void func_0205c4a0(NNSG3dMatAnmResult *a) {
     s32 v[19];
     s32 z;
 
@@ -525,20 +525,20 @@ void func_0205bf84(NNSG3dMatAnmResult *a) {
     NNS_G3dGeBufferOP_N(b, (u32 *) v + 1, 14);
 }
 
-void func_0205bf08(NNSG3dJntAnmResult *a) {
+void NNSi_G3dSendJointSRTBasic(NNSG3dJntAnmResult *result) {
     u32 f;
 
-    f = a->mFlag;
+    f = result->mFlag;
     if (!(f & 4)) {
         if (!(f & 2)) {
-            NNS_G3dGeBufferOP_N(25, &a->mRot, 12);
+            NNS_G3dGeBufferOP_N(25, &result->mRot, 12);
         } else {
-            NNS_G3dGeBufferOP_N(28, &a->mTrans, 3);
+            NNS_G3dGeBufferOP_N(28, &result->mTrans, 3);
         }
     } else if (!(f & 2)) {
-        NNS_G3dGeBufferOP_N(26, &a->mRot, 9);
+        NNS_G3dGeBufferOP_N(26, &result->mRot, 9);
     }
-    if (!(a->mFlag & 1)) {
-        NNS_G3dGeBufferOP_N(27, &a->mScale, 3);
+    if (!(result->mFlag & 1)) {
+        NNS_G3dGeBufferOP_N(27, &result->mScale, 3);
     }
 }

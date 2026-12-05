@@ -28,51 +28,51 @@ u32 func_02055e18(NNSFndList *a) {
     return OFFSET_PTR(NNSiFndHeapHead, a, -12)->mSignature;
 }
 
-NNSFndHeapHandle FindContainHeap(NNSFndList *a, NNSFndHeapHandle b) {
+NNSFndHeapHandle FindContainHeap(NNSFndList *list, NNSFndHeapHandle memBlock) {
     NNSFndHeapHandle c;
     NNSFndHeapHandle d;
 
-    c = NNS_FndGetNextListObject(a, 0);
+    c = NNS_FndGetNextListObject(list, 0);
     while (c != 0) {
-        if (c->mHeapStart <= (u8 *) b && (u8 *) b < c->mHeapEnd) {
-            d = FindContainHeap(&c->mChildList, b);
+        if (c->mHeapStart <= (u8 *) memBlock && (u8 *) memBlock < c->mHeapEnd) {
+            d = FindContainHeap(&c->mChildList, memBlock);
             if (d == 0) {
                 d = c;
             }
             return d;
         }
-        c = NNS_FndGetNextListObject(a, c);
+        c = NNS_FndGetNextListObject(list, c);
     }
     return 0;
 }
 
-NNSFndList *FindListContainHeap(NNSFndHeapHandle a) {
+NNSFndList *FindListContainHeap(NNSFndHeapHandle heap) {
     NNSFndList *b;
     NNSFndHeapHandle c;
 
     b = &data_0208fe90;
-    c = FindContainHeap(b, a);
+    c = FindContainHeap(b, heap);
     if (c != 0) {
         b = &c->mChildList;
     }
     return b;
 }
 
-void NNSi_FndInitHeapHead(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e) {
-    a->mSignature = b;
-    a->mHeapStart = c;
-    a->mHeapEnd = d;
-    a->mAttribute = 0;
-    a->mAttribute &= ~0xff;
-    a->mAttribute |= (u8) e;
-    NNS_FndInitList(&a->mChildList, 4);
+void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag) {
+    heap->mSignature = signature;
+    heap->mHeapStart = heapStart;
+    heap->mHeapEnd = heapEnd;
+    heap->mAttribute = 0;
+    heap->mAttribute &= ~0xff;
+    heap->mAttribute |= (u8) optFlag;
+    NNS_FndInitList(&heap->mChildList, 4);
     if (data_0208fe8c == 0) {
         NNS_FndInitList(&data_0208fe90, 4);
         data_0208fe8c = 1;
     }
-    NNS_FndAppendListObject(FindListContainHeap(a), a);
+    NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }
 
-void func_02055ce4(NNSFndHeapHandle a) {
+void NNSi_FndFinalizeHeap(NNSFndHeapHandle a) {
     NNS_FndRemoveListObject(FindListContainHeap(a), a);
 }

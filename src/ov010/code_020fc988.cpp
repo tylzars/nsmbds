@@ -9530,7 +9530,7 @@ BOOL UnkStruct_021284e8::func_ov010_0210d044() {
 }
 
 static inline u32 func_ov010_0210ceec_inline(UnkStruct_021284e8 *a) {
-    return a->mUnk_7a0;
+    return (u32) a->mUnk_7a0;
 }
 
 BOOL UnkStruct_021284e8::func_ov010_0210ceec() {

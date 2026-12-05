@@ -1,38 +1,38 @@
 #include "code_020567a4.h"
 #include "code_020568f8.h"
 
-extern void func_02055ce4(NNSFndHeapHandle a);
+extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
 extern s32 func_0207d0e4(s32 a);
 
-NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *a, u32 b, u16 c) {
+NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
     u32 d;
     u32 e;
 
-    d = b + (u32) a;
-    e = (u32) a + 3;
+    d = size + (u32) startAddress;
+    e = (u32) startAddress + 3;
     d &= ~3;
     e &= ~3;
     if (e > d || d - e < 0x30) {
         return 0;
     }
-    return InitFrameHeap((void *) e, (void *) d, c);
+    return InitFrameHeap((void *) e, (void *) d, optFlag);
 }
 
-void NNS_FndDestroyFrmHeap(NNSFndHeapHandle a) {
-    func_02055ce4(a);
+void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap) {
+    NNSi_FndFinalizeHeap(heap);
 }
 
-void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle a, u32 b, s32 c) {
+void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, s32 alignment) {
     NNSiFndFrmHeapHead *d;
-    d = (NNSiFndFrmHeapHead *) (a + 1);
-    if (b == 0) {
-        b = 1;
+    d = (NNSiFndFrmHeapHead *) (heap + 1);
+    if (size == 0) {
+        size = 1;
     }
-    b = b + 3 & ~3;
-    if (c >= 0) {
-        return func_020569ac(d, b, c);
+    size = size + 3 & ~3;
+    if (alignment >= 0) {
+        return func_020569ac(d, size, alignment);
     }
-    return AllocFromTail_(d, b, -c);
+    return AllocFromTail_(d, size, -alignment);
 }
 
 void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode) {

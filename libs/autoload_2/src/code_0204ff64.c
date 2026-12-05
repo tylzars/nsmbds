@@ -10,7 +10,7 @@ typedef struct Unk0204ff64E {
     s32 mUnk_04;
 } Unk0204ff64E;
 
-void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
+void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
     Unk0204ff64E d[4];
     Unk0204ff64E e[4];
     Vec3 v;
@@ -27,19 +27,20 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
     s32 w;
     Unk0204ff64Flags h;
 
-    f = b->mUnk_20;
+    f = emtr->mUnk_20;
     g = f->mUnk_14;
     r = f->mUnk_00;
     h = r->mUnk_00;
     n = 0;
     k = r->mUnk_4a + 384;
     c = f->mUnk_1c;
-    if (b->mUnk_94 != 0) {
-        b->mUnk_94(b, n);
+    if (emtr->mUnk_94 != 0) {
+        emtr->mUnk_94(emtr, n);
     }
-    if (r->mUnk_40 == 0 || b->mUnk_4c < r->mUnk_40) {
-        if (b->mUnk_4c % b->mUnk_84 == 0 && b->mUnk_24_0 == 0 && b->mUnk_24_1 == 0 && b->mUnk_24_4 != 0) {
-            SPLEmitter_EmitParticles((Unk020539c4 *) b, &a->mUnk_1c, a->mUnk_44);
+    if (r->mUnk_40 == 0 || emtr->mUnk_4c < r->mUnk_40) {
+        if (emtr->mUnk_4c % emtr->mUnk_84 == 0 && emtr->mUnk_24_0 == 0 && emtr->mUnk_24_1 == 0 &&
+            emtr->mUnk_24_4 != 0) {
+            SPLEmitter_EmitParticles((Unk020539c4 *) emtr, &mgr->mUnk_1c, mgr->mUnk_44);
         }
     }
     if (h.mUnk_b8 != 0) {
@@ -60,7 +61,7 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
         d[n].mUnk_04 = f->mUnk_10->mUnk_08_17;
         n++;
     }
-    for (p = b->mUnk_08.mFront; p != 0; p = x) {
+    for (p = emtr->mUnk_08.mFront; p != 0; p = x) {
         x = p->mNext;
         t[0] = (p->mFirstTimeScale * p->mAge) >> 8;
         t[1] = p->mSecondTimeOffset + ((p->mSecondTimeScale * p->mAge) >> 8);
@@ -69,10 +70,10 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
         }
         v.x = v.y = v.z = 0;
         if (h.mUnk_b15 != 0) {
-            p->mEmitterPosition = b->mUnk_28;
+            p->mEmitterPosition = emtr->mUnk_28;
         }
         for (i = 0; i < c; i++) {
-            f->mUnk_18[i].mUnk_00(f->mUnk_18[i].mUnk_04, p, &v, b);
+            f->mUnk_18[i].mUnk_00(f->mUnk_18[i].mUnk_04, p, &v, emtr);
         }
         p->mAngle += p->mAngleSpeed;
         p->mVelocity.x = (p->mVelocity.x * k) >> 9;
@@ -81,27 +82,27 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
         p->mVelocity.x += v.x;
         p->mVelocity.y += v.y;
         p->mVelocity.z += v.z;
-        p->mOffset.x += p->mVelocity.x + b->mUnk_34.x;
-        p->mOffset.y += p->mVelocity.y + b->mUnk_34.y;
-        p->mOffset.z += p->mVelocity.z + b->mUnk_34.z;
+        p->mOffset.x += p->mVelocity.x + emtr->mUnk_34.x;
+        p->mOffset.y += p->mVelocity.y + emtr->mUnk_34.y;
+        p->mOffset.z += p->mVelocity.z + emtr->mUnk_34.z;
         if (h.mUnk_b16 != 0) {
             w = (p->mAge << 12) - (MUL_FIXED12_ROUNDED(p->mLife << 12, g->mUnk_0d << 12) >> 8);
             if (w >= 0 && (w >> 12) % g->mUnk_0e == 0) {
-                SPLEmitter_EmitChildren(p, (Unk020536b0Owner *) b, &a->mUnk_1c);
+                SPLEmitter_EmitChildren(p, (Unk020536b0Owner *) emtr, &mgr->mUnk_1c);
             }
         }
-        if (b->mUnk_20->mUnk_00->mUnk_00.mUnk_b30 != 0) {
-            p->mPolygonId = a->mUnk_38_d;
+        if (emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_b30 != 0) {
+            p->mPolygonId = mgr->mUnk_38_d;
         } else {
-            p->mPolygonId = a->mUnk_38_c;
-            a->mUnk_38_c++;
-            if (a->mUnk_38_c > a->mUnk_38_b) {
-                a->mUnk_38_c = a->mUnk_38_a;
+            p->mPolygonId = mgr->mUnk_38_c;
+            mgr->mUnk_38_c++;
+            if (mgr->mUnk_38_c > mgr->mUnk_38_b) {
+                mgr->mUnk_38_c = mgr->mUnk_38_a;
             }
         }
         p->mAge++;
         if (p->mAge > p->mLife) {
-            SPLList_PushFront(&a->mUnk_1c, SPLList_Erase(&b->mUnk_08, p));
+            SPLList_PushFront(&mgr->mUnk_1c, SPLList_Erase(&emtr->mUnk_08, p));
         }
     }
     if (h.mUnk_b16 != 0) {
@@ -116,7 +117,7 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
             e[n].mUnk_04 = 0;
             n++;
         }
-        p = b->mUnk_14.mFront;
+        p = emtr->mUnk_14.mFront;
         if (g->mUnk_00_0 == 0) {
             c = 0;
         }
@@ -128,10 +129,10 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
             }
             v.x = v.y = v.z = 0;
             if (g->mUnk_00_5 != 0) {
-                p->mEmitterPosition = b->mUnk_28;
+                p->mEmitterPosition = emtr->mUnk_28;
             }
             for (i = 0; i < c; i++) {
-                f->mUnk_18[i].mUnk_00(f->mUnk_18[i].mUnk_04, p, &v, b);
+                f->mUnk_18[i].mUnk_00(f->mUnk_18[i].mUnk_04, p, &v, emtr);
             }
             p->mAngle += p->mAngleSpeed;
             p->mVelocity.x = (p->mVelocity.x * k) >> 9;
@@ -140,26 +141,26 @@ void SPLEmitter_Update(Unk0204ff64M *a, Unk0204ff64N *b) {
             p->mVelocity.x += v.x;
             p->mVelocity.y += v.y + g->mUnk_14;
             p->mVelocity.z += v.z;
-            p->mOffset.x += p->mVelocity.x + b->mUnk_34.x;
-            p->mOffset.y += p->mVelocity.y + b->mUnk_34.y;
-            p->mOffset.z += p->mVelocity.z + b->mUnk_34.z;
-            if (b->mUnk_20->mUnk_00->mUnk_00.mUnk_b31 != 0) {
-                p->mPolygonId = a->mUnk_38_d;
+            p->mOffset.x += p->mVelocity.x + emtr->mUnk_34.x;
+            p->mOffset.y += p->mVelocity.y + emtr->mUnk_34.y;
+            p->mOffset.z += p->mVelocity.z + emtr->mUnk_34.z;
+            if (emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_b31 != 0) {
+                p->mPolygonId = mgr->mUnk_38_d;
             } else {
-                p->mPolygonId = a->mUnk_38_c;
-                a->mUnk_38_c++;
-                if (a->mUnk_38_c > a->mUnk_38_b) {
-                    a->mUnk_38_c = a->mUnk_38_a;
+                p->mPolygonId = mgr->mUnk_38_c;
+                mgr->mUnk_38_c++;
+                if (mgr->mUnk_38_c > mgr->mUnk_38_b) {
+                    mgr->mUnk_38_c = mgr->mUnk_38_a;
                 }
             }
             p->mAge++;
             if (p->mAge > p->mLife) {
-                SPLList_PushFront(&a->mUnk_1c, SPLList_Erase(&b->mUnk_14, p));
+                SPLList_PushFront(&mgr->mUnk_1c, SPLList_Erase(&emtr->mUnk_14, p));
             }
         }
     }
-    b->mUnk_4c++;
-    if (b->mUnk_94 != 0) {
-        b->mUnk_94(b, 1);
+    emtr->mUnk_4c++;
+    if (emtr->mUnk_94 != 0) {
+        emtr->mUnk_94(emtr, 1);
     }
 }

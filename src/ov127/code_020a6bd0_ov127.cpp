@@ -4,7 +4,7 @@ void func_ov127_020a6bd0(u8 a) {
     data_ov127_020b6f04[0] = a;
 }
 
-void func_ov127_020a6be0() {
+void StopMicSampleAnalysis() {
     if (data_ov127_020b88f0 == 0) {
         return;
     }
@@ -21,7 +21,7 @@ void func_ov127_020a6c28() {
     data_ov127_020b88f0 = 1;
 }
 
-void Unk020b88a4::func_ov127_020a6c3c() {
+void Unk020b88a4::InitMicSampleAnalysis() {
     s32 i;
     data_ov127_020b88ec = this;
     data_ov127_020b88f0 = 1;
@@ -32,7 +32,7 @@ void Unk020b88a4::func_ov127_020a6c3c() {
     }
 }
 
-s32 func_ov127_020a6ca0(s32 a) {
+s32 GetMicSampleAmplitude(s32 a) {
     if (a > 127 && a <= 254) {
         return a - 127;
     }

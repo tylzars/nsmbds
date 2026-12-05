@@ -13,10 +13,10 @@ typedef struct Unk0205eb00T {
     /* 04 */ u32 mUnk_04[1];
 } Unk0205eb00T;
 
-typedef struct Unk0205f15c {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ NNSFndList mUnk_04;
-} Unk0205f15c;
+typedef struct NNSSndHeap {
+    /* 00 */ void *mHandle;
+    /* 04 */ NNSFndList mSectionList;
+} NNSSndHeap;
 
 typedef void (*Unk0205f320Cb)(void *a, s32 b, void *c, s32 d);
 
@@ -37,7 +37,7 @@ extern Unk0205f15c *data_0208fbb8;
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 void *NNS_SndArcGetFileAddress(u32 fileId);
-s32 NNS_SndArcReadFile(u32 a, void *b, u32 c, s32 d);
+s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset);
 s32 NNS_SndArcGetFileSize(u32 fileId);
 void *NNS_SndArcGetGroupInfo(s32 groupNo);
 void *NNS_SndArcGetPlayerInfo(s32 playerNo);
@@ -48,26 +48,27 @@ void *NNS_SndArcGetSeqInfo(s32 seqNo);
 void *NNS_SndArcGetCurrent(void);
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data);
-s32 NNS_SndArcSetup(NNSSndArc *a, void *b, s32 c);
-s32 NNS_SndArcInit(NNSSndArc *a, const char *b, void *c, s32 d);
+s32 NNS_SndArcSetup(NNSSndArc *arc, void *heap, s32 symbolLoadFlag);
+s32 NNS_SndArcInit(NNSSndArc *arc, const char *filePath, void *heap, s32 symbolLoadFlag);
 void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d);
 void EraseSync(void);
-s32 NewSection(Unk0205f15c *a);
-s32 InitHeap(Unk0205f15c *a, void *b);
+s32 NewSection(NNSSndHeap *heap);
+s32 InitHeap(NNSSndHeap *heap, void *handle);
 void InitHeapSection(void *section);
-s32 NNS_SndHeapLoadState(Unk0205f15c *a, s32 b);
-s32 func_0205f2d4(Unk0205f15c *a);
-void *NNS_SndHeapAlloc(Unk0205f15c *a, s32 b, void (*c)(void *a, s32 b, void *c, s32 d), void *d, s32 e);
-s32 NNS_SndHeapClear(Unk0205f15c *a);
-void func_0205f444(Unk0205f15c *a);
-Unk0205f15c *NNS_SndHeapCreate(void *a, u32 b);
-s32 LoadSingleWaves(SNDWaveArc *a, SNDBankData *b, u32 c, u32 d, void *e);
-s32 LoadSingleWave(SNDWaveArc *a, u32 b, u32 c, void *d);
+s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level);
+s32 func_0205f2d4(NNSSndHeap *a);
+void *NNS_SndHeapAlloc(NNSSndHeap *heap, s32 size, void (*callback)(void *heap, s32 size, void *callback, s32 data1),
+                       void *data1, s32 data2);
+s32 NNS_SndHeapClear(NNSSndHeap *heap);
+void func_0205f444(NNSSndHeap *a);
+NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
+s32 LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, u32 waveArcNo, u32 fileId, void *heap);
+s32 LoadSingleWave(SNDWaveArc *waveArc, u32 waveNo, u32 fileId, void *heap);
 void SingleWaveDisposeCallback(void *mem, s32 size, void *data1, s32 data2);
-void WaveArcTableDisposeCallback(void *a, s32 b, void *c, u32 d);
-void WaveArcDisposeCallback(void *a, s32 b, void *c, u32 d);
-void BankDisposeCallback(void *a, s32 b, void *c, u32 d);
-void SeqDisposeCallback(void *a, s32 b, void *c, u32 d);
+void WaveArcTableDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+void WaveArcDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+void BankDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
+void SeqDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
 
 #ifdef __cplusplus

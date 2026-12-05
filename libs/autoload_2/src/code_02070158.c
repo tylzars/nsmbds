@@ -45,7 +45,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     return r;
 }
 
-s32 WM_Disconnect(void (*a)(void *), u32 b) {
+s32 WM_Disconnect(void (*callback)(void *), u32 aid) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -55,25 +55,25 @@ s32 WM_Disconnect(void (*a)(void *), u32 b) {
         return r;
     }
     if (w->mUnk_04->mUnk_00 == 7 || w->mUnk_04->mUnk_00 == 9) {
-        if (b < 1 || b > 15) {
+        if (aid < 1 || aid > 15) {
             return 6;
         }
         DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
-        if ((w->mUnk_04->mUnk_182 & (1 << b)) == 0) {
+        if ((w->mUnk_04->mUnk_182 & (1 << aid)) == 0) {
             return 7;
         }
-    } else if (b != 0) {
+    } else if (aid != 0) {
         return 6;
     }
-    WMi_SetCallbackTable(13, a);
-    r = WMi_SendCommand(13, 1, 1 << b);
+    WMi_SetCallbackTable(13, callback);
+    r = WMi_SendCommand(13, 1, 1 << aid);
     if (r == 0) {
         r = 2;
     }
     return r;
 }
 
-s32 WM_SetIndCallback(s32 a) {
+s32 WM_SetIndCallback(s32 callback) {
     u32 i;
     s32 r;
 
@@ -83,7 +83,7 @@ s32 WM_SetIndCallback(s32 a) {
         OS_RestoreInterrupts(i);
         return r;
     }
-    WMi_GetSystemWork()->mUnk_c8 = a;
+    WMi_GetSystemWork()->mUnk_c8 = callback;
     OS_RestoreInterrupts(i);
     return 0;
 }
@@ -126,7 +126,7 @@ s32 func_02070424(u16 a, void (*b)(void *), void *c) {
     return 0;
 }
 
-s32 WM_ReadStatus(void *a) {
+s32 WM_ReadStatus(void *statusBuf) {
     Unk0206f9e4 *w;
     s32 r;
 
@@ -135,11 +135,11 @@ s32 WM_ReadStatus(void *a) {
     if (r != 0) {
         return r;
     }
-    if (a == NULL) {
+    if (statusBuf == NULL) {
         return 6;
     }
     DC_InvalidateRange(w->mUnk_04, 0x7c0);
-    MIi_CpuCopyFast((const u32 *)w->mUnk_04, (u32 *)a, 0x7c0);
+    MIi_CpuCopyFast((const u32 *) w->mUnk_04, (u32 *) statusBuf, 0x7c0);
     return 0;
 }
 
@@ -186,7 +186,7 @@ s32 WM_GetMPReceiveBufferSize(void) {
     return ((n + 12) * w->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
 }
 
-Unk02070158E *WM_ReadMPData(Unk02070158 *a, u32 b) {
+Unk02070158E *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     Unk0206f9e4 *w;
     Unk02070158E *arr[16];
     s32 i;
@@ -196,26 +196,26 @@ Unk02070158E *WM_ReadMPData(Unk02070158 *a, u32 b) {
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
-    if (b < 1 || b > 15) {
+    if (aid < 1 || aid > 15) {
         return 0;
     }
     DC_InvalidateRange(&w->mUnk_04->mUnk_182, 2);
-    if ((w->mUnk_04->mUnk_182 & 1 << b) == 0) {
+    if ((w->mUnk_04->mUnk_182 & 1 << aid) == 0) {
         return 0;
     }
-    if (a->mUnk_04 == 0) {
+    if (header->mCount == 0) {
         return 0;
     }
-    arr[0] = &a->mUnk_0a;
+    arr[0] = &header->mData;
     i = 0;
     do {
-        if (b == arr[i]->mUnk_04) {
+        if (aid == arr[i]->mUnk_04) {
             return arr[i];
         }
         i++;
-        c = *((volatile u16 *) (&a->mUnk_06));
+        c = *((volatile u16 *) (&header->mLength));
         d = *((Unk02070158E *volatile *) (&arr[i - 1]));
         arr[i] = (Unk02070158E *) (c + (u32) ((u8 *) d));
-    } while (i < a->mUnk_04);
+    } while (i < header->mCount);
     return 0;
 }

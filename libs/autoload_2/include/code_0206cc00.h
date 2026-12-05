@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d);
+u32 PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
 
 #ifdef __cplusplus
 }

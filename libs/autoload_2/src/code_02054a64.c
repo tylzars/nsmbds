@@ -50,35 +50,36 @@ void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);
 }
 
-void SPLBehavior_ApplyCollisionPlane(Unk020553ac *a, ParticleInstance *b, void *c, Unk020553b0 *d) {
+void SPLBehavior_ApplyCollisionPlane(ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl, void *acc,
+                                     Unk020553b0 *emtr) {
     s32 e;
     s32 f;
 
-    e = a->mUnk_00;
-    if (d->mUnk_78 != 0x80000000) {
-        e = d->mUnk_78;
+    e = plane->mPlaneY;
+    if (emtr->mUnk_78 != 0x80000000) {
+        e = emtr->mUnk_78;
     }
-    switch (a->mUnk_06_0) {
-    case 0:
-        f = b->mEmitterPosition.y;
-        if (f < e && f + b->mOffset.y > e) {
-            b->mOffset.y = e - f;
-            b->mAge = b->mLife;
-        } else if (f >= e && f + b->mOffset.y < e) {
-            b->mOffset.y = e - f;
-            b->mAge = b->mLife;
-        }
-        break;
-    case 1:
-        f = b->mEmitterPosition.y;
-        if (f < e && f + b->mOffset.y > e) {
-            b->mOffset.y = e - f;
-            b->mVelocity.y = -MUL_FIXED12_ROUNDED(b->mVelocity.y, a->mUnk_04);
-        } else if (f >= e && f + b->mOffset.y < e) {
-            b->mOffset.y = e - f;
-            b->mVelocity.y = -MUL_FIXED12_ROUNDED(b->mVelocity.y, a->mUnk_04);
-        }
-        break;
+    switch (plane->mMode) {
+        case 0:
+            f = ptcl->mEmitterPosition.y;
+            if (f < e && f + ptcl->mOffset.y > e) {
+                ptcl->mOffset.y = e - f;
+                ptcl->mAge = ptcl->mLife;
+            } else if (f >= e && f + ptcl->mOffset.y < e) {
+                ptcl->mOffset.y = e - f;
+                ptcl->mAge = ptcl->mLife;
+            }
+            break;
+        case 1:
+            f = ptcl->mEmitterPosition.y;
+            if (f < e && f + ptcl->mOffset.y > e) {
+                ptcl->mOffset.y = e - f;
+                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, plane->mBounceFactor);
+            } else if (f >= e && f + ptcl->mOffset.y < e) {
+                ptcl->mOffset.y = e - f;
+                ptcl->mVelocity.y = -MUL_FIXED12_ROUNDED(ptcl->mVelocity.y, plane->mBounceFactor);
+            }
+            break;
     }
 }
 
@@ -171,24 +172,24 @@ void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void SPLAnim_Alpha(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     Unk0205500c *d;
     s32 e;
     s32 f;
     s32 g;
 
-    d = b->mUnk_0c;
+    d = res->mUnk_0c;
     f = d->mUnk_04;
     g = d->mUnk_05;
-    if (c < f) {
-        e = d->mUnk_00_0 + c * (d->mUnk_00_5 - d->mUnk_00_0) / f;
-    } else if (c < g) {
+    if (lifeRate < f) {
+        e = d->mUnk_00_0 + lifeRate * (d->mUnk_00_5 - d->mUnk_00_0) / f;
+    } else if (lifeRate < g) {
         e = d->mUnk_00_5;
     } else {
-        e = d->mUnk_00_10 + (c - 255) * (d->mUnk_00_10 - d->mUnk_00_5) / (255 - g);
+        e = d->mUnk_00_10 + (lifeRate - 255) * (d->mUnk_00_10 - d->mUnk_00_5) / (255 - g);
     }
     data_0208fe88 = data_0208fe88 * 0x5eedf715 + 0x1b0cb173;
-    a->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) data_0208fe88 >> 24)) >> 8))) >> 8;
+    ptcl->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) data_0208fe88 >> 24)) >> 8))) >> 8;
 }
 
 void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
@@ -206,15 +207,15 @@ void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void SPLAnim_ChildScale(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_ChildScale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     s32 d;
 
-    d = b->mUnk_14->mUnk_04;
-    a->mScale = d + (d - 0x1000) * (c - 255) / 255;
+    d = res->mUnk_14->mUnk_04;
+    ptcl->mScale = d + (d - 0x1000) * (lifeRate - 255) / 255;
 }
 
-void SPLAnim_ChildAlpha(ParticleInstance *a, Unk02054f6c *b, s32 c) {
-    a->mAnimAlpha = (255 - c) * 31 / 255;
+void SPLAnim_ChildAlpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+    ptcl->mAnimAlpha = (255 - lifeRate) * 31 / 255;
 }
 
 void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {

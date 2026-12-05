@@ -2,10 +2,10 @@
 
 extern FSArchive data_02096114;
 
-void FS_GetOverlayFileID(FSFileID *a, FSOverlayInfo *b) {
+void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
     FSFileID c;
 
     c.mArc = &data_02096114;
-    c.mFileId = b->mFileId;
-    *a = c;
+    c.mFileId = info->mFileId;
+    *fileID = c;
 }

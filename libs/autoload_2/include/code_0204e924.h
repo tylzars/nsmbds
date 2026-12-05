@@ -56,9 +56,9 @@ void func_0204f20c(s32 a);
 void func_0204f2d4(void);
 void func_0204f2e0(s32 a, s32 b);
 void func_0204f324(Unk0204f334 *a, s32 b);
-Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *a, s32 b, s32 c, void *d,
-                                                   void (*e)(Unk0204f334N *, void *));
-Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *a, s32 b, s32 c);
+Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourceId, s32 pos, void *param,
+                                                   void (*initCallback)(Unk0204f334N *, void *));
+Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos);
 void func_0204f428(Unk0204f334 *a, s32 b);
 
 #ifdef __cplusplus

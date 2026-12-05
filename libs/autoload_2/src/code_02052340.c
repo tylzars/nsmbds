@@ -10,7 +10,7 @@
 #define RES (a->mUnk_40->mUnk_20->mUnk_00)
 
 extern void MI_Copy36B(const void *pSrc, void *pDest);
-extern void SPLUtil_DrawXYPlane(s32 a, s32 b, s32 c, s32 d);
+extern void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
 
 static inline void func_02052340_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);

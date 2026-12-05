@@ -20,11 +20,11 @@ typedef struct Unk01ffad7c {
 
 void MTX_Identity33_(MtxFx33 *dst);
 void MTX_Identity22_(MtxFx22 *dst);
-void getRotData_(MtxFx33 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
-BOOL getRotDataByIdx_(MtxFx33 *a, const s16 *b, const s16 *c, u32 d);
-BOOL getJntSRTAnmResult_(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d);
-BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
-BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *a, NNSG3dAnmObj *b, u32 c);
+void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const Unk01ffad7c *jntAnm);
+BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3, const s16 *rot5, u32 info);
+BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJntAnmResult *out);
+BOOL NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx);
+BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId);
 
 #ifdef __cplusplus
 }

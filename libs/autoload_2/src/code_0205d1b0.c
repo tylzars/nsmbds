@@ -41,23 +41,23 @@ void func_0205d460(Unk0205d6e4B *a) {
         n->mHeap = 0;
         return;
     }
-    NNS_FndRemoveListObject(&data_02093044[a->mUnk_10].mUnk_0c, a);
+    NNS_FndRemoveListObject(&data_02093044[a->mUnk_10].mHeapList, a);
 }
 
-void SetPlayerPriority(NNSSndSeqPlayer *a, u32 b) {
-    Unk0205d6e4G *p;
+void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority) {
+    NNSSndPlayer *p;
 
-    p = a->mPlayer;
+    p = seq->mPlayer;
     if (p != NULL) {
-        NNS_FndRemoveListObject(&p->mUnk_00, a);
-        a->mPlayer = NULL;
+        NNS_FndRemoveListObject(&p->mPlayerList, seq);
+        seq->mPlayer = NULL;
     }
-    NNS_FndRemoveListObject(&data_02092bf8, a);
-    a->mPrio = b;
+    NNS_FndRemoveListObject(&data_02092bf8, seq);
+    seq->mPrio = priority;
     if (p != NULL) {
-        InsertPlayerList(p, a);
+        InsertPlayerList(p, seq);
     }
-    InsertPrioList(a);
+    InsertPrioList(seq);
 }
 
 BOOL NNS_SndLockChannel(u32 channels) {
@@ -145,7 +145,7 @@ void NNS_SndMain(void) {
     SND_FlushCommand(0);
 }
 
-void BeginSleep(void *a) {
+void BeginSleep(void *arg) {
     u32 t;
 
     NNSi_SndCaptureBeginSleep();

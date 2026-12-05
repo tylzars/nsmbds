@@ -40,7 +40,7 @@ done:
     return c;
 }
 
-void WmReceiveFifo(u32 a, Unk0206f558M *b, s32 c) {
+void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     u32 l;
     Unk0206f480 *p = data_02096b4c;
     u32 i;
@@ -48,91 +48,91 @@ void WmReceiveFifo(u32 a, Unk0206f558M *b, s32 c) {
     u32 m;
     u32 k;
     u16 d;
-    void (*e)(void *a);
+    void (*e)(void *tag);
     u8 *g;
     u8 *f;
     u32 h;
     Unk0206f558P *n;
-    if (c != 0) {
+    if (err != 0) {
         return;
     }
     DC_InvalidateRange(p->mUnk_010, 0x100);
     if (p->mUnk_016 == 0) {
         DC_InvalidateRange(p->mUnk_004, 0x800);
     }
-    if (b != p->mUnk_010) {
-        DC_InvalidateRange(b, 0x100);
+    if (callback != p->mUnk_010) {
+        DC_InvalidateRange(callback, 0x100);
     }
-    d = b->mUnk_00;
+    d = callback->mUnk_00;
     if (d >= 0x2c) {
         if (d == 0x80) {
-            if (b->mUnk_02 == 0x13) {
+            if (callback->mUnk_02 == 0x13) {
                 func_020045ec();
             }
             e = p->mUnk_0c8;
             if (e != 0) {
-                e(b);
+                e(callback);
             }
         } else if (d == 0x82) {
-            Unk0206f558P *r = (Unk0206f558P *) b;
-            if (p->mUnk_0cc[b->mUnk_06] != 0) {
-                r->mUnk_1c = p->mUnk_10c[b->mUnk_06];
+            Unk0206f558P *r = (Unk0206f558P *) callback;
+            if (p->mUnk_0cc[callback->mUnk_06] != 0) {
+                r->mUnk_1c = p->mUnk_10c[callback->mUnk_06];
                 r->mUnk_22 = p->mUnk_14c;
                 DC_InvalidateRange(r->mUnk_08, p->mUnk_004->mUnk_72);
-                p->mUnk_0cc[b->mUnk_06](b);
+                p->mUnk_0cc[callback->mUnk_06](callback);
             }
         } else if (d == 0x81) {
-            Unk0206f558P *r = (Unk0206f558P *) b;
-            b->mUnk_00 = 0xf;
+            Unk0206f558P *r = (Unk0206f558P *) callback;
+            callback->mUnk_00 = 0xf;
             if (r->mUnk_1c != 0) {
-                ((void (*)(void *a)) r->mUnk_1c)(b);
+                ((void (*)(void *tag)) r->mUnk_1c)(callback);
             }
         }
     } else {
         if (d == 14) {
-            if ((u16) (b->mUnk_04 + 0xfff5) <= 1) {
-                if (b->mUnk_02 == 0) {
-                    DC_InvalidateRange(((Unk0206f558P *) b)->mUnk_08, p->mUnk_004->mUnk_72);
+            if ((u16) (callback->mUnk_04 + 0xfff5) <= 1) {
+                if (callback->mUnk_02 == 0) {
+                    DC_InvalidateRange(((Unk0206f558P *) callback)->mUnk_08, p->mUnk_004->mUnk_72);
                 }
             }
         }
-        d = b->mUnk_00;
-        if (d == 2 && b->mUnk_02 == 0) {
+        d = callback->mUnk_00;
+        if (d == 2 && callback->mUnk_02 == 0) {
             e = p->mUnk_018[d];
             WM_Finish();
             if (e == 0) {
                 return;
             }
-            e(b);
+            e(callback);
             return;
         }
         e = p->mUnk_018[d];
         if (e != 0) {
-            e(b);
+            e(callback);
             if (data_02096b48 == 0) {
                 return;
             }
         }
-        d = b->mUnk_00;
+        d = callback->mUnk_00;
         if (d == 8 || d == 12) {
             if (d == 8) {
-                g = (u8 *) (&b->mUnk_0a);
-                f = b->mUnk_14;
-                i = b->mUnk_08;
-                j = b->mUnk_10;
-                k = b->mUnk_12;
-                h = b->mUnk_2c;
-                l = b->mUnk_2e;
+                g = (u8 *) (&callback->mUnk_0a);
+                f = callback->mUnk_14;
+                i = callback->mUnk_08;
+                j = callback->mUnk_10;
+                k = callback->mUnk_12;
+                h = callback->mUnk_2c;
+                l = callback->mUnk_2e;
                 m = 0;
             } else if (d == 12) {
-                h = b->mUnk_16;
+                h = callback->mUnk_16;
                 j = 0;
-                i = b->mUnk_08;
-                m = b->mUnk_0a;
-                k = b->mUnk_0c;
-                l = b->mUnk_18;
+                i = callback->mUnk_08;
+                m = callback->mUnk_0a;
+                k = callback->mUnk_0c;
+                l = callback->mUnk_18;
                 f = 0;
-                g = (u8 *) (&b->mUnk_10);
+                g = (u8 *) (&callback->mUnk_10);
             }
             if (i == 7 || i == 9 || i == 0x1a) {
                 if (i == 7) {
@@ -174,9 +174,9 @@ void WmReceiveFifo(u32 a, Unk0206f558M *b, s32 c) {
     }
     DC_InvalidateRange(p->mUnk_010, 0x100);
     WmClearFifoRecvFlag();
-    if (b == p->mUnk_010) {
+    if (callback == p->mUnk_010) {
         return;
     }
-    b->mUnk_00 |= 0x8000;
-    DC_StoreRange(b, 0x100);
+    callback->mUnk_00 |= 0x8000;
+    DC_StoreRange(callback, 0x100);
 }

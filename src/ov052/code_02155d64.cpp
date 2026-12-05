@@ -253,7 +253,7 @@ void UnkStruct_02155d64::func_ov052_0215658c() {
         c = 0;
     }
     if (c) {
-        s32 d = func_02055a0c(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
+        s32 d = RectTableFindContaining(data_02085884[1], data_0208b4e8[0], data_0208b4f4[0]);
         switch (d) {
             case 0:
             case 1:

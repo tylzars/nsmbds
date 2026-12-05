@@ -143,8 +143,8 @@ typedef struct Unk02098048 {
 
 u32 MBi_GetBeaconPeriodDispersion(void);
 s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
-u32 MBi_IsCommSizeValid(u32 a, u32 b, u32 c);
-u32 MB_SetParentCommParam(s32 a, s32 b);
+u32 MBi_IsCommSizeValid(u32 sendDataSize, u32 receiveDataSize, u32 maxChildren);
+u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
 s32 func_02078adc(void);
 s32 func_020788c8(u16 a);
 s32 func_020788a4(u16 a);
@@ -163,7 +163,7 @@ s32 func_020783dc(void);
 void func_02078384(u16 a, s32 b);
 void func_02078374(void *a);
 void func_02078358(u32 a, u32 b);
-void MBi_MakeGameInfo(Unk02077340 *a, Unk0207825c *b, void *c);
+void MBi_MakeGameInfo(Unk02077340 *entry, Unk0207825c *params, void *record);
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
 void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
 s32 func_020780fc(const u16 *a);
@@ -175,7 +175,7 @@ u32 func_02077f0c(void);
 void func_02077ec0(void);
 void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr);
 void func_02077d18(void);
-void MBi_SendVolatBeacon(u32 a, u16 b, u32 c);
+void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr);
 void func_02077a34(void);
 u32 func_0207796c(u32 a, u16 b, void *c);
 u32 func_02077944(Unk02077768 *a);

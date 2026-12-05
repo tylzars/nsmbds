@@ -68,7 +68,7 @@ u8 data_ov130_0213963c;
 s8 data_ov130_02139634;
 u8 data_ov130_02139630;
 u8 data_ov130_02139638;
-Unk0205f15c *data_ov130_02139650;
+NNSSndHeap *data_ov130_02139650;
 s32 data_ov130_0213964c;
 s32 data_ov130_02139644;
 Unk0205d4b0H data_ov130_02139658;
@@ -104,12 +104,12 @@ void func_ov130_02123824(s32 a) {
     data_ov130_02139650 = NNS_SndHeapCreate(func_02044a6c(0x100000), 0x100000);
     if (NNS_SndArcInit(&data_ov130_02139670, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", data_ov130_02139650,
                        0) == 0) {
-        if (func_02046c88() != 0) {
+        if (ConnectionMB_IsMultiBootChild() != 0) {
             OS_ExitThread();
         }
     }
     NNS_SndArcPlayerSetup(data_ov130_02139650);
-    func_02046c88();
+    ConnectionMB_IsMultiBootChild();
     func_0205dd50(&data_ov130_02139658);
     func_0205dd50(&data_ov130_02139668);
     func_0205dd50(&data_ov130_0213965c);
@@ -319,7 +319,7 @@ s32 func_ov130_02123108(s32 a, s32 b, s16 c) {
 }
 
 void func_ov130_02122f84(s32 a, u8 b) {
-    if (func_02046c88() != 0) {
+    if (ConnectionMB_IsMultiBootChild() != 0) {
         if (a < 3) {
             return;
         }

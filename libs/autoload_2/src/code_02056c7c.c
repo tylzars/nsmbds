@@ -73,14 +73,14 @@ u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b) {
     return c + 1;
 }
 
-void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *a) {
+void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     Unk02057210A *b;
     Unk02057430A *c;
     s32 d;
     s32 e;
 
-    b = (Unk02057210A *) ((u8 *) a + a->mHeaderSize);
-    e = a->mDataBlocks;
+    b = (Unk02057210A *) ((u8 *) file + file->mHeaderSize);
+    e = file->mDataBlocks;
     d = 0;
     if (e <= 0) {
         return;
@@ -89,24 +89,24 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *a) {
         switch (b->mUnk_00) {
         case 0x46494e46:
             c = (Unk02057430A *) ((u8 *) b + 8);
-            c->mUnk_08 += (u32) a;
+            c->mUnk_08 += (u32) file;
             if (c->mUnk_0c != 0) {
-                c->mUnk_0c += (u32) a;
+                c->mUnk_0c += (u32) file;
             }
             if (c->mUnk_10 != 0) {
-                c->mUnk_10 += (u32) a;
+                c->mUnk_10 += (u32) file;
             }
             break;
         case 0x43574448:
             c = (Unk02057430A *) ((u8 *) b + 8);
             if (c->mUnk_04 != 0) {
-                c->mUnk_04 += (u32) a;
+                c->mUnk_04 += (u32) file;
             }
             break;
         case 0x434d4150:
             c = (Unk02057430A *) ((u8 *) b + 8);
             if (c->mUnk_08 != 0) {
-                c->mUnk_08 += (u32) a;
+                c->mUnk_08 += (u32) file;
             }
             break;
         case 0x43474c50:
@@ -114,41 +114,41 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *a) {
         }
         b = (Unk02057210A *) ((u8 *) b + b->mUnk_04);
         d++;
-    } while (d < a->mDataBlocks);
+    } while (d < file->mDataBlocks);
 }
 
-u16 GetGlyphIndex(Unk02057268D *a, u32 b) {
+u16 GetGlyphIndex(Unk02057268D *pMap, u32 code) {
     u16 c;
 
     c = 0xffff;
-    switch (a->mUnk_04) {
-    case 0:
-        c = (u16) (a->mUnk_0c + (b - a->mUnk_00));
-        break;
-    case 1:
-        c = *(u16 *) ((u8 *) a + (b - a->mUnk_00) * 2 + 12);
-        break;
-    case 2: {
-        Unk0205735cB *q;
-        Unk0205735cA *d;
-        Unk0205735cA *e;
-        Unk0205735cA *f;
-        q = (Unk0205735cB *) ((u8 *) a + 12);
-        d = q->mUnk_02;
-        e = &q->mUnk_02[q->mUnk_00 - 1];
-        while (d <= e) {
-            f = d + (e - d) / 2;
-            if (f->mUnk_00 < b) {
-                d = f + 1;
-            } else if (b < f->mUnk_00) {
-                e = f - 1;
-            } else {
-                c = f->mUnk_02;
-                break;
+    switch (pMap->mUnk_04) {
+        case 0:
+            c = (u16) (pMap->mUnk_0c + (code - pMap->mUnk_00));
+            break;
+        case 1:
+            c = *(u16 *) ((u8 *) pMap + (code - pMap->mUnk_00) * 2 + 12);
+            break;
+        case 2: {
+            Unk0205735cB *q;
+            Unk0205735cA *d;
+            Unk0205735cA *e;
+            Unk0205735cA *f;
+            q = (Unk0205735cB *) ((u8 *) pMap + 12);
+            d = q->mUnk_02;
+            e = &q->mUnk_02[q->mUnk_00 - 1];
+            while (d <= e) {
+                f = d + (e - d) / 2;
+                if (f->mUnk_00 < code) {
+                    d = f + 1;
+                } else if (code < f->mUnk_00) {
+                    e = f - 1;
+                } else {
+                    c = f->mUnk_02;
+                    break;
+                }
             }
+            break;
         }
-        break;
-    }
     }
     return c;
 }
@@ -205,10 +205,10 @@ void *func_02057210(NNSiFndArchiveHeader *a, u32 b) {
     return 0;
 }
 
-void NNS_GfdInitFrmPlttVramManager(u32 a, u32 b) {
-    data_0208fea0.mUnk_08 = a;
+void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault) {
+    data_0208fea0.mUnk_08 = szByte;
     NNS_GfdResetFrmPlttVramState();
-    if (b != 0) {
+    if (useAsDefault != 0) {
         data_02085340 = NNS_GfdAllocFrmPlttVram;
         data_02085344 = func_02057084;
     }
@@ -264,24 +264,24 @@ static inline BOOL func_0205708c_inline2(u32 a, u32 b, u32 *d) {
     return 0;
 }
 
-u32 NNS_GfdAllocFrmPlttVram(u32 a, u32 b, u32 c) {
+u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom) {
     BOOL h;
     u32 d = 0;
-    if (a == 0) {
-        a = 8;
+    if (szByte == 0) {
+        szByte = 8;
     } else {
-        a = (a + 7) & ~7;
+        szByte = (szByte + 7) & ~7;
     }
-    if (a >= 0x7fff8) {
+    if (szByte >= 0x7fff8) {
         return 0;
     }
-    if (c == 1) {
-        h = func_0205708c_inline(a, b, &d);
+    if (allocFrom == 1) {
+        h = func_0205708c_inline(szByte, bPltt4, &d);
     } else {
-        h = func_0205708c_inline2(a, b, &d);
+        h = func_0205708c_inline2(szByte, bPltt4, &d);
     }
     if (h) {
-        return ((a >> 3) << 16) | ((d >> 3) & 0xffff);
+        return ((szByte >> 3) << 16) | ((d >> 3) & 0xffff);
     }
     return 0;
 }
@@ -305,23 +305,23 @@ void NNS_GfdResetFrmPlttVramState(void) {
     data_0208fea0.mUnk_04 = data_0208fea0.mUnk_08;
 }
 
-void NNSi_GfdSetTexNrmSearchArray(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    data_02085350[0] = &data_02085364[a];
-    data_02085350[1] = &data_02085364[b];
-    data_02085350[2] = &data_02085364[c];
-    data_02085350[3] = &data_02085364[d];
-    data_02085350[4] = &data_02085364[e];
+void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th, u32 idx5th) {
+    data_02085350[0] = &data_02085364[idx1st];
+    data_02085350[1] = &data_02085364[idx2nd];
+    data_02085350[2] = &data_02085364[idx3rd];
+    data_02085350[3] = &data_02085364[idx4th];
+    data_02085350[4] = &data_02085364[idx5th];
 }
 
-void NNS_GfdInitFrmTexVramManager(u32 a, u32 b) {
-    if (a <= 2) {
+void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault) {
+    if (numBanks <= 2) {
         NNSi_GfdSetTexNrmSearchArray(4, 3, 2, 0, 1);
     } else {
         NNSi_GfdSetTexNrmSearchArray(4, 3, 0, 2, 1);
     }
-    data_0208fe9c = a;
+    data_0208fe9c = numBanks;
     NNS_GfdResetFrmTexVramState();
-    if (b != 0) {
+    if (useAsDefault != 0) {
         data_02085338 = NNS_GfdAllocFrmTexVram;
         data_0208533c = func_02056d34;
     }
