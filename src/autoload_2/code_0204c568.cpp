@@ -71,7 +71,7 @@ s32 UnkStruct_0201325c::func_v3() {
 }
 
 s32 UnkStruct_0201325c::func_v4() {
-    if (mUnk_54 != 0 && ((Unk0204d82c *) mUnk_54)->func_0204d82c() == 0 || mUnk_14.mUnk_04 != 0) {
+    if (mUnk_54 != 0 && mUnk_54->func_0204d82c() == 0 || mUnk_14.mUnk_04 != 0) {
         return 0;
     }
     return 1;
@@ -88,7 +88,7 @@ void UnkStruct_0201325c::func_v5(s32 a) {
         func_02045128(mUnk_58);
     }
     if (mUnk_54 != 0) {
-        ((Unk0204d82c *) mUnk_54)->func_0204d908();
+        mUnk_54->func_0204d908();
     }
     this->~UnkStruct_0201325c();
     func_02044ab0(this, data_0208b720);
@@ -295,8 +295,8 @@ void UnkStruct_0201325c::func_0204cc04() {
     }
 }
 
-s32 func_0204cba0(void *p) {
-    return func_01ffd524((UnkStruct_0201325c *) p, data_02085240, data_02085238, data_02085228);
+s32 func_0204cba0(UnkStruct_0201325c *p) {
+    return func_01ffd524(p, data_02085240, data_02085238, data_02085228);
 }
 
 s32 Unk0204cb20::func_0204cb20() {
@@ -318,7 +318,7 @@ s32 UnkStruct_0201325c::func_0204cac0() {
         if (a) {
             return 1;
         }
-        n = (Unk0204d2acA *) func_02043a2c(n);
+        n = func_02043a2c(n);
     }
 
     return 0;
@@ -656,7 +656,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
     if (c == 0) {
         p = mUnk_00;
     } else {
-        p = (Unk0204d2acA *) func_02043a2c(c);
+        p = func_02043a2c(c);
     }
     if (p != 0) {
         do {
@@ -664,7 +664,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d6fc(s32 b, Unk0204d2acA *c) {
             if (d) {
                 return p;
             }
-            p = (Unk0204d2acA *) func_02043a2c(p);
+            p = func_02043a2c(p);
         } while (p != 0);
     }
     return 0;
@@ -676,7 +676,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d758(s32 b, Unk0204d2acA *c) {
     if (c == 0) {
         p = mUnk_00;
     } else {
-        p = (Unk0204d2acA *) func_02043a2c(c);
+        p = func_02043a2c(c);
     }
     if (p != 0) {
         do {
@@ -684,7 +684,7 @@ Unk0204d2acA *Unk0204d7b4::func_0204d758(s32 b, Unk0204d2acA *c) {
             if (d) {
                 return p;
             }
-            p = (Unk0204d2acA *) func_02043a2c(p);
+            p = func_02043a2c(p);
         } while (p != 0);
     }
     return 0;
@@ -703,7 +703,7 @@ BOOL Unk0204d7b4::func_0204d7b4() {
     if (p != 0) {
         m = &mUnk_04;
         while (p != 0) {
-            Unk0204d2acA *v1 = (Unk0204d2acA *) func_02043a2c(p);
+            Unk0204d2acA *v1 = func_02043a2c(p);
             t = (u8 *) p->mUnk_10 + (m->mUnk_04 >> 1);
             if (m->mUnk_04 & 1) {
                 f = *(void (**)(void *)) (*(u8 **) t + m->mUnk_00);

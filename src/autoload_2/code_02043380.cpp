@@ -246,14 +246,14 @@ BOOL func_02043a54(Unk0204d7b4 *a, Unk02043750 *b) {
     return TRUE;
 }
 
-Unk02043750 *func_02043a2c(Unk02043750 *a) {
+Unk0204d2acA *func_02043a2c(Unk02043750 *a) {
     Unk02043750 *b;
 
     b = a->mUnk_04;
     if (b == NULL) {
         b = func_020439f0(a);
     }
-    return b;
+    return (Unk0204d2acA *) b;
 }
 
 Unk02043750 *func_020439f0(Unk02043750 *a) {

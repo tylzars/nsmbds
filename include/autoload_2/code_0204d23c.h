@@ -5,6 +5,7 @@
 #include "code_02044cc8.h"
 
 class UnkStruct_0201325c;
+class Unk0204d82c;
 
 struct Unk0204d2acD {
     Unk0204d2acD() {}
@@ -98,7 +99,7 @@ public:
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 mUnk_13;
     /* 14 */ Unk0204d2acN mUnk_14;
-    /* 54 */ void *mUnk_54;
+    /* 54 */ Unk0204d82c *mUnk_54;
     /* 58 */ Unk02044cc8 *mUnk_58;
 };
 
