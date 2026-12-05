@@ -21,8 +21,4 @@ extern Unk021261d4Fn data_ov010_02126154;
 extern Unk021261d4Fn data_ov010_0212615c;
 extern Unk021261d4Fn data_ov010_02126164;
 extern Unk021261d4Fn data_ov010_0212616c;
-extern Unk0216c014 data_ov010_02121750;
-extern Unk0216c014 data_ov010_0212175c;
-extern Unk020abcfcB data_ov010_02121774;
-extern Unk020a47a0 data_ov010_02121784;
 extern const Unk0216c014 data_ov000_020c1fa8;

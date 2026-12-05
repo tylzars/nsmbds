@@ -13,9 +13,12 @@ struct Unk020f4b3cA {
     u32 mUnk_1f : 1;
 };
 
+struct Unk0212704c {
+    /* 00 */ UnkStruct_021270c8 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+};
+
 extern u16 data_ov010_02127058[];
 extern u16 data_ov010_0212708c[];
-extern Unk021270c8Fn data_ov010_0212702c;
-extern Unk021270c8Fn data_ov010_02127034;
-extern Unk021270c8Fn data_ov010_0212703c;
-extern Unk021270c8Fn data_ov010_02127044;
+extern Unk0212704c data_ov010_0212704c;

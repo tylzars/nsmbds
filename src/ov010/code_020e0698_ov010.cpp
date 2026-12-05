@@ -16,11 +16,30 @@
 #include "autoload_3/data_02088b4c.h"
 #include "main/code_02025a44.h"
 
+
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+extern "C" const s32 data_ov010_02121824[4] = {0, 0, -0x10000, 0x10000};
+extern "C" const u16 data_ov010_021217a0[2] = {9, 9};
+extern "C" const Unk0216c014 data_ov010_021217d4 = {0, 0x7000, 0x9000};
+extern "C" const s32 data_ov010_021217c0[2] = {0x800, -0x800};
+extern "C" const Unk0216c014 data_ov010_021217ec = {0, 0, 0};
 Unk02126414 data_ov010_02126414 = {func_ov010_020e257c, 0xa20055, 0};
+extern "C" const Unk0216c014 data_ov010_021217f8 = {0x40000, 0xed8, 0xed8};
+extern "C" const s32 data_ov010_021217b8[2] = {0x400, -0x400};
 Unk02126408 data_ov010_02126408 = {func_ov010_020e25b8, 0xa10054, 0};
+extern "C" const u16 data_ov010_021217a8[4] = {9, 0xa, 9, 0};
+extern "C" const s32 data_ov010_02121814[4] = {0x800, -0x800, 0, 0};
+extern "C" const Unk0216c014 data_ov010_021217c8 = {0, 0, 0x10000};
+extern "C" const u16 data_ov010_02121834[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+extern "C" const Unk0216c014 data_ov010_021217e0 = {0x40000, 0, 0};
 Unk021263fc data_ov010_021263fc = {func_ov010_020e25f4, 0xa00053, 0};
+extern "C" const u16 data_ov010_021217a4[2] = {6, 0x20};
+extern "C" const Unk020a47a0 data_ov010_02121854 = {0, 0x8000, 0x7000, 0x8000, 4, 0, 0xd3, 0xfffe, 0,
+                                                       func_ov000_02098c78};
+extern "C" const s32 data_ov010_02121844[4] = {0x10000, -0x10000, 0, 0};
+extern "C" const s32 data_ov010_02121804[4] = {0, 0, -0x800, 0x800};
+extern "C" const u16 data_ov010_021217b0[4] = {0xa, 0xb, 0xa, 0};
 
 UnkStruct_02126428 *func_ov010_020e25f4(void) {
     return new UnkStruct_02126428();
