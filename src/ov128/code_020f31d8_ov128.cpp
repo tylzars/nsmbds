@@ -280,7 +280,7 @@ void UnkStruct_020f3388::func_ov128_020f48e4() {
 
 BOOL UnkStruct_020f3388::func_ov128_020f4858(s32 a) {
     BOOL v1 = 0;
-    if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
         v1 = 1;
     }
     if (v1 == 0) {
@@ -289,8 +289,8 @@ BOOL UnkStruct_020f3388::func_ov128_020f4858(s32 a) {
     if (mUnk_0c.mUnk_08 >= 0x18000) {
         return 0;
     }
-    s32 v2 = data_0208b4c8[a].mUnk_03 - (mUnk_00.mUnk_04 >> 12);
-    s32 v3 = data_0208b4c8[a].mUnk_02 - (mUnk_00.mUnk_08 >> 12);
+    s32 v2 = data_0208b4c8[a].mY - (mUnk_00.mUnk_04 >> 12);
+    s32 v3 = data_0208b4c8[a].mX - (mUnk_00.mUnk_08 >> 12);
     return v2 * v2 + v3 * v3 <= 256;
 }
 

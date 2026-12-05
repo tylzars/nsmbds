@@ -41,7 +41,7 @@ void UnkStruct_0218fd9c::func_ov118_0218d158(s32 a) {
 }
 
 void UnkStruct_0218fd9c::func_ov118_0218d16c(s32 a) {
-    mUnk_484.mUnk_4c = a;
+    mUnk_484.mAngle = a;
 }
 
 void UnkStruct_0218fd9c::func_ov118_0218d178() {

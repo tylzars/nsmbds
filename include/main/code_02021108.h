@@ -37,16 +37,16 @@ struct Unk02021108A {
 
 struct Unk02021338 {
     /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mZ;
 };
 
 struct Unk02021514 {
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mDown;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 02 */ u8 mX;
+    /* 03 */ u8 mY;
 };
 
 struct Unk02021654 {
@@ -56,10 +56,10 @@ struct Unk02021654 {
 
 struct Unk020217a0 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
-    /* 06 */ u8 mUnk_06;
-    /* 07 */ u8 mUnk_07;
+    /* 04 */ u8 mRectMinX;
+    /* 05 */ u8 mRectMinY;
+    /* 06 */ u8 mRectLimitX;
+    /* 07 */ u8 mRectLimitY;
 };
 
 class UnkStruct_02021ae8 {
@@ -213,8 +213,7 @@ extern UnkStruct_02003080 data_0208b4b4;
 extern Unk02021514 data_0208b4c8[];
 extern Unk02021654 *data_0208b4d8[];
 
-extern "C" {
-}
+extern "C" {}
 
 void func_02021108(Unk02021108A *a);
 void func_020211f0(void);

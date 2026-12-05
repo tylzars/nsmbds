@@ -42,7 +42,7 @@ static inline BOOL func_ov130_02133578_inline(s32 a) {
 
 static inline BOOL func_ov130_02133578_inlineB(s32 a) {
     BOOL v1 = 0;
-    if (data_0208b4c8[a].mUnk_00 != 0) {
+    if (data_0208b4c8[a].mDown != 0) {
         if (data_0208b4c8[a].mUnk_01 != 0) {
             v1 = 1;
         }

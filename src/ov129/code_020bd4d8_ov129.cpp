@@ -14,7 +14,7 @@
 #include "main/code_02025f50.h"
 
 static inline BOOL func_ov129_020be684_inline(s32 a) {
-    if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
         return 1;
     }
     return 0;
@@ -1342,11 +1342,11 @@ void UnkStruct_020bf710::func_ov129_020be8e0() {
     }
     s32 v1 = mUnk_58;
     if (func_ov129_020be684_inline(v1)) {
-        s32 b2 = data_0208b4c8[v1].mUnk_02;
+        s32 b2 = data_0208b4c8[v1].mX;
         s32 v7 = mUnk_4a - 32;
         s32 v2 = mUnk_4a;
         s32 v3 = mUnk_48 - b2;
-        s32 b3 = data_0208b4c8[v1].mUnk_03;
+        s32 b3 = data_0208b4c8[v1].mY;
         s32 v4 = (v3 < 0) ? -v3 : v3;
         if (v4 < 24) {
             s32 v5 = v7 - b3;
@@ -1437,8 +1437,8 @@ void UnkStruct_020bf710::func_ov129_020be80c() {
 void UnkStruct_020bf710::func_ov129_020be684() {
     s32 v4 = mUnk_58;
     if (func_ov129_020be684_inline(v4)) {
-        s32 b2 = data_0208b4c8[v4].mUnk_02;
-        s32 b3 = data_0208b4c8[v4].mUnk_03;
+        s32 b2 = data_0208b4c8[v4].mX;
+        s32 b3 = data_0208b4c8[v4].mY;
         s32 v2 = mUnk_4a - 32;
         s32 v1 = mUnk_48 - b2;
         v1 = (v1 < 0) ? -v1 : v1;

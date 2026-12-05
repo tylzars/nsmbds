@@ -102,7 +102,7 @@ s32 UnkStruct_020cd0f0::func_v9() {
 }
 
 static inline BOOL func_ov001_020cc580_inline(u8 i) {
-    return data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[i].mUnk_01 != 0;
+    return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0;
 }
 
 s32 UnkStruct_020cd0f0::func_v6() {
@@ -164,8 +164,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                     break;
                 }
                 if ((func_ov001_020cc580_inline(data_0208b4c4) &&
-                     (u8) (data_0208b4c8[data_0208b4c4].mUnk_02 - 0x28) < 0x50 &&
-                     (u8) (data_0208b4c8[data_0208b4c4].mUnk_03 - 0x98) < 0x20) ||
+                     (u8) (data_0208b4c8[data_0208b4c4].mX - 0x28) < 0x50 &&
+                     (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
                     (pressedBits & 0x20) != 0) {
                     if (mSelectedIndex == 0) {
                         mUnk_7c = 16;
@@ -173,8 +173,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
                     func_02012398(0xe5, 0);
-                    if ((u8) (data_0208b4c8[data_0208b4c4].mUnk_02 - 0x28) < 0x50 &&
-                        (u8) (data_0208b4c8[data_0208b4c4].mUnk_03 - 0x98) < 0x20) {
+                    if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x28) < 0x50 &&
+                        (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
                         if (mState == 1) {
                             mState = 2;
@@ -183,8 +183,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                         }
                     }
                 } else if ((func_ov001_020cc580_inline(data_0208b4c4) &&
-                            (u8) (data_0208b4c8[data_0208b4c4].mUnk_02 - 0x88) < 0x50 &&
-                            (u8) (data_0208b4c8[data_0208b4c4].mUnk_03 - 0x98) < 0x20) ||
+                            (u8) (data_0208b4c8[data_0208b4c4].mX - 0x88) < 0x50 &&
+                            (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) ||
                            (pressedBits & 0x10) != 0) {
                     if (mSelectedIndex == 1) {
                         mUnk_7c = 16;
@@ -192,8 +192,8 @@ s32 UnkStruct_020cd0f0::func_v6() {
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
                     func_02012398(0xe5, 0);
-                    if ((u8) (data_0208b4c8[data_0208b4c4].mUnk_02 - 0x88) < 0x50 &&
-                        (u8) (data_0208b4c8[data_0208b4c4].mUnk_03 - 0x98) < 0x20) {
+                    if ((u8) (data_0208b4c8[data_0208b4c4].mX - 0x88) < 0x50 &&
+                        (u8) (data_0208b4c8[data_0208b4c4].mY - 0x98) < 0x20) {
                         mStateHoldTimer = 32;
                         mState = 6;
                     }

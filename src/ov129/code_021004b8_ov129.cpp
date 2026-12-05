@@ -7,7 +7,7 @@
 #include "autoload_3/data_0208b584.h"
 
 static inline u8 func_ov129_02100d04_inline(const Unk02021514 *a) {
-    return a->mUnk_00;
+    return a->mDown;
 }
 
 s32 data_ov129_0211b3b8[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
@@ -35,8 +35,8 @@ void UnkStruct_020c984cB::func_ov129_02102de4() {
     s32 v4 = mUnk_80.mUnk_04;
     mUnk_74.mUnk_04 = v4;
     mUnk_74.mUnk_08 = v3;
-    mUnk_5c.mUnk_04 = data_0208b4c8[mUnk_44].mUnk_02;
-    mUnk_5c.mUnk_08 = data_0208b4c8[mUnk_44].mUnk_03;
+    mUnk_5c.mUnk_04 = data_0208b4c8[mUnk_44].mX;
+    mUnk_5c.mUnk_08 = data_0208b4c8[mUnk_44].mY;
     mUnk_40 = 0;
     mUnk_1c.mUnk_04 = 0;
     mUnk_1c.mUnk_08 = 0;
@@ -53,8 +53,8 @@ void UnkStruct_020c984cB::func_ov129_02102de4() {
 void UnkStruct_020c984cB::func_ov129_02102c64() {
     s32 a;
     s32 b;
-    mUnk_04.mUnk_04 = mUnk_04.mUnk_04 + ((data_0208b4c8[mUnk_44].mUnk_02 - mUnk_5c.mUnk_04) << 12);
-    mUnk_04.mUnk_08 = mUnk_04.mUnk_08 + ((data_0208b4c8[mUnk_44].mUnk_03 - mUnk_5c.mUnk_08) << 12);
+    mUnk_04.mUnk_04 = mUnk_04.mUnk_04 + ((data_0208b4c8[mUnk_44].mX - mUnk_5c.mUnk_04) << 12);
+    mUnk_04.mUnk_08 = mUnk_04.mUnk_08 + ((data_0208b4c8[mUnk_44].mY - mUnk_5c.mUnk_08) << 12);
     if (mUnk_44 == data_020887f0) {
         s32 v1 = mUnk_04.mUnk_08;
         s32 v2 = mUnk_04.mUnk_04;
@@ -73,8 +73,8 @@ void UnkStruct_020c984cB::func_ov129_02102c64() {
         mUnk_80.mUnk_04 = ((((v6 >> 12) - 116) * (72 - (v5 >> 12)) / 32) << 12) + 0x74000;
         mUnk_80.mUnk_08 = 0x28000 - (v5 - 0x28000) * (a + 9) / 8;
     }
-    mUnk_5c.mUnk_04 = data_0208b4c8[mUnk_44].mUnk_02;
-    mUnk_5c.mUnk_08 = data_0208b4c8[mUnk_44].mUnk_03;
+    mUnk_5c.mUnk_04 = data_0208b4c8[mUnk_44].mX;
+    mUnk_5c.mUnk_08 = data_0208b4c8[mUnk_44].mY;
 }
 
 void UnkStruct_020c984cB::func_ov129_02102c3c() {
@@ -597,7 +597,7 @@ void UnkStruct_02100d04::func_ov129_02100d04() {
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0) {
             if (func_ov129_02100778(i) == 0) {
-                if (data_0208b4c8[i].mUnk_00 != 0) {
+                if (data_0208b4c8[i].mDown != 0) {
                     mUnk_5868[i] = 0;
                 } else if (mUnk_5868[i] < 180) {
                     mUnk_5868[i] += 1;

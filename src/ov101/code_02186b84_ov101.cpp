@@ -30,8 +30,8 @@ BOOL func_ov101_0218721c(void) {
 
 UnkStruct_02187180::UnkStruct_02187180() {
     Unk02187180Fn v1 = 0;
-    mUnk_49c = v1;
-    mUnk_4a4 = v1;
+    mCurrentFunc = v1;
+    mPrevFunc = v1;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
@@ -85,39 +85,39 @@ s32 UnkStruct_02187180::func_v9() {
 }
 
 BOOL UnkStruct_02187180::func_v20() {
-    func_ov101_02186cac(0);
+    AdvanceCurrentFuncOrDefault(0);
     mUnk_3f4.mUnk_90.func_0201feb8();
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
-BOOL UnkStruct_02187180::func_ov101_02186d14(Unk02187180Fn a, s32 b) {
-    if (mUnk_49c != a) {
-        if (mUnk_49c != 0) {
-            mUnk_4d6 = -1;
-            (this->*mUnk_49c)(b);
+BOOL UnkStruct_02187180::SetCurrentFunc(Unk02187180Fn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_4a4 = mUnk_49c;
-        mUnk_49c = a;
-        mUnk_4d6 = 0;
-        (this->*mUnk_49c)(b);
+        mPrevFunc = mCurrentFunc;
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
     return TRUE;
 }
 
-void UnkStruct_02187180::func_ov101_02186cac(s32 a) {
-    if (mUnk_49c == 0) {
-        func_ov101_02186d14(&UnkStruct_02187180::func_ov101_02186c5c, 0);
+void UnkStruct_02187180::AdvanceCurrentFuncOrDefault(s32 a) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc(&UnkStruct_02187180::func_ov101_02186c5c, 0);
     }
-    (this->*mUnk_49c)(a);
+    (this->*mCurrentFunc)(a);
 }
 
 BOOL UnkStruct_02187180::func_ov101_02186c5c(s32 a) {
-    s8 v1 = mUnk_4d6;
+    s8 v1 = mCurrentFuncStep;
     if (v1 != -1) {
         switch (v1) {
             case 0:
-                mUnk_4d6 = v1 + 1;
+                mCurrentFuncStep = v1 + 1;
                 break;
 
             default:
@@ -126,7 +126,7 @@ BOOL UnkStruct_02187180::func_ov101_02186c5c(s32 a) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void UnkStruct_02187180::func_ov101_02186b84() {

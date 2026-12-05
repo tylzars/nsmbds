@@ -624,8 +624,8 @@ BOOL func_ov127_02099720(s32 a) {
     s32 d;
     s16 e;
     if (func_02021514(&v1)) {
-        u8 b = data_0208b4c8[v1].mUnk_02;
-        u8 c = data_0208b4c8[v1].mUnk_03;
+        u8 b = data_0208b4c8[v1].mX;
+        u8 c = data_0208b4c8[v1].mY;
         for (d = 0; d < 6; d++) {
             if (a == data_ov127_020b7260[d].mUnk_20 && data_ov127_020b7260[d].mUnk_43 != 0 &&
                 data_ov127_020b7260[d].mUnk_1c != 1) {

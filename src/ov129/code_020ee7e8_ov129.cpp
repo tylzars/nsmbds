@@ -528,14 +528,14 @@ BOOL UnkStruct_020ee918::func_ov129_020ef730() {
     s32 v1 = mUnk_0c->mUnk_40;
     if (mUnk_0c->func_ov129_020ef214() == 0) {
         BOOL v2;
-        if (data_0208b4c8[v1].mUnk_00 != 0 && data_0208b4c8[v1].mUnk_01 != 0) {
+        if (data_0208b4c8[v1].mDown != 0 && data_0208b4c8[v1].mUnk_01 != 0) {
             v2 = 1;
         } else {
             v2 = 0;
         }
         if (v2 != 0) {
-            s32 v3 = data_0208b4c8[v1].mUnk_02 - (mUnk_10.mUnk_04 >> 12);
-            s32 v4 = data_0208b4c8[v1].mUnk_03 - (mUnk_10.mUnk_08 >> 12);
+            s32 v3 = data_0208b4c8[v1].mX - (mUnk_10.mUnk_04 >> 12);
+            s32 v4 = data_0208b4c8[v1].mY - (mUnk_10.mUnk_08 >> 12);
             if (v3 > 7 && v3 < 40 && v4 > 0 && v4 < 49) {
                 return 1;
             }

@@ -15,17 +15,17 @@
 
 BOOL func_ov099_021856e8() {
     func_02009c64(0x5bd, 0);
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_02186384::func_ov099_0218570c() {
-    (this->*mUnk_490)();
+void UnkStruct_02186384::AdvanceState() {
+    (this->*mStateFunc)();
 }
 
-void UnkStruct_02186384::func_ov099_02185740(s32 a) {
+void UnkStruct_02186384::SetState(s32 a) {
     static Unk02186384Fn v[2] = {&UnkStruct_02186384::func_ov099_021857c0, &UnkStruct_02186384::func_ov099_021858d8};
-    mUnk_498 = a;
-    mUnk_490 = v[a];
+    mStateNumber = a;
+    mStateFunc = v[a];
 }
 
 void UnkStruct_02186384::func_ov099_021857c0() {
@@ -91,13 +91,13 @@ void UnkStruct_02186384::func_ov099_021858d8() {
 
 BOOL UnkStruct_02186384::func_v20() {
     if (func_ov000_0209adb0(0) == 0) {
-        func_ov099_0218570c();
+        AdvanceState();
         mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0,
                                      (UnkStruct_020391e8 *) &mUnk_ec);
         mUnk_4a2 = MUL_FIXED12_ROUNDED(mUnk_ec.y, 0x40000) >> 8;
         mUnk_4a2 = FX_Div(mUnk_4a2, 0x8000);
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void func_ov099_tex_inline(s32 a, s32 b) {
@@ -175,12 +175,11 @@ s32 UnkStruct_02186384::func_v0() {
         return 0;
     }
     Unk02186384A a = *(Unk02186384A *) &mUnk_08;
-    func_ov099_02185740(a.mUnk_00 >> 28);
+    SetState(a.mUnk_00 >> 28);
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
-    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0,
-                                 (UnkStruct_020391e8 *) &mUnk_ec);
+    mUnk_3f4.func_ov000_020ab81c(this, -0x30000, 0x40000, 0x30000, 0, 0, 0, 0, 0, 0, (UnkStruct_020391e8 *) &mUnk_ec);
     mUnk_3f4.func_ov000_020ab3b4();
     mUnk_49c = 4;
     mUnk_3b4 = 1;

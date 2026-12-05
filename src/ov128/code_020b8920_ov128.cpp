@@ -182,7 +182,7 @@ void func_ov128_020bae54(s32 a) {
 
 void UnkStruct_020bb3b4::func_ov128_020babc0(s32 a, s32 b, s32 c) {
     s32 d = 0;
-    if (data_ov130_02139604.mUnk_04 == 5) {
+    if (data_ov130_02139604.mKind == 5) {
         if (c < 0) {
             return;
         }
@@ -192,10 +192,10 @@ void UnkStruct_020bb3b4::func_ov128_020babc0(s32 a, s32 b, s32 c) {
         func_ov128_020b8934(a, b, (c % 60) * 100 / 60 % 10, 0, -1, 1, 10);
         return;
     }
-    if (data_ov130_02139604.mUnk_04 == 3) {
+    if (data_ov130_02139604.mKind == 3) {
         d = 1;
     }
-    switch (data_ov130_02139604.mUnk_04) {
+    switch (data_ov130_02139604.mKind) {
         case 1:
             func_ov127_02099dc8(data_ov128_02100dec[9], 88, b, -1, -1);
             func_ov127_02099dc8(data_ov128_02100dec[1], 104, b, -1, -1);
@@ -623,8 +623,8 @@ void UnkStruct_020bb3b4::func_ov128_020b9850() {
     func_0204354c(&mUnk_24fc.mUnk_02, 144, 5);
     a = data_020887f0;
     if (func_02021514(&a) && mUnk_2506 < 0) {
-        b.mUnk_00 = data_0208b4c8[a].mUnk_02;
-        b.mUnk_02 = data_0208b4c8[a].mUnk_03;
+        b.mUnk_00 = data_0208b4c8[a].mX;
+        b.mUnk_02 = data_0208b4c8[a].mY;
         Unk02044280 c = b.func_02044280(&mUnk_24f4);
         Unk02044280 d = b.func_02044280(&mUnk_24f8);
         Unk02044280 e = b.func_02044280(&mUnk_24fc);
@@ -707,7 +707,7 @@ void UnkStruct_020bb3b4::func_ov128_020b96d8() {
 
 s32 func_ov128_020b96b4(void) {
     if (data_ov128_02104384 != 0) {
-        return data_ov130_02139604.mUnk_04;
+        return data_ov130_02139604.mKind;
     }
     return -1;
 }
@@ -776,7 +776,7 @@ void func_ov128_020b949c(u32 a) {
     if (data_ov128_02104384 == 0) {
         return;
     }
-    if (data_ov130_02139604.mUnk_04 == 5) {
+    if (data_ov130_02139604.mKind == 5) {
         data_ov128_02104384->mUnk_250c = a;
         if (func_ov128_020b947c() != 0) {
             if (a >= func_ov128_020b947c()) {
@@ -811,7 +811,7 @@ void func_ov128_020b93d8(u32 a) {
         return;
     }
     data_ov128_02104384->mUnk_2514 = a;
-    if (data_ov130_02139604.mUnk_04 == 5) {
+    if (data_ov130_02139604.mKind == 5) {
         if (a == 0) {
             return;
         }
@@ -910,7 +910,7 @@ void func_ov128_020b914c(s32 a, s32 b) {
 
 s32 UnkStruct_020bb3b4::func_ov128_020b90bc(s32 a) {
     s32 i;
-    if (data_ov130_02139604.mUnk_04 == 5) {
+    if (data_ov130_02139604.mKind == 5) {
         if (a <= 0) {
             return -1;
         }

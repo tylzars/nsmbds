@@ -459,9 +459,9 @@ public:
             /* 353b */ u8 pad_353b[0x595];
         };
     };
-    /* 3ad0 */ s32 mUnk_3ad0;
+    /* 3ad0 */ s32 mState;
     /* 3ad4 */ s32 mUnk_3ad4;
-    /* 3ad8 */ u16 mUnk_3ad8;
+    /* 3ad8 */ u16 mStateTimer;
     /* 3ada */ u8 pad_3ada[0x2];
     /* 3adc */ u16 mUnk_3adc;
     /* 3ade */ u16 mUnk_3ade;

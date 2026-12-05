@@ -882,7 +882,7 @@ void UnkStruct_020f9824::func_ov129_020faee4() {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 v1 = 0;
-        if (data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[i].mUnk_01 != 0) {
+        if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0) {
             v1 = 1;
         }
         if (v1 == 0) {
@@ -892,8 +892,8 @@ void UnkStruct_020f9824::func_ov129_020faee4() {
             if (mUnk_eee[j] != 0) {
                 continue;
             }
-            s32 v2 = data_0208b4c8[i].mUnk_02 - (mUnk_c00[j] >> 12);
-            s32 v3 = data_0208b4c8[i].mUnk_03 - (mUnk_c90[j] >> 12);
+            s32 v2 = data_0208b4c8[i].mX - (mUnk_c00[j] >> 12);
+            s32 v3 = data_0208b4c8[i].mY - (mUnk_c90[j] >> 12);
             if (v2 < -16 || v2 > 16 || v3 < -16 || v3 > 16) {
                 continue;
             }

@@ -50,8 +50,7 @@ s32 UnkStruct_02182064::func_v0() {
     mUnk_4fa = v1.mUnk_14 << 6;
     mUnk_4f8 = (u16) (v1.mUnk_10 << 12) + mUnk_4fa * data_02088bd8;
     mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.func_0201bd60(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0,
-                           &mUnk_ec);
+    mUnk_484.func_0201bd60(this, 0, 0, -0x70000, 0x40000, -0x40000, mUnk_9c.mUnk_08, 0, &mUnk_ec);
     mUnk_484.func_0201c080();
     mUnk_3b4 = 1;
     return TRUE;
@@ -84,7 +83,7 @@ s32 UnkStruct_02182064::func_v9() {
 BOOL UnkStruct_02182064::func_v20() {
     mUnk_4f8 = mUnk_4f8 + mUnk_4fa;
     mUnk_9c.mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_4f4, data_02080304[(mUnk_4f8 >> 4) * 2]);
-    mUnk_484.mUnk_4c = mUnk_9c.mUnk_08;
+    mUnk_484.mAngle = mUnk_9c.mUnk_08;
     mUnk_484.func_v2();
     func_ov000_0209adb0(0);
     return TRUE;

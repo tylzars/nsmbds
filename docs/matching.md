@@ -27,9 +27,9 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A spilled value in a later slot than its declaration gives, or after the slots of the temporaries -> the local is used
   for an earlier value as well (func_ov000_020ac288), or differs in signedness from its uses (func_ov000_020ac7bc).
 - Registers handed down in the wrong order to values living through a loop -> the order of their declarations, the one
-  with the lowest register last (UnkStruct_0218ba40::func_ov109_02189c28).
+  with the lowest register last (UnkStruct_0218ba40::InitDirectionCodes).
 - A counter and its limit swapped in one of two similar loops -> that loop's limit in its own variable
-  (UnkStruct_0218ba40::func_ov109_02189c28).
+  (UnkStruct_0218ba40::InitDirectionCodes).
 - A flag tested twice and a shift used twice, the saved registers of the locals rotated -> a local for each, then the
   declarations: the one in the lowest saved register is declared last (UnkStruct_02188aac::func_v0).
 - Locals declared in the order of their registers (UnkStruct_0218efd4::func_ov116_0218d298).
@@ -419,7 +419,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A squared absolute value -> both absolute values are locals of their own, `s32 a = d.x < 0 ? -d.x : d.x; s32 b =
   ...;`, and the product takes the two locals (func_ov046_02147a18).
 - Two absolute differences of table entries loaded together -> the four entries read into locals first, then the two
-  differences with their own `if (a < 0)` (UnkStruct_0218ba40::func_ov109_02189c28).
+  differences with their own `if (a < 0)` (UnkStruct_0218ba40::InitDirectionCodes).
 - `subs; rsbmi; sub rD, a, b` and later `subeq rD, rD, #k` / `addne rD, rD, #k` in the same register -> the second
   difference is computed before the first one and its `if (v < 0) v = -v`, and each arm of the outer `if` has its own
   local (UnkStruct_0217c6b8::func_ov077_0217a3d8).

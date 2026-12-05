@@ -69,9 +69,9 @@ public:
     UnkStruct_02003070();
     virtual ~UnkStruct_02003070();
 
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ s16 mUnk_08;
+    /* 0x04 */ s16 mAngleX;
+    /* 0x06 */ s16 mAngleY;
+    /* 0x08 */ s16 mAngleZ;
     /* 0x0a */ u8 pad_0a[2];
 };
 
@@ -107,7 +107,7 @@ public:
     /* 0x38 */ UnkStruct_020030d8 mUnk_38;
     /* 0x44 */ s32 mUnk_44;
     /* 0x48 */ s32 mUnk_48;
-    /* 0x4c */ s16 mUnk_4c;
+    /* 0x4c */ s16 mAngle;
     /* 0x4e */ u16 mUnk_4e;
     /* 0x50 */ u8 mUnk_50;
     /* 0x51 */ u8 mUnk_51;
@@ -124,7 +124,7 @@ struct Unk0201bc50A {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
+    /* 14 */ s16 mAngle;
     /* 16 */ u8 mUnk_16;
 };
 
@@ -221,13 +221,13 @@ public:
 
 struct Unk0200b44cA {
     /* 00 */ void *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mFrameCount;
     /* 08 */ u32 mUnk_08;
 };
 
 struct Unk0200b510A {
-    /* 00 */ Unk0200b44cA *mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ Unk0200b44cA *mTable;
+    /* 04 */ s32 mTableCount;
 };
 
 class UnkStruct_0200b39c {
@@ -237,13 +237,13 @@ public:
     s32 func_0200b44c();
     void func_0200b510(void *a, s32 b, u8 c, s32 d, u16 e);
 
-    /* 0x00 */ Unk0200b44cA *mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
+    /* 0x00 */ Unk0200b44cA *mTable;
+    /* 0x04 */ s32 mTableChoice;
+    /* 0x08 */ s32 mEntryRemaining;
     /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ u16 mUnk_10;
-    /* 0x12 */ u16 mUnk_12;
-    /* 0x14 */ u8 mUnk_14;
+    /* 0x10 */ u16 mTableIndex;
+    /* 0x12 */ u16 mTableCount;
+    /* 0x14 */ u8 mFlags;
 };
 
 class UnkStruct_02010b34 {
@@ -346,7 +346,7 @@ public:
 
     /* 0x64 */ UnkStruct_02003878 mUnk_64;
     /* 0xe4 */ UnkStruct_02010b34 mUnk_e4;
-    /* 0xfc */ s32 mUnk_fc;
+    /* 0xfc */ s32 mState;
     /* 0x100 */ s32 mUnk_100;
     /* 0x104 */ u8 mUnk_104;
     /* 0x105 */ u8 pad_105[3];

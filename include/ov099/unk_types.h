@@ -29,8 +29,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    void func_ov099_0218570c();
-    void func_ov099_02185740(s32 a);
+    void AdvanceState();
+    void SetState(s32 a);
     void func_ov099_021857c0();
     void func_ov099_021858d8();
 
@@ -39,8 +39,8 @@ public:
     /* 480 */ UnkStruct_02018b68 mUnk_480;
     /* 488 */ u32 mUnk_488;
     /* 48c */ u32 mUnk_48c;
-    /* 490 */ Unk02186384Fn mUnk_490;
-    /* 498 */ s32 mUnk_498;
+    /* 490 */ Unk02186384Fn mStateFunc;
+    /* 498 */ s32 mStateNumber;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ u8 pad_4a0[2];
     /* 4a2 */ s16 mUnk_4a2;
@@ -55,8 +55,8 @@ public:
     virtual s32 func_v9();
     virtual void func_v12();
     virtual BOOL func_v20();
-    void func_ov099_02185ebc();
-    void func_ov099_02185f30(s32 a);
+    void AdvanceState();
+    void SetState(s32 a);
     void func_ov099_02185f5c();
     void func_ov099_02185fb4();
     void func_ov099_02185fdc();
@@ -66,9 +66,9 @@ public:
     void func_ov099_021860a4();
     void func_ov099_021860f0();
 
-    /* 3f4 */ Unk021864e4Fn mUnk_3f4;
-    /* 3fc */ s32 mUnk_3fc;
-    /* 400 */ s32 mUnk_400;
+    /* 3f4 */ Unk021864e4Fn mStateFunc;
+    /* 3fc */ s32 mState;
+    /* 400 */ s32 mEnterPending;
     /* 404 */ s32 mUnk_404;
     /* 408 */ s32 mUnk_408;
     /* 40c */ u8 mUnk_40c;
@@ -76,5 +76,5 @@ public:
     /* 40e */ u8 pad_40e[2];
 };
 
-extern Unk021864e4Fn data_ov099_02186614[4];
-extern Unk021864e4Fn data_ov099_02186634[4];
+extern Unk021864e4Fn gStateEnterFuncsOv099[4];
+extern Unk021864e4Fn gStateAdvanceFuncsOv099[4];

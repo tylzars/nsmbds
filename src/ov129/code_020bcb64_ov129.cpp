@@ -1,8 +1,6 @@
 #include "ov129/code_020bcb64_ov129.h"
 #include "main/code_02010094.h"
 
-
-
 UnkStruct_020391e8 UnkStruct_020bcb64::func_v0() {
     UnkStruct_020391e8 v1;
     v1.mUnk_04 = mUnk_04.mUnk_04;
@@ -53,11 +51,11 @@ BOOL UnkStruct_020bcb64::func_ov129_020bcc28() {
     if (mUnk_40 > 0) {
         return 0;
     }
-    if (data_0208b4c8[mUnk_44].mUnk_00 == 0) {
+    if (data_0208b4c8[mUnk_44].mDown == 0) {
         return 0;
     }
-    s32 v1 = data_0208b4c8[mUnk_44].mUnk_02 - (mUnk_04.mUnk_04 >> 12);
-    s32 v2 = data_0208b4c8[mUnk_44].mUnk_03 - (mUnk_04.mUnk_08 >> 12);
+    s32 v1 = data_0208b4c8[mUnk_44].mX - (mUnk_04.mUnk_04 >> 12);
+    s32 v2 = data_0208b4c8[mUnk_44].mY - (mUnk_04.mUnk_08 >> 12);
     if (v1 >= -16 && v1 <= 16 && v2 >= -16 && v2 <= 16) {
         return 1;
     }

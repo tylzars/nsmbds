@@ -511,22 +511,22 @@ s32 UnkStruct_020ee5b0::func_v6() {
             }
             u8 v3 = data_0208b4c4;
             s32 v4 = 0;
-            u8 v5 = data_0208b4c8[v3].mUnk_00;
+            u8 v5 = data_0208b4c8[v3].mDown;
             if (v5 != 0) {
                 if (data_0208b4c8[v3].mUnk_01 != 0) {
                     v4 = 1;
                 }
             }
             if (v4 != 0) {
-                s32 v6 = data_0208b4c8[v3].mUnk_03;
-                mUnk_5c2c.mUnk_04 = data_0208b4c8[v3].mUnk_02;
+                s32 v6 = data_0208b4c8[v3].mY;
+                mUnk_5c2c.mUnk_04 = data_0208b4c8[v3].mX;
                 v6 = (u8) v6;
                 mUnk_5c2c.mUnk_08 = v6;
             } else if (v5 != 0) {
                 UnkStruct_020391e8 v5;
-                s32 v6 = data_0208b4c8[v3].mUnk_02;
+                s32 v6 = data_0208b4c8[v3].mX;
                 v5.mUnk_04 = ((v6 - mUnk_5c2c.mUnk_04) << 12) / 296;
-                s32 v7 = data_0208b4c8[v3].mUnk_03;
+                s32 v7 = data_0208b4c8[v3].mY;
                 v5.mUnk_08 = ((v7 - mUnk_5c2c.mUnk_08) << 12) / 296;
                 mUnk_5c2c.mUnk_04 = v6;
                 mUnk_5c2c.mUnk_08 = v7;
@@ -639,7 +639,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
             }
             s32 v4 = 0;
             u8 v3 = data_0208b4c4;
-            if (data_0208b4c8[v3].mUnk_00 != 0) {
+            if (data_0208b4c8[v3].mDown != 0) {
                 if (data_0208b4c8[v3].mUnk_01 != 0) {
                     v4 = 1;
                 }
@@ -1691,4 +1691,3 @@ void UnkStruct_020ee5b0::func_ov128_020ee7e4() {
 UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}
 
 UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}
-

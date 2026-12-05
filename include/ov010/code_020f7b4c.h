@@ -20,10 +20,8 @@ typedef BOOL (UnkStruct_02127324::*Unk02127324Fn)(s32);
 
 class UnkStruct_02127324 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02127324() {
-    }
-    virtual ~UnkStruct_02127324() {
-    }
+    UnkStruct_02127324() {}
+    virtual ~UnkStruct_02127324() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -42,8 +40,8 @@ public:
     BOOL func_ov010_020f8af8(s32 a);
     BOOL func_ov010_020f8be4(s32 a);
     BOOL func_ov010_020f8c9c(s32 a);
-    void func_ov010_020f8cf4(s32 a);
-    BOOL func_ov010_020f8d30(Unk02127324Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02127324Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
     /* 404 */ UnkStruct_020391e8 mUnk_404;
@@ -58,8 +56,8 @@ public:
     /* 4e2 */ u8 mUnk_4e2;
     /* 4e3 */ u8 pad_4e3;
     /* 4e4 */ Unk02122638 *mUnk_4e4;
-    /* 4e8 */ Unk02127324Fn mUnk_4e8;
-    /* 4f0 */ s8 mUnk_4f0;
+    /* 4e8 */ Unk02127324Fn mCurrentFunc;
+    /* 4f0 */ s8 mCurrentFuncStep;
     /* 4f1 */ u8 mUnk_4f1;
     /* 4f2 */ u8 pad_4f2[2];
 };

@@ -234,24 +234,24 @@ s32 UnkStruct_021854d4::func_v15() {
     return mUnk_480.mUnk_194.func_ov090_0217ddc0(2);
 }
 
-BOOL UnkStruct_021854d4::func_ov090_02184230(Unk021854d4Fn a, s32 b) {
-    if (mUnk_3f4 != a) {
-        if (mUnk_3f4 != 0) {
-            mUnk_3fc = -1;
-            (this->*mUnk_3f4)(b);
+BOOL UnkStruct_021854d4::SetCurrentFunc(Unk021854d4Fn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_3f4 = a;
-        mUnk_3fc = 0;
-        (this->*mUnk_3f4)(b);
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
     return TRUE;
 }
 
 BOOL UnkStruct_021854d4::func_ov090_0218412c(s32 a) {
-    if (mUnk_3fc == 0) {
+    if (mCurrentFuncStep == 0) {
         mUnk_480.func_ov090_02184628(this);
-        mUnk_3fc = mUnk_3fc + 1;
-    } else if (mUnk_3fc != -1) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (mCurrentFuncStep != -1) {
         func_ov090_02183ed4(mUnk_480.func_ov090_02184430(mUnk_5c.x));
         BOOL v2 = mUnk_3fe != mUnk_400;
         if (v2 != 0) {
@@ -332,11 +332,11 @@ void UnkStruct_021854d4::func_ov090_02183ed4(s32 a) {
     }
 }
 
-BOOL UnkStruct_021854d4::func_ov090_02183e8c(s32 a) {
-    if (mUnk_3f4 == 0) {
+BOOL UnkStruct_021854d4::AdvanceCurrentFunc(s32 a) {
+    if (mCurrentFunc == 0) {
         return FALSE;
     }
-    (this->*mUnk_3f4)(a);
+    (this->*mCurrentFunc)(a);
 }
 
 s32 UnkStruct_021854d4::func_v0() {
@@ -364,14 +364,14 @@ s32 UnkStruct_021854d4::func_v0() {
         mUnk_480.mUnk_10 = v2;
         mUnk_480.func_ov090_02184788();
         mUnk_480.mUnk_194.func_ov090_0217dd50(0xc800, v2);
-        func_ov090_02184230(&UnkStruct_021854d4::func_ov090_0218412c, 0);
+        SetCurrentFunc(&UnkStruct_021854d4::func_ov090_0218412c, 0);
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL UnkStruct_021854d4::func_v20() {
-    func_ov090_02183e8c(0);
+    AdvanceCurrentFunc(0);
     func_ov000_0209adb0(0);
     return TRUE;
 }

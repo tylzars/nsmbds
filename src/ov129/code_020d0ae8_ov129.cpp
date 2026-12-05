@@ -401,18 +401,18 @@ void UnkStruct_020d0b14::func_ov129_020d2434(s32 a) {
 
 void UnkStruct_020d0b14::func_ov129_020d2344(s32 a) {
     u8 v2 = mUnk_c0[a].mUnk_3f;
-    if (data_0208b4c8[v2].mUnk_00 == 0) {
+    if (data_0208b4c8[v2].mDown == 0) {
         func_ov129_020d14ec(a);
         return;
     }
-    mUnk_c0[a].mUnk_00 = data_0208b4c8[v2].mUnk_02 * 0x1000 - mUnk_c0[a].mUnk_08;
-    mUnk_c0[a].mUnk_04 = (data_0208b4c8[v2].mUnk_03 << 12) - mUnk_c0[a].mUnk_0c;
+    mUnk_c0[a].mUnk_00 = data_0208b4c8[v2].mX * 0x1000 - mUnk_c0[a].mUnk_08;
+    mUnk_c0[a].mUnk_04 = (data_0208b4c8[v2].mY << 12) - mUnk_c0[a].mUnk_0c;
     func_ov129_020d1918(a);
     if (mUnk_c0[a].mUnk_37 == 1) {
         return;
     }
-    mUnk_c0[a].mUnk_00 = (data_0208b4c8[v2].mUnk_02 << 12) - mUnk_c0[a].mUnk_08;
-    mUnk_c0[a].mUnk_04 = (data_0208b4c8[v2].mUnk_03 << 12) - mUnk_c0[a].mUnk_0c;
+    mUnk_c0[a].mUnk_00 = (data_0208b4c8[v2].mX << 12) - mUnk_c0[a].mUnk_08;
+    mUnk_c0[a].mUnk_04 = (data_0208b4c8[v2].mY << 12) - mUnk_c0[a].mUnk_0c;
     mUnk_c0[a].mUnk_1c = mUnk_c0[a].mUnk_00;
     mUnk_c0[a].mUnk_20 = mUnk_c0[a].mUnk_04;
 }
@@ -697,13 +697,13 @@ void UnkStruct_020d0b14::func_ov129_020d17b4(s32 a) {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 v1 = 0;
-        if (data_0208b4c8[i].mUnk_00 != 0 && data_0208b4c8[i].mUnk_01 != 0) {
+        if (data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0) {
             v1 = 1;
         }
         if (v1 != 0 && (data_02088854[i] & 2) != 0 && mUnk_c0[i].mUnk_3f == 255 && mUnk_1826[i] == mUnk_c0[a].mUnk_40 &&
             mUnk_1822[i] == 0) {
-            s32 v2 = data_0208b4c8[i].mUnk_02 - (mUnk_c0[a].mUnk_00 >> 12);
-            s32 v3 = data_0208b4c8[i].mUnk_03 - (mUnk_c0[a].mUnk_04 >> 12);
+            s32 v2 = data_0208b4c8[i].mX - (mUnk_c0[a].mUnk_00 >> 12);
+            s32 v3 = data_0208b4c8[i].mY - (mUnk_c0[a].mUnk_04 >> 12);
             if (v2 <= 12 && v2 >= -12 && v3 <= 15 && v3 >= -15) {
                 mUnk_1822[i] = 1;
                 mUnk_c0[a].mUnk_3f = i;

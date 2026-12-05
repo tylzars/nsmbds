@@ -36,7 +36,7 @@ UnkStruct_020e7368::UnkStruct_020e7368() {}
 UnkStruct_020e7330::UnkStruct_020e7330() {}
 
 static inline BOOL func_ov129_020e933c_inline(s32 a) {
-    if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
         return 1;
     }
     return 0;
@@ -608,8 +608,8 @@ void UnkStruct_020e7260::func_ov129_020e933c() {
         if (!func_ov129_020e933c_inline(v1) || (data_02088854[v1] & 2) == 0) {
             continue;
         }
-        s32 v2 = data_0208b4c8[v1].mUnk_02 - (mUnk_71c[mUnk_1386 - 1] >> 12);
-        s32 v3 = data_0208b4c8[v1].mUnk_03 - (mUnk_8fc[mUnk_1386 - 1] >> 12);
+        s32 v2 = data_0208b4c8[v1].mX - (mUnk_71c[mUnk_1386 - 1] >> 12);
+        s32 v3 = data_0208b4c8[v1].mY - (mUnk_8fc[mUnk_1386 - 1] >> 12);
         if (v2 <= 16 && v2 >= -16 && v3 <= 16 && v3 >= -16) {
             func_ov129_020e9290(1);
             s32 v4 = 0;
@@ -632,8 +632,8 @@ void UnkStruct_020e7260::func_ov129_020e933c() {
             if (mUnk_121d[j] != 1 || mUnk_112d[j] == 9) {
                 continue;
             }
-            s32 v7 = data_0208b4c8[v1].mUnk_02 - (mUnk_71c[j] >> 12);
-            s32 v8 = data_0208b4c8[v1].mUnk_03 - (mUnk_8fc[j] >> 12);
+            s32 v7 = data_0208b4c8[v1].mX - (mUnk_71c[j] >> 12);
+            s32 v8 = data_0208b4c8[v1].mY - (mUnk_8fc[j] >> 12);
             if (v7 > 16 || v7 < -16 || v8 > 16 || v8 < -16) {
                 continue;
             }
@@ -652,7 +652,7 @@ void UnkStruct_020e7260::func_ov129_020e933c() {
             }
             func_ov130_021232d0(1, mUnk_1389 * 8 + 78, 0xffff, v9);
             func_ov130_021232bc(9);
-            func_ov129_020e7738(data_0208b4c8[v1].mUnk_02, data_0208b4c8[v1].mUnk_03, v1);
+            func_ov129_020e7738(data_0208b4c8[v1].mX, data_0208b4c8[v1].mY, v1);
             UnkStruct_020391e8 v10(mUnk_71c[j], mUnk_8fc[j]);
             func_ov129_020e933c_inlineB(OFFSET_PTR(UnkStruct_020bba38, this, 0x610), &v10, v1);
             break;

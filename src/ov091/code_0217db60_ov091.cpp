@@ -10,8 +10,8 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_3/data_02085b10.h"
 
-void UnkStruct_0217e228::func_ov091_0217dec8() {
-    UnkStruct_020030a4 *v1 = mUnk_478;
+void UnkStruct_0217e228::InitSegments() {
+    UnkStruct_020030a4 *v1 = mSegments;
     UnkStruct_020030a4 *v2 = v1 + 32;
     s32 v3 = 0;
     do {
@@ -23,11 +23,11 @@ void UnkStruct_0217e228::func_ov091_0217dec8() {
     } while (v1 < v2);
 }
 
-void UnkStruct_0217e228::func_ov091_0217de70() {
-    UnkStruct_020030a4 *v2 = mUnk_478;
+void UnkStruct_0217e228::SetSegmentEnds() {
+    UnkStruct_020030a4 *v2 = mSegments;
     UnkStruct_020030a4 *v3 = v2 + 32;
     s32 v4 = 0;
-    s32 *v1 = mUnk_3f4;
+    s32 *v1 = mWaveValues;
     do {
         v2->func_0201b88c(v4, v1[0], v4 + 0x8000, v1[1]);
         v2++;
@@ -37,7 +37,7 @@ void UnkStruct_0217e228::func_ov091_0217de70() {
 }
 
 void UnkStruct_0217e228::func_ov091_0217de34() {
-    UnkStruct_020030a4 *v1 = mUnk_478;
+    UnkStruct_020030a4 *v1 = mSegments;
     UnkStruct_020030a4 *v2 = v1 + 32;
     do {
         v1->func_v2();
@@ -47,8 +47,8 @@ void UnkStruct_0217e228::func_ov091_0217de34() {
 
 s32 UnkStruct_0217e228::func_v0() {
     mUnk_3b4 = 1;
-    MIi_CpuClear32(0, mUnk_3f4, 0x84);
-    func_ov091_0217dec8();
+    MIi_CpuClear32(0, mWaveValues, 0x84);
+    InitSegments();
     return TRUE;
 }
 
@@ -56,7 +56,7 @@ BOOL UnkStruct_0217e228::func_v20() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
-    func_ov091_0217de70();
+    SetSegmentEnds();
     func_ov091_0217de34();
     return TRUE;
 }
@@ -66,7 +66,7 @@ s32 UnkStruct_0217e228::func_v9() {
     G3_LoadMtx43(&data_02085b20);
     s32 v3 = mUnk_5c.z;
     s32 v5 = 0;
-    s32 *v4 = mUnk_3f4;
+    s32 *v4 = mWaveValues;
     s32 v2 = mUnk_5c.y;
     s32 v1 = mUnk_5c.x;
     reg_G3_MTX_TRANS = v1;
@@ -81,7 +81,7 @@ s32 UnkStruct_0217e228::func_v9() {
     reg_G3_TEXIMAGE_PARAM = v5;
     reg_G3_BEGIN_VTXS = 3;
     reg_G3_COLOR = 0x3ff;
-    reg_G3_VTX_16 = (u16) ((mUnk_3f4[0] << 10) >> 16) << 16;
+    reg_G3_VTX_16 = (u16) ((mWaveValues[0] << 10) >> 16) << 16;
     reg_G3_VTX_16 = v5;
     reg_G3_COLOR = 0x210;
     reg_G3_VTX_XY = v5;
@@ -101,5 +101,4 @@ s32 UnkStruct_0217e228::func_v9() {
     return TRUE;
 }
 
-UnkStruct_0217e228::~UnkStruct_0217e228() {
-}
+UnkStruct_0217e228::~UnkStruct_0217e228() {}

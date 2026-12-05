@@ -26,8 +26,8 @@ _ZN24UnkStruct_ov108_021899e08func_v43Ev kind:function(arm,size=0x18) addr:0x021
 _ZN24UnkStruct_ov108_021899e08func_v49Ev kind:function(arm,size=0xe4) addr:0x0218aa1c
 _ZN24UnkStruct_ov108_021899e019func_ov108_0218ab00Ev kind:function(arm,size=0x34) addr:0x0218ab00
 _ZN24UnkStruct_ov108_021899e08func_v61EP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x138) addr:0x0218ab34
-_ZN24UnkStruct_ov108_021899e019func_ov108_0218ac6cEv kind:function(arm,size=0x48) addr:0x0218ac6c
-_ZN24UnkStruct_ov108_021899e019func_ov108_0218acb4EPMS_FivE kind:function(arm,size=0x8c) addr:0x0218acb4
+_ZN24UnkStruct_ov108_021899e027AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218ac6c
+_ZN24UnkStruct_ov108_021899e014SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218acb4
 _Z19func_ov108_0218ad40v kind:function(arm,size=0x34) addr:0x0218ad40
 _Z19func_ov108_0218ad74v kind:function(arm,size=0x30) addr:0x0218ad74
 data_ov108_0218ada4 kind:data(any) addr:0x0218ada4
@@ -42,7 +42,7 @@ __sinit_ov108_0218add0 kind:function(arm,size=0xd0) addr:0x0218add0
 @6509 kind:data(any) addr:0x0218aee0 local
 @6507 kind:data(any) addr:0x0218aee8 local
 data_ov108_0218aef0 kind:data(any) addr:0x0218aef0 ambiguous
-data_ov108_0218b020 kind:bss addr:0x0218b020
+gDefaultFuncEntryOv108 kind:bss addr:0x0218b020
 data_ov108_0218b028 kind:bss addr:0x0218b028
 data_ov108_0218b030 kind:bss addr:0x0218b030
 data_ov108_0218b038 kind:bss addr:0x0218b038

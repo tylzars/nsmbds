@@ -264,7 +264,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 26:
         case 27:
         case 28:
-            func_ov010_020f5738(&UnkStruct_021270c8::func_ov010_020f5574, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f5574, 0);
             break;
         case 4:
         case 5:
@@ -293,7 +293,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 44:
         case 45:
             mUnk_5e0.func_ov000_020ab3b4();
-            func_ov010_020f5738(&UnkStruct_021270c8::func_ov010_020f548c, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f548c, 0);
             break;
         case 21:
         case 22:
@@ -306,7 +306,7 @@ s32 UnkStruct_021270c8::func_v0() {
             mUnk_5e0.mUnk_60 = 0x1000000;
             mUnk_5e0.func_ov000_020ab3b4();
             mUnk_5e0.mUnk_6b = 4;
-            func_ov010_020f5738(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
             break;
         case 13:
         case 14:
@@ -318,7 +318,7 @@ s32 UnkStruct_021270c8::func_v0() {
         case 41:
             mUnk_5e0.mUnk_60 = 0x1000000;
             mUnk_5e0.func_ov000_020ab3b4();
-            func_ov010_020f5738(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
+            SetCurrentFunc(&UnkStruct_021270c8::func_ov010_020f51f0, 0);
             break;
     }
     return 1;

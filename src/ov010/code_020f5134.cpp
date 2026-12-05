@@ -14,6 +14,6 @@ s32 UnkStruct_021270c8::func_v9() {
 }
 
 BOOL UnkStruct_021270c8::func_v20() {
-    (this->*mUnk_674)(0);
+    (this->*mCurrentFunc)(0);
     return 1;
 }

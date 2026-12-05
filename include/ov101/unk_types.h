@@ -51,8 +51,8 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     BOOL func_ov101_02185600(s32 a);
-    void func_ov101_02185650(s32 a);
-    BOOL func_ov101_021856b8(Unk02185cd8Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk02185cd8Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02019948 mUnk_484;
@@ -60,10 +60,10 @@ public:
     /* 540 */ UnkStruct_02039208 mUnk_540;
     /* 550 */ UnkStruct_020391f8 mUnk_550;
     /* 55c */ Unk020abcfc mUnk_55c;
-    /* 5c8 */ Unk02185cd8Fn mUnk_5c8;
-    /* 5d0 */ Unk02185cd8Fn mUnk_5d0;
+    /* 5c8 */ Unk02185cd8Fn mCurrentFunc;
+    /* 5d0 */ Unk02185cd8Fn mPrevFunc;
     /* 5d8 */ u8 pad_5d8[0x10];
-    /* 5e8 */ s8 mUnk_5e8;
+    /* 5e8 */ s8 mCurrentFuncStep;
     /* 5e9 */ s8 mUnk_5e9;
     /* 5ea */ u8 pad_5ea[2];
 };
@@ -82,8 +82,8 @@ public:
     void func_ov101_02185fd0();
     BOOL func_ov101_0218604c(s32 a);
     BOOL func_ov101_02186198(s32 a);
-    void func_ov101_021862b0(s32 a);
-    BOOL func_ov101_02186310(Unk02186a00Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk02186a00Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02019948 mUnk_484;
@@ -93,13 +93,13 @@ public:
     /* 55c */ s16 mUnk_55c[3];
     /* 562 */ u8 pad_562[2];
     /* 564 */ Unk020abcfc mUnk_564;
-    /* 5d0 */ Unk02186a00Fn mUnk_5d0;
-    /* 5d8 */ Unk02186a00Fn mUnk_5d8;
+    /* 5d0 */ Unk02186a00Fn mCurrentFunc;
+    /* 5d8 */ Unk02186a00Fn mPrevFunc;
     /* 5e0 */ s32 mUnk_5e0;
     /* 5e4 */ u32 mUnk_5e4;
     /* 5e8 */ s16 mUnk_5e8;
     /* 5ea */ u8 pad_5ea[6];
-    /* 5f0 */ s8 mUnk_5f0;
+    /* 5f0 */ s8 mCurrentFuncStep;
     /* 5f1 */ s8 mUnk_5f1;
     /* 5f2 */ u8 pad_5f2[2];
 };
@@ -114,15 +114,15 @@ public:
     virtual BOOL func_v20();
     void func_ov101_02186b84();
     BOOL func_ov101_02186c5c(s32 a);
-    void func_ov101_02186cac(s32 a);
-    BOOL func_ov101_02186d14(Unk02187180Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk02187180Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ Unk02187180Fn mUnk_49c;
-    /* 4a4 */ Unk02187180Fn mUnk_4a4;
+    /* 49c */ Unk02187180Fn mCurrentFunc;
+    /* 4a4 */ Unk02187180Fn mPrevFunc;
     /* 4ac */ UnkStruct_02003080 mUnk_4ac[2];
     /* 4cc */ u8 pad_4cc[8];
     /* 4d4 */ s16 mUnk_4d4;
-    /* 4d6 */ s8 mUnk_4d6;
+    /* 4d6 */ s8 mCurrentFuncStep;
     /* 4d7 */ u8 pad_4d7;
 };

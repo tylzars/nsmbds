@@ -15,9 +15,9 @@ void func_02021338(Unk02021338 *a) {
     }
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(m);
-    s32 z = a->mUnk_0c;
-    s32 y = a->mUnk_08;
-    s32 x = a->mUnk_04;
+    s32 z = a->mZ;
+    s32 y = a->mY;
+    s32 x = a->mX;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;

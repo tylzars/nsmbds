@@ -72,7 +72,7 @@ s32 UnkStruct_02126d18::func_ov010_020e9770() {
         p[1] = 0;
     } else if (mUnk_4c6 != -1) {
         func_ov010_020e980c();
-        mUnk_428.mUnk_4c = mUnk_9c.mUnk_08;
+        mUnk_428.mAngle = mUnk_9c.mUnk_08;
         ((UnkStruct_0201c0f4 *) &mUnk_428)->func_v2();
     }
     return 1;

@@ -60,8 +60,8 @@ void UnkStruct_02126a38::func_ov130_021271d0() {
         return;
     }
     s32 v3 = mUnk_68;
-    s32 v1 = data_0208b4c8[0].mUnk_02;
-    s32 v2 = data_0208b4c8[0].mUnk_03;
+    s32 v1 = data_0208b4c8[0].mX;
+    s32 v2 = data_0208b4c8[0].mY;
     s32 v4;
     s32 v6;
     s32 v7;

@@ -575,7 +575,7 @@ public:
     /* 968 */ UnkStruct_020391e8 mUnk_968;
     /* 974 */ UnkStruct_020391e8 mUnk_974;
     /* 980 */ Unk02020608Fn1 mUnk_980;
-    /* 988 */ Unk02020608Fn1 mUnk_988;
+    /* 988 */ Unk02020608Fn1 mPrevFunc;
     /* 990 */ Unk02020608Fn1 mUnk_990;
     /* 998 */ Unk02020608Fn0 mUnk_998;
     /* 9a0 */ Unk02020608Fn0 mUnk_9a0;
@@ -684,7 +684,7 @@ public:
     /* b9a */ u16 mUnk_b9a;
     /* b9c */ u8 mUnk_b9c;
     /* b9d */ s8 mUnk_b9d;
-    /* b9e */ s8 mUnk_b9e;
+    /* b9e */ s8 mCurrentFuncStep;
     /* b9f */ u8 mUnk_b9f;
     /* ba0 */ s8 mUnk_ba0;
     /* ba1 */ s8 mUnk_ba1;
@@ -731,4 +731,3 @@ public:
     /* bca */ u8 mUnk_bca;
     /* bcb */ u8 mUnk_bcb;
 };
-

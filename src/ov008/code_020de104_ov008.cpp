@@ -407,14 +407,14 @@ void func_ov008_020def90(void) {
 void func_ov008_020defc4(void) {
     u8 v1 = data_0208b4c4;
     BOOL v2 = FALSE;
-    if (data_0208b4c8[v1].mUnk_00 != 0) {
+    if (data_0208b4c8[v1].mDown != 0) {
         v2 = data_0208b4c8[v1].mUnk_01 != 0;
     }
     if (v2) {
         s32 v3 = func_ov008_020dec40();
         u8 v4 = data_0208b4c4;
-        u8 v5 = data_0208b4c8[v4].mUnk_02;
-        u8 v6 = data_0208b4c8[v4].mUnk_03;
+        u8 v5 = data_0208b4c8[v4].mX;
+        u8 v6 = data_0208b4c8[v4].mY;
         if (v3 != -1) {
             data_ov008_020eeaa4[v3].func_ov008_020dea18(v5, v6);
         } else {

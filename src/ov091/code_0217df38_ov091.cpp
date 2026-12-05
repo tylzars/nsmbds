@@ -9,8 +9,7 @@
 #include "ov091/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 
-inline UnkStruct_0217e228::~UnkStruct_0217e228() {
-}
+inline UnkStruct_0217e228::~UnkStruct_0217e228() {}
 
 Unk0204c9a4W data_ov091_0217e334 = {{func_ov091_0217e190, 0xcf, 0xfe}, NULL};
 
@@ -18,16 +17,16 @@ UnkStruct_0201325c *func_ov091_0217e190(void) {
     return new UnkStruct_0217e348;
 }
 
-void UnkStruct_0217e228::func_ov091_0217e0b4() {
-    u16 v1 = mUnk_1278;
-    s32 *v2 = &mUnk_3f4[1];
+void UnkStruct_0217e228::ComputeWaveValues() {
+    u16 v1 = mWaveAngle;
+    s32 *v2 = &mWaveValues[1];
     s32 *v3 = v2 + 32;
     do {
         *v2++ = (data_02080304[(v1 >> 4) * 2] << 4) + 0x20000;
         v1 += 0x2000;
     } while (v2 < v3);
-    s32 *v5 = &mUnk_3f4[0];
-    s32 *v4 = &mUnk_3f4[33];
+    s32 *v5 = &mWaveValues[0];
+    s32 *v4 = &mWaveValues[33];
     *v5 = 0x30000;
     *--v4 = 0x30000;
     v5++;
@@ -46,13 +45,13 @@ s32 UnkStruct_0217e348::func_v0() {
     if (UnkStruct_0217e228::func_v0() == 0) {
         return FALSE;
     }
-    mUnk_1278 = 0;
-    func_ov091_0217e0b4();
+    mWaveAngle = 0;
+    ComputeWaveValues();
     return TRUE;
 }
 
 BOOL UnkStruct_0217e348::func_v20() {
-    mUnk_1278 += 0x200;
-    func_ov091_0217e0b4();
+    mWaveAngle += 0x200;
+    ComputeWaveValues();
     return UnkStruct_0217e228::func_v20();
 }

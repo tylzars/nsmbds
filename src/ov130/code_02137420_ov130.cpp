@@ -40,31 +40,31 @@ void Unk021395d0::func_ov130_02137b44() {
     s64 v3;
     s64 a;
     s64 b;
-    b = (s64) mUnk_00 * mUnk_00;
-    v3 = (s64) mUnk_04 * mUnk_04;
+    b = (s64) mX * mX;
+    v3 = (s64) mY * mY;
     a = b;
     v3 = (s64) (a + v3);
-    s32 v5 = mUnk_08;
-    s32 v6 = mUnk_0c;
+    s32 v5 = mZ;
+    s32 v6 = mW;
     v3 += (s64) v5 * v5;
     v3 += (s64) v6 * v6;
     s32 v1 = func_01ffc8a8((s32) (v3 >> 12));
-    mUnk_00 = (s32) ((s64) v1 * mUnk_00 + 0x800 >> 12);
-    mUnk_04 = (s32) ((s64) v1 * mUnk_04 + 0x800 >> 12);
-    mUnk_08 = (s32) ((s64) v1 * mUnk_08 + 0x800 >> 12);
-    mUnk_0c = (s32) ((s64) v1 * mUnk_0c + 0x800 >> 12);
+    mX = (s32) ((s64) v1 * mX + 0x800 >> 12);
+    mY = (s32) ((s64) v1 * mY + 0x800 >> 12);
+    mZ = (s32) ((s64) v1 * mZ + 0x800 >> 12);
+    mW = (s32) ((s64) v1 * mW + 0x800 >> 12);
 }
 
 void func_ov130_021379dc(Unk021395d0 *a, MtxFx43 *b) {
-    s32 v1 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_00);
-    s32 v2 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_04);
-    s32 v3 = MUL_FIXED12_ROUNDED(a->mUnk_00, a->mUnk_08);
-    s32 v4 = MUL_FIXED12_ROUNDED(a->mUnk_08, a->mUnk_08);
-    s32 v5 = MUL_FIXED12_ROUNDED(a->mUnk_08, a->mUnk_04);
-    s32 v6 = MUL_FIXED12_ROUNDED(a->mUnk_04, a->mUnk_04);
-    s32 v7 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00);
-    s32 v8 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_04);
-    s32 v9 = MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_08);
+    s32 v1 = MUL_FIXED12_ROUNDED(a->mX, a->mX);
+    s32 v2 = MUL_FIXED12_ROUNDED(a->mX, a->mY);
+    s32 v3 = MUL_FIXED12_ROUNDED(a->mX, a->mZ);
+    s32 v4 = MUL_FIXED12_ROUNDED(a->mZ, a->mZ);
+    s32 v5 = MUL_FIXED12_ROUNDED(a->mZ, a->mY);
+    s32 v6 = MUL_FIXED12_ROUNDED(a->mY, a->mY);
+    s32 v7 = MUL_FIXED12_ROUNDED(a->mW, a->mX);
+    s32 v8 = MUL_FIXED12_ROUNDED(a->mW, a->mY);
+    s32 v9 = MUL_FIXED12_ROUNDED(a->mW, a->mZ);
     b->mAxes.mElements[0] = 0x1000 - ((v6 + v4) << 1);
     b->mAxes.mElements[1] = (v2 + v9) << 1;
     b->mAxes.mElements[2] = (v3 - v8) << 1;
@@ -86,30 +86,29 @@ void func_ov130_021379bc(Unk021395d0 *a, MtxFx43 *b) {
 }
 
 void Unk021395d0::func_ov130_021377e8(Unk021395d0 *b, Unk021395d0 *c) {
-    s32 b0 = b->mUnk_00;
-    s32 a0 = mUnk_00;
-    s32 b3 = b->mUnk_0c;
-    s32 b2 = b->mUnk_08;
-    s32 a2 = mUnk_08;
-    s32 a3 = mUnk_0c;
-    s32 b1 = b->mUnk_04;
-    s32 a1 = mUnk_04;
-    c->mUnk_00 = MUL_FIXED12_ROUNDED(a1, b2) +
-                 (func_ov130_021377e8_inline(a3, b0) + func_ov130_021377e8_inline(a0, b3)) -
-                 MUL_FIXED12_ROUNDED(a2, b1);
-    c->mUnk_04 = MUL_FIXED12_ROUNDED(a2, b0) + (MUL_FIXED12_ROUNDED(a3, b1) + func_ov130_021377e8_inline(a1, b3)) -
-                 MUL_FIXED12_ROUNDED(a0, b2);
-    c->mUnk_08 = MUL_FIXED12_ROUNDED(a0, b1) + (MUL_FIXED12_ROUNDED(a3, b2) + MUL_FIXED12_ROUNDED(a2, b3)) -
-                 MUL_FIXED12_ROUNDED(a1, b0);
-    c->mUnk_0c = MUL_FIXED12_ROUNDED(a3, b3) - MUL_FIXED12_ROUNDED(a0, b0) - MUL_FIXED12_ROUNDED(a1, b1) -
-                 MUL_FIXED12_ROUNDED(a2, b2);
+    s32 b0 = b->mX;
+    s32 a0 = mX;
+    s32 b3 = b->mW;
+    s32 b2 = b->mZ;
+    s32 a2 = mZ;
+    s32 a3 = mW;
+    s32 b1 = b->mY;
+    s32 a1 = mY;
+    c->mX = MUL_FIXED12_ROUNDED(a1, b2) + (func_ov130_021377e8_inline(a3, b0) + func_ov130_021377e8_inline(a0, b3)) -
+            MUL_FIXED12_ROUNDED(a2, b1);
+    c->mY = MUL_FIXED12_ROUNDED(a2, b0) + (MUL_FIXED12_ROUNDED(a3, b1) + func_ov130_021377e8_inline(a1, b3)) -
+            MUL_FIXED12_ROUNDED(a0, b2);
+    c->mZ = MUL_FIXED12_ROUNDED(a0, b1) + (MUL_FIXED12_ROUNDED(a3, b2) + MUL_FIXED12_ROUNDED(a2, b3)) -
+            MUL_FIXED12_ROUNDED(a1, b0);
+    c->mW = MUL_FIXED12_ROUNDED(a3, b3) - MUL_FIXED12_ROUNDED(a0, b0) - MUL_FIXED12_ROUNDED(a1, b1) -
+            MUL_FIXED12_ROUNDED(a2, b2);
 }
 
 void Unk021395d0::func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d) {
-    d->mUnk_00 = MUL_FIXED12_ROUNDED(mUnk_00, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mUnk_00, c);
-    d->mUnk_04 = MUL_FIXED12_ROUNDED(mUnk_04, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mUnk_04, c);
-    d->mUnk_08 = MUL_FIXED12_ROUNDED(mUnk_08, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mUnk_08, c);
-    d->mUnk_0c = MUL_FIXED12_ROUNDED(mUnk_0c, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mUnk_0c, c);
+    d->mX = MUL_FIXED12_ROUNDED(mX, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mX, c);
+    d->mY = MUL_FIXED12_ROUNDED(mY, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mY, c);
+    d->mZ = MUL_FIXED12_ROUNDED(mZ, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mZ, c);
+    d->mW = MUL_FIXED12_ROUNDED(mW, 0x1000 - c) + MUL_FIXED12_ROUNDED(b->mW, c);
 }
 
 void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
@@ -128,10 +127,10 @@ void func_ov130_02137528(Unk021395d0 *a, UnkStruct_02039208 *b, UnkStruct_020392
         s32 v4 = s < 0 ? -s : s;
         if (v4 > 4) {
             s32 v5 = FX_Div(0x1000, s);
-            a->mUnk_00 = MUL_FIXED12_ROUNDED(v1.x, v5);
-            a->mUnk_04 = MUL_FIXED12_ROUNDED(v1.y, v5);
-            a->mUnk_08 = MUL_FIXED12_ROUNDED(v1.z, v5);
-            a->mUnk_0c = s >> 1;
+            a->mX = MUL_FIXED12_ROUNDED(v1.x, v5);
+            a->mY = MUL_FIXED12_ROUNDED(v1.y, v5);
+            a->mZ = MUL_FIXED12_ROUNDED(v1.z, v5);
+            a->mW = s >> 1;
         } else {
             *a = data_ov130_02137d2c;
         }

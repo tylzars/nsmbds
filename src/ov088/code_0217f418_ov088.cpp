@@ -363,7 +363,7 @@ BOOL UnkStruct_021822f4::func_v20() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    mUnk_44c.mUnk_4c = mUnk_9c.mUnk_08;
+    mUnk_44c.mAngle = mUnk_9c.mUnk_08;
     mUnk_44c.func_v2();
     return TRUE;
 }

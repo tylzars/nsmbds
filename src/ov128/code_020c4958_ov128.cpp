@@ -27,7 +27,7 @@ static inline s32 func_ov128_020c51b4_inline(s32 a) {
 }
 
 static inline BOOL func_ov128_020c51b4_inlineB(Unk02021514 *a) {
-    if (a->mUnk_00 == 0 && a->mUnk_01 != 0) {
+    if (a->mDown == 0 && a->mUnk_01 != 0) {
         return TRUE;
     }
     return FALSE;
@@ -246,7 +246,7 @@ s32 UnkStruct_020c8224::func_v6() {
             }
             if (mUnk_36d4 < 120) {
                 BOOL d = 0;
-                if (data_0208b4c8[data_0208b4c4].mUnk_00 != 0) {
+                if (data_0208b4c8[data_0208b4c4].mDown != 0) {
                     if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
                         d = 1;
                     }
@@ -921,9 +921,9 @@ void UnkStruct_020c8224::func_ov128_020c51b4() {
     u8 a = data_0208b4c4;
     s32 b = mUnk_25cc.mUnk_04;
     s32 c = mUnk_25cc.mUnk_08;
-    if (data_0208b4c8[a].mUnk_00 != 0) {
-        s32 d = data_0208b4c8[a].mUnk_02;
-        s32 e = data_0208b4c8[a].mUnk_03;
+    if (data_0208b4c8[a].mDown != 0) {
+        s32 d = data_0208b4c8[a].mX;
+        s32 e = data_0208b4c8[a].mY;
         if (d < 0) {
             return;
         }
@@ -1144,7 +1144,7 @@ void UnkStruct_020c8224::func_ov128_020c51b4() {
 
 void UnkStruct_020c8224::func_ov128_020c5090() {
     s32 a = 0;
-    if (data_0208b4c8[data_0208b4c4].mUnk_00 != 0) {
+    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
         if (data_0208b4c8[data_0208b4c4].mUnk_01 != 0) {
             a = 1;
         }
@@ -1153,9 +1153,9 @@ void UnkStruct_020c8224::func_ov128_020c5090() {
         mUnk_36e2 = 0;
         mUnk_36dc = 0;
     }
-    if (data_0208b4c8[data_0208b4c4].mUnk_00 != 0) {
-        s32 b = data_0208b4c8[data_0208b4c4].mUnk_02;
-        s32 c = data_0208b4c8[data_0208b4c4].mUnk_03;
+    if (data_0208b4c8[data_0208b4c4].mDown != 0) {
+        s32 b = data_0208b4c8[data_0208b4c4].mX;
+        s32 c = data_0208b4c8[data_0208b4c4].mY;
         if ((b >= 0 && b < 16 && c >= 64 && c < 128) || (b >= 240 && b < 256 && c >= 64 && c < 128)) {
             if (mUnk_36dc < 5) {
                 mUnk_36dc++;

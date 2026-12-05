@@ -14,11 +14,11 @@ void func_0202187c(void) {
 void func_02021808(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u8 v = data_0208b4c8[i].mUnk_00;
+        u8 v = data_0208b4c8[i].mDown;
         data_0208b4ec[i] = v ^ data_0208b4f0[i];
         data_0208b4f0[i] = v;
-        data_0208b4e8[i] = data_0208b4c8[i].mUnk_02;
-        data_0208b4f4[i] = data_0208b4c8[i].mUnk_03;
+        data_0208b4e8[i] = data_0208b4c8[i].mX;
+        data_0208b4f4[i] = data_0208b4c8[i].mY;
     }
 }
 

@@ -21,8 +21,7 @@ typedef BOOL (UnkStruct_0218e0c4::*Unk0218e0c4Fn)(s32);
 
 class UnkStruct_0218def4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218def4() {
-    }
+    UnkStruct_0218def4() {}
     virtual ~UnkStruct_0218def4() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -41,8 +40,7 @@ public:
 
 class UnkStruct_0218e0c4 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218e0c4() {
-    }
+    UnkStruct_0218e0c4() {}
     virtual ~UnkStruct_0218e0c4() {}
     virtual s32 func_v0();
     virtual s32 func_v9();
@@ -53,15 +51,15 @@ public:
     BOOL func_ov117_0218d450(s32 a);
     BOOL func_ov117_0218d6d8(s32 a);
     BOOL func_ov117_0218d970(s32 a);
-    BOOL func_ov117_0218db38(Unk0218e0c4Fn a, s32 b);
+    BOOL SetCurrentFunc(Unk0218e0c4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[2];
     /* 514 */ UnkStruct_020391f8 mUnk_514;
     /* 520 */ Unk020abcfc mUnk_520;
-    /* 58c */ Unk0218e0c4Fn mUnk_58c;
-    /* 594 */ s16 mUnk_594;
+    /* 58c */ Unk0218e0c4Fn mCurrentFunc;
+    /* 594 */ s16 mCurrentFuncStep;
     /* 596 */ u8 pad_596[2];
-    /* 598 */ s32 mUnk_598;
+    /* 598 */ s32 mTimer;
     /* 59c */ u8 mUnk_59c;
     /* 59d */ u8 mUnk_59d;
     /* 59e */ u8 pad_59e[2];

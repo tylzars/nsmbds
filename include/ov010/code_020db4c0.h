@@ -12,8 +12,7 @@ typedef BOOL (UnkStruct_02125918::*Unk02125918Fn)(s32);
 
 class UnkStruct_02125918 : public UnkStruct_021257d0 {
 public:
-    UnkStruct_02125918() {
-    }
+    UnkStruct_02125918() {}
     virtual ~UnkStruct_02125918() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -21,18 +20,18 @@ public:
     virtual BOOL func_v20();
     BOOL func_ov010_020db9a0(s32 a);
     BOOL func_ov010_020dbab8(s32 a);
-    void func_ov010_020dbb64(s32 a);
-    BOOL func_ov010_020dbba0(Unk02125918Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02125918Fn a, s32 b);
 
     /* 430 */ UnkStruct_020030e8 mUnk_430;
     /* 4a0 */ s32 mUnk_4a0[2];
     /* 4a8 */ UnkStruct_02039208 mUnk_4a8;
     /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
-    /* 4c8 */ Unk02125918Fn mUnk_4c8;
+    /* 4c8 */ Unk02125918Fn mCurrentFunc;
     /* 4d0 */ s32 mUnk_4d0;
     /* 4d4 */ s32 mUnk_4d4;
     /* 4d8 */ s16 mUnk_4d8;
-    /* 4da */ s8 mUnk_4da;
+    /* 4da */ s8 mCurrentFuncStep;
     /* 4db */ u8 mUnk_4db;
     /* 4dc */ u8 mUnk_4dc;
     /* 4dd */ u8 pad_4dd[3];
@@ -43,8 +42,7 @@ typedef BOOL (UnkStruct_02125a6c::*Unk02125a6cFn)(s32);
 
 class UnkStruct_02125a6c : public UnkStruct_021257d0 {
 public:
-    UnkStruct_02125a6c() {
-    }
+    UnkStruct_02125a6c() {}
     virtual ~UnkStruct_02125a6c() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -53,10 +51,10 @@ public:
     virtual BOOL func_v21();
     BOOL func_ov010_020dc298(s32 a);
     BOOL func_ov010_020dc3b0(s32 a);
-    void func_ov010_020dc458(s32 a);
-    BOOL func_ov010_020dc48c(Unk02125a6cFn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02125a6cFn a, s32 b);
 
-    /* 430 */ Unk02125a6cFn mUnk_430;
+    /* 430 */ Unk02125a6cFn mCurrentFunc;
     /* 438 */ UnkStruct_020030e8 mUnk_438;
     /* 4a8 */ Unk0200ace4 mUnk_4a8;
     /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
@@ -67,7 +65,7 @@ public:
     /* 4dc */ s32 mUnk_4dc;
     /* 4e0 */ s16 mUnk_4e0;
     /* 4e2 */ s16 mUnk_4e2;
-    /* 4e4 */ s8 mUnk_4e4;
+    /* 4e4 */ s8 mCurrentFuncStep;
     /* 4e5 */ u8 mUnk_4e5;
     /* 4e6 */ u8 pad_4e6[2];
 };
@@ -100,7 +98,6 @@ public:
     /* 528 */ Unk02125c9cFn mUnk_528;
     /* 530 */ s32 mUnk_530;
 };
-
 
 BOOL func_ov010_020db4c0(void);
 

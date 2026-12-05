@@ -23,7 +23,7 @@ s32 UnkStruct_02148934::func_v9() {
 
 BOOL UnkStruct_02148934::func_v20() {
     AdvanceCurrentFunc(0);
-    mUnk_48c.mUnk_4c = mUnk_500;
+    mUnk_48c.mAngle = mUnk_500;
     mUnk_48c.func_v2();
     func_ov000_0209adb0(0);
     return 1;

@@ -29,7 +29,7 @@ BOOL UnkStruct_02188fe8::func_v20() {
             s16 v4 = v2->mUnk_0c + mUnk_9c.mUnk_08;
             if (v4 >= -0x3f00 && v4 <= 0x3f00) {
                 v1->func_0201c080();
-                v1->mUnk_4c = v4;
+                v1->mAngle = v4;
                 v1->func_v2();
             } else {
                 v1->func_0201c01c();

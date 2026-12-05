@@ -139,9 +139,9 @@ BOOL UnkStruct_0212497c::func_ov130_021247e4(s32 a) {
     }
     s32 v1 = 0;
     s32 v2 = 0;
-    if (data_0208b4c8[a].mUnk_00 != 0) {
-        s32 v3 = data_0208b4c8[a].mUnk_02 - mUnk_04;
-        s32 v4 = data_0208b4c8[a].mUnk_03 - mUnk_06;
+    if (data_0208b4c8[a].mDown != 0) {
+        s32 v3 = data_0208b4c8[a].mX - mUnk_04;
+        s32 v4 = data_0208b4c8[a].mY - mUnk_06;
         if (v3 >= -mUnk_08 && v3 <= mUnk_08 && v4 >= -mUnk_0a && v4 <= mUnk_0a) {
             v2 = 1;
         }

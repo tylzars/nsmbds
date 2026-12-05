@@ -66,8 +66,8 @@ public:
     virtual void func_v12();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    void func_ov097_02185830(s32 a);
-    void func_ov097_021857b4();
+    void SetState(s32 a);
+    void AdvanceState();
     void func_ov097_0218585c();
     void func_ov097_021859b8();
     void func_ov097_021859bc();
@@ -77,16 +77,16 @@ public:
     void func_ov097_02185b28();
     void func_ov097_02185b74();
 
-    /* 3f4 */ UnkStruct_020030a4 mUnk_3f4[11];
-    /* 8c4 */ UnkStruct_020030d8 mUnk_8c4[12];
-    /* 954 */ UnkStruct_020030d8 mUnk_954[12];
+    /* 3f4 */ UnkStruct_020030a4 mSegments[11];
+    /* 8c4 */ UnkStruct_020030d8 mPoints[12];
+    /* 954 */ UnkStruct_020030d8 mPointRanges[12];
     /* 9e4 */ UnkStruct_0201da28 mUnk_9e4;
     /* a04 */ UnkStruct_02018b68 mUnk_a04;
     /* a0c */ u32 mUnk_a0c[2];
     /* a14 */ u32 mUnk_a14;
-    /* a18 */ Unk02188844Fn mUnk_a18;
-    /* a20 */ s32 mUnk_a20;
-    /* a24 */ s32 mUnk_a24;
+    /* a18 */ Unk02188844Fn mStateFunc;
+    /* a20 */ s32 mState;
+    /* a24 */ s32 mEnterPending;
     /* a28 */ s32 mUnk_a28;
     /* a2c */ u8 mUnk_a2c;
     /* a2d */ u8 pad_a2d[3];
@@ -143,17 +143,17 @@ public:
     /* 53d */ u8 pad_53d[3];
 };
 
-extern Unk02188844Fn data_ov097_02188bc0[];
-extern Unk02188844Fn data_ov097_02188be0[];
+extern Unk02188844Fn gStateEnterFuncsOv097[];
+extern Unk02188844Fn gStateAdvanceFuncsOv097[];
 extern Unk0218629cFn data_ov097_02188950;
 extern Unk0218629cFn data_ov097_02188958;
 extern Unk0218629cFn data_ov097_02188960;
 extern Unk0218629cFn data_ov097_02188968;
 extern s32 data_ov097_021887f0[2];
-extern const Unk021885b0 data_ov097_021885b0[12];
-extern const Unk021885b0 data_ov097_02188640[12];
-extern const Unk021885b0 *data_ov097_02188808[2];
-extern const u16 data_ov097_021886d0[3];
+extern const Unk021885b0 gPointsPositiveY[12];
+extern const Unk021885b0 gPointsNegativeY[12];
+extern const Unk021885b0 *gPointTables[2];
+extern const u16 gFileIdsOv097[3];
 extern const s32 data_ov097_021886d8[3];
 extern Unk02188c00 data_ov097_02188c00[14];
 extern Unk02188c70 data_ov097_02188c70[14];
@@ -188,8 +188,8 @@ public:
     void func_ov097_021880e4(s32 a, s32 b);
     void func_ov097_021881cc();
     s32 func_ov097_021881fc(s32 *a, s32 *b, s32 *c);
-    void func_ov097_02188294(s32 a);
-    BOOL func_ov097_021882d0(Unk02188aacFn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02188aacFn a, s32 b);
     void func_ov097_021883b4(NNSG3dSbcCallBackFunc a);
     void func_ov097_02188460(void *a);
     BOOL func_ov097_02187ef4(s32 a);
@@ -199,7 +199,7 @@ public:
     /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
     /* 504 */ UnkStruct_020ea010 mUnk_504;
     /* 578 */ UnkStruct_020391f8 mUnk_578;
-    /* 584 */ Unk02188aacFn mUnk_584;
+    /* 584 */ Unk02188aacFn mCurrentFunc;
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s16 mUnk_590;
     /* 592 */ s16 mUnk_592;
@@ -209,8 +209,8 @@ public:
     /* 59a */ s16 mUnk_59a;
     /* 59c */ s16 mUnk_59c;
     /* 59e */ s16 mUnk_59e;
-    /* 5a0 */ s8 mUnk_5a0;
+    /* 5a0 */ s8 mCurrentFuncStep;
     /* 5a1 */ u8 mUnk_5a1;
     /* 5a2 */ u8 mUnk_5a2;
-    /* 5a3 */ u8 mUnk_5a3;
+    /* 5a3 */ u8 mTimer;
 };

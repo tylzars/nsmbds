@@ -27,11 +27,11 @@
 #include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 k) {
-    return data_0208b4c8[k].mUnk_02;
+    return data_0208b4c8[k].mX;
 }
 
 static inline s32 func_ov129_020f4128_inline2(s32 k) {
-    return data_0208b4c8[k].mUnk_03;
+    return data_0208b4c8[k].mY;
 }
 
 s32 data_ov129_0211a93c[3] = {0x27, 0x1d, 0x2f};
@@ -376,12 +376,12 @@ void UnkStruct_020f0ae8::func_ov129_020f44f8(s32 a) {
 
 void UnkStruct_020f0ae8::func_ov129_020f4128(s32 a) {
     u32 v1 = mUnk_188[a].mUnk_3c;
-    if (data_0208b4c8[v1].mUnk_00) {
+    if (data_0208b4c8[v1].mDown) {
         s32 b;
         s32 c;
         if (v1 == 0) {
-            c = data_0208b4c8[v1].mUnk_02;
-            b = data_0208b4c8[v1].mUnk_03;
+            c = data_0208b4c8[v1].mX;
+            b = data_0208b4c8[v1].mY;
             c = c - (mUnk_188[a].mUnk_10 >> 12);
             b = b - (mUnk_188[a].mUnk_14 >> 12);
             if (b >= 184) {
@@ -391,9 +391,9 @@ void UnkStruct_020f0ae8::func_ov129_020f4128(s32 a) {
                 b = 8;
             }
         } else {
-            c = 256 - data_0208b4c8[v1].mUnk_02;
+            c = 256 - data_0208b4c8[v1].mX;
             c = c - (mUnk_188[a].mUnk_10 >> 12);
-            b = -(data_0208b4c8[v1].mUnk_03 + 32);
+            b = -(data_0208b4c8[v1].mY + 32);
             b = b - (mUnk_188[a].mUnk_14 >> 12);
             if (b >= -40) {
                 b = -40;
@@ -489,7 +489,7 @@ void UnkStruct_020f0ae8::func_ov129_020f4128(s32 a) {
 void UnkStruct_020f0ae8::func_ov129_020f4038(s32 a) {
     for (s32 i = 0; i < 2; i++) {
         s32 v1 = 0;
-        if (data_0208b4c8[i].mUnk_00) {
+        if (data_0208b4c8[i].mDown) {
             if (data_0208b4c8[i].mUnk_01) {
                 v1 = 1;
             }
@@ -499,11 +499,11 @@ void UnkStruct_020f0ae8::func_ov129_020f4038(s32 a) {
                 s32 b;
                 s32 c;
                 if (i == 0) {
-                    b = data_0208b4c8[i].mUnk_02 - (mUnk_188[a].mUnk_00 >> 12);
-                    c = data_0208b4c8[i].mUnk_03 - (mUnk_188[a].mUnk_04 >> 12);
+                    b = data_0208b4c8[i].mX - (mUnk_188[a].mUnk_00 >> 12);
+                    c = data_0208b4c8[i].mY - (mUnk_188[a].mUnk_04 >> 12);
                 } else {
-                    b = (256 - data_0208b4c8[i].mUnk_02) - (mUnk_188[a].mUnk_00 >> 12);
-                    c = (-32 - data_0208b4c8[i].mUnk_03) - (mUnk_188[a].mUnk_04 >> 12);
+                    b = (256 - data_0208b4c8[i].mX) - (mUnk_188[a].mUnk_00 >> 12);
+                    c = (-32 - data_0208b4c8[i].mY) - (mUnk_188[a].mUnk_04 >> 12);
                 }
                 mUnk_188[a].mUnk_39 = 1;
                 mUnk_188[a].mUnk_10 = b << 12;

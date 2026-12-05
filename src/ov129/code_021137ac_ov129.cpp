@@ -205,8 +205,8 @@ s32 UnkStruct_0211baac::func_v9() {
     v1.y = 0;
     v1.z = -4088;
     v1.func_02045808(-0x4000);
-    reg_G3_LIGHT_VECTOR = ((s16) v1.x >> 3 & 0x3ff) | (((s16) v1.y >> 3 & 0x3ff) << 10) |
-                          (((s16) v1.z >> 3 & 0x3ff) << 20);
+    reg_G3_LIGHT_VECTOR =
+        ((s16) v1.x >> 3 & 0x3ff) | (((s16) v1.y >> 3 & 0x3ff) << 10) | (((s16) v1.z >> 3 & 0x3ff) << 20);
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
     if (data_ov127_020b6f48 == 1) {
@@ -257,7 +257,7 @@ s32 UnkStruct_0211baac::func_v6() {
 }
 
 static inline BOOL func_ov129_02114414_inline(u32 n) {
-    if (data_0208b4c8[n].mUnk_00 != 0 && data_0208b4c8[n].mUnk_01 != 0) {
+    if (data_0208b4c8[n].mDown != 0 && data_0208b4c8[n].mUnk_01 != 0) {
         return TRUE;
     }
     return FALSE;
@@ -276,17 +276,17 @@ void UnkStruct_0211baac::func_ov129_02114414() {
             }
             BOOL v10 = func_ov129_02114414_inline(i);
             if (v10 != 0) {
-                mUnk_29f8[i].mUnk_00 = data_0208b4c8[i].mUnk_02;
+                mUnk_29f8[i].mUnk_00 = data_0208b4c8[i].mX;
                 mUnk_2a08[i].mUnk_00 = mUnk_29f8[i].mUnk_00;
-                mUnk_29f8[i].mUnk_02 = data_0208b4c8[i].mUnk_03;
+                mUnk_29f8[i].mUnk_02 = data_0208b4c8[i].mY;
                 mUnk_2a08[i].mUnk_02 = mUnk_29f8[i].mUnk_02;
                 mUnk_2c1c[i] = 1;
                 mUnk_29e4 = 0;
             }
             if (mUnk_2c1c[i] == 1) {
-                if (data_0208b4c8[i].mUnk_00 != 0) {
-                    s32 v6 = data_0208b4c8[i].mUnk_02;
-                    s32 v7 = data_0208b4c8[i].mUnk_03;
+                if (data_0208b4c8[i].mDown != 0) {
+                    s32 v6 = data_0208b4c8[i].mX;
+                    s32 v7 = data_0208b4c8[i].mY;
                     s32 v8;
                     s32 v9;
                     s32 v12;
@@ -308,7 +308,7 @@ void UnkStruct_0211baac::func_ov129_02114414() {
                     mUnk_29e4 = func_ov130_02123120(mUnk_29e4, 1, 319, 2, 0,
                                                     func_ov130_02123200(mUnk_29f8[i].mUnk_00 << 12), 0, 0);
                 } else {
-                    BOOL v14 = data_0208b4c8[i].mUnk_00 == 0 && data_0208b4c8[i].mUnk_01 != 0;
+                    BOOL v14 = data_0208b4c8[i].mDown == 0 && data_0208b4c8[i].mUnk_01 != 0;
                     if (v14 != 0) {
                         mUnk_2c20[i] = 1;
                     }

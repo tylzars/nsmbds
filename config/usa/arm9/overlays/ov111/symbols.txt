@@ -9,12 +9,12 @@ _ZN18UnkStruct_0218a52c19func_ov111_02189e98Ev kind:function(arm,size=0x28c) add
 _ZN18UnkStruct_0218a52c19func_ov111_0218a124Ev kind:function(arm,size=0x3c) addr:0x0218a124
 _ZN18UnkStruct_0218a52c19func_ov111_0218a160Ev kind:function(arm,size=0x54) addr:0x0218a160
 _ZN18UnkStruct_0218a52c19func_ov111_0218a1b4Ev kind:function(arm,size=0xcc) addr:0x0218a1b4
-_ZN18UnkStruct_0218a52c19func_ov111_0218a280Ev kind:function(arm,size=0x48) addr:0x0218a280
-_ZN18UnkStruct_0218a52c19func_ov111_0218a2c8EPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a2c8
+_ZN18UnkStruct_0218a52c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0218a280
+_ZN18UnkStruct_0218a52c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0218a2c8
 _Z19func_ov111_0218a354v kind:function(arm,size=0x64) addr:0x0218a354
 _ZN18UnkStruct_0218a640D1Ev kind:function(arm,size=0x60) addr:0x0218a3b8
 _ZN18UnkStruct_0218a640D0Ev kind:function(arm,size=0x68) addr:0x0218a418
-data_ov111_0218a480 kind:data(any) addr:0x0218a480
+gHeightLimits kind:data(any) addr:0x0218a480
 __sinit_ov111_0218a490 kind:function(arm,size=0x68) addr:0x0218a490
 .p__sinit_ov111_0218a490 kind:data(word) addr:0x0218a4f8
 @5195 kind:data(any) addr:0x0218a500 local
@@ -24,5 +24,5 @@ data_ov111_0218a518 kind:data(any) addr:0x0218a518 ambiguous
 _ZTV18UnkStruct_0218a640 kind:data(word[69]) addr:0x0218a638
 data_ov111_0218a760 kind:bss addr:0x0218a760
 data_ov111_0218a768 kind:bss addr:0x0218a768
-data_ov111_0218a770 kind:bss(size=0x8) addr:0x0218a770
+gDefaultFuncEntryOv111 kind:bss(size=0x8) addr:0x0218a770
 _ZTV18UnkStruct_0218a52c kind:data(any) addr:0x0218a524

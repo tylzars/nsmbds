@@ -55,12 +55,12 @@ void func_ov128_020bfce0(void) {
     if (data_ov128_02104874 == 0 && data_ov128_02104860 != 0) {
         u8 a = data_0208b4c4;
         BOOL b = 0;
-        if (data_0208b4c8[a].mUnk_00 != 0) {
+        if (data_0208b4c8[a].mDown != 0) {
             b = data_0208b4c8[a].mUnk_01 != 0;
         }
         if (b != 0) {
-            s32 c = data_0208b4c8[a].mUnk_02;
-            s32 d = data_0208b4c8[a].mUnk_03;
+            s32 c = data_0208b4c8[a].mX;
+            s32 d = data_0208b4c8[a].mY;
             if (c < 64 && d < 80) {
                 func_ov128_020bf984();
             }

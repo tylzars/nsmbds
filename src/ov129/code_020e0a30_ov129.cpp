@@ -25,7 +25,7 @@ extern s32 data_ov129_02119d9c[2];
 Unk02118e0c data_ov129_02119e1c = {(void *) func_ov129_020e4064, 0x1660166, 1, 0xe, data_ov129_02119d9c};
 
 static inline BOOL func_ov129_020e37f8_inline(s32 a) {
-    if (data_0208b4c8[a].mUnk_00 != 0 && data_0208b4c8[a].mUnk_01 != 0) {
+    if (data_0208b4c8[a].mDown != 0 && data_0208b4c8[a].mUnk_01 != 0) {
         return 1;
     }
     return 0;
@@ -36,7 +36,7 @@ BOOL UnkStruct_020e0a30::func_ov129_020e37f8(s32 a) {
         return 0;
     }
     if (func_ov129_020e37f8_inline(a)) {
-        UnkStruct_020391e8 v2(data_0208b4c8[a].mUnk_02 << 12, data_0208b4c8[a].mUnk_03 << 12);
+        UnkStruct_020391e8 v2(data_0208b4c8[a].mX << 12, data_0208b4c8[a].mY << 12);
         UnkStruct_020391e8 v3 = *&mUnk_0afc->mUnk_18[0];
         if (mUnk_0afc->func_ov129_020e1ce4() && mUnk_0afc->func_ov129_020e1ca4(&v2)) {
             mUnk_0b00 = 1;

@@ -6,27 +6,25 @@
 
 class UnkStruct_0217e228 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0217e228() {
-    }
+    UnkStruct_0217e228() {}
     virtual ~UnkStruct_0217e228();
     virtual s32 func_v0();
     virtual s32 func_v9();
     virtual BOOL func_v20();
     void func_ov091_0217de34();
-    void func_ov091_0217de70();
-    void func_ov091_0217dec8();
-    void func_ov091_0217e0b4();
+    void SetSegmentEnds();
+    void InitSegments();
+    void ComputeWaveValues();
 
-    /* 3f4 */ s32 mUnk_3f4[33];
-    /* 478 */ UnkStruct_020030a4 mUnk_478[32];
-    /* 1278 */ u16 mUnk_1278;
+    /* 3f4 */ s32 mWaveValues[33];
+    /* 478 */ UnkStruct_020030a4 mSegments[32];
+    /* 1278 */ u16 mWaveAngle;
     /* 127a */ u8 pad_127a[2];
 };
 
 class UnkStruct_0217e348 : public UnkStruct_0217e228 {
 public:
-    UnkStruct_0217e348() {
-    }
+    UnkStruct_0217e348() {}
     virtual ~UnkStruct_0217e348() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();

@@ -608,9 +608,9 @@ void UnkStruct_021570b0::func_ov052_02157cd8() {
     BOOL b;
     mUnk_220.func_02017a90();
     if ((data_02087650[data_02087634].mPressedBits & 2) != 0 ||
-        ((data_0208b4c8[data_0208b4c4].mUnk_00 != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
-         RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mUnk_02,
-                                 data_0208b4c8[data_0208b4c4].mUnk_03) == 2)) {
+        ((data_0208b4c8[data_0208b4c4].mDown != 0 && data_0208b4c8[data_0208b4c4].mUnk_01 != 0 ? 1 : 0) &&
+         RectTableFindContaining(data_02085884[1], data_0208b4c8[data_0208b4c4].mX, data_0208b4c8[data_0208b4c4].mY) ==
+             2)) {
         mUnk_17f = 1;
         mUnk_64[2].func_ov052_0215727c();
         func_ov052_02158de4(&data_ov052_0215caa4, 30, 1);

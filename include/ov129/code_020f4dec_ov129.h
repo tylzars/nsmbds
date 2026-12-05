@@ -166,8 +166,7 @@ extern void *data_ov129_02120370[];
 
 class UnkStruct_020f53e4 : public UnkStruct_020b9698 {
 public:
-    UnkStruct_020f53e4() {
-    }
+    UnkStruct_020f53e4() {}
     virtual ~UnkStruct_020f53e4();
     virtual s32 func_v0();
     virtual s32 func_v6();
@@ -253,11 +252,11 @@ public:
     /* 14c0 */ u8 mUnk_14c0;
     /* 14c1 */ u8 mUnk_14c1;
     /* 14c2 */ u8 pad_14c2[0x2];
-    /* 14c4 */ s32 mUnk_14c4;
+    /* 14c4 */ s32 mState;
     /* 14c8 */ s32 mUnk_14c8;
     /* 14cc */ s32 mUnk_14cc;
     /* 14d0 */ u16 mUnk_14d0[4];
-    /* 14d8 */ u16 mUnk_14d8;
+    /* 14d8 */ u16 mStateTimer;
     /* 14da */ u16 mUnk_14da;
     /* 14dc */ u16 mUnk_14dc;
     /* 14de */ u16 mUnk_14de;

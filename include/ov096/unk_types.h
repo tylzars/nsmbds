@@ -65,8 +65,7 @@ public:
 
 class UnkStruct_0218a710 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218a710() {
-    }
+    virtual ~UnkStruct_0218a710() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
     virtual s32 func_v9();
@@ -96,8 +95,7 @@ public:
 
 class UnkStruct_021256bcD : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_021256bcD() {
-    }
+    virtual ~UnkStruct_021256bcD() {}
     BOOL func_v66();
 };
 
@@ -124,8 +122,8 @@ public:
     BOOL func_ov096_02185f3c(s32 a);
     void func_ov096_0218626c();
     void func_ov096_021863d0();
-    void func_ov096_02186404(s32 a);
-    BOOL func_ov096_02186438(Unk02188054FnA a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02188054FnA a, s32 b);
     void func_ov096_0218650c();
     void func_ov096_02186614();
     void func_ov096_02186618();
@@ -145,16 +143,15 @@ public:
     /* 484 */ UnkStruct_020daf10 mUnk_484;
     /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
-    /* 6f0 */ Unk02188054FnA mUnk_6f0;
+    /* 6f0 */ Unk02188054FnA mCurrentFunc;
     /* 6f8 */ UnkStruct_020ea010 mUnk_6f8;
     /* 76c */ UnkStruct_02039208 mUnk_76c;
     /* 77c */ s32 mUnk_77c;
     /* 780 */ s16 mUnk_780;
     /* 782 */ s16 mUnk_782;
-    /* 784 */ s8 mUnk_784;
+    /* 784 */ s8 mCurrentFuncStep;
     /* 785 */ u8 mUnk_785;
 };
-
 
 class UnkStruct_0218821c;
 
@@ -178,11 +175,11 @@ public:
     BOOL func_ov096_02187b5c(s32 a);
     BOOL func_ov096_02187c38(s32 a);
     BOOL func_ov096_02187cb0();
-    void func_ov096_02187d08(Unk0218821cFn a, s32 b);
+    void SetCurrentFunc(Unk0218821cFn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ Unk0218821cFn mUnk_484;
-    /* 48c */ s16 mUnk_48c;
+    /* 484 */ Unk0218821cFn mCurrentFunc;
+    /* 48c */ s16 mCurrentFuncStep;
     /* 48e */ u8 pad_48e[2];
     /* 490 */ s32 mUnk_490;
     /* 494 */ s32 mUnk_494;
@@ -200,7 +197,6 @@ public:
     /* 4ab */ u8 mUnk_4ab;
     /* 4ac */ UnkStruct_020030e8 mUnk_4ac;
 };
-
 
 BOOL func_ov010_020daecc(void);
 Unk02022cb4 *func_ov010_020db1e0(u32 a);

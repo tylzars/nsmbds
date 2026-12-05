@@ -188,8 +188,8 @@ void UnkStruct_021863d8::func_ov097_02186b70() {
 }
 
 BOOL UnkStruct_021863d8::func_ov097_02186bbc() {
-    const u16 *v2 = data_ov097_021886d0;
-    const u16 *v3 = &data_ov097_021886d0[3];
+    const u16 *v2 = gFileIdsOv097;
+    const u16 *v3 = &gFileIdsOv097[3];
     UnkStruct_02018b68 *v1 = mUnk_00;
     do {
         if (!v1++->func_02018bc8(func_02009cb4(*v2))) {
@@ -201,12 +201,12 @@ BOOL UnkStruct_021863d8::func_ov097_02186bbc() {
 }
 
 void UnkStruct_021863d8::func_ov097_02186c0c() {
-    const u16 *v1 = data_ov097_021886d0;
-    const u16 *v2 = &data_ov097_021886d0[3];
+    const u16 *v1 = gFileIdsOv097;
+    const u16 *v2 = &gFileIdsOv097[3];
     do {
         func_02009c64(*v1, 0);
         v1++;
     } while (v1 < v2);
 }
 
-const u16 data_ov097_021886d0[3] = {0x546, 0x547, 0x548};
+const u16 gFileIdsOv097[3] = {0x546, 0x547, 0x548};

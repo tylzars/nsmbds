@@ -25,7 +25,7 @@
 #include "code_02066e98.h"
 #include "main/code_02021108.h"
 
-const u32 data_ov090_02184bc0[] = {0x536, 0x532};
+const u32 gFileIdsOv090[] = {0x536, 0x532};
 
 static inline void func_ov090_0217db60_inline1(s16 s, s16 t) {
     reg_G3_TEXCOORD = (u16) s | ((u16) t << 16);
@@ -132,7 +132,7 @@ void func_ov090_0217ec44(void) {
 }
 
 BOOL UnkStruct_0217e9fc::func_ov090_0217ec10(u32 a) {
-    return mUnk_00.func_02018bc8(func_02009cb4(data_ov090_02184bc0[a])) != 0;
+    return mUnk_00.func_02018bc8(func_02009cb4(gFileIdsOv090[a])) != 0;
 }
 
 void UnkStruct_0217e9fc::func_ov090_0217ebf4(s32 a) {
