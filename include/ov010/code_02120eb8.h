@@ -44,10 +44,6 @@ public:
     /* 395 */ u8 pad_395[3];
 };
 
-extern Unk021291d0Fn data_ov010_0212919c;
-extern Unk021291d0Fn data_ov010_021291a4;
-extern Unk021291d0Fn data_ov010_021291ac;
-extern Unk021291d0Fn data_ov010_021291b4;
 
 UnkStruct_021291d0 *func_ov010_021213e0(void);
 BOOL func_ov010_02121388(void);

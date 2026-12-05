@@ -1099,7 +1099,6 @@ extern Unk02170568Fn data_ov054_0217261c;
 extern Unk021706acFn data_ov054_02172624;
 extern Unk020ab18cA data_ov054_02170544;
 extern Unk020ab18cA data_ov054_02170688;
-extern Unk0217199cFn data_ov054_021703d4;
 
 typedef struct Unk0216e294 {
     /* 00 */ u32 mUnk_00;

@@ -48,10 +48,6 @@ public:
 extern Unk021271f0Fn data_ov010_0212acdc;
 extern Unk020a47a0 data_ov010_02122568;
 extern Unk020a47a0 data_ov010_02122584;
-extern Unk020f6528Fn data_ov010_021272fc;
-extern Unk020f6528Fn data_ov010_02127304;
-extern Unk020f6528Fn data_ov010_0212730c;
-extern Unk020f6528Fn data_ov010_02127314;
 extern u32 data_ov010_021225a0[6];
 extern u8 data_ov010_021225f8[];
 extern u8 data_ov010_02122630[];
