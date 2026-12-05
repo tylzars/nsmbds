@@ -4,10 +4,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
 #include "main/code_02012638.h"
-
-extern char SDK_OVERLAY_OV010_ID[];
-extern char SDK_OVERLAY_OV011_ID[];
-extern char SDK_OVERLAY_OV052_ID[];
+#include "overlay_ids.h"
 
 s32 data_02039678 = 1;
 Unk0203967c data_0203967c = {func_02003844, 0x80001};

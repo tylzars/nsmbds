@@ -6,9 +6,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
-
-extern char SDK_OVERLAY_OV000_ID[];
-extern char SDK_OVERLAY_OV001_ID[];
+#include "overlay_ids.h"
 
 const u32 data_02026248[4] = {0x1000, 0x0, 0x0, 0x1000};
 

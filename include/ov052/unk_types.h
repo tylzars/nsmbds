@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "overlay_ids.h"
 #include "main/unk_types.h"
 #include "main/code_020018ec.h"
 #include "main/code_02003bf8.h"
@@ -458,17 +459,6 @@ public:
     /* 210 */ u8 mUnk_210[2];
     /* 212 */ u8 pad_212[0x2];
 };
-
-extern "C" {
-extern char SDK_OVERLAY_OV010_ID[];
-extern char SDK_OVERLAY_OV011_ID[];
-extern char SDK_OVERLAY_OV020_ID[];
-extern char SDK_OVERLAY_OV052_ID[];
-extern char SDK_OVERLAY_OV022_ID[];
-extern char SDK_OVERLAY_OV032_ID[];
-extern char SDK_OVERLAY_OV042_ID[];
-extern char SDK_OVERLAY_OV053_ID[];
-}
 
 extern u8 data_ov052_0215c884;
 

@@ -15,8 +15,7 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
-
-extern char SDK_OVERLAY_OV130_ID[];
+#include "overlay_ids.h"
 
 #pragma thumb on
 extern "C" u8 data_0203cfe4[8] = "Mario2d";
