@@ -432,7 +432,7 @@ void func_ov129_020ba284(void) {
     s32 y;
     s32 k = 0;
     s32 r;
-    *((vu32 *) 0x04001000) = *((vu32 *) 0x04001000) & ~0x60 | 0x20;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x60 | 0x20;
     for (a = 0; a < 128; a++) {
         data_ov129_021214d8[a].mUnk_00 = 0;
         data_ov129_021214d8[a].mUnk_04 = 0;

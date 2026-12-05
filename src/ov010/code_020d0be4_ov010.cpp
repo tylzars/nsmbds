@@ -69,8 +69,8 @@ void UnkStruct_020a4820::func_ov010_020d4f50(UnkStruct_020a4820 *b) {
             return;
         }
         v2->mUnk_5bf = 1;
-        s32 v5 = *((s32 *) ((u8 *) v2 + 0x194));
-        s32 v6 = *((s32 *) ((u8 *) v2 + 0x16c));
+        s32 v5 = v2->mUnk_120.mUnk_64[4];
+        s32 v6 = v2->mUnk_120.mUnk_3c[4];
         if (v5 >= 0) {
             return;
         }

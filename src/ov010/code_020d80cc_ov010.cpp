@@ -354,9 +354,9 @@ BOOL UnkStruct_ov010_02125228::func_ov010_020d93b4() {
             } else {
                 s16 v6;
                 if (v4 & 0x400) {
-                    v6 = *(s16 *) ((u8 *) this + 0x2b4);
+                    v6 = mUnk_288.mUnk_2c;
                 } else {
-                    v6 = *(s16 *) ((u8 *) this + 0x25c);
+                    v6 = mUnk_1d0.mUnk_8c;
                 }
                 u16 v7 = v6 < 0 ? (s16) -v6 : v6;
                 if (v7 >= 0x2d16) {

@@ -11,17 +11,17 @@ void UnkStruct_ov057_021726c0::func_ov057_021726c0(UnkStruct_02039208 *a, s32 b)
     s32 v3 = b << 10 >> 16;
     s32 v1 = (u16) v3 << 16;
     s32 v4 = b << 8 >> 16;
-    *((vu32 *) 0x04000500) = 1;
-    *((vu32 *) 0x04000488) = 0;
-    *((vu32 *) 0x0400048c) = v1 | 0xfe00u;
-    *((vu32 *) 0x0400048c) = 0;
-    *((vu32 *) 0x04000488) = (u32) ((u16) v4 << 16);
-    *((vu32 *) 0x04000494) = 0xfe00;
-    *((vu32 *) 0x04000488) = (u32) ((u16) v4 << 16) | 0x100;
-    *((vu32 *) 0x04000494) = 0x200;
-    *((vu32 *) 0x04000488) = 0x100;
-    *((vu32 *) 0x04000494) = v1 | (u32) 0x200;
-    *((vu32 *) 0x04000504) = 0;
+    reg_G3_BEGIN_VTXS = 1;
+    reg_G3_TEXCOORD = 0;
+    reg_G3_VTX_16 = v1 | 0xfe00u;
+    reg_G3_VTX_16 = 0;
+    reg_G3_TEXCOORD = (u32) ((u16) v4 << 16);
+    reg_G3_VTX_XY = 0xfe00;
+    reg_G3_TEXCOORD = (u32) ((u16) v4 << 16) | 0x100;
+    reg_G3_VTX_XY = 0x200;
+    reg_G3_TEXCOORD = 0x100;
+    reg_G3_VTX_XY = v1 | (u32) 0x200;
+    reg_G3_END_VTXS = 0;
 }
 
 void UnkStruct_ov057_021726c0::func_ov057_0217278c() {

@@ -490,31 +490,31 @@ void func_ov010_020f438c(Unk020daf10A **a, UnkStruct_02039208 *b, s32 c, u32 d, 
     s32 v4 = b->y;
     s32 v5 = b->x;
     s32 f;
-    *((vu32 *) 0x04000470) = v5;
-    *((vu32 *) 0x04000470) = v4;
-    *((vu32 *) 0x04000470) = v3;
-    *((vu32 *) 0x0400046c) = 0x40000;
-    *((vu32 *) 0x0400046c) = 0x40000;
-    *((vu32 *) 0x0400046c) = 0x40000;
+    reg_G3_MTX_TRANS = v5;
+    reg_G3_MTX_TRANS = v4;
+    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_SCALE = 0x40000;
+    reg_G3_MTX_SCALE = 0x40000;
+    reg_G3_MTX_SCALE = 0x40000;
     func_ov010_020f5ee0();
-    *((vu32 *) 0x040004a4) = d << 16 | 0x80;
+    reg_G3_POLYGON_ATTR = d << 16 | 0x80;
     func_ov010_020f5eb4();
     for (v1 = 0; v1 < 0x5800; v1 += 0x400) {
         for (v2 = 0; v2 < 0x7000; v2 += 0x400) {
             if (*a != 0) {
                 func_ov010_020f5d4c(*a);
-                *((vu32 *) 0x04000500) = 1;
-                *((vu32 *) 0x04000488) = 0;
+                reg_G3_BEGIN_VTXS = 1;
+                reg_G3_TEXCOORD = 0;
                 f = v1 + 0x400;
-                *((vu32 *) 0x0400048c) = (u16) v2 | (u16) ((s16) f) << 16;
-                *((vu32 *) 0x0400048c) = 0;
-                *((vu32 *) 0x04000488) = 0x1000000;
-                *((vu32 *) 0x04000494) = (u16) v1 << 16 | (u16) v2;
-                *((vu32 *) 0x04000488) = 0x01000100;
-                *((vu32 *) 0x04000494) = (u16) v1 << 16 | (u16) ((s16) (v2 + 0x400));
-                *((vu32 *) 0x04000488) = 0x100;
-                *((vu32 *) 0x04000494) = (u16) ((s16) (v2 + 0x400)) | (u16) ((s16) f) << 16;
-                *((vu32 *) 0x04000504) = 0;
+                reg_G3_VTX_16 = (u16) v2 | (u16) ((s16) f) << 16;
+                reg_G3_VTX_16 = 0;
+                reg_G3_TEXCOORD = 0x1000000;
+                reg_G3_VTX_XY = (u16) v1 << 16 | (u16) v2;
+                reg_G3_TEXCOORD = 0x01000100;
+                reg_G3_VTX_XY = (u16) v1 << 16 | (u16) ((s16) (v2 + 0x400));
+                reg_G3_TEXCOORD = 0x100;
+                reg_G3_VTX_XY = (u16) ((s16) (v2 + 0x400)) | (u16) ((s16) f) << 16;
+                reg_G3_END_VTXS = 0;
             }
             a++;
         }

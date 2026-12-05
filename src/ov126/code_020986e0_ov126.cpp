@@ -190,7 +190,7 @@ s32 UnkStruct_0209a850::func_v2() {
         case 2:
             func_ov126_02099700();
         case 3:
-            *((vu16 *) 0x0400100c) = mUnk_404.mUnk_0e << 14 | *((vu16 *) 0x0400100c) & 0x43 | mUnk_404.mUnk_07 << 7 |
+            reg_G2S_DB_BG2CNT = mUnk_404.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 | mUnk_404.mUnk_07 << 7 |
                                      mUnk_404.mUnk_08 << 8 | mUnk_404.mUnk_02 << 2;
             break;
     }

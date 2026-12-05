@@ -111,24 +111,24 @@ static inline void func_ov099_vtx_inline(s32 a, s16 b, s16 c) {
 
 s32 UnkStruct_02186384::func_v9() {
     NNS_G3dGeFlushBuffer();
-    *((vu32 *) 0x04000444) = 0;
+    reg_G3_MTX_PUSH = 0;
     G3_LoadMtx43(&data_02085b20);
     s32 i = 0;
     s32 v1 = mUnk_5c.x;
     s32 v3 = mUnk_5c.z;
     s32 v2 = mUnk_5c.y;
-    *((vu32 *) 0x04000470) = v1 - 0x30000;
-    *((vu32 *) 0x04000470) = v2;
-    *((vu32 *) 0x04000470) = v3;
-    *((vu32 *) 0x0400046c) = 0x100000;
-    *((vu32 *) 0x0400046c) = 0x100000;
-    *((vu32 *) 0x0400046c) = 0x100000;
-    *((vu32 *) 0x040004c0) = 0xc318;
-    *((vu32 *) 0x040004c4) = 0;
-    *((vu32 *) 0x040004a8) = mUnk_488;
-    *((vu32 *) 0x040004ac) = mUnk_48c;
-    *((vu32 *) 0x040004a4) = 0x1f00c0;
-    *((vu32 *) 0x04000500) = 3;
+    reg_G3_MTX_TRANS = v1 - 0x30000;
+    reg_G3_MTX_TRANS = v2;
+    reg_G3_MTX_TRANS = v3;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_MTX_SCALE = 0x100000;
+    reg_G3_DIF_AMB = 0xc318;
+    reg_G3_SPE_EMI = 0;
+    reg_G3_TEXIMAGE_PARAM = mUnk_488;
+    reg_G3_TEXPLTT_BASE = mUnk_48c;
+    reg_G3_POLYGON_ATTR = 0x1f00c0;
+    reg_G3_BEGIN_VTXS = 3;
     s64 c = (s32) ((s64) (0x1000 - mUnk_ec.y) * 0x20000 + 0x800 >> 12);
     s32 d = 0;
     i = 0;
@@ -147,8 +147,8 @@ s32 UnkStruct_02186384::func_v9() {
             i++;
         } while (i < 9);
     }
-    *((vu32 *) 0x04000504) = d;
-    *((vu32 *) 0x04000448) = 1;
+    reg_G3_END_VTXS = d;
+    reg_G3_MTX_POP = 1;
     return 1;
 }
 

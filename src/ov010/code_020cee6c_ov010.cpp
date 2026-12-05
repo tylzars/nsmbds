@@ -55,8 +55,8 @@ void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if (v1->mUnk_0c == 0xf0) {
         return;
     }
-    s32 v3 = *(s32 *) ((u8 *) v1 + 0x194);
-    s32 v4 = *(s32 *) ((u8 *) v1 + 0x16c);
+    s32 v3 = v1->mUnk_120.mUnk_64[4];
+    s32 v4 = v1->mUnk_120.mUnk_3c[4];
     if (v3 < 0) {
         return;
     }
