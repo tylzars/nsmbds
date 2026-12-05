@@ -83,7 +83,7 @@ void func_020247c8(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g) {
     j = (f & 0xc000) >> 14;
     c = (u32) (c - (func_020247a8(j, (s32) (((u32) f & 0xc0000000) >> 30)) >> 1));
     c = (u32) c;
-    k = func_020247c8_inline((s32) (((u32) f & 0xc0000000) >> 30), (s64) j, b);
+    k = func_020247c8_inline(((u32) f & 0xc0000000) >> 30, (s64) j, b);
     i->mUnk_00 = k | (f | c & 0xff);
     i->mUnk_04 = e << 12 | (d | g << 10);
     *h = *h + 1;

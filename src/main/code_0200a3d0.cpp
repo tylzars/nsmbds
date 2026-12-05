@@ -43,17 +43,17 @@ BOOL func_0200ace4(const Unk0200ace4 *a, const Unk0200ace4 *b, s32 c) {
     x &= data_02085aa4;
     x -= data_02085aa4 + 1;
     v1 = 0;
-    if ((u32) (x - v2 + o.x * 2) <= (u32) v3) {
+    if ((x - v2 + o.x * 2) <= (u32) v3) {
         v1++;
     }
     x = x & data_02085aa4;
-    if ((u32) (x - v2 + o.x * 2) <= (u32) v3) {
+    if ((x - v2 + o.x * 2) <= (u32) v3) {
         v1++;
     }
-    if ((u32) (x - (v2 + (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+    if ((x - (v2 + (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
         v1++;
     }
-    if ((u32) (x - (v2 - (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
+    if ((x - (v2 - (data_02085aa4 + 1)) + o.x * 2) <= (u32) v3) {
         v1++;
     }
     if (v1 == 0) {

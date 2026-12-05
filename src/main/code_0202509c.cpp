@@ -5,6 +5,7 @@
 #include "main/code_02010094.h"
 #include "autoload_3/data_0208b584.h"
 #include "overlay_ids.h"
+#include "registers.h"
 
 
 
@@ -71,7 +72,7 @@ s32 UnkStruct_0203d330::func_v0() {
     q = (u32 *) G2S_GetBG3ScrPtr();
     MIi_CpuCopyFast(G2_GetBG3ScrPtr(), q, n);
     func_020087c0(p);
-    func_02008784(0xc80e, (void *) 0x6600000);
+    func_02008784(0xc80e, (void *) HW_DB_OBJ_VRAM);
     p = func_020087f0(0xc80a);
     GXS_LoadOBJPltt(p, 0, 0x200);
     func_020087c0(p);

@@ -613,8 +613,8 @@ void func_0200700c(void) {
         a = 0;
         b = -16;
     }
-    MIi_CpuClearFast(a, (u32 *) 0x5000000, 0x400);
-    MIi_CpuClearFast(a, (u32 *) 0x5000400, 0x400);
+    MIi_CpuClearFast(a, (u32 *) HW_BG_PLTT, 0x400);
+    MIi_CpuClearFast(a, (u32 *) HW_DB_BG_PLTT, 0x400);
     GX_SetBankForTex(3);
     GX_SetBankForTexPltt(16);
     GX_SetBankForBG(4);

@@ -113,7 +113,7 @@ void func_0201f624(s32 a, s32 b) {
     }
     if (func_0201f624_inline() == 0) {
         for (i = 0; i < 2; i++) {
-            if (((u32) data_02088bdc.mUnk_28 & 0xff) == data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0]) {
+            if ((data_02088bdc.mUnk_28 & 0xff) == data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][0]) {
                 w[i] = data_0203c83c[data_02088bdc.mUnk_228.mUnk_00[data_02088bdc.mUnk_20][i][1]];
             }
         }

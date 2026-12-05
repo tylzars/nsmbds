@@ -284,7 +284,7 @@ BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c) {
     if (p->mUnk_14 != 0) {
         p->mUnk_04 = c;
         m = func_02044b3c(p->mUnk_04, 0x70, 16);
-        if (func_02056aec((struct Unk02056940 *) m, (const u8 *) p->mUnk_0c, (void *) p->mUnk_14)) {
+        if (func_02056aec((struct Unk02056940 *) m, (const u8 *) p->mUnk_0c, p->mUnk_14)) {
             p->mUnk_00 = m;
         } else {
             func_02044b20(p->mUnk_04, m);

@@ -26,7 +26,7 @@ void func_02023e6c(void) {
     MIi_CpuClearFast(0, (u32 *) 0x06800000, 0xa4000);
     func_02060fac();
     MIi_CpuClearFast(0xc0, (u32 *) 0x07000000, 0x400);
-    MIi_CpuClearFast(0, (u32 *) 0x05000000, 0x400);
+    MIi_CpuClearFast(0, (u32 *) HW_BG_PLTT, 0x400);
     data_0208b5e4 = 0;
     data_0208b5d8 = 0;
     data_0208b5dc = 0;
