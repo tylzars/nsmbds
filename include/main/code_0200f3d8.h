@@ -45,12 +45,9 @@ extern "C" {
 
 void func_02005230(void);
 void func_0200ec78(void);
-u32 func_0200eb10(u32 a);
-u32 func_0200eb30(u32 a);
 void func_0200ef4c(void);
 void func_0200efdc(void);
 void func_0200f170(void);
-u32 func_0200f1b4(u32 a);
 void func_0200f310(void);
 void func_02011658(void);
 
@@ -60,7 +57,6 @@ void func_0200f4e0(BOOL a);
 s32 func_0200f608(void);
 s32 func_0200f65c(void);
 BOOL func_0200f6b0(void);
-void func_0200f7cc(u8 a);
 void func_0200f7f8(void);
 void func_0200f9f8(void);
 u32 func_0200fae0(u8 a);

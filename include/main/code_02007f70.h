@@ -13,6 +13,7 @@
 #include "code_02067258.h"
 #include "code_02064dd8.h"
 #include "code_0206af5c.h"
+#include "main/code_02008a6c.h"
 
 extern u32 data_02085c24;
 extern s32 data_02085c2c;
@@ -34,24 +35,18 @@ UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
 s32 func_0200e660(s32 a);
 u32 func_02009394(u32 a);
 void *func_02008f50(u32 a);
-u32 func_02009478(u32 *a);
 void func_02008ff4(void);
-void func_0200765c(const void *a, u32 b);
-void func_02007684(const void *a, u32 b);
 s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
 s32 func_02013bd0(UnkStruct_020076ac *a);
 s32 func_02008e54(FSFile *a, u32 b);
 s32 func_02008e00(void *a);
-s32 func_02008d80(FSFile *a, void *b, u32 c);
 void func_020045ec(void);
 
 u32 func_02008588(u32 a, u32 b);
 u32 func_02008594(u32 a, u32 b);
 u32 func_020085a0(FSOverlayInfo *a, u32 b, u32 c);
 s32 func_020085ac(FSFile *a, void *b, s32 c);
-u32 func_020085e4(FSFile *a, const u8 *b);
 u32 func_0200860c(FSFile *a, FSFileID b);
-u32 func_02008648(FSFileID *a, const u8 *b);
 void func_02008670(const char *a);
 void *func_0200869c(u32 a);
 u32 func_02008784(u32 a, void *b);

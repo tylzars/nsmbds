@@ -100,7 +100,6 @@ class UnkStruct_0203ab60 {
 public:
     UnkStruct_0203ab60();
     virtual ~UnkStruct_0203ab60();
-    void func_0200a10c();
     void *func_0200a234(u32 a, u32 b);
 
     /* 04 */ u16 mUnk_04;

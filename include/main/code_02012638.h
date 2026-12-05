@@ -9,6 +9,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_02066e98.h"
 #include "code_0204baf0.h"
+#include "main/code_020204d0.h"
 class UnkStruct_0201325c;
 
 struct Unk02088c20 {
@@ -139,7 +140,6 @@ u32 func_0202040c(s32 a);
 u32 func_02020334(s32 a);
 s32 func_020201b8(s32 a);
 u32 func_02020240(s32 a);
-void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);

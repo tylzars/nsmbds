@@ -61,7 +61,6 @@ extern "C" {
 s32 func_020202a0(void);
 }
 
-u32 func_02008784(u32 a, void *b);
 
 BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
 BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d);

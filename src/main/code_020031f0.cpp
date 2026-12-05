@@ -3,6 +3,7 @@
 #include "registers.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "main/code_02012638.h"
 
 extern char SDK_OVERLAY_OV010_ID[];
 extern char SDK_OVERLAY_OV011_ID[];

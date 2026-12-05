@@ -222,12 +222,12 @@ u8 func_02013b98(s32 a) {
 }
 
 s32 func_02013ba8(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f) {
-    func_02013c00(a, b, c, d, e, f);
+    a->func_02013c00(b, c, d, e, f);
     return 1;
 }
 
 s32 func_02013bd0(UnkStruct_020076ac *a) {
-    return func_020140a0(a);
+    return a->func_020140a0();
 }
 
 s32 func_02013bdc(void) {

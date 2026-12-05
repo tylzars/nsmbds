@@ -12,6 +12,7 @@
 #include "code_02064dd8.h"
 #include "code_02063b4c.h"
 #include "autoload_2/code_02043fe0.h"
+#include "main/code_020204d0.h"
 struct Unk02064dd8;
 
 typedef struct UnkStruct_02005eb0 {
@@ -96,7 +97,6 @@ u32 func_0206621c(void);
 }
 #endif
 
-void func_02020580(s32 a, s32 b);
 void func_0202041c(s32 a, u32 b);
 void func_02020344(s32 a, u32 b);
 void func_020201c8(s32 a, s8 b);
@@ -110,7 +110,6 @@ void func_020202b0(u32 a);
 void func_02020290(u32 a);
 void func_02020270(s32 a, u32 b);
 u32 func_0201f53c(u32 a, u32 b, u32 c);
-void func_0200a784(u32 a, u32 b);
 void func_020131fc(u32 a, u32 b);
 void func_02006b64(void);
 

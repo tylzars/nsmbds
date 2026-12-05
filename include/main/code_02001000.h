@@ -22,7 +22,6 @@ u8 *func_0200102c(u32 a);
 u8 *func_02001050(u32 a);
 void func_020010a8(void);
 BOOL func_020010e8(void);
-BOOL func_02001198(Unk02010aa8 *a);
 void func_020014f0(void);
 void func_020014ec(void);
 void func_0200163c(void);

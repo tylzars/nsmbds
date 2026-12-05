@@ -33,8 +33,6 @@ void func_ov052_02152bf0(void);
 }
 
 s32 func_02013050(void *a);
-void func_02013c00(UnkStruct_020076ac *a, u8 b, s32 *c, s32 d, s32 e, s32 f);
-s32 func_020140a0(UnkStruct_020076ac *a);
 void func_02018ac0(void);
 void func_02009b64(void);
 void func_0200f3d8(void);

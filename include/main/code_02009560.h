@@ -34,7 +34,6 @@ void DC_StoreRange(const void *a, u32 b);
 
 void func_020045ec(void);
 
-BOOL func_02009560(u32 a);
 void func_02009798(FSOverlayInfo *a);
 void func_020097d0(void);
 void func_020097ec(void);

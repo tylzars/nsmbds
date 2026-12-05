@@ -77,7 +77,6 @@ public:
     virtual s32 func_v14(u32 a, Unk02044cc8 *b);
     virtual s32 func_v15();
     virtual ~UnkStruct_0201325c();
-    void func_0201325c();
     UnkStruct_0201325c *func_0201311c();
     UnkStruct_0201325c *func_0201313c();
     s32 func_0204cac0();

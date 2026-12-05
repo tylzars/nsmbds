@@ -48,11 +48,8 @@ extern u8 data_02087630;
 void func_ov055_021726c0(void);
 
 extern "C" {
-void func_02007684(const void *a, u32 b);
-BOOL func_02009560(u32 a);
 }
 
-void func_020094b8(s32 a);
 BOOL func_0200565c(void);
 
 void func_0200da60(void);

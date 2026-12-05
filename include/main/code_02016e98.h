@@ -112,5 +112,4 @@ void func_02014a44(void);
 void func_02006f6c(void);
 void func_02006fac(void);
 void func_0200a594(void);
-void func_0201325c(void);
 void func_02011e3c(s32 a);

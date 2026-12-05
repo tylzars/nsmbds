@@ -67,7 +67,6 @@ void *func_020087f0(u32 a);
 }
 
 u32 func_0200693c(void);
-u32 func_02008784(u32 a, void *b);
 void *func_0200869c(u32 a);
 void func_020087c0(void *a);
 

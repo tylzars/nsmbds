@@ -1,3 +1,4 @@
+#include "main/code_02009560.h"
 #include "main/code_0200a234.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02087630.h"
@@ -12,7 +13,7 @@ UnkStruct_0203ab60::~UnkStruct_0203ab60() {
     mUnk_08 = 0xffff;
     mUnk_06 = 0;
     if (mUnk_14 != 0) {
-        func_0200a10c();
+        func_0200a10c(this);
         mUnk_10 = 0;
         mUnk_14 = 0;
         mUnk_0c = 0;

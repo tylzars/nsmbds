@@ -129,7 +129,6 @@ void func_02019a10(void *a);
 void func_02019a30(void *a);
 struct Unk020148b4C;
 struct Unk020148b4B;
-void func_020148b4(const Unk020148b4C *a, s32 b, Unk020148b4B *c, u32 d, u16 e, u16 f);
 class UnkStruct_020148b4;
 UnkStruct_020148b4 *func_02014a9c(void);
 Unk02015258 *func_0201596c(void *a, u32 b, s32 c, s32 d, void *e, s32 *f);

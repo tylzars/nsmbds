@@ -68,7 +68,6 @@ void func_02005230(void);
 void func_02005510(void);
 void func_020058c0(void);
 void func_02005620(void);
-void func_020094b8(s32 a);
 void func_02009510(u32 p);
 void func_0200a0b4(void);
 class UnkStruct_02039208;

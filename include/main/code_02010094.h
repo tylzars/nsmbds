@@ -12,6 +12,7 @@
 #include "code_02066e98.h"
 #include "code_02046080.h"
 #include "code_01ffa9a0.h"
+#include "main/code_02010c18.h"
 
 struct Unk020106d4 {
     /* 00 */ u64 mUnk_00;
@@ -64,14 +65,12 @@ extern s8 data_0203bcd4;
 
 extern "C" {
 u16 func_02044644(void);
-void func_0200f474(Unk02088850 *a);
 }
 
 void func_02001698(void);
 void func_0200163c(void);
 void func_020014f0(void);
 void func_0200fee4(void);
-u32 func_0200fae0(u8 a);
 void func_0200f7f8(void);
 void func_0200f144(void);
 void func_0200ecb4(u32 a);
@@ -86,18 +85,9 @@ BOOL func_02001198(Unk02010aa8 *a);
 BOOL func_0200f6b0(void);
 BOOL func_02001270(void);
 void func_02017560(void);
-BOOL func_02010df8(u32 a, u32 b, u8 *c);
-s32 func_02010e60(u8 **a, u8 b, void (*c)(u32, u32), u32 d);
-void func_02010e40(u32 a);
-void func_02010fe4(u32 a, u32 b);
 s32 func_02011010(u32 a);
-void func_02010fa0(u32 a, u32 b);
 BOOL func_020106d4(Unk020106d4 *a);
-BOOL func_02010740(Unk02010740 *a);
-BOOL func_02010784(Unk02010740 *a, s32 b);
 void func_0201081c(Unk02010740 *a, s32 b);
-void func_02010834(Unk02010740 *a);
-s32 func_020108b4(Unk02010740 *a, void (*b)(s32), s32 c, s32 d);
 void func_02010930(Unk02010740 *a);
 void func_02010964(void);
 void func_0201097c(u32 a, u32 b);

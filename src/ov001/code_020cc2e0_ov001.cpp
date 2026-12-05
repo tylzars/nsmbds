@@ -6,6 +6,7 @@
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
+#include "main/code_02012638.h"
 
 u8 data_ov001_020cebc0;
 

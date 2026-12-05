@@ -86,7 +86,6 @@ void func_0201df90(s32 a, s32 b, s32 c);
 void func_020068f0(u32 a);
 void func_02020628(void);
 void func_020066f8(void);
-void func_0200a784(u32 a, u32 b);
 void func_0200e50c(void);
 void func_020067dc(u32 a);
 void func_ov009_020cc5f8(void);
@@ -111,8 +110,6 @@ void func_020072b4(void);
 void func_0200738c(void);
 void func_0200761c(void);
 void func_02007620(void);
-void func_0200765c(const void *a, u32 b);
-void func_02007684(const void *a, u32 b);
 }
 
 void func_02006cf4(void);
