@@ -20,12 +20,12 @@ extern const s32 data_ov129_02115bc4[];
 extern const s32 data_ov129_02115be8[];
 extern const s32 data_ov129_02115c0c[];
 
-extern s32 *data_ov129_0211aae0[];
-extern s32 *data_ov129_0211aaf4[];
-extern s32 *data_ov129_0211ab08[];
-extern s32 *data_ov129_0211ab1c[];
-extern s32 *data_ov129_0211ab30[];
-extern s32 *data_ov129_0211ab58[];
+extern const s32 *data_ov129_0211aae0[];
+extern const s32 *data_ov129_0211aaf4[];
+extern const s32 *data_ov129_0211ab08[];
+extern const s32 *data_ov129_0211ab1c[];
+extern const s32 *data_ov129_0211ab30[];
+extern const s32 *data_ov129_0211ab58[];
 
 extern void *data_ov129_0211ea98[];
 extern void *data_ov129_02120854[];
