@@ -189,7 +189,7 @@ void func_02004e5c(void) {
 void func_02004e20(void) {
     OS_Init();
     func_020050bc();
-    func_0206f3cc((s32 (*)(s32)) func_02005098);
+    CARD_SetPulledOutCallback((s32 (*)(s32)) func_02005098);
     data_020850e8 = 1;
     func_020455d8();
     func_02012764();

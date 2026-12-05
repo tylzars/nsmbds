@@ -13,12 +13,12 @@ extern void GX_EndLoadTexPltt(void);
 extern void GX_BeginLoadTex(void);
 extern void GX_EndLoadTex(void);
 extern void SPLUtil_SetTexture(ParticleTexture *tex);
-extern void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_02052340(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_02051870(Unk0204f4e0M *a, Unk0204f4e0P *b);
-extern void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_Child_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+extern void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
 extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
 extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
 
@@ -60,11 +60,11 @@ void SPLManager_Update(Unk0204f4e0M *mgr) {
 }
 
 s32 SPLManager_UploadPalettes(Unk0204f4e0M *a) {
-    return SPLManager_UploadPalettesEx(a, func_0204fcb0);
+    return SPLManager_UploadPalettesEx(a, SPLUtil_AllocPaletteVRAM);
 }
 
 s32 SPLManager_UploadTextures(Unk0204f4e0M *a) {
-    return SPLManager_UploadTexturesEx(a, func_0204fce4);
+    return SPLManager_UploadTexturesEx(a, SPLUtil_AllocTextureVRAM);
 }
 
 s32 SPLManager_UploadPalettesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32)) {
@@ -261,11 +261,11 @@ Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxPar
     return m;
 }
 
-s32 func_0204fcb0(s32 a, s32 b) {
+s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b) {
     return (data_02085340(a, b, 0) & 0xffff) << 3;
 }
 
-s32 func_0204fce4(s32 a, s32 b) {
+s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b) {
     return (data_02085338(a, b, 0) & 0xffff) << 3;
 }
 
@@ -273,7 +273,7 @@ void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c) {
     SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
 }
 
-void func_0204fd34(Unk0204f4e0M *a) {
+void SPLManager_DoDraw(Unk0204f4e0M *a) {
     Unk0204f4e0R *r;
 
     r = a->mUnk_40->mUnk_20->mUnk_00;
@@ -308,16 +308,16 @@ void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr) {
         f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
         break;
     case 1:
-        f = func_02051bf8;
+        f = SPLDraw_Child_DirectionalBillboard;
         break;
     case 2:
-        f = func_020514e8;
+        f = SPLDraw_Child_Polygon;
         break;
     case 3:
-        f = func_02050b8c;
+        f = SPLDraw_Child_DirectionalPolygon;
         break;
     case 4:
-        f = func_02050b8c;
+        f = SPLDraw_Child_DirectionalPolygon;
         break;
     }
     p = n->mUnk_14;
@@ -346,22 +346,22 @@ void SPLManager_DrawParticles(Unk0204f4e0M *mgr) {
         f = (void (*)(Unk0204f4e0M *, Unk0204f4e0P *)) SPLDraw_Billboard;
         break;
     case 1:
-        f = func_02052340;
+        f = SPLDraw_DirectionalBillboard;
         break;
     case 2:
-        f = func_02051870;
+        f = SPLDraw_Polygon;
         break;
     case 3:
-        f = func_0205103c;
+        f = SPLDraw_DirectionalPolygon;
         break;
     case 4:
-        f = func_0205103c;
+        f = SPLDraw_DirectionalPolygon;
         break;
     }
     if (r->mUnk_00.mUnk_b11 != 0) {
         g = SPLUtil_SetTexture;
     } else {
-        g = (void (*)(ParticleTexture *)) func_02050aa0;
+        g = (void (*)(ParticleTexture *)) SPLUtil_SetTextureNop;
     }
     p = n->mUnk_08;
     if (p == 0) {

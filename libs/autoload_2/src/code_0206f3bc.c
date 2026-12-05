@@ -75,11 +75,11 @@ void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
     }
 }
 
-void func_0206f3cc(s32 (*a)(s32 a)) {
+void CARD_SetPulledOutCallback(s32 (*a)(s32 a)) {
     CARD_UserCallback = a;
 }
 
-s32 func_0206f3bc(void) {
+s32 CARD_IsPulledOut(void) {
     return CARDi_IsPulledOutFlag;
 }
 

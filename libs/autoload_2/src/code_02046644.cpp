@@ -184,7 +184,7 @@ u32 func_020468c4(u32 a) {
         break;
     case 3:
         data_0208b820 = 1;
-        if (func_0204a1cc() != 0) {
+        if (AreMultiBootChildrenBootable() != 0) {
             func_0204a0ec();
         } else if (func_02049d80(2) == 0 && func_02049d80(3) == 0 && func_02049d80(4) == 0) {
             func_0204a0d0();
@@ -832,14 +832,14 @@ extern void func_02047cac(void);
 extern void func_02047cf0(void);
 extern void func_02048dfc(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern void func_02073d18(void);
+extern void WBT_End(void);
 extern void func_02073ddc(u32 a);
 extern void func_02073ea4(s32 a, s32 b, u32 c);
 extern s32 func_02074450(s32 a, s32 b, void *c, u32 d);
 extern s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f);
 extern s32 func_02074498(s32 a, u32 b);
-extern void func_02074764(u32 a);
-extern s32 func_0207472c(s32 a);
+extern void WBT_SetOwnAid(u32 a);
+extern s32 WBT_AidbitmapToAid(s32 a);
 
 static inline void func_02047f30_inline(void *a) {
     if (a) {
@@ -885,7 +885,7 @@ void func_020484b0(Unk020484b0 *a) {
     Unk0204873c *i;
     FSArchive *j;
 
-    b = func_0207472c(a->mUnk_0a);
+    b = WBT_AidbitmapToAid(a->mUnk_0a);
     c = data_0208b7c4;
     d = &c->mUnk_440_a;
     switch (a->mUnk_00) {
@@ -922,7 +922,7 @@ void func_020484b0(Unk020484b0 *a) {
         }
         if (c->mUnk_0c != 2) {
             DC_FlushRange(c->mUnk_20, c->mUnk_24);
-            d->mUnk_b04 = func_020495e0((u32 *)data_0208b7c4->mUnk_20);
+            d->mUnk_b04 = ReloadRomArchiveFromBlock((u32 *)data_0208b7c4->mUnk_20);
             data_0208b7c4->mUnk_0c = 2;
             if (data_0208b7c4->mUnk_10 == 0) {
                 return;
@@ -1046,7 +1046,7 @@ void func_02048204(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, 0x8c0);
-        func_02074588((Unk02072fc4N *) l->mUnk_004, 0x20000, data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
+        WBT_RegisterBlock((Unk02072fc4N *) l->mUnk_004, 0x20000, data_0208025c, i->mUnk_20, data_0208b7c4->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
         return;
@@ -1101,7 +1101,7 @@ void func_020480a4(void) {
     if (a->mUnk_00 == 0) {
         b = &a->mUnk_440_a;
         WM_ReadStatus(b->mUnk_340);
-        func_02074764(b->mUnk_4c8);
+        WBT_SetOwnAid(b->mUnk_4c8);
         func_02074498(1, (u32) func_020484b0);
     } else {
         a->mUnk_0c = 2;
@@ -1143,7 +1143,7 @@ void func_02047f30(void) {
         } else {
             func_02047cac();
         }
-        func_02073d18();
+        WBT_End();
         WM_SetPortCallback(data_0208b7c4->mUnk_30, (void (*)(void *)) 0, NULL);
         d = data_0208b7c4;
         func_02047f30_inline(d);
@@ -1155,12 +1155,12 @@ void func_02047f30(void) {
 
 
 extern void func_02047e94(void);
-extern u32 func_02073ce0(u8 *a, s32 b);
-extern u32 func_02073c48(u8 *a, s32 b);
+extern u32 WBT_MpParentSendHook(u8 *a, s32 b);
+extern u32 WBT_MpChildSendHook(u8 *a, s32 b);
 extern s32 func_020742d4(u16 a);
-extern void func_02073c80(u8 *a, s32 b, s32 c);
-extern void func_02073bf8(u8 *a, s32 b);
-extern s32 func_02074680(s32 a, s32 b);
+extern void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c);
+extern void WBT_MpChildRecvHook(u8 *a, s32 b);
+extern s32 WBT_SetPacketSize(s32 a, s32 b);
 
 
 void func_020492a0(void) {
@@ -1193,7 +1193,7 @@ void func_020492a0(void) {
         s32 z = 0;
         h->mUnk_3560 = z;
         g->mUnk_28 = a;
-        func_02074680(a, k);
+        WBT_SetPacketSize(a, k);
         if (h->mUnk_3568 == 0) {
             return;
         }
@@ -1282,7 +1282,7 @@ void func_020491b4(Unk02048890 *h, Unk02048890N *n, u32 k) {
                 buf = n->mUnk_c0[0];
             }
             a = c;
-            func_02074588((Unk02072fc4N *) &n->mUnk_04, a, data_0208025c, buf, len, 0);
+            WBT_RegisterBlock((Unk02072fc4N *) &n->mUnk_04, a, data_0208025c, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;
@@ -1422,11 +1422,11 @@ void func_02048dfc(void) {
     }
     b = g->mUnk_40;
     if (f != 0) {
-        y = func_02073ce0(b, x);
+        y = WBT_MpParentSendHook(b, x);
     } else {
-        y = func_02073c48(b, x);
+        y = WBT_MpChildSendHook(b, x);
     }
-    g->mUnk_08 = WM_SetMPDataToPort((void (*)(void *)) func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
+    g->mUnk_08 = WM_SetMPDataToPortEx((void (*)(void *)) func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
     g->mUnk_04 = data_0208b7c4->mUnk_08 == 0;
 }
 
@@ -1481,9 +1481,9 @@ void func_02048c50(Unk02048c50 *a) {
         if (g->mUnk_00 != 0) {
             u16 k = a->mUnk_12;
             h->mUnk_3558 = h->mUnk_3558 | (1 << k);
-            func_02073c80((u8 *) x, y, k);
+            WBT_MpParentRecvHook((u8 *) x, y, k);
         } else {
-            func_02073bf8((u8*) x, y);
+            WBT_MpChildRecvHook((u8*) x, y);
         }
         break;
     case 25:
@@ -1517,7 +1517,7 @@ void func_02048890(Unk02048890M *p) {
     Unk02048890D *argsB;
     Unk02048890E *slot;
 
-    index = func_0207472c(p->mUnk_0a);
+    index = WBT_AidbitmapToAid(p->mUnk_0a);
     if (p->mUnk_00 != 12) {
         return;
     }
@@ -1569,7 +1569,7 @@ void func_02048890(Unk02048890M *p) {
                 entryFound->mUnk_84 = entryFound->mUnk_84 - 1;
                 if (entryFound->mUnk_84 <= 0) {
                     entryFound->mUnk_88 = 0;
-                    func_020744c4(argsA->mUnk_04);
+                    WBT_UnregisterBlock(argsA->mUnk_04);
                     func_02048f84(stateB, entryFound);
                     func_02047e94();
                 }
@@ -1650,7 +1650,7 @@ extern u8 data_02085220[];
 
 extern void func_020492a0(void);
 extern s32 func_0207439c(u16 a, void *b, s32 c, u32 d);
-extern void func_02078794(void);
+extern void MB_EndToIdle(void);
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
     Unk020494f8 s;
@@ -1682,7 +1682,7 @@ void func_02049578(Unk02049578 *a) {
     func_020492a0();
 }
 
-u32 func_020495e0(u32 *a) {
+u32 ReloadRomArchiveFromBlock(u32 *a) {
     u32 r;
     FSArchive *h;
     Unk020495e0 v[4];
@@ -1997,7 +1997,7 @@ void func_02049db4(u32 a, u32 b, Unk02049db4 *c) {
         }
         data_0208b838.mUnk_04 |= 1 << a;
         func_0204a46c(a);
-        p = func_02075d34(a);
+        p = MB_CommGetChildUser(a);
         if (p != 0) {
             MI_CpuCopy8(p, &data_0208b920[a - 1], 22);
         }
@@ -2055,12 +2055,12 @@ void func_0204a090(void) {
     if (data_0208b838.mUnk_02 != data_0208b838.mUnk_0c) {
         return;
     }
-    func_02078794();
+    MB_EndToIdle();
 }
 
 void func_0204a0d0(void) {
     func_02049da4(6);
-    func_02078794();
+    MB_EndToIdle();
 }
 
 void func_0204a0ec(void) {
@@ -2072,7 +2072,7 @@ void func_0204a0ec(void) {
     for (i = 1; i < 16; i++) {
         m = 1 << i;
         if (data_0208b838.mUnk_0a & m) {
-            if (func_02075bdc(i, 3) == 0) {
+            if (MB_CommResponseRequest(i, 3) == 0) {
                 n = ~m;
                 intr = OS_DisableInterrupts();
                 data_0208b838.mUnk_02 &= n;
@@ -2082,7 +2082,7 @@ void func_0204a0ec(void) {
                 data_0208b838.mUnk_0a &= n;
                 data_0208b838.mUnk_0c &= n;
                 OS_RestoreInterrupts(intr);
-                func_020785e8(i);
+                MB_DisconnectChild(i);
             } else {
                 r = r | m;
             }
@@ -2104,8 +2104,8 @@ extern BOOL func_0204b1a8(void);
 extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
 extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
-extern s32 func_02075cd8(s32 a);
-extern void func_020785e8(u32 a);
+extern s32 MB_CommIsBootable(s32 a);
+extern void MB_DisconnectChild(u32 a);
 extern s32 MB_StartParent(u16 a);
 extern u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
 
@@ -2446,7 +2446,7 @@ void func_0204a46c(s32 a) {
     u32 i;
     u16 m;
 
-    if (func_02075bdc(a, 1) == 0) {
+    if (MB_CommResponseRequest(a, 1) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
         data_0208b838.mUnk_02 &= m;
@@ -2456,7 +2456,7 @@ void func_0204a46c(s32 a) {
         data_0208b838.mUnk_0a &= m;
         data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
-        func_020785e8(a);
+        MB_DisconnectChild(a);
         return;
     }
 }
@@ -2465,7 +2465,7 @@ void func_0204a3a8(s32 a) {
     u16 m;
     u32 i;
 
-    if (func_02075bdc(a, 0) == 0) {
+    if (MB_CommResponseRequest(a, 0) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
         data_0208b838.mUnk_02 &= m;
@@ -2475,7 +2475,7 @@ void func_0204a3a8(s32 a) {
         data_0208b838.mUnk_0a &= m;
         data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
-        func_020785e8(a);
+        MB_DisconnectChild(a);
         return;
     }
     i = OS_DisableInterrupts();
@@ -2488,7 +2488,7 @@ void func_0204a2e4(s32 a) {
     u16 m;
     u32 i;
 
-    if (func_02075bdc(a, 2) == 0) {
+    if (MB_CommResponseRequest(a, 2) == 0) {
         m = ~(1 << a);
         i = OS_DisableInterrupts();
         data_0208b838.mUnk_02 &= m;
@@ -2498,7 +2498,7 @@ void func_0204a2e4(s32 a) {
         data_0208b838.mUnk_0a &= m;
         data_0208b838.mUnk_0c &= m;
         OS_RestoreInterrupts(i);
-        func_020785e8(a);
+        MB_DisconnectChild(a);
         return;
     }
     i = OS_DisableInterrupts();
@@ -2524,12 +2524,12 @@ void func_0204a230(void) {
             data_0208b838.mUnk_0a &= m;
             data_0208b838.mUnk_0c &= m;
             OS_RestoreInterrupts(e);
-            func_020785e8(i);
+            MB_DisconnectChild(i);
         }
     }
 }
 
-BOOL func_0204a1cc(void) {
+BOOL AreMultiBootChildrenBootable(void) {
     u16 i;
 
     if (data_0208b838.mUnk_02 == 0) {
@@ -2537,7 +2537,7 @@ BOOL func_0204a1cc(void) {
     }
     for (i = 1; i < 16; i++) {
         if (data_0208b838.mUnk_02 & (1 << i)) {
-            if (func_02075cd8(i) == 0) {
+            if (MB_CommIsBootable(i) == 0) {
                 return 0;
             }
         }
@@ -2639,7 +2639,7 @@ BOOL func_0204b898(void) {
     }
     data_0208b880.mUnk_06 = WM_GetDispersionScanPeriod();
     data_0208b880.mUnk_00 = data_0208b980;
-    r = func_0207077c((void (*)(void *)) func_0204b748, (struct Unk0207077c *) &data_0208b880);
+    r = WM_StartScan((void (*)(void *)) func_0204b748, (struct Unk0207077c *) &data_0208b880);
     if (r == 2) {
         return 1;
     }
@@ -3092,7 +3092,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         CARDi_RequestStreamCommand(c + 10, (u32) a, b, h, NULL, 0, 6, 1, 0) != 1) {
         h = 1;
     }
-    func_0206df7c(g);
+    CARD_UnlockBackup(g);
     j = d[0] & 0xff | d[1] << 8 & 0xff00;
     i = 0;
     f = i;
@@ -3127,11 +3127,11 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     h = e + c;
     if (CARDi_RequestStreamCommand(h, (u32) d, 10, 0, NULL, 0, 6, 1, 0) != 1 ||
         CARDi_RequestStreamCommand(h + 10, (u32) a, b, 0, NULL, 0, 6, 1, 0) != 1) {
-        func_0206df7c(g);
+        CARD_UnlockBackup(g);
         OS_ReleaseLockID(g);
         return 1;
     }
-    func_0206df7c(g);
+    CARD_UnlockBackup(g);
     j = d[0] & 0xff | d[1] << 8 & 0xff00;
     k = d;
     l = data_0208fae0;
@@ -3155,7 +3155,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         CARD_LockBackup(g);
         CARDi_RequestStreamCommand((s32) d, c, 10, 0, NULL, 0, 8, 10, 2);
         CARDi_RequestStreamCommand((u32) a, c + 10, b, 0, NULL, 0, 8, 10, 2);
-        func_0206df7c(g);
+        CARD_UnlockBackup(g);
         OS_ReleaseLockID(g);
         return 0;
     }

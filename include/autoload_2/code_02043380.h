@@ -25,8 +25,8 @@ extern u16 data_020848e4[];
 extern s32 data_0208b668;
 extern s32 data_0208b66c;
 
-s32 func_0207dee8(s32 a);
-s32 func_0207d644(s32 a, s32 b);
+s32 _fflt(s32 a);
+s32 _fls(s32 a, s32 b);
 }
 
 u32 func_02043380(u32 *a);

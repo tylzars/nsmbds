@@ -456,7 +456,7 @@ s32 func_ov008_020e2aa4(Unk0205a390 *a, const u8 *b) {
     v1.mUnk_04 = 0;
     v1.mUnk_08 = 0;
     v1.mUnk_0c = 0;
-    func_0207d428((u8 *) &v1, b);
+    strcpy((u8 *) &v1, b);
     return NNS_G3dGetResDictIdxByName(a, &v1);
 }
 

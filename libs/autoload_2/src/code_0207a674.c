@@ -15,13 +15,13 @@
 extern void _Z13func_020045ecv(void);
 extern void OS_ExitThread(void);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 WM_SetMPDataToPort(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
+extern s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
-extern void func_020774e4(void (*a)(s32, s32, s32), s32 b);
+extern void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b);
 extern u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c);
 extern void MB_InitRecvGameInfoStatus(void);
 extern void func_02078358(u32 a, u32 b);
-extern void func_02078374(void *a);
+extern void MBi_SetBeaconRecvStatusBuffer(void *a);
 
 extern Unk0207b190 data_020848d4;
 extern u16 WM_GetAllowedChannel(void);
@@ -466,10 +466,10 @@ void MBFi_StateOutStartScanParent(Unk0207b298 *a) {
         if (a->mUnk_3c == mbf_work->mUnk_05e4) {
             DC_InvalidateRange(&mbf_work->mUnk_04c0, 0xc0);
             MB_RecvGameInfoBeacon((u32) MBFi_CommBeaconRecvCallback, a->mUnk_12, &mbf_work->mUnk_04c0);
-            func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
+            MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 1);
         }
     case 4:
-        func_020774e4((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
+        MB_CountGameInfoLifetime((void (*)(s32, s32, s32)) MBFi_CommBeaconRecvCallback, 0);
         if (mbf_work->mUnk_5ef8 != 0) {
             MBFi_StateInStartScan();
         } else {
@@ -506,7 +506,7 @@ void MBFi_StateInStartScan(void) {
     if (mbf_work->mUnk_0584 == 0) {
         mbf_work->mUnk_0584 = 1;
     }
-    r = func_0207077c((void (*)(void *)) MBFi_StateOutStartScanParent, (Unk0207077c *) &mbf_work->mUnk_0580);
+    r = WM_StartScan((void (*)(void *)) MBFi_StateOutStartScanParent, (Unk0207077c *) &mbf_work->mUnk_0580);
     if (r != 2) {
         MBFi_ScanErrorCallback(10, r);
     }
@@ -603,7 +603,7 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
     mbf_work = a;
     a->mUnk_5f0e = 0;
     MI_CpuCopy8(b, mbf_work->mUnk_05c4, 22);
-    func_02078374(mbf_work->mUnk_05e8);
+    MBi_SetBeaconRecvStatusBuffer(mbf_work->mUnk_05e8);
     MB_InitRecvGameInfoStatus();
     func_02078358((u32) MBFi_ScanLock, (u32) MBFi_ScanUnlock);
 }
@@ -640,7 +640,7 @@ s32 MBi_MPSendToParent(s32 a, u16 b, void *c) {
     if (IsSendEnabled() == 0) {
         return 1;
     }
-    r = WM_SetMPDataToPort((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
+    r = WM_SetMPDataToPortEx((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
     if (r == 2) {
         wmWork->mUnk_20 = 1;
         r = 2;

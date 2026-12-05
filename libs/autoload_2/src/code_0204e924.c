@@ -56,7 +56,7 @@ void func_0204e924(void) {
         if (p->mUnk_00.mPlayer != 0) {
             if (p->mUnk_10 == 0) {
                 if (p->mUnk_0c != 0) {
-                    func_0205de98(&p->mUnk_00, 0);
+                    NNS_SndPlayerStopSeq(&p->mUnk_00, 0);
                     p->mUnk_04 = -1;
                     p->mUnk_08 = -1;
                     data_0208fbac = -0x100;
@@ -293,7 +293,7 @@ Unk0204f334N *SPLManager_CreateEmitterWithCallback(Unk0204f334 *mgr, s32 resourc
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
         n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        func_020507b4((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        SPLEmitter_Init((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
         if (initCallback != 0) {
             initCallback(n, param);
         }
@@ -310,7 +310,7 @@ Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
         n = (Unk0204f334N *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        func_020507b4((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
+        SPLEmitter_Init((Unk0204f4e0N *) n, (Unk0204f4e0F *) (mgr->mUnk_28 + (resourceId << 5)), (Vec3 *) pos);
         SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
         if ((**n->mUnk_20).mUnk_0b != 0) {
             n = 0;
@@ -319,7 +319,7 @@ Unk0204f334N *SPLManager_CreateEmitter(Unk0204f334 *mgr, s32 resourceId, s32 pos
     return n;
 }
 
-void func_0204f428(Unk0204f334 *a, s32 b) {
+void SPLManager_Draw(Unk0204f334 *a, s32 b) {
     Unk0204f334N *n;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
@@ -332,7 +332,7 @@ void func_0204f428(Unk0204f334 *a, s32 b) {
         do {
             a->mUnk_40 = n;
             if (n->mUnk_0b == 0) {
-                func_0204fd34((Unk0204f4e0M *)a);
+                SPLManager_DoDraw((Unk0204f4e0M *)a);
             }
             n = n->mUnk_00;
         } while (n != 0);
@@ -344,7 +344,7 @@ void func_0204f428(Unk0204f334 *a, s32 b) {
         do {
             a->mUnk_40 = n;
             if (n->mUnk_0b == 0) {
-                func_0204fd34((Unk0204f4e0M *)a);
+                SPLManager_DoDraw((Unk0204f4e0M *)a);
             }
             n = n->mUnk_04;
         } while (n != 0);

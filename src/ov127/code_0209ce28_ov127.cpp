@@ -189,8 +189,8 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightVector(0, v1.x, v1.y, v1.z);
     NNS_G3dGlbLightVector(1, v2.x, v2.y, v2.z);
-    func_0205a010(mUnk_28.mUnk_58, 0x7fff);
-    func_02059fd0(mUnk_28.mUnk_58, 0x4210);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_28.mUnk_58, 0x7fff);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_28.mUnk_58, 0x4210);
     for (i = 0; i < 3; i++) {
         if ((mUnk_2e6 >> i) & 1) {
             a[i] = 31;
@@ -205,8 +205,8 @@ void UnkStruct_0209dcac::func_ov127_0209e8bc() {
                                (const Unk0205a390K *) data_ov127_020a6d78);
     d = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
                                    (const Unk0205a390K *) data_ov127_020a6d8c);
-    func_0205a1a4(mUnk_f4.mUnk_58, c, (u16) (a[0] | (a[1] << 5) | (a[2] << 10)));
-    func_0205a1a4(mUnk_f4.mUnk_58, d, (u16) (a[1] | (a[2] << 5) | (a[0] << 10)));
+    NNS_G3dMdlSetMdlEmi(mUnk_f4.mUnk_58, c, (u16) (a[0] | (a[1] << 5) | (a[2] << 10)));
+    NNS_G3dMdlSetMdlEmi(mUnk_f4.mUnk_58, d, (u16) (a[1] | (a[2] << 5) | (a[0] << 10)));
     mUnk_28.func_v3(0);
     mUnk_184.func_ov127_0209d7f8();
     mUnk_f4.func_v3(0);
@@ -267,14 +267,14 @@ BOOL UnkStruct_0209dcac::func_ov127_0209ec2c() {
                                        (const Unk0205a390K *) data_ov127_020a6d3c);
     s32 c = NNS_G3dGetResDictIdxByName((Unk0205a390 *) ((u8 *) mUnk_f4.mUnk_58 + mUnk_f4.mUnk_58->mOfsMat + 4),
                                        (const Unk0205a390K *) data_ov127_020a6d50);
-    func_0205a160(mUnk_f4.mUnk_58, a, 1);
-    func_0205a160(mUnk_f4.mUnk_58, c, 1);
-    func_0205a160(mUnk_f4.mUnk_58, b, 2);
-    func_0205a22c(mUnk_f4.mUnk_58, a, 0);
-    func_0205a1e8(mUnk_f4.mUnk_58, a, 0);
-    func_0205a22c(mUnk_f4.mUnk_58, c, 0);
-    func_0205a1e8(mUnk_f4.mUnk_58, c, 0);
-    func_0205a1a4(mUnk_f4.mUnk_58, b, 0x318c);
+    NNS_G3dMdlSetMdlLightEnableFlag(mUnk_f4.mUnk_58, a, 1);
+    NNS_G3dMdlSetMdlLightEnableFlag(mUnk_f4.mUnk_58, c, 1);
+    NNS_G3dMdlSetMdlLightEnableFlag(mUnk_f4.mUnk_58, b, 2);
+    NNS_G3dMdlSetMdlDiff(mUnk_f4.mUnk_58, a, 0);
+    NNS_G3dMdlSetMdlAmb(mUnk_f4.mUnk_58, a, 0);
+    NNS_G3dMdlSetMdlDiff(mUnk_f4.mUnk_58, c, 0);
+    NNS_G3dMdlSetMdlAmb(mUnk_f4.mUnk_58, c, 0);
+    NNS_G3dMdlSetMdlEmi(mUnk_f4.mUnk_58, b, 0x318c);
     mUnk_184.func_ov127_0209d978();
     mUnk_2e4 = 0;
     mUnk_2e6 = 1;
@@ -659,7 +659,7 @@ void UnkStruct_0209dba8::func_ov127_0209d978() {
     mUnk_20.func_ov130_02124ca8(mUnk_10.mUnk_04, 0, 0, 0, 0x800, 0);
     mUnk_20.mUnk_04.mPtrUser = this;
     mUnk_20.func_ov130_02125470(func_ov127_0209db08, 0, 6, 2);
-    func_02059f10(mUnk_20.mUnk_58, 1);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_20.mUnk_58, 1);
     mUnk_ec.func_ov130_02124bf8(b, 0, 0);
     mUnk_104.x = 0x1000;
     mUnk_104.y = 0x1000;

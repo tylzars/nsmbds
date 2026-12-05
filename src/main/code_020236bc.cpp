@@ -13,7 +13,7 @@ void func_02023868(u32 a) {
 }
 
 void func_0202375c(u32 a) {
-    func_02059b58(1);
+    NNS_G3dGeUseFastDma(1);
     NNS_G3dGeFlushBuffer();
     G3X_Init();
     G3X_InitTable();

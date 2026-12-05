@@ -11,9 +11,9 @@ func_0207daac:
     .size func_0207daac, . - func_0207daac
 
 // Double a < b: 1 or 0, 0 when unordered.
-    .global func_0207dab0
-    .type func_0207dab0, @function
-func_0207dab0:
+    .global _dls
+    .type _dls, @function
+_dls:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -64,12 +64,12 @@ func_0207dab0_check_b_nan:
     movhi r0, #0
     bxhi lr
     b func_0207dab0_compare
-    .size func_0207dab0, . - func_0207dab0
+    .size _dls, . - _dls
 
 // Double a <= b: 1 or 0, 0 when unordered.
-    .global func_0207db38
-    .type func_0207db38, @function
-func_0207db38:
+    .global _dleq
+    .type _dleq, @function
+_dleq:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -120,7 +120,7 @@ func_0207db38_check_b_nan:
     movhi r0, #0
     bxhi lr
     b func_0207db38_compare
-    .size func_0207db38, . - func_0207db38
+    .size _dleq, . - _dleq
 
 // Double ordered compare into the flags; unordered sets the flags with adds (0xff000000 + 0x10000000).
     .global func_0207dbc0

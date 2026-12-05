@@ -80,13 +80,13 @@ typedef struct Unk02072498 {
     /* 1d4 */ Unk02072498S mUnk_1d4[16];
 } Unk02072498;
 
-s32 func_02072498(Unk02072498 *a, u8 *b, s32 c);
-s32 func_020725fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
-s32 func_0207269c(Unk02072498 *a, s32 b, u8 *c, s32 d);
-s32 func_02072740(Unk02072498 *a, s32 b, u8 *c, s32 d);
-s32 func_02072890(Unk02072498 *a, s32 b, u8 *c, s32 d);
-s32 func_020728f4(Unk02072498 *a, s32 b, u8 *c, s32 d);
-s32 func_0207295c(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 WBTi_CheckRequest(Unk02072498 *a, u8 *b, s32 c);
+s32 ReplyToBlockNodeRequestAlways(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockNodeRequest(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockDataRequest(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBytesPacket(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 ReplyToNoMissingChunk(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 ReplyToBlockCountRequest(Unk02072498 *a, s32 b, u8 *c, s32 d);
 
 #ifdef __cplusplus
 }

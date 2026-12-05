@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02051bf8(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Child_DirectionalBillboard(Unk0204f4e0M *a, Unk0204f4e0P *b);
 
 #ifdef __cplusplus
 }

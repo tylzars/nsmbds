@@ -589,7 +589,7 @@ s32 UnkStruct_0216ded8::func_v9() {
         v3->mUnk_60 = data_0208b6e8;
         if (mUnk_5f5 != 0) {
             func_0205a270(v3->mUnk_58, 1, 0x1f0000);
-            func_02059ed0(v3->mUnk_58, mUnk_5f8);
+            NNS_G3dMdlSetMdlAlphaAll(v3->mUnk_58, mUnk_5f8);
         }
         v3->func_v3(&mUnk_ec);
     }

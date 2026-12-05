@@ -42,7 +42,7 @@ extern u8 data_020848bc[];
 Unk02076718L *data_0208574c = (Unk02076718L *) data_020848bc;
 u8 data_02085750[4] = {'r', 'o', 'm', 0};
 
-void func_020772c4(s32 a) {
+void MBi_CheckSeqNoFixed(s32 a) {
     if (brecvBuffp->mUnk_05 == mbrsp->mUnk_10[a].mUnk_4b3) {
         return;
     }
@@ -51,14 +51,14 @@ void func_020772c4(s32 a) {
     mbrsp->mUnk_10[a].mUnk_4b3 = brecvBuffp->mUnk_05;
 }
 
-void func_02077274(s32 a) {
+void MBi_CheckSeqNoVolat(s32 a) {
     if (brecvBuffp->mUnk_06 == mbrsp->mUnk_10[a].mUnk_4b4) {
         return;
     }
     MBi_LockScanTarget(a);
 }
 
-void func_020771b4(u8 *a) {
+void MBi_InvalidateGameInfoBssID(u8 *a) {
     s32 i;
     u8 *p;
     for (i = 0; i < 16; i++) {
@@ -71,7 +71,7 @@ void func_020771b4(u8 *a) {
     }
 }
 
-void func_020770cc(s32 a) {
+void MBi_RecvFixedBeacon(s32 a) {
     Unk02097edcE *e;
     u8 *p;
     u8 *lim;
@@ -619,7 +619,7 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
     return 1;
 }
 
-s32 func_02075f10(s32 a, u32 b, u32 c) {
+s32 MBi_IsAbleToRecv(s32 a, u32 b, u32 c) {
     switch (MBi_defaultLoadSegList[a]) {
     case 2:
         if (b >= 0x027ffe00 && b + c <= 0x027fff60) {
@@ -651,7 +651,7 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     switch (MBi_defaultLoadSegList[rangeIndex]) {
         case 0:
         case 2:
-            return func_02075f10(rangeIndex, address, size);
+            return MBi_IsAbleToRecv(rangeIndex, address, size);
         case 1:
             if (address >= 0x02000000 && address < 0x023fe800) {
                 e = address + size;
@@ -692,12 +692,12 @@ void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
     OS_RestoreInterrupts(intr);
 }
 
-u8 *func_02075d34(s32 a) {
+u8 *MB_CommGetChildUser(s32 a) {
     u32 intr;
 
     intr = OS_DisableInterrupts();
     if (data_0209804c != 0) {
-        if (func_02074930(a) != 0) {
+        if (IsChildAidValid(a) != 0) {
             MI_CpuCopy8(data_0209804c->mUnk_1340[a - 1], data_0209804c->mUnk_1772, 22);
             OS_RestoreInterrupts(intr);
             return data_0209804c->mUnk_1772;
@@ -707,9 +707,9 @@ u8 *func_02075d34(s32 a) {
     return 0;
 }
 
-s32 func_02075cd8(s32 a) {
+s32 MB_CommIsBootable(s32 a) {
     if (data_0209804c != 0) {
-        if (func_02074930(a) != 0) {
+        if (IsChildAidValid(a) != 0) {
             if (data_0209804c->mUnk_14e8[a - 1] == 7) {
                 return 1;
             }
@@ -718,7 +718,7 @@ s32 func_02075cd8(s32 a) {
     return 0;
 }
 
-s32 func_02075bdc(s32 a, s32 b) {
+s32 MB_CommResponseRequest(s32 a, s32 b) {
     s32 y;
     s32 c;
     u32 intr;
@@ -746,7 +746,7 @@ s32 func_02075bdc(s32 a, s32 b) {
         return 0;
     }
     if (data_0209804c != 0) {
-        if (func_02074930(a) != 0) {
+        if (IsChildAidValid(a) != 0) {
             if (c == data_0209804c->mUnk_14e8[a - 1]) {
                 data_0209804c->mUnk_1754[a - 1] = y;
                 OS_RestoreInterrupts(intr);
@@ -758,20 +758,20 @@ s32 func_02075bdc(s32 a, s32 b) {
     return 0;
 }
 
-void func_02075b8c(s32 a, s32 b, s32 c) {
-    if (func_02074930(a) != 0) {
+void MBi_CommChangeParentState(s32 a, s32 b, s32 c) {
+    if (IsChildAidValid(a) != 0) {
         data_0209804c->mUnk_14e8[a - 1] = b;
     }
-    func_02075b50(a, b, c);
+    MBi_CommChangeParentStateCallbackOnly(a, b, c);
 }
 
-s32 func_02075b50(s32 a, s32 b, s32 c) {
+s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c) {
     if (data_0209804c->mUnk_14e4 != 0) {
         data_0209804c->mUnk_14e4(a, b, c);
     }
 }
 
-void func_02075688(s32 a, Unk02075688M *b) {
+void MBi_CommParentCallback(s32 a, Unk02075688M *b) {
     s32 i;
     u8 k;
     s32 id;
@@ -781,11 +781,11 @@ void func_02075688(s32 a, Unk02075688M *b) {
 
     switch (a) {
     case 21:
-        func_02075b8c(0, 1, (s32) b);
+        MBi_CommChangeParentState(0, 1, (s32) b);
         break;
     case 0:
         if (b->mUnk_10 != 0 && b->mUnk_10 < 16) {
-            func_02075b8c(b->mUnk_10, 2, (s32) b);
+            MBi_CommChangeParentState(b->mUnk_10, 2, (s32) b);
         }
         break;
     case 1:
@@ -810,14 +810,14 @@ void func_02075688(s32 a, Unk02075688M *b) {
                 data_0209804c->mUnk_1536 &= ~(1 << b->mUnk_10);
             }
             if (data_0209804c->mUnk_14e8[b->mUnk_10 - 1] == 8) {
-                func_02075b8c(b->mUnk_10, 9, 0);
+                MBi_CommChangeParentState(b->mUnk_10, 9, 0);
             }
-            func_02075b8c(b->mUnk_10, 3, (s32) b);
+            MBi_CommChangeParentState(b->mUnk_10, 3, (s32) b);
             data_0209804c->mUnk_14e8[b->mUnk_10 - 1] = 0;
         }
         break;
     case 3:
-        func_020750c0(b);
+        MBi_CommParentRecvData(b);
         break;
     case 25:
         MBi_CommParentSendData();
@@ -843,7 +843,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
         case 6:
         case 8:
         case 9:
-            func_0207490c(0, 9);
+            MBi_CommCallParentError(0, 9);
             break;
         case 0:
         case 2:
@@ -856,7 +856,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
         case 14:
         case 15:
         default:
-            func_0207490c(0, 8);
+            MBi_CommCallParentError(0, 8);
             break;
         }
         break;
@@ -873,7 +873,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
         case 21:
         case 25:
         case 29:
-            func_0207490c(0, 9);
+            MBi_CommCallParentError(0, 9);
             break;
         case 1:
         case 2:
@@ -895,7 +895,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
         case 27:
         case 28:
         default:
-            func_0207490c(0, 8);
+            MBi_CommCallParentError(0, 8);
             break;
         }
         break;

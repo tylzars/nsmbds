@@ -91,7 +91,7 @@ BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
     return FALSE;
 }
 
-void func_0207fec0(u32 a, u32 b, Unk0207fec0 *c) {
+void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {
     c->mUnk_00 = data_020986cc;
     c->mUnk_04 = b;
     c->mUnk_08 = a;

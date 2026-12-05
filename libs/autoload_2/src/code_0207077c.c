@@ -4,7 +4,7 @@
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern s32 WMi_SendCommandDirect(void *data, u32 length);
 
-s32 func_0207077c(void (*a)(void *), Unk0207077c *b) {
+s32 WM_StartScan(void (*a)(void *), Unk0207077c *b) {
     Unk0207077cM m;
     s32 r;
 

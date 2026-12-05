@@ -115,10 +115,10 @@ void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, Unk02054c94 *emtr);
 void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr);
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate);
 void SPLAnim_ChildScale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate);
-void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_Texture(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate);
-void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c);
-void func_02055298(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c);
+void SPLAnim_Scale(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b);
 void SPLBehavior_ApplyCollisionPlane(ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl, void *acc,
                                      Unk020553b0 *emtr);

@@ -497,7 +497,7 @@
   counter signed, `for (s32 i = 0; i < sizeof(a) / sizeof(a[0]); i++)`; a literal limit folds the loop away
   (UnkStruct_021388a8::func_ov013_02134054).
 - A search loop whose "wrapped around" test sits right after the index reset and before the found case -> an endless
-  loop with `if (i == start) break;` inside the not-found branch (func_0207327c).
+  loop with `if (i == start) break;` inside the not-found branch (WBTi_FindBitmapIndex).
 - A test before the end of a loop that jumps to the step, the body ending in `return` -> the body inside the `if`, no
   `continue` (one destructor copy at the step) (UnkStruct_0201a544::func_0201ab20).
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
@@ -559,9 +559,9 @@
   array itself: `l - j->arr` and `l->next >= &j->arr[6]`, no locals for the start and no address of the member after the
   array (func_02048204).
 - A loop limit whose register is taken before that of a byte read ahead of the loop -> the limit in the loop condition
-  (`e < b->n`), not in a local, and the body writes `f[e].x`, not a stepped pointer (func_02078f50).
+  (`e < b->n`), not in a local, and the body writes `f[e].x`, not a stepped pointer (MBi_ChildCallback).
 - A load that takes the register after the address of its store -> the store names the element (`f[e].x = y;`), not a
-  pointer set before it (func_02078f50).
+  pointer set before it (MBi_ChildCallback).
 - A loop's limit member kept in a register and used after the loop without a load, also over calls -> a local set both
   before the loop and in its step: `for (i = 0, n = mUnk; i < n; i++, n = mUnk)`
   (UnkStruct_020e6094::func_ov128_020e7c00).
@@ -834,15 +834,15 @@
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
   (UnkStruct_021702c8::func_ov054_02165cb8, UnkStruct_020f601c::func_ov010_020f60f0,
-  UnkStruct_021863d8::func_ov097_021863d8; func_020514e8, func_02051870, func_02050b8c, func_0205103c).
+  UnkStruct_021863d8::func_ov097_021863d8; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,
-  a->y, n >> 5, 0)`) (func_020514e8, func_02051870, func_02050b8c, func_0205103c).
+  a->y, n >> 5, 0)`) (SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
 - Fields loaded far ahead of their first use, between the steps of a packed register write (`ldrsh` of a factor, `ldr`
   of a pointer member) -> each is a local set before the write (`t = r->x; w = a->y;`), and the rounded product uses the
-  local (SPLDraw_Child_Billboard, SPLDraw_Billboard, func_02051bf8).
+  local (SPLDraw_Child_Billboard, SPLDraw_Billboard, SPLDraw_Child_DirectionalBillboard).
 - Two table entries at `i` and `i + 1` passed to a call -> the index is a local set before the other stores (`i = (x >>
-  4) * 2;`), one shift shared by both (func_020514e8).
+  4) * 2;`), one shift shared by both (SPLDraw_Child_Polygon).
 - Four pairs of writes built from corner values -> one inline for each register pair taking plain `(x, y)` s16
   parameters, called with `c - 0x1000` and `c + 0x1000` written out each time (SPLUtil_DrawXYPlane).
 - A word that four fields are taken from in a late saved register, its fields in r1, r2, r3 after it, the mask of the
@@ -998,7 +998,7 @@
 - Sums that go into a class object -> each coordinate a local computed before the constructor call, and a choice between
   two addends one conditional expression (func_0200b000).
 - A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last
-  -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (func_02051bf8, func_02052340).
+  -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
 - `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).
 - Two squared fields loaded after both addresses -> local pointers to the fields
   (UnkStruct_020e1544::func_ov128_020deda4).

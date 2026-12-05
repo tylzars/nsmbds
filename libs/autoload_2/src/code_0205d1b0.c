@@ -119,7 +119,7 @@ void NNS_SndInit(void) {
     SND_Init();
     data_02092bc8.mCallback = BeginSleep;
     data_02092bc8.mArg = 0;
-    data_02092bd4.mCallback = func_0205d1a4;
+    data_02092bd4.mCallback = EndSleep;
     data_02092bd4.mArg = 0;
     PM_PrependPreSleepCallback(&data_02092bc8);
     PM_AppendPostSleepCallback(&data_02092bd4);

@@ -89,7 +89,7 @@ void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b) {
     b->mOffset.z = b->mOffset.z + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.z - b->mOffset.z);
 }
 
-void func_02055298(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Scale(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     Unk02055298 *d;
     s32 e;
     s32 f;
@@ -109,7 +109,7 @@ void func_02055298(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void func_020550e4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Color(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     s32 k = 0;
     Unk020550e4 *d;
     u16 g;
@@ -192,7 +192,7 @@ void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     ptcl->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) data_0208fe88 >> 24)) >> 8))) >> 8;
 }
 
-void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Texture(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     Unk02054fb4 *d;
     s32 e;
     s32 f;

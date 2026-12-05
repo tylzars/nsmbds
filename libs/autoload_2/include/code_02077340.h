@@ -151,17 +151,17 @@ s32 MB_StartParent(u16 a);
 s32 MBi_CallReset(void);
 void MBi_OnReset(void);
 u32 MBi_CommEnd(void);
-void func_02078794(void);
-void func_020785e8(u32 a);
+void MB_EndToIdle(void);
+void MB_DisconnectChild(u32 a);
 void MBi_SetMaxScanTime(u16 a);
-s32 func_02078588(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e);
+s32 MBi_SetMPData(WirelessMessageCallback a, u32 b, u16 c, u16 d, u16 e);
 u32 MBi_SendMP(u32 a, s32 b, s32 c);
 s32 MBi_GetGgid(void);
 u16 MBi_GetTgid(void);
 u8 MBi_GetAttribute(void);
 s32 MBi_IsStarted(void);
-void func_02078384(u16 a, s32 b);
-void func_02078374(void *a);
+void MBi_CheckWmErrcode(u16 a, s32 b);
+void MBi_SetBeaconRecvStatusBuffer(void *a);
 void func_02078358(u32 a, u32 b);
 void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record);
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
@@ -182,9 +182,9 @@ u32 MBi_CheckMBParent(Unk02077768 *a);
 void MBi_SetSSIDToBssDesc(Unk02077768 *a, u32 b);
 s32 MBi_GetStoreElement(Unk02077768 *a, void (*b)(s32, void *, s32));
 void MBi_CheckCompleteGameInfoFlagments(s32 a, void (*b)(s32, void *, s32));
-void func_020774e4(void (*a)(s32, s32, s32), s32 b);
+void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b);
 void MBi_AnalyzeBeacon(Unk02077768 *a, s32 b, u16 c);
-void func_02077340(Unk02077768 *a, s32 b);
+void MBi_CheckTGID(Unk02077768 *a, s32 b);
 
 #ifdef __cplusplus
 }

@@ -68,7 +68,7 @@ void UnkStruct_020d8918::func_ov009_020d8a40() {
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
     mUnk_1c0 = 0;
-    func_02059ed0(mUnk_120.mUnk_58, 0);
+    NNS_G3dMdlSetMdlAlphaAll(mUnk_120.mUnk_58, 0);
     SetState(1);
 }
 
@@ -84,7 +84,7 @@ void UnkStruct_020d8918::func_ov009_020d89c4() {
         mCreator->mUnk_048.mUnk_78 = 1;
         SetState(2);
     }
-    func_02059ed0(mUnk_120.mUnk_58, mUnk_1c0 >> 8);
+    NNS_G3dMdlSetMdlAlphaAll(mUnk_120.mUnk_58, mUnk_1c0 >> 8);
 }
 
 void UnkStruct_020d8918::NopStateHandler() {}

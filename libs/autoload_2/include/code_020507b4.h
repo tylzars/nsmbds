@@ -12,13 +12,13 @@ typedef enum {
 extern "C" {
 #endif
 
-void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c);
-void func_02050aa0(void);
+void SPLEmitter_Init(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c);
+void SPLUtil_SetTextureNop(void);
 void SPLUtil_SetTexture(ParticleTexture *tex);
-void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b);
-void func_02051870(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
+void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b);
 
 #ifdef __cplusplus
 }

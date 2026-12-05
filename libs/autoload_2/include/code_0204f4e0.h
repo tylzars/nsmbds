@@ -269,10 +269,10 @@ s32 SPLManager_UploadTexturesEx(Unk0204f4e0M *mgr, s32 (*vramAlloc)(s32, s32));
 void SPLManager_LoadResources(Unk0204f4e0M *mgr, ParticleFileHeader *data);
 Unk0204f4e0M *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,
                                 u16 maxPolyId);
-s32 func_0204fcb0(s32 a, s32 b);
-s32 func_0204fce4(s32 a, s32 b);
+s32 SPLUtil_AllocPaletteVRAM(s32 a, s32 b);
+s32 SPLUtil_AllocTextureVRAM(s32 a, s32 b);
 void func_0204fd18(Unk0204f4e0M *a, s32 b, u8 *c);
-void func_0204fd34(Unk0204f4e0M *a);
+void SPLManager_DoDraw(Unk0204f4e0M *a);
 void SPLManager_DrawChildParticles(Unk0204f4e0M *mgr);
 void SPLManager_DrawParticles(Unk0204f4e0M *mgr);
 

@@ -2,7 +2,7 @@
 #include "autoload_3/data_0208fe88.h"
 
 
-u16 func_02055ad4(Unk02055a0c *a) {
+u16 RectTableGetCount(Unk02055a0c *a) {
     return a->mUnk_06;
 }
 
@@ -15,9 +15,9 @@ s32 RectTableFindContaining(Unk02055a0c *a, s32 b, s32 c) {
     s32 h;
 
     d = a->mUnk_08;
-    for (i = 0; i < func_02055ad4(a); i++, d++) {
-        e = func_02055930(d->mUnk_00, d->mUnk_04);
-        f = func_020558e8(d->mUnk_02, d->mUnk_05);
+    for (i = 0; i < RectTableGetCount(a); i++, d++) {
+        e = GetLayoutAxisStartX(d->mUnk_00, d->mUnk_04);
+        f = GetLayoutAxisStartY(d->mUnk_02, d->mUnk_05);
         g = e + d->mUnk_04;
         h = f + d->mUnk_05;
         if (e <= b && b <= g && f <= c && c <= h) {
@@ -54,7 +54,7 @@ u32 func_02055978(Unk02055978 *a) {
     return (a->mUnk_18 << 20) | 0x10;
 }
 
-s32 func_02055930(Unk02055930 a, s32 b) {
+s32 GetLayoutAxisStartX(Unk02055930 a, s32 b) {
     switch (a.mUnk_0c) {
     case 1:
         return a.mUnk_00 - (b + 1) / 2;
@@ -64,7 +64,7 @@ s32 func_02055930(Unk02055930 a, s32 b) {
     return a.mUnk_00;
 }
 
-s32 func_020558e8(Unk02055930 a, s32 b) {
+s32 GetLayoutAxisStartY(Unk02055930 a, s32 b) {
     switch (a.mUnk_0c) {
     case 1:
         return a.mUnk_00 - (b + 1) / 2;

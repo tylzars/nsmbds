@@ -62,7 +62,7 @@ void *data_02085144[22] = {0,
                            (void *) func_020451cc,
                            (void *) func_020450f0,
                            (void *) func_02044fac,
-                           (void *) MBi_CommCallParentError,
+                           (void *) func_02044d50,
                            (void *) func_02044d08,
                            (void *) func_02044f9c,
                            (void *) func_02044f6c,
@@ -119,7 +119,7 @@ void func_02044d38(void *a, NNSFndHeapHandle b) {
     NNS_FndFreeToExpHeap(b, a);
 }
 
-void MBi_CommCallParentError(Unk02044cc8 *self, void *a) {
+void func_02044d50(Unk02044cc8 *self, void *a) {
     if (a != NULL) {
         func_020045ec();
     }

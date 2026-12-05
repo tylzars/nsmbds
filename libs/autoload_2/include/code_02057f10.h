@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-MtxFx43 *func_02057f10(void);
-MtxFx43 *MTX_Copy43To44(void);
+MtxFx43 *NNS_G3dGlbGetInvWV(void);
+MtxFx43 *NNS_G3dGlbGetWV(void);
 void calcSrtCameraMtx_(void);
 MtxFx43 *NNS_G3dGlbGetInvV(void);
 

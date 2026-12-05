@@ -263,7 +263,7 @@ void NNSi_G3dFuncSbc_MTX(UnkStruct_01ff9010 *a) {
     a->mUnk_00 += 2;
 }
 
-void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
+void NNSi_G3dFuncSbc_MAT_InternalDefault(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
     Unk01ff91dc *r;
     u32 m[7];
     u32 e;

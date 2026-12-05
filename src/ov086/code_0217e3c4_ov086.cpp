@@ -84,8 +84,8 @@ s32 UnkStruct_0217ec9c::func_v0() {
     mUnk_5c.z = 0x100000;
     mUnk_4d8 = 0;
     mUnk_4dc = 0;
-    func_0205a0d8(mUnk_3f4.mUnk_58, 0, 5);
-    func_0205a0d8(mUnk_3f4.mUnk_58, 1, 6);
+    NNS_G3dMdlSetMdlPolygonID(mUnk_3f4.mUnk_58, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mUnk_3f4.mUnk_58, 1, 6);
     mUnk_3f4.func_02019440(0, 0, 0x800, 0);
     mUnk_49c.func_02018c74(0, 0, 0x800, 0);
     mUnk_120.func_ov000_020a47a0(this, &data_ov086_0217eb40, 0);

@@ -15,7 +15,7 @@ extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 extern void WaitByLoop(s32 a);
 extern void DC_FlushAll(void);
 extern void func_020045ec(void);
-extern void func_0207c790(u32 a);
+extern void CTRDGi_SendtoPxi(u32 a);
 
 Unk020980c0 data_020980c0 __attribute__((aligned(32)));
 u16 CTRDGi_Work[2];
@@ -32,10 +32,10 @@ void CTRDG_Init(void) {
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
-    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207caf4);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))CTRDGi_CallbackForInitModuleInfo);
     CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))0);
-    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207ca94);
+    PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))CTRDGi_PulledOutCallback);
     CTRDG_UserCallback = 0;
 }
 
@@ -78,7 +78,7 @@ void CTRDGi_InitModuleInfo(void) {
     c->mIdWord = d->mUnk_ac;
     MIi_CpuCopy32((void *) 0xffff0020, &data_020980c0.mUnk_00[4], 0x9c);
     DC_FlushAll();
-    func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
+    CTRDGi_SendtoPxi((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {
         WaitByLoop(1);
     }
@@ -88,7 +88,7 @@ void CTRDGi_InitModuleInfo(void) {
     OS_SetIrqMask(q);
 }
 
-void func_0207caf4(s32 a, u32 b, s32 c) {
+void CTRDGi_CallbackForInitModuleInfo(s32 a, u32 b, s32 c) {
     if ((b & 0x3f) == 1) {
         CTRDGi_Work[0] = 1;
         return;
@@ -96,7 +96,7 @@ void func_0207caf4(s32 a, u32 b, s32 c) {
     func_020045ec();
 }
 
-void func_0207ca94(s32 a, u32 b, s32 c) {
+void CTRDGi_PulledOutCallback(s32 a, u32 b, s32 c) {
     s32 r;
 
     if ((b & 0x3f) == 0x11) {
@@ -107,14 +107,14 @@ void func_0207ca94(s32 a, u32 b, s32 c) {
         if (r == 0) {
             return;
         }
-        func_0207ca74();
+        CTRDG_TerminateForPulledOut();
         return;
     }
     func_020045ec();
 }
 
-void func_0207ca74(void) {
-    func_0207c790(2);
+void CTRDG_TerminateForPulledOut(void) {
+    CTRDGi_SendtoPxi(2);
     func_020045ec();
 }
 
@@ -126,7 +126,7 @@ void CTRDGi_InitCommon(void) {
     CTRDGi_Work[1] = OS_GetLockID();
 }
 
-s32 func_0207c918(void) {
+s32 CTRDG_IsExisting(void) {
     Unk0207c918 a;
     Unk0207c918 b;
     s32 r;

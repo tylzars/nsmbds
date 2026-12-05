@@ -2,9 +2,9 @@
     .arm
 
 // Unsigned 32-bit integer r0 to float (round to nearest, ties to even), result in r0.
-    .global func_0207dea0
-    .type func_0207dea0, @function
-func_0207dea0:
+    .global _ffltu
+    .type _ffltu, @function
+_ffltu:
     // 0 converts to +0.0 (the same bits)
     cmp r0, #0
     bxeq lr
@@ -34,12 +34,12 @@ func_0207dea0_normalised:
     andeqs r1, r0, #1
     addne r0, r0, #1
     bx lr
-    .size func_0207dea0, . - func_0207dea0
+    .size _ffltu, . - _ffltu
 
 // Signed 32-bit integer r0 to float (round to nearest, ties to even), result in r0.
-    .global func_0207dee8
-    .type func_0207dee8, @function
-func_0207dee8:
+    .global _fflt
+    .type _fflt, @function
+_fflt:
     // r2 = the sign bit; work on the magnitude
     ands r2, r0, #-2147483648
     rsbmi r0, r0, #0
@@ -67,4 +67,4 @@ func_0207dee8:
     andeqs r3, r0, #1
     addne r0, r0, #1
     bx lr
-    .size func_0207dee8, . - func_0207dee8
+    .size _fflt, . - _fflt

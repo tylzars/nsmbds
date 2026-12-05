@@ -21,7 +21,7 @@ typedef struct Unk0207077cM {
     /* 0a */ u8 mUnk_0a[6];
 } Unk0207077cM;
 
-s32 func_0207077c(void (*a)(void *), Unk0207077c *b);
+s32 WM_StartScan(void (*a)(void *), Unk0207077c *b);
 
 #ifdef __cplusplus
 }

@@ -3,10 +3,10 @@
 #include "code_0207e74c.h"
 
 extern s32 fflush(FILE *stream);
-extern void func_0207d1b8(u8 *a, u32 *b);
+extern void ConvertNewlinesNop(u8 *a, u32 *b);
 extern void ExitViaSwi(void);
 extern void RunListNodeCallbacks(void);
-extern s32 func_0207d2e4(s32 a);
+extern s32 raise(s32 a);
 
 #include "autoload_3/data_02098290.h"
 #include "autoload_3/data_02098180.h"
@@ -102,7 +102,7 @@ s32 FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     if (n != 0) {
         stream->mBufferRemaining = n;
         if (stream->mNoNewlineConversion == 0) {
-            func_0207d1b8(stream->mBuffer, &stream->mBufferRemaining);
+            ConvertNewlinesNop(stream->mBuffer, &stream->mBufferRemaining);
         }
         r = stream->mWriteFunc(stream->mWriteFuncFirstArg, stream->mBuffer, &stream->mBufferRemaining,
                                stream->mWriteFuncLastArg);
@@ -118,7 +118,7 @@ s32 FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     return 0;
 }
 
-s32 func_0207d0e4(s32 a) {
+s32 Abs(s32 a) {
     if (a < 0) {
         a = -a;
     }
@@ -144,8 +144,8 @@ s32 FflushAll(void) {
     return r;
 }
 
-void func_0207d04c(void) {
-    func_0207d2e4(1);
+void abort(void) {
+    raise(1);
     data_0209818c = 1;
     exit(1);
 }

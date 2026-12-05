@@ -2,7 +2,7 @@
 #include "code_020568f8.h"
 
 extern void NNSi_FndFinalizeHeap(NNSFndHeapHandle a);
-extern s32 func_0207d0e4(s32 a);
+extern s32 Abs(s32 a);
 
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
     u32 d;
@@ -30,7 +30,7 @@ void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, s32 alignment) 
     }
     size = size + 3 & ~3;
     if (alignment >= 0) {
-        return func_020569ac(d, size, alignment);
+        return AllocFromHead_(d, size, alignment);
     }
     return AllocFromTail_(d, size, -alignment);
 }
@@ -45,7 +45,7 @@ void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode) {
 }
 
 static inline s32 func_020567f4_inline(s32 a) {
-    return func_0207d0e4(a);
+    return Abs(a);
 }
 
 u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle a, s32 b) {
@@ -72,7 +72,7 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle a, u32 b) {
 
     c = FRAME_HEAP_HEAD(a);
     d = c->mHeadAllocator;
-    e = func_020569ac(c, 16, 4);
+    e = AllocFromHead_(c, 16, 4);
     if (e == 0) {
         return 0;
     }

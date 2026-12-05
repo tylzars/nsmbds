@@ -20,7 +20,7 @@ extern s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);
 
 u8 data_02085748 = 0xff;
 
-void func_020750c0(void *a) {
+void MBi_CommParentRecvData(void *a) {
     u16 i;
     u16 *p;
     for (i = 0; i < 16; i++) {

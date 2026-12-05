@@ -16,7 +16,7 @@ void calcSrtCameraMtx_(void) {
     MTX_Inverse43(&NNS_G3dGlb.mSrtCameraMtx, &NNS_G3dGlb.mInvSrtCameraMtx);
 }
 
-MtxFx43 *MTX_Copy43To44(void) {
+MtxFx43 *NNS_G3dGlbGetWV(void) {
     if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
         NNS_G3dGlb.mFlag |= 0x80;
@@ -24,7 +24,7 @@ MtxFx43 *MTX_Copy43To44(void) {
     return &NNS_G3dGlb.mSrtCameraMtx;
 }
 
-MtxFx43 *func_02057f10(void) {
+MtxFx43 *NNS_G3dGlbGetInvWV(void) {
     if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
         NNS_G3dGlb.mFlag |= 0x80;

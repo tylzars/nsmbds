@@ -38,7 +38,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             data_0209804c->mUnk_148a[child - 1] = c.mUnk_2e;
             MI_CpuCopy8(c.mUnk_18, data_0209804c->mUnk_1340[child - 1], 22);
             ((Unk02075178U *) data_0209804c->mUnk_1340[child - 1])->mUnk_0_4 = child;
-            func_02075b8c(child, 10, (s32) c.mUnk_18);
+            MBi_CommChangeParentState(child, 10, (s32) c.mUnk_18);
         }
         if (f != 10) {
             return;
@@ -60,7 +60,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             } while (i < 16);
             if (h >= l->mUnk_18[0]) {
                 data_0209804c->mUnk_1754[e] = 0;
-                func_02075b8c(child, 11, 0);
+                MBi_CommChangeParentState(child, 11, 0);
                 return;
             }
         }
@@ -76,18 +76,18 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             UNK_ENTRY(g).mUnk_5c6 |= m;
             UNK_ENTRY(g).mUnk_5c8 |= m;
             data_0209804c->mUnk_1754[child - 1] = 0;
-            func_02075b8c(child, 5, 0);
+            MBi_CommChangeParentState(child, 5, 0);
             break;
         }
         case 4:
             data_0209804c->mUnk_1754[e] = 0;
-            func_02075b8c(child, 4, 0);
+            MBi_CommChangeParentState(child, 4, 0);
             break;
         }
         break;
     case 8:
         if (f == 5) {
-            func_02075b8c(child, 14, 0);
+            MBi_CommChangeParentState(child, 14, 0);
             return;
         }
         if (f != 14) {
@@ -100,7 +100,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         UNK_ENTRY(g).mUnk_5c4 |= 1 << child;
         UNK_ENTRY(g).mUnk_5c0 = 0;
         data_0209804c->mUnk_1754[e] = 0;
-        func_02075b8c(child, 6, 0);
+        MBi_CommChangeParentState(child, 6, 0);
         break;
     case 9:
         if (f != 6) {
@@ -110,7 +110,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
         if (g == 0xff) {
             return;
         }
-        UNK_ENTRY(g).mUnk_5c2 = func_0207494c(UNK_ENTRY(g).mUnk_5c2, c.mUnk_02);
+        UNK_ENTRY(g).mUnk_5c2 = MBi_calc_nextsendblock(UNK_ENTRY(g).mUnk_5c2, c.mUnk_02);
         data_02097ec8 |= 1 << g;
         break;
     case 10:
@@ -120,7 +120,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
                 return;
             }
             UNK_ENTRY(g).mUnk_5c4 &= ~(1 << child);
-            func_02075b8c(child, 7, 0);
+            MBi_CommChangeParentState(child, 7, 0);
             return;
         }
         if (f != 7) {
@@ -130,7 +130,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             return;
         }
         data_0209804c->mUnk_1754[e] = 0;
-        func_02075b8c(child, 8, 0);
+        MBi_CommChangeParentState(child, 8, 0);
         break;
     case 11:
         break;

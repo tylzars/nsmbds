@@ -165,7 +165,7 @@ void MBi_SetChildMPMaxSize(s32 a) {
     data_02098098.mUnk_08 = 30;
 }
 
-void func_0207c790(u32 a) {
+void CTRDGi_SendtoPxi(u32 a) {
     while (PXI_SendWordByFifo(13, a, 0) != 0) {
         WaitByLoop(1);
     }

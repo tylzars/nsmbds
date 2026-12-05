@@ -13,7 +13,7 @@ extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 #include "autoload_3/data_02098040.h"
 
-extern void func_02078384(u16 a, s32 b);
+extern void MBi_CheckWmErrcode(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern u32 MBi_IsSendEnabled(void);
 extern u32 MBi_CommEnd(void);
@@ -27,7 +27,7 @@ u16 mbi_life_cam __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_frame __attribute__((aligned(4))) = 0xffff;
 u16 *data_02085764 = data_0208576c;
 
-void func_02078f50(WirelessMessage *a) {
+void MBi_ChildCallback(WirelessMessage *a) {
     Unk02078f50 *b;
     Unk02078f50E *f;
     s32 e;
@@ -41,8 +41,8 @@ void func_02078f50(WirelessMessage *a) {
                 return;
             }
             b->mUnk_51c(21, a);
-            func_02078384(29,
-                          WM_SetLifeTime(func_02078f50, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
+            MBi_CheckWmErrcode(29,
+                          WM_SetLifeTime(MBi_ChildCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 29:
             if (a->mResultCode != 0) {
@@ -64,7 +64,7 @@ void func_02078f50(WirelessMessage *a) {
             data_02098060.mUnk_0d = 0xff;
             b->mUnk_5e4 = 1;
             b->mUnk_5e8 = 1;
-            func_02078384(10, func_0207077c((void (*)(void *))func_02078f50, (Unk0207077c *)&data_02098060));
+            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
             return;
         case 10:
             if (a->mResultCode != 0) {
@@ -111,7 +111,7 @@ void func_02078f50(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    func_02078384(10, func_0207077c((void (*)(void *))func_02078f50, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
                     return;
                 case 4:
                     b->mUnk_51c(5, a);
@@ -123,7 +123,7 @@ void func_02078f50(WirelessMessage *a) {
                             MBi_CommEnd();
                         }
                     }
-                    func_02078384(10, func_0207077c((void (*)(void *))func_02078f50, (Unk0207077c *)&data_02098060));
+                    MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
                     return;
                 default:
                     b->mUnk_51c(0x100, a);
@@ -134,7 +134,7 @@ void func_02078f50(WirelessMessage *a) {
                 b->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(12, WM_StartConnectEx((void (*)(void *)) func_02078f50, b->mUnk_520, 0, 1, 0));
+            MBi_CheckWmErrcode(12, WM_StartConnectEx((void (*)(void *)) MBi_ChildCallback, b->mUnk_520, 0, 1, 0));
             return;
         case 12:
             if (a->mResultCode != 0) {
@@ -154,7 +154,7 @@ void func_02078f50(WirelessMessage *a) {
                     if (WM_SetPortCallback(1, (void (*)(void *)) func_020797ec, 0) != 0) {
                         return;
                     }
-                    func_02078384(14, func_02070f78((void (*)(void *)) func_02078f50, b->mUnk_504, b->mUnk_51a,
+                    MBi_CheckWmErrcode(14, func_02070f78((void (*)(void *)) MBi_ChildCallback, b->mUnk_504, b->mUnk_51a,
                                                     (u32) b->mUnk_40, b->mUnk_518, b->mUnk_52c == 0, 0, 0, 0, 1, 1));
                     return;
                 case 9:
@@ -204,7 +204,7 @@ void func_02078f50(WirelessMessage *a) {
             }
             b->mUnk_52a = 0;
             p_mbi_param->mUnk_528 = 0;
-            func_02078384(2, WM_End(func_02078f50));
+            MBi_CheckWmErrcode(2, WM_End(MBi_ChildCallback));
             return;
         case 2:
             if (a->mResultCode != 0) {

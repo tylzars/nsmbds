@@ -22,7 +22,7 @@ extern Unk027e0414 data_027e0414;
 extern void (*FifoRecvCallbackTable[])(u32 a, u32 b, u32 c);
 
 void PXIi_HandlerRecvFifoNotEmpty(void);
-void func_01ffa7d8(void);
+void OSi_IdleThreadProc(void);
 void OS_SpinWait(u32 a);
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32));

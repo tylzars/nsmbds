@@ -94,13 +94,13 @@ void NNS_GfdGetFrmPlttVramState(u32 *a);
 s32 NNS_GfdFreeFrmPlttVram(void);
 u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
-void *func_02057210(NNSiFndArchiveHeader *a, u32 b);
-void *func_02057268(Unk02057268 *a, u32 b);
-u16 func_020572c4(Unk02057268 *a, u32 b);
-void func_0205731c(Unk02057268 *a, void *b);
+void *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
+void *NNS_G2dFontGetCharWidthsFromIndex(Unk02057268 *a, u32 b);
+u16 NNS_G2dFontFindGlyphIndex(Unk02057268 *a, u32 b);
+void NNS_G2dFontInitUTF16(Unk02057268 *a, void *b);
 u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code);
 void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file);
-u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b);
+u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *a, Unk02057268 *b);
 
 #ifdef __cplusplus
 }

@@ -16,7 +16,7 @@
 
 extern u32 CARD_GetBackupTotalSize(void);
 extern void CARD_LockBackup(u16 lockId);
-extern void func_0206df7c(u16 a);
+extern void CARD_UnlockBackup(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
 extern s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *callbackArg, s32 isAsync,
                                       u32 reqType, u32 reqRetry, u32 reqMode);
@@ -404,11 +404,11 @@ s32 func_0204c7f4(void *a, u8 *b) {
     }
     CARD_LockBackup(r5);
     if (CARD_IdentifyBackup((s32) a) == 0) {
-        func_0206df7c(r5);
+        CARD_UnlockBackup(r5);
         OS_ReleaseLockID(r5);
         return 1;
     }
-    func_0206df7c(r5);
+    CARD_UnlockBackup(r5);
     OS_ReleaseLockID(r5);
     MI_CpuFill8(data_0208fae0, 0, 8);
     p = data_0208fae0;
@@ -471,19 +471,19 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     p = v1;
     if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
         CARDi_RequestStreamCommand((u32) a, r7 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
-        func_0206df7c(v2);
+        CARD_UnlockBackup(v2);
         OS_ReleaseLockID(v2);
         return 1;
     }
-    func_0206df7c(v2);
+    CARD_UnlockBackup(v2);
     CARD_LockBackup(v2);
     if (CARDi_RequestStreamCommand((u32) p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 ||
         CARDi_RequestStreamCommand((u32) a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
-        func_0206df7c(v2);
+        CARD_UnlockBackup(v2);
         OS_ReleaseLockID(v2);
         return 1;
     }
-    func_0206df7c(v2);
+    CARD_UnlockBackup(v2);
     OS_ReleaseLockID(v2);
     return 0;
 }
@@ -893,7 +893,7 @@ void func_0204dd00(s32 a) {
     }
     p = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        func_0205de98(&p->mUnk_00, a);
+        NNS_SndPlayerStopSeq(&p->mUnk_00, a);
         p->mUnk_04 = -1;
         p->mUnk_08 = -1;
         p++;

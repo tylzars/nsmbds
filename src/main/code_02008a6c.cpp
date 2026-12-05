@@ -445,7 +445,7 @@ FSFileID func_02008e2c(u32 a) {
 }
 
 BOOL func_02008e00(void *a) {
-    return func_0207d2a4((const u8 *) a, (const u8 *) "LZ77", 4) == 0;
+    return memcmp((const u8 *) a, (const u8 *) "LZ77", 4) == 0;
 }
 
 s32 func_02008d80(FSFile *a, void *b, u32 c) {

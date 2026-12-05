@@ -36,8 +36,8 @@ s32 UnkStruct_02170098::func_v0() {
     func_0205a270(mUnk_120.mUnk_58, 1, 0x8000);
     NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_120.mUnk_58, 0);
     func_0205a270(mUnk_120.mUnk_58, 1, 0x3f000000);
-    func_0205a0d8(mUnk_120.mUnk_58, 0, 5);
-    func_0205a0d8(mUnk_120.mUnk_58, 1, 6);
+    NNS_G3dMdlSetMdlPolygonID(mUnk_120.mUnk_58, 0, 5);
+    NNS_G3dMdlSetMdlPolygonID(mUnk_120.mUnk_58, 1, 6);
     return 1;
 }
 

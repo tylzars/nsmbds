@@ -31,7 +31,7 @@ typedef struct Unk0204a1ccE {
     /* 0a */ u16 mUnk_0a;
 } Unk0204a1ccE;
 
-BOOL func_0204a1cc(void);
+BOOL AreMultiBootChildrenBootable(void);
 void func_0204a230(void);
 void func_0204a2e4(s32 a);
 void func_0204a3a8(s32 a);

@@ -524,11 +524,11 @@ BOOL UnkStruct_020a04a4::func_ov127_020a3128() {
         return 0;
     }
     mUnk_38.func_ov130_021251b0(b, 0, 0, 0x800, 0);
-    func_02059f90(mUnk_38.mUnk_58, 2);
+    NNS_G3dMdlSetMdlLightEnableFlagAll(mUnk_38.mUnk_58, 2);
     c = data_0208b61c->mUnk_0c;
     if (func_ov127_020a3128_inline(c, 0x15a) || func_ov127_020a3128_inline(c, 360)) {
-        func_0205a010(mUnk_38.mUnk_58, 0x63ff);
-        func_02059fd0(mUnk_38.mUnk_58, 0x6214);
+        NNS_G3dMdlSetMdlDiffAll(mUnk_38.mUnk_58, 0x63ff);
+        NNS_G3dMdlSetMdlAmbAll(mUnk_38.mUnk_58, 0x6214);
     }
     func_ov127_020a0adc();
     func_ov127_020a0bf4();

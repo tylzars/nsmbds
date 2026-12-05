@@ -1153,8 +1153,8 @@ UnkStruct_0210a80c::~UnkStruct_0210a80c() {
 
 void UnkStruct_0210a80c::func_ov129_0210a7b8() {
     mUnk_04.func_ov130_02124bf8(func_ov130_02124a00(&data_ov129_0212253c), 0, NULL);
-    func_0205a010((NNSG3dResMdl *) mUnk_04.mUnk_04, 0x7fff);
-    func_02059fd0((NNSG3dResMdl *) mUnk_04.mUnk_04, 0x418c);
+    NNS_G3dMdlSetMdlDiffAll((NNSG3dResMdl *) mUnk_04.mUnk_04, 0x7fff);
+    NNS_G3dMdlSetMdlAmbAll((NNSG3dResMdl *) mUnk_04.mUnk_04, 0x418c);
     mUnk_44 = 0;
 }
 

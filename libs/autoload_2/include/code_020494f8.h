@@ -71,7 +71,7 @@ typedef struct Unk02049db4 {
 
 BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d);
 void func_02049578(Unk02049578 *a);
-u32 func_020495e0(u32 *a);
+u32 ReloadRomArchiveFromBlock(u32 *a);
 void func_020496c0(FSFile *a, s32 b);
 s32 func_02049a74(FSFile *a, u32 b);
 s32 func_02049af8(FSArchive *a, const void *b, u32 c, u32 d);

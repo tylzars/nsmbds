@@ -368,7 +368,7 @@ void func_02005eb0(void) {
     a.mUnk_00 = 0xd000;
     a.mUnk_02 = 0xd000;
     func_020063ac(&a, b, (char *) data_02088bb4);
-    if (func_0206f3bc() != 0) {
+    if (CARD_IsPulledOut() != 0) {
         func_020063ac(&a, b + 0x144, "GAME CARD is pulled out");
         return;
     }

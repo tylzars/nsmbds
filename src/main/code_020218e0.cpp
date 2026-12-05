@@ -209,11 +209,11 @@ void func_02022be4(void) {
     if (data_0208b520 == NULL) {
         return;
     }
-    ((void (*)(Unk02021c10B *, const MtxFx43 *)) func_0204f428)(data_0208b520->mUnk_0c, &data_02085b20);
+    ((void (*)(Unk02021c10B *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_0c, &data_02085b20);
     if (data_0208b520->mUnk_10 == NULL) {
         return;
     }
-    ((void (*)(Unk02021c10B *, const MtxFx43 *)) func_0204f428)(data_0208b520->mUnk_10, &data_02085b20);
+    ((void (*)(Unk02021c10B *, const MtxFx43 *)) SPLManager_Draw)(data_0208b520->mUnk_10, &data_02085b20);
 }
 
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b) {

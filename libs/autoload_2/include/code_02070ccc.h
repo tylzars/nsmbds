@@ -35,7 +35,7 @@ typedef struct Unk0207101c {
     /* 14 */ u8 mUnk_14[0x1c];
 } Unk0207101c;
 
-s32 WM_SetMPDataToPort(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
+s32 WM_SetMPDataToPortEx(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 g);
 s32 func_02070e48(void (*a)(void *), u16 b);
 s32 func_02070e90(void (*a)(void *), void *b);
 s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);

@@ -211,7 +211,7 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *a, u8 *b);
 void MBi_ClearParentPieceBuffer(s32 a);
 void MBi_SetParentPieceBuffer(Unk0207c414 *a);
 void MBi_SetChildMPMaxSize(s32 a);
-void func_0207c790(u32 a);
+void CTRDGi_SendtoPxi(u32 a);
 void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info);
 void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info);
 void CTRDGi_RestoreAccessCycle(Unk0207c89c *a);

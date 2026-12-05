@@ -133,7 +133,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
     jntAnmResult->mFlag |= 0x10;
 }
 
-void func_01ff9e04(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
+void NNSi_G3dFuncSbc_SHP_InternalDefault(UnkStruct_01ff9cd8 *a, u32 b, Unk01ff9e04 *c) {
     u32 d;
     u32 e;
 

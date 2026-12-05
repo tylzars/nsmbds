@@ -86,8 +86,8 @@ BOOL UnkStruct_020a4bb0::func_ov127_020a4948() {
         data_ov128_0210438c->func_ov127_0209ce28(&mUnk_18, &mUnk_48);
     }
     if (func_ov127_020a4948_inline(data_0208b61c->mUnk_0c, 0x15a)) {
-        func_0205a010(mUnk_5c.mUnk_58, 0x7fff);
-        func_02059fd0(mUnk_5c.mUnk_58, 0x210);
+        NNS_G3dMdlSetMdlDiffAll(mUnk_5c.mUnk_58, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mUnk_5c.mUnk_58, 0x210);
     }
     mUnk_5c.func_ov130_021251b0(data_ov127_020b8774, 0, 0x40000000, 0x800, 0);
     func_ov127_020a47f4();

@@ -39,13 +39,13 @@ typedef struct Unk0205a094M {
     /* 2c */ u32 mUnk_2c;
 } Unk0205a094M;
 
-void func_0205a094(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a0d8(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a11c(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a160(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a1a4(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a1e8(NNSG3dResMdl *a, s32 b, u32 c);
-void func_0205a22c(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlAlpha(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlPolygonID(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlPolygonMode(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlLightEnableFlag(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *a, s32 b, u32 c);
+void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *a, s32 b, u32 c);
 void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c);
 void func_0205a2d8(NNSG3dResMdl *a, s32 b, u16 c);
 

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
+s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d);
 
 #ifdef __cplusplus
 }

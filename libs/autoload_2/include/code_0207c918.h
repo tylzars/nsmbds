@@ -21,11 +21,11 @@ typedef struct Unk020980c0 {
     /* be */ u16 mUnk_be;
 } Unk020980c0;
 
-s32 func_0207c918(void);
+s32 CTRDG_IsExisting(void);
 void CTRDGi_InitCommon(void);
-void func_0207ca74(void);
-void func_0207ca94(s32 a, u32 b, s32 c);
-void func_0207caf4(s32 a, u32 b, s32 c);
+void CTRDG_TerminateForPulledOut(void);
+void CTRDGi_PulledOutCallback(s32 a, u32 b, s32 c);
+void CTRDGi_CallbackForInitModuleInfo(s32 a, u32 b, s32 c);
 void CTRDGi_InitModuleInfo(void);
 void CTRDG_Init(void);
 

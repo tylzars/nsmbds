@@ -54,8 +54,8 @@ void UnkStruct_020c3294::func_ov129_020c1894() {
     if (mUnk_92 == 0) {
         return;
     }
-    func_0205a010(mUnk_9c.mUnk_58, 32767);
-    func_02059fd0(mUnk_9c.mUnk_58, 17407);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_9c.mUnk_58, 32767);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_9c.mUnk_58, 17407);
     mUnk_9c.func_v3(&data_ov129_02114fdc);
 }
 

@@ -24,7 +24,7 @@ Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjI
                                   {0x4a, 0x4341, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBca}};
 u32 data_020853dc = 5;
 
-void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d) {
+void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d) {
     u32 e;
 
     a->mFrame = 0;

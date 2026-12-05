@@ -56,7 +56,7 @@ typedef struct Unk02098060 {
     /* 0e */ u8 mUnk_0e[18];
 } Unk02098060;
 
-void func_02078f50(WirelessMessage *a);
+void MBi_ChildCallback(WirelessMessage *a);
 
 #ifdef __cplusplus
 }

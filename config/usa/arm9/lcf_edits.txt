@@ -49,15 +49,12 @@ alias _ZN18UnkStruct_020a0edcC2Ev _ZN18UnkStruct_020a0edcC1Ev 0
 
 
 alias __cxa_vec_ctor func_02080050 0
-alias __register_global_object func_0207fec0 0
 
 alias _Znwm _ZN18UnkStruct_0201325cnwEm 0
 
 alias func_02021eb8 _ZN18UnkStruct_02021eb8C1Ev 0
 alias func_02021edc _ZN18UnkStruct_02021eb8C2Ev 0
 
-alias _fflt func_0207dee8 0
-alias _fls func_0207d644 0
 
 
 alias _Z13func_0204f194i func_0204f194 0
@@ -2424,7 +2421,7 @@ alias func_0204dcb4 _Z13func_0204dcb4ii 0
 
 alias _Z10OS_GetTickv OS_GetTick 0
 alias _Z11OS_InitTickv OS_InitTick 0
-alias _Z13func_0206df7ct func_0206df7c 0
+alias _Z13func_0206df7ct CARD_UnlockBackup 0
 alias _Z15CARD_LockBackupt CARD_LockBackup 0
 alias _Z23CARD_GetBackupTotalSizev CARD_GetBackupTotalSize 0
 alias _Z9CARD_Initv CARD_Init 0
@@ -4581,13 +4578,13 @@ alias _ZN18UnkStruct_02099be0C2Ev _ZN18UnkStruct_02099be0C1Ev 0
 alias _Z12OS_GetTickLov OS_GetTickLo 0
 alias _Z13func_02044a50Pv func_02044a50 0
 alias _Z23DC_WaitWriteBufferEmptyv DC_WaitWriteBufferEmpty 0
-alias _Z13func_0207077cPFvPvEP11Unk0207077c func_0207077c 0
+alias _Z13func_0207077cPFvPvEP11Unk0207077c WM_StartScan 0
 alias _Z17WM_MeasureChannelPFvPvEiiit WM_MeasureChannel 0
-alias _Z13func_02073bf8Phi func_02073bf8 0
-alias _Z13func_02073c48Phi func_02073c48 0
-alias _Z13func_02073c80Phii func_02073c80 0
-alias _Z13func_02073ce0Phi func_02073ce0 0
-alias _Z13func_02073d18v func_02073d18 0
+alias _Z13func_02073bf8Phi WBT_MpChildRecvHook 0
+alias _Z13func_02073c48Phi WBT_MpChildSendHook 0
+alias _Z13func_02073c80Phii WBT_MpParentRecvHook 0
+alias _Z13func_02073ce0Phi WBT_MpParentSendHook 0
+alias _Z13func_02073d18v WBT_End 0
 alias _Z13func_02073ddcj func_02073ddc 0
 alias _Z13func_02073ea4iij func_02073ea4 0
 alias _Z13func_020742d4t func_020742d4 0
@@ -4595,11 +4592,11 @@ alias _Z13func_0207439ctPvij func_0207439c 0
 alias _Z13func_020743f8iiPviS_j func_020743f8 0
 alias _Z13func_02074450iiPvj func_02074450 0
 alias _Z13func_02074498ij func_02074498 0
-alias _Z13func_020744c4j func_020744c4 0
-alias _Z13func_02074588P12Unk02072fc4NjPvS1_jt func_02074588 0
-alias _Z13func_02074680ii func_02074680 0
-alias _Z13func_0207472ci func_0207472c 0
-alias _Z13func_02074764j func_02074764 0
+alias _Z13func_020744c4j WBT_UnregisterBlock 0
+alias _Z13func_02074588P12Unk02072fc4NjPvS1_jt WBT_RegisterBlock 0
+alias _Z13func_02074680ii WBT_SetPacketSize 0
+alias _Z13func_0207472ci WBT_AidbitmapToAid 0
+alias _Z13func_02074764j WBT_SetOwnAid 0
 alias _Z23MB_FakeGetParentBssDescjPv MB_FakeGetParentBssDesc 0
 alias _Z24MB_FakeGetParentGameInfojPv MB_FakeGetParentGameInfo 0
 alias _Z20MB_FakeEntryToParentj MB_FakeEntryToParent 0

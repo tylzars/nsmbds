@@ -193,8 +193,8 @@ BOOL UnkStruct_020c2008::func_ov128_020c1e44() {
         data_ov128_0210438c->func_ov127_0209ce28(&mUnk_20, &mUnk_64);
     }
     mUnk_50 = 0;
-    func_0205a010(mUnk_84.mUnk_58, 0x6bff);
-    func_02059fd0(mUnk_84.mUnk_58, 0x21d);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_84.mUnk_58, 0x6bff);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_84.mUnk_58, 0x21d);
     func_ov128_020c1dac();
     return b;
 }

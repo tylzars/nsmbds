@@ -2,7 +2,7 @@
 #include "code_02066e98.h"
 
 
-s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
+s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d) {
     s32 n;
     s32 p;
     Unk02072498S *s;
@@ -32,9 +32,9 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
             c += 2;
             n += 2;
             w = ((u16 *) s)[4];
-            if (func_02074754() == -1) {
+            if (WBT_GetOwnAid() == -1) {
                 t = 0;
-            } else if (w & (1 << func_02074754())) {
+            } else if (w & (1 << WBT_GetOwnAid())) {
                 t = 1;
             } else {
                 t = 0;
@@ -60,7 +60,7 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
                 break;
             case 11:
                 if (a->mUnk_00.mUnk_00 == 10) {
-                    func_02072fc4(a, i, b);
+                    WBTi_NotifyCompletionCallback(a, i, b);
                 }
                 return n;
             case 10:
@@ -79,7 +79,7 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
             break;
         case 9:
             s->mUnk_20 = c;
-            func_020730a8(a, s->mUnk_01, b, 0);
+            WBTi_NotifySystemCallback(a, s->mUnk_01, b, 0);
             s->mUnk_00 = 2;
             return n + 9;
         case 4:
@@ -93,23 +93,23 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
         case 5:
             MI_CpuCopy8(c, &s->mUnk_06, 2);
             MI_CpuCopy8(c + 2, &s->mUnk_04, 2);
-            if (func_02074754() != 0) {
-                func_02074880(s->mUnk_04);
-                func_02074890(s->mUnk_06);
+            if (WBT_GetOwnAid() != 0) {
+                SetSendChunkSize(s->mUnk_04);
+                SetReceiveChunkSize(s->mUnk_06);
             }
             i = s->mUnk_01;
             switch (i) {
             case 2:
-                func_020730a8(a, i, b, 0);
+                WBTi_NotifySystemCallback(a, i, b, 0);
                 s->mUnk_00 = 2;
                 return n + 4;
             case 3:
                 if (a->mUnk_00.mUnk_00 == 2) {
-                    func_02072fc4(a, i, b);
+                    WBTi_NotifyCompletionCallback(a, i, b);
                 }
                 return n + 4;
             default:
-                func_020730a8(a, 15, b, 3);
+                WBTi_NotifySystemCallback(a, 15, b, 3);
                 return n + 4;
             }
         case 7:
@@ -119,17 +119,17 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
             i = s->mUnk_01;
             switch (i) {
             case 8:
-                func_020730a8(a, i, b, 0);
+                WBTi_NotifySystemCallback(a, i, b, 0);
                 s->mUnk_00 = 2;
                 return n;
             case 9:
                 if (a->mUnk_00.mUnk_00 == 4) {
                     if (a->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
-                        func_02072fc4(a, 5, b);
+                        WBTi_NotifyCompletionCallback(a, 5, b);
                     }
                 } else if (a->mUnk_00.mUnk_00 == 6) {
                     if (a->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
-                        func_02072fc4(a, 7, b);
+                        WBTi_NotifyCompletionCallback(a, 7, b);
                     }
                 }
                 return n;
@@ -140,7 +140,7 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
                 p = 8;
                 break;
             default:
-                func_020730a8(a, 15, b, 3);
+                WBTi_NotifySystemCallback(a, 15, b, 3);
                 break;
             }
             break;
@@ -159,11 +159,11 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
                 if (a->mUnk_00.mUnk_00 == 4 || a->mUnk_00.mUnk_00 == 6) {
                     if (s->mUnk_10 == a->mUnk_00.mUnk_14.a.mUnk_14) {
                         if (a->mUnk_00.mUnk_08 & (u16) (1 << b)) {
-                            if (func_02073344(q, s->mUnk_14) == 0) {
-                                if (func_020731e4(q, s->mUnk_14, s->mUnk_20) == 1) {
-                                    func_02073314(q, s->mUnk_14);
+                            if (IsChunkReceived(q, s->mUnk_14) == 0) {
+                                if (StoreReceivedChunk(q, s->mUnk_14, s->mUnk_20) == 1) {
+                                    MarkChunkReceived(q, s->mUnk_14);
                                 } else {
-                                    func_020730a8(a, 15, b, 6);
+                                    WBTi_NotifySystemCallback(a, 15, b, 6);
                                 }
                             }
                         }
@@ -171,15 +171,15 @@ s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d) {
                 }
                 return n;
             default:
-                func_020730a8(a, 15, b, 3);
+                WBTi_NotifySystemCallback(a, 15, b, 3);
                 break;
             }
             break;
         default:
-            func_020730a8(a, 15, b, 4);
+            WBTi_NotifySystemCallback(a, 15, b, 4);
             break;
         }
     }
-    func_020730a8(a, 15, b, 5);
+    WBTi_NotifySystemCallback(a, 15, b, 5);
     return n;
 }

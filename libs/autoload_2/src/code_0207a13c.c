@@ -14,7 +14,7 @@ extern u16 mbi_life_mp;
 extern u16 mbi_life_table_no;
 
 extern s32 WM_SetIndCallback(s32 callback);
-extern void func_020798c4(WirelessMessage *a);
+extern void MBi_ParentCallback(WirelessMessage *a);
 extern void func_020045ec(void);
 
 void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
@@ -238,10 +238,10 @@ u32 MBi_IsSendEnabled(void) {
 void MBi_OnInitializeDone(void) {
     s32 a;
 
-    a = WM_SetIndCallback((s32) func_020798c4);
-    func_02078384(0x80, a);
-    a = WM_SetLifeTime(func_020798c4, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp);
-    func_02078384(0x1d, a);
+    a = WM_SetIndCallback((s32) MBi_ParentCallback);
+    MBi_CheckWmErrcode(0x80, a);
+    a = WM_SetLifeTime(MBi_ParentCallback, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp);
+    MBi_CheckWmErrcode(0x1d, a);
 }
 
 Unk02098080 *mbi_task_work;

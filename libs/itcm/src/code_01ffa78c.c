@@ -63,7 +63,7 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
     }
 }
 
-void func_01ffa7d8(void) {
+void OSi_IdleThreadProc(void) {
     OS_EnableInterrupts();
     while (1) {
         OS_Halt();

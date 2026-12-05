@@ -44,12 +44,12 @@ void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
         }
     }
     if (h.mUnk_b8 != 0) {
-        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02055298;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_Scale;
         d[n].mUnk_04 = f->mUnk_04->mUnk_08_0;
         n++;
     }
     if (h.mUnk_b9 != 0 && f->mUnk_08->mUnk_08_0 == 0) {
-        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_020550e4;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_Color;
         d[n++].mUnk_04 = f->mUnk_08->mUnk_08_1;
     }
     if (h.mUnk_b10 != 0) {
@@ -57,7 +57,7 @@ void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
         d[n++].mUnk_04 = f->mUnk_0c->mUnk_02_8;
     }
     if (h.mUnk_b11 != 0 && f->mUnk_10->mUnk_08_16 == 0) {
-        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) func_02054fb4;
+        d[n].mUnk_00 = (void (*)(ParticleInstance *, Unk0204ff64F *, s32)) SPLAnim_Texture;
         d[n].mUnk_04 = f->mUnk_10->mUnk_08_17;
         n++;
     }

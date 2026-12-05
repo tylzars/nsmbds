@@ -383,7 +383,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     p->mCallback = 0;
     p->mCallbackArg = 0;
     OS_RestoreInterrupts(b);
-    func_0206e30c(type);
+    CARDi_IdentifyBackupCore(type);
     cardi_common.mCurTh = data_020942b4.mUnk_04;
     CARDi_Request(p, 2, 1);
     p->mCmd->mUnk_0c = 0;
@@ -405,7 +405,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     return p->mCmd->mUnk_00 == 0;
 }
 
-void func_0206e30c(s32 a) {
+void CARDi_IdentifyBackupCore(s32 a) {
     Unk0206e084B *p = cardi_common.mCmd;
     u32 b;
     u32 c;

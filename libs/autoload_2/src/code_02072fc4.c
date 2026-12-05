@@ -4,8 +4,8 @@
 #include "code_01ffa438.h"
 #include "code_02072230.h"
 
-extern s32 func_020729fc(Unk02072498 *a, s32 b, u8 *c, s32 d);
-extern s32 func_02075b50(s32 a, s32 b, s32 c);
+extern s32 WBT_CallPacketRecvHook(Unk02072498 *a, s32 b, u8 *c, s32 d);
+extern s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);
 extern s32 MBi_CommParentSendMsg(u32 a, u16 b);
 extern s32 MBi_CommParentSendDLFileInfo(void);
 extern s32 MBi_CommParentSendBlock(void);
@@ -93,67 +93,67 @@ void MBi_calc_sendblock(u32 a) {
     e->mUnk_1d48 = t;
 }
 
-u32 func_0207494c(u32 a, u32 b) {
+u32 MBi_calc_nextsendblock(u32 a, u32 b) {
     if (b <= a) {
         b = a;
     }
     return b;
 }
 
-u32 func_02074930(u32 a) {
+u32 IsChildAidValid(u32 a) {
     if (a >= 1 && a <= 15) {
         return 1;
     }
     return 0;
 }
 
-s32 func_0207490c(u32 a, u16 b) {
+s32 MBi_CommCallParentError(u32 a, u16 b) {
     u16 t;
 
     t = b;
-    return func_02075b50(a, 13, (s32) (&t));
+    return MBi_CommChangeParentStateCallbackOnly(a, 13, (s32) (&t));
 }
 
-u32 func_020748fc(void) {
+u32 GetRequestId(void) {
     return data_02097664;
 }
 
-void func_020748d4(void) {
+void AdvanceRequestId(void) {
     data_02097664++;
     if (data_02097664 == 0) {
         data_02097664++;
     }
 }
 
-void func_020748c0(void) {
+void ResetRequestId(void) {
     data_02097664 = 0;
 }
 
-s16 func_020748b0(void) {
+s16 WBT_GetPeerPacketLength(void) {
     return data_02097668;
 }
 
-s16 func_020748a0(void) {
+s16 WBT_GetOwnPacketLength(void) {
     return data_0209766c;
 }
 
-void func_02074890(s32 a) {
+void SetReceiveChunkSize(s32 a) {
     data_02097668 = a;
 }
 
-void func_02074880(s32 a) {
+void SetSendChunkSize(s32 a) {
     data_0209766c = a;
 }
 
-Unk02072498 *func_02074874(void) {
+Unk02072498 *GetBlockTransfer(void) {
     return &data_02097674;
 }
 
-Unk02072498E *func_02074868(void) {
+Unk02072498E *GetNextRequestAddress(void) {
     return &data_02097674.mUnk_9c;
 }
 
-s32 func_020747d0(Unk02072498E *a) {
+s32 TrySetNextRequest(Unk02072498E *a) {
     u32 s;
     Unk02072498E *p;
 
@@ -162,7 +162,7 @@ s32 func_020747d0(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    p = func_02074868();
+    p = GetNextRequestAddress();
     if (p == 0 || p->mUnk_00 != 0) {
         OS_RestoreInterrupts(s);
         return 0;
@@ -172,18 +172,18 @@ s32 func_020747d0(Unk02072498E *a) {
     return 1;
 }
 
-Unk02072fc4N *func_020747c0(void) {
+Unk02072fc4N *GetBlockListHead(void) {
     return data_02097670;
 }
 
-void func_020747b0(Unk02072fc4N *a) {
+void SetBlockListHead(Unk02072fc4N *a) {
     data_02097670 = a;
 }
 
-Unk02072fc4N *func_02074774(u32 a) {
+Unk02072fc4N *FindBlockById(u32 a) {
     Unk02072fc4N *n;
 
-    n = func_020747c0();
+    n = GetBlockListHead();
     while (n != 0) {
         if (n->mUnk_00 == a) {
             return n;
@@ -193,15 +193,15 @@ Unk02072fc4N *func_02074774(u32 a) {
     return 0;
 }
 
-void func_02074764(u32 a) {
+void WBT_SetOwnAid(u32 a) {
     data_02085744 = a;
 }
 
-u32 func_02074754(void) {
+u32 WBT_GetOwnAid(void) {
     return data_02085744;
 }
 
-s32 func_0207472c(s32 a) {
+s32 WBT_AidbitmapToAid(s32 a) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -212,37 +212,37 @@ s32 func_0207472c(s32 a) {
     return -1;
 }
 
-s32 func_020746d8(s32 a) {
+s32 WBT_CalcPacketbitmapSize(s32 a) {
     s32 s;
     s32 t;
     s32 u;
     s32 q;
 
-    s = func_020748b0();
+    s = WBT_GetPeerPacketLength();
     u = (a % s != 0) ? 1 : 0;
     q = a / s;
     t = q + u;
     return (((t & 31) != 0 ? 1 : 0) + (t >> 5)) * 4;
 }
 
-s32 func_02074680(s32 a, s32 b) {
+s32 WBT_SetPacketSize(s32 a, s32 b) {
     Unk02072498 *c;
 
-    c = func_02074874();
+    c = GetBlockTransfer();
     if (c->mUnk_00.mUnk_00 == 4 || c->mUnk_00.mUnk_00 == 6) {
         return 0;
     }
-    func_02074880(a - 14);
-    func_02074890(b - 14);
+    SetSendChunkSize(a - 14);
+    SetReceiveChunkSize(b - 14);
     return 1;
 }
 
-s32 func_02074650(void) {
+s32 WBT_NumOfRegisteredBlock(void) {
     Unk02072fc4N *n;
     s32 i;
 
     i = 0;
-    n = func_020747c0();
+    n = GetBlockListHead();
     while (n != 0) {
         n = n->mUnk_28;
         i++;
@@ -250,15 +250,15 @@ s32 func_02074650(void) {
     return i;
 }
 
-s32 func_02074588(Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f) {
+s32 WBT_RegisterBlock(Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f) {
     u32 s;
     Unk02072fc4N *t;
 
     s = OS_DisableInterrupts();
-    if (func_020747c0() == 0) {
-        func_020747b0(a);
+    if (GetBlockListHead() == 0) {
+        SetBlockListHead(a);
     } else {
-        t = func_020747c0();
+        t = GetBlockListHead();
         while (t->mUnk_28 != 0) {
             t = t->mUnk_28;
         }
@@ -283,19 +283,19 @@ s32 func_02074588(Unk02072fc4N *a, u32 b, void *c, void *d, u32 e, u16 f) {
     return 1;
 }
 
-Unk02072fc4N *func_020744c4(u32 a) {
+Unk02072fc4N *WBT_UnregisterBlock(u32 a) {
     Unk02072fc4N *p;
     Unk02072fc4N *n;
     u32 s;
 
     s = OS_DisableInterrupts();
-    n = func_020747c0();
+    n = GetBlockListHead();
     if (n == 0) {
         OS_RestoreInterrupts(s);
         return 0;
     }
     if (n->mUnk_00 == a) {
-        func_020747b0(n->mUnk_28);
+        SetBlockListHead(n->mUnk_28);
         OS_RestoreInterrupts(s);
         return n;
     }
@@ -319,7 +319,7 @@ s32 func_02074498(s32 a, u32 b) {
     ev.mUnk_08 = a;
     ev.mUnk_00 = 2;
     ev.mUnk_10.mUnk_w = b;
-    return func_020747d0(&ev);
+    return TrySetNextRequest(&ev);
 }
 
 s32 func_02074450(s32 a, s32 b, void *c, u32 d) {
@@ -331,7 +331,7 @@ s32 func_02074450(s32 a, s32 b, void *c, u32 d) {
     ev.mUnk_10.mUnk_w = d;
     ev.mUnk_14.d.mUnk_18 = 40;
     MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
-    return func_020747d0(&ev);
+    return TrySetNextRequest(&ev);
 }
 
 s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f) {
@@ -344,7 +344,7 @@ s32 func_020743f8(s32 a, s32 b, void *c, s32 d, void *e, u32 f) {
     ev.mUnk_14.d.mUnk_18 = d;
     MIi_CpuCopy32((const u32 *)c, (u32 *)ev.mUnk_14.d.mUnk_1c, 64);
     MIi_CpuCopy32((const u32 *)e, (u32 *)ev.mUnk_14.d.mUnk_5c, 64);
-    return func_020747d0(&ev);
+    return TrySetNextRequest(&ev);
 }
 
 s32 func_0207439c(u16 a, void *b, s32 c, u32 d) {
@@ -358,7 +358,7 @@ s32 func_0207439c(u16 a, void *b, s32 c, u32 d) {
     ev.mUnk_10.mUnk_w = d;
     MI_CpuCopy8(b, ev.mUnk_14.c.mUnk_14, c);
     ev.mUnk_14.c.mUnk_1d = c;
-    return func_020747d0(&ev);
+    return TrySetNextRequest(&ev);
 }
 
 s32 func_020742d4(u16 a) {
@@ -371,7 +371,7 @@ s32 func_020742d4(u16 a) {
     r = 0;
     s = OS_DisableInterrupts();
     if (data_02097660 == 1) {
-        c = func_02074874();
+        c = GetBlockTransfer();
         if (c->mUnk_00.mUnk_00 != 0) {
             for (i = 0; i < 16; i++) {
                 m = 1 << i;
@@ -392,44 +392,44 @@ s32 func_020742d4(u16 a) {
     return r;
 }
 
-s32 func_02074100(u8 *a, s32 b) {
+s32 BuildParentPacketUnchecked(u8 *a, s32 b) {
     Unk02072498 *c;
     s32 i;
     s32 r;
 
-    c = func_02074874();
+    c = GetBlockTransfer();
     i = data_02085740;
     do {
         i++;
         if (i > 15) {
             i = 1;
         }
-        r = func_02072890(c, i, a, b);
+        r = ReplyToBytesPacket(c, i, a, b);
         if (r != 0) {
             data_02085740 = i;
             return r;
         }
-        r = func_0207295c(c, i, a, b);
+        r = ReplyToBlockCountRequest(c, i, a, b);
         if (r != 0) {
             data_02085740 = i;
             return r;
         }
-        r = func_0207269c(c, i, a, b);
+        r = ReplyToBlockNodeRequest(c, i, a, b);
         if (r != 0) {
             data_02085740 = i;
             return r;
         }
-        r = func_020728f4(c, i, a, b);
+        r = ReplyToNoMissingChunk(c, i, a, b);
         if (r != 0) {
             data_02085740 = i;
             return r;
         }
     } while (i != data_02085740);
-    r = func_02072498(c, a, b);
+    r = WBTi_CheckRequest(c, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_02072230((Unk02072230 *) c, a, b);
+    r = WBTi_SwitchNextCommand((Unk02072230 *) c, a, b);
     if (r != 0) {
         return r;
     }
@@ -439,7 +439,7 @@ s32 func_02074100(u8 *a, s32 b) {
         if (i > 15) {
             i = 1;
         }
-        r = func_02072740(c, i, a, b);
+        r = ReplyToBlockDataRequest(c, i, a, b);
         if (r != 0) {
             data_02085740 = i;
             return r;
@@ -447,64 +447,64 @@ s32 func_02074100(u8 *a, s32 b) {
     } while (i != data_02085740);
     i = 1;
     do {
-        r = func_020725fc(c, i, a, b);
+        r = ReplyToBlockNodeRequestAlways(c, i, a, b);
         if (r != 0) {
             return r;
         }
         i++;
     } while (i < 16);
-    return func_02073b90(a, 0xfffe, 0);
+    return WriteEmptyPacket(a, 0xfffe, 0);
 }
 
-void func_020740c8(s32 a, u8 *b, s32 c) {
+void ReceivePacketFromIndex(s32 a, u8 *b, s32 c) {
     if (c <= 0) {
         return;
     }
-    func_020729fc(func_02074874(), a, b, c);
+    WBT_CallPacketRecvHook(GetBlockTransfer(), a, b, c);
 }
 
-void func_02074098(u8 *a, s32 b) {
-    func_020729fc(func_02074874(), 0, a, b);
+void ReceiveParentPacket(u8 *a, s32 b) {
+    WBT_CallPacketRecvHook(GetBlockTransfer(), 0, a, b);
 }
 
-s32 func_02073f74(u8 *a, s32 b) {
+s32 BuildChildPacketUnchecked(u8 *a, s32 b) {
     Unk02072498 *c;
     s32 r;
 
-    c = func_02074874();
-    r = func_02072890(c, 0, a, b);
+    c = GetBlockTransfer();
+    r = ReplyToBytesPacket(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_0207295c(c, 0, a, b);
+    r = ReplyToBlockCountRequest(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_0207269c(c, 0, a, b);
+    r = ReplyToBlockNodeRequest(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_020728f4(c, 0, a, b);
+    r = ReplyToNoMissingChunk(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_02072740(c, 0, a, b);
+    r = ReplyToBlockDataRequest(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_020725fc(c, 0, a, b);
+    r = ReplyToBlockNodeRequestAlways(c, 0, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_02072498(c, a, b);
+    r = WBTi_CheckRequest(c, a, b);
     if (r != 0) {
         return r;
     }
-    r = func_02072230((Unk02072230 *) c, a, b);
+    r = WBTi_SwitchNextCommand((Unk02072230 *) c, a, b);
     if (r != 0) {
         return r;
     }
-    return func_02073b90(a, 0xffff, 0);
+    return WriteEmptyPacket(a, 0xffff, 0);
 }
 
 void func_02073ea4(s32 a, s32 b, u32 c) {
@@ -519,9 +519,9 @@ void func_02073ea4(s32 a, s32 b, u32 c) {
         return;
     }
     data_02097660 = 1;
-    func_02074764(0);
-    func_020747b0(0);
-    p = func_02074874();
+    WBT_SetOwnAid(0);
+    SetBlockListHead(0);
+    p = GetBlockTransfer();
     p->mUnk_00.mUnk_00 = 0;
     p->mUnk_00.mUnk_08 = 0;
     p->mUnk_00.mUnk_0a = 0;
@@ -534,10 +534,10 @@ void func_02073ea4(s32 a, s32 b, u32 c) {
         p->mUnk_1d4[i].mUnk_03 = 0;
     }
     ev.mUnk_00 = 0;
-    func_020747d0(&ev);
-    func_020748c0();
-    func_02074880(a - 14);
-    func_02074890(b - 14);
+    TrySetNextRequest(&ev);
+    ResetRequestId();
+    SetSendChunkSize(a - 14);
+    SetReceiveChunkSize(b - 14);
     OS_RestoreInterrupts(s);
 }
 
@@ -554,9 +554,9 @@ void func_02073ddc(u32 a) {
         return;
     }
     data_02097660 = 1;
-    func_02074764(-1);
-    func_020747b0(0);
-    p = func_02074874();
+    WBT_SetOwnAid(-1);
+    SetBlockListHead(0);
+    p = GetBlockTransfer();
     p->mUnk_00.mUnk_00 = 0;
     p->mUnk_00.mUnk_08 = 0;
     p->mUnk_00.mUnk_0a = 0;
@@ -576,14 +576,14 @@ void func_02073ddc(u32 a) {
         } while (i < 16);
     }
     ev.mUnk_00 = j;
-    func_020747d0(&ev);
-    func_020748c0();
-    func_02074880(0);
-    func_02074890(0);
+    TrySetNextRequest(&ev);
+    ResetRequestId();
+    SetSendChunkSize(0);
+    SetReceiveChunkSize(0);
     OS_RestoreInterrupts(s);
 }
 
-void func_02073d18(void) {
+void WBT_End(void) {
     Unk02072498E ev;
     u32 s;
     Unk02072498 *p;
@@ -596,9 +596,9 @@ void func_02073d18(void) {
         return;
     }
     data_02097660 = 0;
-    func_02074764(-1);
-    func_020747b0(0);
-    p = func_02074874();
+    WBT_SetOwnAid(-1);
+    SetBlockListHead(0);
+    p = GetBlockTransfer();
     p->mUnk_00.mUnk_00 = 0;
     p->mUnk_00.mUnk_08 = 0;
     p->mUnk_00.mUnk_0a = 0;
@@ -618,24 +618,24 @@ void func_02073d18(void) {
         } while (i < 16);
     }
     ev.mUnk_00 = j;
-    func_020747d0(&ev);
-    func_020748c0();
-    func_02074880(-1);
-    func_02074890(-1);
+    TrySetNextRequest(&ev);
+    ResetRequestId();
+    SetSendChunkSize(-1);
+    SetReceiveChunkSize(-1);
     OS_RestoreInterrupts(s);
 }
 
-u32 func_02073ce0(u8 *a, s32 b) {
+u32 WBT_MpParentSendHook(u8 *a, s32 b) {
     u16 r;
 
     r = 0;
     if (b > 0 && a != 0) {
-        r = func_02074100(a, b);
+        r = BuildParentPacketUnchecked(a, b);
     }
     return r;
 }
 
-void func_02073c80(u8 *a, s32 b, s32 c) {
+void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c) {
     if (a == 0) {
         return;
     }
@@ -645,20 +645,20 @@ void func_02073c80(u8 *a, s32 b, s32 c) {
     if (b == 0xffff) {
         return;
     }
-    func_020740c8(c, a, b);
+    ReceivePacketFromIndex(c, a, b);
 }
 
-u32 func_02073c48(u8 *a, s32 b) {
+u32 WBT_MpChildSendHook(u8 *a, s32 b) {
     if (b <= 0) {
         return;
     }
     if (a == 0) {
         return;
     }
-    func_02073f74(a, b);
+    BuildChildPacketUnchecked(a, b);
 }
 
-void func_02073bf8(u8 *a, s32 b) {
+void WBT_MpChildRecvHook(u8 *a, s32 b) {
     if (a == 0) {
         return;
     }
@@ -668,7 +668,7 @@ void func_02073bf8(u8 *a, s32 b) {
     if (b == 0xffff) {
         return;
     }
-    func_02074098(a, b);
+    ReceiveParentPacket(a, b);
 }
 
 static inline u8 *func_02073b90_inline(const void *a, u8 *b, u32 c) {
@@ -676,7 +676,7 @@ static inline u8 *func_02073b90_inline(const void *a, u8 *b, u32 c) {
     return b + c;
 }
 
-s32 func_02073b90(u8 *a, s32 b, u8 c) {
+s32 WriteEmptyPacket(u8 *a, s32 b, u8 c) {
     u8 t;
     u16 h;
     u8 *p;
@@ -689,7 +689,7 @@ s32 func_02073b90(u8 *a, s32 b, u8 c) {
     return p - a;
 }
 
-s32 func_02073afc(u8 *a, s32 b, u8 c, u32 d, u32 e) {
+s32 WriteBlockCountRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     u8 t;
     u16 h;
     u8 *p;
@@ -704,7 +704,7 @@ s32 func_02073afc(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     return p - a;
 }
 
-s32 func_02073a54(u8 *a, s32 b, u8 c, s16 d, s16 e, s16 f) {
+s32 WriteBlockCountReplyPacket(u8 *a, s32 b, u8 c, s16 d, s16 e, s16 f) {
     u8 t;
     u16 h;
     u8 *p;
@@ -720,7 +720,7 @@ s32 func_02073a54(u8 *a, s32 b, u8 c, s16 d, s16 e, s16 f) {
     return p - a;
 }
 
-s32 func_020739c0(u8 *a, s32 b, u8 c, u32 d, u32 e) {
+s32 WriteBlockDataRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     u8 t;
     u16 h;
     u8 *p;
@@ -735,7 +735,7 @@ s32 func_020739c0(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     return p - a;
 }
 
-s32 func_020738f8(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
+s32 WriteBlockDataPacket(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
     u8 t;
     u16 h;
     u8 *p;
@@ -755,7 +755,7 @@ s32 func_020738f8(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
     return p + g - a;
 }
 
-s32 func_02073864(u8 *a, s32 b, u8 c, u32 d, u32 e) {
+s32 WriteBlockNodeRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     u8 t;
     u16 h;
     u8 *p;
@@ -770,7 +770,7 @@ s32 func_02073864(u8 *a, s32 b, u8 c, u32 d, u32 e) {
     return p - a;
 }
 
-s32 func_0207379c(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
+s32 WriteBlockNodePacket(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
     u8 t;
     u16 h;
     u8 *p;
@@ -790,7 +790,7 @@ s32 func_0207379c(u8 *a, s32 b, u8 c, u32 d, u32 e, const void *f, u32 g) {
     return p + g - a;
 }
 
-s32 func_0207371c(u8 *a, s32 b, u8 c, u32 d) {
+s32 WriteNoMissingChunkPacket(u8 *a, s32 b, u8 c, u32 d) {
     u8 t;
     u16 h;
     u8 *p;
@@ -804,7 +804,7 @@ s32 func_0207371c(u8 *a, s32 b, u8 c, u32 d) {
     return p - a;
 }
 
-s32 func_0207369c(u8 *a, s32 b, u8 c, u32 d) {
+s32 WriteNoMissingChunkReplyPacket(u8 *a, s32 b, u8 c, u32 d) {
     u8 t;
     u16 h;
     u8 *p;
@@ -818,7 +818,7 @@ s32 func_0207369c(u8 *a, s32 b, u8 c, u32 d) {
     return p - a;
 }
 
-s32 func_02073604(u8 *a, s32 b, u8 c, const void *d, u8 e) {
+s32 WriteBytesPacket(u8 *a, s32 b, u8 c, const void *d, u8 e) {
     u8 t;
     u16 h;
     u8 *p;
@@ -833,7 +833,7 @@ s32 func_02073604(u8 *a, s32 b, u8 c, const void *d, u8 e) {
     return p - a;
 }
 
-s32 func_02073598(u8 *a, s32 b, u8 c) {
+s32 WriteBytesReplyPacket(u8 *a, s32 b, u8 c) {
     u8 t;
     u16 h;
     u8 *p;
@@ -846,12 +846,12 @@ s32 func_02073598(u8 *a, s32 b, u8 c) {
     return p - a;
 }
 
-s32 func_0207348c(u32 a, s32 b) {
+s32 PickSendChunkIndex(u32 a, s32 b) {
     s32 j;
     Unk02072fc4N *n;
     s32 s;
 
-    n = func_020747c0();
+    n = GetBlockListHead();
     if (a < 1000) {
         return b;
     }
@@ -861,8 +861,8 @@ s32 func_0207348c(u32 a, s32 b) {
                 j = 0;
                 while (b == data_02085734 || b == data_0208573c) {
                     b++;
-                    s = func_020748a0();
-                    if (b > (n->mUnk_04 + s - 1) / func_020748a0() - 1) {
+                    s = WBT_GetOwnPacketLength();
+                    if (b > (n->mUnk_04 + s - 1) / WBT_GetOwnPacketLength() - 1) {
                         b = 0;
                     }
                     j++;
@@ -881,12 +881,12 @@ s32 func_0207348c(u32 a, s32 b) {
     return -1;
 }
 
-u8 *func_020733f4(u32 a, s32 b) {
+u8 *WBTi_GetPacketBuffer(u32 a, s32 b) {
     Unk02072fc4N *n;
     u32 i;
     u8 *q;
 
-    n = func_020747c0();
+    n = GetBlockListHead();
     if (a < 1000) {
         i = 0;
         while (TRUE) {
@@ -894,7 +894,7 @@ u8 *func_020733f4(u32 a, s32 b) {
                 break;
             }
             if (i == a) {
-                return (u8 *) n + b * func_020748a0();
+                return (u8 *) n + b * WBT_GetOwnPacketLength();
             }
             i++;
             n = n->mUnk_28;
@@ -904,19 +904,19 @@ u8 *func_020733f4(u32 a, s32 b) {
     while (n != 0) {
         if (n->mUnk_00 == a) {
             q = n->mUnk_2c;
-            return q + b * func_020748a0();
+            return q + b * WBT_GetOwnPacketLength();
         }
         n = n->mUnk_28;
     }
     return 0;
 }
 
-void func_02073368(Unk02072498B *a, s32 b, u32 *c, u8 *d) {
+void WBTi_InitBitmap(Unk02072498B *a, s32 b, u32 *c, u8 *d) {
     s32 s;
     s32 t;
     s32 q;
 
-    s = func_020748b0();
+    s = WBT_GetPeerPacketLength();
     a->mUnk_00 = b;
     a->mUnk_08 = 0;
     a->mUnk_0c = 0;
@@ -926,10 +926,10 @@ void func_02073368(Unk02072498B *a, s32 b, u32 *c, u8 *d) {
     a->mUnk_04 = q + t;
     a->mUnk_14 = c;
     a->mUnk_18 = d;
-    MI_CpuFill8(c, 0, func_020746d8(b));
+    MI_CpuFill8(c, 0, WBT_CalcPacketbitmapSize(b));
 }
 
-s32 func_02073344(Unk02072498B *a, s32 b) {
+s32 IsChunkReceived(Unk02072498B *a, s32 b) {
     u32 *p;
     u32 w;
 
@@ -941,13 +941,13 @@ s32 func_02073344(Unk02072498B *a, s32 b) {
     return 0;
 }
 
-void func_02073314(Unk02072498B *a, s32 b) {
+void MarkChunkReceived(Unk02072498B *a, s32 b) {
     a->mUnk_10 += 1;
     a->mUnk_0c = b;
     a->mUnk_14[b >> 5] |= 1 << (b & 31);
 }
 
-s32 func_0207327c(Unk02072498B *a) {
+s32 WBTi_FindBitmapIndex(Unk02072498B *a) {
     s32 i;
     s32 j;
     s32 k;
@@ -989,11 +989,11 @@ s32 func_0207327c(Unk02072498B *a) {
     return -1;
 }
 
-s32 func_020731e4(Unk02072498B *a, s32 b, void *c) {
+s32 StoreReceivedChunk(Unk02072498B *a, s32 b, void *c) {
     s32 s;
     u8 *d;
     s32 r;
-    s = func_020748b0();
+    s = WBT_GetPeerPacketLength();
     d = a->mUnk_18;
     if (b < a->mUnk_04) {
         if (b == a->mUnk_04 - 1) {
@@ -1012,7 +1012,7 @@ s32 func_020731e4(Unk02072498B *a, s32 b, void *c) {
     return 1;
 }
 
-void func_020730a8(Unk02072498 *a, s32 b, s32 c, u16 d) {
+void WBTi_NotifySystemCallback(Unk02072498 *a, s32 b, s32 c, u16 d) {
     Unk02072498E *e;
     Unk02072498S *s;
 
@@ -1060,7 +1060,7 @@ void func_020730a8(Unk02072498 *a, s32 b, s32 c, u16 d) {
     }
 }
 
-void func_02072fc4(Unk02072498 *a, s32 b, s32 c) {
+void WBTi_NotifyCompletionCallback(Unk02072498 *a, s32 b, s32 c) {
     Unk02072498S *s;
     u16 m;
 

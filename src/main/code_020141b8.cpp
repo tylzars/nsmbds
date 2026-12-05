@@ -187,7 +187,7 @@ void func_02017184(void *a, u32 b) {
 }
 
 void func_02017164(void *a, u32 b) {
-    func_0205731c((struct Unk02057268 *) a, func_020087f0(b));
+    NNS_G2dFontInitUTF16((struct Unk02057268 *) a, func_020087f0(b));
 }
 
 u32 func_02017134(void *a) {
@@ -772,11 +772,11 @@ u32 UnkStruct_02015ec0::func_02015d48(u8 *a) {
 
 u32 UnkStruct_02015ec0::func_02015cf4(u32 a) {
     Unk02015258B *o = mUnk_20;
-    u32 r = func_020572c4((struct Unk02057268 *) o, (u16) a);
+    u32 r = NNS_G2dFontFindGlyphIndex((struct Unk02057268 *) o, (u16) a);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
-    Unk02014dbcA *h = (Unk02014dbcA *) func_02057268((struct Unk02057268 *) o, r);
+    Unk02014dbcA *h = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex((struct Unk02057268 *) o, r);
     return h->mUnk_02 + mUnk_24;
 }
 
@@ -1025,12 +1025,12 @@ void UnkStruct_020148b4::func_0201518c(Unk02016c7c *a) {
         func_02014d24();
         return;
     }
-    u32 r = func_020572c4((struct Unk02057268 *) o, (u16) v);
+    u32 r = NNS_G2dFontFindGlyphIndex((struct Unk02057268 *) o, (u16) v);
     if (r == 0xffff) {
         r = o->mUnk_00->mUnk_02;
     }
     Unk02014dbcB v1;
-    v1.mUnk_00 = (Unk02014dbcA *) func_02057268((struct Unk02057268 *) o, r);
+    v1.mUnk_00 = (Unk02014dbcA *) NNS_G2dFontGetCharWidthsFromIndex((struct Unk02057268 *) o, r);
     Unk02015258A *h = o->mUnk_00->mUnk_08;
     v1.mUnk_04 = (u8 *) h + 8 + r * h->mUnk_02;
     func_02014fe8(&v1);

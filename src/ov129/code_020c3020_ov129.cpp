@@ -166,8 +166,8 @@ BOOL UnkStruct_020c3294::func_ov129_020c3130() {
         data_ov129_021214c4->func_ov127_0209ce28(&mUnk_20, &mUnk_7c);
     }
     mUnk_68 = 0;
-    func_0205a010(mUnk_9c.mUnk_58, 32767);
-    func_02059fd0(mUnk_9c.mUnk_58, 17407);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_9c.mUnk_58, 32767);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_9c.mUnk_58, 17407);
     func_ov129_020c30a4();
     return v2;
 }

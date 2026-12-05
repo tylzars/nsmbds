@@ -900,7 +900,7 @@ u8 *UnkStruct_021570b0::func_ov052_021574a4() {
             u8 *a = func_02001050(i);
             if (a != 0) {
                 u8 *b = func_0200102c(i);
-                if (mUnk_180 == 0 || func_0207d2a4(b, mUnk_174, 6) != 0) {
+                if (mUnk_180 == 0 || memcmp(b, mUnk_174, 6) != 0) {
                     mUnk_17a = i;
                     MI_CpuCopy8(b, mUnk_174, 6);
                     mUnk_180 = 1;

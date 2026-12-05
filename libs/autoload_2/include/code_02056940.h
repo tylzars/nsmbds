@@ -23,7 +23,7 @@ typedef struct NNSFndArchive {
 } NNSFndArchive;
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);
-void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c);
+void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c);
 NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag);
 u32 func_02056a5c(FSFile *a, NNSFndArchive *b, u32 c);
 u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b);

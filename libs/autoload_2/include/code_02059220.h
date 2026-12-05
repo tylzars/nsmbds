@@ -25,19 +25,19 @@ typedef struct Unk02059950T {
 
 void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode);
 void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode);
-void func_020598e0(u32 *a, NNSG3dAnmObj *b);
+void SbcUpdateHintVec_(u32 *a, NNSG3dAnmObj *b);
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat);
-void func_02059b58(s32 a);
+void NNS_G3dGeUseFastDma(s32 a);
 BOOL NNS_G3dResDefaultSetup(u32 *file);
 void NNS_G3dInit(void);
 void NNS_G3dGetCurrentMtx(void *pos, void *vec);
 void NNS_G3dMdlSetMdlFogEnableFlagAll(NNSG3dResMdl *mdl, s32 flag);
-void func_02059ed0(NNSG3dResMdl *a, u32 b);
-void func_02059f10(NNSG3dResMdl *a, u32 b);
-void func_02059f50(NNSG3dResMdl *a, u32 b);
-void func_02059f90(NNSG3dResMdl *a, u32 b);
-void func_02059fd0(NNSG3dResMdl *a, u32 b);
-void func_0205a010(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlAlphaAll(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlPolygonIDAll(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *a, u32 b);
+void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *a, u32 b);
 
 #ifdef __cplusplus
 }

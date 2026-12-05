@@ -12,7 +12,7 @@
 #include "autoload_3/data_020961d0.h"
 
 extern void OS_SpinWait(u32 a);
-extern s32 func_0207c918(void);
+extern s32 CTRDG_IsExisting(void);
 extern void OS_Halt(void);
 extern u32 PM_SetBackLight(u32 target, u32 sw);
 extern s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
@@ -49,7 +49,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
         }
     }
     if (trigger & 0x10) {
-        if (func_0207c918() == 0) {
+        if (CTRDG_IsExisting() == 0) {
             trigger &= ~0x10;
         }
     }

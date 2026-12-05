@@ -47,13 +47,13 @@ BOOL UnkStruct_0212e130::func_ov011_0212e020(BOOL a, u32 b, u32 c, u32 d, BOOL e
     m = mUnk_04.func_0201980c(0);
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
-    func_0205a010(mUnk_04.mUnk_58, c);
-    func_02059fd0(mUnk_04.mUnk_58, *(u16 *) &d);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_04.mUnk_58, c);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_04.mUnk_58, *(u16 *) &d);
     if (e != 0) {
-        func_02059f50(mUnk_04.mUnk_58, 2);
+        NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
-        func_02059f50(mUnk_04.mUnk_58, 0);
+        NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = gMatTexImageParam;
     } else {
         mUnk_04.func_v5();
@@ -122,13 +122,13 @@ BOOL UnkStruct_0212dec0::func_ov011_0212dce4(BOOL a, u32 b, u32 c, u32 d, u32 e,
     m->mTexPlttBase = data_ov011_0212e5ac[c] + gMatTexPlttBases[mTableIndex];
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x40);
     func_0205a2d8(mUnk_04.mUnk_58, 1, 0x80);
-    func_0205a010(mUnk_04.mUnk_58, *(u16 *) &d);
-    func_02059fd0(mUnk_04.mUnk_58, *(u16 *) &e);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_04.mUnk_58, *(u16 *) &d);
+    NNS_G3dMdlSetMdlAmbAll(mUnk_04.mUnk_58, *(u16 *) &e);
     if (f != 0) {
-        func_02059f50(mUnk_04.mUnk_58, 2);
+        NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 2);
         m->mTexImageParam = 0;
         mUnk_04.func_v5();
-        func_02059f50(mUnk_04.mUnk_58, 0);
+        NNS_G3dMdlSetMdlPolygonModeAll(mUnk_04.mUnk_58, 0);
         m->mTexImageParam = gMatTexImageParams[mTableIndex];
     } else {
         mUnk_04.func_v5();

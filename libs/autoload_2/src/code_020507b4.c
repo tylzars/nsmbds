@@ -42,7 +42,7 @@ static inline void func_02050aa4_inline2(u32 a, Unk02050aa4A b) {
     reg_G3_TEXPLTT_BASE = a >> (4 - (b == 2));
 }
 
-void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
+void SPLEmitter_Init(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     Unk0204f4e0R *r;
     u16 d;
     u32 e;
@@ -116,7 +116,7 @@ void func_020507b4(Unk0204f4e0N *a, Unk0204f4e0F *b, Vec3 *c) {
     a->mUnk_a2 = 0;
 }
 
-void func_02050aa0(void) {}
+void SPLUtil_SetTextureNop(void) {}
 
 void SPLUtil_SetTexture(ParticleTexture *tex) {
     ParticleTextureParam w;
@@ -130,7 +130,7 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
     *((vu32 *) 0x04000440) = 1;
 }
 
-void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Child_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -229,7 +229,7 @@ void func_02050b8c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     data_02085324[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
 }
 
-void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_DirectionalPolygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -330,7 +330,7 @@ void func_0205103c(Unk0204f4e0M *a, Unk0204f4e0P *b) {
                                                                   a->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Child_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     MtxFx43 m0;
     MtxFx43 m1;
     MtxFx43 m2;
@@ -395,7 +395,7 @@ void func_020514e8(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     data_02085324[a->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](a->mUnk_40->mUnk_80, a->mUnk_40->mUnk_82, 0, 0);
 }
 
-void func_02051870(Unk0204f4e0M *a, Unk0204f4e0P *b) {
+void SPLDraw_Polygon(Unk0204f4e0M *a, Unk0204f4e0P *b) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;

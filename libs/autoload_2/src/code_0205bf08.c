@@ -160,7 +160,7 @@ void func_0205cc9c(s32 *a, NNSG3dMatAnmResult *b) {
     a[13] = 0;
 }
 
-void func_0205cb10(NNSG3dMatAnmResult *a) {
+void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a) {
     s32 v[19];
     if (a->mFlag & 8) {
         v[0] = 0x101610;
@@ -352,7 +352,7 @@ void func_0205c5e8(s32 *a, NNSG3dMatAnmResult *b) {
     a[13] = 0;
 }
 
-void func_0205c4a0(NNSG3dMatAnmResult *a) {
+void NNSi_G3dSendTexSRT3dsMax(NNSG3dMatAnmResult *a) {
     s32 v[19];
     s32 z;
 
@@ -388,7 +388,7 @@ void func_0205c4a0(NNSG3dMatAnmResult *a) {
     NNS_G3dGeBufferOP_N(v[0], (u32 *) v + 1, 18);
 }
 
-void func_0205c370(NNSG3dJntAnmResult *a) {
+void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a) {
     s32 t[3];
     u32 k;
     u32 f;
@@ -425,7 +425,7 @@ void func_0205c370(NNSG3dJntAnmResult *a) {
     }
 }
 
-void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
+void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     s32 *p;
     u32 n;
     u32 m;
@@ -466,7 +466,7 @@ void func_0205c148(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     MIi_CpuCopy32((const u32 *)data_02090cb0[m], (u32 *)&a->mScaleEx0, 24);
 }
 
-void func_0205bf84(NNSG3dMatAnmResult *a) {
+void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a) {
     s32 v[15];
     u32 b;
     s32 c;

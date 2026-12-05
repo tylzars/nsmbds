@@ -35,7 +35,7 @@ s32 UnkStruct_020cee34::func_v9() {
     }
     func_v67();
     if (mUnk_4b9 != 0xff) {
-        func_02059ed0(mUnk_3f4.mUnk_58, mUnk_4b9);
+        NNS_G3dMdlSetMdlAlphaAll(mUnk_3f4.mUnk_58, mUnk_4b9);
     }
     a.x = a.x + mUnk_4ac.mUnk_04;
     a.y = a.y + mUnk_4ac.mUnk_08;

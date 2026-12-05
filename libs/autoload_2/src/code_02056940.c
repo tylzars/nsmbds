@@ -103,7 +103,7 @@ NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, 
     return startAddress;
 }
 
-void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
+void *AllocFromHead_(NNSiFndFrmHeapHead *a, u32 b, u32 c) {
     u8 *d;
     u8 *e;
     u8 *f;

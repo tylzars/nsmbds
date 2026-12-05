@@ -7,7 +7,7 @@ extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
 extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
 extern void func_0204dcb4(s32 a, s32 b);
 extern s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b);
-extern void NNS_SndPlayerPauseByPlayerNo(s32 a);
+extern void func_0205dd5c(s32 a);
 
 #include "autoload_3/data_0208fb98.h"
 
@@ -29,7 +29,7 @@ s32 func_0204e87c(s32 a, s32 b) {
         data_0208fc08[i].mUnk_04 = 0;
         NNS_SndPlayerMoveVolume(&data_0208fc08[i].mUnk_00, data_0208fbf4, a);
     }
-    func_0205de98(&data_0208fc18.mUnk_00, b);
+    NNS_SndPlayerStopSeq(&data_0208fc18.mUnk_00, b);
     data_0208fc18.mUnk_08 = 0;
     return 1;
 }
@@ -48,7 +48,7 @@ s32 func_0204e5ac(s32 a) {
     if (!(data_0208fbd8 == a && func_0204e3f8()) && a != 2 && a != 18 && a != 3) {
         i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
-        func_0205de98(&p->mUnk_00, 30);
+        NNS_SndPlayerStopSeq(&p->mUnk_00, 30);
         if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33 || a == 34 || a == 108 || a == 8) {
             NNS_SndArcPlayerStartSeq(p, a);
             data_0208fbf0 = 0;
@@ -60,7 +60,7 @@ s32 func_0204e5ac(s32 a) {
     } else if (a == 2 || a == 3 || a == 18) {
         i = func_0204dc6c(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
-        func_0205de98(&p->mUnk_00, 1);
+        NNS_SndPlayerStopSeq(&p->mUnk_00, 1);
         NNS_SndArcPlayerStartSeq(p, a);
         data_0208fbf0 = 0;
         data_0208fc08[i].mUnk_08 = 1;
@@ -130,14 +130,14 @@ void func_0204e47c(s32 a) {
     }
     NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, a);
     data_0208fc08[data_0208fbf8].mUnk_04 = a;
-    NNS_SndPlayerPauseByPlayerNo(a);
+    func_0205dd5c(a);
 }
 
 void func_0204e420(s32 a) {
     data_0208fc08[data_0208fbf8].mUnk_04 = 0;
     data_0208fc08[data_0208fbf8].mUnk_08 = 0;
     if (func_0204e3f8()) {
-        func_0205de98(&data_0208fc08[data_0208fbf8].mUnk_00, a);
+        NNS_SndPlayerStopSeq(&data_0208fc08[data_0208fbf8].mUnk_00, a);
     }
 }
 
@@ -224,7 +224,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         return 0;
     }
     if (f == 0) {
-        func_0205de98(&e->mUnk_00, 0);
+        NNS_SndPlayerStopSeq(&e->mUnk_00, 0);
         if (b == 29 && a == 28) {
             if (p[2] < 0) {
                 p[2] = 0;

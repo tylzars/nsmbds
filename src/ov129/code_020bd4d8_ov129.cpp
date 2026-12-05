@@ -1126,8 +1126,8 @@ BOOL UnkStruct_020bf710::func_ov129_020bf568(s32 a) {
     }
     BOOL v1 = data_0208b61c->mUnk_0c == 360;
     if (v1) {
-        func_0205a010(mUnk_64.mUnk_58, 0x7fff);
-        func_02059fd0(mUnk_64.mUnk_58, 528);
+        NNS_G3dMdlSetMdlDiffAll(mUnk_64.mUnk_58, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mUnk_64.mUnk_58, 528);
     }
     mUnk_64.func_ov130_021251b0(data_ov129_02121a00, 0, 0x40000000, 2048, 0);
     func_ov129_020bf3ac();
@@ -1569,11 +1569,11 @@ void UnkStruct_020bf710::func_ov129_020be0f4() {
         return;
     }
     if (data_ov127_020b6f48 == 1) {
-        func_0205a010(mUnk_64.mUnk_58, 0x7fff);
-        func_02059fd0(mUnk_64.mUnk_58, data_ov129_02118740);
+        NNS_G3dMdlSetMdlDiffAll(mUnk_64.mUnk_58, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mUnk_64.mUnk_58, data_ov129_02118740);
     } else {
-        func_0205a010(mUnk_64.mUnk_58, 0x7fff);
-        func_02059fd0(mUnk_64.mUnk_58, data_ov129_0211873c);
+        NNS_G3dMdlSetMdlDiffAll(mUnk_64.mUnk_58, 0x7fff);
+        NNS_G3dMdlSetMdlAmbAll(mUnk_64.mUnk_58, data_ov129_0211873c);
     }
     if (data_ov129_021219e0 != 0 && mUnk_58 == data_020887f0) {
         s16 v1[2];

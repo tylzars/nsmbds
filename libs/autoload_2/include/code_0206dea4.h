@@ -13,7 +13,7 @@ typedef struct RTCDate {
 } RTCDate;
 
 s32 RTC_GetDayOfWeek(RTCDate *date);
-void func_0206df7c(u16 a);
+void CARD_UnlockBackup(u16 a);
 void CARD_LockBackup(u16 lockId);
 void CARD_UnlockRom(u16 lockId);
 

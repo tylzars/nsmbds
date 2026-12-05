@@ -118,7 +118,7 @@ void UnkStruct_020076ac::func_02013c00(s32 a, s32 *b, s32 c, s32 d, s32 e) {
     MTX_Concat43(&data_ov000_020caa54, &data_0208b6e8, &data_0208b6e8);
     func_0204485c(&data_0208b6e8, h);
     mUnk_04[a].mUnk_60 = data_0208b6e8;
-    func_0205a010(mUnk_04[a].mUnk_58, c);
-    func_02059ed0(mUnk_04[a].mUnk_58, d);
+    NNS_G3dMdlSetMdlDiffAll(mUnk_04[a].mUnk_58, c);
+    NNS_G3dMdlSetMdlAlphaAll(mUnk_04[a].mUnk_58, d);
     mUnk_04[a].func_v3(&v2);
 }

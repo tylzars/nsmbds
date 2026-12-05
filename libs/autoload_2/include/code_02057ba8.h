@@ -20,7 +20,7 @@ BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
 void NNS_G3dRenderObjAddAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj);
 void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl);
-void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d);
+void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d);
 
 #ifdef __cplusplus
 }

@@ -3,12 +3,12 @@
 #include "code_0205becc.h"
 #include "code_01ff9cd8.h"
 
-void *data_0208545c[3] = {(void *) NNSi_G3dGetJointScaleBasic, (void *) NNSi_G3dGetJointScaleMaya,
-                          (void *) func_0205c148};
-void *data_02085450[3] = {(void *) NNSi_G3dSendJointSRTBasic, (void *) NNSi_G3dSendJointSRTMaya,
-                          (void *) func_0205c370};
-void *data_02085468[4] = {(void *) NNSi_G3dSendTexSRTMaya, (void *) func_0205bf84, (void *) func_0205c4a0,
-                          (void *) func_0205cb10};
+void *NNS_G3dGetJointScale_FuncArray[3] = {(void *) NNSi_G3dGetJointScaleBasic, (void *) NNSi_G3dGetJointScaleMaya,
+                          (void *) NNSi_G3dGetJointScaleSi3d};
+void *NNS_G3dSendJointSRT_FuncArray[3] = {(void *) NNSi_G3dSendJointSRTBasic, (void *) NNSi_G3dSendJointSRTMaya,
+                          (void *) NNSi_G3dSendJointSRTSi3d};
+void *NNS_G3dSendTexSRT_FuncArray[4] = {(void *) NNSi_G3dSendTexSRTMaya, (void *) NNSi_G3dSendTexSRTSi3d, (void *) NNSi_G3dSendTexSRT3dsMax,
+                          (void *) NNSi_G3dSendTexSRTXsi};
 
 BOOL NNSi_G3dAnmBlendMat(void *result, NNSG3dAnmObj *anmObj, u32 matId) {
     BOOL d;

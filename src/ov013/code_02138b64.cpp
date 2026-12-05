@@ -468,7 +468,7 @@ BOOL UnkStruct_02138b6c::func_ov013_02138c90() {
     func_02044888(&data_0208b6e8, r.mUnk_06);
     func_0204485c(&data_0208b6e8, r.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
-    func_02059f10(mUnk_3f4.mUnk_58, mUnk_4f2 + 5);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_3f4.mUnk_58, mUnk_4f2 + 5);
     mUnk_3f4.func_v3(&mUnk_ec);
     return 1;
 }

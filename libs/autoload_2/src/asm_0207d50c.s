@@ -58,9 +58,9 @@ func_0207d554:
     .size func_0207d554, . - func_0207d554
 
 // Float a != b: 1 when unordered or different, 0 when equal (+0 and -0 equal).
-    .global func_0207d594
-    .type func_0207d594, @function
-func_0207d594:
+    .global _fneq
+    .type _fneq, @function
+_fneq:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -82,12 +82,12 @@ func_0207d594:
     movne r0, #1
     moveq r0, #0
     bx lr
-    .size func_0207d594, . - func_0207d594
+    .size _fneq, . - _fneq
 
 // Float a == b: 1 when equal (+0 and -0 equal), 0 when unordered or different.
-    .global func_0207d5d0
-    .type func_0207d5d0, @function
-func_0207d5d0:
+    .global _feq
+    .type _feq, @function
+_feq:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -109,7 +109,7 @@ func_0207d5d0:
     // equal gives 1, different gives 0
     movne r0, #0
     bx lr
-    .size func_0207d5d0, . - func_0207d5d0
+    .size _feq, . - _feq
 
 // Float equality into the Z flag; unordered sets ne (movs r2, #1).
     .global func_0207d60c
@@ -141,9 +141,9 @@ func_0207d60c_compare:
     .size func_0207d60c, . - func_0207d60c
 
 // Float a < b: 1 or 0, 0 when unordered.
-    .global func_0207d644
-    .type func_0207d644, @function
-func_0207d644:
+    .global _fls
+    .type _fls, @function
+_fls:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -164,12 +164,12 @@ func_0207d644:
     movlt r0, #1
     movge r0, #0
     bx lr
-    .size func_0207d644, . - func_0207d644
+    .size _fls, . - _fls
 
 // Float a <= b: 1 or 0, 0 when unordered.
-    .global func_0207d680
-    .type func_0207d680, @function
-func_0207d680:
+    .global _fleq
+    .type _fleq, @function
+_fleq:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -190,7 +190,7 @@ func_0207d680:
     movle r0, #1
     movgt r0, #0
     bx lr
-    .size func_0207d680, . - func_0207d680
+    .size _fleq, . - _fleq
 
 // Float ordered compare into the flags; unordered sets the flags with adds (0xff000000 + 0x10000000).
     .global func_0207d6bc
@@ -225,9 +225,9 @@ func_0207d6bc_sign_set:
     .size func_0207d6bc, . - func_0207d6bc
 
 // Float a > b: 1 or 0, 0 when unordered.
-    .global func_0207d700
-    .type func_0207d700, @function
-func_0207d700:
+    .global _fgr
+    .type _fgr, @function
+_fgr:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -248,12 +248,12 @@ func_0207d700:
     movgt r0, #1
     movle r0, #0
     bx lr
-    .size func_0207d700, . - func_0207d700
+    .size _fgr, . - _fgr
 
 // Float a >= b: 1 or 0, 0 when unordered.
-    .global func_0207d73c
-    .type func_0207d73c, @function
-func_0207d73c:
+    .global _fgeq
+    .type _fgeq, @function
+_fgeq:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -274,7 +274,7 @@ func_0207d73c:
     movge r0, #1
     movlt r0, #0
     bx lr
-    .size func_0207d73c, . - func_0207d73c
+    .size _fgeq, . - _fgeq
 
 // Float ordered compare into the flags; unordered returns the flags of the NaN test.
     .global func_0207d778
@@ -458,9 +458,9 @@ func_0207d88c_check_b_nan:
     .size func_0207d88c, . - func_0207d88c
 
 // Double a != b: 1 when unordered or different, 0 when equal.
-    .global func_0207d91c
-    .type func_0207d91c, @function
-func_0207d91c:
+    .global _dneq
+    .type _dneq, @function
+_dneq:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -513,12 +513,12 @@ func_0207d91c_check_b_nan:
     movhi r0, #1
     bxhi lr
     b func_0207d91c_compare
-    .size func_0207d91c, . - func_0207d91c
+    .size _dneq, . - _dneq
 
 // Double a == b: 1 when equal, 0 when unordered or different.
-    .global func_0207d9a4
-    .type func_0207d9a4, @function
-func_0207d9a4:
+    .global _deq
+    .type _deq, @function
+_deq:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -571,7 +571,7 @@ func_0207d9a4_check_b_nan:
     movhi r0, #0
     bxhi lr
     b func_0207d9a4_compare
-    .size func_0207d9a4, . - func_0207d9a4
+    .size _deq, . - _deq
 
 // Double equality into the Z flag; unordered sets ne (movs ip, #1).
     .global func_0207da2c

@@ -163,14 +163,14 @@ BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 
         return 0;
     }
     NNS_G3dRenderObjInit(&mUnk_04, mUnk_58);
-    func_02059f10(mUnk_58, c);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_58, c);
     return 1;
 }
 
 void UnkStruct_021255fc::func_v2() {}
 
 void UnkStruct_021255fc::func_ov130_02125590() {
-    func_01ff8e44(&mUnk_04);
+    NNS_G3dDraw(&mUnk_04);
 }
 
 void UnkStruct_021255fc::func_ov130_02125584() {
@@ -255,7 +255,7 @@ BOOL UnkStruct_02125378::func_ov130_021252a4(NNSG3dResFileHeader *a, Unk0205a70c
         return 0;
     }
     mUnk_a8 = d;
-    func_02057e20(mUnk_9c, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mUnk_9c, (const NNSG3dResAnmHeader *) mUnk_a0, mUnk_58, 0);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
     return 1;
@@ -287,7 +287,7 @@ void UnkStruct_02125378::func_ov130_021251b0(Unk0205a70c *a, s32 b, u32 c, s32 d
     mUnk_a4 = a;
     mUnk_a8 = b;
     NNS_G3dRenderObjRemoveAnmObj(&mUnk_04, mUnk_9c);
-    func_02057e20(mUnk_9c, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mUnk_9c, (const NNSG3dResAnmHeader *) v1, mUnk_58, 0);
     mUnk_90.func_0201fe9c(v1->mUnk_04, c, d, e);
     NNS_G3dRenderObjAddAnmObj(&mUnk_04, mUnk_9c);
 }
@@ -336,7 +336,7 @@ BOOL UnkStruct_0212509cB::func_ov130_02124fb8(NNSG3dResFileHeader *a, void *b, u
         if (mUnk_a8[i].mUnk_00 == 0) {
             return 0;
         }
-        func_02057e20(mUnk_a8[i].mUnk_00, r, mUnk_58, 0);
+        NNS_G3dAnmObjInit(mUnk_a8[i].mUnk_00, r, mUnk_58, 0);
     }
     mUnk_a0 = r;
     mUnk_b8 = d;
@@ -411,7 +411,7 @@ void UnkStruct_0212509cB::func_ov130_02124ca8(Unk0205a70c *a, s32 b, s32 c, s32 
     mUnk_c9 = mUnk_c8;
     mUnk_c8 = (mUnk_c8 + 1) & 1;
     func_ov130_02124f6c(&mUnk_a8[mUnk_c8]);
-    func_02057e20(mUnk_a8[mUnk_c8].mUnk_00, r, mUnk_58, 0);
+    NNS_G3dAnmObjInit(mUnk_a8[mUnk_c8].mUnk_00, r, mUnk_58, 0);
     func_ov130_02124f98(&mUnk_a8[mUnk_c8]);
     mUnk_90.func_0201fe9c(mUnk_a0->mUnk_04, d, e, f);
     if (c <= 0) {

@@ -239,12 +239,12 @@ s32 UnkStruct_020d2264::func_v0() {
     if ((data_02085acc & 0x10) != 0) {
         mUnk_22e3 = 4;
     }
-    func_02059f10(mUnk_1b90.mUnk_58, 14);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_1b90.mUnk_58, 14);
     if (mUnk_2278 != 0) {
         mUnk_cec.func_02018c74(0, 0, 0x1000, 0);
     }
     mUnk_c90 = (Unk020d23b4B *) &mUnk_c00;
-    func_02059f10(mUnk_c00.mUnk_58, 3);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_c00.mUnk_58, 3);
     mUnk_20d0[0] = 3;
     mUnk_20d0[1] = 4;
     mUnk_20d0[2] = 3;
@@ -542,7 +542,7 @@ s32 UnkStruct_020d2264::func_v0() {
             for (v6 = 0; v6 < 16; v6++) {
                 v7[v6] = 0;
             }
-            func_0207d428(v7, data_ov008_020e953c[v3][v4]);
+            strcpy(v7, data_ov008_020e953c[v3][v4]);
             s32 v25 = ((UnkStruct_02019948 *) mUnk_c90)->func_020197e0(v7);
             if (v25 >= 0) {
                 mUnk_21f8[v3] = v25;
@@ -2959,20 +2959,20 @@ void UnkStruct_020d2264::func_ov008_020d23b4(Unk020d23b4 *a) {
     }
     for (i = 0; i < data_ov008_020ee400; i++) {
         if (v1 == mUnk_2108[i]) {
-            func_0205a094(mUnk_c90->mUnk_58, v2, mUnk_2180[i]);
+            NNS_G3dMdlSetMdlAlpha(mUnk_c90->mUnk_58, v2, mUnk_2180[i]);
             if (mUnk_2180[i] == 30) {
-                func_02059f10(mUnk_c90->mUnk_58, mUnk_20d0[0]);
+                NNS_G3dMdlSetMdlPolygonIDAll(mUnk_c90->mUnk_58, mUnk_20d0[0]);
                 return;
             }
             if (mUnk_2180[i] == 8) {
-                func_02059f10(mUnk_c90->mUnk_58, mUnk_20d0[1]);
+                NNS_G3dMdlSetMdlPolygonIDAll(mUnk_c90->mUnk_58, mUnk_20d0[1]);
                 return;
             }
-            func_02059f10(mUnk_c90->mUnk_58, mUnk_20d0[2]);
+            NNS_G3dMdlSetMdlPolygonIDAll(mUnk_c90->mUnk_58, mUnk_20d0[2]);
             return;
         }
     }
-    func_02059f10(mUnk_c90->mUnk_58, mUnk_20d0[3]);
+    NNS_G3dMdlSetMdlPolygonIDAll(mUnk_c90->mUnk_58, mUnk_20d0[3]);
 }
 
 static inline void func_ov008_020d2264_inline(UnkStruct_02039208 *a, UnkStruct_020a0edc *b) {
@@ -3003,7 +3003,7 @@ void UnkStruct_020d2264::func_ov008_020d2264(s32 a) {
     UnkStruct_020391f8 *v5 = OFFSET_PTR(UnkStruct_020391f8, v4, 0xfc);
     d = v5->mUnk_08;
     func_020448e0(v3, v5->mUnk_04, v5->mUnk_06, d);
-    func_02059ed0(mUnk_1b90.mUnk_58, mUnk_2050.z >> 4);
+    NNS_G3dMdlSetMdlAlphaAll(mUnk_1b90.mUnk_58, mUnk_2050.z >> 4);
     mUnk_1b90.func_v4(v3, (Vec3 *) (&v2.x));
 }
 

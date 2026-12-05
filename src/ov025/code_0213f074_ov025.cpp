@@ -465,9 +465,9 @@ s32 UnkStruct_0213f074::func_v9() {
                 v2.func_ov010_02105640_inline(mUnk_ec.x >> 1, mUnk_ec.y >> 1, mUnk_ec.z >> 1);
             }
             if (mUnk_1056 != 0) {
-                func_02059f50(mUnk_3f4[i].mUnk_58, 2);
+                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 2);
                 mUnk_3f4[i].func_v3(&v2);
-                func_02059f50(mUnk_3f4[i].mUnk_58, 0);
+                NNS_G3dMdlSetMdlPolygonModeAll(mUnk_3f4[i].mUnk_58, 0);
             } else {
                 mUnk_3f4[i].func_v3(&v2);
             }

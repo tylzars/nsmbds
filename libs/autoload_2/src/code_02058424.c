@@ -28,9 +28,9 @@ extern s32 data_027e01a8[];
 
 s32 data_02085478[2] = {0x2a, 0};
 s32 data_02085480[2] = {0x2a, 0};
-void *data_02085488[4] = {(void *) func_01ff91dc, NULL, NULL, NULL};
+void *data_02085488[4] = {(void *) NNSi_G3dFuncSbc_MAT_InternalDefault, NULL, NULL, NULL};
 s32 data_020854a8[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
-void *data_02085498[4] = {(void *) func_01ff9e04, NULL, NULL, NULL};
+void *data_02085498[4] = {(void *) NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL, NULL};
 s32 data_020854e8[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
 s32 data_02085530[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
 void *data_02085578[32] = {
@@ -377,7 +377,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
 extern void G3X_Init(void);
 extern void NNS_G3dGlbInit(void);
 
-extern void (*data_02085468[])(Unk02059950T *a);
+extern void (*NNS_G3dSendTexSRT_FuncArray[])(Unk02059950T *a);
 extern void *(*data_02085338)(u32 a, u32 b, u32 c);
 extern void *(*data_02085340)(u32 a, u32 b, u32 c);
 extern void (*data_02085344)(void *a);
@@ -434,7 +434,7 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (NNS_G3dGlb.mFlag & 1) {
-            MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
+            MTX_Copy43To44_((const MtxFx43 *) (NNS_G3dGlbGetWV()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
         } else if (NNS_G3dGlb.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
@@ -458,7 +458,7 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_02085530 + 1), &reg_G3X_GXFIFO, 8);
-            MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *) (NNS_G3dGlbGetInvWV()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32((const u32 *) (data_02085530 + 3), &reg_G3X_GXFIFO, 60);
         } else if (NNS_G3dGlb.mFlag & 2) {
@@ -538,7 +538,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         while (G3X_GetClipMtx(c) != 0) {
         }
         if (NNS_G3dGlb.mFlag & 1) {
-            MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
+            MTX_Copy43To44_((const MtxFx43 *) (NNS_G3dGlbGetWV()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
         } else if (NNS_G3dGlb.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
@@ -553,7 +553,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_020854e8 + 1), &reg_G3X_GXFIFO, 8);
-            MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
+            MIi_CpuSend32((const u32 *) (NNS_G3dGlbGetInvWV()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32((const u32 *) (data_020854e8 + 3), &reg_G3X_GXFIFO, 60);
         } else if (NNS_G3dGlb.mFlag & 2) {
@@ -583,7 +583,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     state->mUnk_00 += n;
 }
 
-void func_020598e0(u32 *a, NNSG3dAnmObj *b) {
+void SbcUpdateHintVec_(u32 *a, NNSG3dAnmObj *b) {
     s32 i;
     s32 j;
 
@@ -648,7 +648,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
         w[6] = k->mUnk_1c;
         NNS_G3dGeBufferOP_N(w[0], &w[1], 6);
         if (k->mUnk_1e & 1) {
-            fn = data_02085468[resMdl->mInfo.mTexMtxMode];
+            fn = NNS_G3dSendTexSRT_FuncArray[resMdl->mInfo.mTexMtxMode];
             t.mUnk_00 = 8;
             t.mUnk_2c = k->mUnk_20;
             t.mUnk_2e = k->mUnk_22;
@@ -692,7 +692,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat
     }
 }
 
-void func_02059b58(s32 a) {
+void NNS_G3dGeUseFastDma(s32 a) {
     data_02092bb8 = a;
 }
 
@@ -805,50 +805,50 @@ void NNS_G3dMdlSetMdlFogEnableFlagAll(NNSG3dResMdl *mdl, s32 flag) {
     }
 }
 
-void func_02059ed0(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlAlphaAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a094(a, i, b);
+        NNS_G3dMdlSetMdlAlpha(a, i, b);
     }
 }
 
-void func_02059f10(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlPolygonIDAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a0d8(a, i, b);
+        NNS_G3dMdlSetMdlPolygonID(a, i, b);
     }
 }
 
-void func_02059f50(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a11c(a, i, b);
+        NNS_G3dMdlSetMdlPolygonMode(a, i, b);
     }
 }
 
-void func_02059f90(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a160(a, i, b);
+        NNS_G3dMdlSetMdlLightEnableFlag(a, i, b);
     }
 }
 
-void func_02059fd0(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a1e8(a, i, b);
+        NNS_G3dMdlSetMdlAmb(a, i, b);
     }
 }
 
-void func_0205a010(NNSG3dResMdl *a, u32 b) {
+void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *a, u32 b) {
     u32 i;
 
     for (i = 0; i < a->mInfo.mNumMat; i++) {
-        func_0205a22c(a, i, b);
+        NNS_G3dMdlSetMdlDiff(a, i, b);
     }
 }

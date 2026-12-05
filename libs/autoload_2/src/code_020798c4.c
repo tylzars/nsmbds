@@ -6,7 +6,7 @@
 extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 
-extern void func_02078384(u16 a, s32 b);
+extern void MBi_CheckWmErrcode(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
 extern void MBi_OnInitializeDone(void);
 extern u32 MBi_IsSendEnabled(void);
@@ -16,7 +16,7 @@ extern void OS_SpinWait(u32 a);
 u32 data_02085768 = 1;
 u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
-void func_020798c4(WirelessMessage *a) {
+void MBi_ParentCallback(WirelessMessage *a) {
     u32 c;
     u32 b;
 
@@ -33,18 +33,18 @@ void func_020798c4(WirelessMessage *a) {
                 p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(7, WM_SetParentParameter(func_020798c4, &p_mbi_param->mUnk_00));
+            MBi_CheckWmErrcode(7, WM_SetParentParameter(MBi_ParentCallback, &p_mbi_param->mUnk_00));
             return;
         case 7:
             p_mbi_param->mUnk_51c(21, a);
-            func_02078384(25, WM_SetBeaconIndication(func_020798c4, 1));
+            MBi_CheckWmErrcode(25, WM_SetBeaconIndication(MBi_ParentCallback, 1));
             return;
         case 25:
             if (a->mResultCode != 0) {
                 p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(8, WMi_StartParentEx((void (*)(void *)) func_020798c4, data_02085768));
+            MBi_CheckWmErrcode(8, WMi_StartParentEx((void (*)(void *)) MBi_ParentCallback, data_02085768));
             return;
         case 8:
             if (a->mResultCode != 0) {
@@ -64,7 +64,7 @@ void func_020798c4(WirelessMessage *a) {
                     p_mbi_param->mUnk_51c(0, a);
                     if (p_mbi_param->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
                         data_0209804c->mUnk_131c = 1;
-                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, p_mbi_param->mUnk_504,
+                        MBi_CheckWmErrcode(14, func_02070f78((void (*)(void *)) MBi_ParentCallback, p_mbi_param->mUnk_504,
                                                         p_mbi_param->mUnk_51a, (u32) p_mbi_param->mUnk_40,
                                                         p_mbi_param->mUnk_518, p_mbi_param->mUnk_52c == 0 ? 1 : 0, 0, 0,
                                                         0, 1, 1));
@@ -139,7 +139,7 @@ void func_020798c4(WirelessMessage *a) {
                 }
                 p_mbi_param->mUnk_52a = 0;
                 p_mbi_param->mUnk_528 = 0;
-                func_02078384(2, WM_End(func_020798c4));
+                MBi_CheckWmErrcode(2, WM_End(MBi_ParentCallback));
                 return;
             }
             WM_SetPortCallback(1, 0, 0);

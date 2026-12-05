@@ -385,7 +385,7 @@ void NNS_SndHandleInit(NNSSndHandle *a) {
     a->mPlayer = 0;
 }
 
-void NNS_SndPlayerPauseByPlayerNo(s32 a) {
+void func_0205dd5c(s32 a) {
     NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&data_02092bf8, 0);
     NNSSndSeqPlayer *n;
 
@@ -428,7 +428,7 @@ void func_0205de34(s32 a, s32 b) {
     }
 }
 
-void func_0205de98(NNSSndHandle *a, s32 b) {
+void NNS_SndPlayerStopSeq(NNSSndHandle *a, s32 b) {
     NNSi_SndPlayerStopSeq(a->mPlayer, b);
 }
 

@@ -4,7 +4,7 @@
 #include "code_02066e98.h"
 
 
-void func_01ff8e44(NNSG3dRenderObj *a) {
+void NNS_G3dDraw(NNSG3dRenderObj *a) {
     NNSG3dRS b;
 
     if ((a->mFlag & 0x10) == 0x10) {
@@ -12,13 +12,13 @@ void func_01ff8e44(NNSG3dRenderObj *a) {
         MIi_CpuClear32(0, a->mHintJntAnmExist, 8);
         MIi_CpuClear32(0, a->mHintVisAnmExist, 8);
         if (a->mAnmMat != 0) {
-            func_020598e0(a->mHintMatAnmExist, a->mAnmMat);
+            SbcUpdateHintVec_(a->mHintMatAnmExist, a->mAnmMat);
         }
         if (a->mAnmJnt != 0) {
-            func_020598e0(a->mHintJntAnmExist, a->mAnmJnt);
+            SbcUpdateHintVec_(a->mHintJntAnmExist, a->mAnmJnt);
         }
         if (a->mAnmVis != 0) {
-            func_020598e0(a->mHintVisAnmExist, a->mAnmVis);
+            SbcUpdateHintVec_(a->mHintVisAnmExist, a->mAnmVis);
         }
         a->mFlag &= ~0x10;
     }
@@ -65,9 +65,9 @@ void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
     renderState->mResNodeInfo = &renderObj->mResMdl->mNodeInfo;
     renderState->mResMat = (NNSG3dResMat *) ((u8 *) renderObj->mResMdl + renderObj->mResMdl->mOfsMat);
     renderState->mResShp = (u8 *) renderObj->mResMdl + renderObj->mResMdl->mOfsShp;
-    renderState->mFuncJntScale = data_0208545c[renderObj->mResMdl->mInfo.mScalingRule];
-    renderState->mFuncJntMtx = data_02085450[renderObj->mResMdl->mInfo.mScalingRule];
-    renderState->mFuncTexMtx = data_02085468[renderObj->mResMdl->mInfo.mTexMtxMode];
+    renderState->mFuncJntScale = NNS_G3dGetJointScale_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncJntMtx = NNS_G3dSendJointSRT_FuncArray[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncTexMtx = NNS_G3dSendTexSRT_FuncArray[renderObj->mResMdl->mInfo.mTexMtxMode];
     renderState->mPosScale = renderObj->mResMdl->mInfo.mPosScale;
     renderState->mInvPosScale = renderObj->mResMdl->mInfo.mInvPosScale;
     if (renderObj->mCbFunc != 0 && renderObj->mCbCmd < 32) {

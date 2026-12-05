@@ -13,7 +13,7 @@ void CARD_LockBackup(u16 lockId) {
     CARDi_LockResource(lockId, 2);
 }
 
-void func_0206df7c(u16 a) {
+void CARD_UnlockBackup(u16 a) {
     CARDi_UnlockResource(a, 2);
 }
 

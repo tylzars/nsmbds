@@ -68,7 +68,7 @@ s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 
         WM_SetPortCallback(port, (void (*)(void *)) WmDataSharingReceiveCallback_Parent, dsInfo);
         for (i = 0, p = (u8 *) dsInfo; i < (dsInfo->mDoubleMode == 1 ? 2 : 1); p += 0x200, i++) {
             dsInfo->mWriteIndex = (dsInfo->mWriteIndex + 1) & 3;
-            r = WM_SetMPDataToPort((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, p, dsInfo->mDataSetLength,
+            r = WM_SetMPDataToPortEx((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, p, dsInfo->mDataSetLength,
                                    dsInfo->mMemberMask & x, dsInfo->mPort, 1);
             if (r == 7) {
                 dsInfo->mSeqNum[i] = 0xffff;
@@ -145,7 +145,7 @@ s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveD
         if (dsInfo->mStatus == 4) {
             dsInfo->mStatus = 1;
             i = dsInfo->mWriteIndex + 3 & 3;
-            r = WM_SetMPDataToPort((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[(u32) i],
+            r = WM_SetMPDataToPortEx((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[(u32) i],
                                    dsInfo->mDataSetLength, dsInfo->mMemberMask & m, dsInfo->mPort, 1);
             if (r == 7) {
                 dsInfo->mSeqNum[i] = 0xffff;
@@ -197,7 +197,7 @@ s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveD
     if (r != 0) {
         p = (u8 *) (&dsInfo->mDs[dsInfo->mSendIndex]) + 0x20;
         MIi_CpuCopy16(sendData, p, dsInfo->mMemberDataSize);
-        r = WM_SetMPDataToPort((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, p, dsInfo->mMemberDataSize,
+        r = WM_SetMPDataToPortEx((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, p, dsInfo->mMemberDataSize,
                                dsInfo->mMemberMask, dsInfo->mPort, 1);
         dsInfo->mSendIndex = dsInfo->mSendIndex + 1 & 3;
         if (r != 2) {
@@ -403,7 +403,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed) {
             dsInfo->mDs[w].mAidBitmap &= ~1;
         }
         OS_RestoreInterrupts(o);
-        r = WM_SetMPDataToPort((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[w],
+        r = WM_SetMPDataToPortEx((void (*)(void *)) WmDataSharingSetDataCallback, dsInfo, &dsInfo->mDs[w],
                                dsInfo->mDataSetLength, dsInfo->mMemberMask & mask, dsInfo->mPort, 1);
         if (r == 7) {
             dsInfo->mSeqNum[w] = 0xffff;

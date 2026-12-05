@@ -3,16 +3,16 @@
 #include "code_02066e98.h"
 #include "code_02072fc4.h"
 
-extern void func_020748d4(void);
-extern u32 func_020748fc(void);
-extern s16 func_020748a0(void);
-extern s16 func_020748b0(void);
-extern s32 func_02073afc(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 func_020739c0(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 func_02073864(u8 *a, s32 b, u8 c, u32 d, u32 e);
-extern s32 func_02073604(u8 *a, s32 b, u8 c, const void *d, u8 e);
+extern void AdvanceRequestId(void);
+extern u32 GetRequestId(void);
+extern s16 WBT_GetOwnPacketLength(void);
+extern s16 WBT_GetPeerPacketLength(void);
+extern s32 WriteBlockCountRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
+extern s32 WriteBlockDataRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
+extern s32 WriteBlockNodeRequestPacket(u8 *a, s32 b, u8 c, u32 d, u32 e);
+extern s32 WriteBytesPacket(u8 *a, s32 b, u8 c, const void *d, u8 e);
 
-s32 func_02072230(Unk02072230 *a, void *b, s32 unused) {
+s32 WBTi_SwitchNextCommand(Unk02072230 *a, void *b, s32 unused) {
     s32 r;
     s32 i;
     u32 t;
@@ -27,14 +27,14 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 unused) {
     if (*q == 0) {
         return r;
     }
-    func_020748d4();
-    t = func_020748fc();
+    AdvanceRequestId();
+    t = GetRequestId();
     switch (*q) {
     case 2:
         MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
-        r = func_020748a0();
-        r = func_02073afc(b, a->mUnk_08, a->mUnk_0c, r, func_020748b0());
+        r = WBT_GetOwnPacketLength();
+        r = WriteBlockCountRequestPacket(b, a->mUnk_08, a->mUnk_0c, r, WBT_GetPeerPacketLength());
         break;
     case 6:
         MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
@@ -42,13 +42,13 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 unused) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                func_02073368((Unk02072498B *) p, a->mUnk_18, (u32 *) p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
+                WBTi_InitBitmap((Unk02072498B *) p, a->mUnk_18, (u32 *) p->mUnk_1c, (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {
-            r = func_020739c0(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+            r = WriteBlockDataRequestPacket(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
         } else {
-            r = func_02073864(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+            r = WriteBlockNodeRequestPacket(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
         }
         break;
     case 4:
@@ -57,19 +57,19 @@ s32 func_02072230(Unk02072230 *a, void *b, s32 unused) {
         p = a->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((a->mUnk_08 >> i & 1) != 0) {
-                func_02073368((Unk02072498B *) p, a->mUnk_18, a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
+                WBTi_InitBitmap((Unk02072498B *) p, a->mUnk_18, a->mUnk_5c[i], (u8 *) a->mUnk_1c[i]);
             }
         }
         if (*q == 4) {
-            r = func_020739c0(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+            r = WriteBlockDataRequestPacket(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
         } else {
-            r = func_02073864(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
+            r = WriteBlockNodeRequestPacket(b, a->mUnk_08, a->mUnk_0c, a->mUnk_14, 0);
         }
         break;
     case 10:
         MIi_CpuCopy32((const u32 *)q, (u32 *)a, 0x9c);
         a->mUnk_0c = t;
-        r = func_02073604(b, a->mUnk_08, a->mUnk_0c, &a->mUnk_14, a->mUnk_1c_b.mUnk_1d);
+        r = WriteBytesPacket(b, a->mUnk_08, a->mUnk_0c, &a->mUnk_14, a->mUnk_1c_b.mUnk_1d);
         break;
     }
     *q = 0;
