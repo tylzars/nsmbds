@@ -221,8 +221,8 @@ void func_0202009c(s32 a, s32 b, s32 c) {
     data_0208b3a4[2] = c;
 }
 
-void func_02020080(Unk0202004c *a) {
-    func_0202009c(a->mUnk_04, a->mUnk_08, a->mUnk_0c);
+void func_02020080(UnkStruct_02039208 *a) {
+    func_0202009c(a->x, a->y, a->z);
 }
 
 void func_02020068(s32 a, s32 b, s32 c) {
@@ -231,8 +231,8 @@ void func_02020068(s32 a, s32 b, s32 c) {
     data_0208b3b0[2] = c;
 }
 
-void func_0202004c(Unk0202004c *a) {
-    func_02020068(a->mUnk_04, a->mUnk_08, a->mUnk_0c);
+void func_0202004c(UnkStruct_02039208 *a) {
+    func_02020068(a->x, a->y, a->z);
 }
 
 s32 func_0202003c(void) {

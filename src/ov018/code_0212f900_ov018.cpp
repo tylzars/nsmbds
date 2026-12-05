@@ -151,7 +151,7 @@ BOOL UnkStruct_0213250c::func_v20() {
     if (!func_ov018_0212fbd4_inline(&mUnk_530, &t)) {
         {
             UnkStruct_02039208 v(mUnk_4d8);
-            func_0202004c((Unk0202004c *) &v);
+            func_0202004c(&v);
         }
         func_0202002c(1);
     }

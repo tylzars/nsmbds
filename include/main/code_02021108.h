@@ -84,12 +84,14 @@ struct Unk02021d78B {
     /* 04 */ u8 pad_04[4];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x14];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0x10];
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
     /* 28 */ u8 pad_28[0x10];
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
+    /* 40 */ s32 mUnk_40;
 };
 
 struct Unk02021bf0 {

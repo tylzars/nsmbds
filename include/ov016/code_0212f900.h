@@ -25,8 +25,6 @@
 class UnkStruct_021284e8;
 class UnkStruct_020b2408;
 
-struct Unk0202004c;
-
 class UnkStruct_02133a9c;
 
 typedef void (UnkStruct_02133a9c::*Unk02133a9cFn)();
@@ -175,7 +173,7 @@ void func_ov010_020e6964(s32 a, UnkStruct_02039208 *b, s32 c, s32 d, UnkStruct_0
 void func_0202000c(s32 a);
 extern u8 data_ov000_020ca880;
 extern u8 data_ov000_020ca898;
-void func_0202004c(Unk0202004c *a);
+void func_0202004c(UnkStruct_02039208 *a);
 void func_0202002c(s32 a);
 
 extern const Unk020a47a0 data_ov016_0213378c;

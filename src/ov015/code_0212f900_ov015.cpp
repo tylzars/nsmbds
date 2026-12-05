@@ -1656,7 +1656,7 @@ BOOL UnkStruct_0213473c::func_v20() {
     func_ov000_0209adb0(0);
     {
         UnkStruct_02039208 w(mUnk_628);
-        func_0202004c((Unk0202004c *) &w);
+        func_0202004c(&w);
     }
     func_0202002c(1);
     if (mUnk_6a8 != 0) {

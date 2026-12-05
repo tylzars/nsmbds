@@ -1622,7 +1622,7 @@ BOOL UnkStruct_02133a9c::func_v20() {
     if (mUnk_982 != 0) {
         {
             UnkStruct_02039208 v(mUnk_8ec);
-            func_0202004c((Unk0202004c *) &v);
+            func_0202004c(&v);
         }
         func_0202002c(1);
     }

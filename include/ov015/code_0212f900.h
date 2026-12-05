@@ -18,7 +18,6 @@
 #include "code_020625d8.h"
 #include "code_02059220.h"
 
-struct Unk0202004c;
 class UnkStruct_0213473c;
 
 typedef void (UnkStruct_0213473c::*Unk0213473cFn)(s32);
@@ -143,7 +142,7 @@ extern const Unk020a47a0 data_ov015_02134534;
 extern const Vec3 data_ov015_02134500;
 extern u32 data_ov000_020ca8c0;
 extern s8 data_ov000_020ca298;
-void func_0202004c(Unk0202004c *a);
+void func_0202004c(UnkStruct_02039208 *a);
 void func_0202002c(s32 a);
 
 extern Unk0213473cFn data_ov015_02134560;

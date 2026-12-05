@@ -47,7 +47,7 @@ void func_0200b758(Unk0200b758 *a, s32 b) {
     u32 i;
     s32 d;
     n = a->mUnk_08;
-    p = a->mUnk_04;
+    p = (Unk0200b758A **) a->mUnk_04;
     d = a->mUnk_0c;
     for (i = 0; i < n; i++, p++) {
         e = *p;

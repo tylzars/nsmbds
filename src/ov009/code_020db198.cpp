@@ -1,8 +1,8 @@
 #include "ov009/data_ov009.h"
 
 Unk0200bed4A *data_ov009_020db198[3] = {data_ov009_020db1e4, data_ov009_020db214, data_ov009_020db274};
-Unk0200b758 data_ov009_020db1a4[2] = {{0x7a2, (Unk0200b758A **) data_ov009_020dba4c, 8, 0}, {0x7a5, NULL, 1, 0}};
-Unk0200b758 data_ov009_020db1c4[2] = {{0x777, (Unk0200b758A **) data_ov009_020db198, 3, 0}, {0x7a5, NULL, 1, 0}};
+Unk0200b758 data_ov009_020db1a4[2] = {{0x7a2, data_ov009_020dba4c, 8, 0}, {0x7a5, NULL, 1, 0}};
+Unk0200b758 data_ov009_020db1c4[2] = {{0x777, data_ov009_020db198, 3, 0}, {0x7a5, NULL, 1, 0}};
 Unk0200bed4A data_ov009_020db1e4[6] = {{0xc1c040e8, 0x3000}, {0xc00040e8, 0x3008}, {0x81c04008, 0x3010},
                                        {0x81e04008, 0x3012}, {0x80004008, 0x3014}, {0x80204008, 0xffff3016}};
 Unk0200bed4A data_ov009_020db214[12] = {{0xc18000d8, 0x3018}, {0xc1c000d8, 0x3028}, {0xc00000d8, 0x3038},

@@ -14,13 +14,6 @@ struct Unk0201fb30 {
     /* 04 */ u32 mUnk_04;
 };
 
-struct Unk0202004c {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 class UnkStruct_021284e8;
 
 class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
@@ -124,9 +117,9 @@ s32 func_020200d4(s8 a, s32 b);
 void func_020200c4(s32 a, s32 b);
 s32 func_020200b4(s32 a);
 void func_0202009c(s32 a, s32 b, s32 c);
-void func_02020080(Unk0202004c *a);
+void func_02020080(UnkStruct_02039208 *a);
 void func_02020068(s32 a, s32 b, s32 c);
-void func_0202004c(Unk0202004c *a);
+void func_0202004c(UnkStruct_02039208 *a);
 s32 func_0202003c(void);
 void func_0202002c(s32 a);
 s32 func_0202001c(void);

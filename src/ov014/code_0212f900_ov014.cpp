@@ -70,7 +70,7 @@ BOOL UnkStruct_021330fc::func_v20() {
     if (mUnk_7b3 != 0) {
         {
             UnkStruct_02039208 v = mUnk_708;
-            func_0202004c((Unk0202004c *) &v);
+            func_0202004c(&v);
         }
         func_0202002c(1);
     }

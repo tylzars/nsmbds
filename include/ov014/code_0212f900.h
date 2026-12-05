@@ -190,9 +190,8 @@ UnkStruct_0201325c *func_ov014_02132e94(void);
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov010_020fa838(s32 a);
 
-struct Unk0202004c;
 class UnkStruct_021284e8;
-void func_0202004c(Unk0202004c *a);
+void func_0202004c(UnkStruct_02039208 *a);
 void func_0202002c(s32 a);
 extern u8 data_ov000_020cac80;
 extern s32 data_ov000_020cad08;

@@ -13,8 +13,6 @@
 extern s32 data_ov000_020cad08;
 extern u8 data_ov000_020cac80;
 
-struct Unk0202004c;
-
 void func_ov010_020fa838(s32 a);
-void func_0202004c(Unk0202004c *a);
+void func_0202004c(UnkStruct_02039208 *a);
 void func_0202002c(s32 a);

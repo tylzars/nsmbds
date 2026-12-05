@@ -5,6 +5,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200ce10.h"
+#include "main/code_0200bed4.h"
 
 
 extern Unk0200ace4 data_ov000_020caef8[];
@@ -34,7 +35,7 @@ struct Unk0200b758A {
 
 struct Unk0200b758 {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ Unk0200b758A **mUnk_04;
+    /* 04 */ Unk0200bed4A **mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };

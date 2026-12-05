@@ -60,7 +60,7 @@ BOOL UnkStruct_021469c4::func_ov040_02146118() {
         func_02012398(0x1b5, &mUnk_5c);
         v1->mUnk_780 = v1->mUnk_780 | 0x800000;
         UnkStruct_02039208 a(mUnk_5c);
-        func_02020080((Unk0202004c *) &a);
+        func_02020080(&a);
     }
     return FALSE;
 }
