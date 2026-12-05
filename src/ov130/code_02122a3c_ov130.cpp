@@ -111,11 +111,11 @@ void func_ov130_02123824(s32 a) {
     }
     NNS_SndArcPlayerSetup(data_ov130_02139650);
     ConnectionMB_IsMultiBootChild();
-    func_0205dd50(&data_ov130_02139658);
-    func_0205dd50(&data_ov130_02139668);
-    func_0205dd50(&data_ov130_0213965c);
+    NNS_SndHandleInit(&data_ov130_02139658);
+    NNS_SndHandleInit(&data_ov130_02139668);
+    NNS_SndHandleInit(&data_ov130_0213965c);
     data_ov130_02139700.func_ov130_02122c54();
-    func_0205e878(2);
+    NNS_SndCaptureCreateThread(2);
     NNS_SndCaptureStartOutputEffect(data_ov130_02139c60, (void *) 0x1000, 0);
     data_0208b57c = 0;
     data_0208b578 = 1;
@@ -419,7 +419,7 @@ void func_ov130_02122d88(void) {
 }
 
 s32 func_ov130_02122d78(void) {
-    return func_0205dd20(1);
+    return NNS_SndPlayerCountPlayingSeqByPlayerNo(1);
 }
 
 BOOL func_ov130_02122d50(void) {
@@ -465,7 +465,7 @@ void Unk02139700::func_ov130_02122c54() {
     Unk02139708 *v1 = mUnk_008;
     s32 v2;
     for (v2 = 0; v2 < 64; v2++, v1++) {
-        func_0205dd50(&v1->mUnk_08);
+        NNS_SndHandleInit(&v1->mUnk_08);
     }
 }
 

@@ -60,12 +60,12 @@ void CTRDGi_InitModuleInfo(void) {
     *((vu16 *) 0x04000208) = 1;
     CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
-    func_0207c8d0((Unk0207c89c *)&b);
+    CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     *((vu16 *) 0x04000204) &= ~0x8000;
     DC_InvalidateRange((u8 *) (&data_020980c0) + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
     *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
-    func_0207c89c((Unk0207c89c *)&b);
+    CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
     CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = (&data_020980c0);
@@ -142,7 +142,7 @@ s32 func_0207c918(void) {
         return 0;
     }
     CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
-    func_0207c8d0((Unk0207c89c *)&b);
+    CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
         goto bad;
@@ -156,7 +156,7 @@ s32 func_0207c918(void) {
         r = 0;
         m->mDetectPullOut = 1;
     }
-    func_0207c89c((Unk0207c89c *)&b);
+    CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
     CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     return r;
 }

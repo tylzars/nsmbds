@@ -263,7 +263,7 @@ void NNSi_SndCaptureInit(void) {
     data_02093590.mUnk_00 = 0;
 }
 
-void func_0205e878(s32 a) {
+void NNS_SndCaptureCreateThread(s32 a) {
     if (data_027e038c != 0) {
         return;
     }

@@ -6,7 +6,7 @@ extern s32 FX_Div(s32 a, s32 b);
 extern void GX_BeginLoadTexPltt(void);
 extern void GX_EndLoadTexPltt(void);
 
-void func_02057a14(NNSG3dResTex *a, BOOL b) {
+void NNS_G3dPlttLoad(NNSG3dResTex *a, BOOL b) {
     if (b) {
         GX_BeginLoadTexPltt();
     }

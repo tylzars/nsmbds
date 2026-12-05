@@ -66,7 +66,7 @@ void NNS_G3dGlbInit(void) {
     data_027e00c8.mCamTarget.z = -0x1000;
 }
 
-void func_02058148(void) {
+void NNS_G3dGlbFlushP(void) {
     u32 *a;
 
     a = (u32 *) &data_027e00c8;

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02062a8c(s32 a, s32 b);
+void G3_RotZ(s32 a, s32 b);
 
 #ifdef __cplusplus
 }

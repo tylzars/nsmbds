@@ -12,7 +12,7 @@
 extern u16 data_020851fc;
 
 extern u64 OS_GetTick(void);
-extern void func_0207b058(void);
+extern void MB_FakeEndScan(void);
 extern s32 MB_FakeEntryToParent(u32 a);
 extern void func_0207b5c4(void);
 extern void func_02044a50(void *a);
@@ -62,7 +62,7 @@ Unk0208e7e0 *func_020463ec(void) {
 BOOL func_020462e8(void) {
     u64 a;
 
-    func_0207b058();
+    MB_FakeEndScan();
     a = OS_GetTick();
     while (func_02046808() != 3) {
         if (func_02046090_inline(a)) {
@@ -87,7 +87,7 @@ BOOL func_020462e8(void) {
 BOOL func_02046240(void *a) {
     u64 b;
 
-    func_0207b058();
+    MB_FakeEndScan();
     b = OS_GetTick();
     while (func_02046808() != 3) {
         if (func_02046090_inline(b)) {

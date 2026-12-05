@@ -22,7 +22,7 @@ void CARDi_LockResource(u32 owner, u32 target);
 void CARDi_SetTask(void (*task)(void *task));
 void func_0206e30c(s32 a);
 s32 CARD_IdentifyBackup(s32 type);
-u32 func_0206e644(void);
+u32 CARD_GetBackupTotalSize(void);
 s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *callbackArg, s32 isAsync, u32 reqType,
                                u32 reqRetry, u32 reqMode);
 void CARDi_RequestStreamCommandCore(CARDiCommon *common);

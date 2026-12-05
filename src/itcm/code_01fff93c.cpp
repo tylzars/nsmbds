@@ -152,12 +152,12 @@ void UnkStruct_020b2408::func_01fffc20() {
     a = data_02085a7c;
     if (data_ov000_020cac94 == 0) {
         if (data_ov000_020cad00[a] != 0) {
-            if (func_01ff83fc(2) == 1) {
+            if (MI_IsDmaBusy(2) == 1) {
                 MI_StopDma(2);
             }
         }
         if (data_ov000_020cad50[a] != 0) {
-            if (func_01ff83fc(1) == 1) {
+            if (MI_IsDmaBusy(1) == 1) {
                 MI_StopDma(1);
             }
         }

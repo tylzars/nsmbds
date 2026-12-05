@@ -204,7 +204,7 @@ void OS_WakeupThreadDirect(OSThread *thread) {
     OS_RestoreInterrupts(b);
 }
 
-s32 func_02064f6c(OSThread *a) {
+s32 OS_GetStackStatus(OSThread *a) {
     u8 *b = a->mStackTop;
 
     if (*(u32 *) b != 0x7bf9dd5b) {
@@ -219,7 +219,7 @@ s32 func_02064f6c(OSThread *a) {
     return 0;
 }
 
-void func_02064f50(OSThread *a, u32 b) {
+void OS_SetThreadStackWarningOffset(OSThread *a, u32 b) {
     a->mStackWarningOffset = b;
     if (b != 0) {
         *(u32 *) (a->mStackTop + b) = 0x597dfbd9;
@@ -299,10 +299,10 @@ void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(u32)) {
     thread->mDestructor = dtor;
 }
 
-void func_02064de0(OSThread *a, u32 b) {
+void OS_SetThreadParameter(OSThread *a, u32 b) {
     a->mUnk_b8 = b;
 }
 
-u32 func_02064dd8(OSThread *a) {
+u32 OS_GetThreadParameter(OSThread *a) {
     return a->mUnk_b8;
 }

@@ -341,7 +341,7 @@ s32 MB_FakeEntryToParent(u32 a) {
     }
     data_02098088->mUnk_5f08 = p->mUnk_4b8;
     data_02098088->mUnk_5f0c = p->mUnk_4b5;
-    func_0207c1e4(&data_02098088->mUnk_05a0);
+    MBi_WMSetBuffer(&data_02098088->mUnk_05a0);
     func_0207c1bc(MBFi_WMCallback);
     func_0207b4e8(1, 0);
     MI_CpuCopy8(&p->mUnk_4c0, &data_02098088->mUnk_04c0, 0xc0);
@@ -370,7 +370,7 @@ void MBFi_StateInEndScan(void) {
     }
 }
 
-void func_0207b058(void) {
+void MB_FakeEndScan(void) {
     data_02098088->mUnk_5ef8 = 0;
     data_02098088->mUnk_5efc = 1;
 }
@@ -406,11 +406,11 @@ void func_0207b124(s32 a, Unk0207af04 *b, u16 c) {
     }
 }
 
-void func_0207b174(void) {
+void MBFi_ScanUnlock(void) {
     data_02098088->mUnk_5f00 = 0;
 }
 
-void func_0207b190(Unk0207b190 *a) {
+void MBFi_ScanLock(Unk0207b190 *a) {
     Unk0207b6e4 *t;
     u8 *d;
 
@@ -546,7 +546,7 @@ s32 func_0207b570(void) {
 void func_0207b57c(void) {
     data_02098084 = 0;
     data_02098088->mUnk_5f04 = 0;
-    func_0207b798();
+    MBi_WMClearCallback();
     func_0207b4e8(20, 0);
 }
 
@@ -604,10 +604,10 @@ void func_0207b6e4(Unk0207b6e4 *a, void *b) {
     MI_CpuCopy8(b, data_02098088->mUnk_05c4, 22);
     func_02078374(data_02098088->mUnk_05e8);
     func_02077a34();
-    func_02078358((u32) (func_0207b190), (u32) (func_0207b174));
+    func_02078358((u32) (MBFi_ScanLock), (u32) (MBFi_ScanUnlock));
 }
 
-void func_0207b798(void) {
+void MBi_WMClearCallback(void) {
     WM_SetPortCallback(1, (void (*)(void *)) 0, NULL);
 }
 
@@ -636,7 +636,7 @@ s32 func_0207b868(s32 a, u16 b, void *c) {
 
     DC_FlushRange(c, 4);
     DC_WaitWriteBufferEmpty();
-    if (func_0207b9e4() == 0) {
+    if (IsSendEnabled() == 0) {
         return 1;
     }
     r = func_02070ccc((void (*)(void *)) func_0207b7b0, 0, c, (u16) a, b, 1, 3);
@@ -665,7 +665,7 @@ void func_0207b8fc(Unk0207b298 *a) {
     }
 }
 
-s32 func_0207b9e4(void) {
+s32 IsSendEnabled(void) {
     s32 r = 0;
     s32 t = r;
     Unk0207c1e4 *p = data_0209808c;
@@ -947,7 +947,7 @@ void func_0207c1bc(void *a) {
     OS_RestoreInterrupts(e);
 }
 
-void func_0207c1e4(Unk0207c1e4 *a) {
+void MBi_WMSetBuffer(Unk0207c1e4 *a) {
     data_0209808c = a;
     a->mUnk_0c = 0;
     data_0209808c->mUnk_1a = 0;

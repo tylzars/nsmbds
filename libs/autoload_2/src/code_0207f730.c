@@ -5,7 +5,7 @@ extern u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b);
 extern void func_0207e614(Unk0207e614 *a, Unk0207e614F *b);
 extern u8 *func_0207e7e8(u8 *a, u32 *b);
 extern u8 *func_0207e880(u8 *a, u32 *b);
-extern void func_0207fee0(void);
+extern void CTRDG_EraseAgbFlashChip(void);
 extern u8 *func_0207e5c4(u8 *a);
 
 typedef struct Unk0207fc54 {
@@ -122,7 +122,7 @@ u8 func_0207f730(Unk0207f730 *a) {
         if (p == 0 || (*p & 0x80) != 0) {
         func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
         if (a->mUnk_00.mUnk_04 == 0) {
-            func_0207fee0();
+            CTRDG_EraseAgbFlashChip();
         }
         func_0207e614(c, &a->mUnk_00);
         if (a->mUnk_00.mUnk_08 == 0) {
@@ -222,7 +222,7 @@ u8 func_0207f730(Unk0207f730 *a) {
             a->mUnk_00.mUnk_08 = q;
             break;
         default:
-            func_0207fee0();
+            CTRDG_EraseAgbFlashChip();
             break;
         }
         break;

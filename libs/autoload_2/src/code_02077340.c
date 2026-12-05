@@ -168,7 +168,7 @@ s32 func_02078adc(void) {
     data_02098048->mUnk_52a = 0;
     data_02098048->mUnk_526 = 0;
     data_02098048->mUnk_538[8] = 0;
-    func_020785d8(10);
+    MBi_SetMaxScanTime(10);
     if (data_0209804c->mUnk_1320 == 0) {
         do {
             a = WM_Initialize(data_02098044, data_02098048->mUnk_508, data_02098040);
@@ -200,7 +200,7 @@ s32 func_020788c8(u16 a) {
     func_02075dd0((void (*)(s32,s32,s32)) (c));
     data_0209804c->mUnk_1318 = data_02098048->mUnk_500 - 6;
     func_0207c754(data_02098048->mUnk_502);
-    func_0207c734((Unk0207c414 *)data_0209804c->mUnk_1538);
+    MBi_SetParentPieceBuffer((Unk0207c414 *) data_0209804c->mUnk_1538);
     for (i = 0; i < 15; i++) {
         data_0209804c->mUnk_14e8[i] = 0;
         data_0209804c->mUnk_1526[i] = -1;
@@ -215,14 +215,14 @@ s32 func_020788c8(u16 a) {
     data_02098048->mUnk_518 = (data_02098048->mUnk_034 + 35) & ~31;
     data_02098048->mUnk_036 = data_02098048->mUnk_502;
     data_02098048->mUnk_51a = (((data_02098048->mUnk_036 + 14) * 15 + 41) & ~31) << 1;
-    func_02078084();
+    MB_InitSendGameInfoStatus();
     d = func_02078adc();
     OS_RestoreInterrupts(b);
     data_0209804c->mUnk_74c8 = PXI_IsCallbackReady(15, 1);
     return d;
 }
 
-s32 func_020788a4(u16 a) {
+s32 MB_StartParent(u16 a) {
     data_0209804c->mUnk_1320 = 0;
     return func_020788c8(a);
 }
@@ -251,7 +251,7 @@ u32 func_020787d4(void) {
     if (data_02098048->mUnk_526 == 0) {
         data_02098048->mUnk_5e4 = 0;
         data_02098048->mUnk_526 = 1;
-        if (func_0207a5d0() != 0) {
+        if (MBi_IsTaskAvailable() != 0) {
             func_0207a3c0(func_0207885c);
             a = 0;
         } else {
@@ -314,7 +314,7 @@ void func_020785e8(u32 a) {
     data_0209804c->mUnk_14e8[(s32) (a - 1)] = 0;
 }
 
-void func_020785d8(u16 a) {
+void MBi_SetMaxScanTime(u16 a) {
     data_02098060.mUnk_06 = a;
 }
 
@@ -361,7 +361,7 @@ u16 MBi_GetTgid(void) {
     return data_02098048->mUnk_00c;
 }
 
-u8 func_020783fc(void) {
+u8 MBi_GetAttribute(void) {
     Unk02098048 *a;
 
     a = data_02098048;
@@ -416,7 +416,7 @@ void MBi_MakeGameInfo(Unk02077340 *entry, Unk0207825c *params, void *record) {
         MIi_CpuCopy16(record, entry->mUnk_220, 22);
     }
     entry->mUnk_236 = params->mUnk_18;
-    MIi_CpuCopy16(params->mUnk_04, entry->mUnk_238, (u16) (func_020780fc(params->mUnk_04) << 1));
+    MIi_CpuCopy16(params->mUnk_04, entry->mUnk_238, (u16) (mystrlen(params->mUnk_04) << 1));
     MIi_CpuCopy16(params->mUnk_08, entry->mUnk_298, 0xc0);
     entry->mUnk_358 = 1;
     entry->mUnk_35a = 1;
@@ -464,7 +464,7 @@ void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 record
     entry->mUnk_4b4++;
 }
 
-s32 func_020780fc(const u16 *a) {
+s32 mystrlen(const u16 *a) {
     s32 b;
 
     b = 0;
@@ -489,15 +489,15 @@ void func_020780b8(Unk02077340 *a) {
     a->mUnk_4bc = 0;
 }
 
-void func_02078084(void) {
+void MB_InitSendGameInfoStatus(void) {
     data_02097ee8.mUnk_00 = 0;
     data_02097ee8.mUnk_04 = 0;
     data_02097ee8.mUnk_0c = 1;
     data_02097ee4 = 0;
-    func_02078060();
+    MBi_ClearSendStatus();
 }
 
-void func_02078060(void) {
+void MBi_ClearSendStatus(void) {
     data_02097ee8.mUnk_0d = 0;
     data_02097ee8.mUnk_0e = 0;
     data_02097ee8.mUnk_0f = 0;
@@ -552,7 +552,7 @@ u32 MBi_ReadyBeaconSendStatus(void) {
         b = b->mUnk_4bc;
     }
     data_02097ee8.mUnk_04 = b;
-    func_02078060();
+    MBi_ClearSendStatus();
     data_02097ee8.mUnk_0e = data_02097ee8.mUnk_04->mUnk_4b4;
     data_02097ee8.mUnk_0c = 2;
     return 1;
@@ -706,7 +706,7 @@ u32 func_02077944(Unk02077768 *a) {
     return 1;
 }
 
-void func_02077918(Unk02077768 *a, u32 b) {
+void MBi_SetSSIDToBssDesc(Unk02077768 *a, u32 b) {
     a->mUnk_0a = 0x20;
     a->mUnk_0c = b;
     a->mUnk_0e = (b & -0x10000) >> 16;
@@ -849,7 +849,7 @@ void func_020773b0(Unk02077768 *a, s32 b, u16 c) {
     d->mUnk_4b8 = data_02097ed8->mUnk_00;
     d->mUnk_4b5 = data_02097ed8->mUnk_04b;
     d->mUnk_58c = c;
-    func_02077918(&d->mUnk_4c0, d->mUnk_4b8);
+    MBi_SetSSIDToBssDesc(&d->mUnk_4c0, d->mUnk_4b8);
     if (data_02097ed8->mUnk_04a == 2) {
         MBi_RecvVolatBeacon(b);
     } else {

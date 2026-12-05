@@ -37,7 +37,7 @@ extern void SeqDisposeCallback(void *mem, s32 size, void *data1, u32 data2);
 extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 extern s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
-extern void func_0205e108(NNSSndStrm *a);
+extern void NNS_SndStrmFreeChannel(NNSSndStrm *a);
 extern void NNS_SndStrmStop(NNSSndStrm *a);
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 typedef struct Unk0205d4b0H Unk0205d4b0H;
@@ -72,7 +72,7 @@ void func_02060410(Unk0205f7fcP *a) {
     if (!a->mUnk_000.mActiveFlag) {
         return;
     }
-    func_020603d4(a);
+    FreeChannel(a);
     a->mUnk_164(a);
     RemoveCommandByPlayer(data_02093c74, (s32) a);
     if (data_02093784 != 0) {
@@ -81,13 +81,13 @@ void func_02060410(Unk0205f7fcP *a) {
     FreePlayer(&a->mUnk_000);
 }
 
-void func_020603d4(Unk0205f7fcP *a) {
+void FreeChannel(Unk0205f7fcP *a) {
     if (a->mUnk_000.mAllocChannelCount == 0) {
         return;
     }
     a->mUnk_000.mAllocChannelCount--;
     if (a->mUnk_000.mAllocChannelCount == 0) {
-        func_0205e108(&a->mUnk_000.mStream);
+        NNS_SndStrmFreeChannel(&a->mUnk_000.mStream);
     }
 }
 

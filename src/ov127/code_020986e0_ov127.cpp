@@ -28,7 +28,7 @@ void func_ov127_020986e4(void) {
     u32 a = GX_GetBankForTex();
     s32 b;
     data_ov127_020b6f20 = 0;
-    data_ov127_020b6f44 = func_02060e98();
+    data_ov127_020b6f44 = GX_GetSizeOfTexPltt();
     data_ov127_020b6f34 = 0;
     data_ov127_020b6f38 = 0;
     data_ov127_020b6f3c = 0;

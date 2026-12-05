@@ -286,7 +286,7 @@ void NNSi_SndPlayerInit(void) {
     }
 }
 
-s32 func_0205daf4(s32 a, s16 b) {
+s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b) {
     func_020679ac(a, b);
     return 1;
 }
@@ -389,7 +389,7 @@ void NNS_SndPlayerSetVolume(Unk0205d4b0H *handle, s32 volume) {
     }
 }
 
-u16 func_0205dd20(s32 a) {
+u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a) {
     return data_02093044[a].mPlayerList.mCount;
 }
 
@@ -402,7 +402,7 @@ void NNS_SndHandleReleaseSeq(Unk0205d4b0H *handle) {
     }
 }
 
-void func_0205dd50(Unk0205d4b0H *a) {
+void NNS_SndHandleInit(Unk0205d4b0H *a) {
     a->mUnk_00 = 0;
 }
 

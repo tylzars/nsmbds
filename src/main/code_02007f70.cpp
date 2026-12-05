@@ -337,7 +337,7 @@ void UnkStruct_020076ac::func_02007f70() {
                 reg_OS_IME;
                 reg_OS_IME = 0;
                 OS_DisableIrqMask(2);
-                func_02060e68(0);
+                GX_HBlankIntr(0);
                 reg_OS_IME;
                 reg_OS_IME = 1;
             }
@@ -364,7 +364,7 @@ void UnkStruct_020076ac::func_02007f70() {
                     reg_OS_IME;
                     reg_OS_IME = 0;
                     OS_DisableIrqMask(2);
-                    func_02060e68(0);
+                    GX_HBlankIntr(0);
                     reg_OS_IME;
                     reg_OS_IME = 1;
                 } else {

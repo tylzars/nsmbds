@@ -13,8 +13,8 @@ NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFla
 void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, s32 alignment);
 void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode);
-u32 func_020567f4(NNSFndHeapHandle a, s32 b);
-BOOL func_020567a4(NNSFndHeapHandle a, u32 b);
+u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle a, s32 b);
+BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle a, u32 b);
 
 #ifdef __cplusplus
 }

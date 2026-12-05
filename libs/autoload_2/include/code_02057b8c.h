@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02057b8c(NNSG3dRenderObj *a, NNSG3dSbcCallBackFunc b);
+void NNS_G3dRenderObjSetInitFunc(NNSG3dRenderObj *a, NNSG3dSbcCallBackFunc b);
 
 #ifdef __cplusplus
 }

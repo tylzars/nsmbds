@@ -394,7 +394,7 @@ void *func_02008f50(u32 a) {
                     return 0;
                 }
             }
-            return func_02056a9c((struct Unk02056940 *) p->mUnk_00, a - p->mUnk_08);
+            return NNS_FndGetArchiveFileByIndex((struct Unk02056940 *) p->mUnk_00, a - p->mUnk_08);
         }
     }
     func_020045ec();

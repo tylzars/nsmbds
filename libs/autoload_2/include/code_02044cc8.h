@@ -68,7 +68,7 @@ u32 func_02044cc8(Unk02044cc8 *self, s32 a);
 void func_02044d08(Unk02044cc8 *self);
 void func_02044d1c(Unk02044cc8 *self);
 void func_02044d38(void *a, NNSFndHeapHandle b);
-void func_02044d50(Unk02044cc8 *self, void *a);
+void MBi_CommCallParentError(Unk02044cc8 *self, void *a);
 void func_02044d70(Unk02044cc8 *self, void *a);
 void func_02044d94(Unk02044cc8 *self, void *a);
 u32 func_02044e00(Unk02044cc8 *self, void *a, u32 b);

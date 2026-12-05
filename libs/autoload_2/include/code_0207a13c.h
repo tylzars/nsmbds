@@ -43,16 +43,16 @@ typedef struct Unk0207a218 {
 } Unk0207a218;
 
 void func_0207a5ec(Unk02098080 *a, u32 b);
-s32 func_0207a5d0(void);
+s32 MBi_IsTaskAvailable(void);
 void func_0207a5bc(void *a);
-u32 func_0207a5a4(Unk0207a414 *a);
+u32 MBi_IsTaskBusy(Unk0207a414 *a);
 void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 void func_0207a3c0(void (*a)(void));
 void func_0207a3ac(void *a);
 void func_0207a338(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 u32 changeScanChannel(Unk0207a218 *scanParams);
-u32 func_0207a1b0(void);
+u32 MBi_IsSendEnabled(void);
 void func_0207a13c(void);
 
 #ifdef __cplusplus

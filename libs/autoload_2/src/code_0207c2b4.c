@@ -59,7 +59,7 @@ u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
     return c;
 }
 
-s32 func_0207c414(s32 a) {
+s32 IsGetAllRequestData(s32 a) {
     u16 i;
 
     for (i = 0; i < data_02098098.mUnk_04; i++) {
@@ -83,7 +83,7 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b) {
     }
     MI_CpuCopy8(a->mUnk_03, (u8 *) &t->mUnk_000[b - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
     data_02098094->mUnk_1e0[b - 1] |= 1 << c;
-    if (func_0207c414(b) != 0) {
+    if (IsGetAllRequestData(b) != 0) {
         return &data_02098094->mUnk_000[b - 1];
     }
     return 0;
@@ -95,7 +95,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     message->mUnk_00 = bytes[0];
     switch (message->mUnk_00) {
         case 7:
-            if (func_0207c414(child) != 0) {
+            if (IsGetAllRequestData(child) != 0) {
                 return &data_02098094->mUnk_000[child - 1];
             }
             message->mUnk_02 = bytes[1];
@@ -154,7 +154,7 @@ void func_0207c6e8(s32 a) {
     data_02098094->mUnk_1e0[a - 1] = 0;
 }
 
-void func_0207c734(Unk0207c414 *a) {
+void MBi_SetParentPieceBuffer(Unk0207c414 *a) {
     data_02098094 = a;
     MI_CpuFill8(a, 0, 540);
 }
@@ -193,12 +193,12 @@ void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
     }
 }
 
-void func_0207c89c(Unk0207c89c *a) {
+void CTRDGi_RestoreAccessCycle(Unk0207c89c *a) {
     reg_MI_EXMEMCNT = (a->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
     reg_MI_EXMEMCNT = (a->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
 }
 
-void func_0207c8d0(Unk0207c89c *a) {
+void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
     a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
     a->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;

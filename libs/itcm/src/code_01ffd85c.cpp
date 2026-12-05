@@ -77,7 +77,7 @@ void func_01ffd98c(void) {
     DC_StoreAll();
     func_02065c44();
     OS_RestoreInterrupts(h);
-    func_02065d18();
+    IC_InvalidateAll();
     DC_WaitWriteBufferEmpty();
     b += a;
     e += a;

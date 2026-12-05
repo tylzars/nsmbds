@@ -24,7 +24,7 @@ extern void SND_WaitForCommandProc(u32 a);
 extern u16 SND_CalcChannelVolume(s32 dB);
 extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 
-void func_0205df74(NNSSndStrm *a) {
+void ShutdownStrm(NNSSndStrm *a) {
     NNS_SndFreeAlarm(a->mAlarmNo);
     NNS_FndRemoveListObject(&data_020934c4, a);
     a->mActiveFlag = 0;
@@ -42,7 +42,7 @@ void ForceStopStrm(NNSSndStrm *stream) {
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
     }
-    func_0205df74(stream);
+    ShutdownStrm(stream);
 }
 
 void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
@@ -73,7 +73,7 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     }
 }
 
-void func_0205e108(NNSSndStrm *a) {
+void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
     if (a->mChBitMask != 0) {
         NNS_SndUnlockChannel(a->mChBitMask);
         a->mChBitMask = 0;

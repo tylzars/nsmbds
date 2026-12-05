@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-u32 func_02060f04(void);
-u32 func_02060f14(void);
+u32 GX_GetBankForSubOBJ(void);
+u32 GX_GetBankForSubBG(void);
 u32 GX_GetBankForTex(void);
 u32 GX_DisableBankForSubOBJExtPltt(void);
 u32 GX_DisableBankForSubBGExtPltt(void);

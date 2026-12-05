@@ -14,7 +14,7 @@
 #include "code_0204de10.h"
 #include "code_0206054c.h"
 
-extern u32 func_0206e644(void);
+extern u32 CARD_GetBackupTotalSize(void);
 extern void CARD_LockBackup(u16 lockId);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
@@ -435,7 +435,7 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
-    r7 = func_0206e644() >> 1;
+    r7 = CARD_GetBackupTotalSize() >> 1;
     r8 = c << 7;
     f = (u32) r8;
     r8 = f;

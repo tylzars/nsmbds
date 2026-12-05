@@ -756,7 +756,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                 NNS_G3dTexSetTexKey(tex, v7, v6);
                 NNS_G3dPlttSetPlttKey(tex, vl);
                 NNS_G3dTexLoad(tex, 1);
-                func_02057a14(tex, 1);
+                NNS_G3dPlttLoad(tex, 1);
             }
             if (file[0] == 0x30444d42) {
                 void *m = NNS_G3dGetMdlSet((const NNSG3dResFileHeader *) file);

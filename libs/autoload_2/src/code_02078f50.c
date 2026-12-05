@@ -15,7 +15,7 @@ extern Unk02098060 data_02098060;
 
 extern void func_02078384(u16 a, s32 b);
 extern s32 func_02070f78(void (*a)(void *), void *b, s32 c, u32 d, u16 e, u16 f, u16 g, s32 h, s32 i, s32 j, s32 k);
-extern u32 func_0207a1b0(void);
+extern u32 MBi_IsSendEnabled(void);
 extern u32 func_020787d4(void);
 extern void func_020045ec(void);
 extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
@@ -171,7 +171,7 @@ void func_02078f50(WirelessMessage *a) {
             switch (a->mState) {
                 case 10:
                     b->mUnk_528 = 1;
-                    if (func_0207a1b0() == 0) {
+                    if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
                     b->mUnk_51c(25, 0);
@@ -216,7 +216,7 @@ void func_02078f50(WirelessMessage *a) {
             b->mUnk_51c(17, a);
             return;
         case 21:
-            if (func_0207a1b0() == 0) {
+            if (MBi_IsSendEnabled() == 0) {
                 return;
             }
             b->mUnk_51c(25, 0);

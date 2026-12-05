@@ -17,7 +17,7 @@ extern void (*data_02085864)(void);
 
 BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c);
 void func_0207fec0(u32 a, u32 b, Unk0207fec0 *c);
-void func_0207fee0(void);
+void CTRDG_EraseAgbFlashChip(void);
 
 #ifdef __cplusplus
 }

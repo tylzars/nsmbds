@@ -1219,7 +1219,7 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
     u32 n[2];
     u32 p[2];
     Vec3 v1 = data_ov129_021160c8;
-    func_02058148();
+    NNS_G3dGlbFlushP();
     UnkStruct_02039208 v2(mUnk_10);
     MtxFx43 v4;
     MtxFx43 v3;

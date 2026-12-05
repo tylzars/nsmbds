@@ -241,7 +241,7 @@ void UnkStruct_020076ac::func_02007970(u32 v1, s32 v2) {
       reg_OS_IME = 0;
       OS_SetIrqFunction(2, (void (*)(u32)) func_02007af8);
       OS_EnableIrqMask(2);
-      func_02060e68(1);
+      GX_HBlankIntr(1);
       t = reg_OS_IME;
       reg_OS_IME = 1;
       func_020076ac(v2);

@@ -78,16 +78,16 @@ typedef struct Unk020942b4 {
     /* 0c */ void (*mUnk_0c)(OSThread *, OSThread *);
 } Unk020942b4;
 
-u32 func_02064dd8(OSThread *a);
-void func_02064de0(OSThread *a, u32 b);
+u32 OS_GetThreadParameter(OSThread *a);
+void OS_SetThreadParameter(OSThread *a, u32 b);
 void OS_SetThreadDestructor(OSThread *thread, void (*dtor)(u32));
 u32 OS_EnableScheduler(void);
 u32 OS_DisableScheduler(void);
 void *OS_SetSwitchThreadCallback(void *callback);
 u32 OS_GetThreadPriority(OSThread *thread);
 s32 OS_SetThreadPriority(OSThread *thread, u32 prio);
-void func_02064f50(OSThread *a, u32 b);
-s32 func_02064f6c(OSThread *a);
+void OS_SetThreadStackWarningOffset(OSThread *a, u32 b);
+s32 OS_GetStackStatus(OSThread *a);
 void OS_WakeupThreadDirect(OSThread *thread);
 void OS_SleepThread(OSThreadQueue *queue);
 s32 OS_IsThreadTerminated(OSThread *thread);

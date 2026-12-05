@@ -26,7 +26,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);
 void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c);
 NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag);
 u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c);
-u8 *func_02056a9c(Unk02056940 *a, u32 b);
+u8 *NNS_FndGetArchiveFileByIndex(Unk02056940 *a, u32 b);
 u32 ArchiveUnload(Unk02056940 *archive);
 u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header);
 

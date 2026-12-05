@@ -289,12 +289,12 @@ s32 func_02057084(void) {
     return 0;
 }
 
-void func_02057068(u32 *a) {
+void NNS_GfdGetFrmPlttVramState(u32 *a) {
     a[0] = data_0208fea0.mUnk_00;
     a[1] = data_0208fea0.mUnk_04;
 }
 
-void func_0205704c(u32 *a) {
+void NNS_GfdSetFrmPlttVramState(u32 *a) {
     data_0208fea0.mUnk_00 = a[0];
     data_0208fea0.mUnk_04 = a[1];
 }

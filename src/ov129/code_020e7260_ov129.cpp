@@ -1233,7 +1233,7 @@ void UnkStruct_020e7260::func_ov129_020e7b64() {
     reg_G2_WIN0H = 0;
     reg_G2_WIN0V = 192;
     OS_EnableIrqMask(2);
-    func_02060e68(1);
+    GX_HBlankIntr(1);
     if (v1 != 0) {
         reg_OS_IME;
         reg_OS_IME = 1;
@@ -1266,7 +1266,7 @@ void UnkStruct_020e7260::func_ov129_020e7a08(s32 a) {
     u16 v1 = reg_OS_IME;
     reg_OS_IME = 0;
     OS_DisableIrqMask(2);
-    func_02060e68(0);
+    GX_HBlankIntr(0);
     OS_SetIrqFunction(2, 0);
     if (v1 != 0) {
         reg_OS_IME;
@@ -1361,7 +1361,7 @@ void UnkStruct_020e7260::func_v5(s32 a) {
             reg_OS_IME = 0;
         } while (v1 != 0);
         OS_DisableIrqMask(2);
-        func_02060e68(0);
+        GX_HBlankIntr(0);
         OS_SetIrqFunction(2, 0);
         reg_OS_IME;
         reg_OS_IME = 1;

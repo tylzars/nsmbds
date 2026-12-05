@@ -364,12 +364,12 @@ s32 NNS_SndHeapLoadState(NNSSndHeap *heap, s32 level) {
     if (f != 0) {
         EraseSync();
     }
-    func_020567a4(heap->mHandle, heap->mSectionList.mCount);
+    NNS_FndRecordStateForFrmHeap(heap->mHandle, heap->mSectionList.mCount);
     return NewSection(heap);
 }
 
 s32 NNS_SndHeapSaveState(NNSSndHeap *a) {
-    if (func_020567a4(a->mHandle, a->mSectionList.mCount) == 0) {
+    if (NNS_FndRecordStateForFrmHeap(a->mHandle, a->mSectionList.mCount) == 0) {
         return -1;
     }
     if (NewSection(a) != 0) {

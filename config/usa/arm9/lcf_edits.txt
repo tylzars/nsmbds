@@ -2525,7 +2525,7 @@ alias _Z10OS_GetTickv OS_GetTick 0
 alias _Z11OS_InitTickv OS_InitTick 0
 alias _Z13func_0206df7ct func_0206df7c 0
 alias _Z15CARD_LockBackupt CARD_LockBackup 0
-alias _Z13func_0206e644v func_0206e644 0
+alias _Z23CARD_GetBackupTotalSizev CARD_GetBackupTotalSize 0
 alias _Z9CARD_Initv CARD_Init 0
 
 alias func_ov057_02173b70 _ZN18UnkStruct_02175764D0Ev 0
@@ -4851,7 +4851,7 @@ alias _Z13func_02074764j func_02074764 0
 alias _Z23MB_FakeGetParentBssDescjPv MB_FakeGetParentBssDesc 0
 alias _Z24MB_FakeGetParentGameInfojPv MB_FakeGetParentGameInfo 0
 alias _Z20MB_FakeEntryToParentj MB_FakeEntryToParent 0
-alias _Z13func_0207b058v func_0207b058 0
+alias _Z14MB_FakeEndScanv MB_FakeEndScan 0
 alias _Z13func_0207b474Pvj func_0207b474 0
 alias _Z13func_0207b548Pv func_0207b548 0
 alias _Z13func_0207b570v func_0207b570 0

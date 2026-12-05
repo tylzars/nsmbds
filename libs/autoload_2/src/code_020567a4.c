@@ -48,7 +48,7 @@ static inline s32 func_020567f4_inline(s32 a) {
     return func_0207d0e4(a);
 }
 
-u32 func_020567f4(NNSFndHeapHandle a, s32 b) {
+u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle a, s32 b) {
     u32 c;
     NNSiFndFrmHeapHead *e;
     u32 f;
@@ -65,7 +65,7 @@ u32 func_020567f4(NNSFndHeapHandle a, s32 b) {
     return f - (~c & c + (u32) g);
 }
 
-BOOL func_020567a4(NNSFndHeapHandle a, u32 b) {
+BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle a, u32 b) {
     u8 *d;
     NNSiFndFrmHeapHead *c;
     NNSiFndFrmHeapState *e;

@@ -6,7 +6,7 @@ extern s32 func_0204dc54(s32 a, s32 b, s32 c);
 extern s32 func_0204dc6c(s32 a, s32 b, s32 c);
 extern s32 func_0204dc2c(s32 a, s32 b, s32 c);
 extern void func_0204dcb4(s32 a, s32 b);
-extern s32 func_0205daf4(s32 a, s16 b);
+extern s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b);
 extern void NNS_SndPlayerPauseByPlayerNo(s32 a);
 
 #include "autoload_3/data_0208fb98.h"
@@ -232,7 +232,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             if (p[2] > 2) {
                 p[2] = 0;
             }
-            func_0205daf4(0, p[2]);
+            NNS_SndPlayerWriteGlobalVariable(0, p[2]);
         }
         if (b == 29 && a == 19) {
             if (p[2] - 1 < 0) {
@@ -241,7 +241,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             if (p[2] - 1 > 8) {
                 p[2] = 7;
             }
-            func_0205daf4(1, p[2] - 1);
+            NNS_SndPlayerWriteGlobalVariable(1, p[2] - 1);
         }
         NNS_SndArcPlayerStartSeqArc(e, b, a);
         if (b == 29 && a == 40) {

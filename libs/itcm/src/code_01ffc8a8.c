@@ -7,7 +7,7 @@ s32 func_01ffc8a8(s32 a) {
 
     if (a > 0) {
         FX_InvAsync(a);
-        func_01ffc7b8(a);
+        FX_SqrtAsync(a);
         b = FX_GetDivResultFx64c();
         while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
         }

@@ -192,7 +192,7 @@ void func_ov128_020bbacc(void) {
 }
 
 void UnkStruct_020bb4d0::func_v34() {
-    mUnk_94 = func_02060f14();
+    mUnk_94 = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
     GX_SetBankForSubBG(mUnk_94);
 }
@@ -347,7 +347,7 @@ void UnkStruct_020bb4d0::func_v31() {
 void UnkStruct_020bb4d0::func_v32() {
     func_ov128_020bbacc();
     data_0208b5f8 = 0;
-    mUnk_94 = func_02060f14();
+    mUnk_94 = GX_GetBankForSubBG();
     GX_SetBankForSubBG(128);
     UnkStruct_020bb3b4::func_v32();
 }

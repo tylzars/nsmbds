@@ -47,7 +47,7 @@ void bindMdlPltt_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data
 BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
 void bindMdlTex_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data, NNSG3dResTex *tex,
                           NNSG3dResDictTexData *texData);
-void func_02057a14(NNSG3dResTex *a, BOOL b);
+void NNS_G3dPlttLoad(NNSG3dResTex *a, BOOL b);
 
 #ifdef __cplusplus
 }

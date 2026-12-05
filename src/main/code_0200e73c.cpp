@@ -129,7 +129,7 @@ void func_0200efdc(void) {
     data_0208886c = data_0208b72c;
     data_02088870 = (u8 *) func_02044b3c(data_0208b72c, 0x1000, -4);
     OS_CreateThread(&data_02088988, (void (*)(u32)) func_0200f098, 0, data_02088870 + 0x1000, 0x1000, 15);
-    func_02064f50(&data_02088988, 1024);
+    OS_SetThreadStackWarningOffset(&data_02088988, 1024);
     func_020456c0(&data_02088988, data_0208b72c);
     OS_WakeupThreadDirect(&data_02088988);
     data_020887ec = 1;

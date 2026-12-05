@@ -32,13 +32,13 @@ struct Unk02077340;
 extern void MB_UpdateGameInfoMember(struct Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
 extern s32 MBi_GetGgid(void);
 extern u16 MBi_GetTgid(void);
-extern u8 func_020783fc(void);
+extern u8 MBi_GetAttribute(void);
 extern void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c);
 extern s32 MBi_IsStarted(void);
 struct Unk0207825c;
 extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct Unk0207825c *params, void *record);
 extern void func_020780b8(struct Unk02077340 *a);
-extern s32 func_0207a5d0(void);
+extern s32 MBi_IsTaskAvailable(void);
 extern void func_0207a5bc(void *a);
 struct Unk02098080;
 extern void func_0207a5ec(struct Unk02098080 *a, u32 b);
@@ -453,7 +453,7 @@ s32 MB_RegisterFile(u8 *a, Unk02076170B *b) {
     data_0209804c->mUnk_1788[idx].mUnk_5cc = &b->mUnk_1e8;
     data_0209804c->mUnk_1788[idx].mUnk_5d0 = b->mUnk_258;
     if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
-        if (func_0207a5d0() == 0) {
+        if (MBi_IsTaskAvailable() == 0) {
             func_0207a5bc(&data_0209804c->mUnk_7ce0);
             func_0207a5ec((struct Unk02098080 *) data_0209804c->mUnk_74e0, 2048);
         }
@@ -837,7 +837,7 @@ void func_02075688(s32 a, Unk02075688M *b) {
                 data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
             }
         }
-        MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), func_020783fc());
+        MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
         break;
     case 17:
         break;

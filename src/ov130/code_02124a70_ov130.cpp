@@ -174,7 +174,7 @@ void UnkStruct_021255fc::func_ov130_02125590() {
 }
 
 void UnkStruct_021255fc::func_ov130_02125584() {
-    func_02058148();
+    NNS_G3dGlbFlushP();
 }
 
 void UnkStruct_021255fc::func_v3(const Vec3 *a) {
@@ -212,7 +212,7 @@ void UnkStruct_021255fc::func_ov130_02125470(NNSG3dSbcCallBackFunc a, u8 *b, u8 
 }
 
 void UnkStruct_021255fc::func_ov130_02125460(NNSG3dSbcCallBackFunc a) {
-    func_02057b8c(&mUnk_04, a);
+    NNS_G3dRenderObjSetInitFunc(&mUnk_04, a);
 }
 
 NNSG3dResMatData *UnkStruct_021255fc::func_ov130_02125434(s32 a) {

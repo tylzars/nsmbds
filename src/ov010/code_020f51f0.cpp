@@ -392,7 +392,7 @@ void func_ov010_020f5ee0(void) {
 
 void func_ov010_020f5f08(s32 a) {
     s32 v1 = (a >> 4) * 2;
-    func_02062a8c(data_02080304[v1], data_02080304[v1 + 1]);
+    G3_RotZ(data_02080304[v1], data_02080304[v1 + 1]);
 }
 
 Unk020daf10A *UnkStruct_02018b68::func_ov010_020f5f38(Unk020daf10A *b, u32 c, u32 d, u32 e) {

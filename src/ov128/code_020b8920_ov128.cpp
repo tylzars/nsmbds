@@ -79,7 +79,7 @@ void UnkStruct_020bb3b4::func_v35(s32 param_1) {
     func_02018a3c((u8 *) a, 128, 0, (u16 *) (b + 2048), 100, 24, 12);
     func_0201846c(161, 0, 0, 1, 0);
     MIi_CpuClear16(0xffff, (void *) 0x0500001e, 2);
-    mUnk_98 = func_02060f04();
+    mUnk_98 = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
     func_02008784(0xd405, (void *) HW_DB_OBJ_VRAM);
     func_0200e944(222, mUnk_60, 0);
@@ -566,7 +566,7 @@ void UnkStruct_020bb3b4::func_v32() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    mUnk_98 = func_02060f04();
+    mUnk_98 = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
     MIi_CpuCopy32((u32 *) (HW_OBJ_PLTT + 0x20), mUnk_20e8, 480);
     MIi_CpuCopy32((u32 *) HW_DB_OBJ_PLTT, (u32 *) ((u8 *) func_v33_inline(this) + 0x300), 64);

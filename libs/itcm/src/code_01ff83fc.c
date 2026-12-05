@@ -14,6 +14,6 @@ void func_01ff8420(u32 a, const void *b, void *c, u32 d) {
     StartDmaTransfer(a, b, (u32)c, 0x92600000 | (d >> 1));
 }
 
-u32 func_01ff83fc(u32 a) {
+u32 MI_IsDmaBusy(u32 a) {
     return (*(vu32 *) (0x4000000 + (a * 3 + 2) * 4 + 0xb0) & 0x80000000) >> 31;
 }

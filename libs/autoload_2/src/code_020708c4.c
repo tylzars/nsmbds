@@ -23,6 +23,6 @@ s32 func_020708d4(void (*a)(void *), u32 b) {
     return r;
 }
 
-s32 func_020708c4(void (*a)(void *)) {
+s32 WM_StartParent(void (*a)(void *)) {
     return func_020708d4(a, 1);
 }

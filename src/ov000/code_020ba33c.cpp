@@ -776,10 +776,10 @@ s32 UnkStruct_020ba98c::func_v3() {
 
     data_ov000_020cac6c = 0;
     if (data_ov000_020cac94 != 0) {
-        if (func_01ff83fc(1) == 1) {
+        if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
-        if (func_01ff83fc(2) == 1) {
+        if (MI_IsDmaBusy(2) == 1) {
             MI_StopDma(2);
         }
         data_ov000_020cac94 = 0;

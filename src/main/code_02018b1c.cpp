@@ -93,7 +93,7 @@ void UnkStruct_02019948::func_02019934() {
 }
 
 void UnkStruct_02019948::func_02019928() {
-    ((void (*)(UnkStruct_02019948 *)) func_02058148)(this);
+    ((void (*)(UnkStruct_02019948 *)) NNS_G3dGlbFlushP)(this);
 }
 
 void UnkStruct_02019948::func_v3(Vec3 *a) {

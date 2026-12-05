@@ -98,6 +98,6 @@ void func_0207fec0(u32 a, u32 b, Unk0207fec0 *c) {
     data_020986cc = c;
 }
 
-void func_0207fee0(void) {
+void CTRDG_EraseAgbFlashChip(void) {
     data_02085864();
 }

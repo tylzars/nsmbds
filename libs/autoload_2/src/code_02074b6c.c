@@ -17,7 +17,7 @@ extern void func_020045ec(void);
 extern void func_0207495c(u32 a);
 extern s32 func_02075fc0(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
 struct Unk0207a414;
-extern u32 func_0207a5a4(struct Unk0207a414 *a);
+extern u32 MBi_IsTaskBusy(struct Unk0207a414 *a);
 extern void func_0207a414(struct Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 extern s32 func_02076c50(s32 a, u16 b, void *c);
 
@@ -161,7 +161,7 @@ s32 func_02074b6c(void) {
     q = UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5cc;
     if (MBi_ReadFromCache((MBiCacheList *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
-        if (func_0207a5a4((struct Unk0207a414 *) t) == 0) {
+        if (MBi_IsTaskBusy((struct Unk0207a414 *) t) == 0) {
             if (q->mUnk_00 != 0) {
                 q->mUnk_00 = q->mUnk_00 - 1;
             } else {

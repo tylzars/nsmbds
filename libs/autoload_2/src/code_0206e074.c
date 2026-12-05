@@ -360,7 +360,7 @@ s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *ca
     return p->mCmd->mUnk_00 == 0;
 }
 
-u32 func_0206e644(void) {
+u32 CARD_GetBackupTotalSize(void) {
     return data_020962e0.mCmd->mUnk_18;
 }
 

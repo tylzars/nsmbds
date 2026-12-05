@@ -2395,7 +2395,7 @@ void UnkStruct_020ce048::func_ov009_020ce264() {
 
 void UnkStruct_020ce048::func_ov009_020ce1e0() {
     if (mUnk_00 != 0) {
-        if (func_01ff83fc(1) == 1) {
+        if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
         func_02005a88();
@@ -2443,7 +2443,7 @@ void UnkStruct_020ce048::func_ov009_020ce0f0() {
 
 void UnkStruct_020ce048::func_ov009_020ce048() {
     if (mUnk_00 == 0) {
-        if (func_01ff83fc(1) == 1) {
+        if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
     } else {

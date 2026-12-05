@@ -942,12 +942,12 @@ void func_ov000_020a1758(void) {
     func_02013bdc();
     func_02044f34(data_0208b730);
     func_02056ce8(data_ov000_020ca988);
-    func_02057068(data_ov000_020ca8d8);
+    NNS_GfdGetFrmPlttVramState(data_ov000_020ca8d8);
 }
 
 void func_ov000_020a1730(void) {
     func_02056c9c(data_ov000_020ca988);
-    func_0205704c(data_ov000_020ca8d8);
+    NNS_GfdSetFrmPlttVramState(data_ov000_020ca8d8);
 }
 
 void func_ov000_020a16f0(void) {

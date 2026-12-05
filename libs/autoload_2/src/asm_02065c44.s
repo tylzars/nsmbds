@@ -127,14 +127,14 @@ DC_WaitWriteBufferEmpty:
     .size DC_WaitWriteBufferEmpty, . - DC_WaitWriteBufferEmpty
 
 // Invalidates the whole instruction cache (CP15 c7, c5, 0).
-    .global func_02065d18
-    .type func_02065d18, @function
-func_02065d18:
+    .global IC_InvalidateAll
+    .type IC_InvalidateAll, @function
+IC_InvalidateAll:
     // CP15 c7, c5, 0: invalidate the entire instruction cache (the value written is ignored)
     mov r0, #0
     mcr p15, 0, r0, c7, c5, 0
     bx lr
-    .size func_02065d18, . - func_02065d18
+    .size IC_InvalidateAll, . - IC_InvalidateAll
 
 // Invalidates the instruction cache lines covering r1 bytes from address r0 (CP15 c7, c5, 1).
     .global IC_InvalidateRange

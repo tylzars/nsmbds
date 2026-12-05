@@ -19,7 +19,7 @@ void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *
     }
 }
 
-void func_0205be40(u32 *a, Unk0205be40B *b, u32 c) {
+void NNSi_G3dAnmCalcNsBva(u32 *a, Unk0205be40B *b, u32 c) {
     Unk0205be40F *f;
     u32 i;
 

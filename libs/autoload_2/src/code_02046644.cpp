@@ -1745,7 +1745,7 @@ u32 func_020495e0(u32 *a) {
         v[i].mUnk_04 = *a;
         a = (u32 *)(v[i].mUnk_00 + ((v[i].mUnk_04 + 31) & ~31));
     }
-    FS_LoadArchive(h, 0, v[0].mUnk_00, v[0].mUnk_04, v[1].mUnk_00, v[1].mUnk_04, func_02049b00, func_02049af8);
+    FS_LoadArchive(h, 0, v[0].mUnk_00, v[0].mUnk_04, v[1].mUnk_00, v[1].mUnk_04, FSi_ReadMemoryCore, func_02049af8);
     FS_AttachOverlayTable(0, v[2].mUnk_00, v[2].mUnk_04);
     FS_AttachOverlayTable(1, v[3].mUnk_00, v[3].mUnk_04);
     return r;
@@ -1891,7 +1891,7 @@ s32 func_02049af8(FSArchive *a, const void *b, u32 c, u32 d) {
     return 1;
 }
 
-s32 func_02049b00(FSArchive *a, void *b, u32 c, u32 d) {
+s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d) {
     MI_CpuCopy8((const void *)c, b, d);
     return 0;
 }
@@ -2173,7 +2173,7 @@ extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
 extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
-extern s32 func_020788a4(u16 a);
+extern s32 MB_StartParent(u16 a);
 extern u32 MB_SetParentCommParam(s32 sendDataSize, s32 maxChildren);
 extern s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 
@@ -2473,7 +2473,7 @@ void func_0204a640(s32 a, s32 b) {
 
 void func_0204a5e8(const u8 **a, u16 b) {
     func_02049da4(2);
-    if (func_020788a4(b) != 0) {
+    if (MB_StartParent(b) != 0) {
         func_02049da4(7);
         return;
     }
@@ -3139,7 +3139,7 @@ u16 func_0204ae54(u16 a) {
     return func_0204ad60((s32) func_0204ad88, a);
 }
 
-extern u32 func_0206e644(void);
+extern u32 CARD_GetBackupTotalSize(void);
 extern void CARD_LockBackup(u16 lockId);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
@@ -3170,7 +3170,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
-    e = func_0206e644() >> 1;
+    e = CARD_GetBackupTotalSize() >> 1;
     c = c << 7;
     if (e <= c) {
         return 1;
@@ -3357,7 +3357,7 @@ u32 func_0204be88(void) {
     if ((u32)(data_0208b808 - 4) <= 2) {
         return 1;
     }
-    a = func_020708c4((void (*)(void *))func_0204bd2c);
+    a = WM_StartParent((void (*)(void *)) func_0204bd2c);
     if (a != 2) {
         func_0204c078(a);
         return 0;

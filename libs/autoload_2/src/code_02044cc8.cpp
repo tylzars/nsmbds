@@ -63,7 +63,7 @@ void *data_02085144[22] = {0,
                            (void *) func_020451cc,
                            (void *) func_020450f0,
                            (void *) func_02044fac,
-                           (void *) func_02044d50,
+                           (void *) MBi_CommCallParentError,
                            (void *) func_02044d08,
                            (void *) func_02044f9c,
                            (void *) func_02044f6c,
@@ -113,14 +113,14 @@ void func_02044d08(Unk02044cc8 *self) {
 }
 
 void func_02044d1c(Unk02044cc8 *self) {
-    func_02055e20(self->mUnk_14, (void (*)(void *, NNSFndHeapHandle, u32)) func_02044d38, 0);
+    NNS_FndVisitAllocatedForExpHeap(self->mUnk_14, (void (*)(void *, NNSFndHeapHandle, u32)) func_02044d38, 0);
 }
 
 void func_02044d38(void *a, NNSFndHeapHandle b) {
     NNS_FndFreeToExpHeap(b, a);
 }
 
-void func_02044d50(Unk02044cc8 *self, void *a) {
+void MBi_CommCallParentError(Unk02044cc8 *self, void *a) {
     if (a != NULL) {
         func_020045ec();
     }
@@ -162,7 +162,7 @@ u32 func_02044e20(Unk02044cc8 *self, s32 a, s32 b) {
 }
 
 u32 func_02044e60(Unk02044cc8 *self) {
-    return func_020567f4(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
 }
 
 u32 func_02044e74(Unk02044cc8 *self) {
@@ -170,7 +170,7 @@ u32 func_02044e74(Unk02044cc8 *self) {
 }
 
 u32 func_02044e84(Unk02044cc8 *self, s32 a) {
-    return func_020567f4(self->mUnk_14, a);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, a);
 }
 
 u32 func_02044e94(Unk02044cc8 *self, s32 a) {
@@ -187,7 +187,7 @@ u32 func_02044ea4(Unk02044cc8 *self, s32 a) {
 }
 
 u32 func_02044ee4(Unk02044cc8 *self) {
-    return func_020567f4(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
 }
 
 u32 func_02044ef8(Unk02044cc8 *self) {
@@ -195,7 +195,7 @@ u32 func_02044ef8(Unk02044cc8 *self) {
 }
 
 u32 func_02044f0c(Unk02044cc8 *self) {
-    return func_020567f4(self->mUnk_14, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mUnk_14, 4);
 }
 
 u32 func_02044f20(Unk02044cc8 *self) {
@@ -537,14 +537,14 @@ void func_020456c0(void *a, void *b) {
     if (a == data_020942b4.mUnk_04) {
         func_02044b48((Unk02044cc8 *) b);
     } else {
-        func_02064de0((OSThread *) a, (u32) b);
+        OS_SetThreadParameter((OSThread *) a, (u32) b);
     }
 }
 
 void func_020456f8(void *a, void *b) {
-    func_02064de0((OSThread *) a, (u32) data_0208b72c);
-    data_0208b72c = (Unk02044cc8 *) func_02064dd8((OSThread *) b);
-    func_02064de0((OSThread *) b, 0);
+    OS_SetThreadParameter((OSThread *) a, (u32) data_0208b72c);
+    data_0208b72c = (Unk02044cc8 *) OS_GetThreadParameter((OSThread *) b);
+    OS_SetThreadParameter((OSThread *) b, 0);
     if (data_0208b728 != NULL) {
         data_0208b728(a, b);
     }

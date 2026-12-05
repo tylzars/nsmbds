@@ -379,10 +379,10 @@ u32 GX_GetBankForTex(void) {
     return data_02094248.mUnk_08;
 }
 
-u32 func_02060f14(void) {
+u32 GX_GetBankForSubBG(void) {
     return data_02094248.mUnk_12;
 }
 
-u32 func_02060f04(void) {
+u32 GX_GetBankForSubOBJ(void) {
     return data_02094248.mUnk_14;
 }

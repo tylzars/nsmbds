@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_01ff83fc(u32 a);
+u32 MI_IsDmaBusy(u32 a);
 void func_01ff8420(u32 a, const void *b, void *c, u32 d);
 
 #ifdef __cplusplus

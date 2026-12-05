@@ -26,7 +26,7 @@ void TP_Init(void);
 }
 
 s32 func_02044cb8(s32 a, s32 b) {
-    return func_02055e18((NNSFndList *)b);
+    return NNS_FndGetSizeForMBlockExpHeap((NNSFndList *) b);
 }
 
 s32 func_02044cb0(void) {
@@ -51,7 +51,7 @@ u16 func_02044c60(Unk02044cc8 *a, u16 b) {
 }
 
 s32 func_02044c48(Unk02044cc8 *a) {
-    return func_02055e6c(a->mUnk_14);
+    return NNS_FndGetGroupIDForExpHeap(a->mUnk_14);
 }
 
 s32 func_02044c40(void) {

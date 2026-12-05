@@ -5341,10 +5341,10 @@ void UnkStruct_020b2408::func_ov000_020aeb70(s32 b) {
         data_ov000_020cad00[b] = 0;
         data_ov000_020cad50[b] = 0;
     } else {
-        if (func_01ff83fc(1) == 1) {
+        if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
-        if (func_01ff83fc(2) == 1) {
+        if (MI_IsDmaBusy(2) == 1) {
             MI_StopDma(2);
         }
         func_ov000_020b1e4c(b, mUnk_47c[b].mUnk_00);

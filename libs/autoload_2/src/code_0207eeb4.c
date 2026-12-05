@@ -73,7 +73,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
         if (b->mUnk_08 == 0) {
             func_0207fae0(func_0207e6b4(a, b), b);
             if (b->mUnk_04 == 0) {
-                func_0207fee0();
+                CTRDG_EraseAgbFlashChip();
             }
             func_0207e614(a, b);
             if (b->mUnk_08 == 0) {
@@ -273,7 +273,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 b->mUnk_08 = func_0207e880(b->mUnk_08 + 1, &x164);
                 break;
             default:
-                func_0207fee0();
+                CTRDG_EraseAgbFlashChip();
                 break;
         }
         if ((hd & 0x80) != 0) {

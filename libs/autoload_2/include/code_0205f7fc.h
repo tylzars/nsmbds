@@ -90,7 +90,7 @@ s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 s32 NNS_SndArcPlayerSetup(void *heap);
 void FreeCommandBuffer(void *a);
 void RemoveCommandByPlayer(void *commandList, s32 player);
-void func_020603d4(Unk0205f7fcP *a);
+void FreeChannel(Unk0205f7fcP *a);
 void func_02060410(Unk0205f7fcP *a);
 void ForceStopStrm_(Unk0205f7fcP *player);
 

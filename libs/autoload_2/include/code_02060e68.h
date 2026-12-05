@@ -22,8 +22,8 @@ typedef struct Unk02094248 {
     /* 18 */ u16 mUnk_18;
 } Unk02094248;
 
-u32 func_02060e68(s32 a);
-u32 func_02060e98(void);
+u32 GX_HBlankIntr(s32 a);
+u32 GX_GetSizeOfTexPltt(void);
 
 #ifdef __cplusplus
 }

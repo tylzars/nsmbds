@@ -15,7 +15,7 @@ extern s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo);
 extern void NNS_SndMain(void);
 extern s32 NNS_SndArcLoadGroup(s32 groupNo, void *heap);
 extern s32 NNS_SndArcLoadSeq(u32 a, void *b);
-extern void func_0205e878(s32 a);
+extern void NNS_SndCaptureCreateThread(s32 a);
 extern s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type);
 extern void NNS_SndInit(void);
 extern s32 NNS_SndArcPlayerSetup(void *heap);
@@ -220,14 +220,14 @@ void func_0204ef5c(void) {
     data_0208fbd4 = NNS_SndHeapSaveState(data_0208fbb8);
     q = (u32 *) data_0208fc08;
     MIi_CpuClear32(0, q, 16);
-    func_0205dd50((Unk0205d4b0H *)q);
+    NNS_SndHandleInit((Unk0205d4b0H *) q);
     MIi_CpuClear32(0, (u32 *) &data_0208fc18, 16);
-    func_0205dd50(&data_0208fc18.mUnk_00);
+    NNS_SndHandleInit(&data_0208fc18.mUnk_00);
     if (data_0208fba8 == 0) {
         p = data_0208fd48;
         for (i = 0; i < 16; i++, p++) {
             MIi_CpuClear32(0, (u32 *)p, 20);
-            func_0205dd50(&p->mUnk_00);
+            NNS_SndHandleInit(&p->mUnk_00);
         }
     }
     data_0208fbbc = 1;
@@ -247,7 +247,7 @@ s32 func_0204f194(s32 a) {
 }
 
 void func_0204f1dc(void *a, s32 b) {
-    func_0205e878(3);
+    NNS_SndCaptureCreateThread(3);
     NNS_SndCaptureStartOutputEffect((a), (void *) (b), 1);
 }
 
@@ -267,7 +267,7 @@ void func_0204f20c(u8 *a) {
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
         MIi_CpuClear32(0, (u32 *)p, 20);
-        func_0205dd50(&p->mUnk_00);
+        NNS_SndHandleInit(&p->mUnk_00);
     }
     data_0208fba4 = 1;
     data_0208fba8 = 1;

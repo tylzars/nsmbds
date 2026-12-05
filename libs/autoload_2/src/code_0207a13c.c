@@ -34,7 +34,7 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
     OS_RestoreInterrupts(c);
 }
 
-s32 func_0207a5d0(void) {
+s32 MBi_IsTaskAvailable(void) {
     return data_02098080 != 0;
 }
 
@@ -42,7 +42,7 @@ void func_0207a5bc(void *a) {
     MI_CpuFill8(a, 0, 0x20);
 }
 
-u32 func_0207a5a4(Unk0207a414 *a) {
+u32 MBi_IsTaskBusy(Unk0207a414 *a) {
     return a->mUnk_04a != 0;
 }
 
@@ -54,7 +54,7 @@ void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     Unk0207a414 *j;
     Unk0207a414 *k;
     e = data_02098080;
-    if (func_0207a5d0() == 0) {
+    if (MBi_IsTaskAvailable() == 0) {
         func_020045ec();
     }
     if (a->mUnk_04a != 0) {
@@ -126,7 +126,7 @@ void func_0207a3c0(void (*a)(void)) {
     u32 b;
 
     b = OS_DisableInterrupts();
-    if (func_0207a5d0() != 0) {
+    if (MBi_IsTaskAvailable() != 0) {
         func_0207a414(&data_02098080->mUnk_c4, 0, a, 0);
     }
     OS_RestoreInterrupts(b);
@@ -208,7 +208,7 @@ u32 changeScanChannel(Unk0207a218 *scanParams) {
     return 1;
 }
 
-u32 func_0207a1b0(void) {
+u32 MBi_IsSendEnabled(void) {
     Unk02098048 *a;
     s32 b;
     s32 c;

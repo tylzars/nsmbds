@@ -229,7 +229,7 @@ BOOL func_02004cb8(void (*a)(u32), u32 b, u32 c, void *d, u32 e) {
         data_020858a8 = d;
     }
     OS_CreateThread(&data_020858ac, (void (*)(u32)) a, b, (u8 *) d + f, f, c);
-    func_02064f50(&data_020858ac, 0x400);
+    OS_SetThreadStackWarningOffset(&data_020858ac, 0x400);
     func_020456c0(&data_020858ac, data_0208b72c);
     OS_WakeupThreadDirect(&data_020858ac);
     return 0;
@@ -281,7 +281,7 @@ void func_020046d8(void) {
     reg_GX_POWCNT |= 0x8000;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     func_02004be0();
-    func_02060e68(0);
+    GX_HBlankIntr(0);
     GX_VBlankIntr(1);
     GX_SetGraphicsMode(1, 0, 0);
     reg_GX_DISPCNT &= ~0x1f00;

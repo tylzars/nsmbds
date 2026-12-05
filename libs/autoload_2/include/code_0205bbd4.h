@@ -79,7 +79,7 @@ void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u3
 void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMatAnmResult *pResult);
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult);
 void NNSi_G3dAnmObjInitNsBtp(Unk0205bd90 *pAnmObj, Unk0205bd90B *pResAnm, Unk0205bd90C *pResMdl);
-void func_0205be40(u32 *a, Unk0205be40B *b, u32 c);
+void NNSi_G3dAnmCalcNsBva(u32 *a, Unk0205be40B *b, u32 c);
 void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl);
 
 #ifdef __cplusplus

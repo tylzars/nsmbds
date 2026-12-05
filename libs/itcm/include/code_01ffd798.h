@@ -10,7 +10,7 @@ extern "C" {
 
 void DC_StoreAll(void);
 void func_02065c44(void);
-void func_02065d18(void);
+void IC_InvalidateAll(void);
 void DC_WaitWriteBufferEmpty(void);
 
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);

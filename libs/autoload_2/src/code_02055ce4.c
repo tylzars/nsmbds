@@ -4,11 +4,11 @@
 
 #include "autoload_3/data_0208fe88.h"
 
-u16 func_02055e6c(NNSFndHeapHandle a) {
+u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle a) {
     return EXP_HEAP_HEAD(a)->mGroupID;
 }
 
-void func_02055e20(NNSFndHeapHandle a, void (*b)(void *, NNSFndHeapHandle, u32), u32 c) {
+void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle a, void (*b)(void *, NNSFndHeapHandle, u32), u32 c) {
     NNSiFndExpHeapMBlockHead *d;
     NNSiFndExpHeapMBlockHead *e;
 
@@ -23,7 +23,7 @@ void func_02055e20(NNSFndHeapHandle a, void (*b)(void *, NNSFndHeapHandle, u32),
     } while (e != 0);
 }
 
-u32 func_02055e18(NNSFndList *a) {
+u32 NNS_FndGetSizeForMBlockExpHeap(NNSFndList *a) {
     return OFFSET_PTR(NNSiFndHeapHead, a, -12)->mSignature;
 }
 

@@ -1,6 +1,6 @@
 #include "code_0207ffb4.h"
 
-extern "C" void func_0207fee0(void);
+extern "C" void CTRDG_EraseAgbFlashChip(void);
 
 extern "C" void func_0207ffb4(void *a, u32 b, u32 c, void (*d)(void)) {
     u8 *e;
@@ -24,7 +24,7 @@ extern "C" void func_0207ffb4(void *a, u32 b, u32 c, void (*d)(void)) {
                 ((void (*)(u8 *)) d)(e);
             }
         } catch (...) {
-            func_0207fee0();
+            CTRDG_EraseAgbFlashChip();
         }
         throw;
     }

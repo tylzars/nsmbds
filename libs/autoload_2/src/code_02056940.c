@@ -67,7 +67,7 @@ u32 ArchiveUnload(Unk02056940 *archive) {
     return 1;
 }
 
-u8 *func_02056a9c(Unk02056940 *a, u32 b) {
+u8 *NNS_FndGetArchiveFileByIndex(Unk02056940 *a, u32 b) {
     Unk02056aecA *c;
     u8 *d;
 

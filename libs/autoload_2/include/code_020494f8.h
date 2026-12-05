@@ -75,7 +75,7 @@ u32 func_020495e0(u32 *a);
 void func_020496c0(FSFile *a, s32 b);
 s32 func_02049a74(FSFile *a, u32 b);
 s32 func_02049af8(FSArchive *a, const void *b, u32 c, u32 d);
-s32 func_02049b00(FSArchive *a, void *b, u32 c, u32 d);
+s32 FSi_ReadMemoryCore(FSArchive *a, void *b, u32 c, u32 d);
 u8 *func_02049b20(u32 a);
 u16 func_02049b5c(u8 *a);
 u8 *func_02049c84(u32 a);
