@@ -453,10 +453,10 @@ data_ov127_020b1a80 kind:data(any) addr:0x020b1a80
 data_ov127_020b1aa4 kind:data(any) addr:0x020b1aa4
 data_ov127_020b1ad4 kind:data(any) addr:0x020b1ad4
 _ZTV18UnkStruct_0209dc3c kind:data(any) addr:0x020b1b04
-data_ov127_020b1b14 kind:data(any) addr:0x020b1b14
-data_ov127_020b1b1c kind:data(any) addr:0x020b1b1c
-data_ov127_020b1b24 kind:data(any) addr:0x020b1b24
-data_ov127_020b1b2c kind:data(any) addr:0x020b1b2c
+@3801 kind:data(any) addr:0x020b1b14 local
+@3823 kind:data(any) addr:0x020b1b1c local
+@3849 kind:data(any) addr:0x020b1b24 local
+@3839 kind:data(any) addr:0x020b1b2c local
 data_ov127_020b1b34 kind:data(any) addr:0x020b1b34
 data_ov127_020b1b3c kind:data(any) addr:0x020b1b3c
 data_ov127_020b1b44 kind:data(any) addr:0x020b1b44
@@ -1243,9 +1243,9 @@ data_ov127_020b7124 kind:bss addr:0x020b7124
 data_ov127_020b71a4 kind:bss addr:0x020b71a4
 data_ov127_020b7260 kind:bss addr:0x020b7260
 data_ov127_020b7a10 kind:bss addr:0x020b7a10
-_ZGVv$3787 kind:bss addr:0x020b8610 local
-@3790 kind:bss addr:0x020b8614 local
-v$3787 kind:bss addr:0x020b8620 local
+_ZGVv$3865 kind:bss addr:0x020b8610 local
+@3868 kind:bss addr:0x020b8614 local
+v$3865 kind:bss(size=0x10) addr:0x020b8620 local
 data_ov127_020b8630 kind:bss addr:0x020b8630
 data_ov127_020b8634 kind:bss addr:0x020b8634
 data_ov127_020b8638 kind:bss addr:0x020b8638

@@ -67,8 +67,4 @@ public:
     /* 14e4 */ UnkStruct_020391f8 mUnk_14e4;
 };
 
-extern Unk0209f540Fn data_ov127_020b1b14;
-extern Unk0209f540Fn data_ov127_020b1b1c;
-extern Unk0209f540Fn data_ov127_020b1b24;
-extern Unk0209f540Fn data_ov127_020b1b2c;
 extern const Vec3 data_ov127_020a6dd0;
