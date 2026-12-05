@@ -102,8 +102,18 @@ def analyse(src: str):
                     names_in.setdefault(s["st_shndx"], []).append(s.name)
                 if s["st_info"]["type"] == "STT_OBJECT":
                     binds_in.setdefault(s["st_shndx"], set()).add(s["st_info"]["bind"])
+        if module != "main":
+            elsewhere = set(load_symbols("main"))
+            for m in ("itcm", "dtcm", "autoload_1", "autoload_2", "autoload_3"):
+                if (CFG / m / "symbols.txt").exists():
+                    elsewhere |= set(load_symbols(m))
+        else:
+            elsewhere = set(load_symbols("main"))
         for idx, sec in enumerate(sections):
             if sec["sh_flags"] & 2 and sec["sh_size"] and sec.name != ".text":
+                if (binds_in.get(idx) and binds_in[idx] <= {13, 14, "STB_LOPROC", "STB_WEAK"} and names_in.get(idx)
+                        and all(n in elsewhere for n in names_in[idx] if not n.startswith("."))):
+                    continue
                 weak = binds_in.get(idx) and binds_in[idx] <= {"STB_WEAK", 14}
                 # In C++ code, weak singleton guards and instances are the kept copies of another unit (the first file
                 # that used them); a weak function-local static of an inline accessor (a table) belongs to this unit.
@@ -172,6 +182,40 @@ def analyse(src: str):
             idx = queue.pop()
             if data_secs[idx]["sh_type"] != "SHT_NOBITS":
                 scan(idx, base[idx], contents[idx])
+        # A static initializer (.init, `__sinit_<file>`) is called by nothing and named after the file: place it at the
+        # one `__sinit_*` row of the module whose bytes equal it (relocated words masked), then its .ctor entry at the
+        # word of the module that holds that address.
+        for idx, sec in data_secs.items():
+            if sec.name != ".init":
+                continue
+            if idx in base:   # placed by its name already: still place its .ctor entry
+                hits = [base[idx]]
+            else:
+                hits = None
+            data = contents[idx]
+            mask = {r["r_offset"] for r in relocs.get(idx, [])}
+            def same(at):
+                off = at - mbase
+                if off < 0 or off + len(data) > len(blob):
+                    return False
+                return all(blob[off + i:off + i + 4] == data[i:i + 4] for i in range(0, len(data) - 3, 4)
+                           if i not in mask)
+            if hits is None:
+                hits = [a for n, a in syms.items() if n.startswith("__sinit_") and same(a)]
+                if len(hits) > 1 and unit["ranges"].get(".init", (None,))[0] in hits:
+                    hits = [unit["ranges"][".init"][0]]   # several identical initializers: the unit's own range
+            if len(hits) == 1:
+                if idx not in base:
+                    place(idx, hits[0], "static initializer bytes")
+                for cidx, csec in data_secs.items():
+                    if csec.name == ".ctor" and cidx not in base and csec["sh_size"] == 4:
+                        at = [i for i in range(0, len(blob) - 3, 4) if word(mbase + i) == hits[0]]
+                        if len(at) == 1:
+                            place(cidx, mbase + at[0], "holds the static initializer")
+        while queue:
+            idx = queue.pop()
+            if data_secs[idx]["sh_type"] != "SHT_NOBITS":
+                scan(idx, base[idx], contents[idx])
 
     # Sections used only by functions the original doesn't have (e.g. the unused C2 copy of a C++ constructor,
     # which the linker strips along with its strings) are dropped from the unit.
@@ -185,8 +229,6 @@ def analyse(src: str):
     for sym in symbols:
         if sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int) and not sym.name.startswith("$"):
             func_names.setdefault(sym["st_shndx"], []).append(sym.name)
-    # A file-local object nothing references (an unused static, the constant of an inline function never generated)
-    # still takes its place in the compiler's data order, and -dead strips it from the link.
     local_only = {}
     for s in symbols:
         if s["st_info"]["type"] == "STT_OBJECT" and isinstance(s["st_shndx"], int):
@@ -209,6 +251,9 @@ def main():
     ap.add_argument("source")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--only", default="",
+                    help="SEC[,SEC]: write only these sections' ranges (each must be placed, in order and byte-equal;"
+                    " the unit's other ranges stay as they are)")
     args = ap.parse_args()
     (module, delinks_path, unit, data_secs, names_in, base, conflicts, contents, (mbase, blob),
      reloc_offsets) = analyse(args.source)
@@ -236,8 +281,10 @@ def main():
     for idx, sec in data_secs.items():
         by_kind.setdefault(sec.name, []).append(idx)
     ranges = {}
+    sec_ok = {}
     for name, idxs in by_kind.items():
         print(f"{name}:")
+        sec_ok[name] = True
         prev_end = None
         placed = [i for i in idxs if i in base]
         order_ok = placed == sorted(placed, key=lambda i: base[i])
@@ -254,6 +301,7 @@ def main():
                 same = " bytes-ok" if orig == mine else " BYTES-DIFFER"
                 if orig != mine:
                     ok = False
+                    sec_ok[name] = False
             where = f"{b:#010x}" if b is not None else "??????????"
             gap = ""
             if b is not None and prev_end is not None and b != prev_end:
@@ -265,10 +313,12 @@ def main():
         if any(i not in base for i in idxs):
             print(f"  {sum(i not in base for i in idxs)} of {len(idxs)} sections not placed")
             ok = False
+            sec_ok[name] = False
             continue
         if not order_ok:
             print("  object order differs from address order")
             ok = False
+            sec_ok[name] = False
         lo = min(base[i] for i in idxs)
         hi = max(base[i] + data_secs[i]["sh_size"] for i in idxs)
         # The padding up to the next object's (4-aligned) start belongs to this one: a range ending unaligned
@@ -280,14 +330,17 @@ def main():
     for name, (lo, hi) in sorted(ranges.items()):
         print(f"    {name:<11} start:{lo:#010x} end:{hi:#010x}")
     if args.write:
-        if not ok:
+        if args.only:
+            want = args.only.split(",")
+            bad = [n for n in want if not sec_ok.get(n) or n not in ranges]
+            if bad or conflicts:
+                raise SystemExit(f"not writing: {', '.join(bad) or 'conflicts'} not placed, in order and byte-equal")
+            ranges = {n: r for n, r in ranges.items() if n in want}
+        elif not ok:
             raise SystemExit("not writing: unresolved sections or conflicts")
-        # Nothing after the unit in its section: the range runs to the section's end (the tail is alignment
-        # padding, and a boundary symbol there would name nothing in the linked binary).
-        sym_addrs = sorted(load_symbols_any(module))
-        for name, (lo, hi) in list(ranges.items()):
-            if name in bounds and not any(hi <= a < bounds[name][1] for a in sym_addrs):
-                ranges[name] = (lo, bounds[name][1])
+        # A range ends where the unit's compiled sections end (data_check holds it to that); the last object in it
+        # gets a size, else the delinker sizes it up to the next symbol, past the range (alignment tail).
+        size_last_objects(module, ranges, bounds)
         # Several of these can run at once (tools/try_link.py): one writer at a time, and each file is replaced
         # whole so a reader never sees half of it.
         with open(BUILD / ".data_ranges.lock", "w") as lock:
@@ -300,6 +353,34 @@ def write_whole(path: Path, text: str):
     tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     tmp.write_text(text)
     os.replace(tmp, path)
+
+
+def size_last_objects(module: str, ranges: dict[str, tuple[int, int]], bounds: dict):
+    path = CFG / "symbols.txt" if module == "main" else (
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_")
+        else CFG / "overlays" / module / "symbols.txt")
+    lines = path.read_text().splitlines()
+    rows = [(int(m.group(2), 16), i) for i, ln in enumerate(lines)
+            if (m := re.match(r"^\S+ kind:(data|bss)\S* addr:(0x[0-9a-f]+)", ln))]
+    changed = False
+    for name, (lo, hi) in ranges.items():
+        if name not in (".rodata", ".data", ".bss", ".sbss"):
+            continue
+        if name in bounds and hi >= bounds[name][1]:
+            continue  # the range ends with its section: nothing follows to size past
+        inside = [(a, i) for a, i in rows if lo <= a < hi]
+        if not inside:
+            continue
+        a, i = max(inside)
+        n = hi - a
+        ln = lines[i]
+        if re.search(r" kind:bss\b(?!\()", ln):
+            lines[i] = re.sub(r" kind:bss\b", f" kind:bss(size={n:#x})", ln, count=1)
+        elif " kind:data(any)" in ln and n % 4 == 0:
+            lines[i] = ln.replace(" kind:data(any)", f" kind:data(word[{n // 4}])" if n > 4 else " kind:data(word)", 1)
+        changed |= lines[i] != ln
+    if changed:
+        write_whole(path, "\n".join(lines) + "\n")
 
 
 def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
@@ -332,7 +413,8 @@ def write_ranges(path: Path, src: str, ranges: dict[str, tuple[int, int]]):
 
 def load_symbols_any(module: str) -> set[int]:
     path = CFG / "symbols.txt" if module == "main" else (
-        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_")
+        else CFG / "overlays" / module / "symbols.txt")
     return {int(m.group(1), 16) for ln in path.read_text().splitlines()
             if "kind:function" not in ln and (m := re.search(r" addr:(0x[0-9a-f]+)", ln))}
 
@@ -341,7 +423,8 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     """dsd sizes a data symbol up to the next symbol, so a range must not end inside one: add a symbol at the
     range's end (and start) when the symbols around it would straddle the boundary."""
     path = CFG / "symbols.txt" if module == "main" else (
-        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_") else CFG / "overlays" / module / "symbols.txt")
+        CFG / module / "symbols.txt" if module in ("itcm", "dtcm") or module.startswith("autoload_")
+        else CFG / "overlays" / module / "symbols.txt")
     lines = path.read_text().splitlines()
     addr_re = re.compile(r" addr:(0x[0-9a-f]+)")
     data_lines = [(int(m.group(1), 16), i) for i, ln in enumerate(lines)
@@ -349,12 +432,16 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     have = {a for a, _ in data_lines}
     new = []
     for name, (lo, hi) in ranges.items():
+        if name == ".init":
+            continue  # code: its functions carry their sizes
         kind = "bss" if name in (".bss", ".sbss") else "data(any)"
         for at in (lo, hi):
             if at in have:
                 continue
             if bounds and name in bounds and at == bounds[name][1]:
                 continue  # the section ends here: nothing follows to straddle, and the name would be lost
+            if at == hi and bounds and name in bounds and not any(hi <= a < bounds[name][1] for a, _ in data_lines):
+                continue  # only the alignment tail follows: the last object is sized (size_last_objects)
             before = [a for a, _ in data_lines if a < at]
             after = [a for a, _ in data_lines if a > at]
             if before:  # the symbol before would otherwise extend over the boundary

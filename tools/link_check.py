@@ -72,6 +72,11 @@ def check(module: str, unit: dict, syms: dict[str, int]):
         funcs_by_sec: dict[int, list] = {}
         binds_by_sec: dict[int, set] = {}
         for s in symtab.iter_symbols():
+            # an inline copy of a function this module does not define: the linker keeps the
+            # defining module's copy (main, an autoload, overlay 0) and drops this one
+            if s["st_info"]["type"] == "STT_FUNC" and s["st_info"]["bind"] in (13, 14, "STB_LOPROC") \
+                    and s.name not in syms:
+                continue
             if isinstance(s["st_shndx"], int) and s["st_info"]["type"] == "STT_OBJECT":
                 binds_by_sec.setdefault(s["st_shndx"], set()).add(s["st_info"]["bind"])
             if s["st_info"]["type"] == "STT_FUNC" and isinstance(s["st_shndx"], int) and not s.name.startswith("$"):
@@ -92,6 +97,13 @@ def check(module: str, unit: dict, syms: dict[str, int]):
                 continue  # demoted inline statics (singletons, guards): main's original copy wins
             else:
                 extra[sec.name] = extra.get(sec.name, 0) + sec["sh_size"]
+    # An out-of-line structor also emits its base-object copy (C2/D2); when nothing uses it the linker drops it.
+    # Accept an unknown C2/D2 only when its complete-object sibling (C1/D1) is known and in this unit.
+    def stripped_copy(n):
+        m = re.match(r"^(_ZN.*)([CD])2(E.*)$", n)
+        return bool(m) and m.group(1) + m.group(2) + "1" + m.group(3) in syms and \
+            m.group(1) + m.group(2) + "1" + m.group(3) in order
+    order = [n for n in order if n in syms or not stripped_copy(n)]
     addrs = [(syms.get(n), n) for n in order]
     unknown = [n for a, n in addrs if a is None]
     if unknown:

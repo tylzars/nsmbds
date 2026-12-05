@@ -88,7 +88,11 @@ def main():
         spans = []
         ends: dict[tuple[str, int], int] = {}
         for s in elf.get_section_by_name(".symtab").iter_symbols():
-            if not isinstance(s["st_shndx"], int) or not s.name or s.name.startswith(("$", ".")):
+            if not isinstance(s["st_shndx"], int) or not s.name or (s.name.startswith(("$", "."))
+                                                                     and not s.name.startswith(".p__sinit_")):
+                continue
+            # section-boundary labels of the linker script (OV022_INIT_START, ARM9_BSS_END, ..): not objects
+            if s["st_info"]["type"] == "STT_NOTYPE" and re.fullmatch(r"[A-Z0-9_]+_(START|END)", s.name):
                 continue
             if s["st_info"]["type"] not in ("STT_OBJECT", "STT_NOTYPE", "STT_FUNC"):
                 continue
@@ -141,6 +145,12 @@ def main():
             is_func = kind.startswith("kind:function")
             cands = [c for c in at.get((mod, addr), []) if (c[2] == "STT_FUNC") == is_func or c[2] == "STT_NOTYPE"]
             same = next((c for c in cands if fuzzy_match(c[0], name)), None)
+            if same is None and name.startswith(("__sinit_", ".p__sinit_")):
+                # a static initializer and its .ctor entry are named after the file they are compiled from
+                same_init = [c for c in cands if c[0].startswith(name[:name.index("sinit_") + 6])]
+                if len(same_init) == 1:
+                    cands = same_init
+                    is_func = False   # take the linked name as for data
             if same is None and is_func and (name in addrs_of or len(cands) != 1):
                 if cands:
                     print(f"{module}: function {name} at {addr:#x} is {cands[0][0]} in the linked binary (not renamed)")

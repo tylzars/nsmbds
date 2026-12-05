@@ -262,7 +262,22 @@ def compare_pool(entries: list[tuple[int, str, int]], module: str, orig: bytes) 
 
 def compare(code: bytes, mask: set[int], orig: bytes) -> tuple[bool, str]:
     if len(code) != len(orig):
-        return False, f"size {len(code):#x} vs {len(orig):#x}"
+        # how far apart: the words left over after aligning the two (relocated bytes count as equal)
+        import difflib
+        def norm(b, rel):
+            out = []
+            for i in range(0, len(b) - 3, 4):
+                w = int.from_bytes(b[i:i + 4], "little")
+                if rel(i) or 0x01ff0000 <= w < 0x02400000:
+                    w = 0                       # a relocated word or an address in a pool: equal on both sides
+                elif (w >> 25) & 7 == 5:
+                    w &= 0xff000000             # b / bl: the target field differs with the layout
+                out.append(w)
+            return out
+        wa = norm(code, lambda i: any(i + k in mask for k in range(4)))
+        wb = norm(orig, lambda i: False)
+        same = sum(b.size for b in difflib.SequenceMatcher(None, wa, wb, autojunk=False).get_matching_blocks())
+        return False, f"size {len(code):#x} vs {len(orig):#x}, {max(len(wa), len(wb)) - same} words apart"
     bad = sorted({i & ~3 for i in range(len(code)) if i not in mask and code[i] != orig[i]})
     return (not bad), (f"{len(bad)} words differ (first +{bad[0]:#x})" if bad else "match")
 

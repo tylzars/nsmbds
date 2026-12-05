@@ -10,12 +10,19 @@ set -euo pipefail
 
 DSD_TAG=v0.12.1
 DS_ROM_TAG=v0.8.0
+export PATH="$HOME/.cargo/bin:$PATH"   # rustup installs cargo there; non-login shells lack it
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:-$root/tools/bin/dsd}"
 work="$root/build/dsd-src"
 
 mkdir -p "$work" "$(dirname "$out")"
+
+# Patches apply only to a fresh clone: when the patch set or the tags change, start from a fresh clone.
+stamp="$(cat "$root"/tools/patches/*.patch | sha1sum | cut -c1-12)-$DSD_TAG-$DS_ROM_TAG"
+if [ "$(cat "$work/.patches" 2>/dev/null)" != "$stamp" ]; then
+    rm -rf "$work/ds-rom" "$work/ds-decomp"
+fi
 
 if [ ! -d "$work/ds-rom" ]; then
     git clone -q --depth 1 --branch "$DS_ROM_TAG" https://github.com/AetiasHax/ds-rom "$work/ds-rom"
@@ -24,8 +31,11 @@ fi
 if [ ! -d "$work/ds-decomp" ]; then
     git clone -q --depth 1 --branch "$DSD_TAG" https://github.com/AetiasHax/ds-decomp "$work/ds-decomp"
     printf '\n[patch.crates-io]\nds-rom = { path = "../ds-rom/lib" }\n' >> "$work/ds-decomp/Cargo.toml"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-init.patch"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-overlay-tail-padding.patch"
 fi
 
 cargo build --release -q --manifest-path "$work/ds-decomp/Cargo.toml" -p ds-decomp-cli
 cp "$work/ds-decomp/target/release/dsd" "$out"
+echo "$stamp" > "$work/.patches"
 "$out" --version

@@ -114,6 +114,8 @@ lcf = args.lcf_in.read_text()
 # holds those objects in its own .bss / .data, so the line takes that section.
 lcf = re.sub(r"(\.o)\(\.autobss_\d+\)", r"\1(.bss)", lcf)
 lcf = re.sub(r"(\.o)\(\.autodata_\d+\)", r"\1(.data)", lcf)
+lcf = re.sub(r"(\.o)\(\.maininit\)", r"\1(.init)", lcf)
+lcf = re.sub(r"(\.o)\(\.mainctor\)", r"\1(.ctor)", lcf)
 # Linker-defined constants the linker script has to provide (values read from the original's literal pools):
 # overlay ids under their SDK names, and the IRQ/system stack sizes.
 sdk = [f"    SDK_OVERLAY_OV{n:03d}_ID = {n};" for n in range(lcf.count("_ID = "))]
