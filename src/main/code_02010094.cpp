@@ -81,11 +81,6 @@ public:
     ~UnkStruct_02088898();
 };
 
-class UnkStruct_02088920 : public Unk02010740 {
-public:
-    UnkStruct_02088920();
-};
-
 inline UnkStruct_02088898::UnkStruct_02088898() {
     OS_InitMutex(&mUnk_00);
 }

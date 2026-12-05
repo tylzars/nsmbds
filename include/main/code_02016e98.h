@@ -18,13 +18,6 @@ class UnkStruct_020148b4;
 
 class UnkStruct_02039208;
 
-struct Unk02026684 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-};
-
 class UnkStruct_02017768;
 
 typedef void (UnkStruct_02017768::*Unk02017768Fn)();
@@ -83,7 +76,7 @@ public:
 
 extern UnkStruct_02017768 *data_0208adbc;
 extern const u32 data_0202665c[5];
-extern const Unk02026684 data_02026684;
+extern const Unk020877a0 data_02026684;
 extern const Unk020148b4C data_02026734[12];
 
 extern s32 data_0208b668;

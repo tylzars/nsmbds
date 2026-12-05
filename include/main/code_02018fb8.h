@@ -24,13 +24,8 @@ struct Unk01ff8e44;
 struct Unk0205a390;
 struct Unk0205a390K;
 
-struct Unk02018fb8A {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 struct Unk02018fb8B {
-    /* 00 */ Unk02018fb8A *mUnk_00;
+    /* 00 */ NNSG3dAnmObj *mUnk_00;
     /* 04 */ u8 mUnk_04;
 };
 
@@ -79,7 +74,7 @@ public:
     UnkStruct_02018f28();
     virtual ~UnkStruct_02018f28();
 
-    /* 04 */ void *mUnk_04;
+    /* 04 */ NNSG3dRenderObj *mUnk_04;
     /* 08 */ NNSG3dResMdl *mUnk_08;
     /* 0c */ NNSG3dResTex *mUnk_0c;
     /* 10 */ Unk0205a70c *mUnk_10;

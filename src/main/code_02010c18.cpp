@@ -323,7 +323,7 @@ BOOL func_02011058(void) {
         if (func_0200eacc(0, 40) == 0) {
             if (func_02046c78()) {
                 data_02088a48++;
-                a = func_020442b0((u32 *) &data_02088a68);
+                a = func_020442b0(&data_02088a68.mUnk_00);
                 func_0200eb00(36, a & 0xff);
                 func_0200eb00(37, (a >> 8) & 0xff);
                 func_0200eb00(38, (a >> 16) & 0xff);

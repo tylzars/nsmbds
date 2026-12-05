@@ -18,12 +18,12 @@ void func_0200dd94(void) {
     u32 b;
     a = data_0202630c[0];
     b = data_0202630c[1];
-    FillWordPairs(a, b, (u32 *) data_020877e0, 0x400);
-    FillWordPairs(a, b, (u32 *) data_02087be0, 0x400);
-    FillWordPairs(a, b, (u32 *) data_02087fe0, 0x400);
-    FillWordPairs(a, b, (u32 *) data_020883e0, 0x400);
-    MIi_CpuClearFast(0, (u32 *) (u32) data_02087760, 0x40);
-    MIi_CpuClearFast(0, (u32 *) (u32) data_020877a0, 0x40);
+    FillWordPairs(a, b, data_020877e0, 0x400);
+    FillWordPairs(a, b, data_02087be0, 0x400);
+    FillWordPairs(a, b, data_02087fe0, 0x400);
+    FillWordPairs(a, b, data_020883e0, 0x400);
+    MIi_CpuClearFast(0, data_02087760, 0x40);
+    MIi_CpuClearFast(0, data_020877a0, 0x40);
     data_020876e4 = 0x80;
     data_020876f4 = 0;
     data_020876e8 = 0x7f;
@@ -186,7 +186,7 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
             v.mUnk_02 = i->mUnk_02;
         }
         Unk0200c600A w = v;
-        return func_0200c7d4(a, b, c, d, e, f, m.mElements, -1, h, (Unk0200c600 *) &w, j);
+        return func_0200c7d4(a, b, c, d, e, f, m.mElements, -1, h, &w, j);
     } else {
         return func_0200ce10(a, b, c, d, e, f, m.mElements, -1, j);
     }
@@ -252,7 +252,7 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, s32 *g, u16 
             v.mUnk_02 = i->mUnk_02;
         }
         Unk0200c600A w = v;
-        func_0200c7d4(a, b, c, d, e, f, m, k, h, (Unk0200c600 *) &w, j);
+        func_0200c7d4(a, b, c, d, e, f, m, k, h, &w, j);
     } else {
         func_0200ce10(a, b, c, d, e, f, m, k, j);
     }

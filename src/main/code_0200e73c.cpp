@@ -36,35 +36,35 @@ void func_0200f310(void) {
 }
 
 void *func_0200f2c8(u8 a) {
-    u8 *p;
+    Unk0208c0c0 *p;
 
     if (a >= 4) {
         return NULL;
     }
     if (func_02046210()) {
-        p = (u8 *) func_020463f8();
+        p = func_020463f8();
     } else {
-        p = (u8 *) func_02047194();
+        p = func_02047194();
     }
-    p += a * 0xc0;
-    if (*(u16 *) p == 0) {
+    p += a;
+    if (p->mUnk_00 == 0) {
         return NULL;
     }
     return p;
 }
 
 u32 func_0200f1b4(u32 a) {
-    u8 *p;
+    Unk0208c0c0 *p;
     u8 i;
 
     if (func_02046210()) {
-        p = (u8 *) func_020463f8();
+        p = func_020463f8();
     } else {
-        p = (u8 *) func_02047194();
+        p = func_02047194();
     }
     if (a >= 4) {
         for (i = 0; i < 4; i++) {
-            if (*(u16 *) (p + i * 0xc0) != 0) {
+            if (p[i].mUnk_00 != 0) {
                 a = i;
                 break;
             }
@@ -77,7 +77,7 @@ u32 func_0200f1b4(u32 a) {
         if (!func_02046240((void *) a)) {
             return 0;
         }
-        MI_CpuCopy8(p + a * 0xc0 + 4, data_0203ab88, 6);
+        MI_CpuCopy8(p[a].mUnk_04, data_0203ab88, 6);
         data_02088814 = 1;
         return 1;
     }
@@ -117,7 +117,7 @@ void func_0200f098(u32 a) {
         }
         data_02088808 = 1;
         if (m == (OSMessage) 1) {
-            func_02010834((Unk02010740 *) &data_02088920);
+            func_02010834(&data_02088920);
         } else if (m == (OSMessage) 2) {
             return;
         }
@@ -166,7 +166,7 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
         a(b);
         return 1;
     }
-    r = func_020108b4((Unk02010740 *) &data_02088920, a, b, c);
+    r = func_020108b4(&data_02088920, a, b, c);
     if (r >= 0) {
         func_0200ed1c(d);
         OS_SendMessage(&data_020888b0, (OSMessage) 1, 0);
@@ -176,9 +176,9 @@ s32 func_0200ee9c(void (*a)(s32), s32 b, s32 c, u32 d) {
 
 BOOL func_0200ee40(s32 a) {
     if (a >= 0) {
-        return func_02010784((Unk02010740 *) &data_02088920, a);
+        return func_02010784(&data_02088920, a);
     }
-    if (func_02010740((Unk02010740 *) &data_02088920) && data_02088808 == 0) {
+    if (func_02010740(&data_02088920) && data_02088808 == 0) {
         return 1;
     }
     return 0;
@@ -465,7 +465,7 @@ void func_0200e798(void) {
 void func_0200e748(void) {
     func_02044308(&data_02088a68, data_02088840);
     data_02088a48++;
-    func_020442b0((u32 *) &data_02088a68);
+    func_020442b0(&data_02088a68.mUnk_00);
     data_02088a48 = 0;
 }
 

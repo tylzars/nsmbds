@@ -79,10 +79,7 @@ struct Unk0200c600 {
     /* 02 */ s16 mUnk_02;
 };
 
-struct Unk0200c600A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-
+struct Unk0200c600A : Unk0200c600 {
     Unk0200c600A() {}
     Unk0200c600A(const Unk0200c600A &a) {
         mUnk_00 = a.mUnk_00;

@@ -404,7 +404,7 @@ void func_02005230(void) {
   e = data_02085974;
   f = (e & ~0x1f) != 0;
   g = (e & 0x1f) != 0;
-  h = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
+  h = SYSTEM_WORK->mButtonXY;
   i = data_02039810;
   d = (h & 0x8000) >> 15;
   if (b == 0 && d != 0 && !f)

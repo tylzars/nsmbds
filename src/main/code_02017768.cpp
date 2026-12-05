@@ -2,15 +2,16 @@
 #include "main/code_02016e98.h"
 #include "main/code_020119e8.h"
 #include "main/code_02016268.h"
+#include "registers.h"
 
 UnkStruct_02017768 *data_0208adbc;
 
 static inline void *func_02017a90_inline1() {
-    return (void *) 0x6400000;
+    return (void *) HW_OBJ_VRAM;
 }
 
 static inline void *func_02017a90_inline2() {
-    return (void *) 0x6600000;
+    return (void *) HW_DB_OBJ_VRAM;
 }
 
 static inline void *func_02017a90_inline3(u32 a) {
@@ -291,11 +292,11 @@ void UnkStruct_02017768::func_020177c0() {
     func_0200d87c(&mUnk_90, 0xd8, 0x83, 0, 0, 0, NULL, 0, NULL, 0);
 }
 
-const Unk02026684 data_02026684 = {0x0, 0x0, 0x0, 0xffff};
+const Unk020877a0 data_02026684 = {0x0, 0x0, 0x0, 0xffff};
 
 void UnkStruct_02017768::func_02017768() {
-    Unk02026684 *v1 = (Unk02026684 *) &mUnk_90;
-    Unk02026684 *p = (Unk02026684 *) mUnk_10;
+    Unk0200bed4A *v1 = &mUnk_90;
+    Unk0200bed4A *p = mUnk_10;
 
     if (p >= v1) {
         return;
@@ -305,9 +306,9 @@ void UnkStruct_02017768::func_02017768() {
     u16 c = data_02026684.mUnk_04;
     u16 d = data_02026684.mUnk_06;
     do {
-        p->mUnk_00 = a;
+        p->mUnk_00h = a;
         p->mUnk_02 = b;
-        p->mUnk_04 = c;
+        p->mUnk_04h = c;
         p->mUnk_06 = d;
         p++;
     } while (p < v1);

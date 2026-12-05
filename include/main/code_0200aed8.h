@@ -59,7 +59,7 @@ BOOL func_0200b104(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d);
 void func_0200b26c(s32 *a, s32 *b);
 UnkStruct_020391e8 func_0200b288(Unk0200ace4 *b, s16 c);
 UnkStruct_020391e8 func_0200b2ac(s32 b, s32 c, s16 d);
-extern "C" void FillWordPairs(u32 a, u32 b, u32 *c, u32 d);
+extern "C" void FillWordPairs(u32 a, u32 b, void *c, u32 d);
 void func_0200b580(Unk0200bed4A *a, Unk0200bed4A **b, s32 c, s32 d, u32 e);
 void func_0200b708(Unk0200b758 *a);
 void func_0200b740(s32 a);

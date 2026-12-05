@@ -935,7 +935,7 @@ void UnkStruct_020148b4::func_020157b0(s32 a) {
 UnkStruct_020148b4::UnkStruct_020148b4()
     : mUnk_15d8(0), mUnk_15dc(0), mUnk_15e0(0), mUnk_15e4(0), mUnk_15e5(0), mUnk_15e6(0), mUnk_15e8(0),
       mUnk_17f4(this) {
-    Unk02015258 *e = (Unk02015258 *)((u8 *)this + 0x15d8);
+    Unk02015258 *e = OFFSET_PTR(Unk02015258, this, 0x15d8);
     Unk02015258 *p = mUnk_0018;
     for (; p < e; p++) {
         p->mUnk_004 = &mUnk_17f4;

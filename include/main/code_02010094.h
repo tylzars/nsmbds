@@ -28,6 +28,11 @@ struct Unk02010740 {
     /* 64 */ s32 mUnk_64;
 };
 
+class UnkStruct_02088920 : public Unk02010740 {
+public:
+    UnkStruct_02088920();
+};
+
 struct Unk02010aa8 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ const u16 *mUnk_04;
