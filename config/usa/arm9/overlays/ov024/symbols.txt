@@ -112,7 +112,7 @@ __sinit_ov024_0213f3ec kind:function(arm,size=0x24) addr:0x0213f3ec
 @6678 kind:data(any) addr:0x0213f448 local
 data_ov024_0213f450 kind:data(any) addr:0x0213f450
 data_ov024_0213f45c kind:data(any) addr:0x0213f45c
-_ZTV18UnkStruct_0213f58c kind:data(any) addr:0x0213f584
+_ZTV18UnkStruct_0213f58c kind:data(word[71]) addr:0x0213f584
 data_ov024_0213f6a0 kind:data(any) addr:0x0213f6a0
 data_ov024_0213f6a8 kind:data(any) addr:0x0213f6a8
 data_ov024_0213f6b0 kind:data(any) addr:0x0213f6b0
@@ -122,7 +122,7 @@ data_ov024_0213f6c8 kind:data(any) addr:0x0213f6c8
 data_ov024_0213f6d0 kind:data(any) addr:0x0213f6d0
 data_ov024_0213f6dc kind:data(any) addr:0x0213f6dc
 _ZTV18UnkStruct_0213f6f0 kind:data(word[71]) addr:0x0213f6e8
-_ZTV18UnkStruct_0213f80c kind:data(any) addr:0x0213f804
+_ZTV18UnkStruct_0213f80c kind:data(word[71]) addr:0x0213f804
 @6401 kind:data(any) addr:0x0213f920 local
 data_ov024_0213f928 kind:data(any) addr:0x0213f928
 data_ov024_0213fa60 kind:bss addr:0x0213fa60

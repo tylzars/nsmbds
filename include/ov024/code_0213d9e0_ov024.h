@@ -63,7 +63,7 @@ public:
 class UnkStruct_0213f80c : public UnkStruct_0213f6f0 {
 public:
     UnkStruct_0213f80c() {}
-    virtual ~UnkStruct_0213f80c();
+    virtual ~UnkStruct_0213f80c() {}
 };
 
 extern const s32 data_ov024_0213f1b8[2];

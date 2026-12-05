@@ -96,7 +96,7 @@ public:
 class UnkStruct_0213f58c : public UnkStruct_0213f470 {
 public:
     UnkStruct_0213f58c() {}
-    virtual ~UnkStruct_0213f58c();
+    virtual ~UnkStruct_0213f58c() {}
 };
 
 extern const s16 data_ov024_0213f0d8[2];

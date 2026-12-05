@@ -288,10 +288,6 @@ BOOL UnkStruct_0213f6f0::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_0213f6f0::func_v3() {
-    return TRUE;
-}
-
 Unk0213f6f0Fn data_ov024_0213faa0 = data_ov024_0213f6b8;
 Unk0213f6f0Fn data_ov024_0213faa8 = data_ov024_0213f6a0;
 Unk0213f6f0Fn data_ov024_0213fa98 = data_ov024_0213f6b0;
@@ -307,3 +303,7 @@ const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
 const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
 Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, func_ov024_0213e364};
 Unk0213f6f0Fn data_ov024_0213fab0 = data_ov024_0213f6c0;
+
+s32 UnkStruct_0213f6f0::func_v3() {
+    return TRUE;
+}
