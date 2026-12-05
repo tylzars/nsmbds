@@ -151,8 +151,8 @@ static inline BOOL func_ov118_0218cdb4_inline(UnkStruct_021284e8 *a) {
     return a->mUnk_7ac == 3;
 }
 
-void UnkStruct_020a4820::func_ov118_0218cdb4(UnkStruct_020a4820 *b) {
-    UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) mUnk_04;
+void func_ov118_0218cdb4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+    UnkStruct_0218fc44 *v1 = (UnkStruct_0218fc44 *) a->mUnk_04;
     if (v1->mUnk_3fd == 0) {
         return;
     }

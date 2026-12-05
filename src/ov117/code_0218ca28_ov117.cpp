@@ -503,8 +503,8 @@ static inline BOOL func_ov117_0218dc30_inline(Unk0218e0c4Fn *a, Unk0218e0c4Fn *b
     return *a != *b;
 }
 
-BOOL UnkStruct_020a4820::func_ov117_0218dc30(UnkStruct_020a4820 *b) {
-    UnkStruct_0218e0c4 *v1 = (UnkStruct_0218e0c4 *) mUnk_04;
+BOOL func_ov117_0218dc30(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+    UnkStruct_0218e0c4 *v1 = (UnkStruct_0218e0c4 *) a->mUnk_04;
     Unk0218e0c4Fn v2 = data_ov117_0218e0a0;
     BOOL v3 = !func_ov117_0218dc30_inline(&v1->mUnk_58c, &v2);
     if (v3) {

@@ -82,7 +82,7 @@ void UnkStruct_020c984cB::func_ov129_02102c3c() {
     func_ov129_02102a48(&mUnk_74, 16);
 }
 
-void UnkStruct_020c984cB::func_v4() {
+void UnkStruct_020c984cB::func_v1() {
     mUnk_54 = 0;
     func_ov129_020bcbb4();
     mUnk_4c = 0x400;
@@ -100,7 +100,7 @@ void UnkStruct_020c984cB::func_v4() {
     mUnk_58 = 0;
 }
 
-void UnkStruct_020c984cB::func_v3() {
+void UnkStruct_020c984cB::func_v2() {
     if (mUnk_8c > 0) {
         mUnk_8c--;
         if (mUnk_8c == 0) {

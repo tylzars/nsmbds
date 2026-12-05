@@ -4,7 +4,7 @@
 #include "ov001/unk_types.h"
 #include "main/code_0200da60.h"
 
-BOOL func_02001834(Unk020017bc *a) {
+s32 UnkStruct_020ceb64::func_v6() {
     if (data_ov001_020cebc4 == 0) {
         data_ov001_020cebc4 = func_02004c30();
         if (data_ov001_020cebc4 == 0) {
@@ -12,8 +12,8 @@ BOOL func_02001834(Unk020017bc *a) {
         }
         func_02018ac0();
     }
-    if (a->mUnk_70.func_v5() != 0) {
-        switch (a->mUnk_6c) {
+    if (mUnk_70.func_ov001_020cd060() != 0) {
+        switch (mUnk_6c) {
         case 0:
             switch (func_020128c4(&data_02088e24)) {
             case 0:
@@ -26,8 +26,8 @@ BOOL func_02001834(Unk020017bc *a) {
         case 7:
             break;
         }
-        a->mUnk_6c = 7;
-        if (func_02043398((u16 *) a->mUnk_64) == 0) {
+        mUnk_6c = 7;
+        if (func_02043398(&mUnk_64) == 0) {
             func_02024bec(0x148, 0, 0);
         }
     }

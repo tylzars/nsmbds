@@ -8,9 +8,9 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 UnkStruct_0218e194::~UnkStruct_0218e194() {}
 
-BOOL UnkStruct_020a4820::func_ov119_0218ca48(UnkStruct_020a4820 *b) {
+BOOL func_ov119_0218ca48(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    s32 v2 = mUnk_3c[0];
+    s32 v2 = a->mUnk_3c[0];
     if (v1->mUnk_11c == 1) {
         v2 = v2 * 2;
         s32 v4 = b->mUnk_14.mUnk_08;

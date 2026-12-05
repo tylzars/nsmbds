@@ -529,9 +529,9 @@ data_0208b828 kind:bss addr:0x0208b828
 data_0208b82c kind:bss addr:0x0208b82c
 data_0208b830 kind:bss addr:0x0208b830
 data_0208b838 kind:bss(size=0xe) addr:0x0208b838
-data_0208b848 kind:bss addr:0x0208b848
+data_0208b848 kind:bss(size=0x10) addr:0x0208b848
 data_0208b860 kind:bss addr:0x0208b860
-data_0208b880 kind:bss addr:0x0208b880
+data_0208b880 kind:bss(size=0x10) addr:0x0208b880
 data_0208b8a0 kind:bss(size=0x3e) addr:0x0208b8a0
 data_0208b8e0 kind:bss(size=0x38) addr:0x0208b8e0
 data_0208b920 kind:bss addr:0x0208b920

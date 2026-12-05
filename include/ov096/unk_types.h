@@ -68,9 +68,9 @@ public:
     /* 344 */ s32 mUnk_344[3];
 };
 
-class UnkStruct_0218a884 : public UnkStruct_020986e0 {
+class UnkStruct_0218a710 : public UnkStruct_020986e0 {
 public:
-    virtual ~UnkStruct_0218a884() {
+    virtual ~UnkStruct_0218a710() {
     }
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -87,7 +87,7 @@ public:
 class UnkStruct_020391e8;
 class UnkStruct_02039208;
 
-class UnkStruct_02187ef4 : public UnkStruct_0218a884 {
+class UnkStruct_02187ef4 : public UnkStruct_0218a710 {
 public:
     virtual ~UnkStruct_02187ef4() {}
     virtual s32 func_v15();

@@ -50,7 +50,7 @@ public:
     /* 20 */ UnkStruct_0201fe74 mUnk_20;
 };
 
-extern u32 data_02026ae4[];
+extern const u32 data_02026ae4[];
 
 void func_02018f58(void *a);
 void func_020090f8(u32 a);

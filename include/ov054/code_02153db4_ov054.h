@@ -32,7 +32,6 @@ public:
     void func_ov054_02154c4c();
     void func_ov054_02154d8c();
     BOOL func_ov054_02154dd4(Unk0216d030Fn *a);
-    BOOL func_ov054_02154e60();
 
     /* 4a0 */ UnkStruct_0200abc4 mUnk_4a0;
     /* 4cc */ Unk0216d030Fn *mUnk_4cc;

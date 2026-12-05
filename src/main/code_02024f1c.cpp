@@ -1,5 +1,10 @@
 #include "main/code_02024f1c.h"
 #include "ov130/unk_types.h"
+#include "main/code_0202509c.h"
+
+u16 data_0203d318 = 0x181;
+u16 data_0203d31c = 0x181;
+Unk0203d320 data_0203d320 = {func_0202584c, 0x1470147};
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {
 }

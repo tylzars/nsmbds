@@ -1,11 +1,12 @@
 #pragma dont_inline on
 
 #include "main/code_020018ec.h"
+#include "ov001/unk_types.h"
 #include "main/code_02025f50.h"
 #include "registers.h"
 #include "autoload_3/data_0208b584.h"
 
-BOOL func_020018ec(UnkStruct_020018ec *a) {
+s32 UnkStruct_020ceb64::func_v0() {
     u16 s;
 
     s = 0;
@@ -15,12 +16,12 @@ BOOL func_020018ec(UnkStruct_020018ec *a) {
     data_0208b590 = 0;
     reg_GX_DISPCNT &= ~0x1f00;
     reg_GXS_DB_DISPCNT &= ~0x1f00;
-    a->mUnk_64 = 0;
-    a->mUnk_6c = 0;
-    a->mUnk_66 = 0;
+    mUnk_64 = 0;
+    mUnk_6c = 0;
+    mUnk_66 = 0;
     func_02006674(1);
     data_0208b658.mUnk_0c = 0;
-    func_02024ad0(&a->mUnk_70);
+    func_02024ad0(&mUnk_70);
     data_ov001_020cebc4 = func_02004cb8((void (*)(u32)) func_0202337c, 0, 15, NULL, 0x1000);
     return TRUE;
 }

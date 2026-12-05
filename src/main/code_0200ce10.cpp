@@ -11,6 +11,8 @@
 #include "main/code_02010094.h"
 #include "autoload_3/data_02088a48.h"
 
+u8 data_0203ab68[4] = {0, 1, 2, 3};
+
 void func_0200dd94(void) {
     u32 a;
     u32 b;

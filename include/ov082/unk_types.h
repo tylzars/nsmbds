@@ -116,4 +116,4 @@ extern Unk0217babcFn data_ov082_0217ba90;
 extern Unk0217babcFn data_ov082_0217ba98;
 extern Unk0217babcFn data_ov082_0217baa0;
 
-void func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

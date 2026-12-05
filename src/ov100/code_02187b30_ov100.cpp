@@ -399,12 +399,12 @@ static inline BOOL func_ov100_02188ab0_inline(s32 a, s32 b) {
     return a == b;
 }
 
-void UnkStruct_020a4820::func_ov100_02188ab0(UnkStruct_020a4820 *b) {
+void func_ov100_02188ab0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_021897a0 *v2;
     UnkStruct_021284e8 *v1 = (UnkStruct_021284e8 *) b->mUnk_04;
-    v2 = (UnkStruct_021897a0 *) mUnk_04;
+    v2 = (UnkStruct_021897a0 *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
-        if (func_ov000_020a3cc0(&v1->mUnk_120) == 0) {
+        if (a->func_ov000_020a3cc0(&v1->mUnk_120) == 0) {
             return;
         }
         s8 v3 = v1->mUnk_11e;
@@ -432,7 +432,7 @@ void UnkStruct_020a4820::func_ov100_02188ab0(UnkStruct_020a4820 *b) {
         v2->mUnk_6fa = 1;
         data_ov000_020ca29c = 1;
     } else if (v1->mUnk_11c == 2) {
-        if (func_ov000_020a3cc0(b) == 0) {
+        if (a->func_ov000_020a3cc0(b) == 0) {
             return;
         }
         UnkStruct_020986e0 *v5 = (UnkStruct_020986e0 *) b->mUnk_04;

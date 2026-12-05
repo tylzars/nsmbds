@@ -111,7 +111,6 @@ public:
     virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
-    virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
     virtual BOOL func_v67(UnkStruct_020986e0 *a);
     void func_ov010_020de06c();
     void func_ov010_020de080(s32 a, u32 b);
@@ -155,7 +154,6 @@ public:
     /* 473 */ s8 mUnk_473;
 };
 
-extern Unk02125c9cFn data_ov010_02125c8c;
 extern Unk02125f48Fn data_ov010_02125f00;
 extern Unk02125f48Fn data_ov010_02125f08;
 extern Unk02125f48Fn data_ov010_02125f10;

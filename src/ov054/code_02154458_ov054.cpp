@@ -275,7 +275,7 @@ BOOL UnkStruct_0216d030::func_ov054_02154dd4(Unk0216d030Fn *a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0216d030::func_ov054_02154e60() {
+BOOL func_ov054_02154e60(void) {
     func_02009c64(0x4e9, 0);
     func_02009c64(0x4c2, 0);
     return TRUE;

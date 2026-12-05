@@ -143,11 +143,6 @@ public:
 };
 
 extern Unk020cc2e0Fn data_ov010_02123c00;
-extern Unk020ccb50Fn data_ov010_02123c08;
-extern Unk020ccb50Fn data_ov010_02123c10;
-extern Unk020ccb50Fn data_ov010_02123c18;
-extern Unk020ccb50Fn data_ov010_02123c20;
-extern Unk020ccb50Fn data_ov010_02123c28;
 extern Unk020cd5c8Fn data_ov010_02123c30;
 extern Unk020cd5c8Fn data_ov010_02123c38;
 extern Unk020cd5c8Fn data_ov010_02123c40;

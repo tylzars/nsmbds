@@ -514,6 +514,8 @@ BOOL UnkStruct_02018b68::func_02018b68(u32 *a, u32 b) {
     return func_02019a88(mUnk_04, b, a) != 0;
 }
 
+const u32 data_02026ae4[5] = {2, 1, 4, 6, 3};
+
 void func_02018b40(void) {
     func_02009190(data_02026ae4[func_ov052_02153a80()], 0);
 }

@@ -40,7 +40,7 @@ _ZN18UnkStruct_0217f8b08func_v15Ev kind:function(arm,size=0x94) addr:0x0217f18c
 _ZN18UnkStruct_0217f8b0D0Ev kind:function(arm,size=0x80) addr:0x0217f220
 _ZN18UnkStruct_0217f8b0D1Ev kind:function(arm,size=0x78) addr:0x0217f2a0
 _ZN18UnkStruct_0217f8b0C1Ev kind:function(arm,size=0x70) addr:0x0217f318
-_ZN18UnkStruct_020a482019func_ov087_0217f388EPS_ kind:function(arm,size=0xf8) addr:0x0217f388
+_Z19func_ov087_0217f388P18UnkStruct_020a4820S0_ kind:function(arm,size=0xf8) addr:0x0217f388
 _Z19func_ov087_0217f480v kind:function(arm,size=0x40) addr:0x0217f480
 _Z19func_ov087_0217f4c0v kind:function(arm,size=0x2c) addr:0x0217f4c0
 data_ov087_0217f4ec kind:data(any) addr:0x0217f4ec

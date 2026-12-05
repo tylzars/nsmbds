@@ -109,16 +109,16 @@ s32 UnkStruct_0218dfbc::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_020a4820::func_ov121_0218cc34(UnkStruct_020a4820 *b) {
+BOOL func_ov121_0218cc34(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_0218dfbc *v2;
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    v2 = (UnkStruct_0218dfbc *) mUnk_04;
+    v2 = (UnkStruct_0218dfbc *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v2->mUnk_5c.y, this, v1->mUnk_11e) != 0) {
+        if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
         }
-        if (v2->func_v59(this, b) != 0) {
-            mUnk_a6 = mUnk_a6 | 2;
+        if (v2->func_v59(a, b) != 0) {
+            a->mUnk_a6 = a->mUnk_a6 | 2;
             return TRUE;
         }
         v1->func_v25(v2, 0, 0x4000, 0);

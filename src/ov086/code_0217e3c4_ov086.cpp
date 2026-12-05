@@ -106,9 +106,9 @@ UnkStruct_0217ec9c::~UnkStruct_0217ec9c() {}
 
 UnkStruct_0217ec9c::UnkStruct_0217ec9c() {}
 
-void UnkStruct_020a4820::func_ov086_0217e8fc(UnkStruct_020a4820 *b) {
+void func_ov086_0217e8fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
+    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
     if (!func_ov086_0217e8fc_inline(v1->mUnk_11c, 1)) {
         return;
     }

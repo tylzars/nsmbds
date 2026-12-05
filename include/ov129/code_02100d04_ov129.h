@@ -10,8 +10,8 @@ public:
     UnkStruct_020c984cB();
     ~UnkStruct_020c984cB();
     virtual UnkStruct_020391e8 func_v0();
-    virtual void func_v3();
-    virtual void func_v4();
+    virtual void func_v1();
+    virtual void func_v2();
     void func_ov129_02102a48(UnkStruct_020391e8 *b, s32 c);
     void func_ov129_02102c3c();
     void func_ov129_02102c64();

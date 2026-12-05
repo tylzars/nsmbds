@@ -20,21 +20,16 @@
 class UnkStruct_020031f0;
 class UnkStruct_02003878;
 
-struct UnkStruct_020018ec {
-    /* 0x00 */ u8 pad_000[0x64];
-    /* 0x64 */ u16 mUnk_64;
-    /* 0x66 */ u16 mUnk_66;
-    /* 0x68 */ u8 pad_068[4];
-    /* 0x6c */ u8 mUnk_6c;
-    /* 0x6d */ u8 pad_06d[3];
-    /* 0x70 */ u8 mUnk_70;
-};
-
 class UnkStruct_02023920;
 extern UnkStruct_02023920 data_0208b658;
 extern u8 data_ov001_020cebc4;
 extern u32 data_02085ad4[];
 extern s32 data_02039678;
+struct Unk0203967c {
+    UnkStruct_020031f0 *(*mUnk_00)(void);
+    u32 mUnk_04;
+};
+extern Unk0203967c data_0203967c;
 extern UnkStruct_02016428 data_0208adcc;
 extern UnkStruct_020076ac data_02088f48;
 extern u8 data_02088f30;
@@ -369,7 +364,6 @@ public:
 void *operator new(unsigned long a);
 void operator delete(void *a);
 
-BOOL func_020018ec(UnkStruct_020018ec *a);
 int main(void);
 void func_0200379c(s32 a, UnkStruct_020031f0 *b);
 void func_020037b4(s32 p);

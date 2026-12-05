@@ -6,6 +6,6 @@
 #include "autoload_2/code_0204d23c.h"
 
 extern const Unk020a47a0 data_ov054_0216c278;
-void func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 
 UnkStruct_02170144 *func_ov054_021644ec(void);

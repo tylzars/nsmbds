@@ -12,8 +12,8 @@
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-void UnkStruct_020a4820::func_ov098_02188a40(UnkStruct_020a4820 *b) {
-    UnkStruct_02189884 *v2 = (UnkStruct_02189884 *) mUnk_04;
+void func_ov098_02188a40(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
+    UnkStruct_02189884 *v2 = (UnkStruct_02189884 *) a->mUnk_04;
     Unk021894a8A *v1 = (Unk021894a8A *) b->mUnk_04;
     if (v1->mUnk_11c != 1) {
         return;

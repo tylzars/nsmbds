@@ -167,7 +167,6 @@ public:
     UnkStruct_02126a38() {
     }
     virtual ~UnkStruct_02126a38();
-    virtual s32 func_v0();
     virtual s32 func_v1();
     virtual s32 func_v7();
     virtual void func_v18() = 0;

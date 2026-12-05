@@ -145,14 +145,14 @@ BOOL func_ov082_02179f58(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_020a4820::func_ov082_02179f7c(UnkStruct_020a4820 *b) {
+BOOL func_ov082_02179f7c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v2;
     u8 v3;
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    v2 = (UnkStruct_020986e0 *) mUnk_04;
+    v2 = (UnkStruct_020986e0 *) a->mUnk_04;
     v3 = v2->func_ov000_020a0444(v1);
     if (v1->mUnk_11c == 1) {
-        if (func_ov000_02098dd8(v2->mUnk_5c.y, this, v1->mUnk_11e) != 0) {
+        if (func_ov000_02098dd8(v2->mUnk_5c.y, a, v1->mUnk_11e) != 0) {
             return TRUE;
         }
         if (func_ov082_02179f7c_inline(((UnkStruct_021284e8 *) v1)->mUnk_7ac, 3) != 0 ||

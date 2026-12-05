@@ -99,8 +99,6 @@ data_ov020_02133078 kind:data(any) addr:0x02133078
 data_ov020_02133080 kind:data(any) addr:0x02133080
 data_ov020_02133088 kind:data(any) addr:0x02133088
 data_ov020_02133090 kind:data(any) addr:0x02133090 ambiguous
-data_ov020_021330a4 kind:data(any) addr:0x021330a4
-data_ov020_021330e8 kind:data(word[50]) addr:0x021330e8 ambiguous
 data_ov020_021331b0 kind:data(any) addr:0x021331b0
 data_ov020_021331b8 kind:data(any) addr:0x021331b8
 data_ov020_021331c0 kind:data(any) addr:0x021331c0

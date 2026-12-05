@@ -8,6 +8,9 @@ extern char SDK_OVERLAY_OV010_ID[];
 extern char SDK_OVERLAY_OV011_ID[];
 extern char SDK_OVERLAY_OV052_ID[];
 
+s32 data_02039678 = 1;
+Unk0203967c data_0203967c = {func_02003844, 0x80001};
+
 void UnkStruct_020031f0::func_02003250(s32 a) {
     u8 *p;
 

@@ -10,6 +10,7 @@
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
+#include "main/code_02024f1c.h"
 
 extern u8 data_ov001_020cd0e0[];
 extern u8 data_ov002_020cd298[];
@@ -249,7 +250,7 @@ extern u8 data_ov101_021875b0[];
 extern u8 data_ov012_02132494[];
 extern u8 data_ov054_0216d154[];
 extern u8 data_ov042_02151fbc[];
-extern u8 data_ov020_021330e8[];
+extern u8 data_ov014_021330e8[];
 extern u8 data_ov010_02124014[];
 extern u8 data_ov010_021245a8[];
 extern u8 data_ov054_02171020[];
@@ -394,7 +395,6 @@ extern u8 data_ov129_021191a0[];
 extern u8 data_ov129_0211b6e8[];
 extern u8 data_ov129_0211a78c[];
 extern u8 data_ov129_0211a2ac[];
-extern u8 data_0203967c[];
 
 void (*data_02039968)(void *a, s32 b) = (void (*)(void *, s32)) func_02006864;
 s32 data_0203996c = 1;
@@ -402,7 +402,7 @@ void (*data_02039970[3])(void *a, s32 b) = {(void (*)(void *, s32)) func_0200686
                                             (void (*)(void *, s32)) func_02006848,
                                             (void (*)(void *, s32)) func_020067f8};
 void *data_0203997c[385] = {
-    data_ov001_020cd0e0, data_0203967c,       data_ov002_020cd298, data_ov000_020c6d28, data_ov009_020da814,
+    data_ov001_020cd0e0, &data_0203967c,      data_ov002_020cd298, data_ov000_020c6d28, data_ov009_020da814,
     data_ov052_0215b6c0, data_ov052_0215bdec, data_ov008_020e5820, data_ov008_020e5878, data_ov008_020e5cc0,
     data_ov052_0215bb9c, data_ov005_020ccd40, data_ov008_020e9b88, data_ov054_0216cca0, data_ov004_020cccc0,
     data_ov052_0215b5c0, data_ov006_020cc5e0, data_ov007_020cc620, data_ov010_021277d4, data_ov010_02126b7c,
@@ -449,7 +449,7 @@ void *data_0203997c[385] = {
     data_ov120_0218de98, data_ov120_0218de8c, data_ov120_0218de74, data_ov120_0218de80, data_ov119_0218e180,
     data_ov086_0217ec88, data_ov087_0217f89c, data_ov087_0217f600, data_ov088_02182050, data_ov099_021864d0,
     data_ov088_02181f00, data_ov097_02188830, data_ov098_02189718, data_ov099_02186370, data_ov101_02187468,
-    data_ov101_021875b0, data_ov012_02132494, data_ov054_0216d154, data_ov042_02151fbc, data_ov020_021330e8,
+    data_ov101_021875b0, data_ov012_02132494, data_ov054_0216d154, data_ov042_02151fbc, data_ov014_021330e8,
     data_ov010_02124014, data_ov010_021245a8, data_ov054_02171020, data_ov054_0217102c, data_ov054_02171038,
     data_ov054_02171044, data_ov054_02171050, data_ov054_0217105c, data_ov042_02151d74, data_ov042_02151d68,
     data_ov098_02189478, data_ov054_0216d9ac, data_ov054_0216d9b8, data_ov054_0216d9c4, data_ov010_02125348,
@@ -467,7 +467,7 @@ void *data_0203997c[385] = {
     data_ov009_020dafd0, data_ov009_020db04c, data_ov009_020db0b0, data_ov009_020db134, data_ov008_020ee2c8,
     data_ov004_020ccd30, data_ov010_02123c80, data_ov008_020e59a8, data_ov008_020e58d0, data_ov008_020e9520,
     data_ov008_020e98cc, data_ov008_020e9990, data_ov008_020e8bec, data_ov009_020daadc, data_ov008_020e9bf0,
-    data_ov010_02123d58, data_ov001_020ceb24, data_0203967c,       data_ov130_021388c4, data_ov130_02138954,
+    data_ov010_02123d58, data_ov001_020ceb24, &data_0203d320,      data_ov130_021388c4, data_ov130_02138954,
     data_ov130_02138f90, data_ov130_02138c20, data_ov130_02138ce4, data_ov130_02138a28, data_ov130_02138aa4,
     data_ov130_02138b58, data_ov130_02138d90, data_ov130_02138e44, data_ov130_02139098, data_ov126_0209a840,
     data_ov128_020ff76c, data_ov128_020ff560, data_ov128_020ffbb0, data_ov128_020ffda8, data_ov128_020fed84,

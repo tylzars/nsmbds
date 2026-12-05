@@ -259,7 +259,6 @@ public:
     BOOL func_ov054_0216b2b0(Unk02169a28Fn *a);
     void func_ov054_0216b350();
     void func_ov054_0216b634();
-    void func_ov054_0216b920(UnkStruct_020986e0 *b);
 
     /* 4bc */ Unk020ab18cA mUnk_4bc;
     /* 4d8 */ s32 mUnk_4d8;
@@ -416,7 +415,7 @@ void func_ov054_0216b780(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
 void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b);
 void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
 extern const Unk020abcfcFn data_ov054_0216c448[2];
-void func_ov054_0216b920(void *a);
+void func_ov054_0216b920(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b);
 void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern const Unk020abcfcFn data_ov054_0216c450[2];
 extern const Unk020a47a0 data_ov054_0216c498;

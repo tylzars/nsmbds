@@ -12,15 +12,16 @@
 class UnkStruct_020a4f78 {
 public:
     UnkStruct_020a4f78();
-    virtual void func_v0() = 0;
-    virtual void func_v1() = 0;
-    virtual void func_v2() = 0;
-    virtual void func_v3() = 0;
+    virtual UnkStruct_02039208 *func_v0() = 0;
+    virtual UnkStruct_02039208 *func_v1() = 0;
+    virtual UnkStruct_02039208 *func_v2() = 0;
+    virtual BOOL func_v3() = 0;
     virtual void func_v4();
 
     /* 04 */ UnkStruct_02039208 mUnk_04;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ s16 mUnk_1c;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u16 mUnk_1c;
 };
 
 typedef struct Unk020a5298A {

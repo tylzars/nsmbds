@@ -27,8 +27,14 @@ public:
     /* 7a */ u8 pad_7a[0x2];
 };
 
+struct Unk0203d320 {
+    UnkStruct_0203d330 *(*mUnk_00)(void);
+    u32 mUnk_04;
+};
+
 extern u16 data_0203d318;
 extern u16 data_0203d31c;
+extern Unk0203d320 data_0203d320;
 
 extern "C" {
 void func_ov130_0212b9b0(void);

@@ -41,7 +41,7 @@ class UnkStruct_02024a90 : public UnkStruct_0200e514 {
 public:
     UnkStruct_02024a90();
     virtual ~UnkStruct_02024a90();
-    virtual void func_v2();
+    virtual void func_0200e510();
 };
 
 extern u8 data_0208b5f8;

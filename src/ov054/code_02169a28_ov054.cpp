@@ -17,9 +17,9 @@ Unk0204c9a4W data_ov054_02171050 = {{(UnkStruct_0201325c * (*) (void) ) func_ov0
 Unk0204c9a4W data_ov054_0217105c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_0216b98c, 0xf7, 0x65}, 0};
 
 extern "C" const u16 data_ov054_0216c46c[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
-const Unk020abcfcFn data_ov054_0216c450[2] = {func_ov054_0216b920, NULL};
+const Unk020abcfcFn data_ov054_0216c450[2] = {(Unk020abcfcFn) func_ov054_0216b920, NULL};
 const Unk020a47a0 data_ov054_0216c498 = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, func_ov054_0216b6c8};
-const Unk020abcfcFn data_ov054_0216c448[2] = {NULL, func_ov054_0216b920};
+const Unk020abcfcFn data_ov054_0216c448[2] = {NULL, (Unk020abcfcFn) func_ov054_0216b920};
 extern "C" const Unk0216c014 data_ov054_0216c460 = {0, 0, 0};
 extern "C" const u16 data_ov054_0216c458[4] = {0xa, 0xb, 0xc, 0xd};
 extern "C" const u16 data_ov054_0216c480[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
@@ -838,9 +838,9 @@ void UnkStruct_02169a28::func_ov054_0216b634() {
     }
 }
 
-void UnkStruct_020a4820::func_ov054_0216b6c8(UnkStruct_020a4820 *b) {
+void func_ov054_0216b6c8(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    UnkStruct_02169a28 *v2 = (UnkStruct_02169a28 *) mUnk_04;
+    UnkStruct_02169a28 *v2 = (UnkStruct_02169a28 *) a->mUnk_04;
     if (v1->mUnk_11c == 1) {
         u16 *v3 = (u16 *) ((u8 *) v2 + v1->mUnk_11e * 2);
         if (v3[0x2d5] != 0) {
@@ -940,18 +940,18 @@ void func_ov054_0216b8dc(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b) {
     }
 }
 
-void UnkStruct_02169a28::func_ov054_0216b920(UnkStruct_020986e0 *b) {
+void func_ov054_0216b920(UnkStruct_02169a28 *a, UnkStruct_020986e0 *b) {
     BOOL v1 = b->mUnk_11c == 1;
     if (!v1) {
         return;
     }
-    if (mUnk_5b8 != 0) {
+    if (a->mUnk_5b8 != 0) {
         return;
     }
     s8 v2 = b->mUnk_11e;
-    (&mUnk_5d8)[v2] = v2;
-    mUnk_5b2 = 1;
-    if (mUnk_580 == 1) {
+    (&a->mUnk_5d8)[v2] = v2;
+    a->mUnk_5b2 = 1;
+    if (a->mUnk_580 == 1) {
         b->mUnk_cc.y = -0x2000;
     }
 }

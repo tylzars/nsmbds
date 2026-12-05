@@ -11,7 +11,7 @@ _ZN18UnkStruct_020986e019func_ov000_02098998EP18UnkStruct_020a4820PS_ kind:funct
 _ZN18UnkStruct_020986e08func_v61EP18UnkStruct_020a4820PS_ kind:function(arm,size=0x80) addr:0x02098a10
 _ZN18UnkStruct_020986e08func_v60EP18UnkStruct_020a4820PS_ kind:function(arm,size=0x4) addr:0x02098a90
 _ZN18UnkStruct_020986e08func_v59EP18UnkStruct_020a4820S1_ kind:function(arm,size=0x1e4) addr:0x02098a94
-_ZN18UnkStruct_020a482019func_ov000_02098c78EPS_ kind:function(arm,size=0x160) addr:0x02098c78
+_Z19func_ov000_02098c78P18UnkStruct_020a4820S0_ kind:function(arm,size=0x160) addr:0x02098c78
 _Z19func_ov000_02098dd8iP18UnkStruct_020a4820i kind:function(arm,size=0x30) addr:0x02098dd8
 _ZN18UnkStruct_020986e019func_ov000_02098e08EPS_ kind:function(arm,size=0x74) addr:0x02098e08
 _ZN18UnkStruct_020986e08func_v54EPS_ kind:function(arm,size=0x100) addr:0x02098e7c
@@ -889,18 +889,18 @@ data_ov000_020c7102 kind:data(any) addr:0x020c7102
 data_ov000_020c7134 kind:data(any) addr:0x020c7134
 data_ov000_020c7136 kind:data(any) addr:0x020c7136
 data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
-data_ov000_020c71cc kind:data(any) addr:0x020c71cc
-data_ov000_020c71d4 kind:data(any) addr:0x020c71d4
-data_ov000_020c71dc kind:data(any) addr:0x020c71dc
-data_ov000_020c71e4 kind:data(any) addr:0x020c71e4
-data_ov000_020c71ec kind:data(any) addr:0x020c71ec
-data_ov000_020c71f4 kind:data(any) addr:0x020c71f4
-data_ov000_020c71fc kind:data(any) addr:0x020c71fc
-data_ov000_020c7204 kind:data(any) addr:0x020c7204
-data_ov000_020c720c kind:data(any) addr:0x020c720c
-data_ov000_020c7214 kind:data(any) addr:0x020c7214
-data_ov000_020c721c kind:data(any) addr:0x020c721c
-data_ov000_020c7224 kind:data(word[2]) addr:0x020c7224
+@5425 kind:data(any) addr:0x020c71cc local
+@5420 kind:data(any) addr:0x020c71d4 local
+@5418 kind:data(any) addr:0x020c71dc local
+@5422 kind:data(any) addr:0x020c71e4 local
+@5424 kind:data(any) addr:0x020c71ec local
+@5415 kind:data(any) addr:0x020c71f4 local
+@5419 kind:data(any) addr:0x020c71fc local
+@5421 kind:data(any) addr:0x020c7204 local
+@5423 kind:data(any) addr:0x020c720c local
+@5417 kind:data(any) addr:0x020c7214 local
+@5416 kind:data(any) addr:0x020c721c local
+@5426 kind:data(word[2]) addr:0x020c7224 local
 data_ov000_020c722c kind:data(any) addr:0x020c722c
 data_ov000_020c7234 kind:data(any) addr:0x020c7234
 data_ov000_020c7238 kind:data(any) addr:0x020c7238

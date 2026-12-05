@@ -43,9 +43,9 @@ UnkStruct_020cf544 *func_ov010_020d0aac(void) {
     return new UnkStruct_020cf544();
 }
 
-void UnkStruct_020a4820::func_ov010_020d0984(UnkStruct_020a4820 *b) {
+void func_ov010_020d0984(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     UnkStruct_020986e0 *v1 = (UnkStruct_020986e0 *) b->mUnk_04;
-    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) mUnk_04;
+    UnkStruct_020986e0 *v2 = (UnkStruct_020986e0 *) a->mUnk_04;
     if (v1->mUnk_11c != 2) {
         return;
     }

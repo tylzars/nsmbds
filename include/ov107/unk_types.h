@@ -58,7 +58,6 @@ public:
     virtual void func_v12();
     virtual s32 func_v15();
     virtual BOOL func_v20();
-    virtual void func_v66(UnkStruct_021284e8 *a, s32 b);
     virtual void func_v67();
     virtual void func_v68(UnkStruct_020030d8 *a, s32 b);
     virtual void func_v69(s32 a, s32 b);
