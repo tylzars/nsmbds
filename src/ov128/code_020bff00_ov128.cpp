@@ -2,6 +2,7 @@
 #include "ov128/code_020c3350_ov128.h"
 #include "ov128/code_020c22e4_ov128.h"
 #include "ov128/code_020c0db8_ov128.h"
+#include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/code_020bff00_ov128.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
@@ -98,9 +99,9 @@ void func_ov128_020c2424(void) {
         data_ov128_02104ca8[a].func_ov128_020c002c();
     }
     if (data_ov128_02104c90 != 0) {
-        func_ov128_020ed824();
+        UnkStruct_020ee494::func_ov128_020ed824();
     } else {
-        func_ov128_020ed810();
+        UnkStruct_020ee494::func_ov128_020ed810();
     }
     func_ov127_020a4c24();
 }

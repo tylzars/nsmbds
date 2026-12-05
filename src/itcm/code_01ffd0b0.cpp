@@ -4,6 +4,8 @@
 #include "autoload_2/code_0204c568.h"
 #include "autoload_2/code_0204d23c.h"
 #include "ov000/code_020b2408.h"
+#include "ov009/unk_types.h"
+#include "autoload_3/data_02085998.h"
 
 void func_01ffd158(void) {
     u32 *p;
@@ -31,7 +33,7 @@ void func_01ffd0b4(void) {
     OS_WakeupThread(&data_020859b0);
     p = (u32 *) data_027e0000 + 0xc00;
     p[0x3fe] |= 1;
-    _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev((u8 *) data_ov009_020dbbac + 0xf0);
+    data_ov009_020dbbac->mUnk_0f0.func_ov009_020ce048();
 }
 
 void func_01ffd0b0(void) {

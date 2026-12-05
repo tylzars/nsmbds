@@ -1,5 +1,7 @@
 #include "main/code_020018ec.h"
 #include "main/code_02025f50.h"
+#include "main/code_020046d8.h"
+#include "main/code_0201da28.h"
 #include "registers.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
@@ -109,7 +111,7 @@ s32 UnkStruct_020031f0::func_v0() {
     u16 s;
 
     s = 0;
-    func_020083cc(&data_02088f48, 0, 1, 0);
+    data_02088f48.func_020083cc(0, 1, 0);
     GX_LoadBGPltt(&s, 0, 2);
     data_02088f30 = 0;
     func_02003580();

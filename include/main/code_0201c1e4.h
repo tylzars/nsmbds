@@ -50,8 +50,3 @@ public:
 };
 
 extern s32 data_0208ae98;
-
-extern "C" {
-BOOL func_ov000_020aaf30(void *a, UnkStruct_02039208 *b);
-}
-

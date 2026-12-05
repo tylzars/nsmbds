@@ -6,6 +6,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
+#include "main/code_020046d8.h"
 
 u32 func_020132a0(void) {
     u16 a;

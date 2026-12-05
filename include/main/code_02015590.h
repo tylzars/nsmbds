@@ -11,7 +11,6 @@ extern "C" {
 void func_02080050(u8 *a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u8 *));
 }
 
-u32 func_02016714(void *a, UnkStruct_02016614 *b);
 u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d);
 void func_020161d8(Unk02015258 *a, const void *b, s32 c);
 s32 func_02016170(Unk02015258 *a, s32 b);

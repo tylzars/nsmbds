@@ -47,11 +47,6 @@ extern u32 data_02087700;
 extern Unk0212f62c data_ov011_0212f62c[];
 extern const s16 data_02080304[];
 
-extern "C" {
-s32 func_020202a0(void);
-}
-
-
 BOOL func_0200aed8(Unk0200ace4 *a, Unk0200ace4 *b, s32 c);
 BOOL func_0200b000(Unk0200ace4 *a, Unk0200ace4 *b, s8 c, s32 d);
 u16 func_0200b0f0(s32 a);

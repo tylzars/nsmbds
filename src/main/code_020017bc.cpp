@@ -1,5 +1,6 @@
 #include "main/code_020017bc.h"
 #include "main/code_02012638.h"
+#include "main/code_02024a3c.h"
 #include "registers.h"
 #include "ov001/unk_types.h"
 #include "main/code_0200da60.h"

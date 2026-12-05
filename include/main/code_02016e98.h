@@ -22,20 +22,6 @@ class UnkStruct_02017768;
 
 typedef void (UnkStruct_02017768::*Unk02017768Fn)();
 
-class UnkStruct_020171a0 {
-public:
-    void func_020171a0();
-    void func_020171c0();
-    BOOL func_020171c4();
-    void func_020171d8(u32 *a);
-    u32 *func_020171f4();
-    void func_02017204();
-    void func_02017224();
-
-    /* 00 */ u32 mUnk_00[3];
-    /* 0c */ u32 mUnk_0c;
-};
-
 class UnkStruct_02017768 {
 public:
     UnkStruct_02017768();

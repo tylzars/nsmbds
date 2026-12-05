@@ -69,7 +69,7 @@ public:
     void func_ov128_020ed024(s32 a);
     void func_ov128_020ed648();
     static void func_ov128_020ed810();
-    void func_ov128_020ed824();
+    static void func_ov128_020ed824();
     void func_ov128_020ed838(s16 a);
     s16 func_ov128_020ed850();
     void func_ov128_020ed85c();

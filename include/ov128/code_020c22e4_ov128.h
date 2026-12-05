@@ -84,8 +84,6 @@ extern u8 data_ov128_020fe728[];
 void func_ov127_020a4bf4(void);
 void func_ov127_020a4c24(void);
 u32 func_ov127_020988f0(u32 a, u32 b);
-void func_ov128_020ed810(void);
-void func_ov128_020ed824(void);
 
 void func_ov128_020c22e4(void);
 void func_ov128_020c2424(void);

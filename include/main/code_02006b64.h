@@ -75,21 +75,14 @@ extern s16 data_02085bc4[];
 extern const s32 *data_02085bd4[];
 
 extern "C" {
-void func_0201df50(void);
 void func_02006918(void);
 void func_020204d0(s32 a, s32 b);
-void func_0202047c(u32 a, u32 b);
-void func_02020444(u32 a, u32 b);
-void func_0202018c(s8 a, u32 b);
-void func_02020164(s8 a, u32 b);
-void func_0201df90(s32 a, s32 b, s32 c);
 void func_020068f0(u32 a);
 void func_02020628(void);
 void func_020066f8(void);
 void func_0200e50c(void);
 void func_020067dc(u32 a);
 void func_ov009_020cc5f8(void);
-void func_02007f70(void);
 void func_0200da60(void);
 void func_0200dd94(void);
 void func_02019b6c(void);

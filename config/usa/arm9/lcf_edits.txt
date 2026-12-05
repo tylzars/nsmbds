@@ -1,7 +1,5 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 
-alias func_02004cb8 _Z13func_02004cb8PFvjEjjPvj 0
-alias func_02004d90 _Z13func_02004d90i 0
 
 alias _Z13func_02004598v func_02004598 0
 alias func_020045ec _Z13func_020045ecv 0
@@ -15,14 +13,8 @@ alias func_020083cc _ZN18UnkStruct_020076ac13func_020083ccEhii 0
 
 
 alias _Z13func_02044308Pvj func_02044308 0
-alias func_0200e854 _Z13func_0200e854j 0
 
-alias func_020109c8 _Z13func_020109c8v 0
-alias func_02010a3c _Z13func_02010a3cv 0
-alias func_02010a84 _Z13func_02010a84v 0
 
-alias func_02011c64 _Z13func_02011c64v 0
-alias func_020125c4 _Z13func_020125c4v 0
 
 
 alias _Z13func_020442dcv func_020442dc 0
@@ -37,13 +29,6 @@ alias _Z13func_0201413cP18UnkStruct_020076ac _ZN18UnkStruct_020076acD1Ev 0
 
 
 
-alias _Z13func_020171a0P11Unk020171a0 _ZN18UnkStruct_020171a013func_020171a0Ev 0
-alias _Z13func_020171c0P11Unk020171a0 _ZN18UnkStruct_020171a013func_020171c0Ev 0
-alias _Z13func_020171c4P11Unk020171a0 _ZN18UnkStruct_020171a013func_020171c4Ev 0
-alias _Z13func_020171d8P11Unk020171a0PPh _ZN18UnkStruct_020171a013func_020171d8EPj 0
-alias _Z13func_020171f4P11Unk020171a0 _ZN18UnkStruct_020171a013func_020171f4Ev 0
-alias _Z13func_02017204P11Unk020171a0 _ZN18UnkStruct_020171a013func_02017204Ev 0
-alias _Z13func_02017224P11Unk020171a0 _ZN18UnkStruct_020171a013func_02017224Ev 0
 
 alias func_02000b44 _Z13func_02000b44j 0
 
@@ -55,20 +40,11 @@ alias __cxa_vec_cleanup func_0207ff4c 0
 alias _ZN18UnkStruct_0201c1e413func_0201d6f4Eij _ZN18UnkStruct_0201d9b813func_0201d6f4Esj 0
 
 
-alias func_0201df50 _Z13func_0201df50v 0
-alias func_0201df90 _Z13func_0201df90iii 0
-alias func_0201e00c _Z13func_0201e00cv 0
 
-alias _Z13func_02016714PvP18UnkStruct_02016614 _ZN18UnkStruct_0201661413func_02016714EPS_ 0
 
 alias _Z13func_020030d8Pv _ZN18UnkStruct_020391e8D1Ev 0
 alias _Z13func_0201d9e4Pv _ZN18UnkStruct_0201d9b8D1Ev 0
 alias _ZN18UnkStruct_020a0edcC2Ev _ZN18UnkStruct_020a0edcC1Ev 0
-alias func_02020164 _Z13func_02020164aj 0
-alias func_0202018c _Z13func_0202018caj 0
-alias func_020202a0 _Z13func_020202a0v 0
-alias func_02020444 _Z13func_02020444jj 0
-alias func_0202047c _Z13func_0202047cjj 0
 
 
 
@@ -1962,8 +1938,6 @@ alias _Z19func_ov128_020bfed0Pv _ZN18UnkStruct_020bfee8D1Ev 0
 
 alias _ZN18UnkStruct_020a4f78C2Ev _ZN18UnkStruct_020a4f78C1Ev 0
 
-alias _Z19func_ov128_020ed810v _ZN18UnkStruct_020ee49419func_ov128_020ed810Ev 0
-alias _Z19func_ov128_020ed824v _ZN18UnkStruct_020ee49419func_ov128_020ed824Ev 0
 
 alias _Z19func_ov128_020c4908Pv _ZN18UnkStruct_020c2740D1Ev 0
 
@@ -4836,7 +4810,6 @@ alias func_ov002_020cc514 _ZN18UnkStruct_020cd2b819func_ov002_020cc514Ev 0
 
 
 alias _ZN18UnkStruct_0200e514D2Ev _ZN18UnkStruct_0200e514C1Ev 0
-alias func_02024bec _Z13func_02024becjjj 0
 
 alias data_02025924 @EX@0207e53c 0
 
@@ -4895,7 +4868,6 @@ alias _Z19func_ov098_02187888P18UnkStruct_02189604P12Unk021894a8A _ZN18UnkStruct
 
 alias _ZN18UnkStruct_020bdcc8D1Ev _ZN18UnkStruct_020bdca4C1Ev 0
 
-alias _Z46_ZN18UnkStruct_020ce04819func_ov009_020ce048EvPv _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev 0
 alias _ZN18UnkStruct_020b2408C2Ev _ZN18UnkStruct_020b2408C1Ev 0
 
 

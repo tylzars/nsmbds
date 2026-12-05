@@ -667,7 +667,7 @@ void func_02006f40(void) {
 
 void func_02006f14(void) {
     if (data_02085b14 != 0) {
-        func_02007f70();
+        data_02085b14->func_02007f70();
     }
 }
 

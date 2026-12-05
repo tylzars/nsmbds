@@ -21,8 +21,6 @@ extern Unk020dbbb0 *data_ov009_020dbbac;
 class UnkStruct_020b2408;
 extern UnkStruct_020b2408 *data_ov000_020cad40;
 
-void _ZN18UnkStruct_020ce04819func_ov009_020ce048Ev(void *a);
-
 s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA b, Unk01ffd524FnA c, Unk01ffd524FnB d);
 void func_01ffd22c(void *a);
 void func_01ffd1c8(void *a);
