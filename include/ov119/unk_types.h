@@ -20,22 +20,21 @@
 #include "autoload_2/code_02045760.h"
 #include "code_0204430c.h"
 
-extern const u32 data_ov119_0218e110[5];
-extern const s32 data_ov119_0218e124[5];
-extern const s32 data_ov119_0218e138[5];
-extern const u8 data_ov119_0218e0e0[4];
+extern const u32 gSegmentModelFileIds[5];
+extern const s32 gSegmentSpacing[5];
+extern const s32 gSegmentExtent[5];
+extern const u8 gWaveTimerStart[4];
 extern const s8 data_ov119_0218e0e4[4];
-extern const s16 data_ov119_0218e0e8[4];
+extern const s16 gWaveAnglePerFrame[4];
 extern const s16 data_ov119_0218e0f0[4];
 extern const s16 data_ov119_0218e0f8[4];
-extern const s32 data_ov119_0218e100[4];
-extern const Unk020a47a0 data_ov119_0218e14c;
-BOOL func_ov119_0218ca48(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+extern const s32 gWaveAmplitude[4];
+extern const Unk020a47a0 gSegmentColliderParams;
+BOOL func_ov119_0218ca48(UnkStruct_020a4820 *segmentCollider, UnkStruct_020a4820 *otherCollider);
 
 class UnkStruct_0218e194 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218e194() {
-    }
+    UnkStruct_0218e194() {}
     virtual ~UnkStruct_0218e194();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -44,35 +43,34 @@ public:
     virtual s32 func_v15();
     virtual BOOL func_v20();
     virtual BOOL func_v21();
-    s32 func_ov119_0218dde8(s32 a);
-    BOOL func_ov119_0218cc74(s32 a);
+    s32 GetHomeY(s32 a);
+    BOOL IsSegmentOutOfBounds(s32 a);
 
     /* 3f4 */ UnkStruct_020fa7c8 mUnk_3f4;
     /* 424 */ UnkStruct_02039208 mUnk_424;
-    /* 434 */ s16 mUnk_434;
-    /* 436 */ s16 mUnk_436;
-    /* 438 */ u16 mUnk_438;
+    /* 434 */ s16 mWaveAngle;
+    /* 436 */ s16 mWaveAnglePerFrame;
+    /* 438 */ u16 mHistoryIndex;
     /* 43a */ u8 pad_43a[2];
-    /* 43c */ u8 mUnk_43c;
-    /* 43d */ u8 mUnk_43d;
+    /* 43c */ u8 mWaveKind;
+    /* 43d */ u8 mWaveCount;
     /* 43e */ u8 mUnk_43e;
-    /* 43f */ u8 mUnk_43f;
+    /* 43f */ u8 mWaitTimer;
     /* 440 */ UnkStruct_020194e0 mUnk_440;
     /* 4e8 */ UnkStruct_02019948 mUnk_4e8[4];
     /* 728 */ UnkStruct_02018c3c mUnk_728;
     /* 754 */ u8 pad_754[0x83c - 0x754];
-    /* 83c */ UnkStruct_02003080 mUnk_83c[29];
-    /* a0c */ UnkStruct_02003080 mUnk_a0c[29];
+    /* 83c */ UnkStruct_02003080 mSegmentPos[29];
+    /* a0c */ UnkStruct_02003080 mPrevSegmentPos[29];
     /* bdc */ UnkStruct_0201b074 mUnk_bdc[30];
-    /* 1c44 */ UnkStruct_020a4820 mUnk_1c44[29];
+    /* 1c44 */ UnkStruct_020a4820 mSegmentColliders[29];
     /* 3034 */ UnkStruct_02003080 mUnk_3034[29];
-    /* 3204 */ s16 mUnk_3204[232];
-    /* 33d4 */ u8 mUnk_33d4[232];
-    /* 34bc */ u8 mUnk_34bc[29];
-    /* 34d9 */ u8 mUnk_34d9[29];
-    /* 34f6 */ u8 mUnk_34f6[29];
+    /* 3204 */ s16 mHeightHistory[232];
+    /* 33d4 */ u8 mKindHistory[232];
+    /* 34bc */ u8 mSegmentOutOfBounds[29];
+    /* 34d9 */ u8 mPrevSegmentOutOfBounds[29];
+    /* 34f6 */ u8 mSegmentHidden[29];
     /* 3513 */ u8 mUnk_3513[29];
-    /* 3530 */ u8 mUnk_3530[29];
+    /* 3530 */ u8 mSegmentKind[29];
     /* 354d */ u8 pad_354d[0x356c - 0x354d];
 };
-

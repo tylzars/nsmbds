@@ -6,7 +6,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_0218e194::func_v20() {
-    s32 v1 = mUnk_83c[0].x + 0x50000;
+    s32 v1 = mSegmentPos[0].x + 0x50000;
     s32 i;
     if (v1 < data_ov000_020cae60[0][1]) {
         if (v1 > data_ov000_020cae1c[0] + data_ov000_020cada4[0]) {
@@ -16,19 +16,19 @@ BOOL UnkStruct_0218e194::func_v20() {
         data_ov000_020cad40->func_ov000_020acf50(0, 0);
     }
     if ((u16) (mUnk_3f4.mUnk_2a & 8) == 0 && mUnk_2cd == 0) {
-        mUnk_43d++;
-        if (mUnk_43d > 2) {
-            mUnk_43d = 0;
+        mWaveCount++;
+        if (mWaveCount > 2) {
+            mWaveCount = 0;
             if (mUnk_43e == 0) {
-                mUnk_43c = 1;
+                mWaveKind = 1;
             } else {
-                mUnk_43c = 0;
+                mWaveKind = 0;
             }
         } else {
-            mUnk_43c = 0;
+            mWaveKind = 0;
         }
-        mUnk_2cd = data_ov119_0218e0e0[mUnk_43c];
-        mUnk_436 = data_ov119_0218e0e8[mUnk_43c];
+        mUnk_2cd = gWaveTimerStart[mWaveKind];
+        mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
     }
     if (mUnk_3f4.func_ov010_020f9fdc(0)) {
         if ((u16) (mUnk_3f4.mUnk_2c & 0x400)) {
@@ -40,72 +40,70 @@ BOOL UnkStruct_0218e194::func_v20() {
     mUnk_5c.x = mUnk_424.x;
     mUnk_5c.y = mUnk_424.y;
     mUnk_5c.z = mUnk_424.z;
-    mUnk_434 += mUnk_436;
-    if (mUnk_434 < 0) {
-        mUnk_434 = 0;
-        mUnk_436 = 0;
+    mWaveAngle += mWaveAnglePerFrame;
+    if (mWaveAngle < 0) {
+        mWaveAngle = 0;
+        mWaveAnglePerFrame = 0;
     }
-    if (mUnk_434 != 0) {
-        mUnk_3204[mUnk_438] =
-            (s32) (((s64) data_ov119_0218e100[mUnk_43c] * data_02080304[(mUnk_434 >> 4) * 2] + 0x800) >> 12) >> 12;
-        mUnk_33d4[mUnk_438] = mUnk_43c;
+    if (mWaveAngle != 0) {
+        mHeightHistory[mHistoryIndex] =
+            (s32) (((s64) gWaveAmplitude[mWaveKind] * data_02080304[(mWaveAngle >> 4) * 2] + 0x800) >> 12) >> 12;
+        mKindHistory[mHistoryIndex] = mWaveKind;
     } else {
-        mUnk_3204[mUnk_438] = 0;
-        mUnk_33d4[mUnk_438] = 3;
+        mHeightHistory[mHistoryIndex] = 0;
+        mKindHistory[mHistoryIndex] = 3;
     }
     for (i = 0; i < 29; i++) {
         s16 v2;
         Unk0201b0e8B *v4;
         mUnk_3513[i]++;
-        v2 = mUnk_438 - i * 8;
+        v2 = mHistoryIndex - i * 8;
         if (v2 < 0) {
             v2 += 232;
         }
         if (i != 0) {
-            mUnk_83c[i].x = mUnk_83c[i - 1].x - data_ov119_0218e124[mUnk_3530[i - 1]];
-            mUnk_83c[i].y = func_ov119_0218dde8(mUnk_83c[i].x) + (mUnk_3204[v2] << 12);
+            mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
+            mSegmentPos[i].y = GetHomeY(mSegmentPos[i].x) + (mHeightHistory[v2] << 12);
         } else {
-            mUnk_83c[i].x = mUnk_5c.x;
-            mUnk_83c[i].y = mUnk_424.y + (mUnk_3204[v2] << 12);
+            mSegmentPos[i].x = mUnk_5c.x;
+            mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[v2] << 12);
         }
         if (mUnk_3513[i] & 0x10) {
-            mUnk_83c[i].y += 0x800;
+            mSegmentPos[i].y += 0x800;
         } else {
-            mUnk_83c[i].y -= 0x800;
+            mSegmentPos[i].y -= 0x800;
         }
-        mUnk_34d9[i] = mUnk_34bc[i];
-        mUnk_34bc[i] = func_ov119_0218cc74(i);
-        if (mUnk_34d9[i] == 0 && mUnk_34bc[i] != 0) {
-            mUnk_1c44[i].func_ov000_020a4658();
+        mPrevSegmentOutOfBounds[i] = mSegmentOutOfBounds[i];
+        mSegmentOutOfBounds[i] = IsSegmentOutOfBounds(i);
+        if (mPrevSegmentOutOfBounds[i] == 0 && mSegmentOutOfBounds[i] != 0) {
+            mSegmentColliders[i].func_ov000_020a4658();
             mUnk_bdc[i].func_0201c01c();
             if (i == 0) {
                 mUnk_bdc[29].func_0201c01c();
             }
-        } else if (mUnk_34d9[i] != 0 && mUnk_34bc[i] == 0) {
-            mUnk_bdc[i].func_0201b420(this, data_ov119_0218e138[mUnk_3530[i]], mUnk_3034[i].x,
-                                      mUnk_3034[i].y, mUnk_3034[i].x, mUnk_3034[i].y, -0x4000, 0,
-                                      0x10000, 1);
+        } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
+            mUnk_bdc[i].func_0201b420(this, gSegmentExtent[mSegmentKind[i]], mUnk_3034[i].x, mUnk_3034[i].y,
+                                      mUnk_3034[i].x, mUnk_3034[i].y, -0x4000, 0, 0x10000, 1);
             mUnk_bdc[i].mUnk_55 = 11;
             mUnk_bdc[i].mUnk_4e = 17;
             mUnk_bdc[i].func_0201c080();
             if (i == 0) {
-                mUnk_bdc[29].func_0201b420(this, 0x12000, mUnk_3034[i].x + 0x2e000,
-                                           mUnk_3034[i].y - 0x2000, mUnk_3034[i].x + 0x2e000,
-                                           mUnk_3034[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
+                mUnk_bdc[29].func_0201b420(this, 0x12000, mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000,
+                                           mUnk_3034[i].x + 0x2e000, mUnk_3034[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
                 mUnk_bdc[29].mUnk_55 = 11;
                 mUnk_bdc[29].mUnk_4e = 17;
                 mUnk_bdc[29].func_0201c080();
             }
-            mUnk_1c44[i].func_ov000_020a47a0(this, &data_ov119_0218e14c, 0);
-            mUnk_1c44[i].func_ov000_020a46bc();
+            mSegmentColliders[i].func_ov000_020a47a0(this, &gSegmentColliderParams, 0);
+            mSegmentColliders[i].func_ov000_020a46bc();
         }
         {
-            UnkStruct_02039208 v3 = func_02045b90((UnkStruct_02039208 *) &mUnk_83c[i], &mUnk_5c);
+            UnkStruct_02039208 v3 = func_02045b90((UnkStruct_02039208 *) &mSegmentPos[i], &mUnk_5c);
             mUnk_3034[i].x = v3.x;
             mUnk_3034[i].y = v3.y;
             mUnk_3034[i].z = v3.z;
         }
-        if (mUnk_34bc[i] == 0) {
+        if (mSegmentOutOfBounds[i] == 0) {
             s32 v15 = mUnk_3034[i].y;
             s32 v16 = mUnk_3034[i].x;
             mUnk_bdc[i].mUnk_58.mUnk_04 = v16;
@@ -115,7 +113,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                 if (v5 != 0) {
                     s32 v6 = v2 - 8;
                     s32 v7 = v6;
-                    u8 v8 = mUnk_33d4[v2];
+                    u8 v8 = mKindHistory[v2];
                     mUnk_bdc[i].mUnk_4e &= ~0x40;
                     if (v6 < 0) {
                         v7 = v6 + 232;
@@ -123,22 +121,23 @@ BOOL UnkStruct_0218e194::func_v20() {
                     BOOL v9 = v5->mUnk_11c == 1 ? TRUE : FALSE;
                     if (v9) {
                         if (v8 == 2) {
-                            s16 v10 = mUnk_3204[v7];
-                            s16 v11 = mUnk_3204[v2];
+                            s16 v10 = mHeightHistory[v7];
+                            s16 v11 = mHeightHistory[v2];
                             if (v11 > v10) {
-                                if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                    ((UnkStruct_021284e8 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
-                                                        data_ov119_0218e0e4[v8], 0, 1, 0);
+                                if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
+                                    ((UnkStruct_021284e8 *) v5)
+                                        ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0, 1,
+                                                              0);
                                 }
                             }
                             mUnk_bdc[i].mUnk_4e |= 0x40;
                         }
                     } else {
                         if (v8 == 2) {
-                            s16 v10 = mUnk_3204[v7];
-                            s16 v11 = mUnk_3204[v2];
+                            s16 v10 = mHeightHistory[v7];
+                            s16 v11 = mHeightHistory[v2];
                             if (v11 > v10) {
-                                if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
+                                if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
                                     v5->mUnk_cc.y = data_ov119_0218e0f0[v8];
                                 }
                             }
@@ -159,7 +158,7 @@ BOOL UnkStruct_0218e194::func_v20() {
                     if (v5 != 0) {
                         s32 v6 = v2 - 8;
                         s32 v7 = v6;
-                        u8 v8 = mUnk_33d4[v2];
+                        u8 v8 = mKindHistory[v2];
                         mUnk_bdc[29].mUnk_4e &= ~0x40;
                         if (v6 < 0) {
                             v7 = v6 + 232;
@@ -167,22 +166,23 @@ BOOL UnkStruct_0218e194::func_v20() {
                         BOOL v9 = v5->mUnk_11c == 1 ? TRUE : FALSE;
                         if (v9) {
                             if (v8 == 2) {
-                                s16 v10 = mUnk_3204[v7];
-                                s16 v11 = mUnk_3204[v2];
+                                s16 v10 = mHeightHistory[v7];
+                                s16 v11 = mHeightHistory[v2];
                                 if (v11 > v10) {
-                                    if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
-                                        ((UnkStruct_021284e8 *) v5)->func_ov011_0212beb8(data_ov119_0218e0f8[v8],
-                                                            data_ov119_0218e0e4[v8], 0, 1, 0);
+                                    if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
+                                        ((UnkStruct_021284e8 *) v5)
+                                            ->func_ov011_0212beb8(data_ov119_0218e0f8[v8], data_ov119_0218e0e4[v8], 0,
+                                                                  1, 0);
                                     }
                                 }
                                 mUnk_bdc[29].mUnk_4e |= 0x40;
                             }
                         } else {
                             if (v8 == 2) {
-                                s16 v10 = mUnk_3204[v7];
-                                s16 v11 = mUnk_3204[v2];
+                                s16 v10 = mHeightHistory[v7];
+                                s16 v11 = mHeightHistory[v2];
                                 if (v11 > v10) {
-                                    if (v11 << 12 > data_ov119_0218e100[v8] >> 1) {
+                                    if (v11 << 12 > gWaveAmplitude[v8] >> 1) {
                                         v5->mUnk_cc.y = data_ov119_0218e0f0[v8];
                                     }
                                 }
@@ -194,44 +194,44 @@ BOOL UnkStruct_0218e194::func_v20() {
                 mUnk_bdc[29].func_v2();
                 mUnk_bdc[29].func_v3();
             }
-            s32 v13 = mUnk_3034[i].y - data_ov119_0218e138[mUnk_3530[i]] + 0x8000;
+            s32 v13 = mUnk_3034[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
             s32 v14 = mUnk_3034[i].x;
-            mUnk_1c44[i].mUnk_14.mUnk_00 = v14;
-            mUnk_1c44[i].mUnk_14.mUnk_04 = v13;
-            s32 v19 = data_ov119_0218e138[mUnk_3530[i]];
-            mUnk_1c44[i].mUnk_14.mUnk_08 = v19;
-            mUnk_1c44[i].mUnk_14.mUnk_0c = v19;
-            mUnk_1c44[i].func_ov000_020a4714();
+            mSegmentColliders[i].mUnk_14.mUnk_00 = v14;
+            mSegmentColliders[i].mUnk_14.mUnk_04 = v13;
+            s32 v19 = gSegmentExtent[mSegmentKind[i]];
+            mSegmentColliders[i].mUnk_14.mUnk_08 = v19;
+            mSegmentColliders[i].mUnk_14.mUnk_0c = v19;
+            mSegmentColliders[i].func_ov000_020a4714();
         }
-        mUnk_a0c[i].x = mUnk_83c[i].x;
-        mUnk_a0c[i].y = mUnk_83c[i].y;
-        mUnk_a0c[i].z = mUnk_83c[i].z;
+        mPrevSegmentPos[i].x = mSegmentPos[i].x;
+        mPrevSegmentPos[i].y = mSegmentPos[i].y;
+        mPrevSegmentPos[i].z = mSegmentPos[i].z;
     }
     mUnk_440.mUnk_90.func_0201feb8();
-    if (mUnk_43f != 0) {
-        mUnk_43f--;
+    if (mWaitTimer != 0) {
+        mWaitTimer--;
     } else {
         mUnk_728.func_02018c54();
         if (mUnk_728.mUnk_20.func_0201fe34()) {
             mUnk_728.func_02018c3c(0);
-            mUnk_43f = 0x60;
+            mWaitTimer = 0x60;
         }
     }
-    mUnk_438++;
-    if (mUnk_438 >= 232) {
-        mUnk_438 -= 232;
+    mHistoryIndex++;
+    if (mHistoryIndex >= 232) {
+        mHistoryIndex -= 232;
     }
     return TRUE;
 }
 
 const s8 data_ov119_0218e0e4[4] = {0, 0, 0x10, 0};
-const u8 data_ov119_0218e0e0[4] = {0x30, 0x30, 0x30, 0x30};
+const u8 gWaveTimerStart[4] = {0x30, 0x30, 0x30, 0x30};
 const s16 data_ov119_0218e0f0[4] = {0, 0, 0x5000, 0};
 const s16 data_ov119_0218e0f8[4] = {0, 0, 0x2000, 0};
-const s16 data_ov119_0218e0e8[4] = {0x400, 0x480, 0x300, 0};
-const s32 data_ov119_0218e100[4] = {0xe000, 0x26000, 0x3e000, 0};
-const s32 data_ov119_0218e124[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
-const u32 data_ov119_0218e110[5] = {0x5e3, 0x5da, 0x5db, 0x5dc, 0x5dd};
-const s32 data_ov119_0218e138[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
-const Unk020a47a0 data_ov119_0218e14c = {0, 0x8000, 0x8000, 0x8000, 4,
-                                         0, 0x93,   0,      0,      (Unk020a4820Fn) func_ov119_0218ca48};
+const s16 gWaveAnglePerFrame[4] = {0x400, 0x480, 0x300, 0};
+const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
+const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
+const u32 gSegmentModelFileIds[5] = {0x5e3, 0x5da, 0x5db, 0x5dc, 0x5dd};
+const s32 gSegmentExtent[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
+const Unk020a47a0 gSegmentColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                            0, 0x93,   0,      0,      (Unk020a4820Fn) func_ov119_0218ca48};

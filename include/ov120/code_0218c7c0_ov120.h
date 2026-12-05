@@ -4,8 +4,8 @@
 #include "ov120/unk_types.h"
 
 BOOL func_ov120_0218d0a8(void);
-s32 func_ov120_0218ca7c(void);
-BOOL func_ov120_0218d658(s32 a);
+s32 GetTotalMemberCount(void);
+BOOL AdvanceGroups(s32 a);
 BOOL func_ov120_0218d818(void);
 void func_ov120_0218d834(void);
 void func_ov120_0218d848(void);

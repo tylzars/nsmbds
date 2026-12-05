@@ -41,8 +41,7 @@ extern Unk0200bed4A *data_ov054_0216fad8[];
 
 class UnkStruct_ov123_0218c7c0 : public UnkStruct_020cee34 {
 public:
-    UnkStruct_ov123_0218c7c0() {
-    }
+    UnkStruct_ov123_0218c7c0() {}
     virtual ~UnkStruct_ov123_0218c7c0() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
@@ -58,27 +57,27 @@ public:
     BOOL func_ov123_0218d028();
     BOOL func_ov123_0218d180();
     void func_ov123_0218d4c0();
-    u8 func_ov123_0218d544(u32 a);
+    u8 PickRandomFreeIndex(u32 a);
     void func_ov123_0218d5a4();
     void func_ov123_0218d614();
-    void func_ov123_0218d694();
-    BOOL func_ov123_0218d6dc(Unk0218c7c0Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0218c7c0Fn *a);
 
-    /* 4bc */ Unk0218c7c0Fn *mUnk_4bc;
-    /* 4c0 */ UnkStruct_02039208 mUnk_4c0;
-    /* 4d0 */ s32 mUnk_4d0[4];
+    /* 4bc */ Unk0218c7c0Fn *mCurrentFuncEntry;
+    /* 4c0 */ UnkStruct_02039208 mJointPos;
+    /* 4d0 */ s32 mChildHomeX[4];
     /* 4e0 */ u8 pad_4e0[8];
-    /* 4e8 */ s32 mUnk_4e8[4];
+    /* 4e8 */ s32 mChildHomeY[4];
     /* 4f8 */ u8 pad_4f8[8];
-    /* 500 */ u32 mUnk_500;
+    /* 500 */ u32 mChildMask;
     /* 504 */ u32 mUnk_504;
-    /* 508 */ u16 mUnk_508;
-    /* 50a */ u16 mUnk_50a;
+    /* 508 */ u16 mStep;
+    /* 50a */ u16 mWaitTimer;
     /* 50c */ u16 mUnk_50c;
-    /* 50e */ u16 mUnk_50e;
+    /* 50e */ u16 mCreateStep;
     /* 510 */ u8 pad_510[2];
-    /* 512 */ u8 mUnk_512;
-    /* 513 */ u8 mUnk_513;
+    /* 512 */ u8 mSoundPending;
+    /* 513 */ u8 mTimeoutLatch;
     /* 514 */ u8 mUnk_514;
     /* 515 */ u8 mUnk_515;
     /* 516 */ u8 mUnk_516;
@@ -93,18 +92,17 @@ public:
     /* 51f */ u8 mUnk_51f;
     /* 520 */ u8 mUnk_520;
     /* 521 */ u8 mUnk_521;
-    /* 522 */ u8 mUnk_522;
-    /* 523 */ s8 mUnk_523;
+    /* 522 */ u8 mKind;
+    /* 523 */ s8 mCurrentFuncStep;
 };
 
 class UnkStruct_0218f678 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0218f678() {
-    }
+    UnkStruct_0218f678() {}
     virtual ~UnkStruct_0218f678() {}
 
     /* 3f4 */ UnkStruct_020391e8 mUnk_3f4;
-    /* 400 */ s32 mUnk_400;
+    /* 400 */ s32 mHomeY;
     /* 404 */ u8 pad_404;
     /* 405 */ s8 mUnk_405;
     /* 406 */ s8 mUnk_406;
@@ -113,13 +111,12 @@ public:
     /* 409 */ u8 pad_409[0xa];
     /* 413 */ u8 mUnk_413;
     /* 414 */ u8 pad_414[8];
-    /* 41c */ UnkStruct_ov123_0218c7c0 *mUnk_41c;
+    /* 41c */ UnkStruct_ov123_0218c7c0 *mParent;
 };
 
 class UnkStruct_0218f564 : public UnkStruct_0218f678 {
 public:
-    UnkStruct_0218f564() {
-    }
+    UnkStruct_0218f564() {}
     virtual ~UnkStruct_0218f564() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -140,30 +137,30 @@ public:
     void func_ov123_0218ed84(u8 a);
     BOOL func_ov123_0218ee40();
     BOOL func_ov123_0218ee64();
-    void func_ov123_0218ef18();
-    BOOL func_ov123_0218ef60(Unk0218f564Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0218f564Fn *a);
 
     /* 420 */ Unk020abcfc mUnk_420;
     /* 48c */ Unk020ab18cA mUnk_48c;
     /* 4a8 */ UnkStruct_02039208 mUnk_4a8;
-    /* 4b8 */ UnkStruct_02039208 mUnk_4b8;
-    /* 4c8 */ Unk0218f564Fn *mUnk_4c8;
-    /* 4cc */ s32 mUnk_4cc;
+    /* 4b8 */ UnkStruct_02039208 mHomePos;
+    /* 4c8 */ Unk0218f564Fn *mCurrentFuncEntry;
+    /* 4cc */ s32 mTargetX;
     /* 4d0 */ u8 mUnk_4d0;
     /* 4d1 */ u8 mUnk_4d1;
     /* 4d2 */ u8 mUnk_4d2;
     /* 4d3 */ u8 mUnk_4d3;
     /* 4d4 */ u8 mUnk_4d4;
     /* 4d5 */ u8 mUnk_4d5;
-    /* 4d6 */ u8 mUnk_4d6;
-    /* 4d7 */ u8 mUnk_4d7;
+    /* 4d6 */ u8 mWaitTimer;
+    /* 4d7 */ u8 mKind;
     /* 4d8 */ u8 mUnk_4d8;
-    /* 4d9 */ u8 mUnk_4d9;
+    /* 4d9 */ u8 mSide;
     /* 4da */ u8 mUnk_4da;
-    /* 4db */ u8 mUnk_4db;
+    /* 4db */ u8 mChildIndex;
     /* 4dc */ u8 mUnk_4dc;
-    /* 4dd */ u8 mUnk_4dd;
-    /* 4de */ s8 mUnk_4de;
+    /* 4dd */ u8 mStep;
+    /* 4de */ s8 mCurrentFuncStep;
     /* 4df */ u8 pad_4df;
 };
 

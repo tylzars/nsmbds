@@ -21,22 +21,22 @@ public:
     virtual s32 func_v41();
     BOOL func_ov121_0218cd6c();
     void func_ov121_0218d088();
-    void func_ov121_0218d10c();
-    BOOL func_ov121_0218d148(Unk0218dfbcFn a);
+    void AdvanceCurrentFunc();
+    BOOL SetCurrentFunc(Unk0218dfbcFn a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ Unk0218dfbcFn mUnk_484;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ s32 mUnk_490;
-    /* 494 */ s32 mUnk_494;
-    /* 498 */ s32 mUnk_498;
-    /* 49c */ s32 mUnk_49c;
+    /* 484 */ Unk0218dfbcFn mCurrentFunc;
+    /* 48c */ s32 mColliderX;
+    /* 490 */ s32 mColliderY;
+    /* 494 */ s32 mColliderWidth;
+    /* 498 */ s32 mColliderHeight;
+    /* 49c */ s32 mPrevBits;
     /* 4a0 */ u32 mUnk_4a0;
     /* 4a4 */ s8 mUnk_4a4;
-    /* 4a5 */ s8 mUnk_4a5;
-    /* 4a6 */ u16 mUnk_4a6;
-    /* 4a8 */ u8 mUnk_4a8;
-    /* 4a9 */ u8 mUnk_4a9;
+    /* 4a5 */ s8 mCurrentFuncStep;
+    /* 4a6 */ u16 mDrawOffsetY;
+    /* 4a8 */ u8 mGroupId;
+    /* 4a9 */ u8 mStartRequested;
     /* 4aa */ u8 pad_4aa[2];
 };
 
@@ -55,19 +55,19 @@ public:
     virtual s32 func_v41();
     BOOL func_ov121_0218d850();
     void func_ov121_0218daf4();
-    void func_ov121_0218db78();
-    BOOL func_ov121_0218dbb4(Unk0218e0e4Fn a);
+    void AdvanceCurrentFunc();
+    BOOL SetCurrentFunc(Unk0218e0e4Fn a);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
-    /* 484 */ Unk0218e0e4Fn mUnk_484;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ s32 mUnk_490;
-    /* 494 */ s32 mUnk_494;
-    /* 498 */ s32 mUnk_498;
+    /* 484 */ Unk0218e0e4Fn mCurrentFunc;
+    /* 48c */ s32 mColliderX;
+    /* 490 */ s32 mColliderY;
+    /* 494 */ s32 mColliderWidth;
+    /* 498 */ s32 mColliderHeight;
     /* 49c */ u32 mUnk_49c;
-    /* 4a0 */ s32 mUnk_4a0;
+    /* 4a0 */ s32 mPrevBits;
     /* 4a4 */ s8 mUnk_4a4;
-    /* 4a5 */ s8 mUnk_4a5;
+    /* 4a5 */ s8 mCurrentFuncStep;
     /* 4a6 */ u8 pad_4a6[2];
 };
 
@@ -83,7 +83,7 @@ public:
 };
 
 extern const s32 data_ov121_0218defc[5];
-extern const s16 data_ov121_0218deec[4][2];
+extern const s16 gVelocityXByIndexAndSide[4][2];
 extern const s32 data_ov121_0218df6c[5];
 extern const s16 data_ov121_0218df5c[4][2];
 extern const Unk0216c014 data_ov121_0218debc;

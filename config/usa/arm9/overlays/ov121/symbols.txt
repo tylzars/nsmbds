@@ -9,8 +9,8 @@ _ZN18UnkStruct_0218dfbc7func_v0Ev kind:function(arm,size=0x274) addr:0x0218c9c0
 _Z19func_ov121_0218cc34P18UnkStruct_020a4820S0_ kind:function(arm,size=0x138) addr:0x0218cc34
 _ZN18UnkStruct_0218dfbc19func_ov121_0218cd6cEv kind:function(arm,size=0x31c) addr:0x0218cd6c
 _ZN18UnkStruct_0218dfbc19func_ov121_0218d088Ev kind:function(arm,size=0x84) addr:0x0218d088
-_ZN18UnkStruct_0218dfbc19func_ov121_0218d10cEv kind:function(arm,size=0x3c) addr:0x0218d10c
-_ZN18UnkStruct_0218dfbc19func_ov121_0218d148EMS_FivE kind:function(arm,size=0xd0) addr:0x0218d148
+_ZN18UnkStruct_0218dfbc18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218d10c
+_ZN18UnkStruct_0218dfbc14SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218d148
 _ZN18UnkStruct_0218dfbc8func_v15Ev kind:function(arm,size=0x38) addr:0x0218d218
 _Z19func_ov121_0218d250v kind:function(arm,size=0x24) addr:0x0218d250
 _Z19func_ov121_0218d274v kind:function(arm,size=0x38) addr:0x0218d274
@@ -25,8 +25,8 @@ _ZN18UnkStruct_0218e0e47func_v0Ev kind:function(arm,size=0x25c) addr:0x0218d4a4
 _Z19func_ov121_0218d700P18UnkStruct_020a4820S0_ kind:function(arm,size=0x150) addr:0x0218d700
 _ZN18UnkStruct_0218e0e419func_ov121_0218d850Ev kind:function(arm,size=0x2a4) addr:0x0218d850
 _ZN18UnkStruct_0218e0e419func_ov121_0218daf4Ev kind:function(arm,size=0x84) addr:0x0218daf4
-_ZN18UnkStruct_0218e0e419func_ov121_0218db78Ev kind:function(arm,size=0x3c) addr:0x0218db78
-_ZN18UnkStruct_0218e0e419func_ov121_0218dbb4EMS_FivE kind:function(arm,size=0xd0) addr:0x0218dbb4
+_ZN18UnkStruct_0218e0e418AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0218db78
+_ZN18UnkStruct_0218e0e414SetCurrentFuncEMS_FivE kind:function(arm,size=0xd0) addr:0x0218dbb4
 _ZN18UnkStruct_0218e0e48func_v15Ev kind:function(arm,size=0x38) addr:0x0218dc84
 _Z19func_ov121_0218dcbcv kind:function(arm,size=0x24) addr:0x0218dcbc
 _Z19func_ov121_0218dce0v kind:function(arm,size=0x38) addr:0x0218dce0
@@ -40,7 +40,7 @@ _Z19func_ov121_0218de90v kind:function(arm,size=0x2c) addr:0x0218de90
 data_ov121_0218debc kind:data(any) addr:0x0218debc
 data_ov121_0218decc kind:data(any) addr:0x0218decc
 data_ov121_0218dedc kind:data(any) addr:0x0218dedc
-data_ov121_0218deec kind:data(any) addr:0x0218deec
+gVelocityXByIndexAndSide kind:data(any) addr:0x0218deec
 data_ov121_0218defc kind:data(any) addr:0x0218defc
 data_ov121_0218df10 kind:data(word[7]) addr:0x0218df10
 data_ov121_0218df2c kind:data(any) addr:0x0218df2c
