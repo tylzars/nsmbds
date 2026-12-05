@@ -1954,24 +1954,23 @@ data_ov128_021006c4 kind:data(any) addr:0x021006c4
 @4813 kind:data(any) addr:0x021006e8 local
 data_ov128_021006f0 kind:data(any) addr:0x021006f0
 data_ov128_021006fc kind:data(any) addr:0x021006fc
-data_ov128_02100718 kind:data(word[38]) addr:0x02100718
-data_ov128_021007b0 kind:data(any) addr:0x021007b0
-data_ov128_021007b8 kind:data(any) addr:0x021007b8
-data_ov128_021007c0 kind:data(any) addr:0x021007c0
-data_ov128_021007c8 kind:data(any) addr:0x021007c8
-data_ov128_021007d0 kind:data(any) addr:0x021007d0
-data_ov128_021007d8 kind:data(any) addr:0x021007d8
-data_ov128_021007e0 kind:data(any) addr:0x021007e0
-data_ov128_021007e8 kind:data(any) addr:0x021007e8
-data_ov128_021007f0 kind:data(any) addr:0x021007f0
-data_ov128_021007f8 kind:data(any) addr:0x021007f8
-data_ov128_02100800 kind:data(any) addr:0x02100800
-data_ov128_02100808 kind:data(any) addr:0x02100808
+@4724 kind:data(any) addr:0x021007b0 local
+@4736 kind:data(any) addr:0x021007b8 local
+@4744 kind:data(any) addr:0x021007c0 local
+@4720 kind:data(any) addr:0x021007c8 local
+@4740 kind:data(any) addr:0x021007d0 local
+@4726 kind:data(any) addr:0x021007d8 local
+@4718 kind:data(any) addr:0x021007e0 local
+@4738 kind:data(any) addr:0x021007e8 local
+@4722 kind:data(any) addr:0x021007f0 local
+@4734 kind:data(any) addr:0x021007f8 local
+@4732 kind:data(any) addr:0x02100800 local
+@4742 kind:data(any) addr:0x02100808 local
 data_ov128_02100810 kind:data(any) addr:0x02100810
-data_ov128_02100818 kind:data(any) addr:0x02100818
-data_ov128_02100820 kind:data(any) addr:0x02100820
+@4730 kind:data(any) addr:0x02100818 local
+@4728 kind:data(any) addr:0x02100820 local
 data_ov128_02100828 kind:data(any) addr:0x02100828
-_ZTV18UnkStruct_020ee5b0 kind:data(any) addr:0x0210083c
+_ZTV18UnkStruct_020ee5b0 kind:data(word[40]) addr:0x0210083c
 @4898 kind:data(any) addr:0x021008dc local
 @4928 kind:data(any) addr:0x021008e4 local
 @4920 kind:data(any) addr:0x021008ec local
@@ -2422,7 +2421,7 @@ v1$4862 kind:bss(size=0x10) addr:0x0210650c local
 data_ov128_0210651c kind:bss addr:0x0210651c
 data_ov128_02106534 kind:bss addr:0x02106534
 data_ov128_0210654c kind:bss addr:0x0210654c
-data_ov128_0210656c kind:bss addr:0x0210656c
+data_ov128_0210656c kind:bss(size=0x20) addr:0x0210656c
 data_ov128_0210658c kind:bss addr:0x0210658c
 data_ov128_02106590 kind:bss addr:0x02106590
 data_ov128_02106594 kind:bss addr:0x02106594
