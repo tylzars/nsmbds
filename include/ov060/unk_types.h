@@ -34,7 +34,8 @@ struct Unk021734f4B {
 
 class UnkStruct_ov060_021726c0 {
 public:
-    void func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, UnkStruct_020391e8 *d);
+    void func_ov060_021726c0(UnkStruct_02039208 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c,
+                             UnkStruct_020391e8 *d);
     void func_ov060_02172958();
     BOOL func_ov060_021729a4();
 
@@ -42,7 +43,7 @@ public:
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
     /* 10 */ u32 mUnk_10;
-    /* 14 */ u32 mUnk_14;
+    /* 14 */ u32 mTexPlttBase;
     /* 18 */ Unk0200ace4 mUnk_18;
 };
 

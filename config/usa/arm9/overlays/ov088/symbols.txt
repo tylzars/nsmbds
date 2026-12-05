@@ -4,8 +4,8 @@ _ZN18UnkStruct_020daf10D1Ev kind:function(arm,size=0x20) addr:0x0217dc98
 _Z19func_ov088_0217dcb8v kind:function(arm,size=0x20) addr:0x0217dcb8
 _ZN18UnkStruct_02181f4419func_ov088_0217dcd8Ei kind:function(arm,size=0xa4) addr:0x0217dcd8
 _ZN18UnkStruct_02181f4419func_ov088_0217dd7cEv kind:function(arm,size=0x70) addr:0x0217dd7c
-_ZN18UnkStruct_02181f4419func_ov088_0217ddecEv kind:function(arm,size=0x7c) addr:0x0217ddec
-_ZN18UnkStruct_02181f4419func_ov088_0217de68Ei kind:function(arm,size=0x2c) addr:0x0217de68
+_ZN18UnkStruct_02181f4412AdvanceStateEv kind:function(arm,size=0x7c) addr:0x0217ddec
+_ZN18UnkStruct_02181f448SetStateEi kind:function(arm,size=0x2c) addr:0x0217de68
 _ZN18UnkStruct_02181f4419func_ov088_0217de94Ev kind:function(arm,size=0x80) addr:0x0217de94
 _ZN18UnkStruct_02181f4419func_ov088_0217df14Ev kind:function(arm,size=0x28) addr:0x0217df14
 _ZN18UnkStruct_02181f4419func_ov088_0217df3cEv kind:function(arm,size=0x3c) addr:0x0217df3c
@@ -51,8 +51,8 @@ _ZN18UnkStruct_021821b419func_ov088_0217ef5cEv kind:function(arm,size=0x118) add
 _ZN18UnkStruct_021821b419func_ov088_0217f074Ev kind:function(arm,size=0x3c) addr:0x0217f074
 _ZN18UnkStruct_021821b419func_ov088_0217f0b0Ev kind:function(arm,size=0x34) addr:0x0217f0b0
 _ZN18UnkStruct_021821b419func_ov088_0217f0e4Ev kind:function(arm,size=0x6c) addr:0x0217f0e4
-_ZN18UnkStruct_021821b419func_ov088_0217f150Ei kind:function(arm,size=0x34) addr:0x0217f150
-_ZN18UnkStruct_021821b419func_ov088_0217f184EMS_FiiEi kind:function(arm,size=0xd4) addr:0x0217f184
+_ZN18UnkStruct_021821b418AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x0217f150
+_ZN18UnkStruct_021821b414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x0217f184
 _ZN18UnkStruct_021821b419func_ov088_0217f258Ev kind:function(arm,size=0xa8) addr:0x0217f258
 _ZN18UnkStruct_021821b419func_ov088_0217f300Ev kind:function(arm,size=0x4) addr:0x0217f300
 _ZN18UnkStruct_021821b48func_v15Ev kind:function(arm,size=0x50) addr:0x0217f304
@@ -74,8 +74,8 @@ _ZN18UnkStruct_021822f419func_ov088_0217fd2cEi kind:function(arm,size=0x30c) add
 _ZN18UnkStruct_021822f419func_ov088_02180038Ei kind:function(arm,size=0xd4) addr:0x02180038
 _ZN18UnkStruct_021822f419func_ov088_0218010cEs kind:function(arm,size=0x5c) addr:0x0218010c
 _ZN18UnkStruct_021822f419func_ov088_02180168EPiS0_S0_ kind:function(arm,size=0x130) addr:0x02180168
-_ZN18UnkStruct_021822f419func_ov088_02180298Ei kind:function(arm,size=0x3c) addr:0x02180298
-_ZN18UnkStruct_021822f419func_ov088_021802d4EMS_FiiEi kind:function(arm,size=0xe4) addr:0x021802d4
+_ZN18UnkStruct_021822f418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02180298
+_ZN18UnkStruct_021822f414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x021802d4
 _ZN18UnkStruct_021822f48func_v15Ev kind:function(arm,size=0x10) addr:0x021803b8
 _Z19func_ov088_021803c8v kind:function(arm,size=0x18) addr:0x021803c8
 _Z19func_ov088_021803e0v kind:function(arm,size=0x48) addr:0x021803e0
@@ -91,8 +91,8 @@ _ZN18UnkStruct_0218245419func_ov088_021807d0Ei kind:function(arm,size=0x128) add
 _ZN18UnkStruct_0218245419func_ov088_021808f8Ei kind:function(arm,size=0x100) addr:0x021808f8
 _ZN18UnkStruct_0218245419func_ov088_021809f8Ei kind:function(arm,size=0xbc) addr:0x021809f8
 _ZN18UnkStruct_0218245419func_ov088_02180ab4Ev kind:function(arm,size=0x40) addr:0x02180ab4
-_ZN18UnkStruct_0218245419func_ov088_02180af4Ei kind:function(arm,size=0x34) addr:0x02180af4
-_ZN18UnkStruct_0218245419func_ov088_02180b28EMS_FiiEi kind:function(arm,size=0xd4) addr:0x02180b28
+_ZN18UnkStruct_0218245418AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02180af4
+_ZN18UnkStruct_0218245414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02180b28
 _Z19func_ov088_02180bfcv kind:function(arm,size=0x7c) addr:0x02180bfc
 _ZN12Unk0218258cA19func_ov088_02180c78EP18UnkStruct_02039208 kind:function(arm,size=0x24) addr:0x02180c78
 _ZN12Unk0218258cA19func_ov088_02180c9cEii kind:function(arm,size=0x48) addr:0x02180c9c
@@ -176,8 +176,8 @@ data_ov088_02182560 kind:data(any) addr:0x02182560
 data_ov088_02182568 kind:data(any) addr:0x02182568
 data_ov088_02182570 kind:data(any) addr:0x02182570
 data_ov088_02182578 kind:data(any) addr:0x02182578 ambiguous
-data_ov088_021826a0 kind:bss addr:0x021826a0
-data_ov088_021826d0 kind:bss(size=0x30) addr:0x021826d0
+gStateEnterFuncsOv088 kind:bss addr:0x021826a0
+gStateAdvanceFuncsOv088 kind:bss(size=0x30) addr:0x021826d0
 _ZGVv3$6338 kind:bss addr:0x02182700 local
 @6341 kind:bss addr:0x02182704 local
 v3$6338 kind:bss addr:0x02182710 local

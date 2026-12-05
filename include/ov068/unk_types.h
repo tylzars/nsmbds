@@ -43,12 +43,12 @@ public:
     BOOL func_ov068_02176f04(s32 a);
     BOOL func_ov068_0217731c(s32 a);
     void func_ov068_02177454(s32 a);
-    BOOL func_ov068_021774b8(Unk02179194Fn a, s32 b);
+    BOOL SetCurrentFunc(Unk02179194Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;
-    /* 52c */ Unk02179194Fn mUnk_52c;
-    /* 534 */ Unk02179194Fn mUnk_534;
+    /* 52c */ Unk02179194Fn mCurrentFunc;
+    /* 534 */ Unk02179194Fn mPrevFunc;
     /* 53c */ Unk020a47a0 mUnk_53c;
     /* 558 */ Unk0216c014 mUnk_558;
     /* 564 */ Unk0216c014 mUnk_564;
@@ -57,7 +57,7 @@ public:
     /* 57e */ u16 mUnk_57e;
     /* 580 */ u8 mUnk_580;
     /* 581 */ u8 mUnk_581;
-    /* 582 */ s8 mUnk_582;
+    /* 582 */ s8 mCurrentFuncStep;
     /* 583 */ u8 pad_583[1];
 };
 
@@ -128,15 +128,15 @@ public:
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov068_02177ba4(s32 a);
     BOOL func_ov068_02177cb0(s32 a);
-    void func_ov068_02178008(s32 a);
-    BOOL func_ov068_02178044(Unk021792e4Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk021792e4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ Unk021792e4Fn mUnk_49c;
+    /* 49c */ Unk021792e4Fn mCurrentFunc;
     /* 4a4 */ UnkStruct_02039208 mUnk_4a4;
     /* 4b4 */ UnkStruct_020030d8 mUnk_4b4[64];
     /* 7b4 */ s32 mUnk_7b4;
-    /* 7b8 */ s8 mUnk_7b8;
+    /* 7b8 */ s8 mCurrentFuncStep;
     /* 7b9 */ u8 mUnk_7b9;
     /* 7ba */ u8 mUnk_7ba;
     /* 7bb */ u8 mUnk_7bb;
@@ -182,20 +182,20 @@ public:
     BOOL func_ov068_02178b9c(s32 a);
     BOOL func_ov068_02178c78(s32 a);
     void func_ov068_02178d24();
-    void func_ov068_02178d5c(s32 a);
-    BOOL func_ov068_02178dc4(Unk02179434Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk02179434Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02019948 mUnk_49c;
     /* 52c */ UnkStruct_02018c3c mUnk_52c;
     /* 558 */ UnkStruct_02018f28 mUnk_558;
     /* 570 */ u8 pad_570[8];
-    /* 578 */ Unk02179434Fn mUnk_578;
+    /* 578 */ Unk02179434Fn mCurrentFunc;
     /* 580 */ Unk020a47a0 mUnk_580;
     /* 59c */ s16 mUnk_59c;
     /* 59e */ u8 mUnk_59e;
     /* 59f */ u8 mUnk_59f;
-    /* 5a0 */ s8 mUnk_5a0;
+    /* 5a0 */ s8 mCurrentFuncStep;
     /* 5a1 */ u8 pad_5a1[3];
 };
 

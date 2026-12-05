@@ -52,8 +52,8 @@ _ZN18UnkStruct_0214539c19func_ov034_021449c4Ev kind:function(arm,size=0xa8) addr
 _ZN18UnkStruct_0214539c19func_ov034_02144a6cEi kind:function(arm,size=0x19c) addr:0x02144a6c
 _ZN18UnkStruct_0214539c19func_ov034_02144c08Ei kind:function(arm,size=0x164) addr:0x02144c08
 _ZN18UnkStruct_0214539c19func_ov034_02144d6cEv kind:function(arm,size=0xa8) addr:0x02144d6c
-_ZN18UnkStruct_0214539c19func_ov034_02144e14Ev kind:function(arm,size=0x48) addr:0x02144e14
-_ZN18UnkStruct_0214539c19func_ov034_02144e5cEPMS_FivE kind:function(arm,size=0x8c) addr:0x02144e5c
+_ZN18UnkStruct_0214539c27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02144e14
+_ZN18UnkStruct_0214539c14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02144e5c
 _Z19func_ov034_02144ee8v kind:function(arm,size=0x34) addr:0x02144ee8
 _Z19func_ov034_02144f1cv kind:function(arm,size=0x30) addr:0x02144f1c
 data_ov034_02144f4c kind:data(any) addr:0x02144f4c

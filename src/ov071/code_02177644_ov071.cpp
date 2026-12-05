@@ -27,13 +27,13 @@ UnkStruct_0201325c *func_ov071_02177c84(void) {
 BOOL func_ov071_02177c54(void) {
     func_02009c64(0x501, 0);
     func_02009c64(0x500, 0);
-    return 1;
+    return TRUE;
 }
 
 UnkStruct_02177be4::UnkStruct_02177be4() {
     Unk02177be4Fn v1 = 0;
-    mUnk_4b8 = v1;
-    mUnk_4c0 = v1;
+    mCurrentFunc = v1;
+    mPrevFunc = v1;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;
     mUnk_ec.z = 0x1000;
@@ -87,41 +87,41 @@ s32 UnkStruct_02177be4::func_v9() {
 }
 
 BOOL UnkStruct_02177be4::func_v20() {
-    func_ov071_02177798(0);
+    AdvanceCurrentFuncOrDefault(0);
     mUnk_3f4.func_02019138();
     func_ov000_0209adb0(2);
     return 1;
 }
 
-BOOL UnkStruct_02177be4::func_ov071_02177800(Unk02177be4Fn a, s32 b) {
-    if (mUnk_4b8 != a) {
-        if (mUnk_4b8 != 0) {
-            mUnk_4d0 = -1;
-            (this->*mUnk_4b8)(b);
+BOOL UnkStruct_02177be4::SetCurrentFunc(Unk02177be4Fn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_4c0 = mUnk_4b8;
-        mUnk_4b8 = a;
-        mUnk_4d0 = 0;
-        (this->*mUnk_4b8)(b);
+        mPrevFunc = mCurrentFunc;
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_02177be4::func_ov071_02177798(s32 a) {
-    if (mUnk_4b8 == 0) {
-        func_ov071_02177800(&UnkStruct_02177be4::func_ov071_02177644, 0);
+void UnkStruct_02177be4::AdvanceCurrentFuncOrDefault(s32 a) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc(&UnkStruct_02177be4::func_ov071_02177644, 0);
     }
-    (this->*mUnk_4b8)(a);
+    (this->*mCurrentFunc)(a);
 }
 
 BOOL UnkStruct_02177be4::func_ov071_02177644(s32 a) {
     UnkStruct_02039208 v1 = data_ov000_020ca918;
     UnkStruct_020391e8 v2;
-    s8 v3 = mUnk_4d0;
+    s8 v3 = mCurrentFuncStep;
     if (v3 != -1) {
         switch (v3) {
             case 0:
-                mUnk_4d0 = v3 + 1;
+                mCurrentFuncStep = v3 + 1;
                 break;
             default:
                 v2.mUnk_04 = v1.x - mUnk_5c.x;
@@ -140,5 +140,5 @@ BOOL UnkStruct_02177be4::func_ov071_02177644(s32 a) {
                 break;
         }
     }
-    return 1;
+    return TRUE;
 }

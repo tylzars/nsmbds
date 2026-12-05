@@ -72,7 +72,7 @@ void UnkStruct_0217bac8::func_v67() {
 }
 
 BOOL UnkStruct_0217bac8::func_v20() {
-    func_ov079_0217b968();
+    AdvanceCurrentFuncOrDefault();
     if (mUnk_e1c == 2) {
         if (mUnk_e24 == 0) {
             func_ov000_0209adb0(0);

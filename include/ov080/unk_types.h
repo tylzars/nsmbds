@@ -74,8 +74,8 @@ public:
     BOOL func_ov080_0217b2a8();
     BOOL func_ov080_0217b38c();
     void func_ov080_0217b3cc();
-    void func_ov080_0217b778();
-    BOOL func_ov080_0217b7c0(Unk021799c0Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk021799c0Fn *a);
 
     /* 4bc */ Unk021799c0A mUnk_4bc;
     /* 5a0 */ s32 mUnk_5a0;
@@ -83,7 +83,7 @@ public:
     /* 5a8 */ s32 mUnk_5a8;
     /* 5ac */ s32 mUnk_5ac;
     /* 5b0 */ UnkStruct_02039208 mUnk_5b0;
-    /* 5c0 */ Unk021799c0Fn *mUnk_5c0;
+    /* 5c0 */ Unk021799c0Fn *mCurrentFuncEntry;
     /* 5c4 */ s32 mUnk_5c4;
     /* 5c8 */ s32 mUnk_5c8;
     /* 5cc */ s32 mUnk_5cc;
@@ -112,7 +112,7 @@ public:
     /* 604 */ u8 mUnk_604;
     /* 605 */ u8 mUnk_605;
     /* 606 */ u8 mUnk_606;
-    /* 607 */ s8 mUnk_607;
+    /* 607 */ s8 mCurrentFuncStep;
 };
 
 class UnkStruct_0217b918 : public UnkStruct_020986e0 {
@@ -125,11 +125,11 @@ public:
     void func_ov080_0217bc84(UnkStruct_021284e8 *a, s32 b);
     UnkStruct_0201325c *func_ov080_0217bd28(UnkStruct_021284e8 *a);
     BOOL func_ov080_0217be58(UnkStruct_021284e8 *a);
-    void func_ov080_0217bec8();
-    BOOL func_ov080_0217bf10(Unk0217b918Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0217b918Fn *a);
 
     /* 3f4 */ UnkStruct_02039208 mUnk_3f4;
-    /* 404 */ Unk0217b918Fn *mUnk_404;
+    /* 404 */ Unk0217b918Fn *mCurrentFuncEntry;
     /* 408 */ u16 mUnk_408;
     /* 40a */ u16 mUnk_40a;
     /* 40c */ u16 mUnk_40c;
@@ -137,7 +137,7 @@ public:
     /* 40f */ u8 mUnk_40f;
     /* 410 */ u8 mUnk_410;
     /* 411 */ u8 pad_411[2];
-    /* 413 */ s8 mUnk_413;
+    /* 413 */ s8 mCurrentFuncStep;
 };
 
 class UnkStruct_020a4820;
@@ -161,10 +161,10 @@ public:
     BOOL func_ov080_0217cad0();
     BOOL func_ov080_0217cb80();
     void func_ov080_0217d0dc();
-    void func_ov080_0217d134();
-    BOOL func_ov080_0217d17c(Unk0217bff0Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(Unk0217bff0Fn *a);
 
-    /* 4bc */ Unk0217bff0Fn *mUnk_4bc;
+    /* 4bc */ Unk0217bff0Fn *mCurrentFuncEntry;
     /* 4c0 */ u8 pad_4c0[4];
     /* 4c4 */ u16 mUnk_4c4;
     /* 4c6 */ u16 mUnk_4c6;
@@ -177,7 +177,7 @@ public:
     /* 4d4 */ u16 mUnk_4d4;
     /* 4d6 */ u16 mUnk_4d6;
     /* 4d8 */ u8 mUnk_4d8;
-    /* 4d9 */ s8 mUnk_4d9;
+    /* 4d9 */ s8 mCurrentFuncStep;
 };
 
 extern const s32 data_ov080_0217d26c[2];

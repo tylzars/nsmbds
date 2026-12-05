@@ -37,8 +37,7 @@ class UnkStruct_020986e0;
 
 class UnkStruct_0209ae88 {
 public:
-    UnkStruct_0209ae88() {
-    }
+    UnkStruct_0209ae88() {}
     virtual ~UnkStruct_0209ae88() {}
 
     /* 04 */ s32 mUnk_04;
@@ -327,7 +326,7 @@ public:
     /* 3ef */ u8 mUnk_3ef;
     /* 3f0 */ u8 mUnk_3f0;
     /* 3f1 */ u8 mUnk_3f1;
-    /* 3f2 */ s8 mUnk_3f2;
+    /* 3f2 */ s8 mCurrentFuncStep;
     /* 3f3 */ u8 mUnk_3f3;
 };
 
@@ -459,8 +458,7 @@ union Unk0209bf10D {
     u8 mUnk_00b[2];
 };
 
-extern "C" {
-}
+extern "C" {}
 
 void func_ov000_0209c350(void);
 void func_ov000_0209c2f8(s32 a);

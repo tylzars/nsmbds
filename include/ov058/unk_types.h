@@ -12,8 +12,7 @@ typedef BOOL (UnkStruct_021737bc::*Unk021737bcFn)();
 
 class UnkStruct_02173694 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02173694() {
-    }
+    UnkStruct_02173694() {}
     virtual ~UnkStruct_02173694() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -25,37 +24,36 @@ public:
     BOOL func_ov058_02172b4c();
     BOOL func_ov058_02172c9c();
     BOOL func_ov058_02172dd8();
-    void func_ov058_0217309c();
-    BOOL func_ov058_021730d8(Unk02173694Fn a);
+    void AdvanceCurrentFunc();
+    BOOL SetCurrentFunc(Unk02173694Fn a);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ Unk02173694Fn mUnk_49c;
-    /* 4a4 */ Unk02173694Fn mUnk_4a4;
+    /* 49c */ Unk02173694Fn mCurrentFunc;
+    /* 4a4 */ Unk02173694Fn mPrevFunc;
     /* 4ac */ s32 mUnk_4ac;
     /* 4b0 */ s32 mUnk_4b0;
     /* 4b4 */ u8 mUnk_4b4;
     /* 4b5 */ u8 mUnk_4b5;
     /* 4b6 */ u8 mUnk_4b6;
-    /* 4b7 */ s8 mUnk_4b7;
+    /* 4b7 */ s8 mCurrentFuncStep;
 };
 
 class UnkStruct_021737bc : public UnkStruct_020986e0 {
 public:
-    UnkStruct_021737bc() {
-    }
+    UnkStruct_021737bc() {}
     virtual ~UnkStruct_021737bc() {}
     virtual s32 func_v0();
     virtual s32 func_v6();
     BOOL func_ov058_021732d4();
     s32 func_ov058_02173424(UnkStruct_020986e0 *a);
-    void func_ov058_021734f4();
-    BOOL func_ov058_02173528(Unk021737bcFn a);
+    void AdvanceCurrentFunc();
+    BOOL SetCurrentFunc(Unk021737bcFn a);
 
-    /* 3f4 */ Unk021737bcFn mUnk_3f4;
+    /* 3f4 */ Unk021737bcFn mCurrentFunc;
     /* 3fc */ s32 mUnk_3fc;
     /* 400 */ u16 mUnk_400;
     /* 402 */ u8 mUnk_402;
-    /* 403 */ s8 mUnk_403;
+    /* 403 */ s8 mCurrentFuncStep;
 };
 
 extern const s32 data_ov058_02173630[2];

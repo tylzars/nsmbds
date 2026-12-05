@@ -22,7 +22,7 @@ s32 UnkStruct_02148934::func_v9() {
 }
 
 BOOL UnkStruct_02148934::func_v20() {
-    func_ov048_02147abc(0);
+    AdvanceCurrentFunc(0);
     mUnk_48c.mUnk_4c = mUnk_500;
     mUnk_48c.func_v2();
     func_ov000_0209adb0(0);
@@ -41,17 +41,17 @@ s32 UnkStruct_02148934::func_v0() {
     mUnk_505 = 0;
     mUnk_500 = 0;
     mUnk_502 = mUnk_500;
-    mUnk_3f4 = 0;
-    func_ov048_02147af0((Unk02148934Fn) &UnkStruct_02148934::func_ov048_02147948, 0);
+    mCurrentFunc = 0;
+    SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_02147948, 0);
     mUnk_48c.func_0201bd60(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, 0);
     mUnk_48c.func_0201c080();
     return 1;
 }
 
 BOOL UnkStruct_02148934::func_ov048_021478e0(s32 a) {
-    s8 v1 = mUnk_504;
+    s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_504 = v1 + 1;
+        mCurrentFuncStep = v1 + 1;
         mUnk_dc.x = 0;
         mUnk_dc.y = -0x2000;
         mUnk_dc.z = 0;
@@ -64,17 +64,17 @@ BOOL UnkStruct_02148934::func_ov048_021478e0(s32 a) {
 }
 
 BOOL UnkStruct_02148934::func_ov048_02147948(s32 a) {
-    s8 v1 = mUnk_504;
+    s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_504 = v1 + 1;
+        mCurrentFuncStep = v1 + 1;
     } else if (v1 != -1) {
         mUnk_500 = mUnk_500 + mUnk_505;
         if (mUnk_500 <= -0x2a00) {
             mUnk_500 = -0x2a00;
-            func_ov048_02147af0((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
         } else if (mUnk_500 >= 0x2a00) {
             mUnk_500 = 0x2a00;
-            func_ov048_02147af0((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
+            SetCurrentFunc((Unk02148934Fn) &UnkStruct_02148934::func_ov048_021478e0, 0);
         }
         mUnk_9c.mUnk_08 = mUnk_500;
         func_ov048_02147a34();
@@ -113,21 +113,21 @@ void UnkStruct_02148934::func_ov048_02147a34() {
     mUnk_505 = v5;
 }
 
-void UnkStruct_02148934::func_ov048_02147abc(s32 a) {
-    (this->*mUnk_3f4)(a);
+void UnkStruct_02148934::AdvanceCurrentFunc(s32 a) {
+    (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_02148934::func_ov048_02147af0(Unk02148934Fn a, s32 b) {
-    if (mUnk_3f4 != a) {
-        if (mUnk_3f4 != 0) {
-            mUnk_504 = -1;
-            (this->*mUnk_3f4)(b);
+BOOL UnkStruct_02148934::SetCurrentFunc(Unk02148934Fn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_3f4 = a;
-        mUnk_504 = 0;
-        (this->*mUnk_3f4)(b);
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 UnkStruct_02148934::func_v15() {

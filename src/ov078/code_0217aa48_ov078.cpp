@@ -13,7 +13,7 @@
 #include "main/code_02010094.h"
 
 s32 UnkStruct_0217b4d4::func_v6() {
-    func_ov078_0217b0d0();
+    AdvanceCurrentFuncOrDefault();
     func_ov078_0217afac();
     func_ov078_0217ab34();
     return TRUE;
@@ -47,14 +47,14 @@ s32 UnkStruct_0217b4d4::func_v0() {
     mUnk_420 = 0;
     mUnk_421 = 0;
     mUnk_41e = 0;
-    func_ov078_0217b118(&data_ov078_0217b5f0);
+    SetCurrentFunc(&data_ov078_0217b5f0);
     return TRUE;
 }
 
 BOOL UnkStruct_0217b4d4::func_ov078_0217ac18() {
-    s8 v1 = mUnk_426;
+    s8 v1 = mCurrentFuncStep;
     if (v1 == 0) {
-        mUnk_426 = v1 + 1;
+        mCurrentFuncStep = v1 + 1;
         mUnk_418 = 0;
         mUnk_41a = 0;
         mUnk_41c = 0;
@@ -176,22 +176,22 @@ BOOL UnkStruct_0217b4d4::func_ov078_0217b060(UnkStruct_020986e0 *a) {
     return FALSE;
 }
 
-void UnkStruct_0217b4d4::func_ov078_0217b0d0() {
-    if (mUnk_404 == 0) {
-        func_ov078_0217b118(&data_ov078_0217b5f0);
+void UnkStruct_0217b4d4::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&data_ov078_0217b5f0);
     }
-    (this->*(*mUnk_404))();
+    (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217b4d4::func_ov078_0217b118(Unk0217b4d4Fn *a) {
-    if (mUnk_404 != a) {
-        if (mUnk_404 != 0) {
-            mUnk_426 = -1;
-            (this->*(*mUnk_404))();
+BOOL UnkStruct_0217b4d4::SetCurrentFunc(Unk0217b4d4Fn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
         }
-        mUnk_404 = a;
-        mUnk_426 = 0;
-        (this->*(*mUnk_404))();
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
 }

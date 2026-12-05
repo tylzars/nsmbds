@@ -2,8 +2,8 @@
 
 static inline void func_ov059_021727e0_inline(Unk021727e0A *b) {
     Unk021727e0A *a = b;
-    reg_G3_TEXIMAGE_PARAM = a->mUnk_00;
-    reg_G3_TEXPLTT_BASE = a->mUnk_04;
+    reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
 
 void Unk0217472cA::func_ov059_021727e0(s32 a) {

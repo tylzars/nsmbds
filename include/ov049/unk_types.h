@@ -67,8 +67,7 @@ class UnkStruct_020a4820;
 
 class UnkStruct_02148004 : public UnkStruct_021256bc {
 public:
-    UnkStruct_02148004() {
-    }
+    UnkStruct_02148004() {}
     virtual ~UnkStruct_02148004() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -88,21 +87,21 @@ public:
     void func_ov049_02147c94(UnkStruct_020391e8 *a, s32 b);
     void func_ov049_02147ce4();
     void func_ov049_02147d08();
-    void func_ov049_02147d70(s32 a);
-    BOOL func_ov049_02147da4(Unk02148004Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk02148004Fn a, s32 b);
     void func_ov049_02147e78();
     void func_ov049_02147ea8();
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];
     /* 544 */ UnkStruct_ov049_02146c60 mUnk_544;
     /* 578 */ Unk02148004FnB mUnk_578;
-    /* 580 */ Unk02148004Fn mUnk_580;
+    /* 580 */ Unk02148004Fn mCurrentFunc;
     /* 588 */ s32 mUnk_588;
     /* 58c */ s32 mUnk_58c;
     /* 590 */ s32 mUnk_590;
     /* 594 */ s32 mUnk_594;
     /* 598 */ s16 mUnk_598;
-    /* 59a */ s8 mUnk_59a;
+    /* 59a */ s8 mCurrentFuncStep;
     /* 59b */ u8 mUnk_59b;
     /* 59c */ u8 mUnk_59c;
     /* 59d */ u8 mUnk_59d;

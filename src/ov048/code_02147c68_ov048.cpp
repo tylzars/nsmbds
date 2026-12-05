@@ -24,24 +24,24 @@ BOOL func_ov048_02148680(void) {
     return 1;
 }
 
-BOOL UnkStruct_02148a5c::func_ov048_021485f4(void *a) {
-    if (mUnk_3f4 != a) {
-        if (mUnk_3f4 != 0) {
-            mUnk_4d8 = -1;
-            (this->*(*mUnk_3f4))();
+BOOL UnkStruct_02148a5c::SetCurrentFunc(void *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
         }
-        mUnk_3f4 = (Unk02148a5cFn *) a;
-        mUnk_4d8 = 0;
-        (this->*(*mUnk_3f4))();
+        mCurrentFuncEntry = (Unk02148a5cFn *) newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
     }
-    return 1;
+    return TRUE;
 }
 
-void UnkStruct_02148a5c::func_ov048_021485ac() {
-    if (mUnk_3f4 == 0) {
-        func_ov048_021485f4(&data_ov048_02148b80);
+void UnkStruct_02148a5c::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&data_ov048_02148b80);
     }
-    (this->*(*mUnk_3f4))();
+    (this->*(*mCurrentFuncEntry))();
 }
 
 void UnkStruct_02148a5c::func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
@@ -134,13 +134,13 @@ void UnkStruct_02148a5c::func_ov048_02148238() {
 }
 
 BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
-    if (mUnk_4d8 == 0) {
-        mUnk_4d8 = mUnk_4d8 + 1;
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_4ca = 0;
         mUnk_cc.y = 0;
         mUnk_4cc = 4;
         mUnk_4ce = 0;
-    } else if (mUnk_4d8 != -1) {
+    } else if (mCurrentFuncStep != -1) {
         if (mUnk_4ca == 0) {
             if (mUnk_4ce != 0) {
                 mUnk_4ce = mUnk_4ce - 1;
@@ -222,7 +222,7 @@ s32 UnkStruct_02148a5c::func_v0() {
     for (u8 i = 0; i < 8; i++) {
         mUnk_488[i] = 0;
     }
-    func_ov048_021485f4(&data_ov048_02148b80);
+    SetCurrentFunc(&data_ov048_02148b80);
     return 1;
 }
 
@@ -230,7 +230,7 @@ BOOL UnkStruct_02148a5c::func_v20() {
     if (mUnk_4ca != 0) {
         mUnk_4ca = mUnk_4ca - 1;
     }
-    func_ov048_021485ac();
+    AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     if (mUnk_3d2 != 0) {
         mUnk_3d2 = mUnk_3d2 - 1;

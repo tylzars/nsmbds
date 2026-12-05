@@ -13,7 +13,7 @@
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 s32 UnkStruct_0217895c::func_v6() {
-    func_ov066_02175f34();
+    AdvanceCurrentFuncOrDefault();
     func_ov066_02175a7c();
     return TRUE;
 }
@@ -41,19 +41,19 @@ s32 UnkStruct_0217895c::func_v0() {
     mUnk_40d = v1 >> 8;
     mUnk_11d = 0;
     mUnk_3b4 = 1;
-    func_ov066_02175f7c(&data_ov066_02178c20);
+    SetCurrentFunc(&data_ov066_02178c20);
     return TRUE;
 }
 
 BOOL UnkStruct_0217895c::func_ov066_02175b64() {
-    if (mUnk_410 == 0) {
-        mUnk_410++;
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep++;
         mUnk_408 = 0;
         mUnk_40a = 0;
         mUnk_2cc = 0;
         mUnk_400 = 0;
         mUnk_404 = 0;
-    } else if (mUnk_410 != -1) {
+    } else if (mCurrentFuncStep != -1) {
         mUnk_3f8 = (UnkStruct_020986e0 *) func_0204d6a8(mUnk_400);
         if (func_020202a0() == 1) {
             UnkStruct_021284e8 *v1 = func_020205ec();
@@ -171,22 +171,22 @@ BOOL UnkStruct_0217895c::func_ov066_02175ec4(UnkStruct_021284e8 *a) {
     return FALSE;
 }
 
-void UnkStruct_0217895c::func_ov066_02175f34() {
-    if (mUnk_3f4 == 0) {
-        func_ov066_02175f7c(&data_ov066_02178c20);
+void UnkStruct_0217895c::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == 0) {
+        SetCurrentFunc(&data_ov066_02178c20);
     }
-    (this->*(*mUnk_3f4))();
+    (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL UnkStruct_0217895c::func_ov066_02175f7c(Unk0217895cFn *a) {
-    if (mUnk_3f4 != a) {
-        if (mUnk_3f4 != 0) {
-            mUnk_410 = -1;
-            (this->*(*mUnk_3f4))();
+BOOL UnkStruct_0217895c::SetCurrentFunc(Unk0217895cFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != 0) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
         }
-        mUnk_3f4 = a;
-        mUnk_410 = 0;
-        (this->*(*mUnk_3f4))();
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
     }
     return TRUE;
 }
