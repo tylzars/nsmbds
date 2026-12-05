@@ -38,7 +38,6 @@ Output -> source rules: docs/matching.md. Compiler versions and flags: docs/comp
   that nothing reads out of the ranges.
 - objdiff pairs data symbols by name, so symbols.txt splits each owned range the way the compiled object does: no
   row inside an object, a row at each object start, with the compiled name and size.
-- The order of a file's constants and definitions: docs/matching.md, Data Order.
 
 ## Asm
 - A routine stays asm only where compiled code cannot give the bytes. It lives in an asm_<addr>.s file beside the C

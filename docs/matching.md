@@ -1,11 +1,8 @@
 # Matching Notes
-How to work and where things go: docs/decompiling.md. Compiler versions and flags: docs/compiler.md.
-
-Each rule reads "the output shows X -> write Y" and names the functions that match with it.
 
 ## First Checks
 - 0 differing rows and still not matching -> literal pool words: two stores to neighbouring addresses are swapped
-  (func_ov000_020aa6e0). tools/probe_compilers.py compares pool words; a listing of instructions does not.
+  (func_ov000_020aa6e0). The unit probe compares pool words; a listing of instructions does not show them.
 - Right instructions, wrong registers -> settle types and inlines first, then the order of the declarations; declaration
   order closes a function only once the structure is exact (func_ov000_020a7818, func_ov000_020ac7bc).
 - Every saved register differs, the instructions the same -> a member read into a local that the code reads directly, or
@@ -86,8 +83,9 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   locals of the first, the members read without pointers (UnkStruct_020d0b14::func_ov129_020d1918).
 - A local picked from two others, it and the local declared next in each other's registers -> if/else instead of `?:`
   (UnkStruct_020e41d4::func_ov129_020e46ec).
-- A value replaced on a condition (`ldrbne rX`) and used once more, in a register after those of the named locals -> `c
-  = k != 0 ? m : c;`, not `if (k != 0) { c = m; }` (UnkStruct_020148b4::func_02014fe8).
+- A value replaced on a condition by a conditional load and used once more,
+  in a register after those of the named locals -> `c = k != 0 ? m : c;`, not `if (k != 0) { c = m; }`
+  (UnkStruct_020148b4::func_02014fe8).
 - A clamped local in a later register than an abs value written with `?:` -> at least one clamp is a `?:` assignment (`v
   = v > k ? k : v`), not an `if` (func_ov010_021160a4).
 - Values read by a shared inline block in the wrong registers -> order the reads by the registers, the value with the
@@ -152,7 +150,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   through a volatile pointer made with a cast (`volatile u8 *p = (u8 *) (void *) a;`)
   (UnkStruct_0218efd4::func_ov116_0218d298).
 - A fixed memory address loaded into a saved register before a call and dereferenced only after it -> a variable placed
-  at the address (`extern T data_x : 0x027ffe40;`) and a local `T *v = (T *) (u32) &data_x;`; a plain constant pointer
+  at the address (`extern T data_x : ADDRESS;`) and a local `T *v = (T *) (u32) &data_x;`; a plain constant pointer
   is loaded again after the call (FSi_InitRom).
 - A loop test on a field that reloads the field inside the body -> read the test through another type, so the two loads
   are not shared.
@@ -267,8 +265,8 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   stores to separate arrays get reordered (func_0201e1d4).
 - Constants for stores to a global's members, each stored before the next constant is made, the stores kept in source
   order -> two of the members are written through a `volatile` type (CARDi_InitCommon).
-- Stores of constants to several globals before a call, where `mov r0, rN` for the call's `this` comes before the `mov`
-  of the last store's constant -> that last global is `volatile` too (func_ov130_02135b24).
+- Stores of constants to several globals before a call, where the register move for the call's `this` comes before the
+  last store's constant -> that last global is `volatile` too (func_ov130_02135b24).
 - `lsl rX, rC, #1` of a constant in a register (not the folded product) -> the local is set to the constant at the start
   of the function and again in the block, then `d = d << 1` (UnkStruct_0210beb4::func_ov129_0210926c).
 - A constant built in two instructions (`mov r, #0x4000; add r, r, #0x4000`, or `mov` then `sub`) and then stepped in a
@@ -452,11 +450,11 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - `lsr r5, r7, #12`, `bic r7, r5, #15` with the loaded value in r7 too -> one variable changed by compound assignments
   (`n >>= 12; n &= ~0xf;`); `n = (n >> 12) & ~0xf;` makes it two values that can get two registers.
 - Several fields taken from one parameter with shifts, all shifts before the first masks, the last shift written to the
-  parameter's own register (`lsrs r5, r5, #24`) -> that field goes back into the parameter (`a >>= 24;`), not into a new
+  parameter's own register -> that field goes back into the parameter (`a >>= 24;`), not into a new
   local (func_ov000_020b5d7c).
 - A shift of a local that is also the product (`mov rN, #32; lsreq rN, rN, #1; mul r0, rN, r0; mov rN, r0`) -> the same
   u32 local set, shifted in an `if` and multiplied (NNSi_SndCaptureStart).
-- A value's add (`add r1, r1, #0x1000`) done after a product has been started, the product's high half left in a high
+- A value's add of a constant done after a product has been started, the product's high half left in a high
   register -> the add on its own, before the product's statement, with a cast to the value's own type (`u = (s32) (u +
   0x1000);`), not `u += 0x1000;` (func_ov013_021346c8).
 - `mov r3, #0; sub r3, r3, ip` of a halfword, and an `asr`, a `lsl` by 16 and an `add ..., asr #16` apart from each
@@ -672,7 +670,8 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   func_ov010_0211fc24).
 - A 0/1 value of a compare whose 0 arm is predicated first (`movle #0; movgt #1`), or a flag tested in several places
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
-  first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264, NNSi_SndCaptureStart).
+  first: `a <= b ? E_0 : E_1` (UnkStruct_021284e8::func_v0, UnkStruct_02178264::UnkStruct_02178264,
+  NNSi_SndCaptureStart).
 - `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (func_020496c0).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (func_020496c0).
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
@@ -680,7 +679,8 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A first difference taken as its own value before a later limit is loaded (`sub` before the table load, its `add` after
   it) -> a local set by a conditional with two equal arms, `t = a ? x - l : x - l;` (func_0200b104).
 - Two members masked in place, the first stored after the second -> the first in a local reassigned by a conditional
-  with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;` (UnkStruct_020b2408::func_ov000_020aef4c).
+  with two equal arms, `q = v.y; x = -q; q = b ? q & M : q & M; v.x &= M; v.y = q;`
+  (UnkStruct_020b2408::func_ov000_020aef4c).
 - A table value tested after it is read -> read in the `if` itself, not into a local before
   (UnkStruct_020b2408::func_ov000_020aef4c).
 - A flag (`hd & 32`) computed after the calls where it should be kept in a saved register before them -> an equal-arm
@@ -690,8 +690,8 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - `and #255` or a `lsl #16; lsr #16` pair at each call, not moved out of a loop, or a value cut to 16 bits just before a
   call with the cut not repeated in the loop around the call -> the callee's parameter is u8 or u16, not a cast at the
   call or in the local, which give other registers and another stack size (func_ov000_0209eefc, called by
-  func_ov000_020abcfc; func_ov000_020a9cf4, called by func_ov000_020a7818; `PM_GoSleepMode` calls `PMi_SendSleepStart(u32 a,
-  u16 b)`).
+  func_ov000_020abcfc; func_ov000_020a9cf4, called by func_ov000_020a7818; `PM_GoSleepMode` calls
+  `PMi_SendSleepStart(u32 a, u16 b)`).
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is
   passed on shows that the parameter is already narrow (func_0200d578).
 - A caller that passes a word with no `lsl`/`lsr` to a function that reads it with `ldrh` from the stack -> the
@@ -912,7 +912,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
   next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::func_ov129_020dc76c,
-  UnkStruct_020e1544::func_ov128_020deb24, func_ov129_020b8c9c, and six more).
+  UnkStruct_020e1544::func_ov128_020deb24, func_ov129_020b8c9c).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,
   UnkStruct_02161f04::func_ov054_021617fc).
@@ -937,7 +937,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A copied vector's members read through `add rN, base, #off`, not from the base -> a pointer to the member, then the
   copy from `*q` (UnkStruct_0212fae0::func_ov013_0212fb14, UnkStruct_021413e4::func_ov028_0213faac).
 - Four words more between a test and a store of one far member, its address made once -> the store written through the
-  byte offset (`*(void **) ((u8 *) this + 0xa8cc) = 0;`) (UnkStruct_020b2408::func_ov000_020baa5c).
+  byte offset (`*(void **) ((u8 *) this + OFFSET) = 0;`) (UnkStruct_020b2408::func_ov000_020baa5c).
 - A vector from a call used as an argument once, its vtable stored again at once -> the call in the argument itself
   (UnkStruct_021413e4::func_ov028_0213faac).
 - A copied vector's last store after the `adds`/`addne` of the next call's argument -> the absolute value of the other
@@ -983,7 +983,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
   to another table; storing the two words through the members lets that other store move in between (func_0200d2a4,
   func_0200c32c, func_0200bed4).
-- Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) 0x027ffe48;` (func_020496c0).
+- Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (func_020496c0).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for
   each with `const T &` for the second pair (func_ov129_021030ec).
 - Members just compared are loaded again into two vectors for a call, and `moveq #1; movne #0; cmp #0` of its result
@@ -1066,8 +1066,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - The 8 byte member-pointer constants of a file are `&Class::func` written at their uses, the functions in descending
   address order; the order of the constants then follows from the source.
 - Constants in an order that needs one more 8 byte object before the first definition of the file, with no room for it
-  in the output -> the file had an object that nothing reads, which the link drops: a `static const` of that size before
-  the first definition (ov096, ov106).
+  in the output -> a `static const` of that size before the first definition (ov096, ov106).
 - A constant made before those of every other function while its function is the last one in the output -> that function
   is an inline defined above the others (ov070 `func_v46`).
 - A file-scope definition (the entry, a table) takes its place among the constants by where it stands in the file ->
