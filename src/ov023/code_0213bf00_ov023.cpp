@@ -33,8 +33,6 @@ static inline BOOL func_ov023_0213c1bc_inlineC(UnkStruct_021284e8 *a) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-
-
 BOOL UnkStruct_0213ec04::func_ov023_0213c0b8(s32 a) {
     Unk0200ace4 r;
     UnkStruct_02039208 b;
@@ -299,7 +297,7 @@ void UnkStruct_0213ec04::func_v40() {
 }
 
 BOOL UnkStruct_0213ec04::func_v20() {
-    func_ov023_0213d9b0(0);
+    AdvanceCurrentFuncOrDefault(0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_904[i].y;
         s32 b = mUnk_904[i].x;
@@ -474,14 +472,14 @@ s32 UnkStruct_0213ec04::func_v0() {
         mUnk_1095[i] = 8 + i * 4;
     }
 
-    func_ov023_0213da18(&UnkStruct_0213ec04::func_ov023_0213d53c, 0);
+    SetCurrentFunc(&UnkStruct_0213ec04::func_ov023_0213d53c, 0);
     return 1;
 }
 
 BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
-    if (mUnk_ffa == 0) {
-        mUnk_ffa = mUnk_ffa + 1;
-    } else if (mUnk_ffa != -1) {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (mCurrentFuncStep != -1) {
         s32 i;
         s32 b = 0;
         if ((mUnk_ff4 ^ mUnk_ff0) == 0) {
@@ -574,23 +572,23 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
-void UnkStruct_0213ec04::func_ov023_0213d9b0(s32 a) {
-    if (mUnk_fc4 == 0) {
-        func_ov023_0213da18(&UnkStruct_0213ec04::func_ov023_0213d53c, 0);
+void UnkStruct_0213ec04::AdvanceCurrentFuncOrDefault(s32 a) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc(&UnkStruct_0213ec04::func_ov023_0213d53c, 0);
     }
-    (this->*mUnk_fc4)(a);
+    (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0213ec04::func_ov023_0213da18(Unk0213ec04Fn a, s32 b) {
-    if (mUnk_fc4 != a) {
-        if (mUnk_fc4 != 0) {
-            mUnk_ffa = -1;
-            (this->*mUnk_fc4)(b);
+BOOL UnkStruct_0213ec04::SetCurrentFunc(Unk0213ec04Fn newFunc, s32 b) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(b);
         }
-        mUnk_fcc = mUnk_fc4;
-        mUnk_fc4 = a;
-        mUnk_ffa = 0;
-        (this->*mUnk_fc4)(b);
+        mPrevFunc = mCurrentFunc;
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(b);
     }
     return TRUE;
 }

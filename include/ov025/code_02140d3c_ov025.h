@@ -9,8 +9,7 @@ typedef BOOL (UnkStruct_02140d3c::*Unk02140d3cFn)();
 
 class UnkStruct_02140d3c : public UnkStruct_020986e0 {
 public:
-    UnkStruct_02140d3c() {
-    }
+    UnkStruct_02140d3c() {}
     virtual ~UnkStruct_02140d3c();
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -21,14 +20,14 @@ public:
     virtual s32 func_v41();
     virtual void func_v62(s32 a, s32 b, s32 c, u8 d);
     BOOL func_ov025_021410a4();
-    void func_ov025_02141238();
-    BOOL func_ov025_02141274(Unk02140d3cFn a);
+    void AdvanceCurrentFunc();
+    BOOL SetCurrentFunc(Unk02140d3cFn a);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
-    /* 49c */ Unk02140d3cFn mUnk_49c;
+    /* 49c */ Unk02140d3cFn mCurrentFunc;
     /* 4a4 */ s16 mUnk_4a4;
     /* 4a6 */ s16 mUnk_4a6;
-    /* 4a8 */ s8 mUnk_4a8;
+    /* 4a8 */ s8 mCurrentFuncStep;
     /* 4a9 */ u8 mUnk_4a9;
     /* 4aa */ u8 pad_4aa[2];
 };

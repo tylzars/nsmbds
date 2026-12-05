@@ -52,14 +52,14 @@ public:
     BOOL func_ov026_0213d1a0();
     BOOL func_ov026_0213d2b4();
     BOOL func_ov026_0213d500();
-    void func_ov026_0213d648();
-    void func_ov026_0213d684(Unk0213d88cFn a);
+    void AdvanceCurrentFunc();
+    void SetCurrentFunc(Unk0213d88cFn a);
 
     /* 3f4 */ UnkStruct_020194e0 mUnk_3f4;
     /* 49c */ UnkStruct_02018f28 mUnk_49c;
     /* 4b4 */ u8 pad_4b4[8];
-    /* 4bc */ Unk0213d88cFn mUnk_4bc;
-    /* 4c4 */ Unk0213d88cFn mUnk_4c4;
+    /* 4bc */ Unk0213d88cFn mCurrentFunc;
+    /* 4c4 */ Unk0213d88cFn mPrevFunc;
     /* 4cc */ UnkStruct_02039208 mUnk_4cc;
     /* 4dc */ u32 mUnk_4dc;
     /* 4e0 */ u32 mUnk_4e0;
@@ -70,7 +70,7 @@ public:
     /* 4f0 */ u8 mUnk_4f0;
     /* 4f1 */ u8 mUnk_4f1;
     /* 4f2 */ s8 mUnk_4f2;
-    /* 4f3 */ s8 mUnk_4f3;
+    /* 4f3 */ s8 mCurrentFuncStep;
     /* 4f4 */ u8 mUnk_4f4;
     /* 4f5 */ u8 pad_4f5[3];
 };

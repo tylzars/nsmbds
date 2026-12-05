@@ -55,8 +55,8 @@ public:
     void func_ov020_02131178(s32 a);
     void func_ov020_021311e0(s32 a, s32 b);
     void func_ov020_0213127c(s32 a, s32 b);
-    void func_ov020_02131358(s32 a);
-    BOOL func_ov020_02131394(Unk021330a4Fn a, s32 b);
+    void AdvanceCurrentFunc(s32 a);
+    BOOL SetCurrentFunc(Unk021330a4Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02018b68 mUnk_3f4[5];
     /* 41c */ u8 pad_41c[0x4bc - 0x41c];
@@ -68,7 +68,7 @@ public:
     /* 834 */ Unk021330a4A mUnk_834[2];
     /* 84c */ UnkStruct_020030d8 mUnk_84c[3];
     /* 870 */ UnkStruct_020030d8 mUnk_870[2];
-    /* 888 */ Unk021330a4Fn mUnk_888;
+    /* 888 */ Unk021330a4Fn mCurrentFunc;
     /* 890 */ Unk021330a4A *mUnk_890;
     /* 894 */ s32 mUnk_894;
     /* 898 */ s32 mUnk_898;
@@ -79,7 +79,7 @@ public:
     /* 8ac */ s32 mUnk_8ac;
     /* 8b0 */ u16 mUnk_8b0;
     /* 8b2 */ u16 mUnk_8b2;
-    /* 8b4 */ s8 mUnk_8b4;
+    /* 8b4 */ s8 mCurrentFuncStep;
     /* 8b5 */ u8 mUnk_8b5;
     /* 8b6 */ u8 mUnk_8b6;
     /* 8b7 */ u8 mUnk_8b7;
@@ -113,12 +113,12 @@ public:
     BOOL func_ov020_021322a4();
     void func_ov020_0213238c();
     void func_ov020_02132510(UnkStruct_021284e8 *a, s32 b);
-    void func_ov020_02132618();
-    BOOL func_ov020_02132660(const Unk021331e8Fn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(const Unk021331e8Fn *a);
 
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
     /* 474 */ s32 mUnk_474[1];
-    /* 478 */ const Unk021331e8Fn *mUnk_478;
+    /* 478 */ const Unk021331e8Fn *mCurrentFuncEntry;
     /* 47c */ UnkStruct_ov010_020f9a44 mUnk_47c;
     /* 49c */ Unk0216c014 mUnk_49c;
     /* 4a8 */ Unk0216c014 mUnk_4a8;
@@ -141,7 +141,7 @@ public:
     /* 4e8 */ u16 mUnk_4e8;
     /* 4ea */ u16 mUnk_4ea;
     /* 4ec */ u8 mUnk_4ec;
-    /* 4ed */ s8 mUnk_4ed;
+    /* 4ed */ s8 mCurrentFuncStep;
     /* 4ee */ u8 pad_4ee[2];
 };
 
@@ -159,7 +159,7 @@ public:
     virtual BOOL func_v20();
 
     /* 3f4 */ const Unk02132f34 *mUnk_3f4;
-    /* 3f8 */ u16 mUnk_3f8;
+    /* 3f8 */ u16 mTimer;
     /* 3fa */ u8 mUnk_3fa;
     /* 3fb */ u8 pad_3fb[0x1];
 };

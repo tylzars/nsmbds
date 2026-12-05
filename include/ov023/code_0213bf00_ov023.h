@@ -23,8 +23,7 @@ extern const s32 data_ov023_0213eb38[9][2];
 
 class UnkStruct_0213ec04 : public UnkStruct_020986e0 {
 public:
-    UnkStruct_0213ec04() {
-    }
+    UnkStruct_0213ec04() {}
     virtual ~UnkStruct_0213ec04() {}
     virtual s32 func_v0();
     virtual s32 func_v3();
@@ -48,14 +47,14 @@ public:
     void func_ov023_0213d0b8();
     void func_ov023_0213d1cc();
     BOOL func_ov023_0213d53c(s32 a);
-    void func_ov023_0213d9b0(s32 a);
-    BOOL func_ov023_0213da18(Unk0213ec04Fn a, s32 b);
+    void AdvanceCurrentFuncOrDefault(s32 a);
+    BOOL SetCurrentFunc(Unk0213ec04Fn a, s32 b);
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4[9];
     /* 904 */ UnkStruct_02003080 mUnk_904[9];
     /* 994 */ UnkStruct_020a4820 mUnk_994[9];
-    /* fc4 */ Unk0213ec04Fn mUnk_fc4;
-    /* fcc */ Unk0213ec04Fn mUnk_fcc;
+    /* fc4 */ Unk0213ec04Fn mCurrentFunc;
+    /* fcc */ Unk0213ec04Fn mPrevFunc;
     /* fd4 */ Unk020a47a0 mUnk_fd4;
     /* ff0 */ u16 mUnk_ff0;
     /* ff2 */ u16 mUnk_ff2;
@@ -63,7 +62,7 @@ public:
     /* ff6 */ u16 mUnk_ff6;
     /* ff8 */ u8 mUnk_ff8;
     /* ff9 */ u8 mUnk_ff9;
-    /* ffa */ s8 mUnk_ffa;
+    /* ffa */ s8 mCurrentFuncStep;
     /* ffb */ s8 mUnk_ffb;
     /* ffc */ UnkStruct_020030d8 mUnk_ffc[9];
     /* 1068 */ s32 mUnk_1068[9];
@@ -71,4 +70,3 @@ public:
     /* 1095 */ u8 mUnk_1095[9];
     /* 109e */ s16 mUnk_109e[9];
 };
-

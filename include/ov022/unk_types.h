@@ -17,13 +17,13 @@ public:
     BOOL func_ov022_0213c034();
     void func_ov022_0213c248();
     void func_ov022_0213c2ec();
-    void func_ov022_0213c388();
-    BOOL func_ov022_0213c3d0(const Unk0213c55cFn *a);
+    void AdvanceCurrentFuncOrDefault();
+    BOOL SetCurrentFunc(const Unk0213c55cFn *a);
 
-    /* 3f4 */ const Unk0213c55cFn *mUnk_3f4;
+    /* 3f4 */ const Unk0213c55cFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;
-    /* 3fc */ u16 mUnk_3fc;
-    /* 3fe */ u16 mUnk_3fe;
-    /* 400 */ s8 mUnk_400;
+    /* 3fc */ u16 mTimer;
+    /* 3fe */ u16 mTimerTableIndex;
+    /* 400 */ s8 mCurrentFuncStep;
     /* 401 */ u8 pad_401[3];
 };

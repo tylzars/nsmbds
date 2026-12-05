@@ -67,8 +67,8 @@ _ZN18UnkStruct_021413e419func_ov028_02140970Ei kind:function(arm,size=0x120) add
 _ZN18UnkStruct_021413e419func_ov028_02140a90EP18UnkStruct_020986e0 kind:function(arm,size=0x15c) addr:0x02140a90
 _ZN18UnkStruct_021413e419func_ov028_02140becEv kind:function(arm,size=0x54) addr:0x02140bec
 _ZN18UnkStruct_021413e419func_ov028_02140c40Ev kind:function(arm,size=0x24) addr:0x02140c40
-_ZN18UnkStruct_021413e419func_ov028_02140c64Ev kind:function(arm,size=0x48) addr:0x02140c64
-_ZN18UnkStruct_021413e419func_ov028_02140cacEPMS_FivE kind:function(arm,size=0x8c) addr:0x02140cac
+_ZN18UnkStruct_021413e427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x02140c64
+_ZN18UnkStruct_021413e414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02140cac
 _Z19func_ov028_02140d38v kind:function(arm,size=0x4c) addr:0x02140d38
 _Z19func_ov028_02140d84v kind:function(arm,size=0x50) addr:0x02140d84
 data_ov028_02140dd4 kind:data(any) addr:0x02140dd4

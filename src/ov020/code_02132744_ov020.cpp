@@ -29,7 +29,7 @@ s32 UnkStruct_02133308::func_v0() {
     mUnk_3fa = b;
     const Unk02132f34 *p = &data_ov020_02132f34[c];
     mUnk_3f4 = p;
-    mUnk_3f8 = 0x80;
+    mTimer = 0x80;
     UnkStruct_02039208 v1;
     v1.x = mUnk_5c.x;
     v1.y = mUnk_5c.y;
@@ -57,11 +57,11 @@ BOOL UnkStruct_02133308::func_v20() {
             return TRUE;
         }
     }
-    mUnk_3f8--;
-    if (mUnk_3f8 == 0) {
+    mTimer--;
+    if (mTimer == 0) {
         u32 a = mUnk_3f4->mUnk_00;
         u32 b = mUnk_3fa;
-        mUnk_3f8 = 0x80;
+        mTimer = 0x80;
         func_ov000_020a0b64(0xb2, a | (b << 28), &mUnk_5c, 0, 0, 0);
     }
     return TRUE;
