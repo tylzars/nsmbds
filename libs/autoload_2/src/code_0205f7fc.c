@@ -40,15 +40,15 @@ extern s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
 extern void NNS_SndStrmFreeChannel(NNSSndStrm *a);
 extern void NNS_SndStrmStop(NNSSndStrm *a);
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
-typedef struct Unk0205d4b0H Unk0205d4b0H;
-extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *handle, s32 index, s32 priority);
+typedef struct NNSSndHandle NNSSndHandle;
+extern NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
 extern void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq);
 extern void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
 extern void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
-extern void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *handle, s32 volume);
-extern void NNS_SndPlayerSetChannelPriority(Unk0205d4b0H *handle, s32 priority);
-extern void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *handle, s32 archive, s32 index);
-extern void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *handle, s32 number);
+extern void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume);
+extern void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, s32 priority);
+extern void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
+extern void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
 
 void ForceStopStrm_(Unk0205f7fcP *player) {
     OS_LockMutex((OSMutex *)data_02093c5c);

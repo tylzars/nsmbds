@@ -72,19 +72,19 @@ u8 data_ov130_02139638;
 NNSSndHeap *data_ov130_02139650;
 s32 data_ov130_0213964c;
 s32 data_ov130_02139644;
-Unk0205d4b0H data_ov130_02139658;
-Unk0205d4b0H data_ov130_0213965c;
+NNSSndHandle data_ov130_02139658;
+NNSSndHandle data_ov130_0213965c;
 s32 data_ov130_02139664;
 s32 data_ov130_0213966c;
 s32 data_ov130_02139640;
 s32 data_ov130_02139648;
 s32 data_ov130_02139660;
-Unk0205d4b0H data_ov130_02139668;
+NNSSndHandle data_ov130_02139668;
 s32 data_ov130_02139654;
 NNSSndArc data_ov130_02139670;
 u8 data_ov130_02139c60[0x1000];
 
-void func_ov130_02123920(Unk0205d4b0H *a, s32 b, s32 c) {
+void func_ov130_02123920(NNSSndHandle *a, s32 b, s32 c) {
     if (data_ov130_02139638 != 0) {
         b = 0;
         c = b;
@@ -233,7 +233,7 @@ BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e) {
     return 0;
 }
 
-void func_ov130_02123384(Unk0205d4b0H *a, s32 b, s32 c, s32 d, s32 e) {
+void func_ov130_02123384(NNSSndHandle *a, s32 b, s32 c, s32 d, s32 e) {
     if (b & 1) {
         NNS_SndPlayerSetTrackVolume(a, 0xffff, c);
     }

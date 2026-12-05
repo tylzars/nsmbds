@@ -911,7 +911,7 @@ void func_0204dd74(s32 a, s32 b) {
     }
     p = data_0208fd48;
     for (i = 0; i < 16; i++) {
-        if (a == p->mUnk_04 && b == p->mUnk_08 && p->mUnk_00.mUnk_00 != 0) {
+        if (a == p->mUnk_04 && b == p->mUnk_08 && p->mUnk_00.mPlayer != 0) {
             func_0205ddc8(p->mUnk_08, p->mUnk_04, 0);
             p->mUnk_04 = -1;
             p->mUnk_08 = -1;

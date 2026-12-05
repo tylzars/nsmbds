@@ -44,13 +44,13 @@ typedef struct Unk0205735cB {
     /* 02 */ Unk0205735cA mUnk_02[1];
 } Unk0205735cB;
 
-typedef struct Unk02057268D {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 08 */ struct Unk02057268D *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-} Unk02057268D;
+typedef struct NNSG2dFontCodeMap {
+    /* 00 */ u16 mCcodeBegin;
+    /* 02 */ u16 mCcodeEnd;
+    /* 04 */ u16 mMappingMethod;
+    /* 08 */ struct NNSG2dFontCodeMap *mNext;
+    /* 0c */ u16 mMapInfo;
+} NNSG2dFontCodeMap;
 
 typedef struct Unk02057268B {
     /* 00 */ u32 mUnk_00;
@@ -59,7 +59,7 @@ typedef struct Unk02057268B {
     /* 07 */ u8 mUnk_07;
     /* 08 */ u32 mUnk_08;
     /* 0c */ Unk02057268C *mUnk_0c;
-    /* 10 */ Unk02057268D *mUnk_10;
+    /* 10 */ NNSG2dFontCodeMap *mUnk_10;
 } Unk02057268B;
 
 typedef struct Unk02057268 {
@@ -98,7 +98,7 @@ void *func_02057210(NNSiFndArchiveHeader *a, u32 b);
 void *func_02057268(Unk02057268 *a, u32 b);
 u16 func_020572c4(Unk02057268 *a, u32 b);
 void func_0205731c(Unk02057268 *a, void *b);
-u16 GetGlyphIndex(Unk02057268D *pMap, u32 code);
+u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code);
 void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file);
 u32 func_02057520(NNSiFndArchiveHeader *a, Unk02057268 *b);
 

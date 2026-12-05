@@ -182,7 +182,7 @@ u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 by
     return f;
 }
 
-u32 changeScanChannel(Unk0207a218 *scanParams) {
+u32 changeScanChannel(WMscanParam *scanParams) {
     u16 b;
     u16 e;
     u16 d;
@@ -192,13 +192,13 @@ u32 changeScanChannel(Unk0207a218 *scanParams) {
     if (b == 0) {
         return 0;
     }
-    c = scanParams->mUnk_04;
+    c = scanParams->mChannel;
     e = c;
     d = 0;
     do {
         if (b & (1 << (e - 1))) {
             if (c != e) {
-                scanParams->mUnk_04 = e;
+                scanParams->mChannel = e;
                 break;
             }
         }

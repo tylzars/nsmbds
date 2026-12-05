@@ -110,22 +110,22 @@ typedef struct Unk0207b238 {
     /* 08 */ Unk0207c0d4 *mUnk_08;
 } Unk0207b238;
 
-typedef struct Unk0207aa2c {
-    /* 00 */ u8 mUnk_00[0xc];
-    /* 0c */ u8 *mUnk_0c;
-} Unk0207aa2c;
+typedef struct WMPortRecvCallback {
+    /* 00 */ u8 mApiid[0xc];
+    /* 0c */ u8 *mData;
+} WMPortRecvCallback;
 
 typedef struct Unk0207abfc {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
 } Unk0207abfc;
 
-typedef struct Unk0207c234 {
-    /* 00 */ u8 mUnk_00;
+typedef struct MBCommParentBlockHeader {
+    /* 00 */ u8 mType;
     /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-} Unk0207c234;
+    /* 02 */ u16 mFid;
+    /* 04 */ u16 mSeqno;
+} MBCommParentBlockHeader;
 
 typedef struct Unk0207c474 {
     /* 00 */ u8 mUnk_00;
@@ -163,7 +163,7 @@ void MBi_TaskThread(Unk0207a674 *argument);
 s32 MB_FakeGetParentBssDesc(u32 index, void *destination);
 s32 MB_FakeGetParentGameInfo(u32 a, void *b);
 void MBFi_CommChildSendData(void);
-void MBFi_CommChildRecvData(Unk0207aa2c *a);
+void MBFi_CommChildRecvData(WMPortRecvCallback *a);
 void MBFi_WMCallback(s32 a, Unk0207abfc *b);
 s32 MB_FakeEntryToParent(u32 a);
 void MBFi_StateOutEndScan(Unk0207b298 *a);
@@ -201,13 +201,13 @@ void MBi_WMStateOutStartConnect(Unk0207b298 *a);
 void MBi_WMStartConnect(Unk0207c0d4 *a);
 void MBi_WMSetCallback(void *a);
 void MBi_WMSetBuffer(Unk0207c1e4 *a);
-u8 *MBi_SetRecvBufferFromParent(Unk0207c234 *a, u8 *b);
+u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b);
 u8 MBi_SendRequestDataPiece(void *a, void *b);
 u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer);
 s32 IsGetAllRequestData(s32 a);
 void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b);
 void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child);
-u8 *MBi_MakeParentSendBuffer(Unk0207c234 *a, u8 *b);
+u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *a, u8 *b);
 void MBi_ClearParentPieceBuffer(s32 a);
 void MBi_SetParentPieceBuffer(Unk0207c414 *a);
 void MBi_SetChildMPMaxSize(s32 a);

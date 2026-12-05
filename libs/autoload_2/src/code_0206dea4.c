@@ -17,10 +17,10 @@ void func_0206df7c(u16 a) {
     CARDi_UnlockResource(a, 2);
 }
 
-s32 RTC_GetDayOfWeek(Unk0206dea4 *date) {
-    s32 b = date->mUnk_00 + 2000;
-    s32 c = date->mUnk_04 - 2;
-    s32 g = date->mUnk_08;
+s32 RTC_GetDayOfWeek(RTCDate *date) {
+    s32 b = date->mYear + 2000;
+    s32 c = date->mMonth - 2;
+    s32 g = date->mDay;
     s32 d;
     s32 e;
     s32 f;

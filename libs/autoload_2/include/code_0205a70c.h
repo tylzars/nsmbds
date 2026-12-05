@@ -16,14 +16,14 @@ typedef struct Unk0205a70cB {
     /* 0e */ u16 mUnk_0e;
 } Unk0205a70cB;
 
-typedef struct Unk0205a744H {
-    /* 00 */ u8 mUnk_00[4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 mUnk_06[2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-} Unk0205a744H;
+typedef struct NNSG3dResJntAnm {
+    /* 00 */ u8 mAnmHeader[4];
+    /* 04 */ u16 mNumFrame;
+    /* 06 */ u8 mNumNode[2];
+    /* 08 */ s32 mFlag;
+    /* 0c */ s32 mOfsRot3;
+    /* 10 */ s32 mOfsRot5;
+} NNSG3dResJntAnm;
 
 typedef struct Unk0205a744P {
     /* 00 */ u32 mUnk_00;
@@ -41,8 +41,8 @@ typedef struct Unk0205aa80H {
 } Unk0205aa80H;
 
 void *func_0205a70c(void *a, u32 b);
-void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
-void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm);
+void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm);
+void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm);
 void getScaleData_(s32 *out, s32 frame, Unk0205a744P *desc, u8 *jntAnm);
 
 #ifdef __cplusplus

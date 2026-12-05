@@ -6,10 +6,10 @@
 extern "C" {
 #endif
 
-typedef struct Unk0205a670E {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-} Unk0205a670E;
+typedef struct NNSG3dResTexPatAnmFV {
+    /* 00 */ u16 mIdxFrame;
+    /* 02 */ u16 mIdTex;
+} NNSG3dResTexPatAnmFV;
 
 typedef struct Unk0205a670D {
     /* 00 */ u16 mUnk_00;
@@ -18,7 +18,7 @@ typedef struct Unk0205a670D {
     /* 06 */ u16 mUnk_06;
 } Unk0205a670D;
 
-Unk0205a670E *NNSi_G3dGetTexPatAnmFV(void *pPatAnm, u32 idx, u32 frame);
+NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(void *pPatAnm, u32 idx, u32 frame);
 
 #ifdef __cplusplus
 }

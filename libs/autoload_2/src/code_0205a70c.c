@@ -14,7 +14,7 @@ void *func_0205a70c(void *a, u32 b) {
     return 0;
 }
 
-void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm) {
+void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
     u32 i;
     u32 n;
     u8 *p5;
@@ -30,10 +30,10 @@ void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm
     u32 t;
 
     i = frame >> 12;
-    n = jntAnm->mUnk_04 - 1;
-    p5 = (u8 *) jntAnm + jntAnm->mUnk_0c;
+    n = jntAnm->mNumFrame - 1;
+    p5 = (u8 *) jntAnm + jntAnm->mOfsRot3;
     fl = desc->mUnk_00;
-    p4 = (u8 *) jntAnm + jntAnm->mUnk_10;
+    p4 = (u8 *) jntAnm + jntAnm->mOfsRot5;
     p8 = (u16 *) ((u8 *) jntAnm + desc->mUnk_04);
     if (i == n) {
         if (fl & 0xc0000000) {
@@ -43,7 +43,7 @@ void getRotDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm
                 i = (i & 3) + (i >> 2);
             }
         }
-        if (jntAnm->mUnk_08 & 2) {
+        if (jntAnm->mFlag & 2) {
             j = 0;
             goto L2;
         }
@@ -129,8 +129,8 @@ L3:
     }
 }
 
-void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntAnm) {
-    u32 n = jntAnm->mUnk_04 - 1;
+void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, NNSG3dResJntAnm *jntAnm) {
+    u32 n = jntAnm->mNumFrame - 1;
     u8 *p = (u8 *) jntAnm + desc->mUnk_04;
     Unk0205aa80W *q = (Unk0205aa80W *) p;
     u32 i = frame >> 12;
@@ -153,7 +153,7 @@ void getScaleDataEx_(s32 *out, s32 frame, Unk0205a744P *desc, Unk0205a744H *jntA
                 i = (i & 3) + (i >> 2);
             }
         }
-        if (jntAnm->mUnk_08 & 2) {
+        if (jntAnm->mFlag & 2) {
             j = 0;
             goto L2;
         }

@@ -258,7 +258,7 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
         if (!(f & 0xc0)) {
             if (!(f & 0x100)) {
                 if (t) {
-                    getRotDataEx_((s32 *) &out->mRot, frame, (Unk0205a744P *) p, (Unk0205a744H *) jntAnm);
+                    getRotDataEx_((s32 *) &out->mRot, frame, (Unk0205a744P *) p, (NNSG3dResJntAnm *) jntAnm);
                 } else {
                     getRotData_(&out->mRot, frame, p, jntAnm);
                 }
@@ -286,7 +286,7 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
         if (!(f & 0x600)) {
             if (!(f & 0x800)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[0], frame, (Unk0205a744P *) p, (Unk0205a744H *) jntAnm);
+                    getScaleDataEx_((s32 *) &g[0], frame, (Unk0205a744P *) p, (NNSG3dResJntAnm *) jntAnm);
                 } else {
                     getScaleData_((s32 *) &g[0], frame, (Unk0205a744P *) p, (u8 *) jntAnm);
                 }
@@ -298,7 +298,7 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
             }
             if (!(f & 0x1000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (Unk0205a744H *) jntAnm);
+                    getScaleDataEx_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (NNSG3dResJntAnm *) jntAnm);
                 } else {
                     getScaleData_((s32 *) &g[2], frame, (Unk0205a744P *) (p + 2), (u8 *) jntAnm);
                 }
@@ -310,7 +310,7 @@ BOOL getJntSRTAnmResult_(const Unk01ffad7c *jntAnm, u32 node, s32 frame, NNSG3dJ
             }
             if (!(f & 0x2000)) {
                 if (t) {
-                    getScaleDataEx_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (Unk0205a744H *) jntAnm);
+                    getScaleDataEx_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (NNSG3dResJntAnm *) jntAnm);
                 } else {
                     getScaleData_((s32 *) &g[4], frame, (Unk0205a744P *) (p + 4), (u8 *) jntAnm);
                 }

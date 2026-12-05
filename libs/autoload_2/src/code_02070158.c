@@ -186,12 +186,12 @@ s32 WM_GetMPReceiveBufferSize(void) {
     return ((n + 12) * w->mUnk_04->mUnk_f8 + 0x29 & ~0x1f) << 1;
 }
 
-Unk02070158E *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     Unk0206f9e4 *w;
-    Unk02070158E *arr[16];
+    WMMpRecvData *arr[16];
     s32 i;
     u16 c;
-    Unk02070158E *d;
+    WMMpRecvData *d;
     w = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
@@ -209,13 +209,13 @@ Unk02070158E *WM_ReadMPData(WMMpRecvHeader *header, u32 aid) {
     arr[0] = &header->mData;
     i = 0;
     do {
-        if (aid == arr[i]->mUnk_04) {
+        if (aid == arr[i]->mAid) {
             return arr[i];
         }
         i++;
         c = *((volatile u16 *) (&header->mLength));
-        d = *((Unk02070158E *volatile *) (&arr[i - 1]));
-        arr[i] = (Unk02070158E *) (c + (u32) ((u8 *) d));
+        d = *((WMMpRecvData *volatile *) (&arr[i - 1]));
+        arr[i] = (WMMpRecvData *) (c + (u32) ((u8 *) d));
     } while (i < header->mCount);
     return 0;
 }

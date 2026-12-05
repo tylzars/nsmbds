@@ -53,7 +53,7 @@ void func_0204e924(void) {
     }
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
-        if (p->mUnk_00.mUnk_00 != 0) {
+        if (p->mUnk_00.mPlayer != 0) {
             if (p->mUnk_10 == 0) {
                 if (p->mUnk_0c != 0) {
                     func_0205de98(&p->mUnk_00, 0);
@@ -220,7 +220,7 @@ void func_0204ef5c(void) {
     data_0208fbd4 = NNS_SndHeapSaveState(data_0208fbb8);
     q = (u32 *) data_0208fc08;
     MIi_CpuClear32(0, q, 16);
-    NNS_SndHandleInit((Unk0205d4b0H *) q);
+    NNS_SndHandleInit((NNSSndHandle *) q);
     MIi_CpuClear32(0, (u32 *) &data_0208fc18, 16);
     NNS_SndHandleInit(&data_0208fc18.mUnk_00);
     if (data_0208fba8 == 0) {

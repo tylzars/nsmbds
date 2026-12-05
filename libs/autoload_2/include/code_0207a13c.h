@@ -37,10 +37,10 @@ typedef struct MBiCacheList {
     /* 30 */ Unk0207a294E mList[4];
 } MBiCacheList;
 
-typedef struct Unk0207a218 {
-    /* 00 */ u8 mUnk_00[4];
-    /* 04 */ u16 mUnk_04;
-} Unk0207a218;
+typedef struct WMscanParam {
+    /* 00 */ u8 mScanBuf[4];
+    /* 04 */ u16 mChannel;
+} WMscanParam;
 
 void MBi_InitTaskThread(Unk02098080 *a, u32 b);
 s32 MBi_IsTaskAvailable(void);
@@ -51,7 +51,7 @@ void MBi_EndTaskThread(void (*a)(void));
 void MBi_InitCache(void *a);
 void MBi_AttachCacheBuffer(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
-u32 changeScanChannel(Unk0207a218 *scanParams);
+u32 changeScanChannel(WMscanParam *scanParams);
 u32 MBi_IsSendEnabled(void);
 void MBi_OnInitializeDone(void);
 

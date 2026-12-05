@@ -258,7 +258,7 @@ void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
     m = func_02044b3c(c, n + 0x70, d);
     p = (u8 *) m + 0x70;
     func_02007684(p, n);
-    if (s == func_020085ac(&f, p, s) && ArchiveLoadFromMemory((struct Unk02056940 *) m, (const u8 *) a, p)) {
+    if (s == func_020085ac(&f, p, s) && ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) a, p)) {
         r = m;
     } else {
         func_02044b20(c, m);
@@ -268,7 +268,7 @@ void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
 }
 
 void func_02009288(void *a, Unk02044cc8 *b) {
-    ArchiveUnload((struct Unk02056940 *) a);
+    ArchiveUnload((struct NNSFndArchive *) a);
     func_02044b20(b, a);
 }
 
@@ -284,7 +284,7 @@ BOOL func_020091a4(u32 a, s32 b, Unk02044cc8 *c) {
     if (p->mUnk_14 != 0) {
         p->mUnk_04 = c;
         m = func_02044b3c(p->mUnk_04, 0x70, 16);
-        if (ArchiveLoadFromMemory((struct Unk02056940 *) m, (const u8 *) p->mUnk_0c, p->mUnk_14)) {
+        if (ArchiveLoadFromMemory((struct NNSFndArchive *) m, (const u8 *) p->mUnk_0c, p->mUnk_14)) {
             p->mUnk_00 = m;
         } else {
             func_02044b20(p->mUnk_04, m);
@@ -394,7 +394,7 @@ void *func_02008f50(u32 a) {
                     return 0;
                 }
             }
-            return NNS_FndGetArchiveFileByIndex((struct Unk02056940 *) p->mUnk_00, a - p->mUnk_08);
+            return NNS_FndGetArchiveFileByIndex((struct NNSFndArchive *) p->mUnk_00, a - p->mUnk_08);
         }
     }
     func_020045ec();
@@ -425,7 +425,7 @@ BOOL func_02008e54(FSFile *a, u32 b) {
                         return 0;
                     }
                 }
-                r = func_02056a5c(a, (struct Unk02056940 *) p->mUnk_00, b - p->mUnk_08);
+                r = func_02056a5c(a, (struct NNSFndArchive *) p->mUnk_00, b - p->mUnk_08);
                 break;
             }
         }

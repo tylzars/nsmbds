@@ -10,12 +10,12 @@ extern "C" {
 
 struct NNSSndSeqPlayer;
 
-typedef struct Unk0205d4b0H {
-    /* 00 */ struct NNSSndSeqPlayer *mUnk_00;
-} Unk0205d4b0H;
+typedef struct NNSSndHandle {
+    /* 00 */ struct NNSSndSeqPlayer *mPlayer;
+} NNSSndHandle;
 
 typedef struct NNSSndSeqPlayer {
-    /* 00 */ Unk0205d4b0H *mHandle;
+    /* 00 */ NNSSndHandle *mHandle;
     /* 04 */ struct NNSSndPlayer *mPlayer;
     /* 08 */ struct Unk0205d6e4B *mHeap;
     /* 0c */ NNSFndLink mPlayerLink;
@@ -39,7 +39,7 @@ typedef struct NNSSndSeqPlayer {
 } NNSSndSeqPlayer;
 
 typedef struct Unk0208fc08 {
-    /* 00 */ Unk0205d4b0H mUnk_00;
+    /* 00 */ NNSSndHandle mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c;
@@ -108,31 +108,31 @@ void NNSi_SndPlayerPause(NNSSndSeqPlayer *a, s32 b);
 void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *a, s32 b);
 void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
 void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
-NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(Unk0205d4b0H *handle, s32 index, s32 priority);
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority);
 void NNSi_SndPlayerMain(void);
 void NNSi_SndPlayerInit(void);
 s32 NNS_SndPlayerWriteGlobalVariable(s32 a, s16 b);
-s32 NNS_SndPlayerWriteVariable(Unk0205d4b0H *handle, s32 variable, s32 value);
-s32 NNS_SndPlayerReadVariable(Unk0205d4b0H *handle, s32 variable, s16 *value);
-void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *handle, s32 archive, s32 index);
-void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *handle, s32 number);
-void NNS_SndPlayerSetTempoRatio(Unk0205d4b0H *handle, s32 ratio);
-void NNS_SndPlayerSetTrackPan(Unk0205d4b0H *handle, s32 tracks, s32 pan);
-void NNS_SndPlayerSetTrackPitch(Unk0205d4b0H *handle, s32 tracks, s32 pitch);
-void NNS_SndPlayerSetTrackVolume(Unk0205d4b0H *handle, s32 tracks, s32 volume);
-void NNS_SndPlayerSetTrackMuteEx(Unk0205d4b0H *handle, s32 tracks, s32 mute);
-void NNS_SndPlayerSetChannelPriority(Unk0205d4b0H *handle, s32 priority);
-void NNS_SndPlayerMoveVolume(Unk0205d4b0H *a, s32 b, s32 c);
-void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *handle, s32 volume);
-void NNS_SndPlayerSetVolume(Unk0205d4b0H *handle, s32 volume);
+s32 NNS_SndPlayerWriteVariable(NNSSndHandle *handle, s32 variable, s32 value);
+s32 NNS_SndPlayerReadVariable(NNSSndHandle *handle, s32 variable, s16 *value);
+void NNS_SndPlayerSetSeqArcNo(NNSSndHandle *handle, s32 archive, s32 index);
+void NNS_SndPlayerSetSeqNo(NNSSndHandle *handle, s32 number);
+void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, s32 ratio);
+void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, s32 tracks, s32 pan);
+void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, s32 tracks, s32 pitch);
+void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, s32 tracks, s32 volume);
+void NNS_SndPlayerSetTrackMuteEx(NNSSndHandle *handle, s32 tracks, s32 mute);
+void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, s32 priority);
+void NNS_SndPlayerMoveVolume(NNSSndHandle *a, s32 b, s32 c);
+void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, s32 volume);
+void NNS_SndPlayerSetVolume(NNSSndHandle *handle, s32 volume);
 u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a);
-void NNS_SndHandleReleaseSeq(Unk0205d4b0H *handle);
-void NNS_SndHandleInit(Unk0205d4b0H *a);
+void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
+void NNS_SndHandleInit(NNSSndHandle *a);
 void NNS_SndPlayerPauseByPlayerNo(s32 a);
-void NNS_SndPlayerPause(Unk0205d4b0H *a, s32 b);
+void NNS_SndPlayerPause(NNSSndHandle *a, s32 b);
 void func_0205ddc8(s32 a, s32 b, s32 c);
 void func_0205de34(s32 a, s32 b);
-void func_0205de98(Unk0205d4b0H *a, s32 b);
+void func_0205de98(NNSSndHandle *a, s32 b);
 s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size);
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);

@@ -399,25 +399,25 @@ void func_02078358(u32 a, u32 b) {
     data_02097ed0 = b;
 }
 
-void MBi_MakeGameInfo(Unk02077340 *entry, Unk0207825c *params, void *record) {
+void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record) {
     u32 d;
     u32 e;
 
     MIi_CpuClear16(0, entry, 0x4c0);
     entry->mUnk_4b2 = 0;
-    d = MBi_ReadIconInfo(params->mUnk_0c, entry, 1) == 0;
-    e = MBi_ReadIconInfo(params->mUnk_10, entry, 0) == 0;
+    d = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
+    e = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
     if (d | e) {
         entry->mUnk_4b2 = 1;
         MIi_CpuClearFast(0, (u32 *) entry, 0x220);
     }
-    entry->mUnk_4b8 = params->mUnk_14;
+    entry->mUnk_4b8 = params->mGgid;
     if (record != 0) {
         MIi_CpuCopy16(record, entry->mUnk_220, 22);
     }
-    entry->mUnk_236 = params->mUnk_18;
-    MIi_CpuCopy16(params->mUnk_04, entry->mUnk_238, (u16) (mystrlen(params->mUnk_04) << 1));
-    MIi_CpuCopy16(params->mUnk_08, entry->mUnk_298, 0xc0);
+    entry->mUnk_236 = params->mMaxPlayerNum;
+    MIi_CpuCopy16(params->mGameNamep, entry->mUnk_238, (u16) (mystrlen(params->mGameNamep) << 1));
+    MIi_CpuCopy16(params->mGameIntroductionp, entry->mUnk_298, 0xc0);
     entry->mUnk_358 = 1;
     entry->mUnk_35a = 1;
     entry->mUnk_4b0 = 1;

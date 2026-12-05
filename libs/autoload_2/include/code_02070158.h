@@ -7,17 +7,17 @@
 extern "C" {
 #endif
 
-typedef struct Unk02070158E {
-    /* 00 */ u8 mUnk_00[4];
-    /* 04 */ u16 mUnk_04;
-} Unk02070158E;
+typedef struct WMMpRecvData {
+    /* 00 */ u8 mLength[4];
+    /* 04 */ u16 mAid;
+} WMMpRecvData;
 
 typedef struct WMMpRecvHeader {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u16 mCount;
     /* 06 */ u16 mLength;
     /* 08 */ u8 mUnk_08[2];
-    /* 0a */ Unk02070158E mData;
+    /* 0a */ WMMpRecvData mData;
 } WMMpRecvHeader;
 
 typedef struct Unk02070424 {
@@ -47,7 +47,7 @@ typedef struct Unk02070658 {
     /* 26 */ u16 mUnk_26;
 } Unk02070658;
 
-Unk02070158E *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
+WMMpRecvData *WM_ReadMPData(WMMpRecvHeader *header, u32 aid);
 s32 WM_GetMPReceiveBufferSize(void);
 s32 WM_GetMPSendBufferSize(void);
 s32 WM_ReadStatus(void *statusBuf);

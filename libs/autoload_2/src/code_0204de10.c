@@ -91,7 +91,7 @@ s32 func_0204e5ac(s32 a) {
 
 s32 func_0204e52c(s32 a) {
     Unk0208fc08 *p;
-    if (data_0208fc18.mUnk_00.mUnk_00 != 0) {
+    if (data_0208fc18.mUnk_00.mPlayer != 0) {
         data_02085308 = a;
         p = &data_0208fc18;
     } else {
@@ -111,7 +111,7 @@ s32 func_0204e4d0(Unk0208fc08 *p, s32 a) {
     if (p == 0) {
         return 0;
     }
-    if (p->mUnk_00.mUnk_00 == 0) {
+    if (p->mUnk_00.mPlayer == 0) {
         return 0;
     }
     NNS_SndPlayerSetTempoRatio(&p->mUnk_00, a);
@@ -142,7 +142,7 @@ void func_0204e420(s32 a) {
 }
 
 BOOL func_0204e3f8(void) {
-    return data_0208fc08[data_0208fbf8].mUnk_00.mUnk_00 != 0;
+    return data_0208fc08[data_0208fbf8].mUnk_00.mPlayer != 0;
 }
 
 Unk0204de10 *func_0204e358(s32 a) {
@@ -152,7 +152,7 @@ Unk0204de10 *func_0204e358(s32 a) {
     data_0208fbfc = func_0204dc6c(data_0208fbfc + 1, 0, 16);
     for (i = 0; i < 16; i++) {
         r = func_0204dc6c(data_0208fbfc + i, 0, 16);
-        if (data_0208fd48[r].mUnk_00.mUnk_00 == 0) {
+        if (data_0208fd48[r].mUnk_00.mPlayer == 0) {
             data_0208fbfc = r;
             return &data_0208fd48[r];
         }
@@ -167,7 +167,7 @@ Unk0204de10 *func_0204e304(s32 a, s32 b) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (data_0208fd48[i].mUnk_08 == a && data_0208fd48[i].mUnk_04 == b && data_0208fd48[i].mUnk_00.mUnk_00 != 0) {
+        if (data_0208fd48[i].mUnk_08 == a && data_0208fd48[i].mUnk_04 == b && data_0208fd48[i].mUnk_00.mPlayer != 0) {
             return &data_0208fd48[i];
         }
     }

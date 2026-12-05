@@ -158,11 +158,11 @@ void MBFi_CommChildSendData(void) {
     }
 }
 
-void MBFi_CommChildRecvData(Unk0207aa2c *a) {
-    Unk0207c234 m;
+void MBFi_CommChildRecvData(WMPortRecvCallback *a) {
+    MBCommParentBlockHeader m;
 
-    MBi_SetRecvBufferFromParent(&m, a->mUnk_0c);
-    switch (m.mUnk_00) {
+    MBi_SetRecvBufferFromParent(&m, a->mData);
+    switch (m.mType) {
     case 1:
         if (data_02098088->mUnk_5f0e != 2) {
             return;
@@ -231,7 +231,7 @@ void MBFi_WMCallback(s32 a, Unk0207abfc *b) {
             break;
 
         case 9:
-            MBFi_CommChildRecvData((Unk0207aa2c *) b);
+            MBFi_CommChildRecvData((WMPortRecvCallback *) b);
             break;
 
         case 15:
@@ -959,14 +959,14 @@ void MBi_WMSetBuffer(Unk0207c1e4 *a) {
     data_0209808c->mUnk_00 = 0;
 }
 
-u8 *MBi_SetRecvBufferFromParent(Unk0207c234 *a, u8 *b) {
-    a->mUnk_00 = *b++;
-    switch (a->mUnk_00) {
+u8 *MBi_SetRecvBufferFromParent(MBCommParentBlockHeader *a, u8 *b) {
+    a->mType = *b++;
+    switch (a->mType) {
     case 4:
-        a->mUnk_02 = *b++;
-        a->mUnk_02 |= *b++ << 8;
-        a->mUnk_04 = *b++;
-        a->mUnk_04 |= *b++ << 8;
+        a->mFid = *b++;
+        a->mFid |= *b++ << 8;
+        a->mSeqno = *b++;
+        a->mSeqno |= *b++ << 8;
         break;
     case 1:
     case 2:

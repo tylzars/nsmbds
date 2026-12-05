@@ -23,7 +23,7 @@ typedef struct Unk02139708 {
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 mUnk_06;
     /* 07 */ u8 pad_07[0x1];
-    /* 08 */ Unk0205d4b0H mUnk_08;
+    /* 08 */ NNSSndHandle mUnk_08;
     /* 0c */ struct Unk02139708 *mUnk_0c;
     /* 10 */ struct Unk02139708 *mUnk_10;
 } Unk02139708;
@@ -1100,13 +1100,13 @@ extern u8 data_ov130_0213963c;
 
 extern s32 data_ov130_02139644;
 
-extern Unk0205d4b0H data_ov130_02139658;
+extern NNSSndHandle data_ov130_02139658;
 
-extern Unk0205d4b0H data_ov130_0213965c;
+extern NNSSndHandle data_ov130_0213965c;
 
 extern s32 data_ov130_02139660;
 
-extern Unk0205d4b0H data_ov130_02139668;
+extern NNSSndHandle data_ov130_02139668;
 
 extern s32 data_ov130_0213966c;
 

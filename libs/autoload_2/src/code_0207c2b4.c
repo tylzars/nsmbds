@@ -123,16 +123,16 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     return r;
 }
 
-u8 *MBi_MakeParentSendBuffer(Unk0207c234 *a, u8 *b) {
+u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *a, u8 *b) {
     u8 *c = b;
 
-    *c++ = a->mUnk_00;
-    switch (a->mUnk_00) {
+    *c++ = a->mType;
+    switch (a->mType) {
         case 4:
-            *c++ = a->mUnk_02;
-            *c++ = (a->mUnk_02 & 0xff00) >> 8;
-            *c++ = a->mUnk_04;
-            *c++ = (a->mUnk_04 & 0xff00) >> 8;
+            *c++ = a->mFid;
+            *c++ = (a->mFid & 0xff00) >> 8;
+            *c++ = a->mSeqno;
+            *c++ = (a->mSeqno & 0xff00) >> 8;
             break;
         case 1:
         case 2:

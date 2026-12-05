@@ -15,20 +15,20 @@ typedef struct Unk02056aecA {
     /* 08 */ u16 mUnk_08;
 } Unk02056aecA;
 
-typedef struct Unk02056940 {
-    /* 00 */ FSArchive mUnk_00;
-    /* 5c */ void *mUnk_5c;
-    /* 60 */ Unk02056aecA *mUnk_60;
-    /* 64 */ u8 *mUnk_64;
-} Unk02056940;
+typedef struct NNSFndArchive {
+    /* 00 */ FSArchive mFsArchive;
+    /* 5c */ void *mArcBinary;
+    /* 60 */ Unk02056aecA *mFatData;
+    /* 64 */ u8 *mFileImage;
+} NNSFndArchive;
 
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, u32 alignment);
 void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c);
 NNSFndHeapHandle InitFrameHeap(NNSFndHeapHandle startAddress, void *endAddress, u16 optFlag);
-u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c);
-u8 *NNS_FndGetArchiveFileByIndex(Unk02056940 *a, u32 b);
-u32 ArchiveUnload(Unk02056940 *archive);
-u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header);
+u32 func_02056a5c(FSFile *a, NNSFndArchive *b, u32 c);
+u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b);
+u32 ArchiveUnload(NNSFndArchive *archive);
+u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header);
 
 #ifdef __cplusplus
 }

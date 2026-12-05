@@ -35,8 +35,8 @@ extern u16 MBi_GetTgid(void);
 extern u8 MBi_GetAttribute(void);
 extern void MB_SendGameInfoBeacon(s32 a, u16 b, s32 c);
 extern s32 MBi_IsStarted(void);
-struct Unk0207825c;
-extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct Unk0207825c *params, void *record);
+struct MBGameRegistry;
+extern void MBi_MakeGameInfo(struct Unk02077340 *entry, struct MBGameRegistry *params, void *record);
 extern void MB_AddGameInfo(struct Unk02077340 *a);
 extern s32 MBi_IsTaskAvailable(void);
 extern void MBi_InitTaskInfo(void *a);
@@ -254,7 +254,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
     s32 off;
     s32 i;
     FSFile file;
-    Unk02076684R r;
+    MBiSegmentHeaderInfo r;
     Unk02076718L *l;
     s8 *nm;
     Unk02076170B *rom;
@@ -354,11 +354,11 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
         if (opened != 0) {
             FS_CloseFile(&file);
             if (ok != 0) {
-                r.mUnk_00 = b->mUnk_020;
-                r.mUnk_04 = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
+                r.mRomSrc = b->mUnk_020;
+                r.mMemSrc = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
                 l = data_0208574c;
-                r.mUnk_08 = (q->mUnk_48 - b->mUnk_020);
-                r.mUnk_0c = c;
+                r.mMemDst = (q->mUnk_48 - b->mUnk_020);
+                r.mLen = c;
                 MBi_ReadSegmentHeader(&r, 16384, 32768, 1);
                 for (; ((s32 *) l)[1] != 0; l++) {
                     MBi_ReadSegmentHeader(&r, l->mUnk_00, l->mUnk_00 + l->mUnk_04, 0);
@@ -379,26 +379,26 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
     return ok;
 }
 
-void MBi_ReadSegmentHeader(Unk02076684R *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag) {
+void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag) {
     if (offsetStart < 16384) {
         offsetStart = 16384;
     }
     if (offsetEnd > 32768) {
         offsetEnd = 32768;
     }
-    if (offsetStart < segmentHeader->mUnk_00) {
-        offsetStart = segmentHeader->mUnk_00;
+    if (offsetStart < segmentHeader->mRomSrc) {
+        offsetStart = segmentHeader->mRomSrc;
     }
-    if (offsetEnd > segmentHeader->mUnk_00 + segmentHeader->mUnk_0c) {
-        offsetEnd = segmentHeader->mUnk_00 + segmentHeader->mUnk_0c;
+    if (offsetEnd > segmentHeader->mRomSrc + segmentHeader->mLen) {
+        offsetEnd = segmentHeader->mRomSrc + segmentHeader->mLen;
     }
     if (offsetStart >= offsetEnd) {
         return;
     }
     if (fillFlag != 0) {
-        MI_CpuFill8(segmentHeader->mUnk_08 + offsetStart, 0, offsetEnd - offsetStart);
+        MI_CpuFill8(segmentHeader->mMemDst + offsetStart, 0, offsetEnd - offsetStart);
     } else {
-        MI_CpuCopy8(segmentHeader->mUnk_04 + offsetStart, segmentHeader->mUnk_08 + offsetStart,
+        MI_CpuCopy8(segmentHeader->mMemSrc + offsetStart, segmentHeader->mMemDst + offsetStart,
                     offsetEnd - offsetStart);
     }
 }
@@ -443,7 +443,7 @@ s32 MB_RegisterFile(u8 *a, Unk02076170B *b) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    MBi_MakeGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct Unk0207825c *) a,
+    MBi_MakeGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4), (struct MBGameRegistry *) a,
                      data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
     MB_AddGameInfo((struct Unk02077340 *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));

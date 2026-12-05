@@ -86,15 +86,15 @@ typedef struct Unk02097f10 {
     /* 01 */ u8 mUnk_01[0x15];
 } Unk02097f10;
 
-typedef struct Unk0207825c {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ const u16 *mUnk_04;
-    /* 08 */ const void *mUnk_08;
-    /* 0c */ const u8 *mUnk_0c;
-    /* 10 */ const u8 *mUnk_10;
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-} Unk0207825c;
+typedef struct MBGameRegistry {
+    /* 00 */ u32 mRomFilePathp;
+    /* 04 */ const u16 *mGameNamep;
+    /* 08 */ const void *mGameIntroductionp;
+    /* 0c */ const u8 *mIconCharPathp;
+    /* 10 */ const u8 *mIconPalettePathp;
+    /* 14 */ u32 mGgid;
+    /* 18 */ u8 mMaxPlayerNum;
+} MBGameRegistry;
 
 typedef struct MBUserInfo {
     /* 00 */ u8 mUnk_00;
@@ -163,7 +163,7 @@ s32 MBi_IsStarted(void);
 void func_02078384(u16 a, s32 b);
 void func_02078374(void *a);
 void func_02078358(u32 a, u32 b);
-void MBi_MakeGameInfo(Unk02077340 *entry, Unk0207825c *params, void *record);
+void MBi_MakeGameInfo(Unk02077340 *entry, MBGameRegistry *params, void *record);
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
 void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
 s32 mystrlen(const u16 *a);

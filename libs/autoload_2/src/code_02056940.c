@@ -10,7 +10,7 @@
 extern void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 extern void FS_ReleaseArchiveName(FSArchive *archive);
 
-u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header) {
+u32 ArchiveLoadFromMemory(NNSFndArchive *archive, const u8 *name, void *header) {
     Unk02056aecA *d;
     Unk02056aecA *e;
     u8 *f;
@@ -42,50 +42,50 @@ u32 ArchiveLoadFromMemory(Unk02056940 *archive, const u8 *name, void *header) {
         g = (Unk02056aecA *) ((u8 *) g + g->mUnk_04);
     }
 
-    FS_InitArchive(&archive->mUnk_00);
-    archive->mUnk_5c = header;
-    archive->mUnk_60 = d;
+    FS_InitArchive(&archive->mFsArchive);
+    archive->mArcBinary = header;
+    archive->mFatData = d;
     i = f + 8;
     f = i;
-    archive->mUnk_64 = f;
-    if (!FS_RegisterArchiveName(&archive->mUnk_00, name, strlen(name))) {
+    archive->mFileImage = f;
+    if (!FS_RegisterArchiveName(&archive->mFsArchive, name, strlen(name))) {
         return 0;
     }
-    if (FS_LoadArchive(&archive->mUnk_00, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0,
+    if (FS_LoadArchive(&archive->mFsArchive, f, (u8 *) d + 12 - f, d->mUnk_04 - 12, (u8 *) e + 8 - f, e->mUnk_04 - 8, 0,
                        0)) {
         return 1;
     }
-    FS_ReleaseArchiveName(&archive->mUnk_00);
+    FS_ReleaseArchiveName(&archive->mFsArchive);
     return 0;
 }
 
-u32 ArchiveUnload(Unk02056940 *archive) {
-    if (!FS_UnloadArchive(&archive->mUnk_00)) {
+u32 ArchiveUnload(NNSFndArchive *archive) {
+    if (!FS_UnloadArchive(&archive->mFsArchive)) {
         return 0;
     }
-    FS_ReleaseArchiveName(&archive->mUnk_00);
+    FS_ReleaseArchiveName(&archive->mFsArchive);
     return 1;
 }
 
-u8 *NNS_FndGetArchiveFileByIndex(Unk02056940 *a, u32 b) {
+u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b) {
     Unk02056aecA *c;
     u8 *d;
 
-    c = a->mUnk_60;
+    c = a->mFatData;
     d = 0;
     if (b < c->mUnk_08) {
-        d = a->mUnk_64 + *(u32 *) ((u8 *) c + b * 8 + 12);
+        d = a->mFileImage + *(u32 *) ((u8 *) c + b * 8 + 12);
     }
     return d;
 }
 
-u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c) {
+u32 func_02056a5c(FSFile *a, NNSFndArchive *b, u32 c) {
     FSFileID d;
     u32 e;
 
     e = 0;
-    if (c < b->mUnk_60->mUnk_08) {
-        d.mArc = &b->mUnk_00;
+    if (c < b->mFatData->mUnk_08) {
+        d.mArc = &b->mFsArchive;
         d.mFileId = c;
         e = FS_OpenFileFast(a, d);
     }

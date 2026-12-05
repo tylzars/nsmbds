@@ -41,7 +41,7 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mYear);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = RTC_GetDayOfWeek((Unk0206dea4 *)c);
+            c[3] = RTC_GetDayOfWeek((RTCDate *) c);
             break;
         case 1:
             c = data_0209623c.mUnk_08;
@@ -54,7 +54,7 @@ void RtcCommonCallback(s32 tag, u32 data, s32 err) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mWords[0] & 0xff);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = RTC_GetDayOfWeek((Unk0206dea4 *)c);
+            c[3] = RTC_GetDayOfWeek((RTCDate *) c);
             c = data_0209623c.mUnk_0c;
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mHour);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mMinute);

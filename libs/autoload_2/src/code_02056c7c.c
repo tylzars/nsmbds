@@ -116,16 +116,16 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
     } while (d < file->mDataBlocks);
 }
 
-u16 GetGlyphIndex(Unk02057268D *pMap, u32 code) {
+u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code) {
     u16 c;
 
     c = 0xffff;
-    switch (pMap->mUnk_04) {
+    switch (pMap->mMappingMethod) {
         case 0:
-            c = pMap->mUnk_0c + (code - pMap->mUnk_00);
+            c = pMap->mMapInfo + (code - pMap->mCcodeBegin);
             break;
         case 1:
-            c = *(u16 *) ((u8 *) pMap + (code - pMap->mUnk_00) * 2 + 12);
+            c = *(u16 *) ((u8 *) pMap + (code - pMap->mCcodeBegin) * 2 + 12);
             break;
         case 2: {
             Unk0205735cB *q;
@@ -159,14 +159,14 @@ void func_0205731c(Unk02057268 *a, void *b) {
 }
 
 u16 func_020572c4(Unk02057268 *a, u32 b) {
-    Unk02057268D *c;
+    NNSG2dFontCodeMap *c;
 
     c = a->mUnk_00->mUnk_10;
     while (c != 0) {
-        if (c->mUnk_00 <= b && b <= c->mUnk_02) {
+        if (c->mCcodeBegin <= b && b <= c->mCcodeEnd) {
             return GetGlyphIndex(c, b);
         }
-        c = c->mUnk_08;
+        c = c->mNext;
     }
     return 0xffff;
 }

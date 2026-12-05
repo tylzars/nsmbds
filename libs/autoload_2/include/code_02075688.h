@@ -98,12 +98,12 @@ typedef struct Unk02076718L {
     /* 04 */ u32 mUnk_04;
 } Unk02076718L;
 
-typedef struct Unk02076684R {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-} Unk02076684R;
+typedef struct MBiSegmentHeaderInfo {
+    /* 00 */ u32 mRomSrc;
+    /* 04 */ u8 *mMemSrc;
+    /* 08 */ u8 *mMemDst;
+    /* 0c */ u32 mLen;
+} MBiSegmentHeaderInfo;
 
 void func_02075688(s32 a, Unk02075688M *b);
 s32 func_02075b50(s32 a, s32 b, s32 c);
@@ -119,7 +119,7 @@ s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b);
 void MBi_SetSegmentInfo(Unk02076170B *a, u32 *b, Unk02076170S *c, u32 *d);
 void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source);
 s32 MB_RegisterFile(u8 *a, Unk02076170B *b);
-void MBi_ReadSegmentHeader(Unk02076684R *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);
+void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);
 s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c);
 u32 MB_GetSegmentLength(FSFile *file);
 u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
