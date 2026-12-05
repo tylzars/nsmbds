@@ -1,4 +1,4 @@
-#include "main/code_0200bed4.h"
+#include "ov052/code_0215c29c.h"
 
 Unk0200bed4A data_ov052_0215c2ac[1] = {{0x81f000f0, 0xffff5016}};
 Unk0200bed4A data_ov052_0215c2bc[1] = {{0xc1e000e0, 0xffffd0f6}};
