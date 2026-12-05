@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: clz at 0x02064000, which the compiler emits only from inline asm.
     .global OS_GetLockID
     .type OS_GetLockID, @function
 OS_GetLockID:

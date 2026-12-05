@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: swp at 0x02067404, which the compiler emits only from inline asm.
     .global func_020673bc
     .type func_020673bc, @function
 func_020673bc:

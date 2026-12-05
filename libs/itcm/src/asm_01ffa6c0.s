@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: mrs at 0x01ffa6c0, which the compiler emits only from inline asm.
     .global OS_RestoreInterrupts
     .type OS_RestoreInterrupts, @function
 OS_RestoreInterrupts:
@@ -13,7 +12,6 @@ OS_RestoreInterrupts:
     bx lr
     .size OS_RestoreInterrupts, . - OS_RestoreInterrupts
 
-// Kept as asm: mrs at 0x01ffa6d8, which the compiler emits only from inline asm.
     .global func_01ffa6d8
     .type func_01ffa6d8, @function
 func_01ffa6d8:

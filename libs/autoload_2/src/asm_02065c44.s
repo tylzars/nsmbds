@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: mcr/mrc at 0x02065c48, which the compiler emits only from inline asm.
     .global func_02065c44
     .type func_02065c44, @function
 func_02065c44:
@@ -10,7 +9,6 @@ func_02065c44:
     bx lr
     .size func_02065c44, . - func_02065c44
 
-// Kept as asm: mcr/mrc at 0x02065c5c, which the compiler emits only from inline asm.
     .global func_02065c50
     .type func_02065c50, @function
 func_02065c50:
@@ -29,7 +27,6 @@ func_02065c50_8:
     bx lr
     .size func_02065c50, . - func_02065c50
 
-// Kept as asm: mcr/mrc at 0x02065c8c, which the compiler emits only from inline asm.
     .global func_02065c7c
     .type func_02065c7c, @function
 func_02065c7c:
@@ -50,7 +47,6 @@ func_02065c7c_c:
     bx lr
     .size func_02065c7c, . - func_02065c7c
 
-// Kept as asm: mcr/mrc at 0x02065cb8, which the compiler emits only from inline asm.
     .global DC_InvalidateRange
     .type DC_InvalidateRange, @function
 DC_InvalidateRange:
@@ -64,7 +60,6 @@ DC_InvalidateRange_8:
     bx lr
     .size DC_InvalidateRange, . - DC_InvalidateRange
 
-// Kept as asm: mcr/mrc at 0x02065cd4, which the compiler emits only from inline asm.
     .global DC_StoreRange
     .type DC_StoreRange, @function
 DC_StoreRange:
@@ -78,7 +73,6 @@ DC_StoreRange_8:
     bx lr
     .size DC_StoreRange, . - DC_StoreRange
 
-// Kept as asm: mcr/mrc at 0x02065cf4, which the compiler emits only from inline asm.
     .global DC_FlushRange
     .type DC_FlushRange, @function
 DC_FlushRange:
@@ -94,7 +88,6 @@ DC_FlushRange_c:
     bx lr
     .size DC_FlushRange, . - DC_FlushRange
 
-// Kept as asm: mcr/mrc at 0x02065d10, which the compiler emits only from inline asm.
     .global func_02065d0c
     .type func_02065d0c, @function
 func_02065d0c:
@@ -103,7 +96,6 @@ func_02065d0c:
     bx lr
     .size func_02065d0c, . - func_02065d0c
 
-// Kept as asm: mcr/mrc at 0x02065d1c, which the compiler emits only from inline asm.
     .global func_02065d18
     .type func_02065d18, @function
 func_02065d18:
@@ -112,7 +104,6 @@ func_02065d18:
     bx lr
     .size func_02065d18, . - func_02065d18
 
-// Kept as asm: mcr/mrc at 0x02065d2c, which the compiler emits only from inline asm.
     .global IC_InvalidateRange
     .type IC_InvalidateRange, @function
 IC_InvalidateRange:

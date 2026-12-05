@@ -6,7 +6,6 @@
     .extern func_02066240
     .arm
 
-// Kept as asm: mrs at 0x020662ec, which the compiler emits only from inline asm.
     .global func_020662e8
     .type func_020662e8, @function
 func_020662e8:
@@ -49,7 +48,6 @@ func_020662e8_8c:
     .word data_02094520
     .size func_020662e8, . - func_020662e8
 
-// Kept as asm: msr at 0x020663a0, which the compiler emits only from inline asm.
     .global func_02066378
     .type func_02066378, @function
 func_02066378:

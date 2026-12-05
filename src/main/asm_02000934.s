@@ -2,7 +2,6 @@
     .extern AutoloadCallback
     .arm
 
-// Kept as asm: mcr/mrc at 0x020009c0, which the compiler emits only from inline asm.
     .global func_02000934
     .type func_02000934, @function
 func_02000934:
@@ -59,7 +58,6 @@ func_02000934_a8:
     bx lr
     .size func_02000934, . - func_02000934
 
-// Kept as asm: mcr/mrc at 0x02000a34, which the compiler emits only from inline asm.
     .global func_020009e0
     .type func_020009e0, @function
 func_020009e0:

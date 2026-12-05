@@ -3,7 +3,6 @@
     .extern data_027e0021
     .arm
 
-// Kept as asm: mcr/mrc at 0x02000a5c, which the compiler emits only from inline asm.
     .global func_02000a5c
     .type func_02000a5c, @function
 func_02000a5c:

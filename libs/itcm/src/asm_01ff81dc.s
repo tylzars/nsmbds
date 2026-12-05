@@ -2,7 +2,6 @@
     .extern CP_SaveContext
     .arm
 
-// Kept as asm: mrs at 0x01ff81f4, which the compiler emits only from inline asm.
     .global func_01ff81dc
     .type func_01ff81dc, @function
 func_01ff81dc:

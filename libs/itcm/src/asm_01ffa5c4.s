@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: mrs at 0x01ffa5c4, which the compiler emits only from inline asm.
     .global OS_DisableInterrupts
     .type OS_DisableInterrupts, @function
 OS_DisableInterrupts:
@@ -12,7 +11,6 @@ OS_DisableInterrupts:
     bx lr
     .size OS_DisableInterrupts, . - OS_DisableInterrupts
 
-// Kept as asm: mrs at 0x01ffa5d8, which the compiler emits only from inline asm.
     .global func_01ffa5d8
     .type func_01ffa5d8, @function
 func_01ffa5d8:
@@ -23,7 +21,6 @@ func_01ffa5d8:
     bx lr
     .size func_01ffa5d8, . - func_01ffa5d8
 
-// Kept as asm: mrs at 0x01ffa5ec, which the compiler emits only from inline asm.
     .global func_01ffa5ec
     .type func_01ffa5ec, @function
 func_01ffa5ec:
@@ -34,7 +31,6 @@ func_01ffa5ec:
     bx lr
     .size func_01ffa5ec, . - func_01ffa5ec
 
-// Kept as asm: mrs at 0x01ffa600, which the compiler emits only from inline asm.
     .global func_01ffa600
     .type func_01ffa600, @function
 func_01ffa600:

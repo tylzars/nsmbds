@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: a computed jump into a run of identical divide steps, several entry points, and a carry test with sublo.
     .global _ll_udiv
     .type _ll_udiv, @function
 _ll_udiv:
@@ -31,7 +30,6 @@ _ll_udiv_24:
     b _ll_sdiv_10
     .size _ll_udiv, . - _ll_udiv
 
-// Kept as asm: a computed jump into a run of identical divide steps, several entry points, and a carry test with sublo.
     .global _ll_sdiv
     .type _ll_sdiv, @function
 _ll_sdiv:
@@ -163,7 +161,6 @@ _ll_sdiv_19c:
     bx lr
     .size _ll_sdiv, . - _ll_sdiv
 
-// Kept as asm: a computed jump into a run of identical divide steps, several entry points, and a carry test with sublo.
     .global _s32_div_f
     .type _s32_div_f, @function
 _s32_div_f:
@@ -301,7 +298,6 @@ _s32_div_f_1f8:
     bx lr
     .size _s32_div_f, . - _s32_div_f
 
-// Kept as asm: a computed jump into a run of identical divide steps, several entry points, and a carry test with sublo.
     .global func_0207e344
     .type func_0207e344, @function
 func_0207e344:

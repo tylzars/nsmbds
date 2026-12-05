@@ -2,7 +2,6 @@
     .extern _Z13func_020045f8Pv
     .arm
 
-// Kept as asm: mrs at 0x020045a0, which the compiler emits only from inline asm.
     .global func_02004598
     .type func_02004598, @function
 func_02004598:

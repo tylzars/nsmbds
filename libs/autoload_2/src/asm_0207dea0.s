@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: clz at 0x0207deb0, which the compiler emits only from inline asm.
     .global func_0207dea0
     .type func_0207dea0, @function
 func_0207dea0:
@@ -26,7 +25,6 @@ func_0207dea0_1c:
     bx lr
     .size func_0207dea0, . - func_0207dea0
 
-// Kept as asm: clz at 0x0207def8, which the compiler emits only from inline asm.
     .global func_0207dee8
     .type func_0207dee8, @function
 func_0207dee8:

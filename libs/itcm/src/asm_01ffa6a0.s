@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: mrs at 0x01ffa6a0, which the compiler emits only from inline asm.
     .global func_01ffa6a0
     .type func_01ffa6a0, @function
 func_01ffa6a0:
@@ -10,7 +9,6 @@ func_01ffa6a0:
     bx lr
     .size func_01ffa6a0, . - func_01ffa6a0
 
-// Kept as asm: mcr/mrc at 0x01ffa6b0, which the compiler emits only from inline asm.
     .global func_01ffa6ac
     .type func_01ffa6ac, @function
 func_01ffa6ac:

@@ -1,7 +1,6 @@
     .text
     .arm
 
-// Kept as asm: swp at 0x020671bc, which the compiler emits only from inline asm.
     .global func_020671bc
     .type func_020671bc, @function
 func_020671bc:
@@ -9,7 +8,6 @@ func_020671bc:
     bx lr
     .size func_020671bc, . - func_020671bc
 
-// Kept as asm: swp at 0x020671f4, which the compiler emits only from inline asm.
     .global func_020671c4
     .type func_020671c4, @function
 func_020671c4:

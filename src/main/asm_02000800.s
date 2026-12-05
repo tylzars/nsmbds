@@ -11,7 +11,6 @@
     .extern main
     .arm
 
-// Kept as asm: msr at 0x02000810, which the compiler emits only from inline asm.
     .global Entry
     .type Entry, @function
 Entry:

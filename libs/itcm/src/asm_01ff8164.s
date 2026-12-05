@@ -2,7 +2,6 @@
     .extern CPi_RestoreContext
     .arm
 
-// Kept as asm: mrs at 0x01ff8178, which the compiler emits only from inline asm.
     .global func_01ff8164
     .type func_01ff8164, @function
 func_01ff8164:

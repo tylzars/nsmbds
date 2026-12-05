@@ -5,7 +5,6 @@
     .extern data_027e0834
     .arm
 
-// Kept as asm: clz at 0x01ffd60c, which the compiler emits only from inline asm.
     .global func_01ffd5e4
     .type func_01ffd5e4, @function
 func_01ffd5e4:
@@ -36,7 +35,6 @@ func_01ffd5e4_54:
     .word func_01ffd63c
     .size func_01ffd5e4, . - func_01ffd5e4
 
-// Kept as asm: msr at 0x01ffd6a8, which the compiler emits only from inline asm.
     .global func_01ffd63c
     .type func_01ffd63c, @function
 func_01ffd63c:

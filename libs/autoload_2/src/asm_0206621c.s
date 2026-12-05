@@ -3,7 +3,6 @@
     .extern func_020662d4
     .arm
 
-// Kept as asm: mcr/mrc at 0x0206621c, which the compiler emits only from inline asm.
     .global func_0206621c
     .type func_0206621c, @function
 func_0206621c:
@@ -15,7 +14,6 @@ func_0206621c_10:
     .word 0xfffff000
     .size func_0206621c, . - func_0206621c
 
-// Kept as asm: mcr/mrc at 0x02066230, which the compiler emits only from inline asm.
     .global func_02066230
     .type func_02066230, @function
 func_02066230:
@@ -25,7 +23,6 @@ func_02066230:
     bx lr
     .size func_02066230, . - func_02066230
 
-// Kept as asm: mcr/mrc at 0x02066240, which the compiler emits only from inline asm.
     .global func_02066240
     .type func_02066240, @function
 func_02066240:
@@ -35,7 +32,6 @@ func_02066240:
     bx lr
     .size func_02066240, . - func_02066240
 
-// Kept as asm: mcr/mrc at 0x02066250, which the compiler emits only from inline asm.
     .global func_02066250
     .type func_02066250, @function
 func_02066250:
@@ -43,7 +39,6 @@ func_02066250:
     bx lr
     .size func_02066250, . - func_02066250
 
-// Kept as asm: mcr/mrc at 0x02066258, which the compiler emits only from inline asm.
     .global func_02066258
     .type func_02066258, @function
 func_02066258:
@@ -51,7 +46,6 @@ func_02066258:
     bx lr
     .size func_02066258, . - func_02066258
 
-// Kept as asm: mrs at 0x02066284, which the compiler emits only from inline asm.
     .global func_02066260
     .type func_02066260, @function
 func_02066260:
