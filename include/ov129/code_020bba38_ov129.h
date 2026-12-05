@@ -95,7 +95,6 @@ public:
     void func_ov129_020bc264();
     void func_ov129_020bc63c();
     void func_ov129_020bc950();
-    void func_ov129_020bc97c(s32 a, s32 b);
 
     /* 04 */ UnkStruct_020391e8 mUnk_04;
     /* 10 */ UnkStruct_020391e8 mUnk_10;

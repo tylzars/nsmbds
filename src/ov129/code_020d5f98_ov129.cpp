@@ -1629,7 +1629,7 @@ s32 UnkStruct_020d5ee8::func_ov129_020d59b0() {
 UnkStruct_020d53f8::UnkStruct_020d53f8() : mUnk_78(0, 0) {}
 
 void UnkStruct_020d53f8::func_v0(s32 a, s32 b) {
-    func_ov129_020bc97c(a, b);
+    UnkStruct_020bc97c::func_v0(a, b);
     mUnk_1c.mUnk_04 = 32768;
     mUnk_1c.mUnk_08 = 655360;
     mUnk_04.mUnk_04 = 524288;

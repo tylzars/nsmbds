@@ -1,6 +1,28 @@
 #include "ov129/code_020bba38_ov129.h"
 #include "main/code_02010094.h"
 
+void UnkStruct_020bc97c::func_v0(s32 a, s32 b) {
+    data_ov129_021219c8[b] = this;
+    mUnk_70 = b;
+    mUnk_58 = a;
+    mUnk_5c = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_38 = 0;
+    mUnk_50 = 1;
+}
+
+void UnkStruct_020bc97c::func_ov129_020bc950() {
+    mUnk_5c = 0;
+    mUnk_64 = 5;
+    mUnk_40 = 0;
+    mUnk_68 = 0;
+    mUnk_48 = 0;
+    mUnk_4c = 0;
+    mUnk_38 = 0;
+    mUnk_44 = 0;
+}
+
 void UnkStruct_020bc97c::func_ov129_020bc63c() {
     if (mUnk_38 == 0) {
         return;
@@ -99,26 +121,4 @@ void UnkStruct_020bc97c::func_ov129_020bc63c() {
         func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mUnk_68, -1, 14);
     }
     mUnk_6c = 90;
-}
-
-void UnkStruct_020bc97c::func_ov129_020bc950() {
-    mUnk_5c = 0;
-    mUnk_64 = 5;
-    mUnk_40 = 0;
-    mUnk_68 = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_38 = 0;
-    mUnk_44 = 0;
-}
-
-void UnkStruct_020bc97c::func_ov129_020bc97c(s32 a, s32 b) {
-    data_ov129_021219c8[b] = this;
-    mUnk_70 = b;
-    mUnk_58 = a;
-    mUnk_5c = 0;
-    mUnk_48 = 0;
-    mUnk_4c = 0;
-    mUnk_38 = 0;
-    mUnk_50 = 1;
 }

@@ -1,6 +1,21 @@
 #include "ov129/code_0210378c_ov129.h"
 #include "main/code_02010094.h"
 
+BOOL UnkStruct_02105e3c::func_ov129_02104f14() {
+    for (s32 i = 0; i < 4; i++) {
+        if ((data_02088854[i] & 2) != 0) {
+            if (mUnk_1004[i] > 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+s32 UnkStruct_02105e3c::func_ov129_02104f04(s32 a) {
+    return mUnk_1004[a];
+}
+
 void UnkStruct_02105e3c::func_ov129_02104dc0() {
     s32 a = 0;
     s32 b = 0;
@@ -37,19 +52,4 @@ void UnkStruct_02105e3c::func_ov129_02104dc0() {
             }
         }
     }
-}
-
-s32 UnkStruct_02105e3c::func_ov129_02104f04(s32 a) {
-    return mUnk_1004[a];
-}
-
-BOOL UnkStruct_02105e3c::func_ov129_02104f14() {
-    for (s32 i = 0; i < 4; i++) {
-        if ((data_02088854[i] & 2) != 0) {
-            if (mUnk_1004[i] > 0) {
-                return 0;
-            }
-        }
-    }
-    return 1;
 }
