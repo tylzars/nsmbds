@@ -32,6 +32,7 @@ public:
     void func_ov010_020f9a44();
     s32 func_ov010_020f9acc(u8 a);
     void func_ov010_020f9d2c();
+    void func_ov010_020f9d64();
     void func_ov010_020f9d84(s32 a);
     void func_ov010_020f9dd4(s32 a);
     void func_ov010_020f9e2c();

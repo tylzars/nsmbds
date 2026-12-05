@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_0211ebe4.h"
 #include "ov010/code_020cd7e0.h"
+#include "ov010/code_020dc99c.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
@@ -184,19 +186,12 @@ public:
 
 void func_ov028_0213c868(NNSG3dRS *a);
 
-class UnkStruct_021261d4D : public UnkStruct_020986e0 {
-public:
-    void func_ov010_020de06c();
-    void func_ov010_020de080(s32 a, u32 b);
-};
-
 class UnkStruct_021330a4D {
 public:
     s32 func_ov020_0212fb10();
     s32 func_ov020_0212fb34();
 };
 
-void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 void func_ov010_020fab64(void);
 void func_ov048_02146da0(UnkStruct_0201325c *a, s32 *b, s32 *c);
 

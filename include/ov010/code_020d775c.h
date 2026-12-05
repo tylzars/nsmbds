@@ -26,7 +26,7 @@ public:
     virtual BOOL func_v20();
     virtual s32 func_v41();
     virtual void func_v54(UnkStruct_020986e0 *a);
-    void func_ov010_020d81dc(s32 a);
+    void func_ov010_020d81dc(s32 a, u8 b);
     void func_ov010_020d8488();
     BOOL func_ov010_020d9dcc(Unk02125228Fn *a);
     void func_ov010_020d8b40();

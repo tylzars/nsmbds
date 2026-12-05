@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_0211ebe4.h"
 #include "ov013/code_0212f900.h"
 #include "ov013/code_02130e58.h"
 #include "ov013/code_02131d0c.h"
@@ -26,7 +27,6 @@ typedef BOOL (UnkStruct_021388a8::*Unk021388a8FnB)(s32);
 class UnkStruct_021284e8;
 
 void func_ov010_020f982c(s32 a, u8 b);
-void func_ov010_0211f2ec();
 BOOL func_ov013_0213886c();
 s32 func_ov013_02138888();
 

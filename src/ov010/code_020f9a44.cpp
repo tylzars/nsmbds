@@ -77,7 +77,7 @@ void UnkStruct_ov010_020f9a44::func_ov010_020f9d84(s32 a) {
     data_ov010_0212ad58 = 1;
 }
 
-void func_ov010_020f9d64(void) {
+void UnkStruct_ov010_020f9a44::func_ov010_020f9d64() {
     data_ov010_0212ad60 = 0;
     data_ov010_0212ad58 = 0;
 }

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "ov010/code_0210407c.h"
+#include "ov010/code_0211ebe4.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov011/code_0212b160.h"
 #include "ov019/unk_types.h"
@@ -254,7 +256,6 @@ extern const s32 data_ov019_021370b4[];
 extern const s32 data_ov019_0213712c[];
 extern const Vec3 data_ov019_02137144;
 
-s32 func_ov010_021045ec(UnkStruct_021284e8 *a, s32 b);
 void func_ov042_0214bdf8(UnkStruct_021284e8 *a);
 
 class Unk0213746cF : public Vec3 {
@@ -344,7 +345,6 @@ extern Unk0213746cFn data_ov019_02137348;
 extern Unk0213746cFn data_ov019_021372f0;
 extern Unk0213746cFn data_ov019_021373e0;
 
-void func_ov010_0211f2ec(UnkStruct_021284e8 *a);
 
 extern Unk0213746cFnB data_ov019_02137338;
 extern Unk0213746cFnB data_ov019_02137358;

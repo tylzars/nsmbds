@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
+#include "ov010/code_020cc2e0_ov010.h"
 #include "main/code_020018ec.h"
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
@@ -54,26 +55,6 @@ struct Unk021894a8B {
     /* 068 */ s32 mUnk_68;
     /* 06c */ u8 pad_06c[0x55e];
     /* 5ca */ u8 mUnk_5ca;
-};
-
-class UnkStruct_020cd5c8D {
-public:
-    void func_ov010_020cd5c8();
-    void func_ov010_020cd5e4();
-    void func_ov010_020cd644(u8 a, u8 b);
-    void func_ov010_020cd668(UnkStruct_020391e8 *a);
-    void func_ov010_020cd690();
-    void func_ov010_020cd6c4();
-    void func_ov010_020cd724(UnkStruct_02039208 *a, s32 b, s32 c);
-
-    /* 00 */ UnkStruct_020030d8 mUnk_00[3];
-    /* 24 */ UnkStruct_020030d8 mUnk_24[9];
-    /* 90 */ UnkStruct_020391e8 mUnk_90;
-    /* 9c */ u8 pad_9c[0xc];
-    /* a8 */ UnkStruct_02039208 mUnk_a8;
-    /* b8 */ u8 pad_b8[0x32];
-    /* ea */ u8 mUnk_ea;
-    /* eb */ u8 pad_eb[1];
 };
 
 class UnkStruct_020cc2e0D {
@@ -136,7 +117,7 @@ public:
     void func_ov098_021864b0(Unk021894a8A *a);
     void func_ov098_02186510(Unk021894a8A *a);
 
-    /* 4a0 */ UnkStruct_020cd5c8D mUnk_4a0;
+    /* 4a0 */ UnkStruct_020cd5c8 mUnk_4a0;
     /* 58c */ UnkStruct_02019948 mUnk_58c;
     /* 61c */ Unk020abcfc mUnk_61c;
     /* 688 */ UnkStruct_02039208 mUnk_688;

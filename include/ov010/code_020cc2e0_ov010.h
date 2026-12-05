@@ -116,7 +116,7 @@ public:
     s32 func_ov010_020cdb64();
 
     /* 000 */ UnkStruct_020391e8 mUnk_00[3];
-    /* 024 */ u8 pad_024[0x6c];
+    /* 024 */ UnkStruct_020391e8 mUnk_24[9];
     /* 090 */ UnkStruct_020391e8 mUnk_90;
     /* 09c */ s32 mUnk_9c;
     /* 0a0 */ s32 mUnk_a0;

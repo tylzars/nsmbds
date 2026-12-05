@@ -860,7 +860,7 @@ void UnkStruct_0201325c::func_ov010_020d823c(void *b) {
     ((UnkStruct_ov010_02125228 *) this)->mUnk_3f4 = b;
 }
 
-void UnkStruct_ov010_02125228::func_ov010_020d81dc(s32 a) {
+void UnkStruct_ov010_02125228::func_ov010_020d81dc(s32 a, u8 b) {
     BOOL v1 = mUnk_430 == &data_ov010_021293f4;
     if (v1) {
         return;

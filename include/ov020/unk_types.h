@@ -9,6 +9,7 @@
 #include "main/code_02018b1c.h"
 #include "main/code_0200a234.h"
 #include "ov010/unk_types.h"
+#include "ov010/code_020f9900.h"
 
 class UnkStruct_021330a4;
 class UnkStruct_021331e8;
@@ -86,16 +87,6 @@ public:
     /* 8b9 */ u8 pad_8b9[3];
 };
 
-class UnkStruct_ov020_020f9a44 {
-public:
-    void func_ov010_020f9d64();
-    void func_ov010_020f9d84(s32 a);
-    void func_ov010_020f9dd4(s32 a);
-    void func_ov010_020f9e64(UnkStruct_020986e0 *a);
-
-    /* 00 */ u8 pad_00[0x1c];
-};
-
 class UnkStruct_020a4820;
 
 class UnkStruct_021331e8 : public UnkStruct_020986e0 {
@@ -128,8 +119,7 @@ public:
     /* 3f4 */ u8 pad_3f4[0x474 - 0x3f4];
     /* 474 */ s32 mUnk_474[1];
     /* 478 */ const Unk021331e8Fn *mUnk_478;
-    /* 47c */ UnkStruct_ov020_020f9a44 mUnk_47c;
-    /* 498 */ u8 pad_498[4];
+    /* 47c */ UnkStruct_ov010_020f9a44 mUnk_47c;
     /* 49c */ Unk0216c014 mUnk_49c;
     /* 4a8 */ Unk0216c014 mUnk_4a8;
     /* 4b4 */ Unk0216c014 mUnk_4b4;

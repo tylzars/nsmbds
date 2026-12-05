@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov010/code_020d9fe4.h"
+#include "ov010/unk_types.h"
 #include "ov000/code_020986e0.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02018b1c.h"
@@ -11,12 +12,10 @@
 class UnkStruct_02188844;
 class UnkStruct_0218629c;
 class UnkStruct_02188aac;
-class UnkStruct_020ea010F;
 
 typedef void (UnkStruct_02188844::*Unk02188844Fn)();
 typedef void (UnkStruct_0218629c::*Unk0218629cFn)();
 typedef BOOL (UnkStruct_02188aac::*Unk02188aacFn)(s32);
-typedef void (UnkStruct_020ea010F::*Unk020ea010FFn)();
 
 struct Unk02185fc8A {
     u32 mUnk_00 : 24;
@@ -57,30 +56,6 @@ struct Unk021872d0A {
 s32 func_ov010_020f4984(s32 a, s32 b);
 
 extern UnkStruct_02039208 data_ov010_0212acf0;
-
-class UnkStruct_020ea010F {
-public:
-    void func_ov010_020ea010();
-    UnkStruct_020030d8 func_ov010_020ea120();
-    void func_ov010_020ea140();
-    void func_ov010_020ea18c(UnkStruct_020030d8 *a, s32 b, u8 c);
-
-    /* 00 */ UnkStruct_020030d8 mUnk_00[3];
-    /* 24 */ Unk020ea010FFn mUnk_24;
-    /* 2c */ UnkStruct_020030d8 mUnk_2c;
-    /* 38 */ UnkStruct_020030d8 mUnk_38;
-    /* 44 */ UnkStruct_020030d8 mUnk_44;
-    /* 50 */ UnkStruct_020030d8 mUnk_50;
-    /* 5c */ UnkStruct_020030d8 mUnk_5c;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ u16 mUnk_6c;
-    /* 6e */ u8 mUnk_6e;
-    /* 6f */ u8 mUnk_6f;
-    /* 70 */ u8 mUnk_70;
-    /* 71 */ u8 mUnk_71;
-    /* 72 */ u8 mUnk_72;
-    /* 73 */ u8 pad_73;
-};
 
 class UnkStruct_02188844 : public UnkStruct_020986e0 {
 public:
@@ -222,7 +197,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02187620 mUnk_484;
     /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
-    /* 504 */ UnkStruct_020ea010F mUnk_504;
+    /* 504 */ UnkStruct_020ea010 mUnk_504;
     /* 578 */ UnkStruct_020391f8 mUnk_578;
     /* 584 */ Unk02188aacFn mUnk_584;
     /* 58c */ s32 mUnk_58c;

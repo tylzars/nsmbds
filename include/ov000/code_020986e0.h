@@ -79,7 +79,6 @@ void func_02020544(u32 a);
 extern "C" {}
 struct Unk02021bf0;
 Unk02021bf0 *func_02022b64(u32 a, UnkStruct_02039208 *b);
-void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 BOOL func_ov011_0212bd68(UnkStruct_021284e8 *a, s32 b);
 void func_ov011_0212bdb8(UnkStruct_021284e8 *a, s32 b);
@@ -406,7 +405,6 @@ class UnkStruct_020391f8;
 class UnkStruct_0201325c;
 UnkStruct_0201325c *func_ov000_020a0b64(u16 a, u32 b, UnkStruct_02039208 *c, UnkStruct_020391f8 *d, s32 *e, s8 *f);
 class UnkStruct_020b2408;
-void func_ov010_020e653c(u32 a, UnkStruct_02039208 *b, u32 c, s16 d, s8 e, u32 f);
 BOOL func_ov010_020e657c(s8 a, UnkStruct_02039208 *b, s8 c);
 u32 func_0202046c(s32 a);
 void func_0202047c(u32 a, u32 b);

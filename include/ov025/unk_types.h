@@ -157,11 +157,6 @@ public:
 
 BOOL func_ov025_0213ed3c(void);
 
-class UnkStruct_ov025_02125228 {
-public:
-    void func_ov010_020d81dc(s32 a, u8 b);
-};
-
 extern const u8 data_ov025_021413d4[];
 extern const u16 data_ov025_021413d8[];
 extern const u32 data_ov025_021413e0[];

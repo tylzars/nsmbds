@@ -2,6 +2,7 @@
 #include "ov025/unk_types.h"
 #include "autoload_2/code_0204c568.h"
 #include "ov010/code_02108bec.h"
+#include "ov010/code_020d775c.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020986e0.h"
 #include "autoload_3/data_02088b4c.h"
@@ -97,7 +98,7 @@ void UnkStruct_0213cf84::func_ov025_0213ebc4() {
         if (mUnk_4bc[i] != 0) {
             UnkStruct_0201325c *v1 = func_0204d6a8(mUnk_4bc[i]);
             if (v1 != 0) {
-                ((UnkStruct_ov025_02125228 *) v1)->func_ov010_020d81dc(mUnk_2bd, i);
+                ((UnkStruct_ov010_02125228 *) v1)->func_ov010_020d81dc(mUnk_2bd, i);
             }
         }
     }

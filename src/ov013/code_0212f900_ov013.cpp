@@ -946,8 +946,7 @@ BOOL UnkStruct_021388a8::func_ov013_02136990() {
 }
 
 void UnkStruct_021388a8::func_ov013_0213694c() {
-    func_02020608(0);
-    func_ov010_0211f2ec();
+    func_ov010_0211f2ec(func_02020608(0));
     data_ov000_020ca880 &= ~1;
     data_ov000_020ca898 &= ~0x10;
 }
