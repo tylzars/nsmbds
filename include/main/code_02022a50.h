@@ -23,23 +23,33 @@ struct Unk02022d98 {
     /* 04 */ s32 mUnk_04;
 };
 
+class UnkStruct_02021eb8 : public UnkStruct_02021ae8 {
+public:
+    UnkStruct_02021eb8();
+    virtual void func_v0(Unk02021bf0 *b);
+    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+
+    /* 04 */ s16 mUnk_04;
+};
+
+class UnkStruct_02021d20 : public UnkStruct_02021ae8 {
+public:
+    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+};
+
+class UnkStruct_02021e00 : public UnkStruct_02021eb8 {
+public:
+    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+};
+
+class UnkStruct_02021d78 : public UnkStruct_02021ae8 {
+public:
+    virtual BOOL func_v1(Unk02021bf0 *b, s32 c);
+};
+
 struct Unk02021eb8 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
+    /* 00 */ UnkStruct_02021eb8 mUnk_00;
     /* 08 */ s32 mUnk_08;
-};
-
-struct Unk02021eb8B {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-};
-
-struct Unk02021edc {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 typedef void (*Unk02022aacFn)(Unk02021bf0 *, void *);
@@ -59,7 +69,10 @@ public:
     /* 14 */ Unk02021bac mUnk_14;
     /* 75c */ s32 mUnk_75c;
     /* 760 */ Unk02021eb8 mUnk_760;
-    /* 76c */ Unk02021edc mUnk_76c;
+    /* 76c */ UnkStruct_02021e00 mUnk_76c;
+    /* 774 */ UnkStruct_02021d78 mUnk_774;
+    /* 778 */ UnkStruct_02021d20 mUnk_778;
+    /* 77c */ s32 mUnk_77c;
     /* 780 */ Unk02021eb8 mUnk_780;
     /* 78c */ Unk02021eb8 mUnk_78c;
     /* 798 */ Unk02021eb8 mUnk_798;
@@ -69,21 +82,13 @@ public:
     /* 7c8 */ Unk02021eb8 mUnk_7c8;
     /* 7d4 */ Unk02021eb8 mUnk_7d4;
     /* 7e0 */ Unk02021eb8 mUnk_7e0;
-    /* 7ec */ Unk02021eb8B mUnk_7ec;
+    /* 7ec */ UnkStruct_02021eb8 mUnk_7ec;
 };
 
 extern u8 data_0203cf80;
-extern u8 data_0203cfcc[];
-extern u8 data_0203cfdc[];
-extern u8 data_0203cfac[];
-extern u8 data_0203cf9c[];
 extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
-extern "C" {
-void func_02021eb8(Unk02021eb8 *a);
-void func_02021edc(Unk02021edc *a);
-}
 
 class UnkStruct_020986e0;
 void func_ov127_02098994(s32 *a, s32 b);

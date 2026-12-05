@@ -4,33 +4,6 @@
 #include "main/code_0200a234.h"
 #include "main/code_02022a50.h"
 
-
-struct Unk02021d78F {
-    BOOL func_02021d78(Unk02021bf0 *b, s32 c);
-    BOOL func_02021e00(Unk02021bf0 *b, s32 c);
-    BOOL func_02021e7c(Unk02021bf0 *b, s32 c);
-    void func_02021e8c(Unk02021bf0 *b);
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s16 mUnk_04;
-};
-
-
-
-class UnkStruct_02021eb8 {
-public:
-    UnkStruct_02021eb8();
-
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s16 mUnk_04;
-};
-
-extern u8 data_0203cfbc[];
-
-
-
-
-BOOL func_02021f00(void);
-void func_02021f08(void);
 void func_02021f0c(void);
 void func_02021f30(void);
 void func_02021f58(s32 a);
