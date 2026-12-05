@@ -50,7 +50,7 @@ inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
 void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
     Unk0200bed4A *v1 = (Unk0200bed4A *) b;
-    Unk0200bed4B *o = (Unk0200bed4B *) b;
+    Unk0200bed4A *o = (Unk0200bed4A *) b;
     Unk020247c8 *v4;
     s32 *v3;
     s32 *v2;
@@ -133,7 +133,7 @@ void func_ov130_02126780(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, void *g) {
 
 Unk020247c8 *func_ov130_0212632c(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, u16 h) {
     Unk0200bed4A *v1 = (Unk0200bed4A *) b;
-    Unk0200bed4B *o = (Unk0200bed4B *) b;
+    Unk0200bed4A *o = (Unk0200bed4A *) b;
     s32 v7;
     Unk020247c8 *v4;
     s32 v5;

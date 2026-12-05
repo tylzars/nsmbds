@@ -77,7 +77,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
         if (*v2 >= 128) {
             return;
         }
-        Unk0200bed4B *o = (Unk0200bed4B *) v1;
+        Unk0200bed4A *o = (Unk0200bed4A *) v1;
         v5 = o->x;
         if (v5 >= 256) {
             v5 -= 512;

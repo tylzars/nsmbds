@@ -13,19 +13,6 @@ struct Unk0200bed4A {
             u16 mUnk_00h;
             u16 mUnk_02;
         };
-    };
-    union {
-        u32 mUnk_04;
-        struct {
-            u16 mUnk_04h;
-            u16 mUnk_06;
-        };
-    };
-};
-
-struct Unk0200bed4B {
-    union {
-        u32 mUnk_00;
         struct {
             u32 y : 8;
             u32 mUnk_08 : 2;
@@ -41,8 +28,8 @@ struct Unk0200bed4B {
     union {
         u32 mUnk_04;
         struct {
-            u32 mUnk_04h : 16;
-            u32 mUnk_06 : 16;
+            u16 mUnk_04h;
+            u16 mUnk_06;
         };
         struct {
             u32 t : 10;
