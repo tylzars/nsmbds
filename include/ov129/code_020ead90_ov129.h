@@ -49,7 +49,27 @@ struct Unk020ead90B {
 
 class UnkStruct_020ead90;
 typedef void (UnkStruct_020ead90::*Unk020ead90Fn)(s32);
+extern Unk020ead90Fn data_ov129_0211a398;
+extern Unk020ead90Fn data_ov129_0211a3b8;
+extern Unk020ead90Fn data_ov129_0211a3d8;
+extern Unk020ead90Fn data_ov129_0211a3e0;
+extern Unk020ead90Fn data_ov129_0211a3e8;
+extern Unk020ead90Fn data_ov129_0211a3f8;
+extern Unk020ead90Fn data_ov129_0211a408;
+extern Unk020ead90Fn data_ov129_0211a420;
 typedef void (UnkStruct_020ead90::*Unk020ead90FnB)();
+extern Unk020ead90FnB data_ov129_0211a3a0;
+extern Unk020ead90FnB data_ov129_0211a3a8;
+extern Unk020ead90FnB data_ov129_0211a3b0;
+extern Unk020ead90FnB data_ov129_0211a3c0;
+extern Unk020ead90FnB data_ov129_0211a3c8;
+extern Unk020ead90FnB data_ov129_0211a3d0;
+extern Unk020ead90FnB data_ov129_0211a3f0;
+extern Unk020ead90FnB data_ov129_0211a400;
+extern Unk020ead90FnB data_ov129_0211a410;
+extern Unk020ead90FnB data_ov129_0211a418;
+extern Unk020ead90FnB data_ov129_0211a428;
+extern Unk020ead90FnB data_ov129_0211a430;
 
 extern Unk020ead90Fn data_ov129_02122064[];
 extern Unk020ead90FnB data_ov129_02121ffc[];

@@ -61,10 +61,6 @@ src/autoload_3/data_0208fe9c.cpp:
     .bss        start:0x0208fe9c end:0x0208feac
 
 // provisional: file name and boundaries
-src/autoload_3/data_02092be0.c:
-    .bss        start:0x02092be0 end:0x02093044
-
-// provisional: file name and boundaries
 src/autoload_3/data_02093744.cpp:
     .bss        start:0x02093744 end:0x02093784
 
@@ -143,10 +139,6 @@ src/autoload_3/data_0208b788.cpp:
 // provisional: file name and boundaries
 src/autoload_3/data_0208fb98.cpp:
     .bss        start:0x0208fb98 end:0x0208fc08
-
-// provisional: file name and boundaries
-src/autoload_3/data_020961d0.cpp:
-    .bss        start:0x020961d0 end:0x02096210
 
 // provisional: file name and boundaries
 src/autoload_3/data_02098180.cpp:
@@ -229,16 +221,8 @@ src/autoload_3/data_02098090.cpp:
     .bss        start:0x02098090 end:0x020980a4
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208589c.cpp:
-    .bss        start:0x0208589c end:0x02085968
-
-// provisional: file name and boundaries
 src/autoload_3/data_0208596c.cpp:
     .bss        start:0x0208596c end:0x02085998
-
-// provisional: file name and boundaries
-src/autoload_3/data_02085968.cpp:
-    .bss        start:0x02085968 end:0x0208596c
 
 // provisional: file name and boundaries
 src/autoload_3/data_02092bb0.cpp:
@@ -251,10 +235,6 @@ src/autoload_3/data_02092bbc.cpp:
 // provisional: file name and boundaries
 src/autoload_3/data_02094248.cpp:
     .bss        start:0x02094248 end:0x02094264
-
-// provisional: file name and boundaries
-src/autoload_3/data_02094264.cpp:
-    .bss        start:0x02094264 end:0x02094380
 
 // provisional: file name and boundaries
 src/autoload_3/data_020859d8.cpp:
@@ -297,14 +277,6 @@ src/autoload_3/data_020960e4.cpp:
     .bss        start:0x020960e4 end:0x020960f8
 
 // provisional: file name and boundaries
-src/autoload_3/data_02093550.c:
-    .bss        start:0x02093550 end:0x02093740
-
-// provisional: file name and boundaries
-src/autoload_3/data_02093740.cpp:
-    .bss        start:0x02093740 end:0x02093744
-
-// provisional: file name and boundaries
 src/autoload_3/data_02085a6c.cpp:
     .bss        start:0x02085a6c end:0x02085a70
 
@@ -327,3 +299,67 @@ src/autoload_3/data_02090cb0.c:
 // provisional: file name and boundaries
 src/autoload_3/data_0208b8e0.cpp:
     .bss        start:0x0208b8e0 end:0x0208e7e0
+
+// provisional: file name and boundaries
+src/autoload_3/data_0208fc08.c:
+    .bss        start:0x0208fc08 end:0x0208fe88
+
+// provisional: file name and boundaries
+src/autoload_3/data_02092be0.c:
+    .bss        start:0x02092be0 end:0x020934c4
+
+// provisional: file name and boundaries
+src/autoload_3/data_020934c4.c:
+    .bss        start:0x020934c4 end:0x02093550
+
+// provisional: file name and boundaries
+src/autoload_3/data_02093c74.c:
+    .bss        start:0x02093c74 end:0x02094240
+
+// provisional: file name and boundaries
+src/autoload_3/data_0209450c.c:
+    .bss        start:0x0209450c end:0x020945a0
+
+// provisional: file name and boundaries
+src/autoload_3/data_020961d0.cpp:
+    .bss        start:0x020961d0 end:0x02096238
+
+// provisional: file name and boundaries
+src/autoload_3/data_02096238.c:
+    .bss        start:0x02096238 end:0x02096260
+
+// provisional: file name and boundaries
+src/autoload_3/data_02096260.c:
+    .bss        start:0x02096260 end:0x02096900
+
+// provisional: file name and boundaries
+src/autoload_3/data_02096900.c:
+    .bss        start:0x02096900 end:0x02096b40
+
+// provisional: file name and boundaries
+src/autoload_3/data_02097664.c:
+    .bss        start:0x02097664 end:0x02097ec8
+
+// provisional: file name and boundaries
+src/autoload_3/data_02098040.c:
+    .bss        start:0x02098040 end:0x02098080
+
+// provisional: file name and boundaries
+src/autoload_3/data_02094264.cpp:
+    .bss        start:0x02094264 end:0x02094384
+
+// provisional: file name and boundaries
+src/autoload_3/data_02094384.c:
+    .bss        start:0x02094384 end:0x0209450c
+
+// provisional: file name and boundaries
+src/autoload_3/data_0208589c.cpp:
+    .bss        start:0x0208589c end:0x0208596c
+
+// provisional: file name and boundaries
+src/autoload_3/data_02093550.c:
+    .bss        start:0x02093550 end:0x02093744
+
+// provisional: file name and boundaries
+src/autoload_3/data_02097ecc.c:
+    .bss        start:0x02097ecc end:0x02098040

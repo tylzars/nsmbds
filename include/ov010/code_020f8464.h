@@ -57,6 +57,12 @@ struct Unk020f96a0 {
     /* 14 */ u32 mUnk_14;
 };
 
+struct Unk02127478 {
+    /* 00 */ UnkStruct_0212748c *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ BOOL (*mUnk_08)(void);
+};
+
 extern Unk02127324Fn data_ov010_02127430;
 extern Unk02127324Fn data_ov010_02127438;
 extern Unk02127324Fn data_ov010_02127440;

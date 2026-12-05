@@ -449,6 +449,8 @@ class UnkStruct_02184390;
 typedef BOOL (UnkStruct_021854d4::*Unk021854d4Fn)(s32);
 
 extern u32 data_ov090_02185484[];
+extern const Unk02184dccFn data_ov090_02184da8;
+extern const Unk02184dccFn data_ov090_02184db0;
 
 class UnkStruct_021847cc {
 public:

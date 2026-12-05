@@ -243,6 +243,18 @@ extern Unk0218258cFnA data_ov088_02182568;
 extern Unk0218258cFnA data_ov088_02182570;
 extern const s16 data_ov088_02181d30[2][4];
 extern const s16 data_ov088_02181d40[2][4];
+extern const Unk02181f44Fn data_ov088_02181ea0;
+extern const Unk02181f44Fn data_ov088_02181ea8;
+extern const Unk02181f44Fn data_ov088_02181eb0;
+extern const Unk02181f44Fn data_ov088_02181eb8;
+extern const Unk02181f44Fn data_ov088_02181ec0;
+extern const Unk02181f44Fn data_ov088_02181ec8;
+extern const Unk02181f44Fn data_ov088_02181ed0;
+extern const Unk02181f44Fn data_ov088_02181ed8;
+extern const Unk02181f44Fn data_ov088_02181ee0;
+extern const Unk02181f44Fn data_ov088_02181ee8;
+extern const Unk02181f44Fn data_ov088_02181ef0;
+extern const Unk02181f44Fn data_ov088_02181ef8;
 
 struct Unk0218258cA {
     void func_ov088_02180c78(UnkStruct_02039208 *a);

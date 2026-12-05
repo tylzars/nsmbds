@@ -48,6 +48,3 @@ extern s32 data_ov010_021226b0[];
 
 void func_ov010_0211f184(UnkStruct_021284e8 *a, Unk02105558A *b);
 
-BOOL func_ov010_02105738(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b, UnkStruct_02039208 *c, s32 d, s16 e);
-BOOL func_ov010_02105890(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b);
-BOOL func_ov010_02105994(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b);

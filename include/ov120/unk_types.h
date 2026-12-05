@@ -92,3 +92,10 @@ extern const s16 data_ov120_0218dd08[112];
 
 void func_ov010_020f982c(s32 a, u8 b);
 void func_ov054_021646e0(s32 a, s32 b);
+
+extern Unk0218df24Fn data_ov120_0218de44;
+extern Unk0218df24Fn data_ov120_0218de4c;
+extern Unk0218df24Fn data_ov120_0218de54;
+extern Unk0218df24Fn data_ov120_0218de5c;
+extern Unk0218df24Fn data_ov120_0218de64;
+extern Unk0218df24Fn data_ov120_0218de6c;

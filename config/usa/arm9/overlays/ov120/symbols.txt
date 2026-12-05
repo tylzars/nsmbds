@@ -50,7 +50,7 @@ data_ov120_0218dbdc kind:data(any) addr:0x0218dbdc
 data_ov120_0218dbf8 kind:data(any) addr:0x0218dbf8
 data_ov120_0218dc14 kind:data(any) addr:0x0218dc14
 data_ov120_0218dc30 kind:data(any) addr:0x0218dc30
-@6499 kind:data(any) addr:0x0218dc68 local
+@6501 kind:data(any) addr:0x0218dc68 local
 data_ov120_0218dca8 kind:data(any) addr:0x0218dca8
 data_ov120_0218dd08 kind:data(any) addr:0x0218dd08
 __sinit_ov120_0218dde8 kind:function(arm,size=0x50) addr:0x0218dde8
@@ -70,17 +70,11 @@ data_ov120_0218dea4 kind:data(any) addr:0x0218dea4 ambiguous
 data_ov120_0218deb0 kind:data(any) addr:0x0218deb0 ambiguous
 data_ov120_0218debc kind:data(any) addr:0x0218debc ambiguous
 data_ov120_0218dec8 kind:data(any) addr:0x0218dec8 ambiguous
-data_ov120_0218ded4 kind:data(any) addr:0x0218ded4
-data_ov120_0218ded8 kind:data(any) addr:0x0218ded8
-data_ov120_0218dee0 kind:data(any) addr:0x0218dee0 ambiguous
-data_ov120_0218def8 kind:data(any) addr:0x0218def8
-data_ov120_0218defc kind:data(any) addr:0x0218defc
-data_ov120_0218df24 kind:data(any) addr:0x0218df24
-data_ov120_0218dfa8 kind:data(any) addr:0x0218dfa8 ambiguous
+v2$6300 kind:data(any) addr:0x0218ded4 local
+v1$6297 kind:data(any) addr:0x0218def8 local
+_ZTV18UnkStruct_0218df24 kind:data(word[69]) addr:0x0218df1c
 data_ov120_0218e040 kind:bss addr:0x0218e040
 data_ov120_0218e044 kind:bss addr:0x0218e044
 data_ov120_0218e048 kind:bss addr:0x0218e048
 data_ov120_0218e04c kind:bss addr:0x0218e04c
 data_ov120_0218e058 kind:bss addr:0x0218e058
-data_ov120_0218e0b0 kind:bss addr:0x0218e0b0 ambiguous
-data_ov120_0218e0d0 kind:bss addr:0x0218e0d0 ambiguous

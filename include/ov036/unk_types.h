@@ -15,3 +15,14 @@ public:
     virtual s32 func_v7();
     virtual void func_v8();
 };
+
+extern const Unk02143784Fn data_ov036_02143720;
+extern const Unk02143784Fn data_ov036_02143728;
+extern const Unk02143784Fn data_ov036_02143730;
+extern const Unk02143784Fn data_ov036_02143738;
+extern const Unk02143784Fn data_ov036_02143740;
+extern const Unk02143784Fn data_ov036_02143748;
+extern const Unk02143784Fn data_ov036_02143750;
+extern const Unk02143784Fn data_ov036_02143758;
+extern const Unk02143784Fn data_ov036_02143760;
+extern const Unk02143784Fn data_ov036_02143768;

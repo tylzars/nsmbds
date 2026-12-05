@@ -32,6 +32,12 @@ struct Unk02128604 {
     /* 10 */ s32 mUnk_10;
 };
 
+struct Unk02128458 {
+    /* 00 */ UnkStruct_021284e8 *(*mUnk_00)(void);
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ s32 (*mUnk_08)(void);
+};
+
 struct Unk02122844 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

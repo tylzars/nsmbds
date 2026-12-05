@@ -13,13 +13,6 @@
 
 class UnkStruct_021284e8;
 
-struct Unk02102a84A {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-};
-
 extern Unk02020608Fn1 data_ov010_02127a28;
 extern Unk02020608Fn1 data_ov010_021280b0;
 extern Unk02020608Fn1 data_ov010_021280d0;
@@ -40,4 +33,3 @@ extern Unk02020608Fn1 data_ov010_02127ac0;
 extern const s32 data_ov010_02122e04[2][17];
 extern const s32 data_ov010_02122948[2][5];
 
-void func_ov010_02102a84(UnkStruct_021284e8 *a, s32 b, Unk02102a84A *c, UnkStruct_02039208 *d);

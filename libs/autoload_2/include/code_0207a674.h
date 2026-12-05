@@ -20,7 +20,6 @@ typedef struct Unk0207a674Q {
 
 typedef struct Unk0207a674 {
     /* 00 */ Unk02064dd8 mUnk_00;
-    /* bc */ u8 mUnk_bc[4];
     /* c0 */ Unk0207a674Q *volatile mUnk_c0;
     /* c4 */ Unk0207a674Q mUnk_c4;
 } Unk0207a674;

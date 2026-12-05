@@ -17,23 +17,10 @@ extern s16 data_02084478[];
 extern void SND_SetupAlarm(s32 a, u32 b, u32 c, SNDAlarmHandler d, void *e);
 extern s32 func_020684a8(s32 a, s32 b);
 
-extern NNSFndList data_02092bf8;
-extern NNSFndList data_02092bec;
-extern Unk0205d4b0 data_02092c04[];
-extern Unk0205d6e4G data_02093044[];
-extern Unk0205dd20 data_0209304c[];
-extern Unk0205df3c data_0209305c[];
-extern Unk0205df3c data_02093060[];
-extern OSMessageQueue data_02093550;
-extern OSMessage data_02093570[8];
-extern Unk0205e464 data_02093590;
-extern Unk0205e19c data_020935e4[];
-extern Unk02064dd8 data_02093684;
-extern NNSFndList data_020934c4;
-extern struct {
-    s32 mUnk_00;
-    s32 mUnk_04;
-} data_020934d0[];
+#include "autoload_3/data_02092be0.h"
+#include "autoload_3/data_02093044.h"
+#include "autoload_3/data_02093550.h"
+#include "autoload_3/data_020934c4.h"
 extern s32 data_027e038c;
 extern s32 data_027e0390;
 extern u8 data_027e0434[1024];
@@ -418,7 +405,7 @@ void func_0205dd10(Unk0205d4b0H *a, s32 b) {
 }
 
 u16 func_0205dd20(s32 a) {
-    return data_0209304c[a].mUnk_00;
+    return data_02093044[a].mUnk_00.mCount;
 }
 
 void func_0205dd38(Unk0205d4b0H *a) {
@@ -501,11 +488,11 @@ s32 func_0205dea8(s32 a, void *b, s32 c) {
 }
 
 void func_0205df3c(s32 a, s32 b) {
-    data_02093060[a].mUnk_00 = b;
+    data_02093044[a].mUnk_1c = b;
 }
 
 void func_0205df54(s32 a, s32 b) {
-    data_0209305c[a].mUnk_00 = (u16) b;
+    data_02093044[a].mUnk_18 = (u16) b;
 }
 
 void func_0205df74(NNSSndStrm *a) {

@@ -7,20 +7,20 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 
-const s16 data_ov016_021336f8[2] = {0x400, -1024};
-const u8 data_ov016_021336e8[4] = {0x7f, 0x46, 0x28, 0};
+const s16 data_ov016_021336f4[2] = {0, -20480};
 const s16 data_ov016_021336ec[2] = {0, 0x5000};
 const s16 data_ov016_021336f0[2] = {-1024, 0x400};
-const s16 data_ov016_021336f4[2] = {0, -20480};
-const u16 data_ov016_021336fc[4] = {0x60, 0x30, 0x20, 0};
+const s16 data_ov016_021336f8[2] = {0x400, -1024};
+const u8 data_ov016_021336e8[4] = {0x7f, 0x46, 0x28, 0};
 const u16 data_ov016_02133704[4] = {0, 0x10, 8, 0};
+const u16 data_ov016_021336fc[4] = {0x60, 0x30, 0x20, 0};
 const u16 data_ov016_0213370c[4] = {0x80, 0x60, 0x40, 0};
+const u8 data_ov016_02133714[8] = {2, 1, 0, 2, 1, 0, 2, 1};
 const s32 data_ov016_0213373c[2] = {-32768, 0x8000};
 const s32 data_ov016_02133734[2] = {0x8000, -32768};
 const u8 data_ov016_0213372c[8] = {2, 1, 0, 2, 1, 0, 2, 1};
 const s32 data_ov016_02133724[2] = {0x2000, -8192};
 const s32 data_ov016_0213371c[2] = {0x4000, -16384};
-const u8 data_ov016_02133714[8] = {2, 1, 0, 2, 1, 0, 2, 1};
 const Vec3 data_ov016_02133744 = {0xa000, 0x2000, 0};
 const Vec3 data_ov016_02133750 = {0xa000, 0x2000, 0};
 const Vec3 data_ov016_0213375c = {0xa000, 0x2000, 0};

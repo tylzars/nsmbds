@@ -112,9 +112,8 @@ data_ov071_02179368 kind:data(any) addr:0x02179368
 data_ov071_02179370 kind:data(any) addr:0x02179370
 data_ov071_02179378 kind:data(any) addr:0x02179378 ambiguous
 data_ov071_02179384 kind:data(any) addr:0x02179384 ambiguous
-data_ov071_02179398 kind:data(any) addr:0x02179398
-data_ov071_02179420 kind:data(any) addr:0x02179420 ambiguous
-data_ov071_021794b4 kind:data(any) addr:0x021794b4
+_ZTV18UnkStruct_02179398 kind:data(word[71]) addr:0x02179390
+_ZTV18UnkStruct_021794b4 kind:data(word[71]) addr:0x021794ac
 @6272 kind:data(any) addr:0x021795c8 local
 data_ov071_021795d0 kind:data(any) addr:0x021795d0 ambiguous
 data_ov071_021795e4 kind:data(word[67]) addr:0x021795e4

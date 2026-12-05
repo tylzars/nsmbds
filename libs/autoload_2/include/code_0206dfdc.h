@@ -47,7 +47,6 @@ typedef struct Unk0206dfdc {
     /* 03c */ void *mUnk_3c;
     /* 040 */ void (*mUnk_40)(void *a);
     /* 044 */ Unk02064dd8 mUnk_44;
-    /* 100 */ u8 mUnk_100[4];
     /* 104 */ Unk02064dd8 *mUnk_104;
     /* 108 */ s32 mUnk_108;
     /* 10c */ s32 mUnk_10c;

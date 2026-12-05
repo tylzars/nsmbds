@@ -292,19 +292,18 @@ s32 UnkStruct_0213f6f0::func_v3() {
     return TRUE;
 }
 
-Unk0213f6f0Fn data_ov024_0213faa0 = &UnkStruct_0213f6f0::func_ov024_0213e0cc;
-Unk0213f6f0Fn data_ov024_0213faa8 = &UnkStruct_0213f6f0::func_ov024_0213e04c;
-Unk0213f6f0Fn data_ov024_0213fa98 = &UnkStruct_0213f6f0::func_ov024_0213dfa8;
-Unk0213f6f0Fn data_ov024_0213fa90 = &UnkStruct_0213f6f0::func_ov024_0213de60;
-Unk0213f6f0Fn data_ov024_0213fab8 = &UnkStruct_0213f6f0::func_ov024_0213ddec;
-Unk0213f6f0Fn data_ov024_0213fab0 = &UnkStruct_0213f6f0::func_ov024_0213dd74;
-
-const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
-const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
-const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
-const Unk0216c014 data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
-const Unk0216c014 data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
+Unk0213f6f0Fn data_ov024_0213faa0 = data_ov024_0213f6b8;
+Unk0213f6f0Fn data_ov024_0213faa8 = data_ov024_0213f6a0;
+Unk0213f6f0Fn data_ov024_0213fa98 = data_ov024_0213f6b0;
 const Unk020a47a0 data_ov024_0213f1f8 = {0, 0x12000, 0xd000, 0xf000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-const Unk020a47a0 data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
-Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, func_ov024_0213e364};
+const Unk0216c014 data_ov024_0213f1d8 = {1, -0xf000, 0xf000, {0x1000}};
+const s32 data_ov024_0213f1b8[2] = {0x30000, 0x50000};
+Unk0213f6f0Fn data_ov024_0213fa90 = data_ov024_0213f6a8;
+Unk0213f6f0Fn data_ov024_0213fab8 = data_ov024_0213f6c8;
 Unk0204c9a4W data_ov024_0213f6dc = {{func_ov024_0213e398, 0x26, 0x34}, func_ov024_0213e364};
+const Unk0216c014 data_ov024_0213f1c8 = {1, -0x1f000, 0x1f000, {0x48000}};
+const Unk020a47a0 data_ov024_0213f214 = {0, 0x23000, 0x18000, 0x1d000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
+const s32 data_ov024_0213f1c0[2] = {0x2000, 0};
+const Unk0216c014 data_ov024_0213f1e8 = {1, -0xf000, 0xf000, {0x24000}};
+Unk0204c9a4W data_ov024_0213f6d0 = {{func_ov024_0213e400, 0x25, 0x33}, func_ov024_0213e364};
+Unk0213f6f0Fn data_ov024_0213fab0 = data_ov024_0213f6c0;

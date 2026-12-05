@@ -60,8 +60,11 @@ public:
     /* 537 */ u8 pad_537;
 };
 
+extern const Unk021469c4Fn data_ov040_021469a0;
 extern Unk021469c4Fn data_ov040_02146c40;
+extern const Unk021469c4Fn data_ov040_021469a8;
 extern Unk021469c4Fn data_ov040_02146c48;
+extern const Unk021469c4Fn data_ov040_02146998;
 extern Unk021469c4Fn data_ov040_02146c50;
 
 class UnkStruct_02148004;

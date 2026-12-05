@@ -69,16 +69,16 @@ public:
     /* 5ab */ s8 mUnk_5ab;
 };
 
-class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
-public:
-    UnkStruct_02173d5c() {}
-    virtual ~UnkStruct_02173d5c();
-};
-
 class UnkStruct_02173c9c : public UnkStruct_ov056_021726c0 {
 public:
     UnkStruct_02173c9c() {}
     virtual ~UnkStruct_02173c9c();
+};
+
+class UnkStruct_02173d5c : public UnkStruct_ov056_021726c0 {
+public:
+    UnkStruct_02173d5c() {}
+    virtual ~UnkStruct_02173d5c();
 };
 
 class UnkStruct_02173e1c;
@@ -169,5 +169,10 @@ extern Unk02173e1cFn data_ov056_02175964;
 extern Unk02173e1cFn data_ov056_0217596c;
 extern Unk02173e1cFn data_ov056_02175974;
 extern Unk02173e1cFn data_ov056_0217597c;
+extern Unk02173e1cFn data_ov056_021757f0;
+extern Unk02173e1cFn data_ov056_021757f8;
+extern Unk02173e1cFn data_ov056_02175800;
+extern Unk02173e1cFn data_ov056_02175808;
+extern Unk02173e1cFn data_ov056_02175810;
 extern const Unk020a47a0 data_ov056_021752f4;
 extern const Unk020a47a0 data_ov056_02175310;

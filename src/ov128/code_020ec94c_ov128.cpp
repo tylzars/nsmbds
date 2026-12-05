@@ -16,6 +16,12 @@ UnkStruct_020ee494 *func_ov128_020ee494(void) {
     return new UnkStruct_020ee494();
 }
 
+UnkStruct_020eca84 *data_ov128_021064e8;
+s32 data_ov128_021064ec;
+UnkStruct_020eca84 *data_ov128_021064f0;
+u32 data_ov128_021064f4;
+s32 data_ov128_021064f8;
+
 const s32 data_ov128_020fbbf0[2] = {-48, 120};
 const u16 data_ov128_020fbbf8[16] = {0, 0, 32767};
 

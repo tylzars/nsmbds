@@ -47,6 +47,12 @@ public:
 
 class UnkStruct_020f07e4;
 typedef void (UnkStruct_020f07e4::*Unk020f07e4Fn)();
+extern Unk020f07e4Fn data_ov129_0211a73c;
+extern Unk020f07e4Fn data_ov129_0211a744;
+extern Unk020f07e4Fn data_ov129_0211a74c;
+extern Unk020f07e4Fn data_ov129_0211a754;
+extern Unk020f07e4Fn data_ov129_0211a75c;
+extern Unk020f07e4Fn data_ov129_0211a764;
 
 class UnkStruct_020f07e4 : public UnkStruct_020b979c {
 public:

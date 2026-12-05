@@ -18,6 +18,39 @@
 #include "ov128/code_020ea1ac_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/unk_types.h"
+
+const s32 data_ov128_020fbac4[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
+const s32 data_ov128_020fbad8[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
+
+extern Unk020e6094FnB data_ov128_020ffea4;
+extern Unk020e6094FnB data_ov128_020ffeac;
+extern Unk020e6094FnB data_ov128_020ffeb4;
+extern Unk020e6094FnB data_ov128_020ffec4;
+extern Unk020e6094FnB data_ov128_020ffecc;
+extern Unk020e6094FnA data_ov128_020ffed4;
+extern Unk020e6094FnA data_ov128_020ffedc;
+extern Unk020e6094FnB data_ov128_020ffee4;
+extern Unk020e6094FnB data_ov128_020ffeec;
+extern Unk020e6094FnB data_ov128_020ffef4;
+extern Unk020e6094FnA data_ov128_020ffefc;
+extern Unk020e6094FnB data_ov128_020fff04;
+extern Unk020e6094FnB data_ov128_020fff0c;
+extern Unk020e6094FnB data_ov128_020fff14;
+extern Unk020e6094FnB data_ov128_020fff1c;
+extern Unk020e6094FnA data_ov128_020fff24;
+extern Unk020e6094FnB data_ov128_020fff2c;
+extern Unk020e6094FnB data_ov128_020fff34;
+extern Unk020e6094FnB data_ov128_020fff3c;
+extern Unk020e6094FnA data_ov128_020fff44;
+extern Unk020e6094FnB data_ov128_020fff4c;
+extern Unk020e6094FnB data_ov128_020fff54;
+extern Unk020e6094FnA data_ov128_020fff5c;
+extern Unk020e6094FnA data_ov128_020fff64;
+extern Unk020e6094FnB data_ov128_020fff74;
+extern Unk020e6094FnB data_ov128_020fff7c;
+extern Unk020e6094FnB data_ov128_020fff84;
+
 
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
@@ -103,8 +136,8 @@ extern u16 data_ov128_0210035c[];
 extern u16 data_ov128_021003e0[];
 extern u16 data_ov128_02100428[];
 extern u16 data_ov128_020ffebc[];
-extern u8 data_ov128_021062f4[];
-extern u8 data_ov128_0210634c[];
+u8 data_ov128_021062f4[16];
+u8 data_ov128_0210634c[28];
 u16 data_ov128_02100328[26] = {32, 32, 32,  32,  32,  64,  64,  64,  64,  64,  96,  96,  96,
                                96, 96, 128, 128, 128, 128, 128, 160, 160, 160, 160, 160, 0};
 u8 data_ov128_0210002c[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
@@ -1641,3 +1674,34 @@ void UnkStruct_020e6094::func_ov128_020e60dc() {
 }
 
 UnkStruct_020e6094::~UnkStruct_020e6094() {}
+
+void *data_ov128_0210631c[6] = {(void *) data_ov127_020b3d54.mUnk_00, (void *) data_ov127_020b3d54.mUnk_04,
+                                (void *) data_ov127_020b3d54.mUnk_08, (void *) data_ov127_020b3d80.mUnk_00,
+                                (void *) data_ov127_020b3d80.mUnk_04, (void *) data_ov127_020b3d80.mUnk_08};
+
+Unk020e6094FnB data_ov128_021063d0[8] = {
+    data_ov128_020fff0c, data_ov128_020fff84,
+    data_ov128_020fff7c, data_ov128_020ffee4,
+    data_ov128_020ffeac, data_ov128_020ffec4,
+    data_ov128_020ffeb4, data_ov128_020fff74};
+
+Unk020e6094FnA data_ov128_02106368[4] = {
+    data_ov128_020fff44, data_ov128_020fff64,
+    data_ov128_020fff24, data_ov128_020ffedc};
+
+Unk020e6094FnB data_ov128_02106388[4] = {
+    data_ov128_020ffecc, data_ov128_020fff54,
+    data_ov128_020fff04, data_ov128_020fff34};
+
+Unk020e6094FnB data_ov128_021063a8[5] = {
+    data_ov128_020fff14, data_ov128_020fff3c,
+    data_ov128_020fff2c, data_ov128_020ffeec,
+    data_ov128_020fff4c};
+
+Unk020e6094FnB data_ov128_02106334[3] = {data_ov128_020ffef4,
+                                         data_ov128_020ffea4,
+                                         data_ov128_020fff1c};
+
+Unk020e6094FnA data_ov128_02106304[3] = {data_ov128_020fff5c,
+                                         data_ov128_020ffed4,
+                                         data_ov128_020ffefc};

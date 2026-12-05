@@ -327,3 +327,11 @@ void func_ov098_02187828(UnkStruct_02189604 *a, Unk021894a8A *b);
 void func_ov098_021877c0(UnkStruct_02189604 *a, Unk021894a8A *b);
 void func_ov098_02188a40(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern Unk020ab18cA data_ov098_021895e0;
+
+extern Unk021894a8Fn data_ov098_02189460;
+extern Unk021894a8Fn data_ov098_02189468;
+extern Unk021894a8Fn data_ov098_02189470;
+
+extern Unk02189604Fn data_ov098_021895bc;
+extern Unk02189604Fn data_ov098_021895c4;
+extern Unk02189604Fn data_ov098_021895cc;

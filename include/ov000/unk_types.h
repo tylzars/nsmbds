@@ -67,14 +67,14 @@ public:
     void func_ov010_020e3198(UnkStruct_020a4820 *b);
     void func_ov010_020e7ac4(UnkStruct_020a4820 *b);
     void func_ov010_020f5c88(UnkStruct_020a4820 *b);
-    void func_ov012_021307c0(UnkStruct_020a4820 *b);
-    void func_ov012_0213082c(UnkStruct_020a4820 *b);
+    static void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
+    static void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     void func_ov034_02141f58(UnkStruct_020a4820 *b);
     BOOL func_ov054_021634f4(UnkStruct_020a4820 *b);
     BOOL func_ov082_02179f7c(UnkStruct_020a4820 *b);
     void func_ov100_02188ab0(UnkStruct_020a4820 *b);
     void func_ov118_0218cdb4(UnkStruct_020a4820 *b);
-    void func_ov017_02133138(UnkStruct_020a4820 *b);
+    static void func_ov017_02133138(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     void func_ov020_021312c8(UnkStruct_020a4820 *b);
     void func_ov023_0213c1bc(UnkStruct_020a4820 *b);
     void func_ov025_0213f5fc(UnkStruct_020a4820 *b);

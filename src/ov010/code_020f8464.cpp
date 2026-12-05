@@ -3,6 +3,10 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+Unk02127478 data_ov010_02127478 = {func_ov010_020f8e14, 0xf900ca, func_ov010_020f833c};
+
+UnkStruct_020391e8 data_ov010_0212ad0c(0, 0);
+
 void Unk020f8e78::func_ov010_020f95ac() {
     UnkStruct_02018b68 *v2;
     Unk020daf10A *v1 = mUnk_00[0].func_ov010_020f5f38(&mUnk_28[0], 0x30000, 0, 9);

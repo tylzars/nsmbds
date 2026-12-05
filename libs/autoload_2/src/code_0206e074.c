@@ -557,7 +557,7 @@ void func_0206e084(void) {
     p->mUnk_10 = (p->mUnk_14 = 0);
     p->mUnk_10c = (p->mUnk_110 = 0);
     p->mUnk_108 = 4;
-    func_020651e4(&p->mUnk_44, (void (*)(u32)) func_0206f1fc, 0, (u8 *) &data_02096900, 0x400, p->mUnk_108);
+    func_020651e4(&p->mUnk_44, (void (*)(u32)) func_0206f1fc, 0, data_02096500 + 0x400, 0x400, p->mUnk_108);
     func_02064fcc(&p->mUnk_44);
     PXI_SetFifoRecvCallback(11, (void (*)(u32 a, u32 b))func_0206f258);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {

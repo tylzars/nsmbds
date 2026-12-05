@@ -20,6 +20,9 @@ extern const s32 data_ov020_02132f08[];
 extern const s32 data_ov020_02132f10[];
 extern const Unk020a47a0 data_ov020_02132f18;
 extern Unk0200bed4A *data_ov052_0215c43c;
+extern const Unk021331e8Fn data_ov020_021331b0;
+extern const Unk021331e8Fn data_ov020_021331b8;
+extern const Unk021331e8Fn data_ov020_021331c0;
 
 void func_ov010_020f966c(void);
 

@@ -65,16 +65,6 @@ typedef struct Unk0205d6e4B {
     /* 14 */ u8 mUnk_14[1];
 } Unk0205d6e4B;
 
-typedef struct Unk0205dd20 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02[34];
-} Unk0205dd20;
-
-typedef struct Unk0205df3c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[32];
-} Unk0205df3c;
-
 typedef enum { UNK_0205E464_A_0, UNK_0205E464_A_1 } Unk0205e464A;
 typedef enum { UNK_0205E464_B_0, UNK_0205E464_B_1 } Unk0205e464B;
 

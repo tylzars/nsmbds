@@ -50,6 +50,7 @@ typedef struct Unk02064dd8 {
     /* b0 */ u32 mUnk_b0;
     /* b4 */ void (*mUnk_b4)(u32);
     /* b8 */ u32 mUnk_b8;
+    /* bc */ u32 mUnk_bc;
 } Unk02064dd8;
 
 struct Unk02065528 {

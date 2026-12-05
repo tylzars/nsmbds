@@ -21,15 +21,9 @@ typedef struct Unk02098060 {
 } Unk02098060;
 
 extern Unk02077340G *data_02097edc;
-extern Unk02097ed8 *data_02097ed8;
-extern Unk02097ee8 data_02097ee8;
-extern Unk02097ed8 data_02097f00;
-extern Unk02097ed8 data_02097fd0;
-extern u8 data_02097f08[];
-extern u8 data_02097f0e[];
-extern Unk02097f10 data_02097f10[4];
-extern Unk02077768 data_02097f80;
-extern u32 data_02097ee0;
+#include "autoload_3/data_02097ec8.h"
+#include "autoload_3/data_02097f00.h"
+#include "autoload_3/data_02097f80.h"
 extern void (*data_02097ee4)(u32);
 extern u32 data_02097ed4;
 extern u32 data_02097ed0;
@@ -590,9 +584,9 @@ void func_02077d48(u32 a, u16 b, u32 c) {
         data_02097f00.mUnk_0c.mB = 0x62;
     } else {
         data_02097f00.mUnk_0c.mB = d - e;
-        MIi_CpuClear16(0, data_02097f0e + data_02097f00.mUnk_0c.mB, 0x62 - data_02097f00.mUnk_0c.mB);
+        MIi_CpuClear16(0, (u8 *) &data_02097f00.mUnk_0e + data_02097f00.mUnk_0c.mB, 0x62 - data_02097f00.mUnk_0c.mB);
     }
-    MIi_CpuCopy16(data_02097ee8.mUnk_08, data_02097f0e, data_02097f00.mUnk_0c.mB);
+    MIi_CpuCopy16(data_02097ee8.mUnk_08, &data_02097f00.mUnk_0e, data_02097f00.mUnk_0c.mB);
     data_02097f00.mUnk_0a = data_02097ee8.mUnk_0f;
     data_02097f00.mUnk_0b = data_02097ee8.mUnk_10;
     data_02097f00.mUnk_04a = data_02097ee8.mUnk_04->mUnk_4b2;
@@ -602,7 +596,7 @@ void func_02077d48(u32 a, u16 b, u32 c) {
     data_02097f00.mUnk_04b = data_02097ee8.mUnk_04->mUnk_4b5;
     data_02097f00.mUnk_07 = data_02097ee8.mUnk_11++;
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = func_02076c08((const u16 *) data_02097f08, 0x68);
+    data_02097f00.mUnk_08 = func_02076c08((const u16 *) &data_02097f00.mUnk_08, 0x68);
     data_02097ee8.mUnk_0f++;
     if (data_02097ee8.mUnk_0f < data_02097ee8.mUnk_10) {
         data_02097ee8.mUnk_08 += 0x62;
@@ -644,9 +638,9 @@ void func_02077a74(u32 a, u16 b, u32 c) {
     for (i = 0; i < 8; i++) {
         data_02097f00.mUnk_68[i] = data_02097ee8.mUnk_04->mUnk_4a8[i];
     }
-    MIi_CpuClear16(0, data_02097f10, 0x58);
+    MIi_CpuClear16(0, data_02097f00.mUnk_10, 0x58);
     d = 0;
-    h = data_02097f10;
+    h = (Unk02097f10 *) data_02097f00.mUnk_10;
     e = (u16) (data_02097ee8.mUnk_04->mUnk_4b0 ^ data_02097ee8.mUnk_04->mUnk_35a);
     i = 0;
     g = 0;
@@ -664,10 +658,10 @@ void func_02077a74(u32 a, u16 b, u32 c) {
         g += 22;
     }
     if (d < 4) {
-        data_02097f10[d].mUnk_00 &= ~0xf0;
+        ((Unk02097f10 *) data_02097f00.mUnk_10)[d].mUnk_00 &= ~0xf0;
     }
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = func_02076c08((const u16 *) data_02097f08, 0x68);
+    data_02097f00.mUnk_08 = func_02076c08((const u16 *) &data_02097f00.mUnk_08, 0x68);
     if (data_02097ee8.mUnk_04->mUnk_4b0 == data_02097ee8.mUnk_04->mUnk_35a) {
         data_02097ee8.mUnk_0c = 1;
     }

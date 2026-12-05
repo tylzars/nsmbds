@@ -196,3 +196,10 @@ extern Unk0213cf84Fn data_ov025_02141e44;
 extern Unk0213cf84Fn data_ov025_02141e4c;
 extern Unk0213cf84Fn data_ov025_02141e54;
 extern Unk0213cf84Fn data_ov025_02141e5c;
+
+extern Unk0213cf84Fn data_ov025_021417d0;
+extern Unk0213cf84Fn data_ov025_021417d8;
+extern Unk0213cf84Fn data_ov025_021417e0;
+extern Unk0213cf84Fn data_ov025_021417e8;
+extern Unk0213cf84Fn data_ov025_021417f0;
+extern Unk0213cf84Fn data_ov025_021417f8;

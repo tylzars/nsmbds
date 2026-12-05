@@ -53,6 +53,7 @@ typedef struct Unk02098060 {
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 mUnk_0e[18];
 } Unk02098060;
 
 void func_02078f50(WirelessMessage *a);

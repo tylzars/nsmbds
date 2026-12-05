@@ -26,6 +26,25 @@ s32 data_ov128_02104c5c = data_ov128_020fb2d4;
 s32 data_ov128_02104c98 = data_ov128_020fb2e0;
 s32 data_ov128_02104c74 = data_ov128_020fb2d0;
 s32 data_ov128_02104c78 = data_ov128_020fb2dc;
+s16 data_ov128_02104c54;
+Unk0205a70c *data_ov128_02104c58;
+Unk0205a70c *data_ov128_02104c60;
+Unk0205a70c *data_ov128_02104c64;
+Unk0205a70c *data_ov128_02104c68;
+Unk0205a70c *data_ov128_02104c6c;
+Unk0205a70c *data_ov128_02104c7c;
+Unk0205a70c *data_ov128_02104c80;
+Unk0205a70c *data_ov128_02104c84;
+Unk0205a70c *data_ov128_02104c88;
+Unk0205a70c *data_ov128_02104c8c;
+s32 data_ov128_02104c90;
+s32 data_ov128_02104c94;
+s32 data_ov128_02104c9c;
+s32 data_ov128_02104ca0;
+s32 data_ov128_02104ca4;
+UnkStruct_020c2008 *data_ov128_02104ca8;
+Unk0205a70c *data_ov128_02104cac;
+Unk0205a70c *data_ov128_02104cb0;
 
 
 static inline void func_ov128_020c39d8_inline(UnkStruct_02039208 *a, const Vec3 &b) {
@@ -1286,7 +1305,7 @@ void UnkStruct_020c2008::func_ov128_020c02b4() {
     if (data_ov128_02104ca4 >= 6) {
         data_ov128_02104ca4 = 0;
     }
-    Unk020fb2f8 *d = &data_ov128_020fb2f8[data_ov128_02104ca4];
+    const Unk020fb2f8 *d = &data_ov128_020fb2f8[data_ov128_02104ca4];
     mUnk_20.x = d->mUnk_00;
     mUnk_20.y = d->mUnk_04;
     mUnk_20.z = d->mUnk_08;
@@ -1364,7 +1383,7 @@ void UnkStruct_020c2008::func_ov128_020bffdc() {
 
 void UnkStruct_020c2008::func_ov128_020bffb8() {
     UnkStruct_02125378E *a = &mUnk_84;
-    a->func_v3(&data_ov128_020fb2ec);
+    a->func_v3((Vec3 *) &data_ov128_020fb2ec);
 }
 
 UnkStruct_02039208 *UnkStruct_020c2008::func_v0() {
@@ -1382,3 +1401,14 @@ BOOL UnkStruct_020c2008::func_v3() {
 UnkStruct_02039208 *UnkStruct_020c2008::func_v2() {
     return &mUnk_40;
 }
+
+const s32 data_ov128_020fb2cc = 0x14;
+const s32 data_ov128_020fb2d0 = 0x4800;
+const s32 data_ov128_020fb2d4 = 0xe0;
+const s32 data_ov128_020fb2d8 = -0x2400;
+const s32 data_ov128_020fb2dc = 0x5400;
+const s32 data_ov128_020fb2e0 = 0xc00;
+const Unk020fb2e4 data_ov128_020fb2e4 = {0x28000, -0x98000};
+const Vec3 data_ov128_020fb2ec = {0x2000, 0x2000, 0x2000};
+const Unk020fb2f8 data_ov128_020fb2f8[6] = {{-0x50000, 0x100000, 0}, {-0x30000, 0x100000, 0}, {0x10000, 0x100000, 0},
+                                            {0x10000, 0x100000, 0},  {0x30000, 0x100000, 0}, {0x50000, 0x100000, 0}};

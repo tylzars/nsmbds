@@ -45,43 +45,12 @@ libs/autoload_2/src/code_02046080.cpp:
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_02046644.cpp:
-    .text       start:0x02046644 end:0x020472a8
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_020472a8.cpp:
-    .text       start:0x020472a8 end:0x02047f30
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_02047f30.cpp:
-    .text       start:0x02047f30 end:0x02048890
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_02048890.cpp:
-    .text       start:0x02048890 end:0x020494f8
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_020494f8.cpp:
-    .text       start:0x020494f8 end:0x0204a1cc
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_0204a1cc.cpp:
-    .text       start:0x0204a1cc end:0x0204ae54
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_0204ae54.cpp:
-    .text       start:0x0204ae54 end:0x0204baf0
-
-// provisional: file name and boundaries
-libs/autoload_2/src/code_0204baf0.cpp:
-    .text       start:0x0204baf0 end:0x0204c568
+    .text       start:0x02046644 end:0x0204c568
+    .data       start:0x020851f4 end:0x02085220
 
 // provisional: file name and boundaries
 src/autoload_2/code_0204c568.cpp:
-    .text       start:0x0204c568 end:0x0204d23c
-
-// provisional: file name and boundaries
-src/autoload_2/code_0204d23c.cpp:
-    .text       start:0x0204d23c end:0x0204de10
+    .text       start:0x0204c568 end:0x0204de10
 
 // provisional: file name and boundaries
 libs/autoload_2/src/code_0204de10.c:
@@ -1384,3 +1353,19 @@ libs/autoload_2/src/code_02080104.cpp:
 // provisional: file name and boundaries
 libs/autoload_2/src/code_020801c4.cpp:
     .text       start:0x020801c4 end:0x02080224
+
+// provisional: file name and boundaries
+src/autoload_2/data_02084408.c:
+    .data       start:0x02084408 end:0x0208484c
+
+// provisional: file name and boundaries
+src/autoload_2/data_0208484c.c:
+    .data       start:0x0208484c end:0x020848b0
+
+// provisional: file name and boundaries
+src/autoload_2/data_020848b0.c:
+    .data       start:0x020848b0 end:0x020848d4
+
+// provisional: file name and boundaries
+src/autoload_2/data_020848d4.c:
+    .data       start:0x020848d4 end:0x020848dc

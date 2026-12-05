@@ -12,12 +12,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-const s32 data_ov040_0214646c[2] = {0xc0, 0xc0};
-const Unk0216c014 data_ov040_02146474 = {0, 0, 0};
-const s32 data_ov040_02146480[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
-
-Unk0204c9a4W data_ov040_02146720 = {{func_ov040_02143b4c, 0x72, 0x84}, func_ov040_02143b04};
-
 UnkStruct_0201325c *func_ov040_02143b4c(void) {
     return new UnkStruct_02146734();
 }
@@ -684,7 +678,7 @@ BOOL UnkStruct_02146734::func_v20() {
     return TRUE;
 }
 
-void UnkStruct_02146734::func_v67() {}
+void UnkStruct_02146734::func_v68() {}
 
 s32 UnkStruct_02146734::func_v0() {
     mUnk_538 = 0;
@@ -764,11 +758,15 @@ s32 UnkStruct_02146734::func_v3() {
     return TRUE;
 }
 
-Unk02146734Fn data_ov040_02146c00 = &UnkStruct_02146734::func_ov040_02143634;
-Unk02146734Fn data_ov040_02146c08 = &UnkStruct_02146734::func_ov040_02143550;
-Unk02146734Fn data_ov040_02146c38 = &UnkStruct_02146734::func_ov040_02143488;
-Unk02146734Fn data_ov040_02146c30 = &UnkStruct_02146734::func_ov040_021433c8;
-Unk02146734Fn data_ov040_02146c28 = &UnkStruct_02146734::func_ov040_02143190;
-Unk02146734Fn data_ov040_02146c20 = &UnkStruct_02146734::func_ov040_02142f74;
-Unk02146734Fn data_ov040_02146c18 = &UnkStruct_02146734::func_ov040_02142620;
-Unk02146734Fn data_ov040_02146c10 = &UnkStruct_02146734::func_ov040_021421cc;
+Unk02146734Fn data_ov040_02146c00 = data_ov040_021466e0;
+Unk02146734Fn data_ov040_02146c08 = data_ov040_021466e8;
+const s32 data_ov040_0214646c[2] = {0xc0, 0xc0};
+Unk02146734Fn data_ov040_02146c38 = data_ov040_02146718;
+Unk02146734Fn data_ov040_02146c30 = data_ov040_02146710;
+Unk02146734Fn data_ov040_02146c28 = data_ov040_02146708;
+Unk02146734Fn data_ov040_02146c20 = data_ov040_02146700;
+Unk02146734Fn data_ov040_02146c18 = data_ov040_021466f8;
+Unk02146734Fn data_ov040_02146c10 = data_ov040_021466f0;
+const Unk0216c014 data_ov040_02146474 = {0, 0, 0};
+const s32 data_ov040_02146480[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
+Unk0204c9a4W data_ov040_02146720 = {{func_ov040_02143b4c, 0x72, 0x84}, func_ov040_02143b04};

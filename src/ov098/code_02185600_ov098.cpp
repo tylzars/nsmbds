@@ -413,9 +413,9 @@ UnkStruct_0201325c *func_ov098_02186664(void) {
     return new UnkStruct_021894a8();
 }
 
-Unk021894a8Fn data_ov098_021899a8 = &UnkStruct_021894a8::func_ov098_02185f00;
-Unk021894a8Fn data_ov098_021899b0 = &UnkStruct_021894a8::func_ov098_02185e80;
-Unk021894a8Fn data_ov098_021899a0 = &UnkStruct_021894a8::func_ov098_02185e38;
+Unk021894a8Fn data_ov098_021899a8 = data_ov098_02189460;
+Unk021894a8Fn data_ov098_021899b0 = data_ov098_02189470;
+Unk021894a8Fn data_ov098_021899a0 = data_ov098_02189468;
 
 const u16 data_ov098_02189344[2] = {3, 6};
 Unk0204c9a4W data_ov098_02189478 = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};

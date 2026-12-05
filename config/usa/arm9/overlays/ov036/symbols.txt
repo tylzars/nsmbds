@@ -44,7 +44,7 @@ data_ov036_02143758 kind:data(any) addr:0x02143758
 data_ov036_02143760 kind:data(any) addr:0x02143760
 data_ov036_02143768 kind:data(any) addr:0x02143768
 data_ov036_02143770 kind:data(any) addr:0x02143770
-data_ov036_02143784 kind:data(any) addr:0x02143784
+_ZTV18UnkStruct_02143784 kind:data(word[71]) addr:0x0214377c
 data_ov036_021438a0 kind:bss addr:0x021438a0
 data_ov036_021438a8 kind:bss addr:0x021438a8
 data_ov036_021438b0 kind:bss addr:0x021438b0
@@ -54,4 +54,4 @@ data_ov036_021438c8 kind:bss addr:0x021438c8
 data_ov036_021438d0 kind:bss addr:0x021438d0
 data_ov036_021438d8 kind:bss addr:0x021438d8
 data_ov036_021438e0 kind:bss addr:0x021438e0
-data_ov036_021438e8 kind:bss addr:0x021438e8
+data_ov036_021438e8 kind:bss(size=0x8) addr:0x021438e8

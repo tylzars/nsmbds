@@ -140,6 +140,29 @@ struct Unk020f0ae8H {
 
 class UnkStruct_020f0ae8;
 typedef void (UnkStruct_020f0ae8::*Unk020f0ae8Fn)(s32);
+extern Unk020f0ae8Fn data_ov129_0211a884;
+extern Unk020f0ae8Fn data_ov129_0211a88c;
+extern Unk020f0ae8Fn data_ov129_0211a894;
+extern Unk020f0ae8Fn data_ov129_0211a89c;
+extern Unk020f0ae8Fn data_ov129_0211a8a4;
+extern Unk020f0ae8Fn data_ov129_0211a8ac;
+extern Unk020f0ae8Fn data_ov129_0211a8b4;
+extern Unk020f0ae8Fn data_ov129_0211a8bc;
+extern Unk020f0ae8Fn data_ov129_0211a8c4;
+extern Unk020f0ae8Fn data_ov129_0211a8cc;
+extern Unk020f0ae8Fn data_ov129_0211a8d4;
+extern Unk020f0ae8Fn data_ov129_0211a8dc;
+extern Unk020f0ae8Fn data_ov129_0211a8e4;
+extern Unk020f0ae8Fn data_ov129_0211a8ec;
+extern Unk020f0ae8Fn data_ov129_0211a8f4;
+extern Unk020f0ae8Fn data_ov129_0211a8fc;
+extern Unk020f0ae8Fn data_ov129_0211a904;
+extern Unk020f0ae8Fn data_ov129_0211a90c;
+extern Unk020f0ae8Fn data_ov129_0211a914;
+extern Unk020f0ae8Fn data_ov129_0211a91c;
+extern Unk020f0ae8Fn data_ov129_0211a924;
+extern Unk020f0ae8Fn data_ov129_0211a92c;
+extern Unk020f0ae8Fn data_ov129_0211a934;
 
 extern Unk020f0ae8Fn data_ov129_021221d4[];
 extern Unk020f0ae8Fn data_ov129_021221e4[];

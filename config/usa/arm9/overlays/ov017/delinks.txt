@@ -8,11 +8,14 @@
 // provisional: file name and boundaries
 src/ov017/code_0212f900_ov017.cpp:
     .text       start:0x0212f900 end:0x02133040
+    .init       start:0x02133980 end:0x02133b58
     .rodata     start:0x02133894 end:0x02133964
     .ctor       start:0x02133b58 end:0x02133b5c
-    .init       start:0x02133980 end:0x02133b58
+    .data       start:0x02133bd0 end:0x02133cf8
+    .bss        start:0x02133e40 end:0x02133eb0
 
 // provisional: file name and boundaries
 src/ov017/code_02133040.cpp:
     .text       start:0x02133040 end:0x02133894
+    .rodata     start:0x02133964 end:0x02133980
     .data       start:0x02133cf8 end:0x02133e28

@@ -513,14 +513,14 @@ extern Unk020c2008Fn data_ov128_020fe6c0;
 
 extern Unk0205a70c **data_ov128_020fe6c8[];
 
-extern Vec3 data_ov128_020fb2ec;
+extern const Vec3 data_ov128_020fb2ec;
 
 typedef struct Unk020fb2f8 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
 } Unk020fb2f8;
-extern Unk020fb2f8 data_ov128_020fb2f8[];
+extern const Unk020fb2f8 data_ov128_020fb2f8[];
 
 extern void *data_ov127_020b2e08[];
 
@@ -925,7 +925,7 @@ extern void *data_ov127_020b38d0;
 
 extern void *data_ov127_020b387c;
 
-extern s32 data_ov128_020fb2cc;
+extern const s32 data_ov128_020fb2cc;
 
 extern s32 data_ov128_020fe3b8;
 

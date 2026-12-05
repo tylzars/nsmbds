@@ -2,6 +2,38 @@
 #include "ov128/code_020d93ac_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
+#include "main/unk_types.h"
+
+extern Unk020db350Fn0 data_ov128_020ff65c;
+extern Unk020db350Fn0 data_ov128_020ff664;
+extern Unk020db350Fn0 data_ov128_020ff66c;
+extern Unk020db350Fn0 data_ov128_020ff674;
+extern Unk020db350Fn0 data_ov128_020ff67c;
+extern Unk020db350Fn0 data_ov128_020ff684;
+extern Unk020db350Fn0 data_ov128_020ff68c;
+extern Unk020db350Fn0 data_ov128_020ff694;
+extern Unk020db350Fn data_ov128_020ff69c;
+extern Unk020db350Fn data_ov128_020ff6a4;
+extern Unk020db350Fn0 data_ov128_020ff6ac;
+extern Unk020db350Fn data_ov128_020ff6b4;
+extern Unk020db350Fn0 data_ov128_020ff6bc;
+extern Unk020db350Fn data_ov128_020ff6c4;
+extern Unk020db350Fn0 data_ov128_020ff6cc;
+extern Unk020db350Fn data_ov128_020ff6d4;
+extern Unk020db350Fn data_ov128_020ff6dc;
+extern Unk020db350Fn0 data_ov128_020ff6e4;
+extern Unk020db350Fn0 data_ov128_020ff6ec;
+extern Unk020db350Fn0 data_ov128_020ff6f4;
+extern Unk020db350Fn0 data_ov128_020ff6fc;
+extern Unk020db350Fn data_ov128_020ff704;
+extern Unk020db350Fn data_ov128_020ff70c;
+extern Unk020db350Fn0 data_ov128_020ff714;
+extern Unk020db350Fn0 data_ov128_020ff71c;
+extern Unk020db350Fn data_ov128_020ff724;
+extern Unk020db350Fn data_ov128_020ff72c;
+extern Unk020db350Fn0 data_ov128_020ff734;
+extern Unk020db350Fn0 data_ov128_020ff73c;
+
 
 typedef struct Unk020ff76c {
     /* 00 */ UnkStruct_020db350 *(*mUnk_00)(void);
@@ -1000,3 +1032,37 @@ void UnkStruct_020db350::func_ov128_020d9454() {
     }
     func_ov128_020bb07c(224, 20, 1);
 }
+
+void *data_ov128_02106084[23] = {
+    data_ov127_020b2d40.mUnk_00, data_ov127_020b2d40.mUnk_04, data_ov127_020b2d40.mUnk_08, data_ov127_020b2d40.mUnk_2c,
+    data_ov127_020b2d40.mUnk_30, data_ov127_020b2d40.mUnk_34, data_ov127_020b2d40.mUnk_38, data_ov127_020b2d40.mUnk_0c,
+    data_ov127_020b2d40.mUnk_10, data_ov127_020b2d40.mUnk_14, data_ov127_020b2d40.mUnk_18, data_ov127_020b2d40.mUnk_24,
+    data_ov127_020b2d40.mUnk_28, data_ov127_020b2d40.mUnk_1c, data_ov127_020b2d40.mUnk_20, data_ov127_020b2d40.mUnk_3c,
+    data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48, data_ov127_020b2d40.mUnk_4c,
+    data_ov127_020b2d40.mUnk_50, data_ov127_020b2d40.mUnk_54, data_ov127_020b2d40.mUnk_58};
+
+Unk020db350Fn0 data_ov128_02105fd4[5] = {
+    data_ov128_020ff68c, data_ov128_020ff714,
+    data_ov128_020ff6e4, data_ov128_020ff694,
+    data_ov128_020ff66c};
+
+Unk020db350Fn0 data_ov128_02106034[10] = {
+    data_ov128_020ff6ac, data_ov128_020ff67c,
+    data_ov128_020ff6bc, data_ov128_020ff684,
+    data_ov128_020ff65c, data_ov128_020ff664,
+    data_ov128_020ff73c, data_ov128_020ff734,
+    data_ov128_020ff71c, data_ov128_020ff6cc};
+
+Unk020db350Fn0 data_ov128_02105fb4[4] = {
+    data_ov128_020ff6f4, data_ov128_020ff6ec,
+    data_ov128_020ff6fc, data_ov128_020ff674};
+
+Unk020db350Fn data_ov128_02105ffc[7] = {
+    data_ov128_020ff72c, data_ov128_020ff6c4,
+    data_ov128_020ff724, data_ov128_020ff704,
+    data_ov128_020ff69c, data_ov128_020ff6a4,
+    data_ov128_020ff6d4};
+
+Unk020db350Fn data_ov128_02105f9c[3] = {data_ov128_020ff70c,
+                                        data_ov128_020ff6dc,
+                                        data_ov128_020ff6b4};

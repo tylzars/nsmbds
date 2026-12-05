@@ -1,0 +1,7 @@
+#include "autoload_3/data_02097664.h"
+
+u8 data_02097664;
+s16 data_02097668;
+Unk02072fc4N *data_02097670;
+s16 data_0209766c;
+Unk02072498 data_02097674;

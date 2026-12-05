@@ -35,4 +35,4 @@ data_ov002_020cd2a8 kind:data(any) addr:0x020cd2a8
 data_ov002_020cd2b8 kind:data(any) addr:0x020cd2b8
 data_ov002_020cd300 kind:bss addr:0x020cd300
 data_ov002_020cd304 kind:bss addr:0x020cd304
-data_ov002_020cd308 kind:bss addr:0x020cd308
+data_ov002_020cd308 kind:bss(size=0x10) addr:0x020cd308

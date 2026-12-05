@@ -10,16 +10,8 @@ extern Unk02063b4c data_027e008c[];
 extern Unk02063b4c data_027e0090[];
 extern u32 data_02085714;
 extern u16 data_02084408[];
-extern Unk02084418 data_02084418[];
-extern Unk02084418 data_0208441a[];
-extern Unk02084418 data_0208441c[];
-extern u32 data_0209427c;
-extern u32 data_02094280;
-extern u32 data_02094284;
-extern u32 data_02094288;
-extern u32 data_0209428c;
-extern u32 data_02094290;
-extern s32 data_02094294;
+extern Unk02084418 data_02084418[16];
+#include "autoload_3/data_02094248.h"
 
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
@@ -29,8 +21,8 @@ void func_02063e34(void) {
 
     data_02094288 = r;
     data_0209427c = data_02084418[r].mUnk_00 << 12;
-    data_0209428c = data_0208441a[r].mUnk_00 << 12;
-    data_02094290 = data_0208441c[r].mUnk_00 << 12;
+    data_0209428c = data_02084418[r].mUnk_02 << 12;
+    data_02094290 = data_02084418[r].mUnk_04 << 12;
 }
 
 void func_02063cd0(const void *a, u32 b, u32 c) {

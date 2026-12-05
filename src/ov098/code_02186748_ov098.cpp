@@ -521,9 +521,9 @@ UnkStruct_0201325c *func_ov098_021879e0(void) {
     return new UnkStruct_02189604();
 }
 
-Unk02189604Fn data_ov098_021899c8 = &UnkStruct_02189604::func_ov098_021871f4;
-Unk02189604Fn data_ov098_021899b8 = &UnkStruct_02189604::func_ov098_02187144;
-Unk02189604Fn data_ov098_021899c0 = &UnkStruct_02189604::func_ov098_02187120;
+Unk02189604Fn data_ov098_021899c8 = data_ov098_021895bc;
+Unk02189604Fn data_ov098_021899b8 = data_ov098_021895cc;
+Unk02189604Fn data_ov098_021899c0 = data_ov098_021895c4;
 
 const u16 data_ov098_02189348[2] = {3, 6};
 const u8 data_ov098_0218934c[4] = {7, 0xf, 0x17, 0x1f};

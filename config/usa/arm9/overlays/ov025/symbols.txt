@@ -160,8 +160,8 @@ data_ov025_021417f0 kind:data(any) addr:0x021417f0
 data_ov025_021417f8 kind:data(any) addr:0x021417f8
 data_ov025_02141800 kind:data(any) addr:0x02141800
 data_ov025_0214180c kind:data(any) addr:0x0214180c
-data_ov025_02141820 kind:data(any) addr:0x02141820
-data_ov025_0214193c kind:data(any) addr:0x0214193c
+_ZTV18UnkStruct_0213cf84 kind:data(word[71]) addr:0x02141818
+_ZTV18UnkStruct_0213ee30 kind:data(word[71]) addr:0x02141934
 data_ov025_02141a50 kind:data(any) addr:0x02141a50
 @6382 kind:data(any) addr:0x02141b78 local
 @6500 kind:data(any) addr:0x02141b80 local

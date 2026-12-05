@@ -25,23 +25,23 @@ static inline BOOL func_ov071_021772e4_inline(UnkStruct_020986e0 *a) {
     return ((UnkStruct_021284e8 *) a)->mUnk_79c != 0 || ((UnkStruct_021284e8 *) a)->mUnk_7c1 != 0;
 }
 
-const s16 data_ov071_02179138[] = {0x2000, -0x2000};
-const s16 data_ov071_02179130[] = {0x2000, -0x2000};
-const s16 data_ov071_02179134[] = {0x400, -0x400};
 const s16 data_ov071_0217912c[] = {0x100, -0x100};
+const s16 data_ov071_02179134[] = {0x400, -0x400};
+const s16 data_ov071_02179130[] = {0x2000, -0x2000};
+const s16 data_ov071_02179138[] = {0x2000, -0x2000};
 const u16 data_ov071_0217913c[] = {0, 1, 2, 1};
 const u16 data_ov071_02179144[] = {4, 5, 6, 0, 6, 5, 4, 0};
 const Unk020a47a0 data_ov071_02179154 = {0, 0x7000, 0x12000, 0x12000, 4, 0, 0x83, 4, 0, func_ov000_02098c78};
 const s32 data_ov071_02179170[] = {0, 0x8000, 0x10000, -0x8000, 0xc000, -0x10000, 0x8000, -0x4000};
-const s32 data_ov071_02179190[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x800, -0x800, 0x3000, -0x3000, 0x600, -0x600};
 const s32 data_ov071_021791b8[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -0xc0, 0x100, -0x100, 0x20, -0x20};
 const s32 data_ov071_021791e0[] = {0x20, -0x20, 0x80, -0x80, 0xc0, -0xc0, 0x100, -0x100, 0x20, -0x20};
 const s32 data_ov071_02179208[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x1000, -0x1000, 0x1000, -0x1000, 0x600, -0x600};
 const s32 data_ov071_02179230[] = {0xa00, -0xa00, 0x1400, -0x1400, 0xc00, -0xc00, 0xc00, -0xc00, 0x600, -0x600};
 const s32 data_ov071_02179258[] = {0x20, -0x20, 0x80, -0x80, 0x40, -0x40, 0x100, -0x100, 0x20, -0x20};
+const s32 data_ov071_02179190[] = {0xa00, -0xa00, 0x1400, -0x1400, 0x800, -0x800, 0x3000, -0x3000, 0x600, -0x600};
 
-Unk0204c9a4W data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, func_ov071_02177484};
 Unk0204c9a4W data_ov071_02179378 = {{func_ov071_0217752c, 0x29, 0x37}, func_ov071_02177468};
+Unk0204c9a4W data_ov071_02179384 = {{func_ov071_021774c8, 0x2a, 0x38}, func_ov071_02177484};
 
 UnkStruct_0201325c *func_ov071_0217752c(void) {
     return new UnkStruct_02179398;
@@ -838,6 +838,6 @@ s32 UnkStruct_02179398::func_v9() {
     return 1;
 }
 
-Unk02179398Fn data_ov071_021799a8 = &UnkStruct_02179398::func_ov071_021763ac;
-Unk02179398Fn data_ov071_021799b0 = &UnkStruct_02179398::func_ov071_02176298;
-Unk02179398Fn data_ov071_021799a0 = &UnkStruct_02179398::func_ov071_02176184;
+Unk02179398Fn data_ov071_021799a8 = data_ov071_02179370;
+Unk02179398Fn data_ov071_021799b0 = data_ov071_02179368;
+Unk02179398Fn data_ov071_021799a0 = data_ov071_02179360;

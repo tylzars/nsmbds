@@ -15,6 +15,36 @@
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
 
+extern Unk020e1544Fn data_ov128_020ffcb4;
+extern Unk020e1544Fn data_ov128_020ffcbc;
+extern Unk020e1544Fn data_ov128_020ffccc;
+extern Unk020e1544Fn data_ov128_020ffcd4;
+extern Unk020e1544Fn data_ov128_020ffcdc;
+extern Unk020e1544Fn data_ov128_020ffce4;
+extern Unk020e1544Fn data_ov128_020ffcec;
+extern Unk020e1544Fn data_ov128_020ffcf4;
+extern Unk020e1544Fn data_ov128_020ffcfc;
+extern Unk020e1544Fn data_ov128_020ffd04;
+extern Unk020e1544Fn data_ov128_020ffd0c;
+extern Unk020e1544Fn data_ov128_020ffd14;
+extern Unk020e1544Fn data_ov128_020ffd1c;
+extern Unk020e1544Fn data_ov128_020ffd24;
+extern Unk020e1544Fn data_ov128_020ffd2c;
+extern Unk020e1544Fn data_ov128_020ffd34;
+extern Unk020e1544Fn data_ov128_020ffd3c;
+extern Unk020e1544Fn data_ov128_020ffd44;
+extern Unk020e1544Fn data_ov128_020ffd4c;
+extern Unk020e1544Fn data_ov128_020ffd54;
+extern Unk020e1544Fn data_ov128_020ffd5c;
+extern Unk020e1544Fn data_ov128_020ffd64;
+extern Unk020e1544Fn data_ov128_020ffd6c;
+extern Unk020e1544Fn data_ov128_020ffd74;
+extern Unk020e1544Fn data_ov128_020ffd7c;
+extern Unk020e1544Fn data_ov128_020ffd84;
+extern Unk020e1544Fn data_ov128_020ffd8c;
+extern Unk020e1544Fn data_ov128_020ffd94;
+
+
 static inline s32 func_ov128_020e4e88_inline1(s32 k) {
     return data_0208b4c8[k].mUnk_02;
 }
@@ -79,6 +109,43 @@ extern const s32 data_ov128_020fba38[];
 extern const s32 data_ov128_020fba40[];
 extern const s32 data_ov128_020fba48[];
 extern const s32 data_ov128_020fba50[];
+
+const u8 data_ov128_020fb984[4] = {0x6, 0x5, 0x4, 0x0};
+const u8 data_ov128_020fb988[4] = {0x4, 0x5, 0x6, 0x0};
+const u8 data_ov128_020fb98c[4] = {0x1, 0x2, 0x3, 0x4};
+const u8 data_ov128_020fb990[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
+const u8 data_ov128_020fb998[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
+const u8 data_ov128_020fb9a0[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
+const s32 data_ov128_020fb9a8[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9b0[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9b8[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fb9c0[2] = {0x40, 0xc0};
+const s32 data_ov128_020fb9c8[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fb9d0[2] = {-0x80, -0x80};
+const s32 data_ov128_020fb9d8[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9e0[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9e8[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9f0[2] = {-0x50, -0x90};
+const s32 data_ov128_020fb9f8[2] = {-0x68, -0x98};
+const s32 data_ov128_020fba00[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fba08[2] = {0x2000, 0x800};
+const u8 data_ov128_020fba10[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
+const u8 data_ov128_020fba18[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
+const s32 data_ov128_020fba20[2] = {-0x68, -0x98};
+const s32 data_ov128_020fba28[2] = {-0x68, -0x98};
+const s32 data_ov128_020fba30[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fba38[2] = {-0x48, -0xa8};
+const s32 data_ov128_020fba40[2] = {-0x80, -0x80};
+const s32 data_ov128_020fba48[2] = {-0x48, -0xa8};
+const s32 data_ov128_020fba50[2] = {0xc00, 0xc00};
+const s32 data_ov128_020fba58[3] = {0x400, -0x400, 0x0};
+extern const u16 data_ov128_020fba64[8];
+const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
+extern const u16 data_ov128_020fba74[8];
+const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
+const u16 data_ov128_020fba84[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
+const s32 data_ov128_020fba94[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
+const s32 data_ov128_020fbaac[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 s32 data_ov128_020ffd9c[3] = {29, 43, 47};
 Unk020ffda8 data_ov128_020ffda8 = {func_ov128_020e6064, 343, 343, 1, 7, data_ov128_020ffd9c};
 const s32 *data_ov128_020ffdd4[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data_ov128_020fb9e8,
@@ -2113,3 +2180,24 @@ void UnkStruct_020e1544::func_ov128_020e15bc() {
         }
     }
 }
+
+Unk020e1544Fn data_ov128_0210623c[8] = {
+    data_ov128_020ffd44, data_ov128_020ffcec,
+    data_ov128_020ffd14, data_ov128_020ffcb4,
+    data_ov128_020ffcd4, data_ov128_020ffcdc,
+    data_ov128_020ffd4c, data_ov128_020ffcbc};
+
+Unk020e1544Fn data_ov128_0210627c[15] = {
+    data_ov128_020ffd84, data_ov128_020ffd94,
+    data_ov128_020ffd8c, data_ov128_020ffd04,
+    data_ov128_020ffd7c, data_ov128_020ffd74,
+    data_ov128_020ffd6c, data_ov128_020ffd64,
+    data_ov128_020ffd5c, data_ov128_020ffd54,
+    data_ov128_020ffcfc, data_ov128_020ffccc,
+    data_ov128_020ffd3c, data_ov128_020ffd34,
+    data_ov128_020ffcf4};
+
+Unk020e1544Fn data_ov128_02106214[5] = {
+    data_ov128_020ffce4, data_ov128_020ffd24,
+    data_ov128_020ffd1c, data_ov128_020ffd2c,
+    data_ov128_020ffd0c};

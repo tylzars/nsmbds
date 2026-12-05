@@ -12,6 +12,22 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_0208b584.h"
 
+extern Unk020ee5b0Fn data_ov128_021007b0;
+extern Unk020ee5b0Fn data_ov128_021007b8;
+extern Unk020ee5b0Fn data_ov128_021007c0;
+extern Unk020ee5b0Fn data_ov128_021007c8;
+extern Unk020ee5b0Fn data_ov128_021007d0;
+extern Unk020ee5b0Fn data_ov128_021007d8;
+extern Unk020ee5b0Fn data_ov128_021007e0;
+extern Unk020ee5b0Fn data_ov128_021007e8;
+extern Unk020ee5b0Fn data_ov128_021007f0;
+extern Unk020ee5b0Fn data_ov128_021007f8;
+extern Unk020ee5b0Fn data_ov128_02100800;
+extern Unk020ee5b0Fn data_ov128_02100808;
+extern Unk020ee5b0Fn data_ov128_02100818;
+extern Unk020ee5b0Fn data_ov128_02100820;
+
+
 static inline void func_ov128_020efb20_inline(void *p, u16 v, u32 n) {
     MIi_CpuClear16(v, p, n);
 }
@@ -1670,3 +1686,19 @@ void UnkStruct_020ee5b0::func_ov128_020ee7e4() {
 UnkStruct_020ee7d0::~UnkStruct_020ee7d0() {}
 
 UnkStruct_020ee5b0::~UnkStruct_020ee5b0() {}
+
+Unk020ee5b0Fn data_ov128_02106534[3] = {data_ov128_021007e0,
+                                        data_ov128_021007c8,
+                                        data_ov128_021007f0};
+
+Unk020ee5b0Fn data_ov128_0210656c[4] = {
+    data_ov128_021007b0, data_ov128_021007d8,
+    data_ov128_02100820, data_ov128_02100818};
+
+Unk020ee5b0Fn data_ov128_0210654c[4] = {
+    data_ov128_02100800, data_ov128_021007f8,
+    data_ov128_021007b8, data_ov128_021007e8};
+
+Unk020ee5b0Fn data_ov128_0210651c[3] = {data_ov128_021007d0,
+                                        data_ov128_02100808,
+                                        data_ov128_021007c0};

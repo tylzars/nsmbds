@@ -103,7 +103,28 @@ struct Unk02110428B {
 
 class UnkStruct_02110428;
 typedef void (UnkStruct_02110428::*Unk02110428Fn)(s32);
+extern Unk02110428Fn data_ov129_0211b8d4;
+extern Unk02110428Fn data_ov129_0211b8dc;
+extern Unk02110428Fn data_ov129_0211b8e4;
+extern Unk02110428Fn data_ov129_0211b8ec;
+extern Unk02110428Fn data_ov129_0211b8f4;
+extern Unk02110428Fn data_ov129_0211b90c;
+extern Unk02110428Fn data_ov129_0211b914;
+extern Unk02110428Fn data_ov129_0211b91c;
+extern Unk02110428Fn data_ov129_0211b934;
+extern Unk02110428Fn data_ov129_0211b93c;
+extern Unk02110428Fn data_ov129_0211b94c;
+extern Unk02110428Fn data_ov129_0211b954;
+extern Unk02110428Fn data_ov129_0211b95c;
+extern Unk02110428Fn data_ov129_0211b964;
+extern Unk02110428Fn data_ov129_0211b96c;
+extern Unk02110428Fn data_ov129_0211b974;
 typedef void (UnkStruct_02110428::*Unk02110428FnB)();
+extern Unk02110428FnB data_ov129_0211b8fc;
+extern Unk02110428FnB data_ov129_0211b904;
+extern Unk02110428FnB data_ov129_0211b924;
+extern Unk02110428FnB data_ov129_0211b92c;
+extern Unk02110428FnB data_ov129_0211b944;
 
 class UnkStruct_02110428 : public UnkStruct_020b9698 {
 public:

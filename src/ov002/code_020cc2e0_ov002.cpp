@@ -57,8 +57,8 @@ char data_ov002_020cd250[] = "CRSIN";
 char data_ov002_020cd258[] = "KINOK";
 char data_ov002_020cd260[] = "GOVER";
 char data_ov002_020cd290[] = "ENDIN";
-s32 data_ov002_020cd300;
 s32 data_ov002_020cd304;
+s32 data_ov002_020cd300;
 
 static inline u32 func_ov002_020cc514_inline(void) {
     return ((vu16 *) data_02087648)[0];

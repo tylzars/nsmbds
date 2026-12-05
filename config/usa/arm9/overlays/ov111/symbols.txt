@@ -21,9 +21,7 @@ __sinit_ov111_0218a490 kind:function(arm,size=0x68) addr:0x0218a490
 @5199 kind:data(any) addr:0x0218a508 local
 @5197 kind:data(any) addr:0x0218a510 local
 data_ov111_0218a518 kind:data(any) addr:0x0218a518 ambiguous
-data_ov111_0218a52c kind:data(any) addr:0x0218a52c
-data_ov111_0218a638 kind:data(any) addr:0x0218a638
-data_ov111_0218a640 kind:data(word[67]) addr:0x0218a640
+_ZTV18UnkStruct_0218a640 kind:data(word[69]) addr:0x0218a638
 data_ov111_0218a760 kind:bss addr:0x0218a760
 data_ov111_0218a768 kind:bss addr:0x0218a768
 data_ov111_0218a770 kind:bss(size=0x8) addr:0x0218a770

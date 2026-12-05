@@ -6,6 +6,35 @@
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
 
+extern Unk020e90c0Fn data_ov128_02100518;
+extern Unk020e90c0Fn data_ov128_02100520;
+extern Unk020e90c0Fn data_ov128_02100528;
+extern Unk020e90c0FnB data_ov128_02100530;
+extern Unk020e90c0Fn data_ov128_02100538;
+extern Unk020e90c0FnB data_ov128_02100540;
+extern Unk020e90c0Fn data_ov128_02100548;
+extern Unk020e90c0Fn data_ov128_02100550;
+extern Unk020e90c0Fn data_ov128_02100558;
+extern Unk020e90c0Fn data_ov128_02100560;
+extern Unk020e90c0Fn data_ov128_02100568;
+extern Unk020e90c0Fn data_ov128_02100570;
+extern Unk020e90c0Fn data_ov128_02100578;
+extern Unk020e90c0Fn data_ov128_02100580;
+extern Unk020e90c0Fn data_ov128_02100588;
+extern Unk020e90c0FnB data_ov128_02100590;
+extern Unk020e90c0Fn data_ov128_02100598;
+extern Unk020e90c0Fn data_ov128_021005a0;
+extern Unk020e90c0FnB data_ov128_021005a8;
+extern Unk020e90c0Fn data_ov128_021005b0;
+extern Unk020e90c0Fn data_ov128_021005b8;
+extern Unk020e90c0Fn data_ov128_021005c0;
+extern Unk020e90c0Fn data_ov128_021005c8;
+extern Unk020e90c0Fn data_ov128_021005d0;
+extern Unk020e90c0Fn data_ov128_021005d8;
+extern Unk020e90c0Fn data_ov128_021005e0;
+extern Unk020e90c0FnB data_ov128_021005e8;
+
+
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
@@ -1549,3 +1578,26 @@ void UnkStruct_020e90c0::func_ov128_020e9108() {
     mUnk_2a8c[0].mUnk_16 = 1;
     mUnk_2adb = 0;
 }
+
+Unk020e90c0FnB data_ov128_02106410[5] = {
+    data_ov128_021005a8, data_ov128_02100530,
+    data_ov128_021005e8, data_ov128_02100590,
+    data_ov128_02100540};
+
+Unk020e90c0Fn data_ov128_02106460[8] = {
+    data_ov128_02100568, data_ov128_021005e0,
+    data_ov128_021005d8, data_ov128_021005d0,
+    data_ov128_021005c8, data_ov128_021005c0,
+    data_ov128_021005b8, data_ov128_021005b0};
+
+Unk020e90c0Fn data_ov128_02106438[5] = {
+    data_ov128_02100598, data_ov128_02100538,
+    data_ov128_02100588, data_ov128_02100580,
+    data_ov128_02100518};
+
+Unk020e90c0Fn data_ov128_021064a0[9] = {
+    data_ov128_02100558, data_ov128_02100550,
+    data_ov128_021005a0, data_ov128_02100528,
+    data_ov128_02100578, data_ov128_02100570,
+    data_ov128_02100560, data_ov128_02100520,
+    data_ov128_02100548};

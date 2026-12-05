@@ -12,7 +12,7 @@ typedef struct Unk0206ebdc {
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u8 mUnk_0c[0x14];
-    /* 20 */ u32 mUnk_20[1];
+    /* 20 */ u32 mUnk_20[128];
 } Unk0206ebdc;
 
 u32 func_0206e074(void);

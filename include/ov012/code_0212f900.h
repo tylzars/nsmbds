@@ -81,9 +81,13 @@ public:
     /* 4a5 */ s8 mUnk_4a5;
 };
 
+extern const Unk021320d0Fn data_ov012_02132088;
 extern Unk021320d0Fn data_ov012_02132500;
+extern const Unk021320d0Fn data_ov012_02132090;
 extern Unk021320d0Fn data_ov012_02132508;
+extern const Unk021320d0Fn data_ov012_02132098;
 extern Unk021320d0Fn data_ov012_02132510;
+extern const Unk021320d0Fn data_ov012_02132080;
 extern Unk021320d0Fn data_ov012_02132518;
 extern Unk02132200Fn data_ov012_02132520;
 
@@ -94,8 +98,6 @@ extern Unk020ab18cA data_ov012_021320ac;
 extern const s32 data_ov012_02131ea0[2];
 extern const u16 data_ov012_02131ea8[8];
 extern const s32 data_ov012_02131f0c[8];
-void func_ov012_021307c0(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
-void func_ov012_0213082c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 extern const s32 data_ov012_02131f2c[3];
 extern const s16 data_ov012_02131f38[8];
 extern const s32 data_ov012_02131f48[4];

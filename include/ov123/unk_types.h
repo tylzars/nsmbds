@@ -166,3 +166,12 @@ public:
     /* 4de */ s8 mUnk_4de;
     /* 4df */ u8 pad_4df;
 };
+
+extern Unk0218f564Fn data_ov123_0218f510;
+extern Unk0218f564Fn data_ov123_0218f518;
+extern Unk0218f564Fn data_ov123_0218f520;
+extern Unk0218f564Fn data_ov123_0218f528;
+extern Unk0218f564Fn data_ov123_0218f530;
+extern Unk0218f564Fn data_ov123_0218f538;
+extern Unk0218f564Fn data_ov123_0218f540;
+extern Unk0218f564Fn data_ov123_0218f548;

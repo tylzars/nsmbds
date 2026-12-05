@@ -9,20 +9,6 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-const Unk0216c014 data_ov040_021464b0 = {0, 0xc000, 0x8000};
-const Unk0216c014 data_ov040_021464bc = {0, 0, 0};
-const Unk020a47a0 data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
-const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
-                                       {0x388000, 0xfff20000, 0},
-                                       {0x208000, 0xffe20000, 0},
-                                       {0x278000, 0xffe30000, 0},
-                                       {0x2f8000, 0xffe80000, 0},
-                                       {0, 0, 0},
-                                       {0, 0, 0},
-                                       {0, 0, 0}};
-
-Unk0204c9a4W data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, func_ov040_021462c8};
-
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
     return a == b;
 }
@@ -531,6 +517,18 @@ s32 UnkStruct_021469c4::func_v9() {
     return 1;
 }
 
-Unk021469c4Fn data_ov040_02146c40 = &UnkStruct_021469c4::func_ov040_02145dec;
-Unk021469c4Fn data_ov040_02146c50 = &UnkStruct_021469c4::func_ov040_021455f0;
-Unk021469c4Fn data_ov040_02146c48 = &UnkStruct_021469c4::func_ov040_0214560c;
+Unk021469c4Fn data_ov040_02146c40 = data_ov040_021469a0;
+Unk021469c4Fn data_ov040_02146c50 = data_ov040_02146998;
+Unk021469c4Fn data_ov040_02146c48 = data_ov040_021469a8;
+const Unk0216c014 data_ov040_021464b0 = {0, 0xc000, 0x8000};
+const Unk0216c014 data_ov040_021464bc = {0, 0, 0};
+const Unk020a47a0 data_ov040_021464c8 = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, 0};
+const s32 data_ov040_021464e4[8][3] = {{0x2e8000, 0xffe30000, 0},
+                                       {0x388000, 0xfff20000, 0},
+                                       {0x208000, 0xffe20000, 0},
+                                       {0x278000, 0xffe30000, 0},
+                                       {0x2f8000, 0xffe80000, 0},
+                                       {0, 0, 0},
+                                       {0, 0, 0},
+                                       {0, 0, 0}};
+Unk0204c9a4W data_ov040_021469b0 = {{func_ov040_021462ec, 0x5d, 0x79}, func_ov040_021462c8};

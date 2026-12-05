@@ -156,7 +156,7 @@ Unk02072498 *func_02074874(void) {
 }
 
 Unk02072498E *func_02074868(void) {
-    return &data_02097710;
+    return &data_02097674.mUnk_9c;
 }
 
 s32 func_020747d0(Unk02072498E *a) {
@@ -173,7 +173,7 @@ s32 func_020747d0(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32((const u32 *)a, (u32 *)&data_02097710, 156);
+    MIi_CpuCopy32((const u32 *)a, (u32 *)&data_02097674.mUnk_9c, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }

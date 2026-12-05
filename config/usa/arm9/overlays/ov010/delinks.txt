@@ -315,35 +315,24 @@ src/ov010/code_020f5134.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020f51f0.cpp:
-    .text       start:0x020f51f0 end:0x020f671c
+    .text       start:0x020f51f0 end:0x020f6528
     .init       start:0x02123a18 end:0x02123a3c
     .ctor       start:0x02123be4 end:0x02123be8
     .data       start:0x021271d4 end:0x021272fc
     .bss        start:0x0212acdc end:0x0212ace4
 
 // provisional: file name and boundaries
-src/ov010/code_020f671c.cpp:
-    .text       start:0x020f671c end:0x020f73d8
+src/ov010/code_020f6528.cpp:
+    .text       start:0x020f6528 end:0x020f833c
     .init       start:0x02123a3c end:0x02123a84
     .ctor       start:0x02123be8 end:0x02123bec
     .bss        start:0x0212ace4 end:0x0212ad00
-
-// provisional: file name and boundaries
-src/ov010/code_020f73d8.cpp:
-    .text       start:0x020f73d8 end:0x020f7b4c
-
-// provisional: file name and boundaries
-src/ov010/code_020f7b4c.cpp:
-    .text       start:0x020f7b4c end:0x020f833c
     .data       start:0x0212731c end:0x02127430
 
 // provisional: file name and boundaries
 src/ov010/code_020f8464.cpp:
     .text       start:0x020f833c end:0x020f9620
-    .data       start:0x02127484 end:0x02127598
-
-// provisional: file name and boundaries
-src/ov010/code_02123a84_ov010.cpp:
+    .data       start:0x02127478 end:0x02127598
     .init       start:0x02123a84 end:0x02123ac8
     .ctor       start:0x02123bec end:0x02123bf0
     .bss        start:0x0212ad00 end:0x0212ad18
@@ -365,10 +354,21 @@ src/ov010/code_020f9a44.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020f9fdc.cpp:
-    .text       start:0x020f9fdc end:0x02120eb8
+    .text       start:0x020f9fdc end:0x020fa838
+    .data       start:0x021276c8 end:0x021276d4
+
+// provisional: file name and boundaries
+src/ov010/code_020fa838.cpp:
+    .text       start:0x020fa838 end:0x020fc988
+    .data       start:0x021277bc end:0x02127890
+
+// provisional: file name and boundaries
+src/ov010/code_020fc988.cpp:
+    .text       start:0x020fc988 end:0x02120eb8
     .init       start:0x02123ad0 end:0x02123bbc
     .rodata     start:0x021228c4 end:0x02123414
     .ctor       start:0x02123bf8 end:0x02123bfc
+    .data       start:0x02128458 end:0x02129194
 
 // provisional: file name and boundaries
 src/ov010/code_02120eb8.cpp:

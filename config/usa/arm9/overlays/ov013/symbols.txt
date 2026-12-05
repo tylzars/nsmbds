@@ -441,5 +441,5 @@ data_ov013_0213be70 kind:bss addr:0x0213be70
 data_ov013_0213be74 kind:bss addr:0x0213be74
 data_ov013_0213be8c kind:bss addr:0x0213be8c
 data_ov013_0213bea4 kind:bss addr:0x0213bea4
-_ZGVt$6550 kind:bss addr:0x0213bec4 local
-t$6550 kind:bss(size=0x20) addr:0x0213bec8 local
+_ZGVt$6564 kind:bss addr:0x0213bec4 local
+t$6564 kind:bss(size=0x20) addr:0x0213bec8 local
