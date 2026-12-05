@@ -39,7 +39,7 @@ inline UnkStruct_02125368::~UnkStruct_02125368() {}
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 BOOL UnkStruct_020daf10::func_ov010_020db1b4(u32 a) {
-    return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(a)) != 0;
+    return mUnk_00.func_02018bc8(func_02009cb4(a)) != 0;
 }
 
 void UnkStruct_020daf10::func_ov010_020db15c() {

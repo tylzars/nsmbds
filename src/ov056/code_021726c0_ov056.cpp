@@ -133,12 +133,12 @@ s32 UnkStruct_ov056_021726c0::func_v15() {
         return FALSE;
     }
     if (mUnk_58e == 2) {
-        if (mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4db), 0, 0) == 0) {
+        if (mUnk_4bc.func_02019948(func_02009cb4(0x4db), 0, 0) == 0) {
             return FALSE;
         }
     }
     if (mUnk_58e == 0) {
-        if (mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x527), 0, 0) == 0) {
+        if (mUnk_4bc.func_02019948(func_02009cb4(0x527), 0, 0) == 0) {
             return FALSE;
         }
     }

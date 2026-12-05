@@ -129,7 +129,7 @@ s32 UnkStruct_0215d25c::func_v15() {
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x527), 0, 0) != 0;
+    return mUnk_4bc.func_02019948(func_02009cb4(0x527), 0, 0) != 0;
 }
 
 void UnkStruct_0215d25c::func_ov054_0215d754(NNSG3dSbcCallBackFunc a) {

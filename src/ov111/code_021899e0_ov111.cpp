@@ -24,13 +24,13 @@ s32 UnkStruct_0218a52c::func_v9() {
     v1.x = mUnk_5c.x;
     v1.y = mUnk_5c.y;
     func_ov000_020a04c0(&v1, &v2, 1);
-    func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[mUnk_4d6 + 19], v1.x, v1.y + 0x8000, 0x20, 0, 0,
-                  (s32 *) &mUnk_3f4, 0, 0, 0);
+    func_0200d578(data_ov011_0212f180[mUnk_4d6 + 19], v1.x, v1.y + 0x8000, 0x20, 0, 0,
+                  &mUnk_3f4, 0, 0, 0);
     for (s32 v3 = mUnk_4b8; v3 > 0; v3 -= 0x10000) {
         v1.x = mUnk_5c.x;
         v1.y = mUnk_5c.y + v3;
         func_ov000_020a04c0(&v1, &v2, 1);
-        func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[19], v1.x, v1.y + 0x8000, 0x20, 0, 0, 0, 0,
+        func_0200d578(data_ov011_0212f180[19], v1.x, v1.y + 0x8000, 0x20, 0, 0, 0, 0,
                       0, 0);
     }
     return 1;

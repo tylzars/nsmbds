@@ -291,7 +291,7 @@ s32 UnkStruct_021388a8::func_v15() {
         }
         Unk0213b59c t = data_ov013_0213b59c;
         for (s32 i = 0; i < 6; i++) {
-            if (mUnk_560[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(t.mUnk_00[i]), 0, 0) == 0) {
+            if (mUnk_560[i].func_02019948(func_02009cb4(t.mUnk_00[i]), 0, 0) == 0) {
                 return 0;
             }
         }

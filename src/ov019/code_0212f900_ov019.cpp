@@ -689,19 +689,19 @@ void UnkStruct_0213746c::func_ov019_021351f0() {
 }
 
 s32 UnkStruct_0213746c::func_v15() {
-    if (mUnk_414.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5e6), 0, 0) == 0) {
+    if (mUnk_414.func_02019948(func_02009cb4(0x5e6), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4a4[0].func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4cb), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
+    if (mUnk_4a4[0].func_02019530(func_02009cb4(0x4cb), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4a4[1].func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4cc), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
+    if (mUnk_4a4[1].func_02019530(func_02009cb4(0x4cc), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4a4[2].func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4cd), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
+    if (mUnk_4a4[2].func_02019530(func_02009cb4(0x4cd), func_02009cb4(0x4e8), 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_69c.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4e7), func_02009cb4(0x4e6), 0, 0, 0) != 0;
+    return mUnk_69c.func_02019530(func_02009cb4(0x4e7), func_02009cb4(0x4e6), 0, 0, 0) != 0;
 }
 
 BOOL func_ov019_02135160(void) {

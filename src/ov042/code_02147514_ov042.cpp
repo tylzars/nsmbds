@@ -380,17 +380,17 @@ s32 UnkStruct_02151d88::func_v15() {
         if (mUnk_5a4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_514.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x58e), 0, 0) == 0) {
+        if (mUnk_514.func_02019948(func_02009cb4(0x58e), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0xc7070531), 0, 0) == 0) {
+        if (mUnk_3f4.func_02019948(func_02009cb4(0xc7070531), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_484.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0xc705052f), 0, 0) == 0) {
+        if (mUnk_484.func_02019948(func_02009cb4(0xc705052f), 0, 0) == 0) {
             return 0;
         }
-        if (mUnk_514.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0xc7060530), 0, 0) == 0) {
+        if (mUnk_514.func_02019948(func_02009cb4(0xc7060530), 0, 0) == 0) {
             return 0;
         }
     }

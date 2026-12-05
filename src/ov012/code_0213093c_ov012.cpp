@@ -57,11 +57,11 @@ BOOL UnkStruct_02132200::func_ov012_02130d84() {
 
 s32 UnkStruct_02132200::func_v15() {
     if ((mUnk_08 & 1) == 0) {
-        if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x615), 0, 0) == 0) {
+        if (mUnk_3f4.func_02019948(func_02009cb4(0x615), 0, 0) == 0) {
             return 0;
         }
     } else {
-        if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x616), 0, 0) == 0) {
+        if (mUnk_3f4.func_02019948(func_02009cb4(0x616), 0, 0) == 0) {
             return 0;
         }
     }

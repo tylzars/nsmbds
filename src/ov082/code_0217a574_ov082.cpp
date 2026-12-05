@@ -219,7 +219,7 @@ s32 UnkStruct_0217babc::func_v15() {
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_49c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x55c), 0, 0) != 0;
+    return mUnk_49c.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
 }
 
 BOOL func_ov082_0217b0bc(void) {

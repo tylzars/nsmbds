@@ -104,11 +104,11 @@ s32 UnkStruct_0216d030::func_v0() {
 
 s32 UnkStruct_0216d030::func_v15() {
     if (mUnk_508 == 0) {
-        if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4e9), 0, 0) == 0) {
+        if (mUnk_3f4.func_02019948(func_02009cb4(0x4e9), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4c2), 0, 0) == 0) {
+        if (mUnk_3f4.func_02019948(func_02009cb4(0x4c2), 0, 0) == 0) {
             return FALSE;
         }
     }

@@ -23,7 +23,7 @@ s32 UnkStruct_0217bff0::func_v9() {
     if (mUnk_4bc == &data_ov080_0217db28) {
         u8 v1 = data_ov010_02129438;
         u8 v2 = func_ov000_02098798(0);
-        func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[v1 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v2,
+        func_0200d578(data_ov011_0212f180[v1 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v2,
                       0, 3, 0, 0, 0, 0);
     } else {
         UnkStruct_020cee34::func_v9();

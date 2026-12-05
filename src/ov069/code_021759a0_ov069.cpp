@@ -190,7 +190,7 @@ s32 UnkStruct_02178464::func_v15() {
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x512), 0, 0) == 0) {
+    if (mUnk_4bc.func_02019948(func_02009cb4(0x512), 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_54c.func_02018cf4(&mUnk_3f4.mUnk_04, func_02009cb4(0x50e), 0, mUnk_3f4.mUnk_5c) == 0) {

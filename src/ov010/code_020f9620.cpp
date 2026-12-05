@@ -129,7 +129,7 @@ BOOL UnkStruct_02018b68::func_ov010_020f9620() {
     u32 *v1 = data_ov010_02122668;
     UnkStruct_02018b68 *v2 = this;
     do {
-        if (v2->func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(*v1)) == 0) {
+        if (v2->func_02018bc8(func_02009cb4(*v1)) == 0) {
             return 0;
         }
         v2++;

@@ -120,7 +120,7 @@ void UnkStruct_02177754::func_ov070_02177314() {
 }
 
 s32 UnkStruct_02177754::func_v15() {
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x56d), 0, 0) == 0) {
+    if (mUnk_3f4.func_02019948(func_02009cb4(0x56d), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mUnk_484)

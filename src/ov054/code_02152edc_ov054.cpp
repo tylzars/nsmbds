@@ -116,7 +116,7 @@ BOOL UnkStruct_0216cda4::func_ov054_02153370(s32 a) {
 }
 
 s32 UnkStruct_0216cda4::func_v15() {
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5a5), 0, 0) == 0) {
+    if (mUnk_3f4.func_02019948(func_02009cb4(0x5a5), 0, 0) == 0) {
         return FALSE;
     }
     if (((UnkStruct_02018c3c *) &mUnk_484.mUnk_00)

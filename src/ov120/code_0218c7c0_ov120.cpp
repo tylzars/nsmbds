@@ -242,7 +242,7 @@ s32 UnkStruct_0218df24::func_v0() {
 }
 
 s32 UnkStruct_0218df24::func_v15() {
-    if (!mUnk_3f8.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x554), 0, 0)) {
+    if (!mUnk_3f8.func_02019948(func_02009cb4(0x554), 0, 0)) {
         return 0;
     }
     return 1;

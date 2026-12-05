@@ -142,4 +142,4 @@ s32 func_0201424c(void);
 UnkStruct_020076ac *func_02014170(UnkStruct_020076ac *a);
 UnkStruct_020076ac *func_0201413c(UnkStruct_020076ac *a);
 void func_02014824(s32 a, s32 b);
-void func_0201486c(s32 a, s32 b, s32 *c);
+void func_0201486c(s32 a, s32 b, UnkStruct_020391e8 *c);

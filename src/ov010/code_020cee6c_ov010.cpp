@@ -588,7 +588,7 @@ s32 UnkStruct_020cf544::func_v9() {
         v2 = 0x8000;
         v3 = 0;
     }
-    func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[v1], a.x, a.y + v2, v3, 0, 0, (s32 *) &mUnk_3f4, mUnk_502, 0,
+    func_0200d578(data_ov011_0212f180[v1], a.x, a.y + v2, v3, 0, 0, &mUnk_3f4, mUnk_502, 0,
                   0);
     return 1;
 }

@@ -384,7 +384,7 @@ void UnkStruct_021469c4::func_v33() {
 }
 
 s32 UnkStruct_021469c4::func_v15() {
-    return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x575), 0, 0) != 0;
+    return mUnk_3f4.func_02019948(func_02009cb4(0x575), 0, 0) != 0;
 }
 
 s32 UnkStruct_021469c4::func_v0() {

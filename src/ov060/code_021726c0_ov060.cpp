@@ -85,7 +85,7 @@ void UnkStruct_ov060_021726c0::func_ov060_02172958() {
 }
 
 BOOL UnkStruct_ov060_021726c0::func_ov060_021729a4() {
-    return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x544)) != 0;
+    return mUnk_00.func_02018bc8(func_02009cb4(0x544)) != 0;
 }
 
 void func_ov060_021729d4(void) {

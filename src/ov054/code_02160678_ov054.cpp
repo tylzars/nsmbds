@@ -134,7 +134,7 @@ s32 UnkStruct_02160bd4::func_ov054_02160c0c(UnkStruct_020391e8 *a, UnkStruct_020
 }
 
 BOOL UnkStruct_02160bd4::func_ov054_02160c7c(u32 a) {
-    return func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(a)) != 0;
+    return func_02018bc8(func_02009cb4(a)) != 0;
 }
 
 BOOL func_ov054_02160ca8(u32 a) {
@@ -637,7 +637,7 @@ void UnkStruct_02161f04::func_ov054_02161f04() {
 }
 
 BOOL UnkStruct_02161f04::func_ov054_02161f5c() {
-    return func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x609)) != 0;
+    return func_02018bc8(func_02009cb4(0x609)) != 0;
 }
 
 void func_ov054_02161f8c(void) {

@@ -222,7 +222,7 @@ BOOL UnkStruct_021792e4::func_ov068_02178044(Unk021792e4Fn a, s32 b) {
 }
 
 s32 UnkStruct_021792e4::func_v15() {
-    if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x5e7), func_02009cb4(0x58f), 0, 0, 0) == 0) {
+    if (mUnk_3f4.func_02019530(func_02009cb4(0x5e7), func_02009cb4(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
     mUnk_3f4.func_02019440(0, 0, 0x1000, 0);

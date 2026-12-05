@@ -192,7 +192,7 @@ BOOL UnkStruct_021863d8::func_ov097_02186bbc() {
     const u16 *v3 = &data_ov097_021886d0[3];
     UnkStruct_02018b68 *v1 = mUnk_00;
     do {
-        if (!v1++->func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(*v2))) {
+        if (!v1++->func_02018bc8(func_02009cb4(*v2))) {
             return FALSE;
         }
         v2++;

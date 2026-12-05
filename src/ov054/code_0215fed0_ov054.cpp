@@ -215,7 +215,7 @@ s32 UnkStruct_0215fed0::func_ov054_021605d4(s32 a, s32 b) {
 }
 
 BOOL UnkStruct_0215fed0::func_ov054_02160624() {
-    return func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x5c2)) != 0;
+    return func_02018bc8(func_02009cb4(0x5c2)) != 0;
 }
 
 BOOL func_ov054_02160654(void) {

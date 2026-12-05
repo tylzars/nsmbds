@@ -37,11 +37,11 @@ s32 UnkStruct_02146884::func_v15() {
         return 0;
     }
     if (data_02088bdc.mUnk_20 == 1) {
-        if (mUnk_49c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f2), 0, 0) == 0) {
+        if (mUnk_49c.func_02019948(func_02009cb4(0x5f2), 0, 0) == 0) {
             return 0;
         }
     } else if (data_02088bdc.mUnk_20 == 4) {
-        if (mUnk_49c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f3), 0, 0) == 0) {
+        if (mUnk_49c.func_02019948(func_02009cb4(0x5f3), 0, 0) == 0) {
             return 0;
         }
     }

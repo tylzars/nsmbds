@@ -107,14 +107,14 @@ s32 UnkStruct_021897a0::func_v0() {
 
 s32 UnkStruct_021897a0::func_v15() {
     if (mUnk_6ec == 0) {
-        if (mUnk_42c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x55a), 0, 0) == 0) {
+        if (mUnk_42c.func_02019948(func_02009cb4(0x55a), 0, 0) == 0) {
             return FALSE;
         }
-        if (mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x545), 0, 0) == 0) {
+        if (mUnk_4bc.func_02019948(func_02009cb4(0x545), 0, 0) == 0) {
             return FALSE;
         }
     } else {
-        if (mUnk_4bc.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x52e), 0, 0) == 0) {
+        if (mUnk_4bc.func_02019948(func_02009cb4(0x52e), 0, 0) == 0) {
             return FALSE;
         }
         if (mUnk_3f4.mUnk_00.func_ov010_020f62d4() == 0) {

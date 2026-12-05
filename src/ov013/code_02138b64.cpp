@@ -65,7 +65,7 @@ BOOL func_ov013_0213a008() {
 
 BOOL UnkStruct_02138b6c::func_ov013_02139f78() {
     u32 i = mUnk_08 & 15;
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov013_0213b688[i]), 0, 0) == 0) {
+    if (mUnk_3f4.func_02019948(func_02009cb4(data_ov013_0213b688[i]), 0, 0) == 0) {
         return 0;
     }
     void *p = func_02009cb4(data_ov013_0213b698[i]);

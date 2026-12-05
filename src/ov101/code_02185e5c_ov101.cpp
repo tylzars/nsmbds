@@ -61,13 +61,13 @@ UnkStruct_02186a00::UnkStruct_02186a00() {
 UnkStruct_02186a00::~UnkStruct_02186a00() {}
 
 s32 UnkStruct_02186a00::func_v15() {
-    if (mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4e3), 0, 0) == 0) {
+    if (mUnk_3f4.func_02019948(func_02009cb4(0x4e3), 0, 0) == 0) {
         return FALSE;
     }
     if (mUnk_514.func_02018cf4(&mUnk_3f4.mUnk_04, func_02009cb4(0x4e4), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x502), 0, 0) != 0;
+    return mUnk_484.func_02019948(func_02009cb4(0x502), 0, 0) != 0;
 }
 
 s32 UnkStruct_02186a00::func_v0() {

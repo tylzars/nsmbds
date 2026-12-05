@@ -546,10 +546,10 @@ BOOL func_ov117_0218ddf0(void) {
 Unk0204c9a4W data_ov117_0218e0b0 = {{func_ov117_0218de24, 0xd5, 0x103}, func_ov117_0218ddf0};
 
 s32 UnkStruct_0218e0c4::func_v15() {
-    if (!mUnk_3f4[0].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f5), 0, 0)) {
+    if (!mUnk_3f4[0].func_02019948(func_02009cb4(0x5f5), 0, 0)) {
         return 0;
     }
-    return mUnk_3f4[1].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5f6), 0, 0) ? 1 : 0;
+    return mUnk_3f4[1].func_02019948(func_02009cb4(0x5f6), 0, 0) ? 1 : 0;
 }
 
 void func_ov117_0218dd4c(UnkStruct_0218e0c4 *a, UnkStruct_020986e0 *b) {

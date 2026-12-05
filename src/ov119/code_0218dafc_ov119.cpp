@@ -88,7 +88,7 @@ s32 UnkStruct_0218e194::func_v15() {
     mUnk_728.func_02018c74(0, 0x40000000, 0x800, 0);
     mUnk_43f = 0;
     for (i = 0; i < 4; i++) {
-        if (mUnk_4e8[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov119_0218e110[i + 1]), 0, 0) == 0) {
+        if (mUnk_4e8[i].func_02019948(func_02009cb4(data_ov119_0218e110[i + 1]), 0, 0) == 0) {
             return FALSE;
         }
     }

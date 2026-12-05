@@ -412,11 +412,11 @@ BOOL UnkStruct_0214929c::func_ov042_02149af0() {
 
 s32 UnkStruct_0214929c::func_v15() {
     if (mUnk_5c8 != 0) {
-        if (!mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0xc70a056f), 0, 0)) {
+        if (!mUnk_3f4.func_02019948(func_02009cb4(0xc70a056f), 0, 0)) {
             return 0;
         }
     } else {
-        if (!mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x58b), 0, 0)) {
+        if (!mUnk_3f4.func_02019948(func_02009cb4(0x58b), 0, 0)) {
             return 0;
         }
     }

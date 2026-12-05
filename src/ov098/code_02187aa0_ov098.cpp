@@ -181,7 +181,7 @@ s32 UnkStruct_0218972c::func_v3() {
 }
 
 s32 UnkStruct_0218972c::func_v15() {
-    if (mUnk_60c.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5c3), 0, 0) == 0) {
+    if (mUnk_60c.func_02019948(func_02009cb4(0x5c3), 0, 0) == 0) {
         return FALSE;
     }
     return ((UnkStruct_0215fed0 *) &mUnk_494)->func_ov054_02160624();

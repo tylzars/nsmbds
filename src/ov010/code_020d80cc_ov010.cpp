@@ -797,8 +797,8 @@ BOOL UnkStruct_ov010_02125228::func_v20() {
 }
 
 void UnkStruct_ov010_02125228::func_ov010_020d8488() {
-    func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[mUnk_4d9 + 21], mUnk_5c.x, mUnk_5c.y + 0x8000, 0, 0, 3,
-                  (s32 *) &mUnk_424, 0, 0, 0);
+    func_0200d578(data_ov011_0212f180[mUnk_4d9 + 21], mUnk_5c.x, mUnk_5c.y + 0x8000, 0, 0, 3,
+                  &mUnk_424, 0, 0, 0);
 }
 
 s32 UnkStruct_ov010_02125228::func_v9() {
@@ -808,13 +808,13 @@ s32 UnkStruct_ov010_02125228::func_v9() {
     if (mUnk_4df != 0) {
         if (mUnk_4d8 == 0) {
             u8 v1 = this->func_ov000_02098798(0);
-            func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[mUnk_4e0 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v1, 0,
-                          3, (s32 *) &mUnk_418, 0, 0, 0);
+            func_0200d578(data_ov011_0212f180[mUnk_4e0 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v1, 0,
+                          3, &mUnk_418, 0, 0, 0);
         } else {
             if (mUnk_4d9 != 0) {
                 func_ov010_020d8488();
             }
-            func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[mUnk_4e0 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, 0, 0,
+            func_0200d578(data_ov011_0212f180[mUnk_4e0 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, 0, 0,
                           3, 0, 0, 0, 0);
             if (mUnk_4d9 == 0) {
                 func_ov010_020d8488();
@@ -833,7 +833,7 @@ s32 UnkStruct_ov010_02125228::func_v9() {
                 v3 = 32;
             }
         }
-        func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[v2 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v3, 0, 3, 0, 0,
+        func_0200d578(data_ov011_0212f180[v2 + 15], mUnk_5c.x, mUnk_5c.y + 0x8000, v3, 0, 3, 0, 0,
                       0, 0);
         if (data_02085a98 == 1) {
             UnkStruct_02039208 v4(mUnk_5c);
@@ -846,7 +846,7 @@ s32 UnkStruct_ov010_02125228::func_v9() {
                 v5 = 1;
             }
             if (v5) {
-                func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[v2 + 15], v4.x, v4.y + 0x8000, v3, 0, 3, 0, 0, 0,
+                func_0200d578(data_ov011_0212f180[v2 + 15], v4.x, v4.y + 0x8000, v3, 0, 3, 0, 0, 0,
                               2);
             }
         }

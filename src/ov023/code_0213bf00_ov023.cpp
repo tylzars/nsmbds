@@ -596,11 +596,11 @@ BOOL UnkStruct_0213ec04::func_ov023_0213da18(Unk0213ec04Fn a, s32 b) {
 }
 
 s32 UnkStruct_0213ec04::func_v15() {
-    if (mUnk_3f4[0].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5cc), 0, 0) == 0) {
+    if (mUnk_3f4[0].func_02019948(func_02009cb4(0x5cc), 0, 0) == 0) {
         return FALSE;
     }
     for (s32 i = 1; i < mUnk_ff9; i++) {
-        if (mUnk_3f4[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5cb), 0, 0) == 0) {
+        if (mUnk_3f4[i].func_02019948(func_02009cb4(0x5cb), 0, 0) == 0) {
             return FALSE;
         }
     }

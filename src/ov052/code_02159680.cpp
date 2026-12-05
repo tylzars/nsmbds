@@ -500,14 +500,14 @@ void UnkStruct_02159fd4::func_ov052_02159fd4(UnkStruct_0215954c *a) {
         Unk02003bf8D v4;
         func_0200429c(&v4, v3->mUnk_00);
         v5 = *(Unk02159fd4A *) &v4;
-        func_0200d87c(data_ov052_0215c634[1], v5.x, v5.y, v2, 0, 0, (s32 *) &mUnk_34[0], 0, 0, 0);
+        func_0200d87c(data_ov052_0215c634[1], v5.x, v5.y, v2, 0, 0, &mUnk_34[0], 0, 0, 0);
         v2++;
     }
     for (i = 0; i < v1; i++) {
         if ((mUnk_92 >> i) & 1) {
             v5 = *(Unk02159fd4A *) &mUnk_0c[mUnk_08][i];
             v5.x += mUnk_7c[i];
-            func_0200d87c(data_ov052_0215c634[0], v5.x, v5.y, 0, 0, 0, (s32 *) &mUnk_34[v2 + i], 0, 0, 0);
+            func_0200d87c(data_ov052_0215c634[0], v5.x, v5.y, 0, 0, 0, &mUnk_34[v2 + i], 0, 0, 0);
         }
     }
 }

@@ -511,7 +511,7 @@ void UnkStruct_020f601c::func_ov010_020f6280(u16 a) {
 }
 
 BOOL UnkStruct_02018b68::func_ov010_020f62d4() {
-    return func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x52d)) != 0;
+    return func_02018bc8(func_02009cb4(0x52d)) != 0;
 }
 
 void func_ov010_020f6304(void) {
@@ -558,7 +558,7 @@ void UnkStruct_020f601c::func_ov010_020f631c() {
 
 BOOL func_ov010_020f63e0(Unk0212a86c *a) {
     u32 *v2 = data_ov010_021225a0;
-    NNSG3dResTex *v1 = NNS_G3dGetTex((NNSG3dResFileHeader *) func_02009cb4(0xc70406f9));
+    NNSG3dResTex *v1 = NNS_G3dGetTex(func_02009cb4(0xc70406f9));
     s32 v3;
     u32 v4;
     u32 v5;

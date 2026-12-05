@@ -136,13 +136,8 @@ typedef struct Unk0212ad68 {
 } Unk0212ad68;
 extern s32 data_ov010_0212ad68[2];
 
-typedef struct Unk0212f180 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ void *mUnk_20;
-    /* 24 */ u8 pad_24[0x14];
-    /* 38 */ void *mUnk_38;
-} Unk0212f180;
-extern Unk0212f180 data_ov011_0212f180;
+struct Unk0200bed4A;
+extern Unk0200bed4A *data_ov011_0212f180[];
 
 typedef struct Unk021395d0 {
     void func_ov130_021376f8(Unk021395d0 *b, s32 c, Unk021395d0 *d);

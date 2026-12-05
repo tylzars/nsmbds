@@ -274,7 +274,7 @@ BOOL UnkStruct_021759a0::func_ov067_02175cfc() {
 }
 
 s32 UnkStruct_021759a0::func_v15() {
-    return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x4bf), func_02009cb4(0x4be), 0, 0, 0) != 0;
+    return mUnk_3f4.func_02019530(func_02009cb4(0x4bf), func_02009cb4(0x4be), 0, 0, 0) != 0;
 }
 
 s32 UnkStruct_021759a0::func_v0() {

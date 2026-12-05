@@ -40,7 +40,7 @@ UnkStruct_02187180::UnkStruct_02187180() {
 UnkStruct_02187180::~UnkStruct_02187180() {}
 
 s32 UnkStruct_02187180::func_v15() {
-    return mUnk_3f4.func_02019530((NNSG3dResFileHeader *) func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
+    return mUnk_3f4.func_02019530(func_02009cb4(0x553), func_02009cb4(0x552), 0, 0, 0) != 0;
 }
 
 s32 UnkStruct_02187180::func_v0() {

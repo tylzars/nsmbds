@@ -154,14 +154,15 @@ Unk02087fe0 data_02087fe0[128];
 Unk02087fe0 data_020877e0[128];
 Unk020883e0 data_020883e0[128];
 
-BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f,
+                  UnkStruct_020391e8 *g, u16 h, Unk0200c600 *i, u8 j) {
     MtxFx22 m;
     s32 p;
     u16 r;
     MTX_Identity22_(&m);
     if (g != 0) {
-        m.mElements[0] = FX_Div(m.mElements[0], g[1]);
-        m.mElements[3] = FX_Div(m.mElements[3], g[2]);
+        m.mElements[0] = FX_Div(m.mElements[0], g->mUnk_04);
+        m.mElements[3] = FX_Div(m.mElements[3], g->mUnk_08);
     }
     if (d & 4 || m.mElements[0] == 0x1000 && m.mElements[3] == 0x1000 && h == 0) {
         return func_0200d2a4(a, b, c, d, e, f, j);
@@ -191,7 +192,8 @@ BOOL func_0200d87c(Unk0200bed4A *a, s32 b, s32 c, s32 d, u8 e, u8 f, s32 *g, u16
         return func_0200ce10(a, b, c, d, e, f, m.mElements, -1, j);
     }
 }
-void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, s32 *g, u16 h, Unk0200c600 *i, u8 j) {
+void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f,
+                  UnkStruct_020391e8 *g, u16 h, Unk0200c600 *i, u8 j) {
     s32 m[4];
     s32 p;
     s32 k;
@@ -219,8 +221,8 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, s32 *g, u16 
     c = (s32) ((((s64) c * data_020876fc) + 0x800) >> 12) >> 12;
     func_0200b8a4(&data_ov000_020caef8[n], (Unk0200ace4 *) m);
     if (g != NULL) {
-        m[0] = FX_Div(m[0], g[1]);
-        m[3] = FX_Div(m[3], g[2]);
+        m[0] = FX_Div(m[0], g->mUnk_04);
+        m[3] = FX_Div(m[3], g->mUnk_08);
     }
     if ((d & 4) || (m[0] == 0x1000 && m[3] == 0x1000 && h == 0)) {
         func_0200d2a4(a, b, c, d, e, f, j);
@@ -236,7 +238,7 @@ void func_0200d578(Unk0200bed4A *a, s32 b, s32 c, u8 d, u8 e, u8 f, s32 *g, u16 
         m[3] = -m[3];
         k |= 2;
     }
-    if (h != 0 || (g != NULL && (g[1] != 0x1000 || g[2] != 0x1000))) {
+    if (h != 0 || (g != NULL && (g->mUnk_04 != 0x1000 || g->mUnk_08 != 0x1000))) {
         k = -1;
     }
     p = m[0];

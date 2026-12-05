@@ -128,7 +128,7 @@ BOOL func_ov010_020f6640(Unk0212a86c *a) {
     do {
         if (*v3 < v4) {
             v2 = &data_ov010_02121ec0[*v3];
-            v1 = NNS_G3dGetTex((NNSG3dResFileHeader *) func_02009cb4(v2->mUnk_00));
+            v1 = NNS_G3dGetTex(func_02009cb4(v2->mUnk_00));
             if (func_02019afc(v1, v2->mUnk_04, &a->mUnk_00) == 0) {
                 return 0;
             }

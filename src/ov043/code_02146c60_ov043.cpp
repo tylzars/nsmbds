@@ -535,7 +535,7 @@ s32 UnkStruct_02148b1c::func_v15() {
     }
     u32 v1[5] = {0x4d3, 0x4d4, 0x4d5, 0x4d6, 0x4d7};
     for (s32 i = 0; i < 5; i++) {
-        if (mUnk_5ec[i].func_02019948((NNSG3dResFileHeader *) func_02009cb4(v1[i]), 0, 0) == 0) {
+        if (mUnk_5ec[i].func_02019948(func_02009cb4(v1[i]), 0, 0) == 0) {
             return 0;
         }
     }

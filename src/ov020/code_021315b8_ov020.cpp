@@ -543,7 +543,7 @@ s32 UnkStruct_021331e8::func_v9() {
         UnkStruct_02039208 v2(mUnk_5c);
         UnkStruct_020391f8 v3(mUnk_9c);
         func_ov000_020a04c0(&v2, &v3, 1);
-        func_0200d578(data_ov052_0215c43c, v2.x, v2.y + 0x10000, a, 0, 3, (s32 *) &v1, v3.mUnk_04, 0, 0);
+        func_0200d578(data_ov052_0215c43c, v2.x, v2.y + 0x10000, a, 0, 3, &v1, v3.mUnk_04, 0, 0);
     }
     return TRUE;
 }

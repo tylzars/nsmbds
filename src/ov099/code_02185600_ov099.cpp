@@ -160,7 +160,7 @@ s32 UnkStruct_02186384::func_v3() {
 }
 
 s32 UnkStruct_02186384::func_v15() {
-    return mUnk_480.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x5bd)) != 0;
+    return mUnk_480.func_02018bc8(func_02009cb4(0x5bd)) != 0;
 }
 
 s32 UnkStruct_02186384::func_v0() {

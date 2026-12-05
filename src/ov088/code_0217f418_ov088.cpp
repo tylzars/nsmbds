@@ -427,7 +427,7 @@ void func_ov088_0217f5fc(void) {
 }
 
 BOOL UnkStruct_02018b68::func_ov088_0217f5cc() {
-    return func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x4ac)) != 0;
+    return func_02018bc8(func_02009cb4(0x4ac)) != 0;
 }
 
 void UnkStruct_0217f418::func_ov088_0217f590() {

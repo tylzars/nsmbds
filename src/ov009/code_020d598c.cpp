@@ -38,7 +38,7 @@ void func_ov009_020d5cd8(UnkStruct_020d598c *a) {
 }
 
 s32 UnkStruct_020d598c::func_v15() {
-    return mUnk_120.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x5d5), 0, 0) != 0;
+    return mUnk_120.func_02019948(func_02009cb4(0x5d5), 0, 0) != 0;
 }
 
 s32 UnkStruct_020d598c::func_v3() {

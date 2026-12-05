@@ -253,7 +253,7 @@ BOOL UnkStruct_0218e0e4::func_ov121_0218dbb4(Unk0218e0e4Fn a) {
 }
 
 s32 UnkStruct_0218e0e4::func_v15() {
-    if (!mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x4bd), 0, 0)) {
+    if (!mUnk_3f4.func_02019948(func_02009cb4(0x4bd), 0, 0)) {
         return 0;
     }
     return 1;

@@ -24,8 +24,8 @@ s32 UnkStruct_0216dd70::func_v3() {
 }
 
 s32 UnkStruct_0216dd70::func_v9() {
-    func_0200d578(((Unk0200bed4A **) &data_ov011_0212f180)[data_ov054_0216c130[mUnk_4a8 & 1]], mUnk_5c.x,
-                  mUnk_5c.y + mUnk_3f4.mUnk_08 * 8, 0x20, 0, 0, (s32 *) &mUnk_3f4, 0, 0, 0);
+    func_0200d578(data_ov011_0212f180[data_ov054_0216c130[mUnk_4a8 & 1]], mUnk_5c.x,
+                  mUnk_5c.y + mUnk_3f4.mUnk_08 * 8, 0x20, 0, 0, &mUnk_3f4, 0, 0, 0);
     return 1;
 }
 

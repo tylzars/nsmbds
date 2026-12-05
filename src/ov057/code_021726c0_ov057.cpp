@@ -29,7 +29,7 @@ void UnkStruct_ov057_021726c0::func_ov057_0217278c() {
 }
 
 BOOL UnkStruct_ov057_021726c0::func_ov057_021727b0() {
-    return mUnk_00.func_02018bc8((NNSG3dResFileHeader *) func_02009cb4(0x5fe)) != 0;
+    return mUnk_00.func_02018bc8(func_02009cb4(0x5fe)) != 0;
 }
 
 void func_ov057_021727e0(void) {

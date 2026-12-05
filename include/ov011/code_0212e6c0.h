@@ -265,7 +265,6 @@ extern Unk0212ef34 data_ov011_0212f050[];
 extern Unk0200bed4A *data_ov011_0212f08c[];
 extern Unk0200bed4A *data_ov011_0212f0d8[];
 extern Unk0212ef34 data_ov011_0212f12c[];
-extern Unk0200bed4A *data_ov011_0212f180[];
 extern Unk0212ef34 data_ov011_0212f1dc[];
 extern Unk0200bed4A *data_ov011_0212f23c[];
 extern Unk0200bed4A *data_ov011_0212f2bc[];

@@ -313,7 +313,7 @@ void UnkStruct_02173200::func_ov057_021739b0(UnkStruct_02039208 *a) {
 }
 
 BOOL UnkStruct_02173200::func_ov057_02173a34() {
-    mUnk_3b0 = mUnk_320.func_02019948((NNSG3dResFileHeader *) func_02009cb4(0x60f), 0, 0);
+    mUnk_3b0 = mUnk_320.func_02019948(func_02009cb4(0x60f), 0, 0);
     return mUnk_3b0 != 0;
 }
 
@@ -977,7 +977,7 @@ BOOL UnkStruct_02175764::func_ov057_02175268(Unk02175764Fn a, s32 b) {
 }
 
 s32 UnkStruct_02175764::func_v15() {
-    NNSG3dResFileHeader *v1 = (NNSG3dResFileHeader *) func_02009cb4(0x60e);
+    NNSG3dResFileHeader *v1 = func_02009cb4(0x60e);
     void *v2 = (void *) func_02009cb4(0x60d);
     if (mUnk_7cc.func_02019530(v1, v2, 0, 0, 0) == 0) {
         return FALSE;

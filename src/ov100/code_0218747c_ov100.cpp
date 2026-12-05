@@ -116,7 +116,7 @@ BOOL UnkStruct_02189664::func_ov100_02187960(Unk02189664Fn a, s32 b) {
 }
 
 s32 UnkStruct_02189664::func_v15() {
-    return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) func_02009cb4(data_ov100_02188f30[mUnk_56f & 1]), 0, 0) != 0;
+    return mUnk_3f4.func_02019948(func_02009cb4(data_ov100_02188f30[mUnk_56f & 1]), 0, 0) != 0;
 }
 
 BOOL func_ov100_02187a88(void) {
