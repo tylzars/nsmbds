@@ -63,10 +63,10 @@ s32 UnkStruct_020cbb68::func_v0() {
     void *v2 = func_020087f0(0xcd09);
     void *v3 = func_020087f0(0xcd14);
     void *v4 = func_020087f0(0xcd07);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     func_020cbb68_v0_inline(0, (void *) HW_OBJ_VRAM, 0x3000, 0x1000);
     GX_LoadOBJPltt(v2, 0, 32);
-    func_02067258((u8 *) v3, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v3, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v4, 0, 256);
     func_020087c0(v1);
     func_020087c0(v2);

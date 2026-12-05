@@ -511,8 +511,8 @@ void UnkStruct_0211baac::func_ov129_02114c1c() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8008;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4c00);
-    func_02067258((u8 *) v3, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
-    func_02067258((u8 *) v4, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(v3, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
+    func_02067258(v4, (u16 *) G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v5, 288, 224);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 1;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x410;

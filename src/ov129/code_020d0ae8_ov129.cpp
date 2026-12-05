@@ -72,7 +72,7 @@ s32 UnkStruct_020d0b14::func_v0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     void *f = func_020087f0(0xcc06);
-    func_02067258((u8 *) f, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x2000));
+    func_02067258(f, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x2000));
     func_020087c0(f);
     void *g = func_020087f0(0xcc07);
     GXS_LoadBGPltt(g, 96, 416);

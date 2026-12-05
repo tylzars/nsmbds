@@ -27,7 +27,7 @@ static inline s32 func_ov128_020c39d8_inline2(s32 a) {
 }
 
 static inline s32 func_ov128_020c39d8_inline3(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 void UnkStruct_020c2740::func_ov128_020c39d8(s16 *b, s16 *c) {
@@ -176,7 +176,7 @@ static inline s32 func_ov128_020c3350_inline2(s32 a) {
 }
 
 static inline s32 func_ov128_020c3350_inline3(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 BOOL UnkStruct_020c2740::func_ov128_020c3350() {

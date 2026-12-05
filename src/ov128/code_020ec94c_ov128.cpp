@@ -10,7 +10,7 @@
 #include "main/code_02025f50.h"
 
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 UnkStruct_020ee494 *func_ov128_020ee494(void) {
@@ -40,13 +40,13 @@ void UnkStruct_020ee494::func_ov128_020ee328() {
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x9110;
     reg_G2_BG2CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG2CharPtr(), 0x4000);
-    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
-    func_02067258((u8 *) v2, (u16 *) G2_GetBG2ScrPtr());
+    func_02067258(v1, (u16 *) ((u8 *) G2_GetBG2CharPtr() + 0x4c00));
+    func_02067258(v2, (u16 *) G2_GetBG2ScrPtr());
     GX_LoadBGPltt(v3, 288, 224);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1318;
     reg_G2_BG3CNT &= ~0x40;
-    func_02067258((u8 *) v4, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v4, (u16 *) HW_OBJ_VRAM);
     GX_LoadOBJPltt(v5, 0, 96);
     func_020087c0(v1);
     func_020087c0(v2);
@@ -509,11 +509,11 @@ void UnkStruct_020ee494::func_ov128_020ed024(s32 a) {
             return;
     }
     for (i = 0; i < 768; i++) {
-        MIi_CpuClear16(v3, (void *) v1, 2);
+        MIi_CpuClear16(v3, v1, 2);
         v3++;
         v1 += 2;
     }
-    MIi_CpuClear16(0, (void *) v2, 0x6000);
+    MIi_CpuClear16(0, v2, 0x6000);
     GX_LoadBGPltt(data_ov128_020fbbf8, 224, 32);
 }
 

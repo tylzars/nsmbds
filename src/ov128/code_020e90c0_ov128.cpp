@@ -36,7 +36,7 @@ extern Unk020e90c0FnB data_ov128_021005e8;
 
 
 static inline s32 func_ov128_020eb6b4_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 UnkStruct_020e90c0 *func_ov128_020ec91c(void) {
@@ -79,7 +79,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     reg_G2_BG3OFS = 0;
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x9310;
     void *v1 = func_020087f0(0xd900);
-    func_02067258((u8 *) v1, (u16 *) G2_GetBG2CharPtr());
+    func_02067258(v1, (u16 *) G2_GetBG2CharPtr());
     func_020087c0(v1);
     v1 = func_020087f0(0xd901);
     GX_LoadBGPltt(v1, 96, 416);
@@ -92,7 +92,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     func_020087c0(v1);
     void *v2 = func_020087f0(0xd907);
     void *v3 = func_020087f0(0xd908);
-    func_02067258((u8 *) v2, (u16 *) 0x06400000);
+    func_02067258(v2, (u16 *) 0x06400000);
     GX_LoadOBJPltt(v3, 0, 256);
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & 0x43 | 0x218;
     reg_G2S_DB_BG0CNT &= ~0x40;
@@ -107,7 +107,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & 0x43 | 0x408;
     v1 = func_020087f0(0xd904);
-    func_02067258((u8 *) v1, (u16 *) G2S_GetBG2CharPtr());
+    func_02067258(v1, (u16 *) G2S_GetBG2CharPtr());
     func_020087c0(v1);
     v1 = func_020087f0(0xd905);
     GXS_LoadBGPltt(v1, 96, 416);
@@ -115,7 +115,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     v1 = func_020087f0(0xd906);
     GXS_LoadBG2Scr(v1, 0, 2048);
     func_020087c0(v1);
-    func_02067258((u8 *) v2, (u16 *) 0x06600000);
+    func_02067258(v2, (u16 *) 0x06600000);
     GXS_LoadOBJPltt(v3, 0, 256);
     func_020087c0(v2);
     func_020087c0(v3);
@@ -176,7 +176,7 @@ void UnkStruct_020e90c0::func_v19(s32 a) {
     mUnk_2ad6 = 32;
     func_ov127_0209987c(14, 128, 168, 1, -1, 16);
     void *v1 = func_020087f0(0xd907);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     func_020087c0(v1);
 }
 
@@ -1501,7 +1501,7 @@ void UnkStruct_020e90c0::func_ov128_020e9348(s32 a) {
     mUnk_2a8c[a].mUnk_0c = 0;
     mUnk_2a8c[a].mUnk_16 = 0;
     void *v1 = func_020087f0(0xd909);
-    func_02067258((u8 *) v1, (u16 *) HW_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_OBJ_VRAM);
     mUnk_2a8c[a].mUnk_15 = 7;
     func_020087c0(v1);
 }

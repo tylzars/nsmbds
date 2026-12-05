@@ -51,8 +51,8 @@ void UnkStruct_020bbd50::func_v36() {
     void *v1 = func_020087f0(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
     u16 *b = (u16 *) HW_DB_OBJ_VRAM;
-    func_02067258((u8 *) v1, a + 0x2000);
-    func_02067258((u8 *) v1, b + 0x2000);
+    func_02067258(v1, a + 0x2000);
+    func_02067258(v1, b + 0x2000);
     func_020087c0(v1);
     v1 = func_020087f0(0xd403);
     func_02007684(v1, 256);
@@ -109,7 +109,7 @@ void UnkStruct_020bbd50::func_ov128_020bbdc0() {
     void *v1 = func_020087f0(52480);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x214;
-    func_02067258((u8 *) v1, (u16 *) G2S_GetBG3CharPtr());
+    func_02067258(v1, (u16 *) G2S_GetBG3CharPtr());
     func_020087c0(v1);
     v1 = func_020087f0(0xcd01);
     GXS_LoadBGPltt(v1, 96, 416);
@@ -214,7 +214,7 @@ void UnkStruct_020bb4d0::func_v36() {
     GX_SetBankForBG(2);
     data_ov128_02104398 = func_020087f0(0xd404);
     u16 *a = (u16 *) HW_OBJ_VRAM;
-    func_02067258((u8 *) data_ov128_02104398, a + 0x2000);
+    func_02067258(data_ov128_02104398, a + 0x2000);
     data_ov128_02104394 = func_020087f0(0xd403);
     GX_LoadOBJPltt(data_ov128_02104394, 256, 256);
     GXS_LoadOBJPltt(data_ov128_02104394, 256, 256);

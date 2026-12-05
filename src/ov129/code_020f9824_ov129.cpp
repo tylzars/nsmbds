@@ -346,7 +346,7 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *v1 = func_020087f0(0xde01);
-    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
+    func_02067258(v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x4000));
     func_020087c0(v1);
     v1 = func_020087f0(0xde02);
     GX_LoadBGPltt(v1, 416, 96);
@@ -374,7 +374,7 @@ s32 UnkStruct_020f9824::func_v0() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x210;
     v1 = func_020087f0(0xde01);
-    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
+    func_02067258(v1, (u16 *) ((u8 *) G2S_GetBG3CharPtr() + 0x4000));
     func_020087c0(v1);
     v1 = func_020087f0(0xde02);
     GXS_LoadBGPltt(v1, 416, 96);

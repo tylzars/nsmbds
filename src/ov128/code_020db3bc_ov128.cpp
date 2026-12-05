@@ -115,7 +115,7 @@ s32 UnkStruct_020db3bc::func_v0() {
     func_ov128_020bbdc0();
     v1 = func_020087f0(0xcd14);
     v2 = func_020087f0(0xcd07);
-    func_02067258((u8 *) v1, (u16 *) HW_DB_OBJ_VRAM);
+    func_02067258(v1, (u16 *) HW_DB_OBJ_VRAM);
     GXS_LoadOBJPltt(v2, 0, 256);
     func_020087c0(v1);
     func_020087c0(v2);

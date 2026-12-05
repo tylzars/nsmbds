@@ -740,7 +740,7 @@ void UnkStruct_020db350::func_ov128_020d9f80() {
 }
 
 static inline s32 func_ov128_020d9dec_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 void UnkStruct_020db350::func_ov128_020d9dec(s32 a) {

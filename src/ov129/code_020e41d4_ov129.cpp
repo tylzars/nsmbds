@@ -72,8 +72,8 @@ void UnkStruct_020e41d4::func_ov129_020e5244() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x8008;
     reg_G2_BG3CNT &= ~0x40;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0x3800);
-    func_02067258((u8 *) v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x3800));
-    func_02067258((u8 *) v2, (u16 *) G2_GetBG3ScrPtr());
+    func_02067258(v1, (u16 *) ((u8 *) G2_GetBG3CharPtr() + 0x3800));
+    func_02067258(v2, (u16 *) G2_GetBG3ScrPtr());
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 2;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x8408;
     reg_G2_BG2CNT &= ~0x40;
@@ -81,7 +81,7 @@ void UnkStruct_020e41d4::func_ov129_020e5244() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 2;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x8808;
     MIi_CpuClear16(0, G2_GetBG1ScrPtr(), 0x800);
-    func_02067258((u8 *) v4, (u16 *) ((u8 *) G2_GetBG1ScrPtr() + 0x800));
+    func_02067258(v4, (u16 *) ((u8 *) G2_GetBG1ScrPtr() + 0x800));
     GX_LoadBGPltt(v5, 96, 416);
     func_020087c0(v1);
     func_020087c0(v2);

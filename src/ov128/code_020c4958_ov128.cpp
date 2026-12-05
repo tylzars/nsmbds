@@ -19,7 +19,7 @@
 #include "autoload_3/data_0208b584.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 static inline s32 func_ov128_020c51b4_inline(s32 a) {
@@ -639,16 +639,16 @@ void UnkStruct_020c8224::func_ov128_020c6950() {
 
 void UnkStruct_020c8224::func_ov128_020c6918() {
     u8 *a = (u8 *) G2_GetBG0CharPtr() + 0xc000;
-    MIi_CpuCopy16(G2_GetBG0CharPtr(), (void *) a, 0x6000);
+    MIi_CpuCopy16(G2_GetBG0CharPtr(), a, 0x6000);
     u8 *b = (u8 *) G2S_GetBG0CharPtr() + 0x6000;
-    MIi_CpuCopy16(G2S_GetBG0CharPtr(), (void *) b, 0x6000);
+    MIi_CpuCopy16(G2S_GetBG0CharPtr(), b, 0x6000);
 }
 
 void UnkStruct_020c8224::func_ov128_020c68d8() {
     u8 *a = (u8 *) G2_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2_GetBG0CharPtr() + 0xc000, (void *) a, 0x6000);
+    MIi_CpuCopy16((u8 *) G2_GetBG0CharPtr() + 0xc000, a, 0x6000);
     u8 *b = (u8 *) G2S_GetBG0CharPtr();
-    MIi_CpuCopy16((u8 *) G2S_GetBG0CharPtr() + 0x6000, (void *) b, 0x6000);
+    MIi_CpuCopy16((u8 *) G2S_GetBG0CharPtr() + 0x6000, b, 0x6000);
 }
 
 void UnkStruct_020c8224::func_ov128_020c5e28() {

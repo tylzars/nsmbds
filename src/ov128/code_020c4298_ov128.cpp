@@ -107,7 +107,7 @@ UnkStruct_020c2740 *func_ov128_020c44c8(Unk02044280 *a, Unk02044280 *b) {
     }
     if (((UnkStruct_020391e8 *) (&e))->func_02045e10() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
-        i.mUnk_08 = (s32) ((s64) i.mUnk_08 * 3072 + 0x800 >> 12);
+        i.mUnk_08 = (s64) i.mUnk_08 * 3072 + 0x800 >> 12;
         ((UnkStruct_020391e8 *) (&f))->func_02045f14(FX_Div(98304, ((UnkStruct_020391e8 *) (&i))->func_02045e10()));
         UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
         UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);

@@ -447,7 +447,7 @@ void func_ov129_020ba284(void) {
                 do {
                     data_ov129_021214d8[k].mUnk_00 = y & 255 | 0xc0000c00 | (j & 0x1ff) << 16;
                     data_ov129_021214d8[k].mUnk_04h = t + ((u32) r << 5) | 0xf000;
-                    j += 64, t = t + (u8) 8;
+                    j += 64, t = t + 8;
                     k++;
                 } while (j < 256);
             }

@@ -28,7 +28,7 @@ static inline s32 func_ov129_020c4ea8_inline2(s32 a) {
 }
 
 static inline s32 func_ov129_020c4ea8_inline3(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 static inline void func_ov129_020c4780_inline(UnkStruct_02039208 *a, const Vec3 &b) {
@@ -44,7 +44,7 @@ static inline s32 func_ov129_020c4780_inline2(s32 a) {
 }
 
 static inline s32 func_ov129_020c4780_inline3(s32 a, s32 b) {
-    return (s32) (((s64) a * b + 0x800) >> 12);
+    return ((s64) a * b + 0x800) >> 12;
 }
 
 static inline void func_ov129_020c3d84_inline(s16 x, s16 y, s16 z) {
@@ -85,7 +85,7 @@ UnkStruct_020c3ab0 *func_ov129_020c5a38(Unk02044280 *a, Unk02044280 *b, s32 c) {
     }
     if (e.func_02045e10() < 196608) {
         UnkStruct_020391e8 i(f.mUnk_04, f.mUnk_08);
-        i.mUnk_08 = (s32) (((s64) i.mUnk_08 * 3072 + 0x800) >> 12);
+        i.mUnk_08 = ((s64) i.mUnk_08 * 3072 + 0x800) >> 12;
         f.func_02045f14(FX_Div(98304, i.func_02045e10()));
         UnkStruct_020391e8 j = g.func_02045ff4(&f.mUnk_04);
         UnkStruct_020391e8 k = func_02045fb8(&g, &f.mUnk_04);
