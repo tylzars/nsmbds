@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov129/unk_types.h"
+#include "ov127/code_0209dcac_ov127.h"
 #include "ov129/code_020bcb64_ov129.h"
 #include "ov129/code_020bc9b0_ov129.h"
 #include "main/code_020030d8.h"
@@ -21,28 +22,6 @@ public:
     /* 60 */ s32 mUnk_60;
     /* 64 */ UnkStruct_020391e8 mUnk_64;
     /* 70 */ UnkStruct_020391e8 mUnk_70;
-};
-
-class UnkStruct_ov129_0209dcacD {
-public:
-    UnkStruct_ov129_0209dcacD();
-    ~UnkStruct_ov129_0209dcacD();
-    BOOL func_ov127_0209ec2c();
-    void func_ov127_0209de3c();
-    void func_ov127_0209df2c();
-    BOOL func_ov127_0209e7d0();
-    void func_ov127_0209e4cc(s16 a, s16 *b);
-    void func_ov127_0209e6a8(s32 a, s16 b, s16 *c);
-    void func_ov127_0209e81c();
-    void func_ov127_0209e8bc();
-    void func_ov127_0209eb84();
-
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x20];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ u8 pad_26[0x2c4];
-    /* 2ea */ s16 mUnk_2ea;
-    /* 2ec */ u8 pad_2ec[0x84];
 };
 
 class UnkStruct_020ccb58 {
@@ -127,7 +106,7 @@ public:
     void func_ov129_020cc3d0();
     BOOL func_ov129_020cc5c8();
 
-    /* 97c */ UnkStruct_ov129_0209dcacD mUnk_97c;
+    /* 97c */ UnkStruct_0209dcac mUnk_97c;
     /* cec */ UnkStruct_020c984c mUnk_cec[208];
     /* 71ac */ UnkStruct_020c984c *mUnk_71ac[208];
     /* 74ec */ UnkStruct_020c984c *mUnk_74ec[208][4];

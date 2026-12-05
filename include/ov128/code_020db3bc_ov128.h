@@ -19,7 +19,7 @@ public:
     virtual BOOL func_v20(s32 a);
     void func_ov128_020dc270();
 
-    /* 2ddc */ UnkStruct_ov128_0209dcacD mUnk_2ddc;
+    /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
     /* 314c */ UnkStruct_020db4a4 mUnk_314c[80];
     /* 440c */ s16 mUnk_440c;
     /* 440e */ s16 mUnk_440e;

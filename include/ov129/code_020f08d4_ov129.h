@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_02099c38_ov127.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020bfab8_ov129.h"
 #include "ov129/code_020ee0fc_ov129.h"
@@ -15,8 +16,6 @@ extern const u8 data_ov129_021158a0[];
 extern const u8 data_ov129_021158ac[];
 extern void *data_ov129_02120950[];
 extern void *data_ov127_020b3f60[];
-
-void func_ov127_0209a1a8(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 
 struct Unk020f0ae8A {
     /* 00 */ s32 mUnk_00;

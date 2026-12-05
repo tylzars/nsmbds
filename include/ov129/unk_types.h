@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_020a4f6c_ov127.h"
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/unk_types.h"
@@ -51,8 +52,6 @@ extern Unk02121410 data_ov129_02121410;
 class UnkStruct_020b9698;
 extern UnkStruct_020b9698 *data_ov129_021214c0;
 
-
-
 class UnkStruct_020bba38;
 extern UnkStruct_020bba38 *data_ov129_021219ac;
 
@@ -94,7 +93,6 @@ extern UnkStruct_021249ecD data_ov129_0212255c;
 extern UnkStruct_021249ecD data_ov129_02122564;
 extern UnkStruct_02124a5cD data_ov129_0212256c;
 extern UnkStruct_021249ecD data_ov129_02122574;
-
 
 class UnkStruct_020ba4b8;
 typedef void (UnkStruct_020ba4b8::*Unk020ba4b8Fn)();
@@ -150,7 +148,6 @@ public:
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
 };
-
 
 class UnkStruct_020b9698 : public UnkStruct_02099be0 {
 public:
@@ -1631,7 +1628,6 @@ void func_ov127_0209a3d8(void);
 void func_ov127_0209a368(void);
 void func_ov127_020998f8(void);
 void func_ov127_02099a64(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
 Unk020247c8 *func_ov127_0209a0c0(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
 void func_ov130_02126290(void *a, s32 b, s32 c);
 void func_ov130_021262dc(void *a, s32 b, s32 c, s32 d, s32 e);
@@ -1639,11 +1635,7 @@ void func_ov130_02125c28(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 
 extern const s32 data_ov129_02114f30[];
 void func_ov127_02099984(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099a00(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov127_02099dfc(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
-void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov127_0209a2d8(void *a, s32 b, s32 c, void *d);
 extern void *data_ov129_0211d564[];
 extern void *data_ov129_0211d540;
 void func_ov127_02099fd0(void *a, s32 b, s32 c, void *d);

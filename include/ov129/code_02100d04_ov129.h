@@ -71,7 +71,7 @@ public:
     void func_ov129_02102478();
     void func_ov129_021025ac();
 
-    /* 97c */ UnkStruct_ov129_0209dcacD mUnk_97c;
+    /* 97c */ UnkStruct_0209dcac mUnk_97c;
     /* cec */ UnkStruct_020c984cB mUnk_cec[104];
     /* 512c */ UnkStruct_020c984cB *mUnk_512c[4][104];
     /* 57ac */ UnkStruct_020c984cB *mUnk_57ac[4][4];

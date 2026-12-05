@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_02099c38_ov127.h"
 #include "ov127/code_0209fd20_ov127.h"
 #include "ov129/unk_types.h"
 #include "ov129/code_020b8920_ov129.h"
@@ -131,8 +132,6 @@ extern u16 data_ov129_0211873c;
 extern const s32 *data_ov129_021219f8;
 extern s32 data_ov129_02121a20;
 extern s32 data_ov127_020b8630;
-
-void func_ov127_0209a1a8(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
 
 void func_ov129_020bdbb0(u8 *a);
 void func_ov129_020bdc6c(void);

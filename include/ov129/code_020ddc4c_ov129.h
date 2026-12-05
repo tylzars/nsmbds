@@ -1,24 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_0209c96c_ov127.h"
 #include "ov129/unk_types.h"
+#include "ov127/code_0209f188_ov127.h"
 #include "ov129/code_020dbc74_ov129.h"
 #include "main/code_020030d8.h"
-
-class UnkStruct_0209f540D {
-public:
-    UnkStruct_0209f540D();
-    ~UnkStruct_0209f540D();
-    void func_ov127_0209f540();
-    void func_ov127_0209f59c();
-    void func_ov127_0209f620();
-    void func_ov127_0209f828();
-    void func_ov127_0209f854();
-    void func_ov127_0209f984();
-    BOOL func_ov127_0209f9f0();
-
-    /* 00 */ u8 pad_00[0x4];
-};
 
 struct Unk020def04A {
     Unk020def04A();
@@ -64,8 +51,8 @@ public:
     /* 0d6c */ UnkStruct_020bfab8 mUnk_0d6c;
     /* 0e68 */ UnkStruct_02125ae8D mUnk_0e68;
     /* 0ea0 */ UnkStruct_02125ae8D mUnk_0ea0;
-    /* 0ed8 */ UnkStruct_0209f540D mUnk_0ed8;
-    /* 0edc */ u8 pad_0edc[0x14f0];
+    /* 0ed8 */ UnkStruct_0209f540 mUnk_0ed8;
+    /* 23c8 */ u8 pad_23c8[0x4];
     /* 23cc */ UnkStruct_020bc9b0 mUnk_23cc;
     /* 23e0 */ UnkStruct_020391e8 mUnk_23e0;
     /* 23ec */ UnkStruct_020391e8 mUnk_23ec;
@@ -110,7 +97,5 @@ extern Unk02125a7cD data_ov129_02120d10;
 extern void *data_ov129_02120df0[];
 extern void *data_ov129_02120d60[];
 extern void *data_ov129_02120ccc[];
-void func_ov127_0209cd2c(s32 a, s16 b, UnkStruct_020030d8 *c, UnkStruct_020030d8 *d, UnkStruct_020030d8 *e,
-                         void (*f)());
 UnkStruct_020dbc74 *func_ov129_020deec4(void);
 UnkStruct_020def04 *func_ov129_020e093c(void);

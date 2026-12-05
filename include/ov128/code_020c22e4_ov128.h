@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov127/code_020a4bf4_ov127.h"
 #include "ov128/unk_types.h"
 #include "main/code_0200a234.h"
 #include "main/code_0200bed4.h"
@@ -85,7 +86,6 @@ extern u8 data_ov128_020fe728[];
 
 void func_ov127_020a4bf4(void);
 void func_ov127_020a4c24(void);
-void func_ov127_020a4c58(s32 a, void **b);
 u32 func_ov127_020988f0(u32 a, u32 b);
 void func_ov128_020ed810(void);
 void func_ov128_020ed824(void);
