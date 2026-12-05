@@ -376,7 +376,7 @@ void *func_020443d4(Unk0204430c *a) {
     if (data_0208b690 == 0) {
         return 0;
     }
-    a->mUnk_04 = data_0208b690(a->mUnk_00);
+    a->mUnk_04 = (Unk0205a70c *) data_0208b690(a->mUnk_00);
     return a->mUnk_04;
 }
 

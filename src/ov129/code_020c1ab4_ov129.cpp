@@ -38,7 +38,7 @@ void UnkStruct_020c3294::func_ov129_020c1bc8() {
         func_ov129_020c2f4c();
         return;
     }
-    if (mUnk_9c.mUnk_a0 == func_0205a70c((Unk0205a70c *) data_ov129_02121b4c.mUnk_04, 0)) {
+    if (mUnk_9c.mUnk_a0 == func_0205a70c(data_ov129_02121b4c.mUnk_04, 0)) {
         if (mUnk_9c.mUnk_90.func_0201fd1c(12) != 0 || mUnk_9c.mUnk_90.func_0201fd1c(24) != 0) {
             func_ov129_020c3020(324, mUnk_20.x);
         }

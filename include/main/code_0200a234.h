@@ -49,9 +49,13 @@ struct Unk0208b168 {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[6];
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 pad_08[0x4];
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0xa];
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u8 pad_10[0x2];
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u8 pad_14[0x4];
     /* 18 */ u16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;

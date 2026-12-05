@@ -135,7 +135,7 @@ typedef struct Unk0212ad68 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 } Unk0212ad68;
-extern Unk0212ad68 data_ov010_0212ad68;
+extern s32 data_ov010_0212ad68[2];
 
 typedef struct Unk0212f180 {
     /* 00 */ u8 pad_00[0x20];

@@ -10,11 +10,13 @@
 extern "C" {
 #endif
 
+struct Unk0205a70c;
+
 typedef struct Unk0204430c {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 mUnk_02;
     /* 03 */ u8 mUnk_03;
-    /* 04 */ void *mUnk_04;
+    /* 04 */ struct Unk0205a70c *mUnk_04;
 } Unk0204430c;
 
 typedef struct Unk02044444 {
