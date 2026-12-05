@@ -13,6 +13,6 @@ u32 FS_ChangeDir(const u8 *path) {
     if (FSi_FindPath(&b, path, 0, &c) == 0) {
         return 0;
     }
-    data_020960ec = c;
+    current_dir_pos = c;
     return 1;
 }

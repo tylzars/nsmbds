@@ -11,7 +11,7 @@ typedef struct Unk027e00c8 {
     u32 mUnk_9c;
 } Unk027e00c8;
 
-extern volatile u32 data_02092bb4;
+extern volatile u32 NNS_G3dFlagGXDmaAsync;
 extern u32 data_02085714;
 extern void (*data_02085488[])(UnkStruct_01ff9010 *a, void *b, u8 *c, u32 d);
 #include "autoload_3/data_0208feac.h"
@@ -320,11 +320,11 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
             if (*((u16 *) (g + 0x1e)) & 0x20) {
                 r->mUnk_00 |= 0x20;
             }
-            r->mUnk_04 = data_027e00c8.mPrmMatColor0 & ~data_0208029c[c->mUnk_1e >> 6 & 7] |
+            r->mUnk_04 = NNS_G3dGlb.mPrmMatColor0 & ~data_0208029c[c->mUnk_1e >> 6 & 7] |
                          c->mUnk_04 & data_0208029c[c->mUnk_1e >> 6 & 7];
-            r->mUnk_08 = data_027e00c8.mPrmMatColor1 & ~data_0208029c[c->mUnk_1e >> 9 & 7] |
+            r->mUnk_08 = NNS_G3dGlb.mPrmMatColor1 & ~data_0208029c[c->mUnk_1e >> 9 & 7] |
                          c->mUnk_08 & data_0208029c[c->mUnk_1e >> 9 & 7];
-            r->mUnk_0c = data_027e00c8.mPrmPolygonAttr & ~c->mUnk_10 | c->mUnk_0c & c->mUnk_10;
+            r->mUnk_0c = NNS_G3dGlb.mPrmPolygonAttr & ~c->mUnk_10 | c->mUnk_0c & c->mUnk_10;
             r->mUnk_10 = c->mUnk_14;
             r->mUnk_14 = c->mUnk_1c;
             if (c->mUnk_1e & 1) {
@@ -425,7 +425,7 @@ void NNSi_G3dFuncSbc_MAT(UnkStruct_01ff9010 *renderState, void *option) {
 }
 
 void NNS_G3dGeWaitSendDL(void) {
-    while (data_02092bb4 != 0) {
+    while (NNS_G3dFlagGXDmaAsync != 0) {
     }
 }
 
@@ -435,22 +435,22 @@ void NNS_G3dGeSendDL(u32 *commands, u32 commandLength) {
         return;
     }
     NNS_G3dGeFlushBuffer();
-    data_02092bb4 = 1;
+    NNS_G3dFlagGXDmaAsync = 1;
     if (data_02092bb8 != 0) {
         MI_SendGXCommandAsyncFast(data_02085714, commands, commandLength, (void (*)(u32)) func_01ff8714,
-                                  (u32) &data_02092bb4);
+                                  (u32) &NNS_G3dFlagGXDmaAsync);
     } else {
         MI_SendGXCommandAsync(data_02085714, commands, commandLength, (void (*)(u32)) func_01ff8714,
-                              (u32) &data_02092bb4);
+                              (u32) &NNS_G3dFlagGXDmaAsync);
     }
 }
 
 void NNS_G3dGeFlushBuffer(void) {
-    if (data_02092bb4 != 0) {
+    if (NNS_G3dFlagGXDmaAsync != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    if (data_02092bb0 != 0 && data_02092bb0->mUnk_00 != 0) {
-        MIi_CpuSend32(data_02092bb0->mUnk_04, (void *) 0x04000400, data_02092bb0->mUnk_00 << 2);
-        data_02092bb0->mUnk_00 = 0;
+    if (NNS_G3dGeBuffer != 0 && NNS_G3dGeBuffer->mUnk_00 != 0) {
+        MIi_CpuSend32(NNS_G3dGeBuffer->mUnk_04, (void *) 0x04000400, NNS_G3dGeBuffer->mUnk_00 << 2);
+        NNS_G3dGeBuffer->mUnk_00 = 0;
     }
 }

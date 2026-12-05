@@ -5,7 +5,7 @@
 #include "code_02065cb0.h"
 #include "code_01ffa438.h"
 
-extern s16 data_02084478[];
+extern s16 sStrmPlayer[];
 #include "autoload_3/data_02093c74.h"
 Unk02085638 data_02085638 = {-1};
 
@@ -245,7 +245,7 @@ void NNSi_SndArcStrmMain(void) {
     s32 r;
     Unk0205f7fcP *p;
     u32 a;
-    for (p = data_02093c80, i = 0, t = data_02084478; i < 4; i++, p++) {
+    for (p = data_02093c80, i = 0, t = sStrmPlayer; i < 4; i++, p++) {
         if (!p->mUnk_000.mActiveFlag) {
             continue;
         }
@@ -262,8 +262,8 @@ void NNSi_SndArcStrmMain(void) {
             continue;
         }
         NNSi_SndFaderUpdate(&p->mUnk_000.mFader);
-        r = data_02084478[p->mUnk_000.mInitVolume];
-        a = data_02084478[NNSi_SndFaderGet(&p->mUnk_000.mFader) >> 8];
+        r = sStrmPlayer[p->mUnk_000.mInitVolume];
+        a = sStrmPlayer[NNSi_SndFaderGet(&p->mUnk_000.mFader) >> 8];
         r = a + r;
         if (r != p->mUnk_000.mVolume) {
             NNS_SndStrmSetVolume(&p->mUnk_000.mStream, r);

@@ -18,16 +18,16 @@ extern void func_020045ec(void);
 extern void func_0207c790(u32 a);
 
 Unk020980c0 data_020980c0 __attribute__((aligned(32)));
-u16 data_020980a4[2];
+u16 CTRDGi_Work[2];
 s32 data_020980a8;
-s32 data_020980ac;
-s32 (*data_020980b0)(s32);
+s32 ctrdg_already_pullout;
+s32 (*CTRDG_UserCallback)(s32);
 
 void CTRDG_Init(void) {
-    if (data_020980ac != 0) {
+    if (ctrdg_already_pullout != 0) {
         return;
     }
-    data_020980ac = 1;
+    ctrdg_already_pullout = 1;
     CTRDGi_InitCommon();
     PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
@@ -36,7 +36,7 @@ void CTRDG_Init(void) {
     CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))0);
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207ca94);
-    data_020980b0 = 0;
+    CTRDG_UserCallback = 0;
 }
 
 void CTRDGi_InitModuleInfo(void) {
@@ -58,7 +58,7 @@ void CTRDGi_InitModuleInfo(void) {
     q = OS_SetIrqMask(0x40000);
     e = *((vu16 *) 0x04000208);
     *((vu16 *) 0x04000208) = 1;
-    CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     *((vu16 *) 0x04000204) &= ~0x8000;
@@ -66,7 +66,7 @@ void CTRDGi_InitModuleInfo(void) {
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
     *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = (&data_020980c0);
     c->mIdHalfword = d->mUnk_be;
@@ -79,7 +79,7 @@ void CTRDGi_InitModuleInfo(void) {
     MIi_CpuCopy32((const u32 *)((void *) 0xffff0020), (u32 *) &data_020980c0.mUnk_00[4], 0x9c);
     DC_FlushAll();
     func_0207c790((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
-    while (data_020980a4[0] != 1) {
+    while (CTRDGi_Work[0] != 1) {
         WaitByLoop(1);
     }
 
@@ -90,7 +90,7 @@ void CTRDGi_InitModuleInfo(void) {
 
 void func_0207caf4(s32 a, u32 b, s32 c) {
     if ((b & 0x3f) == 1) {
-        data_020980a4[0] = 1;
+        CTRDGi_Work[0] = 1;
         return;
     }
     func_020045ec();
@@ -101,8 +101,8 @@ void func_0207ca94(s32 a, u32 b, s32 c) {
 
     if ((b & 0x3f) == 0x11) {
         r = 0;
-        if (data_020980b0 != 0) {
-            r = data_020980b0(r);
+        if (CTRDG_UserCallback != 0) {
+            r = CTRDG_UserCallback(r);
         }
         if (r == 0) {
             return;
@@ -122,8 +122,8 @@ void CTRDGi_InitCommon(void) {
     u32 z;
 
     z = 0;
-    CpuSet(&z, data_020980a4, 0x05000001);
-    data_020980a4[1] = OS_GetLockID();
+    CpuSet(&z, CTRDGi_Work, 0x05000001);
+    CTRDGi_Work[1] = OS_GetLockID();
 }
 
 s32 func_0207c918(void) {
@@ -141,7 +141,7 @@ s32 func_0207c918(void) {
     if (m->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
@@ -157,6 +157,6 @@ s32 func_0207c918(void) {
         m->mDetectPullOut = 1;
     }
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     return r;
 }

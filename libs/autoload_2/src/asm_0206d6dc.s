@@ -1,8 +1,8 @@
     .text
-    .extern data_0209623c
+    .extern rtcWork
     .arm
 
-// Waits while the word at data_0209623c is 1.
+// Waits while the word at rtcWork is 1.
     .global RtcWaitBusy
     .type RtcWaitBusy, @function
 RtcWaitBusy:
@@ -17,5 +17,5 @@ func_0206d6dc_loop:
     bx lr
 func_0206d6dc_word:
     // the word watched
-    .word data_0209623c
+    .word rtcWork
     .size RtcWaitBusy, . - RtcWaitBusy

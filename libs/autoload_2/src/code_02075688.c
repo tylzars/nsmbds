@@ -12,16 +12,16 @@
 #include "code_01ffa438.h"
 
 extern Unk0209804c *data_0209804c;
-extern Unk02097edc *data_02097edc;
+extern Unk02097edc *mbrsp;
 extern void AutoloadCallback(void);
 extern void MBi_InitCache(void *a);
 struct MBiCacheList;
 extern void MBi_AttachCacheBuffer(struct MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
 #include "autoload_3/data_02097ec8.h"
 #include "autoload_3/data_02097ecc.h"
-extern void (*data_02097ed4)(void *a);
-extern void (*data_02097ed0)(void);
-extern u32 data_020848b0[];
+extern void (*sLockFunc)(void *a);
+extern void (*sUnlockFunc)(void);
+extern u32 MBi_defaultLoadSegList[];
 
 extern void MIi_CpuClearFast(u32 data, void *destp, u32 size);
 extern void DC_WaitWriteBufferEmpty(void);
@@ -48,16 +48,16 @@ Unk02076718L *data_0208574c = (Unk02076718L *) data_020848bc;
 u8 data_02085750[4] = {'r', 'o', 'm', 0};
 
 void func_020772c4(s32 a) {
-    if (data_02097ed8->mUnk_05 == data_02097edc->mUnk_10[a].mUnk_4b3) {
+    if (brecvBuffp->mUnk_05 == mbrsp->mUnk_10[a].mUnk_4b3) {
         return;
     }
     MB_DeleteRecvGameInfoWithoutBssdesc(a);
     MBi_LockScanTarget(a);
-    data_02097edc->mUnk_10[a].mUnk_4b3 = data_02097ed8->mUnk_05;
+    mbrsp->mUnk_10[a].mUnk_4b3 = brecvBuffp->mUnk_05;
 }
 
 void func_02077274(s32 a) {
-    if (data_02097ed8->mUnk_06 == data_02097edc->mUnk_10[a].mUnk_4b4) {
+    if (brecvBuffp->mUnk_06 == mbrsp->mUnk_10[a].mUnk_4b4) {
         return;
     }
     MBi_LockScanTarget(a);
@@ -67,10 +67,10 @@ void func_020771b4(u8 *a) {
     s32 i;
     u8 *p;
     for (i = 0; i < 16; i++) {
-        if (data_02097edc->mUnk_00 & (1 << i)) {
-            p = data_02097edc->mUnk_10[i].mUnk_4c4;
+        if (mbrsp->mUnk_00 & (1 << i)) {
+            p = mbrsp->mUnk_10[i].mUnk_4c4;
             if (a[0] == p[0] && a[1] == p[1] && a[2] == p[2] && a[3] == p[3] && a[4] == p[4] && a[5] == p[5]) {
-                data_02097edc->mUnk_10[i].mUnk_58a = 0;
+                mbrsp->mUnk_10[i].mUnk_58a = 0;
             }
         }
     }
@@ -81,26 +81,26 @@ void func_020770cc(s32 a) {
     u8 *p;
     u8 *lim;
 
-    e = &data_02097edc->mUnk_10[a];
+    e = &mbrsp->mUnk_10[a];
     lim = &e->mUnk_358;
-    if (e->mUnk_4b3 == data_02097ed8->mUnk_05) {
-        if (e->mUnk_580 & (1 << data_02097ed8->mUnk_0a)) {
+    if (e->mUnk_4b3 == brecvBuffp->mUnk_05) {
+        if (e->mUnk_580 & (1 << brecvBuffp->mUnk_0a)) {
             return;
         }
     }
-    if (data_02097ed8->mUnk_04a == 0) {
+    if (brecvBuffp->mUnk_04a == 0) {
         p = (u8 *) e;
     } else {
         p = (u8 *) e + 544;
     }
-    p = p + data_02097ed8->mUnk_0a * 98;
-    if (p + *(u8 *) &data_02097ed8->mUnk_0c > lim) {
+    p = p + brecvBuffp->mUnk_0a * 98;
+    if (p + *(u8 *) &brecvBuffp->mUnk_0c > lim) {
         return;
     }
-    MIi_CpuCopy16(&data_02097ed8->mUnk_0e, p, *(u8 *) &data_02097ed8->mUnk_0c);
-    e->mUnk_4b2 = data_02097ed8->mUnk_04a;
-    e->mUnk_580 |= 1 << data_02097ed8->mUnk_0a;
-    e->mUnk_584 = (1 << data_02097ed8->mUnk_0b) - 1;
+    MIi_CpuCopy16(&brecvBuffp->mUnk_0e, p, *(u8 *) &brecvBuffp->mUnk_0c);
+    e->mUnk_4b2 = brecvBuffp->mUnk_04a;
+    e->mUnk_580 |= 1 << brecvBuffp->mUnk_0a;
+    e->mUnk_584 = (1 << brecvBuffp->mUnk_0b) - 1;
 }
 
 void MBi_RecvVolatBeacon(s32 entryIndex) {
@@ -108,92 +108,92 @@ void MBi_RecvVolatBeacon(s32 entryIndex) {
     s32 k;
     s32 i;
     u8 *p;
-    e = &data_02097edc->mUnk_10[entryIndex];
-    if (e->mUnk_4b4 != data_02097ed8->mUnk_06) {
-        if ((u8) (e->mUnk_4b4 + 1) == data_02097ed8->mUnk_06) {
+    e = &mbrsp->mUnk_10[entryIndex];
+    if (e->mUnk_4b4 != brecvBuffp->mUnk_06) {
+        if ((u8) (e->mUnk_4b4 + 1) == brecvBuffp->mUnk_06) {
             p = e->mUnk_35e[0];
             for (i = 0; i < 15; i++) {
-                if (data_02097ed8->mUnk_0e & 2 << i) {
+                if (brecvBuffp->mUnk_0e & 2 << i) {
                     MIi_CpuClear16(0, p, 22);
                 }
                 p += 22;
             }
 
-            e->mUnk_588 &= ~data_02097ed8->mUnk_0e;
-            data_02097edc->mUnk_04 &= ~(1 << entryIndex);
+            e->mUnk_588 &= ~brecvBuffp->mUnk_0e;
+            mbrsp->mUnk_04 &= ~(1 << entryIndex);
         } else {
             MIi_CpuClear16(0, e->mUnk_35e, 330);
             e->mUnk_588 = 0;
-            data_02097edc->mUnk_04 &= ~(1 << entryIndex);
+            mbrsp->mUnk_04 &= ~(1 << entryIndex);
         }
-        e->mUnk_4b4 = data_02097ed8->mUnk_06;
-    } else if (e->mUnk_588 == data_02097ed8->mUnk_0c.mH) {
+        e->mUnk_4b4 = brecvBuffp->mUnk_06;
+    } else if (e->mUnk_588 == brecvBuffp->mUnk_0c.mH) {
         return;
     }
-    e->mUnk_358 = data_02097ed8->mUnk_0a;
-    e->mUnk_35a = data_02097ed8->mUnk_0c.mH;
-    e->mUnk_35c = data_02097ed8->mUnk_0e;
+    e->mUnk_358 = brecvBuffp->mUnk_0a;
+    e->mUnk_35a = brecvBuffp->mUnk_0c.mH;
+    e->mUnk_35c = brecvBuffp->mUnk_0e;
     e->mUnk_588 |= 1;
     for (i = 0; i < 8; i++) {
-        e->mUnk_4a8[i] = data_02097ed8->mUnk_68[i];
+        e->mUnk_4a8[i] = brecvBuffp->mUnk_68[i];
     }
 
     for (i = 0; i < (u32) 4; i++) {
-        k = data_02097ed8->mUnk_10[i].mUnk_00b;
+        k = brecvBuffp->mUnk_10[i].mUnk_00b;
         if (k != 0) {
-            MIi_CpuCopy16(&data_02097ed8->mUnk_10[i], e->mUnk_35e[k - 1], 22);
+            MIi_CpuCopy16(&brecvBuffp->mUnk_10[i], e->mUnk_35e[k - 1], 22);
             e->mUnk_588 |= 1 << k;
         }
     }
 }
 
 void MBi_LockScanTarget(s32 a) {
-    if (data_02097edc->mUnk_06 != 0) {
+    if (mbrsp->mUnk_06 != 0) {
         return;
     }
-    if (data_02097ed4 != 0) {
-        data_02097ed4(data_02097edc->mUnk_10[a].mUnk_4c4);
+    if (sLockFunc != 0) {
+        sLockFunc(mbrsp->mUnk_10[a].mUnk_4c4);
     }
-    data_02097edc->mUnk_0c = 22;
-    data_02097edc->mUnk_06 = 1 << a;
-    data_02097edc->mUnk_08 = 801;
+    mbrsp->mUnk_0c = 22;
+    mbrsp->mUnk_06 = 1 << a;
+    mbrsp->mUnk_08 = 801;
 }
 
 void MBi_UnlockScanTarget(void) {
-    if (data_02097edc->mUnk_06 == 0) {
+    if (mbrsp->mUnk_06 == 0) {
         return;
     }
-    if (data_02097ed0 != 0) {
-        data_02097ed0();
+    if (sUnlockFunc != 0) {
+        sUnlockFunc();
     }
-    data_02097edc->mUnk_0c = 1;
-    data_02097edc->mUnk_06 = 0;
-    data_02097edc->mUnk_0a = 0;
+    mbrsp->mUnk_0c = 1;
+    mbrsp->mUnk_06 = 0;
+    mbrsp->mUnk_0a = 0;
 }
 
 void MB_DeleteRecvGameInfo(s32 a) {
-    data_02097edc->mUnk_02 &= ~(1 << a);
-    data_02097edc->mUnk_04 &= ~(1 << a);
-    MIi_CpuClear16(0, &data_02097edc->mUnk_10[a], 1424);
+    mbrsp->mUnk_02 &= ~(1 << a);
+    mbrsp->mUnk_04 &= ~(1 << a);
+    MIi_CpuClear16(0, &mbrsp->mUnk_10[a], 1424);
 }
 
 void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex) {
-    data_02097edc->mUnk_02 &= ~(1 << entryIndex);
-    data_02097edc->mUnk_04 &= ~(1 << entryIndex);
-    data_02097edc->mUnk_10[entryIndex].mUnk_580 = 0;
-    data_02097edc->mUnk_10[entryIndex].mUnk_584 = 0;
-    data_02097edc->mUnk_10[entryIndex].mUnk_588 = 0;
-    data_02097edc->mUnk_10[entryIndex].mUnk_58c = 0;
-    MIi_CpuClear16(0, &data_02097edc->mUnk_10[entryIndex], 1216);
+    mbrsp->mUnk_02 &= ~(1 << entryIndex);
+    mbrsp->mUnk_04 &= ~(1 << entryIndex);
+    mbrsp->mUnk_10[entryIndex].mUnk_580 = 0;
+    mbrsp->mUnk_10[entryIndex].mUnk_584 = 0;
+    mbrsp->mUnk_10[entryIndex].mUnk_588 = 0;
+    mbrsp->mUnk_10[entryIndex].mUnk_58c = 0;
+    MIi_CpuClear16(0, &mbrsp->mUnk_10[entryIndex], 1216);
 }
 
 Unk02097edcE *MB_GetGameInfoRecvList(s32 a) {
     s32 b;
-    b = !(data_02097edc->mUnk_02 & 1 << a);
+    b = !(mbrsp->mUnk_02 & 1 << a);
     if (b) {
         return 0;
     }
-    return &data_02097edc->mUnk_10[a];
+    return &mbrsp->mUnk_10[a];
 }
 
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c) {
@@ -475,7 +475,7 @@ void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source) {
     record->mUnk_000 = source->mUnk_024;
     src = source->mUnk_160;
     record->mUnk_004 = source->mUnk_034;
-    t = data_020848b0;
+    t = MBi_defaultLoadSegList;
     s = record->mUnk_00c;
     for (i = 0; i < 3; i++) {
         MBi_SetSegmentInfo(source, t, s, &limit);
@@ -626,7 +626,7 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
 }
 
 s32 func_02075f10(s32 a, u32 b, u32 c) {
-    switch (data_020848b0[a]) {
+    switch (MBi_defaultLoadSegList[a]) {
     case 2:
         if (b >= 0x027ffe00 && b + c <= 0x027fff60) {
             return 1;
@@ -654,7 +654,7 @@ s32 func_02075f10(s32 a, u32 b, u32 c) {
 s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size) {
     u32 e;
 
-    switch (data_020848b0[rangeIndex]) {
+    switch (MBi_defaultLoadSegList[rangeIndex]) {
         case 0:
         case 2:
             return func_02075f10(rangeIndex, address, size);

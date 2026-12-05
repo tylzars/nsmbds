@@ -112,11 +112,11 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
             f = state->mUnk_08 & 0x40;
         }
         if (f == 0) {
-            if (data_027e00c8.mFlag & 1) {
+            if (NNS_G3dGlb.mFlag & 1) {
                 NNS_G3dGeBufferOP_N(28, data_027e01a8, 3);
                 NNS_G3dGeBufferOP_N(26, &data_027e0184, 9);
                 NNS_G3dGeBufferOP_N(25, m, 12);
-            } else if (data_027e00c8.mFlag & 2) {
+            } else if (NNS_G3dGlb.mFlag & 2) {
                 NNS_G3dGeBufferOP_N(25, m, 12);
             } else {
                 NNS_G3dGeBufferOP_N(25, NNS_G3dGlbGetInvV(), 12);
@@ -231,11 +231,11 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             NNS_G3dGetCurrentMtx(0, m);
             lc = 3;
             NNS_G3dGeBufferOP_N(16, &lc, 1);
-            if (data_027e00c8.mFlag & 1) {
+            if (NNS_G3dGlb.mFlag & 1) {
                 NNS_G3dGeBufferOP_N(26, &data_027e0114, 9);
                 NNS_G3dGeBufferOP_N(26, &data_027e0184, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
-            } else if (data_027e00c8.mFlag & 2) {
+            } else if (NNS_G3dGlb.mFlag & 2) {
                 NNS_G3dGeBufferOP_N(26, &data_027e0114, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
             } else {
@@ -311,7 +311,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
         u32 j;
         j = h[1];
         m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
-        n = (Unk02058bb4N *) ((u8 *) data_020912b0 + (j * 100));
+        n = (Unk02058bb4N *) ((u8 *) NNS_G3dRSOnGlb + (j * 100));
         if (m == 0) {
             state->mUnk_cc[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
@@ -336,7 +336,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        o = (s32 *) ((u8 *) (&data_020912b0[0].mUnk_40) + (j * 100));
+        o = (s32 *) ((u8 *) (&NNS_G3dRSOnGlb[0].mUnk_40) + (j * 100));
         p = h[2] << 4;
         g.mUnk_00[0] = g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12);
         g.mUnk_00[1] = g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12);
@@ -439,10 +439,10 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(c) != 0) {
         }
-        if (data_027e00c8.mFlag & 1) {
+        if (NNS_G3dGlb.mFlag & 1) {
             MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
-        } else if (data_027e00c8.mFlag & 2) {
+        } else if (NNS_G3dGlb.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
         }
@@ -461,13 +461,13 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
             g2[5] = -g2[7];
             g2[4] = g2[8];
         }
-        if (data_027e00c8.mFlag & 1) {
+        if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_02085530 + 1), &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32((const u32 *) (data_02085530 + 3), &reg_G3X_GXFIFO, 60);
-        } else if (data_027e00c8.mFlag & 2) {
+        } else if (NNS_G3dGlb.mFlag & 2) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_02085530 + 1), &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32((const u32 *) (NNS_G3dGlbGetInvV()), &reg_G3X_GXFIFO, 48);
@@ -543,10 +543,10 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(c) != 0) {
         }
-        if (data_027e00c8.mFlag & 1) {
+        if (NNS_G3dGlb.mFlag & 1) {
             MTX_Copy43To44_((const MtxFx43 *) (MTX_Copy43To44()), (MtxFx44 *) t1);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t1, (MtxFx44 *) c);
-        } else if (data_027e00c8.mFlag & 2) {
+        } else if (NNS_G3dGlb.mFlag & 2) {
             MTX_Copy43To44_(&data_027e0114, (MtxFx44 *) t2);
             MTX_Concat44((const MtxFx44 *) c, (const MtxFx44 *) t2, (MtxFx44 *) c);
         }
@@ -556,13 +556,13 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         g1[0] = VEC_Mag((const Vec3 *) c);
         g1[1] = VEC_Mag((const Vec3 *) (c + 4));
         g1[2] = VEC_Mag((const Vec3 *) (c + 8));
-        if (data_027e00c8.mFlag & 1) {
+        if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_020854e8 + 1), &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32((const u32 *) (func_02057f10()), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32((const u32 *) (data_020854e8 + 3), &reg_G3X_GXFIFO, 60);
-        } else if (data_027e00c8.mFlag & 2) {
+        } else if (NNS_G3dGlb.mFlag & 2) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32((const u32 *) (data_020854e8 + 1), &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32((const u32 *) (NNS_G3dGlbGetInvV()), &reg_G3X_GXFIFO, 48);

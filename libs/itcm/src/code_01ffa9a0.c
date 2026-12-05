@@ -8,7 +8,7 @@ u64 OS_GetTick(void) {
 
     c = OS_DisableInterrupts();
     a.mUnk_00 = reg_OS_TM0CNT_L;
-    a.mUnk_04 = data_020945ac & 0xffffffffffffULL;
+    a.mUnk_04 = OSi_TickCounter & 0xffffffffffffULL;
     if ((reg_OS_IF & 8) != 0 && (a.mUnk_00 & 0x8000) == 0) {
         a.mUnk_04 += 1;
     }

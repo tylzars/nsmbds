@@ -34,7 +34,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     u32 g;
     u16 ime;
 
-    PMi_ExecuteList(data_020961dc);
+    PMi_ExecuteList(PMi_PreSleepCallbackList);
     ime = reg_OS_IME;
     reg_OS_IME = h;
     irq = OS_DisableInterrupts();
@@ -97,5 +97,5 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     if (h != 0) {
         PM_ForceToPowerOff();
     }
-    PMi_ExecuteList(data_020961e4);
+    PMi_ExecuteList(PMi_PostSleepCallbackList);
 }

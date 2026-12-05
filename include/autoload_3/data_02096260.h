@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_0206dfdc.h"
-extern u32 data_02096260;
+extern u32 CARDi_EnableFlag;
 extern u8 data_02096500[0x400];
 extern u8 data_02096280[];
-extern CARDiCommon data_020962e0;
+extern CARDiCommon cardi_common;

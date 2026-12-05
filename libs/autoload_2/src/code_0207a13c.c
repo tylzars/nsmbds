@@ -5,12 +5,12 @@
 #include "code_0207012c.h"
 #include "code_02066e98.h"
 
-extern Unk02098048 *data_02098048;
+extern Unk02098048 *p_mbi_param;
 #include "autoload_3/data_02098080.h"
-extern u16 data_02085754;
-extern u16 data_02085758;
-extern u16 data_0208575c;
-extern u16 data_02085760;
+extern u16 mbi_life_frame;
+extern u16 mbi_life_cam;
+extern u16 mbi_life_mp;
+extern u16 mbi_life_table_no;
 
 extern s32 WM_SetIndCallback(s32 callback);
 extern void func_020798c4(WirelessMessage *a);
@@ -23,8 +23,8 @@ void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
     u32 d;
 
     c = OS_DisableInterrupts();
-    if (data_02098080 == 0) {
-        data_02098080 = a;
+    if (mbi_task_work == 0) {
+        mbi_task_work = a;
         MBi_InitTaskInfo(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
@@ -35,7 +35,7 @@ void MBi_InitTaskThread(Unk02098080 *a, u32 b) {
 }
 
 s32 MBi_IsTaskAvailable(void) {
-    return data_02098080 != 0;
+    return mbi_task_work != 0;
 }
 
 void MBi_InitTaskInfo(void *a) {
@@ -53,7 +53,7 @@ void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     u32 i;
     Unk0207a414 *j;
     Unk0207a414 *k;
-    e = data_02098080;
+    e = mbi_task_work;
     if (MBi_IsTaskAvailable() == 0) {
         func_020045ec();
     }
@@ -87,7 +87,7 @@ void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
     a->mUnk_0c = c;
     if (e->mUnk_c0 == 0) {
         if (a == &e->mUnk_c4) {
-            data_02098080 = 0;
+            mbi_task_work = 0;
         }
         e->mUnk_c0 = a;
         OS_WakeupThreadDirect(&e->mUnk_00);
@@ -103,7 +103,7 @@ void MBi_SetTask(Unk0207a414 *a, void *b, void (*c)(void), u32 d) {
             }
 
             j->mUnk_00 = a;
-            data_02098080 = 0;
+            mbi_task_work = 0;
         } else if (j->mUnk_04b > d) {
             j = j;
             e->mUnk_c0 = a;
@@ -127,7 +127,7 @@ void MBi_EndTaskThread(void (*a)(void)) {
 
     b = OS_DisableInterrupts();
     if (MBi_IsTaskAvailable() != 0) {
-        MBi_SetTask(&data_02098080->mUnk_c4, 0, a, 0);
+        MBi_SetTask(&mbi_task_work->mUnk_c4, 0, a, 0);
     }
     OS_RestoreInterrupts(b);
 }
@@ -217,7 +217,7 @@ u32 MBi_IsSendEnabled(void) {
     b = 0;
     c = b;
     d = b;
-    a = data_02098048;
+    a = p_mbi_param;
     if (a->mUnk_528 == 1) {
         if (a->mUnk_50c == 0) {
             d = 1;
@@ -241,8 +241,8 @@ void MBi_OnInitializeDone(void) {
 
     a = WM_SetIndCallback((s32) (func_020798c4));
     func_02078384(0x80, a);
-    a = WM_SetLifeTime(func_020798c4, data_02085760, data_02085758, data_02085754, data_0208575c);
+    a = WM_SetLifeTime(func_020798c4, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp);
     func_02078384(0x1d, a);
 }
 
-Unk02098080 *data_02098080;
+Unk02098080 *mbi_task_work;

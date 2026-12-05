@@ -3,32 +3,32 @@
 
 
 MtxFx43 *NNS_G3dGlbGetInvV(void) {
-    if ((data_027e00c8.mFlag & 8) == 0) {
-        MTX_Inverse43(&data_027e00c8.mCameraMtx, &data_027e00c8.mInvCameraMtx);
-        data_027e00c8.mFlag |= 8;
+    if ((NNS_G3dGlb.mFlag & 8) == 0) {
+        MTX_Inverse43(&NNS_G3dGlb.mCameraMtx, &NNS_G3dGlb.mInvCameraMtx);
+        NNS_G3dGlb.mFlag |= 8;
     }
-    return &data_027e00c8.mInvCameraMtx;
+    return &NNS_G3dGlb.mInvCameraMtx;
 }
 
 void calcSrtCameraMtx_(void) {
-    MTX_Concat43((MtxFx43 *) &data_027e00c8.mPrmBaseRot, &data_027e00c8.mCameraMtx, &data_027e00c8.mSrtCameraMtx);
-    MTX_ScaleApply43(&data_027e00c8.mSrtCameraMtx, &data_027e00c8.mSrtCameraMtx, data_027e00c8.mPrmBaseScale.x,
-                     data_027e00c8.mPrmBaseScale.y, data_027e00c8.mPrmBaseScale.z);
-    MTX_Inverse43(&data_027e00c8.mSrtCameraMtx, &data_027e00c8.mInvSrtCameraMtx);
+    MTX_Concat43((MtxFx43 *) &NNS_G3dGlb.mPrmBaseRot, &NNS_G3dGlb.mCameraMtx, &NNS_G3dGlb.mSrtCameraMtx);
+    MTX_ScaleApply43(&NNS_G3dGlb.mSrtCameraMtx, &NNS_G3dGlb.mSrtCameraMtx, NNS_G3dGlb.mPrmBaseScale.x,
+                     NNS_G3dGlb.mPrmBaseScale.y, NNS_G3dGlb.mPrmBaseScale.z);
+    MTX_Inverse43(&NNS_G3dGlb.mSrtCameraMtx, &NNS_G3dGlb.mInvSrtCameraMtx);
 }
 
 MtxFx43 *MTX_Copy43To44(void) {
-    if ((data_027e00c8.mFlag & 0x80) == 0) {
+    if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
-        data_027e00c8.mFlag |= 0x80;
+        NNS_G3dGlb.mFlag |= 0x80;
     }
-    return &data_027e00c8.mSrtCameraMtx;
+    return &NNS_G3dGlb.mSrtCameraMtx;
 }
 
 MtxFx43 *func_02057f10(void) {
-    if ((data_027e00c8.mFlag & 0x80) == 0) {
+    if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
-        data_027e00c8.mFlag |= 0x80;
+        NNS_G3dGlb.mFlag |= 0x80;
     }
-    return &data_027e00c8.mInvSrtCameraMtx;
+    return &NNS_G3dGlb.mInvSrtCameraMtx;
 }

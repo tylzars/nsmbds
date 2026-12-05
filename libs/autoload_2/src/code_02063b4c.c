@@ -21,28 +21,28 @@ void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();
 
     data_02094288 = r;
-    data_0209427c = data_02084418[r].mUnk_00 << 12;
-    data_0209428c = data_02084418[r].mUnk_02 << 12;
-    data_02094290 = data_02084418[r].mUnk_04 << 12;
+    sTexLCDCBlk1 = data_02084418[r].mUnk_00 << 12;
+    sTex = data_02084418[r].mUnk_02 << 12;
+    sTexLCDCBlk2 = data_02084418[r].mUnk_04 << 12;
 }
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
     u32 e;
     u32 f;
-    u8 *d = (u8 *) data_0209428c;
+    u8 *d = (u8 *) sTex;
 
     if (d == 0) {
-        f = data_0209427c + offset;
+        f = sTexLCDCBlk1 + offset;
     } else {
-        e = data_02094290;
+        e = sTexLCDCBlk2;
         if (offset + size < e) {
-            f = data_0209427c + offset;
+            f = sTexLCDCBlk1 + offset;
         } else if (offset >= e) {
             f = (u32) d + offset - e;
         } else {
             u32 n = e - offset;
 
-            f = data_0209427c + offset;
+            f = sTexLCDCBlk1 + offset;
             if (data_02085714 != -1 && n > 0x30) {
                 MI_DmaCopy32(data_02085714, src, (void *) f, n);
             } else {
@@ -68,9 +68,9 @@ void GX_EndLoadTex(void) {
         MI_WaitDma(data_02085714);
     }
     GX_SetBankForTex(data_02094288);
-    data_02094290 = 0;
-    data_0209428c = 0;
-    data_0209427c = 0;
+    sTexLCDCBlk2 = 0;
+    sTex = 0;
+    sTexLCDCBlk1 = 0;
     data_02094288 = 0;
 }
 
@@ -78,11 +78,11 @@ void GX_BeginLoadTexPltt(void) {
     s32 r = GX_ResetBankForTexPltt();
 
     data_02094284 = r;
-    data_02094280 = data_02084408[r >> 4] << 12;
+    sTexPltt = data_02084408[r >> 4] << 12;
 }
 
 void GX_LoadTexPltt(const void *a, u32 b, u32 c) {
-    u32 d = data_02094280 + b;
+    u32 d = sTexPltt + b;
 
     if (data_02085714 != -1) {
         MI_DmaCopy32Async(data_02085714, a, (void *) d, c, 0, 0);
@@ -97,5 +97,5 @@ void GX_EndLoadTexPltt(void) {
     }
     GX_SetBankForTexPltt(data_02094284);
     data_02094284 = 0;
-    data_02094280 = 0;
+    sTexPltt = 0;
 }

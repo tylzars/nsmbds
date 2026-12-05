@@ -1,7 +1,7 @@
 #include "code_020797ec.h"
 #include "code_02077340.h"
 
-extern Unk02098048 *data_02098048;
+extern Unk02098048 *p_mbi_param;
 
 void func_020797ec(Unk020797ec *a) {
     if (a->mUnk_02 != 0) {
@@ -12,7 +12,7 @@ void func_020797ec(Unk020797ec *a) {
         case 9:
             break;
         case 21:
-            data_02098048->mUnk_51c(9, a);
+            p_mbi_param->mUnk_51c(9, a);
             break;
         case 25:
         case 26:

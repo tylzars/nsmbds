@@ -26,7 +26,7 @@ extern void SND_SetChannelVolume(u32 a, s32 b, s32 c);
 
 void ShutdownStrm(NNSSndStrm *a) {
     NNS_SndFreeAlarm(a->mAlarmNo);
-    NNS_FndRemoveListObject(&data_020934c4, a);
+    NNS_FndRemoveListObject(&sStrmList, a);
     a->mActiveFlag = 0;
 }
 
@@ -53,7 +53,7 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
     stream->mVolume = volume;
     for (i = 0; i < stream->mNumChannels; i++) {
         c = stream->mChannelNo[i];
-        v = SND_CalcChannelVolume(stream->mVolume + data_020934d0[c].mUnk_04);
+        v = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[c].mUnk_04);
         SND_SetChannelVolume(1 << c, v & 255, v >> 8);
     }
 }
@@ -81,5 +81,5 @@ void NNS_SndStrmFreeChannel(NNSSndStrm *a) {
     }
 }
 
-NNSFndList data_020934c4;
-Unk020934d0 data_020934d0[16];
+NNSFndList sStrmList;
+Unk020934d0 sStrmChannel[16];

@@ -49,7 +49,7 @@ NNSFndList *FindListContainHeap(NNSFndHeapHandle heap) {
     NNSFndList *b;
     NNSFndHeapHandle c;
 
-    b = &data_0208fe90;
+    b = &sRootList;
     c = FindContainHeap(b, heap);
     if (c != 0) {
         b = &c->mChildList;
@@ -65,9 +65,9 @@ void NNSi_FndInitHeapHead(NNSFndHeapHandle heap, u32 signature, void *heapStart,
     heap->mAttribute &= ~0xff;
     heap->mAttribute |= (u8) optFlag;
     NNS_FndInitList(&heap->mChildList, 4);
-    if (data_0208fe8c == 0) {
-        NNS_FndInitList(&data_0208fe90, 4);
-        data_0208fe8c = 1;
+    if (sRootListInitialized == 0) {
+        NNS_FndInitList(&sRootList, 4);
+        sRootListInitialized = 1;
     }
     NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }

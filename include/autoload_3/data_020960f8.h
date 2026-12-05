@@ -4,9 +4,9 @@
 #include "code_0206a7a8.h"
 #include "code_02060510.h"
 
-extern u32 data_020960f8;
-extern u32 data_020960fc;
-extern u32 data_02096100;
-extern Unk0206a7a8 data_02096104;
-extern Unk0206a7a8 data_0209610c;
-extern FSArchive data_02096114;
+extern u32 is_init;
+extern u32 fsi_card_lock_id;
+extern u32 fsi_default_dma_no;
+extern Unk0206a7a8 fsi_ovt9;
+extern Unk0206a7a8 fsi_ovt7;
+extern FSArchive fsi_arc_rom;

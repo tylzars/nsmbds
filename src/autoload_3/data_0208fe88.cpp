@@ -1,5 +1,5 @@
 #include "autoload_3/data_0208fe88.h"
 
-u32 data_0208fe8c;
+u32 sRootListInitialized;
 s32 data_0208fe88;
-NNSFndList data_0208fe90;
+NNSFndList sRootList;

@@ -1,8 +1,8 @@
 #include "autoload_3/data_020960f8.h"
 
-u32 data_020960f8;
-u32 data_020960fc;
-u32 data_02096100;
-Unk0206a7a8 data_02096104;
-Unk0206a7a8 data_0209610c;
-FSArchive data_02096114;
+u32 is_init;
+u32 fsi_card_lock_id;
+u32 fsi_default_dma_no;
+Unk0206a7a8 fsi_ovt9;
+Unk0206a7a8 fsi_ovt7;
+FSArchive fsi_arc_rom;

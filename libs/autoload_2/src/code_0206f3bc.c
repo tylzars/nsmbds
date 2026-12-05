@@ -4,7 +4,7 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_02096b40.h"
-extern Unk0206f480 *data_02096b4c;
+extern Unk0206f480 *wm9buf;
 
 extern void func_020045ec(void);
 extern void PXI_Init(void);
@@ -14,8 +14,8 @@ u16 WM_GetAID(void) {
     u16 a;
     u32 b = OS_DisableInterrupts();
 
-    if (data_02096b4c != 0) {
-        a = data_02096b4c->mUnk_150;
+    if (wm9buf != 0) {
+        a = wm9buf->mUnk_150;
     } else {
         a = 0;
     }
@@ -27,8 +27,8 @@ u16 WM_GetConnectedAIDs(void) {
     u32 a;
     u32 b = OS_DisableInterrupts();
 
-    if (data_02096b4c != 0) {
-        a = data_02096b4c->mUnk_14c;
+    if (wm9buf != 0) {
+        a = wm9buf->mUnk_14c;
     } else {
         a = 0;
     }
@@ -41,10 +41,10 @@ u16 func_0206f480(void) {
     u16 b;
     u32 c = OS_DisableInterrupts();
 
-    if (data_02096b4c == 0) {
+    if (wm9buf == 0) {
         b = 0;
     } else {
-        a = data_02096b4c->mUnk_004;
+        a = wm9buf->mUnk_004;
         DC_InvalidateRange(&a->mUnk_86, 2);
         b = a->mUnk_86;
     }
@@ -55,7 +55,7 @@ u16 func_0206f480(void) {
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
     PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))CARDi_PulledOutCallback);
-    data_02096b44 = 0;
+    CARD_UserCallback = 0;
 }
 
 void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
@@ -63,9 +63,9 @@ void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
 
     if ((b & 0x3f) == 17) {
         d = 1;
-        data_02096b40 = d;
-        if (data_02096b44 != 0) {
-            d = data_02096b44(d);
+        CARDi_IsPulledOutFlag = d;
+        if (CARD_UserCallback != 0) {
+            d = CARD_UserCallback(d);
         }
         if (d != 0) {
             CARD_TerminateForPulledOut();
@@ -76,12 +76,12 @@ void CARDi_PulledOutCallback(u32 a, u32 b, s32 c) {
 }
 
 void func_0206f3cc(s32 (*a)(s32 a)) {
-    data_02096b44 = a;
+    CARD_UserCallback = a;
 }
 
 s32 func_0206f3bc(void) {
-    return data_02096b40;
+    return CARDi_IsPulledOutFlag;
 }
 
-s32 (*data_02096b44)(s32 a);
-s32 data_02096b40;
+s32 (*CARD_UserCallback)(s32 a);
+s32 CARDi_IsPulledOutFlag;

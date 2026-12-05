@@ -1,6 +1,6 @@
 #include "code_02075688.h"
 
-u32 data_020848b0[3] = {2, 0, 1};
+u32 MBi_defaultLoadSegList[3] = {2, 0, 1};
 
 Unk02076718L data_020848bc[3] = {
     {0x4000, 0x1000},

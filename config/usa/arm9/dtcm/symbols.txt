@@ -7,7 +7,7 @@ data_027e0088 kind:data(any) addr:0x027e0088
 data_027e008c kind:data(any) addr:0x027e008c
 data_027e0090 kind:data(any) addr:0x027e0090
 data_027e00b8 kind:data(any) addr:0x027e00b8
-data_027e00c8 kind:data(any) addr:0x027e00c8
+NNS_G3dGlb kind:data(any) addr:0x027e00c8
 data_027e00d0 kind:data(any) addr:0x027e00d0
 data_027e0114 kind:data(any) addr:0x027e0114
 data_027e0148 kind:data(any) addr:0x027e0148
@@ -18,11 +18,11 @@ data_027e01b4 kind:data(any) addr:0x027e01b4
 data_027e01c8 kind:data(any) addr:0x027e01c8
 data_027e01f8 kind:data(any) addr:0x027e01f8
 data_027e0228 kind:data(any) addr:0x027e0228
-data_027e032c kind:data(any) addr:0x027e032c
-data_027e038c kind:data(any) addr:0x027e038c
+sCallbackTable kind:data(any) addr:0x027e032c
+sIsThreadCreated kind:data(any) addr:0x027e038c
 data_027e0390 kind:data(any) addr:0x027e0390
-data_027e0394 kind:data(any) addr:0x027e0394
+FifoRecvCallbackTable kind:data(any) addr:0x027e0394
 data_027e0414 kind:data(any) addr:0x027e0414
 data_027e0434 kind:data(any) addr:0x027e0434
-data_027e0834 kind:data(any) addr:0x027e0834
+OSi_IrqThreadQueue kind:data(any) addr:0x027e0834
 data_027e083c kind:data(any) addr:0x027e083c

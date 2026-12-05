@@ -1,8 +1,8 @@
     .text
-    .extern data_020961b4
+    .extern micWork
     .arm
 
-// Waits while the word at data_020961b4 is 1.
+// Waits while the word at micWork is 1.
     .global MicWaitBusy
     .type MicWaitBusy, @function
 MicWaitBusy:
@@ -17,5 +17,5 @@ func_0206c4c0_loop:
     bx lr
 func_0206c4c0_word:
     // the word watched
-    .word data_020961b4
+    .word micWork
     .size MicWaitBusy, . - MicWaitBusy

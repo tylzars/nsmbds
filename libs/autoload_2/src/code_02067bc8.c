@@ -5,7 +5,7 @@
 
 SNDCommand *AllocCommand(void) {
     u32 s = OS_DisableInterrupts();
-    SNDCommand *c = data_02094610;
+    SNDCommand *c = sFreeList;
     SNDCommand *n;
 
     if (c == 0) {
@@ -13,9 +13,9 @@ SNDCommand *AllocCommand(void) {
         return 0;
     }
     n = c->mNext;
-    data_02094610 = n;
+    sFreeList = n;
     if (n == 0) {
-        data_02094620 = 0;
+        sFreeListEnd = 0;
     }
     OS_RestoreInterrupts(s);
     return c;

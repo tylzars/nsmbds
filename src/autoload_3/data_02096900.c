@@ -1,4 +1,4 @@
 #include "autoload_3/data_02096900.h"
 
-u32 data_02096900;
-CARDRomStat data_02096920 __attribute__((aligned(32)));
+u32 cardi_rom_base;
+CARDRomStat rom_stat __attribute__((aligned(32)));

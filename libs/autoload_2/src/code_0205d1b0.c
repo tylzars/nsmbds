@@ -35,7 +35,7 @@ void PlayerHeapDisposeCallback(Unk0205d6e4B *a) {
         n->mHeap = 0;
         return;
     }
-    NNS_FndRemoveListObject(&data_02093044[a->mUnk_10].mHeapList, a);
+    NNS_FndRemoveListObject(&sPlayer[a->mUnk_10].mHeapList, a);
 }
 
 void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority) {
@@ -58,11 +58,11 @@ BOOL NNS_SndLockChannel(u32 channels) {
     if (channels == 0) {
         return TRUE;
     }
-    if (channels & data_02092be8) {
+    if (channels & sChannelLock) {
         return FALSE;
     }
     SND_LockChannel(channels, 0);
-    data_02092be8 |= channels;
+    sChannelLock |= channels;
     return TRUE;
 }
 
@@ -71,19 +71,19 @@ void NNS_SndUnlockChannel(u32 channels) {
         return;
     }
     SND_UnlockChannel(channels, 0);
-    data_02092be8 &= ~channels;
+    sChannelLock &= ~channels;
 }
 
 BOOL NNS_SndLockCapture(u32 captures) {
-    if (captures & data_02092be0) {
+    if (captures & sCaptureLock) {
         return FALSE;
     }
-    data_02092be0 |= captures;
+    sCaptureLock |= captures;
     return TRUE;
 }
 
 void NNS_SndUnlockCapture(u32 captures) {
-    data_02092be0 &= ~captures;
+    sCaptureLock &= ~captures;
 }
 
 s32 NNS_SndAllocAlarm(void) {
@@ -92,8 +92,8 @@ s32 NNS_SndAllocAlarm(void) {
 
     m = 1;
     for (i = 0; i < 8; i++) {
-        if (!(data_02092be4 & m)) {
-            data_02092be4 |= m;
+        if (!(sAlarmLock & m)) {
+            sAlarmLock |= m;
             return i;
         }
         m <<= 1;
@@ -102,13 +102,13 @@ s32 NNS_SndAllocAlarm(void) {
 }
 
 void NNS_SndFreeAlarm(s32 alarm) {
-    data_02092be4 &= ~(1 << alarm);
+    sAlarmLock &= ~(1 << alarm);
 }
 
 void NNSi_SndInitResourceMgr(void) {
-    data_02092be8 = 0;
-    data_02092be0 = 0;
-    data_02092be4 = 0;
+    sChannelLock = 0;
+    sCaptureLock = 0;
+    sAlarmLock = 0;
 }
 
 void NNS_SndInit(void) {

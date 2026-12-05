@@ -1,5 +1,5 @@
     .text
-    .extern data_0209451c
+    .extern OSi_DebuggerHandler
     .extern OSi_GetAndDisplayContext
     .arm
 
@@ -58,11 +58,11 @@ OS_SetProtectionRegion2:
     bx lr
     .size OS_SetProtectionRegion2, . - OS_SetProtectionRegion2
 
-// Exception handler (OS_InitException stores its address in the exception vector word of the shared work area): calls the handler in data_0209451c first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode, then stops in an endless loop.
+// Exception handler (OS_InitException stores its address in the exception vector word of the shared work area): calls the handler in OSi_DebuggerHandler first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode, then stops in an endless loop.
     .global OSi_ExceptionHandler
     .type OSi_ExceptionHandler, @function
 OSi_ExceptionHandler:
-    // a handler in data_0209451c: call it first (lr = the next instruction)
+    // a handler in OSi_DebuggerHandler: call it first (lr = the next instruction)
     ldr ip, func_02066260_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -89,7 +89,7 @@ func_02066260_check_undefined:
     bne func_02066260_stop
     bl OSi_GetAndDisplayContext
 func_02066260_stop:
-    // no handler in data_0209451c: loop here forever
+    // no handler in OSi_DebuggerHandler: loop here forever
     ldr ip, func_02066260_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -105,7 +105,7 @@ func_02066260_hang_with_handler:
     bx lr
 func_02066260_first_handler:
     // the handler called before anything else (0: none)
-    .word data_0209451c
+    .word OSi_DebuggerHandler
 func_02066260_save_area_top:
     // the saved registers go just below this address
     .word 0x02000000

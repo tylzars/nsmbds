@@ -1,12 +1,12 @@
 #include "code_02063fd4.h"
 
-extern OSThreadQueue data_027e0834;
+extern OSThreadQueue OSi_IrqThreadQueue;
 
 // Empties the queue of threads waiting for an interrupt.
 void OS_InitIrqTable(void) {
     OSThreadQueue *queue;
 
-    queue = &data_027e0834;
+    queue = &OSi_IrqThreadQueue;
     queue->mTail = 0;
     queue->mHead = 0;
 }

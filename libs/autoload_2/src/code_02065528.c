@@ -4,8 +4,8 @@
 #include "autoload_3/data_02094264.h"
 
 u32 OSi_GetUnusedThreadId(void) {
-    data_020942a4 = data_020942a4 + 1;
-    return data_020942a4;
+    OSi_ThreadIdCount = OSi_ThreadIdCount + 1;
+    return OSi_ThreadIdCount;
 }
 
 void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {

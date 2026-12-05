@@ -37,7 +37,7 @@ extern void SND_SetPlayerChannelPriority(s32 a, s32 b);
 struct NNSSndHeap;
 extern s32 NNS_SndHeapClear(struct NNSSndHeap *heap);
 
-extern s16 data_02084478[];
+extern s16 sStrmPlayer[];
 
 extern void *NNS_SndHeapAlloc(struct NNSSndHeap *heap, s32 size,
                               void (*callback)(void *heap, s32 size, void *callback, s32 data1), void *data1,
@@ -126,7 +126,7 @@ void InitPlayer(NNSSndSeqPlayer *seq) {
 }
 
 void *NNSi_SndPlayerAllocHeap(s32 index, NNSSndSeqPlayer *seq) {
-    NNSSndPlayer *g = &data_02093044[index];
+    NNSSndPlayer *g = &sPlayer[index];
     Unk0205d6e4B *p = NNS_FndGetNextListObject(&g->mHeapList, 0);
 
     if (p == 0) {
@@ -186,7 +186,7 @@ void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq) {
 }
 
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s32 priority) {
-    NNSSndPlayer *g = &data_02093044[index];
+    NNSSndPlayer *g = &sPlayer[index];
     NNSSndSeqPlayer *p;
 
     if (handle->mPlayer != 0) {
@@ -213,7 +213,7 @@ NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle *handle, s32 index, s
 }
 
 static inline s32 func_0205d8d4_inline(s32 v) {
-    return data_02084478[v];
+    return sStrmPlayer[v];
 }
 void NNSi_SndPlayerMain(void) {
     u32 mask = SND_GetPlayerStatus();
@@ -270,13 +270,13 @@ void NNSi_SndPlayerInit(void) {
 
     NNS_FndInitList(&data_02092bf8, 20);
     NNS_FndInitList(&data_02092bec, 20);
-    p = data_02092c04;
+    p = sSeqPlayer;
     for (i = 0; i < 16; i++, p++) {
         p->mStatus = 0;
         p->mPlayerNo = i;
         NNS_FndAppendListObject(&data_02092bec, p);
     }
-    g = data_02093044;
+    g = sPlayer;
     for (i = 0; i < 32; i++, g++) {
         NNS_FndInitList(&g->mPlayerList, 12);
         NNS_FndInitList(&g->mHeapList, 0);
@@ -349,7 +349,7 @@ void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, s32 tracks, s32 pitch) {
 
 void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, s32 tracks, s32 volume) {
     if (handle->mPlayer != 0) {
-        SND_SetTrackVolume(handle->mPlayer->mPlayerNo, tracks, data_02084478[volume]);
+        SND_SetTrackVolume(handle->mPlayer->mPlayerNo, tracks, sStrmPlayer[volume]);
     }
 }
 
@@ -390,7 +390,7 @@ void NNS_SndPlayerSetVolume(NNSSndHandle *handle, s32 volume) {
 }
 
 u16 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a) {
-    return data_02093044[a].mPlayerList.mCount;
+    return sPlayer[a].mPlayerList.mCount;
 }
 
 void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
@@ -426,7 +426,7 @@ void NNS_SndPlayerPause(NNSSndHandle *a, s32 b) {
 
 void func_0205ddc8(s32 a, s32 b, s32 c) {
     s32 i;
-    NNSSndSeqPlayer *p = data_02092c04;
+    NNSSndSeqPlayer *p = sSeqPlayer;
 
     for (i = 0; i < 16; i++, p++) {
         if (p->mStatus != 0 && p->mSeqType == 2 && p->mSeqNo == a && p->mSeqArcIndex == b) {
@@ -440,8 +440,8 @@ void func_0205de34(s32 a, s32 b) {
     NNSSndSeqPlayer *p;
     NNSSndPlayer *g;
 
-    g = &data_02093044[a];
-    p = data_02092c04;
+    g = &sPlayer[a];
+    p = sSeqPlayer;
     for (i = 0; i < 16; i++, p++) {
         if (p->mStatus != 0 && p->mPlayer == g) {
             NNSi_SndPlayerStopSeq(p, b);
@@ -469,22 +469,22 @@ s32 NNS_SndPlayerCreateHeap(s32 index, void *heap, s32 size) {
         return 0;
     }
     p->mUnk_08 = h;
-    NNS_FndAppendListObject(&data_02093044[index].mHeapList, p);
+    NNS_FndAppendListObject(&sPlayer[index].mHeapList, p);
     return 1;
 }
 
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels) {
-    data_02093044[index].mAllocChBitFlag = channels;
+    sPlayer[index].mAllocChBitFlag = channels;
 }
 
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
-    data_02093044[index].mPlayableSeqCount = (u16) seqCount;
+    sPlayer[index].mPlayableSeqCount = (u16) seqCount;
 }
 
-u32 data_02092be0;
-u32 data_02092be4;
+u32 sCaptureLock;
+u32 sAlarmLock;
 NNSFndList data_02092bec;
-u32 data_02092be8;
+u32 sChannelLock;
 NNSFndList data_02092bf8;
-NNSSndSeqPlayer data_02092c04[16];
-NNSSndPlayer data_02093044[32];
+NNSSndSeqPlayer sSeqPlayer[16];
+NNSSndPlayer sPlayer[32];

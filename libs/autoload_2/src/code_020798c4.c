@@ -3,7 +3,7 @@
 #include "code_02070158.h"
 #include "code_020708c4.h"
 
-extern Unk02078f50 *data_02098048;
+extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 
 extern void func_02078384(u16 a, s32 b);
@@ -23,84 +23,84 @@ void func_020798c4(WirelessMessage *a) {
     switch (a->mCommand) {
         case 0:
             if (a->mResultCode != 0) {
-                data_02098048->mUnk_51c(0x100, a);
+                p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
             MBi_OnInitializeDone();
             return;
         case 29:
             if (a->mResultCode != 0) {
-                data_02098048->mUnk_51c(0x100, a);
+                p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            func_02078384(7, WM_SetParentParameter(func_020798c4, &data_02098048->mUnk_00));
+            func_02078384(7, WM_SetParentParameter(func_020798c4, &p_mbi_param->mUnk_00));
             return;
         case 7:
-            data_02098048->mUnk_51c(21, a);
+            p_mbi_param->mUnk_51c(21, a);
             func_02078384(25, WM_SetBeaconIndication(func_020798c4, 1));
             return;
         case 25:
             if (a->mResultCode != 0) {
-                data_02098048->mUnk_51c(0x100, a);
+                p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
             func_02078384(8, WMi_StartParentEx((void (*)(void *)) func_020798c4, data_02085768));
             return;
         case 8:
             if (a->mResultCode != 0) {
-                data_02098048->mUnk_51c(0x100, a);
+                p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
             switch (a->mReplyState) {
                 case 0:
-                    data_02098048->mUnk_52a = 0;
-                    data_02098048->mUnk_528 = 0;
+                    p_mbi_param->mUnk_52a = 0;
+                    p_mbi_param->mUnk_528 = 0;
                     return;
                 case 7:
-                    if (data_02098048->mUnk_526 == 1) {
+                    if (p_mbi_param->mUnk_526 == 1) {
                         return;
                     }
-                    data_02098048->mUnk_52a |= 1 << a->mLength;
-                    data_02098048->mUnk_51c(0, a);
-                    if (data_02098048->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
+                    p_mbi_param->mUnk_52a |= 1 << a->mLength;
+                    p_mbi_param->mUnk_51c(0, a);
+                    if (p_mbi_param->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
                         data_0209804c->mUnk_131c = 1;
-                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, data_02098048->mUnk_504, data_02098048->mUnk_51a, (u32) data_02098048->mUnk_40,
-                                                        data_02098048->mUnk_518, data_02098048->mUnk_52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
+                        func_02078384(14, func_02070f78((void (*)(void *)) func_020798c4, p_mbi_param->mUnk_504, p_mbi_param->mUnk_51a, (u32) p_mbi_param->mUnk_40,
+                                                        p_mbi_param->mUnk_518, p_mbi_param->mUnk_52c == 0 ? 1 : 0, 0, 0, 0, 1, 1));
                         return;
                     }
                     if (MBi_IsSendEnabled() == 0) {
                         return;
                     }
-                    data_02098048->mUnk_51c(25, 0);
+                    p_mbi_param->mUnk_51c(25, 0);
                     return;
                 case 9:
-                    data_02098048->mUnk_52a &= ~(1 << a->mLength);
-                    data_02098048->mUnk_51c(1, a);
+                    p_mbi_param->mUnk_52a &= ~(1 << a->mLength);
+                    p_mbi_param->mUnk_51c(1, a);
                     return;
                 case 2:
-                    if (data_02098048->mUnk_526 == 1) {
+                    if (p_mbi_param->mUnk_526 == 1) {
                         return;
                     }
-                    data_02098048->mUnk_51c(28, a);
+                    p_mbi_param->mUnk_51c(28, a);
                     return;
                 case 26:
                     return;
                 default:
-                    data_02098048->mUnk_51c(0x100, a);
+                    p_mbi_param->mUnk_51c(0x100, a);
                     return;
             }
         case 14:
             data_0209804c->mUnk_131c = 0;
             switch (a->mState) {
                 case 10:
-                    data_02098048->mUnk_528 = 1;
-                    data_02098048->mUnk_51c(25, 0);
+                    p_mbi_param->mUnk_528 = 1;
+                    p_mbi_param->mUnk_51c(25, 0);
                     return;
                 case 11:
-                    data_02098048->mUnk_51c(3, a->mRecvBuf);
+                    p_mbi_param->mUnk_51c(3, a->mRecvBuf);
                     return;
                 default:
-                    data_02098048->mUnk_51c(0x100, a);
+                    p_mbi_param->mUnk_51c(0x100, a);
                     return;
             }
         case 15:
@@ -117,26 +117,26 @@ void func_020798c4(WirelessMessage *a) {
                     OS_SpinWait(0x32c8);
                 }
             }
-            data_02098048->mUnk_50c = 0;
+            p_mbi_param->mUnk_50c = 0;
             if (a->mResultCode == 0) {
-                data_02098048->mUnk_51c(2, a);
-                data_02098048->mUnk_51c(25, 0);
+                p_mbi_param->mUnk_51c(2, a);
+                p_mbi_param->mUnk_51c(25, 0);
             } else if (a->mResultCode == 10) {
-                data_02098048->mUnk_51c(42, a);
+                p_mbi_param->mUnk_51c(42, a);
             } else {
-                data_02098048->mUnk_51c(19, a);
-                data_02098048->mUnk_51c(25, 0);
+                p_mbi_param->mUnk_51c(19, a);
+                p_mbi_param->mUnk_51c(25, 0);
             }
             return;
         case 1:
             if (data_0209804c->mUnk_1320 == 0) {
                 if (a->mResultCode != 0) {
-                    data_02098048->mUnk_526 = 0;
-                    data_02098048->mUnk_51c(0x100, a);
+                    p_mbi_param->mUnk_526 = 0;
+                    p_mbi_param->mUnk_51c(0x100, a);
                     return;
                 }
-                data_02098048->mUnk_52a = 0;
-                data_02098048->mUnk_528 = 0;
+                p_mbi_param->mUnk_52a = 0;
+                p_mbi_param->mUnk_528 = 0;
                 func_02078384(2, WM_End(func_020798c4));
                 return;
             }
@@ -144,33 +144,33 @@ void func_020798c4(WirelessMessage *a) {
             WM_SetIndCallback(0);
         case 2:
             if (a->mResultCode != 0) {
-                data_02098048->mUnk_526 = 0;
-                data_02098048->mUnk_51c(0x100, a);
+                p_mbi_param->mUnk_526 = 0;
+                p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            data_02098048->mUnk_50d = 0;
+            p_mbi_param->mUnk_50d = 0;
             data_0209804c->mUnk_1316 = 0;
-            data_02098048->mUnk_51c(17, a);
+            p_mbi_param->mUnk_51c(17, a);
             return;
         case 13:
             if (a->mResultCode != 0) {
                 return;
             }
-            data_02098048->mUnk_52a &= ~a->mBusyRatio;
+            p_mbi_param->mUnk_52a &= ~a->mBusyRatio;
             return;
         case 0x80:
             switch (a->mState) {
                 case 16:
-                    data_02098048->mUnk_51c(29, a);
+                    p_mbi_param->mUnk_51c(29, a);
                     return;
                 case 17:
-                    data_02098048->mUnk_51c(31, a);
+                    p_mbi_param->mUnk_51c(31, a);
                     return;
                 case 18:
-                    data_02098048->mUnk_51c(32, a);
+                    p_mbi_param->mUnk_51c(32, a);
                     return;
                 case 19:
-                    data_02098048->mUnk_51c(33, a);
+                    p_mbi_param->mUnk_51c(33, a);
                     return;
                 case 22:
                     func_020045ec();
@@ -180,7 +180,7 @@ void func_020798c4(WirelessMessage *a) {
             }
             break;
         default:
-            data_02098048->mUnk_51c(0x100, a);
+            p_mbi_param->mUnk_51c(0x100, a);
             return;
     }
 }

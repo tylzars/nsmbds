@@ -5,11 +5,11 @@
 #include "autoload_3/data_02096260.h"
 
 void CARD_Enable(u32 enable) {
-    data_02096260 = enable;
+    CARDi_EnableFlag = enable;
 }
 
 s32 CARDi_WaitAsync(void) {
-    CARDiCommon *const p = &data_020962e0;
+    CARDiCommon *const p = &cardi_common;
     u32 a;
 
     a = OS_DisableInterrupts();

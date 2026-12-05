@@ -2,7 +2,7 @@
     .extern CP_SaveContext
     .extern CPi_RestoreContext
     .extern data_027e0000
-    .extern data_027e0834
+    .extern OSi_IrqThreadQueue
     .extern data_020942b4
     .arm
 
@@ -48,14 +48,14 @@ func_01ffd5e4_after_handler:
     .word OS_IrqHandler_ThreadSwitch
     .size OS_IrqHandler, . - OS_IrqHandler
 
-// Runs when an IRQ handler returns: wakes the threads queued at data_027e0834; when the reschedule flag (the u16 at data_020942b4) is set, switches to the first ready thread (state 1) of the thread list if it is not the current one, saving the old thread's context and loading the new one's so the IRQ return resumes the new thread. Returns by popping OS_IrqHandler's saved lr.
+// Runs when an IRQ handler returns: wakes the threads queued at OSi_IrqThreadQueue; when the reschedule flag (the u16 at data_020942b4) is set, switches to the first ready thread (state 1) of the thread list if it is not the current one, saving the old thread's context and loading the new one's so the IRQ return resumes the new thread. Returns by popping OS_IrqHandler's saved lr.
     .global OS_IrqHandler_ThreadSwitch
     .type OS_IrqHandler_ThreadSwitch, @function
 OS_IrqHandler_ThreadSwitch:
     // r2 = 1 (ready state), r3 = 0
     mov r2, #1
     mov r3, #0
-    // ip = the first thread of the queue at data_027e0834; empty: skip
+    // ip = the first thread of the queue at OSi_IrqThreadQueue; empty: skip
     ldr ip, func_01ffd63c_wait_queue
     ldr ip, [ip]
     cmp ip, #0
@@ -171,7 +171,7 @@ func_01ffd63c_switch_thread:
     ldmfd sp!, {pc}
 func_01ffd63c_wait_queue:
     // the queue of threads woken here: head, tail
-    .word data_027e0834
+    .word OSi_IrqThreadQueue
 func_01ffd63c_thread_info:
     // u16 reschedule flag, +4 current thread, +8 thread list, +0xc switch callback
     .word data_020942b4

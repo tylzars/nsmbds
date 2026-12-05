@@ -104,7 +104,7 @@ void GX_LoadBG1Char(const void *src, u32 offset, u32 size) {
 void GX_BeginLoadBGExtPltt(void) {
     s32 r = GX_ResetBankForBGExtPltt();
 
-    data_02094278 = r;
+    sBGExtPltt = r;
     switch (r) {
     case 0:
         break;
@@ -138,8 +138,8 @@ void GX_EndLoadBGExtPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    GX_SetBankForBGExtPltt(data_02094278);
-    data_02094278 = 0;
+    GX_SetBankForBGExtPltt(sBGExtPltt);
+    sBGExtPltt = 0;
     data_02094274 = 0;
     data_02094270 = 0;
 }
@@ -147,7 +147,7 @@ void GX_EndLoadBGExtPltt(void) {
 void GX_BeginLoadOBJExtPltt(void) {
     s32 r = GX_ResetBankForOBJExtPltt();
 
-    data_0209426c = r;
+    sOBJExtPltt = r;
     if (r == 0) {
         return;
     }
@@ -175,11 +175,11 @@ void GX_EndLoadOBJExtPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    GX_SetBankForOBJExtPltt(data_0209426c);
-    data_0209426c = 0;
+    GX_SetBankForOBJExtPltt(sOBJExtPltt);
+    sOBJExtPltt = 0;
     data_02094268 = 0;
 }
 
 void GXS_BeginLoadBGExtPltt(void) {
-    data_02094264 = GX_ResetBankForSubBGExtPltt();
+    sSubBGExtPltt = GX_ResetBankForSubBGExtPltt();
 }

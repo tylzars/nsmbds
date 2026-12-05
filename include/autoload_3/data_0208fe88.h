@@ -3,6 +3,6 @@
 #include "types.h"
 #include "code_02055adc.h"
 
-extern u32 data_0208fe8c;
+extern u32 sRootListInitialized;
 extern s32 data_0208fe88;
-extern NNSFndList data_0208fe90;
+extern NNSFndList sRootList;

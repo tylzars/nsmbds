@@ -8,5 +8,5 @@ typedef struct Unk020934d0 {
     /* 04 */ s32 mUnk_04;
 } Unk020934d0;
 
-extern NNSFndList data_020934c4;
-extern Unk020934d0 data_020934d0[16];
+extern NNSFndList sStrmList;
+extern Unk020934d0 sStrmChannel[16];

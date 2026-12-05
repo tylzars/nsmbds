@@ -63,7 +63,7 @@ s32 IsGetAllRequestData(s32 a) {
     u16 i;
 
     for (i = 0; i < data_02098098.mUnk_04; i++) {
-        if ((data_02098094->mUnk_1e0[a - 1] & (1 << i)) == 0) {
+        if ((req_buf->mUnk_1e0[a - 1] & (1 << i)) == 0) {
             return 0;
         }
     }
@@ -71,7 +71,7 @@ s32 IsGetAllRequestData(s32 a) {
 }
 
 void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b) {
-    Unk0207c414 *t = data_02098094;
+    Unk0207c414 *t = req_buf;
     u8 c;
 
     if (t == 0) {
@@ -82,9 +82,9 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *a, s32 b) {
         return 0;
     }
     MI_CpuCopy8(a->mUnk_03, (u8 *) &t->mUnk_000[b - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
-    data_02098094->mUnk_1e0[b - 1] |= 1 << c;
+    req_buf->mUnk_1e0[b - 1] |= 1 << c;
     if (IsGetAllRequestData(b) != 0) {
-        return &data_02098094->mUnk_000[b - 1];
+        return &req_buf->mUnk_000[b - 1];
     }
     return 0;
 }
@@ -96,7 +96,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     switch (message->mUnk_00) {
         case 7:
             if (IsGetAllRequestData(child) != 0) {
-                return &data_02098094->mUnk_000[child - 1];
+                return &req_buf->mUnk_000[child - 1];
             }
             message->mUnk_02 = bytes[1];
             if (message->mUnk_02 > data_02098098.mUnk_04) {
@@ -147,15 +147,15 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *a, u8 *b) {
 }
 
 void MBi_ClearParentPieceBuffer(s32 a) {
-    if (data_02098094 == 0) {
+    if (req_buf == 0) {
         return;
     }
-    MI_CpuFill8(&data_02098094->mUnk_000[a - 1], 0, 30);
-    data_02098094->mUnk_1e0[a - 1] = 0;
+    MI_CpuFill8(&req_buf->mUnk_000[a - 1], 0, 30);
+    req_buf->mUnk_1e0[a - 1] = 0;
 }
 
 void MBi_SetParentPieceBuffer(Unk0207c414 *a) {
-    data_02098094 = a;
+    req_buf = a;
     MI_CpuFill8(a, 0, 540);
 }
 
@@ -206,5 +206,5 @@ void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
 }
 
 u8 data_02098090;
-Unk0207c414 *data_02098094;
+Unk0207c414 *req_buf;
 Unk0207c2b4 data_02098098;

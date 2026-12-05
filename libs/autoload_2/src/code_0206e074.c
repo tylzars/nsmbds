@@ -31,16 +31,16 @@ extern void CARDi_CheckPulledOutCore(u32 id);
 extern void CARD_InitPulledOutCallback(void);
 
 void CARDi_SetCardDma(void) {
-    CARDiCommon *const d = &data_020962e0;
+    CARDiCommon *const d = &cardi_common;
     u32 a;
     MIi_CardDmaCopy32(d->mDma, &(*((vu32 *) 0x04100010)), d->mDst, 0x200);
     a = (u32) d->mSrc;
     CARDi_SetRomOp(a >> 8 | 0xb7000000, a << 24);
-    *((vu32 *) 0x040001a4) = data_02096920.mCtrl;
+    *((vu32 *) 0x040001a4) = rom_stat.mCtrl;
 }
 
 static inline void func_0206ee38_inline(void) {
-    CARDiCommon *const d = &data_020962e0;
+    CARDiCommon *const d = &cardi_common;
     void (*e)(void *a);
     void *f;
     u32 g;
@@ -61,11 +61,11 @@ static inline void func_0206ee38_inline(void) {
 }
 void CARDi_OnReadCard(void) {
 
-    MI_StopDma(data_020962e0.mDma);
-    data_020962e0.mSrc += 0x200;
-    data_020962e0.mDst += 0x200;
-    data_020962e0.mLen -= 0x200;
-    if (data_020962e0.mLen == 0) {
+    MI_StopDma(cardi_common.mDma);
+    cardi_common.mSrc += 0x200;
+    cardi_common.mDst += 0x200;
+    cardi_common.mLen -= 0x200;
+    if (cardi_common.mLen == 0) {
         OS_DisableIrqMask(0x80000);
         OS_ResetRequestIrqMask(0x80000);
         func_0206ee38_inline();
@@ -75,7 +75,7 @@ void CARDi_OnReadCard(void) {
 }
 
 u32 CARDi_TryReadCardDma(CARDRomStat *romStat) {
-    CARDiCommon *d = &data_020962e0;
+    CARDiCommon *d = &cardi_common;
     u32 f = (u32) d->mDst;
     u32 g = d->mLen;
     u32 b = 0;
@@ -139,7 +139,7 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
     u32 g;
     u32 c;
     u32 b;
-    CARDiCommon *d = &data_020962e0;
+    CARDiCommon *d = &cardi_common;
     u32 *e;
     u32 *v1 = romStat->mCacheBuf;
 
@@ -169,12 +169,12 @@ void CARDi_ReadCard(CARDRomStat *romStat) {
             }
         }
         if (e == (u32 *) d->mDst) {
-            u8 *v2 = *(u8 *volatile *) &data_020962e0.mSrc + 0x200;
-            u8 *v3 = *(u8 *volatile *) &data_020962e0.mDst + 0x200;
-            p3 = data_020962e0.mLen - 0x200;
-            data_020962e0.mSrc = v2;
-            data_020962e0.mDst = v3;
-            data_020962e0.mLen = p3;
+            u8 *v2 = *(u8 *volatile *) &cardi_common.mSrc + 0x200;
+            u8 *v3 = *(u8 *volatile *) &cardi_common.mDst + 0x200;
+            p3 = cardi_common.mLen - 0x200;
+            cardi_common.mSrc = v2;
+            cardi_common.mDst = v3;
+            cardi_common.mLen = p3;
             if (p3 == 0) {
                 return;
             }
@@ -193,7 +193,7 @@ u32 CARDi_ReadRomIDCore(void) {
 }
 
 void CARDi_ReadRomSyncCore(void *taskCommon) {
-    CARDRomStat *p = &data_02096920;
+    CARDRomStat *p = &rom_stat;
 
     if (CARDi_ReadFromCache(p) != 0) {
         p->mReadFunc(p);
@@ -202,8 +202,8 @@ void CARDi_ReadRomSyncCore(void *taskCommon) {
 }
 
 void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dma), void *callbackArg, s32 isAsync) {
-    CARDRomStat *q = &data_02096920;
-    CARDiCommon *const p = &data_020962e0;
+    CARDRomStat *q = &rom_stat;
+    CARDiCommon *const p = &cardi_common;
     u32 h;
     CARD_CheckEnabled();
     h = OS_DisableInterrupts();
@@ -216,7 +216,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dm
     p->mCallbackArg = callbackArg;
     OS_RestoreInterrupts(h);
     p->mDma = dma;
-    p->mSrc = (u8 *) (src + data_02096900);
+    p->mSrc = (u8 *) (src + cardi_rom_base);
     p->mDst = (u8 *) dst;
     p->mLen = len;
     if (dma <= 3) {
@@ -238,7 +238,7 @@ void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(void *dm
 }
 
 void CARD_Init(void) {
-    CARDiCommon *d = &data_020962e0;
+    CARDiCommon *d = &cardi_common;
 
     if (d->mFlag != 0) {
         return;
@@ -248,9 +248,9 @@ void CARD_Init(void) {
     d->mDma = -1;
     d->mCallback = 0;
     d->mCallbackArg = 0;
-    data_02096900 = 0;
+    cardi_rom_base = 0;
     CARDi_InitCommon();
-    data_02096920.mReadFunc = CARDi_GetRomAccessor();
+    rom_stat.mReadFunc = CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }
 
@@ -332,7 +332,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
 
 s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *callbackArg, s32 isAsync, u32 reqType,
                                u32 reqRetry, u32 reqMode) {
-    CARDiCommon *const p = &data_020962e0;
+    CARDiCommon *const p = &cardi_common;
     u32 j;
     u32 k = 0x02000b6c;
     CARD_GetBackupSectorSize(k);
@@ -355,17 +355,17 @@ s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *ca
         CARDi_SetTask((void (*)(void *src)) CARDi_RequestStreamCommandCore);
         return 1;
     }
-    data_020962e0.mCurTh = data_020942b4.mUnk_04;
+    cardi_common.mCurTh = data_020942b4.mUnk_04;
     CARDi_RequestStreamCommandCore(p);
     return p->mCmd->mUnk_00 == 0;
 }
 
 u32 CARD_GetBackupTotalSize(void) {
-    return data_020962e0.mCmd->mUnk_18;
+    return cardi_common.mCmd->mUnk_18;
 }
 
 s32 CARD_IdentifyBackup(s32 type) {
-    CARDiCommon *p = &data_020962e0;
+    CARDiCommon *p = &cardi_common;
     u32 b;
     void (*d)(void *type);
     void *e;
@@ -384,7 +384,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     p->mCallbackArg = 0;
     OS_RestoreInterrupts(b);
     func_0206e30c(type);
-    data_020962e0.mCurTh = data_020942b4.mUnk_04;
+    cardi_common.mCurTh = data_020942b4.mUnk_04;
     CARDi_Request(p, 2, 1);
     p->mCmd->mUnk_0c = 0;
     p->mCmd->mUnk_10 = p->mBackupCachePageBuf;
@@ -406,7 +406,7 @@ s32 CARD_IdentifyBackup(s32 type) {
 }
 
 void func_0206e30c(s32 a) {
-    Unk0206e084B *p = data_020962e0.mCmd;
+    Unk0206e084B *p = cardi_common.mCmd;
     u32 b;
     u32 c;
 
@@ -479,13 +479,13 @@ void func_0206e30c(s32 a) {
         c = 0;
         p->mUnk_04 = c;
         p->mUnk_18 = c;
-        data_020962e0.mCmd->mUnk_00 = 3;
+        cardi_common.mCmd->mUnk_00 = 3;
         return;
     }
 }
 
 void CARDi_SetTask(void (*task)(void *task)) {
-    CARDiCommon *const p = &data_020962e0;
+    CARDiCommon *const p = &cardi_common;
     void (*b)(void *task) = task;
     OS_SetThreadPriority(&p->mThread, p->mPriority);
     p->mCurTh = &p->mThread;
@@ -499,7 +499,7 @@ static inline s32 CARDi_LockResource_inline(CARDiCommon *p) {
 }
 
 void CARDi_LockResource(u32 owner, u32 target) {
-    CARDiCommon *const p = &data_020962e0;
+    CARDiCommon *const p = &cardi_common;
     u32 c = OS_DisableInterrupts();
     s32 d;
     d = CARDi_LockResource_inline(p);
@@ -521,7 +521,7 @@ void CARDi_LockResource(u32 owner, u32 target) {
 }
 
 void CARDi_UnlockResource(u32 owner, u32 target) {
-    CARDiCommon *p = &data_020962e0;
+    CARDiCommon *p = &cardi_common;
     u32 c = OS_DisableInterrupts();
 
     if (p->mLockOwner != owner || p->mLockRef == 0) {
@@ -542,7 +542,7 @@ void CARDi_UnlockResource(u32 owner, u32 target) {
 }
 
 void CARDi_InitCommon(void) {
-    CARDiCommon *p = &data_020962e0;
+    CARDiCommon *p = &cardi_common;
     *(volatile s32 *) &p->mLockOwner = -3;
     *(volatile s32 *) &p->mLockRef = 0;
     p->mLockTarget = 0;
@@ -565,5 +565,5 @@ void CARDi_InitCommon(void) {
 }
 
 u32 CARD_IsEnabled(void) {
-    return data_02096260;
+    return CARDi_EnableFlag;
 }

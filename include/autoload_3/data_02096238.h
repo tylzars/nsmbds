@@ -1,4 +1,4 @@
 #pragma once
 
 #include "types.h"
-extern u16 data_02096238;
+extern u16 rtcInitialized;

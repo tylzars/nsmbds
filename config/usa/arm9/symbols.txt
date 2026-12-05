@@ -2024,7 +2024,7 @@ data_02042190 kind:data(any) addr:0x02042190
 data_020422e0 kind:data(any) addr:0x020422e0
 data_02042438 kind:data(any) addr:0x02042438
 data_02042590 kind:data(any) addr:0x02042590
-data_02042928 kind:data(any) addr:0x02042928
+SDK_OVERLAYTABLE_DIGEST kind:data(any) addr:0x02042928
 OverlaySignatures kind:data(any) addr:0x0204293c
-data_02043378 kind:data(any) addr:0x02043378
+SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x02043378
 _ZTV18UnkStruct_02018160 kind:data(any) addr:0x0203c2e4

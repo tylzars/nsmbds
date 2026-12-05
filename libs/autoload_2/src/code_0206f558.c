@@ -4,7 +4,7 @@
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
 
-extern Unk0206f480 *data_02096b4c;
+extern Unk0206f480 *wm9buf;
 
 #include "autoload_3/data_02096b40.h"
 #include "autoload_3/data_02096b48.h"
@@ -23,8 +23,8 @@ s32 WMi_CheckStateEx(s32 a, ...) {
     if (c != 0) {
         return c;
     }
-    DC_InvalidateRange(data_02096b4c->mUnk_004, 2);
-    d = *((u16 *) data_02096b4c->mUnk_004);
+    DC_InvalidateRange(wm9buf->mUnk_004, 2);
+    d = *((u16 *) wm9buf->mUnk_004);
     b = (char *) (((u32) (&a) & ~3) + 4);
     c = 3;
     if (a == 0) {
@@ -42,7 +42,7 @@ done:
 
 void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     u32 l;
-    Unk0206f480 *p = data_02096b4c;
+    Unk0206f480 *p = wm9buf;
     u32 i;
     u32 j;
     u32 m;
@@ -109,7 +109,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
         e = p->mUnk_018[d];
         if (e != 0) {
             e(callback);
-            if (data_02096b48 == 0) {
+            if (wmInitialized == 0) {
                 return;
             }
         }
@@ -181,8 +181,8 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     DC_StoreRange(callback, 0x100);
 }
 
-u16 data_02096b48;
-Unk0206f480 *data_02096b4c;
-OSMessageQueue data_02096b50;
+u16 wmInitialized;
+Unk0206f480 *wm9buf;
+OSMessageQueue bufMsgQ;
 OSMessage data_02096b70[10];
 Unk0206f558P data_02096b98;

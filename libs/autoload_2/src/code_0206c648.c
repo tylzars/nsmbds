@@ -11,28 +11,28 @@ extern void PXI_Init(void);
 #include "autoload_3/data_020961d0.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_PrependList(&data_020961dc, info);
+    PMi_PrependList(&PMi_PreSleepCallbackList, info);
 }
 
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
-    PMi_AppendList(&data_020961e4, info);
+    PMi_AppendList(&PMi_PostSleepCallbackList, info);
 }
 
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a) {
-    PMi_DeleteList(&data_020961dc, a);
+    PMi_DeleteList(&PMi_PreSleepCallbackList, a);
 }
 
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a) {
-    PMi_DeleteList(&data_020961e4, a);
+    PMi_DeleteList(&PMi_PostSleepCallbackList, a);
 }
 
 void MIC_Init(void) {
-    if (data_020961b0 != 0) {
+    if (micInitialized != 0) {
         return;
     }
-    data_020961b0 = 1;
-    data_020961b4.mUnk_00 = 0;
-    data_020961b4.mUnk_04 = 0;
+    micInitialized = 1;
+    micWork.mUnk_00 = 0;
+    micWork.mUnk_04 = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
@@ -83,16 +83,16 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
     g = (param->mLoopEnable != 0) ? (u8) (e | 0x10) : (u8) e;
     f = g;
     d = OS_DisableInterrupts();
-    if (data_020961b4.mUnk_00 != 0) {
+    if (micWork.mUnk_00 != 0) {
         OS_RestoreInterrupts(d);
         return 1;
     }
-    data_020961b4.mUnk_00 = 1;
+    micWork.mUnk_00 = 1;
     OS_RestoreInterrupts(d);
-    data_020961b4.mUnk_04 = callback;
-    data_020961b4.mUnk_08 = arg;
-    data_020961b4.mUnk_10 = param->mFullCallback;
-    data_020961b4.mUnk_14 = param->mFullArg;
+    micWork.mUnk_04 = callback;
+    micWork.mUnk_08 = arg;
+    micWork.mUnk_10 = param->mFullCallback;
+    micWork.mUnk_14 = param->mFullArg;
     if (MicStartAutoSampling(param->mBuffer, param->mSize, param->mRate, f) != 0) {
         return 0;
     }
@@ -103,25 +103,25 @@ u32 MIC_StartAutoSampling(MICAutoParam *param) {
     u32 b;
 
     b = MIC_StartAutoSamplingAsync(param, MicGetResultCallback, 0);
-    data_020961b4.mUnk_0c = b;
+    micWork.mUnk_0c = b;
     if (b == 0) {
         MicWaitBusy();
     }
-    return data_020961b4.mUnk_0c;
+    return micWork.mUnk_0c;
 }
 
 u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg) {
     OSIntrMode c;
 
     c = OS_DisableInterrupts();
-    if (data_020961b4.mUnk_00 != 0) {
+    if (micWork.mUnk_00 != 0) {
         OS_RestoreInterrupts(c);
         return 1;
     }
-    data_020961b4.mUnk_00 = 1;
+    micWork.mUnk_00 = 1;
     OS_RestoreInterrupts(c);
-    data_020961b4.mUnk_04 = callback;
-    data_020961b4.mUnk_08 = arg;
+    micWork.mUnk_04 = callback;
+    micWork.mUnk_08 = arg;
     if (MicStopAutoSampling() != 0) {
         return 0;
     }
@@ -132,11 +132,11 @@ u32 MIC_StopAutoSampling(void) {
     u32 a;
 
     a = MIC_StopAutoSamplingAsync(MicGetResultCallback, 0);
-    data_020961b4.mUnk_0c = a;
+    micWork.mUnk_0c = a;
     if (a == 0) {
         MicWaitBusy();
     }
-    return data_020961b4.mUnk_0c;
+    return micWork.mUnk_0c;
 }
 
 u32 MIC_GetLastSamplingAddress(void) {
@@ -149,13 +149,13 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     u32 g;
     void (*f)(u32, u32);
     if (err != 0) {
-        if (data_020961b4.mUnk_00 != 0) {
-            data_020961b4.mUnk_00 = 0;
+        if (micWork.mUnk_00 != 0) {
+            micWork.mUnk_00 = 0;
         }
-        f = data_020961b4.mUnk_04;
+        f = micWork.mUnk_04;
         if (f != 0) {
-            data_020961b4.mUnk_04 = 0;
-            f(6, data_020961b4.mUnk_08);
+            micWork.mUnk_04 = 0;
+            f(6, micWork.mUnk_08);
         }
     }
     d = (u16) (data & 0xff);
@@ -187,22 +187,22 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     }
 
     if (e == 0x51) {
-        if (data_020961b4.mUnk_10 != 0) {
-            data_020961b4.mUnk_10(g, data_020961b4.mUnk_14);
+        if (micWork.mUnk_10 != 0) {
+            micWork.mUnk_10(g, micWork.mUnk_14);
         }
         return;
     }
     if (e == 0x40) {
-        if (data_020961b4.mUnk_18 != 0) {
-            *data_020961b4.mUnk_18 = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
+        if (micWork.mUnk_18 != 0) {
+            *micWork.mUnk_18 = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
         }
     }
-    if (data_020961b4.mUnk_00 != 0) {
-        data_020961b4.mUnk_00 = 0;
+    if (micWork.mUnk_00 != 0) {
+        micWork.mUnk_00 = 0;
     }
-    f = data_020961b4.mUnk_04;
+    f = micWork.mUnk_04;
     if (f != 0) {
-        data_020961b4.mUnk_04 = 0;
-        f(g, data_020961b4.mUnk_08);
+        micWork.mUnk_04 = 0;
+        f(g, micWork.mUnk_08);
     }
 }

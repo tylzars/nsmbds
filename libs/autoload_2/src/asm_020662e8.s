@@ -1,5 +1,5 @@
     .text
-    .extern data_02094514
+    .extern OSi_UserExceptionHandler
     .extern data_02094518
     .extern data_02094520
     .extern OS_EnableProtectionUnit
@@ -59,7 +59,7 @@ func_020662e8_context:
     .word data_02094520
     .size OSi_SetExContext, . - OSi_SetExContext
 
-// Calls the user exception callback (data_02094514) with the context data_02094520 and the argument data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the call; returns at once when no callback is set.
+// Calls the user exception callback (OSi_UserExceptionHandler) with the context data_02094520 and the argument data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the call; returns at once when no callback is set.
     .global OSi_DisplayExContext
     .type OSi_DisplayExContext, @function
 OSi_DisplayExContext:
@@ -93,7 +93,7 @@ OSi_DisplayExContext:
     bx lr
 func_02066378_callback:
     // the user exception callback (0: none)
-    .word data_02094514
+    .word OSi_UserExceptionHandler
 func_02066378_system_mode_irq_off:
     // cpsr: system mode (0x1f), IRQ disabled (0x80)
     .word 0x0000009f

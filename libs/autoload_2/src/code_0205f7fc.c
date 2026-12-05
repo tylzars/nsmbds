@@ -111,7 +111,7 @@ void FreeCommandBuffer(void *a) {
     u32 s;
 
     s = OS_DisableInterrupts();
-    NNS_FndAppendListObject((NNSFndList *) data_02093788, a);
+    NNS_FndAppendListObject((NNSFndList *) sFreeCommandList, a);
     OS_RestoreInterrupts(s);
 }
 

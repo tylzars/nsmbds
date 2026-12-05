@@ -7,9 +7,9 @@ extern s32 OsCountZeroBits(u32 a);
 void OSi_InitVramExclusive(void) {
     s32 i;
 
-    data_020945dc = 0;
+    OSi_vramExclusive = 0;
     for (i = 0; i < 9; i++) {
-        data_020945e0[i] = 0;
+        OSi_vramLockId[i] = 0;
     }
 }
 
@@ -19,7 +19,7 @@ static inline u32 func_020668a4_inline(void) {
 
 void OSi_UnlockVram(u16 bank, u16 lockId) {
     u32 s = func_020668a4_inline();
-    u32 m = bank & data_020945dc & 0x1ff;
+    u32 m = bank & OSi_vramExclusive & 0x1ff;
     s32 i;
     for (;;) {
         u32 t;
@@ -29,9 +29,9 @@ void OSi_UnlockVram(u16 bank, u16 lockId) {
         }
         t = ~(1 << i);
         m &= t;
-        if (lockId == data_020945e0[i]) {
-            data_020945e0[i] = 0;
-            data_020945dc &= t;
+        if (lockId == OSi_vramLockId[i]) {
+            OSi_vramLockId[i] = 0;
+            OSi_vramExclusive &= t;
         }
     }
 

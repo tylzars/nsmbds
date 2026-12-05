@@ -302,7 +302,7 @@ BOOL func_02006300(u32 a, u32 b) {
     c = a + b;
     d = OS_GetDTCMAddress();
     e = d + 0x4000;
-    f = (data_02094510 != 0) ? ((s32) data_027e0000) : (0x023ff000);
+    f = (OSi_MainExArenaEnabled != 0) ? ((s32) data_027e0000) : (0x023ff000);
     if (a >= 0x2000000 && c <= f || d <= a && c <= e) {
         return 1;
     }

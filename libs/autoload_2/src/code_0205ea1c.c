@@ -19,11 +19,11 @@
 #include "autoload_3/data_02093744.h"
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
-    data_02093744->mFat->mFiles[fileId].mMem = address;
+    sCurrent->mFat->mFiles[fileId].mMem = address;
 }
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {
-    NNSSndArcFat *f = data_02093744->mFat;
+    NNSSndArcFat *f = sCurrent->mFat;
 
     if (fileId >= f->mCount) {
         return 0;
@@ -32,7 +32,7 @@ void *NNS_SndArcGetFileAddress(u32 fileId) {
 }
 
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcFat *f = s->mFat;
     NNSSndArcFileInfo *e;
     u32 r;
@@ -52,7 +52,7 @@ s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset) {
 }
 
 s32 NNS_SndArcGetFileSize(u32 fileId) {
-    NNSSndArcFat *f = data_02093744->mFat;
+    NNSSndArcFat *f = sCurrent->mFat;
 
     if (fileId >= f->mCount) {
         return 0;
@@ -61,7 +61,7 @@ s32 NNS_SndArcGetFileSize(u32 fileId) {
 }
 
 void *NNS_SndArcGetGroupInfo(s32 groupNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -84,7 +84,7 @@ void *NNS_SndArcGetGroupInfo(s32 groupNo) {
 }
 
 void *NNS_SndArcGetPlayerInfo(s32 playerNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -107,7 +107,7 @@ void *NNS_SndArcGetPlayerInfo(s32 playerNo) {
 }
 
 void *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -130,7 +130,7 @@ void *NNS_SndArcGetWaveArcInfo(s32 waveArcNo) {
 }
 
 void *NNS_SndArcGetBankInfo(s32 bankNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -153,7 +153,7 @@ void *NNS_SndArcGetBankInfo(s32 bankNo) {
 }
 
 void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -176,7 +176,7 @@ void *NNS_SndArcGetSeqArcInfo(s32 seqArcNo) {
 }
 
 void *NNS_SndArcGetSeqInfo(s32 seqNo) {
-    NNSSndArc *s = data_02093744;
+    NNSSndArc *s = sCurrent;
     NNSSndArcInfo *i = s->mInfo;
     Unk0205eb00T *t;
     u8 *r;
@@ -199,13 +199,13 @@ void *NNS_SndArcGetSeqInfo(s32 seqNo) {
 }
 
 void *NNS_SndArcGetCurrent(void) {
-    return data_02093744;
+    return sCurrent;
 }
 
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc) {
-    NNSSndArc *p = data_02093744;
+    NNSSndArc *p = sCurrent;
 
-    data_02093744 = arc;
+    sCurrent = arc;
     return p;
 }
 
@@ -223,7 +223,7 @@ void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data) {
         e->mMem = e->mOffset == 0 ? 0 : data + e->mOffset;
     }
     arc->mFileOpen = 0;
-    data_02093744 = arc;
+    sCurrent = arc;
 }
 
 s32 NNS_SndArcSetup(NNSSndArc *arc, void *heap, s32 symbolLoadFlag) {
@@ -291,7 +291,7 @@ s32 NNS_SndArcInit(NNSSndArc *arc, const char *filePath, void *heap, s32 symbolL
     if (NNS_SndArcSetup(arc, heap, symbolLoadFlag) == 0) {
         return 0;
     }
-    data_02093744 = arc;
+    sCurrent = arc;
     return 1;
 }
 
@@ -308,7 +308,7 @@ void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
     }
     a->mFileOpen = 1;
     if (NNS_SndArcSetup(a, c, d) != 0) {
-        data_02093744 = a;
+        sCurrent = a;
     }
 }
 

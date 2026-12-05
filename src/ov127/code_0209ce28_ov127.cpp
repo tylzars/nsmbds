@@ -488,12 +488,12 @@ void UnkStruct_0209ce28::func_ov127_0209d094() {
     G3i_LookAt_(&mUnk_ac, &v1, &mUnk_a0, 1, &mUnk_00);
     func_02062f5c(data_02080304[(mUnk_c4 >> 4) * 2], data_02080304[(mUnk_c4 >> 4) * 2 + 1], 0x1555, 0x1000, 0x1388000,
                   0x1000, 0, &data_027e00d0);
-    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0x50;
-    data_027e00c8.mCamPos = mUnk_ac;
-    data_027e00c8.mCamUp = *&v1;
-    data_027e00c8.mCamTarget = mUnk_a0;
+    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
+    NNS_G3dGlb.mCamPos = mUnk_ac;
+    NNS_G3dGlb.mCamUp = *&v1;
+    NNS_G3dGlb.mCamTarget = mUnk_a0;
     G3i_LookAt_(&mUnk_ac, &v1, &mUnk_a0, 0, &data_027e0114);
-    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0xe8;
+    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     func_02007238(&mUnk_00);
 }
 

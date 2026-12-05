@@ -19,7 +19,7 @@ typedef struct Unk027e0414 {
 } Unk027e0414;
 
 extern Unk027e0414 data_027e0414;
-extern void (*data_027e0394[])(u32 a, u32 b, u32 c);
+extern void (*FifoRecvCallbackTable[])(u32 a, u32 b, u32 c);
 
 void PXIi_HandlerRecvFifoNotEmpty(void);
 void func_01ffa7d8(void);

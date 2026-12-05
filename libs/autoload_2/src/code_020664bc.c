@@ -9,7 +9,7 @@
 #include "code_01ffa438.h"
 
 #include "autoload_3/data_020945a0.h"
-extern volatile u64 data_020945ac;
+extern volatile u64 OSi_TickCounter;
 #include "autoload_3/data_020945b4.h"
 #include "autoload_3/data_020945c0.h"
 #include "autoload_3/data_020945d4.h"
@@ -25,10 +25,10 @@ extern void PXI_Init(void);
 extern void OSi_SetTimerReserved(u32 timerNum);
 
 void OS_InitReset(void) {
-    if (data_020945d4 != 0) {
+    if (OSi_IsInitReset != 0) {
         return;
     }
-    data_020945d4 = 1;
+    OSi_IsInitReset = 1;
     PXI_Init();
     while (PXI_IsCallbackReady(12, 1) == 0) {
     }
@@ -37,7 +37,7 @@ void OS_InitReset(void) {
 
 void OSi_CommonCallback(u32 tag, u32 data) {
     if (((data & 0x7f00) << 8 >> 16) == 16) {
-        data_020945d8 = 1;
+        OSi_IsResetOccurred = 1;
         return;
     }
     func_020045ec();
@@ -77,38 +77,38 @@ void OS_InitVAlarm(void) {
 }
 
 void OS_InitAlarm(void) {
-    if (data_020945b4 != 0) {
+    if (OSi_UseAlarm != 0) {
         return;
     }
-    data_020945b4 = 1;
+    OSi_UseAlarm = 1;
     OSi_SetTimerReserved(1);
-    data_020945b8[0] = 0;
-    data_020945b8[1] = 0;
+    OSi_AlarmQueue[0] = 0;
+    OSi_AlarmQueue[1] = 0;
     OS_DisableIrqMask(16);
 }
 
 void OS_InitTick(void) {
-    if (data_020945a4 != 0) {
+    if (OSi_UseTick != 0) {
         return;
     }
-    data_020945a4 = 1;
+    OSi_UseTick = 1;
     OSi_SetTimerReserved(0);
-    data_020945ac = 0;
+    OSi_TickCounter = 0;
     reg_OS_TM0CNT_H = 0;
     reg_OS_TM0CNT_L = 0;
     reg_OS_TM0CNT_H = 0xc1;
     OS_SetIrqFunction(8, (void (*)(u32))OSi_CountUpTick);
     OS_EnableIrqMask(8);
-    data_020945a8 = 0;
+    OSi_NeedResetTimer = 0;
 }
 
 void OSi_CountUpTick(void) {
-    data_020945ac += 1;
-    if (data_020945a8 != 0) {
+    OSi_TickCounter += 1;
+    if (OSi_NeedResetTimer != 0) {
         reg_OS_TM0CNT_H = 0;
         reg_OS_TM0CNT_L = 0;
         reg_OS_TM0CNT_H = 0xc1;
-        data_020945a8 = 0;
+        OSi_NeedResetTimer = 0;
     }
     OSi_EnterTimerCallback(0, (u32) (OSi_CountUpTick), 0);
 }

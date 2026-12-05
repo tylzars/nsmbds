@@ -14,8 +14,8 @@ void GXS_EndLoadBGExtPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }
-    GX_SetBankForSubBGExtPltt(data_02094264);
-    data_02094264 = 0;
+    GX_SetBankForSubBGExtPltt(sSubBGExtPltt);
+    sSubBGExtPltt = 0;
 }
 
 void func_02062f5c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) {

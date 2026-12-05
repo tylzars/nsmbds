@@ -179,7 +179,7 @@ void UnkStruct_021255fc::func_ov130_02125584() {
 
 void UnkStruct_021255fc::func_v3(const Vec3 *a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
-    data_027e00c8.mFlag &= ~0xa4;
+    NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
     if (a != 0) {
         NNS_G3dGlbSetBaseScale(a);
@@ -196,7 +196,7 @@ void UnkStruct_021255fc::func_v4() {
 
 void UnkStruct_021255fc::func_v5(s32 a) {
     MI_Copy36B(&mUnk_60, &data_027e0184);
-    data_027e00c8.mFlag &= ~0xa4;
+    NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mUnk_60.mRows[3]);
     if (a != 0) {
         NNS_G3dGlbSetBaseScale((Vec3 *) a);

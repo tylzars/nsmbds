@@ -1,7 +1,7 @@
 #include "code_02068374.h"
 #include "code_02065cb0.h"
 
-extern AlarmCallbackInfo data_027e032c[8];
+extern AlarmCallbackInfo sCallbackTable[8];
 
 // Clears the status words, the tick counters and sets every variable to -1, then writes the area back to memory.
 void SNDi_InitSharedWork(SNDSharedWork *work) {
@@ -29,9 +29,9 @@ void SND_AlarmInit(void) {
     s32 alarmNo;
 
     for (alarmNo = 0; alarmNo < 8; alarmNo++) {
-        data_027e032c[alarmNo].mFunc = 0;
-        data_027e032c[alarmNo].mArg = 0;
-        data_027e032c[alarmNo].mId = 0;
+        sCallbackTable[alarmNo].mFunc = 0;
+        sCallbackTable[alarmNo].mArg = 0;
+        sCallbackTable[alarmNo].mId = 0;
     }
 }
 
@@ -40,7 +40,7 @@ u32 SNDi_IncAlarmId(u32 alarmNo) {
     AlarmCallbackInfo *info;
     u32 id;
 
-    info = &data_027e032c[alarmNo];
+    info = &sCallbackTable[alarmNo];
     id = info->mId + 1;
     info->mId = id;
     return id;
@@ -50,7 +50,7 @@ u32 SNDi_IncAlarmId(u32 alarmNo) {
 u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg) {
     AlarmCallbackInfo *info;
 
-    info = &data_027e032c[alarmNo];
+    info = &sCallbackTable[alarmNo];
     info->mFunc = handler;
     info->mArg = arg;
     info->mId++;

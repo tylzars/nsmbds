@@ -51,8 +51,8 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
         if (d == 0) {
             continue;
         }
-        if (data_027e0394[d] != 0) {
-            data_027e0394[d](d, a.mData, a.mErr);
+        if (FifoRecvCallbackTable[d] != 0) {
+            FifoRecvCallbackTable[d](d, a.mData, a.mErr);
             continue;
         }
         if (a.mErr) {

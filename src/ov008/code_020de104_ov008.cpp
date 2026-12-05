@@ -26,7 +26,7 @@ UnkStruct_020e9c00::~UnkStruct_020e9c00() {}
 void UnkStruct_020e9c00::func_ov008_020de1dc(s32 a, s32 b, s32 c, s32 d) {
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 1, 0);
     G3i_OrthoW_(a, b, c, d, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
-    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0x50;
+    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }
 
 UnkStruct_02039208 UnkStruct_020e9c00::func_ov008_020de288(s32 a, s32 b, s32 c) {
@@ -83,11 +83,11 @@ s32 UnkStruct_020e9c00::func_v9() {
     Vec3 *c = func_ov008_020de424_inline(&mUnk_cc);
     Vec3 *b = func_ov008_020de424_inline(&mUnk_ec);
     Vec3 *a = func_ov008_020de424_inline(&mUnk_dc);
-    data_027e00c8.mCamPos = *a;
-    data_027e00c8.mCamUp = *b;
-    data_027e00c8.mCamTarget = *c;
+    NNS_G3dGlb.mCamPos = *a;
+    NNS_G3dGlb.mCamUp = *b;
+    NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
-    data_027e00c8.mFlag = data_027e00c8.mFlag & ~0xe8;
+    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return UnkStruct_020a3a5c::func_v9();
 }
 

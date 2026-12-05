@@ -46,7 +46,7 @@ void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 sou
 }
 
 void func_01ffda6c(void) {
-    while (data_020945d8 == 0) {
+    while (OSi_IsResetOccurred == 0) {
     }
     reg_OS_IME = 0;
     func_01ffd98c();

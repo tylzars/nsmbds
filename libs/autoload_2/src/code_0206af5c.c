@@ -18,9 +18,9 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     CARDRomRegion *i;
 
     if (selector == 0) {
-        f = &data_02096104;
+        f = &fsi_ovt9;
     } else {
-        f = &data_0209610c;
+        f = &fsi_ovt7;
     }
     g = f->mUnk_00;
     if (g != 0) {
@@ -41,6 +41,6 @@ u32 FS_LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     }
     h = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable0;
     i = &((OSSystemWork *) 0x027ffc00)->mRomHeader.mHead.mOverlayTable1;
-    return FSi_LoadOverlayInfoCore(info, selector, index, &data_02096114, h->mOffset, h->mLength, i->mOffset,
+    return FSi_LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, h->mOffset, h->mLength, i->mOffset,
                                    i->mLength);
 }

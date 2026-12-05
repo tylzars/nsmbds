@@ -27,16 +27,16 @@ u16 SND_CalcChannelVolume(s32 dB) {
 }
 
 u32 SND_GetPlayerStatus(void) {
-    DC_InvalidateRange(&data_020960e0->mUnk_04, 4);
-    return data_020960e0->mUnk_04;
+    DC_InvalidateRange(&SNDi_SharedWork->mUnk_04, 4);
+    return SNDi_SharedWork->mUnk_04;
 }
 
 s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo) {
-    DC_InvalidateRange(&data_020960e0->mUnk_20[playerNo][varNo], 2);
-    return data_020960e0->mUnk_20[playerNo][varNo];
+    DC_InvalidateRange(&SNDi_SharedWork->mUnk_20[playerNo][varNo], 2);
+    return SNDi_SharedWork->mUnk_20[playerNo][varNo];
 }
 
 u32 SNDi_GetFinishedCommandTag(void) {
-    DC_InvalidateRange(data_020960e0, 4);
-    return data_020960e0->mUnk_00;
+    DC_InvalidateRange(SNDi_SharedWork, 4);
+    return SNDi_SharedWork->mUnk_00;
 }

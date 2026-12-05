@@ -2,7 +2,7 @@
 #include "autoload_3/data_020945a0.h"
 
 u32 OS_GetTickLo(void);
-extern volatile u64 data_020945ac;
+extern volatile u64 OSi_TickCounter;
 
 // Fills the eight words of buffer with values that change from run to run: the tick counter, the vertical counter,
 // the console's stored user data, the clock, the microphone, the touch panel and the buttons.
@@ -17,8 +17,8 @@ void OS_GetLowEntropyData(LowEntropyData *buffer) {
     macBytes = OFFSET_PTR(u8, userInfo, 0x74);
     vcount = reg_GX_VCOUNT;
     buffer->mTickAndVcount = OS_GetTickLo() | (vcount << 16);
-    buffer->mMacAddressAndTickOverflow = (*OFFSET_PTR(u16, macBytes, 4) << 16) ^ (u32) data_020945ac;
-    buffer->mTickOverflowMacAddressVblankAndGxStat = *OFFSET_PTR(u32, work, 0x3c) ^ ((data_020945ac >> 32) ^ *(u32 *) macBytes);
+    buffer->mMacAddressAndTickOverflow = (*OFFSET_PTR(u16, macBytes, 4) << 16) ^ (u32) OSi_TickCounter;
+    buffer->mTickOverflowMacAddressVblankAndGxStat = *OFFSET_PTR(u32, work, 0x3c) ^ ((OSi_TickCounter >> 32) ^ *(u32 *) macBytes);
     buffer->mTickOverflowMacAddressVblankAndGxStat = buffer->mTickOverflowMacAddressVblankAndGxStat ^ reg_G3X_GXSTAT;
     buffer->mRealTimeClockFirstWord = *OFFSET_PTR(u32, work, 0x1e8);
     buffer->mClockSecond = *OFFSET_PTR(u32, work, 0x1ec);

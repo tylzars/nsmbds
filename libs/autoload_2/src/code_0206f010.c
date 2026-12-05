@@ -52,8 +52,8 @@ void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err) {
     if (err == 0) {
         return;
     }
-    f = (CARDiCommon *) (&data_020962e0);
-    d = &data_020962e0;
+    f = (CARDiCommon *) (&cardi_common);
+    d = &cardi_common;
     f->mFlag &= ~0x20;
     e = f->mCurTh;
     OS_WakeupThreadDirect(e);
@@ -61,7 +61,7 @@ void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err) {
 
 void CARDi_TaskThread(void *arg) {
     u32 f = 0;
-    CARDiCommon *d = &data_020962e0;
+    CARDiCommon *d = &cardi_common;
     u32 g;
     while (1) {
         g = OS_DisableInterrupts();
@@ -129,7 +129,7 @@ s32 CARDi_Request(CARDiCommon *common, u32 reqType, s32 retryCount) {
 }
 
 s32 CARDi_ReadFromCache(CARDRomStat *romStat) {
-    CARDiCommon *d = &data_020962e0;
+    CARDiCommon *d = &cardi_common;
     u32 b = (u32) d->mSrc & -512;
     u32 c;
     u32 e;

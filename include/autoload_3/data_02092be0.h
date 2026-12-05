@@ -4,9 +4,9 @@
 #include "code_0205d4b0.h"
 #include "code_02055adc.h"
 
-extern u32 data_02092be0;
-extern u32 data_02092be4;
-extern u32 data_02092be8;
+extern u32 sCaptureLock;
+extern u32 sAlarmLock;
+extern u32 sChannelLock;
 extern NNSFndList data_02092bec;
 extern NNSFndList data_02092bf8;
-extern NNSSndSeqPlayer data_02092c04[16];
+extern NNSSndSeqPlayer sSeqPlayer[16];

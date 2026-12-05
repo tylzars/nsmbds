@@ -25,7 +25,7 @@ void OSi_RescheduleThread(void) {
     Unk020942b4 *c;
 
     c = &data_020942b4;
-    if (data_020942a0 != 0) {
+    if (OSi_RescheduleCount != 0) {
         return;
     }
     if (c->mUnk_02 != 0 || OS_GetProcMode() == 18) {

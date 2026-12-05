@@ -12,11 +12,11 @@ extern void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8
 
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 OverlaySignatures[];
-extern Unk0206ae18 data_02043378;
+extern Unk0206ae18 SDK_OVERLAY_DIGEST_END;
 
 extern u8 data_02084870[];
-u8 *data_02085724 = data_02084870;
-u32 data_02085728 = 0x40;
+u8 *fsi_digest_key_ptr = data_02084870;
+u32 fsi_digest_key_len = 0x40;
 
 u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {
     u8 d[0x14];
@@ -24,8 +24,8 @@ u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {
     u32 f;
     u32 *g;
     MI_CpuFill8(d, 0, 0x14);
-    MI_CpuCopy8(data_02085724, e, data_02085728);
-    DGT_Hash2CalcHmac(d, data, size, e, data_02085728);
+    MI_CpuCopy8(fsi_digest_key_ptr, e, fsi_digest_key_len);
+    DGT_Hash2CalcHmac(d, data, size, e, fsi_digest_key_len);
     f = 0;
     g = (u32 *) d;
     do {
@@ -48,7 +48,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         c = 0;
         if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
-            if (info->mId < (&data_02043378 - OverlaySignatures)) {
+            if (info->mId < (&SDK_OVERLAY_DIGEST_END - OverlaySignatures)) {
                 c = FSi_CompareDigest(&OverlaySignatures[info->mId], info->mRamAddress, b);
             }
         }

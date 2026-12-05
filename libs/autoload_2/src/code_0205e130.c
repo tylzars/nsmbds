@@ -29,7 +29,7 @@ extern s32 _u32_div_f(s32 a, s32 b);
 extern void SND_SetupChannelPcm(s32 a, s32 b, const void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j);
 extern void SND_SetupCapture(s32 a, s32 b, void *c, s32 d, s32 e, s32 f, s32 g);
 
-extern s32 data_027e038c;
+extern s32 sIsThreadCreated;
 extern s32 data_027e0390;
 extern u8 data_027e0434[1024];
 
@@ -39,7 +39,7 @@ void func_0205e130(void) {
     Unk0205e464 *g;
 
     while (1) {
-        OS_ReceiveMessage(&data_02093550, (OSMessage *) &m, 1);
+        OS_ReceiveMessage(&sMesgQ, (OSMessage *) &m, 1);
         q = m;
         DC_InvalidateRange(q->mUnk_0c, q->mUnk_04);
         DC_InvalidateRange(q->mUnk_10, q->mUnk_04);
@@ -60,14 +60,14 @@ void AlarmCallback(Unk0205e464 *arg) {
     p = (u8 *) arg->mUnk_0c + off;
     q = (u8 *) arg->mUnk_10 + off;
 
-    if (data_027e038c != 0) {
+    if (sIsThreadCreated != 0) {
         data_020935e4[data_027e0390].mUnk_00 = arg;
         e = &data_020935e4[data_027e0390];
         e->mUnk_04 = n;
         e->mUnk_08 = off;
         e->mUnk_0c = p;
         e->mUnk_10 = q;
-        OS_SendMessage(&data_02093550, e, 0);
+        OS_SendMessage(&sMesgQ, e, 0);
         data_027e0390++;
         if (data_027e0390 >= 8) {
             data_027e0390 = 0;
@@ -84,7 +84,7 @@ void AlarmCallback(Unk0205e464 *arg) {
 }
 
 void NNSi_SndCaptureEndSleep(void) {
-    Unk0205e464 *g = &data_02093590;
+    Unk0205e464 *g = &sCapParam;
 
     if (g->mUnk_00 == 0) {
         return;
@@ -98,7 +98,7 @@ void NNSi_SndCaptureEndSleep(void) {
 }
 
 void NNSi_SndCaptureBeginSleep(void) {
-    Unk0205e464 *g = &data_02093590;
+    Unk0205e464 *g = &sCapParam;
     s32 r;
 
     if (g->mUnk_00 == 0) {
@@ -111,7 +111,7 @@ void NNSi_SndCaptureBeginSleep(void) {
 }
 
 void NNSi_SndCaptureStop(void) {
-    Unk0205e464 *g = &data_02093590;
+    Unk0205e464 *g = &sCapParam;
     s32 f;
     s32 r;
 
@@ -124,7 +124,7 @@ void NNSi_SndCaptureStop(void) {
         r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
-        while (OS_ReceiveMessage(&data_02093550, NULL, 0) != 0) {
+        while (OS_ReceiveMessage(&sMesgQ, NULL, 0) != 0) {
         }
     }
     if (g->mUnk_28 != 0) {
@@ -155,7 +155,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 form
     s32 r7;
     s32 r6 = -1;
     u32 r5;
-    Unk0205e464 *t = &data_02093590;
+    Unk0205e464 *t = &sCapParam;
 
     DC_FlushRange(left, length);
     DC_FlushRange(right, length);
@@ -234,7 +234,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 form
 }
 
 void NNSi_SndCaptureMain(void) {
-    Unk0205e464 *g = &data_02093590;
+    Unk0205e464 *g = &sCapParam;
     NNSSndFader *f;
     s32 t;
 
@@ -259,26 +259,26 @@ void NNSi_SndCaptureMain(void) {
 }
 
 void NNSi_SndCaptureInit(void) {
-    data_027e038c = 0;
-    data_02093590.mUnk_00 = 0;
+    sIsThreadCreated = 0;
+    sCapParam.mUnk_00 = 0;
 }
 
 void NNS_SndCaptureCreateThread(s32 a) {
-    if (data_027e038c != 0) {
+    if (sIsThreadCreated != 0) {
         return;
     }
     data_027e0390 = 0;
-    OS_InitMessageQueue(&data_02093550, data_02093570, 8);
+    OS_InitMessageQueue(&sMesgQ, data_02093570, 8);
     OS_CreateThread(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + 1024, 1024, a);
-    data_027e038c = 1;
+    sIsThreadCreated = 1;
     OS_WakeupThreadDirect(&data_02093684);
 }
 
 void NNS_SndCaptureStopEffect(void) {
-    if (data_02093590.mUnk_00 == 0) {
+    if (sCapParam.mUnk_00 == 0) {
         return;
     }
-    if (data_02093590.mUnk_04 != 1) {
+    if (sCapParam.mUnk_04 != 1) {
         return;
     }
     NNSi_SndCaptureStop();
@@ -288,7 +288,7 @@ s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s
                               void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate, void *interval),
                               void *arg) {
     NNS_SndCaptureStopEffect();
-    if (data_02093590.mUnk_00 != 0) {
+    if (sCapParam.mUnk_00 != 0) {
         return 0;
     }
     MIi_CpuClear32(0, buffer, bufSize);
@@ -298,7 +298,7 @@ s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s
 }
 
 OSMessage data_02093570[8];
-OSMessageQueue data_02093550;
-Unk0205e464 data_02093590;
+OSMessageQueue sMesgQ;
+Unk0205e464 sCapParam;
 Unk0205e19c data_020935e4[8];
 OSThread data_02093684;

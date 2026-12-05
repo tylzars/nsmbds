@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern u16 data_020945d4;
-extern vu16 data_020945d8;
-extern u32 data_020945dc;
-extern u16 data_020945e0[9];
+extern u16 OSi_IsInitReset;
+extern vu16 OSi_IsResetOccurred;
+extern u32 OSi_vramExclusive;
+extern u16 OSi_vramLockId[9];

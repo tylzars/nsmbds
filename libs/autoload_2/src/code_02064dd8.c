@@ -84,9 +84,9 @@ void OS_InitThread(void) {
     data_020942b4.mUnk_02 = 0;
     *((Unk020942b4 **) (((OSSystemWork *) 0x027ffc00)->mUnk_398 + 8)) = &data_020942b4;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&data_020942c4, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + 200, 200, 31);
-    data_020942c4.mPriority = 32;
-    data_020942c4.mState = 1;
+    OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) func_01ffa7d8, 0, data_02094444 + 200, 200, 31);
+    OSi_IdleThread.mPriority = 32;
+    OSi_IdleThread.mState = 1;
 }
 
 void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u32 stackSize, u32 prio) {
@@ -131,8 +131,8 @@ void OS_ExitThread(void) {
 }
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
-    if (data_0209429c != 0) {
-        ThreadInitContext(thread, OSi_ExitThread, data_0209429c);
+    if (OSi_StackForDestructor != 0) {
+        ThreadInitContext(thread, OSi_ExitThread, OSi_StackForDestructor);
         thread->mR0 = arg;
         thread->mCpsr |= 0x80;
         thread->mState = 1;
@@ -235,7 +235,7 @@ s32 OS_SetThreadPriority(OSThread *thread, u32 prio) {
         d = c;
         c = c->mNext;
     }
-    if (c == 0 || c == &data_020942c4) {
+    if (c == 0 || c == &OSi_IdleThread) {
         OS_RestoreInterrupts(e);
         return 0;
     }
@@ -271,10 +271,10 @@ u32 OS_DisableScheduler(void) {
     u32 b;
     u32 c = OS_DisableInterrupts();
 
-    a = data_020942a0;
+    a = OSi_RescheduleCount;
     if (a < 0xffffffff) {
         b = a;
-        data_020942a0 = a + 1;
+        OSi_RescheduleCount = a + 1;
     }
     OS_RestoreInterrupts(c);
     return b;
@@ -286,10 +286,10 @@ u32 OS_EnableScheduler(void) {
     u32 c = OS_DisableInterrupts();
 
     b = 0;
-    a = data_020942a0;
+    a = OSi_RescheduleCount;
     if (a != 0) {
         b = a;
-        data_020942a0 = a - 1;
+        OSi_RescheduleCount = a - 1;
     }
     OS_RestoreInterrupts(c);
     return b;

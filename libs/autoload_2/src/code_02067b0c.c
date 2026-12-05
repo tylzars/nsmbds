@@ -11,18 +11,18 @@ void SND_Init(void) {
         return;
     }
     data_020945f4 = 1;
-    OS_InitMutex(&data_020945f8);
+    OS_InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }
 
 void SNDi_LockMutex(void) {
-    OS_LockMutex(&data_020945f8);
+    OS_LockMutex(&sSndMutex);
 }
 
 void SNDi_UnlockMutex(void) {
-    OS_UnlockMutex(&data_020945f8);
+    OS_UnlockMutex(&sSndMutex);
 }
 
 u32 data_020945f4;
-OSMutex data_020945f8;
+OSMutex sSndMutex;

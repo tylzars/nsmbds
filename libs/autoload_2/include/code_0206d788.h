@@ -17,7 +17,7 @@ typedef struct Unk0206d788 {
     /* 1c */ void (*mUnk_1c)(void);
 } Unk0206d788;
 
-extern Unk0206d788 data_0209623c;
+extern Unk0206d788 rtcWork;
 
 void RtcCommonCallback(s32 tag, u32 data, s32 err);
 

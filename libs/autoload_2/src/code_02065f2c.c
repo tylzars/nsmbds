@@ -1,6 +1,6 @@
 #include "code_02065f2c.h"
 
-extern s32 data_02094510;
+extern s32 OSi_MainExArenaEnabled;
 extern u8 data_027e0000[];
 extern u8 data_00000000[];
 extern u8 data_00000600[];
@@ -12,7 +12,7 @@ void *OS_GetInitArenaHi(s32 id) {
             return (void *) 0x023e0000;
 
         case 2:
-            if (data_02094510 == 0 || (OS_GetConsoleType() & 3) == 1) {
+            if (OSi_MainExArenaEnabled == 0 || (OS_GetConsoleType() & 3) == 1) {
                 return NULL;
             }
             return (void *) 0x2700000;

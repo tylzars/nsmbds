@@ -78,11 +78,11 @@ void PXI_InitFifo(void) {
     OSSystemWork *w = (OSSystemWork *) 0x027ffc00;
 
     s = OS_DisableInterrupts();
-    if (data_020960e4 == 0) {
-        data_020960e4 = 1;
+    if (FifoCtrlInit == 0) {
+        FifoCtrlInit = 1;
         w->mPxiHandleChecker[0] = 0;
         for (i = 0; i < 32; i++) {
-            data_027e0394[i] = 0;
+            FifoRecvCallbackTable[i] = 0;
         }
         reg_PXI_SUBP_FIFO_CNT = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
@@ -113,7 +113,7 @@ void PXI_SetFifoRecvCallback(s32 fifotag, void (*callback)(u32 fifotag, u32 call
     u32 s = OS_DisableInterrupts();
     OSSystemWork *w = (OSSystemWork *) 0x027ffc00;
 
-    data_027e0394[fifotag] = (void (*)(u32, u32, u32)) callback;
+    FifoRecvCallbackTable[fifotag] = (void (*)(u32, u32, u32)) callback;
     if (callback != 0) {
         w->mPxiHandleChecker[0] |= 1 << fifotag;
     } else {

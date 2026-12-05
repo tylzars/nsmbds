@@ -7,10 +7,10 @@ s32 SND_GetCurrentCommandTag(void) {
     u32 r;
     u32 s = OS_DisableInterrupts();
 
-    if (data_02094618 == 0) {
+    if (sReserveList == 0) {
         r = data_02094614;
     } else {
-        r = data_02094630;
+        r = sCurrentTag;
     }
     OS_RestoreInterrupts(s);
     return r;
@@ -40,7 +40,7 @@ s32 SND_CountFreeCommand(void) {
     u32 s = OS_DisableInterrupts();
 
     n = 0;
-    p = data_02094610;
+    p = sFreeList;
     while (p != 0) {
         n++;
         p = p->mNext;
@@ -55,7 +55,7 @@ s32 SND_CountReservedCommand(void) {
     u32 s = OS_DisableInterrupts();
 
     n = 0;
-    p = data_02094618;
+    p = sReserveList;
     while (p != 0) {
         n++;
         p = p->mNext;

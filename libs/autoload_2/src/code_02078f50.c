@@ -8,7 +8,7 @@
 #include "code_0207a13c.h"
 #include "code_02065cb0.h"
 
-extern Unk02078f50 *data_02098048;
+extern Unk02078f50 *p_mbi_param;
 extern Unk0209804c *data_0209804c;
 extern Unk02098060 data_02098060;
 #include "autoload_3/data_02098040.h"
@@ -21,10 +21,10 @@ extern void func_020045ec(void);
 extern void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 
 extern u16 data_0208576c[];
-u16 data_02085760 __attribute__((aligned(4))) = 0xffff;
-u16 data_0208575c __attribute__((aligned(4))) = 0x28;
-u16 data_02085758 __attribute__((aligned(4))) = 0x28;
-u16 data_02085754 __attribute__((aligned(4))) = 0xffff;
+u16 mbi_life_table_no __attribute__((aligned(4))) = 0xffff;
+u16 mbi_life_mp __attribute__((aligned(4))) = 0x28;
+u16 mbi_life_cam __attribute__((aligned(4))) = 0x28;
+u16 mbi_life_frame __attribute__((aligned(4))) = 0xffff;
 u16 *data_02085764 = data_0208576c;
 
 void func_02078f50(WirelessMessage *a) {
@@ -33,7 +33,7 @@ void func_02078f50(WirelessMessage *a) {
     s32 e;
     Unk02078f50E *c;
 
-    b = data_02098048;
+    b = p_mbi_param;
     switch (a->mCommand) {
         case 0:
             if (a->mResultCode != 0) {
@@ -41,7 +41,7 @@ void func_02078f50(WirelessMessage *a) {
                 return;
             }
             b->mUnk_51c(21, a);
-            func_02078384(29, WM_SetLifeTime(func_02078f50, data_02085760, data_02085758, data_02085754, data_0208575c));
+            func_02078384(29, WM_SetLifeTime(func_02078f50, mbi_life_table_no, mbi_life_cam, mbi_life_frame, mbi_life_mp));
             return;
         case 29:
             if (a->mResultCode != 0) {
@@ -86,7 +86,7 @@ void func_02078f50(WirelessMessage *a) {
                             f[e].mUnk_c0.mGameInfo = a->mGameInfo;
                             c = &b->mUnk_600[e];
                             DC_InvalidateRange(c, 0xc0);
-                            MI_DmaCopy16(data_02098040, b->mUnk_440, c, 0xc0);
+                            MI_DmaCopy16(WM_DMA_NO, b->mUnk_440, c, 0xc0);
                             b->mUnk_5ec = e;
                             goto done;
                         }
@@ -97,7 +97,7 @@ void func_02078f50(WirelessMessage *a) {
                         MIi_CpuCopy16(a, &c->mUnk_c0, 0xb8);
                         c = &b->mUnk_600[e];
                         DC_InvalidateRange(c, 0xc0);
-                        MI_DmaCopy16(data_02098040, b->mUnk_440, c, 0xc0);
+                        MI_DmaCopy16(WM_DMA_NO, b->mUnk_440, c, 0xc0);
                         b->mUnk_5ec = e;
                     }
                 done:
@@ -202,7 +202,7 @@ void func_02078f50(WirelessMessage *a) {
                 return;
             }
             b->mUnk_52a = 0;
-            data_02098048->mUnk_528 = 0;
+            p_mbi_param->mUnk_528 = 0;
             func_02078384(2, WM_End(func_02078f50));
             return;
         case 2:

@@ -2,18 +2,18 @@
 #include "code_02065e18.h"
 #include "code_02065e40.h"
 
-extern s32 data_0209450c;
-extern s32 data_02094510;
+extern s32 OSi_Initialized;
+extern s32 OSi_MainExArenaEnabled;
 extern void *OS_GetInitArenaHi(s32 id);
 extern u32 OS_GetConsoleType(void);
 extern void OS_SetProtectionRegion1(u32 a);
 extern void OS_SetProtectionRegion2(u32 a);
 
 void OS_InitArena(void) {
-    if (data_0209450c != 0) {
+    if (OSi_Initialized != 0) {
         return;
     }
-    data_0209450c = 1;
+    OSi_Initialized = 1;
     OS_SetArenaHi(0, OS_GetInitArenaHi(0));
     OS_SetArenaLo(0, OS_GetInitArenaLo(0));
     OS_SetArenaLo(2, 0);
@@ -31,7 +31,7 @@ void OS_InitArena(void) {
 void OS_InitArenaEx(void) {
     OS_SetArenaHi(2, OS_GetInitArenaHi(2));
     OS_SetArenaLo(2, OS_GetInitArenaLo(2));
-    if (data_02094510 != 0 && (OS_GetConsoleType() & 3) != 1) {
+    if (OSi_MainExArenaEnabled != 0 && (OS_GetConsoleType() & 3) != 1) {
         return;
     }
     OS_SetProtectionRegion1(0x0200002b);

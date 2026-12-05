@@ -16,27 +16,27 @@ void SND_CommandInit(void) {
     s32 i;
 
     InitPXI();
-    data_02094610 = data_020948e0;
+    sFreeList = data_020948e0;
     for (i = 0; i < 255; i++) {
         data_020948e0[i].mNext = &data_020948e0[i + 1];
     }
     data_020948e0[255].mNext = 0;
-    data_02094620 = &data_020948e0[255];
-    data_02094618 = 0;
-    data_0209461c = 0;
-    data_0209462c = 0;
-    data_02094624 = 0;
+    sFreeListEnd = &data_020948e0[255];
+    sReserveList = 0;
+    sReserveListEnd = 0;
+    sWaitingCommandListCount = 0;
+    sWaitingCommandListQueue = 0;
     data_02094628 = 0;
-    data_02094630 = 1;
+    sCurrentTag = 1;
     data_02094614 = 0;
-    data_020960e0 = (Unk02068474 *) data_02094660;
+    SNDi_SharedWork = (Unk02068474 *) data_02094660;
     SNDi_InitSharedWork((SNDSharedWork *)data_02094660);
     c = SND_AllocCommand(1);
     if (c == 0) {
         return;
     }
     c->mId = 29;
-    c->mArg[0] = (u32) data_020960e0;
+    c->mArg[0] = (u32) SNDi_SharedWork;
     SND_PushCommand(c);
     SND_FlushCommand(1);
 }
@@ -60,11 +60,11 @@ SNDCommand *SND_RecvCommandReply(u32 flags) {
             return 0;
         }
     }
-    i = data_02094624;
-    n = data_02094634[i];
-    data_02094624 = i + 1;
+    i = sWaitingCommandListQueue;
+    n = sWaitingCommandListQueueRead[i];
+    sWaitingCommandListQueue = i + 1;
     if (i + 1 > 8) {
-        data_02094624 = 0;
+        sWaitingCommandListQueue = 0;
     }
     l = n;
     if (n->mNext != 0) {
@@ -72,13 +72,13 @@ SNDCommand *SND_RecvCommandReply(u32 flags) {
             l = l->mNext;
         } while (l->mNext != 0);
     }
-    if (data_02094620 != 0) {
-        data_02094620->mNext = n;
+    if (sFreeListEnd != 0) {
+        sFreeListEnd->mNext = n;
     } else {
-        data_02094610 = n;
+        sFreeList = n;
     }
-    data_02094620 = l;
-    data_0209462c = data_0209462c - 1;
+    sFreeListEnd = l;
+    sWaitingCommandListCount = sWaitingCommandListCount - 1;
     data_02094614 = data_02094614 + 1;
     OS_RestoreInterrupts(s);
     return n;

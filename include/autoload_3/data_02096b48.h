@@ -2,6 +2,6 @@
 
 #include "types.h"
 #include "code_020657f0.h"
-extern u16 data_02096b48;
-extern OSMessageQueue data_02096b50;
+extern u16 wmInitialized;
+extern OSMessageQueue bufMsgQ;
 extern OSMessage data_02096b70[10];
