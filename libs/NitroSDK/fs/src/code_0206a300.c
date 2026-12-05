@@ -108,11 +108,11 @@ u32 FS_WaitAsync(FSFile *file) {
         if (needsRun) {
             file->mStat |= FILE_STAT_SYNC;
             do {
-                OS_SleepThread((Unk02065528 *)&file->mQueue);
+                OS_SleepThread((OSThreadQueue *)&file->mQueue);
             } while ((file->mStat & FILE_STAT_STARTED) == 0);
         } else {
             do {
-                OS_SleepThread((Unk02065528 *)&file->mQueue);
+                OS_SleepThread((OSThreadQueue *)&file->mQueue);
             } while (((file->mStat & FILE_STAT_BUSY) ? 1 : 0) != 0);
         }
     }

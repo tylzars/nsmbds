@@ -14,7 +14,7 @@ s64 FX_InvFx64c(s32 a, s32 b) {
     return reg_CP_DIV_RESULT;
 }
 
-s32 func_01ffc968(s32 a) {
-    FX_InvAsync(a);
+s32 FX_Inv(s32 denom) {
+    FX_InvAsync(denom);
     return FX_GetDivResult();
 }

@@ -80,7 +80,7 @@ void func_0205bc54(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
 void func_0205bca8(const NNSG3dResTex *a, const u32 *b, NNSG3dMatAnmResult *c);
 void func_0205bd90(Unk0205bd90 *a, Unk0205bd90B *b, Unk0205bd90C *c);
 void func_0205be40(u32 *a, Unk0205be40B *b, u32 c);
-void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *a, void *b, Unk0205be80C *c);
+void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl);
 
 #ifdef __cplusplus
 }

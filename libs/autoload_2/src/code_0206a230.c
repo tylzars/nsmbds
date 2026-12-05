@@ -4,12 +4,12 @@
 
 extern FileCommandData data_020960ec;
 
-u32 FS_ChangeDir(const u8 *a) {
+u32 FS_ChangeDir(const u8 *path) {
     FSFile b;
     FileCommandData c;
 
     FS_InitFile(&b);
-    if (FSi_FindPath(&b, a, 0, &c) == 0) {
+    if (FSi_FindPath(&b, path, 0, &c) == 0) {
         return 0;
     }
     data_020960ec = c;

@@ -12,7 +12,7 @@ void OS_InitAlarm(void);
 void OS_InitVAlarm(void);
 void func_020666a8(u32 a);
 void func_02066728(u32 a);
-void OSi_CommonCallback(u32 a, u32 b);
+void OSi_CommonCallback(u32 tag, u32 data);
 void OS_InitReset(void);
 
 #ifdef __cplusplus

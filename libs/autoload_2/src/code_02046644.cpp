@@ -463,8 +463,8 @@ u32 func_020471a0(u32 a, u8 *b) {
     return 0;
 }
 
-typedef struct Unk02065528 Unk02065528;
-extern void OS_SleepThread(Unk02065528 *a);
+typedef struct OSThreadQueue OSThreadQueue;
+extern void OS_SleepThread(OSThreadQueue *a);
 extern s32 func_0207ce20(struct Unk0207ce20 *a);
 extern u64 OS_GetTick(void);
 extern u32 OS_GetTickLo(void);
@@ -472,10 +472,10 @@ extern void func_020480a4(void);
 extern void func_0204a7bc(void);
 extern void func_0204a8b0(void);
 extern s32 func_02070504(s32 a);
-extern s32 OS_IsThreadTerminated(struct Unk02064dd8 *a);
-extern void OS_WakeupThreadDirect(struct Unk02064dd8 *a);
-extern void OS_JoinThread(struct Unk02064dd8 *a);
-extern void func_020651e4(struct Unk02064dd8 *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
+extern s32 OS_IsThreadTerminated(struct OSThread *thread);
+extern void OS_WakeupThreadDirect(struct OSThread *thread);
+extern void OS_JoinThread(struct OSThread *thread);
+extern void func_020651e4(struct OSThread *a, void (*b)(u32), u32 c, u8 *d, u32 e, u32 f);
 typedef struct Unk02048890 Unk02048890;
 typedef struct Unk02048890N Unk02048890N;
 extern void func_020491b4(Unk02048890 *a, Unk02048890N *b, u32 c);
@@ -779,12 +779,12 @@ void func_02047c90(u16 *a) {
 void func_02047cac(void) {
     u8 *p = (u8 *)&data_0208c3c0;
 
-    if (OS_IsThreadTerminated((Unk02064dd8 *) (p + 0x400)) == 0) {
+    if (OS_IsThreadTerminated((OSThread *) (p + 0x400)) == 0) {
         p += 0x400;
         do {
-            OS_WakeupThreadDirect((struct Unk02064dd8 *) p);
-            OS_JoinThread((Unk02064dd8 *) p);
-        } while (OS_IsThreadTerminated((Unk02064dd8 *) p) == 0);
+            OS_WakeupThreadDirect((struct OSThread *) p);
+            OS_JoinThread((OSThread *) p);
+        } while (OS_IsThreadTerminated((OSThread *) p) == 0);
     }
 }
 
@@ -816,7 +816,7 @@ void func_02047d48(void *a) {
         }
         OS_RestoreInterrupts(s);
         if (r->mUnk_80 == 1) {
-            func_0206a7e4(&r->mUnk_38, r->mUnk_90, r->mUnk_94);
+            FS_CreateFileFromRom(&r->mUnk_38, r->mUnk_90, r->mUnk_94);
             for (i = 0; i < 2; i++) {
                 r->mUnk_a4[i] = i * 0x400;
                 func_0206a2f0(&r->mUnk_38, r->mUnk_c0[i], 0x400);
@@ -1776,7 +1776,7 @@ void func_020496c0(FSFile *a, s32 b) {
     c = a == 0;
     d = !c && b != 0;
     FS_InitFile(&f);
-    func_0206a7e4(&f, 0, 0x7fffffff);
+    FS_CreateFileFromRom(&f, 0, 0x7fffffff);
     if (c) {
         s = 0;
         o = s;
@@ -2176,7 +2176,7 @@ extern s32 func_02075cd8(s32 a);
 extern void func_020785e8(u32 a);
 extern s32 func_020788a4(u16 a);
 extern u32 func_02078bdc(s32 a, s32 b);
-extern s32 func_02078cf0(u32 a, struct Unk02078cf0 *b, u32 c, u32 d, u32 e);
+extern s32 MB_Init(u32 buffer, struct MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 
 #include "autoload_3/data_0208b788.h"
 #include "autoload_3/data_0208c7c0.h"
@@ -2464,7 +2464,7 @@ void func_0204a640(s32 a, s32 b) {
     data_0208b838.mUnk_0a = x.mUnk_16[5];
     data_0208b838.mUnk_0c = x.mUnk_16[6];
     data_0208b7b0 = func_02045040(data_0208b7fc, 0xc000, 32);
-    if (func_02078cf0((u32) data_0208b7b0, (Unk02078cf0 *) &x, a, b, 1) != 0) {
+    if (MB_Init((u32) data_0208b7b0, (MBUserInfo *) &x, a, b, 1) != 0) {
         func_020045ec();
     }
     func_02078bdc(0x100, 3);
@@ -3141,7 +3141,7 @@ u16 func_0204ae54(u16 a) {
 }
 
 extern u32 func_0206e644(void);
-extern void func_0206df8c(u16 a);
+extern void CARD_LockBackup(u16 lockId);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
 extern s32 func_02070f0c(void (*a)(void *), void *b, u16 c, u32 d, u16 e, u16 f);
@@ -3184,7 +3184,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         return 1;
     }
     h = 0;
-    func_0206df8c(g);
+    CARD_LockBackup(g);
     if (CARDi_RequestStreamCommand((u32) (c), (u32) d, 10, h, (void*) (0), 0, 6, 1, 0) != 1 ||
         CARDi_RequestStreamCommand((u32) (c + 10), (u32) a, b, h, (void*) (0), 0, 6, 1, 0) != 1) {
         h = 1;
@@ -3220,7 +3220,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
             }
         }
     }
-    func_0206df8c(g);
+    CARD_LockBackup(g);
     h = e + c;
     if (CARDi_RequestStreamCommand((u32) (h), (u32) d, 10, 0, (void*) (0), 0, 6, 1, 0) != 1 ||
         CARDi_RequestStreamCommand((u32) (h + 10), (u32) a, b, 0, (void*) (0), 0, 6, 1, 0) != 1) {
@@ -3249,7 +3249,7 @@ u32 func_0204c114(u8 *a, u32 b, u32 c) {
         s = (u16)(s ^ (a[n] & 0xff));
     }
     if (s == j) {
-        func_0206df8c(g);
+        CARD_LockBackup(g);
         CARDi_RequestStreamCommand((u32) ((s32) d), c, 10, 0, (void*) (0), 0, 8, 10, 2);
         CARDi_RequestStreamCommand((u32) a, c + 10, b, 0, (void*) (0), 0, 8, 10, 2);
         func_0206df7c(g);

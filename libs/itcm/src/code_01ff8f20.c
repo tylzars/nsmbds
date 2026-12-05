@@ -4,21 +4,21 @@
 void func_01ff9010(void);
 void NNS_G3dGeWaitSendDL(void);
 
-void func_01ff8f20(u32 a, const void *b, u32 c) {
+void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount) {
     Unk02092bb0 *d;
     u32 e;
 
     d = data_02092bb0;
     if (d != 0) {
-        if (data_02092bb4 != 0 && d->mUnk_00 + 1 + c <= 0xc0) {
+        if (data_02092bb4 != 0 && d->mUnk_00 + 1 + parameterCount <= 0xc0) {
             e = d->mUnk_00;
             d->mUnk_00 = e + 1;
-            data_02092bb0->mUnk_04[e] = a;
-            if (c == 0) {
+            data_02092bb0->mUnk_04[e] = command;
+            if (parameterCount == 0) {
                 return;
             }
-            MIi_CpuCopyFast(b, &data_02092bb0->mUnk_04[data_02092bb0->mUnk_00], c * 4);
-            data_02092bb0->mUnk_00 += c;
+            MIi_CpuCopyFast(parameters, &data_02092bb0->mUnk_04[data_02092bb0->mUnk_00], parameterCount * 4);
+            data_02092bb0->mUnk_00 += parameterCount;
             return;
         }
         if (d->mUnk_00 != 0) {
@@ -29,6 +29,6 @@ void func_01ff8f20(u32 a, const void *b, u32 c) {
     } else if (data_02092bb4 != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    reg_G3X_GXFIFO = a;
-    MIi_CpuSend32(b, (void *) &reg_G3X_GXFIFO, c * 4);
+    reg_G3X_GXFIFO = command;
+    MIi_CpuSend32(parameters, (void *) &reg_G3X_GXFIFO, parameterCount * 4);
 }

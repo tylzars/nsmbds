@@ -57,13 +57,13 @@ typedef struct Unk0206fae4 {
 
 s32 WMi_CheckIdle(void);
 s32 WMi_CheckInitialized(void);
-Unk0206f9e4 *func_0206fa5c(void);
-s32 func_0206fa6c(void *a, u32 b);
-s32 func_0206fae4(u32 a, u16 b, ...);
-Unk0206fae4 *func_0206fb9c(void);
+Unk0206f9e4 *WMi_GetSystemWork(void);
+s32 WMi_SendCommandDirect(void *data, u32 length);
+s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
+Unk0206fae4 *WmGetCommandBuffer4Arm7(void);
 void WMi_SetCallbackTable(u32 a, void (*b)(void *));
 s32 WM_Finish(void);
-s32 func_0206fc9c(void *a, u16 b, u32 c);
+s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize);
 s32 WM_Init(void *a, u16 b);
 u16 WM_GetNextTgid(void);
 

@@ -7,20 +7,12 @@
 extern "C" {
 #endif
 
-struct Unk02065a28 {
-    /* 00 */ Unk02065528 mUnk_00;
-    /* 08 */ Unk02064dd8 *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ Unk02065a28 *mUnk_10;
-    /* 14 */ Unk02065a28 *mUnk_14;
-};
-
-void OSi_DequeueItem(Unk02064dd8 *a, Unk02065a28 *b);
-void OSi_EnqueueTail(Unk02064dd8 *a, Unk02065a28 *b);
-s32 OS_TryLockMutex(Unk02065a28 *a);
-void OSi_UnlockAllMutex(Unk02064dd8 *a);
-void OS_UnlockMutex(Unk02065a28 *a);
-void OS_LockMutex(Unk02065a28 *a);
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
+s32 OS_TryLockMutex(OSMutex *mutex);
+void OSi_UnlockAllMutex(OSThread *thread);
+void OS_UnlockMutex(OSMutex *mutex);
+void OS_LockMutex(OSMutex *mutex);
 
 #ifdef __cplusplus
 }

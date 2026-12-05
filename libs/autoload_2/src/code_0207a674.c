@@ -24,8 +24,8 @@ extern s32 _s32_div_f(s32 a, s32 b);
 extern void _Z13func_020045ecv(void);
 
 extern void OS_ExitThread(void);
-extern u16 func_02064080(OSLockWord *a);
-extern s32 func_02064120(u16 a);
+extern u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
+extern s32 OS_TryLockCartridge(u16 lockID);
 extern s32 OS_UnLockCartridge(u16 a);
 extern void DC_WaitWriteBufferEmpty(void);
 extern u16 WM_GetAllowedChannel(void);
@@ -37,48 +37,48 @@ extern void func_02077a34(void);
 extern void func_02078358(u32 a, u32 b);
 extern void func_02078374(void *a);
 
-void func_0207a674(Unk0207a674 *a) {
+void MBi_TaskThread(Unk0207a674 *argument) {
     Unk0207a674Q *q;
     u32 e;
     u32 f;
     u32 g;
     u32 h;
-    void (*cb)(Unk0207a674Q *a);
+    void (*cb)(Unk0207a674Q *argument);
 
     while (1) {
         e = OS_DisableInterrupts();
-        if (a->mUnk_c0 == 0) {
+        if (argument->mUnk_c0 == 0) {
             do {
-                OS_SetThreadPriority(&a->mUnk_00, 0);
-                OS_SleepThread((Unk02065528 *)0);
-            } while (a->mUnk_c0 == 0);
+                OS_SetThreadPriority(&argument->mUnk_00, 0);
+                OS_SleepThread((OSThreadQueue *)0);
+            } while (argument->mUnk_c0 == 0);
         }
-        q = a->mUnk_c0;
-        a->mUnk_c0 = a->mUnk_c0->mUnk_00;
-        OS_SetThreadPriority(&a->mUnk_00, q->mUnk_04 >> 1);
+        q = argument->mUnk_c0;
+        argument->mUnk_c0 = argument->mUnk_c0->mUnk_00;
+        OS_SetThreadPriority(&argument->mUnk_00, q->mUnk_04 >> 1);
         OS_RestoreInterrupts(e);
         if (q->mUnk_08 != 0) {
             q->mUnk_08(q);
         }
         f = OS_DisableInterrupts();
         cb = q->mUnk_0c;
-        g = OS_GetThreadPriority(&a->mUnk_00);
-        if (a->mUnk_c0 == 0) {
+        g = OS_GetThreadPriority(&argument->mUnk_00);
+        if (argument->mUnk_c0 == 0) {
             h = 0;
-        } else if (g < (a->mUnk_c0->mUnk_04 >> 1)) {
-            h = a->mUnk_c0->mUnk_04 >> 1;
+        } else if (g < (argument->mUnk_c0->mUnk_04 >> 1)) {
+            h = argument->mUnk_c0->mUnk_04 >> 1;
         } else {
             h = g;
         }
         if (h != g) {
-            OS_SetThreadPriority(&a->mUnk_00, h);
+            OS_SetThreadPriority(&argument->mUnk_00, h);
         }
         q->mUnk_00 = 0;
         q->mUnk_04 = q->mUnk_04 & ~1;
         if (cb != 0) {
             cb(q);
         }
-        if (q == &a->mUnk_c4) {
+        if (q == &argument->mUnk_c4) {
             break;
         }
         OS_RestoreInterrupts(f);
@@ -140,31 +140,31 @@ void func_0207a860(void) {
         MI_CpuCopy8(data_02098088->mUnk_05c4, l.mUnk_04, 22);
         m.mUnk_00 = 7;
         m.mUnk_02 = func_0207c2b4(m.mUnk_03, &l);
-        if (func_0207c318(&m, data_02098088->mUnk_04a0) == 0) {
+        if (MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0) == 0) {
             return;
         }
         func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 7:
         m.mUnk_00 = 8;
-        func_0207c318(&m, data_02098088->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
         func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 9:
         m.mUnk_00 = 10;
-        func_0207c318(&m, data_02098088->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
         func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 10:
         m.mUnk_00 = 11;
-        func_0207c318(&m, data_02098088->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
         func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     case 8:
         break;
     default:
         m.mUnk_00 = 0;
-        func_0207c318(&m, data_02098088->mUnk_04a0);
+        MBi_MakeChildSendBuffer(&m, data_02098088->mUnk_04a0);
         func_0207b868(8, 0xffff, data_02098088->mUnk_04a0);
         break;
     }
@@ -387,7 +387,7 @@ void func_0207b058(void) {
     data_02098088->mUnk_5efc = 1;
 }
 
-s32 func_0207b084(void) {
+s32 RotateChannel(void) {
     u16 m = WM_GetAllowedChannel();
 
     if (m == 0x8000 || m == 0) {
@@ -509,7 +509,7 @@ void func_0207b37c(void) {
         d[4] = data_020848d4.mUnk_00[4];
         d[5] = data_020848d4.mUnk_00[5];
         data_02098088->mUnk_0586 = 10;
-        if (func_0207b084() == 0) {
+        if (RotateChannel() == 0) {
             func_0207b1ec(30, 0);
             return;
         }
@@ -998,24 +998,24 @@ u8 func_0207c2b4(void *a, void *b) {
     return data_02098090;
 }
 
-u8 *func_0207c318(Unk0207c474 *a, u8 *b) {
-    u8 *c = b;
+u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
+    u8 *c = buffer;
 
-    *c++ = a->mUnk_00;
-    switch (a->mUnk_00) {
+    *c++ = message->mUnk_00;
+    switch (message->mUnk_00) {
     case 7:
-        *c++ = a->mUnk_02;
-        if (a->mUnk_02 > data_02098098.mUnk_04) {
+        *c++ = message->mUnk_02;
+        if (message->mUnk_02 > data_02098098.mUnk_04) {
             return 0;
         }
-        MI_CpuCopy8(a->mUnk_03, c, data_02098098.mUnk_00);
+        MI_CpuCopy8(message->mUnk_03, c, data_02098098.mUnk_00);
         c += data_02098098.mUnk_00;
         break;
     case 9:
-        *c = *(u16 *) &a->mUnk_02;
-        c[1] = (*(u16 *) &a->mUnk_02 & 0xff00) >> 8;
+        *c = *(u16 *) &message->mUnk_02;
+        c[1] = (*(u16 *) &message->mUnk_02 & 0xff00) >> 8;
         c += 2;
-        MI_CpuCopy8(&a->mUnk_03[1], c, data_02098098.mUnk_00);
+        MI_CpuCopy8(&message->mUnk_03[1], c, data_02098098.mUnk_00);
         c += data_02098098.mUnk_00;
         break;
     case 8:
@@ -1065,32 +1065,32 @@ void *func_0207c474(Unk0207c474 *a, s32 b) {
     return 0;
 }
 
-void *func_0207c524(u8 *a, Unk0207c474 *b, s32 c) {
+void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
     u8 *r;
 
-    b->mUnk_00 = a[0];
-    switch (b->mUnk_00) {
+    message->mUnk_00 = bytes[0];
+    switch (message->mUnk_00) {
     case 7:
-        if (func_0207c414(c) != 0) {
-            return &data_02098094->mUnk_000[c - 1];
+        if (func_0207c414(child) != 0) {
+            return &data_02098094->mUnk_000[child - 1];
         }
-        b->mUnk_02 = a[1];
-        if (b->mUnk_02 > data_02098098.mUnk_04) {
+        message->mUnk_02 = bytes[1];
+        if (message->mUnk_02 > data_02098098.mUnk_04) {
             return 0;
         }
-        MI_CpuCopy8(a + 2, b->mUnk_03, data_02098098.mUnk_00);
-        r = func_0207c474(b, c);
+        MI_CpuCopy8(bytes + 2, message->mUnk_03, data_02098098.mUnk_00);
+        r = func_0207c474(message, child);
         break;
     case 8:
-        r = a + 3;
-        *(u16 *) &b->mUnk_02 = a[1] & 0xff;
-        *(u16 *) &b->mUnk_02 = *(u16 *) &b->mUnk_02 | ((a[2] << 8) & 0xff00);
+        r = bytes + 3;
+        *(u16 *) &message->mUnk_02 = bytes[1] & 0xff;
+        *(u16 *) &message->mUnk_02 = *(u16 *) &message->mUnk_02 | ((bytes[2] << 8) & 0xff00);
         break;
     case 9:
-        r = a + 3;
-        *(u16 *) &b->mUnk_02 = a[1] & 0xff;
-        *(u16 *) &b->mUnk_02 = *(u16 *) &b->mUnk_02 | ((a[2] << 8) & 0xff00);
-        MI_CpuCopy8(r, &b->mUnk_03[1], data_02098098.mUnk_00);
+        r = bytes + 3;
+        *(u16 *) &message->mUnk_02 = bytes[1] & 0xff;
+        *(u16 *) &message->mUnk_02 = *(u16 *) &message->mUnk_02 | ((bytes[2] << 8) & 0xff00);
+        MI_CpuCopy8(r, &message->mUnk_03[1], data_02098098.mUnk_00);
         r += data_02098098.mUnk_00;
         break;
     default:
@@ -1147,24 +1147,24 @@ void func_0207c790(u32 a) {
     }
 }
 
-void func_0207c7f4(u16 a, Unk0207c81c *b) {
-    if (b->mUnk_00 == 0) {
-        OS_UnLockCartridge(a);
+void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info) {
+    if (info->mUnk_00 == 0) {
+        OS_UnLockCartridge(lockID);
     }
-    OS_RestoreInterrupts(b->mUnk_04);
+    OS_RestoreInterrupts(info->mUnk_04);
 }
 
-void func_0207c81c(u16 a, Unk0207c81c *b) {
+void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
     while (1) {
-        b->mUnk_04 = OS_DisableInterrupts();
-        b->mUnk_00 = func_02064080(&SYSTEM_WORK->mLockCartridge) & 0x40;
-        if (b->mUnk_00 != 0) {
+        info->mUnk_04 = OS_DisableInterrupts();
+        info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK->mLockCartridge) & 0x40;
+        if (info->mUnk_00 != 0) {
             return;
         }
-        if (func_02064120(a) == 0) {
+        if (OS_TryLockCartridge(lockID) == 0) {
             return;
         }
-        OS_RestoreInterrupts(b->mUnk_04);
+        OS_RestoreInterrupts(info->mUnk_04);
         WaitByLoop(1);
     }
 }

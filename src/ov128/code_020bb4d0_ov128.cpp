@@ -115,7 +115,7 @@ void UnkStruct_020bbd50::func_ov128_020bbdc0() {
     GXS_LoadBGPltt(v1, 96, 416);
     func_020087c0(v1);
     v1 = func_020087f0(0xcd02);
-    func_02063624(v1, 0, 2048);
+    GXS_LoadBG3Scr(v1, 0, 2048);
     func_020087c0(v1);
     reg_G2S_DB_BG3CNT &= ~0x40;
     reg_G2S_DB_BG3OFS = 0;

@@ -4,8 +4,8 @@ extern u32 data_02094510;
 
 extern u32 OS_GetConsoleType(void);
 
-void *OS_GetInitArenaLo(u32 a) {
-    switch (a) {
+void *OS_GetInitArenaLo(u32 id) {
+    switch (id) {
     case 0:
         return (void *) 0x021901e0;
     case 2:

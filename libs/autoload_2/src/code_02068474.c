@@ -4,21 +4,21 @@
 extern Unk02068474 *data_020960e0;
 extern u8 data_02084578[];
 
-u16 SND_CalcChannelVolume(s32 a) {
+u16 SND_CalcChannelVolume(s32 dB) {
     u32 b;
     u32 h;
 
-    if (a < -723) {
-        a = -723;
-    } else if (a > 0) {
-        a = 0;
+    if (dB < -723) {
+        dB = -723;
+    } else if (dB > 0) {
+        dB = 0;
     }
-    b = data_02084578[a + 723];
-    if (a < -240) {
+    b = data_02084578[dB + 723];
+    if (dB < -240) {
         h = 3;
-    } else if (a < -120) {
+    } else if (dB < -120) {
         h = 2;
-    } else if (a < -60) {
+    } else if (dB < -60) {
         h = 1;
     } else {
         h = 0;
@@ -31,9 +31,9 @@ u32 SND_GetPlayerStatus(void) {
     return data_020960e0->mUnk_04;
 }
 
-s32 SND_GetPlayerLocalVariable(s32 a, s32 b) {
-    DC_InvalidateRange(&data_020960e0->mUnk_20[a][b], 2);
-    return data_020960e0->mUnk_20[a][b];
+s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo) {
+    DC_InvalidateRange(&data_020960e0->mUnk_20[playerNo][varNo], 2);
+    return data_020960e0->mUnk_20[playerNo][varNo];
 }
 
 u32 SNDi_GetFinishedCommandTag(void) {

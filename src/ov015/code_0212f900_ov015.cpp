@@ -1722,10 +1722,10 @@ s32 UnkStruct_0213473c::func_v9() {
         func_ov000_02099440();
     }
     if (mUnk_6e9 != 0) {
-        func_02059e90(mUnk_3f4.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_02018fb8 *p = &mUnk_3f4;
         p->func_v3(&mUnk_35c);
-        func_02059e90(mUnk_3f4.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_02018fb8 *p = &mUnk_3f4;
         p->func_v3(&mUnk_35c);

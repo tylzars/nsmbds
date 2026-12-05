@@ -5,23 +5,23 @@
 
 extern Unk02096178 data_02096178;
 
-void TP_SetCalibrateParam(Unk0206bf7c *a) {
+void TP_SetCalibrateParam(TPCalibrateParam *param) {
     OSIntrMode b;
     s32 c;
     s32 d;
 
-    if (a == 0) {
+    if (param == 0) {
         data_02096178.mUnk_30 = 0;
         return;
     }
     b = OS_DisableInterrupts();
-    c = a->mUnk_04;
+    c = param->mXDotSize;
     if (c != 0) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) c;
-        data_02096178.mUnk_18.mUnk_00 = a->mUnk_00;
-        data_02096178.mUnk_18.mUnk_04 = a->mUnk_04;
+        data_02096178.mUnk_18.mUnk_00 = param->mX0;
+        data_02096178.mUnk_18.mUnk_04 = param->mXDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
         data_02096178.mUnk_18.mUnk_08 = reg_CP_DIV_RESULT_L;
@@ -30,13 +30,13 @@ void TP_SetCalibrateParam(Unk0206bf7c *a) {
         data_02096178.mUnk_18.mUnk_04 = 0;
         data_02096178.mUnk_18.mUnk_08 = 0;
     }
-    d = a->mUnk_06;
+    d = param->mYDotSize;
     if (d != 0) {
         reg_CP_DIVCNT = 0;
         reg_CP_DIV_NUMER_L = 0x10000000;
         reg_CP_DIV_DENOM = (u32) d;
-        data_02096178.mUnk_18.mUnk_0c = a->mUnk_02;
-        data_02096178.mUnk_18.mUnk_10 = a->mUnk_06;
+        data_02096178.mUnk_18.mUnk_0c = param->mY0;
+        data_02096178.mUnk_18.mUnk_10 = param->mYDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
         data_02096178.mUnk_18.mUnk_14 = reg_CP_DIV_RESULT_L;
@@ -49,23 +49,23 @@ void TP_SetCalibrateParam(Unk0206bf7c *a) {
     data_02096178.mUnk_30 = 1;
 }
 
-void TP_RequestAutoSamplingStartAsync(u32 a, u32 b, Unk0206bab8 *c, u32 d) {
+void TP_RequestAutoSamplingStartAsync(u32 vcount, u32 frequence, TPData *samplingBufs, u32 bufSize) {
     OSIntrMode e;
     u32 f;
     u32 g;
 
-    data_02096178.mUnk_10 = c;
+    data_02096178.mUnk_10 = samplingBufs;
     data_02096178.mUnk_0c = 0;
-    data_02096178.mUnk_0e = b;
-    data_02096178.mUnk_14 = d;
-    for (g = 0; g < d; g++) {
-        data_02096178.mUnk_10[g].mUnk_04 = 0;
+    data_02096178.mUnk_0e = frequence;
+    data_02096178.mUnk_14 = bufSize;
+    for (g = 0; g < bufSize; g++) {
+        data_02096178.mUnk_10[g].mTouch = 0;
     }
     e = OS_DisableInterrupts();
-    if (PXI_SendWordByFifo(6, (b & 0xff) | 0x02000100, 0) < 0) {
+    if (PXI_SendWordByFifo(6, (frequence & 0xff) | 0x02000100, 0) < 0) {
         f = 0;
     } else {
-        if (PXI_SendWordByFifo(6, a | 0x01010000, 0) < 0) {
+        if (PXI_SendWordByFifo(6, vcount | 0x01010000, 0) < 0) {
             f = 0;
         } else {
             f = 1;

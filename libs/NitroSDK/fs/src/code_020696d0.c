@@ -77,7 +77,7 @@ u32 FS_SuspendArchive(FSArchive *archive) {
         if (archive->mFlag & ARCHIVE_FLAG_RUNNING) {
             archive->mFlag |= ARCHIVE_FLAG_SUSPEND_REQUESTED;
             do {
-                OS_SleepThread((Unk02065528 *)&archive->mStatQ);
+                OS_SleepThread((OSThreadQueue *)&archive->mStatQ);
             } while (archive->mFlag & ARCHIVE_FLAG_SUSPEND_REQUESTED);
         } else {
             archive->mFlag |= ARCHIVE_FLAG_SUSPENDED;
@@ -137,7 +137,7 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *archive, u32 result) {
         savedInterrupts = OS_DisableInterrupts();
         file->mError = result;
         archive->mFlag &= ~ARCHIVE_FLAG_SYNC_COMMAND;
-        OS_WakeupThread((Unk01ff85c8 *)&archive->mSyncQ);
+        OS_WakeupThread((OSThreadQueue *)&archive->mSyncQ);
         OS_RestoreInterrupts(savedInterrupts);
     }
 }
@@ -183,7 +183,7 @@ void FSi_ReadTable(FSiSyncReadParam *param, void *dst, u32 len) {
             savedInterrupts = OS_DisableInterrupts();
             if (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND) {
                 do {
-                    OS_SleepThread((Unk02065528 *)&archive->mSyncQ);
+                    OS_SleepThread((OSThreadQueue *)&archive->mSyncQ);
                 } while (archive->mFlag & ARCHIVE_FLAG_SYNC_COMMAND);
             }
             OS_RestoreInterrupts(savedInterrupts);

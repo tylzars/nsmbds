@@ -28,33 +28,31 @@ typedef struct Unk0206e084B {
     /* 41 */ u8 mUnk_41[0x1f];
 } Unk0206e084B;
 
-typedef struct Unk0206dfdc {
-    /* 000 */ Unk0206e084B *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ u32 mUnk_18;
-    /* 01c */ u8 *mUnk_1c;
-    /* 020 */ u8 *mUnk_20;
-    /* 024 */ u32 mUnk_24;
-    /* 028 */ u32 mUnk_28;
-    /* 02c */ u32 mUnk_2c;
-    /* 030 */ u32 mUnk_30;
-    /* 034 */ u32 mUnk_34;
-    /* 038 */ void (*mUnk_38)(void *a);
-    /* 03c */ void *mUnk_3c;
-    /* 040 */ void (*mUnk_40)(void *a);
-    /* 044 */ Unk02064dd8 mUnk_44;
-    /* 104 */ Unk02064dd8 *mUnk_104;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ vu32 mUnk_114;
+typedef struct CARDiCommon {
+    /* 000 */ Unk0206e084B *mCmd;
+    /* 004 */ s32 mCommand;
+    /* 008 */ s32 mLockOwner;
+    /* 00c */ s32 mLockRef;
+    /* 010 */ OSThreadQueue mLockQueue;
+    /* 018 */ u32 mLockTarget;
+    /* 01c */ u8 *mSrc;
+    /* 020 */ u8 *mDst;
+    /* 024 */ u32 mLen;
+    /* 028 */ u32 mDma;
+    /* 02c */ u32 mReqType;
+    /* 030 */ u32 mReqRetry;
+    /* 034 */ u32 mReqMode;
+    /* 038 */ void (*mCallback)(void *a);
+    /* 03c */ void *mCallbackArg;
+    /* 040 */ void (*mTaskFunc)(void *a);
+    /* 044 */ OSThread mThread;
+    /* 104 */ OSThread *mCurTh;
+    /* 108 */ s32 mPriority;
+    /* 10c */ OSThreadQueue mBusyQ;
+    /* 114 */ vu32 mFlag;
     /* 118 */ u8 mUnk_118[8];
-    /* 120 */ u8 mUnk_120[0x100];
-} Unk0206dfdc;
+    /* 120 */ u8 mBackupCachePageBuf[0x100];
+} CARDiCommon;
 
 s32 CARDi_WaitAsync(void);
 void func_0206e038(u32 a);

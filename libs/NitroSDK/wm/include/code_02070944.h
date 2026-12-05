@@ -54,7 +54,7 @@ typedef struct WMArm9Buf {
     /* 000 */ void *mWM7;
     /* 004 */ struct WMStatus *mStatusArea;
     /* 008 */ u32 mIndBuf;
-    // Command request area; the command functions fill it in and func_0206fae4 copies it for a command with no words.
+    // Command request area; the command functions fill it in and WMi_SendCommand copies it for a command with no words.
     /* 00c */ void *mRequestArea;
     /* 010 */ WirelessMessage *mMessageArea;
     /* 014 */ u16 mDmaNo;

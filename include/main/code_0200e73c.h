@@ -17,8 +17,8 @@
 #include "code_02066e98.h"
 #include "code_02044cc8.h"
 #include "autoload_2/code_02043fe0.h"
-struct Unk02064dd8;
-struct Unk02065a28;
+struct OSThread;
+struct OSMutex;
 struct Unk0208ba40;
 struct Unk0208c0c0;
 
@@ -73,7 +73,7 @@ extern UnkStruct_02088898 data_02088898;
 extern OSMessageQueue data_020888b0;
 extern Unk020888e0 data_020888e0;
 extern UnkStruct_02088920 data_02088920;
-extern Unk02064dd8 data_02088988;
+extern OSThread data_02088988;
 extern u8 data_0203ab88[6];
 extern u32 data_0203ab90[4][2];
 extern u16 data_0203bf9c[16];

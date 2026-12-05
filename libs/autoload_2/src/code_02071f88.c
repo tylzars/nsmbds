@@ -2,13 +2,13 @@
 #include "code_0206f9e4.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fa6c(void *a, u32 b);
+extern s32 WMi_SendCommandDirect(void *data, u32 length);
 
 s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e) {
     Unk02071f88 m;
     s32 r;
 
-    func_0206fa5c();
+    WMi_GetSystemWork();
     r = WMi_CheckStateEx(1, 2);
     if (r != 0) {
         return r;
@@ -19,7 +19,7 @@ s32 func_02071f88(void (*a)(void*), s32 b, s32 c, s32 d, u16 e) {
     m.mUnk_04 = c;
     m.mUnk_06 = d;
     m.mUnk_08 = e;
-    r = func_0206fa6c(&m, 10);
+    r = WMi_SendCommandDirect(&m, 10);
     if (r == 0) {
         r = 2;
     }

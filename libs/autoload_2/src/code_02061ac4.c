@@ -4,13 +4,13 @@
 
 extern u16 data_02094248[2];
 
-void GX_SetBankForBG(s32 a) {
+void GX_SetBankForBG(s32 bg) {
     u16 b = data_02094248.mUnk_02;
     u16 c = data_02094248.mUnk_00;
 
-    data_02094248[0] = ~a & (c | b);
-    data_02094248[1] = a;
-    switch (a) {
+    data_02094248.mUnk_00 = ~bg & (c | b);
+    data_02094248.mUnk_02 = bg;
+    switch (bg) {
     case 8:
         reg_GX_VRAMCNT_D = 0x81;
         break;

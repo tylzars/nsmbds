@@ -108,7 +108,7 @@ void func_ov130_02123824(s32 a) {
             OS_ExitThread();
         }
     }
-    func_02060290(data_ov130_02139650);
+    NNS_SndArcPlayerSetup(data_ov130_02139650);
     func_02046c88();
     func_0205dd50(&data_ov130_02139658);
     func_0205dd50(&data_ov130_02139668);
@@ -234,13 +234,13 @@ BOOL func_ov130_021233e0(s32 a, s32 b, s32 c, s32 d, s32 e) {
 
 void func_ov130_02123384(Unk0205d4b0H *a, s32 b, s32 c, s32 d, s32 e) {
     if (b & 1) {
-        func_0205dc3c(a, 0xffff, c);
+        NNS_SndPlayerSetTrackVolume(a, 0xffff, c);
     }
     if (b & 2) {
-        func_0205dc14(a, 0xffff, d);
+        NNS_SndPlayerSetTrackPitch(a, 0xffff, d);
     }
     if (b & 4) {
-        func_0205dbec(a, 0xffff, e - 0x40);
+        NNS_SndPlayerSetTrackPan(a, 0xffff, e - 0x40);
     }
 }
 
@@ -255,7 +255,7 @@ void func_ov130_02123314(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 
 void func_ov130_021232d0(s32 a, s32 b, s32 c, s32 d) {
     func_ov130_02122f30(&data_ov130_0213965c, a, b);
-    func_0205dbec(&data_ov130_0213965c, c, d);
+    NNS_SndPlayerSetTrackPan(&data_ov130_0213965c, c, d);
 }
 
 void func_ov130_021232bc(s32 a) {

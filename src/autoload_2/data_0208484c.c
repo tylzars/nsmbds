@@ -3,9 +3,9 @@
 #include "code_020695c8.h"
 #include "code_02068e30.h"
 
-extern s32 FSi_ReadDirCommand(FSFile *a);
-extern s32 FSi_FindPathCommand(FSFile *a);
-extern s32 FSi_GetPathCommand(FSFile *a);
+extern s32 FSi_ReadDirCommand(FSFile *dir);
+extern s32 FSi_FindPathCommand(FSFile *dir);
+extern s32 FSi_GetPathCommand(FSFile *file);
 extern s32 FSi_OpenFileFastCommand(FSFile *a);
 extern s32 FSi_OpenFileDirectCommand(FSFile *a);
 

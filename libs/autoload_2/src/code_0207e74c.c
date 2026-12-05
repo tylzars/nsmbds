@@ -292,15 +292,15 @@ u8 *func_0207e7e8(u8 *a, u32 *b) {
     return a + 4;
 }
 
-s32 func_0207e788(void *a, u8 *b, u32 *c) {
+s32 SwiReadBytes(void *fileHandle, u8 *buffer, u32 *countPtr) {
     u32 i;
     u32 n;
 
-    n = *c;
+    n = *countPtr;
     for (i = 0; i < n; i++) {
-        b[i] = SwiReadByte();
-        if (b[i] == 13 || b[i] == 10) {
-            *c = i + 1;
+        buffer[i] = SwiReadByte();
+        if (buffer[i] == 13 || buffer[i] == 10) {
+            *countPtr = i + 1;
             break;
         }
     }

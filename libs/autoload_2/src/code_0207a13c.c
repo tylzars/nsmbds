@@ -15,7 +15,7 @@ extern u16 data_02085760;
 extern s32 func_02070504(s32 a);
 extern void func_020798c4(WirelessMessage *a);
 struct Unk0207a674;
-extern void func_0207a674(struct Unk0207a674 *a);
+extern void MBi_TaskThread(struct Unk0207a674 *argument);
 extern void func_020045ec(void);
 
 void func_0207a5ec(Unk02098080 *a, u32 b) {
@@ -28,7 +28,7 @@ void func_0207a5ec(Unk02098080 *a, u32 b) {
         func_0207a5bc(&a->mUnk_c4);
         a->mUnk_c0 = 0;
         d = (b - 0xe4) & ~3;
-        func_020651e4(&a->mUnk_00, (void (*)(u32)) func_0207a674, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
+        func_020651e4(&a->mUnk_00, (void (*)(u32)) MBi_TaskThread, (u32) a, (u8 *) (a->mUnk_e4 + d), d, 0);
         OS_WakeupThreadDirect(&a->mUnk_00);
     }
     OS_RestoreInterrupts(c);
@@ -136,14 +136,14 @@ void func_0207a3ac(void *a) {
     MI_CpuFill8(a, 0, 0x70);
 }
 
-void func_0207a338(Unk0207a294 *a, u32 b, u32 c, u8 *d, u32 e) {
+void func_0207a338(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e) {
     u32 f;
     Unk0207a294E *g;
     Unk0207a294E *h;
 
     f = OS_DisableInterrupts();
-    g = a->mUnk_30;
-    h = a->mUnk_30 + 4;
+    g = a->mList;
+    h = a->mList + 4;
     for (;; g++) {
         if (g >= h) {
             func_020045ec();
@@ -159,7 +159,7 @@ void func_0207a338(Unk0207a294 *a, u32 b, u32 c, u8 *d, u32 e) {
     OS_RestoreInterrupts(f);
 }
 
-u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d) {
+u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount) {
     u32 f;
     u32 e;
     s32 g;
@@ -168,12 +168,12 @@ u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d) {
 
     f = 0;
     e = OS_DisableInterrupts();
-    h = a->mUnk_30;
-    i = a->mUnk_30 + 4;
+    h = table->mList;
+    i = table->mList + 4;
     for (; h < i; h++) {
-        if (h->mUnk_0c >= 2 && (g = b - h->mUnk_00) >= 0 && g + d <= h->mUnk_04) {
-            MI_CpuCopy8(h->mUnk_08 + g, c, d);
-            a->mUnk_00 = 0;
+        if (h->mUnk_0c >= 2 && (g = offset - h->mUnk_00) >= 0 && g + byteCount <= h->mUnk_04) {
+            MI_CpuCopy8(h->mUnk_08 + g, destination, byteCount);
+            table->mLifetime = 0;
             f = 1;
             break;
         }
@@ -182,7 +182,7 @@ u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d) {
     return f;
 }
 
-u32 func_0207a218(Unk0207a218 *a) {
+u32 changeScanChannel(Unk0207a218 *scanParams) {
     u16 b;
     u16 e;
     u16 d;
@@ -192,13 +192,13 @@ u32 func_0207a218(Unk0207a218 *a) {
     if (b == 0) {
         return 0;
     }
-    c = a->mUnk_04;
+    c = scanParams->mUnk_04;
     e = c;
     d = 0;
     do {
         if (b & (1 << (e - 1))) {
             if (c != e) {
-                a->mUnk_04 = e;
+                scanParams->mUnk_04 = e;
                 break;
             }
         }

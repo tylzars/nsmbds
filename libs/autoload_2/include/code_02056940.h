@@ -27,7 +27,7 @@ void *func_020569ac(NNSiFndFrmHeapHead *a, u32 b, u32 c);
 NNSFndHeapHandle func_02056a10(NNSFndHeapHandle a, void *b, u16 c);
 u32 func_02056a5c(FSFile *a, Unk02056940 *b, u32 c);
 u8 *func_02056a9c(Unk02056940 *a, u32 b);
-u32 func_02056ac4(Unk02056940 *a);
+u32 ArchiveUnload(Unk02056940 *archive);
 u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c);
 
 #ifdef __cplusplus

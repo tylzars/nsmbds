@@ -7,9 +7,9 @@ extern Unk0206d6dc data_0209623c;
 extern u16 data_02096238;
 
 extern BOOL RTCi_ReadRawTimeAsync(void);
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void func_0206d788(s32 a, u32 b, s32 c);
+extern void RtcCommonCallback(s32 data, u32 err, s32 c);
 
 void RTC_Init(void) {
     s32 a;
@@ -24,12 +24,12 @@ void RTC_Init(void) {
     data_0209623c.mUnk_1c = 0;
     data_0209623c.mUnk_08 = 0;
     data_0209623c.mUnk_0c = 0;
-    func_020689f0();
+    PXI_Init();
     a = 5;
     b = 1;
     while (PXI_IsCallbackReady(a, b) == 0) {
     }
-    PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b))func_0206d788);
+    PXI_SetFifoRecvCallback(5, (void (*)(u32 a, u32 b))RtcCommonCallback);
 }
 
 s32 RTC_GetTimeAsync(void *a, void (*b)(s32 a), s32 c) {

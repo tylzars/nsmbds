@@ -5,13 +5,13 @@
 #include "code_0206dea4.h"
 
 
-void func_0206d788(s32 param_0, u32 a, s32 b) {
+void RtcCommonCallback(s32 tag, u32 data, s32 err) {
     s32 *c;
     s32 d;
     u8 g;
     s32 e;
 
-    if (b) {
+    if (err) {
         if (data_0209623c.mUnk_18) {
             data_0209623c.mUnk_18 = 0;
         }
@@ -25,8 +25,8 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
         }
         return;
     }
-    e = a & 0xff;
-    g = (a & 0x7f00) >> 8;
+    e = data & 0xff;
+    g = (data & 0x7f00) >> 8;
     if (g == 0x30) {
         if (data_0209623c.mUnk_1c) {
             data_0209623c.mUnk_1c();
@@ -41,7 +41,7 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mYear);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = func_0206dea4((Unk0206dea4 *)c);
+            c[3] = RTC_GetDayOfWeek((Unk0206dea4 *)c);
             break;
         case 1:
             c = data_0209623c.mUnk_08;
@@ -54,7 +54,7 @@ void func_0206d788(s32 param_0, u32 a, s32 b) {
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mWords[0] & 0xff);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
             c[2] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
-            c[3] = func_0206dea4((Unk0206dea4 *)c);
+            c[3] = RTC_GetDayOfWeek((Unk0206dea4 *)c);
             c = data_0209623c.mUnk_0c;
             c[0] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mHour);
             c[1] = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mTime.mValue.mMinute);

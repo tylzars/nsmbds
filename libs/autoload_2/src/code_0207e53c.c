@@ -2,6 +2,6 @@
 
 extern void SwiCall24(void);
 
-void func_0207e53c(void) {
+void ExitViaSwi(void) {
     SwiCall24();
 }

@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-s32 CARDi_ReadFromCache(Unk0206ebdc *a);
-s32 func_0206f0a8(Unk0206dfdc *a, u32 b, s32 c);
-void CARDi_TaskThread(void *a);
-void CARDi_OnFifoRecv(u32 a, u32 b, s32 c);
+s32 CARDi_ReadFromCache(CARDRomStat *romStat);
+s32 CARDi_Request(CARDiCommon *common, u32 reqType, s32 retryCount);
+void CARDi_TaskThread(void *arg);
+void CARDi_OnFifoRecv(u32 tag, u32 data, s32 err);
 void func_0206f2a8(u32 a, u32 b);
-void func_0206f30c(u32 a);
+void CARDi_CheckPulledOutCore(u32 id);
 
 #ifdef __cplusplus
 }

@@ -28,7 +28,7 @@ extern u8 data_020802bd[][4];
 extern u8 data_020802be[][4];
 extern u8 data_020802bf[][4];
 
-void func_01ff8f20(u32 a, const void *b, u32 c);
+void NNS_G3dGeBufferOP_N(u32 command, const void *parameters, u32 parameterCount);
 void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
 struct MtxFx33;
 void MI_Zero36B(void *pDest);
@@ -70,7 +70,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
             n++;
             if (!(h & 0x100)) {
                 x = a->mUnk_00[4];
-                func_01ff8f20(0x14, &x, 1);
+                NNS_G3dGeBufferOP_N(0x14, &x, 1);
             }
         }
         a->mUnk_00 += n;
@@ -84,7 +84,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
         }
         n++;
         if (!(a->mUnk_08 & 0x100)) {
-            func_01ff8f20(0x14, &x2, 1);
+            NNS_G3dGeBufferOP_N(0x14, &x2, 1);
         }
     }
     a->mUnk_b4 = &a->mUnk_12c;
@@ -183,7 +183,7 @@ void func_01ff9898(UnkStruct_01ff9010 *a, u32 b) {
         n++;
         if (!t2 && !(a->mUnk_08 & 0x100)) {
             x3 = a->mUnk_00[4];
-            func_01ff8f20(0x13, &x3, 1);
+            NNS_G3dGeBufferOP_N(0x13, &x3, 1);
         }
     }
     a->mUnk_00 += n;
@@ -258,7 +258,7 @@ void func_01ff963c(UnkStruct_01ff9010 *a) {
         if (!t) {
             x = a->mUnk_00[1];
             if (!(a->mUnk_08 & 0x100)) {
-                func_01ff8f20(0x14, &x, 1);
+                NNS_G3dGeBufferOP_N(0x14, &x, 1);
             }
         }
         if (c == 3) {
@@ -395,7 +395,7 @@ void func_01ff91dc(UnkStruct_01ff9010 *a, u32 b, Unk01ff9084 *c, u32 d) {
                 m[4] = 0x2b2a;
                 m[5] = r->mUnk_10;
                 m[6] = r->mUnk_14;
-                func_01ff8f20(m[0], &m[1], 6);
+                NNS_G3dGeBufferOP_N(m[0], &m[1], 6);
                 if (r->mUnk_00 & 0x18) {
                     a->mUnk_f0(r);
                 }
@@ -437,7 +437,7 @@ void NNS_G3dGeWaitSendDL(void) {
 
 void func_01ff9084(u32 *a, u32 b) {
     if (b < 0x100 || data_02085714 == -1) {
-        func_01ff8f20(a[0], a + 1, (b >> 2) - 1);
+        NNS_G3dGeBufferOP_N(a[0], a + 1, (b >> 2) - 1);
         return;
     }
     func_01ff9010();

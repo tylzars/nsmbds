@@ -5,10 +5,10 @@
 
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fa6c(void *a, u32 b);
-extern s32 func_0206fae4(u32 a, u16 b, ...);
+extern s32 WMi_SendCommandDirect(void *data, u32 length);
+extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 extern s32 func_0207025c(void);
-extern s32 func_02070344(void);
+extern s32 WM_GetMPSendBufferSize(void);
 
 s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *f) {
     Unk0206f9e4 *w;
@@ -16,7 +16,7 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
     Unk0207101c m;
     s32 r;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     s = w->mUnk_04;
     r = WMi_CheckStateEx(2, 7, 8);
     if (r != 0) {
@@ -44,7 +44,7 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
         if (c < func_0207025c()) {
             return 6;
         }
-        if (e < func_02070344()) {
+        if (e < WM_GetMPSendBufferSize()) {
             return 6;
         }
     }
@@ -56,7 +56,7 @@ s32 func_0207101c(void (*a)(void *), void *b, s32 c, u32 d, u16 e, Unk02070e48 *
     m.mUnk_0c = d;
     m.mUnk_10 = e;
     MIi_CpuCopy32((const u32 *)f, (u32 *)m.mUnk_14, 28);
-    r = func_0206fa6c(&m, 0x30);
+    r = WMi_SendCommandDirect(&m, 0x30);
     if (r == 0) {
         r = 2;
     }
@@ -94,7 +94,7 @@ s32 func_02070e90(void (*a)(void *), void *b) {
     Unk02070e90 m;
     s32 r;
 
-    func_0206fa5c();
+    WMi_GetSystemWork();
     r = WMi_CheckInitialized();
     if (r != 0) {
         return r;
@@ -103,7 +103,7 @@ s32 func_02070e90(void (*a)(void *), void *b) {
     MIi_CpuClear32(0, (u32 *)&m, 0x20);
     m.mUnk_00 = 0x23;
     MIi_CpuCopy32((const u32 *)b, (u32 *)m.mUnk_04, 28);
-    r = func_0206fa6c(&m, 0x20);
+    r = WMi_SendCommandDirect(&m, 0x20);
     if (r == 0) {
         r = 2;
     }
@@ -129,7 +129,7 @@ s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 
     s32 r;
 
     x = 1;
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     s = w->mUnk_04;
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
@@ -165,7 +165,7 @@ s32 func_02070ccc(void (*a)(void *), void *b, void *c, s32 d, u16 e, u16 f, u16 
         return 6;
     }
     DC_StoreRange(c, d);
-    r = func_0206fae4(15, 7, c, d, e, f, g, a, b);
+    r = WMi_SendCommand(15, 7, c, d, e, f, g, a, b);
     if (r == 0) {
         r = 2;
     }

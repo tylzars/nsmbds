@@ -33,7 +33,7 @@ s32 UnkStruct_02170098::func_v0() {
     }
     mUnk_120.mUnk_90.func_0201fe74(0x40000000);
     func_0205a270(mUnk_120.mUnk_58, 1, 0x8000);
-    func_02059e90(mUnk_120.mUnk_58, 0);
+    NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_120.mUnk_58, 0);
     func_0205a270(mUnk_120.mUnk_58, 1, 0x3f000000);
     func_0205a0d8(mUnk_120.mUnk_58, 0, 5);
     func_0205a0d8(mUnk_120.mUnk_58, 1, 6);

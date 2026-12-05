@@ -9,7 +9,7 @@ extern "C" {
 
 s32 func_01ffc9c0(s32 a, s32 b);
 s64 FX_InvFx64c(s32 a, s32 b);
-s32 func_01ffc968(s32 a);
+s32 FX_Inv(s32 denom);
 
 #ifdef __cplusplus
 }

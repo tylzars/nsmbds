@@ -19,7 +19,7 @@ class UnkStruct_020b7260;
 
 typedef struct Unk020b88a4 {
     void func_ov127_020a6c3c();
-    /* 00 */ Unk0206c890 mUnk_00;
+    /* 00 */ MICAutoParam mUnk_00;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
     /* 20 */ void *mUnk_20;

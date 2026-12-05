@@ -6,7 +6,7 @@
 extern u8 data_020975e0[];
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fae4(u32 a, u16 b, ...);
+extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 
 s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f) {
     s32 r;
@@ -24,7 +24,7 @@ s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f) {
     MIi_CpuCopy16(b, data_020975e0, c);
     DC_StoreRange(data_020975e0, c);
     WMi_SetCallbackTable(24, a);
-    r = func_0206fae4(24, 5, data_020975e0, c, d, e, f);
+    r = WMi_SendCommand(24, 5, data_020975e0, c, d, e, f);
     if (r == 0) {
         r = 2;
     }

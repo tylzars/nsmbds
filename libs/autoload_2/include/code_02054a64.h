@@ -111,8 +111,8 @@ typedef struct Unk0205561c {
 } Unk0205561c;
 
 void func_02054a64(s32 a, Vec3 *b, Vec3 *c);
-void func_02054b38(Vec3 *a, Vec3 *b, Unk02054c94 *c);
-void func_02054c94(Unk02054c94 *a);
+void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, Unk02054c94 *emtr);
+void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr);
 void func_02054f18(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void func_02054f6c(ParticleInstance *a, Unk02054f6c *b, s32 c);
 void func_02054fb4(ParticleInstance *a, Unk02054f6c *b, s32 c);

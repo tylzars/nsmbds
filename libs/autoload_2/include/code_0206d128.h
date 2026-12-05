@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_0206d128(u32 a);
+u32 PMi_SetLED(u32 status);
 
 #ifdef __cplusplus
 }

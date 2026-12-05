@@ -65,7 +65,7 @@ void UnkStruct_0217487c::func_ov059_02173ed8(s32 a) {
     }
     s32 v1 = MUL_FIXED12_ROUNDED(a, 0xaa);
     mUnk_4f0 = v1;
-    mUnk_4f4 = func_01ffc968(v1);
+    mUnk_4f4 = FX_Inv(v1);
 }
 
 void UnkStruct_0217487c::func_ov059_02173e28(s32 a) {

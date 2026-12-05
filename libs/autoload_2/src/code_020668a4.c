@@ -18,9 +18,9 @@ static inline u32 func_020668a4_inline(void) {
     return OS_DisableInterrupts();
 }
 
-void OSi_UnlockVram(u16 a, u16 b) {
+void OSi_UnlockVram(u16 bank, u16 lockId) {
     u32 s = func_020668a4_inline();
-    u32 m = a & data_020945dc & 0x1ff;
+    u32 m = bank & data_020945dc & 0x1ff;
     s32 i;
     for (;;) {
         u32 t;
@@ -30,7 +30,7 @@ void OSi_UnlockVram(u16 a, u16 b) {
         }
         t = ~(1 << i);
         m &= t;
-        if (b == data_020945e0[i]) {
+        if (lockId == data_020945e0[i]) {
             data_020945e0[i] = 0;
             data_020945dc &= t;
         }

@@ -309,7 +309,7 @@ void UnkStruct_020b7260::func_ov127_0209b898() {
     p = mUnk_48;
     f = ((s64) func_01ffc9c0(a, 0x1000) * 0x1000 + 0x800 >> 12);
     b = f;
-    d = func_01ffc968(a);
+    d = FX_Inv(a);
     s32 m[4] = {0};
     m[0] = d;
     m[3] = d;
@@ -353,7 +353,7 @@ void UnkStruct_020b7260::func_ov127_0209ba00() {
             d = 0x1000;
         } else {
             v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
-            d = func_01ffc968(v);
+            d = FX_Inv(v);
         }
         s32 m[4] = {0};
         m[0] = d;
@@ -391,7 +391,7 @@ void UnkStruct_020b7260::func_ov127_0209bbd8() {
             d = 0x1000;
         } else {
             v -= MUL_FIXED12_ROUNDED(mUnk_24, func_01ffc9c0(0x1000, 0x18000));
-            d = func_01ffc968(v);
+            d = FX_Inv(v);
         }
         s32 m[4] = {0};
         m[0] = d;
@@ -491,7 +491,7 @@ void UnkStruct_020b7260::func_ov127_0209bfc4() {
             s32 q = func_01ffc9c0(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        s32 d = func_01ffc968(a);
+        s32 d = FX_Inv(a);
         s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
@@ -517,7 +517,7 @@ void UnkStruct_020b7260::func_ov127_0209bfc4() {
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x400);
             }
-            d = func_01ffc968(d);
+            d = FX_Inv(d);
             s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
@@ -543,7 +543,7 @@ void UnkStruct_020b7260::func_ov127_0209c210() {
             s32 q = func_01ffc9c0(a - 0x1000, 0x800);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        s32 d = func_01ffc968(a);
+        s32 d = FX_Inv(a);
         s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
@@ -570,7 +570,7 @@ void UnkStruct_020b7260::func_ov127_0209c210() {
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x800);
             }
-            d = func_01ffc968(d);
+            d = FX_Inv(d);
             s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
@@ -596,7 +596,7 @@ void UnkStruct_020b7260::func_ov127_0209c464() {
             s32 q = func_01ffc9c0(a - 0x1000, 0x400);
             b = 0x1000 - q + MUL_FIXED12_ROUNDED(q, 0x1400);
         }
-        s32 d = func_01ffc968(a);
+        s32 d = FX_Inv(a);
         s32 m[4] = {0};
         m[0] = d;
         m[3] = d;
@@ -623,7 +623,7 @@ void UnkStruct_020b7260::func_ov127_0209c464() {
             if (c < 0x1000) {
                 d += MUL_FIXED12_ROUNDED(0x1000 - c, 0x400);
             }
-            d = func_01ffc968(d);
+            d = FX_Inv(d);
             s32 n[4] = {0};
             n[0] = d;
             n[3] = d;
@@ -912,7 +912,7 @@ void UnkStruct_020b7260::func_ov127_0209b5e0() {
         if (c < 0x1000) {
             d += (s32) (((s64) (0x1000 - c) * 0x400 + 0x800) >> 12);
         }
-        d = func_01ffc968(d);
+        d = FX_Inv(d);
         s32 m[4] = {0};
         m[0] = d;
         m[3] = d;

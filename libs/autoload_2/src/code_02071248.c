@@ -171,7 +171,7 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c) {
         }
         func_02071248(a, 0);
         if (got != 0) {
-            func_020713bc(a, 0, b);
+            WmDataSharingReceiveData(a, 0, b);
             if (a->mDoubleMode == 0) {
                 func_02071248(a, fb);
             }
@@ -215,7 +215,7 @@ void func_0207176c(Unk0207176c *a) {
     void (*cb)(void *);
     u16 t;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     cb = w->mUnk_cc[a->mUnk_0a];
     d = w->mUnk_10c[a->mUnk_0a];
     if (cb != (void (*)(void *)) func_02071600 && cb != (void (*)(void *)) func_020714c0) {
@@ -258,7 +258,7 @@ void func_02071600(Unk0207176c *a) {
         case 0:
             switch (a->mUnk_04) {
                 case 21:
-                    func_020713bc(d, a->mUnk_12, a->mUnk_0c);
+                    WmDataSharingReceiveData(d, a->mUnk_12, a->mUnk_0c);
                     func_02071248(d, 0);
                     break;
 
@@ -342,35 +342,35 @@ void func_020714c0(Unk0207176c *a) {
     }
 }
 
-void func_020713bc(WMDataSharingInfo *a, u32 b, void *c) {
+void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data) {
     u16 m;
     u16 i;
     u8 *p;
     u32 o;
 
-    m = 1 << b;
-    if ((a->mMemberMask & m) == 0) {
+    m = 1 << aid;
+    if ((dsInfo->mMemberMask & m) == 0) {
         return;
     }
-    i = a->mWriteIndex;
-    if ((m & a->mDs[i].mAidBitmap) == 0) {
-        if (a->mDoubleMode != 1) {
+    i = dsInfo->mWriteIndex;
+    if ((m & dsInfo->mDs[i].mAidBitmap) == 0) {
+        if (dsInfo->mDoubleMode != 1) {
             return;
         }
         i = (i + 1) & 3;
-        if ((m & a->mDs[i].mAidBitmap) == 0) {
+        if ((m & dsInfo->mDs[i].mAidBitmap) == 0) {
             return;
         }
     }
-    p = WmGetSharedDataAddress(a, a->mMemberMask, a->mDs[i].mData, b);
-    if (c != NULL) {
-        MIi_CpuCopy16(c, p, a->mMemberDataSize);
+    p = WmGetSharedDataAddress(dsInfo, dsInfo->mMemberMask, dsInfo->mDs[i].mData, aid);
+    if (data != NULL) {
+        MIi_CpuCopy16(data, p, dsInfo->mMemberDataSize);
     } else {
-        MIi_CpuClear16(0, p, a->mMemberDataSize);
+        MIi_CpuClear16(0, p, dsInfo->mMemberDataSize);
     }
     o = OS_DisableInterrupts();
-    a->mDs[i].mAidBitmap &= ~m;
-    a->mDs[i].mArrivedMembers |= m;
+    dsInfo->mDs[i].mAidBitmap &= ~m;
+    dsInfo->mDs[i].mArrivedMembers |= m;
     OS_RestoreInterrupts(o);
 }
 

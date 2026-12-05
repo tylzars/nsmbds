@@ -70,14 +70,14 @@ s32 func_0207d2e4(s32 a) {
     if (a < 1 || a > 7) {
         return -1;
     }
-    if (OS_TryLockMutex((Unk02065a28 *)data_02098380) == 0) {
-        data_02098290[7] = data_020942b4.mUnk_04->mUnk_6c;
+    if (OS_TryLockMutex((OSMutex *)data_02098380) == 0) {
+        data_02098290[7] = data_020942b4.mUnk_04->mId;
         data_020982b4[7] = 1;
-    } else if (data_02098290[7] == data_020942b4.mUnk_04->mUnk_6c) {
+    } else if (data_02098290[7] == data_020942b4.mUnk_04->mId) {
         data_020982b4[7] = data_020982b4[7] + 1;
     } else {
-        OS_LockMutex((Unk02065a28 *)data_02098380);
-        data_02098290[7] = data_020942b4.mUnk_04->mUnk_6c;
+        OS_LockMutex((OSMutex *)data_02098380);
+        data_02098290[7] = data_020942b4.mUnk_04->mId;
         data_020982b4[7] = 1;
     }
     f = data_020986b0[a - 1];
@@ -85,7 +85,7 @@ s32 func_0207d2e4(s32 a) {
         data_020986b0[a - 1] = 0;
     }
     if (--data_020982b4[7] == 0) {
-        OS_UnlockMutex((Unk02065a28 *)data_02098380);
+        OS_UnlockMutex((OSMutex *)data_02098380);
     }
     if ((u32) f == 1 || (f == 0 && a == 1)) {
         return 0;

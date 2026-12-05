@@ -18,7 +18,7 @@ typedef struct Unk0207a414 {
 } Unk0207a414;
 
 typedef struct Unk02098080 {
-    /* 00 */ Unk02064dd8 mUnk_00;
+    /* 00 */ OSThread mUnk_00;
     /* c0 */ Unk0207a414 *mUnk_c0;
     /* c4 */ Unk0207a414 mUnk_c4;
     /* e4 */ u8 mUnk_e4[4];
@@ -31,11 +31,11 @@ typedef struct Unk0207a294E {
     /* 0c */ u32 mUnk_0c;
 } Unk0207a294E;
 
-typedef struct Unk0207a294 {
-    /* 00 */ u32 mUnk_00;
+typedef struct MBiCacheList {
+    /* 00 */ u32 mLifetime;
     /* 04 */ u8 mUnk_04[0x2c];
-    /* 30 */ Unk0207a294E mUnk_30[4];
-} Unk0207a294;
+    /* 30 */ Unk0207a294E mList[4];
+} MBiCacheList;
 
 typedef struct Unk0207a218 {
     /* 00 */ u8 mUnk_00[4];
@@ -49,9 +49,9 @@ u32 func_0207a5a4(Unk0207a414 *a);
 void func_0207a414(Unk0207a414 *a, void *b, void (*c)(void), u32 d);
 void func_0207a3c0(void (*a)(void));
 void func_0207a3ac(void *a);
-void func_0207a338(Unk0207a294 *a, u32 b, u32 c, u8 *d, u32 e);
-u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d);
-u32 func_0207a218(Unk0207a218 *a);
+void func_0207a338(MBiCacheList *a, u32 b, u32 c, u8 *d, u32 e);
+u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
+u32 changeScanChannel(Unk0207a218 *scanParams);
 u32 func_0207a1b0(void);
 void func_0207a13c(void);
 

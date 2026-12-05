@@ -7,10 +7,10 @@
 extern "C" {
 #endif
 
-Unk02064dd8 *func_02065528(Unk02065528 *a, Unk02064dd8 *b);
-void OSi_InsertLinkToQueue(Unk02065528 *a, Unk02064dd8 *b);
+OSThread *func_02065528(OSThreadQueue *a, OSThread *b);
+void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread);
 u32 OSi_GetUnusedThreadId(void);
-void ThreadInitContext(Unk02064dd8 *a, void (*b)(u32), u8 *c);
+void ThreadInitContext(OSThread *a, void (*b)(u32), u8 *c);
 
 #ifdef __cplusplus
 }

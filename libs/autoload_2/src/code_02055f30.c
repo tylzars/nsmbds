@@ -12,5 +12,5 @@ void func_02055f30(NNSFndHeapHandle a, void *b) {
     d = EXP_HEAP_HEAD(a);
     GetRegionOfMBlock(&e, c);
     RemoveMBlock(&d->mMbUsedList, c);
-    func_0205616c((NNSiFndExpMBlockList *)d, &e);
+    RecycleRegion((NNSiFndExpMBlockList *)d, &e);
 }

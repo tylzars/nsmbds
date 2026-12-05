@@ -9,7 +9,7 @@ extern s32 FX_GetDivResult(void);
 extern s64 FX_GetDivResultFx64c(void);
 extern void MI_WaitDma(u32 a);
 
-void func_0206314c(void) {
+void GXS_EndLoadBGExtPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }

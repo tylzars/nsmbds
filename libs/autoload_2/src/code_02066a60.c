@@ -26,7 +26,7 @@ void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e) {
     StartDmaTransfer(a, (u8 *) b, 0x04000400, 0xfc400000 | (c >> 2));
 }
 
-void MIi_DMAFastCallback(u32 a) {
+void MIi_DMAFastCallback(u32 arg) {
     u32 b;
     data_027e0414.mUnk_00 = 0;
     b = data_027e0414.mUnk_14;
@@ -36,19 +36,20 @@ void MIi_DMAFastCallback(u32 a) {
     data_027e0414.mUnk_10(b);
 }
 
-void MI_DmaFill32(u32 a, void *b, u32 c, u32 d) {
+void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size) {
     vu32 *p;
     u32 s;
 
-    if (d == 0) {
+    if (size == 0) {
         return;
     }
-    p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
+    p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
     s = OS_DisableInterrupts();
-    *(vu32 *) (0x040000e0 + a * 4) = c;
-    StartDmaTransferAndChannel0DummyWithoutIrqDisable(a, 0x040000e0 + a * 4, (u32)b, (d >> 2) | 0x85000000);
+    *(vu32 *) (0x040000e0 + dmaNo * 4) = data;
+    StartDmaTransferAndChannel0DummyWithoutIrqDisable(dmaNo, 0x040000e0 + dmaNo * 4, (u32) dest,
+                                                      (size >> 2) | 0x85000000);
     OS_RestoreInterrupts(s);
     while (*p & 0x80000000) {
     }

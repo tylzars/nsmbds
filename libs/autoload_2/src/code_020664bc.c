@@ -21,28 +21,28 @@ extern u16 data_020945d4;
 extern u16 data_020945d8;
 
 extern void func_020045ec(void);
-extern void OSi_EnterTimerCallback(s32 a, u32 b, s32 c);
+extern void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
 extern void func_01ffda6c(void);
 extern void CARD_LockRom(u16 a);
 extern void MI_StopDma(u32 a);
 extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
-extern void func_020689f0(void);
-extern void OSi_SetTimerReserved(u32 a);
+extern void PXI_Init(void);
+extern void OSi_SetTimerReserved(u32 timerNum);
 
 void OS_InitReset(void) {
     if (data_020945d4 != 0) {
         return;
     }
     data_020945d4 = 1;
-    func_020689f0();
+    PXI_Init();
     while (PXI_IsCallbackReady(12, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(12, OSi_CommonCallback);
 }
 
-void OSi_CommonCallback(u32 a, u32 b) {
-    if (((b & 0x7f00) << 8 >> 16) == 16) {
+void OSi_CommonCallback(u32 tag, u32 data) {
+    if (((data & 0x7f00) << 8 >> 16) == 16) {
         data_020945d8 = 1;
         return;
     }

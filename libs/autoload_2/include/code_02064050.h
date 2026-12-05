@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 void OS_ReleaseLockID(u16 lockID);
-u16 func_02064080(OSLockWord *a);
+u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 
 #ifdef __cplusplus
 }

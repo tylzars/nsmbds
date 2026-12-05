@@ -14,9 +14,9 @@ typedef struct Unk02068474 {
 } Unk02068474;
 
 u32 SNDi_GetFinishedCommandTag(void);
-s32 SND_GetPlayerLocalVariable(s32 a, s32 b);
+s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
 u32 SND_GetPlayerStatus(void);
-u16 SND_CalcChannelVolume(s32 a);
+u16 SND_CalcChannelVolume(s32 dB);
 
 #ifdef __cplusplus
 }

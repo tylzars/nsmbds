@@ -5,12 +5,12 @@
 extern Unk02094248 data_02094248;
 extern u16 data_02094240;
 
-extern void OSi_UnlockVram(u16 a, u16 b);
+extern void OSi_UnlockVram(u16 bank, u16 lockId);
 
-void GX_SetBankForOBJ(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_04);
-    data_02094248.mUnk_04 = a;
-    switch (a) {
+void GX_SetBankForOBJ(s32 obj) {
+    data_02094248.mUnk_00 = ~obj & (data_02094248.mUnk_00 | data_02094248.mUnk_04);
+    data_02094248.mUnk_04 = obj;
+    switch (obj) {
         case 0:
             break;
         case 0x40:
@@ -44,10 +44,10 @@ void GX_SetBankForOBJ(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForBGExtPltt(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0e);
-    data_02094248.mUnk_0e = a;
-    switch (a) {
+void GX_SetBankForBGExtPltt(s32 bgExtPltt) {
+    data_02094248.mUnk_00 = ~bgExtPltt & (data_02094248.mUnk_00 | data_02094248.mUnk_0e);
+    data_02094248.mUnk_0e = bgExtPltt;
+    switch (bgExtPltt) {
         case 0:
             reg_GX_DISPCNT &= ~0x40000000;
             break;
@@ -69,10 +69,10 @@ void GX_SetBankForBGExtPltt(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForOBJExtPltt(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_10);
-    data_02094248.mUnk_10 = a;
-    switch (a) {
+void GX_SetBankForOBJExtPltt(s32 objExtPltt) {
+    data_02094248.mUnk_00 = ~objExtPltt & (data_02094248.mUnk_00 | data_02094248.mUnk_10);
+    data_02094248.mUnk_10 = objExtPltt;
+    switch (objExtPltt) {
         case 0x20:
             reg_GX_DISPCNT |= 0x80000000;
             reg_GX_VRAMCNT_F = 0x85;
@@ -88,14 +88,14 @@ void GX_SetBankForOBJExtPltt(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForTex(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_08);
-    data_02094248.mUnk_08 = a;
-    if (a == 0) {
+void GX_SetBankForTex(s32 tex) {
+    data_02094248.mUnk_00 = ~tex & (data_02094248.mUnk_00 | data_02094248.mUnk_08);
+    data_02094248.mUnk_08 = tex;
+    if (tex == 0) {
         reg_G3X_DISP3DCNT &= 0xcffe;
     } else {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 1;
-        switch (a) {
+        switch (tex) {
             case 5:
                 reg_GX_VRAMCNT_A = 0x83;
                 reg_GX_VRAMCNT_C = 0x8b;
@@ -147,10 +147,10 @@ void GX_SetBankForTex(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForTexPltt(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_0a);
-    data_02094248.mUnk_0a = a;
-    switch (a) {
+void GX_SetBankForTexPltt(s32 texPltt) {
+    data_02094248.mUnk_00 = ~texPltt & (data_02094248.mUnk_00 | data_02094248.mUnk_0a);
+    data_02094248.mUnk_0a = texPltt;
+    switch (texPltt) {
         case 0x40:
             reg_GX_VRAMCNT_G = 0x83;
             break;
@@ -172,15 +172,15 @@ void GX_SetBankForTexPltt(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForLCDC(u32 a) {
-    data_02094248.mUnk_00 |= a;
-    GX_VRAMCNT_SetLCDC_(a);
+void GX_SetBankForLCDC(u32 lcdc) {
+    data_02094248.mUnk_00 |= lcdc;
+    GX_VRAMCNT_SetLCDC_(lcdc);
 }
 
-void GX_SetBankForSubBG(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_12);
-    data_02094248.mUnk_12 = a;
-    switch (a) {
+void GX_SetBankForSubBG(s32 subBg) {
+    data_02094248.mUnk_00 = ~subBg & (data_02094248.mUnk_00 | data_02094248.mUnk_12);
+    data_02094248.mUnk_12 = subBg;
+    switch (subBg) {
         case 0:
             break;
         case 4:
@@ -195,10 +195,10 @@ void GX_SetBankForSubBG(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForSubOBJ(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_14);
-    data_02094248.mUnk_14 = a;
-    switch (a) {
+void GX_SetBankForSubOBJ(s32 subObj) {
+    data_02094248.mUnk_00 = ~subObj & (data_02094248.mUnk_00 | data_02094248.mUnk_14);
+    data_02094248.mUnk_14 = subObj;
+    switch (subObj) {
         case 0:
             break;
         case 0x100:
@@ -211,10 +211,10 @@ void GX_SetBankForSubOBJ(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-void GX_SetBankForSubBGExtPltt(s32 a) {
-    data_02094248.mUnk_00 = ~a & (data_02094248.mUnk_00 | data_02094248.mUnk_16);
-    data_02094248.mUnk_16 = a;
-    switch (a) {
+void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt) {
+    data_02094248.mUnk_00 = ~subBgExtPltt & (data_02094248.mUnk_00 | data_02094248.mUnk_16);
+    data_02094248.mUnk_16 = subBgExtPltt;
+    switch (subBgExtPltt) {
         case 0x80:
             reg_GXS_DB_DISPCNT |= 0x40000000;
             reg_GX_VRAMCNT_H = 0x82;
@@ -226,11 +226,11 @@ void GX_SetBankForSubBGExtPltt(s32 a) {
     GX_VRAMCNT_SetLCDC_(data_02094248.mUnk_00);
 }
 
-u32 resetBankForX_(u16 *a) {
+u32 resetBankForX_(u16 *group) {
     u16 r;
 
-    r = *a;
-    *a = 0;
+    r = *group;
+    *group = 0;
     data_02094248.mUnk_00 |= r;
     GX_VRAMCNT_SetLCDC_(r);
     return r;
@@ -283,11 +283,11 @@ u32 func_02061164(void) {
     return resetBankForX_(&data_02094248.mUnk_18);
 }
 
-u32 disableBankForX_(u16 *a) {
+u32 disableBankForX_(u16 *group) {
     u32 r;
 
-    r = *a;
-    *a = 0;
+    r = *group;
+    *group = 0;
     if (r & 1) {
         reg_GX_VRAMCNT_A = 0;
     }

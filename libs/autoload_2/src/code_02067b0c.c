@@ -16,10 +16,10 @@ void SND_Init(void) {
     SND_AlarmInit();
 }
 
-void func_02067b20(void) {
-    OS_LockMutex((Unk02065a28 *)&data_020945f8);
+void SNDi_LockMutex(void) {
+    OS_LockMutex((OSMutex *)&data_020945f8);
 }
 
-void func_02067b0c(void) {
-    OS_UnlockMutex((Unk02065a28 *)&data_020945f8);
+void SNDi_UnlockMutex(void) {
+    OS_UnlockMutex((OSMutex *)&data_020945f8);
 }

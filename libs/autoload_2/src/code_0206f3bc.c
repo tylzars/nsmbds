@@ -8,7 +8,7 @@ extern s32 (*data_02096b44)(s32 a);
 extern Unk0206f480 *data_02096b4c;
 
 extern void func_020045ec(void);
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern void CARD_TerminateForPulledOut(void);
 
 u16 func_0206f508(void) {
@@ -54,7 +54,7 @@ u16 func_0206f480(void) {
 }
 
 void CARD_InitPulledOutCallback(void) {
-    func_020689f0();
+    PXI_Init();
     PXI_SetFifoRecvCallback(14, (void (*)(u32 a, u32 b))CARDi_PulledOutCallback);
     data_02096b44 = 0;
 }

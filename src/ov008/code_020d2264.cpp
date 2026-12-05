@@ -520,7 +520,7 @@ s32 UnkStruct_020d2264::func_v0() {
         for (s32 v23 = 0; v23 < 16; v23++) {
             v7[v23] = 0;
         }
-        func_02064cb4((char *) v7, "move%02d", v3);
+        OS_SPrintf((char *) v7, "move%02d", v3);
         s32 v24 = ((UnkStruct_02019948 *) mUnk_c90)->func_020197bc(v7);
         mUnk_2108[v3] = v24;
         if (v24 >= 0) {

@@ -18,18 +18,18 @@ extern u8 data_02084870[];
 u8 *data_02085724 = data_02084870;
 u32 data_02085728 = 0x40;
 
-u32 FSi_CompareDigest(const Unk0206ae18 *a, const u8 *b, u32 c) {
+u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {
     u8 d[0x14];
     u8 e[0x40];
     u32 f;
     u32 *g;
     MI_CpuFill8(d, 0, 0x14);
     MI_CpuCopy8(data_02085724, e, data_02085728);
-    DGT_Hash2CalcHmac(d, b, c, e, data_02085728);
+    DGT_Hash2CalcHmac(d, data, size, e, data_02085728);
     f = 0;
     g = (u32 *) d;
     do {
-        if (*g != *((u32 *) ((u8 *) a + f))) {
+        if (*g != *((u32 *) ((u8 *) expected + f))) {
             break;
         }
         f = (u32) (f + 4);

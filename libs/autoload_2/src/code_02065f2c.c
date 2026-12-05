@@ -6,8 +6,8 @@ extern u8 data_00000000[];
 extern u8 data_00000600[];
 extern u32 OS_GetConsoleType(void);
 
-void *func_02065f2c(s32 a) {
-    switch (a) {
+void *OS_GetInitArenaHi(s32 id) {
+    switch (id) {
         case 0:
             return (void *) 0x023e0000;
 

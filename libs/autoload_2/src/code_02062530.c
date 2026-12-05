@@ -5,7 +5,7 @@
 
 u32 data_02085714 = 3;
 
-void func_02062530(void) {
+void G3X_InitTable(void) {
     s32 i;
     u16 a;
     if (data_02085714 != -1) {

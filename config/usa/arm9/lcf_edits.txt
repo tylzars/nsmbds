@@ -1144,11 +1144,11 @@ alias func_ov000_02098814 _ZN18UnkStruct_020986e019func_ov000_02098814ER18UnkStr
 
 alias _Z13func_02046240Pv func_02046240 0
 alias _Z13func_0204f194i func_0204f194 0
-alias _Z13func_02064f50P11Unk02064dd8j func_02064f50 0
-alias _Z21OS_WakeupThreadDirectP11Unk02064dd8 OS_WakeupThreadDirect 0
-alias _Z21OS_IsThreadTerminatedP11Unk02064dd8 OS_IsThreadTerminated 0
-alias _Z14OS_UnlockMutexP11Unk02065a28 OS_UnlockMutex 0
-alias _Z12OS_LockMutexP11Unk02065a28 OS_LockMutex 0
+alias _Z13func_02064f50P8OSThreadj func_02064f50 0
+alias _Z21OS_WakeupThreadDirectP8OSThread OS_WakeupThreadDirect 0
+alias _Z21OS_IsThreadTerminatedP8OSThread OS_IsThreadTerminated 0
+alias _Z14OS_UnlockMutexP7OSMutex OS_UnlockMutex 0
+alias _Z12OS_LockMutexP7OSMutex OS_LockMutex 0
 
 alias func_ov000_02099b6c _Z19func_ov000_02099b6cP18UnkStruct_020a4820S0_ 0
 alias func_ov000_02099fb4 _Z19func_ov000_02099fb4P18UnkStruct_020a4820S0_ 0
@@ -11098,7 +11098,7 @@ alias _Z13func_02044b48Pv func_02044b48 0
 alias _Z13func_02044bf4Pv func_02044bf4 0
 alias _Z11OS_InitTickv OS_InitTick 0
 alias _Z13func_0206df7ct func_0206df7c 0
-alias _Z13func_0206df8ct func_0206df8c 0
+alias _Z15CARD_LockBackupt CARD_LockBackup 0
 alias _Z19CARD_IdentifyBackupPv CARD_IdentifyBackup 0
 alias _Z13func_0206e644v func_0206e644 0
 alias _Z26CARDi_RequestStreamCommandPvjjjjjjjj CARDi_RequestStreamCommand 0
@@ -14162,8 +14162,8 @@ alias _Z13func_02047cf0v func_02047cf0 0
 alias _Z13func_02047e94v func_02047e94 0
 alias _Z13func_02048f3cP11Unk02048890P12Unk02048890N func_02048f3c 0
 alias _Z13func_020491b4P11Unk02048890P12Unk02048890Nj func_020491b4 0
-alias _Z13OS_JoinThreadP11Unk02064dd8 OS_JoinThread 0
-alias _Z13func_020651e4P11Unk02064dd8PFvjEjPhjj func_020651e4 0
+alias _Z13OS_JoinThreadP8OSThread OS_JoinThread 0
+alias _Z13func_020651e4P8OSThreadPFvjEjPhjj func_020651e4 0
 alias _Z23DC_WaitWriteBufferEmptyv DC_WaitWriteBufferEmpty 0
 alias _Z13func_02070504i func_02070504 0
 alias _Z13func_0207077cPFvPvEP11Unk0207077c func_0207077c 0
@@ -14189,7 +14189,7 @@ alias _Z13func_02074764j func_02074764 0
 alias _Z13func_020785e8j func_020785e8 0
 alias _Z13func_020788a4t func_020788a4 0
 alias _Z13func_02078bdcii func_02078bdc 0
-alias _Z13func_02078cf0jP11Unk02078cf0jjj func_02078cf0 0
+alias _Z7MB_InitjP10MBUserInfojjj MB_Init 0
 alias _Z13func_0207a78cjPv func_0207a78c 0
 alias _Z13func_0207a7f8jPv func_0207a7f8 0
 alias _Z13func_0207af04j func_0207af04 0
@@ -14201,7 +14201,7 @@ alias _Z13func_0207b5c4v func_0207b5c4 0
 alias _Z13func_0207b6e4P11Unk0207b6e4Pv func_0207b6e4 0
 alias _Z13func_0207ce20P11Unk0207ce20 func_0207ce20 0
 alias _Z10_u32_div_fii _u32_div_f 0
-alias _Z14OS_SleepThreadP11Unk02065528 OS_SleepThread 0
+alias _Z14OS_SleepThreadP13OSThreadQueue OS_SleepThread 0
 alias _Z16OS_GetMacAddressPv OS_GetMacAddress 0
 alias _Z20WM_GetAllowedChannelv WM_GetAllowedChannel 0
 alias _Z26WM_GetDispersionScanPeriodv WM_GetDispersionScanPeriod 0

@@ -13,9 +13,9 @@ void func_02065c44(void);
 void func_02065d18(void);
 void DC_WaitWriteBufferEmpty(void);
 
-void StartDmaTransferAndChannel0Dummy(u32 a, u32 b, u32 c, u32 d);
-void StartDmaTransferWithoutIrqDisable(u32 a, u32 b, u32 c, u32 d);
-void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 a, u32 b, u32 c, u32 d);
+void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);
+void StartDmaTransferWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control);
+void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 source, u32 destination, u32 control);
 void func_01ffda6c(void);
 void func_01ffd98c(void);
 void func_01ffd85c(u32 a, u8 *b, s32 c);

@@ -7,8 +7,8 @@
 extern void OS_GetMacAddress(void *a);
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fa6c(void *a, u32 b);
-extern s32 func_0206fae4(u32 a, u16 b, ...);
+extern s32 WMi_SendCommandDirect(void *data, u32 length);
+extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 extern u16 func_0206f4d4(void);
 extern u16 func_0206f508(void);
 
@@ -25,7 +25,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
         return 6;
     }
     DC_StoreRange(b, *b << 1);
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     w->mUnk_150 = 0;
     w->mUnk_14c = 0;
     WMi_SetCallbackTable(12, a);
@@ -38,7 +38,7 @@ s32 func_02070658(void (*a)(void *), u16 *b, void *c, u32 d, u16 e) {
     }
     m.mUnk_20 = d;
     m.mUnk_26 = e;
-    r = func_0206fa6c(&m, 0x28);
+    r = WMi_SendCommandDirect(&m, 0x28);
     if (r == 0) {
         r = 2;
     }
@@ -49,7 +49,7 @@ s32 func_02070550(void (*a)(void*), u32 b) {
     Unk0206f9e4 *w;
     s32 r;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     r = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
     if (r != 0) {
         return r;
@@ -66,7 +66,7 @@ s32 func_02070550(void (*a)(void*), u32 b) {
         return 6;
     }
     WMi_SetCallbackTable(13, a);
-    r = func_0206fae4(13, 1, 1 << b);
+    r = WMi_SendCommand(13, 1, 1 << b);
     if (r == 0) {
         r = 2;
     }
@@ -83,7 +83,7 @@ s32 func_02070504(s32 a) {
         OS_RestoreInterrupts(i);
         return r;
     }
-    func_0206fa5c()->mUnk_c8 = a;
+    WMi_GetSystemWork()->mUnk_c8 = a;
     OS_RestoreInterrupts(i);
     return 0;
 }
@@ -114,7 +114,7 @@ s32 func_02070424(u16 a, void (*b)(void *), void *c) {
         OS_RestoreInterrupts(i);
         return r;
     }
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     w->mUnk_cc[a] = b;
     w->mUnk_10c[a] = c;
     if (b != NULL) {
@@ -130,7 +130,7 @@ s32 func_020703bc(void *a) {
     Unk0206f9e4 *w;
     s32 r;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     r = WMi_CheckInitialized();
     if (r != 0) {
         return r;
@@ -143,10 +143,10 @@ s32 func_020703bc(void *a) {
     return 0;
 }
 
-s32 func_02070344(void) {
+s32 WM_GetMPSendBufferSize(void) {
     Unk0206f9e4 *w;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
@@ -163,7 +163,7 @@ s32 func_0207025c(void) {
     s32 f;
     u32 n;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     if (WMi_CheckStateEx(2, 7, 8) != 0) {
         return 0;
     }
@@ -192,7 +192,7 @@ Unk02070158E *func_02070158(Unk02070158 *a, u32 b) {
     s32 i;
     u16 c;
     Unk02070158E *d;
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }

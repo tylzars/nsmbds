@@ -9,7 +9,7 @@
 #include "code_02063ff8.h"
 
 extern void CpuSet(void *a, void *b, u32 c);
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void MI_DmaCopy16(u32 a, const void *b, void *c, u32 d);
 extern void WaitByLoop(s32 a);
@@ -23,13 +23,13 @@ s32 data_020980a8;
 s32 data_020980ac;
 s32 (*data_020980b0)(s32);
 
-void func_0207ccfc(void) {
+void CTRDG_Init(void) {
     if (data_020980ac != 0) {
         return;
     }
     data_020980ac = 1;
     func_0207ca34();
-    func_020689f0();
+    PXI_Init();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
     PXI_SetFifoRecvCallback(13, (void (*)(u32 a, u32 b))func_0207caf4);
@@ -58,7 +58,7 @@ void func_0207cb30(void) {
     q = OS_SetIrqMask(0x40000);
     e = *((vu16 *) 0x04000208);
     *((vu16 *) 0x04000208) = 1;
-    func_0207c81c(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     x = (*((vu16 *) 0x04000204) & 0x8000) >> 15;
     func_0207c8d0((Unk0207c89c *)&b);
     *((vu16 *) 0x04000204) &= ~0x8000;
@@ -66,7 +66,7 @@ void func_0207cb30(void) {
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
     *((vu16 *) 0x04000204) = *((vu16 *) 0x04000204) & ~0x8000 | x << 15;
     func_0207c89c((Unk0207c89c *)&b);
-    func_0207c7f4(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = (Unk020980c0 *) (&data_020980c0);
     c->mIdHalfword = d->mUnk_be;
@@ -141,7 +141,7 @@ s32 func_0207c918(void) {
     if (m->mDetectPullOut == 1) {
         return 0;
     }
-    func_0207c81c(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     func_0207c8d0((Unk0207c89c *)&b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
@@ -157,6 +157,6 @@ s32 func_0207c918(void) {
         m->mDetectPullOut = 1;
     }
     func_0207c89c((Unk0207c89c *)&b);
-    func_0207c7f4(data_020980a4[1], (Unk0207c81c *)&a);
+    CTRDGi_UnlockByProcessor(data_020980a4[1], (Unk0207c81c *)&a);
     return r;
 }

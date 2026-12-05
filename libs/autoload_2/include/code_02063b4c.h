@@ -18,16 +18,16 @@ typedef struct Unk02084418 {
     /* 04 */ u16 mUnk_04;
 } Unk02084418;
 
-void func_02063b4c(void);
+void GX_EndLoadTexPltt(void);
 void func_02063ba4(const void *a, u32 b, u32 c);
 void GX_BeginLoadTexPltt(void);
 void GX_EndLoadTex(void);
-void GX_LoadTex(const void *a, u32 b, u32 c);
+void GX_LoadTex(const void *src, u32 offset, u32 size);
 void GX_BeginLoadTex(void);
 void GX_SendFifo48B(const void *pSrc, void *pDest);
 s32 func_02063ed8(void);
-void func_02063f54(void);
-void OSi_EnterTimerCallback(s32 a, u32 b, s32 c);
+void OS_SetIrqStackChecker(void);
+void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
 
 #ifdef __cplusplus
 }

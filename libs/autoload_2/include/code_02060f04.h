@@ -23,7 +23,7 @@ u32 func_02061010(void);
 u32 func_02061034(void);
 u32 func_02061058(void);
 u32 func_0206106c(void);
-u32 disableBankForX_(u16 *a);
+u32 disableBankForX_(u16 *group);
 u32 func_02061164(void);
 u32 func_0206118c(void);
 u32 func_020611b4(void);
@@ -35,16 +35,16 @@ u32 func_02061218(void);
 u32 func_0206123c(void);
 u32 func_02061260(void);
 u32 func_02061274(void);
-u32 resetBankForX_(u16 *a);
-void GX_SetBankForSubBGExtPltt(s32 a);
-void GX_SetBankForSubOBJ(s32 a);
-void GX_SetBankForSubBG(s32 a);
-void GX_SetBankForLCDC(u32 a);
-void GX_SetBankForTexPltt(s32 a);
-void GX_SetBankForTex(s32 a);
-void GX_SetBankForOBJExtPltt(s32 a);
-void GX_SetBankForBGExtPltt(s32 a);
-void GX_SetBankForOBJ(s32 a);
+u32 resetBankForX_(u16 *group);
+void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt);
+void GX_SetBankForSubOBJ(s32 subObj);
+void GX_SetBankForSubBG(s32 subBg);
+void GX_SetBankForLCDC(u32 lcdc);
+void GX_SetBankForTexPltt(s32 texPltt);
+void GX_SetBankForTex(s32 tex);
+void GX_SetBankForOBJExtPltt(s32 objExtPltt);
+void GX_SetBankForBGExtPltt(s32 bgExtPltt);
+void GX_SetBankForOBJ(s32 obj);
 
 #ifdef __cplusplus
 }

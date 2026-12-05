@@ -71,7 +71,7 @@ void func_02023544(void) {
     func_0204c8c0();
     func_01ffd0b0();
     func_020046d8();
-    func_020689f0();
+    PXI_Init();
     func_0202176c();
     func_02010444(4);
     func_0204c7f4((void *) 0xd01, data_0203cfe4);

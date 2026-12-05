@@ -9,7 +9,7 @@
 #include "code_02052a8c.h"
 
 extern void GX_BeginLoadTexPltt(void);
-extern void func_02063b4c(void);
+extern void GX_EndLoadTexPltt(void);
 extern void GX_BeginLoadTex(void);
 extern void GX_EndLoadTex(void);
 extern void func_02050aa4(Unk0204f4e0E *a);
@@ -82,7 +82,7 @@ s32 func_0204f63c(Unk0204f4e0M *a, s32 (*b)(s32, s32)) {
         }
         e->mUnk_08 = r;
     }
-    func_02063b4c();
+    GX_EndLoadTexPltt();
     return 1;
 }
 

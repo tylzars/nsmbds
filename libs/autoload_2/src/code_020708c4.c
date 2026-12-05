@@ -2,7 +2,7 @@
 #include "code_0206f9e4.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fae4(u32 a, u16 b, ...);
+extern s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 
 s32 func_020708d4(void (*a)(void *), u32 b) {
     Unk0206f9e4 *w;
@@ -12,11 +12,11 @@ s32 func_020708d4(void (*a)(void *), u32 b) {
     if (r != 0) {
         return r;
     }
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     w->mUnk_150 = 0;
     w->mUnk_14c = 0;
     WMi_SetCallbackTable(8, a);
-    r = func_0206fae4(8, 1, b);
+    r = WMi_SendCommand(8, 1, b);
     if (r == 0) {
         r = 2;
     }

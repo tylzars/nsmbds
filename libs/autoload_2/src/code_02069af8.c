@@ -6,12 +6,12 @@ extern u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
 extern FSArchive *data_020960e8;
 extern FileCommandData data_020960ec;
 
-FSArchive *FS_FindArchive(const u8 *a, s32 b) {
+FSArchive *FS_FindArchive(const u8 *name, s32 nameLen) {
     OSIntrMode e;
     u32 g;
     FSArchive *f;
 
-    g = FSi_GetPackedName(a, b);
+    g = FSi_GetPackedName(name, nameLen);
     e = OS_DisableInterrupts();
     f = data_020960e8;
     while (f != 0 && f->mName != g) {
@@ -21,17 +21,17 @@ FSArchive *FS_FindArchive(const u8 *a, s32 b) {
     return f;
 }
 
-u32 FS_RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
+u32 FS_RegisterArchiveName(FSArchive *archive, const u8 *name, s32 nameLen) {
     OSIntrMode e;
     FSArchive *f;
     u32 g;
 
     g = 0;
     e = OS_DisableInterrupts();
-    if (FS_FindArchive(b, c) == 0) {
+    if (FS_FindArchive(name, nameLen) == 0) {
         if (data_020960e8 == 0) {
-            data_020960e8 = a;
-            data_020960ec.h.mArc = a;
+            data_020960e8 = archive;
+            data_020960ec.h.mArc = archive;
             data_020960ec.h.mPos = 0;
             data_020960ec.h.mIndex = 0;
             data_020960ec.h.mOwnId = 0;
@@ -40,35 +40,35 @@ u32 FS_RegisterArchiveName(FSArchive *a, const u8 *b, s32 c) {
             while (f->mNext != 0) {
                 f = f->mNext;
             }
-            f->mNext = a;
-            a->mPrev = f;
+            f->mNext = archive;
+            archive->mPrev = f;
         }
-        a->mName = FSi_GetPackedName(b, c);
-        a->mFlag |= 1;
+        archive->mName = FSi_GetPackedName(name, nameLen);
+        archive->mFlag |= 1;
         g = 1;
     }
     OS_RestoreInterrupts(e);
     return g;
 }
 
-void FS_ReleaseArchiveName(FSArchive *a) {
+void FS_ReleaseArchiveName(FSArchive *archive) {
     OSIntrMode e;
 
-    if (a->mName == 0) {
+    if (archive->mName == 0) {
         return;
     }
     e = OS_DisableInterrupts();
-    if (a->mNext != 0) {
-        a->mNext->mPrev = a->mPrev;
+    if (archive->mNext != 0) {
+        archive->mNext->mPrev = archive->mPrev;
     }
-    if (a->mPrev != 0) {
-        a->mPrev->mNext = a->mNext;
+    if (archive->mPrev != 0) {
+        archive->mPrev->mNext = archive->mNext;
     }
-    a->mName = 0;
-    a->mPrev = 0;
-    a->mNext = a->mPrev;
-    a->mFlag &= ~1;
-    if (data_020960ec.h.mArc == a) {
+    archive->mName = 0;
+    archive->mPrev = 0;
+    archive->mNext = archive->mPrev;
+    archive->mFlag &= ~1;
+    if (data_020960ec.h.mArc == archive) {
         data_020960ec.h.mPos = 0;
         data_020960ec.h.mIndex = 0;
         data_020960ec.h.mArc = data_020960e8;

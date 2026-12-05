@@ -494,4 +494,4 @@ UnkStruct_02088898 data_02088898;
 OSMessageQueue data_020888b0;
 Unk020888e0 data_020888e0;
 UnkStruct_02088920 data_02088920;
-Unk02064dd8 data_02088988;
+OSThread data_02088988;

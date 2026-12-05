@@ -288,7 +288,7 @@ void UnkStruct_020b9698::func_ov129_020b98cc() {
     GX_LoadBGPltt(p, 0x60, 0x1a0);
     func_020087c0(p);
     p = func_020087f0(0xcd03);
-    func_0206368c(p, 0, 0x800);
+    GX_LoadBG3Scr(p, 0, 0x800);
     func_020087c0(p);
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
@@ -305,7 +305,7 @@ void UnkStruct_020b9698::func_ov129_020b97fc() {
     GXS_LoadBGPltt(p, 0x60, 0x1a0);
     func_020087c0(p);
     p = func_020087f0(0xcd02);
-    func_02063624(p, 0, 0x800);
+    GXS_LoadBG3Scr(p, 0, 0x800);
     func_020087c0(p);
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;

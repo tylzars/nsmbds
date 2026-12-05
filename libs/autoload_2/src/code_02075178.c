@@ -23,7 +23,7 @@ void func_02075178(u8 *a, u32 b) {
     if (b > 15) {
         return;
     }
-    d = (u8 *)func_0207c524(a + 10, (Unk0207c474 *)&c, b);
+    d = (u8 *)MBi_SetRecvBufferFromChild(a + 10, (Unk0207c474 *)&c, b);
     e = b - 1;
     f = data_0209804c->mUnk_14e8[e];
     g = c.mUnk_00;

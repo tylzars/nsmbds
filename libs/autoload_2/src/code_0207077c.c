@@ -2,7 +2,7 @@
 #include "code_0206f9e4.h"
 
 extern s32 WMi_CheckStateEx(s32 a, ...);
-extern s32 func_0206fa6c(void *a, u32 b);
+extern s32 WMi_SendCommandDirect(void *data, u32 length);
 
 s32 func_0207077c(void (*a)(void *), Unk0207077c *b) {
     Unk0207077cM m;
@@ -32,7 +32,7 @@ s32 func_0207077c(void (*a)(void *), Unk0207077c *b) {
     m.mUnk_0a[3] = b->mUnk_08[3];
     m.mUnk_0a[4] = b->mUnk_08[4];
     m.mUnk_0a[5] = b->mUnk_08[5];
-    r = func_0206fa6c(&m, 16);
+    r = WMi_SendCommandDirect(&m, 16);
     if (r == 0) {
         r = 2;
     }

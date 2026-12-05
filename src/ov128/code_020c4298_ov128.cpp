@@ -120,7 +120,7 @@ void func_ov128_020c43f4(void) {
     GX_EndLoadTex();
     GX_BeginLoadTexPltt();
     func_02063ba4(data_ov128_020fe728, (u32) data_ov128_02104dd8, 32);
-    func_02063b4c();
+    GX_EndLoadTexPltt();
 }
 
 void func_ov128_020c43cc(s32 param_1) {

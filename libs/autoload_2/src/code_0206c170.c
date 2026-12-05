@@ -2,22 +2,22 @@
 #include "code_020689fc.h"
 #include "code_02068ad8.h"
 
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern void func_020045ec(void);
 extern u16 data_02096174;
 extern Unk02096178 data_02096178;
 
-void TPi_TpCallback(u32 a, u32 b, u32 c) {
+void TPi_TpCallback(u32 tag, u32 data, u32 err) {
     u32 f;
     u32 g;
     u16 h;
     Unk0206c200 d;
     Unk0206c200 e;
-    Unk0206bab8 *i;
+    TPData *i;
 
-    h = b;
+    h = data;
     f = (u32) ((h & 0x7f00) << 8) >> 16;
-    if (c != 0) {
+    if (err != 0) {
         data_02096178.mUnk_34 |= 1 << f;
         if (data_02096178.mUnk_00 != 0) {
             data_02096178.mUnk_00(f, 4, 0);
@@ -32,16 +32,16 @@ void TPi_TpCallback(u32 a, u32 b, u32 c) {
         d.mUnk_00 = *(u16 *) 0x027fffaa;
         i = &data_02096178.mUnk_10[data_02096178.mUnk_0c];
         d.mUnk_02 = *(u16 *) 0x027fffac;
-        i->mUnk_00 = d.mUnk_00_0;
-        i->mUnk_02 = d.mUnk_00_12;
-        i->mUnk_04 = (u8) d.mUnk_00_24;
-        i->mUnk_06 = (u8) d.mUnk_00_25;
+        i->mX = d.mUnk_00_0;
+        i->mY = d.mUnk_00_12;
+        i->mTouch = (u8) d.mUnk_00_24;
+        i->mValidity = (u8) d.mUnk_00_25;
         if (data_02096178.mUnk_00 != 0) {
             data_02096178.mUnk_00(f, 0, (u8) data_02096178.mUnk_0c);
         }
         return;
     }
-    if ((b & 0x1000000) == 0) {
+    if ((data & 0x1000000) == 0) {
         return;
     }
     switch (h & 0xff) {
@@ -94,7 +94,7 @@ void TP_Init(void) {
         return;
     }
     data_02096174 = 1;
-    func_020689f0();
+    PXI_Init();
     data_02096178.mUnk_32 = 0;
     data_02096178.mUnk_36 = 0;
     data_02096178.mUnk_0c = 0;

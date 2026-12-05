@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-int func_02064cb4(char *a, const char *b, ...);
+int OS_SPrintf(char *dst, const char *fmt, ...);
 
 #ifdef __cplusplus
 }

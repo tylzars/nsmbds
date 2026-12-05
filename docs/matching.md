@@ -690,7 +690,7 @@ Each rule reads "the output shows X -> write Y" and names the functions that mat
 - `and #255` or a `lsl #16; lsr #16` pair at each call, not moved out of a loop, or a value cut to 16 bits just before a
   call with the cut not repeated in the loop around the call -> the callee's parameter is u8 or u16, not a cast at the
   call or in the local, which give other registers and another stack size (func_ov000_0209eefc, called by
-  func_ov000_020abcfc; func_ov000_020a9cf4, called by func_ov000_020a7818; `func_0206ccf0` calls `PMi_SendSleepStart(u32 a,
+  func_ov000_020abcfc; func_ov000_020a9cf4, called by func_ov000_020a7818; `PM_GoSleepMode` calls `PMi_SendSleepStart(u32 a,
   u16 b)`).
 - A stack argument kept in a register is loaded as a whole word whatever its width; the missing narrowing where it is
   passed on shows that the parameter is already narrow (func_0200d578).

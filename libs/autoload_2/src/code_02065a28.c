@@ -6,66 +6,66 @@
 extern Unk020942b4 data_020942b4;
 
 
-void OS_LockMutex(Unk02065a28 *a) {
+void OS_LockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    Unk02064dd8 *c = data_020942b4.mUnk_04;
+    OSThread *c = data_020942b4.mUnk_04;
 
     while (1) {
-        if (a->mUnk_08 == 0) {
-            a->mUnk_08 = c;
-            a->mUnk_0c = a->mUnk_0c + 1;
-            OSi_EnqueueTail(c, a);
+        if (mutex->mHolder == 0) {
+            mutex->mHolder = c;
+            mutex->mLockCount = mutex->mLockCount + 1;
+            OSi_EnqueueTail(c, mutex);
             break;
         }
-        if (a->mUnk_08 == c) {
-            a->mUnk_0c = a->mUnk_0c + 1;
+        if (mutex->mHolder == c) {
+            mutex->mLockCount = mutex->mLockCount + 1;
             break;
         }
-        c->mUnk_84 = a;
-        OS_SleepThread((Unk02065528 *) a);
-        c->mUnk_84 = 0;
+        c->mMutex = mutex;
+        OS_SleepThread((OSThreadQueue *) mutex);
+        c->mMutex = 0;
     }
     OS_RestoreInterrupts(b);
 }
 
-void OS_UnlockMutex(Unk02065a28 *a) {
+void OS_UnlockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    Unk02064dd8 *c = data_020942b4.mUnk_04;
+    OSThread *c = data_020942b4.mUnk_04;
 
-    if (a->mUnk_08 == c) {
-        a->mUnk_0c = a->mUnk_0c - 1;
-        if (a->mUnk_0c == 0) {
-            OSi_DequeueItem(c, a);
-            a->mUnk_08 = 0;
-            OS_WakeupThread((Unk01ff85c8 *)a);
+    if (mutex->mHolder == c) {
+        mutex->mLockCount = mutex->mLockCount - 1;
+        if (mutex->mLockCount == 0) {
+            OSi_DequeueItem(c, mutex);
+            mutex->mHolder = 0;
+            OS_WakeupThread((OSThreadQueue *)mutex);
         }
     }
     OS_RestoreInterrupts(b);
 }
 
-void OSi_UnlockAllMutex(Unk02064dd8 *a) {
-    Unk02065a28 *b;
+void OSi_UnlockAllMutex(OSThread *thread) {
+    OSMutex *b;
 
-    while (a->mUnk_88 != 0) {
-        b = (Unk02065a28 *)OSi_RemoveMutexLinkFromQueue((OSMutexQueue *)&a->mUnk_88);
-        b->mUnk_0c = 0;
-        b->mUnk_08 = 0;
-        OS_WakeupThread((Unk01ff85c8 *)b);
+    while (thread->mMutexQueue.mHead != 0) {
+        b = (OSMutex *)OSi_RemoveMutexLinkFromQueue(&thread->mMutexQueue);
+        b->mLockCount = 0;
+        b->mHolder = 0;
+        OS_WakeupThread((OSThreadQueue *)b);
     }
 }
 
-s32 OS_TryLockMutex(Unk02065a28 *a) {
+s32 OS_TryLockMutex(OSMutex *mutex) {
     u32 b = OS_DisableInterrupts();
-    Unk02064dd8 *c = data_020942b4.mUnk_04;
+    OSThread *c = data_020942b4.mUnk_04;
     s32 d;
 
-    if (a->mUnk_08 == 0) {
-        a->mUnk_08 = c;
-        a->mUnk_0c = a->mUnk_0c + 1;
-        OSi_EnqueueTail(c, a);
+    if (mutex->mHolder == 0) {
+        mutex->mHolder = c;
+        mutex->mLockCount = mutex->mLockCount + 1;
+        OSi_EnqueueTail(c, mutex);
         d = 1;
-    } else if (a->mUnk_08 == c) {
-        a->mUnk_0c = a->mUnk_0c + 1;
+    } else if (mutex->mHolder == c) {
+        mutex->mLockCount = mutex->mLockCount + 1;
         d = 1;
     } else {
         d = 0;
@@ -74,31 +74,31 @@ s32 OS_TryLockMutex(Unk02065a28 *a) {
     return d;
 }
 
-void OSi_EnqueueTail(Unk02064dd8 *a, Unk02065a28 *b) {
-    Unk02065a28 *c = a->mUnk_8c;
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
+    OSMutex *c = thread->mMutexQueue.mTail;
 
     if (c == 0) {
-        a->mUnk_88 = b;
+        thread->mMutexQueue.mHead = mutex;
     } else {
-        c->mUnk_10 = b;
+        c->mNext = mutex;
     }
-    b->mUnk_14 = c;
-    b->mUnk_10 = 0;
-    a->mUnk_8c = b;
+    mutex->mPrev = c;
+    mutex->mNext = 0;
+    thread->mMutexQueue.mTail = mutex;
 }
 
-void OSi_DequeueItem(Unk02064dd8 *a, Unk02065a28 *b) {
-    Unk02065a28 *c = b->mUnk_10;
-    Unk02065a28 *d = b->mUnk_14;
+void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
+    OSMutex *c = mutex->mNext;
+    OSMutex *d = mutex->mPrev;
 
     if (c == 0) {
-        a->mUnk_8c = d;
+        thread->mMutexQueue.mTail = d;
     } else {
-        c->mUnk_14 = d;
+        c->mPrev = d;
     }
     if (d == 0) {
-        a->mUnk_88 = c;
+        thread->mMutexQueue.mHead = c;
     } else {
-        d->mUnk_10 = c;
+        d->mNext = c;
     }
 }

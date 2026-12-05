@@ -12,7 +12,7 @@ extern u32 OS_DisableInterrupts_IrqAndFiq(void);
 extern u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);
 extern s32 MI_SwapWord(u16 a, OSLockWord *b);
 
-void func_020642e4(void) {
+void OS_InitLock(void) {
     OSLockWord *p;
 
     if (data_02094298 != 0) {
@@ -108,6 +108,6 @@ s32 func_02064140(u16 a) {
     return OSi_DoUnlockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_FreeCartridgeBus, 1);
 }
 
-s32 func_02064120(u16 a) {
-    return OSi_DoTryLockByWord(a, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_AllocateCartridgeBus, 1);
+s32 OS_TryLockCartridge(u16 lockID) {
+    return OSi_DoTryLockByWord(lockID, &((OSSystemWork *) 0x027ffc00)->mLockCartridge, OSi_AllocateCartridgeBus, 1);
 }

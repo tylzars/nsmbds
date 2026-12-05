@@ -106,7 +106,7 @@ void func_02078f50(WirelessMessage *a) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (func_0207a218((Unk0207a218 *)&data_02098060) == 0) {
+                        if (changeScanChannel((Unk0207a218 *)&data_02098060) == 0) {
                             func_020787d4();
                         }
                     }
@@ -118,7 +118,7 @@ void func_02078f50(WirelessMessage *a) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (func_0207a218((Unk0207a218 *)&data_02098060) == 0) {
+                        if (changeScanChannel((Unk0207a218 *)&data_02098060) == 0) {
                             func_020787d4();
                         }
                     }

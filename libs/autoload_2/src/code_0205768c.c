@@ -4,7 +4,7 @@
 
 extern s32 func_01ffc9c0(s32 a, s32 b);
 extern void GX_BeginLoadTexPltt(void);
-extern void func_02063b4c(void);
+extern void GX_EndLoadTexPltt(void);
 
 void func_02057a14(NNSG3dResTex *a, BOOL b) {
     if (b) {
@@ -13,7 +13,7 @@ void func_02057a14(NNSG3dResTex *a, BOOL b) {
     func_02063ba4((u8 *) a + a->mPlttInfo.mOfsPlttData, (a->mPlttInfo.mVramKey & 0xffff) << 3, a->mPlttInfo.mSizePltt << 3);
     a->mPlttInfo.mFlag |= 1;
     if (b) {
-        func_02063b4c();
+        GX_EndLoadTexPltt();
     }
 }
 

@@ -109,7 +109,7 @@ void func_02004f3c(void) {
     a = func_02046c88();
     func_01ffd0b0();
     func_020046d8();
-    func_0206d554();
+    PM_Init();
     func_0204c7f4((void *) 0xd01, data_02039808);
     func_02013100();
     func_02009424();
@@ -178,7 +178,7 @@ void func_02004ea8(void) {
 void func_02004e78(void) {
     OS_InitTick();
     OS_InitAlarm();
-    func_020652ec();
+    OS_InitThread();
     func_020663e4((u32) func_020046c0, (u32) data_02094384);
 }
 
@@ -189,7 +189,7 @@ void func_02004e5c(void) {
 }
 
 void func_02004e20(void) {
-    func_02065d40();
+    OS_Init();
     func_020050bc();
     func_0206f3cc((s32 (*)(s32)) func_02005098);
     data_020850e8 = 1;

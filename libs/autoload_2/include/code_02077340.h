@@ -96,11 +96,11 @@ typedef struct Unk0207825c {
     /* 18 */ u8 mUnk_18;
 } Unk0207825c;
 
-typedef struct Unk02078cf0 {
+typedef struct MBUserInfo {
     /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u16 mUnk_02[10];
-} Unk02078cf0;
+    /* 01 */ u8 mNameLength;
+    /* 02 */ u16 mName[10];
+} MBUserInfo;
 
 typedef struct Unk02098048 {
     /* 000 */ u8 mUnk_000[8];
@@ -141,8 +141,8 @@ typedef struct Unk02098048 {
     /* 5e4 */ u32 mUnk_5e4;
 } Unk02098048;
 
-u32 func_02078ed8(void);
-s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e);
+u32 MBi_GetBeaconPeriodDispersion(void);
+s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo);
 u32 func_02078c80(u32 a, u32 b, u32 c);
 u32 func_02078bdc(s32 a, s32 b);
 s32 func_02078adc(void);
@@ -164,8 +164,8 @@ void func_02078384(u16 a, s32 b);
 void func_02078374(void *a);
 void func_02078358(u32 a, u32 b);
 void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c);
-u32 func_020781a8(const u8 *a, void *b, s32 c);
-void func_02078124(Unk02077340 *a, const void *b, u32 c, u16 d);
+u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge);
+void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value);
 s32 func_020780fc(const u16 *a);
 void func_020780b8(Unk02077340 *a);
 void func_02078084(void);
@@ -173,7 +173,7 @@ void func_02078060(void);
 void func_02077fb8(s32 a, u16 b, s32 c);
 u32 func_02077f0c(void);
 void func_02077ec0(void);
-void func_02077d48(u32 a, u16 b, u32 c);
+void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr);
 void func_02077d18(void);
 void func_02077a74(u32 a, u16 b, u32 c);
 void func_02077a34(void);

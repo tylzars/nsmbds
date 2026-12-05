@@ -2,8 +2,8 @@
 
 extern int OS_VSPrintf(char *a, const char *b, char *c);
 
-int func_02064cb4(char *a, const char *b, ...) {
-    char *c = (char *) (((u32) &b) & ~3) + 4;
+int OS_SPrintf(char *dst, const char *fmt, ...) {
+    char *c = (char *) (((u32) &fmt) & ~3) + 4;
 
-    return OS_VSPrintf(a, b, c);
+    return OS_VSPrintf(dst, fmt, c);
 }

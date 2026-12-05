@@ -35,12 +35,12 @@ void *func_02056868(NNSFndHeapHandle a, u32 b, s32 c) {
     return func_02056940(d, b, -c);
 }
 
-void func_02056830(NNSFndHeapHandle a, u32 b) {
-    if (b & 1) {
-        FreeHead(a);
+void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, u32 mode) {
+    if (mode & 1) {
+        FreeHead(heap);
     }
-    if (b & 2) {
-        FreeTail(a);
+    if (mode & 2) {
+        FreeTail(heap);
     }
 }
 

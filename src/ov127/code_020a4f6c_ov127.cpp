@@ -59,7 +59,7 @@ u16 func_ov127_020a4ff0() {
         v4 = func_0206c788();
         v3 = (v2 = (v1 = 0));
         DC_InvalidateRange((void *) ((u32) data_ov127_020b88a4.mUnk_34 & ~31), 32);
-        switch (data_ov127_020b88a4.mUnk_00.mUnk_00) {
+        switch (data_ov127_020b88a4.mUnk_00.mType) {
             case 0:
 
             case 2:
@@ -79,7 +79,7 @@ u16 func_ov127_020a4ff0() {
         }
 
         while ((u32) data_ov127_020b88a4.mUnk_34 != v4 && v3 < data_ov127_020b88a4.mUnk_24) {
-            switch (data_ov127_020b88a4.mUnk_00.mUnk_00) {
+            switch (data_ov127_020b88a4.mUnk_00.mType) {
                 case 0:
 
                 case 2:
@@ -116,8 +116,8 @@ u16 func_ov127_020a4ff0() {
             }
             v3++;
             if (data_ov127_020b88a4.mUnk_34 >=
-                (u8 *) data_ov127_020b88a4.mUnk_00.mUnk_04 + data_ov127_020b88a4.mUnk_00.mUnk_08) {
-                data_ov127_020b88a4.mUnk_34 = data_ov127_020b88a4.mUnk_00.mUnk_04;
+                (u8 *) data_ov127_020b88a4.mUnk_00.mBuffer + data_ov127_020b88a4.mUnk_00.mSize) {
+                data_ov127_020b88a4.mUnk_34 = data_ov127_020b88a4.mUnk_00.mBuffer;
             }
             if (((u32) data_ov127_020b88a4.mUnk_34 & 31) == 0) {
                 DC_InvalidateRange(data_ov127_020b88a4.mUnk_34, 32);
@@ -154,7 +154,7 @@ u32 func_ov127_020a5254() {
         return 1;
     }
     a = MIC_StartAutoSampling(&data_ov127_020b88a4.mUnk_00);
-    b = data_ov127_020b88a4.mUnk_00.mUnk_04;
+    b = data_ov127_020b88a4.mUnk_00.mBuffer;
     data_ov127_020b88a4.mUnk_28 = 1;
     data_ov127_020b88a4.mUnk_34 = b;
     return a;
@@ -169,18 +169,18 @@ Unk020b88a4 *Unk020a5298A::func_ov127_020a5298() {
     data_ov127_020b88a4.mUnk_20 = mUnk_08;
     data_ov127_020b88a4.mUnk_30 = mUnk_18;
     data_ov127_020b88a4.mUnk_24 = mUnk_0c;
-    data_ov127_020b88a4.mUnk_00.mUnk_00 = mUnk_10;
-    data_ov127_020b88a4.mUnk_00.mUnk_04 = mUnk_00;
-    data_ov127_020b88a4.mUnk_00.mUnk_08 = mUnk_04;
-    data_ov127_020b88a4.mUnk_00.mUnk_0c = _u32_div_f(0x01ff61fe, mUnk_14);
-    data_ov127_020b88a4.mUnk_00.mUnk_10 = 1;
-    data_ov127_020b88a4.mUnk_00.mUnk_14 = 0;
+    data_ov127_020b88a4.mUnk_00.mType = mUnk_10;
+    data_ov127_020b88a4.mUnk_00.mBuffer = mUnk_00;
+    data_ov127_020b88a4.mUnk_00.mSize = mUnk_04;
+    data_ov127_020b88a4.mUnk_00.mRate = _u32_div_f(0x01ff61fe, mUnk_14);
+    data_ov127_020b88a4.mUnk_00.mLoopEnable = 1;
+    data_ov127_020b88a4.mUnk_00.mFullCallback = 0;
     return &data_ov127_020b88a4;
 }
 
 void func_ov127_020a532c() {
     MIC_Init();
-    func_0206d554();
+    PM_Init();
     PM_SetAmp(1);
     PM_SetAmpGain(2);
     data_ov127_020b88a4.mUnk_38 = 2;

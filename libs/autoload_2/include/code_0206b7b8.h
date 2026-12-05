@@ -7,12 +7,12 @@
 extern "C" {
 #endif
 
-typedef struct Unk0206bab8 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-} Unk0206bab8;
+typedef struct TPData {
+    /* 00 */ s16 mX;
+    /* 02 */ s16 mY;
+    /* 04 */ u16 mTouch;
+    /* 06 */ u16 mValidity;
+} TPData;
 
 typedef struct Unk02096178Calib {
     /* 00 */ s32 mUnk_00;
@@ -31,7 +31,7 @@ typedef struct Unk02096178 {
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ Unk0206bab8 *mUnk_10;
+    /* 10 */ TPData *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u8 mUnk_16[2];
     /* 18 */ Unk02096178Calib mUnk_18;
@@ -41,11 +41,11 @@ typedef struct Unk02096178 {
     /* 36 */ vu16 mUnk_36;
 } Unk02096178;
 
-u32 DGT_SetOverlayTableMode(u32 a);
+u32 DGT_SetOverlayTableMode(u32 flag);
 void DGTi_hash2_arm4_small(DGTHash2Context *a, u8 *b, int c);
-u32 TP_CheckError(u32 a);
-void TP_WaitBusy(u32 a);
-void TP_GetCalibratedPoint(Unk0206bab8 *a, Unk0206bab8 *b);
+u32 TP_CheckError(u32 commandFlgs);
+void TP_WaitBusy(u32 commandFlgs);
+void TP_GetCalibratedPoint(TPData *disp, TPData *raw);
 
 #ifdef __cplusplus
 }

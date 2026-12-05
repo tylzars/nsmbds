@@ -1,7 +1,7 @@
 #include "code_02072008.h"
 #include "code_0206f9e4.h"
 
-s32 func_0206fae4(u32 id, u16 paramNum, ...);
+s32 WMi_SendCommand(u32 id, u16 paramNum, ...);
 s32 WMi_CheckIdle(void);
 
 // Turns the beacon indication on or off (command 25). Needs state 2 or later.
@@ -16,7 +16,7 @@ int WM_SetBeaconIndication(WirelessMessageCallback callback, u16 flag) {
         return 6;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_WATCH_BEACONS, (void (*)(void *))callback);
-    result = func_0206fae4(WIRELESS_REQUEST_WATCH_BEACONS, 1, flag);
+    result = WMi_SendCommand(WIRELESS_REQUEST_WATCH_BEACONS, 1, flag);
     if (result == 0) {
         result = 2;
     }
@@ -33,7 +33,7 @@ int WM_SetLifeTime(WirelessMessageCallback callback, u32 tableNumber, u32 camLif
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_SET_TIMEOUT, (void (*)(void *))callback);
-    result = func_0206fae4(WIRELESS_REQUEST_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
+    result = WMi_SendCommand(WIRELESS_REQUEST_SET_TIMEOUT, 4, tableNumber, camLifeTime, frameLifeTime, mpLifeTime);
     if (result == 0) {
         result = 2;
     }

@@ -110,7 +110,7 @@ u32 func_02044cc8(Unk02044cc8 *self, s32 a) {
 }
 
 void func_02044d08(Unk02044cc8 *self) {
-    func_02056830(self->mUnk_14, 3);
+    NNS_FndFreeToFrmHeap(self->mUnk_14, 3);
 }
 
 void func_02044d1c(Unk02044cc8 *self) {
@@ -304,15 +304,15 @@ void func_02045134(Unk02044cc8 *self) {
 }
 
 void func_0204519c(Unk02044cc8 *self) {
-    OS_TryLockMutex((Unk02065a28 *) &self->mUnk_18);
+    OS_TryLockMutex((OSMutex *) &self->mUnk_18);
 }
 
 void func_020451ac(Unk02044cc8 *self) {
-    OS_UnlockMutex((Unk02065a28 *) &self->mUnk_18);
+    OS_UnlockMutex((OSMutex *) &self->mUnk_18);
 }
 
 void func_020451bc(Unk02044cc8 *self) {
-    OS_LockMutex((Unk02065a28 *) &self->mUnk_18);
+    OS_LockMutex((OSMutex *) &self->mUnk_18);
 }
 
 s32 func_020451cc(void) {
@@ -509,7 +509,7 @@ void func_020455d8(void) {
         r = OS_GetArenaLo((OSArenaId) 0);
         s = (s32) OS_GetArenaHi(data_0208b724) - ((s32) r + 31 & ~31);
     }
-    if (func_02045650(func_02065d90(data_0208b724, s, 32), s) != 0) {
+    if (func_02045650(OS_AllocFromArenaLo(data_0208b724, s, 32), s) != 0) {
         func_02045690();
     }
 }
@@ -538,14 +538,14 @@ void func_020456c0(void *a, void *b) {
     if (a == data_020942b4[1]) {
         func_02044b48((Unk02044cc8 *) b);
     } else {
-        func_02064de0((Unk02064dd8 *) a, (u32) b);
+        func_02064de0((OSThread *) a, (u32) b);
     }
 }
 
 void func_020456f8(void *a, void *b) {
-    func_02064de0((Unk02064dd8 *) a, (u32) data_0208b72c);
-    data_0208b72c = (Unk02044cc8 *) func_02064dd8((Unk02064dd8 *) b);
-    func_02064de0((Unk02064dd8 *) b, 0);
+    func_02064de0((OSThread *) a, (u32) data_0208b72c);
+    data_0208b72c = (Unk02044cc8 *) func_02064dd8((OSThread *) b);
+    func_02064de0((OSThread *) b, 0);
     if (data_0208b728 != NULL) {
         data_0208b728(a, b);
     }

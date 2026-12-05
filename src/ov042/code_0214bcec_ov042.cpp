@@ -643,9 +643,9 @@ s32 UnkStruct_0214bcec::func_v9() {
     if (t != 0) {
         if (t < 60) {
             if ((data_02088bd8 & 2) != 0) {
-                func_02059e90(mUnk_3f4.mUnk_58, 1);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
                 mUnk_3f4.func_v3(&mUnk_35c);
-                func_02059e90(mUnk_3f4.mUnk_58, 0);
+                NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
             } else {
                 mUnk_3f4.func_v3(&mUnk_35c);
             }

@@ -861,7 +861,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
     q[0] = a;
     q[1] = b;
     q[2] = c;
-    func_01ff8f20(0x1b, q, 3);
+    NNS_G3dGeBufferOP_N(0x1b, q, 3);
 }
 
 void UnkStruct_0210d5cc::func_ov129_0210df6c() {

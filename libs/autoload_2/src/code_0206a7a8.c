@@ -26,26 +26,26 @@ extern u8 data_02042928[];
 
 u8 data_02085720[4] = {'r', 'o', 'm', 0};
 
-void FS_AttachOverlayTable(u32 a, u32 b, u32 c) {
+void FS_AttachOverlayTable(u32 selector, u32 data, u32 size) {
     OSIntrMode d;
     u32 e;
     Unk0206a7a8 *f;
 
-    if (b != 0 && a == 0) {
+    if (data != 0 && selector == 0) {
         e = DGT_SetOverlayTableMode(1);
-        if (FSi_CompareDigest((const Unk0206ae18 *)data_02042928, (const u8 *)b, c) == 0) {
+        if (FSi_CompareDigest((const Unk0206ae18 *)data_02042928, (const u8 *)data, size) == 0) {
             func_020045ec();
         }
         DGT_SetOverlayTableMode(e);
     }
-    if (a == 0) {
+    if (selector == 0) {
         f = &data_02096104;
     } else {
         f = &data_0209610c;
     }
     d = OS_DisableInterrupts();
-    f->mUnk_00 = b;
-    f->mUnk_04 = c;
+    f->mUnk_00 = data;
+    f->mUnk_04 = size;
     OS_RestoreInterrupts(d);
 }
 
@@ -53,17 +53,17 @@ void func_0206aab4(FSArchive *a) {
     FS_NotifyArchiveAsyncEnd(a, 0);
 }
 
-s32 FSi_ReadRomCallback(FSArchive *a, void *b, u32 c, u32 d) {
-    CARDi_ReadRom(data_02096100, c, (u32) b, d, (void (*)(void *)) func_0206aab4, a, 1);
+s32 FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
+    CARDi_ReadRom(data_02096100, src, (u32) dst, len, (void (*)(void *)) func_0206aab4, archive, 1);
     return 6;
 }
 
-s32 func_0206aa60(FSArchive *a, const void *b, u32 c, u32 d) {
+s32 FSi_WriteDummyCallback(FSArchive *archive, const void *src, u32 dst, u32 len) {
     return 1;
 }
 
-s32 FSi_RomArchiveProc(FSFile *a, u32 b) {
-    switch (b) {
+s32 FSi_RomArchiveProc(FSFile *file, u32 command) {
+    switch (command) {
         case 9:
             CARD_LockRom((u16) data_020960fc);
             return 0;
@@ -77,19 +77,19 @@ s32 FSi_RomArchiveProc(FSFile *a, u32 b) {
     }
 }
 
-s32 func_0206a9c8(FSArchive *a, void *b, u32 c, u32 d) {
+s32 FSi_ReadDummyCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
     return 1;
 }
 
-s32 func_0206a9c0(FSFile *a, u32 b) {
+s32 FSi_EmptyArchiveProc(FSFile *file, u32 command) {
     return 4;
 }
 
 extern CARDRomRegion data_027ffe40 : 0x027ffe40;
 extern CARDRomRegion data_027ffe48 : 0x027ffe48;
 
-void FSi_InitRom(u32 a) {
-    data_02096100 = a;
+void FSi_InitRom(u32 dmaNo) {
+    data_02096100 = dmaNo;
     data_020960fc = OS_GetLockID();
     data_02096104.mUnk_00 = 0;
     data_02096104.mUnk_04 = 0;
@@ -103,8 +103,8 @@ void FSi_InitRom(u32 a) {
         data_02096104.mUnk_04 = 0;
         data_0209610c.mUnk_00 = -1;
         data_0209610c.mUnk_04 = 0;
-        FS_SetArchiveProc(&data_02096114, func_0206a9c0, -1);
-        FS_LoadArchive(&data_02096114, 0, 0, 0, 0, 0, func_0206a9c8, func_0206aa60);
+        FS_SetArchiveProc(&data_02096114, FSi_EmptyArchiveProc, -1);
+        FS_LoadArchive(&data_02096114, 0, 0, 0, 0, 0, FSi_ReadDummyCallback, FSi_WriteDummyCallback);
     } else {
         CARDRomRegion *v1 = (CARDRomRegion *) (u32) &data_027ffe40;
         CARDRomRegion *v2 = (CARDRomRegion *) (u32) &data_027ffe48;
@@ -113,18 +113,18 @@ void FSi_InitRom(u32 a) {
             return;
         }
         FS_LoadArchive(&data_02096114, 0, (u32) v2->mOffset, v2->mLength, (u32) v1->mOffset, v1->mLength,
-                       FSi_ReadRomCallback, func_0206aa60);
+                       FSi_ReadRomCallback, FSi_WriteDummyCallback);
     }
 }
 
-u32 func_0206a7e4(FSFile *a, u32 b, u32 c) {
-    return FS_OpenFileDirect(a, &data_02096114, b, b + c, 0xffff);
+u32 FS_CreateFileFromRom(FSFile *p_file, u32 offset, u32 size) {
+    return FS_OpenFileDirect(p_file, &data_02096114, offset, offset + size, 0xffff);
 }
 
-void FS_Init(u32 a) {
+void FS_Init(u32 dmaNo) {
     if (data_020960f8 != 0) {
         return;
     }
     data_020960f8 = 1;
-    FSi_InitRom(a);
+    FSi_InitRom(dmaNo);
 }

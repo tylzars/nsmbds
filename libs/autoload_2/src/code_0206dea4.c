@@ -1,6 +1,6 @@
 #include "code_0206dea4.h"
 
-extern void CARDi_UnlockResource(u32 a, u32 b);
+extern void CARDi_UnlockResource(u32 owner, u32 target);
 extern void CARDi_LockResource(u32 a, u32 b);
 extern s32 func_020640b8(u16 a);
 
@@ -9,18 +9,18 @@ void func_0206df9c(u16 a) {
     CARDi_UnlockResource(a, 1);
 }
 
-void func_0206df8c(u16 a) {
-    CARDi_LockResource(a, 2);
+void CARD_LockBackup(u16 lockId) {
+    CARDi_LockResource(lockId, 2);
 }
 
 void func_0206df7c(u16 a) {
     CARDi_UnlockResource(a, 2);
 }
 
-s32 func_0206dea4(Unk0206dea4 *a) {
-    s32 b = a->mUnk_00 + 2000;
-    s32 c = a->mUnk_04 - 2;
-    s32 g = a->mUnk_08;
+s32 RTC_GetDayOfWeek(Unk0206dea4 *date) {
+    s32 b = date->mUnk_00 + 2000;
+    s32 c = date->mUnk_04 - 2;
+    s32 g = date->mUnk_08;
     s32 d;
     s32 e;
     s32 f;

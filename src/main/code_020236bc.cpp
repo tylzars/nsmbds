@@ -6,7 +6,7 @@ void func_02023868(u32 a) {
     if (data_0208b578 == 0) {
         return;
     }
-    func_02060ad8(a);
+    NNS_SndCaptureChangeOutputEffect(a);
     data_0208b57c = a;
 }
 
@@ -14,7 +14,7 @@ void func_0202375c(u32 a) {
     func_02059b58(1);
     func_01ff9010();
     G3X_Init();
-    func_02062530();
+    G3X_InitTable();
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;

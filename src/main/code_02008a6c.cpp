@@ -268,7 +268,7 @@ void *func_020092b0(const char *a, const char *b, Unk02044cc8 *c, s32 d) {
 }
 
 void func_02009288(void *a, Unk02044cc8 *b) {
-    func_02056ac4((struct Unk02056940 *) a);
+    ArchiveUnload((struct Unk02056940 *) a);
     func_02044b20(b, a);
 }
 

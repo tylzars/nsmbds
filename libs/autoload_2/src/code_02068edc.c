@@ -14,7 +14,7 @@ static inline s32 func_02068edc_inline(FSFile *a) {
     return 0;
 }
 
-s32 FSi_GetPathCommand(FSFile *a) {
+s32 FSi_GetPathCommand(FSFile *file) {
     FSArchive *arc;
     Unk02068edc e;
     FSFile f;
@@ -27,14 +27,14 @@ s32 FSi_GetPathCommand(FSFile *a) {
     u32 i;
     FileCommandData *q;
     u32 j;
-    arc = a->mArc;
-    q = &a->mArg;
+    arc = file->mArc;
+    q = &file->mArg;
     FS_InitFile(&f);
-    f.mArc = a->mArc;
-    if (func_02068edc_inline(a)) {
-        b = a->mProp.h.mOwnId;
+    f.mArc = file->mArc;
+    if (func_02068edc_inline(file)) {
+        b = file->mProp.h.mOwnId;
         c = 0x10000;
-    } else if (c = a->mProp.w.mUnk_00, q->b.mTotalLen != 0) {
+    } else if (c = file->mProp.w.mUnk_00, q->b.mTotalLen != 0) {
         b = q->b.mDirId;
     } else {
         g = 0;

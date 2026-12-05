@@ -541,7 +541,7 @@ void func_0200738c(void) {
 void func_020072b4(void) {
     func_02019b6c();
     func_01ff9010();
-    func_02062530();
+    G3X_InitTable();
     G3X_InitMtxStack();
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     G3X_SetClearColor(0, 0, 0x7fff, 63, 0);

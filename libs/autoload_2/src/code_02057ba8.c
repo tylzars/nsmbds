@@ -41,52 +41,52 @@ void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dRes
     }
 }
 
-void func_02057dc4(NNSG3dRenderObj *a, NNSG3dResMdl *b) {
-    MIi_CpuClear32(0, (u32 *)a, 0x54);
-    a->mFuncBlendMat = data_020853fc;
-    a->mFuncBlendJnt = data_020853f8;
-    a->mFuncBlendVis = data_020853f4;
-    a->mResMdl = b;
+void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
+    MIi_CpuClear32(0, (u32 *)renderObj, 0x54);
+    renderObj->mFuncBlendMat = data_020853fc;
+    renderObj->mFuncBlendJnt = data_020853f8;
+    renderObj->mFuncBlendVis = data_020853f4;
+    renderObj->mResMdl = resMdl;
 }
 
-void addLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
+void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
     NNSG3dAnmObj *c;
     NNSG3dAnmObj *d;
     NNSG3dAnmObj *e;
 
-    c = *a;
+    c = *head;
     if (c == 0) {
-        *a = b;
+        *head = item;
         return;
     }
     d = c->mNext;
     if (d == 0) {
-        if (c->mPriority > b->mPriority) {
-            e = b;
+        if (c->mPriority > item->mPriority) {
+            e = item;
             while (e->mNext != 0) {
                 e = e->mNext;
             }
             e->mNext = c;
-            *a = b;
+            *head = item;
             return;
         }
-        c->mNext = b;
+        c->mNext = item;
         return;
     }
     while (d != 0) {
-        if (d->mPriority >= b->mPriority) {
-            e = b;
+        if (d->mPriority >= item->mPriority) {
+            e = item;
             while (e->mNext != 0) {
                 e = e->mNext;
             }
-            c->mNext = b;
+            c->mNext = item;
             e->mNext = d;
             return;
         }
         c = d;
         d = d->mNext;
     }
-    c->mNext = b;
+    c->mNext = item;
 }
 
 void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
@@ -109,22 +109,22 @@ void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b) {
     }
 }
 
-BOOL removeLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b) {
+BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
     NNSG3dAnmObj *d;
     NNSG3dAnmObj *c;
 
-    c = *a;
+    c = *head;
     if (c == 0) {
         return 0;
     }
-    if (c == b) {
-        *a = c->mNext;
-        b->mNext = 0;
+    if (c == item) {
+        *head = c->mNext;
+        item->mNext = 0;
         return 1;
     }
     d = c->mNext;
     while (d != 0) {
-        if (d == b) {
+        if (d == item) {
             c->mNext = d->mNext;
             d->mNext = 0;
             return 1;

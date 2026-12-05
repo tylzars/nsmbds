@@ -5,7 +5,7 @@
 extern u32 data_020853e8;
 
 
-void func_0205b8d0(const NNSG3dResTexSRTAnm *a, u32 b, u32 c, NNSG3dMatAnmResult *d) {
+void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3dMatAnmResult *pResult) {
     const NNSG3dResDict *dict;
     const u8 *table;
     const u32 *e;
@@ -14,38 +14,38 @@ void func_0205b8d0(const NNSG3dResTexSRTAnm *a, u32 b, u32 c, NNSG3dMatAnmResult
     s32 y;
     u32 r;
 
-    dict = &a->mDict;
-    table = (const u8 *) dict + a->mDict.mOfsEntry;
+    dict = &pTexAnm->mDict;
+    table = (const u8 *) dict + pTexAnm->mDict.mOfsEntry;
     table += 4;
-    e = (const u32 *) (table + *(const u16 *) (table - 4) * b);
-    f = d->mFlag;
-    x = GetTexSRTAnmVectorVal_(a, e[6], e[7], c);
-    y = GetTexSRTAnmVectorVal_(a, e[8], e[9], c);
+    e = (const u32 *) (table + *(const u16 *) (table - 4) * idx);
+    f = pResult->mFlag;
+    x = GetTexSRTAnmVectorVal_(pTexAnm, e[6], e[7], frame);
+    y = GetTexSRTAnmVectorVal_(pTexAnm, e[8], e[9], frame);
     if (x == 0 && y == 0) {
         f |= 4;
     } else {
-        d->mTransST[0] = x;
-        d->mTransST[1] = y;
+        pResult->mTransST[0] = x;
+        pResult->mTransST[1] = y;
         f &= ~4;
     }
-    r = GetTexSRTAnmSinCosVal_(a, e[4], e[5], c);
+    r = GetTexSRTAnmSinCosVal_(pTexAnm, e[4], e[5], frame);
     if (r == 0x10000000) {
         f |= 2;
     } else {
-        d->mSinCosR[0] = r;
-        d->mSinCosR[1] = r >> 16;
+        pResult->mSinCosR[0] = r;
+        pResult->mSinCosR[1] = r >> 16;
         f &= ~2;
     }
-    x = GetTexSRTAnmVectorVal_(a, e[0], e[1], c);
-    y = GetTexSRTAnmVectorVal_(a, e[2], e[3], c);
+    x = GetTexSRTAnmVectorVal_(pTexAnm, e[0], e[1], frame);
+    y = GetTexSRTAnmVectorVal_(pTexAnm, e[2], e[3], frame);
     if (x == 0x1000 && y == 0x1000) {
         f |= 1;
     } else {
-        d->mScaleST[0] = x;
-        d->mScaleST[1] = y;
+        pResult->mScaleST[0] = x;
+        pResult->mScaleST[1] = y;
         f &= ~1;
     }
-    d->mFlag = f;
+    pResult->mFlag = f;
 }
 
 void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
@@ -69,7 +69,7 @@ void func_0205b824(Unk0205b34cA *a, Unk0205b4acB *b, Unk0205b4acC *c) {
 }
 
 void func_0205b7d8(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
-    func_0205b8d0(b->mResAnm, (u16) c, b->mFrame >> 12, a);
+    GetTexSRTAnm_(b->mResAnm, (u16) c, b->mFrame >> 12, a);
     a->mPrmTexImage &= ~0xc0000000;
     a->mPrmTexImage |= 0x40000000;
     a->mFlag |= 8;

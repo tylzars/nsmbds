@@ -8,7 +8,7 @@
 #include "code_02065a28.h"
 #include "code_02046644.h"
 #include "code_02066e98.h"
-struct Unk02065a28;
+struct OSMutex;
 struct Unk0208ba40;
 
 struct Unk02046e98 {

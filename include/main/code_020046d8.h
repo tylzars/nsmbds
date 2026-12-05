@@ -29,7 +29,7 @@
 #include "autoload_2/code_0204c568.h"
 #include "code_02060e68.h"
 #include "code_02046644.h"
-struct Unk02064dd8;
+struct OSThread;
 
 extern u8 data_0208589c;
 extern Unk02064dd8 data_020858ac;

@@ -16,7 +16,7 @@ u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d) {
             }
             if (b != 0) {
                 if (d != 0) {
-                    func_0206d128(b);
+                    PMi_SetLED(b);
                 } else {
                     PMi_SetLEDAsync(b, 0, 0);
                 }
@@ -28,7 +28,7 @@ u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d) {
             data_020961e0 = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
             if (b != 0) {
                 if (d != 0) {
-                    func_0206d128(b);
+                    PMi_SetLED(b);
                 } else {
                     PMi_SetLEDAsync(b, 0, 0);
                 }

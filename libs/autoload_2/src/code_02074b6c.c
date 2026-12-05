@@ -8,8 +8,8 @@
 #include "code_02075178.h"
 #include "code_0207a674.h"
 
-typedef struct Unk0207a294 Unk0207a294;
-extern u32 func_0207a294(Unk0207a294 *a, s32 b, void *c, u32 d);
+typedef struct MBiCacheList MBiCacheList;
+extern u32 MBi_ReadFromCache(MBiCacheList *table, s32 offset, void *destination, u32 byteCount);
 extern Unk0209804c *data_0209804c;
 extern u32 data_02097ec8;
 
@@ -159,7 +159,7 @@ s32 func_02074b6c(void) {
     addr = (o.mUnk_08 - UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5a4.mUnk_00[o.mUnk_0c]) +
            UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5d0[o.mUnk_0c];
     q = UNK_0209804C_E(data_0209804c->mUnk_1525).mUnk_5cc;
-    if (func_0207a294((Unk0207a294 *) q, addr, p, o.mUnk_04) == 0) {
+    if (MBi_ReadFromCache((MBiCacheList *) q, addr, p, o.mUnk_04) == 0) {
         t = &data_0209804c->mUnk_7ce0;
         if (func_0207a5a4((struct Unk0207a414 *) t) == 0) {
             if (q->mUnk_00 != 0) {

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-void func_02057a8c(NNSG3dResTex *a, BOOL b);
+void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd);
 
 #ifdef __cplusplus
 }

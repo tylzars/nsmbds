@@ -28,17 +28,17 @@ void MIi_FIFOCallback(u32 p) {
     OS_ResetRequestIrqMask(0x200000);
 }
 
-void StartDmaTransfer(u32 a, u8 *b, u32 c, u32 d) {
+void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control) {
     u32 e;
 
     e = OS_DisableInterrupts();
-    ((vu32 *) (0x040000b0 + a * 12))[0] = (u32) b;
-    ((vu32 *) (0x040000b0 + a * 12))[1] = c;
-    ((vu32 *) (0x040000b0 + a * 12))[2] = d;
+    ((vu32 *) (0x040000b0 + channelIndex * 12))[0] = (u32) source;
+    ((vu32 *) (0x040000b0 + channelIndex * 12))[1] = destination;
+    ((vu32 *) (0x040000b0 + channelIndex * 12))[2] = control;
     OS_RestoreInterrupts(e);
 }
 
-void MIi_DMACallback(u32 a) {
+void MIi_DMACallback(u32 arg) {
     u32 b;
     OS_DisableIrqMask(0x200000);
     *((vu32 *) 0x04000600) = data_027e0414.mUnk_18 << 30 | *((vu32 *) 0x04000600) & ~0xc0000000;

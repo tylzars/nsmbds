@@ -85,10 +85,10 @@ s32 UnkStruct_020e90c0::func_v0() {
     GX_LoadBGPltt(v1, 96, 416);
     func_020087c0(v1);
     v1 = func_020087f0(0xd903);
-    func_0206368c(v1, 0, 2048);
+    GX_LoadBG3Scr(v1, 0, 2048);
     func_020087c0(v1);
     v1 = func_020087f0(0xd902);
-    func_0206368c(v1, 2048, 2048);
+    GX_LoadBG3Scr(v1, 2048, 2048);
     func_020087c0(v1);
     void *v2 = func_020087f0(0xd907);
     void *v3 = func_020087f0(0xd908);
@@ -113,7 +113,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     GXS_LoadBGPltt(v1, 96, 416);
     func_020087c0(v1);
     v1 = func_020087f0(0xd906);
-    func_020636f4(v1, 0, 2048);
+    GXS_LoadBG2Scr(v1, 0, 2048);
     func_020087c0(v1);
     func_02067258((u8 *) v2, (u16 *) 0x06600000);
     GXS_LoadOBJPltt(v3, 0, 256);

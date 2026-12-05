@@ -8,35 +8,35 @@
 extern "C" {
 #endif
 
-struct Unk0205d4b0;
+struct NNSSndSeqPlayer;
 
 typedef struct Unk0205d4b0H {
-    /* 00 */ struct Unk0205d4b0 *mUnk_00;
+    /* 00 */ struct NNSSndSeqPlayer *mUnk_00;
 } Unk0205d4b0H;
 
-typedef struct Unk0205d4b0 {
-    /* 00 */ Unk0205d4b0H *mUnk_00;
-    /* 04 */ struct Unk0205d6e4G *mUnk_04;
-    /* 08 */ struct Unk0205d6e4B *mUnk_08;
-    /* 0c */ NNSFndLink mUnk_0c;
-    /* 14 */ NNSFndLink mUnk_14;
-    /* 1c */ NNSSndFader mUnk_1c;
-    /* 2c */ u8 mUnk_2c;
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u8 mUnk_2e;
-    /* 2f */ u8 mUnk_2f;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 mUnk_36[2];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
-    /* 3e */ s16 mUnk_3e;
-    /* 40 */ u8 mUnk_40;
-    /* 41 */ u8 mUnk_41;
-    /* 42 */ u8 mUnk_42[2];
-} Unk0205d4b0;
+typedef struct NNSSndSeqPlayer {
+    /* 00 */ Unk0205d4b0H *mHandle;
+    /* 04 */ struct Unk0205d6e4G *mPlayer;
+    /* 08 */ struct Unk0205d6e4B *mHeap;
+    /* 0c */ NNSFndLink mPlayerLink;
+    /* 14 */ NNSFndLink mPrioLink;
+    /* 1c */ NNSSndFader mFader;
+    /* 2c */ u8 mStatus;
+    /* 2d */ u8 mStartFlag;
+    /* 2e */ u8 mPauseFlag;
+    /* 2f */ u8 mPrepareFlag;
+    /* 30 */ s32 mCommandTag;
+    /* 34 */ u16 mSeqType;
+    /* 36 */ u8 mPad2[2];
+    /* 38 */ u16 mSeqNo;
+    /* 3a */ u16 mSeqArcIndex;
+    /* 3c */ u8 mPlayerNo;
+    /* 3d */ u8 mPrio;
+    /* 3e */ s16 mVolume;
+    /* 40 */ u8 mInitVolume;
+    /* 41 */ u8 mExtVolume;
+    /* 42 */ u8 mPad3[2];
+} NNSSndSeqPlayer;
 
 typedef struct Unk0208fc08 {
     /* 00 */ Unk0205d4b0H mUnk_00;
@@ -60,7 +60,7 @@ typedef struct Unk0205d6e4G {
 typedef struct Unk0205d6e4B {
     /* 00 */ NNSFndLink mUnk_00;
     /* 08 */ void *mUnk_08;
-    /* 0c */ Unk0205d4b0 *mUnk_0c;
+    /* 0c */ NNSSndSeqPlayer *mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u8 mUnk_14[1];
 } Unk0205d6e4B;
@@ -97,36 +97,36 @@ typedef struct Unk0205e19c {
     /* 10 */ void *mUnk_10;
 } Unk0205e19c;
 
-Unk0205d4b0 *func_0205d53c(s32 a);
-void func_0205d4b0(Unk0205d4b0 *a);
-void func_0205d5b0(Unk0205d4b0 *a);
-void func_0205d5e8(Unk0205d4b0 *a);
-void func_0205d644(Unk0205d6e4G *a, Unk0205d4b0 *b);
-void func_0205d69c(Unk0205d4b0 *a);
-void *func_0205d6e4(s32 a, Unk0205d4b0 *b);
-void func_0205d738(Unk0205d4b0 *a, s32 b);
-void func_0205d774(Unk0205d4b0 *a, s32 b);
-void func_0205d7c4(Unk0205d4b0 *a, const void *b, u32 c, const void *d);
-void func_0205d81c(Unk0205d4b0 *a);
-Unk0205d4b0 *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
-void func_0205d8d4(void);
+NNSSndSeqPlayer *func_0205d53c(s32 a);
+void func_0205d4b0(NNSSndSeqPlayer *a);
+void ForceStopSeq(NNSSndSeqPlayer *seq);
+void func_0205d5e8(NNSSndSeqPlayer *a);
+void func_0205d644(Unk0205d6e4G *a, NNSSndSeqPlayer *b);
+void func_0205d69c(NNSSndSeqPlayer *a);
+void *func_0205d6e4(s32 a, NNSSndSeqPlayer *b);
+void func_0205d738(NNSSndSeqPlayer *a, s32 b);
+void func_0205d774(NNSSndSeqPlayer *a, s32 b);
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *data, u32 offset, const void *bank);
+void func_0205d81c(NNSSndSeqPlayer *a);
+NNSSndSeqPlayer *func_0205d828(Unk0205d4b0H *a, s32 b, s32 c);
+void NNSi_SndPlayerMain(void);
 void func_0205da40(void);
 s32 func_0205daf4(s32 a, s16 b);
-s32 func_0205db0c(Unk0205d4b0H *a, s32 b, s32 c);
-s32 func_0205db3c(Unk0205d4b0H *a, s32 b, s16 *c);
-void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *a, s32 b, s32 c);
-void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *a, s32 b);
-void func_0205dbc4(Unk0205d4b0H *a, s32 b);
-void func_0205dbec(Unk0205d4b0H *a, s32 b, s32 c);
-void func_0205dc14(Unk0205d4b0H *a, s32 b, s32 c);
-void func_0205dc3c(Unk0205d4b0H *a, s32 b, s32 c);
-void func_0205dc74(Unk0205d4b0H *a, s32 b, s32 c);
-void func_0205dc9c(Unk0205d4b0H *a, s32 b);
+s32 NNS_SndPlayerWriteVariable(Unk0205d4b0H *handle, s32 variable, s32 value);
+s32 NNS_SndPlayerReadVariable(Unk0205d4b0H *handle, s32 variable, s16 *value);
+void NNS_SndPlayerSetSeqArcNo(Unk0205d4b0H *handle, s32 archive, s32 index);
+void NNS_SndPlayerSetSeqNo(Unk0205d4b0H *handle, s32 number);
+void NNS_SndPlayerSetTempoRatio(Unk0205d4b0H *handle, s32 ratio);
+void NNS_SndPlayerSetTrackPan(Unk0205d4b0H *handle, s32 tracks, s32 pan);
+void NNS_SndPlayerSetTrackPitch(Unk0205d4b0H *handle, s32 tracks, s32 pitch);
+void NNS_SndPlayerSetTrackVolume(Unk0205d4b0H *handle, s32 tracks, s32 volume);
+void NNS_SndPlayerSetTrackMuteEx(Unk0205d4b0H *handle, s32 tracks, s32 mute);
+void NNS_SndPlayerSetChannelPriority(Unk0205d4b0H *handle, s32 priority);
 void func_0205dcc4(Unk0205d4b0H *a, s32 b, s32 c);
-void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *a, s32 b);
-void NNS_SndPlayerSetVolume(Unk0205d4b0H *a, s32 b);
+void NNS_SndPlayerSetInitialVolume(Unk0205d4b0H *handle, s32 volume);
+void NNS_SndPlayerSetVolume(Unk0205d4b0H *handle, s32 volume);
 u16 func_0205dd20(s32 a);
-void NNS_SndHandleReleaseSeq(Unk0205d4b0H *a);
+void NNS_SndHandleReleaseSeq(Unk0205d4b0H *handle);
 void func_0205dd50(Unk0205d4b0H *a);
 void func_0205dd5c(s32 a);
 void func_0205ddb8(Unk0205d4b0H *a, s32 b);
@@ -134,19 +134,19 @@ void func_0205ddc8(s32 a, s32 b, s32 c);
 void func_0205de34(s32 a, s32 b);
 void func_0205de98(Unk0205d4b0H *a, s32 b);
 s32 func_0205dea8(s32 a, void *b, s32 c);
-void NNS_SndPlayerSetAllocatableChannel(s32 a, s32 b);
-void NNS_SndPlayerSetPlayableSeqCount(s32 a, s32 b);
+void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
+void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 void func_0205df74(NNSSndStrm *a);
 void func_0205dfa4(NNSSndStrm *a);
-void func_0205e020(NNSSndStrm *a, s32 b);
+void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 void func_0205e08c(NNSSndStrm *a);
 void func_0205e0b4(NNSSndStrm *a);
 void func_0205e108(NNSSndStrm *a);
 void func_0205e130(void);
 void func_0205e19c(Unk0205e464 *a);
-void func_0205e29c(void);
-void func_0205e318(void);
-void func_0205e370(void);
+void NNSi_SndCaptureEndSleep(void);
+void NNSi_SndCaptureBeginSleep(void);
+void NNSi_SndCaptureStop(void);
 s32 func_0205e464(s32 a, void *b, void *c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k, s32 l, s32 m,
                   void (*n)(void *a, void *b, s32 c, s32 d, void *e), void *o);
 void func_0205e7bc(void);

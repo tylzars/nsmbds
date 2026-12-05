@@ -16,22 +16,22 @@ extern Unk02084418 data_02084418[16];
 extern void MI_WaitDma(u32 a);
 extern void MI_DmaCopy32(u32 a, const void *b, void *c, u32 d);
 
-void OSi_EnterTimerCallback(s32 a, u32 b, s32 c) {
+void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg) {
     u32 m;
     Unk02063b4c *d;
-    d = (Unk02063b4c *) (&data_027e0088[a]);
-    d->mUnk_00 = b;
-    m = 1 << a + 3;
-    d = (Unk02063b4c *) (&data_027e0090[a]);
-    d->mUnk_00 = c;
+    d = (Unk02063b4c *) (&data_027e0088[timerNo]);
+    d->mUnk_00 = callback;
+    m = 1 << timerNo + 3;
+    d = (Unk02063b4c *) (&data_027e0090[timerNo]);
+    d->mUnk_00 = arg;
     OS_EnableIrqMask(m);
-    d = &data_027e008c[a];
+    d = &data_027e008c[timerNo];
     d->mUnk_00 = 1;
 }
 
 extern u8 data_00000600[];
 
-void func_02063f54(void) {
+void OS_SetIrqStackChecker(void) {
     *(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
     *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) data_00000600) = 0x7bf9dd5b;
 }

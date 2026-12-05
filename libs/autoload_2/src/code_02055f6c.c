@@ -29,7 +29,8 @@ static inline void func_020563d8_inline(NNSiFndHeapHead *a, void *j, u32 l) {
         MIi_CpuClear32(0, j, l);
     }
 }
-u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u32 d, u16 e) {
+u32 AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBlockHead *freeBlock, void *mblock,
+                                u32 size, u16 direction) {
     NNSiMemRegion f;
     NNSiMemRegion g;
     NNSiMemRegion h;
@@ -38,37 +39,37 @@ u32 func_020563d8(NNSiFndExpHeapHead *a, NNSiFndExpHeapMBlockHead *b, void *c, u
     void *k;
     u16 l;
     u32 n;
-    GetRegionOfMBlock(&f, b);
-    k = (u8 *) c - 16;
+    GetRegionOfMBlock(&f, freeBlock);
+    k = (u8 *) mblock - 16;
     g.mEnd = f.mEnd;
-    g.mStart = (u8 *) (d + (u32) c);
+    g.mStart = (u8 *) (size + (u32) mblock);
     f.mEnd = k;
-    i = RemoveMBlock(&a->mMbFreeList, b);
+    i = RemoveMBlock(&expHeap->mMbFreeList, freeBlock);
     if ((u32) f.mEnd - (u32) f.mStart < 16) {
         f.mEnd = f.mStart;
     } else {
-        i = InsertMBlock(&a->mMbFreeList, InitMBlock(&f, 0x4652), i);
+        i = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&f, 0x4652), i);
     }
     if ((u32) g.mEnd - (u32) g.mStart < 16) {
         g.mStart = g.mEnd;
     } else {
-        InsertMBlock(&a->mMbFreeList, InitMBlock(&g, 0x4652), i);
+        InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&g, 0x4652), i);
     }
-    func_020563d8_inline((NNSiFndHeapHead *) a - 1, f.mEnd, (u32) g.mStart - (u32) f.mEnd);
+    func_020563d8_inline((NNSiFndHeapHead *) expHeap - 1, f.mEnd, (u32) g.mStart - (u32) f.mEnd);
     h.mStart = k;
     h.mEnd = g.mStart;
     j = InitMBlock(&h, 0x5544);
     j->mAttribute &= ~0x8000;
-    j->mAttribute |= (e & 1) << 15;
+    j->mAttribute |= (direction & 1) << 15;
     n = (u32) j - (u32) f.mEnd;
     j->mAttribute &= ~0x7f00;
     j->mAttribute |= ((u16) n & 0x7f) << 8;
-    l = a->mGroupID;
+    l = expHeap->mGroupID;
     l = (u8) l;
     j->mAttribute &= ~0xff;
     j->mAttribute |= l & (s8) 0xff;
-    InsertMBlock(&a->mMbUsedList, j, a->mMbUsedList.mTail);
-    return (u32) c;
+    InsertMBlock(&expHeap->mMbUsedList, j, expHeap->mMbUsedList.mTail);
+    return (u32) mblock;
 }
 
 void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
@@ -104,7 +105,7 @@ void *func_02056318(NNSFndHeapHandle a, u32 b, u32 c) {
     if (f == 0) {
         return 0;
     }
-    return (void *) func_020563d8(d, f, (void *) i, b, 0);
+    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, b, 0);
 }
 
 void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
@@ -142,39 +143,39 @@ void *func_0205625c(NNSFndHeapHandle a, u32 b, u32 c) {
     if (f == 0) {
         return 0;
     }
-    return (void *) func_020563d8(d, f, (void *) i, b, 1);
+    return (void *) AllocUsedBlockFromFreeBlock(d, f, (void *) i, b, 1);
 }
 
-BOOL func_0205616c(NNSiFndExpMBlockList *a, NNSiMemRegion *b) {
+BOOL RecycleRegion(NNSiFndExpMBlockList *expHeap, NNSiMemRegion *region) {
     NNSiFndExpHeapMBlockHead *c;
     NNSiFndExpHeapMBlockHead *d;
     NNSiMemRegion e;
 
-    e = *b;
+    e = *region;
     d = 0;
-    c = a->mHead;
+    c = expHeap->mHead;
     if (c != 0) {
         do {
-            if (c < b->mStart) {
+            if (c < region->mStart) {
                 d = c;
             } else {
-                if (c == b->mEnd) {
+                if (c == region->mEnd) {
                     e.mEnd = (void *) (c->mBlockSize + (u32) (c + 1));
-                    RemoveMBlock(a, c);
+                    RemoveMBlock(expHeap, c);
                 }
                 break;
             }
             c = c->mMBHeadNext;
         } while (c != 0);
     }
-    if (d != 0 && (void *) (d->mBlockSize + (u32) (d + 1)) == b->mStart) {
+    if (d != 0 && (void *) (d->mBlockSize + (u32) (d + 1)) == region->mStart) {
         e.mStart = d;
-        d = RemoveMBlock(a, d);
+        d = RemoveMBlock(expHeap, d);
     }
     if ((u32) e.mEnd - (u32) e.mStart < 16) {
         return 0;
     }
-    InsertMBlock(a, InitMBlock(&e, 0x4652), d);
+    InsertMBlock(expHeap, InitMBlock(&e, 0x4652), d);
     return 1;
 }
 
@@ -254,7 +255,7 @@ u32 func_02055f6c(NNSFndHeapHandle a, void *b, u32 c) {
         i.mStart = (u8 *) (c + (u32) b);
         i.mEnd = (void *) (e->mBlockSize + (u32) (e + 1));
         e->mBlockSize = c;
-        if (func_0205616c(&d->mMbFreeList, &i) == 0) {
+        if (RecycleRegion(&d->mMbFreeList, &i) == 0) {
             e->mBlockSize = k;
         }
     }

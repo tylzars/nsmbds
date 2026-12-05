@@ -7,58 +7,58 @@ u32 OSi_GetUnusedThreadId(void) {
     return data_020942a4;
 }
 
-void OSi_InsertLinkToQueue(Unk02065528 *a, Unk02064dd8 *b) {
-    Unk02064dd8 *c = a->mUnk_00;
-    Unk02064dd8 *d;
+void OSi_InsertLinkToQueue(OSThreadQueue *queue, OSThread *thread) {
+    OSThread *c = queue->mHead;
+    OSThread *d;
 
-    while (c != 0 && c->mUnk_70 <= b->mUnk_70) {
-        if (c == b) {
+    while (c != 0 && c->mPriority <= thread->mPriority) {
+        if (c == thread) {
             return;
         }
-        c = c->mUnk_80;
+        c = c->mLinkNext;
     }
     if (c == 0) {
-        d = a->mUnk_04;
+        d = queue->mTail;
         if (d == 0) {
-            a->mUnk_00 = b;
+            queue->mHead = thread;
         } else {
-            d->mUnk_80 = b;
+            d->mLinkNext = thread;
         }
-        b->mUnk_7c = d;
-        b->mUnk_80 = 0;
-        a->mUnk_04 = b;
+        thread->mLinkPrev = d;
+        thread->mLinkNext = 0;
+        queue->mTail = thread;
     } else {
-        d = c->mUnk_7c;
+        d = c->mLinkPrev;
         if (d == 0) {
-            a->mUnk_00 = b;
+            queue->mHead = thread;
         } else {
-            d->mUnk_80 = b;
+            d->mLinkNext = thread;
         }
-        b->mUnk_7c = d;
-        b->mUnk_80 = c;
-        c->mUnk_7c = b;
+        thread->mLinkPrev = d;
+        thread->mLinkNext = c;
+        c->mLinkPrev = thread;
     }
 }
 
-Unk02064dd8 *func_02065528(Unk02065528 *a, Unk02064dd8 *b) {
-    Unk02064dd8 *c = a->mUnk_00;
-    Unk02064dd8 *d = c;
-    Unk02064dd8 *e;
+OSThread *func_02065528(OSThreadQueue *a, OSThread *b) {
+    OSThread *c = a->mHead;
+    OSThread *d = c;
+    OSThread *e;
 
     while (d != 0) {
-        e = d->mUnk_80;
+        e = d->mLinkNext;
         if (d == b) {
-            Unk02064dd8 *f = d->mUnk_7c;
+            OSThread *f = d->mLinkPrev;
 
             if (c == d) {
-                a->mUnk_00 = e;
+                a->mHead = e;
             } else {
-                f->mUnk_80 = e;
+                f->mLinkNext = e;
             }
-            if (a->mUnk_04 == d) {
-                a->mUnk_04 = f;
+            if (a->mTail == d) {
+                a->mTail = f;
             } else {
-                e->mUnk_7c = f;
+                e->mLinkPrev = f;
             }
             break;
         }

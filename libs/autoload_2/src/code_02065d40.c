@@ -3,52 +3,52 @@
 #include "code_0206e074.h"
 
 extern void OS_InitArena(void);
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern void OS_InitArenaEx(void);
 extern void OS_InitIrqTable(void);
-extern void func_02063f54(void);
+extern void OS_SetIrqStackChecker(void);
 extern void OS_InitException(void);
 extern void MI_Init(void);
 extern void OS_InitVAlarm(void);
 extern void OSi_InitVramExclusive(void);
-extern void func_020652ec(void);
+extern void OS_InitThread(void);
 extern void OS_InitReset(void);
-extern void func_0207ccfc(void);
-extern void func_0206d554(void);
-extern void func_020642e4(void);
+extern void CTRDG_Init(void);
+extern void PM_Init(void);
+extern void OS_InitLock(void);
 
-void *func_02065d90(OSArenaId a, u32 b, u32 c) {
-    u32 d = (u32) OS_GetArenaLo(a);
+void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align) {
+    u32 d = (u32) OS_GetArenaLo(id);
     u32 e;
     u32 f;
 
     if (d == 0) {
         return 0;
     }
-    e = ~(c - 1) & (d + c - 1);
-    f = e + b;
-    f = ~(c - 1) & (f + c - 1);
-    if (f > (u32) OS_GetArenaHi(a)) {
+    e = ~(align - 1) & (d + align - 1);
+    f = e + size;
+    f = ~(align - 1) & (f + align - 1);
+    if (f > (u32) OS_GetArenaHi(id)) {
         return 0;
     }
-    OS_SetArenaLo(a, (void *) f);
+    OS_SetArenaLo(id, (void *) f);
     return (void *) e;
 }
 
-void func_02065d40(void) {
+void OS_Init(void) {
     OS_InitArena();
-    func_020689f0();
-    func_020642e4();
+    PXI_Init();
+    OS_InitLock();
     OS_InitArenaEx();
     OS_InitIrqTable();
-    func_02063f54();
+    OS_SetIrqStackChecker();
     OS_InitException();
     MI_Init();
     OS_InitVAlarm();
     OSi_InitVramExclusive();
-    func_020652ec();
+    OS_InitThread();
     OS_InitReset();
-    func_0207ccfc();
+    CTRDG_Init();
     CARD_Init();
-    func_0206d554();
+    PM_Init();
 }

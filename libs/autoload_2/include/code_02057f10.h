@@ -9,8 +9,8 @@ extern "C" {
 
 MtxFx43 *func_02057f10(void);
 MtxFx43 *func_02057f50(void);
-void func_02057f90(void);
-MtxFx43 *func_02057ff0(void);
+void calcSrtCameraMtx_(void);
+MtxFx43 *NNS_G3dGlbGetInvV(void);
 
 #ifdef __cplusplus
 }

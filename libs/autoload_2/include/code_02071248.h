@@ -29,7 +29,7 @@ s32 func_02071880(WMDataSharingInfo *a, void *b, void *c);
 void func_0207176c(Unk0207176c *a);
 void func_02071600(Unk0207176c *a);
 void func_020714c0(Unk0207176c *a);
-void func_020713bc(WMDataSharingInfo *a, u32 b, void *c);
+void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data);
 void func_02071248(WMDataSharingInfo *a, s32 b);
 
 #ifdef __cplusplus

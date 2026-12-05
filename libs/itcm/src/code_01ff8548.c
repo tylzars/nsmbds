@@ -4,23 +4,23 @@
 
 u32 OS_GetProcMode(void);
 
-void func_01ff8714(Unk01ff85c8 *a) {
-    a->mUnk_00 = 0;
+void func_01ff8714(OSThreadQueue *a) {
+    a->mHead = 0;
 }
 
-Unk01ff8548 *OS_SelectThread(void) {
-    Unk01ff8548 *a;
+OSThread *OS_SelectThread(void) {
+    OSThread *a;
 
     a = data_020942b4.mUnk_08;
-    while (a != 0 && a->mUnk_64 != 1) {
-        a = a->mUnk_68;
+    while (a != 0 && a->mState != 1) {
+        a = a->mNext;
     }
     return a;
 }
 
 void OSi_RescheduleThread(void) {
-    Unk01ff8548 *a;
-    Unk01ff8548 *b;
+    OSThread *a;
+    OSThread *b;
     Unk020942b4 *c;
 
     c = &data_020942b4;
@@ -39,7 +39,7 @@ void OSi_RescheduleThread(void) {
     if (b == 0) {
         return;
     }
-    if (a->mUnk_64 != 2) {
+    if (a->mState != 2) {
         if (OS_SaveContext((u8 *) a) != 0) {
             return;
         }
@@ -54,38 +54,38 @@ void OSi_RescheduleThread(void) {
     OS_LoadContext((u8 *) b);
 }
 
-Unk01ff8548 *OSi_RemoveLinkFromQueue(Unk01ff85c8 *a) {
-    Unk01ff8548 *b;
-    Unk01ff8548 *c;
+OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
+    OSThread *b;
+    OSThread *c;
 
-    b = a->mUnk_00;
+    b = queue->mHead;
     if (b != 0) {
-        c = b->mUnk_80;
-        a->mUnk_00 = c;
+        c = b->mLinkNext;
+        queue->mHead = c;
         if (c != 0) {
-            c->mUnk_7c = 0;
+            c->mLinkPrev = 0;
         } else {
-            a->mUnk_04 = 0;
-            b->mUnk_78 = 0;
+            queue->mTail = 0;
+            b->mQueue = 0;
         }
     }
     return b;
 }
 
-void OS_WakeupThread(Unk01ff85c8 *a) {
+void OS_WakeupThread(OSThreadQueue *a) {
     u32 b;
-    Unk01ff8548 *c;
+    OSThread *c;
 
     b = OS_DisableInterrupts();
-    if (a->mUnk_00 != 0) {
-        while (a->mUnk_00 != 0) {
+    if (a->mHead != 0) {
+        while (a->mHead != 0) {
             c = OSi_RemoveLinkFromQueue(a);
-            c->mUnk_64 = 1;
-            c->mUnk_78 = 0;
-            c->mUnk_7c = c->mUnk_80 = 0;
+            c->mState = 1;
+            c->mQueue = 0;
+            c->mLinkPrev = c->mLinkNext = 0;
         }
-        a->mUnk_04 = 0;
-        a->mUnk_00 = a->mUnk_04;
+        a->mTail = 0;
+        a->mHead = a->mTail;
         OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(b);

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void GX_SetBankForBG(s32 a);
+void GX_SetBankForBG(s32 bg);
 
 #ifdef __cplusplus
 }

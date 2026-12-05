@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-void func_02065d40(void);
-void *func_02065d90(OSArenaId a, u32 b, u32 c);
+void OS_Init(void);
+void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align);
 
 #ifdef __cplusplus
 }

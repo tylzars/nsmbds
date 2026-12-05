@@ -18,7 +18,7 @@ extern s32 func_0205ffa8(u32 a, void *b);
 extern void func_0205e878(s32 a);
 extern s32 func_02060bec(void *a, void *b, s32 c);
 extern void func_0205d218(void);
-extern s32 func_02060290(void *a);
+extern s32 NNS_SndArcPlayerSetup(void *heap);
 
 extern s32 data_0208fba4;
 extern s32 data_0208fba8;
@@ -121,11 +121,11 @@ void func_0204e924(void) {
             a = data_0208fc00[b];
             a = (s32) a;
             if ((u16) ((s16) (a + 1)) <= 1) {
-                func_0205db3c(&data_0208fc08[data_0208fbf8].mUnk_00, b, q);
+                NNS_SndPlayerReadVariable(&data_0208fc08[data_0208fbf8].mUnk_00, b, q);
             } else {
                 h = data_0208fc00;
                 h[b] = 0;
-                func_0205db0c(&data_0208fc08[data_0208fbf8].mUnk_00, b, h[b]);
+                NNS_SndPlayerWriteVariable(&data_0208fc08[data_0208fbf8].mUnk_00, b, h[b]);
             }
         }
     }
@@ -230,7 +230,7 @@ void func_0204ef5c(void) {
     data_0208fbc4 = 0;
     data_0208fbc0 = 0;
     func_0205f0c0(&data_0208fc28, data_02085304, data_0208fbb8, 1);
-    func_02060290(data_0208fbb8);
+    NNS_SndArcPlayerSetup(data_0208fbb8);
     if (data_0208fba8 != 0) {
         data_0208fbb0 = NNS_SndArcSetCurrent(&data_0208fcb8);
     }
@@ -282,8 +282,8 @@ void func_0204f20c(s32 a) {
     data_0208fbfc = 0;
     data_0208fbdc = 0x7f;
     func_0205d218();
-    func_0205ed80(&data_0208fcb8, (u8 *) a);
-    func_02060290(0);
+    NNS_SndArcInitOnMemory(&data_0208fcb8, (u8 *) a);
+    NNS_SndArcPlayerSetup(0);
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
         MIi_CpuClear32(0, (u32 *)p, 20);

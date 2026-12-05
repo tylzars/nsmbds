@@ -34,16 +34,16 @@ extern u16 data_02098040;
 extern Unk02098060 data_02098060;
 extern u16 *data_02085764;
 
-extern void func_02076cbc(s32 a);
+extern void MB_DeleteRecvGameInfoWithoutBssdesc(s32 entryIndex);
 extern void func_02076e18(s32 a);
 extern void func_020772c4(s32 a);
 extern void func_02077274(s32 a);
 extern void func_020771b4(u8 *a);
-extern void func_02076ea0(s32 a);
+extern void MBi_RecvVolatBeacon(s32 entryIndex);
 extern void func_020770cc(s32 a);
 extern void func_02076da8(void);
 extern void func_02076d50(s32 a);
-extern u16 func_02076c08(const u16 *a, s32 b);
+extern u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 extern s32 WM_SetGameInfo(void (*a)(void *), void *b, u32 c, u32 d, u16 e, u8 f);
 extern s32 func_02070504(s32 a);
 extern void func_02075dd0(void (*a)(s32,s32,s32));
@@ -56,7 +56,7 @@ extern void func_0207a3c0(void (*a)(void));
 extern void func_0207a13c(void);
 extern void func_02078f50(WirelessMessage *a);
 
-u32 func_02078ed8(void) {
+u32 MBi_GetBeaconPeriodDispersion(void) {
     u8 a[6];
     u32 b;
     s32 i;
@@ -71,7 +71,7 @@ u32 func_02078ed8(void) {
     return b % 20;
 }
 
-s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
+s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     Unk02098048 *f;
     Unk0209804c *g;
     u32 h;
@@ -81,20 +81,20 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     if (data_0209804c != 0 && data_0209804c->mUnk_1316 != 0) {
         return 2;
     }
-    f = (Unk02098048 *) (a + 31 & ~31);
+    f = (Unk02098048 *) (buffer + 31 & ~31);
     g = (Unk0209804c *) ((u32) f + 0x1e1f & ~31);
-    if (d == 0x10000) {
-        d = WM_GetNextTgid();
+    if (tgid == 0x10000) {
+        tgid = WM_GetNextTgid();
     }
     h = OS_DisableInterrupts();
-    data_02098040 = e;
+    data_02098040 = dmaNo;
     data_02098048 = f;
     data_0209804c = g;
     MIi_CpuClear32(0, (u32 *)f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
-    for (i = 0; i < b->mUnk_01; i++) {
-        *(m++) = b->mUnk_02[i];
+    for (i = 0; i < user->mNameLength; i++) {
+        *(m++) = user->mName[i];
     }
 
     k = f->mUnk_538;
@@ -105,9 +105,9 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
         *(k++) = *(data_02085764++);
     }
 
-    MI_CpuCopy8(b, &g->mUnk_1300, 22);
-    if (b->mUnk_01 < 10) {
-        ((Unk02078cf0 *) g->mUnk_1300)->mUnk_02[b->mUnk_01] = 0;
+    MI_CpuCopy8(user, &g->mUnk_1300, 22);
+    if (user->mNameLength < 10) {
+        ((MBUserInfo *) g->mUnk_1300)->mName[user->mNameLength] = 0;
     }
     f->mUnk_500 = 0x100;
     f->mUnk_502 = 8;
@@ -119,9 +119,9 @@ s32 func_02078cf0(u32 a, Unk02078cf0 *b, u32 c, u32 d, u32 e) {
     f->mUnk_012 = 0;
     f->mUnk_016 = 1;
     f->mUnk_014 = 0;
-    f->mUnk_008 = c;
-    f->mUnk_00c = d;
-    f->mUnk_018 = func_02078ed8() + 200;
+    f->mUnk_008 = ggid;
+    f->mUnk_00c = tgid;
+    f->mUnk_018 = MBi_GetBeaconPeriodDispersion() + 200;
     f->mUnk_010 = 15;
     f->mUnk_50c = 0;
     f->mUnk_50d = 0;
@@ -404,8 +404,8 @@ void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c) {
 
     MIi_CpuClear16(0, a, 0x4c0);
     a->mUnk_4b2 = 0;
-    d = func_020781a8(b->mUnk_0c, a, 1) == 0;
-    e = func_020781a8(b->mUnk_10, a, 0) == 0;
+    d = MBi_ReadIconInfo(b->mUnk_0c, a, 1) == 0;
+    e = MBi_ReadIconInfo(b->mUnk_10, a, 0) == 0;
     if (d | e) {
         a->mUnk_4b2 = 1;
         MIi_CpuClearFast(0, (u32 *)a, 0x220);
@@ -422,45 +422,45 @@ void func_0207825c(Unk02077340 *a, Unk0207825c *b, void *c) {
     a->mUnk_4b0 = 1;
 }
 
-u32 func_020781a8(const u8 *a, void *b, s32 c) {
+u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
     FSFile d;
     u32 e;
 
-    e = c != 0 ? 0x200 : 0x20;
-    if (c != 0) {
-        b = (u8 *) b + 32;
+    e = isLarge != 0 ? 0x200 : 0x20;
+    if (isLarge != 0) {
+        buffer = (u8 *) buffer + 32;
     }
-    if (a == 0) {
+    if (path == 0) {
         return 0;
     }
     FS_InitFile(&d);
-    if (FS_OpenFile(&d, a) == 0) {
+    if (FS_OpenFile(&d, path) == 0) {
         return 0;
     }
     if (e != d.mProp.w.mUnk_08 - d.mProp.w.mUnk_04) {
         FS_CloseFile(&d);
         return 0;
     }
-    func_0206a2f0(&d, b, e);
+    func_0206a2f0(&d, buffer, e);
     FS_CloseFile(&d);
     return 1;
 }
 
-void func_02078124(Unk02077340 *a, const void *b, u32 c, u16 d) {
+void MB_UpdateGameInfoMember(Unk02077340 *entry, const void *records, u32 recordMask, u16 value) {
     s32 i;
     u8 e;
 
     e = 1;
-    MIi_CpuCopy16(b, a->mUnk_35e, 0x14a);
+    MIi_CpuCopy16(records, entry->mUnk_35e, 0x14a);
     for (i = 0; i < 15; i++) {
-        if (c & (2 << i)) {
+        if (recordMask & (2 << i)) {
             e++;
         }
     }
-    a->mUnk_358 = e;
-    a->mUnk_35a = c | 1;
-    a->mUnk_35c = d;
-    a->mUnk_4b4++;
+    entry->mUnk_358 = e;
+    entry->mUnk_35a = recordMask | 1;
+    entry->mUnk_35c = value;
+    entry->mUnk_4b4++;
 }
 
 s32 func_020780fc(const u16 *a) {
@@ -517,7 +517,7 @@ void func_02077fb8(s32 a, u16 b, s32 c) {
                 func_02077ec0();
                 break;
             case 3:
-                func_02077d48(a, b, c);
+                MBi_SendFixedBeacon(a, b, c);
                 return;
             case 4:
                 func_02077d18();
@@ -574,7 +574,7 @@ void func_02077ec0(void) {
     data_02097ee8.mUnk_0c = 3;
 }
 
-void func_02077d48(u32 a, u16 b, u32 c) {
+void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     u8 *d;
     u8 *e;
 
@@ -596,14 +596,14 @@ void func_02077d48(u32 a, u16 b, u32 c) {
     data_02097f00.mUnk_04b = data_02097ee8.mUnk_04->mUnk_4b5;
     data_02097f00.mUnk_07 = data_02097ee8.mUnk_11++;
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = func_02076c08((const u16 *) &data_02097f00.mUnk_08, 0x68);
+    data_02097f00.mUnk_08 = MBi_calc_cksum((const u16 *) &data_02097f00.mUnk_08, 0x68);
     data_02097ee8.mUnk_0f++;
     if (data_02097ee8.mUnk_0f < data_02097ee8.mUnk_10) {
         data_02097ee8.mUnk_08 += 0x62;
     } else {
         data_02097ee8.mUnk_0c = 4;
     }
-    WM_SetGameInfo(0, &data_02097f00, 0x70, a, b, c | 3);
+    WM_SetGameInfo(0, &data_02097f00, 0x70, ggid, tgid, attr | 3);
 }
 
 void func_02077d18(void) {
@@ -661,7 +661,7 @@ void func_02077a74(u32 a, u16 b, u32 c) {
         ((Unk02097f10 *) data_02097f00.mUnk_10)[d].mUnk_00 &= ~0xf0;
     }
     data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = func_02076c08((const u16 *) &data_02097f00.mUnk_08, 0x68);
+    data_02097f00.mUnk_08 = MBi_calc_cksum((const u16 *) &data_02097f00.mUnk_08, 0x68);
     if (data_02097ee8.mUnk_04->mUnk_4b0 == data_02097ee8.mUnk_04->mUnk_35a) {
         data_02097ee8.mUnk_0c = 1;
     }
@@ -686,7 +686,7 @@ u32 func_0207796c(u32 a, u16 b, void *c) {
     e = (Unk02097ed8 *) (&data_02097fd0);
     c = &data_02097f80;
     data_02097ed8 = &data_02097fd0;
-    if (func_02076c08((const u16 *) &e->mUnk_08, 0x68) != 0) {
+    if (MBi_calc_cksum((const u16 *) &e->mUnk_08, 0x68) != 0) {
         return 0;
     }
     d = func_02077768(c, (void (*)(s32, void *, s32)) a);
@@ -850,7 +850,7 @@ void func_020773b0(Unk02077768 *a, s32 b, u16 c) {
     d->mUnk_58c = c;
     func_02077918(&d->mUnk_4c0, d->mUnk_4b8);
     if (data_02097ed8->mUnk_04a == 2) {
-        func_02076ea0(b);
+        MBi_RecvVolatBeacon(b);
     } else {
         func_020770cc(b);
     }
@@ -860,7 +860,7 @@ void func_02077340(Unk02077768 *a, s32 b) {
     if (a->mUnk_48 == data_02097edc->mUnk_10[b].mUnk_4c0.mUnk_48) {
         return;
     }
-    func_02076cbc(b);
+    MB_DeleteRecvGameInfoWithoutBssdesc(b);
     MIi_CpuCopy16(a, &data_02097edc->mUnk_10[b].mUnk_4c0, 0xc0);
     func_02076e18(b);
 }

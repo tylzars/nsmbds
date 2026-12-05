@@ -20,17 +20,17 @@ void GX_DispOn(void) {
     }
 }
 
-void GX_SetGraphicsMode(u32 a, u32 b, u32 c) {
+void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     u16 f;
     u32 r;
 
     f = data_02085710;
     r = reg_GX_DISPCNT;
-    data_02094244 = a;
+    data_02094244 = dispMode;
     if (f == 0) {
-        a = 0;
+        dispMode = 0;
     }
-    reg_GX_DISPCNT = (r & 0xfff0fff0) | (a << 16) | b | (c << 3);
+    reg_GX_DISPCNT = (r & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0As << 3);
     if (data_02094244 == 0) {
         data_02085710 = 0;
     }

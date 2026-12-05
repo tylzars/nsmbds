@@ -19,7 +19,7 @@ typedef struct Unk0207a674Q {
 } Unk0207a674Q;
 
 typedef struct Unk0207a674 {
-    /* 00 */ Unk02064dd8 mUnk_00;
+    /* 00 */ OSThread mUnk_00;
     /* c0 */ Unk0207a674Q *volatile mUnk_c0;
     /* c4 */ Unk0207a674Q mUnk_c4;
 } Unk0207a674;
@@ -159,7 +159,7 @@ typedef struct Unk0207c89c {
     /* 04 */ s32 mUnk_04;
 } Unk0207c89c;
 
-void func_0207a674(Unk0207a674 *a);
+void MBi_TaskThread(Unk0207a674 *argument);
 s32 func_0207a78c(u32 a, void *b);
 s32 func_0207a7f8(u32 a, void *b);
 void func_0207a860(void);
@@ -169,7 +169,7 @@ s32 func_0207af04(u32 a);
 void func_0207af9c(Unk0207b298 *a);
 void func_0207b018(void);
 void func_0207b058(void);
-s32 func_0207b084(void);
+s32 RotateChannel(void);
 void func_0207b124(s32 a, Unk0207af04 *b, u16 c);
 void func_0207b174(void);
 void func_0207b190(Unk0207b190 *a);
@@ -203,17 +203,17 @@ void func_0207c1bc(void *a);
 void func_0207c1e4(Unk0207c1e4 *a);
 u8 *func_0207c234(Unk0207c234 *a, u8 *b);
 u8 func_0207c2b4(void *a, void *b);
-u8 *func_0207c318(Unk0207c474 *a, u8 *b);
+u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer);
 s32 func_0207c414(s32 a);
 void *func_0207c474(Unk0207c474 *a, s32 b);
-void *func_0207c524(u8 *a, Unk0207c474 *b, s32 c);
+void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child);
 u8 *func_0207c660(Unk0207c234 *a, u8 *b);
 void func_0207c6e8(s32 a);
 void func_0207c734(Unk0207c414 *a);
 void func_0207c754(s32 a);
 void func_0207c790(u32 a);
-void func_0207c7f4(u16 a, Unk0207c81c *b);
-void func_0207c81c(u16 a, Unk0207c81c *b);
+void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info);
+void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info);
 void func_0207c89c(Unk0207c89c *a);
 void func_0207c8d0(Unk0207c89c *a);
 

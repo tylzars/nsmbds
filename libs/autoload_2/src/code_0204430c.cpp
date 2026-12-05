@@ -307,9 +307,9 @@ void func_020445e0(void) {
 
     TP_Init();
     if (TP_GetUserInfo(&a)) {
-        TP_SetCalibrateParam((Unk0206bf7c *)&a);
+        TP_SetCalibrateParam(&a);
     }
-    TP_RequestAutoSamplingStartAsync(0, 4, (Unk0206bab8 *)data_0208b6a0, 9);
+    TP_RequestAutoSamplingStartAsync(0, 4, (TPData *) data_0208b6a0, 9);
     TP_WaitBusy(2);
     if (TP_CheckError(2)) {
         func_020045ec();
@@ -347,9 +347,9 @@ void func_02044444(Unk02044444 *a) {
         }
     }
     if (b[3].mUnk_04 != 0 && b[2].mUnk_04 != 0 && b[1].mUnk_04 != 0) {
-        TP_GetCalibratedPoint((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[2]);
+        TP_GetCalibratedPoint((TPData *) &data_0208b698, (TPData *) &b[2]);
     } else if (b[0].mUnk_04 != 0 && b[1].mUnk_04 != 0 && b[2].mUnk_04 != 0) {
-        TP_GetCalibratedPoint((Unk0206bab8 *)&data_0208b698, (Unk0206bab8 *)&b[1]);
+        TP_GetCalibratedPoint((TPData *) &data_0208b698, (TPData *) &b[1]);
     } else if (e == 0) {
         data_0208b698.mUnk_04 = 0;
         data_0208b698.mUnk_00 = 255;

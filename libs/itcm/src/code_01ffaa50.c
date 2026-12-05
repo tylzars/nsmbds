@@ -16,7 +16,7 @@ s32 func_01ffc9c0(s32 a, s32 b);
 void func_0205ae44(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205afb4(s32 *a, s32 b, const u32 *c, const Unk01ffad7c *d);
 void func_0205b12c(NNSG3dJntAnmResult *a);
-void func_0205b280(NNSG3dJntAnmResult *a);
+void getMdlScale_(NNSG3dJntAnmResult *out);
 
 static inline void func_01ffb2f4_inline(MtxFx33 *a) {
     s32 b;
@@ -322,7 +322,7 @@ BOOL func_01ffad7c(const Unk01ffad7c *a, u32 b, s32 c, NNSG3dJntAnmResult *d) {
         } else if (f & 0x200) {
             d->mFlag |= 1;
         } else {
-            func_0205b280(d);
+            getMdlScale_(d);
             return;
         }
     }

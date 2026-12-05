@@ -13,7 +13,7 @@
 #include "code_02063b4c.h"
 #include "autoload_2/code_02043fe0.h"
 #include "main/code_020204d0.h"
-struct Unk02064dd8;
+struct OSThread;
 
 typedef struct UnkStruct_02005eb0 {
     /* 0x00 */ u16 mUnk_00;

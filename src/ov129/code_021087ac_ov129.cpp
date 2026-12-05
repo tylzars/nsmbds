@@ -26,7 +26,7 @@ static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
     q[0] = a;
     q[1] = b;
     q[2] = c;
-    func_01ff8f20(0x1b, q, 3);
+    NNS_G3dGeBufferOP_N(0x1b, q, 3);
 }
 
 const s32 data_ov129_021160fc[4] = {0, 1, 2, 3};
@@ -536,14 +536,14 @@ void func_ov129_0210c17c(NNSG3dRS *a) {
     v4[0] = v2;
     v4[1] = v2;
     v4[2] = v2;
-    func_01ff8f20(27, v4, 3);
+    NNS_G3dGeBufferOP_N(27, v4, 3);
     s32 v5 = 30;
-    func_01ff8f20(19, &v5, 1);
+    NNS_G3dGeBufferOP_N(19, &v5, 1);
     s32 v6[3];
     v6[0] = v3;
     v6[1] = v3;
     v6[2] = v3;
-    func_01ff8f20(27, v6, 3);
+    NNS_G3dGeBufferOP_N(27, v6, 3);
 }
 
 void func_ov129_0210c164(NNSG3dRS *a) {
@@ -967,7 +967,7 @@ void UnkStruct_0210beb4::func_ov129_0210ad74() {
     if ((mUnk_254 & 15) < 8) {
         mUnk_10.func_v3(&v2);
         s32 v3 = 30;
-        func_01ff8f20(20, &v3, 1);
+        NNS_G3dGeBufferOP_N(20, &v3, 1);
         mUnk_dc.func_v4();
     }
     func_01ff9010();
@@ -978,41 +978,41 @@ void UnkStruct_0210beb4::func_ov129_0210ad74() {
     func_020449f8(&data_0208b6e8, 0xc00, 0xc00, 0xc00);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v4);
     s32 v6 = 2;
-    func_01ff8f20(16, &v6, 1);
-    func_01ff8f20(23, &v5, 12);
+    NNS_G3dGeBufferOP_N(16, &v6, 1);
+    NNS_G3dGeBufferOP_N(23, &v5, 12);
     s32 v7 = 1;
-    func_01ff8f20(16, &v7, 1);
-    func_01ff8f20(23, &v4, 12);
+    NNS_G3dGeBufferOP_N(16, &v7, 1);
+    NNS_G3dGeBufferOP_N(23, &v4, 12);
     Vec3 v8;
     v8.x = 0x100000;
     v8.y = 0x100000;
     v8.z = 0x100000;
-    func_01ff8f20(27, &v8, 3);
+    NNS_G3dGeBufferOP_N(27, &v8, 3);
     s32 v9 = 3;
-    func_01ff8f20(16, &v9, 1);
-    func_01ff8f20(21, NULL, 0);
+    NNS_G3dGeBufferOP_N(16, &v9, 1);
+    NNS_G3dGeBufferOP_N(21, NULL, 0);
     s32 v10 = 0;
-    func_01ff8f20(42, &v10, 1);
+    NNS_G3dGeBufferOP_N(42, &v10, 1);
     s32 v11 = 0;
-    func_01ff8f20(43, &v11, 1);
+    NNS_G3dGeBufferOP_N(43, &v11, 1);
     s32 v12 = 0x010c00c0;
-    func_01ff8f20(41, &v12, 1);
+    NNS_G3dGeBufferOP_N(41, &v12, 1);
     s32 v13 = 0xf294;
-    func_01ff8f20(48, &v13, 1);
+    NNS_G3dGeBufferOP_N(48, &v13, 1);
     s32 v14 = 0;
-    func_01ff8f20(49, &v14, 1);
+    NNS_G3dGeBufferOP_N(49, &v14, 1);
     s32 v15 = 2;
-    func_01ff8f20(64, &v15, 1);
+    NNS_G3dGeBufferOP_N(64, &v15, 1);
     const u16 *v16 = data_ov129_0211617c;
     s32 i = 8;
     while (i-- != 0) {
         u32 v17[2];
         v17[0] = v16[0] | (v16[1] << 16);
         v17[1] = 0;
-        func_01ff8f20(35, v17, 2);
+        NNS_G3dGeBufferOP_N(35, v17, 2);
         v16 += 3;
     }
-    func_01ff8f20(65, NULL, 0);
+    NNS_G3dGeBufferOP_N(65, NULL, 0);
     func_01ff9010();
 }
 
@@ -1234,27 +1234,27 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v3);
     MTX_Concat43(&data_0208b6e8, &data_02085b20, &v4);
     a = 2;
-    func_01ff8f20(0x10, &a, 1);
-    func_01ff8f20(0x17, &v3, 12);
+    NNS_G3dGeBufferOP_N(0x10, &a, 1);
+    NNS_G3dGeBufferOP_N(0x17, &v3, 12);
     b = 1;
-    func_01ff8f20(0x10, &b, 1);
-    func_01ff8f20(0x17, &v4, 12);
+    NNS_G3dGeBufferOP_N(0x10, &b, 1);
+    NNS_G3dGeBufferOP_N(0x17, &v4, 12);
     func_ov129_0210a1ac_inline1(0x100000, 0x100000, 0x100000);
     c = 3;
-    func_01ff8f20(0x10, &c, 1);
-    func_01ff8f20(0x15, NULL, 0);
+    NNS_G3dGeBufferOP_N(0x10, &c, 1);
+    NNS_G3dGeBufferOP_N(0x15, NULL, 0);
     d = 0;
-    func_01ff8f20(0x2a, &d, 1);
+    NNS_G3dGeBufferOP_N(0x2a, &d, 1);
     e = 0;
-    func_01ff8f20(0x2b, &e, 1);
+    NNS_G3dGeBufferOP_N(0x2b, &e, 1);
     f = 0x010a00c0;
-    func_01ff8f20(0x29, &f, 1);
+    NNS_G3dGeBufferOP_N(0x29, &f, 1);
     g = 0xd210;
-    func_01ff8f20(0x30, &g, 1);
+    NNS_G3dGeBufferOP_N(0x30, &g, 1);
     h = 0;
-    func_01ff8f20(0x31, &h, 1);
+    NNS_G3dGeBufferOP_N(0x31, &h, 1);
     k = 0;
-    func_01ff8f20(0x40, &k, 1);
+    NNS_G3dGeBufferOP_N(0x40, &k, 1);
     {
         UnkStruct_02039208 v5;
         UnkStruct_02039208 v6;
@@ -1264,15 +1264,15 @@ void UnkStruct_0210a80c::func_ov129_0210a1ac() {
         v7 = mUnk_30.func_02045b24(0x2000);
         m[0] = (u16) ((v6.x << 8) >> 16) | ((u16) ((v6.y << 8) >> 16) << 16);
         m[1] = (u16) ((v6.z << 8) >> 16);
-        func_01ff8f20(0x23, m, 2);
+        NNS_G3dGeBufferOP_N(0x23, m, 2);
         n[0] = (u16) ((v7.x << 8) >> 16) | ((u16) ((v7.y << 8) >> 16) << 16);
         n[1] = (u16) ((v7.z << 8) >> 16);
-        func_01ff8f20(0x23, n, 2);
+        NNS_G3dGeBufferOP_N(0x23, n, 2);
         p[0] = (u16) ((v5.x << 8) >> 16) | ((u16) ((v5.y << 8) >> 16) << 16);
         p[1] = (u16) ((v5.z << 8) >> 16);
-        func_01ff8f20(0x23, p, 2);
+        NNS_G3dGeBufferOP_N(0x23, p, 2);
     }
-    func_01ff8f20(0x41, NULL, 0);
+    NNS_G3dGeBufferOP_N(0x41, NULL, 0);
     func_01ff9010();
 }
 

@@ -153,10 +153,10 @@ void func_02005b10(u32 p) {
 
 void func_02005ab0(void) {
     data_020859a4 = NULL;
-    data_020859b0.mUnk_04 = NULL;
-    data_020859b0.mUnk_00 = NULL;
-    data_020859a8.mUnk_04 = NULL;
-    data_020859a8.mUnk_00 = NULL;
+    data_020859b0.mTail = NULL;
+    data_020859b0.mHead = NULL;
+    data_020859a8.mTail = NULL;
+    data_020859a8.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) func_01ffd158);
     data_02085998 = 1;
 }
@@ -196,10 +196,10 @@ void func_020059a8(void) {
 
 void func_02005948(void) {
     data_020859a4 = NULL;
-    data_020859b0.mUnk_04 = NULL;
-    data_020859b0.mUnk_00 = NULL;
-    data_020859a8.mUnk_04 = NULL;
-    data_020859a8.mUnk_00 = NULL;
+    data_020859b0.mTail = NULL;
+    data_020859b0.mHead = NULL;
+    data_020859a8.mTail = NULL;
+    data_020859a8.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) func_020059a8);
     data_02085998 = 1;
 }
@@ -320,7 +320,7 @@ void func_020055cc(void) {
         return;
     }
     PM_GetBackLight(&data_02085984, &data_02085988);
-    func_0206d05c(2, 0);
+    PM_SetBackLight(2, 0);
     data_02085970 = 1;
 }
 
@@ -330,16 +330,16 @@ void func_02005510(void) {
     if (data_02085970 == 0) {
         return;
     }
-    if (func_0206d05c(0, data_02085984) == 0) {
-        if (func_0206d05c(1, data_02085988) == 0) {
+    if (PM_SetBackLight(0, data_02085984) == 0) {
+        if (PM_SetBackLight(1, data_02085988) == 0) {
             data_02085970 = 0;
             return;
         }
     }
     for (i = 0; i < 10; i++) {
         func_02005924();
-        if (func_0206d05c(0, data_02085984) == 0) {
-            if (func_0206d05c(1, data_02085988) == 0) {
+        if (PM_SetBackLight(0, data_02085984) == 0) {
+            if (PM_SetBackLight(1, data_02085988) == 0) {
                 data_02085970 = 0;
                 return;
             }
@@ -447,7 +447,7 @@ void func_02005230(void) {
     if (!g)
     {
       func_020054bc();
-      func_0206ccf0(12, 0, 0);
+      PM_GoSleepMode(12, 0, 0);
       b = 4;
     }
     else

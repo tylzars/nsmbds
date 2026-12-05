@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0206ccf0(u32 a, u32 b, u32 c);
+void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern);
 
 #ifdef __cplusplus
 }

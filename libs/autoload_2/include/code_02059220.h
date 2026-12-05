@@ -39,7 +39,7 @@ void func_02059b58(s32 a);
 BOOL func_02059b68(u32 *a);
 void func_02059dc0(void);
 void func_02059df0(void *a, void *b);
-void func_02059e90(NNSG3dResMdl *a, s32 b);
+void NNS_G3dMdlSetMdlFogEnableFlagAll(NNSG3dResMdl *mdl, s32 flag);
 void func_02059ed0(NNSG3dResMdl *a, u32 b);
 void func_02059f10(NNSG3dResMdl *a, u32 b);
 void func_02059f50(NNSG3dResMdl *a, u32 b);

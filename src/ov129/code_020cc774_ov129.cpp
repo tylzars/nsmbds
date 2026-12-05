@@ -16,7 +16,7 @@ s32 UnkStruct_020c970c::func_v0() {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x410;
     func_02067258(v1, (u16 *) G2S_GetBG2CharPtr());
     GXS_LoadBGPltt(v2, 0x1c0, 0x40);
-    func_020636f4(v3, 0, 0x800);
+    GXS_LoadBG2Scr(v3, 0, 0x800);
     func_020087c0(v1);
     func_020087c0(v2);
     func_020087c0(v3);

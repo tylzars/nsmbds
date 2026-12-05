@@ -16,10 +16,10 @@ typedef struct Unk02057e20A {
 } Unk02057e20A;
 
 void func_02057ba8(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
-BOOL removeLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b);
+BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
 void func_02057c7c(NNSG3dRenderObj *a, NNSG3dAnmObj *b);
-void addLink_(NNSG3dAnmObj **a, NNSG3dAnmObj *b);
-void func_02057dc4(NNSG3dRenderObj *a, NNSG3dResMdl *b);
+void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);
+void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl);
 void func_02057e20(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d);
 
 #ifdef __cplusplus

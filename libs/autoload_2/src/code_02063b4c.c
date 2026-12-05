@@ -25,40 +25,40 @@ void GX_BeginLoadTex(void) {
     data_02094290 = data_02084418[r].mUnk_04 << 12;
 }
 
-void GX_LoadTex(const void *a, u32 b, u32 c) {
+void GX_LoadTex(const void *src, u32 offset, u32 size) {
     u32 e;
     u32 f;
     u8 *d = (u8 *) data_0209428c;
 
     if (d == 0) {
-        f = data_0209427c + b;
+        f = data_0209427c + offset;
     } else {
         e = data_02094290;
-        if (b + c < e) {
-            f = data_0209427c + b;
-        } else if (b >= e) {
-            f = (u32) d + b - e;
+        if (offset + size < e) {
+            f = data_0209427c + offset;
+        } else if (offset >= e) {
+            f = (u32) d + offset - e;
         } else {
-            u32 n = e - b;
+            u32 n = e - offset;
 
-            f = data_0209427c + b;
+            f = data_0209427c + offset;
             if (data_02085714 != -1 && n > 0x30) {
-                MI_DmaCopy32(data_02085714, a, (void *) f, n);
+                MI_DmaCopy32(data_02085714, src, (void *) f, n);
             } else {
-                MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) f), n);
+                MIi_CpuCopy32((const u32 *)src, (u32 *)((void *) f), n);
             }
             if (data_02085714 != -1) {
-                MI_DmaCopy32Async(data_02085714, (u8 *) a + n, d, c - n, 0, 0);
+                MI_DmaCopy32Async(data_02085714, (u8 *) src + n, d, size - n, 0, 0);
             } else {
-                MIi_CpuCopy32((const u32 *)((u8 *) a + n), (u32 *)d, c - n);
+                MIi_CpuCopy32((const u32 *)((u8 *) src + n), (u32 *)d, size - n);
             }
             return;
         }
     }
     if (data_02085714 != -1) {
-        MI_DmaCopy32Async(data_02085714, a, (void *) f, c, 0, 0);
+        MI_DmaCopy32Async(data_02085714, src, (void *) f, size, 0, 0);
     } else {
-        MIi_CpuCopy32((const u32 *)a, (u32 *)((void *) f), c);
+        MIi_CpuCopy32((const u32 *)src, (u32 *)((void *) f), size);
     }
 }
 
@@ -90,7 +90,7 @@ void func_02063ba4(const void *a, u32 b, u32 c) {
     }
 }
 
-void func_02063b4c(void) {
+void GX_EndLoadTexPltt(void) {
     if (data_02085714 != -1) {
         MI_WaitDma(data_02085714);
     }

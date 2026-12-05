@@ -154,7 +154,7 @@ void func_ov129_020c598c(UnkStruct_020c3ab0 *a, s32 b) {
     GX_EndLoadTex();
     GX_BeginLoadTexPltt();
     func_02063ba4(data_ov129_021189dc, data_ov129_02121bd4, 32);
-    func_02063b4c();
+    GX_EndLoadTexPltt();
 }
 
 void func_ov129_020c5930(s32 a) {
@@ -287,7 +287,7 @@ void UnkStruct_020c3ab0::func_ov129_020c4ea8(s16 *a, s16 *b, s32 c) {
     s32 v6 = 0x1000;
     if (v7 > 0x80000) {
         v6 = func_01ffc9c0(v7, 0x80000);
-        s32 v8 = func_01ffc968(v6);
+        s32 v8 = FX_Inv(v6);
         v7 = 0x80000;
         v3.x = (s32) (((s64) v3.x * v8 + 0x800) >> 12);
         v3.y = (s32) (((s64) v3.y * v8 + 0x800) >> 12);

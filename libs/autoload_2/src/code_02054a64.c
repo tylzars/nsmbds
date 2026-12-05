@@ -217,13 +217,13 @@ void func_02054f18(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     a->mAnimAlpha = (255 - c) * 31 / 255;
 }
 
-void func_02054c94(Unk02054c94 *a) {
+void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {
     Vec3s16 b;
     Vec3s16 c;
     s32 d;
 
     b = data_02080294;
-    switch ((*a->mUnk_20)->mUnk_00_6) {
+    switch ((*emtr->mUnk_20)->mUnk_00_6) {
     case 2:
         c.x = 0x1000;
         c.y = 0;
@@ -240,7 +240,7 @@ void func_02054c94(Unk02054c94 *a) {
         c.z = 0x1000;
         break;
     default:
-        VEC_Fx16Normalize(&a->mUnk_50, &c);
+        VEC_Fx16Normalize(&emtr->mUnk_50, &c);
         break;
     }
     d = VEC_Fx16DotProduct(&b, &c);
@@ -249,24 +249,27 @@ void func_02054c94(Unk02054c94 *a) {
         b.y = 0;
         b.z = 0;
     }
-    a->mUnk_88.x = MUL_FIXED12_ROUNDED(c.y, b.z) - MUL_FIXED12_ROUNDED(c.z, b.y);
-    a->mUnk_88.y = MUL_FIXED12_ROUNDED(c.z, b.x) - MUL_FIXED12_ROUNDED(c.x, b.z);
-    a->mUnk_88.z = MUL_FIXED12_ROUNDED(c.x, b.y) - MUL_FIXED12_ROUNDED(c.y, b.x);
-    a->mUnk_8e.x = MUL_FIXED12_ROUNDED(c.y, a->mUnk_88.z) - MUL_FIXED12_ROUNDED(c.z, a->mUnk_88.y);
-    a->mUnk_8e.y = MUL_FIXED12_ROUNDED(c.z, a->mUnk_88.x) - MUL_FIXED12_ROUNDED(c.x, a->mUnk_88.z);
-    a->mUnk_8e.z = MUL_FIXED12_ROUNDED(c.x, a->mUnk_88.y) - MUL_FIXED12_ROUNDED(c.y, a->mUnk_88.x);
-    VEC_Fx16Normalize(&a->mUnk_88, &a->mUnk_88);
-    VEC_Fx16Normalize(&a->mUnk_8e, &a->mUnk_8e);
+    emtr->mUnk_88.x = MUL_FIXED12_ROUNDED(c.y, b.z) - MUL_FIXED12_ROUNDED(c.z, b.y);
+    emtr->mUnk_88.y = MUL_FIXED12_ROUNDED(c.z, b.x) - MUL_FIXED12_ROUNDED(c.x, b.z);
+    emtr->mUnk_88.z = MUL_FIXED12_ROUNDED(c.x, b.y) - MUL_FIXED12_ROUNDED(c.y, b.x);
+    emtr->mUnk_8e.x = MUL_FIXED12_ROUNDED(c.y, emtr->mUnk_88.z) - MUL_FIXED12_ROUNDED(c.z, emtr->mUnk_88.y);
+    emtr->mUnk_8e.y = MUL_FIXED12_ROUNDED(c.z, emtr->mUnk_88.x) - MUL_FIXED12_ROUNDED(c.x, emtr->mUnk_88.z);
+    emtr->mUnk_8e.z = MUL_FIXED12_ROUNDED(c.x, emtr->mUnk_88.y) - MUL_FIXED12_ROUNDED(c.y, emtr->mUnk_88.x);
+    VEC_Fx16Normalize(&emtr->mUnk_88, &emtr->mUnk_88);
+    VEC_Fx16Normalize(&emtr->mUnk_8e, &emtr->mUnk_8e);
 }
 
-void func_02054b38(Vec3 *a, Vec3 *b, Unk02054c94 *c) {
+void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, Unk02054c94 *emtr) {
     Vec3s16 d;
 
-    VEC_Fx16CrossProduct(&c->mUnk_88, &c->mUnk_8e, &d);
+    VEC_Fx16CrossProduct(&emtr->mUnk_88, &emtr->mUnk_8e, &d);
     VEC_Fx16Normalize(&d, &d);
-    a->x = MUL_FIXED12_ROUNDED(b->z, d.x) + (MUL_FIXED12_ROUNDED(b->x, c->mUnk_88.x) + MUL_FIXED12_ROUNDED(b->y, c->mUnk_8e.x));
-    a->y = MUL_FIXED12_ROUNDED(b->z, d.y) + (MUL_FIXED12_ROUNDED(b->x, c->mUnk_88.y) + MUL_FIXED12_ROUNDED(b->y, c->mUnk_8e.y));
-    a->z = MUL_FIXED12_ROUNDED(b->z, d.z) + (MUL_FIXED12_ROUNDED(b->x, c->mUnk_88.z) + MUL_FIXED12_ROUNDED(b->y, c->mUnk_8e.z));
+    ptclPos->x = MUL_FIXED12_ROUNDED(pos->z, d.x) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mUnk_88.x) + MUL_FIXED12_ROUNDED(pos->y, emtr->mUnk_8e.x));
+    ptclPos->y = MUL_FIXED12_ROUNDED(pos->z, d.y) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mUnk_88.y) + MUL_FIXED12_ROUNDED(pos->y, emtr->mUnk_8e.y));
+    ptclPos->z = MUL_FIXED12_ROUNDED(pos->z, d.z) +
+                 (MUL_FIXED12_ROUNDED(pos->x, emtr->mUnk_88.z) + MUL_FIXED12_ROUNDED(pos->y, emtr->mUnk_8e.z));
 }
 
 void func_02054a64(s32 a, Vec3 *b, Vec3 *c) {

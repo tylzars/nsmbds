@@ -4,7 +4,7 @@
 
 extern s32 func_0207d1bc(FILE *a);
 extern void func_0207d1b8(u8 *a, u32 *b);
-extern void func_0207e53c(void);
+extern void ExitViaSwi(void);
 extern void func_0207fc54(void);
 extern s32 func_0207d2e4(s32 a);
 
@@ -43,7 +43,7 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           0,
-                          (FileReadFunc) func_0207e788,
+                          (FileReadFunc) SwiReadBytes,
                           (FileWriteFunc) func_0207e754,
                           (FileCloseFunc) func_0207e74c,
                           0},
@@ -69,7 +69,7 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           0,
-                          (FileReadFunc) func_0207e788,
+                          (FileReadFunc) SwiReadBytes,
                           (FileWriteFunc) func_0207e754,
                           (FileCloseFunc) func_0207e74c,
                           0},
@@ -95,7 +95,7 @@ FILE data_02085780[3] = {{0,
                           0,
                           0,
                           0,
-                          (FileReadFunc) func_0207e788,
+                          (FileReadFunc) SwiReadBytes,
                           (FileWriteFunc) func_0207e754,
                           (FileCloseFunc) func_0207e74c,
                           0}};
@@ -167,26 +167,26 @@ void func_0207cffc(s32 a) {
 }
 
 void func_0207cecc(s32 a) {
-    if (OS_TryLockMutex((Unk02065a28 *)data_020982d8) == 0) {
-        data_02098290[0] = data_020942b4.mUnk_04->mUnk_6c;
+    if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
+        data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;
-    } else if (data_02098290[0] == data_020942b4.mUnk_04->mUnk_6c) {
+    } else if (data_02098290[0] == data_020942b4.mUnk_04->mId) {
         data_020982b4[0] = data_020982b4[0] + 1;
     } else {
-        OS_LockMutex((Unk02065a28 *)data_020982d8);
-        data_02098290[0] = data_020942b4.mUnk_04->mUnk_6c;
+        OS_LockMutex((OSMutex *)data_020982d8);
+        data_02098290[0] = data_020942b4.mUnk_04->mId;
         data_020982b4[0] = 1;
     }
     while (data_02098188 > 0) {
         data_02098190[--data_02098188]();
     }
     if (--data_020982b4[0] == 0) {
-        OS_UnlockMutex((Unk02065a28 *)data_020982d8);
+        OS_UnlockMutex((OSMutex *)data_020982d8);
     }
     if (data_02098180 != 0) {
         ((void (*)(void)) data_02098180)();
         data_02098180 = 0;
     }
     func_0207d1bc(0);
-    func_0207e53c();
+    ExitViaSwi();
 }

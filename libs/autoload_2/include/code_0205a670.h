@@ -18,7 +18,7 @@ typedef struct Unk0205a670D {
     /* 06 */ u16 mUnk_06;
 } Unk0205a670D;
 
-Unk0205a670E *func_0205a670(void *a, u32 b, u32 c);
+Unk0205a670E *NNSi_G3dGetTexPatAnmFV(void *pPatAnm, u32 idx, u32 frame);
 
 #ifdef __cplusplus
 }

@@ -25,7 +25,7 @@ BOOL func_020582ec(u32 *a, NNSG3dAnmObj *b, u32 c) {
     return e;
 }
 
-void func_02058184(void) {
+void NNS_G3dGlbInit(void) {
     data_027e00c8.mCmd0 = 0x17101610;
     data_027e00c8.mMtxModeProj = 0;
     data_027e00c8.mMtxModePosVec = 2;
@@ -71,7 +71,7 @@ void func_02058148(void) {
     u32 *a;
 
     a = (u32 *) &data_027e00c8;
-    func_01ff8f20(*a++, a, 0x3e);
+    NNS_G3dGeBufferOP_N(*a++, a, 0x3e);
     data_027e00c8.mFlag &= ~1;
     data_027e00c8.mFlag &= ~2;
 }

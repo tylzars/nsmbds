@@ -116,9 +116,9 @@ s32 UnkStruct_0217b8a4::func_v9() {
         mUnk_3f4.mUnk_04.mFlag = mUnk_3f4.mUnk_04.mFlag & ~4;
     }
     if (mUnk_2cc != 0) {
-        func_02059e90(mUnk_3f4.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         mUnk_3f4.func_v3(&mUnk_35c);
-        func_02059e90(mUnk_3f4.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         mUnk_3f4.func_v3(&mUnk_35c);
     }

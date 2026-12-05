@@ -22,7 +22,7 @@ extern s32 PXI_SendWordByFifo(s32 a, u32 b, s32 c);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern s32 WMi_CheckStateEx(s32 a, ...);
 extern void WmClearFifoRecvFlag(void);
-extern void func_020689f0(void);
+extern void PXI_Init(void);
 extern void RTC_Init(void);
 
 u32 data_02085730 = 0x10000;
@@ -45,14 +45,14 @@ u16 WM_GetNextTgid(void) {
 s32 WM_Init(void *a, u16 b) {
     s32 r;
 
-    r = func_0206fc9c(a, b, 0xf00);
+    r = WmInitCore(a, b, 0xf00);
     if (r == 0) {
         data_02096b4c->mUnk_16 = 0;
     }
     return r;
 }
 
-s32 func_0206fc9c(void *a, u16 b, u32 c) {
+s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
     s32 i;
     Unk0206fae4 *p;
     s32 d;
@@ -60,32 +60,32 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
         return 3;
     }
     data_02096b48 = 1;
-    if (a == 0) {
+    if (wmSysBuf == 0) {
         data_02096b48 = 0;
         return 6;
     }
-    if (b > 3) {
+    if (dmaNo > 3) {
         data_02096b48 = 0;
         return 6;
     }
-    if (((u32) a & 0x1f) != 0) {
+    if (((u32) wmSysBuf & 0x1f) != 0) {
         data_02096b48 = 0;
         return 6;
     }
-    func_020689f0();
+    PXI_Init();
     if (PXI_IsCallbackReady(10, 1) == 0) {
         data_02096b48 = 0;
         return 4;
     }
-    DC_InvalidateRange(a, c);
-    MI_DmaFill32(b, a, 0, c);
-    data_02096b4c = a;
-    data_02096b4c->mUnk_00 = (u8 *) a + 0x200;
+    DC_InvalidateRange(wmSysBuf, bufSize);
+    MI_DmaFill32(dmaNo, wmSysBuf, 0, bufSize);
+    data_02096b4c = wmSysBuf;
+    data_02096b4c->mUnk_00 = (u8 *) wmSysBuf + 0x200;
     data_02096b4c->mUnk_04 = (Unk0206f9e4S *) ((u8 *) data_02096b4c->mUnk_00 + 0x300);
     data_02096b4c->mUnk_0c = (u8 *) data_02096b4c->mUnk_04 + 0x800;
     data_02096b4c->mUnk_10 = (void *) ((u8 *) data_02096b4c->mUnk_0c + 0x100);
     WmClearFifoRecvFlag();
-    data_02096b4c->mUnk_14 = b;
+    data_02096b4c->mUnk_14 = dmaNo;
     data_02096b4c->mUnk_14c = 0;
     data_02096b4c->mUnk_150 = 0;
     for (d = 0; d < 16; d++) {
@@ -99,7 +99,7 @@ s32 func_0206fc9c(void *a, u16 b, u32 c) {
         OS_SendMessage(&data_02096b50, p, 1);
     }
 
-    PXI_SetFifoRecvCallback(10, (void (*)(u32 a, u32 b))func_0206f558);
+    PXI_SetFifoRecvCallback(10, (void (*)(u32 wmSysBuf, u32 dmaNo))func_0206f558);
     return 0;
 }
 
@@ -124,7 +124,7 @@ void WMi_SetCallbackTable(u32 a, void (*b)(void *)) {
     data_02096b4c->mUnk_18[a] = b;
 }
 
-Unk0206fae4 *func_0206fb9c(void) {
+Unk0206fae4 *WmGetCommandBuffer4Arm7(void) {
     Unk0206fae4 *m;
 
     if (OS_ReceiveMessage(&data_02096b50, (OSMessage *) &m, 0) == 0) {
@@ -138,19 +138,19 @@ Unk0206fae4 *func_0206fb9c(void) {
     return NULL;
 }
 
-s32 func_0206fae4(u32 a, u16 b, ...) {
+s32 WMi_SendCommand(u32 id, u16 paramNum, ...) {
     u32 *args;
     s32 i;
     Unk0206fae4 *m;
     s32 r;
 
-    m = func_0206fb9c();
+    m = WmGetCommandBuffer4Arm7();
     if (m == NULL) {
         return 8;
     }
-    m->mUnk_00 = a;
-    args = (u32 *) (((u32) &b & ~3) + 4);
-    for (i = 0; i < b; i++) {
+    m->mUnk_00 = id;
+    args = (u32 *) (((u32) &paramNum & ~3) + 4);
+    for (i = 0; i < paramNum; i++) {
         args++;
         m->mUnk_04[i] = args[-1];
     }
@@ -163,16 +163,16 @@ s32 func_0206fae4(u32 a, u16 b, ...) {
     return 2;
 }
 
-s32 func_0206fa6c(void *a, u32 b) {
+s32 WMi_SendCommandDirect(void *data, u32 length) {
     void *m;
     s32 r;
 
-    m = func_0206fb9c();
+    m = WmGetCommandBuffer4Arm7();
     if (m == NULL) {
         return 8;
     }
-    MI_CpuCopy8(a, m, b);
-    DC_StoreRange(m, b);
+    MI_CpuCopy8(data, m, length);
+    DC_StoreRange(m, length);
     r = PXI_SendWordByFifo(10, (u32) m, 0);
     OS_SendMessage(&data_02096b50, m, 1);
     if (r < 0) {
@@ -181,7 +181,7 @@ s32 func_0206fa6c(void *a, u32 b) {
     return 2;
 }
 
-Unk0206f9e4 *func_0206fa5c(void) {
+Unk0206f9e4 *WMi_GetSystemWork(void) {
     return data_02096b4c;
 }
 

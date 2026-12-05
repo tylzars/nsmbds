@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0207e53c(void);
+void ExitViaSwi(void);
 
 #ifdef __cplusplus
 }

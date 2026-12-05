@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_02062530(void);
+void G3X_InitTable(void);
 
 #ifdef __cplusplus
 }

@@ -3,8 +3,8 @@
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 void PMi_DummyCallback(u32 result, void *arg);
 void PMi_WaitBusy(void);
-u32 func_0206d1cc(u16 registerAddr, u16 data);
-u32 func_0206d288(u16 registerAddr, u16 *buffer);
+u32 PMi_WriteRegister(u16 registerAddr, u16 data);
+u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, s32 err);
 
 // Sends the power-off utility command (14) and returns.
@@ -27,12 +27,12 @@ u32 PM_ForceToPowerOff(void) {
 
 // Writes register 2 and waits for the reply; start-up code passes 1 after initialising the microphone.
 u32 PM_SetAmp(u32 status) {
-    return func_0206d1cc(2, status);
+    return PMi_WriteRegister(2, status);
 }
 
 // Writes register 3 and waits for the reply; the microphone set-up passes 3.
 u32 PM_SetAmpGain(u32 gain) {
-    return func_0206d1cc(3, gain);
+    return PMi_WriteRegister(3, gain);
 }
 
 // Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
@@ -40,7 +40,7 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
     u16 registerValue;
     u32 result;
 
-    result = func_0206d288(0, &registerValue);
+    result = PMi_ReadRegister(0, &registerValue);
     if (result != 0) {
         return result;
     }

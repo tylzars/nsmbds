@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u32 func_0206d05c(u32 a, u32 b);
+u32 PM_SetBackLight(u32 target, u32 sw);
 
 #ifdef __cplusplus
 }

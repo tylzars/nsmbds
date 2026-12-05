@@ -15,14 +15,14 @@ extern PMSleepCallbackInfo *data_020961e4;
 extern void OS_SpinWait(u32 a);
 extern s32 func_0207c918(void);
 extern void OS_Halt(void);
-extern u32 func_0206d05c(u32 a, u32 b);
-extern s32 PMi_SendSleepStart(u32 a, u16 b);
+extern u32 PM_SetBackLight(u32 target, u32 sw);
+extern s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
 
 static inline u32 func_0206ccf0_inline(void) {
     return SYSTEM_WORK->mVblankCount;
 }
 
-void func_0206ccf0(u32 a, u32 b, u32 c) {
+void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     u32 irq;
     u32 mask;
     u32 lcd;
@@ -44,21 +44,21 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
     OS_RestoreInterrupts(irq);
     reg_OS_IME;
     reg_OS_IME = 1;
-    if (a & 8) {
+    if (trigger & 8) {
         if (SYSTEM_WORK->mWmBootBuf.mBootType == 2) {
-            a &= ~8;
+            trigger &= ~8;
         }
     }
-    if (a & 0x10) {
+    if (trigger & 0x10) {
         if (func_0207c918() == 0) {
-            a &= ~0x10;
+            trigger &= ~0x10;
         }
     }
     d = reg_GX_DISPCNT;
     e = reg_GXS_DB_DISPCNT;
     lcd = PM_GetLCDPower();
     PM_GetBackLight(&top, &bottom);
-    func_0206d05c(2, 0);
+    PM_SetBackLight(2, 0);
     f = SYSTEM_WORK->mVblankCount;
     while (f == func_0206ccf0_inline()) {
     }
@@ -70,13 +70,13 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
     f = SYSTEM_WORK->mVblankCount;
     while (f == func_0206ccf0_inline()) {
     }
-    g = (u16) (a | (top << 5) | (bottom << 6));
-    b = b | c;
-    while (PMi_SendSleepStart(g, b) != 0) {
+    g = (u16) (trigger | (top << 5) | (bottom << 6));
+    logic = logic | keyPattern;
+    while (PMi_SendSleepStart(g, logic) != 0) {
     }
     OS_Halt();
     OS_SpinWait(0x332340);
-    if (a & 8) {
+    if (trigger & 8) {
         if (reg_OS_IF & 0x100000) {
             h = 1;
         }
@@ -85,7 +85,7 @@ void func_0206ccf0(u32 a, u32 b, u32 c) {
         if (lcd == 1) {
             PMi_SetLCDPower(1, 1, 1, 0);
         } else {
-            func_0206d128(1);
+            PMi_SetLED(1);
         }
         reg_GX_DISPCNT = d;
         reg_GXS_DB_DISPCNT = e;

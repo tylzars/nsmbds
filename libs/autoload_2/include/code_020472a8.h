@@ -10,7 +10,7 @@ extern "C" {
 
 typedef struct Unk0208c3c0 {
     /* 000 */ u8 mUnk_000[0x400];
-    /* 400 */ Unk02064dd8 mUnk_400;
+    /* 400 */ OSThread mUnk_400;
     /* 4c0 */ u32 mUnk_4c0;
     /* 4c4 */ vu32 mUnk_4c4;
 } Unk0208c3c0;

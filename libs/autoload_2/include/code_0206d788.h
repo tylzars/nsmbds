@@ -19,7 +19,7 @@ typedef struct Unk0206d788 {
 
 extern Unk0206d788 data_0209623c;
 
-void func_0206d788(s32 param_0, u32 a, s32 b);
+void RtcCommonCallback(s32 tag, u32 data, s32 err);
 
 #ifdef __cplusplus
 }

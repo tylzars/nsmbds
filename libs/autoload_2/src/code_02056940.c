@@ -8,7 +8,7 @@
 #include "code_0207d1b8.h"
 
 extern void func_02055cfc(NNSFndHeapHandle a, u32 b, void *c, void *d, u16 e);
-extern void FS_ReleaseArchiveName(FSArchive *a);
+extern void FS_ReleaseArchiveName(FSArchive *archive);
 
 u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     Unk02056aecA *d;
@@ -58,11 +58,11 @@ u32 func_02056aec(Unk02056940 *a, const u8 *b, void *c) {
     return 0;
 }
 
-u32 func_02056ac4(Unk02056940 *a) {
-    if (!FS_UnloadArchive(&a->mUnk_00)) {
+u32 ArchiveUnload(Unk02056940 *archive) {
+    if (!FS_UnloadArchive(&archive->mUnk_00)) {
         return 0;
     }
-    FS_ReleaseArchiveName(&a->mUnk_00);
+    FS_ReleaseArchiveName(&archive->mUnk_00);
     return 1;
 }
 

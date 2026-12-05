@@ -6,11 +6,9 @@
 #include "code_02068ad8.h"
 #include "code_01ffa438.h"
 
-extern void func_020689f0(void);
-extern u16 data_020961b0;
-extern Unk020961b4 data_020961b4;
-extern PMSleepCallbackInfo *data_020961dc;
-extern PMSleepCallbackInfo *data_020961e4;
+extern void PXI_Init(void);
+#include "autoload_3/data_020961b0.h"
+#include "autoload_3/data_020961d0.h"
 
 void func_0206cad4(PMSleepCallbackInfo *a) {
     PMi_PrependList(&data_020961dc, a);
@@ -35,32 +33,32 @@ void MIC_Init(void) {
     data_020961b0 = 1;
     data_020961b4.mUnk_00 = 0;
     data_020961b4.mUnk_04 = 0;
-    func_020689f0();
+    PXI_Init();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
     PXI_SetFifoRecvCallback(9, (void (*)(u32 a, u32 b))MicCommonCallback);
 }
 
-u32 MIC_StartAutoSamplingAsync(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
+u32 MIC_StartAutoSamplingAsync(MICAutoParam *a, void (*b)(u32, u32), u32 c) {
     OSIntrMode d;
     u32 e;
     u8 f;
     u32 g;
 
-    if ((u32) a->mUnk_04 & 0x1f) {
+    if ((u32) a->mBuffer & 0x1f) {
         return 2;
     }
-    if (a->mUnk_08 & 0x1f) {
+    if (a->mSize & 0x1f) {
         return 2;
     }
-    if (a->mUnk_08 == 0) {
+    if (a->mSize == 0) {
         return 2;
     }
-    if (a->mUnk_0c < 0x400) {
+    if (a->mRate < 0x400) {
         return 2;
     }
-    switch (a->mUnk_00) {
+    switch (a->mType) {
         case 0:
             e = 0;
             break;
@@ -82,7 +80,7 @@ u32 MIC_StartAutoSamplingAsync(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
         default:
             return 2;
     }
-    g = (a->mUnk_10 != 0) ? (u8) (e | 0x10) : (u8) e;
+    g = (a->mLoopEnable != 0) ? (u8) (e | 0x10) : (u8) e;
     f = (u8) g;
     d = OS_DisableInterrupts();
     if (data_020961b4.mUnk_00 != 0) {
@@ -93,18 +91,18 @@ u32 MIC_StartAutoSamplingAsync(Unk0206c890 *a, void (*b)(u32, u32), u32 c) {
     OS_RestoreInterrupts(d);
     data_020961b4.mUnk_04 = b;
     data_020961b4.mUnk_08 = c;
-    data_020961b4.mUnk_10 = a->mUnk_14;
-    data_020961b4.mUnk_14 = a->mUnk_18;
-    if (MicStartAutoSampling(a->mUnk_04, a->mUnk_08, a->mUnk_0c, f) != 0) {
+    data_020961b4.mUnk_10 = a->mFullCallback;
+    data_020961b4.mUnk_14 = a->mFullArg;
+    if (MicStartAutoSampling(a->mBuffer, a->mSize, a->mRate, f) != 0) {
         return 0;
     }
     return 3;
 }
 
-u32 MIC_StartAutoSampling(Unk0206c890 *a) {
+u32 MIC_StartAutoSampling(MICAutoParam *param) {
     u32 b;
 
-    b = MIC_StartAutoSamplingAsync(a, func_0206c4d8, 0);
+    b = MIC_StartAutoSamplingAsync(param, func_0206c4d8, 0);
     data_020961b4.mUnk_0c = b;
     if (b == 0) {
         func_0206c4c0();
@@ -145,12 +143,12 @@ u32 func_0206c788(void) {
     return ((OSSystemWork *) 0x027ffc00)->mMicLastAddress;
 }
 
-void MicCommonCallback(u32 a, u32 b, u32 c) {
+void MicCommonCallback(u32 tag, u32 data, u32 err) {
     u32 e;
     u32 d;
     u32 g;
     void (*f)(u32, u32);
-    if (c != 0) {
+    if (err != 0) {
         if (data_020961b4.mUnk_00 != 0) {
             data_020961b4.mUnk_00 = 0;
         }
@@ -160,8 +158,8 @@ void MicCommonCallback(u32 a, u32 b, u32 c) {
             f(6, data_020961b4.mUnk_08);
         }
     }
-    d = (u16) (b & 0xff);
-    e = (u16) ((b & 0x7f00) >> 8);
+    d = (u16) (data & 0xff);
+    e = (u16) ((data & 0x7f00) >> 8);
     switch (d) {
         case 0:
             g = 0;

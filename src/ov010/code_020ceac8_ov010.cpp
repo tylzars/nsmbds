@@ -52,9 +52,9 @@ s32 UnkStruct_020cee34::func_v9() {
     func_0204485c(&data_0208b6e8, b.mUnk_08);
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_4b8 != 0) {
-        func_02059e90(mUnk_3f4.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         mUnk_3f4.func_v3(&mUnk_35c);
-        func_02059e90(mUnk_3f4.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         mUnk_3f4.func_v3(&mUnk_35c);
     }

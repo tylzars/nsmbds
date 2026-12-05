@@ -4,16 +4,16 @@
 extern void MIi_CheckAnotherAutoDMA(u32 a, u32 b);
 extern void MIi_CheckDma0SourceAddress(u32 a, const void *b, u32 c, u32 d);
 
-void MIi_CardDmaCopy32(u32 a, const void *b, void *c, u32 d) {
+void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     vu32 *p;
 
-    MIi_CheckAnotherAutoDMA(a, -1);
-    MIi_CheckDma0SourceAddress(a, b, d, 0x1000000);
-    if (d == 0) {
+    MIi_CheckAnotherAutoDMA(dmaNo, -1);
+    MIi_CheckDma0SourceAddress(dmaNo, src, size, 0x1000000);
+    if (size == 0) {
         return;
     }
-    p = (vu32 *) (0x040000b0 + (a * 3 + 2) * 4);
+    p = (vu32 *) (0x040000b0 + (dmaNo * 3 + 2) * 4);
     while (*p & 0x80000000) {
     }
-    StartDmaTransfer(a, (u8 *)b, (u32)c, 0xaf000001);
+    StartDmaTransfer(dmaNo, (u8 *)src, (u32)dest, 0xaf000001);
 }

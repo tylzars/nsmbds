@@ -85,7 +85,7 @@ s32 UnkStruct_020d5a10::func_v0() {
     GX_LoadBGPltt(v2, 96, 416);
     func_020087c0(v2);
     v2 = func_020087f0(0xd702);
-    func_0206368c(v2, 0, 2048);
+    GX_LoadBG3Scr(v2, 0, 2048);
     func_020087c0(v2);
     data_0208b594 |= 4;
     reg_G2_BG2CNT &= ~3;
@@ -114,7 +114,7 @@ s32 UnkStruct_020d5a10::func_v0() {
     GXS_LoadBGPltt(v2, 480, 32);
     func_020087c0(v2);
     v2 = func_020087f0(0xd706);
-    func_020636f4(v2, 0, 2048);
+    GXS_LoadBG2Scr(v2, 0, 2048);
     func_020087c0(v2);
     data_0208b590 |= 8;
     reg_G2S_DB_BG3CNT &= ~3;

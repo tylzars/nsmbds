@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 FS_ChangeDir(const u8 *a);
+u32 FS_ChangeDir(const u8 *path);
 
 #ifdef __cplusplus
 }

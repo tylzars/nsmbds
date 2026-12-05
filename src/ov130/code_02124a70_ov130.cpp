@@ -161,7 +161,7 @@ BOOL UnkStruct_021255fc::func_ov130_021255a4(NNSG3dResFileHeader *a, u32 b, s32 
     if (mUnk_58 == 0) {
         return 0;
     }
-    func_02057dc4(&mUnk_04, mUnk_58);
+    NNS_G3dRenderObjInit(&mUnk_04, mUnk_58);
     func_02059f10(mUnk_58, c);
     return 1;
 }
@@ -437,10 +437,10 @@ void UnkStruct_02124c48::func_ov130_02124bf8(NNSG3dResFileHeader *a, s32 b, NNSG
 }
 
 void UnkStruct_02124c48::func_ov130_02124b88(void *a, s32 b, void *c, s32 d, s32 e) {
-    func_01ff8f20(0x17, &data_027e0114, 12);
-    func_01ff8f20(0x19, a, 12);
+    NNS_G3dGeBufferOP_N(0x17, &data_027e0114, 12);
+    NNS_G3dGeBufferOP_N(0x19, a, 12);
     if (c != 0) {
-        func_01ff8f20(0x1b, c, 3);
+        NNS_G3dGeBufferOP_N(0x1b, c, 3);
     }
     func_02059950(mUnk_04, d, e, b);
 }

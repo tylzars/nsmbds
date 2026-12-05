@@ -58,7 +58,7 @@ void func_01ffa0fc(Unk01ffa0fc *a) {
         x.mUnk_18[1] = (s32) ((s64) a->mUnk_34 * x.mUnk_18[1] >> 12);
         x.mUnk_3c = (s32) ((s64) a->mUnk_34 * x.mUnk_3c >> 12);
     }
-    func_01ff8f20(x.mUnk_00, (u32 *) (&x) + 1, 18);
+    NNS_G3dGeBufferOP_N(x.mUnk_00, (u32 *) (&x) + 1, 18);
 }
 
 void func_01ffa028(Unk01ff9ed8 *a) {
@@ -72,24 +72,24 @@ void func_01ffa028(Unk01ff9ed8 *a) {
     }
     if ((c & 0x20) != 0 && (c & 8) == 0) {
         if (b != 0) {
-            func_01ff8f20(0x1c, a->mUnk_4c, 3);
+            NNS_G3dGeBufferOP_N(0x1c, a->mUnk_4c, 3);
             b = 0;
         }
-        func_01ff8f20(0x1b, &a->mUnk_10, 3);
+        NNS_G3dGeBufferOP_N(0x1b, &a->mUnk_10, 3);
     }
     if ((a->mUnk_00 & 2) == 0) {
         if (b != 0) {
-            func_01ff8f20(0x19, a->mUnk_28, 12);
+            NNS_G3dGeBufferOP_N(0x19, a->mUnk_28, 12);
         } else {
-            func_01ff8f20(0x1a, a->mUnk_28, 9);
+            NNS_G3dGeBufferOP_N(0x1a, a->mUnk_28, 9);
         }
     } else if (b != 0) {
-        func_01ff8f20(0x1c, a->mUnk_4c, 3);
+        NNS_G3dGeBufferOP_N(0x1c, a->mUnk_4c, 3);
     }
     if ((a->mUnk_00 & 1) != 0) {
         return;
     }
-    func_01ff8f20(0x1b, &a->mUnk_04, 3);
+    NNS_G3dGeBufferOP_N(0x1b, &a->mUnk_04, 3);
 }
 
 void func_01ff9ed8(Unk01ff9ed8 *a, Unk01ff9eec *b, Unk01ff9ee4 *c, u32 d) {
@@ -211,7 +211,7 @@ void func_01ff9d00(UnkStruct_01ff9cd8 *a, u32 b) {
             c[1] = d;
             c[0] = d;
         }
-        func_01ff8f20(0x1b, c, 3);
+        NNS_G3dGeBufferOP_N(0x1b, c, 3);
     }
     a->mUnk_00 += 1;
 }

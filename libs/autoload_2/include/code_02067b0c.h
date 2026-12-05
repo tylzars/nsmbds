@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-void func_02067b0c(void);
-void func_02067b20(void);
+void SNDi_UnlockMutex(void);
+void SNDi_LockMutex(void);
 void SND_Init(void);
 
 #ifdef __cplusplus

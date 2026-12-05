@@ -8,7 +8,7 @@ extern u8 data_020802e2[][4];
 extern u8 data_020802e3[][4];
 
 
-void func_0205b280(NNSG3dJntAnmResult *a) {
+void getMdlScale_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *rs;
     NNSG3dResDict *nodeInfo;
     u8 *table;
@@ -32,7 +32,7 @@ void func_0205b280(NNSG3dJntAnmResult *a) {
             p += 16;
         }
     }
-    rs->mFuncJntScale(a, p, c, node->mFlag);
+    rs->mFuncJntScale(out, p, c, node->mFlag);
 }
 
 void func_0205b12c(NNSG3dJntAnmResult *a) {

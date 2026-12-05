@@ -37,8 +37,8 @@ u32 OS_EnableInterrupts(void);
 u32 OS_DisableInterrupts_IrqAndFiq(void);
 u32 OS_DisableInterrupts(void);
 void MIi_FIFOCallback(u32 a);
-void StartDmaTransfer(u32 a, u8 *b, u32 c, u32 d);
-void MIi_DMACallback(u32 a);
+void StartDmaTransfer(u32 channelIndex, u8 *source, u32 destination, u32 control);
+void MIi_DMACallback(u32 arg);
 
 #ifdef __cplusplus
 }

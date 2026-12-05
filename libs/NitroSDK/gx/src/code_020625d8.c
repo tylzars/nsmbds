@@ -2,7 +2,7 @@
 #include "code_02066e98.h"
 #include "code_02066e64.h"
 
-void func_02062530(void);
+void G3X_InitTable(void);
 void GXi_NopClearFifo128_(void *dest);
 s32 G3X_GetMtxStackLevelPV(s32 *level);
 s32 G3X_GetMtxStackLevelPJ(s32 *level);
@@ -32,7 +32,7 @@ void G3X_Init(void) {
     reg_G3X_FOG_COLOR = 0;
     reg_G3X_FOG_OFFSET = 0;
     reg_G2_BG0CNT &= ~REG_G2_BG0CNT_PRIORITY_MASK;
-    func_02062530();
+    G3X_InitTable();
     reg_G3_POLYGON_ATTR = 0x1f0080;
     reg_G3_TEXIMAGE_PARAM = 0;
     reg_G3_TEXPLTT_BASE = 0;

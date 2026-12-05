@@ -108,10 +108,10 @@ void func_0200f098(u32 a) {
     while (1) {
         if (!OS_ReceiveMessage(&data_020888b0, &m, 0)) {
             if (data_02088808 != 0) {
-                OS_LockMutex((struct Unk02065a28 *) &data_02088898);
+                OS_LockMutex((struct OSMutex *) &data_02088898);
                 data_02088808 = 0;
                 func_0200ed98();
-                OS_UnlockMutex((struct Unk02065a28 *) &data_02088898);
+                OS_UnlockMutex((struct OSMutex *) &data_02088898);
             }
             OS_ReceiveMessage(&data_020888b0, &m, 1);
         }
@@ -215,11 +215,11 @@ void func_0200ed98(void) {
 }
 
 void func_0200ed58(void) {
-    OS_LockMutex((struct Unk02065a28 *) &data_02088898);
+    OS_LockMutex((struct OSMutex *) &data_02088898);
     if (data_020887f8 == 1) {
         func_0200ed1c(2);
     }
-    OS_UnlockMutex((struct Unk02065a28 *) &data_02088898);
+    OS_UnlockMutex((struct OSMutex *) &data_02088898);
 }
 
 void func_0200ed1c(u32 a) {

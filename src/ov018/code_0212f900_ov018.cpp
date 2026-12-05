@@ -51,10 +51,10 @@ s32 UnkStruct_0213250c::func_v9() {
     }
     mUnk_3f4.mUnk_60 = data_0208b6e8;
     if (mUnk_576 != 0) {
-        func_02059e90(mUnk_3f4.mUnk_58, 1);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 1);
         UnkStruct_020194e0 *p = &mUnk_3f4;
         p->func_v3(&mUnk_35c);
-        func_02059e90(mUnk_3f4.mUnk_58, 0);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mUnk_3f4.mUnk_58, 0);
     } else {
         UnkStruct_020194e0 *p = &mUnk_3f4;
         p->func_v3(&mUnk_35c);

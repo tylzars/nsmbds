@@ -38,7 +38,7 @@ func_01ff8c50 kind:function(arm,size=0x188) addr:0x01ff8c50
 func_01ff8dd8 kind:function(arm,size=0x4c) addr:0x01ff8dd8
 data_01ff8e24 kind:data(any) addr:0x01ff8e24
 func_01ff8e44 kind:function(arm,size=0xdc) addr:0x01ff8e44
-func_01ff8f20 kind:function(arm,size=0xf0) addr:0x01ff8f20
+NNS_G3dGeBufferOP_N kind:function(arm,size=0xf0) addr:0x01ff8f20
 func_01ff9010 kind:function(arm,size=0x74) addr:0x01ff9010
 func_01ff9084 kind:function(arm,size=0xc0) addr:0x01ff9084
 NNS_G3dGeWaitSendDL kind:function(arm,size=0x18) addr:0x01ff9144
@@ -117,7 +117,7 @@ FX_GetDivResult kind:function(arm,size=0x3c) addr:0x01ffc844
 FX_GetDivResultFx64c kind:function(arm,size=0x28) addr:0x01ffc880
 func_01ffc8a8 kind:function(arm,size=0x70) addr:0x01ffc8a8
 FX_Sqrt kind:function(arm,size=0x50) addr:0x01ffc918
-func_01ffc968 kind:function(arm,size=0x1c) addr:0x01ffc968
+FX_Inv kind:function(arm,size=0x1c) addr:0x01ffc968
 FX_InvFx64c kind:function(arm,size=0x3c) addr:0x01ffc984
 func_01ffc9c0 kind:function(arm,size=0x1c) addr:0x01ffc9c0
 VEC_Fx16Normalize kind:function(arm,size=0x154) addr:0x01ffc9dc

@@ -8,9 +8,9 @@
 extern "C" {
 #endif
 
-void FS_ReleaseArchiveName(FSArchive *a);
-u32 FS_RegisterArchiveName(FSArchive *a, const u8 *b, s32 c);
-FSArchive *FS_FindArchive(const u8 *a, s32 b);
+void FS_ReleaseArchiveName(FSArchive *archive);
+u32 FS_RegisterArchiveName(FSArchive *archive, const u8 *name, s32 nameLen);
+FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 
 #ifdef __cplusplus
 }

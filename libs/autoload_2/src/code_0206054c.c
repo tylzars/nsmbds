@@ -11,13 +11,13 @@ Unk02085638 data_02085638 = {-1};
 
 extern void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size);
 extern void func_0205e0b4(NNSSndStrm *a);
-extern void func_0205e020(NNSSndStrm *a, s32 b);
+extern void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 extern void SNDi_SetSurroundDecay(s32 a);
 extern void func_0205e90c(void);
 extern s32 func_0205e948(void *a, s32 b, s32 c, s32 d, s32 e, void (*f)(void *a, void *b, s32 c, s32 d, void *e), void *g);
 
 s32 func_02060bec(void *a, void *b, s32 c) {
-    func_02060ad8(c);
+    NNS_SndCaptureChangeOutputEffect(c);
     return func_0205e948(a, (s32) b, 0, 32000, 2, (void (*)(void *, void *, s32, s32, void *)) func_02060a44, &data_02085638);
 }
 
@@ -28,10 +28,10 @@ void func_02060bbc(void) {
     func_0205e90c();
 }
 
-void func_02060ad8(s32 a) {
+void NNS_SndCaptureChangeOutputEffect(s32 type) {
     u32 s;
 
-    if (a == data_02085638.mUnk_00) {
+    if (type == data_02085638.mUnk_00) {
         return;
     }
     if (data_02085638.mUnk_00 == 1) {
@@ -39,8 +39,8 @@ void func_02060ad8(s32 a) {
     }
     s = OS_DisableInterrupts();
     MIi_CpuClear16(0, data_02085638.mUnk_18, 192);
-    data_02085638.mUnk_00 = a;
-    switch (a) {
+    data_02085638.mUnk_00 = type;
+    switch (type) {
         case 1:
             data_02085638.mUnk_04 = func_020608a0;
             break;
@@ -58,7 +58,7 @@ void func_02060ad8(s32 a) {
             break;
     }
     OS_RestoreInterrupts(s);
-    if (a != 1) {
+    if (type != 1) {
         return;
     }
     SNDi_SetSurroundDecay(0x3000);
@@ -263,7 +263,7 @@ void func_0206054c(void) {
         a = data_02084478[func_02060cb0(&p->mUnk_000.mFader) >> 8];
         r = a + r;
         if (r != p->mUnk_000.mVolume) {
-            func_0205e020(&p->mUnk_000.mStream, r);
+            NNS_SndStrmSetVolume(&p->mUnk_000.mStream, r);
             p->mUnk_000.mVolume = r;
         }
         if (p->mUnk_000.mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mUnk_000.mFader) != 0) {

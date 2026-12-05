@@ -15,12 +15,13 @@
 #include "code_0206054c.h"
 
 extern u32 func_0206e644(void);
-extern void func_0206df8c(u16 a);
+extern void CARD_LockBackup(u16 lockId);
 extern void func_0206df7c(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
-extern s32 CARDi_RequestStreamCommand(u32 a, u32 b, u32 c, u32 d, void *e, s32 f, u32 g, u32 h, u32 i);
+extern s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *callbackArg, s32 isAsync,
+                                      u32 reqType, u32 reqRetry, u32 reqMode);
 extern void CARD_Init(void);
-extern s32 CARD_IdentifyBackup(s32 a);
+extern s32 CARD_IdentifyBackup(s32 type);
 extern u64 OS_GetTick(void);
 extern void OS_InitTick(void);
 extern u64 _ll_udiv(u64 a, u64 b);
@@ -400,7 +401,7 @@ s32 func_0204c7f4(void *a, u8 *b) {
     if (r5 == -3) {
         return 1;
     }
-    func_0206df8c(r5);
+    CARD_LockBackup(r5);
     if (CARD_IdentifyBackup((s32) (a)) == 0) {
         func_0206df7c(r5);
         OS_ReleaseLockID(r5);
@@ -464,7 +465,7 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     if (v2 == -3) {
         return 1;
     }
-    func_0206df8c(v2);
+    CARD_LockBackup(v2);
     r7 = r7 + r8;
     p = v1;
     if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, 0, 0, 8, 10, 2) != 1 ||
@@ -474,7 +475,7 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
         return 1;
     }
     func_0206df7c(v2);
-    func_0206df8c(v2);
+    CARD_LockBackup(v2);
     if (CARDi_RequestStreamCommand((u32) p, r8, 10, 0, 0, 0, 8, 10, 2) != 1 ||
         CARDi_RequestStreamCommand((u32) a, r8 + 10, b, 0, 0, 0, 8, 10, 2) != 1) {
         func_0206df7c(v2);
@@ -495,7 +496,7 @@ extern s32 data_0208027c[];
 
 extern s32 func_0204e3f8(void);
 extern s32 func_0205f2d4(struct Unk0205f15c *a);
-extern void NNS_SndPlayerSetPlayableSeqCount(s32 a, s32 b);
+extern void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 extern void func_0205ddc8(s32 a, s32 b, s32 c);
 
 UnkStruct_0201325c::~UnkStruct_0201325c() {
@@ -762,9 +763,9 @@ void func_0204d98c(s32 a) {
         return;
     }
     if (a != 0) {
-        func_0205dc74(&data_0208fc08[data_0208fbf8].mUnk_00, 0xffff, 0);
+        NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0xffff, 0);
     } else {
-        func_0205dc74(&data_0208fc08[data_0208fbf8].mUnk_00, 0x102, 1);
+        NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0x102, 1);
     }
 }
 
@@ -872,7 +873,7 @@ s32 func_0204dc6c(s32 a, s32 b, s32 c) {
 }
 
 void func_0204dc98(u32 a) {
-    func_02060ad8(a);
+    NNS_SndCaptureChangeOutputEffect(a);
     data_0208fbc8 = a;
 }
 

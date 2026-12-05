@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02064dd8.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -64,13 +65,6 @@ typedef struct FSFileLink {
     /* 00 */ FSFile *mPrev;
     /* 04 */ FSFile *mNext;
 } FSFileLink;
-
-struct OSThread;
-
-typedef struct OSThreadQueue {
-    /* 00 */ struct OSThread *mHead;
-    /* 04 */ struct OSThread *mTail;
-} OSThreadQueue;
 
 // A file system file or directory: its link, archive, status, command, error, thread queue, the locations mProp and
 // mArg, the position or parent id, the path, a directory flag and the result pointer.

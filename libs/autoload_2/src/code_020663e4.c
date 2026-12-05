@@ -5,8 +5,8 @@
 extern u32 OS_GetConsoleType(void);
 extern void OSi_ExceptionHandler(void);
 
-void OSi_SetTimerReserved(u32 a) {
-    data_020945a0 |= 1 << a;
+void OSi_SetTimerReserved(u32 timerNum) {
+    data_020945a0 |= 1 << timerNum;
 }
 
 void OS_InitException(void) {

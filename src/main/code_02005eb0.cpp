@@ -414,7 +414,7 @@ void func_02005eb0(void) {
     s32 h = 0;
     f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_08;
     while (f != NULL) {
-        h = func_02064f6c((struct Unk02064dd8 *) f);
+        h = func_02064f6c((struct OSThread *) f);
         if (h != 0) {
             break;
         }

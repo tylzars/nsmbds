@@ -2,6 +2,6 @@
 
 extern void PXI_InitFifo(void);
 
-void func_020689f0(void) {
+void PXI_Init(void) {
     PXI_InitFifo();
 }

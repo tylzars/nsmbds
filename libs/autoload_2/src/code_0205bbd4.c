@@ -8,14 +8,14 @@ extern u32 data_020853e0;
 extern u32 data_020853ec;
 
 
-void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *a, void *b, Unk0205be80C *c) {
+void NNSi_G3dAnmObjInitNsBva(Unk0205be80 *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
     u32 i;
 
-    a->mUnk_0c = data_020853e0;
-    a->mUnk_19 = c->mUnk_17;
-    a->mUnk_08 = b;
-    for (i = 0; i < a->mUnk_19; i++) {
-        a->mUnk_1a[i] = i | 0x100;
+    pAnmObj->mUnk_0c = data_020853e0;
+    pAnmObj->mUnk_19 = pResMdl->mUnk_17;
+    pAnmObj->mUnk_08 = pResAnm;
+    for (i = 0; i < pAnmObj->mUnk_19; i++) {
+        pAnmObj->mUnk_1a[i] = i | 0x100;
     }
 }
 
@@ -92,7 +92,7 @@ void func_0205bbd4(NNSG3dMatAnmResult *a, NNSG3dAnmObj *b, u32 c) {
     const u32 *n;
 
     p = b->mResAnm;
-    r = (Unk0205bbd4R *) func_0205a670(p, (u16) c, (u16) (b->mFrame >> 12));
+    r = (Unk0205bbd4R *) NNSi_G3dGetTexPatAnmFV(p, (u16) c, (u16) (b->mFrame >> 12));
     n = NNSi_G3dGetTexPatAnmTexNameByIdx(p, r->mUnk_02);
     func_0205bca8(b->mResTex, n, a);
     if (r->mUnk_03 == 0xff) {

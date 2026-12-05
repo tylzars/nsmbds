@@ -17,7 +17,7 @@ typedef struct Unk02068edc {
     /* 14 */ u8 mUnk_14[128];
 } Unk02068edc;
 
-s32 FSi_GetPathCommand(FSFile *a);
+s32 FSi_GetPathCommand(FSFile *file);
 
 #ifdef __cplusplus
 }

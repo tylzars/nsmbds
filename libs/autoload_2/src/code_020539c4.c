@@ -35,7 +35,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             a->mUnk_50.y = -func_01ffc9c0(c->mRows[1].z, c->mRows[3].z);
             a->mUnk_50.z = -func_01ffc9c0(c->mRows[2].z, c->mRows[3].z);
         }
-        func_02054c94((Unk02054c94 *) a);
+        SPLEmitter_ComputeOrthogonalAxes((Unk02054c94 *) a);
     }
     i = 0;
     if (j <= 0) {
@@ -65,7 +65,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(v.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c);
                 v.z = 0;
-                func_02054b38(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
                 break;
             }
             case 3: {
@@ -82,7 +82,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(e, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(g, a->mUnk_5c);
                 v.z = 0;
-                func_02054b38(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
                 break;
             }
             case 4:
@@ -102,7 +102,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
-                func_02054b38(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
                 break;
             }
             case 8: {
@@ -156,7 +156,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(p->mVelocity.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c);
                 v.z = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
-                func_02054b38(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
                 break;
             }
             case 7: {
@@ -168,7 +168,7 @@ void func_020539c4(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.z = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
-                func_02054b38(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
                 break;
             }
             case 10:

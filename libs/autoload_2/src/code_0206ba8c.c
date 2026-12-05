@@ -2,40 +2,40 @@
 
 extern Unk02096178 data_02096178;
 
-void TP_GetCalibratedPoint(Unk0206bab8 *a, Unk0206bab8 *b) {
+void TP_GetCalibratedPoint(TPData *disp, TPData *raw) {
     Unk02096178Calib *c;
 
     if (data_02096178.mUnk_30 == 0) {
-        *a = *b;
+        *disp = *raw;
         return;
     }
     c = &data_02096178.mUnk_18;
-    a->mUnk_04 = b->mUnk_04;
-    a->mUnk_06 = b->mUnk_06;
-    if (b->mUnk_04 == 0) {
-        a->mUnk_00 = 0;
-        a->mUnk_02 = 0;
+    disp->mTouch = raw->mTouch;
+    disp->mValidity = raw->mValidity;
+    if (raw->mTouch == 0) {
+        disp->mX = 0;
+        disp->mY = 0;
         return;
     }
-    a->mUnk_00 = ((s64) ((u16) b->mUnk_00 << 2) - c->mUnk_00) * c->mUnk_08 >> 22;
-    if (a->mUnk_00 < 0) {
-        a->mUnk_00 = 0;
-    } else if (a->mUnk_00 > 255) {
-        a->mUnk_00 = 255;
+    disp->mX = ((s64) ((u16) raw->mX << 2) - c->mUnk_00) * c->mUnk_08 >> 22;
+    if (disp->mX < 0) {
+        disp->mX = 0;
+    } else if (disp->mX > 255) {
+        disp->mX = 255;
     }
-    a->mUnk_02 = ((s64) ((u16) b->mUnk_02 << 2) - c->mUnk_0c) * c->mUnk_14 >> 22;
-    if (a->mUnk_02 < 0) {
-        a->mUnk_02 = 0;
-    } else if (a->mUnk_02 > 191) {
-        a->mUnk_02 = 191;
+    disp->mY = ((s64) ((u16) raw->mY << 2) - c->mUnk_0c) * c->mUnk_14 >> 22;
+    if (disp->mY < 0) {
+        disp->mY = 0;
+    } else if (disp->mY > 191) {
+        disp->mY = 191;
     }
 }
 
-void TP_WaitBusy(u32 a) {
+void TP_WaitBusy(u32 commandFlgs) {
     do {
-    } while (data_02096178.mUnk_36 & a);
+    } while (data_02096178.mUnk_36 & commandFlgs);
 }
 
-u32 TP_CheckError(u32 a) {
-    return data_02096178.mUnk_34 & a;
+u32 TP_CheckError(u32 commandFlgs) {
+    return data_02096178.mUnk_34 & commandFlgs;
 }

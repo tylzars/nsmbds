@@ -94,9 +94,9 @@ s32 func_0204e5ac(s32 a) {
     data_0208fbd8 = a;
     if (a == 107) {
         if (data_0208fbc0 != 0) {
-            func_0205dc74(&data_0208fc08[i].mUnk_00, 0xffff, 0);
+            NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0xffff, 0);
         } else {
-            func_0205dc74(&data_0208fc08[i].mUnk_00, 0x102, 1);
+            NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0x102, 1);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -130,7 +130,7 @@ s32 func_0204e4d0(Unk0208fc08 *p, s32 a) {
     if (p->mUnk_00.mUnk_00 == 0) {
         return 0;
     }
-    func_0205dbc4(&p->mUnk_00, a);
+    NNS_SndPlayerSetTempoRatio(&p->mUnk_00, a);
     if (a == 256) {
         data_0208fbf0 = 0;
     }
@@ -290,7 +290,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             f >>= 1;
         }
         g = p[0] - 128;
-        func_0205dbec(&e->mUnk_00, 0xffff, func_0204dc54(g * f / 128, -f, f));
+        NNS_SndPlayerSetTrackPan(&e->mUnk_00, 0xffff, func_0204dc54(g * f / 128, -f, f));
         w = func_0204dc54(v * 2 - func_0204dc48(g), 0, 127);
         if ((b == 0 && a == 3) || (b == 1 && a == 22) || (b == 6 && a == 2) || (b == 38 && a == 2)
             || (b == 31 && a == 14) || (b == 31 && a == 15) || (b == 31 && a == 16) || (b == 31 && a == 27)

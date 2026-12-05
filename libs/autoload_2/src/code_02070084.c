@@ -7,7 +7,7 @@ extern s32 WMi_CheckInitialized(void);
 u16 func_02070084(void) {
     Unk0206f9e4 *w;
 
-    w = func_0206fa5c();
+    w = WMi_GetSystemWork();
     if (WMi_CheckInitialized() != 0) {
         return 0;
     }
