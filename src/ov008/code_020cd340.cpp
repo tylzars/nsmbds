@@ -94,7 +94,6 @@ Unk0204c9a4W data_ov008_020e59a8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov0
                                     func_ov008_020cd478};
 
 UnkStruct_020e59dc::~UnkStruct_020e59dc() {}
-UnkStruct_020e5940::~UnkStruct_020e5940() {}
 
 void (UnkStruct_020e59dc::*data_ov008_020ee354[])() = {&UnkStruct_020e59dc::func_ov008_020cd664,
                                                        &UnkStruct_020e59dc::func_ov008_020cd5dc};
