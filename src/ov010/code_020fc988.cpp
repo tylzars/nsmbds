@@ -14695,7 +14695,7 @@ s32 UnkStruct_021284e8::AdvanceFacingAngleToward(s32 targetAngle, s32 rate) {
     return func_02043674(&mUnk_9c.mUnk_06, targetAngle, rate, 0x2000, 0x400);
 }
 
-BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
+BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_020986e0 *b) {
     if (b == 0) {
         return 0;
     }
@@ -14703,7 +14703,7 @@ BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
         return 0;
     }
     if (func_ov010_02105738_inline(b->mUnk_11c, 1) != 0) {
-        if (func_ov010_02105738_inline(b->mUnk_7a9, 0) == 0 && func_ov010_02105738_inline(b->mUnk_7a9, 1) == 0) {
+        if (func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 0) == 0 && func_ov010_02105738_inline(((UnkStruct_021284e8 *) b)->mUnk_7a9, 1) == 0) {
             return 0;
         }
         if (func_ov010_02105738_inline(mUnk_7a9, 0) == 0 && func_ov010_02105738_inline(mUnk_7a9, 1) == 0) {
@@ -14720,7 +14720,7 @@ BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
                     v4 = func_ov011_0212c720();
                 }
                 if (v4 != 0) {
-                    func_ov010_0210ee44(b, 0);
+                    func_ov010_0210ee44((UnkStruct_021284e8 *) b, 0);
                     return 1;
                 }
             }
@@ -14730,7 +14730,7 @@ BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
             if (func_ov010_02105a14_inline(this, func_ov010_021280b8_inline())) {
                 if (func_ov010_02105738_inline(b->mUnk_2bc, 2) == 0) {
                     if (func_ov011_0212c6b0() != 0) {
-                        func_ov010_0210ee44(b, 0);
+                        func_ov010_0210ee44((UnkStruct_021284e8 *) b, 0);
                         return 1;
                     }
                 }
@@ -14739,7 +14739,7 @@ BOOL UnkStruct_021284e8::TryCarryObject(UnkStruct_021284e8 *b) {
                     func_ov010_02105a14_inline(this, func_ov010_02127c68_inline()) ||
                     func_ov010_02105a14_inline(this, func_ov010_02127a50_inline())) {
                     if (func_ov011_0212c6b0() != 0) {
-                        func_ov010_0210ee44(b, 0);
+                        func_ov010_0210ee44((UnkStruct_021284e8 *) b, 0);
                         return 1;
                     }
                 }

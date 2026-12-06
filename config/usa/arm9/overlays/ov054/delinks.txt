@@ -151,9 +151,11 @@ src/ov054/code_0215eea0_ov054.cpp:
 
 // provisional: file name and boundaries
 src/ov054/code_0215f208_ov054.cpp:
+    complete
     .text       start:0x0215f208 end:0x0215fed0
     .init       start:0x0216c7d4 end:0x0216c90c
     .ctor       start:0x0216cc78 end:0x0216cc7c
+    .data       start:0x0216e294 end:0x0216e3ac
     .bss        start:0x021718a4 end:0x02171908
 
 // provisional: file name and boundaries
@@ -189,10 +191,12 @@ src/ov054/code_021629d4_ov054.cpp:
 
 // provisional: file name and boundaries
 src/ov054/code_021645f8_ov054.cpp:
+    complete
     .text       start:0x021645f8 end:0x02165f6c
     .init       start:0x0216c90c end:0x0216c9c4
     .rodata     start:0x0216c390 end:0x0216c39c
     .ctor       start:0x0216cc7c end:0x0216cc80
+    .data       start:0x02170250 end:0x021703d4
     .bss        start:0x02171954 end:0x0217261c
 
 // provisional: file name and boundaries
@@ -281,7 +285,10 @@ src/ov054/code_0216f70c_ov054.cpp:
 
 // provisional: file name and boundaries
 src/ov054/code_02169a28_ov054.cpp:
+    complete
     .text       start:0x02169a28 end:0x0216bfb0
     .init       start:0x0216cafc end:0x0216cc4c
     .rodata     start:0x0216c448 end:0x0216c4b4
     .ctor       start:0x0216cc8c end:0x0216cc90
+    .data       start:0x02170fd0 end:0x02171710
+    .bss        start:0x02172664 end:0x021726b4

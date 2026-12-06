@@ -184,7 +184,7 @@ public:
     virtual BOOL TryEnterCarriedStateAtPoint(UnkStruct_020986e0 *b, UnkStruct_02039208 *c, s32 d, s16 e);
     virtual BOOL func_v33();
     virtual BOOL func_v34(UnkStruct_020986e0 *b);
-    virtual BOOL TryCarryObject(UnkStruct_021284e8 *b);
+    virtual BOOL TryCarryObject(UnkStruct_020986e0 *b);
     virtual BOOL func_v32(UnkStruct_020986e0 *b);
     s32 AdvanceFacingAngleToward(s32 b, s32 c);
     void UpdateGravity();

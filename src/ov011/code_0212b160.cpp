@@ -355,7 +355,7 @@ BOOL UnkStruct_0212c2e4::TryKnockBackLight(UnkStruct_020391e8 *a) {
     return 0;
 }
 
-BOOL UnkStruct_0212c2e4::TryCarryObject(UnkStruct_021284e8 *a) {
+BOOL UnkStruct_0212c2e4::TryCarryObject(UnkStruct_020986e0 *a) {
     return 0;
 }
 

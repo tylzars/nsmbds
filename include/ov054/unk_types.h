@@ -975,10 +975,6 @@ public:
     /* 482 */ u16 mUnk_482;
 };
 
-extern Unk021702c8Fn data_ov054_02170250;
-extern Unk021702c8Fn data_ov054_02170260;
-extern Unk021702c8Fn data_ov054_02170268;
-extern Unk021702c8Fn data_ov054_02170278;
 
 class UnkStruct_02170414 : public UnkStruct_020986e0 {
 public:
@@ -1182,8 +1178,6 @@ extern u16 data_ov054_02171898;
 extern UnkStruct_0215fe4c *data_ov054_021718a4;
 extern Unk0215fe4cFn data_ov054_021718a8[2];
 extern Unk021718b8 data_ov054_021718b8[5];
-extern Unk0215fe4cFnB data_ov054_0216e2a0;
-extern Unk0215fe4cFnB data_ov054_0216e2d8;
 extern Unk0200bed4A *data_ov054_0216e294;
 extern Unk0200bed4A *data_ov054_0216e298;
 extern Unk0200bed4A *data_ov054_0216e29c;

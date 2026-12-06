@@ -18,24 +18,61 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-Unk0204c9a4W data_ov054_02170290 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ee8, 0x118, 0x134},
-                                    func_ov054_02165b54};
-Unk0204c9a4W data_ov054_0217029c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ebc, 0x119, 0x137},
-                                    func_ov054_02165b20};
-Unk0204c9a4W data_ov054_021702a8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165f40, 0x116, 0x135},
-                                    func_ov054_02165bbc};
+
 Unk0204c9a4W data_ov054_021702b4 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165f14, 0x117, 0x136},
                                     func_ov054_02165b88};
+Unk0204c9a4W data_ov054_0217029c = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ebc, 0x119, 0x137},
+                                    func_ov054_02165b20};
+Unk0204c9a4W data_ov054_02170290 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165ee8, 0x118, 0x134},
+                                    func_ov054_02165b54};
+Unk0204c9a4W data_ov054_021702a8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov054_02165f40, 0x116, 0x135},
+                                    func_ov054_02165bbc};
 
 extern "C" const Unk0216c390 data_ov054_0216c390[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
+static inline Unk021702c8Fn func_ov054_02170280_inline();
+static inline Unk021702c8Fn func_ov054_02170270_inline();
+
+static inline Unk021702c8Fn func_ov054_02170278_inline() {
+    return &UnkStruct_021702c8::func_ov054_02165bf0;
+}
+
+static inline Unk021702c8Fn func_ov054_02170258_inline() {
+    return &UnkStruct_021702c8::func_ov054_0216511c;
+}
+
+static inline Unk021702c8Fn func_ov054_02170288_inline() {
+    return &UnkStruct_021702c8::func_ov054_02164e24;
+}
+
+static inline Unk021702c8Fn func_ov054_02170250_inline() {
+    return &UnkStruct_021702c8::func_ov054_02165bf0;
+}
+
 Unk02171954 data_ov054_02171954[3] = {
-    {0, &UnkStruct_021702c8::func_ov054_02164e68, 0},
-    {0, &UnkStruct_021702c8::func_ov054_0216511c, 0},
-    {&UnkStruct_021702c8::func_ov054_02164e24, &UnkStruct_021702c8::func_ov054_02164a84, 0}};
+    {0, func_ov054_02170270_inline(), 0},
+    {0, func_ov054_02170258_inline(), 0},
+    {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
 Unk0217199c data_ov054_0217199c;
+
+static inline Unk021702c8Fn func_ov054_02170268_inline() {
+    return &UnkStruct_021702c8::func_ov054_02165bf0;
+}
+
+static inline Unk021702c8Fn func_ov054_02170280_inline() {
+    return &UnkStruct_021702c8::func_ov054_02164a84;
+}
+
+static inline Unk021702c8Fn func_ov054_02170270_inline() {
+    return &UnkStruct_021702c8::func_ov054_02164e68;
+}
+
+static inline Unk021702c8Fn func_ov054_02170260_inline() {
+    return &UnkStruct_021702c8::func_ov054_02165cb8;
+}
+
 
 static inline void func_ov054_02165cb8_inline2(s16 a, s16 c) {
     reg_G3_TEXCOORD = (u16) a | c << 16;
@@ -299,7 +336,7 @@ BOOL UnkStruct_021702c8::func_ov054_0216561c() {
     }
     mUnk_434 = (u16) ((v1 >> 16) & 0xff);
     data_ov000_020cacf0 = mUnk_434;
-    func_ov054_02165e9c(data_ov054_02170250);
+    func_ov054_02165e9c(func_ov054_02170250_inline());
     AdvanceNormalState();
     func_ov054_02164744();
     func_ov000_0209adb0(2);
@@ -325,7 +362,7 @@ BOOL UnkStruct_021702c8::func_ov054_02165458() {
     data_ov000_020cadac[data_02085a7c] = mUnk_5c.y - mUnk_43c;
     data_ov000_020cace0[(s8) v1] = 2;
     mUnk_434 = 0x1f;
-    func_ov054_02165e9c(data_ov054_02170268);
+    func_ov054_02165e9c(func_ov054_02170268_inline());
     AdvanceNormalState();
     func_ov054_02164744();
     func_ov000_0209adb0(2);
@@ -349,7 +386,7 @@ BOOL UnkStruct_021702c8::func_ov054_02165368() {
     data_ov000_020cadac[data_02085a7c] = mUnk_5c.y - mUnk_43c;
     data_ov000_020cace0[(s8) v1] = 4;
     mUnk_434 = 0x18;
-    func_ov054_02165e9c(data_ov054_02170278);
+    func_ov054_02165e9c(func_ov054_02170278_inline());
     AdvanceNormalState();
     func_ov054_02164744();
     func_ov000_0209adb0(2);
@@ -368,7 +405,7 @@ BOOL UnkStruct_021702c8::func_ov054_02165290() {
     mUnk_479 = 0;
     data_ov000_020cace0[(s8) v1] = 3;
     mUnk_434 = 0x1f;
-    func_ov054_02165e9c(data_ov054_02170260);
+    func_ov054_02165e9c(func_ov054_02170260_inline());
     AdvanceNormalState();
     func_ov054_02164744();
     func_ov000_0209adb0(2);

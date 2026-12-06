@@ -31,7 +31,7 @@ public:
     virtual BOOL KnockBackOrNudgeHeavy(UnkStruct_020391e8 *a);
     virtual BOOL TryKnockBackHeavy(UnkStruct_020391e8 *a, s32 b);
     virtual BOOL TryKnockBackLight(UnkStruct_020391e8 *a);
-    virtual BOOL TryCarryObject(UnkStruct_021284e8 *a);
+    virtual BOOL TryCarryObject(UnkStruct_020986e0 *a);
     virtual BOOL func_v32(UnkStruct_020986e0 *a);
     virtual BOOL func_v33();
     virtual BOOL func_v34(UnkStruct_020986e0 *a);
