@@ -127,15 +127,16 @@ void func_02046818(u16 a) {
     data_020851fc = a;
 }
 
-u32 func_02046828(u32 a) {
+u8 *func_02046828(u32 a) {
     u32 r = func_02049cb8(a);
+    u8 *p;
 
     if (r != 0 && r != 1) {
-        r = (u32)func_02049b20(a);
-        if (r == 0) {
+        p = func_02049b20(a);
+        if (p == 0) {
             return 0;
         }
-        return r;
+        return p;
     }
     return 0;
 }
@@ -151,15 +152,16 @@ void *func_02046860(void) {
     return 0;
 }
 
-u32 func_0204688c(u32 a) {
+u8 *func_0204688c(u32 a) {
     u32 r = func_02049cb8(a);
+    u8 *p;
 
     if (r != 0 && r != 1) {
-        r = (u32) func_02049c84(a);
-        if (r == 0) {
+        p = func_02049c84(a);
+        if (p == 0) {
             return 0;
         }
-        return r;
+        return p;
     }
     return 0;
 }

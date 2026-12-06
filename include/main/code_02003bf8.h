@@ -31,11 +31,6 @@ struct Unk02003bf8E {
     /* 8 */ Unk02003bf8B mEntries[1];
 };
 
-struct Unk02003bf8F {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-};
-
 struct Unk02003bf8C {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
@@ -69,7 +64,7 @@ u32 func_0200693c(void);
 void *func_0200869c(u32 a);
 void func_020087c0(void *a);
 
-void func_02004564(void *a, Unk02003bf8E *b, void *c);
+void func_02004564(Unk02055978 *a, Unk02003bf8E *b, void *c);
 void func_0200429c(Unk02003bf8D *out, s32 idx);
 void func_0200421c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);
 void func_0200419c(s32 idx, void *a, s32 b, u8 c, u8 d, s32 e, u16 f, void *g, u8 h, s32 dx, s32 dy);

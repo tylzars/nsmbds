@@ -58,7 +58,7 @@ void func_020045ec(void);
 void func_020046d8(void);
 void func_02023c54(void);
 void func_02023c78(void);
-void func_02005ea8(u32 a, u32 b, u32 c);
+void func_02005ea8(u32 a, void *b, u32 c);
 void func_02005eb0(void);
 void func_020061e4(void);
 

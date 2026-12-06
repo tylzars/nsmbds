@@ -159,10 +159,10 @@ BOOL UnkStruct_02162628::func_ov054_021624bc() {
         v2.x = func_ov000_020be490() << 12;
         v2.y = -(data_ov000_020cad8c[0] + 0x20000);
         v2.z = 0x200000;
-        mUnk_04.func_0200abc4((Unk0200abc4 *) &v2, (s32) &mUnk_30, 0x60000, 0x40);
+        mUnk_04.func_0200abc4(&v2, (s32) &mUnk_30, 0x60000, 0x40);
         return 0;
     }
-    if (mUnk_04.func_0200ab24((Unk0200abc4 *) &mUnk_30) != 0) {
+    if (mUnk_04.func_0200ab24(&mUnk_30) != 0) {
         return 1;
     }
     return 0;

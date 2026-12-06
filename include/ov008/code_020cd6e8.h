@@ -63,7 +63,7 @@ typedef struct Unk020e77a4 {
 extern Unk020e77a4 data_ov008_020e77a4[][2];
 
 extern const s32 data_ov008_020e2d3c[];
-extern s32 data_ov008_020e650c[];
+extern u32 data_ov008_020e650c[];
 extern u8 data_ov008_020e5cc8[][2];
 extern s32 data_ov008_020e64ec[][2];
 extern s32 data_ov008_020e8794[][16];

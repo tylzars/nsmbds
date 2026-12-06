@@ -215,7 +215,7 @@ public:
 };
 
 struct Unk0200b44cA {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ Unk0200bed4A *mUnk_00;
     /* 04 */ s32 mFrameCount;
     /* 08 */ u32 mUnk_08;
 };

@@ -37,7 +37,7 @@ const Unk020e4198 data_ov008_020e4198[105] = {
     {0x496, "W8_05", 0, 7, 7},  {0x497, "W8_06", 0, 7, 8},  {0x498, "W8_07", 0, 7, 9},  {0x499, "W8_08", 0, 7, 10},
     {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
     {0x49e, "W8_S2", 0, 7, 12}};
-Unk020ee214 *data_ov008_020ee214 = (Unk020ee214 *) 1;
+s32 data_ov008_020ee214 = 1;
 s32 data_ov008_020ee210 = 0x69;
 Unk0204c9a4W data_ov008_020ee2c8 = {{(UnkStruct_0201325c * (*) (void) ) func_ov008_020e236c, 0x13a, 0x131}, NULL};
 u8 data_ov008_020f146c __attribute__((aligned(4)));
@@ -187,7 +187,7 @@ void UnkStruct_020e1120::func_ov008_020e1560() {
 BOOL UnkStruct_020e1120::func_ov008_020e14ac() {
     mUnk_186 = 1;
     mUnk_192 = 0;
-    mUnk_190 = 0x3f48 - ((s32) data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
+    mUnk_190 = 0x3f48 - (data_ov008_020ee214 + 0x41) * data_ov008_020ee210;
     func_ov008_020e17e8(0x4a0);
     func_ov008_020e1e50(mUnk_58, data_ov008_020e418c, func_ov008_020e17b4(), 0x10000, func_ov008_020e17b4() + 0x10000,
                         0x200);
@@ -216,9 +216,9 @@ BOOL UnkStruct_020e1120::func_ov008_020e1378() {
     mUnk_150.func_02018c74(0, 0x40000000, 0, 1);
     mUnk_150.func_02018c3c(mUnk_194);
     if (mUnk_192 < mUnk_190) {
-        mUnk_17c = (s32) data_ov008_020ee214 + 1;
+        mUnk_17c = data_ov008_020ee214 + 1;
     } else {
-        mUnk_17c = (s32) data_ov008_020ee214;
+        mUnk_17c = data_ov008_020ee214;
     }
     if (mUnk_17e == 104) {
         mUnk_17c = mUnk_17c << 1;

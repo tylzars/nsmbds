@@ -52,41 +52,41 @@ void func_ov000_020bd504(void) {
     func_02009c64(0x785, 0);
     func_02009c64(0x784, 0);
     data_ov000_020cbfd4 = (u32 *) func_02009c64(0x786, 1);
-    data_ov000_020cbfc8 = (Unk020cbfc8 *) func_02009acc(0x786);
-    data_ov000_020cbfdc = (Unk020cbfdc *) func_02009c64(0x75a, 1);
-    data_ov000_020cbfe0 = (Unk020cbfe0 *) func_02009acc(0x75a);
+    data_ov000_020cbfc8 = func_02009acc(0x786);
+    data_ov000_020cbfdc = (u32 *) func_02009c64(0x75a, 1);
+    data_ov000_020cbfe0 = func_02009acc(0x75a);
 }
 
 void func_ov000_020bd474(void) {
     func_02009c64(0x79b, 0);
     func_02009c64(0x79a, 0);
     data_ov000_020cbff0 = (u32 *) func_02009c64(0x79c, 1);
-    data_ov000_020cbfcc = (Unk020cbfcc *) func_02009acc(0x79c);
+    data_ov000_020cbfcc = func_02009acc(0x79c);
     data_ov000_020cbfd8 = (u32 *) func_02009c64(0x775, 1);
-    data_ov000_020cbfd0 = (Unk020cbfd0 *) func_02009acc(0x775);
+    data_ov000_020cbfd0 = func_02009acc(0x775);
 }
 
 void func_ov000_020bd3e8(void) {
     func_02009c64(0x77e, 0);
     func_02009c64(0x77d, 0);
     data_ov000_020cbfd4 = (u32 *) func_02009c64(0x77f, 0);
-    data_ov000_020cbfc8 = (Unk020cbfc8 *) func_02009af0(0x77f);
-    data_ov000_020cbfdc = (Unk020cbfdc *) func_02009c64(0x780, 0);
-    data_ov000_020cbfe0 = (Unk020cbfe0 *) func_02009af0(0x780);
+    data_ov000_020cbfc8 = func_02009af0(0x77f);
+    data_ov000_020cbfdc = (u32 *) func_02009c64(0x780, 0);
+    data_ov000_020cbfe0 = func_02009af0(0x780);
 }
 
 void func_ov000_020bd364(void) {
     data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x785);
     data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x784);
-    MIi_CpuCopyFast(data_ov000_020cbfd4, (u32 *) HW_DB_OBJ_VRAM, (u32) data_ov000_020cbfc8);
-    MIi_CpuCopyFast((u32 *) data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, (u32) data_ov000_020cbfe0);
+    MIi_CpuCopyFast(data_ov000_020cbfd4, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfc8);
+    MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }
 
 void func_ov000_020bd2e0(void) {
     data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x79b);
     data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x79a);
-    MIi_CpuCopyFast(data_ov000_020cbff0, (u32 *) HW_DB_OBJ_VRAM, (u32) data_ov000_020cbfcc);
-    MIi_CpuCopyFast(data_ov000_020cbfd8, (u32 *) HW_DB_OBJ_PLTT, (u32) data_ov000_020cbfd0);
+    MIi_CpuCopyFast(data_ov000_020cbff0, (u32 *) HW_DB_OBJ_VRAM, data_ov000_020cbfcc);
+    MIi_CpuCopyFast(data_ov000_020cbfd8, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfd0);
 }
 
 void func_ov000_020bd240(void) {
@@ -94,7 +94,7 @@ void func_ov000_020bd240(void) {
     data_0208588c[1] = (Unk02003bf8E *) func_02009cb4(0x77e);
     data_02085884[1] = (Unk02055a0c *) func_02009cb4(0x77d);
     GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
-    MIi_CpuCopyFast((u32 *) data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, (u32) data_ov000_020cbfe0);
+    MIi_CpuCopyFast(data_ov000_020cbfdc, (u32 *) HW_DB_OBJ_PLTT, data_ov000_020cbfe0);
 }
 
 void func_ov000_020bd1c0(void *a, s32 b) {

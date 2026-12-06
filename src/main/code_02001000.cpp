@@ -113,7 +113,7 @@ void func_020013c8(void) {
             data_02088850[b].mUnk_00 = c->mUnk_00;
             d->mUnk_01 = c->mUnk_01;
             d->mUnk_02 = c->mUnk_02;
-            MI_CpuCopy8((const void *) func_02046828(b), &data_02088850[b].mUnk_16, 6);
+            MI_CpuCopy8(func_02046828(b), &data_02088850[b].mUnk_16, 6);
             data_02088850[b].mUnk_1d = 1;
             a++;
         } else {

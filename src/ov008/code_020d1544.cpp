@@ -89,12 +89,11 @@ BOOL func_ov008_020d20ac(void) {
     return 1;
 }
 
-void func_ov008_020d2024(u8 *a, s32 b) {
-    s32 *p = (s32 *) (a + b * 16);
+void func_ov008_020d2024(UnkStruct_020d2264 *a, s32 b) {
     UnkStruct_02039208 v1;
-    v1.x = p[0x7ba];
-    v1.y = p[0x7bb];
-    v1.z = p[0x7bc];
+    v1.x = a->mUnk_1ee4[b].x;
+    v1.y = a->mUnk_1ee4[b].y;
+    v1.z = a->mUnk_1ee4[b].z;
     if (b == 3) {
         v1.z = v1.z - 0x2d000;
         s32 c = 0x2f000;

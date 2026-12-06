@@ -35,11 +35,6 @@ typedef struct Unk020d23b4 {
     /* ae */ u8 pad_ae[2];
 } Unk020d23b4;
 
-typedef struct Unk020d23b4B {
-    /* 00 */ u8 pad_00[0x58];
-    /* 58 */ NNSG3dResMdl *mUnk_58;
-} Unk020d23b4B;
-
 typedef struct Unk020d2264C {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -142,7 +137,7 @@ public:
     /* 120 */ UnkStruct_020dda80 mUnk_120[2];
     /* 8d0 */ Unk020d2264D mUnk_8d0[2];
     /* c00 */ UnkStruct_02019948 mUnk_c00;
-    /* c90 */ Unk020d23b4B *mUnk_c90;
+    /* c90 */ UnkStruct_02019948 *mUnk_c90;
     /* c94 */ UnkStruct_02018c3c mUnk_c94;
     /* cc0 */ UnkStruct_02018c3c mUnk_cc0;
     /* cec */ UnkStruct_02018c3c mUnk_cec;

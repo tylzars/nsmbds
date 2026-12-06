@@ -343,9 +343,9 @@ void UnkStruct_0216d168::func_ov054_02155938(s32 a) {
             return;
         }
         if (mUnk_4fc[a] == 2) {
-            ((UnkStruct_021284e8 *) v1)->func_ov011_0212be70(mUnk_4c4[a], 0, 0, 1, 0);
+            v1->func_ov011_0212be70(mUnk_4c4[a], 0, 0, 1, 0);
         } else {
-            ((UnkStruct_021284e8 *) v1)->func_ov011_0212be70(mUnk_4c4[a], 0, 1, 1, 0);
+            v1->func_ov011_0212be70(mUnk_4c4[a], 0, 1, 1, 0);
         }
         v1->mUnk_b4 = 0;
         mUnk_4fc[a] = 0;

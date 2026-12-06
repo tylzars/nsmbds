@@ -6,20 +6,20 @@
 
 UnkStruct_02017768 *data_0208adbc;
 
-static inline void *func_02017a90_inline1() {
-    return (void *) HW_OBJ_VRAM;
+static inline u8 *func_02017a90_inline1() {
+    return (u8 *) HW_OBJ_VRAM;
 }
 
-static inline void *func_02017a90_inline2() {
-    return (void *) HW_DB_OBJ_VRAM;
+static inline u8 *func_02017a90_inline2() {
+    return (u8 *) HW_DB_OBJ_VRAM;
 }
 
 static inline void *func_02017a90_inline3(u32 a) {
-    return (u8 *) func_02017a90_inline1() + a;
+    return func_02017a90_inline1() + a;
 }
 
 static inline void *func_02017a90_inline4(u32 a) {
-    return (u8 *) func_02017a90_inline2() + a;
+    return func_02017a90_inline2() + a;
 }
 
 UnkStruct_02018160::UnkStruct_02018160() {

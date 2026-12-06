@@ -19,6 +19,6 @@ extern s32 data_02088b60;
 extern s32 data_02088b54;
 extern s32 data_02088b58;
 extern u32 data_02088b8c[2];
-extern u32 data_02088b94[4];
+extern s32 data_02088b94[4];
 extern s32 data_02088ba4[4];
 extern u8 data_02088bb4[32];

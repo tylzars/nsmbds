@@ -229,7 +229,7 @@ BOOL func_ov054_021634f4(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
             a->mUnk_a6 |= 2;
             return 1;
         }
-        ((UnkStruct_020986e0 *) v1)->func_v25(v2, 0, 0x4000, 0);
+        v1->func_v25(v2, 0, 0x4000, 0);
     } else if (v1->mUnk_11c == 2) {
         if (v1->mUnk_0c == 0xf0 || v1->mUnk_0c == 0x95) {
             s32 v3 = v2->func_ov054_02162be0(a);

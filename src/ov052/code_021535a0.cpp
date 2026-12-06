@@ -384,7 +384,7 @@ void UnkStruct_0215ae64::func_ov052_02154c9c() {
 
     } else {
         i = (&data_02087650[0]);
-        g = *((volatile u16 *) (&i->mPressedBits));
+        g = i->mPressedBits;
         if ((g & 1) != 0) {
             if (f == 4) {
                 mUnk_64 = 17;
@@ -981,7 +981,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
         a = data_ov052_0215c8a0[1];
         b = data_ov052_0215c8a0[0];
     }
-    u16 *p = (u16 *) ((u8 *) G2S_GetBG2ScrPtr() + 0x840);
+    u16 *p = (u16 *) G2S_GetBG2ScrPtr() + 0x420;
     s32 i;
     s32 j;
     s32 k;
@@ -995,7 +995,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
         p += 3;
     }
     s32 c = data_ov052_0215aee8[data_ov052_0215c894];
-    p = (u16 *) ((u8 *) G2S_GetBG2ScrPtr() + 0x840) + c * 3;
+    p = (u16 *) G2S_GetBG2ScrPtr() + 0x420 + c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;
@@ -1006,7 +1006,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
         }
         p += 3;
     }
-    p = (u16 *) ((u8 *) G2S_GetBG2ScrPtr() + 0x87a);
+    p = (u16 *) G2S_GetBG2ScrPtr() + 0x43d;
     for (i = 0; i < b; i++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;
@@ -1018,7 +1018,7 @@ void UnkStruct_0215ae64::func_ov052_02153780() {
         p -= 3;
     }
     c = data_ov052_0215aee8[data_ov052_0215c894];
-    p = (u16 *) ((u8 *) G2S_GetBG2ScrPtr() + 0x87a) - c * 3;
+    p = (u16 *) G2S_GetBG2ScrPtr() + 0x43d - c * 3;
     for (; c < 3; c++) {
         for (j = 0; j < 3; j++) {
             u16 *q = p + j * 32;

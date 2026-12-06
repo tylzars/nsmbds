@@ -346,14 +346,14 @@ void func_020090d0(const s32 *a) {
 void func_02009084(void) {
     u32 i;
     Unk0203a6c0 *p;
-    u32 z;
+    void *z;
 
     p = data_0203a6c0;
     z = 0;
     for (i = 0; i < 48; i++, p++) {
         if (p->mUnk_14 == 0 && p->mUnk_00 != 0) {
             func_02009288(p->mUnk_00, p->mUnk_04);
-            p->mUnk_00 = (void *) z;
+            p->mUnk_00 = z;
         }
     }
 }

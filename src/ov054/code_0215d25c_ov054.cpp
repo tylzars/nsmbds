@@ -149,7 +149,7 @@ void func_ov054_0215d77c(NNSG3dRS *a) {
     }
     a->mJntAnmResult->mFlag = a->mJntAnmResult->mFlag & ~2;
     func_020446f4(&data_0208b6e8, v1->mUnk_590);
-    func_0200b26c((s32 *) &data_0208b6e8, (s32 *) &a->mJntAnmResult->mRot);
+    func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
 void UnkStruct_0215d25c::func_ov054_0215d7e8(void *a) {

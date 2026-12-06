@@ -47,7 +47,7 @@ void func_0200b758(Unk0200b758 *a, s32 b) {
     u32 i;
     s32 d;
     n = a->mUnk_08;
-    p = (Unk0200bed4A **) a->mUnk_04;
+    p = a->mUnk_04;
     d = a->mUnk_0c;
     for (i = 0; i < n; i++, p++) {
         e = *p;
@@ -184,9 +184,9 @@ s32 UnkStruct_0200b39c::func_0200b44c() {
 }
 
 void UnkStruct_0200b39c::func_0200b3f4(s32 a, s32 b, u8 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200d578((Unk0200bed4A *) mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (Unk0200c600 *) h, i);
+    func_0200d578(mTable[mTableIndex].mUnk_00, a, b, c, d, e, f, g, (Unk0200c600 *) h, i);
 }
 
 void UnkStruct_0200b39c::func_0200b39c(s32 a, s32 b, s32 c, u8 d, u8 e, UnkStruct_020391e8 *f, u16 g, void *h, u8 i) {
-    func_0200c600((Unk0200bed4A *) mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
+    func_0200c600(mTable[mTableIndex].mUnk_00, a, b, c, d, e, (s32 *) f, g, (Unk0200c600 *) h, i);
 }

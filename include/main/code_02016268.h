@@ -44,8 +44,8 @@ public:
     BOOL func_02016d70();
     BOOL func_02016dc8();
     bool func_02016e98();
-    void func_02016f68(void *a, u32 *b);
-    bool func_02016fd4(UnkStruct_02016614 *a, void *b, u32 *c);
+    void func_02016f68(void *a, s32 *b);
+    bool func_02016fd4(UnkStruct_02016614 *a, void *b, s32 *c);
 
     /* 04 */ s32 mUnk_04;
     /* 08 */ u32 mUnk_08;

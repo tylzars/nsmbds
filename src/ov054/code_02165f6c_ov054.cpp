@@ -12,7 +12,7 @@ static inline u16 func_ov054_021665f0_inline(Unk0217199c *a) {
 
 void Unk0217199cA::func_ov054_021668d0() {
     s32 *v1 = &mUnk_000[0];
-    s32 *v2 = (s32 *) &mUnk_100;
+    s32 *v2 = &mUnk_000[64];
     do {
         *v1 -= *v1 >> 4;
         v1++;
@@ -87,7 +87,7 @@ void Unk0217199c::func_ov054_021665f0(s32 b) {
 void Unk0217199c::func_ov054_02166594() {
     Unk0217199cB *v3 = &mUnk_8c0;
     s32 *v1 = &v3->mUnk_000[0];
-    s32 *v4 = (s32 *) &v3->mUnk_380;
+    s32 *v4 = &v3->mUnk_000[224];
     do {
         s32 v2 = *v1;
         if (v2 > 0x40000) {
@@ -114,7 +114,7 @@ void Unk0217199c::func_ov054_02166504(UnkStruct_02018b68 *b, u32 c) {
     do {
         v2->func_ov054_021667c8(v1);
         v2++;
-    } while (v2 < (Unk0217199cA *) &mUnk_8c0);
+    } while (v2 < &mUnk_000[8]);
     mUnk_c78 = 0;
     mUnk_c7a = 0;
     mUnk_c7c = 0;
@@ -224,7 +224,7 @@ void Unk0217199cB::func_ov054_02166154() {
     }
     mUnk_3ac = mUnk_3ad;
     u32 *v1 = mUnk_3a8 + 1;
-    if (v1 == (u32 *) &mUnk_3a8) {
+    if (v1 == &mUnk_388[8]) {
         v1 = &mUnk_388[0];
     }
     mUnk_3a8 = v1;

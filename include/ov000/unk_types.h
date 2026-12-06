@@ -152,24 +152,19 @@ extern Unk020cad48 *data_ov000_020cad48;
 
 extern u8 *data_ov000_020cad4c;
 
-typedef struct Unk020cbfc8 Unk020cbfc8;
-extern Unk020cbfc8 *data_ov000_020cbfc8;
+extern u32 data_ov000_020cbfc8;
 
-typedef struct Unk020cbfcc Unk020cbfcc;
-extern Unk020cbfcc *data_ov000_020cbfcc;
+extern u32 data_ov000_020cbfcc;
 
-typedef struct Unk020cbfd0 Unk020cbfd0;
-extern Unk020cbfd0 *data_ov000_020cbfd0;
+extern u32 data_ov000_020cbfd0;
 
 extern u32 *data_ov000_020cbfd4;
 
 extern u32 *data_ov000_020cbfd8;
 
-typedef struct Unk020cbfdc Unk020cbfdc;
-extern Unk020cbfdc *data_ov000_020cbfdc;
+extern u32 *data_ov000_020cbfdc;
 
-typedef struct Unk020cbfe0 Unk020cbfe0;
-extern Unk020cbfe0 *data_ov000_020cbfe0;
+extern u32 data_ov000_020cbfe0;
 
 typedef struct Unk020cbfe8 Unk020cbfe8;
 extern Unk020cbfe8 *data_ov000_020cbfe8;

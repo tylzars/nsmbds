@@ -126,7 +126,7 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
     s32 v4;
     Unk02087fe0 *p;
     u16 v11;
-    s32 v1[8];
+    Unk0200ace4 v1[2];
     u32 v9;
     s32 y;
 
@@ -134,7 +134,7 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
         return 0;
     }
     k = (s32) (d & 0x30) >> 4;
-    func_0200b8a4((Unk0200ace4 *) g, (Unk0200ace4 *) v1);
+    func_0200b8a4((Unk0200ace4 *) g, v1);
     v2 = FX_Div(0x1000, g[3]);
     if (v2 < 0) {
         v2 = -v2;
@@ -145,10 +145,10 @@ BOOL func_0200bed4(Unk0200bed4A *a, s32 b, s32 c, u32 d, u8 e, u8 f, s32 *g, u8 
     }
     v11 = data_020876f8 / 4;
     p = &data_02087fe0[data_020876f8];
-    p[0].mUnk_06 = v1[0] >> 4;
-    p[1].mUnk_06 = v1[1] >> 4;
-    p[2].mUnk_06 = v1[2] >> 4;
-    p[3].mUnk_06 = v1[3] >> 4;
+    p[0].mUnk_06 = v1[0].mUnk_00 >> 4;
+    p[1].mUnk_06 = v1[0].mUnk_04 >> 4;
+    p[2].mUnk_06 = v1[0].mUnk_08 >> 4;
+    p[3].mUnk_06 = v1[0].mUnk_0c >> 4;
     data_020876f8 += 4;
 
     do {

@@ -128,7 +128,7 @@ void func_020123d8(void) {
         }
     }
     func_0204e924();
-    func_0204db48((s32 *) data_02088b94);
+    func_0204db48(data_02088b94);
     func_02011f5c();
 }
 

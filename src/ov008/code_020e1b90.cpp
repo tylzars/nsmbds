@@ -202,7 +202,7 @@ void func_ov008_020e2124(void) {
 
 void func_ov008_020e2184(s32 a) {
     data_ov008_020ee210 = a;
-    data_ov008_020ee214 = (Unk020ee214 *) (_u32_div_f(0x3f48, a) - 0x41);
+    data_ov008_020ee214 = _u32_div_f(0x3f48, a) - 0x41;
 }
 
 void func_ov008_020e21c0(s32 a) {

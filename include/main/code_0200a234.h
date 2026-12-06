@@ -19,13 +19,6 @@ struct Unk0200ace4 {
     /* 0c */ s32 mUnk_0c;
 };
 
-struct Unk0200abc4 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
 struct Unk0201e1d4C;
 
 struct Unk0208b168 {
@@ -169,8 +162,8 @@ class UnkStruct_0200abc4 {
 public:
     UnkStruct_0200abc4();
     ~UnkStruct_0200abc4();
-    BOOL func_0200ab24(Unk0200abc4 *a);
-    void func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d);
+    BOOL func_0200ab24(UnkStruct_02039208 *a);
+    void func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 d);
 
     /* 00 */ UnkStruct_02039208 mUnk_00;
     /* 10 */ s32 mUnk_10;

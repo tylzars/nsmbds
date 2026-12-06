@@ -76,17 +76,12 @@ public:
 extern void (UnkStruct_020db204::*data_ov008_020ee79c[])();
 extern void (UnkStruct_020db204::*data_ov008_020ee7bc[])();
 
-class Unk020daaacC : public Vec3 {
-public:
-    virtual ~Unk020daaacC();
-};
-
 class UnkStruct_020dc13c {
 public:
     UnkStruct_020dc13c();
     virtual ~UnkStruct_020dc13c();
     void func_ov008_020dbdd0();
-    void func_ov008_020dbdf8(MtxFx43 *a, Unk020daaacC *b, UnkStruct_02039208 *c);
+    void func_ov008_020dbdf8(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c);
     BOOL func_ov008_020dbfe0(s32 a);
     void func_ov008_020dbd60(s32 b);
 
@@ -334,8 +329,7 @@ extern u8 data_ov008_020f15b0;
 
 extern u8 data_ov008_020f15b4;
 
-typedef struct Unk020ee214 Unk020ee214;
-extern Unk020ee214 *data_ov008_020ee214;
+extern s32 data_ov008_020ee214;
 
 typedef struct Unk020ee3b4 {
     /* 00 */ u8 mUnk_00;

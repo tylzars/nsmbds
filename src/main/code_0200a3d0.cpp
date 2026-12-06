@@ -78,15 +78,15 @@ UnkStruct_0200abc4::~UnkStruct_0200abc4() {}
 
 UnkStruct_0200abc4::UnkStruct_0200abc4() {}
 
-void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
-    UnkStruct_02039208 t = func_02045b90((UnkStruct_02039208 *) a, (Vec3 *) (b + 4));
+void UnkStruct_0200abc4::func_0200abc4(UnkStruct_02039208 *a, s32 b, s32 c, s32 d) {
+    UnkStruct_02039208 t = func_02045b90(a, (Vec3 *) (b + 4));
     s32 r;
     s32 v;
 
     mUnk_28 = 0;
-    mUnk_00.x = a->mUnk_04;
-    mUnk_00.y = a->mUnk_08;
-    mUnk_00.z = a->mUnk_0c;
+    mUnk_00.x = a->x;
+    mUnk_00.y = a->y;
+    mUnk_00.z = a->z;
     mUnk_14 = c;
     mUnk_18 = 0;
     mUnk_24 = d;
@@ -104,15 +104,15 @@ void UnkStruct_0200abc4::func_0200abc4(Unk0200abc4 *a, s32 b, s32 c, s32 d) {
     mUnk_1c = v;
 }
 
-BOOL UnkStruct_0200abc4::func_0200ab24(Unk0200abc4 *a) {
+BOOL UnkStruct_0200abc4::func_0200ab24(UnkStruct_02039208 *a) {
     s32 r;
     if (mUnk_28 < mUnk_24) {
         mUnk_28++;
         r = (s32) (((s64) (mUnk_28 * (mUnk_24 - mUnk_28) << 1 << 11) * mUnk_10 + 0x800) >> 12);
-        func_020434d8(&a->mUnk_04, mUnk_00.x, mUnk_1c);
-        a->mUnk_08 -= mUnk_18;
-        func_020434d8(&a->mUnk_08, mUnk_00.y, mUnk_20);
-        a->mUnk_08 += r;
+        func_020434d8(&a->x, mUnk_00.x, mUnk_1c);
+        a->y -= mUnk_18;
+        func_020434d8(&a->y, mUnk_00.y, mUnk_20);
+        a->y += r;
         mUnk_18 = r;
         return 0;
     }

@@ -20,16 +20,6 @@ typedef struct UnkStruct_02005eb0 {
     /* 0x02 */ u16 mUnk_02;
 } UnkStruct_02005eb0;
 
-typedef struct UnkStruct_020942b4_B {
-    /* 0x00 */ u8 pad_00[0x68];
-    /* 0x68 */ struct UnkStruct_020942b4_B *mUnk_68;
-    /* 0x6c */ u32 mUnk_6c;
-    /* 0x70 */ u8 pad_70[0x20];
-    /* 0x90 */ u32 mUnk_90;
-    /* 0x94 */ u32 mUnk_94;
-    /* 0x98 */ u32 mUnk_98;
-} UnkStruct_020942b4_B;
-
 typedef struct UnkStruct_02085aa4 {
     /* 0x00 */ u32 mUnk_00;
     /* 0x04 */ s32 mUnk_04;

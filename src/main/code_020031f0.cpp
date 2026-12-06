@@ -40,7 +40,7 @@ s32 UnkStruct_020031f0::func_v6() {
     s32 s;
     s32 f;
     s32 i;
-    u8 *p;
+    Unk02088850 *p;
 
     if (data_02039678 != 0) {
         mUnk_64.func_02003ed8();
@@ -86,11 +86,11 @@ s32 UnkStruct_020031f0::func_v6() {
                 func_0200e7b8(0);
                 func_0200e748();
                 func_0201e00c();
-                p = (u8 *) data_02088850;
-                if (p[0x1d] == 0) {
+                p = data_02088850;
+                if (p->mUnk_1d == 0) {
                     p = NULL;
                 }
-                func_02016438(&data_0208adcc, p + 2, p[1]);
+                func_02016438(&data_0208adcc, &p->mUnk_02, p->mUnk_01);
                 data_02088f48.mUnk_00.mUnk_5c4 = 0;
                 data_02088f48.mUnk_00.mUnk_5a4 = -16;
                 func_020131fc(5, 0);

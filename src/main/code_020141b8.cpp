@@ -226,7 +226,7 @@ UnkStruct_020170ac::UnkStruct_020170ac() {
 
 UnkStruct_020170ac::~UnkStruct_020170ac() {}
 
-bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, u32 *c) {
+bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, s32 *c) {
     bool r;
 
     func_02016f68(b, c);
@@ -246,7 +246,7 @@ bool UnkStruct_020170ac::func_02016fd4(UnkStruct_02016614 *a, void *b, u32 *c) {
     return r;
 }
 
-void UnkStruct_020170ac::func_02016f68(void *a, u32 *b) {
+void UnkStruct_020170ac::func_02016f68(void *a, s32 *b) {
     mUnk_04 = *b;
     MI_CpuFill8(&mUnk_08, 0, 4);
     mUnk_0c = 0;
@@ -634,7 +634,7 @@ u32 func_020161e4(UnkStruct_020170ac *a, UnkStruct_02016614 *b, void *c, s32 *d)
     u32 r = 0;
     u32 n = b->func_v6();
     MI_CpuFill8(b->func_v7(), r, n);
-    if (a->func_02016fd4(b, c, (u32 *) d) != 0) {
+    if (a->func_02016fd4(b, c, d) != 0) {
         r = 1;
     }
     return r;
@@ -847,8 +847,8 @@ void UnkStruct_02015ec0::func_02015a00() {
     func_02016818(mUnk_18->mUnk_1664[3].func_v7());
 }
 
-Unk02015258 *func_0201596c(void *a, u32 b, s32 c, s32 d, void *e, s32 *f) {
-    Unk02015258 *p = ((UnkStruct_020148b4 *) a)->func_02015258();
+Unk02015258 *func_0201596c(UnkStruct_020148b4 *a, u32 b, s32 c, s32 d, void *e, s32 *f) {
+    Unk02015258 *p = a->func_02015258();
     if (p != 0) {
         u32 r = 0;
         func_02016000(p, b, c, d, func_02014ac0());

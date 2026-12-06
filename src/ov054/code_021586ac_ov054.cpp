@@ -247,18 +247,18 @@ BOOL UnkStruct_0216d9f4::func_ov054_02158d3c() {
             }
             if (v4 >= 0) {
                 UnkStruct_021284e8 *v5 = func_02020608(v4);
-                Unk0209a23c *v6 = (Unk0209a23c *) &v5->mUnk_cc;
+                UnkStruct_02039208 *v6 = &v5->mUnk_cc;
                 s32 v7;
                 if (mUnk_4b4 != 0) {
                     v7 = -0x3000;
                 } else {
                     v7 = 0x3000;
                 }
-                v6->mUnk_04 = v7;
+                v6->x = v7;
                 v5->mUnk_b4 = v7;
-                s32 v8 = v6->mUnk_0c;
-                s32 v9 = v6->mUnk_08;
-                s32 v10 = v6->mUnk_04;
+                s32 v8 = v6->z;
+                s32 v9 = v6->y;
+                s32 v10 = v6->x;
                 v5->mUnk_cc.x = v10;
                 v5->mUnk_cc.y = v9;
                 v5->mUnk_cc.z = v8;

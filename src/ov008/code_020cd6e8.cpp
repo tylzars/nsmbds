@@ -301,7 +301,7 @@ extern Unk020ee424A data_ov008_020e64ac[5];
 extern Unk020ee424A data_ov008_020e64c0[5];
 extern void *data_ov008_020e64d4[6];
 extern s32 data_ov008_020e64ec[4][2];
-extern s32 data_ov008_020e650c[10];
+extern u32 data_ov008_020e650c[10];
 extern Unk020ee3fc data_ov008_020e6534[3];
 extern Unk020ee3fc data_ov008_020e6564[3];
 extern Unk020ee3fc data_ov008_020e6594[3];
@@ -532,7 +532,7 @@ Unk020ee424A data_ov008_020e64c0[5] = {
 void *data_ov008_020e64d4[6] = {
     0, data_ov054_0216e764, data_ov054_0216e72c, data_ov054_0216e76c, data_ov054_0216e784, data_ov054_0216e77c};
 s32 data_ov008_020e64ec[4][2] = {{14, 13}, {7, 7}, {7, 7}, {8, 8}};
-s32 data_ov008_020e650c[10] = {0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x1d, 0x70};
+u32 data_ov008_020e650c[10] = {0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x1d, 0x70};
 Unk020ee3fc data_ov008_020e6534[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x220000, 0, -0x28000}, {-1}};
 Unk020ee3fc data_ov008_020e6564[3] = {{5, 0x60000, 0, -0x20000}, {10, 0x1a0000, 0, -0x30000}, {-1}};
 Unk020ee3fc data_ov008_020e6594[3] = {{4, 0x20000, 0, -0x22000}, {11, 0x220000, 0, -0x2d000}, {-1}};
@@ -1641,7 +1641,7 @@ s32 UnkStruct_020e67ec::func_v0() {
     reg_G2_BG1OFS = 0;
     reg_G2_BG2OFS = 0;
     reg_G2_BG3OFS = 0;
-    MIi_CpuClearFast(0, (u32 *) G2_GetBG1ScrPtr(), 0x800);
+    MIi_CpuClearFast(0, G2_GetBG1ScrPtr(), 0x800);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4e10;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x4c10;
@@ -1724,7 +1724,7 @@ s32 UnkStruct_020e67ec::func_v0() {
     func_02013188(0x141, this, 0, 0);
     if (e == 0) {
         func_0204dad8(data_02085a50);
-        func_02011bf8((u32 *) data_ov008_020e650c);
+        func_02011bf8(data_ov008_020e650c);
     } else {
         data_ov008_020ee49c.func_ov008_020d1478(2);
     }
@@ -2421,9 +2421,9 @@ u32 func_ov008_020cdec0(void) {
         for (u8 d = 0; d < e; d++) {
             if ((f->mUnk_02 & 2) != 0) {
                 if ((u8) (data_02088bdc.mUnk_138.mUnk_00[c][d] & 0x80) != 0) {
-                    a += ((u8 *) f)[1];
+                    a += f->mUnk_01;
                 }
-                b += ((u8 *) f)[1];
+                b += f->mUnk_01;
             }
             f++;
         }
@@ -2554,7 +2554,7 @@ void func_ov008_020cdbd0(void) {
     s32 d = data_ov008_020e64ec[a][(s64) b];
     Unk02015258 *c = func_ov008_020cdc30(d, (a != 0) ? (1) : (0), data_ov008_020ee3f4);
     if (c != 0) {
-        ((u8 *) c)[0x14e] = 0xb;
+        c->mUnk_14c[2] = 0xb;
     }
 }
 

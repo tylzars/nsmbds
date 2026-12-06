@@ -359,7 +359,7 @@ void func_020061e4(void) {
 
 void func_02005eb0(void) {
     u16 *const b = data_020859ec;
-    UnkStruct_020942b4_B *f;
+    OSThread *f;
     s32 g;
     UnkStruct_02005eb0 a;
     s32 c;
@@ -404,25 +404,25 @@ void func_02005eb0(void) {
         func_020063ac(&a, b + 0x260, data_020859fc);
     }
     g = OS_GetProcMode();
-    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_04;
-    func_02006370(&a, b + 0x40, "ID:%u mode:%02x", f->mUnk_6c, g);
-    func_02006370(&a, b + 0x60, "S:%08x-%08x", f->mUnk_90, f->mUnk_94);
+    f = data_020942b4.mUnk_04;
+    func_02006370(&a, b + 0x40, "ID:%u mode:%02x", f->mId, g);
+    func_02006370(&a, b + 0x60, "S:%08x-%08x", f->mStackTop, f->mStackBottom);
     g = func_02063ed8();
     if (g != 0) {
         func_02006370(&a, b + 0x80, "IrqStkErr%u", g);
         return;
     }
     s32 h = 0;
-    f = (UnkStruct_020942b4_B *) data_020942b4.mUnk_08;
+    f = data_020942b4.mUnk_08;
     while (f != NULL) {
-        h = OS_GetStackStatus((struct OSThread *) f);
+        h = OS_GetStackStatus(f);
         if (h != 0) {
             break;
         }
-        f = f->mUnk_68;
+        f = f->mNext;
     }
     if (f == NULL) {
         return;
     }
-    func_02006370(&a, b + 0x80, "StkErr%u:%u:%x", h, f->mUnk_6c, f->mUnk_98);
+    func_02006370(&a, b + 0x80, "StkErr%u:%u:%x", h, f->mId, f->mStackWarningOffset);
 }

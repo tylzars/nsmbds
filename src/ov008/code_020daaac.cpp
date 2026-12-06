@@ -557,7 +557,7 @@ void UnkStruct_020dc13c::func_ov008_020dbdd0() {
     mUnk_168.func_02018c54();
 }
 
-void UnkStruct_020dc13c::func_ov008_020dbdf8(MtxFx43 *a, Unk020daaacC *b, UnkStruct_02039208 *c) {
+void UnkStruct_020dc13c::func_ov008_020dbdf8(MtxFx43 *a, UnkStruct_02039208 *b, UnkStruct_02039208 *c) {
     u16 v1 = data_ov008_020e2e54[mUnk_194];
     if (v1 != 0xffff) {
         NNSG3dResMatData *v2 = mUnk_004.func_0201980c(0);

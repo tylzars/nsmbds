@@ -29,7 +29,7 @@ UnkStruct_020a11a8::~UnkStruct_020a11a8() {
 
 s32 UnkStruct_020a11a8::func_v7() {
     mUnk_2c0 = 0;
-    if (((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::func_v7() == 0) {
+    if (UnkStruct_020a0edc::func_v7() == 0) {
         return 0;
     }
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
@@ -49,5 +49,5 @@ void UnkStruct_020a11a8::func_v8(s32 b) {
             mUnk_288.func_0201d730();
         }
     }
-    ((UnkStruct_020a0edc *) this)->UnkStruct_020a0edc::func_v8(b);
+    UnkStruct_020a0edc::func_v8(b);
 }
