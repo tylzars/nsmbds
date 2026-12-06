@@ -81,7 +81,7 @@ public:
     BOOL func_ov034_021449c4();
     BOOL func_ov034_02144a6c(s32 a);
     void func_ov034_02144c08(s32 a);
-    void func_ov034_02144d6c();
+    void CreateEmittersAtOffsetPosition();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Unk0214539cFn *a);
 

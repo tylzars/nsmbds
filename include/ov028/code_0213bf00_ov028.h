@@ -38,7 +38,7 @@ public:
     virtual void NudgeUpLight();
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov028_0213c840(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov028_0213c8d4(void *a);
     BOOL func_ov028_0213c948();
     BOOL func_ov028_0213caac();
@@ -77,7 +77,7 @@ public:
     BOOL func_ov028_02140498();
     void func_ov028_02140590(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     void func_ov028_0214069c(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
-    void func_ov028_02140894();
+    void CreateEmittersAtMidpoint();
     BOOL func_ov028_02140970(s32 a);
     void func_ov028_02140a90(UnkStruct_020986e0 *a);
     void func_ov028_02140bec();
@@ -164,7 +164,7 @@ public:
     /* 5c2 */ u8 pad_5c2[2];
 };
 
-void func_ov028_0213c868(NNSG3dRS *a);
+void WriteKoopaJrNodeRotationY(NNSG3dRS *a);
 
 void ResetFollowXAndHoldTimer(void);
 

@@ -141,7 +141,7 @@ BOOL Dossun::func_ov024_0213dfa8() {
     return TRUE;
 }
 
-void Dossun::func_ov024_0213df50() {
+void Dossun::CreateEmittersAtPosition() {
     if (mUnk_4e4 == 0) {
         func_02022b64(0x1c, &mUnk_5c);
         func_02022b64(0x1d, &mUnk_5c);
@@ -171,7 +171,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 mUnk_4d0.mUnk_00 = 1;
                 mUnk_cc.y = 0;
                 StartShakeOnMatchingSlots(3, mUnk_2be);
-                func_ov024_0213df50();
+                CreateEmittersAtPosition();
                 mUnk_1d0.func_ov000_020ab05c();
             } else {
                 SetCurrentFunc(&data_ov024_0213fab8);
@@ -179,7 +179,7 @@ BOOL Dossun::func_ov024_0213de60() {
                 mUnk_cc.y = 0;
                 if (func_02012398(0x8a, &mUnk_5c) != 0) {
                     StartShakeOnMatchingSlots(3, mUnk_2be);
-                    func_ov024_0213df50();
+                    CreateEmittersAtPosition();
                 }
             }
         }

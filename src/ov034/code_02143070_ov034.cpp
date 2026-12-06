@@ -52,7 +52,7 @@ void Battan::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void Battan::func_ov034_02144d6c() {
+void Battan::CreateEmittersAtOffsetPosition() {
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x + mUnk_120.mUnk_14.mUnk_00;
     v1.z = 0x200000;
@@ -398,7 +398,7 @@ BOOL Battan::func_ov034_02144030() {
         if (mUnk_9c.mUnk_04 >= 0x4000) {
             mUnk_9c.mUnk_04 = 0x4000;
             SetCurrentFunc(&data_ov034_02145504);
-            func_ov034_02144d6c();
+            CreateEmittersAtOffsetPosition();
             func_02012398(0x8a, &mUnk_5c);
         }
         if (mUnk_4fc == 0) {
@@ -551,7 +551,7 @@ BOOL Battan::func_ov034_02143ad0() {
         if (mUnk_9c.mUnk_04 >= 0x4000) {
             mUnk_9c.mUnk_04 = 0x4000;
             SetCurrentFunc(&data_ov034_021454cc);
-            func_ov034_02144d6c();
+            CreateEmittersAtOffsetPosition();
             StartShakeOnMatchingSlots(3, mUnk_2be);
             func_02012398(0x8a, &mUnk_5c);
         }

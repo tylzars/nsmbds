@@ -33,7 +33,7 @@ public:
     void func_ov032_02141fd4();
     void func_ov032_02142dec();
     void func_ov032_02142e88();
-    void func_ov032_021432a8();
+    void RefreshNodeOffsetPositions();
     void func_ov032_02143324();
     BOOL func_ov032_021433c4();
     void func_ov032_02143468();
@@ -64,7 +64,7 @@ public:
     /* 59b */ s8 mCurrentFuncStep;
 };
 
-void func_ov032_0214257c(NNSG3dRS *a);
+void WriteVPakkunNodeRotationX(NNSG3dRS *a);
 
 extern const s16 data_ov032_0214384c[];
 extern const s16 data_ov032_02143850[];

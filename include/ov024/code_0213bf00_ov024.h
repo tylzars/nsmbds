@@ -33,7 +33,7 @@ public:
     virtual void ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov024_0213c520(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov024_0213c5b4(void *a);
     BOOL func_ov024_0213c664();
     BOOL func_ov024_0213c710();
@@ -112,7 +112,7 @@ extern Unk0213f470Fn data_ov024_0213fa88;
 
 extern u8 data_ov011_0212e224[];
 
-void func_ov024_0213c548(NNSG3dRS *a);
+void WriteKaronNodeRotationZ(NNSG3dRS *a);
 BOOL LoadKaronFiles(void);
 UnkStruct_0201325c *func_ov024_0213d7bc(void);
 UnkStruct_0201325c *func_ov024_0213d84c(void);

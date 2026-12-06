@@ -199,7 +199,7 @@ BOOL KoopaJr::func_ov028_02140970(s32 a) {
     return FALSE;
 }
 
-void KoopaJr::func_ov028_02140894() {
+void KoopaJr::CreateEmittersAtMidpoint() {
     UnkStruct_021284e8 *v1 = func_02020608(mUnk_11e);
     UnkStruct_02039208 v2;
     UnkStruct_02039208 v3;
@@ -331,7 +331,7 @@ void KoopaJr::ReactToStomp() {
         mUnk_588 = 0x90;
         func_ov028_02140498();
         func_02012398(0x1af, &mUnk_5c);
-        func_ov028_02140894();
+        CreateEmittersAtMidpoint();
         return;
     }
     if (v1 == 2) {
@@ -418,7 +418,7 @@ void KoopaJr::ReactToGroundPoundDive() {
         func_ov028_02140498();
         func_02012398(0x1af, &mUnk_5c);
         func_02012398(0x14e, &mUnk_5c);
-        func_ov028_02140894();
+        CreateEmittersAtMidpoint();
         return;
     }
     u8 v2 = 0;
@@ -449,7 +449,7 @@ void KoopaJr::ReactToGroundPoundDive() {
     if (func_ov028_02140498() == 0) {
         func_ov000_0209ab90(5, 0, 0x18000, mUnk_11e);
     }
-    func_ov028_02140894();
+    CreateEmittersAtMidpoint();
     mUnk_5b9 = mUnk_5b9 + 1;
 }
 
@@ -1878,7 +1878,7 @@ void KoopaJr::func_ov028_0213c8d4(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov028_0213c868(NNSG3dRS *a) {
+void WriteKoopaJrNodeRotationY(NNSG3dRS *a) {
     if (a->mC[1] != 7) {
         return;
     }
@@ -1894,7 +1894,7 @@ void func_ov028_0213c868(NNSG3dRS *a) {
     func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void KoopaJr::func_ov028_0213c840(NNSG3dSbcCallBackFunc a) {
+void KoopaJr::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
@@ -1912,7 +1912,7 @@ s32 KoopaJr::TryInitOnCreate() {
     if (func_v13(0xc0, data_0208b720) == 0) {
         return FALSE;
     }
-    func_ov028_0213c840(func_ov028_0213c868);
+    SetRenderObjectCallback(WriteKoopaJrNodeRotationY);
     func_ov028_0213c8d4(this);
     mScale.x = 0x1000;
     mScale.y = 0x1000;

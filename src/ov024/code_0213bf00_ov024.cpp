@@ -529,7 +529,7 @@ void Karon::func_ov024_0213c5b4(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov024_0213c548(NNSG3dRS *a) {
+void WriteKaronNodeRotationZ(NNSG3dRS *a) {
     if (a->mC[1] != 3) {
         return;
     }
@@ -545,7 +545,7 @@ void func_ov024_0213c548(NNSG3dRS *a) {
     func_0200b26c(data_0208b6e8.mAxes.mElements, a->mJntAnmResult->mRot.mElements);
 }
 
-void Karon::func_ov024_0213c520(NNSG3dSbcCallBackFunc a) {
+void Karon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
@@ -571,7 +571,7 @@ s32 Karon::TryInitOnCreate() {
         mUnk_378.mUnk_04 = 0x30;
         mUnk_378.mUnk_08 = 0x30;
     } else {
-        func_ov024_0213c520(func_ov024_0213c548);
+        SetRenderObjectCallback(WriteKaronNodeRotationZ);
         func_ov024_0213c5b4(this);
         mScale.x = 0x3000;
         mScale.y = 0x3000;

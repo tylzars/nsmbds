@@ -189,7 +189,7 @@ void VPakkun::func_ov032_02143324() {
     v1.AddDiagonalProjectile(v2, &v3);
 }
 
-void VPakkun::func_ov032_021432a8() {
+void VPakkun::RefreshNodeOffsetPositions() {
     MtxFx43 v1;
     mVPakkunNsbmdAndNsbca.func_0201972c(6, &v1);
     Vec3 v2 = data_ov032_02143870;
@@ -469,7 +469,7 @@ s32 VPakkun::TryInitOnCreate() {
     mUnk_4d0.mUnk_08 = mUnk_5c.y + data_ov032_021438ec[mUnk_598];
     mUnk_596 = mUnk_08 & 1;
     mUnk_594 = 0;
-    mVPakkunNsbmdAndNsbca.func_02019838(func_ov032_0214257c, 0, 6, 2);
+    mVPakkunNsbmdAndNsbca.func_02019838(WriteVPakkunNodeRotationX, 0, 6, 2);
     mVPakkunNsbmdAndNsbca.mUnk_04.mPtrUser = this;
     mUnk_5c.z = -0x100000;
     mScale.x = 0x1000;
@@ -507,7 +507,7 @@ BOOL VPakkun::AdvanceNormalState() {
     return TRUE;
 }
 
-void func_ov032_0214257c(NNSG3dRS *a) {
+void WriteVPakkunNodeRotationX(NNSG3dRS *a) {
     s32 v2;
     if ((a->mFlag & 0x10) != 0) {
         v2 = a->mCurrentNodeDesc;
@@ -538,7 +538,7 @@ s32 VPakkun::DrawObject() {
         mVPakkunNsbmdAndNsbca.mUnk_04.mFlag = mVPakkunNsbmdAndNsbca.mUnk_04.mFlag & ~4;
     }
     mVPakkunNsbmdAndNsbca.DrawWithScale(&mScale);
-    func_ov032_021432a8();
+    RefreshNodeOffsetPositions();
     return TRUE;
 }
 

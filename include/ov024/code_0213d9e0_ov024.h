@@ -28,7 +28,7 @@ public:
     BOOL func_ov024_0213dd74();
     BOOL func_ov024_0213ddec();
     BOOL func_ov024_0213de60();
-    void func_ov024_0213df50();
+    void CreateEmittersAtPosition();
     BOOL func_ov024_0213dfa8();
     BOOL func_ov024_0213e04c();
     BOOL func_ov024_0213e0cc();
