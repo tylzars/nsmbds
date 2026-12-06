@@ -314,7 +314,7 @@ extern "C" {}
 u16 func_ov000_02099590(u32 a);
 u16 *func_ov000_02098788(u32 a);
 s32 func_ov000_020a6d18(s32 a, s32 b);
-s32 func_ov011_0212bba4(UnkStruct_020a11a8 *a);
+s32 GetBlueShellSlideKind(UnkStruct_020a11a8 *a);
 BOOL func_ov011_0212bde0(UnkStruct_021284e8 *a, UnkStruct_020986e0 *b);
 void func_02022220(UnkStruct_02039208 &a);
 void func_020221d8(UnkStruct_02039208 &a);

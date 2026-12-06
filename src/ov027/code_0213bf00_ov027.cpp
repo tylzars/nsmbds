@@ -58,7 +58,7 @@ void Basabasa::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
             mUnk_3b4 = mUnk_3b4 | 0x2000;
         }
     } else {
-        if (func_ov011_0212bba4(b) != 1) {
+        if (GetBlueShellSlideKind(b) != 1) {
             func_ov027_0213bff8(b);
         }
     }

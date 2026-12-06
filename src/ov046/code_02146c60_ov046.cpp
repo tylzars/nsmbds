@@ -94,7 +94,7 @@ void Bakubaku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
     if (func_ov046_02148178_inline((UnkStruct_021284e8 *) b)) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

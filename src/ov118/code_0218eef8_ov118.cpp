@@ -65,8 +65,8 @@ void Unk0218f0ac::func_ov118_0218f8f4(UnkStruct_020391e8 *a, u32 b, s32 c) {
     if (v1 == 0) {
         return;
     }
-    BOOL v2 = v1->mPower == 3;
-    if (v2) {
+    BOOL isGiant = v1->mPower == 3;
+    if (isGiant) {
         mUnk_1d = 1;
     } else {
         mUnk_1d = 0;
@@ -182,7 +182,7 @@ void UnkStruct_02190048::func_ov118_0218f498() {
             if (v3 != 0 && v3->mUnk_11c == 1) {
                 UnkStruct_020391e8 *v7 = &v3->mUnk_5c;
                 v7->mUnk_08 = v1->mUnk_00.mUnk_3c.mUnk_08 + mUnk_5c.y;
-                if (v3->mUnk_778 & 0x800000) {
+                if (v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                     s8 v5 = v3->mUnk_11e;
                     if ((u32) v5 < 2) {
                         UnkStruct_020391e8 v4;

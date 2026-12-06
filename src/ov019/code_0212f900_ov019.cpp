@@ -2040,7 +2040,7 @@ void UnkStruct_0213746c::ReactToPlayerAttack() {
 void UnkStruct_0213746c::ReactToPlayerPlunge() {
     UnkStruct_021284e8 *p = func_02020608(mUnk_11e);
     UnkStruct_020391e8 e;
-    if (p->mUnk_778 & 0x800000) {
+    if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         func_02012398(0x1b2, &mUnk_5c);
     }
     p->mUnk_b4 = data_ov019_0213704c[mUnk_3ee ^ 1];
@@ -2093,7 +2093,7 @@ void UnkStruct_0213746c::func_ov019_021309b8() {
     SetCurrentFunc(func_ov019_021351f0_inline());
     func_ov019_0213651c(func_ov019_021321d8_inline());
     func_02012398(0x1af, &mUnk_5c);
-    if (p->mUnk_778 & 0x800000) {
+    if (p->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         func_02012398(0x1b2, &mUnk_5c);
     }
 }
@@ -2149,7 +2149,7 @@ void func_ov019_021306fc(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
         if (b->mUnk_cc.y >= 0) {
             return;
         }
-        if (b->mUnk_778 & 0x800000) {
+        if (b->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             UnkStruct_02039208 f;
             s32 c = a->mUnk_5c.y;
             s32 d = a->mUnk_5c.x;
@@ -2199,7 +2199,7 @@ void func_ov019_02130500(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     if (func_ov019_0212f99c_inline(b->mUnk_11c, 1)) {
         UnkStruct_020391e8 e;
         u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+        if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
             e.mUnk_04 = data_ov019_0213704c[c];
             if (c != b->mUnk_2bd) {
                 e.mUnk_04 = e.mUnk_04 << 1;
@@ -2238,7 +2238,7 @@ void func_ov019_02130328(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
     UnkStruct_020391e8 e;
     u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
         UnkStruct_02039208 f;
         e.mUnk_04 = data_ov019_0213704c[c];
         if (c != b->mUnk_2bd) {
@@ -2279,7 +2279,7 @@ void func_ov019_02130150(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
     UnkStruct_020391e8 e;
     u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
         UnkStruct_02039208 f;
         e.mUnk_04 = data_ov019_0213704c[c];
         if (c != b->mUnk_2bd) {
@@ -2320,7 +2320,7 @@ void func_ov019_0212ff78(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
     UnkStruct_020391e8 e;
     u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
         UnkStruct_02039208 f;
         e.mUnk_04 = data_ov019_0213704c[c];
         if (c != b->mUnk_2bd) {
@@ -2359,7 +2359,7 @@ void func_ov019_0212fd4c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     if (func_ov019_0212f99c_inline(b->mUnk_11c, 1)) {
         UnkStruct_020391e8 e;
         u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+        if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
             UnkStruct_02039208 f;
             e.mUnk_04 = data_ov019_0213704c[c];
             if (c != b->mUnk_2bd) {
@@ -2412,7 +2412,7 @@ void func_ov019_0212fb74(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
     UnkStruct_020391e8 e;
     u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
         UnkStruct_02039208 f;
         e.mUnk_04 = data_ov019_0213704c[c];
         if (c != b->mUnk_2bd) {
@@ -2453,7 +2453,7 @@ void func_ov019_0212f99c(UnkStruct_0213746c *a, UnkStruct_021284e8 *b) {
     }
     UnkStruct_020391e8 e;
     u8 c = ((b->mUnk_5c.x - a->mUnk_5c.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(b->mPower, 3) || func_ov011_0212bba4(b) == 1) {
+    if (func_ov019_0212f99c_inline(b->mPower, 3) || GetBlueShellSlideKind(b) == 1) {
         UnkStruct_02039208 f;
         e.mUnk_04 = data_ov019_0213704c[c];
         if (c != b->mUnk_2bd) {

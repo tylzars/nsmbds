@@ -144,12 +144,12 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
             emitterPos.x = mPos.x;
             emitterPos.y = verticalPos;
             emitterPos.z = 0x101000;
-            if (func_ov011_0212bba4(object) == 1) {
+            if (GetBlueShellSlideKind(object) == 1) {
                 func_02012398(0x1b4, &mPos);
                 func_02022220(emitterPos);
                 return 1;
             }
-            if (func_ov011_0212bba4(object) == 2) {
+            if (GetBlueShellSlideKind(object) == 2) {
                 func_02012398(0x1b4, &mPos);
                 func_02022220(emitterPos);
                 return 1;

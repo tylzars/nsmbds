@@ -355,7 +355,7 @@ BOOL LoadBombMenboFiles(void) {
 }
 
 void BombMenbo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     s32 v2 = func_ov000_0209a80c(a, 0x480, 1, 0);

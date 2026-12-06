@@ -45,12 +45,12 @@ extern "C" const s32 gFirstPartVelocityYRows[4][4] = {{0x2d00, 0x3f00, 0x3c00, 0
                                                       {0x3c00, 0x3800, 0x3b00, 0x2900},
                                                       {0x3f00, 0x4500, 0x3c00, 0x3600},
                                                       {0x4200, 0x3900, 0x3e00, 0x3800}};
-extern "C" const s32 gThrottledPartRowsPowerThreeFirst[40] = {
+extern "C" const s32 gThrottledPartRowsGiantFirst[40] = {
     -0x4000, 0,      0x6000, 0x1000, -0x6000, 0x1000, -0x1000, 0x2800, -0x1000, 0x1000,
     0x4000,  0,      0x5000, 0x3000, -0x5000, 0x3000, 0x1000,  0x2800, 0x1000,  0x1000,
     -0x4000, 0x6c00, 0x6000, 0x3000, -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800,
     0x4000,  0x6c00, 0x5000, 0x1000, -0x5000, 0x1000, 0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 gThrottledPartRowsPowerThreeSecond[40] = {
+extern "C" const s32 gThrottledPartRowsGiantSecond[40] = {
     0,       0,      0x6000, 0x1000, -0x6000, 0x1000, -0x1000, 0x2800, -0x1000, 0x1000,
     -0x4000, 0x3600, 0x5000, 0x3000, -0x5000, 0x3000, 0x1000,  0x2800, 0x1000,  0x1000,
     0x4000,  0x3c00, 0x6000, 0x3000, -0x6000, 0x3000, -0x1800, 0x3000, -0x1800, 0x1800,
@@ -62,7 +62,7 @@ extern "C" const s32 gThrottledPartRowsPlainFirst[40] = {
     0x4000,  0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 extern "C" const s32 gThrottledPartRowsPlainSecond[40];
 extern "C" const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
-                                                 gThrottledPartRowsPowerThreeFirst, gThrottledPartRowsPowerThreeSecond};
+                                                 gThrottledPartRowsGiantFirst, gThrottledPartRowsGiantSecond};
 
 TransientPool::TransientPool() {
     gTransientPool = this;
@@ -161,7 +161,6 @@ void UpdateTransientPool(void) {
 void RemoveTransientFromPool(s32 poolIndex) {
     gTransientPool->RemoveTransient(poolIndex);
 }
-
 
 static inline Unk020e6334Fn func_ov010_021269e4_inline() {
     return &Transient::DrawByKind;
@@ -472,7 +471,6 @@ static inline Unk020e6334Fn func_ov010_021267ac_inline() {
 static inline Unk020e6334Fn func_ov010_021267b4_inline() {
     return &Transient::CopySlotValue;
 }
-
 
 TransientPart::TransientPart() {}
 
@@ -1238,4 +1236,3 @@ void Transient::AdvanceScatteredParts() {
         }
     }
 }
-

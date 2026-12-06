@@ -144,7 +144,7 @@ void UnkStruct_021413e4::func_ov028_02140bec() {
 }
 
 void UnkStruct_021413e4::func_ov028_02140a90(UnkStruct_020986e0 *a) {
-    if (func_ov011_0212bba4(a) == 1) {
+    if (GetBlueShellSlideKind(a) == 1) {
         if (mUnk_5b0 != 0) {
             return;
         }
@@ -240,8 +240,8 @@ void UnkStruct_021413e4::func_ov028_0214069c(UnkStruct_020a4820 *a, UnkStruct_02
         }
     }
     if (v3 != 0) {
-        BOOL v8 = ((UnkStruct_021284e8 *) b)->mPower == 4;
-        if (v8 != 0) {
+        BOOL isTiny = ((UnkStruct_021284e8 *) b)->mPower == 4;
+        if (isTiny != 0) {
             mUnk_34c = -1;
         }
         s32 v7 = func_ov000_0209a80c(a, 0x580, 0, 1);
@@ -275,8 +275,8 @@ void UnkStruct_021413e4::func_ov028_02140590(UnkStruct_020a4820 *a, UnkStruct_02
         }
     }
     if (v2 != 0) {
-        BOOL v5 = ((UnkStruct_021284e8 *) b)->mPower == 4;
-        if (v5 != 0) {
+        BOOL isTiny = ((UnkStruct_021284e8 *) b)->mPower == 4;
+        if (isTiny != 0) {
             mUnk_34c = -1;
         }
         s32 v4 = func_ov000_0209a80c(a, 0x580, 0, 1);
@@ -296,8 +296,8 @@ void UnkStruct_021413e4::func_ov028_02140590(UnkStruct_020a4820 *a, UnkStruct_02
 }
 
 void UnkStruct_021413e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    BOOL v1 = ((UnkStruct_021284e8 *) b)->mPower == 3;
-    if (v1 != 0) {
+    BOOL isGiant = ((UnkStruct_021284e8 *) b)->mPower == 3;
+    if (isGiant != 0) {
         mUnk_11e = (b)->mUnk_11e;
         func_ov000_0209cfc4(b);
         if (func_ov000_0209a80c(a, 0x580, 0, 1) != 0) {

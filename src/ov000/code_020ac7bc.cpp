@@ -143,7 +143,7 @@ u32 UnkStruct_020a6c28::func_ov000_020ac7bc(u32 a, s32 b) {
                     if ((f & 0x1000000) && mUnk_04 != 0 && func_ov000_020ac7bc_inline1((Unk020abcfcC *) mUnk_04)) {
                         p = o1.z - j;
                         ((Unk020abcfcC *) n->mUnk_00)->mUnk_64 += p;
-                        if (((Unk020abcfcC *) mUnk_04)->mUnk_778 & 0x800000) {
+                        if (((Unk020abcfcC *) mUnk_04)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                             h = 0;
                         }
                     } else {

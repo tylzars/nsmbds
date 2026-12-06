@@ -89,7 +89,7 @@ s32 UnkStruct_021822f4::func_ov088_02180168(s32 *a, s32 *b, s32 *c) {
                     *c = *c | 2;
                 }
                 if (v3 == 0) {
-                    if ((((UnkStruct_021284e8 *) v4)->mUnk_778 & 0x800000) != 0) {
+                    if ((((UnkStruct_021284e8 *) v4)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         v3 = 30;
                         *b = 1;
                     }

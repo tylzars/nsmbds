@@ -96,7 +96,7 @@ void BigPukupuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_0209
     if (v1 != 0) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

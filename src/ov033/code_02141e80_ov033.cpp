@@ -699,7 +699,7 @@ void UnkStruct_021446e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
                     SetCurrentFunc(func_ov033_02141e80_inline14());
                 }
             }
-        } else if (func_ov011_0212bba4(b) == 1) {
+        } else if (GetBlueShellSlideKind(b) == 1) {
             u8 v4 = (a->mUnk_3c[0] & 0x80000000) >> 31;
             if (!func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline15()) &&
                 !func_ov033_02142714_inline(&mCurrentFunc, func_ov033_02141e80_inline16())) {
@@ -724,7 +724,7 @@ void UnkStruct_021446e4::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
             mUnk_3a8 = 0x1000;
             return;
         }
-        if (func_ov011_0212bba4(b) == 1) {
+        if (GetBlueShellSlideKind(b) == 1) {
             return;
         }
         b->func_v25(this, 0, 0x4000, 0);

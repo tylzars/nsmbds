@@ -3005,7 +3005,7 @@ s32 UnkStruct_020986e0::func_ov000_0209a80c(UnkStruct_020a4820 *a, s32 b, s32 c,
     }
     r = func_ov000_020a3d68(a);
     if (r->mPower == 4) {
-        if (r->mUnk_778 & 0x800000) {
+        if (r->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             if (b != 0) {
                 func_ov000_0209a5bc(r, b, d);
                 if (mUnk_34c != -1) {
@@ -3398,7 +3398,7 @@ void func_ov000_02099b6c(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     if ((u16) (b->mUnk_a0 & 2) != 0) {
         return;
     }
-    if (s->mUnk_778 & 0x400000) {
+    if (s->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
         if (r->func_ov000_0209ccd0(viewOfS)) {
             return;
         }
@@ -3918,7 +3918,7 @@ void func_ov000_02098c78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
     p->ResolveContactWithPlayer(a, q);
 }
 
-static inline BOOL func_02098a94_inline1(s8 a) {
+static inline BOOL IsGiantPower(s8 a) {
     return a == 3;
 }
 
@@ -3933,7 +3933,7 @@ BOOL UnkStruct_020986e0::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStr
     if (p->mUnk_11c != 1) {
         return FALSE;
     }
-    if (func_02098a94_inline1(pView->mPower)) {
+    if (IsGiantPower(pView->mPower)) {
         if (func_ov000_0209d3d0(p)) {
             return TRUE;
         }
@@ -3943,12 +3943,12 @@ BOOL UnkStruct_020986e0::TryClaimContactFromPlayer(UnkStruct_020a4820 *a, UnkStr
             return TRUE;
         }
     }
-    if (pView->mUnk_778 & 0x800000) {
+    if (pView->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         if (func_ov000_02098e08(p)) {
             return TRUE;
         }
     }
-    if (func_ov011_0212bba4(p) == 2) {
+    if (GetBlueShellSlideKind(p) == 2) {
         if (func_ov000_0209ccd0(p)) {
             return TRUE;
         }
@@ -3987,14 +3987,14 @@ void UnkStruct_020986e0::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
     if (func_02098a10_inline(b)) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);
 }
 
 s32 UnkStruct_020986e0::func_ov000_02098998(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         s32 z = a->mUnk_3c[0];
         if ((z > 0 && b->mUnk_b4 > 0) || (z < 0 && b->mUnk_b4 < 0)) {
             b->mUnk_b4 = 0;

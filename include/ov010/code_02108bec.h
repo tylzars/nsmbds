@@ -334,13 +334,13 @@ public:
     BOOL func_ov010_02111dec();
     void func_ov010_02111e80();
     void func_ov010_02111f08();
-    BOOL func_ov010_02111f78(s32 b);
+    BOOL AdvanceGroundPound(s32 b);
     void func_ov010_021126a0();
-    BOOL func_ov010_021126e0();
+    BOOL StopGroundPoundDive();
     void func_ov010_021127b0();
-    void func_ov010_0211287c();
+    void StartGroundPoundDive();
     BOOL func_ov010_021128b4();
-    void func_ov010_02112980();
+    void StartGroundPoundFlip();
     BOOL AdvanceWallJump();
     BOOL AdvanceWallSlide();
     BOOL func_ov010_0211375c();

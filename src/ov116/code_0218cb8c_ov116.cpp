@@ -86,7 +86,7 @@ void UnkStruct_0218efd4::func_ov116_0218d298() {
                 continue;
             }
             s32 v6 = v5->mPower;
-            u32 v7 = v5->mUnk_778 & 0x800000;
+            u32 v7 = v5->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE;
             if ((v6 == 4 ? 1 : 0) != 0 && v7 == 0) {
                 v5->mUnk_784 |= 0x10;
                 continue;

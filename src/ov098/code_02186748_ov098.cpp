@@ -35,12 +35,12 @@ void UnkStruct_02189604::RecordContactAndScoreChain(UnkStruct_02189604 *self, Un
         s8 contactSlot = contactObject->mUnk_11e;
         self->mContactSlots[contactSlot] = contactSlot;
         self->mUnk_a9e = 1;
-        if (contactObject->mUnk_7ac == 3) {
+        if (contactObject->mPower == 3) {
             self->mBreakSlots[contactSlot] = contactSlot;
             self->mBreakCodes[contactSlot] = 3;
             self->mIsBreakPending = 1;
         }
-        if ((contactObject->mUnk_778 & 0x800000) != 0) {
+        if ((contactObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = 2;
         }
     }
@@ -83,7 +83,7 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
         return;
     }
     s8 contactSlot = contactObject->mUnk_11e;
-    if (contactObject->mUnk_7ac == 3) {
+    if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = 2;
         self->mIsBreakPending = 1;
@@ -93,7 +93,7 @@ void UnkStruct_02189604::RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, 
     self->mStrikeKind = 1;
 }
 
-void UnkStruct_02189604::RecordSideAndBreakOnStateThree(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
+void UnkStruct_02189604::RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject) {
     BOOL isPlayer = contactObject->mUnk_11c == 1;
     if (!isPlayer) {
         return;
@@ -102,7 +102,7 @@ void UnkStruct_02189604::RecordSideAndBreakOnStateThree(UnkStruct_02189604 *self
     u32 sideBit = ((contactObject->mUnk_60 - self->mUnk_5c.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
-    if (contactObject->mUnk_7ac == 3) {
+    if (contactObject->mPower == 3) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = sideBit ^ 1;
         self->mIsBreakPending = 1;
@@ -563,4 +563,4 @@ Unk020ab18cA gStripBoundsRecord = {-0x8000,
                                    -0x8000,
                                    (void *) UnkStruct_02189604::RecordContactAndScoreChain,
                                    (Unk020abcfcFn) UnkStruct_02189604::RecordVerticalStrikeAndBreak,
-                                   (Unk020abcfcFn) UnkStruct_02189604::RecordSideAndBreakOnStateThree};
+                                   (Unk020abcfcFn) UnkStruct_02189604::RecordSideAndBreakOnGiant};

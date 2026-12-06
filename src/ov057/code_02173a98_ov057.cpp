@@ -714,7 +714,7 @@ void Wanwan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 
     if (func_ov000_02098a10_inline(v2) != 0) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         UnkStruct_020391e8 v3(data_ov057_021754e8[func_ov000_02098a10_inline2(&mUnk_5c, this)], 0x4000);
         v2->KnockBackOrNudgeLight(&v3);
         mUnk_8a6 = 0x40;

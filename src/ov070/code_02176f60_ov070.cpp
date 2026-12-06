@@ -122,7 +122,7 @@ void KeronpaBody::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_0209
     if (func_ov070_0217707c_inline(b)) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         func_ov070_02177314();
         return;
     }

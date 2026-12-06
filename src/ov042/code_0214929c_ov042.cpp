@@ -145,7 +145,7 @@ void UnkStruct_0214929c::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
     if (proceed == 0) {
         return;
     }
-    if (func_ov011_0212bba4(other) == 1) {
+    if (GetBlueShellSlideKind(other) == 1) {
         return;
     }
     if (other->func_v25(this, 0, 0x4000, 0) == 0) {
@@ -256,7 +256,7 @@ BOOL UnkStruct_0214929c::TryResolveSlopeLineContacts() {
     }
     if ((u32) (seen - 1) <= 1) {
         if (seen == 1) {
-            if (kindOneObject->mUnk_778 & 0x800000) {
+            if (kindOneObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 if (kindOneObject->mPower == 4) {
                     func_ov000_0209a5bc(kindOneObject, 0x480, 0);
                     UnkStruct_0214929c::ReactToStomp();

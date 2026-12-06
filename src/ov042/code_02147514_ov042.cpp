@@ -55,8 +55,8 @@ void FlagStrikeOrResetTimerUnlessBlocked(UnkStruct_02151d88 *cannon, UnkStruct_0
     if ((data_ov000_020ca8d0 & 1) != 0) {
         return;
     }
-    BOOL isStateThree = other->mPower == 3;
-    if (isStateThree != 0 && cannon->mKind != 0) {
+    BOOL isGiant = other->mPower == 3;
+    if (isGiant != 0 && cannon->mKind != 0) {
         s8 slotIndex = other->mUnk_11e;
         cannon->mIsStruck = 1;
         cannon->mStruckSlots[slotIndex] = slotIndex;
@@ -71,8 +71,8 @@ void FlagStrikeUnlessBlockedOrResetTimer(UnkStruct_02151d88 *cannon, UnkStruct_0
     if (isTypeOne == 0) {
         return;
     }
-    BOOL isStateThree = other->mPower == 3;
-    if (isStateThree != 0 && cannon->mKind != 0) {
+    BOOL isGiant = other->mPower == 3;
+    if (isGiant != 0 && cannon->mKind != 0) {
         if ((u8) (data_ov000_020ca850 & 4) != 0) {
             return;
         }

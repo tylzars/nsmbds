@@ -65,7 +65,7 @@ public:
 UnkStruct_0201325c *func_ov042_0214a8f8();
 UnkStruct_0201325c *func_ov042_0214a95c();
 void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject);
-void FlagContactAndFallOnStateThree(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject);
+void FlagContactAndFallOnGiant(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject);
 
 extern const s16 gObjRotCannonYawByFacing[2];
 extern const s32 gFallStartVelocityY[8];

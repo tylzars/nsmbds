@@ -340,7 +340,7 @@ void UnkStruct_02177634::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
             if (func_ov070_0217606c_inline(b)) {
                 return;
             }
-            if (func_ov011_0212bba4(b) == 1) {
+            if (GetBlueShellSlideKind(b) == 1) {
                 return;
             }
             b->func_v25(this, 0, 0x4000, 0);

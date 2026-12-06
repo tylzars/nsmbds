@@ -13,6 +13,10 @@ class UnkStruct_02039208;
 class UnkStruct_021284e8;
 class UnkStruct_02170528;
 
+// Bit of UnkStruct_021284e8.mUnk_778, set from the dive after the ground pound flip until landing.
+#define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
+// Bit of UnkStruct_021284e8.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
+#define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
 class UnkStruct_0212c2e4 : public UnkStruct_020a11a8 {
 public:
     UnkStruct_0212c2e4();
@@ -157,6 +161,7 @@ public:
     /* 774 */ s32 mUnk_774;
     /* 778 */ u32 mUnk_778;
     /* 77c */ u32 mUnk_77c;
+// Bit 0x1000000 is set by the ground pound dive and cleared when the ground pound state exits.
     /* 780 */ u32 mUnk_780;
     /* 784 */ u32 mUnk_784;
     /* 788 */ u32 mUnk_788;
@@ -174,6 +179,7 @@ public:
     /* 7a9 */ u8 mUnk_7a9;
     /* 7aa */ u8 mUnk_7aa;
     /* 7ab */ s8 mRequestedPower;
+// Power: 0 small, 1 bigger, 2 white and red, 3 giant, 4 tiny, 5 blue shell on the back.
     /* 7ac */ s8 mPower;
     /* 7ad */ s8 mPrevPower;
     /* 7ae */ u8 pad_7ae;

@@ -30,7 +30,7 @@ void func_ov010_020cf384(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b) {
         }
         a->mUnk_405[v2] = v2;
         a->mUnk_416[v2] = 1;
-        if (((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) {
+        if (((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             a->mUnk_413 = 2;
         }
     }
@@ -89,7 +89,7 @@ void func_ov010_020cf290(UnkStruct_020cee6c *a, UnkStruct_020986e0 *b) {
         }
         a->mUnk_405[v2] = v2;
         a->mUnk_416[v2] = 1;
-        if (((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) {
+        if (((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             a->mUnk_413 = 2;
         }
     }

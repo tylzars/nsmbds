@@ -19,7 +19,7 @@ static inline Vec3 *func_ov010_020e6f0c_inline(UnkStruct_02039208 *p) {
     return p;
 }
 
-static inline BOOL func_ov010_020e7490_inline(UnkStruct_021284e8 *a) {
+static inline BOOL IsPlayerGiant(UnkStruct_021284e8 *a) {
     return a->mPower == 3;
 }
 
@@ -133,8 +133,8 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
         }
         UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
         if (object != 0) {
-            if (!func_ov010_020e7490_inline(object)) {
-                if (func_ov011_0212bba4(object) != 1) {
+            if (!IsPlayerGiant(object)) {
+                if (GetBlueShellSlideKind(object) != 1) {
                     object->TryTakeDamage(0, 0, 0x4000, 0);
                 }
             }

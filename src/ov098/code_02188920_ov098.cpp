@@ -12,6 +12,7 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_0201a834.h"
 #include "code_02044cc8.h"
+#include "ov011/code_0212b160.h"
 
 static inline Unk02189884Fn func_ov098_02188920_inline2() {
     return (Unk02189884Fn) &MHole::AdvanceDecayFromNegativeOffset;
@@ -79,7 +80,7 @@ s32 MHole::ComputeContactKind() {
     while (contactNode != 0) {
         Unk021894a8A *touching = (Unk021894a8A *) contactNode->mUnk_04;
         if (touching->mUnk_11c == 1) {
-            if ((touching->mUnk_778 & 0x800000) != 0) {
+            if ((touching->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 return 2;
             }
             result = 1;
@@ -317,7 +318,7 @@ void FlagContact(UnkStruct_020a4820 *ownerCollider, UnkStruct_020a4820 *otherCol
     if (touching->mUnk_11c != 1) {
         return;
     }
-    if ((touching->mUnk_778 & 0x800000) != 0) {
+    if ((touching->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         owner->mHasFlaggedContact = 1;
         return;
     }

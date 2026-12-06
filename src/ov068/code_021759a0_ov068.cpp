@@ -544,7 +544,7 @@ hit: {
         SetCurrentFunc(func_ov068_021759a0_inline16(), 0);
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         if ((v1 != 0 && b->mUnk_b4 > 0) || (v1 == 0 && b->mUnk_b4 < 0)) {
             b->mUnk_b4 = 0;
         }

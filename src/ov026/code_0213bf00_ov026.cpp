@@ -465,7 +465,7 @@ void UnkStruct_0213d88c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
             mUnk_3b4 = mUnk_3b4 | 0x2000;
         }
     } else {
-        if (func_ov011_0212bba4(b) == 1) {
+        if (GetBlueShellSlideKind(b) == 1) {
             if ((v1 == 0 && b->mUnk_b4 > 0) || (v1 != 0 && b->mUnk_b4 < 0)) {
                 b->mUnk_b4 = 0;
             }

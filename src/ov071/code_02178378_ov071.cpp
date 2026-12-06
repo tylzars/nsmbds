@@ -171,7 +171,7 @@ void Kabochan::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
     }
     s32 v3 = a->mUnk_3c[0];
     u8 v4 = (u32) (v3 & 0x80000000) >> 31;
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         if (v3 > 0 && b->mUnk_b4 > 0) {
             b->mUnk_b4 = 0;
         } else if (v3 < 0 && b->mUnk_b4 < 0) {

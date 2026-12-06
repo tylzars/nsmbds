@@ -84,7 +84,7 @@ void Gasagoso::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
     mUnk_5fa = 0x1000;
     if (mUnk_600 != 0) {
         u8 v2 = (a->mUnk_3c[0] & 0x80000000) >> 31;
-        if (func_ov011_0212bba4(b) == 1) {
+        if (GetBlueShellSlideKind(b) == 1) {
             if (mUnk_2bd == v2) {
                 return;
             }
@@ -109,7 +109,7 @@ void Gasagoso::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

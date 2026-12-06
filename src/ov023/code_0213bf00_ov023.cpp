@@ -547,12 +547,12 @@ void func_ov023_0213c1bc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 return;
             }
         }
-        if (func_ov011_0212bba4(d) == 2) {
+        if (GetBlueShellSlideKind(d) == 2) {
             if (c->func_ov000_0209ccd0((UnkStruct_020986e0 *) d) != 0) {
                 c->func_ov023_0213c188(a);
                 return;
             }
-        } else if (func_ov011_0212bba4(d) == 1) {
+        } else if (GetBlueShellSlideKind(d) == 1) {
             s32 e = a->mUnk_3c[0];
             u8 f = c->mUnk_2bd;
             if ((e > 0 && d->mUnk_b4 > 0) || (e < 0 && d->mUnk_b4 < 0)) {

@@ -114,9 +114,9 @@ s32 UnkStruct_02175574::func_ov057_02172d9c() {
         if (v2 != 0) {
             BOOL v3 = v2->mUnk_11c == 1;
             if (v3) {
-                if ((v2->mUnk_778 & 0x800000) != 0) {
-                    BOOL v4 = v2->mPower == 3;
-                    return v4 ? 2 : 1;
+                if ((v2->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                    BOOL isGiant = v2->mPower == 3;
+                    return isGiant ? 2 : 1;
                 }
             }
         }

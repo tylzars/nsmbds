@@ -385,7 +385,7 @@ void Kuribo::func_ov014_02132264() {
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t1)) {
                 Unk021330fcFn t2 = func_ov014_0212f900_inline8();
                 if (!func_ov014_02132264_inline(&mCurrentFunc, &t2)) {
-                    if ((v3->mUnk_778 & 0x800000) != 0) {
+                    if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         UnkStruct_02039208 *s = &v3->mUnk_5c;
                         v.x = s->x;
                         v.y = s->y;
@@ -403,7 +403,7 @@ void Kuribo::func_ov014_02132264() {
                     func_ov014_021329ec(v3, 1);
                 }
             }
-        } else if ((v3->mUnk_778 & 0x800000) != 0) {
+        } else if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             Unk021330fcFn t3 = func_ov014_0212f900_inline9();
             if (!func_ov014_02132264_inline(&mCurrentFunc, &t3)) {
                 Unk021330fcFn t4 = func_ov014_0212f900_inline10();
@@ -527,7 +527,7 @@ void Kuribo::func_ov014_02132080() {
 }
 
 void Kuribo::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         u8 k = func_ov000_0209acd4(this, &mUnk_5c);
         UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov014_02132f60[k];

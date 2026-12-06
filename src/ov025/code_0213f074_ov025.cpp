@@ -513,12 +513,12 @@ void func_ov025_0213f5fc(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) {
                 return;
             }
         }
-        if (func_ov011_0212bba4(v2) == 2) {
+        if (GetBlueShellSlideKind(v2) == 2) {
             if (v1->func_ov000_0209ccd0(v2) != 0) {
                 v1->mUnk_1058 = v3;
                 return;
             }
-        } else if (func_ov011_0212bba4(v2) == 1) {
+        } else if (GetBlueShellSlideKind(v2) == 1) {
             return;
         }
         if (b->mUnk_14.mUnk_10 == 1) {

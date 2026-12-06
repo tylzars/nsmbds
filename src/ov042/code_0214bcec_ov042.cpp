@@ -696,7 +696,7 @@ miss:
         SetCurrentFunc(func_ov042_0214bcec_inline24(), 0);
         return;
     }
-    if (func_ov011_0212bba4(other) == 1) {
+    if (GetBlueShellSlideKind(other) == 1) {
         if ((contactSide == 0 && other->mUnk_b4 > 0) || (contactSide != 0 && other->mUnk_b4 < 0)) {
             other->mUnk_b4 = 0;
         }
@@ -965,7 +965,7 @@ void ResolveMovingContact(UnkStruct_020a4820 *ownCollider, UnkStruct_020a4820 *o
         if (otherWordBit != 0) {
             return;
         }
-        if (func_ov011_0212bba4(other) == 1) {
+        if (GetBlueShellSlideKind(other) == 1) {
             u32 velocitySignForKindOne = (bomb->mUnk_cc.x & 0x80000000) >> 31;
             if ((side ^ velocitySignForKindOne) != 0) {
                 bomb->mUnk_cc.x = -bomb->mUnk_cc.x;

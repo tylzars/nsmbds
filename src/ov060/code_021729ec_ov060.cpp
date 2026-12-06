@@ -70,7 +70,7 @@ void UnkStruct_021734f4::func_ov060_02173028() {
                 s8 v21 = v8->mPower;
                 u32 v22 = v8->mUnk_778;
                 s32 v9 = v21 == 4;
-                u32 v10 = v22 & 0x800000;
+                u32 v10 = v22 & PLAYER_FLAG_GROUND_POUND_DIVE;
                 if (v9 == 0 || v10 != 0) {
                     u32 v11 = v8->mUnk_11e;
                     if (v11 < 2) {

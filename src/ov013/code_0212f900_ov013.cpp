@@ -775,7 +775,7 @@ BOOL KoopaNew::TryClaimContactFromPlayer(UnkStruct_020a4820 *collider, UnkStruct
     if (otherObject->mUnk_11c != 1) {
         return 0;
     }
-    if (func_ov011_0212bba4(otherObject) == 2) {
+    if (GetBlueShellSlideKind(otherObject) == 2) {
         if (func_ov000_0209ccd0(otherObject) != 0) {
             func_ov013_02137914((UnkStruct_021284e8 *) otherObject);
             return 1;
@@ -822,7 +822,7 @@ BOOL KoopaNew::func_ov013_02138388(UnkStruct_020a4820 *collider, s32 c) {
 
 void KoopaNew::StartDefeatFromContact(UnkStruct_021284e8 *slotObject) {
     func_ov000_0209ab90(6, 0, 0x18000, data_02085a7c);
-    if (slotObject->mUnk_778 & 0x800000) {
+    if (slotObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         func_02012398(0x14e, &mUnk_5c);
     }
     func_02012398(222, &mUnk_5c);
@@ -879,7 +879,7 @@ void KoopaNew::StartRecoilFromContact(UnkStruct_021284e8 *slotObject) {
 }
 
 void KoopaNew::func_ov013_02137ed0(UnkStruct_021284e8 *slotObject) {
-    if (func_ov011_0212bba4(slotObject) == 1) {
+    if (GetBlueShellSlideKind(slotObject) == 1) {
         UnkStruct_02039208 *slotPosPtr = &slotObject->mUnk_5c;
         UnkStruct_02039208 slotPos = *slotPosPtr;
         UnkStruct_02039208 *ownPosPtr = &mUnk_5c;

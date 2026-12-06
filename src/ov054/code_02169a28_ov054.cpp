@@ -162,7 +162,7 @@ void func_ov054_0216b7b8(UnkStruct_02169a28 *a, UnkStruct_021284e8 *b) {
     if (v1) {
         s8 v2 = b->mUnk_11e;
         (&a->mUnk_5d8)[v2] = v2;
-        if ((b->mUnk_778 & 0x800000) != 0) {
+        if ((b->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             a->mUnk_5e1 = 2;
         }
     }

@@ -173,7 +173,7 @@ void Bosspuku::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e
         return;
     }
     s32 r = 0;
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         s32 i = func_ov000_0209acd4(this, &mUnk_5c);
         UnkStruct_020391e8 w;
         w.mUnk_04 = data_ov018_021323a0[i];

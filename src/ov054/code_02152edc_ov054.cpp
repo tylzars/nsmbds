@@ -157,10 +157,10 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTex() {
 }
 
 BOOL ObjE3Ring::func_ov054_02153370(s32 a) {
-    BOOL v5 = func_02020608(a)->mPower == 3;
+    BOOL isGiant = func_02020608(a)->mPower == 3;
     s32 v1 = 0x10000;
     s32 v2 = 0x18000;
-    if (v5) {
+    if (isGiant) {
         v1 += 0x10000;
         v2 += 0x10000;
     }

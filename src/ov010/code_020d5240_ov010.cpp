@@ -86,8 +86,8 @@ s32 UnkStruct_020d5240::TryInitOnCreate() {
     mUnk_1d0.mUnk_8e = v4;
     BOOL v5 = 0;
     if (v3 != 3) {
-        BOOL v7 = func_02020608(v3)->mPower == 3;
-        if (v7) {
+        BOOL isGiant = func_02020608(v3)->mPower == 3;
+        if (isGiant) {
             v5 = 1;
         }
     }

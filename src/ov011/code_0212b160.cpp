@@ -619,8 +619,8 @@ void UnkStruct_0212c2e4::func_ov011_0212bbcc() {
     mUnk_780 &= ~0x200;
 }
 
-s32 func_ov011_0212bba4(UnkStruct_020a11a8 *a) {
-    if (((UnkStruct_021284e8 *) a)->mUnk_778 & 0x400000) {
+s32 GetBlueShellSlideKind(UnkStruct_020a11a8 *a) {
+    if (((UnkStruct_021284e8 *) a)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
         if (a->mUnk_b8 != 0) {
             return 2;
         }

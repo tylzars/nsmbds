@@ -76,7 +76,7 @@ void Donketu::ResolveEnemyContact(UnkStruct_020a4820 *d, UnkStruct_020986e0 *e) 
 void Donketu::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {
     u32 v1 = 0;
     s32 v2 = 0x480;
-    if ((((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) != 0) {
+    if ((((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         v2 = v1;
         v1 = 1;
     }

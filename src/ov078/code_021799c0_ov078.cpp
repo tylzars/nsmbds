@@ -65,7 +65,7 @@ void Hojiro::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020986e0 
     if (e1) {
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         return;
     }
     b->func_v25(this, 0, 0x4000, 0);

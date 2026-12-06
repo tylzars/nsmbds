@@ -117,7 +117,7 @@ void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020
     }
     s32 f = 0;
     if (func_ov017_021325a4_inline(s, 4)) {
-        if ((((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) != 0) {
+        if ((((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             f = 1;
         }
     }
@@ -138,7 +138,7 @@ void ThunderJugem::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStruct_020
         mUnk_582 = b->mUnk_11e;
         return;
     }
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         if (mUnk_576 != 0) {
             return;
         }

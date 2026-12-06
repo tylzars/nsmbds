@@ -41,7 +41,7 @@ struct Unk021894a8A {
     /* 3e3 */ u8 pad_3e3[0x395];
     /* 778 */ u32 mUnk_778;
     /* 77c */ u8 pad_77c[0x30];
-    /* 7ac */ s8 mUnk_7ac;
+    /* 7ac */ s8 mPower;
     /* 7ad */ u8 pad_7ad[0x13];
     /* 7c0 */ u8 mUnk_7c0;
 };
@@ -128,7 +128,7 @@ public:
     /* 6fe */ u8 pad_6fe[2];
     static void RecordContactAndScoreChain(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
     static void RecordVerticalStrikeAndBreak(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
-    static void RecordSideAndBreakOnStateThree(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
+    static void RecordSideAndBreakOnGiant(UnkStruct_021894a8 *self, Unk021894a8A *contactObject);
 };
 
 class UnkStruct_02189604 : public UnkStruct_020ce83c {
@@ -194,7 +194,7 @@ public:
     /* a9f */ u8 pad_a9f[1];
     static void RecordContactAndScoreChain(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
     static void RecordVerticalStrikeAndBreak(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
-    static void RecordSideAndBreakOnStateThree(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
+    static void RecordSideAndBreakOnGiant(UnkStruct_02189604 *self, Unk021894a8A *contactObject);
 };
 
 class UnkStruct_0218972c : public UnkStruct_020986e0 {

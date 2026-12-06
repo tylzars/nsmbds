@@ -111,11 +111,11 @@ s32 Koopafire::ResolvePlayerContact() {
     if ((u16) (mUnk_120.mUnk_a0 & 1) != 0) {
         UnkStruct_021284e8 *touchedObject = func_ov000_020a3d68(&mUnk_120);
         if (func_ov013_02139c88_inline(data_0208b350[touchedObject->mUnk_11e]) == 0) {
-            if (func_ov011_0212bba4(touchedObject) == 1) {
+            if (GetBlueShellSlideKind(touchedObject) == 1) {
                 func_02012398(0x125, &mUnk_5c);
                 return 1;
             }
-            if (func_ov011_0212bba4(touchedObject) == 2) {
+            if (GetBlueShellSlideKind(touchedObject) == 2) {
                 func_02012398(0x125, &mUnk_5c);
                 return 1;
             }

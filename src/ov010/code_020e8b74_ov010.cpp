@@ -109,11 +109,11 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
         UnkStruct_021284e8 *object = func_ov000_020a3d68(collider);
         if (object != 0) {
             if (!func_ov010_020e8410_inline(object)) {
-                if (func_ov011_0212bba4(object) == 1) {
+                if (GetBlueShellSlideKind(object) == 1) {
                     func_02012398(0xe2, &mPos);
                     return 2;
                 }
-                if (func_ov011_0212bba4(object) == 2) {
+                if (GetBlueShellSlideKind(object) == 2) {
                     func_02012398(0xe2, &mPos);
                     return 2;
                 }

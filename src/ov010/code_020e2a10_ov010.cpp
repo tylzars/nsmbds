@@ -27,7 +27,7 @@ static inline BOOL func_ov010_020e2a3c_inline(UnkStruct_021284e8 *slotObject) {
     return slotObject->mUnk_79c != 0 || slotObject->mUnk_7c1 != 0;
 }
 
-static inline BOOL func_ov010_020e3198_inline(UnkStruct_021284e8 *slotObject) {
+static inline BOOL IsPlayerTiny(UnkStruct_021284e8 *slotObject) {
     return slotObject->mPower == 4;
 }
 
@@ -321,7 +321,8 @@ BOOL Projectile::AdvanceSlotKind() {
                 UnkStruct_021284e8 *hitObject = (UnkStruct_021284e8 *) func_ov000_020a3d68(collider);
                 UnkStruct_021284e8 *hitObjectForSlot = (UnkStruct_021284e8 *) func_ov000_020a3d68(collider);
                 if (func_ov000_02098dd8(mPos.y, (UnkStruct_020a4820 *) collider, hitObjectForSlot->mUnk_11e) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) || (hitObject->mUnk_778 & 0x400000) != 0) {
+                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         func_02012398(0x125, &mPos);
                     }
                     CreateEmittersAndRemove();
@@ -413,7 +414,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
             self->mUnk_a0 = self->mUnk_a0 & ~1;
             return;
         }
-        if (func_ov010_020e3198_inline(slotObject)) {
+        if (IsPlayerTiny(slotObject)) {
             slotObject->TryTakeDamage(0, 0, 0x4000, 0);
             return;
         }
@@ -426,7 +427,7 @@ void SlotColliderCallback(UnkStruct_020a4820 *self, UnkStruct_020a4820 *other) {
         if (func_ov010_020e3198_inline2(slotObject)) {
             return;
         }
-        if ((slotObject->mUnk_778 & 0x400000) != 0) {
+        if ((slotObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             return;
         }
         UnkStruct_020391e8 horizontalVector;
@@ -501,7 +502,8 @@ BOOL Projectile::AdvanceDiagonal() {
             s32 hitSlot = hitObjectForSlot->mUnk_11e;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) || (hitObject->mUnk_778 & 0x400000) != 0) {
+                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         func_02012398(0x125, &mPos);
                         CreateEmittersAndRemove();
                     } else {
@@ -591,7 +593,8 @@ BOOL Projectile::AdvanceKindThree() {
             s32 hitSlot = hitObjectForSlot->mUnk_11e;
             if (!func_ov010_020e2a3c_inline(hitObject)) {
                 if (func_ov000_02098dd8(mPos.y, collider, hitSlot) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) || (hitObject->mUnk_778 & 0x400000) != 0) {
+                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         func_02012398(0x125, &mPos);
                     } else {
                         hitObject->TryTakeDamage(0, 0, 0x4000, 0);

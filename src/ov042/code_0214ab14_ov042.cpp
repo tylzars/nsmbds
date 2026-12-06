@@ -224,7 +224,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mUnk_04 = mSegmentCount << 16;
     mBoundsRecord.mUnk_08 = 0x8000;
     mBoundsRecord.mUnk_0c = 0;
-    mBoundsRecord.mUnk_10 = (void *) FlagContactAndFallOnStateThree;
+    mBoundsRecord.mUnk_10 = (void *) FlagContactAndFallOnGiant;
     mBoundsRecord.mUnk_14 = 0;
     mBoundsRecord.mUnk_18 = (Unk020abcfcFn) func_ov042_0214b024;
     mBounds.func_ov000_020ab7b8(this, &mBoundsRecord, 0, 0, &mScale);
@@ -246,7 +246,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
 
 const s32 gFallStartVelocityX[8] = {0x1200, 0x1400, 0x1600, 0x1800, 0x1a00, 0x1c00, 0x1e00, 0x2000};
 
-void FlagContactAndFallOnStateThree(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject) {
+void FlagContactAndFallOnGiant(ObjRotCannon *column, UnkStruct_021284e8 *touchingObject) {
     if ((u8) (data_ov000_020ca850 & 4) != 0) {
         return;
     }
@@ -258,8 +258,8 @@ void FlagContactAndFallOnStateThree(ObjRotCannon *column, UnkStruct_021284e8 *to
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL v2 = touchingObject->mPower == 3;
-    if (v2 == 0) {
+    BOOL isGiant = touchingObject->mPower == 3;
+    if (isGiant == 0) {
         return;
     }
     s32 segmentIndex;
@@ -280,8 +280,8 @@ void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObjec
         return;
     }
     column->mHasPlayerContact = 1;
-    BOOL v2 = touchingObject->mPower == 3;
-    if (v2 == 0) {
+    BOOL isGiant = touchingObject->mPower == 3;
+    if (isGiant == 0) {
         return;
     }
     s32 segmentIndex;

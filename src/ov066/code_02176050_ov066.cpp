@@ -783,7 +783,7 @@ void UnkStruct_02178b04::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         mUnk_11e = v1->mUnk_11e;
         mUnk_3b4 = mUnk_3b4 | 0x2000;
     } else {
-        if (func_ov011_0212bba4(b) == 1) {
+        if (GetBlueShellSlideKind(b) == 1) {
             return;
         }
         v1->TryTakeDamage(this, 0, 0x4000, 0);

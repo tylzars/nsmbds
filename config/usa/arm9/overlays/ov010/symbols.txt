@@ -1353,13 +1353,13 @@ _ZN18UnkStruct_021284e819func_ov010_02111d78Ev kind:function(arm,size=0x74) addr
 _ZN18UnkStruct_021284e819func_ov010_02111decEv kind:function(arm,size=0x94) addr:0x02111dec
 _ZN18UnkStruct_021284e819func_ov010_02111e80Ev kind:function(arm,size=0x88) addr:0x02111e80
 _ZN18UnkStruct_021284e819func_ov010_02111f08Ev kind:function(arm,size=0x70) addr:0x02111f08
-_ZN18UnkStruct_021284e819func_ov010_02111f78Ei kind:function(arm,size=0x728) addr:0x02111f78
+_ZN18UnkStruct_021284e818AdvanceGroundPoundEi kind:function(arm,size=0x728) addr:0x02111f78
 _ZN18UnkStruct_021284e819func_ov010_021126a0Ev kind:function(arm,size=0x40) addr:0x021126a0
-_ZN18UnkStruct_021284e819func_ov010_021126e0Ev kind:function(arm,size=0xd0) addr:0x021126e0
+_ZN18UnkStruct_021284e819StopGroundPoundDiveEv kind:function(arm,size=0xd0) addr:0x021126e0
 _ZN18UnkStruct_021284e819func_ov010_021127b0Ev kind:function(arm,size=0xcc) addr:0x021127b0
-_ZN18UnkStruct_021284e819func_ov010_0211287cEv kind:function(arm,size=0x38) addr:0x0211287c
+_ZN18UnkStruct_021284e820StartGroundPoundDiveEv kind:function(arm,size=0x38) addr:0x0211287c
 _ZN18UnkStruct_021284e819func_ov010_021128b4Ev kind:function(arm,size=0xcc) addr:0x021128b4
-_ZN18UnkStruct_021284e819func_ov010_02112980Ev kind:function(arm,size=0xa0) addr:0x02112980
+_ZN18UnkStruct_021284e820StartGroundPoundFlipEv kind:function(arm,size=0xa0) addr:0x02112980
 _ZN18UnkStruct_021284e819func_ov010_02112a20EP18UnkStruct_020fc988 kind:function(arm,size=0x654) addr:0x02112a20
 _Z19func_ov010_02113074P18UnkStruct_021284e8P18UnkStruct_020fc988 kind:function(arm,size=0xdc) addr:0x02113074
 _ZN18UnkStruct_021284e815AdvanceWallJumpEv kind:function(arm,size=0x27c) addr:0x02113150
@@ -1720,8 +1720,8 @@ gCountPositionXs kind:data(any) addr:0x021219ec
 gScatterPartOffsets kind:data(any) addr:0x02121a0c
 gSequenceFrameIndices kind:data(any) addr:0x02121a2c
 gFirstPartVelocityYRows kind:data(any) addr:0x02121a54
-gThrottledPartRowsPowerThreeFirst kind:data(any) addr:0x02121a94
-gThrottledPartRowsPowerThreeSecond kind:data(any) addr:0x02121b34
+gThrottledPartRowsGiantFirst kind:data(any) addr:0x02121a94
+gThrottledPartRowsGiantSecond kind:data(any) addr:0x02121b34
 gThrottledPartRowsPlainFirst kind:data(any) addr:0x02121bd4
 gThrottledPartRowsPlainSecond kind:data(word[40]) addr:0x02121c74
 gFirstKindVelocityYPerCall kind:data(any) addr:0x02121d14
@@ -1821,7 +1821,7 @@ data_ov010_0212288c kind:data(any) addr:0x0212288c
 data_ov010_021228a8 kind:data(any) addr:0x021228a8
 data_ov010_021228c4 kind:data(any) addr:0x021228c4
 data_ov010_021228d4 kind:data(any) addr:0x021228d4
-data_ov010_021228e4 kind:data(any) addr:0x021228e4
+gSoundIdByPower kind:data(any) addr:0x021228e4
 data_ov010_02122904 kind:data(any) addr:0x02122904
 data_ov010_02122924 kind:data(any) addr:0x02122924
 data_ov010_02122948 kind:data(any) addr:0x02122948

@@ -1141,7 +1141,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollide
     u32 signBit = (ownCollider->mUnk_3c[0] & 0x80000000) >> 31;
     u8 side = signBit;
     s32 offsetValue = ownCollider->mUnk_64[0];
-    if (func_ov011_0212bba4(otherObject) == 1) {
+    if (GetBlueShellSlideKind(otherObject) == 1) {
         if ((side == 0 && otherObject->mUnk_b4 > 0) || (side != 0 && otherObject->mUnk_b4 < 0)) {
             otherObject->mUnk_b4 = 0;
         }
@@ -1339,8 +1339,8 @@ void UnkStruct_021526e0::ReactToPlayerPlunge() {
     u8 side = func_ov000_020a047c((UnkStruct_020986e0 *) slotObject);
     Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline22();
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
-    if (isUpsideDownFunc != 0 || func_ov011_0212bba4(slotObject) == 1 || mUnk_0c == 0x7b) {
-        if (func_ov011_0212bba4(slotObject) == 1 && mModelKind == 1) {
+    if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mUnk_0c == 0x7b) {
+        if (GetBlueShellSlideKind(slotObject) == 1 && mModelKind == 1) {
             mUnk_9c.mUnk_06 = data_ov000_020c4ec8[mUnk_2bd];
             ReactToProjectile();
             return;

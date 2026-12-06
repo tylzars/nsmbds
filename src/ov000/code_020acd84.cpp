@@ -615,10 +615,10 @@ void UnkStruct_020b2408::func_ov000_020b9654(s32 b) {
     p = func_02020608(b);
     n = 0;
     if (p != NULL) {
-        s32 t;
+        s32 isGiant;
 
-        t = p->mPower == 3;
-        if (t != 0) {
+        isGiant = p->mPower == 3;
+        if (isGiant != 0) {
             n++;
         }
     }
@@ -5041,7 +5041,7 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
     u32 v;
     u16 i;
     UnkStruct_021284e8 *p;
-    s32 f;
+    s32 isGiant;
 
     if (b < 0x100) {
         v = data_ov000_020c8484[b];
@@ -5056,8 +5056,8 @@ void UnkStruct_020b2408::func_ov000_020afa30(u32 b) {
         if (b >= 0xb0 && b <= 0xb7) {
             p = func_02020608(0);
             if (p != 0) {
-                f = p->mPower == 3;
-                if (f) {
+                isGiant = p->mPower == 3;
+                if (isGiant) {
                     v = 0;
                 }
             }

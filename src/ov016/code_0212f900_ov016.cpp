@@ -136,7 +136,7 @@ BOOL UnkStruct_02133a9c::func_ov016_021333d4(s32 a) {
 void UnkStruct_02133a9c::ResolveEnemyContact(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b) {}
 
 void UnkStruct_02133a9c::func_ov016_021332a4(UnkStruct_021284e8 *b) {
-    if (func_ov011_0212bba4(b) == 1) {
+    if (GetBlueShellSlideKind(b) == 1) {
         if (mUnk_970 != 0) {
             return;
         }
@@ -180,7 +180,7 @@ void UnkStruct_02133a9c::ResolveContactWithPlayer(UnkStruct_020a4820 *a, UnkStru
         }
         u32 f = 0;
         if (func_ov016_02132960_inline(s, 4)) {
-            if ((((UnkStruct_021284e8 *) b)->mUnk_778 & 0x800000) != 0) {
+            if ((((UnkStruct_021284e8 *) b)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 f = 1;
             }
             mUnk_34c = -1;

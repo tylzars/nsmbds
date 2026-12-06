@@ -347,8 +347,8 @@ void UnkStruct_0218ba40::func_ov109_0218b764(UnkStruct_0218ba40 *a, UnkStruct_02
     if (a->mDirectionCodes[a->mEnds[0].mPathIndex] != 1) {
         return;
     }
-    BOOL v1 = b->mPower == 3;
-    if (!v1) {
+    BOOL isGiant = b->mPower == 3;
+    if (!isGiant) {
         return;
     }
     if ((b->mUnk_78c & 2) == 0) {

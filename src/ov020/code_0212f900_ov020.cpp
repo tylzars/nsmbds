@@ -215,7 +215,7 @@ void func_ov020_02130d6c(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
         return;
     }
     if (e->mUnk_8b6 == 1 || e->mUnk_8b6 == 3) {
-        if (!func_ov020_02130a54_inline_b(a) && func_ov011_0212bba4(a) != 1) {
+        if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
             ((UnkStruct_020986e0 *) a)->func_v25(e, 0, 0x4000, 0);
         }
     }
@@ -239,7 +239,7 @@ void func_ov020_02130c64(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
         return;
     }
     if (e->mUnk_8b6 == 2 || e->mUnk_8b6 == 3) {
-        if (!func_ov020_02130a54_inline_b(a) && func_ov011_0212bba4(a) != 1) {
+        if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
             ((UnkStruct_020986e0 *) a)->func_v25(e, 0, 0x4000, 0);
         }
     }
@@ -283,13 +283,13 @@ void func_ov020_02130a54(UnkStruct_021330a4 *e, UnkStruct_021284e8 *a) {
     }
     if (d < c) {
         if (e->mUnk_8b6 == 5 || e->mUnk_8b6 == 6) {
-            if (!func_ov020_02130a54_inline_b(a) && func_ov011_0212bba4(a) != 1) {
+            if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
                 ((UnkStruct_020986e0 *) a)->func_v25(e, 0, 0x4000, 0);
             }
         }
     } else {
         if (e->mUnk_8b6 == 4 || e->mUnk_8b6 == 6) {
-            if (!func_ov020_02130a54_inline_b(a) && func_ov011_0212bba4(a) != 1) {
+            if (!func_ov020_02130a54_inline_b(a) && GetBlueShellSlideKind(a) != 1) {
                 ((UnkStruct_020986e0 *) a)->func_v25(e, 0, 0x4000, 0);
             }
         }

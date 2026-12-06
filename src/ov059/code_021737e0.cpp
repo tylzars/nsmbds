@@ -7,6 +7,7 @@
 #include "main/code_02021d78.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
+#include "ov011/code_0212b160.h"
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -49,7 +50,7 @@ s32 ObjBellows::func_ov059_02173f28() {
         Unk020abcfcC *v3 = (Unk020abcfcC *) v2->mUnk_04;
         if (v3 != 0 && v3->mUnk_11c == 1) {
             if (v3 != 0) {
-                if ((v3->mUnk_778 & 0x800000) != 0) {
+                if ((v3->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     mUnk_505 = 2;
                     return 2;
                 }

@@ -828,7 +828,7 @@ void UnkStruct_021261d4::ResolveEnemyContact(UnkStruct_020a4820 *collider, UnkSt
 
 void UnkStruct_021261d4::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_020986e0 *other) {
     u8 v1 = (u32) (collider->mUnk_3c[0] & 0x80000000) >> 31;
-    if (func_ov011_0212bba4(other) == 1) {
+    if (GetBlueShellSlideKind(other) == 1) {
         if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_021260f4_inline()) != 0) {
             mUnk_3ee = v1;
             mUnk_11e = other->mUnk_11e;

@@ -205,9 +205,11 @@ static inline Unk020a6c28VFn data_ov000_020c6f70_inline() {
 s32 data_ov000_020cab14;
 u32 data_ov000_020c6f80[2] = {0x48d90000, 0x88b90000};
 Unk020a6c28VFn data_ov000_020cab5c[17] = {
-    data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(), data_ov000_020c6fb8_inline(), data_ov000_020c6f18_inline(),
-    data_ov000_020c6fd8_inline(), data_ov000_020c6f58_inline(), data_ov000_020c6f60_inline(), data_ov000_020c6f20_inline(), data_ov000_020c6f88_inline(),
-    data_ov000_020c6f30_inline(), data_ov000_020c6f70_inline(), data_ov000_020c6fe8_inline(), data_ov000_020c6f38_inline(), data_ov000_020c6ff0_inline(),
+    data_ov000_020c6fd0_inline(), data_ov000_020c6fc8_inline(), data_ov000_020c6f40_inline(),
+    data_ov000_020c6fb8_inline(), data_ov000_020c6f18_inline(), data_ov000_020c6fd8_inline(),
+    data_ov000_020c6f58_inline(), data_ov000_020c6f60_inline(), data_ov000_020c6f20_inline(),
+    data_ov000_020c6f88_inline(), data_ov000_020c6f30_inline(), data_ov000_020c6f70_inline(),
+    data_ov000_020c6fe8_inline(), data_ov000_020c6f38_inline(), data_ov000_020c6ff0_inline(),
     data_ov000_020c6f28_inline(), data_ov000_020c6ff8_inline(),
 };
 static inline Unk020a6c28VFn data_ov000_020c6f58_inline() {
@@ -254,7 +256,7 @@ static inline BOOL func_ov000_020a94c8_inline1(s8 a) {
     return a == 3;
 }
 
-static inline BOOL func_ov000_020a94c8_inline2(s8 a) {
+static inline BOOL IsTinyPower(s8 a) {
     return a == 4;
 }
 
@@ -1018,7 +1020,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
     BOOL c;
 
     r = 0;
-    c = a->mUnk_7ac == 3;
+    c = a->mPower == 3;
     s = 0;
     if (c) {
         s = 1;
@@ -1026,7 +1028,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
     t = func_01fff93c(s);
     r |= t;
     if (mUnk_34[0] != 0) {
-        if (a->mUnk_778 & 0x800000) {
+        if (a->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             mUnk_34[0]->mUnk_6a |= 1;
         }
     }
@@ -1049,7 +1051,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
                 }
                 q = mUnk_24->func_0201d940();
                 if (q != 0) {
-                    if (a->mUnk_778 & 0x800000) {
+                    if (a->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                         q->mUnk_54 |= 1;
                     }
                     g = q->mUnk_55;
@@ -1085,7 +1087,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a9a58(Unk020a94c8D *a) {
         }
     }
     t = r & ~0x400;
-    c = a->mUnk_7ac == 4;
+    c = a->mPower == 4;
     if (c) {
         t &= ~0x1000;
     }
@@ -1179,12 +1181,12 @@ u32 UnkStruct_020a6c28::func_ov000_020a94c8(Unk020a94c8D *a) {
     if (l + 1 == w) {
         x |= 0x20;
     }
-    if (func_ov000_020a94c8_inline2(a->mUnk_7ac)) {
+    if (IsTinyPower(a->mPower)) {
         x = (x & 0x30) >> 4;
     }
     j = x & 3;
     if (j == 3 || (mUnk_7c & 0x2000000)) {
-        if (!func_ov000_020a94c8_inline1(a->mUnk_7ac)) {
+        if (!func_ov000_020a94c8_inline1(a->mPower)) {
             if (!(a->mUnk_784 & 0x40)) {
                 q |= 0x80000000;
                 a->mUnk_60 += 0x1000;
@@ -1271,7 +1273,7 @@ u32 UnkStruct_020a6c28::func_ov000_020a94c8(Unk020a94c8D *a) {
     if (mUnk_b0 & ((i ^ 12) & 0xff)) {
         f = 0;
     }
-    if (j == 3 && !func_ov000_020a94c8_inline1(a->mUnk_7ac) && !(a->mUnk_784 & 0x40)) {
+    if (j == 3 && !func_ov000_020a94c8_inline1(a->mPower) && !(a->mUnk_784 & 0x40)) {
         mUnk_7c |= 0x2000000;
     } else if (x == 0) {
         mUnk_7c &= ~0x2000000;
@@ -2111,8 +2113,8 @@ u32 UnkStruct_020a6c28::func_ov000_020a7c34(UnkStruct_02039208 *a) {
         if (mUnk_8e < 0) {
             return 0;
         }
-        BOOL f = func_02020608(mUnk_8e)->mPower == 4;
-        if (!f) {
+        BOOL isTiny = func_02020608(mUnk_8e)->mPower == 4;
+        if (!isTiny) {
             return 0;
         }
     } else if (t != 0x01010001) {
@@ -3687,4 +3689,3 @@ BOOL func_ov000_020a48b8(u32 a, s32 b, s32 c) {
 void func_ov000_020a489c(void) {
     data_ov000_020cab14 = data_02088bd8;
 }
-

@@ -210,7 +210,7 @@ BOOL Crasher::func_ov108_0218a5ec() {
             SetCurrentFunc(&data_ov108_0218b048);
         }
         if (func_ov000_02099250(0x80000, 0xa0000) != 0) {
-            if (func_ov011_0212bba4(func_020205ec()) != 1 && func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
+            if (GetBlueShellSlideKind(func_020205ec()) != 1 && func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
                 SetCurrentFunc(&data_ov108_0218b038);
             }
         }

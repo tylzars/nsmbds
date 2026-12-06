@@ -19,7 +19,7 @@ struct Unk020a94c8D {
     /* 77c */ u8 pad_77c[0x784 - 0x77c];
     /* 784 */ u32 mUnk_784;
     /* 788 */ u8 pad_788[0x7ac - 0x788];
-    /* 7ac */ s8 mUnk_7ac;
+    /* 7ac */ s8 mPower;
 };
 
 class UnkStruct_020391e8;

@@ -394,7 +394,7 @@ void BossPackun::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollider, UnkSt
             }
             player->mUnk_b4 = weakPushSpeed;
         }
-    } else if (func_ov011_0212bba4(other) == 1) {
+    } else if (GetBlueShellSlideKind(other) == 1) {
         u8 sideIndex = func_ov000_0209acd4(this, &mUnk_5c);
         UnkStruct_020391e8 pushVelocity;
         pushVelocity.mUnk_04 = gPushVelocityXBySide[sideIndex];
@@ -640,7 +640,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     }
     if (result != 3) {
         UnkStruct_021284e8 *player = func_02020608(0);
-        if ((func_02020608(0))->mPower == 4 && (player->mUnk_778 & 0x800000) == 0) {
+        if ((func_02020608(0))->mPower == 4 && (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;
         }
@@ -651,7 +651,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         playerPos.z = playerPosPtr->z;
         s32 damageAmount;
         if ((func_02020608(0))->mPower != 4) {
-            if ((player->mUnk_778 & 0x800000) != 0) {
+            if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
                 if (func_ov015_02132f80_inline(player->mPower, 3)) {
                     func_02012398(0x1af, &mUnk_5c);
