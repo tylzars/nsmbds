@@ -1,5 +1,5 @@
-_ZN18UnkStruct_0217895cD1Ev kind:function(arm,size=0x5c) addr:0x021759a0
-_ZN18UnkStruct_0217895cD0Ev kind:function(arm,size=0x64) addr:0x021759fc
+_ZN18UnkStruct_0217895cD1Ev kind:function(arm,size=0x5c) addr:0x021759a0 weak
+_ZN18UnkStruct_0217895cD0Ev kind:function(arm,size=0x64) addr:0x021759fc weak
 _ZN18UnkStruct_0217895c7func_v6Ev kind:function(arm,size=0x1c) addr:0x02175a60
 _ZN18UnkStruct_0217895c19func_ov066_02175a7cEv kind:function(arm,size=0x98) addr:0x02175a7c
 _ZN18UnkStruct_0217895c7func_v0Ev kind:function(arm,size=0x50) addr:0x02175b14
@@ -50,8 +50,8 @@ data_ov066_021788a4 kind:data(any) addr:0x021788a4
 data_ov066_021788b0 kind:data(any) addr:0x021788b0
 data_ov066_021788cc kind:data(any) addr:0x021788cc
 data_ov066_021788e8 kind:data(any) addr:0x021788e8
-__sinit_ov066_02178908 kind:function(arm,size=0x24) addr:0x02178908
-.p__sinit_ov066_02178908 kind:data(word) addr:0x0217892c
+__sinit_code_021759a0_ov066.cpp kind:function(arm,size=0x24) addr:0x02178908 local
+.p__sinit_code_021759a0_ov066.cpp kind:data(word) addr:0x0217892c local
 @6412 kind:data(any) addr:0x02178940 local
 data_ov066_02178948 kind:data(any) addr:0x02178948 ambiguous
 @6155 kind:data(any) addr:0x02178a68 local
@@ -73,5 +73,5 @@ data_ov066_02178948 kind:data(any) addr:0x02178948 ambiguous
 @6161 kind:data(any) addr:0x02178ae8 local
 data_ov066_02178af0 kind:data(any) addr:0x02178af0 ambiguous
 data_ov066_02178c20 kind:bss(size=0x8) addr:0x02178c20
-_ZTV18UnkStruct_0217895c kind:data(any) addr:0x02178954
+_ZTV18UnkStruct_0217895c kind:data(word[69]) addr:0x02178954
 _ZTV18UnkStruct_02178b04 kind:data(word[69]) addr:0x02178afc

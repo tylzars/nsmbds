@@ -6,6 +6,7 @@
 
 // provisional: file name and boundaries
 src/ov107/code_021899e0_ov107.cpp:
+    complete
     .text       start:0x021899e0 end:0x0218a810
     .init       start:0x0218a810 end:0x0218a84c
     .ctor       start:0x0218a84c end:0x0218a850

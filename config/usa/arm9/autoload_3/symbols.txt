@@ -90,7 +90,7 @@ data_02085ad0 kind:bss addr:0x02085ad0
 data_02085ad4 kind:bss addr:0x02085ad4
 data_02085adc kind:bss addr:0x02085adc
 @2605 kind:bss addr:0x02085ae4 local
-data_02085af0 kind:bss addr:0x02085af0
+data_02085af0 kind:bss(size=0x20) addr:0x02085af0
 data_02085b10 kind:bss addr:0x02085b10
 data_02085b14 kind:bss addr:0x02085b14
 data_02085b18 kind:bss addr:0x02085b18
@@ -281,7 +281,7 @@ data_0208ae40 kind:bss addr:0x0208ae40
 data_0208ae44 kind:bss addr:0x0208ae44
 data_0208ae48 kind:bss addr:0x0208ae48
 data_0208ae4c kind:bss addr:0x0208ae4c
-data_0208ae50 kind:bss addr:0x0208ae50
+data_0208ae50 kind:bss(size=0x4) addr:0x0208ae50
 data_0208ae54 kind:bss(size=0x2) addr:0x0208ae54
 data_0208ae58 kind:bss addr:0x0208ae58
 _ZGVdata_0208ae7c$2667 kind:bss addr:0x0208ae5c local
@@ -407,7 +407,7 @@ data_0208b5dc kind:bss addr:0x0208b5dc
 data_0208b5e0 kind:bss addr:0x0208b5e0
 data_0208b5e4 kind:bss addr:0x0208b5e4
 data_0208b5e8 kind:bss addr:0x0208b5e8
-@2664 kind:bss addr:0x0208b5ec local
+@2664 kind:bss(size=0xc) addr:0x0208b5ec local
 data_0208b5f8 kind:bss(size=0x1) addr:0x0208b5f8
 data_0208b5fc kind:bss addr:0x0208b5fc
 data_0208b600 kind:bss addr:0x0208b600

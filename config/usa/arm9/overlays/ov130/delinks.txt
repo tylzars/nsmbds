@@ -21,6 +21,7 @@ src/ov130/code_02122a3c_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02123944_ov130.cpp:
+    complete
     .text       start:0x02123944 end:0x02124a70
     .data       start:0x02138678 end:0x02138738
 
@@ -58,6 +59,7 @@ src/ov130/code_02126c7c_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02127324_ov130.cpp:
+    complete
     .text       start:0x02127324 end:0x02127ea0
     .rodata     start:0x02137c18 end:0x02137c28
     .data       start:0x021388c4 end:0x0213894c
@@ -70,12 +72,14 @@ src/ov130/code_02127ea0_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02128084_ov130.cpp:
+    complete
     .text       start:0x02128084 end:0x0212883c
     .rodata     start:0x02137c28 end:0x02137c2c
     .data       start:0x02138a24 end:0x02138aa0
 
 // provisional: file name and boundaries
 src/ov130/code_0212883c_ov130.cpp:
+    complete
     .text       start:0x0212883c end:0x02129f24
     .data       start:0x02138aa0 end:0x02138b40
 
@@ -90,6 +94,7 @@ src/ov130/code_02129f24_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_0212d70c_ov130.cpp:
+    complete
     .text       start:0x0212d70c end:0x0212eaec
     .data       start:0x02138c10 end:0x02138ce0
     .bss        start:0x0213acac end:0x0213acb4
@@ -112,6 +117,7 @@ src/ov130/code_0212ff1c_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02132020_ov130.cpp:
+    complete
     .text       start:0x02132020 end:0x02134448
     .data       start:0x02138e2c end:0x02138f84
 
@@ -131,6 +137,7 @@ src/ov130/code_02134e90_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02135230_ov130.cpp:
+    complete
     .text       start:0x02135230 end:0x02136234
     .init       start:0x02137d8c end:0x02137dc0
     .ctor       start:0x02137dcc end:0x02137dd0
@@ -139,6 +146,7 @@ src/ov130/code_02135230_ov130.cpp:
 
 // provisional: file name and boundaries
 src/ov130/code_02136234_ov130.cpp:
+    complete
     .text       start:0x02136234 end:0x02137420
     .data       start:0x0213951c end:0x021395cc
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov052/code_02152840_ov052.h"
 
 class UnkStruct_020076ac;
 
@@ -11,10 +12,6 @@ extern u8 data_02088f2c;
 extern u8 data_02088f34;
 extern u8 data_ov000_020ca850;
 extern u8 data_0203bd88[];
-
-extern "C" {
-void func_ov052_02152bf0(void);
-}
 
 void func_02018ac0(void);
 void func_0200f3d8(void);

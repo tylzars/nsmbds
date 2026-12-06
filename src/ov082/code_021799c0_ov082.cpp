@@ -212,7 +212,7 @@ BOOL UnkStruct_0217b93c::func_v20() {
 }
 
 Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, func_ov082_02179f58};
-const Unk020abcfcB data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
+const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
 s32 UnkStruct_0217b93c::func_v9() {
     UnkStruct_02039208 v1 = mUnk_5c;
@@ -272,7 +272,7 @@ void UnkStruct_0217b93c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     mUnk_9c.mUnk_06 = v1;
 }
 
-const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
+const Unk020abcfcB data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
 const Unk020abcfcB data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
 const Unk020a47a0 data_ov082_0217b888 = {0,  0x8000, 0x7000, 0x7000, 4,
                                          10, 0x93,   0,      0,      (Unk020a4820Fn) func_ov082_02179f7c};

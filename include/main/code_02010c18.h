@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020442dc.h"
 
 class UnkStruct_02010dc4 {
 public:
@@ -24,7 +25,6 @@ extern s32 data_02085a90;
 extern u8 data_02088a48;
 
 void operator delete(void *a);
-u32 func_020442dc(void);
 
 BOOL func_02010df8(u32 a, u32 b, u8 *c);
 void func_02010e40(u32 a);

@@ -29,7 +29,6 @@ void ReleaseKindModelsInPool(void);
 BOOL func_ov010_020e65b4(void);
 void ResetPointValues(void);
 void func_ov052_02152c7c(void);
-void func_ov052_02152bf0(void);
 void func_ov054_0215e3a4(void);
 void ResetPathProgress(void);
 void RefreshPathLengths(void);

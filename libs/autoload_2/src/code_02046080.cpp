@@ -4,20 +4,15 @@
 #include "code_02046644.h"
 #include "code_02070944.h"
 #include "code_0208b7c4.h"
+#include "code_01ffa9a0.h"
+#include "code_0204430c.h"
+#include "code_0207a674.h"
 
 #include "autoload_3/data_0208b788.h"
 #include "autoload_3/data_0208c7c0.h"
 #include "autoload_3/data_0208e7e0.h"
 #include "main/code_02026100.h"
 extern u16 data_020851fc;
-
-extern u64 OS_GetTick(void);
-extern void MB_FakeEndScan(void);
-extern s32 MB_FakeEntryToParent(u32 a);
-extern void func_0207b5c4(void);
-extern void func_02044a50(void *a);
-extern s32 MB_FakeGetParentBssDesc(u32 index, void *destination);
-extern s32 MB_FakeGetParentGameInfo(u32 a, void *b);
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;

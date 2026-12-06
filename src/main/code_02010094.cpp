@@ -13,8 +13,8 @@
 #include "code_02066e98.h"
 #include "code_01ffa9a0.h"
 
-extern "C" char data_0203abb8[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" char data_0203abd4[28] = "/ipl/d_2d_new_mario_ncg.bin";
+extern "C" char data_0203abb8[28] = "/ipl/d_2d_new_mario_ncl.bin";
 extern "C" u16 data_0203abf0[16] = L"New\x30b9\x30fc\x30d1\x30fc\x30de\x30ea\x30aa\x30d6\x30e9\x30b6\x30fc\x30ba";
 extern "C" u16 data_0203ac10[22] = L"New Super Mario Bros.";
 extern "C" u16 data_0203ac3c[22] = L"New SUPER MARIO BROS.";

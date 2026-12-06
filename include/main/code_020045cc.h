@@ -9,11 +9,10 @@ extern "C" {
 void WaitByLoop(s32 a);
 extern "C" OSIntrMode OS_DisableInterrupts(void);
 void OS_Halt(void);
+void func_02004598(void);
 }
 
 void func_02005b10(u32 a);
-
-void func_02004598(void);
 
 void func_020046c0(u32 a, void *b);
 void func_02004664(s32 a, s32 b);

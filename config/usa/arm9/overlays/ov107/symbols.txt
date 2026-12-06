@@ -1,5 +1,5 @@
-_ZN18UnkStruct_0218a710D1Ev kind:function(arm,size=0x110) addr:0x021899e0
-_ZN18UnkStruct_0218a710D0Ev kind:function(arm,size=0x118) addr:0x02189af0
+_ZN18UnkStruct_0218a710D1Ev kind:function(arm,size=0x110) addr:0x021899e0 weak
+_ZN18UnkStruct_0218a710D0Ev kind:function(arm,size=0x118) addr:0x02189af0 weak
 _Z19func_ov107_02189c08v kind:function(arm,size=0x20) addr:0x02189c08
 _ZN18UnkStruct_0218a71019func_ov107_02189c28Ei kind:function(arm,size=0xa0) addr:0x02189c28
 _ZN18UnkStruct_0218a71019func_ov107_02189cc8Ei kind:function(arm,size=0x8c) addr:0x02189cc8
@@ -18,8 +18,8 @@ _ZN18UnkStruct_0218a7108func_v69Eii kind:function(arm,size=0xc) addr:0x0218a6d0
 _ZN18UnkStruct_0218a7108func_v68EP18UnkStruct_020391e8i kind:function(arm,size=0x1c) addr:0x0218a6dc
 _ZN18UnkStruct_0218a7108func_v67Ev kind:function(arm,size=0x18) addr:0x0218a6f8
 _Z19func_ov107_0218a710v kind:function(arm,size=0x100) addr:0x0218a710
-__sinit_ov107_0218a810 kind:function(arm,size=0x3c) addr:0x0218a810
-.p__sinit_ov107_0218a810 kind:data(word) addr:0x0218a84c
+__sinit_code_021899e0_ov107.cpp kind:function(arm,size=0x3c) addr:0x0218a810 local
+.p__sinit_code_021899e0_ov107.cpp kind:data(word) addr:0x0218a84c local
 @4509 kind:data(any) addr:0x0218a860 local
 @4511 kind:data(any) addr:0x0218a868 local
 data_ov107_0218a870 kind:data(any) addr:0x0218a870 ambiguous

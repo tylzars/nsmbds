@@ -348,6 +348,7 @@ src/ov010/code_020f25c4.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020f3860.cpp:
+    complete
     .text       start:0x020f3860 end:0x020f4734
     .init       start:0x02123a14 end:0x02123a18
     .rodata     start:0x02121ec0 end:0x02122568
@@ -391,6 +392,7 @@ src/ov010/code_020f8464.cpp:
 
 // provisional: file name and boundaries
 src/ov010/code_020f9620.cpp:
+    complete
     .text       start:0x020f9620 end:0x020f9a44
     .init       start:0x02123ac8 end:0x02123acc
     .ctor       start:0x02123bf0 end:0x02123bf4

@@ -415,8 +415,8 @@ extern u8 data_ov129_0211b6e8[];
 extern u8 data_ov129_0211a78c[];
 extern u8 data_ov129_0211a2ac[];
 
-void (*data_02039968)(void *a, s32 b) = (void (*)(void *, s32)) func_02006864;
 s32 data_0203996c = 1;
+void (*data_02039968)(void *a, s32 b) = (void (*)(void *, s32)) func_02006864;
 void (*data_02039970[3])(void *a, s32 b) = {(void (*)(void *, s32)) func_02006864,
                                             (void (*)(void *, s32)) func_02006848,
                                             (void (*)(void *, s32)) func_020067f8};
@@ -784,7 +784,6 @@ void func_02006b64(void) {
     data_02085a08 = 0;
 }
 
-UnkStruct_02006ee4 data_02085a70;
 u32 data_02085a74;
 u32 data_02085ad0;
 u32 data_02085acc;
@@ -796,19 +795,20 @@ u32 data_02085ab8;
 s32 data_02085ab4;
 s32 data_02085ab0;
 u32 data_02085aac;
-u32 data_02085a78;
+s32 data_02085aa8;
 u32 data_02085aa4;
 s32 data_02085a84;
+u32 data_02085a78;
 s32 data_02085a9c;
 s32 data_02085a98;
 s32 data_02085a94;
 s32 data_02085a90;
 s32 data_02085a8c;
 u32 data_02085a88;
-s32 data_02085aa0;
+UnkStruct_02006ee4 data_02085a70;
 s32 data_02085a80;
 s32 data_02085a7c;
-s32 data_02085aa8;
+s32 data_02085aa0;
 u32 data_02085ad4[2];
 u8 data_02085adc[8];
 UnkStruct_02085af0 data_02085af0;

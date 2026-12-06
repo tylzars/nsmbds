@@ -53,6 +53,10 @@
 #include "code_020711a0.h"
 #include "code_02044cc8.h"
 #include "code_0204baf0.h"
+#include "code_01ffd798.h"
+#include "code_02071f88.h"
+#include "code_0206ff3c.h"
+#include "code_0207012c.h"
 u8 data_020851f4 = 3;
 u16 data_02085200 = 1;
 u16 data_020851fc = 2;
@@ -827,9 +831,8 @@ u32 func_02047f14(void) {
     return 0;
 }
 
-extern s32 _u32_div_f(s32 a, s32 b);
+extern "C" s32 _u32_div_f(s32 a, s32 b);
 extern void func_020045ec(void);
-extern void DC_WaitWriteBufferEmpty(void);
 extern void WBT_End(void);
 extern void WBT_SetOwnAid(u32 a);
 extern s32 WBT_AidbitmapToAid(s32 a);
@@ -2084,8 +2087,6 @@ void func_0204a0ec(void) {
 }
 
 extern s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
-extern s32 WM_MeasureChannel(void (*a)(void *), s32 b, s32 c, s32 d, u16 e);
-extern u16 WM_GetDispersionBeaconPeriod(void);
 extern s32 MB_CommIsBootable(s32 a);
 extern void MB_DisconnectChild(u32 a);
 extern s32 MB_StartParent(u16 a);
@@ -2527,8 +2528,6 @@ BOOL AreMultiBootChildrenBootable(void) {
     return 1;
 }
 
-extern u16 WM_GetAllowedChannel(void);
-extern u16 WM_GetDispersionScanPeriod(void);
 extern void OS_GetMacAddress(void *a);
 
 BOOL func_0204bab4(void) {

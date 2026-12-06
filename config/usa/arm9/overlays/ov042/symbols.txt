@@ -1,5 +1,5 @@
-_ZN18UnkStruct_02151c4cD1Ev kind:function(arm,size=0x5c) addr:0x02146c60
-_ZN18UnkStruct_02151c4cD0Ev kind:function(arm,size=0x64) addr:0x02146cbc
+_ZN18UnkStruct_02151c4cD1Ev kind:function(arm,size=0x5c) addr:0x02146c60 weak
+_ZN18UnkStruct_02151c4cD0Ev kind:function(arm,size=0x64) addr:0x02146cbc weak
 _ZN18UnkStruct_02151c4c7func_v6Ev kind:function(arm,size=0x1c) addr:0x02146d20
 _ZN18UnkStruct_02151c4c33RequestEndUnlessMatchesSlotObjectEv kind:function(arm,size=0x98) addr:0x02146d3c
 _ZN18UnkStruct_02151c4c7func_v0Ev kind:function(arm,size=0x74) addr:0x02146dd4
@@ -225,10 +225,10 @@ data_ov042_02151ad4 kind:data(any) addr:0x02151ad4
 data_ov042_02151ae0 kind:data(any) addr:0x02151ae0
 data_ov042_02151aec kind:data(any) addr:0x02151aec
 gColliderParams kind:data(any) addr:0x02151afc
-__sinit_ov042_02151b18 kind:function(arm,size=0x68) addr:0x02151b18
+__sinit_code_02146c60_ov042.cpp kind:function(arm,size=0x68) addr:0x02151b18 local
 __sinit_code_02147514_ov042.cpp kind:function(arm,size=0x50) addr:0x02151b80 local
 __sinit_code_0214929c_ov042.cpp kind:function(arm,size=0x24) addr:0x02151bd0 local
-.p__sinit_ov042_02151b18 kind:data(word) addr:0x02151bf4
+.p__sinit_code_02146c60_ov042.cpp kind:data(word) addr:0x02151bf4 local
 .p__sinit_code_02147514_ov042.cpp kind:data(word) addr:0x02151bf8 local
 .p__sinit_code_0214929c_ov042.cpp kind:data(word) addr:0x02151bfc local
 @6242 kind:data(any) addr:0x02151c20 local

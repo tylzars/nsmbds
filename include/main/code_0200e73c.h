@@ -5,6 +5,7 @@
 #include "code_020657f0.h"
 #include "code_02046080.h"
 #include "code_02046644.h"
+#include "code_020442dc.h"
 
 class UnkStruct_02006ee4;
 
@@ -63,9 +64,6 @@ extern u8 data_0203ab88[6];
 extern u32 data_0203ab90[4][2];
 extern u16 data_0203bf9c[16];
 
-extern "C" {}
-
-void func_02044308(void *a, u32 b);
 BOOL func_02011328(u32 a);
 void func_02011344(u32 a);
 void func_02011364(u32 a);

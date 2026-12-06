@@ -147,5 +147,5 @@ BOOL UnkStruct_02018b68::TryLocateAllNinePartQuadTex() {
 }
 
 Shake gShakes[2];
-s32 gSlotShakeOffsetsX[2];
 s32 gSlotShakeOffsetsY[2];
+s32 gSlotShakeOffsetsX[2];

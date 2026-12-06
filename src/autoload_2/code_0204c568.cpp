@@ -13,17 +13,12 @@
 #include "code_0205ea1c.h"
 #include "code_0204de10.h"
 #include "code_0206054c.h"
+#include "code_0206dea4.h"
+#include "code_0206e074.h"
+#include "code_01ffa9a0.h"
+#include "code_020664bc.h"
 
-extern u32 CARD_GetBackupTotalSize(void);
-extern void CARD_LockBackup(u16 lockId);
-extern void CARD_UnlockBackup(u16 a);
 extern "C" void OS_ReleaseLockID(u16 lockID);
-extern s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *callbackArg, s32 isAsync,
-                                      u32 reqType, u32 reqRetry, u32 reqMode);
-extern void CARD_Init(void);
-extern s32 CARD_IdentifyBackup(s32 type);
-extern u64 OS_GetTick(void);
-extern void OS_InitTick(void);
 extern u64 _ll_udiv(u64 a, u64 b);
 
 #include "autoload_3/data_0208fae0.h"
