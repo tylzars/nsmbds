@@ -10,7 +10,7 @@
 #include "ov010/code_020f3860.h"
 #include "ov010/code_020d9fe4.h"
 
-class UnkStruct_02126e40;
+class WavePlatform;
 
 class UnkStruct_ov106_021899e0 {
 public:
@@ -57,7 +57,7 @@ public:
     /* 484 */ UnkStruct_ov106_021899e0 mUnk_484;
     /* 494 */ Unk0218ad74FnA mUnk_494;
     /* 49c */ Unk0218ad74Fn mCurrentFunc;
-    /* 4a4 */ UnkStruct_020e9f24 mUnk_4a4[2];
+    /* 4a4 */ PlatformRef mUnk_4a4[2];
     /* 4ac */ UnkStruct_02039208 mUnk_4ac;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ s32 mUnk_4c0;

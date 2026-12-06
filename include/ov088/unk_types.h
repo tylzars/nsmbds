@@ -268,7 +268,7 @@ public:
     /* 4b0 */ Unk020abcfc mUnk_4b0;
     /* 51c */ Unk020abcfc mUnk_51c;
     /* 588 */ Unk020abcfc mUnk_588;
-    /* 5f4 */ UnkStruct_020ea010 mUnk_5f4;
+    /* 5f4 */ TileFollower mUnk_5f4;
     /* 668 */ UnkStruct_02039208 mUnk_668;
     /* 678 */ u8 mUnk_678[2];
     /* 67a */ u8 pad_67a[2];

@@ -34,7 +34,7 @@ public:
     void func_ov100_0218581c();
     void func_ov100_02185828(const Unk02188e4cA *a, UnkStruct_020030e8 *b);
 
-    /* 3f4 */ UnkStruct_020ea010 mUnk_3f4;
+    /* 3f4 */ TileFollower mUnk_3f4;
     /* 468 */ const Unk02188e4cA *mUnk_468;
     /* 46c */ UnkStruct_020030e8 *mUnk_46c;
     /* 470 */ UnkStruct_020986e0 *mUnk_470[2];

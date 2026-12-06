@@ -8,139 +8,139 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-s32 UnkStruct_02126d18::func_v15() {
-    return mUnk_3f4.TryLocateTexById(0xc70b0596);
+s32 RiderPlatform::func_v15() {
+    return mThreePartQuad.TryLocateTexById(0xc70b0596);
 }
 
-void UnkStruct_02126d18::func_ov010_020e99b0() {
-    UnkStruct_02039208 v1(mUnk_5c);
-    v1.x &= -0x1000;
-    v1.y &= -0x1000;
+void RiderPlatform::FlushAndDraw() {
+    UnkStruct_02039208 roundedPos(mUnk_5c);
+    roundedPos.x &= -0x1000;
+    roundedPos.y &= -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
-    mUnk_3f4.DrawQuadsOfLength(&v1, &mUnk_498, mUnk_4b8, mUnk_9c.mUnk_08);
+    mThreePartQuad.DrawQuadsOfLength(&roundedPos, &mDrawOffset, mLength, mUnk_9c.mUnk_08);
 }
 
-s32 UnkStruct_02126d18::func_ov010_020e98cc(Unk02126d18FnA a, s32 b) {
-    if (mUnk_4a8 != a) {
-        if (mUnk_4a8 != 0) {
-            mUnk_4c6 = -1;
-            (this->*mUnk_4a8)(b);
+s32 RiderPlatform::SetCurrentFunc(Unk02126d18FnA newFunc, s32 argument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(argument);
         }
-        mUnk_4a8 = a;
-        mUnk_4c6 = 0;
-        (this->*mUnk_4a8)(b);
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(argument);
     }
     return 1;
 }
 
-void UnkStruct_02126d18::func_ov010_020e9890(s32 a) {
-    (this->*mUnk_4a8)(a);
+void RiderPlatform::AdvanceCurrentFunc(s32 argument) {
+    (this->*mCurrentFunc)(argument);
 }
 
-void UnkStruct_02126d18::func_ov010_020e980c() {
-    s32 a;
-    mUnk_4c0 = 0;
-    u8 *p = mUnk_4c4;
+void RiderPlatform::UpdateRiders() {
+    s32 offset;
+    mRiderOffsetSum = 0;
+    u8 *p = mRiderFlags;
     p[0] = 0;
     p[1] = 0;
-    Unk0201b0e8B *v1 = mUnk_428.mUnk_10;
-    if (v1 != 0) {
+    Unk0201b0e8B *entry = mUnk_428.mUnk_10;
+    if (entry != 0) {
         do {
-            UnkStruct_020986e0 *v2 = ((UnkStruct_020986e0 **) v1)[1];
-            if (v2->mUnk_11c == 1) {
-                s32 v3 = v2->mUnk_11e;
-                if ((u32) v3 < 2) {
-                    mUnk_4c4[v3] = 1;
-                    a = v1->mUnk_28 - mUnk_4bc;
-                    a = (u32) a;
-                    mUnk_4c0 += a;
+            UnkStruct_020986e0 *carried = ((UnkStruct_020986e0 **) entry)[1];
+            if (carried->mUnk_11c == 1) {
+                s32 index = carried->mUnk_11e;
+                if ((u32) index < 2) {
+                    mRiderFlags[index] = 1;
+                    offset = entry->mUnk_28 - mLineHalfLength;
+                    offset = (u32) offset;
+                    mRiderOffsetSum += offset;
                 }
             }
-            v1 = v1->mUnk_0c;
-        } while (v1 != 0);
+            entry = entry->mUnk_0c;
+        } while (entry != 0);
     }
 }
 
-s32 UnkStruct_02126d18::func_ov010_020e9770() {
-    if (mUnk_4c6 == 0) {
-        mUnk_4c6++;
-        mUnk_4b0 = &UnkStruct_02126d18::func_ov010_020e99b0;
+s32 RiderPlatform::AdvanceLineAndRiders() {
+    if (mCurrentFuncStep == 0) {
+        mCurrentFuncStep++;
+        mDrawFunc = &RiderPlatform::FlushAndDraw;
         mUnk_428.func_0201c080();
-        u8 *p = mUnk_4c4;
-        p[0] = 0;
-        p[1] = 0;
-    } else if (mUnk_4c6 != -1) {
-        func_ov010_020e980c();
+        u8 *flags = mRiderFlags;
+        flags[0] = 0;
+        flags[1] = 0;
+    } else if (mCurrentFuncStep != -1) {
+        UpdateRiders();
         mUnk_428.mAngle = mUnk_9c.mUnk_08;
         ((UnkStruct_0201c0f4 *) &mUnk_428)->func_v2();
     }
     return 1;
 }
 
-s32 UnkStruct_02126d18::func_v0() {
+s32 RiderPlatform::func_v0() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
     mUnk_3b4 = 1;
     mUnk_9c.mUnk_08 = 0;
-    mUnk_4c0 = 0;
-    mUnk_4c7 = 1;
-    u8 *p = mUnk_4c4;
-    p[0] = 0;
-    p[1] = 0;
-    s32 v1 = mUnk_08 & 7;
-    mUnk_4b8 = v1 << 16;
-    mUnk_498.x = -v1 << 15;
-    mUnk_498.y = 0x8000;
-    mUnk_498.z = 0;
-    mUnk_3f4.SetupWithFlipBits(0);
+    mRiderOffsetSum = 0;
+    mRemoveFromListPending = 1;
+    u8 *flags = mRiderFlags;
+    flags[0] = 0;
+    flags[1] = 0;
+    s32 size = mUnk_08 & 7;
+    mLength = size << 16;
+    mDrawOffset.x = -size << 15;
+    mDrawOffset.y = 0x8000;
+    mDrawOffset.z = 0;
+    mThreePartQuad.SetupWithFlipBits(0);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    s32 v2 = v1 << 3;
-    s32 v3 = (v2 << 12) + 0x4000;
-    mUnk_4bc = v3;
-    mUnk_428.func_0201bd60(this, 0, 0, 0x8000, v3, -v3, mUnk_9c.mUnk_08, 0, 0);
+    s32 scaledSize = size << 3;
+    s32 lineHalfLength = (scaledSize << 12) + 0x4000;
+    mLineHalfLength = lineHalfLength;
+    mUnk_428.func_0201bd60(this, 0, 0, 0x8000, lineHalfLength, -lineHalfLength, mUnk_9c.mUnk_08, 0, 0);
     mUnk_384.mUnk_04 = 0;
     mUnk_384.mUnk_08 = 0;
-    mUnk_36c.mUnk_04 = (v2 << 1) + 0x10;
-    mUnk_36c.mUnk_08 = (v2 << 1) + 0x10;
-    mUnk_378.mUnk_04 = (v2 << 1) + 0x10;
-    mUnk_378.mUnk_08 = (v2 << 1) + 0x10;
-    mUnk_4a8 = 0;
-    func_ov010_020e98cc((Unk02126d18FnA) &UnkStruct_02126d18::func_ov010_020e9770, 0);
+    mUnk_36c.mUnk_04 = (scaledSize << 1) + 0x10;
+    mUnk_36c.mUnk_08 = (scaledSize << 1) + 0x10;
+    mUnk_378.mUnk_04 = (scaledSize << 1) + 0x10;
+    mUnk_378.mUnk_08 = (scaledSize << 1) + 0x10;
+    mCurrentFunc = 0;
+    SetCurrentFunc((Unk02126d18FnA) &RiderPlatform::AdvanceLineAndRiders, 0);
     return 1;
 }
 
-BOOL UnkStruct_02126d18::func_v20() {
-    func_ov010_020e9890(0);
+BOOL RiderPlatform::func_v20() {
+    AdvanceCurrentFunc(0);
     return 1;
 }
 
-s32 UnkStruct_02126d18::func_v9() {
-    (this->*mUnk_4b0)();
+s32 RiderPlatform::func_v9() {
+    (this->*mDrawFunc)();
     return 1;
 }
 
-s32 UnkStruct_02126d18::func_v3() {
-    if (mUnk_4c7 == 0) {
+s32 RiderPlatform::func_v3() {
+    if (mRemoveFromListPending == 0) {
         return 1;
     }
     mUnk_428.func_0201c01c();
-    mUnk_4c7 = 0;
+    mRemoveFromListPending = 0;
     return 0;
 }
 
-u32 UnkStruct_02126d18::func_ov010_020e9568() {
-    u8 *v2 = mUnk_4c4;
-    u8 *v3 = mUnk_4c4 + 2;
-    u32 v1 = 0;
+u32 RiderPlatform::IsAnyRiderOn() {
+    u8 *flagCursor = mRiderFlags;
+    u8 *flagEnd = mRiderFlags + 2;
+    u32 anyFlag = 0;
     do {
-        v1 |= *v2;
-        v2++;
-    } while (v2 < v3);
-    return v1;
+        anyFlag |= *flagCursor;
+        flagCursor++;
+    } while (flagCursor < flagEnd);
+    return anyFlag;
 }
 
-UnkStruct_02126d18::~UnkStruct_02126d18() {}
+RiderPlatform::~RiderPlatform() {}

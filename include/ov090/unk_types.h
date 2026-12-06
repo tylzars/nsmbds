@@ -231,7 +231,7 @@ public:
     BOOL SetCurrentFunc(Unk02184dccFn *a);
 
     /* 700 */ Unk02184dccFn *mCurrentFuncEntry;
-    /* 704 */ UnkStruct_020ea010 mUnk_704;
+    /* 704 */ TileFollower mUnk_704;
     /* 778 */ s32 mUnk_778[2];
     /* 780 */ s32 mUnk_780;
     /* 784 */ s32 mUnk_784;

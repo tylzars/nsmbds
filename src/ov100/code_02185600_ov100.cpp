@@ -73,7 +73,7 @@ s32 UnkStruct_02188fe8::func_v0() {
     mUnk_46c = 0;
     mUnk_479 = 0;
     UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
-    mUnk_3f4.func_ov010_020ea18c(&v1, 0, 0);
+    mUnk_3f4.InitAtPosWithSpeed(&v1, 0, 0);
     return TRUE;
 }
 

@@ -68,21 +68,21 @@ void UnkStruct_02132378::func_ov012_02131660() {
         UnkStruct_020030d8 a;
         a.mUnk_04 = x;
         a.mUnk_08 = y;
-        mUnk_4a0.func_ov010_020ea18c(&a, t, 0);
+        mUnk_4a0.InitAtPosWithSpeed(&a, t, 0);
     }
     {
         UnkStruct_020030d8 b;
         b.mUnk_04 = 0x18000;
         b.mUnk_08 = 0;
-        mUnk_4a0.func_ov010_020ea0bc(&b, 1);
+        mUnk_4a0.SetBlockOffset(&b, 1);
     }
     {
         UnkStruct_020030d8 c;
         c.mUnk_04 = -0x18000;
         c.mUnk_08 = 0;
-        mUnk_4a0.func_ov010_020ea0bc(&c, 2);
+        mUnk_4a0.SetBlockOffset(&c, 2);
     }
-    mUnk_4a0.func_ov010_020ea010();
+    mUnk_4a0.StartOnLeftTileOrFall();
 }
 
 BOOL UnkStruct_02132378::func_ov012_0213158c(s32 a) {
@@ -133,9 +133,9 @@ BOOL UnkStruct_02132378::func_ov012_021313fc(s32 a) {
         if (mUnk_52c != 0 && (data_0208af3c & mUnk_334) == 0) {
             SetCurrentFunc(&UnkStruct_02132378::func_ov012_0213158c, 0);
         } else {
-            mUnk_4a0.func_ov010_020ea140();
+            mUnk_4a0.AdvanceUnlessStopped();
             {
-                UnkStruct_020030d8 t = mUnk_4a0.func_ov010_020ea120();
+                UnkStruct_020030d8 t = mUnk_4a0.GetPos();
                 mUnk_5c.x = t.mUnk_04;
                 mUnk_5c.y = t.mUnk_08;
             }

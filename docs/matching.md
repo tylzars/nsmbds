@@ -313,7 +313,7 @@
 - All rows equal but the registers of one sum -> build the sum in steps on one local, `v = a; v += b;`, or keep the
   first half in its own local (func_ov020_02130a54, func_ov088_02181864, func_ov042_0214d420).
 - A field read, updated and masked, registers off -> mask both coordinates into locals first (`s32 v3 = f.y & m; s32 v2
-  = f.x & m;`), then update the fields, the difference in its own local (func_ov010_020eacd8).
+  = f.x & m;`), then update the fields, the difference in its own local (AdvanceShallowLowerTop).
 - A sum whose last operand comes first -> a local for the first part (`s32 v = a->x + b->y;` then `v + b->z`)
   (func_0200ace4).
 - `(a + b - c) & m` as two statements gives `and r6, r6, m` (func_0200ace4).

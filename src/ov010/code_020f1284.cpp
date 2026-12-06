@@ -1,15 +1,15 @@
 #include "ov010/code_020f1284.h"
 #include "ov010/code_020f3860.h"
 
-void UnkStruct_020ea010::func_ov010_020f1284() {
+void TileFollower::func_ov010_020f1284() {
     UnkStruct_020391e8 v1;
-    v1.mUnk_04 = mUnk_44.mUnk_04;
-    v1.mUnk_08 = mUnk_44.mUnk_08;
+    v1.mUnk_04 = mPrevPos.mUnk_04;
+    v1.mUnk_08 = mPrevPos.mUnk_08;
     v1.mUnk_04 &= -0x1000;
     v1.mUnk_08 &= -0x1000;
     UnkStruct_020391e8 v2;
-    v2.mUnk_04 = mUnk_38.mUnk_04;
-    v2.mUnk_08 = mUnk_38.mUnk_08;
+    v2.mUnk_04 = mPos.mUnk_04;
+    v2.mUnk_08 = mPos.mUnk_08;
     v2.mUnk_04 &= -0x1000;
     v2.mUnk_08 &= -0x1000;
     UnkStruct_020391e8 v3;

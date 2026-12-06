@@ -127,62 +127,62 @@ void UnkStruct_0218ad74::AdvanceCurrentFunc(s32 a) {
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a7d0() {
-    UnkStruct_020e9f24 *v1 = mUnk_4a4;
-    UnkStruct_020e9f24 *v2 = v1 + 2;
+    PlatformRef *v1 = mUnk_4a4;
+    PlatformRef *v2 = v1 + 2;
     for (; v1 < v2; v1++) {
-        v1->func_ov010_020ea008(0);
+        v1->SetPlatform(0);
     }
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a6e8() {
     UnkStruct_02039208 v1(mUnk_5c);
-    UnkStruct_020e9f24 *v2 = mUnk_4a4;
+    PlatformRef *v2 = mUnk_4a4;
     v1.y = mUnk_5c.y;
     v1.y = v1.y - mUnk_4c8;
     v1.y = v1.y - 0x8000;
-    v2[0].func_ov010_020ea008((UnkStruct_02126e40 *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
+    v2[0].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
     v1.x = v1.x + mUnk_4c0;
     v1.y = mUnk_4c8 + (mUnk_5c.y - mUnk_4c4);
     v1.y = v1.y - 0x8000;
-    v2[1].func_ov010_020ea008((UnkStruct_02126e40 *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
+    v2[1].SetPlatform((WavePlatform *) func_ov000_020a0b64(0xb0, 3, &v1, 0, 0, 0));
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a6a8() {
-    UnkStruct_020e9f24 *v1 = mUnk_4a4;
-    UnkStruct_020e9f24 *v2 = v1 + 2;
+    PlatformRef *v1 = mUnk_4a4;
+    PlatformRef *v2 = v1 + 2;
     for (; v1 < v2; v1++) {
-        v1->func_ov010_020e9fe4();
+        v1->RequestEndAndClearPlatform();
     }
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a654() {
-    mUnk_4a4[0].func_ov010_020e9fd4(mUnk_5c.y - mUnk_4c8 - 0x8000);
-    mUnk_4a4[1].func_ov010_020e9fd4(mUnk_4c8 + (mUnk_5c.y - mUnk_4c4) - 0x8000);
+    mUnk_4a4[0].SetPlatformY(mUnk_5c.y - mUnk_4c8 - 0x8000);
+    mUnk_4a4[1].SetPlatformY(mUnk_4c8 + (mUnk_5c.y - mUnk_4c4) - 0x8000);
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a614() {
-    UnkStruct_020e9f24 *v1 = mUnk_4a4;
-    UnkStruct_020e9f24 *v2 = v1 + 2;
+    PlatformRef *v1 = mUnk_4a4;
+    PlatformRef *v2 = v1 + 2;
     for (; v1 < v2; v1++) {
-        v1->func_ov010_020e9fb0();
+        v1->StartWave();
     }
 }
 
 void UnkStruct_0218ad74::func_ov106_0218a5d4() {
-    UnkStruct_020e9f24 *v1 = mUnk_4a4;
-    UnkStruct_020e9f24 *v2 = v1 + 2;
+    PlatformRef *v1 = mUnk_4a4;
+    PlatformRef *v2 = v1 + 2;
     for (; v1 < v2; v1++) {
-        v1->func_ov010_020e9f7c();
+        v1->StartFallAndClearPlatform();
     }
 }
 
 u32 UnkStruct_0218ad74::func_ov106_0218a590() {
-    UnkStruct_020e9f24 *v2 = mUnk_4a4;
-    UnkStruct_020e9f24 *v3 = v2 + 2;
+    PlatformRef *v2 = mUnk_4a4;
+    PlatformRef *v3 = v2 + 2;
     u32 v1 = 0;
     for (; v2 < v3; v2++) {
         v1 <<= 1;
-        v1 |= v2->func_ov010_020e9f50();
+        v1 |= v2->IsAnyRiderOn();
     }
     return v1;
 }
@@ -215,12 +215,12 @@ BOOL UnkStruct_0218ad74::func_ov106_0218a3c0(s32 a) {
             func_ov106_0218a654();
             u32 v1 = func_ov106_0218a590();
             if (v1 != 0) {
-                UnkStruct_020e9f24 *v2 = mUnk_4a4 + 2;
-                UnkStruct_020e9f24 *v3 = mUnk_4a4;
+                PlatformRef *v2 = mUnk_4a4 + 2;
+                PlatformRef *v3 = mUnk_4a4;
                 do {
                     v2--;
                     if ((v1 & 1) != 0) {
-                        v2->func_ov010_020e9fb0();
+                        v2->StartWave();
                     }
                     v1 >>= 1;
                 } while (v2 > v3);
@@ -317,12 +317,12 @@ BOOL UnkStruct_0218ad74::func_ov106_02189fe4(s32 a) {
                 mUnk_4ac.y = 0;
                 mUnk_4ac.z = 0;
                 mUnk_4d8 = -1;
-                UnkStruct_020e9f24 *v7 = mUnk_4a4;
-                UnkStruct_020e9f24 *v10 = v7 + 2;
+                PlatformRef *v7 = mUnk_4a4;
+                PlatformRef *v10 = v7 + 2;
                 do {
                     for (u32 v8 = 0; v8 < 2; v8++) {
-                        if (v7->func_ov010_020e9f38(v8) != 0) {
-                            UnkStruct_02039208 *v9 = v7->func_ov010_020e9f24();
+                        if (v7->IsRiderOn(v8) != 0) {
+                            UnkStruct_02039208 *v9 = v7->GetPlatformPos();
                             if (v9 != 0) {
                                 mUnk_4ac.x = v9->x;
                                 mUnk_4ac.y = v9->y;

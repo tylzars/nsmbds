@@ -94,7 +94,7 @@ public:
     /* 4b8 */ UnkStruct_02185d68 mUnk_4b8[4];
     /* 6e8 */ Unk02188054Fn mUnk_6e8;
     /* 6f0 */ Unk02188054FnA mCurrentFunc;
-    /* 6f8 */ UnkStruct_020ea010 mUnk_6f8;
+    /* 6f8 */ TileFollower mUnk_6f8;
     /* 76c */ UnkStruct_02039208 mUnk_76c;
     /* 77c */ s32 mUnk_77c;
     /* 780 */ s16 mUnk_780;

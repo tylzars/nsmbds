@@ -6,32 +6,32 @@
 #include "ov010/code_020ed9dc.h"
 #include "ov010/code_020ee84c.h"
 
-class UnkStruct_02126e40 : public UnkStruct_02126d18 {
+class WavePlatform : public RiderPlatform {
 public:
-    virtual ~UnkStruct_02126e40() {}
+    virtual ~WavePlatform() {}
     virtual s32 func_v0();
     virtual BOOL func_v20();
 };
 
-class UnkStruct_020e9f24 {
+class PlatformRef {
 public:
-    UnkStruct_02039208 *func_ov010_020e9f24();
-    u8 func_ov010_020e9f38(s32 a);
-    u32 func_ov010_020e9f50();
-    void func_ov010_020e9f7c();
-    void func_ov010_020e9fb0();
-    void func_ov010_020e9fd4(s32 a);
-    void func_ov010_020e9fe4();
-    void func_ov010_020ea008(UnkStruct_02126e40 *a);
+    UnkStruct_02039208 *GetPlatformPos();
+    u8 IsRiderOn(s32 a);
+    u32 IsAnyRiderOn();
+    void StartFallAndClearPlatform();
+    void StartWave();
+    void SetPlatformY(s32 a);
+    void RequestEndAndClearPlatform();
+    void SetPlatform(WavePlatform *a);
 
-    /* 00 */ UnkStruct_02126e40 *mUnk_00;
+    /* 00 */ WavePlatform *mPlatform;
 };
 
 BOOL func_ov010_020e9a54(void);
-UnkStruct_02126e40 *func_ov010_020e9eb0(void);
+WavePlatform *CreateWavePlatform(void);
 
 struct Unk02126e2c {
-    /* 00 */ UnkStruct_02126e40 *(*mUnk_00)(void);
+    /* 00 */ WavePlatform *(*mUnk_00)(void);
     /* 04 */ u32 mUnk_04;
     /* 08 */ BOOL (*mUnk_08)(void);
 };

@@ -8,10 +8,10 @@
 
 BOOL UnkStruct_021891cc::func_v20() {
     AdvanceCurrentFunc(0);
-    UnkStruct_020ea010 *v2 = &mUnk_3f4;
-    v2->func_ov010_020ea140();
+    TileFollower *v2 = &mUnk_3f4;
+    v2->AdvanceUnlessStopped();
     {
-        UnkStruct_020030d8 v1 = v2->func_ov010_020ea120();
+        UnkStruct_020030d8 v1 = v2->GetPos();
         mUnk_5c.x = v1.mUnk_04;
         mUnk_5c.y = v1.mUnk_08;
     }
@@ -37,9 +37,9 @@ s32 UnkStruct_021891cc::func_v0() {
     mUnk_49d = v2;
     u32 v9 = (v1 & 0x100000) >> 20;
     mUnk_49e = v9;
-    UnkStruct_020ea010 *v8 = &mUnk_3f4;
+    TileFollower *v8 = &mUnk_3f4;
     if (v9 != 0) {
-        v8->func_ov010_020ea010();
+        v8->StartOnLeftTileOrFall();
     }
     mCurrentFunc = 0;
     u32 v3 = (v1 & 0x300) >> 8;
@@ -178,7 +178,7 @@ BOOL UnkStruct_021891cc::func_ov100_021860f4(s32 a) {
         }
         mUnk_4a1 = v2 - 1;
     } else if (v1 == -1) {
-        mUnk_3f4.func_ov010_020ea0f4(0);
+        mUnk_3f4.SetSpeedWithDirection(0);
     } else {
         BOOL v3 = FALSE;
         if (mUnk_49d != 0) {
@@ -249,7 +249,7 @@ BOOL UnkStruct_021891cc::func_ov100_0218636c(s32 a) {
             mUnk_4a1 = 0;
         }
     } else if (v1 == -1) {
-        mUnk_3f4.func_ov010_020ea0f4(0);
+        mUnk_3f4.SetSpeedWithDirection(0);
     } else {
         BOOL v2 = FALSE;
         if (mUnk_49d != 0) {
@@ -365,7 +365,7 @@ void UnkStruct_021891cc::func_ov100_02186778() {
 }
 
 void UnkStruct_021891cc::func_ov100_0218678c() {
-    UnkStruct_020ea010 *v8 = &mUnk_3f4;
+    TileFollower *v8 = &mUnk_3f4;
     mUnk_5c.x = mUnk_47c.x;
     mUnk_5c.y = mUnk_47c.y;
     mUnk_5c.z = mUnk_47c.z;
@@ -373,20 +373,20 @@ void UnkStruct_021891cc::func_ov100_0218678c() {
     mUnk_4a1 = 0;
     {
         UnkStruct_020030d8 v1(mUnk_5c.x, mUnk_5c.y);
-        v8->func_ov010_020ea18c(&v1, 0, 1);
+        v8->InitAtPosWithSpeed(&v1, 0, 1);
     }
     if (mUnk_49e != 0) {
-        v8->func_ov010_020ea010();
+        v8->StartOnLeftTileOrFall();
     }
     mUnk_479 = 1;
     func_ov100_021868d0();
 }
 
 void UnkStruct_021891cc::func_ov100_02186820() {
-    UnkStruct_020ea010 *v8 = &mUnk_3f4;
+    TileFollower *v8 = &mUnk_3f4;
     s32 v1 = mUnk_494;
     s32 v2;
-    switch (v8->mUnk_6e) {
+    switch (v8->mHandlerKind) {
         case 2:
             if (v1 < 0) {
                 v2 = v1 * -10;
@@ -405,7 +405,7 @@ void UnkStruct_021891cc::func_ov100_02186820() {
             v2 = v1 * -14;
             break;
     }
-    v8->func_ov010_020ea0f4(v2);
+    v8->SetSpeedWithDirection(v2);
 }
 
 void UnkStruct_021891cc::func_ov100_0218688c() {

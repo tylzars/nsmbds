@@ -184,7 +184,7 @@ public:
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_02187620 mUnk_484;
     /* 4a8 */ UnkStruct_02019c18 mUnk_4a8;
-    /* 504 */ UnkStruct_020ea010 mUnk_504;
+    /* 504 */ TileFollower mUnk_504;
     /* 578 */ UnkStruct_020391f8 mUnk_578;
     /* 584 */ Unk02188aacFn mCurrentFunc;
     /* 58c */ s32 mUnk_58c;
