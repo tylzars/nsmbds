@@ -186,7 +186,7 @@ void UnkStruct_02189604::KnockBackSlot(s32 slot) {
     UnkStruct_021284e8 *slotObject = func_02020608(slot);
     UnkStruct_020391e8 knockVector(
         *func_ov098_0218748c_inline((vu8) ((slotObject->mUnk_5c.x - mUnk_5c.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
-    (slotObject)->func_v29(&knockVector, 0);
+    slotObject->func_v29(&knockVector, 0);
 }
 
 void UnkStruct_02189604::KnockBackContactSlots() {

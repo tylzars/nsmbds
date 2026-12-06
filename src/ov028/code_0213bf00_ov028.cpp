@@ -465,7 +465,7 @@ void UnkStruct_021413e4::func_v51() {
     UnkStruct_020391e8 v2;
     v2.mUnk_04 = data_ov028_02140e8c[func_ov000_0209acd4(this, &mUnk_5c)];
     v2.mUnk_08 = 0x2000;
-    (func_02020608(data_02085a7c))->func_v27(&v2);
+    func_02020608(data_02085a7c)->func_v27(&v2);
     func_ov000_0209ab90(1, 0, 0x18000, mUnk_11e);
 }
 
