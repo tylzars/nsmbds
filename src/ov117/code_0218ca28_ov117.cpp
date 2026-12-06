@@ -22,7 +22,7 @@ s32 UnkStruct_0218e0c4::func_v0() {
     }
     mUnk_3b4 = 1;
     Unk0218e0c4A v1 = *(Unk0218e0c4A *) &mUnk_08;
-    mUnk_2bd = v1.mUnk_0;
+    mUnk_2bd = v1.mUnk_00;
     mUnk_5c.z = 0x60000;
     mUnk_ec.x = 0x1000;
     mUnk_ec.y = 0x1000;

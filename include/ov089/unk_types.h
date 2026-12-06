@@ -10,8 +10,8 @@
 #include "main/code_02018fb8.h"
 
 struct Unk0217fd20B {
-    u32 mUnk_0 : 4;
-    u32 mUnk_4 : 24;
+    u32 mUnk_00 : 4;
+    u32 mUnk_04 : 24;
     u32 mUnk_28 : 4;
 };
 

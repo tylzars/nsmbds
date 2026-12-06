@@ -8,8 +8,8 @@
 #include "main/code_020a0edc.h"
 
 struct Unk0218e0c4A {
-    u32 mUnk_0 : 4;
-    u32 mUnk_4 : 24;
+    u32 mUnk_00 : 4;
+    u32 mUnk_04 : 24;
     u32 mUnk_28 : 4;
 };
 
