@@ -29,11 +29,11 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
             touchDrawX = touchPos.mUnk_04 >> 12;
             touchDrawY = touchPos.mUnk_08 >> 12;
             if (data_0208b668 & 16) {
-                func_ov127_02099dc8(data_ov129_02121410.mUnk_00, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(data_ov129_02121410.mUnk_00, touchDrawX, touchDrawY, -1, -1);
             } else {
-                func_ov127_02099dc8(data_ov129_02121410.mUnk_04, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(data_ov129_02121410.mUnk_04, touchDrawX, touchDrawY, -1, -1);
             }
-            func_ov127_02099dc8(data_ov129_02121410.mUnk_08, touchDrawX, touchDrawY, -1, -1);
+            DrawEntriesOnLower(data_ov129_02121410.mUnk_08, touchDrawX, touchDrawY, -1, -1);
         }
         void *entry;
         if (data_0203bcd4 == 74) {
@@ -43,9 +43,9 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
         } else {
             entry = data_ov127_020b3488[0];
         }
-        func_ov127_02099dc8(entry, 128, (mOffsetY >> 12) + 56, -1, -1);
+        DrawEntriesOnLower(entry, 128, (mOffsetY >> 12) + 56, -1, -1);
         if (mCanGiveUp != 0) {
-            func_ov127_02099dc8(data_ov129_02121260[1], 128, (mOffsetY >> 12) + 93, -1, -1);
+            DrawEntriesOnLower(data_ov129_02121260[1], 128, (mOffsetY >> 12) + 93, -1, -1);
         }
     }
     if (mIsTallyShown != 0) {
@@ -63,7 +63,7 @@ void UnkStruct_020bc97c::DrawMarkerAmountAndTally() {
         } else if (mAmount >= 0) {
             DrawNumberByDivision(amountDrawX + 18, amountDrawY, mAmount, mLayer, -1, 2, 0);
         } else {
-            func_ov127_02099a64(data_ov129_0211bc44[16], amountDrawX + 14, amountDrawY, mLayer, -1);
+            DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[16], amountDrawX + 14, amountDrawY, mLayer, -1);
             DrawNumberByDivision(amountDrawX + 26, amountDrawY, -mAmount, mLayer, -1, 2, 0);
         }
     }
@@ -170,7 +170,7 @@ UnkStruct_020391e8 UnkStruct_020bc97c::func_v5() {
 UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex) {
     UnkStruct_020391e8 amountPos = gPlayerCounters[playerIndex]->func_v2();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
-        amountPos.mUnk_08 -= (func_ov127_02099ae0() << 12) + 0xc0000;
+        amountPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
     }
     return amountPos;
 }
@@ -178,7 +178,7 @@ UnkStruct_020391e8 ComputeAmountPosOfPlayer(s32 playerIndex) {
 UnkStruct_020391e8 ComputeTallyPosOfPlayer(s32 playerIndex) {
     UnkStruct_020391e8 tallyPos = gPlayerCounters[playerIndex]->func_v4();
     if (gPlayerCounters[playerIndex]->mLayer == 1) {
-        tallyPos.mUnk_08 -= (func_ov127_02099ae0() << 12) + 0xc0000;
+        tallyPos.mUnk_08 -= (GetScreenGap() << 12) + 0xc0000;
     }
     return tallyPos;
 }
@@ -191,20 +191,20 @@ void UnkStruct_020bbea0::func_v0(Unk020bbb7cA *record) {
 void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 remainingSigned) {
     mStartPos.mUnk_04 = startPos->mUnk_04;
     mStartPos.mUnk_08 = startPos->mUnk_08;
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
     mPlayerIndex = playerIndex;
     mRemainingSigned = remainingSigned;
     mIsActive = 1;
-    mUnk_10 = 32;
+    mTimer = 32;
     UnkStruct_020391e8 toTarget;
     if (remainingSigned >= 0) {
         UnkStruct_020391e8 tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 tallyToTarget = func_02045fb8(&tallyPos, &mUnk_04.mUnk_04);
+        UnkStruct_020391e8 tallyToTarget = func_02045fb8(&tallyPos, &mPos.mUnk_04);
         toTarget = tallyToTarget;
     } else {
         UnkStruct_020391e8 amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
-        UnkStruct_020391e8 amountToTarget = func_02045fb8(&amountPos, &mUnk_04.mUnk_04);
+        UnkStruct_020391e8 amountToTarget = func_02045fb8(&amountPos, &mPos.mUnk_04);
         toTarget = amountToTarget;
     }
     {
@@ -215,7 +215,7 @@ void UnkStruct_020bbea0::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, 
 }
 
 void UnkStruct_020bbea0::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1) != 0) {
+    if (func_0204354c(&mTimer, 0, 1) != 0) {
         if (mRemainingSigned > 0) {
             gPlayerCounters[mPlayerIndex]->AddToTally(1);
         } else {
@@ -224,7 +224,7 @@ void UnkStruct_020bbea0::func_v1() {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    if (mRemainingSigned > 1 && mUnk_10 == 28) {
+    if (mRemainingSigned > 1 && mTimer == 28) {
         {
             UnkStruct_020391e8 startPos;
             startPos.mUnk_04 = mStartPos.mUnk_04;
@@ -236,15 +236,15 @@ void UnkStruct_020bbea0::func_v1() {
     }
     if (mRemainingSigned >= 0) {
         UnkStruct_020391e8 tallyPos = ComputeTallyPosOfPlayer(mPlayerIndex);
-        func_02043d5c(&mUnk_04, &tallyPos, mSpeedPerCall);
+        func_02043d5c(&mPos, &tallyPos, mSpeedPerCall);
     } else {
         UnkStruct_020391e8 amountPos = ComputeAmountPosOfPlayer(mPlayerIndex);
-        func_02043d5c(&mUnk_04, &amountPos, mSpeedPerCall);
+        func_02043d5c(&mPos, &amountPos, mSpeedPerCall);
     }
 }
 
 void UnkStruct_020bbea0::func_v2() {
-    UnkStruct_020391e8 pos = mUnk_04;
+    UnkStruct_020391e8 pos = mPos;
     func_ov129_020b9194(pos.mUnk_04 >> 12, pos.mUnk_08 >> 12, -1, -1);
 }
 
@@ -268,7 +268,7 @@ void UnkStruct_020bba38::StartToken(UnkStruct_020391e8 *pos, s16 playerIndex, s1
 
 void UnkStruct_020391e8::StartTokensToTallyWithSound(s16 playerIndex, s16 count, s32 layer) {
     if (layer == 1) {
-        mUnk_08 = mUnk_08 - ((func_ov127_02099ae0() + 192) << 12);
+        mUnk_08 = mUnk_08 - ((GetScreenGap() + 192) << 12);
     }
     {
         UnkStruct_020391e8 tokenPos;
@@ -282,7 +282,7 @@ void UnkStruct_020391e8::StartTokensToTallyWithSound(s16 playerIndex, s16 count,
 
 void UnkStruct_020391e8::StartTokenToAmount(s16 playerIndex, s32 count, s32 layer) {
     if (layer == 1) {
-        mUnk_08 = mUnk_08 - ((func_ov127_02099ae0() + 192) << 12);
+        mUnk_08 = mUnk_08 - ((GetScreenGap() + 192) << 12);
     }
     {
         UnkStruct_020391e8 tokenPos;

@@ -119,20 +119,20 @@ s32 UnkStruct_020def04::func_v9() {
     if (mUnk_2400 == 1) {
         if (mCurrentPlayer == data_020887f0) {
             if (mUnk_23fe == 1) {
-                func_ov127_0209a024(data_ov129_02120df0[0], data_0203bcd4 == 74 ? 24 : 38,
-                                    data_0203bcd4 == 74 ? 96 : 160, -1, 1);
+                DrawEntriesOnBoth(data_ov129_02120df0[0], data_0203bcd4 == 74 ? 24 : 38, data_0203bcd4 == 74 ? 96 : 160,
+                                  -1, 1);
             } else {
-                func_ov127_0209a024(data_ov129_02120df0[1], data_0203bcd4 == 74 ? 24 : 38,
-                                    data_0203bcd4 == 74 ? 96 : 160, -1, 1);
+                DrawEntriesOnBoth(data_ov129_02120df0[1], data_0203bcd4 == 74 ? 24 : 38, data_0203bcd4 == 74 ? 96 : 160,
+                                  -1, 1);
             }
         }
-        func_ov127_0209a024(data_ov129_02120d60[mPiecesTakenCount], 24, 64, -1, 1);
+        DrawEntriesOnBoth(data_ov129_02120d60[mPiecesTakenCount], 24, 64, -1, 1);
     }
     if (mUnk_23ff == 1) {
         DrawEntryByIndex(mCurrentPlayer, 128, 144, -1, -1);
         s32 glyphBase;
         if (mUnk_23fc == 1) {
-            func_ov127_02099e54(data_ov129_0211bc44[mCurrentPlayer + 8], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mCurrentPlayer + 8], 120, 160, 0);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;
@@ -152,7 +152,7 @@ s32 UnkStruct_020def04::func_v9() {
             }
             DrawNumberByDivision(136, 160, 1, 0, 0, 1, glyphBase);
         } else {
-            func_ov127_02099e54(data_ov129_0211bc44[mCurrentPlayer + 14], 120, 160, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mCurrentPlayer + 14], 120, 160, 0);
             switch (mCurrentPlayer) {
                 case 0:
                     glyphBase = 20;
@@ -178,7 +178,7 @@ s32 UnkStruct_020def04::func_v9() {
                   (data_02080304[(mWaveAngle >> 4) * 2] + 128) / 256 + 8);
     func_02023b30((128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256,
                   (128 - data_02080304[(mWaveAngle >> 4) * 2]) / 256);
-    func_ov127_0209a024(data_ov129_02120ccc[mCenterImageIndex], 128, 96, -1, 1);
+    DrawEntriesOnBoth(data_ov129_02120ccc[mCenterImageIndex], 128, 96, -1, 1);
     for (s32 i = 0; i < 21; i++) {
         if (mPieces[i].mIsActive != 0) {
             u8 isNotDragged = 1;
@@ -216,10 +216,10 @@ void UnkStruct_020def04::func_v19(s32 restartArg) {
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
     mUnk_0e68.func_ov130_02125a7c(&data_ov129_02120d10, 1, 1, 1, 1);
     mUnk_0e68.mUnk_31 = 0;
-    mUnk_0e68.mUnk_28 = func_ov127_02099ae0();
+    mUnk_0e68.mUnk_28 = GetScreenGap();
     mUnk_0ea0.func_ov130_02125a7c(&data_ov129_02120d08, 1, 1, 1, 1);
     mUnk_0ea0.mUnk_31 = 0;
-    mUnk_0ea0.mUnk_28 = func_ov127_02099ae0();
+    mUnk_0ea0.mUnk_28 = GetScreenGap();
     mUnk_0e68.func_ov130_02125760(3);
     mUnk_241c = -1;
     {
@@ -229,7 +229,7 @@ void UnkStruct_020def04::func_v19(s32 restartArg) {
     }
     mUnk_23ec.mUnk_04 = mUnk_23e0.mUnk_04;
     mUnk_23ec.mUnk_08 = mUnk_23e0.mUnk_08;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     for (s32 i = 0; i < 21; i++) {
         mPieces[i].mIsActive = 0;
         mPieces[i].mIsDragged = 0;
@@ -327,13 +327,13 @@ void UnkStruct_020def04::AdvanceFallingPieces() {
 
 void UnkStruct_020def04::ReplaceShownKind(s32 kind) {
     if (mShownKind >= 0) {
-        func_ov127_020996ac(mShownKind);
+        RemoveButtonsOfKind(mShownKind);
     }
     mShownKind = kind;
     if (mShownKind < 0) {
         return;
     }
-    func_ov127_0209987c(mShownKind, 128, 24, 0, -1, 16);
+    OpenButton(mShownKind, 128, 24, 0, -1, 16);
 }
 
 BOOL UnkStruct_020def04::IsTouchPressedInNextPlayerBox() {
@@ -388,7 +388,7 @@ void UnkStruct_020def04::StartNextPlayer() {
     }
     mPiecesTakenCount = 0;
     if (mCurrentPlayer >= 0) {
-        func_ov127_020996ac(mCurrentPlayer + 28);
+        RemoveButtonsOfKind(mCurrentPlayer + 28);
     }
     if (mCurrentPlayer < 0) {
         mCurrentPlayer = mFirstPlayer;
@@ -398,7 +398,7 @@ void UnkStruct_020def04::StartNextPlayer() {
     if (mCurrentPlayer >= data_02088804) {
         mCurrentPlayer = 0;
     }
-    func_ov127_0209987c(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
+    OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
     mUnk_2400 = 1;
     mHandlerFunc = &UnkStruct_020def04::AdvanceDraggingAndTakePieces;
 }

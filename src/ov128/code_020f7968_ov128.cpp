@@ -226,7 +226,7 @@ s32 UnkStruct_020f7968::func_v0() {
     func_ov127_020a5254();
     func_ov127_020a6c28();
     func_ov127_020a6bd0(1);
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     func_v19(-1);
     return TRUE;
 }
@@ -312,7 +312,7 @@ void UnkStruct_020f7968::AdvanceCountdownThenStartRun() {
     if (mCounter < 32) {
         return;
     }
-    func_ov127_020996ac(13);
+    RemoveButtonsOfKind(13);
     mState = 2;
     SetupFollowersAndFlyImageSequence();
     StartTimeLimit();
@@ -345,11 +345,11 @@ void UnkStruct_020f7968::AdvanceCounterThenFinishRun() {
     }
     ClearTimeLimit();
     if (mHasEndedAtTop != 0) {
-        func_ov127_020996ac(27);
+        RemoveButtonsOfKind(27);
         SetOverrideKind(4);
         func_ov128_020ba26c(19);
     } else {
-        func_ov127_020996ac(27);
+        RemoveButtonsOfKind(27);
         func_ov128_020ba26c(3);
     }
     mUnk_b2 = 0;
@@ -525,10 +525,10 @@ void UnkStruct_020f7968::DrawFollowersAndPlayer() {
     }
     for (s32 followerIndex = 0; followerIndex < 2; followerIndex++) {
         if (mPlayers[0].mFollowerIsShown[followerIndex] != 0) {
-            func_ov127_0209a024(data_ov127_020b55ec[mPlayers[0].mFollowerBurstImageIndex[followerIndex] + 4],
-                                mPlayers[0].mFollowerPosX[followerIndex] >> 12,
-                                (mPlayers[0].mFollowerPosY[followerIndex] - mLayerScrolls[2].mScrollY >> 12) - 224, -1,
-                                -1);
+            DrawEntriesOnBoth(data_ov127_020b55ec[mPlayers[0].mFollowerBurstImageIndex[followerIndex] + 4],
+                              mPlayers[0].mFollowerPosX[followerIndex] >> 12,
+                              (mPlayers[0].mFollowerPosY[followerIndex] - mLayerScrolls[2].mScrollY >> 12) - 224, -1,
+                              -1);
         }
     }
 
@@ -538,8 +538,8 @@ void UnkStruct_020f7968::DrawFollowersAndPlayer() {
     u8 *sequenceImages = gPlayerSequenceImages[mPlayers[0].mImageSequence];
     s32 playerFixedX = mPlayers[0].mPosX;
     imageId = *((volatile u8 *) (&sequenceImages[mPlayers[0].mImageIndex]));
-    func_ov127_0209a024(data_ov127_020b6280[imageId], playerFixedX >> 12,
-                        (mPlayers[0].mPosY - mLayerScrolls[2].mScrollY >> 12) - 224, -1, -1);
+    DrawEntriesOnBoth(data_ov127_020b6280[imageId], playerFixedX >> 12,
+                      (mPlayers[0].mPosY - mLayerScrolls[2].mScrollY >> 12) - 224, -1, -1);
 }
 
 void UnkStruct_020f7968::EnterFlyStateAfterCountdown(s32 playerIndex) {
@@ -1164,7 +1164,7 @@ void UnkStruct_020f7968::AdvanceCountdown() {
         mIsCountdownActive = 0;
         mIsCountdownShown = 0;
         mCounter = 0;
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else {
         func_ov130_021232bc(22);
@@ -1304,7 +1304,7 @@ void UnkStruct_020f7968::AdvanceObstacles() {
 void UnkStruct_020f7968::DrawObstacles() {
     for (s32 obstacleIndex = 0; obstacleIndex < 24; obstacleIndex++) {
         if (mObstacles[obstacleIndex].mIsShown != 0) {
-            func_ov127_0209a024(
+            DrawEntriesOnBoth(
                 data_ov127_020b56ec[mObstacles[obstacleIndex].mImageIndex + mObstacles[obstacleIndex].mDirection * 3 +
                                     mObstacles[obstacleIndex].mVariant * 6],
                 mObstacles[obstacleIndex].mPosX >> 12,
@@ -1463,7 +1463,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     }
     s32 horizontal = mTimeDisplayPosX >> 12;
     s32 vertical = mTimeDisplayPosY >> 12;
-    func_ov127_0209a2d8(data_ov128_02100dec[3], horizontal - 40, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[3], horizontal - 40, vertical, 0);
     horizontal -= 8;
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
@@ -1473,7 +1473,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
     }
-    func_ov127_0209a2d8(data_ov128_02100dec[6], horizontal, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[6], horizontal, vertical, 0);
     s32 hundredthsOnes = mTimeLimitSecondRemainder * 100 / 60;
     s32 hundredthsTens = 0;
     while (hundredthsOnes >= 10) {
@@ -1486,7 +1486,7 @@ void UnkStruct_020f7968::DrawTimeLimit() {
     }
     DrawNumberUncapped(horizontal + 16, vertical, hundredthsTens, -1, 0, 0, 0);
     DrawNumberUncapped(horizontal + 32, vertical, hundredthsOnes, -1, 0, 0, 0);
-    func_ov127_0209a2d8(data_ov128_02100dec[7], horizontal + 44, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[7], horizontal + 44, vertical, 0);
 }
 
 void UnkStruct_020f7968::ClearDecors() {
@@ -1551,8 +1551,8 @@ void UnkStruct_020f7968::StartMicPrompt() {
     mIsPromptActive = 1;
     mIsPromptBlinking = 0;
     mNoInputFrames = 90;
-    func_ov127_0209987c(27, 128, 96, 0, -1, 16);
-    func_ov127_02099680(27, mPromptImageIndex);
+    OpenButton(27, 128, 96, 0, -1, 16);
+    SetButtonShownByKind(27, mPromptImageIndex);
 }
 
 void UnkStruct_020f7968::AdvanceMicPrompt() {
@@ -1573,7 +1573,7 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
         mPromptImageIndex = 1;
         mBlinkToggle = 1;
         mIsMicInputSeen = 0;
-        func_ov127_02099680(27, mPromptImageIndex);
+        SetButtonShownByKind(27, mPromptImageIndex);
         return;
     }
     mBlinkFrames++;
@@ -1581,7 +1581,7 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
         mBlinkFrames = 0;
         mBlinkToggle ^= 1;
         mPromptImageIndex ^= 1;
-        func_ov127_02099680(27, mPromptImageIndex);
+        SetButtonShownByKind(27, mPromptImageIndex);
     }
     if (mMicLevel != 0) {
         mIsMicInputSeen = 1;
@@ -1589,7 +1589,7 @@ void UnkStruct_020f7968::AdvanceMicPrompt() {
     if (mIsMicInputSeen != 0 && mBlinkToggle == 0) {
         mIsPromptBlinking = 0;
         mPromptImageIndex = 0;
-        func_ov127_02099680(27, mPromptImageIndex);
+        SetButtonShownByKind(27, mPromptImageIndex);
     }
 }
 

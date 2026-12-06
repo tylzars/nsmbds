@@ -215,7 +215,7 @@ void UnkStruct_020c970c::DrawHandsAndTotals() {
                     totalColumn = 232;
                 }
                 if (IsTwoCardHandAtLimit(i)) {
-                    func_ov127_0209a024(data_ov129_0211d540, totalColumn + 64, ComputePlayerEntryPosY(i) >> 12, -1, -1);
+                    DrawEntriesOnBoth(data_ov129_0211d540, totalColumn + 64, ComputePlayerEntryPosY(i) >> 12, -1, -1);
                 } else {
                     s32 entryFixedY = ComputePlayerEntryPosY(i);
                     DrawNumberByDivision(totalColumn, entryFixedY >> 12, ComputeHandTotal(i), -1, 1, 2, 60);
@@ -244,7 +244,7 @@ void UnkStruct_020c970c::DrawPlayerEntriesAndScores() {
             entryColumn += 8;
             s32 score = mScores[i];
             if (score < 0) {
-                func_ov127_0209a2d8(data_ov129_0211bc44[16], entryColumn, entryRow + 24, v1);
+                DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[16], entryColumn, entryRow + 24, v1);
                 entryColumn += 16;
             }
             if (score < 0) {
@@ -274,8 +274,8 @@ void UnkStruct_020c970c::DrawCardAndDoneButtons() {
     if (mIsDoneByPlayer[mCurrentPlayer] == 1) {
         return;
     }
-    func_ov127_02099dc8(data_ov129_0211d564[1], 128, 32, -1, -1);
-    func_ov127_02099dc8(data_ov129_0211d564[0], 128, 72, -1, -1);
+    DrawEntriesOnLower(data_ov129_0211d564[1], 128, 32, -1, -1);
+    DrawEntriesOnLower(data_ov129_0211d564[0], 128, 72, -1, -1);
 }
 
 void UnkStruct_020c970c::func_ov129_020cbca4() {
@@ -315,10 +315,10 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
             if (mIsWinnerByPlayer[data_020887f0] == 1 && ComputeHandTotal(i) <= 21 ||
                 mIsWinnerByPlayer[data_020887f0] == 0 && ComputeHandTotal(data_020887f0) <= 21) {
                 DrawNumberByDivision(48, lineRow, ComputeHandTotal(data_020887f0), 0, 0, 1, 60);
-                func_ov127_02099e54(data_ov129_0211bc44[19], 64, lineRow, 0);
-                func_ov127_02099dc8(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[19], 64, lineRow, 0);
+                DrawEntriesOnLower(data_ov129_0211d4f8[i], 80, lineRow, -1, -1);
                 DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
-                func_ov127_02099e54(data_ov129_0211bc44[29], 128, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[29], 128, lineRow, 0);
                 totalColumn += 96;
                 localPlayer = data_020887f0;
                 difference = ComputeHandTotal(localPlayer) - ComputeHandTotal(i);
@@ -327,11 +327,11 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
                 }
             } else {
                 if (ComputeHandTotal(i) > 21) {
-                    func_ov127_02099dc8(data_ov129_0211d4f8[i], 64, lineRow, -1, -1);
+                    DrawEntriesOnLower(data_ov129_0211d4f8[i], 64, lineRow, -1, -1);
                 } else {
-                    func_ov127_02099dc8(data_ov129_0211d4f8[data_020887f0], 64, lineRow, -1, -1);
+                    DrawEntriesOnLower(data_ov129_0211d4f8[data_020887f0], 64, lineRow, -1, -1);
                 }
-                func_ov127_02099dc8(data_ov129_0211d4f8[4], 104, lineRow, -1, -1);
+                DrawEntriesOnLower(data_ov129_0211d4f8[4], 104, lineRow, -1, -1);
                 difference = 5;
                 totalColumn += 96;
             }
@@ -340,20 +340,20 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
             }
             func_ov129_020b9194(totalColumn, lineRow, -1, -1);
             if (mIsWinnerByPlayer[data_020887f0] == 1) {
-                func_ov127_02099e54(data_ov129_0211bc44[10], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[10], totalColumn + 16 + digitShift, lineRow, 0);
             } else {
-                func_ov127_02099e54(data_ov129_0211bc44[16], totalColumn + 16 + digitShift, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[16], totalColumn + 16 + digitShift, lineRow, 0);
             }
             DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, 1, 0);
             if (mIsWinnerByPlayer[data_020887f0] == 1 && ComputeHandTotal(data_020887f0) == 21) {
-                func_ov127_02099e54(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
                 if (IsTwoCardHandAtLimit(data_020887f0)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
                 }
             } else if (mIsWinnerByPlayer[i] == 1 && ComputeHandTotal(i) == 21) {
-                func_ov127_02099e54(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
+                DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[23], totalColumn + 64, lineRow, 0);
                 if (IsTwoCardHandAtLimit(i)) {
                     DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
                 } else {
@@ -371,7 +371,7 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
     if (lineCount < 2 || lineCount >= visibleLineCount) {
         return;
     }
-    func_ov127_02099dc8(data_ov129_0211d50c, 128, lineRow - 10, -1, -1);
+    DrawEntriesOnLower(data_ov129_0211d50c, 128, lineRow - 10, -1, -1);
     func_ov129_020b9194(144, lineRow + 4, -1, -1);
     s32 netAmount = mLocalNetAmount;
     void *signEntry = data_ov129_0211bc44[10];
@@ -380,16 +380,16 @@ void UnkStruct_020c970c::DrawResultLinesAndNet() {
         signEntry = data_ov129_0211bc44[16];
     }
     if (netAmount < 10) {
-        func_ov127_02099e54(signEntry, 176, lineRow + 4, 0);
+        DrawMatrixEntryOnLowerAsIs(signEntry, 176, lineRow + 4, 0);
     } else {
-        func_ov127_02099e54(signEntry, 160, lineRow + 4, 0);
+        DrawMatrixEntryOnLowerAsIs(signEntry, 160, lineRow + 4, 0);
     }
     DrawNumberByDivision(192, lineRow + 4, netAmount, 0, -1, 1, 0);
 }
 
 void UnkStruct_020c970c::DrawTieResult() {
     func_ov129_020b9194(112, 60, -1, -1);
-    func_ov127_0209a2d8(data_ov129_0211bc44[10], 128, 60, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[10], 128, 60, 0);
     DrawNumberByDivision(144, 60, 0, -1, -1, 1, 0);
 }
 
@@ -414,9 +414,9 @@ void UnkStruct_020c970c::DrawNetAmountsByPlayer() {
                 signEntry = data_ov129_0211bc44[16];
             }
             if (netAmount < 10) {
-                func_ov127_0209a2d8(signEntry, 232, entryRow, v2);
+                DrawMatrixEntryOnBothAsIs(signEntry, 232, entryRow, v2);
             } else {
-                func_ov127_0209a2d8(signEntry, 216, entryRow, v3);
+                DrawMatrixEntryOnBothAsIs(signEntry, 216, entryRow, v3);
             }
             DrawNumberByDivision(248, entryRow, netAmount, -1, -1, 1, v4);
         }
@@ -458,9 +458,9 @@ void UnkStruct_020c970c::AdvanceInitialHandOut() {
     }
     if (!func_02043464(&mHandOutIntroTimer, 0, 1)) {
         if (mHandOutIntroTimer == 1) {
-            func_ov127_020996ac(47);
+            RemoveButtonsOfKind(47);
         } else if (mHandOutIntroTimer == 119) {
-            func_ov127_0209987c(mScoredRoundCount + 32, 128, 96, 0, -1, 4);
+            OpenButton(mScoredRoundCount + 32, 128, 96, 0, -1, 4);
         }
     }
     s32 playerCount = data_02088804;
@@ -635,7 +635,7 @@ void UnkStruct_020c970c::RefreshWinnersAndAmounts() {
             }
         }
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mHandlerFunc = &UnkStruct_020c970c::StartLocalResultSound;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -928,7 +928,7 @@ void UnkStruct_020c970c::AdvanceFinalTimer() {
 }
 
 void UnkStruct_020c970c::StartFinalRankMessage() {
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) && i != data_020887f0) {

@@ -98,7 +98,7 @@ s32 UnkStruct_020d4a54::func_v0() {
     if (mUnk_2eb4->func_ov127_020a37fc(3) == 0) {
         return 0;
     }
-    func_ov127_02099af0(16);
+    SetScreenGap(16);
     func_v19(-1);
     return 1;
 }
@@ -251,15 +251,15 @@ s32 UnkStruct_020d4a54::func_v9() {
     SetupGlobalLights();
     func_ov127_020a3400();
     func_ov127_0209fff8();
-    if (data_ov127_020b6f48 == 1) {
+    if (gCurrentCameraIndex == 1) {
         s32 a = data_ov127_020b876c;
         s32 y;
         s32 i;
         for (y = 110, i = 0; i < 3; i++, y += 18) {
             if (i >= a) {
-                func_ov127_02099fd0(data_ov128_02100dec[1], y, 12, 0);
+                DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], y, 12, 0);
             } else {
-                func_ov127_02099ea8(data_ov128_02101508, y, 12, -1, -1);
+                DrawEntriesOnUpper(data_ov128_02101508, y, 12, -1, -1);
             }
         }
     }
@@ -270,12 +270,12 @@ s32 UnkStruct_020d4a54::func_v24() {
     if (UnkStruct_020bb4d0::func_v24() == 0) {
         return 0;
     }
-    if (data_ov127_020b6f48 == 0) {
+    if (gCurrentCameraIndex == 0) {
         s32 a = mScrollY >> 12;
         func_02023b94(0, a);
         reg_G2_BG2OFS = (a << 16) & 0x1ff0000;
     } else {
-        s32 a = (mScrollY >> 12) + 192 + func_ov127_02099ae0();
+        s32 a = (mScrollY >> 12) + 192 + GetScreenGap();
         func_02023b94(0, a);
         reg_G2_BG2OFS = (a << 16) & 0x1ff0000;
     }
@@ -358,10 +358,10 @@ void UnkStruct_020d4b9c::InitAtPosition(s32 popupX, s32 popupY, s32 number) {
     mSpeedPerCall.mUnk_08 = 16384;
     mTargetPos.mUnk_04 = popupX;
     mTargetPos.mUnk_08 = popupY - 262144;
-    if (mTargetPos.mUnk_08 < 32768 && mTargetPos.mUnk_08 > -(func_ov127_02099ae0() << 12)) {
+    if (mTargetPos.mUnk_08 < 32768 && mTargetPos.mUnk_08 > -(GetScreenGap() << 12)) {
         mTargetPos.mUnk_08 = 32768;
-    } else if (mTargetPos.mUnk_08 < -753664 - (func_ov127_02099ae0() << 12)) {
-        mTargetPos.mUnk_08 = -753664 - (func_ov127_02099ae0() << 12);
+    } else if (mTargetPos.mUnk_08 < -753664 - (GetScreenGap() << 12)) {
+        mTargetPos.mUnk_08 = -753664 - (GetScreenGap() << 12);
     }
     mTimer = 128;
     mIsActive = 1;

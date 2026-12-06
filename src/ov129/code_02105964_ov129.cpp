@@ -4,7 +4,7 @@
 
 s32 UnkStruct_02105e3c::func_v24() {
     if (func_v28() == 0) {
-        if (data_ov127_020b6f48 == 0) {
+        if (gCurrentCameraIndex == 0) {
             func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
             func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
             reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;

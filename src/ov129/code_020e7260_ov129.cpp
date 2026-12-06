@@ -126,7 +126,7 @@ s32 UnkStruct_020e7260::func_v0() {
     RefreshPatternIndex();
     mState = 0;
     func_020087c0(bg3Chars);
-    func_ov127_02099af0(48);
+    SetScreenGap(48);
     mSecondsRemaining = 30;
     mSecondFrames = 0;
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->InitSlots(mCounterAddTokens, 48, 4);
@@ -162,7 +162,7 @@ void UnkStruct_020e7260::func_v19(s32 a) {
             mUnk_64 = 9998;
         }
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     ResetRoundState();
     RefreshPatternIndex();
     mState = 0;
@@ -929,7 +929,7 @@ void UnkStruct_020e7260::DrawTargetKind() {
     if (mIsTargetKindShown == 0) {
         return;
     }
-    func_ov127_02099e54(data_ov127_020b4974[mTargetKind], mTargetX, mTargetY, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov127_020b4974[mTargetKind], mTargetX, mTargetY, 0);
 }
 
 void UnkStruct_020e7260::AdvancePenaltyPopups() {
@@ -967,8 +967,8 @@ void UnkStruct_020e7260::DrawPieces() {
     }
     for (s32 pieceIndex = 0; pieceIndex < 120; pieceIndex++) {
         if (mIsVisible[pieceIndex] == 1) {
-            func_ov127_02099dc8(data_ov127_020b4974[mKind[pieceIndex]], mPosX[pieceIndex] >> 12,
-                                mPosY[pieceIndex] >> 12, -1, 0);
+            DrawEntriesOnLower(data_ov127_020b4974[mKind[pieceIndex]], mPosX[pieceIndex] >> 12, mPosY[pieceIndex] >> 12,
+                               -1, 0);
         }
     }
 }
@@ -1006,7 +1006,7 @@ void UnkStruct_020e7260::DrawSecondsRemaining() {
     if (mState < 2) {
         return;
     }
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 16, 0);
     DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 0x800, 0, 0);
 }
 
@@ -1123,7 +1123,7 @@ void UnkStruct_020e7260::AdvanceCurtainBackToCenter(s32 curtainIndex) {
         mCurtains[curtainIndex].mPosX = 0x80000;
         mCurtains[curtainIndex].mIsActive = 0;
         mCurtains[curtainIndex].mMoveStep = 0;
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
     } else {
         mCurtains[curtainIndex].mVelocityX -= 0x140;
         if (curtainHorizontal < 128) {
@@ -1132,7 +1132,7 @@ void UnkStruct_020e7260::AdvanceCurtainBackToCenter(s32 curtainIndex) {
         mCurtains[curtainIndex].mPosX = 0x80000;
         mCurtains[curtainIndex].mIsActive = 0;
         mCurtains[curtainIndex].mMoveStep = 0;
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
     }
 }
 
@@ -1175,7 +1175,7 @@ void UnkStruct_020e7260::DrawCurtains() {
             s32 curtainVertical = mCurtains[curtainIndex].mPosY >> 12;
             Unk02099f14B *imageList = *(Unk02099f14B **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *drawnImage = (Unk02099f14A *) func_ov127_02099f14(
+                Unk02099f14A *drawnImage = (Unk02099f14A *) DrawScaledEntryOnUpper(
                     imageList, curtainHorizontal, curtainVertical, -1, 1, (void *) 0x1000, 0);
                 if (drawnImage != 0) {
                     u32 v6 = (drawnImage->mUnk_04 << 16) >> 28;
@@ -1416,36 +1416,36 @@ void UnkStruct_020e7260::AdvanceTouchLockouts() {
 void UnkStruct_020e7260::func_ov129_020e770c() {}
 
 void UnkStruct_020e7330::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void UnkStruct_020e7330::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 3);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e7330::func_v2() {
-    s32 positionHorizontal = mUnk_04.mUnk_04 >> 12;
+    s32 positionHorizontal = mPos.mUnk_04 >> 12;
     s32 markerVertical = (mTargetPos.mUnk_08 + 65536) >> 12;
     if (mPlayerIndex != data_020887f0) {
-        func_ov127_02099e54(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
+        DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
-    s32 positionFixed = mUnk_04.mUnk_04;
-    clampedVertical = mUnk_04.mUnk_08 >> 12;
+    s32 positionFixed = mPos.mUnk_04;
+    clampedVertical = mPos.mUnk_08 >> 12;
     if (clampedVertical <= 8) {
         clampedVertical = 8;
     }
@@ -1457,7 +1457,7 @@ void UnkStruct_020e7330::func_v2() {
         clampedHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, clampedHorizontal, clampedVertical, -1, -1);
-    func_ov127_02099e54(data_ov129_0211bc44[mPlayerIndex + 8], clampedHorizontal - 8, clampedVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 8], clampedHorizontal - 8, clampedVertical + 16, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1476,39 +1476,39 @@ void UnkStruct_020e7330::func_v2() {
             glyphBase = 60;
             break;
     }
-    func_ov127_02099e54(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 16, 0);
 }
 
 void UnkStruct_020e7368::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 += 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void UnkStruct_020e7368::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromCounterIfLive(mPlayerIndex, 1);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e7368::func_v2() {
-    s32 positionHorizontal = mUnk_04.mUnk_04 >> 12;
+    s32 positionHorizontal = mPos.mUnk_04 >> 12;
     s32 markerVertical = (mTargetPos.mUnk_08 - 196608) >> 12;
     if (mPlayerIndex != data_020887f0) {
-        func_ov127_02099e54(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
+        DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[30], positionHorizontal, markerVertical, 0);
     }
     s32 clampedHorizontal;
     s32 clampedVertical;
-    s32 positionFixed = mUnk_04.mUnk_04;
-    clampedVertical = mUnk_04.mUnk_08 >> 12;
+    s32 positionFixed = mPos.mUnk_04;
+    clampedVertical = mPos.mUnk_08 >> 12;
     if (clampedVertical >= 240) {
         clampedVertical = 240;
     }
@@ -1520,7 +1520,7 @@ void UnkStruct_020e7368::func_v2() {
         clampedHorizontal = 16;
     }
     DrawEntryByIndex(mPlayerIndex, clampedHorizontal, clampedVertical - 8, -1, -1);
-    func_ov127_02099e54(data_ov129_0211bc44[mPlayerIndex + 14], clampedHorizontal - 8, clampedVertical + 8, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 14], clampedHorizontal - 8, clampedVertical + 8, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1539,7 +1539,7 @@ void UnkStruct_020e7368::func_v2() {
             glyphBase = 60;
             break;
     }
-    func_ov127_02099e54(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[glyphBase + 1], clampedHorizontal + 8, clampedVertical + 8, 0);
 }
 
 UnkStruct_020e7368::~UnkStruct_020e7368() {}

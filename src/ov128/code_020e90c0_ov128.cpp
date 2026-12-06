@@ -97,7 +97,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT &= ~3;
     MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 2048);
-    func_ov127_020992bc(0, 0, 0);
+    ResetDrawingBg(0, 0, 0);
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
     data_0208b590 |= 4;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~3 | 1;
@@ -117,7 +117,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     GXS_LoadOBJPltt(objPaletteData, 0, 256);
     func_020087c0(objImageData);
     func_020087c0(objPaletteData);
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     ResetRoundState();
     mPatternIndex = 255;
     ShowIntroImage();
@@ -125,7 +125,7 @@ s32 UnkStruct_020e90c0::func_v0() {
     SetupRoamersForRound();
     mState = 1;
     mEntryTimer = 32;
-    func_ov127_0209987c(14, 128, 168, 1, -1, 16);
+    OpenButton(14, 128, 168, 1, -1, 16);
     gOverridableKindX = 128;
     gOverridableKindY = -128;
     mTallyCount = 0;
@@ -170,16 +170,16 @@ void UnkStruct_020e90c0::func_v19(s32 isReset) {
     SetupRoamersForRound();
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
     mState = 0;
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mEntryTimer = 32;
-    func_ov127_0209987c(14, 128, 168, 1, -1, 16);
+    OpenButton(14, 128, 168, 1, -1, 16);
     void *fileData = func_020087f0(0xd907);
     func_02067258(fileData, (u16 *) HW_OBJ_VRAM);
     func_020087c0(fileData);
 }
 
 void UnkStruct_020e90c0::func_v29() {
-    func_ov127_020996ac(8);
+    RemoveButtonsOfKind(8);
 }
 
 void UnkStruct_020e90c0::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
@@ -196,7 +196,7 @@ void UnkStruct_020e90c0::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32
             if ((gStampMask[j] & 1 << k * 4) != 0) {
                 pixelColumn = k + (stampCenterColumn - halfSize);
                 pixelRow = j + (stampCenterRow - halfSize);
-                if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - data_ov127_020b6f54 && pixelRow >= 0 &&
+                if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - gScreenGap && pixelRow >= 0 &&
                     pixelRow < 192) {
                     rowPtr = (u32 *) ((u8 *) G2S_GetBG0CharPtr() + ((pixelColumn / 8 + pixelRow / 8 * 32) * 32));
                     rowPtr += pixelRow & 7;
@@ -223,7 +223,7 @@ void UnkStruct_020e90c0::AdvanceDrawingAndCountdown() {
     if (mEntryTimer != 0) {
         mEntryTimer--;
         if (mEntryTimer == 0) {
-            func_ov127_020996ac(14);
+            RemoveButtonsOfKind(14);
             if (mUnk_b3 == 0) {
                 mUnk_b2 = 1;
                 mUnk_b3 = 1;
@@ -409,7 +409,7 @@ void UnkStruct_020e90c0::AdvanceStrokeDrawing() {
             isShortSegment = 1;
         }
         if (isShortSegment == 0) {
-            func_ov127_02099044(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
+            DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
             mUnk_2ac8 = func_ov130_02123120(mUnk_2ac8, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
         }
     }
@@ -894,7 +894,7 @@ void UnkStruct_020e90c0::EnableDrawingAfterFadeIn() {
     if (hasEarlyStateRoamer != 0) {
         return;
     }
-    func_ov127_020996ac(13);
+    RemoveButtonsOfKind(13);
     mIsDrawingEnabled++;
 }
 
@@ -938,7 +938,7 @@ void UnkStruct_020e90c0::DrawMarkers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            func_ov127_02099dc8(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
         }
     }
 }
@@ -992,7 +992,7 @@ void UnkStruct_020e90c0::DrawCountdown() {
         return;
     }
     DrawNumberWithMatrix(128, 96, mSecondsRemaining, 1, 0, 2048, 0);
-    func_ov127_02099fd0(data_ov128_02100dec[3], 128, 72, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 72, 0);
 }
 
 void UnkStruct_020e90c0::AddBurst(s32 roamerIndex) {
@@ -1029,8 +1029,8 @@ void UnkStruct_020e90c0::AdvanceBursts() {
 void UnkStruct_020e90c0::DrawBursts() {
     for (s32 i = 0; i < 16; i++) {
         if (mBursts[i].mIsVisible != 0) {
-            func_ov127_02099dc8(data_ov127_020b35a8[mBursts[i].mImageIndex], mBursts[i].mPosX >> 12,
-                                mBursts[i].mPosY >> 12, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b35a8[mBursts[i].mImageIndex], mBursts[i].mPosX >> 12,
+                               mBursts[i].mPosY >> 12, -1, -1);
         }
     }
 }
@@ -1119,7 +1119,7 @@ void UnkStruct_020e90c0::DrawOrderNumbers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            func_ov127_02099e54(data_ov128_02103088[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov128_02103088[mOrderNumbers[i].mOrder + 1], pixelColumn, pixelRow, 0);
         }
     }
 }
@@ -1282,7 +1282,7 @@ void UnkStruct_020e90c0::DrawIntroImage() {
     if (mIsIntroImageVisible == 0) {
         return;
     }
-    func_ov127_02099ea8(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
+    DrawEntriesOnUpper(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
 }
 
 void UnkStruct_020e90c0::AdvanceBlink() {
@@ -1342,7 +1342,7 @@ void UnkStruct_020e90c0::AdvanceRiseThenEnterTimer(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityY = 0;
     mDashers[dasherIndex].mState = 1;
     mDashers[dasherIndex].mTimer = 48;
-    func_ov127_0209987c(13, 128, 64, 1, -1, 16);
+    OpenButton(13, 128, 64, 1, -1, 16);
 }
 
 void UnkStruct_020e90c0::AdvanceTimerThenEnterRandomRun(s32 dasherIndex) {
@@ -1557,8 +1557,8 @@ void UnkStruct_020e90c0::DrawDasher() {
     if (mDashers[0].mIsMovingRight != 0) {
         imageIndex += 4;
     }
-    func_ov127_02099ea8(mDashers[0].mState == 8 ? data_ov128_0210245c[imageIndex] : data_ov128_02101590[imageIndex],
-                        pixelColumn, pixelRow, -1, -1);
+    DrawEntriesOnUpper(mDashers[0].mState == 8 ? data_ov128_0210245c[imageIndex] : data_ov128_02101590[imageIndex],
+                       pixelColumn, pixelRow, -1, -1);
 }
 
 void UnkStruct_020e90c0::RequestDasherStop() {

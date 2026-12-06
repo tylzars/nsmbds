@@ -82,18 +82,18 @@ void DrawSignedNumber(s32 value) {
         d = 40;
     }
     func_ov128_020b907c(110, 96, 0, -1);
-    func_ov127_02099e54(signEntry, 128, 96, NULL);
+    DrawMatrixEntryOnLowerAsIs(signEntry, 128, 96, NULL);
     DrawNumberUncapped(146, 96, magnitude, 0, -1, 2, d);
 }
 
 void DrawSlotsAndSignedNumber(void) {
     if (gAddDisabled == 0 && gUsedSlotCount != 0) {
         if ((data_0208b668 & 16) != 0) {
-            func_ov127_02099dc8(data_ov127_020b2e08[0], 20, 48, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b2e08[0], 20, 48, -1, -1);
         } else {
-            func_ov127_02099dc8(data_ov127_020b2e08[1], 20, 48, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b2e08[1], 20, 48, -1, -1);
         }
-        func_ov127_02099dc8(data_ov127_020b2e08[2], 20, 48, -1, -1);
+        DrawEntriesOnLower(data_ov127_020b2e08[2], 20, 48, -1, -1);
     }
     if (gSignedNumberVisible != 0) {
         DrawSignedNumber(gSignedNumber);
@@ -155,7 +155,7 @@ void AdvanceMoveSlotsToRow(void) {
     if (func_02043464(&gTimer, 0, 1) == 0) {
         return;
     }
-    UnkStruct_020391e8 a((((gSlotIndex << 4) + 8) << 12), (-func_ov127_02099ae0() - 16) << 12);
+    UnkStruct_020391e8 a((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
     gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&a);
     func_ov130_021232a8(273);
     if (gSlotIndex == gUsedSlotCount - 1) {
@@ -176,7 +176,7 @@ void AdvanceMoveSlotsToRowByPacedCount(void) {
         if (func_02043464(&gTimer, 0, 1) == 0) {
             return;
         }
-        UnkStruct_020391e8 b((((gSlotIndex << 4) + 8) << 12), (-func_ov127_02099ae0() - 16) << 12);
+        UnkStruct_020391e8 b((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
         gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&b);
         func_ov130_021232a8(273);
         gTimer = 24;
@@ -188,7 +188,7 @@ void AdvanceMoveSlotsToRowByPacedCount(void) {
             gHandlerFunc = NULL;
         }
     } else {
-        UnkStruct_020391e8 c((((gSlotIndex << 4) + 8) << 12), (-func_ov127_02099ae0() - 16) << 12);
+        UnkStruct_020391e8 c((((gSlotIndex << 4) + 8) << 12), (-GetScreenGap() - 16) << 12);
         gSlots[gSlotIndex].StartMoveFromCornerRemoveAmount(&c);
         gAddInProgress = 0;
         if (gSlotIndex == gUsedSlotCount - 1) {
@@ -396,7 +396,7 @@ void AdvanceMoveGridToCorner(void) {
         do {
             s32 columnOffset = index % 5 << 16;
             s32 rowOffset = -(index / 5 << 16);
-            UnkStruct_020391e8 startPoint(393216, -func_ov127_02099ae0() - 16 << 12);
+            UnkStruct_020391e8 startPoint(393216, -GetScreenGap() - 16 << 12);
             if (gAmountRemaining < 5) {
                 startPoint.mUnk_04 = 128 - (gAmountRemaining - 1 << 3) << 12;
             }
@@ -434,7 +434,7 @@ void AdvanceMoveNextGridToCorner(void) {
             do {
                 s32 h = e % 5 << 16;
                 s32 i = -(e / 5 << 16);
-                UnkStruct_020391e8 g(393216, -func_ov127_02099ae0() - 16 << 12);
+                UnkStruct_020391e8 g(393216, -GetScreenGap() - 16 << 12);
                 if (gAmountRemaining < 5) {
                     g.mUnk_04 = 128 - (gAmountRemaining - 1 << 3) << 12;
                 }
@@ -559,7 +559,7 @@ void UnkStruct_020bfee8::StartRemovalFromCorner() {
     mPos.mUnk_04 = 49152;
     mPos.mUnk_08 = 49152;
     mTargetPos.mUnk_04 = 524288;
-    mTargetPos.mUnk_08 = (-func_ov127_02099ae0() - 16) << 12;
+    mTargetPos.mUnk_08 = (-GetScreenGap() - 16) << 12;
     {
         UnkStruct_020391e8 a = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
         mSpeedPerCall = a.func_02045f60(192);

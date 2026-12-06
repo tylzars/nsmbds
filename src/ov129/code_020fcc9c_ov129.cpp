@@ -75,14 +75,14 @@ void UnkStruct_020fc7e8::AdvanceQueue() {
 
 void UnkStruct_020fc7e8::ShowPlayerPrompt(s32 playerIndex) {
     mUnk_cc = playerIndex;
-    func_ov127_020996ac(47);
-    func_ov127_0209987c(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
+    RemoveButtonsOfKind(47);
+    OpenButton(mCurrentPlayer + 28, 128, 184, 0, -1, 4);
 }
 
 void UnkStruct_020fc7e8::ShowPassPrompt(s32 playerIndex) {
     mUnk_cc = playerIndex;
-    func_ov127_020996ac(47);
-    func_ov127_0209987c(21, 128, 184, 0, -1, 4);
+    RemoveButtonsOfKind(47);
+    OpenButton(21, 128, 184, 0, -1, 4);
 }
 
 UnkStruct_020391e8 UnkStruct_020fc7e8::ComputeCellFromPixelPos(UnkStruct_020391e8 pixelPos) {
@@ -160,7 +160,7 @@ void UnkStruct_020fc7e8::AdvanceQueueThenNextPlayer() {
     if (mPassTimer > 0) {
         return;
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mHandlerFunc = gStartNextPlayerAfterQueueFunc;
 }
 
@@ -329,7 +329,7 @@ void UnkStruct_020fc7e8::AdvanceElimination() {
     s32 hasLanded = 0;
     s32 timerBefore = mEliminationTimer;
     if (timerBefore == 224) {
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
     } else if (timerBefore <= 152 && timerBefore >= 128) {
         if (mEliminatedRowPosY > 184) {
             mEliminatedRowPosY--;
@@ -411,7 +411,7 @@ void UnkStruct_020fc7e8::AdvanceElimination() {
 }
 
 void UnkStruct_020fc7e8::StartEnd() {
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mPlacementFrames = 0;
     func_ov130_02122d50();
     mHandlerFunc = gAdvanceUntilCellTimersEndFunc;

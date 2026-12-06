@@ -362,8 +362,8 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
                 IsRankAdjacent(mHandCards[ownIndex][i], mCenterPiles[j]) != 0) {
                 UnkStruct_020391e8 cardHorizontalPos = mHandCards[ownIndex][i]->func_v0();
                 UnkStruct_020391e8 cardVerticalPos = mHandCards[ownIndex][i]->func_v0();
-                func_ov127_0209a024(gPlayableCardHintEntry, cardHorizontalPos.mUnk_04 >> 12,
-                                    (cardVerticalPos.mUnk_08 >> 12) + 32, -1, -1);
+                DrawEntriesOnBoth(gPlayableCardHintEntry, cardHorizontalPos.mUnk_04 >> 12,
+                                  (cardVerticalPos.mUnk_08 >> 12) + 32, -1, -1);
             }
         }
     }
@@ -445,7 +445,7 @@ void UnkStruct_02100d04::AdvanceIntroDecksThenDealHands() {
 }
 
 void UnkStruct_02100d04::SetupRevealCards() {
-    func_ov127_020996ac(23);
+    RemoveButtonsOfKind(23);
     for (s32 i = 0; i < 4; i++) {
         mRevealSlotByPlayer[i] = -1;
         if ((data_02088854[i] & 2) == 0) {
@@ -458,14 +458,14 @@ void UnkStruct_02100d04::SetupRevealCards() {
         }
         if (CountDeckCards(i) > 0) {
             if (i == data_020887f0) {
-                func_ov127_0209987c(23, 128, 72, 0, -1, 16);
+                OpenButton(23, 128, 72, 0, -1, 16);
             }
             mIsRevealReadyByPlayer[i] = 1;
             continue;
         }
         if (CountHandCards(i) >= 2) {
             if (i == data_020887f0) {
-                func_ov127_0209987c(20, 128, 72, 0, -1, 16);
+                OpenButton(20, 128, 72, 0, -1, 16);
             }
             mIsRevealReadyByPlayer[i] = 0;
             continue;
@@ -515,7 +515,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
                     }
                     if (i == data_020887f0) {
                         func_ov130_021232bc(275);
-                        func_ov127_020996ac(20);
+                        RemoveButtonsOfKind(20);
                     }
                     mIsRevealReadyByPlayer[i] = 1;
                     break;
@@ -533,7 +533,7 @@ void UnkStruct_02100d04::AdvanceUntilRevealCardsReady() {
 }
 
 void UnkStruct_02100d04::StartRevealCountdown() {
-    func_ov127_020996ac(23);
+    RemoveButtonsOfKind(23);
     mHandlerFunc = &UnkStruct_02100d04::AdvanceRevealCountdownThenReveal;
 }
 
@@ -541,7 +541,7 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
     mRevealTimer--;
     if (mRevealTimer == 60) {
         if (mIsFinishedByPlayer[data_020887f0] == 0) {
-            func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+            OpenButton(13, 128, 96, 0, -1, 16);
         }
         func_ov130_021232bc(21);
         return;
@@ -553,7 +553,7 @@ void UnkStruct_02100d04::AdvanceRevealCountdownThenReveal() {
     if (mRevealTimer > 0) {
         return;
     }
-    func_ov127_020996ac(13);
+    RemoveButtonsOfKind(13);
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && IsOutOfCards(i) == 0) {
             if (CountDeckCards(i) > 0) {
@@ -702,7 +702,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
             if (mIsFinishedByPlayer[i] == 0 && IsOutOfCards(i) != 0) {
                 mIsFinishedByPlayer[i] = 1;
                 if (i == data_020887f0) {
-                    func_ov127_0209987c(24, 128, 96, 0, -1, 9);
+                    OpenButton(24, 128, 96, 0, -1, 9);
                     func_ov130_02122d50();
                     func_ov130_021232a8(125);
                 }
@@ -730,7 +730,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
             if (mIsFinishedByPlayer[data_020887f0] != 0) {
                 return;
             }
-            func_ov127_0209987c(23, 128, 72, 0, -1, 16);
+            OpenButton(23, 128, 72, 0, -1, 16);
             return;
         }
         if (mUnplayableFrames != 180) {
@@ -748,7 +748,7 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
     }
     mUnplayableFrames = 0;
     if (mIsFinishedByPlayer[data_020887f0] == 1 || IsPlayerHandCardPlayable(data_020887f0) != 0) {
-        func_ov127_020996ac(23);
+        RemoveButtonsOfKind(23);
         mLocalUnplayableFrames = 0;
         return;
     }
@@ -760,12 +760,12 @@ void UnkStruct_02100d04::AdvanceCardDragsAndFinishes() {
         mLocalUnplayableFrames = 90;
         return;
     }
-    func_ov127_0209987c(23, 128, 72, 0, -1, 16);
+    OpenButton(23, 128, 72, 0, -1, 16);
 }
 
 void UnkStruct_02100d04::StartEndTimer() {
     mEndTimer = 120;
-    func_ov127_020996ac(23);
+    RemoveButtonsOfKind(23);
     mHandlerFunc = &UnkStruct_02100d04::AdvanceEndTimerThenStartRanking;
 }
 
@@ -777,7 +777,7 @@ void UnkStruct_02100d04::AdvanceEndTimerThenStartRanking() {
 }
 
 void UnkStruct_02100d04::StartRankingAndClearEntries() {
-    func_ov127_020996ac(24);
+    RemoveButtonsOfKind(24);
     for (s32 i = 0; i < 4; i++) {
         mIsEntryShownByPlayer[i] = 0;
     }

@@ -108,8 +108,8 @@ void UnkStruct_02105e3c::DrawDrifters() {
         if (mDrifters[i].mIsVisible != 0) {
             s32 screenColumn = mDrifters[i].mPosX >> 12;
             s32 screenRow = (mDrifters[i].mPosY - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12;
-            func_ov127_02099e54(data_ov129_0211e5a0[mDrifters[i].mFirstImage], screenColumn, screenRow, 0);
-            func_ov127_02099fd0(data_ov129_0211e5a0[mDrifters[i].mSecondImage], screenColumn, screenRow, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e5a0[mDrifters[i].mFirstImage], screenColumn, screenRow, 0);
+            DrawMatrixEntryOnUpperAsIs(data_ov129_0211e5a0[mDrifters[i].mSecondImage], screenColumn, screenRow, 0);
         }
     }
 }

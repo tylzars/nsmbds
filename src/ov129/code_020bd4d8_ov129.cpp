@@ -125,7 +125,7 @@ void UnkStruct_020c0c04::DrawRows() {
         if (mIsAllTied == 1) {
             column -= 32;
         } else {
-            func_ov127_02099a00(data_ov129_0211d408[mRows[i].mRank], column - 48, line, drawMode, drawArg);
+            DrawEntriesOnScreen(data_ov129_0211d408[mRows[i].mRank], column - 48, line, drawMode, drawArg);
         }
         DrawEntryByIndex(i, column, line, drawMode, -1);
         if (mIsTimeMode == 1) {
@@ -137,20 +137,20 @@ void UnkStruct_020c0c04::DrawRows() {
                 func_020247c8(1, column + 80, line, 536, 10, 1073741824, 0);
             } else {
                 if (value == -1) {
-                    func_ov127_02099a00(data_ov129_0211bc44[19], column + 46, line, drawMode, drawArg);
+                    DrawEntriesOnScreen(data_ov129_0211bc44[19], column + 46, line, drawMode, drawArg);
                 } else {
                     DrawSixDigitNumber(column + 48, line, seconds, drawMode, drawArg, alignment, glyphBase);
                 }
-                func_ov127_02099a00(data_ov129_0211bc44[27], column + 56, line - 6, drawMode, drawArg);
+                DrawEntriesOnScreen(data_ov129_0211bc44[27], column + 56, line - 6, drawMode, drawArg);
                 if (mRows[i].mValue == -1) {
-                    func_ov127_02099a00(data_ov129_0211bc44[19], column + 70, line, drawMode, drawArg);
+                    DrawEntriesOnScreen(data_ov129_0211bc44[19], column + 70, line, drawMode, drawArg);
                 } else {
                     if (hundredths < 10) {
                         DrawSixDigitNumber(column + 64, line, 0, drawMode, drawArg, alignment, glyphBase);
                     }
                     DrawSixDigitNumber(column + 72, line, hundredths, drawMode, drawArg, alignment, glyphBase);
                 }
-                func_ov127_02099a00(data_ov129_0211bc44[28], column + 80, line - 6, drawMode, drawArg);
+                DrawEntriesOnScreen(data_ov129_0211bc44[28], column + 80, line - 6, drawMode, drawArg);
             }
         } else {
             DrawNumberByDivision(column + 48, line, mRows[i].mValue, drawMode, drawArg, alignment, glyphBase);
@@ -510,10 +510,12 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
             if (mIsSigned != 0 && value < 0) {
                 if (mUsesSixDigitDraw == 1) {
                     counterColumn -= digitCount * 4 + 2;
-                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode, -1);
+                    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode,
+                                                    -1);
                 } else {
                     counterColumn -= digitCount * 8 + 2;
-                    func_ov127_02099a64(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode, -1);
+                    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[i + 14], counterColumn, counterLine, drawMode,
+                                                    -1);
                 }
                 counterColumn = ((mOffset.mUnk_04 + mCounters[i].mPosX) >> 12) + 4;
             }
@@ -538,7 +540,8 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 markerLine -= 16;
             }
             if (mUsesSixDigitDraw == 1) {
-                func_ov127_02099a64(data_ov129_0211d498[markerIndex], markerLeftColumn - 16, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn - 16, markerLine,
+                                                drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mUnk_04) >> 12;
                 if (mUnk_ee == 0) {
                     v14 += 8;
@@ -549,14 +552,15 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 } else {
                     v14 += digitCount << 3;
                 }
-                func_ov127_02099a64(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
             } else {
                 if (mUnk_ee == 0) {
                     markerLeftColumn -= 14;
                 } else {
                     markerLeftColumn -= 16;
                 }
-                func_ov127_02099a64(data_ov129_0211d498[markerIndex], markerLeftColumn, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex], markerLeftColumn, markerLine,
+                                                drawMode, -1);
                 s32 v14 = (mMarkerRightPosX + mOffset.mUnk_04) >> 12;
                 if (mUnk_ee == 0) {
                     v14 += 12;
@@ -567,7 +571,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
                 } else {
                     v14 += digitCount << 4;
                 }
-                func_ov127_02099a64(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
+                DrawEntryOnScreenWithNullMatrix(data_ov129_0211d498[markerIndex + 2], v14, markerLine, drawMode, -1);
             }
         }
     }
@@ -575,7 +579,7 @@ void UnkStruct_020bfab8::DrawEntriesAndCounters() {
 
 s32 UnkStruct_020bfab8::ComputeCounterPosY(s32 playerIndex) {
     if (mHasOffsetMoveStarted != 0) {
-        s32 v1 = func_ov127_02099ae0();
+        s32 v1 = GetScreenGap();
         return mOffset.mUnk_08 + mCounters[playerIndex].mPosY + 786432 + (v1 << 12);
     } else {
         return mOffset.mUnk_08 + mCounters[playerIndex].mPosY;
@@ -754,7 +758,7 @@ void UnkStruct_020bfab8::StartOffsetMove(s32 targetY) {
     mHasOffsetMoveStarted = mIsOffsetMoving;
     for (s32 i = 0; i < 4; i++) {
         if ((data_02088854[i] & 2) != 0 && mEntries[i].mDrawMode == 1) {
-            s32 v1 = func_ov127_02099ae0();
+            s32 v1 = GetScreenGap();
             mEntries[i].mPosY = -(786432 - mEntries[i].mPosY + (v1 << 12));
             mEntries[i].mDrawMode = 255;
             mCounters[i].mPosY = -(786432 - mCounters[i].mPosY + (v1 << 12));
@@ -762,7 +766,7 @@ void UnkStruct_020bfab8::StartOffsetMove(s32 targetY) {
         }
     }
     mOffsetSpeedPerCall = 4096;
-    mOffsetTargetY = targetY + (func_ov127_02099ae0() << 12);
+    mOffsetTargetY = targetY + (GetScreenGap() << 12);
 }
 
 s16 UnkStruct_020bfab8::GetCounterValue(s32 a) {
@@ -1569,7 +1573,7 @@ void UnkStruct_020bf710::DrawModelAndIndicator() {
     if (mIsVisible == 0) {
         return;
     }
-    if (data_ov127_020b6f48 == 1) {
+    if (gCurrentCameraIndex == 1) {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mUnk_58, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mUnk_58, gAmbientColorSecondCamera);
     } else {
@@ -1581,15 +1585,15 @@ void UnkStruct_020bf710::DrawModelAndIndicator() {
         gCurrentCamera->func_ov127_0209ce28(&mPos, indicatorScreenPos);
         indicatorScreenPos[1] =
             indicatorScreenPos[1] - (((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] << 2) + 0x30000) >> 12);
-        if (data_ov127_020b6f48 == 1) {
-            indicatorScreenPos[1] = indicatorScreenPos[1] - (func_ov127_02099ae0() + 192);
+        if (gCurrentCameraIndex == 1) {
+            indicatorScreenPos[1] = indicatorScreenPos[1] - (GetScreenGap() + 192);
         }
         s32 v2 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
         s32 v3 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
         s32 indicatorMatrix[4] = {0, 0, 0, 0};
         indicatorMatrix[3] = -v3;
         indicatorMatrix[0] = v2;
-        func_ov127_0209a1a8(gIndicator, indicatorScreenPos[0], indicatorScreenPos[1], -1, -1, indicatorMatrix);
+        DrawMatrixEntryOnBoth(gIndicator, indicatorScreenPos[0], indicatorScreenPos[1], -1, -1, indicatorMatrix);
     }
     mModelAndAnimation.func_v3(&gCharacterDrawScale);
 }

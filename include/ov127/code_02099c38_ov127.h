@@ -4,24 +4,26 @@
 #include "ov127/unk_types.h"
 #include "main/code_0200bed4.h"
 
-void func_ov127_02099c38(Unk0200bed4A *a, s32 b, s32 c, void *d);
-s32 func_ov127_02099d2c(Unk0200bed4A *a, Unk0200bed4A *b, s32 c);
-void func_ov127_02099dc8(void *a, s32 b, s32 c, s32 d, s32 e);
-void func_ov127_02099dfc(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
-void func_ov127_02099e54(void *a, s32 b, s32 c, void *d);
-void func_ov127_02099ea8(void *a, s32 b, s32 c, s32 d, s32 e);
-Unk020247c8 *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
-void func_ov127_02099f78(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
-void func_ov127_02099fd0(void *a, s32 b, s32 c, void *d);
-void func_ov127_0209a024(void *a, s32 b, s32 c, s32 d, s32 e);
-Unk020247c8 *func_ov127_0209a0c0(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
-void func_ov127_0209a1a8(void *a, s32 b, s32 c, s32 d, s32 e, void *f);
-void func_ov127_0209a240(void *a, s32 b, s32 c, s32 d, void *e);
-void func_ov127_0209a2d8(void *a, s32 b, s32 c, void *d);
-void func_ov127_0209a368(void);
-void func_ov127_0209a3d8(void);
-void func_ov127_0209a3e4(void);
-void func_ov127_0209a468(void);
-void func_ov127_0209a4a8(s32 a, s16 b);
-void func_ov127_0209a53c(s32 a, s32 b);
-BOOL func_ov127_0209a5d0(s32 a, s32 b);
+void DrawEachEntryOnLowerWithMatrix(Unk0200bed4A *entries, s32 column, s32 row, void *matrix);
+s32 CopyEntriesWithTileOffset(Unk0200bed4A *sourceEntries, Unk0200bed4A *destEntries, s32 tileOffset);
+void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+Unk020247c8 *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+                                    u16 angle);
+void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+Unk020247c8 *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *scale,
+                                  u16 angle);
+void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix);
+void ClearBgScrolls(void);
+void DisableAllVramBanks(void);
+void DrawTouchButtons(void);
+void AdvanceTouchButtons(void);
+void ClearTileSlotInUse(s32 screen, s16 slot);
+void SetTileSlotInUse(s32 screen, s32 slot);
+BOOL IsTileSlotInUse(s32 screen, s32 slot);

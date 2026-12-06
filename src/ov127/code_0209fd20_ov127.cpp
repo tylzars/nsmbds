@@ -611,7 +611,7 @@ void UnkStruct_020a04a4::func_ov127_020a0c10() {
         if (mUnk_e4.y > 0) {
             p = (u16) (d + 0xfe99) <= 1 ? gSecondCamera : data_ov128_0210439c;
             p->func_ov127_0209cf5c(&mUnk_e4, &x, &y);
-            y = y - (func_ov127_02099ae0() + 192);
+            y = y - (GetScreenGap() + 192);
         } else {
             p = (u16) (d + 0xfe99) <= 1 ? gFirstCamera : data_ov128_0210438c;
             p->func_ov127_0209cf5c(&mUnk_e4, &x, &y);

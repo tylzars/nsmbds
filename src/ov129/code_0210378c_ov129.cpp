@@ -8,7 +8,7 @@ void UnkStruct_02105e3c::ResetMapPiecesAndDecor() {
         mPieceTouched[i] = 0;
         mPieceSequences[i].func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
         mPieceSequences[i].mUnk_31 = 0;
-        mPieceSequences[i].mUnk_28 = func_ov127_02099ae0();
+        mPieceSequences[i].mUnk_28 = GetScreenGap();
         mPieceSequences[i].func_ov130_02125760(0);
     }
     for (s32 i = 0; i < 128; i++) {

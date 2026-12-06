@@ -815,7 +815,7 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
     data_ov128_02104c90 = data_ov128_02104c90 - 1;
     if (mPos.y > 0) {
         data_ov128_0210439c->func_ov127_0209cf5c(&mPos, &a, &b);
-        b = b - (func_ov127_02099ae0() + 192);
+        b = b - (GetScreenGap() + 192);
     } else {
         data_ov128_0210438c->func_ov127_0209cf5c(&mPos, &a, &b);
     }

@@ -102,7 +102,7 @@ void UnkStruct_020ccd94::AdvanceCountdownThenStartRun() {
     if (mCounter < 60) {
         return;
     }
-    func_ov127_020996ac(13);
+    RemoveButtonsOfKind(13);
     mState = 2;
     SetupFollowersAndFlyImageSequence();
     StartTimeLimit();
@@ -118,12 +118,12 @@ void UnkStruct_020ccd94::EnterEndStateOrAdvanceRun() {
             mRankRows.SetRowValue(i, (s16) mFramesToTopByPlayer[i]);
         }
         ClearMarkers();
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
         mRankRows.StartRanking();
         mState = 3;
         mCounter = 32;
         ClearMicPrompt();
-        func_ov127_020996ac(27);
+        RemoveButtonsOfKind(27);
         func_ov130_02122d50();
     } else {
         AdvanceObstacles();
@@ -413,9 +413,9 @@ void UnkStruct_020ccd94::DrawPlayersAndFollowers() {
         if (isDrawn != 0) {
             for (s32 j = startIndex; j < 2; j++) {
                 if (mPlayers[i].mFollowerIsShown[j] != 0) {
-                    func_ov127_0209a024(data_ov127_020b55ec[mPlayers[i].mFollowerBurstImageIndex[j] + i * 4],
-                                        mPlayers[i].mFollowerPosX[j] >> 12,
-                                        ((mPlayers[i].mFollowerPosY[j] - mScrollY) >> 12) - 224, -1, -1);
+                    DrawEntriesOnBoth(data_ov127_020b55ec[mPlayers[i].mFollowerBurstImageIndex[j] + i * 4],
+                                      mPlayers[i].mFollowerPosX[j] >> 12,
+                                      ((mPlayers[i].mFollowerPosY[j] - mScrollY) >> 12) - 224, -1, -1);
                 }
             }
             if (mPlayers[i].mIsShown != 0) {
@@ -432,7 +432,7 @@ void UnkStruct_020ccd94::DrawPlayersAndFollowers() {
                 } else {
                     imageEntry = data_ov127_020b6e28[imageId];
                 }
-                func_ov127_0209a024(imageEntry, playerColumn, playerLine - 224, -1, -1);
+                DrawEntriesOnBoth(imageEntry, playerColumn, playerLine - 224, -1, -1);
             }
         }
     }
@@ -463,8 +463,8 @@ void UnkStruct_020ccd94::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (playerIndex != data_020887f0) {
         return;
     }
-    func_ov127_020996ac(27);
-    func_ov127_0209987c(4, 128, 96, 0, -1, 16);
+    RemoveButtonsOfKind(27);
+    OpenButton(4, 128, 96, 0, -1, 16);
     func_02010fd4(mTopReachedByte.mUnk_04, 1);
 }
 
@@ -733,7 +733,7 @@ void UnkStruct_020ccd94::StartFallIfOneFollowerLive(s32 playerIndex) {
         return;
     }
     ClearMicPrompt();
-    func_ov127_020996ac(27);
+    RemoveButtonsOfKind(27);
     func_ov130_021232a8(185);
     mPlayers[playerIndex].mState = 4;
     mPlayers[playerIndex].mImageSequence = 3;
@@ -1118,7 +1118,7 @@ void UnkStruct_020ccd94::AdvanceCountdown() {
         mIsCountdownActive = 0;
         mIsCountdownShown = 0;
         mCounter = 0;
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else {
         func_ov130_021232bc(22);
@@ -1185,7 +1185,7 @@ void UnkStruct_020ccd94::DrawMarkers() {
             s32 column = mMarkers[i].mPosX;
             s32 line = mMarkers[i].mPosY - 224 - (mScrollY >> 12);
             DrawEntryByIndex(i, column, line - 16, -1, -1);
-            func_ov127_0209a024(data_ov127_020b555c[i], column, line, -1, -1);
+            DrawEntriesOnBoth(data_ov127_020b555c[i], column, line, -1, -1);
         }
     }
 }
@@ -1304,9 +1304,9 @@ void UnkStruct_020ccd94::AdvanceObstacles() {
 void UnkStruct_020ccd94::DrawObstacles() {
     for (s32 i = 0; i < 24; i++) {
         if (mObstacles[i].mIsShown != 0) {
-            func_ov127_0209a024(data_ov127_020b56ec[mObstacles[i].mImageIndex + mObstacles[i].mDirection * 3 +
-                                                    mObstacles[i].mVariant * 6],
-                                mObstacles[i].mPosX >> 12, ((mObstacles[i].mPosY - mScrollY) >> 12) - 224, -1, -1);
+            DrawEntriesOnBoth(data_ov127_020b56ec[mObstacles[i].mImageIndex + mObstacles[i].mDirection * 3 +
+                                                  mObstacles[i].mVariant * 6],
+                              mObstacles[i].mPosX >> 12, ((mObstacles[i].mPosY - mScrollY) >> 12) - 224, -1, -1);
         }
     }
 }
@@ -1478,7 +1478,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     }
     s32 horizontal = mTimeDisplayPosX >> 12;
     s32 vertical = mTimeDisplayPosY >> 12;
-    func_ov127_0209a2d8(data_ov129_0211bc44[3], horizontal - 40, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], horizontal - 40, vertical, 0);
     horizontal -= 8;
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
@@ -1488,7 +1488,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     if (mTimeLimitSecondsRemaining >= 10) {
         horizontal += 4;
     }
-    func_ov127_0209a2d8(data_ov129_0211bc44[25], horizontal, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[25], horizontal, vertical, 0);
     u16 secondFrames = mTimeLimitSecondFrames;
     s32 hundredthsOnes = (60 - secondFrames) * 100 / 60;
     s32 hundredthsTens = 0;
@@ -1502,7 +1502,7 @@ void UnkStruct_020ccd94::DrawTimeLimit() {
     }
     DrawNumberByDivision(horizontal + 16, vertical, hundredthsTens, -1, 0, 0, 0);
     DrawNumberByDivision(horizontal + 32, vertical, hundredthsOnes, -1, 0, 0, 0);
-    func_ov127_0209a2d8(data_ov129_0211bc44[26], horizontal + 44, vertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[26], horizontal + 44, vertical, 0);
 }
 
 void UnkStruct_020ccd94::ClearDecors() {
@@ -1566,8 +1566,8 @@ void UnkStruct_020ccd94::StartMicPrompt() {
     mIsPromptActive = 1;
     mIsPromptBlinking = 0;
     mNoInputFrames = 90;
-    func_ov127_0209987c(27, 128, 96, 0, -1, 16);
-    func_ov127_02099680(27, mPromptImageIndex);
+    OpenButton(27, 128, 96, 0, -1, 16);
+    SetButtonShownByKind(27, mPromptImageIndex);
 }
 
 void UnkStruct_020ccd94::AdvanceMicPrompt() {
@@ -1586,7 +1586,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
                 mPromptImageIndex = 1;
                 mBlinkToggle = 1;
                 mIsMicInputSeen = 0;
-                func_ov127_02099680(27, mPromptImageIndex);
+                SetButtonShownByKind(27, mPromptImageIndex);
             }
         }
     } else {
@@ -1595,7 +1595,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
             mBlinkFrames = 0;
             mBlinkToggle ^= 1;
             mPromptImageIndex ^= 1;
-            func_ov127_02099680(27, mPromptImageIndex);
+            SetButtonShownByKind(27, mPromptImageIndex);
         }
         if (func_02010f68(ownIndex, mMicLevelByte.mUnk_04) != 0) {
             mIsMicInputSeen = 1;
@@ -1604,7 +1604,7 @@ void UnkStruct_020ccd94::AdvanceMicPrompt() {
             mIsPromptBlinking = 0;
             mPromptImageIndex = 0;
             mNoInputFrames = 0;
-            func_ov127_02099680(27, mPromptImageIndex);
+            SetButtonShownByKind(27, mPromptImageIndex);
         }
     }
     if (func_02010f68(ownIndex, mTopReachedByte.mUnk_04) != 0) {

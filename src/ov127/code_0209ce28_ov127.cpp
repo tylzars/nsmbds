@@ -113,10 +113,10 @@ void UnkStruct_0209dcac::func_ov127_0209e57c() {
     if (mUnk_2dc != mUnk_2de) {
         return;
     }
-    if (data_ov127_020b6f50 == 0) {
+    if (gActiveScene == 0) {
         return;
     }
-    data_ov127_020b6f50->func_v21();
+    gActiveScene->func_v21();
 }
 
 void UnkStruct_0209dcac::func_ov127_0209e6a8(s32 a, s16 b, s16 *c) {

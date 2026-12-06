@@ -14,7 +14,7 @@
 #include "code_0206c648.h"
 
 class UnkStruct_02099be0;
-class UnkStruct_020b7260;
+class TouchButton;
 
 typedef struct Unk020b88a4 {
     void InitMicSampleAnalysis();
@@ -34,17 +34,17 @@ typedef struct Unk020b88a4 {
 } Unk020b88a4;
 extern Unk020b88a4 data_ov127_020b88a4;
 
-class UnkStruct_02099640 : public UnkStruct_02023e00 {
+class SceneForwarder : public UnkStruct_02023e00 {
 public:
-    UnkStruct_02099640();
+    SceneForwarder();
     virtual s32 func_v0();
     virtual s32 func_v1();
     virtual s32 func_v2();
     virtual s32 func_v3();
 
-    /* 04 */ UnkStruct_02099be0 *mUnk_04;
+    /* 04 */ UnkStruct_02099be0 *mScene;
 };
-extern UnkStruct_02099640 data_ov127_020b6f58;
+extern SceneForwarder gSceneForwarder;
 
 class UnkStruct_02099be0 : public UnkStruct_0203d2d0 {
 public:
@@ -64,33 +64,33 @@ public:
     virtual s32 func_v27() = 0;
     virtual s32 func_v28() = 0;
 
-    void func_ov127_02098c8c(s32 a);
-    void func_ov127_02099044(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-    void func_ov127_020992bc(u8 a, s32 b, s32 c);
+    void ResetWithStartCode(s32 a);
+    void DrawLine(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+    void ResetDrawingBg(u8 a, s32 b, s32 c);
 
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
-    /* 6c */ u8 mUnk_6c;
+    /* 6c */ u8 mIsMainDrawn;
     /* 6d */ u8 pad_6d[0x3];
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
+    /* 70 */ s32 mDrawingBgIndex;
+    /* 74 */ s32 mMusicId;
+    /* 78 */ s32 mMusicKind;
     /* 7c */ s32 mUnk_7c;
 };
-extern UnkStruct_02099be0 *data_ov127_020b6f50;
+extern UnkStruct_02099be0 *gActiveScene;
 
-typedef void (UnkStruct_020b7260::*Unk020b7260Fn)();
+typedef void (TouchButton::*Unk020b7260Fn)();
 
 typedef struct Unk020b7260A {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
 } Unk020b7260A;
 
-class UnkStruct_020b7260 {
+class TouchButton {
 public:
-    void func_ov127_0209a66c();
-    void func_ov127_0209a6dc();
-    void func_ov127_0209a748();
+    void Remove();
+    void Draw();
+    void AdvanceHandler();
     void func_ov127_0209a798(s32 a, s32 b, s32 c, s32 d, s32 e, s16 f);
     void func_ov127_0209b898();
     void func_ov127_0209b9a8();
@@ -119,8 +119,8 @@ public:
     void func_ov127_0209c930();
     BOOL func_ov127_0209c93c();
     void func_ov127_0209c954();
-    UnkStruct_020b7260();
-    ~UnkStruct_020b7260();
+    TouchButton();
+    ~TouchButton();
     void func_ov127_0209af60();
     void func_ov127_0209b038();
     void func_ov127_0209b06c();
@@ -139,14 +139,14 @@ public:
     void func_ov127_0209b6a8();
     void func_ov127_0209b6d0();
 
-    /* 00 */ Unk020b7260Fn mUnk_00;
-    /* 08 */ Unk020b7260Fn mUnk_08;
-    /* 10 */ Unk020b7260A mUnk_10;
+    /* 00 */ Unk020b7260Fn mHandlerFunc;
+    /* 08 */ Unk020b7260Fn mDrawFunc;
+    /* 10 */ Unk020b7260A mPos;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
     /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ s32 mScreen;
+    /* 20 */ s32 mKind;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s16 mUnk_2c;
@@ -154,10 +154,10 @@ public:
     /* 3a */ s16 mUnk_3a;
     /* 3c */ s16 mUnk_3c;
     /* 3e */ s16 mUnk_3e;
-    /* 40 */ s16 mUnk_40;
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ u8 mUnk_44;
+    /* 40 */ s16 mFirstTileSlot;
+    /* 42 */ u8 mIsShown;
+    /* 43 */ u8 mIsEnabled;
+    /* 44 */ u8 mUsesTwoTileSlots;
     /* 45 */ u8 pad_45[0x3];
     /* 48 */ Unk0200bed4A mUnk_48[32];
 };
@@ -192,7 +192,7 @@ extern Unk020b7260Fn data_ov127_020b1888;
 
 extern void *data_ov129_0211bc44[];
 extern void *data_ov128_02100dec[];
-extern UnkStruct_020b7260 data_ov127_020b7260[6];
+extern TouchButton gButtons[6];
 
 extern s32 data_ov127_020b1c10;
 
@@ -200,29 +200,29 @@ extern s32 data_ov127_020b1c20;
 
 extern u8 data_ov127_020b6f04[];
 
-extern u32 data_ov127_020b6f20;
+extern u32 gPaletteFreeStart;
 
-extern u32 data_ov127_020b6f24;
+extern u32 gFourthRegionFreeEnd;
 
-extern u32 data_ov127_020b6f28;
+extern u32 gThirdRegionFreeEnd;
 
-extern u32 data_ov127_020b6f2c;
+extern u32 gSecondRegionFreeEnd;
 
-extern u32 data_ov127_020b6f30;
+extern u32 gFirstRegionFreeEnd;
 
-extern u32 data_ov127_020b6f34;
+extern u32 gFourthRegionFreeStart;
 
-extern u32 data_ov127_020b6f38;
+extern u32 gThirdRegionFreeStart;
 
-extern u32 data_ov127_020b6f3c;
+extern u32 gSecondRegionFreeStart;
 
-extern u32 data_ov127_020b6f40;
+extern u32 gFirstRegionFreeStart;
 
-extern u32 data_ov127_020b6f44;
+extern u32 gPaletteFreeEnd;
 
-extern u32 data_ov127_020b6f4c;
+extern u32 gDotRowScratch;
 
-extern u8 data_ov127_020b6f74[2][3];
+extern u8 gTileSlotInUse[2][3];
 
 extern s32 data_ov127_020b8630;
 
@@ -401,7 +401,7 @@ extern Unk020b7260Fn data_ov127_020b17c8;
 extern Unk020b7260Fn data_ov127_020b17c0;
 extern void *data_ov127_020b1cfc[5];
 
-extern const u8 data_ov127_020a6ce0[];
+extern const u8 gDrawingBgPalette[];
 
 class UnkStruct_0209ce28;
 class UnkStruct_020391e8;

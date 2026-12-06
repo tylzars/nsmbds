@@ -38,7 +38,7 @@ UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
 }
 
 s32 UnkStruct_020f07e4::func_v0() {
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     LoadMainBg3();
     LoadSubBg3();
     void *v1 = func_020087f0(0xcd14);
@@ -135,7 +135,7 @@ void UnkStruct_020f07e4::AdvanceDealThenCountdown() {
         func_ov130_021232bc(21);
         mPlayerPieces[0].mActivePieceCountPerCall = 4096;
         mPlayerPieces[1].mActivePieceCountPerCall = 4096;
-        func_ov127_0209987c(13, 128, 96, 1, -1, 16);
+        OpenButton(13, 128, 96, 1, -1, 16);
         EnterRoundState();
     } else {
         func_ov130_021232bc(22);
@@ -174,7 +174,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
         }
         s32 secondsRemaining = mSecondsRemaining;
         if (secondsRemaining == 59) {
-            func_ov127_020996ac(47);
+            RemoveButtonsOfKind(47);
         } else if (secondsRemaining <= 3) {
             func_ov130_021232a8(67);
         } else if (secondsRemaining <= 6) {
@@ -226,7 +226,7 @@ void UnkStruct_020f07e4::AdvanceSecondsAndPieces() {
                         if (playerIndex != data_020887f0) {
                             isOpponent = 1;
                         }
-                        func_ov127_0209987c(24, 128, 96, isOpponent, -1, 9);
+                        OpenButton(24, 128, 96, isOpponent, -1, 9);
                         func_ov130_021232a8(125);
                         EndRound();
                         return;
@@ -293,7 +293,7 @@ void UnkStruct_020f07e4::AdvanceClearingPieces() {
     if (clearedFlags[1] == 0) {
         return;
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     EnterResultState();
 }
 
@@ -348,7 +348,7 @@ s32 UnkStruct_020f07e4::func_v9() {
     if (func_02043750(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }
-    func_ov127_02099e54(data_ov129_0211bc44[3], 24, 16, NULL);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[3], 24, 16, NULL);
     DrawNumberByDivision(24, 32, mSecondsRemaining, 0, -1, 0, 0);
     DrawEntriesAndPiecesToStart();
     for (s32 flyingPlayerIndex = 0; flyingPlayerIndex < 2; flyingPlayerIndex++) {
@@ -370,10 +370,10 @@ void UnkStruct_020f07e4::DrawCountPanels() {
         s32 panelHorizontal = (s16) (mCountPos.mUnk_04 >> 12);
         s32 panelVertical = (s16) (mCountPos.mUnk_08 >> 12);
         if (playerIndex == data_020887f0) {
-            func_ov127_02099dc8(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         } else {
             panelVertical = (s16) (192 - panelVertical);
-            func_ov127_02099ea8(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
+            DrawEntriesOnUpper(data_ov127_020b2d40.mUnk_00, panelHorizontal, panelVertical, -1, -1);
         }
     }
 }
@@ -479,10 +479,10 @@ void MultiPiece::StartFlyToReserve(PlayerPieces *receivingPlayerPieces, s32 time
     if (mIsOpponent != 0) {
         mPos.mUnk_04 = 950272 - mPos.mUnk_04;
         mPos.mUnk_08 = 688128 - mPos.mUnk_08;
-        mPos.mUnk_08 -= (func_ov127_02099ae0() + 192) << 12;
+        mPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
     }
     if (receivingPlayerIndex != data_020887f0) {
-        mTargetPos.mUnk_08 -= (func_ov127_02099ae0() + 192) << 12;
+        mTargetPos.mUnk_08 -= (GetScreenGap() + 192) << 12;
     }
     {
         UnkStruct_020391e8 stepSizes = func_02045fb8(&mTargetPos, &mPos.mUnk_04);
@@ -719,14 +719,14 @@ void MultiPiece::func_v0() {
         image = gMultiPieceImages[gMultiPieceImageIndices[tableIndex]];
     }
     if (state == 6) {
-        func_ov127_0209a024(image, drawHorizontal, drawVertical, -1, -1);
+        DrawEntriesOnBoth(image, drawHorizontal, drawVertical, -1, -1);
         return;
     }
     if (mPlayerPieces->mPlayerIndex == data_020887f0) {
-        func_ov127_02099dc8(image, drawHorizontal, drawVertical, -1, -1);
+        DrawEntriesOnLower(image, drawHorizontal, drawVertical, -1, -1);
         return;
     }
-    func_ov127_02099ea8(image, 256 - drawHorizontal, 192 - drawVertical, -1, -1);
+    DrawEntriesOnUpper(image, 256 - drawHorizontal, 192 - drawVertical, -1, -1);
 }
 
 BOOL PlayerPieces::IsAnyPieceBusy() {

@@ -96,7 +96,7 @@ s32 UnkStruct_020c5f08::func_v0() {
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | 1;
     MIi_CpuClear16(0, G2S_GetBG0CharPtr(), 0x6000);
-    func_ov127_020992bc(1, 0, 2);
+    ResetDrawingBg(1, 0, 2);
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0xe08;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
     reg_G2_BG3OFS = 0;
@@ -271,7 +271,7 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                 } else {
                     figureRow = (mFigurePositions[j][0].mUnk_08 >> 12) - 4;
                 }
-                func_ov127_0209a024(data_ov127_020b4574[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
+                DrawEntriesOnBoth(data_ov127_020b4574[mCorrectFigureFrameIndex], figureColumn, figureRow, -1, 0);
             } else {
                 frameOrderCopy = frameOrder;
                 s32 isLocalMirroredForWrong = mIsMirroredByPlayer[data_020887f0];
@@ -282,11 +282,11 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
                     wrongFigureColumn = mFigurePositions[j][i].mUnk_04 >> 12;
                 }
                 if ((isLocalMirroredForWrong == 1 && i == 0) || (isLocalMirroredForWrong == 0 && i == 1)) {
-                    func_ov127_0209a024(data_ov129_021207fc[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
-                                        wrongFigureColumn, -200, -1, 0);
+                    DrawEntriesOnBoth(data_ov129_021207fc[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
+                                      wrongFigureColumn, -200, -1, 0);
                 } else {
-                    func_ov127_0209a024(data_ov129_02120794[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
-                                        wrongFigureColumn, 184, -1, 0);
+                    DrawEntriesOnBoth(data_ov129_02120794[frameOrderCopy.mUnk_00[mWrongFigureFrameIndex[j][i]]],
+                                      wrongFigureColumn, 184, -1, 0);
                 }
             }
         }
@@ -301,10 +301,10 @@ void UnkStruct_020c5f08::DrawLanesAndTokens() {
             tokenDrawColumn = mTokens[i].mUnk_04;
             tokenDrawRow = mTokens[i].mUnk_08;
         }
-        func_ov127_0209a024(data_ov127_020b3f74, tokenDrawColumn, tokenDrawRow, -1, 0);
+        DrawEntriesOnBoth(data_ov127_020b3f74, tokenDrawColumn, tokenDrawRow, -1, 0);
     }
-    func_ov127_0209a024(data_ov127_020b3f80, 8, 96, -1, 0);
-    func_ov127_0209a024(data_ov127_020b3f80, 248, 96, -1, 0);
+    DrawEntriesOnBoth(data_ov127_020b3f80, 8, 96, -1, 0);
+    DrawEntriesOnBoth(data_ov127_020b3f80, 248, 96, -1, 0);
 }
 
 void UnkStruct_020c5f08::SetupLayout() {
@@ -354,7 +354,7 @@ void UnkStruct_020c5f08::SetupLayout() {
     }
     ShuffleLanesAndResetTokens();
     SetupCorrectLanes(mTokenCount);
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     mIsDrawingLayout = 1;
     mInkId = 1;
     for (s32 i = 0; i < 256; i++) {
@@ -363,21 +363,21 @@ void UnkStruct_020c5f08::SetupLayout() {
             (mInkMap + i * 336)[j] = 0;
         }
     }
-    func_ov127_02099044(32, mTopY, 32, mBottomY, mUnk_354, 1);
-    func_ov127_02099044(96, mTopY, 96, mBottomY, mUnk_354, 1);
-    func_ov127_02099044(160, mTopY, 160, mBottomY, mUnk_354, 1);
-    func_ov127_02099044(224, mTopY, 224, mBottomY, mUnk_354, 1);
+    DrawLine(32, mTopY, 32, mBottomY, mUnk_354, 1);
+    DrawLine(96, mTopY, 96, mBottomY, mUnk_354, 1);
+    DrawLine(160, mTopY, 160, mBottomY, mUnk_354, 1);
+    DrawLine(224, mTopY, 224, mBottomY, mUnk_354, 1);
     mInkId = 3;
-    func_ov127_02099044(96, 45, 160, 45, mUnk_354, 1);
+    DrawLine(96, 45, 160, 45, mUnk_354, 1);
     if (level == 2) {
-        func_ov127_02099044(32, 90, 96, 90, mUnk_354, 1);
-        func_ov127_02099044(160, 90, 224, 90, mUnk_354, 1);
+        DrawLine(32, 90, 96, 90, mUnk_354, 1);
+        DrawLine(160, 90, 224, 90, mUnk_354, 1);
     }
     mInkId = mInkId + 1;
-    func_ov127_02099044(96, -77, 160, -77, mUnk_354, 1);
+    DrawLine(96, -77, 160, -77, mUnk_354, 1);
     if (level == 2) {
-        func_ov127_02099044(32, -122, 96, -122, mUnk_354, 1);
-        func_ov127_02099044(160, -122, 224, -122, mUnk_354, 1);
+        DrawLine(32, -122, 96, -122, mUnk_354, 1);
+        DrawLine(160, -122, 224, -122, mUnk_354, 1);
     }
     mIsDrawingLayout = 0;
     mInkId = mInkId + 1;
@@ -872,8 +872,7 @@ BOOL UnkStruct_020c5f08::DoesLineTouchInk(UnkStruct_020391e8 *firstPoint, UnkStr
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
     func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mUnk_04, firstPoint->mUnk_08);
-    func_ov127_02099044(firstPoint->mUnk_04, firstPoint->mUnk_08, secondPoint->mUnk_04, secondPoint->mUnk_08, mUnk_354,
-                        1);
+    DrawLine(firstPoint->mUnk_04, firstPoint->mUnk_08, secondPoint->mUnk_04, secondPoint->mUnk_08, mUnk_354, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;
 }
@@ -913,8 +912,8 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                     mIsTouchStillByPlayer[i] = 1;
                     continue;
                 }
-                func_ov127_02099044(previousColumn, previousRow, mLastTouchPoints[i].mUnk_04,
-                                    mLastTouchPoints[i].mUnk_08, mUnk_354, 1);
+                DrawLine(previousColumn, previousRow, mLastTouchPoints[i].mUnk_04, mLastTouchPoints[i].mUnk_08,
+                         mUnk_354, 1);
                 if (mIsTouchStillByPlayer[i] == 1) {
                     mUnk_328 = func_ov130_02123120(mUnk_328, 1, 109, 4, 0, 0,
                                                    func_ov130_02123200(mLastTouchPoints[i].mUnk_04 << 12), 0);
@@ -1085,18 +1084,18 @@ void UnkStruct_020c5f08::AdvanceBridgeDrawing() {
                 if (adjacentInkId == 0) {
                     CancelStroke();
                     mIsWritingInk = 1;
-                    func_ov127_02099044(insetFirstPoint.mUnk_04, insetFirstPoint.mUnk_08, insetSecondPoint.mUnk_04,
-                                        insetSecondPoint.mUnk_08, mUnk_354, 1);
+                    DrawLine(insetFirstPoint.mUnk_04, insetFirstPoint.mUnk_08, insetSecondPoint.mUnk_04,
+                             insetSecondPoint.mUnk_08, mUnk_354, 1);
                     if (insetFirstPoint.mUnk_04 < insetSecondPoint.mUnk_04) {
-                        func_ov127_02099044(insetFirstPoint.mUnk_04 - 1, insetFirstPoint.mUnk_08,
-                                            insetFirstPoint.mUnk_04 - 1, insetFirstPoint.mUnk_08, mUnk_354, 1);
-                        func_ov127_02099044(insetSecondPoint.mUnk_04 + 1, insetSecondPoint.mUnk_08,
-                                            insetSecondPoint.mUnk_04 + 1, insetSecondPoint.mUnk_08, mUnk_354, 1);
+                        DrawLine(insetFirstPoint.mUnk_04 - 1, insetFirstPoint.mUnk_08, insetFirstPoint.mUnk_04 - 1,
+                                 insetFirstPoint.mUnk_08, mUnk_354, 1);
+                        DrawLine(insetSecondPoint.mUnk_04 + 1, insetSecondPoint.mUnk_08, insetSecondPoint.mUnk_04 + 1,
+                                 insetSecondPoint.mUnk_08, mUnk_354, 1);
                     } else {
-                        func_ov127_02099044(insetFirstPoint.mUnk_04 + 1, insetFirstPoint.mUnk_08,
-                                            insetFirstPoint.mUnk_04 + 1, insetFirstPoint.mUnk_08, mUnk_354, 1);
-                        func_ov127_02099044(insetSecondPoint.mUnk_04 - 1, insetSecondPoint.mUnk_08,
-                                            insetSecondPoint.mUnk_04 - 1, insetSecondPoint.mUnk_08, mUnk_354, 1);
+                        DrawLine(insetFirstPoint.mUnk_04 + 1, insetFirstPoint.mUnk_08, insetFirstPoint.mUnk_04 + 1,
+                                 insetFirstPoint.mUnk_08, mUnk_354, 1);
+                        DrawLine(insetSecondPoint.mUnk_04 - 1, insetSecondPoint.mUnk_08, insetSecondPoint.mUnk_04 - 1,
+                                 insetSecondPoint.mUnk_08, mUnk_354, 1);
                     }
                     mIsWritingInk = 0;
                     SaveBg0CharsOfCurrentPlayer();

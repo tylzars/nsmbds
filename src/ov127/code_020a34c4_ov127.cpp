@@ -465,13 +465,13 @@ void UnkStruct_020a4bb0::func_ov127_020a39cc() {
         v1[1] = v1[1] - ((data_02080304[(data_ov127_020b8758 >> 4) * 2] * 4 + 0x30000) >> 12);
         b = FX_Inv((data_02080304[(data_ov127_020b8758 >> 4) * 2] >> 2) + 0x1000);
         c = -FX_Inv((data_02080304[(data_ov127_020b8758 >> 4) * 2 + 1] >> 2) + 0x1000);
-        if (data_ov127_020b6f48 == 1) {
-            v1[1] = v1[1] - (func_ov127_02099ae0() + 192);
+        if (gCurrentCameraIndex == 1) {
+            v1[1] = v1[1] - (GetScreenGap() + 192);
         }
         s32 m[4] = {0, 0, 0, 0};
         m[0] = b;
         m[3] = c;
-        func_ov127_0209a1a8(data_ov127_020b3870, v1[0], v1[1], -1, -1, m);
+        DrawMatrixEntryOnBoth(data_ov127_020b3870, v1[0], v1[1], -1, -1, m);
     }
     mUnk_5c.func_v3(&data_ov127_020a854c);
 }

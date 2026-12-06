@@ -78,7 +78,7 @@ extern u16 gRibbonTexPlttColors[];
 
 void func_ov127_020a4bf4(void);
 void func_ov127_020a4c24(void);
-u32 func_ov127_020988f0(u32 a, u32 b);
+u32 AllocPaletteVramOffset(u32 a, u32 b);
 
 void func_ov128_020c22e4(void);
 void AdvanceArray(void);

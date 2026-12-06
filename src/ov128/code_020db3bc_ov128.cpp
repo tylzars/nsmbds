@@ -103,7 +103,7 @@ s32 data_ov128_020ff970 = 1;
 s32 UnkStruct_020db3bc::func_v0() {
     void *v1;
     void *v2;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     LoadSubBg3();
     v1 = func_020087f0(0xcd14);
     v2 = func_020087f0(0xcd07);
@@ -150,7 +150,7 @@ BOOL UnkStruct_020db3bc::func_v20(s32 a) {
     s32 v3;
     switch (mState) {
         case 4:
-            func_ov127_020996ac(47);
+            RemoveButtonsOfKind(47);
             mState++;
             break;
         case 5:
@@ -359,7 +359,7 @@ void UnkStruct_020db3bc::DrawPiecesToStartRemaining() {
         return;
     }
     DrawNumber(232, 40, gPiecesToStartRemaining, -1, -1, 0, 0);
-    func_ov127_02099dc8(data_ov128_021012c4, 232, 24, -1, -1);
+    DrawEntriesOnLower(data_ov128_021012c4, 232, 24, -1, -1);
 }
 
 void Piece::InitWithSlotIndex(s32 slotIndex) {
@@ -556,8 +556,8 @@ void Piece::func_v0() {
             }
         }
     }
-    func_ov127_02099dc8(gPieceImages[gPieceImageIndices[(mKind + 1) * 5 + (mImageIndexFixed >> 12)]],
-                        (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+    DrawEntriesOnLower(gPieceImages[gPieceImageIndices[(mKind + 1) * 5 + (mImageIndexFixed >> 12)]],
+                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
 }
 
 void InitPiecesUntilPairExists(Piece *a) {

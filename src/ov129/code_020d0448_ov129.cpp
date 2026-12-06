@@ -137,7 +137,7 @@ s32 UnkStruct_020ccd94::func_v0() {
     func_ov127_020a5254();
     func_ov127_020a6c28();
     func_ov127_020a6bd0(1);
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     func_v19(-1);
     mRankRows.ResetAll();
     mRankRows.EnableTimeMode();

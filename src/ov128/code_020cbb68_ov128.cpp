@@ -55,7 +55,7 @@ UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
 }
 
 s32 UnkStruct_020cbb68::func_v0() {
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     LoadSubBg3();
     data_0208b594 = 17;
     data_0208b590 = 24;
@@ -140,9 +140,9 @@ BOOL UnkStruct_020cbb68::func_v20(s32 a) {
         case 0: {
             s32 b = mTouchDice->CompareByRepeats(mNoTouchDice);
             if (b == -1) {
-                func_ov127_020996ac(11);
+                RemoveButtonsOfKind(11);
             } else if (b == 1) {
-                func_ov127_020996ac(9);
+                RemoveButtonsOfKind(9);
             }
             mTimer = 0;
             mState++;
@@ -175,7 +175,7 @@ BOOL UnkStruct_020cbb68::func_v20(s32 a) {
                 }
                 return 1;
             } else if (func_0204354c(&mTimer, 0, 1) != 0) {
-                func_ov127_020996ac(47);
+                RemoveButtonsOfKind(47);
             }
             break;
         case 3: {
@@ -452,8 +452,8 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
             s32 a = mNoTouchDice->ComputeRepeatKindAndTopValues(&mUnk_33d0[3]);
             s32 b = mTouchDice->ComputeRepeatKindAndTopValues(&mUnk_33d0[1]);
             if (gConfirmLatch != 0 && gConfirmLatch != 0) {
-                func_ov127_0209987c(a + 39, 128, 72, 0, -1, 1);
-                func_ov127_0209987c(b + 39, 128, 120, 0, -1, 2);
+                OpenButton(a + 39, 128, 72, 0, -1, 1);
+                OpenButton(b + 39, 128, 120, 0, -1, 2);
                 if (a != b) {
                     mUnk_33d0[3] = 6;
                     mUnk_33d0[4] = 6;
@@ -554,10 +554,10 @@ s32 UnkStruct_020cbb68::func_v9() {
         s32 b;
         for (b = 0; b < 6; b++) {
             if (b != a) {
-                func_ov127_02099ea8(data_ov127_020b32c4[b], 40, b * 16 + 12, -1, -1);
+                DrawEntriesOnUpper(data_ov127_020b32c4[b], 40, b * 16 + 12, -1, -1);
             }
         }
-        func_ov127_02099ea8(data_ov127_020b32dc, 40, 56, -1, -1);
+        DrawEntriesOnUpper(data_ov127_020b32dc, 40, 56, -1, -1);
     }
     DrawShownAmount(12, 12, 0);
     DrawTally(224, 20, 1);
@@ -1057,8 +1057,8 @@ void Die::func_v0() {
     if (mState == 0) {
         return;
     }
-    func_ov127_02099dc8(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
-                        (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
+                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
 }
 
 s32 Die::func_v2() {
@@ -1086,7 +1086,7 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
                     c = 1;
                 }
             }
-            func_ov127_02099dc8(gValueImageLists[b][c], 20, a, -1, -1);
+            DrawEntriesOnLower(gValueImageLists[b][c], 20, a, -1, -1);
             a -= 16;
         }
     }
@@ -1097,9 +1097,9 @@ void UnkStruct_020cbb68::DrawValueColumnAndConfirmButton() {
         return;
     }
     if (mTouchDice->DoesEveryDieHaveState(2) == 0) {
-        func_ov127_02099dc8((void *) data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
+        DrawEntriesOnLower((void *) data_ov127_020b3320.mUnk_00, 128, 88, -1, -1);
     } else {
-        func_ov127_02099dc8((void *) data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
+        DrawEntriesOnLower((void *) data_ov127_020b3320.mUnk_04, 128, 88, -1, -1);
     }
 }
 
@@ -1172,8 +1172,8 @@ void NoTouchDie::func_v0() {
     if (mState == 0) {
         return;
     }
-    func_ov127_02099dc8(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
-                        (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
+    DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]],
+                       (mPos.mUnk_04 >> 12) + 24, (mPos.mUnk_08 >> 12) + 24, -1, -1);
 }
 
 UnkStruct_020cbb68::~UnkStruct_020cbb68() {}

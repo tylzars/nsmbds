@@ -251,7 +251,7 @@ void UnkStruct_020d0b14::DrawPieces() {
                     screenIndex = 1;
                 }
             }
-            func_ov127_02099a00(gPieceImageTable[imageNumber], column, line, screenIndex, 1);
+            DrawEntriesOnScreen(gPieceImageTable[imageNumber], column, line, screenIndex, 1);
         }
     }
 }
@@ -913,7 +913,7 @@ void UnkStruct_020d0b14::DrawEntranceActors() {
                     screenIndex = 1;
                 }
             }
-            func_ov127_02099a00(image, column, line, screenIndex, 2);
+            DrawEntriesOnScreen(image, column, line, screenIndex, 2);
         }
     }
 }
@@ -985,7 +985,7 @@ void UnkStruct_020d0b14::DrawCycleActors() {
                     screenIndex = 1;
                 }
             }
-            func_ov127_02099a00(image, column, line, screenIndex, 2);
+            DrawEntriesOnScreen(image, column, line, screenIndex, 2);
         }
     }
 }

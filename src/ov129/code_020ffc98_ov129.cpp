@@ -24,7 +24,7 @@ void BoardCell::SetupAtPosWithKind(UnkStruct_020391e8 *posPtr, s32 kind) {
     mKindSwitchTimer = 0;
     mSwitchImage.func_ov130_02125a7c(&gCellSwitchImage, 1, 1, 1, 1);
     mSwitchImage.mUnk_31 = 0;
-    mSwitchImage.mUnk_28 = func_ov127_02099ae0();
+    mSwitchImage.mUnk_28 = GetScreenGap();
 }
 
 void BoardCell::AdvanceMoveAndKindSwitch() {

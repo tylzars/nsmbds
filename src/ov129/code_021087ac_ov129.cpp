@@ -172,11 +172,11 @@ s32 UnkStruct_021087ac::func_v0() {
             }
         }
     }
-    func_ov127_02099af0(40);
+    SetScreenGap(40);
     mSupplies->SetPool(6);
     InitMissiles(mMissiles, 32);
     InitPlayers(mPlayers, data_02088804);
-    UnkStruct_020391e8 firstCameraOffset(0xa2, -0xb6 - func_ov127_02099ae0());
+    UnkStruct_020391e8 firstCameraOffset(0xa2, -0xb6 - GetScreenGap());
     UnkStruct_020391e8 secondCameraOffset(0x18, 0xb4);
     u8 localPlayerIndex = data_020887f0;
     u8 playerCountByte = data_02088804;
@@ -239,7 +239,7 @@ void UnkStruct_021087ac::AdvanceCountdownThenEnterMain() {
     }
     mSecondFramesRemaining = 60;
     if (func_0204354c(&mCountdownRemaining, 0, 1) != 0) {
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         EnterReadyStateForPlayers();
         EnterReadyStateForSupplies();
         func_ov130_021232bc(21);
@@ -259,7 +259,7 @@ void UnkStruct_021087ac::AdvanceSecondsThenEnterEnd() {
     }
     mSecondFramesRemaining = 60;
     if (mIsBannerClearPending != 0) {
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
         mIsBannerClearPending = 0;
     }
     if (func_0204354c(&mSecondsRemaining, 0, 1) != 0) {
@@ -363,13 +363,13 @@ s32 UnkStruct_021087ac::func_v9() {
         Thrower *localThrowerPtr = &mPlayers[data_020887f0];
         if (localThrowerPtr->mAmmoCount != 0 || localThrowerPtr->IsAmmoCountShown() != 0) {
             DrawNumberByDivision(0xe4, 8, mPlayers[data_020887f0].mAmmoCount, 0, 0, 2, 0);
-            func_ov127_02099e54(data_ov129_0211bc44[1], 0xd5, 8, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[1], 0xd5, 8, 0);
             Unk0211610c halfScaleMatrix = gHalfScaleMatrix;
-            func_ov127_02099e54(data_ov129_0211e988.mUnk_00, 0xc5, 8, &halfScaleMatrix);
+            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mUnk_00, 0xc5, 8, &halfScaleMatrix);
         }
     }
     DrawNumberByDivision(20, 18, mSecondsRemaining, 1, 0, 0, 0);
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 20, 6, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 20, 6, 0);
     if (mCountdownRemaining > 0 && mCountdownRemaining < 4) {
         DrawFourDigitNumberWithMatrix(0x80, 0x60, mCountdownRemaining, -1, -1, 0x800, 0, 0);
     }
@@ -398,7 +398,7 @@ s32 UnkStruct_021087ac::func_v24() {
     if (UnkStruct_020b9ce0::func_v24() == 0) {
         return 0;
     }
-    if (data_ov127_020b6f48 == 0) {
+    if (gCurrentCameraIndex == 0) {
         func_02023b94(0, 0);
         reg_G2_BG2OFS = 0;
         func_02023b80(0, 0);
@@ -436,7 +436,7 @@ void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr) {
         return;
     }
     screenPointPtr->mPosX = 255 - screenPointPtr->mPosX;
-    s32 screenHeight = func_ov127_02099ae0();
+    s32 screenHeight = GetScreenGap();
     screenPointPtr->mPosY = -1 - screenPointPtr->mPosY - screenHeight;
 }
 
@@ -445,7 +445,7 @@ void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr) {
         return;
     }
     screenPointPtr->mPosX = 255 - screenPointPtr->mPosX;
-    s32 screenHeight = func_ov127_02099ae0();
+    s32 screenHeight = GetScreenGap();
     screenPointPtr->mPosY = -1 - screenPointPtr->mPosY - screenHeight;
 }
 
@@ -454,7 +454,7 @@ void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr) {
         return;
     }
     screenPointPtr->mPosX = 255 - screenPointPtr->mPosX;
-    s32 screenHeight = func_ov127_02099ae0();
+    s32 screenHeight = GetScreenGap();
     screenPointPtr->mPosY = -1 - screenPointPtr->mPosY - screenHeight;
 }
 
@@ -600,11 +600,11 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     mPlayerIndex = playerIndex;
     mRunMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8d8, 2, 0, 1, 1);
     mRunMarkerSequence.mUnk_32 = 0;
-    mRunMarkerSequence.mUnk_28 = func_ov127_02099ae0();
+    mRunMarkerSequence.mUnk_28 = GetScreenGap();
     mRunMarkerSequence.mUnk_2f = 2;
     mAimMarkerSequence.func_ov130_02125a7c(&data_ov129_0211e8a8, 2, 0, 1, 1);
     mAimMarkerSequence.mUnk_32 = 0;
-    mAimMarkerSequence.mUnk_28 = func_ov127_02099ae0();
+    mAimMarkerSequence.mUnk_28 = GetScreenGap();
     mAimMarkerSequence.mUnk_2f = 0;
     mEmptyWarningRemaining = 0;
     ((Supply *) this)->AddToTargetList();
@@ -942,7 +942,7 @@ BOOL Thrower::func_v0(Missile *missilePtr) {
 }
 
 void Thrower::DrawModelsAndMarkers() {
-    u16 mainOnBottom = data_ov127_020b6f48;
+    u16 mainOnBottom = gCurrentCameraIndex;
     s32 teamBit = GetTeamOfPlayer(mPlayerIndex);
     s32 isOpposingSide = teamBit ^ GetTeamOfPlayer(data_020887f0);
     if (mainOnBottom == 0 && isOpposingSide != 0) {
@@ -958,7 +958,7 @@ void Thrower::DrawModelsAndMarkers() {
             ScreenPoint screenPoint;
             ConvertWorldToTeamPoint(mPlayerIndex, &mPos, &screenPoint);
             screenPoint.mPosY += 12;
-            func_ov127_0209a024(data_ov129_0211ea68[mPlayerIndex], screenPoint.mPosX, screenPoint.mPosY, -1, -1);
+            DrawEntriesOnBoth(data_ov129_0211ea68[mPlayerIndex], screenPoint.mPosX, screenPoint.mPosY, -1, -1);
             screenPoint.mPosY += 8;
             DrawEntryByIndex(mPlayerIndex, screenPoint.mPosX, screenPoint.mPosY, -1, -1);
         }
@@ -1083,7 +1083,7 @@ void UpdatePlayers() {
     for (s32 i = 0; i < 4; i++) {
         if (data_02088854[i] & 2) {
             throwerPtr->AdvanceHandlerFuncAndTimers();
-            s32 screenHeight = func_ov127_02099ae0();
+            s32 screenHeight = GetScreenGap();
             if (GetTeamOfPlayer(throwerPtr->mPlayerIndex) != 0) {
                 lowerBound = -(-96 - (screenHeight >> 1)) << 12;
                 upperBound = -(-192 - (screenHeight >> 1)) << 12;
@@ -1497,9 +1497,9 @@ void Supply::AdvanceScaleDownThenEnterReady() {
 void Supply::Init(ScreenPoint *screenPointPtr) {
     mSequence.func_ov130_02125a7c(data_ov129_0211e678, 2, 1, 1, 1);
     mSequence.mUnk_31 = 0;
-    mSequence.mUnk_28 = func_ov127_02099ae0();
+    mSequence.mUnk_28 = GetScreenGap();
     mHintSequence.func_ov130_02125a7c(&data_ov129_0211e878, 2, 0, 1, 1);
-    mHintSequence.mUnk_28 = func_ov127_02099ae0();
+    mHintSequence.mUnk_28 = GetScreenGap();
     mSequence.func_ov130_02125760(0);
     mScreenPoint.mPosX = screenPointPtr->mPosX;
     mScreenPoint.mPosY = screenPointPtr->mPosY;
@@ -1553,15 +1553,15 @@ void ResetSupplies() {
     ScreenPoint *thirdSpotPtr = &spotPoints[2];
     thirdSpotPtr->mPosX = 236;
     thirdSpotPtr->mPosY = 152;
-    s32 firstScreenHeight = func_ov127_02099ae0();
+    s32 firstScreenHeight = GetScreenGap();
     ScreenPoint *fourthSpotPtr = &spotPoints[3];
     fourthSpotPtr->mPosX = 20;
     fourthSpotPtr->mPosY = -104 - firstScreenHeight;
-    s32 secondScreenHeight = func_ov127_02099ae0();
+    s32 secondScreenHeight = GetScreenGap();
     ScreenPoint *fifthSpotPtr = &spotPoints[4];
     fifthSpotPtr->mPosX = 128;
     fifthSpotPtr->mPosY = -128 - secondScreenHeight;
-    s32 thirdScreenHeight = func_ov127_02099ae0();
+    s32 thirdScreenHeight = GetScreenGap();
     ScreenPoint *sixthSpotPtr = &spotPoints[5];
     sixthSpotPtr->mPosX = 236;
     sixthSpotPtr->mPosY = -152 - thirdScreenHeight;
@@ -1706,33 +1706,33 @@ void UnkStruct_020bba38::func_ov129_021091d8(UnkStruct_020391e8 *posPtr, s16 pla
 }
 
 void ScoreToken::func_v3(UnkStruct_020391e8 *posPtr, s16 playerIndex, s16 amount) {
-    mUnk_04.mUnk_04 = posPtr->mUnk_04;
-    mUnk_04.mUnk_08 = posPtr->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = posPtr->mUnk_04;
+    mPos.mUnk_08 = posPtr->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 0x10000;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddTeamScore(mPlayerIndex, amount);
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void ScoreToken::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void ScoreToken::func_v2() {
-    s32 screenColumn = mUnk_04.mUnk_04 - 8 >> 12;
-    s32 screenRow = mUnk_04.mUnk_08 >> 12;
+    s32 screenColumn = mPos.mUnk_04 - 8 >> 12;
+    s32 screenRow = mPos.mUnk_08 >> 12;
     if (mAmount > 9) {
         screenColumn -= 8;
     }
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 8], screenColumn, screenRow, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenColumn, screenRow, 0);
     s32 c;
     switch (mPlayerIndex) {
         case 0:
@@ -1789,12 +1789,12 @@ void TeamScore::DrawIconsAndScore() {
         }
     }
     if (isLocalTeam != 0) {
-        func_ov127_0209a024(data_ov129_0211d498[mImageIndex], iconColumn - 15, iconRow, -1, -1);
+        DrawEntriesOnBoth(data_ov129_0211d498[mImageIndex], iconColumn - 15, iconRow, -1, -1);
     }
     for (s32 i = 0; i < 4; i++) {
         if (mPlayerMask & 1 << i && data_02088854[i] & 2) {
             if (shownCount > 0) {
-                func_ov127_0209a024(data_ov127_020b6ef0[4], iconColumn, iconRow, -1, -1);
+                DrawEntriesOnBoth(data_ov127_020b6ef0[4], iconColumn, iconRow, -1, -1);
                 iconColumn += 22;
             }
             DrawEntryByIndex(i, iconColumn, iconRow, -1, -1);
@@ -1804,7 +1804,7 @@ void TeamScore::DrawIconsAndScore() {
     }
 
     if (isLocalTeam != 0) {
-        func_ov127_0209a024(data_ov129_0211d498[mImageIndex + 2], iconColumn - 10 + b, iconRow, -1, -1);
+        DrawEntriesOnBoth(data_ov129_0211d498[mImageIndex + 2], iconColumn - 10 + b, iconRow, -1, -1);
     }
     s32 scoreColumn;
     if (shownCount == 2) {
@@ -1912,7 +1912,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
             if (localTeamBit != teamBit) {
                 s32 secondTeamRow = (mPos.mUnk_08 >> 12) - 32;
                 if (secondTeamCount > 0) {
-                    func_ov127_02099dc8(data_ov127_020b6ef0[4], secondTeamColumn, secondTeamRow, -1, -1);
+                    DrawEntriesOnLower(data_ov127_020b6ef0[4], secondTeamColumn, secondTeamRow, -1, -1);
                     secondTeamColumn += 22;
                 }
                 DrawEntryByIndex(i, secondTeamColumn, secondTeamRow, k, -1);
@@ -1924,7 +1924,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 }
                 s32 firstTeamRow = (mPos.mUnk_08 >> 12) + 32;
                 if (firstTeamCount > 0) {
-                    func_ov127_02099dc8(data_ov127_020b6ef0[4], firstTeamColumn, firstTeamRow, -1, -1);
+                    DrawEntriesOnLower(data_ov127_020b6ef0[4], firstTeamColumn, firstTeamRow, -1, -1);
                     firstTeamColumn += 22;
                 }
                 DrawEntryByIndex(i, firstTeamColumn, firstTeamRow, m, -1);
@@ -1932,7 +1932,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 firstTeamCount++;
             }
         }
-        func_ov127_02099dc8(data_ov129_0211d344[0], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
+        DrawEntriesOnLower(data_ov129_0211d344[0], mPos.mUnk_04 >> 12, mPos.mUnk_08 >> 12, -1, -1);
         return 1;
     }
     return 0;

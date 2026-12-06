@@ -118,7 +118,7 @@ void UnkStruct_020bc97c::AdvanceTouchInput() {
     func_v1(1);
     {
         UnkStruct_020391e8 v11 = func_v2();
-        func_ov127_0209987c(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
+        OpenButton(22, 128, v11.mUnk_08 >> 12, mLayer, -1, 14);
     }
     mGiveUpTimer = 90;
 }

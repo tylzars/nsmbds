@@ -31,7 +31,7 @@ s32 UnkStruct_020d0eac::func_v0() {
     func_020087c0(v2);
     mTargetAmount = gInitialTargetAmount;
     mShownAmount = mTargetAmount;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     func_v19(-1);
     *data_ov127_020b3eb4[0] = (*data_ov127_020b3eb4[0] & 0xc1fffcff) | 0x100;
     *data_ov127_020b3eb4[1] = (*data_ov127_020b3eb4[1] & 0xc1fffcff) | 0x100;
@@ -112,7 +112,7 @@ void UnkStruct_020d0eac::InitChainsAndTarget() {
     mTargetChain = &mChains[a];
     mTargetChain->mIsSilent = 0;
     mStartTimer = 60;
-    func_ov127_0209987c(14, 128, 80, 1, -1, 16);
+    OpenButton(14, 128, 80, 1, -1, 16);
     mSecondTimer = 60;
     mIsTargetTouched = 0;
     mHandlerFunc = data_ov128_020ff284;
@@ -122,7 +122,7 @@ void UnkStruct_020d0eac::AdvanceStartTimerThenEnterTouch() {
     if (!func_02043464(&mStartTimer, 0, 1)) {
         return;
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     if (mUnk_b3 == 0) {
         mUnk_b2 = 1;
         mUnk_b3 = 1;
@@ -315,7 +315,7 @@ s32 UnkStruct_020d0eac::func_v9() {
     }
     mTargetChain->DrawSegmentsInRow();
     if (mHandlerFunc != data_ov128_020ff224) {
-        func_ov127_02099fd0(data_ov128_02100dec[3], 128, 16, 0);
+        DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 16, 0);
         DrawNumberWithMatrix(128, 40, mSecondsRemaining, 1, -1, 2048, 0);
     }
     return 1;

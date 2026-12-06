@@ -130,7 +130,7 @@ s32 UnkStruct_02138bc8::func_v0() {
     func_02023b94(0, 0);
     data_0208b594 = 0x16;
     G3X_SetFog(0, 0, 2, 0x1000);
-    func_ov127_020986e4();
+    ResetVramAllocators();
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
     mUnk_dc.mUnk_a0.x = 0;

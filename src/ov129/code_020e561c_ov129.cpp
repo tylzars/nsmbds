@@ -75,9 +75,9 @@ void UnkStruct_020e561c::func_v19(s32 a) {
             entryPos.mUnk_04 = 131072;
         }
         if (i & 2) {
-            entryPos.mUnk_08 = -688128 - (func_ov127_02099ae0() << 12);
+            entryPos.mUnk_08 = -688128 - (GetScreenGap() << 12);
         } else {
-            entryPos.mUnk_08 = -753664 - (func_ov127_02099ae0() << 12);
+            entryPos.mUnk_08 = -753664 - (GetScreenGap() << 12);
         }
         mEntriesAndCounters.SetEntryPosXAndDrawMode(entryPos.mUnk_04, -1, i);
         mEntriesAndCounters.SetEntryPosYAndDrawMode(entryPos.mUnk_08, -1, i);
@@ -156,7 +156,7 @@ s32 UnkStruct_020e561c::func_v0() {
     }
     gContactCallback = StartContactCounterTokens;
     gFallOutCallback = RemoveFromCounterAndStartToken;
-    func_ov127_02099af0(16);
+    SetScreenGap(16);
     mUnk_2950.ResetMarkers();
     mUnk_2950.SetFollowPen(-1);
     func_v19(-1);
@@ -334,9 +334,9 @@ void SetBothGlobalLights(void) {
 s32 UnkStruct_020e561c::func_v9() {
     UnkStruct_020391e8 *entriesOffset = &mEntriesAndCounters.mOffset;
     s32 secondsHorizontal = (entriesOffset->mUnk_04 >> 12) + 128;
-    s32 screenOffset = func_ov127_02099ae0();
+    s32 screenOffset = GetScreenGap();
     s32 secondsVertical = (entriesOffset->mUnk_08 >> 12) - 186 - screenOffset;
-    func_ov127_0209a2d8(data_ov129_0211bc44[3], secondsHorizontal, secondsVertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], secondsHorizontal, secondsVertical, 0);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2424)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x2530)->func_ov129_020bf8f0();
@@ -355,39 +355,39 @@ s32 UnkStruct_020e561c::func_v3() {
 }
 
 void UnkStruct_020e582c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddToCounterIfLive(mPlayerIndex, amount);
     mIsActive = 1;
-    mUnk_10 = 80;
+    mTimer = 80;
 }
 
 void UnkStruct_020e582c::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    if (mUnk_10 < 64) {
-        func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    if (mTimer < 64) {
+        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 
 void UnkStruct_020e582c::func_v2() {
-    if (mUnk_10 >= 64) {
+    if (mTimer >= 64) {
         return;
     }
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 positionHorizontal = mUnk_04.mUnk_04 >> 12;
+    s32 positionHorizontal = mPos.mUnk_04 >> 12;
     s32 imageHorizontal = positionHorizontal - 8;
-    s32 positionVertical = mUnk_04.mUnk_08 >> 12;
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    s32 positionVertical = mPos.mUnk_08 >> 12;
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -410,33 +410,33 @@ void UnkStruct_020e582c::func_v2() {
 }
 
 void UnkStruct_020e5864::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     AddToCounterIfLive(mPlayerIndex, amount);
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void UnkStruct_020e5864::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e5864::func_v2() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 imageHorizontal = (mUnk_04.mUnk_04 - 8) >> 12;
-    s32 positionVertical = mUnk_04.mUnk_08 >> 12;
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
+    s32 imageHorizontal = (mPos.mUnk_04 - 8) >> 12;
+    s32 positionVertical = mPos.mUnk_08 >> 12;
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -459,33 +459,33 @@ void UnkStruct_020e5864::func_v2() {
 }
 
 void UnkStruct_020e589c::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex, s16 amount) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 += 65536;
     mPlayerIndex = playerIndex;
     mAmount = amount;
     RemoveFromCounterIfLive(mPlayerIndex, amount);
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void UnkStruct_020e589c::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void UnkStruct_020e589c::func_v2() {
     if (mPlayerIndex != data_020887f0) {
         return;
     }
-    s32 imageHorizontal = (mUnk_04.mUnk_04 - 8) >> 12;
-    s32 positionVertical = mUnk_04.mUnk_08 >> 12;
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
+    s32 imageHorizontal = (mPos.mUnk_04 - 8) >> 12;
+    s32 positionVertical = mPos.mUnk_08 >> 12;
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], imageHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -508,15 +508,15 @@ void UnkStruct_020e589c::func_v2() {
 }
 
 void UnkStruct_020e58d4::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    s32 clampedHorizontal = mUnk_04.mUnk_04;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    s32 clampedHorizontal = mPos.mUnk_04;
     if (clampedHorizontal < 131072) {
         clampedHorizontal = 131072;
     } else if (clampedHorizontal > 917504) {
         clampedHorizontal = 917504;
     }
-    mUnk_04.mUnk_04 = clampedHorizontal;
+    mPos.mUnk_04 = clampedHorizontal;
     mVelocity.mUnk_04 = 0;
     mVelocity.mUnk_08 = -1024;
     mSwayAngle = 0;
@@ -524,7 +524,7 @@ void UnkStruct_020e58d4::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) 
     mSwayAmplitude = 196608;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 90;
+    mTimer = 90;
 }
 
 void UnkStruct_020e58d4::func_v1() {
@@ -532,13 +532,13 @@ void UnkStruct_020e58d4::func_v1() {
     mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
     mVelocity.mUnk_08 -= 64;
     func_02043464(&mSwayAmplitudeFactor, 2048, 16);
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
         return;
     }
-    mUnk_04.mUnk_04 += mVelocity.mUnk_04;
-    mUnk_04.mUnk_08 += mVelocity.mUnk_08;
+    mPos.mUnk_04 += mVelocity.mUnk_04;
+    mPos.mUnk_08 += mVelocity.mUnk_08;
 }
 
 void UnkStruct_020e58d4::func_v2() {
@@ -546,10 +546,10 @@ void UnkStruct_020e58d4::func_v2() {
         return;
     }
     s32 swayedHorizontal;
-    u32 positionVertical = mUnk_04.mUnk_08 >> 12;
+    u32 positionVertical = mPos.mUnk_08 >> 12;
     s32 swayOffset = (s32) ((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
-    swayedHorizontal = mUnk_04.mUnk_04 + swayOffset >> 12;
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
+    swayedHorizontal = mPos.mUnk_04 + swayOffset >> 12;
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], swayedHorizontal, positionVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -580,12 +580,12 @@ s32 UnkStruct_020e561c::func_v24() {
     if (!UnkStruct_020b9ce0::func_v24()) {
         return 0;
     }
-    if (data_ov127_020b6f48 == 0) {
+    if (gCurrentCameraIndex == 0) {
         s32 scrollPixels = mScrollY >> 12;
         func_02023b94(0, scrollPixels);
         reg_G2_BG2OFS = (scrollPixels << 16) & 0x1ff0000;
     } else {
-        s32 bg2Scroll = (mScrollY >> 12) + 192 + func_ov127_02099ae0();
+        s32 bg2Scroll = (mScrollY >> 12) + 192 + GetScreenGap();
         func_02023b94(0, bg2Scroll);
         reg_G2_BG2OFS = (bg2Scroll << 16) & 0x1ff0000;
     }

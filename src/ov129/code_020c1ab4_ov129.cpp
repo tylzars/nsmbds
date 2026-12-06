@@ -134,11 +134,11 @@ void UnkStruct_020c3294::AdvanceFallOut() {
         if (screenPos.mUnk_08 >= 0) {
             screenPos.mUnk_08 = 786432;
         } else {
-            screenPos.mUnk_08 = -851968 - func_ov127_02099ae0();
+            screenPos.mUnk_08 = -851968 - GetScreenGap();
         }
         {
             UnkStruct_020391e8 markerPos(screenPos.mUnk_04, screenPos.mUnk_08);
-            markerPos.func_ov129_02113994(markerIndex);
+            markerPos.StartFallOutMarker(markerIndex);
         }
         StartTimerBeforeLaunchAtRandomX();
     } else {

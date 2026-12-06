@@ -25,8 +25,8 @@ public:
     void RemoveFromOwnerList();
     void AddToOwnerList(UnkStruct_020bba38 *a);
 
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ s16 mUnk_10;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ s16 mTimer;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mIsActive;
     /* 18 */ UnkStruct_020bba38 *mOwner;

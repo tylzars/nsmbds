@@ -7,7 +7,7 @@ void UnkStruct_02105e3c::ResetGame() {
     mRowCount = 768;
     reg_GX_POWCNT &= ~0x8000;
     mMainOnBottom = 1;
-    func_ov127_02099af0(80);
+    SetScreenGap(80);
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != 0) {
             mPlayers[i]->ResetToStartPos();
@@ -20,7 +20,7 @@ void UnkStruct_02105e3c::ResetGame() {
         }
     }
     mFramesRemaining = 3600;
-    if (data_ov127_020b6f48 == 0) {
+    if (gCurrentCameraIndex == 0) {
         func_02023b94(256, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
         func_02023b80(0, (mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272);
         reg_G2_BG2OFS = (((mScrollPosByPlayer[data_020887f0].mUnk_08 >> 12) + 272) << 16 & 0x1ff0000) | 0x100;

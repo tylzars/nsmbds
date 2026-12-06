@@ -87,7 +87,7 @@ extern const Vec3 data_ov127_020a854c;
 extern u32 data_ov127_020b8768;
 extern s32 data_ov127_020b876c;
 extern s32 data_ov127_020b8784;
-extern u16 data_ov127_020b6f48;
+extern u16 gCurrentCameraIndex;
 extern Unk0205a70c **data_ov127_020b1c94[];
 
 extern Unk020a4bb0Fn data_ov127_020b1c24;

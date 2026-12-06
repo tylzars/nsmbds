@@ -182,7 +182,7 @@ s32 UnkStruct_020cbb38::func_v0() {
     SetupTopActor();
     mState = 1;
     mGainedAmount = 0;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     SetLatestValueAndBeatBestIfLive(0);
     return 1;
 }
@@ -978,7 +978,7 @@ void UnkStruct_020cbb38::DrawPieces() {
                     drawY = f >> 12;
                 }
             }
-            func_ov127_0209a024(gPieceEntries[entryIndex], drawX, drawY, -1, c);
+            DrawEntriesOnBoth(gPieceEntries[entryIndex], drawX, drawY, -1, c);
         }
     }
 }
@@ -1396,7 +1396,7 @@ void UnkStruct_020cbb38::DrawEntranceActors() {
             s32 c = mEntranceActors[a].mPosX >> 12;
             s32 d = mEntranceActors[a].mPosY >> 12;
             u8 e = mEntranceActors[a].mUnk_0f;
-            func_ov127_02099dc8(a == 0 ? data_ov127_020b3748[e] : data_ov127_020b3654[e], c, d, -1, 2);
+            DrawEntriesOnLower(a == 0 ? data_ov127_020b3748[e] : data_ov127_020b3654[e], c, d, -1, 2);
         }
     }
 }
@@ -1488,7 +1488,7 @@ void UnkStruct_020cbb38::DrawZoneActors() {
         if (a != 0) {
             b += 5;
         }
-        func_ov127_02099dc8(data_ov128_02101360[b], c, d, -1, -1);
+        DrawEntriesOnLower(data_ov128_02101360[b], c, d, -1, -1);
     }
 }
 
@@ -1550,8 +1550,8 @@ void UnkStruct_020cbb38::AdvanceTopFrameDown(s32 a) {
 
 void UnkStruct_020cbb38::DrawTopActor() {
     if (mTopActor[0].mUnk_0f != 0) {
-        func_ov127_02099ea8(data_ov127_020b3748[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12,
-                            mTopActor[0].mPosY >> 12, -1, 2);
+        DrawEntriesOnUpper(data_ov127_020b3748[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12,
+                           mTopActor[0].mPosY >> 12, -1, 2);
     }
 }
 
@@ -1604,7 +1604,7 @@ void UnkStruct_020cbb38::DrawCycleActors() {
             s32 c = mCycleActors[a].mPosX >> 12;
             s32 d = mCycleActors[a].mPosY >> 12;
             u8 e = mCycleActors[a].mUnk_0e;
-            func_ov127_02099dc8(a != 0 ? data_ov127_020b2e48[e] : data_ov127_020b2eb8[e], c, d, -1, 1);
+            DrawEntriesOnLower(a != 0 ? data_ov127_020b2e48[e] : data_ov127_020b2eb8[e], c, d, -1, 1);
         }
     }
 }
@@ -1658,7 +1658,7 @@ void UnkStruct_020cbb38::SetFixedEntryShown() {
 
 void UnkStruct_020cbb38::DrawFixedEntry() {
     if (mIsFixedEntryShown != 0) {
-        func_ov127_02099ea8(data_ov128_02101564, 128, 192, -1, 1);
+        DrawEntriesOnUpper(data_ov128_02101564, 128, 192, -1, 1);
     }
 }
 

@@ -179,19 +179,19 @@ void RisingTarget::Advance() {
 void RisingTarget::Draw() {
     if (mParticleFramesRemaining > 0) {
         for (s32 i = 0; i < 3; i++) {
-            func_ov127_02099dc8(data_ov127_020b4a34[0], mParticlePositions[i].mUnk_04 >> 12,
-                                mParticlePositions[i].mUnk_08 >> 12, -1, 0);
+            DrawEntriesOnLower(data_ov127_020b4a34[0], mParticlePositions[i].mUnk_04 >> 12,
+                               mParticlePositions[i].mUnk_08 >> 12, -1, 0);
         }
     }
     if (mScorePopupFramesRemaining > 0) {
         if (mScoreChange > 0) {
-            func_ov127_02099dfc(data_ov128_02100dec[10], (mScorePopupPos.mUnk_04 >> 12) - 8,
-                                (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
+            DrawMatrixEntryOnLower(data_ov128_02100dec[10], (mScorePopupPos.mUnk_04 >> 12) - 8,
+                                   (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
             DrawNumberUncapped((mScorePopupPos.mUnk_04 >> 12) + 8, (mScorePopupPos.mUnk_08 >> 12) + 8, mScoreChange, 0,
                                1, 0, 20);
         } else if (mScoreChange < 0) {
-            func_ov127_02099dfc(data_ov128_02100dec[11], (mScorePopupPos.mUnk_04 >> 12) - 8,
-                                (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
+            DrawMatrixEntryOnLower(data_ov128_02100dec[11], (mScorePopupPos.mUnk_04 >> 12) - 8,
+                                   (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
             DrawNumberUncapped((mScorePopupPos.mUnk_04 >> 12) + 8, (mScorePopupPos.mUnk_08 >> 12) + 8, -mScoreChange, 0,
                                1, 0, 40);
         }
@@ -202,90 +202,80 @@ void RisingTarget::Draw() {
                 return;
             }
             if (mOffset.mUnk_08 >= 0x10000) {
-                func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_00,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x8000) {
-                func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_00,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+                DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
                 return;
             }
-            func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_00,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
-            func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_04,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 3:
-            func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_08,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
             if (mOffset.mUnk_08 >= 0x8000) {
                 return;
             }
-            func_ov127_02099dc8((void *) data_ov127_020b49c4.mUnk_0c,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower((void *) data_ov127_020b49c4.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 4:
             if (mOffset.mUnk_08 >= 0x18000) {
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_00,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x10000) {
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_00,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_04,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
             if (mOffset.mUnk_08 >= 0x8000) {
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_00,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_04,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_08,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_08,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 return;
             }
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_00,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_04,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_08,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_0c,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             return;
         case 6:
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_10,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-            func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_14,
-                                (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_10, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
+            DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_14, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             if (mOffset.mUnk_08 < 0x8000) {
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_18,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                func_ov127_02099dc8((void *) data_ov127_020b4a14.mUnk_1c,
-                                    (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_18,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower((void *) data_ov127_020b4a14.mUnk_1c,
+                                   (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             }
             return;
     }
@@ -388,13 +378,13 @@ void Pile::Draw() {
     mParticlePool.Draw();
     for (s32 i = 39; i >= 0; i--) {
         if (mActiveFlags[i] != 0) {
-            func_ov127_02099ea8(data_ov127_020b4aa4[i % 4], mPositions[i].mUnk_04 >> 12, mPositions[i].mUnk_08 >> 12,
-                                -1, -1);
+            DrawEntriesOnUpper(data_ov127_020b4aa4[i % 4], mPositions[i].mUnk_04 >> 12, mPositions[i].mUnk_08 >> 12, -1,
+                               -1);
         }
     }
     if (mDropCount > 0) {
-        func_ov127_02099ea8(data_ov127_020b4a70, mTargetPositions[0].mUnk_04 >> 12, mTargetPositions[0].mUnk_08 >> 12,
-                            -1, -1);
+        DrawEntriesOnUpper(data_ov127_020b4a70, mTargetPositions[0].mUnk_04 >> 12, mTargetPositions[0].mUnk_08 >> 12,
+                           -1, -1);
     }
 }
 
@@ -505,8 +495,8 @@ void ParticlePool::Advance() {
 void ParticlePool::Draw() {
     for (s32 i = 0; i < 40; i++) {
         if (mActiveFlags[i] != 0) {
-            func_ov127_02099f14(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mUnk_04 >> 12,
-                                mPositions[i].mUnk_08 >> 12, -1, 0, (void *) 0x1000, mAngles[i]);
+            DrawScaledEntryOnUpper(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mUnk_04 >> 12,
+                                   mPositions[i].mUnk_08 >> 12, -1, 0, (void *) 0x1000, mAngles[i]);
         }
     }
 }
@@ -596,7 +586,7 @@ void UnkStruct_020f31d8::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
-    func_ov127_02099fd0(data_ov128_02100dec[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[3], 128, 16, 0);
     if (mRoundFramesRemaining == 0) {
         DrawNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0);
     } else {
@@ -636,12 +626,12 @@ void UnkStruct_020f31d8::StartCountdown() {
 void UnkStruct_020f31d8::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
-        func_ov127_020996ac(13);
+        RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f31d8::StartRound;
     }
 }

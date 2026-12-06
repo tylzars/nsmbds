@@ -33,9 +33,9 @@ static inline s16 func_ov128_020b9850_inline(s16 a) {
 
 void UnkStruct_020bbd50::func_v36() {
     reg_GXS_DB_DISPCNT |= 0x10000;
-    data_ov127_020b6f54 = 0;
-    func_ov127_0209a368();
-    func_ov127_0209a3d8();
+    gScreenGap = 0;
+    ClearBgScrolls();
+    DisableAllVramBanks();
     data_0208b594 = 16;
     data_0208b590 = 16;
     reg_GX_DISPCNT &= ~0x7000000;
@@ -59,11 +59,11 @@ void UnkStruct_020bbd50::func_v36() {
     GX_LoadOBJPltt(v1, 256, 256);
     GXS_LoadOBJPltt(v1, 256, 256);
     func_020087c0(v1);
-    func_ov127_020998f8();
+    ResetButtonsParticlesAndTileSlots();
     func_02006674(1);
     G3X_SetFog(0, 0, 2, 4096);
-    func_ov127_020986e4();
-    func_ov127_020996ac(47);
+    ResetVramAllocators();
+    RemoveButtonsOfKind(47);
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
@@ -201,8 +201,8 @@ void UnkStruct_020bb4d0::func_v36() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;
-    func_ov127_0209a368();
-    func_ov127_0209a3d8();
+    ClearBgScrolls();
+    DisableAllVramBanks();
     data_0208b5f8 = 1;
     func_02024ee0();
     GX_SetBankForTex(1);
@@ -218,8 +218,8 @@ void UnkStruct_020bb4d0::func_v36() {
     data_ov128_02104394 = func_020087f0(0xd403);
     GX_LoadOBJPltt(data_ov128_02104394, 256, 256);
     GXS_LoadOBJPltt(data_ov128_02104394, 256, 256);
-    func_ov127_020986e4();
-    func_ov127_020998f8();
+    ResetVramAllocators();
+    ResetButtonsParticlesAndTileSlots();
     InitSubOamEntries();
     func_02006674(1);
     GX_SetGraphicsMode(1, 0, 1);
@@ -299,14 +299,14 @@ s32 UnkStruct_020bb4d0::func_v24() {
         if (data_0208b584 == 0) {
             return 0;
         }
-        if (data_ov127_020b6f48 == 0) {
-            data_ov127_020b6f48 = 1;
+        if (gCurrentCameraIndex == 0) {
+            gCurrentCameraIndex = 1;
         } else {
-            data_ov127_020b6f48 = 0;
+            gCurrentCameraIndex = 0;
         }
-        data_ov128_02104390 = &mUnk_2524[data_ov127_020b6f48];
+        data_ov128_02104390 = &mUnk_2524[gCurrentCameraIndex];
         data_ov128_02104390->func_ov127_0209d094();
-        if (data_ov127_020b6f48 == 1) {
+        if (gCurrentCameraIndex == 1) {
             SetupSubObjBanksAndCapture();
         } else {
             SetupSubBgBanksAndCapture();
@@ -357,7 +357,7 @@ void UnkStruct_020bb4d0::func_v33() {
     data_0208b5f8 = 1;
     UnkStruct_020bb3b4::func_v33();
     UploadSubOamEntries();
-    if (data_ov127_020b6f48 == 1) {
+    if (gCurrentCameraIndex == 1) {
         SetupSubObjBanksAndCapture();
         return;
     }

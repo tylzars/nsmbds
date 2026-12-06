@@ -141,8 +141,8 @@ void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
     UnkStruct_020b9698 *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        liveScene->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        liveScene->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -159,8 +159,8 @@ void UnkStruct_020ba4b8::AdvanceFadeInThenFinish() {
         return;
     }
     data_0208b614->func_v3(30, 0);
-    func_ov127_020996ac(47);
-    liveScene->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    liveScene->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mStopped = 0;
@@ -179,15 +179,15 @@ void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKind() {
 
 void UnkStruct_020ba4b8::EnterKindThenFinishAfterTimer() {
     mTimer = 120;
-    func_ov127_0209987c(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
+    OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceFinishAfterTimer;
 }
 
 void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
     UnkStruct_020b9698 *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
-        func_ov127_020996ac(47);
-        liveScene->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        liveScene->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -203,8 +203,8 @@ void UnkStruct_020ba4b8::AdvanceFinishAfterTimer() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    func_ov127_020996ac(47);
-    liveScene->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    liveScene->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mStopped = 0;
@@ -223,8 +223,8 @@ void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
             return;
         }
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        liveScene->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        liveScene->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -256,16 +256,16 @@ void UnkStruct_020ba4b8::AdvanceFadeOutThenFinish() {
 void UnkStruct_020ba4b8::EnterSetFlagByteWithSoundAndKind() {
     SetReservedByte(64);
     gSeqStartedLatch = 1;
-    func_ov127_02098d3c(23);
-    func_ov127_0209987c(9, gFirstKindX, gFirstKindY, gKindLayer, -1, 15);
+    StartJingle(23);
+    OpenButton(9, gFirstKindX, gFirstKindY, gKindLayer, -1, 15);
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
 }
 
 void UnkStruct_020ba4b8::EnterSetStateByteWithSoundAndKind() {
     SetReservedByte(mState + 59);
     gSeqStartedLatch = 1;
-    func_ov127_02098d3c(25);
-    func_ov127_0209987c(10, gSecondKindX, gSecondKindY, gKindLayer, -1, 15);
+    StartJingle(25);
+    OpenButton(10, gSecondKindX, gSecondKindY, gKindLayer, -1, 15);
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStartTimerOnAllFlags;
 }
 
@@ -289,9 +289,9 @@ void UnkStruct_020ba4b8::EnterSetAllBitsByteThenMaskKinds() {
 
 void UnkStruct_020ba4b8::EnterKindWithSoundThenStoreBytes() {
     mTimer = 120;
-    func_ov127_0209987c(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
+    OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     gSeqStartedLatch = 1;
-    func_ov127_02098d3c(24);
+    StartJingle(24);
     func_02010fd4(mReservedByte.mUnk_04, 67);
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish;
 }
@@ -334,13 +334,13 @@ void UnkStruct_020ba4b8::func_ov129_020babf4() {
     data_ov127_020b6f64 = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(23);
-        func_ov127_0209987c(9, gFirstKindX, gFirstKindY, 0, -1, 15);
+        StartJingle(23);
+        OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
     } else {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(25);
-        func_ov127_0209987c(46, gThirdKindX, gThirdKindY, 1, -1, 0);
-        func_ov127_0209987c(10, gSecondKindX, gSecondKindY, 0, -1, 15);
+        StartJingle(25);
+        OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
@@ -363,13 +363,13 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundAndKindsByOwnByte() {
     data_ov127_020b6f64 = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(23);
-        func_ov127_0209987c(9, gFirstKindX, gFirstKindY, 0, -1, 15);
+        StartJingle(23);
+        OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
     } else {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(25);
-        func_ov127_0209987c(46, gThirdKindX, gThirdKindY, 1, -1, 0);
-        func_ov127_0209987c(10, gSecondKindX, gSecondKindY, 0, -1, 15);
+        StartJingle(25);
+        OpenButton(46, gThirdKindX, gThirdKindY, 1, -1, 0);
+        OpenButton(10, gSecondKindX, gSecondKindY, 0, -1, 15);
     }
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
@@ -392,12 +392,12 @@ void UnkStruct_020ba4b8::AdvanceMaskSoundByOwnByteThenKind() {
     data_ov127_020b6f64 = playerMask;
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(23);
+        StartJingle(23);
     } else {
         gSeqStartedLatch = 1;
-        func_ov127_02098d3c(25);
+        StartJingle(25);
     }
-    func_ov127_0209987c(46, gFirstKindX, gFirstKindY, 1, -1, 0);
+    OpenButton(46, gFirstKindX, gFirstKindY, 1, -1, 0);
     mHandlerFunc = &UnkStruct_020ba4b8::AdvanceTimerToStoreBytes;
 }
 
@@ -425,7 +425,7 @@ void UnkStruct_020ba4b8::AdvanceMaskKindThenSoundByOwnByte() {
     }
     mTimer = 6;
     data_ov127_020b6f64 = playerMask;
-    func_ov127_0209987c(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
+    OpenButton(46, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
     if (func_02010f68(data_020887f0, mReservedByte.mUnk_04) == 64) {
         func_ov130_021232a8(251);
     } else {
@@ -501,8 +501,8 @@ void UnkStruct_020ba4b8::AdvanceStoreBytesThenFinish() {
 void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
     UnkStruct_020b9698 *liveScene = gLiveScene;
     if (DoAllPlayersHaveSyncBit() != 0) {
-        func_ov127_020996ac(47);
-        liveScene->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        liveScene->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -519,8 +519,8 @@ void UnkStruct_020ba4b8::AdvanceFinishAfterTimerClearByte() {
     if (SetSyncBitAndDoAllPlayersHaveIt() == 0) {
         return;
     }
-    func_ov127_020996ac(47);
-    liveScene->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    liveScene->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mStopped = 0;

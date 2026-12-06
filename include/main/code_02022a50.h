@@ -89,7 +89,7 @@ extern const u32 data_02026c74[3];
 extern const Unk02022d98 data_02026c80[9];
 
 class UnkStruct_020986e0;
-void func_ov127_02098994(s32 *a, s32 b);
+void AllocTextureOffsetFromEnd(s32 *a, s32 b);
 
 Unk02021bf0 *func_02022a50(u32 a, UnkStruct_02039208 *b, void *c);
 void func_02022a64(Unk02021bf0 *a, void *b);

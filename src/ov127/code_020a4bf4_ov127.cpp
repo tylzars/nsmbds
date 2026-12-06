@@ -37,9 +37,9 @@ void Unk020b882c::func_ov127_020a4cac() {
     } else {
         p = data_ov127_020b381c[mUnk_22];
     }
-    func_ov127_02099dc8(p,
-                        (mUnk_00.mUnk_04 + MUL_FIXED12_ROUNDED(mUnk_18, data_02080304[((u16) mUnk_24 >> 4) * 2])) >> 12,
-                        mUnk_00.mUnk_08 >> 12, -1, -1);
+    DrawEntriesOnLower(p,
+                       (mUnk_00.mUnk_04 + MUL_FIXED12_ROUNDED(mUnk_18, data_02080304[((u16) mUnk_24 >> 4) * 2])) >> 12,
+                       mUnk_00.mUnk_08 >> 12, -1, -1);
 }
 
 void Unk020b882c::func_ov127_020a4d4c() {

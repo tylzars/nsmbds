@@ -121,7 +121,7 @@ void UnkStruct_020ead90::SetTierAndPairCount() {
 void UnkStruct_020ead90::SetupCardsAndEnterDealState() {
     SetTierAndPairCount();
     AssignCardKinds();
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mUnk_097c.func_ov127_0209e81c();
     mState = 1;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
@@ -345,7 +345,7 @@ void UnkStruct_020ead90::EnterMatchStateAndBlinkEntry() {
     mStep = 0;
     mState = 2;
     mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
-    func_ov127_0209987c(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
+    OpenButton(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
 }
 
 void UnkStruct_020ead90::AdvanceResultTimerThenShowRank() {
@@ -533,8 +533,8 @@ void UnkStruct_020ead90::DrawCards() {
                    *) (&gMultiCardImages[gMultiCardImageIndices[mCards[i].mKind * 5 + mCards[i].mImageIndex]]));
             *((void *volatile
                    *) (&gMultiCardImages[gMultiCardImageIndices[mCards[i].mKind * 5 + mCards[i].mImageIndex]]));
-            func_ov127_02099dc8(gMultiCardImages[gMultiCardImageIndices[mCards[i].mKind * 5 + mCards[i].mImageIndex]],
-                                mCards[i].mPosX >> 12, mCards[i].mPosY >> 12, -1, isNotMatchState);
+            DrawEntriesOnLower(gMultiCardImages[gMultiCardImageIndices[mCards[i].mKind * 5 + mCards[i].mImageIndex]],
+                               mCards[i].mPosX >> 12, mCards[i].mPosY >> 12, -1, isNotMatchState);
         }
     }
 }
@@ -570,7 +570,7 @@ void UnkStruct_020ead90::ResolveOpenedPair() {
         *firstStatePtr = 5;
         *secondStatePtr = 5;
         mEntriesAndCounters.StopEntryBlinking(mCurrentPlayer);
-        func_ov127_020996ac(mCurrentPlayer + 28);
+        RemoveButtonsOfKind(mCurrentPlayer + 28);
         do {
             mCurrentPlayer++;
             if (mCurrentPlayer >= 4) {
@@ -578,7 +578,7 @@ void UnkStruct_020ead90::ResolveOpenedPair() {
             }
         } while ((data_02088854[mCurrentPlayer] & 2) == 0);
         mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
-        func_ov127_0209987c(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
+        OpenButton(mCurrentPlayer + 28, 128, 176, 1, -1, 4);
     }
 }
 
@@ -589,7 +589,7 @@ void UnkStruct_020ead90::EnterResultWhenAllPairsMatched() {
     mResultTimer = 64;
     mState = 3;
     mStep = 0;
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mEntriesAndCounters.StopEntryBlinking(-1);
     mEntriesAndCounters.StartOffsetMove(786432);
     func_ov130_02122d50();

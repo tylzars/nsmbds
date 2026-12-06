@@ -76,7 +76,7 @@ void EdgeShot::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    func_ov127_02099dc8(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
 }
 
 BOOL EdgeShot::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
@@ -314,15 +314,15 @@ void DraggedActor::Draw() {
         case 0:
             break;
         case 1:
-            func_ov127_02099dc8(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
-                                mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
+                               mPos.mUnk_08 / 4096, -1, -1);
             break;
         case 2:
-            func_ov127_02099dc8(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
-                                -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
+                               -1);
             break;
         case 3:
-            func_ov127_02099dc8(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
             break;
     }
 }
@@ -377,7 +377,7 @@ void Faller::Draw() {
         return;
     }
     s32 scale = FX_Div(4096, mScaleDivisor);
-    func_ov127_0209a0c0(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1, (void *) scale, mAngle);
+    DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1, (void *) scale, mAngle);
 }
 
 BOOL Faller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
@@ -390,7 +390,7 @@ BOOL Faller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
 s32 UnkStruct_020f55ac::func_v0() {
     u8 *bg3SecondBlockPtr;
     u8 *bg2SecondBlockPtr;
-    func_ov127_02099af0(64);
+    SetScreenGap(64);
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3 | 3;
     reg_G2_BG0CNT = reg_G2_BG0CNT & 0x43 | 0x1210;
     void *fileData = func_020087f0(0xe403);
@@ -525,10 +525,10 @@ void UnkStruct_020f55ac::func_v19(s32 a) {
     mDropperVelocityX = 0;
     mDropperEntry.func_ov130_02125a7c(data_ov127_020b4ca0, 0, 1, 1, 1);
     mDropperEntry.mUnk_31 = 1;
-    mDropperEntry.mUnk_28 = func_ov127_02099ae0();
+    mDropperEntry.mUnk_28 = GetScreenGap();
     mTrailEntry.func_ov130_02125a7c(data_ov127_020b5494, 0, 1, 1, 1);
     mTrailEntry.mUnk_31 = 0;
-    mTrailEntry.mUnk_28 = func_ov127_02099ae0();
+    mTrailEntry.mUnk_28 = GetScreenGap();
     mDropperSequenceIndex = 0;
     mTrailState = -1;
     mUnk_36c0 = 0;
@@ -547,12 +547,12 @@ void UnkStruct_020f55ac::StartCountdown() {
 void UnkStruct_020f55ac::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
-        func_ov127_020996ac(13);
+        RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020f55ac::EnterRound;
     }
     mActor.RefreshTouchAndAdvanceState();
@@ -739,7 +739,7 @@ void UnkStruct_020f55ac::AdvanceDropper() {
             mUnk_3690 = func_ov130_02123178(mUnk_3690, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
-                    s32 dropStartRow = -128 - func_ov127_02099ae0() << 12;
+                    s32 dropStartRow = -128 - GetScreenGap() << 12;
                     s32 dropColumn = mDropperTargetPosX;
                     UnkStruct_020391e8 dropPos(dropColumn, dropStartRow);
                     UnkStruct_020391e8 dropVelocity(0, 12288);

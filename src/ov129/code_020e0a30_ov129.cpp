@@ -88,7 +88,7 @@ s32 UnkStruct_020e0a30::func_v0() {
     GX_LoadOBJPltt(objPalette, 0, 192);
     func_020087c0(objChars);
     func_020087c0(objPalette);
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     mUnk_0f5c.ResetAll();
     mUnk_0f5c.PlaceEntriesAndCountersAtFixedY();
     mUnk_0f5c.mIsSigned = 1;
@@ -366,7 +366,7 @@ s32 UnkStruct_020e0a30::func_v9() {
     }
     mTargetChain->DrawSegmentsInRow();
     if (mHandlerFunc != data_ov129_02119db4) {
-        func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 16, 0);
+        DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 16, 0);
         DrawFourDigitNumberWithMatrix(128, 40, mSecondsRemaining, 1, 0, 2048, 0, 0);
     }
     return 1;
@@ -1139,32 +1139,32 @@ void UnkStruct_020e0b50::DrawSegmentsInRow() {
 }
 
 void CounterAddToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 65536;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void CounterAddToken::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         AddToCounterIfLive(mPlayerIndex, 1);
         StartBlinkingIfLive(mPlayerIndex, 4);
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void CounterAddToken::func_v2() {
-    s32 screenHorizontal = mUnk_04.mUnk_04 >> 12;
-    s32 screenVertical = mUnk_04.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mUnk_04 >> 12;
+    s32 screenVertical = mPos.mUnk_08 >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     s32 iconVertical = screenVertical + 16;
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, iconVertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, iconVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1187,35 +1187,35 @@ void CounterAddToken::func_v2() {
     if (mPlayerIndex == data_020887f0) {
         return;
     }
-    func_ov127_0209a2d8(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, (mTargetPos.mUnk_08 - 32768) >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, (mTargetPos.mUnk_08 - 32768) >> 12, 0);
 }
 
 void CounterRemoveToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 += 65536;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
     RemoveFromCounterIfLive(mPlayerIndex, 1);
 }
 
 void CounterRemoveToken::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     }
-    func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+    func_02043f10(&mPos, &mTargetPos, 2048, 4096);
 }
 
 void CounterRemoveToken::func_v2() {
-    s32 screenHorizontal = mUnk_04.mUnk_04 >> 12;
-    s32 screenVertical = mUnk_04.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mUnk_04 >> 12;
+    s32 screenVertical = mPos.mUnk_08 >> 12;
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
     screenVertical = (s32) (screenVertical + 16);
-    func_ov127_0209a2d8(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical, 0);
     s32 glyphBase;
     switch (mPlayerIndex) {
         case 0:
@@ -1243,7 +1243,7 @@ void CounterRemoveToken::func_v2() {
     if (mPlayerIndex == data_020887f0) {
         return;
     }
-    func_ov127_0209a2d8(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, mTargetPos.mUnk_08 - 163840 >> 12, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[30], mTargetPos.mUnk_04 >> 12, mTargetPos.mUnk_08 - 163840 >> 12, 0);
 }
 
 CounterRemoveToken::~CounterRemoveToken() {}

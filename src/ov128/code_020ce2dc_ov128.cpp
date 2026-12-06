@@ -111,7 +111,7 @@ void UnkStruct_020ce2dc::func_v19(s32 a) {
     mTargetAmount = 0;
     mShownAmount = mTargetAmount;
     ResetAllRecords();
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     InitBins();
     InitActor();
     InitSpinner();
@@ -188,7 +188,7 @@ s32 UnkStruct_020ce2dc::func_v0() {
     InitSpinner();
     mUnk_315b = 0;
     mUnk_315d = 2;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     mTopValueAtStart = GetTopValueIfLive();
     mUnk_68 = 1;
     return 1;
@@ -240,8 +240,8 @@ void UnkStruct_020ce2dc::AdvanceDropsBinsThenSetLatestValue() {
             StartActorSequenceAndBlock();
         }
         if (mTimer == 32 && mAreAllFilledBinsTouched != 0) {
-            func_ov127_0209987c(6, 128, -128, -1, -1, 16);
-            func_ov127_02098d3c(0);
+            OpenButton(6, 128, -128, -1, -1, 16);
+            StartJingle(0);
         }
         if (mTimer <= 0) {
             mTimer = 0;
@@ -303,8 +303,8 @@ void UnkStruct_020ce2dc::AdvanceFinishAfterTimerOrTouch() {
         WriteBinTiles(i);
     }
     if (mAreAllFilledBinsTouched != 0) {
-        func_ov127_020996ac(6);
-        func_ov127_02098ce0();
+        RemoveButtonsOfKind(6);
+        EndJingleAndStartSceneMusic();
     }
     func_ov128_020ba26c(16);
     mUnk_b2 = 0;
@@ -583,7 +583,7 @@ void UnkStruct_020ce2dc::DrawDrops() {
             u8 a = mDrops[i].mState;
             s32 b = mDrops[i].mPosX >> 12;
             s32 c = mDrops[i].mPosY >> 12;
-            func_ov127_0209a1a8(data_ov127_020b4244[mDrops[i].mImageIndex], b, c, -1, a >= 3 ? 1 : 0, 0);
+            DrawMatrixEntryOnBoth(data_ov127_020b4244[mDrops[i].mImageIndex], b, c, -1, a >= 3 ? 1 : 0, 0);
         }
     }
 }
@@ -752,7 +752,7 @@ void UnkStruct_020ce2dc::DrawBinsAndCounts() {
         }
         if (mState != 5) {
             if (mBins[i].mIsShown != 0) {
-                func_ov127_0209a024(data_ov127_020b425c[d], b, c, -1, e);
+                DrawEntriesOnBoth(data_ov127_020b425c[d], b, c, -1, e);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
             DrawNumberUncapped(b, c, mBins[i].mDropCount, 0, -1, 0, 0);
@@ -778,9 +778,9 @@ void UnkStruct_020ce2dc::DrawShownAmountRow() {
     if (mState < 2) {
         return;
     }
-    func_ov127_02099ea8(data_ov128_02100dec[4], 128, 76, -1, -1);
+    DrawEntriesOnUpper(data_ov128_02100dec[4], 128, 76, -1, -1);
     func_ov128_020b907c(108, 92, 1, -1);
-    func_ov127_02099fd0(data_ov128_02100dec[1], 126, 92, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 126, 92, 0);
     s32 a = gLiveObject != 0 ? gLiveObject->mShownAmount : 0;
     DrawNumberUncapped(144, 92, a, 1, -1, 2, 0);
 }
@@ -789,9 +789,9 @@ void UnkStruct_020ce2dc::DrawTopValueRow() {
     if (mState < 2) {
         return;
     }
-    func_ov127_02099ea8(data_ov128_02100dec[8], 128, 12, -1, -1);
+    DrawEntriesOnUpper(data_ov128_02100dec[8], 128, 12, -1, -1);
     func_ov128_020b907c(104, 28, 1, -1);
-    func_ov127_02099fd0(data_ov128_02100dec[1], 122, 28, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov128_02100dec[1], 122, 28, 0);
     DrawNumberUncapped(140, 28, mTopValueAtStart, 1, -1, 2, 0);
 }
 
@@ -838,8 +838,8 @@ void UnkStruct_020ce2dc::DrawFragments() {
     s32 a;
     for (a = 0; a < 32; a++) {
         if (mFragments[a].mIsShown != 0) {
-            func_ov127_0209a2d8(data_ov127_020b3fa4[mFragments[a].mImageIndex], mFragments[a].mPosX >> 12,
-                                mFragments[a].mPosY >> 12, 0);
+            DrawMatrixEntryOnBothAsIs(data_ov127_020b3fa4[mFragments[a].mImageIndex], mFragments[a].mPosX >> 12,
+                                      mFragments[a].mPosY >> 12, 0);
         }
     }
 }
@@ -1007,8 +1007,8 @@ void UnkStruct_020ce2dc::DrawActor() {
     if (mActors[0].mIsShown == 0) {
         return;
     }
-    func_ov127_02099ea8(data_ov127_020b44c8[mActors[0].mImageIndex], mActors[0].mPosX >> 12, mActors[0].mPosY >> 12, -1,
-                        -1);
+    DrawEntriesOnUpper(data_ov127_020b44c8[mActors[0].mImageIndex], mActors[0].mPosX >> 12, mActors[0].mPosY >> 12, -1,
+                       -1);
 }
 
 void UnkStruct_020ce2dc::StartActorCycleUnlessBlocked() {
@@ -1132,7 +1132,7 @@ void UnkStruct_020ce2dc::DrawSpinner() {
     s32 c = mSpinners[0].mPosY >> 12;
     s32 f[4];
     data_02080304_inline4(f, mSpinners[0].mAngle, 0x1000);
-    func_ov127_0209a240(data_ov127_020b41fc[k], b, c, -1, f);
+    DrawMatrixEntryOnBothPaletteOnly(data_ov127_020b41fc[k], b, c, -1, f);
 }
 
 void UnkStruct_020ce2dc::WriteBinTiles(s32 binIndex) {

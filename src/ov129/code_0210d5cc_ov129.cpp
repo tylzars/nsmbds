@@ -96,7 +96,7 @@ void MultiEdgeShot::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    func_ov127_02099dc8(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
 }
 
 BOOL MultiEdgeShot::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
@@ -430,15 +430,15 @@ void MultiDraggedActor::Draw() {
         case 4:
             break;
         case 1:
-            func_ov127_02099dc8(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
-                                mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4c68[mImageIndex + mTouchIndex * 2], mPos.mUnk_04 / 4096,
+                               mPos.mUnk_08 / 4096, -1, -1);
             break;
         case 2:
-            func_ov127_02099dc8(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
-                                -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mTouchIndex * 2 + 1], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1,
+                               -1);
             break;
         case 3:
-            func_ov127_02099dc8(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b4b24[mImageIndex + 8], mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, -1);
             break;
     }
 }
@@ -505,12 +505,12 @@ void MultiFaller::Draw() {
         return;
     }
     if (data_ov130_02139600 == 0) {
-        s32 verticalOffset = func_ov127_02099ae0();
-        func_ov127_02099f14(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096 + 192 + verticalOffset, -1, 1,
-                            (void *) FX_Div(0x1000, mScaleDivisor), mAngle);
+        s32 verticalOffset = GetScreenGap();
+        DrawScaledEntryOnUpper(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096 + 192 + verticalOffset, -1,
+                               1, (void *) FX_Div(0x1000, mScaleDivisor), mAngle);
     } else {
-        func_ov127_0209a0c0(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1,
-                            (void *) FX_Div(0x1000, mScaleDivisor), mAngle);
+        DrawScaledEntryByRow(data_ov127_020b53bc, mPos.mUnk_04 / 4096, mPos.mUnk_08 / 4096, -1, 1,
+                             (void *) FX_Div(0x1000, mScaleDivisor), mAngle);
     }
 }
 
@@ -527,7 +527,7 @@ BOOL MultiFaller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
 s32 UnkStruct_0210d5cc::func_v0() {
     u8 *bg3Scr;
     u8 *bg2Scr;
-    func_ov127_02099af0(64);
+    SetScreenGap(64);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | 0x1210;
     void *fileData = func_020087f0(0xe403);
@@ -611,11 +611,11 @@ s32 UnkStruct_0210d5cc::func_v9() {
         for (s32 j = 0; j < 3; j++) {
             s32 lifeIconHorizontalPos =
                 j * 16 + (mEntriesAndCounters.mOffset.mUnk_04 + mEntriesAndCounters.mCounters[i].mPosX) / 4096 - 16;
-            s32 lifeIconVerticalPos = mEntriesAndCounters.ComputeCounterPosY(i) / 4096 - 192 - func_ov127_02099ae0();
+            s32 lifeIconVerticalPos = mEntriesAndCounters.ComputeCounterPosY(i) / 4096 - 192 - GetScreenGap();
             if (j < mActors[i].mLivesRemaining) {
-                func_ov127_0209a024(data_ov129_0212149c[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
+                DrawEntriesOnBoth(data_ov129_0212149c[i], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             } else {
-                func_ov127_0209a024(data_ov129_0211bc44[1], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
+                DrawEntriesOnBoth(data_ov129_0211bc44[1], lifeIconHorizontalPos, lifeIconVerticalPos, -1, 0);
             }
         }
     }
@@ -625,8 +625,8 @@ s32 UnkStruct_0210d5cc::func_v9() {
         if (i == data_020887f0 && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
             DrawEntryByIndex(data_020887f0, mActors[i].mPos.mUnk_04 / 4096, mActors[i].mPos.mUnk_08 / 4096 - 32, -1,
                              -1);
-            func_ov127_0209a024(data_ov129_0211d69c[i], mActors[i].mPos.mUnk_04 / 4096,
-                                mActors[i].mPos.mUnk_08 / 4096 - 24, -1, 0);
+            DrawEntriesOnBoth(data_ov129_0211d69c[i], mActors[i].mPos.mUnk_04 / 4096,
+                              mActors[i].mPos.mUnk_08 / 4096 - 24, -1, 0);
         }
     }
     for (s32 i = 0; i < 64; i++) {
@@ -697,10 +697,10 @@ void UnkStruct_0210d5cc::func_v19(s32 a) {
     gThirdKindY = 160;
     mDropperEntry.func_ov130_02125a7c(data_ov127_020b4ca0, 0, 1, 1, 1);
     mDropperEntry.mUnk_31 = 1;
-    mDropperEntry.mUnk_28 = func_ov127_02099ae0();
+    mDropperEntry.mUnk_28 = GetScreenGap();
     mTrailEntry.func_ov130_02125a7c(data_ov127_020b5494, 0, 1, 1, 1);
     mTrailEntry.mUnk_31 = 0;
-    mTrailEntry.mUnk_28 = func_ov127_02099ae0();
+    mTrailEntry.mUnk_28 = GetScreenGap();
     mDropperSequenceIndex = 0;
     mTrailState = -1;
     mPlayingDropperSoundId = 0;
@@ -714,12 +714,12 @@ void UnkStruct_0210d5cc::StartCountdown() {
 void UnkStruct_0210d5cc::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
-        func_ov127_020996ac(13);
+        RemoveButtonsOfKind(13);
         mHandlerFunc = gEnterRoundFunc;
     }
     for (s32 i = 0; i < data_02088804; i++) {
@@ -982,7 +982,7 @@ void UnkStruct_0210d5cc::AdvanceDropper() {
             mPlayingFallerSoundId = func_ov130_02123178(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
-                    UnkStruct_020391e8 dropPos(mDropperTargetPosX, -128 - func_ov127_02099ae0() << 12);
+                    UnkStruct_020391e8 dropPos(mDropperTargetPosX, -128 - GetScreenGap() << 12);
                     UnkStruct_020391e8 dropVelocity(0, 0x3000);
                     mFallers[mNextFallerIndex].Start(&dropPos, mDropperTargetPosX, &dropVelocity);
                 }

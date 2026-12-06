@@ -375,8 +375,8 @@ void UnkStruct_020ee5b0::DrawDrifters() {
         if (mDrifters[i].mIsVisible != 0) {
             s32 v1 = mDrifters[i].mPosX >> 12;
             s32 v2 = mDrifters[i].mPosY - mScrollPos.mUnk_08 >> 12;
-            func_ov127_02099e54(data_ov128_02104178[mDrifters[i].mFirstImage], v1, v2, 0);
-            func_ov127_02099fd0(data_ov128_02104178[mDrifters[i].mSecondImage], v1, v2, 0);
+            DrawMatrixEntryOnLowerAsIs(data_ov128_02104178[mDrifters[i].mFirstImage], v1, v2, 0);
+            DrawMatrixEntryOnUpperAsIs(data_ov128_02104178[mDrifters[i].mSecondImage], v1, v2, 0);
         }
     }
 }
@@ -508,7 +508,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
             mCountdownRemaining--;
             if (mCountdownRemaining == 60) {
                 mState = 1;
-                func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+                OpenButton(13, 128, 96, 0, -1, 16);
                 func_ov130_021232bc(21);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
                 func_ov130_021232bc(22);
@@ -518,7 +518,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
             if (mCountdownRemaining > 0) {
                 mCountdownRemaining--;
                 if (mCountdownRemaining == 0) {
-                    func_ov127_020996ac(13);
+                    RemoveButtonsOfKind(13);
                 }
             }
             u8 v3 = data_0208b4c4;
@@ -765,8 +765,8 @@ s32 UnkStruct_020ee5b0::func_v9() {
         mPieceCycleFrames = 0;
     }
     s32 v1 = ((mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
-    func_ov127_0209a024(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
-    func_ov127_0209a024(data_ov128_02104230[1], 240, 96, -1, 0);
+    DrawEntriesOnBoth(data_ov128_02104230[0], 240, v1 + 34, -1, 0);
+    DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
     UnkStruct_02039208 v2(0, 0, -4088);
     v2.func_02045808(-8192);
     NNS_G3dGlbLightVector(0, v2.x, v2.y, v2.z);
@@ -783,17 +783,17 @@ s32 UnkStruct_020ee5b0::func_v9() {
             v3 = mPiecePos[i].mUnk_08;
             v5 = mScrollPos.mUnk_08;
             if (v3 >= v5 - 0x20000) {
-                if (v3 < v5 + 0x1a0000 + (func_ov127_02099ae0() << 12)) {
+                if (v3 < v5 + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceIsUpper[i] == 1) {
                         s32 v7 = mPieceCycleFrames / 4 & 7;
                         if (mPieceTouched[i] == 1) {
                             v7 += 8;
                         }
-                        func_ov127_0209a024(data_ov128_02103270[v7], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
-                                            (v3 - v5 >> 12) - 272, -1, -1);
+                        DrawEntriesOnBoth(data_ov128_02103270[v7], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                                          (v3 - v5 >> 12) - 272, -1, -1);
                     } else {
-                        func_ov127_0209a024(data_ov128_02104130[0], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
-                                            (v3 - v5 >> 12) - 272, -1, 2);
+                        DrawEntriesOnBoth(data_ov128_02104130[0], mPiecePos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                                          (v3 - v5 >> 12) - 272, -1, 2);
                     }
                 }
             }
@@ -804,13 +804,13 @@ s32 UnkStruct_020ee5b0::func_v9() {
             v3 = mDecorPos[i].mUnk_08;
             v5 = mScrollPos.mUnk_08;
             if (v3 >= v5 - 0x40000) {
-                if (v3 < v5 + 0x1c0000 + (func_ov127_02099ae0() << 12)) {
+                if (v3 < v5 + 0x1c0000 + (GetScreenGap() << 12)) {
                     switch (mDecorKind[i]) {
                         case 0:
                         case 1:
                         case 2:
-                            func_ov127_0209a024(data_ov128_02104224[0], mDecorPos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
-                                                (v3 - v5 >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(data_ov128_02104224[0], mDecorPos[i].mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                                              (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         case 3: {
                             s32 v8 = mDecorPos[i].mUnk_04;
@@ -820,8 +820,8 @@ s32 UnkStruct_020ee5b0::func_v9() {
                             } else {
                                 v9 = 0;
                             }
-                            func_ov127_0209a024(data_ov128_0210418c[v9], v8 - mScrollPos.mUnk_04 >> 12,
-                                                (v3 - v5 >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(data_ov128_0210418c[v9], v8 - mScrollPos.mUnk_04 >> 12,
+                                              (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         }
                     }
@@ -829,8 +829,8 @@ s32 UnkStruct_020ee5b0::func_v9() {
             }
         }
     }
-    func_ov127_0209a024(data_ov128_02104144[0], mStartPos.mUnk_04 - mScrollPos.mUnk_04 >> 12,
-                        (mStartPos.mUnk_08 - mScrollPos.mUnk_08 >> 12) - 272, -1, 2);
+    DrawEntriesOnBoth(data_ov128_02104144[0], mStartPos.mUnk_04 - mScrollPos.mUnk_04 >> 12,
+                      (mStartPos.mUnk_08 - mScrollPos.mUnk_08 >> 12) - 272, -1, 2);
     s32 v10 = mCountdownRemaining;
     if (v10 <= 240 && v10 > 60) {
         s32 v11 = v10 / 60;
@@ -862,8 +862,8 @@ s32 UnkStruct_020ee5b0::func_v9() {
             } else {
                 DrawNumberUncapped(172, v18, v19 + 1, -1, -1, 1, 0);
             }
-            func_ov127_0209a2d8(data_ov128_02100dec[3], 92, v18, 0);
-            func_ov127_0209a2d8(data_ov128_02100dec[7], 144, v18, 0);
+            DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[3], 92, v18, 0);
+            DrawMatrixEntryOnBothAsIs(data_ov128_02100dec[7], 144, v18, 0);
         }
     }
     DrawDrifters();
@@ -878,7 +878,7 @@ void UnkStruct_020ee5b0::ResetGame() {
     mFramesRemaining = 1200;
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mMainOnBottom = 1;
-    func_ov127_02099af0(80);
+    SetScreenGap(80);
     s32 v4 = mStartY << 12;
     mPos.mUnk_04 = 0x80000;
     mPos.mUnk_08 = v4;
@@ -1698,9 +1698,9 @@ void UnkStruct_020ee5b0::AdvanceParticles() {
 void UnkStruct_020ee5b0::DrawParticles() {
     for (s32 i = 0; i < 32; i++) {
         if (mParticles[i].mIsActive != 0) {
-            func_ov127_0209a1a8(data_ov128_02104178[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
-                                ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mUnk_08) >> 12) - 272, -1, 0,
-                                0);
+            DrawMatrixEntryOnBoth(data_ov128_02104178[mParticles[i].mImageIndex], mParticles[i].mPos.x >> 12,
+                                  ((mParticles[i].mPos.y - mParticles[i].mPos.z - mScrollPos.mUnk_08) >> 12) - 272, -1,
+                                  0, 0);
         }
     }
 }

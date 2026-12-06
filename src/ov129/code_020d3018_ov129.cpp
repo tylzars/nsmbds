@@ -69,7 +69,7 @@ s32 UnkStruct_020d3018::func_v0() {
     ResetLivesRemaining();
     ResetPaddles();
     SetPlayerSides();
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     return TRUE;
 }
 
@@ -584,9 +584,9 @@ void UnkStruct_020d3018::DrawBall(s32 ballIndex) {
         }
         s32 scaleMatrix[4];
         data_02080304_inline4(scaleMatrix, 0, drawScale);
-        func_ov127_0209a1a8(gBallImageTable[imageNumber], column, line, -1, v3, scaleMatrix);
+        DrawMatrixEntryOnBoth(gBallImageTable[imageNumber], column, line, -1, v3, scaleMatrix);
     } else {
-        func_ov127_0209a024(gBallImageTable[imageNumber], column, line, -1, v3);
+        DrawEntriesOnBoth(gBallImageTable[imageNumber], column, line, -1, v3);
     }
 }
 
@@ -767,8 +767,8 @@ void UnkStruct_020d3018::DrawPaddles() {
             }
             s32 scaleMatrix[4];
             data_02080304_inline4(scaleMatrix, 0, mPaddles[i].mScale);
-            func_ov127_0209a1a8(data_ov129_02121254[i], column, line, -1, 1, scaleMatrix);
-            func_ov127_0209a1a8(data_ov129_02121254[2], column + 3, line + 3, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(data_ov129_02121254[i], column, line, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(data_ov129_02121254[2], column + 3, line + 3, -1, 1, scaleMatrix);
         }
     }
 }
@@ -974,7 +974,7 @@ void UnkStruct_020d3018::DrawShadows() {
             }
             s32 scaleMatrix[4];
             data_02080304_inline4(scaleMatrix, 0, mShadows[i].mScale);
-            func_ov127_0209a1a8(data_ov129_02120e88, column, line, -1, 1, scaleMatrix);
+            DrawMatrixEntryOnBoth(data_ov129_02120e88, column, line, -1, 1, scaleMatrix);
         }
     }
 }
@@ -1001,9 +1001,9 @@ void UnkStruct_020d3018::DrawLives() {
                 line = -32 - line;
             }
             if (j < mLivesRemaining[i]) {
-                func_ov127_0209a2d8(gBallImageTable[2], column, line, 0);
+                DrawMatrixEntryOnBothAsIs(gBallImageTable[2], column, line, 0);
             } else {
-                func_ov127_0209a2d8(data_ov129_0211bc44[1], column, line, 0);
+                DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[1], column, line, 0);
             }
             column += 18;
         }

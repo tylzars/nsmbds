@@ -25,7 +25,7 @@ s32 UnkStruct_02105e3c::func_v6() {
             mCountdownRemaining--;
             if (mCountdownRemaining == 60) {
                 mState = 1;
-                func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+                OpenButton(13, 128, 96, 0, -1, 16);
                 func_ov130_021232bc(21);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
                 func_ov130_021232bc(22);
@@ -36,7 +36,7 @@ s32 UnkStruct_02105e3c::func_v6() {
             if (mCountdownRemaining > 0) {
                 mCountdownRemaining--;
                 if (mCountdownRemaining == 0) {
-                    func_ov127_020996ac(13);
+                    RemoveButtonsOfKind(13);
                 }
             }
             mFramesRemaining--;
@@ -68,7 +68,7 @@ s32 UnkStruct_02105e3c::func_v6() {
                             mPlayers[i]->mIsFinished = 1;
                             mIsFinishedByPlayer[i] = 1;
                             if (i == data_020887f0) {
-                                func_ov127_0209987c(4, 128, 96, 0, -1, 16);
+                                OpenButton(4, 128, 96, 0, -1, 16);
                             }
                             func_ov130_021232a8(241);
                             mFinishedCount++;
@@ -236,7 +236,7 @@ s32 UnkStruct_02105e3c::func_v6() {
                         }
                     }
                 }
-                func_ov127_020996ac(4);
+                RemoveButtonsOfKind(4);
                 mRankRows.StartRanking();
                 mState = 5;
             }

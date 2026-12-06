@@ -723,7 +723,7 @@ public:
     /* 359 */ u8 pad_359[0x3];
 };
 
-void func_ov127_020986e4(void);
+void ResetVramAllocators(void);
 
 class UnkStruct_02138bc8 : public UnkStruct_0203d2d0 {
 public:

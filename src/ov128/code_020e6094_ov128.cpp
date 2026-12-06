@@ -253,7 +253,7 @@ s32 UnkStruct_020e6094::func_v0() {
     GXS_LoadOBJPltt(objPlttBlock, 0, 256);
     func_020087c0(objCharBlock);
     func_020087c0(objPlttBlock);
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     ResetRoundState();
     ResetScrambleHistory();
     mHasPattern = 0;
@@ -265,8 +265,8 @@ s32 UnkStruct_020e6094::func_v0() {
     mState = 1;
     mTouchCounterSlideOutCount = 0;
     mAttemptsRemaining = 3;
-    func_ov127_02099af0(32);
-    func_ov127_0209987c(14, 128, 64, 0, -1, 16);
+    SetScreenGap(32);
+    OpenButton(14, 128, 64, 0, -1, 16);
     mTallyCount = 0;
     return 1;
 }
@@ -304,14 +304,14 @@ void UnkStruct_020e6094::func_v19(s32 isReset) {
         }
         SetLatestValueAndBeatBestIfLive(gLiveObject != 0 ? gLiveObject->mTallyCount : 0);
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     ResetRoundState();
     RefreshLevelAndPattern();
     RefreshCellsAndScramble();
     EnableOffsetSteps();
     mAttemptsRemaining = 3;
     mState = 0;
-    func_ov127_0209987c(14, 128, 64, 0, -1, 16);
+    OpenButton(14, 128, 64, 0, -1, 16);
     func_02023b6c(0, 0);
     data_0208b590 &= ~1;
 }
@@ -951,11 +951,12 @@ void UnkStruct_020e6094::DrawCells() {
             if (mCellStates[cell] == 1) {
                 entryIndex = gCellFlipEntryIndices[mCellSequenceIndex[cell] + mCellValues[cell] * 5];
             }
-            func_ov127_02099dfc(gCellEntries[entryIndex], horizontal, vertical, -1, isResult, 0);
+            DrawMatrixEntryOnLower(gCellEntries[entryIndex], horizontal, vertical, -1, isResult, 0);
             if (mState == 1) {
-                func_ov127_02099fd0(gCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal, vertical, 0);
+                DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal,
+                                           vertical, 0);
             } else {
-                func_ov127_02099fd0(gCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
+                DrawMatrixEntryOnUpperAsIs(gCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
             }
         }
         cell++;
@@ -1334,7 +1335,7 @@ void UnkStruct_020e6094::AdvanceTouchCounterSlideOut() {
     mTouchCounterStep = 4;
     mTouchCounterPosX = 0x10000;
     mTouchCounterPosY = 0x24000;
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     if (mUnk_b3 == 0) {
         mUnk_b2 = 1;
         mUnk_b3 = 1;
@@ -1382,10 +1383,10 @@ void UnkStruct_020e6094::DrawTouchCounter() {
         if (mScrambleCellCount >= 2) {
             entryIndex = 0;
         }
-        func_ov127_0209a024(data_ov127_020b396c[entryIndex], drawHorizontal + 44, drawVertical, -1, -1);
+        DrawEntriesOnBoth(data_ov127_020b396c[entryIndex], drawHorizontal + 44, drawVertical, -1, -1);
     } else {
-        func_ov127_02099dc8(data_ov127_020b3dec[mTouchesRemaining], mTouchCounterPosX >> 12, mTouchCounterPosY >> 12,
-                            -1, -1);
+        DrawEntriesOnLower(data_ov127_020b3dec[mTouchesRemaining], mTouchCounterPosX >> 12, mTouchCounterPosY >> 12, -1,
+                           -1);
     }
 }
 
@@ -1393,7 +1394,7 @@ void UnkStruct_020e6094::DrawAttemptsRemaining() {
     if (mIsAttemptsShown == 0) {
         return;
     }
-    func_ov127_02099dc8(data_ov128_02102e2c[mAttemptsRemaining], 240, 36, -1, -1);
+    DrawEntriesOnLower(data_ov128_02102e2c[mAttemptsRemaining], 240, 36, -1, -1);
 }
 
 void UnkStruct_020e6094::StartMarkerAtCell(s32 cell) {
@@ -1446,7 +1447,7 @@ void UnkStruct_020e6094::DrawMarker() {
     if (mIsMarkerShown == 0) {
         return;
     }
-    func_ov127_02099e54(data_ov128_02102e9c, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov128_02102e9c, mMarkerPosX >> 12, mMarkerPosY >> 12, 0);
 }
 
 void UnkStruct_020e6094::DisableOffsetSteps() {
@@ -1659,8 +1660,8 @@ void UnkStruct_020e6094::DrawParticles() {
     s32 particleIndex;
     for (particleIndex = 0; particleIndex < 64; particleIndex++) {
         if (mParticles[particleIndex].mIsVisible != 0) {
-            func_ov127_0209a024(gParticleEntries[mParticles[particleIndex].mEntryIndex],
-                                mParticles[particleIndex].mPosX >> 12, mParticles[particleIndex].mPosY >> 12, -1, -1);
+            DrawEntriesOnBoth(gParticleEntries[mParticles[particleIndex].mEntryIndex],
+                              mParticles[particleIndex].mPosX >> 12, mParticles[particleIndex].mPosY >> 12, -1, -1);
         }
     }
 }

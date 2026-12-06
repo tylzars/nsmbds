@@ -88,7 +88,7 @@ s32 UnkStruct_020f9824::func_v0() {
     GXS_LoadOBJPltt(objPlttBlock, 0, 256);
     func_020087c0(objCharBlock);
     func_020087c0(objPlttBlock);
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mPenMarkers.ResetMarkers();
     mPenMarkers.SetKindForAllPlayers(2);
     ((UnkStruct_020bba38 *) &pad_394[0])->InitSlots(mRisingTokens, 48, 4);
@@ -106,7 +106,7 @@ s32 UnkStruct_020f9824::func_v0() {
     EnableOffsetSteps();
     mState = 1;
     mShowCellsStep = 0;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     ResetCountdown();
     return 1;
 }
@@ -848,12 +848,12 @@ void UnkStruct_020f9824::DrawCells() {
         if (mCellStates[cell] == 1) {
             entryIndex = gMultiCellFlipEntryIndices[mCellValues[cell] * 5 + mCellSequenceIndex[cell]];
         }
-        func_ov127_02099dfc(gMultiCellEntries[entryIndex], horizontal, vertical, -1, isRoundEnd, 0);
+        DrawMatrixEntryOnLower(gMultiCellEntries[entryIndex], horizontal, vertical, -1, isRoundEnd, 0);
         if (mState == 1) {
-            func_ov127_02099fd0(gMultiCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal, vertical,
-                                0);
+            DrawMatrixEntryOnUpperAsIs(gMultiCellEntries[mTargetValues[cell] * 3 + mTargetImageIndex], horizontal,
+                                       vertical, 0);
         } else {
-            func_ov127_02099fd0(gMultiCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
+            DrawMatrixEntryOnUpperAsIs(gMultiCellEntries[mTargetValues[cell] * 3], horizontal, vertical, 0);
         }
     }
 }
@@ -1234,8 +1234,8 @@ void UnkStruct_020f9824::AdvanceParticles() {
 void UnkStruct_020f9824::DrawParticles() {
     for (s32 particleIndex = 0; particleIndex < 64; particleIndex++) {
         if (mParticles[particleIndex].mIsVisible != 0) {
-            func_ov127_0209a024(gMultiParticleEntries[mParticles[particleIndex].mEntryIndex],
-                                mParticles[particleIndex].mPosX >> 12, mParticles[particleIndex].mPosY >> 12, -1, -1);
+            DrawEntriesOnBoth(gMultiParticleEntries[mParticles[particleIndex].mEntryIndex],
+                              mParticles[particleIndex].mPosX >> 12, mParticles[particleIndex].mPosY >> 12, -1, -1);
         }
     }
 }
@@ -1293,7 +1293,7 @@ void UnkStruct_020f9824::DrawSecondsRemaining() {
         return;
     }
     DrawNumberByDivision(128, 24, mSecondsRemaining, 1, 0, 0, 0);
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 8, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 8, 0);
 }
 
 BOOL UnkStruct_020f9824::TryEnterRoundEndAndStartToken() {
@@ -1384,29 +1384,29 @@ void UnkStruct_020f9824::StartSinkingTokensByPenaltyByte() {
 }
 
 void RisingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 -= 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void RisingToken::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         StartBlinkingIfLive(mPlayerIndex, 3);
         RemoveFromOwnerList();
         mIsActive = 0;
     } else {
-        func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 
 void RisingToken::func_v2() {
-    s32 screenHorizontal = mUnk_04.mUnk_04 >> 12;
-    s32 screenVertical = mUnk_04.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mUnk_04 >> 12;
+    s32 screenVertical = mPos.mUnk_08 >> 12;
     if (screenVertical <= 8) {
         screenVertical = 8;
     }
@@ -1417,7 +1417,7 @@ void RisingToken::func_v2() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    func_ov127_02099e54(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 8], screenHorizontal - 8, screenVertical + 16, 0);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1440,32 +1440,33 @@ void RisingToken::func_v2() {
             playerEntryOffset = 60;
             break;
     }
-    func_ov127_02099e54(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
+                               0);
 }
 
 void SinkingToken::func_v3(UnkStruct_020391e8 *startPos, s16 playerIndex) {
-    mUnk_04.mUnk_04 = startPos->mUnk_04;
-    mUnk_04.mUnk_08 = startPos->mUnk_08;
-    mTargetPos.mUnk_04 = mUnk_04.mUnk_04;
-    mTargetPos.mUnk_08 = mUnk_04.mUnk_08;
+    mPos.mUnk_04 = startPos->mUnk_04;
+    mPos.mUnk_08 = startPos->mUnk_08;
+    mTargetPos.mUnk_04 = mPos.mUnk_04;
+    mTargetPos.mUnk_08 = mPos.mUnk_08;
     mTargetPos.mUnk_08 += 131072;
     mPlayerIndex = playerIndex;
     mIsActive = 1;
-    mUnk_10 = 64;
+    mTimer = 64;
 }
 
 void SinkingToken::func_v1() {
-    if (func_0204354c(&mUnk_10, 0, 1)) {
+    if (func_0204354c(&mTimer, 0, 1)) {
         RemoveFromOwnerList();
         mIsActive = 0;
     } else {
-        func_02043f10(&mUnk_04, &mTargetPos, 2048, 4096);
+        func_02043f10(&mPos, &mTargetPos, 2048, 4096);
     }
 }
 
 void SinkingToken::func_v2() {
-    s32 screenHorizontal = mUnk_04.mUnk_04 >> 12;
-    s32 screenVertical = mUnk_04.mUnk_08 >> 12;
+    s32 screenHorizontal = mPos.mUnk_04 >> 12;
+    s32 screenVertical = mPos.mUnk_08 >> 12;
     if (screenVertical <= 8) {
         screenVertical = 8;
     }
@@ -1476,7 +1477,7 @@ void SinkingToken::func_v2() {
         screenHorizontal = 8;
     }
     DrawEntryByIndex(mPlayerIndex, screenHorizontal, screenVertical, -1, -1);
-    func_ov127_02099e54(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_0211bc44[mPlayerIndex + 14], screenHorizontal - 8, screenVertical + 16, 0);
     s32 playerEntryOffset;
     switch (mPlayerIndex) {
         case 0:
@@ -1499,7 +1500,8 @@ void SinkingToken::func_v2() {
             playerEntryOffset = 60;
             break;
     }
-    func_ov127_02099e54(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov129_021201a8[playerEntryOffset + 1], screenHorizontal + 8, screenVertical + 16,
+                               0);
 }
 
 SinkingToken::~SinkingToken() {}

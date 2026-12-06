@@ -15,7 +15,7 @@ s32 UnkStruct_02105e3c::func_v9() {
     }
     if (mState == 1) {
         if (mPlayers[data_020887f0] != 0 && mPlayers[data_020887f0]->mIsFinished == 0) {
-            func_ov127_02099dc8(data_ov129_02120714[mRankByPlayer[data_020887f0]], 32, 32, -1, 0);
+            DrawEntriesOnLower(data_ov129_02120714[mRankByPlayer[data_020887f0]], 32, 32, -1, 0);
         }
     }
     f = data_020887f0;
@@ -25,17 +25,17 @@ s32 UnkStruct_02105e3c::func_v9() {
             DrawEntryByIndex(f, (ballPtr->mPos.mUnk_04 - mScrollPosByPlayer[f].mUnk_04) >> 12,
                              ((ballPtr->mPos.mUnk_08 + ballPtr->mRadius - mScrollPosByPlayer[f].mUnk_08) >> 12) - 248,
                              -1, -1);
-            func_ov127_0209a024(
+            DrawEntriesOnBoth(
                 data_ov129_0211ea68[f], (mPlayers[f]->mPos.mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
                 ((mPlayers[f]->mPos.mUnk_08 + mPlayers[f]->mRadius - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) -
                     256,
                 -1, 0);
         }
-        func_ov127_0209a024(
-            data_ov129_0211e988.mUnk_00, 240,
-            ((mPlayers[data_020887f0]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
+        DrawEntriesOnBoth(data_ov129_0211e988.mUnk_00, 240,
+                          ((mPlayers[data_020887f0]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34,
+                          -1, 0);
         s32 localPlayerIndexCopy = data_020887f0;
-        func_ov127_0209a024(
+        DrawEntriesOnBoth(
             data_ov129_0211ea38[localPlayerIndexCopy], 228,
             ((mPlayers[localPlayerIndexCopy]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
     }
@@ -51,15 +51,13 @@ s32 UnkStruct_02105e3c::func_v9() {
                                      280,
                                  -1, -1);
             }
-            func_ov127_0209a024(data_ov129_0211e988.mUnk_00, 240,
-                                ((mPlayers[i]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1,
-                                0);
-            func_ov127_0209a024(data_ov129_0211ea38[i], 228,
-                                ((mPlayers[i]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1,
-                                0);
+            DrawEntriesOnBoth(data_ov129_0211e988.mUnk_00, 240,
+                              ((mPlayers[i]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
+            DrawEntriesOnBoth(data_ov129_0211ea38[i], 228,
+                              ((mPlayers[i]->mPos.mUnk_08 >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         }
     }
-    func_ov127_0209a024(data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
+    DrawEntriesOnBoth(data_ov129_0211e988.mUnk_04, 240, 96, -1, 0);
     UnkStruct_02039208 lightVector(0, 0, -4088);
     lightVector.func_02045808(-8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
@@ -75,23 +73,23 @@ s32 UnkStruct_02105e3c::func_v9() {
             localPlayerIndex = data_020887f0;
             f = mPiecePos[i].mUnk_08;
             if (f >= mScrollPosByPlayer[data_020887f0].mUnk_08 - 0x20000) {
-                if (f < mScrollPosByPlayer[localPlayerIndex].mUnk_08 + 0x1a0000 + (func_ov127_02099ae0() << 12)) {
+                if (f < mScrollPosByPlayer[localPlayerIndex].mUnk_08 + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceKind[i] == 1) {
                         s32 imageIndex = (mPieceCycleFrames / 4) & 7;
                         if (mPieceTouched[i] == 1) {
                             imageIndex += 8;
                         }
-                        func_ov127_0209a024(data_ov129_0211d6ac[imageIndex],
-                                            (mPiecePos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
-                                            ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, -1);
+                        DrawEntriesOnBoth(data_ov129_0211d6ac[imageIndex],
+                                          (mPiecePos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
+                                          ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, -1);
                     } else if (mPieceKind[i] == 2) {
                         mPieceSequences[i].func_ov130_021257a8(
                             (mPiecePos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
                             ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272);
                     } else {
-                        func_ov127_0209a024(data_ov129_02120700,
-                                            (mPiecePos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
-                                            ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 2);
+                        DrawEntriesOnBoth(data_ov129_02120700,
+                                          (mPiecePos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
+                                          ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 2);
                     }
                 }
             }
@@ -102,21 +100,20 @@ s32 UnkStruct_02105e3c::func_v9() {
             localPlayerIndex = data_020887f0;
             f = mDecorPos[i].mUnk_08;
             if (f >= mScrollPosByPlayer[data_020887f0].mUnk_08 - 0x40000) {
-                if (f < mScrollPosByPlayer[localPlayerIndex].mUnk_08 + 0x1c0000 + (func_ov127_02099ae0() << 12)) {
+                if (f < mScrollPosByPlayer[localPlayerIndex].mUnk_08 + 0x1c0000 + (GetScreenGap() << 12)) {
                     switch (mDecorKind[i]) {
                         case 0:
                         case 1:
                         case 2:
-                            func_ov127_0209a024(data_ov129_0211e64c,
-                                                (mDecorPos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >>
-                                                    12,
-                                                ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(data_ov129_0211e64c,
+                                              (mDecorPos[i].mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
+                                              ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 1);
                             break;
                         case 3: {
                             s32 decorColumn = mDecorPos[i].mUnk_04;
-                            func_ov127_0209a024(data_ov129_0211e5b4[decorColumn < 0x80000 ? 1 : 0],
-                                                (decorColumn - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
-                                                ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(data_ov129_0211e5b4[decorColumn < 0x80000 ? 1 : 0],
+                                              (decorColumn - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
+                                              ((f - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 1);
                             break;
                         }
                     }
@@ -126,7 +123,7 @@ s32 UnkStruct_02105e3c::func_v9() {
     }
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != 0) {
-            func_ov127_0209a024(
+            DrawEntriesOnBoth(
                 data_ov129_0211e56c, (mPlayers[i]->mStartPos.mUnk_04 - mScrollPosByPlayer[data_020887f0].mUnk_04) >> 12,
                 ((mPlayers[i]->mStartPos.mUnk_08 - mScrollPosByPlayer[data_020887f0].mUnk_08) >> 12) - 272, -1, 2);
         }
@@ -158,8 +155,8 @@ s32 UnkStruct_02105e3c::func_v9() {
         } else {
             DrawNumberByDivision(172, digitRow, lastDigit + 1, -1, -1, 1, 0);
         }
-        func_ov127_0209a2d8(data_ov129_0211bc44[3], 92, digitRow, 0);
-        func_ov127_0209a2d8(data_ov129_0211bc44[26], 144, digitRow, 0);
+        DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], 92, digitRow, 0);
+        DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[26], 144, digitRow, 0);
     }
     DrawDrifters();
     return 1;

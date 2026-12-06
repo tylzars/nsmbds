@@ -13,7 +13,7 @@ void PlayerCycle::StartCycleToTargetPlayer(u8 targetPlayer) {
     mNextPlayerTimer = 5;
     mDrawMode = 1;
     mTimer = 180;
-    func_ov127_0209987c(25, mPosX, mPosY - 8, mDrawMode, -1, 0);
+    OpenButton(25, mPosX, mPosY - 8, mDrawMode, -1, 0);
 }
 
 void PlayerCycle::AdvanceCycleToTargetPlayer() {
@@ -21,7 +21,7 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
         return;
     }
     if (func_02043464(&mTimer, 0, 1) != 0) {
-        func_ov127_020996ac(25);
+        RemoveButtonsOfKind(25);
         mTimer = -1;
         return;
     }

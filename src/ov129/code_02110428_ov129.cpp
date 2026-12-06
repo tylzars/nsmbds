@@ -61,7 +61,7 @@ s32 UnkStruct_02110428::func_v0() {
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~3;
     MIi_CpuClear16(0, G2S_GetBG0ScrPtr(), 0x800);
-    func_ov127_020992bc(0, 0, 0);
+    ResetDrawingBg(0, 0, 0);
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
     data_0208b590 = data_0208b590 | 4;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
@@ -81,7 +81,7 @@ s32 UnkStruct_02110428::func_v0() {
     GXS_LoadOBJPltt(objPaletteData, 0, 0x100);
     func_020087c0(objImageData);
     func_020087c0(objPaletteData);
-    func_ov127_02099af0(0x20);
+    SetScreenGap(0x20);
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
     mPenMarkers.ResetMarkers();
@@ -132,11 +132,11 @@ void UnkStruct_02110428::func_v19(s32 a) {
     SetupRoamersForRound();
     MIi_CpuClear16(0x1111, G2S_GetBG0CharPtr(), 0x6000);
     mState = 0;
-    func_ov127_020996ac(0x2f);
+    RemoveButtonsOfKind(0x2f);
 }
 
 void UnkStruct_02110428::func_v32() {
-    func_ov127_020996ac(8);
+    RemoveButtonsOfKind(8);
 }
 
 void UnkStruct_02110428::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize) {
@@ -156,7 +156,7 @@ void UnkStruct_02110428::func_v18(s32 stampCenterColumn, s32 stampCenterRow, s32
             if ((gMultiStampMask[i] & (1 << (j * 4))) != 0) {
                 pixelColumn = stampCenterColumn - halfSize + j;
                 pixelRow = stampCenterRow - halfSize + i;
-                if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - data_ov127_020b6f54 && pixelRow >= 0 &&
+                if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= -0xc0 - gScreenGap && pixelRow >= 0 &&
                     pixelRow < 0xc0) {
                     charBase = (u8 *) G2S_GetBG0CharPtr();
                     rowPtr = (u32 *) (charBase + (pixelColumn / 8 + (pixelRow / 8) * 32) * 32);
@@ -375,7 +375,7 @@ void UnkStruct_02110428::AdvanceStrokeDrawing() {
             isShortSegment = 1;
         }
         if (isShortSegment == 0) {
-            func_ov127_02099044(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
+            DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
             mPlayingStrokeSoundId =
                 func_ov130_02123120(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0, func_ov130_02123200(mTouchPosX << 12), 0);
         }
@@ -911,7 +911,7 @@ void UnkStruct_02110428::EnableDrawingAfterFadeIn() {
     if (hasEarlyStateRoamer != 0) {
         return;
     }
-    func_ov127_020996ac(13);
+    RemoveButtonsOfKind(13);
     StartCountdown();
     mIsDrawingEnabled++;
 }
@@ -959,7 +959,7 @@ void UnkStruct_02110428::DrawMarkers() {
             if (pixelRow >= 184) {
                 pixelRow = 184;
             }
-            func_ov127_02099dc8(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b2e34, pixelColumn, pixelRow, -1, -1);
         }
     }
 }
@@ -998,8 +998,8 @@ void UnkStruct_02110428::AdvanceBursts() {
 void UnkStruct_02110428::DrawBursts() {
     for (s32 burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mBursts[burstIndex].mIsVisible != 0) {
-            func_ov127_02099dc8(data_ov127_020b35a8[mBursts[burstIndex].mImageIndex], mBursts[burstIndex].mPosX >> 12,
-                                mBursts[burstIndex].mPosY >> 12, -1, -1);
+            DrawEntriesOnLower(data_ov127_020b35a8[mBursts[burstIndex].mImageIndex], mBursts[burstIndex].mPosX >> 12,
+                               mBursts[burstIndex].mPosY >> 12, -1, -1);
         }
     }
 }
@@ -1248,7 +1248,7 @@ void UnkStruct_02110428::AdvanceTimerThenEndIntro(s32 actorIndex) {
     func_ov130_021232a8(0x179);
     mState = 2;
     EnterFadeForMovingRoamers();
-    func_ov127_0209987c(13, 128, 96, 1, -1, 16);
+    OpenButton(13, 128, 96, 1, -1, 16);
     func_ov130_021232a8(0x178);
     mPenMarkers.ShowMarkers(-1);
     func_02023b80(0, 0x100);
@@ -1281,7 +1281,7 @@ void UnkStruct_02110428::DrawIntroImage() {
     if (mIsIntroImageVisible == 0) {
         return;
     }
-    func_ov127_02099ea8(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
+    DrawEntriesOnUpper(data_ov127_020b45ac, mIntroImagePosX >> 12, mIntroImagePosY >> 12, -1, -1);
 }
 
 void UnkStruct_02110428::AdvanceBlink() {
@@ -1348,7 +1348,7 @@ void UnkStruct_02110428::DrawCountdown() {
         return;
     }
     DrawFourDigitNumberWithMatrix(128, 96, mSecondsRemaining, 1, 0, 0x800, 0, 0);
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 72, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 72, 0);
 }
 
 void UnkStruct_02110428::StartCountdown() {
@@ -1420,8 +1420,7 @@ void UnkStruct_02110428::DrawReflectingImage() {
     if (mReflectingImages[0].mIsVisible == 0) {
         return;
     }
-    func_ov127_02099ea8(data_ov129_02120bcc, mReflectingImages[0].mPosX >> 12, mReflectingImages[0].mPosY >> 12, -1,
-                        -1);
+    DrawEntriesOnUpper(data_ov129_02120bcc, mReflectingImages[0].mPosX >> 12, mReflectingImages[0].mPosY >> 12, -1, -1);
 }
 
 void UnkStruct_02110428::AdvanceStartThenEnterMove(s32 reflectingImageIndex) {
@@ -1518,7 +1517,7 @@ void UnkStruct_02110428::DrawExtra() {
     if (mIsExtraVisible == 0) {
         return;
     }
-    func_ov127_02099ea8(data_ov129_02120bf0[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
+    DrawEntriesOnUpper(data_ov129_02120bf0[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
 }
 
 UnkStruct_02110428::~UnkStruct_02110428() {}

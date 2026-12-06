@@ -15,8 +15,8 @@ void UnkStruct_020b9ce0::func_v30() {
     reg_GXS_DB_DISPCNT |= 0x10000;
     data_0208b594 = 16;
     data_0208b590 = 16;
-    func_ov127_0209a368();
-    func_ov127_0209a3d8();
+    ClearBgScrolls();
+    DisableAllVramBanks();
     data_0208b5f8 = 1;
     func_02024ee0();
     GX_SetBankForTex(1);
@@ -33,8 +33,8 @@ void UnkStruct_020b9ce0::func_v30() {
     gObjPlttFile = func_020087f0(0xdb00);
     GX_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
     GXS_LoadOBJPltt(gObjPlttFile, 0x100, 0x100);
-    func_ov127_020986e4();
-    func_ov127_020998f8();
+    ResetVramAllocators();
+    ResetButtonsParticlesAndTileSlots();
     InitSubOamGrid();
     func_02006674(1);
     GX_SetGraphicsMode(1, 0, 1);
@@ -129,15 +129,15 @@ s32 UnkStruct_020b9ce0::func_v24() {
         if (data_0208b584 == 0) {
             return 0;
         }
-        if (data_ov127_020b6f48 == 0) {
-            data_ov127_020b6f48 = 1;
+        if (gCurrentCameraIndex == 0) {
+            gCurrentCameraIndex = 1;
             gCurrentCamera = gSecondCamera;
         } else {
-            data_ov127_020b6f48 = 0;
+            gCurrentCameraIndex = 0;
             gCurrentCamera = gFirstCamera;
         }
         gCurrentCamera->func_ov127_0209d094();
-        if (data_ov127_020b6f48 == 1) {
+        if (gCurrentCameraIndex == 1) {
             SetupCaptureForSubObjBanks();
         } else {
             SetupCaptureForSubBgBanks();

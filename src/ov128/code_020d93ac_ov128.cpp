@@ -98,7 +98,7 @@ s32 UnkStruct_020db350::func_v0() {
     ResetSlots();
     gSignedNumberEnabled = 1;
     mMistakeLimit = 3;
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     func_ov128_020bc140();
     return 1;
 }
@@ -142,7 +142,7 @@ BOOL UnkStruct_020db350::func_v20(s32 a) {
             return 0;
         }
         mStep = 1;
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
     }
     return mState == 4;
 }
@@ -177,7 +177,7 @@ void UnkStruct_020db350::RefreshTierAndPairCount() {
 void UnkStruct_020db350::SetupCardsAndEnterDealState() {
     RefreshTierAndPairCount();
     AssignCardKinds();
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mUnk_2ddc.func_ov127_0209e81c();
     mState = 1;
 }
@@ -869,7 +869,7 @@ void UnkStruct_020db350::DrawCards() {
                 if (mState != 2) {
                     b = 1;
                 }
-                func_ov127_02099dc8(
+                DrawEntriesOnLower(
                     data_ov128_02106084[a = *((volatile u16 *) (&gCardImageIndices[mCards[v1].mKind * 5 +
                                                                                    mCards[v1].mImageIndex]))],
                     mCards[v1].mPosX >> 12, mCards[v1].mPosY >> 12, (u32) (-1), b);

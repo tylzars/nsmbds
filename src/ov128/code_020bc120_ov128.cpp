@@ -146,8 +146,8 @@ void UnkStruct_020be0d4::EnterOverridableKindThenFadeOut() {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    func_ov127_0209987c(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
-    func_ov127_02098d3c(3);
+    OpenButton(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
+    StartJingle(3);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceFadeOutThenFinish;
 }
 
@@ -155,10 +155,10 @@ void UnkStruct_020be0d4::AdvanceFadeOutThenFinish() {
     UnkStruct_020bb3b4 *liveObject = gLiveObject;
     if (data_0208b614->func_v6() != 0) {
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        liveObject->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        liveObject->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -196,8 +196,8 @@ void UnkStruct_020be0d4::func_ov128_020bdad4() {
             return;
         }
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        a->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        a->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -215,8 +215,8 @@ void UnkStruct_020be0d4::func_ov128_020bdad4() {
 
 void UnkStruct_020be0d4::EnterKindThenFadeOut() {
     mTimer = 180;
-    func_ov127_0209987c(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
-    func_ov127_02098d3c(1);
+    OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
+    StartJingle(1);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bd958;
 }
 
@@ -231,10 +231,10 @@ void UnkStruct_020be0d4::func_ov128_020bd958() {
             return;
         }
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        a->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        a->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -259,18 +259,18 @@ void UnkStruct_020be0d4::EnterOverridableKindThenShowButtons() {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    func_ov127_0209987c(kind, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
-    func_ov127_02098d3c(2);
+    OpenButton(kind, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    StartJingle(2);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowButtons;
 }
 
 void UnkStruct_020be0d4::AdvanceButtonChoice() {
-    if (func_ov127_02099720(0) != 0) {
+    if (TryActivateButtonOfKind(0) != 0) {
         data_0208b614->func_v4(30, 0);
         mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
         return;
     }
-    if (func_ov127_02099720(2) == 0 && func_ov127_02099720(1) == 0) {
+    if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
         return;
     }
     if (data_0208b614->func_v7() != 0) {
@@ -278,7 +278,7 @@ void UnkStruct_020be0d4::AdvanceButtonChoice() {
     }
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
-    func_ov127_02099558();
+    RequestNextScene();
     func_ov130_02123588(60);
 }
 
@@ -286,8 +286,8 @@ void UnkStruct_020be0d4::AdvanceShowButtons() {
     if (mTimer != 0) {
         return;
     }
-    func_ov127_0209987c(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
-    func_ov127_0209987c(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
+    OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+    OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceButtonChoice;
 }
 
@@ -301,10 +301,10 @@ void UnkStruct_020be0d4::AdvanceFinishWhenFadedOut() {
         return;
     }
     data_0208b614->func_v3(30, 0);
-    func_ov127_020996ac(47);
-    func_ov127_02098ce0();
-    func_ov127_02098da0();
-    a->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    EndJingleAndStartSceneMusic();
+    StopMusicOrStartSceneMusic();
+    a->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
@@ -320,7 +320,7 @@ void UnkStruct_020be0d4::EnterOverridableKindWithSound() {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    func_ov127_0209987c(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
+    OpenButton(kind, gOverridableSoundKindX, gOverridableSoundKindY, -1, -1, 16);
     func_ov130_021232a8(251);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bd5b8;
 }
@@ -339,10 +339,10 @@ void UnkStruct_020be0d4::func_ov128_020bd5b8() {
     if (a->func_v20(mState) == 0) {
         return;
     }
-    func_ov127_020996ac(47);
-    func_ov127_02098ce0();
-    func_ov127_02098da0();
-    a->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    EndJingleAndStartSceneMusic();
+    StopMusicOrStartSceneMusic();
+    a->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
@@ -351,7 +351,7 @@ void UnkStruct_020be0d4::func_ov128_020bd5b8() {
 
 void UnkStruct_020be0d4::EnterKindWithSoundByAmount() {
     mTimer = 120;
-    func_ov127_0209987c(11, gSoundKindX, gSoundKindY, -1, -1, 16);
+    OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     func_ov130_021232a8(252);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceByTargetAmount;
 }
@@ -375,8 +375,8 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
         }
         gSignedNumberEnabled = 0;
         gSignedNumberVisible = 0;
-        func_ov127_02098ce0();
-        func_ov127_020996ac(47);
+        EndJingleAndStartSceneMusic();
+        RemoveButtonsOfKind(47);
         mTimer = 180;
         mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade;
     } else {
@@ -390,10 +390,10 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
         if (liveObjectAtNonZero->func_v20(mState) == 0) {
             return;
         }
-        func_ov127_020996ac(47);
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        liveObjectAtNonZero->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        liveObjectAtNonZero->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -403,8 +403,8 @@ void UnkStruct_020be0d4::AdvanceByTargetAmount() {
 
 void UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade() {
     if (mTimer == 179) {
-        func_ov127_0209987c(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
-        func_ov127_02098d3c(2);
+        OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+        StartJingle(2);
         return;
     }
     if (mTimer != 0) {
@@ -415,13 +415,13 @@ void UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade() {
     }
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
-    func_ov127_02099558();
+    RequestNextScene();
     func_ov130_02123588(60);
 }
 
 void UnkStruct_020be0d4::EnterKindWithSoundThenStop() {
     mTimer = 120;
-    func_ov127_0209987c(11, gSoundKindX, gSoundKindY, -1, -1, 16);
+    OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     func_ov130_021232a8(252);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceStopAfterTimer;
 }
@@ -433,7 +433,7 @@ void UnkStruct_020be0d4::AdvanceStopAfterTimer() {
     if (mTimer != 0) {
         return;
     }
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer;
     mStopped = 1;
     gSignedNumberEnabled = 0;
@@ -451,7 +451,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
         if (liveObjectAtZero->func_v20(mState) == 0) {
             return;
         }
-        func_ov127_02098ce0();
+        EndJingleAndStartSceneMusic();
         mTimer = 180;
         mHandlerFunc = &UnkStruct_020be0d4::AdvanceShowKindThenSwitchFade;
     } else {
@@ -462,9 +462,9 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
         if (liveObjectAtNonZero->func_v20(mState) == 0) {
             return;
         }
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        liveObjectAtNonZero->func_ov127_02098c8c(mState);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        liveObjectAtNonZero->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -474,7 +474,7 @@ void UnkStruct_020be0d4::AdvanceByTargetAmountWithoutTimer() {
 
 void UnkStruct_020be0d4::EnterKindThenFinishAfterTimer() {
     mTimer = 120;
-    func_ov127_0209987c(12, gFinishKindX, gFinishKindY, -1, -1, 16);
+    OpenButton(12, gFinishKindX, gFinishKindY, -1, -1, 16);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishAfterTimer;
 }
 
@@ -494,8 +494,8 @@ void UnkStruct_020be0d4::AdvanceFinishAfterTimer() {
     if (liveObject->func_v20(mState) == 0) {
         return;
     }
-    func_ov127_020996ac(47);
-    liveObject->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    liveObject->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
@@ -506,14 +506,14 @@ void UnkStruct_020be0d4::EnterOverridableKindAtOffsetY() {
     s32 kind;
     s32 overrideKind;
     mTimer = 180;
-    func_ov127_02098d3c(3);
+    StartJingle(3);
     kind = 3;
     overrideKind = gOverrideKind;
     if (overrideKind != 47) {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    func_ov127_0209987c(kind, gOffsetKindX, gOffsetKindY - (data_ov127_020b6f54 + 192), -1, -1, 11);
+    OpenButton(kind, gOffsetKindX, gOffsetKindY - (gScreenGap + 192), -1, -1, 11);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcf5c;
 }
 
@@ -528,10 +528,10 @@ void UnkStruct_020be0d4::func_ov128_020bcf5c() {
     if (a->func_v20(mState) == 0) {
         return;
     }
-    func_ov127_020996ac(47);
-    func_ov127_02098ce0();
-    func_ov127_02098da0();
-    a->func_ov127_02098c8c(mState);
+    RemoveButtonsOfKind(47);
+    EndJingleAndStartSceneMusic();
+    StopMusicOrStartSceneMusic();
+    a->ResetWithStartCode(mState);
     mTimer = 0;
     mState = -1;
     mUnk_20 = 0;
@@ -540,8 +540,8 @@ void UnkStruct_020be0d4::func_ov128_020bcf5c() {
 
 void UnkStruct_020be0d4::EnterKindThenShowButtons() {
     mTimer = 180;
-    func_ov127_02098d3c(2);
-    func_ov127_0209987c(8, gButtonsKindX, gButtonsKindY, -1, -1, 12);
+    StartJingle(2);
+    OpenButton(8, gButtonsKindX, gButtonsKindY, -1, -1, 12);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bce54;
 }
 
@@ -549,18 +549,18 @@ void UnkStruct_020be0d4::func_ov128_020bce54() {
     if (mTimer != 0) {
         return;
     }
-    func_ov127_0209987c(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
-    func_ov127_0209987c(1, gSecondButtonX, gSecondButtonY, -1, -1, 16);
+    OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+    OpenButton(1, gSecondButtonX, gSecondButtonY, -1, -1, 16);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcd9c;
 }
 
 void UnkStruct_020be0d4::func_ov128_020bcd9c() {
-    if (func_ov127_02099720(0) != 0) {
+    if (TryActivateButtonOfKind(0) != 0) {
         data_0208b614->func_v4(30, 0);
         mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
         return;
     }
-    if (func_ov127_02099720(2) == 0 && func_ov127_02099720(1) == 0) {
+    if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
         return;
     }
     if (data_0208b614->func_v7() != 0) {
@@ -568,13 +568,13 @@ void UnkStruct_020be0d4::func_ov128_020bcd9c() {
     }
     func_02024ad0(&data_ov130_0213ad08);
     data_ov130_0213ad08.func_ov130_02135230(2);
-    func_ov127_02099558();
+    RequestNextScene();
     func_ov130_02123588(60);
 }
 
 void UnkStruct_020be0d4::EnterLatestValueCentered() {
     mTimer = 180;
-    func_ov127_02098d3c(1);
+    StartJingle(1);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bcc40;
     mDrawFunc = &UnkStruct_020be0d4::DrawLatestValueCentered;
 }
@@ -590,10 +590,10 @@ void UnkStruct_020be0d4::func_ov128_020bcc40() {
             return;
         }
         data_0208b614->func_v3(30, 0);
-        func_ov127_020996ac(47);
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        a->func_ov127_02098c8c(mState);
+        RemoveButtonsOfKind(47);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        a->ResetWithStartCode(mState);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -620,12 +620,12 @@ void UnkStruct_020be0d4::EnterButtons() {
 
 void UnkStruct_020be0d4::AdvanceShowButtonsThenChoice() {
     if (mTimer == 0) {
-        if (func_ov127_02099720(0) != 0) {
+        if (TryActivateButtonOfKind(0) != 0) {
             data_0208b614->func_v4(30, 0);
             mHandlerFunc = &UnkStruct_020be0d4::AdvanceFinishWhenFadedOut;
             return;
         }
-        if (func_ov127_02099720(2) == 0 && func_ov127_02099720(1) == 0) {
+        if (TryActivateButtonOfKind(2) == 0 && TryActivateButtonOfKind(1) == 0) {
             return;
         }
         if (data_0208b614->func_v7() != 0) {
@@ -633,19 +633,19 @@ void UnkStruct_020be0d4::AdvanceShowButtonsThenChoice() {
         }
         func_02024ad0(&data_ov130_0213ad08);
         data_ov130_0213ad08.func_ov130_02135230(2);
-        func_ov127_02099558();
+        RequestNextScene();
         func_ov130_02123588(60);
     } else {
-        func_ov127_0209987c(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
-        func_ov127_0209987c(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
+        OpenButton(0, gFirstButtonX, gFirstButtonY, -1, -1, 16);
+        OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);
         mTimer = 0;
     }
 }
 
 void UnkStruct_020be0d4::EnterKindThenLatestValueDigits() {
     mTimer = 180;
-    func_ov127_0209987c(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
-    func_ov127_02098d3c(1);
+    OpenButton(5, data_ov128_020fe3bc, data_ov128_020fe3e4, -1, -1, 16);
+    StartJingle(1);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc934;
     mDrawFunc = &UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries;
 }
@@ -661,10 +661,10 @@ void UnkStruct_020be0d4::func_ov128_020bc934() {
             return;
         }
         data_0208b614->func_v3(30, 0);
-        func_ov127_02098ce0();
-        func_ov127_02098da0();
-        a->func_ov127_02098c8c(mState);
-        func_ov127_020996ac(47);
+        EndJingleAndStartSceneMusic();
+        StopMusicOrStartSceneMusic();
+        a->ResetWithStartCode(mState);
+        RemoveButtonsOfKind(47);
         mTimer = 0;
         mState = -1;
         mUnk_20 = 0;
@@ -682,8 +682,8 @@ void UnkStruct_020be0d4::func_ov128_020bc934() {
 
 void UnkStruct_020be0d4::func_ov128_020bc8c8() {
     mTimer = 60;
-    func_ov127_0209987c(15, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
-    func_ov127_02098d3c(2);
+    OpenButton(15, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    StartJingle(2);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc934;
 }
 
@@ -692,7 +692,7 @@ void UnkStruct_020be0d4::EnterValueTableByTopValueBeaten() {
         EnterValueTable();
         return;
     }
-    func_ov127_0209987c(7, 128, 20, -1, -1, 16);
+    OpenButton(7, 128, 20, -1, -1, 16);
     mTimer = 120;
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceValueTableUntilTouch;
     mDrawFunc = &UnkStruct_020be0d4::DrawValueTableAndEntry;
@@ -707,13 +707,13 @@ void UnkStruct_020be0d4::AdvanceValueTableUntilTouch() {
         return;
     }
     func_ov130_021232bc(30);
-    func_ov127_020996ac(7);
+    RemoveButtonsOfKind(7);
     mDrawFunc = 0;
     EnterButtonsWrapper();
 }
 
 void UnkStruct_020be0d4::EnterValueTable() {
-    func_ov127_0209987c(7, 128, 20, -1, -1, 16);
+    OpenButton(7, 128, 20, -1, -1, 16);
     mTimer = 300;
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch;
     mDrawFunc = &UnkStruct_020be0d4::DrawValueTableAndEntry;
@@ -725,7 +725,7 @@ void UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch() {
     s32 b;
     if (mTimer == 0) {
         if (func_02021514(0) != 0) {
-            func_ov127_020996ac(7);
+            RemoveButtonsOfKind(7);
             func_ov130_021232bc(30);
             mDrawFunc = 0;
             EnterButtonsWrapper();
@@ -745,16 +745,16 @@ void UnkStruct_020be0d4::AdvanceValueTableShowKindThenTouch() {
     }
     b = gValueTableKindY;
     if (b < 0) {
-        b -= func_ov127_02099ae0();
+        b -= GetScreenGap();
     }
-    func_ov127_0209987c(a, gValueTableKindX, b, -1, -1, 16);
-    func_ov127_02098d3c(1);
+    OpenButton(a, gValueTableKindX, b, -1, -1, 16);
+    StartJingle(1);
 }
 
 void UnkStruct_020be0d4::EnterKindThenTouch() {
     mTimer = 180;
-    func_ov127_0209987c(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
-    func_ov127_02098d3c(2);
+    OpenButton(8, data_ov128_020fe420, data_ov128_020fe41c, -1, -1, 16);
+    StartJingle(2);
     mHandlerFunc = &UnkStruct_020be0d4::func_ov128_020bc55c;
 }
 
@@ -772,7 +772,7 @@ void UnkStruct_020be0d4::func_ov128_020bc55c() {
         return;
     }
     mDrawFunc = 0;
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     if (IsTopValueBeatenIfLive() != 0) {
         EnterValueTable();
         return;
@@ -789,8 +789,8 @@ void UnkStruct_020be0d4::EnterOverridableKindThenTouch() {
         gOverrideKind = 47;
         kind = overrideKind;
     }
-    func_ov127_0209987c(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
-    func_ov127_02098d3c(3);
+    OpenButton(kind, gOverridableKindX, gOverridableKindY, -1, -1, 16);
+    StartJingle(3);
     mHandlerFunc = &UnkStruct_020be0d4::AdvanceTouchThenValueTable;
 }
 
@@ -808,7 +808,7 @@ void UnkStruct_020be0d4::AdvanceTouchThenValueTable() {
         return;
     }
     mDrawFunc = 0;
-    func_ov127_020996ac(47);
+    RemoveButtonsOfKind(47);
     if (IsTopValueBeatenIfLive() != 0) {
         EnterValueTable();
         return;
@@ -832,8 +832,8 @@ void UnkStruct_020be0d4::DrawLatestValueDigitsAndEntries() {
     DrawNumberUncapped(gLatestDigitsX + 28, gLatestDigitsY, (u32) a % 100 / 10, -1, -1, 1, 0);
     s32 b = GetLatestValueIfLive();
     DrawNumberUncapped(gLatestDigitsX + 44, gLatestDigitsY, (u32) b % 10, -1, -1, 1, 0);
-    func_ov127_02099e54(data_ov128_02100dec[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
-    func_ov127_02099e54(data_ov128_02100dec[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[3], gLatestDigitsX - 36, gLatestDigitsY, 0);
+    DrawMatrixEntryOnLowerAsIs(data_ov128_02100dec[7], gLatestDigitsX + 16, gLatestDigitsY, 0);
 }
 
 void UnkStruct_020be0d4::DrawValueTableAndEntry() {
@@ -849,13 +849,13 @@ void UnkStruct_020be0d4::DrawValueTableAndEntry() {
 }
 
 void func_ov128_020bc140(void) {
-    s32 a = -28 - func_ov127_02099ae0();
+    s32 a = -28 - GetScreenGap();
     gOverridableSoundKindX = 128;
     gOverridableSoundKindY = a;
-    a = -28 - func_ov127_02099ae0();
+    a = -28 - GetScreenGap();
     gSoundKindX = 128;
     gSoundKindY = a;
-    a = -28 - func_ov127_02099ae0();
+    a = -28 - GetScreenGap();
     gFinishKindX = 128;
     gFinishKindY = a;
     gValueTableKindX = 128;

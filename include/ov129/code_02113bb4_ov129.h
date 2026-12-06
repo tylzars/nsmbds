@@ -21,10 +21,10 @@
 #include "code_02067258.h"
 
 extern s32 data_ov129_0211ba48;
-extern const u16 data_ov129_02116278[];
-extern u32 data_ov129_021226d0;
+extern const u16 gMultiDrawingBgColors[];
+extern u32 gMultiPixelRowScratch;
 extern void *data_ov127_020b38d0;
 
-s32 func_ov129_02113bb4(s32 a);
-s32 func_ov129_02113be8(s32 a);
+s32 IsPlayerOnOtherSide(s32 player);
+s32 GetPlayerSide(s32 player);
 UnkStruct_0211baac *func_ov129_02114db0();

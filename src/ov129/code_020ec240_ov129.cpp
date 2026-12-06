@@ -184,15 +184,15 @@ void MultiRisingTarget::Advance() {
 void MultiRisingTarget::Draw() {
     if (mParticleFramesRemaining > 0) {
         for (s32 i = 0; i < 3; i++) {
-            func_ov127_02099dc8(data_ov127_020b4a34[0], mParticlePositions[i].mUnk_04 >> 12,
-                                mParticlePositions[i].mUnk_08 >> 12, -1, 0);
+            DrawEntriesOnLower(data_ov127_020b4a34[0], mParticlePositions[i].mUnk_04 >> 12,
+                               mParticlePositions[i].mUnk_08 >> 12, -1, 0);
         }
     }
     if (mScorePopupFramesRemaining > 0) {
         DrawEntryByIndex(mPlayerIndex, mScorePopupPos.mUnk_04 >> 12, (mScorePopupPos.mUnk_08 >> 12) - 8, 0, 1);
         if (mScoreChange > 0) {
-            func_ov127_02099dfc(data_ov129_0211bc44[mPlayerIndex + 8], (mScorePopupPos.mUnk_04 >> 12) - 8,
-                                (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
+            DrawMatrixEntryOnLower(data_ov129_0211bc44[mPlayerIndex + 8], (mScorePopupPos.mUnk_04 >> 12) - 8,
+                                   (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
             s32 glyphBase;
             switch (mPlayerIndex) {
                 case 0:
@@ -219,8 +219,8 @@ void MultiRisingTarget::Draw() {
             DrawNumberByDivision((mScorePopupPos.mUnk_04 >> 12) + 8, (mScorePopupPos.mUnk_08 >> 12) + 8, mScoreChange,
                                  0, 1, 0, glyphBase);
         } else if (mScoreChange < 0) {
-            func_ov127_02099dfc(data_ov129_0211bc44[mPlayerIndex + 14], (mScorePopupPos.mUnk_04 >> 12) - 8,
-                                (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
+            DrawMatrixEntryOnLower(data_ov129_0211bc44[mPlayerIndex + 14], (mScorePopupPos.mUnk_04 >> 12) - 8,
+                                   (mScorePopupPos.mUnk_08 >> 12) + 8, -1, 1, 0);
             s32 glyphBase;
             switch (mPlayerIndex) {
                 case 0:
@@ -255,89 +255,89 @@ void MultiRisingTarget::Draw() {
                 break;
             }
             if (offsetRow >= 0x10000) {
-                func_ov127_02099dc8(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x8000) {
-                func_ov127_02099dc8(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 2);
+                DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 2);
                 break;
             }
-            func_ov127_02099dc8(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 2);
-            func_ov127_02099dc8(data_ov127_020b49c4.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 2);
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             break;
         }
 
         case 3: {
             if (mPlayerIndex != data_020887f0) {
-                func_ov127_02099dfc(data_ov129_0211bc44[30], (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12) - 20, -1, 0, 0);
+                DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                       (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12) - 20, -1, 0, 0);
             }
-            func_ov127_02099dc8(data_ov127_020b49c4.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
             s32 offsetRow = mOffset.mUnk_08;
             if (offsetRow >= 0x8000) {
                 break;
             }
-            func_ov127_02099dc8(data_ov127_020b49c4.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b49c4.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
             break;
         }
 
         case 4: {
             s32 offsetRow = mOffset.mUnk_08;
             if (offsetRow >= 0x18000) {
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x10000) {
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 break;
             }
             if (offsetRow >= 0x8000) {
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 1);
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-                func_ov127_02099dc8(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 1);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+                DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                   (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
                 break;
             }
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 1);
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_00, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 1);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_04, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 2);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_08, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_0c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             break;
         }
 
         case 6: {
             if (mPlayerIndex != data_020887f0) {
-                func_ov127_02099dfc(data_ov129_0211bc44[30], (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                    (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12) - 28, -1, 0, 0);
+                DrawMatrixEntryOnLower(data_ov129_0211bc44[30], (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                                       (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12) - 28, -1, 0, 0);
             }
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_10, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_14, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_10, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 1);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_14, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             s32 offsetRow = mOffset.mUnk_08;
             if (offsetRow >= 0x8000) {
                 break;
             }
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_18, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
-            func_ov127_02099dc8(data_ov127_020b4a14.mUnk_1c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
-                                (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_18, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (offsetRow >> 12), -1, 3);
+            DrawEntriesOnLower(data_ov127_020b4a14.mUnk_1c, (mHomePos.mUnk_04 >> 12) + (mOffset.mUnk_04 >> 12),
+                               (mHomePos.mUnk_08 >> 12) + (mOffset.mUnk_08 >> 12), -1, 3);
             break;
         }
     }
@@ -442,13 +442,13 @@ void MultiPile::Draw() {
     mParticlePool.Draw();
     for (s32 i = 39; i >= 0; i--) {
         if (mActiveFlags[i] != 0) {
-            func_ov127_02099ea8(data_ov127_020b4aa4[i % 4], mPositions[i].mUnk_04 >> 12, mPositions[i].mUnk_08 >> 12,
-                                -1, -1);
+            DrawEntriesOnUpper(data_ov127_020b4aa4[i % 4], mPositions[i].mUnk_04 >> 12, mPositions[i].mUnk_08 >> 12, -1,
+                               -1);
         }
     }
     if (mDropCount > 0) {
-        func_ov127_02099ea8(data_ov127_020b4a70, mTargetPositions[0].mUnk_04 >> 12, mTargetPositions[0].mUnk_08 >> 12,
-                            -1, -1);
+        DrawEntriesOnUpper(data_ov127_020b4a70, mTargetPositions[0].mUnk_04 >> 12, mTargetPositions[0].mUnk_08 >> 12,
+                           -1, -1);
     }
 }
 
@@ -589,8 +589,8 @@ void MultiParticlePool::Advance() {
 void MultiParticlePool::Draw() {
     for (s32 i = 0; i < 40; i++) {
         if (mActiveFlags[i] != 0) {
-            func_ov127_02099f14(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mUnk_04 >> 12,
-                                mPositions[i].mUnk_08 >> 12, -1, 0, (void *) 0x1000, mAngles[i]);
+            DrawScaledEntryOnUpper(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mUnk_04 >> 12,
+                                   mPositions[i].mUnk_08 >> 12, -1, 0, (void *) 0x1000, mAngles[i]);
         }
     }
 }
@@ -683,7 +683,7 @@ void UnkStruct_020ec240::DrawSecondsRemaining() {
     if (mRoundFramesRemaining < 0) {
         return;
     }
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 128, 16, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 128, 16, 0);
     if (mRoundFramesRemaining == 0) {
         DrawFourDigitNumberWithMatrix(128, 40, 0, 1, 0, 2048, 0, 0);
     } else {
@@ -720,12 +720,12 @@ void UnkStruct_020ec240::StartCountdown() {
 void UnkStruct_020ec240::AdvanceCountdown() {
     mCountdownRemaining--;
     if (mCountdownRemaining == 60) {
-        func_ov127_0209987c(13, 128, 96, 0, -1, 16);
+        OpenButton(13, 128, 96, 0, -1, 16);
         func_ov130_021232bc(21);
     } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
         func_ov130_021232bc(22);
     } else if (mCountdownRemaining <= 0) {
-        func_ov127_020996ac(13);
+        RemoveButtonsOfKind(13);
         mHandlerFunc = &UnkStruct_020ec240::StartRound;
     }
 }

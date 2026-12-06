@@ -49,7 +49,7 @@ void PenMarkers::DrawMarkers() {
                 screenIndex = mMarkers[i].mScreenIndex;
             }
             s32 isDrawAllowed;
-            s32 v5 = data_ov127_020b6f48;
+            s32 v5 = gCurrentCameraIndex;
             s32 v6 = data_0208b5f8;
             isDrawAllowed = 0;
             if (v6 == 1) {

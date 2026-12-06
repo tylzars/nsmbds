@@ -50,9 +50,9 @@ s32 ComputeSoundPanFromCenterX(s32 centerOffset) {
 
 void UnkStruct_020b979c::func_v30() {
     reg_GXS_DB_DISPCNT |= 0x10000;
-    data_ov127_020b6f54 = 0;
-    func_ov127_0209a368();
-    func_ov127_0209a3d8();
+    gScreenGap = 0;
+    ClearBgScrolls();
+    DisableAllVramBanks();
     data_0208b594 = 16;
     data_0208b590 = 16;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
@@ -78,11 +78,11 @@ void UnkStruct_020b979c::func_v30() {
     GX_LoadOBJPltt(p, 0x100, 0x100);
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     func_020087c0(p);
-    func_ov127_020998f8();
+    ResetButtonsParticlesAndTileSlots();
     func_02006674(1);
     G3X_SetFog(0, 0, 2, 0x1000);
-    func_ov127_020986e4();
-    func_ov127_020996ac(47);
+    ResetVramAllocators();
+    RemoveButtonsOfKind(47);
     reg_G3_LIGHT_COLOR = 0x7fff;
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
@@ -228,14 +228,14 @@ s32 UnkStruct_020b9698::func_v1() {
 
 void UnkStruct_020b9698::func_v2(s32 a) {
     if (a == 2) {
-        func_ov127_02098df8();
+        StopMusicIfKindZeroElseStart();
     }
     UnkStruct_02099be0::func_v2(a);
 }
 
 void UnkStruct_020b9698::func_v5(s32 a) {
     if (a == 2) {
-        func_ov127_020996ac(47);
+        RemoveButtonsOfKind(47);
     }
     UnkStruct_02099be0::func_v5(a);
 }
@@ -252,7 +252,7 @@ s32 UnkStruct_020b9698::func_v7() {
         }
     }
     if (mUnk_80.mStopped == 0) {
-        func_ov127_0209a468();
+        AdvanceTouchButtons();
         mUnk_80.AdvanceTimerAndHandlerFunc();
     }
     func_ov127_0209c9ac();
@@ -283,24 +283,24 @@ s32 UnkStruct_020b9698::func_v10() {
     if (!UnkStruct_0203d2d0::func_v10()) {
         return 0;
     }
-    func_ov127_0209a3e4();
+    DrawTouchButtons();
     if (mUnk_80.mStopped == 0) {
         mUnk_80.DrawByDrawFunc();
-        func_ov127_0209a3e4();
+        DrawTouchButtons();
     }
     func_ov127_0209c96c();
     return 1;
 }
 
 void UnkStruct_020b9698::func_v30() {
-    data_ov127_020b6f54 = 0;
+    gScreenGap = 0;
     reg_GXS_DB_DISPCNT |= 0x10000;
     GX_SetGraphicsMode(1, 0, 0);
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT &= 0xffcfffef;
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_ov127_0209a3d8();
-    func_ov127_0209a368();
+    DisableAllVramBanks();
+    ClearBgScrolls();
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x7000000;
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x38000000;
     GX_SetBankForBG(3);
@@ -322,8 +322,8 @@ void UnkStruct_020b9698::func_v30() {
     GXS_LoadOBJPltt(p, 0x100, 0x100);
     func_020087c0(p);
     data_0208b590 = 16;
-    func_ov127_020998f8();
-    func_ov127_020996ac(47);
+    ResetButtonsParticlesAndTileSlots();
+    RemoveButtonsOfKind(47);
     func_02006674(1);
 }
 
@@ -343,12 +343,12 @@ void func_ov129_020b91cc(s32 a) {
 }
 
 void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
-    func_ov127_02099a64(data_ov129_0211bc44[2], drawX, drawY, drawMode, drawArg);
+    DrawEntryOnScreenWithNullMatrix(data_ov129_0211bc44[2], drawX, drawY, drawMode, drawArg);
 }
 
 void DrawCenteredTimerAndEntry(s32 value) {
     DrawNumberByDivision(128, 12, value, 1, 0, 0, 0);
-    func_ov127_02099fd0(data_ov129_0211bc44[3], 96, 12, 0);
+    DrawMatrixEntryOnUpperAsIs(data_ov129_0211bc44[3], 96, 12, 0);
 }
 
 void UnkStruct_020b9698::DrawAlternatingEntry(s32 drawX, s32 drawY) {
@@ -358,11 +358,11 @@ void UnkStruct_020b9698::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     } else {
         entryIndex = 21;
     }
-    func_ov127_02099dc8(data_ov129_0211bc44[entryIndex], drawX, drawY, -1, -1);
+    DrawEntriesOnLower(data_ov129_0211bc44[entryIndex], drawX, drawY, -1, -1);
 }
 
 void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
-    func_ov127_02099a00(data_ov127_020b6ef0[entryIndex], drawX, drawY, drawMode, drawArg);
+    DrawEntriesOnScreen(data_ov127_020b6ef0[entryIndex], drawX, drawY, drawMode, drawArg);
 }
 
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
@@ -380,7 +380,7 @@ void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 draw
             break;
     }
     DrawSixDigitNumber(drawX - 12, drawY + 7, valueMinusOne + 1, drawMode, drawArg, 0, 50);
-    func_ov127_02099a00(entry, drawX, drawY, drawMode, drawArg);
+    DrawEntriesOnScreen(entry, drawX, drawY, drawMode, drawArg);
 }
 
 void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase) {
@@ -406,11 +406,12 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
             break;
     }
     if (value == 0) {
-        func_ov127_02099a64(data_ov129_021201a8[glyphBase], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase], drawX, drawY, drawMode, drawArg);
         return;
     }
     while (value > 0) {
-        func_ov127_02099a64(data_ov129_021201a8[value % 10 + glyphBase], drawX + offset, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[value % 10 + glyphBase], drawX + offset, drawY, drawMode,
+                                        drawArg);
         value /= 10;
         offset -= 16;
     }
@@ -442,19 +443,22 @@ void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode
     }
     data_02080304_inline4(matrix, angle, scale);
     if (thousands != 0) {
-        func_ov127_02099984(data_ov129_021201a8[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg, matrix);
-        func_ov127_02099984(data_ov129_021201a8[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
-        func_ov127_02099984(data_ov129_021201a8[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
+                                matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[hundreds + glyphBase], drawX - 16, drawY, drawMode, drawArg,
+                                matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX + 16, drawY, drawMode, drawArg, matrix);
         drawX += 48;
     } else if (hundreds != 0) {
-        func_ov127_02099984(data_ov129_021201a8[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg, matrix);
-        func_ov127_02099984(data_ov129_021201a8[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[hundreds + glyphBase], drawX - 32, drawY, drawMode, drawArg,
+                                matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
         drawX += 32;
     } else if (tens != 0) {
-        func_ov127_02099984(data_ov129_021201a8[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
+        DrawMatrixEntryOnScreen(data_ov129_021201a8[tens + glyphBase], drawX - 16, drawY, drawMode, drawArg, matrix);
         drawX += 16;
     }
-    func_ov127_02099984(data_ov129_021201a8[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
+    DrawMatrixEntryOnScreen(data_ov129_021201a8[value + glyphBase], drawX, drawY, drawMode, drawArg, matrix);
 }
 
 void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase) {
@@ -504,7 +508,8 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 40;
         }
         for (j = 5, i = 0; i < 5; i++, j--) {
-            func_ov127_02099a64(data_ov129_021201a8[glyphBase + digits[j]], drawX, drawY, drawMode, drawArg);
+            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[j]], drawX, drawY, drawMode,
+                                            drawArg);
             drawX += 8;
         }
     } else if (digits[4] != 0) {
@@ -514,7 +519,8 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 32;
         }
         for (i = 4, j = 0; j < 4; j++, i--) {
-            func_ov127_02099a64(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode, drawArg);
+            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+                                            drawArg);
             drawX += 8;
         }
     } else if (digits[3] != 0) {
@@ -524,7 +530,8 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 24;
         }
         for (i = 3, j = 0; j < 3; j++, i--) {
-            func_ov127_02099a64(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode, drawArg);
+            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+                                            drawArg);
             drawX += 8;
         }
     } else if (digits[2] != 0) {
@@ -534,7 +541,8 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
             drawX -= 16;
         }
         for (i = 2, j = 0; j < 2; j++, i--) {
-            func_ov127_02099a64(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode, drawArg);
+            DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[i]], drawX, drawY, drawMode,
+                                            drawArg);
             drawX += 8;
         }
     } else if (digits[1] != 0) {
@@ -543,10 +551,10 @@ void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
         } else if (alignment == 1) {
             drawX -= 8;
         }
-        func_ov127_02099a64(data_ov129_021201a8[glyphBase + digits[1]], drawX, drawY, drawMode, drawArg);
+        DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[glyphBase + digits[1]], drawX, drawY, drawMode, drawArg);
         drawX += 8;
     }
-    func_ov127_02099a64(data_ov129_021201a8[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
+    DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[digits[0] + glyphBase], drawX, drawY, drawMode, drawArg);
 }
 
 void UnkStruct_020b9698::func_v31() {}

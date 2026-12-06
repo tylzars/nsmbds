@@ -76,7 +76,7 @@ s32 UnkStruct_020f0ae8::func_v0() {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x418;
-    func_ov127_020992bc(1, 2, 0);
+    ResetDrawingBg(1, 2, 0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 2;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3OFS = 0;
@@ -104,7 +104,7 @@ s32 UnkStruct_020f0ae8::func_v0() {
     ResetPoolsAndTimers();
     ResetCountdown();
     ResetBackgroundScroll();
-    func_ov127_02099af0(32);
+    SetScreenGap(32);
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.SetSixDigitDrawAndGlyphBases();
     mEntriesAndCounters.mUnk_ee = 1;
@@ -534,7 +534,8 @@ void UnkStruct_020f0ae8::DrawThrownShots() {
                 column = 256 - column;
                 row = -(row + 32);
             }
-            func_ov127_0209a0c0(gShotImages[mShots[i].mPlayerIndex], column, row, -1, -1, (void *) mShots[i].mScale, 0);
+            DrawScaledEntryByRow(gShotImages[mShots[i].mPlayerIndex], column, row, -1, -1, (void *) mShots[i].mScale,
+                                 0);
         }
     }
 }
@@ -942,8 +943,8 @@ void UnkStruct_020f0ae8::DrawScorePopups() {
                             break;
                     }
 
-                    func_ov127_02099a64(data_ov129_021201a8[digit + digitSetOffset],
-                                        drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
+                    DrawEntryOnScreenWithNullMatrix(data_ov129_021201a8[digit + digitSetOffset],
+                                                    drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
                     score /= 10;
                     digitHorizontalOffset -= 14;
                 } while (score > 0);
@@ -1019,7 +1020,7 @@ void UnkStruct_020f0ae8::DrawBursts() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a024(data_ov127_020b3160[imageIndex], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(data_ov127_020b3160[imageIndex], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -1097,7 +1098,7 @@ void UnkStruct_020f0ae8::DrawFlyers() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a024(data_ov127_020b3f60[imageIndex], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(data_ov127_020b3f60[imageIndex], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -1486,9 +1487,9 @@ void UnkStruct_020f0ae8::DrawSecondsRemaining() {
     if (!mIsCountdownShown) {
         return;
     }
-    s32 layerOffset = func_ov127_02099ae0();
+    s32 layerOffset = GetScreenGap();
     s32 drawVertical = (*(s32 *) ((u8 *) &mEntriesAndCounters + 0xc) >> 12) - 184 - layerOffset;
-    func_ov127_0209a2d8(data_ov129_0211bc44[3], 128, drawVertical, 0);
+    DrawMatrixEntryOnBothAsIs(data_ov129_0211bc44[3], 128, drawVertical, 0);
     DrawNumberByDivision(128, drawVertical + 16, mSecondsRemaining, -1, 0, 0, 0);
 }
 
@@ -1530,7 +1531,7 @@ void UnkStruct_020f0ae8::DrawBonuses() {
                 drawHorizontal = 256 - drawHorizontal;
                 drawVertical = -(drawVertical + 32);
             }
-            func_ov127_0209a024(gBonusImage, drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gBonusImage, drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -1736,7 +1737,7 @@ void UnkStruct_020f0ae8::DrawFlyerMarkers() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a1a8(data_ov127_020b3f60[4], drawHorizontal, drawVertical, -1, 0, tiltMatrix);
+            DrawMatrixEntryOnBoth(data_ov127_020b3f60[4], drawHorizontal, drawVertical, -1, 0, tiltMatrix);
         }
     }
 }
@@ -1914,7 +1915,7 @@ void UnkStruct_020f0ae8::DrawBonusPuffs() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a024(
+            DrawEntriesOnBoth(
                 gBonusPuffImages[gBonusPuffImageIndices[mBonusPuffs[i].mSequenceIndex + (mBonusPuffs[i].mUnk_11 << 2)]],
                 drawHorizontal, drawVertical, -1, -1);
         }
@@ -1997,7 +1998,7 @@ void UnkStruct_020f0ae8::DrawContactSparks() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a024(gContactSparkImages[mContactSparks[i].mUnk_12], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gContactSparkImages[mContactSparks[i].mUnk_12], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -2082,8 +2083,8 @@ void UnkStruct_020f0ae8::DrawBonusSparks() {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            func_ov127_0209a024(gBonusSparkImages[gBonusSparkImageIndices[mBonusSparks[i].mSequenceIndex]],
-                                drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gBonusSparkImages[gBonusSparkImageIndices[mBonusSparks[i].mSequenceIndex]],
+                              drawHorizontal, drawVertical, -1, -1);
         }
     }
 }

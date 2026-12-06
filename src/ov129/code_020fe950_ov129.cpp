@@ -79,27 +79,27 @@ void UnkStruct_020fc7e8::func_v19(s32 a) {
     mPlacementFrames = 0;
     mUnk_47c.func_ov130_02125a7c(&data_ov129_0211f904, 0, 0, 1, 1);
     mUnk_47c.mUnk_31 = 1;
-    mUnk_47c.mUnk_28 = func_ov127_02099ae0();
+    mUnk_47c.mUnk_28 = GetScreenGap();
     mUnk_4b4.func_ov130_02125a7c(&data_ov129_0211f798, 0, 0, 1, 1);
     mUnk_4b4.mUnk_31 = 1;
-    mUnk_4b4.mUnk_28 = func_ov127_02099ae0();
+    mUnk_4b4.mUnk_28 = GetScreenGap();
     mUnk_4ec.func_ov130_02125a7c(&data_ov129_0211f90c, 0, 1, 1, 1);
     mUnk_4ec.mUnk_31 = 0;
-    mUnk_4ec.mUnk_28 = func_ov127_02099ae0();
+    mUnk_4ec.mUnk_28 = GetScreenGap();
     mUnk_524.func_ov130_02125a7c(&data_ov129_0211f8fc, 0, 0, 1, 1);
     mUnk_524.mUnk_31 = 1;
-    mUnk_524.mUnk_28 = func_ov127_02099ae0();
+    mUnk_524.mUnk_28 = GetScreenGap();
     mPlacedCellMarker.func_ov130_02125a7c(&gPlacedCellMarkerImage, 1, 1, 1, 1);
     mPlacedCellMarker.mUnk_31 = 0;
-    mPlacedCellMarker.mUnk_28 = func_ov127_02099ae0();
+    mPlacedCellMarker.mUnk_28 = GetScreenGap();
     for (s32 i = 0; i < 5; i++) {
         mPiecesByKind[i].func_ov130_02125a7c(&gPieceImagesByKind[i], 1, 0, 1, 1);
         mPiecesByKind[i].mUnk_31 = 1;
-        mPiecesByKind[i].mUnk_28 = func_ov127_02099ae0();
+        mPiecesByKind[i].mUnk_28 = GetScreenGap();
     }
     mHintMarker.func_ov130_02125a7c(&gHintMarkerImage, 1, 0, 1, 1);
     mHintMarker.mUnk_31 = 1;
-    mHintMarker.mUnk_28 = func_ov127_02099ae0();
+    mHintMarker.mUnk_28 = GetScreenGap();
     mQueueOffsetX = 0xc0000;
     mPlayingSoundId = 0;
     for (s32 i = 0; i < 5; i++) {
@@ -108,7 +108,7 @@ void UnkStruct_020fc7e8::func_v19(s32 a) {
         mQueuePositions[i].mUnk_08 = 0xa0000;
         mQueuePieces[i].func_ov130_02125a7c(&gQueuePieceImagesByKind[mQueueKinds[i]], 0, 0, 1, 1);
         mQueuePieces[i].mUnk_31 = 1;
-        mQueuePieces[i].mUnk_28 = func_ov127_02099ae0();
+        mQueuePieces[i].mUnk_28 = GetScreenGap();
         mIsEliminatedBySlot[i] = 0;
         mIsShadowShownBySlot[i] = 1;
     }

@@ -434,7 +434,7 @@ extern s32 gProgressMarkerCount;
 typedef struct Unk020b3870 Unk020b3870;
 extern Unk020b3870 *data_ov127_020b3870;
 
-extern s32 data_ov127_020b6f54;
+extern s32 gScreenGap;
 
 typedef struct Unk020b865c Unk020b865c;
 extern Unk020b865c *data_ov127_020b865c;

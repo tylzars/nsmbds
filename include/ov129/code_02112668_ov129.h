@@ -18,21 +18,21 @@
 #include "registers.h"
 #include "autoload_2/code_02043fe0.h"
 
-class UnkStruct_0211ba94 : public UnkStruct_020bf8a4 {
+class FallOutMarker : public UnkStruct_020bf8a4 {
 public:
-    UnkStruct_0211ba94();
-    ~UnkStruct_0211ba94();
+    FallOutMarker();
+    ~FallOutMarker();
     virtual void func_v1();
     virtual void func_v2();
     virtual void func_v3(UnkStruct_020391e8 *a, s16 b);
 
     /* 20 */ u8 pad_20[0x4];
     /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ UnkStruct_020391e8 mUnk_30;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s16 mUnk_44;
-    /* 46 */ s16 mUnk_46;
+    /* 30 */ UnkStruct_020391e8 mVelocity;
+    /* 3c */ s32 mSwayAmplitudeFactor;
+    /* 40 */ s32 mSwayAmplitude;
+    /* 44 */ s16 mSwayAngle;
+    /* 46 */ s16 mImageIndex;
 };
 
 class Unk0211baacA {
@@ -52,17 +52,17 @@ public:
     UnkStruct_0211baac() {}
     virtual ~UnkStruct_0211baac();
     virtual s32 func_v0();
-    void func_ov129_02113d4c();
-    BOOL func_ov129_021140f4(Unk02044280 *a, Unk02044280 *b, s32 c);
-    void func_ov129_02114414();
-    void func_ov129_02114678();
-    void func_ov129_0211467c();
-    void func_ov129_02114738();
-    void func_ov129_02114770();
-    void func_ov129_021147fc();
-    void func_ov129_0211483c();
-    void func_ov129_02114870();
-    void func_ov129_02114c1c();
+    void InitDrawingBgs();
+    BOOL TryAllocRibbonForPlayer(Unk02044280 *a, Unk02044280 *b, s32 c);
+    void AdvanceSwipe();
+    void NopHandler();
+    void AdvanceEndTimerThenShowResult();
+    void EnterEndLaunchUp();
+    void AdvanceObjectsUntilFallOutsUsedUp();
+    void EnterLaunchObjects();
+    void AdvanceIntroTimer();
+    void EnterIntroTimer();
+    void LoadBgAndObjGraphics();
     virtual s32 func_v3();
     virtual s32 func_v6();
     virtual s32 func_v9();
@@ -73,22 +73,22 @@ public:
     virtual s32 func_v24();
     virtual s32 func_v25();
 
-    /* f04 */ Unk0211baacFn mUnk_f04;
-    /* f0c */ UnkStruct_020c3294 mUnk_f0c[3];
-    /* 12e4 */ UnkStruct_020c3ab0 mUnk_12e4[6];
-    /* 2694 */ UnkStruct_0211ba94 mUnk_2694[8];
-    /* 28d4 */ u8 mUnk_28d4[0x10c];
-    /* 29e0 */ s32 mUnk_29e0;
-    /* 29e4 */ s32 mUnk_29e4;
+    /* f04 */ Unk0211baacFn mHandlerFunc;
+    /* f0c */ UnkStruct_020c3294 mSlots[3];
+    /* 12e4 */ UnkStruct_020c3ab0 mRibbons[6];
+    /* 2694 */ FallOutMarker mMarkers[8];
+    /* 28d4 */ u8 mMarkerPool[0x10c];
+    /* 29e0 */ s32 mTimer;
+    /* 29e4 */ s32 mSwipeSoundHandle;
     /* 29e8 */ u8 pad_29e8[0xc];
     /* 29f4 */ s32 mUnk_29f4;
-    /* 29f8 */ Unk0211baacA mUnk_29f8[4];
-    /* 2a08 */ Unk0211baacA mUnk_2a08[4];
+    /* 29f8 */ Unk0211baacA mTouchPos[4];
+    /* 2a08 */ Unk0211baacA mSwipeStartPos[4];
     /* 2a18 */ u8 pad_2a18[0x200];
-    /* 2c18 */ s16 mUnk_2c18;
+    /* 2c18 */ s16 mTouchEnabled;
     /* 2c1a */ s16 mUnk_2c1a;
-    /* 2c1c */ u8 mUnk_2c1c[4];
-    /* 2c20 */ u8 mUnk_2c20[4];
+    /* 2c1c */ u8 mIsSwiping[4];
+    /* 2c20 */ u8 mSwipeFinished[4];
 };
 
 extern s32 gMultiStampMask[];
