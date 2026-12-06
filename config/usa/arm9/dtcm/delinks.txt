@@ -1,6 +1,18 @@
     .data       start:0x027e0000 end:0x027e0840 kind:data align:32
     .bss        start:0x027e0840 end:0x027e0840 kind:bss align:32
 
+libs/itcm/src/data_027e0000.c:
+    complete
+    .data       start:0x027e0000 end:0x027e00b8
+
+libs/itcm/src/data_027e00b8.c:
+    complete
+    .data       start:0x027e00b8 end:0x027e00c8
+
+libs/itcm/src/data_027e00c8.c:
+    complete
+    .data       start:0x027e00c8 end:0x027e032c
+
 // provisional: file name and boundaries
 libs/itcm/src/data_027e032c.c:
     .data       start:0x027e032c end:0x027e038c

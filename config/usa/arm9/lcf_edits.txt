@@ -4594,4 +4594,19 @@ alias _ZN19UnkStruct_02018f28DD1Ev _ZN18UnkStruct_02018f28D1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8
 alias data_ov010_02126a2c _ZTV9Transient 8
 inner kindFuncs$3707 0x258
-
+alias data_027e0021 data_027e0000 33
+alias data_027e005c data_027e0058 4
+alias data_027e0060 data_027e0058 8
+alias data_027e0088 data_027e0058 48
+alias data_027e008c data_027e0058 52
+alias data_027e0090 data_027e0058 56
+alias data_027e00d0 NNS_G3dGlb 8
+alias data_027e0114 NNS_G3dGlb 76
+alias data_027e0148 NNS_G3dGlb 128
+alias data_027e0170 NNS_G3dGlb 168
+alias data_027e0184 NNS_G3dGlb 188
+alias data_027e01a8 NNS_G3dGlb 224
+alias data_027e01b4 NNS_G3dGlb 236
+alias data_027e01c8 NNS_G3dGlb 256
+alias data_027e01f8 NNS_G3dGlb 304
+alias data_027e0228 NNS_G3dGlb 352

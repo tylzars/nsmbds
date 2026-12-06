@@ -18,7 +18,7 @@ typedef struct Unk027e005c {
     /* 08 */ u32 mUnk_08;
 } Unk027e005c;
 
-extern u8 data_027e0000[];
+extern void (*data_027e0000[22])(void);
 extern Unk027e0058 data_027e0058[];
 extern Unk027e005c data_027e005c[];
 extern Unk027e005c data_027e0060[];

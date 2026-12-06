@@ -133,8 +133,8 @@ for ln in (args.config_dir / "symbols.txt").read_text().splitlines():
 # An alias of an overlay symbol goes in that overlay's block (filed under the overlay like its base); outside every
 # block mwldarm would file it under the last overlay. {name: (block, {data name: address})}
 ov_syms = {}
-# Autoload modules (config dir autoload_N, link block AUTOLOAD_N) are looked up the same way.
-autoloads = sorted(d for d in args.config_dir.iterdir() if d.is_dir() and re.fullmatch(r"autoload_\d+", d.name))
+# Autoload modules (config dir autoload_N, itcm, dtcm; link block AUTOLOAD_N, ITCM, DTCM) are looked up the same way.
+autoloads = sorted(d for d in args.config_dir.iterdir() if d.is_dir() and re.fullmatch(r"autoload_\d+|itcm|dtcm", d.name))
 for d in (sorted(ov_root.iterdir()) if ov_root.is_dir() else []) + autoloads:
     sy = d / "symbols.txt"
     if not sy.exists():
