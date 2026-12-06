@@ -4,6 +4,6 @@
 #include "main/code_02023f04.h"
 #include "main/code_02023f80.h"
 
-extern u8 data_ov128_020ff524[];
-extern u8 data_ov128_020ff54c[];
-extern u16 data_ov128_020ff594[];
+extern u8 gTargetFirstFlags[];
+extern u8 gLayoutStyles[];
+extern u16 gPatternPieceCounts[];

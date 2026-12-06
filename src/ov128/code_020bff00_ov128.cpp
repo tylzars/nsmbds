@@ -100,9 +100,9 @@ void AdvanceArray(void) {
         gArray[index].AdvanceHandlerAndMove();
     }
     if (data_ov128_02104c90 != 0) {
-        UnkStruct_020ee494::func_ov128_020ed824();
+        UnkStruct_020ee494::BlockSideSwap();
     } else {
-        UnkStruct_020ee494::func_ov128_020ed810();
+        UnkStruct_020ee494::UnblockSideSwap();
     }
     func_ov127_020a4c24();
 }
@@ -820,7 +820,7 @@ void UnkStruct_020c2008::AdvanceMoveOffscreenThenReset() {
         data_ov128_0210438c->func_ov127_0209cf5c(&mPos, &a, &b);
     }
     b = b - 32;
-    func_ov128_020ece30(b << 12, (s16) gOffscreenCount);
+    AddStackedPopup(b << 12, (s16) gOffscreenCount);
     gStartPositionIndex = gStartPositionIndex + 1;
     if (gStartPositionIndex >= 6) {
         gStartPositionIndex = 0;

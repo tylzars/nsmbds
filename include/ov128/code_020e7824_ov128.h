@@ -12,10 +12,10 @@
 #include "main/code_020018ec.h"
 #include "autoload_2/code_02043fe0.h"
 
-extern u16 *data_ov128_020fffa4[];
-extern u16 *data_ov128_020fff98[];
-extern u8 data_ov128_0210009c[];
-extern u8 data_ov128_021000dc[];
-extern u8 data_ov128_021000bc[];
-extern Unk020e6094FnA data_ov128_02106368[];
-extern Unk020e6094FnB data_ov128_021063d0[];
+extern u16 *gCellPosXTables[];
+extern u16 *gCellPosYTables[];
+extern u8 gLevelNewPatternValues[];
+extern u8 gGridSideByLevel[];
+extern u8 gScrambleTouchCountByLevel[];
+extern Unk020e6094FnA gGridCellStateAdvanceFuncs[];
+extern Unk020e6094FnB gGridStateAdvanceFuncs[];

@@ -8,6 +8,6 @@
 #include "main/code_0200aed8.h"
 #include "code_02061d7c.h"
 
-extern const s32 data_ov128_020fbb14[];
+extern const s32 gTrapPointOffsets[];
 extern void *data_ov127_020b35a8[];
 extern void *data_ov127_020b491c[];

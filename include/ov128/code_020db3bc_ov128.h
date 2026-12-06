@@ -6,7 +6,7 @@
 #include "main/code_0200da60.h"
 #include "autoload_2/code_02043380.h"
 
-extern s32 data_ov128_020ff9b4[];
+extern s32 gKindCountsRemaining[];
 
 class UnkStruct_020db3bc : public UnkStruct_020bbd50 {
 public:
@@ -17,19 +17,19 @@ public:
     virtual s32 func_v9();
     virtual void func_v19(s32 a);
     virtual BOOL func_v20(s32 a);
-    void func_ov128_020dc270();
+    void DrawPiecesToStartRemaining();
 
     /* 2ddc */ UnkStruct_0209dcac mUnk_2ddc;
-    /* 314c */ UnkStruct_020db4a4 mUnk_314c[80];
-    /* 440c */ s16 mUnk_440c;
-    /* 440e */ s16 mUnk_440e;
+    /* 314c */ Piece mPieces[80];
+    /* 440c */ s16 mState;
+    /* 440e */ s16 mTimer;
     /* 4410 */ u8 pad_4410[0x2];
     /* 4412 */ s16 mUnk_4412;
 };
 
 void func_ov128_020db4c8(void);
-void func_ov128_020db714(void);
-u8 func_ov128_020db774(void);
-BOOL func_ov128_020db7f8(void);
-BOOL func_ov128_020db878(void);
-BOOL func_ov128_020db8f8(void);
+void StartAllPiecesMoveOffLeft(void);
+u8 ComputeWeightedKindAndLowerCount(void);
+BOOL IsEveryPieceReady(void);
+BOOL IsAnyPieceBusy(void);
+BOOL DoesAnyPiecePairMatch(void);

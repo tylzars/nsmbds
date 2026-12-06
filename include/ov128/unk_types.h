@@ -242,20 +242,20 @@ struct Unk02099f14B {
 };
 Unk020247c8 *func_ov127_0209a0c0(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
 Unk020247c8 *func_ov127_02099f14(void *a, s32 b, s32 c, s32 d, s32 e, void *f, u16 g);
-extern const s32 data_ov128_020fb7bc[];
-extern const s32 data_ov128_020fb7c4[];
-extern const u16 data_ov128_020fb7b4[];
-extern const s32 data_ov128_020fb7d4[];
-extern const s32 data_ov128_020fb7e4[];
-extern const s32 data_ov128_020fb7f4[];
-extern const s32 data_ov128_020fb804[];
-extern const s32 data_ov128_020fb814[];
-extern const s32 data_ov128_020fb824[];
-extern const s32 data_ov128_020fb834[];
-extern const s32 data_ov128_020fb844[];
+extern const s32 gCurtainStartXs[];
+extern const s32 gReflectSpeeds[];
+extern const u16 gCorrectSoundIdsByTier[];
+extern const s32 gKindAngleSpeeds[];
+extern const s32 gVerticalSpeeds[];
+extern const s32 gHorizontalSpeeds[];
+extern const s32 gRandomAngleSpeeds[];
+extern const s32 gSideVelocityLimits[];
+extern const s32 gFixedAngleSpeeds[];
+extern const s32 gSideStartVelocitiesY[];
+extern const s32 gSideVelocityChanges[];
 extern u16 data_ov128_020ff48c[];
-extern u8 data_ov128_020ff538[];
-extern u8 data_ov128_020ff574[];
+extern u8 gPatternPieceStates[];
+extern u8 gTargetKindTable[];
 extern void *data_ov127_020b4974[];
 extern void *data_ov127_020b4a60[];
 extern void *data_ov127_020b4aa4[];
@@ -489,10 +489,10 @@ typedef struct Unk02105d34 {
 } Unk02105d34;
 extern Unk02105d34 gRiseMarker[];
 
-class UnkStruct_020db4a4;
-extern UnkStruct_020db4a4 *data_ov128_021060f0;
-extern UnkStruct_020db4a4 *data_ov128_021060ec;
-extern UnkStruct_020db4a4 *data_ov128_021060f8;
+class Piece;
+extern Piece *gFirstTouchedPiece;
+extern Piece *gSecondTouchedPiece;
+extern Piece *gFirstPiece;
 
 class UnkStruct_020c2008 : public UnkStruct_020a4f78 {
 public:
@@ -624,29 +624,29 @@ public:
     /* 33df */ u8 pad_33df[0x1];
 };
 
-class UnkStruct_020db4a4 {
+class Piece {
 public:
-    UnkStruct_020db4a4();
-    ~UnkStruct_020db4a4();
+    Piece();
+    ~Piece();
     virtual void func_v0();
     virtual void func_v1(s32 a);
-    BOOL func_ov128_020dbe9c();
-    BOOL func_ov128_020dbf60(UnkStruct_020db4a4 *a);
-    void func_ov128_020dc004(s32 a);
-    void func_ov128_020dc050(s32 a);
-    void func_ov128_020dc1dc(s32 a);
+    BOOL IsTouchedWhenReady();
+    BOOL IsAdjacentWithSameKind(Piece *a);
+    void StartMoveOffLeft(s32 a);
+    void StartMoveToSlot(s32 a);
+    void InitWithSlotIndex(s32 a);
 
-    /* 04 */ UnkStruct_020db4a4 *mUnk_04;
-    /* 08 */ UnkStruct_020db4a4 *mUnk_08;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ UnkStruct_020391e8 mUnk_18;
-    /* 24 */ UnkStruct_020391e8 mUnk_24;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ u8 mUnk_38;
-    /* 39 */ u8 mUnk_39;
-    /* 3a */ u8 mUnk_3a;
+    /* 04 */ Piece *mPrevPiece;
+    /* 08 */ Piece *mNextPiece;
+    /* 0c */ UnkStruct_020391e8 mPos;
+    /* 18 */ UnkStruct_020391e8 mTargetPos;
+    /* 24 */ UnkStruct_020391e8 mSpeedPerCall;
+    /* 30 */ s32 mImageIndexFixed;
+    /* 34 */ s16 mTimer;
+    /* 36 */ s16 mSlotIndex;
+    /* 38 */ u8 mKind;
+    /* 39 */ u8 mState;
+    /* 3a */ u8 mIsShown;
 };
 
 extern const s16 data_ov128_020fb340[2];
@@ -707,7 +707,7 @@ extern s32 gSignedNumberEnabled;
 
 extern s32 data_ov128_020fe614;
 
-extern s32 data_ov128_020ff978;
+extern s32 gActivePieceCountFixed;
 
 extern s32 gSoundPending;
 
@@ -770,25 +770,25 @@ extern s16 gMoveKind;
 extern s16 gSharedAppearanceCount;
 
 class UnkStruct_020d4b9c;
-class UnkStruct_020eca84;
+class StackedNumberPopup;
 extern UnkStruct_020d4b9c *gNumberPopups;
 extern UnkStruct_020d4b9c *gActivePopupHead;
 
 extern s32 data_ov128_02105edc;
 
-extern s16 data_ov128_021060e0;
+extern s16 gPairRemoveTimer;
 
-extern UnkStruct_020db4a4 *data_ov128_021060e4;
+extern Piece *gLastVisiblePiece;
 
-extern UnkStruct_020eca84 *data_ov128_021064e8;
+extern StackedNumberPopup *gActiveStackedPopupHead;
 
-extern UnkStruct_020eca84 *data_ov128_021064f0;
+extern StackedNumberPopup *gStackedPopups;
 
-extern u32 data_ov128_021064f4;
+extern u32 gPixelRowScratch;
 
-extern s32 data_ov128_021064f8;
+extern s32 gSideSwapBlocked;
 
-extern const u16 data_ov128_020fbbf8[];
+extern const u16 gDrawingBgColors[];
 
 extern Unk0200bed4A *data_ov128_02101544;
 
@@ -816,17 +816,17 @@ extern s32 data_ov128_020ff970;
 
 extern s32 data_ov128_020ff974;
 
-extern s32 data_ov128_020ff97c;
+extern s32 gPiecesToStartRemaining;
 
-extern u16 data_ov128_020ff9d4[];
-extern s32 data_ov128_021060f4;
-extern s32 data_ov128_021060e8;
-extern void *data_ov128_02106100[];
+extern u16 gPieceImageIndices[];
+extern s32 gPiecesPerKind;
+extern s32 gKindCount;
+extern void *gPieceImages[];
 extern Unk0200bed4A *data_ov128_021012c4;
 extern Unk0200bed4A *data_ov128_02104358;
-extern const s32 data_ov128_020fb91c[];
+extern const s32 gRockerX[];
 
-extern s32 data_ov128_020ff980;
+extern s32 gPiecesRemaining;
 
 extern void *data_ov128_02104394;
 
@@ -872,13 +872,13 @@ extern Unk02104dd8 *gRibbonTexPlttOffset;
 
 extern s32 gNumberPopupCount;
 
-extern s32 data_ov128_021060fc;
+extern s32 gMovingPieceCount;
 
-extern s32 data_ov128_021064ec;
+extern s32 gStackedPopupCount;
 
-extern s32 data_ov128_0210658c;
+extern s32 gGainStartsAvailable;
 
-extern s32 data_ov128_02106590;
+extern s32 gPenaltyTouchCount;
 
 typedef struct Bin {
     /* 00 */ s32 mPosX;

@@ -25,27 +25,27 @@
 
 typedef void (UnkStruct_020e90c0::*Unk020e90c0FnB)();
 
-extern Unk020e90c0FnB data_ov128_02106410[];
-extern Unk020e90c0Fn data_ov128_02106460[];
-extern const s32 data_ov128_020fbb3c[];
-extern const s32 data_ov128_020fbb78[];
-extern const s32 data_ov128_020fbbb4[];
-extern const s32 data_ov128_020fbbf0[];
-extern u32 data_ov128_02100604[];
+extern Unk020e90c0FnB gRoundStateAdvanceFuncs[];
+extern Unk020e90c0Fn gRoamerStateAdvanceFuncs[];
+extern const s32 gRoamerCountByPattern[];
+extern const s32 gRoamerSpeedKindByPattern[];
+extern const s32 gRoamerStartKindByPattern[];
+extern const s32 gSideImageY[];
+extern u32 gStampMask[];
 extern Unk0200bed4A *data_ov128_02101558;
 
-class UnkStruct_020eca9c {
+class SideBlink {
 public:
-    void func_ov128_020eca9c(s32 a);
-    void func_ov128_020ecb00();
-    void func_ov128_020ecb64(s16 a);
-    void func_ov128_020ecb90();
+    void DrawBlink(s32 a);
+    void AdvanceBlink();
+    void StartBlink(s16 a);
+    void ClearActiveAndShown();
     void func_ov128_020ecba0();
 
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s16 mSide;
+    /* 02 */ s16 mBlinkRemaining;
+    /* 04 */ s32 mIsActive;
+    /* 08 */ s32 mIsShown;
 };
 
 class UnkStruct_020ee494;
@@ -65,46 +65,46 @@ public:
     virtual s32 func_v23();
     virtual s32 func_v24();
     virtual s32 func_v25();
-    void func_ov128_020ee328();
-    void func_ov128_020ed024(s32 a);
-    void func_ov128_020ed648();
-    static void func_ov128_020ed810();
-    static void func_ov128_020ed824();
-    void func_ov128_020ed838(s16 a);
-    s16 func_ov128_020ed850();
-    void func_ov128_020ed85c();
-    void func_ov128_020ed860();
-    void func_ov128_020ed91c();
-    void func_ov128_020ed990();
-    void func_ov128_020ed9c8();
-    void func_ov128_020edc78();
-    void func_ov128_020edd94();
-    void func_ov128_020ede00();
-    void func_ov128_020edf6c();
+    void LoadBgAndObjGraphics();
+    void InitDrawingBg(s32 a);
+    void AdvanceSwipe();
+    static void UnblockSideSwap();
+    static void BlockSideSwap();
+    void SetSide(s16 a);
+    s16 GetSide();
+    void NopHandler();
+    void AdvanceUntilTimerOrTouch();
+    void AdvanceEndTimerThenTimerOrTouch();
+    void EnterEndTimer();
+    void AdvanceSlotsSideSwapAndEnd();
+    void AdvanceScrollTargetAndJitter();
+    void EnterSlotsSideSwapAndEnd();
+    void AdvanceScriptedSwipe();
+    void EnterScriptedSwipe();
 
-    /* 2eac */ Unk020ee494Fn mUnk_2eac;
-    /* 2eb4 */ UnkStruct_020c2008 mUnk_2eb4[4];
+    /* 2eac */ Unk020ee494Fn mHandlerFunc;
+    /* 2eb4 */ UnkStruct_020c2008 mSlots[4];
     /* 3374 */ UnkStruct_020c2740 mUnk_3374[3];
-    /* 3d40 */ UnkStruct_020eca84 mUnk_3d40[5];
-    /* 3e30 */ UnkStruct_020eca9c mUnk_3e30;
-    /* 3e3c */ s32 mUnk_3e3c;
-    /* 3e40 */ s32 mUnk_3e40;
-    /* 3e44 */ s32 mUnk_3e44;
-    /* 3e48 */ s32 mUnk_3e48;
-    /* 3e4c */ s32 mUnk_3e4c;
-    /* 3e50 */ s32 mUnk_3e50;
-    /* 3e54 */ s32 mUnk_3e54;
+    /* 3d40 */ StackedNumberPopup mStackedPopups[5];
+    /* 3e30 */ SideBlink mSideBlink;
+    /* 3e3c */ s32 mTimer;
+    /* 3e40 */ s32 mScrollY;
+    /* 3e44 */ s32 mTargetScrollY;
+    /* 3e48 */ s32 mJitterRemaining;
+    /* 3e4c */ s32 mJitterY;
+    /* 3e50 */ s32 mFirstImageOffsetX;
+    /* 3e54 */ s32 mSecondImageOffsetX;
     /* 3e58 */ s32 mUnk_3e58;
-    /* 3e5c */ Unk02044280 mUnk_3e5c;
-    /* 3e60 */ Unk02044280 mUnk_3e60;
-    /* 3e64 */ s16 mUnk_3e64;
-    /* 3e66 */ s16 mUnk_3e66;
-    /* 3e68 */ s16 mUnk_3e68;
-    /* 3e6a */ s16 mUnk_3e6a;
-    /* 3e6c */ s16 mUnk_3e6c;
-    /* 3e6e */ s16 mUnk_3e6e;
-    /* 3e70 */ u8 mUnk_3e70;
-    /* 3e71 */ u8 mUnk_3e71;
+    /* 3e5c */ Unk02044280 mTouchPos;
+    /* 3e60 */ Unk02044280 mSwipeStartPos;
+    /* 3e64 */ s16 mTouchEnabled;
+    /* 3e66 */ s16 mSide;
+    /* 3e68 */ s16 mSideSwapRemaining;
+    /* 3e6a */ s16 mBlinkRemaining;
+    /* 3e6c */ s16 mBlinkFlag;
+    /* 3e6e */ s16 mIsFinished;
+    /* 3e70 */ u8 mIsSwiping;
+    /* 3e71 */ u8 mSwipeFinished;
     /* 3e72 */ u8 pad_3e72[0x2];
 };
 

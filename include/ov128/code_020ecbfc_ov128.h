@@ -9,7 +9,7 @@
 #include "ov128/code_020c4298_ov128.h"
 #include "ov128/code_020c44c8_ov128.h"
 
-void func_ov128_020ecd40(void);
-void func_ov128_020ecd70(void);
-void func_ov128_020ecdc8(void);
-void func_ov128_020ece30(s32 a, s32 b);
+void DrawStackedPopups(void);
+void AdvanceStackedPopups(void);
+void ClearStackedPopups(void);
+void AddStackedPopup(s32 row, s32 number);

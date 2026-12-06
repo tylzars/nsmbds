@@ -13,16 +13,16 @@
 typedef void (UnkStruct_020e6094::*Unk020e6094FnA)(s32);
 typedef void (UnkStruct_020e6094::*Unk020e6094FnB)();
 
-extern const s32 data_ov128_020fbad8[];
-extern const s32 data_ov128_020fbac4[];
+extern const s32 gSmallStepOffsets[];
+extern const s32 gLargeStepOffsets[];
 extern Unk0200bed4A *data_ov128_02102e9c;
 extern Unk0200bed4A *data_ov128_02102e2c[];
-extern u8 *data_ov128_0210039c[];
-extern u8 data_ov128_020fff8c[];
+extern u8 *gPatternCells[];
+extern u8 gCellFlipEntryIndices[];
 extern void *data_ov127_020b396c[];
 extern void *data_ov127_020b3dec[];
-extern void *data_ov128_0210631c[];
-extern Unk020e6094FnA data_ov128_02106304[];
-extern Unk020e6094FnB data_ov128_02106334[];
-extern Unk020e6094FnB data_ov128_02106388[];
-extern Unk020e6094FnB data_ov128_021063a8[];
+extern void *gCellEntries[];
+extern Unk020e6094FnA gGridOffsetStepAdvanceFuncs[];
+extern Unk020e6094FnB gGridMarkerStepAdvanceFuncs[];
+extern Unk020e6094FnB gGridSolutionStepAdvanceFuncs[];
+extern Unk020e6094FnB gGridTouchCounterStepAdvanceFuncs[];

@@ -15,69 +15,69 @@ extern Unk02125a7c data_ov127_020b4ca0[];
 extern void *data_ov127_020b4c68[];
 extern void *data_ov127_020b4b24[];
 
-class UnkStruct_020f570c {
+class EdgeShot {
 public:
-    UnkStruct_020f570c();
-    ~UnkStruct_020f570c();
-    BOOL func_ov128_020f76d8(UnkStruct_020391e8 *a);
-    void func_ov128_020f7750();
-    void func_ov128_020f77a8();
-    void func_ov128_020f7818(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
-    void func_ov128_020f7844();
+    EdgeShot();
+    ~EdgeShot();
+    BOOL IsWithinRadius(UnkStruct_020391e8 *a);
+    void Draw();
+    void Advance();
+    void Start(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b);
+    void Clear();
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ u8 mUnk_18;
+    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 0c */ UnkStruct_020391e8 mVelocity;
+    /* 18 */ u8 mIsActive;
     /* 19 */ u8 pad_19[0x3];
 };
 
-class UnkStruct_020f5720 {
+class Faller {
 public:
-    UnkStruct_020f5720();
-    ~UnkStruct_020f5720();
-    BOOL func_ov128_020f6b38(UnkStruct_020391e8 *a);
-    void func_ov128_020f6bb0();
-    void func_ov128_020f6c28();
-    void func_ov128_020f6cf0(UnkStruct_020391e8 *a, s32 b, UnkStruct_020391e8 *c);
-    void func_ov128_020f6d94();
+    Faller();
+    ~Faller();
+    BOOL IsWithinRadius(UnkStruct_020391e8 *a);
+    void Draw();
+    void Advance();
+    void Start(UnkStruct_020391e8 *a, s32 b, UnkStruct_020391e8 *c);
+    void Clear();
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 mUnk_24;
+    /* 00 */ UnkStruct_020391e8 mPos;
+    /* 0c */ s32 mTargetPosX;
+    /* 10 */ UnkStruct_020391e8 mVelocity;
+    /* 1c */ s32 mScaleDivisor;
+    /* 20 */ u16 mAngleStep;
+    /* 22 */ u16 mAngle;
+    /* 24 */ u8 mIsActive;
     /* 25 */ u8 pad_25[0x3];
 };
 
-class UnkStruct_020f6f14 {
+class DraggedActor {
 public:
-    UnkStruct_020f6f14() {}
-    void func_ov128_020f6da0();
-    void func_ov128_020f6ef4();
-    void func_ov128_020f6f14();
-    void func_ov128_020f7064();
-    void func_ov128_020f708c();
-    void func_ov128_020f717c();
-    void func_ov128_020f7654(s32 a, UnkStruct_020391e8 *b);
+    DraggedActor() {}
+    void Draw();
+    void StartHurt();
+    void AdvanceState();
+    void RefreshTouchAndAdvanceState();
+    void RefreshTouchPos();
+    void AdvanceMoveToTouch();
+    void Reset(s32 a, UnkStruct_020391e8 *b);
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ UnkStruct_020391e8 mUnk_04;
-    /* 10 */ UnkStruct_020391e8 mUnk_10;
-    /* 1c */ UnkStruct_020391e8 mUnk_1c;
-    /* 28 */ UnkStruct_020391e8 mUnk_28;
-    /* 34 */ UnkStruct_020391e8 mUnk_34;
-    /* 40 */ UnkStruct_020391e8 mUnk_40;
-    /* 4c */ u8 mUnk_4c;
+    /* 00 */ s32 mTouchIndex;
+    /* 04 */ UnkStruct_020391e8 mPos;
+    /* 10 */ UnkStruct_020391e8 mPrevPos;
+    /* 1c */ UnkStruct_020391e8 mHomePos;
+    /* 28 */ UnkStruct_020391e8 mPrevTouchPos;
+    /* 34 */ UnkStruct_020391e8 mTouchPos;
+    /* 40 */ UnkStruct_020391e8 mTouchOffset;
+    /* 4c */ u8 mIsDragging;
     /* 4d */ u8 mUnk_4d;
-    /* 4e */ u8 mUnk_4e;
+    /* 4e */ u8 mIsMoveSoundPending;
     /* 4f */ u8 pad_4f[0x1];
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ UnkStruct_020391e8 mUnk_5c;
-    /* 68 */ s32 mUnk_68;
+    /* 50 */ s32 mImageShownFrames;
+    /* 54 */ s32 mImageIndex;
+    /* 58 */ s32 mState;
+    /* 5c */ UnkStruct_020391e8 mVelocity;
+    /* 68 */ s32 mBlinkRemaining;
 };
 
 class UnkStruct_020f55ac;
@@ -90,37 +90,37 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    void func_ov128_020f5734();
-    void func_ov128_020f589c();
-    void func_ov128_020f5a08();
-    void func_ov128_020f5dac();
-    void func_ov128_020f5df0();
-    void func_ov128_020f5e1c();
-    void func_ov128_020f5e90();
-    void func_ov128_020f5ec0();
-    void func_ov128_020f626c();
-    void func_ov128_020f628c();
-    void func_ov128_020f634c();
-    void func_ov128_020f65d0();
+    void AdvanceTrailState();
+    void AdvanceDropperSequence();
+    void AdvanceDropper();
+    void AdvanceActorState();
+    void EnterAdvanceActorState();
+    void AdvanceEndTimer();
+    void StartEndTimer();
+    void AdvanceRound();
+    void EnterRound();
+    void AdvanceCountdown();
+    void StartCountdown();
+    void DrawCountdown();
 
-    /* 2520 */ UnkStruct_020f6f14 mUnk_2520;
-    /* 258c */ UnkStruct_020f570c mUnk_258c[64];
-    /* 2c8c */ UnkStruct_020f5720 mUnk_2c8c[64];
-    /* 368c */ s32 mUnk_368c;
+    /* 2520 */ DraggedActor mActor;
+    /* 258c */ EdgeShot mEdgeShots[64];
+    /* 2c8c */ Faller mFallers[64];
+    /* 368c */ s32 mCountdownRemaining;
     /* 3690 */ s32 mUnk_3690;
-    /* 3694 */ s32 mUnk_3694;
-    /* 3698 */ s32 mUnk_3698;
-    /* 369c */ s32 mUnk_369c;
-    /* 36a0 */ s32 mUnk_36a0;
-    /* 36a4 */ s32 mUnk_36a4;
-    /* 36a8 */ s32 mUnk_36a8;
-    /* 36ac */ s32 mUnk_36ac;
-    /* 36b0 */ s32 mUnk_36b0;
-    /* 36b4 */ s32 mUnk_36b4;
-    /* 36b8 */ s32 mUnk_36b8;
-    /* 36bc */ s32 mUnk_36bc;
+    /* 3694 */ s32 mRoundFrames;
+    /* 3698 */ s32 mShotProgressPerCall;
+    /* 369c */ s32 mShotProgress;
+    /* 36a0 */ s32 mEndTimer;
+    /* 36a4 */ s32 mAtTargetFrames;
+    /* 36a8 */ s32 mNextFallerIndex;
+    /* 36ac */ s32 mDropperSequenceIndex;
+    /* 36b0 */ s32 mTrailState;
+    /* 36b4 */ s32 mDropperPosX;
+    /* 36b8 */ s32 mDropperTargetPosX;
+    /* 36bc */ s32 mDropperVelocityX;
     /* 36c0 */ s32 mUnk_36c0;
-    /* 36c4 */ UnkStruct_02125ae8 mUnk_36c4;
-    /* 36fc */ UnkStruct_02125ae8 mUnk_36fc;
-    /* 3734 */ Unk020f55acFn mUnk_3734;
+    /* 36c4 */ UnkStruct_02125ae8 mDropperEntry;
+    /* 36fc */ UnkStruct_02125ae8 mTrailEntry;
+    /* 3734 */ Unk020f55acFn mHandlerFunc;
 };

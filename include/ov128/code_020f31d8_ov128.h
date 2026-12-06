@@ -22,69 +22,69 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-class UnkStruct_020f3388 {
+class RisingTarget {
 public:
-    ~UnkStruct_020f3388();
-    void func_ov128_020f4730();
-    BOOL func_ov128_020f4808(s32 a);
-    BOOL func_ov128_020f4830(s32 a);
-    BOOL func_ov128_020f4858(s32 a);
-    void func_ov128_020f48e4();
-    void func_ov128_020f4f64();
-    BOOL func_ov128_020f518c(s32 a);
-    void func_ov128_020f5204(s32 a, s32 b);
-    void func_ov128_020f53c0(UnkStruct_020391e8 *a);
-    UnkStruct_020f3388();
+    ~RisingTarget();
+    void EnterPressedState();
+    BOOL IsPenaltyPressed(s32 a);
+    BOOL IsGainPressed(s32 a);
+    BOOL IsPressedWithinRadius(s32 a);
+    void Draw();
+    void Advance();
+    BOOL TryStartRise(s32 a);
+    void StartParticlesAndScorePopup(s32 a, s32 b);
+    void Reset(UnkStruct_020391e8 *a);
+    RisingTarget();
 
-    /* 00 */ UnkStruct_020391e8 mUnk_00;
-    /* 0c */ UnkStruct_020391e8 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ UnkStruct_020030d8 mUnk_20[3];
-    /* 44 */ UnkStruct_020030d8 mUnk_44[3];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ UnkStruct_020391e8 mUnk_6c;
-    /* 78 */ s32 mUnk_78;
+    /* 00 */ UnkStruct_020391e8 mHomePos;
+    /* 0c */ UnkStruct_020391e8 mOffset;
+    /* 18 */ s32 mStateFrames;
+    /* 1c */ s32 mState;
+    /* 20 */ UnkStruct_020030d8 mParticlePositions[3];
+    /* 44 */ UnkStruct_020030d8 mParticleVelocities[3];
+    /* 68 */ s32 mParticleFramesRemaining;
+    /* 6c */ UnkStruct_020391e8 mScorePopupPos;
+    /* 78 */ s32 mScorePopupFramesRemaining;
     /* 7c */ s32 mUnk_7c;
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ u8 mUnk_88;
+    /* 80 */ s32 mScoreChange;
+    /* 84 */ s32 mLowerTimer;
+    /* 88 */ u8 mIsFast;
     /* 89 */ u8 pad_89[0x3];
 };
 
-class UnkStruct_020f40b4 {
+class ParticlePool {
 public:
-    void func_ov128_020f40b4();
-    void func_ov128_020f4140();
-    void func_ov128_020f4200(UnkStruct_020030d8 *a);
-    void func_ov128_020f4398();
+    void Draw();
+    void Advance();
+    void AddBurst(UnkStruct_020030d8 *a);
+    void Clear();
 
-    /* 000 */ UnkStruct_020030d8 mUnk_000[40];
-    /* 1e0 */ UnkStruct_020030d8 mUnk_1e0[40];
-    /* 3c0 */ s32 mUnk_3c0[40];
-    /* 460 */ s32 mUnk_460[40];
-    /* 500 */ u8 mUnk_500[40];
-    /* 528 */ u16 mUnk_528[40];
+    /* 000 */ UnkStruct_020030d8 mPositions[40];
+    /* 1e0 */ UnkStruct_020030d8 mVelocities[40];
+    /* 3c0 */ s32 mLifeFrames[40];
+    /* 460 */ s32 mImageIndices[40];
+    /* 500 */ u8 mActiveFlags[40];
+    /* 528 */ u16 mAngles[40];
 };
 
-class UnkStruct_020f43c0 {
+class Pile {
 public:
-    void func_ov128_020f43c0(s32 a);
-    void func_ov128_020f43c8();
-    void func_ov128_020f454c();
-    void func_ov128_020f45fc();
-    void func_ov128_020f46cc();
+    void SetDropPosX(s32 a);
+    void AddDrop();
+    void Draw();
+    void Advance();
+    void Clear();
 
-    /* 000 */ UnkStruct_020030d8 mUnk_000[40];
-    /* 1e0 */ UnkStruct_020030d8 mUnk_1e0[40];
-    /* 3c0 */ UnkStruct_020030d8 mUnk_3c0[40];
+    /* 000 */ UnkStruct_020030d8 mPositions[40];
+    /* 1e0 */ UnkStruct_020030d8 mTargetPositions[40];
+    /* 3c0 */ UnkStruct_020030d8 mVelocities[40];
     /* 5a0 */ s32 mUnk_5a0[40];
-    /* 640 */ u8 mUnk_640[40];
-    /* 668 */ u8 mUnk_668[40];
-    /* 690 */ u8 mUnk_690[40];
-    /* 6b8 */ s32 mUnk_6b8;
-    /* 6bc */ s32 mUnk_6bc;
-    /* 6c0 */ UnkStruct_020f40b4 mUnk_6c0;
+    /* 640 */ u8 mActiveFlags[40];
+    /* 668 */ u8 mLandedFlags[40];
+    /* 690 */ u8 mVanishFlags[40];
+    /* 6b8 */ s32 mDropPosX;
+    /* 6bc */ s32 mDropCount;
+    /* 6c0 */ ParticlePool mParticlePool;
 };
 
 class UnkStruct_020f31d8;
@@ -97,26 +97,26 @@ public:
     virtual s32 func_v6();
     virtual s32 func_v9();
     virtual void func_v19(s32 a);
-    void func_ov128_020f33dc();
-    void func_ov128_020f3414();
-    void func_ov128_020f3460();
-    void func_ov128_020f34c4();
-    void func_ov128_020f34ec();
-    void func_ov128_020f3560();
-    void func_ov128_020f3590();
-    void func_ov128_020f39bc();
-    void func_ov128_020f39e8();
-    void func_ov128_020f3aa4();
-    void func_ov128_020f3c24();
-    void func_ov128_020f3cec();
+    void AdvanceTargets();
+    void ReportScoreAndEnterAdvanceTargets();
+    void AdvanceResultTimer();
+    void StartResultTimer();
+    void AdvanceEndTimer();
+    void StartEndTimer();
+    void AdvanceRound();
+    void StartRound();
+    void AdvanceCountdown();
+    void StartCountdown();
+    void DrawSecondsRemaining();
+    void DrawCountdown();
 
-    /* 2520 */ UnkStruct_020f3388 mUnk_2520[20];
-    /* 3010 */ UnkStruct_020f43c0 mUnk_3010;
-    /* 3c48 */ s32 mUnk_3c48;
-    /* 3c4c */ s32 mUnk_3c4c;
-    /* 3c50 */ s32 mUnk_3c50;
-    /* 3c54 */ s32 mUnk_3c54;
-    /* 3c58 */ s32 mUnk_3c58;
-    /* 3c5c */ s32 mUnk_3c5c;
-    /* 3c60 */ Unk020f31d8Fn mUnk_3c60;
+    /* 2520 */ RisingTarget mTargets[20];
+    /* 3010 */ Pile mPile;
+    /* 3c48 */ s32 mCountdownRemaining;
+    /* 3c4c */ s32 mRoundFramesRemaining;
+    /* 3c50 */ s32 mEndTimer;
+    /* 3c54 */ s32 mResultTimer;
+    /* 3c58 */ s32 mScore;
+    /* 3c5c */ s32 mShownTopValue;
+    /* 3c60 */ Unk020f31d8Fn mHandlerFunc;
 };

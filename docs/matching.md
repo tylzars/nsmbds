@@ -38,7 +38,7 @@
   set to 0 again, and the mask is `1 << i` at each use; a new local for either takes its register before the pointer
   (UnkStruct_0213ec04::func_ov023_0213c8f8).
 - The arguments of a call loaded at the start of a loop's body, mixed, in other registers -> every argument in a local
-  declared first in the block and set in the order of the loads (UnkStruct_020e90c0::func_ov128_020eaa20,
+  declared first in the block and set in the order of the loads (UnkStruct_020e90c0::DrawRoamers,
   UnkStruct_02110428::func_ov129_02111a90, where the byte offset `n * 4` is also a local, used for the second table).
 - Two spilled values with each other's stack slots, one loaded from a byte -> the byte's local is a `u32`, declared
   after the others (UpdateZoom).
@@ -123,19 +123,19 @@
 - A volatile element tested, then used as an index without a second load -> a local for it (func_ov000_020b16a0).
 - A struct element's address made after a call whose result it stores -> the result in a local first
   (UnkStruct_020cbb38::AddPieces); for `+=` too, the raw result in a `u32` local and no pointer to the element
-  (UnkStruct_020d5a10::func_ov128_020d7e28, func_ov128_020d8390).
+  (UnkStruct_020d5a10::PlacePiecesInFixedLayout, PlaceNextPiece).
 - A call result shifted and scaled after stores that reload constants into `r2` and not `r0` -> the raw result in a
-  `u32` local, scaled after the stores (UnkStruct_020f7968::func_ov128_020f850c).
+  `u32` local, scaled after the stores (UnkStruct_020f7968::SetupRandomObstacles).
 - An element's address made again for one read after a use through a kept address, or the same element address computed
   twice (`mla` again, an index not stepped with the loop) -> one of the reads indexes with `(u32) i`
   (UnkStruct_020ccd94::func_ov129_020cd8f8, UnkStruct_020b2408::func_ov000_020bc884).
 - The same pointer-table entry loaded again after a byte store, the index loaded once -> the index in a local,
   `table[w]` and `table[(u32) w]` (UnkStruct_020f9824::func_ov129_020fb330).
 - A table byte loaded again after a store, its address kept -> that read through `*(u8 *) &table[i]`
-  (UnkStruct_020d5a10::func_ov128_020d8390).
+  (UnkStruct_020d5a10::PlaceNextPiece).
 - An element of a pointer array loaded again after stores through it, all other code the same -> those reads through the
   array cast to `u32 *` (UnkStruct_020a04a4::func_ov127_020a0560, UnkStruct_020a04a4::func_ov127_020a07ec;
-  UnkStruct_020e6094::func_ov128_020e7c00, where one of the two reads is cast and the index is a local).
+  UnkStruct_020e6094::RefreshCellsAndScramble, where one of the two reads is cast and the index is a local).
 - An array element's pointer loaded again for each of several stores -> read through a volatile pointer, the last read
   plain (func_ov129_020c5a38).
 - A member tested earlier loaded again through a pointer kept in a register (`ldrsh r1, [r8]`), nothing stored in
@@ -278,7 +278,7 @@
   -> one running local, set to the first constant, used in the first call, then `x += n`; each case of that switch
   declares its locals at the top of the case (UnkStruct_02138f3c::func_ov130_02132dfc).
 - Two sums of a constant and a call's result, the constant in registers before the first call -> `x = y = -2;`, then `x
-  += f(); y += f();` (UnkStruct_020d5a10::func_ov128_020d8390, UnkStruct_020e7260::func_ov129_020e9bf0, where the limit
+  += f(); y += f();` (UnkStruct_020d5a10::PlaceNextPiece, UnkStruct_020e7260::func_ov129_020e9bf0, where the limit
   is also read again inside the loop).
 - A constant set again in an arm where the local already holds it (`movlt r2, #2048` after `mov r2, #2048`) -> the local
   is declared with that value before an earlier if that joins again (`if (v2 < 0) v2 = -v2;`), not between that if and
@@ -350,7 +350,7 @@
   although the operands are right -> the product through an inline `s32 f(s32 a, s32 b)`; the first argument is loaded
   first, the table member first (func_ov000_020b16a0, UnkStruct_0218972c::func_v20).
 - A member of a product loaded after the table value, its other factor -> the product through an inline, the table value
-  its first parameter (UnkStruct_020db350::func_ov128_020d9dec).
+  its first parameter (UnkStruct_020db350::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
   before a loop; values in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the
   inline (func_0200b8c8, func_0200c7d4).
@@ -359,9 +359,9 @@
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the
   factors and put the cast on the second one: `a * (s64) b` (Unk021395d0::func_ov130_021377e8).
 - `smull` with the factors swapped -> the first factor in a local (`v = table[i]; x = MUL_FIXED12_ROUNDED(v, n);`)
-  (UnkStruct_020e1544::func_ov128_020deda4).
+  (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - A product scaled in a second statement (`v = f(..); v = v * 9 / 10;`) takes a lower register
-  (UnkStruct_020e1544::func_ov128_020deda4).
+  (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - `smull`/`umull` with the call result as the 64-bit operand first -> the result in an `s64` local, `s64 r = f(x, y);
   s32 w = (s32) ((r * k + 0x80000000LL) >> 32); w += v;` (func_ov054_021612c8, func_ov054_02160d10).
 - `adds r, acc, v` / `adc r, hi, v, asr #31` with the accumulated s64 first -> the sum so far in its own s64 local and
@@ -482,7 +482,7 @@
 - A loop whose second condition is at the top of the body while the first is tested at the bottom -> `for (; A;) { if
   (B) { break; } ... }` (UnkStruct_020b2408::func_ov000_020b3d00).
 - A loop with its test at the top and `b` back to it -> `for (;;) { if (cond) break; ... }` with the element indexed in
-  full, not through a pointer (UnkStruct_020e1544::func_ov128_020deda4).
+  full, not through a pointer (UnkStruct_020e1544::AimFallerAtRandomTarget).
 - A pointer sum made between a compare and its branch, after another test of the same byte -> the first test reads
   `p[(u32) j]`, then `q = p + j; if (*q == 0xff) { break; }` (UnkStruct_020b2408::func_ov000_020b3d00).
 - A loop with no jump to its test, the first and the bottom test in different compares (`bls` / `bcc`) and a value made
@@ -502,7 +502,7 @@
   `continue` (one destructor copy at the step) (UnkStruct_0201a544::func_0201ab20).
 - Two loops whose back edges both go to a compare before the first of them, that compare placed after a store instead of
   mixed with it, other values spilled -> one `for (;;)` with `if (d == 0) { ..; break; } else if (d > 0)` inside, each
-  branch ending in its own `if (p == e) break;` (UnkStruct_020e1544::func_ov128_020de024,
+  branch ending in its own `if (p == e) break;` (UnkStruct_020e1544::DrawLinesToShot,
   UnkStruct_020f53e4::func_ov129_020f7ccc, UnkStruct_020f0ae8::func_ov129_020f3978, where an `if`/`else` for the end,
   not a ternary, sets its stack slot).
 - A `mov` of the counter's 0 at a loop head, the loop branching back to after it -> the copy is made once: a stored
@@ -516,7 +516,7 @@
   (UnkStruct_02151d88::func_v0).
 - A spilled flag loaded inside the first loop as the zero it stores, its store next to the counter's `mov rX, #0` -> the
   flag is first set after that loop, in a chain (`m = v = 0;`), and the loop stores 0
-  (UnkStruct_020ee5b0::func_ov128_020eeeec, func_ov129_02106a18).
+  (UnkStruct_020ee5b0::ResolveContacts, func_ov129_02106a18).
 - The same zero stored to several stack slots before a loop and loaded back as call arguments -> plain literal `0`
   arguments, made once before the loop, not a local array of zeros; each loop has its own counter and pointer
   (func_02009560).
@@ -564,7 +564,7 @@
   pointer set before it (MBi_ChildCallback).
 - A loop's limit member kept in a register and used after the loop without a load, also over calls -> a local set both
   before the loop and in its step: `for (i = 0, n = mUnk; i < n; i++, n = mUnk)`
-  (UnkStruct_020e6094::func_ov128_020e7c00).
+  (UnkStruct_020e6094::RefreshCellsAndScramble).
 - A loop's shift made once before it and stepped -> `(s32) ((u32) v << 8)` at the call, and the loop end in a local made
   from the pointer (RotatedStrip::UpdateStripVertices).
 - The end of a pointer loop made from the pointer itself (`add r2, r3, #36`) -> a local `end = p + 18` set after the
@@ -817,7 +817,7 @@
   element pointer used for that argument only (UnkStruct_021446e4::func_v15).
 - A call's last address sum made without a copy (`add r0, r0, r7; add r1, r0, #2`, not `mov r1, r0` first) and the value
   moved to r0 after it -> a static inline that takes the address first and the value second and swaps them in its call
-  (UnkStruct_020ee5b0::func_ov128_020efb20, MIi_CpuClear16).
+  (UnkStruct_020ee5b0::WriteTileRow, MIi_CpuClear16).
 - A call that builds a vector and takes the handle and scalars -> an inline helper that builds the vector and calls
   (func_02022890 from UnkStruct_02138bc8::func_v6).
 - Constants loaded into registers and then used in arithmetic that could have been folded (`mov r2, #31`, `sub r2, r2,
@@ -912,7 +912,7 @@
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
   next call takes (index, x, y) in locals before it (UnkStruct_020dbc74::func_ov129_020dc76c,
-  UnkStruct_020e1544::func_ov128_020deb24, func_ov129_020b8c9c).
+  UnkStruct_020e1544::DrawFallers, func_ov129_020b8c9c).
 - A pointer copied before the first of two member stores and stepped between them (`mov r1, r4; ...; add r4, r4, #12;
   str r0, [r1, #8]`) -> a class copy with the steps in it, `*p++ = *q++` (UnkStruct_02160bd4::func_ov054_02161664,
   UnkStruct_02161f04::func_ov054_021617fc).
@@ -925,8 +925,8 @@
   (UnkStruct_020d0f3c::DrawSegments, UnkStruct_020e0b50::func_ov129_020e12d0).
 - Two values loaded together before the first store, each used once -> set each local twice so that the load stays where
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
-  members through inlines so that they are loaded again (UnkStruct_020e1544::func_ov128_020e4e88 and
-  func_ov128_020e0554, where the later `>> 12` values also go into the local that held the first value;
+  members through inlines so that they are loaded again (UnkStruct_020e1544::AdvanceDragThenLaunchOnRelease and
+  AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
   UnkStruct_020f0ae8::func_ov129_020f4128, where `c` and `b` first take the bytes and then have the members subtracted;
   UnkStruct_020f53e4::func_ov129_020f8484, where the reused local is `u32` and the compares cast it;
   UnkStruct_020d3018::func_ov129_020d3638, one pair of locals for all values, the bytes in the last part read by inlines
@@ -977,7 +977,7 @@
 - A two-word pair class whose vtable store comes after the first load of its values -> copy construction from the object
   (`T c(*p)`), not a set of the two members (func_ov000_020a8de8).
 - A temporary's vtable stored first, then each member loaded and stored in turn -> copy construction `T(m)`, not `T(m.x,
-  m.y)`, which loads both first (UnkStruct_020ee5b0::func_ov128_020eeeec).
+  m.y)`, which loads both first (UnkStruct_020ee5b0::ResolveContacts).
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
   object built from the three members adds stack space (func_ov033_02143208).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
@@ -1001,7 +1001,7 @@
   -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
 - `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).
 - Two squared fields loaded after both addresses -> local pointers to the fields
-  (UnkStruct_020e1544::func_ov128_020deda4).
+  (UnkStruct_020e1544::AimFallerAtRandomTarget).
 
 ## Statement Order
 - A zero set apart from other zeros (`mov r8, #0`, not `mov r8, rX`), or a store after a conditional -> that statement
@@ -1028,7 +1028,7 @@
 - A difference's two loads before another value's compare and its `sub` after it -> the difference in a local first,
   then the other value, then the abs inline in the test (func_ov019_02135ff4).
 - Two shifts and their two masks interleaved -> each shift with its mask (`s = y >> 12; t = s & 15;`) before the next
-  pair's mask, a const local for the one used again (func_ov128_020eecac).
+  pair's mask, a const local for the one used again (IsPointSolid).
 - Several table loads at the head of a function with registers that fit only in another order -> the pointers of the
   loop read first (each indexed by the same value), then the four values (two of them shifted where they are read), then
   the sums of one axis complete, then the other axis (func_ov000_0209b040).
