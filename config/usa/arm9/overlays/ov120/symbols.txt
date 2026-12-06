@@ -1,5 +1,5 @@
-_ZN8ITestKuiD1Ev kind:function(arm,size=0x88) addr:0x0218c7c0
-_ZN8ITestKuiD0Ev kind:function(arm,size=0x90) addr:0x0218c848
+_ZN8ITestKuiD1Ev kind:function(arm,size=0x88) addr:0x0218c7c0 weak
+_ZN8ITestKuiD0Ev kind:function(arm,size=0x90) addr:0x0218c848 weak
 _ZN8ITestKui25TryClaimContactFromPlayerEP18UnkStruct_020a4820S1_ kind:function(arm,size=0x8) addr:0x0218c8d8
 _ZN8ITestKui7ReleaseEv kind:function(arm,size=0x4c) addr:0x0218c8e0
 _ZN8ITestKui18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x0218c92c
@@ -40,7 +40,7 @@ _Z19func_ov120_0218d9dcv kind:function(arm,size=0x54) addr:0x0218d9dc
 _Z19func_ov120_0218da30v kind:function(arm,size=0x54) addr:0x0218da30
 _Z19func_ov120_0218da84v kind:function(arm,size=0x54) addr:0x0218da84
 _Z19func_ov120_0218dad8v kind:function(arm,size=0x54) addr:0x0218dad8
-__arraydtor$3547 kind:function(arm,size=0x24) addr:0x0218db2c
+__arraydtor$3664 kind:function(arm,size=0x24) addr:0x0218db2c local
 data_ov120_0218db50 kind:data(any) addr:0x0218db50
 data_ov120_0218db6c kind:data(any) addr:0x0218db6c
 data_ov120_0218db88 kind:data(any) addr:0x0218db88
@@ -53,15 +53,15 @@ gShortEaseTable kind:data(any) addr:0x0218dc30
 @6501 kind:data(any) addr:0x0218dc68 local
 gMediumEaseTable kind:data(any) addr:0x0218dca8
 gLongEaseTable kind:data(any) addr:0x0218dd08
-__sinit_ov120_0218dde8 kind:function(arm,size=0x50) addr:0x0218dde8
-.p__sinit_ov120_0218dde8 kind:data(word) addr:0x0218de38
+__sinit_code_0218c7c0_ov120.cpp kind:function(arm,size=0x50) addr:0x0218dde8 local
+.p__sinit_code_0218c7c0_ov120.cpp kind:data(word) addr:0x0218de38 local
 gLastUpdateStamp kind:data(any) addr:0x0218de40
-data_ov120_0218de44 kind:data(any) addr:0x0218de44
-gComputeLinearRetract2Func kind:data(any) addr:0x0218de4c
-gLookupShortEaseFunc kind:data(any) addr:0x0218de54
-gLookupLongEaseFunc kind:data(any) addr:0x0218de5c
-gLookupMediumEaseFunc kind:data(any) addr:0x0218de64
-gLookupShortEaseReversedFunc kind:data(any) addr:0x0218de6c
+@3491 kind:data(any) addr:0x0218de44 local
+@3487 kind:data(any) addr:0x0218de4c local
+@3480 kind:data(any) addr:0x0218de54 local
+@3482 kind:data(any) addr:0x0218de5c local
+@3478 kind:data(any) addr:0x0218de64 local
+@3489 kind:data(any) addr:0x0218de6c local
 data_ov120_0218de74 kind:data(any) addr:0x0218de74 ambiguous
 data_ov120_0218de80 kind:data(any) addr:0x0218de80
 data_ov120_0218de8c kind:data(any) addr:0x0218de8c
@@ -73,8 +73,8 @@ data_ov120_0218dec8 kind:data(any) addr:0x0218dec8 ambiguous
 v2$6300 kind:data(any) addr:0x0218ded4 local
 v1$6297 kind:data(any) addr:0x0218def8 local
 _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c
-data_ov120_0218e040 kind:bss addr:0x0218e040
-data_ov120_0218e044 kind:bss addr:0x0218e044
-data_ov120_0218e048 kind:bss addr:0x0218e048
-data_ov120_0218e04c kind:bss addr:0x0218e04c
-gGroups kind:bss addr:0x0218e058
+data_ov120_0218e040 kind:bss(size=0x1) addr:0x0218e040
+_ZGVv2$3485 kind:bss addr:0x0218e044 local
+_ZGVv1$3476 kind:bss addr:0x0218e048 local
+@3565 kind:bss addr:0x0218e04c local
+gGroups kind:bss(size=0xa8) addr:0x0218e058

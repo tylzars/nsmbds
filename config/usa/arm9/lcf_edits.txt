@@ -4301,7 +4301,6 @@ alias func_ov120_0218d9dc _Z19func_ov120_0218d9dcv 0
 alias func_ov120_0218da30 _Z19func_ov120_0218da30v 0
 alias func_ov120_0218da84 _Z19func_ov120_0218da84v 0
 alias func_ov120_0218dad8 _Z19func_ov120_0218dad8v 0
-alias func_ov120_0218db2c __arraydtor$3547 0
 
 alias func_ov110_021899e0 _ZN4WAwaD1Ev 0
 alias func_ov110_02189a80 _ZN4WAwaD0Ev 0

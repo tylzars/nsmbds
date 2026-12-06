@@ -93,7 +93,6 @@ extern const s16 gLongEaseTable[112];
 void StartShakeOnMatchingSlots(s32 a, u8 b);
 void func_ov054_021646e0(s32 a, s32 b);
 
-extern Unk0218df24Fn data_ov120_0218de44;
 extern Unk0218df24Fn gComputeLinearRetract2Func;
 extern Unk0218df24Fn gLookupShortEaseFunc;
 extern Unk0218df24Fn gLookupLongEaseFunc;
