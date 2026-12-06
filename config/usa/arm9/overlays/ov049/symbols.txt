@@ -34,7 +34,7 @@ _ZN18UnkStruct_0214800424ResolveContactWithPlayerEP18UnkStruct_020a4820P18UnkStr
 _Z19func_ov049_02147d38P18UnkStruct_020a4820S0_ kind:function(arm,size=0x38) addr:0x02147d38
 _ZN18UnkStruct_0214800418AdvanceCurrentFuncEi kind:function(arm,size=0x34) addr:0x02147d70
 _ZN18UnkStruct_0214800414SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xd4) addr:0x02147da4
-_ZN18UnkStruct_0214800419func_ov049_02147e78Ev kind:function(arm,size=0x30) addr:0x02147e78
+_ZN18UnkStruct_0214800428FlushBufferAndDrawAtPositionEv kind:function(arm,size=0x30) addr:0x02147e78
 _ZN18UnkStruct_0214800419func_ov049_02147ea8Ev kind:function(arm,size=0x4) addr:0x02147ea8
 _ZN18UnkStruct_0214800426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x18) addr:0x02147eac
 _Z19func_ov049_02147ec4v kind:function(arm,size=0x18) addr:0x02147ec4

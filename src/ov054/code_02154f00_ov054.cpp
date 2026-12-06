@@ -352,7 +352,7 @@ void JumpStep::func_ov054_0215545c(void *a) {
     mUnk_3f4.mUnk_04.mPtrUser = a;
 }
 
-void func_ov054_021553b8(NNSG3dRS *a) {
+void WriteJumpStepNodeScale(NNSG3dRS *a) {
     if (a->mC[1] == 1) {
         JumpStep *v1 = (JumpStep *) a->mRenderObj->mPtrUser;
         if (v1 != 0) {
@@ -373,7 +373,7 @@ void func_ov054_021553b8(NNSG3dRS *a) {
     }
 }
 
-void JumpStep::func_ov054_02155390(NNSG3dSbcCallBackFunc a) {
+void JumpStep::SetRenderObjectCallback(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
@@ -385,7 +385,7 @@ s32 JumpStep::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
-    func_ov054_02155390(func_ov054_021553b8);
+    SetRenderObjectCallback(WriteJumpStepNodeScale);
     func_ov054_0215545c(this);
     mUnk_3e9 = 1;
     u32 v1 = mUnk_08;

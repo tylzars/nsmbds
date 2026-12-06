@@ -19,4 +19,3 @@ struct Unk0214e308B {
 
 UnkStruct_0201325c *CreateWithMaskedParam(UnkStruct_02039208 *pos, u32 param);
 BOOL LoadTogezoPaipoAndShellFiles(void);
-

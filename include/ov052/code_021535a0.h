@@ -6,7 +6,7 @@
 struct Unk02022cb4;
 class Unk02044cc8;
 
-void func_ov052_021535a0(void);
+void InitMainScreenLoadOverlaysAndFiles(void);
 u8 func_ov052_02153a64(void);
 u8 func_ov052_02153a80(void);
 u8 func_ov052_02153a9c(void);

@@ -11,4 +11,3 @@ struct Unk02110b60A {
 };
 
 extern const s32 data_ov010_0212278c[];
-

@@ -10,4 +10,3 @@ struct Unk0210c640A {
     /* 0a */ s16 mUnk_0a;
     /* 0c */ s16 mUnk_0c;
 };
-

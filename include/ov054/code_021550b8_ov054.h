@@ -9,6 +9,6 @@ extern Unk0216d168Fn data_ov054_02171750;
 extern Unk0216d168Fn data_ov054_02171758;
 extern Unk0216d298Fn data_ov054_02171760;
 
-void func_ov054_021553b8(NNSG3dRS *a);
+void WriteJumpStepNodeScale(NNSG3dRS *a);
 void func_ov054_02155d78(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
 JumpStep *func_ov054_02155ea4(void);

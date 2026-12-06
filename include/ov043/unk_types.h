@@ -35,7 +35,7 @@ public:
     virtual s32 TryCreateModelsOrLocateTex();
     virtual BOOL AdvanceNormalState();
     BOOL func_ov043_021481bc(s32 a);
-    void func_ov043_02147344();
+    void RefreshNodePosition();
     BOOL AdvanceCurrentFunc(s32 a);
     BOOL func_ov043_02147598(s32 a);
     BOOL func_ov043_02147684(s32 a);
@@ -54,7 +54,7 @@ public:
     /* 8bc */ UnkStruct_02018f28 mUnk_8bc;
     /* 8d4 */ u8 pad_8d4[8];
     /* 8dc */ UnkStruct_02147050 mUnk_8dc;
-    /* 994 */ UnkStruct_02039208 mUnk_994;
+    /* 994 */ UnkStruct_02039208 mNodePosition;
     /* 9a4 */ s32 mUnk_9a4;
     /* 9a8 */ s32 mUnk_9a8;
     /* 9ac */ s32 mUnk_9ac;

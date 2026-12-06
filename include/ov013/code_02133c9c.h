@@ -10,4 +10,3 @@ struct Unk0213b4c8 {
 struct Unk0213b40c {
     /* 00 */ s32 mUnk_00[2];
 };
-

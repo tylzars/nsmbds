@@ -66,28 +66,28 @@ public:
     virtual void NotifyEndRequested();
 
     void func_ov052_02153760();
-    void func_ov052_02153780();
+    void WriteSubBg2Tiles();
     void func_ov052_0215459c();
     void func_ov052_02154698();
     void func_ov052_021546d0();
-    void func_ov052_0215476c();
+    void AdvanceSelectedEntryByInput();
     void func_ov052_021549f8();
     void func_ov052_02154a24();
-    void func_ov052_02154a60();
+    void ResetBgScreensAndState();
     void func_ov052_02154af4();
     void func_ov052_02154b64();
     void func_ov052_02154bb4();
     void func_ov052_02154c34();
     void func_ov052_02154c68();
-    void func_ov052_02154c9c();
+    void AdvanceRowLevelsAndSelectedRow();
     void func_ov052_0215515c();
     void func_ov052_02155178();
     void func_ov052_021551e4();
     void func_ov052_02155210();
     void func_ov052_021554dc();
-    void func_ov052_02155ba8();
+    void LoadBgScreenFiles();
     void func_ov052_02155c9c();
-    void func_ov052_02155cf8();
+    void LoadBgAndObjCharFiles();
 
     void func_ov052_021539c8();
     void func_ov052_02153a1c();
@@ -105,17 +105,17 @@ public:
     void func_ov052_02153d38();
     void func_ov052_02153d44();
     void func_ov052_02153d50();
-    void func_ov052_02153d5c();
+    void DrawRowsAndButtons();
     void func_ov052_02154220();
     void func_ov052_0215422c();
     void func_ov052_02154238();
     void func_ov052_02154244();
-    void func_ov052_021544a0();
+    void AdvanceEaseOffsetAndRestoreSubBg1();
     void func_ov052_0215454c();
     void func_ov052_02155b00();
 
-    /* 064 */ u8 mUnk_64;
-    /* 065 */ u8 mUnk_65;
+    /* 064 */ u8 mState;
+    /* 065 */ u8 mSelectedRow;
     /* 066 */ s8 mUnk_66;
     /* 067 */ u8 pad_067[0x1];
     /* 068 */ u8 mUnk_68;
@@ -123,8 +123,8 @@ public:
     /* 06c */ s32 mUnk_6c;
     /* 070 */ Unk02003bf8B *mUnk_70;
     /* 074 */ UnkStruct_02017768 mUnk_74;
-    /* 124 */ void *mUnk_124;
-    /* 128 */ s32 mUnk_128;
+    /* 124 */ void *mSubBg1ScreenData;
+    /* 128 */ s32 mSubBg1ScreenSize;
     /* 12c */ UnkStruct_020391e8 mUnk_12c;
     /* 138 */ UnkStruct_020391e8 mUnk_138;
     /* 144 */ s16 mUnk_144;
@@ -186,14 +186,13 @@ public:
 
 typedef void (UnkStruct_021570b0::*Unk021570b0Fn)();
 
-struct UnkStruct_0215ca6c {
-    UnkStruct_0215ca6c() : mUnk_00(0), mUnk_08(0), mUnk_10(0), mUnk_18(0) {}
-    UnkStruct_0215ca6c(Unk021570b0Fn a, Unk021570b0Fn b, Unk021570b0Fn c)
-        : mUnk_00(a), mUnk_08(b), mUnk_10(c), mUnk_18(0) {}
+struct Page {
+    Page() : mEnterFunc(0), mHandlerFunc(0), mDrawFunc(0), mUnk_18(0) {}
+    Page(Unk021570b0Fn a, Unk021570b0Fn b, Unk021570b0Fn c) : mEnterFunc(a), mHandlerFunc(b), mDrawFunc(c), mUnk_18(0) {}
 
-    /* 00 */ Unk021570b0Fn mUnk_00;
-    /* 08 */ Unk021570b0Fn mUnk_08;
-    /* 10 */ Unk021570b0Fn mUnk_10;
+    /* 00 */ Unk021570b0Fn mEnterFunc;
+    /* 08 */ Unk021570b0Fn mHandlerFunc;
+    /* 10 */ Unk021570b0Fn mDrawFunc;
     /* 18 */ s32 mUnk_18;
 };
 
@@ -214,19 +213,19 @@ public:
     void func_ov052_02157cd8();
     void func_ov052_02157e84();
     void func_ov052_02157ee4();
-    void func_ov052_02157f24();
-    void func_ov052_021582b8();
+    void AdvanceFourthPage();
+    void EnterFourthPage();
     void func_ov052_02158398();
-    void func_ov052_021583d8();
-    void func_ov052_021585e4();
+    void AdvanceThirdPage();
+    void EnterThirdPage();
     void func_ov052_0215867c();
-    void func_ov052_021586bc();
-    void func_ov052_021588c0();
+    void AdvanceSecondPage();
+    void EnterSecondPage();
     void func_ov052_021589dc();
-    void func_ov052_021589e0();
-    void func_ov052_02158bf0();
-    void func_ov052_02158d24(UnkStruct_0215ca6c *a);
-    void func_ov052_02158de4(UnkStruct_0215ca6c *a, s32 b, s32 c);
+    void AdvanceInitialPage();
+    void EnterInitialPage();
+    void SetPage(Page *a);
+    void RequestPageAndStartTimer(Page *a, s32 b, s32 c);
 
     void func_ov052_02157698();
     void func_ov052_02157454(s32 a);
@@ -243,9 +242,9 @@ public:
     /* 64 */ UnkStruct_02157190 mUnk_64[3];
     /* dc */ UnkStruct_02159464 mUnk_dc[2];
     /* 134 */ UnkStruct_02157190 *mUnk_134[3];
-    /* 140 */ UnkStruct_0215ca6c mUnk_140;
-    /* 15c */ UnkStruct_0215ca6c *mUnk_15c;
-    /* 160 */ s32 mUnk_160;
+    /* 140 */ Page mPage;
+    /* 15c */ Page *mNextPage;
+    /* 160 */ s32 mNextPageTimer;
     /* 164 */ s32 mUnk_164;
     /* 168 */ s32 mUnk_168;
     /* 16c */ s32 mUnk_16c;
@@ -458,11 +457,11 @@ extern u8 data_ov052_0215c888;
 
 extern u8 data_ov052_0215c88c;
 
-extern u8 data_ov052_0215c890;
+extern u8 gSelectedEntry;
 
 extern u8 data_ov052_0215c894;
 
-extern u8 data_ov052_0215c898;
+extern u8 gUsedEntryMask;
 
 extern const u8 data_ov052_0215aee4[4];
 extern const u8 data_ov052_0215aee8[4];
@@ -471,14 +470,14 @@ extern const u8 data_ov052_0215af18[4];
 extern const u8 data_ov052_0215af1c[8];
 extern const s32 data_ov052_0215af24[3];
 
-extern UnkStruct_0215ca6c data_ov052_0215ca6c;
-extern UnkStruct_0215ca6c data_ov052_0215ca88;
-extern UnkStruct_0215ca6c data_ov052_0215caa4;
-extern UnkStruct_0215ca6c data_ov052_0215cac0;
-extern UnkStruct_0215ca6c data_ov052_0215cadc;
-extern UnkStruct_0215ca6c data_ov052_0215caf8;
-extern UnkStruct_0215ca6c data_ov052_0215cb14;
-extern UnkStruct_0215ca6c data_ov052_0215cb30;
+extern Page gSecondPage;
+extern Page data_ov052_0215ca88;
+extern Page gThirdPage;
+extern Page gFourthPage;
+extern Page data_ov052_0215cadc;
+extern Page data_ov052_0215caf8;
+extern Page data_ov052_0215cb14;
+extern Page gInitialPage;
 extern const u16 data_ov052_0215aef4[6];
 extern const u16 data_ov052_0215af00[6];
 extern const u32 data_ov052_0215af0c[3];

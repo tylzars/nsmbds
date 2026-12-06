@@ -26,7 +26,7 @@ extern u8 data_020391e8[];
 
 extern "C" {
 void func_0202337c(u32 a);
-void func_ov052_021535a0(void);
+void InitMainScreenLoadOverlaysAndFiles(void);
 }
 
 class UnkStruct_02003070 {

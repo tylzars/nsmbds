@@ -74,7 +74,7 @@ public:
     void func_ov049_02147d08();
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02148004Fn a, s32 b);
-    void func_ov049_02147e78();
+    void FlushBufferAndDrawAtPosition();
     void func_ov049_02147ea8();
 
     /* 3f4 */ UnkStruct_020030e8 mUnk_3f4[3];

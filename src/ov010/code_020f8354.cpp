@@ -12,7 +12,10 @@
 #include "registers.h"
 
 const u8 data_ov010_02122630[8] = {0x45, 0, 0, 0, 0x41, 1, 0, 0};
-const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0}, {0x8500, 0x5a00, -16384, 6, 0}, {0x7200, 0x3800, 0x4000, 8, 0}, {0x7200, 0x4800, -16384, 8, 0}};
+const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
+                                     {0x8500, 0x5a00, -16384, 6, 0},
+                                     {0x7200, 0x3800, 0x4000, 8, 0},
+                                     {0x7200, 0x4800, -16384, 8, 0}};
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
@@ -55,7 +58,6 @@ static inline Unk02127324Fn func_ov010_02127450_inline() {
 static inline Unk02127324Fn func_ov010_02127448_inline() {
     return &SegmentChain::AdvanceAngleToUpright;
 }
-
 
 void NinePartQuad::SetupTexParams() {
     UnkStruct_02018b68 *holder;

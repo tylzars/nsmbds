@@ -402,7 +402,6 @@ void Dossy::func_ov047_02146f74() {
     mUnk_598[1].func_0201b8c0(v1, v2);
 }
 
-
 void UnkStruct_02148298::UpdateSpeedAndVelocity(s32 *a) {
     s32 v1 = 0x1000;
     if (a != 0) {

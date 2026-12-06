@@ -76,7 +76,7 @@ public:
     virtual void NudgeUpHeavy();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
-    void func_ov054_02155390(NNSG3dSbcCallBackFunc a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
     void func_ov054_0215545c(void *a);
     BOOL func_ov054_02155520();
     BOOL func_ov054_021556c4();

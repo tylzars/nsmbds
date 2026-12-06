@@ -32,7 +32,7 @@ void func_020037e4(s32 param_0) {
     func_02009510((u32) SDK_OVERLAY_OV011_ID);
     func_02009510((u32) SDK_OVERLAY_OV010_ID);
     func_02009510((u32) SDK_OVERLAY_OV052_ID);
-    func_ov052_021535a0();
+    InitMainScreenLoadOverlaysAndFiles();
     func_020125c4();
     func_02011c64();
     func_020090f8(5);
