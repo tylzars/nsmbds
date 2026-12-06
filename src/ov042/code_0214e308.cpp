@@ -1158,7 +1158,7 @@ void UnkStruct_021526e0::ResolveContactWithPlayer(UnkStruct_020a4820 *ownCollide
         Unk021526e0Fn upsideDownFunc = func_ov042_0214e308_inline9();
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
-            if (func_ov000_020a0048((UnkStruct_020a0048 *) otherObject) != 0) {
+            if (func_ov000_020a0048((UnkStruct_021284e8 *) otherObject) != 0) {
                 return;
             }
             StartSlideFromStriker(otherObject);

@@ -118,7 +118,7 @@ BOOL UnkStruct_0216d168::func_ov054_02155be0() {
         }
     }
     if (mUnk_500 == 0 && mUnk_506 == 0 && mUnk_505 == 0 && (u16) (mUnk_120.mUnk_a0 & 1) != 0) {
-        if (func_ov000_020a0048((UnkStruct_020a0048 *) func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120)) != 0) {
+        if (func_ov000_020a0048(func_ov000_020a3d68((UnkStruct_020a4820 *) &mUnk_120)) != 0) {
             mUnk_120.mUnk_14.mUnk_18 = 0;
             SetCurrentFunc(&data_ov054_02171758);
         }

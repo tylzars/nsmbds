@@ -580,8 +580,8 @@ void UnkStruct_020986e0::StopBeingCarried() {
     mUnk_2c6 &= 0xfffe;
 }
 
-BOOL UnkStruct_020986e0::func_ov000_020a0048(UnkStruct_020a0048 *a) {
-    if (!a->func_v31(this)) {
+BOOL UnkStruct_020986e0::func_ov000_020a0048(UnkStruct_021284e8 *a) {
+    if (!a->TryCarryObject((UnkStruct_021284e8 *) this)) {
         return FALSE;
     }
     mUnk_11e = a->mUnk_11e;

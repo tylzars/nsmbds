@@ -667,7 +667,7 @@ void Bombhei::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, UnkStruct_0
         }
     }
 hit: {
-    if (func_ov000_020a0048((UnkStruct_020a0048 *) other) != 0) {
+    if (func_ov000_020a0048((UnkStruct_021284e8 *) other) != 0) {
         return;
     }
     mUnk_2bd = contactSide;

@@ -568,7 +568,7 @@ miss: {
     if (e5 == 0) {
         return;
     }
-    if (func_ov000_020a0048((UnkStruct_020a0048 *) b) != 0) {
+    if (func_ov000_020a0048((UnkStruct_021284e8 *) b) != 0) {
         return;
     }
     UnkStruct_020986e0::StartSlideFromStriker(b);

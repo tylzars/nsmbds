@@ -209,7 +209,7 @@ public:
     u32 func_ov000_0209a0f4(s32 a, s32 b, s32 c);
     BOOL func_ov000_0209adb0(u32 a);
     BOOL func_ov000_0209ff98();
-    BOOL func_ov000_020a0048(UnkStruct_020a0048 *a);
+    BOOL func_ov000_020a0048(UnkStruct_021284e8 *a);
     void func_ov000_020a01b4();
     void func_ov000_020a020c();
     u8 func_ov000_020a0444(UnkStruct_020986e0 *a);

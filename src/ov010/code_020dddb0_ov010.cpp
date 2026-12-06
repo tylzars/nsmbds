@@ -868,7 +868,7 @@ void UnkStruct_021261d4::ResolveContactWithPlayer(UnkStruct_020a4820 *collider, 
         return;
     }
     if (func_ov010_020de3a8_inline(&mCurrentFunc, func_ov010_0212611c_inline()) != 0) {
-        if (func_ov000_020a0048((UnkStruct_020a0048 *) other) != 0) {
+        if (func_ov000_020a0048((UnkStruct_021284e8 *) other) != 0) {
             return;
         }
         StartSlideFromStriker(other);
