@@ -301,7 +301,7 @@ UnkStruct_020dbc74 *func_ov129_020deec4(void) {
     return new UnkStruct_020dbc74();
 }
 
-s32 UnkStruct_020dbc74::func_v0() {
+s32 UnkStruct_020dbc74::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -359,7 +359,7 @@ s32 UnkStruct_020dbc74::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020dbc74::func_v6() {
+s32 UnkStruct_020dbc74::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     (this->*gMultiGameStateAdvanceFuncs[mState])();
     mCounterGroup.AdvanceBlinkingAndOffsetMove();
@@ -373,7 +373,7 @@ s32 UnkStruct_020dbc74::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020dbc74::func_v9() {
+s32 UnkStruct_020dbc74::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     mCounterGroup.DrawEntriesAndCounters();
     DrawAlternatingEntryNearEnd();

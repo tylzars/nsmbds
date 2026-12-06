@@ -151,7 +151,7 @@ BOOL UnkStruct_0216d3c8::func_ov054_02156890() {
     return 1;
 }
 
-s32 UnkStruct_0216d3c8::func_v0() {
+s32 UnkStruct_0216d3c8::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mUnk_404 = v1 & 0xf;
     mUnk_400 = (v1 >> 4) & 0xf;
@@ -183,7 +183,7 @@ s32 UnkStruct_0216d3c8::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_0216d3c8::func_v20() {
+BOOL UnkStruct_0216d3c8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_418 == 0) {
         func_ov000_0209adb0(0);

@@ -15,11 +15,11 @@ class UnkStruct_021284e8;
 class UnkStruct_02126428 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02126428() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceToTarget(s32 a);
     BOOL AdvanceReverseFlipSequence();
     BOOL AdvanceFacingMove();
@@ -33,7 +33,7 @@ public:
     BOOL TrySetVelocityY(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02126428Fn a, s32 b);
-    virtual BOOL func_v23();
+    virtual BOOL AdvanceDefeatedFlightState();
     virtual void func_v49();
     virtual void func_v56();
     virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);

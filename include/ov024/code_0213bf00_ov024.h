@@ -21,12 +21,12 @@ class UnkStruct_0213f470 : public UnkStruct_020cee34 {
 public:
     UnkStruct_0213f470() {}
     virtual ~UnkStruct_0213f470() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v44();
     virtual void func_v49();
     virtual void func_v50();

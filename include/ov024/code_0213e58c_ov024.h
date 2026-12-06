@@ -17,12 +17,12 @@ class UnkStruct_0213f93c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213f93c() {}
     virtual ~UnkStruct_0213f93c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
     virtual void func_v51();
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov024_0213ecc0();

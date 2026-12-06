@@ -406,8 +406,8 @@ void SegmentChain::SetParamsFromLowBits() {
     }
 }
 
-s32 CarryingSegmentChain::func_v0() {
-    if (SegmentChain::func_v0() == 0) {
+s32 CarryingSegmentChain::TryInitOnCreate() {
+    if (SegmentChain::TryInitOnCreate() == 0) {
         return 0;
     }
     s32 v1 = ((u8) (data_0208b168[0]->mUnk_02 & 8) != 0) ? 0x1e0 : 0x260;
@@ -426,12 +426,12 @@ static inline Unk02127324Fn func_ov010_020f855c_inline() {
     return &SegmentChain::AdvanceAngleToUpright;
 }
 
-BOOL CarryingSegmentChain::func_v20() {
+BOOL CarryingSegmentChain::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
     AdvanceCurrentFunc(0);
-    return SegmentChain::func_v20();
+    return SegmentChain::AdvanceNormalState();
 }
 
 inline CarryingSegmentChain::~CarryingSegmentChain() {}

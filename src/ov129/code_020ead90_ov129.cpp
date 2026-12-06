@@ -163,7 +163,7 @@ Unk020ead90Fn gMultiPairCardStateAdvanceFuncs[7] = {func_ov129_020eb55c_inline()
                                                     func_ov129_020eb320_inline(), func_ov129_020eb290_inline(),
                                                     func_ov129_020eb180_inline()};
 
-s32 UnkStruct_020ead90::func_v0() {
+s32 UnkStruct_020ead90::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
     void *objectChars = func_020087f0(52500);
@@ -188,7 +188,7 @@ s32 UnkStruct_020ead90::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ead90::func_v6() {
+s32 UnkStruct_020ead90::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     (this->*gMultiPairStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
@@ -197,7 +197,7 @@ s32 UnkStruct_020ead90::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ead90::func_v9() {
+s32 UnkStruct_020ead90::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     mUnk_c0.ResetView();
     mEntriesAndCounters.DrawEntriesAndCounters();

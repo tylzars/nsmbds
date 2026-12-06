@@ -44,9 +44,9 @@ class UnkStruct_ov123_0218c7c0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov123_0218c7c0() {}
     virtual ~UnkStruct_ov123_0218c7c0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 TryCreateModelsOrLocateTex();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov123_0218cb5c();
     BOOL func_ov123_0218cbbc();
@@ -119,11 +119,11 @@ class UnkStruct_0218f564 : public UnkStruct_0218f678 {
 public:
     UnkStruct_0218f564() {}
     virtual ~UnkStruct_0218f564() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
     BOOL func_ov123_0218deb8();
     BOOL func_ov123_0218df24();
     BOOL func_ov123_0218e09c();

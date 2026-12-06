@@ -29,7 +29,7 @@ const s32 gPartVelocityXPairs[8] = {-0x7000, 0x7000, -0x6000, 0x6000, -0x6800, 0
 const s32 gVelocityXPerCallBySide[2] = {0x100, -0x100};
 Unk02151d88Fn gAdvanceCreateOrBreakApartFunc = &UnkStruct_02151d88::AdvanceCreateOrBreakApart;
 Unk0204c9a4W data_ov042_02151d74 = {{func_ov042_02149228, 0xf8, 0x24}, func_ov042_02148a68};
-Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::func_v23;
+Unk02151d88Fn data_ov042_02152818 = &UnkStruct_02151d88::AdvanceDefeatedFlightState;
 const s32 gPartVelocityYTable[4] = {0x4000, 0x3800, 0x3000, 0x4800};
 
 UnkStruct_0201325c *func_ov042_02149228() {
@@ -277,7 +277,7 @@ BOOL UnkStruct_02151d88::AdvanceCreateOrBreakApart() {
     return 1;
 }
 
-BOOL UnkStruct_02151d88::func_v23() {
+BOOL UnkStruct_02151d88::AdvanceDefeatedFlightState() {
     s32 tileRow;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -381,7 +381,7 @@ BOOL UnkStruct_02151d88::func_v23() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::func_v15() {
+s32 UnkStruct_02151d88::TryCreateModelsOrLocateTex() {
     if (mKind == 0) {
         void *modelFile = func_02009cb4(0x58d);
         void *nsbcaFile = func_02009cb4(0x58c);
@@ -405,7 +405,7 @@ s32 UnkStruct_02151d88::func_v15() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::func_v0() {
+s32 UnkStruct_02151d88::TryInitOnCreate() {
     if (mUnk_0c == 248) {
         mKind = 1;
     } else {
@@ -502,7 +502,7 @@ s32 UnkStruct_02151d88::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::func_v6() {
+s32 UnkStruct_02151d88::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     AdvancePulseScale();
     mBounds.func_ov000_020ab2cc();
@@ -515,7 +515,7 @@ s32 UnkStruct_02151d88::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_02151d88::func_v9() {
+s32 UnkStruct_02151d88::DrawObject() {
     UnkStruct_020391f8 angles = mUnk_9c;
     UnkStruct_02039208 drawPos(mUnk_5c);
     UnkStruct_02039208 drawScale(mScale);
@@ -597,9 +597,9 @@ s32 UnkStruct_02151d88::func_v9() {
     return 1;
 }
 
-void UnkStruct_02151d88::func_v12() {}
+void UnkStruct_02151d88::NotifyEndRequested() {}
 
-s32 UnkStruct_02151d88::func_v3() {
+s32 UnkStruct_02151d88::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }

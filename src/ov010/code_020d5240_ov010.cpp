@@ -71,7 +71,7 @@ BOOL UnkStruct_020d5240::func_ov010_020d561c(u8 slot) {
     return 1;
 }
 
-s32 UnkStruct_020d5240::func_v0() {
+s32 UnkStruct_020d5240::TryInitOnCreate() {
     u32 v2;
     u32 initWord = mUnk_08;
     v2 = (initWord >> 4) & 3;
@@ -130,7 +130,7 @@ s32 UnkStruct_020d5240::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020d5240::func_v6() {
+s32 UnkStruct_020d5240::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(mCurrentFuncSlot);
     if (mInList != 0) {
         mBounds.func_ov000_020ab2cc();
@@ -145,13 +145,13 @@ s32 UnkStruct_020d5240::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020d5240::func_v9() {
+s32 UnkStruct_020d5240::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020d5240::func_v12() {}
+void UnkStruct_020d5240::NotifyEndRequested() {}
 
-s32 UnkStruct_020d5240::func_v3() {
+s32 UnkStruct_020d5240::Release() {
     if (mInList != 0) {
         mBounds.func_ov000_020ab350();
     }

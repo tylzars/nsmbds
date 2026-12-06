@@ -19,7 +19,7 @@ UnkStruct_0201325c *func_ov009_020d8fb4(void) {
 
 const s32 data_ov009_020d9928[2] = {0xb1d9c, 0x130d9c};
 
-s32 UnkStruct_020d8c50::func_v0() {
+s32 UnkStruct_020d8c50::TryInitOnCreate() {
     return func_v13(0x80, data_0208b720);
 }
 
@@ -34,7 +34,7 @@ void func_ov009_020d8f1c(UnkStruct_020d8c50 *a) {
     a->mUnk_1cc = NULL;
 }
 
-s32 UnkStruct_020d8c50::func_v15() {
+s32 UnkStruct_020d8c50::TryCreateModelsOrLocateTex() {
     if (mUnk_08 == 0) {
         void *v1 = func_02009cb4(0x5c7);
         void *v2 = func_02009cb4(0x5c6);
@@ -51,13 +51,13 @@ s32 UnkStruct_020d8c50::func_v15() {
     return TRUE;
 }
 
-s32 UnkStruct_020d8c50::func_v3() {
+s32 UnkStruct_020d8c50::Release() {
     return TRUE;
 }
 
-void UnkStruct_020d8c50::func_v12() {}
+void UnkStruct_020d8c50::NotifyEndRequested() {}
 
-s32 UnkStruct_020d8c50::func_v9() {
+s32 UnkStruct_020d8c50::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     v1.x = v1.x - mCreator->mUnk_044;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
@@ -66,7 +66,7 @@ s32 UnkStruct_020d8c50::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_020d8c50::func_v6() {
+s32 UnkStruct_020d8c50::AdvanceOnExecute() {
     UnkStruct_020cc4ec v1 = mCreator->mUnk_0ec;
     if (v1.mUnk_00 == 0) {
         mUnk_5c.z = -0xc8000;

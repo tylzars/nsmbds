@@ -63,7 +63,7 @@ UnkStruct_020f07e4 *func_ov129_020f09f4(void) {
     return new UnkStruct_020f07e4();
 }
 
-s32 UnkStruct_020f07e4::func_v0() {
+s32 UnkStruct_020f07e4::TryInitOnCreate() {
     SetScreenGap(32);
     LoadMainBg3();
     LoadSubBg3();
@@ -360,7 +360,7 @@ void UnkStruct_020f07e4::EnterNopState() {
 
 void UnkStruct_020f07e4::NopHandler() {}
 
-s32 UnkStruct_020f07e4::func_v6() {
+s32 UnkStruct_020f07e4::AdvanceOnExecute() {
     (this->*mHandlerFunc)();
     mUnk_984.AdvanceHandlerLightsAndPathModel();
     for (s32 playerIndex = 0; playerIndex < 2; playerIndex++) {
@@ -369,7 +369,7 @@ s32 UnkStruct_020f07e4::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020f07e4::func_v9() {
+s32 UnkStruct_020f07e4::DrawObject() {
     mUnk_c0.ResetView();
     if (func_02043750(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);

@@ -21,7 +21,7 @@ UnkStruct_02124a78 *func_ov010_020d634c(void) {
     return new UnkStruct_02124a78();
 }
 
-s32 UnkStruct_02124a78::func_v0() {
+s32 UnkStruct_02124a78::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     Unk020b7f28B a;
     s32 v2 = v1 & 0xff;

@@ -22,11 +22,11 @@ class UnkStruct_0218def4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218def4() {}
     virtual ~UnkStruct_0218def4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov117_0218c9b0(s32 a);
 
     /* 3f4 */ Unk0218def4Fn mUnk_3f4;
@@ -41,10 +41,10 @@ class UnkStruct_0218e0c4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218e0c4() {}
     virtual ~UnkStruct_0218e0c4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov117_0218d050(s32 a);
     BOOL func_ov117_0218d3b4(s32 a);
     BOOL func_ov117_0218d450(s32 a);

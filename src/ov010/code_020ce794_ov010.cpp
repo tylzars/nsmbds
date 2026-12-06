@@ -17,7 +17,7 @@ void UnkStruct_020ce83c::func_v67() {}
 
 void UnkStruct_020ce83c::RefreshNodePositionsAfterDraw() {}
 
-s32 UnkStruct_020ce83c::func_v9() {
+s32 UnkStruct_020ce83c::DrawObject() {
     UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b = mUnk_9c;
     func_v67();
@@ -48,13 +48,13 @@ UnkStruct_020ce794 *func_ov010_020ce810(void) {
     return new UnkStruct_020ce794();
 }
 
-s32 UnkStruct_020ce794::func_v9() {
+s32 UnkStruct_020ce794::DrawObject() {
     DrawTransientPool();
     NNS_G3dGeFlushBuffer();
     return 1;
 }
 
-s32 UnkStruct_020ce794::func_v6() {
+s32 UnkStruct_020ce794::AdvanceOnExecute() {
     func_01ffded0();
     return 1;
 }

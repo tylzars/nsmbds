@@ -73,8 +73,8 @@ s32 RiderPlatform::AdvanceFallAndEndIfOutOfBounds() {
     return 1;
 }
 
-s32 WavePlatform::func_v0() {
-    if (RiderPlatform::func_v0() == 0) {
+s32 WavePlatform::TryInitOnCreate() {
+    if (RiderPlatform::TryInitOnCreate() == 0) {
         return 0;
     }
     mWaveAngle = 0;
@@ -85,10 +85,10 @@ s32 WavePlatform::func_v0() {
     return 1;
 }
 
-BOOL WavePlatform::func_v20() {
+BOOL WavePlatform::AdvanceNormalState() {
     UpdateAngleFromWave();
     AdvanceSecondCurrentFunc(0);
-    RiderPlatform::func_v20();
+    RiderPlatform::AdvanceNormalState();
     return 1;
 }
 

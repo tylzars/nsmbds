@@ -262,8 +262,8 @@ UnkStruct_0201ff20::UnkStruct_0201ff20() {
     mUnk_11f |= 0x40;
 }
 
-s32 UnkStruct_0201ff20::func_v7() {
-    if (!UnkStruct_020a0edc::func_v7() || data_0208b320 != 0 && mUnk_120 == 0) {
+s32 UnkStruct_0201ff20::TryPassExecuteGate() {
+    if (!UnkStruct_020a0edc::TryPassExecuteGate() || data_0208b320 != 0 && mUnk_120 == 0) {
         return 0;
     }
     return 1;

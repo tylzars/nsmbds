@@ -53,11 +53,11 @@ typedef BOOL (UnkStruct_021270c8::*Unk021270c8Fn)(s32);
 class UnkStruct_021270c8 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021270c8();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v54(UnkStruct_020986e0 *a);
     BOOL AdvanceMoveAndShorten(s32 a);
     BOOL AdvanceEndTimerAlternateOffset(s32 a);

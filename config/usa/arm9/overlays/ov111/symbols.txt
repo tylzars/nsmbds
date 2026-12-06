@@ -1,9 +1,9 @@
 _ZN18UnkStruct_0218a52cD1Ev kind:function(arm,size=0x88) addr:0x021899e0 weak
 _ZN18UnkStruct_0218a52cD0Ev kind:function(arm,size=0x90) addr:0x02189a68 weak
-_ZN18UnkStruct_0218a52c7func_v3Ev kind:function(arm,size=0x24) addr:0x02189af8
-_ZN18UnkStruct_0218a52c7func_v9Ev kind:function(arm,size=0x144) addr:0x02189b1c
-_ZN18UnkStruct_0218a52c8func_v20Ev kind:function(arm,size=0x68) addr:0x02189c60
-_ZN18UnkStruct_0218a52c7func_v0Ev kind:function(arm,size=0x130) addr:0x02189cc8
+_ZN18UnkStruct_0218a52c7ReleaseEv kind:function(arm,size=0x24) addr:0x02189af8
+_ZN18UnkStruct_0218a52c10DrawObjectEv kind:function(arm,size=0x144) addr:0x02189b1c
+_ZN18UnkStruct_0218a52c18AdvanceNormalStateEv kind:function(arm,size=0x68) addr:0x02189c60
+_ZN18UnkStruct_0218a52c15TryInitOnCreateEv kind:function(arm,size=0x130) addr:0x02189cc8
 _ZN18UnkStruct_0218a52c19func_ov111_02189df8Ev kind:function(arm,size=0xa0) addr:0x02189df8
 _ZN18UnkStruct_0218a52c19func_ov111_02189e98Ev kind:function(arm,size=0x28c) addr:0x02189e98
 _ZN18UnkStruct_0218a52c19func_ov111_0218a124Ev kind:function(arm,size=0x3c) addr:0x0218a124

@@ -28,7 +28,7 @@ UnkStruct_020e9b98 *func_ov008_020de0d8(void) {
     return new UnkStruct_020e9b98();
 }
 
-s32 UnkStruct_020e9b98::func_v0() {
+s32 UnkStruct_020e9b98::TryInitOnCreate() {
     data_ov000_020cadb4[0] = 0x1000;
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
@@ -86,7 +86,7 @@ s32 UnkStruct_020e9b98::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e9b98::func_v3() {
+s32 UnkStruct_020e9b98::Release() {
     func_ov008_020e29b4();
     func_02009b64();
     func_0200589c();
@@ -94,15 +94,15 @@ s32 UnkStruct_020e9b98::func_v3() {
     return 1;
 }
 
-void UnkStruct_020e9b98::func_v12() {}
+void UnkStruct_020e9b98::NotifyEndRequested() {}
 
-s32 UnkStruct_020e9b98::func_v9() {
+s32 UnkStruct_020e9b98::DrawObject() {
     func_ov008_020df0d8();
     func_ov008_020e2584();
     return 1;
 }
 
-s32 UnkStruct_020e9b98::func_v6() {
+s32 UnkStruct_020e9b98::AdvanceOnExecute() {
     func_ov008_020df110();
     func_ov008_020e2640();
     return 1;

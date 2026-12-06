@@ -300,7 +300,7 @@ void UnkStruct_02190048::CopyHeightsToControlPoints() {
     } while (segment < segmentsEnd);
 }
 
-s32 UnkStruct_02190048::func_v0() {
+s32 UnkStruct_02190048::TryInitOnCreate() {
     mSegmentsEnd = 0;
     mUnk_3b4 = 1;
     mUnk_5c.z = 0xc0000;
@@ -317,7 +317,7 @@ s32 UnkStruct_02190048::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_02190048::func_v20() {
+BOOL UnkStruct_02190048::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
@@ -330,14 +330,14 @@ BOOL UnkStruct_02190048::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_02190048::func_v9() {
+s32 UnkStruct_02190048::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     DrawVertexStrip(&mBottomCoord, &mUnk_5c, mControlPoints, mControlPointsEnd, mCurvePoints);
     return TRUE;
 }
 
-s32 UnkStruct_02190048::func_v3() {
+s32 UnkStruct_02190048::Release() {
     if (mSegmentsEnd != 0) {
         func_ov118_0218f6a8();
     }

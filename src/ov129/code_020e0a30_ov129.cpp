@@ -85,7 +85,7 @@ void UnkStruct_020e0a30::LoadMainAndSubBg3() {
     func_020087c0(backgroundPalette);
 }
 
-s32 UnkStruct_020e0a30::func_v0() {
+s32 UnkStruct_020e0a30::TryInitOnCreate() {
     LoadMainAndSubBg3();
     void *objChars = func_020087f0(0xd006);
     void *objPalette = func_020087f0(0xd007);
@@ -337,7 +337,7 @@ void UnkStruct_020e0a30::func_ov129_020e3590() {
 
 void UnkStruct_020e0a30::func_ov129_020e358c() {}
 
-s32 UnkStruct_020e0a30::func_v6() {
+s32 UnkStruct_020e0a30::AdvanceOnExecute() {
     data_ov129_02121edc += 2048;
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < gMultiChainCount; i++) {
@@ -352,7 +352,7 @@ s32 UnkStruct_020e0a30::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::func_v9() {
+s32 UnkStruct_020e0a30::DrawObject() {
     mUnk_0f5c.DrawEntriesAndCounters();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xd44)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0xe50)->func_ov129_020bf8f0();
@@ -379,7 +379,7 @@ s32 UnkStruct_020e0a30::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020e0a30::func_v3() {
+s32 UnkStruct_020e0a30::Release() {
     return 1;
 }
 

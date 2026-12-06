@@ -95,9 +95,9 @@ class UnkStruct_020ec240 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020ec240() {}
     virtual ~UnkStruct_020ec240();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void AdvanceTargets();
     void ShowRankAndEnterAdvanceTargets();

@@ -16,11 +16,11 @@ class UnkStruct_ov010_02125228 : public UnkStruct_020986e0 {
 public:
     UnkStruct_ov010_02125228() {}
     virtual ~UnkStruct_ov010_02125228() {}
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual void func_v31();
-    virtual s32 func_v3();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual void AdvanceVisualsAfterMove();
+    virtual s32 Release();
+    virtual BOOL AdvanceNormalState();
     virtual s32 func_v41();
     virtual void func_v54(UnkStruct_020986e0 *a);
     void func_ov010_020d81dc(s32 a, u8 b);

@@ -10,7 +10,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_0218e194::func_v20() {
+BOOL UnkStruct_0218e194::AdvanceNormalState() {
     s32 v1 = mSegmentPos[0].x + 0x50000;
     s32 i;
     if (v1 < data_ov000_020cae60[0][1]) {

@@ -41,8 +41,8 @@ void UnkStruct_0217e228::ComputeWaveValues() {
     } while (v5 < v7);
 }
 
-s32 UnkStruct_0217e348::func_v0() {
-    if (UnkStruct_0217e228::func_v0() == 0) {
+s32 UnkStruct_0217e348::TryInitOnCreate() {
+    if (UnkStruct_0217e228::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mWaveAngle = 0;
@@ -50,8 +50,8 @@ s32 UnkStruct_0217e348::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217e348::func_v20() {
+BOOL UnkStruct_0217e348::AdvanceNormalState() {
     mWaveAngle += 0x200;
     ComputeWaveValues();
-    return UnkStruct_0217e228::func_v20();
+    return UnkStruct_0217e228::AdvanceNormalState();
 }

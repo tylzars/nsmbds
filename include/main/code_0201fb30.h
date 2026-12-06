@@ -13,7 +13,7 @@ class UnkStruct_0201ff20 : public UnkStruct_020a0edc {
 public:
     UnkStruct_0201ff20();
     virtual ~UnkStruct_0201ff20() {}
-    virtual s32 func_v7();
+    virtual s32 TryPassExecuteGate();
 
     /* 120 */ u8 mUnk_120;
 };

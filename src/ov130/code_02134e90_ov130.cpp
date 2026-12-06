@@ -99,7 +99,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 a) {
 
 inline UnkStruct_02126a38::~UnkStruct_02126a38() {}
 
-s32 UnkStruct_02139140::func_v0() {
+s32 UnkStruct_02139140::TryInitOnCreate() {
     data_0208b594 |= 16;
     u8 v1 = data_ov130_0213ace4;
     data_ov130_0213ace0 = 0;
@@ -111,7 +111,7 @@ s32 UnkStruct_02139140::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02139140::func_v3() {
+s32 UnkStruct_02139140::Release() {
     if (func_02023328(data_0203d2b0) == 0 && data_0203d2b0 != 0x151) {
         func_ov130_02122f60();
         func_020097ec();

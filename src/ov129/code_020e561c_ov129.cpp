@@ -116,7 +116,7 @@ void UnkStruct_020e561c::LoadMainBg2() {
     func_020087c0(backgroundPalette);
 }
 
-s32 UnkStruct_020e561c::func_v0() {
+s32 UnkStruct_020e561c::TryInitOnCreate() {
     void *objChars = func_020087f0(0xd105);
     void *objPalette = func_020087f0(0xd104);
     func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
@@ -306,7 +306,7 @@ void UnkStruct_020e561c::AdvanceUntilAllHiddenThenShowResult() {
 
 void UnkStruct_020e561c::NopHandler() {}
 
-s32 UnkStruct_020e561c::func_v6() {
+s32 UnkStruct_020e561c::AdvanceOnExecute() {
     mUnk_2a28 = func_02022754(mUnk_2a28, 3, 524288, 1048576, -589824, 0);
     Unk02021bf0 *v1 = func_02022a04(mUnk_2a28);
     if (v1 != NULL) {
@@ -336,7 +336,7 @@ void SetBothGlobalLights(void) {
     NNS_G3dGlbLightVector(1, secondLightVector.x, secondLightVector.y, secondLightVector.z);
 }
 
-s32 UnkStruct_020e561c::func_v9() {
+s32 UnkStruct_020e561c::DrawObject() {
     UnkStruct_020391e8 *entriesOffset = &mEntriesAndCounters.mOffset;
     s32 secondsHorizontal = (entriesOffset->mUnk_04 >> 12) + 128;
     s32 screenOffset = GetScreenGap();
@@ -355,7 +355,7 @@ s32 UnkStruct_020e561c::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020e561c::func_v3() {
+s32 UnkStruct_020e561c::Release() {
     return 1;
 }
 

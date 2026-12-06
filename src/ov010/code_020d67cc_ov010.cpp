@@ -190,7 +190,7 @@ BOOL LoadEvfTcloud1BNsbtx(void) {
 
 ScrollingQuadGrid::ScrollingQuadGrid() {}
 
-s32 ScrollingQuadGrid::func_v15() {
+s32 ScrollingQuadGrid::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1;
     switch (mUnk_0c) {
         case 0x11f:
@@ -266,7 +266,7 @@ void ScrollingQuadGrid::SetTexOffsetCoarse(u32 a) {
     mTexOffset.mUnk_04 = a & 0xc0000;
 }
 
-s32 ScrollingQuadGrid::func_v0() {
+s32 ScrollingQuadGrid::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     s32 v2 = data_02085a7c;
     mUnk_2be = func_0201f000(&mUnk_5c);
@@ -539,7 +539,7 @@ void ScrollingQuadGrid::AdvanceScroll() {
     mTexCoordEnd.mUnk_08 = mScrollPos.mUnk_08 + (mQuadHeight << 8);
 }
 
-BOOL ScrollingQuadGrid::func_v20() {
+BOOL ScrollingQuadGrid::AdvanceNormalState() {
     if (mKind <= 1) {
         s32 v1 = data_02085a7c;
         data_ov000_020cadac[v1] = 0;
@@ -548,7 +548,7 @@ BOOL ScrollingQuadGrid::func_v20() {
     return 1;
 }
 
-s32 ScrollingQuadGrid::func_v9() {
+s32 ScrollingQuadGrid::DrawObject() {
     UnkStruct_02039208 v1;
     ComputePosX();
     ComputePosY();
@@ -600,9 +600,9 @@ s32 ScrollingQuadGrid::func_v9() {
     return 1;
 }
 
-s32 ScrollingQuadGrid::func_v7() {
+s32 ScrollingQuadGrid::TryPassExecuteGate() {
     if (this->func_ov000_0209adb0(2) == 1) {
         return 0;
     }
-    return UnkStruct_020986e0::func_v7();
+    return UnkStruct_020986e0::TryPassExecuteGate();
 }

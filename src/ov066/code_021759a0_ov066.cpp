@@ -169,7 +169,7 @@ BOOL UnkStruct_0217895c::func_ov066_02175b64() {
     return TRUE;
 }
 
-s32 UnkStruct_0217895c::func_v0() {
+s32 UnkStruct_0217895c::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mUnk_40c = v1 & 0xf;
     mUnk_40e = (v1 >> 4) & 0xf;
@@ -196,7 +196,7 @@ void UnkStruct_0217895c::func_ov066_02175a7c() {
     }
 }
 
-s32 UnkStruct_0217895c::func_v6() {
+s32 UnkStruct_0217895c::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     func_ov066_02175a7c();
     return TRUE;

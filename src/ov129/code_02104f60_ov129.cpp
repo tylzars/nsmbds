@@ -6,7 +6,7 @@
 #include "main/code_02023f80.h"
 #include "ov129/code_020b8920_ov129.h"
 
-s32 UnkStruct_02105e3c::func_v6() {
+s32 UnkStruct_02105e3c::AdvanceOnExecute() {
     for (s32 i = 0; i < 128; i++) {
         mPieceSequences[i].func_ov130_021259e8();
     }

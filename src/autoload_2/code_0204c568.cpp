@@ -165,7 +165,7 @@ static inline s32 func_0204ccec_inline(UnkStruct_0201325c *v1, Unk02044cc8 *v2) 
         func_02045040(v2, 16, 16);
     }
     f = func_02044b48(v2);
-    r = v1->func_v15();
+    r = v1->TryCreateModelsOrLocateTex();
     func_02044b48(f);
     if (t == 0) {
         if (func_02045040(v2, 16, 16) == 0) {
@@ -478,15 +478,15 @@ UnkStruct_0201325c::UnkStruct_0201325c() : mUnk_14(this) {
 
 UnkStruct_0201325c::~UnkStruct_0201325c() {}
 
-s32 UnkStruct_0201325c::func_v0() {
+s32 UnkStruct_0201325c::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::func_v1() {
+s32 UnkStruct_0201325c::TryPassCreateGate() {
     return 1;
 }
 
-void UnkStruct_0201325c::func_v2(s32 a) {
+void UnkStruct_0201325c::ProcessCreateResult(s32 a) {
     u32 b;
     if (a != 2) {
         return;
@@ -502,18 +502,18 @@ void UnkStruct_0201325c::func_v2(s32 a) {
     mUnk_0e = 1;
 }
 
-s32 UnkStruct_0201325c::func_v3() {
+s32 UnkStruct_0201325c::Release() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::func_v4() {
+s32 UnkStruct_0201325c::TryPassDeleteGate() {
     if (mUnk_54 != 0 && mUnk_54->func_0204d82c() == 0 || mUnk_14.mUnk_04 != 0) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::func_v5(s32 a) {
+void UnkStruct_0201325c::ProcessDeleteResult(s32 a) {
     if (a != 2) {
         return;
     }
@@ -530,7 +530,7 @@ void UnkStruct_0201325c::func_v5(s32 a) {
     func_02044ab0(this, data_0208b720);
 }
 
-void UnkStruct_0201325c::func_v12() {}
+void UnkStruct_0201325c::NotifyEndRequested() {}
 
 void UnkStruct_0201325c::func_0204d08c() {
     u32 a;
@@ -542,7 +542,7 @@ void UnkStruct_0201325c::func_0204d08c() {
         return;
     }
     mUnk_0f = 1;
-    func_v12();
+    NotifyEndRequested();
 }
 
 UnkStruct_0201325c *UnkStruct_0201325c::func_0204d078() {
@@ -573,7 +573,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
                 func_02045040(r7, 16, 16);
             }
             f = func_02044b48(r7);
-            r5 = func_v15();
+            r5 = TryCreateModelsOrLocateTex();
             func_02044b48(f);
             if (t == 0) {
                 if (func_02045040(r7, 16, 16) == 0) {
@@ -602,7 +602,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
             func_02045040(r7, 16, 16);
         }
         d = func_02044b48(r7);
-        r5 = func_v15();
+        r5 = TryCreateModelsOrLocateTex();
         func_02044b48(d);
         if (a == 0) {
             if (func_02045040(r7, 16, 16) == 0) {
@@ -629,7 +629,7 @@ s32 UnkStruct_0201325c::func_v13(u32 a, Unk02044cc8 *b) {
                 func_02045134(r7);
                 r7 = 0;
                 f = func_02044b48(r4);
-                r5 = func_v15();
+                r5 = TryCreateModelsOrLocateTex();
                 func_02044b48(f);
                 if (r5 == 0) {
                     func_02045134(r4);
@@ -679,7 +679,7 @@ s32 UnkStruct_0201325c::func_v14(u32 a, Unk02044cc8 *b) {
     return 0;
 }
 
-s32 UnkStruct_0201325c::func_v15() {
+s32 UnkStruct_0201325c::TryCreateModelsOrLocateTex() {
     return 1;
 }
 

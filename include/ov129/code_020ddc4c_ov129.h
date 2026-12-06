@@ -29,9 +29,9 @@ typedef void (UnkStruct_020def04::*Unk020def04Fn)();
 class UnkStruct_020def04 : public UnkStruct_020b979c {
 public:
     UnkStruct_020def04() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     virtual ~UnkStruct_020def04();
     BOOL DoesAnotherRoundRemain();

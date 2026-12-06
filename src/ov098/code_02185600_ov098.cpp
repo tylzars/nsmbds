@@ -280,14 +280,14 @@ BOOL UnkStruct_021894a8::AdvanceEndWhenCurveFinished() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::func_v15() {
+s32 UnkStruct_021894a8::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.func_02019948(func_02009cb4(0x529), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
 }
 
-s32 UnkStruct_021894a8::func_v0() {
+s32 UnkStruct_021894a8::TryInitOnCreate() {
     mTilePos.mUnk_04 = mUnk_5c.x >> 12;
     mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
     if (data_ov000_020cad40->func_ov000_020af790(mTilePos.mUnk_04, mTilePos.mUnk_08) != 0) {
@@ -367,7 +367,7 @@ s32 UnkStruct_021894a8::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_021894a8::func_v20() {
+BOOL UnkStruct_021894a8::AdvanceNormalState() {
     if (mUnk_6e0 != 0) {
         mUnk_6e0 = mUnk_6e0 - 1;
     }
@@ -393,7 +393,7 @@ BOOL UnkStruct_021894a8::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::func_v9() {
+s32 UnkStruct_021894a8::DrawObject() {
     mCurve.FlushAndDraw();
     if (mIsHidden == 0) {
         UnkStruct_02039208 drawPos = mUnk_5c;
@@ -414,7 +414,7 @@ s32 UnkStruct_021894a8::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_021894a8::func_v3() {
+s32 UnkStruct_021894a8::Release() {
     mBounds.func_ov000_020ab350();
     return TRUE;
 }

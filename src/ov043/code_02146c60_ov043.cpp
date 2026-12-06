@@ -63,7 +63,7 @@ UnkStruct_02147050::~UnkStruct_02147050() {}
 
 UnkStruct_02147050::UnkStruct_02147050() {}
 
-s32 UnkStruct_02148b1c::func_v9() {
+s32 UnkStruct_02148b1c::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     if (mUnk_acc == 0) {
@@ -116,7 +116,7 @@ void UnkStruct_02148b1c::func_ov043_02147344() {
 
 const Unk0216c014 data_ov043_021489d0 = {0, 0, -0x8000};
 
-s32 UnkStruct_02148b1c::func_v0() {
+s32 UnkStruct_02148b1c::TryInitOnCreate() {
     if (func_v13(0xe0, data_0208b720) == 0) {
         return 0;
     }
@@ -158,7 +158,7 @@ s32 UnkStruct_02148b1c::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_02148b1c::func_v20() {
+BOOL UnkStruct_02148b1c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_5c.UpdateSlotPositionsAndZoom(1, mUnk_2be);
     return 1;
@@ -526,7 +526,7 @@ BOOL UnkStruct_02148b1c::SetCurrentFunc(Unk02148b1cFn newFunc, s32 b) {
     return TRUE;
 }
 
-s32 UnkStruct_02148b1c::func_v15() {
+s32 UnkStruct_02148b1c::TryCreateModelsOrLocateTex() {
     void *a = func_02009cb4(0x5ba);
     void *b = func_02009cb4(0x5b9);
     if (mUnk_3f4.func_02019530((NNSG3dResFileHeader *) a, b, 0, 0, 0) == 0) {

@@ -164,7 +164,7 @@ void DraggableCard::StartDrawMoveToPosInFrames(UnkStruct_020391e8 *targetPosPtr,
     mDrawSpeedPerCall.mUnk_08 = speedVertical;
 }
 
-s32 UnkStruct_02100d04::func_v0() {
+s32 UnkStruct_02100d04::TryInitOnCreate() {
     LoadMainBg3();
     LoadSubBg3();
     data_0208b594 = 17;
@@ -265,7 +265,7 @@ s32 UnkStruct_02100d04::func_v20(s32 a) {
 
 void UnkStruct_02100d04::func_v21() {}
 
-s32 UnkStruct_02100d04::func_v6() {
+s32 UnkStruct_02100d04::AdvanceOnExecute() {
     mRankRows.AdvanceHandlerFunc();
     mUnk_97c.AdvanceHandlerLightsAndPathModel();
     if (mHandlerFunc != 0) {
@@ -297,7 +297,7 @@ void UnkStruct_02100d04::AdvanceCards() {
     }
 }
 
-s32 UnkStruct_02100d04::func_v9() {
+s32 UnkStruct_02100d04::DrawObject() {
     mUnk_c0.ResetView();
     mUnk_97c.DrawModelsWithLights();
     mRankRows.DrawRows();
@@ -380,7 +380,7 @@ void UnkStruct_02100d04::DrawPlayableCardHints() {
     }
 }
 
-s32 UnkStruct_02100d04::func_v3() {
+s32 UnkStruct_02100d04::Release() {
     return 1;
 }
 

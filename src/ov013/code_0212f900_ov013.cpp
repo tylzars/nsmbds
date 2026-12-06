@@ -734,7 +734,7 @@ BOOL LoadThirdKindFiles() {
     return 1;
 }
 
-s32 KoopaNew::func_v15() {
+s32 KoopaNew::TryCreateModelsOrLocateTex() {
     s32 kind = mKind;
     if (kind == 0) {
         void *modelFile = func_02009cb4(0x577);
@@ -1102,8 +1102,8 @@ BOOL KoopaNew::StartMoveToEdge() {
 }
 
 void KoopaNew::StartRandomAttack(s32 argument) {
-    static Unk021388a8Fn attackFuncs[4] = {func_ov013_0213b768_inline(), func_ov013_0213b878_inline(), func_ov013_0213b730_inline(),
-                                           func_ov013_0213b870_inline()};
+    static Unk021388a8Fn attackFuncs[4] = {func_ov013_0213b768_inline(), func_ov013_0213b878_inline(),
+                                           func_ov013_0213b730_inline(), func_ov013_0213b870_inline()};
     Unk0213b484 masks = gAttackChoiceMasks;
     u32 randomValue = (func_0200e6f4() & 0x7fff) * 0x7fff;
     s32 mask = masks.mUnk_00[func_ov013_02138888()];
@@ -1111,12 +1111,14 @@ void KoopaNew::StartRandomAttack(s32 argument) {
 }
 
 void KoopaNew::StartDefeatSequence(s32 argument) {
-    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213ba70_inline(), func_ov013_0213b848_inline(), func_ov013_0213b850_inline()};
+    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213ba70_inline(), func_ov013_0213b848_inline(),
+                                         func_ov013_0213b850_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
 void KoopaNew::func_ov013_021374b8(s32 argument) {
-    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213b860_inline(), func_ov013_0213b868_inline(), func_ov013_0213ba38_inline()};
+    static Unk021388a8Fn kindFuncs[3] = {func_ov013_0213b860_inline(), func_ov013_0213b868_inline(),
+                                         func_ov013_0213ba38_inline()};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
@@ -1326,7 +1328,7 @@ BOOL KoopaNew::func_ov013_02136b5c() {
         func_ov013_021305a0();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         if ((this->*mTryInterruptFunc)() != 0) {
             return 1;
         }
@@ -1429,7 +1431,7 @@ BOOL KoopaNew::func_ov013_021367e0() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             if (mTileContact.func_ov000_020a917c() != 0) {
@@ -1473,7 +1475,7 @@ BOOL KoopaNew::func_ov013_02136690() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             if (mTileContact.func_ov000_020a917c() != 0) {
@@ -1514,7 +1516,7 @@ BOOL KoopaNew::func_ov013_02136528() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             if (mTileContact.func_ov000_020a917c() != 0) {
@@ -1546,7 +1548,7 @@ BOOL KoopaNew::func_ov013_021363f4() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             if (mTileContact.func_ov000_020a917c() != 0) {
@@ -1605,7 +1607,7 @@ BOOL KoopaNew::AdvanceBarrage() {
         mParticleKind = 2;
         mCreateObjectFunc = creatorFunc;
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         s16 barrageIndex = mBarrageIndex;
         s32 endFramePos;
         u32 framePos = mBodyModel.mUnk_90.mUnk_04;
@@ -1646,7 +1648,7 @@ BOOL KoopaNew::AdvanceMoveToEdge() {
         StartMoveInDirection();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         if ((this->*mTryInterruptFunc)() != 0) {
             return 1;
         }
@@ -1771,7 +1773,7 @@ BOOL KoopaNew::AdvanceJump() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if ((u32) mBodyModel.mUnk_90.mUnk_04 < gJumpEndFramePosByKind[mKind]) {
-            func_v31();
+            AdvanceVisualsAfterMove();
         }
         UpdateHeadAngleTowardSlotObject();
         if ((u32) mBodyModel.mUnk_90.mUnk_04 >= gJumpAirFramePosByKind[mKind]) {
@@ -1815,7 +1817,7 @@ BOOL KoopaNew::AdvanceLanding() {
         mIsImpactDone = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         UpdateHeadAngleTowardSlotObject();
@@ -1874,7 +1876,7 @@ BOOL KoopaNew::func_ov013_02135710() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             if ((this->*mTryInterruptFunc)() != 0) {
@@ -1923,7 +1925,7 @@ BOOL KoopaNew::func_ov013_021354c8() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             func_ov013_02130f48();
@@ -1982,7 +1984,7 @@ BOOL KoopaNew::AdvanceThrows() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
         if (funcStep == 1) {
-            func_v31();
+            AdvanceVisualsAfterMove();
             func_ov000_020a08a4();
             func_ov000_0209c85c();
             func_ov013_02130f28();
@@ -2194,7 +2196,7 @@ BOOL KoopaNew::func_ov013_02134a44() {
         mTimer = 16;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         (this->*mStartMoveEventsFunc)();
         if (mUnk_5c.x > mMaxBoundPosX - 0x12000) {
             mUnk_cc.x = 0;
@@ -2276,7 +2278,7 @@ BOOL KoopaNew::func_ov013_021346c8() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         Unk0213b40c heightTable = data_ov013_0213b40c;
         s32 scaleEntry;
         s32 heightOffset;
@@ -2315,7 +2317,7 @@ BOOL KoopaNew::func_ov013_021345b0() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         s8 scaleIndex = mScaleIndex;
         s32 scaleEntry = gBodyScaleByIndex[scaleIndex];
         s32 stretchRatio = (mScaleFactor - 0x1000 << 12) / 0x2400 + 0x1000;
@@ -2354,7 +2356,7 @@ BOOL KoopaNew::func_ov013_021343c8() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         s32 squashValue = mScaleFactor;
         mScale.z = MUL_FIXED12_ROUNDED((squashValue - 0x1000) / 12 + 0x1000, 0x1440);
         mScale.y = 0x1440000 / squashValue;
@@ -2399,7 +2401,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces() {
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         UnkStruct_02039208 updatePos;
         func_ov013_02134054_inline(&updatePos, mUnk_5c.x, mUnk_5c.y + 0x18000, mUnk_5c.z);
         mFirstEmitterHandle = func_02022824(mFirstEmitterHandle, 0, updatePos, 0, 0, 0, (s32 *) func_02021cfc());
@@ -2448,7 +2450,7 @@ BOOL KoopaNew::func_ov013_02133fc4() {
         mEndProgress = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
             StartDefeatSequence(1);
         }
@@ -2467,7 +2469,7 @@ BOOL KoopaNew::func_ov013_02133f00() {
         mEndProgress = 1;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         if (mBodyModel.mUnk_90.func_0201fe34() != 0) {
             SetKoopaNewCurrentFunc(this, func_ov013_0213b8b8_inline(), 1);
         }
@@ -2495,7 +2497,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage() {
     } else if (funcStep == -1) {
         mHeadAngle = 0;
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         mUnk_cc.x += mAccelPerCall;
         if (mAccelPerCall < 0 && mUnk_cc.x <= 0) {
             mUnk_cc.x = 0;
@@ -2568,7 +2570,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact() {
     } else if (funcStep == -1) {
         mHeadAngle = 0;
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         mUnk_cc.x += mAccelPerCall;
         if (mAccelPerCall < 0 && mUnk_cc.x <= 0) {
             mUnk_cc.x = 0;
@@ -2635,7 +2637,7 @@ BOOL KoopaNew::func_ov013_021337c4() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_02012314(210, &mUnk_5c);
         if (mUnk_9c.mUnk_06 != -0x4000) {
             mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x444;
@@ -2658,7 +2660,7 @@ BOOL KoopaNew::func_ov013_021337c4() {
             mCurrentFuncStep = mCurrentFuncStep + 1;
         }
     } else if (funcStep == 2) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_02012314(210, &mUnk_5c);
         if (mUnk_9c.mUnk_06 != -0x4000) {
             mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x444;
@@ -2699,7 +2701,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind() {
         mCurrentFuncStep = 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_ov000_020a08a4();
         mUnk_cc.x += mAccelPerCall;
         if (mAccelPerCall < 0 && mUnk_cc.x <= 0) {
@@ -2737,7 +2739,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind() {
             mCurrentFuncStep = 2;
         }
     } else if (funcStep == 2) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_ov000_020a08a4();
         func_ov000_0209c85c();
         if (mUnk_5c.y + 0x50000 < data_ov000_020cae0c[data_02085a7c] - 0x4000) {
@@ -2759,7 +2761,7 @@ BOOL KoopaNew::func_ov013_0213340c() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_02012314(220, &mUnk_5c);
         UpdateEmittersAtSlotHeight();
         if (AdvanceJumpCycle() != 0) {
@@ -2770,7 +2772,7 @@ BOOL KoopaNew::func_ov013_0213340c() {
             }
         }
     } else if (funcStep == 2) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_02012314(220, &mUnk_5c);
         UpdateEmittersAtSlotHeight();
         if (mTimer != 0) {
@@ -3090,7 +3092,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind() {
         mCurrentFuncStep = 1;
     } else if (funcStep == -1) {
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_ov000_020a08a4();
         mUnk_cc.x += mAccelPerCall;
         if (mAccelPerCall < 0 && mUnk_cc.x <= 0) {
@@ -3203,7 +3205,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
             func_ov000_02099884(1);
         }
     } else if (funcStep == 1) {
-        func_v31();
+        AdvanceVisualsAfterMove();
         func_ov000_020a08a4();
         mUnk_cc.x += mAccelPerCall;
         if (mAccelPerCall < 0 && mUnk_cc.x <= 0) {
@@ -3264,7 +3266,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind() {
     return 1;
 }
 
-s32 KoopaNew::func_v0() {
+s32 KoopaNew::TryInitOnCreate() {
     SetupKindFuncs();
     Unk0213b540 modelFileIds = data_ov013_0213b540;
     if (func_v13(modelFileIds.mUnk_00[mKind], data_0208b720) == 0) {
@@ -3682,7 +3684,7 @@ BOOL KoopaNew::func_ov013_02130e34() {
     return func_020433f8(&mHeadAngle, -0x800, 0x400);
 }
 
-BOOL KoopaNew::func_v20() {
+BOOL KoopaNew::AdvanceNormalState() {
     if (mFlashTimer != 0) {
         mFlashTimer--;
         mFlashTimer &= 3;
@@ -3719,7 +3721,7 @@ BOOL KoopaNew::func_v20() {
     return 1;
 }
 
-s32 KoopaNew::func_v9() {
+s32 KoopaNew::DrawObject() {
     if (mDrawFunc == 0) {
         return 1;
     }
@@ -4019,9 +4021,9 @@ void KoopaNew::GetEmitterParticlePositions(UnkStruct_02039208 *positions, u32 ha
     } while (node != 0);
 }
 
-void KoopaNew::func_v12() {}
+void KoopaNew::NotifyEndRequested() {}
 
-s32 KoopaNew::func_v3() {
+s32 KoopaNew::Release() {
     mMainCollider.func_ov000_020a4658();
     mHeadCollider.func_ov000_020a4658();
     SetDefeatProgress(2);
@@ -4065,11 +4067,11 @@ void UnkStruct_0212fae0::Draw(UnkStruct_02019948 *modelList) {
     modelList[pieceIndex].DrawWithScale(&unitScale);
 }
 
-void KoopaNew::func_v31() {
+void KoopaNew::AdvanceVisualsAfterMove() {
     mBodyModel.func_02019138();
 }
 
-BOOL KoopaNew::func_v21() {
+BOOL KoopaNew::IsOutsideView() {
     return 0;
 }
 

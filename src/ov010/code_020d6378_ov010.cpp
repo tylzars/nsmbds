@@ -21,7 +21,7 @@ UnkStruct_02124b98 *func_ov010_020d64f8(void) {
     return new UnkStruct_02124b98();
 }
 
-s32 UnkStruct_02124b98::func_v0() {
+s32 UnkStruct_02124b98::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     if (v1 & 0x800000) {
         if (data_ov000_020cacd4[0] == 0) {
@@ -42,6 +42,6 @@ s32 UnkStruct_02124b98::func_v0() {
     return 0;
 }
 
-s32 UnkStruct_02124b98::func_v6() {
+s32 UnkStruct_02124b98::AdvanceOnExecute() {
     return 1;
 }

@@ -106,9 +106,9 @@ class UnkStruct_02110428 : public UnkStruct_020b9698 {
 public:
     UnkStruct_02110428();
     s32 func_vd0();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
     virtual void func_v19(s32 a);
     virtual void func_v32();

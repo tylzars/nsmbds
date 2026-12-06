@@ -77,7 +77,7 @@ void UnkStruct_020d4a54::LoadBg2() {
     func_020087c0(v3);
 }
 
-s32 UnkStruct_020d4a54::func_v0() {
+s32 UnkStruct_020d4a54::TryInitOnCreate() {
     void *v1 = func_020087f0(0xd105);
     void *v2 = func_020087f0(0xd103);
     func_02067258(v1, (u16 *) HW_OBJ_VRAM);
@@ -237,7 +237,7 @@ void UnkStruct_020d4a54::AdvanceSetLatestValueWhenDone() {
 
 void UnkStruct_020d4a54::NopHandler() {}
 
-s32 UnkStruct_020d4a54::func_v6() {
+s32 UnkStruct_020d4a54::AdvanceOnExecute() {
     mUnk_3ce4 = func_02022754(mUnk_3ce4, 3, 524288, 1048576, -589824, 0);
     Unk02021bf0 *p = func_02022a04(mUnk_3ce4);
     if (p != NULL) {
@@ -262,7 +262,7 @@ void SetupGlobalLights(void) {
     NNS_G3dGlbLightVector(1, b.x, b.y, b.z);
 }
 
-s32 UnkStruct_020d4a54::func_v9() {
+s32 UnkStruct_020d4a54::DrawObject() {
     DrawNumberAndEntry((s32) gScore, 4);
     DrawNumberPopups();
     SetupGlobalLights();
@@ -299,7 +299,7 @@ s32 UnkStruct_020d4a54::func_v24() {
     return 1;
 }
 
-s32 UnkStruct_020d4a54::func_v3() {
+s32 UnkStruct_020d4a54::Release() {
     AddToTableIfLive();
     return 1;
 }

@@ -21,7 +21,7 @@ Unk0204c9a4V data_ov007_020cc620 = {func_ov007_020cc5d8, 0x11, 0x18};
 u16 gChoiceValues[6] = {1, 2, 0x400, 0x800, 0x200, 0x100};
 s32 gChoiceTargetIndices[6] = {0, 1, 10, 11, 9, 8};
 
-s32 UnkStruct_020cc5d8::func_v0() {
+s32 UnkStruct_020cc5d8::TryInitOnCreate() {
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
@@ -64,17 +64,17 @@ s32 UnkStruct_020cc5d8::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::func_v3() {
+s32 UnkStruct_020cc5d8::Release() {
     return 1;
 }
 
-void UnkStruct_020cc5d8::func_v12() {}
+void UnkStruct_020cc5d8::NotifyEndRequested() {}
 
-s32 UnkStruct_020cc5d8::func_v9() {
+s32 UnkStruct_020cc5d8::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cc5d8::func_v6() {
+s32 UnkStruct_020cc5d8::AdvanceOnExecute() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 1;
     }

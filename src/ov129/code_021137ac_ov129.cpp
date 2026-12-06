@@ -88,7 +88,7 @@ void UnkStruct_0211baac::LoadBgAndObjGraphics() {
     InitDrawingBgs();
 }
 
-s32 UnkStruct_0211baac::func_v0() {
+s32 UnkStruct_0211baac::TryInitOnCreate() {
     LoadBgAndObjGraphics();
     data_0208b594 = 29;
     G3X_SetFog(0, 0, 2, 0x1000);
@@ -321,7 +321,7 @@ void UnkStruct_0211baac::AdvanceSwipe() {
     }
 }
 
-s32 UnkStruct_0211baac::func_v6() {
+s32 UnkStruct_0211baac::AdvanceOnExecute() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
@@ -331,7 +331,7 @@ s32 UnkStruct_0211baac::func_v6() {
 s32 data_ov129_0211ba48 = 1;
 s32 data_ov129_0211ba6c[3] = {0x13, 0x1a, 0x2f};
 
-s32 UnkStruct_0211baac::func_v9() {
+s32 UnkStruct_0211baac::DrawObject() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x28d4)->func_ov129_020bf8f0();
     UnkStruct_02039208 lightDirection;
     lightDirection.x = 0;
@@ -382,7 +382,7 @@ s32 UnkStruct_0211baac::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_0211baac::func_v3() {
+s32 UnkStruct_0211baac::Release() {
     return 1;
 }
 

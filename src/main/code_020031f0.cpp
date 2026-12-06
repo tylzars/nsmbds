@@ -90,7 +90,7 @@ void UnkStruct_020031f0::func_02003580() {
     mUnk_64.func_02003f3c();
 }
 
-s32 UnkStruct_020031f0::func_v0() {
+s32 UnkStruct_020031f0::TryInitOnCreate() {
     u16 s;
 
     s = 0;
@@ -112,7 +112,7 @@ s32 UnkStruct_020031f0::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::func_v6() {
+s32 UnkStruct_020031f0::AdvanceOnExecute() {
     s32 s;
     s32 f;
     s32 i;
@@ -183,12 +183,12 @@ s32 UnkStruct_020031f0::func_v6() {
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::func_v9() {
+s32 UnkStruct_020031f0::DrawObject() {
     mUnk_64.func_02003e20();
     return TRUE;
 }
 
-s32 UnkStruct_020031f0::func_v3() {
+s32 UnkStruct_020031f0::Release() {
     return TRUE;
 }
 

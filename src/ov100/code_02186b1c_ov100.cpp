@@ -24,23 +24,23 @@ BOOL func_ov100_02186d38(void) {
     return TRUE;
 }
 
-s32 UnkStruct_021892ec::func_v15() {
+s32 UnkStruct_021892ec::TryCreateModelsOrLocateTex() {
     return mUnk_4a4.func_02019948(func_02009cb4(0x5c1), 0, 0) != 0;
 }
 
-s32 UnkStruct_021892ec::func_v0() {
+s32 UnkStruct_021892ec::TryInitOnCreate() {
     func_ov100_0218581c();
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
-    if (UnkStruct_021891cc::func_v0() == 0) {
+    if (UnkStruct_021891cc::TryInitOnCreate() == 0) {
         return FALSE;
     }
     func_ov100_02185828(&data_ov100_02188e68, mUnk_534);
     return TRUE;
 }
 
-s32 UnkStruct_021892ec::func_v9() {
+s32 UnkStruct_021892ec::DrawObject() {
     if (mUnk_4a2 != 0) {
         func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
         func_0204485c(&data_0208b6e8, mUnk_9c.mUnk_08);

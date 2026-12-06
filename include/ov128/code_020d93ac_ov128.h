@@ -55,9 +55,9 @@ class UnkStruct_020db350 : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020db350() {}
     virtual ~UnkStruct_020db350() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     virtual BOOL func_v20(s32 a);
     virtual void func_v21();

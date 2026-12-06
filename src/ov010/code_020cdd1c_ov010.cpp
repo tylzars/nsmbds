@@ -52,7 +52,7 @@ void func_ov010_020ce60c(u32 a) {
     func_ov000_020a3b24(func_0201f0d8(a));
 }
 
-s32 UnkStruct_02123cc0::func_v0() {
+s32 UnkStruct_02123cc0::TryInitOnCreate() {
     data_ov000_020caa3c = 0x1000;
     MTX_Identity43_(&data_ov000_020caa54);
     mCamUp.x = 0;
@@ -67,11 +67,11 @@ s32 UnkStruct_02123cc0::func_v0() {
     SetState(0);
     data_02085a74 = 1;
     data_02085a78 = 0;
-    func_v6();
+    AdvanceOnExecute();
     return 1;
 }
 
-s32 UnkStruct_02123cc0::func_v9() {
+s32 UnkStruct_02123cc0::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3i_LookAt_(func_ov010_020ce46c_inline(&mCamPos), func_ov010_020ce46c_inline(&mCamUp),
                 func_ov010_020ce46c_inline(&mCamTarget), 1, &mUnk_9c);
@@ -83,10 +83,10 @@ s32 UnkStruct_02123cc0::func_v9() {
     NNS_G3dGlb.mCamTarget = *c;
     G3i_LookAt_(a, b, c, 0, &data_027e0114);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return UnkStruct_020a3a5c::func_v9();
+    return UnkStruct_020a3a5c::DrawObject();
 }
 
-s32 UnkStruct_02123cc0::func_v6() {
+s32 UnkStruct_02123cc0::AdvanceOnExecute() {
     NNS_G3dGeFlushBuffer();
     data_02085ab4 = data_ov000_020cae1c[data_02085a7c];
     AdvanceState();

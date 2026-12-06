@@ -213,8 +213,8 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
     return 1;
 }
 
-s32 HorizontalMover::func_v0() {
-    if (UnkStruct_02125b80::func_v0() == 0) {
+s32 HorizontalMover::TryInitOnCreate() {
+    if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
         return 0;
     }
     u32 initWord = mUnk_08;
@@ -269,7 +269,7 @@ s32 HorizontalMover::func_v0() {
     return 1;
 }
 
-BOOL HorizontalMover::func_v20() {
+BOOL HorizontalMover::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
@@ -292,17 +292,17 @@ BOOL HorizontalMover::func_v20() {
     return 1;
 }
 
-s32 HorizontalMover::func_v9() {
+s32 HorizontalMover::DrawObject() {
     (this->*mDrawFunc)();
     return 1;
 }
 
-s32 HorizontalMover::func_v3() {
+s32 HorizontalMover::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }
 
-BOOL HorizontalMover::func_v21() {
+BOOL HorizontalMover::IsOutsideView() {
     if (mUnk_3e9 != 0) {
         return 0;
     }

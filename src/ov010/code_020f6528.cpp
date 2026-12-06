@@ -89,7 +89,7 @@ static inline BOOL func_ov010_020f8200_inline(UnkStruct_020986e0 *a) {
     return a->mUnk_11c == 1;
 }
 
-s32 SegmentChain::func_v15() {
+s32 SegmentChain::TryCreateModelsOrLocateTex() {
     return TryFillIDokanTexParams(mTexParams);
 }
 
@@ -209,7 +209,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     mCarryOffset.y -= 0x2000;
 }
 
-s32 SegmentChain::func_v0() {
+s32 SegmentChain::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -223,12 +223,12 @@ s32 SegmentChain::func_v0() {
     return 1;
 }
 
-BOOL SegmentChain::func_v20() {
+BOOL SegmentChain::AdvanceNormalState() {
     mBounds.func_ov000_020ab2cc();
     return 1;
 }
 
-s32 SegmentChain::func_v9() {
+s32 SegmentChain::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     UnkStruct_02039208 v1(mUnk_5c);
@@ -245,7 +245,7 @@ s32 SegmentChain::func_v9() {
     return 1;
 }
 
-s32 SegmentChain::func_v3() {
+s32 SegmentChain::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }

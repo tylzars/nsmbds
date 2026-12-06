@@ -44,7 +44,7 @@ UnkStruct_020ccaf4::UnkStruct_020ccaf4() {
 
 UnkStruct_020ccaf4::~UnkStruct_020ccaf4() {}
 
-s32 UnkStruct_020ccb0c::func_v0() {
+s32 UnkStruct_020ccb0c::TryInitOnCreate() {
     data_0208588c[0] = (Unk02003bf8E *) func_02009c64(0x78b, 0);
     for (s32 i = 0; i < 8; i++) {
         mSlots[i].mSlotIndex = i;
@@ -63,11 +63,11 @@ s32 UnkStruct_020ccb0c::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ccb0c::func_v3() {
+s32 UnkStruct_020ccb0c::Release() {
     return 1;
 }
 
-s32 UnkStruct_020ccb0c::func_v9() {
+s32 UnkStruct_020ccb0c::DrawObject() {
     switch (mState) {
         case 0:
             for (s32 i = 0; i < 8; i++) {
@@ -134,7 +134,7 @@ void UnkStruct_020ccb0c::AdvanceState1() {
     }
 }
 
-s32 UnkStruct_020ccb0c::func_v6() {
+s32 UnkStruct_020ccb0c::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             AdvanceState0();

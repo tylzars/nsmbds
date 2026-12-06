@@ -134,7 +134,7 @@ BOOL ResetNextZIndex(void) {
     return 1;
 }
 
-s32 UnkStruct_021256bc::func_v0() {
+s32 UnkStruct_021256bc::TryInitOnCreate() {
     mUnk_3b4 = 1;
     s32 zOffset = 0x40000;
     zOffset -= (gNextZIndex & 0x1f) << 12;

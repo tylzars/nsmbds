@@ -104,15 +104,15 @@ void UnkStruct_020b979c::func_v30() {
     reg_G3_LIGHT_COLOR = 0x40007fff;
 }
 
-void UnkStruct_020b979c::func_v2(s32 a) {
+void UnkStruct_020b979c::ProcessCreateResult(s32 a) {
     if (a == 2) {
         mEmitterManagers.func_02022dd0(0);
     }
-    UnkStruct_020b9698::func_v2(a);
+    UnkStruct_020b9698::ProcessCreateResult(a);
 }
 
-s32 UnkStruct_020b979c::func_v7() {
-    if (!UnkStruct_020b9698::func_v7()) {
+s32 UnkStruct_020b979c::TryPassExecuteGate() {
+    if (!UnkStruct_020b9698::TryPassExecuteGate()) {
         return 0;
     }
     if (data_0208b668 & 1) {
@@ -121,20 +121,20 @@ s32 UnkStruct_020b979c::func_v7() {
     return 1;
 }
 
-s32 UnkStruct_020b979c::func_v10() {
-    if (!UnkStruct_020b9698::func_v10()) {
+s32 UnkStruct_020b979c::TryPassDrawGate() {
+    if (!UnkStruct_020b9698::TryPassDrawGate()) {
         return 0;
     }
     func_02022be4();
     return 1;
 }
 
-void UnkStruct_020b979c::func_v5(s32 a) {
+void UnkStruct_020b979c::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         NNS_G3dGlbLightVector(0, 0, -0xb50, -0xb50);
         NNS_G3dGlbLightColor(0, 0x7fff);
     }
-    UnkStruct_020b9698::func_v5(a);
+    UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
 s32 UnkStruct_020b979c::func_v27() {
@@ -215,8 +215,8 @@ s32 UnkStruct_020b9698::func_v27() {
     return 0;
 }
 
-s32 UnkStruct_020b9698::func_v1() {
-    if (!UnkStruct_0203d2d0::func_v1()) {
+s32 UnkStruct_020b9698::TryPassCreateGate() {
+    if (!UnkStruct_0203d2d0::TryPassCreateGate()) {
         return 0;
     }
     func_02024ad0(&data_ov130_0213ad08);
@@ -243,23 +243,23 @@ s32 UnkStruct_020b9698::func_v1() {
     return 1;
 }
 
-void UnkStruct_020b9698::func_v2(s32 a) {
+void UnkStruct_020b9698::ProcessCreateResult(s32 a) {
     if (a == 2) {
         StopMusicIfKindZeroElseStart();
     }
-    UnkStruct_02099be0::func_v2(a);
+    UnkStruct_02099be0::ProcessCreateResult(a);
 }
 
-void UnkStruct_020b9698::func_v5(s32 a) {
+void UnkStruct_020b9698::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         RemoveButtonsOfKind(47);
     }
-    UnkStruct_02099be0::func_v5(a);
+    UnkStruct_02099be0::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020b9698::func_v7() {
+s32 UnkStruct_020b9698::TryPassExecuteGate() {
     s32 i;
-    if (!UnkStruct_0203d2d0::func_v7()) {
+    if (!UnkStruct_0203d2d0::TryPassExecuteGate()) {
         return 0;
     }
     if (gSeqStartedLatch != 0) {
@@ -292,12 +292,12 @@ s32 UnkStruct_020b9698::func_v7() {
     return 1;
 }
 
-void UnkStruct_020b9698::func_v8(s32 a) {
-    UnkStruct_0203d2d0::func_v8(a);
+void UnkStruct_020b9698::ProcessExecuteResult(s32 a) {
+    UnkStruct_0203d2d0::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_020b9698::func_v10() {
-    if (!UnkStruct_0203d2d0::func_v10()) {
+s32 UnkStruct_020b9698::TryPassDrawGate() {
+    if (!UnkStruct_0203d2d0::TryPassDrawGate()) {
         return 0;
     }
     DrawTouchButtons();

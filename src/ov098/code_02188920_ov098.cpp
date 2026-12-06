@@ -52,7 +52,7 @@ BOOL LoadMHoleNsbmd(void) {
     return TRUE;
 }
 
-s32 MHole::func_v15() {
+s32 MHole::TryCreateModelsOrLocateTex() {
     return mModel.func_02019948(func_02009cb4(0x58a), 0, 0) != 0;
 }
 
@@ -257,7 +257,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 a) {
     return TRUE;
 }
 
-s32 MHole::func_v0() {
+s32 MHole::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -288,7 +288,7 @@ s32 MHole::func_v0() {
     return TRUE;
 }
 
-BOOL MHole::func_v20() {
+BOOL MHole::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
@@ -298,7 +298,7 @@ BOOL MHole::func_v20() {
     return TRUE;
 }
 
-s32 MHole::func_v9() {
+s32 MHole::DrawObject() {
     func_02044814(&data_0208b6e8, mUnk_5c.x, mUnk_5c.y, mUnk_5c.z);
     func_020448b4(&data_0208b6e8, mUnk_9c.mUnk_04);
     mModel.mUnk_60 = data_0208b6e8;
@@ -306,7 +306,7 @@ s32 MHole::func_v9() {
     return TRUE;
 }
 
-s32 MHole::func_v3() {
+s32 MHole::Release() {
     mBounds.func_0201c01c();
     return TRUE;
 }

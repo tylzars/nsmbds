@@ -74,15 +74,15 @@ UnkStruct_020c5f08 *func_ov129_020c952c() {
     return new UnkStruct_020c5f08();
 }
 
-void UnkStruct_020c5f08::func_v5(s32 a) {
+void UnkStruct_020c5f08::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
     }
-    UnkStruct_020b9698::func_v5(a);
+    UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020c5f08::func_v0() {
+s32 UnkStruct_020c5f08::TryInitOnCreate() {
     mStrokeMap = (u8 *) func_02044a6c(0x15000);
     mInkMap = (u8 *) func_02044a6c(0x15000);
     mBottomY = 152;
@@ -160,7 +160,7 @@ void UnkStruct_020c5f08::func_v19(s32 a) {
     SetupLayout();
 }
 
-s32 UnkStruct_020c5f08::func_v6() {
+s32 UnkStruct_020c5f08::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             SetupLayout();
@@ -218,7 +218,7 @@ s32 UnkStruct_020c5f08::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020c5f08::func_v9() {
+s32 UnkStruct_020c5f08::DrawObject() {
     mPenMarkers.DrawMarkers();
     data_0208b594 = data_0208b594 | 1;
     data_0208b590 = data_0208b590 | 1;

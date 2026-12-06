@@ -50,7 +50,7 @@ void func_02024e94(void) {
 
 BOOL UnkStruct_0203d2d0::func_02024e50() {
     data_0208b61c = this;
-    if (UnkStruct_0201325c::func_v1() == 0) {
+    if (UnkStruct_0201325c::TryPassCreateGate() == 0) {
         return 0;
     }
     func_02024ad0(&data_0208b658);
@@ -61,7 +61,7 @@ BOOL UnkStruct_0203d2d0::func_02024e50() {
     return 1;
 }
 
-s32 UnkStruct_0203d2d0::func_v1() {
+s32 UnkStruct_0203d2d0::TryPassCreateGate() {
     if (func_02024e50() == 0) {
         return 0;
     }
@@ -71,13 +71,13 @@ s32 UnkStruct_0203d2d0::func_v1() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::func_v2(s32 b) {
+void UnkStruct_0203d2d0::ProcessCreateResult(s32 b) {
     func_0200e944(mUnk_5c, mUnk_60, 0);
-    UnkStruct_0203bce0::func_v2(b);
+    UnkStruct_0203bce0::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_0203d2d0::func_v4() {
-    if (UnkStruct_0201325c::func_v4() == 0) {
+s32 UnkStruct_0203d2d0::TryPassDeleteGate() {
+    if (UnkStruct_0201325c::TryPassDeleteGate() == 0) {
         return 0;
     }
     if (data_0208b578 != 0) {
@@ -86,7 +86,7 @@ s32 UnkStruct_0203d2d0::func_v4() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::func_v5(s32 b) {
+void UnkStruct_0203d2d0::ProcessDeleteResult(s32 b) {
     UnkStruct_0201325c *c = this;
     if (b == 2) {
         data_0203d2ac = 0;
@@ -98,11 +98,11 @@ void UnkStruct_0203d2d0::func_v5(s32 b) {
         func_ov130_021229d4();
         func_0200e61c();
     }
-    UnkStruct_0201325c::func_v5(b);
+    UnkStruct_0201325c::ProcessDeleteResult(b);
 }
 
-s32 UnkStruct_0203d2d0::func_v7() {
-    if (this->UnkStruct_0201325c::func_v7() == 0) {
+s32 UnkStruct_0203d2d0::TryPassExecuteGate() {
+    if (this->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_020887e0 != 0) {
@@ -155,20 +155,20 @@ s32 UnkStruct_0203d2d0::func_v7() {
     return 1;
 }
 
-void UnkStruct_0203d2d0::func_v8(s32 a) {
-    UnkStruct_0201325c::func_v8(a);
+void UnkStruct_0203d2d0::ProcessExecuteResult(s32 a) {
+    UnkStruct_0201325c::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_0203d2d0::func_v10() {
-    if (this->UnkStruct_0201325c::func_v10() == 0) {
+s32 UnkStruct_0203d2d0::TryPassDrawGate() {
+    if (this->UnkStruct_0201325c::TryPassDrawGate() == 0) {
         return 0;
     }
     func_0200e874(mUnk_5c, mUnk_60, 0);
     return 1;
 }
 
-void UnkStruct_0203d2d0::func_v11(s32 a) {
-    UnkStruct_0201325c::func_v11(a);
+void UnkStruct_0203d2d0::ProcessDrawResult(s32 a) {
+    UnkStruct_0201325c::ProcessDrawResult(a);
 }
 
 BOOL func_02024c04(u32 a, u32 b) {

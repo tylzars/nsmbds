@@ -9,10 +9,10 @@ class UnkStruct_0213b30c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213b30c() {}
     virtual ~UnkStruct_0213b30c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceContactThenEnterClear(s32 a);
     BOOL AdvanceReadKindUntilContact(s32 a);
     void AdvanceCurrentFunc(s32 a);

@@ -36,33 +36,31 @@ s32 func_01ffd524(UnkStruct_0201325c *a, Unk01ffd524FnA second, Unk01ffd524FnA f
     return value;
 }
 
-s32 UnkStruct_0201325c::func_v6() {
+s32 UnkStruct_0201325c::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::func_v7() {
+s32 UnkStruct_0201325c::TryPassExecuteGate() {
     if (mUnk_0f != 0 || (mUnk_13 & 2)) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::func_v8(s32 a) {
-}
+void UnkStruct_0201325c::ProcessExecuteResult(s32 a) {}
 
-s32 UnkStruct_0201325c::func_v9() {
+s32 UnkStruct_0201325c::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_0201325c::func_v10() {
+s32 UnkStruct_0201325c::TryPassDrawGate() {
     if (mUnk_0f != 0 || (mUnk_13 & 8)) {
         return 0;
     }
     return 1;
 }
 
-void UnkStruct_0201325c::func_v11(s32 a) {
-}
+void UnkStruct_0201325c::ProcessDrawResult(s32 a) {}
 
 static inline BOOL func_01ffd290_inline(u8 a) {
     BOOL result;

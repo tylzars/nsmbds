@@ -11,8 +11,8 @@ class UnkStruct_0213c55c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0213c55c() {}
     virtual ~UnkStruct_0213c55c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
     BOOL func_ov022_0213c034();
     void func_ov022_0213c248();
     void func_ov022_0213c2ec();

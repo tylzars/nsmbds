@@ -89,10 +89,10 @@ class UnkStruct_020e7260 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020e7260() {}
     virtual ~UnkStruct_020e7260();
-    virtual s32 func_v0();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void func_ov129_020e770c();
     void AdvanceTouchLockouts();

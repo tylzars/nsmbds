@@ -74,7 +74,7 @@ UnkStruct_02105e3c::UnkStruct_02105e3c() {}
 
 UnkStruct_02105e3c::~UnkStruct_02105e3c() {}
 
-s32 UnkStruct_02105e3c::func_v0() {
+s32 UnkStruct_02105e3c::TryInitOnCreate() {
     func_02006674(1);
     reg_GX_POWCNT &= ~0x8000;
     mMainOnBottom = 1;
@@ -130,7 +130,7 @@ void UnkStruct_02105e3c::func_v19(s32 a) {
     ResetGame();
 }
 
-s32 UnkStruct_02105e3c::func_v3() {
+s32 UnkStruct_02105e3c::Release() {
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != 0) {
             delete mPlayers[i];

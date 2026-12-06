@@ -10,8 +10,8 @@ class UnkStruct_02151c4c : public UnkStruct_020986e0 {
 public:
     UnkStruct_02151c4c() {}
     virtual ~UnkStruct_02151c4c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
     void RequestEndUnlessMatchesSlotObject();
     BOOL AdvanceCreateAtTailOffsets();
     BOOL AdvanceCreateAtHeadOffsets();

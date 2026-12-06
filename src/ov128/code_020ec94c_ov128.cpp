@@ -74,7 +74,7 @@ void UnkStruct_020ee494::LoadBgAndObjGraphics() {
     InitDrawingBg(3);
 }
 
-s32 UnkStruct_020ee494::func_v0() {
+s32 UnkStruct_020ee494::TryInitOnCreate() {
     mScrollY = 32;
     mTargetScrollY = mScrollY;
     LoadBgAndObjGraphics();
@@ -384,7 +384,7 @@ void UnkStruct_020ee494::AdvanceSwipe() {
     }
 }
 
-s32 UnkStruct_020ee494::func_v6() {
+s32 UnkStruct_020ee494::AdvanceOnExecute() {
     s32 a = gOffscreenCount;
     AdvanceStackedPopups();
     (this->*mHandlerFunc)();
@@ -396,7 +396,7 @@ s32 UnkStruct_020ee494::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::func_v9() {
+s32 UnkStruct_020ee494::DrawObject() {
     mSideBlink.DrawBlink(mScrollY);
     DrawStackedPopups();
     if (gCurrentCameraIndex == 1) {
@@ -437,7 +437,7 @@ s32 UnkStruct_020ee494::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020ee494::func_v3() {
+s32 UnkStruct_020ee494::Release() {
     AddToTableIfLive();
     return 1;
 }

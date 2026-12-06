@@ -566,20 +566,20 @@ s32 UnkStruct_02099be0::func_v20(s32 a) {
 
 void UnkStruct_02099be0::func_v21() {}
 
-void UnkStruct_02099be0::func_v2(s32 a) {
+void UnkStruct_02099be0::ProcessCreateResult(s32 a) {
     if (a == 2) {
         gSceneForwarder.mScene = this;
         data_0208b5e4 = &gSceneForwarder;
     }
-    UnkStruct_0203d2d0::func_v2(a);
+    UnkStruct_0203d2d0::ProcessCreateResult(a);
 }
 
-void UnkStruct_02099be0::func_v5(s32 a) {
+void UnkStruct_02099be0::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         data_0208b5e4 = 0;
         gSceneForwarder.mScene = 0;
     }
-    UnkStruct_0203d2d0::func_v5(a);
+    UnkStruct_0203d2d0::ProcessDeleteResult(a);
 }
 
 void AllocCompressedTextureOffsets(s32 *texelOffsetOut, u32 *indexOffsetOut, u32 size) {

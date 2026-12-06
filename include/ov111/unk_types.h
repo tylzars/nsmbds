@@ -29,10 +29,10 @@ class UnkStruct_0218a52c : public UnkStruct_0218a640 {
 public:
     UnkStruct_0218a52c() {}
     virtual ~UnkStruct_0218a52c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov111_02189df8();
     BOOL func_ov111_02189e98();
     BOOL func_ov111_0218a124();

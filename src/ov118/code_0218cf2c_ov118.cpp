@@ -252,7 +252,7 @@ BOOL UnkStruct_0218fd9c::func_ov118_0218d3b0(s32 a) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fd9c::func_v20() {
+BOOL UnkStruct_0218fd9c::AdvanceNormalState() {
     AdvanceCurrentFuncWithArgument();
     func_ov000_0209c85c();
     mUnk_484.func_v2();
@@ -272,12 +272,12 @@ BOOL func_ov118_0218d2ec(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218fd9c::func_v15() {
+s32 UnkStruct_0218fd9c::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d3);
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
 
-s32 UnkStruct_0218fd9c::func_v0() {
+s32 UnkStruct_0218fd9c::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -325,7 +325,7 @@ const Unk0218fa8c gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80
                                         {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
                                         {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
 
-s32 UnkStruct_0218fd9c::func_v9() {
+s32 UnkStruct_0218fd9c::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_02044814(&data_0208b6e8, v1.x, v1.y, v1.z);
@@ -336,7 +336,7 @@ s32 UnkStruct_0218fd9c::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_0218fd9c::func_v3() {
+s32 UnkStruct_0218fd9c::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }

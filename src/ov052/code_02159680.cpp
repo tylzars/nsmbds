@@ -72,7 +72,7 @@ UnkStruct_0215ae64B::UnkStruct_0215ae64B() {}
 
 UnkStruct_0215ae64B::~UnkStruct_0215ae64B() {}
 
-s32 UnkStruct_0215ae64B::func_v0() {
+s32 UnkStruct_0215ae64B::TryInitOnCreate() {
     s32 i;
     data_ov052_0215cb4c = this;
     for (i = 0; i < 2; i++) {
@@ -163,7 +163,7 @@ void UnkStruct_0215ae64B::func_ov052_0215ab08() {
     }
 }
 
-s32 UnkStruct_0215ae64B::func_v6() {
+s32 UnkStruct_0215ae64B::AdvanceOnExecute() {
     s32 i;
     if (data_ov000_020ca870 != 0) {
         return 1;
@@ -175,7 +175,7 @@ s32 UnkStruct_0215ae64B::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_0215ae64B::func_v9() {
+s32 UnkStruct_0215ae64B::DrawObject() {
     s32 i;
     for (i = 0; i < 2; i++) {
         mUnk_5c[i].func_ov052_02159574();
@@ -183,7 +183,7 @@ s32 UnkStruct_0215ae64B::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_0215ae64B::func_v3() {
+s32 UnkStruct_0215ae64B::Release() {
     func_ov052_021594c4();
     data_ov052_0215cb4c = 0;
     return 1;

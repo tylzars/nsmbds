@@ -28,7 +28,7 @@ UnkStruct_020def04 *func_ov129_020e093c(void) {
     return new UnkStruct_020def04();
 }
 
-s32 UnkStruct_020def04::func_v0() {
+s32 UnkStruct_020def04::TryInitOnCreate() {
     func_02006674(1);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1414;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -91,7 +91,7 @@ s32 UnkStruct_020def04::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020def04::func_v6() {
+s32 UnkStruct_020def04::AdvanceOnExecute() {
     mUnk_0d6c.AdvanceBlinkingAndOffsetMove();
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mUnk_0e68.func_ov130_021259e8();
@@ -117,7 +117,7 @@ s32 UnkStruct_020def04::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020def04::func_v9() {
+s32 UnkStruct_020def04::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     mUnk_0d6c.DrawEntriesAndCounters();
     if (mIsRoundShown == 1) {

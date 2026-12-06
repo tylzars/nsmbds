@@ -14,11 +14,11 @@ class UnkStruct_02146734 : public UnkStruct_020cee34 {
 public:
     UnkStruct_02146734() {}
     virtual ~UnkStruct_02146734() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v43();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL func_ov040_021421cc();

@@ -7,9 +7,9 @@ class UnkStruct_0213eea8 : public UnkStruct_020cee34 {
 public:
     UnkStruct_0213eea8() {}
     virtual ~UnkStruct_0213eea8();
-    virtual s32 func_v0();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
 };
 
 BOOL func_ov025_0213f010(void);

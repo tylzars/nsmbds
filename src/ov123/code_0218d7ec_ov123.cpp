@@ -536,7 +536,7 @@ BOOL UnkStruct_0218f564::func_ov123_0218deb8() {
     return TRUE;
 }
 
-s32 UnkStruct_0218f564::func_v0() {
+s32 UnkStruct_0218f564::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mChildIndex = v1 & 0xf;
     mKind = (v1 >> 16) & 0xf;
@@ -631,7 +631,7 @@ s32 UnkStruct_0218f564::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_0218f564::func_v6() {
+s32 UnkStruct_0218f564::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     mUnk_420.func_ov000_020ab2cc();
     mUnk_413 = 0;
@@ -643,7 +643,7 @@ s32 UnkStruct_0218f564::func_v6() {
     return TRUE;
 }
 
-s32 UnkStruct_0218f564::func_v9() {
+s32 UnkStruct_0218f564::DrawObject() {
     u8 v1 = gQuarterFrameIndex;
     s32 v2 = mUnk_3f4.mUnk_08 << 3;
     if (mKind == 0) {
@@ -684,9 +684,9 @@ s32 UnkStruct_0218f564::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_0218f564::func_v12() {}
+void UnkStruct_0218f564::NotifyEndRequested() {}
 
-s32 UnkStruct_0218f564::func_v3() {
+s32 UnkStruct_0218f564::Release() {
     mUnk_420.func_ov000_020ab350();
     return TRUE;
 }

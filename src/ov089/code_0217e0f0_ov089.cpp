@@ -26,7 +26,7 @@ BOOL func_ov089_0217e828(void) {
 
 Unk0204c9a4W data_ov089_0217fba0 = {{func_ov089_0217e84c, 0xab, 0xd2}, func_ov089_0217e828};
 
-s32 UnkStruct_0217fbb4::func_v15() {
+s32 UnkStruct_0217fbb4::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x5d4);
     return mUnk_3f4.func_02019948((NNSG3dResFileHeader *) v1, 0, 0) != 0;
 }
@@ -142,7 +142,7 @@ void UnkStruct_0217fbb4::func_ov089_0217e3c0() {
     mUnk_3f4.DrawWithScale(&mScale);
 }
 
-s32 UnkStruct_0217fbb4::func_v0() {
+s32 UnkStruct_0217fbb4::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -165,7 +165,7 @@ s32 UnkStruct_0217fbb4::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217fbb4::func_v20() {
+BOOL UnkStruct_0217fbb4::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mUnk_484.mAngle = mUnk_9c.mUnk_08;
     mUnk_484.func_v2();
@@ -173,12 +173,12 @@ BOOL UnkStruct_0217fbb4::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_0217fbb4::func_v9() {
+s32 UnkStruct_0217fbb4::DrawObject() {
     (this->*mUnk_4fc)();
     return TRUE;
 }
 
-s32 UnkStruct_0217fbb4::func_v3() {
+s32 UnkStruct_0217fbb4::Release() {
     mUnk_484.func_0201c01c();
     return TRUE;
 }

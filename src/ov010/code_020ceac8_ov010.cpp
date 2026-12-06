@@ -30,7 +30,7 @@ void UnkStruct_020cee34::func_v67() {}
 
 void UnkStruct_020cee34::RefreshNodePositionsAfterDraw() {}
 
-s32 UnkStruct_020cee34::func_v9() {
+s32 UnkStruct_020cee34::DrawObject() {
     UnkStruct_02039208 a(mUnk_5c);
     UnkStruct_020391f8 b = mUnk_9c;
     if (mUnk_3d2 != 0) {
@@ -66,6 +66,6 @@ s32 UnkStruct_020cee34::func_v9() {
     return 1;
 }
 
-void UnkStruct_020cee34::func_v31() {
+void UnkStruct_020cee34::AdvanceVisualsAfterMove() {
     mUnk_3f4.mUnk_90.func_0201feb8();
 }

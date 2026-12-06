@@ -51,16 +51,16 @@ BOOL UnkStruct_0218df24::func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b) 
     return FALSE;
 }
 
-s32 UnkStruct_0218df24::func_v3() {
+s32 UnkStruct_0218df24::Release() {
     gGroups[mGroupIndex].RemoveMember(this);
     mUnk_488.func_ov000_020a4658();
     mUnk_538.func_ov000_020a4658();
     return TRUE;
 }
 
-void UnkStruct_0218df24::func_v12() {}
+void UnkStruct_0218df24::NotifyEndRequested() {}
 
-s32 UnkStruct_0218df24::func_v9() {
+s32 UnkStruct_0218df24::DrawObject() {
     UnkStruct_02039208 v1(mUnk_5c);
     UnkStruct_020391f8 v2 = mUnk_9c;
     if (mUnk_3f3 == 0) {
@@ -170,7 +170,7 @@ void UnkStruct_0218df24::InitCurves() {
     mUnk_600 = v2[mGroupIndex].mCurveFunc;
 }
 
-s32 UnkStruct_0218df24::func_v0() {
+s32 UnkStruct_0218df24::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -241,7 +241,7 @@ s32 UnkStruct_0218df24::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_0218df24::func_v15() {
+s32 UnkStruct_0218df24::TryCreateModelsOrLocateTex() {
     if (!mUnk_3f8.func_02019948(func_02009cb4(0x554), 0, 0)) {
         return 0;
     }
@@ -253,7 +253,7 @@ BOOL func_ov120_0218d0a8(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_0218df24::func_v20() {
+BOOL UnkStruct_0218df24::AdvanceNormalState() {
     s32 v1 = data_02088bd8;
     if (v1 != gLastUpdateStamp) {
         AdvanceGroups(0);

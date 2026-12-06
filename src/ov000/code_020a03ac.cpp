@@ -92,24 +92,24 @@ UnkStruct_020a0edc::UnkStruct_020a0edc() {
 
 UnkStruct_020a0edc::~UnkStruct_020a0edc() {}
 
-s32 UnkStruct_020a0edc::func_v1() {
-    return UnkStruct_0201325c::func_v1() != 0;
+s32 UnkStruct_020a0edc::TryPassCreateGate() {
+    return UnkStruct_0201325c::TryPassCreateGate() != 0;
 }
 
-void UnkStruct_020a0edc::func_v2(s32 b) {
-    UnkStruct_0203bce0::func_v2(b);
+void UnkStruct_020a0edc::ProcessCreateResult(s32 b) {
+    UnkStruct_0203bce0::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_020a0edc::func_v4() {
-    return UnkStruct_0201325c::func_v4() != 0;
+s32 UnkStruct_020a0edc::TryPassDeleteGate() {
+    return UnkStruct_0201325c::TryPassDeleteGate() != 0;
 }
 
-void UnkStruct_020a0edc::func_v5(s32 b) {
-    UnkStruct_0201325c::func_v5(b);
+void UnkStruct_020a0edc::ProcessDeleteResult(s32 b) {
+    UnkStruct_0201325c::ProcessDeleteResult(b);
 }
 
-s32 UnkStruct_020a0edc::func_v7() {
-    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v7() == 0) {
+s32 UnkStruct_020a0edc::TryPassExecuteGate() {
+    if (((UnkStruct_0201325c *) this)->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_ov000_020ca850 & mUnk_11f) {
@@ -127,12 +127,12 @@ s32 UnkStruct_020a0edc::func_v7() {
     return 1;
 }
 
-void UnkStruct_020a0edc::func_v8(s32 b) {
-    UnkStruct_0201325c::func_v8(b);
+void UnkStruct_020a0edc::ProcessExecuteResult(s32 b) {
+    UnkStruct_0201325c::ProcessExecuteResult(b);
 }
 
-s32 UnkStruct_020a0edc::func_v10() {
-    if (!((UnkStruct_0201325c *) this)->UnkStruct_0201325c::func_v10() ||
+s32 UnkStruct_020a0edc::TryPassDrawGate() {
+    if (!((UnkStruct_0201325c *) this)->UnkStruct_0201325c::TryPassDrawGate() ||
         (u8) (data_ov000_020ca84c & (u8) ((1 << mUnk_11c) | 0x80)) != 0) {
         return 0;
     }
@@ -142,8 +142,8 @@ s32 UnkStruct_020a0edc::func_v10() {
     return 1;
 }
 
-void UnkStruct_020a0edc::func_v11(s32 a) {
-    UnkStruct_0201325c::func_v11(a);
+void UnkStruct_020a0edc::ProcessDrawResult(s32 a) {
+    UnkStruct_0201325c::ProcessDrawResult(a);
 }
 
 s32 func_ov000_020a0bf8(void *a, s32 b) {

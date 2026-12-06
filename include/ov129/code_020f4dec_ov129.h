@@ -169,9 +169,9 @@ class UnkStruct_020f53e4 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020f53e4() {}
     virtual ~UnkStruct_020f53e4();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void DrawIntroNumber();
     void AdvanceIntro();

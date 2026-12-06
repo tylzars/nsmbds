@@ -69,7 +69,7 @@ UnkStruct_020cbb68 *func_ov128_020ce1b4(void) {
     return new UnkStruct_020cbb68();
 }
 
-s32 UnkStruct_020cbb68::func_v0() {
+s32 UnkStruct_020cbb68::TryInitOnCreate() {
     SetScreenGap(32);
     LoadSubBg3();
     data_0208b594 = 17;
@@ -549,7 +549,7 @@ void UnkStruct_020cbb68::AdvanceStateAndDice() {
     gConfirmEvent = 0;
 }
 
-s32 UnkStruct_020cbb68::func_v6() {
+s32 UnkStruct_020cbb68::AdvanceOnExecute() {
     mAlternatingFrames++;
     mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
     AdvanceStateAndDice();
@@ -557,7 +557,7 @@ s32 UnkStruct_020cbb68::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020cbb68::func_v9() {
+s32 UnkStruct_020cbb68::DrawObject() {
     mUnk_2520.ResetView();
     if (mState > 3 && mState < 17) {
         s32 a = -1;
@@ -600,7 +600,7 @@ s32 UnkStruct_020cbb68::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020cbb68::func_v3() {
+s32 UnkStruct_020cbb68::Release() {
     gConfirmEvent = 0;
     gConfirmLatch = 0;
     data_ov128_02105c18 = 0;

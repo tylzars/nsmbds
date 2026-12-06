@@ -163,8 +163,8 @@ BOOL UnkStruct_02184dcc::func_ov090_0217ff28() {
     return TRUE;
 }
 
-s32 UnkStruct_02184dcc::func_v0() {
-    if (UnkStruct_02184c9c::func_v0() != 0) {
+s32 UnkStruct_02184dcc::TryInitOnCreate() {
+    if (UnkStruct_02184c9c::TryInitOnCreate() != 0) {
         u32 v1 = mUnk_08;
         mUnk_780 = ((v1 >> 24) & 0xf) + 1;
         mUnk_784 = (v1 >> 28) & 1;
@@ -189,7 +189,7 @@ s32 UnkStruct_02184dcc::func_v0() {
     return FALSE;
 }
 
-BOOL UnkStruct_02184dcc::func_v20() {
+BOOL UnkStruct_02184dcc::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     UnkStruct_020030e8 *v1 = mUnk_3f4;
     v1[0].func_v2();

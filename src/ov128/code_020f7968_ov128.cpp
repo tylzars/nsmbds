@@ -88,7 +88,7 @@ u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,    gFlyImageFrameCo
                                      gFallImageFrameCounts,     data_ov128_02100b08,   gTopImageFrameCounts,
                                      gCrashEndImageFrameCounts, gCrashImageFrameCounts};
 
-s32 UnkStruct_020f7968::func_v0() {
+s32 UnkStruct_020f7968::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT &= ~0x40;
     reg_G2_BG3OFS = 0;
@@ -217,14 +217,14 @@ s32 UnkStruct_020f7968::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020f7968::func_v6() {
+s32 UnkStruct_020f7968::AdvanceOnExecute() {
     (this->*gClimbStateAdvanceFuncs[mState])();
     AdvanceMarker();
     AdvanceDecorAngles();
     return TRUE;
 }
 
-s32 UnkStruct_020f7968::func_v9() {
+s32 UnkStruct_020f7968::DrawObject() {
     DrawCountdown();
     DrawTimeLimit();
     DrawFollowersAndPlayer();

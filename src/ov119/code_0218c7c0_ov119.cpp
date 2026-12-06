@@ -12,7 +12,7 @@
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-s32 UnkStruct_0218e194::func_v9() {
+s32 UnkStruct_0218e194::DrawObject() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     UnkStruct_02039208 v3;
@@ -60,9 +60,9 @@ s32 UnkStruct_0218e194::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_0218e194::func_v12() {}
+void UnkStruct_0218e194::NotifyEndRequested() {}
 
-s32 UnkStruct_0218e194::func_v3() {
+s32 UnkStruct_0218e194::Release() {
     s32 i;
     for (i = 0; i < 30; i++) {
         mUnk_bdc[i].func_0201c01c();
@@ -99,7 +99,7 @@ BOOL UnkStruct_0218e194::IsSegmentOutOfBounds(s32 segmentIndex) {
     return FALSE;
 }
 
-BOOL UnkStruct_0218e194::func_v21() {
+BOOL UnkStruct_0218e194::IsOutsideView() {
     Unk0200ace4 v2;
     UnkStruct_02039208 v1;
     s32 i;

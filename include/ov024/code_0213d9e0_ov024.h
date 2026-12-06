@@ -13,12 +13,12 @@ class UnkStruct_0213f6f0 : public UnkStruct_020ce83c {
 public:
     UnkStruct_0213f6f0() {}
     virtual ~UnkStruct_0213f6f0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
-    virtual BOOL func_v23();
-    virtual BOOL func_v24();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL AdvanceDefeatedFlightState();
+    virtual BOOL AdvanceSoundStartedFlightState();
     virtual s32 func_v41();
     virtual void func_v44();
     virtual void func_v46();

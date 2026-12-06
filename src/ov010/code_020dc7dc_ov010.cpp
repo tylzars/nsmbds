@@ -27,8 +27,8 @@ void UnkStruct_02125c9c::FlushAndDraw() {
     DrawNinePartQuad(mNinePartTexParts, &drawPos);
 }
 
-s32 UnkStruct_02125c9c::func_v0() {
-    if (UnkStruct_02125b80::func_v0() == 0) {
+s32 UnkStruct_02125c9c::TryInitOnCreate() {
+    if (UnkStruct_02125b80::TryInitOnCreate() == 0) {
         return 0;
     }
     mDrawFunc = (Unk02125c9cFn) &UnkStruct_02125c9c::FlushAndDraw;
@@ -57,18 +57,18 @@ inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
 inline UnkStruct_02125b80::~UnkStruct_02125b80() {}
 
-BOOL UnkStruct_02125c9c::func_v20() {
+BOOL UnkStruct_02125c9c::AdvanceNormalState() {
     mBounds.func_ov000_020ab2cc();
     func_ov000_0209adb0(0);
     return 1;
 }
 
-s32 UnkStruct_02125c9c::func_v9() {
+s32 UnkStruct_02125c9c::DrawObject() {
     (this->*mDrawFunc)();
     return 1;
 }
 
-s32 UnkStruct_02125c9c::func_v3() {
+s32 UnkStruct_02125c9c::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }

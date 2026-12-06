@@ -15,10 +15,10 @@ class UnkStruct_021330fc : public UnkStruct_020cee34 {
 public:
     UnkStruct_021330fc() {}
     virtual ~UnkStruct_021330fc() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov014_0212ffbc();
     BOOL func_ov014_021300b8();
     BOOL func_ov014_0213028c();

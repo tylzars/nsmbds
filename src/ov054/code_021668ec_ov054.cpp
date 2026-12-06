@@ -15,7 +15,7 @@ UnkStruct_02170414 *func_ov054_02166ad4(void) {
     return new UnkStruct_02170414;
 }
 
-s32 UnkStruct_02170414::func_v0() {
+s32 UnkStruct_02170414::TryInitOnCreate() {
     Unk020b063cB v1;
     u32 v2 = mUnk_08;
     if (mUnk_0c == 0x11d) {

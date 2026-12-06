@@ -111,8 +111,8 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
 
 extern "C" const s16 gVerticalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-s32 VerticalQuadMover::func_v0() {
-    if (UnkStruct_021257d0::func_v0() == 0) {
+s32 VerticalQuadMover::TryInitOnCreate() {
+    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return 0;
     }
     s32 lengthUnits = (mUnk_08 & 7) + 1;
@@ -173,7 +173,7 @@ s32 VerticalQuadMover::func_v0() {
     return 1;
 }
 
-BOOL VerticalQuadMover::func_v20() {
+BOOL VerticalQuadMover::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
@@ -183,7 +183,7 @@ BOOL VerticalQuadMover::func_v20() {
     return 1;
 }
 
-s32 VerticalQuadMover::func_v9() {
+s32 VerticalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
@@ -197,7 +197,7 @@ s32 VerticalQuadMover::func_v9() {
     return 1;
 }
 
-s32 VerticalQuadMover::func_v3() {
+s32 VerticalQuadMover::Release() {
     mLine.func_0201c01c();
     return 1;
 }

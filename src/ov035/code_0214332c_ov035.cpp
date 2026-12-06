@@ -29,7 +29,7 @@ BOOL func_ov035_0214397c(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02143c2c::func_v15() {
+s32 UnkStruct_02143c2c::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x4b0);
     void *v2 = func_02009cb4(0x4af);
     if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
@@ -71,7 +71,7 @@ void UnkStruct_02143c2c::func_v62(s32 a, s32 b, s32 c, u8 d) {
     func_ov035_02143428();
 }
 
-BOOL UnkStruct_02143c2c::func_v23() {
+BOOL UnkStruct_02143c2c::AdvanceDefeatedFlightState() {
     if (mUnk_2bd != 0) {
         mUnk_9c.mUnk_08 = mUnk_9c.mUnk_08 + 0x300;
     } else {
@@ -79,7 +79,7 @@ BOOL UnkStruct_02143c2c::func_v23() {
     }
     func_ov000_020a08a4();
     func_ov000_020a0a70();
-    func_v31();
+    AdvanceVisualsAfterMove();
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);
     return TRUE;
 }
@@ -174,7 +174,7 @@ void UnkStruct_02143c2c::func_ov035_02143428() {
     func_ov000_02099884(1);
 }
 
-s32 UnkStruct_02143c2c::func_v0() {
+s32 UnkStruct_02143c2c::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -197,19 +197,19 @@ s32 UnkStruct_02143c2c::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_02143c2c::func_v20() {
+BOOL UnkStruct_02143c2c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     func_ov000_0209adb0(0);
     mUnk_4c4 = data_ov000_020cae0c[data_02085a7c];
     return TRUE;
 }
 
-s32 UnkStruct_02143c2c::func_v10() {
-    mUnk_4ce = UnkStruct_020986e0::func_v10();
+s32 UnkStruct_02143c2c::TryPassDrawGate() {
+    mUnk_4ce = UnkStruct_020986e0::TryPassDrawGate();
     return mUnk_4ce;
 }
 
-s32 UnkStruct_02143c2c::func_v9() {
+s32 UnkStruct_02143c2c::DrawObject() {
     UnkStruct_02039208 a = mUnk_5c;
     UnkStruct_020391f8 b = mUnk_9c;
     func_ov000_020a04c0(&a, &b, 1);
@@ -220,11 +220,11 @@ s32 UnkStruct_02143c2c::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_02143c2c::func_v12() {
+void UnkStruct_02143c2c::NotifyEndRequested() {
     mUnk_120.func_ov000_020a4658();
 }
 
-s32 UnkStruct_02143c2c::func_v3() {
+s32 UnkStruct_02143c2c::Release() {
     return TRUE;
 }
 

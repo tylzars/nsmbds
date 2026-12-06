@@ -73,7 +73,7 @@ UnkStruct_02138f3c::UnkStruct_02138f3c() {
     mUnk_4cb = 0;
 }
 
-s32 UnkStruct_02138f3c::func_v0() {
+s32 UnkStruct_02138f3c::TryInitOnCreate() {
     u8 v1;
     s32 v2;
     u8 v4;
@@ -205,15 +205,15 @@ s32 UnkStruct_02138f3c::func_v0() {
     return 1;
 }
 
-void UnkStruct_02138f3c::func_v12() {
+void UnkStruct_02138f3c::NotifyEndRequested() {
     func_0200e7b8(0);
 }
 
-s32 UnkStruct_02138f3c::func_v3() {
+s32 UnkStruct_02138f3c::Release() {
     return 1;
 }
 
-s32 UnkStruct_02138f3c::func_v6() {
+s32 UnkStruct_02138f3c::AdvanceOnExecute() {
     if (mUnk_4cc > 0) {
         mUnk_4cc--;
         if (mUnk_4cc <= 0) {
@@ -390,7 +390,7 @@ s32 UnkStruct_02138f3c::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_02138f3c::func_v9() {
+s32 UnkStruct_02138f3c::DrawObject() {
     if (func_ov130_02137508() == 2) {
         for (s32 v1 = 0; v1 < data_02088804; v1++) {
             mUnk_c4[v1].DrawItem();

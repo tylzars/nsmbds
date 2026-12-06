@@ -15,7 +15,7 @@ CrossWatcher *CreateCrossWatcher(void) {
     return new CrossWatcher();
 }
 
-s32 CrossWatcher::func_v0() {
+s32 CrossWatcher::TryInitOnCreate() {
     u32 params = mUnk_08;
     mCrossLeftValue = params & 0x1f00;
     mCrossRightValue = (params & 0x1f) << 8;
@@ -38,17 +38,17 @@ s32 CrossWatcher::func_v0() {
     return 1;
 }
 
-s32 CrossWatcher::func_v3() {
+s32 CrossWatcher::Release() {
     return 1;
 }
 
-void CrossWatcher::func_v12() {}
+void CrossWatcher::NotifyEndRequested() {}
 
-s32 CrossWatcher::func_v9() {
+s32 CrossWatcher::DrawObject() {
     return 1;
 }
 
-s32 CrossWatcher::func_v6() {
+s32 CrossWatcher::AdvanceOnExecute() {
     if (!this->func_ov000_0209adb0(0)) {
         for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
             UnkStruct_021284e8 *slotObject = func_02020608(slotIndex);

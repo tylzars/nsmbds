@@ -16,10 +16,10 @@ typedef BOOL (UnkStruct_02132378::*Unk02132378Fn)(s32);
 class UnkStruct_02131d04 : public UnkStruct_020a0edc {
 public:
     UnkStruct_02131d04();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
     virtual ~UnkStruct_02131d04();
 
     BOOL func_ov012_02131944(s32 a);
@@ -36,11 +36,11 @@ public:
 
 class UnkStruct_02132378 : public UnkStruct_021257d0 {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
     virtual ~UnkStruct_02132378() {}
-    virtual BOOL func_v20();
+    virtual BOOL AdvanceNormalState();
 
     BOOL func_ov012_021313fc(s32 a);
     BOOL func_ov012_021314d0(s32 a);

@@ -45,11 +45,11 @@ UnkStruct_021291d0::UnkStruct_021291d0() {
 
 UnkStruct_021291d0::~UnkStruct_021291d0() {}
 
-s32 UnkStruct_021291d0::func_v15() {
+s32 UnkStruct_021291d0::TryCreateModelsOrLocateTex() {
     return TryFillPartQuadBarTexParams(mPartQuadBar.mTexParams);
 }
 
-s32 UnkStruct_021291d0::func_v0() {
+s32 UnkStruct_021291d0::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -63,7 +63,7 @@ s32 UnkStruct_021291d0::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_021291d0::func_v9() {
+s32 UnkStruct_021291d0::DrawObject() {
     if (mPartQuadBarLength != 0) {
         UnkStruct_02039208 drawPos(mUnk_5c.x, mUnk_5c.y + (mPartQuadBarLength >> 1), mUnk_5c.z);
         UnkStruct_020391f8 v2(mUnk_9c);
@@ -75,7 +75,7 @@ s32 UnkStruct_021291d0::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_021291d0::func_v6() {
+s32 UnkStruct_021291d0::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault(0);
     mBounds.func_ov000_020ab2cc();
     mHasSlotContact = 0;

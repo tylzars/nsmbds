@@ -153,7 +153,7 @@ UnkStruct_020ce6c4::UnkStruct_020ce6c4() {}
 
 UnkStruct_020ce6c4::~UnkStruct_020ce6c4() {}
 
-s32 UnkStruct_020ce6c4::func_v0() {
+s32 UnkStruct_020ce6c4::TryInitOnCreate() {
     u16 a;
 
     func_02010a84();
@@ -221,7 +221,7 @@ s32 UnkStruct_020ce6c4::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ce6c4::func_v3() {
+s32 UnkStruct_020ce6c4::Release() {
     if (mUnk_08 == 0) {
         mUnk_ab4.func_020180a4();
     }
@@ -229,7 +229,7 @@ s32 UnkStruct_020ce6c4::func_v3() {
     return 1;
 }
 
-void UnkStruct_020ce6c4::func_v12() {
+void UnkStruct_020ce6c4::NotifyEndRequested() {
     mUnk_1ac.func_ov009_020cd9ac();
 }
 
@@ -242,7 +242,7 @@ void UnkStruct_020ce6c4::func_ov009_020d34a0() {
     func_02008784(0x779, (void *) HW_DB_OBJ_PLTT);
 }
 
-s32 UnkStruct_020ce6c4::func_v6() {
+s32 UnkStruct_020ce6c4::AdvanceOnExecute() {
     static Unk020ce6c4Fn v1[5] = {
         data_ov009_020da7a4, data_ov009_020da8ec, data_ov009_020da6c4, data_ov009_020da63c, data_ov009_020da6ac,
     };
@@ -1921,7 +1921,7 @@ void UnkStruct_020ce6c4::func_ov009_020cf8a4() {
     }
 }
 
-s32 UnkStruct_020ce6c4::func_v9() {
+s32 UnkStruct_020ce6c4::DrawObject() {
     static Unk020ce6c4Fn v1[5] = {
         data_ov009_020da66c, data_ov009_020da6bc, data_ov009_020da78c, data_ov009_020da7fc, data_ov009_020da7f4,
     };

@@ -33,12 +33,12 @@ class UnkStruct_020db204 : public UnkStruct_020a0edc {
 public:
     UnkStruct_020db204() {}
     virtual ~UnkStruct_020db204();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
     void func_ov008_020db2e0();
     void func_ov008_020db354(s32 a);
     void func_ov008_020db380();
@@ -101,9 +101,9 @@ public:
 class UnkStruct_020e58f0 : public UnkStruct_020e5940 {
 public:
     virtual ~UnkStruct_020e58f0();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     void func_ov008_020ccd74();
     void func_ov008_020ccd78();
     void func_ov008_020ccd48(s32 a);
@@ -120,9 +120,9 @@ public:
 class UnkStruct_020e8c44 : public UnkStruct_020e5940 {
 public:
     virtual ~UnkStruct_020e8c44();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     void func_ov008_020d162c();
     void func_ov008_020d16a0(s32 a);
     void func_ov008_020d16cc();
@@ -150,9 +150,9 @@ extern void (UnkStruct_020e8c44::*data_ov008_020ee614[])();
 class UnkStruct_020e9c00 : public UnkStruct_020e5940 {
 public:
     virtual ~UnkStruct_020e9c00();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     UnkStruct_02039208 func_ov008_020de288(s32 a, s32 b, s32 c);
     void func_ov008_020de1dc(s32 a, s32 b, s32 c, s32 d);
     void func_ov008_020de2a8();
@@ -174,11 +174,11 @@ class UnkStruct_020e5830 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020e5830() {}
     virtual ~UnkStruct_020e5830();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
 
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;
@@ -188,11 +188,11 @@ class UnkStruct_020e5888 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020e5888() {}
     virtual ~UnkStruct_020e5888();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
 
     /* 64 */ u8 pad_64[0x4];
 };
@@ -200,12 +200,12 @@ public:
 class UnkStruct_020e59dc : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020e59dc();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
     void func_ov008_020cd4ac();
     void func_ov008_020cd520(s32 a);
     void func_ov008_020cd54c();

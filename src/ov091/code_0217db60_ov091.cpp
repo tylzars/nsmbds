@@ -45,14 +45,14 @@ void UnkStruct_0217e228::func_ov091_0217de34() {
     } while (v1 < v2);
 }
 
-s32 UnkStruct_0217e228::func_v0() {
+s32 UnkStruct_0217e228::TryInitOnCreate() {
     mUnk_3b4 = 1;
     MIi_CpuClear32(0, mWaveValues, 0x84);
     InitSegments();
     return TRUE;
 }
 
-BOOL UnkStruct_0217e228::func_v20() {
+BOOL UnkStruct_0217e228::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
@@ -61,7 +61,7 @@ BOOL UnkStruct_0217e228::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_0217e228::func_v9() {
+s32 UnkStruct_0217e228::DrawObject() {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&data_02085b20);
     s32 v3 = mUnk_5c.z;

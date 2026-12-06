@@ -22,18 +22,18 @@ BOOL LoadFileAndResetNextZIndex(void) {
 
 inline RotatingPlatform::~RotatingPlatform() {}
 
-s32 UnkStruct_021257d0::func_v15() {
+s32 UnkStruct_021257d0::TryCreateModelsOrLocateTex() {
     return mThreePartQuad.TryLocateTexById(0xc70b0596);
 }
 
-s32 UnkStruct_021257d0::func_v0() {
+s32 UnkStruct_021257d0::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    return UnkStruct_021256bc::func_v0();
+    return UnkStruct_021256bc::TryInitOnCreate();
 }
 
 void UnkStruct_02132378::ResetScale() {

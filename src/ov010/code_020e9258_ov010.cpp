@@ -12,7 +12,7 @@ UnkStruct_02126b90 *func_ov010_020e9310(void) {
     return new UnkStruct_02126b90();
 }
 
-s32 UnkStruct_02126b90::func_v0() {
+s32 UnkStruct_02126b90::TryInitOnCreate() {
     if ((mUnk_08 & 0xf) == 0) {
         mTimer = 200;
     } else {
@@ -21,19 +21,19 @@ s32 UnkStruct_02126b90::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02126b90::func_v6() {
+s32 UnkStruct_02126b90::AdvanceOnExecute() {
     if (mTimer != 0) {
         mTimer = mTimer - 1;
     }
     return 1;
 }
 
-s32 UnkStruct_02126b90::func_v9() {
+s32 UnkStruct_02126b90::DrawObject() {
     return 1;
 }
 
-void UnkStruct_02126b90::func_v12() {}
+void UnkStruct_02126b90::NotifyEndRequested() {}
 
-s32 UnkStruct_02126b90::func_v3() {
+s32 UnkStruct_02126b90::Release() {
     return 1;
 }

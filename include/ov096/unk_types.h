@@ -20,11 +20,11 @@ void func_ov054_02161f8c(void);
 class UnkStruct_0218a710 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218a710() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ UnkStruct_02160bd4 mUnk_3f4;
     /* 6b4 */ UnkStruct_02019c88 mUnk_6b4;
@@ -38,7 +38,7 @@ class UnkStruct_02039208;
 class UnkStruct_02187ef4 : public UnkStruct_0218a710 {
 public:
     virtual ~UnkStruct_02187ef4() {}
-    virtual s32 func_v15();
+    virtual s32 TryCreateModelsOrLocateTex();
     virtual void func_v67();
     virtual void func_v68(UnkStruct_020391e8 *a, s32 b);
     virtual void func_v69(s32 a, s32 b);
@@ -60,11 +60,11 @@ public:
 
 class UnkStruct_02188054 : public UnkStruct_021256bc {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov096_021861d4(s32 a);
     BOOL func_ov096_02185f3c(s32 a);
     void func_ov096_0218626c();
@@ -107,11 +107,11 @@ typedef BOOL (UnkStruct_0218821c::*Unk0218821cFn)(s32);
 class UnkStruct_0218821c : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218821c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov096_02187250(s32 a);
     BOOL func_ov096_021873f4(s32 a);
     BOOL func_ov096_0218751c(s32 a);

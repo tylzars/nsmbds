@@ -68,7 +68,7 @@ extern s32 data_ov128_02100510[];
 Unk021005f0 data_ov128_021005f0 = {func_ov128_020ec91c, 354, 354, 1, 11, data_ov128_02100510};
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
-s32 UnkStruct_020e90c0::func_v0() {
+s32 UnkStruct_020e90c0::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~3;
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2OFS = 0;
@@ -135,13 +135,13 @@ s32 UnkStruct_020e90c0::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e90c0::func_v6() {
+s32 UnkStruct_020e90c0::AdvanceOnExecute() {
     (this->*gRoundStateAdvanceFuncs[mState])();
     AdvanceMarkers();
     return 1;
 }
 
-s32 UnkStruct_020e90c0::func_v9() {
+s32 UnkStruct_020e90c0::DrawObject() {
     DrawTally(224, 20, 1);
     DrawOrderNumbers();
     DrawCountdown();

@@ -378,14 +378,14 @@ void UnkStruct_02189604::UpdateStripScaleThenEnd() {
     func_0204d08c();
 }
 
-s32 UnkStruct_02189604::func_v15() {
+s32 UnkStruct_02189604::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.func_02019948(func_02009cb4(0x529), 0, 0) == 0) {
         return FALSE;
     }
     return mIHatenaBlockNsbmd.func_02019948(func_02009cb4(0xc50b0528), 0, 0) != 0;
 }
 
-s32 UnkStruct_02189604::func_v0() {
+s32 UnkStruct_02189604::TryInitOnCreate() {
     mTilePos.mUnk_04 = mUnk_5c.x >> 12;
     mTilePos.mUnk_08 = -(mUnk_5c.y >> 12);
     mStartPos.mUnk_04 = mUnk_5c.x;
@@ -465,7 +465,7 @@ s32 UnkStruct_02189604::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_02189604::func_v20() {
+BOOL UnkStruct_02189604::AdvanceNormalState() {
     if (mUnk_a7c != 0) {
         mUnk_a7c = mUnk_a7c - 1;
     }
@@ -500,7 +500,7 @@ BOOL UnkStruct_02189604::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_02189604::func_v9() {
+s32 UnkStruct_02189604::DrawObject() {
     mStrip.Draw();
     if (mIsHidden == 0) {
         UnkStruct_02039208 drawPos = mUnk_5c;
@@ -521,7 +521,7 @@ s32 UnkStruct_02189604::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_02189604::func_v3() {
+s32 UnkStruct_02189604::Release() {
     mBounds.func_ov000_020ab350();
     return TRUE;
 }

@@ -222,7 +222,7 @@ BOOL LoadTogezoPaipoAndShellFiles(void) {
     return 1;
 }
 
-s32 UnkStruct_021526e0::func_v15() {
+s32 UnkStruct_021526e0::TryCreateModelsOrLocateTex() {
     if (mPaipoNsbmd.func_02019948(func_02009cb4(0xc70c05b0), 0, 0) == 0) {
         return 0;
     }
@@ -657,10 +657,10 @@ void UnkStruct_021526e0::func_v37(UnkStruct_020986e0 *striker) {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-BOOL UnkStruct_021526e0::func_v28() {
-    UnkStruct_020986e0::func_v28();
+BOOL UnkStruct_021526e0::AdvanceThrownReverseKeepSpeedState() {
+    UnkStruct_020986e0::AdvanceThrownReverseKeepSpeedState();
     if (func_ov000_020a6e70(mUnk_5c.x, mUnk_5c.y + 0x6000, 0, -1) != 0) {
-        func_v33();
+        StopBeingThrown();
         mUnk_340 = 0;
         SetCurrentFunc(func_ov042_0214e308_inline7());
         return 1;
@@ -668,8 +668,8 @@ BOOL UnkStruct_021526e0::func_v28() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::func_v30() {
-    UnkStruct_020986e0::func_v30();
+BOOL UnkStruct_021526e0::AdvanceSlideState() {
+    UnkStruct_020986e0::AdvanceSlideState();
     if (func_ov000_020a6e70(mUnk_5c.x, mUnk_5c.y + 0x6000, 0, -1) != 0) {
         func_v39();
         mUnk_340 = 0;
@@ -728,7 +728,7 @@ void UnkStruct_021526e0::func_v36() {
     mRecoveryHoldRemaining = 0;
 }
 
-BOOL UnkStruct_021526e0::func_v26() {
+BOOL UnkStruct_021526e0::AdvanceBeingCarriedState() {
     if (AdvanceRecoveryCountdown() != 0) {
         UnkStruct_021284e8 *slotObject = func_02020608(mUnk_11e);
         mUnk_2bd = slotObject->mUnk_2bd;
@@ -748,11 +748,11 @@ BOOL UnkStruct_021526e0::func_v26() {
         SetCurrentFunc(func_ov042_0214e308_inline17());
         return 1;
     }
-    return UnkStruct_020986e0::func_v26();
+    return UnkStruct_020986e0::AdvanceBeingCarriedState();
 }
 
-void UnkStruct_021526e0::func_v32() {
-    UnkStruct_020986e0::func_v32();
+void UnkStruct_021526e0::StartBeingThrown() {
+    UnkStruct_020986e0::StartBeingThrown();
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 | 0x2500000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 | 0x100000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 | 0x2500000;
@@ -765,8 +765,8 @@ void UnkStruct_021526e0::func_v32() {
     }
 }
 
-void UnkStruct_021526e0::func_v33() {
-    UnkStruct_020986e0::func_v33();
+void UnkStruct_021526e0::StopBeingThrown() {
+    UnkStruct_020986e0::StopBeingThrown();
     mUnk_5f0.mUnk_00 = mUnk_5f0.mUnk_00 & ~0x2500000;
     mUnk_5fc.mUnk_00 = mUnk_5fc.mUnk_00 & ~0x100000;
     mUnk_608.mUnk_00 = mUnk_608.mUnk_00 & ~0x2500000;
@@ -952,7 +952,7 @@ BOOL UnkStruct_021526e0::AdvanceRotatePitchUp() {
     return 1;
 }
 
-s32 UnkStruct_021526e0::func_v0() {
+s32 UnkStruct_021526e0::TryInitOnCreate() {
     if (mUnk_0c == 0x7b) {
         mModelKind = 4;
     } else {
@@ -1065,7 +1065,7 @@ s32 UnkStruct_021526e0::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_021526e0::func_v20() {
+BOOL UnkStruct_021526e0::AdvanceNormalState() {
     UnkStruct_02039208 probePos;
     mWasInFlaggedTileOrBelowLimit = mIsInFlaggedTileOrBelowLimit;
     AdvanceUpsideDownPitchAndFunc();
@@ -1172,7 +1172,7 @@ void UnkStruct_021526e0::func_v61(UnkStruct_020a4820 *ownCollider, UnkStruct_020
     }
 }
 
-s32 UnkStruct_021526e0::func_v9() {
+s32 UnkStruct_021526e0::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214e308B *carrier = (Unk0214e308B *) func_0204d6a8(mFirstCarrierObjectId);
         if (carrier != 0) {
@@ -1250,9 +1250,9 @@ s32 UnkStruct_021526e0::func_v9() {
     return 1;
 }
 
-void UnkStruct_021526e0::func_v12() {}
+void UnkStruct_021526e0::NotifyEndRequested() {}
 
-s32 UnkStruct_021526e0::func_v3() {
+s32 UnkStruct_021526e0::Release() {
     s32 i;
     for (i = 0; i < func_020202a0(); i++) {
         UnkStruct_021284e8 *slotObject = func_02020608(i);
@@ -1263,7 +1263,7 @@ s32 UnkStruct_021526e0::func_v3() {
     return 1;
 }
 
-void UnkStruct_021526e0::func_v31() {
+void UnkStruct_021526e0::AdvanceVisualsAfterMove() {
     s32 s = mUnk_340;
     if (s == 7 || s == 9) {
         mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + data_ov000_020c4ecc[mUnk_2bd];
@@ -1277,7 +1277,7 @@ s32 UnkStruct_021526e0::func_v41() {
         if (state == 9) {
             func_v39();
         } else if (state == 7) {
-            func_v33();
+            StopBeingThrown();
         } else if (state == 5) {
             func_v36();
         }
@@ -1380,7 +1380,7 @@ BOOL UnkStruct_021526e0::TryResolveContactAndSetFacing(UnkStruct_020986e0 *other
     return 0;
 }
 
-BOOL UnkStruct_021526e0::func_v21() {
+BOOL UnkStruct_021526e0::IsOutsideView() {
     Unk0200ace4 viewRect;
     viewRect.mUnk_00 = mUnk_384.mUnk_04 << 12;
     viewRect.mUnk_04 = mUnk_384.mUnk_08 << 12;

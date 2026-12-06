@@ -16,10 +16,10 @@ class UnkStruct_02177be4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02177be4();
     virtual ~UnkStruct_02177be4();
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov071_02177644(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 a);
     BOOL SetCurrentFunc(Unk02177be4Fn a, s32 b);
@@ -42,10 +42,10 @@ class UnkStruct_02178264 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02178264();
     virtual ~UnkStruct_02178264();
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02177cb0(s32 a);
     BOOL func_ov071_02177d48(s32 a);
@@ -75,12 +75,12 @@ class UnkStruct_02179894 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02179894() {}
     virtual ~UnkStruct_02179894();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v49();
     virtual BOOL func_v59(UnkStruct_020a4820 *a, UnkStruct_020a4820 *b);
     virtual void func_v60(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
@@ -116,10 +116,10 @@ class UnkStruct_020a4820;
 class UnkStruct_02179398 : public UnkStruct_020cee34 {
 public:
     virtual ~UnkStruct_02179398() {}
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v61(UnkStruct_020a4820 *a, UnkStruct_020986e0 *b);
     BOOL func_ov071_02175cc4();
     BOOL func_ov071_02176184();

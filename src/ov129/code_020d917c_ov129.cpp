@@ -91,7 +91,7 @@ UnkStruct_020d917c *func_ov129_020dbb30(void) {
     return new UnkStruct_020d917c();
 }
 
-s32 UnkStruct_020d917c::func_v0() {
+s32 UnkStruct_020d917c::TryInitOnCreate() {
     SetScreenGap(16);
     LoadMainBg3();
     void *bgCharFile = func_020087f0(0xcd13);
@@ -242,7 +242,7 @@ s32 UnkStruct_020d917c::func_v20(s32 requestCode) {
 
 void UnkStruct_020d917c::func_v21() {}
 
-s32 UnkStruct_020d917c::func_v6() {
+s32 UnkStruct_020d917c::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mAdvanceFrames++;
     mUnk_12b0.AdvanceHandlerLightsAndPathModel();
@@ -675,7 +675,7 @@ BOOL UnkStruct_020d917c::DoesAnyPlayerRemainToAct() {
     return FALSE;
 }
 
-s32 UnkStruct_020d917c::func_v9() {
+s32 UnkStruct_020d917c::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 39, -1, -1);
@@ -721,7 +721,7 @@ s32 UnkStruct_020d917c::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020d917c::func_v3() {
+s32 UnkStruct_020d917c::Release() {
     return 1;
 }
 

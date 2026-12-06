@@ -59,7 +59,7 @@ const s32 data_ov023_0213eb38[9][2] = {{0x400, 0x1800},  {-0x800, 0x1e00}, {0x12
                                        {-0xc00, 0x2400}, {0x1400, 0x3000}, {-0x1200, 0x3600},
                                        {0x800, 0x4200},  {-0x400, 0x3c00}, {0x200, 0x4800}};
 
-s32 UnkStruct_0213ec04::func_v15() {
+s32 UnkStruct_0213ec04::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4[0].func_02019948(func_02009cb4(0x5cc), 0, 0) == 0) {
         return FALSE;
     }
@@ -185,7 +185,7 @@ BOOL UnkStruct_0213ec04::func_ov023_0213d53c(s32 a) {
 const Unk0216c014 data_ov023_0213eae0 = {0, 0, 0};
 Unk0204c9a4W data_ov023_0213ebf0 = {{func_ov023_0213dbdc, 0x62, 0xe8}, func_ov023_0213dba8};
 
-s32 UnkStruct_0213ec04::func_v0() {
+s32 UnkStruct_0213ec04::TryInitOnCreate() {
     u32 b;
     mUnk_ff9 = (mUnk_08 & 7) + 2;
     if (func_v13(0x40, data_0208b720) == 0) {
@@ -267,7 +267,7 @@ void UnkStruct_0213ec04::func_ov023_0213d0b8() {
     mUnk_5c.z = 0x180000;
 }
 
-BOOL UnkStruct_0213ec04::func_v23() {
+BOOL UnkStruct_0213ec04::AdvanceDefeatedFlightState() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x300;
@@ -302,7 +302,7 @@ BOOL UnkStruct_0213ec04::func_v23() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213ec04::func_v24() {
+BOOL UnkStruct_0213ec04::AdvanceSoundStartedFlightState() {
     UnkStruct_02039208 a;
     UnkStruct_02039208 b;
     mUnk_9c.mUnk_06 = mUnk_9c.mUnk_06 + 0x300;
@@ -337,7 +337,7 @@ BOOL UnkStruct_0213ec04::func_v24() {
     return TRUE;
 }
 
-BOOL UnkStruct_0213ec04::func_v20() {
+BOOL UnkStruct_0213ec04::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault(0);
     for (s32 i = 0; i < mUnk_ff9; i++) {
         s32 a = mUnk_904[i].y;
@@ -479,7 +479,7 @@ void UnkStruct_0213ec04::func_v51() {
     func_ov023_0213c8f8();
 }
 
-s32 UnkStruct_0213ec04::func_v9() {
+s32 UnkStruct_0213ec04::DrawObject() {
     UnkStruct_02039208 a;
     UnkStruct_020391f8 b;
     func_ov000_02099440();
@@ -505,9 +505,9 @@ s32 UnkStruct_0213ec04::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_0213ec04::func_v12() {}
+void UnkStruct_0213ec04::NotifyEndRequested() {}
 
-s32 UnkStruct_0213ec04::func_v3() {
+s32 UnkStruct_0213ec04::Release() {
     for (s32 i = 0; i < mUnk_ff9; i++) {
         mUnk_994[i].func_ov000_020a4658();
     }

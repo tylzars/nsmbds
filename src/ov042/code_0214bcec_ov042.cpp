@@ -185,7 +185,7 @@ BOOL LoadBombheiFiles() {
     return 1;
 }
 
-s32 Bombhei::func_v15() {
+s32 Bombhei::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0xc70904d1);
     void *animationFile = func_02009cb4(0xc70804d0);
     if (mBombheiNsbmdAndNsbca.func_02019530(modelFile, animationFile, 0, 0, 0) != 0) {
@@ -369,18 +369,18 @@ void Bombhei::func_v36() {
     mBombheiNsbmdAndNsbca.func_02019440(2, 0, 0x800, 0);
 }
 
-void Bombhei::func_v32() {
-    UnkStruct_020986e0::func_v32();
+void Bombhei::StartBeingThrown() {
+    UnkStruct_020986e0::StartBeingThrown();
     mUnk_120.mUnk_14.mUnk_11 = 0;
     mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) ResolveMovingContact;
 }
 
-void Bombhei::func_v33() {
-    UnkStruct_020986e0::func_v33();
+void Bombhei::StopBeingThrown() {
+    UnkStruct_020986e0::StopBeingThrown();
     mLastPlayerSlot = mUnk_11e;
 }
 
-BOOL Bombhei::func_v26() {
+BOOL Bombhei::AdvanceBeingCarriedState() {
     if (TryExpireFuse() != 0) {
         mUnk_2bd = func_02020608(mUnk_11e)->mUnk_2bd;
         if (func_ov000_0209ff98() != 0) {
@@ -396,18 +396,18 @@ BOOL Bombhei::func_v26() {
         SetCurrentFunc(func_ov042_0214bcec_inline28(), 0);
         return 1;
     }
-    return UnkStruct_020986e0::func_v26();
+    return UnkStruct_020986e0::AdvanceBeingCarriedState();
 }
 
-BOOL Bombhei::func_v28() {
+BOOL Bombhei::AdvanceThrownReverseKeepSpeedState() {
     if (TryExpireFuse() != 0) {
         mLastPlayerSlot = mUnk_11e;
-        func_v33();
+        StopBeingThrown();
         mUnk_340 = 0;
         SetCurrentFunc(func_ov042_0214bcec_inline18(), 0);
         return 1;
     }
-    return UnkStruct_020986e0::func_v28();
+    return UnkStruct_020986e0::AdvanceThrownReverseKeepSpeedState();
 }
 
 void Bombhei::SetFacingAndPushVelocity() {
@@ -591,7 +591,7 @@ void Bombhei::func_v62(s32 a, s32 b, s32 c, u8 d) {
     UnkStruct_020986e0::func_v62(a, b, c, d);
 }
 
-s32 Bombhei::func_v0() {
+s32 Bombhei::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return 0;
     }
@@ -739,7 +739,7 @@ skip:
     }
 }
 
-BOOL Bombhei::func_v20() {
+BOOL Bombhei::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (func_ov000_02098fbc() != 0) {
         SetCurrentFunc(func_ov042_0214bcec_inline13(), 0);
@@ -752,7 +752,7 @@ BOOL Bombhei::func_v20() {
     return 1;
 }
 
-s32 Bombhei::func_v9() {
+s32 Bombhei::DrawObject() {
     if (mIsCarried != 0) {
         Unk0214c758A *carrier = (Unk0214c758A *) func_0204d6a8(mCarrierObjectId);
         if (carrier != 0) {
@@ -807,7 +807,7 @@ s32 Bombhei::func_v41() {
     s32 stateValue = mUnk_340;
     if (stateValue != 0) {
         if (stateValue == 7) {
-            func_v33();
+            StopBeingThrown();
         } else if (stateValue == 5) {
             func_v36();
         }
@@ -822,13 +822,13 @@ s32 Bombhei::func_v41() {
     return SetCurrentFunc(func_ov042_0214bcec_inline10(), 0);
 }
 
-void Bombhei::func_v12() {}
+void Bombhei::NotifyEndRequested() {}
 
-s32 Bombhei::func_v3() {
+s32 Bombhei::Release() {
     return 1;
 }
 
-void Bombhei::func_v31() {
+void Bombhei::AdvanceVisualsAfterMove() {
     mBombheiNsbmdAndNsbca.mUnk_90.func_0201feb8();
 }
 
@@ -1064,7 +1064,7 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
     s32 stateValue = mUnk_340;
     if (stateValue != 0) {
         if (stateValue == 7) {
-            func_v33();
+            StopBeingThrown();
         } else if (stateValue == 5) {
             func_v36();
         }

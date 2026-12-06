@@ -34,7 +34,7 @@ UnkStruct_020f9824 *func_ov129_020fc6d8(void) {
     return new UnkStruct_020f9824();
 }
 
-s32 UnkStruct_020f9824::func_v0() {
+s32 UnkStruct_020f9824::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;
@@ -119,7 +119,7 @@ s32 UnkStruct_020f9824::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020f9824::func_v6() {
+s32 UnkStruct_020f9824::AdvanceOnExecute() {
     StopCountdownWhenAnySolved();
     ClearCellOwnersByReleaseByte();
     ClaimCellAtTouchAndToggleIfLocal();
@@ -135,7 +135,7 @@ s32 UnkStruct_020f9824::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020f9824::func_v9() {
+s32 UnkStruct_020f9824::DrawObject() {
     DrawSecondsRemaining();
     ((UnkStruct_020bba38 *) &pad_394[0])->func_ov129_020bf8f0();
     ((UnkStruct_020bba38 *) &pad_4a0[0])->func_ov129_020bf8f0();

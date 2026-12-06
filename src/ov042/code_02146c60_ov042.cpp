@@ -181,7 +181,7 @@ BOOL UnkStruct_02151c4c::AdvanceCreateAtTailOffsets() {
     return 1;
 }
 
-s32 UnkStruct_02151c4c::func_v0() {
+s32 UnkStruct_02151c4c::TryInitOnCreate() {
     mHomeY = mUnk_5c.y;
     u32 param = mUnk_08;
     mHeightKind = param & 0xf;
@@ -216,7 +216,7 @@ void UnkStruct_02151c4c::RequestEndUnlessMatchesSlotObject() {
     func_ov000_02099884(1);
 }
 
-s32 UnkStruct_02151c4c::func_v6() {
+s32 UnkStruct_02151c4c::AdvanceOnExecute() {
     AdvanceCurrentFuncOrDefault();
     RequestEndUnlessMatchesSlotObject();
     return 1;

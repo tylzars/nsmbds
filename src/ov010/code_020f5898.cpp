@@ -404,7 +404,7 @@ BOOL UnkStruct_021271f0::AdvanceCreateOnUpwardContact() {
     return 1;
 }
 
-s32 UnkStruct_021271f0::func_v0() {
+s32 UnkStruct_021271f0::TryInitOnCreate() {
     u32 packedParams = mUnk_08;
     mUnk_3f8 = packedParams & 0xf;
     mOffsetTileCountY = (packedParams >> 4) & 0xf;
@@ -420,7 +420,7 @@ s32 UnkStruct_021271f0::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_021271f0::func_v20() {
+BOOL UnkStruct_021271f0::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     mPlayerUpwardContact = 0;

@@ -97,8 +97,8 @@ class UnkStruct_020a11a8 : public UnkStruct_020a0edc {
 public:
     UnkStruct_020a11a8();
     virtual ~UnkStruct_020a11a8();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
 
     /* 120 */ UnkStruct_020a4820 mUnk_120;
     /* 1d0 */ UnkStruct_020a6c28 mUnk_1d0;
@@ -116,24 +116,24 @@ class UnkStruct_020986e0 : public UnkStruct_020a11a8 {
 public:
     UnkStruct_020986e0();
     virtual ~UnkStruct_020986e0() {}
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v10();
-    virtual BOOL func_v20();
-    virtual BOOL func_v21();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 TryPassDrawGate();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL IsOutsideView();
     virtual BOOL func_v22();
-    virtual BOOL func_v23();
-    virtual BOOL func_v24();
+    virtual BOOL AdvanceDefeatedFlightState();
+    virtual BOOL AdvanceSoundStartedFlightState();
     virtual BOOL func_v25(UnkStruct_020986e0 *a, s32 b, s32 c, s32 d);
-    virtual BOOL func_v26();
+    virtual BOOL AdvanceBeingCarriedState();
     virtual BOOL func_v27();
-    virtual BOOL func_v28();
+    virtual BOOL AdvanceThrownReverseKeepSpeedState();
     virtual BOOL func_v29();
-    virtual BOOL func_v30();
-    virtual void func_v31();
-    virtual void func_v32();
-    virtual void func_v33();
+    virtual BOOL AdvanceSlideState();
+    virtual void AdvanceVisualsAfterMove();
+    virtual void StartBeingThrown();
+    virtual void StopBeingThrown();
     virtual BOOL func_v34();
     virtual void func_v35();
     virtual void func_v36();

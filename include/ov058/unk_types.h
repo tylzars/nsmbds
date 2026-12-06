@@ -14,12 +14,12 @@ class UnkStruct_02173694 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02173694() {}
     virtual ~UnkStruct_02173694() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void func_ov058_02172908();
     BOOL func_ov058_02172b4c();
     BOOL func_ov058_02172c9c();
@@ -42,8 +42,8 @@ class UnkStruct_021737bc : public UnkStruct_020986e0 {
 public:
     UnkStruct_021737bc() {}
     virtual ~UnkStruct_021737bc() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
     BOOL func_ov058_021732d4();
     s32 func_ov058_02173424(UnkStruct_020986e0 *a);
     void AdvanceCurrentFunc();

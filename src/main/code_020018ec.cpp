@@ -72,7 +72,7 @@ int main(void) {
     }
 }
 
-s32 UnkStruct_020ceb64::func_v0() {
+s32 UnkStruct_020ceb64::TryInitOnCreate() {
     u16 s;
 
     s = 0;

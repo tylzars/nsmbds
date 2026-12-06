@@ -15,7 +15,7 @@ BOOL func_ov096_021859c8(void) {
     return TRUE;
 }
 
-s32 UnkStruct_02187ef4::func_v15() {
+s32 UnkStruct_02187ef4::TryCreateModelsOrLocateTex() {
     return mUnk_784.func_ov054_02161f5c();
 }
 

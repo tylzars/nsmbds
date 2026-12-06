@@ -33,7 +33,7 @@ u8 *gMultiPlayerSequenceImages[8] = {gMultiStartImages,    gMultiFlyImages,     
                                      gMultiFallImages,     gMultiTopNotFirstImages, gMultiTopFirstImages,
                                      gMultiCrashEndImages, gMultiCrashImages};
 
-s32 UnkStruct_020ccd94::func_v6() {
+s32 UnkStruct_020ccd94::AdvanceOnExecute() {
     (this->*gMultiClimbStateAdvanceFuncs[mState])();
     AdvanceMarkersThenClearOnMicInput();
     AdvanceRankTimerThenSetDoneByte();
@@ -42,7 +42,7 @@ s32 UnkStruct_020ccd94::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ccd94::func_v9() {
+s32 UnkStruct_020ccd94::DrawObject() {
     mRankRows.DrawRows();
     DrawCountdown();
     DrawTimeLimit();

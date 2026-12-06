@@ -171,7 +171,7 @@ static inline Unk020e7260Fn func_ov129_020e8f4c_inline() {
 Unk020e7260Fn gMultiFindWindowStateAdvanceFuncs[3] = {func_ov129_020e7afc_inline(), func_ov129_020e7a98_inline(),
                                                       func_ov129_020e7a08_inline()};
 
-s32 UnkStruct_020e7260::func_v0() {
+s32 UnkStruct_020e7260::TryInitOnCreate() {
     void *bg3Chars = func_020087f0(0xd700);
     if (bg3Chars == NULL) {
         return 0;
@@ -242,7 +242,7 @@ s32 UnkStruct_020e7260::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e7260::func_v6() {
+s32 UnkStruct_020e7260::AdvanceOnExecute() {
     (this->*gMultiFindStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf920();
@@ -250,7 +250,7 @@ s32 UnkStruct_020e7260::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020e7260::func_v9() {
+s32 UnkStruct_020e7260::DrawObject() {
     func_ov129_020e770c();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x504)->func_ov129_020bf8f0();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x610)->func_ov129_020bf8f0();
@@ -1492,7 +1492,7 @@ void WriteMultiCircleWindowNextLine(void) {
     MIi_CpuCopy32((u32 *) data_ov130_0213ad34[data_ov130_0213acf4] + nextLine, (u32 *) &reg_G2_WIN0H, 4);
 }
 
-void UnkStruct_020e7260::func_v5(s32 a) {
+void UnkStruct_020e7260::ProcessDeleteResult(s32 a) {
     if (a == 2 && (void *) OS_GetIrqFunction(2) == (void *) WriteMultiCircleWindowNextLine) {
         u16 savedMasterEnable;
         do {
@@ -1505,7 +1505,7 @@ void UnkStruct_020e7260::func_v5(s32 a) {
         reg_OS_IME;
         reg_OS_IME = 1;
     }
-    UnkStruct_020b9698::func_v5(a);
+    UnkStruct_020b9698::ProcessDeleteResult(a);
 }
 
 void UnkStruct_020e7260::ClearTouchLockouts() {

@@ -1,8 +1,8 @@
 _ZN18UnkStruct_021483c4D1Ev kind:function(arm,size=0x68) addr:0x02146c60 weak
 _ZN18UnkStruct_021483c4D0Ev kind:function(arm,size=0x70) addr:0x02146cc8 weak
-_ZN18UnkStruct_021483c47func_v9Ev kind:function(arm,size=0xf0) addr:0x02146d38
-_ZN18UnkStruct_021483c47func_v0Ev kind:function(arm,size=0x198) addr:0x02146e28
-_ZN18UnkStruct_021483c48func_v20Ev kind:function(arm,size=0x30) addr:0x02146fc0
+_ZN18UnkStruct_021483c410DrawObjectEv kind:function(arm,size=0xf0) addr:0x02146d38
+_ZN18UnkStruct_021483c415TryInitOnCreateEv kind:function(arm,size=0x198) addr:0x02146e28
+_ZN18UnkStruct_021483c418AdvanceNormalStateEv kind:function(arm,size=0x30) addr:0x02146fc0
 _ZN18UnkStruct_021483c418AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x02146ff0
 _ZN18UnkStruct_021483c419func_ov050_0214702cEi kind:function(arm,size=0x4c) addr:0x0214702c
 _ZN18UnkStruct_021483c419func_ov050_02147078Ei kind:function(arm,size=0x224) addr:0x02147078
@@ -16,7 +16,7 @@ _ZN18UnkStruct_021483c48func_v51Ev kind:function(arm,size=0x30) addr:0x02147f90
 _ZN18UnkStruct_021483c48func_v43Ev kind:function(arm,size=0x30) addr:0x02147fc0
 _ZN18UnkStruct_021483c48func_v49Ev kind:function(arm,size=0x88) addr:0x02147ff0
 _ZN18UnkStruct_021483c48func_v61EP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x15c) addr:0x02148078
-_ZN18UnkStruct_021483c48func_v15Ev kind:function(arm,size=0x58) addr:0x021481d4
+_ZN18UnkStruct_021483c426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x58) addr:0x021481d4
 _Z19func_ov050_0214822cv kind:function(arm,size=0x34) addr:0x0214822c
 _Z19func_ov050_02148260v kind:function(arm,size=0x38) addr:0x02148260
 data_ov050_02148298 kind:data(any) addr:0x02148298

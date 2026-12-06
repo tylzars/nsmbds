@@ -15,11 +15,11 @@ UnkStruct_0201325c *func_ov040_02146440(void) {
     return new UnkStruct_02146aec();
 }
 
-BOOL UnkStruct_02146aec::func_v20() {
+BOOL UnkStruct_02146aec::AdvanceNormalState() {
     return TRUE;
 }
 
-s32 UnkStruct_02146aec::func_v0() {
+s32 UnkStruct_02146aec::TryInitOnCreate() {
     mUnk_3e6 = 1;
     mUnk_3b4 = 1;
     return TRUE;

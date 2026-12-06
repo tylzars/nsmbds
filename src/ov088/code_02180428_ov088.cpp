@@ -166,8 +166,8 @@ void UnkStruct_02182454::func_ov088_02180748() {
     mThreePartQuad.DrawQuadsOfLength(&v1, &mUnk_4a0, mUnk_4d0, 0);
 }
 
-s32 UnkStruct_02182454::func_v0() {
-    if (UnkStruct_021257d0::func_v0() == 0) {
+s32 UnkStruct_02182454::TryInitOnCreate() {
+    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mUnk_bc = 0;
@@ -198,7 +198,7 @@ s32 UnkStruct_02182454::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_02182454::func_v20() {
+BOOL UnkStruct_02182454::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return TRUE;
     }
@@ -206,12 +206,12 @@ BOOL UnkStruct_02182454::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_02182454::func_v9() {
+s32 UnkStruct_02182454::DrawObject() {
     (this->*mUnk_4b8)();
     return TRUE;
 }
 
-s32 UnkStruct_02182454::func_v3() {
+s32 UnkStruct_02182454::Release() {
     mUnk_430.func_0201c01c();
     return TRUE;
 }

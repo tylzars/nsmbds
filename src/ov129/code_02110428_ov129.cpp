@@ -35,7 +35,7 @@ UnkStruct_02110428 *func_ov129_02113768() {
     return new UnkStruct_02110428();
 }
 
-s32 UnkStruct_02110428::func_v0() {
+s32 UnkStruct_02110428::TryInitOnCreate() {
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2OFS = 0;
@@ -107,7 +107,7 @@ s32 UnkStruct_02110428::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02110428::func_v6() {
+s32 UnkStruct_02110428::AdvanceOnExecute() {
     (this->*gMultiRoundStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
@@ -116,7 +116,7 @@ s32 UnkStruct_02110428::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_02110428::func_v9() {
+s32 UnkStruct_02110428::DrawObject() {
     DrawReflectingImage();
     DrawOrderNumbers();
     DrawCountdown();

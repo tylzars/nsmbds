@@ -95,7 +95,7 @@ void UnkStruct_020e41d4::LoadMainBg1ToBg3() {
     func_020087c0(backgroundPalette);
 }
 
-s32 UnkStruct_020e41d4::func_v0() {
+s32 UnkStruct_020e41d4::TryInitOnCreate() {
     void *objChars = func_020087f0(0xea06);
     void *objPalette = func_020087f0(0xea05);
     func_02067258(objChars, (u16 *) HW_OBJ_VRAM);
@@ -290,7 +290,7 @@ void UnkStruct_020e41d4::AdvanceUntilAllHiddenThenShowResult() {
 
 void UnkStruct_020e41d4::NopHandler() {}
 
-s32 UnkStruct_020e41d4::func_v6() {
+s32 UnkStruct_020e41d4::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf920();
     mPenMarkers.AdvanceFollowPensWrapper();
@@ -372,7 +372,7 @@ void UnkStruct_020e41d4::DrawLifeIcons() {
     }
 }
 
-s32 UnkStruct_020e41d4::func_v9() {
+s32 UnkStruct_020e41d4::DrawObject() {
     DrawLifeIcons();
     OFFSET_PTR(UnkStruct_020bba38, this, 0x15ac)->func_ov129_020bf8f0();
     mPenMarkers.DrawMarkers();
@@ -381,7 +381,7 @@ s32 UnkStruct_020e41d4::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020e41d4::func_v3() {
+s32 UnkStruct_020e41d4::Release() {
     return 1;
 }
 

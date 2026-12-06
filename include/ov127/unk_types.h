@@ -51,8 +51,8 @@ class UnkStruct_02099be0 : public UnkStruct_0203d2d0 {
 public:
     UnkStruct_02099be0();
     virtual ~UnkStruct_02099be0();
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
     virtual void func_v18(s32 a, s32 b, s32 c, s32 d);
     virtual void func_v19(s32 a);
     virtual s32 func_v20(s32 a);

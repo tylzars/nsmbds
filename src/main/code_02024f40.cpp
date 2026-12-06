@@ -10,7 +10,7 @@ Unk0203d320 data_0203d320 = {func_0202584c, 0x1470147};
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-s32 UnkStruct_0203d330::func_v9() {
+s32 UnkStruct_0203d330::DrawObject() {
     s32 i;
     if (mUnk_64 != 0 && mUnk_79 != 0) {
         for (i = 0; i < 4; i++) {
@@ -26,7 +26,7 @@ s32 UnkStruct_0203d330::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_0203d330::func_v3() {
+s32 UnkStruct_0203d330::Release() {
     if (mUnk_64 != 0) {
         delete[] mUnk_64;
         mUnk_64 = 0;

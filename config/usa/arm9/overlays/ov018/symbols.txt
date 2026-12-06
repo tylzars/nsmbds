@@ -1,12 +1,12 @@
 _ZN18UnkStruct_0213250cD1Ev kind:function(arm,size=0x88) addr:0x0212f900 weak
 _ZN18UnkStruct_0213250cD0Ev kind:function(arm,size=0x90) addr:0x0212f988 weak
-_ZN18UnkStruct_0213250c7func_v3Ev kind:function(arm,size=0x1c) addr:0x0212fa18
-_ZN18UnkStruct_0213250c8func_v12Ev kind:function(arm,size=0x10) addr:0x0212fa34
-_ZN18UnkStruct_0213250c7func_v9Ev kind:function(arm,size=0x140) addr:0x0212fa44
+_ZN18UnkStruct_0213250c7ReleaseEv kind:function(arm,size=0x1c) addr:0x0212fa18
+_ZN18UnkStruct_0213250c18NotifyEndRequestedEv kind:function(arm,size=0x10) addr:0x0212fa34
+_ZN18UnkStruct_0213250c10DrawObjectEv kind:function(arm,size=0x140) addr:0x0212fa44
 _ZN18UnkStruct_0213250c19func_ov018_0212fb84Ev kind:function(arm,size=0x50) addr:0x0212fb84
 _ZN18UnkStruct_0213250c19func_ov018_0212fbd4Ev kind:function(arm,size=0xd8) addr:0x0212fbd4
-_ZN18UnkStruct_0213250c7func_v0Ev kind:function(arm,size=0x1b0) addr:0x0212fcac
-_ZN18UnkStruct_0213250c8func_v20Ev kind:function(arm,size=0x130) addr:0x0212fe5c
+_ZN18UnkStruct_0213250c15TryInitOnCreateEv kind:function(arm,size=0x1b0) addr:0x0212fcac
+_ZN18UnkStruct_0213250c18AdvanceNormalStateEv kind:function(arm,size=0x130) addr:0x0212fe5c
 _ZN18UnkStruct_0213250c19func_ov018_0212ff8cEv kind:function(arm,size=0x150) addr:0x0212ff8c
 _ZN18UnkStruct_0213250c19func_ov018_021300dcEi kind:function(arm,size=0xd0) addr:0x021300dc
 _ZN18UnkStruct_0213250c19func_ov018_021301acEi kind:function(arm,size=0x12c) addr:0x021301ac
@@ -25,7 +25,7 @@ _ZN18UnkStruct_0213250c8func_v51Ev kind:function(arm,size=0x144) addr:0x02131b44
 _ZN18UnkStruct_0213250c8func_v43Ev kind:function(arm,size=0xc0) addr:0x02131c88
 _ZN18UnkStruct_0213250c8func_v61EP18UnkStruct_020a4820P18UnkStruct_020986e0 kind:function(arm,size=0x41c) addr:0x02131d48
 _ZN18UnkStruct_0213250c19func_ov018_02132164Ei kind:function(arm,size=0x104) addr:0x02132164
-_ZN18UnkStruct_0213250c8func_v15Ev kind:function(arm,size=0x94) addr:0x02132268
+_ZN18UnkStruct_0213250c26TryCreateModelsOrLocateTexEv kind:function(arm,size=0x94) addr:0x02132268
 _ZN18UnkStruct_0213250c19func_ov018_021322fcEv kind:function(arm,size=0x48) addr:0x021322fc
 _Z19func_ov018_02132344v kind:function(arm,size=0x5c) addr:0x02132344
 data_ov018_021323a0 kind:data(any) addr:0x021323a0

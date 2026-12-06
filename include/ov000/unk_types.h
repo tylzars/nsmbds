@@ -208,7 +208,7 @@ public:
         MTX_Identity43_(&mUnk_9c);
     }
     virtual ~UnkStruct_020a3a5c();
-    virtual s32 func_v9();
+    virtual s32 DrawObject();
 
     /* 5c */ MtxFx44 mUnk_5c;
     /* 9c */ MtxFx43 mUnk_9c;

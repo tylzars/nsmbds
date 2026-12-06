@@ -4,7 +4,7 @@
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 
-s32 UnkStruct_020fc7e8::func_v6() {
+s32 UnkStruct_020fc7e8::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     gIsSwitchSoundStarted = 0;
     mUnk_47c.func_ov130_021259e8();
@@ -76,7 +76,7 @@ s32 UnkStruct_020fc7e8::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020fc7e8::func_v9() {
+s32 UnkStruct_020fc7e8::DrawObject() {
     if (mBannerState >= 2 && mBannerState <= 4) {
         func_ov130_021262dc(gBannerImage, mBannerPosX, 96, -1, 0);
     }

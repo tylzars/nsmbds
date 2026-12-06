@@ -14,10 +14,10 @@
 
 inline UnkStruct_0203d2d0::~UnkStruct_0203d2d0() {}
 
-s32 UnkStruct_02126a38::func_v1() {
+s32 UnkStruct_02126a38::TryPassCreateGate() {
     u8 *a;
     u8 *b;
-    if (UnkStruct_0203d2d0::func_v1() == 0) {
+    if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
         return 0;
     }
     func_02024ee0();
@@ -52,8 +52,8 @@ s32 UnkStruct_02126a38::func_v1() {
     return 1;
 }
 
-s32 UnkStruct_02126a38::func_v7() {
-    if (UnkStruct_0203d2d0::func_v7() == 0) {
+s32 UnkStruct_02126a38::TryPassExecuteGate() {
+    if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
         return 0;
     }
     func_ov130_02126fc8();

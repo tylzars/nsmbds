@@ -89,15 +89,15 @@ const Unk020fb4a0 gLayouts[10] = {
     {1, 1, 1, 1, 0, 0, 1}, {1, 1, 3, 2, 0, 0, 1}, {2, 2, 1, 1, 0, 3, 1}, {1, 1, 4, 2, 1, 0, 0}, {3, 3, 3, 1, 0, 2, 1},
     {2, 2, 3, 2, 0, 2, 1}, {1, 1, 6, 2, 1, 0, 1}, {3, 3, 4, 1, 0, 1, 1}, {2, 1, 1, 1, 0, 3, 1}, {3, 2, 4, 2, 0, 4, 0}};
 
-void UnkStruct_020c8224::func_v5(s32 a) {
+void UnkStruct_020c8224::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         func_02044a50(mStrokeMap);
         func_02044a50(mInkMap);
-        UnkStruct_020bb3b4::func_v5(a);
+        UnkStruct_020bb3b4::ProcessDeleteResult(a);
     }
 }
 
-s32 UnkStruct_020c8224::func_v0() {
+s32 UnkStruct_020c8224::TryInitOnCreate() {
     mStrokeMap = (u8(*)[344]) func_02044a6c(88064);
     mInkMap = (u8(*)[344]) func_02044a6c(88064);
     mBottomY = 152;
@@ -171,7 +171,7 @@ void UnkStruct_020c8224::func_v19(s32 a) {
 
 #define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 
-s32 UnkStruct_020c8224::func_v6() {
+s32 UnkStruct_020c8224::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             if (mAllSolved == 1) {
@@ -330,7 +330,7 @@ s32 UnkStruct_020c8224::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020c8224::func_v9() {
+s32 UnkStruct_020c8224::DrawObject() {
     Unk020fb410 c;
     DrawTally(224, 20, 1);
     if (mState == 3 && mResultTimer == 0) {

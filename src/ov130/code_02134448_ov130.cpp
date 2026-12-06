@@ -36,7 +36,7 @@ UnkStruct_02138fb8 *func_ov130_02134e14(void) {
     return new UnkStruct_02138fb8();
 }
 
-s32 UnkStruct_02138fb8::func_v0() {
+s32 UnkStruct_02138fb8::TryInitOnCreate() {
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);
@@ -102,7 +102,7 @@ s32 UnkStruct_02138fb8::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02138fb8::func_v6() {
+s32 UnkStruct_02138fb8::AdvanceOnExecute() {
     func_0200e6f4();
     for (s32 v1 = 0; v1 < 2; v1++) {
         mUnk_1a4[v1].UpdateItem();
@@ -159,7 +159,7 @@ s32 UnkStruct_02138fb8::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_02138fb8::func_v9() {
+s32 UnkStruct_02138fb8::DrawObject() {
     for (s32 v1 = data_02088804 - 1; v1 >= 0; v1--) {
         mUnk_64[v1].DrawItem();
     }
@@ -170,7 +170,7 @@ s32 UnkStruct_02138fb8::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_02138fb8::func_v3() {
+s32 UnkStruct_02138fb8::Release() {
     return 1;
 }
 

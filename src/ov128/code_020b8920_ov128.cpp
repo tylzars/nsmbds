@@ -432,8 +432,8 @@ void StartStateAndClearRevealIfLive(s32 state) {
     gLiveObject->mRevealFrames = 0;
 }
 
-s32 UnkStruct_020bb3b4::func_v1() {
-    if (UnkStruct_0203d2d0::func_v1() == 0) {
+s32 UnkStruct_020bb3b4::TryPassCreateGate() {
+    if (UnkStruct_0203d2d0::TryPassCreateGate() == 0) {
         return 0;
     }
     if (func_v27() == 0) {
@@ -459,13 +459,13 @@ s32 UnkStruct_020bb3b4::func_v1() {
     return 1;
 }
 
-void UnkStruct_020bb3b4::func_v2(s32 a) {
+void UnkStruct_020bb3b4::ProcessCreateResult(s32 a) {
     func_v35(a);
     StopMusicIfKindZeroElseStart();
-    UnkStruct_02099be0::func_v2(a);
+    UnkStruct_02099be0::ProcessCreateResult(a);
 }
 
-void UnkStruct_020bb3b4::func_v5(s32 a) {
+void UnkStruct_020bb3b4::ProcessDeleteResult(s32 a) {
     if (a == 2) {
         AddToTableIfLive();
         RemoveButtonsOfKind(47);
@@ -475,11 +475,11 @@ void UnkStruct_020bb3b4::func_v5(s32 a) {
         }
         func_020090d0(data_0208fb98[mUnk_0c]->mUnk_10);
     }
-    UnkStruct_02099be0::func_v5(a);
+    UnkStruct_02099be0::ProcessDeleteResult(a);
 }
 
-s32 UnkStruct_020bb3b4::func_v7() {
-    if (UnkStruct_0203d2d0::func_v7() == 0) {
+s32 UnkStruct_020bb3b4::TryPassExecuteGate() {
+    if (UnkStruct_0203d2d0::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_0208b614->IsFadeClear() != 0) {
@@ -519,12 +519,12 @@ s32 UnkStruct_020bb3b4::func_v7() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::func_v6() {
+s32 UnkStruct_020bb3b4::AdvanceOnExecute() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::func_v10() {
-    if (UnkStruct_0203d2d0::func_v10() == 0) {
+s32 UnkStruct_020bb3b4::TryPassDrawGate() {
+    if (UnkStruct_0203d2d0::TryPassDrawGate() == 0) {
         return 0;
     }
     if (func_v28() != 0) {
@@ -540,11 +540,11 @@ s32 UnkStruct_020bb3b4::func_v10() {
     return 1;
 }
 
-s32 UnkStruct_020bb3b4::func_v9() {
+s32 UnkStruct_020bb3b4::DrawObject() {
     return 1;
 }
 
-void UnkStruct_020bb3b4::func_v12() {}
+void UnkStruct_020bb3b4::NotifyEndRequested() {}
 
 BOOL UnkStruct_020bb3b4::func_v27() {
     return 0;

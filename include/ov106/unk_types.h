@@ -26,11 +26,11 @@ typedef void (UnkStruct_0218ad74::*Unk0218ad74FnA)();
 class UnkStruct_0218ad74 : public UnkStruct_021256bc {
 public:
     virtual ~UnkStruct_0218ad74() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     u32 func_ov106_0218a590();
     void func_ov106_0218a5d4();
     void func_ov106_0218a614();

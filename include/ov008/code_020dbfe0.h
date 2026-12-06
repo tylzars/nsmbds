@@ -319,10 +319,10 @@ class UnkStruct_020dd184 : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020dd184();
     virtual ~UnkStruct_020dd184();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
 
     /* 5c */ UnkStruct_020dc7d8 mUnk_5c[2];
     /* b4 */ UnkStruct_020dc430 mUnk_b4;

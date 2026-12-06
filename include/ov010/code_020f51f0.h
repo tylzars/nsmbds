@@ -14,8 +14,8 @@ typedef BOOL (UnkStruct_021271f0::*Unk021271f0Fn)();
 class UnkStruct_021271f0 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021271f0() {}
-    virtual s32 func_v0();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceCreateOnUpwardContact();
     BOOL IsOffsetTileValueZero();
     void AdvanceCurrentFuncOrDefault();

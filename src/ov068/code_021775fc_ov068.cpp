@@ -22,7 +22,7 @@ UnkStruct_0201325c *func_ov068_021784c8(void) {
     return new UnkStruct_021792e4;
 }
 
-s32 UnkStruct_021792e4::func_v0() {
+s32 UnkStruct_021792e4::TryInitOnCreate() {
     if (func_v13(0x80, data_0208b720) == 0) {
         return FALSE;
     }
@@ -79,7 +79,7 @@ s32 UnkStruct_021792e4::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_021792e4::func_v15() {
+s32 UnkStruct_021792e4::TryCreateModelsOrLocateTex() {
     if (mUnk_3f4.func_02019530(func_02009cb4(0x5e7), func_02009cb4(0x58f), 0, 0, 0) == 0) {
         return FALSE;
     }
@@ -188,13 +188,13 @@ BOOL UnkStruct_021792e4::func_ov068_02177ba4(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_021792e4::func_v3() {
+s32 UnkStruct_021792e4::Release() {
     return TRUE;
 }
 
-void UnkStruct_021792e4::func_v12() {}
+void UnkStruct_021792e4::NotifyEndRequested() {}
 
-s32 UnkStruct_021792e4::func_v9() {
+s32 UnkStruct_021792e4::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     func_ov000_020a04c0(&v1, &v2, 1);
@@ -217,7 +217,7 @@ const s32 data_ov068_0217900c[4] = {0x8, 0x0, -0x8, 0x0};
 const s32 data_ov068_0217901c[4] = {0x0, 0x1000, 0x0, -0x1000};
 const s32 data_ov068_0217905c[4] = {0x0, -0x7000, 0x0, 0x7000};
 
-BOOL UnkStruct_021792e4::func_v20() {
+BOOL UnkStruct_021792e4::AdvanceNormalState() {
     u32 v1 = data_ov000_020ca2c0;
     if (((v1 & 0xa) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[0]) != 0) ||
         ((v1 & 0x14) != 0 && ((1 << mUnk_2be) & data_ov000_020ca2c4[1]) != 0)) {
@@ -258,7 +258,7 @@ BOOL func_ov068_02177870(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_021792e4::func_v23() {
+BOOL UnkStruct_021792e4::AdvanceDefeatedFlightState() {
     if (mUnk_7bc != 0) {
         mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 - data_ov068_02178fd8[mUnk_2bd];
     } else {
@@ -271,7 +271,7 @@ BOOL UnkStruct_021792e4::func_v23() {
     return TRUE;
 }
 
-BOOL UnkStruct_021792e4::func_v24() {
+BOOL UnkStruct_021792e4::AdvanceSoundStartedFlightState() {
     if (mUnk_7bc != 0) {
         mUnk_9c.mUnk_04 = mUnk_9c.mUnk_04 - data_ov068_02178fe0[mUnk_2bd];
     } else {

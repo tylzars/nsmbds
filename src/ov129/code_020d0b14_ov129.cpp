@@ -144,7 +144,7 @@ UnkStruct_020d0b14 *func_ov129_020d2fe8(void) {
     return new UnkStruct_020d0b14();
 }
 
-s32 UnkStruct_020d0b14::func_v0() {
+s32 UnkStruct_020d0b14::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -182,14 +182,14 @@ s32 UnkStruct_020d0b14::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020d0b14::func_v6() {
+s32 UnkStruct_020d0b14::AdvanceOnExecute() {
     (this->*gPieceGameStateFuncs[mState])();
     AdvanceCycleActors();
     AdvanceZoneTileBlocks();
     return 1;
 }
 
-s32 UnkStruct_020d0b14::func_v9() {
+s32 UnkStruct_020d0b14::DrawObject() {
     DrawEntranceActors();
     DrawPieces();
     DrawCycleActors();

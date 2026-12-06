@@ -4,7 +4,7 @@
 #include "ov129/code_020b8920_ov129.h"
 #include "code_020580c4.h"
 
-s32 UnkStruct_02105e3c::func_v9() {
+s32 UnkStruct_02105e3c::DrawObject() {
     s32 localPlayerIndex;
     s32 f;
     mRankRows.DrawRows();

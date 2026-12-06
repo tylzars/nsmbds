@@ -148,50 +148,21 @@ static inline Unk020d5d8cFn data_ov009_020dad50_inline() {
     return &UnkStruct_020d5d8c::func_ov009_020d5eb0;
 }
 Unk020d5d8cFn data_ov009_020dbfbc[44] = {
-    data_ov009_020dad40_inline(),
-    data_ov009_020dae98_inline(),
-    data_ov009_020dae90_inline(),
-    data_ov009_020dae88_inline(),
-    data_ov009_020dae80_inline(),
-    data_ov009_020dae78_inline(),
-    data_ov009_020dae70_inline(),
-    data_ov009_020dae68_inline(),
-    data_ov009_020dae60_inline(),
-    data_ov009_020dae58_inline(),
-    data_ov009_020dae50_inline(),
-    data_ov009_020dae48_inline(),
-    data_ov009_020dae40_inline(),
-    data_ov009_020dae38_inline(),
-    data_ov009_020dae30_inline(),
-    data_ov009_020dae28_inline(),
-    data_ov009_020dae20_inline(),
-    data_ov009_020dae18_inline(),
-    data_ov009_020dae10_inline(),
-    data_ov009_020dae08_inline(),
-    data_ov009_020dae00_inline(),
-    data_ov009_020dadf8_inline(),
-    data_ov009_020dadf0_inline(),
-    data_ov009_020dad58_inline(),
-    data_ov009_020dade0_inline(),
-    data_ov009_020dadd8_inline(),
-    data_ov009_020dadd0_inline(),
-    data_ov009_020dadc8_inline(),
-    data_ov009_020dadc0_inline(),
-    data_ov009_020dadb8_inline(),
-    data_ov009_020dadb0_inline(),
-    data_ov009_020dada8_inline(),
-    data_ov009_020dada0_inline(),
-    data_ov009_020dad98_inline(),
-    data_ov009_020dad90_inline(),
-    data_ov009_020dade8_inline(),
-    data_ov009_020dad80_inline(),
-    data_ov009_020dad78_inline(),
-    data_ov009_020dad70_inline(),
-    data_ov009_020dad68_inline(),
-    data_ov009_020dad60_inline(),
-    data_ov009_020dad88_inline(),
-    data_ov009_020dad50_inline(),
-    data_ov009_020dad48_inline(),
+    data_ov009_020dad40_inline(), data_ov009_020dae98_inline(), data_ov009_020dae90_inline(),
+    data_ov009_020dae88_inline(), data_ov009_020dae80_inline(), data_ov009_020dae78_inline(),
+    data_ov009_020dae70_inline(), data_ov009_020dae68_inline(), data_ov009_020dae60_inline(),
+    data_ov009_020dae58_inline(), data_ov009_020dae50_inline(), data_ov009_020dae48_inline(),
+    data_ov009_020dae40_inline(), data_ov009_020dae38_inline(), data_ov009_020dae30_inline(),
+    data_ov009_020dae28_inline(), data_ov009_020dae20_inline(), data_ov009_020dae18_inline(),
+    data_ov009_020dae10_inline(), data_ov009_020dae08_inline(), data_ov009_020dae00_inline(),
+    data_ov009_020dadf8_inline(), data_ov009_020dadf0_inline(), data_ov009_020dad58_inline(),
+    data_ov009_020dade0_inline(), data_ov009_020dadd8_inline(), data_ov009_020dadd0_inline(),
+    data_ov009_020dadc8_inline(), data_ov009_020dadc0_inline(), data_ov009_020dadb8_inline(),
+    data_ov009_020dadb0_inline(), data_ov009_020dada8_inline(), data_ov009_020dada0_inline(),
+    data_ov009_020dad98_inline(), data_ov009_020dad90_inline(), data_ov009_020dade8_inline(),
+    data_ov009_020dad80_inline(), data_ov009_020dad78_inline(), data_ov009_020dad70_inline(),
+    data_ov009_020dad68_inline(), data_ov009_020dad60_inline(), data_ov009_020dad88_inline(),
+    data_ov009_020dad50_inline(), data_ov009_020dad48_inline(),
 };
 
 Unk0204c9a4W data_ov009_020daea0 = {{func_ov009_020d76a8, 0x134, 0x12b}, func_ov009_020d7340};
@@ -202,7 +173,7 @@ UnkStruct_0201325c *func_ov009_020d76a8(void) {
 
 const s16 data_ov009_020d98f0[2] = {0x4000, 0};
 
-s32 UnkStruct_020d5d8c::func_v0() {
+s32 UnkStruct_020d5d8c::TryInitOnCreate() {
     return func_v13(0x700, data_0208b720);
 }
 
@@ -237,17 +208,17 @@ void func_ov009_020d75ac(UnkStruct_020d5d8c *a) {
     }
 }
 
-s32 UnkStruct_020d5d8c::func_v15() {
+s32 UnkStruct_020d5d8c::TryCreateModelsOrLocateTex() {
     return mUnk_120.func_ov009_020d48d8((u8) (mUnk_08 & 1), 0);
 }
 
-s32 UnkStruct_020d5d8c::func_v3() {
+s32 UnkStruct_020d5d8c::Release() {
     return TRUE;
 }
 
-void UnkStruct_020d5d8c::func_v12() {}
+void UnkStruct_020d5d8c::NotifyEndRequested() {}
 
-s32 UnkStruct_020d5d8c::func_v9() {
+s32 UnkStruct_020d5d8c::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
@@ -257,7 +228,7 @@ s32 UnkStruct_020d5d8c::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_020d5d8c::func_v6() {
+s32 UnkStruct_020d5d8c::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }

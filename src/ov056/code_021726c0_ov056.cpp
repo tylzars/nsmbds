@@ -434,7 +434,7 @@ void UnkStruct_ov056_021726c0::func_ov056_02172d7c(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
-s32 UnkStruct_ov056_021726c0::func_v15() {
+s32 UnkStruct_ov056_021726c0::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x514);
     void *v2 = func_02009cb4(0x513);
     if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
@@ -453,7 +453,7 @@ s32 UnkStruct_ov056_021726c0::func_v15() {
     return TRUE;
 }
 
-s32 UnkStruct_ov056_021726c0::func_v0() {
+s32 UnkStruct_ov056_021726c0::TryInitOnCreate() {
     if (mUnk_0c == 0x44) {
         mUnk_58e = 0;
     } else if (mUnk_0c == 0x58) {
@@ -514,7 +514,7 @@ s32 UnkStruct_ov056_021726c0::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_ov056_021726c0::func_v20() {
+BOOL UnkStruct_ov056_021726c0::AdvanceNormalState() {
     if (mUnk_584 != 0) {
         mUnk_584--;
     }
@@ -571,7 +571,6 @@ void UnkStruct_ov056_021726c0::RefreshNodePositionsAfterDraw() {
         mUnk_4bc.DrawWithScale(&mScale);
     }
 }
-
 
 const s16 data_ov056_0217529c[2] = {0, -0x8000};
 const s16 data_ov056_02175294[2] = {0x2000, -0x2000};

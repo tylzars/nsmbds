@@ -1,8 +1,8 @@
 _ZN18UnkStruct_02143784D1Ev kind:function(arm,size=0x20) addr:0x02141e80 weak
 _ZN18UnkStruct_02143784D0Ev kind:function(arm,size=0x28) addr:0x02141ea0 weak
-_ZN18UnkStruct_021437848func_v20Ev kind:function(arm,size=0x78) addr:0x02141ec8
-_ZN18UnkStruct_021437847func_v0Ev kind:function(arm,size=0x270) addr:0x02141f40
-_ZN18UnkStruct_021437848func_v15Ev kind:function(arm,size=0x54) addr:0x021421b0
+_ZN18UnkStruct_0214378418AdvanceNormalStateEv kind:function(arm,size=0x78) addr:0x02141ec8
+_ZN18UnkStruct_0214378415TryInitOnCreateEv kind:function(arm,size=0x270) addr:0x02141f40
+_ZN18UnkStruct_0214378426TryCreateModelsOrLocateTexEv kind:function(arm,size=0x54) addr:0x021421b0
 _ZN18UnkStruct_0214378419func_ov036_02142204Ev kind:function(arm,size=0xbc) addr:0x02142204
 _ZN18UnkStruct_0214378419func_ov036_021422c0Ev kind:function(arm,size=0x160) addr:0x021422c0
 _ZN18UnkStruct_0214378419func_ov036_02142420Ev kind:function(arm,size=0x19c) addr:0x02142420

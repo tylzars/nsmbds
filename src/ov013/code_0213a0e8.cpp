@@ -400,13 +400,13 @@ void UnkStruct_0213b30c::AdvanceCurrentFunc(s32 a) {
     (this->*mCurrentFunc)(a);
 }
 
-BOOL UnkStruct_0213b30c::func_v20() {
+BOOL UnkStruct_0213b30c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     mBounds.func_ov000_020ab2cc();
     return 1;
 }
 
-s32 UnkStruct_0213b30c::func_v0() {
+s32 UnkStruct_0213b30c::TryInitOnCreate() {
     mIsLeftwardRowAtOwnPos = mUnk_08 & 1;
     mUnk_5c.x = mUnk_5c.x + 0x8000;
     mScale.x = 0x1000;
@@ -424,7 +424,7 @@ s32 UnkStruct_0213b30c::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_0213b30c::func_v9() {
+s32 UnkStruct_0213b30c::DrawObject() {
     Unk0200c600 drawOffset;
     BOOL (UnkStruct_0213b30c::*clearHandler)(s32) = &UnkStruct_0213b30c::AdvanceClearTilesAndCameraByStep;
     if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
@@ -442,7 +442,7 @@ s32 UnkStruct_0213b30c::func_v9() {
 
 const u16 gDrawEntryIndices[3] = {9, 0xa, 0xb};
 
-s32 UnkStruct_0213b30c::func_v3() {
+s32 UnkStruct_0213b30c::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }

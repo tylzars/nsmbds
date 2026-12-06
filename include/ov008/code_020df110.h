@@ -50,11 +50,11 @@ public:
 class UnkStruct_020ee2dc : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020ee2dc() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
 
     /* 120 */ Unk020ee2dcC mUnk_120;
     /* 7c4 */ Unk020ee2dcD mUnk_7c4;

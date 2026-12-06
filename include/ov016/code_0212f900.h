@@ -27,11 +27,11 @@ class UnkStruct_02133a9c : public UnkStruct_020cee34 {
 public:
     UnkStruct_02133a9c() {}
     virtual ~UnkStruct_02133a9c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v40();
     void RefreshNodePositionsAfterDraw();
     void func_ov016_021302b8(NNSG3dSbcCallBackFunc a);

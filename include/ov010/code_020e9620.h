@@ -6,8 +6,8 @@
 class WavePlatform : public RiderPlatform {
 public:
     virtual ~WavePlatform() {}
-    virtual s32 func_v0();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL AdvanceNormalState();
 };
 
 class PlatformRef {

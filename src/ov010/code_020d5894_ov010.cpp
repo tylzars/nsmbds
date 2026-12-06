@@ -25,7 +25,7 @@ UnkStruct_021246e8 *func_ov010_020d5a98(void) {
     return new UnkStruct_021246e8();
 }
 
-s32 UnkStruct_021246e8::func_v0() {
+s32 UnkStruct_021246e8::TryInitOnCreate() {
     u32 initWord = mUnk_08;
     Unk0201f184 *rect = func_0201f184(mUnk_2be, 0);
     Unk020b2074A record;

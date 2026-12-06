@@ -38,14 +38,9 @@ static inline Unk020d52d0Fn data_ov009_020dac38_inline() {
     return &UnkStruct_020d52d0::func_ov009_020d5504;
 }
 Unk020d52d0Fn data_ov009_020dbf5c[8] = {
-    data_ov009_020dac18_inline(),
-    data_ov009_020dac50_inline(),
-    data_ov009_020dac48_inline(),
-    data_ov009_020dac40_inline(),
-    data_ov009_020dac38_inline(),
-    data_ov009_020dac20_inline(),
-    data_ov009_020dac28_inline(),
-    data_ov009_020dac30_inline(),
+    data_ov009_020dac18_inline(), data_ov009_020dac50_inline(), data_ov009_020dac48_inline(),
+    data_ov009_020dac40_inline(), data_ov009_020dac38_inline(), data_ov009_020dac20_inline(),
+    data_ov009_020dac28_inline(), data_ov009_020dac30_inline(),
 };
 
 Unk0204c9a4W data_ov009_020dac58 = {{func_ov009_020d5958, 0x132, 0x129}, func_ov009_020d5330};
@@ -57,7 +52,7 @@ UnkStruct_0201325c *func_ov009_020d5958(void) {
 const u16 data_ov009_020d98d4[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x0};
 const u16 data_ov009_020d98e0[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
 
-s32 UnkStruct_020d52d0::func_v0() {
+s32 UnkStruct_020d52d0::TryInitOnCreate() {
     return func_v13(0x80, data_0208b720);
 }
 
@@ -77,19 +72,19 @@ void func_ov009_020d58ac(UnkStruct_020d52d0 *a) {
     a->SetState(0);
 }
 
-s32 UnkStruct_020d52d0::func_v15() {
+s32 UnkStruct_020d52d0::TryCreateModelsOrLocateTex() {
     void *v1 = func_02009cb4(0x57e);
     void *v2 = func_02009cb4(0x581);
     return mUnk_120.func_02019530((NNSG3dResFileHeader *) v1, v2, 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_020d52d0::func_v3() {
+s32 UnkStruct_020d52d0::Release() {
     return TRUE;
 }
 
-void UnkStruct_020d52d0::func_v12() {}
+void UnkStruct_020d52d0::NotifyEndRequested() {}
 
-s32 UnkStruct_020d52d0::func_v9() {
+s32 UnkStruct_020d52d0::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
@@ -99,7 +94,7 @@ s32 UnkStruct_020d52d0::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_020d52d0::func_v6() {
+s32 UnkStruct_020d52d0::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }

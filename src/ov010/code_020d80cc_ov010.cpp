@@ -630,7 +630,7 @@ void UnkStruct_ov010_02125228::InitPulseAndExtraScale() {
     mExtraScaleState = (((func_0200e6f4() & 0x7fff) << 1) >> 15) << 1;
 }
 
-s32 UnkStruct_ov010_02125228::func_v0() {
+s32 UnkStruct_ov010_02125228::TryInitOnCreate() {
     mUnk_408.x = mUnk_5c.x;
     mUnk_408.y = mUnk_5c.y;
     mUnk_408.z = mUnk_5c.z;
@@ -730,10 +730,10 @@ s32 UnkStruct_ov010_02125228::func_v0() {
         }
         SetCurrentFunc(&data_ov010_02129404);
         func_02012398(0x16c, &mUnk_5c);
-        UnkStruct_ov010_02125228::func_v9();
+        UnkStruct_ov010_02125228::DrawObject();
     } else if (mKind == 10) {
         SetCurrentFunc(&data_ov010_02129424);
-        UnkStruct_ov010_02125228::func_v9();
+        UnkStruct_ov010_02125228::DrawObject();
     } else if (mKind == 11) {
         mUnk_5c.y = mUnk_5c.y + 0x11000;
         mUnk_4b4 = 0xfff;
@@ -770,7 +770,7 @@ s32 UnkStruct_ov010_02125228::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_ov010_02125228::func_v3() {
+s32 UnkStruct_ov010_02125228::Release() {
     mUnk_444.func_ov000_020ab350();
     return 1;
 }
@@ -786,11 +786,11 @@ void UnkStruct_ov010_02125228::func_v54(UnkStruct_020986e0 *a) {
     func_ov000_02099884(1);
 }
 
-BOOL UnkStruct_ov010_02125228::func_v20() {
+BOOL UnkStruct_ov010_02125228::AdvanceNormalState() {
     mUnk_444.func_ov000_020ab350();
     AdvanceCurrentFuncOrDefault();
     if (mKind - 1 <= 1u) {
-        if (func_v21() == 0) {
+        if (IsOutsideView() == 0) {
             mUnk_3e4 = 1;
         }
     }
@@ -806,7 +806,7 @@ void UnkStruct_ov010_02125228::DrawExtraEntry() {
                   0);
 }
 
-s32 UnkStruct_ov010_02125228::func_v9() {
+s32 UnkStruct_ov010_02125228::DrawObject() {
     if (mHidden != 0) {
         return 1;
     }
@@ -857,7 +857,7 @@ s32 UnkStruct_ov010_02125228::func_v9() {
     return 1;
 }
 
-void UnkStruct_ov010_02125228::func_v31() {}
+void UnkStruct_ov010_02125228::AdvanceVisualsAfterMove() {}
 
 void UnkStruct_0201325c::func_ov010_020d823c(void *b) {
     ((UnkStruct_ov010_02125228 *) this)->mUnk_3f4 = b;

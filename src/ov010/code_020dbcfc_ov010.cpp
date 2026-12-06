@@ -119,8 +119,8 @@ BOOL HorizontalQuadMover::AdvanceMovingState(s32 funcArgument) {
 
 extern "C" const s16 gHorizontalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-s32 HorizontalQuadMover::func_v0() {
-    if (UnkStruct_021257d0::func_v0() == 0) {
+s32 HorizontalQuadMover::TryInitOnCreate() {
+    if (UnkStruct_021257d0::TryInitOnCreate() == 0) {
         return 0;
     }
     u32 params = mUnk_08;
@@ -176,7 +176,7 @@ s32 HorizontalQuadMover::func_v0() {
     return 1;
 }
 
-BOOL HorizontalQuadMover::func_v20() {
+BOOL HorizontalQuadMover::AdvanceNormalState() {
     if (func_ov000_0209adb0(0) != 0) {
         return 1;
     }
@@ -189,7 +189,7 @@ BOOL HorizontalQuadMover::func_v20() {
     return 1;
 }
 
-s32 HorizontalQuadMover::func_v9() {
+s32 HorizontalQuadMover::DrawObject() {
     if (func_ov010_020db664_inline(mScaleState, 0)) {
         return 1;
     }
@@ -204,12 +204,12 @@ s32 HorizontalQuadMover::func_v9() {
     return 1;
 }
 
-s32 HorizontalQuadMover::func_v3() {
+s32 HorizontalQuadMover::Release() {
     mLine.func_0201c01c();
     return 1;
 }
 
-BOOL HorizontalQuadMover::func_v21() {
+BOOL HorizontalQuadMover::IsOutsideView() {
     if (mUnk_3e9 != 0) {
         return 0;
     }

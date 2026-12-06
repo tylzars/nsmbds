@@ -84,7 +84,7 @@ class UnkStruct_02105e3c : public UnkStruct_020b9ce0 {
 public:
     UnkStruct_02105e3c();
     virtual ~UnkStruct_02105e3c();
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
     void StartSoundByVerticalDistance(s32 a, s32 *b);
     void RefreshCamerasAndModelMatrices();
     void ResolvePlayerContacts();
@@ -113,9 +113,9 @@ public:
     void AdvanceFastSteps(s32 a);
     void AdvanceToRandomState(s32 a);
     void AdvanceDrifters();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     virtual s32 func_v23();
     virtual s32 func_v24();

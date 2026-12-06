@@ -145,8 +145,8 @@ class UnkStruct_020b2408 : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020b2408();
     virtual ~UnkStruct_020b2408() {}
-    virtual s32 func_v7();
-    virtual s32 func_v10();
+    virtual s32 TryPassExecuteGate();
+    virtual s32 TryPassDrawGate();
     void func_ov000_020b0678(s32 a);
     void func_ov000_020b0714(s32 a);
     void func_ov000_020b099c();

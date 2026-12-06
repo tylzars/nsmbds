@@ -19,11 +19,11 @@ typedef BOOL (UnkStruct_02178464::*Unk02178464Fn)();
 class UnkStruct_02178464 : public UnkStruct_020cee34 {
 public:
     virtual ~UnkStruct_02178464() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
-    virtual BOOL func_v23();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL AdvanceDefeatedFlightState();
     virtual void func_v43();
     virtual void func_v46();
     virtual void func_v49();

@@ -78,7 +78,7 @@ void func_ov052_0215934c(u32 a) {
     data_0208ae58 = 1;
 }
 
-s32 UnkStruct_021570b0::func_v0() {
+s32 UnkStruct_021570b0::TryInitOnCreate() {
     s32 i;
     func_02009510((s32) SDK_OVERLAY_OV010_ID);
     func_02009510((s32) SDK_OVERLAY_OV011_ID);
@@ -153,7 +153,7 @@ s32 UnkStruct_021570b0::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_021570b0::func_v6() {
+s32 UnkStruct_021570b0::AdvanceOnExecute() {
     s32 i;
     func_02021808();
     for (i = 0; i < 3; i++) {
@@ -172,7 +172,7 @@ s32 UnkStruct_021570b0::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_021570b0::func_v9() {
+s32 UnkStruct_021570b0::DrawObject() {
     s32 i;
     mUnk_220.func_02018060();
     mUnk_2d0.func_02018060();
@@ -187,7 +187,7 @@ s32 UnkStruct_021570b0::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_021570b0::func_v3() {
+s32 UnkStruct_021570b0::Release() {
     mUnk_220.func_020180a4();
     mUnk_2d0.func_020180a4();
     func_020094b8((s32) SDK_OVERLAY_OV010_ID);

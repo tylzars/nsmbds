@@ -74,28 +74,28 @@ UnkStruct_0201325c *func_ov002_020cd0e8(void) {
     return new UnkStruct_020cd2b8();
 }
 
-s32 UnkStruct_020cd2b8::func_v0() {
+s32 UnkStruct_020cd2b8::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_v15() {
+s32 UnkStruct_020cd2b8::TryCreateModelsOrLocateTex() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_v3() {
+s32 UnkStruct_020cd2b8::Release() {
     func_02009b64();
     u16 a = 0;
     GX_LoadBGPltt(&a, 0, 2);
     return 1;
 }
 
-void UnkStruct_020cd2b8::func_v12() {}
+void UnkStruct_020cd2b8::NotifyEndRequested() {}
 
-s32 UnkStruct_020cd2b8::func_v9() {
+s32 UnkStruct_020cd2b8::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cd2b8::func_v6() {
+s32 UnkStruct_020cd2b8::AdvanceOnExecute() {
     return 1;
 }
 

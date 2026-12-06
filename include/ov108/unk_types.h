@@ -16,10 +16,10 @@ class UnkStruct_ov108_021899e0 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov108_021899e0() {}
     virtual ~UnkStruct_ov108_021899e0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
-    virtual BOOL func_v23();
+    virtual s32 TryInitOnCreate();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL AdvanceDefeatedFlightState();
     virtual void func_v42();
     virtual void func_v43();
     virtual void func_v44();

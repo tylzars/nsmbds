@@ -486,8 +486,8 @@ BOOL UnkStruct_021891cc::func_ov100_02185f20(s32 a) {
     return TRUE;
 }
 
-s32 UnkStruct_021891cc::func_v0() {
-    if (UnkStruct_02188fe8::func_v0() == 0) {
+s32 UnkStruct_021891cc::TryInitOnCreate() {
+    if (UnkStruct_02188fe8::TryInitOnCreate() == 0) {
         return FALSE;
     }
     mScale.x = 0x1000;
@@ -582,7 +582,7 @@ s32 UnkStruct_021891cc::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_021891cc::func_v20() {
+BOOL UnkStruct_021891cc::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     TileFollower *v2 = &mUnk_3f4;
     v2->AdvanceUnlessStopped();
@@ -592,7 +592,7 @@ BOOL UnkStruct_021891cc::func_v20() {
         mUnk_5c.y = v1.mUnk_08;
     }
     func_ov100_021868f8();
-    return UnkStruct_02188fe8::func_v20();
+    return UnkStruct_02188fe8::AdvanceNormalState();
 }
 
 const u8 data_ov100_02188e54[4] = {0x80, 0x40, 0, 0};

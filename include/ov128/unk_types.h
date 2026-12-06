@@ -253,14 +253,14 @@ class UnkStruct_020bb3b4 : public UnkStruct_02099be0 {
 public:
     UnkStruct_020bb3b4();
     virtual ~UnkStruct_020bb3b4();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual s32 func_v9();
-    virtual s32 func_v10();
-    virtual void func_v12();
+    virtual s32 TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 AdvanceOnExecute();
+    virtual s32 TryPassExecuteGate();
+    virtual s32 DrawObject();
+    virtual s32 TryPassDrawGate();
+    virtual void NotifyEndRequested();
     virtual BOOL func_v22();
     virtual s32 func_v23();
     virtual s32 func_v24();
@@ -338,10 +338,10 @@ class UnkStruct_020bbd50 : public UnkStruct_020bb3b4 {
 public:
     UnkStruct_020bbd50() {}
     virtual ~UnkStruct_020bbd50() {}
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual s32 func_v10();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual s32 TryPassDrawGate();
     virtual BOOL func_v27();
     virtual void func_v36();
     void LoadSubBg3();
@@ -353,12 +353,12 @@ public:
 class UnkStruct_020bb4d0 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020bb4d0() {}
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
+    virtual s32 TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual s32 TryPassDrawGate();
+    virtual void ProcessDrawResult(s32 a);
     virtual s32 func_v24();
     virtual s32 func_v25();
     virtual BOOL func_v27();
@@ -415,7 +415,6 @@ extern s32 gStartPositionIndex;
 
 class UnkStruct_020c2008;
 typedef void (UnkStruct_020c2008::*Unk020c2008Fn)();
-
 
 extern Unk0205a70c **data_ov128_020fe6c8[];
 
@@ -562,10 +561,10 @@ public:
 class UnkStruct_020cbb68 : public UnkStruct_020bbd50 {
 public:
     UnkStruct_020cbb68() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     virtual BOOL func_v20(s32 a);
     virtual void func_v21();
@@ -934,9 +933,9 @@ class UnkStruct_020ce2dc : public UnkStruct_020bb3b4 {
 public:
     UnkStruct_020ce2dc() {}
     virtual ~UnkStruct_020ce2dc();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void AdvanceDropsBinsUntilAllTouched();
     void AdvanceDropsAndBinsBeforeTouch();
@@ -1155,10 +1154,10 @@ class UnkStruct_020d0eac : public UnkStruct_020bb3b4 {
 public:
     UnkStruct_020d0eac() {}
     virtual ~UnkStruct_020d0eac();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void LoadMainAndSubBg3();
     void NopHandler();

@@ -12,7 +12,7 @@ inline UnkStruct_02039208::UnkStruct_02039208() {}
 
 inline UnkStruct_020030e8::~UnkStruct_020030e8() {}
 
-s32 RiderPlatform::func_v15() {
+s32 RiderPlatform::TryCreateModelsOrLocateTex() {
     return mThreePartQuad.TryLocateTexById(0xc70b0596);
 }
 
@@ -82,7 +82,7 @@ s32 RiderPlatform::AdvanceLineAndRiders() {
     return 1;
 }
 
-s32 RiderPlatform::func_v0() {
+s32 RiderPlatform::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -117,17 +117,17 @@ s32 RiderPlatform::func_v0() {
     return 1;
 }
 
-BOOL RiderPlatform::func_v20() {
+BOOL RiderPlatform::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     return 1;
 }
 
-s32 RiderPlatform::func_v9() {
+s32 RiderPlatform::DrawObject() {
     (this->*mDrawFunc)();
     return 1;
 }
 
-s32 RiderPlatform::func_v3() {
+s32 RiderPlatform::Release() {
     if (mRemoveFromListPending == 0) {
         return 1;
     }

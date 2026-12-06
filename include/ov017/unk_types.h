@@ -15,11 +15,11 @@ typedef BOOL (UnkStruct_02133d1c::*Unk02133d1cFn)(s32);
 class UnkStruct_02133d1c : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02133d1c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov017_02133304(s32 a);
     void AdvanceCurrentFunc(s32 a);
     BOOL SetCurrentFunc(Unk02133d1cFn a, s32 b);
@@ -60,9 +60,9 @@ typedef BOOL (UnkStruct_ov017_0212f900::*Unk0212f900Fn)();
 class UnkStruct_ov017_0212f900 : public UnkStruct_020cee34 {
 public:
     virtual ~UnkStruct_ov017_0212f900() {}
-    virtual s32 func_v0();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void RefreshNodePositionsAfterDraw();
     BOOL func_ov017_0212fd14();
     void func_ov017_021301f8();

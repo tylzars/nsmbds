@@ -100,7 +100,7 @@ BOOL UnkStruct_021434a4::func_ov038_02142f6c() {
     return TRUE;
 }
 
-s32 UnkStruct_021434a4::func_v0() {
+s32 UnkStruct_021434a4::TryInitOnCreate() {
     mUnk_402 = mUnk_08 >> 8;
     mUnk_11d = 0;
     mUnk_3b4 = 1;
@@ -108,7 +108,7 @@ s32 UnkStruct_021434a4::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_021434a4::func_v6() {
+s32 UnkStruct_021434a4::AdvanceOnExecute() {
     AdvanceCurrentFunc();
     return TRUE;
 }

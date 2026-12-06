@@ -95,7 +95,7 @@ BOOL func_ov054_0215d148(void) {
     return 1;
 }
 
-s32 UnkStruct_0216e058::func_v15() {
+s32 UnkStruct_0216e058::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5b4);
     void *v2 = func_02009cb4(0x5b3);
     if (mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) == 0) {
@@ -300,7 +300,7 @@ s32 UnkStruct_0216e058::func_ov054_0215c824() {
     return -1;
 }
 
-s32 UnkStruct_0216e058::func_v0() {
+s32 UnkStruct_0216e058::TryInitOnCreate() {
     mUnk_630.mUnk_04 = mUnk_5c.x >> 12;
     mUnk_630.mUnk_08 = -(mUnk_5c.y >> 12);
     if (data_ov000_020cad40->func_ov000_020af790(mUnk_630.mUnk_04, mUnk_630.mUnk_08) != 0) {
@@ -535,7 +535,7 @@ void func_ov054_0215bfd0(UnkStruct_0216e058 *a, UnkStruct_021284e8 *b) {
     }
 }
 
-BOOL UnkStruct_0216e058::func_v20() {
+BOOL UnkStruct_0216e058::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (mUnk_647 <= 0) {
         if ((mUnk_70c.mUnk_64 & 0x20000000) != 0) {
@@ -661,7 +661,7 @@ BOOL UnkStruct_0216e058::func_ov054_0215bbdc() {
     return v3 >= 0x180000;
 }
 
-s32 UnkStruct_0216e058::func_v9() {
+s32 UnkStruct_0216e058::DrawObject() {
     UnkStruct_02039208 v1;
     UnkStruct_020391f8 v2;
     func_ov000_020a04c0(&mUnk_5c, &mUnk_9c, 1);
@@ -700,9 +700,9 @@ s32 UnkStruct_0216e058::func_v9() {
     return 1;
 }
 
-void UnkStruct_0216e058::func_v12() {}
+void UnkStruct_0216e058::NotifyEndRequested() {}
 
-s32 UnkStruct_0216e058::func_v3() {
+s32 UnkStruct_0216e058::Release() {
     mUnk_70c.func_ov000_020ab350();
     if (mUnk_648 == 0 && mUnk_64c != 0) {
         UnkStruct_0201325c *v1 = func_0204d6a8(mUnk_64c);
@@ -713,7 +713,7 @@ s32 UnkStruct_0216e058::func_v3() {
     return 1;
 }
 
-BOOL UnkStruct_0216e058::func_v21() {
+BOOL UnkStruct_0216e058::IsOutsideView() {
     return 0;
 }
 

@@ -30,11 +30,11 @@ class SegmentChain : public UnkStruct_020986e0 {
 public:
     SegmentChain() {}
     virtual ~SegmentChain() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void UpdateSegmentsAndOffsets();
     void UpdateTiltAngle();
     BOOL AdvanceAngleToTarget();
@@ -73,8 +73,8 @@ public:
 class CarryingSegmentChain : public SegmentChain {
 public:
     virtual ~CarryingSegmentChain();
-    virtual s32 func_v0();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL AdvanceNormalState();
 };
 
 void DrawQuadFromPoints(void *a, Unk020f7b4cA *firstPoint, Unk020f7b4cA *secondPoint, Unk020f7b4cA *fourthPoint,

@@ -217,7 +217,7 @@ void UnkStruct_0213cf84::func_v43() {
     }
 }
 
-BOOL UnkStruct_0213cf84::func_v23() {
+BOOL UnkStruct_0213cf84::AdvanceDefeatedFlightState() {
     func_ov025_0213ebc4();
     if (mUnk_d14 == 2) {
         if (mUnk_5c.y <= data_ov000_020cae0c[data_02085a7c] - data_ov025_02141464[mUnk_d18]) {
@@ -229,7 +229,7 @@ BOOL UnkStruct_0213cf84::func_v23() {
             }
         }
     }
-    UnkStruct_020986e0::func_v23();
+    UnkStruct_020986e0::AdvanceDefeatedFlightState();
     return TRUE;
 }
 
@@ -584,13 +584,13 @@ BOOL UnkStruct_0213cf84::func_ov025_0213d98c() {
     return TRUE;
 }
 
-s32 UnkStruct_0213cf84::func_v15() {
+s32 UnkStruct_0213cf84::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *v1 = func_02009cb4(0x5bc);
     void *v2 = func_02009cb4(0x5bb);
     return mUnk_3f4.func_02019530(v1, v2, 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_0213cf84::func_v0() {
+s32 UnkStruct_0213cf84::TryInitOnCreate() {
     u32 v2 = mUnk_08;
     mUnk_d14 = v2 & 0xf;
     mUnk_d1c = (v2 >> 8) & 0xf;
@@ -768,7 +768,7 @@ void UnkStruct_0213cf84::func_ov025_0213d2c4() {
                 }
             }
         }
-        if (func_v21() == 0) {
+        if (IsOutsideView() == 0) {
             mUnk_3e4 = 1;
         }
     }
@@ -785,7 +785,7 @@ void UnkStruct_0213cf84::func_ov025_0213d280() {
     }
 }
 
-BOOL UnkStruct_0213cf84::func_v20() {
+BOOL UnkStruct_0213cf84::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_d14 == 0 || mUnk_d14 - 4 <= 2) {
         if (mUnk_d40 != 0) {
@@ -811,9 +811,9 @@ BOOL UnkStruct_0213cf84::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_0213cf84::func_v9() {
+s32 UnkStruct_0213cf84::DrawObject() {
     if (mUnk_d14 != 3) {
-        UnkStruct_020cee34::func_v9();
+        UnkStruct_020cee34::DrawObject();
     } else {
         UnkStruct_02039208 v1(mUnk_5c);
         UnkStruct_020391f8 v2(mUnk_9c);
@@ -845,9 +845,9 @@ void UnkStruct_0213cf84::func_v67() {
     v1->mTexPlttBase = v2 + data_ov025_02141e30;
 }
 
-void UnkStruct_0213cf84::func_v12() {}
+void UnkStruct_0213cf84::NotifyEndRequested() {}
 
-s32 UnkStruct_0213cf84::func_v3() {
+s32 UnkStruct_0213cf84::Release() {
     return TRUE;
 }
 

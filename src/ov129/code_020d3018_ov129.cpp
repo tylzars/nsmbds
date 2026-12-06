@@ -25,7 +25,7 @@ UnkStruct_020d3018 *func_ov129_020d51d8(void) {
     return new UnkStruct_020d3018();
 }
 
-s32 UnkStruct_020d3018::func_v0() {
+s32 UnkStruct_020d3018::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -83,14 +83,14 @@ s32 UnkStruct_020d3018::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020d3018::func_v6() {
+s32 UnkStruct_020d3018::AdvanceOnExecute() {
     (this->*gBallGameStateFuncs[mState])();
     AdvanceTileCycles();
     AdvancePaletteCycle();
     return 1;
 }
 
-s32 UnkStruct_020d3018::func_v9() {
+s32 UnkStruct_020d3018::DrawObject() {
     DrawLives();
     DrawBalls();
     DrawShadows();

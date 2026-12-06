@@ -44,7 +44,7 @@ void func_ov000_020a3ad8(void) {
     NNS_G3dGlbMaterialColorSpecEmi(0x20a, data_ov000_020caa34, 0);
 }
 
-s32 UnkStruct_020a3a5c::func_v9() {
+s32 UnkStruct_020a3a5c::DrawObject() {
     func_02007238(&mUnk_9c);
     return TRUE;
 }

@@ -158,11 +158,11 @@ BOOL func_ov082_02179f58(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0217b93c::func_v15() {
+s32 UnkStruct_0217b93c::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019948(func_02009cb4(0x55c), 0, 0) != 0;
 }
 
-s32 UnkStruct_0217b93c::func_v0() {
+s32 UnkStruct_0217b93c::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -205,7 +205,7 @@ s32 UnkStruct_0217b93c::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::func_v20() {
+BOOL UnkStruct_0217b93c::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     func_ov000_0209adb0(0);
     return TRUE;
@@ -214,7 +214,7 @@ BOOL UnkStruct_0217b93c::func_v20() {
 Unk0204c9a4W data_ov082_0217b928 = {{func_ov082_0217a53c, 0x9c, 0xb5}, func_ov082_02179f58};
 const Unk020abcfcB data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
 
-s32 UnkStruct_0217b93c::func_v9() {
+s32 UnkStruct_0217b93c::DrawObject() {
     UnkStruct_02039208 v1 = mUnk_5c;
     UnkStruct_020391f8 v2 = mUnk_9c;
     v1.y = v1.y + mUnk_8c.y;
@@ -226,9 +226,9 @@ s32 UnkStruct_0217b93c::func_v9() {
     return TRUE;
 }
 
-void UnkStruct_0217b93c::func_v12() {}
+void UnkStruct_0217b93c::NotifyEndRequested() {}
 
-s32 UnkStruct_0217b93c::func_v3() {
+s32 UnkStruct_0217b93c::Release() {
     return TRUE;
 }
 
@@ -251,7 +251,7 @@ void UnkStruct_0217b93c::func_v42() {
     func_02012398(0xb6, &v1);
 }
 
-BOOL UnkStruct_0217b93c::func_v23() {
+BOOL UnkStruct_0217b93c::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_0209c85c();
     func_ov000_0209c820(-0x300);
@@ -259,7 +259,7 @@ BOOL UnkStruct_0217b93c::func_v23() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217b93c::func_v24() {
+BOOL UnkStruct_0217b93c::AdvanceSoundStartedFlightState() {
     func_ov000_020a0a70();
     func_ov000_020a08a4();
     func_ov000_0209adb0((u32) ((mUnk_2c6 & 2) << 15) >> 16);

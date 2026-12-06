@@ -1,10 +1,10 @@
 _ZN18UnkStruct_020cc300D1Ev kind:function(arm,size=0x20) addr:0x020cc2e0 weak
 _ZN18UnkStruct_020cc300D0Ev kind:function(arm,size=0x28) addr:0x020cc300 weak
-_ZN18UnkStruct_020cc3007func_v6Ev kind:function(arm,size=0x13c) addr:0x020cc328
-_ZN18UnkStruct_020cc3007func_v9Ev kind:function(arm,size=0x8) addr:0x020cc464
-_ZN18UnkStruct_020cc3008func_v12Ev kind:function(arm,size=0x4) addr:0x020cc46c
-_ZN18UnkStruct_020cc3007func_v3Ev kind:function(arm,size=0x18) addr:0x020cc470
-_ZN18UnkStruct_020cc3007func_v0Ev kind:function(arm,size=0x114) addr:0x020cc488
+_ZN18UnkStruct_020cc30016AdvanceOnExecuteEv kind:function(arm,size=0x13c) addr:0x020cc328
+_ZN18UnkStruct_020cc30010DrawObjectEv kind:function(arm,size=0x8) addr:0x020cc464
+_ZN18UnkStruct_020cc30018NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cc46c
+_ZN18UnkStruct_020cc3007ReleaseEv kind:function(arm,size=0x18) addr:0x020cc470
+_ZN18UnkStruct_020cc30015TryInitOnCreateEv kind:function(arm,size=0x114) addr:0x020cc488
 _Z19func_ov006_020cc59cv kind:function(arm,size=0x2c) addr:0x020cc59c
 data_ov006_020cc5e0 kind:data(any) addr:0x020cc5e0
 _ZTV18UnkStruct_020cc300 kind:data(word[20]) addr:0x020cc5e8

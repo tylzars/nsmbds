@@ -24,7 +24,7 @@ BOOL func_ov119_0218df34(void) {
     return TRUE;
 }
 
-s32 UnkStruct_0218e194::func_v15() {
+s32 UnkStruct_0218e194::TryCreateModelsOrLocateTex() {
     s32 i;
     void *v1 = func_02009cb4(0x5e3);
     if (mUnk_440.func_02019530((NNSG3dResFileHeader *) v1, func_02009cb4(0x5e2), 0, 0, 0) == 0) {
@@ -48,7 +48,7 @@ s32 UnkStruct_0218e194::GetHomeY(s32 x) {
     return -mUnk_3f4.mPoints->mY << 12;
 }
 
-s32 UnkStruct_0218e194::func_v0() {
+s32 UnkStruct_0218e194::TryInitOnCreate() {
     UnkStruct_02039208 v1;
     s32 i;
     if (func_v13(0xa0, data_0208b720) == 0) {

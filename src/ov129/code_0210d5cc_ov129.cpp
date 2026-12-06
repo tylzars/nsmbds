@@ -531,7 +531,7 @@ BOOL MultiFaller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
     return horizontalSquare + verticalSquare <= 0x310000;
 }
 
-s32 UnkStruct_0210d5cc::func_v0() {
+s32 UnkStruct_0210d5cc::TryInitOnCreate() {
     u8 *bg3Scr;
     u8 *bg2Scr;
     SetScreenGap(64);
@@ -591,7 +591,7 @@ s32 UnkStruct_0210d5cc::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_0210d5cc::func_v6() {
+s32 UnkStruct_0210d5cc::AdvanceOnExecute() {
     mDropperEntry.func_ov130_021259e8();
     mTrailEntry.func_ov130_021259e8();
     AdvanceDropper();
@@ -612,7 +612,7 @@ s32 UnkStruct_0210d5cc::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_0210d5cc::func_v9() {
+s32 UnkStruct_0210d5cc::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     for (s32 i = 0; i < data_02088804; i++) {
         for (s32 j = 0; j < 3; j++) {

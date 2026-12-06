@@ -42,7 +42,7 @@ UnkStruct_020f0ae8 *func_ov129_020f53a4(void) {
     return new UnkStruct_020f0ae8();
 }
 
-s32 UnkStruct_020f0ae8::func_v0() {
+s32 UnkStruct_020f0ae8::TryInitOnCreate() {
     data_0208b594 |= 13;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~3;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
@@ -118,7 +118,7 @@ s32 UnkStruct_020f0ae8::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020f0ae8::func_v6() {
+s32 UnkStruct_020f0ae8::AdvanceOnExecute() {
     AdvanceBackgroundScroll();
     AdvanceSecondsRemaining();
     EnterEndStateWhenSecondsRunOut();
@@ -169,7 +169,7 @@ s32 UnkStruct_020f0ae8::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020f0ae8::func_v9() {
+s32 UnkStruct_020f0ae8::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawSecondsRemaining();
     DrawBursts();

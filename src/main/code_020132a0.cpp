@@ -70,8 +70,8 @@ UnkStruct_020137b8::~UnkStruct_020137b8() {
     }
 }
 
-s32 UnkStruct_020137b8::func_v1() {
-    if (UnkStruct_0201325c::func_v1() == 0) {
+s32 UnkStruct_020137b8::TryPassCreateGate() {
+    if (UnkStruct_0201325c::TryPassCreateGate() == 0) {
         return 0;
     }
     if (mUnk_0c != 0) {
@@ -82,27 +82,27 @@ s32 UnkStruct_020137b8::func_v1() {
     return 1;
 }
 
-void UnkStruct_020137b8::func_v2(s32 b) {
+void UnkStruct_020137b8::ProcessCreateResult(s32 b) {
     func_0200e944(mUnk_5c, mUnk_60, 1);
     if (b == 2) {
         data_02085b14 = &data_02088f48.mUnk_00;
     }
-    UnkStruct_0203bce0::func_v2(b);
+    UnkStruct_0203bce0::ProcessCreateResult(b);
 }
 
-s32 UnkStruct_020137b8::func_v4() {
-    if (this->UnkStruct_0201325c::func_v4() == 0) {
+s32 UnkStruct_020137b8::TryPassDeleteGate() {
+    if (this->UnkStruct_0201325c::TryPassDeleteGate() == 0) {
         return 0;
     }
     data_02088f48.mUnk_00.mUnk_5c2 = 0;
     return 1;
 }
 
-void UnkStruct_020137b8::func_v5(s32 b) {
+void UnkStruct_020137b8::ProcessDeleteResult(s32 b) {
     if (b == 2) {
         data_0203bd28 = 0;
     }
-    UnkStruct_0201325c::func_v5(b);
+    UnkStruct_0201325c::ProcessDeleteResult(b);
 }
 
 static inline BOOL func_020137b8_inline3(s32 a) {
@@ -117,10 +117,10 @@ static inline BOOL func_020137b8_inline5() {
     return func_020137b8_inline4() && data_020887fc != 8;
 }
 
-s32 UnkStruct_020137b8::func_v7() {
+s32 UnkStruct_020137b8::TryPassExecuteGate() {
     s32 i;
 
-    if (this->UnkStruct_0201325c::func_v7() == 0) {
+    if (this->UnkStruct_0201325c::TryPassExecuteGate() == 0) {
         return 0;
     }
     if (data_0203bd30 != 0x181) {
@@ -166,20 +166,20 @@ s32 UnkStruct_020137b8::func_v7() {
     return 1;
 }
 
-void UnkStruct_020137b8::func_v8(s32 a) {
-    UnkStruct_0201325c::func_v8(a);
+void UnkStruct_020137b8::ProcessExecuteResult(s32 a) {
+    UnkStruct_0201325c::ProcessExecuteResult(a);
 }
 
-s32 UnkStruct_020137b8::func_v10() {
-    if (this->UnkStruct_0201325c::func_v10() == 0) {
+s32 UnkStruct_020137b8::TryPassDrawGate() {
+    if (this->UnkStruct_0201325c::TryPassDrawGate() == 0) {
         return 0;
     }
     func_0200e874(mUnk_5c, mUnk_60, 1);
     return 1;
 }
 
-void UnkStruct_020137b8::func_v11(s32 a) {
-    UnkStruct_0201325c::func_v11(a);
+void UnkStruct_020137b8::ProcessDrawResult(s32 a) {
+    UnkStruct_0201325c::ProcessDrawResult(a);
 }
 
 void func_020133a4(void) {

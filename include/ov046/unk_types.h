@@ -17,11 +17,11 @@ class UnkStruct_ov046_02146c60 : public UnkStruct_020cee34 {
 public:
     UnkStruct_ov046_02146c60() {}
     virtual ~UnkStruct_ov046_02146c60() {}
-    virtual BOOL func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
-    virtual BOOL func_v21();
+    virtual BOOL TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL IsOutsideView();
     virtual void func_v40();
     virtual s32 func_v41();
     virtual void func_v43();

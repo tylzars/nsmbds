@@ -105,7 +105,7 @@ void UnkStruct_020c984c::StartDrawMoveToPosInFrames(UnkStruct_020391e8 *targetPo
     mDrawSpeedPerCall.mUnk_08 = speedPerCallY;
 }
 
-s32 UnkStruct_020c970c::func_v0() {
+s32 UnkStruct_020c970c::TryInitOnCreate() {
     LoadMainBg3();
     LoadSubBg3();
     void *backgroundChars = func_020087f0(0xcd13);
@@ -314,7 +314,7 @@ UnkStruct_020c984c *UnkStruct_020c970c::PopDeckCard() {
 
 void UnkStruct_020c970c::func_v21() {}
 
-s32 UnkStruct_020c970c::func_v6() {
+s32 UnkStruct_020c970c::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mUnk_97c.AdvanceHandlerLightsAndPathModel();
     if (mHandlerFunc) {
@@ -342,7 +342,7 @@ void UnkStruct_020c970c::func_ov129_020cc0c0() {
     }
 }
 
-s32 UnkStruct_020c970c::func_v9() {
+s32 UnkStruct_020c970c::DrawObject() {
     mUnk_c0.ResetView();
     mUnk_97c.DrawModelsWithLights();
     func_ov129_020cbca4();
@@ -574,7 +574,7 @@ void UnkStruct_020c970c::DrawNetAmountsByPlayer() {
     }
 }
 
-s32 UnkStruct_020c970c::func_v3() {
+s32 UnkStruct_020c970c::Release() {
     return 1;
 }
 

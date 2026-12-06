@@ -301,7 +301,7 @@ UnkStruct_020d2264::UnkStruct_020d2264() {}
 
 UnkStruct_020d2264::~UnkStruct_020d2264() {}
 
-s32 UnkStruct_020d2264::func_v0() {
+s32 UnkStruct_020d2264::TryInitOnCreate() {
     s32 v1;
     u8 v2;
     s32 v3;
@@ -740,7 +740,7 @@ static inline NNSG3dRenderObj *func_02019948_inline(UnkStruct_02019948 *a) {
     return &a->mUnk_04;
 }
 
-s32 UnkStruct_020d2264::func_v15() {
+s32 UnkStruct_020d2264::TryCreateModelsOrLocateTex() {
     s32 v1 = data_02088bdc.mUnk_20;
     s32 a = func_ov008_020ce214(v1, 0);
     s32 b = func_ov008_020ce214(v1, 1);
@@ -870,13 +870,13 @@ s32 UnkStruct_020d2264::func_v15() {
     return 1;
 }
 
-s32 UnkStruct_020d2264::func_v3() {
+s32 UnkStruct_020d2264::Release() {
     return 1;
 }
 
-void UnkStruct_020d2264::func_v12() {}
+void UnkStruct_020d2264::NotifyEndRequested() {}
 
-s32 UnkStruct_020d2264::func_v9() {
+s32 UnkStruct_020d2264::DrawObject() {
     Vec3 v8;
     Vec3 v9;
     Vec3 v10;
@@ -1036,7 +1036,7 @@ s32 UnkStruct_020d2264::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020d2264::func_v6() {
+s32 UnkStruct_020d2264::AdvanceOnExecute() {
     UnkStruct_02039208 v1;
     data_ov008_020ee414 = 0;
     if (data_ov008_020ee384 != 0) {
@@ -3154,13 +3154,19 @@ UnkStruct_02039208 data_ov008_020ee63c[2] = {
 };
 
 Unk020d2264Fn data_ov008_020ee65c[] = {
-    data_ov008_020e94d4_inline(), data_ov008_020e94cc_inline(), data_ov008_020e94c4_inline(), data_ov008_020e94bc_inline(), data_ov008_020e94b4_inline(),
-    data_ov008_020e94ac_inline(), data_ov008_020e94a4_inline(), data_ov008_020e949c_inline(), data_ov008_020e9484_inline(), data_ov008_020e945c_inline(),
-    data_ov008_020e93f4_inline(), data_ov008_020e944c_inline(), data_ov008_020e9404_inline(), data_ov008_020e946c_inline(), data_ov008_020e93bc_inline(),
-    data_ov008_020e9434_inline(), data_ov008_020e93e4_inline(), data_ov008_020e93fc_inline(), data_ov008_020e9444_inline(), data_ov008_020e93dc_inline()};
+    data_ov008_020e94d4_inline(), data_ov008_020e94cc_inline(), data_ov008_020e94c4_inline(),
+    data_ov008_020e94bc_inline(), data_ov008_020e94b4_inline(), data_ov008_020e94ac_inline(),
+    data_ov008_020e94a4_inline(), data_ov008_020e949c_inline(), data_ov008_020e9484_inline(),
+    data_ov008_020e945c_inline(), data_ov008_020e93f4_inline(), data_ov008_020e944c_inline(),
+    data_ov008_020e9404_inline(), data_ov008_020e946c_inline(), data_ov008_020e93bc_inline(),
+    data_ov008_020e9434_inline(), data_ov008_020e93e4_inline(), data_ov008_020e93fc_inline(),
+    data_ov008_020e9444_inline(), data_ov008_020e93dc_inline()};
 
 Unk020d2264Fn data_ov008_020ee6fc[] = {
-    data_ov008_020e9394_inline(), data_ov008_020e9424_inline(), data_ov008_020e941c_inline(), data_ov008_020e9414_inline(), data_ov008_020e940c_inline(),
-    data_ov008_020e9494_inline(), data_ov008_020e942c_inline(), data_ov008_020e9454_inline(), data_ov008_020e939c_inline(), data_ov008_020e93a4_inline(),
-    data_ov008_020e93b4_inline(), data_ov008_020e93ac_inline(), data_ov008_020e93cc_inline(), data_ov008_020e93c4_inline(), data_ov008_020e947c_inline(),
-    data_ov008_020e9464_inline(), data_ov008_020e93d4_inline(), data_ov008_020e94dc_inline(), data_ov008_020e948c_inline(), data_ov008_020e9474_inline()};
+    data_ov008_020e9394_inline(), data_ov008_020e9424_inline(), data_ov008_020e941c_inline(),
+    data_ov008_020e9414_inline(), data_ov008_020e940c_inline(), data_ov008_020e9494_inline(),
+    data_ov008_020e942c_inline(), data_ov008_020e9454_inline(), data_ov008_020e939c_inline(),
+    data_ov008_020e93a4_inline(), data_ov008_020e93b4_inline(), data_ov008_020e93ac_inline(),
+    data_ov008_020e93cc_inline(), data_ov008_020e93c4_inline(), data_ov008_020e947c_inline(),
+    data_ov008_020e9464_inline(), data_ov008_020e93d4_inline(), data_ov008_020e94dc_inline(),
+    data_ov008_020e948c_inline(), data_ov008_020e9474_inline()};

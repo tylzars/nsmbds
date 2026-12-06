@@ -302,11 +302,11 @@ void RotatingPlatform::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
     mUnk_3f4.func_02019838(callback, 0, 6, 2);
 }
 
-s32 RotatingPlatform::func_v15() {
+s32 RotatingPlatform::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019948(func_02009cb4(0xc70d05d6), 0, 0) != 0;
 }
 
-s32 RotatingPlatform::func_v0() {
+s32 RotatingPlatform::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -366,7 +366,7 @@ s32 RotatingPlatform::func_v0() {
     return 1;
 }
 
-BOOL RotatingPlatform::func_v20() {
+BOOL RotatingPlatform::AdvanceNormalState() {
     BOOL enabled;
     s8 timer = mSlotTimers[0];
     if (timer != 0) {
@@ -397,7 +397,7 @@ BOOL RotatingPlatform::func_v20() {
     return 1;
 }
 
-s32 RotatingPlatform::func_v3() {
+s32 RotatingPlatform::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }

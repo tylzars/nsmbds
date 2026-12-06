@@ -40,7 +40,6 @@ static inline Unk02127840Fn func_ov010_021276dc_inline() {
     return &UnkStruct_02127840::InitSlideInWithHold;
 }
 
-
 static inline Unk02127840Fn func_ov010_021277b4_inline() {
     return &UnkStruct_02127840::InitDropInWithHold;
 }
@@ -111,10 +110,7 @@ static inline Unk02127840Fn func_ov010_02127724_inline() {
     return &UnkStruct_02127840::AdvanceHoldThenDrop;
 }
 
-
-
-
-s32 UnkStruct_02127840::func_v0() {
+s32 UnkStruct_02127840::TryInitOnCreate() {
     u32 argument = mUnk_08;
     mState = argument & 0xf;
     mVariant = (argument >> 4) & 1;
@@ -133,26 +129,27 @@ s32 UnkStruct_02127840::func_v0() {
             data_02088b78 = 0;
         }
     }
-    static Unk02127840Fn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(), func_ov010_021276f4_inline(),
-                                        func_ov010_02127774_inline(), func_ov010_021277a4_inline(), func_ov010_021276dc_inline(),
+    static Unk02127840Fn handlers[7] = {func_ov010_021276ec_inline(), func_ov010_0212775c_inline(),
+                                        func_ov010_021276f4_inline(), func_ov010_02127774_inline(),
+                                        func_ov010_021277a4_inline(), func_ov010_021276dc_inline(),
                                         func_ov010_021277b4_inline()};
     (this->*handlers[mState])();
     return 1;
 }
 
-s32 UnkStruct_02127840::func_v3() {
+s32 UnkStruct_02127840::Release() {
     if (func_ov010_020fc2b4_inline() != 0) {
         func_ov052_021594c4();
     }
     return 1;
 }
 
+void UnkStruct_02127840::NotifyEndRequested() {}
 
-void UnkStruct_02127840::func_v12() {}
-
-s32 UnkStruct_02127840::func_v9() {
-    static Unk02127840Fn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(), func_ov010_0212778c_inline(),
-                                        func_ov010_02127784_inline(), func_ov010_0212777c_inline(), func_ov010_02127714_inline(),
+s32 UnkStruct_02127840::DrawObject() {
+    static Unk02127840Fn handlers[7] = {func_ov010_0212779c_inline(), func_ov010_02127794_inline(),
+                                        func_ov010_0212778c_inline(), func_ov010_02127784_inline(),
+                                        func_ov010_0212777c_inline(), func_ov010_02127714_inline(),
                                         func_ov010_0212776c_inline()};
     (this->*handlers[mState])();
     return 1;
@@ -166,9 +163,10 @@ Unk021277d4 data_ov010_021277d4 = {func_ov010_020fc95c, 0x190012, 0};
 
 u8 data_ov010_021277bc[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
-s32 UnkStruct_02127840::func_v6() {
-    static Unk02127840Fn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(), func_ov010_02127744_inline(),
-                                        func_ov010_02127734_inline(), func_ov010_0212773c_inline(), func_ov010_021277ac_inline(),
+s32 UnkStruct_02127840::AdvanceOnExecute() {
+    static Unk02127840Fn handlers[7] = {func_ov010_021276fc_inline(), func_ov010_0212772c_inline(),
+                                        func_ov010_02127744_inline(), func_ov010_02127734_inline(),
+                                        func_ov010_0212773c_inline(), func_ov010_021277ac_inline(),
                                         func_ov010_02127724_inline()};
     (this->*handlers[mState])();
     return 1;

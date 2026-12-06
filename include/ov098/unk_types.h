@@ -80,11 +80,11 @@ class UnkStruct_021894a8 : public UnkStruct_020ce83c {
 public:
     UnkStruct_021894a8() {}
     virtual ~UnkStruct_021894a8() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceEndWhenCurveFinished();
     BOOL AdvanceStartCurveWhenFlagged();
     BOOL AdvanceResolveStrikeAndBreak();
@@ -141,11 +141,11 @@ class UnkStruct_02189604 : public UnkStruct_020ce83c {
 public:
     UnkStruct_02189604() {}
     virtual ~UnkStruct_02189604() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void UpdateStripScaleThenEnd();
     void UpdateStripScaleState();
     BOOL AdvanceBroken();
@@ -207,12 +207,12 @@ class UnkStruct_0218972c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218972c() {}
     virtual ~UnkStruct_0218972c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     UnkStruct_020391e8 ComputeInnerPointOffset(s32 a);
 
     /* 3f4 */ UnkStruct_0201afec mCurve;
@@ -234,11 +234,11 @@ class MHole : public UnkStruct_020986e0 {
 public:
     MHole() {}
     virtual ~MHole() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceDecayFromPositiveOffset(s32 a);
     BOOL AdvanceDecayFromNegativeOffset(s32 a);
     BOOL AdvanceWaveOnContact(s32 a);

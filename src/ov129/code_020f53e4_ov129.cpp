@@ -42,7 +42,7 @@ UnkStruct_020f53e4 *func_ov129_020f97ec(void) {
     return new UnkStruct_020f53e4();
 }
 
-s32 UnkStruct_020f53e4::func_v0() {
+s32 UnkStruct_020f53e4::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
@@ -114,7 +114,7 @@ s32 UnkStruct_020f53e4::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_020f53e4::func_v6() {
+s32 UnkStruct_020f53e4::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             RefreshLayoutIndex();
@@ -177,7 +177,7 @@ s32 UnkStruct_020f53e4::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020f53e4::func_v9() {
+s32 UnkStruct_020f53e4::DrawObject() {
     DrawIntroNumber();
     DrawSecondsRemaining();
     if ((u32) (mState - 2) <= 1) {

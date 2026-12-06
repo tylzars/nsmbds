@@ -96,7 +96,7 @@ s32 IsPlayerOnOpposingTeam(s32 playerIndex) {
     return (gTeamRow[playerIndex] & 1) != 0;
 }
 
-s32 UnkStruct_021087ac::func_v0() {
+s32 UnkStruct_021087ac::TryInitOnCreate() {
     u8 playerCount = data_02088804;
     s32 firstTeamMask = 0;
     s32 secondTeamMask = 0;
@@ -367,7 +367,7 @@ void UnkStruct_021087ac::EnterResultState() {
 
 void UnkStruct_021087ac::NopHandler() {}
 
-s32 UnkStruct_021087ac::func_v6() {
+s32 UnkStruct_021087ac::AdvanceOnExecute() {
     OFFSET_PTR(UnkStruct_020bba38, this, 0x29b8)->func_ov129_020bf920();
     (this->*mHandlerFunc)();
     UpdateSupplies();
@@ -376,7 +376,7 @@ s32 UnkStruct_021087ac::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::func_v9() {
+s32 UnkStruct_021087ac::DrawObject() {
     if (mRoulette.TryDrawTeamLineup() == 0) {
         mTeamScores[0].DrawIconsAndScore();
         mTeamScores[1].DrawIconsAndScore();
@@ -410,7 +410,7 @@ s32 UnkStruct_021087ac::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_021087ac::func_v3() {
+s32 UnkStruct_021087ac::Release() {
     return 1;
 }
 

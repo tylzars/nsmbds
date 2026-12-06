@@ -263,7 +263,7 @@ UnkStruct_0215ae64::UnkStruct_0215ae64() : mUnk_6c(0) {}
 
 UnkStruct_0215ae64::~UnkStruct_0215ae64() {}
 
-s32 UnkStruct_0215ae64::func_v0() {
+s32 UnkStruct_0215ae64::TryInitOnCreate() {
     func_02006ca4();
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -379,13 +379,13 @@ s32 UnkStruct_0215ae64::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_0215ae64::func_v3() {
+s32 UnkStruct_0215ae64::Release() {
     mUnk_74.func_020180a4();
     func_02005700();
     return 1;
 }
 
-void UnkStruct_0215ae64::func_v12() {}
+void UnkStruct_0215ae64::NotifyEndRequested() {}
 
 void UnkStruct_0215ae64::func_ov052_021554dc() {
     if (mUnk_144 != 0) {
@@ -394,7 +394,7 @@ void UnkStruct_0215ae64::func_ov052_021554dc() {
     func_020437f4(&mUnk_12c.mUnk_08, 0, 0x400, 0x28000, 0x5000);
 }
 
-s32 UnkStruct_0215ae64::func_v6() {
+s32 UnkStruct_0215ae64::AdvanceOnExecute() {
     static Unk0215ae64Fn data_ov052_0215c8c0[20] = {
         func_ov052_0215b758_inline(), func_ov052_0215b648_inline(), func_ov052_0215b780_inline(),
         func_ov052_0215b778_inline(), func_ov052_0215b770_inline(), func_ov052_0215b768_inline(),
@@ -891,7 +891,7 @@ extern "C" const u32 data_ov052_0215af0c[3] = {0x3, 0x5, 0x63};
 extern "C" const u16 data_ov052_0215aef4[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
 UnkStruct_02010dc4 data_ov052_0215c8ac;
 
-s32 UnkStruct_0215ae64::func_v9() {
+s32 UnkStruct_0215ae64::DrawObject() {
     static Unk0215ae64Fn data_ov052_0215c960[20] = {
         func_ov052_0215b6b8_inline(), func_ov052_0215b6c8_inline(), func_ov052_0215b6d0_inline(),
         func_ov052_0215b6d8_inline(), func_ov052_0215b6e0_inline(), func_ov052_0215b6e8_inline(),

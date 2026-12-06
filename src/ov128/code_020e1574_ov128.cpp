@@ -143,7 +143,7 @@ const s32 *gCatcherEndRowsY[6] = {data_ov128_020fb9b0, data_ov128_020fb9f0, data
 const s32 *gCatcherDescentRowsY[6] = {data_ov128_020fba48, data_ov128_020fba40, data_ov128_020fba38,
                                       data_ov128_020fb9d0, data_ov128_020fba28, data_ov128_020fba20};
 
-s32 UnkStruct_020e6064::func_v0() {
+s32 UnkStruct_020e6064::TryInitOnCreate() {
     UnkStruct_020e1544 *v4 = (UnkStruct_020e1544 *) this;
     void *a;
     void *b;
@@ -221,7 +221,7 @@ s32 UnkStruct_020e6064::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e6064::func_v6() {
+s32 UnkStruct_020e6064::AdvanceOnExecute() {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     switch (v1->mStep) {
         case 0:
@@ -271,7 +271,7 @@ s32 UnkStruct_020e6064::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020e6064::func_v9() {
+s32 UnkStruct_020e6064::DrawObject() {
     UnkStruct_020e1544 *v1 = (UnkStruct_020e1544 *) this;
     v1->DrawTopValueAtEnd();
     v1->DrawLatestValueAtEnd();

@@ -112,7 +112,7 @@ void *gPieceImages[19] = {
     data_ov127_020b2d40.mUnk_40, data_ov127_020b2d40.mUnk_44, data_ov127_020b2d40.mUnk_48};
 s32 data_ov128_020ff970 = 1;
 
-s32 UnkStruct_020db3bc::func_v0() {
+s32 UnkStruct_020db3bc::TryInitOnCreate() {
     void *v1;
     void *v2;
     SetScreenGap(32);
@@ -220,7 +220,7 @@ BOOL UnkStruct_020db3bc::func_v20(s32 a) {
     return 0;
 }
 
-s32 UnkStruct_020db3bc::func_v6() {
+s32 UnkStruct_020db3bc::AdvanceOnExecute() {
     s32 v1;
     s32 v2;
     UnkStruct_020bb3b4 *v3;
@@ -328,7 +328,7 @@ s32 UnkStruct_020db3bc::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020db3bc::func_v9() {
+s32 UnkStruct_020db3bc::DrawObject() {
     Piece *v1;
     s32 v3;
     s32 v4;

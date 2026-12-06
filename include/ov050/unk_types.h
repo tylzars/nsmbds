@@ -25,10 +25,10 @@ class UnkStruct_021483c4 : public UnkStruct_020986e0 {
 public:
     UnkStruct_021483c4() {}
     virtual ~UnkStruct_021483c4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     virtual void func_v43();
     virtual void func_v46();
     virtual void func_v49();

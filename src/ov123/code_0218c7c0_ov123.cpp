@@ -358,11 +358,11 @@ BOOL UnkStruct_ov123_0218c7c0::func_ov123_0218cb5c() {
     return TRUE;
 }
 
-s32 UnkStruct_ov123_0218c7c0::func_v15() {
+s32 UnkStruct_ov123_0218c7c0::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019530(func_02009cb4(0x571), func_02009cb4(0x570), 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_ov123_0218c7c0::func_v0() {
+s32 UnkStruct_ov123_0218c7c0::TryInitOnCreate() {
     mKind = mUnk_08 & 0xf;
     mUnk_504 = 0;
     mSoundPending = 0;
@@ -438,7 +438,7 @@ s32 UnkStruct_ov123_0218c7c0::func_v0() {
     return TRUE;
 }
 
-s32 UnkStruct_ov123_0218c7c0::func_v6() {
+s32 UnkStruct_ov123_0218c7c0::AdvanceOnExecute() {
     if (mSoundPending != 0) {
         if (func_02011dd4() != 0) {
             func_02011d94(29);

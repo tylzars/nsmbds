@@ -22,7 +22,7 @@ UnkStruct_0201325c *func_ov098_0218882c(void) {
     return new UnkStruct_0218972c();
 }
 
-s32 UnkStruct_0218972c::func_v0() {
+s32 UnkStruct_0218972c::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -80,7 +80,7 @@ static inline s32 func_v20_inline(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 
-s32 UnkStruct_0218972c::func_v15() {
+s32 UnkStruct_0218972c::TryCreateModelsOrLocateTex() {
     if (mRopeEndNsbmd.func_02019948(func_02009cb4(0x5c3), 0, 0) == 0) {
         return FALSE;
     }
@@ -89,16 +89,16 @@ s32 UnkStruct_0218972c::func_v15() {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-s32 UnkStruct_0218972c::func_v3() {
+s32 UnkStruct_0218972c::Release() {
     mCurve.func_0201c01c();
     mEndBounds[0].func_0201c01c();
     mEndBounds[1].func_0201c01c();
     return TRUE;
 }
 
-void UnkStruct_0218972c::func_v12() {}
+void UnkStruct_0218972c::NotifyEndRequested() {}
 
-s32 UnkStruct_0218972c::func_v9() {
+s32 UnkStruct_0218972c::DrawObject() {
     UnkStruct_02039208 drawPos;
     drawPos.x = mCurve.mUnk_20.mUnk_04;
     drawPos.y = mCurve.mUnk_20.mUnk_08 - 0x5000;
@@ -121,7 +121,7 @@ s32 UnkStruct_0218972c::func_v9() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218972c::func_v20() {
+BOOL UnkStruct_0218972c::AdvanceNormalState() {
     UnkStruct_020986e0 *contactObjects[2];
     s32 contactCount = 0;
     contactObjects[0] = 0;

@@ -50,7 +50,7 @@ UnkStruct_020ce2dc *func_ov128_020d0e7c(void) {
     return new UnkStruct_020ce2dc();
 }
 
-s32 UnkStruct_020ce2dc::func_v0() {
+s32 UnkStruct_020ce2dc::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT &= ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -102,7 +102,7 @@ s32 UnkStruct_020ce2dc::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ce2dc::func_v6() {
+s32 UnkStruct_020ce2dc::AdvanceOnExecute() {
     (this->*gGameStateAdvanceFuncs[mState])();
     AdvanceActor();
     AdvanceSpinner();
@@ -112,7 +112,7 @@ s32 UnkStruct_020ce2dc::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ce2dc::func_v9() {
+s32 UnkStruct_020ce2dc::DrawObject() {
     DrawTopValueRow();
     DrawShownAmountRow();
     DrawAlternatingEntryNearEnd();

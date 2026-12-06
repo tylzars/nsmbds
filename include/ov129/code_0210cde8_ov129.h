@@ -86,7 +86,7 @@ typedef void (UnkStruct_0210d5cc::*Unk0210d5ccFn)();
 class UnkStruct_0210d5cc : public UnkStruct_020b9698 {
 public:
     virtual ~UnkStruct_0210d5cc();
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
     void AdvanceTrailState();
     void AdvanceDropperSequence();
     void AdvanceDropper();
@@ -99,8 +99,8 @@ public:
     void AdvanceCountdown();
     void StartCountdown();
     void DrawCountdown();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
 
     /* c0 */ UnkStruct_020bfab8 mEntriesAndCounters;

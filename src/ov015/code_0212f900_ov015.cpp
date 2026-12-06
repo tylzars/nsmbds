@@ -58,14 +58,14 @@ UnkStruct_0201325c *CreateBossPackun() {
     return new BossPackun();
 }
 
-void BossPackun::func_v12() {
+void BossPackun::NotifyEndRequested() {
     mUnk_120.func_ov000_020a4658();
     mFirstBounds.func_0201c01c();
     mSecondBounds.func_0201c01c();
     mMiddleBounds.func_0201c01c();
 }
 
-s32 BossPackun::func_v3() {
+s32 BossPackun::Release() {
     mUnk_120.func_ov000_020a4658();
     mFirstBounds.func_0201c01c();
     mSecondBounds.func_0201c01c();
@@ -80,7 +80,7 @@ BOOL BossPackun::LoadBossPackunFiles() {
     return 1;
 }
 
-s32 BossPackun::func_v15() {
+s32 BossPackun::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *modelFile = func_02009cb4(0x4dd);
     void *animFile = func_02009cb4(0x4dc);
     return mModelAndAnimation.func_020192a8(modelFile, animFile, 0, 0, 0) != 0;
@@ -1589,7 +1589,7 @@ void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffse
     mMiddleBounds.func_0201c080();
 }
 
-BOOL BossPackun::func_v20() {
+BOOL BossPackun::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     UpdateBlink();
     if (mBlinkTimer != 0 || mCurrentFunc == gAdvanceDefeatFogFunc || mDamageTaken >= 0x5a) {
@@ -1659,7 +1659,7 @@ BOOL BossPackun::func_v20() {
         mSecondBounds.func_0201c01c();
         mMiddleBounds.func_0201c01c();
     }
-    mUnk_6a0 = func_v21();
+    mUnk_6a0 = IsOutsideView();
     func_ov000_0209adb0(0);
     {
         UnkStruct_02039208 anchorCopy(mBoundsAnchorPos);
@@ -1720,7 +1720,7 @@ void BossPackun::RefreshNodePositions() {
     MTX_MultVec43(&secondOrigin, &nodeMatrix, &mUnk_648);
 }
 
-s32 BossPackun::func_v9() {
+s32 BossPackun::DrawObject() {
     UnkStruct_02039208 drawPos(mUnk_5c);
     func_02044814(&data_0208b6e8, drawPos.x, drawPos.y, drawPos.z);
     func_020448e0(&data_0208b6e8, mUnk_9c.mUnk_04, mUnk_9c.mUnk_06, mUnk_9c.mUnk_08);
@@ -1741,7 +1741,7 @@ s32 BossPackun::func_v9() {
     return 1;
 }
 
-s32 BossPackun::func_v0() {
+s32 BossPackun::TryInitOnCreate() {
     if (func_v13(0xc0, data_0208b720) == 0) {
         return 0;
     }

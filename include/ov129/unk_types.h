@@ -147,13 +147,13 @@ class UnkStruct_020b9698 : public UnkStruct_02099be0 {
 public:
     UnkStruct_020b9698();
     virtual ~UnkStruct_020b9698();
-    virtual s32 func_v1();
+    virtual s32 TryPassCreateGate();
     void DrawAlternatingEntry(s32 a, s32 b);
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v10();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 TryPassDrawGate();
     virtual s32 func_v22();
     virtual s32 func_v23();
     virtual s32 func_v24();
@@ -177,10 +177,10 @@ public:
 class UnkStruct_020b979c : public UnkStruct_020b9698 {
 public:
     virtual ~UnkStruct_020b979c() {}
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual s32 func_v10();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual s32 TryPassDrawGate();
     virtual s32 func_v27();
     virtual void func_v30();
 
@@ -192,12 +192,12 @@ class UnkStruct_020b9ce0 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020b9ce0();
     virtual ~UnkStruct_020b9ce0();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
+    virtual s32 TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 a);
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual s32 TryPassDrawGate();
+    virtual void ProcessDrawResult(s32 a);
     virtual s32 func_v24();
     virtual s32 func_v25();
     virtual s32 func_v27();
@@ -430,9 +430,9 @@ public:
     void ResetAll();
     UnkStruct_020ccd94();
     virtual ~UnkStruct_020ccd94();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
 
     /* c0 */ MultiPlayer mPlayers[4];
@@ -553,9 +553,9 @@ class UnkStruct_020d0b14 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020d0b14() {}
     virtual ~UnkStruct_020d0b14();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void WriteZoneTileBlock(s32 a);
     void StopZoneTileBlockAndWrite(s32 a);
@@ -719,9 +719,9 @@ class UnkStruct_020d3018 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020d3018() {}
     virtual ~UnkStruct_020d3018();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void UploadTileCycleImage(s32 a, s32 b);
     void AdvanceTileCycles();

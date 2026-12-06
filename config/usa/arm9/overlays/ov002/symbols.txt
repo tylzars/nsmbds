@@ -2,12 +2,12 @@ _ZN18UnkStruct_020cd2b8D1Ev kind:function(arm,size=0x20) addr:0x020cc2e0 weak
 _ZN18UnkStruct_020cd2b8D0Ev kind:function(arm,size=0x28) addr:0x020cc300 weak
 _ZN18UnkStruct_020cd2b819func_ov002_020cc328Ev kind:function(arm,size=0x1ec) addr:0x020cc328
 _ZN18UnkStruct_020cd2b819func_ov002_020cc514Ev kind:function(arm,size=0xb84) addr:0x020cc514
-_ZN18UnkStruct_020cd2b87func_v6Ev kind:function(arm,size=0x8) addr:0x020cd098
-_ZN18UnkStruct_020cd2b87func_v9Ev kind:function(arm,size=0x8) addr:0x020cd0a0
-_ZN18UnkStruct_020cd2b88func_v12Ev kind:function(arm,size=0x4) addr:0x020cd0a8
-_ZN18UnkStruct_020cd2b87func_v3Ev kind:function(arm,size=0x2c) addr:0x020cd0ac
-_ZN18UnkStruct_020cd2b88func_v15Ev kind:function(arm,size=0x8) addr:0x020cd0d8
-_ZN18UnkStruct_020cd2b87func_v0Ev kind:function(arm,size=0x8) addr:0x020cd0e0
+_ZN18UnkStruct_020cd2b816AdvanceOnExecuteEv kind:function(arm,size=0x8) addr:0x020cd098
+_ZN18UnkStruct_020cd2b810DrawObjectEv kind:function(arm,size=0x8) addr:0x020cd0a0
+_ZN18UnkStruct_020cd2b818NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x020cd0a8
+_ZN18UnkStruct_020cd2b87ReleaseEv kind:function(arm,size=0x2c) addr:0x020cd0ac
+_ZN18UnkStruct_020cd2b826TryCreateModelsOrLocateTexEv kind:function(arm,size=0x8) addr:0x020cd0d8
+_ZN18UnkStruct_020cd2b815TryInitOnCreateEv kind:function(arm,size=0x8) addr:0x020cd0e0
 _Z19func_ov002_020cd0e8v kind:function(arm,size=0x2c) addr:0x020cd0e8
 gChoiceBits kind:data(any) addr:0x020cd114
 gEntryTable kind:data(any) addr:0x020cd118

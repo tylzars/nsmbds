@@ -119,8 +119,8 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
 
 extern "C" const s16 gVerticalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
-s32 VerticalMover::func_v0() {
-    if (UnkStruct_02125c9c::func_v0() == 0) {
+s32 VerticalMover::TryInitOnCreate() {
+    if (UnkStruct_02125c9c::TryInitOnCreate() == 0) {
         return 0;
     }
     mHomeY = mUnk_5c.y;
@@ -156,8 +156,8 @@ s32 VerticalMover::func_v0() {
     return 1;
 }
 
-BOOL VerticalMover::func_v20() {
+BOOL VerticalMover::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    UnkStruct_02125c9c::func_v20();
+    UnkStruct_02125c9c::AdvanceNormalState();
     return 1;
 }

@@ -93,11 +93,11 @@ class UnkStruct_0209a8c0 : public UnkStruct_0203d2d0 {
 public:
     UnkStruct_0209a8c0();
     virtual ~UnkStruct_0209a8c0();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
     BOOL func_ov126_02098da8();
     void func_ov126_02098e64();
     void func_ov126_02098ea8();

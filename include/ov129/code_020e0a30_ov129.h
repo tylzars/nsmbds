@@ -108,10 +108,10 @@ class UnkStruct_020e0a30 : public UnkStruct_020b9698 {
 public:
     UnkStruct_020e0a30() {}
     virtual ~UnkStruct_020e0a30();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
     void func_ov129_020e358c();
     void func_ov129_020e3590();

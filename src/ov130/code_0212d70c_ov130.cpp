@@ -45,7 +45,7 @@ UnkStruct_02138c98 *func_ov130_0212ea24(void) {
     return new UnkStruct_02138c98();
 }
 
-s32 UnkStruct_02138c98::func_v0() {
+s32 UnkStruct_02138c98::TryInitOnCreate() {
     s32 v1;
     void *v4;
     GX_SetBankForBG(1);
@@ -135,7 +135,7 @@ s32 UnkStruct_02138c98::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_02138c98::func_v6() {
+s32 UnkStruct_02138c98::AdvanceOnExecute() {
     func_0200e6f4();
     if (mUnk_64.func_ov130_02136ec4() != 0) {
         return 1;
@@ -258,7 +258,7 @@ s32 UnkStruct_02138c98::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_02138c98::func_v9() {
+s32 UnkStruct_02138c98::DrawObject() {
     if (mUnk_64.func_ov130_02136ab8() != 0) {
         return 1;
     }
@@ -285,7 +285,7 @@ s32 UnkStruct_02138c98::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_02138c98::func_v3() {
+s32 UnkStruct_02138c98::Release() {
     return 1;
 }
 

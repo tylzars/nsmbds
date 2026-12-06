@@ -4692,15 +4692,15 @@ void UnkStruct_020b2408::func_ov000_020b0678(s32 a) {
 
 UnkStruct_020b2408::UnkStruct_020b2408() {}
 
-s32 UnkStruct_020b2408::func_v7() {
-    if (UnkStruct_0201325c::func_v7() == 0) {
+s32 UnkStruct_020b2408::TryPassExecuteGate() {
+    if (UnkStruct_0201325c::TryPassExecuteGate() == 0) {
         return 0;
     }
     return data_ov000_020cac90 != 0;
 }
 
-s32 UnkStruct_020b2408::func_v10() {
-    if (UnkStruct_0201325c::func_v10() == 0) {
+s32 UnkStruct_020b2408::TryPassDrawGate() {
+    if (UnkStruct_0201325c::TryPassDrawGate() == 0) {
         return 0;
     }
     return data_ov000_020cac84 != 0;

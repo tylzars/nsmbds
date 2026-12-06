@@ -7,7 +7,7 @@
 #include "main/code_02025a44.h"
 #include "ov079/unk_types.h"
 
-BOOL UnkStruct_0217bac8::func_v20() {
+BOOL UnkStruct_0217bac8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mUnk_e1c == 2) {
         if (mUnk_e24 == 0) {
@@ -71,9 +71,9 @@ void UnkStruct_0217bac8::RefreshNodePositionsAfterDraw() {
     }
 }
 
-void UnkStruct_0217bac8::func_v12() {}
+void UnkStruct_0217bac8::NotifyEndRequested() {}
 
-s32 UnkStruct_0217bac8::func_v3() {
+s32 UnkStruct_0217bac8::Release() {
     if (mUnk_e1c == 2) {
         mUnk_4cc.func_ov000_020a4658();
         mUnk_57c.func_ov000_020a4658();
@@ -90,7 +90,7 @@ s32 UnkStruct_0217bac8::func_v3() {
     return TRUE;
 }
 
-BOOL UnkStruct_0217bac8::func_v21() {
+BOOL UnkStruct_0217bac8::IsOutsideView() {
     if (mUnk_e1c == 2) {
         mUnk_e10 = 0;
         Unk0200ace4 v1;
@@ -103,5 +103,5 @@ BOOL UnkStruct_0217bac8::func_v21() {
         }
         return FALSE;
     }
-    return UnkStruct_020986e0::func_v21();
+    return UnkStruct_020986e0::IsOutsideView();
 }

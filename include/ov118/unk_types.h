@@ -21,11 +21,11 @@ typedef BOOL (UnkStruct_0218fd9c::*Unk0218fd9cFn)(s32);
 class UnkStruct_0218fc44 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218fc44() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
     static BOOL func_ov118_0218c88c();
     BOOL UpdateMaskBit();
     void func_ov118_0218cae4();
@@ -46,11 +46,11 @@ class UnkStruct_0218fd9c : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218fd9c() {}
     virtual ~UnkStruct_0218fd9c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void func_ov118_0218d140(s32 a);
     void func_ov118_0218d158(s32 a);
     void func_ov118_0218d16c(s32 a);
@@ -103,11 +103,11 @@ class UnkStruct_0218ff00 : public UnkStruct_020986e0 {
 public:
     UnkStruct_0218ff00() {}
     virtual ~UnkStruct_0218ff00() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void ComputeJointPos();
     void SetNodeCallback(NNSG3dSbcCallBackFunc a);
     void SetCallbackUser(void *a);
@@ -190,10 +190,10 @@ struct Unk0218f0ac {
 class UnkStruct_02190048 : public UnkStruct_020986e0 {
 public:
     UnkStruct_02190048() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual BOOL AdvanceNormalState();
     void CopyHeightsToControlPoints();
     void func_ov118_0218f258();
     void func_ov118_0218f3b8();

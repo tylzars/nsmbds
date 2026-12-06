@@ -30,7 +30,7 @@ UnkStruct_020e5888 *func_ov008_020ccbd8(void) {
 
 Unk0204c9a4V data_ov008_020e5878 = {(UnkStruct_0201325c * (*) (void) ) func_ov008_020ccbd8, 8, 0x10};
 
-s32 UnkStruct_020e5888::func_v0() {
+s32 UnkStruct_020e5888::TryInitOnCreate() {
     u8 b;
     u32 p = mUnk_08;
     data_02085ac4 = p;
@@ -127,19 +127,19 @@ s32 UnkStruct_020e5888::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e5888::func_v3() {
+s32 UnkStruct_020e5888::Release() {
     func_02009b64();
     func_02011d40();
     return 1;
 }
 
-void UnkStruct_020e5888::func_v12() {}
+void UnkStruct_020e5888::NotifyEndRequested() {}
 
-s32 UnkStruct_020e5888::func_v9() {
+s32 UnkStruct_020e5888::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020e5888::func_v6() {
+s32 UnkStruct_020e5888::AdvanceOnExecute() {
     if ((u16) (data_02087650[data_02087634].mDownBits & 0xc) != 0xc) {
         return 1;
     }

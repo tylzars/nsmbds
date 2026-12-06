@@ -23,7 +23,7 @@
 #include "main/unk_types.h"
 #include "ov126/unk_types.h"
 
-s32 UnkStruct_0209a8c0::func_v0() {
+s32 UnkStruct_0209a8c0::TryInitOnCreate() {
     void *v1;
     u8 *v3;
     u8 *v4;

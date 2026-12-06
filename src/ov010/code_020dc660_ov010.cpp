@@ -15,11 +15,11 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
     return 1;
 }
 
-s32 UnkStruct_02125b80::func_v15() {
+s32 UnkStruct_02125b80::TryCreateModelsOrLocateTex() {
     return mNinePartTexParts->TryLocateAllNinePartQuadTex();
 }
 
-s32 UnkStruct_02125b80::func_v0() {
+s32 UnkStruct_02125b80::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }

@@ -404,7 +404,7 @@ UnkStruct_020ee7d0::UnkStruct_020ee7d0() {}
 
 UnkStruct_020ee5b0::UnkStruct_020ee5b0() : mUnk_5c74(0xdf05), mModelHeader(0) {}
 
-s32 UnkStruct_020ee5b0::func_v0() {
+s32 UnkStruct_020ee5b0::TryInitOnCreate() {
     func_02006674(1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     mMainOnBottom = 1;
@@ -467,7 +467,7 @@ void UnkStruct_020ee5b0::func_v19(s32 a) {
     WriteVisibleTileRows();
 }
 
-s32 UnkStruct_020ee5b0::func_v3() {
+s32 UnkStruct_020ee5b0::Release() {
     if (mModelHeader != 0) {
         func_0204430c(&mUnk_5c74);
     }
@@ -509,7 +509,7 @@ s32 UnkStruct_020ee5b0::func_v24() {
     return UnkStruct_020bb3b4::func_v24() != 0;
 }
 
-s32 UnkStruct_020ee5b0::func_v6() {
+s32 UnkStruct_020ee5b0::AdvanceOnExecute() {
     if (mBlinkCycles == 0) {
         mIsEntryEnabled = 1;
         mBlinkCycles = 1;
@@ -776,7 +776,7 @@ s32 UnkStruct_020ee5b0::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ee5b0::func_v9() {
+s32 UnkStruct_020ee5b0::DrawObject() {
     s32 v3;
     s32 v5;
     mPieceCycleFrames++;

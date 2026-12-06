@@ -25,7 +25,7 @@ BOOL UnkStruct_0218def4::func_ov117_0218c9b0(s32 a) {
     return (this->*mUnk_3f4)(a);
 }
 
-s32 UnkStruct_0218def4::func_v0() {
+s32 UnkStruct_0218def4::TryInitOnCreate() {
     u8 v1 = (mUnk_08 >> 28) & 3;
     mUnk_404 = data_ov117_0218de90[v1];
     mUnk_36c.mUnk_04 = 0x100;
@@ -37,13 +37,13 @@ s32 UnkStruct_0218def4::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218def4::func_v20() {
+BOOL UnkStruct_0218def4::AdvanceNormalState() {
     func_ov117_0218c9b0(0);
     func_ov000_0209adb0(0);
     return TRUE;
 }
 
-s32 UnkStruct_0218def4::func_v9() {
+s32 UnkStruct_0218def4::DrawObject() {
     UnkStruct_020391e8 v1(0x1000, 0x1000);
     func_0200d578(data_ov054_0216fc30[data_ov117_0218de94[(mUnk_08 >> 24) & 7]], mUnk_5c.x, mUnk_5c.y, mUnk_404, 0, 3,
                   &v1, mUnk_406, 0, 0);
@@ -55,9 +55,9 @@ BOOL func_ov117_0218c88c(void) {
     return TRUE;
 }
 
-void UnkStruct_0218def4::func_v12() {}
+void UnkStruct_0218def4::NotifyEndRequested() {}
 
-s32 UnkStruct_0218def4::func_v3() {
+s32 UnkStruct_0218def4::Release() {
     return TRUE;
 }
 

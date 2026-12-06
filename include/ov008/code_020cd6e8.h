@@ -91,12 +91,12 @@ class UnkStruct_020e67ec : public UnkStruct_020137b8 {
 public:
     UnkStruct_020e67ec() {}
     virtual ~UnkStruct_020e67ec();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
     void func_ov008_020ce228();
     void func_ov008_020ce330();
     void func_ov008_020ce674();

@@ -35,12 +35,12 @@ extern const s16 data_ov088_02181cb4[2];
 
 class UnkStruct_02181f44 : public UnkStruct_020986e0 {
 public:
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov088_0217dcd8(s32 a);
     void func_ov088_0217dd7c();
     void AdvanceState();
@@ -79,12 +79,12 @@ public:
 class UnkStruct_02182064 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02182064() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ UnkStruct_02019948 mUnk_3f4;
     /* 484 */ UnkStruct_020030e8 mUnk_484;
@@ -96,11 +96,11 @@ public:
 class UnkStruct_021821b4 : public UnkStruct_021256bc {
 public:
     virtual ~UnkStruct_021821b4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov088_0217ed20(s32 a);
     BOOL func_ov088_0217ede8(s32 a);
     void func_ov088_0217ee80();
@@ -147,11 +147,11 @@ public:
 class UnkStruct_021822f4 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021822f4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     BOOL func_ov088_0217fc88(s32 a);
     BOOL func_ov088_0217fd2c(s32 a);
     BOOL func_ov088_02180038(s32 a);
@@ -192,10 +192,10 @@ extern const Unk02181cd0A data_ov088_02181cd0[3][4];
 class UnkStruct_02182454 : public UnkStruct_021257d0 {
 public:
     virtual ~UnkStruct_02182454() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual BOOL AdvanceNormalState();
     void func_ov088_02180748();
     void func_ov088_021807cc();
     BOOL func_ov088_021807d0(s32 a);
@@ -247,11 +247,11 @@ struct Unk0218258cA {
 class UnkStruct_0218258c : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_0218258c() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void func_ov088_021810a8(NNSG3dSbcCallBackFunc a);
     void func_ov088_02181140(void *a);
     BOOL func_ov088_02181628(s32 a);

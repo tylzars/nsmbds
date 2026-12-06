@@ -156,7 +156,7 @@ void UnkStruct_0218fc44::func_ov118_0218cae4() {
     v2->StartApproachTargetPosAndColor(&mUnk_5c);
 }
 
-s32 UnkStruct_0218fc44::func_v0() {
+s32 UnkStruct_0218fc44::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return FALSE;
     }
@@ -175,7 +175,7 @@ s32 UnkStruct_0218fc44::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_0218fc44::func_v20() {
+BOOL UnkStruct_0218fc44::AdvanceNormalState() {
     UpdateMaskBit();
     AdvanceCurrentFuncOrDefault(0);
     func_ov000_0209adb0(0);
@@ -200,7 +200,7 @@ BOOL UnkStruct_0218fc44::UpdateMaskBit() {
     return TRUE;
 }
 
-s32 UnkStruct_0218fc44::func_v9() {
+s32 UnkStruct_0218fc44::DrawObject() {
     if (mEnabled == 1) {
         UnkStruct_020391e8 v1;
         v1.mUnk_04 = 0x1000;
@@ -215,9 +215,9 @@ BOOL UnkStruct_0218fc44::func_ov118_0218c88c() {
     return TRUE;
 }
 
-void UnkStruct_0218fc44::func_v12() {}
+void UnkStruct_0218fc44::NotifyEndRequested() {}
 
-s32 UnkStruct_0218fc44::func_v3() {
+s32 UnkStruct_0218fc44::Release() {
     return TRUE;
 }
 

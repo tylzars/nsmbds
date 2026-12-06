@@ -94,7 +94,7 @@ void UnkStruct_02148a5c::func_ov048_021483ec() {
     }
 }
 
-BOOL UnkStruct_02148a5c::func_v23() {
+BOOL UnkStruct_02148a5c::AdvanceDefeatedFlightState() {
     func_ov000_020a08a4();
     func_ov000_020a0a70();
     func_ov048_021483ec();
@@ -102,7 +102,7 @@ BOOL UnkStruct_02148a5c::func_v23() {
     return 1;
 }
 
-BOOL UnkStruct_02148a5c::func_v24() {
+BOOL UnkStruct_02148a5c::AdvanceSoundStartedFlightState() {
     func_ov000_020a0a70();
     func_ov000_020a08a4();
     func_ov048_021483ec();
@@ -206,7 +206,7 @@ BOOL UnkStruct_02148a5c::func_ov048_02147fd0() {
     return 1;
 }
 
-s32 UnkStruct_02148a5c::func_v0() {
+s32 UnkStruct_02148a5c::TryInitOnCreate() {
     mUnk_5c.z = 0x180000;
     mUnk_478 = mUnk_5c.y;
     mUnk_4c8 = 0;
@@ -230,7 +230,7 @@ s32 UnkStruct_02148a5c::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_02148a5c::func_v20() {
+BOOL UnkStruct_02148a5c::AdvanceNormalState() {
     if (mUnk_4ca != 0) {
         mUnk_4ca = mUnk_4ca - 1;
     }
@@ -242,7 +242,7 @@ BOOL UnkStruct_02148a5c::func_v20() {
     return 1;
 }
 
-s32 UnkStruct_02148a5c::func_v9() {
+s32 UnkStruct_02148a5c::DrawObject() {
     u16 v1 = mUnk_4d6;
     if (mUnk_3d2 != 0 && v1 == 0) {
         v1 = v1 + 16;

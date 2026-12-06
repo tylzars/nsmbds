@@ -42,7 +42,7 @@ UnkStruct_0201325c *func_ov001_020cce88(void) {
     return new UnkStruct_020cd0f0();
 }
 
-s32 UnkStruct_020cd0f0::func_v0() {
+s32 UnkStruct_020cd0f0::TryInitOnCreate() {
     data_02088f48.mUnk_00.func_020083cc(0, 1, 0);
     if (func_0200563c() == 0) {
         ::func_0201325c();
@@ -108,13 +108,13 @@ s32 UnkStruct_020cd0f0::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020cd0f0::func_v3() {
+s32 UnkStruct_020cd0f0::Release() {
     return 1;
 }
 
-void UnkStruct_020cd0f0::func_v12() {}
+void UnkStruct_020cd0f0::NotifyEndRequested() {}
 
-s32 UnkStruct_020cd0f0::func_v9() {
+s32 UnkStruct_020cd0f0::DrawObject() {
     return 1;
 }
 
@@ -122,7 +122,7 @@ static inline BOOL func_ov001_020cc580_inline(u8 i) {
     return data_0208b4c8[i].mDown != 0 && data_0208b4c8[i].mUnk_01 != 0;
 }
 
-s32 UnkStruct_020cd0f0::func_v6() {
+s32 UnkStruct_020cd0f0::AdvanceOnExecute() {
     u32 pressedBits;
     s32 timerStep;
     timerStep = data_0203996c;

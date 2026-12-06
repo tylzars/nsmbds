@@ -606,7 +606,7 @@ void MultiParticlePool::Draw() {
     }
 }
 
-s32 UnkStruct_020ec240::func_v0() {
+s32 UnkStruct_020ec240::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & ~3;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
     void *fileData = func_020087f0(0xe604);
@@ -655,7 +655,7 @@ s32 UnkStruct_020ec240::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ec240::func_v6() {
+s32 UnkStruct_020ec240::AdvanceOnExecute() {
     if (mHandlerFunc != 0) {
         (this->*mHandlerFunc)();
     }
@@ -664,7 +664,7 @@ s32 UnkStruct_020ec240::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020ec240::func_v9() {
+s32 UnkStruct_020ec240::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawCountdown();
     DrawSecondsRemaining();

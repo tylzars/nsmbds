@@ -103,7 +103,7 @@ void BoardCell::FinishKindSwitch() {
     mKind = mPendingKind;
 }
 
-s32 UnkStruct_020fc7e8::func_v0() {
+s32 UnkStruct_020fc7e8::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x1210;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;

@@ -51,7 +51,7 @@ typedef struct Unk020cbb38B {
 class UnkStruct_020cbb38 : public UnkStruct_020bb3b4 {
 public:
     virtual ~UnkStruct_020cbb38() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
     void HideSteppingPieces();
     void DrawFixedEntry();
     void SetFixedEntryShown();
@@ -127,8 +127,8 @@ public:
     void SetFlagsOnceAndEnterState();
     void SetupActorsThenEnterState();
     void ResetAll();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
 
     /* 2520 */ Unk020cbb38B mPieces[112];

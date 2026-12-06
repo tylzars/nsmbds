@@ -274,7 +274,7 @@ BOOL UnkStruct_0216d168::func_ov054_021556c4() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_v28() {
+BOOL UnkStruct_0216d168::AdvanceThrownReverseKeepSpeedState() {
     func_ov000_020a08a4();
     func_ov000_0209c85c();
     func_ov000_020990d4();
@@ -296,7 +296,7 @@ BOOL UnkStruct_0216d168::func_v28() {
         if (mUnk_cc.y == 0) {
             mUnk_340 = 0;
             mUnk_cc.x = 0;
-            UnkStruct_0216d168::func_v33();
+            UnkStruct_0216d168::StopBeingThrown();
             mUnk_11e = -1;
             return 1;
         }
@@ -336,13 +336,13 @@ void UnkStruct_0216d168::func_v36() {
     mUnk_502 = 0;
 }
 
-void UnkStruct_0216d168::func_v32() {
+void UnkStruct_0216d168::StartBeingThrown() {
     func_ov000_020990d4();
     mUnk_1d0.func_ov000_020aa990(mUnk_1d0.mUnk_7c);
     func_ov000_02099040();
 }
 
-void UnkStruct_0216d168::func_v33() {
+void UnkStruct_0216d168::StopBeingThrown() {
     mUnk_5c.z = 0x80000;
     SetCurrentFunc(&data_ov054_02171750);
     mUnk_120.mUnk_14.mUnk_18 = (Unk020a4820Fn) func_ov054_02155d78;
@@ -377,11 +377,11 @@ void UnkStruct_0216d168::func_ov054_02155390(NNSG3dSbcCallBackFunc a) {
     mUnk_3f4.func_02019838(a, 0, 6, 2);
 }
 
-s32 UnkStruct_0216d168::func_v15() {
+s32 UnkStruct_0216d168::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019948(func_02009cb4(0x563), 0, 0) != 0;
 }
 
-s32 UnkStruct_0216d168::func_v0() {
+s32 UnkStruct_0216d168::TryInitOnCreate() {
     if (func_v13(0x40, data_0208b720) == 0) {
         return 0;
     }
@@ -442,7 +442,7 @@ s32 UnkStruct_0216d168::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_0216d168::func_v20() {
+BOOL UnkStruct_0216d168::AdvanceNormalState() {
     if (mUnk_505 != 0) {
         mUnk_505 = mUnk_505 - 1;
     }
@@ -463,8 +463,8 @@ void UnkStruct_0216d168::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(2, &mUnk_4b4);
 }
 
-BOOL UnkStruct_0216d168::func_v26() {
-    UnkStruct_020986e0::func_v26();
+BOOL UnkStruct_0216d168::AdvanceBeingCarriedState() {
+    UnkStruct_020986e0::AdvanceBeingCarriedState();
     mUnk_9c.mUnk_06 = 0;
     return TRUE;
 }

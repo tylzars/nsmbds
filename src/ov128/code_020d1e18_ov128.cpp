@@ -28,7 +28,7 @@ static inline void func_ov128_020d1844_inline(UnkStruct_020391e8 *a, const UnkSt
     a->mUnk_08 += b.mUnk_08;
 }
 
-s32 UnkStruct_020d0eac::func_v0() {
+s32 UnkStruct_020d0eac::TryInitOnCreate() {
     LoadMainAndSubBg3();
     u8 *v1 = (u8 *) func_020087f0(0xd006);
     void *v2 = func_020087f0(0xd007);
@@ -289,7 +289,7 @@ void UnkStruct_020d0eac::AdvanceUntilTimerOrTouch() {
 
 void UnkStruct_020d0eac::NopHandler() {}
 
-s32 UnkStruct_020d0eac::func_v6() {
+s32 UnkStruct_020d0eac::AdvanceOnExecute() {
     data_ov128_02105d20 += 2048;
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < gChainCount; i++) {
@@ -303,7 +303,7 @@ s32 UnkStruct_020d0eac::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020d0eac::func_v9() {
+s32 UnkStruct_020d0eac::DrawObject() {
     DrawTally(224, 20, 1);
     DrawDropMarkers();
     DrawRiseMarker();
@@ -330,7 +330,7 @@ s32 UnkStruct_020d0eac::func_v9() {
     return 1;
 }
 
-s32 UnkStruct_020d0eac::func_v3() {
+s32 UnkStruct_020d0eac::Release() {
     AddToTableIfLive();
     return 1;
 }

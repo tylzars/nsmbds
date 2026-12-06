@@ -57,7 +57,7 @@ class UnkStruct_020ead90 : public UnkStruct_020b979c {
 public:
     UnkStruct_020ead90() {}
     virtual ~UnkStruct_020ead90();
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
     void EnterResultWhenAllPairsMatched();
     void ResolveOpenedPair();
     void DrawCards();
@@ -85,8 +85,8 @@ public:
     void AdvanceDealStepAndCards();
     void SetupCardsAndEnterDealState();
     void SetTierAndPairCount();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     virtual void func_v19(s32 a);
 
     /* 097c */ UnkStruct_0209dcac mUnk_097c;

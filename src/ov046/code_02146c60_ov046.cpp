@@ -554,7 +554,7 @@ BOOL UnkStruct_ov046_02146c60::func_ov046_021470c8() {
     return 1;
 }
 
-s32 UnkStruct_ov046_02146c60::func_v15() {
+s32 UnkStruct_ov046_02146c60::TryCreateModelsOrLocateTex() {
     NNSG3dResFileHeader *a = func_02009cb4(0x4ae);
     void *b = func_02009cb4(0x4ad);
     if (mUnk_3f4.func_02019530(a, b, 0, 0, 0)) {
@@ -563,7 +563,7 @@ s32 UnkStruct_ov046_02146c60::func_v15() {
     return 0;
 }
 
-BOOL UnkStruct_ov046_02146c60::func_v0() {
+BOOL UnkStruct_ov046_02146c60::TryInitOnCreate() {
     if (func_ov000_020a0bf8(this, 0x70) >= 2) {
         return 0;
     }
@@ -621,7 +621,7 @@ BOOL UnkStruct_ov046_02146c60::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_ov046_02146c60::func_v20() {
+BOOL UnkStruct_ov046_02146c60::AdvanceNormalState() {
     if (mUnk_5d4 != 0) {
         mUnk_5d4--;
     }
@@ -647,12 +647,12 @@ void UnkStruct_ov046_02146c60::RefreshNodePositionsAfterDraw() {
     mUnk_3f4.func_020196dc(0, &mUnk_58c);
 }
 
-s32 UnkStruct_ov046_02146c60::func_v3() {
+s32 UnkStruct_ov046_02146c60::Release() {
     mUnk_4bc.func_ov000_020a4658();
     return 1;
 }
 
-BOOL UnkStruct_ov046_02146c60::func_v21() {
+BOOL UnkStruct_ov046_02146c60::IsOutsideView() {
     mUnk_5b8 = 0;
     Unk0200ace4 a;
     a.mUnk_00 = mUnk_384.mUnk_04 << 12;

@@ -35,7 +35,7 @@ class UnkStruct_020ce83c : public UnkStruct_020986e0 {
 public:
     UnkStruct_020ce83c() {}
     virtual ~UnkStruct_020ce83c() {}
-    virtual s32 func_v9();
+    virtual s32 DrawObject();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 
@@ -51,8 +51,8 @@ class UnkStruct_020cee34 : public UnkStruct_020986e0 {
 public:
     UnkStruct_020cee34();
     virtual ~UnkStruct_020cee34();
-    virtual s32 func_v9();
-    virtual void func_v31();
+    virtual s32 DrawObject();
+    virtual void AdvanceVisualsAfterMove();
     virtual void func_v67();
     virtual void RefreshNodePositionsAfterDraw();
 

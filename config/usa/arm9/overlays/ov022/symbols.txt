@@ -1,7 +1,7 @@
 _ZN18UnkStruct_0213c55cD1Ev kind:function(arm,size=0x5c) addr:0x0213bf00 weak
 _ZN18UnkStruct_0213c55cD0Ev kind:function(arm,size=0x64) addr:0x0213bf5c weak
-_ZN18UnkStruct_0213c55c7func_v6Ev kind:function(arm,size=0x18) addr:0x0213bfc0
-_ZN18UnkStruct_0213c55c7func_v0Ev kind:function(arm,size=0x5c) addr:0x0213bfd8
+_ZN18UnkStruct_0213c55c16AdvanceOnExecuteEv kind:function(arm,size=0x18) addr:0x0213bfc0
+_ZN18UnkStruct_0213c55c15TryInitOnCreateEv kind:function(arm,size=0x5c) addr:0x0213bfd8
 _ZN18UnkStruct_0213c55c19func_ov022_0213c034Ev kind:function(arm,size=0x214) addr:0x0213c034
 _ZN18UnkStruct_0213c55c19func_ov022_0213c248Ev kind:function(arm,size=0xa4) addr:0x0213c248
 _ZN18UnkStruct_0213c55c19func_ov022_0213c2ecEv kind:function(arm,size=0x9c) addr:0x0213c2ec

@@ -276,11 +276,11 @@ BOOL UnkStruct_021759a0::func_ov067_02175cfc() {
     return TRUE;
 }
 
-s32 UnkStruct_021759a0::func_v15() {
+s32 UnkStruct_021759a0::TryCreateModelsOrLocateTex() {
     return mUnk_3f4.func_02019530(func_02009cb4(0x4bf), func_02009cb4(0x4be), 0, 0, 0) != 0;
 }
 
-s32 UnkStruct_021759a0::func_v0() {
+s32 UnkStruct_021759a0::TryInitOnCreate() {
     u32 v1 = mUnk_08;
     mUnk_4c0 = v1 & 0xf;
     mUnk_4c4 = (v1 >> 12) & 0xf;
@@ -340,7 +340,7 @@ s32 UnkStruct_021759a0::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_021759a0::func_v20() {
+BOOL UnkStruct_021759a0::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov000_0209adb0(0);
     if (mUnk_3d2 != 0) {
@@ -355,10 +355,10 @@ void UnkStruct_021759a0::func_v67() {
     v1->mTexPlttBase = v2 + data_ov067_021768a0;
 }
 
-void UnkStruct_021759a0::func_v12() {
+void UnkStruct_021759a0::NotifyEndRequested() {
     func_ov000_020988ac(mUnk_4c8);
 }
 
-s32 UnkStruct_021759a0::func_v3() {
+s32 UnkStruct_021759a0::Release() {
     return TRUE;
 }

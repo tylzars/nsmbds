@@ -27,8 +27,8 @@ class VerticalMover : public UnkStruct_02125c9c {
 public:
     VerticalMover() {}
     virtual ~VerticalMover() {}
-    virtual s32 func_v0();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL AdvanceNormalState();
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void AdvanceCurrentFunc(s32 a);
@@ -53,11 +53,11 @@ class HorizontalMover : public UnkStruct_02125b80 {
 public:
     HorizontalMover() {}
     virtual ~HorizontalMover() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual BOOL func_v20();
-    virtual BOOL func_v21();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL IsOutsideView();
     BOOL AdvanceMovingState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void FlushAndDraw();
@@ -90,15 +90,15 @@ class UnkStruct_020a4820;
 class UnkStruct_021261d4 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021261d4() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual void func_v12();
-    virtual BOOL func_v20();
-    virtual BOOL func_v26();
-    virtual void func_v31();
-    virtual void func_v32();
-    virtual void func_v33();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
+    virtual BOOL AdvanceNormalState();
+    virtual BOOL AdvanceBeingCarriedState();
+    virtual void AdvanceVisualsAfterMove();
+    virtual void StartBeingThrown();
+    virtual void StopBeingThrown();
     virtual void func_v35();
     virtual void func_v36();
     virtual void func_v38();

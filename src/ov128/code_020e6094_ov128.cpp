@@ -176,7 +176,7 @@ void *gParticleEntries[8] = {data_ov128_0210035c, data_ov128_0210027c, data_ov12
                              data_ov128_021002cc, data_ov128_02100014, data_ov128_020ffff0, data_ov128_020ffebc};
 u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
 
-s32 UnkStruct_020e6094::func_v0() {
+s32 UnkStruct_020e6094::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 1;
     reg_G2_BG3CNT &= ~0x40;
@@ -256,14 +256,14 @@ s32 UnkStruct_020e6094::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e6094::func_v6() {
+s32 UnkStruct_020e6094::AdvanceOnExecute() {
     (this->*gGridStateAdvanceFuncs[mState])();
     AdvanceOffsetStep();
     AdvanceParticles();
     return TRUE;
 }
 
-s32 UnkStruct_020e6094::func_v9() {
+s32 UnkStruct_020e6094::DrawObject() {
     DrawTally(224, 20, 1);
     DrawAttemptsRemaining();
     DrawTouchCounter();

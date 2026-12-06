@@ -58,8 +58,8 @@ extern Unk0212e3b8 data_ov011_0212e3b8;
 class UnkStruct_020ce794 : public UnkStruct_020a0edc {
 public:
     virtual ~UnkStruct_020ce794() {}
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
 };
 
 class FrameCycles {
@@ -501,9 +501,9 @@ public:
 class UnkStruct_02123cc0 : public UnkStruct_02123d10 {
 public:
     virtual ~UnkStruct_02123cc0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     void func_ov010_020cddf4(s32 a, s32 b, s32 c, s32 d, s32 e);
     UnkStruct_02039208 func_ov010_020cdeb0(s32 a, s32 b, s32 c);
     void AdvanceState();
@@ -526,39 +526,39 @@ public:
 class UnkStruct_021246e8 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021246e8() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
 };
 
 class UnkStruct_02124814 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02124814() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
 };
 
 class UnkStruct_02124958 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02124958() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
 };
 
 class UnkStruct_02124a78 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02124a78() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
 };
 
 class UnkStruct_02124b98 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02124b98() {}
-    virtual s32 func_v0();
-    virtual s32 func_v6();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
 };
 
 class UnkStruct_02124cb8 : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_02124cb8() {}
-    virtual s32 func_v0();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual BOOL AdvanceNormalState();
 };
 
 class ScrollingQuadGrid;
@@ -568,11 +568,11 @@ class ScrollingQuadGrid : public UnkStruct_020986e0 {
 public:
     ScrollingQuadGrid();
     virtual ~ScrollingQuadGrid() {}
-    virtual s32 func_v0();
-    virtual s32 func_v7();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 TryPassExecuteGate();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     void AdvanceScroll();
     void AdvanceWaveOffset();
     void NopScrollingQuadGrid();
@@ -613,11 +613,11 @@ class CrossWatcher : public UnkStruct_020986e0 {
 public:
     CrossWatcher() {}
     virtual ~CrossWatcher() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
 
     /* 3f4 */ s32 mCrossLeftValue;
     /* 3f8 */ s32 mCrossRightValue;
@@ -632,7 +632,7 @@ public:
 class UnkStruct_021256bc : public UnkStruct_020986e0 {
 public:
     virtual ~UnkStruct_021256bc() {}
-    virtual s32 func_v0();
+    virtual s32 TryInitOnCreate();
 };
 
 class TileFollower;
@@ -781,8 +781,8 @@ public:
 class UnkStruct_021257d0 : public UnkStruct_021256bc {
 public:
     virtual ~UnkStruct_021257d0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 TryCreateModelsOrLocateTex();
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ s16 mScaleValue;
@@ -795,11 +795,11 @@ public:
 class UnkStruct_02126b90 : public UnkStruct_0201ff20 {
 public:
     virtual ~UnkStruct_02126b90() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
 
     /* 121 */ u8 pad_121[7];
     /* 128 */ u16 mTimer;
@@ -813,11 +813,11 @@ typedef s32 (RiderPlatform::*Unk02126d18FnA)(s32);
 class RiderPlatform : public UnkStruct_020986e0 {
 public:
     virtual ~RiderPlatform();
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
-    virtual BOOL func_v20();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
+    virtual BOOL AdvanceNormalState();
     u32 IsAnyRiderOn();
     s32 AdvanceLineAndRiders();
     void UpdateRiders();
@@ -852,11 +852,11 @@ public:
 class UnkStruct_02127840 : public UnkStruct_0201ff20 {
 public:
     virtual ~UnkStruct_02127840() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual void func_v12();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual void NotifyEndRequested();
     BOOL AdvanceScaleTable(s32 *a, u8 *b);
     void AdvanceHoldThenDrop();
     void AdvanceHoldThenSlide();

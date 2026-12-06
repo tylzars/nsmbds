@@ -417,7 +417,7 @@ void UnkStruct_021331e8::func_ov020_02131bbc() {
     func_ov000_020a0b64(0x22, (b << 31) | 3, &v1, 0, 0, 0);
 }
 
-s32 UnkStruct_021331e8::func_v0() {
+s32 UnkStruct_021331e8::TryInitOnCreate() {
     u32 a = mUnk_08;
     mUnk_4c0 = a & 0xf;
     mUnk_4c8 = (a >> 12) & 0xf;
@@ -501,7 +501,7 @@ s32 UnkStruct_021331e8::func_v0() {
     return TRUE;
 }
 
-BOOL UnkStruct_021331e8::func_v20() {
+BOOL UnkStruct_021331e8::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     func_ov020_02131bbc();
     if (mUnk_4c0 != 0) {
@@ -535,7 +535,7 @@ BOOL UnkStruct_021331e8::func_v20() {
     return TRUE;
 }
 
-s32 UnkStruct_021331e8::func_v9() {
+s32 UnkStruct_021331e8::DrawObject() {
     if (func_ov020_021316a8_inline(data_02085a84, 0)) {
         if (mUnk_4e2 != 0) {
             return TRUE;
@@ -555,7 +555,7 @@ s32 UnkStruct_021331e8::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_021331e8::func_v3() {
+s32 UnkStruct_021331e8::Release() {
     if (mUnk_4c0 == 1) {
         mUnk_47c.ClearProgressMarker();
     }

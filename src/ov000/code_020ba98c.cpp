@@ -663,7 +663,7 @@ void UnkStruct_020b2408::func_ov000_020bbbdc(UnkStruct_02039208 *b, s32 c, BOOL 
     }
 }
 
-s32 UnkStruct_020ba98c::func_v0() {
+s32 UnkStruct_020ba98c::TryInitOnCreate() {
     u16 i;
     u16 j;
     u8 m;
@@ -788,7 +788,7 @@ s32 UnkStruct_020ba98c::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020ba98c::func_v3() {
+s32 UnkStruct_020ba98c::Release() {
     u16 i;
 
     data_ov000_020cac6c = 0;
@@ -865,9 +865,9 @@ s32 UnkStruct_020ba98c::func_v3() {
     return 1;
 }
 
-void UnkStruct_020ba98c::func_v12() {}
+void UnkStruct_020ba98c::NotifyEndRequested() {}
 
-s32 UnkStruct_020ba98c::func_v9() {
+s32 UnkStruct_020ba98c::DrawObject() {
     func_ov000_020af0cc(data_020887f0);
     func_ov000_020aef4c(data_020887f0);
     return 1;
@@ -1104,7 +1104,7 @@ void UnkStruct_020b2408::func_ov000_020bace8(s32 b) {
     }
 }
 
-s32 UnkStruct_020ba98c::func_v6() {
+s32 UnkStruct_020ba98c::AdvanceOnExecute() {
     u8 i;
     s32 s;
     s32 x;
@@ -1479,81 +1479,31 @@ static inline Unk020c4608Fn data_ov000_020c9168_inline() {
     return &UnkStruct_020b2408::func_ov000_020bc870;
 }
 Unk020c4608Fn data_ov000_020cbd60[76] = {
-    data_ov000_020c9360_inline(),
-    data_ov000_020c9358_inline(),
-    data_ov000_020c9350_inline(),
-    data_ov000_020c9348_inline(),
-    data_ov000_020c9340_inline(),
-    data_ov000_020c9338_inline(),
-    data_ov000_020c9330_inline(),
-    data_ov000_020c9328_inline(),
-    data_ov000_020c9320_inline(),
-    data_ov000_020c9318_inline(),
-    data_ov000_020c9310_inline(),
-    data_ov000_020c9308_inline(),
-    data_ov000_020c9300_inline(),
-    data_ov000_020c92f8_inline(),
-    data_ov000_020c9248_inline(),
-    data_ov000_020c9268_inline(),
-    data_ov000_020c92e0_inline(),
-    data_ov000_020c92d8_inline(),
-    data_ov000_020c92d0_inline(),
-    data_ov000_020c92c8_inline(),
-    data_ov000_020c92c0_inline(),
-    data_ov000_020c92b8_inline(),
-    data_ov000_020c92b0_inline(),
-    data_ov000_020c92a8_inline(),
-    data_ov000_020c92a0_inline(),
-    data_ov000_020c9298_inline(),
-    data_ov000_020c9290_inline(),
-    data_ov000_020c9288_inline(),
-    data_ov000_020c9280_inline(),
-    data_ov000_020c9278_inline(),
-    data_ov000_020c9258_inline(),
-    data_ov000_020c9260_inline(),
-    data_ov000_020c9140_inline(),
-    data_ov000_020c9148_inline(),
-    data_ov000_020c9138_inline(),
-    data_ov000_020c9198_inline(),
-    data_ov000_020c9240_inline(),
-    data_ov000_020c9238_inline(),
-    data_ov000_020c9378_inline(),
-    data_ov000_020c9168_inline(),
-    data_ov000_020c9220_inline(),
-    data_ov000_020c9218_inline(),
-    data_ov000_020c9210_inline(),
-    data_ov000_020c9208_inline(),
-    data_ov000_020c91f0_inline(),
-    data_ov000_020c91f8_inline(),
-    data_ov000_020c9228_inline(),
-    data_ov000_020c92e8_inline(),
-    data_ov000_020c91e0_inline(),
-    data_ov000_020c91d8_inline(),
-    data_ov000_020c91d0_inline(),
-    data_ov000_020c91c8_inline(),
-    data_ov000_020c91c0_inline(),
-    data_ov000_020c91b8_inline(),
-    data_ov000_020c91b0_inline(),
-    data_ov000_020c91a0_inline(),
-    data_ov000_020c9230_inline(),
-    data_ov000_020c9130_inline(),
-    data_ov000_020c9190_inline(),
-    data_ov000_020c9188_inline(),
-    data_ov000_020c9178_inline(),
-    data_ov000_020c9180_inline(),
-    data_ov000_020c9200_inline(),
-    data_ov000_020c92f0_inline(),
-    data_ov000_020c9160_inline(),
-    data_ov000_020c9158_inline(),
-    data_ov000_020c9150_inline(),
-    data_ov000_020c91a8_inline(),
-    data_ov000_020c9250_inline(),
-    data_ov000_020c9170_inline(),
-    data_ov000_020c91e8_inline(),
-    data_ov000_020c9368_inline(),
-    data_ov000_020c9128_inline(),
-    data_ov000_020c9270_inline(),
-    data_ov000_020c9380_inline(),
+    data_ov000_020c9360_inline(), data_ov000_020c9358_inline(), data_ov000_020c9350_inline(),
+    data_ov000_020c9348_inline(), data_ov000_020c9340_inline(), data_ov000_020c9338_inline(),
+    data_ov000_020c9330_inline(), data_ov000_020c9328_inline(), data_ov000_020c9320_inline(),
+    data_ov000_020c9318_inline(), data_ov000_020c9310_inline(), data_ov000_020c9308_inline(),
+    data_ov000_020c9300_inline(), data_ov000_020c92f8_inline(), data_ov000_020c9248_inline(),
+    data_ov000_020c9268_inline(), data_ov000_020c92e0_inline(), data_ov000_020c92d8_inline(),
+    data_ov000_020c92d0_inline(), data_ov000_020c92c8_inline(), data_ov000_020c92c0_inline(),
+    data_ov000_020c92b8_inline(), data_ov000_020c92b0_inline(), data_ov000_020c92a8_inline(),
+    data_ov000_020c92a0_inline(), data_ov000_020c9298_inline(), data_ov000_020c9290_inline(),
+    data_ov000_020c9288_inline(), data_ov000_020c9280_inline(), data_ov000_020c9278_inline(),
+    data_ov000_020c9258_inline(), data_ov000_020c9260_inline(), data_ov000_020c9140_inline(),
+    data_ov000_020c9148_inline(), data_ov000_020c9138_inline(), data_ov000_020c9198_inline(),
+    data_ov000_020c9240_inline(), data_ov000_020c9238_inline(), data_ov000_020c9378_inline(),
+    data_ov000_020c9168_inline(), data_ov000_020c9220_inline(), data_ov000_020c9218_inline(),
+    data_ov000_020c9210_inline(), data_ov000_020c9208_inline(), data_ov000_020c91f0_inline(),
+    data_ov000_020c91f8_inline(), data_ov000_020c9228_inline(), data_ov000_020c92e8_inline(),
+    data_ov000_020c91e0_inline(), data_ov000_020c91d8_inline(), data_ov000_020c91d0_inline(),
+    data_ov000_020c91c8_inline(), data_ov000_020c91c0_inline(), data_ov000_020c91b8_inline(),
+    data_ov000_020c91b0_inline(), data_ov000_020c91a0_inline(), data_ov000_020c9230_inline(),
+    data_ov000_020c9130_inline(), data_ov000_020c9190_inline(), data_ov000_020c9188_inline(),
+    data_ov000_020c9178_inline(), data_ov000_020c9180_inline(), data_ov000_020c9200_inline(),
+    data_ov000_020c92f0_inline(), data_ov000_020c9160_inline(), data_ov000_020c9158_inline(),
+    data_ov000_020c9150_inline(), data_ov000_020c91a8_inline(), data_ov000_020c9250_inline(),
+    data_ov000_020c9170_inline(), data_ov000_020c91e8_inline(), data_ov000_020c9368_inline(),
+    data_ov000_020c9128_inline(), data_ov000_020c9270_inline(), data_ov000_020c9380_inline(),
     data_ov000_020c9370_inline(),
 };
 static inline Unk020c4608Fn data_ov000_020c9160_inline() {
@@ -1644,4 +1594,3 @@ u32 data_ov000_020c9dd4[76] = {
     0x231, 0x24d,      0x254,      0x243, 0x235, 0x24b, 0x242, 0x241,      0x23b,      0x24c,      0x23a,
     0x24c, 0x236,      0x236,      0x236, 0x236, 0x236, 0x236, 0x22f,      0x237,      0xc20d0238,
 };
-

@@ -272,21 +272,21 @@ class UnkStruct_0203bce0 : public UnkStruct_0201325c {
 public:
     UnkStruct_0203bce0() {}
     virtual ~UnkStruct_0203bce0() {}
-    virtual void func_v2(s32 a);
+    virtual void ProcessCreateResult(s32 a);
 };
 
 class UnkStruct_020137b8 : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020137b8();
     virtual ~UnkStruct_020137b8();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
+    virtual s32 TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 a);
+    virtual s32 TryPassDeleteGate();
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 TryPassDrawGate();
+    virtual void ProcessDrawResult(s32 a);
 
     /* 5c */ u32 mUnk_5c;
     /* 60 */ u32 mUnk_60;
@@ -296,10 +296,10 @@ class UnkStruct_020031f0 : public UnkStruct_020137b8 {
 public:
     UnkStruct_020031f0() {}
     virtual ~UnkStruct_020031f0() {}
-    virtual s32 func_v0();
-    virtual s32 func_v3();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
+    virtual s32 TryInitOnCreate();
+    virtual s32 Release();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
     void func_02003250(s32 a);
     void func_02003580();
 

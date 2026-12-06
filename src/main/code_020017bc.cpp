@@ -7,7 +7,7 @@
 #include "main/code_020046d8.h"
 #include "code_02060d78.h"
 
-s32 UnkStruct_020ceb64::func_v6() {
+s32 UnkStruct_020ceb64::AdvanceOnExecute() {
     if (gSecondStartupThreadDone == 0) {
         gSecondStartupThreadDone = func_02004c30();
         if (gSecondStartupThreadDone == 0) {
@@ -37,12 +37,12 @@ s32 UnkStruct_020ceb64::func_v6() {
     return 1;
 }
 
-void UnkStruct_020ceb64::func_v5(s32 b) {
+void UnkStruct_020ceb64::ProcessDeleteResult(s32 b) {
     if (b == 2) {
         data_0203ab6c = 0;
     }
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
-    UnkStruct_0203d2d0::func_v5(b);
+    UnkStruct_0203d2d0::ProcessDeleteResult(b);
 }

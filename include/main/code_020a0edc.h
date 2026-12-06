@@ -20,14 +20,14 @@ class UnkStruct_020a0edc : public UnkStruct_0203bce0 {
 public:
     UnkStruct_020a0edc();
     virtual ~UnkStruct_020a0edc();
-    virtual s32 func_v1();
-    virtual void func_v2(s32 a);
-    virtual s32 func_v4();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v7();
-    virtual void func_v8(s32 a);
-    virtual s32 func_v10();
-    virtual void func_v11(s32 a);
+    virtual s32 TryPassCreateGate();
+    virtual void ProcessCreateResult(s32 a);
+    virtual s32 TryPassDeleteGate();
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 TryPassExecuteGate();
+    virtual void ProcessExecuteResult(s32 a);
+    virtual s32 TryPassDrawGate();
+    virtual void ProcessDrawResult(s32 a);
     virtual void func_v18(s32 a);
     virtual void func_v19(s32 a);
     void func_ov000_020a0b5c(s32 a);

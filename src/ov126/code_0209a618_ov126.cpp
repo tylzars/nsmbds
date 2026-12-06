@@ -11,7 +11,7 @@ UnkStruct_0201325c *func_ov126_0209a72c(void) {
     return new UnkStruct_0209a8c0();
 }
 
-s32 UnkStruct_0209a8c0::func_v3() {
+s32 UnkStruct_0209a8c0::Release() {
     data_ov126_0209a92c.func_ov126_02099770();
     data_0208b5e4 = 0;
     if (data_ov130_02137df4 >= 0) {

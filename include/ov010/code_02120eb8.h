@@ -11,10 +11,10 @@ typedef BOOL (UnkStruct_021291d0::*Unk021291d0Fn)(s32);
 class UnkStruct_021291d0 : public UnkStruct_020a0edc {
 public:
     UnkStruct_021291d0();
-    virtual s32 func_v0();
-    virtual s32 func_v6();
-    virtual s32 func_v9();
-    virtual s32 func_v15();
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    virtual s32 TryCreateModelsOrLocateTex();
     virtual ~UnkStruct_021291d0();
     BOOL AdvanceTimerBlinkAndRequestEnd(s32 a);
     BOOL AdvanceGrowPartQuadBarLength(s32 a);

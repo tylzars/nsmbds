@@ -46,7 +46,7 @@ void func_020257e0(s32 a) {
     func_02025808(0);
 }
 
-s32 UnkStruct_0203d330::func_v0() {
+s32 UnkStruct_0203d330::TryInitOnCreate() {
     u32 n;
     void *p;
     u32 *q;
@@ -124,7 +124,7 @@ s32 UnkStruct_0203d330::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_0203d330::func_v6() {
+s32 UnkStruct_0203d330::AdvanceOnExecute() {
 
     mUnk_68 += 0x800;
     data_0208b5cc = (mUnk_68 >> 12) & 0x1ff;

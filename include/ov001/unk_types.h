@@ -24,9 +24,9 @@ class UnkStruct_020ceb64 : public UnkStruct_0203d2d0 {
 public:
     UnkStruct_020ceb64() {}
     virtual ~UnkStruct_020ceb64();
-    virtual s32 func_v0();
-    virtual void func_v5(s32 a);
-    virtual s32 func_v6();
+    virtual s32 TryInitOnCreate();
+    virtual void ProcessDeleteResult(s32 a);
+    virtual s32 AdvanceOnExecute();
 
     /* 64 */ u16 mUnk_64;
     /* 66 */ u16 mUnk_66;

@@ -139,7 +139,7 @@ UnkStruct_020cbb38 *func_ov128_020cbb38(void) {
     return new UnkStruct_020cbb38();
 }
 
-s32 UnkStruct_020cbb38::func_v0() {
+s32 UnkStruct_020cbb38::TryInitOnCreate() {
     data_0208b594 |= 8;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & 0x43) | 0x1210;
@@ -200,7 +200,7 @@ s32 UnkStruct_020cbb38::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020cbb38::func_v6() {
+s32 UnkStruct_020cbb38::AdvanceOnExecute() {
     if (mStateHoldTimer != 0) {
         mStateHoldTimer--;
         if ((s16) mStateHoldTimer <= 0) {
@@ -214,7 +214,7 @@ s32 UnkStruct_020cbb38::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020cbb38::func_v9() {
+s32 UnkStruct_020cbb38::DrawObject() {
     DrawLatestValueAndEntry();
     DrawZoneActors();
     DrawTopActor();

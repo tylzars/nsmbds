@@ -37,16 +37,16 @@ UnkStruct_020d5238::UnkStruct_020d5238() {
 
 UnkStruct_020d5238::~UnkStruct_020d5238() {}
 
-s32 UnkStruct_020d5238::func_v0() {
+s32 UnkStruct_020d5238::TryInitOnCreate() {
     func_ov009_020d4bd8(this);
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::func_v3() {
+s32 UnkStruct_020d5238::Release() {
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::func_v9() {
+s32 UnkStruct_020d5238::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
@@ -81,7 +81,7 @@ s32 UnkStruct_020d5238::func_v9() {
     return TRUE;
 }
 
-s32 UnkStruct_020d5238::func_v6() {
+s32 UnkStruct_020d5238::AdvanceOnExecute() {
     if (mCreator->mSkipUpdate != 0) {
         return TRUE;
     }

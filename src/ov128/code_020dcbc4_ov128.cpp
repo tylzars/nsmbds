@@ -189,7 +189,7 @@ const u8 gMoverLeftLimitImages[4] = {0x4, 0x5, 0x6, 0x0};
 const s32 gRockerX[3] = {0x30, 0x70, 0xb0};
 const u8 gMoverLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
 
-s32 UnkStruct_020e1544::func_v0() {
+s32 UnkStruct_020e1544::TryInitOnCreate() {
     void *a;
     void *b;
     void *c;
@@ -276,7 +276,7 @@ s32 UnkStruct_020e1544::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020e1544::func_v6() {
+s32 UnkStruct_020e1544::AdvanceOnExecute() {
     switch (mState) {
         case 0:
             RemoveButtonsOfKind(47);
@@ -329,7 +329,7 @@ s32 UnkStruct_020e1544::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020e1544::func_v9() {
+s32 UnkStruct_020e1544::DrawObject() {
     func_ov128_020ddd88();
     func_ov128_020ddd6c();
     DrawBursts();

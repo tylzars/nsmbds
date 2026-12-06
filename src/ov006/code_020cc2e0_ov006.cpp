@@ -19,7 +19,7 @@ UnkStruct_0201325c *func_ov006_020cc59c(void) {
 
 Unk0204c9a4V data_ov006_020cc5e0 = {func_ov006_020cc59c, 0x10, 0x17};
 
-s32 UnkStruct_020cc300::func_v0() {
+s32 UnkStruct_020cc300::TryInitOnCreate() {
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
@@ -52,18 +52,18 @@ s32 UnkStruct_020cc300::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020cc300::func_v3() {
+s32 UnkStruct_020cc300::Release() {
     func_02011d40();
     return 1;
 }
 
-void UnkStruct_020cc300::func_v12() {}
+void UnkStruct_020cc300::NotifyEndRequested() {}
 
-s32 UnkStruct_020cc300::func_v9() {
+s32 UnkStruct_020cc300::DrawObject() {
     return 1;
 }
 
-s32 UnkStruct_020cc300::func_v6() {
+s32 UnkStruct_020cc300::AdvanceOnExecute() {
     if (data_02088f48.mUnk_00.func_02007cb0() == 0) {
         return 1;
     }

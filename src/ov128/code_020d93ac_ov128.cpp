@@ -58,7 +58,7 @@ u16 *gCardSlotTables[4] = {gCardSlotsEight, gCardSlotsTwelve, gCardSlotsSixteen,
 u16 gCardImageShownFrames[6] = {8, 6, 4, 6, 24, 24};
 const s32 data_ov128_020fb8d4[4] = {0x0, 0xc, 0xc, 0xf};
 
-s32 UnkStruct_020db350::func_v0() {
+s32 UnkStruct_020db350::TryInitOnCreate() {
     data_0208b594 = 17;
     LoadSubBg3();
     u8 *v1 = (u8 *) func_020087f0(0xcd14);
@@ -86,14 +86,14 @@ s32 UnkStruct_020db350::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020db350::func_v6() {
+s32 UnkStruct_020db350::AdvanceOnExecute() {
     (this->*gPairStateAdvanceFuncs[mState])();
     AdvanceSlotsAndHandlerFunc();
     mUnk_2ddc.AdvanceHandlerLightsAndPathModel();
     return 1;
 }
 
-s32 UnkStruct_020db350::func_v9() {
+s32 UnkStruct_020db350::DrawObject() {
     mUnk_2520.ResetView();
     DrawShownAmount(12, 12, 0);
     DrawSlotsAndSignedNumber();

@@ -393,7 +393,7 @@ BOOL Faller::IsWithinRadius(UnkStruct_020391e8 *targetPos) {
     return firstSquare + secondSquare <= 3211264;
 }
 
-s32 UnkStruct_020f55ac::func_v0() {
+s32 UnkStruct_020f55ac::TryInitOnCreate() {
     u8 *bg3SecondBlockPtr;
     u8 *bg2SecondBlockPtr;
     SetScreenGap(64);
@@ -451,7 +451,7 @@ s32 UnkStruct_020f55ac::func_v0() {
     return 1;
 }
 
-s32 UnkStruct_020f55ac::func_v6() {
+s32 UnkStruct_020f55ac::AdvanceOnExecute() {
     mDropperEntry.func_ov130_021259e8();
     mTrailEntry.func_ov130_021259e8();
     AdvanceDropper();
@@ -466,7 +466,7 @@ s32 UnkStruct_020f55ac::func_v6() {
     return 1;
 }
 
-s32 UnkStruct_020f55ac::func_v9() {
+s32 UnkStruct_020f55ac::DrawObject() {
     DrawNumberAndEntry(GetLatestValueIfLive(), 6);
     DrawEntryAndNumber(GetTopValueIfLive());
     DrawCountdown();

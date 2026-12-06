@@ -18,7 +18,7 @@ UnkStruct_0201325c *func_ov020_02132984() {
     return new UnkStruct_02133308;
 }
 
-s32 UnkStruct_02133308::func_v0() {
+s32 UnkStruct_02133308::TryInitOnCreate() {
     s32 g = 0;
     u32 h;
     mUnk_11d = 0;
@@ -51,7 +51,7 @@ s32 UnkStruct_02133308::func_v0() {
     return 1;
 }
 
-BOOL UnkStruct_02133308::func_v20() {
+BOOL UnkStruct_02133308::AdvanceNormalState() {
     if (mUnk_3fa == 0) {
         if (func_ov000_0209adb0(0)) {
             return TRUE;

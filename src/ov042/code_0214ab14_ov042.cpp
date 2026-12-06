@@ -27,7 +27,7 @@ BOOL ObjRotCannon::LoadObjRotCannonFiles() {
 
 inline UnkStruct_02039208::UnkStruct_02039208() {}
 
-s32 ObjRotCannon::func_v15() {
+s32 ObjRotCannon::TryCreateModelsOrLocateTex() {
     if (mModels[0].func_02019948(func_02009cb4(0x5ab), 0, 0) == 0) {
         return 0;
     }
@@ -186,7 +186,7 @@ BOOL ObjRotCannon::AdvanceFallWithSpin(s32 segmentIndex) {
 const s16 gObjRotCannonYawByFacing[2] = {0x4000, -0x4000};
 const s32 gFallYawPerCall[8] = {0x80, 0x90, 0xd0, -0xe0, 0x70, 0xa0, -0xb0, 0xc0};
 
-s32 ObjRotCannon::func_v0() {
+s32 ObjRotCannon::TryInitOnCreate() {
     mSegmentCount = ((mUnk_08 & 0x70000) >> 16) + 1;
     mFollowerMask = (mUnk_08 & 0xff00) >> 8;
     mUnk_2bd = mUnk_08;
@@ -290,7 +290,7 @@ void func_ov042_0214b024(ObjRotCannon *column, UnkStruct_021284e8 *touchingObjec
     }
 }
 
-BOOL ObjRotCannon::func_v20() {
+BOOL ObjRotCannon::AdvanceNormalState() {
     s32 segmentIndex;
     for (segmentIndex = 0; segmentIndex < mSegmentCount; segmentIndex++) {
         AdvanceCurrentFunc(segmentIndex);
@@ -307,7 +307,7 @@ BOOL ObjRotCannon::func_v20() {
     return 1;
 }
 
-s32 ObjRotCannon::func_v9() {
+s32 ObjRotCannon::DrawObject() {
     UnkStruct_02039208 drawPosition;
     UnkStruct_020391f8 drawAngles;
     s32 segmentIndex;
@@ -354,18 +354,18 @@ s32 ObjRotCannon::func_v9() {
     return 1;
 }
 
-void ObjRotCannon::func_v12() {}
+void ObjRotCannon::NotifyEndRequested() {}
 
-s32 ObjRotCannon::func_v3() {
+s32 ObjRotCannon::Release() {
     mBounds.func_ov000_020ab350();
     return 1;
 }
 
-BOOL ObjRotCannon::func_v21() {
+BOOL ObjRotCannon::IsOutsideView() {
     if (mUnk_3e4 != 0) {
         return 0;
     }
-    return UnkStruct_020986e0::func_v21();
+    return UnkStruct_020986e0::IsOutsideView();
 }
 
 inline ObjRotCannon::~ObjRotCannon() {}

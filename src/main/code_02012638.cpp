@@ -43,11 +43,11 @@ void func_020131d8(u32 a) {
     func_020131fc(11, a);
 }
 
-void UnkStruct_0203bce0::func_v2(s32 b) {
+void UnkStruct_0203bce0::ProcessCreateResult(s32 b) {
     if (b == 1) {
         this->func_0204d08c();
     }
-    this->UnkStruct_0201325c::func_v2(b);
+    this->UnkStruct_0201325c::ProcessCreateResult(b);
 }
 
 UnkStruct_0201325c *func_02013188(u16 a, void *b, u32 c, u32 d) {
